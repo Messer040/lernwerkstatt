@@ -11,6 +11,8 @@ export const MARK = C.V;
 
 export class Zeichnung {
   s: SVGSVGElement;
+  /** Beim Lesen soll nichts verraten werden: dann keine orange Markierung. */
+  ohneMarke = false;
   constructor(hoehe: number, titel: string) {
     this.s = blatt(hoehe * E, titel);
   }
@@ -33,6 +35,7 @@ export class Zeichnung {
   }
   /** Toleriertes Element hervorheben: Fläche (Linie) oder Achse/Mittelebene (strichpunktiert). */
   markiere(x1: number, y1: number, x2: number, y2: number, achse = false) {
+    if (this.ohneMarke) return;
     this.s.append(
       el('line', {
         x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: MARK, 'stroke-width': achse ? 2.6 : 6, 'stroke-opacity': achse ? 1 : 0.75,

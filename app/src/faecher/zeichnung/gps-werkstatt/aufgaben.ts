@@ -546,5 +546,94 @@ const SETZEN_DEF: SetzenDef[] = [
   },
 ];
 
-export const AUFGABEN: Task[] = [...AUFGABEN_DEF.map(rahmenAufgabe), ...SETZEN_DEF.map(setzenAufgabe)];
+// ---------- Stufe 4: Rahmen lesen (umgekehrt) ----------
+type Frage = { k: string; opts: string[]; a: number; why?: (string | undefined)[] };
+interface LesenDef { id: string; basis: string; stufe: Stufe; title: string; fragen: Frage[] }
+
+const LESEN_DEF: LesenDef[] = [
+  {
+    id: 'l1', basis: 'w1', stufe: 1, title: 'Lesen: Ebenheit',
+    fragen: [
+      { k: 'Was ist toleriert?', opts: ['die Unterseite der Platte', 'die Oberseite der Platte', 'die rechte Seitenfläche'], a: 1,
+        why: ['Der Pfeil zeigt von oben auf die Oberseite.', undefined, 'Der Pfeil zeigt nicht auf die Seitenfläche.'] },
+      { k: 'Wie sieht die Toleranzzone aus?', opts: ['zwei parallele Ebenen, Abstand 0,03 mm', 'ein Zylinder ⌀0,03 mm', 'zwei Ebenen parallel zu A, Abstand 0,03 mm'], a: 0,
+        why: [undefined, 'Ein Zylinder bräuchte ⌀ vor dem Wert.', 'Im Rahmen steht kein Bezug. Die Lage der Ebenen ist frei.'] },
+    ],
+  },
+  {
+    id: 'l2', basis: 'w4', stufe: 1, title: 'Lesen: Parallelität',
+    fragen: [
+      { k: 'Was ist toleriert?', opts: ['die Unterseite A', 'die obere Fläche', 'die linke Seitenfläche'], a: 1,
+        why: ['Die Unterseite trägt das Bezugsdreieck. Sie ist der Bezug.', undefined, 'Der Pfeil zeigt nicht auf die Seitenfläche.'] },
+      { k: 'Wie sieht die Toleranzzone aus?', opts: ['zwei Ebenen senkrecht zu A, Abstand 0,04 mm', 'ein Zylinder ⌀0,04 mm parallel zu A', 'zwei Ebenen parallel zu A, Abstand 0,04 mm', 'zwei Ebenen parallel zu A, Abstand 0,02 mm'], a: 2,
+        why: ['Senkrecht wäre das Symbol ⊥.', 'Ohne ⌀ ist die Zone kein Zylinder.', undefined, '0,04 ist die ganze Breite der Zone, nicht ± 0,02.'] },
+    ],
+  },
+  {
+    id: 'l3', basis: 'w7', stufe: 2, title: 'Lesen: Bohrung senkrecht',
+    fragen: [
+      { k: 'Was ist toleriert?', opts: ['die Bohrungswand', 'die Achse der Bohrung', 'die Oberseite der Platte'], a: 1,
+        why: ['Der Pfeil steht in Verlängerung der Masslinie ⌀10. Das bedeutet: Achse, nicht Wand.', undefined, 'Der Pfeil zeigt auf die Masslinie, nicht auf die Oberseite.'] },
+      { k: 'Wie sieht die Toleranzzone aus?', opts: ['ein Zylinder ⌀0,05 mm senkrecht zu A', 'zwei Ebenen senkrecht zu A, Abstand 0,05 mm', 'ein Zylinder ⌀0,05 mm parallel zu A'], a: 0,
+        why: [undefined, 'Das ⌀ vor dem Wert macht die Zone zu einem Zylinder.', 'Das Symbol ⊥ heisst senkrecht.'] },
+    ],
+  },
+  {
+    id: 'l4', basis: 'w9', stufe: 2, title: 'Lesen: Koaxialität',
+    fragen: [
+      { k: 'Was ist toleriert?', opts: ['die Mantelfläche des Zapfens', 'die Achse des dicken Teils', 'die Achse des Zapfens', 'die Stirnfläche des Zapfens'], a: 2,
+        why: ['Der Pfeil steht in Verlängerung der Masslinie ⌀20. Gemeint ist die Achse.', 'Das ist der Bezug A.', undefined, 'Der Pfeil zeigt nicht auf die Stirnfläche.'] },
+      { k: 'Wie sieht die Toleranzzone aus?', opts: ['zwei koaxiale Zylinder, radialer Abstand 0,02 mm', 'ein Zylinder ⌀0,02 mm um die Achse A', 'ein Zylinder ⌀0,04 mm um die Achse A'], a: 1,
+        why: ['Das wäre Zylinderform. Hier steht ⌀ vor dem Wert.', undefined, 'Der Wert im Rahmen ist schon der Durchmesser der Zone: ⌀0,02.'] },
+    ],
+  },
+  {
+    id: 'l5', basis: 'w12', stufe: 2, title: 'Lesen: Rundlauf',
+    fragen: [
+      { k: 'Was ist toleriert?', opts: ['die Achse des Zapfens', 'die Mantelfläche des Zapfens', 'die Stirnfläche des Zapfens'], a: 1,
+        why: ['Der Pfeil steht deutlich neben der Masslinie ⌀18. Gemeint ist die Fläche.', undefined, 'Der Pfeil zeigt von oben auf den Mantel, nicht auf die Stirn.'] },
+      { k: 'Wie prüft man das?', opts: ['Uhr auf den Mantel, Teil um A drehen, Ausschlag ≤ 0,06 mm', 'Uhr auf den Mantel, Teil um A drehen, Ausschlag ≤ 0,03 mm', 'Uhr auf die Stirn, Teil um A drehen, Ausschlag ≤ 0,03 mm', 'Teil auf A legen, Uhr über den Mantel schieben, Ausschlag ≤ 0,03 mm'], a: 1,
+        why: ['0,03 ist schon der ganze erlaubte Ausschlag der Uhr.', undefined, 'Auf der Stirnfläche misst man Planlauf.', 'Beim Lauf dreht sich das Teil um die Bezugsachse A.'] },
+    ],
+  },
+  {
+    id: 'l6', basis: 'w15', stufe: 3, title: 'Lesen: Position mit (M)',
+    fragen: [
+      { k: 'Was bedeutet das (M) hinter dem Wert?', opts: ['Wird die Bohrung grösser, muss die Lage genauer sein', 'Die Lage gilt nur bei der kleinsten Bohrung, sonst ist sie frei', 'Wird die Bohrung grösser, darf die Lage mehr abweichen'], a: 2,
+        why: ['Umgekehrt: Eine grössere Bohrung lässt dem Bolzen mehr Platz.', 'Die Lage gilt immer. Bei grösserer Bohrung darf sie nur mehr abweichen.', undefined] },
+      { k: 'Wie liegt das Teil beim Prüfen an?', opts: ['zuerst an B, dann an C, dann auf A', 'zuerst auf A, dann an B, dann an C', 'zuerst an C, dann an B, dann auf A'], a: 1,
+        why: ['Die Reihenfolge im Rahmen ist A, B, C. A ist der Primärbezug.', undefined, 'Die Reihenfolge im Rahmen ist A, B, C. A ist der Primärbezug.'] },
+      { k: 'Wie sieht die Toleranzzone aus?', opts: ['ein Zylinder ⌀0,1 mm um die genaue Lage', 'ein Quadrat 0,1 × 0,1 mm um die genaue Lage', 'ein Zylinder ⌀0,1 mm um die Kante B'], a: 0,
+        why: [undefined, 'Das ⌀ macht die Zone rund. Ein Quadrat entsteht bei ± Massen.', 'Die genaue Lage geben die Masse im Kästchen, von B und C aus.'] },
+    ],
+  },
+];
+
+function lesenAufgabe(l: LesenDef): Task<Record<string, never>> {
+  const b = AUFGABEN_DEF.find((d) => d.id === l.basis)!;
+  return task({
+    id: l.id,
+    karte: 'lesen',
+    stufe: l.stufe,
+    familie: 'umgekehrt',
+    title: l.title,
+    gen: () => ({}),
+    draw() {
+      const z_ = new Zeichnung(b.hoehe, l.title);
+      z_.ohneMarke = true;
+      b.bild(z_, true);
+      return z_.s;
+    },
+    text: () => 'Lies den Toleranzindikator in der Zeichnung. Was verlangt er?',
+    asks: () => l.fragen.map((f) => ({ kind: 'choice' as const, k: f.k, opts: f.opts, a: f.a, why: f.why })),
+    tipps: () => [
+      'Lies den Rahmen von links nach rechts: Symbol, dann Zone und Wert, dann Bezug.',
+      'Pfeil in Verlängerung der Masslinie = Achse oder Mittelebene. Pfeil neben der Masslinie = Fläche. ⌀ vor dem Wert = Zone ist ein Zylinder.',
+      b.warum,
+    ],
+    loesung: () => [...l.fragen.map((f) => `${f.k} <b>${f.opts[f.a]}</b>.`), b.warum],
+  });
+}
+
+export const AUFGABEN: Task[] = [...AUFGABEN_DEF.map(rahmenAufgabe), ...SETZEN_DEF.map(setzenAufgabe), ...LESEN_DEF.map(lesenAufgabe)];
 
