@@ -12,11 +12,35 @@ const MARKE = `<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" heig
 <g stroke="var(--ground)" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M6 8v13M22 8v13"/><path d="M6 14.5h16"/></g>
 <g fill="var(--ground)"><path d="M6 14.5l4-2.4v4.8z"/><path d="M22 14.5l-4-2.4v4.8z"/></g></svg>`;
 
+// Hell/Dunkel: Start wie am Handy eingestellt, der Knopf wechselt. Nur diese Wahl wird im Browser gemerkt.
+function modusKnopf() {
+  const SONNE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const MOND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  const root = document.documentElement;
+  const dunkel = () => root.dataset.modus === 'dunkel' || (root.dataset.modus !== 'hell' && (window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false));
+  const b = h('button', { type: 'button', class: 'modus' });
+  const zeigen = () => {
+    const d = dunkel();
+    b.innerHTML = d ? SONNE : MOND;
+    b.setAttribute('aria-label', d ? 'Hellen Modus einschalten' : 'Dunklen Modus einschalten');
+    b.title = d ? 'Hell' : 'Dunkel';
+  };
+  b.onclick = () => {
+    const neu = dunkel() ? 'hell' : 'dunkel';
+    root.dataset.modus = neu;
+    try { localStorage.setItem('lw-modus', neu); } catch { /* ohne Speicher gilt die Wahl bis zum Neuladen */ }
+    zeigen();
+  };
+  window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', zeigen);
+  zeigen();
+  return b;
+}
+
 const leiste = h(
   'header',
   { class: 'leiste' },
   h('a', { href: '#/', class: 'marke', 'aria-label': 'Lernwerkstatt, zum Start', html: `${MARKE}<span>Lernwerkstatt</span>` }),
-  h('nav', { class: 'rechts', 'aria-label': 'Weitere' }, h('a', { href: '../' }, 'Alle Trainer')),
+  h('nav', { class: 'rechts', 'aria-label': 'Weitere' }, h('a', { href: '../' }, 'Alle Trainer'), modusKnopf()),
 );
 const main = h('main', { class: 'wrap', id: 'inhalt' });
 document.getElementById('app')!.replaceChildren(leiste, main);

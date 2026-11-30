@@ -150,6 +150,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 - [x] 19.11.2026: Vorschau «Weitere Aufgaben» unter der Formelkarte: zugeschnittene Bauteilbilder, Stufe, aktuelle Aufgabe markiert. Handy: waagrechter Streifen. Dabei behoben: rechte Spalte lief am Handy über den Rand.
 
+- [x] 30.11.2026: Hell/Dunkel-Knopf oben rechts (Sonne/Mond). Start wie am Handy eingestellt. Nur diese Wahl wird im Browser gemerkt (`localStorage` «lw-modus»), sonst wird weiterhin nichts gespeichert. Das Zeichnungsblatt bleibt im dunklen Modus weiss. Startseite am Handy: ein Fach pro Zeile, damit «Maschinentechnik» nicht getrennt wird.
 - [x] 30.11.2026: Optik überarbeitet (Elias: «Startseite zu lang, Aufgabenseite unruhig»). Startseite: ein Feld pro Fach statt aller Kapitel, Kapitel über die Fachseite. Aufgabenseite: Indizes tiefgestellt (F_A → F mit tiefem A, Helfer `tiefstellen` in `dom.ts`, gilt für alle Seiten, nicht in SVG), Antwortzeile «F_A = [ ] kN» auf einer Zeile, «Prüfen» breit, darunter Tipp, Lösung, Neue Zahlen gleich gross, Untertitel nur noch Lernkarte, «Grösse = Zahl Einheit» bricht nicht um, Tippabzug mit Dezimalkomma.
 - [x] 19.11.2026: Neues Design (Stil «Achromatic ledger», Schrift Geist): farblose Oberfläche, Farbe nur in Bildern und Formeln, Zeichnungsblatt mit Schriftfeld, Aufgabenliste plus Einzelansicht mit Blättern, kommende Kapitel als «folgt». Inspector: vorher 2 FAIL / 5 WARN, nachher 0 FAIL.
 - [x] 19.11.2026: Auswahl-Optionen werden gemischt.

@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>Lernwerkstatt</title>
+    <script>
+      // Hell/Dunkel vor dem ersten Bild setzen, damit nichts aufblitzt
+      try { var m = localStorage.getItem('lw-modus'); if (m === 'hell' || m === 'dunkel') document.documentElement.dataset.modus = m; } catch (e) {}
+    </script>
     <link rel="icon" href="../icon.svg" />
   </head>
   <body>
