@@ -23,6 +23,7 @@ export const gpsWerkstatt: Kapitel = {
     { id: 'ort', title: 'Ort und Lauf', ziel: 'Du unterscheidest Koaxialität, Symmetrie, Rundlauf und Gesamtlauf.', hilfreich: ['richtung'] },
     { id: 'setzen', title: 'Pfeil und Bezug setzen', ziel: 'Du setzt den Pfeil auf die Fläche oder in Verlängerung der Masslinie und das Bezugsdreieck an die richtige Stelle.', hilfreich: ['richtung'] },
     { id: 'lesen', title: 'Rahmen lesen', ziel: 'Du liest einen fertigen Toleranzindikator: Was ist toleriert, wie sieht die Zone aus, wie wird geprüft?', hilfreich: ['setzen'] },
+    { id: 'fehler', title: 'Fehler finden', ziel: 'Du findest Fehler in fremden Zeichnungen: falsches Symbol, fehlender Bezug, ⌀ zu viel oder zu wenig, Pfeil oder Dreieck am falschen Ort.', hilfreich: ['lesen'] },
     { id: 'mehr', title: 'Gestapelt, Modifikator, drei Bezüge', ziel: 'Du füllst zusammengesetzte Rahmen aus, setzt (M) und ordnest Primär, Sekundär, Tertiär.', hilfreich: ['ort'] },
   ],
   aufgaben: AUFGABEN,

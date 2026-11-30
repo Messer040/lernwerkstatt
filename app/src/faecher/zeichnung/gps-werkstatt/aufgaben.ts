@@ -635,5 +635,113 @@ function lesenAufgabe(l: LesenDef): Task<Record<string, never>> {
   });
 }
 
-export const AUFGABEN: Task[] = [...AUFGABEN_DEF.map(rahmenAufgabe), ...SETZEN_DEF.map(setzenAufgabe), ...LESEN_DEF.map(lesenAufgabe)];
+// ---------- Stufe 5: Fehler finden ----------
+// a) Rahmen falsch ausgefüllt: Zeichnung zeigt den falschen Rahmen, Elias korrigiert ihn im Dialog.
+interface FehlerRahmenDef { id: string; basis: string; stufe: Stufe; title: string; falsch: GtZeile[]; warum: string }
+
+const FEHLER_RAHMEN: FehlerRahmenDef[] = [
+  { id: 'f1', basis: 'w4', stufe: 1, title: 'Fehler: Parallelität ohne Bezug', falsch: [z('parallelitaet', '0,04')],
+    warum: 'Parallel wozu? Richtungstoleranzen brauchen immer einen Bezug. Hier ist es die Unterseite A.' },
+  { id: 'f2', basis: 'w12', stufe: 2, title: 'Fehler: Rundlauf mit ⌀', falsch: [z('lauf', '0,03', ['A'], { zone: '⌀' })],
+    warum: 'Beim Rundlauf liegt die Zone in jedem Querschnitt zwischen zwei Kreisen. Der Wert ist der erlaubte Ausschlag der Messuhr, kein Durchmesser: kein ⌀.' },
+  { id: 'f3', basis: 'w7', stufe: 2, title: 'Fehler: Achse ohne ⌀', falsch: [z('rechtwinkligkeit', '0,05', ['A'])],
+    warum: 'Der Pfeil steht in Verlängerung der Masslinie ⌀10, toleriert ist also die Achse. Eine Achse liegt in einem Zylinder: ⌀ vor den Wert.' },
+  { id: 'f4', basis: 'w14', stufe: 3, title: 'Fehler: Zeilen vertauscht', falsch: [z('ebenheit', '0,02'), z('parallelitaet', '0,05', ['A'])],
+    warum: 'Im zusammengesetzten Rahmen steht die grössere Toleranz oben: Parallelität 0,05 zu A oben, Ebenheit 0,02 unten.' },
+  { id: 'f5', basis: 'w9', stufe: 2, title: 'Fehler: falsches Symbol', falsch: [z('rundheit', '0,02', ['A'], { zone: '⌀' })],
+    warum: 'Rundheit ist eine Formtoleranz: nie mit Bezug, nie mit ⌀. Gemeint ist die Lage einer Achse zu einer anderen Achse: Koaxialität.' },
+];
+
+function fehlerRahmenAufgabe(f: FehlerRahmenDef): Task<Record<string, never>> {
+  const b = AUFGABEN_DEF.find((d) => d.id === f.basis)!;
+  const bild = (titel: string, zeilen: GtZeile[], farbe: string) => {
+    const z_ = new Zeichnung(b.hoehe, titel);
+    // gleiche Zeichnung wie die Grundaufgabe, aber mit dem falschen Rahmen
+    const rahmen = z_.rahmen.bind(z_);
+    z_.rahmen = (fx, fy, _z, linien, _f) => rahmen(fx, fy, zeilen, linien, farbe);
+    b.bild.call({ ...b, soll: zeilen }, z_, true);
+    return z_.s;
+  };
+  return task({
+    id: f.id,
+    karte: 'fehler',
+    stufe: f.stufe,
+    familie: 'fehler',
+    title: f.title,
+    gen: () => ({}),
+    draw: () => bild(f.title, f.falsch, '#c4242a'),
+    text: () => `Ein Kollege hat diese Zeichnung gemacht. Der rote Rahmen ist falsch. Gemeint ist: ${b.text}<br>Korrigiere den Rahmen.`,
+    asks: () => [{ kind: 'rahmen', k: 'Korrigiere den Toleranzindikator', soll: b.soll, start: f.falsch, hilfe: b.hilfe }],
+    tipps: () => [
+      'Vergleiche Feld für Feld: Symbol, ⌀, Wert, Modifikator, Bezug, Reihenfolge.',
+      'Formtoleranzen: nie ein Bezug. Richtung, Ort, Lauf: Bezug nötig. Achse: ⌀ vor den Wert.',
+      f.warum,
+    ],
+    loesung: () => [...b.soll.map((r, i) => (b.soll.length > 1 ? `Zeile ${i + 1}: ` : '') + zeileWorte(r)), f.warum],
+    loesungsbild: () => bild(`${f.title}: Lösung`, b.soll, C.INK),
+  });
+}
+
+// b) Pfeil oder Bezug am falschen Ort: Elias sagt, was falsch ist.
+interface FehlerOrtDef {
+  id: string; basis: string; stufe: Stufe; title: string;
+  pfeil: string; bezuege: string[];
+  k: string; opts: string[]; a: number; why: (string | undefined)[];
+}
+
+const FEHLER_ORT: FehlerOrtDef[] = [
+  { id: 'f6', basis: 's3', stufe: 2, title: 'Fehler: Pfeil auf der Mantelfläche', pfeil: 'flaeche', bezuege: ['mass'],
+    k: 'Was ist an dieser Zeichnung falsch?',
+    opts: ['Das Bezugsdreieck A gehört auf die Mantelfläche', 'Der Pfeil zeigt auf die Mantelfläche statt auf die Achse', 'Vor dem Wert 0,02 darf kein ⌀ stehen'], a: 1,
+    why: ['Der Bezug ist die Achse des dicken Teils. Dafür sitzt das Dreieck richtig an der Masslinie ⌀40.', undefined, 'Koaxialität toleriert eine Achse. Die Zone ist ein Zylinder: ⌀ ist richtig.'] },
+  { id: 'f7', basis: 's4', stufe: 2, title: 'Fehler: Rundlauf an der Masslinie', pfeil: 'mass', bezuege: ['mass'],
+    k: 'Was ist an dieser Zeichnung falsch?',
+    opts: ['Der Pfeil steht in Verlängerung der Masslinie, gemeint ist aber die Fläche', 'Das Bezugsdreieck A gehört auf die Stirnfläche', 'Im Rahmen fehlt ⌀ vor dem Wert 0,03'], a: 0,
+    why: [undefined, 'Die Drehachse ist der Bezug. Dafür sitzt das Dreieck richtig an der Masslinie ⌀30.', 'Beim Rundlauf steht nie ⌀. Der Wert ist der Ausschlag der Messuhr.'] },
+  { id: 'f8', basis: 's6', stufe: 3, title: 'Fehler: Bezug auf der Unterseite', pfeil: 'mass', bezuege: ['unten'],
+    k: 'Was ist an dieser Zeichnung falsch?',
+    opts: ['Der Pfeil gehört auf den Nutgrund', 'Symmetrie braucht keinen Bezug', 'Bezug A ist die Unterseite statt die Mittelebene der Platte'], a: 2,
+    why: ['Toleriert ist die Mittelebene der Nut. Dafür steht der Pfeil richtig in Verlängerung der Masslinie 20.', 'Symmetrie ist eine Ortstoleranz und braucht immer einen Bezug.', undefined] },
+];
+
+function fehlerOrtAufgabe(f: FehlerOrtDef): Task<Record<string, never>> {
+  const b = SETZEN_DEF.find((d) => d.id === f.basis)!;
+  const t = setzenAufgabe(b);
+  const ask = t.asks({})[0];
+  if (ask.kind !== 'setzen') throw new Error(f.id);
+  const zeichne = (titel: string, pfeil: string, bez: string[]) => {
+    const s0 = ask.basis();
+    s0.querySelector('title')?.replaceChildren(titel);
+    const g = el('g', {});
+    ask.vorschau(g, ask.pfeilOrte.find((o) => o.id === pfeil) ?? null, ask.bezuege.map((bz, i) => bz.orte.find((o) => o.id === bez[i]) ?? null));
+    s0.append(g);
+    return s0;
+  };
+  return task({
+    id: f.id,
+    karte: 'fehler',
+    stufe: f.stufe,
+    familie: 'fehler',
+    title: f.title,
+    gen: () => ({}),
+    draw: () => zeichne(f.title, f.pfeil, f.bezuege),
+    text: () => `Ein Kollege hat Pfeil und Bezug gesetzt. Gemeint ist: ${b.text} Der Rahmen selbst stimmt.`,
+    asks: () => [{ kind: 'choice', k: f.k, opts: f.opts, a: f.a, why: f.why }],
+    tipps: () => [
+      'Prüfe zuerst den Pfeil: Achse oder Fläche? Dann das Dreieck: Achse oder Fläche?',
+      'In Verlängerung der Masslinie = Achse oder Mittelebene. Deutlich daneben = Fläche.',
+      b.warum,
+    ],
+    loesung: () => [`Falsch ist: <b>${f.opts[f.a]}</b>.`, b.warum],
+    loesungsbild: () => zeichne(`${f.title}: Lösung`, b.pfeil, [b.bezug ?? '', b.bezug2?.richtig ?? ''].filter(Boolean)),
+  });
+}
+
+export const AUFGABEN: Task[] = [
+  ...AUFGABEN_DEF.map(rahmenAufgabe),
+  ...SETZEN_DEF.map(setzenAufgabe),
+  ...LESEN_DEF.map(lesenAufgabe),
+  ...FEHLER_RAHMEN.map(fehlerRahmenAufgabe),
+  ...FEHLER_ORT.map(fehlerOrtAufgabe),
+];
 
