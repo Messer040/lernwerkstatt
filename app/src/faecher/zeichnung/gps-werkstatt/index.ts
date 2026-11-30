@@ -25,6 +25,7 @@ export const gpsWerkstatt: Kapitel = {
     { id: 'lesen', title: 'Rahmen lesen', ziel: 'Du liest einen fertigen Toleranzindikator: Was ist toleriert, wie sieht die Zone aus, wie wird geprüft?', hilfreich: ['setzen'] },
     { id: 'fehler', title: 'Fehler finden', ziel: 'Du findest Fehler in fremden Zeichnungen: falsches Symbol, fehlender Bezug, ⌀ zu viel oder zu wenig, Pfeil oder Dreieck am falschen Ort.', hilfreich: ['lesen'] },
     { id: 'pruefen', title: 'Prüfen mit der Messuhr', ziel: 'Du wertest Messuhr-Anzeigen aus und entscheidest: gut oder Ausschuss. Du unterscheidest Rundlauf und Gesamtlauf.', hilfreich: ['lesen'] },
+    { id: 'baukasten', title: 'Baukasten (Zufall)', ziel: 'Endlos üben: zufälliges Teil, zufälliger Wert und Bezug. Rahmen ausfüllen oder Fehler finden.', hilfreich: ['fehler'] },
     { id: 'mehr', title: 'Gestapelt, Modifikator, drei Bezüge', ziel: 'Du füllst zusammengesetzte Rahmen aus, setzt (M) und ordnest Primär, Sekundär, Tertiär.', hilfreich: ['ort'] },
   ],
   aufgaben: AUFGABEN,

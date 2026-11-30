@@ -159,6 +159,23 @@ describe('Toleranzindikator prüfen', () => {
   });
 });
 
+describe('GPS-Baukasten', () => {
+  it('z1 und z2: 300 Zufallsaufgaben sind lösbar, z2 startet falsch', async () => {
+    const { AUFGABEN } = await import('../src/faecher/zeichnung/gps-werkstatt/aufgaben');
+    for (const id of ['z1', 'z2']) {
+      const t = AUFGABEN.find((x) => x.id === id)!;
+      for (let i = 0; i < 300; i++) {
+        const p = t.gen();
+        const a = t.asks(p)[0];
+        if (!isRahmen(a)) throw new Error(id);
+        expect(pruefeRahmen(a.soll, a.soll, a.hilfe).ok).toBe(true);
+        if (id === 'z2') expect(pruefeRahmen(a.start!, a.soll, a.hilfe).ok, JSON.stringify(a.start)).toBe(false);
+        expect(t.text(p)).not.toMatch(/undefined/);
+      }
+    }
+  });
+});
+
 describe('Wissensspeicher', () => {
   for (const fach of FAECHER.filter((f) => f.wissen)) {
     it(`${fach.title}: Einträge sind vollständig und verweisen auf echte Kapitel`, () => {

@@ -4,7 +4,7 @@ import { task, type Familie, type Stufe, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import type { Ort } from '../../../core/gps';
 import { bezug as bezugZeichnen, hinweislinie, indikator, indikatorBreite } from '../../../core/draw/gps';
-import { ARTEN, SYMBOLE, z, zeileText, type GtHilfe, type GtZeile } from '../../../core/gps';
+import { ARTEN, SYMBOLE, z, zeileText, type SymId, type GtHilfe, type GtZeile } from '../../../core/gps';
 import { C, el } from '../../../core/draw/svg';
 import { Zeichnung } from './bilder';
 
@@ -948,6 +948,115 @@ const m4 = task<PGesamt>({
   },
 });
 
+// ---------- Stufe 7: Baukasten (Zufall) ----------
+// Bauteil und Anforderung aus den Grundaufgaben, aber mit zufälligem Wert und Bezugsbuchstaben.
+const BAUKASTEN_BASIS = ['w1', 'w2', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9', 'w11', 'w12'];
+const WERTE = ['0,01', '0,02', '0,03', '0,05', '0,06', '0,08', '0,1', '0,15', '0,2'];
+const BUCHSTABEN = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+interface PBau { basis: string; wert: string; b: string; fehler?: GtZeile[]; art?: string }
+
+/** Grundaufgabe mit neuem Wert und Buchstaben */
+function variante(p: PBau) {
+  const b = AUFGABEN_DEF.find((d) => d.id === p.basis)!;
+  const alt = b.soll[0];
+  const soll: GtZeile[] = [{ ...alt, wert: p.wert, mod: [...alt.mod], bezug: alt.bezug.map((x) => (x ? p.b : '')) as GtZeile['bezug'] }];
+  const text = b.text.split(alt.wert).join(p.wert).replace(/\bA\b/g, p.b);
+  const bild = (titel: string, zeilen: GtZeile[] | null, farbe: string = C.INK) => {
+    const z_ = new Zeichnung(b.hoehe, titel);
+    z_.umbenennen = { A: p.b };
+    const rahmen = z_.rahmen.bind(z_);
+    z_.rahmen = (fx, fy, _z, linien) => rahmen(fx, fy, zeilen ?? soll, linien, farbe);
+    b.bild.call({ ...b, soll }, z_, zeilen !== null);
+    return z_.s;
+  };
+  return { b, soll, text, bild };
+}
+
+const z1 = task<PBau>({
+  id: 'z1', karte: 'baukasten', stufe: 2, familie: 'bild', title: 'Baukasten: Rahmen ausfüllen',
+  gen: () => ({ basis: pick(BAUKASTEN_BASIS), wert: pick(WERTE), b: pick(BUCHSTABEN) }),
+  draw: (p) => variante(p).bild('Baukasten', null),
+  text: (p) => {
+    const v = variante(p);
+    return `${v.text}<br><span style="color:${C.V}">Orange</span> = ${v.b.element}. Mit «Neue Zahlen» kommt ein anderes Teil.`;
+  },
+  asks: (p) => {
+    const v = variante(p);
+    return [{ kind: 'rahmen', k: 'Fülle den Toleranzindikator aus', soll: v.soll, hilfe: v.b.hilfe }];
+  },
+  tipps: (p) => {
+    const v = variante(p);
+    return [
+      'Form, Richtung, Ort oder Lauf? Formtoleranzen haben nie einen Bezug.',
+      'Achse oder Mittelebene toleriert? Achse → ⌀ vor dem Wert. Fläche oder Mittelebene → kein ⌀.',
+      zeileWorte(v.soll[0]),
+    ];
+  },
+  loesung: (p) => {
+    const v = variante(p);
+    return [zeileWorte(v.soll[0]), v.b.warum];
+  },
+  loesungsbild: (p) => variante(p).bild('Baukasten: Lösung', variante(p).soll),
+});
+
+/** Ein Feld falsch machen. Gibt die falsche Zeile und eine kurze Beschreibung zurück. */
+function verfaelschen(r: GtZeile, b: string): { z: GtZeile; art: string } {
+  const NACHBARN: Record<string, SymId[]> = {
+    form: ['geradheit', 'ebenheit', 'rundheit', 'zylinderform'],
+    richtung: ['parallelitaet', 'rechtwinkligkeit', 'neigung'],
+    ort: ['position', 'koaxialitaet', 'symmetrie'],
+    lauf: ['lauf', 'gesamtlauf'],
+    profil: ['linienprofil', 'flaechenprofil'],
+  };
+  const k = { ...r, mod: [...r.mod], bezug: [...r.bezug] as GtZeile['bezug'] };
+  const arten = ['zone', 'bezug', 'symbol', 'wert'];
+  const art = pick(arten);
+  if (art === 'zone') k.zone = r.zone ? '' : '⌀';
+  else if (art === 'bezug') k.bezug = r.bezug[0] ? ['', '', ''] : [b, '', ''];
+  else if (art === 'symbol' && r.sym) {
+    const n = NACHBARN[SYMBOLE[r.sym].art].filter((x) => x !== r.sym);
+    k.sym = pick(n);
+  } else {
+    // typischer Denkfehler: halber Wert («±»)
+    const w = parseFloat(r.wert.replace(',', '.')) / 2;
+    k.wert = String(Math.round(w * 1000) / 1000).replace('.', ',');
+  }
+  return { z: k, art };
+}
+
+const z2 = task<PBau>({
+  id: 'z2', karte: 'baukasten', stufe: 3, familie: 'fehler', title: 'Baukasten: Fehler finden',
+  gen() {
+    const p: PBau = { basis: pick(BAUKASTEN_BASIS), wert: pick(WERTE.filter((w) => w !== '0,01')), b: pick(BUCHSTABEN) };
+    const v = variante(p);
+    const f = verfaelschen(v.soll[0], p.b);
+    return { ...p, fehler: [f.z], art: f.art };
+  },
+  draw: (p) => variante(p).bild('Baukasten: Fehler', p.fehler!, '#c4242a'),
+  text: (p) => `Ein Kollege hat diese Zeichnung gemacht. Der rote Rahmen ist falsch. Gemeint ist: ${variante(p).text}<br>Korrigiere den Rahmen.`,
+  asks: (p) => {
+    const v = variante(p);
+    return [{ kind: 'rahmen', k: 'Korrigiere den Toleranzindikator', soll: v.soll, start: p.fehler, hilfe: v.b.hilfe }];
+  },
+  tipps: (p) => [
+    'Vergleiche Feld für Feld: Symbol, ⌀, Wert, Bezug.',
+    'Der Wert im Rahmen ist die ganze Breite der Zone, nie ± die Hälfte.',
+    zeileWorte(variante(p).soll[0]),
+  ],
+  loesung: (p) => {
+    const v = variante(p);
+    const was: Record<string, string> = {
+      zone: 'Das ⌀ war falsch (zu viel oder zu wenig).',
+      bezug: 'Der Bezug war falsch (zu viel oder fehlend).',
+      symbol: 'Das Symbol war falsch.',
+      wert: 'Der Wert war halbiert. Im Rahmen steht die ganze Breite der Zone.',
+    };
+    return [was[p.art ?? 'wert'], zeileWorte(v.soll[0]), v.b.warum];
+  },
+  loesungsbild: (p) => variante(p).bild('Baukasten: Lösung', variante(p).soll),
+});
+
 export const AUFGABEN: Task[] = [
   ...AUFGABEN_DEF.map(rahmenAufgabe),
   ...SETZEN_DEF.map(setzenAufgabe),
@@ -955,5 +1064,6 @@ export const AUFGABEN: Task[] = [
   ...FEHLER_RAHMEN.map(fehlerRahmenAufgabe),
   ...FEHLER_ORT.map(fehlerOrtAufgabe),
   m1, m2, m3, m4,
+  z1, z2,
 ] as Task[];
 

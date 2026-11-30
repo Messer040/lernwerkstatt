@@ -63,8 +63,10 @@ export class Zeichnung {
   hilf(x1: number, y1: number, x2: number, y2: number) {
     this.linie(x1, y1, x2, y2, 1);
   }
+  /** Bezugsbuchstaben umbenennen (Baukasten: A → C usw.) */
+  umbenennen: Record<string, string> = {};
   bezug(x: number, y: number, b: string, dir: 'up' | 'down' | 'left' | 'right', len = 18) {
-    bezug(this.s, x * E, y * E, b, dir, len);
+    bezug(this.s, x * E, y * E, this.umbenennen[b] ?? b, dir, len);
   }
   ted(cx: number, cy: number, t: string) {
     tedMass(this.s, cx * E, cy * E, t);
