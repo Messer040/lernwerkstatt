@@ -83,6 +83,8 @@ export interface SetzenAsk {
   /** id des richtigen Orts */
   pfeil: string;
   bezuege: SetzenBezug[];
+  /** wird nach dem Abschluss gezeichnet (z. B. ausgefüllter Rahmen statt Platzhalter) */
+  fertig?: (g: SVGGElement) => void;
 }
 
 export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk;

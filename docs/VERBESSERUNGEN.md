@@ -26,8 +26,8 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [ ] **Bild w15 Position: Schrift klein** (S, 30.11.): Breites Bild mit TED-Kästchen, ⌀12 und Rahmen. Am Handy wirkt der Rahmen in der Lösung klein. Rahmen grösser oder Teil schmaler zeichnen.
 - [ ] **Alte Rahmen-Aufgaben k10h–k10w** (S, 30.11.): Sind jetzt als w1–w15 im neuen Format. Beim Umzug des Kapitels «Form und Lage» nicht doppelt übernehmen.
 
-- [ ] **Kombi-Aufgaben: Platzhalter nach dem Lösen füllen** (S, 30.11.): Bei s8/s9 bleibt im Setzen-Bild der gestrichelte Rahmen «?» stehen, auch wenn alles richtig ist. Schöner: dann den ausgefüllten Rahmen zeigen.
-- [ ] **Breite Teile im Setzen-Bild klein** (S, 30.11.): s7 (Welle mit zwei Lagersitzen) ist am Handy klein, Masszahlen ⌀20 kaum lesbar. Teil kürzer zeichnen oder Schrift grösser.
+- [x] **Kombi-Aufgaben: Platzhalter nach dem Lösen füllen** (S, 30.11., erledigt 30.11. mit `fertig` im Setzen-Ask): Bei s8/s9 bleibt im Setzen-Bild der gestrichelte Rahmen «?» stehen, auch wenn alles richtig ist. Schöner: dann den ausgefüllten Rahmen zeigen.
+- [x] **Breite Teile im Setzen-Bild klein** (S, 30.11., erledigt 30.11.: Welle w13/s7 kürzer gezeichnet): s7 (Welle mit zwei Lagersitzen) ist am Handy klein, Masszahlen ⌀20 kaum lesbar. Teil kürzer zeichnen oder Schrift grösser.
 
 ## Wichtig
 

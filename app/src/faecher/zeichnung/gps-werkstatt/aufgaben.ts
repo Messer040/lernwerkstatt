@@ -2,7 +2,7 @@
 // Übernommen und überarbeitet aus dem alten Trainer (k10h–k10w), dazu neue Aufgaben.
 import { task, type Familie, type Stufe, type Task } from '../../../core/types';
 import type { Ort } from '../../../core/gps';
-import { bezug as bezugZeichnen, hinweislinie, indikatorBreite } from '../../../core/draw/gps';
+import { bezug as bezugZeichnen, hinweislinie, indikator, indikatorBreite } from '../../../core/draw/gps';
 import { ARTEN, SYMBOLE, z, zeileText, type GtHilfe, type GtZeile } from '../../../core/gps';
 import { C, el } from '../../../core/draw/svg';
 import { Zeichnung } from './bilder';
@@ -264,15 +264,15 @@ const AUFGABEN_DEF: Def[] = [
     hilfe: { sym: 'Die Messuhr fährt die ganze Länge ab, nicht nur einen Querschnitt. Das ist der «grosse Bruder» des Rundlaufs.' },
     warum: 'Gesamtlauf ist eine Lauftoleranz. Die zwei Lagersitze bilden zusammen einen gemeinsamen Bezug. Er steht als «A-B» in einem einzigen Feld (Primär), nicht A und B getrennt.',
     bild(d, l) {
-      d.teil([[18, 36], [48, 36], [48, 28], [112, 28], [112, 36], [142, 36], [142, 52], [112, 52], [112, 60], [48, 60], [48, 52], [18, 52]]);
-      d.mitte(12, 44, 148, 44);
-      d.mass(33, 36, 33, 52, '⌀20');
-      d.bezug(33, 52, 'A', 'down', 6);
-      d.mass(127, 36, 127, 52, '⌀20');
-      d.bezug(127, 52, 'B', 'down', 6);
-      d.markiere(48, 28, 112, 28);
-      d.markiere(48, 60, 112, 60);
-      if (l) d.rahmen(28, 6, this.soll, [[[80, 0], [80, 28]]]);
+      d.teil([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
+      d.mitte(20, 44, 128, 44);
+      d.mass(34, 36, 34, 52, '⌀20');
+      d.bezug(34, 52, 'A', 'down', 6);
+      d.mass(114, 36, 114, 52, '⌀20');
+      d.bezug(114, 52, 'B', 'down', 6);
+      d.markiere(50, 28, 98, 28);
+      d.markiere(50, 60, 98, 60);
+      if (l) d.rahmen(26, 6, this.soll, [[[74, 0], [74, 28]]]);
     },
   },
   // ---- Mehr: gestapelt, Modifikator, drei Bezüge ----
@@ -348,10 +348,10 @@ const TEILE = {
     d.mass(45, 28, 45, 58, '⌀30');
   },
   gesamtlauf: (d: Zeichnung) => {
-    d.teil([[18, 36], [48, 36], [48, 28], [112, 28], [112, 36], [142, 36], [142, 52], [112, 52], [112, 60], [48, 60], [48, 52], [18, 52]]);
-    d.mitte(12, 44, 148, 44);
-    d.mass(33, 36, 33, 52, '⌀20');
-    d.mass(127, 36, 127, 52, '⌀20');
+    d.teil([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
+    d.mitte(20, 44, 128, 44);
+    d.mass(34, 36, 34, 52, '⌀20');
+    d.mass(114, 36, 114, 52, '⌀20');
   },
   nut: (d: Zeichnung) => {
     d.teil([[40, 38], [70, 38], [70, 48], [90, 48], [90, 38], [120, 38], [120, 64], [40, 64]]);
@@ -439,6 +439,7 @@ function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
         k: d.kombi ? '2. Pfeil und Bezug setzen' : bezuege.length ? 'Pfeil und Bezug setzen' : 'Pfeil setzen',
         basis: () => grund(d.title, !!d.kombi).s,
         vorschau, pfeilOrte, pfeil: d.pfeil, bezuege,
+        ...(d.kombi ? { fertig: (g: SVGGElement) => indikator(g, d.rahmen[0] * 4, d.rahmen[1] * 4, d.zeile) } : {}),
       },
     ],
     tipps: () => [
@@ -518,10 +519,10 @@ const SETZEN_DEF: SetzenDef[] = [
   {
     id: 's7', stufe: 3, title: 'Setzen: Gesamtlauf zu A-B', hoehe: 84, teil: 'gesamtlauf', rahmen: [26, 6],
     text: 'Die Mantelfläche des Mittelteils darf beim Drehen um die gemeinsame Achse der Lagersitze A und B höchstens 0,05 mm abweichen.',
-    zeile: [z('gesamtlauf', '0,05', ['A-B'])], markiere: (d) => { d.markiere(48, 28, 112, 28); d.markiere(48, 60, 112, 60); },
-    pfeilOrte: [['schulter', 48, 32, 'left', 'Das ist die Schulter am Absatz. Gesamtlauf gilt hier für die Mantelfläche.'], ['flaeche', 80, 28, 'up'], ['sitz', 132, 36, 'up', 'Das ist der Lagersitz B. Er ist Bezug, nicht toleriert.']],
-    bezugOrte: [['flaeche', 24, 52, 'down', 'So wäre die Mantelfläche des Lagersitzes der Bezug. Für seine Achse gehört das Dreieck an die Masslinie ⌀20.'], ['mass', 33, 52, 'down'], ['stirn', 18, 44, 'left', 'Das wäre die linke Stirnfläche.']],
-    bezug2: { name: 'B', richtig: 'mass', orte: [['mass', 127, 52, 'down'], ['mitte', 96, 60, 'down', 'Das ist der Mittelteil, also das tolerierte Element, nicht der Lagersitz B.'], ['flaeche', 136, 52, 'down', 'So wäre die Mantelfläche des Lagersitzes der Bezug. Für seine Achse gehört das Dreieck an die Masslinie ⌀20.']] },
+    zeile: [z('gesamtlauf', '0,05', ['A-B'])], markiere: (d) => { d.markiere(50, 28, 98, 28); d.markiere(50, 60, 98, 60); },
+    pfeilOrte: [['schulter', 50, 32, 'left', 'Das ist die Schulter am Absatz. Gesamtlauf gilt hier für die Mantelfläche.'], ['flaeche', 74, 28, 'up'], ['sitz', 110, 36, 'up', 'Das ist der Lagersitz B. Er ist Bezug, nicht toleriert.']],
+    bezugOrte: [['flaeche', 44, 52, 'down', 'So wäre die Mantelfläche des Lagersitzes der Bezug. Für seine Achse gehört das Dreieck an die Masslinie ⌀20.'], ['mass', 34, 52, 'down'], ['stirn', 26, 44, 'left', 'Das wäre die linke Stirnfläche.']],
+    bezug2: { name: 'B', richtig: 'mass', orte: [['mass', 114, 52, 'down'], ['mitte', 86, 60, 'down', 'Das ist der Mittelteil, also das tolerierte Element, nicht der Lagersitz B.'], ['flaeche', 104, 52, 'down', 'So wäre die Mantelfläche des Lagersitzes der Bezug. Für seine Achse gehört das Dreieck an die Masslinie ⌀20.']] },
     pfeil: 'flaeche', bezug: 'mass',
     warum: 'Pfeil auf die Mantelfläche des Mittelteils (Lauftoleranz gilt für die abgetastete Fläche). A und B sind die Achsen der Lagersitze: beide Dreiecke an die Masslinien ⌀20. Im Rahmen steht der gemeinsame Bezug A-B.',
   },

@@ -66,7 +66,10 @@ export function setzenFeld(a: SetzenAsk): SetzenFeld {
     dyn.replaceChildren();
     a.vorschau(dyn, pfeil, bezuege);
     ziele.replaceChildren();
-    if (gesperrt) return;
+    if (gesperrt) {
+      a.fertig?.(dyn);
+      return;
+    }
     const orte = modus < 0 ? a.pfeilOrte : a.bezuege[modus].orte;
     const gewaehlt = modus < 0 ? pfeil : bezuege[modus];
     orte.forEach((o, i) => {
