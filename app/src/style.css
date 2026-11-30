@@ -257,10 +257,13 @@ details.formeln[open] > summary::after { transform: rotate(225deg); }
 .antworten { display: grid; gap: 8px; margin-bottom: 16px; }
 .antwort { padding: 12px 14px; border-radius: var(--radius-card); background: var(--raised); }
 .antwort .label { display: block; font-weight: 500; margin-bottom: 8px; }
-.antwort.zahl { display: grid; grid-template-columns: minmax(3.5em, auto) minmax(0, 1fr); align-items: center; column-gap: 12px; padding: 8px 12px; }
+/* Label und Feld auf einer Zeile. Ist das Label lang, rutscht das Feld darunter (nie schmaler als 9em). */
+.antwort.zahl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; }
+.antwort.zahl .label { flex: 0 1 auto; min-width: 3.5em; }
+.antwort.zahl .feld { flex: 1 0 9em; }
 .antwort.zahl .label { margin: 0; font-size: 17px; }
 .antwort.zahl .label::after { content: ' ='; color: var(--muted); font-weight: 400; }
-.antwort.zahl .meldung { grid-column: 1 / -1; }
+.antwort.zahl .meldung { flex-basis: 100%; margin-top: 0; }
 .antwort.zahl .feld input { width: 100%; max-width: 11em; }
 sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .antwort.ok { background: var(--pill-positive-bg); color: var(--pill-positive-ink); }
