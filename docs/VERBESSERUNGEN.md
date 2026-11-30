@@ -150,6 +150,10 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 - [x] 19.11.2026: Vorschau «Weitere Aufgaben» unter der Formelkarte: zugeschnittene Bauteilbilder, Stufe, aktuelle Aufgabe markiert. Handy: waagrechter Streifen. Dabei behoben: rechte Spalte lief am Handy über den Rand.
 
+- [x] 30.11.2026: Kap. 7 «Bemassung» umgezogen (16 Aufgaben). Alte Frage «Teilungsmass nur bei Verwechslungsgefahr, Kreisteilung 2, 3, 4, 6, 8 eindeutig» nicht übernommen: Regel nicht sicher belegt.
+- [ ] **Bemassung: Kantensymbol ISO 13715 zeichnen** (S, 30.11.): Im Bild bm4 steht nur der Wert an der Hinweislinie, das Symbol fehlt. Symbol nach Normen-Auszug zeichnen, sobald die Seite vorliegt.
+- [ ] **Bemassung: Abstand der Masslinien** (S, 30.11.): Der alte Trainer nannte «im Kurs mindestens 15 mm». Neu steht nur der Richtwert etwa 10 mm. Mit Elias' Kursunterlage prüfen.
+- [ ] **Bemassung: Bild Teilung mit vielen Bohrungen** (S, 30.11.): Bei n = 17 ist das Bild breit und die Masszahl wirkt klein. Eventuell unterbrochene Darstellung (ISO 128) mit nur 4 Bohrungen.
 - [x] 30.11.2026: Fehler am Handy (Elias, Foto): Bei langen Bezeichnungen («b) Breite der Toleranzzone») war das Zahlenfeld nur noch ein Strich. Jetzt rutscht das Feld unter die Bezeichnung und ist mindestens 9em breit.
 - [x] 30.11.2026: Hell/Dunkel-Knopf oben rechts (Sonne/Mond). Start wie am Handy eingestellt. Nur diese Wahl wird im Browser gemerkt (`localStorage` «lw-modus»), sonst wird weiterhin nichts gespeichert. Das Zeichnungsblatt bleibt im dunklen Modus weiss. Startseite am Handy: ein Fach pro Zeile, damit «Maschinentechnik» nicht getrennt wird.
 - [x] 30.11.2026: Optik überarbeitet (Elias: «Startseite zu lang, Aufgabenseite unruhig»). Startseite: ein Feld pro Fach statt aller Kapitel, Kapitel über die Fachseite. Aufgabenseite: Indizes tiefgestellt (F_A → F mit tiefem A, Helfer `tiefstellen` in `dom.ts`, gilt für alle Seiten, nicht in SVG), Antwortzeile «F_A = [ ] kN» auf einer Zeile, «Prüfen» breit, darunter Tipp, Lösung, Neue Zahlen gleich gross, Untertitel nur noch Lernkarte, «Grösse = Zahl Einheit» bricht nicht um, Tippabzug mit Dezimalkomma.
