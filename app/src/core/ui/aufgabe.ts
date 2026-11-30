@@ -1,9 +1,10 @@
 // Aufgabenkarte: Bild, Text, Antwortfelder, Tipps, Prüfen, Lösung.
 import type { ChoiceAsk, NumAsk, Task } from '../types';
-import { pruefeRahmen } from '../gps';
+import { pruefeRahmen, pruefeSetzen } from '../gps';
+import { setzenFeld } from './setzen';
 import { rahmenDialog } from './rahmenDialog';
 import { FAMILIEN, STUFEN } from '../types';
-import { isChoice, isRahmen, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
+import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
 import { h } from './dom';
 
 export interface KartenOptionen {
@@ -62,6 +63,19 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         lesen.push(() => {
           const u = pruefeRahmen(d.wert(), a.soll, a.hilfe);
           if (fertig) d.sperren();
+          return u;
+        });
+      } else if (isSetzen(a)) {
+        const f = setzenFeld(a);
+        zeile.classList.add('rahmen');
+        zeile.append(h('div', { class: 'label', html: a.k }), f.el, meldung);
+        lesen.push(() => {
+          const w = f.wert();
+          const u = pruefeSetzen(w.pfeil, w.bezug, a);
+          if (fertig) {
+            if (!u.ok) f.zeigen();
+            f.sperren();
+          }
           return u;
         });
       } else if (isChoice(a)) {

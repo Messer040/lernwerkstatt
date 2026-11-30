@@ -1,5 +1,5 @@
 // Gemeinsames Datenmodell für alle Fächer.
-import type { GtHilfe, GtZeile } from './gps';
+import type { GtHilfe, GtZeile, Ort } from './gps';
 // Ein Fach hat Kapitel, ein Kapitel hat Lernkarten, eine Lernkarte hat Aufgaben.
 
 /** 1 = Verstehen, 2 = Anwenden, 3 = Meistern */
@@ -62,7 +62,24 @@ export interface RahmenAsk {
   hilfe?: GtHilfe;
 }
 
-export type Ask = NumAsk | ChoiceAsk | RahmenAsk;
+/** Pfeil der Hinweislinie und Bezugsdreieck im Bild setzen (Orte antippen). */
+export interface SetzenAsk {
+  kind: 'setzen';
+  k: string;
+  /** Bild ohne Pfeil und Bezug (mit Rahmen) */
+  basis: () => SVGSVGElement;
+  /** zeichnet die gewählten Orte in die Gruppe g */
+  vorschau: (g: SVGGElement, pfeil: Ort | null, bezug: Ort | null) => void;
+  pfeilOrte: Ort[];
+  bezugOrte: Ort[];
+  /** id des richtigen Orts */
+  pfeil: string;
+  bezug?: string;
+  /** Buchstabe des Bezugs, z. B. A */
+  bezugName?: string;
+}
+
+export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk;
 
 /** Typischer Fehlerwert: Wer genau diesen Wert eingibt, bekommt diese Meldung. */
 export interface Fehler {

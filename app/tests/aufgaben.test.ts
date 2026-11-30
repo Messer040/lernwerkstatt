@@ -1,8 +1,8 @@
 // Prüft jede Aufgabe aller Fächer mit vielen Zufallswerten.
 import { describe, expect, it } from 'vitest';
 import { FAECHER } from '../src/faecher';
-import { isChoice, isRahmen, pruefeAuswahl, pruefeZahl, TOL } from '../src/core/pruefen';
-import { leereZeile, pruefeRahmen, z } from '../src/core/gps';
+import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, TOL } from '../src/core/pruefen';
+import { leereZeile, pruefeRahmen, pruefeSetzen, z } from '../src/core/gps';
 import { fmt } from '../src/core/zahl';
 import { aufgabenKarte } from '../src/core/ui/aufgabe';
 import { note, waehleTest } from '../src/core/ui/seiten';
@@ -41,6 +41,19 @@ for (const fach of FAECHER) {
                 expect(u.msg).toMatch(/Toleranzwert/);
                 continue;
               }
+              if (isSetzen(a)) {
+                const ids = (o: { id: string }[]) => o.map((x) => x.id);
+                expect(ids(a.pfeilOrte), `${t.id}: richtiger Pfeil-Ort`).toContain(a.pfeil);
+                if (a.bezug) expect(ids(a.bezugOrte), `${t.id}: richtiger Bezug-Ort`).toContain(a.bezug);
+                expect(pruefeSetzen(a.pfeil, a.bezug ?? null, a).ok).toBe(true);
+                for (const o of a.pfeilOrte.filter((o) => o.id !== a.pfeil)) {
+                  expect(o.msg, `${t.id}: Meldung für ${o.id}`).toBeTruthy();
+                  expect(pruefeSetzen(o.id, a.bezug ?? null, a).ok).toBe(false);
+                }
+                for (const o of a.bezugOrte.filter((o) => o.id !== a.bezug)) expect(o.msg, `${t.id}: Meldung für Bezug ${o.id}`).toBeTruthy();
+                expect(a.basis()).toBeTruthy();
+                continue;
+              }
               if (isChoice(a)) {
                 expect(a.a).toBeGreaterThanOrEqual(0);
                 expect(a.a).toBeLessThan(a.opts.length);
@@ -57,7 +70,7 @@ for (const fach of FAECHER) {
             for (const fe of t.fehler?.(p) ?? []) {
               const a = asks[fe.ask];
               expect(a, `${t.id}: Fehler zeigt auf Teilfrage ${fe.ask}`).toBeDefined();
-              if (!a || isChoice(a) || isRahmen(a)) continue;
+              if (!a || isChoice(a) || isRahmen(a) || isSetzen(a)) continue;
               // Fehlwert darf nicht mit der richtigen Antwort zusammenfallen
               expect(Math.abs(fe.v - a.v) > Math.abs(a.v) * (a.tol ?? TOL), `${t.id}: Fehlwert ${fe.v} ≈ richtig ${a.v}`).toBe(true);
               const u = pruefeZahl(String(fe.v), a, [fe]);

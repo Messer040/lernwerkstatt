@@ -336,3 +336,11 @@ details.formeln[open] > summary::after { transform: rotate(225deg); }
 .gt-vorschau svg { display: block; max-width: 100%; height: auto; }
 .antwort.ok .gt, .antwort.nok .gt { color: var(--text); }
 .gt-tabelle [hidden] { display: none !important; }
+
+/* ---------- Pfeil und Bezug setzen ---------- */
+.setzen .optionen { margin-bottom: 8px; }
+.setzen-hinweis { font-size: 14px; color: var(--muted); margin-bottom: 6px; min-height: 18px; }
+.setzen-bild { background: #fff; border: 1px solid var(--control); border-radius: var(--radius-control); padding: 6px; }
+.setzen-bild svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.setzen-ziel { cursor: pointer; }
+.setzen-ziel:focus-visible circle:last-child { stroke-width: 3.5; }

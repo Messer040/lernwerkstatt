@@ -1,8 +1,10 @@
 // GPS-Werkstatt, Stufe 1: Toleranzindikator aus Text ausfüllen, mit dem Dialog wie in SolidWorks.
 // Übernommen und überarbeitet aus dem alten Trainer (k10h–k10w), dazu neue Aufgaben.
 import { task, type Familie, type Stufe, type Task } from '../../../core/types';
-import { ARTEN, SYMBOLE, z, type GtHilfe, type GtZeile } from '../../../core/gps';
-import { C } from '../../../core/draw/svg';
+import type { Ort } from '../../../core/gps';
+import { bezug as bezugZeichnen, hinweislinie, indikatorBreite } from '../../../core/draw/gps';
+import { ARTEN, SYMBOLE, z, zeileText, type GtHilfe, type GtZeile } from '../../../core/gps';
+import { C, el } from '../../../core/draw/svg';
 import { Zeichnung } from './bilder';
 
 interface Def {
@@ -224,17 +226,17 @@ const AUFGABEN_DEF: Def[] = [
   {
     id: 'w11', karte: 'ort', stufe: 2, familie: 'bild', title: 'Nut symmetrisch zur Platte', src: 'alter Trainer k10r, k10v',
     text: 'Die Mittelebene der Nut muss zwischen zwei Ebenen im Abstand 0,1 mm liegen. Die Ebenen liegen symmetrisch zur Mittelebene A der Platte (Breite 80).',
-    element: 'Mittelebene der Nut', soll: [z('symmetrie', '0,1', ['A'])], hoehe: 92,
-    warum: 'Symmetrie ist eine Ortstoleranz mit Bezug. Die Zone liegt zwischen zwei Ebenen, darum kein ⌀. Der Pfeil steht in Verlängerung der Masslinie 20, so ist die Mittelebene der Nut gemeint.',
+    element: 'Mittelebene der Nut', soll: [z('symmetrie', '0,1', ['A'])], hoehe: 96,
+    warum: 'Symmetrie ist eine Ortstoleranz mit Bezug. Die Zone liegt zwischen zwei Ebenen, darum kein ⌀. Der Pfeil steht in Verlängerung der Masslinie 20, so ist die Mittelebene der Nut gemeint. Das Bezugsdreieck sitzt am Ende der Masslinie 80, so ist die Mittelebene der Platte gemeint.',
     bild(d, l) {
       d.teil([[40, 38], [70, 38], [70, 48], [90, 48], [90, 38], [120, 38], [120, 64], [40, 64]]);
       d.mitte(80, 33, 80, 70);
       d.markiere(80, 34, 80, 50, true);
       d.hilf(70, 26, 70, 37); d.hilf(90, 26, 90, 37);
       d.mass(70, 28, 90, 28, '20');
-      d.hilf(40, 65, 40, 78); d.hilf(120, 65, 120, 78);
-      d.mass(40, 76, 120, 76, '80', { dx: -40 });
-      d.bezug(100, 76, 'A', 'down', 4);
+      d.hilf(40, 65, 40, 82); d.hilf(120, 65, 120, 82);
+      d.mass(40, 80, 120, 80, '80', { dx: -40 });
+      d.bezug(120, 80, 'A', 'down', 4);
       if (l) d.rahmen(104, 4, this.soll, [[[98, 0], [98, 28], [90, 28]]]);
     },
   },
@@ -316,4 +318,170 @@ const AUFGABEN_DEF: Def[] = [
   },
 ];
 
-export const AUFGABEN: Task[] = AUFGABEN_DEF.map(rahmenAufgabe);
+// ---------- Stufe 2: Pfeil und Bezug setzen ----------
+// Gleiche Bauteile wie oben, ohne Bezug und ohne Hinweislinie.
+const TEILE = {
+  platte: (d: Zeichnung) => platte(d),
+  platte4: (d: Zeichnung) => d.teil([[40, 40], [110, 40], [110, 58], [40, 58]]),
+  koax: (d: Zeichnung) => {
+    d.teil([[30, 30], [80, 30], [80, 38], [120, 38], [120, 52], [80, 52], [80, 60], [30, 60]]);
+    d.mitte(24, 45, 128, 45);
+    d.mass(45, 30, 45, 60, '⌀40');
+    d.mass(105, 38, 105, 52, '⌀20');
+  },
+  rundlauf: (d: Zeichnung) => {
+    d.teil([[25, 28], [75, 28], [75, 34], [125, 34], [125, 52], [75, 52], [75, 58], [25, 58]]);
+    d.mitte(19, 43, 131, 43);
+    d.mass(38, 28, 38, 58, '⌀30');
+    d.mass(115, 34, 115, 52, '⌀18');
+  },
+  bohrung: (d: Zeichnung) => {
+    d.schnitt([[30, 38], [70, 38], [70, 64], [30, 64]]);
+    d.schnitt([[90, 38], [130, 38], [130, 64], [90, 64]]);
+    d.mitte(80, 33, 80, 69);
+    d.hilf(70, 26, 70, 37); d.hilf(90, 26, 90, 37);
+    d.mass(70, 28, 90, 28, '⌀10');
+  },
+  nut: (d: Zeichnung) => {
+    d.teil([[40, 38], [70, 38], [70, 48], [90, 48], [90, 38], [120, 38], [120, 64], [40, 64]]);
+    d.mitte(80, 33, 80, 70);
+    d.hilf(70, 26, 70, 37); d.hilf(90, 26, 90, 37);
+    d.mass(70, 28, 90, 28, '20');
+    d.hilf(40, 65, 40, 82); d.hilf(120, 65, 120, 82);
+    d.mass(40, 80, 120, 80, '80', { dx: -40 });
+  },
+};
+
+type OrtE = [id: string, x: number, y: number, dir: Ort['dir'], msg?: string];
+const ort = ([id, x, y, dir, msg]: OrtE): Ort => ({ id, x: x * 4, y: y * 4, dir, msg });
+
+interface SetzenDef {
+  id: string;
+  stufe: Stufe;
+  title: string;
+  text: string;
+  zeile: GtZeile[];
+  rahmen: [number, number];
+  teil: keyof typeof TEILE;
+  markiere: (d: Zeichnung) => void;
+  pfeilOrte: OrtE[];
+  bezugOrte: OrtE[];
+  pfeil: string;
+  bezug?: string;
+  warum: string;
+  hoehe: number;
+}
+
+/** Hinweislinie vom Rahmen zum Ort. Liegt der Ort unter dem Rahmen, startet sie unten am Rahmen. */
+function leiter(g: SVGElement, fx: number, fy: number, zeilen: GtZeile[], o: Ort) {
+  const x = fx * 4, y = fy * 4, w = indikatorBreite(zeilen), ym = y + 15;
+  const knick = o.dir === 'left' ? o.x - 32 : o.dir === 'right' ? o.x + 32 : o.x;
+  const rest: [number, number][] = o.dir === 'up' ? [[o.x, o.y]] : [[knick, o.y], [o.x, o.y]];
+  if (knick <= x) hinweislinie(g, [[x, ym], [knick, ym], ...rest]);
+  else if (knick >= x + w) hinweislinie(g, [[x + w, ym], [knick, ym], ...rest]);
+  else hinweislinie(g, [[knick, y + zeilen.length * 30], ...rest]);
+}
+
+function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
+  const pfeilOrte = d.pfeilOrte.map(ort), bezugOrte = d.bezugOrte.map(ort);
+  const name = d.zeile[0].bezug[0] || undefined;
+  const vorschau = (g: SVGGElement, p: Ort | null, b: Ort | null) => {
+    if (p) leiter(g, d.rahmen[0], d.rahmen[1], d.zeile, p);
+    if (b) bezugZeichnen(g, b.x, b.y, name ?? 'A', b.dir, 10);
+  };
+  const grund = (titel: string) => {
+    const z_ = new Zeichnung(d.hoehe, titel);
+    TEILE[d.teil](z_);
+    d.markiere(z_);
+    z_.rahmen(d.rahmen[0], d.rahmen[1], d.zeile);
+    return z_;
+  };
+  return task({
+    id: d.id,
+    karte: 'setzen',
+    stufe: d.stufe,
+    familie: 'bild',
+    title: d.title,
+    gen: () => ({}),
+    text: () =>
+      `${d.text}<br>Der Rahmen ist schon ausgefüllt: <b>${zeileText(d.zeile[0])}</b>. ${d.bezug ? 'Setze den Pfeil und das Bezugsdreieck.' : 'Setze den Pfeil.'}<br><span style="color:${C.V}">Orange</span> = toleriertes Element.`,
+    asks: () => [{
+      kind: 'setzen', k: d.bezug ? 'Pfeil und Bezug setzen' : 'Pfeil setzen',
+      basis: () => grund(d.title).s, vorschau, pfeilOrte, bezugOrte, pfeil: d.pfeil, bezug: d.bezug, bezugName: name,
+    }],
+    tipps: () => [
+      'Fläche oder Achse? Bei einer Fläche zeigt der Pfeil deutlich neben die Masslinie. Bei einer Achse oder Mittelebene steht er in Verlängerung der Masslinie.',
+      'Für das Bezugsdreieck gilt dasselbe: Bezug ist eine Achse oder Mittelebene → Dreieck an die Masslinie. Bezug ist eine Fläche → Dreieck auf die Fläche.',
+      d.warum,
+    ],
+    loesung: () => [d.warum],
+    loesungsbild() {
+      const z_ = grund(`${d.title}: Lösung`);
+      const g = el('g', {});
+      vorschau(g, pfeilOrte.find((o) => o.id === d.pfeil) ?? null, bezugOrte.find((o) => o.id === d.bezug) ?? null);
+      z_.s.append(g);
+      return z_.s;
+    },
+  });
+}
+
+const FLAECHE_NICHT_ACHSE = 'So zeigt der Pfeil auf die Mantelfläche. Für die Achse gehört er in Verlängerung der Masslinie.';
+
+const SETZEN_DEF: SetzenDef[] = [
+  {
+    id: 's1', stufe: 1, title: 'Setzen: Ebenheit der Auflage', hoehe: 70, teil: 'platte', rahmen: [88, 14],
+    text: 'Die obere Auflagefläche muss eben sein.',
+    zeile: [z('ebenheit', '0,03')], markiere: (d) => d.markiere(35, 40, 125, 40),
+    pfeilOrte: [['seite-r', 125, 47, 'right', 'Das ist die rechte Seitenfläche.'], ['oben', 75, 40, 'up'], ['seite-l', 35, 47, 'left', 'Das ist die linke Seitenfläche.']],
+    bezugOrte: [], pfeil: 'oben',
+    warum: 'Der Pfeil steht senkrecht auf der tolerierten Fläche, hier oben. Ebenheit ist eine Formtoleranz: kein Bezugsdreieck.',
+  },
+  {
+    id: 's2', stufe: 2, title: 'Setzen: Parallelität', hoehe: 80, teil: 'platte4', rahmen: [90, 16],
+    text: 'Die obere Fläche muss parallel zur Unterseite A sein.',
+    zeile: [z('parallelitaet', '0,04', ['A'])], markiere: (d) => d.markiere(40, 40, 110, 40),
+    pfeilOrte: [['oben', 75, 40, 'up'], ['seite-r', 110, 49, 'right', 'Das ist die rechte Seitenfläche.'], ['seite-l', 40, 49, 'left', 'Das ist die linke Seitenfläche.']],
+    bezugOrte: [['oben', 58, 40, 'up', 'Die obere Fläche ist das tolerierte Element. Der Bezug A ist die Unterseite.'], ['unten', 75, 58, 'down']],
+    pfeil: 'oben', bezug: 'unten',
+    warum: 'Pfeil auf die obere Fläche (toleriertes Element), Bezugsdreieck A auf die Unterseite. Beides sind Flächen: deutlich weg von Masslinien.',
+  },
+  {
+    id: 's3', stufe: 2, title: 'Setzen: Koaxialität', hoehe: 82, teil: 'koax', rahmen: [56, 6],
+    text: 'Die Achse des Zapfens ⌀20 muss koaxial zur Achse A des dicken Teils ⌀40 sein.',
+    zeile: [z('koaxialitaet', '0,02', ['A'], { zone: '⌀' })], markiere: (d) => d.markiere(80, 45, 124, 45, true),
+    pfeilOrte: [['flaeche', 94, 38, 'up', FLAECHE_NICHT_ACHSE], ['stirn', 120, 45, 'right', 'Das ist die Stirnfläche des Zapfens, nicht seine Achse.'], ['mass', 105, 38, 'up']],
+    bezugOrte: [['mass', 45, 60, 'down'], ['flaeche', 64, 60, 'down', 'So wäre die Mantelfläche des dicken Teils der Bezug. Für seine Achse gehört das Dreieck an die Masslinie ⌀40.'], ['stirn', 30, 45, 'left', 'Das wäre die linke Stirnfläche.']],
+    pfeil: 'mass', bezug: 'mass',
+    warum: 'Toleriert ist eine Achse: Der Pfeil steht in Verlängerung der Masslinie ⌀20. Der Bezug ist auch eine Achse: Das Dreieck sitzt am Ende der Masslinie ⌀40.',
+  },
+  {
+    id: 's4', stufe: 2, title: 'Setzen: Rundlauf', hoehe: 82, teil: 'rundlauf', rahmen: [48, 6],
+    text: 'Die Mantelfläche des Zapfens darf beim Drehen um die Achse A des dicken Teils höchstens 0,03 mm schlagen.',
+    zeile: [z('lauf', '0,03', ['A'])], markiere: (d) => { d.markiere(75, 34, 125, 34); d.markiere(75, 52, 125, 52); },
+    pfeilOrte: [['mass', 115, 34, 'up', 'In Verlängerung der Masslinie gilt der Pfeil für die Achse. Rundlauf misst die Messuhr aber auf der Mantelfläche.'], ['flaeche', 96, 34, 'up'], ['stirn', 125, 43, 'right', 'Das wäre die Stirnfläche. Dort misst man Planlauf, nicht Rundlauf.']],
+    bezugOrte: [['flaeche', 58, 58, 'down', 'So wäre die Mantelfläche der Bezug. Die Drehachse als Bezug: Dreieck an die Masslinie ⌀30.'], ['stirn', 25, 43, 'left', 'Das wäre die linke Stirnfläche.'], ['mass', 38, 58, 'down']],
+    pfeil: 'flaeche', bezug: 'mass',
+    warum: 'Rundlauf gilt für die Fläche, die man abtastet: Pfeil auf die Mantelfläche, deutlich neben der Masslinie. Der Bezug ist die Drehachse: Dreieck an die Masslinie ⌀30.',
+  },
+  {
+    id: 's5', stufe: 2, title: 'Setzen: Bohrung senkrecht', hoehe: 82, teil: 'bohrung', rahmen: [62, 4],
+    text: 'Die Achse der Bohrung ⌀10 muss senkrecht zur Unterseite A stehen.',
+    zeile: [z('rechtwinkligkeit', '0,05', ['A'], { zone: '⌀' })], markiere: (d) => d.markiere(80, 36, 80, 66, true),
+    pfeilOrte: [['oben', 112, 38, 'up', 'Das ist die Oberseite der Platte, nicht die Achse der Bohrung.'], ['mass', 90, 28, 'right'], ['seite', 30, 51, 'left', 'Das ist die linke Seitenfläche der Platte.']],
+    bezugOrte: [['unten', 112, 64, 'down'], ['oben', 118, 38, 'up', 'Das ist die Oberseite. Gefordert ist die Unterseite A.'], ['seite', 130, 51, 'right', 'Das ist die rechte Seitenfläche.']],
+    pfeil: 'mass', bezug: 'unten',
+    warum: 'Toleriert ist die Achse der Bohrung: Pfeil auf das Ende der Masslinie ⌀10. Der Bezug A ist eine Fläche, die Unterseite: Dreieck direkt darauf.',
+  },
+  {
+    id: 's6', stufe: 2, title: 'Setzen: Symmetrie der Nut', hoehe: 96, teil: 'nut', rahmen: [104, 4],
+    text: 'Die Mittelebene der Nut muss symmetrisch zur Mittelebene A der Platte liegen.',
+    zeile: [z('symmetrie', '0,1', ['A'])], markiere: (d) => d.markiere(80, 34, 80, 50, true),
+    pfeilOrte: [['grund', 86, 48, 'up', 'Das ist der Nutgrund, eine Fläche. Für die Mittelebene gehört der Pfeil in Verlängerung der Masslinie 20.'], ['mass', 90, 28, 'right'], ['oben', 112, 38, 'up', 'Das ist die Oberseite der Platte.']],
+    bezugOrte: [['unten', 60, 64, 'down', 'So wäre die Unterseite der Bezug, nicht die Mittelebene. Für die Mittelebene gehört das Dreieck an die Masslinie 80.'], ['seite', 40, 51, 'left', 'Das wäre die linke Seitenfläche, nicht die Mittelebene.'], ['mass', 120, 80, 'down']],
+    pfeil: 'mass', bezug: 'mass',
+    warum: 'Mittelebenen erkennt man an der Masslinie: Pfeil in Verlängerung der Masslinie 20 (Nut), Bezugsdreieck am Ende der Masslinie 80 (Platte).',
+  },
+];
+
+export const AUFGABEN: Task[] = [...AUFGABEN_DEF.map(rahmenAufgabe), ...SETZEN_DEF.map(setzenAufgabe)];
+
