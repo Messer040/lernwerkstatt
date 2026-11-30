@@ -1,6 +1,7 @@
 // GPS-Werkstatt, Stufe 1: Toleranzindikator aus Text ausfüllen, mit dem Dialog wie in SolidWorks.
 // Übernommen und überarbeitet aus dem alten Trainer (k10h–k10w), dazu neue Aufgaben.
 import { task, type Familie, type Stufe, type Task } from '../../../core/types';
+import { pick } from '../../../core/zahl';
 import type { Ort } from '../../../core/gps';
 import { bezug as bezugZeichnen, hinweislinie, indikator, indikatorBreite } from '../../../core/draw/gps';
 import { ARTEN, SYMBOLE, z, zeileText, type GtHilfe, type GtZeile } from '../../../core/gps';
@@ -737,11 +738,222 @@ function fehlerOrtAufgabe(f: FehlerOrtDef): Task<Record<string, never>> {
   });
 }
 
+// ---------- Stufe 6: Prüfen mit der Messuhr ----------
+const hs = (n: number) => (n === 0 ? '0,00' : `${n > 0 ? '+' : '−'}0,${String(Math.abs(n)).padStart(2, '0')}`);
+const mmTxt = (n: number) => `0,${String(n).padStart(2, '0')}`;
+const zufall = (lo: number, hi: number) => lo + Math.floor(Math.random() * (hi - lo + 1));
+/** Messwerte in Hundertstel mm: erster Wert 0 (Uhr genullt), Spannweite genau `spann`. */
+function messreihe(n: number, spann: number): number[] {
+  const lo = -zufall(0, spann);
+  const w = [0];
+  for (let i = 1; i < n; i++) w.push(zufall(lo, lo + spann));
+  // Spannweite erzwingen: ein Wert unten, einer oben
+  const i1 = zufall(1, n - 1);
+  let i2 = zufall(1, n - 1);
+  if (i2 === i1) i2 = i1 === n - 1 ? 1 : i1 + 1;
+  w[i1] = lo; w[i2] = lo + spann;
+  if (lo === 0) w[i1] = 0;
+  return w;
+}
+const tabelle = (kopf: (string | number)[], zeilen: (string | number)[][]) =>
+  `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const urteilOpts = ['Gut: innerhalb der Toleranz', 'Ausschuss: über der Toleranz', 'Nacharbeit: genau an der Grenze'];
+const urteilWhy = (gut: boolean, spann: number, tol: number) => [
+  gut ? undefined : `${mmTxt(spann)} mm ist grösser als ${mmTxt(tol)} mm.`,
+  gut ? `${mmTxt(spann)} mm ist nicht grösser als ${mmTxt(tol)} mm.` : undefined,
+  'Genau an der Grenze ist noch gut. Die Toleranz gilt einschliesslich.',
+];
+
+interface PParallel { w: number[]; tol: number }
+const m1 = task<PParallel>({
+  id: 'm1', karte: 'pruefen', stufe: 2, familie: 'bild', title: 'Prüfen: Parallelität',
+  gen() {
+    const tol = pick([4, 5, 6]);
+    const spann = Math.random() < 0.6 ? zufall(tol - 3, tol) : zufall(tol + 1, tol + 3);
+    return { w: messreihe(5, spann), tol };
+  },
+  draw(p) {
+    const d = new Zeichnung(100, 'Prüfen: Parallelität');
+    d.messtisch(20, 140, 78, 'Messtisch = Bezug A');
+    d.teil([[30, 62], [110, 62], [110, 78], [30, 78]]);
+    [38, 54, 70, 86, 102].forEach((x, i) => d.stelle(x, 70, i + 1));
+    const imax = p.w.indexOf(Math.max(...p.w));
+    d.messuhr([38, 54, 70, 86, 102][imax], 62, Math.max(...p.w) / 100, 78, 126);
+    d.rahmen(4, 2, [z('parallelitaet', mmTxt(p.tol), ['A'])]);
+    return d.s;
+  },
+  text: (p) =>
+    `Die Platte liegt mit der Unterseite A auf dem Messtisch. Die Messuhr steht auf Stelle 1 auf 0. Dann fährst du über die ganze Oberseite. Gefordert: Parallelität ${mmTxt(p.tol)} mm zu A.` +
+    tabelle(['Stelle', 'Anzeige in mm'], p.w.map((x, i) => [i + 1, hs(x)])),
+  asks(p) {
+    const spann = Math.max(...p.w) - Math.min(...p.w), gut = spann <= p.tol;
+    return [
+      { k: 'Parallelitätsabweichung', unit: 'mm', v: spann / 100 },
+      { kind: 'choice', k: 'Ist die Platte gut?', opts: urteilOpts, a: gut ? 0 : 1, why: urteilWhy(gut, spann, p.tol) },
+    ];
+  },
+  tipps: (p) => [
+    'Die Abweichung ist der Unterschied zwischen dem grössten und dem kleinsten Wert der Uhr.',
+    `Grösster Wert ${hs(Math.max(...p.w))}, kleinster Wert ${hs(Math.min(...p.w))}.`,
+    `${hs(Math.max(...p.w))} − (${hs(Math.min(...p.w))}) = ${mmTxt(Math.max(...p.w) - Math.min(...p.w))} mm`,
+  ],
+  loesung: (p) => {
+    const mx = Math.max(...p.w), mn = Math.min(...p.w), sp = mx - mn;
+    return [
+      `Grösster Wert: ${hs(mx)} mm. Kleinster Wert: ${hs(mn)} mm.`,
+      `Abweichung = grösster − kleinster Wert = ${mmTxt(sp)} mm.`,
+      sp <= p.tol ? `${mmTxt(sp)} mm ≤ ${mmTxt(p.tol)} mm: Die Platte ist gut.` : `${mmTxt(sp)} mm > ${mmTxt(p.tol)} mm: Die Platte ist Ausschuss.`,
+      'Das Vorzeichen spielt keine Rolle. Zählt nur die Spannweite der Anzeige.',
+    ];
+  },
+});
+
+const m2 = task<Record<string, never>>({
+  id: 'm2', karte: 'pruefen', stufe: 3, familie: 'begruenden', title: 'Prüfen: Parallelität oder Ebenheit?',
+  gen: () => ({}),
+  draw() {
+    const d = new Zeichnung(100, 'Parallelität oder Ebenheit');
+    d.messtisch(20, 140, 78, 'Messtisch = Bezug A');
+    d.teil([[30, 62], [110, 62], [110, 78], [30, 78]]);
+    d.messuhr(70, 62, 0.04, 78, 126);
+    return d.s;
+  },
+  text: () =>
+    'Eine Platte liegt mit der Unterseite A auf dem Messtisch. Du fährst mit der Messuhr über die ganze Oberseite. Die Anzeige schwankt um 0,04 mm (grösster minus kleinster Wert).',
+  asks: () => [{
+    kind: 'choice', k: 'Was weisst du jetzt sicher über die Oberseite?',
+    opts: [
+      'Ebenheit genau 0,04 mm, Parallelität unbekannt',
+      'Parallelität 0,04 mm, Ebenheit höchstens 0,04 mm',
+      'Parallelität 0,02 mm, weil man ± rechnet',
+      'Parallelität und Ebenheit genau 0,04 mm',
+    ],
+    a: 1,
+    why: [
+      'Die Uhr misst den Abstand zum Tisch, also zu A. Das ist Parallelität.',
+      undefined,
+      'Die Toleranzzone ist die ganze Breite, nicht ± die Hälfte.',
+      'Eine schiefe, aber ganz ebene Platte zeigt auch 0,04 mm. Die Ebenheit kann also kleiner sein.',
+    ],
+  }],
+  tipps: () => [
+    'Wovon misst die Uhr den Abstand? Vom Messtisch, also von A.',
+    'Eine Platte kann ganz eben, aber schief sein. Was zeigt die Uhr dann?',
+    'Parallelität enthält die Ebenheit: Ist die Fläche parallel in 0,04 mm, ist sie auch eben in 0,04 mm. Umgekehrt nicht.',
+  ],
+  loesung: () => [
+    'Die Uhr misst den Abstand der Oberseite zum Tisch (Bezug A). Die Spannweite ist die Parallelitätsabweichung: 0,04 mm.',
+    'Ebenheit ist eine Formtoleranz ohne Bezug. Eine schiefe, aber ebene Fläche hat Ebenheit 0 und trotzdem Parallelität 0,04.',
+    'Darum: Ebenheit ≤ Parallelität. Für eine echte Ebenheitsmessung muss man die Schräge herausrechnen oder das Teil ausrichten.',
+  ],
+});
+
+interface PRund { w: number[]; tol: number }
+const m3 = task<PRund>({
+  id: 'm3', karte: 'pruefen', stufe: 2, familie: 'bild', title: 'Prüfen: Rundlauf',
+  gen() {
+    const tol = pick([2, 3, 4]);
+    const spann = Math.random() < 0.6 ? zufall(Math.max(1, tol - 2), tol) : zufall(tol + 1, tol + 2);
+    return { w: messreihe(8, spann), tol };
+  },
+  draw(p) {
+    const d = new Zeichnung(104, 'Prüfen: Rundlauf');
+    d.messtisch(10, 150, 84);
+    TEILE.rundlauf(d);
+    d.prisma(30, 50, 58, 84);
+    d.messuhr(100, 34, Math.max(...p.w) / 100, 84, 140);
+    d.notiz(56, 72, 'Teil drehen ↻');
+    d.rahmen(4, 4, [z('lauf', mmTxt(p.tol), ['A'])]);
+    return d.s;
+  },
+  text: (p) =>
+    `Die Welle liegt mit dem dicken Teil (Achse A) im Prisma. Die Uhr steht auf dem Zapfen. Du drehst die Welle einmal ganz. Die Uhr wird bei 0° auf 0 gestellt. Gefordert: Rundlauf ${mmTxt(p.tol)} mm zu A.` +
+    tabelle(['Winkel', 'Anzeige in mm'], p.w.map((x, i) => [`${i * 45}°`, hs(x)])),
+  asks(p) {
+    const spann = Math.max(...p.w) - Math.min(...p.w), gut = spann <= p.tol;
+    return [
+      { k: 'Rundlaufabweichung', unit: 'mm', v: spann / 100 },
+      { kind: 'choice', k: 'Ist die Welle gut?', opts: urteilOpts, a: gut ? 0 : 1, why: urteilWhy(gut, spann, p.tol) },
+    ];
+  },
+  tipps: (p) => [
+    'Rundlauf = grösster minus kleinster Ausschlag während einer Umdrehung.',
+    `Grösster Wert ${hs(Math.max(...p.w))}, kleinster Wert ${hs(Math.min(...p.w))}.`,
+    `${hs(Math.max(...p.w))} − (${hs(Math.min(...p.w))}) = ${mmTxt(Math.max(...p.w) - Math.min(...p.w))} mm`,
+  ],
+  loesung: (p) => {
+    const sp = Math.max(...p.w) - Math.min(...p.w);
+    return [
+      `Spannweite in einer Umdrehung: ${hs(Math.max(...p.w))} − (${hs(Math.min(...p.w))}) = ${mmTxt(sp)} mm.`,
+      sp <= p.tol ? `${mmTxt(sp)} mm ≤ ${mmTxt(p.tol)} mm: gut.` : `${mmTxt(sp)} mm > ${mmTxt(p.tol)} mm: Ausschuss.`,
+      'Die Uhr misst Rundheit und Lage zur Achse A zusammen. Darum ist Rundlauf eine gute Prüfung für drehende Teile.',
+    ];
+  },
+});
+
+interface PGesamt { w: number[][]; tol: number }
+const m4 = task<PGesamt>({
+  id: 'm4', karte: 'pruefen', stufe: 3, familie: 'kette', title: 'Prüfen: Rundlauf oder Gesamtlauf?',
+  gen() {
+    const tol = pick([5, 6]);
+    // drei Stellen, je eine Umdrehung; die Stellen sind gegeneinander verschoben (Welle leicht konisch)
+    const w = [0, 1, 2].map((i) => {
+      const r = messreihe(4, zufall(1, 3));
+      const off = i === 0 ? 0 : zufall(-2, 3) * i;
+      return r.map((x) => x + off);
+    });
+    return { w, tol };
+  },
+  draw() {
+    const d = new Zeichnung(104, 'Prüfen: Gesamtlauf');
+    d.messtisch(10, 150, 84);
+    TEILE.gesamtlauf(d);
+    d.prisma(28, 44, 52, 84);
+    d.prisma(104, 120, 52, 84);
+    [58, 74, 90].forEach((x, i) => d.stelle(x, 66, i + 1));
+    d.messuhr(74, 28, 0.02, 84, 138);
+    d.notiz(56, 78, 'Teil drehen ↻');
+    return d.s;
+  },
+  text: (p) =>
+    `Die Welle liegt mit den Lagersitzen A und B in zwei Prismen. Du misst an drei Stellen des Mittelteils, an jeder Stelle eine ganze Umdrehung. Die Uhr bleibt dabei auf derselben Nullstellung.` +
+    tabelle(['Stelle', '0°', '90°', '180°', '270°'], p.w.map((r, i) => [i + 1, ...r.map(hs)])),
+  asks(p) {
+    const rund = Math.max(...p.w.map((r) => Math.max(...r) - Math.min(...r)));
+    const alle = p.w.flat();
+    const ges = Math.max(...alle) - Math.min(...alle);
+    return [
+      { k: 'a) Rundlauf (grösster Wert einer Stelle)', unit: 'mm', v: rund / 100 },
+      { k: 'b) Gesamtlauf (alle Stellen zusammen)', unit: 'mm', v: ges / 100 },
+      {
+        kind: 'choice', k: `c) Die Zeichnung verlangt Gesamtlauf ${mmTxt(p.tol)} A-B. Ist die Welle gut?`, opts: urteilOpts,
+        a: ges <= p.tol ? 0 : 1, why: urteilWhy(ges <= p.tol, ges, p.tol),
+      },
+    ];
+  },
+  tipps: () => [
+    'Rundlauf: an jeder Stelle einzeln grösster minus kleinster Wert. Dann den grössten dieser drei nehmen.',
+    'Gesamtlauf: alle zwölf Werte zusammen. Grösster minus kleinster Wert über die ganze Länge.',
+    'Gesamtlauf ist immer mindestens so gross wie der Rundlauf. Er merkt auch, wenn die Welle konisch oder krumm ist.',
+  ],
+  loesung: (p) => {
+    const sp = p.w.map((r) => Math.max(...r) - Math.min(...r));
+    const alle = p.w.flat();
+    const ges = Math.max(...alle) - Math.min(...alle);
+    return [
+      `Spannweite pro Stelle: ${sp.map((x, i) => `Stelle ${i + 1}: ${mmTxt(x)}`).join(', ')} mm. Rundlauf = grösster davon = ${mmTxt(Math.max(...sp))} mm.`,
+      `Alle Werte: grösster ${hs(Math.max(...alle))}, kleinster ${hs(Math.min(...alle))}. Gesamtlauf = ${mmTxt(ges)} mm.`,
+      ges <= p.tol ? `${mmTxt(ges)} mm ≤ ${mmTxt(p.tol)} mm: gut.` : `${mmTxt(ges)} mm > ${mmTxt(p.tol)} mm: Ausschuss, auch wenn jede Stelle für sich gut rund läuft.`,
+    ];
+  },
+});
+
 export const AUFGABEN: Task[] = [
   ...AUFGABEN_DEF.map(rahmenAufgabe),
   ...SETZEN_DEF.map(setzenAufgabe),
   ...LESEN_DEF.map(lesenAufgabe),
   ...FEHLER_RAHMEN.map(fehlerRahmenAufgabe),
   ...FEHLER_ORT.map(fehlerOrtAufgabe),
-];
+  m1, m2, m3, m4,
+] as Task[];
 

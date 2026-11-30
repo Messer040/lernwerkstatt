@@ -93,6 +93,46 @@ export class Zeichnung {
     this.s.append(el('rect', { x: fx * E, y: fy * E, width: w, height: hh, fill: '#fff', stroke: C.GRAU, 'stroke-width': 1.3, 'stroke-dasharray': '5 3' }));
     txt(this.s, fx * E + w / 2, fy * E + hh / 2 + 6, '?', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 18 });
   }
+  /** Messtisch (Granitplatte) von x0 bis x1, Oberkante y. */
+  messtisch(x0: number, x1: number, y: number, t = 'Messtisch') {
+    this.s.append(el('rect', { x: x0 * E, y: y * E, width: (x1 - x0) * E, height: 7 * E, fill: '#d9dde3', stroke: C.INK, 'stroke-width': 1.6 }));
+    txt(this.s, ((x0 + x1) / 2) * E, (y + 5) * E, t, { 'text-anchor': 'middle', 'font-size': 13, fill: C.GRAU });
+  }
+  /** Prisma (V-Block) unter einer Welle: Seitenansicht als Block, Welle liegt oben auf. */
+  prisma(x0: number, x1: number, yOben: number, yTisch: number) {
+    this.s.append(el('polygon', { points: pt([[x0, yOben], [x1, yOben], [x1 + 2, yTisch], [x0 - 2, yTisch]]), fill: '#c9ced6', stroke: C.INK, 'stroke-width': 1.6 }));
+    txt(this.s, ((x0 + x1) / 2) * E, ((yOben + yTisch) / 2 + 1.2) * E, 'Prisma', { 'text-anchor': 'middle', 'font-size': 12, fill: C.INK });
+  }
+  /**
+   * Messuhr mit Stativ. Taster berührt (x, y) von oben. 1 Umdrehung = 1 mm, Teilung 0,01 mm.
+   * wert = Anzeige in mm (Zeiger), fuss = Höhe des Tisches, staenderX = Lage des Stativs (neben dem Teil).
+   */
+  messuhr(x: number, y: number, wert: number, fuss: number, staenderX: number, farbe: string = C.M) {
+    const cx = x * E, cy = (y - 17) * E, r = 8 * E;
+    const sx = staenderX * E;
+    // Stativ
+    this.s.append(el('polyline', { points: `${cx},${cy - r - 6} ${cx},${cy - r - 14} ${sx},${cy - r - 14} ${sx},${fuss * E}`, fill: 'none', stroke: C.GRAU, 'stroke-width': 4, 'stroke-linejoin': 'round' }));
+    this.s.append(el('rect', { x: sx - 14, y: fuss * E - 8, width: 28, height: 8, fill: C.GRAU }));
+    // Taster
+    this.s.append(el('line', { x1: cx, y1: cy + r, x2: cx, y2: y * E - 3, stroke: C.INK, 'stroke-width': 2.4 }));
+    this.s.append(el('circle', { cx, cy: y * E - 3, r: 3, fill: C.INK }));
+    // Zifferblatt
+    this.s.append(el('circle', { cx, cy, r, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+    for (let i = 0; i < 50; i++) {
+      const a = (i / 50) * 2 * Math.PI, l = i % 5 === 0 ? 7 : 3.5;
+      this.s.append(el('line', { x1: cx + Math.sin(a) * (r - 2), y1: cy - Math.cos(a) * (r - 2), x2: cx + Math.sin(a) * (r - 2 - l), y2: cy - Math.cos(a) * (r - 2 - l), stroke: C.INK, 'stroke-width': i % 5 === 0 ? 1.3 : 0.7 }));
+    }
+    txt(this.s, cx, cy - r + 19, '0', { 'text-anchor': 'middle', 'font-size': 10, fill: C.INK });
+    // 1 Umdrehung = 1 mm: der Zeiger zeigt Hundertstel
+    const a = ((((wert * 100) % 100) + 100) % 100) / 100 * 2 * Math.PI;
+    this.s.append(el('line', { x1: cx, y1: cy, x2: cx + Math.sin(a) * (r - 8), y2: cy - Math.cos(a) * (r - 8), stroke: farbe, 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+    this.s.append(el('circle', { cx, cy, r: 3, fill: farbe }));
+  }
+  /** Nummer einer Messstelle (Kreis mit Zahl) */
+  stelle(x: number, y: number, n: number | string) {
+    this.s.append(el('circle', { cx: x * E, cy: y * E, r: 9, fill: '#fff', stroke: C.L, 'stroke-width': 1.4 }));
+    txt(this.s, x * E, y * E + 4.5, String(n), { 'text-anchor': 'middle', 'font-size': 12, fill: C.L });
+  }
   /** Rahmen direkt unter einer Masszahl (für Bohrungsachsen). */
   rahmenUnter(fx: number, fy: number, zeilen: GtZeile[]) {
     indikator(this.s, fx * E, fy * E, zeilen);

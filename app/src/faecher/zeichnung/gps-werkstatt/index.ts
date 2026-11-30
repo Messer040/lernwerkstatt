@@ -24,6 +24,7 @@ export const gpsWerkstatt: Kapitel = {
     { id: 'setzen', title: 'Pfeil und Bezug setzen', ziel: 'Du setzt den Pfeil auf die Fläche oder in Verlängerung der Masslinie und das Bezugsdreieck an die richtige Stelle.', hilfreich: ['richtung'] },
     { id: 'lesen', title: 'Rahmen lesen', ziel: 'Du liest einen fertigen Toleranzindikator: Was ist toleriert, wie sieht die Zone aus, wie wird geprüft?', hilfreich: ['setzen'] },
     { id: 'fehler', title: 'Fehler finden', ziel: 'Du findest Fehler in fremden Zeichnungen: falsches Symbol, fehlender Bezug, ⌀ zu viel oder zu wenig, Pfeil oder Dreieck am falschen Ort.', hilfreich: ['lesen'] },
+    { id: 'pruefen', title: 'Prüfen mit der Messuhr', ziel: 'Du wertest Messuhr-Anzeigen aus und entscheidest: gut oder Ausschuss. Du unterscheidest Rundlauf und Gesamtlauf.', hilfreich: ['lesen'] },
     { id: 'mehr', title: 'Gestapelt, Modifikator, drei Bezüge', ziel: 'Du füllst zusammengesetzte Rahmen aus, setzt (M) und ordnest Primär, Sekundär, Tertiär.', hilfreich: ['ort'] },
   ],
   aufgaben: AUFGABEN,
