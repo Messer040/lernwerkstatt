@@ -281,3 +281,58 @@ details.formeln[open] > summary::after { transform: rotate(225deg); }
 .wissen-eintrag h3 { margin: 0 0 6px; font-size: 16px; }
 .wissen-eintrag p { margin: 4px 0; }
 .wissen-eintrag .meta { color: var(--muted); font-size: 14px; font-weight: 400; }
+
+/* ---------- Dialog «Form- und Lagetoleranz» (wie SolidWorks) ---------- */
+.antwort.rahmen { padding: 12px 10px; }
+.gt { background: var(--surface); color: var(--text); border: 1px solid var(--control); border-radius: var(--radius-control); padding: 10px; max-width: 520px; }
+.gt-kopf { font-size: 13px; font-weight: 600; padding: 2px 8px 6px; border-bottom: 1px solid var(--border); margin: -2px -2px 8px; }
+.gt-leiste { display: flex; flex-wrap: wrap; gap: 4px; }
+.gt-mod {
+  min-width: 34px; height: 34px; padding: 0 4px; display: inline-grid; place-items: center;
+  border: 1px solid var(--control); border-radius: 4px; background: var(--raised); color: var(--text);
+  font: 600 15px var(--font); cursor: pointer;
+}
+.gt-mod[aria-pressed='true'] { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.gt-mod[disabled] { opacity: 0.35; cursor: default; }
+.gt-aktiv { font-size: 12px; color: var(--muted); min-height: 16px; margin: 4px 0 2px; }
+.gt-tabelle-huelle { position: relative; }
+.gt-tabelle { display: grid; grid-template-columns: 54px minmax(96px, 1.6fr) repeat(3, minmax(40px, 1fr)); gap: 6px; align-items: center; }
+.gt-th { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gt-sym {
+  height: 44px; display: flex; align-items: center; justify-content: center; gap: 2px;
+  border: 1px solid var(--control); border-radius: 4px; background: var(--surface); color: var(--text); cursor: pointer; padding: 0 2px;
+}
+.gt-sym .gt-pfeil { font-size: 11px; color: var(--muted); }
+.gt-sym .gt-leer { color: var(--muted); font-size: 18px; width: 26px; }
+.gt-tol {
+  height: 44px; display: flex; align-items: center; gap: 2px; padding: 0 6px; min-width: 0;
+  border: 1px solid var(--control); border-radius: 4px; background: var(--surface); cursor: text;
+}
+.gt-tol:focus-within, .gt-bezug:focus { outline: 2px solid var(--text); outline-offset: 0; }
+.gt-zone { font-size: 17px; font-weight: 500; }
+.gt-zone:empty { display: none; }
+.gt-tol input { flex: 1; min-width: 32px; width: 100%; border: 0; background: none; color: var(--text); font: 17px var(--font); outline: none; padding: 0; font-variant-numeric: tabular-nums; }
+.gt-mods { display: flex; gap: 1px; }
+.gt-chip { border: 0; background: none; padding: 0; color: var(--text); cursor: pointer; display: grid; }
+.gt-bezug {
+  height: 44px; width: 100%; min-width: 0; text-align: center; padding: 0 2px; box-sizing: border-box;
+  border: 1px solid var(--control); border-radius: 4px; background: var(--surface); color: var(--text); font: 17px var(--font); outline: none;
+}
+.gt-aktiv-zeile.gt-sym, .gt-aktiv-zeile.gt-tol, .gt-aktiv-zeile.gt-bezug { border-color: var(--text); }
+.gt-auswahl {
+  position: absolute; z-index: 5; display: grid; grid-template-columns: repeat(4, 46px); gap: 4px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--text); border-radius: 6px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+}
+.gt-auswahl[hidden] { display: none; }
+.gt-kachel {
+  width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 4px;
+  background: var(--surface); color: var(--text); cursor: pointer; font-size: 18px;
+}
+.gt-kachel:hover, .gt-kachel:focus-visible { border-color: var(--text); background: var(--raised); }
+.gt-auswahl-name { grid-column: 1 / -1; font-size: 12px; color: var(--muted); padding: 2px 2px 0; }
+.gt-zweite { display: flex; align-items: center; gap: 8px; margin: 10px 0 8px; font-size: 14px; cursor: pointer; }
+.gt-zweite input { width: 20px; height: 20px; margin: 0; }
+.gt-vorschau { margin-top: 4px; min-height: 46px; padding: 10px; background: #e9e8e0; border: 1px solid var(--control); border-radius: 4px; overflow-x: auto; }
+.gt-vorschau svg { display: block; max-width: 100%; height: auto; }
+.antwort.ok .gt, .antwort.nok .gt { color: var(--text); }
+.gt-tabelle [hidden] { display: none !important; }

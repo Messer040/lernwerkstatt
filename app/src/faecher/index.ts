@@ -22,6 +22,7 @@ import { zahnrad } from './maschinen/zahnrad';
 import { getriebearten } from './maschinen/getriebearten';
 import { uebersetzung } from './maschinen/uebersetzung';
 import { gpsGrundsaetze, gpsVertieft } from './zeichnung/gps-grundsaetze';
+import { gpsWerkstatt } from './zeichnung/gps-werkstatt';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 
 export const FAECHER: Fach[] = [
@@ -47,8 +48,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
-    kurz: 'ISO GPS: Grundsätze, Grössenmass',
-    kapitel: [gpsGrundsaetze, gpsVertieft],
+    kurz: 'ISO GPS: Grundsätze, Grössenmass, Rahmen ausfüllen',
+    kapitel: [gpsGrundsaetze, gpsVertieft, gpsWerkstatt],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)', 'Bezüge und Bezugssysteme', 'Geometrische Tolerierung', 'Oberflächenbeschaffenheit'],
     wissen: WISSEN_ZEICHNUNG,
   },

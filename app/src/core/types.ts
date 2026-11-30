@@ -1,4 +1,5 @@
 // Gemeinsames Datenmodell für alle Fächer.
+import type { GtHilfe, GtZeile } from './gps';
 // Ein Fach hat Kapitel, ein Kapitel hat Lernkarten, eine Lernkarte hat Aufgaben.
 
 /** 1 = Verstehen, 2 = Anwenden, 3 = Meistern */
@@ -49,7 +50,19 @@ export interface ChoiceAsk {
   why?: (string | undefined)[];
 }
 
-export type Ask = NumAsk | ChoiceAsk;
+/** Toleranzindikator ausfüllen (Dialog wie in SolidWorks). */
+export interface RahmenAsk {
+  kind: 'rahmen';
+  k: string;
+  /** richtige Zeilen, von oben nach unten */
+  soll: GtZeile[];
+  /** Startwerte im Dialog (z. B. bei «Fehler finden») */
+  start?: GtZeile[];
+  /** eigene Rückmeldungen pro Feld */
+  hilfe?: GtHilfe;
+}
+
+export type Ask = NumAsk | ChoiceAsk | RahmenAsk;
 
 /** Typischer Fehlerwert: Wer genau diesen Wert eingibt, bekommt diese Meldung. */
 export interface Fehler {

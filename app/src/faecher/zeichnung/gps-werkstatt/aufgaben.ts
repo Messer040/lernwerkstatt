@@ -1,0 +1,319 @@
+// GPS-Werkstatt, Stufe 1: Toleranzindikator aus Text ausfüllen, mit dem Dialog wie in SolidWorks.
+// Übernommen und überarbeitet aus dem alten Trainer (k10h–k10w), dazu neue Aufgaben.
+import { task, type Familie, type Stufe, type Task } from '../../../core/types';
+import { ARTEN, SYMBOLE, z, type GtHilfe, type GtZeile } from '../../../core/gps';
+import { C } from '../../../core/draw/svg';
+import { Zeichnung } from './bilder';
+
+interface Def {
+  id: string;
+  karte: string;
+  stufe: Stufe;
+  familie: Familie;
+  title: string;
+  src?: string;
+  text: string;
+  /** Name des tolerierten Elements */
+  element: string;
+  soll: GtZeile[];
+  start?: GtZeile[];
+  hilfe?: GtHilfe;
+  /** Begründung in eigenen Worten */
+  warum: string;
+  /** Teil zeichnen; mit `loesung` auch Rahmen und Hinweislinie */
+  bild(d: Zeichnung, loesung: boolean): void;
+  hoehe: number;
+}
+
+const zeileWorte = (r: GtZeile) => {
+  const s = r.sym ? SYMBOLE[r.sym] : null;
+  const b = r.bezug.filter(Boolean);
+  return [
+    s ? `Symbol: <b>${s.n}</b> (${ARTEN[s.art]}).` : '',
+    `Toleranz 1: <b>${r.zone}${r.wert}</b>${r.mod.map((m) => ` (${m})`).join('')}.`,
+    b.length ? `Bezug: <b>${b.join(' | ')}</b>${b.length > 1 ? ' (Primär, Sekundär, Tertiär)' : ''}.` : 'Kein Bezug.',
+  ].filter(Boolean).join(' ');
+};
+
+function rahmenAufgabe(d: Def): Task<Record<string, never>> {
+  const s0 = d.soll[0].sym ? SYMBOLE[d.soll[0].sym] : null;
+  return task({
+    id: d.id,
+    karte: d.karte,
+    stufe: d.stufe,
+    familie: d.familie,
+    title: d.title,
+    src: d.src,
+    gen: () => ({}),
+    draw() {
+      const z_ = new Zeichnung(d.hoehe, d.title);
+      d.bild(z_, false);
+      return z_.s;
+    },
+    text: () => `${d.text}<br><span style="color:${C.V}">Orange</span> = ${d.element}.`,
+    asks: () => [{ kind: 'rahmen', k: d.start ? 'Korrigiere den Toleranzindikator' : 'Fülle den Toleranzindikator aus', soll: d.soll, start: d.start, hilfe: d.hilfe }],
+    tipps: () => [
+      'Frage dich zuerst: Geht es um Form, Richtung, Ort oder Lauf? Formtoleranzen haben nie einen Bezug.',
+      s0
+        ? `Gesucht ist eine ${ARTEN[s0.art]}. Ist das tolerierte Element eine Achse? Dann ist die Zone ein Zylinder und es braucht ⌀.`
+        : 'Lies den Text Satz für Satz: Was ist toleriert, wie gross ist die Zone, wozu gilt sie?',
+      ...d.soll.map((r, i) => (d.soll.length > 1 ? `Zeile ${i + 1}: ` : '') + zeileWorte(r)),
+    ],
+    loesung: () => [...d.soll.map((r, i) => (d.soll.length > 1 ? `Zeile ${i + 1}: ` : '') + zeileWorte(r)), d.warum],
+    loesungsbild() {
+      const z_ = new Zeichnung(d.hoehe, `${d.title}: Lösung`);
+      d.bild(z_, true);
+      return z_.s;
+    },
+  });
+}
+
+// ---------- Bauteile ----------
+const platte = (d: Zeichnung, x0 = 35, x1 = 125) => {
+  d.teil([[x0, 40], [x1, 40], [x1, 55], [x0, 55]]);
+};
+
+const AUFGABEN_DEF: Def[] = [
+  // ---- Form ----
+  {
+    id: 'w1', karte: 'form', stufe: 1, familie: 'bild', title: 'Auflageplatte eben', src: 'alter Trainer k10o',
+    text: 'Die Auflagefläche oben auf der Platte muss zwischen zwei parallelen Ebenen im Abstand 0,03 mm liegen. Die Lage zu anderen Flächen spielt keine Rolle.',
+    element: 'Auflagefläche oben', soll: [z('ebenheit', '0,03')], hoehe: 70,
+    warum: 'Ebenheit ist eine Formtoleranz. Formtoleranzen haben nie einen Bezug. Eine Fläche ist toleriert, die Zone liegt zwischen zwei Ebenen: kein ⌀.',
+    bild(d, l) {
+      platte(d);
+      d.markiere(35, 40, 125, 40);
+      if (l) d.rahmen(88, 14, this.soll, [[[75, 0], [75, 40]]]);
+    },
+  },
+  {
+    id: 'w2', karte: 'form', stufe: 2, familie: 'bild', title: 'Bolzen: Zylinderform',
+    text: 'Die ganze Mantelfläche des Bolzens muss zwischen zwei koaxialen Zylindern liegen. Ihr radialer Abstand ist 0,02 mm. Die Lage zu anderen Flächen spielt keine Rolle.',
+    element: 'Mantelfläche', soll: [z('zylinderform', '0,02')], hoehe: 70,
+    hilfe: { zone: 'Kein ⌀: Die Zone liegt zwischen zwei koaxialen Zylindern. Der Wert ist ihr radialer Abstand, kein Durchmesser.' },
+    warum: 'Zylinderform (Zylindrizität) ist eine Formtoleranz, also ohne Bezug. Die Zone ist ein Raum zwischen zwei Zylindern, darum steht kein ⌀ vor dem Wert.',
+    bild(d, l) {
+      d.teil([[30, 32], [130, 32], [130, 56], [30, 56]]);
+      d.mitte(24, 44, 136, 44);
+      d.mass(45, 32, 45, 56, '⌀24');
+      d.markiere(30, 32, 130, 32);
+      d.markiere(30, 56, 130, 56);
+      if (l) d.rahmen(62, 8, this.soll, [[[100, 0], [100, 32]]]);
+    },
+  },
+  {
+    id: 'w3', karte: 'form', stufe: 2, familie: 'fehler', title: 'Fehler finden: Ebenheit',
+    text: 'Ein Kollege hat den Rahmen so ausgefüllt (oben in der Zeichnung). Gemeint ist: Die Auflagefläche muss zwischen zwei parallelen Ebenen im Abstand 0,03 mm liegen, egal wie sie zur Unterseite steht. Korrigiere den Rahmen.',
+    element: 'Auflagefläche oben',
+    start: [z('ebenheit', '0,03', ['A'], { zone: '⌀' })],
+    soll: [z('ebenheit', '0,03')], hoehe: 80,
+    warum: 'Zwei Fehler: Formtoleranzen haben nie einen Bezug, also weg mit A. Und die Zone liegt zwischen zwei Ebenen, nicht in einem Zylinder, also kein ⌀.',
+    bild(d, l) {
+      platte(d);
+      d.bezug(80, 55, 'A', 'down', 10);
+      d.markiere(35, 40, 125, 40);
+      d.rahmen(88, 14, l ? this.soll : this.start!, [[[75, 0], [75, 40]]], l ? C.INK : '#c4242a');
+      if (!l) d.notiz(88, 11, 'Kollege:');
+    },
+  },
+  // ---- Richtung ----
+  {
+    id: 'w4', karte: 'richtung', stufe: 1, familie: 'bild', title: 'Obere Fläche parallel', src: 'alter Trainer k10h, k10u',
+    text: 'Die obere Fläche muss zwischen zwei Ebenen im Abstand 0,04 mm liegen. Die Ebenen sind parallel zur Unterseite A.',
+    element: 'obere Fläche', soll: [z('parallelitaet', '0,04', ['A'])], hoehe: 80,
+    warum: 'Parallelität ist eine Richtungstoleranz. Sie braucht immer einen Bezug. Eine Fläche ist toleriert, darum kein ⌀.',
+    bild(d, l) {
+      d.teil([[40, 40], [110, 40], [110, 58], [40, 58]]);
+      d.bezug(75, 58, 'A', 'down', 10);
+      d.markiere(40, 40, 110, 40);
+      if (l) d.rahmen(90, 16, this.soll, [[[75, 0], [75, 40]]]);
+    },
+  },
+  {
+    id: 'w5', karte: 'richtung', stufe: 2, familie: 'bild', title: 'U-Profil: Seitenflächen rechtwinklig', src: 'alter Trainer k10i',
+    text: 'Beide äusseren Seitenflächen des U-Profils müssen je zwischen zwei Ebenen im Abstand 0,15 mm liegen. Die Ebenen stehen senkrecht zum Boden A. Ein einziger Rahmen gilt für beide Flächen.',
+    element: 'äussere Seitenflächen', soll: [z('rechtwinkligkeit', '0,15', ['A'])], hoehe: 86,
+    warum: 'Rechtwinkligkeit ist eine Richtungstoleranz mit Bezug. Ein Rahmen darf mit zwei Hinweislinien zwei Flächen tolerieren. Flächen: kein ⌀.',
+    bild(d, l) {
+      d.teil([[50, 26], [60, 26], [60, 54], [100, 54], [100, 26], [110, 26], [110, 64], [50, 64]]);
+      d.bezug(80, 64, 'A', 'down', 10);
+      d.markiere(50, 26, 50, 64);
+      d.markiere(110, 26, 110, 64);
+      if (l) d.rahmen(62, 6, this.soll, [[[42, 0], [42, 40], [50, 40]], [[118, 0], [118, 40], [110, 40]]]);
+    },
+  },
+  {
+    id: 'w6', karte: 'richtung', stufe: 2, familie: 'bild', title: 'Schräge Fläche 45°', src: 'alter Trainer k10j',
+    text: 'Die schräge Fläche muss zwischen zwei parallelen Ebenen im Abstand 0,05 mm liegen. Die Ebenen sind um 45° zur Unterseite A geneigt. Der Winkel 45° ist theoretisch exakt (im Kästchen).',
+    element: 'schräge Fläche', soll: [z('neigung', '0,05', ['A'])], hoehe: 80,
+    hilfe: { sym: 'Die Fläche steht weder parallel noch senkrecht zu A, sondern schräg. Dafür gibt es ein eigenes Richtungssymbol.' },
+    warum: 'Neigung ist eine Richtungstoleranz. Der Winkel steht als theoretisch exaktes Mass im Kästchen, nicht im Rahmen.',
+    bild(d, l) {
+      d.teil([[40, 64], [124, 64], [124, 34], [70, 34]]);
+      d.bezug(104, 64, 'A', 'down', 10);
+      d.markiere(40, 64, 70, 34);
+      d.bogen(40, 64, 18, 0, 45);
+      d.ted(66, 58, '45°');
+      if (l) d.rahmen(14, 10, this.soll, [[[46, 0], [46, 39], [55, 48]]]);
+    },
+  },
+  {
+    id: 'w7', karte: 'richtung', stufe: 2, familie: 'bild', title: 'Bohrung senkrecht zur Unterseite', src: 'alter Trainer k10q, k10t',
+    text: 'Die Achse der Bohrung muss in einem Zylinder ⌀0,05 mm liegen. Dieser Zylinder steht senkrecht zur Unterseite A der Platte.',
+    element: 'Achse der Bohrung', soll: [z('rechtwinkligkeit', '0,05', ['A'], { zone: '⌀' })], hoehe: 82,
+    warum: 'Rechtwinkligkeit ist eine Richtungstoleranz. Toleriert ist eine Achse, die Zone ist ein Zylinder: ⌀ vor dem Wert. Die Hinweislinie endet in Verlängerung der Masslinie ⌀10, so gilt sie für die Achse.',
+    bild(d, l) {
+      d.schnitt([[30, 38], [70, 38], [70, 64], [30, 64]]);
+      d.schnitt([[90, 38], [130, 38], [130, 64], [90, 64]]);
+      d.mitte(80, 33, 80, 69);
+      d.markiere(80, 36, 80, 66, true);
+      d.hilf(70, 26, 70, 37); d.hilf(90, 26, 90, 37);
+      d.mass(70, 28, 90, 28, '⌀10');
+      d.bezug(110, 64, 'A', 'down', 10);
+      if (l) d.rahmen(64, 4, this.soll, [[[108, 0], [108, 28], [90, 28]]]);
+    },
+  },
+  {
+    id: 'w8', karte: 'richtung', stufe: 2, familie: 'bild', title: 'Stirnfläche senkrecht zur Achse', src: 'alter Trainer k10w',
+    text: 'Die rechte Stirnfläche der Welle muss zwischen zwei Ebenen im Abstand 0,04 mm liegen. Die Ebenen stehen senkrecht zur Achse A der Welle.',
+    element: 'rechte Stirnfläche', soll: [z('rechtwinkligkeit', '0,04', ['A'])], hoehe: 80,
+    hilfe: { sym: 'Es geht um die Richtung der Fläche zur Achse (senkrecht). Eine Lauftoleranz bräuchte im Text «beim Drehen».' },
+    warum: 'Rechtwinkligkeit einer Fläche zu einer Achse. Die Zone liegt zwischen zwei Ebenen, darum kein ⌀. Der Bezug A sitzt in Verlängerung der Masslinie ⌀30, so ist die Achse gemeint.',
+    bild(d, l) {
+      d.teil([[30, 28], [120, 28], [120, 58], [30, 58]]);
+      d.mitte(24, 43, 132, 43);
+      d.mass(45, 28, 45, 58, '⌀30');
+      d.bezug(45, 58, 'A', 'down', 6);
+      d.markiere(120, 28, 120, 58);
+      if (l) d.rahmen(74, 6, this.soll, [[[134, 0], [134, 36], [120, 36]]]);
+    },
+  },
+  // ---- Ort und Lauf ----
+  {
+    id: 'w9', karte: 'ort', stufe: 2, familie: 'bild', title: 'Absatzwelle: Zapfen koaxial', src: 'alter Trainer k10p',
+    text: 'Die Achse des dünnen Zapfens muss in einem Zylinder ⌀0,02 mm liegen. Die Achse dieses Zylinders ist die Achse A des dicken Wellenteils.',
+    element: 'Achse des Zapfens', soll: [z('koaxialitaet', '0,02', ['A'], { zone: '⌀' })], hoehe: 82,
+    warum: 'Koaxialität ist eine Ortstoleranz. Toleriert ist eine Achse, die Zone ist ein Zylinder: ⌀ vor dem Wert. Der Pfeil steht in Verlängerung der Masslinie ⌀20, so gilt er für die Achse und nicht für die Mantelfläche.',
+    bild(d, l) {
+      d.teil([[30, 30], [80, 30], [80, 38], [120, 38], [120, 52], [80, 52], [80, 60], [30, 60]]);
+      d.mitte(24, 45, 128, 45);
+      d.markiere(80, 45, 124, 45, true);
+      d.mass(45, 30, 45, 60, '⌀40');
+      d.bezug(45, 60, 'A', 'down', 6);
+      d.mass(105, 38, 105, 52, '⌀20');
+      if (l) d.rahmen(56, 6, this.soll, [[[105, 0], [105, 38]]]);
+    },
+  },
+  {
+    id: 'w10', karte: 'ort', stufe: 2, familie: 'fehler', title: 'Fehler finden: Koaxialität',
+    text: 'Der Rahmen oben in der Zeichnung ist falsch ausgefüllt. Gemeint ist: Die Achse des Zapfens liegt in einem Zylinder ⌀0,02 mm um die Achse A. Korrigiere den Rahmen.',
+    element: 'Achse des Zapfens',
+    start: [z('koaxialitaet', '0,02')],
+    soll: [z('koaxialitaet', '0,02', ['A'], { zone: '⌀' })], hoehe: 82,
+    warum: 'Zwei Fehler: Koaxialität braucht immer einen Bezug (A). Und die Zone um eine Achse ist ein Zylinder, also ⌀ vor dem Wert.',
+    bild(d, l) {
+      d.teil([[30, 30], [80, 30], [80, 38], [120, 38], [120, 52], [80, 52], [80, 60], [30, 60]]);
+      d.mitte(24, 45, 128, 45);
+      d.markiere(80, 45, 124, 45, true);
+      d.mass(45, 30, 45, 60, '⌀40');
+      d.bezug(45, 60, 'A', 'down', 6);
+      d.mass(105, 38, 105, 52, '⌀20');
+      d.rahmen(62, 6, l ? this.soll : this.start!, [[[105, 0], [105, 38]]], l ? C.INK : '#c4242a');
+    },
+  },
+  {
+    id: 'w11', karte: 'ort', stufe: 2, familie: 'bild', title: 'Nut symmetrisch zur Platte', src: 'alter Trainer k10r, k10v',
+    text: 'Die Mittelebene der Nut muss zwischen zwei Ebenen im Abstand 0,1 mm liegen. Die Ebenen liegen symmetrisch zur Mittelebene A der Platte (Breite 80).',
+    element: 'Mittelebene der Nut', soll: [z('symmetrie', '0,1', ['A'])], hoehe: 92,
+    warum: 'Symmetrie ist eine Ortstoleranz mit Bezug. Die Zone liegt zwischen zwei Ebenen, darum kein ⌀. Der Pfeil steht in Verlängerung der Masslinie 20, so ist die Mittelebene der Nut gemeint.',
+    bild(d, l) {
+      d.teil([[40, 38], [70, 38], [70, 48], [90, 48], [90, 38], [120, 38], [120, 64], [40, 64]]);
+      d.mitte(80, 33, 80, 70);
+      d.markiere(80, 34, 80, 50, true);
+      d.hilf(70, 26, 70, 37); d.hilf(90, 26, 90, 37);
+      d.mass(70, 28, 90, 28, '20');
+      d.hilf(40, 65, 40, 78); d.hilf(120, 65, 120, 78);
+      d.mass(40, 76, 120, 76, '80', { dx: -40 });
+      d.bezug(100, 76, 'A', 'down', 4);
+      if (l) d.rahmen(104, 4, this.soll, [[[98, 0], [98, 28], [90, 28]]]);
+    },
+  },
+  {
+    id: 'w12', karte: 'ort', stufe: 2, familie: 'bild', title: 'Rundlauf am Zapfen', src: 'alter Trainer k10s',
+    text: 'Die Mantelfläche des dünnen Zapfens darf beim Drehen um die Achse A höchstens 0,03 mm schlagen. Die Achse A ist die Achse des dicken Wellenteils.',
+    element: 'Mantelfläche des Zapfens', soll: [z('lauf', '0,03', ['A'])], hoehe: 82,
+    hilfe: { sym: '«Beim Drehen» heisst: Man misst mit der Messuhr am drehenden Teil. Das ist eine Lauftoleranz. Hier wird an einer Stelle gemessen, nicht über die ganze Länge.' },
+    warum: 'Rundlauf ist eine Lauftoleranz mit Bezugsachse. Die Zone liegt in jedem Querschnitt zwischen zwei Kreisen, darum kein ⌀. Der Pfeil zeigt auf die Mantelfläche, nicht auf die Masslinie.',
+    bild(d, l) {
+      d.teil([[25, 28], [75, 28], [75, 34], [125, 34], [125, 52], [75, 52], [75, 58], [25, 58]]);
+      d.mitte(19, 43, 131, 43);
+      d.mass(38, 28, 38, 58, '⌀30');
+      d.bezug(38, 58, 'A', 'down', 6);
+      d.mass(115, 34, 115, 52, '⌀18');
+      d.markiere(75, 34, 125, 34);
+      d.markiere(75, 52, 125, 52);
+      if (l) d.rahmen(48, 6, this.soll, [[[98, 0], [98, 34]]]);
+    },
+  },
+  {
+    id: 'w13', karte: 'ort', stufe: 3, familie: 'bild', title: 'Gesamtlauf zwischen zwei Lagersitzen',
+    text: 'Die Mantelfläche des Mittelteils darf beim Drehen um die gemeinsame Achse der beiden Lagersitze A und B höchstens 0,05 mm abweichen. Die Messuhr fährt dabei die ganze Länge ab.',
+    element: 'Mantelfläche des Mittelteils', soll: [z('gesamtlauf', '0,05', ['A-B'])], hoehe: 84,
+    hilfe: { sym: 'Die Messuhr fährt die ganze Länge ab, nicht nur einen Querschnitt. Das ist der «grosse Bruder» des Rundlaufs.' },
+    warum: 'Gesamtlauf ist eine Lauftoleranz. Die zwei Lagersitze bilden zusammen einen gemeinsamen Bezug. Er steht als «A-B» in einem einzigen Feld (Primär), nicht A und B getrennt.',
+    bild(d, l) {
+      d.teil([[18, 36], [48, 36], [48, 28], [112, 28], [112, 36], [142, 36], [142, 52], [112, 52], [112, 60], [48, 60], [48, 52], [18, 52]]);
+      d.mitte(12, 44, 148, 44);
+      d.mass(33, 36, 33, 52, '⌀20');
+      d.bezug(33, 52, 'A', 'down', 6);
+      d.mass(127, 36, 127, 52, '⌀20');
+      d.bezug(127, 52, 'B', 'down', 6);
+      d.markiere(48, 28, 112, 28);
+      d.markiere(48, 60, 112, 60);
+      if (l) d.rahmen(28, 6, this.soll, [[[80, 0], [80, 28]]]);
+    },
+  },
+  // ---- Mehr: gestapelt, Modifikator, drei Bezüge ----
+  {
+    id: 'w14', karte: 'mehr', stufe: 3, familie: 'kette', title: 'Zwei Anforderungen an eine Fläche',
+    text: 'Die obere Fläche muss zwischen zwei Ebenen im Abstand 0,05 mm liegen, die parallel zur Unterseite A sind. Zusätzlich muss sie für sich allein in 0,02 mm eben sein. Setze beides in einen zusammengesetzten Rahmen (2. Zeile).',
+    element: 'obere Fläche', soll: [z('parallelitaet', '0,05', ['A']), z('ebenheit', '0,02')], hoehe: 86,
+    warum: 'Zwei Indikatoren werden gestapelt. Oben steht die grössere Toleranz (Parallelität 0,05 zu A), unten die kleinere (Ebenheit 0,02, ohne Bezug). Die Ebenheit muss kleiner sein, sonst bringt sie nichts: Die Parallelität begrenzt die Form schon.',
+    bild(d, l) {
+      platte(d, 30, 125);
+      d.bezug(55, 55, 'A', 'down', 10);
+      d.markiere(30, 40, 125, 40);
+      if (l) d.rahmen(84, 8, this.soll, [[[72, 0], [72, 40]]]);
+    },
+  },
+  {
+    id: 'w15', karte: 'mehr', stufe: 3, familie: 'bild', title: 'Bohrung für einen Bolzen: Position',
+    text: 'Die Achse der Bohrung ⌀12 muss in einem Zylinder ⌀0,1 mm um ihre theoretisch genaue Lage liegen (Masse im Kästchen). Weil ein Bolzen hindurch muss, gilt die Toleranz mit Maximum-Material-Bedingung. Bezüge: zuerst die Unterseite A (Auflage), dann die Kante B, dann die Kante C.',
+    element: 'Achse der Bohrung', soll: [z('position', '0,1', ['A', 'B', 'C'], { zone: '⌀', mod: ['M'] })], hoehe: 90,
+    hilfe: { bezug: 'Die Bezüge stehen in der Reihenfolge der Auflage: A (3 Punkte), B (2 Punkte), C (1 Punkt).' },
+    warum: 'Position ist eine Ortstoleranz. Achse = zylindrische Zone, also ⌀. (M) steht direkt hinter dem Wert. Die Bezüge stehen in der Reihenfolge Primär A, Sekundär B, Tertiär C. Der Rahmen steht unter der Masszahl ⌀12, so gilt er für die Achse.',
+    bild(d, l) {
+      d.teil([[30, 20], [130, 20], [130, 70], [30, 70]]);
+      d.kreis(70, 45, 6);
+      d.mitte(60, 45, 80, 45); d.mitte(70, 35, 70, 55);
+      // theoretisch exakte Masse
+      d.hilf(70, 52, 70, 80); d.hilf(30, 71, 30, 80); d.hilf(22, 70, 29, 70);
+      d.mass(30, 78, 70, 78, '');
+      d.ted(50, 78, '40');
+      d.hilf(63, 45, 22, 45);
+      d.mass(24, 45, 24, 70, '');
+      d.ted(24, 57.5, '25');
+      // Bohrungsmass: Masslinie schräg durch die Mitte, Absatz nach rechts
+      const k = 6 * Math.SQRT1_2;
+      d.pfeilLinie([[70 - k, 45 + k], [88, 27], [112, 27]]);
+      d.notiz(90, 25.5, '⌀12');
+      d.markiere(70, 39, 70, 51, true);
+      d.bezug(30, 30, 'B', 'left', 8);
+      d.bezug(110, 70, 'C', 'down', 6);
+      d.notiz(96, 66, 'A = Unterseite');
+      if (l) d.rahmenUnter(88, 28, this.soll);
+    },
+  },
+];
+
+export const AUFGABEN: Task[] = AUFGABEN_DEF.map(rahmenAufgabe);

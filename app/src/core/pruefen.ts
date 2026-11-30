@@ -1,5 +1,5 @@
 // Antworten prüfen und passende Rückmeldung finden.
-import type { Ask, ChoiceAsk, Fehler, NumAsk } from './types';
+import type { Ask, ChoiceAsk, Fehler, NumAsk, RahmenAsk } from './types';
 import { parseZahl } from './zahl';
 
 export const TOL = 0.015;
@@ -12,6 +12,7 @@ const nah = (x: number, v: number, tol: number) =>
   v === 0 ? Math.abs(x) < 1e-6 : Math.abs(x - v) <= Math.abs(v) * tol;
 
 export const isChoice = (a: Ask): a is ChoiceAsk => a.kind === 'choice';
+export const isRahmen = (a: Ask): a is RahmenAsk => a.kind === 'rahmen';
 
 /** Prüft eine Zahlenantwort. fehler = typische Fehlwerte für genau diese Teilfrage. */
 export function pruefeZahl(eingabe: string, a: NumAsk, fehler: Fehler[] = []): Urteil {

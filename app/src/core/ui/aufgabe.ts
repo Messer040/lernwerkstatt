@@ -1,7 +1,9 @@
 // Aufgabenkarte: Bild, Text, Antwortfelder, Tipps, Prüfen, Lösung.
 import type { ChoiceAsk, NumAsk, Task } from '../types';
+import { pruefeRahmen } from '../gps';
+import { rahmenDialog } from './rahmenDialog';
 import { FAMILIEN, STUFEN } from '../types';
-import { isChoice, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
+import { isChoice, isRahmen, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
 import { h } from './dom';
 
 export interface KartenOptionen {
@@ -53,7 +55,16 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     const zeilen = asks.map((a, i) => {
       const meldung = h('div', { class: 'meldung', 'aria-live': 'polite' });
       const zeile = h('div', { class: 'antwort' });
-      if (isChoice(a)) {
+      if (isRahmen(a)) {
+        const d = rahmenDialog(a.start);
+        zeile.classList.add('rahmen');
+        zeile.append(h('div', { class: 'label', html: a.k }), d.el, meldung);
+        lesen.push(() => {
+          const u = pruefeRahmen(d.wert(), a.soll, a.hilfe);
+          if (fertig) d.sperren();
+          return u;
+        });
+      } else if (isChoice(a)) {
         let wahl: number | null = null;
         // Reihenfolge mischen, damit die richtige Antwort nicht immer am selben Platz steht.
         const reihe = a.opts.map((_, j) => j).sort(() => Math.random() - 0.5);

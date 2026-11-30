@@ -1,7 +1,8 @@
 // Prüft jede Aufgabe aller Fächer mit vielen Zufallswerten.
 import { describe, expect, it } from 'vitest';
 import { FAECHER } from '../src/faecher';
-import { isChoice, pruefeAuswahl, pruefeZahl, TOL } from '../src/core/pruefen';
+import { isChoice, isRahmen, pruefeAuswahl, pruefeZahl, TOL } from '../src/core/pruefen';
+import { leereZeile, pruefeRahmen, z } from '../src/core/gps';
 import { fmt } from '../src/core/zahl';
 import { aufgabenKarte } from '../src/core/ui/aufgabe';
 import { note, waehleTest } from '../src/core/ui/seiten';
@@ -29,6 +30,17 @@ for (const fach of FAECHER) {
             const asks = t.asks(p);
             expect(asks.length).toBeGreaterThan(0);
             for (const a of asks) {
+              if (isRahmen(a)) {
+                expect(a.soll.length).toBeGreaterThan(0);
+                expect(pruefeRahmen(a.soll, a.soll, a.hilfe).ok, `${t.id}: Lösung gilt als richtig`).toBe(true);
+                if (a.start) expect(pruefeRahmen(a.start, a.soll, a.hilfe).ok, `${t.id}: Startwerte schon richtig`).toBe(false);
+                // falscher Wert gibt eine Meldung
+                const falsch = a.soll.map((r) => ({ ...r, wert: '9' }));
+                const u = pruefeRahmen(falsch, a.soll, a.hilfe);
+                expect(u.ok).toBe(false);
+                expect(u.msg).toMatch(/Toleranzwert/);
+                continue;
+              }
               if (isChoice(a)) {
                 expect(a.a).toBeGreaterThanOrEqual(0);
                 expect(a.a).toBeLessThan(a.opts.length);
@@ -45,7 +57,7 @@ for (const fach of FAECHER) {
             for (const fe of t.fehler?.(p) ?? []) {
               const a = asks[fe.ask];
               expect(a, `${t.id}: Fehler zeigt auf Teilfrage ${fe.ask}`).toBeDefined();
-              if (!a || isChoice(a)) continue;
+              if (!a || isChoice(a) || isRahmen(a)) continue;
               // Fehlwert darf nicht mit der richtigen Antwort zusammenfallen
               expect(Math.abs(fe.v - a.v) > Math.abs(a.v) * (a.tol ?? TOL), `${t.id}: Fehlwert ${fe.v} ≈ richtig ${a.v}`).toBe(true);
               const u = pruefeZahl(String(fe.v), a, [fe]);
@@ -95,6 +107,36 @@ describe('Kern', () => {
     expect(pruefeZahl('1250,0', a).ok).toBe(true);
     expect(pruefeZahl('1,25', a).msg).toMatch(/Einheiten/);
     expect(pruefeZahl('abc', a).ok).toBe(false);
+  });
+});
+
+describe('Toleranzindikator prüfen', () => {
+  const soll = [z('rechtwinkligkeit', '0,05', ['A'], { zone: '⌀' })];
+  it('richtig, auch mit Punkt und kleinem Buchstaben', () => {
+    expect(pruefeRahmen([z('rechtwinkligkeit', '0.05', ['a'], { zone: '⌀' })], soll).ok).toBe(true);
+  });
+  it('nennt alle Fehler', () => {
+    const u = pruefeRahmen([z('parallelitaet', '0,5', [])], soll);
+    expect(u.ok).toBe(false);
+    expect(u.msg).toMatch(/falsche Symbol/);
+    expect(u.msg).toMatch(/⌀ fehlt/);
+    expect(u.msg).toMatch(/Toleranzwert/);
+    expect(u.msg).toMatch(/Bezug fehlt/);
+  });
+  it('Formtoleranz mit Bezug', () => {
+    expect(pruefeRahmen([z('ebenheit', '0,03', ['A'])], [z('ebenheit', '0,03')]).msg).toMatch(/nie einen Bezug/);
+  });
+  it('Bezüge vertauscht und gemeinsamer Bezug', () => {
+    expect(pruefeRahmen([z('position', '0,1', ['B', 'A'])], [z('position', '0,1', ['A', 'B'])]).msg).toMatch(/Reihenfolge/);
+    expect(pruefeRahmen([z('gesamtlauf', '0,05', ['A', 'B'])], [z('gesamtlauf', '0,05', ['A-B'])]).ok).toBe(false);
+  });
+  it('gestapelt: Zeilen vertauscht', () => {
+    const s2 = [z('parallelitaet', '0,05', ['A']), z('ebenheit', '0,02')];
+    expect(pruefeRahmen([s2[1], s2[0]], s2).msg).toMatch(/vertauscht/);
+    expect(pruefeRahmen([s2[0]], s2).msg).toMatch(/2 Zeilen/);
+  });
+  it('leer', () => {
+    expect(pruefeRahmen([leereZeile()], soll)).toMatchObject({ ok: false, leer: true });
   });
 });
 

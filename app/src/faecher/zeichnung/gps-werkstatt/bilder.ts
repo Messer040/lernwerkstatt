@@ -1,0 +1,91 @@
+// Bauteilbilder für die GPS-Werkstatt. Eigene Zeichnungen.
+// Koordinaten in Rastereinheiten (1 E = 4 px), damit die Teile aus dem alten Trainer gleich bleiben.
+// Orange = toleriertes Element (nur als Lernhilfe, nicht Teil der Norm).
+import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { bezug, hinweislinie, indikator, indikatorBreite, tedMass } from '../../../core/draw/gps';
+import type { GtZeile } from '../../../core/gps';
+
+const E = 4;
+const pt = (p: number[][]) => p.map(([x, y]) => `${x * E},${y * E}`).join(' ');
+export const MARK = C.V;
+
+export class Zeichnung {
+  s: SVGSVGElement;
+  constructor(hoehe: number, titel: string) {
+    this.s = blatt(hoehe * E, titel);
+  }
+  /** Umriss eines Teils (Ansicht) */
+  teil(p: number[][]) {
+    this.s.append(el('polygon', { points: pt(p), fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+  }
+  /** Schnittfläche (schraffiert) */
+  schnitt(p: number[][]) {
+    this.s.append(el('polygon', { points: pt(p), fill: ref(this.s, 'hat'), stroke: C.INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+  }
+  linie(x1: number, y1: number, x2: number, y2: number, w = 2.4) {
+    this.s.append(el('line', { x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: C.INK, 'stroke-width': w }));
+  }
+  kreis(cx: number, cy: number, r: number) {
+    this.s.append(el('circle', { cx: cx * E, cy: cy * E, r: r * E, fill: '#fff', stroke: C.INK, 'stroke-width': 2.4 }));
+  }
+  mitte(x1: number, y1: number, x2: number, y2: number) {
+    this.s.append(el('line', { x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': '16 4 3 4' }));
+  }
+  /** Toleriertes Element hervorheben: Fläche (Linie) oder Achse/Mittelebene (strichpunktiert). */
+  markiere(x1: number, y1: number, x2: number, y2: number, achse = false) {
+    this.s.append(
+      el('line', {
+        x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: MARK, 'stroke-width': achse ? 2.6 : 6, 'stroke-opacity': achse ? 1 : 0.75,
+        'stroke-linecap': 'round', ...(achse ? { 'stroke-dasharray': '16 4 3 4' } : {}),
+      }),
+    );
+  }
+  /** Masslinie mit zwei Pfeilen. Text mittig daneben (senkrecht gedreht, wenn die Linie senkrecht ist). */
+  mass(x1: number, y1: number, x2: number, y2: number, t: string, o: { dx?: number; dy?: number } = {}) {
+    this.s.append(el('line', { x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(this.s, 'D'), 'marker-end': ref(this.s, 'D') }));
+    const mx = ((x1 + x2) / 2) * E + (o.dx ?? 0), my = ((y1 + y2) / 2) * E + (o.dy ?? 0);
+    if (x1 === x2) txt(this.s, mx - 6, my, t, { 'text-anchor': 'middle', fill: C.L, transform: `rotate(-90 ${mx - 6} ${my})` });
+    else txt(this.s, mx, my - 6, t, { 'text-anchor': 'middle', fill: C.L });
+  }
+  /** Bogen um (cx, cy) mit Radius r von Winkel a1 bis a2 (Grad, mathematisch, y nach oben). */
+  bogen(cx: number, cy: number, r: number, a1: number, a2: number) {
+    const p = (a: number) => [(cx + r * Math.cos((a * Math.PI) / 180)) * E, (cy - r * Math.sin((a * Math.PI) / 180)) * E].join(' ');
+    this.s.append(el('path', { d: `M${p(a1)} A${r * E} ${r * E} 0 0 0 ${p(a2)}`, fill: 'none', stroke: C.INK, 'stroke-width': 1 }));
+  }
+  /** Dünne Linie mit Masspfeil am Anfang (z. B. Durchmesser einer Bohrung in der Draufsicht). */
+  pfeilLinie(pts: number[][]) {
+    this.s.append(el('polyline', { points: pt(pts), fill: 'none', stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(this.s, 'D') }));
+  }
+  /** Masshilfslinie (dünn) */
+  hilf(x1: number, y1: number, x2: number, y2: number) {
+    this.linie(x1, y1, x2, y2, 1);
+  }
+  bezug(x: number, y: number, b: string, dir: 'up' | 'down' | 'left' | 'right', len = 18) {
+    bezug(this.s, x * E, y * E, b, dir, len);
+  }
+  ted(cx: number, cy: number, t: string) {
+    tedMass(this.s, cx * E, cy * E, t);
+  }
+  notiz(x: number, y: number, t: string) {
+    txt(this.s, x * E, y * E, t, { 'font-size': 14, fill: C.GRAU });
+  }
+  /**
+   * Toleranzindikator bei (fx, fy) und Hinweislinien. Jede Hinweislinie ist eine Punktliste.
+   * Der erste Punkt bekommt die Höhe der ersten Rahmenzeile; liegt er links vom Rahmen, startet die Linie links.
+   */
+  rahmen(fx: number, fy: number, zeilen: GtZeile[], linien: number[][][] = [], farbe: string = C.INK) {
+    const w = indikatorBreite(zeilen);
+    const x = fx * E, y = fy * E, ym = y + 15;
+    for (const l of linien) {
+      const p = l.map(([a, b]) => [a * E, b * E] as [number, number]);
+      p[0][1] = ym;
+      const start: [number, number] = p[0][0] <= x ? [x, ym] : [x + w, ym];
+      hinweislinie(this.s, [start, ...p], farbe);
+    }
+    indikator(this.s, x, y, zeilen, farbe);
+  }
+  /** Rahmen direkt unter einer Masszahl (für Bohrungsachsen). */
+  rahmenUnter(fx: number, fy: number, zeilen: GtZeile[]) {
+    indikator(this.s, fx * E, fy * E, zeilen);
+  }
+}
