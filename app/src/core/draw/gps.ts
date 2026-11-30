@@ -148,3 +148,54 @@ export function tedMass(p: Eltern, cx: number, cy: number, t: string, farbe: str
   e.textContent = t;
   p.append(e);
 }
+
+// ---------- Bezugsstellen (ISO 5459) ----------
+
+/** Punktförmige Bezugsstelle: Kreuz in breiter Volllinie. */
+export function stellenKreuz(p: Eltern, x: number, y: number, farbe: string = C.INK, s = 7) {
+  p.append(el('path', { d: `M${x - s},${y - s}L${x + s},${y + s}M${x - s},${y + s}L${x + s},${y - s}`, stroke: farbe, 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+}
+
+/** Linienförmige Bezugsstelle, offen: dünne Strich-Zweipunktlinie, an beiden Enden ein Kreuz. */
+export function stellenLinie(p: Eltern, x1: number, y1: number, x2: number, y2: number, farbe: string = C.INK, kreuze = 2) {
+  p.append(el('line', { x1, y1, x2, y2, stroke: farbe, 'stroke-width': 1.2, 'stroke-dasharray': '14 3 2 3 2 3' }));
+  stellenKreuz(p, x1, y1, farbe);
+  if (kreuze > 1) stellenKreuz(p, x2, y2, farbe);
+}
+
+/** Flächenförmige Bezugsstelle: schraffiertes Rechteck mit Strich-Zweipunkt-Rand. */
+export function stellenFlaeche(p: Eltern, x: number, y: number, w: number, h: number, farbe: string = C.INK) {
+  const g = el('g', {});
+  g.append(el('rect', { x, y, width: w, height: h, fill: '#fff', stroke: farbe, 'stroke-width': 1.2, 'stroke-dasharray': '10 3 2 3 2 3' }));
+  // Schraffur 45°, von Hand geschnitten (kein Muster nötig, funktioniert auch in Gruppen)
+  const d = 6;
+  let pfad = '';
+  for (let t = d; t < w + h; t += d) {
+    const ax = x + Math.min(t, w), ay = y + Math.max(0, t - w);
+    const bx = x + Math.max(0, t - h), by = y + Math.min(t, h);
+    pfad += `M${ax},${ay}L${bx},${by}`;
+  }
+  g.append(el('path', { d: pfad, stroke: farbe, 'stroke-width': 0.9 }));
+  p.append(g);
+}
+
+/**
+ * Bezugsstellenrahmen: Kreis, waagrecht geteilt. Oben die Grösse der Bezugsstelle (leer bei Punkt und Linie),
+ * unten Buchstabe und Nummer (z. B. A1). Die Hinweislinie führt ohne Pfeil zur Bezugsstelle (zx, zy).
+ */
+export function stellenRahmen(p: Eltern, cx: number, cy: number, oben: string, unten: string, zx?: number, zy?: number, farbe: string = C.INK) {
+  const r = 19;
+  if (zx !== undefined && zy !== undefined) {
+    const a = Math.atan2(zy - cy, zx - cx);
+    p.append(el('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: zx, y2: zy, stroke: farbe, 'stroke-width': 1.1 }));
+  }
+  p.append(el('circle', { cx, cy, r, fill: '#fff', stroke: farbe, 'stroke-width': 1.3 }));
+  p.append(el('line', { x1: cx - r, y1: cy, x2: cx + r, y2: cy, stroke: farbe, 'stroke-width': 1.1 }));
+  const t = (y: number, s: string) => {
+    const e = el('text', { x: cx, y, 'text-anchor': 'middle', 'font-size': s.length > 3 ? 11 : 13, fill: farbe });
+    e.textContent = s;
+    p.append(e);
+  };
+  if (oben) t(cy - 5, oben);
+  t(cy + 14, unten);
+}

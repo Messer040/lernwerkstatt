@@ -78,3 +78,7 @@
 - Alt → neu: k10a→t1, k10b→t2, k10c→t3, k10d→t4, k10e→t5, k10m→t6, k10n→t7, k10f→t8, k10g→t10, k10k→t12, k10l→t13. Neu: t9 Symmetrie Fehler finden, t11 Schätzen (1° auf 100 mm ≈ 1,75 mm). k10h–k10w nicht übernommen (sind w1–w15 / s1–s9 in der GPS-Werkstatt).
 - Messwerte zufällig (Hundertstel mm), je Prüfaufgabe ein Teil gut und eines Ausschuss.
 - Korrekturen gegenüber alt: k10g war «Neigung» für parallele Bohrungen (falsches Symbol) → jetzt Rechtwinkligkeit ⌀ einer Bohrung zur Unterseite A. k10l b) «Parallelität ⌀» einer Achse zu einer Ebene → ohne ⌀ (zwei Ebenen). k10l c) «Planlauf» als falsche Antwort entfernt (wäre auch vertretbar). k10a d) Mehrfachauswahl → Einzelauswahl.
+## Paket Bezüge und Bezugssysteme, neu (30.11.)
+- neu/#/zeichnung/bezuege: b1–b20 nach Swissmem ISO-GPS-Guide S. 65–70 (ISO 5459) und S. 152 (Invarianzklassen). Karten: Bezugselement und Bezug, Einzel/gemeinsam/System, Primär/sekundär/tertiär (3-2-1), Freiheitsgrade, Bezugsstellen.
+- Rahmen-Dialog (b6, b7, b10, b20) und Setzen (b3, b4, b19) aus der GPS-Werkstatt wiederverwendet. b12 und b20 mit Zufall (Fall bzw. Buchstaben und Wert).
+- Nur Wissen, noch keine Aufgabe: bewegliche Bezugsstellen, [CF].

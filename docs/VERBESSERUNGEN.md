@@ -33,6 +33,13 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [x] **Kombi-Aufgaben: Platzhalter nach dem Lösen füllen** (S, 30.11., erledigt 30.11. mit `fertig` im Setzen-Ask): Bei s8/s9 bleibt im Setzen-Bild der gestrichelte Rahmen «?» stehen, auch wenn alles richtig ist. Schöner: dann den ausgefüllten Rahmen zeigen.
 - [x] **Breite Teile im Setzen-Bild klein** (S, 30.11., erledigt 30.11.: Welle w13/s7 kürzer gezeichnet): s7 (Welle mit zwei Lagersitzen) ist am Handy klein, Masszahlen ⌀20 kaum lesbar. Teil kürzer zeichnen oder Schrift grösser.
 
+- [ ] **Bezüge: bewegliche Bezugsstellen und [CF] nur im Wissen** (S, 30.11.): Guide S. 68–69 zeigt bewegliche Bezugsstellen (Modifikator mit Bewegungsrichtung) und das berührende Geometrieelement [CF]. Bisher nur Wissenseintrag, keine Bildaufgabe. Zeichenbaustein für den Modifikator fehlt.
+- [ ] **Setzen ohne Pfeil** (S, 30.11.): `setzen` verlangt immer einen Pfeil. Für reine «Bezugsdreieck setzen»-Aufgaben (z. B. nur A, B, C an ein Teil) `pfeilOrte` optional machen (UI, `pruefeSetzen`, Test).
+- [ ] **Bezüge b1: Bild am Handy klein** (S, 30.11.): Teil auf dem Messtisch ist breit und niedrig, die Nummern sind bei 390 px klein. Teil schmaler und höher zeichnen.
+- [ ] **Bezugsstellen: Kreis-Schrift klein** (S, 30.11.): «12×12» im Bezugsstellenrahmen hat 11 px. Kreis etwas grösser zeichnen.
+- [ ] **Bezugsbuchstaben: welche sind verboten?** (S, 30.11.): Nicht eingebaut, weil die Regel nicht sicher belegt ist (Guide sagt nichts). Elias fragen, ob die Schule eine Regel lehrt (z. B. I, O, Q, X meiden).
+- [x] **Kapitel Bezüge und Bezugssysteme** (erledigt 30.11.): neu/#/zeichnung/bezuege, 20 Aufgaben b1–b20.
+
 ## Wichtig
 
 - [x] **Test r2 (Reihenschaltung) schlug manchmal fehl** (erledigt 25.11.): Die angezeigte Lösung für I war auf 2 Stellen gerundet. Jetzt tol 0,03 für I.

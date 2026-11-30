@@ -8,7 +8,7 @@ import { ARTEN, SYMBOLE, z, zeileText, type SymId, type GtHilfe, type GtZeile } 
 import { C, el } from '../../../core/draw/svg';
 import { Zeichnung } from './bilder';
 
-interface Def {
+export interface RahmenDef {
   id: string;
   karte: string;
   stufe: Stufe;
@@ -38,7 +38,7 @@ const zeileWorte = (r: GtZeile) => {
   ].filter(Boolean).join(' ');
 };
 
-function rahmenAufgabe(d: Def): Task<Record<string, never>> {
+export function rahmenAufgabe(d: RahmenDef): Task<Record<string, never>> {
   const s0 = d.soll[0].sym ? SYMBOLE[d.soll[0].sym] : null;
   return task({
     id: d.id,
@@ -76,7 +76,7 @@ const platte = (d: Zeichnung, x0 = 35, x1 = 125) => {
   d.teil([[x0, 40], [x1, 40], [x1, 55], [x0, 55]]);
 };
 
-const AUFGABEN_DEF: Def[] = [
+const AUFGABEN_DEF: RahmenDef[] = [
   // ---- Form ----
   {
     id: 'w1', karte: 'form', stufe: 1, familie: 'bild', title: 'Auflageplatte eben', src: 'alter Trainer k10o',
@@ -364,17 +364,20 @@ const TEILE = {
   },
 };
 
-type OrtE = [id: string, x: number, y: number, dir: Ort['dir'], msg?: string];
+export type OrtE = [id: string, x: number, y: number, dir: Ort['dir'], msg?: string];
 const ort = ([id, x, y, dir, msg]: OrtE): Ort => ({ id, x: x * 4, y: y * 4, dir, msg });
 
-interface SetzenDef {
+export interface SetzenDef {
   id: string;
   stufe: Stufe;
   title: string;
   text: string;
   zeile: GtZeile[];
   rahmen: [number, number];
-  teil: keyof typeof TEILE;
+  /** Name eines Teils aus TEILE oder eigene Zeichenfunktion */
+  teil: keyof typeof TEILE | ((d: Zeichnung) => void);
+  familie?: Familie;
+  src?: string;
   markiere: (d: Zeichnung) => void;
   pfeilOrte: OrtE[];
   bezugOrte: OrtE[];
@@ -382,6 +385,8 @@ interface SetzenDef {
   bezug?: string;
   /** zweites Bezugsdreieck (gemeinsamer Bezug A-B) */
   bezug2?: { name: string; orte: OrtE[]; richtig: string };
+  /** weitere Bezugsdreiecke (Bezugssystem A|B|C) */
+  weitere?: { name: string; orte: OrtE[]; richtig: string }[];
   /** Rahmen zuerst selbst ausfüllen, dann setzen */
   kombi?: boolean;
   karte?: string;
@@ -399,12 +404,12 @@ function leiter(g: SVGElement, fx: number, fy: number, zeilen: GtZeile[], o: Ort
   else hinweislinie(g, [[knick, y + zeilen.length * 30], ...rest]);
 }
 
-function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
+export function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
   const pfeilOrte = d.pfeilOrte.map(ort);
   const name = (d.zeile[0].bezug[0] || 'A').split('-')[0];
   const bezuege = [
     ...(d.bezug ? [{ name, orte: d.bezugOrte.map(ort), richtig: d.bezug }] : []),
-    ...(d.bezug2 ? [{ name: d.bezug2.name, orte: d.bezug2.orte.map(ort), richtig: d.bezug2.richtig }] : []),
+    ...[...(d.bezug2 ? [d.bezug2] : []), ...(d.weitere ?? [])].map((b) => ({ name: b.name, orte: b.orte.map(ort), richtig: b.richtig })),
   ];
   const vorschau = (g: SVGGElement, p: Ort | null, bs: (Ort | null)[]) => {
     if (p) leiter(g, d.rahmen[0], d.rahmen[1], d.zeile, p);
@@ -412,7 +417,8 @@ function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
   };
   const grund = (titel: string, leer: boolean) => {
     const z_ = new Zeichnung(d.hoehe, titel);
-    TEILE[d.teil](z_);
+    if (typeof d.teil === 'function') d.teil(z_);
+    else TEILE[d.teil](z_);
     d.markiere(z_);
     if (leer) z_.rahmenLeer(d.rahmen[0], d.rahmen[1], d.zeile);
     else z_.rahmen(d.rahmen[0], d.rahmen[1], d.zeile);
@@ -426,8 +432,9 @@ function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
     id: d.id,
     karte: d.karte ?? 'setzen',
     stufe: d.stufe,
-    familie: d.kombi ? 'kette' : 'bild',
+    familie: d.familie ?? (d.kombi ? 'kette' : 'bild'),
     title: d.title,
+    src: d.src,
     gen: () => ({}),
     text: () =>
       d.kombi
