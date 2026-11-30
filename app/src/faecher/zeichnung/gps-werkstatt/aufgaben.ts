@@ -739,9 +739,9 @@ function fehlerOrtAufgabe(f: FehlerOrtDef): Task<Record<string, never>> {
 }
 
 // ---------- Stufe 6: Prüfen mit der Messuhr ----------
-const hs = (n: number) => (n === 0 ? '0,00' : `${n > 0 ? '+' : '−'}0,${String(Math.abs(n)).padStart(2, '0')}`);
-const mmTxt = (n: number) => `0,${String(n).padStart(2, '0')}`;
-const zufall = (lo: number, hi: number) => lo + Math.floor(Math.random() * (hi - lo + 1));
+export const hs = (n: number) => (n === 0 ? '0,00' : `${n > 0 ? '+' : '−'}0,${String(Math.abs(n)).padStart(2, '0')}`);
+export const mmTxt = (n: number) => `0,${String(n).padStart(2, '0')}`;
+export const zufall = (lo: number, hi: number) => lo + Math.floor(Math.random() * (hi - lo + 1));
 /** Messwerte in Hundertstel mm: erster Wert 0 (Uhr genullt), Spannweite genau `spann`. */
 function messreihe(n: number, spann: number): number[] {
   const lo = -zufall(0, spann);
@@ -755,9 +755,9 @@ function messreihe(n: number, spann: number): number[] {
   if (lo === 0) w[i1] = 0;
   return w;
 }
-const tabelle = (kopf: (string | number)[], zeilen: (string | number)[][]) =>
+export const tabelle = (kopf: (string | number)[], zeilen: (string | number)[][]) =>
   `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
-const urteilOpts = ['Gut: innerhalb der Toleranz', 'Ausschuss: über der Toleranz', 'Nacharbeit: genau an der Grenze'];
+export const urteilOpts = ['Gut: innerhalb der Toleranz', 'Ausschuss: über der Toleranz', 'Nacharbeit: genau an der Grenze'];
 const urteilWhy = (gut: boolean, spann: number, tol: number) => [
   gut ? undefined : `${mmTxt(spann)} mm ist grösser als ${mmTxt(tol)} mm.`,
   gut ? `${mmTxt(spann)} mm ist nicht grösser als ${mmTxt(tol)} mm.` : undefined,

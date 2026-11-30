@@ -23,6 +23,7 @@ import { getriebearten } from './maschinen/getriebearten';
 import { uebersetzung } from './maschinen/uebersetzung';
 import { gpsGrundsaetze, gpsVertieft } from './zeichnung/gps-grundsaetze';
 import { gpsWerkstatt } from './zeichnung/gps-werkstatt';
+import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 
 export const FAECHER: Fach[] = [
@@ -48,9 +49,9 @@ export const FAECHER: Fach[] = [
   {
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
-    kurz: 'ISO GPS: Grundsätze, Grössenmass, Rahmen ausfüllen',
-    kapitel: [gpsGrundsaetze, gpsVertieft, gpsWerkstatt],
-    geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)', 'Bezüge und Bezugssysteme', 'Geometrische Tolerierung', 'Oberflächenbeschaffenheit'],
+    kurz: 'ISO GPS: Grundsätze, Grössenmass, geometrische Tolerierung, Rahmen ausfüllen',
+    kapitel: [gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, gpsWerkstatt],
+    geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)', 'Bezüge und Bezugssysteme', 'Oberflächenbeschaffenheit'],
     wissen: WISSEN_ZEICHNUNG,
   },
 ];

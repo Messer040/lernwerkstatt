@@ -73,3 +73,8 @@
 ## Paket Maschinenelemente (19.11.)
 - Neues Kapitel 'ME': me1 Schraubenarten (Icons scrIcon), me2 Muttern/Scheiben, me3 Schraubensicherungen, me4 Elemente nach Funktion, me5 Fehler (Kunststoffring 150 °C), me6 umgekehrt, me7 Formelemente (Zentrierbohrung, Freistich, Kernloch M8 6,8, Durchgang M8 mittel 9, DIN 974, Anfräsung, T-Nut).
 - Kapiteltest pro Kapitel (Pseudo-Aufgabe test-<kap>, buildTest): 10 zufällige Fragen aus dem Kapitel, Tipp = falsche Antworten ausgrauen bzw. Ansatz aus why, Lösung + Erklärung sofort, Note am Schluss.
+## Umzug Kap. 10 «Form und Lage: Grundlagen» (30.11.)
+- Neu: neu/#/zeichnung/geotol «Geometrische Tolerierung», 13 Aufgaben t1–t13, 4 Lernkarten (Gruppen und Rahmen, Stichprobe mit der Messuhr, Abweichungen rechnen, Prüfmittel und Anforderungen).
+- Alt → neu: k10a→t1, k10b→t2, k10c→t3, k10d→t4, k10e→t5, k10m→t6, k10n→t7, k10f→t8, k10g→t10, k10k→t12, k10l→t13. Neu: t9 Symmetrie Fehler finden, t11 Schätzen (1° auf 100 mm ≈ 1,75 mm). k10h–k10w nicht übernommen (sind w1–w15 / s1–s9 in der GPS-Werkstatt).
+- Messwerte zufällig (Hundertstel mm), je Prüfaufgabe ein Teil gut und eines Ausschuss.
+- Korrekturen gegenüber alt: k10g war «Neigung» für parallele Bohrungen (falsches Symbol) → jetzt Rechtwinkligkeit ⌀ einer Bohrung zur Unterseite A. k10l b) «Parallelität ⌀» einer Achse zu einer Ebene → ohne ⌀ (zwei Ebenen). k10l c) «Planlauf» als falsche Antwort entfernt (wäre auch vertretbar). k10a d) Mehrfachauswahl → Einzelauswahl.

@@ -111,14 +111,32 @@ export class Zeichnung {
    */
   messuhr(x: number, y: number, wert: number, fuss: number, staenderX: number, farbe: string = C.M) {
     const cx = x * E, cy = (y - 17) * E, r = 8 * E;
-    const sx = staenderX * E;
-    // Stativ
-    this.s.append(el('polyline', { points: `${cx},${cy - r - 6} ${cx},${cy - r - 14} ${sx},${cy - r - 14} ${sx},${fuss * E}`, fill: 'none', stroke: C.GRAU, 'stroke-width': 4, 'stroke-linejoin': 'round' }));
-    this.s.append(el('rect', { x: sx - 14, y: fuss * E - 8, width: 28, height: 8, fill: C.GRAU }));
+    this.stativ(cx, cy - r - 6, staenderX, fuss);
     // Taster
     this.s.append(el('line', { x1: cx, y1: cy + r, x2: cx, y2: y * E - 3, stroke: C.INK, 'stroke-width': 2.4 }));
     this.s.append(el('circle', { cx, cy: y * E - 3, r: 3, fill: C.INK }));
-    // Zifferblatt
+    this.zifferblatt(cx, cy, wert, farbe);
+  }
+  /**
+   * Messuhr liegend: Der Taster berührt (x, y) waagrecht von rechts (für senkrechte Flächen, z. B. Rechtwinkligkeit).
+   * Das Stativ steht rechts bei staenderX auf dem Tisch (Höhe fuss).
+   */
+  messuhrSeite(x: number, y: number, wert: number, fuss: number, staenderX: number, farbe: string = C.M) {
+    const cx = (x + 17) * E, cy = y * E, r = 8 * E;
+    this.stativ(cx, cy - r - 6, staenderX, fuss);
+    this.s.append(el('line', { x1: cx - r, y1: cy, x2: x * E + 3, y2: cy, stroke: C.INK, 'stroke-width': 2.4 }));
+    this.s.append(el('circle', { cx: x * E + 3, cy, r: 3, fill: C.INK }));
+    this.zifferblatt(cx, cy, wert, farbe);
+  }
+  /** Stativ: vom Halter (hx, hy) nach oben, zur Säule bei staenderX und hinunter auf den Tisch. */
+  private stativ(hx: number, hy: number, staenderX: number, fuss: number) {
+    const sx = staenderX * E;
+    this.s.append(el('polyline', { points: `${hx},${hy} ${hx},${hy - 8} ${sx},${hy - 8} ${sx},${fuss * E}`, fill: 'none', stroke: C.GRAU, 'stroke-width': 4, 'stroke-linejoin': 'round' }));
+    this.s.append(el('rect', { x: sx - 14, y: fuss * E - 8, width: 28, height: 8, fill: C.GRAU }));
+  }
+  /** Zifferblatt mit 50 Teilstrichen. Der Zeiger zeigt die Hundertstel von `wert` (Minus = gegen den Uhrzeigersinn). */
+  private zifferblatt(cx: number, cy: number, wert: number, farbe: string) {
+    const r = 8 * E;
     this.s.append(el('circle', { cx, cy, r, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
     for (let i = 0; i < 50; i++) {
       const a = (i / 50) * 2 * Math.PI, l = i % 5 === 0 ? 7 : 3.5;
@@ -126,9 +144,15 @@ export class Zeichnung {
     }
     txt(this.s, cx, cy - r + 19, '0', { 'text-anchor': 'middle', 'font-size': 10, fill: C.INK });
     // 1 Umdrehung = 1 mm: der Zeiger zeigt Hundertstel
-    const a = ((((wert * 100) % 100) + 100) % 100) / 100 * 2 * Math.PI;
+    const h = Math.round(wert * 100);
+    const a = (((h % 100) + 100) % 100) / 100 * 2 * Math.PI;
     this.s.append(el('line', { x1: cx, y1: cy, x2: cx + Math.sin(a) * (r - 8), y2: cy - Math.cos(a) * (r - 8), stroke: farbe, 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
     this.s.append(el('circle', { cx, cy, r: 3, fill: farbe }));
+  }
+  /** Weg der Messuhr: gestrichelte Linie mit Pfeil am Ende, Text am Anfang. */
+  weg(x1: number, y1: number, x2: number, y2: number, t = '') {
+    this.s.append(el('line', { x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: C.GRAU, 'stroke-width': 1.4, 'stroke-dasharray': '6 4', 'marker-end': ref(this.s, 'D') }));
+    if (t) txt(this.s, x1 * E, y1 * E - 7, t, { 'font-size': 13, fill: C.GRAU });
   }
   /** Nummer einer Messstelle (Kreis mit Zahl) */
   stelle(x: number, y: number, n: number | string) {
