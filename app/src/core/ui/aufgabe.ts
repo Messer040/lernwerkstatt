@@ -5,7 +5,7 @@ import { setzenFeld } from './setzen';
 import { rahmenDialog } from './rahmenDialog';
 import { FAMILIEN, STUFEN } from '../types';
 import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
-import { h } from './dom';
+import { h, tiefstellen } from './dom';
 
 export interface KartenOptionen {
   /** Testmodus: Tipps kosten Punkte, keine neuen Zahlen */
@@ -38,15 +38,15 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     const tipps = t.tipps(p);
 
     const titel = opt.ohneTitel ? null : h('h2', {}, t.title);
-    const feld = (k: string, v: Node | string) => h('div', {}, h('b', {}, k), v);
+    const feld = (k: string, v: Node | string, art = '') => h('div', art ? { class: art } : {}, h('b', {}, k), v);
     const schriftfeld = h(
       'div',
       { class: 'schriftfeld' },
       feld('Aufgabe', opt.nummer ?? h('span', { class: 'id' }, t.id)),
-      feld('Stufe', h('span', {}, stufenMarke(t.stufe), ` ${t.stufe} · ${STUFEN[t.stufe]}`)),
+      feld('Stufe', h('span', { class: 'stufe-wert' }, stufenMarke(t.stufe), ` ${STUFEN[t.stufe]}`)),
       feld('Art', FAMILIEN[t.familie]),
-      opt.karte ? feld('Lernkarte', opt.karte) : null,
-      feld('Massstab', 'nicht massstäblich'),
+      opt.karte ? feld('Lernkarte', opt.karte, 'breit') : null,
+      feld('Massstab', 'nicht massstäblich', 'breit'),
     );
     const bild = t.draw ? h('figure', { class: 'blatt' }, h('div', { class: 'bild' }, t.draw(p)), schriftfeld) : null;
     const text = h('p', { class: 'text', html: t.text(p) });
@@ -105,6 +105,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         const id = `${t.id}-${i}-${Math.random().toString(36).slice(2, 7)}`;
         const inp = h('input', { id, type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '?' });
         inp.addEventListener('keydown', (e) => e.key === 'Enter' && pruefen());
+        zeile.classList.add('zahl');
         zeile.append(
           h('label', { for: id, class: 'label', html: a.k }),
           h('div', { class: 'feld' }, inp, h('span', { class: 'einheit' }, (a as NumAsk).unit)),
@@ -121,15 +122,15 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
 
     const bTipp = h('button', { type: 'button', class: 'knopf' }, tippLabel());
     const bPruefen = h('button', { type: 'button', class: 'knopf haupt' }, 'Antwort prüfen');
-    const bLoesung = h('button', { type: 'button', class: 'knopf text' }, 'Lösung zeigen');
+    const bLoesung = h('button', { type: 'button', class: 'knopf text' }, 'Lösung');
     const bNeu = h('button', { type: 'button', class: 'knopf text' }, 'Neue Zahlen');
 
     function tippLabel() {
-      return tippNr >= tipps.length ? 'Keine Tipps mehr' : `Tipp ${tippNr + 1} von ${tipps.length}${opt.test ? ` (−${TIPP_ABZUG} P.)` : ''}`;
+      return tippNr >= tipps.length ? 'Keine Tipps' : `Tipp ${tippNr + 1} von ${tipps.length}${opt.test ? ` (−${String(TIPP_ABZUG).replace('.', ',')} P.)` : ''}`;
     }
     bTipp.onclick = () => {
       if (tippNr >= tipps.length || fertig) return;
-      tippBox.append(h('li', {}, h('b', {}, `Tipp ${tippNr + 1}`), h('span', { html: tipps[tippNr] })));
+      tippBox.append(tiefstellen(h('li', {}, h('b', {}, `Tipp ${tippNr + 1}`), h('span', { html: tipps[tippNr] }))));
       tippNr++;
       bTipp.textContent = tippLabel();
       if (tippNr >= tipps.length) bTipp.setAttribute('disabled', '');
@@ -146,6 +147,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       loesung.hidden = false;
       loesung.append(h('h3', {}, 'Lösungsweg'), h('ol', {}, ...t.loesung(p).map((s) => h('li', { html: s }))));
       if (t.loesungsbild) loesung.append(h('figure', { class: 'bild' }, t.loesungsbild(p)));
+      tiefstellen(loesung);
       bLoesung.setAttribute('disabled', '');
     }
 
@@ -161,6 +163,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         zeile.classList.toggle('ok', u.ok);
         zeile.classList.toggle('nok', !u.ok);
         meldung.innerHTML = u.ok ? 'Richtig.' : (u.msg ?? 'Noch nicht richtig. Versuch es nochmals oder nimm einen Tipp.');
+        tiefstellen(meldung);
       });
       const richtig = urteile.filter((u) => u.ok).length;
       const alle = richtig === asks.length;
@@ -184,10 +187,11 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       text,
       h('div', { class: 'antworten' }, ...zeilen.map((z) => z.zeile)),
       tippBox,
-      h('div', { class: 'knoepfe' }, bPruefen, bTipp, opt.test ? null : bLoesung, opt.test ? null : bNeu),
+      h('div', { class: opt.test ? 'knoepfe aktionen test' : 'knoepfe aktionen' }, bPruefen, bTipp, opt.test ? null : bLoesung, opt.test ? null : bNeu),
       ergebnis,
       loesung,
     );
+    tiefstellen(karte);
   }
 }
 

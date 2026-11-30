@@ -100,7 +100,8 @@ for (const fach of FAECHER) {
       it('Aufgabenkarten lassen sich darstellen', () => {
         for (const t of kap.aufgaben) {
           const k = aufgabenKarte(t);
-          expect(k.querySelector('h2')?.textContent).toBe(t.title);
+          // Index wird tiefgestellt: «M_2» erscheint als M<sub>2</sub>
+          expect(k.querySelector('h2')?.textContent).toBe(t.title.replace(/_/g, ''));
           expect(k.querySelector('.schriftfeld')).not.toBeNull();
         }
       });
@@ -189,4 +190,16 @@ describe('Wissensspeicher', () => {
       }
     });
   }
+});
+
+describe('Tiefstellen', () => {
+  it('stellt Indizes tief, aber nicht in Wörtern oder SVG', async () => {
+    const { tiefstellen } = await import('../src/core/ui/dom');
+    const d = document.createElement('div');
+    d.innerHTML = 'F_A und F_B, P_zu, Datei_name_lang <svg><text>F_A</text></svg>';
+    tiefstellen(d);
+    expect(d.querySelectorAll('sub').length).toBe(3);
+    expect(d.innerHTML).toContain('Datei_name_lang');
+    expect(d.querySelector('svg text')?.textContent).toBe('F_A');
+  });
 });

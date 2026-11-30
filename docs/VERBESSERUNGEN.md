@@ -107,7 +107,8 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 - [ ] **Vorschau: Bilder mit festen Zufallswerten** (S, neu): Die Vorschaubilder ziehen bei jedem Laden neue Zahlen. Für ein ruhigeres Bild die Werte der Vorschau fest halten (z. B. Mitte der Bereiche).
 
-- [ ] **Design: Schriftfeld am Handy** (S, neu): Bricht auf zwei Zeilen um, das ist ok. Prüfen, ob «Massstab» am Handy weggelassen werden soll.
+- [x] 30.11.2026: **Design: Schriftfeld am Handy**: drei gleiche Spalten (Aufgabe, Stufe, Art). Lernkarte und Massstab erst ab 601 px.
+- [ ] **Vorschau «Weitere Aufgaben»: Bild bleibt leer** (S, 30.11.): In GPS-Grundsätze ist das Vorschaubild der Aufgabe «Regel von oben nach unten» leer (Aufgabe ohne Bild oder einpassen() schneidet weg). Prüfen.
 - [ ] **Design: Formelkarte auf der Aufgabenseite am Handy** (S, neu): Sie steht unter der Aufgabe und ist zugeklappt. Besser wäre ein Knopf «Formeln» oben, der sie als Blatt öffnet.
 - [ ] **Design: Inspector-Warnung «rainbow-chart»** (–, bewusst): Die Bauteilbilder nutzen 5 feste Farben (Kraft, Länge, Moment, Resultierende, Energie). Das ist der Farbcode des Trainers und bleibt.
 
@@ -149,6 +150,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 - [x] 19.11.2026: Vorschau «Weitere Aufgaben» unter der Formelkarte: zugeschnittene Bauteilbilder, Stufe, aktuelle Aufgabe markiert. Handy: waagrechter Streifen. Dabei behoben: rechte Spalte lief am Handy über den Rand.
 
+- [x] 30.11.2026: Optik überarbeitet (Elias: «Startseite zu lang, Aufgabenseite unruhig»). Startseite: ein Feld pro Fach statt aller Kapitel, Kapitel über die Fachseite. Aufgabenseite: Indizes tiefgestellt (F_A → F mit tiefem A, Helfer `tiefstellen` in `dom.ts`, gilt für alle Seiten, nicht in SVG), Antwortzeile «F_A = [ ] kN» auf einer Zeile, «Prüfen» breit, darunter Tipp, Lösung, Neue Zahlen gleich gross, Untertitel nur noch Lernkarte, «Grösse = Zahl Einheit» bricht nicht um, Tippabzug mit Dezimalkomma.
 - [x] 19.11.2026: Neues Design (Stil «Achromatic ledger», Schrift Geist): farblose Oberfläche, Farbe nur in Bildern und Formeln, Zeichnungsblatt mit Schriftfeld, Aufgabenliste plus Einzelansicht mit Blättern, kommende Kapitel als «folgt». Inspector: vorher 2 FAIL / 5 WARN, nachher 0 FAIL.
 - [x] 19.11.2026: Auswahl-Optionen werden gemischt.
 

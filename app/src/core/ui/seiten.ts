@@ -3,7 +3,7 @@ import type { Fach, Kapitel, Stufe, Task } from '../types';
 import { einpassen } from '../draw/einpassen';
 import { FAMILIEN, STUFEN } from '../types';
 import { aufgabenKarte, stufenMarke } from './aufgabe';
-import { h } from './dom';
+import { h, tiefstellen } from './dom';
 
 type Kind = Node | string | null | undefined | false;
 const link = (href: string, ...k: Kind[]) => h('a', { href }, ...k);
@@ -42,40 +42,51 @@ const zeilenKlasse = (root: HTMLElement) => {
   return root;
 };
 
+// Kleine Zeichen pro Fach (einfarbig, wie die Marke)
+const ZEICHEN: Record<string, string> = {
+  physik: '<path d="M6 22h16M14 22V7"/><path d="M14 5l-3.5 5h7z" fill="currentColor" stroke="none"/>',
+  elektro: '<path d="M3 14h4l2-5 3 10 3-10 3 10 2-5h5"/>',
+  maschinen: '<circle cx="14" cy="14" r="5"/><path d="M14 4v3M14 21v3M4 14h3M21 14h3M7 7l2 2M19 19l2 2M7 21l2-2M19 9l2-2"/>',
+  zeichnung: '<path d="M5 8v13M23 8v13M5 14.5h18"/><path d="M5 14.5l4-2.4v4.8zM23 14.5l-4-2.4v4.8z" fill="currentColor" stroke="none"/>',
+};
+const zeichen = (id: string) =>
+  h('span', {
+    class: 'fach-zeichen',
+    'aria-hidden': 'true',
+    html: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ZEICHEN[id] ?? ZEICHEN.zeichnung}</svg>`,
+  });
+
 export function startSeite(faecher: Fach[]): HTMLElement {
-  const total = faecher.reduce((s, f) => s + f.kapitel.reduce((t, k) => t + k.aufgaben.length, 0), 0);
-  return zeilenKlasse(
+  const aufg = (f: Fach) => f.kapitel.reduce((t, k) => t + k.aufgaben.length, 0);
+  const total = faecher.reduce((s, f) => s + aufg(f), 0);
+  return h(
+    'section',
+    {},
+    titelzeile('Lernwerkstatt', `Für Konstrukteure EFZ · ${anzahl(total, 'Aufgabe', 'Aufgaben')}, neue Zahlen bei jedem Versuch`),
     h(
-      'section',
-      {},
-      titelzeile('Lernwerkstatt', `Physik, Elektrotechnik und Zeichnungstechnik für Konstrukteure EFZ · ${anzahl(total, 'Aufgabe', 'Aufgaben')} mit neuen Zahlen bei jedem Versuch`),
-      h(
-        'div',
-        { class: 'raster zwei' },
+      'ul',
+      { class: 'kacheln' },
+      ...faecher.map((f) =>
         h(
-          'div',
-          { class: 'raster' },
-          ...faecher.map((f) =>
-            h(
-              'section',
-              { class: 'tafel' },
-              h('header', {}, h('h2', {}, f.title), h('span', { class: 'meta num' }, `${f.kapitel.length} von ${f.kapitel.length + (f.geplant?.length ?? 0)} Kapiteln umgezogen`)),
-              kapitelZeilen(f),
-            ),
-          ),
-        ),
-        h(
-          'aside',
-          { class: 'tafel seite-rechts' },
-          h('header', {}, h('h2', {}, 'Noch im bisherigen Trainer')),
-          h(
-            'ul',
-            { class: 'zeilen' },
-            h('li', {}, link('../physik/', h('span', { class: 't' }, 'Physik'), h('span', { class: 's' }, 'Alle übrigen Kapitel, von Biegen bis Einfache Maschinen'), h('span', { class: 'r' }, pfeil()))),
-            h('li', {}, link('../zeichnung/', h('span', { class: 't' }, 'Zeichnungstechnik'), h('span', { class: 's' }, 'Bemassung, Toleranzen, Oberfläche, Stücklisten, Maschinenelemente'), h('span', { class: 'r' }, pfeil()))),
+          'li',
+          {},
+          link(
+            `#/${f.id}`,
+            zeichen(f.id),
+            h('span', { class: 'k-titel' }, f.title),
+            h('span', { class: 'k-kurz' }, f.kurz),
+            h('span', { class: 'k-zahl num' }, h('span', {}, anzahl(f.kapitel.length, 'Kapitel', 'Kapitel')), h('span', {}, `${aufg(f)} Aufgaben`)),
           ),
         ),
       ),
+    ),
+    h(
+      'p',
+      { class: 'alt' },
+      'Noch im bisherigen Trainer: ',
+      link('../physik/', 'Physik'),
+      ' · ',
+      link('../zeichnung/', 'Zeichnungstechnik'),
     ),
   );
 }
@@ -153,7 +164,7 @@ function formelkarte(k: Kapitel, offen: boolean) {
     h('dl', {}, ...k.formeln.flatMap((fo) => [h('dt', {}, fo.name), h('dd', { html: fo.f + (fo.g ? `<small>${fo.g}</small>` : '') })])),
   );
   if (offen) d.setAttribute('open', '');
-  return d;
+  return tiefstellen(d);
 }
 
 const breit = () => window.matchMedia?.('(min-width: 960px)').matches ?? false;
@@ -246,7 +257,7 @@ export function aufgabeSeite(f: Fach, k: Kapitel, id: string, fi: Filter): HTMLE
   const blaettern = h(
     'nav',
     { class: 'blaettern', 'aria-label': 'Blättern' },
-    vor ? knopf(`${basis}/a/${vor.id}${q}`, '‹ Vorherige', 'text') : h('span'),
+    vor ? knopf(`${basis}/a/${vor.id}${q}`, '‹ Zurück', 'text') : h('span'),
     h('span', { class: 'mitte num' }, `${i + 1} von ${liste.length}`),
     nach ? knopf(`${basis}/a/${nach.id}${q}`, 'Nächste ›', 'haupt') : knopf(`${basis}/test`, 'Zum Kapiteltest', 'haupt'),
   );
@@ -254,7 +265,7 @@ export function aufgabeSeite(f: Fach, k: Kapitel, id: string, fi: Filter): HTMLE
     'section',
     {},
     pfad(link('#/', 'Start'), ' / ', link(`#/${f.id}`, f.title), ' / ', link(`${basis}${q}`, k.title)),
-    titelzeile(t.title, karte ? `${karte.title}: ${karte.ziel}` : undefined),
+    titelzeile(t.title, karte?.title),
     h(
       'div',
       { class: 'raster zwei' },
