@@ -1,4 +1,4 @@
-// Pfeil und Bezugsdreieck setzen: Orte im Bild antippen. Eigenes Bild in der Antwort (ohne Lupe),
+// Pfeil und Bezugsdreiecke setzen: Orte im Bild antippen. Eigenes Bild in der Antwort (ohne Lupe),
 // damit Antippen nicht die Vergrösserung öffnet.
 import type { Ort } from '../gps';
 import type { SetzenAsk } from '../types';
@@ -8,7 +8,7 @@ import { h } from './dom';
 
 export interface SetzenFeld {
   el: HTMLElement;
-  wert(): { pfeil: string | null; bezug: string | null };
+  wert(): { pfeil: string | null; bezuege: (string | null)[] };
   sperren(): void;
   /** richtige Orte zeigen */
   zeigen(): void;
@@ -17,27 +17,38 @@ export interface SetzenFeld {
 const ZIEL = '#2563eb';
 
 export function setzenFeld(a: SetzenAsk): SetzenFeld {
-  let modus: 'pfeil' | 'bezug' = 'pfeil';
+  /** -1 = Pfeil, sonst Index des Bezugs */
+  let modus = -1;
   let pfeil: Ort | null = null;
-  let bezug: Ort | null = null;
+  const bezuege: (Ort | null)[] = a.bezuege.map(() => null);
   let gesperrt = false;
 
   const svg = a.basis();
   const dyn = el('g', { class: 'setzen-dyn' });
   const ziele = el('g', { class: 'setzen-ziele' });
-  // Alle möglichen Vorschauen einmal zeichnen, damit der Bildausschnitt für alle passt; dann unsichtbar lassen.
+  // Alle möglichen Vorschauen einmal unsichtbar zeichnen, damit der Bildausschnitt für alle passt.
   const mass = el('g', { opacity: 0, 'pointer-events': 'none', 'aria-hidden': 'true' });
-  a.pfeilOrte.forEach((o) => a.vorschau(mass, o, null));
-  a.bezugOrte.forEach((o) => a.vorschau(mass, null, o));
+  a.pfeilOrte.forEach((o) => a.vorschau(mass, o, []));
+  a.bezuege.forEach((b, i) => b.orte.forEach((o) => a.vorschau(mass, null, a.bezuege.map((_, j) => (j === i ? o : null)))));
   svg.append(mass, dyn, ziele);
 
   const huelle = h('div', { class: 'setzen-bild' }, svg);
-  const kPfeil = h('button', { type: 'button', class: 'option', 'aria-pressed': 'true' }, 'Pfeil setzen');
-  const kBezug = h('button', { type: 'button', class: 'option', 'aria-pressed': 'false' }, `Bezug ${a.bezugName ?? ''} setzen`);
-  kPfeil.onclick = () => { modus = 'pfeil'; neu(); };
-  kBezug.onclick = () => { modus = 'bezug'; neu(); };
+  const knoepfe = [
+    { m: -1, t: 'Pfeil setzen' },
+    ...a.bezuege.map((b, i) => ({ m: i, t: `Bezug ${b.name} setzen` })),
+  ].map(({ m, t }) => {
+    const k = h('button', { type: 'button', class: 'option', 'aria-pressed': 'false' }, t);
+    k.onclick = () => { modus = m; neu(); };
+    return { m, k };
+  });
   const hinweis = h('div', { class: 'setzen-hinweis' });
-  const root = h('div', { class: 'setzen' }, a.bezug ? h('div', { class: 'optionen' }, kPfeil, kBezug) : null, hinweis, huelle);
+  const root = h(
+    'div',
+    { class: 'setzen' },
+    a.bezuege.length ? h('div', { class: 'optionen' }, ...knoepfe.map((x) => x.k)) : null,
+    hinweis,
+    huelle,
+  );
 
   function einpassenVersuch(n = 0) {
     if (einpassen(svg, { rand: 16, begrenzen: true })) return;
@@ -46,19 +57,18 @@ export function setzenFeld(a: SetzenAsk): SetzenFeld {
   requestAnimationFrame(() => einpassenVersuch());
 
   function neu() {
-    kPfeil.setAttribute('aria-pressed', String(modus === 'pfeil'));
-    kBezug.setAttribute('aria-pressed', String(modus === 'bezug'));
+    knoepfe.forEach(({ m, k }) => k.setAttribute('aria-pressed', String(m === modus)));
     hinweis.textContent = gesperrt
       ? ''
-      : modus === 'pfeil'
+      : modus < 0
         ? 'Tippe den Kreis an, wo der Pfeil der Hinweislinie hingehört.'
-        : `Tippe den Kreis an, wo das Bezugsdreieck ${a.bezugName ?? ''} hingehört.`;
+        : `Tippe den Kreis an, wo das Bezugsdreieck ${a.bezuege[modus].name} hingehört.`;
     dyn.replaceChildren();
-    a.vorschau(dyn, pfeil, bezug);
+    a.vorschau(dyn, pfeil, bezuege);
     ziele.replaceChildren();
     if (gesperrt) return;
-    const orte = modus === 'pfeil' ? a.pfeilOrte : a.bezugOrte;
-    const gewaehlt = modus === 'pfeil' ? pfeil : bezug;
+    const orte = modus < 0 ? a.pfeilOrte : a.bezuege[modus].orte;
+    const gewaehlt = modus < 0 ? pfeil : bezuege[modus];
     orte.forEach((o, i) => {
       const an = gewaehlt?.id === o.id;
       const g = el('g', { class: 'setzen-ziel', role: 'button', tabindex: '0', 'aria-label': `Ort ${i + 1}`, 'aria-pressed': String(an) });
@@ -68,10 +78,14 @@ export function setzenFeld(a: SetzenAsk): SetzenFeld {
       );
       const waehle = () => {
         if (gesperrt) return;
-        if (modus === 'pfeil') pfeil = an ? null : o;
-        else bezug = an ? null : o;
-        // nach dem Pfeil direkt zum Bezug wechseln
-        if (modus === 'pfeil' && pfeil && a.bezug && !bezug) modus = 'bezug';
+        if (modus < 0) pfeil = an ? null : o;
+        else bezuege[modus] = an ? null : o;
+        // nach einer Wahl zum nächsten offenen Schritt wechseln
+        if (!an) {
+          const offen = bezuege.findIndex((b) => !b);
+          if (offen >= 0) modus = offen;
+          else if (!pfeil) modus = -1;
+        }
         neu();
       };
       g.addEventListener('click', waehle);
@@ -86,7 +100,7 @@ export function setzenFeld(a: SetzenAsk): SetzenFeld {
 
   return {
     el: root,
-    wert: () => ({ pfeil: pfeil?.id ?? null, bezug: bezug?.id ?? null }),
+    wert: () => ({ pfeil: pfeil?.id ?? null, bezuege: bezuege.map((b) => b?.id ?? null) }),
     sperren() {
       gesperrt = true;
       root.querySelectorAll('button').forEach((b) => b.setAttribute('disabled', ''));
@@ -94,7 +108,7 @@ export function setzenFeld(a: SetzenAsk): SetzenFeld {
     },
     zeigen() {
       pfeil = a.pfeilOrte.find((o) => o.id === a.pfeil) ?? null;
-      bezug = a.bezugOrte.find((o) => o.id === a.bezug) ?? null;
+      a.bezuege.forEach((b, i) => (bezuege[i] = b.orte.find((o) => o.id === b.richtig) ?? null));
       neu();
     },
   };

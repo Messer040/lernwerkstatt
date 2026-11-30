@@ -181,15 +181,20 @@ export interface Ort {
   msg?: string;
 }
 
-/** Prüft gesetzten Pfeil und Bezug. */
-export function pruefeSetzen(pfeil: string | null, bezug: string | null, a: { pfeil: string; bezug?: string; pfeilOrte: Ort[]; bezugOrte: Ort[]; bezugName?: string }): Urteil {
-  if (!pfeil && (!a.bezug || !bezug)) return { ok: false, leer: true, msg: 'Tippe zuerst einen Ort an.' };
+/** Prüft gesetzten Pfeil und Bezüge. */
+export function pruefeSetzen(
+  pfeil: string | null,
+  bezuege: (string | null)[],
+  a: { pfeil: string; pfeilOrte: Ort[]; bezuege: { name: string; orte: Ort[]; richtig: string }[] },
+): Urteil {
+  if (!pfeil && bezuege.every((b) => !b)) return { ok: false, leer: true, msg: 'Tippe zuerst einen Ort an.' };
   const m: string[] = [];
   if (!pfeil) m.push('Der Pfeil fehlt noch.');
   else if (pfeil !== a.pfeil) m.push('Pfeil: ' + (a.pfeilOrte.find((o) => o.id === pfeil)?.msg ?? 'Dieser Ort passt nicht.'));
-  if (a.bezug) {
-    if (!bezug) m.push(`Das Bezugsdreieck ${a.bezugName ?? ''} fehlt noch.`);
-    else if (bezug !== a.bezug) m.push('Bezug: ' + (a.bezugOrte.find((o) => o.id === bezug)?.msg ?? 'Dieser Ort passt nicht.'));
-  }
+  a.bezuege.forEach((b, i) => {
+    const w = bezuege[i] ?? null;
+    if (!w) m.push(`Das Bezugsdreieck ${b.name} fehlt noch.`);
+    else if (w !== b.richtig) m.push(`Bezug ${b.name}: ` + (b.orte.find((o) => o.id === w)?.msg ?? 'Dieser Ort passt nicht.'));
+  });
   return m.length ? { ok: false, msg: m.join('<br>') } : { ok: true };
 }

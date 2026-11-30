@@ -84,6 +84,12 @@ export class Zeichnung {
     }
     indikator(this.s, x, y, zeilen, farbe);
   }
+  /** Leerer Rahmen (gestrichelt, mit ?) als Platzhalter, bis Elias ihn ausfüllt. */
+  rahmenLeer(fx: number, fy: number, zeilen: GtZeile[]) {
+    const w = indikatorBreite(zeilen), hh = zeilen.length * 30;
+    this.s.append(el('rect', { x: fx * E, y: fy * E, width: w, height: hh, fill: '#fff', stroke: C.GRAU, 'stroke-width': 1.3, 'stroke-dasharray': '5 3' }));
+    txt(this.s, fx * E + w / 2, fy * E + hh / 2 + 6, '?', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 18 });
+  }
   /** Rahmen direkt unter einer Masszahl (für Bohrungsachsen). */
   rahmenUnter(fx: number, fy: number, zeilen: GtZeile[]) {
     indikator(this.s, fx * E, fy * E, zeilen);

@@ -20,7 +20,7 @@ export function symbol(p: Eltern, sym: SymId, cx: number, cy: number, g = 20, fa
   const K = (cx: number, cy: number, r: number) => grp.append(el('circle', { cx, cy, r }));
   const pfeil = (x1: number, y1: number, x2: number, y2: number) => {
     L(x1, y1, x2, y2);
-    const a = Math.atan2(y2 - y1, x2 - x1), s = 4.5, b = 0.42;
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 6, b = 0.45;
     const p1 = [x2 - s * Math.cos(a - b), y2 - s * Math.sin(a - b)], p2 = [x2 - s * Math.cos(a + b), y2 - s * Math.sin(a + b)];
     grp.append(el('polygon', { points: `${x2},${y2} ${p1.join(',')} ${p2.join(',')}`, fill: farbe, 'stroke-width': 0.8 }));
   };

@@ -342,6 +342,17 @@ const TEILE = {
     d.hilf(70, 26, 70, 37); d.hilf(90, 26, 90, 37);
     d.mass(70, 28, 90, 28, '⌀10');
   },
+  stirn: (d: Zeichnung) => {
+    d.teil([[30, 28], [120, 28], [120, 58], [30, 58]]);
+    d.mitte(24, 43, 132, 43);
+    d.mass(45, 28, 45, 58, '⌀30');
+  },
+  gesamtlauf: (d: Zeichnung) => {
+    d.teil([[18, 36], [48, 36], [48, 28], [112, 28], [112, 36], [142, 36], [142, 52], [112, 52], [112, 60], [48, 60], [48, 52], [18, 52]]);
+    d.mitte(12, 44, 148, 44);
+    d.mass(33, 36, 33, 52, '⌀20');
+    d.mass(127, 36, 127, 52, '⌀20');
+  },
   nut: (d: Zeichnung) => {
     d.teil([[40, 38], [70, 38], [70, 48], [90, 48], [90, 38], [120, 38], [120, 64], [40, 64]]);
     d.mitte(80, 33, 80, 70);
@@ -368,6 +379,11 @@ interface SetzenDef {
   bezugOrte: OrtE[];
   pfeil: string;
   bezug?: string;
+  /** zweites Bezugsdreieck (gemeinsamer Bezug A-B) */
+  bezug2?: { name: string; orte: OrtE[]; richtig: string };
+  /** Rahmen zuerst selbst ausfüllen, dann setzen */
+  kombi?: boolean;
+  karte?: string;
   warum: string;
   hoehe: number;
 }
@@ -383,42 +399,60 @@ function leiter(g: SVGElement, fx: number, fy: number, zeilen: GtZeile[], o: Ort
 }
 
 function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
-  const pfeilOrte = d.pfeilOrte.map(ort), bezugOrte = d.bezugOrte.map(ort);
-  const name = d.zeile[0].bezug[0] || undefined;
-  const vorschau = (g: SVGGElement, p: Ort | null, b: Ort | null) => {
+  const pfeilOrte = d.pfeilOrte.map(ort);
+  const name = (d.zeile[0].bezug[0] || 'A').split('-')[0];
+  const bezuege = [
+    ...(d.bezug ? [{ name, orte: d.bezugOrte.map(ort), richtig: d.bezug }] : []),
+    ...(d.bezug2 ? [{ name: d.bezug2.name, orte: d.bezug2.orte.map(ort), richtig: d.bezug2.richtig }] : []),
+  ];
+  const vorschau = (g: SVGGElement, p: Ort | null, bs: (Ort | null)[]) => {
     if (p) leiter(g, d.rahmen[0], d.rahmen[1], d.zeile, p);
-    if (b) bezugZeichnen(g, b.x, b.y, name ?? 'A', b.dir, 10);
+    bs.forEach((b, i) => b && bezugZeichnen(g, b.x, b.y, bezuege[i].name, b.dir, 10));
   };
-  const grund = (titel: string) => {
+  const grund = (titel: string, leer: boolean) => {
     const z_ = new Zeichnung(d.hoehe, titel);
     TEILE[d.teil](z_);
     d.markiere(z_);
-    z_.rahmen(d.rahmen[0], d.rahmen[1], d.zeile);
+    if (leer) z_.rahmenLeer(d.rahmen[0], d.rahmen[1], d.zeile);
+    else z_.rahmen(d.rahmen[0], d.rahmen[1], d.zeile);
     return z_;
   };
+  const setzenText = bezuege.length
+    ? `Setze den Pfeil und ${bezuege.length > 1 ? 'die Bezugsdreiecke' : 'das Bezugsdreieck'}.`
+    : 'Setze den Pfeil.';
+  const zeilenWorte = d.zeile.map(zeileWorte);
   return task({
     id: d.id,
-    karte: 'setzen',
+    karte: d.karte ?? 'setzen',
     stufe: d.stufe,
-    familie: 'bild',
+    familie: d.kombi ? 'kette' : 'bild',
     title: d.title,
     gen: () => ({}),
     text: () =>
-      `${d.text}<br>Der Rahmen ist schon ausgefüllt: <b>${zeileText(d.zeile[0])}</b>. ${d.bezug ? 'Setze den Pfeil und das Bezugsdreieck.' : 'Setze den Pfeil.'}<br><span style="color:${C.V}">Orange</span> = toleriertes Element.`,
-    asks: () => [{
-      kind: 'setzen', k: d.bezug ? 'Pfeil und Bezug setzen' : 'Pfeil setzen',
-      basis: () => grund(d.title).s, vorschau, pfeilOrte, bezugOrte, pfeil: d.pfeil, bezug: d.bezug, bezugName: name,
-    }],
+      d.kombi
+        ? `${d.text}<br>Fülle zuerst den Rahmen aus. ${setzenText}<br><span style="color:${C.V}">Orange</span> = toleriertes Element.`
+        : `${d.text}<br>Der Rahmen ist schon ausgefüllt: <b>${zeileText(d.zeile[0])}</b>. ${setzenText}<br><span style="color:${C.V}">Orange</span> = toleriertes Element.`,
+    asks: () => [
+      ...(d.kombi ? [{ kind: 'rahmen' as const, k: '1. Rahmen ausfüllen', soll: d.zeile }] : []),
+      {
+        kind: 'setzen' as const,
+        k: d.kombi ? '2. Pfeil und Bezug setzen' : bezuege.length ? 'Pfeil und Bezug setzen' : 'Pfeil setzen',
+        basis: () => grund(d.title, !!d.kombi).s,
+        vorschau, pfeilOrte, pfeil: d.pfeil, bezuege,
+      },
+    ],
     tipps: () => [
+      ...(d.kombi ? ['Rahmen: Geht es um Form, Richtung, Ort oder Lauf? Ist das tolerierte Element eine Achse? Dann ⌀ vor den Wert.'] : []),
       'Fläche oder Achse? Bei einer Fläche zeigt der Pfeil deutlich neben die Masslinie. Bei einer Achse oder Mittelebene steht er in Verlängerung der Masslinie.',
       'Für das Bezugsdreieck gilt dasselbe: Bezug ist eine Achse oder Mittelebene → Dreieck an die Masslinie. Bezug ist eine Fläche → Dreieck auf die Fläche.',
+      ...(d.kombi ? zeilenWorte : []),
       d.warum,
     ],
-    loesung: () => [d.warum],
+    loesung: () => [...(d.kombi ? zeilenWorte : []), d.warum],
     loesungsbild() {
-      const z_ = grund(`${d.title}: Lösung`);
+      const z_ = grund(`${d.title}: Lösung`, false);
       const g = el('g', {});
-      vorschau(g, pfeilOrte.find((o) => o.id === d.pfeil) ?? null, bezugOrte.find((o) => o.id === d.bezug) ?? null);
+      vorschau(g, pfeilOrte.find((o) => o.id === d.pfeil) ?? null, bezuege.map((b) => b.orte.find((o) => o.id === b.richtig) ?? null));
       z_.s.append(g);
       return z_.s;
     },
@@ -480,6 +514,34 @@ const SETZEN_DEF: SetzenDef[] = [
     bezugOrte: [['unten', 60, 64, 'down', 'So wäre die Unterseite der Bezug, nicht die Mittelebene. Für die Mittelebene gehört das Dreieck an die Masslinie 80.'], ['seite', 40, 51, 'left', 'Das wäre die linke Seitenfläche, nicht die Mittelebene.'], ['mass', 120, 80, 'down']],
     pfeil: 'mass', bezug: 'mass',
     warum: 'Mittelebenen erkennt man an der Masslinie: Pfeil in Verlängerung der Masslinie 20 (Nut), Bezugsdreieck am Ende der Masslinie 80 (Platte).',
+  },
+  {
+    id: 's7', stufe: 3, title: 'Setzen: Gesamtlauf zu A-B', hoehe: 84, teil: 'gesamtlauf', rahmen: [26, 6],
+    text: 'Die Mantelfläche des Mittelteils darf beim Drehen um die gemeinsame Achse der Lagersitze A und B höchstens 0,05 mm abweichen.',
+    zeile: [z('gesamtlauf', '0,05', ['A-B'])], markiere: (d) => { d.markiere(48, 28, 112, 28); d.markiere(48, 60, 112, 60); },
+    pfeilOrte: [['schulter', 48, 32, 'left', 'Das ist die Schulter am Absatz. Gesamtlauf gilt hier für die Mantelfläche.'], ['flaeche', 80, 28, 'up'], ['sitz', 132, 36, 'up', 'Das ist der Lagersitz B. Er ist Bezug, nicht toleriert.']],
+    bezugOrte: [['flaeche', 24, 52, 'down', 'So wäre die Mantelfläche des Lagersitzes der Bezug. Für seine Achse gehört das Dreieck an die Masslinie ⌀20.'], ['mass', 33, 52, 'down'], ['stirn', 18, 44, 'left', 'Das wäre die linke Stirnfläche.']],
+    bezug2: { name: 'B', richtig: 'mass', orte: [['mass', 127, 52, 'down'], ['mitte', 96, 60, 'down', 'Das ist der Mittelteil, also das tolerierte Element, nicht der Lagersitz B.'], ['flaeche', 136, 52, 'down', 'So wäre die Mantelfläche des Lagersitzes der Bezug. Für seine Achse gehört das Dreieck an die Masslinie ⌀20.']] },
+    pfeil: 'flaeche', bezug: 'mass',
+    warum: 'Pfeil auf die Mantelfläche des Mittelteils (Lauftoleranz gilt für die abgetastete Fläche). A und B sind die Achsen der Lagersitze: beide Dreiecke an die Masslinien ⌀20. Im Rahmen steht der gemeinsame Bezug A-B.',
+  },
+  {
+    id: 's8', stufe: 3, kombi: true, title: 'Ausfüllen und setzen: Koaxialität', hoehe: 82, teil: 'koax', rahmen: [56, 6],
+    text: 'Die Achse des Zapfens ⌀20 muss in einem Zylinder ⌀0,02 mm liegen. Die Achse dieses Zylinders ist die Achse A des dicken Teils ⌀40.',
+    zeile: [z('koaxialitaet', '0,02', ['A'], { zone: '⌀' })], markiere: (d) => d.markiere(80, 45, 124, 45, true),
+    pfeilOrte: [['mass', 105, 38, 'up'], ['flaeche', 94, 38, 'up', FLAECHE_NICHT_ACHSE], ['stirn', 120, 45, 'right', 'Das ist die Stirnfläche des Zapfens, nicht seine Achse.']],
+    bezugOrte: [['flaeche', 64, 60, 'down', 'So wäre die Mantelfläche des dicken Teils der Bezug. Für seine Achse gehört das Dreieck an die Masslinie ⌀40.'], ['mass', 45, 60, 'down'], ['stirn', 30, 45, 'left', 'Das wäre die linke Stirnfläche.']],
+    pfeil: 'mass', bezug: 'mass',
+    warum: 'Achse zu Achse: Pfeil in Verlängerung der Masslinie ⌀20, Dreieck A an die Masslinie ⌀40. Im Rahmen steht ⌀ vor dem Wert, weil die Zone ein Zylinder ist.',
+  },
+  {
+    id: 's9', stufe: 3, kombi: true, title: 'Ausfüllen und setzen: Stirnfläche', hoehe: 80, teil: 'stirn', rahmen: [72, 6],
+    text: 'Die rechte Stirnfläche der Welle muss zwischen zwei Ebenen im Abstand 0,04 mm liegen. Die Ebenen stehen senkrecht zur Achse A der Welle.',
+    zeile: [z('rechtwinkligkeit', '0,04', ['A'])], markiere: (d) => d.markiere(120, 28, 120, 58),
+    pfeilOrte: [['mantel', 100, 28, 'up', 'Das ist die Mantelfläche, nicht die Stirnfläche.'], ['links', 30, 36, 'left', 'Das ist die linke Stirnfläche.'], ['stirn', 120, 36, 'right']],
+    bezugOrte: [['mantel', 72, 58, 'down', 'So wäre die Mantelfläche der Bezug, nicht die Achse. Für die Achse gehört das Dreieck an die Masslinie ⌀30.'], ['mass', 45, 58, 'down'], ['links', 30, 50, 'left', 'Das wäre die linke Stirnfläche.']],
+    pfeil: 'stirn', bezug: 'mass',
+    warum: 'Toleriert ist eine Fläche: Pfeil direkt auf die rechte Stirnfläche, kein ⌀ im Rahmen. Der Bezug ist die Achse: Dreieck A an die Masslinie ⌀30.',
   },
 ];
 

@@ -20,11 +20,14 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [ ] **GPS: ISO 14405-1 Seiten 17 ff.** (M, 25.11.): Elias hat bisher nur die Übersicht (S. 16). Einzelne Modifikatoren (LP, GG, CC …) mit Bild folgen, sobald die Seiten da sind. Ebenso ISO 14405-2 und -3, 5459, 1101.
 - [ ] **GPS-Kapitel: mehr Bildaufgaben** (M, 25.11.): Das Kapitel hat nur 2 Bildaufgaben. Zeichnung mit Hüllbedingung, Prüfung mit Messschieber und Lehrring (Dualität) zeichnen.
 
-- [x] **GPS-Werkstatt Stufe 2: Pfeil und Bezug setzen** (M, 30.11., erledigt 30.11.): Antwortart `setzen`, Orte im Bild antippen, 6 Aufgaben s1–s6. Offen: Rahmen ausfüllen und setzen in einer Aufgabe kombinieren; gemeinsamer Bezug A-B setzen (zwei Dreiecke).
+- [x] **GPS-Werkstatt Stufe 2: Pfeil und Bezug setzen** (M, 30.11., erledigt 30.11.): Antwortart `setzen`, Orte im Bild antippen, 6 Aufgaben s1–s6. Nachtrag 30.11.: s7 gemeinsamer Bezug A-B (zwei Dreiecke), s8/s9 Rahmen ausfüllen und setzen in einer Aufgabe.
 - [ ] **Rahmen-Dialog: Modifikatoren beim Bezug** (S, 30.11.): (M) und (L) wirken nur hinter dem Toleranzwert. Bezug mit (M), z. B. «A (M)», geht noch nicht. Erst bauen, wenn eine Aufgabe es braucht.
 - [ ] **Rahmen-Dialog: Symbolname am Handy** (S, 30.11.): Der Name einer Kachel erscheint nur beim Darüberfahren mit der Maus. Am Handy sieht Elias nur das Bild. Überlegen, ob der Name nach dem Antippen kurz eingeblendet werden soll (verrät aber nichts, nur Lernhilfe).
 - [ ] **Bild w15 Position: Schrift klein** (S, 30.11.): Breites Bild mit TED-Kästchen, ⌀12 und Rahmen. Am Handy wirkt der Rahmen in der Lösung klein. Rahmen grösser oder Teil schmaler zeichnen.
 - [ ] **Alte Rahmen-Aufgaben k10h–k10w** (S, 30.11.): Sind jetzt als w1–w15 im neuen Format. Beim Umzug des Kapitels «Form und Lage» nicht doppelt übernehmen.
+
+- [ ] **Kombi-Aufgaben: Platzhalter nach dem Lösen füllen** (S, 30.11.): Bei s8/s9 bleibt im Setzen-Bild der gestrichelte Rahmen «?» stehen, auch wenn alles richtig ist. Schöner: dann den ausgefüllten Rahmen zeigen.
+- [ ] **Breite Teile im Setzen-Bild klein** (S, 30.11.): s7 (Welle mit zwei Lagersitzen) ist am Handy klein, Masszahlen ⌀20 kaum lesbar. Teil kürzer zeichnen oder Schrift grösser.
 
 ## Wichtig
 

@@ -43,14 +43,20 @@ for (const fach of FAECHER) {
               }
               if (isSetzen(a)) {
                 const ids = (o: { id: string }[]) => o.map((x) => x.id);
+                const richtig = a.bezuege.map((b) => b.richtig);
                 expect(ids(a.pfeilOrte), `${t.id}: richtiger Pfeil-Ort`).toContain(a.pfeil);
-                if (a.bezug) expect(ids(a.bezugOrte), `${t.id}: richtiger Bezug-Ort`).toContain(a.bezug);
-                expect(pruefeSetzen(a.pfeil, a.bezug ?? null, a).ok).toBe(true);
+                expect(pruefeSetzen(a.pfeil, richtig, a).ok).toBe(true);
                 for (const o of a.pfeilOrte.filter((o) => o.id !== a.pfeil)) {
                   expect(o.msg, `${t.id}: Meldung für ${o.id}`).toBeTruthy();
-                  expect(pruefeSetzen(o.id, a.bezug ?? null, a).ok).toBe(false);
+                  expect(pruefeSetzen(o.id, richtig, a).ok).toBe(false);
                 }
-                for (const o of a.bezugOrte.filter((o) => o.id !== a.bezug)) expect(o.msg, `${t.id}: Meldung für Bezug ${o.id}`).toBeTruthy();
+                a.bezuege.forEach((b, i) => {
+                  expect(ids(b.orte), `${t.id}: richtiger Ort für ${b.name}`).toContain(b.richtig);
+                  for (const o of b.orte.filter((o) => o.id !== b.richtig)) {
+                    expect(o.msg, `${t.id}: Meldung für Bezug ${b.name} ${o.id}`).toBeTruthy();
+                    expect(pruefeSetzen(a.pfeil, richtig.map((r, j) => (j === i ? o.id : r)), a).ok).toBe(false);
+                  }
+                });
                 expect(a.basis()).toBeTruthy();
                 continue;
               }

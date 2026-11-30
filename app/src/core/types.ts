@@ -62,21 +62,27 @@ export interface RahmenAsk {
   hilfe?: GtHilfe;
 }
 
-/** Pfeil der Hinweislinie und Bezugsdreieck im Bild setzen (Orte antippen). */
+/** Ein Bezugsdreieck, das gesetzt werden muss. */
+export interface SetzenBezug {
+  /** Buchstabe, z. B. A */
+  name: string;
+  orte: Ort[];
+  /** id des richtigen Orts */
+  richtig: string;
+}
+
+/** Pfeil der Hinweislinie und Bezugsdreiecke im Bild setzen (Orte antippen). */
 export interface SetzenAsk {
   kind: 'setzen';
   k: string;
-  /** Bild ohne Pfeil und Bezug (mit Rahmen) */
+  /** Bild ohne Pfeil und Bezug */
   basis: () => SVGSVGElement;
-  /** zeichnet die gewählten Orte in die Gruppe g */
-  vorschau: (g: SVGGElement, pfeil: Ort | null, bezug: Ort | null) => void;
+  /** zeichnet die gewählten Orte in die Gruppe g (bezuege in derselben Reihenfolge wie `bezuege`) */
+  vorschau: (g: SVGGElement, pfeil: Ort | null, bezuege: (Ort | null)[]) => void;
   pfeilOrte: Ort[];
-  bezugOrte: Ort[];
   /** id des richtigen Orts */
   pfeil: string;
-  bezug?: string;
-  /** Buchstabe des Bezugs, z. B. A */
-  bezugName?: string;
+  bezuege: SetzenBezug[];
 }
 
 export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk;

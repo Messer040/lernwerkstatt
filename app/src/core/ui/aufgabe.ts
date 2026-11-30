@@ -71,7 +71,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         zeile.append(h('div', { class: 'label', html: a.k }), f.el, meldung);
         lesen.push(() => {
           const w = f.wert();
-          const u = pruefeSetzen(w.pfeil, w.bezug, a);
+          const u = pruefeSetzen(w.pfeil, w.bezuege, a);
           if (fertig) {
             if (!u.ok) f.zeigen();
             f.sperren();
