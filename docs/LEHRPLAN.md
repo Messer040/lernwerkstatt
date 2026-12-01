@@ -42,6 +42,7 @@ T = bis Ende 4. Semester eingeführt, E = irgendwann im 1.–8. Semester.
   - Werkstofftechnik: Härten, Oberflächenbehandlung (im Tool: nur alte Artifacts Wärmebehandlung, Fe-C)
   - Maschinentechnik: Zahnräder (im Tool: Kapitel «Zahnräder: Masse berechnen» seit 25.11., Übersetzung seit 25.11. im Kapitel «Zahnräder: Übersetzung und Getriebe», Drehmoment auch in Physik «Umfangskraft»)
   - Zeichnungstechnik: 1. Test ISO GPS (im Tool: alter Zeichnungstrainer Kap. 9–11, FL; neu seit 25.11.: neu/#/zeichnung/gps mit Grundsätzen ISO 8015 und Grössenmassmerkmalen ISO 14405-1, dazu Nachschlagen)
+- 01.12.2026: Elias meldet: Reihen- und Parallelschaltungen werden ein grosses Thema. Buch Nr. 14 (Relais mit Anzugstrom, Haltestrom und Vorwiderstand, Selbsthaltung) kommt sicher. Plan: Abschnitt «Elektro-Schwerpunkt» in `docs/VERBESSERUNGEN.md` und Etappe «Elektro-Block» unten. Testtermin noch offen.
 - 25.11.2026: Elias schickt den ganzen Swissmem ISO-GPS-Guide (Seiten 1–154, 5 PDFs). Testthemen noch nicht genannt: bei Elias nachfragen, welche Kapitel im 1. Test drankommen.
 
 - 24.11.2026, Schulnotizen von Elias (Notizbuch «2. Konstrukteur»), bisher behandelte Themen:
@@ -79,6 +80,17 @@ Ausnahme: Kommt in der Schule ein Test (z. B. Zahnräder, ISO GPS), diesen kurz 
 - [ ] Prüfungssimulation Physik und Mathe (gemischt, ohne Tipps, Note pro Thema)
 - [ ] Formel-Check nach dem Prüfen (siehe VERBESSERUNGEN)
 - [ ] Alle Physik- und Mathe-Lernziele im Schullehrplan abhaken
+
+### Elektro-Block (geplant 01.12.2026, noch nicht begonnen)
+Wird vorgezogen, sobald Elias einen Testtermin nennt (Schultest hat Vorrang). Details: `docs/VERBESSERUNGEN.md`, Abschnitt «Elektro-Schwerpunkt».
+- [ ] r13 Relais korrigieren (Selbsthaltung wie im Buch Bild 4)
+- [ ] Kapitel Relais und Selbsthaltung (mit Bild `selbsthaltung`)
+- [ ] Reihenschaltung: zusätzliche Aufgaben
+- [ ] Parallelschaltung: Buchaufgaben einbauen (sobald Seiten da sind)
+- [ ] Kapitel Gemischte Schaltungen
+- [ ] Kapitel Spannungsteiler
+- [ ] Wissensspeicher Elektro und Seite «Nachschlagen»
+- [ ] Prüfungssimulation Elektro
 
 ### Danach (Reihenfolge offen)
 Zahnräder · ISO GPS · Härten und Oberflächen · Elektrotechnik weiter · Steuerungstechnik · Fertigungstechnik · Repetition Festigkeitslehre und Werkstoffe

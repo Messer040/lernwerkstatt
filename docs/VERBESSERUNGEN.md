@@ -90,6 +90,26 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [ ] **Elektrotechnik: Pfeilrichtung im Buch abgleichen** (S, 24.11.): Im Bild zeigt der blaue Pfeil die Antriebsrichtung der Quelle (Strom raus am Pluspol). Prüfen, ob das Buch den Pfeil gleich zeichnet, und im Zweifel anpassen.
 - [ ] **Elektrotechnik: Begriff «Teilspannung»** (S, 24.11.): Im Kapitel heissen U1 bis U3 durchgehend Teilspannung, U01 und U02 Erzeugerspannung. Mit dem Buch abgleichen (Begriff Spannungsabfall).
 
+### Elektro-Schwerpunkt (geplant 01.12., Wunsch Elias: Reihen- und Parallelschaltung werden ein grosses Thema, Relais aus Buch Nr. 14 kommt sicher)
+Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-reihenschaltung/`). Alle 15 Buchaufgaben sind schon als r1–r18 bzw. e5 eingebaut. Noch nichts umsetzen, nur geplant.
+- [ ] **r13 Relais: Text und Bild falsch** (S, 01.12.): Die Aufgabe sagt, K1 überbrücke Rv beim Anziehen und öffne danach. Im Buch (Bild 4) ist es umgekehrt: Eine Selbsthaltung. S1 (Öffner) = Aus, S2 (Schliesser) = Ein. S2 liegt parallel zum Zweig «Kontakt K1 + Rv». Ablauf: S2 drücken → Spule an 48 V, 29 mA → K1 schliesst → S2 loslassen → Strom fliesst über K1 und Rv, 22 mA. Die Zahlen stimmen (R_Spule ≈ 1655 Ω, Rv ≈ 527 Ω, U_Spule ≈ 36,4 V). Text, Tipps und Bild (`reihe` mit `schalter` über Rv) korrigieren.
+- [ ] **Neues Kapitel «Relais und Selbsthaltung»** (L, 01.12.): Route `elektro/relais`. Lernkarten: 1 Relais-Aufbau (Spule, Kontakt, Schliesser, Öffner), 2 Anzugstrom und Haltestrom, 3 Sparwiderstand (Vorwiderstand) rechnen, 4 Selbsthaltung Schritt für Schritt, 5 Fehler und Grenzfälle. Aufgabenideen (ca. 15–18):
+  - Buch Nr. 14 mit Zufallswerten (Spannung 12/24/48 V, Anzug- und Haltestrom).
+  - Ablauf ordnen: «S2 drücken, Spule zieht an, K1 schliesst, S2 loslassen, Relais hält, S1 drücken, Relais fällt ab».
+  - Bild deuten: Welcher Strom fliesst in welchem Schaltzustand? (S1/S2 gedrückt oder nicht, K1 offen oder zu.)
+  - Was wäre wenn: Rv zu gross → Haltestrom zu klein → Relais fällt ab. Rv = 0 → Spule wird warm. S1 und S2 gleichzeitig gedrückt → Aus hat Vorrang.
+  - Grenzwert: grösster zulässiger Rv, damit der Haltestrom noch reicht (Ungleichung).
+  - Energie: Leistung der Spule beim Anziehen und beim Halten, Wärme in Rv, Ersparnis in % (Verknüpfung mit «elektrische Leistung»).
+  - Fehler finden: Elias nimmt U : I_halt als Rv (vergisst die Spule).
+  - Praxis: Not-Aus als Öffner, warum Selbsthaltung nach Stromausfall nicht von allein wieder anläuft (Sicherheit).
+  Neues Bild `selbsthaltung` in `faecher/elektro/relais/bilder.ts`: senkrechter Stromlaufplan wie im Buch, Schaltzustand pro Aufgabe (Kontakte offen/zu, Stromweg farbig). In ARCHITEKTUR «Wiederverwendbare Bilder» eintragen. Später nützlich für Steuerungstechnik (4. Sem.: el. Steuerungen).
+- [ ] **Labor «Selbsthaltung»** (M, 01.12.): Taster S1 und S2 antippen, Kontakte schalten sichtbar, Stromweg leuchtet, Anzeige I und U_Spule. Braucht den Laborbaustein (siehe Labor Reibung).
+- [ ] **Kapitel «Gemischte Schaltungen»** (L, 01.12.): Reihe + parallel zusammen. Ersatzwiderstand Schritt für Schritt (Teilschaltungen zusammenfassen), Ströme und Spannungen pro Zweig. Messschaltung mit überbrückenden Schaltern (wie Buch Bild 2, Nr. 11) als Brücke von der Reihen- zur gemischten Schaltung.
+- [ ] **Kapitel «Spannungsteiler»** (M, 01.12.): Unbelastet und belastet, Potentiometer. Anknüpfen an Buch Nr. 12 (10 messbare Teilspannungen) und Nr. 13 (Verhältnis der Teilspannungen).
+- [ ] **Reihenschaltung: mehr Aufgaben** (M, 01.12.): Ergänzen zu r1–r18: Teilspannungen messen (welche Punkte, welcher Wert), Lampenkette mit Drahtbrücken als Prozentaufgabe mit Zufall, Vorwiderstand für LED (eine LED, Normreihe E12 wählen), Fehlersuche «eine Lampe brennt durch» (alle aus).
+- [ ] **Wissensspeicher Elektro** (M, 01.12.): `app/src/faecher/elektro/wissen.ts` mit Formeln Reihe (R = R1 + R2 + …, U = U1 + U2 + …, U1 : U2 = R1 : R2, n gleiche Widerstände), Maschenregel (ΣU = 0, vorzeichenrichtig), Vorwiderstand Rv = (U − U_Last) : I, Relais (Anzugstrom, Haltestrom, Schliesser, Öffner, Selbsthaltung), Parallelschaltung. Seite «Nachschlagen» für Elektro bauen (siehe «Wissensspeicher für alle Fächer»).
+- [ ] **Prüfungssimulation Elektro** (M, 01.12.): Gemischt aus Reihe, Parallel, Masche, Relais, ohne Tipps, Note pro Thema. Erst nach dem Kapitel Relais.
+
 ## Mittel
 
 - [ ] **Neue Kapitel aus BBZ-Prüfungen** (L, 20.11.): Druckfestigkeit/Flächenpressung, Zugfestigkeit/Beanspruchungsarten, Mathematik-Repetition (Gewichtskraft, Pythagoras, Anschnittlänge 118°, gestreckte Länge, Flächen).
