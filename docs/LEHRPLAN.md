@@ -31,7 +31,7 @@ T = bis Ende 4. Semester eingeführt, E = irgendwann im 1.–8. Semester.
 | Elektrotechnik | Masche, Reihenschaltung, Parallelschaltung (neu 26.11., Buch S. 50–51 als p19–p23 am 01.12.); Nachschlagen Elektro mit 41 Einträgen aus Fachkunde Elektrotechnik S. 46–61 (01.12.) | Relais, gemischt, Spannungsteiler, Brücke, Widerstand messen, Spannungsquelle, el. Energie und Kosten |
 | Mathematik | Biegen (neu) | Algebra, Trigonometrie, Geometrie, Funktionen |
 | Maschinentechnik | neu: Getriebearten (8 Aufgaben), Zahnräder: Masse berechnen (19 Aufgaben) und Zahnräder: Übersetzung und Getriebe (21 Aufgaben), 25.11.; sonst nur alte Einzel-Artifacts (Lager, Wellen, Führungen) | Verbindungen, Zahnrad-Getriebe, Federn |
-| Werkstofftechnik | neu 01.12., neues Fach `werkstoff`: Glühen und Härten (18 Aufgaben h1–h18) und Vergüten und Oberflächenhärten (19 Aufgaben v1–v19), Nachschlagen mit 20 Einträgen; alt: Fe-C-Trainer, Festigkeitslehre Repetition | Fe-C-Diagramm (neu), Werkstoffarten, Normbezeichnungen, Härteprüfung; Festigkeitslehre als Repetition (Schule schon durch) |
+| Werkstofftechnik | neu 01.12., neues Fach `werkstoff`: Glühen und Härten (18 Aufgaben h1–h18), Vergüten und Oberflächenhärten (19 Aufgaben v1–v19), Korrosion und Schadensanalyse (31 Aufgaben k1–k31), Beanspruchung und zulässige Spannung (20 Aufgaben b1–b20), Nachschlagen mit 41 Einträgen; alt: Fe-C-Trainer, Festigkeitslehre Repetition | Fe-C-Diagramm (neu), Werkstoffarten, Normbezeichnungen, Härteprüfung; Festigkeitslehre rechnen (Zug, Druck, Abscherung, Flächenpressung) aus altem Artifact umziehen |
 | Fertigungstechnik | – | Spanen (v_c, n, f), CNC, Messfehler |
 | Steuerungstechnik | – | Logik, Pneumatik-Symbole, Weg-Schritt-Diagramm |
 
@@ -45,6 +45,7 @@ T = bis Ende 4. Semester eingeführt, E = irgendwann im 1.–8. Semester.
 - 01.12.2026: In der Schule jetzt Thema **Parallelschaltung**. Elias schickt Fachkunde Elektrotechnik S. 46–61 (ohne S. 60). Abgelegt, Wissen erfasst, Parallel-Buchbeispiele eingebaut, Rest geplant.
 - 01.12.2026: Elias meldet: Reihen- und Parallelschaltungen werden ein grosses Thema. Buch Nr. 14 (Relais mit Anzugstrom, Haltestrom und Vorwiderstand, Selbsthaltung) kommt sicher. Plan: Abschnitt «Elektro-Schwerpunkt» in `docs/VERBESSERUNGEN.md` und Etappe «Elektro-Block» unten. Testtermin noch offen.
 - 01.12.2026: Elias schickt Buchseiten Wärmebehandlung (Wiederholungsfragen 1–7 und Antworten, dazu Vergüten, Randschicht-, Einsatzhärten, Nitrieren, Tabelle Kaltarbeitsstähle). Eingebaut als Fach Werkstofftechnik, Kapitel `werkstoff/haerten` und `werkstoff/vergueten`. Testtermin noch offen.
+- 01.12.2026: Elias schickt Buch Werkstofftechnik S. 508–517: Korrosion und Korrosionsschutz, Schadensanalyse, Beanspruchung und Festigkeit. Eingebaut als `werkstoff/korrosion` und `werkstoff/beanspruchung`, Wissen erfasst. Testtermin noch offen.
 - 25.11.2026: Elias schickt den ganzen Swissmem ISO-GPS-Guide (Seiten 1–154, 5 PDFs). Testthemen noch nicht genannt: bei Elias nachfragen, welche Kapitel im 1. Test drankommen.
 
 - 24.11.2026, Schulnotizen von Elias (Notizbuch «2. Konstrukteur»), bisher behandelte Themen:
@@ -96,6 +97,6 @@ Wird vorgezogen, sobald Elias einen Testtermin nennt (Schultest hat Vorrang). De
 - [ ] Prüfungssimulation Elektro
 
 ### Danach (Reihenfolge offen)
-Zahnräder · ISO GPS · Härten und Oberflächen ([x] 01.12., neu/#/werkstoff) · Elektrotechnik weiter · Steuerungstechnik · Fertigungstechnik · Repetition Festigkeitslehre und Werkstoffe
+Zahnräder · ISO GPS · Härten und Oberflächen ([x] 01.12., neu/#/werkstoff) · Korrosion, Beanspruchung ([x] 01.12.) · Elektrotechnik weiter · Steuerungstechnik · Fertigungstechnik · Repetition Festigkeitslehre und Werkstoffe
 
 Regel für jede Sitzung: Vor einem neuen Kapitel diese Datei lesen. Die oberste offene Zeile im Fahrplan ist das nächste Kapitel. Erledigtes mit [x] und Datum abhaken.

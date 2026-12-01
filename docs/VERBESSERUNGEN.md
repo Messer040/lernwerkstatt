@@ -173,6 +173,10 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Umfangskraft: Buchwerte nicht fest** (S, 24.11.): Im alten Trainer kam die erste Aufgabe mit den Buchwerten (bk). Neu sind alle Werte zufällig. Bei Bedarf die Buchwerte als erste Ziehung ergänzen.
 - [ ] **Umfangskraft: Seiltrommel-Bild nicht massstäblich** (S, 24.11.): Zähnezahl im Bild nur Optik (8 bis 46 Zähne). Bei der Montagepresse ist z_2 = 48 fest gezeichnet.
 
+- [ ] **Festigkeitslehre rechnen umziehen** (M, 01.12.): Altes Artifact «Festigkeitslehre Repetition» hat Zug (7 Buchaufgaben) und Druck (4 Aufgaben) mit Lösungen. Als eigenes Kapitel oder als Karte in `werkstoff/beanspruchung` umziehen, dazu Abscherung und Flächenpressung.
+- [ ] **Korrosion: Normalpotenziale gegen Buchtabelle prüfen** (S, 01.12.): Die Werte in `korrosion/daten.ts` sind übliche Tabellenwerte. Das Buch zeigt die Reihe nur als Grafik. Mit Tabellenbuch abgleichen (v. a. Cr, Mn, Pt).
+- [ ] **Korrosion: Spannungsrisskorrosion als Bild** (S, 01.12.): `korrArt` zeichnet 8 Arten, Spannungsriss- und Schwingungsrisskorrosion fehlen als Bild.
+
 ## Erledigt
 
 - [x] 24.11.2026: Kapitel «Umfangskraft» umgezogen (u1–u22: 17 alte Aufgaben + 5 neue: Was wäre wenn u18, Umgekehrt u19, Schätzen u20, Fehler finden u21, Bild deuten u22). Dabei gefunden und behoben: Alte Aufgabe cu3 (Zahnrad auf der Welle) erlaubte a = l : 2. Dann sind F_A und F_B gleich gross und ein vertauschter Hebelarm bleibt unbemerkt. Neu: l aus 400, 500, 600 mm. Alte Aufgabe cu2 hatte einen orangen Kasten in der Oberfläche. Neu: Zeilen mit Formelfarbe. Neue Bausteine in `svg.ts`: `zahnrad`, `scheibe`, `radSeite`, `geschw`, `mittellinie`.

@@ -79,6 +79,8 @@ app/
 | Bemassung (Zeichnungstechnik) | zeichnung/ Kap. 7 «Bemassung» (k7a–k7k) | neu/#/zeichnung/bemassung (16 Aufgaben bm1–bm16, 4 Lernkarten; alle Rechnungen mit Zufallswerten und Fehlerwerten; neu: Toleranzsumme Reihe/parallel, steigend → Einzelmasse, Lochkreis-Sehne, Schätzen Abstand, Fehlerbild mit 4 nummerierten Massen, Zuschnitt-Fehler; Bilder in `faecher/zeichnung/bemassung/bilder.ts`, Masszahlen 20 px) |
 | Glühen und Härten (Werkstofftechnik, neues Fach `werkstoff`) | neu geschrieben nach Buch Wärmebehandlung, Wiederholungsfragen 1–7 (Fotos im privaten Repo `unterlagen/bilder/2026-12-01-waermebehandlung/`) | neu/#/werkstoff/haerten (18 Aufgaben h1–h18, 3 Lernkarten, Fehlerwerte; Härtetemperatur aus eigener Linie GS mit Stützpunkten in `faecher/werkstoff/daten.ts`) |
 | Vergüten und Oberflächenhärten (Werkstofftechnik) | neu geschrieben nach Buch Vergüten 1–11 (gleiche Fotos) | neu/#/werkstoff/vergueten (19 Aufgaben v1–v19, 4 Lernkarten; v3 und v8 beim ersten Aufruf mit Buchwerten 34Cr4/550 °C und C80U/60 HRC; Vergütungsschaubild vereinfacht linear) |
+| Korrosion und Schadensanalyse (Werkstofftechnik) | neu geschrieben nach Buch S. 508–515, Wiederholungsfragen 1–5 (PDFs und Bilder im privaten Repo `unterlagen/bilder/2026-12-01-korrosion-festigkeit/`) | neu/#/werkstoff/korrosion (31 Aufgaben k1–k31, 5 Lernkarten, Fehlerwerte; k6 beim ersten Aufruf Buchbeispiel Zn/Cu 1,10 V; Normalpotenziale und Beständigkeitstabelle in `werkstoff/korrosion/daten.ts`) |
+| Beanspruchung und zulässige Spannung (Werkstofftechnik) | neu geschrieben nach Buch S. 516–517, Wiederholungsfragen 1–4; Formeln Zug aus altem Artifact «Festigkeitslehre Repetition» | neu/#/werkstoff/beanspruchung (20 Aufgaben b1–b20, 4 Lernkarten, Fehlerwerte; b14 beim ersten Aufruf Buchbeispiel 540 N/mm² : 1,8 = 300 N/mm²) |
 
 ## Toleranzindikator (geometrische Tolerierung)
 - `core/gps.ts`: Symbole (ISO 1101) mit Art und Bezugsregel, `GtZeile` (sym, zone, wert, mod, bezug[3]), `z()` als Kurzform, `pruefeRahmen()` nennt alle Fehler mit Grund (Formtoleranz mit Bezug, ⌀ fehlt, Bezüge vertauscht, A-B, gestapelt vertauscht).
@@ -90,6 +92,8 @@ app/
 
 ## Wiederverwendbare Bilder (für Probeprüfungen)
 - `faecher/werkstoff/bilder.ts`: `fec({baender, frage, c, zeigeH})` Stahlecke Fe-C mit Glüh- und Härtebereichen, `verlauf(art, {frage, ohneTitel})` Temperaturverlauf (`haerten`, `vergueten`, `direkt`, `einfach`, `isotherm`), `gefuege({frage})` grob → fein, `verzug(1|2)` Querschnitt beim Abschrecken, `schaubild(stahl, {t})` Vergütungsschaubild C35E, C45E, 34Cr4, 30CrNiMo8, `tabelle(hervor)` Kaltarbeitsstähle C45U–C105U, `flamm()` Flammhärten mit Nummern 1–4.
+- `faecher/werkstoff/korrosion/bilder.ts`: `spannungsreihe({hervor, ohneWerte})` Zahlengerade mit allen Metallen, `element(a, b, {rollen, U})` galvanisches Element, `tropfen({frage})` Sauerstoffkorrosion, `korrArt(art, {frage})` acht Korrosionsarten im Schnitt, `kathodisch('opfer'|'fremd', {frage})`, `bestaendigkeit({hervor})` Tabelle mit Viertelkreisen.
+- `faecher/werkstoff/beanspruchung/bilder.ts`: `beanspruchung(art, {frage})` Zug, Druck, Abscherung, Biegung, Torsion, Knickung, Flächenpressung, `belastungsfall(fall, {frage})` Spannung über Zeit (I, II, III, allgemein), `kerbe('ohne'|'eckig'|'rund')` Kraftlinien, `zugstab(d, F, {kerbe})`.
 - `faecher/maschinen/getriebearten/bilder.ts`: `getriebe(art)` zeichnet ein Getriebe gross, `getriebeUebersicht(reihe)` alle vier mit Nummern 1–4 in frei wählbarer Reihenfolge. `art` = `stirn` | `kegel` | `schraube` | `schnecke`. `ART[art]` liefert Name und Lage der Wellen. Eigene Zeichnungen, keine Buchbilder.
 - `faecher/maschinen/zahnrad/bilder.ts`: `rad`, `zahn`, `paar`, `kranz` (Zahnkranz mit echter Verzahnung).
 - `faecher/maschinen/uebersetzung/bilder.ts`: `reihe({zs, cw, frage?})` Räderzug mit Drehsinn-Pfeilen und «?», `schema({stufen, namen?, an?, ab?, trommel?})` Getriebeschema.
@@ -98,7 +102,7 @@ app/
 ## Wissensspeicher (Nachschlagen)
 - Pro Fach optional `wissen: Wissen[]` in `faecher/index.ts` (Typ `Wissen` in `core/types.ts`). Datei `faecher/<fach>/wissen.ts`.
 - Seite `#/<fach>/wissen`, Knopf «Nachschlagen» auf der Fachseite. Einträge nach Thema gruppiert, mit Link zum Kapitel und Quelle.
-- Neue Unterlagen: bestehende Einträge ergänzen, nicht doppelt anlegen. Fächer mit Wissen: `zeichnung`, `elektro`, `werkstoff` (01.12., 20 Einträge Wärmebehandlung) (01.12., 41 Einträge aus Fachkunde Elektrotechnik S. 46–61).
+- Neue Unterlagen: bestehende Einträge ergänzen, nicht doppelt anlegen. Fächer mit Wissen: `zeichnung`, `elektro`, `werkstoff` (01.12., 20 Einträge Wärmebehandlung, dazu 21 Einträge Korrosion, Schadensanalyse, Beanspruchung) (01.12., 41 Einträge aus Fachkunde Elektrotechnik S. 46–61).
 
 ## Bilder am Handy
 - `core/draw/einpassen.ts`: `einpassen(svg)` setzt die viewBox auf den Inhalt plus 14 Einheiten Rand (Blatt-Hintergrund zählt nicht). Braucht ein Bild im Dokument.
