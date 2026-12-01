@@ -28,7 +28,7 @@ T = bis Ende 4. Semester eingeführt, E = irgendwann im 1.–8. Semester.
 | --- | --- | --- |
 | Physik | Kräfte, Drehmoment, Lager, Reibung, Arbeit, Leistung, einfache Maschinen, Beschleunigung (neu) · Bewegungen (alt) | Druck, Pascal, Wärmelehre (5. Sem.) |
 | Zeichnungstechnik | neu: GPS-Grundsätze und Grössenmass (24 Aufgaben) und GPS vertieft (41 Aufgaben: Rangordnung rechnen, Modifikatoren, Winkel, Material-Bedingung, Allgemeintoleranz, Oberfläche, Bezüge), 25.11., neues Fach `zeichnung`; GPS-Werkstatt: Rahmen ausfüllen mit Dialog wie SolidWorks (15 Aufgaben) und Pfeil/Bezug setzen (9 Aufgaben, mit A-B und Kombi) und Rahmen lesen (6 Aufgaben) und Fehler finden (8 Aufgaben) und Prüfen mit der Messuhr (4 Aufgaben), 30.11.; Geometrische Tolerierung (13 Aufgaben: Gruppen, Rahmen lesen, Stichprobe mit der Messuhr, Symmetrie und schiefe Achse rechnen, Prüfmittel), 30.11.; Bezüge und Bezugssysteme ISO 5459 (20 Aufgaben: Bezugselement, A-B, A | B | C, 3-2-1, Freiheitsgrade, Bezugsstellen), 30.11.; Bemassung (16 Aufgaben: Grundregeln, Formsymbole, Fase/Senkung, Kanten, Bemassungsarten, Teilung, Lochkreis, Koordinaten, Blechwinkel, Fehler finden), 30.11.; alt: Kap. 9, 11, 12, Form und Lage: Zeichnungen (noch nicht umgezogen) | Geometrische Tolerierung: Profil, Position mit Muster, Modifikatoren nur als Wissen, Übergänge ISO 21204, Position/Muster ISO 5458, Sinnbilder, Skizzieren |
-| Elektrotechnik | Masche, Reihenschaltung, Parallelschaltung (neu 26.11.) | gemischt, el. Energie und Kosten |
+| Elektrotechnik | Masche, Reihenschaltung, Parallelschaltung (neu 26.11., Buch S. 50–51 als p19–p23 am 01.12.); Nachschlagen Elektro mit 41 Einträgen aus Fachkunde Elektrotechnik S. 46–61 (01.12.) | Relais, gemischt, Spannungsteiler, Brücke, Widerstand messen, Spannungsquelle, el. Energie und Kosten |
 | Mathematik | Biegen (neu) | Algebra, Trigonometrie, Geometrie, Funktionen |
 | Maschinentechnik | neu: Getriebearten (8 Aufgaben), Zahnräder: Masse berechnen (19 Aufgaben) und Zahnräder: Übersetzung und Getriebe (21 Aufgaben), 25.11.; sonst nur alte Einzel-Artifacts (Lager, Wellen, Führungen) | Verbindungen, Zahnrad-Getriebe, Federn |
 | Werkstofftechnik | nur alte Einzel-Artifacts (Fe-C, Wärmebehandlung, Festigkeitslehre Repetition) | Werkstoffarten, Normbezeichnungen; Festigkeitslehre als Repetition (Schule schon durch) |
@@ -42,6 +42,7 @@ T = bis Ende 4. Semester eingeführt, E = irgendwann im 1.–8. Semester.
   - Werkstofftechnik: Härten, Oberflächenbehandlung (im Tool: nur alte Artifacts Wärmebehandlung, Fe-C)
   - Maschinentechnik: Zahnräder (im Tool: Kapitel «Zahnräder: Masse berechnen» seit 25.11., Übersetzung seit 25.11. im Kapitel «Zahnräder: Übersetzung und Getriebe», Drehmoment auch in Physik «Umfangskraft»)
   - Zeichnungstechnik: 1. Test ISO GPS (im Tool: alter Zeichnungstrainer Kap. 9–11, FL; neu seit 25.11.: neu/#/zeichnung/gps mit Grundsätzen ISO 8015 und Grössenmassmerkmalen ISO 14405-1, dazu Nachschlagen)
+- 01.12.2026: In der Schule jetzt Thema **Parallelschaltung**. Elias schickt Fachkunde Elektrotechnik S. 46–61 (ohne S. 60). Abgelegt, Wissen erfasst, Parallel-Buchbeispiele eingebaut, Rest geplant.
 - 01.12.2026: Elias meldet: Reihen- und Parallelschaltungen werden ein grosses Thema. Buch Nr. 14 (Relais mit Anzugstrom, Haltestrom und Vorwiderstand, Selbsthaltung) kommt sicher. Plan: Abschnitt «Elektro-Schwerpunkt» in `docs/VERBESSERUNGEN.md` und Etappe «Elektro-Block» unten. Testtermin noch offen.
 - 25.11.2026: Elias schickt den ganzen Swissmem ISO-GPS-Guide (Seiten 1–154, 5 PDFs). Testthemen noch nicht genannt: bei Elias nachfragen, welche Kapitel im 1. Test drankommen.
 
@@ -86,10 +87,11 @@ Wird vorgezogen, sobald Elias einen Testtermin nennt (Schultest hat Vorrang). De
 - [ ] r13 Relais korrigieren (Selbsthaltung wie im Buch Bild 4)
 - [ ] Kapitel Relais und Selbsthaltung (mit Bild `selbsthaltung`)
 - [ ] Reihenschaltung: zusätzliche Aufgaben
-- [ ] Parallelschaltung: Buchaufgaben einbauen (sobald Seiten da sind)
+- [x] Parallelschaltung: Buchaufgaben einbauen (01.12., p19–p23)
+- [x] Wissensspeicher Elektro (01.12., Fachkunde S. 46–61)
+- [ ] Buch S. 46–61: restliche Aufgaben (Vorwiderstand/LED, Spannungsfall, Brücke, Widerstand messen, Spannungsquelle)
 - [ ] Kapitel Gemischte Schaltungen
 - [ ] Kapitel Spannungsteiler
-- [ ] Wissensspeicher Elektro und Seite «Nachschlagen»
 - [ ] Prüfungssimulation Elektro
 
 ### Danach (Reihenfolge offen)

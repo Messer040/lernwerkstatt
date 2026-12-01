@@ -1,9 +1,9 @@
-// Aufgaben zum Kapitel Parallelschaltung (eigene Aufgaben, Buchaufgaben folgen mit «ergänzen»).
+// Aufgaben zum Kapitel Parallelschaltung (eigene Aufgaben p1–p18, Buch Fachkunde Elektrotechnik S. 50–51 als p19–p23).
 // Farben im Text: Spannung blau (l), Teilstrom magenta (f), Gesamtstrom grün (m).
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
-import { parallel } from './bilder';
+import { knoten, parallel } from './bilder';
 
 const sp = l; // Spannung
 const it = f; // Teilstrom
@@ -20,6 +20,19 @@ function wahl(k: string, opts: string[], why: string[], pos: number) {
   return { kind: 'choice' as const, k, opts: o, a: s, why: w.map((x, i) => (i === s ? undefined : x)) };
 }
 const pos = () => pick([0, 1, 2, 3]);
+
+/** Beim ersten Aufruf die Buchwerte, danach Zufallswerte. */
+function buch<P>(b: P, zufall: () => P): () => P {
+  let erst = true;
+  return () => {
+    if (erst) {
+      erst = false;
+      return b;
+    }
+    return zufall();
+  };
+}
+const BUCH = 'Fachkunde Elektrotechnik S. 50–51';
 
 export const AUFGABEN: Task[] = [
   // ---------- Ersatzwiderstand ----------
@@ -590,5 +603,126 @@ export const AUFGABEN: Task[] = [
         'Stufe 3 heizt am stärksten, weil am meisten Strom fliesst.',
       ];
     },
+  }),
+
+  // ---------- Buch: Fachkunde Elektrotechnik S. 50–51 (01.12.) ----------
+
+  task({
+    id: 'p19', karte: 'ersatz', stufe: 1, familie: 'rechnen', src: BUCH + ', Beispiel 1 und 2',
+    title: 'Ersatzwiderstand auf drei Wegen',
+    gen: buch({ r1: 50, r2: 100 }, () => ({ r1: pick([20, 40, 50, 80]), r2: pick([100, 120, 200, 250]) })),
+    draw: (p) => parallel([{ name: 'R1', wert: `${p.r1} Ω` }, { name: 'R2', wert: `${p.r2} Ω` }], { titel: 'Zwei Widerstände parallel' }),
+    text: (p) => `R1 = ${p.r1} Ω und R2 = ${p.r2} Ω sind parallel geschaltet. Berechne a) den Leitwert G1 in mS, b) den Leitwert G2 in mS, c) den Ersatzleitwert G in mS und d) den Ersatzwiderstand R. Prüfe R mit «Produkt durch Summe».`,
+    asks: (p) => [
+      { k: 'a) G1', unit: 'mS', v: 1000 / p.r1 },
+      { k: 'b) G2', unit: 'mS', v: 1000 / p.r2 },
+      { k: 'c) G', unit: 'mS', v: 1000 / p.r1 + 1000 / p.r2 },
+      { k: 'd) R', unit: 'Ω', v: par(p.r1, p.r2) },
+    ],
+    fehler: (p) => [
+      { ask: 3, v: p.r1 + p.r2, msg: 'Das ist die Reihenschaltung. Parallel addierst du die Leitwerte, nicht die Widerstände.' },
+      { ask: 3, v: (p.r1 + p.r2) / 2, msg: 'Der Mittelwert stimmt nicht. Parallel ist R kleiner als der kleinste Widerstand.' },
+      { ask: 2, v: 1000 / (p.r1 + p.r2), msg: 'Du hast zuerst die Widerstände addiert. Addiere die Leitwerte: G = G1 + G2.' },
+    ],
+    tipps: () => ['Leitwert G = 1 : R. Parallel addierst du die Leitwerte.', 'G1 = 1 : R1. 1 : 50 Ω = 0,02 S = 20 mS.', 'G = G1 + G2, dann R = 1 : G. Probe: R = R1 · R2 : (R1 + R2).'],
+    loesung: (p) => {
+      const g1 = 1000 / p.r1, g2 = 1000 / p.r2, R = par(p.r1, p.r2);
+      return [
+        `a) ${eq('G1 = 1 : ' + p.r1 + ' Ω = ' + fmt(g1) + ' mS')}`,
+        `b) ${eq('G2 = 1 : ' + p.r2 + ' Ω = ' + fmt(g2) + ' mS')}`,
+        `c) ${eq('G = G1 + G2 = ' + fmt(g1) + ' mS + ' + fmt(g2) + ' mS = ' + fmt(g1 + g2) + ' mS')}`,
+        `d) ${eq('R = 1 : G = 1 : ' + fmt((g1 + g2) / 1000, 4) + ' S = ' + fmt(R) + ' Ω')}`,
+        `Probe: ${eq('R = ' + p.r1 + ' · ' + p.r2 + ' : (' + p.r1 + ' + ' + p.r2 + ') = ' + fmt(R) + ' Ω')}. R ist kleiner als ${p.r1} Ω.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'p20', karte: 'gleich', stufe: 1, familie: 'rechnen', src: BUCH + ', Versuch 2',
+    title: 'Gleiche Lampen parallel: Strom in der Zuleitung',
+    gen: buch({ u: 12, il: 0.1, n: 3 }, () => ({ u: pick([6, 12, 24]), il: pick([0.1, 0.2, 0.25, 0.5]), n: pick([2, 3, 4, 5]) })),
+    draw: (p) => parallel(Array.from({ length: Math.min(p.n, 4) }, (_, k) => ({ name: `E${k + 1}`, typ: 'lampe' as const, wert: `${p.u} V / ${fmt(p.il)} A` })), { U: `U = ${p.u} V`, I: 'I = ?' }),
+    text: (p) => `${p.n} gleiche Lampen ${p.u} V / ${fmt(p.il)} A sind parallel an ${sp('U = ' + p.u + ' V')} angeschlossen. Berechne a) den Strom ${ig('I')} in der Zuleitung, b) den Widerstand R1 einer Lampe und c) den Ersatzwiderstand R.`,
+    asks: (p) => [
+      { k: 'a) I', unit: 'A', v: p.n * p.il },
+      { k: 'b) R1', unit: 'Ω', v: p.u / p.il },
+      { k: 'c) R', unit: 'Ω', v: p.u / p.il / p.n },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.il / p.n, msg: 'Der Strom teilt sich nicht auf. Jede Lampe braucht ihren Nennstrom, in der Zuleitung fliesst die Summe.' },
+      { ask: 2, v: (p.n * p.u) / p.il, msg: 'Das ist die Reihenschaltung. Parallel gilt R = R1 : n.' },
+    ],
+    tipps: () => ['Jede Lampe liegt an der vollen Spannung und zieht ihren Nennstrom.', 'Knotenregel: I = n · I1.', 'R1 = U : I1, R = R1 : n (oder R = U : I).'],
+    loesung: (p) => [
+      `a) ${eq(ig('I') + ' = ' + p.n + ' · ' + fmt(p.il) + ' A = ' + ig(fmt(p.n * p.il) + ' A'))}`,
+      `b) ${eq('R1 = ' + p.u + ' V : ' + fmt(p.il) + ' A = ' + fmt(p.u / p.il) + ' Ω')}`,
+      `c) ${eq('R = R1 : n = ' + fmt(p.u / p.il) + ' Ω : ' + p.n + ' = ' + fmt(p.u / p.il / p.n) + ' Ω')}`,
+      'Im Versuch messen alle Strommesser in den Zweigen gleich viel. Der Messer in der Zuleitung zeigt die Summe.',
+    ],
+  }),
+
+  task({
+    id: 'p21', karte: 'strom', stufe: 2, familie: 'rechnen', src: BUCH + ', Versuch 3',
+    title: '47 Ω und 100 Ω: Wer bekommt mehr Strom?',
+    gen: buch({ r1: 47, r2: 100, u: 12 }, () => ({ r1: pick([22, 33, 47, 68]), r2: pick([100, 150, 220]), u: pick([9, 12, 24]) })),
+    draw: (p) => parallel([{ name: 'R1', wert: `${p.r1} Ω`, i: 'I1 = ?' }, { name: 'R2', wert: `${p.r2} Ω`, i: 'I2 = ?' }], { U: `U = ${p.u} V`, I: 'I' }),
+    text: (p) => `R1 = ${p.r1} Ω und R2 = ${p.r2} Ω liegen parallel an ${sp('U = ' + p.u + ' V')} (Annahme, das Buch nennt keine Spannung). Berechne a) ${it('I1')} in mA, b) ${it('I2')} in mA und c) das Verhältnis I1 : I2. Vergleiche mit R2 : R1.`,
+    asks: (p) => [
+      { k: 'a) I1', unit: 'mA', v: (p.u / p.r1) * 1000 },
+      { k: 'b) I2', unit: 'mA', v: (p.u / p.r2) * 1000 },
+      { k: 'c) I1 : I2', unit: '', v: p.r2 / p.r1 },
+    ],
+    fehler: (p) => [
+      { ask: 2, v: p.r1 / p.r2, msg: 'Umgekehrt: Der kleinere Widerstand führt den grösseren Strom. I1 : I2 = R2 : R1.' },
+    ],
+    tipps: () => ['An beiden Widerständen liegt dieselbe Spannung.', 'I1 = U : R1, I2 = U : R2.', 'Die Ströme verhalten sich umgekehrt wie die Widerstände: I1 : I2 = R2 : R1.'],
+    loesung: (p) => [
+      `a) ${eq(it('I1') + ' = ' + p.u + ' V : ' + p.r1 + ' Ω = ' + it(fmt((p.u / p.r1) * 1000) + ' mA'))}`,
+      `b) ${eq(it('I2') + ' = ' + p.u + ' V : ' + p.r2 + ' Ω = ' + it(fmt((p.u / p.r2) * 1000) + ' mA'))}`,
+      `c) ${eq('I1 : I2 = ' + fmt(p.r2 / p.r1) + ' = R2 : R1 = ' + p.r2 + ' : ' + p.r1)}`,
+      'Merksatz: Durch den kleineren Widerstand fliesst der grössere Strom.',
+    ],
+  }),
+
+  task({
+    id: 'p22', karte: 'strom', stufe: 1, familie: 'bild', src: BUCH + ', Knotenpunktregel',
+    title: 'Knotenpunkt mit fünf Strömen',
+    gen: buch({ i1: 2, i2: 3, i3: 1.5, i4: 2.5 }, () => ({ i1: pick([2, 2.5, 4]), i2: pick([1.5, 3, 3.5]), i3: pick([0.5, 1]), i4: pick([0.5, 1, 1.5]) })),
+    draw: (p) => knoten([
+      { name: `I1 = ${fmt(p.i1)} A`, rein: true },
+      { name: `I3 = ${fmt(p.i3)} A`, rein: false },
+      { name: `I4 = ${fmt(p.i4)} A`, rein: false },
+      { name: 'I5 = ?', rein: false },
+      { name: `I2 = ${fmt(p.i2)} A`, rein: true },
+    ]),
+    text: (p) => `In den Knoten fliessen ${it('I1 = ' + fmt(p.i1) + ' A')} und ${it('I2 = ' + fmt(p.i2) + ' A')}. Heraus fliessen ${it('I3 = ' + fmt(p.i3) + ' A')}, ${it('I4 = ' + fmt(p.i4) + ' A')} und I5. Berechne I5.`,
+    asks: (p) => [{ k: 'I5', unit: 'A', v: p.i1 + p.i2 - p.i3 - p.i4 }],
+    fehler: (p) => [
+      { ask: 0, v: p.i1 + p.i2 + p.i3 + p.i4, msg: 'Du hast alle Ströme addiert. Die Summe der zufliessenden Ströme ist gleich der Summe der abfliessenden.' },
+    ],
+    tipps: () => ['Knotenregel: Was hineinfliesst, fliesst wieder heraus.', 'ΣI_zu = ΣI_ab: I1 + I2 = I3 + I4 + I5.', 'I5 = I1 + I2 − I3 − I4.'],
+    loesung: (p) => [
+      `${eq('I1 + I2 = I3 + I4 + I5')}`,
+      `${eq('I5 = ' + fmt(p.i1) + ' + ' + fmt(p.i2) + ' − ' + fmt(p.i3) + ' − ' + fmt(p.i4) + ' = ' + it(fmt(p.i1 + p.i2 - p.i3 - p.i4) + ' A'))}`,
+      'Andere Schreibweise: ΣI = 0, zufliessende Ströme positiv, abfliessende negativ.',
+    ],
+  }),
+
+  task({
+    id: 'p23', karte: 'gleich', stufe: 1, familie: 'begruenden', src: BUCH + ', Versuch 4',
+    title: 'Noch eine Lampe dazu: Was ändert sich?',
+    gen: () => ({ pos: pos(), pos2: pos() }),
+    draw: () => parallel([{ name: 'E1', typ: 'lampe' }, { name: 'E2', typ: 'lampe' }, { name: 'E3 (neu)', typ: 'lampe' }], { U: 'U fest', I: 'I' }),
+    text: () => `An einem Netzgerät mit fester Spannung hängt eine Lampe. Du schaltest eine zweite und eine dritte Lampe parallel dazu. a) Was passiert mit dem Strom ${ig('I')} in der Zuleitung? b) Was passiert mit dem Ersatzwiderstand R?`,
+    asks: (p) => [
+      wahl('a) Strom I', ['wird grösser', 'bleibt gleich', 'wird kleiner', 'teilt sich, Summe bleibt gleich'], ['', 'Jede neue Lampe zieht zusätzlich ihren eigenen Strom.', 'Kleiner wird er nur, wenn man in Reihe schaltet.', 'Die Spannung bleibt, also zieht jede Lampe ihren vollen Strom. Die Summe wächst.'], p.pos),
+      wahl('b) Ersatzwiderstand R', ['wird kleiner', 'wird grösser', 'bleibt gleich', 'wird gleich der Summe'], ['', 'Grösser wird R in Reihe. Parallel kommt ein Weg für den Strom dazu.', 'Mehr Strom bei gleicher Spannung heisst kleinerer Widerstand.', 'Die Summe gilt in Reihe.'], p.pos2),
+    ],
+    tipps: () => ['Die Spannung an jeder Lampe bleibt gleich.', 'Jede Lampe zieht ihren eigenen Strom. In der Zuleitung fliesst die Summe.', 'R = U : I. Mehr Strom bei gleicher Spannung bedeutet …'],
+    loesung: () => [
+      'a) Der Strom in der Zuleitung wird grösser, weil jede Lampe ihren eigenen Strom zieht.',
+      'b) Der Ersatzwiderstand wird kleiner. Er ist immer kleiner als der kleinste Einzelwiderstand.',
+      'Die Spannung an den Lampen bleibt fast gleich. Darum hängen alle Geräte im Haus parallel am Netz.',
+    ],
   }),
 ];

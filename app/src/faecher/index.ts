@@ -27,6 +27,7 @@ import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
 import { bezuege } from './zeichnung/bezuege';
 import { bemassung } from './zeichnung/bemassung';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
+import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
 
 export const FAECHER: Fach[] = [
   {
@@ -40,7 +41,8 @@ export const FAECHER: Fach[] = [
     title: 'Elektrotechnik',
     kurz: 'Reihe, Parallel, Masche mit mehreren Quellen',
     kapitel: [reihenschaltung, parallelschaltung, masche],
-    geplant: ['Gemischte Schaltungen', 'Elektrische Leistung'],
+    geplant: ['Relais und Selbsthaltung', 'Gemischte Schaltungen und Spannungsteiler', 'Brückenschaltung', 'Widerstand messen', 'Spannungsquelle und Anpassung', 'Elektrische Leistung'],
+    wissen: WISSEN_ELEKTRO,
   },
   {
     id: 'maschinen',
