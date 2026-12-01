@@ -26,6 +26,9 @@ import { gpsWerkstatt } from './zeichnung/gps-werkstatt';
 import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
 import { bezuege } from './zeichnung/bezuege';
 import { bemassung } from './zeichnung/bemassung';
+import { gluehenHaerten } from './werkstoff/gluehen-haerten';
+import { vergueten } from './werkstoff/vergueten';
+import { WISSEN as WISSEN_WERKSTOFF } from './werkstoff/wissen';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
 
@@ -49,6 +52,14 @@ export const FAECHER: Fach[] = [
     title: 'Maschinentechnik',
     kurz: 'Zahnräder, Getriebearten, Übersetzung',
     kapitel: [getriebearten, zahnrad, uebersetzung],
+  },
+  {
+    id: 'werkstoff',
+    title: 'Werkstofftechnik',
+    kurz: 'Wärmebehandlung: Glühen, Härten, Vergüten, Oberflächenhärten',
+    kapitel: [gluehenHaerten, vergueten],
+    geplant: ['Eisen-Kohlenstoff-Diagramm', 'Werkstoffbezeichnungen (Stahl, Guss)', 'Festigkeitslehre (Repetition)', 'Werkstoffprüfung, Härteprüfung'],
+    wissen: WISSEN_WERKSTOFF,
   },
   {
     id: 'zeichnung',

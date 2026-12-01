@@ -42,6 +42,11 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Wichtig
 
+- [ ] **Werkstoff: Vergütungsschaubild nur linear** (S, 01.12.): Die Kurven R_m, R_e, A sind vereinfacht als Geraden zwischen 450 °C und 700 °C, Werte grob aus dem Buchbild. Für C45E ist R_e bei 550 °C ≈ 390 statt ≈ 400 N/mm². Später mit Tabellenbuch-Werten genauer machen (Elias fragen, welches Tabellenbuch).
+- [ ] **Werkstoff: Linie GS aus Stützpunkten** (S, 01.12.): Härtetemperatur = GS + 40 °C mit eigenen Stützpunkten (z. B. 0,45 % C → 815 °C). Toleranz in h9 ist ± 3 %. Mit Tabellenbuch vergleichen (C45: 820–860 °C).
+- [ ] **Werkstoff: weitere Kapitel** (M, 01.12.): Fe-C-Diagramm (alter Eisen-Kohlenstoff-Trainer umziehen), Werkstoffbezeichnungen, Härteprüfung (HRC, HB, HV), Festigkeitslehre als Repetition.
+- [ ] **Buchseite Härteverzug: zweimal «Phase 1»** (S, 01.12.): Im Buch heisst der zweite Absatz auch «Phase 1». Gemeint ist Phase 2. In h17 erwähnt.
+
 - [x] **Test r2 (Reihenschaltung) schlug manchmal fehl** (erledigt 25.11.): Die angezeigte Lösung für I war auf 2 Stellen gerundet. Jetzt tol 0,03 für I.
 - [ ] **Probeprüfung Maschinentechnik** (M, 25.11.): Bilder aus `getriebearten/bilder.ts` und `zahnrad/bilder.ts` wiederverwenden (siehe ARCHITEKTUR «Wiederverwendbare Bilder»).
 - [x] **Zahnräder: Übersetzung und Getriebe** (erledigt 25.11.): Kapitel neu/#/maschinen/uebersetzung, 21 Aufgaben.
