@@ -7,7 +7,8 @@ import { fmt } from '../src/core/zahl';
 import { aufgabenKarte } from '../src/core/ui/aufgabe';
 import { note, waehleTest } from '../src/core/ui/seiten';
 
-const LAEUFE = 50;
+// Mehr Läufe: LAEUFE=1000 npx vitest run
+const LAEUFE = Number((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.LAEUFE ?? 50);
 
 for (const fach of FAECHER) {
   for (const kap of fach.kapitel) {
@@ -67,10 +68,11 @@ for (const fach of FAECHER) {
                 expect(pruefeAuswahl(a.a, a).ok).toBe(true);
               } else {
                 expect(Number.isFinite(a.v), `${t.id}: ${a.k} endlich`).toBe(true);
-                expect(a.v, `${t.id}: ${a.k} positiv`).toBeGreaterThan(0);
+                if (a.neg) expect(a.v, `${t.id}: ${a.k} nicht null`).not.toBe(0);
+                else expect(a.v, `${t.id}: ${a.k} positiv`).toBeGreaterThan(0);
                 // Musterlösung, so wie sie angezeigt wird, muss als richtig gelten
                 expect(pruefeZahl(String(a.v).replace('.', ','), a).ok).toBe(true);
-                expect(pruefeZahl(fmt(a.v), a).ok, `${t.id}: gerundete Anzeige ${fmt(a.v)} ≠ ${a.v}`).toBe(true);
+                expect(pruefeZahl(fmt(a.v, a.d), a).ok, `${t.id}: gerundete Anzeige ${fmt(a.v, a.d)} ≠ ${a.v}`).toBe(true);
               }
             }
             for (const fe of t.fehler?.(p) ?? []) {

@@ -42,6 +42,12 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Wichtig
 
+- [ ] **Passungen: ISO-Tabellenwerte prüfen** (S, 01.12.): Die Abmasse in `passungen/aufgaben.ts` (H6–H8, f7, g6, h6, k6, n6, p6, r6 für 18–30 und 30–50 mm, IT6–IT8) sind aus ISO 286-2 nach bestem Wissen eingetragen, nicht aus Elias' Tabellenbuch. Mit dem Kap.-09-PDF «Masstoleranzen» (19 S., siehe STAND_zeichnung) im privaten Repo oder dem Tabellenbuch vergleichen.
+- [ ] **Passungen: mehr Nennmassbereiche** (S, 01.12.): Nur 18–30 und 30–50 mm. Bereiche 10–18 und 50–80 ergänzen, sobald die Tabellenseite da ist.
+- [ ] **Passungen: Passungssystem und Rachenlehre als Bild** (S, 01.12.): Grenzrachenlehre ist nur als Frage drin, ohne Bild. Ebenso fehlt ein Bild «Einheitsbohrung gegen Einheitswelle».
+- [ ] **Passungen: Begriffe mit Buch abgleichen** (S, 01.12.): Im Kapitel stehen «Übermasspassung», «Toleranzgrad», «Grundabmass», «Höchstmass/Mindestmass». Elias fragen, ob die Schule «Presspassung», «Qualität», «Grösstmass/Kleinstmass» sagt.
+- [ ] **Zahlenanzeige: feste Stellen** (S, 01.12.): `fmt()` streicht Endnullen (24,1 statt 24,10). Bei Abmassen verlangt ISO 129-1 gleich viele Stellen. Im Kapitel Passungen gelöst mit eigenem `fx()`. Prüfen, ob andere Kapitel (Bemassung, GPS) das auch brauchen.
+
 - [ ] **Werkstoff: Vergütungsschaubild nur linear** (S, 01.12.): Die Kurven R_m, R_e, A sind vereinfacht als Geraden zwischen 450 °C und 700 °C, Werte grob aus dem Buchbild. Für C45E ist R_e bei 550 °C ≈ 390 statt ≈ 400 N/mm². Später mit Tabellenbuch-Werten genauer machen (Elias fragen, welches Tabellenbuch).
 - [ ] **Werkstoff: Linie GS aus Stützpunkten** (S, 01.12.): Härtetemperatur = GS + 40 °C mit eigenen Stützpunkten (z. B. 0,45 % C → 815 °C). Toleranz in h9 ist ± 3 %. Mit Tabellenbuch vergleichen (C45: 820–860 °C).
 - [ ] **Werkstoff: weitere Kapitel** (M, 01.12.): Fe-C-Diagramm (alter Eisen-Kohlenstoff-Trainer umziehen), Werkstoffbezeichnungen, Härteprüfung (HRC, HB, HV), Festigkeitslehre als Repetition.

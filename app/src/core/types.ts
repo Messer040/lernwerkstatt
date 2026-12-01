@@ -38,6 +38,10 @@ export interface NumAsk {
   v: number;
   /** relative Toleranz, Standard 0.015 */
   tol?: number;
+  /** Nachkommastellen der Musterlösung (z. B. 3 für 30,021 mm). Ohne Angabe: je nach Grösse 0 bis 2. */
+  d?: number;
+  /** true: negative Lösung ist erlaubt (z. B. unteres Abmass −0,04) */
+  neg?: boolean;
 }
 
 /** Auswahlantwort. a = Index der richtigen Option. */

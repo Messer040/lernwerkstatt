@@ -26,6 +26,7 @@ import { gpsWerkstatt } from './zeichnung/gps-werkstatt';
 import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
 import { bezuege } from './zeichnung/bezuege';
 import { bemassung } from './zeichnung/bemassung';
+import { passungen } from './zeichnung/passungen';
 import { gluehenHaerten } from './werkstoff/gluehen-haerten';
 import { vergueten } from './werkstoff/vergueten';
 import { korrosion } from './werkstoff/korrosion';
@@ -66,8 +67,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
-    kurz: 'Bemassung, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen',
-    kapitel: [bemassung, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt],
+    kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen',
+    kapitel: [bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)', 'Oberflächenbeschaffenheit'],
     wissen: WISSEN_ZEICHNUNG,
   },
