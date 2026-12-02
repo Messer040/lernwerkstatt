@@ -3,6 +3,7 @@
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
+import { selbsthaltung } from '../relais/bilder';
 import { reihe } from './bilder';
 
 const ug = l; // Gesamtspannung
@@ -374,8 +375,8 @@ export const AUFGABEN: Task[] = [
     id: 'r13', karte: 'vorwid', stufe: 3, familie: 'kette', src: BUCH + ', Nr. 14',
     title: 'Relais: Anzugstrom und Haltestrom',
     gen: buch({ u: 48, ia: 29, ih: 22 }, () => ({ u: pick([24, 48]), ia: pick([25, 29, 35]), ih: pick([15, 18, 22]) })),
-    draw: (p) => reihe([{ name: 'Rv', wert: 'Rv = ?', schalter: 'K1 (Kontakt)' }, { name: 'K1', typ: 'spule', wert: 'Spule', u: 'U_K = ?' }], { U: `U = ${p.u} V`, I: `I = ${p.ih} mA` }),
-    text: (p) => `Ein ${p.u}-V-Relais braucht zum sicheren Anziehen ${st(p.ia + ' mA')}. Beim Anziehen ist Rv durch den Kontakt K1 überbrückt, die Spule liegt allein an ${ug(p.u + ' V')}. Danach öffnet K1, Rv liegt in Reihe. Der Haltestrom beträgt ${st(p.ih + ' mA')}. Berechne a) den Widerstand der Spule, b) den Vorwiderstand Rv und c) die Spannung an der Spule beim Haltestrom.`,
+    draw: (p) => selbsthaltung({ k1: true, U: `U = ${p.u} V`, I: `I = ${p.ih} mA`, Rv: 'Rv = ?', Usp: 'U_K = ?', zustand: 'halten' }),
+    text: (p) => `Ein ${p.u}-V-Relais hat eine Selbsthaltung (Bild). Drückst du S2 (Ein), ist Rv überbrückt und die Spule liegt allein an ${ug(p.u + ' V')}. Sie zieht mit ${st(p.ia + ' mA')} an, der Kontakt K1 schliesst. Lässt du S2 los, fliesst der Strom über K1 und Rv in Reihe zur Spule. Der Haltestrom beträgt ${st(p.ih + ' mA')}. Berechne a) den Widerstand der Spule, b) den Vorwiderstand Rv und c) die Spannung an der Spule beim Haltestrom.`,
     asks: (p) => {
       const Rs = p.u / (p.ia / 1000);
       return [

@@ -131,6 +131,12 @@ export const ERKL: Record<string, ErklTexte> = {
     falle: 'Widerstände addieren. Parallel wird der Ersatzwiderstand kleiner als der kleinste Einzelwiderstand.',
     test: 'Parallel: U überall gleich, I = I_1 + I_2 + …, 1 : R = 1 : R_1 + 1 : R_2 + … .',
   },
+  relais: {
+    lesen: ['Grüne, dicke Linie: Hier fliesst Strom. Schwarz: kein Strom.', 'Blauer Pfeil: Gesamtspannung U. Magenta: Teilspannung an Spule oder Rv.', 'Oranger Rahmen: Darauf kommt es in diesem Schritt an. Violetter Kasten: Resultat.'],
+    alltag: 'Wie eine schwere Tür mit Magnethalter: Zum Heranziehen braucht der Magnet viel Kraft. Liegt die Tür einmal an, hält sie schon ein schwacher Magnet.',
+    falle: 'Rv = U : I_h rechnen und die Spule vergessen. U : I_h ist der ganze Kreis. Rv = U : I_h − U : I_an.',
+    test: 'Anziehen: R_Sp = U : I_an (Rv überbrückt). Halten: Rv = U : I_h − R_Sp. S1 (Aus) ist ein Öffner in Reihe und hat Vorrang.',
+  },
   masche: {
     lesen: ['Rechtecke: Widerstände. Kreise: Spannungsquellen mit Pfeil für die Richtung.', 'Umlaufpfeil: die gewählte Umlaufrichtung der Masche.'],
     alltag: 'Eine Wanderung im Kreis: Bergauf und bergab heben sich auf, wenn du wieder am Start bist.',

@@ -134,6 +134,16 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Energieerhaltung', 'Ohne Verluste bleibt die Summe aus potenzieller und kinetischer Energie gleich.'),
   ],
   // ---------------- Elektrotechnik ----------------
+  relais: [
+    b('Relais', 'Schalter, den ein Elektromagnet betätigt. Ein kleiner Steuerstrom schaltet einen grossen Laststrom.'),
+    b('Anker', 'Bewegliches Eisenstück im Relais. Das Magnetfeld der Spule zieht es an.'),
+    b('Schliesser', 'Kontakt, der in Ruhelage offen ist und beim Anziehen schliesst. Klemmen 13–14.'),
+    b('Öffner', 'Kontakt, der in Ruhelage geschlossen ist und beim Anziehen öffnet. Klemmen 11–12.'),
+    b('Anzugstrom', 'Strom, den die Spule braucht, damit der Anker sicher angezogen wird.'),
+    b('Haltestrom', 'Kleinerer Strom, der genügt, um den angezogenen Anker festzuhalten.'),
+    b('Sparwiderstand Rv', 'Vorwiderstand, der nach dem Anziehen in Reihe zur Spule liegt. Er senkt den Strom auf den Haltestrom.'),
+    b('Selbsthaltung', 'Das Relais hält sich über seinen eigenen Schliesser K1, auch wenn der Ein-Taster losgelassen ist.'),
+  ],
   grundgroessen: [
     b('Stromstärke I', 'Wie viel Ladung pro Sekunde durch den Leiter fliesst. Einheit Ampere (A).'),
     b('Ladung Q', 'Menge der Elektrizität: Q = I · t, in As (Coulomb) oder Ah.'),
