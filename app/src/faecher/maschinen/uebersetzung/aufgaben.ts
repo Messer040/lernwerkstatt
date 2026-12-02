@@ -666,6 +666,197 @@ const LISTE: Task[] = [
       'Ein Getriebe wandelt Drehzahl in Drehmoment um. Leistung gewinnt es nie.',
     ],
   }),
+  // ---------- Aus dem Unterricht 02.12.2026 (Abschrift einer Aufnahme) ----------
+
+  task({
+    id: 'u22', karte: 'mehrstufig', stufe: 1, familie: 'begruenden',
+    src: 'Unterricht 02.12.2026',
+    title: 'Zwei Räder auf einer Welle: was ist gleich?',
+    gen: () => ({
+      z1: rng(14, 20, 1), z2: rng(45, 70, 1), z3: rng(16, 24, 1), z4: rng(40, 66, 1), n1: pick(MOTOR),
+      w: mischen(
+        [
+          'Die Drehzahl ist gleich, die Umfangsgeschwindigkeit ist verschieden.',
+          'Die Umfangsgeschwindigkeit ist gleich, die Drehzahl ist verschieden.',
+          'Drehzahl und Umfangsgeschwindigkeit sind beide gleich.',
+          'Drehzahl und Umfangsgeschwindigkeit sind beide verschieden.',
+        ],
+        [
+          undefined,
+          'Gleiches v am Teilkreis haben zwei Räder, die ineinander greifen. z_2 und z_3 greifen nicht ineinander.',
+          'v = π · d · n. Die beiden Teilkreise sind verschieden gross, also ist auch v verschieden.',
+          'Beide Räder sitzen fest auf derselben Welle. Eine Welle hat nur eine Drehzahl.',
+        ],
+      ),
+    }),
+    draw: (p) => B.schema({ stufen: [[p.z1, p.z2], [p.z3, p.z4]], an: 'n_1 = ' + rpm(p.n1), ab: 'n_ab' }),
+    text: (p) => `In diesem zweistufigen Getriebe sitzen z_2 = ${p.z2} und z_3 = ${p.z3} zusammen auf der Zwischenwelle. Was haben die beiden Räder gemeinsam?`,
+    asks: (p) => [auswahl('Aussage', p.w)],
+    tipps: () => [
+      'Trenne zwei Begriffe: Drehzahl n (Umdrehungen pro Minute) und Umfangsgeschwindigkeit v (Weg pro Zeit am Teilkreis).',
+      'Die beiden Räder sind fest auf einer Welle. Was muss darum gleich sein?',
+      'In v = π · d · n ist n gleich, d aber nicht.',
+    ],
+    loesung: (p) => [
+      'Beide Räder sitzen fest auf derselben Welle. Darum haben sie dieselbe Drehzahl.',
+      `Die Teilkreise sind aber verschieden gross (z_2 = ${p.z2}, z_3 = ${p.z3}). Darum ist ${eq(v('v') + ' = π · ' + l('d') + ' · ' + v('n'))} am grösseren Rad grösser.`,
+      'Merke: Gleiche Welle heisst gleiche Drehzahl. Gleicher Eingriff heisst gleiche Umfangsgeschwindigkeit.',
+    ],
+  }),
+
+  task({
+    id: 'u24', karte: 'mehrstufig', stufe: 2, familie: 'rechnen',
+    src: 'Unterricht 02.12.2026',
+    title: 'Zwischenwelle: Drehzahl und Umfangsgeschwindigkeit',
+    gen: () => ({ mm: pick(MODUL), z1: rng(14, 20, 1), z2: rng(45, 70, 1), z3: rng(16, 24, 1), z4: rng(40, 66, 1), n1: pick(MOTOR) }),
+    draw: (p) => B.schema({ stufen: [[p.z1, p.z2], [p.z3, p.z4]], an: 'n_1 = ' + rpm(p.n1), ab: 'n_ab' }),
+    text: (p) => `Ein zweistufiges Getriebe hat den Modul ${l('m = ' + fmt(p.mm) + ' mm')} in beiden Stufen: z_1 = ${p.z1}, z_2 = ${p.z2}, z_3 = ${p.z3}, z_4 = ${p.z4}. Der Motor dreht mit ${v('n_1 = ' + rpm(p.n1))}. Die Räder z_2 und z_3 sitzen auf der Zwischenwelle. Berechne a) die Drehzahl n_Z der Zwischenwelle, b) die Umfangsgeschwindigkeit am Teilkreis von z_2 und c) am Teilkreis von z_3, beides in m/min.`,
+    asks: (p) => {
+      const nz = (p.n1 * p.z1) / p.z2;
+      const vz = (z: number) => PI * ((p.mm * z) / 1000) * nz;
+      return [
+        { k: 'a) n_Z', unit: '1/min', v: nz },
+        { k: 'b) v an z_2', unit: 'm/min', v: vz(p.z2) },
+        { k: 'c) v an z_3', unit: 'm/min', v: vz(p.z3) },
+      ];
+    },
+    fehler: (p) => {
+      const nz = (p.n1 * p.z1) / p.z2;
+      const vz = (z: number, n: number) => PI * ((p.mm * z) / 1000) * n;
+      return [
+        { ask: 0, v: (p.n1 * p.z2) / p.z1, msg: 'Verkehrt herum. Die Zwischenwelle dreht langsamer: n_Z = n_1 · z_1 : z_2.' },
+        { ask: 1, v: vz(p.z2, p.n1), msg: 'Hier gilt n_Z, nicht n_1. Die Zwischenwelle dreht schon langsamer.' },
+        { ask: 1, v: vz(p.z2, nz) / 60, msg: 'Das sind m/s. Gefragt ist m/min, also nicht durch 60 teilen.' },
+        { ask: 2, v: vz(p.z2, nz), msg: 'Die Drehzahl ist auf der Welle gleich, die Umfangsgeschwindigkeit nicht. Rechne mit d_3 = m · z_3.' },
+      ];
+    },
+    tipps: (p) => [
+      'Zuerst die Drehzahl der Zwischenwelle, dann für jedes Rad sein eigenes v.',
+      `n_Z = n_1 · z_1 : z_2 = ${fmt(p.n1)} · ${p.z1} : ${p.z2}`,
+      'd = m · z (in mm), in Meter umrechnen, dann v = π · d · n in m/min.',
+    ],
+    loesung: (p) => {
+      const nz = (p.n1 * p.z1) / p.z2;
+      const d2 = p.mm * p.z2, d3 = p.mm * p.z3;
+      const vz = (d: number) => PI * (d / 1000) * nz;
+      return [
+        `a) ${eq(v('n_Z') + ' = ' + v(rpm(p.n1)) + ' · ' + p.z1 + ' : ' + p.z2 + ' = ' + v(rpm(nz)))}`,
+        `b) ${eq(l('d_2') + ' = m · z_2 = ' + fmt(p.mm) + ' mm · ' + p.z2 + ' = ' + l(fmt(d2) + ' mm'))}, ${eq(v('v_2') + ' = π · ' + fmt(d2 / 1000, 3) + ' m · ' + fmt(nz) + ' /min = ' + v(fmt(vz(d2)) + ' m/min'))}`,
+        `c) ${eq(l('d_3') + ' = m · z_3 = ' + fmt(p.mm) + ' mm · ' + p.z3 + ' = ' + l(fmt(d3) + ' mm'))}, ${eq(v('v_3') + ' = ' + v(fmt(vz(d3)) + ' m/min'))}`,
+        `In m/s: ${eq(v('v_2') + ' = ' + v(fmt(vz(d2) / 60, 2) + ' m/s'))}, ${eq(v('v_3') + ' = ' + v(fmt(vz(d3) / 60, 2) + ' m/s'))}. Durch 60 teilen.`,
+        'Gleiche Welle, gleiche Drehzahl. Verschiedene Durchmesser, verschiedene Umfangsgeschwindigkeit.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'u25', karte: 'mehrstufig', stufe: 1, familie: 'bild',
+    src: 'Unterricht 02.12.2026',
+    title: 'Stufen und Wellen zählen',
+    gen: () => {
+      const n = pick([1, 2, 3]);
+      const stufen = Array.from({ length: n }, () => [rng(14, 22, 1), rng(40, 70, 1)] as [number, number]);
+      return { stufen, n, n1: pick(MOTOR) };
+    },
+    draw: (p) => B.schema({ stufen: p.stufen, an: 'n_1 = ' + rpm(p.n1), ab: 'n_ab' }),
+    text: () => 'Schau das Getriebeschema an. a) Wie viele Stufen hat das Getriebe? b) Wie viele Wellen hat es?',
+    asks: (p) => [
+      { k: 'a) Stufen', unit: '', v: p.n },
+      { k: 'b) Wellen', unit: '', v: p.n + 1 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.n + 1, msg: 'Das ist die Anzahl Wellen. Eine Stufe ist ein Radpaar, das ineinander greift.' },
+      { ask: 0, v: p.n * 2, msg: 'Das ist die Anzahl Räder. Zwei Räder im Eingriff sind eine Stufe.' },
+      { ask: 1, v: p.n, msg: 'Jede Stufe bringt eine Welle dazu. Zu n Stufen gehören n + 1 Wellen.' },
+    ],
+    tipps: () => [
+      'Eine Stufe ist ein Radpaar, dessen Zähne ineinander greifen.',
+      'Zwei Räder auf derselben Welle sind keine Stufe. Sie geben die Drehzahl nur weiter.',
+      'Zähle die Radpaare. Die Wellen sind eine mehr.',
+    ],
+    loesung: (p) => [
+      `a) ${p.n} ${p.n === 1 ? 'Stufe' : 'Stufen'}: ${p.stufen.map((_, i) => `z_${2 * i + 1} auf z_${2 * i + 2}`).join(', ')}.`,
+      `b) ${p.n + 1} Wellen: Antriebswelle, ${p.n - 1 > 0 ? `${p.n - 1} Zwischenwelle${p.n - 1 > 1 ? 'n' : ''}, ` : ''}Abtriebswelle.`,
+      p.n === 1 ? 'Ein Radpaar heisst einstufiges Getriebe: einmal übersetzt.' : 'Mehrere Stufen hintereinander: i_ges = i_1 · i_2 · …',
+    ],
+  }),
+
+  task({
+    id: 'u26', karte: 'einstufig', stufe: 2, familie: 'fehler',
+    src: 'Unterricht 02.12.2026',
+    title: 'Kontrolle: Passen Drehzahlen und Zähnezahlen zusammen?',
+    gen: () => {
+      const k = pick([2, 2.5, 3, 4]), z1 = pick([16, 18, 20, 24]), n1 = pick(MOTOR);
+      return {
+        k, z1, z2: z1 * k, n1,
+        w: mischen(
+          [
+            `n_2 ist zu gross. Das grössere Rad muss langsamer drehen.`,
+            `z_2 ist zu gross. Bei diesen Drehzahlen bräuchte es weniger Zähne.`,
+            `n_1 ist zu klein. Der Motor müsste schneller drehen.`,
+          ],
+          [
+            undefined,
+            'Die Zähnezahlen von der Tafel sind richtig. Verdreht ist die Drehzahl am Rad.',
+            'Die Motordrehzahl ist die Angabe. Falsch ist der daraus gerechnete Wert n_2.',
+          ],
+        ),
+      };
+    },
+    draw: (p) => B.reihe({ zs: [p.z1, p.z2], cw: true, oben: [`z_1 = ${p.z1}`, `z_2 = ${fmt(p.z2)}`], unten: [rpm(p.n1), 'n_2 = ?'], frage: [1] }),
+    text: (p) => `Von der Tafel abgeschrieben: z_1 = ${p.z1}, z_2 = ${fmt(p.z2)}, ${v('n_1 = ' + rpm(p.n1))}, ${v('n_2 = ' + rpm(p.n1 * p.k))}. Der Lehrer sagt: Die Kontrolle ${eq(v('n_1 : n_2') + ' = z_2 : z_1')} muss aufgehen. Hier geht sie nicht auf. a) Was ist falsch? b) Wie gross ist n_2 richtig?`,
+    asks: (p) => [auswahl('a) Fehler', p.w), { k: 'b) n_2', unit: '1/min', v: p.n1 / p.k }],
+    fehler: (p) => [
+      { ask: 1, v: p.n1 * p.k, msg: 'Das ist der falsche Wert von der Tafel. Das grössere Rad dreht langsamer.' },
+      { ask: 1, v: p.n1, msg: 'Bei verschiedenen Zähnezahlen ist n_2 nie gleich n_1.' },
+    ],
+    tipps: (p) => [
+      'Rechne beide Verhältnisse getrennt aus und vergleiche sie.',
+      `z_2 : z_1 = ${fmt(p.z2)} : ${p.z1} = ${fmt(p.k)}. Also muss auch n_1 : n_2 = ${fmt(p.k)} sein.`,
+      `n_2 = n_1 : ${fmt(p.k)}`,
+    ],
+    loesung: (p) => [
+      `${eq('i = z_2 : z_1 = ' + fmt(p.z2) + ' : ' + p.z1 + ' = ' + fmt(p.k))}. Das Rad hat mehr Zähne, also dreht es langsamer.`,
+      `Von der Tafel: ${eq(v('n_1 : n_2') + ' = ' + fmt(p.n1) + ' : ' + fmt(p.n1 * p.k) + ' = ' + fmt(1 / p.k, 3))}. Das ist nicht ${fmt(p.k)}, die Kontrolle geht nicht auf.`,
+      `b) ${eq(v('n_2') + ' = ' + v(rpm(p.n1)) + ' : ' + fmt(p.k) + ' = ' + v(rpm(p.n1 / p.k)))}`,
+    ],
+  }),
+
+  task({
+    id: 'u27', karte: 'drehsinn', stufe: 2, familie: 'waswaere',
+    src: 'Unterricht 02.12.2026',
+    title: 'Was wäre, wenn das Zwischenrad viel grösser wäre?',
+    gen: () => ({
+      z1: rng(15, 24, 1), zz: rng(20, 34, 1), z3: rng(40, 70, 1), zNeu: pick([120, 200, 300]), n1: pick(MOTOR),
+      w: mischen(
+        [
+          'i, n_3 und der Drehsinn bleiben gleich. Nur der Achsabstand wird grösser.',
+          'i wird grösser, n_3 wird kleiner. Der Drehsinn bleibt gleich.',
+          'i und n_3 bleiben gleich, aber Rad 3 dreht jetzt umgekehrt.',
+          'n_3 wird grösser, weil das Zwischenrad langsamer dreht.',
+        ],
+        [
+          undefined,
+          'z_Z steht einmal im Zähler und einmal im Nenner. Es kürzt sich weg: i = z_3 : z_1.',
+          'Es bleiben zwei Räderpaare, also zwei Wechsel. Die Zähnezahl ändert den Drehsinn nicht.',
+          'Das Zwischenrad dreht wirklich langsamer. Auf n_3 hat das keinen Einfluss, es kürzt sich weg.',
+        ],
+      ),
+    }),
+    draw: (p) => B.reihe({ zs: [p.z1, p.zz, p.z3], cw: true, oben: [`z_1 = ${p.z1}`, `z_Z = ${p.zz} → ${p.zNeu}`, `z_3 = ${p.z3}`], nurErster: true }),
+    text: (p) => `Rad 1 (z_1 = ${p.z1}) treibt über ein Zwischenrad (z_Z = ${p.zz}) das Rad 3 (z_3 = ${p.z3}). Das Zwischenrad wird gegen eines mit ${p.zNeu} Zähnen getauscht. Der Modul bleibt gleich, die Lager werden versetzt. Was ändert sich?`,
+    asks: (p) => [auswahl('Aussage', p.w)],
+    tipps: () => [
+      'Schreibe die Gesamtübersetzung als Produkt der zwei Radpaare.',
+      'i = (z_Z : z_1) · (z_3 : z_Z). Kommt z_Z im Ergebnis noch vor?',
+      'Zähle die Drehsinn-Wechsel: zwei Paare, also zwei Wechsel.',
+    ],
+    loesung: (p) => [
+      `${eq('i = (z_Z : z_1) · (z_3 : z_Z) = z_3 : z_1 = ' + p.z3 + ' : ' + p.z1 + ' = ' + fmt(p.z3 / p.z1))}. Das Zwischenrad kürzt sich weg.`,
+      `Mit z_Z = ${p.zz} und mit z_Z = ${p.zNeu} kommt dasselbe heraus. Auch ${eq(v('n_3') + ' = ' + v(rpm((p.n1 * p.z1) / p.z3)))} bleibt gleich.`,
+      'Nur die Baugrösse ändert: Der Achsabstand von Rad 1 zu Rad 3 wird grösser. Für die Übersetzung zählt das Zwischenrad nicht, für den Drehsinn schon.',
+    ],
+  }),
 ];
 
 export const AUFGABEN: Task[] = LISTE.map((t) =>

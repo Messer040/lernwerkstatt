@@ -5,6 +5,8 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+- [ ] **Bild `reihe`: Beschriftung sitzt auf den Zahnspitzen** (S, 02.12.): In `maschinen/uebersetzung/bilder.ts` steht die Zeile «z_i = …» nur 10 px über dem Kopfkreis. Bei grossen Rädern berührt das «=» die oberste Zahnspitze (u6, u8, u9, u26, u27). Abstand auf etwa 16 px erhöhen und danach alle Aufgaben mit `reihe` als Bild prüfen, damit oben nichts abgeschnitten wird.
+- [ ] **Unterrichtsaufnahmen: Tafelfotos fehlen** (S, 02.12.): Die Abschrift vom 02.12. hat sechs unklare Stellen, weil Zahlen und «von dem Rad auf das» ohne Skizze nicht zuzuordnen sind. Elias bitten, zu jeder Aufnahme ein Tafelfoto zu schicken. Liste der unklaren Stellen: privates Repo `notizen/2026-12-02-unterricht-uebersetzung-zwischenrad.md`.
 - [ ] **Geotol: Prüfbilder am Handy klein** (S, 30.11.): Die Messuhr-Bilder sind breit (Stativ neben dem Teil). Bei 390 px ist die Notiz unter dem Bild etwa 7 px hoch. Lupe hilft. Besser: Notiz grösser oder Bild schmaler.
 - [ ] **Geotol: Rahmen ohne Hinweislinie in den Prüfbildern** (S, 30.11.): Wie in m1–m4 steht der Rahmen frei, das tolerierte Element ist orange. Normgerecht wäre eine Hinweislinie zur Fläche. Prüfen, ob Elias das so lesen kann.
 - [ ] **Geotol: Geradheit mit 3 Stellen vereinfacht** (S, 30.11.): t4 nimmt die Spannweite als Geradheitsabweichung. Genau wäre die Zone mit der kleinsten Breite (Minimum-Zone). Später eine Aufgabe «Endpunkte ausrichten» ergänzen.

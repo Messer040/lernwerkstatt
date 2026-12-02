@@ -13,6 +13,11 @@ const SCHALT_Q = 'Buchseite Schieberad- und Kupplungs-Getriebe von Elias, 02.12.
 const s = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, extra: Partial<Wissen> = {}): Wissen =>
   w(id, thema, art, titel, text, { quelle: SCHALT_Q, ...extra });
 
+const UNT_Q = 'Unterricht Maschinentechnik 02.12.2026 (Abschrift einer Aufnahme) via Elias';
+const u = (id: string, art: Wissen['art'], titel: string, text: string, extra: Partial<Wissen> = {}): Wissen => ({
+  id, thema: 'Übersetzung und Getriebe', art, titel, text, quelle: UNT_Q, datum: D, kapitel: 'uebersetzung', ...extra,
+});
+
 export const WISSEN: Wissen[] = [
   w('mt-well-teile', 'Wellgetriebe (Harmonic Drive)', 'bild', 'Teile im Schnitt',
     '1 Antriebswelle, 2 Wellengenerator (elliptische Scheibe mit dünnem, verformbarem Kugellager), 3 Flexspline (dünnwandiger, elastischer Topf mit Aussenverzahnung), 4 Circular Spline (starrer Ring mit Innenverzahnung, fest im Gehäuse), 5 Abtriebswelle (am Boden des Flexspline), 6 Gehäuse.'),
@@ -52,4 +57,22 @@ export const WISSEN: Wissen[] = [
   { id: 'pr-mt-kegel', thema: 'Aus den Prüfungen: Kegel', art: 'formel', titel: 'Kegelverhältnis und Kegelwinkel', text: 'Kegelverhältnis 1 : x heisst: Auf x mm Länge ändert sich der Durchmesser um 1 mm. Δd = L : x. Kegelerzeugungswinkel α/2 aus tan(α/2) = 1 : (2 · x), Kegelwinkel α = 2 · α/2. Steilkegel 7 : 24, Morsekegel etwa 1 : 19,2 bis 1 : 20 (je nach Nummer, Tabellenbuch). Auf der Zeichnung: Kegelsymbol mit 1 : 10 auf einer Hinweislinie. Beispiel 1 : 30: α/2 = 0°57′17″, α = 1°54′34″.', quelle: 'Prüfungen 1.–3. Semester (Qualifikationsnachweise, Klausuren), 02.12.2026', datum: '2026-12-02', formel: 'tan(α/2) = (D − d) : (2 · L) = 1 : (2 · x)' },
   { id: 'pr-mt-fuegen', thema: 'Aus den Prüfungen: Pressverbindung', art: 'formel', titel: 'Fügetemperatur beim Schrumpfen und Dehnen', text: 'Die Nabe wird erwärmt (Schrumpfen) oder die Welle gekühlt (Dehnen), bis sie mit etwas Fügespiel zusammenpassen. Nötige Durchmesseränderung: grösstes Übermass + Fügespiel. Dann ΔT = Δd : (α · d₀). Beispiel Prüfung: 50 H7/s6, Spiel 20 µm, Stahl legiert α = 16,1 · 10⁻⁶ 1/K. Vor dem Einpressen: Einführfase am Achsenende, Passflächen säubern und einölen.', quelle: 'Prüfungen 1.–3. Semester (Qualifikationsnachweise, Klausuren), 02.12.2026', datum: '2026-12-02', formel: 'Δd = α · d₀ · ΔT' },
   { id: 'pr-mt-wellen', thema: 'Aus den Prüfungen: Wellen und Achsen', art: 'merksatz', titel: 'Welle oder Achse?', text: 'Eine Welle dreht und überträgt ein Drehmoment: Torsion und Biegung, immer dynamisch wechselnd. Eine Achse trägt nur, sie überträgt kein Drehmoment: vor allem Biegung. Achsen können stillstehen (z. B. Anhänger-Achse, Rollenachse) oder mitdrehen. Hohlwellen sparen Gewicht bei fast gleicher Festigkeit. Gelenkwellen gleichen Winkel aus, das Teleskopstück gleicht Längenänderungen aus. Kerben ohne Radius erzeugen Spannungsspitzen (Kerbwirkung) und führen zu Dauerbruch. Kurbelwellen wandeln Hin- und Herbewegung in Drehbewegung um (oder umgekehrt).', quelle: 'Klausur 1 Maschinentechnik Wellen/Achsen (3. Sem.), Fragen; Antworten in eigenen Worten', datum: '2026-12-02' },
+  u('mt-ue-merken', 'lehrer', 'Nur eine Formel merken',
+    'Der Lehrer merkt sich von der ganzen Übersetzung nur i = n_1 : n_2. Alles andere leitet er daraus ab. Die Zähnezahlen stehen gerade umgekehrt: i = z_2 : z_1. Index 1 ist das treibende Rad, Index 2 das getriebene.',
+    { formel: 'i = n_1 : n_2 = z_2 : z_1' }),
+  u('mt-ue-kontrolle', 'formel', 'Kontrolle mit dem Gleichheitszeichen',
+    'Das Verhältnis aus den Drehzahlen muss dasselbe sein wie das Verhältnis aus den Zähnezahlen. Geht das nicht auf, ist ein Wert falsch. Beispiel aus dem Unterricht: z_1 = 20, z_2 = 40 gibt i = 40 : 20 = 2, gekürzt 1 : 2. Begründung in Worten: Das kleine Rad ist halb so gross, also muss es doppelt so oft drehen.',
+    { formel: 'n_1 : n_2 = z_2 : z_1' }),
+  u('mt-ue-einstufig', 'begriff', 'Einstufig und Stufen zählen',
+    'Einstufiges Getriebe heisst: einmal übersetzt, also ein Radpaar im Eingriff. Eine Stufe ist immer ein Radpaar, dessen Zähne ineinander greifen. Zwei Räder auf derselben Welle sind keine Stufe. Zu n Stufen gehören n + 1 Wellen. Der Lehrer: Wer zwei Stufen rechnen kann, kann auch 50 Stufen rechnen.',
+    { formel: 'i_ges = i_1 · i_2 · …' }),
+  u('mt-ue-zwischenrad', 'merksatz', 'Zwischenrad: nur die Drehrichtung',
+    'Ein Rad zwischen zwei Rädern heisst Zwischenrad. Es ändert nur die Drehrichtung, nicht die Übersetzung. Seine Zähnezahl kürzt sich weg. Der Lehrer sagt ausdrücklich: Es könnte auch ein Rad mit 300 Zähnen sein oder ein sehr kleines, das ändert nichts. Zweck: damit die Abtriebswelle in der gewünschten Richtung dreht, zum Beispiel damit der Motor in seiner normalen Richtung laufen kann. Nebenbei überbrückt es einen grösseren Achsabstand.',
+    { formel: 'i = (z_Z : z_1) · (z_3 : z_Z) = z_3 : z_1' }),
+  u('mt-ue-welle', 'merksatz', 'Gleiche Welle: Drehzahl ja, Geschwindigkeit nein',
+    'Im Unterricht hat ein Schüler «Geschwindigkeit» geantwortet, der Lehrer hat korrigiert. Zwei Räder, die fest auf derselben Welle sitzen, haben dieselbe Drehzahl, denn eine Welle hat nur eine Drehzahl. Die Umfangsgeschwindigkeit ist verschieden, weil die Teilkreisdurchmesser verschieden sind. Umgekehrt gilt: Zwei Räder, die ineinander greifen, haben dasselbe v am Teilkreis, aber verschiedene Drehzahlen.',
+    { formel: 'v = π · d · n;  d = m · z' }),
+  u('mt-ue-modul', 'merksatz', 'Gleicher Modul im Eingriff',
+    'Räder, die ineinander greifen, müssen denselben Modul haben. Der Lehrer nennt das ein hartes Ineinander: Mit zwei verschiedenen Modulen passen die Zähne nicht in die Lücken. Solange der Modul gleich bleibt, darf man die Übersetzung über die Zähnezahlen rechnen.',
+    { formel: 'p = π · m;  d = m · z', kapitel: 'zahnrad' }),
 ];
