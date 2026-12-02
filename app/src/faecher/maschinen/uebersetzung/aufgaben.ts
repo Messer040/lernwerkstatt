@@ -4,6 +4,7 @@ import { task, type ChoiceAsk, type Task } from '../../../core/types';
 import { eq, l, m, v } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
+import { buch } from '../../werkstoff/daten';
 
 const MOTOR = [710, 940, 1440, 1450, 2850, 2900] as const;
 const MODUL = [1, 1.5, 2, 2.5, 3, 4] as const;
@@ -54,6 +55,33 @@ const LISTE: Task[] = [
       `a) ${eq('i = ' + p.z2 + ' : ' + p.z1 + ' = ' + fmt(p.z2 / p.z1))}`,
       `b) ${eq(v('n_2') + ' = ' + v(rpm(p.n1)) + ' : ' + fmt(p.z2 / p.z1) + ' = ' + v(rpm((p.n1 * p.z1) / p.z2)))}`,
       'Kontrolle: i > 1, also ins Langsame. n_2 ist kleiner als n_1.',
+    ],
+  }),
+
+  task({
+    id: 'u23', karte: 'einstufig', stufe: 1, familie: 'rechnen', src: 'nach Buch Aufgabe 4.6.2',
+    title: 'Einstufiges Zahnradgetriebe: i und n_2',
+    gen: buch({ z1: 17, z2: 68, n1: 1400 }, () => { const z1 = rng(14, 25, 1); return { z1, z2: z1 * pick([2, 3, 4, 5]) + pick([0, 0, 3, 7]), n1: pick([1400, ...MOTOR]) }; }),
+    draw: (p) => B.reihe({ zs: [p.z1, p.z2], cw: true, unten: [rpm(p.n1), 'n_2 = ?'], frage: [1] }),
+    text: (p) => `Ein einstufiges Zahnrädergetriebe hat ${v('n_1 = ' + rpm(p.n1))}, z_1 = ${p.z1} und z_2 = ${p.z2}. Berechnen Sie die Übersetzung i und die Drehzahl n_2.`,
+    asks: (p) => [
+      { k: 'a) i', unit: '', v: p.z2 / p.z1 },
+      { k: 'b) n_2', unit: '1/min', v: (p.n1 * p.z1) / p.z2 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.z1 / p.z2, msg: 'Verkehrt herum. i = z_2 : z_1, das getriebene Rad steht oben.' },
+      { ask: 1, v: (p.n1 * p.z2) / p.z1, msg: 'Das grosse Rad dreht langsamer. n_2 = n_1 : i, nicht n_1 · i.' },
+    ],
+    tipps: (p) => [
+      'Rad 1 treibt, Rad 2 wird getrieben. Das grössere Rad dreht langsamer.',
+      `i = z_2 : z_1 = ${p.z2} : ${p.z1}`,
+      `n_2 = n_1 : i = ${fmt(p.n1)} /min : ${fmt(p.z2 / p.z1)}`,
+    ],
+    loesung: (p) => [
+      `Formel: ${F.i}`,
+      `a) ${eq('i = ' + p.z2 + ' : ' + p.z1 + ' = ' + fmt(p.z2 / p.z1))}`,
+      `b) ${eq(v('n_2') + ' = ' + v('n_1') + ' : i = ' + v(rpm(p.n1)) + ' : ' + fmt(p.z2 / p.z1) + ' = ' + v(rpm((p.n1 * p.z1) / p.z2)))}`,
+      `Kontrolle: n_2 · z_2 = n_1 · z_1 = ${fmt(p.n1 * p.z1)}. Beide Räder haben am Teilkreis die gleiche Geschwindigkeit.`,
     ],
   }),
 
