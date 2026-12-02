@@ -35,7 +35,7 @@ app/
 ```
 - `asks`: Zahl `{k, unit, v, tol?}` oder Auswahl `{kind:'choice', k, opts, a, why?}`.
 - `fehler`: `{ask, v, msg}` = typischer Fehlwert mit Erklärung.
-- `erklaerung` (Bild-Erklärung, Knopf «▶ Bild-Erklärung»): `{schritte: [{cap, bild?}], lesen?, alltag?, falle?, test?}`. Jede Aufgabe hat eine: Fehlt die eigene, baut `core/erklaerung.ts` sie aus Bild + Lösungsweg + Kapiteltexten (`Kapitel.erkl`, Texte in `faecher/erkl-texte.ts`). Eigene Schritte pro Kapitel in `<kapitel>/erklaerung.ts`, angehängt mit `mitSchritten(AUFGABEN, MAP)`. Stufenbilder: `kraefteplan(…, {n})`, `wagen(…, {planN})`. Test: `tests/erklaerung.test.ts`.
+- `erklaerung` (Bild-Erklärung, Knopf «▶ Bild-Erklärung»): `{schritte: [{cap, bild?}], lesen?, alltag?, falle?, test?}`. Jede Aufgabe hat eine: Fehlt die eigene, baut `core/erklaerung.ts` sie aus Bild + Lösungsweg + Kapiteltexten; das Bild baut sich dabei in Schichten auf (`core/draw/schichten.ts`, erkannt an den festen Farben C.F/C.R/C.L/C.M/C.V — darum neue Bilder immer mit diesen Farben zeichnen) (`Kapitel.erkl`, Texte in `faecher/erkl-texte.ts`). Eigene Schritte pro Kapitel in `<kapitel>/erklaerung.ts`, angehängt mit `mitSchritten(AUFGABEN, MAP)`. Stufenbilder: `kraefteplan(…, {n})`, `wagen(…, {planN})`. Test: `tests/erklaerung.test.ts`.
 - `tipps`: 3 Stufen (Prinzip, erster Schritt, ganzer Weg).
 
 ## Ein neues Kapitel
