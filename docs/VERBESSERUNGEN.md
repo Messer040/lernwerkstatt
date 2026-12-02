@@ -235,3 +235,5 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Biegen: Winkel über 165°** (S, 24.11.): Die Formel setzt v = 0 ab β = 165°. Aufgaben nutzen höchstens 160°. Im Buch prüfen, ob die Grenze so gilt.
 - [ ] **Knobel: Stapler-Bild nicht massstäblich** (S, 25.11.): Bei x10 wird b aus dem Resultat gezeichnet, a höchstens 1100 mm, sonst läuft die Last aus dem Bild. Bei sehr grossem a Massstab k anpassen.
 - [ ] **Knobel: Kapiteltest mischt 4 Themen** (S, 25.11.): Der Test zieht 8 von 18 Aufgaben zufällig. Prüfen, ob jede Lernkarte vorkommt.
+- [ ] **Schaltgetriebe: Bild-Erklärung (Stepper) fehlt** (S, 02.12.): g12–g18 haben Lösungsbilder, aber keine Schritt-Erklärung, die den Block Stufe für Stufe verschiebt oder die Kupplungen nacheinander schliesst.
+- [ ] **Schaltgetriebe: Drehrichtungsumkehr fehlt** (M, 02.12.): Die Buchseite nennt auch die Drehrichtung. Ein Rücklauf mit Zwischenrad ist noch nicht gezeichnet und nicht geübt.

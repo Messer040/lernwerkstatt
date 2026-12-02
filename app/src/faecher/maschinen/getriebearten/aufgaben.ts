@@ -3,8 +3,9 @@ import { task, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import * as B from './bilder';
 import { wellFront, wellSchnitt } from './wellgetriebe';
+import { kupplung, schieberad, type Stufe3 } from './schaltgetriebe';
 import { fmt } from '../../../core/zahl';
-import { eq, v } from '../../../core/text';
+import { eq, l, v } from '../../../core/text';
 import { ART, ARTEN, type Art } from './bilder';
 
 /** Mischt Optionen; gibt Reihenfolge zurück, damit asks() bei jedem Aufruf gleich bleibt. */
@@ -227,3 +228,164 @@ export const AUFGABEN: Task[] = [
     loesung: () => ['a) Sehr grosse Übersetzung (etwa 50 bis 160) in einer Stufe, praktisch spielfrei, kompakt und leicht.', 'b) Der Flexspline verformt sich elastisch bei jeder Umdrehung des Wellengenerators.'],
   }),
 ];
+
+// ---------- Schaltbare Getriebe (Schieberad, Kupplung) ----------
+const PAAR = ['z₁ und z₂', 'z₃ und z₄', 'z₅ und z₆'];
+const ZSETS: [number, number][][] = [
+  [[18, 72], [36, 54], [54, 36]],
+  [[20, 60], [32, 48], [48, 32]],
+  [[24, 72], [40, 56], [56, 40]],
+];
+const stufeW = (): Stufe3 => pick([1, 2, 3] as Stufe3[]);
+/** Optionen zum Radpaar: richtiges zuerst. */
+const paarOpts = (st: Stufe3) => [PAAR[st - 1], ...PAAR.filter((_, i) => i !== st - 1)];
+
+export const SCHALT: Task[] = [
+  task({
+    id: 'g12', karte: 'schalt', stufe: 1, familie: 'bild', src: 'nach Buchseite Schieberad-Getriebe',
+    title: 'Schieberad-Getriebe: welches Paar greift?',
+    gen: () => ({ st: stufeW(), ord: [mische(3), mische(4)] }),
+    draw: (p) => schieberad(p.st, { fluss: false }),
+    text: () => 'Der Räderblock auf der Antriebswelle steht in dieser Stellung.',
+    asks: (p) => [
+      wahl('a) Welches Radpaar ist im Eingriff?', p.ord[0], paarOpts(p.st), [undefined,
+        'Schau, wo ein oberes Rad genau über einem unteren Rad steht. Nur dort greifen die Zähne.',
+        'Schau, wo ein oberes Rad genau über einem unteren Rad steht. Nur dort greifen die Zähne.']),
+      wahl('b) Wie kommt das nächste Paar in Eingriff?', p.ord[1],
+        ['Räderblock axial verschieben', 'Kupplung am Losrad schliessen', 'Abtriebswelle axial verschieben', 'Drehrichtung des Motors umkehren'], [undefined,
+          'Kupplungen gibt es beim Kupplungs-Getriebe. Hier wird geschoben.',
+          'Die Räder unten sitzen fest. Verschoben wird nur der Block oben.',
+          'Die Drehrichtung ändert nichts daran, welche Räder greifen.']),
+    ],
+    tipps: () => ['Ein Paar greift nur, wenn beide Räder in der gleichen Ebene stehen.', 'Suche das obere Rad, das genau über einem unteren Rad steht.', 'Der blaue Doppelpfeil zeigt den Schaltweg des Blocks.'],
+    loesung: (p) => [`a) ${PAAR[p.st - 1]}. Nur diese zwei Räder stehen in der gleichen Ebene.`, 'b) Die Schaltgabel schiebt den Räderblock axial auf der Keilwelle, bis das nächste Paar greift.'],
+    loesungsbild: (p) => schieberad(p.st),
+  }),
+
+  task({
+    id: 'g13', karte: 'schalt', stufe: 1, familie: 'bild', src: 'nach Buchseite Kupplungs-Getriebe',
+    title: 'Kupplungs-Getriebe: Kraftfluss finden',
+    gen: () => ({ st: stufeW(), ord: [mische(3), mische(3)] }),
+    draw: (p) => kupplung(p.st, { fluss: false }),
+    text: (p) => `Im Kupplungs-Getriebe ist die Kupplung K${p.st} geschlossen. Die anderen sind offen.`,
+    asks: (p) => [
+      wahl('a) Welches Radpaar überträgt die Leistung?', p.ord[0], paarOpts(p.st), [undefined,
+        'Dieses Paar dreht auch mit, aber sein oberes Rad läuft lose auf der Welle.',
+        'Dieses Paar dreht auch mit, aber sein oberes Rad läuft lose auf der Welle.']),
+      wahl('b) Welche Zahnräder drehen sich?', p.ord[1], ['alle sechs Räder', 'nur die zwei Räder im Kraftfluss', 'nur die drei Räder auf der Antriebswelle'], [undefined,
+        'Alle Räder sind immer im Eingriff. Die unteren treiben die losen oberen Räder an.',
+        'Die unteren Räder sitzen fest auf der Abtriebswelle. Sie drehen immer und treiben die oberen Losräder mit.']),
+    ],
+    tipps: () => ['Die oberen Räder drehen lose auf der Welle.', 'Nur eine geschlossene Kupplung verbindet ein Rad mit der Welle.', 'Kraftfluss: Welle → Kupplung → Rad → Gegenrad → Abtriebswelle.'],
+    loesung: (p) => [`a) ${PAAR[p.st - 1]}. K${p.st} verbindet z${['₁', '₃', '₅'][p.st - 1]} mit der Antriebswelle.`, 'b) Alle sechs Räder drehen. Die losen Räder laufen nur mit und übertragen kein Drehmoment.'],
+    loesungsbild: (p) => kupplung(p.st),
+  }),
+
+  task({
+    id: 'g14', karte: 'schalt', stufe: 1, familie: 'begruenden',
+    title: 'Schieberad oder Kupplung?',
+    gen: () => ({ ord: [mische(2), mische(2), mische(2), mische(2)] }),
+    draw: () => kupplung(2),
+    text: () => 'Ordne jede Aussage dem richtigen Getriebe zu.',
+    asks: (p) => {
+      const SR = 'Schieberad-Getriebe', KG = 'Kupplungs-Getriebe';
+      const z = (k: string, o: number[], richtig: string, falsch: string, w: string) => wahl(k, o, [richtig, falsch], [undefined, w]);
+      return [
+        z('a) Alle Räder sind immer im Eingriff.', p.ord[0], KG, SR, 'Beim Schieberad-Getriebe greift immer nur ein Paar.'),
+        z('b) Räder werden axial verschoben.', p.ord[1], SR, KG, 'Beim Kupplungs-Getriebe bleiben die Räder an ihrem Platz.'),
+        z('c) Räder drehen lose auf der Welle.', p.ord[2], KG, SR, 'Der Schiebeblock dreht mit der Welle (Keilwelle).'),
+        z('d) Meist nur im Stillstand schaltbar.', p.ord[3], SR, KG, 'Kupplungen kann man auch während des Laufs schalten.'),
+      ];
+    },
+    tipps: () => ['Schieberad: Es wird geschoben.', 'Kupplung: Es wird gekuppelt, die Räder bleiben im Eingriff.', 'Zähne, die sich drehen, kann man schlecht ineinander schieben.'],
+    loesung: () => ['a) Kupplungs-Getriebe.', 'b) Schieberad-Getriebe.', 'c) Kupplungs-Getriebe (Losräder).', 'd) Schieberad-Getriebe. Drehen die Räder, prallen die Zähne beim Einschieben aufeinander.'],
+  }),
+
+  task({
+    id: 'g15', karte: 'schalt', stufe: 2, familie: 'rechnen',
+    title: 'Drehzahl im Schieberad-Getriebe',
+    gen: () => ({ st: stufeW(), zs: pick(ZSETS), n1: pick([960, 1400, 1440, 2800]) }),
+    draw: (p) => schieberad(p.st, { zs: p.zs, zahlen: true }),
+    text: (p) => {
+      const [a, b] = p.zs[p.st - 1];
+      return `Der Motor dreht mit ${v('n_1 = ' + p.n1 + ' /min')}. Im Bild greift das Paar ${PAAR[p.st - 1]} (z = ${a} und ${b}). Berechne die Übersetzung i und die Drehzahl n_2 der Abtriebswelle.`;
+    },
+    asks: (p) => {
+      const [a, b] = p.zs[p.st - 1];
+      return [{ k: 'a) i', unit: '', v: b / a }, { k: 'b) n_2', unit: '1/min', v: (p.n1 * a) / b }];
+    },
+    fehler: (p) => {
+      const [a, b] = p.zs[p.st - 1];
+      return [
+        { ask: 0, v: a / b, msg: 'i = z_getrieben : z_treibend. Das getriebene Rad sitzt unten auf der Abtriebswelle.' },
+        { ask: 1, v: (p.n1 * b) / a, msg: 'Du hast mit i multipliziert. Es gilt n_2 = n_1 : i.' },
+      ];
+    },
+    tipps: () => ['Nur das Paar im Eingriff zählt. Die anderen Räder drehen nicht mit.', 'Treibend ist das obere Rad, getrieben das untere.', 'i = z_unten : z_oben, n_2 = n_1 : i'],
+    loesung: (p) => {
+      const [a, b] = p.zs[p.st - 1];
+      return [
+        `a) ${eq('i = ' + b + ' : ' + a + ' = ' + fmt(b / a))}`,
+        `b) ${eq(v('n_2') + ' = ' + v('n_1') + ' : i = ' + p.n1 + ' /min : ' + fmt(b / a) + ' = ' + v(fmt((p.n1 * a) / b) + ' /min'))}`,
+        i_satz(b / a),
+      ];
+    },
+  }),
+
+  task({
+    id: 'g16', karte: 'schalt', stufe: 2, familie: 'umgekehrt',
+    title: 'Gleicher Achsabstand für alle Stufen',
+    gen: () => ({ zs: pick(ZSETS), m: pick([2, 2.5, 3]) }),
+    draw: (p) => schieberad(2, { zs: p.zs, fluss: false }),
+    text: (p) => `Alle Räder haben den Modul ${l('m = ' + fmt(p.m) + ' mm')}. Die erste Stufe hat z_1 = ${p.zs[0][0]} und z_2 = ${p.zs[0][1]}. Das Rad z_3 hat ${p.zs[1][0]} Zähne. Wie viele Zähne braucht z_4? Wie gross ist der Achsabstand a?`,
+    asks: (p) => [{ k: 'a) z_4', unit: '', v: p.zs[1][1] }, { k: 'b) a', unit: 'mm', v: (p.m * (p.zs[0][0] + p.zs[0][1])) / 2 }],
+    fehler: (p) => [
+      { ask: 0, v: (p.zs[1][0] * p.zs[0][1]) / p.zs[0][0], msg: 'Die Übersetzung darf sich ändern, der Achsabstand nicht. Es muss gelten: z_1 + z_2 = z_3 + z_4.' },
+      { ask: 1, v: p.m * (p.zs[0][0] + p.zs[0][1]), msg: 'a = m · (z_1 + z_2) : 2. Du hast nicht durch 2 geteilt.' },
+    ],
+    tipps: () => ['Beide Wellen haben einen festen Abstand. Er gilt für jedes Radpaar.', 'Bei gleichem Modul heisst das: z_1 + z_2 = z_3 + z_4.', 'a = m · (z_1 + z_2) : 2'],
+    loesung: (p) => [
+      `a) ${eq('z_4 = z_1 + z_2 − z_3 = ' + p.zs[0][0] + ' + ' + p.zs[0][1] + ' − ' + p.zs[1][0] + ' = ' + p.zs[1][1])}`,
+      `b) ${eq('a = m · (z_1 + z_2) : 2 = ' + fmt(p.m) + ' mm · ' + (p.zs[0][0] + p.zs[0][1]) + ' : 2 = ' + l(fmt((p.m * (p.zs[0][0] + p.zs[0][1])) / 2) + ' mm'))}`,
+    ],
+  }),
+
+  task({
+    id: 'g17', karte: 'schalt', stufe: 2, familie: 'kette',
+    title: 'Wie viele Drehzahlen?',
+    gen: () => ({ a: pick([2, 3]), b: pick([3, 4]) }),
+    draw: () => schieberad(1),
+    text: (p) => `Ein Getriebe hat zwei Wellenstufen hintereinander. Auf der ersten Welle sitzt ein Schiebeblock mit ${p.a} Rädern, auf der zweiten einer mit ${p.b} Rädern. Jeder Block kann jede seiner Stellungen einnehmen. Wie viele verschiedene Drehzahlen hat die Abtriebswelle höchstens?`,
+    asks: (p) => [{ k: 'Drehzahlen', unit: '', v: p.a * p.b }],
+    fehler: (p) => [{ ask: 0, v: p.a + p.b, msg: 'Jede Stellung des ersten Blocks lässt sich mit jeder Stellung des zweiten kombinieren. Darum multiplizieren, nicht addieren.' }],
+    tipps: () => ['Stell den ersten Block fest. Wie viele Möglichkeiten hat dann der zweite?', 'Das gilt für jede Stellung des ersten Blocks.', 'Anzahl = Stellungen Block 1 · Stellungen Block 2'],
+    loesung: (p) => [`${eq(p.a + ' · ' + p.b + ' = ' + p.a * p.b)} Drehzahlen.`, 'So bauen Werkzeugmaschinen viele Drehzahlen mit wenigen Rädern.'],
+  }),
+
+  task({
+    id: 'g18', karte: 'schalt', stufe: 3, familie: 'waswaere',
+    title: 'Was wäre, wenn …? Schieberad-Getriebe',
+    gen: () => ({ ord: [mische(4), mische(4)] }),
+    draw: () => schieberad(3),
+    text: () => 'Ein Lehrling will ein Schieberad-Getriebe verbessern.',
+    asks: (p) => [
+      wahl('a) Er nimmt schrägverzahnte Räder im Schiebeblock. Was passiert?', p.ord[0],
+        ['Die Axialkraft schiebt den Block aus dem Eingriff.', 'Das Getriebe läuft lauter als mit Geradverzahnung.', 'Die Übersetzung wird in jeder Stufe grösser.', 'Die Räder lassen sich leichter einschieben.'], [undefined,
+          'Schrägverzahnung läuft leiser, nicht lauter.',
+          'Die Übersetzung hängt von den Zähnezahlen ab, nicht von der Verzahnungsart.',
+          'Schräge Zähne lassen sich schlechter axial einschieben.']),
+      wahl('b) Er schaltet bei voller Drehzahl. Was passiert?', p.ord[1],
+        ['Die Zähne prallen aufeinander und werden beschädigt.', 'Das Getriebe schaltet weich wie mit einer Kupplung.', 'Der Motor bleibt sofort stehen und schaltet ab.', 'Nichts, Schieberäder sind dafür gebaut.'], [undefined,
+          'Weich schalten kann man mit Kupplungen. Schieberäder haben keine.',
+          'Der Motor läuft weiter. Die Gefahr liegt bei den Zähnen.',
+          'Schieberäder schaltet man im Stillstand oder bei sehr kleiner Drehzahl.']),
+    ],
+    tipps: () => ['Schräge Zähne erzeugen eine Kraft in Achsrichtung.', 'Was hält den Schiebeblock an seinem Platz?', 'Drehende Zähne treffen beim Einschieben auf Zahnköpfe statt auf Lücken.'],
+    loesung: () => ['a) Schräge Zähne erzeugen eine Axialkraft. Sie drückt den Block weg. Darum sind Schieberäder geradverzahnt.', 'b) Die Zähne prallen aufeinander. Schieberad-Getriebe schaltet man im Stillstand oder fast im Stillstand.'],
+  }),
+];
+
+/** Satz zur Übersetzung: ins Langsame oder ins Schnelle. */
+function i_satz(i: number) {
+  return i > 1 ? 'i > 1: Übersetzung ins Langsame, die Abtriebswelle dreht langsamer.' : 'i < 1: Übersetzung ins Schnelle, die Abtriebswelle dreht schneller.';
+}
