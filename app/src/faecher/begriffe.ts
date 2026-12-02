@@ -134,6 +134,17 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Energieerhaltung', 'Ohne Verluste bleibt die Summe aus potenzieller und kinetischer Energie gleich.'),
   ],
   // ---------------- Elektrotechnik ----------------
+  grundgroessen: [
+    b('Stromstärke I', 'Wie viel Ladung pro Sekunde durch den Leiter fliesst. Einheit Ampere (A).'),
+    b('Ladung Q', 'Menge der Elektrizität: Q = I · t, in As (Coulomb) oder Ah.'),
+    b('Technische Stromrichtung', 'Von Plus nach Minus. Die Elektronen fliessen umgekehrt.'),
+    b('AC / DC', 'AC = Alternating Current = Wechselstrom. DC = Direct Current = Gleichstrom.'),
+    b('Stromdichte J', 'Strom pro mm² Querschnitt: J = I : A. Je grösser, desto wärmer der Leiter.'),
+    b('Spezifischer Widerstand ρ', 'Werkstoffwert in Ω · mm²/m. Kupfer 0,0178, Aluminium 0,028.'),
+    b('Leitwert G', 'Kehrwert des Widerstands: G = 1 : R, Einheit Siemens (S).'),
+    b('Farbcode', 'Ringe 1 und 2: Ziffern, Ring 3: Multiplikator, Ring 4: Toleranz.'),
+    b('Stromwirkungen', 'Wärme, Licht, magnetisch, chemisch, auf Lebewesen.'),
+  ],
   reihe: [
     b('Reihenschaltung', 'Bauteile hintereinander. Überall fliesst derselbe Strom.'),
     b('Ersatzwiderstand R', 'Ein Widerstand, der alle zusammen ersetzt: R = R_1 + R_2 + … .'),

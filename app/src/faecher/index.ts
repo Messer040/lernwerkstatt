@@ -20,6 +20,7 @@ import { bewegungen } from './physik/bewegungen';
 import { biegen } from './physik/biegen';
 import { knobelaufgaben } from './physik/knobelaufgaben';
 import { masche } from './elektro/masche';
+import { grundgroessen } from './elektro/grundgroessen';
 import { reihenschaltung } from './elektro/reihenschaltung';
 import { parallelschaltung } from './elektro/parallelschaltung';
 import { zahnrad } from './maschinen/zahnrad';
@@ -59,8 +60,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'elektro',
     title: 'Elektrotechnik',
-    kurz: 'Reihe, Parallel, Masche mit mehreren Quellen',
-    kapitel: [reihenschaltung, parallelschaltung, masche],
+    kurz: 'Grundgrössen, Reihe, Parallel, Masche mit mehreren Quellen',
+    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, masche],
     geplant: ['Relais und Selbsthaltung', 'Gemischte Schaltungen und Spannungsteiler', 'Brückenschaltung', 'Widerstand messen', 'Spannungsquelle und Anpassung', 'Elektrische Leistung'],
     wissen: WISSEN_ELEKTRO,
   },

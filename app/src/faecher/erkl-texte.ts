@@ -113,6 +113,12 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'Zuerst das Verb verstehen (Match, Determine, Calculate, Project), dann fachlich antworten.',
   },
   // ---------------- Elektrotechnik ----------------
+  grundgroessen: {
+    lesen: ['Grüner Pfeil: Strom. Blau: Längen und Masse.', 'Kreis rechts neben dem Draht: Querschnitt, vergrössert.', 'Oranger Rahmen: Darauf kommt es in diesem Schritt an. Violetter Kasten: Resultat.'],
+    alltag: 'Wie Wasser in einem Schlauch: Ein dünner, langer Schlauch bremst mehr als ein kurzer, dicker. Genauso hat ein dünner, langer Draht mehr Widerstand.',
+    falle: 'Den Durchmesser statt der Fläche einsetzen. In J = I : A und R = ρ · l : A steht immer die Fläche A = π · d² : 4.',
+    test: 'Immer geg / ges / Formel / Einsetzen mit Einheit / Resultat. Merkwert: 100 m Kupfer mit 1 mm² ≈ 1,8 Ω.',
+  },
   reihe: {
     lesen: ['Rechtecke: Widerstände. Kreis mit Strich: Spannungsquelle.', 'Pfeile neben den Bauteilen: Teilspannungen. Pfeil auf der Leitung: Strom.'],
     alltag: 'Wie eine Wasserleitung mit mehreren Engstellen hintereinander: Überall fliesst gleich viel Wasser, der Druck fällt Stück für Stück.',
