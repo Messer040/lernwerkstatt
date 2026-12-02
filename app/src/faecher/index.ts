@@ -35,6 +35,7 @@ import { beanspruchung } from './werkstoff/beanspruchung';
 import { WISSEN as WISSEN_WERKSTOFF } from './werkstoff/wissen';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
+import { WISSEN as WISSEN_PHYSIK } from './physik/wissen';
 
 export const FAECHER: Fach[] = [
   {
@@ -42,6 +43,7 @@ export const FAECHER: Fach[] = [
     title: 'Physik',
     kurz: 'Kräfte, Momente, Lager, Reibung, Arbeit',
     kapitel: [kraefteAddieren, kraefteZerlegen, drehmoment, anDerWand, lagerkraefte, kettenaufgaben, umfangskraft, reibung, arbeitEnergie, leistungWirkungsgrad, einfacheMaschinen, beschleunigungGewichtskraft, bewegungen, biegen, knobelaufgaben],
+    wissen: WISSEN_PHYSIK,
   },
   {
     id: 'elektro',

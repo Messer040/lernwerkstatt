@@ -12,6 +12,7 @@ export const drehmoment: Kapitel = {
     { name: 'Hebelgesetz', f: eq('Σ ' + m('M links') + ' = Σ ' + m('M rechts')), g: 'Gleichgewicht: Momente heben sich auf' },
     { name: 'Zwei Kräfte', f: eq(f('F₁') + ' · ' + l('l₁') + ' = ' + f('F₂') + ' · ' + l('l₂')), g: 'l immer vom Drehpunkt aus messen' },
     { name: 'Schräge Kraft', f: eq(l('l') + ' = L · sin α'), g: 'l = senkrechter Abstand zur Wirkungslinie' },
+    { name: 'Schräge Kraft (Tafel)', f: eq(m('M') + ' = ' + f('F') + ' · r · sin α = ' + f('F_y') + ' · r = ' + f('F') + " · r'"), g: "r = Abstand Drehpunkt–Angriffspunkt, F_y = F · sin α, r' = r · sin α (wirksamer Hebelarm)" },
   ],
   karten: [
     { id: 'moment', title: 'Drehmoment berechnen', ziel: 'Du berechnest M = F · l und stellst die Formel um.' },

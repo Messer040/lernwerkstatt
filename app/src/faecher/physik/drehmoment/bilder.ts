@@ -151,3 +151,34 @@ export function ventil(p: { p: number; d: number; a: number; b: number }) {
   massH(s, xD, xw, y - 64, `b = ${p.b}`, y - 12);
   return s;
 }
+
+/**
+ * Wie an der Tafel (Lehrer, 02.12.2026): Schräge Kraft am Hebelende in F_x (entlang dem Hebel)
+ * und F_y (senkrecht zum Hebel) zerlegen. Nur F_y dreht: M = F_y · r = F · sin α · r.
+ */
+export function schraegZerlegt(p: { F: number; L: number; al: number }, zeigeTeile = true) {
+  const s = blatt(280, 'Schräge Kraft in Teilkräfte zerlegt');
+  const cx = 120, cy = 70, L = p.L, a = (p.al * Math.PI) / 180, ex = cx + L, ux = -Math.cos(a), uy = Math.sin(a), Lp = 110;
+  balken(s, cx - 6, ex + 16, cy, 18);
+  sechskant(s, cx, cy);
+  bolzen(s, cx, cy);
+  txt(s, cx - 42, cy + 6, 'D', { 'font-weight': 600 });
+  massH(s, cx, ex, cy - 42, `r = ${L} mm`, cy - 22, cy - 12);
+  kraft(s, ex, cy, ex + ux * Lp, cy + uy * Lp, `F = ${p.F} N`, ex + ux * Lp - 10, cy + uy * Lp + 22, { 'text-anchor': 'end' });
+  s.append(el('path', { d: `M${ex - 38},${cy} A38,38 0 0 0 ${ex + ux * 38},${cy + uy * 38}`, fill: 'none', stroke: C.INK }));
+  txt(s, ex - 58, cy + 24, `α = ${p.al}°`, { 'font-size': 14, 'text-anchor': 'end' });
+  if (zeigeTeile) {
+    const fy = uy * Lp, fx = ux * Lp;
+    const hell = (x2: number, y2: number) => {
+      kraft(s, ex, cy, x2, y2);
+      s.lastElementChild?.setAttribute('stroke', '#e08aa9');
+    };
+    hell(ex, cy + fy);
+    txt(s, ex + 10, cy + fy / 2 + 6, `F_y = ${fmt(p.F * Math.sin(a))} N`, { fill: C.F, 'font-weight': 600 });
+    hell(ex + fx, cy);
+    txt(s, ex + fx / 2, cy - 18, `F_x = ${fmt(p.F * Math.cos(a))} N`, { fill: C.F, 'font-size': 13, 'text-anchor': 'middle' });
+    line(s, ex, cy + fy, ex + fx, cy + fy, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
+    line(s, ex + fx, cy, ex + fx, cy + fy, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
+  }
+  return s;
+}

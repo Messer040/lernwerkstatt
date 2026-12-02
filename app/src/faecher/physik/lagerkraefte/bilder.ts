@@ -290,3 +290,34 @@ export function krafteck(p: { F1: number; F2: number }, st: number) {
   }
   return s;
 }
+
+/**
+ * Ersatzbild wie an der Tafel (Lehrer, 02.12.2026): Balken als Linie, Lagerkräfte nach oben,
+ * Drehpunkt in B (grüner Ring), alle Hebelarme von B aus gemessen (l_G, l_1, l_A).
+ * stufe: 0 = nur Kräfte, 1 = mit Drehpunkt, 2 = mit Hebelarmen. Längen in m.
+ */
+export function ersatzbildB(
+  p: { l: number; a: number; F1: number; FG: number },
+  o: { stufe?: number; FA?: string; FB?: string } = {},
+) {
+  const st = o.stufe ?? 2;
+  const s = blatt(330, 'Ersatzbild mit Drehpunkt in B');
+  const k = 440 / p.l, X = (v: number) => 100 + v * k, y = 110, XA = X(0), XB = X(p.l), X1 = X(p.a), XG = X(p.l / 2);
+  line(s, XA - 10, y, XB + 10, y, { 'stroke-width': 3 });
+  kraft(s, XA, y + 70, XA, y + 4, o.FA ?? 'F_A', XA - 12, y + 60, { 'text-anchor': 'end' });
+  kraft(s, XB, y + 70, XB, y + 4, o.FB ?? 'F_B', XB + 12, y + 60);
+  kraft(s, X1, y - 66, X1, y - 4, `F_1 = ${fmt(p.F1)} N`, X1 + 8, y - 48);
+  kraft(s, XG, y - 66, XG, y - 4, `F_G = ${fmt(p.FG)} N`, XG + 8, y - 48);
+  txt(s, XA - 6, y - 12, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
+  txt(s, XB + 8, y - 12, 'B', { 'font-weight': 600 });
+  if (st >= 1) {
+    s.append(el('circle', { cx: XB, cy: y, r: 11, fill: 'none', stroke: C.M, 'stroke-width': 3 }));
+    txt(s, XB + 18, y + 26, 'Drehpunkt', { fill: C.M, 'font-size': 14 });
+  }
+  if (st >= 2) {
+    massH(s, XG, XB, y + 110, `l_G = ${fmt(p.l - p.l / 2)} m`, y + 6, y + 6);
+    massH(s, X1, XB, y + 150, `l_1 = ${fmt(p.l - p.a)} m`, y + 6, y + 6);
+    massH(s, XA, XB, y + 190, `l_A = ${fmt(p.l)} m`, y + 6, y + 6);
+  }
+  return s;
+}

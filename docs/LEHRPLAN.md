@@ -22,7 +22,10 @@ T = bis Ende 4. Semester eingeführt, E = irgendwann im 1.–8. Semester.
 | Englisch | Hören | Lesen | Lesen, Sprechen | Fachgespräche | 7./8.: Schreiben |
 | Projekte | – | – | – | Projekte EST | 5.: Projekte · 8.: QV-Vorbereitung |
 
-## Abdeckung in der Lernwerkstatt (Stand 01.12.2026)
+## Abdeckung
+
+Tafelbilder Lehrer 02.12.2026 (Physik): Lagerkräfte mit Drehpunkt B (l33), Drehmoment schräge Kraft zwei Wege (d9, Bild-Erklärung), Seilkräfte zeichnerisch mit M_z/M_F und rechnerisch (z23). Wissensspeicher Physik neu.
+ in der Lernwerkstatt (Stand 01.12.2026)
 
 | Fach | Abgedeckt | Lücken |
 | --- | --- | --- |

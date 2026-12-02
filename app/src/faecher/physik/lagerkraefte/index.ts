@@ -11,6 +11,7 @@ export const lagerkraefte: Kapitel = {
     { name: 'Momentengleichgewicht', f: eq('Σ ' + m('M links') + ' = Σ ' + m('M rechts')), g: 'Drehpunkt in ein Lager legen, dann fällt dessen Kraft weg' },
     { name: 'Eine Last auf zwei Lagern', f: eq(f('F_B') + ' = ' + f('F') + ' · ' + l('a') + ' : ' + l('l') + ',  ' + f('F_A') + ' = ' + f('F') + ' − ' + f('F_B')), g: 'a = Abstand der Last von A, l = Lagerabstand' },
     { name: 'Mehrere Lasten', f: eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_2') + ' · ' + l('l_2')), g: 'Alle Abstände vom gleichen Drehpunkt aus messen' },
+    { name: 'Schreibweise Tafel', f: eq('ΣM↻ = ΣM↺') + ' &nbsp;·&nbsp; ' + eq('↑F = ↓F'), g: 'Lehrer: Summe der rechtsdrehenden = Summe der linksdrehenden Momente; Summe der Kräfte nach oben = Summe nach unten' },
     { name: 'Kräftegleichgewicht', f: eq(f('F_A') + ' + ' + f('F_B') + ' = Σ ' + f('F')), g: 'Summe der Lagerkräfte = Summe der Lasten' },
     { name: 'Last ausserhalb der Lager', f: eq(f('F_B') + ' = ' + f('F') + ' · (' + l('l') + ' + ' + l('c') + ') : ' + l('l') + ',  ' + f('F_A') + ' = ' + f('F_B') + ' − ' + f('F')), g: 'c = Überstand. F_A wirkt dann nach unten' },
     { name: 'Eine Lagerstelle', f: eq(f('F_A') + ' = √(' + f('F_Ax') + '² + ' + f('F_Ay') + '²)'), g: 'Teilkräfte stehen rechtwinklig. tan α = F_Ay : F_Ax' },

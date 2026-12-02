@@ -3,6 +3,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
+import { buch } from '../../werkstoff/daten';
 
 /** Standardlösung: eine Last F im Abstand a von A, Lagerabstand ll. */
 const stdLoesung = (F: number, a: number, ll: number, u: string) => {
@@ -541,6 +542,64 @@ export const ZWEI: Task[] = [
         `${eq(f('F_A') + ' = ' + f('F') + ' − ' + f('F_B') + ' = ' + fmt(F) + ' kN − ' + p.Fb + ' kN = ' + f(fmt(F - p.Fb) + ' kN'))}`,
         'Steht die Last näher an A, darf sie schwerer sein, denn B trägt dann weniger davon.',
       ];
+    },
+  }),
+
+  // Tafel-Beispiel des Lehrers (02.12.2026): Drehpunkt in B, alle Hebelarme ab B, ΣM↻ = ΣM↺, ↑F = ↓F.
+  task<{ l: number; a: number; F1: number; FG: number }>({
+    id: 'l33', karte: 'zwei', stufe: 1, familie: 'rechnen',
+    title: 'Balken mit Kiste und Eigengewicht (Tafel)', src: 'Tafel Lehrer, 02.12.2026',
+    gen: buch({ l: 2, a: 0.5, F1: 600, FG: 180 }, () => {
+      const l = pick([1.6, 2, 2.4, 3]);
+      return { l, a: pick([0.25, 0.4, 0.5, 0.6].map((x) => Math.round(x * l * 10) / 10)), F1: rng(300, 900, 50), FG: rng(100, 300, 20) };
+    }),
+    draw: (p) => B.traeger({ l: p.l, loads: [{ x: p.a, F: p.F1, lab: `F_1 = ${p.F1} N`, box: true, anc: true }, { x: p.l / 2, F: p.FG, lab: `F_G = ${p.FG} N` }] }, { segs: [`${fmt(p.a)} m`, `${fmt(p.l / 2 - p.a)} m`, `${fmt(p.l / 2)} m`] }),
+    loesungsbild: (p) => {
+      const FA = (p.F1 * (p.l - p.a) + p.FG * (p.l / 2)) / p.l;
+      return B.ersatzbildB(p, { FA: `F_A = ${fmt(FA)} N`, FB: `F_B = ${fmt(p.F1 + p.FG - FA)} N` });
+    },
+    text: (p) => `Ein Balken liegt in A und B auf (${l('Abstand ' + fmt(p.l) + ' m')}). Eine Kiste drückt mit ${f('F_1 = ' + p.F1 + ' N')}, ${l(fmt(p.a) + ' m')} rechts von A. Das Eigengewicht des Balkens ${f('F_G = ' + p.FG + ' N')} wirkt in der Mitte. Wie gross sind die Auflagerkräfte F_A und F_B? Legen Sie den Drehpunkt in B.`,
+    asks: (p) => {
+      const FA = (p.F1 * (p.l - p.a) + p.FG * (p.l / 2)) / p.l;
+      return [{ k: 'F_A', unit: 'N', v: FA }, { k: 'F_B', unit: 'N', v: p.F1 + p.FG - FA }];
+    },
+    fehler: (p) => {
+      const FAfalsch = (p.F1 * p.a + p.FG * (p.l / 2)) / p.l;
+      return [
+        { ask: 0, v: FAfalsch, msg: 'Du hast den Hebelarm von F_1 ab A gemessen. Der Drehpunkt ist B: l_1 = Abstand von F_1 bis B.' },
+        { ask: 0, v: (p.F1 * (p.l - p.a)) / p.l, msg: 'Das Eigengewicht F_G fehlt. Es dreht auch um B: F_G · l_G.' },
+        { ask: 1, v: p.F1 + p.FG, msg: 'Das ist die Summe der Lasten. Davon trägt F_A schon einen Teil: F_B = F_1 + F_G − F_A.' },
+      ].filter((e) => Math.abs(e.v - (e.ask === 0 ? (p.F1 * (p.l - p.a) + p.FG * (p.l / 2)) / p.l : p.F1 + p.FG - (p.F1 * (p.l - p.a) + p.FG * (p.l / 2)) / p.l)) > 1);
+    },
+    tipps: () => [
+      'Drehpunkt in B. Dann hat F_B keinen Hebelarm und fällt weg.',
+      'Alle Hebelarme ab B messen: l_A, l_1, l_G. Dann ΣM↻ = ΣM↺: F_A · l_A = F_1 · l_1 + F_G · l_G.',
+      '↑F = ↓F: F_A + F_B = F_1 + F_G, also F_B = F_1 + F_G − F_A.',
+    ],
+    loesung: (p) => {
+      const l1 = p.l - p.a, lG = p.l / 2, FA = (p.F1 * l1 + p.FG * lG) / p.l;
+      return [
+        `Drehpunkt in B. Hebelarme ab B: ${eq(l('l_A = ' + fmt(p.l) + ' m') + ', ' + l('l_1 = ' + fmt(l1) + ' m') + ', ' + l('l_G = ' + fmt(lG) + ' m'))}`,
+        `ΣM↻ = ΣM↺: ${eq('M_A = M_1 + M_G')}, also ${eq(f('F_A') + ' · ' + l('l_A') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_G') + ' · ' + l('l_G'))}`,
+        `${eq(f('F_A') + ' = (' + p.F1 + ' N · ' + fmt(l1) + ' m + ' + p.FG + ' N · ' + fmt(lG) + ' m) : ' + fmt(p.l) + ' m = ' + f(fmt(FA) + ' N'))}`,
+        `↑F = ↓F: ${eq(f('F_A') + ' + ' + f('F_B') + ' = ' + f('F_1') + ' + ' + f('F_G'))}, also ${eq(f('F_B') + ' = ' + p.F1 + ' N + ' + p.FG + ' N − ' + fmt(FA) + ' N = ' + f(fmt(p.F1 + p.FG - FA) + ' N'))}`,
+      ];
+    },
+    erklaerung: (p) => {
+      const l1 = p.l - p.a, lG = p.l / 2, FA = (p.F1 * l1 + p.FG * lG) / p.l;
+      return {
+        schritte: [
+          { cap: 'Das Bauteil: Ein Balken liegt in A und B auf. Darauf steht eine Kiste. Der Balken selbst wiegt auch etwas.', bild: () => B.traeger({ l: p.l, loads: [{ x: p.a, F: p.F1, lab: `F_1 = ${p.F1} N`, box: true, anc: true }, { x: p.l / 2, F: p.FG, lab: `F_G = ${p.FG} N` }] }, { segs: [`${fmt(p.a)} m`, `${fmt(p.l / 2 - p.a)} m`, `${fmt(p.l / 2)} m`] }) },
+          { cap: 'Ersatzbild wie an der Tafel: Der Balken ist nur noch eine Linie. Die Lager werden durch F_A und F_B ersetzt.', bild: () => B.ersatzbildB(p, { stufe: 0 }) },
+          { cap: 'Drehpunkt in B wählen. F_B hat dort keinen Hebelarm und fällt aus der Rechnung.', bild: () => B.ersatzbildB(p, { stufe: 1 }) },
+          { cap: `Alle Hebelarme ab B messen, immer rechtwinklig zur Kraft: l_G = ${fmt(lG)} m, l_1 = ${fmt(l1)} m, l_A = ${fmt(p.l)} m.`, bild: () => B.ersatzbildB(p, { stufe: 2 }) },
+          { cap: `ΣM↻ = ΣM↺: F_A · l_A = F_1 · l_1 + F_G · l_G. Also F_A = (${p.F1} · ${fmt(l1)} + ${p.FG} · ${fmt(lG)}) : ${fmt(p.l)} = ${fmt(FA)} N.`, bild: () => B.ersatzbildB(p, { stufe: 2, FA: `F_A = ${fmt(FA)} N` }) },
+          { cap: `↑F = ↓F: F_B = F_1 + F_G − F_A = ${p.F1} + ${p.FG} − ${fmt(FA)} = ${fmt(p.F1 + p.FG - FA)} N.`, bild: () => B.ersatzbildB(p, { stufe: 2, FA: `F_A = ${fmt(FA)} N`, FB: `F_B = ${fmt(p.F1 + p.FG - FA)} N` }) },
+        ],
+        alltag: 'Zwei Personen tragen ein Brett mit einer Kiste. Wer näher an der Kiste steht, trägt mehr. Das Brett selbst verteilt sich auf beide gleich.',
+        falle: 'Hebelarme ab A messen, obwohl der Drehpunkt in B liegt. Alle Hebelarme gehören zum gleichen Drehpunkt.',
+        test: 'Drehpunkt in ein Lager. ΣM↻ = ΣM↺ ergibt die erste Lagerkraft. ↑F = ↓F ergibt die zweite.',
+      };
     },
   }),
 ];

@@ -257,6 +257,22 @@ export const AUFGABEN: Task[] = [
         `Vergleich: Senkrecht (α = 90°) wäre M = ${fmt((p.F * p.L) / 1000)} Nm. Schräg ziehen verschenkt Drehmoment.`,
       ];
     },
+    // Zwei Wege wie an der Tafel (Lehrer, 02.12.2026). Lehrer schreibt r statt L und r' statt l.
+    erklaerung: (p) => {
+      const a = rad(p.al), Fy = p.F * Math.sin(a), le = p.L * Math.sin(a), M = (p.F * le) / 1000;
+      return {
+        schritte: [
+          { cap: `Die Kraft F = ${p.F} N greift schräg am Schlüssel an, α = ${p.al}° zum Schlüssel. Nur was senkrecht zum Schlüssel wirkt, dreht.`, bild: () => B.schraegZerlegt(p, false) },
+          { cap: `Weg 1 (Tafel): F zerlegen. F_x zeigt entlang dem Schlüssel zum Drehpunkt und dreht nicht. F_y = F · sin α = ${fmt(Fy)} N dreht.`, bild: () => B.schraegZerlegt(p, true) },
+          { cap: `M = F_y · r = F · sin α · r = ${fmt(Fy)} N · ${fmt(p.L / 1000, 3)} m = ${fmt(M)} Nm.`, bild: () => B.schraegZerlegt(p, true) },
+          { cap: `Weg 2 (Tafel): wirksamer Hebelarm r' (im Bild l, und r heisst hier L). Er steht senkrecht auf der Wirkungslinie: r' = r · sin α = ${fmt(le)} mm.`, bild: () => B.schraeg(p, true) },
+          { cap: `M = F · r' = F · r · sin α = ${fmt(M)} Nm. Beide Wege geben dasselbe.`, bild: () => B.schraeg(p, true) },
+        ],
+        alltag: 'Eine Tür lässt sich am leichtesten öffnen, wenn du senkrecht zur Tür drückst. Schräg drücken braucht mehr Kraft.',
+        falle: 'Mit der ganzen Länge r rechnen. Bei schräger Kraft zählt nur F_y oder der wirksame Hebelarm r\'.',
+        test: 'M = F · r · sin α. Entweder F_y = F · sin α mal r, oder F mal r\' = r · sin α.',
+      };
+    },
   }),
 
   // ---------- neue Familien ----------
