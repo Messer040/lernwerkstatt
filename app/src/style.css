@@ -453,3 +453,4 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .ebox p, .ebox ul { margin: 4px 0 0; }
 .ebox ul { padding-left: 20px; }
 .ebox.test { border-left: 4px solid var(--positive); }
+.stepper .schritt-nav { display: flex; gap: 8px; }

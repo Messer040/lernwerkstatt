@@ -8,7 +8,8 @@ export function stepper(e: Erklaerung): HTMLElement {
   const halter = h('div', { class: 'bild' });
   const cap = h('p', { class: 'cap', 'aria-live': 'polite' });
   const bPlay = h('button', { type: 'button', class: 'knopf haupt' }, '▶ Abspielen');
-  const bWeiter = h('button', { type: 'button', class: 'knopf' }, 'Schritt weiter →');
+  const bZurueck = h('button', { type: 'button', class: 'knopf' }, '← Zurück');
+  const bWeiter = h('button', { type: 'button', class: 'knopf' }, 'Weiter →');
   const bVorn = h('button', { type: 'button', class: 'knopf text' }, 'Von vorn');
   let i = 0;
   let tm: ReturnType<typeof setInterval> | null = null;
@@ -24,6 +25,7 @@ export function stepper(e: Erklaerung): HTMLElement {
     cap.innerHTML = `<b>Schritt ${i + 1} von ${s.length}:</b> ${s[i].cap}`;
     tiefstellen(cap);
     bWeiter.toggleAttribute('disabled', i >= s.length - 1);
+    bZurueck.toggleAttribute('disabled', i <= 0);
   };
   const stop = () => {
     if (tm) clearInterval(tm);
@@ -47,12 +49,17 @@ export function stepper(e: Erklaerung): HTMLElement {
     if (i < s.length - 1) i++;
     zeige();
   };
+  bZurueck.onclick = () => {
+    stop();
+    if (i > 0) i--;
+    zeige();
+  };
   bVorn.onclick = () => {
     stop();
     i = 0;
     zeige();
   };
-  const w = h('div', { class: 'stepper' }, halter, cap, h('div', { class: 'knoepfe' }, bPlay, bWeiter, bVorn));
+  const w = h('div', { class: 'stepper' }, halter, cap, h('div', { class: 'knoepfe' }, bPlay, h('div', { class: 'schritt-nav' }, bZurueck, bWeiter), bVorn));
   zeige();
   return w;
 }
