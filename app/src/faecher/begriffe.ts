@@ -221,6 +221,16 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Kerbwirkung', 'Kerben stören den Kraftfluss und erhöhen die Spannung örtlich.'),
   ],
   // ---------------- Zeichnungstechnik ----------------
+  zusammen: [
+    b('Zusammenstellungszeichnung', 'Zeichnung einer ganzen Baugruppe. Jedes Teil hat eine Positionsnummer.'),
+    b('Positionsnummer', 'Nummer an einer Hinweislinie. Sie verweist auf die Zeile in der Stückliste.'),
+    b('Stückliste', 'Tabelle mit Position, Menge, Benennung, Normbezeichnung und Werkstoff jedes Teils.'),
+    b('Normteil', 'Teil nach einer Norm, das man einkauft (Schraube, Mutter, Lager, Sicherungsring).'),
+    b('Vereinfachte Darstellung', 'Normteil ohne Fasen und Kantenbögen gezeichnet. Spart Zeit, die Bezeichnung steht in der Stückliste.'),
+    b('Freistich', 'Rille am Wellenabsatz. Auslauf fürs Werkzeug, damit das Lager plan anliegt.'),
+    b('Zentrierbohrung', 'Kegelige Bohrung in der Stirnfläche. Die Spitze der Maschine greift hinein.'),
+    b('Passfeder', 'Formschlüssige Welle-Nabe-Verbindung. Überträgt das Drehmoment.'),
+  ],
   bemassung: [
     b('Masslinie', 'Schmale Volllinie mit Masspfeilen, darüber die Masszahl.'),
     b('Masshilfslinie', 'Schmale Linie vom Körper zur Masslinie, mit kleinem Abstand zur Kante.'),

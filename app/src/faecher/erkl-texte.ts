@@ -169,6 +169,12 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'σ_zul = σ_lim : ν. Ruhend, schwellend, wechselnd: Die Grenzspannung sinkt in dieser Reihenfolge.',
   },
   // ---------------- Zeichnungstechnik ----------------
+  zusammen: {
+    lesen: [KANTE, 'Schraffierte Flächen: geschnittene Teile. Andere Richtung oder anderer Abstand = anderes Teil.', 'Weisse Flächen: Teile, die man längs nicht schneidet (Welle, Schraube, Passfeder, Kugeln).', 'Blaue Kreise mit Zahl: Positionsnummern.'],
+    alltag: 'Wie ein Brot, das du aufschneidest: Die Schnittfläche zeigt, was innen ist. Eine Wurst im Brot schneidest du mit, ein Stück Draht würdest du einfach ganz zeigen.',
+    falle: 'Sicherungsring und Dichtungsring verwechseln. Der Dichtungsring sitzt im Deckel und hat eine Lippe, der Sicherungsring sitzt in einer Nut auf der Welle.',
+    test: 'Teil am Ort erkennen: Lager = Wälzkörper zwischen Ringen, Dichtung = Lippe im Deckel, Passfeder = längs zwischen Welle und Nabe, Sicherungsring = quer in einer Nut.',
+  },
   bemassung: {
     lesen: [MASS, KANTE, 'Masspfeile berühren die Masshilfslinien. Die Masszahl steht über der Masslinie.'],
     alltag: 'Eine Wegbeschreibung: Jede Angabe nur einmal, sonst widersprechen sich zwei Angaben.',

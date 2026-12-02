@@ -239,3 +239,5 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Schaltgetriebe: Drehrichtungsumkehr fehlt** (M, 02.12.): Die Buchseite nennt auch die Drehrichtung. Ein Rücklauf mit Zwischenrad ist noch nicht gezeichnet und nicht geübt.
 - [ ] **Planetengetriebe: Animation** (M, 02.12.): Drehender Steg und abrollende Planeten würden die Schaltzustände viel klarer zeigen als Standbilder.
 - [ ] **Differential: Kurvenbild** (S, 02.12.): Draufsicht Auto in der Kurve mit innerem und äusserem Radweg fehlt noch.
+- [ ] **Zusammenstellung: Stückliste ausfüllen** (M, 02.12.): Aufgabe, in der man zu den Positionen eine ganze Stücklistenzeile (Menge, Benennung, Normbezeichnung, Werkstoff) zusammensetzt.
+- [ ] **Sechskantmutter zeichnen** (S, 02.12.): Die Mutter (ausführlich/vereinfacht mit Teilschnitt) ist noch nicht gezeichnet, nur in Text und Formelkarte.
