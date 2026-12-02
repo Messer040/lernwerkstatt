@@ -169,6 +169,12 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'σ_zul = σ_lim : ν. Ruhend, schwellend, wechselnd: Die Grenzspannung sinkt in dieser Reihenfolge.',
   },
   // ---------------- Zeichnungstechnik ----------------
+  gewinde: {
+    lesen: [KANTE, 'Schmale Volllinie: Gewindegrund (aussen der Kern, innen der Aussendurchmesser).', 'Schmaler ¾-Kreis in der Seitenansicht: Gewindegrund. Die Fase fehlt dort.', 'Schraffur: geschnittenes Material, beim Innengewinde bis zur breiten Linie.'],
+    alltag: 'Wie bei einem Glas mit Schraubdeckel: Was du anfassen kannst (die Spitzen der Gänge), ist breit. Was tiefer liegt (der Grund), ist schmal.',
+    falle: 'Innen und aussen verwechseln. Aussen ist der Kern schmal, innen der Aussendurchmesser.',
+    test: 'Breit ist immer die Kante, die man sieht (Spitzen der Gänge). Schmal der Gewindegrund, in der Seitenansicht als ¾-Kreis.',
+  },
   zusammen: {
     lesen: [KANTE, 'Schraffierte Flächen: geschnittene Teile. Andere Richtung oder anderer Abstand = anderes Teil.', 'Weisse Flächen: Teile, die man längs nicht schneidet (Welle, Schraube, Passfeder, Kugeln).', 'Blaue Kreise mit Zahl: Positionsnummern.'],
     alltag: 'Wie ein Brot, das du aufschneidest: Die Schnittfläche zeigt, was innen ist. Eine Wurst im Brot schneidest du mit, ein Stück Draht würdest du einfach ganz zeigen.',
