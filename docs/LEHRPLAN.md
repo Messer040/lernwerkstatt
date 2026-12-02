@@ -22,6 +22,31 @@ T = bis Ende 4. Semester eingeführt, E = irgendwann im 1.–8. Semester.
 | Englisch | Hören | Lesen | Lesen, Sprechen | Fachgespräche | 7./8.: Schreiben |
 | Projekte | – | – | – | Projekte EST | 5.: Projekte · 8.: QV-Vorbereitung |
 
+## Bisherige Prüfungen (Themen und Abdeckung)
+
+Stand 02.12.2026. 16 Prüfungen aus dem 1.–3. Semester. **Noten, Lösungen und Schwächen: privat in `Messer040/lernwerkstatt-unterlagen`, Datei `unterlagen/pruefungen/UEBERSICHT.md`. Vor jedem Probetest dort lesen.** Hier nur die Themen.
+
+Prüfungsstil: Qualifikationsnachweis (QN) = 5–7 Rechenaufgaben à 2 P mit Bild, Lösung mit geg / ges / lös. Klausur 1 (Maschinen-, Zeichnungstechnik) = Wissensfragen + Rechnen/Zeichnen, teils mit Tabellenbuch.
+
+| Sem. | Fach | Prüfung | In der Lernwerkstatt |
+| --- | --- | --- | --- |
+| 1 | Zeichnungstechnik | Klausur 1 ohne Unterlagen: Papierformate, Massstäbe, Linienarten und -breiten, Normung, Normschrift | fehlt (Kapitel «Zeichnungsgrundlagen») |
+| 1 | Technische Grundlagen | QN Flächen, Volumen, Masse, Gewichtskraft | teilweise (Knobel ●, Biegen), Mathe-Fach fehlt |
+| 1 | Technische Grundlagen | QN Koordinaten, Zeit- und Winkelberechnungen, Flächen | fehlt (Mathe) |
+| 1 | Technische Grundlagen | QN Gleichungen | fehlt (Mathe) |
+| 2 | Technische Grundlagen | QN Pythagoras | fehlt (Mathe), nur in Physik-Aufgaben |
+| 2 | Technische Grundlagen | QN Winkelfunktionen am rechtwinkligen Dreieck | fehlt (Mathe), nur in Kräfte zerlegen |
+| 2 | Technische Grundlagen | QN Mathematik Repetition (F_G, Pythagoras, Bohrer-Anschnitt, gestreckte Länge, Fläche) | teilweise |
+| 2 | Maschinentechnik | Klausur 1 Kegel (Kegelverhältnis, Morse-/Steilkegel, Kegelwinkel) | fehlt (Kapitel «Kegel») |
+| 2 | Zeichnungstechnik | Klausur 1 Bemassung (Drehteil fertigungsgerecht, Gewindefreistich, Parallel-/Koordinatenbemassung) | ja: `zeichnung/bemassung`, `zeichnung/gewinde` |
+| 2 | Maschinentechnik | Klausur 1 Niet- und Pressverbindung (Fügetemperatur, Übermass) | teilweise (Übermass in `zeichnung/passungen`), Kapitel fehlt |
+| 3 | Physik | QN Bewegungen | ja: `physik/bewegungen` |
+| 3 | Physik | QN Geradlinige gleichförmige Bewegung (v_f = n · P) | ja: `physik/bewegungen` |
+| 3 | Physik | QN Kräfte, Drehmoment und Hebelgesetz | ja: `physik/addieren`, `zerlegen`, `dreh` |
+| 3 | Elektrotechnik | QN Stromstärke, Stromdichte, Leitwert, Widerstand (R = ρ · l : A, Farbcode) | fehlt (Kapitel «Grundgrössen») |
+| 3 | Werkstofftechnik | QN Druckfestigkeit, Flächenpressung | fehlt (Festigkeitslehre rechnen) |
+| 3 | Maschinentechnik | Klausur 1 Wellen / Achsen (nur Aufgabenblatt, 16 Wissensfragen) | fehlt (Kapitel «Wellen und Achsen») – **wahrscheinlich nächster Test** |
+
 ## Abdeckung
 
 Tafelbilder Lehrer 02.12.2026 (Physik): Lagerkräfte mit Drehpunkt B (l33), Drehmoment schräge Kraft zwei Wege (d9, Bild-Erklärung), Seilkräfte zeichnerisch mit M_z/M_F und rechnerisch (z23). Wissensspeicher Physik neu.
@@ -62,6 +87,14 @@ Tafelbilder Lehrer 02.12.2026 (Physik): Lagerkräfte mit Drehpunkt B (l33), Dreh
   - Screenshots: privates Repo `unterlagen/bilder/2026-11-24-schulstand/`
 
 ## Fahrplan: zuerst Physik und Mathe abschliessen (Entscheid Elias, 24.11.2026)
+
+**Neu nach den Prüfungen (02.12.2026), mit Elias abmachen:** Lücken aus bisherigen Prüfungen, nach Dringlichkeit:
+- [ ] Maschinentechnik «Wellen und Achsen» (3. Sem., Klausur liegt vor, Antworten in eigenen Worten)
+- [ ] Elektrotechnik «Grundgrössen»: Stromstärke, Stromdichte, Leitwert, Widerstand, Farbcode
+- [ ] Werkstofftechnik «Festigkeitslehre rechnen»: Druck, Flächenpressung, Zug, Abscherung, Sicherheit
+- [ ] Mathe-Fach (Etappe 2): Gleichungen (x im Nenner!), Pythagoras, Winkelfunktionen, Flächen/Volumen, Zeit/Winkel umrechnen, Koordinaten — Aufgaben im Stil der QN
+- [ ] Maschinentechnik «Kegel» und «Niet- und Pressverbindungen» (Fügetemperatur)
+- [ ] Zeichnungstechnik «Zeichnungsgrundlagen»: Formate, Massstäbe, Linien, Normschrift
 
 Ziel: Jedes Physik- und Mathe-Lernziel aus dem Lehrplan hat Aufgaben im neuen Format. Der alte Physik-Trainer kann offline. Elias besteht eine gemischte Prüfung.
 Ausnahme: Kommt in der Schule ein Test (z. B. Zahnräder, ISO GPS), diesen kurz dazwischen schieben.

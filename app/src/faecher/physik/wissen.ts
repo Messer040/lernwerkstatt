@@ -24,4 +24,6 @@ export const WISSEN: Wissen[] = [
   w('ph-seil-tafel', 'Kräfte zerlegen', 'lehrer', 'Last an zwei gleich langen Seilen',
     'Zeichnerisch: F_G senkrecht im Kräfteplan, durch Anfang und Ende Parallelen zu den Seilen, Schnittpunkt ergibt F_1 und F_2, messen. Rechnerisch: Winkel aus den Massen (tan α = Höhe : halber Abstand), dann F_1 = F_2 = (F_G : 2) : sin α. Beispiel Tafel: 2000 N, 3200 mm Abstand, 1200 mm Höhe: α = 36,87°, F = 1666,7 N; zeichnerisch 33 cm ≙ 1650 N.',
     { kapitel: 'zerlegen', formel: 'F = (F_G : 2) : sin α' }),
+  w('pr-ph-vf', 'Bewegungen', 'formel', 'Vorschub mit Gewindespindel', 'Eine Kugelgewindespindel schiebt den Tisch pro Umdrehung um die Steigung P weiter. Vorschubgeschwindigkeit v_f = n · P. Geprüft im QN Geradlinige gleichförmige Bewegung.', { quelle: 'Prüfungen 1.–3. Semester (Qualifikationsnachweise, Klausuren), 02.12.2026', kapitel: 'bewegungen', formel: 'v_f = n · P' }),
+  w('pr-ph-seil120', 'Kräfte zerlegen', 'formel', 'Tragseil mit Winkel zwischen den Seilen', 'Hängt eine Last an zwei Seilen mit dem Winkel α zwischen den Seilen, trägt jedes Seil F₁ = F : (2 · cos(α : 2)). Bei 120° ist das F₁ = F. Geprüft im QN Kräfte, Drehmoment und Hebelgesetz.', { quelle: 'Prüfungen 1.–3. Semester (Qualifikationsnachweise, Klausuren), 02.12.2026', kapitel: 'zerlegen', formel: 'F₁ = F : (2 · cos(α/2))' }),
 ];
