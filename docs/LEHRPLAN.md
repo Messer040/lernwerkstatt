@@ -35,10 +35,12 @@ Tafelbilder Lehrer 02.12.2026 (Physik): Lagerkräfte mit Drehpunkt B (l33), Dreh
 | Mathematik | Biegen (neu) | Algebra, Trigonometrie, Geometrie, Funktionen |
 | Maschinentechnik | neu: Getriebearten (35 Aufgaben, inkl. Wellgetriebe, schaltbare Getriebe, kombiniertes Kupplungs-Getriebe, Getriebedarstellung, Planeten- und Differentialgetriebe seit 02.12.), Zahnräder: Masse berechnen (19 Aufgaben) und Zahnräder: Übersetzung und Getriebe (22 Aufgaben, inkl. Buch 4.6.2 seit 02.12.), 25.11.; sonst nur alte Einzel-Artifacts (Lager, Wellen, Führungen) | Verbindungen, Zahnrad-Getriebe, Federn |
 | Werkstofftechnik | neu 01.12., neues Fach `werkstoff`: Glühen und Härten (18 Aufgaben h1–h18), Vergüten und Oberflächenhärten (19 Aufgaben v1–v19), Korrosion und Schadensanalyse (31 Aufgaben k1–k31), Beanspruchung und zulässige Spannung (20 Aufgaben b1–b20), Nachschlagen mit 41 Einträgen; alt: Fe-C-Trainer, Festigkeitslehre Repetition | Fe-C-Diagramm (neu), Werkstoffarten, Normbezeichnungen, Härteprüfung; Festigkeitslehre rechnen (Zug, Druck, Abscherung, Flächenpressung) aus altem Artifact umziehen |
-| Fertigungstechnik | – | Spanen (v_c, n, f), CNC, Messfehler |
+| Fertigungstechnik | nur auf Englisch: Drehverfahren, Arbeitsplan, n = v_c · 1000 : (π · d) in neu/#/englisch/fertigung (02.12.) | Spanen (v_c, n, f) auf Deutsch mit Tabellenbuch, Bohrertyp N/H/W, CNC, Messfehler |
+| Englisch | neu 02.12., Fach `englisch`: Production engineering (17 Aufgaben e1–e17: Wortschatz Verfahren, Halbzeuge, Drehen, Schnittdaten, Aufgabenstellung, Drehverfahren im Bild zuordnen, Drehzahl und gestreckte Länge auf Englisch, Arbeitsplan ordnen), Nachschlagen mit 8 Einträgen | Weitere Fachthemen auf Englisch (Maschinenelemente, Werkstoffe, Zeichnung), Sätze selbst schreiben |
 | Steuerungstechnik | – | Logik, Pneumatik-Symbole, Weg-Schritt-Diagramm |
 
 ## Stand in der Schule (von Elias)
+- 02.12.2026: Elias schickt die Übungsseite «Test unit for Production engineering» (S. 45) als Beispiel für das Niveau eines Englisch-Tests. Wichtig: nicht nur Englisch, auch die Fragestellung und das Fachwissen (Verfahren, Halbzeuge, Bohrdaten, gestreckte Länge, Drehverfahren, Arbeitsplan). Gestreckte Länge Nr. 4: Elias 268 mm, Tool b19 268,0 mm.
 - 24.11.2026: Festigkeitslehre ist in der Schule schon durch (früher als im Plan).
 - 24.11.2026, gerade aktuell:
   - Elektrotechnik: Reihenschaltung (im Tool: `elektro/reihenschaltung`, 18 Aufgaben)

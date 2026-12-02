@@ -41,6 +41,8 @@ import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
 import { WISSEN as WISSEN_PHYSIK } from './physik/wissen';
 import { WISSEN as WISSEN_MASCHINEN } from './maschinen/wissen';
+import { fertigungEn } from './englisch/fertigung';
+import { WISSEN as WISSEN_ENGLISCH } from './englisch/wissen';
 
 export const FAECHER: Fach[] = [
   {
@@ -80,6 +82,13 @@ export const FAECHER: Fach[] = [
     kapitel: [bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, zusammenstellung, gewinde],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)', 'Oberflächenbeschaffenheit'],
     wissen: WISSEN_ZEICHNUNG,
+  },
+  {
+    id: 'englisch',
+    title: 'Englisch',
+    kurz: 'Fachenglisch: Production engineering',
+    kapitel: [fertigungEn],
+    wissen: WISSEN_ENGLISCH,
   },
 ];
 

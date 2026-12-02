@@ -3,6 +3,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
+import { buch } from '../../werkstoff/daten';
 
 const rad = (g: number) => (g * Math.PI) / 180;
 /** Korrekturfaktor k, höchstens 1 */
@@ -705,5 +706,50 @@ export const AUFGABEN: Task[] = [
       `${p.paar[0]} bleibt fast so, wie du es biegst. Der k_R-Wert liegt nahe bei 1.`,
       'Merke: fester Werkstoff, kleiner k_R, mehr Überbiegen.',
     ],
+  }),
+  // ---------- nach Englisch-Test «Production engineering», Nr. 4 (bent component) ----------
+  task({
+    id: 'b19', karte: 'profile', stufe: 3, familie: 'rechnen', src: 'nach Buch, Test unit Production engineering S. 45, Nr. 4',
+    title: 'Bent component: vier Biegestellen, zwei Radien',
+    gen: buch(
+      { legs: [24, 57, 122, 75, 39], s: 5, rk: 10, rg: 16 },
+      () => ({ legs: [pick([20, 24, 28]), pick([50, 57, 60]), pick([110, 122, 130]), pick([70, 75, 80]), pick([35, 39, 45])], s: pick([4, 5]), rk: pick([8, 10]), rg: pick([15, 16, 20]) }),
+    ),
+    draw: (p) => B.profil({ legs: p.legs, turns: ['L', 'L', 'L', 'L'], start: 'W', s: p.s, r: p.rk, rText: `R${p.rk} unten, R${p.rg} oben`, info: ['L = ?'] }),
+    text: (p) => `Ein Biegeteil aus Blech S275JR (s = ${p.s} mm) hat vier 90°-Biegungen. Die zwei unteren Biegungen haben den Innenradius ${p.rk} mm, die zwei oberen ${p.rg} mm. Aussenmasse: ${p.legs.map((x: number, i: number) => l(NAMEN[i] + ' = ' + x + ' mm')).join(', ')}. Wie gross sind a) v bei r = ${p.rk} mm, b) v bei r = ${p.rg} mm, c) die gestreckte Länge L? (Englisch: «Calculate the developed length of the bent component.»)`,
+    asks: (p) => {
+      const v1 = vt(p.rk, p.s), v2 = vt(p.rg, p.s);
+      const sum = p.legs.reduce((a: number, b: number) => a + b, 0);
+      return [
+        { k: `a) v (r = ${p.rk} mm)`, unit: 'mm', v: v1, tol: 0.03 },
+        { k: `b) v (r = ${p.rg} mm)`, unit: 'mm', v: v2, tol: 0.03 },
+        { k: 'c) L', unit: 'mm', v: sum - 2 * v1 - 2 * v2 },
+      ];
+    },
+    fehler: (p) => {
+      const v1 = vt(p.rk, p.s), v2 = vt(p.rg, p.s);
+      const sum = p.legs.reduce((a: number, b: number) => a + b, 0);
+      return [
+        { ask: 2, v: sum, msg: 'Du hast die Ausgleichswerte vergessen. Jede der vier Biegestellen braucht ein v.' },
+        { ask: 2, v: sum - v1 - v2, msg: 'Du hast nur zwei v abgezogen. Das Teil hat vier Biegestellen: zwei mit dem kleinen und zwei mit dem grossen Radius.' },
+        ...(2 * Math.abs(v2 - v1) > 0.03 * sum ? [{ ask: 2, v: sum - 4 * v1, msg: 'Du hast überall v vom kleinen Radius genommen. Die oberen Biegungen haben einen grösseren Radius und darum ein anderes v.' }] : []),
+      ];
+    },
+    tipps: (p) => [
+      'Zähle alle Aussenmasse zusammen. Dann ziehst du für jede Biegestelle ein v ab.',
+      `Es gibt zwei verschiedene Radien. Lies v zweimal in der Tabelle ab: s = ${p.s} mm mit r = ${p.rk} mm und mit r = ${p.rg} mm.`,
+      `L = ${p.legs.join(' + ')} − 2 · v(R${p.rk}) − 2 · v(R${p.rg}).`,
+    ],
+    loesung: (p) => {
+      const v1 = vt(p.rk, p.s), v2 = vt(p.rg, p.s);
+      const sum = p.legs.reduce((a: number, b: number) => a + b, 0);
+      return [
+        `Summe der Aussenmasse: ${eq(p.legs.join(' + ') + ' = ' + sum + ' mm')}`,
+        `a) ${eq('v = ' + fmt(v1, 1) + ' mm')} (s = ${p.s} mm, r = ${p.rk} mm, Tabelle DIN 6935)`,
+        `b) ${eq('v = ' + fmt(v2, 1) + ' mm')} (s = ${p.s} mm, r = ${p.rg} mm)`,
+        `c) ${eq(l('L') + ' = ' + sum + ' − 2 · ' + fmt(v1, 1) + ' − 2 · ' + fmt(v2, 1) + ' = ' + l(fmt(sum - 2 * v1 - 2 * v2, 1) + ' mm'))}`,
+        'Englisch: developed length = gestreckte Länge, bent component = Biegeteil, sheet = Blech.',
+      ];
+    },
   }),
 ];

@@ -105,6 +105,13 @@ export const ERKL: Record<string, ErklTexte> = {
     falle: 'Gleich losrechnen. Zuerst entscheiden: Gleichgewicht der Momente, der Kräfte oder Energie-Erhaltung?',
     test: 'Gleichgewicht: ΣF = 0 und ΣM = 0. Ohne Verluste: Energie am Anfang = Energie am Ende.',
   },
+  // ---------------- Englisch ----------------
+  fertigung: {
+    lesen: ['Grau: Werkstück. Schwarz: Futter. Dunkelgrau: Drehmeissel.', `${v('Orange')}: Vorschub und Drehsinn.`, 'Strichpunktlinie: Drehachse.'],
+    alltag: 'Wie ein Kochrezept auf Englisch: Du kennst das Kochen schon, du musst nur die Wörter verstehen.',
+    falle: 'Nur übersetzen und das Fachwissen vergessen. Die Frage verlangt immer auch eine fachliche Antwort.',
+    test: 'Zuerst das Verb verstehen (Match, Determine, Calculate, Project), dann fachlich antworten.',
+  },
   // ---------------- Elektrotechnik ----------------
   reihe: {
     lesen: ['Rechtecke: Widerstände. Kreis mit Strich: Spannungsquelle.', 'Pfeile neben den Bauteilen: Teilspannungen. Pfeil auf der Leitung: Strom.'],

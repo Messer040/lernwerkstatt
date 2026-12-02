@@ -245,3 +245,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Zusammenstellung: Stückliste ausfüllen** (M, 02.12.): Aufgabe, in der man zu den Positionen eine ganze Stücklistenzeile (Menge, Benennung, Normbezeichnung, Werkstoff) zusammensetzt.
 - [ ] **Sechskantmutter zeichnen** (S, 02.12.): Die Mutter (ausführlich/vereinfacht mit Teilschnitt) ist noch nicht gezeichnet, nur in Text und Formelkarte.
 - [ ] **Gewinde: Schnitt A-A und Durchgangsgewinde** (S, 02.12.): Querschnitt durch ein Innengewinde und eine Durchgangsbohrung mit Gewinde fehlen noch. Schraube eingeschraubt: erledigt 02.12. (gw15, gw16).
+- [ ] **Englisch: Bohrertyp und Schnittdaten** (M, 02.12.): Aufgaben wie Test unit Nr. 3 und 6 mit Tabellenwerten (Bohrertyp N/H/W, v_c, f für 18CrMo4 und Automatenstahl). Braucht ein Foto der Tabellenbuchseiten, nicht aus dem Gedächtnis.
+- [ ] **Englisch: Antworten selbst schreiben** (M, 02.12.): Im Test schreibt man die Antwort auf Englisch. Eine Antwortart mit Freitext und Liste erlaubter Schreibweisen fehlt.
+- [ ] **Fertigungstechnik auf Deutsch** (L, 02.12.): Fach fehlt noch. Spanen mit v_c, n, f, Arbeitsplan auf Deutsch.
+- [x] **Begriff Ausgleichswert** (S, erledigt 02.12.): Karteikarte sagte «L = a + b + v», das Kapitel rechnet «L = a + b − v». Vereinheitlicht.
