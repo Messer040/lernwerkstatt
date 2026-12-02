@@ -16,7 +16,7 @@ export const gewinde: Kapitel = {
     { name: 'Bohrlochtiefe', f: 't₁ = b + e', g: 'e = Gewindeauslauf (Tabelle); Bohrspitze nicht mitgemessen' },
     { name: 'Nutzbare Gewindetiefe (Richtwerte)', f: 'hochfester Stahl ≥ 0,8 · d · normaler Stahl ≥ 1,2 · d · Bunt- und Leichtmetalle ≥ 1,6 · d', g: 'hängt ab von Platz, Schraubenlänge und Festigkeit von Bauteil- und Schraubenwerkstoff; b wählt der Konstrukteur, gern etwas tiefer' },
     { name: 'Schraubenlänge', f: 'l ≥ s + Einschraubtiefe', g: 's = Dicke der aufgeschraubten Platte; Normlänge wählen, b ≥ l − s' },
-    { name: 'Gewindeauslauf e', f: 'aus der Tabelle (e1, e2, e3)', g: 'hängt ab von Platzverhältnissen und Gewindebearbeitungsverfahren' },
+    { name: 'Gewindeauslauf e (Grundloch)', f: 'M10: e₁ = 7,3 · e₂ = 4,6 · e₃ = 11,6 mm', g: 'e₁ Regel, e₂ kurz, e₃ lang; Werte aus der Tabelle, hängen von Steigung, Platz und Bearbeitungsverfahren ab' },
   ],
   karten: [
     { id: 'aussen', title: 'Aussengewinde', ziel: 'Du zeichnest Aussen- und Kerndurchmesser und die nutzbare Länge mit der richtigen Linie.' },

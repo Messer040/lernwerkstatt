@@ -86,7 +86,7 @@ export const AUFGABEN: Task[] = [
     title: 'Gewindetiefe und Bohrlochtiefe',
     gen: () => ({ g: pick(REGEL.filter((x) => x[0] >= 6)), plus: pick([2, 4, 5]), e: pick([4, 5, 6]) }),
     draw: (p) => innengewinde({ m: 'M' + p.g[0], b: 'b', t: 't₁' }),
-    text: (p) => `Ein Gewinde M${p.g[0]} in hochfestem Stahl soll mindestens 0,8 · d tief tragen. Ihr nehmt etwas mehr: nutzbare Gewindetiefe b = 0,8 · d + ${p.plus} mm, auf ganze mm aufgerundet. Der Gewindeauslauf (e) ist laut Tabelle ${p.e} mm. Berechne die Mindesttiefe, b und die Bohrlochtiefe t₁.`,
+    text: (p) => `Ein Gewinde M${p.g[0]} in hochfestem Stahl soll mindestens 0,8 · d tief tragen. Ihr nehmt etwas mehr: nutzbare Gewindetiefe b = 0,8 · d + ${p.plus} mm, auf ganze mm aufgerundet. Für die Übung nimm einen Gewindeauslauf von e = ${p.e} mm an. Berechne die Mindesttiefe, b und die Bohrlochtiefe t₁.`,
     asks: (p) => {
       const min = 0.8 * p.g[0], b = Math.ceil(min + p.plus);
       return [{ k: 'a) 0,8 · d', unit: 'mm', v: min, d: 1 }, { k: 'b) b', unit: 'mm', v: b }, { k: 'c) t₁', unit: 'mm', v: b + p.e }];
@@ -162,11 +162,11 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'gw10', karte: 'bemassen', stufe: 2, familie: 'kette', src: 'nach Buch 9.2.3 und Beispiel Lehrer',
     title: 'Einschraubtiefe und Schraubenlänge',
-    gen: () => ({ w: pick([0, 1, 2]), d: pick([6, 8, 10, 12]), s: pick([8, 10, 12, 15, 20]), e: pick([3, 4, 5]) }),
+    gen: () => ({ w: pick([0, 1, 2]), d: 10, s: pick([8, 10, 12, 15, 20]), a: pick([0, 1, 2]), e: [7.3, 4.6, 11.6][0] }),
     draw: (p) => innengewinde({ m: 'M' + p.d, b: 'b', t: 't₁' }),
     text: (p) => {
       const W = ['hochfestem Stahl', 'normalem Stahl', 'Aluminium (Leichtmetall)'][p.w];
-      return `Eine Platte (Dicke s = ${p.s} mm) wird mit einer Sechskantschraube M${p.d} auf ein Bauteil aus ${W} geschraubt. Richtwerte: hochfester Stahl 0,8 · d, normaler Stahl 1,2 · d, Bunt- und Leichtmetalle 1,6 · d. Normlängen: 16, 20, 25, 30, 35, 40, 45, 50, 55, 60 mm. Der Gewindeauslauf ist e = ${p.e} mm.`;
+      return `Eine Platte (Dicke s = ${p.s} mm) wird mit einer Sechskantschraube M${p.d} auf ein Bauteil aus ${W} geschraubt. Richtwerte: hochfester Stahl 0,8 · d, normaler Stahl 1,2 · d, Bunt- und Leichtmetalle 1,6 · d. Normlängen: 16, 20, 25, 30, 35, 40, 45, 50, 55, 60 mm. Gewindeauslauf M10 (Tabelle): Regel e₁ = 7,3 mm, kurz e₂ = 4,6 mm, lang e₃ = 11,6 mm. Hier gilt: ${['Regel', 'kurz (wenig Platz)', 'lang'][p.a]}.`;
     },
     asks: (p) => {
       const f = [0.8, 1.2, 1.6][p.w], min = f * p.d;
@@ -175,13 +175,14 @@ export const AUFGABEN: Task[] = [
         { k: 'a) Mindest-Einschraubtiefe', unit: 'mm', v: min, d: 1 },
         { k: 'b) kürzeste passende Schraubenlänge l', unit: 'mm', v: l },
         { k: 'c) nutzbare Gewindetiefe b mindestens', unit: 'mm', v: l - p.s },
-        { k: 'd) Bohrlochtiefe t₁ (mit diesem b)', unit: 'mm', v: l - p.s + p.e },
+        { k: 'd) Bohrlochtiefe t₁ (mit diesem b)', unit: 'mm', v: l - p.s + [7.3, 4.6, 11.6][p.a], d: 1 },
       ];
     },
     fehler: (p) => {
       const f = [0.8, 1.2, 1.6][p.w];
       const l = [16, 20, 25, 30, 35, 40, 45, 50, 55, 60].find((x) => x - p.s >= f * p.d)!;
       const out = [{ ask: 3, v: l - p.s, msg: 'Zur Gewindetiefe kommt noch der Auslauf: t₁ = b + e.' }];
+      if (p.a !== 0) out.push({ ask: 3, v: l - p.s + 7.3, msg: 'Das ist der Regelauslauf e₁. Hier ist ein anderer Auslauf verlangt.' });
       if (Math.abs(f * p.d - p.d) > 0.02 * p.d) out.push({ ask: 0, v: p.d, msg: `Der Faktor hängt vom Werkstoff ab. Hier gilt ${fmt(f)} · d.` });
       return out;
     },
@@ -193,7 +194,7 @@ export const AUFGABEN: Task[] = [
         `a) ${fmt(f)} · ${p.d} = ${fmt(min, 1)} mm`,
         `b) l ≥ ${p.s} + ${fmt(min, 1)} = ${fmt(p.s + min, 1)} mm → Normlänge ${l} mm`,
         `c) Die Schraube geht ${l} − ${p.s} = ${l - p.s} mm ins Gewinde. Also b ≥ ${l - p.s} mm. Der Konstrukteur darf etwas tiefer wählen.`,
-        `d) t₁ = b + e = ${l - p.s} + ${p.e} = ${l - p.s + p.e} mm`,
+        `d) t₁ = b + e = ${l - p.s} + ${fmt([7.3, 4.6, 11.6][p.a], 1)} = ${fmt(l - p.s + [7.3, 4.6, 11.6][p.a], 1)} mm`,
       ];
     },
   }),
