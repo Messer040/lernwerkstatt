@@ -150,6 +150,12 @@ export const ERKL: Record<string, ErklTexte> = {
     falle: 'i = z_1 : z_2 statt z_2 : z_1. Das grosse Rad dreht langsamer.',
     test: 'i = z_2 : z_1 = n_1 : n_2. Mehrstufig: i = i_1 · i_2. Das Zwischenrad ändert nur den Drehsinn.',
   },
+  wellen: {
+    lesen: ['Blau-grau: Welle oder Achse aus Stahl.', 'Kästchen mit Kreuz: Lager.', `${m('Grün')}: Drehmoment.`, 'Magenta: Kräfte und Kraftverlauf.', 'Strichpunktlinie: Mittellinie.'],
+    alltag: 'Velo: Die Tretkurbel-Welle leitet dein Drehmoment weiter. Das Vorderrad dreht nur auf seiner Achse.',
+    falle: 'Achse = steht still. Falsch: Es gibt auch umlaufende Achsen, z. B. am Eisenbahnwagen.',
+    test: 'Welle: Drehmoment, Torsion und Biegung. Achse: kein Drehmoment, vor allem Biegung. Kerben mit grossem Radius ausführen. Ein Festlager, ein Loslager.',
+  },
   // ---------------- Werkstofftechnik ----------------
   haerten: {
     lesen: ['Kurve: Temperatur über der Zeit.', 'Waagrechte Linien: wichtige Temperaturen (z. B. Härtetemperatur).'],

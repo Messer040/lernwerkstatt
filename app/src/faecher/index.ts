@@ -24,6 +24,7 @@ import { parallelschaltung } from './elektro/parallelschaltung';
 import { zahnrad } from './maschinen/zahnrad';
 import { getriebearten } from './maschinen/getriebearten';
 import { uebersetzung } from './maschinen/uebersetzung';
+import { wellen } from './maschinen/wellen';
 import { gpsGrundsaetze, gpsVertieft } from './zeichnung/gps-grundsaetze';
 import { gpsWerkstatt } from './zeichnung/gps-werkstatt';
 import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
@@ -64,7 +65,7 @@ export const FAECHER: Fach[] = [
     id: 'maschinen',
     title: 'Maschinentechnik',
     kurz: 'Zahnräder, Getriebearten, Übersetzung',
-    kapitel: [getriebearten, zahnrad, uebersetzung],
+    kapitel: [getriebearten, zahnrad, uebersetzung, wellen],
     wissen: WISSEN_MASCHINEN,
   },
   {
