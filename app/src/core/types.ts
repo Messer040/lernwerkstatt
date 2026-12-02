@@ -181,6 +181,15 @@ export interface Kapitel {
   aufgaben: Task[];
   /** Standardtexte der Bild-Erklärung für alle Aufgaben ohne eigene Erklärung */
   erkl: ErklTexte;
+  /** Fachwörter für die Karteikarten (Wort vorne, Erklärung hinten) */
+  begriffe?: Begriff[];
+}
+
+/** Fachwort mit kurzer Erklärung in eigenen Worten (Begriffe wie in den Lehrmitteln). */
+export interface Begriff {
+  wort: string;
+  /** HTML, ein bis zwei kurze Sätze */
+  erkl: string;
 }
 
 /** Eintrag im Wissensspeicher («Nachschlagen»). Eigene Worte, nie Buchtext wörtlich. */

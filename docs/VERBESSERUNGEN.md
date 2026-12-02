@@ -42,6 +42,9 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Wichtig
 
+- [ ] **Karteikarten: Fachwörter mit Büchern abgleichen und ausbauen** (M, 02.12.): `faecher/begriffe.ts` hat 2–13 Fachwörter pro Kapitel, in eigenen Worten nach Skill lehrmittel-formulierungen. Wenig bei Ketten, Knobel, Masche, GPS vertieft. Neue Begriffe aus Unterlagen («ergänzen») immer auch hier eintragen.
+- [ ] **Karteikarten pro Fach** (S, 02.12.): Idee: alle Karten eines Fachs gemischt (z. B. vor einer Prüfung).
+
 - [ ] **Tafel 02.12.: Buchstaben bei tan α** (S, 02.12.): An der Tafel steht «tan α = A : G = 1200 mm : 1600 mm». Die Zahlen sind Gegenkathete : Ankathete (G : A). Die Buchstaben scheinen vertauscht. Elias fragen, ob der Lehrer es so meint. In der App steht tan α = Höhe : halber Abstand.
 - [ ] **Kräftemassstab: N/cm (Tafel) oder N/mm (App)?** (S, 02.12.): Der Lehrer schreibt M_F in N/cm (50 N ≙ 1 cm) und M_z für Längen. Die App nennt den Kräftemassstab M_k in N/mm (Kapitel Kräfte addieren, a6/a17). Vereinheitlichen auf die Schreibweise des Lehrers?
 - [ ] **Schreibweise des Lehrers überall** (M, 02.12.): Lehrer schreibt ΣM↻ = ΣM↺, ↑F = ↓F, Hebelarme l_A, l_1, l_G ab dem Drehpunkt, beim Drehmoment r und r'. Die App nutzt ΣM_l = ΣM_r und l. In Lösungen und Erklärungen schrittweise angleichen (zuerst Lagerkräfte und Drehmoment).

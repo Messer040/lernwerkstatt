@@ -1,5 +1,6 @@
 // Einstieg: Schale und Hash-Router. Es wird nichts gespeichert.
 // Routen: #/  ·  #/<fach>  ·  #/<fach>/wissen  ·  #/<fach>/<kapitel>?karte=…&stufe=…  ·  #/<fach>/<kapitel>/a/<id>  ·  #/<fach>/<kapitel>/test
+import { karteikartenSeite } from './core/ui/karteikarten';
 import './style.css';
 import { FAECHER, findeFach, findeKapitel } from './faecher';
 import { aufgabeSeite, fachSeite, kapitelSeite, startSeite, testSeite, wissenSeite, type Filter } from './core/ui/seiten';
@@ -60,6 +61,7 @@ function route() {
   else if (fach && kapId === 'wissen' && fach.wissen?.length) seite = wissenSeite(fach);
   else if (fach && !kapId) seite = fachSeite(fach);
   else if (fach && kap && modus === 'test') seite = testSeite(fach, kap);
+  else if (fach && kap && modus === 'karteikarten') seite = karteikartenSeite(fach, kap);
   else if (fach && kap && modus === 'a' && aufgabeId) seite = aufgabeSeite(fach, kap, aufgabeId, filter);
   else if (fach && kap) seite = kapitelSeite(fach, kap, filter);
   else seite = h('section', {}, h('h1', {}, 'Seite nicht gefunden'), h('p', {}, h('a', { href: '#/' }, 'Zum Start')));

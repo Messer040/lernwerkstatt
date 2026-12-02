@@ -220,6 +220,7 @@ export function kapitelSeite(f: Fach, k: Kapitel, fi: Filter): HTMLElement {
           'div',
           { class: 'knoepfe' },
           liste.length ? knopf(`${basis}/a/${liste[0].id}${q}`, 'Der Reihe nach üben') : null,
+          knopf(`${basis}/karteikarten`, 'Karteikarten'),
           knopf(`${basis}/test`, 'Kapiteltest', 'haupt'),
         ),
       ),

@@ -454,3 +454,22 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .ebox ul { padding-left: 20px; }
 .ebox.test { border-left: 4px solid var(--positive); }
 .stepper .schritt-nav { display: flex; gap: 8px; }
+
+/* Karteikarten */
+.karteikarten .kk-stand { color: var(--muted); font-size: 14px; margin: 8px 0; }
+.kk-flaeche { margin: 8px 0 16px; }
+.kk-karte { display: flex; flex-direction: column; justify-content: center; gap: 12px; width: 100%; min-height: 260px; padding: 22px 18px 18px; position: relative;
+  background: var(--surface); color: var(--text); border: 1px solid var(--control); border-radius: 12px; text-align: center; font: inherit; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.kk-karte.offen { cursor: default; border-color: var(--positive); }
+.kk-art { position: absolute; top: 10px; left: 14px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.kk-vorne { font-size: 22px; font-weight: 600; line-height: 1.3; }
+.kk-vorne .eq-gross, .kk-hinten .eq-gross { font-size: 20px; font-weight: 500; }
+.kk-hinten { border-top: 1px solid var(--border); padding-top: 12px; font-size: 17px; line-height: 1.45; }
+.kk-hinten p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.kk-tipp { color: var(--muted); font-size: 14px; }
+.kk-knoepfe { margin-top: 12px; justify-content: center; }
+.kk-knoepfe .knopf { min-width: 130px; }
+.kk-fertig { text-align: center; }
+.kk-liste dt { font-weight: 600; margin-top: 12px; }
+.kk-liste dd { margin: 4px 0 0; }
+.kk-liste dd p { margin: 2px 0; color: var(--muted); font-size: 14px; }
