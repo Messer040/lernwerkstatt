@@ -13,7 +13,7 @@ const SZ_WHY: Record<B.Szene, string> = {
 };
 const SZENEN: B.Szene[] = ['welle', 'fest', 'umlauf'];
 
-const FALL = ['Belastungsfall I (ruhend)', 'Belastungsfall II (schwellend)', 'Belastungsfall III (wechselnd)'];
+const FALL = ['Belastungsfall I (statisch, ruhend)', 'Belastungsfall II (dynamisch schwellend)', 'Belastungsfall III (dynamisch wechselnd)'];
 const FALL_WHY = [
   'Fall I: Die Kraft steigt einmal an und bleibt dann gleich gross.',
   'Fall II: Die Kraft schwankt zwischen null und einem Höchstwert, immer in dieselbe Richtung.',
@@ -213,6 +213,27 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: () => ['Eine Nut ist eine Kerbe.', 'Kerbe + grosse Spannung = Gefahr.', 'Also dorthin, wo die Spannung klein ist.'],
     loesung: () => ['Nuten, Einstiche und Bohrungen sind Kerben.', 'Sie gehören an Stellen mit kleinem Biegemoment, z. B. nahe beim Lager oder am Wellenende.'],
+  }),
+
+  task<P>({
+    id: 'w22', karte: 'belastung', stufe: 2, familie: 'begruenden', src: 'nach Klausur 1 Wellen/Achsen, Nr. 14',
+    title: 'Anriss am Zapfenübergang: alle Ursachen',
+    gen: reihen,
+    draw: () => B.zapfenWelle(),
+    text: () => 'Eine Welle ist am Übergang zum Zapfen eingerissen. In der Prüfung gibt es nur volle Punkte, wenn du alle Ursachen nennst. Welche Antwort ist vollständig?',
+    asks: (p) => [
+      wahl('Ursachen', p.o[0], 'Kerbwirkung (Übergang ohne Radius), schlechte Oberfläche, Wechselbiegung: Ermüdungsriss', [
+        ['Kerbwirkung (Übergang ohne Radius): Ermüdungsriss', 'Richtig, aber unvollständig. Auch Riefen einer schlechten Oberfläche wirken als Kerben.'],
+        ['Zu grosser Übergangsradius und zu glatte Oberfläche', 'Ein grosser Radius und eine glatte Oberfläche sind gut, nicht die Ursache.'],
+        ['Die Welle war zu weich, sie hat sich nur verbogen', 'Ein Riss ist kein Verbiegen. Er kommt von vielen Lastwechseln.'],
+      ]),
+    ],
+    tipps: () => ['Wo beginnt ein Dauerbruch?', 'An Kerben. Was wirkt alles als Kerbe?', 'Scharfer Übergang, Riefen von schlechter Bearbeitung, dazu die wechselnde Biegung bei jeder Umdrehung.'],
+    loesung: () => [
+      'Ursachen: Kerbwirkung am Übergang ohne oder mit zu kleinem Radius, schlechte Oberflächenqualität (Riefen wirken als Kerben), umlaufende Biegung = Belastungsfall III.',
+      'Folge: Spannungsspitze, nach vielen Lastwechseln Ermüdungsriss (Dauerbruch).',
+      'Abhilfe: grosser Übergangsradius, feine Oberfläche (geschliffen, poliert).',
+    ],
   }),
 
   // ================= Karte arten: Wellenarten =================

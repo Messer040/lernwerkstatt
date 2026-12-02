@@ -5,6 +5,11 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+- [x] **Kapitel Lager und Führungen** (erledigt 02.12.): Aus den Klausuren 2 «Lager» (Note 5,0, schwächstes Thema) und 3 «Führungen». neu/#/maschinen/lagerarten (21 Aufgaben), neu/#/maschinen/fuehrungen (15 Aufgaben), Wellen w22. Kapitel-ID `lagerarten`, weil `lager` schon in Physik (Lagerkräfte) vergeben ist und `BEGRIFFE`/`ERKL` nach Kapitel-ID gehen.
+- [ ] **Lager im Schnitt: Kräfte selbst einzeichnen** (M, 02.12.): In der Prüfung zeichnet man Pfeile ins Lager (Nr. 9). Jetzt nur als Auswahl (la12, la13). Besser: Antwortart «Pfeil setzen» wie `setzen` in der GPS-Werkstatt (radial/axial, gross/klein antippen).
+- [ ] **Fest-/Loslager-Bild am Handy klein** (S, 02.12.): `festLosLagerung` ist breit, Teile 1–4 bei 390 px klein. Lupe hilft. Evtl. nur eine Lagerstelle gross zeigen.
+- [ ] **Lager-Tabelle Nr. 11: Lesart prüfen** (S, 02.12.): Die Häkchen des Lehrers bei «Rillenkugellager wartungsfrei» sind nicht ganz eindeutig. Annahme: wartungsfrei gilt fürs Rillenkugellager. Elias fragen.
+- [ ] **Altes Artifact «Lager & Führungen» abschalten?** (S, 02.12.): Inhalt (Umfangslast, Luft-/Magnetlager, Bezeichnung) teils übernommen. Luft- und Magnetlager, schwimmende Lagerung, Profilschienenführung fehlen noch im neuen Kapitel.
 - [x] **Formel ohne Zahlen in jeder Rechenaufgabe** (erledigt 02.12.): Wunsch Elias. Zuoberst im Lösungsweg und als Schritt in der Bild-Erklärung steht «Formel ohne Zahlen: …». Formeln pro Aufgabe in `app/src/faecher/formeln.ts`, sonst aus dem Lösungsweg gezogen (`core/formel.ts`). Test `tests/formeln.test.ts`. Im Rad-Bild (Umfangskraft) steht kein «d : 2» mehr.
 - [ ] **Knopfzeile am Handy überlappt** (S, 02.12.): Bei offener Bild-Erklärung überlappen «Tipp 1 von 3» und «Bild-Erklärung schliessen» bei 390 px (z. B. physik/umfang u18). Knöpfe umbrechen lassen oder Text kürzen.
 - [ ] **Neue Aufgaben: Formel eintragen** (S, 02.12.): Wer eine Rechenaufgabe ohne reine Formelzeile baut, trägt sie in `faecher/formeln.ts` ein. Sonst schlägt `tests/formeln.test.ts` fehl oder die automatisch gezogene Formel ist ungenau.

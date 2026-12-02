@@ -9,9 +9,9 @@ export const wellen: Kapitel = {
   formeln: [
     { name: 'Welle', f: 'dreht und leitet ein Drehmoment weiter', g: 'Beanspruchung: Torsion und Biegung' },
     { name: 'Achse', f: 'trägt, leitet kein Drehmoment weiter', g: 'Beanspruchung: vor allem Biegung. Feststehend (Rad dreht auf der Achse) oder umlaufend (Räder fest auf der Achse)' },
-    { name: 'Belastungsfall I', f: 'ruhend', g: 'Kraft bleibt gleich gross' },
-    { name: 'Belastungsfall II', f: 'schwellend', g: 'Kraft schwankt zwischen null und Höchstwert, gleiche Richtung' },
-    { name: 'Belastungsfall III', f: 'wechselnd', g: 'Kraft wechselt die Richtung (+F / −F). Am gefährlichsten. Umlaufende Biegung = Fall III' },
+    { name: 'Belastungsfall I', f: 'statisch (ruhend)', g: 'Kraft bleibt gleich gross' },
+    { name: 'Belastungsfall II', f: 'dynamisch schwellend', g: 'Kraft schwankt zwischen null und Höchstwert, gleiche Richtung' },
+    { name: 'Belastungsfall III', f: 'dynamisch wechselnd', g: 'Kraft wechselt die Richtung (+F / −F). Am gefährlichsten. Umlaufende Biegung = Fall III' },
     { name: 'Kerbwirkung', f: 'Spannungsspitze an Absätzen, Nuten, Bohrungen, Rissen', g: 'Abhilfe: grosse Radien, feine Oberfläche, Kerben dorthin, wo das Moment klein ist' },
     { name: 'Hohlwelle', f: 'Masse ~ D² − d² · Festigkeit ~ (D⁴ − d⁴) : D', g: 'Viel leichter, fast gleich fest' },
     { name: 'Zapfen', f: 'Stirnzapfen · Halszapfen · Kurbelzapfen', g: 'Tragzapfen radial, Stützzapfen axial. Zylindrisch (Laufzapfen), kegelig (Ruhezapfen), Kugelzapfen' },

@@ -156,6 +156,18 @@ export const ERKL: Record<string, ErklTexte> = {
     falle: 'Achse = steht still. Falsch: Es gibt auch umlaufende Achsen, z. B. am Eisenbahnwagen.',
     test: 'Welle: Drehmoment, Torsion und Biegung. Achse: kein Drehmoment, vor allem Biegung. Kerben mit grossem Radius ausführen. Ein Festlager, ein Loslager.',
   },
+  lagerarten: {
+    lesen: ['Schraffiert: Lagerringe und Gehäuse im Schnitt.', 'Hell: Wälzkörper (Kugel, Rolle).', 'Strichpunktlinie: Wellenachse.', 'Magenta: Kräfte (F_r radial, F_a axial), gestrichelt: Drucklinie.'],
+    alltag: 'Velo: In der Nabe laufen Kugellager. Sie tragen dein Gewicht (radial) und halten das Rad seitlich (axial).',
+    falle: 'Kegelrollenlager und Axialpendelrollenlager verwechseln. Stehen die Ringe als Scheiben quer zur Achse, ist es ein Axiallager.',
+    test: 'Radial = quer, axial = längs. Zylinderrollen- und Nadellager: nur radial. Festlager: beide Ringe axial gesichert, Loslager: ein Ring verschiebbar.',
+  },
+  fuehrungen: {
+    lesen: ['Schraffiert: Bett (steht).', 'Stahlblau: Schlitten (fährt).', 'Blau dick: Berührflächen.', 'Magenta: Kräfte, Orange: Bewegung.', 'Gelb: Keilleiste oder Ölfilm.'],
+    alltag: 'Eine Schublade mit Kugelauszug läuft leicht. Eine alte Holzschublade klemmt und springt: Stick-Slip.',
+    falle: 'Hydrodynamisch und hydrostatisch verwechseln. Dynamisch: Bewegung macht den Druck. Statisch: Pumpe macht den Druck.',
+    test: 'Stick-Slip: Haftreibung > Gleitreibung. Schwalbenschwanz: kann nicht abheben, Keilleiste zum Nachstellen. Kugelgewindetrieb: v_f = n · P.',
+  },
   // ---------------- Werkstofftechnik ----------------
   haerten: {
     lesen: ['Kurve: Temperatur über der Zeit.', 'Waagrechte Linien: wichtige Temperaturen (z. B. Härtetemperatur).'],

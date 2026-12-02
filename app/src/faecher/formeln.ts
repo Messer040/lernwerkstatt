@@ -370,6 +370,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     w12: ['k = d : D', 'Masse weniger = k²', 'Festigkeit weniger = k⁴'],
     w20: ['Δl = α · l · ΔT'],
   },
+  'maschinen/lagerarten': {
+    la14: ['d = Kennzahl · 5'],
+  },
+  'maschinen/fuehrungen': {
+    fu3: ['F_N = m · g', 'F_H = μ_H · F_N', 'F_G = μ_G · F_N', 'ΔF = F_H − F_G'],
+    fu13: ['v_f = n · P', 't = s : v_f'],
+  },
   'maschinen/zahnrad': {
     z5: ['h_a = m', 'h_f = m + c', 'h = h_a + h_f'],
     z7: ['d_f = d − 2 · h_f = m · (z − 2,5)'],
