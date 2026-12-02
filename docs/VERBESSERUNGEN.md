@@ -237,3 +237,5 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Knobel: Kapiteltest mischt 4 Themen** (S, 25.11.): Der Test zieht 8 von 18 Aufgaben zufällig. Prüfen, ob jede Lernkarte vorkommt.
 - [ ] **Schaltgetriebe: Bild-Erklärung (Stepper) fehlt** (S, 02.12.): g12–g18 haben Lösungsbilder, aber keine Schritt-Erklärung, die den Block Stufe für Stufe verschiebt oder die Kupplungen nacheinander schliesst.
 - [ ] **Schaltgetriebe: Drehrichtungsumkehr fehlt** (M, 02.12.): Die Buchseite nennt auch die Drehrichtung. Ein Rücklauf mit Zwischenrad ist noch nicht gezeichnet und nicht geübt.
+- [ ] **Planetengetriebe: Animation** (M, 02.12.): Drehender Steg und abrollende Planeten würden die Schaltzustände viel klarer zeigen als Standbilder.
+- [ ] **Differential: Kurvenbild** (S, 02.12.): Draufsicht Auto in der Kurve mit innerem und äusserem Radweg fehlt noch.

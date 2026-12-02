@@ -3,6 +3,7 @@ import { task, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import * as B from './bilder';
 import { wellFront, wellSchnitt } from './wellgetriebe';
+import { differential, planet, type Teil } from './planeten';
 import { darstellung, kombiniert, KOMBI_STANDARD as KZ, kupplung, nAus, schieberad, type PlanArt, type Stufe3 } from './schaltgetriebe';
 import { fmt } from '../../../core/zahl';
 import { eq, l, v } from '../../../core/text';
@@ -580,6 +581,220 @@ export const DARST: Task[] = [
         'Es zählt die Richtung der Linie, nicht ihre Länge.'])],
     tipps: () => ['Wo liegt im Drehzahlbild «schneller»?', 'Senkrecht = gleich schnell.', 'Eine Linie nach rechts unten heisst: ins Schnelle.'],
     loesung: () => ['Lena irrt. Rechts von nₐ heisst schneller. n₂ ist eine Übersetzung ins Schnelle (z₃ > z₄).'],
+  }),
+];
+
+// ---------- Planetengetriebe ----------
+type Fall = 'A' | 'B' | 'C' | 'D';
+interface FallInfo { fest: Teil | null; an: Teil[]; ab: Teil; text: string; richtung: 0 | 1 | 2; tempo: 0 | 1 | 2 }
+// richtung: 0 gleich, 1 entgegen, 2 steht · tempo: 0 langsamer, 1 schneller, 2 gleich schnell
+const FALL: Record<Fall, FallInfo> = {
+  A: { fest: 'hohlrad', an: ['sonne'], ab: 'steg', text: 'Hohlrad fest, Sonnenrad treibt, Steg treibt ab', richtung: 0, tempo: 0 },
+  B: { fest: 'steg', an: ['sonne'], ab: 'hohlrad', text: 'Steg fest, Sonnenrad treibt, Hohlrad treibt ab', richtung: 1, tempo: 0 },
+  C: { fest: 'sonne', an: ['hohlrad'], ab: 'steg', text: 'Sonnenrad fest, Hohlrad treibt, Steg treibt ab', richtung: 0, tempo: 0 },
+  D: { fest: null, an: ['sonne', 'hohlrad'], ab: 'steg', text: 'Sonnenrad und Hohlrad treiben gemeinsam gleich schnell, Steg treibt ab', richtung: 0, tempo: 2 },
+};
+const RICHTUNG = ['gleiche Richtung wie der Antrieb', 'Gegenrichtung zum Antrieb', 'steht still'];
+const TEMPO = ['langsamer als der Antrieb', 'schneller als der Antrieb', 'gleich schnell wie der Antrieb'];
+const PL_Z: [number, number][] = [[20, 16], [24, 18], [30, 15], [18, 21], [36, 18]];
+const PL_N = [1200, 1500, 1800, 2400];
+
+export const PLANET: Task[] = [
+  task({
+    id: 'g28', karte: 'planet', stufe: 1, familie: 'bild', src: 'nach Buchseite Planetengetriebe',
+    title: 'Teile des Planetengetriebes',
+    gen: () => ({ ord: mische(4) }),
+    draw: () => planet({ nummern: true, legende: false }),
+    text: () => 'Benenne die Teile 1 bis 4.',
+    asks: (p) => {
+      const N = ['Sonnenrad', 'Planetenrad', 'Hohlrad', 'Steg (Planetenträger)'];
+      const W = ['Das Sonnenrad sitzt in der Mitte.', 'Die Planetenräder laufen zwischen Sonnenrad und Hohlrad.', 'Das Hohlrad ist der äussere Ring mit Innenzähnen.', 'Der Steg trägt die Achsen der Planetenräder.'];
+      return N.map((n, i) => wahl(`Teil ${i + 1}`, p.ord, [n, ...N.filter((_, j) => j !== i)], [undefined, ...N.map((_, j) => j).filter((j) => j !== i).map(() => W[i])]));
+    },
+    tipps: () => ['Wie im Sonnensystem: Die Sonne in der Mitte, die Planeten kreisen darum.', 'Aussen ein Ring mit Zähnen innen.', 'Die Planeten brauchen einen Träger für ihre Achsen.'],
+    loesung: () => ['1 Sonnenrad, 2 Planetenrad, 3 Hohlrad, 4 Steg (Planetenträger).'],
+  }),
+
+  task({
+    id: 'g29', karte: 'planet', stufe: 2, familie: 'bild', src: 'nach Buchseite Planetengetriebe',
+    title: 'Schaltzustand: Wie dreht der Abtrieb?',
+    gen: () => ({ f: pick(['A', 'B', 'C', 'D'] as Fall[]), ord: [mische(3), mische(3)] }),
+    draw: (p) => planet({ fest: FALL[p.f as Fall].fest, an: FALL[p.f as Fall].an }),
+    text: (p) => `Grau ist fest, grün wird angetrieben. ${FALL[p.f as Fall].text}. Das Antriebsrad dreht im Uhrzeigersinn.`,
+    asks: (p) => {
+      const F = FALL[p.f as Fall];
+      return [
+        wahl(`a) Wie dreht ${F.ab === 'steg' ? 'der Steg' : 'das Hohlrad'}?`, p.ord[0], [RICHTUNG[F.richtung], ...RICHTUNG.filter((_, j) => j !== F.richtung)], [undefined,
+          'Halte gedanklich das graue Teil fest und dreh das grüne. Folge einem Planetenrad.', 'Ein Teil steht nur, wenn es festgehalten wird.']),
+        wahl('b) Wie schnell?', p.ord[1], [TEMPO[F.tempo], ...TEMPO.filter((_, j) => j !== F.tempo)], [undefined,
+          F.tempo === 2 ? 'Zwei Teile drehen gemeinsam. Dann kann sich nichts gegeneinander drehen.' : 'In diesen Schaltzuständen geht es ins Langsame. Schneller wird es erst, wenn man Antrieb und Abtrieb tauscht.',
+          F.tempo === 2 ? 'Zwei Teile drehen gemeinsam. Dann kann sich nichts gegeneinander drehen.' : 'Gleich schnell ist es nur, wenn alles als Block dreht.']),
+      ];
+    },
+    tipps: () => ['Ein Teil fest, eines treibt, das dritte treibt ab.', 'Steg fest: Die Planeten drehen nur an Ort, wie Zwischenräder. Das kehrt die Richtung um.', 'Zwei Teile gleich schnell: Das ganze Getriebe dreht als Block.'],
+    loesung: (p) => {
+      const F = FALL[p.f as Fall];
+      const extra: Record<Fall, string> = {
+        A: 'Die Planeten rollen im festen Hohlrad ab und nehmen den Steg mit. i = 1 + z_H : z_S.',
+        B: 'Die Planeten drehen an Ort wie Zwischenräder. Das Hohlrad läuft rückwärts. i = z_H : z_S.',
+        C: 'Die Planeten rollen auf dem festen Sonnenrad ab. i = 1 + z_S : z_H, nur wenig langsamer.',
+        D: 'Nichts dreht gegeneinander. Das Getriebe läuft als Block, i = 1.',
+      };
+      return [`a) ${RICHTUNG[F.richtung]}, b) ${TEMPO[F.tempo]}.`, extra[p.f as Fall]];
+    },
+    loesungsbild: (p) => {
+      const F = FALL[p.f as Fall];
+      const d: Partial<Record<Teil | 'planet', 1 | -1 | 0>> = {};
+      F.an.forEach((t) => (d[t] = 1));
+      d[F.ab] = F.richtung === 1 ? -1 : 1;
+      return planet({ fest: F.fest, an: F.an, dreh: d });
+    },
+  }),
+
+  task({
+    id: 'g30', karte: 'planet', stufe: 2, familie: 'rechnen',
+    title: 'Planetengetriebe: Hohlrad fest',
+    gen: () => ({ z: pick(PL_Z), n: pick(PL_N) }),
+    draw: () => planet({ fest: 'hohlrad', an: ['sonne'], dreh: { sonne: 1, steg: 1 } }),
+    text: (p) => `Das Hohlrad ist fest. Das Sonnenrad (z_S = ${p.z[0]}) treibt mit ${v('n_S = ' + p.n + ' /min')}. Die Planetenräder haben z_P = ${p.z[1]}. Der Steg treibt ab. Berechne z_H, i und n_St.`,
+    asks: (p) => {
+      const zH = p.z[0] + 2 * p.z[1], i = 1 + zH / p.z[0];
+      return [{ k: 'a) z_H', unit: '', v: zH }, { k: 'b) i', unit: '', v: i }, { k: 'c) n_St', unit: '1/min', v: p.n / i }];
+    },
+    fehler: (p) => {
+      const zH = p.z[0] + 2 * p.z[1];
+      return [
+        { ask: 0, v: p.z[0] + p.z[1], msg: 'Auf beiden Seiten der Sonne liegt ein Planet: z_H = z_S + 2 · z_P.' },
+        { ask: 1, v: zH / p.z[0], msg: 'Beim festen Hohlrad kommt noch 1 dazu: i = 1 + z_H : z_S. Der Steg dreht mit.' },
+      ];
+    },
+    tipps: () => ['Das Hohlrad muss um Sonne und zwei Planeten herum passen.', 'z_H = z_S + 2 · z_P', 'Hohlrad fest: i = 1 + z_H : z_S, n_St = n_S : i'],
+    loesung: (p) => {
+      const zH = p.z[0] + 2 * p.z[1], i = 1 + zH / p.z[0];
+      return [
+        `a) ${eq('z_H = z_S + 2 · z_P = ' + p.z[0] + ' + 2 · ' + p.z[1] + ' = ' + zH)}`,
+        `b) ${eq('i = 1 + z_H : z_S = 1 + ' + zH + ' : ' + p.z[0] + ' = ' + fmt(i))}`,
+        `c) ${eq(v('n_St') + ' = ' + v('n_S') + ' : i = ' + p.n + ' : ' + fmt(i) + ' = ' + v(fmt(p.n / i) + ' /min'))}, gleiche Drehrichtung wie das Sonnenrad.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'g31', karte: 'planet', stufe: 3, familie: 'rechnen',
+    title: 'Planetengetriebe: Steg fest',
+    gen: () => ({ z: pick(PL_Z), n: pick(PL_N), ord: mische(3) }),
+    draw: () => planet({ fest: 'steg', an: ['sonne'], dreh: { sonne: 1, hohlrad: -1, planet: -1 } }),
+    text: (p) => `Jetzt ist der Steg fest. Das Sonnenrad (z_S = ${p.z[0]}) treibt mit ${v(p.n + ' /min')}, z_P = ${p.z[1]}. Das Hohlrad treibt ab.`,
+    asks: (p) => {
+      const zH = p.z[0] + 2 * p.z[1];
+      return [
+        { k: 'a) i (Betrag)', unit: '', v: zH / p.z[0] },
+        { k: 'b) n_H', unit: '1/min', v: (p.n * p.z[0]) / zH },
+        wahl('c) Drehrichtung des Hohlrads', p.ord, ['Gegenrichtung zum Sonnenrad', 'gleiche Richtung wie das Sonnenrad', 'steht still'], [undefined,
+          'Die Planeten drehen an Ort wie Zwischenräder. Aussenverzahnung auf Aussenverzahnung kehrt um, das Hohlrad folgt dem Planeten.', 'Fest ist der Steg, nicht das Hohlrad.']),
+      ];
+    },
+    fehler: (p) => {
+      const zH = p.z[0] + 2 * p.z[1];
+      return [{ ask: 0, v: 1 + zH / p.z[0], msg: 'Die «+ 1» gilt nur, wenn der Steg dreht. Hier ist er fest: i = z_H : z_S.' }];
+    },
+    tipps: () => ['Steg fest: Das ist ein ganz normales Rädergetriebe mit Zwischenrädern.', 'Zwischenräder ändern die Übersetzung nicht: i = z_H : z_S.', 'Sonne → Planet kehrt um. Planet → Hohlrad (innen) behält die Richtung.'],
+    loesung: (p) => {
+      const zH = p.z[0] + 2 * p.z[1];
+      return [
+        `${eq('z_H = ' + p.z[0] + ' + 2 · ' + p.z[1] + ' = ' + zH)}`,
+        `a) ${eq('i = z_H : z_S = ' + zH + ' : ' + p.z[0] + ' = ' + fmt(zH / p.z[0]))}`,
+        `b) ${eq(v('n_H') + ' = ' + p.n + ' : ' + fmt(zH / p.z[0]) + ' = ' + v(fmt((p.n * p.z[0]) / zH) + ' /min'))}`,
+        'c) Gegenrichtung. So entsteht zum Beispiel der Rückwärtsgang im Automatikgetriebe.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'g32', karte: 'planet', stufe: 2, familie: 'waswaere',
+    title: 'Was wäre, wenn …? Planetengetriebe',
+    gen: () => ({ ord: [mische(4), mische(4)] }),
+    draw: () => planet({ an: ['sonne'] }),
+    text: () => 'Im Automatikgetriebe werden Teile mit Bremsen festgehalten oder mit Kupplungen verbunden.',
+    asks: (p) => [
+      wahl('a) Kein Teil ist fest, nur das Sonnenrad treibt. Was passiert?', p.ord[0],
+        ['Leerlauf: Es wird kein Drehmoment übertragen.', 'Direktgang: Alles dreht als Block mit i = 1.', 'Rückwärtsgang: Das Hohlrad dreht rückwärts.', 'Das Getriebe blockiert und bleibt stehen.'], [undefined,
+          'Als Block dreht es nur, wenn zwei Teile verbunden sind.', 'Rückwärts geht es, wenn der Steg festgehalten wird.', 'Blockieren würde es nur, wenn zwei Teile fest wären.']),
+      wahl('b) Sonnenrad und Steg werden miteinander gekuppelt. Was passiert?', p.ord[1],
+        ['Alles dreht als Block, i = 1.', 'Das Hohlrad dreht doppelt so schnell.', 'Das Hohlrad dreht rückwärts.', 'Die Planeten drehen am schnellsten.'], [undefined,
+          'Sind zwei Teile verbunden, kann sich nichts gegeneinander drehen.', 'Rückwärts braucht einen festen Steg.', 'Die Planeten drehen sich gar nicht um ihre eigene Achse.']),
+    ],
+    tipps: () => ['Ein Planetengetriebe braucht ein festes Teil, um Drehmoment zu übertragen.', 'Ohne festes Teil weichen die Planeten einfach aus.', 'Zwei Teile verbunden = Block.'],
+    loesung: () => ['a) Leerlauf. Ohne festes Teil stützt sich nichts ab.', 'b) Direktgang, i = 1. Das ganze Getriebe dreht als Block.'],
+  }),
+];
+
+// ---------- Differentialgetriebe ----------
+export const DIFF: Task[] = [
+  task({
+    id: 'g33', karte: 'diff', stufe: 1, familie: 'begruenden', src: 'nach Buchseite Differentialgetriebe',
+    title: 'Wozu ein Differential?',
+    gen: () => ({ ord: [mische(4), mische(4)] }),
+    draw: () => differential(),
+    text: () => 'Ein Auto fährt eine Linkskurve. Das Differential sitzt in der angetriebenen Achse.',
+    asks: (p) => [
+      wahl('a) Warum braucht die Achse ein Differential?', p.ord[0],
+        ['Das äussere Rad fährt einen längeren Weg und muss schneller drehen.', 'Das innere Rad fährt einen längeren Weg und muss schneller drehen.', 'Beide Räder müssen in der Kurve gleich schnell drehen.', 'Das Differential schaltet in der Kurve einen kleineren Gang.'], [undefined,
+          'Innen ist der Kreis kleiner, also der Weg kürzer.', 'Gleich schnell geht nur geradeaus. In der Kurve sind die Wege verschieden.', 'Gänge schaltet das Schaltgetriebe, nicht das Differential.']),
+      wahl('b) Wie verteilt das Differential das Antriebsmoment?', p.ord[1],
+        ['gleich auf beide Räder, egal wie schnell sie drehen', 'mehr auf das Rad, das schneller dreht', 'mehr auf das Rad, das langsamer dreht', 'nur auf das Rad mit mehr Haftung'], [undefined,
+          'Die Drehzahlen dürfen verschieden sein, die Momente bleiben gleich.', 'Die Drehzahlen dürfen verschieden sein, die Momente bleiben gleich.', 'Das macht erst eine Sperre. Ein offenes Differential teilt gleich.']),
+    ],
+    tipps: () => ['Zeichne zwei Kreise für die Kurve: innen und aussen.', 'Die Ausgleichsräder im Käfig erlauben verschiedene Drehzahlen.', 'Das Moment teilt sich halb-halb.'],
+    loesung: () => ['a) Aussen ist der Weg länger. Das Differential lässt das äussere Rad schneller drehen.', 'b) Das Moment geht gleich auf beide Abtriebswellen, unabhängig von der Drehzahl.'],
+  }),
+
+  task({
+    id: 'g34', karte: 'diff', stufe: 2, familie: 'rechnen',
+    title: 'Differential: Drehzahlen in der Kurve',
+    gen: () => ({ n1: pick([1200, 1500, 1800, 2400]), zk: pick([9, 10, 12]), zt: pick([36, 40, 41, 43]), d: pick([20, 30, 40]) }),
+    draw: () => differential(),
+    text: (p) => {
+      const nK = (p.n1 * p.zk) / p.zt;
+      return `Die Antriebswelle dreht mit ${v('n₁ = ' + p.n1 + ' /min')}. Antriebskegelrad z = ${p.zk}, Tellerrad z = ${p.zt}. In einer Kurve dreht Abtrieb 1 mit ${v('n₂ = ' + fmt(nK + p.d) + ' /min')}. Berechne die Drehzahl des Käfigs n_K und von Abtrieb 2.`;
+    },
+    asks: (p) => {
+      const nK = (p.n1 * p.zk) / p.zt;
+      return [{ k: 'a) n_K', unit: '1/min', v: nK }, { k: 'b) n₃', unit: '1/min', v: 2 * nK - (nK + p.d) }];
+    },
+    fehler: (p) => {
+      const nK = (p.n1 * p.zk) / p.zt;
+      return [
+        { ask: 0, v: (p.n1 * p.zt) / p.zk, msg: 'Ins Langsame wird geteilt: n_K = n₁ · z_Kegelrad : z_Tellerrad.' },
+        { ask: 1, v: nK, msg: 'In der Kurve drehen die Räder verschieden. Es gilt n₂ + n₃ = 2 · n_K.' },
+      ];
+    },
+    tipps: () => ['Das Tellerrad dreht den Käfig.', 'n_K = n₁ · z_Kegelrad : z_Tellerrad', 'Der Mittelwert der beiden Abtriebe ist n_K: n₂ + n₃ = 2 · n_K.'],
+    loesung: (p) => {
+      const nK = (p.n1 * p.zk) / p.zt, n2 = nK + p.d;
+      return [
+        `a) ${eq(v('n_K') + ' = ' + p.n1 + ' · ' + p.zk + ' : ' + p.zt + ' = ' + v(fmt(nK) + ' /min'))}`,
+        `b) ${eq(v('n₃') + ' = 2 · n_K − n₂ = 2 · ' + fmt(nK) + ' − ' + fmt(n2) + ' = ' + v(fmt(2 * nK - n2) + ' /min'))}`,
+        `Abtrieb 1 dreht ${p.d} /min schneller, Abtrieb 2 genau so viel langsamer.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'g35', karte: 'diff', stufe: 3, familie: 'waswaere',
+    title: 'Ein Rad steht auf Eis',
+    gen: () => ({ nK: pick([200, 250, 300, 400]), ord: mische(4) }),
+    draw: () => differential(),
+    text: (p) => `Der Käfig dreht mit ${v('n_K = ' + p.nK + ' /min')}. Ein Rad steht auf festem Boden und wird vom Auto blockiert (n₃ = 0). Das andere ist frei.`,
+    asks: (p) => [
+      { k: 'a) n₂', unit: '1/min', v: 2 * p.nK },
+      wahl('b) Warum kommt ein Auto mit einem Rad auf Eis kaum vom Fleck?', p.ord,
+        ['Das Moment ist auf beiden Seiten gleich, also so klein wie am rutschenden Rad.', 'Das Rad auf Eis bekommt das ganze Moment und das andere keines.', 'Das Differential sperrt automatisch und blockiert beide Räder.', 'Das Rad auf festem Boden dreht doppelt so schnell und rutscht.'], [undefined,
+          'Das Moment teilt sich immer gleich. Es ist auf beiden Seiten klein.', 'Ein offenes Differential sperrt nicht von selbst.', 'Das Rad auf Eis dreht durch, nicht das auf festem Boden.']),
+    ],
+    fehler: (p) => [{ ask: 0, v: p.nK, msg: 'n₂ + n₃ = 2 · n_K. Steht ein Rad, dreht das andere doppelt so schnell wie der Käfig.' }],
+    tipps: () => ['n₂ + n₃ = 2 · n_K', 'Setze n₃ = 0 ein.', 'Das Moment ist auf beiden Seiten gleich gross.'],
+    loesung: (p) => [`a) ${eq('n₂ = 2 · n_K − n₃ = 2 · ' + p.nK + ' − 0 = ' + v(2 * p.nK + ' /min'))}`, 'b) Das rutschende Rad kann kaum Moment abstützen. Weil das Moment gleich verteilt wird, bekommt auch das gute Rad nur wenig. Abhilfe: Differentialsperre.'],
   }),
 ];
 
