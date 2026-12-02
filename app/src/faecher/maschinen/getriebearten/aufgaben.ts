@@ -3,7 +3,7 @@ import { task, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import * as B from './bilder';
 import { wellFront, wellSchnitt } from './wellgetriebe';
-import { kupplung, schieberad, type Stufe3 } from './schaltgetriebe';
+import { darstellung, kombiniert, KOMBI_STANDARD as KZ, kupplung, nAus, schieberad, type PlanArt, type Stufe3 } from './schaltgetriebe';
 import { fmt } from '../../../core/zahl';
 import { eq, l, v } from '../../../core/text';
 import { ART, ARTEN, type Art } from './bilder';
@@ -382,6 +382,204 @@ export const SCHALT: Task[] = [
     ],
     tipps: () => ['Schräge Zähne erzeugen eine Kraft in Achsrichtung.', 'Was hält den Schiebeblock an seinem Platz?', 'Drehende Zähne treffen beim Einschieben auf Zahnköpfe statt auf Lücken.'],
     loesung: () => ['a) Schräge Zähne erzeugen eine Axialkraft. Sie drückt den Block weg. Darum sind Schieberäder geradverzahnt.', 'b) Die Zähne prallen aufeinander. Schieberad-Getriebe schaltet man im Stillstand oder fast im Stillstand.'],
+  }),
+];
+
+// ---------- Kombiniertes Kupplungs-Getriebe ----------
+const iK1 = (KZ.z2 / KZ.z1) * (KZ.z6 / KZ.z5); // Gesamtübersetzung mit K1 (ohne Riemen)
+const iK2 = (KZ.z4 / KZ.z3) * (KZ.z6 / KZ.z5);
+const RIEMEN: [number, number][] = [[100, 100], [100, 125], [125, 100]];
+
+export const KOMBI: Task[] = [
+  task({
+    id: 'g19', karte: 'kombi', stufe: 1, familie: 'bild', src: 'nach Buchseite Kombiniertes Kupplungs-Getriebe',
+    title: 'Kombiniertes Kupplungs-Getriebe: Kraftfluss',
+    gen: () => ({ k: pick([1, 2] as const), ord: [mische(4), mische(3)] }),
+    draw: (p) => kombiniert(p.k, { fluss: false }),
+    text: (p) => `Die Kupplung K${p.k} ist geschlossen. Verfolge den Weg vom Motor bis zur Arbeitsspindel.`,
+    asks: (p) => {
+      const a = p.k === 1 ? 'z₁/z₂ und z₅/z₆' : 'z₃/z₄ und z₅/z₆';
+      const b = p.k === 1 ? 'z₃/z₄ und z₅/z₆' : 'z₁/z₂ und z₅/z₆';
+      return [
+        wahl('a) Welche Radpaare übertragen das Drehmoment?', p.ord[0], [a, b, 'z₁/z₂ und z₃/z₄', 'nur z₅/z₆'], [undefined,
+          `Dieses Paar dreht mit, aber sein Rad auf der Zwischenwelle läuft lose. K${p.k === 1 ? 2 : 1} ist offen.`,
+          'z₁/z₂ und z₃/z₄ arbeiten nie gleichzeitig. Es ist immer nur eine Kupplung zu.',
+          'z₅/z₆ allein reicht nicht. Vorher muss die Kraft von der Antriebswelle auf die Zwischenwelle.']),
+        wahl('b) Was steht zwischen Motor und Antriebswelle?', p.ord[1], ['ein Riementrieb', 'eine Kupplung', 'ein Schiebeblock'], [undefined,
+          'Die Kupplungen K1 und K2 sitzen auf der Zwischenwelle.', 'Hier wird nichts verschoben. Es ist ein Kupplungs-Getriebe.']),
+      ];
+    },
+    tipps: () => ['Start beim Motor, dann über den Riemen zur Antriebswelle.', 'Auf der Zwischenwelle laufen z₂ und z₄ lose. Nur die geschlossene Kupplung verbindet eines davon.', 'Zum Schluss geht es immer über z₅/z₆ zur Spindel.'],
+    loesung: (p) => [`a) Motor → Riemen → Antriebswelle → ${p.k === 1 ? 'z₁ → z₂ → K1' : 'z₃ → z₄ → K2'} → Zwischenwelle → z₅ → z₆ → Arbeitsspindel.`, 'b) Ein Riementrieb.'],
+    loesungsbild: (p) => kombiniert(p.k),
+  }),
+
+  task({
+    id: 'g20', karte: 'kombi', stufe: 2, familie: 'rechnen',
+    title: 'Zwei Drehzahlbereiche berechnen',
+    gen: () => ({ nmin: pick([300, 500, 600]), nmax: pick([3000, 3600]), r: pick(RIEMEN) }),
+    draw: () => kombiniert(null, { zahlen: true }),
+    text: (p) => `Der Motor lässt sich stufenlos von ${v(p.nmin + ' /min')} bis ${v(p.nmax + ' /min')} verstellen. Die Riemenscheibe am Motor hat d = ${p.r[0]} mm, die an der Antriebswelle d = ${p.r[1]} mm. Zähnezahlen siehe Bild. Berechne die Drehzahlbereiche der Arbeitsspindel mit K1 und mit K2.`,
+    asks: (p) => {
+      const iR = p.r[1] / p.r[0];
+      return [
+        { k: 'K1: n_min', unit: '1/min', v: p.nmin / (iR * iK1) }, { k: 'K1: n_max', unit: '1/min', v: p.nmax / (iR * iK1) },
+        { k: 'K2: n_min', unit: '1/min', v: p.nmin / (iR * iK2) }, { k: 'K2: n_max', unit: '1/min', v: p.nmax / (iR * iK2) },
+      ];
+    },
+    fehler: (p) => {
+      const iR = p.r[1] / p.r[0];
+      return [
+        { ask: 0, v: p.nmin / (iR * (KZ.z2 / KZ.z1)), msg: 'Du hast z₅/z₆ vergessen. Die Kraft läuft immer auch über dieses Paar.' },
+        { ask: 1, v: p.nmax * iR * iK1, msg: 'Ins Langsame wird geteilt: n_S = n_M : i_ges.' },
+      ];
+    },
+    tipps: () => ['Gesamtübersetzung = Riemen · Zahnradstufe · z₆/z₅.', 'i_R = d_Antriebswelle : d_Motor, i_K1 = z₂/z₁, i_K2 = z₄/z₃, i_56 = z₆/z₅.', 'n_Spindel = n_Motor : i_ges. Einmal mit n_min, einmal mit n_max.'],
+    loesung: (p) => {
+      const iR = p.r[1] / p.r[0];
+      return [
+        `${eq('i_R = ' + p.r[1] + ' : ' + p.r[0] + ' = ' + fmt(iR))}, ${eq('i_56 = ' + KZ.z6 + ' : ' + KZ.z5 + ' = ' + fmt(KZ.z6 / KZ.z5))}`,
+        `K1: ${eq('i_ges = ' + fmt(iR) + ' · ' + KZ.z2 + '/' + KZ.z1 + ' · ' + fmt(KZ.z6 / KZ.z5) + ' = ' + fmt(iR * iK1))} → ${v(fmt(p.nmin / (iR * iK1)) + ' bis ' + fmt(p.nmax / (iR * iK1)) + ' /min')}`,
+        `K2: ${eq('i_ges = ' + fmt(iR) + ' · ' + KZ.z4 + '/' + KZ.z3 + ' · ' + fmt(KZ.z6 / KZ.z5) + ' = ' + fmt(iR * iK2))} → ${v(fmt(p.nmin / (iR * iK2)) + ' bis ' + fmt(p.nmax / (iR * iK2)) + ' /min')}`,
+        'K1 gibt den langsamen Bereich (grosses Drehmoment), K2 den schnellen. In jedem Bereich ist die Drehzahl stufenlos.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'g21', karte: 'kombi', stufe: 3, familie: 'umgekehrt',
+    title: 'Welche Kupplung, welche Motordrehzahl?',
+    gen: () => {
+      const langsam = Math.random() < 0.5;
+      return { langsam, nS: langsam ? pick([120, 150, 200, 250]) : pick([600, 800, 1000, 1200]), ord: mische(3) };
+    },
+    draw: () => kombiniert(null, { zahlen: true }),
+    text: (p) => `Der Motor läuft stufenlos von 500 /min bis 3000 /min. Der Riemen hat i_R = 1. An der Arbeitsspindel brauchst du ${v('n_S = ' + p.nS + ' /min')}. Welche Kupplung schliesst du, und wie schnell muss der Motor drehen?`,
+    asks: (p) => [
+      wahl('a) Kupplung', p.ord, p.langsam ? ['K1', 'K2', 'K1 oder K2'] : ['K2', 'K1', 'K1 oder K2'], [undefined,
+        `Damit müsste der Motor ${fmt(p.nS * (p.langsam ? iK2 : iK1))} /min drehen. Das liegt ausserhalb von 500 bis 3000 /min.`,
+        `Nur eine Kupplung bringt die Motordrehzahl in den Bereich 500 bis 3000 /min.`]),
+      { k: 'b) n_M', unit: '1/min', v: p.nS * (p.langsam ? iK1 : iK2) },
+    ],
+    fehler: (p) => [{ ask: 1, v: p.nS / (p.langsam ? iK1 : iK2), msg: 'Der Motor dreht schneller als die Spindel: n_M = n_S · i_ges.' }],
+    tipps: () => [`Rechne beide Gesamtübersetzungen: mit K1 i = ${fmt(iK1)}, mit K2 i = ${fmt(iK2)}.`, 'n_M = n_S · i_ges. Prüfe, ob n_M zwischen 500 und 3000 /min liegt.', 'Nimm die Kupplung, bei der n_M im Bereich liegt.'],
+    loesung: (p) => [
+      `Mit K1: ${eq('n_M = ' + p.nS + ' · ' + fmt(iK1) + ' = ' + fmt(p.nS * iK1) + ' /min')}. Mit K2: ${eq('n_M = ' + p.nS + ' · ' + fmt(iK2) + ' = ' + fmt(p.nS * iK2) + ' /min')}.`,
+      `Nur ${p.langsam ? 'K1' : 'K2'} liegt im Bereich 500 bis 3000 /min. Also ${p.langsam ? 'K1' : 'K2'} schliessen, Motor auf ${v(fmt(p.nS * (p.langsam ? iK1 : iK2)) + ' /min')}.`,
+    ],
+  }),
+
+  task({
+    id: 'g22', karte: 'kombi', stufe: 2, familie: 'begruenden',
+    title: 'Warum Motor und Getriebe kombinieren?',
+    gen: () => ({ ord: [mische(4), mische(4)] }),
+    draw: () => kombiniert(1),
+    text: () => 'Der Motor ist schon stufenlos verstellbar. Trotzdem hat die Maschine noch ein Getriebe mit zwei Stufen.',
+    asks: (p) => [
+      wahl('a) Wozu braucht es die zwei Zahnradstufen?', p.ord[0],
+        ['Sie ergeben zwei Drehzahlbereiche, unten mit grossem Drehmoment.', 'Sie machen die Drehzahl in jedem Bereich stufenlos verstellbar.', 'Sie ersetzen die Scheibenbremse beim schnellen Anhalten.', 'Sie ändern die Drehrichtung der Arbeitsspindel bei jeder Stufe.'], [undefined,
+          'Stufenlos ist schon der Motor. Die Zahnräder geben feste Stufen.',
+          'Dafür ist die Scheibenbremse da.',
+          'Beide Stufen haben gleich viele Radpaare. Die Drehrichtung bleibt gleich.']),
+      wahl('b) Wozu dient die Scheibenbremse an der Arbeitsspindel?', p.ord[1],
+        ['Spindel nach dem Abschalten schnell stillsetzen', 'Drehzahl während der Arbeit stufenlos einstellen', 'Kupplung K1 oder K2 automatisch schliessen', 'Riemen spannen, damit er nicht rutscht'], [undefined,
+          'Die Drehzahl stellt der drehzahlgesteuerte Motor ein.',
+          'Die Kupplungen werden elektrisch oder mechanisch betätigt, nicht von der Bremse.',
+          'Die Bremse sitzt an der Spindel, nicht am Riementrieb.']),
+    ],
+    tipps: () => ['Ein Motor hat bei kleiner Drehzahl wenig Leistung übrig.', 'Eine Übersetzung ins Langsame erhöht das Drehmoment.', 'Werkzeugmaschinen müssen nach dem Abschalten schnell stehen.'],
+    loesung: () => ['a) Der Motor verstellt stufenlos. Die zwei Zahnradstufen ergeben zwei Bereiche: einen langsamen mit grossem Drehmoment und einen schnellen.', 'b) Die Scheibenbremse setzt die Arbeitsspindel schnell still.'],
+  }),
+];
+
+// ---------- Getriebeplan, Drehzahlbild, Kraftflussbild ----------
+const ZSD: [number, number][][] = [
+  [[30, 60], [25, 65]],
+  [[30, 60], [60, 30]],
+  [[36, 54], [54, 36]],
+  [[40, 50], [30, 60]],
+];
+const RICHT = ['ins Langsame (i > 1)', 'ins Schnelle (i < 1)', 'gleich schnell (i = 1)'];
+const richtIdx = ([a, b]: [number, number]) => (a < b ? 0 : a > b ? 1 : 2);
+
+export const DARST: Task[] = [
+  task({
+    id: 'g23', karte: 'darst', stufe: 1, familie: 'bild', src: 'nach Buchseite Getriebedarstellung',
+    title: 'Drehzahlbild lesen',
+    gen: () => ({ zs: pick(ZSD), art: pick(['schieberad', 'kupplung'] as PlanArt[]), ord: [mische(3), mische(3)] }),
+    draw: (p) => darstellung(p.art, p.zs, { zeige: ['drehzahl'], titel: 'Drehzahlbild' }),
+    text: () => 'Im Drehzahlbild ist Welle I oben (Antrieb, nₐ), Welle II unten. Weiter rechts heisst schneller.',
+    asks: (p) => (p.zs as [number, number][]).map((zp, i) => {
+      const r = richtIdx(zp);
+      return wahl(`${i === 0 ? 'a) n₁' : 'b) n₂'}`, p.ord[i], [RICHT[r], ...RICHT.filter((_, j) => j !== r)], [undefined,
+        'Vergleiche, ob der Punkt unten links oder rechts vom Punkt nₐ liegt.', 'Vergleiche, ob der Punkt unten links oder rechts vom Punkt nₐ liegt.']);
+    }),
+    tipps: () => ['Jede waagrechte Linie ist eine Welle.', 'Die schräge Linie ist ein Radpaar.', 'Nach links unten = langsamer, nach rechts unten = schneller, senkrecht = gleich.'],
+    loesung: (p) => (p.zs as [number, number][]).map((zp, i) => `n${['₁', '₂'][i]}: ${RICHT[richtIdx(zp)]}, i = ${zp[1]} : ${zp[0]} = ${fmt(zp[1] / zp[0])}.`),
+    loesungsbild: (p) => darstellung(p.art, p.zs, { werte: true }),
+  }),
+
+  task({
+    id: 'g24', karte: 'darst', stufe: 2, familie: 'rechnen',
+    title: 'Drehzahlen für das Drehzahlbild',
+    gen: () => ({ zs: pick(ZSD), art: pick(['schieberad', 'kupplung'] as PlanArt[]), nA: pick([800, 1000, 1200, 1500]) }),
+    draw: (p) => darstellung(p.art, p.zs, { zeige: ['plan', 'drehzahl'], nA: p.nA }),
+    text: (p) => `Welle I dreht mit ${v('nₐ = ' + p.nA + ' /min')}. Zähnezahlen: z₁ = ${p.zs[0][0]}, z₂ = ${p.zs[0][1]}, z₃ = ${p.zs[1][0]}, z₄ = ${p.zs[1][1]}. Berechne n₁ und n₂ auf Welle II.`,
+    asks: (p) => nAus(p.nA, p.zs).map((n, i) => ({ k: i === 0 ? 'n_1' : 'n_2', unit: '1/min', v: n })),
+    fehler: (p) => [{ ask: 0, v: (p.nA * p.zs[0][1]) / p.zs[0][0], msg: 'n₁ = nₐ · z₁ : z₂. Das treibende Rad steht im Zähler.' }],
+    tipps: () => ['Jedes Radpaar gibt eine Drehzahl auf Welle II.', 'n_ab = n_an · z_treibend : z_getrieben', 'n₁ = nₐ · z₁ : z₂, n₂ = nₐ · z₃ : z₄'],
+    loesung: (p) => nAus(p.nA, p.zs).map((n, i) => eq(`n${['₁', '₂'][i]} = ${p.nA} · ${p.zs[i][0]} : ${p.zs[i][1]} = `) + v(fmt(n) + ' /min')),
+    loesungsbild: (p) => darstellung(p.art, p.zs, { zeige: ['plan', 'drehzahl'], nA: p.nA, werte: true }),
+  }),
+
+  task({
+    id: 'g25', karte: 'darst', stufe: 1, familie: 'bild',
+    title: 'Kraftflussbild lesen',
+    gen: () => ({ zs: pick(ZSD), art: pick(['schieberad', 'kupplung'] as PlanArt[]), welche: pick([0, 1]), ord: [mische(3), mische(3)] }),
+    draw: (p) => darstellung(p.art, p.zs, { zeige: ['plan', 'kraft'] }),
+    text: () => 'Oben der Getriebeplan, unten das Kraftflussbild. Die senkrechten Striche liegen unter den Radpaaren.',
+    asks: (p) => [
+      wahl(`a) Über welches Radpaar läuft ${p.welche === 0 ? 'n₁' : 'n₂'}?`, p.ord[0], p.welche === 0 ? ['z₁/z₂', 'z₃/z₄', 'beide Paare'] : ['z₃/z₄', 'z₁/z₂', 'beide Paare'], [undefined,
+        'Schau, an welchem senkrechten Strich die Linie die Stufe macht.', 'Jede Linie macht nur eine Stufe. Also nur ein Paar.']),
+      wahl('b) Was bedeutet die Stufe in einer Linie?', p.ord[1], ['Die Kraft wechselt von Welle I auf Welle II.', 'Die Kraft wird an dieser Stelle gebremst.', 'Die Welle wird an dieser Stelle gelagert.'], [undefined,
+        'Gebremst wird nichts. Die Linie zeigt nur den Weg.', 'Lager zeichnet man im Getriebeplan, nicht im Kraftflussbild.']),
+    ],
+    tipps: () => ['Jede Linie ist ein Weg der Kraft, also eine Drehzahl.', 'Oben ist Welle I, unten Welle II.', 'Die Stufe liegt beim Radpaar, das die Kraft überträgt.'],
+    loesung: (p) => [`a) ${p.welche === 0 ? 'n₁ läuft über z₁/z₂' : 'n₂ läuft über z₃/z₄'}.`, 'b) An der Stufe geht die Kraft über ein Radpaar von Welle I auf Welle II.'],
+  }),
+
+  task({
+    id: 'g26', karte: 'darst', stufe: 1, familie: 'begruenden',
+    title: 'Welches Bild beantwortet die Frage?',
+    gen: () => ({ ord: [mische(3), mische(3), mische(3)] }),
+    draw: () => darstellung('kupplung', [[30, 60], [60, 30]]),
+    text: () => 'Für ein Getriebe gibt es drei Hilfsbilder. Welches Bild zeigt dir die Antwort am schnellsten?',
+    asks: (p) => {
+      const B3 = ['Getriebeplan', 'Drehzahlbild', 'Kraftflussbild'];
+      const q = (k: string, o: number[], r: number, w: string[]) => wahl(k, o, [B3[r], ...B3.filter((_, j) => j !== r)], [undefined, ...w]);
+      return [
+        q('a) Ist n₂ schneller oder langsamer als nₐ?', p.ord[0], 1, ['Das Kraftflussbild zeigt den Weg, nicht die Geschwindigkeit.', 'Der Plan zeigt die Teile. Die Drehzahl muss man dort erst ausrechnen.']),
+        q('b) Über welches Radpaar läuft n₁?', p.ord[1], 2, ['Das Drehzahlbild zeigt, wie schnell, nicht über welches Rad.', 'Im Plan muss man den Weg selbst suchen. Das Kraftflussbild zeigt ihn direkt.']),
+        q('c) Wo sitzt die Schaltmuffe?', p.ord[2], 0, ['Im Drehzahlbild gibt es keine Bauteile.', 'Das Kraftflussbild zeigt keine Bauteile.']),
+      ];
+    },
+    tipps: () => ['Getriebeplan = Bauteile.', 'Drehzahlbild = wie schnell.', 'Kraftflussbild = welcher Weg.'],
+    loesung: () => ['a) Drehzahlbild.', 'b) Kraftflussbild.', 'c) Getriebeplan.'],
+  }),
+
+  task({
+    id: 'g27', karte: 'darst', stufe: 2, familie: 'fehler',
+    title: 'Fehler im Drehzahlbild finden',
+    gen: () => ({ ord: mische(4) }),
+    draw: () => darstellung('kupplung', [[30, 60], [60, 30]], { zeige: ['drehzahl'], titel: 'Drehzahlbild' }),
+    text: () => 'Lena sagt zum Drehzahlbild: «n₂ liegt rechts von nₐ. Also dreht Welle II bei n₂ langsamer als Welle I.» Was stimmt?',
+    asks: (p) => [wahl('Bewertung', p.ord,
+      ['Falsch: rechts heisst schneller, n₂ ist ins Schnelle.', 'Richtig: rechts heisst langsamer, n₂ ist ins Langsame.', 'Falsch: n₂ und nₐ sind gleich schnell.', 'Richtig: im Drehzahlbild zählt nur die Länge der Linie.'], [undefined,
+        'Im Drehzahlbild steigt die Drehzahl nach rechts.',
+        'Gleich schnell wäre eine senkrechte Linie.',
+        'Es zählt die Richtung der Linie, nicht ihre Länge.'])],
+    tipps: () => ['Wo liegt im Drehzahlbild «schneller»?', 'Senkrecht = gleich schnell.', 'Eine Linie nach rechts unten heisst: ins Schnelle.'],
+    loesung: () => ['Lena irrt. Rechts von nₐ heisst schneller. n₂ ist eine Übersetzung ins Schnelle (z₃ > z₄).'],
   }),
 ];
 
