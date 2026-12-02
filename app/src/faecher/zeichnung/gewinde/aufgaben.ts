@@ -3,7 +3,7 @@
 import { task, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
-import { aussengewinde, innengewinde, vierKreise, type Kreisart } from './bilder';
+import { aussengewinde, baugruppe, freistich, innengewinde, vierKreise, type Kreisart } from './bilder';
 
 const reihen = (n = 4) => [...Array(n)].map(() => mische(5));
 /** Regelgewinde: Nenndurchmesser d und Steigung P in mm. */
@@ -218,5 +218,120 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: () => ['Je weicher der Werkstoff, desto mehr Gänge müssen tragen.', 'Das Verfahren (Gewindebohren, Gewindeformen …) bestimmt den Auslauf, nicht die tragende Tiefe.', '0,8 · d, 1,2 · d, 1,6 · d'],
     loesung: () => ['a) Das Bearbeitungsverfahren bestimmt den Gewindeauslauf e, nicht die nutzbare Tiefe. b hängt ab von Platz, Schraubenlänge und Festigkeit.', 'b) Bunt- und Leichtmetalle: mindestens 1,6 · d. Normaler Stahl 1,2 · d, hochfester Stahl 0,8 · d.'],
+  }),
+
+  task({
+    id: 'gw12', karte: 'freistich', stufe: 1, familie: 'rechnen', src: 'nach Buchseite Bemassung von Freistichen',
+    title: 'Freistich-Bezeichnung lesen',
+    gen: () => ({ art: pick(['aussen', 'innen'] as const), o: reihen() }),
+    draw: (p) => freistich(p.art),
+    text: (p) => `Der Freistich am ${p.art === 'aussen' ? 'Aussengewinde' : 'Innengewinde'} M16 ist vereinfacht bemasst: <b>${p.art === 'aussen' ? '⌀13 h13×4,5×R1' : '⌀16,5 H13×8×R1'}</b>.`,
+    asks: (p) => {
+      const [d, b] = p.art === 'aussen' ? [13, 4.5] : [16.5, 8];
+      return [
+        { k: 'a) Freistich-Durchmesser', unit: 'mm', v: d, d: 1 },
+        { k: 'b) Breite des Freistichs', unit: 'mm', v: b, d: 1 },
+        { k: 'c) Radius', unit: 'mm', v: 1 },
+        wahl(`d) Was bedeutet ${p.art === 'aussen' ? 'h13' : 'H13'}?`, p.o[0], `Toleranzklasse des Freistich-Durchmessers (${p.art === 'aussen' ? 'Welle' : 'Bohrung'})`, [
+          [`Toleranzklasse der Breite des Freistichs (${p.art === 'aussen' ? 'Welle' : 'Bohrung'})`, 'Die Toleranzklasse steht direkt hinter dem Durchmesser und gehört zu ihm.'],
+          [`Toleranzklasse des Gewindes M16 (${p.art === 'aussen' ? 'Welle' : 'Bohrung'})`, 'Das Gewinde hat eigene Toleranzen (z. B. 6g, 6H).'],
+          [`Oberflächenrauheit im Freistich (${p.art === 'aussen' ? 'Welle' : 'Bohrung'})`, 'Die Rauheit wird mit Ra oder Rz angegeben, nicht mit h oder H.'],
+        ]),
+      ];
+    },
+    fehler: (p) => [{ ask: 0, v: 16, msg: 'Der Freistich-Durchmesser steht nach ⌀, nicht der Gewinde-Nenndurchmesser.' }],
+    tipps: () => ['Reihenfolge: Durchmesser mit Toleranz × Breite × Radius.', 'Kleiner Buchstabe (h) = Aussenmass (Welle), grosser (H) = Innenmass (Bohrung).', 'R1 = Radius 1 mm im Grund.'],
+    loesung: (p) => [p.art === 'aussen' ? '⌀13 h13 = Freistich-Durchmesser 13 mm mit Toleranzklasse h13, Breite 4,5 mm, Radius 1 mm.' : '⌀16,5 H13 = Freistich-Durchmesser 16,5 mm mit Toleranzklasse H13, Breite 8 mm, Radius 1 mm.', 'Ausführlich würde man die Einzelheit vergrössert zeichnen und einzeln bemassen.'],
+  }),
+
+  task({
+    id: 'gw13', karte: 'freistich', stufe: 2, familie: 'begruenden',
+    title: 'Warum so gross, warum so klein?',
+    gen: () => ({ o: reihen() }),
+    draw: () => freistich('innen'),
+    text: () => 'Am Aussengewinde M16 ist der Freistich ⌀13, am Innengewinde M16 ⌀16,5.',
+    asks: (p) => [
+      wahl('a) Warum ist der Freistich am Aussengewinde kleiner als der Kern des Gewindes?', p.o[0], 'Damit das Werkzeug bis zum Absatz frei auslaufen kann.', [
+        ['Damit die Welle beim Freistich leichter wird und Material spart.', 'Der Freistich ist für die Fertigung da, nicht fürs Gewicht.'],
+        ['Damit dort ein Sicherungsring einrasten kann.', 'Für Sicherungsringe gibt es eine eigene Nut.'],
+        ['Damit die Mutter dort einen festen Anschlag bekommt.', 'Den Anschlag gibt der Absatz, nicht der Freistich.'],
+      ]),
+      wahl('b) Warum ist der Freistich am Innengewinde grösser als M16?', p.o[1], 'Das Werkzeug muss über den Gewinde-Aussendurchmesser hinaus auslaufen.', [
+        ['Damit die Schraube dort einrastet und sich nicht löst.', 'Eine Schraube rastet nicht ein. Der Freistich ist ein Werkzeugauslauf.'],
+        ['Damit das Öl aus dem Gewinde ablaufen kann.', 'Der Freistich dient dem Werkzeug, nicht dem Öl.'],
+        ['Damit die Bohrung dort leichter zu messen ist.', 'Gemessen wird nicht im Freistich.'],
+      ]),
+    ],
+    tipps: () => ['Der Gewindestahl oder -bohrer braucht Platz, um auszulaufen.', 'Aussen schneidet das Werkzeug bis in den Kern hinein.', 'Innen schneidet es bis zum Aussendurchmesser.'],
+    loesung: () => ['a) Aussen: kleiner als der Kerndurchmesser (M16: ⌀13), so wird jeder Gang bis zum Absatz voll.', 'b) Innen: grösser als der Nenndurchmesser (M16: ⌀16,5), so läuft das Werkzeug frei aus.'],
+  }),
+
+  task({
+    id: 'gw14', karte: 'freistich', stufe: 1, familie: 'begruenden',
+    title: 'Ausführlich oder vereinfacht bemassen?',
+    gen: () => ({ o: reihen() }),
+    draw: () => freistich('aussen'),
+    text: () => 'In der ausführlichen Darstellung steht beim Freistich ein Kreis mit «X» und daneben eine Ansicht «X (2:1)».',
+    asks: (p) => [
+      wahl('a) Was bedeutet X (2:1)?', p.o[0], 'Einzelheit X, doppelt so gross gezeichnet', [
+        ['Einzelheit X, halb so gross gezeichnet', '2:1 heisst: 2 mm auf dem Papier für 1 mm am Teil. Also vergrössert.'],
+        ['Schnitt X, doppelt so gross gezeichnet', 'Ein Schnitt hätte Schnittpfeile und die Bezeichnung X-X.'],
+        ['Ansicht X, um 2 mal 1 mm versetzt', '2:1 ist ein Massstab, keine Verschiebung.'],
+      ]),
+      wahl('b) Was ersetzt die vereinfachte Darstellung?', p.o[1], 'die Einzelheit X mit ihren einzelnen Massen', [
+        ['die Gewindebezeichnung, M16 fällt dann weg', 'M16 bleibt immer stehen.'],
+        ['die Länge 20, sie steht dann im Freistich', 'Die Länge 20 bleibt.'],
+        ['die Mittellinie, sie wird dann weggelassen', 'Die Mittellinie bleibt immer.'],
+      ]),
+    ],
+    tipps: () => ['Kleine Formen zeichnet man oft vergrössert heraus.', 'Massstab 2:1 = vergrössert.', 'Vereinfacht: alles in eine Zeile an der Hinweislinie.'],
+    loesung: () => ['a) Einzelheit X im Massstab 2:1, also doppelt so gross.', 'b) Vereinfacht braucht es keine Einzelheit. Die Hinweislinie mit ⌀13 h13×4,5×R1 sagt alles.'],
+  }),
+
+  task({
+    id: 'gw15', karte: 'baugruppe', stufe: 2, familie: 'bild', src: 'nach Buch 9.2.5 Gewindedarstellung in Baugruppen',
+    title: 'Gewinde in der Baugruppe',
+    gen: () => ({ o: reihen() }),
+    draw: () => baugruppe(),
+    text: () => 'Die Zylinderschraube (7) hält Teil 4 und Teil 5 zusammen. Sie ist in das Innengewinde von Teil 5 eingeschraubt.',
+    asks: (p) => [
+      wahl('a) Warum ist die Schraube nicht schraffiert?', p.o[0], 'Schrauben, Muttern und Scheiben schneidet man längs nicht.', [
+        ['Die Schraube ist aus einem anderen Werkstoff.', 'Auch eine Schraube aus Stahl bleibt ungeschnitten.'],
+        ['Die Schraube liegt hinter der Schnittebene.', 'Die Schraube liegt genau in der Schnittebene. Sie wird trotzdem nicht geschnitten.'],
+        ['Die Schraube ist ein Kaufteil ohne Zeichnung.', 'Ob Kaufteil oder nicht: Volle Teile schneidet man längs nicht.'],
+      ]),
+      wahl('b) Wo zeichnest du das Innengewinde von Teil 5?', p.o[1], 'nur dort, wo die Schraube es nicht verdeckt', [
+        ['überall, auch durch die Schraube hindurch', 'Das Aussengewinde verdeckt das Innengewinde.'],
+        ['gar nicht, es ist ja die Schraube drin', 'Über dem Schraubenende ist das Innengewinde sichtbar.'],
+        ['nur als Strichlinie über die ganze Länge', 'Im Schnitt ist es sichtbar, also Volllinien.'],
+      ]),
+      wahl('c) Was gilt für die Trennfuge zwischen 4 und 5 in der Bohrung?', p.o[2], 'Sie wird als Kante bis zur Schraube gezeichnet.', [
+        ['Sie wird in der Bohrung weggelassen.', 'Die Berührungsflächen ergeben eine umlaufende Kante. Sie ist bis zur Schraube sichtbar.'],
+        ['Sie wird durch die Schraube hindurch gezeichnet.', 'Die Schraube verdeckt die Kante dahinter.'],
+        ['Sie wird als Strichlinie gezeichnet.', 'Die Kante ist sichtbar, also Volllinie.'],
+      ]),
+    ],
+    tipps: () => ['Längs nicht schneiden: Schrauben, Muttern, Scheiben.', 'Aussengewinde verdeckt Innengewinde.', 'Die Gewindeanfasung lässt man in der Baugruppe weg.'],
+    loesung: () => ['a) Schrauben, Muttern und Scheiben werden längs nicht geschnitten.', 'b) Das Aussengewinde verdeckt das Innengewinde. Man zeichnet es nur über dem Schraubenende.', 'c) Die Trennfuge ergibt in der Bohrung eine umlaufende Kante. Sie geht bis zur Schraube. Die Gewindeanfasung wird weggelassen.'],
+  }),
+
+  task({
+    id: 'gw16', karte: 'baugruppe', stufe: 3, familie: 'fehler',
+    title: 'Fehler in der Baugruppe finden',
+    gen: () => ({ f: pick(['geschnitten', 'innen'] as const), o: reihen() }),
+    draw: (p) => baugruppe({ fehler: p.f }),
+    text: () => 'In dieser Zeichnung ist ein Fehler. Welcher?',
+    asks: (p) => {
+      const F = { geschnitten: 'Die Schraube ist schraffiert, sie müsste ungeschnitten sein.', innen: 'Das Innengewinde ist durch die Schraube hindurch gezeichnet.' };
+      const andere = p.f === 'geschnitten' ? F.innen : F.geschnitten;
+      return [wahl('Fehler', p.o[0], F[p.f as 'geschnitten' | 'innen'], [
+        [andere, 'Schau noch einmal genau hin: Dieser Fehler ist hier nicht drin.'],
+        ['Die Trennfuge dürfte in der Bohrung nicht sichtbar sein.', 'Die Trennfuge ist richtig bis zur Schraube gezeichnet.'],
+        ['Teil 4 und 5 müssten gleich schraffiert sein.', 'Verschiedene Teile brauchen verschiedene Schraffur. Das ist richtig so.'],
+      ])];
+    },
+    tipps: () => ['Prüfe zuerst die Schraube: geschnitten oder nicht?', 'Prüfe dann das Innengewinde: Wo ist es sichtbar?', 'Prüfe die Schraffur der beiden Teile.'],
+    loesung: (p) => [p.f === 'geschnitten' ? 'Die Schraube ist schraffiert. Richtig: Schrauben werden längs nicht geschnitten.' : 'Das Innengewinde ist durch die Schraube gezeichnet. Richtig: Das Aussengewinde verdeckt das Innengewinde.'],
+    loesungsbild: () => baugruppe(),
   }),
 ];

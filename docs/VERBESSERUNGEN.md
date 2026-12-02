@@ -241,4 +241,4 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Differential: Kurvenbild** (S, 02.12.): Draufsicht Auto in der Kurve mit innerem und äusserem Radweg fehlt noch.
 - [ ] **Zusammenstellung: Stückliste ausfüllen** (M, 02.12.): Aufgabe, in der man zu den Positionen eine ganze Stücklistenzeile (Menge, Benennung, Normbezeichnung, Werkstoff) zusammensetzt.
 - [ ] **Sechskantmutter zeichnen** (S, 02.12.): Die Mutter (ausführlich/vereinfacht mit Teilschnitt) ist noch nicht gezeichnet, nur in Text und Formelkarte.
-- [ ] **Gewinde: Schnitt A-A und Durchgangsgewinde** (S, 02.12.): Querschnitt durch ein Innengewinde und eine Durchgangsbohrung mit Gewinde fehlen noch. Auch Schraube eingeschraubt (Aussengewinde verdeckt das Innengewinde) üben.
+- [ ] **Gewinde: Schnitt A-A und Durchgangsgewinde** (S, 02.12.): Querschnitt durch ein Innengewinde und eine Durchgangsbohrung mit Gewinde fehlen noch. Schraube eingeschraubt: erledigt 02.12. (gw15, gw16).
