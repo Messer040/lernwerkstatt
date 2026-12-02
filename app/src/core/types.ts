@@ -106,6 +106,8 @@ export interface Task<P = any> {
   karte: string;
   stufe: Stufe;
   familie: Familie;
+  /** Knobelaufgabe (roter Punkt wie im Rechenbuch Metall): schwierig, verbindet mehrere Themen */
+  knobel?: boolean;
   title: string;
   /** Herkunft, z. B. «nach Buch S. 42» (optional) */
   src?: string;

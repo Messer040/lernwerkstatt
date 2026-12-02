@@ -38,7 +38,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     let fertig = false;
     const tipps = t.tipps(p);
 
-    const titel = opt.ohneTitel ? null : h('h2', {}, t.title);
+    const titel = opt.ohneTitel ? null : h('h2', {}, t.knobel ? h('span', { class: 'knobel-punkt', title: 'Knobelaufgabe', 'aria-label': 'Knobelaufgabe' }) : null, t.title);
     const feld = (k: string, v: Node | string, art = '') => h('div', art ? { class: art } : {}, h('b', {}, k), v);
     const schriftfeld = h(
       'div',

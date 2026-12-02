@@ -473,3 +473,6 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .kk-liste dt { font-weight: 600; margin-top: 12px; }
 .kk-liste dd { margin: 4px 0 0; }
 .kk-liste dd p { margin: 2px 0; color: var(--muted); font-size: 14px; }
+
+/* Knobelaufgabe: roter Punkt wie im Rechenbuch Metall */
+.knobel-punkt { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; background: #d32f2f; margin-right: 0.4em; vertical-align: 0.08em; flex: none; }

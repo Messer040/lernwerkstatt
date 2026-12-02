@@ -52,7 +52,7 @@ function route() {
   const [fachId, kapId, modus, aufgabeId] = pfad.split('/').filter(Boolean);
   const q = new URLSearchParams(query);
   const st = Number(q.get('stufe'));
-  const filter: Filter = { karte: q.get('karte') ?? undefined, stufe: [1, 2, 3].includes(st) ? (st as Stufe) : undefined };
+  const filter: Filter = { karte: q.get('karte') ?? undefined, stufe: [1, 2, 3].includes(st) ? (st as Stufe) : undefined, knobel: q.get('knobel') === '1' || undefined };
   const fach = fachId ? findeFach(fachId) : undefined;
   const kap = fach && kapId ? findeKapitel(fach.id, kapId) : undefined;
 

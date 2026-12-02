@@ -145,13 +145,15 @@ export function wissenSeite(f: Fach): HTMLElement {
 export interface Filter {
   karte?: string;
   stufe?: Stufe;
+  knobel?: boolean;
 }
 export const gefiltert = (k: Kapitel, fi: Filter) =>
-  k.aufgaben.filter((t) => (!fi.karte || t.karte === fi.karte) && (!fi.stufe || t.stufe === fi.stufe));
+  k.aufgaben.filter((t) => (!fi.karte || t.karte === fi.karte) && (!fi.stufe || t.stufe === fi.stufe) && (!fi.knobel || t.knobel));
 const query = (fi: Filter) => {
   const s = new URLSearchParams();
   if (fi.karte) s.set('karte', fi.karte);
   if (fi.stufe) s.set('stufe', String(fi.stufe));
+  if (fi.knobel) s.set('knobel', '1');
   const t = s.toString();
   return t ? `?${t}` : '';
 };
@@ -186,7 +188,7 @@ export function kapitelSeite(f: Fach, k: Kapitel, fi: Filter): HTMLElement {
           {},
           link(
             `${basis}/a/${t.id}${q}`,
-            h('span', { class: 't' }, t.title),
+            h('span', { class: 't' }, t.knobel ? h('span', { class: 'knobel-punkt', title: 'Knobelaufgabe', 'aria-label': 'Knobelaufgabe' }) : null, t.title),
             h('span', { class: 's' }, FAMILIEN[t.familie]),
             h('span', { class: 'r' }, stufenMarke(t.stufe), h('span', {}, STUFEN[t.stufe]), pfeil()),
           ),
@@ -235,6 +237,7 @@ export function kapitelSeite(f: Fach, k: Kapitel, fi: Filter): HTMLElement {
         { class: 'filter', role: 'navigation', 'aria-label': 'Stufe' },
         chip(`${basis}${query({ karte: fi.karte })}`, 'Alle Stufen', !fi.stufe),
         ...([1, 2, 3] as Stufe[]).map((s) => chip(`${basis}${query({ karte: fi.karte, stufe: s })}`, `${s} · ${STUFEN[s]}`, fi.stufe === s)),
+        k.aufgaben.some((t) => t.knobel) ? chip(`${basis}${query({ karte: fi.karte, knobel: !fi.knobel })}`, `● Knobel (${k.aufgaben.filter((t) => t.knobel).length})`, !!fi.knobel) : null,
       ),
       h('div', { class: 'raster zwei' }, listeTafel, h('div', { class: 'seite-rechts' }, formelkarte(k, breit()))),
     ),
