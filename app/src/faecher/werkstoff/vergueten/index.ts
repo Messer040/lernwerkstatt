@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 
@@ -20,5 +21,6 @@ export const vergueten: Kapitel = {
     { id: 'tabelle', title: 'Härtebedingungen aus der Tabelle', ziel: 'Du ermittelst Härtetemperatur, Abschreckmittel und Anlasstemperatur für einen Werkzeugstahl.' },
     { id: 'rand', title: 'Randschicht, Einsatzhärten, Nitrieren', ziel: 'Du unterscheidest die Verfahren zum Härten der Oberfläche und wählst das passende.' },
   ],
+  erkl: ERKL['vergueten'],
   aufgaben: AUFGABEN,
 };

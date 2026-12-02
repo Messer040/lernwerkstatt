@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -22,5 +23,6 @@ export const parallelschaltung: Kapitel = {
     { id: 'gleich', title: 'Gleiche Bauteile und Unterbruch', ziel: 'Du rechnest gleiche Lampen parallel im Kopf und erklärst, was bei einer durchgebrannten Lampe passiert.', hilfreich: ['strom'] },
     { id: 'praxis', title: 'Geräte am Netz, Sicherung, Kurzschluss', ziel: 'Du rechnest den Strom einer Steckdosenleiste, prüfst die Sicherung und erklärst den Kurzschluss.', hilfreich: ['strom'] },
   ],
+  erkl: ERKL['parallel'],
   aufgaben: AUFGABEN,
 };

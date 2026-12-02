@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 
@@ -21,5 +22,6 @@ export const bemassung: Kapitel = {
     { id: 'rechnen', title: 'Masse ausrechnen', ziel: 'Du rechnest Teilungen, Lochkreise, Abstände aus Koordinaten und gestreckte Längen.', hilfreich: ['arten'] },
     { id: 'pruefen', title: 'Fehler finden', ziel: 'Du findest falsch eingetragene Masse und falsche Zuschnitte.', hilfreich: ['grundregeln', 'rechnen'] },
   ],
+  erkl: ERKL['bemassung'],
   aufgaben: AUFGABEN,
 };

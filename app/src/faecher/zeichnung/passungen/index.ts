@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 
@@ -22,5 +23,6 @@ export const passungen: Kapitel = {
     { id: 'passung', title: 'Passungen', ziel: 'Du rechnest Spiel und Übermass, erkennst die Passungsart und wählst eine Passung für die Funktion.', hilfreich: ['iso'] },
     { id: 'ketten', title: 'Allgemeintoleranz und Massketten', ziel: 'Du liest Allgemeintoleranzen ab und rechnest Toleranzen in Massketten.', hilfreich: ['begriffe'] },
   ],
+  erkl: ERKL['passungen'],
   aufgaben: AUFGABEN,
 };

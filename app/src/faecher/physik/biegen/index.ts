@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -21,5 +22,6 @@ export const biegen: Kapitel = {
     { id: 'profile', title: 'Profile mit mehreren Biegestellen', ziel: 'Du zählst die Biegestellen und ziehst für jede ein v ab. Du rechnest damit auch die Masse des Zuschnitts.', hilfreich: ['grund'] },
     { id: 'rueck', title: 'Rückfederung', ziel: 'Du stellst Werkzeugwinkel und Werkzeugradius so ein, dass das Werkstück nach dem Zurückfedern passt.', hilfreich: ['grund'] },
   ],
+  erkl: ERKL['biegen'],
   aufgaben: AUFGABEN,
 };

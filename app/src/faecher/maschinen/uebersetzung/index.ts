@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, l, m, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -23,5 +24,6 @@ export const uebersetzung: Kapitel = {
     { id: 'mehrstufig', title: 'Mehrstufige Getriebe', ziel: 'Du multiplizierst die Stufen zu i_ges und legst eine fehlende Stufe aus.', hilfreich: ['einstufig'] },
     { id: 'moment', title: 'Drehmoment und Wirkungsgrad', ziel: 'Du rechnest M_2 = M_1 · i · η, auch rückwärts, und weisst, dass ein Getriebe keine Leistung gewinnt.', hilfreich: ['mehrstufig'] },
   ],
+  erkl: ERKL['uebersetzung'],
   aufgaben: AUFGABEN,
 };

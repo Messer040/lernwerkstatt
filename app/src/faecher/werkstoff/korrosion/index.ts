@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 
@@ -21,5 +22,6 @@ export const korrosion: Kapitel = {
     { id: 'schutz', title: 'Korrosionsschutz', ziel: 'Du wählst Werkstoff, Konstruktion, Beschichtung oder katodischen Schutz passend zur Situation.', hilfreich: ['element', 'arten'] },
     { id: 'schaden', title: 'Schadensanalyse', ziel: 'Du ordnest einem Schadensbild die Ursache und eine Massnahme zu.' },
   ],
+  erkl: ERKL['korrosion'],
   aufgaben: AUFGABEN,
 };

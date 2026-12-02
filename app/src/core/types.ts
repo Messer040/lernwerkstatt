@@ -120,7 +120,35 @@ export interface Task<P = any> {
   /** Lösungsschritte als HTML */
   loesung(p: P): string[];
   loesungsbild?(p: P): SVGSVGElement;
+  /** Bild-Erklärung in Schritten. Fehlt sie, baut erklaerung.ts eine aus Bild, Lösungsweg und Kapiteltexten. */
+  erklaerung?(p: P): ErklEigen;
 }
+
+/** Ein Schritt der Bild-Erklärung: Bild (optional) und ein kurzer Satz dazu. */
+export interface Schritt {
+  /** HTML, ein bis zwei kurze Sätze */
+  cap: string;
+  bild?: () => SVGSVGElement;
+}
+
+/** Texte rund um das Bild, gleich aufgebaut wie im alten Trainer. */
+export interface ErklTexte {
+  /** «So liest du das Bild»: was jede Farbe und jedes Element bedeutet */
+  lesen: string[];
+  /** «Ein Bild aus dem Alltag» */
+  alltag: string;
+  /** «Typische Falle» (optional) */
+  falle?: string;
+  /** «Für den Test»: Merksatz in ein bis zwei Sätzen */
+  test: string;
+}
+
+export interface Erklaerung extends ErklTexte {
+  schritte: Schritt[];
+}
+
+/** Eigene Erklärung einer Aufgabe: Schritte Pflicht, fehlende Texte kommen vom Kapitel. */
+export type ErklEigen = Partial<ErklTexte> & { schritte: Schritt[] };
 
 /** Hilfsfunktion: hält den Typ von P innerhalb einer Aufgabe fest. */
 export function task<P>(t: Task<P>): Task<P> {
@@ -151,6 +179,8 @@ export interface Kapitel {
   formeln: Formel[];
   karten: Karte[];
   aufgaben: Task[];
+  /** Standardtexte der Bild-Erklärung für alle Aufgaben ohne eigene Erklärung */
+  erkl: ErklTexte;
 }
 
 /** Eintrag im Wissensspeicher («Nachschlagen»). Eigene Worte, nie Buchtext wörtlich. */

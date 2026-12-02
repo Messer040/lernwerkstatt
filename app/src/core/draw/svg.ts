@@ -264,8 +264,9 @@ export function radSeite(s: SVGSVGElement, x: number, y: number, r: number, fill
 /** Kräfteplan: Pfeile aneinandergereiht (Winkel in Grad), Resultierende von A nach E. */
 export function kraefteplan(
   fs: { F: number; a: number; lab: string }[],
-  o: { h?: number; titel?: string; Mk?: number; R?: string | false } = {},
+  o: { h?: number; titel?: string; Mk?: number; R?: string | false; n?: number } = {},
 ) {
+  const nZeig = o.n ?? fs.length; // für die Bild-Erklärung: nur die ersten n Pfeile, Resultierende erst am Schluss
   const h = o.h ?? 280;
   const s = blatt(h, 'Kräfteplan');
   let x = 0, y = 0;
@@ -301,11 +302,13 @@ export function kraefteplan(
   };
   aussen(X(0), Y(0), 'A');
   fs.forEach((q, i) => {
+    if (i >= nZeig) return;
     const [a, b] = pts[i], [c, d] = pts[i + 1];
     const [lx, ly] = seitlich(X(a), Y(b), X(c), Y(d), q.lab, true);
     kraft(s, X(a), Y(b), X(c), Y(d), q.lab, lx, ly - 4, { 'font-size': 13, 'text-anchor': 'middle' });
   });
   const [ex, ey] = pts[pts.length - 1];
+  if (nZeig < fs.length) return s;
   aussen(X(ex), Y(ey), 'E');
   if (o.R !== false) {
     const [lx, ly] = seitlich(X(0), Y(0), X(ex), Y(ey), o.R ?? 'F_r', false);

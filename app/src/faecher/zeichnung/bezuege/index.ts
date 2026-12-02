@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 
@@ -25,5 +26,6 @@ export const bezuege: Kapitel = {
     { id: 'freiheit', title: 'Freiheitsgrade', ziel: 'Du zählst gesperrte und freie Freiheitsgrade und nennst das Situationselement eines Bezugs.', hilfreich: ['reihenfolge'] },
     { id: 'stellen', title: 'Bezugsstellen', ziel: 'Du liest Bezugsstellen (Punkt, Linie, Fläche) und ihre Kreise und weisst, wozu man sie bei rohen Flächen braucht.', hilfreich: ['reihenfolge'] },
   ],
+  erkl: ERKL['bezuege'],
   aufgaben: AUFGABEN,
 };

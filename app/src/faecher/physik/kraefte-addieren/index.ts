@@ -1,6 +1,9 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, r } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ERKL_ADDIEREN } from './erklaerung';
+import { mitSchritten } from '../../../core/erklaerung';
 
 export const kraefteAddieren: Kapitel = {
   id: 'addieren',
@@ -20,5 +23,6 @@ export const kraefteAddieren: Kapitel = {
     { id: 'rechtwinklig', title: 'Rechtwinklige Kräfte', ziel: 'Du berechnest F_r und den Winkel mit Pythagoras und Tangens.', hilfreich: ['linie'] },
     { id: 'winkel', title: 'Kräfte unter beliebigem Winkel', ziel: 'Du setzt zwei Kräfte unter einem Winkel zusammen, rechnerisch und im Kräfteplan.', hilfreich: ['rechtwinklig', 'plan'] },
   ],
-  aufgaben: AUFGABEN,
+  erkl: ERKL['addieren'],
+  aufgaben: mitSchritten(AUFGABEN, ERKL_ADDIEREN),
 };

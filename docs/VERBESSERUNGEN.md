@@ -42,6 +42,10 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Wichtig
 
+- [ ] **Bild-Erklärung: eigene Schritte für alle Kapitel** (L, 02.12., Elias: «komplett wie der alte»): Baustein und Standard-Erklärung für alle Aufgaben sind da (Bild + Lösungsweg + Kapiteltexte). Echte aufbauende Bilder (wie alter Trainer) bisher nur bei Kräfte addieren (a1–a8, a10, a12–a15, a17) und Kräfte zerlegen (z1–z7, z11, z16, z19, z22). Reihenfolge: An der Wand (alt w1–w6), Lagerkräfte (alt momentFrames für l*, b*, c*, lv*), Drehmoment (dbx, db*, dv*), Umfangskraft, Reibung, Arbeit, Leistung (p1–p6), Einfache Maschinen (e1–e8), Knobel (x1–x4), Bewegungen (g7, Kreis), Ketten, dann Zeichnung/Elektro/Werkstoff. Pro Sitzung 1–2 Kapitel.
+- [ ] **Bild-Erklärung Kräfte: Rest** (M, 02.12.): Noch Standard-Erklärung bei a9, a11, a16 (Hubseil: Bild mit Winkel-Stufen fehlt), z8–z10, z12–z15, z17, z18, z20, z21. Stufenbilder für Keil, Kniehebel, V-Führung, Schrägstirnrad, Lampe, Reck bauen.
+- [ ] **Stepper-Bilder nicht zugeschnitten** (S, 02.12.): Bilder in der Bild-Erklärung laufen nicht durch `einpassen()`, sonst springt der Ausschnitt von Schritt zu Schritt. Idee: Rahmen aus dem letzten Schritt berechnen und für alle Schritte setzen. Dann auch Lupe ermöglichen.
+
 - [ ] **Passungen: ISO-Tabellenwerte prüfen** (S, 01.12.): Die Abmasse in `passungen/aufgaben.ts` (H6–H8, f7, g6, h6, k6, n6, p6, r6 für 18–30 und 30–50 mm, IT6–IT8) sind aus ISO 286-2 nach bestem Wissen eingetragen, nicht aus Elias' Tabellenbuch. Mit dem Kap.-09-PDF «Masstoleranzen» (19 S., siehe STAND_zeichnung) im privaten Repo oder dem Tabellenbuch vergleichen.
 - [ ] **Passungen: mehr Nennmassbereiche** (S, 01.12.): Nur 18–30 und 30–50 mm. Bereiche 10–18 und 50–80 ergänzen, sobald die Tabellenseite da ist.
 - [ ] **Passungen: Passungssystem und Rachenlehre als Bild** (S, 01.12.): Grenzrachenlehre ist nur als Frage drin, ohne Bild. Ebenso fehlt ein Bild «Einheitsbohrung gegen Einheitswelle».
@@ -85,7 +89,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [ ] **Ct-Preisfrage ca1** (S, 24.11.): Die Rappen-Frage ergab Werte unter 1 Rp. (Anzeige mit 2 Stellen zu ungenau). Ersetzt durch «Wie oft Treppe steigen für 1 Fr.». Bei kleinen Resultaten künftig so umformulieren.
 - [ ] **F_R doppelt belegt** (S, 24.11.): F_R heisst im Kapitel Reibung Reibungskraft, in Kräfte addieren Resultierende (R). Im Buch abgleichen und einheitlich benennen.
 - [ ] **Labor «Gleiche Arbeit, andere Zeit»** (M, 24.11.): Der alte Tab Leistung hat Schieberegler für Hubzeit und η mit Leistungsfluss. Fehlt im neuen Format, wie die anderen Labore.
-- [ ] **Bild-Erklärung (Stepper) fehlt im neuen Format** (M, 24.11.): Der alte Trainer hat für p1–p6 Schritt-für-Schritt-Erklärungen (EK). Im neuen Format gibt es keinen Stepper-Baustein.
+- [x] (02.12.) **Bild-Erklärung (Stepper) fehlt im neuen Format** (M, 24.11.): Der alte Trainer hat für p1–p6 Schritt-für-Schritt-Erklärungen (EK). Im neuen Format gibt es keinen Stepper-Baustein.
 - [ ] **Doppelte Grundaufgaben Elektro** (S, 24.11.): Kapitel Masche hat noch e1–e3 zur Reihenschaltung. Jetzt gibt es ein eigenes Kapitel. Prüfen, ob e1–e3 dort bleiben oder ins Kapitel Reihenschaltung wandern.
 - [ ] **Buchwerte-Helfer in den Kern** (S, 24.11.): `buch(b, zufall)` in `elektro/reihenschaltung/aufgaben.ts` liefert beim ersten Mal die Buchwerte. Nach `core/` verschieben und auch in Masche nutzen.
 - [ ] **Labor «Goldene Regel am Flaschenzug»** (M, 24.11.): Der alte Trainer hat Schieberegler für n und m (Kraft sinkt, Seilweg wächst, Arbeit bleibt). Fehlt im neuen Format, wie die anderen Labore.

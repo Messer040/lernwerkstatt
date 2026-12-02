@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN2 } from './aufgaben2';
@@ -26,6 +27,7 @@ export const gpsGrundsaetze: Kapitel = {
     { id: 'grundsaetze2', title: 'Grundsätze II', ziel: 'Du erklärst Standardfestlegung, Referenzbedingungen, starres Werkstück, Dualität, allgemeine Spezifikation und Verantwortlichkeit.', hilfreich: ['grundsaetze'] },
     { id: 'grossenmass', title: 'Grössenmassmerkmale', ziel: 'Du ordnest Symbole und Namen der Grössenmassmerkmale zu und nennst ihre vier Gruppen.', hilfreich: ['grundsaetze2'] },
   ],
+  erkl: ERKL['gps'],
   aufgaben: AUFGABEN,
 };
 
@@ -53,5 +55,6 @@ export const gpsVertieft: Kapitel = {
     { id: 'material', title: 'Material-Bedingung', ziel: 'Du erklärst MMR und Reziprozität und berechnest wirksame Grenzmasse.' },
     { id: 'allgemeines', title: 'Allgemeintoleranz, Oberfläche, Bezüge', ziel: 'Du erklärst Allgemeintoleranzen, die Mindestangabe der Oberfläche, Bezugsstellen und Situationselemente.' },
   ],
+  erkl: ERKL['gps2'],
   aufgaben: AUFGABEN2,
 };

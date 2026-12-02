@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -20,5 +21,6 @@ export const masche: Kapitel = {
     { id: 'teil', title: 'Teilspannungen und Probe', ziel: 'Du berechnest U1, U2 und U3 und prüfst mit der Maschenregel.', hilfreich: ['masche'] },
     { id: 'kombi', title: 'Was wäre wenn', ziel: 'Du sagst voraus, wie sich Strom und Teilspannungen bei einer Änderung verhalten.', hilfreich: ['teil'] },
   ],
+  erkl: ERKL['masche'],
   aufgaben: AUFGABEN,
 };

@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -20,5 +21,6 @@ export const anDerWand: Kapitel = {
     { id: 'kippen', title: 'Kippen um eine Kante', ziel: 'Du legst den Drehpunkt in die Kippkante oder ein Scharnier und berechnest Schrauben- und Scharnierkräfte.' },
     { id: 'leiter', title: 'Leiter an glatter Wand', ziel: 'Du berechnest Wandkraft, Bodenkraft und die nötige Reibungszahl.', hilfreich: ['kippen'] },
   ],
+  erkl: ERKL['wand'],
   aufgaben: AUFGABEN,
 };

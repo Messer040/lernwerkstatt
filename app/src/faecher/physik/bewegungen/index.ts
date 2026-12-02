@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -21,5 +22,6 @@ export const bewegungen: Kapitel = {
     { id: 'drehzahl', title: 'Drehzahl und Durchmesser bestimmen', ziel: 'Du stellst die Formel nach n oder d um und kennst die Höchstdrehzahl einer Schleifscheibe.', hilfreich: ['umfang'] },
     { id: 'zusammen', title: 'Zwei Bewegungen zusammen', ziel: 'Du setzt zwei Geschwindigkeiten im rechten Winkel zusammen: Kran und Boot im Fluss.', hilfreich: ['gerade'] },
   ],
+  erkl: ERKL['bewegungen'],
   aufgaben: AUFGABEN,
 };

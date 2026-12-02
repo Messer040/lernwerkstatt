@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -18,5 +19,6 @@ export const drehmoment: Kapitel = {
     { id: 'einseitig', title: 'Hebel im Alltag', ziel: 'Du erkennst Drehpunkt und Hebelarme an echten Bauteilen.', hilfreich: ['gleichgewicht'] },
     { id: 'kombi', title: 'Kombiniert', ziel: 'Du verbindest Hebelgesetz mit Druck, Fläche oder Gewicht.', hilfreich: ['einseitig'] },
   ],
+  erkl: ERKL['dreh'],
   aufgaben: AUFGABEN,
 };

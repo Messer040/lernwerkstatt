@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 
@@ -28,5 +29,6 @@ export const gpsWerkstatt: Kapitel = {
     { id: 'baukasten', title: 'Baukasten (Zufall)', ziel: 'Endlos üben: zufälliges Teil, zufälliger Wert und Bezug. Rahmen ausfüllen oder Fehler finden.', hilfreich: ['fehler'] },
     { id: 'mehr', title: 'Gestapelt, Modifikator, drei Bezüge', ziel: 'Du füllst zusammengesetzte Rahmen aus, setzt (M) und ordnest Primär, Sekundär, Tertiär.', hilfreich: ['ort'] },
   ],
+  erkl: ERKL['werkstatt'],
   aufgaben: AUFGABEN,
 };

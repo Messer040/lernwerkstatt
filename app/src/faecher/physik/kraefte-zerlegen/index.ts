@@ -1,6 +1,9 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ERKL_ZERLEGEN } from './erklaerung';
+import { mitSchritten } from '../../../core/erklaerung';
 
 export const kraefteZerlegen: Kapitel = {
   id: 'zerlegen',
@@ -21,5 +24,6 @@ export const kraefteZerlegen: Kapitel = {
     { id: 'streben', title: 'Streben, Seile und Keile', ziel: 'Du machst Bauteile frei und findest Zug- und Druckkräfte aus dem Kräftedreieck.', hilfreich: ['rechtwinklig'] },
     { id: 'ungleich', title: 'Ungleiche Seile und räumlich', ziel: 'Du zerlegst mit dem Sinussatz und in drei Dimensionen.', hilfreich: ['streben', 'symmetrisch'] },
   ],
-  aufgaben: AUFGABEN,
+  erkl: ERKL['zerlegen'],
+  aufgaben: mitSchritten(AUFGABEN, ERKL_ZERLEGEN),
 };

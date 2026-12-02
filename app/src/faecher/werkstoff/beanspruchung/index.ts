@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 
@@ -20,5 +21,6 @@ export const beanspruchung: Kapitel = {
     { id: 'kerb', title: 'Kerbwirkung', ziel: 'Du erklärst die Kerbwirkung, nennst Gegenmassnahmen und rechnest mit β_K.', hilfreich: ['belastung'] },
     { id: 'zul', title: 'Zulässige Spannung', ziel: 'Du wählst die Grenzspannung und rechnest σ_zul, ν und die zulässige Kraft.', hilfreich: ['belastung'] },
   ],
+  erkl: ERKL['beanspruchung'],
   aufgaben: AUFGABEN,
 };

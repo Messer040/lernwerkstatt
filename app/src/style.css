@@ -441,3 +441,15 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
   .kacheln .k-kurz { grid-column: 2; }
   .kacheln .k-zahl { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 0; border: 0; text-align: right; }
 }
+
+/* Bild-Erklärung (Stepper) */
+.erklaerung { margin-top: 16px; padding: 14px; border-radius: 10px; background: var(--raised); border: 1px solid var(--border); }
+.erklaerung h3 { font-size: 16px; margin: 0 0 8px; }
+.stepper .bild { background: #ffffff; color: #0a0a0a; border-radius: 6px; padding: 4px; }
+.stepper .bild svg { display: block; width: 100%; height: auto; }
+.stepper .cap { background: var(--surface); border-radius: 6px; padding: 8px 12px; margin: 6px 0 8px; min-height: 3em; }
+.stepper .knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.ebox { background: var(--surface); border-radius: 6px; padding: 10px 14px; margin-top: 10px; }
+.ebox p, .ebox ul { margin: 4px 0 0; }
+.ebox ul { padding-left: 20px; }
+.ebox.test { border-left: 4px solid var(--positive); }

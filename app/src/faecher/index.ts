@@ -1,5 +1,6 @@
 // Alle Fächer. Ein neues Fach = ein neuer Ordner + ein Eintrag hier.
 import type { Fach } from '../core/types';
+import { mitErklaerung } from '../core/erklaerung';
 import { drehmoment } from './physik/drehmoment';
 import { kraefteAddieren } from './physik/kraefte-addieren';
 import { kraefteZerlegen } from './physik/kraefte-zerlegen';
@@ -73,6 +74,9 @@ export const FAECHER: Fach[] = [
     wissen: WISSEN_ZEICHNUNG,
   },
 ];
+
+// Jede Aufgabe bekommt eine Bild-Erklärung (eigene oder Standard aus Bild, Lösungsweg und Kapiteltexten).
+FAECHER.forEach((f) => f.kapitel.forEach(mitErklaerung));
 
 export const findeFach = (id: string) => FAECHER.find((f) => f.id === id);
 export const findeKapitel = (fach: string, kap: string) => findeFach(fach)?.kapitel.find((k) => k.id === kap);

@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -21,5 +22,6 @@ export const knobelaufgaben: Kapitel = {
     { id: 'kippen', title: 'Kippen: Standmoment gegen Kippmoment', ziel: 'Du findest die Kippgrenze und rechnest mit Kippsicherheit.', hilfreich: ['mobile'] },
     { id: 'bahn', title: 'Kugelbahn: Energie mit Verlust', ziel: 'Du verfolgst die Energie vom Start über den tiefsten Punkt bis zum Umkehrpunkt.' },
   ],
+  erkl: ERKL['knobel'],
   aufgaben: AUFGABEN,
 };

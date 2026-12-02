@@ -1,11 +1,12 @@
 // Aufgabenkarte: Bild, Text, Antwortfelder, Tipps, Prüfen, Lösung.
-import type { ChoiceAsk, NumAsk, Task } from '../types';
+import type { ChoiceAsk, Erklaerung, NumAsk, Task } from '../types';
 import { pruefeRahmen, pruefeSetzen } from '../gps';
 import { setzenFeld } from './setzen';
 import { rahmenDialog } from './rahmenDialog';
 import { FAMILIEN, STUFEN } from '../types';
 import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
 import { h, tiefstellen } from './dom';
+import { erklaerungBox } from './erklaerung';
 
 export interface KartenOptionen {
   /** Testmodus: Tipps kosten Punkte, keine neuen Zahlen */
@@ -124,6 +125,21 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     const bPruefen = h('button', { type: 'button', class: 'knopf haupt' }, 'Antwort prüfen');
     const bLoesung = h('button', { type: 'button', class: 'knopf text' }, 'Lösung');
     const bNeu = h('button', { type: 'button', class: 'knopf text' }, 'Neue Zahlen');
+    const erklHalter = h('div', { class: 'erkl-halter' });
+    const bErkl = t.erklaerung ? h('button', { type: 'button', class: 'knopf' }, '▶ Bild-Erklärung') : null;
+    if (bErkl) {
+      if (opt.test) bErkl.hidden = true; // im Test erst nach dem Prüfen
+      bErkl.onclick = () => {
+        if (erklHalter.firstChild) {
+          erklHalter.replaceChildren();
+          bErkl.textContent = '▶ Bild-Erklärung';
+          return;
+        }
+        erklHalter.append(erklaerungBox(t.erklaerung!(p) as Erklaerung));
+        bErkl.textContent = 'Bild-Erklärung schliessen';
+        erklHalter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    }
 
     function tippLabel() {
       return tippNr >= tipps.length ? 'Keine Tipps' : `Tipp ${tippNr + 1} von ${tipps.length}${opt.test ? ` (−${String(TIPP_ABZUG).replace('.', ',')} P.)` : ''}`;
@@ -174,6 +190,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         bPruefen.setAttribute('disabled', '');
         bTipp.setAttribute('disabled', '');
         zeigeLoesung();
+        if (bErkl) bErkl.hidden = false;
       }
       const punkte = Math.max(0, richtig - (opt.test ? tippNr * TIPP_ABZUG : 0));
       ergebnis.textContent = alle ? 'Alles richtig.' : `${richtig} von ${asks.length} Teilfragen richtig.`;
@@ -187,9 +204,10 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       text,
       h('div', { class: 'antworten' }, ...zeilen.map((z) => z.zeile)),
       tippBox,
-      h('div', { class: opt.test ? 'knoepfe aktionen test' : 'knoepfe aktionen' }, bPruefen, bTipp, opt.test ? null : bLoesung, opt.test ? null : bNeu),
+      h('div', { class: opt.test ? 'knoepfe aktionen test' : 'knoepfe aktionen' }, bPruefen, bTipp, bErkl, opt.test ? null : bLoesung, opt.test ? null : bNeu),
       ergebnis,
       loesung,
+      erklHalter,
     );
     tiefstellen(karte);
   }

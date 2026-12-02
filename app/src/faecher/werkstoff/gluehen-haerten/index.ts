@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 
@@ -19,5 +20,6 @@ export const gluehenHaerten: Kapitel = {
     { id: 'haerten', title: 'Härten und Härtetemperatur', ziel: 'Du kennst die Arbeitsgänge beim Härten und bestimmst die Härtetemperatur aus dem Fe-C-Diagramm.', hilfreich: ['gluehen'] },
     { id: 'abschrecken', title: 'Abschrecken und Härteverzug', ziel: 'Du wählst das Abschreckmittel und erklärst, wie Härteverzug und Härterisse entstehen.', hilfreich: ['haerten'] },
   ],
+  erkl: ERKL['haerten'],
   aufgaben: AUFGABEN,
 };

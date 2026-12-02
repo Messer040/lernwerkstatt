@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -22,5 +23,6 @@ export const reibung: Kapitel = {
     { id: 'moment', title: 'Reibung an Dreh- und Gleitteilen', ziel: 'Du rechnest Reibmoment an Kupplung, Bremse und Gleitlager mit Radius und Anzahl Reibflächen.', hilfreich: ['gleiten'] },
     { id: 'rollen', title: 'Rollreibung und Wälzführungen', ziel: 'Du rechnest F_R = f · F_N : r und vergleichst Rollen mit Gleiten.', hilfreich: ['gleiten'] },
   ],
+  erkl: ERKL['reibung'],
   aufgaben: AUFGABEN,
 };

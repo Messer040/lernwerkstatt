@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 
@@ -20,5 +21,6 @@ export const geometrischeTolerierung: Kapitel = {
     { id: 'rechnen', title: 'Abweichungen rechnen', ziel: 'Du rechnest den Versatz einer Nut und den Versatz einer schiefen Achse und schätzt kleine Winkel.', hilfreich: ['pruefen'] },
     { id: 'werkstatt', title: 'Prüfmittel und Anforderungen', ziel: 'Du wählst das passende Prüfmittel und übersetzt Anforderungen in Rahmen.', hilfreich: ['arten'] },
   ],
+  erkl: ERKL['geotol'],
   aufgaben: AUFGABEN,
 };

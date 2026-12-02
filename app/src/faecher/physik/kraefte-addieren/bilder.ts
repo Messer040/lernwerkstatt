@@ -9,7 +9,8 @@ const rad = (a: number) => (a * Math.PI) / 180;
 export interface WKraft { F: number; dir: 1 | -1; lab?: string; pl?: string }
 
 /** Wagen mit Kräften auf einer Wirkungslinie, optional mit Kräfteplan darunter. */
-export function wagen(fs: WKraft[], o: { plan?: boolean; R?: string } = {}) {
+export function wagen(fs: WKraft[], o: { plan?: boolean; R?: string; planN?: number } = {}) {
+  const nZeig = o.planN ?? fs.length; // Bild-Erklärung: nur die ersten n Pfeile im Kräfteplan
   const n = fs.length;
   const s = blatt(o.plan ? 215 + n * 18 + 52 : 185, 'Wagen mit Kräften auf einer Wirkungslinie');
   boden(s, 110, 147, 420, 10);
@@ -35,9 +36,10 @@ export function wagen(fs: WKraft[], o: { plan?: boolean; R?: string } = {}) {
     const mn = Math.min(...pts), mx = Math.max(...pts), k = 380 / Math.max(mx - mn, 1), X = (u: number) => 130 + (u - mn) * k;
     line(s, X(0), 204, X(0), 215 + n * 18 + 16, { stroke: C.GRAU, 'stroke-dasharray': '3 3' });
     fs.forEach((q, i) => {
-      if (q.F > 0) kraft(s, X(pts[i]), 215 + i * 18, X(pts[i + 1]), 215 + i * 18, q.pl ?? (q.lab && !q.lab.includes('=') ? q.lab : ''), (X(pts[i]) + X(pts[i + 1])) / 2, 215 + i * 18 - 5, { 'text-anchor': 'middle', 'font-size': 12 });
+      if (q.F > 0 && i < nZeig) kraft(s, X(pts[i]), 215 + i * 18, X(pts[i + 1]), 215 + i * 18, q.pl ?? (q.lab && !q.lab.includes('=') ? q.lab : ''), (X(pts[i]) + X(pts[i + 1])) / 2, 215 + i * 18 - 5, { 'text-anchor': 'middle', 'font-size': 12 });
     });
     const y = 215 + n * 18 + 6;
+    if (nZeig < n) return s;
     if (Math.abs(v) > 1e-9) resultierende(s, X(0), y, X(v), y, o.R ?? '', Math.max(X(0), X(v)) + 12, y + 5);
     else {
       s.append(el('circle', { cx: X(0), cy: y, r: 5, fill: C.R }));

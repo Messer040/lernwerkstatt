@@ -1,0 +1,74 @@
+// Bild-Erklärung: Bild baut sich in Schritten auf (Abspielen, Schritt weiter, Von vorn),
+// dann «So liest du das Bild», «Ein Bild aus dem Alltag», «Typische Falle», «Für den Test».
+import type { Erklaerung } from '../types';
+import { h, tiefstellen } from './dom';
+
+export function stepper(e: Erklaerung): HTMLElement {
+  const s = e.schritte;
+  const halter = h('div', { class: 'bild' });
+  const cap = h('p', { class: 'cap', 'aria-live': 'polite' });
+  const bPlay = h('button', { type: 'button', class: 'knopf haupt' }, '▶ Abspielen');
+  const bWeiter = h('button', { type: 'button', class: 'knopf' }, 'Schritt weiter →');
+  const bVorn = h('button', { type: 'button', class: 'knopf text' }, 'Von vorn');
+  let i = 0;
+  let tm: ReturnType<typeof setInterval> | null = null;
+  // Gleiches Bild wie im Schritt davor: nicht neu zeichnen (Zufallsbilder bleiben ruhig)
+  let letztesBild: (() => SVGSVGElement) | undefined;
+  const zeige = () => {
+    const b = s[i].bild;
+    if (b !== letztesBild || !halter.firstChild) {
+      halter.replaceChildren(...(b ? [b()] : []));
+      letztesBild = b;
+    }
+    halter.hidden = !b;
+    cap.innerHTML = `<b>Schritt ${i + 1} von ${s.length}:</b> ${s[i].cap}`;
+    tiefstellen(cap);
+    bWeiter.toggleAttribute('disabled', i >= s.length - 1);
+  };
+  const stop = () => {
+    if (tm) clearInterval(tm);
+    tm = null;
+    bPlay.textContent = '▶ Abspielen';
+  };
+  bPlay.onclick = () => {
+    if (tm) return stop();
+    if (i >= s.length - 1) i = 0;
+    zeige();
+    bPlay.textContent = '❚❚ Pause';
+    tm = setInterval(() => {
+      if (i >= s.length - 1) return stop();
+      i++;
+      zeige();
+      if (i >= s.length - 1) stop();
+    }, 2200);
+  };
+  bWeiter.onclick = () => {
+    stop();
+    if (i < s.length - 1) i++;
+    zeige();
+  };
+  bVorn.onclick = () => {
+    stop();
+    i = 0;
+    zeige();
+  };
+  const w = h('div', { class: 'stepper' }, halter, cap, h('div', { class: 'knoepfe' }, bPlay, bWeiter, bVorn));
+  zeige();
+  return w;
+}
+
+export function erklaerungBox(e: Erklaerung): HTMLElement {
+  const box = (titel: string, inhalt: HTMLElement, cls = '') => h('div', { class: `ebox ${cls}` }, h('b', {}, titel), inhalt);
+  const d = h(
+    'section',
+    { class: 'erklaerung' },
+    h('h3', {}, 'Bild-Erklärung'),
+    stepper(e),
+    box('So liest du das Bild', h('ul', {}, ...e.lesen.map((x) => h('li', { html: x })))),
+    box('Ein Bild aus dem Alltag', h('p', { html: e.alltag })),
+    e.falle ? box('Typische Falle', h('p', { html: e.falle })) : null,
+    box('Für den Test', h('p', { html: e.test }), 'test'),
+  );
+  tiefstellen(d);
+  return d;
+}
