@@ -2,6 +2,7 @@
 import type { ErklEigen, ErklTexte, Erklaerung, Kapitel, Schritt, Task } from './types';
 import { bisSchicht, vorhandeneSchichten, type Schicht } from './draw/schichten';
 import { f, l, m, r, v } from './text';
+import { fehlendeFormeln, formelAus, formelZeile, istFormel } from './formel';
 
 const SCHICHT_TEXT: Record<Schicht, string> = {
   bauteil: 'Zuerst das Bauteil allein. Was ist es? Wo ist es gelagert oder befestigt?',
@@ -33,18 +34,37 @@ export function standardErklaerung(t: Task, k: ErklTexte, p: unknown): Erklaerun
   return { schritte, ...k };
 }
 
-/** Gibt jeder Aufgabe des Kapitels eine Erklärung. Eigene Texte fehlen? Dann die des Kapitels. */
-export function mitErklaerung(k: Kapitel): Kapitel {
-  k.aufgaben = k.aufgaben.map((t) => {
-    const eigene = t.erklaerung;
-    return {
-      ...t,
-      erklaerung: (p: unknown) => {
-        if (!eigene) return standardErklaerung(t, k.erkl, p);
-        const e = eigene(p);
-        return { ...k.erkl, ...e, lesen: e.lesen?.length ? e.lesen : k.erkl.lesen } as Erklaerung;
+/** Gibt jeder Aufgabe des Kapitels eine Erklärung. Eigene Texte fehlen? Dann die des Kapitels.
+ *  Rechenaufgaben bekommen zuerst die Formel ohne Zahlen (aus `formeln`, sonst aus dem Lösungsweg gezogen). */
+export function mitErklaerung(k: Kapitel, formeln: Record<string, string[]> = {}): Kapitel {
+  k.aufgaben = k.aufgaben.map((t0) => {
+    const eigene = t0.erklaerung;
+    const vorgabe = formeln[t0.id];
+    const fs = (p: unknown, loes: string[]) => {
+      const asks = t0.asks(p) as { kind?: string }[];
+      if (!asks.some((a) => !a.kind || a.kind === 'num')) return vorgabe ?? [];
+      return vorgabe ?? fehlendeFormeln(loes);
+    };
+    const t: Task = {
+      ...t0,
+      loesung: (p: unknown) => {
+        const L = t0.loesung(p);
+        const x = fs(p, L);
+        return x.length ? [formelZeile(x), ...L] : L;
       },
     };
+    t.erklaerung = (p: unknown) => {
+      if (!eigene) return standardErklaerung(t, k.erkl, p);
+      const e = eigene(p);
+      const L0 = t0.loesung(p);
+      const x0 = fs(p, L0);
+      const x = x0.length || vorgabe ? x0 : L0.filter(istFormel).map((z) => formelAus(z) ?? '').filter(Boolean);
+      const schritte = x.length && e.schritte.length
+        ? [e.schritte[0], { cap: formelZeile(x), bild: e.schritte[0].bild }, ...e.schritte.slice(1)]
+        : e.schritte;
+      return { ...k.erkl, ...e, schritte, lesen: e.lesen?.length ? e.lesen : k.erkl.lesen } as Erklaerung;
+    };
+    return t;
   });
   return k;
 }

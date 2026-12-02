@@ -5,6 +5,9 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+- [x] **Formel ohne Zahlen in jeder Rechenaufgabe** (erledigt 02.12.): Wunsch Elias. Zuoberst im Lösungsweg und als Schritt in der Bild-Erklärung steht «Formel ohne Zahlen: …». Formeln pro Aufgabe in `app/src/faecher/formeln.ts`, sonst aus dem Lösungsweg gezogen (`core/formel.ts`). Test `tests/formeln.test.ts`. Im Rad-Bild (Umfangskraft) steht kein «d : 2» mehr.
+- [ ] **Knopfzeile am Handy überlappt** (S, 02.12.): Bei offener Bild-Erklärung überlappen «Tipp 1 von 3» und «Bild-Erklärung schliessen» bei 390 px (z. B. physik/umfang u18). Knöpfe umbrechen lassen oder Text kürzen.
+- [ ] **Neue Aufgaben: Formel eintragen** (S, 02.12.): Wer eine Rechenaufgabe ohne reine Formelzeile baut, trägt sie in `faecher/formeln.ts` ein. Sonst schlägt `tests/formeln.test.ts` fehl oder die automatisch gezogene Formel ist ungenau.
 - [ ] **Bild `reihe`: Beschriftung sitzt auf den Zahnspitzen** (S, 02.12.): In `maschinen/uebersetzung/bilder.ts` steht die Zeile «z_i = …» nur 10 px über dem Kopfkreis. Bei grossen Rädern berührt das «=» die oberste Zahnspitze (u6, u8, u9, u26, u27). Abstand auf etwa 16 px erhöhen und danach alle Aufgaben mit `reihe` als Bild prüfen, damit oben nichts abgeschnitten wird.
 - [ ] **Unterrichtsaufnahmen: Tafelfotos fehlen** (S, 02.12.): Die Abschrift vom 02.12. hat sechs unklare Stellen, weil Zahlen und «von dem Rad auf das» ohne Skizze nicht zuzuordnen sind. Elias bitten, zu jeder Aufnahme ein Tafelfoto zu schicken. Liste der unklaren Stellen: privates Repo `notizen/2026-12-02-unterricht-uebersetzung-zwischenrad.md`.
 - [ ] **Geotol: Prüfbilder am Handy klein** (S, 30.11.): Die Messuhr-Bilder sind breit (Stativ neben dem Teil). Bei 390 px ist die Notiz unter dem Bild etwa 7 px hoch. Lupe hilft. Besser: Notiz grösser oder Bild schmaler.

@@ -1,6 +1,7 @@
 // Alle Fächer. Ein neues Fach = ein neuer Ordner + ein Eintrag hier.
 import type { Fach } from '../core/types';
 import { mitErklaerung } from '../core/erklaerung';
+import { FORMELN } from './formeln';
 import { BEGRIFFE } from './begriffe';
 import { KNOBEL_ROT } from './physik/knobel-rot/aufgaben';
 import { drehmoment } from './physik/drehmoment';
@@ -96,7 +97,7 @@ export const FAECHER: Fach[] = [
 // Jede Aufgabe bekommt eine Bild-Erklärung (eigene oder Standard aus Bild, Lösungsweg und Kapiteltexten).
 // Knobelaufgaben mit rotem Punkt in die Physik-Kapitel einreihen (vor der Bild-Erklärung)
 FAECHER.find((f) => f.id === 'physik')?.kapitel.forEach((k) => { if (KNOBEL_ROT[k.id]) k.aufgaben = [...k.aufgaben, ...KNOBEL_ROT[k.id]]; });
-FAECHER.forEach((f) => f.kapitel.forEach(mitErklaerung));
+FAECHER.forEach((f) => f.kapitel.forEach((k) => mitErklaerung(k, FORMELN[`${f.id}/${k.id}`])));
 // Fachwörter für die Karteikarten
 FAECHER.forEach((f) => f.kapitel.forEach((k) => { k.begriffe ??= BEGRIFFE[k.id]; }));
 
