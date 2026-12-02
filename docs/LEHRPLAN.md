@@ -44,7 +44,7 @@ Prüfungsstil: Qualifikationsnachweis (QN) = 5–7 Rechenaufgaben à 2 P mit Bil
 | 3 | Physik | QN Geradlinige gleichförmige Bewegung (v_f = n · P) | ja: `physik/bewegungen` |
 | 3 | Physik | QN Kräfte, Drehmoment und Hebelgesetz | ja: `physik/addieren`, `zerlegen`, `dreh` |
 | 3 | Elektrotechnik | QN Stromstärke, Stromdichte, Leitwert, Widerstand (R = ρ · l : A, Farbcode) | ja: `elektro/grundgroessen` (21 Aufgaben, seit 02.12.) |
-| 3 | Werkstofftechnik | QN Druckfestigkeit, Flächenpressung | fehlt (Festigkeitslehre rechnen) |
+| 3 | Werkstofftechnik | QN Druckfestigkeit, Flächenpressung | ja: `werkstoff/festigkeit` (22 Aufgaben, seit 02.12.) |
 | 3 | Maschinentechnik | Klausur 1 Wellen / Achsen (korrigiert, 16 Wissensfragen) | neu/#/maschinen/wellen (22 Aufgaben w1–w22) |
 | 3 | Maschinentechnik | Klausur 2 Lager (Kraftrichtung, Gleitlagerwerkstoffe, Wälzkörper, Lager im Schnitt mit Kräften, Bronze-Gleitlager vs. Rillenkugellager, Fest-/Loslager, Kegelrollenlager einstellen) | neu/#/maschinen/lagerarten (21 Aufgaben, seit 02.12.) |
 | 3 | Maschinentechnik | Klausur 3 Führungen (Kugelbüchse, Eigenschaften, Stick-Slip, Schmierung, Kugelgewindetrieb, hydrodynamisch/hydrostatisch, Schwalbenschwanz skizzieren) | neu/#/maschinen/fuehrungen (15 Aufgaben, seit 02.12.) |
@@ -61,7 +61,7 @@ Tafelbilder Lehrer 02.12.2026 (Physik): Lagerkräfte mit Drehpunkt B (l33), Dreh
 | Elektrotechnik | Grundgrössen (Strom, Ladung, AC/DC, Stromdichte, R = ρ · l : A, Leitwert, Farbcode; 02.12.), Masche, Reihenschaltung, Parallelschaltung (neu 26.11., Buch S. 50–51 als p19–p23 am 01.12.); Nachschlagen Elektro mit 41 Einträgen aus Fachkunde Elektrotechnik S. 46–61 (01.12.) | Relais, gemischt, Spannungsteiler, Brücke, Widerstand messen, Spannungsquelle, el. Energie und Kosten |
 | Mathematik | Biegen (neu) | Algebra, Trigonometrie, Geometrie, Funktionen |
 | Maschinentechnik | neu: Getriebearten (35 Aufgaben, inkl. Wellgetriebe, schaltbare Getriebe, kombiniertes Kupplungs-Getriebe, Getriebedarstellung, Planeten- und Differentialgetriebe seit 02.12.), Zahnräder: Masse berechnen (19 Aufgaben) und Zahnräder: Übersetzung und Getriebe (27 Aufgaben, inkl. Buch 4.6.2 und Unterrichtsstoff 02.12.: gleiche Welle, Stufen zählen, Kontrolle der Verhältnisse, Zwischenrad-Grösse), 25.11.; Wellen und Achsen (22 Aufgaben, 02.12.); Lager: Gleit- und Wälzlager (21 Aufgaben, 02.12.); Führungen (15 Aufgaben, 02.12.) | Verbindungen, Zahnrad-Getriebe, Federn |
-| Werkstofftechnik | neu 01.12., neues Fach `werkstoff`: Glühen und Härten (18 Aufgaben h1–h18), Vergüten und Oberflächenhärten (19 Aufgaben v1–v19), Korrosion und Schadensanalyse (31 Aufgaben k1–k31), Beanspruchung und zulässige Spannung (20 Aufgaben b1–b20), Nachschlagen mit 41 Einträgen; alt: Fe-C-Trainer, Festigkeitslehre Repetition | Fe-C-Diagramm (neu), Werkstoffarten, Normbezeichnungen, Härteprüfung; Festigkeitslehre rechnen (Zug, Druck, Abscherung, Flächenpressung) aus altem Artifact umziehen |
+| Werkstofftechnik | neu 01.12., neues Fach `werkstoff`: Glühen und Härten (18 Aufgaben h1–h18), Vergüten und Oberflächenhärten (19 Aufgaben v1–v19), Korrosion und Schadensanalyse (31 Aufgaben k1–k31), Beanspruchung und zulässige Spannung (20 Aufgaben b1–b20), Nachschlagen mit 41 Einträgen; alt: Fe-C-Trainer, Festigkeitslehre Repetition | Fe-C-Diagramm (neu), Werkstoffarten, Normbezeichnungen, Härteprüfung; Festigkeitslehre rechnen: erledigt 02.12. (`werkstoff/festigkeit`) |
 | Fertigungstechnik | nur auf Englisch: Drehverfahren, Arbeitsplan, n = v_c · 1000 : (π · d) in neu/#/englisch/fertigung (02.12.) | Spanen (v_c, n, f) auf Deutsch mit Tabellenbuch, Bohrertyp N/H/W, CNC, Messfehler |
 | Englisch | neu 02.12., Fach `englisch`: Production engineering (17 Aufgaben e1–e17: Wortschatz Verfahren, Halbzeuge, Drehen, Schnittdaten, Aufgabenstellung, Drehverfahren im Bild zuordnen, Drehzahl und gestreckte Länge auf Englisch, Arbeitsplan ordnen), Nachschlagen mit 8 Einträgen | Weitere Fachthemen auf Englisch (Maschinenelemente, Werkstoffe, Zeichnung), Sätze selbst schreiben |
 | Steuerungstechnik | – | Logik, Pneumatik-Symbole, Weg-Schritt-Diagramm |
@@ -96,7 +96,7 @@ Tafelbilder Lehrer 02.12.2026 (Physik): Lagerkräfte mit Drehpunkt B (l33), Dreh
 - [x] Maschinentechnik «Wellen und Achsen» (3. Sem., Klausur liegt vor, Antworten in eigenen Worten) – erledigt 02.12.
 - [x] Maschinentechnik «Lager» und «Führungen» (Klausuren 2 und 3, korrigiert) – erledigt 02.12.
 - [x] Elektrotechnik «Grundgrössen»: Stromstärke, Stromdichte, Leitwert, Widerstand, Farbcode – erledigt 02.12. (neu/#/elektro/grundgroessen)
-- [ ] Werkstofftechnik «Festigkeitslehre rechnen»: Druck, Flächenpressung, Zug, Abscherung, Sicherheit
+- [x] Werkstofftechnik «Festigkeitslehre rechnen»: Druck, Flächenpressung, Zug, Abscherung, Sicherheit – erledigt 02.12. (neu/#/werkstoff/festigkeit)
 - [ ] Mathe-Fach (Etappe 2): Gleichungen (x im Nenner!), Pythagoras, Winkelfunktionen, Flächen/Volumen, Zeit/Winkel umrechnen, Koordinaten — Aufgaben im Stil der QN
 - [ ] Maschinentechnik «Kegel» und «Niet- und Pressverbindungen» (Fügetemperatur)
 - [ ] Zeichnungstechnik «Zeichnungsgrundlagen»: Formate, Massstäbe, Linien, Normschrift

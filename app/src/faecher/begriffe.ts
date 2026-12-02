@@ -271,6 +271,15 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Opferanode', 'Unedleres Metall, das sich anstelle des Bauteils auflöst.'),
     b('Passivschicht', 'Dünne Schutzschicht, z. B. bei nichtrostendem Stahl.'),
   ],
+  festigkeit: [
+    b('Spannung σ', 'Kraft pro Fläche im Werkstoff: σ = F : S, in N/mm².'),
+    b('Sicherheitszahl ν', 'Wie oft die Grenzspannung grösser ist als die vorhandene: ν = R_e : σ.'),
+    b('Quetschgrenze σ_dF', 'Grenze für bleibende Verformung auf Druck. Bei zähem Stahl gleich R_e.'),
+    b('Flächenpressung p', 'Druck zwischen zwei Teilen, die aufeinanderliegen: p = F : A.'),
+    b('Projizierte Fläche', 'Schatten eines Zapfens im Lager: A = d · l.'),
+    b('Abscherung τ_a', 'Kraft quer zum Bauteil, wie eine Schere: τ_a = F : S.'),
+    b('Zweischnittig', 'Der Bolzen wird an zwei Stellen geschert, z. B. im Gabelkopf.'),
+  ],
   beanspruchung: [
     b('Zug', 'Kraft zieht das Bauteil auseinander.'),
     b('Druck', 'Kraft drückt das Bauteil zusammen.'),

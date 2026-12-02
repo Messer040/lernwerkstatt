@@ -1,0 +1,304 @@
+// Bilder für das Kapitel «Festigkeitslehre rechnen»: Zug, Druck, Flächenpressung, Abscherung.
+// Farben: Kräfte magenta (C.F), Masse blau (C.L), tragende Fläche orange (C.V), Resultat violett (C.R).
+// Jedes Bild kann die tragende Fläche hervorheben (hervor) und ein Resultat zeigen (ergebnis).
+import { C, blatt, el, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+
+const mitte = { 'text-anchor': 'middle' };
+const fett = { 'font-weight': 600 };
+const STAHL = { fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 };
+const FLAECHE = { fill: '#fde3cf', stroke: C.V, 'stroke-width': 3 };
+
+export interface Extra {
+  hervor?: boolean;
+  ergebnis?: string;
+  titel?: string;
+}
+
+function ergebnis(s: SVGSVGElement, y: number, t: string) {
+  const w = Math.min(620, 28 + t.length * 10.6);
+  s.append(el('rect', { x: 320 - w / 2, y: y - 24, width: w, height: 36, rx: 6, fill: '#f1ecfa', stroke: C.R, 'stroke-width': 1.4 }));
+  txt(s, 320, y + 1, t, { ...mitte, fill: C.R, ...fett, 'font-size': 19 });
+}
+const hoehe = (h: number, o: Extra) => (o.ergebnis ? h + 46 : h);
+const fertig = (s: SVGSVGElement, h: number, o: Extra) => {
+  if (o.ergebnis) ergebnis(s, h + 26, o.ergebnis);
+  return s;
+};
+function boden(s: SVGSVGElement, x1: number, x2: number, y: number) {
+  s.append(el('rect', { x: x1, y, width: x2 - x1, height: 18, fill: `url(#${s.getAttribute('data-mid')}hat)` }));
+  line(s, x1, y, x2, y, { 'stroke-width': 2 });
+}
+/** Kreisquerschnitt (voll oder Ring) mit Beschriftung. */
+function querschnitt(s: SVGSVGElement, cx: number, cy: number, R: number, o: { r?: number; label: string; hervor?: boolean; unter?: string }) {
+  const st = o.hervor ? FLAECHE : STAHL;
+  s.append(el('circle', { cx, cy, r: R, ...st }));
+  if (o.r) s.append(el('circle', { cx, cy, r: o.r, fill: '#fff', stroke: C.STAHLRAND, 'stroke-width': 1.4 }));
+  line(s, cx - R, cy, cx + R, cy, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+  txt(s, cx, o.r ? cy - R - 10 : cy - 10, o.label, { ...mitte, fill: C.L, ...fett, 'font-size': 18 });
+  txt(s, cx, cy + R + 22, o.unter ?? 'Querschnitt S', { ...mitte, 'font-size': 15, fill: o.hervor ? C.V : C.GRAU, ...(o.hervor ? fett : {}) });
+}
+
+// ---------------- Zug und Druck ----------------
+
+/** Rundstab mit Kraft an beiden Enden (Zug: nach aussen, Druck: nach innen) und Querschnitt darunter. */
+export function stab(o: Extra & { d: string; F: string; art: 'zug' | 'druck'; werk?: string; rohr?: { s: string; ri: number } }) {
+  const h = hoehe(320, o);
+  const s = blatt(h, o.titel ?? (o.art === 'zug' ? 'Stab auf Zug' : 'Stab auf Druck'));
+  const Y = 90, X1 = 210, X2 = 430;
+  if (o.werk) txt(s, 320, 36, o.werk, { ...mitte, 'font-size': 18 });
+  s.append(el('rect', { x: X1, y: Y - 22, width: X2 - X1, height: 44, rx: 3, ...STAHL }));
+  if (o.rohr) {
+    line(s, X1, Y - 14, X2, Y - 14, { stroke: C.STAHLRAND, 'stroke-dasharray': '6 4' });
+    line(s, X1, Y + 14, X2, Y + 14, { stroke: C.STAHLRAND, 'stroke-dasharray': '6 4' });
+  }
+  if (o.art === 'zug') {
+    kraft(s, X1 - 4, Y, X1 - 80, Y, 'F', X1 - 70, Y - 14, { 'font-size': 19 });
+    kraft(s, X2 + 4, Y, X2 + 80, Y, '', 0, 0);
+  } else {
+    kraft(s, X1 - 80, Y, X1 - 6, Y, 'F', X1 - 70, Y - 14, { 'font-size': 19 });
+    kraft(s, X2 + 80, Y, X2 + 6, Y, '', 0, 0);
+  }
+  txt(s, X2 + 6, Y + 40, o.F, { fill: C.F, ...fett, 'font-size': 19 });
+  // Schnitt
+  const cx = 320;
+  line(s, cx, Y - 34, cx, Y + 34, { stroke: C.V, 'stroke-width': 2, 'stroke-dasharray': '7 4' });
+  line(s, cx, Y + 36, cx, 172, { stroke: C.GRAU, 'stroke-dasharray': '3 4' });
+  querschnitt(s, cx, 226, 60, { r: o.rohr ? o.rohr.ri * 60 : undefined, label: o.d, hervor: o.hervor, unter: o.rohr ? `Ring, Wand ${o.rohr.s}` : undefined });
+  return fertig(s, 320, o);
+}
+
+/** Senkrechte Säule auf dem Boden, Druckkraft von oben. */
+export function saeule(o: Extra & { S: string; F: string }) {
+  const h = hoehe(300, o);
+  const s = blatt(h, o.titel ?? 'Säule auf Druck');
+  s.append(el('rect', { x: 250, y: 90, width: 90, height: 160, ...STAHL }));
+  s.append(el('rect', { x: 236, y: 80, width: 118, height: 12, ...STAHL }));
+  s.append(el('rect', { x: 236, y: 248, width: 118, height: 12, ...STAHL }));
+  boden(s, 160, 430, 260);
+  kraft(s, 295, 10, 295, 76, o.F, 312, 40, { 'font-size': 18 });
+  // Querschnitt rechts
+  line(s, 340, 170, 440, 170, { stroke: C.GRAU, 'stroke-dasharray': '3 4' });
+  s.append(el('rect', { x: 450, y: 130, width: 120, height: 80, ...(o.hervor ? FLAECHE : STAHL) }));
+  txt(s, 510, 176, o.S, { ...mitte, fill: C.L, ...fett, 'font-size': 17 });
+  txt(s, 510, 232, 'Querschnitt S', { ...mitte, 'font-size': 15, fill: o.hervor ? C.V : C.GRAU });
+  return fertig(s, 300, o);
+}
+
+/** Drahtseil: Last am Haken links, Querschnitt mit Litzen rechts. */
+export function seil(o: Extra & { litzen: number; draehte: number; d: string; F: string }) {
+  const h = hoehe(300, o);
+  const s = blatt(h, o.titel ?? 'Drahtseil');
+  // Seil mit Last
+  line(s, 140, 20, 140, 170, { stroke: '#6b7280', 'stroke-width': 8 });
+  s.append(el('rect', { x: 95, y: 170, width: 90, height: 60, rx: 4, fill: '#d7dbe2', stroke: C.INK, 'stroke-width': 1.4 }));
+  txt(s, 140, 206, 'Last', { ...mitte, 'font-size': 15 });
+  kraft(s, 140, 236, 140, 290, o.F, 154, 276, { 'font-size': 18 });
+  // Querschnitt
+  const cx = 420, cy = 140, Rl = 30, Ra = 66;
+  s.append(el('circle', { cx, cy, r: Ra + Rl + 6, fill: 'none', stroke: '#9aa3ad', 'stroke-dasharray': '4 4' }));
+  s.append(el('circle', { cx, cy, r: Ra - Rl - 2, fill: '#e9d6ac', stroke: '#8b7340' }));
+  for (let i = 0; i < o.litzen; i++) {
+    const w = (i / o.litzen) * 2 * Math.PI;
+    const x = cx + Ra * Math.cos(w), y = cy + Ra * Math.sin(w);
+    s.append(el('circle', { cx: x, cy: y, r: Rl, fill: o.hervor ? '#fde3cf' : '#eef1f4', stroke: o.hervor ? C.V : C.STAHLRAND, 'stroke-width': o.hervor ? 2 : 1.2 }));
+    const n = Math.min(o.draehte, 19);
+    for (let k = 0; k < n; k++) {
+      const rr = (Rl - 6) * Math.sqrt((k + 0.5) / n), a = k * 2.39996;
+      s.append(el('circle', { cx: x + rr * Math.cos(a), cy: y + rr * Math.sin(a), r: 3, fill: C.STAHLRAND }));
+    }
+  }
+  txt(s, cx, cy + Ra + Rl + 30, `${o.litzen} Litzen × ${o.draehte} Drähte, ${o.d}`, { ...mitte, fill: C.L, ...fett, 'font-size': 16 });
+  return fertig(s, 300, o);
+}
+
+/** Kettenglied: zwei tragende Querschnitte. */
+export function kette(o: Extra & { F: string; d: string }) {
+  const h = hoehe(360, o);
+  const s = blatt(h, o.titel ?? 'Rundstahlkette');
+  const glied = (cx: number, cy: number, w: number, hh: number, hervor: boolean) => {
+    s.append(el('rect', { x: cx - w / 2, y: cy - hh / 2, width: w, height: hh, rx: w / 2, fill: 'none', stroke: hervor ? C.V : C.STAHLRAND, 'stroke-width': 14 }));
+    s.append(el('rect', { x: cx - w / 2, y: cy - hh / 2, width: w, height: hh, rx: w / 2, fill: 'none', stroke: C.STAHL, 'stroke-width': 9 }));
+  };
+  // Haken oben
+  s.append(el('path', { d: 'M232,20 L268,20 L268,34 L232,34 Z', fill: C.GESTELL, stroke: C.INK }));
+  glied(250, 80, 40, 100, false);
+  glied(250, 170, 60, 120, !!o.hervor);
+  glied(250, 260, 40, 100, false);
+  kraft(s, 250, 312, 250, 356, o.F, 266, 344, { 'font-size': 18 });
+  line(s, 200, 170, 300, 170, { stroke: C.V, 'stroke-width': 2, 'stroke-dasharray': '7 4' });
+  line(s, 300, 170, 384, 170, { stroke: C.GRAU, 'stroke-dasharray': '3 4' });
+  [425, 525].forEach((x) => {
+    s.append(el('circle', { cx: x, cy: 170, r: 42, ...(o.hervor ? { fill: '#fde3cf', stroke: C.V, 'stroke-width': 3 } : STAHL) }));
+    txt(s, x, 176, o.d, { ...mitte, fill: C.L, ...fett, 'font-size': 15 });
+  });
+  txt(s, 475, 232, '2 Querschnitte tragen', { ...mitte, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU, ...fett });
+  return fertig(s, 360, o);
+}
+
+/** Gewindespindel einer Presse: Presskraft von oben, Kernquerschnitt. */
+export function spindel(o: Extra & { d: string; F: string }) {
+  const h = hoehe(300, o);
+  const s = blatt(h, o.titel ?? 'Gewindespindel');
+  s.append(el('rect', { x: 150, y: 40, width: 220, height: 26, rx: 4, fill: C.GESTELL, stroke: C.INK }));
+  s.append(el('rect', { x: 240, y: 66, width: 40, height: 170, ...STAHL }));
+  for (let y = 74; y < 230; y += 12) line(s, 240, y, 280, y + 6, { stroke: C.STAHLRAND });
+  s.append(el('rect', { x: 210, y: 236, width: 100, height: 18, rx: 3, ...STAHL }));
+  s.append(el('rect', { x: 200, y: 254, width: 120, height: 24, fill: '#e9d6ac', stroke: '#8b7340' }));
+  kraft(s, 330, 150, 330, 230, o.F, 340, 196, { 'font-size': 18 });
+  txt(s, 340, 220, '(Druck)', { 'font-size': 14, fill: C.F });
+  line(s, 280, 150, 420, 150, { stroke: C.GRAU, 'stroke-dasharray': '3 4' });
+  querschnitt(s, 490, 150, 50, { label: o.d, hervor: o.hervor, unter: 'Kernquerschnitt' });
+  return fertig(s, 300, o);
+}
+
+/** Maschine auf n Gummipuffern. */
+export function puffer(o: Extra & { n: number; d: string; F: string }) {
+  const h = hoehe(300, o);
+  const s = blatt(h, o.titel ?? 'Presse auf Gummi-Metall-Puffern');
+  s.append(el('rect', { x: 100, y: 60, width: 300, height: 120, rx: 6, fill: C.GESTELL, stroke: C.INK, 'stroke-width': 1.4 }));
+  txt(s, 250, 128, 'Presse', { ...mitte, ...fett, 'font-size': 18 });
+  [130, 330].forEach((x) => {
+    s.append(el('rect', { x, y: 180, width: 40, height: 30, rx: 4, fill: o.hervor ? '#fde3cf' : '#3b3f46', stroke: o.hervor ? C.V : C.INK, 'stroke-width': o.hervor ? 3 : 1 }));
+  });
+  boden(s, 80, 420, 210);
+  kraft(s, 250, 6, 250, 54, o.F, 264, 34, { 'font-size': 18 });
+  txt(s, 250, 256, `${o.n} Puffer (2 sichtbar)`, { ...mitte, 'font-size': 15, fill: C.GRAU });
+  querschnitt(s, 530, 130, 50, { label: o.d, hervor: o.hervor, unter: 'ein Puffer' });
+  return fertig(s, 300, o);
+}
+
+/** Sprödes Teil (Gusseisen) auf Druck: Lagerbock. */
+export function guss(o: Extra & { S: string; F: string }) {
+  const h = hoehe(280, o);
+  const s = blatt(h, o.titel ?? 'Lagerbock aus Gusseisen');
+  s.append(el('path', { d: 'M200,230 L230,90 L410,90 L440,230 Z', fill: '#b9bec7', stroke: C.INK, 'stroke-width': 1.6 }));
+  s.append(el('rect', { x: 180, y: 230, width: 280, height: 16, fill: '#b9bec7', stroke: C.INK }));
+  boden(s, 150, 490, 246);
+  kraft(s, 320, 16, 320, 84, o.F, 336, 50, { 'font-size': 18 });
+  line(s, 215, 170, 425, 170, { stroke: C.V, 'stroke-width': 2, 'stroke-dasharray': '7 4' });
+  txt(s, 520, 160, o.S, { ...mitte, fill: o.hervor ? C.V : C.L, ...fett, 'font-size': 17 });
+  txt(s, 520, 184, 'Querschnitt', { ...mitte, 'font-size': 15, fill: C.GRAU });
+  return fertig(s, 280, o);
+}
+
+// ---------------- Flächenpressung ----------------
+
+/** Fuss auf einer Unterlage: Vorderansicht und Draufsicht der Auflagefläche a × b. */
+export function auflage(o: Extra & { a: string; b: string; F: string }) {
+  const h = hoehe(300, o);
+  const s = blatt(h, o.titel ?? 'Maschinenfuss auf Betonsockel');
+  s.append(el('rect', { x: 110, y: 90, width: 150, height: 90, ...STAHL }));
+  s.append(el('rect', { x: 70, y: 180, width: 230, height: 70, fill: '#d6d3cc', stroke: '#7a766d', 'stroke-width': 1.4 }));
+  if (o.hervor) line(s, 110, 180, 260, 180, { stroke: C.V, 'stroke-width': 6 });
+  kraft(s, 185, 14, 185, 84, o.F, 200, 48, { 'font-size': 18 });
+  txt(s, 185, 276, 'Vorderansicht', { ...mitte, 'font-size': 15, fill: C.GRAU });
+  // Draufsicht der Auflagefläche
+  s.append(el('rect', { x: 390, y: 90, width: 170, height: 110, ...(o.hervor ? FLAECHE : { fill: '#eef1f4', stroke: C.STAHLRAND, 'stroke-width': 1.6 }) }));
+  massH(s, 390, 560, 230, o.a, 202);
+  massV(s, 90, 200, 590, o.b, 562);
+  txt(s, 475, 150, 'A = a · b', { ...mitte, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU, ...fett });
+  txt(s, 475, 276, 'Auflagefläche (von oben)', { ...mitte, 'font-size': 15, fill: C.GRAU });
+  return fertig(s, 300, o);
+}
+
+/** Stirnzapfen im Gleitlager: projizierte Fläche A = d · l. */
+export function zapfen(o: Extra & { d: string; l: string; F: string }) {
+  const h = hoehe(310, o);
+  const s = blatt(h, o.titel ?? 'Stirnzapfen im Gleitlager');
+  s.append(el('rect', { x: 60, y: 70, width: 200, height: 90, ...STAHL }));
+  s.append(el('rect', { x: 260, y: 85, width: 140, height: 60, ...STAHL }));
+  // Lagerschale unten
+  s.append(el('rect', { x: 260, y: 145, width: 140, height: 16, fill: '#d9a65a', stroke: '#8a5a1c', 'stroke-width': 1.4 }));
+  s.append(el('rect', { x: 250, y: 161, width: 160, height: 34, fill: C.GESTELL, stroke: C.INK }));
+  kraft(s, 330, 10, 330, 80, o.F, 346, 44, { 'font-size': 18 });
+  massH(s, 260, 400, 228, o.l, 196);
+  massV(s, 85, 145, 430, o.d, 402);
+  // projizierte Fläche
+  s.append(el('rect', { x: 470, y: 85, width: 130, height: 60, ...(o.hervor ? FLAECHE : { fill: '#eef1f4', stroke: C.STAHLRAND, 'stroke-width': 1.4 }) }));
+  txt(s, 535, 121, 'A = d · l', { ...mitte, ...fett, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU });
+  txt(s, 535, 172, 'projizierte Fläche', { ...mitte, 'font-size': 15, fill: C.GRAU });
+  return fertig(s, 310, o);
+}
+
+/** Prismenführung (V-Führung) von vorne. stufe 1: Normalkräfte auf die Flanken. */
+export function prisma(o: Extra & { alpha: number; F: string; b?: string; stufe?: number }) {
+  const h = hoehe(320, o);
+  const s = blatt(h, o.titel ?? 'Prismenführung (von vorne)');
+  const ax = 320, ay = 220, hv = 90;
+  const dx = hv * Math.tan(((o.alpha / 2) * Math.PI) / 180);
+  // Bett mit V-Nut
+  s.append(el('path', { d: `M100,${ay - hv} L${ax - dx},${ay - hv} L${ax},${ay} L${ax + dx},${ay - hv} L540,${ay - hv} L540,250 L100,250 Z`, fill: C.GESTELL, stroke: C.INK, 'stroke-width': 1.6 }));
+  // Schlitten mit V-Leiste
+  const sy = ay - hv - 70;
+  s.append(el('path', { d: `M150,${sy} L490,${sy} L490,${ay - hv - 4} L${ax + dx - 4},${ay - hv - 4} L${ax},${ay - 6} L${ax - dx + 4},${ay - hv - 4} L150,${ay - hv - 4} Z`, ...STAHL }));
+  if (o.hervor) {
+    line(s, ax - dx, ay - hv, ax, ay, { stroke: C.V, 'stroke-width': 6 });
+    line(s, ax + dx, ay - hv, ax, ay, { stroke: C.V, 'stroke-width': 6 });
+  }
+  kraft(s, ax, sy - 60, ax, sy - 4, o.F, ax + 14, sy - 30, { 'font-size': 18 });
+  // Winkel
+  txt(s, ax, ay + 30, `α = ${o.alpha}°`, { ...mitte, ...fett, 'font-size': 17, fill: '#fff' });
+  if ((o.stufe ?? 0) >= 1) {
+    // Normalkraft steht senkrecht auf der Flanke und drückt auf den Schlitten (nach oben, schräg)
+    const t = ((o.alpha / 2) * Math.PI) / 180; // Flanke gegen die Senkrechte
+    const nx = Math.cos(t), ny = Math.sin(t); // Einheitsnormale der linken Flanke, nach rechts oben
+    const mxL = ax - dx / 2, mxR = ax + dx / 2, my = ay - hv / 2, L = 64;
+    kraft(s, mxL - nx * L, my + ny * L, mxL - nx * 4, my + ny * 4, 'F_N', mxL - nx * L - 44, my + ny * L + 16, { 'font-size': 17 });
+    kraft(s, mxR + nx * L, my + ny * L, mxR + nx * 4, my + ny * 4, 'F_N', mxR + nx * L + 6, my + ny * L + 16, { 'font-size': 17 });
+  }
+  if (o.b) txt(s, ax, 280, o.b, { ...mitte, fill: C.L, ...fett, 'font-size': 16 });
+  return fertig(s, 320, o);
+}
+
+/** Schraubenkopf auf Holz, ohne und mit Unterlegscheibe. */
+export function scheibe(o: Extra = {}) {
+  const h = hoehe(250, o);
+  const s = blatt(h, o.titel ?? 'Schraube auf Holz');
+  const teil = (cx: number, mit: boolean, name: string) => {
+    s.append(el('rect', { x: cx - 110, y: 130, width: 220, height: 70, fill: '#e8c98f', stroke: '#8b6a32', 'stroke-width': 1.4 }));
+    s.append(el('rect', { x: cx - 8, y: 70, width: 16, height: 120, ...STAHL }));
+    if (mit) s.append(el('rect', { x: cx - 54, y: 118, width: 108, height: 12, rx: 2, ...STAHL }));
+    s.append(el('rect', { x: cx - 26, y: mit ? 94 : 106, width: 52, height: 24, rx: 3, ...STAHL }));
+    const w = mit ? 54 : 26;
+    if (o.hervor) line(s, cx - w, 130, cx + w, 130, { stroke: C.V, 'stroke-width': 6 });
+    kraft(s, cx, 20, cx, mit ? 88 : 100, 'F', cx + 12, 50, { 'font-size': 18 });
+    txt(s, cx, 226, name, { ...mitte, 'font-size': 16, ...fett });
+  };
+  teil(170, false, 'ohne Scheibe');
+  teil(470, true, 'mit Scheibe');
+  return fertig(s, 250, o);
+}
+
+// ---------------- Abscherung ----------------
+
+/** Bolzenverbindung: einschnittig (2 Laschen) oder zweischnittig (Gabel). Scherflächen orange. */
+export function bolzen(o: Extra & { schnitte: 1 | 2; d: string; F: string; zeigeSchnitte?: boolean }) {
+  const h = hoehe(280, o);
+  const s = blatt(h, o.titel ?? (o.schnitte === 1 ? 'Laschen mit Bolzen' : 'Gabelkopf mit Bolzen'));
+  const PX = 300, PW = 40;
+  const platte = (x: number, y: number, w: number, hh: number) => s.append(el('rect', { x, y, width: w, height: hh, fill: '#d7dbe2', stroke: C.INK, 'stroke-width': 1.4 }));
+  let ebenen: number[];
+  if (o.schnitte === 1) {
+    platte(120, 90, 260, 34);
+    platte(240, 124, 260, 34);
+    ebenen = [124];
+    kraft(s, 116, 107, 30, 107, 'F', 40, 96, { 'font-size': 18 });
+    kraft(s, 504, 141, 600, 141, o.F, 520, 174, { 'font-size': 18 });
+  } else {
+    platte(120, 70, 280, 34);
+    platte(120, 156, 280, 34);
+    platte(96, 70, 24, 120);
+    platte(240, 104, 300, 52);
+    ebenen = [104, 156];
+    kraft(s, 92, 130, 20, 130, 'F', 26, 118, { 'font-size': 18 });
+    kraft(s, 544, 130, 620, 130, o.F, 548, 116, { 'font-size': 18 });
+  }
+  const y0 = o.schnitte === 1 ? 72 : 52, y1 = o.schnitte === 1 ? 176 : 208;
+  s.append(el('rect', { x: PX, y: y0, width: PW, height: y1 - y0, rx: 4, ...STAHL }));
+  if (o.zeigeSchnitte || o.hervor) {
+    ebenen.forEach((y) => line(s, PX - 14, y, PX + PW + 14, y, { stroke: C.V, 'stroke-width': 4, 'stroke-dasharray': '8 4' }));
+    txt(s, PX + PW + 20, y1 + 30, `${o.schnitte} Scherfläche${o.schnitte === 2 ? 'n' : ''}`, { ...fett, fill: C.V, 'font-size': 16 });
+  }
+  txt(s, PX + PW / 2, y1 + 30, o.d, { ...mitte, fill: C.L, ...fett, 'font-size': 17 });
+  return fertig(s, 280, o);
+}

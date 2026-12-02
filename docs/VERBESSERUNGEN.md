@@ -52,6 +52,8 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Wichtig
 
+- [ ] **Festigkeit: Prismenführung und Abscherung mit Buch prüfen** (S, 02.12.): f15 rechnet F_N = F : (2 · sin(α : 2)) (physikalisch richtig, aber nicht aus Elias' Unterlagen). Abscherung f18–f22 ohne Buchseiten geschrieben, τ_a zul steht im Aufgabentext. Falls die Schule anders rechnet (z. B. nur F : 2 bei 90°), angleichen. Buchseiten zu Abscherung erbitten («ergänzen»).
+- [ ] **Festigkeit: breite Bilder `bolzen`** (S, 02.12.): Kräfte laufen fast über das ganze Blatt. Am Handy ist die Schrift dort nur etwa 10 px. Pfeile kürzer zeichnen.
 - [ ] **Bild-Erklärung im Prüfungsstil für alle Kapitel** (L, 02.12., Elias: «muss wirklich sehr ausgebaut sein, Schritt für Schritt wie an Prüfungen»): Vorbild `elektro/grundgroessen` (Gegeben/Gesucht → Formel → Umstellen → Einsetzen mit Einheiten → Resultat → Kontrolle, Bild baut sich mit auf). Ältere Kapitel mit Standard-Erklärung nach und nach umbauen. Bei neuen Kapiteln Pflicht.
 - [ ] **Schrift in alten Bildern zu klein für den Stepper** (M, 02.12.): Viele Kapitel zeichnen mit 12–14 px. Nach dem Zuschneiden am Handy oft nur 7–9 px. Neue Bilder mit 15–21 px zeichnen (wie Grundgrössen), alte schrittweise anheben.
 - [ ] **Grundgrössen: ρ Aluminium prüfen** (S, 02.12.): Kapitel rechnet mit ρ_Al = 0,028 und ρ_Konstantan = 0,49 Ω · mm²/m (steht im Aufgabentext). Mit Elias' Tabellenbuch vergleichen (je nach Buch 0,0278 bis 0,0286).

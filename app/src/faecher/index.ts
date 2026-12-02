@@ -41,6 +41,7 @@ import { gluehenHaerten } from './werkstoff/gluehen-haerten';
 import { vergueten } from './werkstoff/vergueten';
 import { korrosion } from './werkstoff/korrosion';
 import { beanspruchung } from './werkstoff/beanspruchung';
+import { festigkeit } from './werkstoff/festigkeit';
 import { WISSEN as WISSEN_WERKSTOFF } from './werkstoff/wissen';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
@@ -75,9 +76,9 @@ export const FAECHER: Fach[] = [
   {
     id: 'werkstoff',
     title: 'Werkstofftechnik',
-    kurz: 'Wärmebehandlung, Korrosion, Beanspruchung und zulässige Spannung',
-    kapitel: [gluehenHaerten, vergueten, korrosion, beanspruchung],
-    geplant: ['Eisen-Kohlenstoff-Diagramm', 'Werkstoffbezeichnungen (Stahl, Guss)', 'Festigkeitslehre: Zug, Druck, Abscherung rechnen', 'Werkstoffprüfung, Härteprüfung'],
+    kurz: 'Wärmebehandlung, Korrosion, Beanspruchung, Festigkeitslehre rechnen',
+    kapitel: [gluehenHaerten, vergueten, korrosion, beanspruchung, festigkeit],
+    geplant: ['Eisen-Kohlenstoff-Diagramm', 'Werkstoffbezeichnungen (Stahl, Guss)', 'Werkstoffprüfung, Härteprüfung'],
     wissen: WISSEN_WERKSTOFF,
   },
   {
