@@ -155,6 +155,10 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Selbsthemmung', 'Das Getriebe lässt sich von der Abtriebsseite nicht zurückdrehen.'),
     b('Geradverzahnung', 'Zähne parallel zur Achse. Einfach, aber lauter.'),
     b('Schrägverzahnung', 'Zähne schräg zur Achse. Leiser, erzeugt aber eine Axialkraft.'),
+    b('Wellgetriebe (Harmonic Drive)', 'Getriebe mit elastischem Zahnring. Sehr grosse Übersetzung in einer Stufe, spielfrei.'),
+    b('Wellengenerator', 'Elliptische Scheibe mit dünnem Kugellager auf der Antriebswelle. Verformt den Flexspline.'),
+    b('Flexspline', 'Dünnwandiger, elastischer Topf mit Aussenverzahnung. Treibt beim Wellgetriebe meist ab.'),
+    b('Circular Spline', 'Starrer Ring mit Innenverzahnung, 2 Zähne mehr als der Flexspline. Meist fest im Gehäuse.'),
   ],
   zahnrad: [
     b('Modul m', 'Grösse der Zähne in mm: m = d : z = p : π. Räder im Eingriff haben denselben Modul.'),

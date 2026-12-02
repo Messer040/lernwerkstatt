@@ -37,6 +37,7 @@ import { WISSEN as WISSEN_WERKSTOFF } from './werkstoff/wissen';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
 import { WISSEN as WISSEN_PHYSIK } from './physik/wissen';
+import { WISSEN as WISSEN_MASCHINEN } from './maschinen/wissen';
 
 export const FAECHER: Fach[] = [
   {
@@ -59,6 +60,7 @@ export const FAECHER: Fach[] = [
     title: 'Maschinentechnik',
     kurz: 'Zahnräder, Getriebearten, Übersetzung',
     kapitel: [getriebearten, zahnrad, uebersetzung],
+    wissen: WISSEN_MASCHINEN,
   },
   {
     id: 'werkstoff',

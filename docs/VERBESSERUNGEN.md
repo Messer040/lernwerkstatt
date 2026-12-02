@@ -42,6 +42,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Wichtig
 
+- [ ] **Wellgetriebe: Begriffe der Schule prüfen** (S, 02.12.): Die App sagt Wellengenerator, Flexspline, Circular Spline (Herstellerbegriffe). Elias fragen, ob das Buch andere Wörter nutzt (z. B. «Spannungswellengetriebe»). Herkunft des Bilds unbekannt.
 - [ ] **Karteikarten: Fachwörter mit Büchern abgleichen und ausbauen** (M, 02.12.): `faecher/begriffe.ts` hat 2–13 Fachwörter pro Kapitel, in eigenen Worten nach Skill lehrmittel-formulierungen. Wenig bei Ketten, Knobel, Masche, GPS vertieft. Neue Begriffe aus Unterlagen («ergänzen») immer auch hier eintragen.
 - [ ] **Karteikarten pro Fach** (S, 02.12.): Idee: alle Karten eines Fachs gemischt (z. B. vor einer Prüfung).
 
