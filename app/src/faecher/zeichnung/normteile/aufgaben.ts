@@ -1,0 +1,121 @@
+// Kapitel «Normteile und Formelemente» (umgezogen aus zeichnung/ Kapitel ME, me1–me7, 03.12.2026).
+// Normnummern: entweder bei allen Antworten einer Frage oder bei keiner (Regel Elias 24.11.).
+import { task, type Task } from '../../../core/types';
+import { mische, wahl } from '../gps-grundsaetze/aufgaben';
+import { formelemente, schrauben } from './bilder';
+
+const o = () => [...Array(9)].map(() => mische(5));
+
+export const AUFGABEN: Task[] = [
+  task({
+    id: 'nt1', karte: 'schrauben', stufe: 1, familie: 'bild', title: 'Welche Schraube ist das?', src: 'alt me1',
+    gen: () => ({ o: o() }),
+    draw: () => schrauben(),
+    text: () => 'Ordne Norm und Einsatz zu. Lieferanten in der Schweiz sind zum Beispiel Bossard, Würth, SFS oder Hoffmann (Kataloge mit Normnummern).',
+    asks: (p) => [
+      wahl('1 Zylinderkopf mit Innensechskant', p.o[0], 'ISO 4762: Kopf kann versenkt werden', [['DIN 444: für gelenkige Verbindungen', 'Das ist die Augenschraube (4).'], ['DIN 97: für Holz, Kopf bündig', 'Das ist die Senkholzschraube (5).']]),
+      wahl('2 Gewindestift mit Zapfen', p.o[1], 'ISO 7435: Zapfen greift in Nut oder Bohrung', [['ISO 4762: Kopf kann versenkt werden', 'Ein Gewindestift hat keinen Kopf.'], ['DIN 7513: schneidet sein Gewinde selbst', 'Das ist die Schneidschraube (7).']]),
+      wahl('3 Pass-Schulterschraube', p.o[2], 'ISO 7379: Bund als Achse für Hebel', [['ISO 7049: formt Gewinde in Blech', 'Das ist die Blechschraube (6).'], ['DIN 444: für gelenkige Verbindungen', 'Das ist die Augenschraube.']]),
+      wahl('4 Augenschraube', p.o[3], 'DIN 444: für gelenkige Verbindungen', [['DIN 97: für Holz, Kopf bündig', 'Holzschrauben haben eine Spitze, kein Auge.'], ['ISO 7379: Bund als Achse für Hebel', 'Das ist die Pass-Schulterschraube.']]),
+      wahl('5 Senkholzschraube', p.o[4], 'DIN 97: für Holz, Kopf bündig', [['ISO 7049: formt Gewinde in Blech', 'Blechschrauben haben einen Zylinderkopf.'], ['DIN 7500: furcht Gewinde spanlos', 'Das ist die Dreikantschraube.']]),
+      wahl('6 Zylinderblechschraube', p.o[5], 'ISO 7049: formt Gewinde in Blech', [['DIN 7513: schneidet sein Gewinde selbst', 'Schneidschrauben haben eine Schneidnut.'], ['ISO 4762: Kopf kann versenkt werden', 'Diese Schraube hat ein metrisches Gewinde.']]),
+      wahl('7 Schneidschraube mit Schneidnut', p.o[6], 'DIN 7513: schneidet sein Gewinde selbst', [['DIN 7500: furcht Gewinde spanlos', 'Furchen ist spanlos (Dreikant). Die Schneidnut spant.'], ['ISO 7049: formt Gewinde in Blech', 'Blechschrauben haben keine Schneidnut.']]),
+      wahl('8 Dreikantschraube', p.o[7], 'DIN 7500: furcht Gewinde spanlos', [['DIN 7513: schneidet sein Gewinde selbst', 'Die Dreikantschraube spant nicht, sie formt.'], ['DIN 97: für Holz, Kopf bündig', 'Das ist die Holzschraube.']]),
+    ],
+    tipps: () => ['Zuerst den Kopf ansehen: Innensechskant, Auge, Senkkopf, kein Kopf.', 'Dann die Spitze: Holz- und Blechschrauben haben eine Spitze.', 'Schneidnut = spanend. Dreikant = spanlos geformt.'],
+    loesung: () => ['1 ISO 4762, 2 ISO 7435, 3 ISO 7379, 4 DIN 444, 5 DIN 97, 6 ISO 7049, 7 DIN 7513, 8 DIN 7500.'],
+  }),
+
+  task({
+    id: 'nt2', karte: 'muttern', stufe: 1, familie: 'begruenden', title: 'Muttern und Scheiben', src: 'alt me2',
+    gen: () => ({ o: o() }),
+    text: () => 'Welche Mutter oder Scheibe passt zur Aufgabe?',
+    asks: (p) => [
+      wahl('a) Gewindeende abdecken, Verletzungen vermeiden', p.o[0], 'Hutmutter', [['Kronenmutter', 'Die Kronenmutter sichert mit Splint, deckt aber nicht ab.'], ['Nutmutter', 'Nutmuttern sitzen auf Wellen für Lager.']]),
+      wahl('b) Wälzlager auf der Welle axial festsetzen', p.o[1], 'Nutmutter mit Sicherungsblech', [['Hutmutter mit Scheibe', 'Die Hutmutter deckt nur ab.'], ['Rändelmutter mit Scheibe', 'Von Hand angezogen hält sie kein Lager.']]),
+      wahl('c) Von Hand ohne Werkzeug anziehen', p.o[2], 'Rändelmutter', [['Kronenmutter', 'Dafür braucht man einen Schlüssel.'], ['Schweissmutter', 'Die wird angeschweisst.']]),
+      wahl('d) Gewinde an ein zu dünnes Blech bringen', p.o[3], 'Schweissmutter', [['Sicherungsmutter', 'Die braucht trotzdem ein Gegenstück.'], ['Kronenmutter', 'Die ist für Splintsicherung.']]),
+      wahl('e) Flach, mit Zweilochschlüssel, oft versenkt', p.o[4], 'Schlitzmutter', [['Hutmutter', 'Die ist hoch und geschlossen.'], ['Rändelmutter', 'Die dreht man von Hand.']]),
+      wahl('f) Die Spannscheibe dient …', p.o[5], 'zum Ausgleich von Setzverlusten', [['zur Sicherung mit einer Lasche', 'Das ist ein Sicherungsblech.'], ['zum Verteilen der Pressung', 'Das macht eine grosse flache Scheibe.']]),
+    ],
+    tipps: () => ['Hut = deckt ab. Rändel = Finger. Nut = Hakenschlüssel auf der Welle.', 'Schweissmutter: Buckel werden aufgeschweisst.', 'Spannscheibe ist gewölbt und federt nach.'],
+    loesung: () => ['a) Hutmutter. b) Nutmutter mit Sicherungsblech. c) Rändelmutter. d) Schweissmutter. e) Schlitzmutter. f) Spannscheibe: federt nach, Vorspannkraft bleibt.'],
+  }),
+
+  task({
+    id: 'nt3', karte: 'muttern', stufe: 2, familie: 'rechnen', title: 'Schraubensicherungen', src: 'alt me3',
+    gen: () => ({ o: o() }),
+    text: () => 'Schraubensicherungen verhindern das selbständige Losdrehen. Bis etwa wie viel °C halten anaerobe Klebstoffe (chemische Sicherung)?',
+    asks: (p) => [
+      { k: 'a) Grenze Klebstoff', unit: '°C', v: 200, tol: 0.15 },
+      wahl('b) Mutter mit Kunststoffring: Grenze?', p.o[0], 'etwa 80 °C', [['etwa 500 °C', 'Kunststoff wird viel früher weich.'], ['keine Grenze', 'Der Kunststoff erweicht bei Wärme.']]),
+      wahl('c) «Anaerob» heisst', p.o[1], 'härtet ohne Luft im Spalt', [['härtet an der Luft', 'Gerade umgekehrt.'], ['härtet nur mit Wärme', 'Im engen Gewindespalt ohne Luft reicht.']]),
+      wahl('d) Sperrzahnschraube: Bedingung?', p.o[2], 'Werkstück weicher als die Zähne', [['Werkstück gehärtet', 'Dann können sich die Zähne nicht eindrücken.'], ['nur bei Holz', 'Sie ist für Metall gedacht.']]),
+      wahl('e) Drahtsicherung wählt man …', p.o[3], 'für nahe Schraubenköpfe', [['für Holzschrauben', 'Holzschrauben sichert man nicht mit Draht.'], ['bei Kunststoffteilen', 'Draht braucht Bohrungen in den Köpfen.']]),
+    ],
+    fehler: () => [{ ask: 0, v: 80, msg: '80 °C gilt für Muttern mit Kunststoffring. Anaerobe Klebstoffe halten mehr.' }],
+    tipps: () => ['Kunststoff hält wenig Wärme aus.', 'Klebstoff härtet im Gewindespalt, wo keine Luft ist.', 'Ein Draht verbindet mehrere Köpfe gegeneinander.'],
+    loesung: () => ['a) etwa 200 °C. Achtung: Viele Lacke erweichen durch diese Klebstoffe.', 'b) etwa 80 °C, darüber Ganzmetallmuttern. c) härtet unter Luftabschluss. d) Werkstück weicher als die Zähne. e) nahe Schrauben, z. B. Fahrzeugbau.'],
+  }),
+
+  task({
+    id: 'nt4', karte: 'elemente', stufe: 1, familie: 'begruenden', title: 'Welches Element erfüllt die Funktion?', src: 'alt me4',
+    gen: () => ({ o: o() }),
+    text: () => 'Wähle das passende Maschinenelement.',
+    asks: (p) => [
+      wahl('a) Zwei fluchtende Wellen fest verbinden', p.o[0], 'feste Kupplung', [['Kreuzgelenk', 'Das ist für Wellen unter einem Winkel.'], ['Schwingungsdämpfer', 'Der dämpft, verbindet aber nicht starr.']]),
+      wahl('b) Zwei Wellen unter einem Winkel verbinden', p.o[1], 'Kreuzgelenk', [['feste Kupplung', 'Die gleicht keinen Winkel aus.'], ['O-Ring', 'Der dichtet nur.']]),
+      wahl('c) Bohrer in einer Vorrichtung genau führen', p.o[2], 'Bohrbuchse', [['Gleitlager', 'Ein Gleitlager trägt eine Welle.'], ['Spannelement', 'Das klemmt eine Nabe.']]),
+      wahl('d) Drehende Welle gegen Öl abdichten', p.o[3], 'Radial-Wellendichtring', [['O-Ring statisch', 'Statisch heisst: ohne Bewegung.'], ['Gelenkkopf', 'Der dichtet nicht.']]),
+      wahl('e) Ruhende Fuge Deckel/Gehäuse abdichten', p.o[4], 'O-Ring in einer Nut', [['Radial-Wellendichtring', 'Der ist für drehende Wellen.'], ['Linearkugellager', 'Das führt, dichtet aber nicht.']]),
+      wahl('f) Nabe ohne Passfeder auf der Welle befestigen', p.o[5], 'Spannelement (Spannsatz)', [['Rollenkette', 'Sie überträgt Kraft zwischen Rädern.'], ['Kugelgelenk', 'Es verbindet gelenkig.']]),
+      wahl('g) Wagen auf einer runden Welle längs verschieben', p.o[6], 'Linearkugellager', [['Stehlagergehäuse', 'Das trägt eine drehende Welle.'], ['Radial-Wälzlager', 'Das ist für Drehung, nicht für Längsbewegung.']]),
+      wahl('h) Kolbenstange gelenkig anschliessen', p.o[7], 'Gelenkkopf', [['Hutmutter', 'Sie deckt nur ein Gewinde ab.'], ['Bohrbuchse', 'Sie führt einen Bohrer.']]),
+    ],
+    tipps: () => ['Kupplung = Wellen verbinden. Gelenk = mit Winkel.', 'Dichtung: drehend → Wellendichtring, ruhend → O-Ring.', 'Längs verschieben → Linearführung.'],
+    loesung: () => ['a) feste Kupplung. b) Kreuzgelenk. c) Bohrbuchse. d) Radial-Wellendichtring. e) O-Ring in Nut. f) Spannsatz. g) Linearkugellager. h) Gelenkkopf.'],
+  }),
+
+  task({
+    id: 'nt5', karte: 'muttern', stufe: 2, familie: 'fehler', title: 'Fehler finden: Ofentür', src: 'alt me5',
+    gen: () => ({ o: o() }),
+    text: () => 'Ein Kollege konstruiert eine Ofentür (Betriebstemperatur 150 °C). Er sichert die Scharnierschrauben mit Muttern mit Kunststoffring und lackiert sie danach.',
+    asks: (p) => [
+      wahl('a) Was ist das Problem?', p.o[0], 'Kunststoffring hält nur bis etwa 80 °C', [['Die Muttern sind zu gross', 'Die Grösse ist nicht das Problem.'], ['Lack ist auf Muttern verboten', 'Lack ist erlaubt, aber nicht das Hauptproblem.']]),
+      wahl('b) Bessere Lösung?', p.o[1], 'Ganzmetall-Sicherungsmutter', [['Rändelmutter', 'Sie sichert nicht.'], ['Hutmutter', 'Sie deckt nur ab.']]),
+    ],
+    tipps: () => ['Wie warm wird es an der Tür?', 'Was passiert mit Kunststoff bei 150 °C?', 'Es gibt Sicherungsmuttern ganz aus Stahl.'],
+    loesung: () => ['a) Bei 150 °C verliert der Kunststoffring seine Klemmwirkung.', 'b) Ganzmetall-Sicherungsmutter (Klemmteil aus Stahl).'],
+  }),
+
+  task({
+    id: 'nt6', karte: 'elemente', stufe: 2, familie: 'umgekehrt', title: 'Ich brauche … welches Teil?', src: 'alt me6',
+    gen: () => ({ o: o() }),
+    text: () => 'Lies die Anforderung und wähle die Lösung.',
+    asks: (p) => [
+      wahl('a) Ein Hebel soll sich um eine Schraube drehen, ohne das Gewinde abzunützen.', p.o[0], 'Pass-Schulterschraube', [['Gewindestift', 'Der hat keinen glatten Bund.'], ['Senkholzschraube', 'Die ist für Holz.']]),
+      wahl('b) In 1 mm Blech soll eine Schraube ohne Mutter halten.', p.o[1], 'Blechschraube', [['Zylinderschraube', 'Sie braucht ein Gewinde oder eine Mutter.'], ['Augenschraube', 'Sie ist für Gelenke.']]),
+      wahl('c) Ein Lager soll auf einer Welle axial gesichert werden.', p.o[2], 'Nutmutter oder Sicherungsring', [['Hutmutter oder Rändelmutter', 'Beide halten kein Lager fest.'], ['Schweissmutter oder Senkschraube', 'Beide passen nicht auf eine Welle.']]),
+    ],
+    tipps: () => ['Gelenk um eine Schraube: ein glatter Bund trägt.', 'Dünnes Blech: Die Schraube formt das Gewinde selbst.', 'Lager axial: auf der Welle anschlagen.'],
+    loesung: () => ['a) Pass-Schulterschraube: Der Hebel dreht auf dem Bund. b) Blechschraube. c) Nutmutter mit Sicherungsblech oder Sicherungsring für Wellen.'],
+  }),
+
+  task({
+    id: 'nt7', karte: 'formelemente', stufe: 2, familie: 'rechnen', title: 'Formelemente an Werkstücken', src: 'alt me7',
+    gen: () => ({ o: o() }),
+    draw: () => formelemente(),
+    text: () => 'Formelemente sind genormte Formen an Werkstücken: Zentrierbohrung, Freistich, Durchgangs- und Gewindebohrung, Anfräsung, Senkung, T-Nut.',
+    asks: (p) => [
+      wahl('a) Zentrierbohrung dient …', p.o[0], 'zum Spannen zwischen Spitzen', [['zum Befestigen mit Schrauben', 'Dafür gibt es Gewindebohrungen.'], ['als Schmierloch', 'Sie nimmt die Körnerspitze auf.']]),
+      wahl('b) Freistich am Wellenabsatz dient …', p.o[1], 'als Werkzeugauslauf und Anlage', [['zur Gewichtsersparnis', 'Dafür ist er viel zu klein.'], ['als Schmiernut', 'Er gibt dem Schleifscheibenrand Platz.']]),
+      { k: 'c) Kernlochbohrer für M8', unit: 'mm', v: 6.8, d: 1, tol: 0.005 },
+      { k: 'd) Durchgangsbohrung M8, Reihe mittel', unit: 'mm', v: 9, d: 1, tol: 0.005 },
+      wahl('e) Anfräsung an einem Gussteil dient …', p.o[2], 'als ebene Auflage für den Kopf', [['als Dichtnut', 'Dichtnuten sind schmal und tief.'], ['als Freistich', 'Freistiche gibt es an Absätzen.']]),
+      wahl('f) T-Nuten findet man …', p.o[3], 'auf Maschinentischen zum Spannen', [['an Wellen für Passfedern', 'Das sind Passfedernuten.'], ['in Rohren', 'Rohre haben keine T-Nuten.']]),
+    ],
+    fehler: () => [{ ask: 2, v: 8, msg: 'Das Kernloch ist kleiner als der Nenndurchmesser: d − P = 8 − 1,25 ≈ 6,8 mm.' }, { ask: 3, v: 8.4, msg: '8,4 mm ist die Reihe fein. Mittel ist 9 mm, grob 10 mm.' }],
+    tipps: () => ['Kernloch ≈ d − P (Steigung).', 'Durchgangsbohrung M8: fein 8,4, mittel 9, grob 10.', 'Zentrierbohrung: 60°-Senkung für die Körnerspitze.'],
+    loesung: () => ['a) Spannen zwischen Spitzen beim Drehen und Schleifen. b) Werkzeugauslauf, damit das Gegenstück plan anliegt.', 'c) 8 − 1,25 = 6,75 → Bohrer <b>6,8 mm</b>. d) Reihe mittel: <b>9 mm</b>.', 'e) Ebene Auflage auf der rauen Gussfläche. f) Maschinentische, für T-Nutenschrauben.'],
+  }),
+];

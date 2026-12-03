@@ -218,6 +218,12 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'Unbelastet: U2 = U · R2 : (R1 + R2). Belastet: zuerst R2 ‖ RL, dann gleich rechnen. U2L ist immer kleiner als U2.',
   },
   // ---------------- Zeichnungstechnik ----------------
+  normteile: {
+    lesen: ['Kleine Zeichnungen mit Nummern: die Teile, nach denen gefragt wird.', 'Schraffur: geschnittenes Material.'],
+    alltag: 'Wie im Baumarkt: Für jede Aufgabe gibt es die passende Schraube. Im Katalog findest du sie über die Normnummer.',
+    falle: 'Kunststoff-Sicherungsmuttern bei hoher Temperatur oder Holz- und Blechschrauben verwechseln.',
+    test: 'Normnummer und Funktion zusammen lernen. Drehende Welle: Wellendichtring, ruhende Fuge: O-Ring.',
+  },
   flzeichnung: {
     lesen: ['Ganze Teilzeichnung auf A4 mit Schriftfeld (Normschrift).', 'Toleranzrahmen mit Pfeil auf das tolerierte Element.', 'Schwarzes Dreieck mit Buchstabe: Bezug.', 'Blaue Nummern: Rahmen, die du prüfen sollst. Antippen vergrössert das Bild.'],
     alltag: 'Wie eine Bauanleitung mit Prüfstempeln: Jeder Rahmen sagt, was der Prüfer messen muss und woran.',

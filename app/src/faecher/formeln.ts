@@ -506,6 +506,10 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     t10: ['GK = h · tan α', 'tan α = t : h'],
     t11: ['GK = h · tan α'],
   },
+  'zeichnung/normteile': {
+    nt3: [],
+    nt7: ['D_Kern ≈ d − P'],
+  },
   'zeichnung/flzeichnung': {
     fz8: ['e ≤ t : 2'],
     fz14: ['e = √(Δx² + Δy²)'],
