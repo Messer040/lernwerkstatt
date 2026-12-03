@@ -506,6 +506,12 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     t10: ['GK = h · tan α', 'tan α = t : h'],
     t11: ['GK = h · tan α'],
   },
+  'zeichnung/oberflaeche': {
+    ob2: ['Rz = (Z1 + Z2 + Z3 + Z4 + Z5) : 5', 'Rmax = grösstes Z'],
+    ob3: [],
+    ob4: [],
+    ob10: ['mm = µm : 1000'],
+  },
   'zeichnung/messen': {
     ms1: ['Messwert = Hülse + Trommelstrich · 0,01 mm'],
     ms2: ['Skalenwert = P : n'],

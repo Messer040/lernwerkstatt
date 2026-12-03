@@ -218,6 +218,12 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'Unbelastet: U2 = U · R2 : (R1 + R2). Belastet: zuerst R2 ‖ RL, dann gleich rechnen. U2L ist immer kleiner als U2.',
   },
   // ---------------- Zeichnungstechnik ----------------
+  oberflaeche: {
+    lesen: ['Haken-Symbol: Spitze zeigt von aussen auf die Fläche.', 'Querstrich = spanend, Kreis = spanlos, offen = frei.', 'Unter der langen Linie: Kennwert (Ra), darüber: Verfahren.', 'Blaue Nummern: Stellen, die du prüfen sollst.'],
+    alltag: 'Wie Schleifpapier: Grobes Papier hinterlässt tiefe Kratzer (grosser Ra), feines Papier eine glatte Fläche (kleiner Ra).',
+    falle: 'Ra in mm statt µm schreiben oder Gewinde und gebohrte Löcher mit einem Symbol versehen.',
+    test: 'Querstrich spanend, Kreis spanlos, offen frei. Ra in µm. Kein Symbol bei Gewinde, Fase, Senkung, gebohrtem Loch.',
+  },
   messen: {
     lesen: ['Silberne Teile: Messflächen, Hülse und Trommel. Messing: Ratsche und Rändel.', 'Hülse oben: ganze mm, unten: halbe mm. Trommel: 50 Striche = 0,01 mm.', 'Messuhr: Zeiger rechts von 0 = Plus, links von 0 = Minus.', 'Blauer Masspfeil: gemessene Länge.'],
     alltag: 'Wie beim Wägen mit einer Küchenwaage auf «Tara»: Du stellst auf den Stapel auf 0 und siehst nur noch, wie viel mehr oder weniger das Werkstück ist.',
