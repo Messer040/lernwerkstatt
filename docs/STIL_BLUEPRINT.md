@@ -25,6 +25,16 @@ Code: `app/src/core/draw/blueprint.ts`. Beispiele: `faecher/zeichnung/messtechni
 | Formelzeichen, Einheiten | **nie gross**: Δs, λ, mm, µm bleiben klein, kursiv | `titel(..., { roh: 1 })` |
 | Masse | dünne Pfeile weiss oder Längen-Blau (BP.L), gestrichelte Hilfslinien | `mass()`, `hilfslinie()` |
 
+### Variante «Raster-Blueprint flach» (gesehen 03.12., Schiffstechnik-Video, Katalog K0029–K0039)
+| Teil | Aussehen | Baustein |
+| --- | --- | --- |
+| Hintergrund | kräftiges Blau mit feinem weissem Raster (gross und klein), ohne Scheinwerfer | noch keiner |
+| Flächen | flache Vektorflächen, kaum Verläufe; Rumpf dunkelrot, Messing gelb | – |
+| Hervorheben | Bauteil gelbgrün umrandet (Leuchtrand) oder hellgrün gefüllt; Umgebung ausgegraut | – |
+| Lager | dunkle Schraffur schräg (wie Schnitt) | – |
+| Lupe | Kreis mit dickem schwarzem Rand, Hintergrund unscharf | – |
+| Medien | Wasser blau, Öl violett oder rosa (je Kreislauf eine Farbe) | – |
+
 ## Farben (Auszug aus `BP`)
 - Grund `#1d3d66`, Rand `#0b1830`, Text weiss, Nebentext `#b9cbe3`.
 - Medien: Öl `#b8953f`, Wasser `#6fa6d6`, Luft `#c9d3df`, Gas `#5a6aa8`. O-Ring-Verlauf `#c8f0d4 → #2c6a45`.
