@@ -19,6 +19,61 @@ export const C = {
 
 type Attrs = Record<string, string | number>;
 
+// ---------- Zeichennorm ----------
+// Quellen (Details und Seiten in docs/ZEICHENNORM.md):
+//   Normen-Auszug SNV 2018: Tab. 40/1 Linienarten (S. 40), Tab. 42/1 Schrift (S. 42), 2.5.2 Masseintragung (S. 57–59)
+//   Tabellenbuch Metall 2022: Masseintragung (S. 77), Abstände der Masslinien
+// Massstab am Bildschirm: 1 mm auf dem Papier = 3 Bildeinheiten. Die Verhältnisse folgen der Norm,
+// die Grösse ist für das Handy gewählt (Blatt 640 Einheiten breit).
+
+/** Bildeinheiten pro mm Papier. */
+export const MM = 3;
+
+/** Normwerte in mm (Papier), Format A4/A3/A2. */
+export const NORM_MM = {
+  /** Schrifthöhe h der Masszahl (Versalhöhe), mindestens 3,5 mm. Normen-Auszug S. 42. */
+  h: 3.5,
+  /** Volllinie schmal (B): Mass-, Masshilfs-, Hinweislinien, Schraffur. Tab. 40/1. */
+  schmal: 0.25,
+  /** Volllinie breit (A): sichtbare Kanten und Umrisse. Tab. 40/1. */
+  breit: 0.5,
+  /** Masspfeil: Länge = h, Pfeilwinkel 30°. Normen-Auszug S. 59, Fig. 59/1. */
+  pfeilWinkel: 30,
+  /** Masshilfslinie ragt ca. 8 × Linienbreite über die Masslinie. Normen-Auszug S. 58. */
+  ueberstandFaktor: 8,
+  /** Masslinie von der Körperkante mindestens 10 mm, untereinander mindestens 7 mm. Tabellenbuch S. 77. */
+  abstandKante: 10,
+  abstandMasslinien: 7,
+  /** Punkt als Masslinienbegrenzung: Durchmesser 0,5 h. Normen-Auszug S. 59. */
+  punktFaktor: 0.5,
+} as const;
+
+/** Versalhöhe / Schriftgrad der Schrift Geist (Grossbuchstaben sind ca. 0,7 × Schriftgrad hoch). */
+const VERSAL = 0.7;
+
+/**
+ * Linienbreiten in Bildeinheiten. Schmal = 0,25 mm × 3 = 0,75 wäre am Handy kaum sichtbar.
+ * Darum: schmal auf 1 aufgerundet, breit = 2 × schmal (Verhältnis 0,5 : 0,25 aus Tab. 40/1).
+ */
+export const LB = { schmal: 1, breit: 2 } as const;
+
+/** Masseintragung in Bildeinheiten, aus NORM_MM abgeleitet. */
+export const MASS = {
+  /** Schriftgrad der Masszahl, so dass die Versalhöhe h = 3,5 mm ergibt (≈ 15). */
+  schrift: Math.round((NORM_MM.h * MM) / VERSAL),
+  /** Pfeillänge = h */
+  pfeilL: NORM_MM.h * MM,
+  /** Pfeilbreite aus 30° Pfeilwinkel: 2 · L · tan 15° */
+  pfeilB: 2 * NORM_MM.h * MM * Math.tan(((NORM_MM.pfeilWinkel / 2) * Math.PI) / 180),
+  /** Überstand der Masshilfslinie: 8 × 0,25 mm = 2 mm */
+  ueberstand: NORM_MM.ueberstandFaktor * NORM_MM.schmal * MM,
+  /** Mindestabstand Masslinie – Körperkante (10 mm) und Masslinie – Masslinie (7 mm) */
+  abstandKante: NORM_MM.abstandKante * MM,
+  abstandMasslinien: NORM_MM.abstandMasslinien * MM,
+  /** Abstand der Masszahl über der Masslinie (Norm: «deutlicher Abstand», kein Zahlenwert) */
+  zahlAbstand: 6,
+} as const;
+
 export function el<K extends keyof SVGElementTagNameMap>(t: K, a: Attrs = {}, ...k: Node[]): SVGElementTagNameMap[K] {
   const e = document.createElementNS(NS, t);
   for (const i in a) e.setAttribute(i, String(a[i]));
@@ -31,7 +86,7 @@ let svgZaehler = 0;
 /** Neues Zeichenblatt 640 × h mit eigenen Pfeilspitzen. */
 export function blatt(h = 300, titel = 'Bauteilbild'): SVGSVGElement {
   const id = `s${++svgZaehler}`;
-  const s = el('svg', { viewBox: `0 0 640 ${h}`, role: 'img', 'aria-label': titel, 'data-mid': id });
+  const s = el('svg', { viewBox: `0 0 640 ${h}`, role: 'img', 'aria-label': titel, 'data-mid': id, 'data-blatt': `640 ${h}` });
   const mk = (n: string, fill: string, ref = 9) =>
     el(
       'marker',
@@ -50,15 +105,16 @@ export function blatt(h = 300, titel = 'Bauteilbild'): SVGSVGElement {
       'marker',
       {
         id: `${id}D`,
-        viewBox: '0 0 10 6',
-        refX: 10,
-        refY: 3,
-        markerWidth: 9,
-        markerHeight: 5.4,
+        viewBox: `0 0 ${MASS.pfeilL} ${MASS.pfeilB.toFixed(2)}`,
+        refX: MASS.pfeilL,
+        refY: (MASS.pfeilB / 2).toFixed(2),
+        markerWidth: MASS.pfeilL,
+        markerHeight: MASS.pfeilB.toFixed(2),
         orient: 'auto-start-reverse',
         markerUnits: 'userSpaceOnUse',
       },
-      el('path', { d: 'M0,0L10,3L0,6z', fill: C.INK }),
+      // Masspfeil: Länge h, Pfeilwinkel 30°, gefüllt
+      el('path', { d: `M0,0L${MASS.pfeilL},${(MASS.pfeilB / 2).toFixed(2)}L0,${MASS.pfeilB.toFixed(2)}z`, fill: C.INK }),
     ),
     el(
       'pattern',
@@ -89,8 +145,9 @@ export function txt(s: SVGSVGElement, x: number, y: number, t: string, o: Attrs 
   return e;
 }
 
+/** Linie. Standard: Volllinie schmal (Linienart B). */
 export function line(s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number, o: Attrs = {}) {
-  const e = el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 1, ...o });
+  const e = el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': LB.schmal, ...o });
   s.append(e);
   return e;
 }
@@ -107,24 +164,42 @@ export function resultierende(s: SVGSVGElement, x1: number, y1: number, x2: numb
   if (label) txt(s, lx, ly, label, { fill: C.R, 'font-weight': 600 });
 }
 
-/** Waagrechte Bemassung auf Höhe y, Hilfslinien ab ya (links) und yb (rechts). */
+/**
+ * Waagrechte Bemassung auf Höhe y, Masshilfslinien ab ya (links) und yb (rechts).
+ * Norm: Mass- und Masshilfslinien schmal, Hilfslinien rechtwinklig und 2 mm über die Masslinie,
+ * Masspfeile Länge h mit 30°, Masszahl mittig über der Masslinie, von unten lesbar.
+ * Liegt ein Mass zu nahe an der Kante, mit MASS.abstandKante (10 mm) und MASS.abstandMasslinien (7 mm) planen.
+ */
 export function massH(s: SVGSVGElement, x1: number, x2: number, y: number, label: string, ya: number, yb?: number, o: { aussen?: boolean } = {}) {
-  const d = y < ya ? -5 : 5;
+  const d = y < ya ? -MASS.ueberstand : MASS.ueberstand;
   line(s, x1, ya, x1, y + d);
   line(s, x2, yb ?? ya, x2, y + d);
   line(s, x1, y, x2, y, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-  if (o.aussen) txt(s, Math.max(x1, x2) + 8, y + 5, label, { fill: C.L });
-  else txt(s, (x1 + x2) / 2, y - 6, label, { 'text-anchor': 'middle', fill: C.L });
+  // Platzmangel: Masszahl in der Verlängerung der Masslinie (Normen-Auszug S. 60)
+  if (o.aussen) txt(s, Math.max(x1, x2) + 8, y + 5, label, { fill: C.L, 'font-size': MASS.schrift });
+  else txt(s, (x1 + x2) / 2, y - MASS.zahlAbstand, label, { 'text-anchor': 'middle', fill: C.L, 'font-size': MASS.schrift });
 }
 
-/** Senkrechte Bemassung bei x, Hilfslinien ab xa. */
+/** Senkrechte Bemassung bei x, Masshilfslinien ab xa. Masszahl links der Masslinie, von rechts lesbar. */
 export function massV(s: SVGSVGElement, y1: number, y2: number, x: number, label: string, xa: number) {
-  const d = x < xa ? -5 : 5;
+  const d = x < xa ? -MASS.ueberstand : MASS.ueberstand;
   line(s, xa, y1, x + d, y1);
   line(s, xa, y2, x + d, y2);
   line(s, x, y1, x, y2, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-  const my = (y1 + y2) / 2;
-  txt(s, x - 6, my, label, { 'text-anchor': 'middle', fill: C.L, transform: `rotate(-90 ${x - 6} ${my})` });
+  const my = (y1 + y2) / 2, tx = x - MASS.zahlAbstand;
+  txt(s, tx, my, label, { 'text-anchor': 'middle', fill: C.L, 'font-size': MASS.schrift, transform: `rotate(-90 ${tx} ${my})` });
+}
+
+/**
+ * Masslinienbegrenzung bei Platzmangel (Normen-Auszug S. 59, Fig. 59/2):
+ * Punkt mit Durchmesser 0,5 h oder Schrägstrich mit Länge h (unter 45°).
+ */
+export function massEnde(s: SVGSVGElement, x: number, y: number, art: 'punkt' | 'strich') {
+  if (art === 'punkt') s.append(el('circle', { cx: x, cy: y, r: (NORM_MM.punktFaktor * NORM_MM.h * MM) / 2, fill: C.INK }));
+  else {
+    const a = (NORM_MM.h * MM) / 2 / Math.SQRT2;
+    line(s, x - a, y + a, x + a, y - a);
+  }
 }
 
 export function boden(s: SVGSVGElement, x: number, y: number, w: number, h: number) {
@@ -132,21 +207,21 @@ export function boden(s: SVGSVGElement, x: number, y: number, w: number, h: numb
 }
 
 export function balken(s: SVGSVGElement, x1: number, x2: number, y: number, th = 14) {
-  s.append(el('rect', { x: x1, y: y - th / 2, width: x2 - x1, height: th, rx: th / 2, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.3 }));
+  s.append(el('rect', { x: x1, y: y - th / 2, width: x2 - x1, height: th, rx: th / 2, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   line(s, x1 + 6, y, x2 - 6, y, { stroke: '#fff', 'stroke-dasharray': '10 3 2 3' });
 }
 
 export function bolzen(s: SVGSVGElement, x: number, y: number) {
-  s.append(el('circle', { cx: x, cy: y, r: 5.5, fill: '#fff', stroke: C.INK, 'stroke-width': 1.3 }));
+  s.append(el('circle', { cx: x, cy: y, r: 5.5, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
   s.append(el('circle', { cx: x, cy: y, r: 1.6, fill: C.INK }));
 }
 
 export function drehbock(s: SVGSVGElement, x: number, y: number, h = 45) {
-  s.append(el('polygon', { points: `${x},${y - 6} ${x - 24},${y + h} ${x + 24},${y + h}`, fill: C.GESTELL, stroke: '#555' }));
+  s.append(el('polygon', { points: `${x},${y - 6} ${x - 24},${y + h} ${x + 24},${y + h}`, fill: C.GESTELL, stroke: '#555', 'stroke-width': LB.breit }));
 }
 
 export function kiste(s: SVGSVGElement, x: number, y: number, w: number, h: number) {
-  s.append(el('rect', { x, y, width: w, height: h, rx: 4, fill: C.HOLZ, stroke: '#555' }));
+  s.append(el('rect', { x, y, width: w, height: h, rx: 4, fill: C.HOLZ, stroke: '#555', 'stroke-width': LB.breit }));
 }
 
 export function sechskant(s: SVGSVGElement, cx: number, cy: number, r = 22) {
@@ -155,7 +230,7 @@ export function sechskant(s: SVGSVGElement, cx: number, cy: number, r = 22) {
     const a = (Math.PI / 3) * i + Math.PI / 6;
     p.push(`${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`);
   }
-  s.append(el('polygon', { points: p.join(' '), fill: C.GESTELL, stroke: '#555', 'stroke-width': 1.3 }));
+  s.append(el('polygon', { points: p.join(' '), fill: C.GESTELL, stroke: '#555', 'stroke-width': LB.breit }));
 }
 
 /** Drehpfeil (Moment) um (cx,cy). cw = im Uhrzeigersinn. */
@@ -222,9 +297,9 @@ export function geschw(s: SVGSVGElement, x1: number, y1: number, x2: number, y2:
   if (label) txt(s, lx, ly, label, { fill: C.V, 'font-weight': 600, ...o });
 }
 
-/** Mittellinie (Strichpunkt). */
+/** Mittellinie: Strichpunktlinie schmal (Linienart G, Tab. 40/1). Strichlängen: nicht im Normen-Auszug-Text, bisherige Werte. */
 export function mittellinie(s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number) {
-  line(s, x1, y1, x2, y2, { stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3', 'stroke-width': 0.8 });
+  line(s, x1, y1, x2, y2, { stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3', 'stroke-width': LB.schmal });
 }
 
 /** Zahnrad mit Teilkreisradius r. Die Zähnezahl z wirkt nur auf die Optik (8 bis 46 Zähne). */
@@ -235,7 +310,7 @@ export function zahnrad(s: SVGSVGElement, cx: number, cy: number, r: number, z: 
     const a0 = (i * 2 * Math.PI) / n, da = (2 * Math.PI) / n;
     prof.forEach(([q, dr]) => pts.push(`${(cx + (r + dr) * Math.cos(a0 + q * da)).toFixed(1)},${(cy + (r + dr) * Math.sin(a0 + q * da)).toFixed(1)}`));
   }
-  s.append(el('polygon', { points: pts.join(' '), fill: o.fill ?? C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.2 }));
+  s.append(el('polygon', { points: pts.join(' '), fill: o.fill ?? C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   s.append(el('circle', { cx, cy, r: r - h / 2 - 1, fill: 'none', stroke: '#fff', 'stroke-dasharray': '8 3 2 3' }));
   if (o.nabe !== false) {
     s.append(el('circle', { cx, cy, r: Math.min(12, r * 0.3), fill: C.GESTELL, stroke: '#555' }));
@@ -245,7 +320,7 @@ export function zahnrad(s: SVGSVGElement, cx: number, cy: number, r: number, z: 
 
 /** Riemenscheibe oder Rolle (Draufsicht), optional mit Speichen. */
 export function scheibe(s: SVGSVGElement, cx: number, cy: number, r: number, o: { fill?: string; speichen?: boolean } = {}) {
-  s.append(el('circle', { cx, cy, r, fill: o.fill ?? C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.4 }));
+  s.append(el('circle', { cx, cy, r, fill: o.fill ?? C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   if (o.speichen)
     for (let i = 0; i < 6; i++) {
       const a = (i * Math.PI) / 3;
@@ -257,7 +332,7 @@ export function scheibe(s: SVGSVGElement, cx: number, cy: number, r: number, o: 
 
 /** Zahnrad in der Seitenansicht (Rechteck mit Schraffur). */
 export function radSeite(s: SVGSVGElement, x: number, y: number, r: number, fill: string = C.STAHL) {
-  s.append(el('rect', { x: x - 8, y: y - r, width: 16, height: 2 * r, fill, stroke: C.STAHLRAND }));
+  s.append(el('rect', { x: x - 8, y: y - r, width: 16, height: 2 * r, fill, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   for (let yy = y - r + 4; yy < y + r - 2; yy += 6) line(s, x - 8, yy, x + 8, yy + 3, { stroke: C.STAHLRAND, 'stroke-width': 0.7 });
 }
 
@@ -277,7 +352,7 @@ export function kraefteplan(
   });
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   const W = Math.max(...xs) - Math.min(...xs) || 1, Hh = Math.max(...ys) - Math.min(...ys) || 1;
-  const kk = Math.min(420 / W, (h - 90) / Hh);
+  const kk = Math.min(420 / W, (h - 110) / Hh); // oben 65 frei für den Titel
   const X = (u: number) => 110 + (u - Math.min(...xs)) * kk;
   const Y = (v: number) => h - 45 - (v - Math.min(...ys)) * kk;
   txt(s, 20, 26, o.titel ?? 'Kräfteplan: Kräfte aneinanderreihen', { 'font-size': 13, fill: C.GRAU });

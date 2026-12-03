@@ -85,9 +85,9 @@ export function ebene(
       kt(s, c[0] - n[0] * o.comp[1] + 12, c[1] - n[1] * o.comp[1] + 8, o.FN ?? 'F_N');
     }
   }
-  kraft(s, c[0], c[1], c[0], c[1] + 78, o.FG ?? 'F_G', c[0] - 9, c[1] + 62, { 'text-anchor': 'end' });
+  kraft(s, c[0], c[1], c[0], c[1] + 78, o.FG ?? 'F_G', c[0] - 9, c[1] + 72, { 'text-anchor': 'end' });
   if (o.F) kraft(s, c[0] + u[0] * 34, c[1] + u[1] * 34, c[0] + u[0] * 112, c[1] + u[1] * 112, o.F, c[0] + u[0] * 112 - 4, c[1] + u[1] * 112 - 12, { 'text-anchor': 'end' });
-  if (o.FR) kraft(s, M[0] - u[0] * 36 + n[0] * 4, M[1] - u[1] * 36 + n[1] * 4, M[0] - u[0] * 96 + n[0] * 4, M[1] - u[1] * 96 + n[1] * 4, o.FR, M[0] - u[0] * 100, M[1] - u[1] * 100 - 12, { 'text-anchor': 'end', 'font-size': 13 });
+  if (o.FR) kraft(s, M[0] - u[0] * 36 + n[0] * 4, M[1] - u[1] * 36 + n[1] * 4, M[0] - u[0] * 96 + n[0] * 4, M[1] - u[1] * 96 + n[1] * 4, o.FR, M[0] - u[0] * 96 - 8, M[1] - u[1] * 96 - 10, { 'text-anchor': 'end', 'font-size': 13 });
   if (o.h) massV(s, T[1], 262, B[0] + 34, o.h, B[0]);
   if (o.l) {
     const q = [A[0] + bw * 0.82 - n[0] * 14, 262 - bh * 0.82 - n[1] * 14];
@@ -243,7 +243,7 @@ export function getriebewelle(
   p: { F1: number; F2: number; a: number; b: number; l: number; dA: number; dB: number },
   o: { FA?: string; FB?: string } = {},
 ) {
-  const s = blatt(310, 'Getriebewelle in Gleitlagern'), k = 440 / p.l, xA = 100, X = (v: number) => xA + v * k, y = 150;
+  const s = blatt(320, 'Getriebewelle in Gleitlagern'), k = 440 / p.l, xA = 100, X = (v: number) => xA + v * k, y = 160;
   const x1 = X(p.a), x2 = X(p.a + p.b), xB = X(p.l);
   s.append(el('rect', { x: xA - 20, y: y - 22, width: xB - xA + 40, height: 44, rx: 6, ...ROT }));
   mittellinie(s, xA - 40, y, xB + 40, y);

@@ -180,7 +180,7 @@ export function verdichter(p: { M1: number; d1: number; i: number }) {
   txt(s, c2 + 46, cy - 54, 'Motor', { 'font-size': 13, 'text-anchor': 'middle' });
   txt(s, c1, 20, 'Kompressor (Schwungrad)', { 'font-size': 13, 'text-anchor': 'middle' });
   moment(s, c2, cy, r * 0.6, true);
-  gl(s, c2 + 46, cy - 72, `M_1 = ${p.M1} Nm`, { 'text-anchor': 'middle' });
+  gl(s, c2 + 46, cy - 76, `M_1 = ${p.M1} Nm`, { 'text-anchor': 'middle' });
   kraft(s, 320, cy - R / 2 - 34, 390, cy - R / 2 - 46, 'F = ?', 330, cy - R / 2 - 50);
   gl(s, 24, 56, 'M_2 = ?');
   txt(s, 24, 80, `i = ${fmt(p.i)}`, { 'font-size': 14 });
@@ -215,7 +215,7 @@ export function winde(p: { dT: number; i: number; l1: number; FG?: number }, o: 
 
 /** Pkw-Antrieb: Motor, Schaltgetriebe, Kardanwelle, Ausgleichsgetriebe, Rad. */
 export function pkw(p: { M: number; n: number; rR: number }, o: { Fu?: string } = {}) {
-  const s = blatt(260, 'Pkw-Antrieb');
+  const s = blatt(275, 'Pkw-Antrieb');
   const yG = 230, rR = 40, xr = 480;
   boden(s, 20, yG, 600, 10);
   s.append(el('path', { d: `M60,${yG - 40} Q60,130 140,120 L220,80 Q300,60 400,80 L470,120 Q560,128 570,${yG - 40} Z`, fill: '#e6eef7', stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
@@ -290,7 +290,8 @@ export function welle(p: { M: number; d: number; l: number; a: number }, o: { Fu
   txt(s, xA - 6, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600 });
   kraft(s, xA, y + 70, xA, y + 20, o.RA ?? 'F_A = ?', xA - 26, y + 62, { 'font-size': 13, 'text-anchor': 'end' });
-  kraft(s, xB, y + 70, xB, y + 20, o.RB ?? 'F_B = ?', xB + 26, y + 62, { 'font-size': 13 });
+  const tB = o.RB ?? 'F_B = ?', bLinks = xB + 30 + tB.replace(/_/g, '').length * 8 > 630; // am rechten Rand links vom Pfeil
+  kraft(s, xB, y + 70, xB, y + 20, tB, bLinks ? xB - 26 : xB + 26, y + 62, { 'font-size': 13, ...(bLinks ? { 'text-anchor': 'end' } : {}) });
   massH(s, xA, xZ, 298, `a = ${p.a}`, y + 16);
   massH(s, xA, xB, 30, `l = ${p.l}`, y - 16);
   return s;

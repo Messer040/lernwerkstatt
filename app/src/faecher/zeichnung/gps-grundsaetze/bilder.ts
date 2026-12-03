@@ -24,7 +24,7 @@ export function hierarchie(fragen = false): SVGSVGElement {
     }
   });
   txt(s, 500, 134, 'Regeln der höheren Stufe', { 'font-size': 12, fill: C.GRAU });
-  txt(s, 500, 148, 'gelten auch unten', { 'font-size': 12, fill: C.GRAU });
+  txt(s, 500, 151, 'gelten auch unten', { 'font-size': 12, fill: C.GRAU });
   return s;
 }
 

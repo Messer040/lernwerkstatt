@@ -1,0 +1,155 @@
+// Bild-Check: öffnet die Galerie (#/galerie) in Chromium und prüft jedes Bauteilbild.
+//   1. Überlappende Beschriftungen (zwei Texte decken sich)
+//   2. Schrift am Handy (390 px breit) zu klein
+//   3. Inhalt ausserhalb des Blatts (ausserhalb 640 × h)
+// Aufruf: cd app && npm run bildcheck            (Startwerte 1,2,3)
+//         npm run bildcheck -- --seeds 1,2,3,4,5 --screens <ordner>   (zusätzlich Screenshots 390/1440 px)
+//         npm run bildcheck -- --ausnahmen-neu   (schreibt alle heutigen Funde als Ausnahmen, nur bewusst benutzen)
+// Bekannte Funde stehen in bildcheck/ausnahmen.json. Nur neue Funde lassen den Check scheitern.
+// Braucht Playwright mit Chromium (in der Cloud-Umgebung vorhanden, lokal: npm i -D playwright && npx playwright install chromium).
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { createServer } from 'vite';
+
+const HIER = dirname(fileURLToPath(import.meta.url));
+const APP = join(HIER, '..');
+const AUSNAHMEN = join(HIER, 'ausnahmen.json');
+
+/** Grenzwerte. Begründung in docs/ZEICHENNORM.md, Abschnitt «Bild-Check». */
+export const GRENZEN = {
+  /** Kleinste Schriftgrösse am Handy in CSS-Pixeln (Schriftgrad, nicht Versalhöhe). */
+  schriftMinPx: 9,
+  /** Zwei Texte überlappen, wenn die Schnittfläche mehr als diesen Anteil der kleineren Fläche deckt. */
+  ueberlappAnteil: 0.12,
+  /** Toleranz am Blattrand in Bildeinheiten. */
+  randTol: 1,
+};
+
+const arg = (n, d) => {
+  const i = process.argv.indexOf(n);
+  return i > 0 ? process.argv[i + 1] : d;
+};
+const seeds = String(arg('--seeds', '1,2,3')).split(',').map(Number);
+const screens = arg('--screens', '');
+const neuSchreiben = process.argv.includes('--ausnahmen-neu');
+
+let chromium;
+try {
+  chromium = createRequire(import.meta.url)('playwright').chromium;
+} catch {
+  console.error('Playwright fehlt. Lokal: npm i -D playwright && npx playwright install chromium');
+  process.exit(2);
+}
+
+/** Läuft im Browser: misst alle Bilder der Galerie. */
+function messen(g) {
+  const funde = [];
+  const schnitt = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  for (const fig of document.querySelectorAll('figure.galerie-bild')) {
+    const bild = fig.dataset.bild;
+    const svg = fig.querySelector('svg');
+    if (!svg) continue;
+    const ctm = svg.getScreenCTM();
+    const inv = ctm.inverse();
+    const skala = ctm.a;
+    const texte = [...svg.querySelectorAll('text')].filter((t) => t.textContent.trim());
+    // 2. Schrift zu klein (nur am Handy gemessen)
+    if (g.handy) {
+      let klein = null;
+      for (const t of texte) {
+        const fs = parseFloat(getComputedStyle(t).fontSize) * skala;
+        if (fs < g.schriftMinPx && (!klein || fs < klein.fs)) klein = { fs, t: t.textContent.trim().slice(0, 30) };
+      }
+      if (klein) funde.push({ bild, typ: 'schrift', text: `«${klein.t}» nur ${klein.fs.toFixed(1)} px (min. ${g.schriftMinPx} px)` });
+    }
+    // 1. Überlappende Beschriftungen
+    const boxen = texte.map((t) => ({ r: t.getBoundingClientRect(), t: t.textContent.trim().slice(0, 24) }));
+    for (let i = 0; i < boxen.length; i++)
+      for (let j = i + 1; j < boxen.length; j++) {
+        const a = boxen[i].r, b = boxen[j].r;
+        const kl = Math.min(a.width * a.height, b.width * b.height);
+        if (kl > 0 && schnitt(a, b) > g.ueberlappAnteil * kl)
+          funde.push({ bild, typ: 'ueberlappung', text: `«${boxen[i].t}» deckt «${boxen[j].t}»` });
+      }
+    // 3. Inhalt ausserhalb des Blatts
+    const [bw, bh] = (svg.dataset.blatt ?? '').split(' ').map(Number);
+    if (bw && bh) {
+      const raus = [];
+      for (const c of svg.querySelectorAll('line,rect,circle,ellipse,polygon,polyline,path,text')) {
+        if (c.closest('defs,marker,pattern')) continue;
+        const r = c.getBoundingClientRect();
+        if (!r.width && !r.height) continue;
+        const p = new DOMPoint(r.left, r.top).matrixTransform(inv), q = new DOMPoint(r.right, r.bottom).matrixTransform(inv);
+        const x0 = Math.min(p.x, q.x), y0 = Math.min(p.y, q.y), x1 = Math.max(p.x, q.x), y1 = Math.max(p.y, q.y);
+        const t = g.randTol;
+        if (x0 < -t || y0 < -t || x1 > bw + t || y1 > bh + t)
+          raus.push(`${c.tagName}${c.tagName === 'text' ? ` «${c.textContent.trim().slice(0, 20)}»` : ''} [${x0.toFixed(0)},${y0.toFixed(0)} – ${x1.toFixed(0)},${y1.toFixed(0)}]`);
+      }
+      if (raus.length) funde.push({ bild, typ: 'ausserhalb', text: `Blatt ${bw}×${bh}: ${raus.slice(0, 3).join('; ')}${raus.length > 3 ? ` (+${raus.length - 3})` : ''}` });
+    }
+  }
+  for (const p of document.querySelectorAll('.galerie-fehler')) funde.push({ bild: p.dataset.bild, typ: 'fehler', text: p.textContent });
+  return { funde, bilder: document.querySelectorAll('figure.galerie-bild').length };
+}
+
+const server = await createServer({ root: APP, logLevel: 'error', server: { port: 0, strictPort: false } });
+await server.listen();
+const url = server.resolvedUrls.local[0];
+const browser = await chromium.launch();
+const alle = new Map();
+let anzahlBilder = 0;
+try {
+  for (const [breite, handy] of [[390, true], [1440, false]]) {
+    const page = await browser.newPage({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1 });
+    const jsFehler = [];
+    page.on('pageerror', (e) => jsFehler.push(String(e)));
+    for (const seed of seeds) {
+      await page.goto(`${url}#/galerie?seed=${seed}`);
+      await page.waitForSelector('figure.galerie-bild svg');
+      // einpassen() läuft über die Lupe: warten, bis alle Bilder zugeschnitten sind
+      await page.waitForFunction(() => [...document.querySelectorAll('figure.galerie-bild svg')].every((s) => s.dataset.eingepasst), null, { timeout: 30000 }).catch(() => {});
+      const r = await page.evaluate(messen, { ...GRENZEN, handy });
+      anzahlBilder = Math.max(anzahlBilder, r.bilder);
+      for (const f of r.funde) {
+        const k = `${f.bild}|${f.typ}`;
+        if (!alle.has(k)) alle.set(k, { ...f, seed, breite });
+      }
+      if (screens && seed === seeds[0]) {
+        mkdirSync(screens, { recursive: true });
+        await page.screenshot({ path: join(screens, `galerie-${breite}.png`), fullPage: true });
+      }
+    }
+    for (const e of jsFehler) alle.set(`js|${e}`, { bild: 'js', typ: 'js-fehler', text: e, breite });
+    await page.close();
+  }
+} finally {
+  await browser.close();
+  await server.close();
+}
+
+const ausnahmen = (() => {
+  try {
+    return JSON.parse(readFileSync(AUSNAHMEN, 'utf8'));
+  } catch {
+    return {};
+  }
+})();
+
+if (neuSchreiben) {
+  const neu = {};
+  for (const [k, f] of [...alle].sort()) neu[k] = ausnahmen[k] ?? f.text;
+  writeFileSync(AUSNAHMEN, JSON.stringify(neu, null, 2) + '\n');
+  console.log(`${Object.keys(neu).length} Ausnahmen geschrieben: ${AUSNAHMEN}`);
+}
+
+const neu = [...alle].filter(([k]) => !(k in ausnahmen));
+const erledigt = Object.keys(ausnahmen).filter((k) => !alle.has(k));
+const zaehle = (typ) => [...alle.values()].filter((f) => f.typ === typ).length;
+console.log(`Bild-Check: ${anzahlBilder} Bilder, Startwerte ${seeds.join(',')}`);
+console.log(`  Überlappung ${zaehle('ueberlappung')} · Schrift ${zaehle('schrift')} · ausserhalb ${zaehle('ausserhalb')} · Fehler ${zaehle('fehler') + zaehle('js-fehler')}`);
+console.log(`  davon bekannt (ausnahmen.json): ${alle.size - neu.length}, neu: ${neu.length}`);
+if (erledigt.length) console.log(`  Behoben, bitte aus ausnahmen.json löschen: ${erledigt.length}\n    ${erledigt.join('\n    ')}`);
+for (const [, f] of neu) console.log(`  NEU ${f.typ.padEnd(12)} ${f.bild}  ${f.text}  (Startwert ${f.seed}, ${f.breite} px)`);
+process.exit(neu.length && !neuSchreiben ? 1 : 0);

@@ -63,8 +63,9 @@ export function schwenkkran(p: { h: number; a: number; F: number; G: number; e: 
   kraft(s, xe - 10, yO + 146, xe - 10, yO + 200, `F = ${fmt(p.F)} kN`, xe + 2, yO + 190);
   massV(s, yO, yU, 60, `h = ${p.h}${u}`, xw - 2);
   massH(s, xm, xe - 10, yO + 238, `a = ${p.a}${u}`, yO + 150, yO + 205);
-  txt(s, xm + 30, yU + 56, o.S ?? (p.n > 0 ? `${p.n} Schrauben am Lager O` : 'Lager O nimmt nur waagrechte Kraft auf'), { 'font-size': 12, fill: C.GRAU });
-  if (o.FO) kraft(s, xw + 30, yO, xw - 40, yO, o.FO, xw - 40, yO - 12, { 'font-size': 13, 'text-anchor': 'end' });
+  txt(s, xm + 30, yO + 258, o.S ?? (p.n > 0 ? `${p.n} Schrauben am Lager O` : 'Lager O nimmt nur waagrechte Kraft auf'), { 'font-size': 12, fill: C.GRAU });
+  // Beschriftung über dem Pfeil, mit weissem Rand (liegt über der Wand)
+  if (o.FO) kraft(s, xw + 30, yO, xw - 40, yO, o.FO, xw - 4, yO - 14, { 'font-size': 13, 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' });
   return s;
 }
 

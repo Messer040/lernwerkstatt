@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "bildcheck": "node bildcheck/bildcheck.mjs"
   },
   "keywords": [],
   "author": "",

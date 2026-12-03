@@ -1,11 +1,12 @@
 // Einstieg: Schale und Hash-Router. Es wird nichts gespeichert.
-// Routen: #/  ·  #/<fach>  ·  #/<fach>/wissen  ·  #/<fach>/<kapitel>?karte=…&stufe=…  ·  #/<fach>/<kapitel>/a/<id>  ·  #/<fach>/<kapitel>/test
+// Routen: #/  ·  #/galerie  ·  #/<fach>  ·  #/<fach>/wissen  ·  #/<fach>/<kapitel>?karte=…&stufe=…  ·  #/<fach>/<kapitel>/a/<id>  ·  #/<fach>/<kapitel>/test
 import './style.css';
 import { FAECHER, findeFach, findeKapitel } from './faecher';
 import { aufgabeSeite, fachSeite, kapitelSeite, startSeite, testSeite, wissenSeite, type Filter } from './core/ui/seiten';
 import type { Stufe } from './core/types';
 import { h } from './core/ui/dom';
 import { bilderBeobachten } from './core/ui/lupe';
+import { galerieSeite } from './core/ui/galerie';
 
 // Marke: eine Massangabe mit Masspfeilen und Hilfslinien, das Zeichen des Konstrukteurs
 const MARKE = `<svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="currentColor"/>
@@ -16,7 +17,7 @@ const leiste = h(
   'header',
   { class: 'leiste' },
   h('a', { href: '#/', class: 'marke', 'aria-label': 'Lernwerkstatt, zum Start', html: `${MARKE}<span>Lernwerkstatt</span>` }),
-  h('nav', { class: 'rechts', 'aria-label': 'Weitere' }, h('a', { href: '../' }, 'Alle Trainer')),
+  h('nav', { class: 'rechts', 'aria-label': 'Weitere' }, h('a', { href: '#/galerie' }, 'Galerie'), ' · ', h('a', { href: '../' }, 'Alle Trainer')),
 );
 const main = h('main', { class: 'wrap', id: 'inhalt' });
 document.getElementById('app')!.replaceChildren(leiste, main);
@@ -33,6 +34,7 @@ function route() {
 
   let seite: HTMLElement;
   if (!fachId) seite = startSeite(FAECHER);
+  else if (fachId === 'galerie') seite = galerieSeite(FAECHER, q);
   else if (fach && kapId === 'wissen' && fach.wissen?.length) seite = wissenSeite(fach);
   else if (fach && !kapId) seite = fachSeite(fach);
   else if (fach && kap && modus === 'test') seite = testSeite(fach, kap);

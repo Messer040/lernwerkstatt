@@ -29,7 +29,7 @@ function bauteil(s: SVGSVGElement, y: number, z: Zweig) {
     line(s, XA, y, XM - 16, y, draht);
     line(s, XM + 16, y, XB, y, draht);
     txt(s, XM + 20, y - 9, z.name, { 'font-size': 13, 'font-weight': 600 });
-    if (typ === 'offen') txt(s, XM, y - 22, 'durchgebrannt', { 'text-anchor': 'middle', 'font-size': 12, fill: C.GRAU });
+    if (typ === 'offen') txt(s, XM - 18, y - 7, 'durchgebrannt', { 'text-anchor': 'end', 'font-size': 12, fill: C.GRAU });
     else if (z.wert) txt(s, XM, y - 22, z.wert, { 'text-anchor': 'middle', 'font-size': 13 });
     return;
   }

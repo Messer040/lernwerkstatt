@@ -1,0 +1,76 @@
+# Zeichennorm für die Bauteilbilder
+
+Regeln aus den Unterlagen, umgesetzt in `app/src/core/draw/svg.ts` (`NORM_MM`, `MM`, `LB`, `MASS`).
+Werte nur aus den Quellen unten. Was dort fehlt, steht unter «Nicht in den Unterlagen».
+
+## Quellen
+- **NA** = Normen-Auszug 2018, SNV/Swissmem, 16. Auflage (Google Drive, Ordner «Schulbücher»). Seitenzahl = gedruckte Seite.
+- **TB** = Tabellenbuch Metall mit Formelsammlung, 48. Auflage 2022, Europa-Lehrmittel. Seite 77 «Masseintragung in Zeichnungen» (nach DIN 406-11).
+- Gelesen am 03.12.2026 über die Textsuche in Google Drive. Die Bilder (Fig.) selbst habe ich nicht gesehen, nur ihre Nummern.
+
+## Linienarten und Linienbreiten
+| Regel | Wert | Quelle |
+|---|---|---|
+| Volllinie breit (A): sichtbare Kanten und Umrisse | 0,5 mm (A4–A2), 0,7 mm (A1/A0) | NA S. 40, Tab. 40/1 |
+| Volllinie schmal (B): Mass-, Masshilfs-, Hinweislinien, Schraffur, kurze Mittellinien | 0,25 mm (A4–A2), 0,35 mm (A1/A0) | NA S. 40, Tab. 40/1 |
+| Pro Zeichnung höchstens zwei Linienbreiten | – | NA S. 40 |
+| Abstand zwischen Linien | 2 × Linienbreite, mind. 0,7 mm | NA S. 40 |
+| Rangordnung bei Überdeckung | 1 sichtbare Kanten, 2 verdeckte Kanten, 3 Schnittebenen, 4 Mittellinien, 5 Schwerpunktlinien, 6 Hilfslinien | NA S. 41 |
+| Hinweislinie endet | mit Punkt (in der Fläche), mit Pfeil (an der Kante), ohne (an der Masslinie) | NA S. 41, Fig. 41/2–41/4 |
+
+## Schrift
+| Regel | Wert | Quelle |
+|---|---|---|
+| Kleinste Schrifthöhe h | 3,5 mm (Indizes 2,5 mm) | NA S. 42 |
+| Schriftform | B empfohlen, Linienbreite d = h/10 | NA S. 42, Tab. 42/1 |
+| Kleinbuchstaben | c = h/2 (Tabelle: 3,5 → 2,5 mm) | NA S. 42, Tab. 42/1 |
+| Zeilenabstand min. | b = 1,4 h (Tabelle: 3,5 → 5 mm) | NA S. 42, Tab. 42/1 |
+| Masszahl Mindesthöhe | 3,5 mm | TB S. 77 |
+
+## Masseintragung
+| Regel | Wert | Quelle |
+|---|---|---|
+| Masslinie und Masshilfslinie | Volllinie schmal | NA S. 57, TB S. 77 |
+| Masslinie parallel zur Abmessung, durchgehend | – | NA S. 57 |
+| Masshilfslinie rechtwinklig zum Element | – | NA S. 58, TB S. 77 |
+| Masshilfslinie über die Masslinie hinaus | ca. 8 × Linienbreite (= 2 mm bei 0,25 mm) | NA S. 58 |
+| Mittel- und Umrisslinien | als Masshilfslinie erlaubt, nie als Masslinie | NA S. 58 |
+| Masspfeil Länge | = Schrifthöhe h | NA S. 59, Fig. 59/1 |
+| Masspfeil Winkel | 30° (TB: Schenkelwinkel 15°, also je Seite 15°) | NA S. 59, TB S. 77 |
+| Platzmangel | Pfeile aussen, oder Schrägstrich (Länge h) oder Punkt (Ø 0,5 h) | NA S. 59, Fig. 59/2 |
+| Ursprungskreis | Ø 0,8 h | NA S. 59 |
+| Masszahl | deutlich über der Masslinie, möglichst mittig, von unten oder von rechts lesbar | NA S. 60, TB S. 77 |
+| Masszahl nicht durch Linien kreuzen | – | NA S. 60 |
+| 6, 9, 66, 68, 86, 89, 98, 99 | Punkt dahinter, wenn verwechselbar | NA S. 60 |
+| Abstand Masslinie – Körperkante | mind. 10 mm | TB S. 77 |
+| Abstand Masslinie – Masslinie | mind. 7 mm | TB S. 77 |
+
+## Widerspruch zwischen den Quellen
+- **Pfeillänge:** NA sagt Pfeillänge = h (3,5 mm). TB sagt 10 × Masslinienbreite (bei 0,25 mm also 2,5 mm). Umgesetzt ist die NA-Regel, weil die Schule mit dem Normen-Auszug arbeitet.
+- **Punkt:** NA sagt Ø 0,5 h (1,75 mm). TB sagt 5 × Masslinienbreite (1,25 mm). Umgesetzt: NA.
+
+## Nicht in den Unterlagen (nicht geraten)
+- Ob der Masspfeil gefüllt oder offen ist: steht nur in Fig. 59/1, die ich nicht gesehen habe. Die Bausteine zeichnen ihn gefüllt wie bisher.
+- Strich- und Lückenlängen der Strichpunktlinie (Mittellinie): nicht im Text. Die bisherigen Werte bleiben.
+- Lücke zwischen Körperkante und Masshilfslinie: kein Wert in NA und TB. Die Hilfslinie beginnt an der Kante.
+- Zahlenwert für «deutlicher Abstand» der Masszahl über der Masslinie: keiner. Bausteine: 6 Einheiten = 2 mm.
+- Die Normschrift ISO 3098 selbst: Die App nutzt die Schrift Geist. Sie ist keine Normschrift.
+
+## Umsetzung am Bildschirm
+- 1 mm Papier = 3 Bildeinheiten (`MM`). Das Blatt ist 640 Einheiten breit.
+- Masszahl: Schriftgrad 15. Geist hat die Versalhöhe 0,71 (gemessen), also h = 10,65 Einheiten = 3,55 mm.
+- Masspfeil: 10,5 × 5,63 Einheiten (Länge h, 30°).
+- Überstand der Masshilfslinie: 6 Einheiten (2 mm).
+- Linienbreiten: schmal 1, breit 2. Genau wäre schmal 0,75. Das ist am Handy kaum sichtbar, darum aufgerundet. Das Verhältnis breit : schmal = 2 : 1 stimmt.
+- Abstände für neue Bilder: `MASS.abstandKante` = 30, `MASS.abstandMasslinien` = 21.
+- Farben bleiben wie in CLAUDE.md (Längen blau, Kräfte magenta usw.). Auf echten Zeichnungen ist alles schwarz.
+- Kraft-, Momenten- und Bewegungspfeile sind keine Normlinien. Sie bleiben dicker.
+
+## Bild-Check
+`cd app && npm run bildcheck` öffnet die Galerie (`#/galerie`) in Chromium mit den Startwerten 1, 2 und 3. Er prüft:
+1. **Überlappung:** Zwei Texte überlappen, wenn ihre Rahmen sich mehr als 12 % der kleineren Fläche decken.
+2. **Schrift am Handy:** Bei 390 px Breite muss jeder Text mindestens 9 px Schriftgrad haben (≈ 6,4 px Versalhöhe). Grund: Der Fliesstext hat 15–16 px. Unter 9 px liest man am Handy nur mit der Lupe.
+3. **Ausserhalb:** Kein Element ragt über das Blatt 640 × h (Toleranz 1 Einheit).
+
+Bekannte Funde stehen in `app/bildcheck/ausnahmen.json`. Nur neue Funde lassen den Check scheitern. Wer ein Bild repariert, löscht die Zeile. Der Check meldet behobene Zeilen selbst.
+Der Check läuft nicht in `npm test` und nicht in GitHub, weil er einen Browser braucht. `tests/zeichennorm.test.ts` prüft die Normwerte ohne Browser und läuft in `npm test` mit.

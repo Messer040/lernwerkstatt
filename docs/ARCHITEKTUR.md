@@ -19,13 +19,17 @@ app/
       zahl.ts               rng, pick, fmt (Komma, 39'000), parseZahl
       pruefen.ts            Antwort prüfen, Fehlerwerte, Einheitenfehler
       text.ts               farbige Textbausteine f() l() m() r() v() eq()
-      draw/svg.ts           Zeichenbausteine: blatt, kraft, kraftWinkel, kraefteplan, saeulen, massH/V, balken, bolzen, …
+      draw/svg.ts           Zeichenbausteine: blatt, kraft, kraftWinkel, kraefteplan, saeulen, massH/V, massEnde, balken, bolzen, …
+                            Normwerte: NORM_MM, MM, LB (Linienbreiten), MASS (siehe docs/ZEICHENNORM.md)
       ui/aufgabe.ts         Aufgabenkarte (Üben und Test)
       ui/seiten.ts          Start, Fach, Kapitel, Kapiteltest, Note
+      ui/galerie.ts         Galerie #/galerie: alle Bilder untereinander, feste Zufallswerte (?seed=, ?fach=, ?kapitel=)
     faecher/
       index.ts              Liste aller Fächer
       physik/<kapitel>/     index.ts (Formeln, Karten), aufgaben.ts, bilder.ts
   tests/aufgaben.test.ts    jede Aufgabe 50× mit Zufallswerten
+  tests/zeichennorm.test.ts Masspfeil, Linienbreiten, Überstand, Masszahl gegen die Norm
+  bildcheck/bildcheck.mjs   Bild-Check im Browser (npm run bildcheck), Ausnahmen in bildcheck/ausnahmen.json
 ```
 
 ## Aufgabe (Task)
@@ -89,6 +93,14 @@ app/
 - `core/draw/einpassen.ts`: `einpassen(svg)` setzt die viewBox auf den Inhalt plus 14 Einheiten Rand (Blatt-Hintergrund zählt nicht). Braucht ein Bild im Dokument.
 - `core/ui/lupe.ts`: `bilderBeobachten(main)` passt jedes neue Bild in `.blatt .bild` und `.loesung .bild` automatisch ein und macht es antippbar (Lupe, 1,2-fach, wischen erlaubt).
 - Kapitel müssen dafür nichts tun. Das Blatt bleibt 640 breit. Inhalt nicht über den Rand zeichnen.
+
+## Zeichennorm, Galerie und Bild-Check
+- Regeln und Quellen (Normen-Auszug, Tabellenbuch): `docs/ZEICHENNORM.md`.
+- Bemassung nur mit `massH`/`massV` aus `svg.ts`. Sie zeichnen Mass- und Masshilfslinien schmal, Pfeile mit Länge h und 30°, Überstand 2 mm, Masszahl mit Schriftgrad `MASS.schrift`. Bei Platzmangel: `massEnde(s, x, y, 'punkt' | 'strich')`.
+- Linienbreiten nicht frei wählen: `LB.schmal` (Hilfs-, Masslinien) und `LB.breit` (Umrisse). Abstände für neue Bilder: `MASS.abstandKante`, `MASS.abstandMasslinien`.
+- `blatt()` merkt sich die Blattgrösse in `data-blatt`. Der Bild-Check braucht das.
+- Galerie: `#/galerie` zeigt alle Aufgaben- und Lösungsbilder. Gleicher Startwert = gleiche Zahlen.
+- Bild-Check nach jeder Bildänderung: `cd app && npm run bildcheck`. Prüft Überlappung von Texten, Schrift < 9 px bei 390 px, Inhalt ausserhalb des Blatts. Screenshots: `npm run bildcheck -- --screens <ordner>`. Braucht Playwright mit Chromium, läuft darum nicht in `npm test` und nicht in GitHub.
 
 ## Design
 - Stil «Achromatic ledger» (Design-Skill, Seed 1226934261): Oberfläche ohne Farbe, Hauptknopf fast schwarz, Grund blaugrau #f2f4f7 (Zeichenpapier). Farbe nur auf Daten: Bauteilbilder, Formeln, richtig/falsch.

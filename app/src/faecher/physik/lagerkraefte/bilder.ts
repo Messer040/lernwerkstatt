@@ -34,8 +34,11 @@ export function traeger(
     kraft(s, X(q.x), y - (q.box ? 46 : 64), X(q.x), y - 10, q.lab, X(q.x) + 9, y - (q.box ? 52 : 44), q.anc ? { 'text-anchor': 'end', dx: -18 } : {});
   });
   const R = (x: number, lab: string, neg?: boolean) => {
-    if (neg) kraft(s, x, y + 70, x, y + 116, lab, x + 10, y + 104);
-    else kraft(s, x, y + 118, x, y + 72, lab, x + 10, y + 104);
+    // Lange Beschriftung am rechten Rand: links vom Pfeil, damit sie im Blatt bleibt
+    const links = x + 12 + lab.replace(/_/g, '').length * 8.5 > 630;
+    const lx = links ? x - 10 : x + 10, to: Record<string, string> = links ? { 'text-anchor': 'end' } : {};
+    if (neg) kraft(s, x, y + 70, x, y + 116, lab, lx, y + 104, to);
+    else kraft(s, x, y + 118, x, y + 72, lab, lx, y + 104, to);
   };
   R(XA, o.RA || 'F_A = ?', o.negA);
   R(XB, o.RB || 'F_B = ?');
@@ -150,8 +153,9 @@ export function hallenkran(
 /** Seilwinde: Welle in zwei Lagern, Seiltrommel, Last am Seil. */
 export function winde(p: { l: number; a: number; d: number; m: number }, o: { M?: string; RA?: string; RB?: string } = {}) {
   const s = blatt(320, 'Seilwinde mit Welle in zwei Lagern');
-  const k = 400 / p.l, xA = 120, X = (v: number) => xA + v * k, xB = X(p.l), xT = X(p.a), y = 95, yG = 300;
+  const k = 400 / p.l, xA = 120, X = (v: number) => xA + v * k, xB = X(p.l), xT = X(p.a), yG = 300;
   const dr = Math.max(26, Math.min(48, p.d * 0.16));
+  const y = Math.max(95, dr + 66); // Platz für die Masse über der Trommel
   boden(s, 40, yG, 560, 12);
   [xA, xB].forEach((x) => {
     s.append(el('polygon', { points: `${x - 18},${yG} ${x + 18},${yG} ${x + 12},${y + 14} ${x - 12},${y + 14}`, fill: C.GESTELL, stroke: '#555' }));
@@ -223,7 +227,10 @@ export function umlenk(p: { F: number }, o: { F1?: string; F2?: string; res?: st
   txt(s, cx - r - 6, cy - r + 4, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   kraft(s, 170, cy + r, 90, cy + r, o.F1 ?? `F = ${p.F} N`, 96, cy + r - 10);
   kraft(s, cx + r, 70, cx + r, 14, o.F2 ?? `F = ${p.F} N`, cx + r + 10, 34);
-  if (o.res) resultierende(s, cx, cy, cx - 70, cy - 70, o.res, cx - 76, cy - 78);
+  if (o.res) {
+    resultierende(s, cx, cy, cx - 70, cy - 70, o.res, cx - 76, cy - 76);
+    s.lastElementChild!.setAttribute('text-anchor', 'end'); // Text nach links, weg von F oben
+  }
   line(s, px, py, px, py - 80, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
   s.append(el('path', { d: `M${px},${py - 50} A50,50 0 0 0 ${px - 35.4},${py - 35.4}`, fill: 'none', stroke: C.INK }));
   txt(s, px - 12, py - 58, o.al ?? 'α = ?', { 'font-size': 14, 'text-anchor': 'end' });

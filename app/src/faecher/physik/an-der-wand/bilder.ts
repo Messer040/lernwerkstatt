@@ -13,7 +13,8 @@ export function haken(p: { F: number; al: number }, o: { F?: string; al?: string
   wand(s, 200, 15, 290);
   s.append(el('rect', { x: 168, y: hy - 4, width: 34, height: 8, fill: '#777', stroke: '#444' }));
   s.append(el('circle', { cx: hx, cy: hy, r: 6, fill: 'none', stroke: '#444', 'stroke-width': 3 }));
-  line(s, hx, hy, hx + ux * 230, hy + uy * 230, { stroke: '#444', 'stroke-width': 2 });
+  const seilL = Math.min(230, (288 - hy) / Math.max(uy, 0.01)); // Seil endet im Blatt
+  line(s, hx, hy, hx + ux * seilL, hy + uy * seilL, { stroke: '#444', 'stroke-width': 2 });
   kraft(s, hx, hy, hx + ux * 125, hy + uy * 125, o.F ?? `F = ${p.F} N`, hx + ux * 125 + 10, hy + uy * 125);
   line(s, hx, hy, hx, hy + 190, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
   s.append(el('path', { d: `M${hx},${hy + 58} A58,58 0 0 0 ${hx + 58 * ux},${hy + 58 * uy}`, fill: 'none', stroke: C.INK }));
@@ -51,7 +52,7 @@ export function konsole(p: { F: number; b: number; h: number }, o: { Z?: string;
 /** Wandwinkel, oben angeschraubt, unten an der Kippkante K. */
 export function schraubK(p: { F: number; a: number; h: number }, o: { S?: string } = {}) {
   const s = blatt(300, 'Wandwinkel mit Schrauben und Kippkante');
-  const k = Math.min(330 / p.a, 170 / p.h), yTop = 80, yS = yTop + 16, yK = yS + p.h * k, xL = 150 + p.a * k, xE = xL + 40;
+  const k = Math.min(330 / p.a, 170 / p.h), yTop = 90, yS = yTop + 16, yK = yS + p.h * k, xL = 150 + p.a * k, xE = xL + 40;
   wand(s, 150, 20, 290);
   s.append(el('rect', { x: 150, y: yTop, width: 12, height: yK - yTop, fill: C.STAHL, stroke: C.STAHLRAND }));
   s.append(el('rect', { x: 150, y: yTop, width: xE - 150, height: 12, fill: C.STAHL, stroke: C.STAHLRAND }));
