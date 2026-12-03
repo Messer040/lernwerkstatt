@@ -483,5 +483,113 @@ export const AUFGABEN: Task[] = [
       'Der Massstab gilt für alle Pfeile im selben Plan.',
     ],
   }),
-];
 
+  // ---------------- Probetest Kräfte (umgezogen aus physik/ Tab «Probetest Kräfte», q1–q8, 03.12.2026) ----------------
+  task({
+    id: 'a18', karte: 'linie', stufe: 1, familie: 'rechnen', src: 'Probetest q1',
+    title: 'Tauziehen',
+    gen: () => {
+      let A: number[], Bt: number[];
+      do { A = [0, 0, 0].map(() => rng(220, 380, 10)); Bt = [0, 0, 0].map(() => rng(220, 380, 10)); } while (Math.abs(Bt.reduce((x, y) => x + y) - A.reduce((x, y) => x + y)) < 30);
+      return { A, B: Bt };
+    },
+    draw: (p) => B.tau(p.A, p.B),
+    text: (p) => `Beim Tauziehen ziehen drei Personen von Team A nach links (${p.A.join(' N, ')} N) und drei von Team B nach rechts (${p.B.join(' N, ')} N). Berechne a) die Kraft von Team A, b) die Kraft von Team B und c) die Resultierende ${r('F_r')} (positiv = nach rechts).`,
+    asks: (p) => { const a = p.A.reduce((x, y) => x + y), b = p.B.reduce((x, y) => x + y); return [{ k: 'a) Team A', unit: 'N', v: a }, { k: 'b) Team B', unit: 'N', v: b }, { k: 'c) F_r', unit: 'N', v: b - a, neg: true }]; },
+    fehler: (p) => { const a = p.A.reduce((x, y) => x + y), b = p.B.reduce((x, y) => x + y); return [{ ask: 2, v: a + b, msg: 'Die Teams ziehen gegeneinander. Dann subtrahiert man.' }]; },
+    tipps: () => ['Innerhalb eines Teams zeigen alle Kräfte gleich: addieren.', 'Die Teams ziehen gegeneinander: subtrahieren.', 'F_r = Team B − Team A. Minus heisst: nach links.'],
+    loesung: (p) => { const a = p.A.reduce((x, y) => x + y), b = p.B.reduce((x, y) => x + y); return [`Team A: ${eq(p.A.join(' + ') + ' = ' + f(a + ' N'))}`, `Team B: ${eq(p.B.join(' + ') + ' = ' + f(b + ' N'))}`, `${eq(r('F_r') + ' = ' + b + ' − ' + a + ' = ' + r((b - a) + ' N'))}`, b > a ? 'Positiv: Team B gewinnt.' : 'Negativ: Team A gewinnt.']; },
+  }),
+
+  task({
+    id: 'a19', karte: 'linie', stufe: 1, familie: 'kette', src: 'Probetest q2',
+    title: 'Last am Kranhaken',
+    gen: () => ({ m: rng(200, 1500, 50), mH: pick([15, 20, 25, 40]) }),
+    draw: (p) => B.haken(p),
+    text: (p) => `Am Kranseil hängt ein Haken mit m_H = ${p.mH} kg. Daran hängt eine Kiste mit m = ${p.m} kg. Berechne a) die Gewichtskraft der Kiste, b) die des Hakens und c) die Seilkraft F_S in kN (g = 9,81 m/s²).`,
+    asks: (p) => [{ k: 'a) F_G Kiste', unit: 'N', v: p.m * 9.81 }, { k: 'b) F_G Haken', unit: 'N', v: p.mH * 9.81 }, { k: 'c) F_S', unit: 'kN', v: ((p.m + p.mH) * 9.81) / 1000 }],
+    fehler: (p) => [{ ask: 2, v: (p.m * 9.81) / 1000, msg: 'Das Seil trägt auch den Haken. F_S = F_G Kiste + F_G Haken.' }].filter((e) => p.mH / p.m > 0.02),
+    tipps: () => ['Beide Gewichtskräfte zeigen nach unten.', 'F_G = m · g für jede Masse.', 'Seilkraft = Summe, dann : 1000 für kN.'],
+    loesung: (p) => [`Kiste: ${eq(f('F_G') + ' = ' + p.m + ' · 9,81 = ' + f(fmt(p.m * 9.81) + ' N'))}`, `Haken: ${eq(f('F_G') + ' = ' + p.mH + ' · 9,81 = ' + f(fmt(p.mH * 9.81) + ' N'))}`, `${eq(f('F_S') + ' = ' + fmt(p.m * 9.81) + ' + ' + fmt(p.mH * 9.81) + ' = ' + fmt((p.m + p.mH) * 9.81) + ' N = ' + f(fmt(((p.m + p.mH) * 9.81) / 1000, 2) + ' kN'))}`],
+  }),
+
+  task({
+    id: 'a20', karte: 'linie', stufe: 2, familie: 'rechnen', src: 'Probetest q3',
+    title: 'Schiff mit zwei Schleppern',
+    gen: () => {
+      let F1, F2, FW, FWi;
+      do { F1 = rng(20, 60, 5); F2 = rng(10, 40, 5); FW = rng(15, 50, 5); FWi = rng(3, 12, 1); } while (Math.abs(F1 + F2 - FW - FWi) < 3);
+      return { F1, F2, FW, FWi };
+    },
+    draw: (p) => B.wagen([{ F: p.F1, dir: 1, lab: `F_1 = ${p.F1} kN` }, { F: p.F2, dir: 1, lab: `F_2 = ${p.F2} kN` }, { F: p.FW, dir: -1, lab: `F_W = ${p.FW} kN` }, { F: p.FWi, dir: -1, lab: `F_Wind = ${p.FWi} kN` }]),
+    text: (p) => `Schlepper 1 zieht vorne mit ${f('F_1 = ' + p.F1 + ' kN')}, Schlepper 2 schiebt hinten mit ${f('F_2 = ' + p.F2 + ' kN')}. Der Wasserwiderstand bremst mit ${f('F_W = ' + p.FW + ' kN')}, der Gegenwind mit ${f('F_Wind = ' + p.FWi + ' kN')}. Berechne a) die Antriebskräfte, b) die Bremskräfte und c) ${r('F_r')} (positiv = in Fahrtrichtung).`,
+    asks: (p) => [{ k: 'a) Antrieb', unit: 'kN', v: p.F1 + p.F2 }, { k: 'b) Bremsen', unit: 'kN', v: p.FW + p.FWi }, { k: 'c) F_r', unit: 'kN', v: p.F1 + p.F2 - p.FW - p.FWi, neg: true }],
+    fehler: (p) => [{ ask: 2, v: p.F1 - p.F2 - p.FW - p.FWi, msg: 'Schieben in Fahrtrichtung wirkt gleich wie Ziehen. F_2 zählt positiv.' }],
+    tipps: () => ['Ziehen vorne und Schieben hinten zeigen beide in Fahrtrichtung.', 'Wasser und Wind bremsen: entgegen.', 'F_r = (F_1 + F_2) − (F_W + F_Wind)'],
+    loesung: (p) => [`a) ${eq(p.F1 + ' + ' + p.F2 + ' = ' + f(p.F1 + p.F2 + ' kN'))}`, `b) ${eq(p.FW + ' + ' + p.FWi + ' = ' + f(p.FW + p.FWi + ' kN'))}`, `c) ${eq(r('F_r') + ' = ' + (p.F1 + p.F2) + ' − ' + (p.FW + p.FWi) + ' = ' + r(p.F1 + p.F2 - p.FW - p.FWi + ' kN'))}`, 'Ob eine Kraft zieht oder schiebt, ist egal. Es zählt die Richtung.'],
+  }),
+
+  task({
+    id: 'a21', karte: 'linie', stufe: 2, familie: 'umgekehrt', src: 'Probetest q4',
+    title: 'Bus mit Anhänger',
+    gen: () => { const FL = rng(800, 2500, 100), FRo = rng(300, 900, 50), FAn = rng(1000, 3000, 100); return { FL, FRo, FAn, FM: FL + FRo + FAn + rng(200, 800, 100) }; },
+    draw: (p) => B.wagen([{ F: p.FL + p.FRo + p.FAn, dir: 1, lab: 'F_A = ?' }, { F: p.FL, dir: -1, lab: `F_L = ${p.FL} N` }, { F: p.FRo, dir: -1, lab: `F_Roll = ${p.FRo} N` }, { F: p.FAn, dir: -1, lab: `F_Anh = ${p.FAn} N` }]),
+    text: (p) => `Ein Bus zieht einen Anhänger. Luftwiderstand ${f('F_L = ' + p.FL + ' N')}, Rollwiderstand ${f('F_Roll = ' + p.FRo + ' N')}, der Anhänger zieht mit ${f('F_Anh = ' + p.FAn + ' N')} nach hinten. a) Welche Antriebskraft braucht der Bus für konstante Geschwindigkeit? b) Der Fahrer erhöht auf ${p.FM} N. Wie gross ist jetzt ${r('F_r')}?`,
+    asks: (p) => [{ k: 'a) F_A', unit: 'N', v: p.FL + p.FRo + p.FAn }, { k: 'b) F_r', unit: 'N', v: p.FM - p.FL - p.FRo - p.FAn }],
+    fehler: (p) => [{ ask: 0, v: p.FL + p.FRo, msg: 'Der Anhänger zieht auch nach hinten. Alle drei Kräfte zusammen.' }],
+    tipps: () => ['Konstante Geschwindigkeit = Gleichgewicht: F_r = 0.', 'Antrieb = Summe aller Bremskräfte.', 'b) F_r = neue Antriebskraft − alle Bremskräfte.'],
+    loesung: (p) => [`a) ${eq(f('F_A') + ' = ' + p.FL + ' + ' + p.FRo + ' + ' + p.FAn + ' = ' + f(p.FL + p.FRo + p.FAn + ' N'))}`, `b) ${eq(r('F_r') + ' = ' + p.FM + ' − ' + (p.FL + p.FRo + p.FAn) + ' = ' + r(p.FM - p.FL - p.FRo - p.FAn + ' N'))}`, 'Der Bus wird schneller, weil F_r nach vorne zeigt.'],
+  }),
+
+  task({
+    id: 'a22', karte: 'plan', stufe: 2, familie: 'rechnen', src: 'Probetest q5',
+    title: 'Kräfteplan im Massstab rechnen',
+    gen: () => {
+      const sc = pick([50, 100, 200]);
+      let F1, F2, F3;
+      do { F1 = rng(2, 8, 1) * sc; F2 = rng(1, 6, 1) * sc; F3 = rng(1, 6, 1) * sc; } while (F1 + F2 - F3 <= 0);
+      return { sc, F1, F2, F3 };
+    },
+    draw: (p) => B.wagen([{ F: p.F1, dir: 1, lab: `F_1 = ${p.F1} N` }, { F: p.F2, dir: 1, lab: `F_2 = ${p.F2} N` }, { F: p.F3, dir: -1, lab: `F_3 = ${p.F3} N` }], { plan: true, R: 'F_r' }),
+    text: (p) => `An einem Wagen greifen drei Kräfte an: ${f('F_1 = ' + p.F1 + ' N')} und ${f('F_2 = ' + p.F2 + ' N')} nach rechts, ${f('F_3 = ' + p.F3 + ' N')} nach links. Kräftemassstab 1 cm ≙ ${p.sc} N. Berechne a) die Pfeillänge von F_1, b) ${r('F_r')} und c) die Pfeillänge von F_r.`,
+    asks: (p) => [{ k: 'a) Länge F_1', unit: 'cm', v: p.F1 / p.sc }, { k: 'b) F_r', unit: 'N', v: p.F1 + p.F2 - p.F3 }, { k: 'c) Länge F_r', unit: 'cm', v: (p.F1 + p.F2 - p.F3) / p.sc }],
+    fehler: (p) => [{ ask: 0, v: p.F1 * p.sc, msg: 'Kraft durch Massstab teilen, nicht multiplizieren.' }],
+    tipps: () => ['Pfeillänge = Kraft : Massstab.', 'F_r = F_1 + F_2 − F_3.', 'Auch F_r durch den Massstab teilen.'],
+    loesung: (p) => [`a) ${eq(p.F1 + ' N : ' + p.sc + ' N/cm = ' + l(fmt(p.F1 / p.sc) + ' cm'))}`, `b) ${eq(r('F_r') + ' = ' + p.F1 + ' + ' + p.F2 + ' − ' + p.F3 + ' = ' + r(p.F1 + p.F2 - p.F3 + ' N'))}`, `c) ${eq(fmt(p.F1 + p.F2 - p.F3) + ' : ' + p.sc + ' = ' + l(fmt((p.F1 + p.F2 - p.F3) / p.sc) + ' cm'))}`],
+  }),
+
+  task({
+    id: 'a23', karte: 'rechtwinklig', stufe: 2, familie: 'rechnen', src: 'Probetest q6',
+    title: 'Zwei Personen ziehen rechtwinklig',
+    gen: () => ({ F1: rng(200, 600, 50), F2: rng(150, 500, 50) }),
+    draw: (p) => B.rechtwinklig(p, 0),
+    text: (p) => `Zwei Personen ziehen an einer Kiste (von oben). Person 1 zieht mit ${f('F_1 = ' + p.F1 + ' N')} nach rechts, Person 2 mit ${f('F_2 = ' + p.F2 + ' N')} im rechten Winkel dazu. Berechne a) ${r('F_r')} und b) den Winkel α zwischen F_r und F_1.`,
+    asks: (p) => [{ k: 'a) F_r', unit: 'N', v: Math.hypot(p.F1, p.F2) }, { k: 'b) α', unit: '°', v: deg(Math.atan2(p.F2, p.F1)) }],
+    fehler: (p) => [{ ask: 0, v: p.F1 + p.F2, msg: 'Rechtwinklige Kräfte addiert man mit Pythagoras, nicht einfach zusammen.' }, { ask: 1, v: deg(Math.atan2(p.F1, p.F2)), msg: 'Winkel zu F_1: tan α = F_2 : F_1 (Gegenkathete : Ankathete).' }].filter((e) => e.ask === 0 || p.F1 !== p.F2),
+    tipps: () => ['Zeichne das Rechteck aus F_1 und F_2.', 'F_r = √(F_1² + F_2²)', 'tan α = F_2 : F_1'],
+    loesung: (p) => [`a) ${eq(r('F_r') + ' = √(' + p.F1 + '² + ' + p.F2 + '²) = ' + r(fmt(Math.hypot(p.F1, p.F2)) + ' N'))}`, `b) ${eq('tan α = ' + p.F2 + ' : ' + p.F1 + ' → α = ' + fmt(deg(Math.atan2(p.F2, p.F1)), 1) + '°')}`],
+  }),
+
+  task({
+    id: 'a24', karte: 'rechtwinklig', stufe: 3, familie: 'kette', src: 'Probetest q7',
+    title: 'Drei Kräfte an einem Punkt',
+    gen: () => { let F1, F3; do { F1 = rng(300, 800, 50); F3 = rng(100, 600, 50); } while (F1 - F3 < 50); return { F1, F3, F2: rng(200, 600, 50) }; },
+    draw: (p) => B.knoten(p),
+    text: (p) => `An einem Knotenblech greifen ${f('F_1 = ' + p.F1 + ' N')} nach rechts, ${f('F_3 = ' + p.F3 + ' N')} nach links und ${f('F_2 = ' + p.F2 + ' N')} senkrecht nach oben an. Berechne a) die Summe der waagrechten Kräfte F_x, b) ${r('F_r')} und c) den Winkel α zur Waagrechten.`,
+    asks: (p) => { const Fx = p.F1 - p.F3; return [{ k: 'a) F_x', unit: 'N', v: Fx }, { k: 'b) F_r', unit: 'N', v: Math.hypot(Fx, p.F2) }, { k: 'c) α', unit: '°', v: deg(Math.atan2(p.F2, Fx)) }]; },
+    fehler: (p) => [{ ask: 1, v: Math.hypot(p.F1, p.F2), msg: 'Zuerst die waagrechten Kräfte zusammenfassen: F_x = F_1 − F_3. Erst dann Pythagoras.' }],
+    tipps: () => ['Erst auf der Linie zusammenfassen: F_x = F_1 − F_3.', 'Dann ist es rechtwinklig: F_r = √(F_x² + F_2²).', 'tan α = F_2 : F_x'],
+    loesung: (p) => { const Fx = p.F1 - p.F3; return [`a) ${eq('F_x = ' + p.F1 + ' − ' + p.F3 + ' = ' + Fx + ' N')}`, `b) ${eq(r('F_r') + ' = √(' + Fx + '² + ' + p.F2 + '²) = ' + r(fmt(Math.hypot(Fx, p.F2)) + ' N'))}`, `c) ${eq('tan α = ' + p.F2 + ' : ' + Fx + ' → α = ' + fmt(deg(Math.atan2(p.F2, Fx)), 1) + '°')}`]; },
+  }),
+
+  task({
+    id: 'a25', karte: 'linie', stufe: 3, familie: 'umgekehrt', src: 'Probetest q8',
+    title: 'Zwei unbekannte Kräfte',
+    gen: () => { const F1 = rng(400, 900, 50), F2 = rng(150, 350, 50); return { F1, F2, S: F1 + F2, D: F1 - F2 }; },
+    text: (p) => `Zwei Kräfte F_1 und F_2 liegen auf derselben Wirkungslinie. Zeigen sie in die gleiche Richtung, ist die Resultierende ${p.S} N. Zeigen sie gegeneinander, ist sie ${p.D} N. F_1 ist grösser. Wie gross sind a) F_1 und b) F_2?`,
+    asks: (p) => [{ k: 'a) F_1', unit: 'N', v: p.F1 }, { k: 'b) F_2', unit: 'N', v: p.F2 }],
+    fehler: (p) => [{ ask: 0, v: p.S / 2, msg: 'Die Hälfte der Summe stimmt nur bei gleichen Kräften. Rechne (Summe + Differenz) : 2.' }],
+    tipps: () => ['Zwei Gleichungen: F_1 + F_2 = Summe und F_1 − F_2 = Differenz.', 'Addiere beide Gleichungen: F_2 fällt weg.', 'F_1 = (Summe + Differenz) : 2'],
+    loesung: (p) => [`${eq(f('F_1') + ' + ' + f('F_2') + ' = ' + p.S)} und ${eq(f('F_1') + ' − ' + f('F_2') + ' = ' + p.D)}`, `Addieren: ${eq('2 · ' + f('F_1') + ' = ' + (p.S + p.D) + ' → ' + f('F_1 = ' + p.F1 + ' N'))}`, `${eq(f('F_2') + ' = ' + p.S + ' − ' + p.F1 + ' = ' + f(p.F2 + ' N'))}`],
+  }),
+];

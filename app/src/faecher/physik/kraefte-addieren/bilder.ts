@@ -163,3 +163,45 @@ export function zweiPersonen(p: { F1: number; F2: number; g2: number }) {
   txt(s, cx + 120, cy - 8, `${p.g2}°`, { 'font-size': 13 });
   return s;
 }
+
+/** Kranhaken mit Kiste: Seil oben, Haken, Kiste; Gewichtskräfte nach unten, Seilkraft nach oben. */
+export function haken(p: { m: number; mH: number }) {
+  const s = blatt(300, 'Kiste am Kranhaken');
+  const x = 300;
+  seil(s, x, 10, x, 90);
+  s.append(el('path', { d: `M${x},90 l0,22 a14,14 0 1 1 -14,14`, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 6, 'stroke-linecap': 'round' }));
+  seil(s, x - 14, 126, x - 40, 170);
+  seil(s, x - 14, 126, x + 26, 170);
+  kiste(s, x - 70, 170, 120, 80);
+  txt(s, x - 10, 216, `m = ${p.m} kg`, { 'text-anchor': 'middle', 'font-size': 15 });
+  txt(s, x + 24, 108, `Haken m_H = ${p.mH} kg`, { 'font-size': 14 });
+  kraft(s, x + 6, 70, x + 6, 20, 'F_S = ?', x + 16, 40);
+  kraft(s, x - 10, 250, x - 10, 292, 'F_G', x + 2, 284);
+  return s;
+}
+
+/** Drei Kräfte an einem Knotenblech: F1 rechts, F3 links, F2 oben. */
+export function knoten(p: { F1: number; F2: number; F3: number }) {
+  const s = blatt(280, 'Drei Kräfte an einem Knotenblech');
+  const x0 = 320, y0 = 200, sc = 170 / Math.max(p.F1, p.F2, p.F3);
+  s.append(el('polygon', { points: `${x0 - 30},${y0 + 24} ${x0 + 30},${y0 + 24} ${x0 + 18},${y0 - 22} ${x0 - 18},${y0 - 22}`, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.4 }));
+  bolzen(s, x0, y0);
+  kraft(s, x0 + 8, y0, x0 + 8 + p.F1 * sc, y0, `F_1 = ${p.F1} N`, x0 + 8 + p.F1 * sc, y0 - 14, { 'text-anchor': 'end' });
+  kraft(s, x0 - 8, y0, x0 - 8 - p.F3 * sc, y0, `F_3 = ${p.F3} N`, x0 - 8 - p.F3 * sc, y0 - 14);
+  kraft(s, x0, y0 - 8, x0, y0 - 8 - p.F2 * sc, `F_2 = ${p.F2} N`, x0 + 12, y0 - 8 - p.F2 * sc + 14);
+  return s;
+}
+
+/** Tauziehen: Seil, Team A zieht links, Team B rechts, jede Person ein Pfeil. */
+export function tau(A: number[], Bt: number[]) {
+  const s = blatt(230, 'Tauziehen mit zwei Teams');
+  const y = 200, sc = 220 / Math.max(...A, ...Bt);
+  seil(s, 40, y, 600, y);
+  s.append(el('rect', { x: 312, y: y - 14, width: 16, height: 28, fill: C.V, rx: 3 }));
+  txt(s, 320, y + 34, 'Mitte', { 'text-anchor': 'middle', 'font-size': 13, fill: C.GRAU });
+  A.forEach((F, i) => { const yy = 40 + i * 48; kraft(s, 300, yy, 300 - F * sc, yy, `A${i + 1} = ${F} N`, 300 - F * sc, yy - 10); });
+  Bt.forEach((F, i) => { const yy = 40 + i * 48; kraft(s, 340, yy, 340 + F * sc, yy, `B${i + 1} = ${F} N`, 340 + F * sc, yy - 10, { 'text-anchor': 'end' }); });
+  txt(s, 60, y - 16, 'Team A', { 'font-size': 15, 'font-weight': 600 });
+  txt(s, 580, y - 16, 'Team B', { 'font-size': 15, 'font-weight': 600, 'text-anchor': 'end' });
+  return s;
+}

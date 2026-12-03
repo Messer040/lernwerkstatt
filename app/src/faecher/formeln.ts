@@ -3,6 +3,14 @@
 // zieht core/formel.ts die Formel aus dem Lösungsweg. Die Zeile steht zuoberst im Lösungsweg und in der Bild-Erklärung.
 export const FORMELN: Record<string, Record<string, string[]>> = {
   'physik/addieren': {
+    a18: ['F_r = ΣF_rechts − ΣF_links'],
+    a19: ['F_G = m · g', 'F_S = F_G,Kiste + F_G,Haken'],
+    a20: ['F_r = (F_1 + F_2) − (F_W + F_Wind)'],
+    a21: ['F_A = F_L + F_Roll + F_Anh'],
+    a22: ['l = F : M_K', 'F_r = F_1 + F_2 − F_3'],
+    a23: ['F_r = √(F_1² + F_2²)', 'tan α = F_2 : F_1'],
+    a24: ['F_x = F_1 − F_3', 'F_r = √(F_x² + F_2²)', 'tan α = F_2 : F_x'],
+    a25: ['F_1 = (F_r,gleich + F_r,gegen) : 2'],
     a4: ['F₁ + F₂ − F₃ = 0', 'F₃ = F₁ + F₂'],
     a6: ['l = F : M_k', 'F_r = F₁ − F₂'],
     a7: ['F_r = √(F₁² + F₂²)', 'tan φ = F₂ : F₁'],
