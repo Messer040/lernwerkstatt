@@ -6,7 +6,8 @@ import { fmt } from '../../../core/zahl';
 
 export function schluessel(p: { F?: number; l: number; M?: number }, gesucht: 'M' | 'F') {
   const s = blatt(260, 'Schraubenschlüssel mit Kraft am Hebelende');
-  const cx = 160, cy = 150, x = cx + p.l;
+  // Länge bis 400 mm massstäblich, darüber gestaucht, damit der Schlüssel im Blatt (640 breit) bleibt
+  const cx = 160, cy = 150, x = cx + Math.min(p.l, 400);
   balken(s, cx - 6, x + 18, cy, 18);
   sechskant(s, cx, cy);
   bolzen(s, cx, cy);

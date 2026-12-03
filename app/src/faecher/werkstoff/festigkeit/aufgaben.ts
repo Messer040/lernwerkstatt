@@ -8,6 +8,7 @@ import { task, type ErklEigen, type Task } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 
 type Bild = () => SVGSVGElement;
 const E = (...s: [string, Bild][]): ErklEigen => ({ schritte: s.map(([cap, bild]) => ({ cap, bild })) });
@@ -22,17 +23,6 @@ function wahl(k: string, opts: string[], why: string[], pos: number) {
 }
 const pos = () => pick([0, 1, 2, 3]);
 
-/** Beim ersten Aufruf die Buchwerte, danach Zufallswerte. */
-function erst<P>(b: P, zufall: () => P): () => P {
-  let e = true;
-  return () => {
-    if (e) {
-      e = false;
-      return b;
-    }
-    return zufall();
-  };
-}
 /** Zufall mit Bedingung (z. B. sinnvolle Sicherheit). */
 function bis<P>(z: () => P, ok: (p: P) => boolean): () => P {
   return () => {

@@ -1,6 +1,7 @@
 // Seiten: Start, Fach, Kapitel (Liste), Aufgabe (einzeln), Kapiteltest.
 import type { Fach, Kapitel, Stufe, Task } from '../types';
 import { einpassen } from '../draw/einpassen';
+import { probeWerte } from '../erst';
 import { FAMILIEN, STUFEN } from '../types';
 import { aufgabenKarte, stufenMarke } from './aufgabe';
 import { h, tiefstellen } from './dom';
@@ -283,7 +284,7 @@ export function aufgabeSeite(f: Fach, k: Kapitel, id: string, fi: Filter): HTMLE
 function vorschau(basis: string, liste: Task[], aktiv: string, q: string): HTMLElement {
   const i = liste.findIndex((t) => t.id === aktiv);
   const eintraege = liste.map((t, n) => {
-    const bild = t.draw ? t.draw(t.gen()) : null;
+    const bild = t.draw ? t.draw(probeWerte(t)) : null;
     bild?.removeAttribute('aria-label');
     bild?.setAttribute('aria-hidden', 'true');
     const a = h(
@@ -384,7 +385,7 @@ export function testSeite(f: Fach, k: Kapitel): HTMLElement {
     auswahl.forEach((t) => {
       const s = stand.get(t.id);
       p += s?.p ?? 0;
-      max += s?.max ?? t.asks(t.gen()).length;
+      max += s?.max ?? t.asks(probeWerte(t)).length;
     });
     const offen = auswahl.length - stand.size;
     const pt = (x: number) => String(x).replace('.', ',');

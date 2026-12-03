@@ -7,6 +7,7 @@ import { task, type ErklEigen, type Task } from '../../../core/types';
 import { eq, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 
 type Bild = () => SVGSVGElement;
 /** Bild-Erklärung aus [Text, Bild]-Paaren. */
@@ -22,17 +23,6 @@ function wahl(k: string, opts: string[], why: string[], pos: number) {
 }
 const pos = () => pick([0, 1, 2, 3]);
 
-/** Beim ersten Aufruf die Prüfungswerte, danach Zufallswerte. */
-function erst<P>(b: P, zufall: () => P): () => P {
-  let e = true;
-  return () => {
-    if (e) {
-      e = false;
-      return b;
-    }
-    return zufall();
-  };
-}
 
 const RHO = { Cu: 0.0178, Al: 0.028, Ko: 0.49 };
 const flaeche = (d: number) => (Math.PI * d * d) / 4;

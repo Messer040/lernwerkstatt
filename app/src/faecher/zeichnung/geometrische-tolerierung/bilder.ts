@@ -13,7 +13,7 @@ const E = 4;
 
 /** Text unter dem Bild: welche Anzeige die Uhr gerade zeigt. */
 const uhrNotiz = (d: Zeichnung, x: number, y: number, teil: number, stelle: string, wert: number) =>
-  d.notiz(x, y, `Uhr im Bild: ${teil ? `Teil ${teil}, ` : ''}${stelle}, Anzeige ${hs(wert)} mm`);
+  d.notiz(x, y, `Uhr im Bild: ${teil ? `Teil ${teil}, ` : ''}${stelle}, Anzeige ${hs(wert)} mm`, true);
 
 /** Zwölf Symbole in fester, gemischter Reihenfolge, ohne Gruppen (sonst verrät das Bild die Lösung). */
 export function symbolTafel(): SVGSVGElement {
@@ -51,7 +51,7 @@ export function winkelPruefen(tol: string, wert: number, teil: number, oben: boo
   d.weg(92, 64, 92, 40, '');
   d.notiz(94, 54, 'Uhr fährt');
   d.notiz(94, 58, 'nach oben');
-  uhrNotiz(d, 22, 94, teil, oben ? 'Stelle 2 (oben)' : 'Stelle 1 (unten)', wert);
+  uhrNotiz(d, 22, 96, teil, oben ? 'Stelle 2 (oben)' : 'Stelle 1 (unten)', wert);
   return d.s;
 }
 
@@ -96,7 +96,7 @@ export function platteWandern(tol: string, start: number): SVGSVGElement {
   d.stelle(112, 70, '?');
   d.messuhr(38, 62, start / 100, 78, 22);
   d.weg(50, 57, 110, 57, 'Messuhr fährt über die Fläche');
-  d.notiz(18, 92, `Uhr im Bild: am Start (S), Anzeige ${hs(start)} mm`);
+  d.notiz(18, 92, `Uhr im Bild: am Start (S), Anzeige ${hs(start)} mm`, true);
   return d.s;
 }
 

@@ -71,8 +71,9 @@ export class Zeichnung {
   ted(cx: number, cy: number, t: string) {
     tedMass(this.s, cx * E, cy * E, t);
   }
-  notiz(x: number, y: number, t: string) {
-    txt(this.s, x * E, y * E, t, { 'font-size': 14, fill: C.GRAU });
+  /** Grauer Hinweis. `gross`: wichtige Angabe (z. B. Uhranzeige), am Handy gut lesbar. */
+  notiz(x: number, y: number, t: string, gross = false) {
+    txt(this.s, x * E, y * E, t, gross ? { 'font-size': 20, fill: C.INK } : { 'font-size': 14, fill: C.GRAU });
   }
   /**
    * Toleranzindikator bei (fx, fy) und Hinweislinien. Jede Hinweislinie ist eine Punktliste.

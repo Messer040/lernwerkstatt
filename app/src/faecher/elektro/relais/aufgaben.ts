@@ -7,6 +7,7 @@ import { task, type ErklEigen, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 
 const ug = l; // Gesamtspannung
 const ut = f; // Teilspannung
@@ -26,17 +27,6 @@ function wahl(k: string, opts: string[], why: string[], pos: number) {
 }
 const pos = () => pick([0, 1, 2, 3]);
 
-/** Beim ersten Aufruf die Buchwerte, danach Zufallswerte. */
-function erst<P>(b: P, zufall: () => P): () => P {
-  let e = true;
-  return () => {
-    if (e) {
-      e = false;
-      return b;
-    }
-    return zufall();
-  };
-}
 
 const BUCH = 'nach Buch 3.7.1, Nr. 14';
 const KREATIV = 'Kreativ';

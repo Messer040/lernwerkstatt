@@ -172,54 +172,55 @@ export function waelzkoerper(art: Koerper): S {
 /** Welle mit zwei Rillenkugellagern: links Loslager, rechts Festlager (obere Hälfte gespiegelt). frage: Buchstaben A und B statt Namen. */
 export function festLosLagerung(o: { frage?: boolean; nummern?: boolean } = {}): S {
   const s = blatt(340, 'Fest- und Loslager an einer Welle');
-  const cy = 170, Yl = (r: number) => cy - r;
+  // Welle kurz gehalten (D = Verschiebung der rechten Seite), damit das Bild am Handy gross genug ist
+  const cy = 170, Yl = (r: number) => cy - r, D = 100;
   const g = el('g', {});
   s.append(g);
   const R = (x1: number, x2: number, r1: number, r2: number, fill: string) =>
     g.append(el('rect', { x: x1, y: Yl(r2), width: x2 - x1, height: r2 - r1, fill, stroke: RAND, 'stroke-width': 1.3 }));
   const H = ref(s, 'hat'), GEH = C.GESTELL;
   // Welle
-  R(30, 150, 0, 30, C.STAHL); R(150, 430, 0, 38, C.STAHL); R(430, 600, 0, 30, C.STAHL);
+  R(30, 150, 0, 30, C.STAHL); R(150, 430 - D, 0, 38, C.STAHL); R(430 - D, 600 - D, 0, 30, C.STAHL);
   // Lager links (Los) und rechts (Fest): Innenring, Aussenring, Kugel
   const lager = (x: number) => {
     R(x, x + 40, 30, 42, H); R(x, x + 40, 58, 70, H);
     g.append(el('circle', { cx: x + 20, cy: Yl(50), r: 8, fill: KOERPER, stroke: C.INK, 'stroke-width': 1.3 }));
   };
-  lager(110); lager(430);
+  lager(110); lager(430 - D);
   // Links: Sicherungsring am Innenring, Gehäuse mit Spiel neben dem Aussenring
   R(102, 110, 26, 36, '#666');
   R(70, 190, 70, 108, GEH);
   R(70, 94, 46, 70, GEH);
   R(166, 190, 46, 70, GEH);
   // Rechts: Gehäuseschulter + Deckel klemmen den Aussenring, Nutmutter am Innenring
-  R(380, 500, 70, 108, GEH);
-  R(400, 430, 46, 70, GEH);
-  R(470, 500, 46, 70, GEH);
-  R(500, 512, 46, 108, GEH);
-  R(470, 488, 30, 44, '#7d8794');
+  R(380 - D, 500 - D, 70, 108, GEH);
+  R(400 - D, 430 - D, 46, 70, GEH);
+  R(470 - D, 500 - D, 46, 70, GEH);
+  R(500 - D, 512 - D, 46, 108, GEH);
+  R(470 - D, 488 - D, 30, 44, '#7d8794');
   const unten = g.cloneNode(true) as G;
   unten.setAttribute('transform', `translate(0 ${2 * cy}) scale(1 -1)`);
   s.append(unten);
-  mittellinie(s, 15, cy, 625, cy);
-  const t = (x: number, y: number, s1: string, o2: Record<string, string | number> = {}) => txt(s, x, y, s1, { 'text-anchor': 'middle', 'font-size': 16, ...o2 });
+  mittellinie(s, 15, cy, 625 - D, cy);
+  const t = (x: number, y: number, s1: string, o2: Record<string, string | number> = {}) => txt(s, x, y, s1, { 'text-anchor': 'middle', 'font-size': 20, ...o2 });
   if (o.frage) {
-    t(130, 30, 'A', { 'font-size': 22, 'font-weight': 700 });
-    t(450, 30, 'B', { 'font-size': 22, 'font-weight': 700 });
+    t(130, 30, 'A', { 'font-size': 26, 'font-weight': 700 });
+    t(450 - D, 30, 'B', { 'font-size': 26, 'font-weight': 700 });
   } else {
     t(130, 30, 'Loslager', { 'font-weight': 600 });
-    t(450, 30, 'Festlager', { 'font-weight': 600 });
+    t(450 - D, 30, 'Festlager', { 'font-weight': 600 });
   }
-  if (!o.frage) txt(s, 130, 52, '↔', { 'text-anchor': 'middle', 'font-size': 22, fill: C.L });
+  if (!o.frage) txt(s, 130, 54, '↔', { 'text-anchor': 'middle', 'font-size': 26, fill: C.L });
   if (o.nummern) {
     const nr = (n: string, x: number, y: number, zx: number, zy: number) => {
       line(s, x, y, zx, zy, { stroke: C.INK, 'stroke-width': 1.1 });
-      s.append(el('circle', { cx: x, cy: y, r: 12, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
-      t(x, y + 5, n, { 'font-size': 15, 'font-weight': 600 });
+      s.append(el('circle', { cx: x, cy: y, r: 15, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
+      t(x, y + 6, n, { 'font-size': 19, 'font-weight': 600 });
     };
-    nr('1', 40, 255, 106, Yl(-30));
-    nr('2', 40, 300, 82, Yl(-60));
-    nr('3', 600, 255, 506, Yl(-80));
-    nr('4', 600, 300, 481, Yl(-37));
+    nr('1', 36, 250, 106, Yl(-30));
+    nr('2', 36, 300, 82, Yl(-60));
+    nr('3', 600 - D, 250, 506 - D, Yl(-80));
+    nr('4', 600 - D, 300, 481 - D, Yl(-37));
   }
   return s;
 }
