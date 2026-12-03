@@ -5,7 +5,7 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
-- [ ] **Messschraube ablesen als Übung** (M, 03.12.): Bild `messschraube({wert})` ist ablesbar. Aufgaben mit Zufallswert bauen (Fehlwerte: halber mm vergessen, Trommel ×0,1 statt ×0,01). Passt in ein Kapitel «Messen und Prüfen» (Fertigungstechnik/Q-Sicherung, 2. Sem.).
+- [ ] **Messschraube ablesen als Übung** (M, 03.12.): Bild `messschraube({wert})` ist ablesbar. Aufgaben mit Zufallswert bauen (Fehlwerte: halber mm vergessen, Trommel ×0,1 statt ×0,01). Passt in ein Kapitel «Messen und Prüfen» (Fertigungstechnik/Q-Sicherung, 2. Sem.). Dazu Messuhr-Vergleichsmessung mit `messuhrVergleich({stapel, abw, frage: true})`: Endmasse wählen, Istmass rechnen (Fehlwert: Vorzeichen falsch).
 - [ ] **Zylinder-Bilder auch im Stil Blueprint** (S, 03.12.): `zylinderSchnitt` und `oringDruck` gibt es nur im weissen Stil. Variante mit `bpBlatt`, `medium`, `oring` ergänzen.
 - [ ] **Standbild «Non-impact / Impact» (drei Kolben mit Wasser, Öl, Gas) einordnen** (S, 03.12.): Thema aus dem Bild allein unklar. Elias fragen.
 - [ ] **Kapitel «Dichtungen» bauen** (M, 03.12.): Bisher nur Nachschlagen Maschinentechnik «Dichtungen am Zylinder» (5 Einträge, Bilder `zylinderSchnitt`, `oringDruck` in `faecher/maschinen/zylinder.ts`), Quelle Video «The Art of the Seal». Für ein Kapitel fehlen Buchseiten oder Lehrer-Unterlagen: statisch/dynamisch, O-Ring, Nutring, RWDR, Abstreifer, Spaltextrusion. Warten, bis das Thema in der Schule kommt (Elias fragen).

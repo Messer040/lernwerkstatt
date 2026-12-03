@@ -153,14 +153,19 @@ export function ablesen(wert: number) {
  * Bügelmessschraube 0–15 mm im Blueprint-Stil. Steigung 0,5 mm, Trommel mit 50 Teilen.
  * wert: Messwert in mm (zwei Stellen), zeigeWert: Wert als Text darunter.
  */
-export function messschraube(o: { wert?: number; zeigeWert?: boolean } = {}): S {
+export function messschraube(o: { wert?: number; zeigeWert?: boolean; kraft?: boolean } = {}): S {
   const w = Math.min(15, Math.max(0, o.wert ?? 7.38));
   const { huelse, trommel } = ablesen(w);
   const s = bpBlatt(330, `Bügelmessschraube, Anzeige ${o.zeigeWert ? w.toFixed(2).replace('.', ',') + ' mm' : 'ablesen'}`);
   const k = 10; // px pro mm
   const y = 140, x0 = 150, xH = 312; // Achse, Messfläche Amboss, Nullstrich Hülse
   // Bügel (U-Form) in Gussgrau
-  s.append(e('path', { d: `M86,${y - 28} L136,${y - 28} L136,${y + 40} A80,80 0 0 0 296,${y + 40} L296,${y - 32} L346,${y - 32} L346,${y + 40} A130,130 0 0 1 86,${y + 40} Z`, fill: url(s, 'gussV') }));
+  const buegel = `M86,${y - 28} L136,${y - 28} L136,${y + 40} A80,80 0 0 0 296,${y + 40} L296,${y - 32} L346,${y - 32} L346,${y + 40} A130,130 0 0 1 86,${y + 40} Z`;
+  s.append(e('path', { d: buegel, fill: url(s, 'gussV') }));
+  if (o.kraft) {
+    // zu viel Messkraft: Bügel federt auf (stark übertrieben, gestrichelt)
+    s.append(e('path', { d: buegel, fill: 'none', stroke: '#fff', 'stroke-width': 1.2, 'stroke-dasharray': '5 4', transform: `rotate(-4 216 ${y + 170})` }));
+  }
   // Amboss und Spindel
   metall(s, 136, y - 18, x0 - 136, 36, 'silber', { rx: 2 });
   const xSp = x0 + w * k; // Spindel-Messfläche
@@ -187,7 +192,134 @@ export function messschraube(o: { wert?: number; zeigeWert?: boolean } = {}): S 
   }
   // Messobjekt: Spalt zwischen Amboss und Spindel, Wert
   if (w > 0.5) mass(s, x0, y - 40, xSp, y - 40, '', { farbe: BP.L });
-  if (o.zeigeWert) titel(s, 320, 310, `Anzeige ${w.toFixed(2).replace('.', ',')} mm`, { 'font-size': 18, roh: 1 });
+  if (o.kraft) {
+    // Drehung an der Ratsche (orange) und Kraft auf den Bügel (magenta)
+    const xr = xK + 102;
+    s.append(e('path', { d: `M${xr - 18},${y + 46} A20,48 0 0 0 ${xr - 18},${y - 46}`, fill: 'none', stroke: BP.V, 'stroke-width': 4, 'marker-end': 'none' }));
+    s.append(e('path', { d: `M${xr - 26},${y - 40} L${xr - 18},${y - 52} L${xr - 8},${y - 42} Z`, fill: BP.V }));
+    s.append(e('line', { x1: 250, y1: y - 60, x2: 160, y2: y - 60, stroke: BP.F, 'stroke-width': 4 }));
+    s.append(e('path', { d: `M150,${y - 60} L164,${y - 68} L164,${y - 52} Z`, fill: BP.F }));
+    titel(s, 470, 40, 'Ratsche begrenzt die Messkraft', { 'font-size': 14 });
+    titel(s, 470, 62, 'zu viel Kraft: Bügel federt auf', { 'font-size': 12, fill: BP.TEXT2 });
+  } else if (o.zeigeWert) titel(s, 320, 310, `Anzeige ${w.toFixed(2).replace('.', ',')} mm`, { 'font-size': 18, roh: 1 });
   else titel(s, 320, 310, 'Wie gross ist der Messwert?', { 'font-size': 16 });
+  return s;
+}
+
+
+/** Kleines Zahnrad (Messing) mit z Zähnen. */
+function ritzel(s: S, cx: number, cy: number, r: number, z = 10) {
+  let d = '';
+  for (let i = 0; i < z; i++) {
+    const a = (i / z) * 2 * Math.PI, b = ((i + 0.5) / z) * 2 * Math.PI, h = r * 0.28;
+    const p = (w: number, rr: number) => `${(cx + rr * Math.cos(w)).toFixed(1)},${(cy + rr * Math.sin(w)).toFixed(1)}`;
+    d += `${i ? 'L' : 'M'}${p(a - 0.12, r)} L${p(a - 0.05, r + h)} L${p(a + 0.12, r + h)} L${p(a + 0.19, r)} L${p(b + 0.12, r)} `;
+  }
+  s.append(e('path', { d: d + 'Z', fill: url(s, 'messingV') }));
+  s.append(e('circle', { cx, cy, r: r * 0.35, fill: '#6b5120' }));
+  s.append(e('circle', { cx, cy, r: r * 0.18, fill: url(s, 'silberH') }));
+}
+
+/** Zifferblatt einer Messuhr: 100 Teile = 1 mm, Zeiger aus der Abweichung in mm. */
+function zifferblatt(s: S, cx: number, cy: number, r: number, abw: number) {
+  s.append(e('circle', { cx, cy, r: r + 8, fill: url(s, 'silberH') }));
+  s.append(e('circle', { cx, cy, r, fill: '#f2f3f5' }));
+  for (let i = 0; i < 100; i++) {
+    const a = (i / 100) * 2 * Math.PI - Math.PI / 2, l = i % 10 ? (i % 5 ? 5 : 8) : 12;
+    s.append(e('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: cx + (r - l) * Math.cos(a), y2: cy + (r - l) * Math.sin(a), stroke: '#16181c', 'stroke-width': i % 10 ? 0.8 : 1.6 }));
+    if (i % 10 === 0) titel(s, cx + (r - 22) * Math.cos(a), cy + (r - 22) * Math.sin(a) + 4, String(i), { fill: '#16181c', 'font-size': 10, roh: 1 });
+  }
+  const a = (abw / 0.01 / 100) * 2 * Math.PI - Math.PI / 2;
+  s.append(e('line', { x1: cx, y1: cy, x2: cx + (r - 10) * Math.cos(a), y2: cy + (r - 10) * Math.sin(a), stroke: '#16181c', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+  s.append(e('circle', { cx, cy, r: 5, fill: url(s, 'silberH') }));
+}
+
+/**
+ * Vergleichsmessung mit der Messuhr: zuerst auf einem Endmass-Stapel auf 0 stellen, dann das Werkstück messen.
+ * Rechts das Innere: Zahnstange am Messbolzen dreht ein Ritzel.
+ */
+export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: boolean } = {}): S {
+  const st = o.stapel ?? [40, 1.5], abw = o.abw ?? 0.03;
+  const soll = st.reduce((a, b) => a + b, 0);
+  const s = bpBlatt(380, 'Vergleichsmessung mit Messuhr und Endmassen');
+  const yP = 320, yO = 236; // Platte oben, Oberkante Stapel
+  metall(s, 30, yP, 580, 30, 'platte');
+  // Stativ
+  metall(s, 44, yP - 14, 56, 14, 'silber');
+  metall(s, 64, 110, 16, yP - 124, 'silber');
+  metall(s, 60, 192, 24, 22, 'silber');
+  metall(s, 84, 198, 236, 10, 'silber');
+  // Messuhr mit Bolzen
+  const cx = 330, cy = 100;
+  metall(s, cx - 7, 170, 14, 60, 'silber');
+  metall(s, cx - 13, 192, 26, 22, 'silber');
+  s.append(e('circle', { cx, cy: yO - 6 - abw * 100, r: 6, fill: url(s, 'silberH') }));
+  zifferblatt(s, cx, cy, 66, abw);
+  // Endmass-Stapel (nicht massstäblich): höchstens 3 Blöcke
+  const hs = st.map((v) => (v >= 10 ? 52 : 32));
+  const tot = hs.reduce((a, b) => a + b, 0);
+  let yy = yP;
+  st.forEach((v, i) => {
+    yy -= hs[i] * ((yP - yO) / tot);
+    const hh = hs[i] * ((yP - yO) / tot);
+    metall(s, 150, yy, 80, hh - 2, 'silber', { rx: 1 });
+    titel(s, 190, yy + hh / 2 + 5, String(v).replace('.', ','), { fill: '#16181c', 'font-size': 13, roh: 1 });
+  });
+  // Werkstück (Zylinder), Oberkante übertrieben höher
+  const yW = yO - abw * 100 * 0.6 - 4;
+  s.append(e('rect', { x: 286, y: yW, width: 88, height: yP - yW, fill: url(s, 'metallV') }));
+  hilfslinie(s, 140, yO, 280, yO);
+  hilfslinie(s, 374, yW, 420, yW);
+  hilfslinie(s, 374, yO, 420, yO);
+  mass(s, 138, yO, 138, yP, '', { farbe: BP.L });
+  titel(s, 190, yO - 12, `${String(soll).replace('.', ',')} mm`, { 'font-size': 15, roh: 1, fill: BP.L });
+  titel(s, 426, yW + 10, o.frage ? '?' : `+${abw.toFixed(2).replace('.', ',')} mm`, { 'text-anchor': 'start', 'font-size': 16, roh: 1 });
+  // Rechts: Zahnstange und Ritzel
+  metall(s, 500, 40, 18, 140, 'silber');
+  for (let i = 0; i < 9; i++) s.append(e('path', { d: `M518,${52 + i * 14} L528,${57 + i * 14} L528,${61 + i * 14} L518,${66 + i * 14} Z`, fill: url(s, 'silberV') }));
+  ritzel(s, 556, 110, 22, 10);
+  titel(s, 540, 210, 'Zahnstange', { 'font-size': 12 });
+  titel(s, 540, 228, 'dreht Ritzel', { 'font-size': 12 });
+  return s;
+}
+
+/**
+ * Schaltender Taster (KMG) von der Seite: Feder drückt den Tasteinsatz auf drei Auflagen.
+ * Links in Ruhe (alle Kontakte zu), rechts angetastet (Taststift kippt, ein Kontakt öffnet → Signal).
+ */
+export function schaltTaster(): S {
+  const s = bpBlatt(380, 'Schaltender Taster in Ruhe und angetastet');
+  const teil = (x0: number, kipp: boolean) => {
+    const cx = x0 + 140;
+    // Gehäusedeckel und Feder
+    metall(s, cx - 40, 30, 80, 12, 'silber', { rx: 3 });
+    metall(s, cx - 12, 16, 24, 16, 'silber', { rx: 2 });
+    for (let i = 0; i < 7; i++) s.append(e('ellipse', { cx, cy: 52 + i * 11, rx: 18, ry: 4, fill: 'none', stroke: '#d8a8c8', 'stroke-width': 4 }));
+    // Auflagen links und rechts (je zwei Kugeln auf Sockel)
+    for (const sx of [-1, 1]) {
+      metall(s, cx + sx * 95 - 22, 158, 44, 8, 'silber', { rx: 2 });
+      for (const dx of [-9, 9]) s.append(e('circle', { cx: cx + sx * 95 + dx, cy: 150, r: 8, fill: url(s, 'oring') }));
+    }
+    // Tasteinsatz: Arm + Nabe + Stift + Rubinkugel, beim Kippen um rechte Auflage gedreht
+    const g = e('g', kipp ? { transform: `rotate(7 ${cx + 95} 140)` } : {});
+    g.append(e('rect', { x: cx - 105, y: 132, width: 210, height: 12, rx: 6, fill: url(s, 'silberH') }));
+    g.append(e('rect', { x: cx - 18, y: 124, width: 36, height: 26, rx: 4, fill: url(s, 'metallV') }));
+    g.append(e('rect', { x: cx - 3, y: 150, width: 6, height: 160, fill: url(s, 'messingV') }));
+    g.append(e('circle', { cx, cy: 318, r: 11, fill: '#c41f2c' }));
+    g.append(e('circle', { cx: cx - 3, cy: 314, r: 3, fill: '#fff', opacity: 0.8 }));
+    s.append(g);
+    if (kipp) {
+      // Kontakt links offen: Signal
+      glanz(s, cx - 95, 140, 14, BP.STRAHL_GELB);
+      titel(s, cx - 95, 196, 'Kontakt offen', { 'font-size': 12 });
+      // Antastkraft
+      s.append(e('line', { x1: cx + 50, y1: 305, x2: cx + 6, y2: 305, stroke: BP.F, 'stroke-width': 4 }));
+      s.append(e('path', { d: `M${cx - 6},305 L${cx + 8},297 L${cx + 8},313 Z`, fill: BP.F }));
+      titel(s, cx, 370, 'angetastet: Signal', { 'font-size': 14 });
+    } else titel(s, cx, 370, 'in Ruhe: alle Kontakte zu', { 'font-size': 14 });
+  };
+  teil(10, false);
+  teil(330, true);
+  s.append(e('line', { x1: 320, y1: 30, x2: 320, y2: 350, stroke: BP.RAHMEN, 'stroke-width': 1, opacity: 0.5 }));
   return s;
 }
