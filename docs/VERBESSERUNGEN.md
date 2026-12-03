@@ -5,6 +5,9 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+- [ ] **Messschraube ablesen als Übung** (M, 03.12.): Bild `messschraube({wert})` ist ablesbar. Aufgaben mit Zufallswert bauen (Fehlwerte: halber mm vergessen, Trommel ×0,1 statt ×0,01). Passt in ein Kapitel «Messen und Prüfen» (Fertigungstechnik/Q-Sicherung, 2. Sem.).
+- [ ] **Zylinder-Bilder auch im Stil Blueprint** (S, 03.12.): `zylinderSchnitt` und `oringDruck` gibt es nur im weissen Stil. Variante mit `bpBlatt`, `medium`, `oring` ergänzen.
+- [ ] **Standbild «Non-impact / Impact» (drei Kolben mit Wasser, Öl, Gas) einordnen** (S, 03.12.): Thema aus dem Bild allein unklar. Elias fragen.
 - [ ] **Kapitel «Dichtungen» bauen** (M, 03.12.): Bisher nur Nachschlagen Maschinentechnik «Dichtungen am Zylinder» (5 Einträge, Bilder `zylinderSchnitt`, `oringDruck` in `faecher/maschinen/zylinder.ts`), Quelle Video «The Art of the Seal». Für ein Kapitel fehlen Buchseiten oder Lehrer-Unterlagen: statisch/dynamisch, O-Ring, Nutring, RWDR, Abstreifer, Spaltextrusion. Warten, bis das Thema in der Schule kommt (Elias fragen).
 - [ ] **Standbild «zwei O-Ringe, Öl von unten» (Video 9:35) einordnen** (S, 03.12.): Zweck aus dem Bild allein unklar (Platte auf Stange, Bohrung von unten). Elias fragen, was das Video dort zeigt.
 - [x] **Getriebe-Zeichenstil vereinheitlicht** (erledigt 03.12., freigegeben von Elias 02.12.): Neuer Baustein `core/draw/getriebe.ts` (`radSchnitt` mit Kopf-, Teil-, Fusskreis, `lagerX`, `wand`, `welleBalken`, `flussBand`). `uebersetzung/schema` mit Gehäuse, Lagern, Kraftfluss-Band und Schrift 18 px; Schaltgetriebe (Schieberad, Kupplung, kombiniert) mit neuen Rädern. Nach Buchabgleich: Kraftfluss magenta. Neue Kettenaufgaben u28–u31.

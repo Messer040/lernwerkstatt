@@ -6,6 +6,7 @@ import * as BE from './werkstoff/beanspruchung/bilder';
 import { hierarchie, massmerkmale } from './zeichnung/gps-grundsaetze/bilder';
 import { tafel } from './englisch/fertigung/bilder';
 import { oringDruck, zylinderSchnitt } from './maschinen/zylinder';
+import { endmassLicht, interferometer, luftmessung, messschraube } from './zeichnung/messtechnik';
 
 export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   // Werkstoff: Wärmebehandlung
@@ -36,6 +37,11 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   'zylinder-luft': () => zylinderSchnitt({ medium: 'luft', nummern: true }),
   'zylinder-oel': () => zylinderSchnitt({ medium: 'oel' }),
   'oring-druck': () => oringDruck(),
+  // Zeichnung: Messtechnik (Stil Blueprint)
+  messschraube: () => messschraube({ wert: 7.38, zeigeWert: true }),
+  interferometer: () => interferometer(),
+  'endmass-licht': () => endmassLicht(),
+  luftmessung: () => luftmessung(),
   // Englisch
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };

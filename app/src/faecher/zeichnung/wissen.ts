@@ -105,3 +105,34 @@ export const WISSEN: Wissen[] = [
     ['gw-kernloch', 'Gewinde darstellen', 'formel', 'Kernloch und Bohrlochtiefe', 'Kernloch-Ø ungefähr d − P (M10: 10 − 1,5 = 8,5 mm). Bohrlochtiefe t₁ = nutzbare Gewindetiefe b + Gewindeauslauf e (Tabelle).', { formel: 'Kernloch-Ø ≈ d − P · t₁ = b + e', quelle: 'eigene Zusammenfassung' }],
   ] as [string, string, Wissen['art'], string, string, Partial<Wissen>?][]).map(([id, thema, art, titel, text, x]) => w(id, thema, art, titel, text, '', { kapitel: 'gewinde', quelle: 'Buch 9.2.1 und 9.2.2 Gewinde, Elias, 02.12.2026', datum: '2026-12-02', ...(x ?? {}) })),
 ];
+
+// Messtechnik: Standbilder aus Videos von New Mind, von Elias geschickt am 03.12.2026
+// (Originale privat: unterlagen/bilder/2026-12-03-video-messtechnik/). Eigene Worte, Bilder im Stil «Blueprint».
+const MQ = 'Videos New Mind (Messtechnik), Bilder von Elias, 03.12.2026';
+const mt = (id: string, art: Wissen['art'], titel: string, text: string, extra: Partial<Wissen> = {}): Wissen => ({
+  id, thema: 'Messtechnik: sehr genau messen', art, titel, text, quelle: MQ, datum: '2026-12-03', ...extra,
+});
+WISSEN.push(
+  mt('mt-messschraube', 'bild', 'Bügelmessschraube ablesen',
+    'Die Spindel hat ein Feingewinde mit Steigung 0,5 mm. Eine ganze Umdrehung der Trommel schiebt die Spindel also 0,5 mm vor. Die Trommel hat 50 Teilstriche. Ein Teilstrich = 0,5 mm : 50 = 0,01 mm. Ablesen in zwei Schritten: 1. Auf der Hülse die ganzen mm (oben) und den halben mm (unten) bis zur Trommelkante. 2. Auf der Trommel den Strich, der auf der Längslinie steht, mal 0,01 mm dazuzählen. Beispiel im Bild: 7,0 + 0,38 = 7,38 mm.',
+    { bild: 'messschraube', formel: 'Skalenwert = P : Teilstriche = 0,5 mm : 50 = 0,01 mm' }),
+  mt('mt-gewinde-prinzip', 'merksatz', 'Gewinde macht aus Drehen einen kleinen Weg',
+    'Ein Gewinde übersetzt eine grosse Drehung in einen kleinen Längsweg. Weg = Steigung · Anzahl Umdrehungen. Je feiner die Steigung und je feiner die Teilung am Rad, desto kleiner der Schritt. Alte Messmaschinen (Whitworth, 19. Jh.) nutzten das: feines Gewinde und ein Rad mit Teilung bis auf einen Bruchteil einer Umdrehung. So erreichten sie etwa ein Millionstel Zoll (0,025 µm).',
+    { formel: 's = P · Umdrehungen' }),
+  mt('mt-interferometer', 'bild', 'Interferometer: mit Licht messen',
+    'Der Strahlteiler teilt das Laserlicht in zwei Strahlen. Einer läuft zum festen Spiegel, einer zum beweglichen Spiegel. Beide kommen zurück und überlagern sich am Detektor. Verschiebt man den beweglichen Spiegel um eine halbe Wellenlänge, wird der Lichtweg um eine ganze Wellenlänge länger: Ein hell-dunkel-Streifen zieht am Detektor vorbei. Streifen zählen heisst Länge messen.',
+    { bild: 'interferometer', formel: 'Δs = N · λ : 2' }),
+  mt('mt-brechzahl', 'formel', 'Wellenlänge in Luft korrigieren',
+    'Licht ist in Luft etwas langsamer als im Vakuum. Darum ist die Wellenlänge in Luft kürzer. Die Brechzahl n der Luft hängt von Temperatur, Luftdruck und Feuchte ab. Darum misst ein Laserinterferometer diese drei Werte mit und rechnet n laufend nach. Beispiel HeNe-Laser: λ_0 = 632,99 nm, Luft mit n = 1,000271 (etwa 20 °C, 101,3 kPa, 50 % Feuchte) → λ_L = 632,82 nm. Klingt wenig, macht aber auf 1 m Messweg schon 0,27 mm aus.',
+    { formel: 'λ_L = λ_0 : n' }),
+  mt('mt-endmass-licht', 'bild', 'Endmasse mit Licht prüfen',
+    'Ein Endmass steht angesprengt auf einer ebenen Grundplatte. Licht fällt auf die Oberseite des Endmasses und auf die Grundplatte daneben. Die Streifen der beiden Flächen sind gegeneinander versetzt. Mit einer Farbe allein weiss man nur den Bruchteil einer Wellenlänge. Mit drei Farben (rot, grün, blau) passt nur eine Länge L zu allen drei Versätzen. So prüft man Endmasse auf Bruchteile eines µm.',
+    { bild: 'endmass-licht' }),
+  mt('mt-pneumatisch', 'bild', 'Pneumatische Messung (Luftmessdorn)',
+    'Druckluft strömt durch eine Drossel zum Messdorn. Aus dem Dorn bläst sie seitlich durch zwei Düsen gegen die Bohrungswand. Ist der Spalt s gross (Bohrung gross), entweicht viel Luft: Der Druck nach der Drossel sinkt. Ist der Spalt klein, steigt der Druck. Das Manometer (oder ein Durchflussmesser) zeigt den Unterschied. Vorteile: berührungslos, schnell, auch für tiefe Bohrungen. Man stellt die Anzeige mit Einstellringen ein.',
+    { bild: 'luftmessung' }),
+  mt('mt-referenz', 'merksatz', 'Genau messen nur bei 20 °C',
+    'Alle Masse auf der Zeichnung gelten bei 20 °C (Referenztemperatur). Stahl dehnt sich um etwa 0,012 mm pro m und K. Ein warmes Werkstück misst darum zu gross. Messraum, Werkstück und Messmittel sollen dieselbe Temperatur haben.',
+    { formel: 'Δl = α · l · ΔT', kapitel: 'gps' }),
+);
+
