@@ -35,6 +35,11 @@ Code: `app/src/core/draw/blueprint.ts`. Beispiele: `faecher/zeichnung/messtechni
 | Lupe | Kreis mit dickem schwarzem Rand, Hintergrund unscharf | – |
 | Medien | Wasser blau, Öl violett oder rosa (je Kreislauf eine Farbe) | – |
 
+### Andere Stile im Bildkatalog (nur als Vorlage, nicht nachbauen)
+- 3D-Realistik (Game-Engine, Beton, Himmel, Bäume): K0040–K0042. Gut für Lage und Grössen von Anlagen.
+- Hochglanz-Halbschnitt mit Farbflächen (Gehäuse blau, Schnittkante orange): K0043. Wirkt KI-erzeugt, Details vor Verwendung prüfen.
+- 3D-Render mit transparenten Teilen und unscharfem Hintergrund: K0044.
+
 ## Farben (Auszug aus `BP`)
 - Grund `#1d3d66`, Rand `#0b1830`, Text weiss, Nebentext `#b9cbe3`.
 - Medien: Öl `#b8953f`, Wasser `#6fa6d6`, Luft `#c9d3df`, Gas `#5a6aa8`. O-Ring-Verlauf `#c8f0d4 → #2c6a45`.
