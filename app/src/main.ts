@@ -43,7 +43,7 @@ const leiste = h(
   'header',
   { class: 'leiste' },
   h('a', { href: '#/', class: 'marke', 'aria-label': 'Lernwerkstatt, zum Start', html: `${MARKE}<span>Lernwerkstatt</span>` }),
-  h('nav', { class: 'rechts', 'aria-label': 'Weitere' }, h('a', { href: '../' }, 'Alle Trainer'), modusKnopf()),
+  h('nav', { class: 'rechts', 'aria-label': 'Weitere' }, h('a', { href: '#/suche' }, 'Suche'), modusKnopf()),
 );
 const main = h('main', { class: 'wrap', id: 'inhalt' });
 document.getElementById('app')!.replaceChildren(leiste, main);

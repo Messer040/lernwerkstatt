@@ -1,5 +1,7 @@
 # Anleitung: Ein Physik-Kapitel in die neue Lernwerkstatt umziehen
 
+**Stand 03.12.2026: Alle Kapitel beider alten Trainer sind umgezogen** (zuletzt Zeichnung Kap. 11, 12, FL, ME, Physik Probetest und Einheiten). Die Anleitung bleibt als Muster für neue Kapitel. Alte Normzeichnungen: `app/src/core/draw/alt.ts`.
+
 Für jedes Modell (auch Sonnet) gedacht. Muster: `app/src/faecher/physik/drehmoment/` (fertig umgezogen).
 Vorher lesen: `CLAUDE.md`, `docs/ARCHITEKTUR.md`. Nicht nachfragen, nach dieser Anleitung entscheiden.
 

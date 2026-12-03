@@ -87,10 +87,10 @@ export function startSeite(faecher: Fach[]): HTMLElement {
     h(
       'p',
       { class: 'alt' },
-      'Noch im bisherigen Trainer: ',
-      link('../physik/', 'Physik'),
+      'Alle Aufgaben der alten Trainer sind hier. Archiv: ',
+      link('../physik/', 'alter Physik-Trainer'),
       ' · ',
-      link('../zeichnung/', 'Zeichnungstechnik'),
+      link('../zeichnung/', 'alter Zeichnungstrainer'),
     ),
   );
 }
