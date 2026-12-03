@@ -6,6 +6,7 @@ import { WISSEN_BILDER } from '../../faecher/wissen-bilder';
 import { FAMILIEN, STUFEN } from '../types';
 import { aufgabenKarte, stufenMarke } from './aufgabe';
 import { h, tiefstellen } from './dom';
+import { sucheFeld } from './suche';
 
 type Kind = Node | string | null | undefined | false;
 const link = (href: string, ...k: Kind[]) => h('a', { href }, ...k);
@@ -65,6 +66,7 @@ export function startSeite(faecher: Fach[]): HTMLElement {
     'section',
     {},
     titelzeile('Lernwerkstatt', `Für Konstrukteure EFZ · ${anzahl(total, 'Aufgabe', 'Aufgaben')}, neue Zahlen bei jedem Versuch`),
+    sucheFeld(),
     h(
       'ul',
       { class: 'kacheln' },

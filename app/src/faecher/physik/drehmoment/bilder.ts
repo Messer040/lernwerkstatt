@@ -1,6 +1,6 @@
 // Bauteilbilder für das Kapitel Drehmoment und Hebelgesetz.
 import {
-  C, balken, blatt, boden, bolzen, drehbock, el, kiste, kraft, line, massH, massV, moment, sechskant, txt,
+  C, balken, blatt, boden, bolzen, drehbock, el, kiste, kraft, line, massH, massV, mittellinie, moment, ref, scheibe, sechskant, txt, zahnrad,
 } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
@@ -181,5 +181,100 @@ export function schraegZerlegt(p: { F: number; L: number; al: number }, zeigeTei
     line(s, ex, cy + fy, ex + fx, cy + fy, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
     line(s, ex + fx, cy, ex + fx, cy + fy, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
   }
+  return s;
+}
+
+// ---------------- Aufgaben vom BBZ-Blatt (03.12.2026), eigene Motive ----------------
+
+/** Riemenscheibe: Riemen zieht tangential mit F, Hebelarm = Radius r = d : 2. */
+export function riemenscheibe(p: { d: number; F?: number; M?: number }) {
+  const s = blatt(300, 'Riemenscheibe mit Riemenzug');
+  const cx = 230, cy = 150, r = 95;
+  scheibe(s, cx, cy, r, { speichen: true });
+  // Riemen oben, läuft tangential nach rechts weg
+  line(s, cx - 40, cy - r - 1, 560, cy - r - 1, { stroke: '#444', 'stroke-width': 5 });
+  s.append(el('path', { d: `M${cx - 40},${cy - r - 1} A${r + 1},${r + 1} 0 0 0 ${cx - r - 1},${cy}`, fill: 'none', stroke: '#444', 'stroke-width': 5 }));
+  kraft(s, 430, cy - r - 12, 540, cy - r - 12, p.F === undefined ? 'F = ?' : `F = ${fmt(p.F)} N`, 440, cy - r - 22);
+  line(s, cx, cy, cx, cy - r, { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '6 3' });
+  txt(s, cx + 8, cy - r / 2, 'r', { fill: C.L, 'font-weight': 600 });
+  massH(s, cx - r, cx + r, cy + r + 30, `d = ${p.d} mm`, cy, cy);
+  moment(s, cx, cy, 40, true);
+  txt(s, cx + 52, cy + 30, p.M === undefined ? 'M = ?' : `M = ${fmt(p.M)} Nm`, { fill: C.M, 'font-weight': 600 });
+  return s;
+}
+
+/** Knebel (Windeisen) von oben: zwei Hände drücken gegengleich an den Enden. Gesamtlänge L. */
+export function knebel(p: { L: number; M?: number; F?: number }) {
+  const s = blatt(260, 'Knebel mit zwei Händen');
+  const cx = 320, cy = 130, h = 230;
+  balken(s, cx - h, cx + h, cy, 16);
+  sechskant(s, cx, cy, 20);
+  bolzen(s, cx, cy);
+  kraft(s, cx - h + 8, cy - 70, cx - h + 8, cy - 12, p.F === undefined ? 'F = ?' : `F = ${fmt(p.F)} N`, cx - h + 18, cy - 50);
+  kraft(s, cx + h - 8, cy + 70, cx + h - 8, cy + 12, p.F === undefined ? 'F = ?' : `F = ${fmt(p.F)} N`, cx + h - 18, cy + 64, { 'text-anchor': 'end' });
+  massH(s, cx - h, cx + h, 32, `L = ${p.L} mm`, cy - 12);
+  massH(s, cx, cx + h, 222, 'L : 2', cy + 12);
+  moment(s, cx, cy, 44, false);
+  txt(s, cx - 60, cy + 54, p.M === undefined ? 'M = ?' : `M = ${fmt(p.M)} Nm`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'end' });
+  return s;
+}
+
+/** Pronyscher Zaum: Bremsbacken auf der Welle, Hebel drückt auf eine Waage. */
+export function zaum(p: { l: number; F?: number }) {
+  const s = blatt(290, 'Pronyscher Zaum (Bremszaum) mit Waage');
+  const cx = 150, cy = 130, r = 55, xW = cx + 380;
+  scheibe(s, cx, cy, r);
+  // Bremsbacken oben und unten (Holz), Schrauben
+  s.append(el('path', { d: `M${cx - r - 4},${cy - 6} A${r + 4},${r + 4} 0 0 1 ${cx + r + 4},${cy - 6} L${cx + r + 14},${cy - 6} L${cx + r + 14},${cy - r - 22} L${cx - r - 14},${cy - r - 22} L${cx - r - 14},${cy - 6} Z`, fill: C.HOLZ, stroke: '#555' }));
+  s.append(el('path', { d: `M${cx - r - 4},${cy + 6} A${r + 4},${r + 4} 0 0 0 ${cx + r + 4},${cy + 6} L${cx + r + 14},${cy + 6} L${cx + r + 14},${cy + r + 18} L${cx - r - 14},${cy + r + 18} L${cx - r - 14},${cy + 6} Z`, fill: C.HOLZ, stroke: '#555' }));
+  for (const x of [cx - r - 6, cx + r + 6]) line(s, x, cy - r - 30, x, cy + r + 26, { 'stroke-width': 3 });
+  // Hebel zur Waage
+  balken(s, cx + r + 10, xW + 10, cy - r - 12, 14);
+  kiste(s, xW - 30, cy + 30, 60, 26);
+  line(s, xW, cy - r - 4, xW, cy + 30, { 'stroke-width': 3 });
+  txt(s, xW + 58, cy + 52, 'Waage', { 'font-size': 14 });
+  boden(s, xW - 50, cy + 56, 100, 10);
+  kraft(s, xW + 22, cy - r + 4, xW + 22, cy + 24, p.F === undefined ? 'F = ?' : `F = ${fmt(p.F)} N`, xW - 12, cy - 10, { 'text-anchor': 'end' });
+  mittellinie(s, cx, cy - r - 50, cx, cy + r + 40);
+  massH(s, cx, xW, cy + r + 60, `l = ${p.l} mm`, cy + r + 30, cy + 60);
+  moment(s, cx, cy, 30, true);
+  return s;
+}
+
+/** Zahnradtrieb: kleines Rad (r1, angetrieben vom Motor) treibt grosses Rad (r2). */
+export function radtrieb(p: { r1: number; r2: number; M1?: number; M2?: number; F?: number }) {
+  const s = blatt(300, 'Zahnradtrieb mit Zahnkraft');
+  const k = 120 / Math.max(p.r1, p.r2), R1 = p.r1 * k, R2 = p.r2 * k;
+  const cy = 150, x1 = 120, x2 = x1 + R1 + R2;
+  zahnrad(s, x1, cy, R1, Math.round(R1 / 3.5));
+  zahnrad(s, x2, cy, R2, Math.round(R2 / 3.5));
+  // Zahnkraft am Eingriffspunkt: auf Rad 2 nach unten, auf Rad 1 nach oben
+  const xe = x1 + R1;
+  kraft(s, xe + 4, cy - 6, xe + 4, cy + 60, p.F === undefined ? 'F' : `F = ${fmt(p.F)} N`, xe - 6, cy + 48, { 'text-anchor': 'end' });
+  line(s, x1, cy, x1, cy - R1, { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '6 3' });
+  txt(s, x1, cy - R1 - 16, `r₁ = ${p.r1}`, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 14 });
+  line(s, x2, cy, x2, cy - R2, { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '6 3' });
+  txt(s, x2 + 8, cy - R2 / 2, `r₂ = ${p.r2}`, { fill: C.L, 'font-weight': 600, 'font-size': 14 });
+  moment(s, x1, cy, Math.max(16, Math.min(26, R1 - 12)), true);
+  moment(s, x2, cy, 34, false);
+  txt(s, x1 - 10, cy + R1 + 56, p.M1 === undefined ? 'M₁ = ?' : `M₁ = ${fmt(p.M1)} Nm`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, x2, cy + R2 + 26, p.M2 === undefined ? 'M₂ = ?' : `M₂ = ${fmt(p.M2)} Nm`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, 20, 22, 'Motor treibt Rad 1', { 'font-size': 13, fill: C.GRAU });
+  return s;
+}
+
+/** Kragträger in der Wand mit zwei Lasten. Abstände ab der Wand. */
+export function krag(p: { l1: number; l2: number; F1: number; F2: number }) {
+  const s = blatt(280, 'Kragträger mit zwei Kräften');
+  const xW = 70, y = 120, k = 470 / p.l2, x1 = xW + p.l1 * k, x2 = xW + p.l2 * k;
+  s.append(el('rect', { x: xW - 40, y: y - 80, width: 40, height: 170, fill: ref(s, 'hat'), stroke: '#555' }));
+  s.append(el('rect', { x: xW, y: y - 12, width: x2 - xW + 10, height: 24, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.3 }));
+  kraft(s, x1, y - 70, x1, y - 14, `F₁ = ${fmt(p.F1)} N`, x1 - 8, y - 46, { 'text-anchor': 'end' });
+  kraft(s, x2, y - 100, x2, y - 14, `F₂ = ${fmt(p.F2)} N`, x2 - 8, y - 88, { 'text-anchor': 'end' });
+  massH(s, xW, x1, y + 52, `l₁ = ${p.l1} mm`, y + 14, y + 14);
+  massH(s, xW, x2, y + 92, `l₂ = ${p.l2} mm`, y + 14, y + 14);
+  moment(s, xW, y, 30, false);
+  txt(s, xW + 6, y + 130, 'M_E = ?', { fill: C.M, 'font-weight': 600 });
+  txt(s, xW - 20, y - 88, 'Wand', { 'text-anchor': 'middle', 'font-size': 13, fill: C.GRAU });
   return s;
 }

@@ -148,3 +148,8 @@ Bsp: 2000 N·1,5 m; m 300 kg μ 0,08 s 1,5 m; Feder 150 N/60 mm; R 9,25 s 25; St
 - Fix dunkler Modus: button/input color explizit (beide Trainer).
 - Zeichnungstechnik: Navigation neu (Kapitel-Chips ohne Kap.-Nummern, horizontal scrollbar; Leiste ◀ x/n Titel ▶; Liste aufklappbar; Nummern pro Kapitel).
 - Kapiteltest am Ende jedes Tabs (addKapTest, taskCard opt.test: Tipp nehmen, Antwort prüfen, Lösungsweg + 'Für den Test', Auswertung mit Note). Ausgenommen: Prüfung, Probetest, Einheiten.
+
+## Drehmoment: Aufgaben vom BBZ-Blatt (03.12., neu/#/physik/dreh)
+- d14 Riemenscheibe (r = d : 2), d15 Knebel (Kräftepaar, F = M : L), d16 Pronyscher Zaum, d17 Zahnradtrieb (F = M₁ : r₁, M₂ = F · r₂), d18 Kragträger mit zwei Kräften. Eigene Werte, Fehlwerte mm statt m, d statt r, M : r₂.
+- Elektro Reihenschaltung r19–r22: Voltmeter zwischen Messpunkten A–E (`reihe({punkte, messen})`), LED-Vorwiderstand mit E12, Fehlersuche durch Halbieren, Kopfrechnen am Spannungsteiler.
+- Suche über alle Aufgaben: Startseite und #/suche.

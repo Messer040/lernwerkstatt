@@ -253,7 +253,7 @@ export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: b
   const cx = 330, cy = 100;
   metall(s, cx - 7, 170, 14, 60, 'silber');
   metall(s, cx - 13, 192, 26, 22, 'silber');
-  s.append(e('circle', { cx, cy: yO - 6 - abw * 100, r: 6, fill: url(s, 'silberH') }));
+  s.append(e('circle', { cx, cy: yO - abw * 300 - 6, r: 6, fill: url(s, 'silberH') }));
   zifferblatt(s, cx, cy, 66, abw);
   // Endmass-Stapel (nicht massstäblich): höchstens 3 Blöcke
   const hs = st.map((v) => (v >= 10 ? 52 : 32));
@@ -266,14 +266,14 @@ export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: b
     titel(s, 190, yy + hh / 2 + 5, String(v).replace('.', ','), { fill: '#16181c', 'font-size': 13, roh: 1 });
   });
   // Werkstück (Zylinder), Oberkante übertrieben höher
-  const yW = yO - abw * 100 * 0.6 - 4;
+  const yW = yO - abw * 300; // Unterschied stark übertrieben, mit Vorzeichen
   s.append(e('rect', { x: 286, y: yW, width: 88, height: yP - yW, fill: url(s, 'metallV') }));
   hilfslinie(s, 140, yO, 280, yO);
   hilfslinie(s, 374, yW, 420, yW);
   hilfslinie(s, 374, yO, 420, yO);
   mass(s, 138, yO, 138, yP, '', { farbe: BP.L });
   titel(s, 190, yO - 12, `${String(soll).replace('.', ',')} mm`, { 'font-size': 15, roh: 1, fill: BP.L });
-  titel(s, 426, yW + 10, o.frage ? '?' : `+${abw.toFixed(2).replace('.', ',')} mm`, { 'text-anchor': 'start', 'font-size': 16, roh: 1 });
+  titel(s, 426, yW + 10, o.frage ? '?' : `${abw > 0 ? '+' : '−'}${Math.abs(abw).toFixed(2).replace('.', ',')} mm`, { 'text-anchor': 'start', 'font-size': 16, roh: 1 });
   // Rechts: Zahnstange und Ritzel
   metall(s, 500, 40, 18, 140, 'silber');
   for (let i = 0; i < 9; i++) s.append(e('path', { d: `M518,${52 + i * 14} L528,${57 + i * 14} L528,${61 + i * 14} L518,${66 + i * 14} Z`, fill: url(s, 'silberV') }));

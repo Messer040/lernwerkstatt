@@ -349,6 +349,9 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     p22: ['I1 + I2 = I3 + I4 + I5'],
   },
   'elektro/reihe': {
+    r19: ['R = R1 + R2 + R3', 'I = U : R', 'U_Messung = (Widerstände zwischen den Punkten) · I'],
+    r20: ['U_v = U − U_F', 'Rv = U_v : I', 'I = U_v : Rv'],
+    r22: ['U2 : U = R2 : (R1 + R2)'],
     r1: ['R = R1 + R2 + R3', 'I = U : R', 'U3 = R3 · I'],
     r2: ['R = R1 + R2', 'I = U : R', 'U1 = R1 · I'],
     r3: ['R = R1 + R2 + R3', 'I = U : R', 'U3 = R3 · I'],
@@ -491,6 +494,17 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     t9: ['e = |x − y| : 2', 'e ≤ t : 2'],
     t10: ['GK = h · tan α', 'tan α = t : h'],
     t11: ['GK = h · tan α'],
+  },
+  'zeichnung/messen': {
+    ms1: ['Messwert = Hülse + Trommelstrich · 0,01 mm'],
+    ms2: ['Skalenwert = P : n'],
+    ms3: ['Trommelstrich = (Messwert − Hülse) : 0,01 mm'],
+    ms6: ['Messwert = Anfang + Hülse + Trommelstrich · 0,01 mm'],
+    mu1: ['Istmass = Stapel + Anzeige'],
+    mu2: ['Istmass = Stapel + Anzeige'],
+    mu3: ['Anzeige = Istmass − Stapel'],
+    mu4: ['Istmass = Stapel + Anzeige'],
+    mr1: ['Δl = α · l · ΔT'],
   },
   'zeichnung/gewinde': {
     gw4: ['D_Kern ≈ d − P'],

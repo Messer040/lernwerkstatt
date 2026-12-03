@@ -87,3 +87,7 @@
 - neu/#/zeichnung/passungen: 22 Aufgaben pa1–pa22 in 5 Lernkarten (Abmasse und Grenzmasse, Istmass beurteilen, ISO-Toleranzsystem, Passungen, Allgemeintoleranz und Massketten).
 - Alle 16 alten Aufgaben k9a–k9p übernommen (k9h und k9m in pa7/pa8 aufgeteilt), 6 neu: pa10 Was wäre wenn (IT-Tabelle), pa15 Passungsart auf einen Blick, pa16 Spiel falsch gepaart, pa17 Kette Tabelle → Passungsart, pa18 Allgemeintoleranz ablesen, pa22 Abmass-Schreibweise.
 - Kern: `NumAsk.d` und `NumAsk.neg`. Test: `LAEUFE=1000 npx vitest run` für mehr Zufallsläufe.
+
+## Neues Kapitel «Messen und Prüfen» (03.12.)
+- neu/#/zeichnung/messen: 13 Aufgaben in 3 Lernkarten. Messschraube ms1–ms6 (ablesen, Skalenwert P : n, Hülse/Trommel umgekehrt, Fehler finden, Ratsche, Messbereich 25–50), Messuhr mu1–mu4 (Vergleichsmessung, Zeiger mit Vorzeichen ablesen, umgekehrt, gut/Ausschuss), Messregeln mr1–mr3 (Wärmedehnung Δl = α · l · ΔT, Messmittel wählen, Regeln).
+- Bilder im Stil Blueprint aus `faecher/zeichnung/messtechnik.ts`. `messuhrVergleich` zeigt jetzt auch negative Abweichungen.

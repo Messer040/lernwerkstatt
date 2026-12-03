@@ -212,6 +212,12 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'σ_zul = σ_lim : ν. Ruhend, schwellend, wechselnd: Die Grenzspannung sinkt in dieser Reihenfolge.',
   },
   // ---------------- Zeichnungstechnik ----------------
+  messen: {
+    lesen: ['Silberne Teile: Messflächen, Hülse und Trommel. Messing: Ratsche und Rändel.', 'Hülse oben: ganze mm, unten: halbe mm. Trommel: 50 Striche = 0,01 mm.', 'Messuhr: Zeiger rechts von 0 = Plus, links von 0 = Minus.', 'Blauer Masspfeil: gemessene Länge.'],
+    alltag: 'Wie beim Wägen mit einer Küchenwaage auf «Tara»: Du stellst auf den Stapel auf 0 und siehst nur noch, wie viel mehr oder weniger das Werkstück ist.',
+    falle: 'Den halben mm unten auf der Hülse vergessen, die Trommel als 0,1 mm lesen oder das Vorzeichen der Messuhr verdrehen.',
+    test: 'Messschraube: Hülse (mit halbem mm) + Trommelstrich · 0,01 mm. Messuhr: Istmass = Stapel + Anzeige mit Vorzeichen.',
+  },
   gewinde: {
     lesen: [KANTE, 'Schmale Volllinie: Gewindegrund (aussen der Kern, innen der Aussendurchmesser).', 'Schmaler ¾-Kreis in der Seitenansicht: Gewindegrund. Die Fase fehlt dort.', 'Schraffur: geschnittenes Material, beim Innengewinde bis zur breiten Linie.'],
     alltag: 'Wie bei einem Glas mit Schraubdeckel: Was du anfassen kannst (die Spitzen der Gänge), ist breit. Was tiefer liegt (der Grund), ist schmal.',

@@ -495,3 +495,9 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 
 /* Knobelaufgabe: roter Punkt wie im Rechenbuch Metall */
 .knobel-punkt { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; background: #d32f2f; margin-right: 0.4em; vertical-align: 0.08em; flex: none; }
+
+/* Suche (03.12.) */
+.suche-feld { margin: -8px 0 20px; }
+.suche-feld input { flex: 1 1 0; min-width: 0; width: auto; max-width: 32em; font-variant-numeric: normal; }
+.suche-feld .knopf { flex: none; }
+.suche-tafel { margin-top: 12px; }

@@ -4,7 +4,8 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import { selbsthaltung } from '../relais/bilder';
-import { reihe } from './bilder';
+import { PUNKTE, reihe } from './bilder';
+import { e12ueber, e12unter } from '../relais/aufgaben';
 
 const ug = l; // Gesamtspannung
 const ut = f; // Teilspannung
@@ -540,5 +541,119 @@ export const AUFGABEN: Task[] = [
       `b) An den ganzen Lampen ist ${eq('U = R · 0 = 0 V')}. Nach der Maschenregel liegt die ganze Spannung an L2: ${eq(ut('U_L2') + ' = ' + ug(p.u + ' V'))}`,
       'So findet man die kaputte Lampe: Dort misst man die volle Spannung.',
     ],
+  }),
+
+  // ---------- Ergänzt 03.12.2026: messen, LED mit E12, Fehlersuche ----------
+
+  task({
+    id: 'r19', karte: 'teil', stufe: 2, familie: 'bild', src: 'Kreativ · Messpunkte',
+    title: 'Voltmeter zwischen zwei Messpunkten',
+    gen: () => {
+      const R = [pick([1, 1.5, 2.2, 3.3]), pick([2.2, 3.3, 4.7]), pick([1, 1.2, 1.8, 2.7])];
+      const paar = pick([[0, 2], [1, 3], [0, 1], [2, 3], [1, 2]] as [number, number][]);
+      return { R, u: pick([9, 12, 24]), paar };
+    },
+    draw: (p) => reihe(p.R.map((r, i) => ({ name: 'R' + (i + 1), wert: `${fmt(r)} kΩ` })), { U: `U = ${p.u} V`, punkte: true, messen: p.paar }),
+    text: (p) => `R1 = ${fmt(p.R[0])} kΩ, R2 = ${fmt(p.R[1])} kΩ und R3 = ${fmt(p.R[2])} kΩ liegen in Reihe an ${ug('U = ' + p.u + ' V')}. Das Voltmeter ist zwischen den Punkten <b>${PUNKTE[p.paar[0]]}</b> und <b>${PUNKTE[p.paar[1]]}</b> angeschlossen. Was zeigt es an?`,
+    asks: (p) => {
+      const Rg = p.R[0] + p.R[1] + p.R[2], Rm = p.R.slice(p.paar[0], p.paar[1]).reduce((a, b) => a + b, 0);
+      return [{ k: 'U_Messung', unit: 'V', v: (p.u * Rm) / Rg }];
+    },
+    fehler: (p) => {
+      const Rg = p.R[0] + p.R[1] + p.R[2], erst = p.R[p.paar[0]];
+      const f = [{ ask: 0, v: p.u, msg: 'Das ist die ganze Spannung. Zwischen den beiden Punkten liegt nur ein Teil der Widerstände.' }];
+      if (p.paar[1] - p.paar[0] > 1) f.push({ ask: 0, v: (p.u * erst) / Rg, msg: 'Zwischen den Punkten liegen zwei Widerstände. Ihre Teilspannungen zählen zusammen.' });
+      return f;
+    },
+    tipps: () => ['Das Voltmeter misst die Summe der Teilspannungen zwischen den beiden Punkten.', 'Zuerst I = U : R mit R = R1 + R2 + R3 (V : kΩ = mA).', 'U_Messung = (Widerstände zwischen den Punkten) · I'],
+    loesung: (p) => {
+      const Rg = p.R[0] + p.R[1] + p.R[2], I = p.u / Rg, zw = p.R.slice(p.paar[0], p.paar[1]);
+      const namen = zw.map((_, i) => 'R' + (p.paar[0] + i + 1)).join(' + ');
+      return [
+        `${eq('R = ' + p.R.map((r) => fmt(r)).join(' + ') + ' = ' + fmt(Rg) + ' kΩ')}, ${eq(st('I') + ' = ' + p.u + ' V : ' + fmt(Rg) + ' kΩ = ' + st(fmt(I, 3) + ' mA'))}`,
+        `Zwischen ${PUNKTE[p.paar[0]]} und ${PUNKTE[p.paar[1]]} liegt ${namen} = ${fmt(zw.reduce((a, b) => a + b, 0))} kΩ.`,
+        `${eq(ut('U_Messung') + ' = ' + fmt(zw.reduce((a, b) => a + b, 0)) + ' kΩ · ' + fmt(I, 3) + ' mA = ' + ut(fmt((p.u * zw.reduce((a, b) => a + b, 0)) / Rg) + ' V'))}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'r20', karte: 'vorwid', stufe: 2, familie: 'kette', src: 'Kreativ · nach Buch S. 48 (LED)',
+    title: 'Vorwiderstand für eine LED: Wert aus E12 wählen',
+    gen: () => {
+      for (;;) {
+        const u = pick([5, 9, 12, 24]), led = pick([{ farbe: 'rote', uf: 1.8 }, { farbe: 'grüne', uf: 2.1 }, { farbe: 'weisse', uf: 3.1 }]), i = pick([10, 15, 20]);
+        const rv = ((u - led.uf) / i) * 1000;
+        const lo = e12unter(rv), hi = e12ueber(rv);
+        // nur eindeutige Fälle: der nächste E12-Wert liegt klar näher
+        if (Math.abs(Math.abs(rv - lo) - Math.abs(hi - rv)) > 0.1 * rv && Math.abs(rv - lo) > 0.01 * rv) return { u, ...led, i, imax: 30 };
+      }
+    },
+    draw: (p) => reihe([{ name: 'Rv', wert: 'Rv = ?', u: 'U_v' }, { name: 'LED', typ: 'led', u: `U_F = ${fmt(p.uf)} V` }], { U: `U = ${p.u} V`, I: `I = ${p.i} mA` }),
+    text: (p) => `Eine ${p.farbe} LED (${ut('U_F = ' + fmt(p.uf) + ' V')}, ${st('I_F = ' + p.i + ' mA')}, höchstens ${p.imax} mA) soll an ${ug('U = ' + p.u + ' V')} leuchten. a) Berechne den Vorwiderstand. b) Welchen Wert aus der Reihe E12 nimmst du (nächstgelegener Wert)? c) Welcher Strom fliesst dann?`,
+    asks: (p) => {
+      const rv = ((p.u - p.uf) / p.i) * 1000, lo = e12unter(rv), hi = e12ueber(rv);
+      const wahlR = Math.abs(rv - lo) < Math.abs(hi - rv) ? lo : hi;
+      const kand = [e12unter(lo * 0.99), lo, hi, e12ueber(hi)];
+      const opts = kand.map((x) => (x >= 1000 ? `${fmt(x / 1000)} kΩ` : `${fmt(x)} Ω`));
+      return [
+        { k: 'a) Rv', unit: 'Ω', v: rv },
+        { kind: 'choice' as const, k: 'b) E12-Wert', opts, a: kand.indexOf(wahlR), why: kand.map((x) => (x === wahlR ? undefined : x === lo || x === hi ? 'Das ist ein Nachbar in E12, aber nicht der nächstgelegene Wert.' : 'Zu weit weg vom gerechneten Wert. Nimm einen direkten Nachbarn in der Reihe.')) },
+        { k: 'c) I', unit: 'mA', v: ((p.u - p.uf) / wahlR) * 1000 },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: (p.u / p.i) * 1000, msg: 'Am Vorwiderstand liegt nicht die ganze Spannung. Zieh zuerst U_F ab: U_v = U − U_F.' },
+      { ask: 0, v: (p.uf / p.i) * 1000, msg: 'Das ist der Widerstand der LED. Gesucht ist Rv = (U − U_F) : I.' },
+    ],
+    tipps: () => ['U_v = U − U_F, dann Rv = U_v : I.', 'E12: 1,0 – 1,2 – 1,5 – 1,8 – 2,2 – 2,7 – 3,3 – 3,9 – 4,7 – 5,6 – 6,8 – 8,2 (mal 10, 100, 1000 …).', 'Mit dem gewählten Wert: I = U_v : Rv. Kontrolle: unter dem Höchststrom?'],
+    loesung: (p) => {
+      const rv = ((p.u - p.uf) / p.i) * 1000, lo = e12unter(rv), hi = e12ueber(rv);
+      const w = Math.abs(rv - lo) < Math.abs(hi - rv) ? lo : hi, I = ((p.u - p.uf) / w) * 1000;
+      return [
+        `a) ${eq(ut('U_v') + ' = ' + p.u + ' − ' + fmt(p.uf) + ' = ' + fmt(p.u - p.uf) + ' V')}, ${eq('Rv = ' + fmt(p.u - p.uf) + ' V : ' + fmt(p.i / 1000, 3) + ' A = ' + fmt(rv) + ' Ω')}`,
+        `b) Nachbarn in E12: ${fmt(lo)} Ω und ${fmt(hi)} Ω. Näher liegt <b>${fmt(w)} Ω</b>.`,
+        `c) ${eq(st('I') + ' = ' + fmt(p.u - p.uf) + ' V : ' + fmt(w) + ' Ω = ' + st(fmt(I) + ' mA'))}. ${I <= p.imax ? `Unter ${p.imax} mA: in Ordnung.` : 'Zu hoch: nächstgrösseren Wert nehmen.'}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'r21', karte: 'gleich', stufe: 2, familie: 'fehler', src: 'Kreativ · Fehlersuche mit dem Voltmeter',
+    title: 'Fehlersuche: Welche Lampe ist defekt?',
+    gen: () => ({ u: pick([12, 24, 230]), def: rng(0, 3, 1), o: [0, 1, 2, 3].sort(() => Math.random() - 0.5) }),
+    draw: (p) => reihe([1, 2, 3, 4].map((i) => ({ name: 'L' + i, typ: 'lampe' as const })), { U: `U = ${p.u} V`, punkte: true }),
+    text: (p) => {
+      // Messungen: A–C, C–E und eine Messung an einer einzelnen Lampe
+      const um = (a: number, b: number) => (p.def >= a && p.def < b ? p.u : 0);
+      const einz = p.def < 2 ? 0 : 2;
+      return `Vier Lampen in Reihe an ${ug('U = ' + p.u + ' V')}. Alle bleiben dunkel. Du misst: A–C: <b>${um(0, 2)} V</b>, C–E: <b>${um(2, 4)} V</b>, ${PUNKTE[einz]}–${PUNKTE[einz + 1]}: <b>${um(einz, einz + 1)} V</b>. Welche Lampe ist unterbrochen?`;
+    },
+    asks: (p) => {
+      const opts = p.o.map((i) => 'L' + (i + 1));
+      const W = (i: number) => (i === p.def ? undefined : `An L${i + 1} misst man 0 V, wenn sie ganz ist. Die volle Spannung liegt nur an der Unterbrechung.`);
+      return [{ kind: 'choice' as const, k: 'Defekt', opts, a: p.o.indexOf(p.def), why: p.o.map(W) }];
+    },
+    tipps: () => ['Ohne Strom fällt an ganzen Lampen keine Spannung ab: 0 V.', 'Die volle Spannung misst man nur über der Unterbrechung.', 'Zuerst halbieren (A–C oder C–E?), dann in der Hälfte die einzelne Lampe prüfen.'],
+    loesung: (p) => [
+      `Volle Spannung ${p.def < 2 ? 'zwischen A und C' : 'zwischen C und E'}: Die Unterbrechung liegt in dieser Hälfte.`,
+      `Die Einzelmessung zeigt ${(p.def < 2 ? p.def === 0 : p.def === 2) ? 'volle Spannung: Diese Lampe ist es' : '0 V: Diese Lampe ist ganz, also die andere'}. Defekt ist <b>L${p.def + 1}</b>.`,
+      'Halbieren spart Messungen. Bei 20 Lampen brauchst du so nur etwa 5 Messungen.',
+    ],
+  }),
+
+  task({
+    id: 'r22', karte: 'teil', stufe: 1, familie: 'schaetzen', src: 'Kreativ · Kopfrechnen',
+    title: 'Kopfrechnen: Spannung am Spannungsteiler',
+    gen: () => {
+      const k = pick([1, 2, 3, 4]), r1 = pick([1, 2.2, 4.7, 10]);
+      return { r1, r2: r1 * k, k, u: (k + 1) * pick([2, 3, 4, 6]) };
+    },
+    draw: (p) => reihe([{ name: 'R1', wert: `${fmt(p.r1)} kΩ`, u: 'U1' }, { name: 'R2', wert: `${fmt(p.r2)} kΩ`, u: 'U2 = ?' }], { U: `U = ${p.u} V` }),
+    text: (p) => `Ohne Taschenrechner: R1 = ${fmt(p.r1)} kΩ und R2 = ${fmt(p.r2)} kΩ an ${ug('U = ' + p.u + ' V')}. Wie gross ist U2?`,
+    asks: (p) => [{ k: 'U2', unit: 'V', v: (p.u * p.k) / (p.k + 1) }],
+    fehler: (p) => (p.k === 1 ? [] : [{ ask: 0, v: p.u / (p.k + 1), msg: 'Das ist U1. Der grössere Widerstand bekommt die grössere Spannung.' }]),
+    tipps: (p) => [`R2 ist ${p.k}-mal so gross wie R1.`, `Die Spannung teilt sich im Verhältnis 1 : ${p.k}, also in ${p.k + 1} Teile.`, `U2 = ${p.k} Teile von ${p.k + 1}.`],
+    loesung: (p) => [`${eq('U2 : U = R2 : R')} → ${p.k} von ${p.k + 1} Teilen`, `${eq(ut('U2') + ' = ' + p.u + ' V · ' + p.k + ' : ' + (p.k + 1) + ' = ' + ut(fmt((p.u * p.k) / (p.k + 1)) + ' V'))}`],
   }),
 ];

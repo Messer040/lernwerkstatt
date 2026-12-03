@@ -362,4 +362,112 @@ export const AUFGABEN: Task[] = [
       'Merke: Kraft sparen kostet Weg. Der lange Arm bewegt sich weiter als der kurze.',
     ],
   }),
+
+  // ---------------- Aufgaben vom BBZ-Blatt (03.12.2026): eigene Werte und Motive ----------------
+  task({
+    id: 'd14', karte: 'moment', stufe: 1, familie: 'rechnen', src: 'nach BBZ-Blatt Drehmoment',
+    title: 'Riemenscheibe: Drehmoment aus dem Riemenzug',
+    gen: () => ({ d: rng(160, 400, 20), F: rng(200, 900, 50) }),
+    draw: (p) => B.riemenscheibe({ d: p.d, F: p.F }),
+    text: (p) => `Ein Riemen zieht mit ${f('F = ' + p.F + ' N')} an einer Riemenscheibe mit ${l('d = ' + p.d + ' mm')}. Wie gross ist das Drehmoment an der Welle?`,
+    asks: (p) => [{ k: 'M', unit: 'Nm', v: (p.F * p.d) / 2000 }],
+    fehler: (p) => [
+      { ask: 0, v: (p.F * p.d) / 1000, msg: 'Der Hebelarm ist der Radius r = d : 2, nicht der Durchmesser.' },
+      { ask: 0, v: (p.F * p.d) / 2, msg: 'Das ist das Moment in Nmm. Rechne r in m um (oder teile durch 1000).' },
+    ],
+    tipps: (p) => ['Der Riemen zieht tangential am Rand der Scheibe.', `Hebelarm = Radius: r = ${p.d} : 2 = ${p.d / 2} mm = ${fmt(p.d / 2000, 3)} m`, 'M = F · r'],
+    loesung: (p) => [
+      `Formel: ${eq(m('M') + ' = ' + f('F') + ' · ' + l('r'))}`,
+      `Hebelarm: ${l('r = d : 2 = ' + p.d / 2 + ' mm = ' + fmt(p.d / 2000, 3) + ' m')}`,
+      `Einsetzen: ${eq(m('M') + ' = ' + f(p.F + ' N') + ' · ' + l(fmt(p.d / 2000, 3) + ' m') + ' = ' + m(fmt((p.F * p.d) / 2000) + ' Nm'))}`,
+    ],
+  }),
+
+  task({
+    id: 'd15', karte: 'einseitig', stufe: 2, familie: 'umgekehrt', src: 'nach BBZ-Blatt Drehmoment',
+    title: 'Knebel: Kraft pro Hand',
+    gen: () => ({ L: rng(200, 500, 50), M: rng(15, 60, 5) }),
+    draw: (p) => B.knebel({ L: p.L, M: p.M }),
+    text: (p) => `Mit einem Knebel (Windeisen, ${l('L = ' + p.L + ' mm')} lang) schneidest du ein Gewinde. Dafür brauchst du ${m('M = ' + p.M + ' Nm')}. Beide Hände drücken gleich stark und entgegengesetzt an den Enden. Wie gross ist die Kraft F pro Hand?`,
+    asks: (p) => [{ k: 'F', unit: 'N', v: (p.M * 1000) / p.L }],
+    fehler: (p) => [
+      { ask: 0, v: (p.M * 2000) / p.L, msg: 'Das wäre die Kraft einer Hand allein. Hier drücken zwei Hände, jede mit Hebelarm L : 2.' },
+      { ask: 0, v: (p.M * 1000) / p.L / 2, msg: 'Zu klein. Jede Hand wirkt auf den Hebelarm L : 2. Zusammen: M = 2 · F · L/2 = F · L.' },
+    ],
+    tipps: () => ['Jede Hand hat den Hebelarm L : 2 bis zur Mitte.', 'Beide Momente drehen in die gleiche Richtung und zählen zusammen.', 'M = 2 · F · (L : 2) = F · L → F = M : L'],
+    loesung: (p) => [
+      `Formel: ${eq(m('M') + ' = 2 · ' + f('F') + ' · ' + l('L : 2') + ' = ' + f('F') + ' · ' + l('L'))}`,
+      `Umstellen: ${eq(f('F') + ' = ' + m('M') + ' : ' + l('L'))}`,
+      `Einsetzen: ${eq(f('F') + ' = ' + m(p.M + ' Nm') + ' : ' + l(fmt(p.L / 1000, 3) + ' m') + ' = ' + f(fmt((p.M * 1000) / p.L) + ' N'))}`,
+      'Zwei Hände an einem Knebel nennt man Kräftepaar. Die Welle wird dabei nicht seitlich belastet.',
+    ],
+  }),
+
+  task({
+    id: 'd16', karte: 'kombi', stufe: 2, familie: 'rechnen', src: 'nach BBZ-Blatt Drehmoment',
+    title: 'Pronyscher Zaum: Motormoment messen',
+    gen: () => ({ l: rng(400, 1000, 50), F: rng(30, 150, 5) }),
+    draw: (p) => B.zaum({ l: p.l, F: p.F }),
+    text: (p) => `Mit einem Bremszaum (Pronyscher Zaum) misst du das Drehmoment eines Motors. Die Bremsbacken klemmen auf der Welle. Der Hebel drückt im Abstand ${l('l = ' + p.l + ' mm')} von der Wellenmitte auf eine Waage. Sie zeigt ${f('F = ' + p.F + ' N')}. Wie gross ist das Motormoment?`,
+    asks: (p) => [{ k: 'M', unit: 'Nm', v: (p.F * p.l) / 1000 }],
+    fehler: (p) => [{ ask: 0, v: p.F * p.l, msg: 'Das ist das Moment in Nmm. In Nm musst du l in Meter umrechnen.' }],
+    tipps: () => ['Die Welle will den Zaum mitdrehen. Die Waage hält ihn fest.', 'Im Gleichgewicht: Motormoment = Moment der Waagenkraft.', 'M = F · l, l in m'],
+    loesung: (p) => [
+      `Gleichgewicht am Zaum: ${eq(m('M_Motor') + ' = ' + f('F') + ' · ' + l('l'))}`,
+      `Einsetzen: ${eq(m('M') + ' = ' + f(p.F + ' N') + ' · ' + l(fmt(p.l / 1000, 3) + ' m') + ' = ' + m(fmt((p.F * p.l) / 1000) + ' Nm'))}`,
+      'Die Bremse macht aus der Motorleistung Wärme. Darum kühlt man die Backen.',
+    ],
+  }),
+
+  task({
+    id: 'd17', karte: 'kombi', stufe: 3, familie: 'kette', src: 'nach BBZ-Blatt Drehmoment',
+    title: 'Zahnradtrieb: Moment am grossen Rad',
+    gen: () => {
+      const r1 = rng(20, 50, 10), r2 = r1 * pick([2, 2.5, 3, 4]);
+      return { r1, r2, M1: rng(10, 60, 2) };
+    },
+    draw: (p) => B.radtrieb({ r1: p.r1, r2: p.r2, M1: p.M1 }),
+    text: (p) => `Ein Motor treibt das kleine Zahnrad mit ${m('M₁ = ' + p.M1 + ' Nm')} an (${l('r₁ = ' + p.r1 + ' mm')}). Es greift in ein grosses Rad mit ${l('r₂ = ' + p.r2 + ' mm')}. a) Wie gross ist die Zahnkraft F? b) Wie gross ist das Moment M₂ am grossen Rad?`,
+    asks: (p) => [
+      { k: 'a) F', unit: 'N', v: (p.M1 * 1000) / p.r1 },
+      { k: 'b) M₂', unit: 'Nm', v: (p.M1 * p.r2) / p.r1 },
+    ],
+    fehler: (p) => [
+      { ask: 1, v: p.M1, msg: 'Das Moment bleibt nicht gleich. Die Zahnkraft ist gleich, aber der Hebelarm r₂ ist grösser.' },
+      { ask: 1, v: (p.M1 * p.r1) / p.r2, msg: 'Du hast M₁ : r₂ gerechnet. Rechne zuerst F = M₁ : r₁, dann M₂ = F · r₂.' },
+      { ask: 0, v: (p.M1 * 1000) / p.r2, msg: 'Die Zahnkraft kommt vom treibenden Rad: F = M₁ : r₁.' },
+    ],
+    tipps: () => ['Beide Räder spüren am Eingriffspunkt dieselbe Zahnkraft F.', 'Zuerst F = M₁ : r₁ (r₁ in m).', 'Dann M₂ = F · r₂. Grosses Rad = grosses Moment.'],
+    loesung: (p) => {
+      const F = (p.M1 * 1000) / p.r1;
+      return [
+        `a) ${eq(f('F') + ' = ' + m('M₁') + ' : ' + l('r₁') + ' = ' + m(p.M1 + ' Nm') + ' : ' + l(fmt(p.r1 / 1000, 3) + ' m') + ' = ' + f(fmt(F) + ' N'))}`,
+        `b) ${eq(m('M₂') + ' = ' + f('F') + ' · ' + l('r₂') + ' = ' + f(fmt(F) + ' N') + ' · ' + l(fmt(p.r2 / 1000, 3) + ' m') + ' = ' + m(fmt((p.M1 * p.r2) / p.r1) + ' Nm'))}`,
+        `Kontrolle: M₂ : M₁ = r₂ : r₁ = ${fmt(p.r2 / p.r1)}. Das grosse Rad dreht dafür langsamer.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'd18', karte: 'gleichgewicht', stufe: 2, familie: 'rechnen', src: 'nach BBZ-Blatt Drehmoment',
+    title: 'Kragträger mit zwei Kräften',
+    gen: () => {
+      const l2 = rng(800, 2000, 100), l1 = rng(200, l2 - 300, 100);
+      return { l1, l2, F1: rng(200, 1200, 100), F2: rng(100, 800, 50) };
+    },
+    draw: (p) => B.krag(p),
+    text: (p) => `Ein Kragträger ist in der Wand eingespannt. Er trägt ${f('F₁ = ' + p.F1 + ' N')} im Abstand ${l('l₁ = ' + p.l1 + ' mm')} und ${f('F₂ = ' + p.F2 + ' N')} im Abstand ${l('l₂ = ' + p.l2 + ' mm')} von der Wand. Wie gross ist das Einspannmoment M_E an der Wand?`,
+    asks: (p) => [{ k: 'M_E', unit: 'Nm', v: (p.F1 * p.l1 + p.F2 * p.l2) / 1000 }],
+    fehler: (p) => [
+      { ask: 0, v: ((p.F1 + p.F2) * p.l2) / 1000, msg: 'Jede Kraft hat ihren eigenen Hebelarm. F₁ wirkt nur mit l₁.' },
+      { ask: 0, v: Math.abs(p.F1 * p.l1 - p.F2 * p.l2) / 1000, msg: 'Beide Kräfte drehen in die gleiche Richtung. Die Momente zählen zusammen, nicht abziehen.' },
+    ],
+    tipps: () => ['Drehpunkt ist die Einspannstelle an der Wand.', 'Jede Kraft gibt ein Moment: F · Abstand zur Wand.', 'Beide drehen gleich herum: M_E = F₁ · l₁ + F₂ · l₂'],
+    loesung: (p) => [
+      `Formel: ${eq(m('M_E') + ' = ' + f('F₁') + ' · ' + l('l₁') + ' + ' + f('F₂') + ' · ' + l('l₂'))}`,
+      `Einsetzen: ${eq(m('M_E') + ' = ' + f(p.F1 + ' N') + ' · ' + l(fmt(p.l1 / 1000, 2) + ' m') + ' + ' + f(p.F2 + ' N') + ' · ' + l(fmt(p.l2 / 1000, 2) + ' m'))}`,
+      `Resultat: ${eq(m('M_E = ' + fmt((p.F1 * p.l1 + p.F2 * p.l2) / 1000) + ' Nm'))}`,
+      'Die Wand muss dieses Moment aufnehmen. Darum ist die Einspannstelle die am stärksten belastete Stelle.',
+    ],
+  }),
 ];

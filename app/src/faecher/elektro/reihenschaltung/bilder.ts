@@ -42,7 +42,10 @@ function bauteil(s: SVGSVGElement, cx: number, t: Teil) {
 }
 
 /** Reihenschaltung: Quelle links, bis 4 Bauteile oben, Gesamtspannung unten. */
-export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string; zellen?: string } = {}) {
+/** Messpunkte A, B, C … auf der oberen Leitung: vor dem ersten Bauteil, zwischen den Bauteilen, nach dem letzten. */
+export const PUNKTE = 'ABCDEF';
+
+export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string; zellen?: string; punkte?: boolean; messen?: [number, number] } = {}) {
   const s = blatt(300, o.titel ?? 'Reihenschaltung');
   const n = teile.length, d = (X1 - X0) / n;
   const xs = teile.map((_, i) => X0 + (i + 0.5) * d);
@@ -79,6 +82,24 @@ export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string
       txt(s, x, YT + 50, t.u, { 'text-anchor': 'middle', fill: C.F, 'font-weight': 600, 'font-size': 13 });
     }
   });
+
+  // Messpunkte A, B, C … (unter der Leitung) und optional ein Voltmeter zwischen zwei Punkten
+  if (o.punkte) {
+    const px = [xs[0] - 42, ...xs.slice(0, -1).map((x, i) => (x + xs[i + 1]) / 2), xs[n - 1] + 42];
+    px.forEach((x, i) => {
+      s.append(el('circle', { cx: x, cy: YT, r: 4, fill: C.INK }));
+      txt(s, x, YT + 24, PUNKTE[i], { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 16 });
+    });
+    if (o.messen) {
+      const [a, b] = o.messen, xa = px[a], xb = px[b], ym = YT + 78, xm = (xa + xb) / 2;
+      line(s, xa, YT + 30, xa, ym, { stroke: C.GRAU, 'stroke-dasharray': '4 3' });
+      line(s, xb, YT + 30, xb, ym, { stroke: C.GRAU, 'stroke-dasharray': '4 3' });
+      line(s, xa, ym, xm - 18, ym, { stroke: C.GRAU });
+      line(s, xm + 18, ym, xb, ym, { stroke: C.GRAU });
+      s.append(el('circle', { cx: xm, cy: ym, r: 17, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
+      txt(s, xm, ym + 6, 'V', { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 17 });
+    }
+  }
 
   // Strom oben links
   if (o.I) {
