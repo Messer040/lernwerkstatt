@@ -174,9 +174,10 @@ export function kombiniert(zu: 1 | 2 | null, o: { z?: KombiZ; fluss?: boolean; z
   // Beschriftung
   const zt = (n: number, x: number, y: number, a: 'start' | 'end') =>
     txt(s, x, y, 'z' + SUB[n - 1] + (o.zahlen ? ' = ' + (z as unknown as Record<string, number>)['z' + n] : ''), { 'font-size': 14, 'font-style': 'italic', 'text-anchor': a });
-  zt(6, XC + 16, YS - r56[1] + 14, 'start');
-  zt(5, XC - 16, YZ + 34, 'end');
-  zt(4, XA - 16, YZ - r34[1] + 12, 'end');
+  // z6, z5, z4 mittig zwischen Welle und Kopfkreis, damit sie keine Linie berühren
+  zt(6, XC + 16, YS - r56[1] / 2 + 5, 'start');
+  zt(5, XC - 16, YZ + r56[0] / 2 + 10, 'end');
+  zt(4, XA - 16, YZ - r34[1] / 2 + 2, 'end');
   zt(3, XA - 16, YAN + r34[0] - 4, 'end');
   zt(2, XB + 16, YZ - r12[1] + 14, 'start');
   zt(1, XB + 16, YAN + r12[0] - 2, 'start');

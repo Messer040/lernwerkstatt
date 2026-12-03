@@ -126,17 +126,17 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     const bLoesung = h('button', { type: 'button', class: 'knopf text' }, 'Lösung');
     const bNeu = h('button', { type: 'button', class: 'knopf text' }, 'Neue Zahlen');
     const erklHalter = h('div', { class: 'erkl-halter' });
-    const bErkl = t.erklaerung ? h('button', { type: 'button', class: 'knopf' }, '▶ Bild-Erklärung') : null;
+    const bErkl = t.erklaerung ? h('button', { type: 'button', class: 'knopf', title: 'Bild-Erklärung' }, '▶ Erklärung') : null;
     if (bErkl) {
       if (opt.test) bErkl.hidden = true; // im Test erst nach dem Prüfen
       bErkl.onclick = () => {
         if (erklHalter.firstChild) {
           erklHalter.replaceChildren();
-          bErkl.textContent = '▶ Bild-Erklärung';
+          bErkl.textContent = '▶ Erklärung';
           return;
         }
         erklHalter.append(erklaerungBox(t.erklaerung!(p) as Erklaerung));
-        bErkl.textContent = 'Bild-Erklärung schliessen';
+        bErkl.textContent = '▼ Erklärung'; // kurz, damit die Knopfzeile am Handy nicht überläuft
         erklHalter.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
     }
