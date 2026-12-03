@@ -44,6 +44,10 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     'kn-zer1': ['V = a · b · c', 'm = V · ρ', 'F_G = m · g', 'F_S = F_G : (2 · cos α)'],
     'kn-zer2': ['V = a · b · c', 'm = V · ρ', 'F_G = m · g', 'F_H = F_G · sin α', 'F_N = F_G · cos α'],
   },
+  'physik/einheiten': {
+    eh1: ['m = mm : 1000'], eh2: ['1 cm² = 100 mm²', '1 m² = 1 000 000 mm²'], eh3: ['1/s = (1/min) : 60'], eh4: ['F_G = m · g', 'kN = N : 1000'],
+    eh5: ['M = F · l'], eh6: ['N/mm² = bar : 10', 'F = p · A'], eh7: ['m/s = (km/h) : 3,6'], eh8: ['1 J = 1 Nm', 'W = P · t'],
+  },
   'physik/dreh': {
     d9: ['l = L · sin α', 'M = F · l'],
     d12: ['F · l₂ = F_G · l₁', 'F = F_G · l₁ : l₂'],

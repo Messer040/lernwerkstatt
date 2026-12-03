@@ -217,6 +217,12 @@ export const ERKL: Record<string, ErklTexte> = {
     falle: 'U1 und U2 verwechseln oder die Last parallel zu R2 vergessen.',
     test: 'Unbelastet: U2 = U · R2 : (R1 + R2). Belastet: zuerst R2 ‖ RL, dann gleich rechnen. U2L ist immer kleiner als U2.',
   },
+  einheiten: {
+    lesen: ['Zuerst alles in Grundeinheiten umrechnen, dann einsetzen.'],
+    alltag: 'Wie beim Geld: Franken und Rappen. Wer 250 Rappen als 250 Franken liest, liegt um den Faktor 100 daneben.',
+    falle: 'mm statt m beim Drehmoment, bar nicht in N/mm², Flächenfaktor nicht quadriert.',
+    test: 'Vor jeder Rechnung die Einheiten angleichen. Am Schluss prüfen: Ist die Grössenordnung realistisch?',
+  },
   // ---------------- Zeichnungstechnik ----------------
   normteile: {
     lesen: ['Kleine Zeichnungen mit Nummern: die Teile, nach denen gefragt wird.', 'Schraffur: geschnittenes Material.'],

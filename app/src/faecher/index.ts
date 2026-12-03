@@ -19,6 +19,7 @@ import { beschleunigungGewichtskraft } from './physik/beschleunigung';
 import { bewegungen } from './physik/bewegungen';
 import { biegen } from './physik/biegen';
 import { knobelaufgaben } from './physik/knobelaufgaben';
+import { einheiten } from './physik/einheiten';
 import { masche } from './elektro/masche';
 import { grundgroessen } from './elektro/grundgroessen';
 import { reihenschaltung } from './elektro/reihenschaltung';
@@ -62,7 +63,7 @@ export const FAECHER: Fach[] = [
     id: 'physik',
     title: 'Physik',
     kurz: 'Kräfte, Momente, Lager, Reibung, Arbeit',
-    kapitel: [kraefteAddieren, kraefteZerlegen, drehmoment, anDerWand, lagerkraefte, kettenaufgaben, umfangskraft, reibung, arbeitEnergie, leistungWirkungsgrad, einfacheMaschinen, beschleunigungGewichtskraft, bewegungen, biegen, knobelaufgaben],
+    kapitel: [kraefteAddieren, kraefteZerlegen, drehmoment, anDerWand, lagerkraefte, kettenaufgaben, umfangskraft, reibung, arbeitEnergie, leistungWirkungsgrad, einfacheMaschinen, beschleunigungGewichtskraft, bewegungen, biegen, knobelaufgaben, einheiten],
     wissen: WISSEN_PHYSIK,
   },
   {
