@@ -91,3 +91,8 @@
 ## Neues Kapitel «Messen und Prüfen» (03.12.)
 - neu/#/zeichnung/messen: 13 Aufgaben in 3 Lernkarten. Messschraube ms1–ms6 (ablesen, Skalenwert P : n, Hülse/Trommel umgekehrt, Fehler finden, Ratsche, Messbereich 25–50), Messuhr mu1–mu4 (Vergleichsmessung, Zeiger mit Vorzeichen ablesen, umgekehrt, gut/Ausschuss), Messregeln mr1–mr3 (Wärmedehnung Δl = α · l · ΔT, Messmittel wählen, Regeln).
 - Bilder im Stil Blueprint aus `faecher/zeichnung/messtechnik.ts`. `messuhrVergleich` zeigt jetzt auch negative Abweichungen.
+
+## Umzug abgeschlossen (03.12. nachts)
+- Kap. 11 → `oberflaeche` (ob1–ob11), Kap. 12 → `stueckliste` (sl1–sl15), FL → `flzeichnung` (fz1–fz14, alte A4-Blätter über `core/draw/alt.ts`), ME → `normteile` (nt1–nt7).
+- Startseite `index.html` leitet auf `neu/`. Alte Trainer nur noch Archiv.
+- Karteikarten Elektro und Werkstoff als Prüfungsfragen. Optik: Messbilder, Messschraube, Grössenmassmerkmale grösser.
