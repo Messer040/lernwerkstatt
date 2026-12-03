@@ -218,6 +218,12 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'Unbelastet: U2 = U · R2 : (R1 + R2). Belastet: zuerst R2 ‖ RL, dann gleich rechnen. U2L ist immer kleiner als U2.',
   },
   // ---------------- Zeichnungstechnik ----------------
+  stueckliste: {
+    lesen: ['Tabelle: Stückliste, Kopfzeile zuunterst über dem Schriftfeld.', 'Blaue Kreise mit Zahl: Positionsnummern.', 'Blau: Masse. Gelb: Werkstück oder Haltestück.'],
+    alltag: 'Wie ein Kochrezept: Die Zutatenliste (Stückliste) nennt jede Zutat mit Menge, die Anleitung (Zeichnung) zeigt, wie alles zusammengehört.',
+    falle: 'Benennung in der Mehrzahl schreiben oder die Normnummer weglassen. Bei Festigkeitsklassen Rm und Re verwechseln.',
+    test: 'Einzahl, Normnummer, Pos. 1 unten. Rm = a · 100, Re = a · b · 10. Höchstspiel = ES − ei.',
+  },
   oberflaeche: {
     lesen: ['Haken-Symbol: Spitze zeigt von aussen auf die Fläche.', 'Querstrich = spanend, Kreis = spanlos, offen = frei.', 'Unter der langen Linie: Kennwert (Ra), darüber: Verfahren.', 'Blaue Nummern: Stellen, die du prüfen sollst.'],
     alltag: 'Wie Schleifpapier: Grobes Papier hinterlässt tiefe Kratzer (grosser Ra), feines Papier eine glatte Fläche (kleiner Ra).',

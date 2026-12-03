@@ -506,6 +506,15 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     t10: ['GK = h · tan α', 'tan α = t : h'],
     t11: ['GK = h · tan α'],
   },
+  'zeichnung/stueckliste': {
+    sl2: ['Rm = a · 100', 'Re = a · b · 10'],
+    sl5: ['Re = a · b · 10'],
+    sl6: ['Cu = 100 % − Zn − Pb', 'C = Kennzahl : 100', 'Mn = Kennzahl : 4'],
+    sl7: ['Höchstspiel = ES − ei', 'Mindestspiel = EI − es'],
+    sl8: ['Bogen = π · d_m : 2', 'L = a + Bogen + b'],
+    sl9: ['G_o = N + es'],
+    sl11: ['Höchstspiel = grösster Einstich − kleinstes Haltestück', 'Mindestspiel = kleinster Einstich − grösstes Haltestück'],
+  },
   'zeichnung/oberflaeche': {
     ob2: ['Rz = (Z1 + Z2 + Z3 + Z4 + Z5) : 5', 'Rmax = grösstes Z'],
     ob3: [],
