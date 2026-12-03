@@ -1,8 +1,9 @@
 // Schaltbare Getriebe: Schieberad-Getriebe und Kupplungs-Getriebe in der Seitenansicht.
 // Eigene, vereinfachte Zeichnungen (keine Buchbilder).
 // Oben die Antriebswelle mit z1, z3, z5. Unten die Abtriebswelle mit z2, z4, z6 (fest auf der Welle).
-// Kraftfluss magenta. Schaltweg blau. Kupplungen braun.
+// Kraftfluss als oranges Band. Schaltweg blau. Kupplungen braun.
 import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { flussBand, radSchnitt } from '../../../core/draw/getriebe';
 
 type S = SVGSVGElement;
 export type Stufe3 = 1 | 2 | 3;
@@ -21,11 +22,9 @@ export const Z_STANDARD: [number, number][] = [[18, 72], [36, 54], [54, 36]];
 const rect = (s: S, x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 1.3) =>
   s.append(el('rect', { x, y, width: w, height: h, fill, stroke, 'stroke-width': sw }));
 
-/** Zahnrad in der Seitenansicht mit Zahnlücken-Strichen am Rand. */
+/** Zahnrad in der Seitenansicht (Stil 02.12.2026): Kopfkreis-Umriss, Teilkreis strichpunktiert, Fusskreis dünn. r = Teilkreisradius. */
 function rad(s: S, x: number, y: number, r: number, hell = false) {
-  rect(s, x - 11, y - r, 22, 2 * r, hell ? '#d6e6f7' : C.STAHL, C.STAHLRAND);
-  s.append(el('line', { x1: x - 11, y1: y - r + 6, x2: x + 11, y2: y - r + 6, stroke: C.STAHLRAND, 'stroke-width': 0.8 }));
-  s.append(el('line', { x1: x - 11, y1: y + r - 6, x2: x + 11, y2: y + r - 6, stroke: C.STAHLRAND, 'stroke-width': 0.8 }));
+  radSchnitt(s, x, y, r, { mod: 4, fill: hell ? '#d6e6f7' : C.STAHL });
 }
 
 function welle(s: S, x1: number, x2: number, y: number) {
@@ -48,9 +47,7 @@ function zLabel(s: S, n: number, x: number, y: number) {
 }
 
 function kraftfluss(s: S, xRad: number, xEin = 104) {
-  const d = `M${xEin},${YA + 3} L${xRad - 4},${YA + 3} L${xRad - 4},${YB + 3} L600,${YB + 3}`;
-  s.append(el('path', { d, fill: 'none', stroke: C.F, 'stroke-width': 4, 'stroke-linejoin': 'round', opacity: 0.9 }));
-  s.append(el('path', { d: `M600,${YB - 4} L614,${YB + 3} L600,${YB + 10}z`, fill: C.F }));
+  flussBand(s, [[xEin, YA], [xRad, YA], [xRad, YB], [604, YB]]);
 }
 
 /** Radien aus den Zähnezahlen: r1 + r2 = Achsabstand. */
@@ -75,13 +72,13 @@ export function schieberad(stufe: Stufe3, o: { zs?: [number, number][]; fluss?: 
   // Abtriebsräder (fest)
   XS.forEach((x, i) => {
     rad(s, x, YB, R[i][1]);
-    zLabel(s, 2 * i + 2, x, YB + R[i][1] + 20);
+    zLabel(s, 2 * i + 2, x, YB + R[i][1] + 26);
     if (o.zahlen) txt(s, x + 16, YB + R[i][1] - 4, String(zs[i][1]), { 'font-size': 13, fill: C.GRAU });
   });
   // Räder im Block
   BLOCK.forEach((d, i) => {
     rad(s, B + d, YA, R[i][0]);
-    zLabel(s, 2 * i + 1, B + d, YA - R[i][0] - 8);
+    zLabel(s, 2 * i + 1, B + d, YA - R[i][0] - 14);
   });
   if (o.zahlen) BLOCK.forEach((d, i) => txt(s, B + d - 14, YA - R[i][0] + 12, String(zs[i][0]), { 'font-size': 13, fill: C.GRAU, 'text-anchor': 'end' }));
   // Schaltgabel und Schaltweg
@@ -110,9 +107,9 @@ export function kupplung(zu: Stufe3 | null, o: { zs?: [number, number][]; fluss?
     rect(s, x - 11, YA - 12, 22, 24, '#eef3f8', '#7aa6cf', 1);
     rad(s, x, YA, R[i][0], offen);
     rect(s, x - 11, YA - 12, 22, 24, '#eef3f8', '#7aa6cf', 1);
-    zLabel(s, 2 * i + 1, x, YA - R[i][0] - 8);
+    zLabel(s, 2 * i + 1, x, YA - R[i][0] - 14);
     rad(s, x, YB, R[i][1]);
-    zLabel(s, 2 * i + 2, x, YB + R[i][1] + 20);
+    zLabel(s, 2 * i + 2, x, YB + R[i][1] + 26);
     // Kupplung links vom Rad: Scheibe am Rad und Scheibe auf der Welle
     const xr = x - 11;
     rect(s, xr - 8, YA - 26, 8, 52, KUPPL, KUPPL_R);
@@ -189,9 +186,7 @@ export function kombiniert(zu: 1 | 2 | null, o: { z?: KombiZ; fluss?: boolean; z
   txt(s, 14, 26, 'Scheibenbremse', { 'font-size': 13, fill: C.GRAU });
   if (zu && o.fluss !== false) {
     const xr = zu === 1 ? XB : XA;
-    const d = `M150,425 L66,425 L66,${YAN + 3} L${xr - 4},${YAN + 3} L${xr - 4},${YZ + 3} L${XC + 4},${YZ + 3} L${XC + 4},${YS + 3} L590,${YS + 3}`;
-    s.append(el('path', { d, fill: 'none', stroke: C.F, 'stroke-width': 4, 'stroke-linejoin': 'round', opacity: 0.9 }));
-    s.append(el('path', { d: `M590,${YS - 4} L604,${YS + 3} L590,${YS + 10}z`, fill: C.F }));
+    flussBand(s, [[150, 425], [66, 425], [66, YAN], [xr, YAN], [xr, YZ], [XC, YZ], [XC, YS], [596, YS]]);
   }
   return s;
 }
@@ -278,8 +273,8 @@ export function darstellung(art: PlanArt, zs: [number, number][], o: { nA?: numb
     KP.forEach((x) => s.append(el('line', { x1: x, y1: 368, x2: x, y2: 472, stroke: C.GRAU, 'stroke-width': 1 })));
     [0, 1].forEach((i) => {
       const y = 378 + i * 50;
-      s.append(el('path', { d: `M40,${y} L${KP[i]},${y} L${KP[i]},${y + 24} L330,${y + 24}`, fill: 'none', stroke: C.F, 'stroke-width': 2.6 }));
-      s.append(el('path', { d: `M330,${y + 19} L342,${y + 24} L330,${y + 29}z`, fill: C.F }));
+      s.append(el('path', { d: `M40,${y} L${KP[i]},${y} L${KP[i]},${y + 24} L330,${y + 24}`, fill: 'none', stroke: C.V, 'stroke-width': 2.6 }));
+      s.append(el('path', { d: `M330,${y + 19} L342,${y + 24} L330,${y + 29}z`, fill: C.V }));
       txt(s, 350, y + 30, 'n' + SUB[i], { 'font-size': 15, 'font-style': 'italic' });
     });
   }

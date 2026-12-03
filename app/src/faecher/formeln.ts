@@ -395,6 +395,10 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     u24: ['n_Z = n_1 · z_1 : z_2', 'd = m · z', 'v = π · d · n'],
     u25: [],
     u26: ['i = z_2 : z_1', 'n_1 : n_2 = z_2 : z_1', 'n_2 = n_1 : i'],
+    u28: ['i = z_2 : z_1', 'n_2 = n_1 : i', 'd = m · z', 'd_a = d + 2 · m', 'a = (d_1 + d_2) : 2', 'v = π · d_1 · n_1'],
+    u29: ['i_ges = i_1 · i_2', 'n_ab = n_1 : i_ges', 'M_ab = M_1 · i_ges', 'F_u = 2 · M_ab : d_4'],
+    u30: ['M_1 = P_1 : (2 · π · n_1)', 'i_ges = i_1 · i_2', 'η_ges = η_1 · η_2', 'M_T = M_1 · i_ges · η_ges', 'F = M_T : r', 'm = F : g', 'v = π · d · n_T'],
+    u31: ['z_1 + z_2 = 2 · a : m', 'i = z_2 : z_1', 'n_ab = n_1 : i', 'M_ab = M_1 · i'],
   },
   'maschinen/wellen': {
     w12: ['k = d : D', 'Masse weniger = k²', 'Festigkeit weniger = k⁴'],
