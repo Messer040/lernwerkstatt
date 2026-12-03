@@ -501,3 +501,12 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .suche-feld input { flex: 1 1 0; min-width: 0; width: auto; max-width: 32em; font-variant-numeric: normal; }
 .suche-feld .knopf { flex: none; }
 .suche-tafel { margin-top: 12px; }
+
+/* Formel-Check nach dem Prüfen (03.12.) */
+.formel-check { margin: 8px 0 0; padding: 10px 14px; border-radius: var(--radius-control); background: var(--raised); font-size: 15px; }
+/* Prüfungssimulation (03.12.) */
+.pruefung-auswertung table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.pruefung-auswertung td, .pruefung-auswertung th { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: left; }
+.pruefung-auswertung td.n { text-align: right; white-space: nowrap; }
+
+.wissen-eintrag.ziel { outline: 2px solid var(--primary); outline-offset: 6px; border-radius: 6px; scroll-margin-top: 80px; }

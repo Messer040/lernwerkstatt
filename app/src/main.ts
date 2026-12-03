@@ -2,6 +2,7 @@
 // Routen: #/  ·  #/suche?q=…  ·  #/<fach>  ·  #/<fach>/wissen  ·  #/<fach>/<kapitel>?karte=…&stufe=…  ·  #/<fach>/<kapitel>/a/<id>  ·  #/<fach>/<kapitel>/test
 import { karteikartenSeite } from './core/ui/karteikarten';
 import { sucheSeite } from './core/ui/suche';
+import { pruefungSeite } from './core/ui/pruefung';
 import './style.css';
 import { FAECHER, findeFach, findeKapitel } from './faecher';
 import { aufgabeSeite, fachSeite, kapitelSeite, startSeite, testSeite, wissenSeite, type Filter } from './core/ui/seiten';
@@ -60,6 +61,7 @@ function route() {
   let seite: HTMLElement;
   if (!fachId) seite = startSeite(FAECHER);
   else if (fachId === 'suche') seite = sucheSeite(FAECHER, q.get('q') ?? '');
+  else if (fach && kapId === 'pruefung') seite = pruefungSeite(fach, (q.get('k') ?? '').split(',').filter(Boolean));
   else if (fach && kapId === 'wissen' && fach.wissen?.length) seite = wissenSeite(fach);
   else if (fach && !kapId) seite = fachSeite(fach);
   else if (fach && kap && modus === 'test') seite = testSeite(fach, kap);
@@ -70,6 +72,12 @@ function route() {
 
   main.replaceChildren(tiefstellen(seite));
   window.scrollTo(0, 0);
+  // Sprung zu einem Nachschlagen-Eintrag (aus der Suche): #/<fach>/wissen?e=<id>
+  const ziel = q.get('e') ? document.getElementById(q.get('e')!) : null;
+  if (ziel) {
+    ziel.classList.add('ziel');
+    requestAnimationFrame(() => ziel.scrollIntoView({ block: 'start' }));
+  }
   document.title = `${seite.querySelector('h1')?.textContent ?? 'Lernwerkstatt'} · Lernwerkstatt`;
 }
 

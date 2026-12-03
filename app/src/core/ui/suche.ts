@@ -40,7 +40,7 @@ function index(faecher: Fach[]): Eintrag[] {
     }
     for (const w of f.wissen ?? []) {
       L.push({
-        art: 'wissen', titel: w.titel, ort: `${f.title} › Nachschlagen › ${w.thema}`, href: `#/${f.id}/wissen`,
+        art: 'wissen', titel: w.titel, ort: `${f.title} › Nachschlagen › ${w.thema}`, href: `#/${f.id}/wissen?e=${w.id}`,
         kopf: norm(`${w.titel} ${w.thema}`), rest: norm(`${w.text} ${w.formel ?? ''}`),
       });
     }

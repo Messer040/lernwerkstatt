@@ -5,8 +5,8 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
-- [ ] **Messuhr-Bild: Ablesen schwierig bei kleinen Werten** (S, 03.12.): Bei ±0,02 mm steht der Zeiger sehr nahe bei 0. Für mu2 eventuell Zifferblatt vergrössern oder eine Lupe auf den Zeiger zeichnen.
-- [ ] **Suche: Treffer im Nachschlagen direkt anspringen** (S, 03.12.): Link führt auf die Seite «Nachschlagen», nicht zum Eintrag. Anker `#id` geht mit dem Hash-Router nicht direkt, Scrollen nach dem Laden ergänzen.
+- [x] **Messuhr-Bild: Ablesen schwierig bei kleinen Werten** (S, 03.12., erledigt 03.12.: Lupe oben links mit Strichen −10 … +10 und Zeigermarke): Bei ±0,02 mm steht der Zeiger sehr nahe bei 0. Für mu2 eventuell Zifferblatt vergrössern oder eine Lupe auf den Zeiger zeichnen.
+- [x] **Suche: Treffer im Nachschlagen direkt anspringen** (S, 03.12., erledigt 03.12.: Link #/<fach>/wissen?e=<id>, Eintrag wird angesprungen und umrandet): Link führt auf die Seite «Nachschlagen», nicht zum Eintrag. Anker `#id` geht mit dem Hash-Router nicht direkt, Scrollen nach dem Laden ergänzen.
 - [x] **Messschraube ablesen als Übung** (M, 03.12., erledigt 03.12.: neues Kapitel neu/#/zeichnung/messen «Messen und Prüfen», 13 Aufgaben ms1–ms6, mu1–mu4, mr1–mr3 mit Fehlwerten (halber mm, ×0,1, Vorzeichen, 100 − x, Messbereich 25–50)): Bild `messschraube({wert})` ist ablesbar. Aufgaben mit Zufallswert bauen (Fehlwerte: halber mm vergessen, Trommel ×0,1 statt ×0,01). Passt in ein Kapitel «Messen und Prüfen» (Fertigungstechnik/Q-Sicherung, 2. Sem.). Dazu Messuhr-Vergleichsmessung mit `messuhrVergleich({stapel, abw, frage: true})`: Endmasse wählen, Istmass rechnen (Fehlwert: Vorzeichen falsch).
 - [ ] **Zylinder-Bilder auch im Stil Blueprint** (S, 03.12.): `zylinderSchnitt` und `oringDruck` gibt es nur im weissen Stil. Variante mit `bpBlatt`, `medium`, `oring` ergänzen.
 - [ ] **Standbild «Non-impact / Impact» (drei Kolben mit Wasser, Öl, Gas) einordnen** (S, 03.12.): Thema aus dem Bild allein unklar. Elias fragen.
@@ -39,7 +39,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [ ] **SQ rechnen** (S, 25.11.): Standardabweichung als Zahlenaufgabe fehlt, weil die Anzeige-Prüfung im Test bei Resultaten wie 0,0766 nicht passt. Messwerte in µm oder eigene `tol` je Aufgabe prüfen.
 - [x] **Test: Fehlwert-Prüfung nutzt jetzt `tol` der Aufgabe** (25.11.): `tests/aufgaben.test.ts` verglich mit der Standard-Toleranz, auch wenn eine Frage eine eigene hat.
 - [x] **Wissensspeicher für alle Fächer** (M, 25.11., erledigt 03.12.: war schon gemacht, alle Fächer haben «Nachschlagen»; Liste nachgeführt): Seite «Nachschlagen» gibt es nur für `zeichnung`. Für Physik, Maschinen und Elektro die Formelkarten und Lehrerhinweise in `wissen.ts` übernehmen (Format siehe ARCHITEKTUR).
-- [ ] **Wissen: Bilder anzeigen** (S, 25.11.): Feld `bild` (z. B. `hierarchie`) steht im Eintrag, die Seite zeigt es noch nicht. Bildfunktion pro Name abbilden und einbinden.
+- [x] **Wissen: Bilder anzeigen** (S, 25.11., erledigt 03.12.: war schon gemacht (WISSEN_BILDER)): Feld `bild` (z. B. `hierarchie`) steht im Eintrag, die Seite zeigt es noch nicht. Bildfunktion pro Name abbilden und einbinden.
 - [ ] **Buchbeispiel Allgemeintoleranzen prüfen** (S, 25.11.): Im Guide steht beim Grundsatz der allgemeinen Spezifikation, dass für 66 mm, 16,5 mm und 33 mm ISO 13920 (Klasse B) gilt, nicht ISO 2768 (Klasse m). Grund laut Regel: die tolerantere gilt. Ob 13920-B hier wirklich toleranter ist, ist nicht nachgerechnet. Mit den Tabellen prüfen, dann als Rechenaufgabe einbauen.
 - [ ] **GPS: ISO 14405-1 Seiten 17 ff.** (M, 25.11.): Elias hat bisher nur die Übersicht (S. 16). Einzelne Modifikatoren (LP, GG, CC …) mit Bild folgen, sobald die Seiten da sind. Ebenso ISO 14405-2 und -3, 5459, 1101.
 - [ ] **GPS-Kapitel: mehr Bildaufgaben** (M, 25.11.): Das Kapitel hat nur 2 Bildaufgaben. Zeichnung mit Hüllbedingung, Prüfung mit Messschieber und Lehrring (Dualität) zeichnen.
@@ -62,7 +62,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Wichtig
 
-- [ ] **Relais: Buchwerte beim ersten Aufruf gehen verloren** (S, 02.12.): `erst()` liefert die Buchwerte nur beim ersten `gen()`. Die Vorschaubilder unter «Weitere Aufgaben» rufen `gen()` schon vorher auf. Darum zeigt re8 beim Öffnen oft Zufallswerte statt 48 V / 29 mA / 22 mA. Betrifft wohl alle Kapitel mit `erst`/`buch`. Lösung: Vorschau mit eigenem Aufruf, der den Zähler nicht verbraucht.
+- [x] **Relais: Buchwerte beim ersten Aufruf gehen verloren** (S, 02.12., erledigt 03.12.: war schon gemacht (`probeWerte`, Test `erst.test.ts`)): `erst()` liefert die Buchwerte nur beim ersten `gen()`. Die Vorschaubilder unter «Weitere Aufgaben» rufen `gen()` schon vorher auf. Darum zeigt re8 beim Öffnen oft Zufallswerte statt 48 V / 29 mA / 22 mA. Betrifft wohl alle Kapitel mit `erst`/`buch`. Lösung: Vorschau mit eigenem Aufruf, der den Zähler nicht verbraucht.
 - [ ] **Relais: Klemmen und Symbole mit Elias abgleichen** (S, 02.12.): Kapitel nutzt Schliesser 13–14, Öffner 11–12, Spule A1–A2 und den Öffner mit Haken. Fragen, ob die Schule dieselbe Darstellung lehrt.
 - [ ] **Relais: Bild `aufbau` Magnetfeld** (S, 02.12.): Die gestrichelte Feldlinie oben läuft durch den Anker. Schöner: Feldlinien durch Kern, Joch und Anker als geschlossene Schleife.
 - [ ] **Relais: Wechsler und Zeitrelais fehlen** (M, 02.12.): Nur Schliesser und Öffner. Wechsler (11–12–14), Wischkontakt, ansprech-/abfallverzögerte Relais erst bauen, wenn das Buch sie bringt.
@@ -75,7 +75,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 - [ ] **Knobelaufgaben: Dichten mit Tabellenbuch abgleichen** (S, 02.12.): Stahl 7,85, Grauguss 7,25, Alu 2,7, Messing 8,5, Kupfer 8,9, Beton 2,4 kg/dm³ (stehen jeweils im Aufgabentext). Elias' Tabellenbuch prüfen.
 - [ ] **Knobelaufgaben auch in Zeichnung, Maschinen, Elektro, Werkstoff** (M, 02.12.): Bisher nur Physik (30). Idee: Passungen + Temperatur (Schrumpfen), Zahnrad + Masse, Widerstand + Drahtlänge und Querschnitt.
-- [ ] **Knobel-Chip am Handy versteckt** (S, 02.12.): Der Chip «● Knobel» steht am Ende der Stufen-Zeile und ist erst nach Wischen sichtbar. Eigene Zeile oder nach vorne.
+- [x] **Knobel-Chip am Handy versteckt** (S, 02.12., erledigt 03.12.: Chip steht jetzt vorne in der Stufen-Zeile): Der Chip «● Knobel» steht am Ende der Stufen-Zeile und ist erst nach Wischen sichtbar. Eigene Zeile oder nach vorne.
 - [ ] **Wellen und Achsen: mit Buch 4.1 abgleichen** (S, 02.12.): Kerben-Reihenfolge, Zapfennamen (Laufzapfen/Ruhezapfen) und Beispiele aus dem alten Artifact übernommen. Mit Elias' Buch prüfen. Buchaufgaben 4.1.1–4.1.8 noch nicht einzeln als Aufgaben.
 - [ ] **Wellen: Hohlwellen-Rechnung vereinfacht** (S, 02.12.): Festigkeit ~ (D⁴ − d⁴) : D ist eine Proportion, kein Buchwert. Falls die Schule mit W = π · D³ : 32 rechnet, Formel angleichen.
 - [ ] **Wellgetriebe: Begriffe der Schule prüfen** (S, 02.12.): Die App sagt Wellengenerator, Flexspline, Circular Spline (Herstellerbegriffe). Elias fragen, ob das Buch andere Wörter nutzt (z. B. «Spannungswellengetriebe»). Herkunft des Bilds unbekannt.
@@ -104,10 +104,10 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [ ] **Buchseite Härteverzug: zweimal «Phase 1»** (S, 01.12.): Im Buch heisst der zweite Absatz auch «Phase 1». Gemeint ist Phase 2. In h17 erwähnt.
 
 - [x] **Test r2 (Reihenschaltung) schlug manchmal fehl** (erledigt 25.11.): Die angezeigte Lösung für I war auf 2 Stellen gerundet. Jetzt tol 0,03 für I.
-- [ ] **Probeprüfung Maschinentechnik** (M, 25.11.): Bilder aus `getriebearten/bilder.ts` und `zahnrad/bilder.ts` wiederverwenden (siehe ARCHITEKTUR «Wiederverwendbare Bilder»).
+- [x] **Probeprüfung Maschinentechnik** (M, 25.11., erledigt 03.12.: über die Prüfungssimulation (Fach Maschinentechnik, alle Kapitel gemischt)): Bilder aus `getriebearten/bilder.ts` und `zahnrad/bilder.ts` wiederverwenden (siehe ARCHITEKTUR «Wiederverwendbare Bilder»).
 - [x] **Zahnräder: Übersetzung und Getriebe** (erledigt 25.11.): Kapitel neu/#/maschinen/uebersetzung, 21 Aufgaben.
 - [x] **Bilder am Handy abgeschnitten** (erledigt 26.11.: `einpassen()` schneidet jedes Bild auf den Inhalt zu, kein `min-width` mehr, Antippen öffnet die Lupe. Vorher mussten alle 416 Bilder bei 390 px gewischt werden, jetzt keines) (S, 25.11.): `.blatt .bild svg` hat `min-width: 520px`, bei 390 px Breite ist rechts ein Teil nur mit Wischen sichtbar. Beschriftungen rechts (z. B. n_ab, Seiltrommel im Getriebeschema, d_a/d/d_f beim Zahnrad) sieht Elias zuerst nicht. Hinweis «wischen» zeigen oder Bilder schmaler zeichnen.
-- [ ] **Übersetzung: Kegelrad und Schnecke** (M, 25.11.): Schnecke i = z_2 : Gangzahl, Kegelrad und Kettentrieb fehlen noch. Getriebeschema `schema` kann nur Stirnräder.
+- [x] **Übersetzung: Kegelrad und Schnecke** (M, 25.11., erledigt 03.12.: u32–u35 (Schnecke i und z₂, Kegelrad/Schnecke Besonderheiten, Kettentrieb Velo), neue Lernkarte «Kegelrad, Schnecke, Kette»; Getriebeschema für Kegelrad bleibt offen): Schnecke i = z_2 : Gangzahl, Kegelrad und Kettentrieb fehlen noch. Getriebeschema `schema` kann nur Stirnräder.
 - [ ] **Übersetzung: Buchaufgaben einbauen** (S, 25.11.): Kapitel ist ohne Buchseiten geschrieben. Sobald Elias Aufgaben zur Übersetzung schickt («ergänzen»), als Buchvarianten einbauen.
 - [ ] **GPS-Werkstatt als eigener Teil** (L, 24.11., Wunsch Elias; Stufe 1–3 erledigt 30.11.: neu/#/zeichnung/werkstatt, Dialog wie SolidWorks w1–w15, Pfeil und Bezug setzen s1–s9; Stufe 4 «Rahmen lesen» l1–l6 erledigt 30.11.; Stufe 5 «Fehler finden» f1–f8 erledigt 30.11.; Stufe 6 «Prüfen mit der Messuhr» m1–m4 erledigt 30.11. (neue Bausteine messtisch, prisma, messuhr in gps-werkstatt/bilder.ts); Stufe 7 Baukasten z1/z2 erledigt 30.11. (Zufall aus 10 Grundteilen, Wert, Buchstabe, Fehlerart). Ausbau später: neue Teilformen, Lesen und Setzen im Baukasten): Die Aufgaben «Rahmen aus Text» und «Rahmen setzen» zu einem eigenen Werkzeug im neuen Format ausbauen. Stufen: 1 Rahmen aus Text (Symbole antippen statt Listen), 2 Pfeil setzen, 3 Bezug setzen, 4 Rahmen lesen (umgekehrt), 5 Fehler finden, 6 Prüfen mit Messuhr, 7 Baukasten mit Zufallsteilen. Erster Test im alten Trainer: k10s–k10w (25.11.).
 - [ ] **Rahmen setzen: Masspfeil durch Bezugsdreieck ersetzen** (S, 25.11.): Bei k10v sitzt das Dreieck auf dem Masspfeil der Masslinie 80, der Pfeil bleibt aber gezeichnet. Beim Ersetzen den Masspfeil ausblenden.
@@ -120,7 +120,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [ ] **Zeichnungstechnik: Erklärung zur gewählten falschen Antwort** (M, 24.11.): Die Sofort-Rückmeldung zeigt die Erklärung zur richtigen Antwort. Besser: pro falsche Option ein eigener Satz «Warum nicht?». Braucht neue Daten (`whyNot`) in den Fragen.
 - [ ] **Zeichnungstechnik: Sofort-Rückmeldung auch bei Mehrfach- und Zahlenfragen** (S, 24.11.): Bisher nur bei Fragen mit einer Antwort.
 - [ ] **Bruchdarstellung für lange Bilder** (M, Wunsch 19.11.): Lange Teile nach ISO 128 mit Bruchlinie verkürzt zeichnen, Masslinie durchgehend, Mass = wahre Länge (ISO 129). Damit passen Bilder aufs Handy. Baustein in `core/draw/svg.ts`, Regel in `docs/UMZUG.md`.
-- [ ] **Formel-Check beim Prüfen** (M, Wunsch 20.11.): Jede Aufgabe listet ihre nötigen Formeln. Nach «Antwort prüfen» anzeigen. Ins Task-Format und als Pflicht in `docs/UMZUG.md`.
+- [x] **Formel-Check beim Prüfen** (M, Wunsch 20.11., erledigt 03.12.: nach «Antwort prüfen» steht «Formel-Check» mit der Formel ohne Zahlen (aus `formeln.ts`/Lösungsweg), auch bei falscher Antwort): Jede Aufgabe listet ihre nötigen Formeln. Nach «Antwort prüfen» anzeigen. Ins Task-Format und als Pflicht in `docs/UMZUG.md`.
 - [ ] **Prüfungsnah mischen** (M, Wunsch 20.11.): Wie BBZ-Prüfungen: mit Bild, Strichskizze, reiner Text, Auswahl a–e, Punkte (2 P / 4 P). Vorlagen: privates Repo `unterlagen/bilder/2026-11-20-pruefungen/`.
 - [x] **Drehmoment: Aufgaben vom BBZ-Blatt** (M, 20.11., erledigt 03.12.: d14 Riemenscheibe, d15 Knebel, d16 Pronyscher Zaum, d17 Zahnradtrieb, d18 Kragträger, Bilder in `drehmoment/bilder.ts`): Riemenscheibe, Knebel, Pronyscher Zaum, Zahnradtrieb (Moment am grossen Rad = F · r₂), Kragträger mit zwei Kräften. Fehlerwerte: M : r₂ statt F · r₂, mm statt m.
 
@@ -129,25 +129,25 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 - [x] **Bilder am Handy** (M, neu) (erledigt 26.11.: Bilder werden auf den Inhalt zugeschnitten und passen in die Breite, Antippen öffnet die Lupe): Die SVGs haben 520 px Mindestbreite, am Handy muss man seitlich wischen. Möglichkeiten: grössere Schrift im Bild bei schmalem Bildschirm, Hochformat-Varianten oder Zoom per Antippen.
 - [ ] **Physik umziehen** (L, neu): ~~An der Wand~~ (erledigt 20.11.), Beschleunigung, ~~Lagerkräfte~~ (erledigt 21.11.), ~~Kettenaufgaben~~ (erledigt 22.11.), ~~Umfangskraft~~, ~~Reibung~~ (erledigt 24.11.), ~~Arbeit, Energie~~ (erledigt 24.11.), ~~Leistung~~ (erledigt 24.11.), ~~Einfache Maschinen~~ (erledigt 24.11.), ~~Beschleunigung~~ (erledigt 24.11.), ~~Bewegungen~~ (erledigt 24.11.), ~~Biegen~~ (erledigt 24.11.), ~~Knobel~~ (erledigt 25.11.), Einheiten. Pro Kapitel Fehlerwerte und 3 Tipps ergänzen.
-- [ ] **Labor «Wann rutscht die Kiste?»** (M, 24.11.): Der alte Trainer hat im Tab Reibung einen Schieberegler-Versuch (Zugkraft, F_N, μ₀). Im neuen Format gibt es noch keinen Laborbaustein. Erst bauen, wenn mehrere Kapitel Labore brauchen (auch Hebel, Flaschenzug).
-- [ ] **Labor «Energie wandelt sich um»** (M, 24.11.): Der alte Trainer hat im Tab Arbeit einen Schieberegler-Versuch (Kugel fällt, W_pot und W_kin als Balken). Fehlt im neuen Format, wie das Reibungs-Labor.
+- [x] ~~Labor «Wann rutscht die Kiste?»~~ (M, 24.11.): Der alte Trainer hat im Tab Reibung einen Schieberegler-Versuch (Zugkraft, F_N, μ₀). Im neuen Format gibt es noch keinen Laborbaustein. Erst bauen, wenn mehrere Kapitel Labore brauchen (auch Hebel, Flaschenzug). — gestrichen 03.12. (Elias: keine Labore mit Schiebereglern)
+- [x] ~~Labor «Energie wandelt sich um»~~ (M, 24.11.): Der alte Trainer hat im Tab Arbeit einen Schieberegler-Versuch (Kugel fällt, W_pot und W_kin als Balken). Fehlt im neuen Format, wie das Reibungs-Labor. — gestrichen 03.12. (Elias: keine Labore mit Schiebereglern)
 - [ ] **Feder-Bild: Kraft-Weg-Diagramm nur schematisch** (S, 24.11.): Das Dreieck zeigt immer dieselbe Form und nicht die Werte der Aufgabe. Achsen mit F_max und s beschriften.
 - [ ] **Ct-Preisfrage ca1** (S, 24.11.): Die Rappen-Frage ergab Werte unter 1 Rp. (Anzeige mit 2 Stellen zu ungenau). Ersetzt durch «Wie oft Treppe steigen für 1 Fr.». Bei kleinen Resultaten künftig so umformulieren.
 - [ ] **F_R doppelt belegt** (S, 24.11.): F_R heisst im Kapitel Reibung Reibungskraft, in Kräfte addieren Resultierende (R). Im Buch abgleichen und einheitlich benennen.
-- [ ] **Labor «Gleiche Arbeit, andere Zeit»** (M, 24.11.): Der alte Tab Leistung hat Schieberegler für Hubzeit und η mit Leistungsfluss. Fehlt im neuen Format, wie die anderen Labore.
+- [x] ~~Labor «Gleiche Arbeit, andere Zeit»~~ (M, 24.11.): Der alte Tab Leistung hat Schieberegler für Hubzeit und η mit Leistungsfluss. Fehlt im neuen Format, wie die anderen Labore. — gestrichen 03.12. (Elias: keine Labore mit Schiebereglern)
 - [x] (02.12.) **Bild-Erklärung (Stepper) fehlt im neuen Format** (M, 24.11.): Der alte Trainer hat für p1–p6 Schritt-für-Schritt-Erklärungen (EK). Im neuen Format gibt es keinen Stepper-Baustein.
 - [ ] **Doppelte Grundaufgaben Elektro** (S, 24.11.): Kapitel Masche hat noch e1–e3 zur Reihenschaltung. Jetzt gibt es ein eigenes Kapitel. Prüfen, ob e1–e3 dort bleiben oder ins Kapitel Reihenschaltung wandern.
 - [ ] **Buchwerte-Helfer in den Kern** (S, 24.11.): `buch(b, zufall)` in `elektro/reihenschaltung/aufgaben.ts` liefert beim ersten Mal die Buchwerte. Nach `core/` verschieben und auch in Masche nutzen.
-- [ ] **Labor «Goldene Regel am Flaschenzug»** (M, 24.11.): Der alte Trainer hat Schieberegler für n und m (Kraft sinkt, Seilweg wächst, Arbeit bleibt). Fehlt im neuen Format, wie die anderen Labore.
+- [x] ~~Labor «Goldene Regel am Flaschenzug»~~ (M, 24.11.): Der alte Trainer hat Schieberegler für n und m (Kraft sinkt, Seilweg wächst, Arbeit bleibt). Fehlt im neuen Format, wie die anderen Labore. — gestrichen 03.12. (Elias: keine Labore mit Schiebereglern)
 - [ ] **Bild-Erklärung Einfache Maschinen fehlt** (M, 24.11.): Im alten Trainer gab es Schritte für alle Aufgaben (EK). Neu nur Tipps und Lösungen.
 - [ ] **Spindelpresse: Beschriftung F_2 nahe am Pfosten** (S, 24.11.): Bei langem Text («F_2 = 12 kN») endet die Schrift am rechten Pfosten. Pfeil weiter links setzen oder Text kleiner.
 - [ ] **Scheren-Wagenheber nicht massstäblich** (S, 24.11.): Rhombus mit Faktor 0,45 gezeichnet, damit Beschriftungen Platz haben.
 - [ ] **Buchwerte-Helfer `buch` doppelt** (S, 24.11.): Jetzt auch in `einfache-maschinen/aufgaben.ts`. Nach `core/zahl.ts` verschieben (siehe Punkt «Buchwerte-Helfer in den Kern»).
 - [ ] **Zeichnungstechnik umziehen** (L, neu): Kap. 7, 9, ~~10~~ (erledigt 30.11.: geotol), 11, 12, FL, ME ins neue Format.
-- [ ] **Prüfungssimulation über mehrere Kapitel** (M, neu): 15–20 gemischte Aufgaben, Zeitlimit, keine Tipps, Note und Auswertung pro Kapitel.
+- [x] **Prüfungssimulation über mehrere Kapitel** (M, neu, erledigt 03.12.: Knopf «Prüfungssimulation» auf jeder Fachseite, #/<fach>/pruefung?k=…, 16 gemischte Aufgaben, keine Tipps, Note gesamt und pro Kapitel, Kapitel an- und abwählbar; `core/ui/pruefung.ts`, Test `tests/pruefung.test.ts`): 15–20 gemischte Aufgaben, Zeitlimit, keine Tipps, Note und Auswertung pro Kapitel.
 
 - [ ] **Elektrotechnik: weitere Kapitel** (L, 24.11.): ~~Reihenschaltung~~ (erledigt 24.11.), Parallelschaltung, gemischte Schaltungen, Spannungsteiler, elektrische Leistung. Das Kapitel `elektro/masche` ist der Anfang (Fach `elektro`).
-- [ ] **Elektrotechnik: Labor «Quelle umpolen»** (M, 24.11.): Schieberegler für U02 und R3 mit Schalter gleich/entgegengesetzt, Strompfeil wird dicker oder dünner. Der Prototyp lag als Chat-Grafik vor. Braucht den Laborbaustein (siehe Labor Reibung).
+- [x] ~~Elektrotechnik: Labor «Quelle umpolen»~~ (M, 24.11.): Schieberegler für U02 und R3 mit Schalter gleich/entgegengesetzt, Strompfeil wird dicker oder dünner. Der Prototyp lag als Chat-Grafik vor. Braucht den Laborbaustein (siehe Labor Reibung). — gestrichen 03.12. (Elias: keine Labore mit Schiebereglern)
 - [ ] **Elektrotechnik: Pfeilrichtung im Buch abgleichen** (S, 24.11.): Im Bild zeigt der blaue Pfeil die Antriebsrichtung der Quelle (Strom raus am Pluspol). Prüfen, ob das Buch den Pfeil gleich zeichnet, und im Zweifel anpassen.
 - [ ] **Elektrotechnik: Begriff «Teilspannung»** (S, 24.11.): Im Kapitel heissen U1 bis U3 durchgehend Teilspannung, U01 und U02 Erzeugerspannung. Mit dem Buch abgleichen (Begriff Spannungsabfall).
 
@@ -164,9 +164,9 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
   - Fehler finden: Elias nimmt U : I_halt als Rv (vergisst die Spule).
   - Praxis: Not-Aus als Öffner, warum Selbsthaltung nach Stromausfall nicht von allein wieder anläuft (Sicherheit).
   Neues Bild `selbsthaltung` in `faecher/elektro/relais/bilder.ts`: senkrechter Stromlaufplan wie im Buch, Schaltzustand pro Aufgabe (Kontakte offen/zu, Stromweg farbig). In ARCHITEKTUR «Wiederverwendbare Bilder» eintragen. Später nützlich für Steuerungstechnik (4. Sem.: el. Steuerungen).
-- [ ] **Labor «Selbsthaltung»** (M, 01.12.): Taster S1 und S2 antippen, Kontakte schalten sichtbar, Stromweg leuchtet, Anzeige I und U_Spule. Braucht den Laborbaustein (siehe Labor Reibung).
+- [x] ~~Labor «Selbsthaltung»~~ (M, 01.12.): Taster S1 und S2 antippen, Kontakte schalten sichtbar, Stromweg leuchtet, Anzeige I und U_Spule. Braucht den Laborbaustein (siehe Labor Reibung). — gestrichen 03.12. (Elias: keine Labore mit Schiebereglern)
 - [ ] **Kapitel «Gemischte Schaltungen»** (L, 01.12.): Reihe + parallel zusammen. Ersatzwiderstand Schritt für Schritt (Teilschaltungen zusammenfassen), Ströme und Spannungen pro Zweig. Messschaltung mit überbrückenden Schaltern (wie Buch Bild 2, Nr. 11) als Brücke von der Reihen- zur gemischten Schaltung.
-- [ ] **Kapitel «Spannungsteiler»** (M, 01.12.): Unbelastet und belastet, Potentiometer. Anknüpfen an Buch Nr. 12 (10 messbare Teilspannungen) und Nr. 13 (Verhältnis der Teilspannungen).
+- [x] **Kapitel «Spannungsteiler»** (M, 01.12., erledigt 03.12.: neu/#/elektro/teiler, 8 Aufgaben st1–st8, 3 Lernkarten (unbelastet, Potentiometer, belastet und Querstrom), Bild `teiler()`): Unbelastet und belastet, Potentiometer. Anknüpfen an Buch Nr. 12 (10 messbare Teilspannungen) und Nr. 13 (Verhältnis der Teilspannungen).
 - [x] **Reihenschaltung: mehr Aufgaben** (M, 01.12., erledigt 03.12.: r19 Voltmeter zwischen Messpunkten, r20 LED mit E12, r21 Fehlersuche durch Halbieren, r22 Kopfrechnen; Lampenkette in % gab es schon (r16). `reihe()` hat neu `punkte` und `messen`): Ergänzen zu r1–r18: Teilspannungen messen (welche Punkte, welcher Wert), Lampenkette mit Drahtbrücken als Prozentaufgabe mit Zufall, Vorwiderstand für LED (eine LED, Normreihe E12 wählen), Fehlersuche «eine Lampe brennt durch» (alle aus).
 - [x] **Wissensspeicher Elektro** (M, 01.12., erledigt 03.12.: war schon gemacht (`elektro/wissen.ts`, 41 Einträge); Liste nachgeführt): `app/src/faecher/elektro/wissen.ts` mit Formeln Reihe (R = R1 + R2 + …, U = U1 + U2 + …, U1 : U2 = R1 : R2, n gleiche Widerstände), Maschenregel (ΣU = 0, vorzeichenrichtig), Vorwiderstand Rv = (U − U_Last) : I, Relais (Anzugstrom, Haltestrom, Schliesser, Öffner, Selbsthaltung), Parallelschaltung. Seite «Nachschlagen» für Elektro bauen (siehe «Wissensspeicher für alle Fächer»).
 - [ ] **Buch Fachkunde Elektrotechnik S. 46–61: Rest einbauen** (L, 01.12.): Seiten liegen im privaten Repo (`unterlagen/bilder/2026-12-01-elektro-grundschaltungen/`, PDFs in `unterlagen/pdf/`). Inhalt steht schon im Wissensspeicher Elektro. Aufgaben fehlen noch für:
@@ -181,7 +181,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
   - Seite 60 (Schaltung von Spannungsquellen) fehlt in der Sendung. Bei Elias nachfragen.
 - [ ] **Wissen Elektro: eigene Bilder** (M, 01.12.): Die Einträge verweisen noch auf kein Bild. Für Masche, Knoten, gemischte Schaltung (3 Schritte), Spannungsteiler, Brücke, Spannungs-/Stromfehlerschaltung, Ersatzschaltbild Quelle und U-I-Kennlinie eigene SVG zeichnen und anzeigen (siehe «Wissen: Bilder anzeigen»).
 - [ ] **Bild `parallel`: Lampenwert nahe am Namen** (S, 01.12.): Bei p20 steht «12 V / 0,1 A» knapp über «E1». Wert links oder Name rechts versetzen.
-- [ ] **Prüfungssimulation Elektro** (M, 01.12.): Gemischt aus Reihe, Parallel, Masche, Relais, ohne Tipps, Note pro Thema. Erst nach dem Kapitel Relais.
+- [x] **Prüfungssimulation Elektro** (M, 01.12., erledigt 03.12.: über die Prüfungssimulation (Fach Elektrotechnik)): Gemischt aus Reihe, Parallel, Masche, Relais, ohne Tipps, Note pro Thema. Erst nach dem Kapitel Relais.
 
 ## Mittel
 
@@ -214,7 +214,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 
 - [ ] **Formelzeichen F_R bei Reibung** (S, neu): Im Kapitel «Kräfte addieren» heisst die Resultierende durchgehend F_r. Im Kapitel Reibung F_R für die Reibkraft beibehalten oder zu F_Reib ändern.
 - [ ] **Bilder am Handy scrollen waagrecht** (S, neu): `.blatt .bild svg` hat `min-width: 520px`. Prüfen, ob schmalere Bilder mit grösserer Schrift besser lesbar wären.
-- [ ] **Lagerkräfte: Labor und Bild-Erklärung fehlen** (M, 21.11.): Im alten Trainer gab es ein Labor «Last verschieben» (Regler, F_A und F_B als Balken) und Schritt-Bilder pro Aufgabe. Neu gibt es nur Tipps und Lösungsbilder. Labor als eigene Karte oder Baustein nachbauen.
+- [x] ~~Lagerkräfte: Labor und Bild-Erklärung fehlen~~ (M, 21.11.): Im alten Trainer gab es ein Labor «Last verschieben» (Regler, F_A und F_B als Balken) und Schritt-Bilder pro Aufgabe. Neu gibt es nur Tipps und Lösungsbilder. Labor als eigene Karte oder Baustein nachbauen. — gestrichen 03.12. (Elias: keine Labore mit Schiebereglern)
 - [ ] **Lagerkräfte: Vorzeichen statt Betrag** (S, 21.11.): Negative Lagerkräfte werden als Betrag plus Auswahl «nach oben/unten» gefragt (l16, l17), weil der Test nur positive Zahlen zulässt. Prüfen, ob Eingabe mit Minus besser lernt.
 - [ ] **Lagerkräfte: Hallenkran und Anhänger** (S, 21.11.): Bild l21 (Anhänger) hat enge Bemassung unten (l und x-Mass übereinander) und «B» liegt auf dem Rad. Hallenkran l31: Katze im Fragebild bei 0,8 · l, damit die Beschriftung F_2 nicht das Seil kreuzt.
 - [ ] **Zerlegen: Erklärschritte fehlen** (M, neu): Im alten Trainer führten Schritt-Bilder (Kräfteparallelogramm, `drawPara`/`PF`) durch jede Zerlegung. Neu gibt es nur Tipps und ein Lösungsbild bei z1 und z15. Parallelogramm-Bild als Baustein in `svg.ts` nachbauen.
@@ -225,7 +225,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Kettenaufgaben: Zwischenwerte als Auswahl** (M, 22.11.): Bei langen Ketten (ke1: 7 Teilfragen) hilft ein «Zwischenergebnis prüfen»-Knopf pro Teilfrage. Heute gibt es nur Prüfen am Ende.
 - [ ] **Kettenaufgaben: Bild-Erklärung fehlt** (M, 22.11.): Im alten Trainer gab es Schritt-Bilder (Dominokette). Neu nur Lösungsbild bei ke1–ke4, ke6.
 
-- [ ] **Umfangskraft: Labor fehlt** (M, 24.11.): Das alte Labor «Gleiches Drehmoment, anderer Durchmesser» (zwei Schieberegler) ist noch nicht im neuen Trainer. Neue Kapitel haben noch keinen Platz für interaktive Labore.
+- [x] ~~Umfangskraft: Labor fehlt~~ (M, 24.11.): Das alte Labor «Gleiches Drehmoment, anderer Durchmesser» (zwei Schieberegler) ist noch nicht im neuen Trainer. Neue Kapitel haben noch keinen Platz für interaktive Labore. — gestrichen 03.12. (Elias: keine Labore mit Schiebereglern)
 - [ ] **Umfangskraft: Buchwerte nicht fest** (S, 24.11.): Im alten Trainer kam die erste Aufgabe mit den Buchwerten (bk). Neu sind alle Werte zufällig. Bei Bedarf die Buchwerte als erste Ziehung ergänzen.
 - [ ] **Umfangskraft: Seiltrommel-Bild nicht massstäblich** (S, 24.11.): Zähnezahl im Bild nur Optik (8 bis 46 Zähne). Bei der Montagepresse ist z_2 = 48 fest gezeichnet.
 
@@ -260,7 +260,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [x] 19.11.2026: Neues Gerüst Vite + TypeScript, Kapitel Drehmoment umgezogen, Fehlerwerte, 3-stufige Tipps, Kapiteltest mit Note.
 - [x] 19.11.2026: Schweizer Tausender-Apostroph in `fmt()`.
 - [x] 19.11.2026: Label «m = … kg» in der Schubkarre überlappte die Kistenkante.
-- [ ] **Labor «Kraft, Masse, Beschleunigung»** (M, 24.11.): Der alte Tab hat nur Aufgaben, aber ein Schieberegler-Versuch (m und a ändern, F wächst) würde F = m · a zeigen. Braucht den Laborbaustein.
+- [x] ~~Labor «Kraft, Masse, Beschleunigung»~~ (M, 24.11.): Der alte Tab hat nur Aufgaben, aber ein Schieberegler-Versuch (m und a ändern, F wächst) würde F = m · a zeigen. Braucht den Laborbaustein. — gestrichen 03.12. (Elias: keine Labore mit Schiebereglern)
 - [ ] **Aufzug-Bild nicht massstäblich** (S, 24.11.): Schacht und Kabine sind schematisch. Kraftpfeile haben immer dieselbe Länge, auch wenn F_S grösser oder kleiner als F_G ist. Pfeillängen aus den Werten ableiten.
 - [ ] **Heben-Bild: Label F_G berührt Pfeilspitze** (S, 24.11.): Im Bild `heben` (Aufgabe b14) steht F_G direkt an der Pfeilspitze. Siehe Punkt «Kraftpfeil-Beschriftung».
 - [ ] **Bewegungen: Bilder nicht massstäblich** (S, 24.11.): Hallenkran-Pfeile mit Faktor 5 px je m/min, Förderband und Hebebühne ohne Massstab. Am Handy muss man seitlich wischen (siehe «Bilder am Handy»).

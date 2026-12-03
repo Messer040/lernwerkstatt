@@ -7,6 +7,7 @@ import { FAMILIEN, STUFEN } from '../types';
 import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
 import { h, tiefstellen } from './dom';
 import { erklaerungBox } from './erklaerung';
+import { ohneHtml } from '../formel';
 
 export interface KartenOptionen {
   /** Testmodus: Tipps kosten Punkte, keine neuen Zahlen */
@@ -17,6 +18,8 @@ export interface KartenOptionen {
   karte?: string;
   /** Titel nicht in der Karte zeigen (steht schon als h1 auf der Seite) */
   ohneTitel?: boolean;
+  /** Prüfungssimulation: keine Tipps */
+  ohneTipps?: boolean;
   /** wird nach dem Prüfen aufgerufen */
   geprueft?: (punkte: number, max: number) => void;
 }
@@ -120,8 +123,10 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     const tippBox = h('ol', { class: 'tipps' });
     const loesung = h('div', { class: 'loesung', hidden: '' });
     const ergebnis = h('div', { class: 'ergebnis', 'aria-live': 'polite' });
+    const formelCheck = h('p', { class: 'formel-check', hidden: '' });
 
     const bTipp = h('button', { type: 'button', class: 'knopf' }, tippLabel());
+    if (opt.ohneTipps) bTipp.hidden = true;
     const bPruefen = h('button', { type: 'button', class: 'knopf haupt' }, 'Antwort prüfen');
     const bLoesung = h('button', { type: 'button', class: 'knopf text' }, 'Lösung');
     const bNeu = h('button', { type: 'button', class: 'knopf text' }, 'Neue Zahlen');
@@ -196,6 +201,13 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       ergebnis.textContent = alle ? 'Alles richtig.' : `${richtig} von ${asks.length} Teilfragen richtig.`;
       if (opt.test) ergebnis.textContent += ` Punkte: ${punkte} von ${asks.length}.`;
       opt.geprueft?.(punkte, asks.length);
+      // Formel-Check: die nötige Formel ohne Zahlen, auch wenn noch etwas falsch ist (verrät keine Zahlen)
+      const fz = t.loesung(p).find((z) => ohneHtml(z).startsWith('Formel ohne Zahlen:'));
+      if (fz && formelCheck.hidden) {
+        formelCheck.innerHTML = `<b>Formel-Check:</b> ${fz.replace(/^\s*Formel ohne Zahlen:\s*/, '')}`;
+        formelCheck.hidden = false;
+        tiefstellen(formelCheck);
+      }
     }
 
     karte.append(
@@ -206,6 +218,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       tippBox,
       h('div', { class: opt.test ? 'knoepfe aktionen test' : 'knoepfe aktionen' }, bPruefen, bTipp, bErkl, opt.test ? null : bLoesung, opt.test ? null : bNeu),
       ergebnis,
+      formelCheck,
       loesung,
       erklHalter,
     );

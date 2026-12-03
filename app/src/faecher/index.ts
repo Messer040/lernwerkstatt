@@ -24,6 +24,7 @@ import { grundgroessen } from './elektro/grundgroessen';
 import { reihenschaltung } from './elektro/reihenschaltung';
 import { parallelschaltung } from './elektro/parallelschaltung';
 import { relais } from './elektro/relais';
+import { spannungsteiler } from './elektro/spannungsteiler';
 import { zahnrad } from './maschinen/zahnrad';
 import { getriebearten } from './maschinen/getriebearten';
 import { uebersetzung } from './maschinen/uebersetzung';
@@ -63,9 +64,9 @@ export const FAECHER: Fach[] = [
   {
     id: 'elektro',
     title: 'Elektrotechnik',
-    kurz: 'Grundgrössen, Reihe, Parallel, Masche mit mehreren Quellen, Relais und Selbsthaltung',
-    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, masche, relais],
-    geplant: ['Gemischte Schaltungen und Spannungsteiler', 'Brückenschaltung', 'Widerstand messen', 'Spannungsquelle und Anpassung', 'Elektrische Leistung'],
+    kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Relais und Selbsthaltung',
+    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, spannungsteiler, masche, relais],
+    geplant: ['Gemischte Schaltungen', 'Brückenschaltung', 'Widerstand messen', 'Spannungsquelle und Anpassung', 'Elektrische Leistung'],
     wissen: WISSEN_ELEKTRO,
   },
   {

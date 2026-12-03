@@ -348,6 +348,14 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     p21: ['I1 = U : R1', 'I1 : I2 = R2 : R1'],
     p22: ['I1 + I2 = I3 + I4 + I5'],
   },
+  'elektro/teiler': {
+    st1: ['U2 = U · R2 : (R1 + R2)'],
+    st2: ['U1 : U2 = R1 : R2'],
+    st3: ['U1 = U − U2', 'R2 = R1 · U2 : U1'],
+    st4: ['U2 = Anteil · U'],
+    st5: ['R2L = R2 · RL : (R2 + RL)', 'U2L = U · R2L : (R1 + R2L)'],
+    st7: ['R2 = U2 : Iq', 'R1 = (U − U2) : (Iq + IL)'],
+  },
   'elektro/reihe': {
     r19: ['R = R1 + R2 + R3', 'I = U : R', 'U_Messung = (Widerstände zwischen den Punkten) · I'],
     r20: ['U_v = U − U_F', 'Rv = U_v : I', 'I = U_v : Rv'],
@@ -384,6 +392,9 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     g35: ['n₂ + n₃ = 2 · n_K'],
   },
   'maschinen/uebersetzung': {
+    u32: ['i = z₂ : z₁', 'n₂ = n₁ : i'],
+    u33: ['i = n₁ : n₂', 'z₂ = i · z₁'],
+    u35: ['i = z₂ : z₁', 'n₂ = n₁ : i'],
     u2: ['i = n_1 : n_2', 'z_2 = i · z_1'],
     u7: ['a = m · (z_1 + z_2) : 2', 'z_2 = i · z_1'],
     u9: ['i = z_3 : z_1', 'n_3 = n_1 : i'],

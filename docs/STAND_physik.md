@@ -153,3 +153,9 @@ Bsp: 2000 N·1,5 m; m 300 kg μ 0,08 s 1,5 m; Feder 150 N/60 mm; R 9,25 s 25; St
 - d14 Riemenscheibe (r = d : 2), d15 Knebel (Kräftepaar, F = M : L), d16 Pronyscher Zaum, d17 Zahnradtrieb (F = M₁ : r₁, M₂ = F · r₂), d18 Kragträger mit zwei Kräften. Eigene Werte, Fehlwerte mm statt m, d statt r, M : r₂.
 - Elektro Reihenschaltung r19–r22: Voltmeter zwischen Messpunkten A–E (`reihe({punkte, messen})`), LED-Vorwiderstand mit E12, Fehlersuche durch Halbieren, Kopfrechnen am Spannungsteiler.
 - Suche über alle Aufgaben: Startseite und #/suche.
+
+## Runde 2 am 03.12. abends
+- Prüfungssimulation pro Fach (#/<fach>/pruefung), Formel-Check nach dem Prüfen.
+- Elektro: Kapitel Spannungsteiler (st1–st8). Maschinen: Schnecke, Kegelrad, Kette (u32–u35).
+- Optik/Komfort: Messuhr mit Lupe, Suche springt zum Nachschlagen-Eintrag, Knobel-Chip vorne.
+- Labore mit Schiebereglern gestrichen (Wunsch Elias). Reihenfolge der Liste in CLAUDE.md festgehalten.

@@ -19,6 +19,8 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 - **Zweiter Bildstil «Blueprint»** (Wunsch Elias 03.12.): dunkelblau, Metall-Verläufe, leuchtende Strahlen, grüne O-Ringe. Für Erklärbilder von Geräten und Abläufen (Messgeräte, Dichtungen, Licht, Strömung). Regeln und Bausteine: `docs/STIL_BLUEPRINT.md`, Code `app/src/core/draw/blueprint.ts`. Normzeichnungen und Rechenbilder mit Kraftpfeilen bleiben im weissen Stil.
 
 ## Verbesserungsliste
+- **Reihenfolge (Elias 03.12.):** 1. prüfungsnah (Prüfungen, aktueller Schulstoff, schwache Themen), 2. **Optik** (Bilder am Handy, Schrift, Layout: Elias legt viel Wert darauf, nie vernachlässigen; bei jeder Runde 1–2 Optik-Punkte mitnehmen), 3. Komfort (Offline, Drucken). Keine Labore mit Schiebereglern.
+- Punkte mit «Elias fragen» sammeln und auf «Fragen-Runde» hin kurz hintereinander stellen.
 - `docs/VERBESSERUNGEN.md` führen. Alles, was beim Arbeiten auffällt (Fehler, Ideen, Schulden), sofort dort eintragen, mit Aufwand S/M/L. Erledigtes abhaken mit Datum.
 - Auf «mach was von der Liste» oder «Verbesserungen» hin: oberste offene S-Punkte zuerst erledigen.
 

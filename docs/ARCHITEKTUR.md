@@ -52,6 +52,10 @@ app/
 ## Suche (03.12.)
 - `core/ui/suche.ts`: `suche(faecher, q)` durchsucht Titel, Kapitel, Lernkarte, Aufgabentext (Werte aus `probeWerte`, verbraucht keine Buchwerte) und Nachschlagen. Alle Wörter müssen vorkommen, Titel zählt 3, Text 1. `norm()`: ohne HTML, ß → ss, ä/ö/ü → a/o/u. Seite `#/suche?q=…`, Suchfeld auf der Startseite.
 
+## Prüfungssimulation und Formel-Check (03.12.)
+- `core/ui/pruefung.ts`: `#/<fach>/pruefung?k=a,b`, `waehlePruefung(kapitel, 16)` (jedes Kapitel mindestens einmal), Karten mit `test` und `ohneTipps`, Auswertung Note gesamt und pro Kapitel (schwächstes zuerst). Knopf auf jeder Fachseite mit mehr als einem Kapitel.
+- Formel-Check: `aufgabenKarte` zeigt nach dem ersten Prüfen die Zeile «Formel ohne Zahlen» als «Formel-Check» (`.formel-check`).
+
 ## Prüfungen
 - `npm test`: Typen, IDs, Karten, 50 Zufallsläufe pro Aufgabe, Musterlösung richtig, Fehlwerte falsch und mit eigener Meldung, keine NaN/undefined in Text und Bild.
 - GitHub Actions (`.github/workflows/pruefen.yml`) läuft bei jedem Push.
@@ -101,6 +105,7 @@ app/
 | Beanspruchung und zulässige Spannung (Werkstofftechnik) | neu geschrieben nach Buch S. 516–517, Wiederholungsfragen 1–4; Formeln Zug aus altem Artifact «Festigkeitslehre Repetition» | neu/#/werkstoff/beanspruchung (20 Aufgaben b1–b20, 4 Lernkarten, Fehlerwerte; b14 beim ersten Aufruf Buchbeispiel 540 N/mm² : 1,8 = 300 N/mm²) |
 | Production engineering (Englisch, neues Fach `englisch`) | neu geschrieben nach Übungsseite «Test unit for Production engineering» S. 45 (Foto im privaten Repo `unterlagen/bilder/2026-12-02-englisch-fertigung/`) | neu/#/englisch/fertigung (17 Aufgaben e1–e17, 4 Lernkarten; Wortschatz `VOKABELN` in `aufgaben.ts`, auch Quelle für das Nachschlagen; Bilder `drehen(art)` und `tafel(reihe)` in `faecher/englisch/fertigung/bilder.ts`). Buchaufgabe Nr. 4 als b19 in Physik «Biegen» (vier Biegestellen, zwei Radien; `profil` hat neu `rText`) |
 | Messen und Prüfen (Zeichnungstechnik) | neu geschrieben (03.12.), Bilder im Stil Blueprint aus `faecher/zeichnung/messtechnik.ts` | neu/#/zeichnung/messen (13 Aufgaben ms1–ms6, mu1–mu4, mr1–mr3, 3 Lernkarten Messschraube, Messuhr, Messregeln; Toleranz absolut etwa 0,004 mm über `tol = 0,004 : v`; `messuhrVergleich` zeigt jetzt auch Minus) |
+| Spannungsteiler (Elektrotechnik) | neu geschrieben (03.12.) | neu/#/elektro/teiler (8 Aufgaben st1–st8, 3 Lernkarten; Bild `teiler({U, R1, R2, U2, RL, poti, Iq, IL})` in `faecher/elektro/spannungsteiler/bilder.ts`) |
 
 ## Toleranzindikator (geometrische Tolerierung)
 - `core/gps.ts`: Symbole (ISO 1101) mit Art und Bezugsregel, `GtZeile` (sym, zone, wert, mod, bezug[3]), `z()` als Kurzform, `pruefeRahmen()` nennt alle Fehler mit Grund (Formtoleranz mit Bezug, ⌀ fehlt, Bezüge vertauscht, A-B, gestapelt vertauscht).

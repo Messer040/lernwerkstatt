@@ -274,6 +274,19 @@ export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: b
   mass(s, 138, yO, 138, yP, '', { farbe: BP.L });
   titel(s, 190, yO - 12, `${String(soll).replace('.', ',')} mm`, { 'font-size': 15, roh: 1, fill: BP.L });
   titel(s, 426, yW + 10, o.frage ? '?' : `${abw > 0 ? '+' : '−'}${Math.abs(abw).toFixed(2).replace('.', ',')} mm`, { 'text-anchor': 'start', 'font-size': 16, roh: 1 });
+  // Lupe links oben: Ausschnitt um die 0, damit kleine Werte ablesbar sind
+  if (Math.abs(abw) <= 0.1) {
+    const lx = 26, ly = 40, lw = 190, mx = lx + lw / 2, k = lw / 22;
+    s.append(e('rect', { x: lx - 8, y: ly - 26, width: lw + 16, height: 76, rx: 10, fill: '#f2f3f5', stroke: '#c9ced6', 'stroke-width': 2 }));
+    for (let i = -10; i <= 10; i++) {
+      const x = mx + i * k, lang = i % 5 === 0;
+      s.append(e('line', { x1: x, y1: ly - 18, x2: x, y2: ly - 18 + (lang ? 16 : 9), stroke: '#16181c', 'stroke-width': lang ? 1.8 : 1 }));
+      if (lang) titel(s, x, ly + 14, i === 0 ? '0' : `${i > 0 ? '+' : '−'}${Math.abs(i)}`, { fill: '#16181c', 'font-size': 12, roh: 1 });
+    }
+    const xz = mx + Math.max(-10.5, Math.min(10.5, abw * 100)) * k;
+    s.append(e('path', { d: `M${xz},${ly - 20} L${xz - 6},${ly + 4} L${xz + 6},${ly + 4} Z`, fill: '#c2185b' }));
+    titel(s, mx, ly + 34, 'Lupe: 1 Strich = 0,01 mm', { fill: '#16181c', 'font-size': 11, roh: 1 });
+  }
   // Rechts: Zahnstange und Ritzel
   metall(s, 500, 40, 18, 140, 'silber');
   for (let i = 0; i < 9; i++) s.append(e('path', { d: `M518,${52 + i * 14} L528,${57 + i * 14} L528,${61 + i * 14} L518,${66 + i * 14} Z`, fill: url(s, 'silberV') }));

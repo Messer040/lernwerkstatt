@@ -6,6 +6,7 @@ import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
 import { kupplung } from '../getriebearten/schaltgetriebe';
 import { buch } from '../../werkstoff/daten';
+import { getriebe } from '../getriebearten/bilder';
 
 const MOTOR = [710, 940, 1440, 1450, 2850, 2900] as const;
 const MODUL = [1, 1.5, 2, 2.5, 3, 4] as const;
@@ -1056,6 +1057,61 @@ const LISTE: Task[] = [
         'i) Beide Wellen haben einen festen Achsabstand a. Alle Räder haben denselben Modul m. Aus a = m · (z_1 + z_2) : 2 folgt: Die Summe ist bei jedem Paar gleich.',
       ];
     },
+  }),
+  // ---------------- Kegelrad, Schnecke, Kette (03.12.2026) ----------------
+  task({
+    id: 'u32', karte: 'andere', stufe: 1, familie: 'rechnen', title: 'Schneckengetriebe: Übersetzung',
+    gen: () => ({ g: pick([1, 1, 2, 3]), z2: pick([20, 30, 40, 50, 60]), n1: pick([...MOTOR]) }),
+    draw: () => getriebe('schnecke'),
+    text: (p) => `Eine ${p.g}-gängige Schnecke (z₁ = ${p.g}) treibt ein Schneckenrad mit z₂ = ${p.z2} Zähnen. Der Motor dreht mit ${v('n₁ = ' + rpm(p.n1))}. Berechne a) die Übersetzung i und b) die Drehzahl n₂ des Schneckenrads.`,
+    asks: (p) => [{ k: 'a) i', unit: '', v: p.z2 / p.g }, { k: 'b) n₂', unit: '/min', v: (p.n1 * p.g) / p.z2 }],
+    fehler: (p) => [{ ask: 1, v: (p.n1 * p.z2) / p.g, msg: 'Ins Langsame: Das Schneckenrad dreht viel langsamer. n₂ = n₁ : i.' }],
+    tipps: () => ['Bei der Schnecke zählt die Gangzahl wie die Zähnezahl des treibenden Rades.', 'i = z₂ : Gangzahl', 'n₂ = n₁ : i'],
+    loesung: (p) => [`a) ${eq('i = z_2 : z_1 = ' + p.z2 + ' : ' + p.g + ' = ' + fmt(p.z2 / p.g))}`, `b) ${eq(v('n_2') + ' = ' + v('n_1') + ' : i = ' + p.n1 + ' : ' + fmt(p.z2 / p.g) + ' = ' + v(rpm((p.n1 * p.g) / p.z2)))}`, 'Mit einer Stufe erreicht man so sehr grosse Übersetzungen (bis etwa 100).'],
+  }),
+
+  task({
+    id: 'u33', karte: 'andere', stufe: 2, familie: 'umgekehrt', title: 'Schnecke: Zähnezahl des Rades bestimmen',
+    gen: () => {
+      const g = pick([1, 2]), z2 = pick([30, 40, 50, 60]), n1 = pick([1440, 2880]);
+      return { g, z2, n1, n2: (n1 * g) / z2 };
+    },
+    draw: () => getriebe('schnecke'),
+    text: (p) => `Ein Förderband soll mit ${v('n₂ = ' + rpm(p.n2))} laufen. Der Motor hat ${v('n₁ = ' + rpm(p.n1))}. Du nimmst eine ${p.g}-gängige Schnecke. Wie viele Zähne braucht das Schneckenrad?`,
+    asks: (p) => [{ k: 'z₂', unit: '', v: p.z2, tol: 0.001 }],
+    fehler: (p) => (p.g > 1 ? [{ ask: 0, v: p.n1 / p.n2, msg: `Das ist nur i. Bei einer ${p.g}-gängigen Schnecke ist z₂ = i · ${p.g}.` }] : []),
+    tipps: () => ['Zuerst i = n₁ : n₂.', 'i = z₂ : Gangzahl', 'z₂ = i · Gangzahl'],
+    loesung: (p) => [`${eq('i = ' + v('n_1 : n_2') + ' = ' + p.n1 + ' : ' + fmt(p.n2) + ' = ' + fmt(p.n1 / p.n2))}`, `${eq('z_2 = i · z_1 = ' + fmt(p.n1 / p.n2) + ' · ' + p.g + ' = ' + p.z2)}`],
+  }),
+
+  task({
+    id: 'u34', karte: 'andere', stufe: 1, familie: 'begruenden', title: 'Kegelrad und Schnecke: Besonderheiten',
+    gen: () => ({ o: [0, 1, 2].map(() => [0, 1, 2, 3].sort(() => Math.random() - 0.5)) }),
+    draw: () => getriebe('kegel'),
+    text: () => 'Was stimmt?',
+    asks: (p) => {
+      const w = (k: string, o: number[], r: string, f: [string, string][]) => {
+        const opts = [r, ...f.map((x) => x[0])], why = [undefined, ...f.map((x) => x[1])];
+        return auswahl(k, { opts: o.map((i) => opts[i]), a: o.indexOf(0), why: o.map((i) => why[i]) });
+      };
+      return [
+        w('a) Kegelradgetriebe', p.o[0], 'Die Wellen schneiden sich, meist unter 90°', [['Die Wellen sind parallel', 'Parallel sind sie beim Stirnradgetriebe.'], ['Die Wellen kreuzen sich mit Abstand', 'Das ist das Schneckengetriebe (oder Schraubradgetriebe).'], ['Die Übersetzung ist immer 1', 'Auch Kegelräder können verschieden viele Zähne haben: i = z₂ : z₁.']]),
+        w('b) Schneckengetriebe', p.o[1], 'Grosse Übersetzung in einer Stufe, oft selbsthemmend', [['Sehr hoher Wirkungsgrad, über 98 %', 'Durch das Gleiten der Schnecke ist der Wirkungsgrad eher tief.'], ['Kann nur ins Schnelle übersetzen', 'Die Schnecke treibt, das Rad dreht langsam: ins Langsame.'], ['Wellen parallel', 'Die Wellen kreuzen sich unter 90°.']]),
+        w('c) Selbsthemmend heisst', p.o[2], 'Das Rad kann die Schnecke nicht zurückdrehen', [['Das Getriebe bremst sich selbst bis zum Stillstand', 'Es läuft normal, solange die Schnecke treibt.'], ['Es braucht kein Öl', 'Gerade Schneckengetriebe brauchen gute Schmierung.'], ['Die Schnecke dreht in beide Richtungen gleich schnell', 'Das hat mit Selbsthemmung nichts zu tun.']]),
+      ];
+    },
+    tipps: () => ['Stirnrad: parallel. Kegelrad: schneiden sich. Schnecke: kreuzen sich.', 'Die Schnecke gleitet am Rad. Das kostet Wirkungsgrad.', 'Selbsthemmung ist praktisch bei Hubwerken: Die Last dreht nicht zurück.'],
+    loesung: () => ['a) Kegelrad: Wellen schneiden sich, meist 90°.', 'b) Schnecke: grosse Übersetzung, Wirkungsgrad tiefer, oft selbsthemmend.', 'c) Die Last kann die Schnecke nicht zurückdrehen. Gut für Hubtore und Hebebühnen.'],
+  }),
+
+  task({
+    id: 'u35', karte: 'andere', stufe: 2, familie: 'rechnen', title: 'Kettentrieb am Velo',
+    gen: () => ({ z1: pick([38, 42, 44, 48, 50]), z2: pick([12, 14, 16, 18, 21, 24]), n1: pick([60, 70, 80, 90]) }),
+    text: (p) => `Am Velo hat das vordere Kettenrad z₁ = ${p.z1} Zähne, das hintere Ritzel z₂ = ${p.z2}. Du trittst mit ${v('n₁ = ' + p.n1 + ' /min')}. a) Wie gross ist die Übersetzung i? b) Wie schnell dreht das Hinterrad?`,
+    asks: (p) => [{ k: 'a) i', unit: '', v: p.z2 / p.z1, d: 3 }, { k: 'b) n₂', unit: '/min', v: (p.n1 * p.z1) / p.z2 }],
+    fehler: (p) => [{ ask: 1, v: (p.n1 * p.z2) / p.z1, msg: 'Vertauscht. Das kleine Ritzel hinten dreht schneller als die Kurbel.' }, { ask: 0, v: p.z1 / p.z2, msg: 'Die Formel ist i = z₂ : z₁ (getrieben : treibend). Ins Schnelle ist i kleiner als 1.' }],
+    tipps: () => ['Kettentrieb rechnet man wie Zahnräder: i = z₂ : z₁.', 'Treibend ist vorne (Kurbel), getrieben hinten.', 'n₂ = n₁ : i. Ist i < 1, geht es ins Schnelle.'],
+    loesung: (p) => [`a) ${eq('i = z_2 : z_1 = ' + p.z2 + ' : ' + p.z1 + ' = ' + fmt(p.z2 / p.z1, 3))} (ins Schnelle)`, `b) ${eq(v('n_2') + ' = ' + v('n_1') + ' : i = ' + p.n1 + ' : ' + fmt(p.z2 / p.z1, 3) + ' = ' + v(rpm((p.n1 * p.z1) / p.z2)))}`, 'Beide Räder einer Kette drehen gleich herum (anders als zwei Zahnräder).'],
   }),
 ];
 

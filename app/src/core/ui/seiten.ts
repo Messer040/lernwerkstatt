@@ -101,7 +101,7 @@ export function fachSeite(f: Fach): HTMLElement {
       'section',
       {},
       pfad(link('#/', 'Start'), ' / ', f.title),
-      titelzeile(f.title, f.kurz, f.wissen?.length ? knopf(`#/${f.id}/wissen`, 'Nachschlagen') : null),
+      titelzeile(f.title, f.kurz, h('div', { class: 'knoepfe' }, f.wissen?.length ? knopf(`#/${f.id}/wissen`, 'Nachschlagen') : null, f.kapitel.length > 1 ? knopf(`#/${f.id}/pruefung`, 'Prüfungssimulation', 'haupt') : null)),
       h('section', { class: 'tafel' }, kapitelZeilen(f)),
     ),
   );
@@ -240,9 +240,9 @@ export function kapitelSeite(f: Fach, k: Kapitel, fi: Filter): HTMLElement {
       h(
         'div',
         { class: 'filter', role: 'navigation', 'aria-label': 'Stufe' },
+        k.aufgaben.some((t) => t.knobel) ? chip(`${basis}${query({ karte: fi.karte, knobel: !fi.knobel })}`, `● Knobel (${k.aufgaben.filter((t) => t.knobel).length})`, !!fi.knobel) : null,
         chip(`${basis}${query({ karte: fi.karte })}`, 'Alle Stufen', !fi.stufe),
         ...([1, 2, 3] as Stufe[]).map((s) => chip(`${basis}${query({ karte: fi.karte, stufe: s })}`, `${s} · ${STUFEN[s]}`, fi.stufe === s)),
-        k.aufgaben.some((t) => t.knobel) ? chip(`${basis}${query({ karte: fi.karte, knobel: !fi.knobel })}`, `● Knobel (${k.aufgaben.filter((t) => t.knobel).length})`, !!fi.knobel) : null,
       ),
       h('div', { class: 'raster zwei' }, listeTafel, h('div', { class: 'seite-rechts' }, formelkarte(k, breit()))),
     ),
@@ -321,7 +321,7 @@ function vorschau(basis: string, liste: Task[], aktiv: string, q: string): HTMLE
   return tafel;
 }
 
-const mischen = <T>(a: T[]) => {
+export const mischen = <T>(a: T[]) => {
   const b = [...a];
   for (let i = b.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));

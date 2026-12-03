@@ -23,6 +23,7 @@ export const uebersetzung: Kapitel = {
     { id: 'einstufig', title: 'Ein Radpaar', ziel: 'Du rechnest i, n_2 und z_2 und weisst, ob es ins Langsame oder ins Schnelle geht.' },
     { id: 'drehsinn', title: 'Drehsinn und Zwischenrad', ziel: 'Du bestimmst den Drehsinn jedes Rades und weisst, dass ein Zwischenrad die Übersetzung nicht ändert.', hilfreich: ['einstufig'] },
     { id: 'mehrstufig', title: 'Mehrstufige Getriebe', ziel: 'Du zählst die Stufen, multiplizierst sie zu i_ges, legst eine fehlende Stufe aus und weisst, was zwei Räder auf einer gemeinsamen Welle teilen.', hilfreich: ['einstufig'] },
+    { id: 'andere', title: 'Kegelrad, Schnecke, Kette', ziel: 'Du rechnest die Übersetzung von Kegelrad-, Schnecken- und Kettentrieb und kennst ihre Besonderheiten.', hilfreich: ['einstufig'] },
     { id: 'moment', title: 'Drehmoment und Wirkungsgrad', ziel: 'Du rechnest M_2 = M_1 · i · η, auch rückwärts, und weisst, dass ein Getriebe keine Leistung gewinnt.', hilfreich: ['mehrstufig'] },
   ],
   erkl: ERKL['uebersetzung'],

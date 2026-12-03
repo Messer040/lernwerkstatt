@@ -211,6 +211,12 @@ export const ERKL: Record<string, ErklTexte> = {
     falle: 'σ_lim direkt als zulässige Spannung nehmen. Man teilt noch durch die Sicherheit ν.',
     test: 'σ_zul = σ_lim : ν. Ruhend, schwellend, wechselnd: Die Grenzspannung sinkt in dieser Reihenfolge.',
   },
+  teiler: {
+    lesen: ['Blau: Gesamtspannung U der Quelle.', 'Magenta: abgegriffene Teilspannung U2 (zwischen Abgriff und unten).', 'Grün: Ströme (Querstrom durch R2, Laststrom zur Last).', 'Senkrechte Kästchen: Widerstände, RL = Last.'],
+    alltag: 'Wie ein Wasserfall in zwei Stufen: Die Höhe teilt sich auf beide Stufen auf. Die grössere Stufe hat den grösseren Anteil.',
+    falle: 'U1 und U2 verwechseln oder die Last parallel zu R2 vergessen.',
+    test: 'Unbelastet: U2 = U · R2 : (R1 + R2). Belastet: zuerst R2 ‖ RL, dann gleich rechnen. U2L ist immer kleiner als U2.',
+  },
   // ---------------- Zeichnungstechnik ----------------
   messen: {
     lesen: ['Silberne Teile: Messflächen, Hülse und Trommel. Messing: Ratsche und Rändel.', 'Hülse oben: ganze mm, unten: halbe mm. Trommel: 50 Striche = 0,01 mm.', 'Messuhr: Zeiger rechts von 0 = Plus, links von 0 = Minus.', 'Blauer Masspfeil: gemessene Länge.'],
