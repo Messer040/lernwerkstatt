@@ -171,16 +171,18 @@ export function messschraube(o: { wert?: number; zeigeWert?: boolean; kraft?: bo
   const xSp = x0 + w * k; // Spindel-Messfläche
   metall(s, xSp, y - 18, 296 - xSp, 36, 'silber', { rx: 2 });
   // Skalenhülse mit Strichen: oben ganze mm, unten halbe mm
-  metall(s, 346, y - 22, 200, 44, 'silber', { rx: 2 });
-  s.append(e('line', { x1: xH - 4, y1: y, x2: 548, y2: y, stroke: '#16181c', 'stroke-width': 1.5 }));
+  // Trommelkante: Bis hier ist die Hülse sichtbar, der Rest liegt unter der Trommel
+  const xK = xH + 40 + huelse * k + (trommel / 50) * (k / 2);
+  metall(s, 346, y - 22, xK - 346 + 4, 44, 'silber', { rx: 2 });
+  s.append(e('line', { x1: xH - 4, y1: y, x2: xK, y2: y, stroke: '#16181c', 'stroke-width': 1.5 }));
   for (let m = 0; m <= 15; m++) {
     const x = xH + 40 + m * k; // Hülse beginnt rechts vom Bügel
+    if (x > xK - 1) break;
     s.append(e('line', { x1: x, y1: y, x2: x, y2: y - (m % 5 ? 9 : 13), stroke: '#16181c', 'stroke-width': 1.4 }));
-    if (m % 5 === 0) titel(s, x, y - 16, String(m), { fill: '#16181c', 'font-size': 11 });
-    if (m < 15) s.append(e('line', { x1: x + k / 2, y1: y, x2: x + k / 2, y2: y + 8, stroke: '#16181c', 'stroke-width': 1.2 }));
+    if (m % 5 === 0) titel(s, x, y - 16, String(m), { fill: '#16181c', 'font-size': 14 });
+    if (m < 15 && x + k / 2 < xK - 1) s.append(e('line', { x1: x + k / 2, y1: y, x2: x + k / 2, y2: y + 8, stroke: '#16181c', 'stroke-width': 1.2 }));
   }
   // Trommel: Kante steht bei Hülsenwert plus Bruchteil einer Umdrehung (1 Umdrehung = 0,5 mm)
-  const xK = xH + 40 + huelse * k + (trommel / 50) * (k / 2);
   s.append(e('path', { d: `M${xK},${y - 22} L${xK + 14},${y - 34} L${xK + 14},${y + 34} L${xK},${y + 22} Z`, fill: url(s, 'silberH') }));
   metall(s, xK + 14, y - 34, 70, 68, 'silber', { rx: 3 });
   metall(s, xK + 84, y - 30, 36, 60, 'messing', { rx: 3 });
@@ -188,7 +190,7 @@ export function messschraube(o: { wert?: number; zeigeWert?: boolean; kraft?: bo
   for (let d = -4; d <= 4; d++) {
     const v = (trommel + d + 50) % 50, yy = y + d * 7;
     s.append(e('line', { x1: xK, y1: yy, x2: xK + 14 - Math.abs(d), y2: yy - d * 0.6, stroke: '#16181c', 'stroke-width': 1.2 }));
-    if (v % 5 === 0) titel(s, xK + 24, yy + 4, String(v), { fill: '#16181c', 'font-size': 10 });
+    if (v % 5 === 0) titel(s, xK + 24, yy + 5, String(v), { fill: '#16181c', 'font-size': 13 });
   }
   // Messobjekt: Spalt zwischen Amboss und Spindel, Wert
   if (w > 0.5) mass(s, x0, y - 40, xSp, y - 40, '', { farbe: BP.L });
@@ -227,7 +229,7 @@ function zifferblatt(s: S, cx: number, cy: number, r: number, abw: number) {
   for (let i = 0; i < 100; i++) {
     const a = (i / 100) * 2 * Math.PI - Math.PI / 2, l = i % 10 ? (i % 5 ? 5 : 8) : 12;
     s.append(e('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: cx + (r - l) * Math.cos(a), y2: cy + (r - l) * Math.sin(a), stroke: '#16181c', 'stroke-width': i % 10 ? 0.8 : 1.6 }));
-    if (i % 10 === 0) titel(s, cx + (r - 22) * Math.cos(a), cy + (r - 22) * Math.sin(a) + 4, String(i), { fill: '#16181c', 'font-size': 10, roh: 1 });
+    if (i % 10 === 0) titel(s, cx + (r - 23) * Math.cos(a), cy + (r - 23) * Math.sin(a) + 5, String(i), { fill: '#16181c', 'font-size': 12.5, roh: 1 });
   }
   const a = (abw / 0.01 / 100) * 2 * Math.PI - Math.PI / 2;
   s.append(e('line', { x1: cx, y1: cy, x2: cx + (r - 10) * Math.cos(a), y2: cy + (r - 10) * Math.sin(a), stroke: '#16181c', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
@@ -263,7 +265,7 @@ export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: b
     yy -= hs[i] * ((yP - yO) / tot);
     const hh = hs[i] * ((yP - yO) / tot);
     metall(s, 150, yy, 80, hh - 2, 'silber', { rx: 1 });
-    titel(s, 190, yy + hh / 2 + 5, String(v).replace('.', ','), { fill: '#16181c', 'font-size': 13, roh: 1 });
+    titel(s, 190, yy + hh / 2 + 6, String(v).replace('.', ','), { fill: '#16181c', 'font-size': 16, roh: 1 });
   });
   // Werkstück (Zylinder), Oberkante übertrieben höher
   const yW = yO - abw * 300; // Unterschied stark übertrieben, mit Vorzeichen
@@ -277,15 +279,15 @@ export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: b
   // Lupe links oben: Ausschnitt um die 0, damit kleine Werte ablesbar sind
   if (Math.abs(abw) <= 0.1) {
     const lx = 26, ly = 40, lw = 190, mx = lx + lw / 2, k = lw / 22;
-    s.append(e('rect', { x: lx - 8, y: ly - 26, width: lw + 16, height: 76, rx: 10, fill: '#f2f3f5', stroke: '#c9ced6', 'stroke-width': 2 }));
+    s.append(e('rect', { x: lx - 8, y: ly - 26, width: lw + 16, height: 80, rx: 10, fill: '#f2f3f5', stroke: '#c9ced6', 'stroke-width': 2 }));
     for (let i = -10; i <= 10; i++) {
       const x = mx + i * k, lang = i % 5 === 0;
       s.append(e('line', { x1: x, y1: ly - 18, x2: x, y2: ly - 18 + (lang ? 16 : 9), stroke: '#16181c', 'stroke-width': lang ? 1.8 : 1 }));
-      if (lang) titel(s, x, ly + 14, i === 0 ? '0' : `${i > 0 ? '+' : '−'}${Math.abs(i)}`, { fill: '#16181c', 'font-size': 12, roh: 1 });
+      if (lang) titel(s, x, ly + 15, i === 0 ? '0' : `${i > 0 ? '+' : '−'}${Math.abs(i)}`, { fill: '#16181c', 'font-size': 14, roh: 1 });
     }
     const xz = mx + Math.max(-10.5, Math.min(10.5, abw * 100)) * k;
     s.append(e('path', { d: `M${xz},${ly - 20} L${xz - 6},${ly + 4} L${xz + 6},${ly + 4} Z`, fill: '#c2185b' }));
-    titel(s, mx, ly + 34, 'Lupe: 1 Strich = 0,01 mm', { fill: '#16181c', 'font-size': 11, roh: 1 });
+    titel(s, mx, ly + 36, 'Lupe: 1 Strich = 0,01 mm', { fill: '#16181c', 'font-size': 13, roh: 1 });
   }
   // Rechts: Zahnstange und Ritzel
   metall(s, 500, 40, 18, 140, 'silber');

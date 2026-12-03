@@ -30,24 +30,26 @@ export function hierarchie(fragen = false): SVGSVGElement {
 
 /** Die vier Gruppen der Grössenmassmerkmale mit Symbolen. */
 export function massmerkmale(): SVGSVGElement {
-  const s = blatt(270, 'Grössenmassmerkmale nach Gruppen');
+  const s = blatt(490, 'Grössenmassmerkmale nach Gruppen');
   const spalten: [string, string[]][] = [
     ['Örtliches Grössenmass', ['LP Zweipunkt', 'LS sphärisch', 'ACS Querschnitt', 'CC umfangsbezogen', 'CA flächenbezogen']],
     ['Globales Grössenmass', ['GG Abw.quadrate', 'GC Minimax', 'GX einbeschrieben', 'GN umschrieben', 'CV volumenbezogen']],
     ['Kombination', ['E Hüllbedingung']],
     ['Rangordnung', ['SX grösstes', 'SN kleinstes', 'SA mittleres', 'SM Median', 'SD Mittel Min/Max', 'SR Spanne', 'SQ Standardabw.']],
   ];
-  const w = 150, gap = 10;
+  // 2 × 2 Gruppen, damit die Schrift am Handy gross bleibt
+  const w = 308, rh = 32;
+  const pos: [number, number][] = [[8, 10], [324, 10], [8, 222], [324, 222]];
   spalten.forEach(([kopf, zeilen], i) => {
-    const x = 8 + i * (w + gap);
-    box(s, x, 12, w, 34, '#dbe8f6');
-    txt(s, x + w / 2, 33, kopf, { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600 });
+    const [x, y0] = pos[i];
+    box(s, x, y0, w, 36, '#dbe8f6');
+    txt(s, x + w / 2, y0 + 25, kopf, { 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 600 });
     zeilen.forEach((z, j) => {
-      const y = 54 + j * 29;
-      box(s, x, y, w, 25);
+      const y = y0 + 42 + j * rh;
+      box(s, x, y, w, rh - 4);
       const [sym, ...rest] = z.split(' ');
-      txt(s, x + 6, y + 17, sym, { 'font-size': 12, 'font-weight': 700, fill: C.L });
-      txt(s, x + 6 + sym.length * 8 + 6, y + 17, rest.join(' '), { 'font-size': 10.5, fill: C.INK });
+      txt(s, x + 8, y + 20, sym, { 'font-size': 17, 'font-weight': 700, fill: C.L });
+      txt(s, x + 62, y + 20, rest.join(' '), { 'font-size': 16, fill: C.INK });
     });
   });
   return s;
