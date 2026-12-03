@@ -84,3 +84,24 @@ export const WISSEN: Wissen[] = [
     'Räder, die ineinander greifen, müssen denselben Modul haben. Der Lehrer nennt das ein hartes Ineinander: Mit zwei verschiedenen Modulen passen die Zähne nicht in die Lücken. Solange der Modul gleich bleibt, darf man die Übersetzung über die Zähnezahlen rechnen.',
     { formel: 'p = π · m;  d = m · z', kapitel: 'zahnrad' }),
 ];
+
+// Dichtungen am Zylinder: Bilder aus dem Video «The Art of the Seal» (YouTube, Kanal New Mind), von Elias geschickt am 03.12.2026 (Original im privaten Repo, unterlagen/bilder/2026-12-03-zylinder-dichtungen/).
+const ZYL_Q = 'Video «The Art of the Seal» (New Mind), Bilder von Elias, 03.12.2026';
+const z = (id: string, art: Wissen['art'], titel: string, text: string, extra: Partial<Wissen> = {}): Wissen => ({
+  id, thema: 'Dichtungen am Zylinder', art, titel, text, quelle: ZYL_Q, datum: '2026-12-03', ...extra,
+});
+WISSEN.push(
+  z('mt-zyl-aufbau', 'bild', 'Doppeltwirkender Zylinder: Teile',
+    '1 Zylinderrohr, 2 Kolben, 3 Kolbenstange, 4 Kolbendichtung (O-Ring), 5 Stangendichtung (O-Ring), 6 Zylinderdeckel. Der Kolben teilt den Zylinder in zwei Räume. Druck im linken Raum schiebt die Stange hinaus, Druck im rechten Raum (Ringfläche um die Stange) zieht sie zurück.',
+    { bild: 'zylinder-luft' }),
+  z('mt-zyl-kolbendichtung', 'begriff', 'Kolbendichtung',
+    'Der O-Ring liegt in einer Nut im Kolben. Er dichtet gegen die Innenwand des Rohrs. So kann das Druckmittel nicht von einem Raum in den anderen strömen. Der Kolben bewegt sich gegen das Rohr: Das ist eine <b>dynamische</b> Dichtung (bewegte Teile).'),
+  z('mt-zyl-stangendichtung', 'begriff', 'Stangendichtung',
+    'Der O-Ring liegt in einer Nut im Deckel. Er dichtet gegen die Kolbenstange. So tritt kein Druckmittel nach aussen aus. Auch hier gleitet die Stange am Ring vorbei: dynamische Dichtung. Ruhende Teile (z. B. Deckel am Rohr) dichtet man <b>statisch</b>.'),
+  z('mt-zyl-oring', 'merksatz', 'So dichtet ein O-Ring',
+    'Der O-Ring ist beim Einbau etwas zusammengedrückt (Vorspannung). Damit dichtet er schon ohne Druck. Kommt Druck dazu, presst er den Ring gegen die Nutflanke. Je höher der Druck, desto stärker dichtet der Ring. Ist der Spalt zu gross oder der Druck zu hoch, drückt es den Ring in den Spalt hinein, und er wird abgeschert. Die Nut sitzt immer im Teil, das den Ring trägt: am Kolben aussen, im Deckel innen.',
+    { bild: 'oring-druck' }),
+  z('mt-zyl-medium', 'merksatz', 'Pneumatik oder Hydraulik',
+    '<b>Pneumatik</b> arbeitet mit Druckluft: schnell, sauber, Abluft geht ins Freie. Luft lässt sich zusammendrücken, darum federt der Kolben und hält nicht genau an einer Stelle. <b>Hydraulik</b> arbeitet mit Öl: Öl lässt sich fast nicht zusammendrücken, darum sind grosse Kräfte und genaues Anhalten möglich. Das Öl fliesst zurück in den Tank. Der Aufbau des Zylinders ist bei beiden gleich.<br><b>Warnung:</b> Hydrauliköl steht unter hohem Druck. Ein feiner Strahl aus einem Leck kann durch die Haut dringen und schwer verletzen. Leitungen nie unter Druck lösen und Lecks nie mit der Hand abtasten.',
+    { bild: 'zylinder-oel' }),
+);

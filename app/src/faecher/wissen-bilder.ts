@@ -5,6 +5,7 @@ import * as K from './werkstoff/korrosion/bilder';
 import * as BE from './werkstoff/beanspruchung/bilder';
 import { hierarchie, massmerkmale } from './zeichnung/gps-grundsaetze/bilder';
 import { tafel } from './englisch/fertigung/bilder';
+import { oringDruck, zylinderSchnitt } from './maschinen/zylinder';
 
 export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   // Werkstoff: Wärmebehandlung
@@ -31,6 +32,10 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   // Zeichnung
   hierarchie: () => hierarchie(),
   massmerkmale: () => massmerkmale(),
+  // Maschinentechnik: Dichtungen am Zylinder
+  'zylinder-luft': () => zylinderSchnitt({ medium: 'luft', nummern: true }),
+  'zylinder-oel': () => zylinderSchnitt({ medium: 'oel' }),
+  'oring-druck': () => oringDruck(),
   // Englisch
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };
