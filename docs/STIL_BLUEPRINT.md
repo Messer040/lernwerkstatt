@@ -40,3 +40,4 @@ Code: `app/src/core/draw/blueprint.ts`. Beispiele: `faecher/zeichnung/messtechni
 
 ## Bilder in diesem Stil
 - `faecher/zeichnung/messtechnik.ts`: `messschraube({wert, zeigeWert})` Bügelmessschraube 0–15 mm mit Hülse und Trommel (ablesbar, `ablesen(wert)`), `interferometer({N, ds})`, `endmassLicht({L})`, `luftmessung({spalt})`, `messschraube({kraft: true})` (Ratsche, Bügel federt), `messuhrVergleich({stapel, abw, frage})` (Endmasse, Zifferblatt 0,01 mm, Zahnstange/Ritzel), `schaltTaster()` (Ruhe/angetastet).
+- `faecher/maschinen/zylinder.ts`: `dichtungRadialAxial()` Einsatz in Bohrung, 2 O-Ringe radial, Ring in der Stirnfläche axial, Druck von unten.

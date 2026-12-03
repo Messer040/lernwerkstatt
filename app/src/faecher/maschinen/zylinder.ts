@@ -1,6 +1,7 @@
 // Doppeltwirkender Zylinder im Längsschnitt mit O-Ringen als Kolben- und Stangendichtung.
 // Eigene Zeichnung nach zwei Bildern (Luft / Öl), die Elias am 03.12.2026 geschickt hat.
 import { C, blatt, el, ref, txt } from '../../core/draw/svg';
+import { BP, bpBlatt, e, medium, metall, oring, titel } from '../../core/draw/blueprint';
 
 type S = SVGSVGElement;
 
@@ -138,5 +139,52 @@ export function oringDruck(o: { medium?: Medium; nur?: 'ohne' | 'mit' } = {}): S
       txt(s, x0 + w / 2, 272, 'mit Druck p von links', { 'text-anchor': 'middle', 'font-size': 16 });
     }
   });
+  return s;
+}
+
+/**
+ * Stil Blueprint: Einsatz in einer Bohrung im Schnitt. Zwei O-Ringe dichten radial (am Umfang),
+ * ein Ring in der Stirnfläche dichtet axial gegen den Deckel. Druckmittel kommt von unten durch die Mittelbohrung.
+ */
+export function dichtungRadialAxial(o: { beschriften?: boolean } = {}): S {
+  const s = bpBlatt(400, 'Einsatz mit radialer und axialer Dichtung im Schnitt');
+  const xa = 200, xb = 440, yT = 130, yB = 350, mx = (xa + xb) / 2;
+  // Druckmittel: in der Mittelbohrung und unter dem Einsatz
+  medium(s, xa, yB, xb - xa, 30, 'oel');
+  medium(s, mx - 16, yT, 32, yB - yT, 'oel');
+  // Gehäuse links und rechts, Deckel oben
+  metall(s, 110, yT - 6, xa - 110, 270, 'metall');
+  metall(s, xb, yT - 6, 530 - xb, 270, 'metall');
+  metall(s, 150, 92, 340, 32, 'platte');
+  // Einsatz (zwei Hälften wegen Mittelbohrung)
+  metall(s, xa + 3, yT, mx - 16 - xa - 3, yB - yT, 'silber', { rx: 0 });
+  metall(s, mx + 16, yT, xb - 3 - mx - 16, yB - yT, 'silber', { rx: 0 });
+  // Radiale Nuten mit O-Ringen (je Seite zwei)
+  for (const y of [190, 260]) {
+    oring(s, xa + 15, y, 11, true);
+    oring(s, xb - 15, y, 11, true);
+  }
+  // Axiale Nut in der Stirnfläche mit Ring
+  for (const x of [mx - 70, mx + 70]) {
+    s.append(e('rect', { x: x - 14, y: yT, width: 28, height: 18, fill: '#070809' }));
+    s.append(e('rect', { x: x - 12, y: yT, width: 24, height: 15, rx: 4, fill: '#e2c27a' }));
+  }
+  // Druck von unten
+  for (const x of [mx - 60, mx, mx + 60]) {
+    s.append(e('line', { x1: x, y1: 396, x2: x, y2: 362, stroke: '#fff', 'stroke-width': 3 }));
+    s.append(e('path', { d: `M${x - 7},366 L${x},354 L${x + 7},366 Z`, fill: '#fff' }));
+  }
+  if (o.beschriften !== false) {
+    titel(s, 60, 226, 'radial', { 'font-size': 15 });
+    titel(s, 60, 246, '2 O-Ringe', { 'font-size': 12, fill: BP.TEXT2 });
+    s.append(e('line', { x1: 126, y1: 232, x2: xa + 2, y2: 192, stroke: '#fff', 'stroke-width': 1 }));
+    s.append(e('line', { x1: 126, y1: 238, x2: xa + 2, y2: 258, stroke: '#fff', 'stroke-width': 1 }));
+    titel(s, 580, 56, 'axial', { 'font-size': 15 });
+    titel(s, 580, 76, 'Stirnfläche', { 'font-size': 12, fill: BP.TEXT2 });
+    s.append(e('line', { x1: 560, y1: 82, x2: mx + 82, y2: yT + 6, stroke: '#fff', 'stroke-width': 1 }));
+    titel(s, 60, 56, 'Deckel', { 'font-size': 13 });
+    s.append(e('line', { x1: 92, y1: 60, x2: 160, y2: 100, stroke: '#fff', 'stroke-width': 1 }));
+    titel(s, 580, 380, 'Druck p', { 'font-size': 14, roh: 1, fill: BP.TEXT });
+  }
   return s;
 }
