@@ -1,7 +1,7 @@
 // Bauteilbilder für das Kapitel Zahnräder: Übersetzung.
 // Vorderansicht (Räder in einer Reihe mit Drehsinn) und Getriebeschema (Seitenansicht, mehrstufig).
 import { C, blatt, drehsinn, el, line, txt } from '../../../core/draw/svg';
-import { flussBand, lagerX, radSchnitt, wand, welleBalken } from '../../../core/draw/getriebe';
+import { flussBand, gehaeuse, lagerX, radSchnitt, welleBalken } from '../../../core/draw/getriebe';
 import { kranz } from '../zahnrad/bilder';
 
 const FARBEN = ['#cfe0f3', C.STAHL, '#d9e8f7', '#bcd5ef'];
@@ -80,8 +80,8 @@ export interface Schema {
 }
 
 /**
- * Getriebeschema in der Seitenansicht (Stil 02.12.2026): Wellen waagrecht im Gehäuse, Lager mit Kreuz,
- * Räder mit Kopf-, Teil- und Fusskreis. Teilkreise der kämmenden Räder berühren sich. Kraftfluss als oranges Band.
+ * Getriebeschema in der Seitenansicht (Stil wie Buch-Getriebeplan, 03.12.2026): Wellen waagrecht im Gehäuse-Rechteck, Lager als Striche,
+ * Räder mit Kopf-, Teil- und Fusskreis. Teilkreise der kämmenden Räder berühren sich. Kraftfluss als magenta Linie.
  */
 export function schema(o: Schema) {
   const n = o.stufen.length;
@@ -93,20 +93,22 @@ export function schema(o: Schema) {
   const X = o.stufen.map((_, i) => 320 + i * dx - ((n - 1) * dx) / 2);
   const Y: number[] = [46 + halb[0] * k];
   o.stufen.forEach(([za, zb], i) => Y.push(Y[i] + ((za + zb) / 2) * k));
-  const h = Math.round(Math.max(einheiten * k + 92, Y[n] + 70));
+  // Unterkante: tiefster Kopfkreis + Rand
+  const unten = Math.max(...o.stufen.flatMap(([za, zb], i) => [Y[i] + (za / 2 + 1) * k, Y[i + 1] + (zb / 2 + 1) * k]));
+  const yG1 = 18, yG2 = Math.max(unten + 34, Y[n] + 40);
+  const h = Math.round(yG2 + (o.ab && !o.trommel ? 36 : 14));
   const s = blatt(h, 'Getriebeschema mit Gehäuse, Lagern, Wellen und Zahnrädern');
   const FS = 18;
-  // Gehäusewände: links vor dem ersten Rad, rechts nach dem letzten (Platz für die Beschriftung rechts der Räder)
-  const xL = X[0] - 48, xR = X[n - 1] + 108, yW1 = 18, yW2 = Y[n] + 30;
-  wand(s, xL, yW1, yW2);
-  wand(s, xR, yW1, yW2);
+  // Gehäuse links vor dem ersten Rad, rechts nach dem letzten (Platz für die Beschriftung rechts der Räder)
+  const xL = X[0] - 44, xR = X[n - 1] + 112;
+  gehaeuse(s, xL, yG1, xR, yG2);
   const xEnde = o.trommel ? xR + 96 : 630;
   for (let w = 0; w <= n; w++) {
-    welleBalken(s, w === 0 ? 6 : xL - 4, w === n ? xEnde : xR + 14, Y[w]);
-    lagerX(s, xL + 5, Y[w]);
-    lagerX(s, xR + 5, Y[w]);
+    welleBalken(s, w === 0 ? 6 : xL - 14, w === n ? xEnde : xR + 14, Y[w]);
+    lagerX(s, xL, Y[w]);
+    lagerX(s, xR, Y[w]);
   }
-  const xT = xR + 34; // Seiltrommel
+  const xT = xR + 30; // Seiltrommel
   if (o.fluss !== false) {
     const pts: [number, number][] = [[6, Y[0]]];
     X.forEach((x, i) => pts.push([x, Y[i]], [x, Y[i + 1]]));
@@ -133,7 +135,7 @@ export function schema(o: Schema) {
     txt(s, xT + 22, yT - rT - 10, o.trommel, { 'font-size': FS, 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
     if (o.ab) txt(s, xT + 22, yT - rT - 34, o.ab, { fill: C.V, 'font-weight': 600, 'font-size': FS, 'text-anchor': 'middle' });
   } else if (o.ab) {
-    txt(s, 634, yW2 + 22, o.ab, { fill: farbe(o.ab), 'font-weight': 600, 'font-size': FS, 'text-anchor': 'end' });
+    txt(s, 634, yG2 + 26, o.ab, { fill: farbe(o.ab), 'font-weight': 600, 'font-size': FS, 'text-anchor': 'end' });
   }
   return s;
 }

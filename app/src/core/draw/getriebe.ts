@@ -1,7 +1,8 @@
 // Bausteine für Getriebe in der Seitenansicht (Stil von Elias freigegeben am 02.12.2026).
 // Zahnrad = Rechteck: Umriss = Kopfkreis, Strichpunktlinie = Teilkreis, dünne Linie = Fusskreis.
 // Kämmende Räder: Teilkreise berühren sich, Zahnbereiche überlappen.
-// Lager = Kasten mit Kreuz, Gehäuse = schraffierte Wand, Kraftfluss = halbtransparentes oranges Band.
+// Nach dem Buch (Getriebeplan, Kupplungs-Getriebe; Fotos privat 2026-12-02-schaltgetriebe), abgeglichen 03.12.:
+// Lager = kurze Striche parallel zur Welle (oben und unten), Gehäuse = Rechteck, Kraftfluss = magenta Linie mit Pfeil.
 import { C, el, line } from './svg';
 
 type S = SVGSVGElement;
@@ -33,13 +34,14 @@ export function radSchnitt(s: S, x: number, y: number, r: number, o: RadOpt = {}
   if (o.los) s.append(el('rect', { x: x - b, y: y - 8, width: 2 * b, height: 16, fill: '#eef3f8', stroke: rand, 'stroke-width': 0.9 }));
 }
 
-/** Lager oben und unten an der Welle: Kasten mit Kreuz. t = halbe Wellendicke. */
+/** Lager wie im Getriebeplan: je ein kurzer Strich parallel zur Welle, oben und unten. t = halbe Wellendicke. */
 export function lagerX(s: S, x: number, y: number, t = 4) {
-  for (const [y1, y2] of [[y - t - 12, y - t], [y + t, y + t + 12]]) {
-    s.append(el('rect', { x: x - 9, y: y1, width: 18, height: 12, fill: '#ffffff', stroke: C.INK, 'stroke-width': 0.9 }));
-    line(s, x - 9, y1, x + 9, y2, { stroke: C.INK, 'stroke-width': 0.7 });
-    line(s, x + 9, y1, x - 9, y2, { stroke: C.INK, 'stroke-width': 0.7 });
-  }
+  for (const k of [-1, 1]) line(s, x - 12, y + k * (t + 4), x + 12, y + k * (t + 4), { stroke: C.INK, 'stroke-width': 2 });
+}
+
+/** Gehäuse als Rechteck (Getriebeplan). */
+export function gehaeuse(s: S, x1: number, y1: number, x2: number, y2: number) {
+  s.append(el('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, fill: 'none', stroke: C.INK, 'stroke-width': 1.8 }));
 }
 
 /** Gehäusewand, schraffiert. */
@@ -53,12 +55,12 @@ export function welleBalken(s: S, x1: number, x2: number, y: number, t = 4) {
   s.append(el('rect', { x: x1, y: y - t, width: x2 - x1, height: 2 * t, fill: '#cfd6de', stroke: '#59636e', 'stroke-width': 1 }));
 }
 
-/** Kraftfluss als halbtransparentes oranges Band mit Pfeilspitze am Ende. */
+/** Kraftfluss wie im Buch: magenta Linie mit Pfeilspitze am Ende. */
 export function flussBand(s: S, pts: [number, number][]) {
   const d = pts.map(([x, y], i) => (i ? 'L' : 'M') + x + ',' + y).join(' ');
-  s.append(el('path', { d, fill: 'none', stroke: C.V, 'stroke-width': 8, 'stroke-opacity': 0.32, 'stroke-linejoin': 'round' }));
+  s.append(el('path', { d, fill: 'none', stroke: C.F, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }));
   const [xa, ya] = pts[pts.length - 2], [xe, ye] = pts[pts.length - 1];
   const w = Math.atan2(ye - ya, xe - xa), c = Math.cos(w), sn = Math.sin(w);
   const p = (dx: number, dy: number) => `${xe + dx * c - dy * sn},${ye + dx * sn + dy * c}`;
-  s.append(el('path', { d: `M${p(0, -8)} L${p(12, 0)} L${p(0, 8)}z`, fill: C.V, 'fill-opacity': 0.6 }));
+  s.append(el('path', { d: `M${p(-12, -6)} L${p(2, 0)} L${p(-12, 6)}z`, fill: C.F }));
 }

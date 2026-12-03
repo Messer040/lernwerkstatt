@@ -1,7 +1,7 @@
 // Schaltbare Getriebe: Schieberad-Getriebe und Kupplungs-Getriebe in der Seitenansicht.
 // Eigene, vereinfachte Zeichnungen (keine Buchbilder).
 // Oben die Antriebswelle mit z1, z3, z5. Unten die Abtriebswelle mit z2, z4, z6 (fest auf der Welle).
-// Kraftfluss als oranges Band. Schaltweg blau. Kupplungen braun.
+// Kraftfluss magenta wie im Buch. Schaltweg blau. Kupplungen braun.
 import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
 import { flussBand, radSchnitt } from '../../../core/draw/getriebe';
 
@@ -174,13 +174,12 @@ export function kombiniert(zu: 1 | 2 | null, o: { z?: KombiZ; fluss?: boolean; z
   // Beschriftung
   const zt = (n: number, x: number, y: number, a: 'start' | 'end') =>
     txt(s, x, y, 'z' + SUB[n - 1] + (o.zahlen ? ' = ' + (z as unknown as Record<string, number>)['z' + n] : ''), { 'font-size': 14, 'font-style': 'italic', 'text-anchor': a });
-  // z6, z5, z4 mittig zwischen Welle und Kopfkreis, damit sie keine Linie berühren
-  zt(6, XC + 16, YS - r56[1] / 2 + 5, 'start');
-  zt(5, XC - 16, YZ + r56[0] / 2 + 10, 'end');
-  zt(4, XA - 16, YZ - r34[1] / 2 + 2, 'end');
-  zt(3, XA - 16, YAN + r34[0] - 4, 'end');
-  zt(2, XB + 16, YZ - r12[1] + 14, 'start');
-  zt(1, XB + 16, YAN + r12[0] - 2, 'start');
+  zt(6, XC + 22, YS - 14, 'start');
+  zt(5, XC - 22, YZ + r56[0] + 20, 'end');
+  zt(4, XA - 22, YZ - r34[1] - 10, 'end');
+  zt(3, XA - 22, YAN + 28, 'end');
+  zt(2, XB + 22, YZ - r12[1] - 10, 'start');
+  zt(1, XB + 22, YAN + 28, 'start');
   txt(s, 600, YS - 44, 'Arbeitsspindel', { 'font-size': 13, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, 576, YZ - 16, 'Zwischenwelle', { 'font-size': 13, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, 576, YAN - 16, 'Antriebswelle', { 'font-size': 13, 'text-anchor': 'end', fill: C.GRAU });
@@ -274,8 +273,8 @@ export function darstellung(art: PlanArt, zs: [number, number][], o: { nA?: numb
     KP.forEach((x) => s.append(el('line', { x1: x, y1: 368, x2: x, y2: 472, stroke: C.GRAU, 'stroke-width': 1 })));
     [0, 1].forEach((i) => {
       const y = 378 + i * 50;
-      s.append(el('path', { d: `M40,${y} L${KP[i]},${y} L${KP[i]},${y + 24} L330,${y + 24}`, fill: 'none', stroke: C.V, 'stroke-width': 2.6 }));
-      s.append(el('path', { d: `M330,${y + 19} L342,${y + 24} L330,${y + 29}z`, fill: C.V }));
+      s.append(el('path', { d: `M40,${y} L${KP[i]},${y} L${KP[i]},${y + 24} L330,${y + 24}`, fill: 'none', stroke: C.L, 'stroke-width': 2.6 }));
+      s.append(el('path', { d: `M330,${y + 19} L342,${y + 24} L330,${y + 29}z`, fill: C.L }));
       txt(s, 350, y + 30, 'n' + SUB[i], { 'font-size': 15, 'font-style': 'italic' });
     });
   }
