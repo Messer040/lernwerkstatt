@@ -12,7 +12,17 @@ export interface Karteikarte {
   /** Rückwärts lernen (Formel zeigen, Name gesucht) */
   rueckVorne?: string;
   rueckHinten?: string;
+  /** Fachwort = richtige Antwort beim Abfragen */
+  wort?: string;
+  /** Bild auf der Rückseite */
+  bild?: () => SVGSVGElement;
 }
+
+const block = (cls: string, titel: string, t?: string) => (t ? `<div class="kk-block ${cls}"><b>${titel}</b> ${t}</div>` : '');
+
+/** Rückseite einer Fachwort-Karte: Wort, Erklärung, Beispiel, Merksatz, Falle. */
+export const wortHinten = (b: { wort: string; erkl: string; merk?: string; falle?: string; bsp?: string }) =>
+  `<div class="kk-wort">${b.wort}</div><p>${b.erkl}</p>${block('kk-bsp', 'Beispiel:', b.bsp)}${block('kk-merk', 'Merksatz:', b.merk)}${block('kk-falle', 'Achtung:', b.falle)}`;
 
 export function karteikarten(f: Fach, k: Kapitel): Karteikarte[] {
   const formeln: Karteikarte[] = k.formeln.map((fo, i) => ({
@@ -26,10 +36,12 @@ export function karteikarten(f: Fach, k: Kapitel): Karteikarte[] {
   const woerter: Karteikarte[] = (k.begriffe ?? []).map((b, i) => ({
     id: `w${i}`,
     art: 'wort',
-    vorne: b.wort,
-    hinten: `<p>${b.erkl}</p>`,
-    rueckVorne: `<p>${b.erkl}</p>`,
-    rueckHinten: `<b>${b.wort}</b>`,
+    vorne: b.frage ?? `Was bedeutet «${b.wort}»?`,
+    hinten: wortHinten(b),
+    rueckVorne: `<b>${b.wort}</b>`,
+    rueckHinten: `<p>${b.erkl}</p>${block('kk-merk', 'Merksatz:', b.merk)}`,
+    wort: b.wort,
+    bild: b.bild,
   }));
   const wissen: Karteikarte[] = (f.wissen ?? [])
     .filter((w) => w.kapitel === k.id)

@@ -471,6 +471,25 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .kk-knoepfe .knopf { min-width: 130px; }
 .kk-fertig { text-align: center; }
 .kk-liste dt { font-weight: 600; margin-top: 12px; }
+.kk-wort { font-size: 21px; font-weight: 700; color: var(--text); }
+.kk-hinten { text-align: left; }
+.kk-hinten > p { color: var(--text); font-size: 16px; }
+.kk-wort { text-align: center; }
+.kk-block { margin-top: 10px; padding: 8px 10px; border-radius: 8px; font-size: 15px; line-height: 1.45; text-align: left; }
+.kk-bsp { background: color-mix(in srgb, var(--muted) 10%, transparent); }
+.kk-merk { background: color-mix(in srgb, var(--positive) 14%, transparent); }
+.kk-falle { background: color-mix(in srgb, var(--cV) 14%, transparent); }
+.kk-bild { margin-top: 12px; }
+.kk-bild svg { width: 100%; height: auto; max-height: 260px; }
+.kk-quiz { min-height: 0; }
+.kk-opts { display: grid; gap: 8px; margin: 12px 0; }
+.kk-opt { text-align: left; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 17px; color: var(--text); }
+.kk-opt.richtig { border-color: var(--positive); background: color-mix(in srgb, var(--positive) 16%, transparent); }
+.kk-opt.falsch { border-color: var(--negative); background: color-mix(in srgb, var(--negative) 12%, transparent); }
+.kk-opt.aus { opacity: .55; }
+.kk-urteil { font-weight: 600; margin: 4px 0 10px; }
+.kk-urteil.gut { color: var(--positive); }
+.kk-urteil.schlecht { color: var(--negative); }
 .kk-liste dd { margin: 4px 0 0; }
 .kk-liste dd p { margin: 2px 0; color: var(--muted); font-size: 14px; }
 

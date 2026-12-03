@@ -192,6 +192,16 @@ export interface Begriff {
   wort: string;
   /** HTML, ein bis zwei kurze Sätze */
   erkl: string;
+  /** Prüfungsfrage, deren Antwort das Fachwort ist (Vorderseite). Ohne: «Was bedeutet …?» */
+  frage?: string;
+  /** Merksatz für den Test */
+  merk?: string;
+  /** Typischer Fehler / Falle */
+  falle?: string;
+  /** Beispiel aus Werkstatt oder Alltag */
+  bsp?: string;
+  /** Bild auf der Rückseite */
+  bild?: () => SVGSVGElement;
 }
 
 /** Eintrag im Wissensspeicher («Nachschlagen»). Eigene Worte, nie Buchtext wörtlich. */

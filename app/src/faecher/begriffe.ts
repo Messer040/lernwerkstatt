@@ -1,6 +1,7 @@
 // Fachwörter pro Kapitel für die Karteikarten. Eigene Worte, Begriffe wie in den Lehrmitteln (Skill lehrmittel-formulierungen).
 // Ein Kapitel kann auch eigene `begriffe` im index.ts haben, die gehen vor.
 import type { Begriff } from '../core/types';
+import { BEGRIFFE_MASCHINEN } from './maschinen/karteikarten';
 
 const b = (wort: string, erkl: string): Begriff => ({ wort, erkl });
 
@@ -377,3 +378,6 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('CZ', 'Kombinierte Zone: Mehrere Elemente teilen eine Toleranzzone.'),
   ],
 };
+
+// Neue Prüfungsfragen-Karten (03.12.) ersetzen die alten Einträge dieser Kapitel.
+Object.assign(BEGRIFFE, BEGRIFFE_MASCHINEN);
