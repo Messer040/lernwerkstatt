@@ -32,7 +32,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [ ] **SQ rechnen** (S, 25.11.): Standardabweichung als Zahlenaufgabe fehlt, weil die Anzeige-Prüfung im Test bei Resultaten wie 0,0766 nicht passt. Messwerte in µm oder eigene `tol` je Aufgabe prüfen.
 - [x] **Test: Fehlwert-Prüfung nutzt jetzt `tol` der Aufgabe** (25.11.): `tests/aufgaben.test.ts` verglich mit der Standard-Toleranz, auch wenn eine Frage eine eigene hat.
 - [ ] **Wissensspeicher für alle Fächer** (M, 25.11.): Seite «Nachschlagen» gibt es nur für `zeichnung`. Für Physik, Maschinen und Elektro die Formelkarten und Lehrerhinweise in `wissen.ts` übernehmen (Format siehe ARCHITEKTUR).
-- [ ] **Wissen: Bilder anzeigen** (S, 25.11.): Feld `bild` (z. B. `hierarchie`) steht im Eintrag, die Seite zeigt es noch nicht. Bildfunktion pro Name abbilden und einbinden.
+- [x] **Wissen: Bilder anzeigen** (S, 25.11., erledigt 03.12.: Namen → Funktion in `faecher/wissen-bilder.ts`, Seite «Nachschlagen» zeigt das Bild mit Lupe. `verlauf` aufgeteilt in `verlauf-haerten`, `-vergueten`, `-einsatz`. Test `tests/wissen-bilder.test.ts`): Feld `bild` (z. B. `hierarchie`) steht im Eintrag, die Seite zeigt es noch nicht. Bildfunktion pro Name abbilden und einbinden.
 - [ ] **Buchbeispiel Allgemeintoleranzen prüfen** (S, 25.11.): Im Guide steht beim Grundsatz der allgemeinen Spezifikation, dass für 66 mm, 16,5 mm und 33 mm ISO 13920 (Klasse B) gilt, nicht ISO 2768 (Klasse m). Grund laut Regel: die tolerantere gilt. Ob 13920-B hier wirklich toleranter ist, ist nicht nachgerechnet. Mit den Tabellen prüfen, dann als Rechenaufgabe einbauen.
 - [ ] **GPS: ISO 14405-1 Seiten 17 ff.** (M, 25.11.): Elias hat bisher nur die Übersicht (S. 16). Einzelne Modifikatoren (LP, GG, CC …) mit Bild folgen, sobald die Seiten da sind. Ebenso ISO 14405-2 und -3, 5459, 1101.
 - [ ] **GPS-Kapitel: mehr Bildaufgaben** (M, 25.11.): Das Kapitel hat nur 2 Bildaufgaben. Zeichnung mit Hüllbedingung, Prüfung mit Messschieber und Lehrring (Dualität) zeichnen.
@@ -40,7 +40,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [x] **GPS-Werkstatt Stufe 2: Pfeil und Bezug setzen** (M, 30.11., erledigt 30.11.): Antwortart `setzen`, Orte im Bild antippen, 6 Aufgaben s1–s6. Nachtrag 30.11.: s7 gemeinsamer Bezug A-B (zwei Dreiecke), s8/s9 Rahmen ausfüllen und setzen in einer Aufgabe.
 - [ ] **Rahmen-Dialog: Modifikatoren beim Bezug** (S, 30.11.): (M) und (L) wirken nur hinter dem Toleranzwert. Bezug mit (M), z. B. «A (M)», geht noch nicht. Erst bauen, wenn eine Aufgabe es braucht.
 - [ ] **Rahmen-Dialog: Symbolname am Handy** (S, 30.11.): Der Name einer Kachel erscheint nur beim Darüberfahren mit der Maus. Am Handy sieht Elias nur das Bild. Überlegen, ob der Name nach dem Antippen kurz eingeblendet werden soll (verrät aber nichts, nur Lernhilfe).
-- [ ] **Bild w15 Position: Schrift klein** (S, 30.11.): Breites Bild mit TED-Kästchen, ⌀12 und Rahmen. Am Handy wirkt der Rahmen in der Lösung klein. Rahmen grösser oder Teil schmaler zeichnen.
+- [x] **Bild w15 Position: Schrift klein** (S, 30.11., erledigt 03.12.: Teil schmaler, Rahmen näher): Breites Bild mit TED-Kästchen, ⌀12 und Rahmen. Am Handy wirkt der Rahmen in der Lösung klein. Rahmen grösser oder Teil schmaler zeichnen.
 - [x] **Alte Rahmen-Aufgaben k10h–k10w** (erledigt 30.11.: beim Umzug von Kap. 10 weggelassen) (S, 30.11.): Sind jetzt als w1–w15 im neuen Format. Beim Umzug des Kapitels «Form und Lage» nicht doppelt übernehmen.
 
 - [x] **Kombi-Aufgaben: Platzhalter nach dem Lösen füllen** (S, 30.11., erledigt 30.11. mit `fertig` im Setzen-Ask): Bei s8/s9 bleibt im Setzen-Bild der gestrichelte Rahmen «?» stehen, auch wenn alles richtig ist. Schöner: dann den ausgefüllten Rahmen zeigen.
@@ -48,10 +48,12 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 - [ ] **Bezüge: bewegliche Bezugsstellen und [CF] nur im Wissen** (S, 30.11.): Guide S. 68–69 zeigt bewegliche Bezugsstellen (Modifikator mit Bewegungsrichtung) und das berührende Geometrieelement [CF]. Bisher nur Wissenseintrag, keine Bildaufgabe. Zeichenbaustein für den Modifikator fehlt.
 - [ ] **Setzen ohne Pfeil** (S, 30.11.): `setzen` verlangt immer einen Pfeil. Für reine «Bezugsdreieck setzen»-Aufgaben (z. B. nur A, B, C an ein Teil) `pfeilOrte` optional machen (UI, `pruefeSetzen`, Test).
-- [ ] **Bezüge b1: Bild am Handy klein** (S, 30.11.): Teil auf dem Messtisch ist breit und niedrig, die Nummern sind bei 390 px klein. Teil schmaler und höher zeichnen.
-- [ ] **Bezugsstellen: Kreis-Schrift klein** (S, 30.11.): «12×12» im Bezugsstellenrahmen hat 11 px. Kreis etwas grösser zeichnen.
+- [x] **Bezüge b1: Bild am Handy klein** (S, 30.11., erledigt 03.12.: Teil 300 statt 340 breit, Nummern grösser, Beschriftung ohne Überlappung): Teil auf dem Messtisch ist breit und niedrig, die Nummern sind bei 390 px klein. Teil schmaler und höher zeichnen.
+- [x] **Bezugsstellen: Kreis-Schrift klein** (S, 30.11., erledigt 03.12.: Kreis r = 24, Schrift 14/16 px): «12×12» im Bezugsstellenrahmen hat 11 px. Kreis etwas grösser zeichnen.
 - [ ] **Bezugsbuchstaben: welche sind verboten?** (S, 30.11.): Nicht eingebaut, weil die Regel nicht sicher belegt ist (Guide sagt nichts). Elias fragen, ob die Schule eine Regel lehrt (z. B. I, O, Q, X meiden).
 - [x] **Kapitel Bezüge und Bezugssysteme** (erledigt 30.11.): neu/#/zeichnung/bezuege, 20 Aufgaben b1–b20.
+
+- [ ] **Wissen: Formelzeile ohne Tiefstellung** (S, 03.12.): Im Eintrag «Galvanisches Element» steht «E_unedel» statt tiefgestellt. Nur das erste `_` wird umgewandelt. `tiefstellen` für mehrere Vorkommen prüfen.
 
 ## Wichtig
 

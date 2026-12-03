@@ -296,7 +296,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
     hilfe: { bezug: 'Die Bezüge stehen in der Reihenfolge der Auflage: A (3 Punkte), B (2 Punkte), C (1 Punkt).' },
     warum: 'Position ist eine Ortstoleranz. Achse = zylindrische Zone, also ⌀. (M) steht direkt hinter dem Wert. Die Bezüge stehen in der Reihenfolge Primär A, Sekundär B, Tertiär C. Der Rahmen steht unter der Masszahl ⌀12, so gilt er für die Achse.',
     bild(d, l) {
-      d.teil([[30, 20], [130, 20], [130, 70], [30, 70]]);
+      d.teil([[30, 20], [124, 20], [124, 70], [30, 70]]); // schmal genug, dass der Rahmen am Handy lesbar bleibt
       d.kreis(70, 45, 6);
       d.mitte(60, 45, 80, 45); d.mitte(70, 35, 70, 55);
       // theoretisch exakte Masse
@@ -308,13 +308,13 @@ const AUFGABEN_DEF: RahmenDef[] = [
       d.ted(24, 57.5, '25');
       // Bohrungsmass: Masslinie schräg durch die Mitte, Absatz nach rechts
       const k = 6 * Math.SQRT1_2;
-      d.pfeilLinie([[70 - k, 45 + k], [88, 27], [112, 27]]);
-      d.notiz(90, 25.5, '⌀12');
+      d.pfeilLinie([[70 - k, 45 + k], [84, 31], [104, 31]]);
+      d.notiz(86, 29.5, '⌀12');
       d.markiere(70, 39, 70, 51, true);
       d.bezug(30, 30, 'B', 'left', 8);
-      d.bezug(110, 70, 'C', 'down', 6);
-      d.notiz(96, 66, 'A = Unterseite');
-      if (l) d.rahmenUnter(88, 28, this.soll);
+      d.bezug(106, 70, 'C', 'down', 6);
+      d.notiz(88, 66, 'A = Unterseite');
+      if (l) d.rahmenUnter(84, 32, this.soll);
     },
   },
 ];

@@ -2,6 +2,7 @@
 import type { Fach, Kapitel, Stufe, Task } from '../types';
 import { einpassen } from '../draw/einpassen';
 import { probeWerte } from '../erst';
+import { WISSEN_BILDER } from '../../faecher/wissen-bilder';
 import { FAMILIEN, STUFEN } from '../types';
 import { aufgabenKarte, stufenMarke } from './aufgabe';
 import { h, tiefstellen } from './dom';
@@ -129,6 +130,7 @@ export function wissenSeite(f: Fach): HTMLElement {
               h('h3', {}, w.titel, ' ', h('span', { class: 'meta' }, ART_WISSEN[w.art] ?? w.art)),
               h('p', { html: w.text }),
               w.formel ? h('p', { class: 'eq', html: w.formel }) : null,
+              w.bild && WISSEN_BILDER[w.bild] ? h('figure', { class: 'blatt wissen-bild' }, h('div', { class: 'bild' }, WISSEN_BILDER[w.bild]())) : null,
               h(
                 'p',
                 { class: 'meta' },

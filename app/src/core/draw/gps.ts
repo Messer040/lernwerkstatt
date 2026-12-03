@@ -184,7 +184,7 @@ export function stellenFlaeche(p: Eltern, x: number, y: number, w: number, h: nu
  * unten Buchstabe und Nummer (z. B. A1). Die Hinweislinie führt ohne Pfeil zur Bezugsstelle (zx, zy).
  */
 export function stellenRahmen(p: Eltern, cx: number, cy: number, oben: string, unten: string, zx?: number, zy?: number, farbe: string = C.INK) {
-  const r = 19;
+  const r = 24; // gross genug, dass «12×12» am Handy lesbar ist
   if (zx !== undefined && zy !== undefined) {
     const a = Math.atan2(zy - cy, zx - cx);
     p.append(el('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: zx, y2: zy, stroke: farbe, 'stroke-width': 1.1 }));
@@ -192,10 +192,10 @@ export function stellenRahmen(p: Eltern, cx: number, cy: number, oben: string, u
   p.append(el('circle', { cx, cy, r, fill: '#fff', stroke: farbe, 'stroke-width': 1.3 }));
   p.append(el('line', { x1: cx - r, y1: cy, x2: cx + r, y2: cy, stroke: farbe, 'stroke-width': 1.1 }));
   const t = (y: number, s: string) => {
-    const e = el('text', { x: cx, y, 'text-anchor': 'middle', 'font-size': s.length > 3 ? 11 : 13, fill: farbe });
+    const e = el('text', { x: cx, y, 'text-anchor': 'middle', 'font-size': s.length > 3 ? 14 : 16, fill: farbe });
     e.textContent = s;
     p.append(e);
   };
-  if (oben) t(cy - 5, oben);
-  t(cy + 14, unten);
+  if (oben) t(cy - 6, oben);
+  t(cy + 17, unten);
 }

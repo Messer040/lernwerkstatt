@@ -12,35 +12,36 @@ const E = 4;
 export function bezugElement(namen: boolean): SVGSVGElement {
   const s = blatt(300, 'Bezugselement und Bezug');
   // Messtisch
-  s.append(el('rect', { x: 90, y: 214, width: 460, height: 34, fill: '#d9dde3', stroke: C.INK, 'stroke-width': 1.6 }));
+  s.append(el('rect', { x: 130, y: 214, width: 380, height: 34, fill: '#d9dde3', stroke: C.INK, 'stroke-width': 1.6 }));
   txt(s, 320, 238, 'Messtisch', { 'text-anchor': 'middle', 'font-size': 13, fill: C.GRAU });
   // Teil mit welliger Unterseite (übertrieben gezeichnet); tiefste Punkte berühren den Tisch
   const xs: number[] = [];
-  for (let x = 150; x <= 490; x += 10) xs.push(x);
-  const unten = xs.map((x) => [x, 214 - 9 * (1 - Math.cos(((x - 150) / 340) * 2 * Math.PI * 2.2)) / 2 - 3 * Math.sin((x - 150) / 23)]);
+  // Teil schmaler (170–470), damit Nummern und Schrift am Handy gross sind
+  for (let x = 170; x <= 470; x += 10) xs.push(x);
+  const unten = xs.map((x) => [x, 214 - 9 * (1 - Math.cos(((x - 170) / 300) * 2 * Math.PI * 2.2)) / 2 - 3 * Math.sin((x - 170) / 20)]);
   const tief = Math.max(...unten.map((p) => p[1]));
   const pts = unten.map(([x, y]) => [x, y + (214 - tief)]);
-  const d = `M150,110 L490,110 L490,${pts[pts.length - 1][1]} ` + pts.slice().reverse().map(([x, y]) => `L${x},${y.toFixed(1)}`).join(' ') + ' Z';
+  const d = `M170,110 L470,110 L470,${pts[pts.length - 1][1]} ` + pts.slice().reverse().map(([x, y]) => `L${x},${y.toFixed(1)}`).join(' ') + ' Z';
   s.append(el('path', { d, fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
   // reale Unterseite hervorheben (grün)
   s.append(el('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: C.M, 'stroke-width': 4, 'stroke-opacity': 0.8 }));
   // assoziierte Ebene: berührt von aussen (Tischoberkante), gestrichelt
-  s.append(el('line', { x1: 110, y1: 214, x2: 530, y2: 214, stroke: C.M, 'stroke-width': 1.6, 'stroke-dasharray': '10 5' }));
+  s.append(el('line', { x1: 140, y1: 214, x2: 500, y2: 214, stroke: C.M, 'stroke-width': 1.6, 'stroke-dasharray': '10 5' }));
   // Nummern
   const nr = (x: number, y: number, n: string, zx: number, zy: number) => {
     s.append(el('line', { x1: x, y1: y, x2: zx, y2: zy, stroke: C.L, 'stroke-width': 1 }));
-    s.append(el('circle', { cx: x, cy: y, r: 11, fill: '#fff', stroke: C.L, 'stroke-width': 1.4 }));
-    txt(s, x, y + 5, n, { 'text-anchor': 'middle', 'font-size': 13, fill: C.L });
+    s.append(el('circle', { cx: x, cy: y, r: 15, fill: '#fff', stroke: C.L, 'stroke-width': 1.4 }));
+    txt(s, x, y + 6, n, { 'text-anchor': 'middle', 'font-size': 18, fill: C.L });
   };
-  nr(70, 170, '1', 160, pts[1][1] - 2);
-  nr(580, 196, '2', 520, 214);
-  nr(70, 90, '3', 150, 130);
+  nr(110, 170, '1', 180, pts[1][1] - 2);
+  nr(540, 196, '2', 490, 214);
+  nr(110, 90, '3', 170, 130);
   if (namen) {
-    txt(s, 46, 196, 'reale Fläche', { 'font-size': 13, fill: C.M });
-    txt(s, 46, 210, '(Bezugselement)', { 'font-size': 13, fill: C.M });
-    txt(s, 545, 176, 'Bezug A', { 'font-size': 13, fill: C.M });
-    txt(s, 545, 278, '(ideale Ebene)', { 'font-size': 13, fill: C.M });
-    txt(s, 86, 66, 'Werkstück', { 'font-size': 13, fill: C.GRAU });
+    txt(s, 124, 214, 'reale Fläche', { 'text-anchor': 'end', 'font-size': 13, fill: C.M });
+    txt(s, 124, 230, '(Bezugselement)', { 'text-anchor': 'end', 'font-size': 13, fill: C.M });
+    txt(s, 515, 240, 'Bezug A', { 'font-size': 13, fill: C.M });
+    txt(s, 515, 256, '(ideale Ebene)', { 'font-size': 13, fill: C.M });
+    txt(s, 132, 96, 'Werkstück', { 'font-size': 13, fill: C.GRAU });
   }
   txt(s, 320, 290, 'Unebenheit stark übertrieben gezeichnet', { 'text-anchor': 'middle', 'font-size': 12, fill: C.GRAU });
   return s;

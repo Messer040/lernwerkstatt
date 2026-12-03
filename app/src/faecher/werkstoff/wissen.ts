@@ -27,7 +27,7 @@ export const WISSEN: Wissen[] = [
   w('gl-linien', GL, 'begriff', 'Linien GSK und PSK', 'GSK: über dieser Linie ist der Stahl ganz Austenit (G bei 911 °C, S bei 0,8 % C und 723 °C, K rechts). PSK: waagrechte Linie bei 723 °C. Darunter: Ferrit + Perlit (unter 0,8 % C), Perlit (0,8 %), Perlit + Zementit (über 0,8 %).', 'Diagramm Antwort 1', { bild: 'fec' }),
 
   // ---- Härten ----
-  w('ha-ablauf', HA, 'merksatz', 'Arbeitsgänge beim Härten', 'Erwärmen, Halten auf Härtetemperatur, Abschrecken, Anlassen.', 'Antwort 3', { kapitel: 'haerten', bild: 'verlauf' }),
+  w('ha-ablauf', HA, 'merksatz', 'Arbeitsgänge beim Härten', 'Erwärmen, Halten auf Härtetemperatur, Abschrecken, Anlassen.', 'Antwort 3', { kapitel: 'haerten', bild: 'verlauf-haerten' }),
   w('ha-temp', HA, 'formel', 'Härtetemperatur unlegierter Stähle', 'Rund 40 °C über der Linie GSK. Unter 0,8 % C zählt die schräge Linie GS, ab 0,8 % C die Linie SK (723 °C). Legierte Stähle haben höhere Härtetemperaturen. Diese gibt der Stahlhersteller an.', 'Antwort 6', { kapitel: 'haerten', formel: 'ϑ_H ≈ ϑ_GSK + 40 °C', bild: 'fec' }),
   w('ha-martensit', HA, 'begriff', 'Martensit', 'Entsteht beim Abschrecken von der Härtetemperatur. Feinnadelig und sehr hart. Je mehr Martensit, desto härter der Stahl.', 'Antwort 4', { kapitel: 'haerten' }),
   w('ha-mittel', HA, 'merksatz', 'Abschreckmittel', 'Wasser, Öle, Wasser-Öl- und Wasser-Polymer-Emulsionen, Warmbäder (Salzschmelzen) und bewegte Luft. Wasser schreckt am stärksten ab, Luft am mildesten.', 'Antwort 5', { kapitel: 'haerten', formel: 'Wasser > Emulsion > Öl > Warmbad > Luft' }),
@@ -36,7 +36,7 @@ export const WISSEN: Wissen[] = [
 
   // ---- Vergüten ----
   w('ve-ziel', VE, 'merksatz', 'Ziel des Vergütens', 'Hohe Festigkeit und hohe Streckgrenze, dazu genug Zähigkeit.', 'Vergüten, Antwort 1', { kapitel: 'vergueten' }),
-  w('ve-ablauf', VE, 'merksatz', 'Vergüten = Härten + Anlassen', 'Wie beim Härten: erwärmen, halten, abschrecken. Dann anlassen bei viel höherer Temperatur als nach dem Härten (ca. 450–700 °C).', 'Vergüten, Antwort 2', { kapitel: 'vergueten', bild: 'verlauf' }),
+  w('ve-ablauf', VE, 'merksatz', 'Vergüten = Härten + Anlassen', 'Wie beim Härten: erwärmen, halten, abschrecken. Dann anlassen bei viel höherer Temperatur als nach dem Härten (ca. 450–700 °C).', 'Vergüten, Antwort 2', { kapitel: 'vergueten', bild: 'verlauf-vergueten' }),
   w('ve-schaubild', VE, 'bild', 'Vergütungsschaubild lesen', 'Zeigt Zugfestigkeit R_m, Streckgrenze R_e und Bruchdehnung A über der Anlasstemperatur. Höher anlassen: R_m und R_e sinken, A steigt. Buchbeispiel: 34Cr4 bei 550 °C angelassen hat R_e ≈ 620 N/mm².', 'Vergüten, Antworten 3 und 4', { kapitel: 'vergueten', bild: 'schaubild' }),
   w('ve-tabelle', VE, 'bild', 'Härtebedingungen aus der Tabelle', 'Im Tabellenbuch stehen pro Stahl Härtetemperatur, Abkühlmittel und die Härte nach dem Anlassen bei 100, 200, 300 °C. Man wählt die höchste Anlasstemperatur, die die geforderte Härte noch erreicht. Buchbeispiel Hammer C80U, mindestens 60 HRC: 780–820 °C, Wasser, anlassen auf 200 °C.', 'Vergüten, Antwort 11', { kapitel: 'vergueten', bild: 'tabelle' }),
 
@@ -44,7 +44,7 @@ export const WISSEN: Wissen[] = [
   w('ob-rand', OB, 'merksatz', 'Randschichthärten', 'Eine dünne Aussenschicht wird rasch stark erwärmt und sofort abgeschreckt. Tiefere Bereiche bleiben ungehärtet. Wärmequellen: Flamme, Induktion oder Tauchen ins Warmbad.', 'Vergüten, Antwort 5', { kapitel: 'vergueten', bild: 'flamm' }),
   w('ob-einsatz', OB, 'merksatz', 'Einsatzhärten', 'Einsatzstähle haben nur 0,1–0,2 % C und sind kaum härtbar. Beim Aufkohlen diffundiert Kohlenstoff in die Randzone. Danach härten: harte Randzone, zäher Kern.', 'Vergüten, Antwort 6', { kapitel: 'vergueten' }),
   w('ob-aufkohlen', OB, 'begriff', 'Aufkohlungsverfahren', 'Fest: Pulveraufkohlen in einer Koks-Kohle-Packung im Glühofen. Flüssig: Salzbadaufkohlen. Gasförmig: Gasaufkohlen im Ofen.', 'Vergüten, Antwort 7', { kapitel: 'vergueten' }),
-  w('ob-einsatzarten', OB, 'begriff', 'Einsatz-Härteverfahren', 'Direkthärten: aus der Aufkohlungswärme abschrecken. Einfachhärten: abkühlen, wieder erwärmen, abschrecken. Härten nach isothermischer Umwandlung: im Warmbad (Salzbad) halten, dann härten. Danach immer anlassen.', 'Vergüten, Antwort 8', { kapitel: 'vergueten', bild: 'verlauf' }),
+  w('ob-einsatzarten', OB, 'begriff', 'Einsatz-Härteverfahren', 'Direkthärten: aus der Aufkohlungswärme abschrecken. Einfachhärten: abkühlen, wieder erwärmen, abschrecken. Härten nach isothermischer Umwandlung: im Warmbad (Salzbad) halten, dann härten. Danach immer anlassen.', 'Vergüten, Antwort 8', { kapitel: 'vergueten', bild: 'verlauf-einsatz' }),
   w('ob-nitrieren', OB, 'merksatz', 'Nitrieren', 'Die Randzone wird mit Stickstoff angereichert. Er bildet sehr harte Nitride. Die Schicht ist verschleissfest, gleitet gut und bleibt bis ca. 500 °C hart. Nachteil: schlechte Verbindung zum Grundwerkstoff, bei hoher Flächenpressung kann sie abplatzen.', 'Vergüten, Antworten 9 und 10', { kapitel: 'vergueten' }),
 
   // ---- Korrosion ----
