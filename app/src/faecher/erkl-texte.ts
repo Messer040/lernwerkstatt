@@ -218,6 +218,12 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'Unbelastet: U2 = U · R2 : (R1 + R2). Belastet: zuerst R2 ‖ RL, dann gleich rechnen. U2L ist immer kleiner als U2.',
   },
   // ---------------- Zeichnungstechnik ----------------
+  flzeichnung: {
+    lesen: ['Ganze Teilzeichnung auf A4 mit Schriftfeld (Normschrift).', 'Toleranzrahmen mit Pfeil auf das tolerierte Element.', 'Schwarzes Dreieck mit Buchstabe: Bezug.', 'Blaue Nummern: Rahmen, die du prüfen sollst. Antippen vergrössert das Bild.'],
+    alltag: 'Wie eine Bauanleitung mit Prüfstempeln: Jeder Rahmen sagt, was der Prüfer messen muss und woran.',
+    falle: 'Formtoleranz mit Bezug, Lauftoleranz ohne Bezug, ⌀ vor dem Wert bei einer Fläche.',
+    test: 'Form nie Bezug, Lauf/Richtung immer. Pfeil an Kontur = Fläche, in Masslinie = Achse. ⌀ nur bei Zylinderzone.',
+  },
   stueckliste: {
     lesen: ['Tabelle: Stückliste, Kopfzeile zuunterst über dem Schriftfeld.', 'Blaue Kreise mit Zahl: Positionsnummern.', 'Blau: Masse. Gelb: Werkstück oder Haltestück.'],
     alltag: 'Wie ein Kochrezept: Die Zutatenliste (Stückliste) nennt jede Zutat mit Menge, die Anleitung (Zeichnung) zeigt, wie alles zusammengehört.',
