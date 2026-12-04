@@ -112,3 +112,9 @@
 - neu/#/zeichnung/normteile: neu nt8–nt16 in 2 Lernkarten «Sicherungsringe nach Tabelle» und «Wellendichtringe und O-Ringe nach Tabelle». Quelle: Tabellenbuch S. 126, 287, 288 (Heilige Bibliothek, Werte genau wie im Buch).
 - Daten in `faecher/zeichnung/normteile/tabellen.ts`: DIN 471 (d1 10–100), DIN 472 (d1 30–100), Toleranzklassen d2, DIN 3760 (d1 10–100), ISO 3601 (Auswahl 005–345), O-Ring-Nut ruhend. Bilder: `ringTabelle`, `rwdrTabelle`, `oringTabelle`, `onutTabelle`, `wellenNut`, `rwdrEinbau`, `oringNut`.
 - Rechnen: a = B + s (Buch S. 126), Tiefe = b + 0,3, zylindrische Länge 0,85 · b, Verpressung = (d2 − h) : d2 · 100 %.
+
+## Klebe-, Falz-, Druckfügeverbindungen (04.12.2026, PLAN A6)
+- Quelle: Tabellenbuch S. 130 (DIN EN ISO 15785), Heilige Bibliothek: Namen wie im Buch (Flächennaht, Schrägnaht, Falznaht, Druckfügeverbindung).
+- Nachschlagen, Thema «Kleben, Falzen, Druckfügen»: 5 Einträge (Übersicht + je ein Bild mit Symbol, Bedeutung, Zeichnungsangabe). Buchwerte: 5×20, 6×7, 5×4 (Ø5, Höhe 4).
+- Bilder in `faecher/zeichnung/schweissen/fuegen.ts`: `fuegeSymbol`, `fuegeBild`, `fuegeTafel`. Im Kapitel Schweissnähte 2 neue Aufgaben sw20 (Symbol wählen), sw21 (Angabe lesen).
+- Fussnote 1) auf dem Foto nicht lesbar (siehe VERBESSERUNGEN).
