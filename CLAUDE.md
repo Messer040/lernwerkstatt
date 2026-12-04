@@ -2,6 +2,9 @@
 
 Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, kurze Sätze, Schweizer ss, Warnungen mit «Warnung:». Er arbeitet oft am Handy.
 
+## Zuerst lesen
+- **`docs/PLAN.md`** = aktuelle Reihenfolge (was kommt als Nächstes). Fragt Elias «was kommt dran?» oder «weiter», dort den nächsten offenen Punkt nehmen. Nach jedem Punkt Status nachführen.
+
 ## Projekt
 - **Neu (Hauptweg ab jetzt):** `app/` = Vite + TypeScript, Build nach `neu/`. Aufbau und Aufgabenformat: `docs/ARCHITEKTUR.md`. Neue Kapitel nur noch hier. **Kapitel umziehen: `docs/UMZUG.md` befolgen.** Nach Änderungen: `cd app && npm test && npm run build`, `neu/` mit committen. Nichts speichern, keine Freischaltung, freie Themenwahl.
 - **Alt = Archiv (seit 03.12.2026 alles umgezogen):** Startseite `index.html` leitet auf `neu/` weiter. Alte Trainer nicht mehr ausbauen, nur noch als Archiv online:
@@ -25,7 +28,7 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 
 ## Mehrere Chats gleichzeitig (Elias 04.12.)
 Elias arbeitet manchmal mit 2–3 Chats parallel, manchmal nur mit einem. Es muss simpel bleiben:
-1. Beim Start einen Punkt aus `docs/VERBESSERUNGEN.md` nehmen und dort «in Arbeit» mit Datum dazuschreiben. Sofort committen und pushen. Punkte mit «in Arbeit» nicht anfassen.
+1. Beim Start den nächsten offenen Punkt aus `docs/PLAN.md` nehmen (sonst aus `docs/VERBESSERUNGEN.md`) und dort «in Arbeit» mit Datum dazuschreiben. Sofort committen und pushen. Punkte mit «in Arbeit» nicht anfassen.
 2. Jeder Chat bleibt in seinem eigenen Kapitel-Ordner (z. B. einer `faecher/zeichnung/…`, einer `faecher/elektro/…`).
 3. Gemeinsame Dateien (`core/`, `faecher/index.ts`, `formeln.ts`, `begriffe.ts`, Docs) nur kurz ändern. Vor jedem Push `git pull --rebase`. Bei Konflikt in `neu/`: nach dem Rebase neu bauen (`npm run build`) und den Build committen.
 4. Am Ende «in Arbeit» durch «erledigt <Datum>» ersetzen.
