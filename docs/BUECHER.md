@@ -50,5 +50,9 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 | B24 | Neues Kapitel «Qualitätsmanagement» (Wissen und Begriffe, wenig Rechnen) | FK S. 72–92 | `zeichnung/qualitaet` | – | offen |
 | B25 | Mathe: Diagramme und Funktionen | RB S. 61–62, TB S. 58–59 | `mathe/diagramme` | B1 | offen |
 
+## Rechenbuch Metall: jetzt ganz lesbar (04.12.)
+Elias hat das ganze RB hochgeladen (S. 1–333, Seiten genau, Text in `unterlagen/buecher/rechenbuch-metall/text/`). Inhaltsverzeichnis mit allen Abschnitten: `INHALT.md` dort. Neue Pakete für RB ab S. 63 (Physik, Toleranzen, Maschinenelemente, Fertigung) können jetzt eingetragen werden.
+**Aufgabenbank:** privat `aufgabenbank/` (README dort). Jedes Paket aus dem RB legt seine Buchaufgaben dort als JSON ab (Probekapitel: Zahnradmasse S. 172–175).
+
 ## Noch nicht lesbar (braucht Elias)
-Rest der Bücher (RB ab S. 63, TB ab S. 86, NA ab S. 126, FK ab S. 105) und alle Elektrotechnik-Bücher. Grund: Google Drive liefert nur den Anfang jeder Datei, die Elektro-PDFs sind Scans ohne Text. Sobald Elias die PDFs aufgeteilt hochlädt, kommen neue Pakete dazu.
+Rest der Bücher (TB ab S. 86, NA ab S. 126, FK ab S. 105) und alle Elektrotechnik-Bücher. Grund: Google Drive liefert nur den Anfang jeder Datei, die Elektro-PDFs sind Scans ohne Text. Sobald Elias die PDFs aufgeteilt hochlädt, kommen neue Pakete dazu.
