@@ -245,6 +245,10 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Loslager', 'Lässt die Wärmedehnung zu. Ein Ring kann axial verschieben.'),
     b('Nutmutter mit Sicherungsblech', 'Sichert den Innenring axial und stellt das Spiel ein.'),
     b('O- / X-Anordnung', 'Zwei Schrägkugel- oder Kegelrollenlager gegeneinander. O: grosse Stützbasis, kippsteif.'),
+    b('Detailliert vereinfachte Darstellung', 'Sinnbild nach DIN ISO 8826: Umriss, lange Linie (Achse des Wälzelements), kurze Striche (Reihen).'),
+    b('Vereinfachte Darstellung (Wälzlager)', 'Quadrat oder Rechteck mit freistehendem, aufrechtem Kreuz. Zeigt den Lagertyp nicht.'),
+    b('Einstellmöglichkeit', 'Das Lager kann sich schräg stellen (Pendellager). Im Sinnbild: lange gebogene Linie.'),
+    b('Eignungsstufen', 'Tabelle S. 280: ● sehr gut, ◕ gut, ◑ normal.'),
     b('Umfangslast / Punktlast', 'Umfangslast: Laststelle wandert um den Ring, fester Sitz nötig. Punktlast: Last immer an derselben Stelle.'),
   ],
   fuehrungen: [

@@ -432,6 +432,8 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   },
   'maschinen/lagerarten': {
     la14: ['d = Kennzahl · 5'],
+    la25: [],
+    la34: [],
   },
   'maschinen/fuehrungen': {
     fu3: ['F_N = m · g', 'F_H = μ_H · F_N', 'F_G = μ_G · F_N', 'ΔF = F_H − F_G'],

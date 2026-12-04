@@ -101,3 +101,9 @@
 - neu/#/zeichnung/schweissen: 19 Aufgaben sw1–sw19 in 4 Lernkarten (Grundbegriffe/Pfeil- und Gegenseite, Grundsymbole, Zusatzsymbole und Gabel, Bemassung a/z/unterbrochen). Quelle: Tabellenbuch S. 127–130 (Heilige Bibliothek, Begriffe wie im Buch). Klebe-, Falz-, Druckfügeverbindungen (S. 130) noch offen (A6).
 - Rechnen: a = z : √2, z = a · √2, L = v + n · l + (n − 1) · e, Schweissgut A = a² (Knobel sw18). Buchbeispiele geprüft: a5 2×20 (10), v 30 → Nahtende bei 80 mm.
 - Bilder in `faecher/zeichnung/schweissen/bilder.ts`: `naht()` (Pfeillinie, Volllinie, Strichlinie, Gabel, ringsum, Baustelle, Gegenlage, Wurzel), `symbol()` mit 19 Grundsymbolen, `tstoss`, `hvNaht`, `kehlnaht`, `unterbrochen`, `gabelBild`, `symbolTafel`.
+
+## Wälzlager darstellen und auswählen (04.12.2026, PLAN A3)
+- Im Kapitel `maschinen/lagerarten` zwei neue Karten: «Wälzlager darstellen (S. 124)» und «Wälzlager auswählen (S. 280)», Aufgaben la22–la36 (`aufgaben-buch.ts`, Bilder `sinnbild.ts`).
+- S. 124 (DIN ISO 8826): Sinnbild lesen, Sinnbild wählen (A–D), Elemente, Anzahl Reihen, Darstellungsart, Fehler finden, Problem → Element, Vorderansicht.
+- S. 280: Einteilung nach Belastungsart, Anwendung → Lager, Eignung ablesen, Auswahl nach Anforderung (Profil eindeutig, Test `waelzlager-buch.test.ts`), Innen-Ø, Fehler finden, Kugel-/Rollenlager.
+- Tabellenwerte genau aus dem Foto (12 Zeilen). Legende unten abgeschnitten: nur ● ◕ ◑ benannt (siehe VERBESSERUNGEN).
