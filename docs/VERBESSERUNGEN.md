@@ -5,6 +5,13 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+- [ ] **Tabellenbuch-Seiten vom 04.12. einbauen** (L, 04.12.): Fotos im privaten Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (Inhaltsliste in `INHALT.md`). Daraus:
+  - [ ] **Neues Kapitel «Schweissnähte»** (S. 127–130, ISO 2553): Pfeillinie, Bezugs-Volllinie, Bezugs-Strichlinie, Gabel, Pfeilseite/Gegenseite, Grundsymbole, Zusatzsymbole, Bemassung a/z, unterbrochene Nähte. Deckt auch «Kap. 8 Schweissnahtangaben» aus STAND_zeichnung ab.
+  - [ ] **Klebe-, Falz-, Druckfügeverbindungen** (S. 130, ISO 15785): als Nachschlagen-Eintrag.
+  - [ ] **Zahnräder darstellen** (S. 122–123, ISO 2203, DIN 3966): Zeichnungstechnik; Bemassung am Radkörper, Verzahnungsqualität. Getriebe-Sinnbilder in `core/draw/getriebe.ts` damit vergleichen.
+  - [ ] **Wälzlager darstellen und auswählen** (S. 124, S. 280, ISO 8826): vereinfacht / detailliert vereinfacht; Lagerwahl nach Belastungsart ins Kapitel «Lager».
+  - [ ] **Gewinde, Schraubenverbindungen, Sicherungsringe, Federn, Keilwellen darstellen** (S. 121, 126): in «Gewinde» bzw. «Normteile»; Näherungen h1 ≈ 0,7·d usw.
+  - [ ] **Normteile mit Buchtabellen** (S. 287, 288): Sicherungsring DIN 471/472, RWDR DIN 3760, O-Ring ISO 3601 – Bezeichnung lesen, Einbaumasse aus Tabelle (Klausur mit Tabellenbuch).
 - [ ] **Form und Lage: Zeichnungen am Handy klein** (M, 03.12.): Die übernommenen A4-Blätter (fz1–fz14, `core/draw/alt.ts`) haben am Handy nur etwa 4–5 px Schrift. Lupe hilft. Besser: Blätter neu im Stil der GPS-Werkstatt (`Zeichnung`-Klasse) mit Schrift ≥ 14 px zeichnen, Schriftfeld weglassen.
 - [ ] **Antworten in fz1–fz14 gleich lang machen** (S, 03.12.): Aus dem alten Trainer übernommen. Die richtige Antwort ist dort oft die längste (Regel Elias 24.11.).
 - [ ] **Tabellenbilder: Schrift klein** (S, 03.12.): `bestaendigkeit` (Korrosion k19/k20) und `tabelle` (Vergüten v8/v10) haben am Handy etwa 6 px. Spaltenköpfe kürzen, Schrift 15 px.
