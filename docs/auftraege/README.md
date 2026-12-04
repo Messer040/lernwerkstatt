@@ -13,3 +13,11 @@ Ablauf kurz:
 |---|---|---|
 | 001 | Tabellenbild Korrosion: Schrift grösser | offen |
 | 002 | Tabellenbild Vergüten: Schrift grösser | offen |
+| 003 | Buchwerte-Helfer `buch` in den Kern | offen |
+| 004 | Halo-Schriftrand als Baustein | offen |
+| 005 | Antworten fz1–fz14 gleich lang | offen |
+| 006 | Lernkarten: «hilfreich» anzeigen | offen |
+| 007 | Zwei Beschriftungen verschieben | offen |
+| 008 | Genauere Bildtitel (pro Kapitel) | offen, wiederholbar |
+
+Reihenfolge-Tipp: 001, 002, 004, 003 sind am einfachsten. 005 braucht mehr Sprachgefühl. 008 ist Fleissarbeit für viele Runden.
