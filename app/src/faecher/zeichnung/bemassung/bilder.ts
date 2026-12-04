@@ -303,3 +303,115 @@ export function fehlerBild(reihe: number[], falsch: Set<'radius' | 'durchm' | 'a
   ids.forEach((id, i) => nummer(s, nr[id][0], nr[id][1], reihe[i] + 1));
   return s;
 }
+
+// ---------- Konturpunkte (Übergangspunkte für die Konturerstellung) ----------
+/** Ecke oben rechts: Fase c × 45° oder Radius R. */
+export type Ecke = { fase: number } | { R: number };
+/** Punkt in mm (Nullpunkt unten links) mit Name; `tab` = Werte für die Tabelle ('?' erlaubt). */
+export type KPunkt = { n: string; x: number; y: number; tab?: [string, string] };
+
+/** Rechteckplatte mit Fase oder Radius oben rechts, markierten Konturpunkten und Koordinatentabelle. */
+export function konturEcke(B: number, H: number, ecke: Ecke, punkte: KPunkt[], o: { mitte?: boolean; hilfe?: boolean; ohneR?: boolean } = {}): S {
+  const nTab = punkte.filter((p) => p.tab).length + 1;
+  const s = blatt(270 + 80 + nTab * 34 + 10, 'Konturpunkte an der Ecke');
+  const k = Math.min(5, 340 / B, 210 / H), x0 = 80, y0 = 270;
+  const X = (x: number) => x0 + x * k, Y = (y: number) => y0 - y * k;
+  const fase = 'fase' in ecke;
+  const c = fase ? ecke.fase : ecke.R;
+  const d = fase
+    ? `M${X(0)},${Y(0)} L${X(B)},${Y(0)} L${X(B)},${Y(H - c)} L${X(B - c)},${Y(H)} L${X(0)},${Y(H)} Z`
+    : `M${X(0)},${Y(0)} L${X(B)},${Y(0)} L${X(B)},${Y(H - c)} A${c * k} ${c * k} 0 0 0 ${X(B - c)},${Y(H)} L${X(0)},${Y(H)} Z`;
+  s.append(el('path', { d, fill: FUELL, stroke: C.INK, 'stroke-width': KANTE, 'stroke-linejoin': 'round' }));
+  // Nullpunkt
+  s.append(el('circle', { cx: X(0), cy: Y(0), r: 8, fill: '#fff', stroke: C.INK, 'stroke-width': DUENN }));
+  linie(s, X(0) - 8, Y(0), X(0) + 8, Y(0)); linie(s, X(0), Y(0) - 8, X(0), Y(0) + 8);
+  txt(s, X(0) + 14, Y(0) - 12, 'Nullpunkt', { 'font-size': 18, fill: C.GRAU });
+  // Aussenmasse
+  massW(s, X(0), X(B), y0 + 44, String(B), y0);
+  massS(s, Y(H), Y(0), x0 - 44, String(H), x0);
+  // Fase oder Radius beschriften
+  if (fase) {
+    const mx = X(B - c / 2), my = Y(H - c / 2);
+    linie(s, mx, my, mx + 34, my - 34);
+    linie(s, mx + 34, my - 34, mx + 120, my - 34);
+    zahl(s, mx + 77, my - 40, `${fmtK(c)} × 45°`);
+  } else {
+    // Hinweislinie unter 65° (nicht 45°: dort liegt in bm20 der Punkt P3)
+    const cx = X(B - c), cy = Y(H - c), r = c * k, ux = Math.cos(rad65), uy = Math.sin(rad65);
+    const ex = cx + r * ux, ey = cy - r * uy;
+    linie(s, cx, cy, ex, ey, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
+    linie(s, ex, ey, ex + 26 * ux, ey - 26 * uy);
+    zahl(s, ex + 26 * ux + 4, ey - 26 * uy - 6, o.ohneR ? 'R?' : `R${fmtK(c)}`, { 'text-anchor': 'start', ...(o.ohneR ? { fill: C.V, 'font-weight': 700 } : {}) });
+    if (o.mitte) { mitte(s, cx - 22, cy, cx + 22, cy); mitte(s, cx, cy - 22, cx, cy + 22); }
+  }
+  // Hilfslinien für die Lösung: Abstände c von den Aussenkanten
+  if (o.hilfe) {
+    const st = { 'stroke-dasharray': '6 4' };
+    linie(s, X(B - c), Y(H), X(B - c), Y(0), 1.4, C.L, st);
+    linie(s, X(0), Y(H - c), X(B), Y(H - c), 1.4, C.L, st);
+  }
+  // Punkte
+  punkte.forEach((p) => {
+    const px = X(p.x), py = Y(p.y);
+    s.append(el('circle', { cx: px, cy: py, r: 6, fill: C.V, stroke: '#fff', 'stroke-width': 1.5 }));
+    const rechts = p.x >= B - 0.01, oben = p.y >= H - 0.01;
+    // Punkt auf keiner Kante (Bogenmitte, Mittelpunkt M)
+    const frei = !rechts && !oben;
+    const bogen = frei && p.n !== 'M'; // Punkt auf dem Bogen: Name aussen rechts oben (dort ist frei)
+    txt(s, px + (rechts || bogen ? 10 : -10), py + (oben || bogen ? -10 : frei ? 22 : 6), p.n, { 'font-size': 19, fill: C.V, 'font-weight': 700, 'text-anchor': rechts || bogen ? 'start' : 'end' });
+  });
+  // Koordinatentabelle unter dem Teil (so bleibt das Bild schmal und am Handy gross)
+  const zeilen = [['Pos.', 'X', 'Y'], ...punkte.filter((p) => p.tab).map((p) => [p.n, p.tab![0], p.tab![1]])];
+  const tx = x0 + 40, ty = y0 + 80, bw = 76;
+  zeilen.forEach((z, r) => z.forEach((t, cc) => {
+    s.append(el('rect', { x: tx + cc * bw, y: ty + r * 34, width: bw, height: 34, fill: r ? '#fff' : '#eef2f7', stroke: C.INK, 'stroke-width': 1 }));
+    txt(s, tx + cc * bw + bw / 2, ty + r * 34 + 24, t, { 'text-anchor': 'middle', 'font-size': 20, fill: r && cc ? (t === '?' ? C.V : C.L) : C.INK, 'font-weight': t === '?' ? 700 : 400 });
+  }));
+  return s;
+}
+const rad65 = (65 * Math.PI) / 180;
+const fmtK = (v: number) => String(v).replace('.', ',');
+
+/** Hebel: Nabe R1 (Mitte im Nullpunkt) und Auge R2 im Abstand L, verbunden mit Tangenten. T1, T2 = obere Übergangspunkte. */
+export function hebelKontur(R1: number, R2: number, L: number, loesung = false): S {
+  const s = blatt(340, 'Hebel mit Tangenten');
+  const k = Math.min(3, 440 / (L + R1 + R2)), cx1 = 90 + R1 * k, cx2 = cx1 + L * k, cy = 150;
+  const sb = (R1 - R2) / L, cb = Math.sqrt(1 - sb * sb);
+  const r1 = R1 * k, r2 = R2 * k;
+  const T1 = [cx1 + r1 * sb, cy - r1 * cb], T2 = [cx2 + r2 * sb, cy - r2 * cb];
+  const U1 = [cx1 + r1 * sb, cy + r1 * cb], U2 = [cx2 + r2 * sb, cy + r2 * cb];
+  s.append(el('path', {
+    d: `M${T1} L${T2} A${r2} ${r2} 0 0 1 ${U2} L${U1} A${r1} ${r1} 0 1 1 ${T1} Z`,
+    fill: FUELL, stroke: C.INK, 'stroke-width': KANTE, 'stroke-linejoin': 'round',
+  }));
+  kreis(s, cx1, cy, r1 * 0.5); kreis(s, cx2, cy, r2 * 0.5);
+  mitte(s, cx1 - r1 - 14, cy, cx2 + r2 + 14, cy);
+  mitte(s, cx1, cy - r1 - 14, cx1, cy + r1 + 14); mitte(s, cx2, cy - r2 - 14, cx2, cy + r2 + 14);
+  // Masse: L unten, Radien mit Hinweislinie
+  massW(s, cx1, cx2, cy + r1 + 50, String(L), cy + r1 + 14, cy + r2 + 14);
+  // Radien: Pfeil von der Mitte zum Bogen, Zahl ausserhalb der Kontur
+  const rad = (cx: number, r: number, t: string, wink: number, links: boolean) => {
+    const ex = cx + r * Math.cos(wink), ey = cy + r * Math.sin(wink);
+    linie(s, cx, cy, ex, ey, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
+    linie(s, ex, ey, ex + 18 * Math.cos(wink), ey + 18 * Math.sin(wink));
+    zahl(s, ex + 22 * Math.cos(wink) + (links ? -2 : 2), ey + 22 * Math.sin(wink) + 16, t, { 'text-anchor': links ? 'end' : 'start' });
+  };
+  rad(cx1, r1, `R${R1}`, Math.PI * 0.75, true);
+  rad(cx2, r2, `R${R2}`, Math.PI * 0.3, false);
+  txt(s, cx1 + 6, cy - 8, '0/0', { 'font-size': 16, fill: C.GRAU });
+  if (loesung) {
+    const st = { 'stroke-dasharray': '6 4' };
+    linie(s, cx1, cy, T1[0], T1[1], 1.8, C.L, st);
+    linie(s, cx2, cy, T2[0], T2[1], 1.8, C.L, st);
+    // Winkel β zwischen Senkrechter und Radius
+    const rb = Math.min(r1 * 0.7, 44);
+    s.append(el('path', { d: `M${cx1},${cy - rb} A${rb} ${rb} 0 0 1 ${cx1 + rb * sb},${cy - rb * cb}`, fill: 'none', stroke: C.L, 'stroke-width': 1.6 }));
+    txt(s, cx1 + 4, cy - rb - 8, 'β', { 'font-size': 19, fill: C.L, 'font-weight': 700 });
+  }
+  [[T1, 'T1'], [T2, 'T2']].forEach(([p, n]) => {
+    const [px, py] = p as number[];
+    s.append(el('circle', { cx: px, cy: py, r: 6, fill: C.V, stroke: '#fff', 'stroke-width': 1.5 }));
+    txt(s, px + 8, py - 12, n as string, { 'font-size': 19, fill: C.V, 'font-weight': 700 });
+  });
+  return s;
+}

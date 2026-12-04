@@ -502,6 +502,11 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     bm12: ['ΔX = X_2 − X_1', 'ΔY = Y_2 − Y_1', 'a = √(ΔX² + ΔY²)'],
     bm13: ['a′ = a − t − R', 'Bogen = (R + t : 2) · π : 2', 'L = a′ + b′ + Bogen'],
     bm16: ['L = a′ + b′ + Bogen', 'Fehler = (a + b) − L'],
+    bm17: ['X_1 = B − c', 'Y_1 = H', 'X_2 = B', 'Y_2 = H − c'],
+    bm18: ['X_M = B − R', 'Y_M = H − R', 'X_1 = X_M', 'Y_2 = Y_M'],
+    bm19: ['R = X_2 − X_1', 'X_M = X_1', 'Y_M = Y_2'],
+    bm20: ['X_3 = X_M + R · cos 45°', 'Y_3 = Y_M + R · sin 45°'],
+    bm21: ['sin β = (R_1 − R_2) : L', 'X_T1 = R_1 · sin β', 'Y_T1 = R_1 · cos β', 'X_T2 = L + R_2 · sin β', 'Y_T2 = R_2 · cos β'],
   },
   'zeichnung/bezuege': {
     b8: ['Freiheitsgrade = 3 + 2 + 1 = 6'],
