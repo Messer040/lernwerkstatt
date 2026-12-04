@@ -67,7 +67,9 @@ Nicht ändern: <was tabu ist>
 Fertig, wenn: npm test grün; <prüfbare Bedingung>
 ```
 
-## Erste Aufträge (Kandidaten)
-- Tabellenbilder: Schrift von etwa 6 px auf 15 px (`bestaendigkeit` Korrosion k19/k20, `tabelle` Vergüten v8/v10).
+## Aufträge
+GitHub-Issues gehen aus dieser Sitzung nicht (keine API). Darum liegen die Aufträge als Dateien in `docs/auftraege/` (Liste im README dort). Später können sie zu Issues werden.
+
+## Weitere Kandidaten
 - Antworten in fz1–fz14 gleich lang machen (Regel aus CLAUDE.md «Regel für Antworten»).
 - Weitere S-Punkte aus `docs/VERBESSERUNGEN.md`, die nur Text oder Grössen ändern.
