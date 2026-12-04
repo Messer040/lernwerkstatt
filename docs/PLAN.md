@@ -24,7 +24,7 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 |---|---|---|
 | B1 | Tabellenbilder Korrosion/Vergüten: Schrift grösser | erledigt 04.12. |
 | B2 | Knopfzeile am Handy überlappt (Tipp / Bild-Erklärung schliessen) | erledigt 04.12. |
-| B3 | Bilder am Handy: Schrift unter 9 px, die schlimmsten zuerst (Teil 1 erledigt 04.12., Rest siehe VERBESSERUNGEN) | Teil 2 in Arbeit (05.12., ohne Normteile): Beschleunigung, Reibung, Kette, Relais, Masche, Stückliste |
+| B3 | Bilder am Handy: Schrift unter 9 px, die schlimmsten zuerst (Teil 1 erledigt 04.12., Rest siehe VERBESSERUNGEN) | Teil 2 erledigt 05.12. (Beschleunigung, Reibung, Kette, Relais, Masche, Stückliste: 44 → 14 Bilder unter 9 px); Rest offen, siehe VERBESSERUNGEN |
 | B4 | Form und Lage fz1–fz14: Blätter am Handy zu klein | erledigt 04.12. (Schrift 4–5 px → 7–12 px; Rest siehe VERBESSERUNGEN) |
 | B5 | Antworten fz1–fz14 gleich lang | erledigt 05.12. |
 | B6 | Kleine Beschriftungen: Schubkarre F_G, Parallelschaltung p20 | erledigt 04.12. |

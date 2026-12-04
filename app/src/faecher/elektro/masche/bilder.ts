@@ -24,7 +24,7 @@ const X1 = 260, X2 = 400, X3 = 330;
 
 function widerstand(s: SVGSVGElement, cx: number, y: number, name: string) {
   s.append(el('rect', { x: cx - 30, y: y - 13, width: 60, height: 26, rx: 3, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
-  txt(s, cx, y + 5, name, { 'text-anchor': 'middle', 'font-weight': 600 });
+  txt(s, cx, y + 6, name, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 18 });
 }
 
 function quelle(s: SVGSVGElement, x: number) {
@@ -41,7 +41,7 @@ export function schaltung(p: Schalt, titel = 'Masche mit Quellen und Widerständ
   const s = blatt(300, titel);
   const zwei = p.u02 !== undefined;
   const draht = { 'stroke-width': 1.8 };
-  const klein = { 'font-size': 14 };
+  const klein = { 'font-size': 18 };
 
   // Leitungen (enden an den Bauteilkanten)
   line(s, XL, YT, X1 - 30, YT, draht);
@@ -69,8 +69,8 @@ export function schaltung(p: Schalt, titel = 'Masche mit Quellen und Widerständ
   quelle(s, XL);
   erzeugerPfeil(s, XL - 42, true);
   txt(s, XL - 52, YM + 5, p.u01, { 'text-anchor': 'end', fill: C.L, 'font-weight': 600, ...klein });
-  txt(s, XL + 44, YM - 12, '+', { 'text-anchor': 'middle' });
-  txt(s, XL + 44, YM + 22, '−', { 'text-anchor': 'middle' });
+  txt(s, XL + 44, YM - 12, '+', { 'text-anchor': 'middle', 'font-size': 20 });
+  txt(s, XL + 44, YM + 22, '−', { 'text-anchor': 'middle', 'font-size': 20 });
 
   if (zwei) {
     const g = p.gleich !== false;
@@ -78,11 +78,11 @@ export function schaltung(p: Schalt, titel = 'Masche mit Quellen und Widerständ
     // gleich: rechts nach unten (im Uhrzeigersinn), entgegen: rechts nach oben
     erzeugerPfeil(s, XR + 42, !g);
     txt(s, XR + 52, YM + 5, p.u02!, { fill: C.L, 'font-weight': 600, ...klein });
-    txt(s, XR - 44, YM - 12, g ? '−' : '+', { 'text-anchor': 'middle' });
-    txt(s, XR - 44, YM + 22, g ? '+' : '−', { 'text-anchor': 'middle' });
+    txt(s, XR - 44, YM - 12, g ? '−' : '+', { 'text-anchor': 'middle', 'font-size': 20 });
+    txt(s, XR - 44, YM + 22, g ? '+' : '−', { 'text-anchor': 'middle', 'font-size': 20 });
   }
 
-  txt(s, 330, YM + 5, 'Umlaufrichtung M ↻', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 13 });
+  txt(s, 330, YM + 5, 'Umlaufrichtung M ↻', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 17 });
 
   if (p.strom) {
     line(s, X1, YB + 32, X1 - 80, YB + 32, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });

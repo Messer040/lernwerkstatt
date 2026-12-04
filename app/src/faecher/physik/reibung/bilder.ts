@@ -1,17 +1,22 @@
 // Bauteilbilder für das Kapitel Reibung.
-import {
-  C, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, mittellinie, moment, ref, txt,
-} from '../../../core/draw/svg';
+import { C, blatt, boden, bolzen, el, geschw as geschw0, kiste, kraft as kraft0, line, massH, massV, mittellinie, moment, ref, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
+
+// Pfeil-Beschriftung grösser für das Handy (Schrift 18 statt 15)
+type Attrs = Record<string, string | number>;
+const kraft = (s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number, label?: string, lx = 0, ly = 0, o: Attrs = {}) =>
+  kraft0(s, x1, y1, x2, y2, label, lx, ly, { 'font-size': 18, ...o });
+const geschw = (s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number, label?: string, lx = 0, ly = 0, o: Attrs = {}) =>
+  geschw0(s, x1, y1, x2, y2, label, lx, ly, { 'font-size': 18, ...o });
 
 type S = SVGSVGElement;
 const rad = (d: number) => (d * Math.PI) / 180;
 const gl = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
-  txt(s, x, y, t, { fill: C.M, 'font-weight': 600, 'font-size': 14, ...o });
+  txt(s, x, y, t, { fill: C.M, 'font-weight': 600, 'font-size': 18, ...o });
 const kl = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
-  txt(s, x, y, t, { 'font-size': 13, ...o });
+  txt(s, x, y, t, { 'font-size': 17, ...o });
 const kt = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
-  txt(s, x, y, t, { fill: C.F, 'font-weight': 600, 'font-size': 13, ...o });
+  txt(s, x, y, t, { fill: C.F, 'font-weight': 600, 'font-size': 17, ...o });
 const schiene = (s: S, x1: number, x2: number, y: number) =>
   s.append(el('rect', { x: x1, y, width: x2 - x1, height: 12, fill: C.GESTELL, stroke: '#555' }));
 
@@ -25,12 +30,12 @@ export function kisteBoden(o: { m?: string; F?: string; Flen?: number; FG?: stri
   const s = blatt(280, 'Kiste auf dem Boden');
   boden(s, 120, 200, 400, 14);
   kiste(s, 240, 130, 110, 70);
-  if (o.m) txt(s, 295, 122, o.m, { 'text-anchor': 'middle', 'font-size': 14 });
+  if (o.m) txt(s, 295, 122, o.m, { 'text-anchor': 'middle', 'font-size': 18 });
   if (o.F) kraft(s, 350, 165, 350 + (o.Flen ?? 95), 165, o.F, 358, 155);
   if (o.FG) kraft(s, 295, 160, 295, 250, o.FG, 303, 246);
   if (o.FN) kraft(s, 262, 262, 262, 203, o.FN, 254, 256, { 'text-anchor': 'end' });
   if (o.FR) kraft(s, 238, 194, 238 - (o.Rlen ?? 75), 194, o.FR, 236, 182, { 'text-anchor': 'end' });
-  if (o.mu) txt(s, 410, 235, o.mu, { 'font-size': 14 });
+  if (o.mu) txt(s, 410, 235, o.mu, { 'font-size': 18 });
   return s;
 }
 
@@ -42,8 +47,8 @@ export function klemm(p: { FN: number }, o: { F?: string } = {}) {
   kraft(s, 95, 152, 183, 152, `F_N = ${p.FN} N`, 60, 140);
   kraft(s, 545, 152, 457, 152, `F_N = ${p.FN} N`, 470, 140);
   kraft(s, 320, 103, 320, 35, o.F ?? 'F = ?', 330, 50);
-  kraft(s, 243, 120, 243, 180, 'F_R', 249, 196, { 'font-size': 13 });
-  kraft(s, 397, 120, 397, 180, 'F_R', 372, 196, { 'font-size': 13 });
+  kraft(s, 243, 120, 243, 180, 'F_R', 249, 196, { 'font-size': 17 });
+  kraft(s, 397, 120, 397, 180, 'F_R', 372, 196, { 'font-size': 17 });
   kl(s, 320, 160, 'Werkstück', { 'text-anchor': 'middle' });
   kl(s, 210, 245, 'Backe', { 'text-anchor': 'middle' });
   kl(s, 430, 245, 'Backe', { 'text-anchor': 'middle' });
@@ -61,7 +66,7 @@ export function bremse(p: { FN: number; d: number }, o: { FR?: string; M?: strin
   kraft(s, cx, 18, cx, cy - r - 24, `F_N = ${p.FN} N`, cx + 10, 34);
   kraft(s, cx - 8, cy - r + 13, cx - 88, cy - r + 13, o.FR ?? 'F_R = ?', cx - 96, cy - r + 19, { 'text-anchor': 'end' });
   moment(s, cx, cy, 34, true);
-  gl(s, cx, cy + 56, o.M ?? 'M = ?', { 'text-anchor': 'middle', 'font-size': 15 });
+  gl(s, cx, cy + 56, o.M ?? 'M = ?', { 'text-anchor': 'middle', 'font-size': 18 });
   kl(s, cx + r + 10, cy + 4, 'Drehrichtung', { fill: C.M });
   massV(s, cy - r, cy + r, cx - r - 70, `d = ${p.d}`, cx - 4);
   return s;
@@ -85,21 +90,22 @@ export function ebene(
       kt(s, c[0] - n[0] * o.comp[1] + 12, c[1] - n[1] * o.comp[1] + 8, o.FN ?? 'F_N');
     }
   }
-  kraft(s, c[0], c[1], c[0], c[1] + 78, o.FG ?? 'F_G', c[0] - 9, c[1] + 72, { 'text-anchor': 'end' });
+  // F_G-Beschriftung unter der Pfeilspitze (mit weissem Rand), damit sie F_R und F_H nicht trifft
+  kraft(s, c[0], c[1], c[0], c[1] + 78, o.FG ?? 'F_G', c[0], c[1] + 100, { 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' });
   if (o.F) kraft(s, c[0] + u[0] * 34, c[1] + u[1] * 34, c[0] + u[0] * 112, c[1] + u[1] * 112, o.F, c[0] + u[0] * 112 - 4, c[1] + u[1] * 112 - 12, { 'text-anchor': 'end' });
-  if (o.FR) kraft(s, M[0] - u[0] * 36 + n[0] * 4, M[1] - u[1] * 36 + n[1] * 4, M[0] - u[0] * 96 + n[0] * 4, M[1] - u[1] * 96 + n[1] * 4, o.FR, M[0] - u[0] * 96 - 8, M[1] - u[1] * 96 - 10, { 'text-anchor': 'end', 'font-size': 13 });
+  if (o.FR) kraft(s, M[0] - u[0] * 36 + n[0] * 4, M[1] - u[1] * 36 + n[1] * 4, M[0] - u[0] * 96 + n[0] * 4, M[1] - u[1] * 96 + n[1] * 4, o.FR, M[0] - u[0] * 96 - 8, M[1] - u[1] * 96 - 10, { 'text-anchor': 'end', 'font-size': 17 });
   if (o.h) massV(s, T[1], 262, B[0] + 34, o.h, B[0]);
   if (o.l) {
     const q = [A[0] + bw * 0.82 - n[0] * 14, 262 - bh * 0.82 - n[1] * 14];
     s.append(el('rect', { x: q[0] - 34, y: q[1] - 13, width: 68, height: 18, rx: 3, fill: '#e6e7ea', transform: `rotate(${deg} ${q[0]} ${q[1]})` }));
-    txt(s, q[0], q[1], o.l, { fill: C.L, 'text-anchor': 'middle', 'font-size': 14, transform: `rotate(${deg} ${q[0]} ${q[1]})` });
+    txt(s, q[0], q[1], o.l, { fill: C.L, 'text-anchor': 'middle', 'font-size': 18, transform: `rotate(${deg} ${q[0]} ${q[1]})` });
   }
   if (o.al) {
     s.append(el('path', { d: `M${A[0] + 62},262 A62,62 0 0 0 ${A[0] + 62 * Math.cos(a)},${262 - 62 * Math.sin(a)}`, fill: 'none', stroke: C.INK }));
     kl(s, A[0] + 70, 256, o.al);
   }
-  if (o.m) txt(s, 30, 40, o.m, { 'font-size': 14 });
-  if (o.mu) txt(s, 30, 62, o.mu, { 'font-size': 14 });
+  if (o.m) txt(s, 30, 40, o.m, { 'font-size': 18 });
+  if (o.mu) txt(s, 30, 62, o.mu, { 'font-size': 18 });
   return s;
 }
 
@@ -112,11 +118,11 @@ export function palette(p: { FG: number }, o: { FG?: string; F?: string; mu: str
   s.append(el('rect', { x: 230, y: y - 46, width: 180, height: 46, rx: 3, ...HOLZ }));
   kl(s, 320, y - 18, 'Werkstück', { 'text-anchor': 'middle' });
   kraft(s, 320, y - 120, 320, y - 50, o.FG ?? `F_G = ${p.FG} N`, 330, y - 100);
-  kraft(s, 120, y + 14, 196, y + 14, o.F ?? 'F = ?', 120, y + 6, { 'font-size': 14 });
+  kraft(s, 120, y + 14, 196, y + 14, o.F ?? 'F = ?', 120, y + 6, { 'font-size': 18 });
   kraft(s, 450, y + 20, 520, y + 20);
-  kt(s, 526, y + 24, 'F_R', { 'font-size': 15 });
+  kt(s, 526, y + 24, 'F_R', { 'font-size': 18 });
   geschw(s, 250, y - 70, 180, y - 70, 'v', 170, y - 76, { 'text-anchor': 'end' });
-  txt(s, 30, 30, o.mu, { 'font-size': 14 });
+  txt(s, 30, 30, o.mu, { 'font-size': 18 });
   return s;
 }
 
@@ -127,17 +133,17 @@ export function rutschkupplung(p: { FN: number; d: number; mu: number }, o: { FN
   mittellinie(s, 40, cy, 600, cy);
   [260, 400].forEach((x) => s.append(el('rect', { x: x - 6, y: cy - 90, width: 12, height: 60, ...GRAU })));
   s.append(el('rect', { x: 300, y: cy - 120, width: 60, height: 90, fill: C.STAHL, stroke: C.STAHLRAND }));
-  kl(s, 330, cy - 128, 'Kettenrad', { 'text-anchor': 'middle', 'font-size': 12 });
+  kl(s, 330, cy - 128, 'Kettenrad', { 'text-anchor': 'middle', 'font-size': 16 });
   [290, 360].forEach((x) => s.append(el('rect', { x, y: cy - 100, width: 10, height: 62, fill: C.HOLZ, stroke: '#8a6a3a' })));
   for (let i = 0; i < 4; i++) s.append(el('path', { d: `M${226 + i * 8},${cy - 88} l6,10 l-6,10 l6,10 l-6,10 l6,10`, fill: 'none', stroke: '#555', 'stroke-width': 1.5 }));
-  kl(s, 220, cy - 50, 'Tellerfedern', { 'text-anchor': 'end', 'font-size': 12 });
+  kl(s, 220, cy - 50, 'Tellerfedern', { 'text-anchor': 'end', 'font-size': 16 });
   kraft(s, 240, cy - 70, 284, cy - 70);
   kraft(s, 420, cy - 70, 376, cy - 70);
   kt(s, 426, cy - 66, o.FN ?? `F_N = ${fmt(p.FN)} kN`);
   massV(s, cy - 95, cy + 95, 600, o.d ?? `ø${p.d}`, 370);
   [290, 360].forEach((x) => s.append(el('rect', { x, y: cy + 38, width: 10, height: 57, fill: C.HOLZ, stroke: '#8a6a3a', opacity: 0.6 })));
-  kl(s, 330, cy + 120, '2 Reibflächen (Kupplungsbeläge)', { 'text-anchor': 'middle', 'font-size': 12 });
-  txt(s, 30, 30, `μ = ${fmt(p.mu)}`, { 'font-size': 14 });
+  kl(s, 330, cy + 120, '2 Reibflächen (Kupplungsbeläge)', { 'text-anchor': 'middle', 'font-size': 16 });
+  txt(s, 30, 30, `μ = ${fmt(p.mu)}`, { 'font-size': 18 });
   return s;
 }
 
@@ -151,9 +157,9 @@ export function laufrad(p: { d: number; FN: number; f: number }, o: { FN?: strin
   bolzen(s, cx, cy);
   kraft(s, cx, 8, cx, cy - 6, o.FN ?? `F_N = ${p.FN} kN`, cx + 10, 28);
   kraft(s, cx + 20, cy + r - 4, cx + 90, cy + r - 4);
-  kt(s, cx + 96, cy + r - 8, o.FR ?? 'F_R = ?', { 'font-size': 15 });
+  kt(s, cx + 96, cy + r - 8, o.FR ?? 'F_R = ?', { 'font-size': 18 });
   massV(s, cy, cy + r, cx - r - 30, `r = ${p.d / 2}`, cx);
-  txt(s, 30, 30, `f = ${fmt(p.f)} mm`, { 'font-size': 14 });
+  txt(s, 30, 30, `f = ${fmt(p.f)} mm`, { 'font-size': 18 });
   return s;
 }
 
@@ -169,12 +175,12 @@ export function luefter(p: { FN: number; d: number; mu: number }) {
     s.append(el('rect', { x: 240, y, width: 46, height: 40, fill: '#fff', stroke: '#c62828' }));
     for (let i = 0; i < 4; i++) line(s, 244, y + 6 + i * 9, 282, y + 6 + i * 9, { stroke: '#c62828' });
   });
-  kl(s, 200, cy - 120, 'Ringmagnet', { 'text-anchor': 'end', 'font-size': 12 });
-  kraft(s, 400, cy - 90, 326, cy - 90, `F_N = ${p.FN} N`, 404, cy - 98, { 'font-size': 13 });
+  kl(s, 200, cy - 120, 'Ringmagnet', { 'text-anchor': 'end', 'font-size': 16 });
+  kraft(s, 400, cy - 90, 326, cy - 90, `F_N = ${p.FN} N`, 404, cy - 98, { 'font-size': 17 });
   massV(s, cy - 90, cy + 90, 560, `ø${p.d}`, 330);
-  kl(s, 330, cy + 134, 'Kupplungsbelag (1 Reibfläche)', { 'text-anchor': 'middle', 'font-size': 12 });
-  kl(s, 520, cy + 50, 'Lüfterwelle', { 'font-size': 12 });
-  txt(s, 30, 30, `μ = ${fmt(p.mu)}`, { 'font-size': 14 });
+  kl(s, 330, cy + 134, 'Kupplungsbelag (1 Reibfläche)', { 'text-anchor': 'middle', 'font-size': 16 });
+  kl(s, 520, cy + 50, 'Lüfterwelle', { 'font-size': 16 });
+  txt(s, 30, 30, `μ = ${fmt(p.mu)}`, { 'font-size': 18 });
   return s;
 }
 
@@ -194,7 +200,7 @@ export function schlitten(p: { FG: number; a: number; b: number }, o: { FA?: str
   kraft(s, xB, y + 110, xB, y + 14, o.FB ?? 'F_B = ?', xB + 10, y + 100);
   massH(s, xA, xF, y - 98, `${p.a}`, y - 80);
   massH(s, xF, xB, y - 98, `${p.b}`, y - 80);
-  kl(s, 600, y + 80, 'Wälzkörper', { 'text-anchor': 'end', 'font-size': 12 });
+  kl(s, 600, y + 80, 'Wälzkörper', { 'text-anchor': 'end', 'font-size': 16 });
   return s;
 }
 
@@ -202,7 +208,7 @@ export function schlitten(p: { FG: number; a: number; b: number }, o: { FA?: str
 export function schweiss(p: { d: number; FN: number; f: number }, o: { M?: string } = {}) {
   const s = blatt(300, 'Rollennaht-Schweissmaschine'), cx = 300, r = (p.d / 2) * 0.8, y = 150;
   s.append(el('rect', { x: 90, y: y - 4, width: 440, height: 8, fill: C.STAHL, stroke: C.STAHLRAND }));
-  kl(s, 540, y + 22, 'Blechstreifen', { 'text-anchor': 'end', 'font-size': 12 });
+  kl(s, 540, y + 22, 'Blechstreifen', { 'text-anchor': 'end', 'font-size': 16 });
   [y - 4 - r, y + 4 + r].forEach((cyy) => {
     s.append(el('circle', { cx, cy: cyy, r, ...HOLZ, 'stroke-width': 1.5 }));
     bolzen(s, cx, cyy);
@@ -214,7 +220,7 @@ export function schweiss(p: { d: number; FN: number; f: number }, o: { M?: strin
   moment(s, cx, y + 4 + r, 22, true);
   gl(s, cx + r + 10, y + 4 + r + 6, o.M ?? 'M = ?');
   massH(s, cx - r, cx + r, 292, `ø${p.d}`, y + 4 + r);
-  txt(s, 30, 30, `f = ${fmt(p.f)} cm`, { 'font-size': 14 });
+  txt(s, 30, 30, `f = ${fmt(p.f)} cm`, { 'font-size': 18 });
   return s;
 }
 
@@ -234,7 +240,7 @@ export function schraubenverbindung(p: { F: number; mu: number; n: number }, o: 
   kt(s, 30, y + 50, `F = ${fmt(p.F)} kN`);
   kraft(s, 550, y - 15, 610, y - 15);
   kt(s, 610, y - 30, `F = ${fmt(p.F)} kN`, { 'text-anchor': 'end' });
-  txt(s, 30, 30, `μ = ${fmt(p.mu)}, ${p.n} Schrauben, 1 Reibfläche`, { 'font-size': 14 });
+  txt(s, 30, 30, `μ = ${fmt(p.mu)}, ${p.n} Schrauben, 1 Reibfläche`, { 'font-size': 18 });
   return s;
 }
 
@@ -254,8 +260,8 @@ export function getriebewelle(
   });
   kraft(s, x1, y - 150, x1, y - 94, `F_1 = ${fmt(p.F1)} kN`, x1 + 8, y - 136);
   kraft(s, x2, y - 130, x2, y - 74, `F_2 = ${fmt(p.F2)} kN`, x2 + 8, y - 116);
-  kraft(s, xA, y + 100, xA, y + 42, o.FA ?? 'F_A = ?', xA + 10, y + 90, { 'font-size': 13 });
-  kraft(s, xB, y + 100, xB, y + 42, o.FB ?? 'F_B = ?', xB + 10, y + 90, { 'font-size': 13 });
+  kraft(s, xA, y + 100, xA, y + 42, o.FA ?? 'F_A = ?', xA + 10, y + 90, { 'font-size': 17 });
+  kraft(s, xB, y + 100, xB, y + 42, o.FB ?? 'F_B = ?', xB + 10, y + 90, { 'font-size': 17 });
   txt(s, xA, y - 46, 'A', { 'font-weight': 600, 'text-anchor': 'middle' });
   txt(s, xB, y - 46, 'B', { 'font-weight': 600, 'text-anchor': 'middle' });
   massH(s, xA, x1, y + 122, `${p.a}`, y + 40);
@@ -281,11 +287,11 @@ export function tor(p: { L: number; a: number; b: number; xs: number; FG: number
   });
   txt(s, xA - 20, yR - 24, 'A', { 'font-weight': 600 });
   txt(s, xB + 8, yR - 24, 'B', { 'font-weight': 600 });
-  kraft(s, xS, 110, xS, 170, `F_G = ${p.FG} N`, xS + 8, 130, { 'font-size': 13 });
-  kraft(s, x0 - 10, 150, x0 - 70, 150, 'F = ?', x0 - 40, 138, { 'font-size': 13, 'text-anchor': 'middle' });
+  kraft(s, xS, 110, xS, 170, `F_G = ${p.FG} N`, xS + 8, 130, { 'font-size': 17 });
+  kraft(s, x0 - 10, 150, x0 - 70, 150, 'F = ?', x0 - 40, 138, { 'font-size': 17, 'text-anchor': 'middle' });
   massH(s, xA, xS, 40, `${fmt(p.xs - p.a)} m`, 110);
   massH(s, xA, xB, yR + 56, `${fmt(p.b - p.a)} m`, yR + 14);
-  txt(s, 560, 30, `d = ${p.d} mm, f = ${fmt(p.f)} mm`, { 'font-size': 13, 'text-anchor': 'end' });
+  txt(s, 560, 30, `d = ${p.d} mm, f = ${fmt(p.f)} mm`, { 'font-size': 17, 'text-anchor': 'end' });
   return s;
 }
 

@@ -57,10 +57,10 @@ function kontakt(s: SVGSVGElement, x: number, y1: number, y2: number, art: Konta
     line(s, x - 42, my - 10, x - 48, my - 10, { 'stroke-width': 2 });
     line(s, x - 42, my + 10, x - 48, my + 10, { 'stroke-width': 2 });
     if (o.name) txt(s, x - 56, my - 4, o.name, { 'text-anchor': 'end', ...fett, 'font-size': 18 });
-    if (o.sub) txt(s, x - 56, my + 16, o.sub, { 'text-anchor': 'end', 'font-size': 15, fill: C.GRAU });
+    if (o.sub) txt(s, x - 56, my + 16, o.sub, { 'text-anchor': 'end', 'font-size': 17, fill: C.GRAU });
   } else if (o.name) {
     txt(s, x + 24, (y1 + y2) / 2 + 2, o.name, { ...fett, 'font-size': 18 });
-    if (o.sub) txt(s, x + 24, (y1 + y2) / 2 + 20, o.sub, { 'font-size': 15, fill: C.GRAU });
+    if (o.sub) txt(s, x + 24, (y1 + y2) / 2 + 20, o.sub, { 'font-size': 17, fill: C.GRAU });
   }
 }
 
@@ -155,8 +155,8 @@ export function selbsthaltung(o: SH = {}) {
   line(s, X, 335, X, 355, w(fl));
   s.append(el('rect', { x: X - 32, y: 355, width: 64, height: 36, fill: o.k1 || fl ? '#fde7d6' : '#d7dbe2', stroke: fl ? C.M : C.INK, 'stroke-width': fl ? 2.6 : 1.6 }));
   txt(s, X - 42, 378, 'K1', { 'text-anchor': 'end', ...fett, 'font-size': 18 });
-  txt(s, X + 4, 368, 'A1', { 'font-size': 12, fill: C.GRAU });
-  txt(s, X + 4, 388, 'A2', { 'font-size': 12, fill: C.GRAU });
+  txt(s, X + 4, 368, 'A1', { 'font-size': 16, fill: C.GRAU });
+  txt(s, X + 4, 388, 'A2', { 'font-size': 16, fill: C.GRAU });
   line(s, X, 391, X, YB, w(fl));
   s.append(el('circle', { cx: X, cy: YB, r: 3.5, fill: C.INK }));
   if (o.Usp) {
@@ -197,8 +197,8 @@ export function aufbau(o: { an?: boolean; nummern?: boolean; hervor?: number; ti
   // Spulenanschlüsse
   line(s, 140, 140, 90, 140, dr);
   line(s, 140, 216, 90, 216, dr);
-  txt(s, 82, 145, 'A1', { 'text-anchor': 'end', 'font-size': 15 });
-  txt(s, 82, 221, 'A2', { 'text-anchor': 'end', 'font-size': 15 });
+  txt(s, 82, 145, 'A1', { 'text-anchor': 'end', 'font-size': 17 });
+  txt(s, 82, 221, 'A2', { 'text-anchor': 'end', 'font-size': 17 });
   if (an) {
     line(s, 40, 140, 40, 216, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });
     txt(s, 30, 184, 'I', { 'text-anchor': 'end', fill: C.M, ...fett, 'font-size': 18 });
@@ -207,7 +207,7 @@ export function aufbau(o: { an?: boolean; nummern?: boolean; hervor?: number; ti
   if (an) {
     s.append(el('path', { d: 'M175 100 C 175 70, 300 70, 323 104', fill: 'none', stroke: C.V, 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }));
     s.append(el('path', { d: 'M175 250 C 175 285, 300 285, 323 254', fill: 'none', stroke: C.V, 'stroke-width': 2.2, 'stroke-dasharray': '6 4' }));
-    txt(s, 250, 300, 'Magnetfeld', { ...mitte, fill: C.V, ...fett, 'font-size': 15 });
+    txt(s, 250, 300, 'Magnetfeld', { ...mitte, fill: C.V, ...fett, 'font-size': 17 });
   }
   // Anker: Drehpunkt (323, 104), links über dem Kern, rechts zum Kontakt
   const P = { x: 323, y: 104 };
@@ -250,7 +250,7 @@ export function aufbau(o: { an?: boolean; nummern?: boolean; hervor?: number; ti
       s.append(el('circle', { cx: lx, cy: ly - 5, r: 13, fill: her ? '#fde7d6' : '#fff', stroke: her ? C.V : C.INK, 'stroke-width': her ? 2.4 : 1.4 }));
       txt(s, lx, ly + 1, String(nr), { ...mitte, ...fett, 'font-size': 16 });
     } else {
-      txt(s, lx + (lx < 200 ? -4 : 4), ly, name, { 'text-anchor': lx < 200 ? 'end' : 'start', 'font-size': 15, ...fett, fill: her ? C.V : C.INK });
+      txt(s, lx + (lx < 200 ? -4 : 4), ly, name, { 'text-anchor': lx < 200 ? 'end' : 'start', 'font-size': 17, ...fett, fill: her ? C.V : C.INK });
     }
   });
   return s;
@@ -265,7 +265,7 @@ export function kontaktBild(o: { art: KontaktArt; zu?: boolean; frage?: boolean;
     const bestromt = o.zustand === 'an';
     s.append(el('rect', { x: 60, y: 120, width: 60, height: 40, fill: bestromt ? '#fde7d6' : '#d7dbe2', stroke: C.INK, 'stroke-width': 1.6 }));
     txt(s, 90, 108, 'K1', { ...mitte, ...fett, 'font-size': 18 });
-    txt(s, 90, 186, bestromt ? 'Spule an' : 'Spule aus', { ...mitte, 'font-size': 15, fill: C.GRAU });
+    txt(s, 90, 186, bestromt ? 'Spule an' : 'Spule aus', { ...mitte, 'font-size': 17, fill: C.GRAU });
     line(s, 120, 140, X - 14, 140, { 'stroke-dasharray': '5 4', 'stroke-width': 1.2, stroke: C.GRAU });
   }
   // Kontakt gross (Faktor 2)
@@ -318,7 +318,7 @@ export function zeitbild(o: { Ian: string; Ih: string; frage?: boolean; hervor?:
   if (o.abfall) {
     const yAb = 160;
     line(s, X0, yAb, X1 - 20, yAb, { stroke: C.F, 'stroke-dasharray': '7 4', 'stroke-width': 1.6 });
-    txt(s, X1 - 20, yAb - 8, o.abfall, { 'text-anchor': 'end', fill: C.F, ...fett, 'font-size': 15 });
+    txt(s, X1 - 20, yAb - 8, o.abfall, { 'text-anchor': 'end', fill: C.F, ...fett, 'font-size': 17 });
   }
   // Hervorhebung einer Phase
   if (o.hervor) {
@@ -336,8 +336,8 @@ export function zeitbild(o: { Ian: string; Ih: string; frage?: boolean; hervor?:
   ];
   lab.forEach(([i, a, b]) => {
     const x = (xs[i] + xs[i + 1]) / 2;
-    txt(s, x, Y0 + 26, a, { ...mitte, 'font-size': 15 });
-    txt(s, x, Y0 + 46, b, { ...mitte, 'font-size': 15, fill: C.GRAU });
+    txt(s, x, Y0 + 26, a, { ...mitte, 'font-size': 17 });
+    txt(s, x, Y0 + 46, b, { ...mitte, 'font-size': 17, fill: C.GRAU });
   });
   if (o.ergebnis) ergebnis(s, H - 20, o.ergebnis);
   return s;
