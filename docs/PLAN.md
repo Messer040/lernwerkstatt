@@ -15,7 +15,7 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | A2 | Zahnräder darstellen und bemassen (S. 122–123) | `faecher/zeichnung/zahnrad-darstellung` | erledigt 04.12. |
 | A3 | Wälzlager darstellen (S. 124) und auswählen (S. 280) | `faecher/maschinen/lagerarten` | erledigt 04.12. |
 | A4 | Normteile mit Buchtabellen: Sicherungsringe, RWDR, O-Ringe (S. 126, 287, 288) | `faecher/zeichnung/normteile` | in Arbeit (04.12., 23:40) |
-| A5 | Gewinde und Schrauben darstellen, Federn, Keilwellen (S. 121, 126) | `faecher/zeichnung/gewinde` | offen |
+| A5 | Gewinde und Schrauben darstellen, Federn, Keilwellen (S. 121, 126) | `faecher/zeichnung/gewinde` | in Arbeit (05.12., 23:02) |
 | A6 | Klebe-, Falz-, Druckfügeverbindungen (S. 130), als Nachschlagen | `faecher/zeichnung/wissen.ts` | offen |
 
 ## Spur B: Optik (Handy)
