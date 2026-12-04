@@ -25,7 +25,7 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 | Nr. | Paket | Quelle | Ordner (`app/src/faecher/…`) | nach | Status |
 |---|---|---|---|---|---|
 | P1 | **Fach «Mathematik» anlegen** (Eintrag in `faecher/index.ts`, Karteikarten, Wissen) + Kapitel «Formeln umstellen, Grössen, Einheiten» | RB S. 24–34, Prüfung QN Gleichungen | `mathe/formeln` | – | in Arbeit (05.12., 00:09) |
-| P2 | Neues Kapitel «Zeichnungsgrundlagen»: Papierformate, Massstäbe, Linienarten und -breiten, Normschrift, Schriftfeld, Normzahlen | TB S. 64–69, NA S. 8–30 und 39–44, 85–86; Prüfung Klausur 1 Zeichnungstechnik ohne Unterlagen | `zeichnung/grundlagen` | – | offen |
+| P2 | Neues Kapitel «Zeichnungsgrundlagen»: Papierformate, Massstäbe, Linienarten und -breiten, Normschrift, Schriftfeld, Normzahlen | TB S. 64–69, NA S. 8–30 und 39–44, 85–86; Prüfung Klausur 1 Zeichnungstechnik ohne Unterlagen | `zeichnung/grundlagen` | – | in Arbeit (05.12., 00:10) |
 | P3 | Neues Kapitel «Kegel»: Kegelverhältnis C, Kegelwinkel, Einstellwinkel, Morse- und Steilkegel, Kegelprüfung | FK S. 70; Prüfung Klausur 1 MT Kegel | `maschinen/kegel` | – | offen |
 | P4 | Mathe: Pythagoras | RB S. 35–37; Prüfung QN Pythagoras | `mathe/pythagoras` | P1 | offen |
 | P5 | Mathe: Winkelfunktionen (rechtwinklig, Sinus- und Kosinussatz) | RB S. 38–43; Prüfung QN Winkelfunktionen | `mathe/winkelfunktionen` | P1 | offen |
