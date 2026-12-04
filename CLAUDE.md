@@ -2,12 +2,16 @@
 
 Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, kurze Sätze, Schweizer ss, Warnungen mit «Warnung:». Er arbeitet oft am Handy.
 
+## Zuerst lesen
+- **`docs/PLAN.md`** = aktuelle Reihenfolge (was kommt als Nächstes). Fragt Elias «was kommt dran?» oder «weiter», dort den nächsten offenen Punkt nehmen. Nach jedem Punkt Status nachführen.
+
 ## Projekt
 - **Neu (Hauptweg ab jetzt):** `app/` = Vite + TypeScript, Build nach `neu/`. Aufbau und Aufgabenformat: `docs/ARCHITEKTUR.md`. Neue Kapitel nur noch hier. **Kapitel umziehen: `docs/UMZUG.md` befolgen.** Nach Änderungen: `cd app && npm test && npm run build`, `neu/` mit committen. Nichts speichern, keine Freischaltung, freie Themenwahl.
-- Alt (bleibt online, bis umgezogen):
+- **Alt = Archiv (seit 03.12.2026 alles umgezogen):** Startseite `index.html` leitet auf `neu/` weiter. Alte Trainer nicht mehr ausbauen, nur noch als Archiv online:
   - `physik/index.html`: Physik-Trainer. Aufgabe = {id, lvl, src, title, gen(), draw(p), text(p), asks(p)=[{k,unit,v}], hints(p), sol(p), solDraw?}. Tabs in TOPICS, Pools in SETS, Abschnitte secs.<key>. Kapiteltest: addKapTest().
   - `zeichnung/src/index.html`: Zeichnungstechnik-Trainer. Aufgabe = {id, kap, type, title, text, draw(), questions:[{q,opts,a}|{q,num:1,a,tol}]} oder entry. Kapitel in KAPS. Nach Änderungen `python3 zeichnung/src/build.py` ausführen.
 - Stand und Buchdaten: `docs/STAND_*.md`. Nach jedem Paket ergänzen.
+- **Bisherige Prüfungen:** Themen in `docs/LEHRPLAN.md` («Bisherige Prüfungen»), Noten und Schwächen privat in `unterlagen/pruefungen/UEBERSICHT.md` (Repo lernwerkstatt-unterlagen). Vor jedem Probetest und bei «was soll ich lernen» dort nachsehen. Aufgaben im Stil der Prüfungen bauen (QN: 2 P pro Aufgabe, geg/ges/lös).
 - **Planung:** `docs/LEHRPLAN.md` = Semesterplan der Schule (BBZ BL) und Abdeckung im Tool. Vor jedem neuen Kapitel lesen. Nach jedem Kapitel die Tabelle «Abdeckung» nachführen.
 
 ## Rezept pro Kapitel (nicht nachfragen)
@@ -15,8 +19,28 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 - Buchtreue ist unwichtig. Elias nicht um Buchvergleich bitten.
 - Immer ein Bauteilbild zeichnen, eigene Motive. Feste Farben: Kräfte magenta, Resultierende violett, Längen blau, Momente grün, Energie/Geschwindigkeit orange.
 - Alle Resultate im Code rechnen und an Buchbeispielen prüfen.
+- **Zweiter Bildstil «Blueprint»** (Wunsch Elias 03.12.): dunkelblau, Metall-Verläufe, leuchtende Strahlen, grüne O-Ringe. Für Erklärbilder von Geräten und Abläufen (Messgeräte, Dichtungen, Licht, Strömung). Regeln und Bausteine: `docs/STIL_BLUEPRINT.md`, Code `app/src/core/draw/blueprint.ts`. Normzeichnungen und Rechenbilder mit Kraftpfeilen bleiben im weissen Stil.
+
+## Heilige Bibliothek (Elias 04.12.)
+- Die Tabellenbuch-Auszüge in `unterlagen/bilder/2026-12-04-tabellenbuch/` (privates Repo, mit `INHALT.md` und `ausschnitte/`) sind die Unterlagen, mit denen Elias benotet und kontrolliert wird. Gilt auch für spätere Auszüge, die er so bezeichnet.
+- Für diese Themen gilt **Buchtreue**: Begriffe, Symbole, Darstellung und Bezeichnungen genau wie dort (Ausnahme zur Regel «Buchtreue ist unwichtig» oben). Vor jeder Aufgabe zu Schweissen, Gewinde, Schrauben, Zahnrädern, Wälzlagern, Sicherungsringen, Federn, Keilwellen, Dichtungen, Kleben/Falzen die passende Seite ansehen.
+- Kein Vorrang: Zurzeit stehen keine Prüfungen an (Elias 04.12.). Normal in die Reihenfolge der Verbesserungsliste einordnen.
+
+## Mehrere Chats gleichzeitig (Elias 04.12.)
+Elias arbeitet manchmal mit 2–3 Chats parallel, manchmal nur mit einem. Es muss simpel bleiben:
+1. **Beim Start zuerst `git pull --rebase origin main`**, dann `docs/PLAN.md` lesen. Den nächsten offenen Punkt nehmen (sonst aus `docs/VERBESSERUNGEN.md`). Punkte mit «in Arbeit» nicht anfassen.
+2. **Sofort reservieren:** in `PLAN.md` «in Arbeit (Datum, Zeit)» eintragen, committen und **auf `main` pushen** (`git push origin HEAD:main`), nicht nur auf den eigenen Zweig. Nur so sehen die anderen Chats die Reservation.
+3. **Gleichzeitig gestartet:** Schlägt der Push fehl, `git pull --rebase origin main`. Hat ein anderer Chat denselben Punkt schon reserviert, die eigene Reservation verwerfen und den nächsten offenen Punkt nehmen.
+4. **Aufteilung bei 3 Chats:** Spur A hat Vorrang. Sind dort schon 2 Punkte in Arbeit, nimmt der dritte Chat Spur B (Optik). Spur-B-Punkte ändern nur die Dateien, die der Punkt nennt, nie einen Ordner, der in Spur A «in Arbeit» ist.
+5. Jeder Chat bleibt in seinem eigenen Kapitel-Ordner (steht in der Spalte «Ordner»).
+6. Gemeinsame Dateien (`core/`, `faecher/index.ts`, `formeln.ts`, `begriffe.ts`, `wissen.ts`, Docs) nur kurz und am Schluss ändern. Vor jedem Push `git pull --rebase origin main`. Bei Konflikt in `neu/`: nach dem Rebase neu bauen (`npm run build`) und den Build committen.
+7. Am Ende «in Arbeit» durch «erledigt <Datum>» ersetzen und auf `main` pushen.
+8. **Liegengeblieben:** Steht ein Punkt seit mehr als einem Tag auf «in Arbeit» und hat sein Ordner seither keinen Commit, darf ein Chat ihn übernehmen (Notiz «übernommen <Datum>»).
+9. Elias nie nach den anderen Chats fragen. Arbeitet nur ein Chat, ist «in Arbeit» einfach eine Notiz.
 
 ## Verbesserungsliste
+- **Reihenfolge (Elias 03.12.):** 1. prüfungsnah (Prüfungen, aktueller Schulstoff, schwache Themen), 2. **Optik** (Bilder am Handy, Schrift, Layout: Elias legt viel Wert darauf, nie vernachlässigen; bei jeder Runde 1–2 Optik-Punkte mitnehmen), 3. Komfort (Offline, Drucken). Keine Labore mit Schiebereglern.
+- Punkte mit «Elias fragen» sammeln und auf «Fragen-Runde» hin kurz hintereinander stellen.
 - `docs/VERBESSERUNGEN.md` führen. Alles, was beim Arbeiten auffällt (Fehler, Ideen, Schulden), sofort dort eintragen, mit Aufwand S/M/L. Erledigtes abhaken mit Datum.
 - Auf «mach was von der Liste» oder «Verbesserungen» hin: oberste offene S-Punkte zuerst erledigen.
 

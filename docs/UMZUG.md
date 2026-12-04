@@ -1,5 +1,7 @@
 # Anleitung: Ein Physik-Kapitel in die neue Lernwerkstatt umziehen
 
+**Stand 03.12.2026: Alle Kapitel beider alten Trainer sind umgezogen** (zuletzt Zeichnung Kap. 11, 12, FL, ME, Physik Probetest und Einheiten). Die Anleitung bleibt als Muster für neue Kapitel. Alte Normzeichnungen: `app/src/core/draw/alt.ts`.
+
 Für jedes Modell (auch Sonnet) gedacht. Muster: `app/src/faecher/physik/drehmoment/` (fertig umgezogen).
 Vorher lesen: `CLAUDE.md`, `docs/ARCHITEKTUR.md`. Nicht nachfragen, nach dieser Anleitung entscheiden.
 
@@ -47,6 +49,7 @@ Fehlt ein Zeichenbaustein, in `core/draw/svg.ts` ergänzen (wiederverwendbar) un
 2. Alle alten Aufgaben übernehmen. Jede bekommt `karte`, `stufe`, `familie`.
 3. **Fehlerwerte** (`fehler`): mindestens 1 typischer Denkfehler pro Rechenaufgabe, mit kurzer Erklärung (vertauschte Hebelarme, mm statt m, Radius statt Durchmesser, sin statt cos, vergessenes g, falsches Vorzeichen …).
 4. Mindestens 4 Familien im Kapitel, darunter **Fehler finden**, **Schätzen** und **Umgekehrt**. Fehlende als neue Aufgaben ergänzen (Muster: d10–d13).
+4b. **Bild-Erklärung** (Pflicht, Elias 02.12.): `erkl` im Kapitel (Texte in `faecher/erkl-texte.ts`). Für Aufgaben mit altem `EK`/`ERKL` eigene Schritte in `<kapitel>/erklaerung.ts` (Bild baut sich auf: Bauteil → Pfeil für Pfeil → Resultat), angehängt mit `mitSchritten()`. Muster: `kraefte-zerlegen/erklaerung.ts`.
 5. In `app/src/faecher/index.ts` eintragen und aus `geplant` streichen.
 6. `cd app && npm test && npm run build` → alles grün.
 7. Bilder prüfen: Screenshot bei 390 px und 1440 px, keine überlappenden Beschriftungen.

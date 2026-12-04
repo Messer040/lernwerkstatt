@@ -1,4 +1,5 @@
 // Gemeinsames Datenmodell für alle Fächer.
+import type { GtHilfe, GtZeile, Ort } from './gps';
 // Ein Fach hat Kapitel, ein Kapitel hat Lernkarten, eine Lernkarte hat Aufgaben.
 
 /** 1 = Verstehen, 2 = Anwenden, 3 = Meistern */
@@ -37,6 +38,10 @@ export interface NumAsk {
   v: number;
   /** relative Toleranz, Standard 0.015 */
   tol?: number;
+  /** Nachkommastellen der Musterlösung (z. B. 3 für 30,021 mm). Ohne Angabe: je nach Grösse 0 bis 2. */
+  d?: number;
+  /** true: negative Lösung ist erlaubt (z. B. unteres Abmass −0,04) */
+  neg?: boolean;
 }
 
 /** Auswahlantwort. a = Index der richtigen Option. */
@@ -49,7 +54,44 @@ export interface ChoiceAsk {
   why?: (string | undefined)[];
 }
 
-export type Ask = NumAsk | ChoiceAsk;
+/** Toleranzindikator ausfüllen (Dialog wie in SolidWorks). */
+export interface RahmenAsk {
+  kind: 'rahmen';
+  k: string;
+  /** richtige Zeilen, von oben nach unten */
+  soll: GtZeile[];
+  /** Startwerte im Dialog (z. B. bei «Fehler finden») */
+  start?: GtZeile[];
+  /** eigene Rückmeldungen pro Feld */
+  hilfe?: GtHilfe;
+}
+
+/** Ein Bezugsdreieck, das gesetzt werden muss. */
+export interface SetzenBezug {
+  /** Buchstabe, z. B. A */
+  name: string;
+  orte: Ort[];
+  /** id des richtigen Orts */
+  richtig: string;
+}
+
+/** Pfeil der Hinweislinie und Bezugsdreiecke im Bild setzen (Orte antippen). */
+export interface SetzenAsk {
+  kind: 'setzen';
+  k: string;
+  /** Bild ohne Pfeil und Bezug */
+  basis: () => SVGSVGElement;
+  /** zeichnet die gewählten Orte in die Gruppe g (bezuege in derselben Reihenfolge wie `bezuege`) */
+  vorschau: (g: SVGGElement, pfeil: Ort | null, bezuege: (Ort | null)[]) => void;
+  pfeilOrte: Ort[];
+  /** id des richtigen Orts */
+  pfeil: string;
+  bezuege: SetzenBezug[];
+  /** wird nach dem Abschluss gezeichnet (z. B. ausgefüllter Rahmen statt Platzhalter) */
+  fertig?: (g: SVGGElement) => void;
+}
+
+export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk;
 
 /** Typischer Fehlerwert: Wer genau diesen Wert eingibt, bekommt diese Meldung. */
 export interface Fehler {
@@ -64,6 +106,8 @@ export interface Task<P = any> {
   karte: string;
   stufe: Stufe;
   familie: Familie;
+  /** Knobelaufgabe (roter Punkt wie im Rechenbuch Metall): schwierig, verbindet mehrere Themen */
+  knobel?: boolean;
   title: string;
   /** Herkunft, z. B. «nach Buch S. 42» (optional) */
   src?: string;
@@ -78,7 +122,35 @@ export interface Task<P = any> {
   /** Lösungsschritte als HTML */
   loesung(p: P): string[];
   loesungsbild?(p: P): SVGSVGElement;
+  /** Bild-Erklärung in Schritten. Fehlt sie, baut erklaerung.ts eine aus Bild, Lösungsweg und Kapiteltexten. */
+  erklaerung?(p: P): ErklEigen;
 }
+
+/** Ein Schritt der Bild-Erklärung: Bild (optional) und ein kurzer Satz dazu. */
+export interface Schritt {
+  /** HTML, ein bis zwei kurze Sätze */
+  cap: string;
+  bild?: () => SVGSVGElement;
+}
+
+/** Texte rund um das Bild, gleich aufgebaut wie im alten Trainer. */
+export interface ErklTexte {
+  /** «So liest du das Bild»: was jede Farbe und jedes Element bedeutet */
+  lesen: string[];
+  /** «Ein Bild aus dem Alltag» */
+  alltag: string;
+  /** «Typische Falle» (optional) */
+  falle?: string;
+  /** «Für den Test»: Merksatz in ein bis zwei Sätzen */
+  test: string;
+}
+
+export interface Erklaerung extends ErklTexte {
+  schritte: Schritt[];
+}
+
+/** Eigene Erklärung einer Aufgabe: Schritte Pflicht, fehlende Texte kommen vom Kapitel. */
+export type ErklEigen = Partial<ErklTexte> & { schritte: Schritt[] };
 
 /** Hilfsfunktion: hält den Typ von P innerhalb einer Aufgabe fest. */
 export function task<P>(t: Task<P>): Task<P> {
@@ -109,6 +181,27 @@ export interface Kapitel {
   formeln: Formel[];
   karten: Karte[];
   aufgaben: Task[];
+  /** Standardtexte der Bild-Erklärung für alle Aufgaben ohne eigene Erklärung */
+  erkl: ErklTexte;
+  /** Fachwörter für die Karteikarten (Wort vorne, Erklärung hinten) */
+  begriffe?: Begriff[];
+}
+
+/** Fachwort mit kurzer Erklärung in eigenen Worten (Begriffe wie in den Lehrmitteln). */
+export interface Begriff {
+  wort: string;
+  /** HTML, ein bis zwei kurze Sätze */
+  erkl: string;
+  /** Prüfungsfrage, deren Antwort das Fachwort ist (Vorderseite). Ohne: «Was bedeutet …?» */
+  frage?: string;
+  /** Merksatz für den Test */
+  merk?: string;
+  /** Typischer Fehler / Falle */
+  falle?: string;
+  /** Beispiel aus Werkstatt oder Alltag */
+  bsp?: string;
+  /** Bild auf der Rückseite */
+  bild?: () => SVGSVGElement;
 }
 
 /** Eintrag im Wissensspeicher («Nachschlagen»). Eigene Worte, nie Buchtext wörtlich. */

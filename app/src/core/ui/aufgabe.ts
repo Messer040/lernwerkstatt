@@ -1,8 +1,13 @@
 // Aufgabenkarte: Bild, Text, Antwortfelder, Tipps, Prüfen, Lösung.
-import type { ChoiceAsk, NumAsk, Task } from '../types';
+import type { ChoiceAsk, Erklaerung, NumAsk, Task } from '../types';
+import { pruefeRahmen, pruefeSetzen } from '../gps';
+import { setzenFeld } from './setzen';
+import { rahmenDialog } from './rahmenDialog';
 import { FAMILIEN, STUFEN } from '../types';
-import { isChoice, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
-import { h } from './dom';
+import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
+import { h, tiefstellen } from './dom';
+import { erklaerungBox } from './erklaerung';
+import { ohneHtml } from '../formel';
 
 export interface KartenOptionen {
   /** Testmodus: Tipps kosten Punkte, keine neuen Zahlen */
@@ -13,6 +18,8 @@ export interface KartenOptionen {
   karte?: string;
   /** Titel nicht in der Karte zeigen (steht schon als h1 auf der Seite) */
   ohneTitel?: boolean;
+  /** Prüfungssimulation: keine Tipps */
+  ohneTipps?: boolean;
   /** wird nach dem Prüfen aufgerufen */
   geprueft?: (punkte: number, max: number) => void;
 }
@@ -34,16 +41,16 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     let fertig = false;
     const tipps = t.tipps(p);
 
-    const titel = opt.ohneTitel ? null : h('h2', {}, t.title);
-    const feld = (k: string, v: Node | string) => h('div', {}, h('b', {}, k), v);
+    const titel = opt.ohneTitel ? null : h('h2', {}, t.knobel ? h('span', { class: 'knobel-punkt', title: 'Knobelaufgabe', 'aria-label': 'Knobelaufgabe' }) : null, t.title);
+    const feld = (k: string, v: Node | string, art = '') => h('div', art ? { class: art } : {}, h('b', {}, k), v);
     const schriftfeld = h(
       'div',
       { class: 'schriftfeld' },
       feld('Aufgabe', opt.nummer ?? h('span', { class: 'id' }, t.id)),
-      feld('Stufe', h('span', {}, stufenMarke(t.stufe), ` ${t.stufe} · ${STUFEN[t.stufe]}`)),
+      feld('Stufe', h('span', { class: 'stufe-wert' }, stufenMarke(t.stufe), ` ${STUFEN[t.stufe]}`)),
       feld('Art', FAMILIEN[t.familie]),
-      opt.karte ? feld('Lernkarte', opt.karte) : null,
-      feld('Massstab', 'nicht massstäblich'),
+      opt.karte ? feld('Lernkarte', opt.karte, 'breit') : null,
+      feld('Massstab', 'nicht massstäblich', 'breit'),
     );
     const bild = t.draw ? h('figure', { class: 'blatt' }, h('div', { class: 'bild' }, t.draw(p)), schriftfeld) : null;
     const text = h('p', { class: 'text', html: t.text(p) });
@@ -53,7 +60,29 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     const zeilen = asks.map((a, i) => {
       const meldung = h('div', { class: 'meldung', 'aria-live': 'polite' });
       const zeile = h('div', { class: 'antwort' });
-      if (isChoice(a)) {
+      if (isRahmen(a)) {
+        const d = rahmenDialog(a.start);
+        zeile.classList.add('rahmen');
+        zeile.append(h('div', { class: 'label', html: a.k }), d.el, meldung);
+        lesen.push(() => {
+          const u = pruefeRahmen(d.wert(), a.soll, a.hilfe);
+          if (fertig) d.sperren();
+          return u;
+        });
+      } else if (isSetzen(a)) {
+        const f = setzenFeld(a);
+        zeile.classList.add('rahmen');
+        zeile.append(h('div', { class: 'label', html: a.k }), f.el, meldung);
+        lesen.push(() => {
+          const w = f.wert();
+          const u = pruefeSetzen(w.pfeil, w.bezuege, a);
+          if (fertig) {
+            if (!u.ok) f.zeigen();
+            f.sperren();
+          }
+          return u;
+        });
+      } else if (isChoice(a)) {
         let wahl: number | null = null;
         // Reihenfolge mischen, damit die richtige Antwort nicht immer am selben Platz steht.
         const reihe = a.opts.map((_, j) => j).sort(() => Math.random() - 0.5);
@@ -80,6 +109,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         const id = `${t.id}-${i}-${Math.random().toString(36).slice(2, 7)}`;
         const inp = h('input', { id, type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '?' });
         inp.addEventListener('keydown', (e) => e.key === 'Enter' && pruefen());
+        zeile.classList.add('zahl');
         zeile.append(
           h('label', { for: id, class: 'label', html: a.k }),
           h('div', { class: 'feld' }, inp, h('span', { class: 'einheit' }, (a as NumAsk).unit)),
@@ -93,18 +123,35 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     const tippBox = h('ol', { class: 'tipps' });
     const loesung = h('div', { class: 'loesung', hidden: '' });
     const ergebnis = h('div', { class: 'ergebnis', 'aria-live': 'polite' });
+    const formelCheck = h('p', { class: 'formel-check', hidden: '' });
 
     const bTipp = h('button', { type: 'button', class: 'knopf' }, tippLabel());
+    if (opt.ohneTipps) bTipp.hidden = true;
     const bPruefen = h('button', { type: 'button', class: 'knopf haupt' }, 'Antwort prüfen');
-    const bLoesung = h('button', { type: 'button', class: 'knopf text' }, 'Lösung zeigen');
+    const bLoesung = h('button', { type: 'button', class: 'knopf text' }, 'Lösung');
     const bNeu = h('button', { type: 'button', class: 'knopf text' }, 'Neue Zahlen');
+    const erklHalter = h('div', { class: 'erkl-halter' });
+    const bErkl = t.erklaerung ? h('button', { type: 'button', class: 'knopf', title: 'Bild-Erklärung' }, '▶ Erklärung') : null;
+    if (bErkl) {
+      if (opt.test) bErkl.hidden = true; // im Test erst nach dem Prüfen
+      bErkl.onclick = () => {
+        if (erklHalter.firstChild) {
+          erklHalter.replaceChildren();
+          bErkl.textContent = '▶ Erklärung';
+          return;
+        }
+        erklHalter.append(erklaerungBox(t.erklaerung!(p) as Erklaerung));
+        bErkl.textContent = '▼ Erklärung'; // kurz, damit die Knopfzeile am Handy nicht überläuft
+        erklHalter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    }
 
     function tippLabel() {
-      return tippNr >= tipps.length ? 'Keine Tipps mehr' : `Tipp ${tippNr + 1} von ${tipps.length}${opt.test ? ` (−${TIPP_ABZUG} P.)` : ''}`;
+      return tippNr >= tipps.length ? 'Keine Tipps' : `Tipp ${tippNr + 1} von ${tipps.length}${opt.test ? ` (−${String(TIPP_ABZUG).replace('.', ',')} P.)` : ''}`;
     }
     bTipp.onclick = () => {
       if (tippNr >= tipps.length || fertig) return;
-      tippBox.append(h('li', {}, h('b', {}, `Tipp ${tippNr + 1}`), h('span', { html: tipps[tippNr] })));
+      tippBox.append(tiefstellen(h('li', {}, h('b', {}, `Tipp ${tippNr + 1}`), h('span', { html: tipps[tippNr] }))));
       tippNr++;
       bTipp.textContent = tippLabel();
       if (tippNr >= tipps.length) bTipp.setAttribute('disabled', '');
@@ -121,6 +168,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       loesung.hidden = false;
       loesung.append(h('h3', {}, 'Lösungsweg'), h('ol', {}, ...t.loesung(p).map((s) => h('li', { html: s }))));
       if (t.loesungsbild) loesung.append(h('figure', { class: 'bild' }, t.loesungsbild(p)));
+      tiefstellen(loesung);
       bLoesung.setAttribute('disabled', '');
     }
 
@@ -136,6 +184,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         zeile.classList.toggle('ok', u.ok);
         zeile.classList.toggle('nok', !u.ok);
         meldung.innerHTML = u.ok ? 'Richtig.' : (u.msg ?? 'Noch nicht richtig. Versuch es nochmals oder nimm einen Tipp.');
+        tiefstellen(meldung);
       });
       const richtig = urteile.filter((u) => u.ok).length;
       const alle = richtig === asks.length;
@@ -146,11 +195,19 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         bPruefen.setAttribute('disabled', '');
         bTipp.setAttribute('disabled', '');
         zeigeLoesung();
+        if (bErkl) bErkl.hidden = false;
       }
       const punkte = Math.max(0, richtig - (opt.test ? tippNr * TIPP_ABZUG : 0));
       ergebnis.textContent = alle ? 'Alles richtig.' : `${richtig} von ${asks.length} Teilfragen richtig.`;
       if (opt.test) ergebnis.textContent += ` Punkte: ${punkte} von ${asks.length}.`;
       opt.geprueft?.(punkte, asks.length);
+      // Formel-Check: die nötige Formel ohne Zahlen, auch wenn noch etwas falsch ist (verrät keine Zahlen)
+      const fz = t.loesung(p).find((z) => ohneHtml(z).startsWith('Formel ohne Zahlen:'));
+      if (fz && formelCheck.hidden) {
+        formelCheck.innerHTML = `<b>Formel-Check:</b> ${fz.replace(/^\s*Formel ohne Zahlen:\s*/, '')}`;
+        formelCheck.hidden = false;
+        tiefstellen(formelCheck);
+      }
     }
 
     karte.append(
@@ -159,10 +216,13 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       text,
       h('div', { class: 'antworten' }, ...zeilen.map((z) => z.zeile)),
       tippBox,
-      h('div', { class: 'knoepfe' }, bPruefen, bTipp, opt.test ? null : bLoesung, opt.test ? null : bNeu),
+      h('div', { class: opt.test ? 'knoepfe aktionen test' : 'knoepfe aktionen' }, bPruefen, bTipp, bErkl, opt.test ? null : bLoesung, opt.test ? null : bNeu),
       ergebnis,
+      formelCheck,
       loesung,
+      erklHalter,
     );
+    tiefstellen(karte);
   }
 }
 

@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -20,5 +21,6 @@ export const beschleunigungGewichtskraft: Kapitel = {
     { id: 'vt', title: 'Bewegung im v-t-Diagramm', ziel: 'Du liest die Beschleunigung als Steigung im v-t-Diagramm ab und rechnest daraus die Kraft.', hilfreich: ['kraftgesetz'] },
     { id: 'kombi', title: 'Gewichtskraft und Beschleunigung zusammen', ziel: 'Du setzt F_G und F_a zusammen: Seilkraft beim Aufzug und Haltekraft der Ladung beim Bremsen.', hilfreich: ['kraftgesetz', 'gewicht'] },
   ],
+  erkl: ERKL['beschleunigung'],
   aufgaben: AUFGABEN,
 };

@@ -107,14 +107,14 @@ export function winkel(o: { a: number; b: number; be: number; s: number; r: numb
 }
 
 /** Profil aus mehreren Schenkeln mit 90°-Biegungen. */
-export function profil(o: { legs: number[]; turns: Dreh[]; start: Start; texte?: (string | undefined)[]; s: number; r: number; info?: string[] }) {
+export function profil(o: { legs: number[]; turns: Dreh[]; start: Start; texte?: (string | undefined)[]; s: number; r: number; rText?: string; info?: string[] }) {
   const s = blatt(280, 'Biegeprofil');
   const { px, k } = passen(eckpunkte(o.legs, o.turns, o.start));
   const th = Math.min(14, Math.max(6, o.s * k));
   blech(s, px, th);
   const namen = 'abcdefg';
   schenkel(s, px, o.texte ?? o.legs.map((l, i) => `${namen[i]} = ${l}`), th);
-  infos(s, [`s = ${o.s} mm`, `r = ${o.r} mm (innen)`, ...(o.info ?? [])]);
+  infos(s, [`s = ${o.s} mm`, o.rText ?? `r = ${o.r} mm (innen)`, ...(o.info ?? [])]);
   return s;
 }
 

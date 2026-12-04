@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -21,5 +22,6 @@ export const leistungWirkungsgrad: Kapitel = {
     { id: 'kette', title: 'Gesamtwirkungsgrad', ziel: 'Du multiplizierst die Wirkungsgrade einer Kette und rechnest vom Ausgang zurück zur Motorleistung.', hilfreich: ['wirkungsgrad'] },
     { id: 'kosten', title: 'Energie und Stromkosten', ziel: 'Du rechnest W = P · t in kWh und berechnest Stromkosten mit der zugeführten Leistung.', hilfreich: ['wirkungsgrad'] },
   ],
+  erkl: ERKL['leistung'],
   aufgaben: AUFGABEN,
 };

@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -22,5 +23,6 @@ export const einfacheMaschinen: Kapitel = {
     { id: 'keil', title: 'Keil', ziel: 'Du rechnest s_2 = s_1 · tan α und F_2 = F_1 : tan α und rechnest Verluste mit η.', hilfreich: ['ebene'] },
     { id: 'schraube', title: 'Schraube und Spindel', ziel: 'Du rechnest F_1 · π · d = F_2 · P, setzt Durchmesser und Hände richtig ein und rechnest mit dem Wirkungsgrad.', hilfreich: ['ebene'] },
   ],
+  erkl: ERKL['maschinen'],
   aufgaben: AUFGABEN,
 };

@@ -1,0 +1,77 @@
+// Wissensspeicher Werkstofftechnik. Eigene Worte, nie Buchtext wörtlich.
+// Quelle: Buchseiten Wärmebehandlung (Wiederholungsfragen und Antworten), 01.12.2026.
+// Originale im privaten Repo: unterlagen/bilder/2026-12-01-waermebehandlung/.
+// Korrosion, Schadensanalyse, Beanspruchung: Buch S. 508–517, unterlagen/bilder/2026-12-01-korrosion-festigkeit/.
+import type { Wissen } from '../../core/types';
+
+const D = '2026-12-01';
+const w = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, quelle: string, extra: Partial<Wissen> = {}): Wissen => ({
+  id, thema, art, titel, text, quelle: `Buch Wärmebehandlung, ${quelle}, 01.12.2026`, datum: D, ...extra,
+});
+
+const b = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, seite: string, extra: Partial<Wissen> = {}): Wissen => ({
+  id, thema, art, titel, text, quelle: `Buch Werkstofftechnik ${seite}, 01.12.2026`, datum: D, ...extra,
+});
+
+const GL = 'Glühen';
+const HA = 'Härten';
+const VE = 'Vergüten';
+const OB = 'Oberflächenhärten';
+
+export const WISSEN: Wissen[] = [
+  // ---- Glühen ----
+  w('gl-arten', GL, 'begriff', 'Die fünf Glühverfahren', 'Spannungsarmglühen, Rekristallisationsglühen, Weichglühen, Normalglühen und Diffusionsglühen. Sie unterscheiden sich durch Glühtemperatur und Glühdauer. Beim Glühen kühlt man langsam ab.', 'Antwort 1', { kapitel: 'haerten', bild: 'fec' }),
+  w('gl-temp', GL, 'formel', 'Glühtemperaturen im Fe-C-Diagramm', 'Spannungsarm- und Rekristallisationsglühen tief unter PSK. Weichglühen knapp um PSK (723 °C). Normalglühen 30–50 °C über GSK. Diffusionsglühen ganz oben, über 1050 °C.', 'Antwort 1, Diagramm', { kapitel: 'haerten', formel: '550–650 °C · 680–750 °C · GSK + 30…50 °C · 1050–1250 °C', bild: 'fec' }),
+  w('gl-normal', GL, 'merksatz', 'Grobkörniges Gefüge beseitigen', 'Man glüht über der Linie GSK mehrere Stunden und kühlt langsam ab. Aus groben Körnern wird ein feines, gleichmässiges Gefüge. Das ist Normalglühen, Fachwort «Rückfeinen».', 'Antwort 2', { kapitel: 'haerten', bild: 'gefuege' }),
+  w('gl-zweck', GL, 'begriff', 'Wozu welches Glühen?', 'Spannungsarm: Eigenspannungen abbauen. Rekristallisation: kaltverformtes Gefüge wieder verformbar machen. Weich: gut spanbar, Zementit kugelig. Normal: feines Korn. Diffusion: Seigerungen ausgleichen.', 'eigene Zusammenfassung', { kapitel: 'haerten' }),
+  w('gl-linien', GL, 'begriff', 'Linien GSK und PSK', 'GSK: über dieser Linie ist der Stahl ganz Austenit (G bei 911 °C, S bei 0,8 % C und 723 °C, K rechts). PSK: waagrechte Linie bei 723 °C. Darunter: Ferrit + Perlit (unter 0,8 % C), Perlit (0,8 %), Perlit + Zementit (über 0,8 %).', 'Diagramm Antwort 1', { bild: 'fec' }),
+
+  // ---- Härten ----
+  w('ha-ablauf', HA, 'merksatz', 'Arbeitsgänge beim Härten', 'Erwärmen, Halten auf Härtetemperatur, Abschrecken, Anlassen.', 'Antwort 3', { kapitel: 'haerten', bild: 'verlauf-haerten' }),
+  w('ha-temp', HA, 'formel', 'Härtetemperatur unlegierter Stähle', 'Rund 40 °C über der Linie GSK. Unter 0,8 % C zählt die schräge Linie GS, ab 0,8 % C die Linie SK (723 °C). Legierte Stähle haben höhere Härtetemperaturen. Diese gibt der Stahlhersteller an.', 'Antwort 6', { kapitel: 'haerten', formel: 'ϑ_H ≈ ϑ_GSK + 40 °C', bild: 'fec' }),
+  w('ha-martensit', HA, 'begriff', 'Martensit', 'Entsteht beim Abschrecken von der Härtetemperatur. Feinnadelig und sehr hart. Je mehr Martensit, desto härter der Stahl.', 'Antwort 4', { kapitel: 'haerten' }),
+  w('ha-mittel', HA, 'merksatz', 'Abschreckmittel', 'Wasser, Öle, Wasser-Öl- und Wasser-Polymer-Emulsionen, Warmbäder (Salzschmelzen) und bewegte Luft. Wasser schreckt am stärksten ab, Luft am mildesten.', 'Antwort 5', { kapitel: 'haerten', formel: 'Wasser > Emulsion > Öl > Warmbad > Luft' }),
+  w('ha-anlassen', HA, 'merksatz', 'Anlassen nach dem Härten', 'Nach dem Abschrecken ist der Stahl hart, aber spröde. Anlassen bei ca. 100–300 °C baut Spannungen ab und macht zäher. Die Härte sinkt etwas.', 'Antwort 3, Diagramm Antwort 6', { kapitel: 'haerten' }),
+  w('ha-verzug', HA, 'merksatz', 'Härteverzug in zwei Phasen', 'Ursache: schroffes Abkühlen beim Abschrecken. Phase 1: Der Rand kühlt ab und will schrumpfen, der heisse Kern behindert ihn. Spannungen im Rand. Phase 2: Der Kern kühlt ab und will schrumpfen, der starre Rand behindert ihn. Folge: Verzug oder Härterisse.', 'Antwort 7', { kapitel: 'haerten', bild: 'verzug' }),
+
+  // ---- Vergüten ----
+  w('ve-ziel', VE, 'merksatz', 'Ziel des Vergütens', 'Hohe Festigkeit und hohe Streckgrenze, dazu genug Zähigkeit.', 'Vergüten, Antwort 1', { kapitel: 'vergueten' }),
+  w('ve-ablauf', VE, 'merksatz', 'Vergüten = Härten + Anlassen', 'Wie beim Härten: erwärmen, halten, abschrecken. Dann anlassen bei viel höherer Temperatur als nach dem Härten (ca. 450–700 °C).', 'Vergüten, Antwort 2', { kapitel: 'vergueten', bild: 'verlauf-vergueten' }),
+  w('ve-schaubild', VE, 'bild', 'Vergütungsschaubild lesen', 'Zeigt Zugfestigkeit R_m, Streckgrenze R_e und Bruchdehnung A über der Anlasstemperatur. Höher anlassen: R_m und R_e sinken, A steigt. Buchbeispiel: 34Cr4 bei 550 °C angelassen hat R_e ≈ 620 N/mm².', 'Vergüten, Antworten 3 und 4', { kapitel: 'vergueten', bild: 'schaubild' }),
+  w('ve-tabelle', VE, 'bild', 'Härtebedingungen aus der Tabelle', 'Im Tabellenbuch stehen pro Stahl Härtetemperatur, Abkühlmittel und die Härte nach dem Anlassen bei 100, 200, 300 °C. Man wählt die höchste Anlasstemperatur, die die geforderte Härte noch erreicht. Buchbeispiel Hammer C80U, mindestens 60 HRC: 780–820 °C, Wasser, anlassen auf 200 °C.', 'Vergüten, Antwort 11', { kapitel: 'vergueten', bild: 'tabelle' }),
+
+  // ---- Oberflächenhärten ----
+  w('ob-rand', OB, 'merksatz', 'Randschichthärten', 'Eine dünne Aussenschicht wird rasch stark erwärmt und sofort abgeschreckt. Tiefere Bereiche bleiben ungehärtet. Wärmequellen: Flamme, Induktion oder Tauchen ins Warmbad.', 'Vergüten, Antwort 5', { kapitel: 'vergueten', bild: 'flamm' }),
+  w('ob-einsatz', OB, 'merksatz', 'Einsatzhärten', 'Einsatzstähle haben nur 0,1–0,2 % C und sind kaum härtbar. Beim Aufkohlen diffundiert Kohlenstoff in die Randzone. Danach härten: harte Randzone, zäher Kern.', 'Vergüten, Antwort 6', { kapitel: 'vergueten' }),
+  w('ob-aufkohlen', OB, 'begriff', 'Aufkohlungsverfahren', 'Fest: Pulveraufkohlen in einer Koks-Kohle-Packung im Glühofen. Flüssig: Salzbadaufkohlen. Gasförmig: Gasaufkohlen im Ofen.', 'Vergüten, Antwort 7', { kapitel: 'vergueten' }),
+  w('ob-einsatzarten', OB, 'begriff', 'Einsatz-Härteverfahren', 'Direkthärten: aus der Aufkohlungswärme abschrecken. Einfachhärten: abkühlen, wieder erwärmen, abschrecken. Härten nach isothermischer Umwandlung: im Warmbad (Salzbad) halten, dann härten. Danach immer anlassen.', 'Vergüten, Antwort 8', { kapitel: 'vergueten', bild: 'verlauf-einsatz' }),
+  w('ob-nitrieren', OB, 'merksatz', 'Nitrieren', 'Die Randzone wird mit Stickstoff angereichert. Er bildet sehr harte Nitride. Die Schicht ist verschleissfest, gleitet gut und bleibt bis ca. 500 °C hart. Nachteil: schlechte Verbindung zum Grundwerkstoff, bei hoher Flächenpressung kann sie abplatzen.', 'Vergüten, Antworten 9 und 10', { kapitel: 'vergueten' }),
+
+  // ---- Korrosion ----
+  b('ko-begriff', 'Korrosion', 'begriff', 'Korrosion', 'Angriff und Zerstörung eines Metalls durch chemische oder elektrochemische Reaktion mit seiner Umgebung (Luft, Wasser, Erde, Chemikalien). Am häufigsten ist an Maschinen die elektrochemische Korrosion.', 'S. 508', { kapitel: 'korrosion' }),
+  b('ko-sauerstoff', 'Korrosion', 'merksatz', 'Sauerstoffkorrosion unter einem Tropfen', 'In der Mitte des Tropfens geht Eisen als Fe²⁺ in Lösung (Lokalanode). Am Rand kommt viel Sauerstoff hin (Lokalkatode), dort entstehen OH⁻-Ionen. Zusammen bilden sie Eisenhydroxid und daraus Rost FeO(OH), als Ring am Rand. Als Elektrolyt genügt schon ein dünner Feuchtigkeitsfilm.', 'S. 508', { kapitel: 'korrosion', bild: 'tropfen' }),
+  b('ko-element', 'Korrosion', 'formel', 'Galvanisches Element und Spannung', 'Zwei verschiedene Metalle in einem Elektrolyten. Das unedlere Metall ist die Anode und löst sich auf. Das edlere ist die Katode. Die Spannung ist der Abstand der Normalpotenziale.', 'S. 508–509', { kapitel: 'korrosion', formel: 'U = E_edel − E_unedel · Zn/Cu: 0,34 V − (−0,76 V) = 1,10 V', bild: 'element' }),
+  b('ko-reihe', 'Korrosion', 'bild', 'Spannungsreihe der Metalle', 'Normalpotenziale gegen Wasserstoff (0 V). Links unedel, rechts edel. Mg −2,37 · Al −1,66 · Zn −0,76 · Cr −0,74 · Fe −0,44 · Ni −0,25 · Sn −0,14 · Pb −0,13 · H 0 · Cu +0,34 · Ag +0,80 · Au +1,50 (in V).', 'S. 509', { kapitel: 'korrosion', bild: 'spannungsreihe' }),
+  b('ko-passiv', 'Korrosion', 'begriff', 'Passivierung', 'Manche Metalle bilden eine dichte Oxidschicht und verhalten sich dadurch edler als nach der Spannungsreihe. Beispiel: Chrom auf Stahl. Wird die Chromschicht verletzt, rostet der Stahl, nicht das Chrom. Darum sind chromhaltige Stähle (z. B. X5CrNi18-10) beständig.', 'S. 509', { kapitel: 'korrosion' }),
+  b('ko-hoch', 'Korrosion', 'begriff', 'Hochtemperaturkorrosion (Verzunderung)', 'Bei hoher Temperatur reagiert das Metall direkt mit dem Gas, ohne Feuchtigkeit. Tritt beim Schmieden, Glühen und Härten auf. Beispiel: 4 Fe + 3 O₂ → 2 Fe₂O₃ (Zunder).', 'S. 509', { kapitel: 'korrosion' }),
+  b('ko-arten', 'Korrosion', 'merksatz', 'Korrosionsarten', 'Flächenkorrosion: gleichmässiger Abtrag. Mulden- und Lochkorrosion: ungleichmässig, mit Mulden oder Löchern. Lochfrass: nadelfeine, tiefe Löcher, typisch bei nichtrostendem Stahl mit Chlorid, aber auch bei Al und Cu möglich. Kontaktkorrosion: zwei Metalle + Feuchtigkeit. Spaltkorrosion: wenig Sauerstoff im Spalt. Belüftungskorrosion: knapp unter dem Flüssigkeitsspiegel. Selektive Korrosion: inter- oder transkristallin. Spannungsriss- und Schwingungsrisskorrosion: Korrosion + Zugbelastung.', 'S. 510', { kapitel: 'korrosion', bild: 'korrArt' }),
+  b('ko-selektiv', 'Korrosion', 'begriff', 'Interkristallin und transkristallin', 'Interkristallin: Angriff entlang der Korngrenzen. Transkristallin: Angriff quer durch die Körner. Beide sind von blossem Auge kaum sichtbar und darum besonders gefährlich.', 'S. 510', { kapitel: 'korrosion' }),
+  b('ko-werkstoff', 'Korrosionsschutz', 'bild', 'Werkstoff passend wählen', 'Der beste und billigste Schutz ist ein beständiger Werkstoff. Unlegierter Stahl ist nur in trockener Raumluft beständig, an Meer und im Meerwasser unbrauchbar. Nichtrostender Stahl, Aluminium und Kupfer sind an der Luft gut beständig.', 'S. 511, Tabelle 1', { kapitel: 'korrosion', bild: 'bestaendigkeit' }),
+  b('ko-konstruktion', 'Korrosionsschutz', 'merksatz', 'Korrosionsschutzgerecht konstruieren', 'Gleiche Werkstoffe oder Isolierscheiben aus Kunststoff gegen Kontaktkorrosion. Spalte vermeiden: schweissen statt überlappend punkten, geschlossene Profile. Glatte Oberflächen. Keine scharfen Kerben (Spannungsspitzen).', 'S. 511', { kapitel: 'korrosion' }),
+  b('ko-fertigung', 'Korrosionsschutz', 'merksatz', 'Schutz in der Fertigung', 'Inhibitoren im Kühlschmierstoff bilden einen unsichtbaren Schutzfilm. Nach der Fertigung: Wasser entfernen, in Korrosionsschutzöl tauchen. Für das Lager: Klarlack oder ölgetränktes Papier. Blanke Teile (Führungen, Spindeln): Korrosionsschutzöl oder -fett.', 'S. 511–512', { kapitel: 'korrosion' }),
+  b('ko-schichten', 'Korrosionsschutz', 'merksatz', 'Schutzschichten', 'Chemisch: Phosphatieren, Brünieren, Chromatieren, danach einölen. Anstrich: Oberfläche entrosten (strahlen, schleifen), entfetten (waschen), phosphatieren, dann Grundschicht und Deckschicht. Metallisch: Feuerverzinken, galvanisch Nickel, Chrom.', 'S. 512–513', { kapitel: 'korrosion' }),
+  b('ko-kathodisch', 'Korrosionsschutz', 'merksatz', 'Katodischer Schutz', 'Das Bauteil wird zur Katode gemacht. Opferanode: unedleres Metall (z. B. Mg) leitend verbunden, es löst sich statt dem Bauteil auf. Fremdstrom: Bauteil am Minuspol einer Gleichstromquelle, Grafitanoden am Pluspol. Auch Zink auf Stahl schützt so: Bei einem Kratzer opfert sich das Zink.', 'S. 513', { kapitel: 'korrosion', bild: 'kathodisch' }),
+  b('ko-eloxal', 'Korrosionsschutz', 'begriff', 'Eloxieren (anodische Oxidation)', 'Das Al-Teil hängt als Anode im Elektrolysebad. Es wächst eine harte, fest haftende, durchsichtige Schicht aus Al₂O₃ (etwa 20 µm). Der Metallglanz bleibt.', 'S. 513', { kapitel: 'korrosion' }),
+
+  // ---- Schadensanalyse ----
+  b('sa-ziel', 'Schadensanalyse', 'merksatz', 'Ziel der Schadensanalyse', 'Ursache eines Bauteilschadens finden, damit der gleiche Schaden nicht wieder auftritt. Ablauf: Schaden → Untersuchung (Bruchbild, Werkstoffdaten, Belastung, Umgebung) → Ursache → Vermeidung durch Hersteller (Konstruktion, Werkstoff) oder Betreiber (Wartung, Belastung).', 'S. 514', { kapitel: 'korrosion' }),
+  b('sa-ursachen', 'Schadensanalyse', 'begriff', 'Mögliche Schadensursachen', 'Ungeeigneter Werkstoff, Fehler bei der Fertigung (z. B. falsche Härtetemperatur), Schaden bei der Montage, falsche Berechnung oder Gestaltung, Überlastung im Betrieb, schlechte Wartung (Schmierung), ungünstige Reibverhältnisse, Umgebungseinflüsse wie Korrosion.', 'S. 514', { kapitel: 'korrosion' }),
+  b('sa-bilder', 'Schadensanalyse', 'merksatz', 'Schadensbild → Ursache', 'Gewaltbruch: Überlastung. Dauerbruch: Schwingungen (Wechsellast). Lochfrass: korrosives Medium. Grobkorn: Überhitzung. Grübchen: Wälz- oder Stossverschleiss. Riefen, Furchen: Gleitverschleiss.', 'S. 515, Tabelle 1', { kapitel: 'korrosion' }),
+
+  // ---- Beanspruchung ----
+  b('be-arten', 'Beanspruchung', 'begriff', 'Beanspruchungsarten', 'Zug, Druck, Abscherung, Biegung, Verdrehung (Torsion). Knickung: schlanke Teile unter Druck weichen seitlich aus. Flächenpressung: Druck zwischen zwei Berührflächen. Mehrere Arten zugleich heissen zusammengesetzte Beanspruchung (z. B. Getriebewelle: Biegung + Torsion).', 'S. 516', { kapitel: 'beanspruchung', bild: 'beanspruchung' }),
+  b('be-festigkeit', 'Beanspruchung', 'begriff', 'Spannung und Festigkeit', 'Spannung = Kraft pro Querschnittsfläche, in N/mm². Festigkeit = Spannung, bei der die Zerstörung des Werkstoffs beginnt. Jede Beanspruchungsart hat ihre Festigkeit (z. B. Zugfestigkeit).', 'S. 516', { kapitel: 'beanspruchung', formel: 'σ = F : S · S = π · d² : 4' }),
+  b('be-faelle', 'Beanspruchung', 'bild', 'Belastungsfälle', 'I statisch: steigt auf einen Wert und bleibt. II dynamisch-schwellend: zwischen null und Höchstwert. III dynamisch-wechselnd: zwischen + und − (z. B. drehende Achse). Allgemein-dynamisch: ungleichmässig. Dynamische Lasten ermüden den Werkstoff: Die Dauerfestigkeit liegt tiefer als die statische Festigkeit.', 'S. 516–517', { kapitel: 'beanspruchung', bild: 'belastungsfall' }),
+  b('be-kerb', 'Beanspruchung', 'formel', 'Kerbwirkung', 'An Kerben (Absätze, Nuten, Riefen) verdichten sich die Kraftlinien, die Spannung steigt. Die Kerbwirkungszahl β_K liegt etwa zwischen 1,3 und 3. Abhilfe: Radien, Entlastungskerben, glatte Oberflächen.', 'S. 517', { kapitel: 'beanspruchung', formel: 'σ_zul = σ_lim : (β_K · ν)', bild: 'kerbe' }),
+  b('be-zul', 'Beanspruchung', 'formel', 'Zulässige Spannung', 'Grenzspannung σ_lim: statisch zäh R_e (oder R_p0,2), statisch spröde R_m, dynamisch Dauerfestigkeit. Aus Sicherheitsgründen teilt man durch die Sicherheitszahl ν > 1 (zäh ca. 1,5, spröde ca. 2). Buchbeispiel: R_e = 540 N/mm², ν = 1,8 → σ_zul = 300 N/mm².', 'S. 517', { kapitel: 'beanspruchung', formel: 'σ_zul = σ_lim : ν · ν = σ_lim : σ_vorhanden' }),
+];

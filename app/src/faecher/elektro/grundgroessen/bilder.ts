@@ -1,0 +1,328 @@
+// Bilder für das Kapitel «Grundgrössen» (Stromstärke, Stromdichte, Widerstand, Leitwert, Farbcode).
+// Farben: Strom grün (C.M), Längen und Masse blau (C.L), Ergebnis violett (C.R), Hervorhebung orange (C.V).
+// Jedes Bild kann sich in Stufen aufbauen (für die Bild-Erklärung).
+import { C, blatt, el, line, massH, ref, txt } from '../../../core/draw/svg';
+
+export const FARBEN: Record<string, string> = {
+  Schwarz: '#151515', Braun: '#7b4a1e', Rot: '#d32f2f', Orange: '#f57c00', Gelb: '#fbc02d',
+  Grün: '#2e8b3e', Blau: '#1976d2', Violett: '#7b1fa2', Grau: '#9e9e9e', Weiss: '#ffffff',
+  Gold: '#c9a227', Silber: '#bfc5cc', '?': '#e3e6ea',
+};
+
+const dr = { 'stroke-width': 1.8 };
+const fett = { 'font-weight': 600 };
+const mitte = { 'text-anchor': 'middle' };
+
+/** Strompfeil (grün) mit Beschriftung. */
+function strom(s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number, t?: string, tx = 0, ty = 0) {
+  line(s, x1, y1, x2, y2, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });
+  if (t) txt(s, tx, ty, t, { fill: C.M, ...fett, 'font-size': 18 });
+}
+
+/** Kasten mit Ergebnis (violett) unten im Bild. */
+function ergebnis(s: SVGSVGElement, y: number, t: string) {
+  const w = Math.min(620, 28 + t.length * 10.6);
+  s.append(el('rect', { x: 320 - w / 2, y: y - 24, width: w, height: 36, rx: 6, fill: '#f1ecfa', stroke: C.R, 'stroke-width': 1.4 }));
+  txt(s, 320, y + 1, t, { ...mitte, fill: C.R, ...fett, 'font-size': 19 });
+}
+
+// ------------------------------------------------------------------
+// Farbcode
+// ------------------------------------------------------------------
+
+/**
+ * Widerstand mit 4 Farbringen. stufe = wie viele Ringe schon gedeutet sind (0–4).
+ * deute: Bedeutung pro Ring, z. B. ['1', '5', '× 100', '± 5 %'].
+ */
+export function ringe(farben: string[], o: { stufe?: number; deute?: string[]; ergebnis?: string; titel?: string; hervor?: number } = {}) {
+  const h = o.ergebnis ? 290 : 250;
+  const s = blatt(h, o.titel ?? 'Widerstand mit Farbringen');
+  const Y = 95;
+  line(s, 70, Y, 190, Y, { 'stroke-width': 3, stroke: '#8a8f96' });
+  line(s, 450, Y, 570, Y, { 'stroke-width': 3, stroke: '#8a8f96' });
+  s.append(el('rect', { x: 180, y: Y - 34, width: 280, height: 68, rx: 30, fill: '#e9d6ac', stroke: '#8b7340', 'stroke-width': 1.6 }));
+  const xs = [228, 278, 328, 412];
+  const stufe = o.stufe ?? 0;
+  farben.forEach((fa, i) => {
+    const x = xs[i];
+    const hell = fa === 'Weiss' || fa === '?' || fa === 'Gelb' || fa === 'Silber';
+    s.append(el('rect', { x: x - 10, y: Y - 33, width: 20, height: 66, fill: FARBEN[fa] ?? '#ccc', stroke: hell ? '#777' : 'none', 'stroke-width': 0.8 }));
+    if (fa === '?') txt(s, x, Y + 6, '?', { ...mitte, ...fett, 'font-size': 21, fill: C.GRAU });
+    if (o.hervor === i) s.append(el('rect', { x: x - 15, y: Y - 39, width: 30, height: 78, rx: 4, fill: 'none', stroke: C.V, 'stroke-width': 3 }));
+    // Name des Rings, abwechselnd auf zwei Zeilen, damit nichts überlappt
+    const ny = i % 2 === 0 ? Y + 62 : Y + 82;
+    line(s, x, Y + 36, x, ny - 14, { stroke: '#9aa3ad', 'stroke-width': 1 });
+    if (fa !== '?') txt(s, x, ny, fa, { ...mitte, 'font-size': 16 });
+    txt(s, x, Y - 46, `${i + 1}.`, { ...mitte, 'font-size': 15, fill: C.GRAU });
+    if (o.deute && i < stufe) txt(s, x, Y + 118, o.deute[i], { ...mitte, fill: C.L, ...fett, 'font-size': 19 });
+  });
+  if (o.deute && stufe > 0) {
+    txt(s, 70, Y + 118, 'heisst:', { 'font-size': 16, fill: C.GRAU });
+  }
+  // Leserichtung
+  line(s, 205, Y - 62, 345, Y - 62, { stroke: C.GRAU, 'stroke-width': 1.4, 'marker-end': ref(s, 'D') });
+  txt(s, 196, Y - 58, 'lesen', { 'text-anchor': 'end', 'font-size': 15, fill: C.GRAU });
+  if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
+  return s;
+}
+
+// ------------------------------------------------------------------
+// Draht, Leitung, Querschnitt
+// ------------------------------------------------------------------
+
+export const MAT: Record<string, { name: string; rho: number; farbe: string; rand: string }> = {
+  Cu: { name: 'Kupfer', rho: 0.0178, farbe: '#e0915a', rand: '#9a5426' },
+  Al: { name: 'Aluminium', rho: 0.028, farbe: '#d3d7dc', rand: '#7d858e' },
+  Ko: { name: 'Konstantan', rho: 0.49, farbe: '#c9b48a', rand: '#7a6740' },
+};
+
+/**
+ * Gerader Draht mit Länge und Querschnitt.
+ * zeigeA: Fläche im Querschnitt einblenden. zeigeI: Strompfeil. ergebnis: violetter Kasten.
+ */
+export function draht(o: {
+  mat: string; l: string; d: string; I?: string; zeigeA?: string; ergebnis?: string; quelle?: string;
+  hervor?: 'l' | 'd' | 'A'; titel?: string;
+}) {
+  const m = MAT[o.mat];
+  const h = o.ergebnis ? 300 : 260;
+  const s = blatt(h, o.titel ?? `Draht aus ${m.name}`);
+  const Y = 140, X1 = 70, X2 = 420;
+  txt(s, X1, 48, `${m.name}: ρ = ${String(m.rho).replace('.', ',')} Ω · mm²/m`, { 'font-size': 18 });
+  if (o.quelle) txt(s, X1, 70, o.quelle, { 'font-size': 18, fill: C.L, ...fett });
+  // Draht als Zylinder
+  s.append(el('rect', { x: X1, y: Y - 10, width: X2 - X1, height: 20, fill: m.farbe, stroke: m.rand, 'stroke-width': 1.4 }));
+  s.append(el('ellipse', { cx: X2, cy: Y, rx: 5, ry: 10, fill: m.farbe, stroke: m.rand, 'stroke-width': 1.4 }));
+  line(s, X1 + 6, Y - 4, X2 - 6, Y - 4, { stroke: '#fff', 'stroke-width': 2, opacity: 0.5 });
+  if (o.hervor === 'l') s.append(el('rect', { x: X1 - 6, y: Y - 16, width: X2 - X1 + 12, height: 32, rx: 6, fill: 'none', stroke: C.V, 'stroke-width': 3 }));
+  // Länge
+  massH(s, X1, X2, Y + 52, o.l, Y + 14, Y + 14);
+  // Strom
+  if (o.I) strom(s, X1 + 20, Y - 28, X1 + 150, Y - 28, o.I, X1 + 160, Y - 23);
+  // Querschnitt rechts, vergrössert
+  const QX = 548, R = 56;
+  line(s, X2 + 10, Y, QX - R - 8, Y, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
+  s.append(el('circle', { cx: QX, cy: Y, r: R, fill: m.farbe, stroke: m.rand, 'stroke-width': 1.6 }));
+  if (o.hervor === 'A' || o.zeigeA) s.append(el('circle', { cx: QX, cy: Y, r: R + 5, fill: 'none', stroke: C.V, 'stroke-width': 3 }));
+  line(s, QX - R, Y, QX + R, Y, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D'), stroke: o.hervor === 'd' ? C.V : C.INK, 'stroke-width': o.hervor === 'd' ? 2.4 : 1 });
+  txt(s, QX, Y - 12, o.d, { ...mitte, fill: C.L, ...fett, 'font-size': 17 });
+  txt(s, QX, Y + R + 22, 'Querschnitt', { ...mitte, 'font-size': 15, fill: C.GRAU });
+  if (o.zeigeA) txt(s, QX, Y + R + 42, o.zeigeA, { ...mitte, fill: C.V, ...fett, 'font-size': 18 });
+  if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
+  return s;
+}
+
+/** Verlängerungskabel: Hin- und Rückleiter, Last rechts. stufe 1: beide Leiter orange (2 · l). */
+export function leitung(o: { l: string; A: string; I?: string; stufe?: number; ergebnis?: string; last?: string }) {
+  const h = o.ergebnis ? 300 : 260;
+  const s = blatt(h, 'Verlängerungskabel');
+  const YT = 80, YB = 170, XL = 110, XR = 480;
+  const hin = (o.stufe ?? 0) >= 1;
+  const st: Record<string, string | number> = hin ? { stroke: C.V, 'stroke-width': 4 } : { stroke: C.INK, 'stroke-width': 3 };
+  // Steckdose
+  s.append(el('rect', { x: XL - 70, y: YT - 10, width: 60, height: YB - YT + 20, rx: 8, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
+  txt(s, XL - 40, (YT + YB) / 2 + 5, '230 V', { ...mitte, 'font-size': 16, ...fett });
+  line(s, XL - 10, YT, XR, YT, st);
+  line(s, XL - 10, YB, XR, YB, st);
+  if (hin) {
+    txt(s, (XL + XR) / 2, YT - 12, 'Hinleiter: l', { ...mitte, fill: C.V, ...fett, 'font-size': 16 });
+    txt(s, (XL + XR) / 2, YB + 22, 'Rückleiter: l', { ...mitte, fill: C.V, ...fett, 'font-size': 16 });
+  }
+  // Last
+  s.append(el('rect', { x: XR, y: YT - 10, width: 90, height: YB - YT + 20, rx: 8, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.5 }));
+  txt(s, XR + 45, (YT + YB) / 2 + 5, o.last ?? 'Gerät', { ...mitte, 'font-size': 16, ...fett });
+  if (o.I) {
+    strom(s, XL + 20, YT + 18, XL + 130, YT + 18, o.I, XL + 140, YT + 23);
+    line(s, XL + 130, YB - 18, XL + 20, YB - 18, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });
+  }
+  massH(s, XL, XR, YB + 52, `l = ${o.l} (einfach), A = ${o.A}`, YB + 6, YB + 6);
+  if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
+  return s;
+}
+
+/**
+ * Zwei Querschnitte nebeneinander. punkte: gleich viele Punkte in beiden = gleicher Strom,
+ * dichter = grössere Stromdichte.
+ */
+export function zweiQuerschnitte(
+  a: { r: number; name: string; unter?: string; mat?: string },
+  b: { r: number; name: string; unter?: string; mat?: string },
+  o: { punkte?: number; ergebnis?: string; titel?: string } = {},
+) {
+  const h = o.ergebnis ? 300 : 260;
+  const s = blatt(h, o.titel ?? 'Zwei Querschnitte');
+  const Y = 120;
+  [[a, 200], [b, 440]].forEach(([q0, cx]) => {
+    const q = q0 as typeof a, x = cx as number;
+    const m = MAT[q.mat ?? 'Cu'];
+    s.append(el('circle', { cx: x, cy: Y, r: q.r, fill: m.farbe, stroke: m.rand, 'stroke-width': 1.6 }));
+    txt(s, x, Y - 78, q.name, { ...mitte, ...fett, 'font-size': 19 });
+    if (q.unter) txt(s, x, Y + 92, q.unter, { ...mitte, fill: C.L, ...fett, 'font-size': 18 });
+    if (o.punkte) {
+      // gleich viele Punkte im Kreis verteilen (Sonnenblumen-Muster)
+      for (let i = 0; i < o.punkte; i++) {
+        const rr = (q.r - 5) * Math.sqrt((i + 0.5) / o.punkte), w = i * 2.39996;
+        s.append(el('circle', { cx: x + rr * Math.cos(w), cy: Y + rr * Math.sin(w), r: 2.6, fill: C.M }));
+      }
+    }
+  });
+  if (o.punkte) txt(s, 320, Y + 4, 'gleicher Strom', { ...mitte, 'font-size': 15, fill: C.M });
+  if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
+  return s;
+}
+
+/** Zwei Drähte übereinander: Länge und Dicke im Verhältnis. */
+export function zweiDraehte(kl: number, kd: number, o: { stufe?: number; ergebnis?: string; r1?: string } = {}) {
+  const h = o.ergebnis ? 330 : 290;
+  const s = blatt(h, 'Alter und neuer Draht');
+  const L = 130, D = 8, X = 120;
+  const m = MAT.Cu;
+  const zeile = (y: number, l: number, d: number, name: string) => {
+    s.append(el('rect', { x: X, y: y - d / 2, width: l, height: d, fill: m.farbe, stroke: m.rand, 'stroke-width': 1.2 }));
+    txt(s, X - 12, y + 5, name, { 'text-anchor': 'end', ...fett, 'font-size': 18 });
+  };
+  zeile(80, L, D, 'alt');
+  zeile(170, L * kl, D * kd, 'neu');
+  if (o.r1) txt(s, X + L + 14, 85, o.r1, { fill: C.R, ...fett, 'font-size': 18 });
+  const st = o.stufe ?? 0;
+  if (st >= 1) txt(s, X, 170 + (D * kd) / 2 + 30, `${kl} × so lang → R × ${kl}`, { fill: C.V, ...fett, 'font-size': 18 });
+  if (st >= 2) txt(s, X, 170 + (D * kd) / 2 + 56, `${kd} × so dick → A × ${kd * kd} → R : ${kd * kd}`, { fill: C.V, ...fett, 'font-size': 18 });
+  if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
+  return s;
+}
+
+// ------------------------------------------------------------------
+// Stromkreis, Ladung, Einheiten, Netzteil, Leitwert
+// ------------------------------------------------------------------
+
+/**
+ * Einfacher Stromkreis: Quelle links mit + oben und − unten, Verbraucher rechts.
+ * zeige: 'tech' = technische Stromrichtung (grün), 'elek' = Elektronen (orange), 'beide'.
+ */
+export function kreis(o: { last?: string; zeige?: 'tech' | 'elek' | 'beide'; wirkung?: string; titel?: string } = {}) {
+  const h = o.wirkung ? 290 : 250;
+  const s = blatt(h, o.titel ?? 'Einfacher Stromkreis');
+  const XL = 150, XR = 470, YT = 60, YB = 200;
+  line(s, XL, YT, XR, YT, dr);
+  line(s, XL, YB, XR, YB, dr);
+  line(s, XL, YT, XL, 100, dr);
+  line(s, XL, 160, XL, YB, dr);
+  line(s, XR, YT, XR, 100, dr);
+  line(s, XR, 160, XR, YB, dr);
+  // Quelle (Batterie: langer Strich +, kurzer −)
+  line(s, XL - 26, 115, XL + 26, 115, { 'stroke-width': 3 });
+  line(s, XL - 14, 145, XL + 14, 145, { 'stroke-width': 6 });
+  line(s, XL, 100, XL, 115, dr);
+  line(s, XL, 145, XL, 160, dr);
+  txt(s, XL - 40, 112, '+', { ...fett, 'font-size': 24, fill: '#c62828', ...mitte });
+  txt(s, XL - 40, 155, '−', { ...fett, 'font-size': 26, fill: '#1565c0', ...mitte });
+  // Verbraucher
+  s.append(el('rect', { x: XR - 45, y: 100, width: 90, height: 60, rx: 6, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.5 }));
+  const name = o.last ?? 'Lampe';
+  txt(s, XR, 136, name, { ...mitte, 'font-size': name.length > 10 ? 11 : 13, ...fett });
+  const z = o.zeige;
+  if (z === 'tech' || z === 'beide') {
+    strom(s, XL + 40, YT - 14, XR - 60, YT - 14);
+    txt(s, (XL + XR) / 2, YT - 24, 'technisch: + → Verbraucher → −', { ...mitte, fill: C.M, ...fett, 'font-size': 16 });
+  }
+  if (z === 'elek' || z === 'beide') {
+    line(s, XR - 60, YB + 16, XL + 40, YB + 16, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
+    for (let x = XL + 70; x < XR - 70; x += 40) s.append(el('circle', { cx: x, cy: YB, r: 4, fill: C.V }));
+    txt(s, (XL + XR) / 2, YB + 38, 'Elektronen: − → Verbraucher → +', { ...mitte, fill: C.V, ...fett, 'font-size': 16 });
+  }
+  if (o.wirkung) ergebnis(s, h - 22, o.wirkung);
+  return s;
+}
+
+/** Akku mit Gerät: Ladung Q, Strom I, Zeit t. */
+export function akku(o: { Q: string; I: string; t: string; ergebnis?: string }) {
+  const h = o.ergebnis ? 280 : 240;
+  const s = blatt(h, 'Akku und Gerät');
+  s.append(el('rect', { x: 90, y: 70, width: 150, height: 90, rx: 10, fill: '#cfe3d4', stroke: '#2e6b40', 'stroke-width': 1.6 }));
+  s.append(el('rect', { x: 240, y: 100, width: 12, height: 30, rx: 2, fill: '#2e6b40' }));
+  txt(s, 165, 110, 'Akku', { ...mitte, ...fett, 'font-size': 19 });
+  txt(s, 165, 135, o.Q, { ...mitte, fill: C.V, ...fett, 'font-size': 19 });
+  s.append(el('rect', { x: 420, y: 70, width: 130, height: 90, rx: 10, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.5 }));
+  txt(s, 485, 120, 'Gerät', { ...mitte, ...fett, 'font-size': 19 });
+  line(s, 252, 115, 420, 115, dr);
+  strom(s, 275, 98, 395, 98, o.I, 290, 88);
+  // Uhr
+  s.append(el('circle', { cx: 335, cy: 180, r: 20, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
+  line(s, 335, 180, 335, 166, { 'stroke-width': 2 });
+  line(s, 335, 180, 346, 186, { 'stroke-width': 2 });
+  txt(s, 365, 186, o.t, { fill: C.L, ...fett, 'font-size': 19 });
+  if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
+  return s;
+}
+
+/** Einheitentreppe kA – A – mA – µA. hervor = Index der Stufen, die gerade gebraucht werden. */
+export function einheiten(o: { hervor?: [number, number]; ergebnis?: string } = {}) {
+  const h = o.ergebnis ? 260 : 220;
+  const s = blatt(h, 'Einheiten der Stromstärke');
+  const E = ['kA', 'A', 'mA', 'µA'];
+  const xs = [110, 250, 390, 530];
+  E.forEach((e, i) => {
+    const an = o.hervor && i >= Math.min(...o.hervor) && i <= Math.max(...o.hervor);
+    s.append(el('rect', { x: xs[i] - 45, y: 40 + i * 30, width: 90, height: 44, rx: 8, fill: an ? '#fdeadf' : '#f2f4f7', stroke: an ? C.V : '#9aa3ad', 'stroke-width': an ? 2.4 : 1.2 }));
+    txt(s, xs[i], 68 + i * 30, e, { ...mitte, ...fett, 'font-size': 21 });
+    if (i < 3) {
+      line(s, xs[i] + 46, 62 + i * 30, xs[i + 1] - 48, 80 + i * 30, { stroke: C.L, 'stroke-width': 2, 'marker-end': ref(s, 'L') });
+      txt(s, (xs[i] + xs[i + 1]) / 2, 62 + i * 30, '· 1000', { ...mitte, fill: C.L, 'font-size': 16, ...fett });
+    }
+  });
+  txt(s, 110, 190, 'nach unten: mal 1000 · nach oben: durch 1000', { 'font-size': 16, fill: C.GRAU });
+  if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
+  return s;
+}
+
+/** Netzteil: links Wechselspannung (Sinus), rechts Gleichspannung (gerade Linie). */
+export function netzteil(o: { stufe?: number; ergebnis?: string } = {}) {
+  const h = o.ergebnis ? 280 : 240;
+  const s = blatt(h, 'Netzteil');
+  const st = o.stufe ?? 0;
+  s.append(el('rect', { x: 225, y: 60, width: 190, height: 100, rx: 10, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
+  txt(s, 320, 105, 'Netzteil', { ...mitte, ...fett, 'font-size': 19 });
+  txt(s, 320, 128, '230 V AC → 12 V DC', { ...mitte, 'font-size': 15 });
+  line(s, 180, 110, 225, 110, dr);
+  line(s, 415, 110, 460, 110, dr);
+  txt(s, 120, 60, 'Input: 230 V AC', { ...mitte, ...fett, 'font-size': 16 });
+  txt(s, 520, 60, 'Output: 12 V DC', { ...mitte, ...fett, 'font-size': 16 });
+  // Achsen
+  [[60, 'AC'], [460, 'DC']].forEach(([x0]) => {
+    const x = x0 as number;
+    line(s, x, 110, x + 120, 110, { stroke: '#9aa3ad' });
+  });
+  if (st >= 1) {
+    let d = 'M60,110';
+    for (let i = 1; i <= 120; i++) d += ` L${60 + i},${110 - 28 * Math.sin((i / 120) * 4 * Math.PI)}`;
+    s.append(el('path', { d, fill: 'none', stroke: C.V, 'stroke-width': 2.4 }));
+    txt(s, 120, 170, 'wechselt die Richtung', { ...mitte, fill: C.V, 'font-size': 15, ...fett });
+  }
+  if (st >= 2) {
+    line(s, 460, 84, 580, 84, { stroke: C.M, 'stroke-width': 2.4 });
+    txt(s, 520, 170, 'immer gleiche Richtung', { ...mitte, fill: C.M, 'font-size': 15, ...fett });
+  }
+  if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
+  return s;
+}
+
+/** Widerstand R und Leitwert G als Kehrwert. */
+export function kehrwert(o: { R: string; G: string; stufe?: number; ergebnis?: string }) {
+  const h = o.ergebnis ? 260 : 220;
+  const s = blatt(h, 'Widerstand und Leitwert');
+  s.append(el('rect', { x: 110, y: 70, width: 120, height: 50, rx: 4, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
+  txt(s, 170, 101, o.R, { ...mitte, ...fett, 'font-size': 19 });
+  txt(s, 170, 58, 'Widerstand R in Ω', { ...mitte, 'font-size': 15, fill: C.GRAU });
+  s.append(el('rect', { x: 410, y: 70, width: 120, height: 50, rx: 25, fill: '#e3f1e7', stroke: C.M, 'stroke-width': 1.6 }));
+  txt(s, 470, 101, o.G, { ...mitte, ...fett, 'font-size': 19, fill: C.M });
+  txt(s, 470, 58, 'Leitwert G in S', { ...mitte, 'font-size': 15, fill: C.GRAU });
+  if ((o.stufe ?? 0) >= 1) {
+    line(s, 236, 88, 404, 88, { stroke: C.V, 'stroke-width': 2.4, 'marker-end': ref(s, 'V') });
+    line(s, 404, 104, 236, 104, { stroke: C.V, 'stroke-width': 2.4, 'marker-end': ref(s, 'V') });
+    txt(s, 320, 80, 'G = 1 : R', { ...mitte, fill: C.V, ...fett, 'font-size': 16 });
+    txt(s, 320, 124, 'R = 1 : G', { ...mitte, fill: C.V, ...fett, 'font-size': 16 });
+  }
+  txt(s, 320, 170, 'grosser Widerstand = kleiner Leitwert', { ...mitte, 'font-size': 16, fill: C.GRAU });
+  if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
+  return s;
+}

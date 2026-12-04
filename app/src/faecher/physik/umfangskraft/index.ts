@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -24,5 +25,6 @@ export const umfangskraft: Kapitel = {
     { id: 'mehrstufig', title: 'Mehrere Stufen und Wellen', ziel: 'Du folgst dem Drehmoment durch mehrere Räder, Wellen und Lager bis zur Last.', hilfreich: ['getriebe'] },
     { id: 'pruefen', title: 'Fehler und Plausibilität', ziel: 'Du erkennst die typischen Fehler (d statt d : 2, i verkehrt) und prüfst, ob ein Resultat sinnvoll ist.', hilfreich: ['getriebe'] },
   ],
+  erkl: ERKL['umfang'],
   aufgaben: AUFGABEN,
 };

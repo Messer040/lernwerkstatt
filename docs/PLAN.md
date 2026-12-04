@@ -1,0 +1,31 @@
+# Plan: Was kommt als Nächstes?
+
+**Jeder Chat liest diese Datei zuerst.** Hier steht immer die aktuelle Reihenfolge. Den nächsten offenen Punkt nehmen, nicht selbst neu planen.
+Stand: 04.12.2026. Zurzeit keine Prüfungen.
+
+Zwei Spuren, damit zwei Chats sich nicht stören. Arbeitet nur ein Chat: Spur A zuerst, dazwischen 1–2 Punkte aus Spur B.
+Status: offen · in Arbeit (Datum) · erledigt (Datum). Regeln für mehrere Chats: CLAUDE.md.
+
+## Spur A: Inhalt (Heilige Bibliothek, Buchtreue)
+Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.md, ausschnitte/).
+
+| Nr. | Punkt | Ordner | Status |
+|---|---|---|---|
+| A1 | Kapitel «Schweissnähte» (S. 127–130): Begriffe, Grundsymbole, Pfeil-/Gegenseite, Zusatzsymbole, Bemassung a/z, unterbrochene Nähte | `faecher/zeichnung/schweissen` | in Arbeit (04.12.) |
+| A2 | Zahnräder darstellen und bemassen (S. 122–123) | `faecher/zeichnung/zahnrad-darstellung` | in Arbeit (04.12., 21:45) |
+| A3 | Wälzlager darstellen (S. 124) und auswählen (S. 280) | `faecher/maschinen/lagerarten` | offen |
+| A4 | Normteile mit Buchtabellen: Sicherungsringe, RWDR, O-Ringe (S. 126, 287, 288) | `faecher/zeichnung/normteile` | offen |
+| A5 | Gewinde und Schrauben darstellen, Federn, Keilwellen (S. 121, 126) | `faecher/zeichnung/gewinde` | offen |
+| A6 | Klebe-, Falz-, Druckfügeverbindungen (S. 130), als Nachschlagen | `faecher/zeichnung/wissen.ts` | offen |
+
+## Spur B: Optik (Handy)
+| Nr. | Punkt | Status |
+|---|---|---|
+| B1 | Tabellenbilder Korrosion/Vergüten: Schrift grösser | erledigt 04.12. |
+| B2 | Knopfzeile am Handy überlappt (Tipp / Bild-Erklärung schliessen) | erledigt 04.12. |
+| B3 | Bilder am Handy: 108 Bilder mit Schrift unter 9 px, die schlimmsten zuerst | in Arbeit (04.12., 22:00) |
+| B4 | Form und Lage fz1–fz14: Blätter am Handy zu klein | offen |
+| B5 | Antworten fz1–fz14 gleich lang | offen |
+| B6 | Kleine Beschriftungen: Schubkarre F_G, Parallelschaltung p20 | offen |
+
+Alles Weitere: `docs/VERBESSERUNGEN.md`. Wenn eine Spur leer ist, die nächsten Punkte von dort hier eintragen.

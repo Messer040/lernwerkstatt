@@ -2,7 +2,8 @@
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
-import { saeulen } from '../../../core/draw/svg';
+import { kraefteplan, saeulen } from '../../../core/draw/svg';
+import { buch } from '../../werkstoff/daten';
 import * as B from './bilder';
 
 const rad = (a: number) => (a * Math.PI) / 180;
@@ -720,6 +721,77 @@ export const AUFGABEN: Task[] = [
         `Anteil in Stangenrichtung je Seil: ${eq(p.F + ' kN · ' + fmt(dx) + ' : ' + fmt(L, 3) + ' = ' + fmt((p.F * dx) / L) + ' kN')}. Zwei Seile: Stangenkraft ${eq(fmt((2 * p.F * dx) / L) + ' kN')} (Zug).`,
         'Die Queranteile der beiden Seile eines Pfostens sind gleich gross und entgegengesetzt. Sie heben sich auf.',
       ];
+    },
+  }),
+
+  // Tafel-Beispiel des Lehrers (02.12.2026): zeichnerisch mit Längenmassstab M_z und Kräftemassstab M_F, dann rechnerisch.
+  task<{ FG: number; b: number; h: number; hw: number; hh: number; MF: number }>({
+    id: 'z23', karte: 'symmetrisch', stufe: 2, familie: 'kette',
+    title: 'Last an zwei Seilen: zeichnerisch und rechnerisch (Tafel)', src: 'Tafel Lehrer, 02.12.2026',
+    gen: buch({ FG: 2000, b: 3200, h: 1200, hw: 1600, hh: 1200, MF: 50 }, () => {
+      const [b, h] = pick([[3200, 1200], [2400, 900], [3000, 2000], [4000, 1500], [2400, 1600]]);
+      return { FG: pick([1200, 1500, 2000, 2500, 3000]), b, h, hw: b / 2, hh: h, MF: pick([50, 100]) };
+    }),
+    draw: (p) => B.haengend(p, { FG: `F_G = ${p.FG} N`, b: `${p.b}`, h: `${p.h}` }),
+    text: (p) => {
+      const al = Math.atan(p.h / (p.b / 2)), F = p.FG / 2 / Math.sin(al), mess = Math.round(F / p.MF);
+      return `Eine Last ${f('F_G = ' + p.FG + ' N')} hängt an zwei gleich langen Seilen. Die Seile sind oben ${l(p.b + ' mm')} auseinander, die Last hängt ${l(p.h + ' mm')} tiefer. Längenmassstab M_z: 100 mm ≙ 1 cm. Kräftemassstab M_F: ${p.MF} N ≙ 1 cm. a) Wie lang zeichnen Sie F_G? b) Wie gross ist der Winkel α zwischen Seil und Waagrechter? c) Wie gross ist die Seilkraft F₁ = F₂ rechnerisch? d) Im Kräfteplan messen Sie ${mess} cm. Welche Kraft ergibt das zeichnerisch?`;
+    },
+    asks: (p) => {
+      const al = Math.atan(p.h / (p.b / 2)), F = p.FG / 2 / Math.sin(al);
+      return [
+        { k: 'a) Pfeillänge F_G', unit: 'cm', v: p.FG / p.MF },
+        { k: 'b) α', unit: '°', v: deg(al) },
+        { k: 'c) F₁ = F₂', unit: 'N', v: F },
+        { k: 'd) F zeichnerisch', unit: 'N', v: Math.round(F / p.MF) * p.MF },
+      ];
+    },
+    fehler: (p) => {
+      const al = Math.atan(p.h / (p.b / 2));
+      return [
+        { ask: 0, v: p.FG * p.MF, msg: 'Länge = Kraft : M_F, nicht Kraft · M_F.' },
+        { ask: 1, v: deg(Math.atan(p.h / p.b)), msg: 'Ein Seil überbrückt waagrecht nur die Hälfte des Abstands: ' + p.b / 2 + ' mm.' },
+        { ask: 1, v: deg(Math.atan(p.b / 2 / p.h)), msg: 'Das ist der Winkel zur Senkrechten. α liegt an der Waagrechten: tan α = Höhe : halber Abstand.' },
+        { ask: 2, v: p.FG / 2, msg: 'Du hast nur F_G halbiert. Das Seil hängt schräg, nur sein senkrechter Anteil F · sin α trägt.' },
+        { ask: 2, v: p.FG / Math.sin(al), msg: 'Jedes Seil trägt nur die Hälfte von F_G: F = (F_G : 2) : sin α.' },
+      ];
+    },
+    tipps: () => [
+      'Zeichnerisch: Lageplan im Längenmassstab, Kräfteplan im Kräftemassstab. Länge = Kraft : M_F.',
+      'Winkel: tan α = Gegenkathete : Ankathete = Höhe : (Abstand : 2).',
+      'Rechnerisch: Jedes Seil trägt F_G : 2 mit seinem senkrechten Anteil. F = (F_G : 2) : sin α.',
+    ],
+    loesung: (p) => {
+      const al = Math.atan(p.h / (p.b / 2)), F = p.FG / 2 / Math.sin(al), mess = Math.round(F / p.MF);
+      return [
+        `a) ${eq(l('Länge') + ' = ' + f('F_G') + ' : M_F = ' + p.FG + ' N : ' + p.MF + ' N/cm = ' + l(fmt(p.FG / p.MF) + ' cm'))}`,
+        `b) ${eq('tan α = ' + p.h + ' mm : ' + p.b / 2 + ' mm = ' + fmt(Math.tan(al), 3))}, also ${eq('α = ' + fmt(deg(al), 2) + '°')}`,
+        `c) ${eq(f('F₁') + ' = ' + f('F₂') + ' = (' + f('F_G') + ' : 2) : sin α = ' + p.FG / 2 + ' N : sin ' + fmt(deg(al), 2) + '° = ' + f(fmt(F) + ' N'))}`,
+        `d) ${eq(mess + ' cm · ' + p.MF + ' N/cm = ' + f(mess * p.MF + ' N'))}. Zeichnerisch ist das Resultat etwas ungenauer als gerechnet.`,
+      ];
+    },
+    erklaerung: (p) => {
+      const al = Math.atan(p.h / (p.b / 2)), F = p.FG / 2 / Math.sin(al), mess = Math.round(F / p.MF), hD = 90 - deg(al);
+      const fs = [{ F: p.FG, a: -90, lab: 'F_G' }, { F, a: 90 - hD, lab: 'F_2' }, { F, a: 90 + hD, lab: 'F_1' }];
+      const plan = (n: number) => () => kraefteplan(fs, { R: false, n, h: 320, titel: ' ' });
+      return {
+        schritte: [
+          { cap: 'Die Last hängt an zwei gleich langen Seilen. Gegeben sind der Abstand oben und die Höhe.', bild: () => B.haengend(p, { FG: `F_G = ${p.FG} N`, b: `${p.b}`, h: `${p.h}` }) },
+          { cap: `Massstäbe festlegen wie an der Tafel. M_z: 100 mm ≙ 1 cm, also ${p.b} mm ≙ ${p.b / 100} cm. M_F: ${p.MF} N ≙ 1 cm.`, bild: () => B.haengend(p, { FG: `F_G = ${p.FG} N`, b: `${p.b / 100} cm`, h: `${p.h / 100} cm` }) },
+          { cap: `Im Kräfteplan zuerst F_G senkrecht zeichnen: ${p.FG} N : ${p.MF} N/cm = ${fmt(p.FG / p.MF)} cm.`, bild: plan(1) },
+          { cap: 'Durch Anfang und Ende von F_G je eine Parallele zu den Seilen ziehen.', bild: plan(2) },
+          { cap: `Die Parallelen schneiden sich. So entstehen F₁ und F₂. Messen: etwa ${mess} cm, also ${mess} · ${p.MF} = ${mess * p.MF} N.`, bild: plan(3) },
+          { cap: `Rechnerisch: tan α = ${p.h} : ${p.b / 2}, α = ${fmt(deg(al), 2)}°. F = (F_G : 2) : sin α = ${fmt(F)} N.`, bild: plan(3) },
+        ],
+        lesen: [
+          `${f('Magenta Pfeile')}: Kräfte. Im Kräfteplan zeigt die Pfeillänge den Betrag (M_F).`,
+          'Lageplan im Längenmassstab M_z, Kräfteplan im Kräftemassstab M_F.',
+          'Die Seilkräfte im Kräfteplan sind parallel zu den Seilen im Lageplan.',
+        ],
+        alltag: 'Eine Hängematte: Je straffer sie gespannt ist, desto stärker ziehen die Seile an den Bäumen.',
+        falle: 'Den ganzen Abstand statt die Hälfte für den Winkel nehmen. Jedes Seil überbrückt nur die Hälfte.',
+        test: 'Zeichnerisch: Länge = F : M_F, Parallelen zu den Seilen, messen, zurückrechnen. Rechnerisch: F = (F_G : 2) : sin α.',
+      };
     },
   }),
 ];

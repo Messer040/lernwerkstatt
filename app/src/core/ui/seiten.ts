@@ -1,9 +1,12 @@
 // Seiten: Start, Fach, Kapitel (Liste), Aufgabe (einzeln), Kapiteltest.
 import type { Fach, Kapitel, Stufe, Task } from '../types';
 import { einpassen } from '../draw/einpassen';
+import { probeWerte } from '../erst';
+import { WISSEN_BILDER } from '../../faecher/wissen-bilder';
 import { FAMILIEN, STUFEN } from '../types';
 import { aufgabenKarte, stufenMarke } from './aufgabe';
-import { h } from './dom';
+import { h, tiefstellen } from './dom';
+import { sucheFeld } from './suche';
 
 type Kind = Node | string | null | undefined | false;
 const link = (href: string, ...k: Kind[]) => h('a', { href }, ...k);
@@ -42,40 +45,52 @@ const zeilenKlasse = (root: HTMLElement) => {
   return root;
 };
 
+// Kleine Zeichen pro Fach (einfarbig, wie die Marke)
+const ZEICHEN: Record<string, string> = {
+  physik: '<path d="M6 22h16M14 22V7"/><path d="M14 5l-3.5 5h7z" fill="currentColor" stroke="none"/>',
+  elektro: '<path d="M3 14h4l2-5 3 10 3-10 3 10 2-5h5"/>',
+  maschinen: '<circle cx="14" cy="14" r="5"/><path d="M14 4v3M14 21v3M4 14h3M21 14h3M7 7l2 2M19 19l2 2M7 21l2-2M19 9l2-2"/>',
+  zeichnung: '<path d="M5 8v13M23 8v13M5 14.5h18"/><path d="M5 14.5l4-2.4v4.8zM23 14.5l-4-2.4v4.8z" fill="currentColor" stroke="none"/>',
+};
+const zeichen = (id: string) =>
+  h('span', {
+    class: 'fach-zeichen',
+    'aria-hidden': 'true',
+    html: `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ZEICHEN[id] ?? ZEICHEN.zeichnung}</svg>`,
+  });
+
 export function startSeite(faecher: Fach[]): HTMLElement {
-  const total = faecher.reduce((s, f) => s + f.kapitel.reduce((t, k) => t + k.aufgaben.length, 0), 0);
-  return zeilenKlasse(
+  const aufg = (f: Fach) => f.kapitel.reduce((t, k) => t + k.aufgaben.length, 0);
+  const total = faecher.reduce((s, f) => s + aufg(f), 0);
+  return h(
+    'section',
+    {},
+    titelzeile('Lernwerkstatt', `Für Konstrukteure EFZ · ${anzahl(total, 'Aufgabe', 'Aufgaben')}, neue Zahlen bei jedem Versuch`),
+    sucheFeld(),
     h(
-      'section',
-      {},
-      titelzeile('Lernwerkstatt', `Physik, Elektrotechnik und Zeichnungstechnik für Konstrukteure EFZ · ${anzahl(total, 'Aufgabe', 'Aufgaben')} mit neuen Zahlen bei jedem Versuch`),
-      h(
-        'div',
-        { class: 'raster zwei' },
+      'ul',
+      { class: 'kacheln' },
+      ...faecher.map((f) =>
         h(
-          'div',
-          { class: 'raster' },
-          ...faecher.map((f) =>
-            h(
-              'section',
-              { class: 'tafel' },
-              h('header', {}, h('h2', {}, f.title), h('span', { class: 'meta num' }, `${f.kapitel.length} von ${f.kapitel.length + (f.geplant?.length ?? 0)} Kapiteln umgezogen`)),
-              kapitelZeilen(f),
-            ),
-          ),
-        ),
-        h(
-          'aside',
-          { class: 'tafel seite-rechts' },
-          h('header', {}, h('h2', {}, 'Noch im bisherigen Trainer')),
-          h(
-            'ul',
-            { class: 'zeilen' },
-            h('li', {}, link('../physik/', h('span', { class: 't' }, 'Physik'), h('span', { class: 's' }, 'Alle übrigen Kapitel, von Biegen bis Einfache Maschinen'), h('span', { class: 'r' }, pfeil()))),
-            h('li', {}, link('../zeichnung/', h('span', { class: 't' }, 'Zeichnungstechnik'), h('span', { class: 's' }, 'Bemassung, Toleranzen, Oberfläche, Stücklisten, Maschinenelemente'), h('span', { class: 'r' }, pfeil()))),
+          'li',
+          {},
+          link(
+            `#/${f.id}`,
+            zeichen(f.id),
+            h('span', { class: 'k-titel' }, f.title),
+            h('span', { class: 'k-kurz' }, f.kurz),
+            h('span', { class: 'k-zahl num' }, h('span', {}, anzahl(f.kapitel.length, 'Kapitel', 'Kapitel')), h('span', {}, `${aufg(f)} Aufgaben`)),
           ),
         ),
       ),
+    ),
+    h(
+      'p',
+      { class: 'alt' },
+      'Alle Aufgaben der alten Trainer sind hier. Archiv: ',
+      link('../physik/', 'alter Physik-Trainer'),
+      ' · ',
+      link('../zeichnung/', 'alter Zeichnungstrainer'),
     ),
   );
 }
@@ -86,7 +101,7 @@ export function fachSeite(f: Fach): HTMLElement {
       'section',
       {},
       pfad(link('#/', 'Start'), ' / ', f.title),
-      titelzeile(f.title, f.kurz, f.wissen?.length ? knopf(`#/${f.id}/wissen`, 'Nachschlagen') : null),
+      titelzeile(f.title, f.kurz, h('div', { class: 'knoepfe' }, f.wissen?.length ? knopf(`#/${f.id}/wissen`, 'Nachschlagen') : null, f.kapitel.length > 1 ? knopf(`#/${f.id}/pruefung`, 'Prüfungssimulation', 'haupt') : null)),
       h('section', { class: 'tafel' }, kapitelZeilen(f)),
     ),
   );
@@ -117,6 +132,7 @@ export function wissenSeite(f: Fach): HTMLElement {
               h('h3', {}, w.titel, ' ', h('span', { class: 'meta' }, ART_WISSEN[w.art] ?? w.art)),
               h('p', { html: w.text }),
               w.formel ? h('p', { class: 'eq', html: w.formel }) : null,
+              w.bild && WISSEN_BILDER[w.bild] ? h('figure', { class: 'blatt wissen-bild' }, h('div', { class: 'bild' }, WISSEN_BILDER[w.bild]())) : null,
               h(
                 'p',
                 { class: 'meta' },
@@ -134,13 +150,15 @@ export function wissenSeite(f: Fach): HTMLElement {
 export interface Filter {
   karte?: string;
   stufe?: Stufe;
+  knobel?: boolean;
 }
 export const gefiltert = (k: Kapitel, fi: Filter) =>
-  k.aufgaben.filter((t) => (!fi.karte || t.karte === fi.karte) && (!fi.stufe || t.stufe === fi.stufe));
+  k.aufgaben.filter((t) => (!fi.karte || t.karte === fi.karte) && (!fi.stufe || t.stufe === fi.stufe) && (!fi.knobel || t.knobel));
 const query = (fi: Filter) => {
   const s = new URLSearchParams();
   if (fi.karte) s.set('karte', fi.karte);
   if (fi.stufe) s.set('stufe', String(fi.stufe));
+  if (fi.knobel) s.set('knobel', '1');
   const t = s.toString();
   return t ? `?${t}` : '';
 };
@@ -153,7 +171,7 @@ function formelkarte(k: Kapitel, offen: boolean) {
     h('dl', {}, ...k.formeln.flatMap((fo) => [h('dt', {}, fo.name), h('dd', { html: fo.f + (fo.g ? `<small>${fo.g}</small>` : '') })])),
   );
   if (offen) d.setAttribute('open', '');
-  return d;
+  return tiefstellen(d);
 }
 
 const breit = () => window.matchMedia?.('(min-width: 960px)').matches ?? false;
@@ -175,7 +193,7 @@ export function kapitelSeite(f: Fach, k: Kapitel, fi: Filter): HTMLElement {
           {},
           link(
             `${basis}/a/${t.id}${q}`,
-            h('span', { class: 't' }, t.title),
+            h('span', { class: 't' }, t.knobel ? h('span', { class: 'knobel-punkt', title: 'Knobelaufgabe', 'aria-label': 'Knobelaufgabe' }) : null, t.title),
             h('span', { class: 's' }, FAMILIEN[t.familie]),
             h('span', { class: 'r' }, stufenMarke(t.stufe), h('span', {}, STUFEN[t.stufe]), pfeil()),
           ),
@@ -209,6 +227,7 @@ export function kapitelSeite(f: Fach, k: Kapitel, fi: Filter): HTMLElement {
           'div',
           { class: 'knoepfe' },
           liste.length ? knopf(`${basis}/a/${liste[0].id}${q}`, 'Der Reihe nach üben') : null,
+          knopf(`${basis}/karteikarten`, 'Karteikarten'),
           knopf(`${basis}/test`, 'Kapiteltest', 'haupt'),
         ),
       ),
@@ -221,6 +240,7 @@ export function kapitelSeite(f: Fach, k: Kapitel, fi: Filter): HTMLElement {
       h(
         'div',
         { class: 'filter', role: 'navigation', 'aria-label': 'Stufe' },
+        k.aufgaben.some((t) => t.knobel) ? chip(`${basis}${query({ karte: fi.karte, knobel: !fi.knobel })}`, `● Knobel (${k.aufgaben.filter((t) => t.knobel).length})`, !!fi.knobel) : null,
         chip(`${basis}${query({ karte: fi.karte })}`, 'Alle Stufen', !fi.stufe),
         ...([1, 2, 3] as Stufe[]).map((s) => chip(`${basis}${query({ karte: fi.karte, stufe: s })}`, `${s} · ${STUFEN[s]}`, fi.stufe === s)),
       ),
@@ -246,7 +266,7 @@ export function aufgabeSeite(f: Fach, k: Kapitel, id: string, fi: Filter): HTMLE
   const blaettern = h(
     'nav',
     { class: 'blaettern', 'aria-label': 'Blättern' },
-    vor ? knopf(`${basis}/a/${vor.id}${q}`, '‹ Vorherige', 'text') : h('span'),
+    vor ? knopf(`${basis}/a/${vor.id}${q}`, '‹ Zurück', 'text') : h('span'),
     h('span', { class: 'mitte num' }, `${i + 1} von ${liste.length}`),
     nach ? knopf(`${basis}/a/${nach.id}${q}`, 'Nächste ›', 'haupt') : knopf(`${basis}/test`, 'Zum Kapiteltest', 'haupt'),
   );
@@ -254,7 +274,7 @@ export function aufgabeSeite(f: Fach, k: Kapitel, id: string, fi: Filter): HTMLE
     'section',
     {},
     pfad(link('#/', 'Start'), ' / ', link(`#/${f.id}`, f.title), ' / ', link(`${basis}${q}`, k.title)),
-    titelzeile(t.title, karte ? `${karte.title}: ${karte.ziel}` : undefined),
+    titelzeile(t.title, karte?.title),
     h(
       'div',
       { class: 'raster zwei' },
@@ -268,7 +288,7 @@ export function aufgabeSeite(f: Fach, k: Kapitel, id: string, fi: Filter): HTMLE
 function vorschau(basis: string, liste: Task[], aktiv: string, q: string): HTMLElement {
   const i = liste.findIndex((t) => t.id === aktiv);
   const eintraege = liste.map((t, n) => {
-    const bild = t.draw ? t.draw(t.gen()) : null;
+    const bild = t.draw ? t.draw(probeWerte(t)) : null;
     bild?.removeAttribute('aria-label');
     bild?.setAttribute('aria-hidden', 'true');
     const a = h(
@@ -301,7 +321,7 @@ function vorschau(basis: string, liste: Task[], aktiv: string, q: string): HTMLE
   return tafel;
 }
 
-const mischen = <T>(a: T[]) => {
+export const mischen = <T>(a: T[]) => {
   const b = [...a];
   for (let i = b.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -369,7 +389,7 @@ export function testSeite(f: Fach, k: Kapitel): HTMLElement {
     auswahl.forEach((t) => {
       const s = stand.get(t.id);
       p += s?.p ?? 0;
-      max += s?.max ?? t.asks(t.gen()).length;
+      max += s?.max ?? t.asks(probeWerte(t)).length;
     });
     const offen = auswahl.length - stand.size;
     const pt = (x: number) => String(x).replace('.', ',');

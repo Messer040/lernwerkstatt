@@ -73,3 +73,26 @@
 ## Paket Maschinenelemente (19.11.)
 - Neues Kapitel 'ME': me1 Schraubenarten (Icons scrIcon), me2 Muttern/Scheiben, me3 Schraubensicherungen, me4 Elemente nach Funktion, me5 Fehler (Kunststoffring 150 °C), me6 umgekehrt, me7 Formelemente (Zentrierbohrung, Freistich, Kernloch M8 6,8, Durchgang M8 mittel 9, DIN 974, Anfräsung, T-Nut).
 - Kapiteltest pro Kapitel (Pseudo-Aufgabe test-<kap>, buildTest): 10 zufällige Fragen aus dem Kapitel, Tipp = falsche Antworten ausgrauen bzw. Ansatz aus why, Lösung + Erklärung sofort, Note am Schluss.
+## Umzug Kap. 10 «Form und Lage: Grundlagen» (30.11.)
+- Neu: neu/#/zeichnung/geotol «Geometrische Tolerierung», 13 Aufgaben t1–t13, 4 Lernkarten (Gruppen und Rahmen, Stichprobe mit der Messuhr, Abweichungen rechnen, Prüfmittel und Anforderungen).
+- Alt → neu: k10a→t1, k10b→t2, k10c→t3, k10d→t4, k10e→t5, k10m→t6, k10n→t7, k10f→t8, k10g→t10, k10k→t12, k10l→t13. Neu: t9 Symmetrie Fehler finden, t11 Schätzen (1° auf 100 mm ≈ 1,75 mm). k10h–k10w nicht übernommen (sind w1–w15 / s1–s9 in der GPS-Werkstatt).
+- Messwerte zufällig (Hundertstel mm), je Prüfaufgabe ein Teil gut und eines Ausschuss.
+- Korrekturen gegenüber alt: k10g war «Neigung» für parallele Bohrungen (falsches Symbol) → jetzt Rechtwinkligkeit ⌀ einer Bohrung zur Unterseite A. k10l b) «Parallelität ⌀» einer Achse zu einer Ebene → ohne ⌀ (zwei Ebenen). k10l c) «Planlauf» als falsche Antwort entfernt (wäre auch vertretbar). k10a d) Mehrfachauswahl → Einzelauswahl.
+## Paket Bezüge und Bezugssysteme, neu (30.11.)
+- neu/#/zeichnung/bezuege: b1–b20 nach Swissmem ISO-GPS-Guide S. 65–70 (ISO 5459) und S. 152 (Invarianzklassen). Karten: Bezugselement und Bezug, Einzel/gemeinsam/System, Primär/sekundär/tertiär (3-2-1), Freiheitsgrade, Bezugsstellen.
+- Rahmen-Dialog (b6, b7, b10, b20) und Setzen (b3, b4, b19) aus der GPS-Werkstatt wiederverwendet. b12 und b20 mit Zufall (Fall bzw. Buchstaben und Wert).
+- Nur Wissen, noch keine Aufgabe: bewegliche Bezugsstellen, [CF].
+
+## Umzug Kap. 9 ins neue Format (01.12.)
+- neu/#/zeichnung/passungen: 22 Aufgaben pa1–pa22 in 5 Lernkarten (Abmasse und Grenzmasse, Istmass beurteilen, ISO-Toleranzsystem, Passungen, Allgemeintoleranz und Massketten).
+- Alle 16 alten Aufgaben k9a–k9p übernommen (k9h und k9m in pa7/pa8 aufgeteilt), 6 neu: pa10 Was wäre wenn (IT-Tabelle), pa15 Passungsart auf einen Blick, pa16 Spiel falsch gepaart, pa17 Kette Tabelle → Passungsart, pa18 Allgemeintoleranz ablesen, pa22 Abmass-Schreibweise.
+- Kern: `NumAsk.d` und `NumAsk.neg`. Test: `LAEUFE=1000 npx vitest run` für mehr Zufallsläufe.
+
+## Neues Kapitel «Messen und Prüfen» (03.12.)
+- neu/#/zeichnung/messen: 13 Aufgaben in 3 Lernkarten. Messschraube ms1–ms6 (ablesen, Skalenwert P : n, Hülse/Trommel umgekehrt, Fehler finden, Ratsche, Messbereich 25–50), Messuhr mu1–mu4 (Vergleichsmessung, Zeiger mit Vorzeichen ablesen, umgekehrt, gut/Ausschuss), Messregeln mr1–mr3 (Wärmedehnung Δl = α · l · ΔT, Messmittel wählen, Regeln).
+- Bilder im Stil Blueprint aus `faecher/zeichnung/messtechnik.ts`. `messuhrVergleich` zeigt jetzt auch negative Abweichungen.
+
+## Umzug abgeschlossen (03.12. nachts)
+- Kap. 11 → `oberflaeche` (ob1–ob11), Kap. 12 → `stueckliste` (sl1–sl15), FL → `flzeichnung` (fz1–fz14, alte A4-Blätter über `core/draw/alt.ts`), ME → `normteile` (nt1–nt7).
+- Startseite `index.html` leitet auf `neu/`. Alte Trainer nur noch Archiv.
+- Karteikarten Elektro und Werkstoff als Prüfungsfragen. Optik: Messbilder, Messschraube, Grössenmassmerkmale grösser.

@@ -1,5 +1,9 @@
 // Alle Fächer. Ein neues Fach = ein neuer Ordner + ein Eintrag hier.
 import type { Fach } from '../core/types';
+import { mitErklaerung } from '../core/erklaerung';
+import { FORMELN } from './formeln';
+import { BEGRIFFE } from './begriffe';
+import { KNOBEL_ROT } from './physik/knobel-rot/aufgaben';
 import { drehmoment } from './physik/drehmoment';
 import { kraefteAddieren } from './physik/kraefte-addieren';
 import { kraefteZerlegen } from './physik/kraefte-zerlegen';
@@ -15,44 +19,99 @@ import { beschleunigungGewichtskraft } from './physik/beschleunigung';
 import { bewegungen } from './physik/bewegungen';
 import { biegen } from './physik/biegen';
 import { knobelaufgaben } from './physik/knobelaufgaben';
+import { einheiten } from './physik/einheiten';
 import { masche } from './elektro/masche';
+import { grundgroessen } from './elektro/grundgroessen';
 import { reihenschaltung } from './elektro/reihenschaltung';
 import { parallelschaltung } from './elektro/parallelschaltung';
+import { relais } from './elektro/relais';
+import { spannungsteiler } from './elektro/spannungsteiler';
 import { zahnrad } from './maschinen/zahnrad';
 import { getriebearten } from './maschinen/getriebearten';
 import { uebersetzung } from './maschinen/uebersetzung';
+import { wellen } from './maschinen/wellen';
+import { lagerarten } from './maschinen/lagerarten';
+import { fuehrungen } from './maschinen/fuehrungen';
 import { gpsGrundsaetze, gpsVertieft } from './zeichnung/gps-grundsaetze';
+import { gpsWerkstatt } from './zeichnung/gps-werkstatt';
+import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
+import { bezuege } from './zeichnung/bezuege';
+import { bemassung } from './zeichnung/bemassung';
+import { passungen } from './zeichnung/passungen';
+import { zusammenstellung } from './zeichnung/zusammenstellung';
+import { gewinde } from './zeichnung/gewinde';
+import { messen } from './zeichnung/messen';
+import { oberflaeche } from './zeichnung/oberflaeche';
+import { stueckliste } from './zeichnung/stueckliste';
+import { formLageZeichnungen } from './zeichnung/form-lage-zeichnungen';
+import { normteile } from './zeichnung/normteile';
+import { gluehenHaerten } from './werkstoff/gluehen-haerten';
+import { vergueten } from './werkstoff/vergueten';
+import { korrosion } from './werkstoff/korrosion';
+import { beanspruchung } from './werkstoff/beanspruchung';
+import { festigkeit } from './werkstoff/festigkeit';
+import { WISSEN as WISSEN_WERKSTOFF } from './werkstoff/wissen';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
+import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
+import { WISSEN as WISSEN_PHYSIK } from './physik/wissen';
+import { WISSEN as WISSEN_MASCHINEN } from './maschinen/wissen';
+import { fertigungEn } from './englisch/fertigung';
+import { WISSEN as WISSEN_ENGLISCH } from './englisch/wissen';
 
 export const FAECHER: Fach[] = [
   {
     id: 'physik',
     title: 'Physik',
     kurz: 'Kräfte, Momente, Lager, Reibung, Arbeit',
-    kapitel: [kraefteAddieren, kraefteZerlegen, drehmoment, anDerWand, lagerkraefte, kettenaufgaben, umfangskraft, reibung, arbeitEnergie, leistungWirkungsgrad, einfacheMaschinen, beschleunigungGewichtskraft, bewegungen, biegen, knobelaufgaben],
+    kapitel: [kraefteAddieren, kraefteZerlegen, drehmoment, anDerWand, lagerkraefte, kettenaufgaben, umfangskraft, reibung, arbeitEnergie, leistungWirkungsgrad, einfacheMaschinen, beschleunigungGewichtskraft, bewegungen, biegen, knobelaufgaben, einheiten],
+    wissen: WISSEN_PHYSIK,
   },
   {
     id: 'elektro',
     title: 'Elektrotechnik',
-    kurz: 'Reihe, Parallel, Masche mit mehreren Quellen',
-    kapitel: [reihenschaltung, parallelschaltung, masche],
-    geplant: ['Gemischte Schaltungen', 'Elektrische Leistung'],
+    kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Relais und Selbsthaltung',
+    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, spannungsteiler, masche, relais],
+    geplant: ['Gemischte Schaltungen', 'Brückenschaltung', 'Widerstand messen', 'Spannungsquelle und Anpassung', 'Elektrische Leistung'],
+    wissen: WISSEN_ELEKTRO,
   },
   {
     id: 'maschinen',
     title: 'Maschinentechnik',
-    kurz: 'Zahnräder, Getriebearten, Übersetzung',
-    kapitel: [getriebearten, zahnrad, uebersetzung],
+    kurz: 'Zahnräder, Getriebearten, Übersetzung, Wellen, Lager, Führungen',
+    kapitel: [getriebearten, zahnrad, uebersetzung, wellen, lagerarten, fuehrungen],
+    wissen: WISSEN_MASCHINEN,
+  },
+  {
+    id: 'werkstoff',
+    title: 'Werkstofftechnik',
+    kurz: 'Wärmebehandlung, Korrosion, Beanspruchung, Festigkeitslehre rechnen',
+    kapitel: [gluehenHaerten, vergueten, korrosion, beanspruchung, festigkeit],
+    geplant: ['Eisen-Kohlenstoff-Diagramm', 'Werkstoffbezeichnungen (Stahl, Guss)', 'Werkstoffprüfung, Härteprüfung'],
+    wissen: WISSEN_WERKSTOFF,
   },
   {
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
-    kurz: 'ISO GPS: Grundsätze, Grössenmass',
-    kapitel: [gpsGrundsaetze, gpsVertieft],
-    geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)', 'Bezüge und Bezugssysteme', 'Geometrische Tolerierung', 'Oberflächenbeschaffenheit'],
+    kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen',
+    kapitel: [bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, normteile, gewinde, oberflaeche, messen],
+    geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
     wissen: WISSEN_ZEICHNUNG,
   },
+  {
+    id: 'englisch',
+    title: 'Englisch',
+    kurz: 'Fachenglisch: Production engineering',
+    kapitel: [fertigungEn],
+    wissen: WISSEN_ENGLISCH,
+  },
 ];
+
+// Jede Aufgabe bekommt eine Bild-Erklärung (eigene oder Standard aus Bild, Lösungsweg und Kapiteltexten).
+// Knobelaufgaben mit rotem Punkt in die Physik-Kapitel einreihen (vor der Bild-Erklärung)
+FAECHER.find((f) => f.id === 'physik')?.kapitel.forEach((k) => { if (KNOBEL_ROT[k.id]) k.aufgaben = [...k.aufgaben, ...KNOBEL_ROT[k.id]]; });
+FAECHER.forEach((f) => f.kapitel.forEach((k) => mitErklaerung(k, FORMELN[`${f.id}/${k.id}`])));
+// Fachwörter für die Karteikarten
+FAECHER.forEach((f) => f.kapitel.forEach((k) => { k.begriffe ??= BEGRIFFE[k.id]; }));
 
 export const findeFach = (id: string) => FAECHER.find((f) => f.id === id);
 export const findeKapitel = (fach: string, kap: string) => findeFach(fach)?.kapitel.find((k) => k.id === kap);

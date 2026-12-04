@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -22,5 +23,6 @@ export const kettenaufgaben: Kapitel = {
     { id: 'welle', title: 'Zahnrad und Riemen auf der Welle', ziel: 'Du rechnest vom Drehmoment über die Umfangskraft zu den Lagerkräften.', hilfreich: ['last'] },
     { id: 'pruefen', title: 'Fehler in der Kette finden', ziel: 'Du erkennst, in welchem Schritt eine Kette kippt, und prüfst Zwischenwerte.', hilfreich: ['wand', 'welle'] },
   ],
+  erkl: ERKL['kette'],
   aufgaben: AUFGABEN,
 };

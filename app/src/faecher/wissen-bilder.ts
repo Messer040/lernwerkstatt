@@ -1,0 +1,51 @@
+// Bilder für die Seite «Nachschlagen». Ein Wissenseintrag nennt sein Bild mit `bild: '<name>'`.
+// Jeder Name braucht hier eine Funktion. Der Test `tests/wissen-bilder.test.ts` prüft das.
+import * as W from './werkstoff/bilder';
+import * as K from './werkstoff/korrosion/bilder';
+import * as BE from './werkstoff/beanspruchung/bilder';
+import { hierarchie, massmerkmale } from './zeichnung/gps-grundsaetze/bilder';
+import { tafel } from './englisch/fertigung/bilder';
+import { dichtungRadialAxial, oringDruck, zylinderSchnitt } from './maschinen/zylinder';
+import { endmassLicht, interferometer, luftmessung, messschraube, messuhrVergleich, schaltTaster } from './zeichnung/messtechnik';
+
+export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
+  // Werkstoff: Wärmebehandlung
+  fec: () => W.fec(),
+  gefuege: () => W.gefuege(),
+  'verlauf-haerten': () => W.verlauf('haerten'),
+  'verlauf-vergueten': () => W.verlauf('vergueten'),
+  'verlauf-einsatz': () => W.verlauf('direkt'),
+  verzug: () => W.verzug(1),
+  schaubild: () => W.schaubild('C45E'),
+  tabelle: () => W.tabelle(),
+  flamm: () => W.flamm(),
+  // Werkstoff: Korrosion
+  tropfen: () => K.tropfen(),
+  element: () => K.element('Zn', 'Cu'),
+  spannungsreihe: () => K.spannungsreihe(),
+  korrArt: () => K.korrArt('kontakt'),
+  bestaendigkeit: () => K.bestaendigkeit(),
+  kathodisch: () => K.kathodisch('opfer'),
+  // Werkstoff: Beanspruchung
+  beanspruchung: () => BE.beanspruchung('zug'),
+  belastungsfall: () => BE.belastungsfall('schwellend'),
+  kerbe: () => BE.kerbe('eckig'),
+  // Zeichnung
+  hierarchie: () => hierarchie(),
+  massmerkmale: () => massmerkmale(),
+  // Maschinentechnik: Dichtungen am Zylinder
+  'zylinder-luft': () => zylinderSchnitt({ medium: 'luft', nummern: true }),
+  'zylinder-oel': () => zylinderSchnitt({ medium: 'oel' }),
+  'oring-druck': () => oringDruck(),
+  'dichtung-radial-axial': () => dichtungRadialAxial(),
+  // Zeichnung: Messtechnik (Stil Blueprint)
+  messschraube: () => messschraube({ wert: 7.38, zeigeWert: true }),
+  interferometer: () => interferometer(),
+  'endmass-licht': () => endmassLicht(),
+  luftmessung: () => luftmessung(),
+  'messschraube-kraft': () => messschraube({ wert: 4.5, kraft: true }),
+  'messuhr-vergleich': () => messuhrVergleich(),
+  'schalt-taster': () => schaltTaster(),
+  // Englisch
+  tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
+};

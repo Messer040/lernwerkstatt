@@ -32,8 +32,6 @@ export function rad(
   moment(s, cx, cy, klein ? 22 : 30, true);
   gl(s, cx, cy + r + 26, o.M, { 'text-anchor': 'middle', 'font-size': 15 });
   kraft(s, cx, cy - r, cx + (o.len ?? 95), cy - r, o.Fu, cx + 12, cy - r - 10);
-  line(s, cx, cy, cx, cy - r, { stroke: C.L, 'stroke-width': 2.2, 'stroke-dasharray': '6 4' });
-  txt(s, cx - 8, klein ? cy - r - 8 : cy - r / 2 - 4, 'd : 2', { fill: C.L, 'font-size': 13, 'text-anchor': 'end' });
   massV(s, cy - r, cy + r, cx - r - 45, o.dlab ?? `d = ${p.d}`, cx - 4);
   return s;
 }

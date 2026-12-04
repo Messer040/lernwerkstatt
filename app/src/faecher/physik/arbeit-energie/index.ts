@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -22,5 +23,6 @@ export const arbeitEnergie: Kapitel = {
     { id: 'energie', title: 'Potenzielle und kinetische Energie', ziel: 'Du rechnest W_p = m · g · h und W_k = m · v² : 2 und rechnest km/h in m/s um.', hilfreich: ['arbeit'] },
     { id: 'erhaltung', title: 'Energie wandelt sich um', ziel: 'Du setzt Energie vorher gleich Energie nachher und rechnest Fallgeschwindigkeit, Bremsweg und Federpuffer.', hilfreich: ['feder', 'energie'] },
   ],
+  erkl: ERKL['arbeit'],
   aufgaben: AUFGABEN,
 };

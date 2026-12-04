@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -22,5 +23,6 @@ export const reihenschaltung: Kapitel = {
     { id: 'gleich', title: 'Gleiche Bauteile, Brücken, Schalter', ziel: 'Du rechnest Lampenketten und Zellen in Reihe und erklärst, was bei Brücke und Unterbruch passiert.', hilfreich: ['teil'] },
     { id: 'fehler', title: 'Einheiten sicher', ziel: 'Du schreibst zu jedem Resultat die richtige Einheit: Ω, V, A.' },
   ],
+  erkl: ERKL['reihe'],
   aufgaben: AUFGABEN,
 };

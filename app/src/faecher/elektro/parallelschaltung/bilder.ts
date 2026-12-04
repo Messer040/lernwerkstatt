@@ -87,3 +87,24 @@ export function parallel(zweige: Zweig[], o: { U?: string; I?: string; titel?: s
   }
   return s;
 }
+
+/** Knotenpunkt: Leitungen sternförmig, Ströme hinein oder hinaus (Knotenregel). */
+export function knoten(stroeme: { name: string; rein: boolean }[], titel = 'Knotenpunkt') {
+  const s = blatt(300, titel);
+  const cx = 320, cy = 150, R = 120;
+  const n = stroeme.length;
+  stroeme.forEach((st, k) => {
+    const a = (-150 + (k * 300) / n) * (Math.PI / 180);
+    const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+    line(s, cx, cy, x, y, { 'stroke-width': 2 });
+    // Strompfeil neben der Leitung
+    const r1 = st.rein ? 95 : 35, r2 = st.rein ? 35 : 95;
+    const ox = -Math.sin(a) * 14, oy = Math.cos(a) * 14;
+    line(s, cx + r1 * Math.cos(a) + ox, cy + r1 * Math.sin(a) + oy, cx + r2 * Math.cos(a) + ox, cy + r2 * Math.sin(a) + oy, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
+    const lx = cx + (R + 22) * Math.cos(a), ly = cy + (R + 22) * Math.sin(a) + 5;
+    txt(s, lx, ly, st.name, { 'text-anchor': Math.cos(a) > 0.3 ? 'start' : Math.cos(a) < -0.3 ? 'end' : 'middle', fill: C.F, 'font-weight': 600, 'font-size': 14 });
+  });
+  s.append(el('circle', { cx, cy, r: 6, fill: C.INK }));
+  txt(s, cx + 12, cy + 26, 'Knoten', { 'font-size': 12, fill: C.GRAU });
+  return s;
+}

@@ -1,0 +1,261 @@
+// Bauteilbilder für «Masstoleranzen und Passungen» (ISO 286-1, ISO 2768-1, ISO 129-1).
+// Eigene Zeichnungen. Körperkanten breit, Mass- und Masshilfslinien schmal, Masszahlen blau.
+// Toleranzfelder: Bohrung hellviolett, Welle hellblau (in allen Bildern gleich).
+import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { massW } from '../bemassung/bilder';
+
+type S = SVGSVGElement;
+type A = Record<string, string | number>;
+
+const FS = 20;
+const KANTE = 2.6;
+const DUENN = 1.1;
+const FUELL = '#eef2f7';
+export const FELD_B = '#ddd5f3';
+export const FELD_W = '#cfe3f6';
+
+const linie = (s: S, x1: number, y1: number, x2: number, y2: number, w = DUENN, farbe: string = C.INK, extra: A = {}) =>
+  s.append(el('line', { x1, y1, x2, y2, stroke: farbe, 'stroke-width': w, ...extra }));
+const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
+  linie(s, x1, y1, x2, y2, 1, C.GRAU, { 'stroke-dasharray': '18 4 3 4' });
+const rechteck = (s: S, x: number, y: number, w: number, h: number, fill: string = FUELL, sw = KANTE) =>
+  s.append(el('rect', { x, y, width: w, height: h, fill, stroke: C.INK, 'stroke-width': sw }));
+const notiz = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': 19, fill: C.GRAU, ...o });
+const pfeile = (s: S) => ({ 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+
+/** Abmass als Text mit Vorzeichen, z. B. «+0,12», «−0,05», «0». */
+export type Tol = { n: string; o: string; u: string };
+
+/** Nennmass mit zwei Abmassen übereinander (grösserer Wert oben). Bei o = u = '' nur das Nennmass. */
+function tolText(g: SVGElement, x: number, y: number, t: Tol, farbe: string = C.L) {
+  const e = (xx: number, yy: number, s: string, fs: number, anchor = 'start') => {
+    const k = el('text', { x: xx, y: yy, 'font-size': fs, fill: farbe, 'text-anchor': anchor });
+    k.textContent = s;
+    g.append(k);
+  };
+  e(x, y, t.n, 26, 'end');
+  if (t.o && t.o === t.u.replace('−', '+') && t.u.startsWith('−')) {
+    e(x + 3, y, '±' + t.o.slice(1), 24);
+    return;
+  }
+  e(x + 3, y - 12, t.o, 19);
+  e(x + 3, y + 8, t.u, 19);
+}
+
+/** Senkrechtes Durchmessermass von y1 bis y2 bei x, Text gedreht (von rechts lesbar). */
+function dmSenk(s: S, x: number, y1: number, y2: number, t: Tol) {
+  linie(s, x, y1, x, y2, DUENN, C.INK, pfeile(s));
+  const my = (y1 + y2) / 2;
+  const g = el('g', { transform: `rotate(-90 ${x} ${my})` });
+  s.append(g);
+  tolText(g, x + 6, my - 12, t);
+}
+
+/** Nabe im Schnitt mit Bohrung (links) und/oder Welle in der Ansicht (rechts). */
+export function bohrungWelle(b: Tol | null, w: Tol | null, titel = 'Bohrung und Welle'): S {
+  const s = blatt(330, titel);
+  const cy = 160;
+  const zeichneB = (x0: number) => {
+    const L = 190, H = 250, d = 150;
+    const top = cy - H / 2, bot = cy + H / 2;
+    rechteck(s, x0, top, L, H / 2 - d / 2, ref(s, 'hat'));
+    rechteck(s, x0, cy + d / 2, L, H / 2 - d / 2, ref(s, 'hat'));
+    linie(s, x0, cy - d / 2, x0 + L, cy - d / 2, KANTE);
+    linie(s, x0, cy + d / 2, x0 + L, cy + d / 2, KANTE);
+    mitte(s, x0 - 14, cy, x0 + L + 14, cy);
+    if (b) dmSenk(s, x0 + L / 2 + 40, cy - d / 2, cy + d / 2, { ...b, n: '⌀' + b.n });
+    notiz(s, x0, bot + 24, 'Nabe mit Bohrung (Schnitt)');
+  };
+  const zeichneW = (x0: number) => {
+    const L = 170, d = 150;
+    rechteck(s, x0, cy - d / 2, L, d);
+    mitte(s, x0 - 14, cy, x0 + L + 14, cy);
+    const xm = x0 + L + 62;
+    linie(s, x0 + L + 4, cy - d / 2, xm + 6, cy - d / 2);
+    linie(s, x0 + L + 4, cy + d / 2, xm + 6, cy + d / 2);
+    if (w) dmSenk(s, xm, cy - d / 2, cy + d / 2, { ...w, n: '⌀' + w.n });
+    notiz(s, x0, cy + 125 + 24, 'Welle (Ansicht)');
+  };
+  if (b && w) { zeichneB(20); zeichneW(340); }
+  else if (b) zeichneB(220);
+  else zeichneW(200);
+  return s;
+}
+
+export type Feld = { n: string; lo: number; hi: number; art: 'B' | 'W' };
+
+/** Toleranzfelder in µm über und unter der Nulllinie. zahlen = Abmasse anschreiben. */
+export function felder(fs: Feld[], o: { zahlen?: boolean; titel?: string } = {}): S {
+  const zahlen = o.zahlen ?? true;
+  const max = Math.max(0, ...fs.map((f) => f.hi));
+  const min = Math.min(0, ...fs.map((f) => f.lo));
+  const hPlot = 230;
+  const k = hPlot / Math.max(max - min, 1);
+  const top = 70;
+  const y0 = top + max * k;
+  const h = top + hPlot + 90;
+  const s = blatt(h, o.titel ?? 'Toleranzfelder');
+  const x0 = 120, bw = fs.length >= 4 ? 62 : 84, gap = Math.min(170, (630 - x0) / fs.length);
+  linie(s, 20, y0, 630, y0, 2.6);
+  txt(s, 20, y0 - 10, 'Nulllinie', { 'font-size': 19, fill: C.GRAU });
+  txt(s, 20, 30, 'Abmasse in µm', { 'font-size': 19, fill: C.GRAU });
+  fs.forEach((f, i) => {
+    const x = x0 + i * gap;
+    const yh = y0 - f.hi * k, yl = y0 - f.lo * k;
+    rechteck(s, x, yh, bw, Math.max(3, yl - yh), f.art === 'B' ? FELD_B : FELD_W, 1.6);
+    const z = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+    if (zahlen) {
+      txt(s, x + bw + 5, yh + 8, z(f.hi), { 'font-size': 21, fill: C.L });
+      txt(s, x + bw + 5, Math.max(yl + 8, yh + 30), z(f.lo), { 'font-size': 21, fill: C.L });
+    }
+    const ny = f.lo < 0 ? Math.max(yl, y0) + 30 : Math.min(yh, y0) - 12;
+    txt(s, x + bw / 2, ny, f.n, { 'font-size': 23, 'text-anchor': 'middle', 'font-weight': 600 });
+  });
+  rechteck(s, 20, h - 36, 26, 20, FELD_B, 1.2);
+  txt(s, 54, h - 20, 'Bohrung', { 'font-size': 19 });
+  rechteck(s, 190, h - 36, 26, 20, FELD_W, 1.2);
+  txt(s, 224, h - 20, 'Welle', { 'font-size': 19 });
+  return s;
+}
+
+/** Schema mit den Abmassen der Bohrung (oben) und der Welle (unten). lab = Beschriftung der vier Pfeile. */
+export function esEi(lab: [string, string, string, string]): S {
+  const s = blatt(380, 'Abmasse ES, EI, es, ei');
+  const y0 = 190;
+  rechteck(s, 200, 24, 240, 40, ref(s, 'hat'));
+  rechteck(s, 210, 64, 220, 52, FELD_B, 1.6);
+  txt(s, 320, 98, 'Feld Bohrung', { 'font-size': 20, 'text-anchor': 'middle' });
+  rechteck(s, 220, 262, 200, 100, FUELL);
+  rechteck(s, 230, 222, 180, 52, FELD_W, 1.6);
+  txt(s, 320, 256, 'Feld Welle', { 'font-size': 20, 'text-anchor': 'middle' });
+  linie(s, 20, y0, 630, y0, 2.6);
+  txt(s, 20, y0 + 28, 'Nulllinie', { 'font-size': 19, fill: C.GRAU });
+  const pf = (x: number, ya: number, t: string, xh: number) => {
+    linie(s, xh, ya, x + (x < xh ? -8 : 8), ya, DUENN);
+    linie(s, x, y0, x, ya, 1.8, C.L, { 'marker-end': ref(s, 'L') });
+    txt(s, x + 10, (y0 + ya) / 2 + 9, t, { 'font-size': 26, fill: C.L, 'font-weight': 600 });
+  };
+  pf(95, 64, lab[0], 210);
+  pf(160, 116, lab[1], 210);
+  pf(480, 222, lab[2], 410);
+  pf(555, 274, lab[3], 410);
+  return s;
+}
+
+/** «30 H7» gross mit Erklär-Pfeilen zu den Teilen. */
+export function isoAngabe(n: number, bu: string, it: number): S {
+  const s = blatt(230, 'ISO-Toleranzangabe');
+  const y = 130;
+  txt(s, 250, y, String(n), { 'font-size': 64, 'text-anchor': 'end', fill: C.L, 'font-weight': 600 });
+  txt(s, 262, y, bu, { 'font-size': 64, fill: C.R, 'font-weight': 600 });
+  txt(s, 262 + 44 * bu.length, y, String(it), { 'font-size': 64, fill: C.M, 'font-weight': 600 });
+  const x2 = 262 + 44 * bu.length + 18;
+  const tag = (nr: string, xa: number, ya: number, xb: number, yb: number, farbe: string) => {
+    linie(s, xa, ya, xb, yb, 1.4, farbe);
+    s.append(el('circle', { cx: xb, cy: yb, r: 15, fill: '#fff', stroke: farbe, 'stroke-width': 2 }));
+    txt(s, xb, yb + 6, nr, { 'font-size': 17, 'text-anchor': 'middle', fill: farbe, 'font-weight': 600 });
+  };
+  tag('1', 215, 150, 160, 195, C.L);
+  tag('2', 280, 70, 330, 35, C.R);
+  tag('3', x2, 150, x2 + 70, 195, C.M);
+  return s;
+}
+
+/** Grenzlehrdorn mit Beschriftung der beiden Seiten (Text frei, z. B. «Gut: 30,000»). */
+export function lehrdorn(links: string, rechts: string, titel = 'Grenzlehrdorn'): S {
+  const s = blatt(230, titel);
+  const cy = 105;
+  rechteck(s, 70, cy - 32, 150, 64, FUELL); // Gutseite (lang)
+  rechteck(s, 220, cy - 16, 200, 32, '#d8dde3'); // Griff
+  for (let x = 236; x < 410; x += 12) linie(s, x, cy - 16, x + 8, cy + 16, 0.8, C.GRAU);
+  rechteck(s, 420, cy - 34, 80, 68, FUELL); // Ausschussseite (kurz)
+  s.append(el('rect', { x: 420, y: cy - 34, width: 80, height: 10, fill: '#d32f2f' }));
+  mitte(s, 50, cy, 520, cy);
+  txt(s, 145, cy + 66, links, { 'font-size': 22, 'text-anchor': 'middle', fill: C.L });
+  txt(s, 460, cy + 66, rechts, { 'font-size': 22, 'text-anchor': 'middle', fill: C.L });
+  notiz(s, 145, cy + 92, 'lange Seite', { 'text-anchor': 'middle' });
+  notiz(s, 460, cy + 92, 'kurze Seite, roter Ring', { 'text-anchor': 'middle' });
+  return s;
+}
+
+/** Einfache Tabelle. Erste Zeile = Kopf. Spaltenbreiten in px. */
+export function tabelle(titel: string, zeilen: string[][], breiten: number[], hl?: number): S {
+  const zh = 34, x0 = Math.max(10, (640 - breiten.reduce((a, b) => a + b, 0)) / 2);
+  const s = blatt(zeilen.length * zh + 40, titel);
+  zeilen.forEach((z, r) => {
+    let x = x0;
+    z.forEach((t, c) => {
+      const kopf = r === 0;
+      s.append(el('rect', { x, y: 20 + r * zh, width: breiten[c], height: zh, fill: kopf ? '#eef2f7' : r === hl ? '#fff6d6' : '#fff', stroke: C.INK, 'stroke-width': 1 }));
+      txt(s, x + breiten[c] / 2, 20 + r * zh + 23, t, { 'font-size': 17, 'text-anchor': 'middle', fill: kopf || c === 0 ? C.INK : C.L, 'font-weight': kopf ? 600 : 400 });
+      x += breiten[c];
+    });
+  });
+  return s;
+}
+
+/** Abgesetzte Welle mit Kettenmassen (teile in mm) und optional dem Gesamtmass. */
+export function absatzWelle(teile: number[], gesamt: string | null, titel = 'Abgesetzte Welle'): S {
+  const s = blatt(270, titel);
+  const sum = teile.reduce((a, b) => a + b, 0);
+  const x0 = 60, L = 520, k = L / sum, cy = 175;
+  const hs = [60, 90, 44, 70, 52];
+  let x = x0;
+  const xs: number[] = [x0];
+  teile.forEach((t, i) => {
+    const w = t * k, hh = hs[i % hs.length];
+    rechteck(s, x, cy - hh / 2, w, hh);
+    x += w;
+    xs.push(x);
+  });
+  mitte(s, x0 - 16, cy, x0 + L + 16, cy);
+  const tops = teile.map((_, i) => cy - hs[i % hs.length] / 2);
+  teile.forEach((t, i) => {
+    const ya = Math.min(tops[i], i > 0 ? tops[i - 1] : tops[i]);
+    const yb = Math.min(tops[i], i < teile.length - 1 ? tops[i + 1] : tops[i]);
+    massW(s, xs[i], xs[i + 1], 108, String(t), i === 0 ? tops[0] : ya, i === teile.length - 1 ? tops[i] : yb);
+  });
+  if (gesamt) massW(s, x0, x0 + L, 56, gesamt, 100, 100);
+  return s;
+}
+
+/** Platte mit Absatz links (a) und Rest x, Gesamtlänge unten. */
+export function masskette(a: string, x: string, ges: string): S {
+  const s = blatt(270, 'Masskette');
+  const x0 = 80, L = 480, xa = x0 + 0.38 * L, yo = 110, yu = 190;
+  s.append(el('polygon', { points: `${x0},${yo + 30} ${xa},${yo + 30} ${xa},${yo} ${x0 + L},${yo} ${x0 + L},${yu} ${x0},${yu}`, fill: FUELL, stroke: C.INK, 'stroke-width': KANTE }));
+  massW(s, x0, xa, 70, a, yo + 30, yo);
+  massW(s, xa, x0 + L, 70, x, yo);
+  // Gesamtmass unten: Masshilfslinien nach unten
+  linie(s, x0, yu + 4, x0, 240); linie(s, x0 + L, yu + 4, x0 + L, 240);
+  linie(s, x0, 234, x0 + L, 234, DUENN, C.INK, pfeile(s));
+  txt(s, x0 + L / 2, 228, ges, { 'font-size': FS, 'text-anchor': 'middle', fill: C.L });
+  return s;
+}
+
+/** Lagerstelle im Schnitt: Gehäuse, eingepresste Buchse, drehende Welle. Nummern 1 und 2 an den Fügestellen. */
+export function lagerstelle(): S {
+  const s = blatt(290, 'Lagerstelle mit Buchse');
+  const cy = 145, x0 = 150, L = 300;
+  // Gehäuse
+  rechteck(s, x0, 20, L, 70, ref(s, 'hat'));
+  rechteck(s, x0, 200, L, 70, ref(s, 'hat'));
+  // Buchse (Bronze)
+  rechteck(s, x0, 90, L, 22, C.HOLZ);
+  rechteck(s, x0, 178, L, 22, C.HOLZ);
+  // Welle (länger)
+  rechteck(s, 60, 112, 480, 66, FUELL);
+  mitte(s, 40, cy, 600, cy);
+  const nr = (n: string, x: number, y: number, xb: number, yb: number) => {
+    linie(s, x, y, xb, yb, 1.4, C.L);
+    s.append(el('circle', { cx: x, cy: y, r: 3, fill: C.L }));
+    s.append(el('circle', { cx: xb, cy: yb, r: 15, fill: '#fff', stroke: C.L, 'stroke-width': 2 }));
+    txt(s, xb, yb + 6, n, { 'font-size': 17, 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
+  };
+  nr('1', x0 + L - 40, 90, 540, 50);
+  nr('2', x0 + L - 70, 112, 590, 98);
+  notiz(s, x0 + 6, 16, 'Gehäuse');
+  notiz(s, 20, 105, 'Welle');
+  notiz(s, x0 + 8, 106, 'Buchse', { fill: C.INK, 'font-size': 14 });
+  return s;
+}

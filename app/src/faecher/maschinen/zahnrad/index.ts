@@ -1,3 +1,4 @@
+import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, l } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
@@ -25,5 +26,6 @@ export const zahnrad: Kapitel = {
     { id: 'paar', title: 'Radpaar und Achsabstand', ziel: 'Du rechnest den Achsabstand und stellst nach einer Zähnezahl um.', hilfreich: ['grund'] },
     { id: 'pruefen', title: 'Fehler und Plausibilität', ziel: 'Du erkennst vergessenes Kopfspiel, verwechselte Kreise und Masse, die nicht zusammenpassen.', hilfreich: ['kreise'] },
   ],
+  erkl: ERKL['zahnrad'],
   aufgaben: AUFGABEN,
 };
