@@ -195,8 +195,8 @@ export function vorderansicht(): S {
   s.append(el('circle', { cx: x, cy: y, r: 16, ...ST, 'stroke-width': 2.6 }));
   line(s, x - 12, y + 12, x + 12, y - 12, { 'stroke-width': 2.2 });
   // Hinweispfeil
-  line(s, x + 20, y - 14, x + 110, y - 60, { stroke: C.L, 'stroke-width': 2 });
-  txt(s, x + 114, y - 62, '?', { 'font-size': 28, 'font-weight': 700, fill: C.L });
+  line(s, x + 20, y - 12, x + 110, y - 34, { stroke: C.L, 'stroke-width': 2 });
+  txt(s, x + 116, y - 24, '?', { 'font-size': 28, 'font-weight': 700, fill: C.L });
   return s;
 }
 

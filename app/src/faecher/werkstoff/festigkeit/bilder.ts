@@ -282,16 +282,16 @@ export function bolzen(o: Extra & { schnitte: 1 | 2; d: string; F: string; zeige
     platte(120, 90, 260, 34);
     platte(240, 124, 260, 34);
     ebenen = [124];
-    kraft(s, 116, 107, 30, 107, 'F', 40, 96, { 'font-size': 18 });
-    kraft(s, 504, 141, 600, 141, o.F, 600, 174, { 'font-size': 18, 'text-anchor': 'end' });
+    kraft(s, 116, 107, 56, 107, 'F', 62, 96, { 'font-size': 18 });
+    kraft(s, 504, 141, 566, 141, o.F, 566, 174, { 'font-size': 18, 'text-anchor': 'end' });
   } else {
     platte(120, 70, 280, 34);
     platte(120, 156, 280, 34);
     platte(96, 70, 24, 120);
     platte(240, 104, 300, 52);
     ebenen = [104, 156];
-    kraft(s, 92, 130, 20, 130, 'F', 26, 118, { 'font-size': 18 });
-    kraft(s, 544, 130, 620, 130, o.F, 620, 96, { 'font-size': 18, 'text-anchor': 'end' }); // über der Stange, damit der Text im Blatt bleibt
+    kraft(s, 92, 130, 40, 130, 'F', 46, 118, { 'font-size': 18 });
+    kraft(s, 544, 130, 600, 130, o.F, 600, 96, { 'font-size': 18, 'text-anchor': 'end' }); // über der Stange, damit der Text im Blatt bleibt
   }
   const y0 = o.schnitte === 1 ? 72 : 52, y1 = o.schnitte === 1 ? 176 : 208;
   s.append(el('rect', { x: PX, y: y0, width: PW, height: y1 - y0, rx: 4, ...STAHL }));
