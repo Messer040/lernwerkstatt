@@ -18,6 +18,11 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 - Alle Resultate im Code rechnen und an Buchbeispielen prüfen.
 - **Zweiter Bildstil «Blueprint»** (Wunsch Elias 03.12.): dunkelblau, Metall-Verläufe, leuchtende Strahlen, grüne O-Ringe. Für Erklärbilder von Geräten und Abläufen (Messgeräte, Dichtungen, Licht, Strömung). Regeln und Bausteine: `docs/STIL_BLUEPRINT.md`, Code `app/src/core/draw/blueprint.ts`. Normzeichnungen und Rechenbilder mit Kraftpfeilen bleiben im weissen Stil.
 
+## Heilige Bibliothek (Elias 04.12.)
+- Die Tabellenbuch-Auszüge in `unterlagen/bilder/2026-12-04-tabellenbuch/` (privates Repo, mit `INHALT.md` und `ausschnitte/`) sind die Unterlagen, mit denen Elias benotet und kontrolliert wird. Gilt auch für spätere Auszüge, die er so bezeichnet.
+- Für diese Themen gilt **Buchtreue**: Begriffe, Symbole, Darstellung und Bezeichnungen genau wie dort (Ausnahme zur Regel «Buchtreue ist unwichtig» oben). Vor jeder Aufgabe zu Schweissen, Gewinde, Schrauben, Zahnrädern, Wälzlagern, Sicherungsringen, Federn, Keilwellen, Dichtungen, Kleben/Falzen die passende Seite ansehen.
+- Diese Kapitel sind prüfungsnah und haben in der Verbesserungsliste Vorrang.
+
 ## Verbesserungsliste
 - **Reihenfolge (Elias 03.12.):** 1. prüfungsnah (Prüfungen, aktueller Schulstoff, schwache Themen), 2. **Optik** (Bilder am Handy, Schrift, Layout: Elias legt viel Wert darauf, nie vernachlässigen; bei jeder Runde 1–2 Optik-Punkte mitnehmen), 3. Komfort (Offline, Drucken). Keine Labore mit Schiebereglern.
 - Punkte mit «Elias fragen» sammeln und auf «Fragen-Runde» hin kurz hintereinander stellen.
