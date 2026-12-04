@@ -23,6 +23,14 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 - Für diese Themen gilt **Buchtreue**: Begriffe, Symbole, Darstellung und Bezeichnungen genau wie dort (Ausnahme zur Regel «Buchtreue ist unwichtig» oben). Vor jeder Aufgabe zu Schweissen, Gewinde, Schrauben, Zahnrädern, Wälzlagern, Sicherungsringen, Federn, Keilwellen, Dichtungen, Kleben/Falzen die passende Seite ansehen.
 - Kein Vorrang: Zurzeit stehen keine Prüfungen an (Elias 04.12.). Normal in die Reihenfolge der Verbesserungsliste einordnen.
 
+## Mehrere Chats gleichzeitig (Elias 04.12.)
+Elias arbeitet manchmal mit 2–3 Chats parallel, manchmal nur mit einem. Es muss simpel bleiben:
+1. Beim Start einen Punkt aus `docs/VERBESSERUNGEN.md` nehmen und dort «in Arbeit» mit Datum dazuschreiben. Sofort committen und pushen. Punkte mit «in Arbeit» nicht anfassen.
+2. Jeder Chat bleibt in seinem eigenen Kapitel-Ordner (z. B. einer `faecher/zeichnung/…`, einer `faecher/elektro/…`).
+3. Gemeinsame Dateien (`core/`, `faecher/index.ts`, `formeln.ts`, `begriffe.ts`, Docs) nur kurz ändern. Vor jedem Push `git pull --rebase`. Bei Konflikt in `neu/`: nach dem Rebase neu bauen (`npm run build`) und den Build committen.
+4. Am Ende «in Arbeit» durch «erledigt <Datum>» ersetzen.
+5. Elias nie nach den anderen Chats fragen. Arbeitet nur ein Chat, ist «in Arbeit» einfach eine Notiz.
+
 ## Verbesserungsliste
 - **Reihenfolge (Elias 03.12.):** 1. prüfungsnah (Prüfungen, aktueller Schulstoff, schwache Themen), 2. **Optik** (Bilder am Handy, Schrift, Layout: Elias legt viel Wert darauf, nie vernachlässigen; bei jeder Runde 1–2 Optik-Punkte mitnehmen), 3. Komfort (Offline, Drucken). Keine Labore mit Schiebereglern.
 - Punkte mit «Elias fragen» sammeln und auf «Fragen-Runde» hin kurz hintereinander stellen.
