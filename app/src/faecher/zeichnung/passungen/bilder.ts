@@ -254,7 +254,7 @@ export function lagerstelle(): S {
   };
   nr('1', x0 + L - 40, 90, 540, 50);
   nr('2', x0 + L - 70, 112, 590, 98);
-  notiz(s, x0 + 6, 16, 'Gehäuse');
+  notiz(s, x0 + 6, 24, 'Gehäuse');
   notiz(s, 20, 105, 'Welle');
   notiz(s, x0 + 8, 106, 'Buchse', { fill: C.INK, 'font-size': 14 });
   return s;

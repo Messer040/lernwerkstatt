@@ -125,7 +125,7 @@ export function bolzen() {
   }
   s.append(el('line', { x1: x1 - 25, y1: y, x2: x2 + 25, y2: y, stroke: C.GRAU, 'stroke-dasharray': '18 4 3 4' }));
   // Stirnfläche: Bezugslinie mit Pfeil auf die Fläche, Symbol steht auf der Linie
-  const yB = 46;
+  const yB = 56;
   s.append(el('line', { x1: x2 + 3, y1: y - 12, x2: x2 + 50, y2: yB, stroke: C.INK, 'stroke-width': 1.2, 'marker-start': `url(#${s.getAttribute('data-mid')}D)` }));
   s.append(el('line', { x1: x2 + 50, y1: yB, x2: x2 + 120, y2: yB, stroke: C.INK, 'stroke-width': 1.2 }));
   symbol(s, x2 + 68, yB, { art: 'spanend', ra: 'Ra 6,3', k: 4.5, fs: 16, w: 13 });

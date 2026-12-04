@@ -90,8 +90,8 @@ export function parallel(zweige: Zweig[], o: { U?: string; I?: string; titel?: s
 
 /** Knotenpunkt: Leitungen sternförmig, Ströme hinein oder hinaus (Knotenregel). */
 export function knoten(stroeme: { name: string; rein: boolean }[], titel = 'Knotenpunkt') {
-  const s = blatt(300, titel);
-  const cx = 320, cy = 150, R = 120;
+  const s = blatt(330, titel);
+  const cx = 320, cy = 165, R = 120;
   const n = stroeme.length;
   stroeme.forEach((st, k) => {
     const a = (-150 + (k * 300) / n) * (Math.PI / 180);

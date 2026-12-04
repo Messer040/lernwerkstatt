@@ -142,7 +142,7 @@ export function bohrungSchief(tol: string, t: string, alpha: string): SVGSVGElem
   d.hilf(131, 40, 142, 40); d.hilf(131, 66, 142, 66);
   d.mass(140, 40, 140, 66, t);
   d.bezug(52, 66, 'A', 'down', 10);
-  d.notiz(100, 90, 'Winkel stark überhöht gezeichnet');
+  d.notiz(95, 90, 'Winkel stark überhöht gezeichnet');
   return d.s;
 }
 

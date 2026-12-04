@@ -95,7 +95,7 @@ const poly = (p: [number, number, number][]) => p.map((q) => iso(...q).map((v) =
  */
 export function aufnahme321(o: { namen?: [string, string, string]; punkte?: boolean; zahlen?: boolean } = {}): SVGSVGElement {
   const [nA, nB, nC] = o.namen ?? ['A', 'B', 'C'];
-  const s = blatt(340, 'Bezugssystem: Ausrichten nach 3-2-1');
+  const s = blatt(380, 'Bezugssystem: Ausrichten nach 3-2-1');
   const eb = (p: [number, number, number][]) =>
     s.append(el('polygon', { points: poly(p), fill: C.M, 'fill-opacity': 0.1, stroke: C.M, 'stroke-width': 1.4 }));
   // Bezugsebenen: A (z = 0), B (y = 0), C (x = 0)
@@ -126,8 +126,8 @@ export function aufnahme321(o: { namen?: [string, string, string]; punkte?: bool
     txt(s, x + dx, y + dy, t, { 'text-anchor': anker, 'font-size': 12, fill: C.GRAU });
   };
   box([80, 60, 0], nA, 'Auflage', 'middle', 0, 30);
-  box([92, 0, 30], nB, 'Anschlag hinten', 'start', 18, 5);
-  box([0, 72, 30], nC, 'Anschlag links', 'end', -18, 5);
+  box([92, 0, 30], nB, 'Anschlag hinten', 'middle', 0, 30); // unter dem Kästchen, sonst ragt der Text rechts aus dem Blatt
+  box([0, 72, 30], nC, 'Anschlag links', 'middle', 0, 30);
   return s;
 }
 

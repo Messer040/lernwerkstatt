@@ -68,7 +68,7 @@ Werte nur aus den Quellen unten. Was dort fehlt, steht unter «Nicht in den Unte
 
 ## Bild-Check
 `cd app && npm run bildcheck` öffnet die Galerie (`#/galerie`) in Chromium mit den Startwerten 1, 2 und 3. Er prüft:
-1. **Überlappung:** Zwei Texte überlappen, wenn ihre Rahmen sich mehr als 12 % der kleineren Fläche decken.
+1. **Überlappung:** Zwei Texte überlappen, wenn ihre Rahmen sich mehr als 12 % der kleineren Fläche decken. Gemessen wird ohne den Leerraum über und unter der Schrift (je 15 % der Zeilenhöhe, bei gedrehtem Text links und rechts). So gelten zweizeilige Texte nicht als Fehler.
 2. **Schrift am Handy:** Bei 390 px Breite muss jeder Text mindestens 9 px Schriftgrad haben (≈ 6,4 px Versalhöhe). Grund: Der Fliesstext hat 15–16 px. Unter 9 px liest man am Handy nur mit der Lupe.
 3. **Ausserhalb:** Kein Element ragt über das Blatt 640 × h (Toleranz 1 Einheit).
 

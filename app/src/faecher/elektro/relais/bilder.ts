@@ -230,15 +230,15 @@ export function aufbau(o: { an?: boolean; nummern?: boolean; hervor?: number; ti
   s.append(el('rect', { x: 425, y: yNO - 16, width: 34, height: 10, fill: '#e2b45a', stroke: C.INK, 'stroke-width': 1.2 }));
   s.append(el('rect', { x: 425, y: yNC + 6, width: 34, height: 10, fill: '#e2b45a', stroke: C.INK, 'stroke-width': 1.2 }));
   s.append(el('rect', { x: E.x - 10, y: E.y - 6, width: 20, height: 12, fill: '#e2b45a', stroke: C.INK, 'stroke-width': 1.2 }));
-  line(s, 459, yNO - 11, 520, yNO - 11, dr);
-  line(s, 459, yNC + 11, 520, yNC + 11, dr);
-  txt(s, 528, yNO - 6, an ? 'Schliesser: zu' : 'Schliesser: offen', { 'font-size': 15 });
-  txt(s, 528, yNC + 16, an ? 'Öffner: offen' : 'Öffner: zu', { 'font-size': 15 });
+  line(s, 459, yNO - 11, 514, yNO - 11, dr);
+  line(s, 459, yNC + 11, 514, yNC + 11, dr);
+  txt(s, 520, yNO - 6, an ? 'Schliesser: zu' : 'Schliesser: offen', { 'font-size': 15 });
+  txt(s, 520, yNC + 16, an ? 'Öffner: offen' : 'Öffner: zu', { 'font-size': 15 });
   // Teile benennen
   const teile: [number, string, number, number, number, number][] = [
     // nr, name, Punkt am Teil (x, y), Beschriftung (x, y)
     [1, 'Spule', 175, 205, 250, 210],
-    [2, 'Eisenkern', 175, 112, 60, 95],
+    [2, 'Eisenkern', 175, 112, 100, 95],
     [3, 'Anker', L1.x + 40, (L1.y + P.y) / 2 + (an ? 0 : -3), 60, 50],
     [4, 'Rückstellfeder', F.x + 9, (F.y + top) / 2, 390, 45],
     [5, 'Kontakt', 442, yNC + 16, 470, 200],

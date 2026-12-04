@@ -313,7 +313,9 @@ export function ersatzbildB(
   line(s, XA - 10, y, XB + 10, y, { 'stroke-width': 3 });
   kraft(s, XA, y + 70, XA, y + 4, o.FA ?? 'F_A', XA - 12, y + 60, { 'text-anchor': 'end' });
   kraft(s, XB, y + 70, XB, y + 4, o.FB ?? 'F_B', XB + 12, y + 60);
-  kraft(s, X1, y - 66, X1, y - 4, `F_1 = ${fmt(p.F1)} N`, X1 + 8, y - 48);
+  // F_1 links vom Pfeil, wenn F_G rechts daneben steht (sonst decken sich die Beschriftungen)
+  const l1 = X1 < XG && XG - X1 < 160;
+  kraft(s, X1, y - 66, X1, y - 4, `F_1 = ${fmt(p.F1)} N`, l1 ? X1 - 8 : X1 + 8, y - 48, l1 ? { 'text-anchor': 'end' } : {});
   kraft(s, XG, y - 66, XG, y - 4, `F_G = ${fmt(p.FG)} N`, XG + 8, y - 48);
   txt(s, XA - 6, y - 12, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, XB + 8, y - 12, 'B', { 'font-weight': 600 });

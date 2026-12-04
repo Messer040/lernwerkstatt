@@ -194,7 +194,7 @@ export function knoten(p: { F1: number; F2: number; F3: number }) {
 
 /** Tauziehen: Seil, Team A zieht links, Team B rechts, jede Person ein Pfeil. */
 export function tau(A: number[], Bt: number[]) {
-  const s = blatt(230, 'Tauziehen mit zwei Teams');
+  const s = blatt(245, 'Tauziehen mit zwei Teams');
   const y = 200, sc = 220 / Math.max(...A, ...Bt);
   seil(s, 40, y, 600, y);
   s.append(el('rect', { x: 312, y: y - 14, width: 16, height: 28, fill: C.V, rx: 3 }));

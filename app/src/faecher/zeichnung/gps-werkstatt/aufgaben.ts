@@ -918,7 +918,7 @@ const m4 = task<PGesamt>({
     d.prisma(28, 44, 52, 84);
     d.prisma(104, 120, 52, 84);
     [58, 74, 90].forEach((x, i) => d.stelle(x, 66, i + 1));
-    d.messuhr(74, 28, 0.02, 84, 138);
+    d.messuhr(74, 32, 0.02, 84, 138);
     d.notiz(56, 78, 'Teil drehen ↻');
     return d.s;
   },

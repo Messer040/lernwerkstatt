@@ -23,6 +23,8 @@ export const GRENZEN = {
   schriftMinPx: 9,
   /** Zwei Texte überlappen, wenn die Schnittfläche mehr als diesen Anteil der kleineren Fläche deckt. */
   ueberlappAnteil: 0.12,
+  /** Anteil der Texthöhe, der oben und unten als Leerraum gilt (Zeilenhöhe minus Schrift). */
+  zeilenRand: 0.15,
   /** Toleranz am Blattrand in Bildeinheiten. */
   randTol: 1,
 };
@@ -65,7 +67,19 @@ function messen(g) {
       if (klein) funde.push({ bild, typ: 'schrift', text: `«${klein.t}» nur ${klein.fs.toFixed(1)} px (min. ${g.schriftMinPx} px)` });
     }
     // 1. Überlappende Beschriftungen
-    const boxen = texte.map((t) => ({ r: t.getBoundingClientRect(), t: t.textContent.trim().slice(0, 24) }));
+    // Kern der Zeile: Der Rahmen eines Texts enthält Leerraum über und unter der Schrift (Zeilenhöhe).
+    // Ohne diesen Rand gelten zweizeilige Texte und gestapelte Abmasse nicht als Überlappung.
+    // Senkrecht gedrehter Text (z. B. Masszahl an senkrechter Masslinie): Leerraum liegt links und rechts.
+    const kern = (t) => {
+      const r = t.getBoundingClientRect(), m = t.getCTM();
+      if (m && Math.abs(m.b) > Math.abs(m.a)) {
+        const d = r.width * g.zeilenRand;
+        return { left: r.left + d, right: r.right - d, top: r.top, bottom: r.bottom, width: r.width - 2 * d, height: r.height };
+      }
+      const d = r.height * g.zeilenRand;
+      return { left: r.left, right: r.right, top: r.top + d, bottom: r.bottom - d, width: r.width, height: r.height - 2 * d };
+    };
+    const boxen = texte.map((t) => ({ r: kern(t), t: t.textContent.trim().slice(0, 24) }));
     for (let i = 0; i < boxen.length; i++)
       for (let j = i + 1; j < boxen.length; j++) {
         const a = boxen[i].r, b = boxen[j].r;

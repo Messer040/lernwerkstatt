@@ -173,8 +173,8 @@ export function zugstab(d: number | '?', F: string, o: { kerbe?: boolean } = {})
     s.append(el('path', { d: `M305,${130 + 1} Q320,112 335,${130 + 1} Z`, fill: '#fff', stroke: C.STAHLRAND }));
     txt(s, 320, 66, 'Kerbe', { 'font-size': 12, 'text-anchor': 'middle', fill: C.GRAU });
   }
-  kr(s, 170, 105, 80, 105, F, -10, -12);
-  kr(s, 470, 105, 560, 105, F, 10, -12);
+  kr(s, 170, 105, 100, 105, F, -10, -12);
+  kr(s, 470, 105, 540, 105, F, 10, -12);
   // Durchmesser
   line(s, 230, 80, 230, 130, { stroke: C.L, 'stroke-width': 1.2, 'marker-start': `url(#${s.getAttribute('data-mid')}D)`, 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
   txt(s, 238, 160, d === '?' ? 'd = ?' : `d = ${fmt(d)} mm`, { 'font-size': 14, fill: C.L });

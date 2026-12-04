@@ -107,7 +107,7 @@ export function innengewinde(o: { m?: string; b?: string; t?: string; verdeckt?:
   }
   if (o.t) {
     L(s, xt, cy + rk, xt, 286, 0.6); L(s, x0, 280, xt, 280, 1);
-    txt(s, (x0 + xt) / 2 + 60, 296, o.t, blau);
+    txt(s, (x0 + xt) / 2 + 60, 275, o.t, blau); // Masszahl über der Masslinie
   }
   return s;
 }
