@@ -1,0 +1,54 @@
+# Bücher durchgehen: Paketliste für viele Chats
+
+Stand 04.12.2026. Ziel: Die Schulbücher Kapitel für Kapitel in die Lernwerkstatt bringen. Bis zu 6 Chats arbeiten gleichzeitig.
+**Buchtext liegt nur privat:** Repo `Messer040/lernwerkstatt-unterlagen`, Ordner `unterlagen/buecher/` (README dort lesen). Hier stehen nur Kapitelnamen und Seiten, nie Buchtext.
+
+## Start eines Chats (Elias fügt ein: «Lernwerkstatt: Buchpakete»)
+1. `git pull --rebase origin main` in `lernwerkstatt`. Privates Repo holen (`add_repo` Messer040/lernwerkstatt-unterlagen, dann klonen oder `git pull`).
+2. Diese Datei lesen. Das **oberste Paket mit Status «offen»** nehmen, dessen Spalte «nach» erledigt ist und dessen Ordner nicht bei einem anderen Paket «in Arbeit» steht.
+3. **Sofort reservieren:** Status auf «in Arbeit (Datum, Zeit)», committen, `git push origin HEAD:main`. Push scheitert: `git pull --rebase origin main`, prüfen, ob das Paket schon vergeben ist, sonst das nächste nehmen.
+4. Buchseiten lesen: `unterlagen/buecher/<buch>/text/sAAA-BBB.md` (Datei, deren Bereich die Seite enthält). Prüfungen dazu: `unterlagen/pruefungen/` und `UEBERSICHT.md`.
+5. Arbeiten nach dem Rezept (unten). Nicht nachfragen. Unklares als Punkt in `docs/VERBESSERUNGEN.md` eintragen (mit «Elias fragen») und weitermachen.
+6. Fertig: `cd app && npm test && npm run build`, Screenshot neuer Bilder (Handy 390 px), Status «erledigt <Datum>» + 1 Zeile Ergebnis, `docs/LEHRPLAN.md` Abdeckung nachführen. `git pull --rebase origin main`, bei Konflikt in `neu/` neu bauen, push auf `main`.
+7. **Danach sofort das nächste Paket nehmen.** Aufhören erst, wenn kein Paket mehr frei ist oder der Chat sehr lang wird. Dann Elias in 3 Zeilen berichten.
+
+## Rezept pro Paket
+- **Neues Kapitel:** Formelkarte, Aufgaben nach Buch (eigene Werte, 3 Stufen), 4–6 kreative Aufgaben, Bauteilbild, Kapiteltest läuft mit. Muster: `app/src/faecher/elektro/spannungsteiler/`, Format `docs/ARCHITEKTUR.md`.
+- **Abgleich (bestehendes Kapitel):** Buch und Tool vergleichen. Fehlende Formeln und Aufgabentypen ergänzen, Begriffe und Formelzeichen wie im Buch (bei Tabellenbuch und Normen-Auszug gilt Buchtreue, CLAUDE.md «Heilige Bibliothek»). Falsches korrigieren. Ziel: mindestens 4 neue Aufgaben oder klar begründet «nichts fehlt».
+- Alle Resultate im Code rechnen und an einem Buchbeispiel prüfen.
+- Aufgaben im Prüfungsstil (QN: geg / ges / lös), wenn eine Prüfung zum Thema existiert.
+- Gemeinsame Dateien (`faecher/index.ts`, `formeln.ts`, `begriffe.ts`, `wissen.ts`, `docs/`) nur am Schluss und kurz ändern.
+
+## Pakete (Reihenfolge = Vorrang: prüfungsnah zuerst)
+Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Auszug, FK = Fachkunde Metall. S. = Buchseite.
+
+| Nr. | Paket | Quelle | Ordner (`app/src/faecher/…`) | nach | Status |
+|---|---|---|---|---|---|
+| B1 | **Fach «Mathematik» anlegen** (Eintrag in `faecher/index.ts`, Karteikarten, Wissen) + Kapitel «Formeln umstellen, Grössen, Einheiten» | RB S. 24–34, Prüfung QN Gleichungen | `mathe/formeln` | – | offen |
+| B2 | Neues Kapitel «Zeichnungsgrundlagen»: Papierformate, Massstäbe, Linienarten und -breiten, Normschrift, Schriftfeld, Normzahlen | TB S. 64–69, NA S. 8–30 und 39–44, 85–86; Prüfung Klausur 1 Zeichnungstechnik ohne Unterlagen | `zeichnung/grundlagen` | – | offen |
+| B3 | Neues Kapitel «Kegel»: Kegelverhältnis C, Kegelwinkel, Einstellwinkel, Morse- und Steilkegel, Kegelprüfung | FK S. 70; Prüfung Klausur 1 MT Kegel | `maschinen/kegel` | – | offen |
+| B4 | Mathe: Pythagoras | RB S. 35–37; Prüfung QN Pythagoras | `mathe/pythagoras` | B1 | offen |
+| B5 | Mathe: Winkelfunktionen (rechtwinklig, Sinus- und Kosinussatz) | RB S. 38–43; Prüfung QN Winkelfunktionen | `mathe/winkelfunktionen` | B1 | offen |
+| B6 | Neues Kapitel «Pressverband und Nieten»: Übermass, Fügetemperatur, Längenausdehnung, Nietarten | TB S. 51 (Längenänderung), NA S. 95–125 (Passungen); Prüfung Klausur 1 MT Niet- und Pressverbindung | `maschinen/pressverband` | – | offen |
+| B7 | Mathe: Flächen und Verschnitt | RB S. 48–53, TB S. 22–24; Prüfung QN Flächen, Volumen | `mathe/flaechen` | B1 | offen |
+| B8 | Mathe: Volumen, Masse, Gewichtskraft, Volumen beim Umformen | RB S. 54–60, TB S. 25–27 | `mathe/volumen` | B1 | offen |
+| B9 | Mathe: Schluss-, Prozent-, Zeit- und Winkelrechnung, Koordinaten | RB S. 19–23; Prüfung QN Koordinaten, Zeit- und Winkelberechnungen | `mathe/allgemein` | B1 | offen |
+| B10 | Neues Kapitel «Ansichten und Schnitte»: Projektionsmethoden, Ansichten, Schnittarten, Schraffuren | TB S. 70–76, NA S. 45–54 | `zeichnung/ansichten` | – | offen |
+| B11 | Abgleich Messen und Prüfen: Grundbegriffe, Messabweichungen, Prüfmittel, Koordinatenmessgerät | FK S. 13–42 | `zeichnung/messen` | – | offen |
+| B12 | Abgleich Toleranzen und Passungen: ISO-Toleranzsystem, Passungsauswahl, Allgemeintoleranzen | NA S. 95–125, FK S. 47–54, TB S. 81–82 | `zeichnung/passungen` | – | offen |
+| B13 | Abgleich Physik-Formelkarten: Bewegungen, Kräfte, Drehmoment, Arbeit, einfache Maschinen, Leistung, Reibung (Formelzeichen und Namen wie TB) | TB S. 30–38 | `physik/` (nur bestehende Kapitel) | – | offen |
+| B14 | Abgleich Festigkeitslehre: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion, Sicherheit | TB S. 41–49 | `werkstoff/festigkeit`, `werkstoff/beanspruchung` | – | offen |
+| B15 | Abgleich Elektro: Ohmsches Gesetz, Leiterwiderstand, Stromdichte, Schaltungen, Leistung | TB S. 53–56 | `elektro/` | – | offen |
+| B16 | Abgleich Oberflächen: Rauheit, Kenngrössen, Angaben in Zeichnungen | NA S. 87–94, FK S. 43–46, TB S. 98 nicht lesbar | `zeichnung/oberflaeche` | – | offen |
+| B17 | Mathe: Längen, Teilung, Kreisumfang, gestreckte Länge | RB S. 44–47, TB S. 20–21 | `mathe/laengen` | B1 | offen |
+| B18 | Abgleich Bemassung: Masslinien, Bemassungsregeln, Massarten, Zeichnungsvereinfachung | NA S. 55–81, TB S. 77–84 | `zeichnung/bemassung` | A7 (PLAN.md) | offen |
+| B19 | Abgleich ISO GPS und Form- und Lageprüfung | NA S. 31–38, FK S. 55–69 | `zeichnung/gps-grundsaetze`, `zeichnung/geometrische-tolerierung` | – | offen |
+| B20 | Abgleich Gewinde darstellen und bemassen | NA S. 82–84 | `zeichnung/gewinde` | – | offen |
+| B21 | Mathe: Grundrechnen, Brüche, Potenzen, Wurzeln, Zahlensysteme | RB S. 9–18 | `mathe/grundrechnen` | B1 | offen |
+| B22 | Neues Kapitel «Druck und Hydraulik» (5. Sem.): Druck, Kolbenkraft, hydraulische Presse, Durchfluss | TB S. 39–40 | `physik/druck` | – | offen |
+| B23 | Neues Kapitel «Wärme» (5. Sem.): Längenänderung, Wärmemenge, Schwindung | TB S. 51–52 | `physik/waerme` | – | offen |
+| B24 | Neues Kapitel «Qualitätsmanagement» (Wissen und Begriffe, wenig Rechnen) | FK S. 72–92 | `zeichnung/qualitaet` | – | offen |
+| B25 | Mathe: Diagramme und Funktionen | RB S. 61–62, TB S. 58–59 | `mathe/diagramme` | B1 | offen |
+
+## Noch nicht lesbar (braucht Elias)
+Rest der Bücher (RB ab S. 63, TB ab S. 86, NA ab S. 126, FK ab S. 105) und alle Elektrotechnik-Bücher. Grund: Google Drive liefert nur den Anfang jeder Datei, die Elektro-PDFs sind Scans ohne Text. Sobald Elias die PDFs aufgeteilt hochlädt, kommen neue Pakete dazu.

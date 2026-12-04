@@ -26,6 +26,10 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 - Für diese Themen gilt **Buchtreue**: Begriffe, Symbole, Darstellung und Bezeichnungen genau wie dort (Ausnahme zur Regel «Buchtreue ist unwichtig» oben). Vor jeder Aufgabe zu Schweissen, Gewinde, Schrauben, Zahnrädern, Wälzlagern, Sicherungsringen, Federn, Keilwellen, Dichtungen, Kleben/Falzen die passende Seite ansehen.
 - Kein Vorrang: Zurzeit stehen keine Prüfungen an (Elias 04.12.). Normal in die Reihenfolge der Verbesserungsliste einordnen.
 
+## Buchpakete (Elias 04.12.)
+- Auf «Lernwerkstatt: Buchpakete» oder «nächstes Buchpaket»: `docs/BUECHER.md` befolgen. Selbständig arbeiten, nicht nachfragen, nach jedem Paket das nächste nehmen.
+- Buchtext liegt privat in `unterlagen/buecher/` (Repo lernwerkstatt-unterlagen). Nie Buchtext ins öffentliche Repo kopieren.
+
 ## Mehrere Chats gleichzeitig (Elias 04.12.)
 Elias arbeitet manchmal mit 2–3 Chats parallel, manchmal nur mit einem. Es muss simpel bleiben:
 1. **Beim Start zuerst `git pull --rebase origin main`**, dann `docs/PLAN.md` lesen. Den nächsten offenen Punkt nehmen (sonst aus `docs/VERBESSERUNGEN.md`). Punkte mit «in Arbeit» nicht anfassen.

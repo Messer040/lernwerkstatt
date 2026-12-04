@@ -31,4 +31,6 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | B7 | Getriebe g24/g26: Getriebeplan und Drehzahlbild untereinander statt nebeneinander (`faecher/maschinen/getriebearten/schaltgetriebe.ts`) | erledigt 05.12. |
 | B8 | Kleine Bildfehler: la29 «?» oben aus dem Blatt, Drehmoment d11 rechts abgeschnitten, Festigkeit `bolzen` Pfeile kürzer (aus VERBESSERUNGEN) | erledigt 04.12. |
 
+**Spur C: Buchpakete** (für viele Chats gleichzeitig): `docs/BUECHER.md`. Chats mit «Lernwerkstatt: Buchpakete» arbeiten nur dort.
+
 Alles Weitere: `docs/VERBESSERUNGEN.md`. Wenn eine Spur leer ist, die nächsten Punkte von dort hier eintragen.
