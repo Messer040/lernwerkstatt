@@ -541,6 +541,12 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     ob4: [],
     ob10: ['mm = µm : 1000'],
   },
+  'zeichnung/schweissen': {
+    sw2: [],
+    sw10: [],
+    sw16: ['L = v + n · l + (n − 1) · e'],
+    sw18: ['A = a²', 'V = A · L', 'm = ρ · V'],
+  },
   'zeichnung/messen': {
     ms1: ['Messwert = Hülse + Trommelstrich · 0,01 mm'],
     ms2: ['Skalenwert = P : n'],

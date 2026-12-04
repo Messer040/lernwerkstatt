@@ -254,6 +254,12 @@ export const ERKL: Record<string, ErklTexte> = {
     falle: 'Den halben mm unten auf der Hülse vergessen, die Trommel als 0,1 mm lesen oder das Vorzeichen der Messuhr verdrehen.',
     test: 'Messschraube: Hülse (mit halbem mm) + Trommelstrich · 0,01 mm. Messuhr: Istmass = Stapel + Anzeige mit Vorzeichen.',
   },
+  schweissen: {
+    lesen: ['Schwarz: Schweissnaht (Schweissgut). Schraffiert: geschnittene Bleche.', 'Pfeillinie mit Spitze auf den Stoss, daran die Bezugs-Volllinie, darunter die Bezugs-Strichlinie.', 'Symbol auf der Volllinie = Pfeilseite, an der Strichlinie = Gegenseite.', 'Blau: Masse a, z, l, e und Nummern.'],
+    alltag: 'Wie eine Wegbeschreibung mit Pfeil: «Hier, auf dieser Seite der Strasse» (Volllinie) oder «gegenüber» (Strichlinie).',
+    falle: 'Pfeilseite und Gegenseite verwechseln. a und z vertauschen: a ist die Höhe und kleiner als z.',
+    test: 'Volllinie = Pfeilseite, Strichlinie = Gegenseite. z = a · √2. Unterbrochen: a ◺ n × l (e).',
+  },
   gewinde: {
     lesen: [KANTE, 'Schmale Volllinie: Gewindegrund (aussen der Kern, innen der Aussendurchmesser).', 'Schmaler ¾-Kreis in der Seitenansicht: Gewindegrund. Die Fase fehlt dort.', 'Schraffur: geschnittenes Material, beim Innengewinde bis zur breiten Linie.'],
     alltag: 'Wie bei einem Glas mit Schraubdeckel: Was du anfassen kannst (die Spitzen der Gänge), ist breit. Was tiefer liegt (der Grund), ist schmal.',
