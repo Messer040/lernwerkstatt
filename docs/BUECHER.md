@@ -37,7 +37,7 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 | P11 | Abgleich Messen und Prüfen: Grundbegriffe, Messabweichungen, Prüfmittel, Koordinatenmessgerät | FK S. 13–42 | `zeichnung/messen` | – | in Arbeit (05.12., 00:10) |
 | P12 | Abgleich Toleranzen und Passungen: ISO-Toleranzsystem, Passungsauswahl, Allgemeintoleranzen | NA S. 95–125, FK S. 47–54, TB S. 81–82 | `zeichnung/passungen` | – | offen |
 | P13 | Abgleich Physik-Formelkarten: Bewegungen, Kräfte, Drehmoment, Arbeit, einfache Maschinen, Leistung, Reibung (Formelzeichen und Namen wie TB) | TB S. 30–38 | `physik/` (nur bestehende Kapitel) | – | in Arbeit (05.12., 00:10) |
-| P14 | Abgleich Festigkeitslehre: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion, Sicherheit | TB S. 41–49 | `werkstoff/festigkeit`, `werkstoff/beanspruchung` | – | offen |
+| P14 | Abgleich Festigkeitslehre: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion, Sicherheit | TB S. 41–49 | `werkstoff/festigkeit`, `werkstoff/beanspruchung` | – | in Arbeit (05.12., 00:10) |
 | P15 | Abgleich Elektro: Ohmsches Gesetz, Leiterwiderstand, Stromdichte, Schaltungen, Leistung | TB S. 53–56 | `elektro/` | – | offen |
 | P16 | Abgleich Oberflächen: Rauheit, Kenngrössen, Angaben in Zeichnungen | NA S. 87–94, FK S. 43–46, TB S. 98 nicht lesbar | `zeichnung/oberflaeche` | – | offen |
 | P17 | Mathe: Längen, Teilung, Kreisumfang, gestreckte Länge | RB S. 44–47, TB S. 20–21 | `mathe/laengen` | P1 | offen |
