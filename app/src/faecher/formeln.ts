@@ -547,6 +547,9 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     ob4: [],
     ob10: ['mm = µm : 1000'],
   },
+  'zeichnung/federn-keilwellen': {
+    fk9: ['h = (D − d) : 2'],
+  },
   'zeichnung/schweissen': {
     sw2: [],
     sw10: [],
@@ -571,6 +574,8 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     zd26: [],
   },
   'zeichnung/gewinde': {
+    gw18: ['h₁ ≈ 0,7 · d', 'h₂ ≈ 0,8 · d', 'h₃ ≈ 0,2 · d', 'e ≈ 2 · d', 's ≈ 0,87 · e'],
+    gw19: ['d = Mass : Faktor'],
     gw4: ['D_Kern ≈ d − P'],
     gw5: ['b ≥ 0,8 · d', 't₁ = b + e'],
     gw10: ['Einschraubtiefe = 1,2 · d', 'l ≥ s + Einschraubtiefe', 't₁ = b + e'],

@@ -15,8 +15,13 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | A2 | Zahnräder darstellen und bemassen (S. 122–123) | `faecher/zeichnung/zahnrad-darstellung` | erledigt 04.12. |
 | A3 | Wälzlager darstellen (S. 124) und auswählen (S. 280) | `faecher/maschinen/lagerarten` | erledigt 04.12. |
 | A4 | Normteile mit Buchtabellen: Sicherungsringe, RWDR, O-Ringe (S. 126, 287, 288) | `faecher/zeichnung/normteile` | erledigt 04.12. |
+<<<<<<< HEAD
 | A5 | Gewinde und Schrauben darstellen, Federn, Keilwellen (S. 121, 126) | `faecher/zeichnung/gewinde` | in Arbeit (05.12., 23:02) |
 | A6 | Klebe-, Falz-, Druckfügeverbindungen (S. 130), als Nachschlagen | `faecher/zeichnung/wissen.ts` | erledigt 04.12. |
+=======
+| A5 | Gewinde und Schrauben darstellen, Federn, Keilwellen (S. 121, 126) | `faecher/zeichnung/gewinde` | erledigt 04.12. (Sicherungsringe von S. 126 bei A4) |
+| A6 | Klebe-, Falz-, Druckfügeverbindungen (S. 130), als Nachschlagen | `faecher/zeichnung/wissen.ts` | in Arbeit (04.12., 22:03) |
+>>>>>>> dae13d0 (Schraubenverbindungen (S. 121) und neues Kapitel Federn und Keilwellen (S. 126))
 | A7 | Übung «Konturpunkt berechnen» (Fase/Radius, X/Y), aus VERBESSERUNGEN | `faecher/zeichnung/bemassung` | in Arbeit (04.12., 22:06) |
 
 ## Spur B: Optik (Handy)

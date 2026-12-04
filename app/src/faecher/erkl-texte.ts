@@ -254,6 +254,12 @@ export const ERKL: Record<string, ErklTexte> = {
     falle: 'Den halben mm unten auf der Hülse vergessen, die Trommel als 0,1 mm lesen oder das Vorzeichen der Messuhr verdrehen.',
     test: 'Messschraube: Hülse (mit halbem mm) + Trommelstrich · 0,01 mm. Messuhr: Istmass = Stapel + Anzeige mit Vorzeichen.',
   },
+  federnKeilwellen: {
+    lesen: ['Blau gefüllt: Federdraht (wie im Tabellenbuch). Zickzack = Sinnbild der Schraubenfeder.', 'Breite Volllinie: Aussen-Ø und Kanten. Schmale Volllinie: Fusskreis.', 'Schmale Strichpunktlinie: Mittellinie und Teilkreis (nur bei Evolventen- und Kerbverzahnung).', 'Blau: Hinweislinie mit Profilsymbol und Masse.'],
+    alltag: 'Wie Kugelschreiberfeder (Druckfeder), Trampolinfeder (Zugfeder mit Ösen) und Wäscheklammer (Drehfeder).',
+    falle: 'Gleichsinnig und wechselsinnig verwechseln. Bei der Keilwelle einen Teilkreis zeichnen: den gibt es nur bei der Zahnwelle.',
+    test: 'Ösen = Zugfeder, Schenkel = Drehfeder. ⌀ runder, □ quadratischer Draht. Rechteck-Symbol = gerade Flanken, Trapez = Evolvente/Kerb.',
+  },
   schweissen: {
     lesen: ['Schwarz: Schweissnaht (Schweissgut). Schraffiert: geschnittene Bleche.', 'Pfeillinie mit Spitze auf den Stoss, daran die Bezugs-Volllinie, darunter die Bezugs-Strichlinie.', 'Symbol auf der Volllinie = Pfeilseite, an der Strichlinie = Gegenseite.', 'Blau: Masse a, z, l, e und Nummern.'],
     alltag: 'Wie eine Wegbeschreibung mit Pfeil: «Hier, auf dieser Seite der Strasse» (Volllinie) oder «gegenüber» (Strichlinie).',
