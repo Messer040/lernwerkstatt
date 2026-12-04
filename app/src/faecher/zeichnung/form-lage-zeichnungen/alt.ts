@@ -38,10 +38,11 @@ draw(){
 },
 questions:[
  {q:'Was bedeutet die Eintragung Zylindrizität 0,01 am Durchmesser 16?',opts:[
-  'Die Mantelfläche muss zwischen zwei koaxialen Zylindern liegen. Ihr Abstand ist 0,01.',
-  'Der Durchmesser darf um höchstens 0,01 vom Nennmass abweichen.',
-  'Die Achse muss zur Achse von Bezug A fluchten, Toleranz 0,01.',
-  'Beim Drehen darf die Messuhr höchstens 0,01 ausschlagen.'],a:0,
+  'Die Mantelfläche liegt zwischen zwei koaxialen Zylindern im Abstand 0,01.',
+  'Der Durchmesser 16 darf überall höchstens 0,01 vom Nennmass abweichen.',
+  'Die Achse liegt in einem Zylinder mit ⌀0,01 um die Achse von Bezug A.',
+  'Beim Drehen um die Achse darf die Messuhr höchstens 0,01 ausschlagen.'
+ ],a:0,
   why:'Zylindrizität ist eine Formtoleranz. Die Toleranzzone ist der Raum zwischen zwei koaxialen Zylindern. Der radiale Abstand ist 0,01. Sie begrenzt Rundheit, Geradheit und Parallelität der Mantellinien zusammen. Mit dem Durchmesser-Mass hat sie nichts zu tun.'},
  {q:'Das Bezugsdreieck A steht in der Verlängerung der Masslinie ⌀16. Was ist der Bezug?',opts:[
   'Die Mantelfläche des Durchmessers 16.',
@@ -51,9 +52,10 @@ questions:[
   why:'Regel: Steht das Bezugsdreieck in der Verlängerung einer Masslinie, dann ist der Bezug die Achse oder die Mittelebene. Steht es direkt auf der Kontur, dann ist der Bezug die Fläche.'},
  {q:'Was bedeutet Rundlauf 0,05 A am Durchmesser 10?',opts:[
   'Der Durchmesser 10 darf höchstens 0,05 vom Nennmass abweichen.',
-  'Die Achse des ⌀10 darf höchstens 0,05 versetzt sein.',
-  'Beim Drehen um die Achse A darf die Messuhr am ⌀10 höchstens 0,05 ausschlagen.',
-  'Die Stirnfläche muss eben sein innerhalb 0,05.'],a:2,
+  'Die Achse des ⌀10 darf höchstens 0,05 von der Achse A versetzt sein.',
+  'Beim Drehen um die Achse A schlägt die Messuhr am ⌀10 höchstens 0,05 aus.',
+  'Die Mantelfläche des ⌀10 liegt zwischen zwei Zylindern im Abstand 0,05.'
+ ],a:2,
   why:'Rundlauf ist eine Lauftoleranz. Man dreht das Teil um die Bezugsachse A. Eine Messuhr tastet den ⌀10 radial ab. Der Zeiger darf höchstens 0,05 ausschlagen. Rundlauf erfasst Rundheit und Koaxialität zusammen.'}
 ]});
 
@@ -101,22 +103,25 @@ draw(){
 },
 questions:[
  {q:'Die Ebenheit 0,02 hat keinen Bezug. Warum ist das richtig?',opts:[
-  'Der Konstrukteur hat den Bezug vergessen.',
-  'Formtoleranzen beziehen sich nur auf das Element selbst. Sie brauchen keinen Bezug.',
-  'Bei Ebenheit gilt immer automatisch Bezug A.',
-  'Ein Bezug ist nur bei Lauftoleranzen nötig.'],a:1,
+  'Der Konstrukteur hat den Bezug vergessen. Die Zeichnung ist fehlerhaft.',
+  'Eine Formtoleranz prüft nur das Element selbst. Sie braucht keinen Bezug.',
+  'Bei Ebenheit gilt automatisch die grösste Auflagefläche als Bezug A.',
+  'Ein Bezug ist nur bei Lauftoleranzen und Positionstoleranzen nötig.'
+ ],a:1,
   why:'Ebenheit, Geradheit, Rundheit und Zylindrizität sind Formtoleranzen. Sie beschreiben nur die Form des Elements selbst. Darum steht nie ein Bezug im Rahmen.'},
  {q:'Im Rahmen der Position steht «A B». Was sagt die Reihenfolge aus?',opts:[
-  'A und B sind gleichwertig. Die Reihenfolge ist egal.',
-  'A ist der Primärbezug. Das Teil wird zuerst auf A ausgerichtet. Dann auf B.',
-  'B ist wichtiger, weil B eine Bohrung ist.',
-  'Man darf nur A oder B verwenden, nicht beide.'],a:1,
+  'A und B sind gleichwertig. Die Reihenfolge im Rahmen ist egal.',
+  'A ist der Primärbezug. Das Teil wird zuerst auf A ausgerichtet.',
+  'B ist der Primärbezug, weil B eine Bohrung ist und genauer misst.',
+  'Die Messung darf wahlweise auf A oder auf B ausgerichtet werden.'
+ ],a:1,
   why:'Die Reihenfolge im Rahmen legt das Bezugssystem fest. Primärbezug A ist die Auflagefläche. Sie richtet das Teil in 3 Freiheitsgraden aus. Sekundärbezug B ist die Zentrierbohrung. Sie legt die Mitte fest. Das entspricht dem Einbau: zuerst aufsetzen, dann zentrieren.'},
  {q:'Was bedeutet das Zeichen ⌀ vor dem Wert 0,2 bei der Position?',opts:[
-  'Die Bohrung darf höchstens 0,2 grösser sein als ⌀9.',
-  'Die Toleranzzone ist ein Zylinder mit Durchmesser 0,2 um die Soll-Achse.',
-  'Die Sollposition darf um ±0,2 in X und Y abweichen.',
-  'Der Bohrungsdurchmesser ist auf 0,2 gerundet.'],a:1,
+  'Der Bohrungsdurchmesser darf höchstens 0,2 grösser sein als ⌀9.',
+  'Die Toleranzzone ist ein Zylinder mit ⌀0,2 um die ideale Soll-Achse.',
+  'Die Achse darf in X und in Y je um ±0,2 von der Sollposition abweichen.',
+  'Der Bohrungsdurchmesser ⌀9 wird in der Fertigung auf 0,2 gerundet.'
+ ],a:1,
   why:'Das ⌀ vor dem Wert macht die Zone zylindrisch. Die Ist-Achse der Bohrung muss im Zylinder ⌀0,2 um die Sollposition liegen. Ohne ⌀ wäre die Zone ein Raum zwischen zwei parallelen Ebenen. Das wäre hier falsch, weil die Bohrung rund ist.'}
 ]});
 
@@ -191,10 +196,11 @@ draw(){
   return svg;
 },
 extraQ:{q:'Wo muss das Bezugsdreieck A stehen, damit der Bezug die Unterseite ist?',opts:[
-  'Direkt auf der Kontur der Unterseite oder auf ihrer Verlängerung.',
-  'In der Verlängerung der Masslinie 70.',
-  'Auf der Mittellinie des Fusses.',
-  'Im Toleranzrahmen selbst.'],a:0,
+  'Auf der Kontur der Unterseite oder auf ihrer Verlängerung.',
+  'In der Verlängerung der Masslinie 70, direkt am Masspfeil.',
+  'Auf der Mittellinie des Fusses, mittig unter dem Teil.',
+  'Direkt am Toleranzrahmen, rechts neben dem letzten Feld.'
+ ],a:0,
   why:'Ist der Bezug eine Fläche, dann steht das Dreieck direkt auf der Konturlinie dieser Fläche. Steht das Dreieck in der Verlängerung einer Masslinie, dann ist der Bezug eine Achse oder Mittelebene.'},
 explain:'Rechtwinkligkeit ist eine Richtungstoleranz. Die Anschlagfläche muss zwischen zwei parallelen Ebenen liegen. Ihr Abstand ist 0,1. Beide Ebenen stehen senkrecht zum Bezug A. Kein ⌀, weil eine Fläche toleriert ist. Ohne Bezug wäre die Eintragung sinnlos. Rechtwinklig zu was?'
 });
@@ -317,10 +323,11 @@ zone(){
 },
 questions:[
  {q:'Wie sieht die Toleranzzone der Geradheit 0,1 für diese Kante aus?',opts:[
-  'Ein Zylinder mit Durchmesser 0,1.',
+  'Ein Zylinder mit Durchmesser 0,1 um die ideale gerade Kante.',
   'Zwei parallele Geraden im Abstand 0,1 in der Zeichnungsebene.',
-  'Ein Kreis mit Radius 0,1.',
-  'Zwei parallele Ebenen im Abstand 0,1 um die ganze Fläche.'],a:1,
+  'Ein Kreis mit Radius 0,1 um jeden einzelnen Punkt der Kante.',
+  'Zwei parallele Ebenen im Abstand 0,1 um die ganze Fläche.'
+ ],a:1,
   why:'Die Kante ist eine Linie in der Ansicht. Für eine Linie ist die Zone der Bereich zwischen zwei parallelen Geraden. Ihr Abstand ist der Toleranzwert 0,1. Ein Zylinder gilt nur für Achsen und nur mit ⌀ vor dem Wert.'},
  {q:'Welche Leisten sind in Ordnung?',multi:true,opts:['Leiste 1 (0,06)','Leiste 2 (0,12)','Leiste 3 (0,10)'],a:[0,2],
   why:'Die ganze Kante muss zwischen den beiden Geraden liegen. Leiste 1 mit 0,06 passt. Leiste 3 mit genau 0,10 passt auch, der Grenzwert ist erlaubt. Leiste 2 mit 0,12 ragt aus der Zone. Sie ist Ausschuss oder muss nachgearbeitet werden.'}
@@ -365,10 +372,11 @@ zone(){
 slider:true,
 questions:[
  {q:'Wie sieht die Toleranzzone der Koaxialität ⌀0,05 A aus?',opts:[
-  'Zwei parallele Ebenen im Abstand 0,05.',
-  'Ein Zylinder mit Durchmesser 0,05. Seine Achse ist die Bezugsachse A.',
-  'Ein Kreis mit Durchmesser 0,05 auf der Stirnfläche.',
-  'Der Zapfen darf ⌀12 ± 0,05 haben.'],a:1,
+  'Zwei parallele Ebenen im Abstand 0,05 beidseits der Achse A.',
+  'Ein Zylinder mit ⌀0,05. Seine Achse ist die Bezugsachse A.',
+  'Ein Kreis mit ⌀0,05 auf der Stirnfläche, um die Achse A.',
+  'Der Zapfen darf ⌀12 ± 0,05 haben, gemessen zur Achse A.'
+ ],a:1,
   why:'Das ⌀ vor dem Wert macht die Zone zylindrisch. Die Ist-Achse des ⌀12 muss überall im Zylinder ⌀0,05 liegen. Der Zylinder liegt genau auf der Bezugsachse A.'},
  {q:'Wie gross darf der Achsversatz e höchstens sein? Gib den Wert in mm ein.',num:true,a:0.025,
   why:'Die Zone hat den Durchmesser 0,05. Die Ist-Achse darf also nach jeder Seite höchstens den Radius abweichen. Radius = 0,05 / 2 = 0,025 mm. Das ist ein häufiger Fehler: Der Wert im Rahmen ist der Durchmesser, nicht der Versatz.'}
@@ -413,15 +421,17 @@ questions:[
   why:'Steht der Pfeil in der Verlängerung der Masslinie, dann ist das abgeleitete Element toleriert. Bei einer Bohrung ist das die Achse. Steht der Pfeil deutlich neben der Masslinie auf der Kontur, dann ist die Fläche toleriert.'},
  {q:'Wie sieht die Toleranzzone der Parallelität ⌀0,03 A aus?',opts:[
   'Zwei parallele Ebenen im Abstand 0,03, parallel zur Bezugsachse A.',
-  'Ein Zylinder mit Durchmesser 0,03. Der Zylinder liegt parallel zur Bezugsachse A.',
-  'Ein Zylinder mit Durchmesser 0,03 um die Bezugsachse A.',
-  'Zwei konzentrische Kreise mit Abstand 0,03.'],a:1,
+  'Ein Zylinder mit ⌀0,03, der parallel zur Bezugsachse A liegt.',
+  'Ein Zylinder mit ⌀0,03, dessen Achse die Bezugsachse A ist.',
+  'Zwei konzentrische Kreise im Abstand 0,03 um die Bezugsachse A.'
+ ],a:1,
   why:'Das ⌀ vor dem Wert macht die Zone zum Zylinder. Der Zylinder ist parallel zur Bezugsachse A ausgerichtet. Die Ist-Achse der Bohrung ⌀12 muss ganz in diesem Zylinder liegen. So steht es auch in Tabelle 186/1 im Normen-Auszug.'},
  {q:'Begrenzt die Parallelitätstoleranz auch den Achsabstand 36?',opts:[
-  'Ja. Der Achsabstand darf nur um 0,03 abweichen.',
-  'Nein. Eine Richtungstoleranz begrenzt nur die Richtung. Der Abstand gilt nach dem Mass 36 ±0,02.',
-  'Ja. Der Achsabstand darf nur um 0,015 abweichen.',
-  'Nein. Für den Achsabstand gilt gar keine Toleranz.'],a:1,
+  'Ja. Der Achsabstand 36 darf dann höchstens um 0,03 abweichen.',
+  'Nein. Sie begrenzt nur die Richtung. Für den Abstand gilt 36 ±0,02.',
+  'Ja. Der Achsabstand 36 darf dann nur um die Hälfte, 0,015, abweichen.',
+  'Nein. Für den Achsabstand 36 gilt in diesem Fall gar keine Toleranz.'
+ ],a:1,
   why:'Richtungstoleranzen legen nur die Richtung fest. Der Zylinder ⌀0,03 darf sich parallel verschieben. Den Ort begrenzt hier das Mass 36 ±0,02. Will man den Ort geometrisch tolerieren, dann braucht man eine Positionstoleranz.'}
 ]});
 
@@ -453,21 +463,24 @@ draw(){
 questions:[
  {q:'Die Masse 20, 40, 12 und 26 stehen in einem rechteckigen Rahmen. Was bedeutet das?',opts:[
   'Es sind Prüfmasse. Die Kontrolle muss sie besonders genau messen.',
-  'Es sind theoretisch exakte Masse (TED). Sie legen die ideale Lage der Toleranzzone fest.',
-  'Es sind Hilfsmasse ohne Bedeutung für die Fertigung.',
-  'Es sind Rohmasse vor der Bearbeitung.'],a:1,
+  'Es sind theoretisch exakte Masse. Sie legen die ideale Lage fest.',
+  'Es sind Hilfsmasse. Sie dienen nur zur Information für die Werkstatt.',
+  'Es sind Rohmasse. Sie gelten für das Teil vor der Bearbeitung.'
+ ],a:1,
   why:'Masse im Rahmen sind theoretisch exakte Masse, abgekürzt TED. Sie bestimmen den idealen Ort der Bohrungsachse. An diesem Ort sitzt die Toleranzzone. Hilfsmasse stehen dagegen in runden Klammern.'},
  {q:'Gilt für das Mass 40 im Rahmen die Allgemeintoleranz ISO 2768-m?',opts:[
-  'Ja, ±0,3 wie für jedes Mass ohne Toleranzangabe.',
-  'Nein. Ein theoretisch exaktes Mass hat keine Toleranz. Die Abweichung begrenzt nur die Positionstoleranz ⌀0,1.',
-  'Ja, aber nur die halbe Allgemeintoleranz.',
-  'Nein, es gilt die Toleranz H7.'],a:1,
+  'Ja. Es gilt ±0,3 wie für jedes Mass ohne Toleranzangabe.',
+  'Nein. Es ist exakt. Die Abweichung begrenzt die Position ⌀0,1.',
+  'Ja. Es gilt aber nur die halbe Allgemeintoleranz, also ±0,15.',
+  'Nein. Für Masse im Rahmen gilt immer die Passungstoleranz H7.'
+ ],a:1,
   why:'Theoretisch exakte Masse dürfen nicht toleriert werden. Auch die Allgemeintoleranz gilt nicht. Die zulässige Abweichung steht allein im Toleranzrahmen: Die Ist-Achse muss im Zylinder ⌀0,1 um den idealen Ort liegen.'},
  {q:'Im Rahmen steht «A B C». Warum ist die Fläche A der erste Bezug?',opts:[
-  'Weil A im Alphabet zuerst kommt.',
-  'Weil die Platte mit der grossen Fläche A aufliegt. Die Bohrungen stehen dann senkrecht zu A.',
-  'Weil A die kleinste Fläche ist.',
-  'Die Reihenfolge ist frei wählbar und hat keine Wirkung.'],a:1,
+  'Weil A im Alphabet zuerst kommt und darum immer primär ist.',
+  'Weil die Platte beim Prüfen mit der grossen Fläche A aufliegt.',
+  'Weil A die kleinste Fläche ist und am genauesten gefertigt wird.',
+  'Die Reihenfolge ist frei wählbar und hat beim Prüfen keine Wirkung.'
+ ],a:1,
   why:'Der erste Bezug richtet das Teil am stärksten aus. Die grosse Auflagefläche A legt fest, in welche Richtung die Zylinderzonen stehen: senkrecht zu A. Die Kanten B und C legen danach die Lage in der Ebene fest. Der Normen-Auszug sagt das in der Anmerkung zur Bohrlehre ebenfalls.'}
 ]});
 
@@ -499,9 +512,10 @@ draw(){
 },
 extraQ:{q:'Woran erkennt man in der Zeichnung, dass die Achse toleriert ist und nicht die Mantelfläche?',opts:[
   'Der Pfeil steht in der Verlängerung der Masslinie ⌀16 h6.',
-  'Der Rahmen steht rechts vom Zapfen.',
-  'Im Rahmen steht der Bezug A.',
-  'Der Pfeil zeigt von oben auf das Teil.'],a:0,
+  'Der Rahmen steht rechts vom Zapfen, auf Höhe der Achse.',
+  'Im Rahmen steht der Bezug A, und A ist immer eine Achse.',
+  'Der Pfeil zeigt von oben senkrecht auf die Mantellinie.'
+ ],a:0,
   why:'Die Lage des Pfeils entscheidet. In der Verlängerung der Masslinie: Achse oder Mittelebene. Direkt auf der Kontur, deutlich neben der Masslinie: Fläche oder Mantellinie.'},
 explain:'Rechtwinkligkeit ist eine Richtungstoleranz. Toleriert ist die Achse. Darum ist die Zone ein Zylinder und vor dem Wert steht ⌀. Der Zylinder ⌀0,01 steht senkrecht auf der Bezugsebene A. So zeigt es Tabelle 186/1 im Normen-Auszug.'
 });
@@ -611,10 +625,11 @@ questions:[
  {q:'Welche Bohrungen sind in Ordnung?',multi:true,opts:['Bohrung 1','Bohrung 2','Bohrung 3'],a:[0,2],
   why:'Die Zone hat den Durchmesser 0,1. Der Abstand e darf also höchstens 0,05 mm sein. Bohrung 1: e = 0,05 mm, das ist genau die Grenze und erlaubt. Bohrung 2: e = √(0,04² + 0,04²) = 0,057 mm, das ist zu gross. Bohrung 3: e = 0,05 mm, erlaubt.'},
  {q:'Bei Bohrung 2 sind Δx und Δy beide kleiner als 0,05. Warum ist sie trotzdem Ausschuss?',opts:[
-  'Weil die Zone ein Kreis ist und kein Quadrat. Es zählt der Abstand e, nicht Δx und Δy einzeln.',
-  'Weil Δy negativ ist.',
-  'Weil die Messmaschine falsch misst.',
-  'Weil die Summe Δx + Δy grösser als 0,05 ist.'],a:0,
+  'Die Zone ist ein Kreis. Es zählt der Abstand e, nicht Δx und Δy.',
+  'Weil Δy negativ ist und negative Abweichungen nicht erlaubt sind.',
+  'Weil die Messmaschine bei Bohrungen immer etwas zu klein misst.',
+  'Weil die Summe Δx + Δy zusammen grösser als die Toleranz 0,05 ist.'
+ ],a:0,
   why:'Das ⌀ vor dem Wert macht die Zone rund. In den Ecken eines gedachten Quadrats ±0,05 liegt man schon ausserhalb des Kreises. Darum muss man immer den Abstand e rechnen.'}
 ]});
 
