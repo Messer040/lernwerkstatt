@@ -107,3 +107,8 @@
 - S. 124 (DIN ISO 8826): Sinnbild lesen, Sinnbild wählen (A–D), Elemente, Anzahl Reihen, Darstellungsart, Fehler finden, Problem → Element, Vorderansicht.
 - S. 280: Einteilung nach Belastungsart, Anwendung → Lager, Eignung ablesen, Auswahl nach Anforderung (Profil eindeutig, Test `waelzlager-buch.test.ts`), Innen-Ø, Fehler finden, Kugel-/Rollenlager.
 - Tabellenwerte genau aus dem Foto (12 Zeilen). Legende unten abgeschnitten: nur ● ◕ ◑ benannt (siehe VERBESSERUNGEN).
+
+## Normteile mit Buchtabellen (04.12.)
+- neu/#/zeichnung/normteile: neu nt8–nt16 in 2 Lernkarten «Sicherungsringe nach Tabelle» und «Wellendichtringe und O-Ringe nach Tabelle». Quelle: Tabellenbuch S. 126, 287, 288 (Heilige Bibliothek, Werte genau wie im Buch).
+- Daten in `faecher/zeichnung/normteile/tabellen.ts`: DIN 471 (d1 10–100), DIN 472 (d1 30–100), Toleranzklassen d2, DIN 3760 (d1 10–100), ISO 3601 (Auswahl 005–345), O-Ring-Nut ruhend. Bilder: `ringTabelle`, `rwdrTabelle`, `oringTabelle`, `onutTabelle`, `wellenNut`, `rwdrEinbau`, `oringNut`.
+- Rechnen: a = B + s (Buch S. 126), Tiefe = b + 0,3, zylindrische Länge 0,85 · b, Verpressung = (d2 − h) : d2 · 100 %.

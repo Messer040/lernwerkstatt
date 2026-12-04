@@ -521,6 +521,10 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     t11: ['GK = h · tan α'],
   },
   'zeichnung/normteile': {
+    nt8: [], nt9: [], nt12: [], nt14: [],
+    nt11: ['a = B + s'],
+    nt13: ['Tiefe = b + 0,3'],
+    nt15: ['Verpressung = (d2 − h) : d2 · 100 %'],
     nt3: [],
     nt7: ['D_Kern ≈ d − P'],
   },
