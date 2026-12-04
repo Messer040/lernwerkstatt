@@ -39,8 +39,8 @@ Claude plant, schreibt die Aufträge und kontrolliert. Elias entscheidet und fü
 1. Settings → Branches → «Add branch protection rule» (oder «Rulesets»).
 2. Branch: `main`. Häkchen bei «Require a pull request before merging» und «Require status checks to pass».
 
-### Schritt 3: Automatische Prüfung (Claude)
-Claude legt `.github/workflows/test.yml` an. Bei jedem Pull Request laufen dann `npm test` und `npm run build`.
+### Schritt 3: Automatische Prüfung (schon vorhanden)
+`.github/workflows/pruefen.yml` läuft bei jedem Pull Request (Typen, Tests, Build).
 Grün = darf geprüft werden. Rot = zurück an den Kollegen.
 
 ### Schritt 4: Werkzeug beim Kollegen
