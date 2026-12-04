@@ -202,7 +202,18 @@ export const nAus = (nA: number, zs: [number, number][]) => zs.map(([a, b]) => (
 /** Alle drei Darstellungen in einem Bild. zeige: welche Teile gezeichnet werden. werte: Drehzahlen anschreiben. */
 export function darstellung(art: PlanArt, zs: [number, number][], o: { nA?: number; zeige?: ('plan' | 'drehzahl' | 'kraft')[]; werte?: boolean; titel?: string } = {}): S {
   const zeige = o.zeige ?? ['plan', 'drehzahl', 'kraft'];
-  const s = blatt(480, o.titel ?? 'Getriebeplan, Drehzahlbild und Kraftflussbild');
+  // Am Handy: Teile untereinander statt nebeneinander, damit das Bild schmal bleibt und die Schrift gross
+  const unten = zeige.includes('plan') && zeige.includes('drehzahl');
+  const dK = unten ? 325 : 0; // Verschiebung Kraftflussbild nach unten
+  const H = zeige.includes('kraft') ? 480 + dK : unten ? 650 : 480;
+  const s = blatt(H, o.titel ?? 'Getriebeplan, Drehzahlbild und Kraftflussbild');
+  /** Alles, was ab Knoten `ab` gezeichnet wurde, in eine verschobene Gruppe legen. */
+  const schieben = (ab: number, dx: number, dy: number) => {
+    if (!dx && !dy) return;
+    const g = el('g', { transform: `translate(${dx} ${dy})` });
+    g.append(...Array.from(s.childNodes).slice(ab));
+    s.append(g);
+  };
   const Y1 = 100, Y2 = 220, PX = [110, 260];
   // Radgrösse nur ungefähr (wie im Getriebeplan üblich): r1 + r2 = Achsabstand, grösseres Rad bleibt grösser
   const R = zs.map(([a, b]) => [30 + 60 * a / (a + b), 30 + 60 * b / (a + b)]);
@@ -248,6 +259,7 @@ export function darstellung(art: PlanArt, zs: [number, number][], o: { nA?: numb
     zLabel(s, 4, PX[1] + 26, Y2 + R[1][1] - 4);
   }
   if (zeige.includes('drehzahl')) {
+    const ab = s.childNodes.length;
     const nA = o.nA ?? 1000;
     const ns = nAus(nA, zs);
     const cx = 505, k = 95 / Math.max(...ns.map((n) => Math.abs(Math.log(n / nA))), Math.log(2));
@@ -266,8 +278,10 @@ export function darstellung(art: PlanArt, zs: [number, number][], o: { nA?: numb
     });
     s.append(el('circle', { cx, cy: Y1, r: 6, fill: C.L }));
     txt(s, cx, Y1 - 14, 'nₐ' + (o.werte ? ' = ' + nA : ''), { 'font-size': 14, 'text-anchor': 'middle', 'font-style': 'italic' });
+    if (unten) schieben(ab, -360, 345);
   }
   if (zeige.includes('kraft')) {
+    const ab = s.childNodes.length;
     const KP = PX; // senkrechte Striche = Lage der Radpaare
     titel(30, 360, 'Kraftflussbild');
     KP.forEach((x) => s.append(el('line', { x1: x, y1: 368, x2: x, y2: 472, stroke: C.GRAU, 'stroke-width': 1 })));
@@ -277,6 +291,7 @@ export function darstellung(art: PlanArt, zs: [number, number][], o: { nA?: numb
       s.append(el('path', { d: `M330,${y + 19} L342,${y + 24} L330,${y + 29}z`, fill: C.L }));
       txt(s, 350, y + 30, 'n' + SUB[i], { 'font-size': 15, 'font-style': 'italic' });
     });
+    schieben(ab, 0, dK);
   }
   return s;
 }

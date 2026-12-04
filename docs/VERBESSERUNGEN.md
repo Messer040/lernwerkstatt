@@ -229,7 +229,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Papier-Modus / Drucken** (M, neu): Test als druckbare Seite mit Lösungen hinten.
 - [x] **Suche über alle Aufgaben** (M, neu, erledigt 03.12.: Suchfeld auf der Startseite, Seite #/suche?q=…, Aufgaben und Nachschlagen, Umlaute gefaltet; `core/ui/suche.ts`, Test `tests/suche.test.ts`): nach Stichwort, z. B. «Zahnrad» oder «Passung».
 - [ ] **Bild-Beschreibungen** (S, neu): `blatt(h, titel)` bekommt heute meist einen allgemeinen Titel. Pro Aufgabe einen genaueren Titel für Screenreader setzen.
-- [ ] **Getriebe g24/g26: Plan und Drehzahlbild nebeneinander** (S, 04.12.): Am Handy nur 7–8 px. Beide Teile untereinander zeichnen.
+- [x] **Getriebe g24/g26: Plan und Drehzahlbild nebeneinander** (S, 04.12., erledigt 05.12.: `darstellung()` stellt Drehzahl- und Kraftflussbild unter den Plan, am Handy 13 px statt 7,5 px): Am Handy nur 7–8 px. Beide Teile untereinander zeichnen.
 - [ ] **Bildtest automatisch** (M, neu): Playwright-Test, der jedes Bild bei 390 px aufnimmt und überlappende Beschriftungen meldet (Textboxen gegeneinander prüfen).
 
 ## Klein

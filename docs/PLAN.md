@@ -28,6 +28,6 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | B4 | Form und Lage fz1–fz14: Blätter am Handy zu klein | erledigt 04.12. (Schrift 4–5 px → 7–12 px; Rest siehe VERBESSERUNGEN) |
 | B5 | Antworten fz1–fz14 gleich lang | erledigt 05.12. |
 | B6 | Kleine Beschriftungen: Schubkarre F_G, Parallelschaltung p20 | in Arbeit (04.12.) |
-| B7 | Getriebe g24/g26: Getriebeplan und Drehzahlbild untereinander statt nebeneinander (`faecher/maschinen/getriebearten/schaltgetriebe.ts`) | in Arbeit (05.12.) |
+| B7 | Getriebe g24/g26: Getriebeplan und Drehzahlbild untereinander statt nebeneinander (`faecher/maschinen/getriebearten/schaltgetriebe.ts`) | erledigt 05.12. |
 
 Alles Weitere: `docs/VERBESSERUNGEN.md`. Wenn eine Spur leer ist, die nächsten Punkte von dort hier eintragen.
