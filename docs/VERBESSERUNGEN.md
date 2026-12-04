@@ -5,7 +5,7 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
-- [ ] **Tabellenbuch-Seiten vom 04.12. einbauen** (L, 04.12., **prüfungsnah, Vorrang**: «Heilige Bibliothek», danach wird benotet, siehe CLAUDE.md): Fotos im privaten Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (Inhaltsliste in `INHALT.md`). Daraus:
+- [ ] **Tabellenbuch-Seiten vom 04.12. einbauen** (L, 04.12., «Heilige Bibliothek», Buchtreue gilt, siehe CLAUDE.md; kein Vorrang, zurzeit keine Prüfungen): Fotos im privaten Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (Inhaltsliste in `INHALT.md`). Daraus:
   - [ ] **Neues Kapitel «Schweissnähte»** (S. 127–130, ISO 2553): Pfeillinie, Bezugs-Volllinie, Bezugs-Strichlinie, Gabel, Pfeilseite/Gegenseite, Grundsymbole, Zusatzsymbole, Bemassung a/z, unterbrochene Nähte. Deckt auch «Kap. 8 Schweissnahtangaben» aus STAND_zeichnung ab.
   - [ ] **Klebe-, Falz-, Druckfügeverbindungen** (S. 130, ISO 15785): als Nachschlagen-Eintrag.
   - [ ] **Zahnräder darstellen** (S. 122–123, ISO 2203, DIN 3966): Zeichnungstechnik; Bemassung am Radkörper, Verzahnungsqualität. Getriebe-Sinnbilder in `core/draw/getriebe.ts` damit vergleichen.
