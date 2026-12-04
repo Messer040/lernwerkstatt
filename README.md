@@ -1,5 +1,7 @@
 # Lernwerkstatt Konstrukteur
 
+> **Lokales Modell mit Kollegen:** Plan in [docs/LOKAL_MODELL.md](docs/LOKAL_MODELL.md), Aufträge in [docs/auftraege/](docs/auftraege/).
+
 Zwei Lern-Trainer für die Ausbildung Konstrukteur/in EFZ:
 
 - **physik/** – Physik-Trainer (eine HTML-Datei, kein Build).
