@@ -307,26 +307,27 @@ export function schaubild(st: Stahl, o: { t?: number } = {}) {
 // ---------------------------------------------------------------- Tabelle Kaltarbeitsstähle
 /** Tabelle «Wärmebehandlung unlegierter Kaltarbeitsstähle». hervor = Kurzname der Zeile, die blau hinterlegt ist. */
 export function tabelle(hervor?: string) {
-  const s = blatt(280, 'Wärmebehandlung unlegierter Kaltarbeitsstähle');
-  const xs = [14, 92, 172, 270, 346, 422, 492, 562, 630];
-  const y0 = 34;
-  txt(s, 320, 22, 'Wärmebehandlung unlegierter Kaltarbeitsstähle', { 'font-size': 14, 'font-weight': 600, 'text-anchor': 'middle' });
-  s.append(el('rect', { x: xs[0], y: y0, width: xs[8] - xs[0], height: 64, fill: '#f6efe0', stroke: C.INK }));
-  const kopf1 = ['Stahl', 'Werkst.-', 'Härtetemp.', 'Abkühl-', 'HRC nach', 'HRC nach Anlassen bei'];
+  const RH = 42, KH = 76; // Zeilenhöhe, Kopfhöhe (gross fürs Handy)
+  const s = blatt(KH + KALT.length * RH + 60, 'Wärmebehandlung unlegierter Kaltarbeitsstähle');
+  const xs = [6, 86, 168, 274, 352, 424, 492, 562, 634];
+  const y0 = 40;
+  txt(s, 320, 26, 'Wärmebehandlung Kaltarbeitsstähle', { 'font-size': 18, 'font-weight': 600, 'text-anchor': 'middle' });
+  s.append(el('rect', { x: xs[0], y: y0, width: xs[8] - xs[0], height: KH, fill: '#f6efe0', stroke: C.INK }));
+  const kopf1 = ['Stahl', 'Werkst.-', 'Härtet.', 'Abkühl-', 'HRC n.', 'HRC nach Anlassen bei'];
   const kopf2 = ['', 'Nr.', 'in °C', 'mittel', 'Härten', '100 °C', '200 °C', '300 °C'];
-  kopf1.forEach((t, i) => txt(s, i === 5 ? (xs[5] + xs[8]) / 2 : (xs[i] + xs[i + 1]) / 2, y0 + 24, t, { 'font-size': 12, 'text-anchor': 'middle' }));
-  kopf2.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y0 + 50, t, { 'font-size': 12, 'text-anchor': 'middle' }));
+  kopf1.forEach((t, i) => txt(s, i === 5 ? (xs[5] + xs[8]) / 2 : (xs[i] + xs[i + 1]) / 2, y0 + 26, t, { 'font-size': 15, 'text-anchor': 'middle' }));
+  kopf2.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y0 + 60, t, { 'font-size': 15, 'text-anchor': 'middle' }));
   KALT.forEach((k, r) => {
-    const y = y0 + 64 + r * 34;
-    if (k.name === hervor) s.append(el('rect', { x: xs[0], y, width: xs[8] - xs[0], height: 34, fill: '#dbe6fb' }));
+    const y = y0 + KH + r * RH;
+    if (k.name === hervor) s.append(el('rect', { x: xs[0], y, width: xs[8] - xs[0], height: RH, fill: '#dbe6fb' }));
     const zellen = [k.name, k.nr, `${k.von}…${k.bis}`, k.mittel, ...k.hrc.map(String)];
-    zellen.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y + 22, t, { 'font-size': 13, 'text-anchor': 'middle' }));
-    line(s, xs[0], y + 34, xs[8], y + 34, { stroke: '#c9ced6' });
+    zellen.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y + 27, t, { 'font-size': 16, 'text-anchor': 'middle' }));
+    line(s, xs[0], y + RH, xs[8], y + RH, { stroke: '#c9ced6' });
   });
-  const yEnde = y0 + 64 + KALT.length * 34;
+  const yEnde = y0 + KH + KALT.length * RH;
   s.append(el('rect', { x: xs[0], y: y0, width: xs[8] - xs[0], height: yEnde - y0, fill: 'none', stroke: C.INK }));
-  for (let i = 1; i < 8; i++) line(s, xs[i], i >= 5 ? y0 + 30 : y0, xs[i], yEnde, { stroke: C.INK, 'stroke-width': 0.8 });
-  line(s, xs[5], y0 + 30, xs[8], y0 + 30, { stroke: C.INK, 'stroke-width': 0.8 });
+  for (let i = 1; i < 8; i++) line(s, xs[i], i >= 5 ? y0 + 36 : y0, xs[i], yEnde, { stroke: C.INK, 'stroke-width': 0.8 });
+  line(s, xs[5], y0 + 36, xs[8], y0 + 36, { stroke: C.INK, 'stroke-width': 0.8 });
   line(s, xs[4], y0, xs[4], yEnde, { stroke: C.INK, 'stroke-width': 0.8 });
   return s;
 }

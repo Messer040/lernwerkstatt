@@ -262,8 +262,7 @@ export function kathodisch(art: 'opfer' | 'fremd', o: { frage?: boolean } = {}) 
 
 // ---------------------------------------------------------------- Beständigkeit
 /** Kreis mit 0 bis 3 gefüllten Vierteln (3 = voll). */
-function symbol(s: SVGSVGElement, cx: number, cy: number, st: Stufe, farbe: string = C.INK) {
-  const r = 9;
+function symbol(s: SVGSVGElement, cx: number, cy: number, st: Stufe, farbe: string = C.INK, r = 9) {
   s.append(el('circle', { cx, cy, r, fill: st === 3 ? farbe : '#fff', stroke: farbe, 'stroke-width': 1.6 }));
   if (st === 2) s.append(el('path', { d: `M${cx},${cy - r} A${r},${r} 0 0 0 ${cx},${cy + r} Z`, fill: farbe }));
   if (st === 1) s.append(el('path', { d: `M${cx},${cy} L${cx},${cy - r} A${r},${r} 0 0 0 ${cx - r},${cy} Z`, fill: farbe }));
@@ -271,35 +270,36 @@ function symbol(s: SVGSVGElement, cx: number, cy: number, st: Stufe, farbe: stri
 
 /** Tabelle Korrosionsverhalten (vereinfacht). hervor = [Werkstoff-Index, Medium-Index] wird markiert. */
 export function bestaendigkeit(o: { hervor?: [number, number] } = {}) {
-  const s = blatt(330, 'Korrosionsverhalten der Metalle');
-  txt(s, 320, 24, 'Korrosionsverhalten (vereinfacht)', { 'font-size': 15, 'font-weight': 600, 'text-anchor': 'middle' });
-  const x0 = 190, w = 86, y0 = 70, h = 46;
-  const kopf = ['trockene Raumluft', 'Land-Atmosphäre', 'Industrie-luft', 'Meer-Atmosphäre', 'Meer-wasser'];
-  kopf.forEach((k, j) => {
-    const [a, b] = k.includes('-') ? k.split('-') : k.split(' ');
-    txt(s, x0 + j * w + w / 2, y0 - 22, a + (k.includes('-') ? '-' : ''), { 'font-size': 11.5, 'text-anchor': 'middle', fill: C.GRAU });
-    txt(s, x0 + j * w + w / 2, y0 - 8, b, { 'font-size': 11.5, 'text-anchor': 'middle', fill: C.GRAU });
+  const s = blatt(470, 'Korrosionsverhalten der Metalle');
+  txt(s, 320, 26, 'Korrosionsverhalten (vereinfacht)', { 'font-size': 19, 'font-weight': 600, 'text-anchor': 'middle' });
+  const x0 = 170, w = 92, y0 = 92, h = 56;
+  // Spaltenköpfe kurz, zweizeilig, gross (Handy)
+  const kopf: [string, string][] = [['trockene', 'Raumluft'], ['Land-', 'luft'], ['Industrie-', 'luft'], ['Meer-', 'luft'], ['Meer-', 'wasser']];
+  kopf.forEach(([a, b], j) => {
+    txt(s, x0 + j * w + w / 2, y0 - 30, a, { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, x0 + j * w + w / 2, y0 - 10, b, { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   });
   BESTAENDIG.forEach((ws, i) => {
     const y = y0 + i * h;
-    s.append(el('rect', { x: 20, y, width: 600, height: h, fill: i % 2 ? '#f6f7f9' : '#fff', stroke: '#d5dae0' }));
+    s.append(el('rect', { x: 10, y, width: 620, height: h, fill: i % 2 ? '#f6f7f9' : '#fff', stroke: '#d5dae0' }));
     const [z1, ...rest] = ws.kurz.split(' ');
-    txt(s, 28, y + (rest.length ? 20 : 28), z1, { 'font-size': 12.5 });
-    if (rest.length) txt(s, 28, y + 36, rest.join(' '), { 'font-size': 12.5 });
+    txt(s, 18, y + (rest.length ? 24 : 35), z1, { 'font-size': 17 });
+    if (rest.length) txt(s, 18, y + 45, rest.join(' '), { 'font-size': 17 });
     ws.s.forEach((st, j) => {
       const mark = o.hervor && o.hervor[0] === i && o.hervor[1] === j;
       const cx = x0 + j * w + w / 2, cy = y + h / 2;
-      if (mark) s.append(el('rect', { x: x0 + j * w + 6, y: y + 5, width: w - 12, height: h - 10, fill: 'none', stroke: C.F, 'stroke-width': 2.5, rx: 6 }));
-      symbol(s, cx, cy, st);
+      if (mark) s.append(el('rect', { x: x0 + j * w + 6, y: y + 5, width: w - 12, height: h - 10, fill: 'none', stroke: C.F, 'stroke-width': 3, rx: 6 }));
+      symbol(s, cx, cy, st, C.INK, 12);
     });
   });
-  // Legende
-  const ly = y0 + 4 * h + 30;
+  // Legende 2 × 2
+  const ly = y0 + BESTAENDIG.length * h + 34;
   ([3, 2, 1, 0] as Stufe[]).forEach((st, k) => {
-    const lx = 40 + k * 150;
-    symbol(s, lx, ly, st);
-    txt(s, lx + 15, ly + 5, STUFE_NAME[st], { 'font-size': 12 });
+    const lx = 40 + (k % 2) * 300, yy = ly + Math.floor(k / 2) * 34;
+    symbol(s, lx, yy, st, C.INK, 12);
+    txt(s, lx + 20, yy + 6, STUFE_NAME[st], { 'font-size': 16 });
   });
-  txt(s, 320, ly + 34, 'Al und Cu in Meerwasser: je nach Legierung besser, hier der ungünstige Fall.', { 'font-size': 11.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, ly + 80, 'Al und Cu in Meerwasser: je nach Legierung', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, ly + 100, 'besser, hier der ungünstige Fall.', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
   return s;
 }
