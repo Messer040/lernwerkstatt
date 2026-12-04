@@ -18,25 +18,28 @@ export function wagen(fs: WKraft[], o: { plan?: boolean; R?: string; planN?: num
   [295, 345].forEach((x) => s.append(el('circle', { cx: x, cy: 138, r: 9, fill: '#555' })));
   const sc = 150 / Math.max(...fs.map((q) => q.F), 1);
   let nr = 0, nl = 0;
+  // Drei Pfeile auf einer Seite: enger setzen, sonst liegt der dritte auf dem Boden
+  const dichter = (d: 1 | -1) => fs.filter((q) => q.F > 0 && q.dir === d).length > 2;
+  const yPfeil = (d: 1 | -1, i: number) => (dichter(d) ? 88 + i * 21 : 95 + i * 26);
   fs.forEach((q) => {
     if (q.F <= 0) return;
     if (q.dir > 0) {
-      const y = 95 + nr++ * 26;
+      const y = yPfeil(1, nr++);
       kraft(s, 365, y, 365 + q.F * sc, y, q.lab, 365 + q.F * sc + 8, y + 5);
     } else {
-      const y = 95 + nl++ * 26;
+      const y = yPfeil(-1, nl++);
       kraft(s, 275, y, 275 - q.F * sc, y, q.lab, 275 - q.F * sc - 8, y + 5, { 'text-anchor': 'end' });
     }
   });
   if (o.plan) {
-    txt(s, 20, 196, 'Kräfteplan: Kräfte aneinanderreihen', { 'font-size': 13, fill: C.GRAU });
+    txt(s, 20, 196, 'Kräfteplan: Kräfte aneinanderreihen', { 'font-size': 16, fill: C.GRAU });
     let v = 0;
     const pts = [0];
     fs.forEach((q) => { v += q.dir * q.F; pts.push(v); });
     const mn = Math.min(...pts), mx = Math.max(...pts), k = 380 / Math.max(mx - mn, 1), X = (u: number) => 130 + (u - mn) * k;
     line(s, X(0), 204, X(0), 215 + n * 18 + 16, { stroke: C.GRAU, 'stroke-dasharray': '3 3' });
     fs.forEach((q, i) => {
-      if (q.F > 0 && i < nZeig) kraft(s, X(pts[i]), 215 + i * 18, X(pts[i + 1]), 215 + i * 18, q.pl ?? (q.lab && !q.lab.includes('=') ? q.lab : ''), (X(pts[i]) + X(pts[i + 1])) / 2, 215 + i * 18 - 5, { 'text-anchor': 'middle', 'font-size': 12 });
+      if (q.F > 0 && i < nZeig) kraft(s, X(pts[i]), 215 + i * 18, X(pts[i + 1]), 215 + i * 18, q.pl ?? (q.lab && !q.lab.includes('=') ? q.lab : ''), (X(pts[i]) + X(pts[i + 1])) / 2, 215 + i * 18 - 5, { 'text-anchor': 'middle', 'font-size': 15 });
     });
     const y = 215 + n * 18 + 6;
     if (nZeig < n) return s;
@@ -81,12 +84,12 @@ export function spannzylinder(p: { F1: number; F2: number }, o: { Fr?: string } 
   let d = `M250,${y}`;
   for (let i = 1; i <= 10; i++) d += ` L${250 + 15 * i},${y + (i % 2 ? -22 : 22)}`;
   s.append(el('path', { d, fill: 'none', stroke: '#555', 'stroke-width': 1.6 }));
-  txt(s, 320, y - 64, 'Rückholfeder', { 'font-size': 12, 'text-anchor': 'middle' });
-  txt(s, 413, y - 64, 'Kolben', { 'font-size': 12, 'text-anchor': 'middle' });
+  txt(s, 320, y - 64, 'Rückholfeder', { 'font-size': 15, 'text-anchor': 'middle' });
+  txt(s, 413, y - 64, 'Kolben', { 'font-size': 15, 'text-anchor': 'middle' });
   kraft(s, 540, y, 432, y, `F_1 = ${p.F1} N`, 546, y + 5);
-  kraft(s, 390, y + 40, 320, y + 40, `F_2 = ${p.F2} N (Feder)`, 360, y + 70, { 'text-anchor': 'middle', 'font-size': 13 });
+  kraft(s, 390, y + 40, 320, y + 40, `F_2 = ${p.F2} N (Feder)`, 360, y + 70, { 'text-anchor': 'middle', 'font-size': 16 });
   resultierende(s, 230, y - 20, 150, y - 20, o.Fr ?? 'F_r = ?', 150, y - 40);
-  txt(s, 96, y + 60, 'Werkstück', { 'font-size': 12, 'text-anchor': 'middle' });
+  txt(s, 96, y + 60, 'Werkstück', { 'font-size': 15, 'text-anchor': 'middle' });
   return s;
 }
 
@@ -95,20 +98,20 @@ export function mast(p: { F1: number; F2: number; a1: number }, o: { res?: boole
   const s = blatt(300, 'Mast in der Draufsicht mit zwei Drahtzügen');
   const cx = 280, cy = 150;
   s.append(el('circle', { cx, cy, r: 24, fill: '#d7dbe2', stroke: '#555' }));
-  txt(s, cx - 30, cy - 70, 'Mast (Draufsicht)', { 'font-size': 12, 'text-anchor': 'end' });
+  txt(s, cx - 30, cy - 70, 'Mast (Draufsicht)', { 'font-size': 15, 'text-anchor': 'end' });
   const k = 110 / Math.max(p.F1, p.F2);
   kraftWinkel(s, cx, cy, p.a1, p.F1 * k + 24, `F_1 = ${p.F1} N`);
   kraftWinkel(s, cx, cy, p.a1 - 90, p.F2 * k + 24, `F_2 = ${p.F2} N`, { dy: 16 });
   line(s, cx, cy - 60, cx, cy - 24, { stroke: '#777', 'stroke-dasharray': '4 3' });
   s.append(el('path', { d: `M${cx},${cy - 50} A50,50 0 0 1 ${cx + 50 * Math.cos(rad(p.a1))},${cy - 50 * Math.sin(rad(p.a1))}`, fill: 'none', stroke: C.INK }));
-  txt(s, cx + 12, cy - 56, `${90 - p.a1}°`, { 'font-size': 13 });
-  txt(s, cx + 44, cy + 6, '90°', { 'font-size': 13 });
+  txt(s, cx + 12, cy - 56, `${90 - p.a1}°`, { 'font-size': 16 });
+  txt(s, cx + 44, cy + 6, '90°', { 'font-size': 16 });
   if (o.res) {
     const Fr = Math.hypot(p.F1, p.F2), ar = p.a1 - (Math.atan2(p.F2, p.F1) * 180) / Math.PI;
     kraftWinkel(s, cx, cy, ar, Fr * k * 0.75 + 24, `F_r = ${fmt(Fr)} N`, { res: true });
     const e = [cx - 150 * Math.cos(rad(ar)), cy + 150 * Math.sin(rad(ar))];
     line(s, cx, cy, e[0], e[1], { stroke: '#555', 'stroke-width': 2.5, 'stroke-dasharray': '8 4' });
-    txt(s, e[0], e[1] + 22, 'Spannseil', { 'font-size': 13, 'text-anchor': 'middle' });
+    txt(s, e[0], e[1] + 22, 'Spannseil', { 'font-size': 16, 'text-anchor': 'middle' });
   }
   return s;
 }
@@ -130,7 +133,7 @@ export function seilrolle(p: { FG: number; al: number }, o: { res?: boolean } = 
   line(s, t2[0], t2[1], e[0], e[1], { stroke: '#444', 'stroke-width': 3 });
   kraftWinkel(s, e[0], e[1], 90 + p.al, 40, 'F = F_G', { dx: -12, dy: -2, t: { 'text-anchor': 'end' } });
   line(s, t2[0], t2[1], t2[0], t2[1] - 80, { stroke: '#777', 'stroke-dasharray': '4 3' });
-  txt(s, t2[0] - 6, t2[1] - 70, `${p.al}°`, { 'font-size': 13, 'text-anchor': 'end' });
+  txt(s, t2[0] - 6, t2[1] - 70, `${p.al}°`, { 'font-size': 16, 'text-anchor': 'end' });
   if (o.res) kraftWinkel(s, cx, cy, (-90 + (90 + p.al)) / 2, 80, `F_r = ${fmt(2 * p.FG * Math.cos(rad((180 - p.al) / 2)))} N`, { res: true });
   return s;
 }
@@ -143,12 +146,12 @@ export function hubseil(p: { al: number; F: number }, o: { FG?: string; F?: stri
   line(s, hx, hy, xl, yb, { stroke: '#444', 'stroke-width': 2.5 });
   line(s, hx, hy, xr, yb, { stroke: '#444', 'stroke-width': 2.5 });
   kiste(s, xl - 30, yb, xr - xl + 60, 70);
-  txt(s, hx, yb + 40, 'Behälter', { 'text-anchor': 'middle', 'font-size': 13 });
+  txt(s, hx, yb + 40, 'Behälter', { 'text-anchor': 'middle', 'font-size': 16 });
   kraft(s, hx, yb + 74, hx, yb + 120, o.FG ?? 'F_G = ?', hx + 10, yb + 110);
   s.append(el('path', { d: `M${hx - 30 * Math.sin(a)},${hy + 30 * Math.cos(a)} A30,30 0 0 0 ${hx + 30 * Math.sin(a)},${hy + 30 * Math.cos(a)}`, fill: 'none', stroke: C.INK }));
-  txt(s, hx, hy + 52, `α = ${p.al}°`, { 'text-anchor': 'middle', 'font-size': 13 });
+  txt(s, hx, hy + 52, `α = ${p.al}°`, { 'text-anchor': 'middle', 'font-size': 16 });
   kraftWinkel(s, xr, yb, 90 - p.al / 2, 60, o.F ?? `F = ${p.F} kN`, { dx: 6 });
-  txt(s, 30, 30, o.note ?? 'Seil: Tragkraft je Strang', { 'font-size': 13 });
+  txt(s, 30, 30, o.note ?? 'Seil: Tragkraft je Strang', { 'font-size': 16 });
   return s;
 }
 
@@ -160,7 +163,7 @@ export function zweiPersonen(p: { F1: number; F2: number; g2: number }) {
   kraftWinkel(s, cx + 40, cy, p.g2 / 2, 120, `F_1 = ${p.F1} N`);
   kraftWinkel(s, cx + 40, cy, -p.g2 / 2, 120, `F_2 = ${p.F2} N`, { dy: 4, dx: 10 });
   line(s, cx + 40, cy, cx + 200, cy, { stroke: '#777', 'stroke-dasharray': '4 3' });
-  txt(s, cx + 120, cy - 8, `${p.g2}°`, { 'font-size': 13 });
+  txt(s, cx + 120, cy - 8, `${p.g2}°`, { 'font-size': 16 });
   return s;
 }
 
@@ -198,7 +201,7 @@ export function tau(A: number[], Bt: number[]) {
   const y = 200, sc = 220 / Math.max(...A, ...Bt);
   seil(s, 40, y, 600, y);
   s.append(el('rect', { x: 312, y: y - 14, width: 16, height: 28, fill: C.V, rx: 3 }));
-  txt(s, 320, y + 34, 'Mitte', { 'text-anchor': 'middle', 'font-size': 13, fill: C.GRAU });
+  txt(s, 320, y + 34, 'Mitte', { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
   A.forEach((F, i) => { const yy = 40 + i * 48; kraft(s, 300, yy, 300 - F * sc, yy, `A${i + 1} = ${F} N`, 300 - F * sc, yy - 10); });
   Bt.forEach((F, i) => { const yy = 40 + i * 48; kraft(s, 340, yy, 340 + F * sc, yy, `B${i + 1} = ${F} N`, 340 + F * sc, yy - 10, { 'text-anchor': 'end' }); });
   txt(s, 60, y - 16, 'Team A', { 'font-size': 15, 'font-weight': 600 });

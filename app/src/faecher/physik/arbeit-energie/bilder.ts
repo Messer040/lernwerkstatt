@@ -10,7 +10,7 @@ type A = Record<string, string | number>;
 const GRAU = { fill: '#d7dbe2', stroke: '#555' };
 const gestrichelt = (s: S, x: number, y: number, w: number, h: number) =>
   s.append(el('rect', { x, y, width: w, height: h, rx: 4, fill: 'none', stroke: '#777', 'stroke-dasharray': '6 4' }));
-const kl = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': 13, ...o });
+const kl = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': 16, ...o });
 const arbeitText = (s: S, x: number, y: number, t: string, o: A = {}) =>
   txt(s, x, y, t, { fill: C.V, 'font-weight': 600, ...o });
 
@@ -82,7 +82,7 @@ export function lift(p: { h: number }, o: { lab?: string; FG?: string; h?: strin
   seil(s, xb, 22, xb, y1 - 40);
   if (o.cyl) s.append(el('rect', { x: xb - 60, y: y1 - 40, width: 120, height: 40, rx: 20, ...GRAU }));
   else kiste(s, xb - 40, y1 - 40, 80, 40);
-  if (o.lab) txt(s, xb, y1 - 14, o.lab, { 'text-anchor': 'middle', 'font-size': 12 });
+  if (o.lab) txt(s, xb, y1 - 14, o.lab, { 'text-anchor': 'middle', 'font-size': 15 });
   kraft(s, xb + 60, y1 - 30, xb + 60, y1 + 30, o.FG ?? '', xb + 76, y1 + 16);
   massV(s, y1, yG, xb - 110, o.h ?? `h = ${fmt(p.h)} m`, xb - 40);
   geschw(s, xb - 60, y1 + 50, xb - 60, y1 + 10, 'v', xb - 68, y1 + 34, { 'text-anchor': 'end' });
@@ -102,7 +102,7 @@ export function beton(o: { h: string; V: string }) {
   line(s, 360, 90, 240, 70, { stroke: '#c99a3a', 'stroke-width': 5 });
   seil(s, 240, 70, 240, 60);
   massV(s, 60, yG, 580, o.h, 250);
-  txt(s, 330, 40, o.V, { 'font-size': 13, 'text-anchor': 'middle' });
+  txt(s, 330, 40, o.V, { 'font-size': 16, 'text-anchor': 'middle' });
   return s;
 }
 
@@ -117,7 +117,7 @@ export function schieb2(p: { s: number }, o: { F?: string; FR?: string; FG?: str
   kraft(s, 160, y - 60, 160, y - 110, 'F_N', 168, y - 98);
   kraft(s, 160, y + 12, 160, y + 56, o.FG ?? 'F_G', 150, y + 38, { 'text-anchor': 'end' });
   massH(s, 200, 200 + p.s * k, y + 78, o.s ?? `s = ${p.s} mm`, y + 12);
-  if (o.mu) txt(s, 30, 30, o.mu, { 'font-size': 14 });
+  if (o.mu) txt(s, 30, 34, o.mu, { 'font-size': 18 });
   return s;
 }
 
@@ -136,10 +136,10 @@ export function feder(p: { s: number }, o: { F?: string; R?: string; W?: string 
   line(s, gx, gy, gx + W + 10, gy, { 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
   line(s, gx, gy, gx, gy - Hh - 10, { 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
   s.append(el('polygon', { points: `${gx},${gy} ${gx + W * 0.85},${gy} ${gx + W * 0.85},${gy - Hh * 0.85}`, fill: C.V, opacity: 0.5, stroke: C.F }));
-  txt(s, gx + W * 0.6, gy - 20, o.W ?? 'W = F · s : 2', { 'font-size': 13, 'text-anchor': 'middle' });
+  txt(s, gx + W * 0.6, gy - 20, o.W ?? 'W = F · s : 2', { 'font-size': 16, 'text-anchor': 'middle' });
   txt(s, gx + W + 10, gy + 18, 's', { fill: C.L, 'font-weight': 600 });
   txt(s, gx - 8, gy - Hh, 'F', { fill: C.F, 'font-weight': 600, 'text-anchor': 'end' });
-  if (o.R) txt(s, 30, 30, o.R, { 'font-size': 14 });
+  if (o.R) txt(s, 30, 34, o.R, { 'font-size': 18 });
   return s;
 }
 
@@ -149,10 +149,10 @@ export function hammer(p: { m: number; s: number }, o: { v?: string } = {}) {
   boden(s, 160, yG, 320, 12);
   s.append(el('polygon', { points: `200,${yG} 260,30 380,30 440,${yG}`, ...GRAU }));
   s.append(el('rect', { x: 270, y: yG - 40, width: 100, height: 40, fill: '#a9cbee', stroke: '#2b4c7e' }));
-  txt(s, 320, yG - 14, 'Amboss', { 'text-anchor': 'middle', 'font-size': 12 });
+  txt(s, 320, yG - 14, 'Amboss', { 'text-anchor': 'middle', 'font-size': 15 });
   s.append(el('rect', { x: 300, y: yG - 58, width: 40, height: 18, fill: '#e57373', stroke: '#8a2a2a' }));
   s.append(el('rect', { x: 296, y: 90, width: 48, height: 90, fill: '#f0c987', stroke: '#8a6a3a' }));
-  txt(s, 320, 140, 'Bär', { 'text-anchor': 'middle', 'font-size': 12 });
+  txt(s, 320, 140, 'Bär', { 'text-anchor': 'middle', 'font-size': 15 });
   geschw(s, 380, 100, 380, 170, o.v ?? 'v', 388, 140, { stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' });
   txt(s, 30, 30, `m = ${p.m} kg`, { 'font-size': 14 });
   txt(s, 30, 52, `Verformungsweg ${p.s} mm`, { 'font-size': 14 });
@@ -171,7 +171,7 @@ export function drehV(p: { Fc: number; l: number; d: number; f: number }) {
   geschw(s, 350, cy + 70, 290, cy + 70, 'v_f', 284, cy + 74, { 'text-anchor': 'end' });
   massV(s, cy - 50, cy + 50, 530, `d = ${p.d} mm`, 500);
   massH(s, 60, 500, 24, `l = ${p.l} mm`, cy - 50);
-  txt(s, 30, 250, `f = ${fmt(p.f)} mm pro Umdrehung`, { 'font-size': 13 });
+  txt(s, 30, 250, `f = ${fmt(p.f)} mm pro Umdrehung`, { 'font-size': 16 });
   return s;
 }
 
@@ -182,10 +182,10 @@ export function pumpspeicher(p: { L: number; B: number; T: number; h: number }) 
   s.append(el('rect', { x: 185, y: 55, width: 110, height: 18, fill: '#5aa0d8' }));
   s.append(el('rect', { x: 470, y: 250, width: 130, height: 20, fill: '#5aa0d8' }));
   line(s, 240, 73, 520, 250, { stroke: '#444', 'stroke-width': 4, 'stroke-dasharray': '8 4' });
-  txt(s, 240, 46, 'Oberbecken', { 'font-size': 12, 'text-anchor': 'middle' });
-  txt(s, 535, 285, 'Unterbecken', { 'font-size': 12, 'text-anchor': 'middle' });
+  txt(s, 240, 46, 'Oberbecken', { 'font-size': 17, 'text-anchor': 'middle' });
+  txt(s, 535, 288, 'Unterbecken', { 'font-size': 17, 'text-anchor': 'middle' });
   massV(s, 64, 260, 610, `h = ${p.h} m`, 300);
-  txt(s, 30, 30, `${fmt(p.L)} km × ${p.B} m × ${fmt(p.T)} m`, { 'font-size': 13 });
+  txt(s, 30, 30, `${fmt(p.L)} km × ${p.B} m × ${fmt(p.T)} m`, { 'font-size': 18 });
   return s;
 }
 
@@ -210,7 +210,7 @@ export function wagen(o: { v?: string; m?: string } = {}) {
   s.append(el('path', { d: `M180,${yG - 25} Q180,100 240,95 L290,62 L400,62 L450,95 Q500,98 505,${yG - 25} Z`, fill: '#a9cbee', stroke: '#2b4c7e' }));
   [225, 460].forEach((x) => s.append(el('circle', { cx: x, cy: yG - 18, r: 18, fill: '#444' })));
   if (o.v) geschw(s, 520, 110, 600, 110, o.v, 600, 96, { 'text-anchor': 'end' });
-  if (o.m) txt(s, 40, 40, o.m, { 'font-size': 14 });
+  if (o.m) txt(s, 40, 40, o.m, { 'font-size': 18 });
   return s;
 }
 
@@ -224,7 +224,7 @@ export function pendel(p: { m: number; h: number; h2: number }) {
   s.append(el('rect', { x: hx - 18, y: hy - 14, width: 36, height: 28, fill: C.GESTELL, stroke: '#555' }));
   line(s, px, py, px, py + L, { stroke: '#999', 'stroke-width': 4, 'stroke-dasharray': '6 4' });
   s.append(el('rect', { x: px - 12, y: py + L + 16, width: 24, height: 24, fill: '#f0c987', stroke: '#8a6a3a' }));
-  txt(s, px + 30, py + L + 34, 'Probe', { 'font-size': 12 });
+  txt(s, px + 30, py + L + 34, 'Probe', { 'font-size': 15 });
   const yb = py + L;
   line(s, 140, yb, 520, yb, { stroke: '#777', 'stroke-dasharray': '4 3' });
   massV(s, hy, yb, 560, `h = ${p.h} mm`, hx + 18);
