@@ -28,11 +28,15 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 
 ## Mehrere Chats gleichzeitig (Elias 04.12.)
 Elias arbeitet manchmal mit 2–3 Chats parallel, manchmal nur mit einem. Es muss simpel bleiben:
-1. Beim Start den nächsten offenen Punkt aus `docs/PLAN.md` nehmen (sonst aus `docs/VERBESSERUNGEN.md`) und dort «in Arbeit» mit Datum dazuschreiben. Sofort committen und pushen. Punkte mit «in Arbeit» nicht anfassen.
-2. Jeder Chat bleibt in seinem eigenen Kapitel-Ordner (z. B. einer `faecher/zeichnung/…`, einer `faecher/elektro/…`).
-3. Gemeinsame Dateien (`core/`, `faecher/index.ts`, `formeln.ts`, `begriffe.ts`, Docs) nur kurz ändern. Vor jedem Push `git pull --rebase`. Bei Konflikt in `neu/`: nach dem Rebase neu bauen (`npm run build`) und den Build committen.
-4. Am Ende «in Arbeit» durch «erledigt <Datum>» ersetzen.
-5. Elias nie nach den anderen Chats fragen. Arbeitet nur ein Chat, ist «in Arbeit» einfach eine Notiz.
+1. **Beim Start zuerst `git pull --rebase origin main`**, dann `docs/PLAN.md` lesen. Den nächsten offenen Punkt nehmen (sonst aus `docs/VERBESSERUNGEN.md`). Punkte mit «in Arbeit» nicht anfassen.
+2. **Sofort reservieren:** in `PLAN.md` «in Arbeit (Datum, Zeit)» eintragen, committen und **auf `main` pushen** (`git push origin HEAD:main`), nicht nur auf den eigenen Zweig. Nur so sehen die anderen Chats die Reservation.
+3. **Gleichzeitig gestartet:** Schlägt der Push fehl, `git pull --rebase origin main`. Hat ein anderer Chat denselben Punkt schon reserviert, die eigene Reservation verwerfen und den nächsten offenen Punkt nehmen.
+4. **Aufteilung bei 3 Chats:** Spur A hat Vorrang. Sind dort schon 2 Punkte in Arbeit, nimmt der dritte Chat Spur B (Optik). Spur-B-Punkte ändern nur die Dateien, die der Punkt nennt, nie einen Ordner, der in Spur A «in Arbeit» ist.
+5. Jeder Chat bleibt in seinem eigenen Kapitel-Ordner (steht in der Spalte «Ordner»).
+6. Gemeinsame Dateien (`core/`, `faecher/index.ts`, `formeln.ts`, `begriffe.ts`, `wissen.ts`, Docs) nur kurz und am Schluss ändern. Vor jedem Push `git pull --rebase origin main`. Bei Konflikt in `neu/`: nach dem Rebase neu bauen (`npm run build`) und den Build committen.
+7. Am Ende «in Arbeit» durch «erledigt <Datum>» ersetzen und auf `main` pushen.
+8. **Liegengeblieben:** Steht ein Punkt seit mehr als einem Tag auf «in Arbeit» und hat sein Ordner seither keinen Commit, darf ein Chat ihn übernehmen (Notiz «übernommen <Datum>»).
+9. Elias nie nach den anderen Chats fragen. Arbeitet nur ein Chat, ist «in Arbeit» einfach eine Notiz.
 
 ## Verbesserungsliste
 - **Reihenfolge (Elias 03.12.):** 1. prüfungsnah (Prüfungen, aktueller Schulstoff, schwache Themen), 2. **Optik** (Bilder am Handy, Schrift, Layout: Elias legt viel Wert darauf, nie vernachlässigen; bei jeder Runde 1–2 Optik-Punkte mitnehmen), 3. Komfort (Offline, Drucken). Keine Labore mit Schiebereglern.
