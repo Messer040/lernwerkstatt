@@ -62,14 +62,14 @@ export function pratze(p: { F: number; a: number; b: number }, o: { RA?: string;
   s.append(el('rect', { x: xS - 5, y: 122, width: 10, height: 112, fill: '#cfe0f3', stroke: C.STAHLRAND }));
   balken(s, xA - 26, xB + 26, 150, 18);
   s.append(el('rect', { x: xS - 13, y: 126, width: 26, height: 15, fill: C.STAHL, stroke: C.STAHLRAND }));
-  txt(s, 136, 211, 'Werkstück', { 'font-size': 12 });
-  txt(s, xB + 92, 211, 'Stützklotz', { 'font-size': 12, 'text-anchor': 'end' });
-  txt(s, 130, 258, 'Frästisch', { 'font-size': 13 });
+  txt(s, 136, 211, 'Werkstück', { 'font-size': 15 });
+  txt(s, xB + 92, 211, 'Stützklotz', { 'font-size': 15, 'text-anchor': 'end' });
+  txt(s, 130, 258, 'Frästisch', { 'font-size': 16 });
   txt(s, xA - 22, 138, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, xB + 22, 138, 'B', { 'font-weight': 600 });
   kraft(s, xS, 50, xS, 120, `F_Sch = ${p.F} kN`, xS + 10, 66);
-  kraft(s, xA, 208, xA, 163, o.RA ?? 'F_S = ?', xA - 9, 184, { 'text-anchor': 'end', 'font-size': 13 });
-  kraft(s, xB, 208, xB, 163, o.RB ?? 'F_B = ?', xB + 9, 184, { 'font-size': 13 });
+  kraft(s, xA, 208, xA, 163, o.RA ?? 'F_S = ?', xA - 9, 184, { 'text-anchor': 'end', 'font-size': 16 });
+  kraft(s, xB, 208, xB, 163, o.RB ?? 'F_B = ?', xB + 9, 184, { 'font-size': 16 });
   massH(s, xA, xS, 98, `a = ${p.a}`, 138);
   massH(s, xS, xB, 98, `b = ${p.b}`, 138);
   return s;
@@ -91,7 +91,7 @@ export function sprungbrett(p: { L: number; a: number; F: number }, o: { res?: b
   const k = 420 / p.L, xA = 90, X = (v: number) => xA + v * k, y = 120, xB = X(p.a), xE = X(p.L);
   s.append(el('rect', { x: 20, y: y + 8, width: xB + 40 - 20, height: 150, fill: ref(s, 'hat'), stroke: '#555' }));
   s.append(el('rect', { x: xB + 40, y: y + 70, width: 620 - xB - 40, height: 88, fill: '#cfe3f5' }));
-  txt(s, xB + 60, y + 110, 'Schwimmbecken', { 'font-size': 13, fill: C.STAHLRAND });
+  txt(s, xB + 60, y + 110, 'Schwimmbecken', { 'font-size': 16, fill: C.STAHLRAND });
   s.append(el('rect', { x: xA - 14, y: y - 4, width: 22, height: 18, fill: C.GESTELL, stroke: '#555' }));
   drehbock(s, xB, y + 8, 0);
   s.append(el('rect', { x: xB - 14, y: y + 7, width: 28, height: 8, fill: C.GESTELL, stroke: '#555' }));
@@ -129,20 +129,20 @@ export function hallenkran(
   seil(s, xc, yB + 8, xc, yB + 70);
   s.append(el('path', { d: `M${xc},${yB + 70} l0,8 a7,7 0 1 1 -7,7`, fill: 'none', stroke: '#444', 'stroke-width': 3 }));
   kiste(s, xc - 22, yB + 92, 44, 34);
-  kraft(s, xc, yB + 128, xc, yB + 170, o.F1 ?? `F_1 = ${p.F1} kN`, xc + 9, yB + 164, { 'font-size': 13 });
+  kraft(s, xc, yB + 128, xc, yB + 170, o.F1 ?? `F_1 = ${p.F1} kN`, xc + 9, yB + 164, { 'font-size': 16 });
   kraft(s, xc - 30, yB - 58, xc - 30, yB - 36);
-  txt(s, xc - 42, yB - 48, o.F3 ?? `F_3 = ${p.F3} kN`, { fill: C.F, 'font-weight': 600, 'font-size': 13, 'text-anchor': 'end' });
+  txt(s, xc - 42, yB - 48, o.F3 ?? `F_3 = ${p.F3} kN`, { fill: C.F, 'font-weight': 600, 'font-size': 16, 'text-anchor': 'end' });
   const xg = X(p.xg);
-  kraft(s, xg, yB + 10, xg, yB + 56, o.F2 ?? `F_2 = ${p.F2} kN`, xg - 10, yB + 50, { 'font-size': 13, 'text-anchor': 'end' });
+  kraft(s, xg, yB + 10, xg, yB + 56, o.F2 ?? `F_2 = ${p.F2} kN`, xg - 10, yB + 50, { 'font-size': 16, 'text-anchor': 'end' });
   kraft(s, 60, yB + 70, 60, yB + 12);
   {
     const t = o.FA ?? 'F_A', lg = t.length > 4;
-    txt(s, lg ? 76 : 38, lg ? yB + 190 : yB + 52, t, { fill: C.F, 'font-weight': 600, 'text-anchor': lg ? 'start' : 'end', 'font-size': 13 });
+    txt(s, lg ? 76 : 38, lg ? yB + 190 : yB + 52, t, { fill: C.F, 'font-weight': 600, 'text-anchor': lg ? 'start' : 'end', 'font-size': 16 });
   }
   kraft(s, 580, yB + 70, 580, yB + 12);
   {
     const t = o.FB ?? 'F_B', lg = t.length > 4;
-    txt(s, lg ? 564 : 602, lg ? yB + 190 : yB + 52, t, { fill: C.F, 'font-weight': 600, 'font-size': 13, 'text-anchor': lg ? 'end' : 'start' });
+    txt(s, lg ? 564 : 602, lg ? yB + 190 : yB + 52, t, { fill: C.F, 'font-weight': 600, 'font-size': 16, 'text-anchor': lg ? 'end' : 'start' });
   }
   massH(s, 60, xc, 330, o.x1lab ?? `${fmt(p.x1)} m`, 314);
   massH(s, 60, xg, 350, `${fmt(p.xg)} m`, 314);
@@ -155,7 +155,7 @@ export function winde(p: { l: number; a: number; d: number; m: number }, o: { M?
   const s = blatt(320, 'Seilwinde mit Welle in zwei Lagern');
   const k = 400 / p.l, xA = 120, X = (v: number) => xA + v * k, xB = X(p.l), xT = X(p.a), yG = 300;
   const dr = Math.max(26, Math.min(48, p.d * 0.16));
-  const y = Math.max(95, dr + 66); // Platz für die Masse über der Trommel
+  const y = Math.max(100, dr + 72); // Platz für die Masse über der Trommel
   boden(s, 40, yG, 560, 12);
   [xA, xB].forEach((x) => {
     s.append(el('polygon', { points: `${x - 18},${yG} ${x + 18},${yG} ${x + 12},${y + 14} ${x - 12},${y + 14}`, fill: C.GESTELL, stroke: '#555' }));
@@ -165,18 +165,18 @@ export function winde(p: { l: number; a: number; d: number; m: number }, o: { M?
   s.append(el('rect', { x: xT - 40, y: y - dr, width: 80, height: 2 * dr, rx: 4, fill: C.HOLZ, stroke: '#555' }));
   for (let i = -30; i <= 30; i += 10) line(s, xT + i, y - dr, xT + i, y + dr, { stroke: '#b0923f' });
   s.append(el('rect', { x: xA - 110, y: y - 26, width: 56, height: 52, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND }));
-  txt(s, xA - 82, y + 44, 'Motor', { 'font-size': 12, 'text-anchor': 'middle' });
-  txt(s, xA - 82, y - 34, o.M ?? 'M = ?', { 'text-anchor': 'middle', fill: C.M, 'font-weight': 600, 'font-size': 13 });
+  txt(s, xA - 82, y + 44, 'Motor', { 'font-size': 15, 'text-anchor': 'middle' });
+  txt(s, xA - 110, y - 34, o.M ?? 'M = ?', { fill: C.M, 'font-weight': 600, 'font-size': 16 }); // ab linker Motorkante
   seil(s, xT + 30, y + dr, xT + 30, y + 130);
   kiste(s, xT + 8, y + 130, 44, 40);
-  txt(s, xT + 58, y + 156, `m = ${p.m} kg`, { 'font-size': 13 });
+  txt(s, xT + 58, y + 156, `m = ${p.m} kg`, { 'font-size': 16 });
   txt(s, xA - 4, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, xB + 4, y - 24, 'B', { 'font-weight': 600 });
-  kraft(s, xA, y + 68, xA, y + 20, o.RA ?? 'F_A = ?', xA + 22, y + 60, { 'font-size': 13 });
-  kraft(s, xB, y + 68, xB, y + 20, o.RB ?? 'F_B = ?', xB + 22, y + 60, { 'font-size': 13 });
+  kraft(s, xA, y + 68, xA, y + 20, o.RA ?? 'F_A = ?', xA + 22, y + 60, { 'font-size': 16 });
+  kraft(s, xB, y + 68, xB, y + 20, o.RB ?? 'F_B = ?', xB + 22, y + 60, { 'font-size': 16 });
   massH(s, xA, xT + 30, y - dr - 24, `a = ${p.a}`, y - dr);
   massH(s, xA, xB, y - dr - 46, `l = ${p.l}`, y - 16);
-  txt(s, xT + 50, y + dr + 18, `d = ${p.d} mm`, { fill: C.L, 'font-size': 13 });
+  txt(s, xT + 50, y + dr + 18, `d = ${p.d} mm`, { fill: C.L, 'font-size': 16 });
   return s;
 }
 
@@ -190,7 +190,7 @@ export function anhaenger(
   boden(s, 20, yG, 600, 12);
   s.append(el('path', { d: `M20,${yG - 20} L20,110 L80,100 L118,140 L118,${yG - 20} Z`, fill: C.STAHL, stroke: C.STAHLRAND }));
   s.append(el('circle', { cx: 70, cy: yG - 20, r: 20, fill: '#444' }));
-  txt(s, 30, 96, 'Auto', { 'font-size': 12 });
+  txt(s, 30, 96, 'Auto', { 'font-size': 15 });
   line(s, 118, yK, xA, yK, { stroke: '#555', 'stroke-width': 4 });
   s.append(el('circle', { cx: xA, cy: yK, r: 6, fill: '#555' }));
   line(s, xA, yK, X(0.6), yK - 14, { stroke: '#555', 'stroke-width': 4 });
@@ -198,12 +198,12 @@ export function anhaenger(
   s.append(el('circle', { cx: xB, cy: yG - 22, r: 22, fill: '#444' }));
   line(s, xB, yK - 14, xB, yG - 22, { stroke: '#555', 'stroke-width': 3 });
   kiste(s, X(p.x) - 26, yK - 110, 52, 50);
-  txt(s, X(p.x), yK - 118, 'Ladung', { 'font-size': 12, 'text-anchor': 'middle' });
-  kraft(s, X(p.x), yK - 90, X(p.x), yK - 30, o.F ?? `F = ${p.F} N`, X(p.x) + 30, yK - 82, { 'font-size': 13 });
+  txt(s, X(p.x), yK - 118, 'Ladung', { 'font-size': 15, 'text-anchor': 'middle' });
+  kraft(s, X(p.x), yK - 90, X(p.x), yK - 30, o.F ?? `F = ${p.F} N`, X(p.x) + 30, yK - 82, { 'font-size': 16 });
   const xL = X(p.xL);
-  kraft(s, xL, yK - 60, xL, yK - 14, o.FL ?? `F_L = ${p.FL} N`, xL + 8, yK - 24, { 'font-size': 13 });
-  kraft(s, xA, yK + 60, xA, yK + 8, o.RA ?? 'F_A = ? (Stützlast)', xA + 10, yK + 50, { 'font-size': 13 });
-  kraft(s, xB + 30, yG - 30, xB + 30, yG - 80, o.RB ?? 'F_B = ?', xB + 38, yG - 50, { 'font-size': 13 });
+  kraft(s, xL, yK - 60, xL, yK - 14, o.FL ?? `F_L = ${p.FL} N`, xL + 8, yK - 24, { 'font-size': 16 });
+  kraft(s, xA, yK + 60, xA, yK + 8, o.RA ?? 'F_A = ? (Stützlast)', xA + 10, yK + 50, { 'font-size': 16 });
+  kraft(s, xB + 30, yG - 30, xB + 30, yG - 80, o.RB ?? 'F_B = ?', xB + 38, yG - 50, { 'font-size': 16 });
   txt(s, xA - 6, yK - 10, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, xB - 28, yG - 8, 'B', { 'font-weight': 600 });
   massH(s, xA, xB, yG + 34, `l = ${fmt(p.l)} m`, yG - 2);
@@ -234,7 +234,7 @@ export function umlenk(p: { F: number }, o: { F1?: string; F2?: string; res?: st
   line(s, px, py, px, py - 80, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
   s.append(el('path', { d: `M${px},${py - 50} A50,50 0 0 0 ${px - 35.4},${py - 35.4}`, fill: 'none', stroke: C.INK }));
   txt(s, px - 12, py - 58, o.al ?? 'α = ?', { 'font-size': 14, 'text-anchor': 'end' });
-  txt(s, (cx + px) / 2 - 14, (cy + py) / 2 + 16, 'Pendelstange', { 'font-size': 12, fill: C.GRAU, 'text-anchor': 'end' });
+  txt(s, (cx + px) / 2 - 14, (cy + py) / 2 + 16, 'Pendelstange', { 'font-size': 15, fill: C.GRAU, 'text-anchor': 'end' });
   return s;
 }
 
@@ -255,7 +255,7 @@ export function hebelFeder(
   for (let i = 0; i < 5; i++) line(s, xR + 14, y - 60 + i * 10, xR + 30, y - 55 + i * 10, { stroke: '#b05a2a', 'stroke-width': 2.5 });
   kraft(s, xR + 22, y - 8, xR + 22, y - 62);
   txt(s, xR + 36, y - 30, o.F3 ?? `F_3 = ${p.F3} N`, { fill: C.F, 'font-weight': 600, 'font-size': 14 });
-  txt(s, xR + 36, y - 8, 'Feder', { 'font-size': 12, fill: C.GRAU });
+  txt(s, xR + 36, y - 8, 'Feder', { 'font-size': 15, fill: C.GRAU });
   kraft(s, xA, y + 108, xA, y + 66, o.FA ?? 'F_A = ?', xA + 9, y + 100);
   massH(s, xL, xA, y + 130, `${p.a}`, y + 12);
   massH(s, xA, xR, y + 130, `${p.b}`, y + 12);

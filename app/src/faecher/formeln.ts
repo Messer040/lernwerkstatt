@@ -541,6 +541,12 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     ob4: [],
     ob10: ['mm = µm : 1000'],
   },
+  'zeichnung/schweissen': {
+    sw2: [],
+    sw10: [],
+    sw16: ['L = v + n · l + (n − 1) · e'],
+    sw18: ['A = a²', 'V = A · L', 'm = ρ · V'],
+  },
   'zeichnung/messen': {
     ms1: ['Messwert = Hülse + Trommelstrich · 0,01 mm'],
     ms2: ['Skalenwert = P : n'],
@@ -551,6 +557,12 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     mu3: ['Anzeige = Istmass − Stapel'],
     mu4: ['Istmass = Stapel + Anzeige'],
     mr1: ['Δl = α · l · ΔT'],
+  },
+  'zeichnung/zahnraeder': {
+    zd5: ['d_a = m · (z + 2)', 'd = m · z'],
+    zd21: ['a = m · (z_1 + z_2) : 2', 'Höchstmass = Nennmass + oberes Abmass'],
+    zd23: ['m = d_a : (z + 2)', 'a = m · (z_1 + z_2) : 2'],
+    zd26: [],
   },
   'zeichnung/gewinde': {
     gw4: ['D_Kern ≈ d − P'],

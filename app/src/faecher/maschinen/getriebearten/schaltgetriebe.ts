@@ -37,9 +37,9 @@ function rahmen(s: S, titel: string) {
   // Motor links
   rect(s, 18, YA - 30, 84, 60, '#cfe3c8', '#4c7a3f', 1.5);
   for (let x = 26; x < 98; x += 8) s.append(el('line', { x1: x, y1: YA - 26, x2: x, y2: YA + 26, stroke: '#4c7a3f', 'stroke-width': 0.8 }));
-  txt(s, 60, YA + 48, 'Motor', { 'font-size': 13, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, 610, YB - 20, 'Abtrieb', { 'font-size': 13, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 132, 440, titel, { 'font-size': 13, fill: C.GRAU });
+  txt(s, 60, YA + 48, 'Motor', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 610, YB - 20, 'Abtrieb', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 20, 440, titel, { 'font-size': 16, fill: C.GRAU }); // links beginnen, lange Titel passen sonst nicht ins Blatt
 }
 
 function zLabel(s: S, n: number, x: number, y: number) {
@@ -73,14 +73,14 @@ export function schieberad(stufe: Stufe3, o: { zs?: [number, number][]; fluss?: 
   XS.forEach((x, i) => {
     rad(s, x, YB, R[i][1]);
     zLabel(s, 2 * i + 2, x, YB + R[i][1] + 26);
-    if (o.zahlen) txt(s, x + 16, YB + R[i][1] - 4, String(zs[i][1]), { 'font-size': 13, fill: C.GRAU });
+    if (o.zahlen) txt(s, x + 16, YB + R[i][1] - 4, String(zs[i][1]), { 'font-size': 16, fill: C.GRAU });
   });
   // Räder im Block
   BLOCK.forEach((d, i) => {
     rad(s, B + d, YA, R[i][0]);
     zLabel(s, 2 * i + 1, B + d, YA - R[i][0] - 14);
   });
-  if (o.zahlen) BLOCK.forEach((d, i) => txt(s, B + d - 14, YA - R[i][0] + 12, String(zs[i][0]), { 'font-size': 13, fill: C.GRAU, 'text-anchor': 'end' }));
+  if (o.zahlen) BLOCK.forEach((d, i) => txt(s, B + d - 14, YA - R[i][0] + 12, String(zs[i][0]), { 'font-size': 16, fill: C.GRAU, 'text-anchor': 'end' }));
   // Schaltgabel und Schaltweg
   const xm = B + BLOCK[2] + 17;
   s.append(el('line', { x1: xm, y1: YA - 22, x2: xm, y2: 34, stroke: C.INK, 'stroke-width': 2 }));
@@ -155,9 +155,9 @@ export function kombiniert(zu: 1 | 2 | null, o: { z?: KombiZ; fluss?: boolean; z
   rect(s, 80, 416, 70, 12, '#cfd6de', '#59636e');
   rect(s, 150, 392, 230, 60, '#cfe3c8', '#4c7a3f', 1.5);
   for (let x = 158; x < 200; x += 8) s.append(el('line', { x1: x, y1: 396, x2: x, y2: 448, stroke: '#4c7a3f', 'stroke-width': 0.8 }));
-  txt(s, 290, 418, 'Motor,', { 'font-size': 13, 'text-anchor': 'middle', fill: '#2f5a24' });
-  txt(s, 290, 436, 'drehzahlgesteuert', { 'font-size': 13, 'text-anchor': 'middle', fill: '#2f5a24' });
-  txt(s, 14, 470, 'Riemen', { 'font-size': 13, fill: KUPPL_R });
+  txt(s, 290, 418, 'Motor,', { 'font-size': 16, 'text-anchor': 'middle', fill: '#2f5a24' });
+  txt(s, 290, 436, 'drehzahlgesteuert', { 'font-size': 16, 'text-anchor': 'middle', fill: '#2f5a24' });
+  txt(s, 14, 470, 'Riemen', { 'font-size': 16, fill: KUPPL_R });
   // Räder
   rad(s, XC, YS, r56[1]); rad(s, XC, YZ, r56[0]);
   rad(s, XA, YAN, r34[0]); rad(s, XA, YZ, r34[1], zu !== 2);
@@ -180,10 +180,10 @@ export function kombiniert(zu: 1 | 2 | null, o: { z?: KombiZ; fluss?: boolean; z
   zt(3, XA - 22, YAN + 28, 'end');
   zt(2, XB + 22, YZ - r12[1] - 10, 'start');
   zt(1, XB + 22, YAN + 28, 'start');
-  txt(s, 600, YS - 44, 'Arbeitsspindel', { 'font-size': 13, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 576, YZ - 16, 'Zwischenwelle', { 'font-size': 13, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 576, YAN - 16, 'Antriebswelle', { 'font-size': 13, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 14, 26, 'Scheibenbremse', { 'font-size': 13, fill: C.GRAU });
+  txt(s, 600, YS - 44, 'Arbeitsspindel', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 576, YZ - 16, 'Zwischenwelle', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 576, YAN - 16, 'Antriebswelle', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 14, 26, 'Scheibenbremse', { 'font-size': 16, fill: C.GRAU });
   if (zu && o.fluss !== false) {
     const xr = zu === 1 ? XB : XA;
     flussBand(s, [[150, 425], [66, 425], [66, YAN], [xr, YAN], [xr, YZ], [XC, YZ], [XC, YS], [596, YS]]);
@@ -257,8 +257,8 @@ export function darstellung(art: PlanArt, zs: [number, number][], o: { nA?: numb
     s.append(el('line', { x1: 380, y1: Y2, x2: 615, y2: Y2, stroke: C.GRAU, 'stroke-width': 1.4 }));
     txt(s, 622, Y1 + 6, 'I', { 'font-size': 16 });
     txt(s, 622, Y2 + 6, 'II', { 'font-size': 16 });
-    txt(s, 380, Y2 + 70, 'langsamer ←', { 'font-size': 12, fill: C.GRAU });
-    txt(s, 615, Y2 + 70, '→ schneller', { 'font-size': 12, fill: C.GRAU, 'text-anchor': 'end' });
+    txt(s, 380, Y2 + 70, 'langsamer ←', { 'font-size': 15, fill: C.GRAU });
+    txt(s, 615, Y2 + 70, '→ schneller', { 'font-size': 15, fill: C.GRAU, 'text-anchor': 'end' });
     ns.forEach((n, i) => {
       s.append(el('line', { x1: cx, y1: Y1, x2: X(n), y2: Y2, stroke: C.L, 'stroke-width': 3 }));
       s.append(el('circle', { cx: X(n), cy: Y2, r: 6, fill: C.L }));

@@ -41,7 +41,7 @@ export function beanspruchung(a: BArt, o: { frage?: boolean } = {}) {
       line(s, 180, 130, 460, 130, { stroke: C.GRAU, 'stroke-dasharray': '6 4' });
       kr(s, 90, 130, 176, 130, 'F', -60, -10);
       kr(s, 550, 130, 464, 130, 'F', 60, -10);
-      txt(s, 320, 200, 'langer, dünner Stab weicht seitlich aus', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
+      txt(s, 320, 200, 'langer, dünner Stab weicht seitlich aus', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
       break;
     }
     case 'abscher': {
@@ -52,7 +52,7 @@ export function beanspruchung(a: BArt, o: { frage?: boolean } = {}) {
       line(s, 300, 120, 345, 120, { stroke: C.F, 'stroke-width': 2, 'stroke-dasharray': '4 3' });
       kr(s, 120, 105, 50, 105, 'F', -4, -10);
       kr(s, 520, 135, 590, 135, 'F', 4, -10);
-      txt(s, 360, 200, 'Stift wird in der Trennfuge abgeschert', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
+      txt(s, 360, 200, 'Stift wird in der Trennfuge abgeschert', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
       break;
     }
     case 'biege': {
@@ -60,7 +60,7 @@ export function beanspruchung(a: BArt, o: { frage?: boolean } = {}) {
       s.append(el('path', { d: 'M110,115 L470,115 Q480,128 470,135 L110,135 Z', fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
       s.append(el('path', { d: 'M110,125 Q300,135 470,165', fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '6 4' }));
       kr(s, 460, 60, 460, 112, 'F', 10, -20);
-      txt(s, 320, 220, 'Kragträger biegt sich durch', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
+      txt(s, 320, 220, 'Kragträger biegt sich durch', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
       break;
     }
     case 'torsion': {
@@ -70,14 +70,14 @@ export function beanspruchung(a: BArt, o: { frage?: boolean } = {}) {
       moment(s, 490, 130, 38, false);
       txt(s, 102, 82, 'M', { 'font-size': 16, 'font-weight': 700, fill: C.M });
       txt(s, 530, 82, 'M', { 'font-size': 16, 'font-weight': 700, fill: C.M });
-      txt(s, 320, 210, 'Welle wird verdreht', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
+      txt(s, 320, 210, 'Welle wird verdreht', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
       break;
     }
     case 'flaeche': {
       s.append(el('path', { d: 'M180,150 A140,70 0 0 0 460,150 L480,150 L480,215 L160,215 L160,150 Z', fill: C.GESTELL, stroke: C.INK }));
       s.append(el('circle', { cx: 320, cy: 156, r: 62, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
       kr(s, 320, 36, 320, 92, 'F', 10, -8);
-      txt(s, 320, 252, 'Zapfen drückt auf die Lagerschale', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
+      txt(s, 320, 252, 'Zapfen drückt auf die Lagerschale', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
       break;
     }
   }
@@ -101,11 +101,11 @@ export function belastungsfall(f: Fall, o: { frage?: boolean } = {}) {
   const y0 = 150, x0 = 90;
   line(s, x0, 230, x0, 50, { stroke: C.INK, 'stroke-width': 1.5 });
   line(s, x0, y0, 590, y0, { stroke: C.INK, 'stroke-width': 1.5 });
-  txt(s, 586, y0 + 20, 'Zeit', { 'font-size': 12.5, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 80, 58, 'Spannung', { 'font-size': 12.5, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 80, y0 + 5, '0', { 'font-size': 12.5, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 80, 85, 'Zug +', { 'font-size': 11.5, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 80, 220, 'Druck −', { 'font-size': 11.5, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 586, y0 + 20, 'Zeit', { 'font-size': 15.5, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 80, 58, 'Spannung', { 'font-size': 15.5, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 80, y0 + 5, '0', { 'font-size': 15.5, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 80, 85, 'Zug +', { 'font-size': 14.5, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 80, 220, 'Druck −', { 'font-size': 14.5, 'text-anchor': 'end', fill: C.GRAU });
   const pts: string[] = [];
   for (let i = 0; i <= 200; i++) {
     const t = i / 200, x = x0 + t * 480;
@@ -158,7 +158,7 @@ export function kerbe(form: 'ohne' | 'eckig' | 'rund') {
   }
   kr(s, 120, 130, 50, 130, 'F', -4, -10);
   kr(s, 520, 130, 590, 130, 'F', 4, -10);
-  if (form !== 'ohne') txt(s, cx, bot + 42, form === 'eckig' ? 'hohe Spannungsspitze' : 'kleinere Spannungsspitze', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.F });
+  if (form !== 'ohne') txt(s, cx, bot + 42, form === 'eckig' ? 'hohe Spannungsspitze' : 'kleinere Spannungsspitze', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.F });
   return s;
 }
 
@@ -171,7 +171,7 @@ export function zugstab(d: number | '?', F: string, o: { kerbe?: boolean } = {})
   if (o.kerbe) {
     s.append(el('path', { d: `M305,${80 - 1} Q320,98 335,${80 - 1} Z`, fill: '#fff', stroke: C.STAHLRAND }));
     s.append(el('path', { d: `M305,${130 + 1} Q320,112 335,${130 + 1} Z`, fill: '#fff', stroke: C.STAHLRAND }));
-    txt(s, 320, 66, 'Kerbe', { 'font-size': 12, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, 320, 66, 'Kerbe', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
   }
   kr(s, 170, 105, 100, 105, F, -10, -12);
   kr(s, 470, 105, 540, 105, F, 10, -12);

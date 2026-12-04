@@ -32,11 +32,13 @@ export function einpassen(svg: SVGSVGElement, o: { rand?: number; begrenzen?: bo
   if (svg.dataset.eingepasst) return true;
   const box = inhaltRahmen(svg);
   if (!box) return false;
-  const r = o.rand ?? RAND;
+  // Alte Zeichnungen in mm (core/draw/alt.ts) tragen data-massstab = Bildschirm-px pro Einheit beim 640er-Blatt.
+  const k = Number(svg.dataset.massstab ?? 1);
+  const r = o.rand ?? RAND / k;
   const w = box[2] - box[0] + 2 * r;
   const h = box[3] - box[1] + 2 * r;
   svg.setAttribute('viewBox', `${round(box[0] - r)} ${round(box[1] - r)} ${round(w)} ${round(h)}`);
-  if (o.begrenzen) svg.style.maxWidth = `${Math.round(w * 1.15)}px`;
+  if (o.begrenzen) svg.style.maxWidth = `${Math.round(w * 1.15 * k)}px`;
   svg.dataset.eingepasst = '1';
   return true;
 }

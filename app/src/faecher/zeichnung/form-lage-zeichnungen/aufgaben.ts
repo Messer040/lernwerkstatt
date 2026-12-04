@@ -33,23 +33,41 @@ const NAME: Record<string, string> = {
 };
 const komma = (x: number) => String(x).replace('.', ',');
 
-/** Zwei SVG übereinander in einem Bild (Blatt oben, Toleranzzone unten). */
-function stapel(a: SVGSVGElement, b: SVGSVGElement): SVGSVGElement {
-  const [, , wa, ha] = (a.getAttribute('viewBox') ?? '0 0 297 210').split(' ').map(Number);
-  const [, , wb, hb] = (b.getAttribute('viewBox') ?? '0 0 200 60').split(' ').map(Number);
-  const hb2 = (hb * wa) / wb;
-  const s = document.createElementNS(NS, 'svg') as SVGSVGElement;
-  s.setAttribute('viewBox', `0 0 ${wa} ${ha + hb2 + 4}`);
-  s.setAttribute('role', 'img');
-  s.setAttribute('aria-label', a.getAttribute('aria-label') ?? 'Zeichnung');
-  for (const [el, y, h] of [[a, 0, ha], [b, ha + 4, hb2]] as const) {
-    el.setAttribute('x', '0');
-    el.setAttribute('y', String(y));
-    el.setAttribute('width', String(wa));
-    el.setAttribute('height', String(h));
-    s.append(el);
+/** Schrift der alten Blätter am Handy grösser (Elias 04.12.: Blätter zu klein). Rahmen und Kästchen bleiben gleich. */
+const SCHRIFT_K = 1.3;
+function schriftGross(s: SVGSVGElement, k = SCHRIFT_K) {
+  for (const t of Array.from(s.querySelectorAll('text'))) {
+    const fs = Number(t.getAttribute('font-size') ?? 3.5);
+    // Ansichts- und Schnittbuchstaben (ab 5) sind schon gross genug und stehen eng an Linien.
+    if (fs > 0 && fs < 5) t.setAttribute('font-size', String(Math.round(fs * k * 100) / 100));
   }
-  return s;
+}
+
+/** Grösstes y aller Elemente (ohne Transformationen gerechnet, genügt für die Lage der Zone). */
+function unterkante(s: SVGSVGElement): number {
+  let y = 0;
+  for (const e of Array.from(s.querySelectorAll('*'))) {
+    if (e.closest('defs')) continue;
+    for (const at of ['y', 'y1', 'y2']) { const v = Number(e.getAttribute(at)); if (v) y = Math.max(y, v + (at === 'y' ? Number(e.getAttribute('height') ?? 0) : 0)); }
+    const cy = Number(e.getAttribute('cy')); if (cy) y = Math.max(y, cy + Number(e.getAttribute('r') ?? 0));
+    const pts = (e.getAttribute('points') ?? '').trim().split(/[\s,]+/).map(Number);
+    for (let i = 1; i < pts.length; i += 2) if (pts[i]) y = Math.max(y, pts[i]);
+  }
+  return y;
+}
+
+/** Blatt oben, Toleranzzone darunter, in einem Bild. Als Gruppen statt verschachtelter SVG,
+ *  damit einpassen() den echten Inhalt misst und zuschneidet. */
+function stapel(a: SVGSVGElement, b: SVGSVGElement): SVGSVGElement {
+  const [, , wa] = (a.getAttribute('viewBox') ?? '0 0 297 210').split(' ').map(Number);
+  const [, , wb, hb] = (b.getAttribute('viewBox') ?? '0 0 200 60').split(' ').map(Number);
+  const k = (wa * 0.8) / wb, y0 = unterkante(a) + 10;
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('transform', `translate(${wa * 0.1} ${y0}) scale(${k})`);
+  g.append(...Array.from(b.childNodes));
+  a.append(g);
+  a.setAttribute('viewBox', `0 0 ${wa} ${y0 + hb * k + 4}`);
+  return a;
 }
 
 /** Rahmen-Liste einer Zeichnung (für «Fehler finden»): einmal zeichnen und merken. */
@@ -85,8 +103,10 @@ function uebersetze(t: AltAufgabe, nr: number): Task {
     gen: () => ({ o: [...Array(12)].map(() => mische(6)) }),
     draw: () => {
       const s = t.draw();
+      schriftGross(s);
       if (!t.zone) return s;
       const z0 = t.zone();
+      schriftGross(z0, 1.6);
       return stapel(s, z0);
     },
     text: () => text,

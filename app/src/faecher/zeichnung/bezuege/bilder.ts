@@ -112,22 +112,23 @@ export function aufnahme321(o: { namen?: [string, string, string]; punkte?: bool
     const punkt = (q: [number, number, number], n: string) => {
       const [x, y] = iso(...q);
       s.append(el('circle', { cx: x, cy: y, r: 5, fill: C.M, stroke: '#fff', 'stroke-width': 1.2 }));
-      if (o.zahlen) txt(s, x + 7, y - 6, n, { 'font-size': 11, fill: C.M });
+      if (o.zahlen) txt(s, x + 7, y - 6, n, { 'font-size': 15, fill: C.M, 'font-weight': 600 });
     };
     punkt([10, 8, 0], `${nA}1`); punkt([50, 8, 0], `${nA}2`); punkt([30, 34, 0], `${nA}3`);
     punkt([12, 0, 11], `${nB}1`); punkt([48, 0, 11], `${nB}2`);
     punkt([0, 20, 11], `${nC}1`);
   }
   // Buchstaben der Ebenen
-  const box = (q: [number, number, number], n: string, t: string, anker: 'start' | 'middle' | 'end', dx: number, dy: number) => {
+  // Beschriftung zweizeilig unter dem Kästchen: so bleibt das Bild schmal und die Schrift am Handy gross
+  const box = (q: [number, number, number], n: string, t: string[], dx: number) => {
     const [x, y] = iso(...q);
-    s.append(el('rect', { x: x - 13, y: y - 13, width: 26, height: 26, fill: '#fff', stroke: C.INK, 'stroke-width': 1.3 }));
-    txt(s, x, y + 5.5, n, { 'text-anchor': 'middle', 'font-size': 16 });
-    txt(s, x + dx, y + dy, t, { 'text-anchor': anker, 'font-size': 12, fill: C.GRAU });
+    s.append(el('rect', { x: x - 15, y: y - 15, width: 30, height: 30, fill: '#fff', stroke: C.INK, 'stroke-width': 1.3 }));
+    txt(s, x, y + 6.5, n, { 'text-anchor': 'middle', 'font-size': 19 });
+    t.forEach((z, i) => txt(s, x + dx, y + 36 + i * 18, z, { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU }));
   };
-  box([80, 60, 0], nA, 'Auflage', 'middle', 0, 30);
-  box([92, 0, 30], nB, 'Anschlag hinten', 'middle', 0, 30); // unter dem Kästchen, sonst ragt der Text rechts aus dem Blatt
-  box([0, 72, 30], nC, 'Anschlag links', 'middle', 0, 30);
+  box([80, 60, 0], nA, ['Auflage'], 0);
+  box([92, 0, 30], nB, ['Anschlag', 'hinten'], 14);
+  box([0, 72, 30], nC, ['Anschlag', 'links'], -10);
   return s;
 }
 

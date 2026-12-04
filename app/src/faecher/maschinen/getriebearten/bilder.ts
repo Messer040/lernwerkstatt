@@ -66,7 +66,7 @@ function zeichne(s: SVGSVGElement, g: G, art: Art) {
     add(g, 'line', { x1: 50, y1: 140, x2: 19, y2: 109, stroke: C.GRAU, 'stroke-width': 0.6 });
     add(g, 'line', { x1: 50, y1: 140, x2: 81, y2: 171, stroke: C.GRAU, 'stroke-width': 0.6 });
     add(g, 'circle', { cx: 50, cy: 140, r: 2, fill: C.INK });
-    add(g, 'text', { x: 38, y: 156, 'font-size': 13, fill: C.INK }).textContent = 'S';
+    add(g, 'text', { x: 38, y: 156, 'font-size': 16, fill: C.INK }).textContent = 'S';
     lager(s, g, 50, 30, true); lager(s, g, 50, 72, true); lager(s, g, 115, 140); lager(s, g, 140, 140);
   }
   if (art === 'schraube') {
