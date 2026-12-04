@@ -260,6 +260,12 @@ export const ERKL: Record<string, ErklTexte> = {
     falle: 'Pfeilseite und Gegenseite verwechseln. a und z vertauschen: a ist die Höhe und kleiner als z.',
     test: 'Volllinie = Pfeilseite, Strichlinie = Gegenseite. z = a · √2. Unterbrochen: a ◺ n × l (e).',
   },
+  zahnraeder: {
+    lesen: ['Breite Volllinie: Kopfkreis und sichtbare Kanten; im Schnitt auch die Fusslinie.', 'Schmale Strichpunktlinie: Teilkreis (und Kette). Er ragt über den Umriss hinaus.', 'Schmale Strichlinie: verdeckter Kopf im Eingriff.', 'Schraffur: Radkörper im Schnitt. Die Zähne bleiben weiss.', 'Blaue Kreise mit Zahl: Angaben 1–7 wie im Tabellenbuch.'],
+    alltag: 'Wie zwei Velopneus, die aneinander abrollen: Sie berühren sich an einer Stelle. Beim Zahnrad sind das die Teilkreise.',
+    falle: 'Fusskreis in der Ansicht zeichnen oder die Zähne im Schnitt schraffieren.',
+    test: 'Kopfkreis breit, Teilkreis Strichpunkt, Fusskreis in der Ansicht weg. Im Eingriff berühren sich die Teilkreise.',
+  },
   gewinde: {
     lesen: [KANTE, 'Schmale Volllinie: Gewindegrund (aussen der Kern, innen der Aussendurchmesser).', 'Schmaler ¾-Kreis in der Seitenansicht: Gewindegrund. Die Fase fehlt dort.', 'Schraffur: geschnittenes Material, beim Innengewinde bis zur breiten Linie.'],
     alltag: 'Wie bei einem Glas mit Schraubdeckel: Was du anfassen kannst (die Spitzen der Gänge), ist breit. Was tiefer liegt (der Grund), ist schmal.',

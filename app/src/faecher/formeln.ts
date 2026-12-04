@@ -558,6 +558,12 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     mu4: ['Istmass = Stapel + Anzeige'],
     mr1: ['Δl = α · l · ΔT'],
   },
+  'zeichnung/zahnraeder': {
+    zd5: ['d_a = m · (z + 2)', 'd = m · z'],
+    zd21: ['a = m · (z_1 + z_2) : 2', 'Höchstmass = Nennmass + oberes Abmass'],
+    zd23: ['m = d_a : (z + 2)', 'a = m · (z_1 + z_2) : 2'],
+    zd26: [],
+  },
   'zeichnung/gewinde': {
     gw4: ['D_Kern ≈ d − P'],
     gw5: ['b ≥ 0,8 · d', 't₁ = b + e'],
