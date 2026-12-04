@@ -24,7 +24,7 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | B1 | Tabellenbilder Korrosion/Vergüten: Schrift grösser | erledigt 04.12. |
 | B2 | Knopfzeile am Handy überlappt (Tipp / Bild-Erklärung schliessen) | erledigt 04.12. |
 | B3 | Bilder am Handy: 108 Bilder mit Schrift unter 9 px, die schlimmsten zuerst | in Arbeit (04.12., 22:00) |
-| B4 | Form und Lage fz1–fz14: Blätter am Handy zu klein | offen |
+| B4 | Form und Lage fz1–fz14: Blätter am Handy zu klein | in Arbeit (04.12., 23:10) |
 | B5 | Antworten fz1–fz14 gleich lang | offen |
 | B6 | Kleine Beschriftungen: Schubkarre F_G, Parallelschaltung p20 | offen |
 
