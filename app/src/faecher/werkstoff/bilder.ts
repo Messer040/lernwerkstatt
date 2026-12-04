@@ -55,21 +55,21 @@ export function fec(o: FecOpt = {}) {
     s.append(el('polygon', { points: [...oben, ...unten].join(' '), fill: stark ? BAND_STARK : o.frage ? BAND_HELL : BAND, stroke: 'none' }));
     const ty = Y(d.base(d.tc) + (d.lo + d.hi) / 2) + 5;
     if (stark) txt(s, X(d.tc), ty, '?', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle' });
-    else if (!o.frage) txt(s, X(d.tc), d.base === gsk ? Y(d.base(d.tc) + d.hi) - 6 : ty, d.text, { 'font-size': 12.5, 'text-anchor': 'middle', fill: '#7a2e12' });
+    else if (!o.frage) txt(s, X(d.tc), d.base === gsk ? Y(d.base(d.tc) + d.hi) - 6 : ty, d.text, { 'font-size': 15.5, 'text-anchor': 'middle', fill: '#7a2e12' });
   }
   // Raster und Achsen
   for (let t = 500; t <= 1100; t += 100) {
     line(s, X(0), Y(t), X(1.4), Y(t), { stroke: '#e3e6ea' });
-    txt(s, X(0) - 8, Y(t) + 5, String(t), { 'font-size': 12, 'text-anchor': 'end', fill: C.GRAU });
+    txt(s, X(0) - 8, Y(t) + 5, String(t), { 'font-size': 15, 'text-anchor': 'end', fill: C.GRAU });
   }
   for (let c = 0; c <= 1.4001; c += 0.2) {
     line(s, X(c), Y(500), X(c), Y(500) + 5, { stroke: C.INK });
-    txt(s, X(c), Y(500) + 20, fmt(c, 1), { 'font-size': 12, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, X(c), Y(500) + 20, fmt(c, 1), { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
   }
   line(s, X(0), Y(500), X(1.4), Y(500), { stroke: C.INK });
   line(s, X(0), Y(500), X(0), Y(1150), { stroke: C.INK });
-  txt(s, X(0) - 8, Y(1150) + 4, '°C', { 'font-size': 12, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, X(0.7), Y(500) + 40, 'Kohlenstoffgehalt in %', { 'font-size': 13, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, X(0) - 8, Y(1150) + 4, '°C', { 'font-size': 15, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, X(0.7), Y(500) + 40, 'Kohlenstoffgehalt in %', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   // Linien GS, SE, PSK, GP
   const gs: string[] = [];
   for (let c = 0; c <= 0.8001; c += 0.05) gs.push(`${X(c).toFixed(1)},${Y(gsk(c)).toFixed(1)}`);
@@ -88,18 +88,18 @@ export function fec(o: FecOpt = {}) {
   txt(s, X(1.4) - 14, Y(865) - 8, 'E', { 'font-size': 14, 'font-weight': 700 });
   // Gefüge
   txt(s, X(1.05), Y(980), 'Austenit', { 'font-size': 14, 'text-anchor': 'middle' });
-  txt(s, X(0.35), Y(510), 'Ferrit + Perlit', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, X(0.8), Y(510), 'Perlit', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, X(1.15), Y(510), 'Perlit + Zementit', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, X(0.35), Y(510), 'Ferrit + Perlit', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, X(0.8), Y(510), 'Perlit', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, X(1.15), Y(510), 'Perlit + Zementit', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
   // Marker
   if (o.c !== undefined) {
     const c = o.c, th = haertetemp(c);
     line(s, X(c), Y(545), X(c), Y(o.zeigeH ? th : gsk(c)), { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
     s.append(el('circle', { cx: X(c), cy: Y(gsk(c)), r: 5, fill: C.L }));
-    txt(s, X(c) + 8, Y(560), `C = ${fmt(c, 2)} %`, { 'font-size': 13.5, fill: C.L, 'font-weight': 600 });
+    txt(s, X(c) + 8, Y(560), `C = ${fmt(c, 2)} %`, { 'font-size': 16.5, fill: C.L, 'font-weight': 600 });
     if (o.zeigeH) {
       s.append(el('circle', { cx: X(c), cy: Y(th), r: 5, fill: C.V }));
-      txt(s, X(c) + 8, Y(th) - 8, `${th} °C`, { 'font-size': 13.5, fill: C.V, 'font-weight': 600 });
+      txt(s, X(c) + 8, Y(th) - 8, `${th} °C`, { 'font-size': 16.5, fill: C.V, 'font-weight': 600 });
     }
   }
   return s;
@@ -115,7 +115,7 @@ const VERLAUF: Record<Verlauf, { titel: string; h: number; segs: Seg[] }> = {
     segs: [
       { name: 'Erwärmen', d: 'M70,250 C120,240 170,90 230,80', lx: 120, ly: 160, rot: -55 },
       { name: 'Halten', d: 'M230,80 L300,80', lx: 265, ly: 70 },
-      { name: 'Abschrecken', d: 'M300,80 L310,250', lx: 318, ly: 165 },
+      { name: 'Abschrecken', d: 'M300,80 L310,250', lx: 294, ly: 165, ende: true },
       { name: 'Anlassen', d: 'M310,250 C340,250 360,180 390,180 L470,180 C490,180 500,250 560,250', lx: 430, ly: 170 },
     ],
   },
@@ -124,7 +124,7 @@ const VERLAUF: Record<Verlauf, { titel: string; h: number; segs: Seg[] }> = {
     segs: [
       { name: 'Erwärmen', d: 'M70,250 C120,240 170,90 230,80', lx: 120, ly: 160, rot: -55 },
       { name: 'Halten', d: 'M230,80 L300,80', lx: 265, ly: 70 },
-      { name: 'Abschrecken', d: 'M300,80 L310,250', lx: 318, ly: 165 },
+      { name: 'Abschrecken', d: 'M300,80 L310,250', lx: 294, ly: 165, ende: true },
       { name: 'Anlassen', d: 'M310,250 C340,250 360,130 390,130 L470,130 C490,130 500,250 560,250', lx: 430, ly: 120 },
     ],
   },
@@ -168,10 +168,10 @@ export function verlauf(a: Verlauf, o: { frage?: string; ohneTitel?: boolean } =
   // Achsen
   line(s, 60, 260, 600, 260, { stroke: C.INK, 'marker-end': ref(s, 'D') });
   line(s, 60, 260, 60, 45, { stroke: C.INK, 'marker-end': ref(s, 'D') });
-  txt(s, 590, 282, 'Zeit', { 'font-size': 13, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 48, 150, 'Temperatur', { 'font-size': 13, 'text-anchor': 'middle', fill: C.GRAU, transform: 'rotate(-90 48 150)' });
+  txt(s, 590, 282, 'Zeit', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 48, 150, 'Temperatur', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU, transform: 'rotate(-90 48 150)' });
   line(s, 60, v.h, 590, v.h, { stroke: C.GRAU, 'stroke-dasharray': '10 4 2 4' });
-  txt(s, 590, v.h - 6, 'Härtetemperatur', { 'font-size': 12, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 590, v.h - 6, 'Härtetemperatur', { 'font-size': 15, 'text-anchor': 'end', fill: C.GRAU });
   // Fläche unter der Kurve
   const ganz = v.segs.map((x, i) => (i === 0 ? x.d : x.d.replace(/^M[\d.,]+\s*/, ' '))).join(' ');
   s.append(el('path', { d: `${ganz} L560,260 L70,260 Z`, fill: '#fbe3da', stroke: 'none' }));
@@ -179,7 +179,7 @@ export function verlauf(a: Verlauf, o: { frage?: string; ohneTitel?: boolean } =
     const rot = o.frage === g.name;
     s.append(el('path', { d: g.d, fill: 'none', stroke: rot ? C.F : ROT, 'stroke-width': rot ? 5 : 2.6 }));
     const t = rot ? '?' : g.name;
-    txt(s, g.lx, g.ly, t, { 'font-size': rot ? 20 : 12.5, 'font-weight': rot ? 700 : 400, fill: rot ? C.F : C.INK, ...(g.ende ? { 'text-anchor': 'end' } : {}), ...(g.rot && !rot ? { transform: `rotate(${g.rot} ${g.lx} ${g.ly})`, 'text-anchor': 'middle' } : {}) });
+    txt(s, g.lx, g.ly, t, { 'font-size': rot ? 20 : 15.5, 'font-weight': rot ? 700 : 400, fill: rot ? C.F : C.INK, ...(g.ende ? { 'text-anchor': 'end' } : {}), ...(g.rot && !rot ? { transform: `rotate(${g.rot} ${g.lx} ${g.ly})`, 'text-anchor': 'middle' } : {}) });
   }
   return s;
 }
@@ -219,8 +219,8 @@ export function gefuege(o: { frage?: boolean } = {}) {
   koerner(s, 420, 45, 180, 11, 3);
   line(s, 240, 135, 400, 135, { stroke: C.V, 'stroke-width': 6, 'marker-end': ref(s, 'V') });
   txt(s, 320, 115, o.frage ? '?' : 'Normalglühen', { 'font-size': o.frage ? 22 : 14, 'font-weight': 700, 'text-anchor': 'middle', fill: C.V });
-  txt(s, 320, 165, 'über GSK, dann', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, 320, 182, 'langsam abkühlen', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, 165, 'über GSK, dann', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, 182, 'langsam abkühlen', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
   return s;
 }
 
@@ -254,12 +254,12 @@ export function verzug(phase: 1 | 2) {
   // Beschriftung rechts
   const lbl = (y: number, x0: number, y0: number, t: string) => {
     line(s, x0, y0, 400, y - 5, { stroke: C.GRAU });
-    txt(s, 405, y, t, { 'font-size': 13.5 });
+    txt(s, 405, y, t, { 'font-size': 16.5 });
   };
   lbl(70, cx + 80, cy - 70, 'Randzone (schon kalt)');
   lbl(150, cx + rk - 10, cy, phase === 1 ? 'Kern (noch heiss)' : 'Kern (kühlt jetzt ab)');
   lbl(230, cx - 95, cy + 58, 'Härterisse');
-  txt(s, 405, 270, 'Pfeile: wer schrumpfen will', { 'font-size': 12, fill: C.F });
+  txt(s, 405, 270, 'Pfeile: wer schrumpfen will', { 'font-size': 15, fill: C.F });
   return s;
 }
 
@@ -275,19 +275,19 @@ export function schaubild(st: Stahl, o: { t?: number } = {}) {
   const schritt = k.max > 1000 ? 200 : 100;
   for (let v = 0; v <= k.max; v += schritt) {
     line(s, X(450), Y(v), X(700), Y(v), { stroke: '#e3e6ea' });
-    txt(s, X(450) - 8, Y(v) + 4, String(v), { 'font-size': 11.5, 'text-anchor': 'end', fill: C.GRAU });
+    txt(s, X(450) - 8, Y(v) + 4, String(v), { 'font-size': 14.5, 'text-anchor': 'end', fill: C.GRAU });
   }
   for (let t = 450; t <= 700; t += 50) {
     line(s, X(t), Y(0), X(t), Y(k.max), { stroke: '#e3e6ea' });
-    txt(s, X(t), Y(0) + 18, String(t), { 'font-size': 11.5, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, X(t), Y(0) + 18, String(t), { 'font-size': 14.5, 'text-anchor': 'middle', fill: C.GRAU });
   }
-  for (let a = 0; a <= 30; a += 10) txt(s, X(700) + 8, YA(a) + 4, String(a), { 'font-size': 11.5, fill: C.V });
+  for (let a = 0; a <= 30; a += 10) txt(s, X(700) + 8, YA(a) + 4, String(a), { 'font-size': 14.5, fill: C.V });
   line(s, X(450), Y(0), X(700), Y(0), { stroke: C.INK });
   line(s, X(450), Y(0), X(450), Y(k.max), { stroke: C.INK });
   line(s, X(700), Y(0), X(700), YA(30), { stroke: C.V });
-  txt(s, X(450) - 8, Y(k.max) - 10, 'N/mm²', { 'font-size': 11.5, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, X(700) + 8, YA(30) - 10, 'A in %', { 'font-size': 11.5, fill: C.V });
-  txt(s, X(575), Y(0) + 38, 'Anlasstemperatur in °C', { 'font-size': 12.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, X(450) - 8, Y(k.max) - 10, 'N/mm²', { 'font-size': 14.5, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, X(700) + 8, YA(30) - 10, 'A in %', { 'font-size': 14.5, fill: C.V });
+  txt(s, X(575), Y(0) + 38, 'Anlasstemperatur in °C', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
   line(s, X(450), Y(k.rm[0]), X(700), Y(k.rm[1]), { stroke: C.F, 'stroke-width': 2.6 });
   line(s, X(450), Y(k.re[0]), X(700), Y(k.re[1]), { stroke: C.F, 'stroke-width': 2.6, 'stroke-dasharray': '10 6' });
   line(s, X(450), YA(k.a[0]), X(700), YA(k.a[1]), { stroke: C.V, 'stroke-width': 2.6, 'stroke-dasharray': '12 4 2 4' });
@@ -296,7 +296,7 @@ export function schaubild(st: Stahl, o: { t?: number } = {}) {
   txt(s, X(575), YA((k.a[0] + k.a[1]) / 2) + 20, 'A', { 'font-size': 14, fill: C.V, 'font-weight': 600 });
   if (o.t !== undefined) {
     line(s, X(o.t), Y(0), X(o.t), Y(k.max), { stroke: C.L, 'stroke-width': 2 });
-    txt(s, X(o.t) + 5, Y(0) - 6, `${o.t} °C`, { 'font-size': 12.5, fill: C.L, 'font-weight': 600 });
+    txt(s, X(o.t) + 5, Y(0) - 6, `${o.t} °C`, { 'font-size': 15.5, fill: C.L, 'font-weight': 600 });
     // kleine Punkte auf den Kurven
     for (const [v, y] of [[wert(st, 'rm', o.t), Y], [wert(st, 're', o.t), Y]] as const) s.append(el('circle', { cx: X(o.t), cy: y(v), r: 3.5, fill: C.L }));
     s.append(el('circle', { cx: X(o.t), cy: YA(wert(st, 'a', o.t)), r: 3.5, fill: C.L }));
@@ -355,7 +355,7 @@ export function flamm() {
   line(s, 360, 105, 360, 80, { stroke: '#a68512', 'stroke-width': 3 });
   // Vorschub
   line(s, 420, 135, 520, 135, { stroke: C.V, 'stroke-width': 4, 'marker-end': ref(s, 'V') });
-  txt(s, 470, 122, 'Vorschub', { 'font-size': 13, 'text-anchor': 'middle', fill: C.V });
+  txt(s, 470, 122, 'Vorschub', { 'font-size': 16, 'text-anchor': 'middle', fill: C.V });
   // Nummern
   const nr = (n: number, x: number, y: number, px: number, py: number) => {
     line(s, x, y, px, py, { stroke: C.INK });

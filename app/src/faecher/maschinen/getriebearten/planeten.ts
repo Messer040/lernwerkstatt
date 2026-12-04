@@ -73,11 +73,11 @@ export function planet(o: { fest?: Teil | null; an?: Teil[]; dreh?: Partial<Reco
   if (o.legende !== false) {
     const leg = (y: number, f: string, r: string, t: string) => {
       s.append(el('rect', { x: 14, y: y - 12, width: 16, height: 16, fill: f, stroke: r }));
-      txt(s, 36, y + 1, t, { 'font-size': 13, fill: C.GRAU });
+      txt(s, 36, y + 1, t, { 'font-size': 16, fill: C.GRAU });
     };
     leg(330, FEST, FEST_R, 'fest');
     leg(352, AN, AN_R, 'angetrieben');
-    txt(s, 626, 366, 'orange: Drehsinn', { 'font-size': 13, fill: C.V, 'text-anchor': 'end' });
+    txt(s, 626, 366, 'orange: Drehsinn', { 'font-size': 16, fill: C.V, 'text-anchor': 'end' });
   }
   return s;
 }
@@ -116,13 +116,13 @@ export function differential(o: { titel?: string; namen?: boolean } = {}): S {
   if (o.namen !== false) {
     const lab = (x: number, y: number, t: string, zx: number, zy: number, a: 'start' | 'end' = 'start') => {
       s.append(el('line', { x1: a === 'start' ? x - 4 : x + 4, y1: y - 4, x2: zx, y2: zy, stroke: C.INK, 'stroke-width': 1 }));
-      txt(s, x, y, t, { 'font-size': 14, 'text-anchor': a });
+      txt(s, x, y, t, { 'font-size': 16, 'text-anchor': a });
     };
     lab(30, 120, 'Antrieb', 120, cy - 14, 'start');
     lab(420, 40, 'Abtrieb 1 (Rad links)', cx + 13, 50);
     lab(420, 350, 'Abtrieb 2 (Rad rechts)', cx + 13, 330);
     lab(492, 120, 'Käfig mit', 452, cy - 60);
-    txt(s, 492, 138, 'Ausgleichsrädern', { 'font-size': 14 });
+    txt(s, 492, 138, 'Ausgleichsrädern', { 'font-size': 16 });
     lab(150, 300, 'Tellerrad', 300, cy + 62, 'end');
     lab(150, 250, 'Antriebskegelrad', 216, cy + 40, 'end');
   }
