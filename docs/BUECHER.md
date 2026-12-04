@@ -24,31 +24,31 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 
 | Nr. | Paket | Quelle | Ordner (`app/src/faecher/…`) | nach | Status |
 |---|---|---|---|---|---|
-| B1 | **Fach «Mathematik» anlegen** (Eintrag in `faecher/index.ts`, Karteikarten, Wissen) + Kapitel «Formeln umstellen, Grössen, Einheiten» | RB S. 24–34, Prüfung QN Gleichungen | `mathe/formeln` | – | offen |
-| B2 | Neues Kapitel «Zeichnungsgrundlagen»: Papierformate, Massstäbe, Linienarten und -breiten, Normschrift, Schriftfeld, Normzahlen | TB S. 64–69, NA S. 8–30 und 39–44, 85–86; Prüfung Klausur 1 Zeichnungstechnik ohne Unterlagen | `zeichnung/grundlagen` | – | offen |
-| B3 | Neues Kapitel «Kegel»: Kegelverhältnis C, Kegelwinkel, Einstellwinkel, Morse- und Steilkegel, Kegelprüfung | FK S. 70; Prüfung Klausur 1 MT Kegel | `maschinen/kegel` | – | offen |
-| B4 | Mathe: Pythagoras | RB S. 35–37; Prüfung QN Pythagoras | `mathe/pythagoras` | B1 | offen |
-| B5 | Mathe: Winkelfunktionen (rechtwinklig, Sinus- und Kosinussatz) | RB S. 38–43; Prüfung QN Winkelfunktionen | `mathe/winkelfunktionen` | B1 | offen |
-| B6 | Neues Kapitel «Pressverband und Nieten»: Übermass, Fügetemperatur, Längenausdehnung, Nietarten | TB S. 51 (Längenänderung), NA S. 95–125 (Passungen); Prüfung Klausur 1 MT Niet- und Pressverbindung | `maschinen/pressverband` | – | offen |
-| B7 | Mathe: Flächen und Verschnitt | RB S. 48–53, TB S. 22–24; Prüfung QN Flächen, Volumen | `mathe/flaechen` | B1 | offen |
-| B8 | Mathe: Volumen, Masse, Gewichtskraft, Volumen beim Umformen | RB S. 54–60, TB S. 25–27 | `mathe/volumen` | B1 | offen |
-| B9 | Mathe: Schluss-, Prozent-, Zeit- und Winkelrechnung, Koordinaten | RB S. 19–23; Prüfung QN Koordinaten, Zeit- und Winkelberechnungen | `mathe/allgemein` | B1 | offen |
-| B10 | Neues Kapitel «Ansichten und Schnitte»: Projektionsmethoden, Ansichten, Schnittarten, Schraffuren | TB S. 70–76, NA S. 45–54 | `zeichnung/ansichten` | – | offen |
-| B11 | Abgleich Messen und Prüfen: Grundbegriffe, Messabweichungen, Prüfmittel, Koordinatenmessgerät | FK S. 13–42 | `zeichnung/messen` | – | offen |
-| B12 | Abgleich Toleranzen und Passungen: ISO-Toleranzsystem, Passungsauswahl, Allgemeintoleranzen | NA S. 95–125, FK S. 47–54, TB S. 81–82 | `zeichnung/passungen` | – | offen |
-| B13 | Abgleich Physik-Formelkarten: Bewegungen, Kräfte, Drehmoment, Arbeit, einfache Maschinen, Leistung, Reibung (Formelzeichen und Namen wie TB) | TB S. 30–38 | `physik/` (nur bestehende Kapitel) | – | offen |
-| B14 | Abgleich Festigkeitslehre: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion, Sicherheit | TB S. 41–49 | `werkstoff/festigkeit`, `werkstoff/beanspruchung` | – | offen |
-| B15 | Abgleich Elektro: Ohmsches Gesetz, Leiterwiderstand, Stromdichte, Schaltungen, Leistung | TB S. 53–56 | `elektro/` | – | offen |
-| B16 | Abgleich Oberflächen: Rauheit, Kenngrössen, Angaben in Zeichnungen | NA S. 87–94, FK S. 43–46, TB S. 98 nicht lesbar | `zeichnung/oberflaeche` | – | offen |
-| B17 | Mathe: Längen, Teilung, Kreisumfang, gestreckte Länge | RB S. 44–47, TB S. 20–21 | `mathe/laengen` | B1 | offen |
-| B18 | Abgleich Bemassung: Masslinien, Bemassungsregeln, Massarten, Zeichnungsvereinfachung | NA S. 55–81, TB S. 77–84 | `zeichnung/bemassung` | A7 (PLAN.md) | offen |
-| B19 | Abgleich ISO GPS und Form- und Lageprüfung | NA S. 31–38, FK S. 55–69 | `zeichnung/gps-grundsaetze`, `zeichnung/geometrische-tolerierung` | – | offen |
-| B20 | Abgleich Gewinde darstellen und bemassen | NA S. 82–84 | `zeichnung/gewinde` | – | offen |
-| B21 | Mathe: Grundrechnen, Brüche, Potenzen, Wurzeln, Zahlensysteme | RB S. 9–18 | `mathe/grundrechnen` | B1 | offen |
-| B22 | Neues Kapitel «Druck und Hydraulik» (5. Sem.): Druck, Kolbenkraft, hydraulische Presse, Durchfluss | TB S. 39–40 | `physik/druck` | – | offen |
-| B23 | Neues Kapitel «Wärme» (5. Sem.): Längenänderung, Wärmemenge, Schwindung | TB S. 51–52 | `physik/waerme` | – | offen |
-| B24 | Neues Kapitel «Qualitätsmanagement» (Wissen und Begriffe, wenig Rechnen) | FK S. 72–92 | `zeichnung/qualitaet` | – | offen |
-| B25 | Mathe: Diagramme und Funktionen | RB S. 61–62, TB S. 58–59 | `mathe/diagramme` | B1 | offen |
+| P1 | **Fach «Mathematik» anlegen** (Eintrag in `faecher/index.ts`, Karteikarten, Wissen) + Kapitel «Formeln umstellen, Grössen, Einheiten» | RB S. 24–34, Prüfung QN Gleichungen | `mathe/formeln` | – | offen |
+| P2 | Neues Kapitel «Zeichnungsgrundlagen»: Papierformate, Massstäbe, Linienarten und -breiten, Normschrift, Schriftfeld, Normzahlen | TB S. 64–69, NA S. 8–30 und 39–44, 85–86; Prüfung Klausur 1 Zeichnungstechnik ohne Unterlagen | `zeichnung/grundlagen` | – | offen |
+| P3 | Neues Kapitel «Kegel»: Kegelverhältnis C, Kegelwinkel, Einstellwinkel, Morse- und Steilkegel, Kegelprüfung | FK S. 70; Prüfung Klausur 1 MT Kegel | `maschinen/kegel` | – | offen |
+| P4 | Mathe: Pythagoras | RB S. 35–37; Prüfung QN Pythagoras | `mathe/pythagoras` | P1 | offen |
+| P5 | Mathe: Winkelfunktionen (rechtwinklig, Sinus- und Kosinussatz) | RB S. 38–43; Prüfung QN Winkelfunktionen | `mathe/winkelfunktionen` | P1 | offen |
+| P6 | Neues Kapitel «Pressverband und Nieten»: Übermass, Fügetemperatur, Längenausdehnung, Nietarten | TB S. 51 (Längenänderung), NA S. 95–125 (Passungen); Prüfung Klausur 1 MT Niet- und Pressverbindung | `maschinen/pressverband` | – | offen |
+| P7 | Mathe: Flächen und Verschnitt | RB S. 48–53, TB S. 22–24; Prüfung QN Flächen, Volumen | `mathe/flaechen` | P1 | offen |
+| P8 | Mathe: Volumen, Masse, Gewichtskraft, Volumen beim Umformen | RB S. 54–60, TB S. 25–27 | `mathe/volumen` | P1 | offen |
+| P9 | Mathe: Schluss-, Prozent-, Zeit- und Winkelrechnung, Koordinaten | RB S. 19–23; Prüfung QN Koordinaten, Zeit- und Winkelberechnungen | `mathe/allgemein` | P1 | offen |
+| P10 | Neues Kapitel «Ansichten und Schnitte»: Projektionsmethoden, Ansichten, Schnittarten, Schraffuren | TB S. 70–76, NA S. 45–54 | `zeichnung/ansichten` | – | offen |
+| P11 | Abgleich Messen und Prüfen: Grundbegriffe, Messabweichungen, Prüfmittel, Koordinatenmessgerät | FK S. 13–42 | `zeichnung/messen` | – | offen |
+| P12 | Abgleich Toleranzen und Passungen: ISO-Toleranzsystem, Passungsauswahl, Allgemeintoleranzen | NA S. 95–125, FK S. 47–54, TB S. 81–82 | `zeichnung/passungen` | – | offen |
+| P13 | Abgleich Physik-Formelkarten: Bewegungen, Kräfte, Drehmoment, Arbeit, einfache Maschinen, Leistung, Reibung (Formelzeichen und Namen wie TB) | TB S. 30–38 | `physik/` (nur bestehende Kapitel) | – | offen |
+| P14 | Abgleich Festigkeitslehre: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion, Sicherheit | TB S. 41–49 | `werkstoff/festigkeit`, `werkstoff/beanspruchung` | – | offen |
+| P15 | Abgleich Elektro: Ohmsches Gesetz, Leiterwiderstand, Stromdichte, Schaltungen, Leistung | TB S. 53–56 | `elektro/` | – | offen |
+| P16 | Abgleich Oberflächen: Rauheit, Kenngrössen, Angaben in Zeichnungen | NA S. 87–94, FK S. 43–46, TB S. 98 nicht lesbar | `zeichnung/oberflaeche` | – | offen |
+| P17 | Mathe: Längen, Teilung, Kreisumfang, gestreckte Länge | RB S. 44–47, TB S. 20–21 | `mathe/laengen` | P1 | offen |
+| P18 | Abgleich Bemassung: Masslinien, Bemassungsregeln, Massarten, Zeichnungsvereinfachung | NA S. 55–81, TB S. 77–84 | `zeichnung/bemassung` | A7 (PLAN.md) | offen |
+| P19 | Abgleich ISO GPS und Form- und Lageprüfung | NA S. 31–38, FK S. 55–69 | `zeichnung/gps-grundsaetze`, `zeichnung/geometrische-tolerierung` | – | offen |
+| P20 | Abgleich Gewinde darstellen und bemassen | NA S. 82–84 | `zeichnung/gewinde` | – | offen |
+| P21 | Mathe: Grundrechnen, Brüche, Potenzen, Wurzeln, Zahlensysteme | RB S. 9–18 | `mathe/grundrechnen` | P1 | offen |
+| P22 | Neues Kapitel «Druck und Hydraulik» (5. Sem.): Druck, Kolbenkraft, hydraulische Presse, Durchfluss | TB S. 39–40 | `physik/druck` | – | offen |
+| P23 | Neues Kapitel «Wärme» (5. Sem.): Längenänderung, Wärmemenge, Schwindung | TB S. 51–52 | `physik/waerme` | – | offen |
+| P24 | Neues Kapitel «Qualitätsmanagement» (Wissen und Begriffe, wenig Rechnen) | FK S. 72–92 | `zeichnung/qualitaet` | – | offen |
+| P25 | Mathe: Diagramme und Funktionen | RB S. 61–62, TB S. 58–59 | `mathe/diagramme` | P1 | offen |
 
 ## Rechenbuch Metall: jetzt ganz lesbar (04.12.)
 Elias hat das ganze RB hochgeladen (S. 1–333, Seiten genau, Text in `unterlagen/buecher/rechenbuch-metall/text/`). Inhaltsverzeichnis mit allen Abschnitten: `INHALT.md` dort. Neue Pakete für RB ab S. 63 (Physik, Toleranzen, Maschinenelemente, Fertigung) können jetzt eingetragen werden.
