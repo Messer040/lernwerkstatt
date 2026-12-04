@@ -215,7 +215,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
   - S. 61 Galvanische Elemente: Spannungsreihe (U0 aus zwei Potenzialen), Primär/Sekundär/Brennstoffzelle als Auswahlfragen.
   - Seite 60 (Schaltung von Spannungsquellen) fehlt in der Sendung. Bei Elias nachfragen.
 - [ ] **Wissen Elektro: eigene Bilder** (M, 01.12.): Die Einträge verweisen noch auf kein Bild. Für Masche, Knoten, gemischte Schaltung (3 Schritte), Spannungsteiler, Brücke, Spannungs-/Stromfehlerschaltung, Ersatzschaltbild Quelle und U-I-Kennlinie eigene SVG zeichnen und anzeigen (siehe «Wissen: Bilder anzeigen»).
-- [ ] **Bild `parallel`: Lampenwert nahe am Namen** (S, 01.12.): Bei p20 steht «12 V / 0,1 A» knapp über «E1». Wert links oder Name rechts versetzen.
+- [x] 04.12.2026: **Bild `parallel`: Lampenwert nahe am Namen** (Wert steht jetzt links über der Leitung) (S, 01.12.): Bei p20 steht «12 V / 0,1 A» knapp über «E1». Wert links oder Name rechts versetzen.
 - [x] **Prüfungssimulation Elektro** (M, 01.12., erledigt 03.12.: über die Prüfungssimulation (Fach Elektrotechnik)): Gemischt aus Reihe, Parallel, Masche, Relais, ohne Tipps, Note pro Thema. Erst nach dem Kapitel Relais.
 
 ## Mittel
@@ -241,7 +241,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Design: Formelkarte auf der Aufgabenseite am Handy** (S, neu): Sie steht unter der Aufgabe und ist zugeklappt. Besser wäre ein Knopf «Formeln» oben, der sie als Blatt öffnet.
 - [ ] **Design: Inspector-Warnung «rainbow-chart»** (–, bewusst): Die Bauteilbilder nutzen 5 feste Farben (Kraft, Länge, Moment, Resultierende, Energie). Das ist der Farbcode des Trainers und bleibt.
 
-- [ ] **Schubkarre: Label F_G liegt auf der Kiste** (S, neu, Bild `schubkarre`): lesbar, aber Label besser rechts neben den Pfeil ausserhalb der Kiste.
+- [x] 04.12.2026: **Schubkarre: Label F_G liegt auf der Kiste** (jetzt rechts neben der Kiste) (S, neu, Bild `schubkarre`): lesbar, aber Label besser rechts neben den Pfeil ausserhalb der Kiste.
 - [ ] **Formelkarte als eigene Seite** (S, neu): heute nur aufklappbar im Kapitel. Zusätzlich eine Seite mit allen Formeln eines Fachs.
 - [ ] **CI-Prüfung «neu/ aktuell»** (S, neu): Der Workflow vergleicht den Build mit `neu/`. Falls das wegen anderer Hashes einmal falsch Alarm schlägt, Schritt entfernen und stattdessen per Action bauen und veröffentlichen.
 - [ ] **Aufräumen im Repo-Ordner** (S, alt): `full.png`, `m_bau.png`, `m_wahl.png` liegen ungetrackt im Hauptordner. Löschen oder nach `docs/` verschieben.

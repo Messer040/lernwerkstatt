@@ -77,7 +77,7 @@ export function schubkarre(p: { m: number; l1: number; l2: number }) {
   s.append(el('rect', { x: xH - 4, y: y - 13, width: 26, height: 26, rx: 6, fill: '#444' }));
   bolzen(s, x0, y);
   txt(s, x0 - 52, y + 6, 'D', { 'font-weight': 600 });
-  kraft(s, xL, y - 40, xL, y + 26, 'F_G = ?', xL + 10, y - 25);
+  kraft(s, xL, y - 40, xL, y + 26, 'F_G = ?', xL + 74, y - 22);
   txt(s, xL + 12, y - 70, `m = ${p.m} kg`, { 'font-size': 14 });
   kraft(s, xH, y + 85, xH, y + 12, 'F = ?', xH + 12, y + 70);
   massH(s, x0, xL, y - 100, `l_1 = ${p.l1}`, y - 35, y - 64);

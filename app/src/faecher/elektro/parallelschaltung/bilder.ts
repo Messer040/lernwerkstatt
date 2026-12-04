@@ -30,7 +30,8 @@ function bauteil(s: SVGSVGElement, y: number, z: Zweig) {
     line(s, XM + 16, y, XB, y, draht);
     txt(s, XM + 20, y - 9, z.name, { 'font-size': 13, 'font-weight': 600 });
     if (typ === 'offen') txt(s, XM - 18, y - 7, 'durchgebrannt', { 'text-anchor': 'end', 'font-size': 12, fill: C.GRAU });
-    else if (z.wert) txt(s, XM, y - 22, z.wert, { 'text-anchor': 'middle', 'font-size': 13 });
+    // Wert links über der Leitung, damit er nicht am Namen klebt
+    else if (z.wert) txt(s, XM - 18, y - 7, z.wert, { 'text-anchor': 'end', 'font-size': 13 });
     return;
   }
   const w = Math.max(60, z.name.length * 8 + 18);
