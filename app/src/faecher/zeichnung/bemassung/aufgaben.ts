@@ -573,4 +573,191 @@ const b16 = task<O & { a: number; b: number; t: number; R: number }>({
   },
 });
 
-export const AUFGABEN: Task[] = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16] as Task[];
+// =====================================================================
+// Konturpunkte (Übergangspunkte für die Konturerstellung, z. B. CNC oder CAD)
+// =====================================================================
+
+const f2 = (v: number) => fmt(v, 2);
+
+const b17 = task<{ B: number; H: number; c: number }>({
+  id: 'bm17', karte: 'rechnen', stufe: 1, familie: 'rechnen', title: 'Konturpunkte an der Fase',
+  gen: () => ({ B: pick([60, 70, 80, 90]), H: pick([40, 45, 50, 55]), c: pick([5, 6, 8, 10]) }),
+  draw: (p) => B.konturEcke(p.B, p.H, { fase: p.c }, [
+    { n: 'P1', x: p.B - p.c, y: p.H, tab: ['?', '?'] }, { n: 'P2', x: p.B, y: p.H - p.c, tab: ['?', '?'] }]),
+  loesungsbild: (p) => B.konturEcke(p.B, p.H, { fase: p.c }, [
+    { n: 'P1', x: p.B - p.c, y: p.H, tab: [String(p.B - p.c), String(p.H)] }, { n: 'P2', x: p.B, y: p.H - p.c, tab: [String(p.B), String(p.H - p.c)] }], { hilfe: true }),
+  text: (p) => `Die Platte ${p.B} × ${p.H} hat oben rechts eine Fase ${p.c} × 45°. Der Nullpunkt liegt unten links. Für das CNC-Programm brauchst du die beiden Konturpunkte P1 (Anfang der Fase oben) und P2 (Ende der Fase rechts).`,
+  asks: (p) => [
+    { k: 'a) P1: X', unit: 'mm', v: p.B - p.c, tol: 0.001 },
+    { k: 'b) P1: Y', unit: 'mm', v: p.H, tol: 0.001 },
+    { k: 'c) P2: X', unit: 'mm', v: p.B, tol: 0.001 },
+    { k: 'd) P2: Y', unit: 'mm', v: p.H - p.c, tol: 0.001 },
+  ],
+  fehler: (p) => [
+    { ask: 0, v: p.c, msg: 'Die Fase liegt rechts. X zählt vom Nullpunkt links: B − c.' },
+    { ask: 0, v: p.B, msg: 'Das ist die Ecke ohne Fase. Die Fase nimmt c weg: B − c.' },
+    { ask: 3, v: p.H, msg: 'Das ist die Ecke ohne Fase. Die Fase nimmt c weg: H − c.' },
+  ],
+  tipps: (p) => [
+    'Bei 45° ist die Fase in X und in Y gleich lang: c.',
+    `P1 liegt auf der Oberkante, also Y = ${p.H}. Von der rechten Kante geht man c nach links.`,
+    'P1 = (B − c / H). P2 = (B / H − c).',
+  ],
+  loesung: (p) => [
+    'X<sub>1</sub> = B − c',
+    `P1: X = ${p.B} − ${p.c} = ${p.B - p.c} mm, Y = H = ${p.H} mm.`,
+    `P2: X = B = ${p.B} mm, Y = ${p.H} − ${p.c} = ${p.H - p.c} mm.`,
+    'Kontrolle: Von P1 nach P2 geht es c nach rechts und c nach unten. Das passt zu 45°.',
+  ],
+});
+
+const b18 = task<{ B: number; H: number; R: number }>({
+  id: 'bm18', karte: 'rechnen', stufe: 2, familie: 'rechnen', title: 'Übergangspunkte am Radius',
+  gen: () => ({ B: pick([60, 70, 80, 90]), H: pick([40, 45, 50, 55]), R: pick([8, 10, 12, 15]) }),
+  draw: (p) => B.konturEcke(p.B, p.H, { R: p.R }, [
+    { n: 'P1', x: p.B - p.R, y: p.H, tab: ['?', '?'] }, { n: 'P2', x: p.B, y: p.H - p.R, tab: ['?', '?'] }]),
+  loesungsbild: (p) => B.konturEcke(p.B, p.H, { R: p.R }, [
+    { n: 'P1', x: p.B - p.R, y: p.H, tab: [String(p.B - p.R), String(p.H)] }, { n: 'P2', x: p.B, y: p.H - p.R, tab: [String(p.B), String(p.H - p.R)] },
+    { n: 'M', x: p.B - p.R, y: p.H - p.R, tab: [String(p.B - p.R), String(p.H - p.R)] }], { mitte: true, hilfe: true }),
+  text: (p) => `Die Platte ${p.B} × ${p.H} hat oben rechts eine Rundung R${p.R}. Nullpunkt unten links. Gesucht sind der Mittelpunkt M des Radius und die Übergangspunkte P1 (Gerade oben geht in den Bogen über) und P2 (Bogen geht in die Gerade rechts über).`,
+  asks: (p) => [
+    { k: 'a) M: X', unit: 'mm', v: p.B - p.R, tol: 0.001 },
+    { k: 'b) M: Y', unit: 'mm', v: p.H - p.R, tol: 0.001 },
+    { k: 'c) P1: X', unit: 'mm', v: p.B - p.R, tol: 0.001 },
+    { k: 'd) P2: Y', unit: 'mm', v: p.H - p.R, tol: 0.001 },
+  ],
+  fehler: (p) => [
+    { ask: 0, v: p.B, msg: 'Der Mittelpunkt liegt nicht auf der Kante. Er liegt R von beiden Kanten entfernt.' },
+    { ask: 2, v: p.B - p.R * Math.SQRT1_2, msg: 'Der Übergangspunkt liegt genau über dem Mittelpunkt, nicht auf der Schräge.' },
+    { ask: 3, v: p.H, msg: 'Das wäre die scharfe Ecke. Der Bogen beginnt R tiefer.' },
+  ],
+  tipps: () => [
+    'Der Bogen berührt beide Kanten. Der Mittelpunkt liegt darum R von jeder Kante entfernt.',
+    'M = (B − R / H − R).',
+    'Die Übergangspunkte liegen senkrecht über und waagrecht neben M: P1 hat das X von M, P2 das Y von M.',
+  ],
+  loesung: (p) => [
+    'X<sub>M</sub> = B − R',
+    `M: X = ${p.B} − ${p.R} = ${p.B - p.R} mm, Y = ${p.H} − ${p.R} = ${p.H - p.R} mm.`,
+    `P1 = (${p.B - p.R} / ${p.H}): gleiches X wie M, auf der Oberkante.`,
+    `P2 = (${p.B} / ${p.H - p.R}): gleiches Y wie M, auf der rechten Kante.`,
+    'Merke: Am Übergangspunkt steht der Radius senkrecht auf der Geraden. So geht die Kontur ohne Knick weiter (tangential).',
+  ],
+});
+
+const b19 = task<O & { B: number; H: number; R: number }>({
+  id: 'bm19', karte: 'rechnen', stufe: 2, familie: 'umgekehrt', title: 'Umgekehrt: Radius aus der Punktetabelle',
+  gen: () => ({ o: reihen(), B: pick([64, 72, 85, 96]), H: pick([42, 48, 56]), R: pick([6, 9, 12, 14]) }),
+  draw: (p) => B.konturEcke(p.B, p.H, { R: p.R }, [
+    { n: 'P1', x: p.B - p.R, y: p.H, tab: [String(p.B - p.R), String(p.H)] }, { n: 'P2', x: p.B, y: p.H - p.R, tab: [String(p.B), String(p.H - p.R)] }], { ohneR: true }),
+  loesungsbild: (p) => B.konturEcke(p.B, p.H, { R: p.R }, [
+    { n: 'P1', x: p.B - p.R, y: p.H, tab: [String(p.B - p.R), String(p.H)] }, { n: 'P2', x: p.B, y: p.H - p.R, tab: [String(p.B), String(p.H - p.R)] },
+    { n: 'M', x: p.B - p.R, y: p.H - p.R, tab: [String(p.B - p.R), String(p.H - p.R)] }], { mitte: true, hilfe: true }),
+  text: (p) => `In der Zeichnung fehlt das Radiusmass. Die Punktetabelle gibt P1 = (${p.B - p.R} / ${p.H}) und P2 = (${p.B} / ${p.H - p.R}). P1 und P2 sind die Übergangspunkte des Bogens. Bestimme R und den Mittelpunkt M.`,
+  asks: (p) => [
+    { k: 'a) Radius R', unit: 'mm', v: p.R, tol: 0.001 },
+    { k: 'b) M: X', unit: 'mm', v: p.B - p.R, tol: 0.001 },
+    { k: 'c) M: Y', unit: 'mm', v: p.H - p.R, tol: 0.001 },
+    wahl('d) Hätte die Ecke statt R eine Fase, wie sähe die Tabelle aus?', p.o[0], 'gleich: P1 und P2 bleiben', [
+      ['P1 und P2 rücken zur Ecke', `Eine Fase ${p.R} × 45° beginnt und endet an denselben Stellen wie R${p.R}.`],
+      ['P1 und P2 rücken zur Mitte', `Eine Fase ${p.R} × 45° beginnt und endet an denselben Stellen wie R${p.R}.`],
+      ['nur P2 wäre verschoben', 'Beide Punkte liegen gleich weit von der Ecke weg, bei Fase und Radius.'],
+    ]),
+  ],
+  fehler: (p) => [
+    { ask: 0, v: Math.hypot(p.R, p.R), msg: 'Das ist die Schräge von P1 nach P2. Der Radius ist der Abstand jedes Punkts zur Ecke.' },
+    { ask: 0, v: p.B - p.R, msg: 'Das ist X von P1. R ist die Differenz X von P2 minus X von P1.' },
+  ],
+  tipps: () => [
+    'P1 liegt R links von der rechten Kante. P2 liegt R unter der Oberkante.',
+    'R = X<sub>2</sub> − X<sub>1</sub> (zur Kontrolle auch Y<sub>1</sub> − Y<sub>2</sub>).',
+    'M hat das X von P1 und das Y von P2.',
+  ],
+  loesung: (p) => [
+    'R = X<sub>2</sub> − X<sub>1</sub>',
+    `R = ${p.B} − ${p.B - p.R} = ${p.R} mm. Kontrolle: ${p.H} − ${p.H - p.R} = ${p.R} mm.`,
+    `M = (${p.B - p.R} / ${p.H - p.R}): X von P1, Y von P2.`,
+    'd) Die Tabelle allein verrät nicht, ob Fase oder Radius. Das sagt erst die Wegart im Programm (Gerade oder Kreisbogen) oder die Zeichnung.',
+  ],
+});
+
+const b20 = task<O & { B: number; H: number; R: number }>({
+  id: 'bm20', karte: 'pruefen', stufe: 3, familie: 'fehler', title: 'Fehler finden: Punkt in der Bogenmitte',
+  gen: () => ({ o: reihen(), B: pick([70, 80, 90]), H: pick([45, 50, 55]), R: pick([10, 12, 15, 20]) }),
+  draw: (p) => B.konturEcke(p.B, p.H, { R: p.R }, [
+    { n: 'P3', x: p.B - p.R + p.R * Math.SQRT1_2, y: p.H - p.R + p.R * Math.SQRT1_2, tab: [f2(p.B - p.R * Math.SQRT1_2), f2(p.H - p.R * Math.SQRT1_2)] }]),
+  loesungsbild: (p) => B.konturEcke(p.B, p.H, { R: p.R }, [
+    { n: 'M', x: p.B - p.R, y: p.H - p.R, tab: [String(p.B - p.R), String(p.H - p.R)] },
+    { n: 'P3', x: p.B - p.R + p.R * Math.SQRT1_2, y: p.H - p.R + p.R * Math.SQRT1_2, tab: [f2(p.B - p.R + p.R * Math.SQRT1_2), f2(p.H - p.R + p.R * Math.SQRT1_2)] }], { mitte: true }),
+  text: (p) => `Für die Prüfung will ein Lernender den Punkt P3 in der Mitte des Bogens R${p.R} messen (unter 45°). Er rechnet X = ${p.B} − ${p.R} · 0,707 und Y = ${p.H} − ${p.R} · 0,707 und trägt das in die Tabelle ein. Der Messtaster fährt ins Leere.`,
+  asks: (p) => [
+    wahl('a) Was hat er falsch gemacht?', p.o[0], 'von der Ecke statt von M gerechnet', [
+      ['mit sin statt mit cos gerechnet', 'Bei 45° sind sin und cos gleich gross (0,707). Daran liegt es nicht.'],
+      ['den Durchmesser statt R genommen', `Er hat mit ${p.R} gerechnet, das ist schon der Radius.`],
+      ['X und Y vertauscht eingetragen', 'Die Werte gehören schon in die richtigen Spalten.'],
+    ]),
+    { k: 'b) richtig: P3 X', unit: 'mm', v: p.B - p.R + p.R * Math.SQRT1_2, tol: 0.002, d: 2 },
+    { k: 'c) richtig: P3 Y', unit: 'mm', v: p.H - p.R + p.R * Math.SQRT1_2, tol: 0.002, d: 2 },
+  ],
+  fehler: (p) => [
+    { ask: 1, v: p.B - p.R * Math.SQRT1_2, msg: 'Das ist genau der Fehler des Lernenden. Der Bogen dreht sich um M, nicht um die Ecke.' },
+    { ask: 1, v: p.B - p.R, msg: 'Das ist X von M. Von M aus geht es noch R · cos 45° nach rechts.' },
+  ],
+  tipps: (p) => [
+    'Jeder Punkt auf dem Bogen liegt genau R vom Mittelpunkt M entfernt, nicht von der Ecke.',
+    `Zuerst M: (${p.B} − ${p.R} / ${p.H} − ${p.R}).`,
+    'Von M aus unter 45°: X<sub>3</sub> = X<sub>M</sub> + R · cos 45°, Y<sub>3</sub> = Y<sub>M</sub> + R · sin 45°.',
+  ],
+  loesung: (p) => {
+    const xm = p.B - p.R, ym = p.H - p.R, d = p.R * Math.SQRT1_2;
+    return [
+      'X<sub>3</sub> = X<sub>M</sub> + R · cos 45°',
+      `M = (${xm} / ${ym}). R · cos 45° = ${p.R} · 0,7071 = ${f2(d)} mm.`,
+      `X<sub>3</sub> = ${xm} + ${f2(d)} = ${f2(xm + d)} mm. Y<sub>3</sub> = ${ym} + ${f2(d)} = ${f2(ym + d)} mm.`,
+      `Kontrolle: Der Bogen liegt innerhalb der scharfen Ecke. Abstand von der Ecke in X: R − R · 0,707 = ${f2(p.R - d)} mm (nicht ${f2(d)} mm).`,
+    ];
+  },
+});
+
+const b21 = task<{ R1: number; R2: number; L: number }>({
+  id: 'bm21', karte: 'rechnen', stufe: 3, familie: 'kette', knobel: true, title: 'Hebel: Übergangspunkte der Tangente',
+  gen: () => ({ R1: pick([24, 25, 30]), R2: pick([10, 12]), L: pick([60, 70, 80]) }),
+  draw: (p) => B.hebelKontur(p.R1, p.R2, p.L),
+  loesungsbild: (p) => B.hebelKontur(p.R1, p.R2, p.L, true),
+  text: (p) => `Ein Hebel hat eine Nabe R${p.R1} (Mitte = Nullpunkt) und ein Auge R${p.R2} im Abstand ${p.L} mm. Oben verbindet eine Gerade die beiden Bogen tangential. Bestimme den Winkel β und die Übergangspunkte T1 und T2. β ist der Winkel zwischen der Senkrechten und dem Radius zu T1.`,
+  asks: (p) => {
+    const sb = (p.R1 - p.R2) / p.L, cb = Math.sqrt(1 - sb * sb);
+    return [
+      { k: 'a) Winkel β', unit: '°', v: (Math.asin(sb) * 180) / Math.PI, tol: 0.004, d: 2 },
+      { k: 'b) T1: X', unit: 'mm', v: p.R1 * sb, tol: 0.01, d: 2 },
+      { k: 'c) T1: Y', unit: 'mm', v: p.R1 * cb, tol: 0.003, d: 2 },
+      { k: 'd) T2: X', unit: 'mm', v: p.L + p.R2 * sb, tol: 0.002, d: 2 },
+      { k: 'e) T2: Y', unit: 'mm', v: p.R2 * cb, tol: 0.003, d: 2 },
+    ];
+  },
+  fehler: (p) => {
+    const sb = (p.R1 - p.R2) / p.L;
+    return [
+      { ask: 0, v: (Math.atan(sb) * 180) / Math.PI, msg: 'L ist die Hypotenuse (Abstand der Mitten), nicht die Ankathete. Nimm sin, nicht tan.' },
+      { ask: 2, v: p.R1, msg: 'Das wäre richtig, wenn beide Bogen gleich gross wären. Die Gerade steigt ab, T1 liegt etwas rechts und tiefer.' },
+      { ask: 3, v: p.L, msg: 'T2 liegt nicht genau über der Mitte des Auges, sondern R2 · sin β weiter rechts.' },
+    ];
+  },
+  tipps: (p) => [
+    'Am Übergangspunkt steht der Radius senkrecht auf der Geraden. Beide Radien zu T1 und T2 sind darum parallel.',
+    `Verschiebe die Gerade um R2 nach unten. Es entsteht ein rechtwinkliges Dreieck mit Hypotenuse L = ${p.L} und Gegenkathete R1 − R2 = ${p.R1 - p.R2}.`,
+    'L ist die Hypotenuse, darum sin (nicht tan): sin β = (R1 − R2) : L. Dann T1 = (R1 · sin β / R1 · cos β) und T2 = (L + R2 · sin β / R2 · cos β).',
+  ],
+  loesung: (p) => {
+    const sb = (p.R1 - p.R2) / p.L, cb = Math.sqrt(1 - sb * sb), b = (Math.asin(sb) * 180) / Math.PI;
+    return [
+      'sin β = (R<sub>1</sub> − R<sub>2</sub>) : L',
+      `sin β = (${p.R1} − ${p.R2}) : ${p.L} = ${fmt(sb, 4)}. β = ${f2(b)}°.`,
+      `T1: X = ${p.R1} · sin β = ${f2(p.R1 * sb)} mm, Y = ${p.R1} · cos β = ${f2(p.R1 * cb)} mm.`,
+      `T2: X = ${p.L} + ${p.R2} · sin β = ${f2(p.L + p.R2 * sb)} mm, Y = ${p.R2} · cos β = ${f2(p.R2 * cb)} mm.`,
+      'Kontrolle: T1 liegt knapp unter R1, T2 knapp unter R2. Die Gerade fällt von der grossen Nabe zum kleinen Auge.',
+    ];
+  },
+});
+
+export const AUFGABEN: Task[] = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b17, b18, b19, b21, b15, b16, b20] as Task[];

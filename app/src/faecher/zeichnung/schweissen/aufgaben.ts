@@ -3,6 +3,7 @@
 import { task, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
+import { FUEGE, fuegeBild, fuegeTafel, type Fuege } from './fuegen';
 import { BEGRIFFE, SYM, gabelBild, grundbegriffe, hvNaht, kehlnaht, oberflaeche, symbolGross, symbolTafel, tstoss, unterbrochen, type Sym } from './bilder';
 
 const o5 = (n = 8) => [...Array(n)].map(() => mische(5));
@@ -368,5 +369,38 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => ['Prüfe jede Aussage einzeln mit dem Bild.', 'a = Höhe, z = Schenkel. n × l (e).', 'Volllinie = Pfeilseite, Strichlinie = Gegenseite.'],
     loesung: (p) => [`Falsch ist Aussage <b>${p.falsch + 1}</b>. ${['a ist die Höhe des Dreiecks. Die Schenkellänge heisst z.', `Die Zahl vor dem × ist n = ${p.n}.`, `Die Zahl in Klammern ist der Abstand e. Die Nahtlänge ist l = ${p.l} mm.`, 'Symbol auf der Volllinie = Pfeilseite.'][p.falsch]}`],
+  }),
+
+  // ---------------- Klebe-, Falz-, Druckfügeverbindungen (Buch S. 130) ----------------
+  task({
+    id: 'sw20', karte: 'symbole', stufe: 1, familie: 'umgekehrt', title: 'Kleben, Falzen, Druckfügen: welches Symbol?', src: 'Buch S. 130',
+    gen: () => {
+      const alle: Fuege[] = ['flaeche', 'schraeg', 'falz', 'druck'];
+      const reihe = mische(4).map((i) => alle[i]);
+      return { reihe, ziel: pick(alle) };
+    },
+    draw: (p) => fuegeTafel({ reihe: p.reihe, namen: false }),
+    text: (p) => `Welches Symbol zeichnest du für die <b>${FUEGE[p.ziel as Fuege].name}</b>?`,
+    asks: (p) => [{ kind: 'choice' as const, k: 'Symbol', opts: ['A', 'B', 'C', 'D'], a: p.reihe.indexOf(p.ziel), why: p.reihe.map((x: Fuege, i: number) => (x === p.ziel ? undefined : `${'ABCD'[i]} ist die ${FUEGE[x].name}.`)) }],
+    tipps: () => ['Die Symbole zeigen die Form der Verbindung.', 'Gefalzt = zwei ineinander gehakte Bogen.', 'Klebeverbindungen: Flächennaht = zwei waagrechte Striche, Schrägnaht = zwei schräge Striche.'],
+    loesung: (p) => [`Richtig ist <b>${'ABCD'[p.reihe.indexOf(p.ziel)]}</b>: ${FUEGE[p.ziel as Fuege].name} (${FUEGE[p.ziel as Fuege].art}).`],
+  }),
+
+  task({
+    id: 'sw21', karte: 'symbole', stufe: 2, familie: 'bild', title: 'Zeichnungsangabe lesen: Fügeverbindung', src: 'Buch S. 130',
+    gen: () => ({ art: pick(['flaeche', 'schraeg', 'falz', 'druck'] as Fuege[]), o: o5() }),
+    draw: (p) => fuegeBild(p.art, { name: false }),
+    text: () => 'Oben siehst du die Bedeutung, unten die Zeichnungsangabe. Links steht das Symbol. Wie heisst die Nahtart, und zu welcher Verbindungsart gehört sie?',
+    asks: (p) => {
+      const art = p.art as Fuege;
+      const namen = (['flaeche', 'schraeg', 'falz', 'druck'] as Fuege[]).filter((x) => x !== art);
+      const ARTEN = ['Klebeverbindung', 'Falzverbindung', 'Druckfügeverbindung'];
+      return [
+        wahl('a) Nahtart', p.o[0], FUEGE[art].name, namen.map((x) => [FUEGE[x].name, `Das ist ein anderes Symbol: ${FUEGE[x].name}.`] as [string, string])),
+        wahl('b) Verbindungsart', p.o[1], FUEGE[art].art, ARTEN.filter((x) => x !== FUEGE[art].art).map((x) => [x, `Schau das Bild «Bedeutung» an: Sind die Teile verklebt, gefalzt oder zusammengedrückt?`] as [string, string])),
+      ];
+    },
+    tipps: () => ['Vergleiche das Symbol mit der Form im Bild «Bedeutung».', 'Zwei Striche = Klebeverbindung (waagrecht: Fläche, schräg: Schrägnaht).', 'Gehakte Bogen = Falz. Offenes Trapez = Druckfügen.'],
+    loesung: (p) => [`<b>${FUEGE[p.art as Fuege].name}</b>, Verbindungsart <b>${FUEGE[p.art as Fuege].art}</b>.`, p.art === 'flaeche' ? 'Angabe 5×20: Masse aus dem Bild «Bedeutung» (5 und 20).' : p.art === 'falz' ? 'Angabe 6×7: Höhe 6, Falzbreite 7.' : p.art === 'druck' ? 'Angabe 5×4: Ø5 des Stempelabdrucks, Höhe 4.' : 'Die Schrägnaht hat im Buch nur das Symbol, ohne Masse.'],
   }),
 ];

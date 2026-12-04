@@ -112,3 +112,20 @@
 - neu/#/zeichnung/normteile: neu nt8–nt16 in 2 Lernkarten «Sicherungsringe nach Tabelle» und «Wellendichtringe und O-Ringe nach Tabelle». Quelle: Tabellenbuch S. 126, 287, 288 (Heilige Bibliothek, Werte genau wie im Buch).
 - Daten in `faecher/zeichnung/normteile/tabellen.ts`: DIN 471 (d1 10–100), DIN 472 (d1 30–100), Toleranzklassen d2, DIN 3760 (d1 10–100), ISO 3601 (Auswahl 005–345), O-Ring-Nut ruhend. Bilder: `ringTabelle`, `rwdrTabelle`, `oringTabelle`, `onutTabelle`, `wellenNut`, `rwdrEinbau`, `oringNut`.
 - Rechnen: a = B + s (Buch S. 126), Tiefe = b + 0,3, zylindrische Länge 0,85 · b, Verpressung = (d2 − h) : d2 · 100 %.
+
+## Klebe-, Falz-, Druckfügeverbindungen (04.12.2026, PLAN A6)
+- Quelle: Tabellenbuch S. 130 (DIN EN ISO 15785), Heilige Bibliothek: Namen wie im Buch (Flächennaht, Schrägnaht, Falznaht, Druckfügeverbindung).
+- Nachschlagen, Thema «Kleben, Falzen, Druckfügen»: 5 Einträge (Übersicht + je ein Bild mit Symbol, Bedeutung, Zeichnungsangabe). Buchwerte: 5×20, 6×7, 5×4 (Ø5, Höhe 4).
+- Bilder in `faecher/zeichnung/schweissen/fuegen.ts`: `fuegeSymbol`, `fuegeBild`, `fuegeTafel`. Im Kapitel Schweissnähte 2 neue Aufgaben sw20 (Symbol wählen), sw21 (Angabe lesen).
+- Fussnote 1) auf dem Foto nicht lesbar (siehe VERBESSERUNGEN).
+
+## Schrauben, Federn, Keilwellen (04.12.2026, PLAN A5)
+- Gewinde: neue Karte «Schraubenverbindungen (S. 121)», gw17–gw23 (`gewinde/aufgaben-s121.ts`, Bilder `bilder-s121.ts`): Masse h₁/h₂/h₃/e/s/d, Zeichenmasse rechnen und rückwärts, Zeichenmass vs. Normmass, Verbindungsarten A–D, Freistich DIN 76-A/-D bildlich/sinnbildlich, Fehler finden.
+- Neues Kapitel `zeichnung/federn-keilwellen` (fk1–fk11): Federsinnbilder, Ansicht/Schnitt/Sinnbild, ⌀/□, Tellerfederpakete, Feder wählen, Profilsymbol, Teilkreis bei Zahnwelle, Bezeichnung ISO 14, Fehler finden, Zweck.
+- Sicherungsringe (oberer Teil S. 126) gehören zu A4 (Normteile).
+
+## Konturpunkte berechnen (04.12.2026, PLAN A7)
+- Im Kapitel `zeichnung/bemassung` 5 neue Aufgaben (Idee: Blatt «Übergangspunkte Konturerstellung», privat `unterlagen/bilder/2026-11-17/`, eigene einfachere Bauteile):
+  - bm17 Konturpunkte an der Fase c × 45°, bm18 Mittelpunkt und Übergangspunkte am Radius, bm19 umgekehrt: R und M aus der Punktetabelle (plus «Fase oder Radius?»), bm20 Fehler finden: Punkt in der Bogenmitte von der Ecke statt von M gerechnet (Karte «pruefen»), bm21 Knobel: Hebel mit Tangente an zwei Bogen (sin β = (R1 − R2) : L).
+- Bilder `konturEcke()` und `hebelKontur()` in `bemassung/bilder.ts`: Nullpunkt unten links, Konturpunkte orange, Koordinatentabelle unter dem Teil (am Handy Schrift 11–16 px).
+- Formelkarte: 4 neue Zeilen (Fase, Radius, Punkt auf dem Bogen, Tangente).

@@ -28,12 +28,12 @@ export function stueckliste(rows: string[][], o: { hervor?: number; titel?: stri
     const y = 10 + i * h, istKopf = i === alle.length - 1;
     r.forEach((c, j) => {
       s.append(el('rect', { x, y, width: ws[j], height: h, fill: istKopf ? '#e8edf4' : '#fff', stroke: C.INK, 'stroke-width': 1 }));
-      txt(s, x + 7, y + 23, c, { 'font-size': c.length > 22 ? 13 : 15, 'font-weight': istKopf ? 700 : 400 });
+      txt(s, x + 7, y + 23, c, { 'font-size': Math.min(17, Math.floor((ws[j] - 12) / (c.length * (istKopf ? 0.62 : 0.56)))), 'font-weight': istKopf ? 700 : 400 });
       x += ws[j];
     });
     if (o.hervor === i) s.append(el('rect', { x: 8, y: y - 2, width: 624, height: h + 4, fill: 'none', stroke: C.F, 'stroke-width': 3, rx: 4 }));
   });
-  txt(s, 10, n * h + 26, 'Schriftfeld darunter', { 'font-size': 13, fill: C.GRAU });
+  txt(s, 10, n * h + 26, 'Schriftfeld darunter', { 'font-size': 17, fill: C.GRAU });
   return s;
 }
 
@@ -76,8 +76,8 @@ export function einstich(o: { eo: string; eu: string; ho: string; hu: string }) 
   rect(s, a + 8, 60, b - a - 16, yg - 64, '#fff3cd');
   massW(s, a + 8, b - 8, 38, `16 ${o.ho}/${o.hu}`, 62);
   massW(s, a, b, 290, `16 ${o.eo}/${o.eu}`, yg + 4);
-  txt(s, 60, yo + 70, 'Welle mit Einstich', { 'font-size': 15, fill: C.GRAU });
-  txt(s, b + 14, 100, 'Haltestück', { 'font-size': 15, fill: C.GRAU });
+  txt(s, 60, yo + 70, 'Welle mit Einstich', { 'font-size': 17, fill: C.GRAU });
+  txt(s, b + 14, 100, 'Haltestück', { 'font-size': 17, fill: C.GRAU });
   return s;
 }
 
@@ -86,7 +86,7 @@ export function spannvorrichtung() {
   const s = blatt(330, 'Spannvorrichtung mit Spanneisen');
   rect(s, 30, 270, 580, 30, '#dfe3ea'); // Grundplatte
   rect(s, 70, 204, 170, 66, '#fff3cd'); // Werkstück
-  txt(s, 155, 244, 'Werkstück', { 'text-anchor': 'middle', 'font-size': 15 });
+  txt(s, 155, 244, 'Werkstück', { 'text-anchor': 'middle', 'font-size': 17 });
   rect(s, 90, 170, 420, 34); // Spanneisen
   rect(s, 300, 70, 22, 200, '#cfd6e0', 1.6); // Gewindebolzen
   s.append(el('rect', { x: 286, y: 150, width: 50, height: 20, rx: 10, fill: '#cfd6e0', stroke: C.INK, 'stroke-width': 1.4 })); // Kugelscheibe
@@ -116,7 +116,7 @@ export function haltestueck() {
   }
   s.append(el('circle', { cx: 320, cy: 100, r: 10, fill: '#fff3cd', stroke: C.INK, 'stroke-width': 1.6 }));
   nr(s, 300, 30, 'S', 316, 92);
-  txt(s, 336, 36, 'Zylinderstift', { 'font-size': 15, fill: C.GRAU });
-  txt(s, 80, 186, '4 Senkschrauben, 1 Zylinderstift', { 'font-size': 15, fill: C.GRAU });
+  txt(s, 336, 36, 'Zylinderstift', { 'font-size': 17, fill: C.GRAU });
+  txt(s, 80, 186, '4 Senkschrauben, 1 Zylinderstift', { 'font-size': 17, fill: C.GRAU });
   return s;
 }

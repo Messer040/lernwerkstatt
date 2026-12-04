@@ -149,3 +149,26 @@ WISSEN.push(
     { formel: 'Δl = α · l · ΔT', kapitel: 'gps' }),
 );
 
+
+// Klebe-, Falz- und Druckfügeverbindungen: Tabellenbuch S. 130 (Heilige Bibliothek, Buchtreue), DIN EN ISO 15785.
+const KQ = 'Tabellenbuch S. 130 (Fotos von Elias, 04.12.2026)';
+const kf = (id: string, art: Wissen['art'], titel: string, text: string, extra: Partial<Wissen> = {}): Wissen => ({
+  id, thema: 'Kleben, Falzen, Druckfügen', art, titel, text, kapitel: 'schweissen', quelle: KQ, datum: '2026-12-04', ...extra,
+});
+WISSEN.push(
+  kf('kf-uebersicht', 'bild', 'Symbole für Klebe-, Falz- und Druckfügeverbindungen',
+    'Diese Verbindungen gibt man auf der Zeichnung wie Schweissnähte an: Pfeillinie, Bezugs-Volllinie und ein Symbol darauf. Das Buch zeigt vier Beispiele. Klebeverbindungen: Flächennaht (zwei waagrechte Striche) und Schrägnaht (zwei schräge Striche). Falzverbindung: Falznaht (zwei ineinander gehakte Bogen). Druckfügeverbindung: Symbol wie ein offenes Trapez mit zwei Fahnen.',
+    { bild: 'fuege-tafel', formel: 'Angabe: Masse × Masse + Symbol auf der Bezugs-Volllinie' }),
+  kf('kf-flaeche', 'bild', 'Klebeverbindung: Flächennaht',
+    'Zwei Bleche überlappen und sind flächig verklebt. Oben die Bedeutung mit den Massen 20 (Überlappung) und 5. In der Ansicht zeigt die Pfeillinie auf die Kante des oberen Blechs. Auf der Bezugs-Volllinie steht «5×20» und das Symbol der Flächennaht. Die Zahlen sind die Masse aus dem Bild darüber.',
+    { bild: 'fuege-flaeche', formel: '5×20 =' }),
+  kf('kf-schraeg', 'bild', 'Klebeverbindung: Schrägnaht',
+    'Zwei Bleche stossen mit schräg angeschnittenen Enden aneinander und sind dort verklebt. Die Klebefläche ist dadurch grösser als bei einem geraden Stoss. In der Ansicht zeigt die Pfeillinie auf die Stosslinie, das Symbol (zwei schräge Striche) steht auf der kurzen Bezugs-Volllinie.',
+    { bild: 'fuege-schraeg' }),
+  kf('kf-falz', 'bild', 'Falzverbindung: Falznaht',
+    'Die Blechränder sind umgebogen und ineinander gehakt (gefalzt). Das Symbol sieht aus wie der Falz im Schnitt. Masse im Buch: Falzbreite 7, Höhe 6. Angabe auf der Bezugs-Volllinie: «6×7» und das Symbol der Falznaht.',
+    { bild: 'fuege-falz', formel: '6×7 + Falz-Symbol' }),
+  kf('kf-druck', 'bild', 'Druckfügeverbindung',
+    'Ein Stempel drückt beide Bleche zusammen in eine Matrize. Die Bleche verformen sich und verhaken sich ohne Zusatzteil. Im Schnitt sieht man den Napf mit dem Stempelabdruck Ø5. Die Höhe beider Bleche ist 4. In der Ansicht zeigt die Pfeillinie auf einen Fügepunkt. Angabe auf der Bezugs-Volllinie: «5×4» und das Symbol der Druckfügeverbindung.',
+    { bild: 'fuege-druck', formel: '5×4 + Druckfüge-Symbol' }),
+);

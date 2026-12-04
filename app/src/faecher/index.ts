@@ -43,6 +43,7 @@ import { gewinde } from './zeichnung/gewinde';
 import { messen } from './zeichnung/messen';
 import { oberflaeche } from './zeichnung/oberflaeche';
 import { schweissen } from './zeichnung/schweissen';
+import { federnKeilwellen } from './zeichnung/federn-keilwellen';
 import { stueckliste } from './zeichnung/stueckliste';
 import { formLageZeichnungen } from './zeichnung/form-lage-zeichnungen';
 import { normteile } from './zeichnung/normteile';
@@ -95,7 +96,7 @@ export const FAECHER: Fach[] = [
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
     kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen',
-    kapitel: [bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, normteile, gewinde, zahnradDarstellung, schweissen, oberflaeche, messen],
+    kapitel: [bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, normteile, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
     wissen: WISSEN_ZEICHNUNG,
   },

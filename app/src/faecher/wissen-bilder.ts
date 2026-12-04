@@ -5,6 +5,7 @@ import * as K from './werkstoff/korrosion/bilder';
 import * as BE from './werkstoff/beanspruchung/bilder';
 import { hierarchie, massmerkmale } from './zeichnung/gps-grundsaetze/bilder';
 import { tafel } from './englisch/fertigung/bilder';
+import { fuegeBild, fuegeTafel } from './zeichnung/schweissen/fuegen';
 import { dichtungRadialAxial, oringDruck, zylinderSchnitt } from './maschinen/zylinder';
 import { endmassLicht, interferometer, luftmessung, messschraube, messuhrVergleich, schaltTaster } from './zeichnung/messtechnik';
 
@@ -46,6 +47,12 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   'messschraube-kraft': () => messschraube({ wert: 4.5, kraft: true }),
   'messuhr-vergleich': () => messuhrVergleich(),
   'schalt-taster': () => schaltTaster(),
+  // Zeichnung: Klebe-, Falz-, Druckfügeverbindungen (Buch S. 130)
+  'fuege-tafel': () => fuegeTafel(),
+  'fuege-flaeche': () => fuegeBild('flaeche'),
+  'fuege-schraeg': () => fuegeBild('schraeg'),
+  'fuege-falz': () => fuegeBild('falz'),
+  'fuege-druck': () => fuegeBild('druck'),
   // Englisch
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };

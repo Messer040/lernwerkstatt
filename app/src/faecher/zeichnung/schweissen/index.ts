@@ -7,7 +7,7 @@ import { grundbegriffe, kehlnaht, symbolTafel, tstoss } from './bilder';
 export const schweissen: Kapitel = {
   id: 'schweissen',
   title: 'Schweissnähte',
-  kurz: 'Pfeillinie und Bezugslinie, Pfeilseite und Gegenseite, Grundsymbole, Zusatzsymbole, a und z, unterbrochene Nähte',
+  kurz: 'Pfeillinie und Bezugslinie, Pfeilseite und Gegenseite, Grundsymbole, Zusatzsymbole, a und z, unterbrochene Nähte, Kleben, Falzen, Druckfügen',
   formeln: [
     { name: 'Lage des Symbols', f: 'Bezugs-Volllinie = «Pfeilseite» · Bezugs-Strichlinie = «Gegenseite»', g: 'symmetrische Naht: Symbol oben und unten, Strichlinie entfällt' },
     { name: 'Pfeillinie', f: 'zeigt auf den Stoss; bei HV, HY, HU auf das Teil mit der Nahtvorbereitung', g: 'Stoss = Lage der Teile zueinander' },
@@ -15,11 +15,12 @@ export const schweissen: Kapitel = {
     { name: 'Kehlnaht', f: 'z = a · √2 · a = z : √2 ≈ 0,7 · z', g: 'a = Nahtdicke (Höhe des Dreiecks), z = Schenkellänge, in mm' },
     { name: 'Unterbrochene Naht', f: 'a ◺ n × l (e)', g: 'n = Anzahl Einzelnähte, l = Einzelnahtlänge, e = Nahtabstand, v = Vormass' },
     { name: 'Länge bis Nahtende', f: 'L = v + n · l + (n − 1) · e', g: 'geschweisst nur n · l' },
+    { name: 'Kleben, Falzen, Druckfügen', f: 'Flächennaht = · Schrägnaht // · Falznaht · Druckfügeverbindung', g: 'gleiche Angabe wie Schweissnähte: Pfeillinie, Bezugs-Volllinie, Masse × Masse + Symbol (Buch S. 130)' },
     { name: 'Zusatzsymbole', f: 'ringsum: Kreis am Knick · Baustelle: Fahne · flach, konvex, konkav über dem Symbol', g: 'Gegenlage: offener Halbkreis, Wurzelüberhöhung: gefüllter Halbkreis' },
   ],
   karten: [
     { id: 'begriffe', title: 'Grundbegriffe, Pfeil- und Gegenseite', ziel: 'Du benennst Pfeillinie, Bezugslinie, Gabel und Stoss und weisst, auf welcher Seite die Naht liegt.' },
-    { id: 'symbole', title: 'Grundsymbole', ziel: 'Du erkennst die Grundsymbole und die kombinierten Symbole (DV, DHV, DU).', hilfreich: ['begriffe'] },
+    { id: 'symbole', title: 'Grundsymbole', ziel: 'Du erkennst die Grundsymbole, die kombinierten Symbole (DV, DHV, DU) und die Symbole für Kleben, Falzen, Druckfügen.', hilfreich: ['begriffe'] },
     { id: 'zusatz', title: 'Zusatzsymbole und Gabel', ziel: 'Du liest ringsum, Baustelle, Nahtoberfläche, Gegenlage und die Angaben in der Gabel.', hilfreich: ['symbole'] },
     { id: 'bemassung', title: 'Bemassung: a, z, unterbrochen', ziel: 'Du rechnest a und z um und liest unterbrochene Nähte n × l (e).', hilfreich: ['begriffe'] },
   ],
