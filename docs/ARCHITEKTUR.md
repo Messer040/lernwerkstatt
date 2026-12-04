@@ -157,6 +157,7 @@ app/
 ## Bilder am Handy
 - `core/draw/einpassen.ts`: `einpassen(svg)` setzt die viewBox auf den Inhalt plus 14 Einheiten Rand (Blatt-Hintergrund zählt nicht). Braucht ein Bild im Dokument.
 - `core/ui/lupe.ts`: `bilderBeobachten(main)` passt jedes neue Bild in `.blatt .bild` und `.loesung .bild` automatisch ein und macht es antippbar (Lupe, 1,2-fach, wischen erlaubt).
+- Alte mm-Zeichnungen (`core/draw/alt.ts`, `sheet()`): ohne Rahmen und Schriftfeld (ausser `voll: true`), `data-massstab = 640 / 297`. `einpassen` rechnet Rand und Höchstbreite damit um (04.12.).
 - Kapitel müssen dafür nichts tun. Das Blatt bleibt 640 breit. Inhalt nicht über den Rand zeichnen.
 
 ## Design

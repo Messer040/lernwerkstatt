@@ -47,8 +47,11 @@ export const TODAY='2026-11-16';
 export function sheet(o){
   const W=297,Hh=210;
   const s=E('svg',{viewBox:`0 0 ${W} ${Hh}`,role:'img','aria-label':o.title||'Zeichnung'});s.appendChild(defs());
-  s.appendChild(E('rect',{x:0,y:0,width:W,height:Hh,fill:'#fff'}));
+  if(o.voll) s.appendChild(E('rect',{x:0,y:0,width:W,height:Hh,fill:'#fff'}));
   const g=E('g');s.appendChild(g);
+  // Neu (04.12.): Ohne Rahmen und Schriftfeld. Die App zeigt das Schriftfeld schon unter dem Bild,
+  // und einpassen() kann so auf die Zeichnung zuschneiden (am Handy etwa 3-mal grösser). o.voll = altes A4-Blatt.
+  if(!o.voll){s.dataset.massstab=String(640/W);return {svg:s,g};}
   g.appendChild(E('rect',{x:20,y:10,width:267,height:190,class:'thick'}));
   // Schriftfeld
   const bx=107,by=160,bw=180,bh=40;

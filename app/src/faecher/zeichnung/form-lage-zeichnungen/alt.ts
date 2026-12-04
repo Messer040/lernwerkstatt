@@ -69,11 +69,11 @@ draw(){
   [[mx-30,my-30],[mx+30,my-30],[mx-30,my+30],[mx+30,my+30]].forEach(([x,y])=>{C(g,x,y,4.5);ctr(g,x-7,y,x+7,y);ctr(g,x,y-7,x,y+7);});
   dim(g,mx-s,my-s,mx+s,my-s,-13,'80',{sh:-12});
   dim(g,mx-30,my-30,mx+30,my-30,-7,'60',{sh:-12});
-  dim(g,mx+30,my-30,mx+30,my+30,26,'60',{sh:-14});
-  dim(g,mx+s,my-s,mx+s,my+s,23,'80',{sh:-14});
+  dim(g,mx+30,my-30,mx+30,my+30,31,'60',{sh:-14});
+  dim(g,mx+s,my-s,mx+s,my+s,32,'80',{sh:-14});
   note(g,mx-s+r*0.29,my+s-r*0.29,'R8',mx-s-5,my+s+7);
-  T(g,22,46.5,'4× ⌀9');
-  tol(g,22,48,'position','⌀0,2',['A','B'],[[66.4,42.7]]);
+  T(g,22,42.5,'4× ⌀9');
+  tol(g,22,44,'position','⌀0,2',['A','B'],[[66.4,42.7]]);
   section(g,mx-s-9,my,mx+s+6,my,'C','down');
   // Schnitt C-C
   const yt=134,yb=146,x0=mx-s,x1=mx+s,cxm=mx;
