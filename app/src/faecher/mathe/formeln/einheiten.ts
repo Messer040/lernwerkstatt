@@ -11,7 +11,7 @@ const RB = (s: string) => `nach RB ${s}`;
 
 // ---------- Vorsätze ----------
 export const VORSAETZE: { v: string; e: number; name: string }[] = [
-  { v: 'P', e: -12, name: 'Piko' }, { v: 'n', e: -9, name: 'Nano' }, { v: 'µ', e: -6, name: 'Mikro' }, { v: 'm', e: -3, name: 'Milli' },
+  { v: 'p', e: -12, name: 'Piko' }, { v: 'n', e: -9, name: 'Nano' }, { v: 'µ', e: -6, name: 'Mikro' }, { v: 'm', e: -3, name: 'Milli' },
   { v: 'c', e: -2, name: 'Zenti' }, { v: 'd', e: -1, name: 'Dezi' }, { v: '', e: 0, name: '' }, { v: 'da', e: 1, name: 'Deka' },
   { v: 'h', e: 2, name: 'Hekto' }, { v: 'k', e: 3, name: 'Kilo' }, { v: 'M', e: 6, name: 'Mega' }, { v: 'G', e: 9, name: 'Giga' }, { v: 'T', e: 12, name: 'Tera' },
 ];
@@ -116,20 +116,32 @@ const BASIS: Basis[] = [
   },
 ];
 
-interface P18 { b: number; v: number; x: number; o: number[] }
+interface P18 { b: number; v: number; x: number; o: number[]; f: number[] }
+/** Falsche Antworten: Verwandte mit Vorsatz oder Nachbar-Basiseinheiten. Gemischt, damit die Länge nichts verrät (sonst wäre z. B. m immer die kürzeste). */
+const NACHBARN: [string, string][] = [['m', 'Länge'], ['kg', 'Masse'], ['s', 'Zeit'], ['A', 'Stromstärke'], ['K', 'Temperatur'], ['mol', 'Stoffmenge'], ['cd', 'Lichtstärke']];
+const pool18 = (b: number): [string, string][] => [
+  ...BASIS[b].falsch,
+  ...NACHBARN.filter(([u]) => u !== BASIS[b].e).map(([u, g]) => [u, `${u} ist die SI-Basiseinheit der ${g}, nicht der ${BASIS[b].groesse}.`] as [string, string]),
+];
+/** 3 falsche Antworten, mindestens eine gleich lang wie die richtige (Länge verrät nichts). */
+const falsch18 = (b: number) => {
+  const pool = pool18(b), gleich = pool.map((x, i) => i).filter((i) => pool[i][0].length === BASIS[b].e.length);
+  const erste = gleich.length ? pick(gleich) : -1;
+  return [...(erste >= 0 ? [erste] : []), ...mische(pool.length).filter((i) => i !== erste)].slice(0, 3);
+};
 const basis18 = (p: P18) => BASIS[p.b], von18 = (p: P18) => basis18(p).von[p.v];
 const wert18 = (p: P18) => sauber(p.x * von18(p).f + (von18(p).plus ?? 0));
 const fu18 = task<P18>({
   id: 'fu18', karte: 'einheiten', stufe: 1, familie: 'rechnen', title: 'SI-Basiseinheit', src: RB('S. 25 und S. 28 Nr. 1'),
   gen: () => {
     const b = Math.floor(Math.random() * BASIS.length), v = Math.floor(Math.random() * BASIS[b].von.length);
-    return { b, v, x: BASIS[b].von[v].werte(), o: mische(4) };
+    return { b, v, x: BASIS[b].von[v].werte(), o: mische(4), f: falsch18(b) };
   },
   draw: (p) => basisTabelle(p.b),
   text: (p) => `Das internationale Einheitensystem (SI) hat 7 Basiseinheiten. a) Welche ist die SI-Basiseinheit der ${basis18(p).groesse} (Bild: Zeile mit «?»)? b) Rechne ${zahl(p.x, exakt(p.x))} ${von18(p).u} in diese Basiseinheit um.`,
   asks: (p) => {
     const v = wert18(p);
-    return [wahl(`a) Basiseinheit der ${basis18(p).groesse}`, p.o, basis18(p).e, basis18(p).falsch), { k: `b) in ${basis18(p).e}`, unit: basis18(p).e, v, d: exakt(v) }];
+    return [wahl(`a) Basiseinheit der ${basis18(p).groesse}`, p.o, basis18(p).e, p.f.map((i) => pool18(p.b)[i])), { k: `b) in ${basis18(p).e}`, unit: basis18(p).e, v, d: exakt(v) }];
   },
   fehler: (p) => von18(p).fehl.map(([f, msg]) => ({ ask: 1, v: von18(p).plus !== undefined ? p.x * f - (von18(p).plus ?? 0) : p.x * f, msg })).filter((fe) => Math.abs(fe.v - wert18(p)) > Math.abs(wert18(p)) * 0.015),
   tipps: (p) => [
@@ -247,7 +259,9 @@ const fu21 = task<P21>({
 });
 
 // ---------- Zusammengesetzte Einheiten ----------
-const STOFFE: [string, number][] = [['Stahl', 7.85], ['Aluminium', 2.7], ['Kupfer', 8.9], ['Messing', 8.5], ['Grauguss', 7.25], ['Titan', 4.5], ['PVC', 1.4]];
+// Dichte in kg/dm³: nur Werte aus Rechenbuch Metall S. 55, Tabelle 1 «Dichte» (Aluminium 2,7; Gusseisen 7,3; Kupfer 8,9; Stahl 7,85; Titan 4,5).
+// Messing und PVC (früher hier) stehen nicht in dieser Tabelle und wurden entfernt (Prüfung 05.12.).
+const STOFFE: [string, number][] = [['Stahl', 7.85], ['Aluminium', 2.7], ['Kupfer', 8.9], ['Gusseisen', 7.3], ['Titan', 4.5]];
 interface P22 { art: 'dichte' | 'druck'; s: number; p: number }
 const fu22 = task<P22>({
   id: 'fu22', karte: 'einheiten', stufe: 2, familie: 'kette', title: 'Zusammengesetzte Einheiten', src: RB('S. 28 Nr. 5'),

@@ -130,7 +130,7 @@ export const FORMELN_UM: FormelDef[] = [
         falsch: [
           { form: '[v_f · z|n]', grund: 'z steht auch mit Mal bei f_z. Darum gehört z in den Nenner.' },
           { form: '[n · z|v_f]', grund: 'Kehrwert erwischt. v_f gehört in den Zähler.' },
-          { form: 'v_f · n · z', grund: 'Mal statt geteilt. n und z stehen mit Mal bei f_z. Mal hebt man mit geteilt auf.' },
+          { form: '[v_f|n + z]', grund: 'n und z stehen mit Mal bei f_z, nicht mit Plus. Mal hebt man mit geteilt auf.' },
         ],
       },
       {
@@ -139,7 +139,7 @@ export const FORMELN_UM: FormelDef[] = [
         falsch: [
           { form: '[v_f · z|f_z]', grund: 'z steht auch mit Mal bei n. Darum gehört z in den Nenner.' },
           { form: '[f_z · z|v_f]', grund: 'Kehrwert erwischt. v_f gehört in den Zähler.' },
-          { form: 'v_f · f_z · z', grund: 'Mal statt geteilt. f_z und z stehen mit Mal bei n. Mal hebt man mit geteilt auf.' },
+          { form: '[v_f|f_z + z]', grund: 'f_z und z stehen mit Mal bei n, nicht mit Plus. Mal hebt man mit geteilt auf.' },
         ],
       },
     ],
@@ -160,7 +160,7 @@ export const FORMELN_UM: FormelDef[] = [
         falsch: [
           { form: '[P · cos φ|U]', grund: 'cos φ steht auch mit Mal bei I. Darum gehört cos φ in den Nenner.' },
           { form: '[U · cos φ|P]', grund: 'Kehrwert erwischt. P gehört in den Zähler.' },
-          { form: 'P · U · cos φ', grund: 'Mal statt geteilt. U und cos φ stehen mit Mal bei I.' },
+          { form: '[P|U + cos φ]', grund: 'U und cos φ stehen mit Mal bei I, nicht mit Plus.' },
         ],
       },
       {
@@ -169,7 +169,7 @@ export const FORMELN_UM: FormelDef[] = [
         falsch: [
           { form: '[P · I|U]', grund: 'I steht auch mit Mal bei cos φ. Darum gehört I in den Nenner.' },
           { form: '[U · I|P]', grund: 'Kehrwert erwischt. P gehört in den Zähler. cos φ ist nie grösser als 1.' },
-          { form: 'P · U · I', grund: 'Mal statt geteilt. U und I stehen mit Mal bei cos φ.' },
+          { form: '[P|U + I]', grund: 'U und I stehen mit Mal bei cos φ, nicht mit Plus.' },
         ],
       },
     ],
