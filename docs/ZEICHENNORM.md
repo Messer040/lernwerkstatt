@@ -17,14 +17,18 @@ Werte nur aus den Quellen unten. Was dort fehlt, steht unter «Nicht in den Unte
 | Abstand zwischen Linien | 2 × Linienbreite, mind. 0,7 mm | NA S. 40 |
 | Rangordnung bei Überdeckung | 1 sichtbare Kanten, 2 verdeckte Kanten, 3 Schnittebenen, 4 Mittellinien, 5 Schwerpunktlinien, 6 Hilfslinien | NA S. 41 |
 | Hinweislinie endet | mit Punkt (in der Fläche), mit Pfeil (an der Kante), ohne (an der Masslinie) | NA S. 41, Fig. 41/2–41/4 |
+| Linienelemente (d = Linienbreite) | Strich 12 d (02.1, 02.2), Lücke 3 d, langer Strich 24 d (04.1, 04.2, 05.1), Punkt < 0,5 d | TB S. 68 |
+| Liniengruppen (TB) | z. B. Gruppe 0,5: breit 0,5, schmal 0,25, Mass- und Toleranzangaben 0,35 mm | TB S. 69 |
 
 ## Schrift
 | Regel | Wert | Quelle |
 |---|---|---|
 | Kleinste Schrifthöhe h | 3,5 mm (Indizes 2,5 mm) | NA S. 42 |
 | Schriftform | B empfohlen, Linienbreite d = h/10 | NA S. 42, Tab. 42/1 |
-| Kleinbuchstaben | c = h/2 (Tabelle: 3,5 → 2,5 mm) | NA S. 42, Tab. 42/1 |
-| Zeilenabstand min. | b = 1,4 h (Tabelle: 3,5 → 5 mm) | NA S. 42, Tab. 42/1 |
+| Kleinbuchstaben | c = h/√2 ≈ 0,7 h (Tabelle: 3,5 → 2,5 mm). Im Textauszug steht «h / 2», das √ ist verloren gegangen. | NA S. 42, Tab. 42/1 |
+| Zeilenabstand min. | b = h · √2 ≈ 1,4 h (Tabelle: 3,5 → 5 mm). Das TB S. 64 hat drei Werte b1 bis b3 (mit und ohne diakritische Zeichen). | NA S. 42, Tab. 42/1 |
+| Buchstabenabstand | a = 2 d, bei LA, TV auf d halbiert | NA S. 42, TB S. 64 |
+| Neigung | senkrecht oder 15° nach rechts | NA S. 42, TB S. 64 |
 | Masszahl Mindesthöhe | 3,5 mm | TB S. 77 |
 
 ## Masseintragung
@@ -51,7 +55,7 @@ Werte nur aus den Quellen unten. Was dort fehlt, steht unter «Nicht in den Unte
 
 ## Nicht in den Unterlagen (nicht geraten)
 - Ob der Masspfeil gefüllt oder offen ist: steht nur in Fig. 59/1, die ich nicht gesehen habe. Die Bausteine zeichnen ihn gefüllt wie bisher.
-- Strich- und Lückenlängen der Strichpunktlinie (Mittellinie): nicht im Text. Die bisherigen Werte bleiben.
+- ~~Strich- und Lückenlängen der Strichpunktlinie~~: stehen im TB S. 68 (siehe oben, seit 05.12.). `mittellinie()` in `svg.ts` nutzt noch 10 3 2 3. Das Kapitel «Zeichnungsgrundlagen» zeichnet seine Linien mit den Normlängen (`grundlagen/bilder.ts`, `strichmuster`).
 - Lücke zwischen Körperkante und Masshilfslinie: kein Wert in NA und TB. Die Hilfslinie beginnt an der Kante.
 - Zahlenwert für «deutlicher Abstand» der Masszahl über der Masslinie: keiner. Bausteine: 6 Einheiten = 2 mm.
 - Die Normschrift ISO 3098 selbst: Die App nutzt die Schrift Geist. Sie ist keine Normschrift.

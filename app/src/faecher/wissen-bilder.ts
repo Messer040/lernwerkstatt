@@ -5,6 +5,7 @@ import * as K from './werkstoff/korrosion/bilder';
 import * as BE from './werkstoff/beanspruchung/bilder';
 import { hierarchie, massmerkmale } from './zeichnung/gps-grundsaetze/bilder';
 import { tafel } from './englisch/fertigung/bilder';
+import { formatTafel, linienTafel, normzahlLeiter, schriftfeldBild, schriftRaster } from './zeichnung/grundlagen/bilder';
 import { fuegeBild, fuegeTafel } from './zeichnung/schweissen/fuegen';
 import { dichtungRadialAxial, oringDruck, zylinderSchnitt } from './maschinen/zylinder';
 import { endmassLicht, interferometer, luftmessung, messschraube, messuhrVergleich, schaltTaster } from './zeichnung/messtechnik';
@@ -53,6 +54,12 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   'fuege-schraeg': () => fuegeBild('schraeg'),
   'fuege-falz': () => fuegeBild('falz'),
   'fuege-druck': () => fuegeBild('druck'),
+  // Zeichnung: Zeichnungsgrundlagen (Tabellenbuch S. 64–69, Normen-Auszug)
+  'zg-formate': () => formatTafel({ masse: true }),
+  'zg-schriftfeld': () => schriftfeldBild(),
+  'zg-linien': () => linienTafel(),
+  'zg-schrift': () => schriftRaster({ masse: true }),
+  'zg-normzahlen': () => normzahlLeiter(),
   // Englisch
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };

@@ -129,3 +129,9 @@
   - bm17 Konturpunkte an der Fase c × 45°, bm18 Mittelpunkt und Übergangspunkte am Radius, bm19 umgekehrt: R und M aus der Punktetabelle (plus «Fase oder Radius?»), bm20 Fehler finden: Punkt in der Bogenmitte von der Ecke statt von M gerechnet (Karte «pruefen»), bm21 Knobel: Hebel mit Tangente an zwei Bogen (sin β = (R1 − R2) : L).
 - Bilder `konturEcke()` und `hebelKontur()` in `bemassung/bilder.ts`: Nullpunkt unten links, Konturpunkte orange, Koordinatentabelle unter dem Teil (am Handy Schrift 11–16 px).
 - Formelkarte: 4 neue Zeilen (Fase, Radius, Punkt auf dem Bogen, Tangente).
+
+## Zeichnungsgrundlagen (05.12.2026, Buchpaket P2)
+- Neues Kapitel `zeichnung/grundlagen` (neu/#/zeichnung/grundlagen): 46 Aufgaben zg1–zg46 in 6 Lernkarten (Normung, Formate und Schriftfeld, Massstäbe, Linien, Normschrift, Normzahlen). Kreativ: zg6, zg15, zg20, zg28, zg30, zg37.
+- Quellen: TB S. 64–69, NA S. 8–30 (Normung), 39–44 (Grundanforderungen, Linien, Schrift, Formate, Massstäbe), 85–86 (Normzahlen). Prüfung: Klausur 1 Zeichnungstechnik ohne Unterlagen.
+- Buchdaten in `grundlagen/daten.ts` mit Seitenangabe. Test `tests/grundlagen-buch.test.ts` rechnet nach: A0 = 1 m², Halbieren, Rand 30/20 mm, 15 Massstäbe, Liniengruppen 2 : 1 und 1 : √2, Form B (d = h/10, a = 2 d, c ≈ h/√2), römische Zahlen 1687/1999/2017, R5/R10, Stufensprung, Behälter Tab. 85/1 (≈ 1, 2, 4, 8 L), Radien.
+- Offene Fragen (Elias fragen): Massstab im Schriftfeld, DIN-Wortlaut, Zeilenabstand NA/TB, Linienbuchstaben C/D/E, kleinste Schrift auf A0/A1. Siehe `VERBESSERUNGEN.md`.

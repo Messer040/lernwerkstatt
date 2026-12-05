@@ -172,3 +172,31 @@ WISSEN.push(
     'Ein Stempel drückt beide Bleche zusammen in eine Matrize. Die Bleche verformen sich und verhaken sich ohne Zusatzteil. Im Schnitt sieht man den Napf mit dem Stempelabdruck Ø5. Die Höhe beider Bleche ist 4. In der Ansicht zeigt die Pfeillinie auf einen Fügepunkt. Angabe auf der Bezugs-Volllinie: «5×4» und das Symbol der Druckfügeverbindung.',
     { bild: 'fuege-druck', formel: '5×4 + Druckfüge-Symbol' }),
 );
+
+// Zeichnungsgrundlagen: Tabellenbuch S. 64–69, Normen-Auszug S. 8–14, 39–44, 85–86 (Heilige Bibliothek, Buchtreue). Eigene Worte.
+const zg = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, quelle: string, extra: Partial<Wissen> = {}): Wissen => ({
+  id, thema, art, titel, text, kapitel: 'grundlagen', quelle, datum: '2026-12-05', ...extra,
+});
+WISSEN.push(
+  zg('zg-normung', 'Zeichnungsgrundlagen', 'begriff', 'Normung, DIN, ISO, SNV',
+    'Normung ist die einmalige Lösung eines Vorganges, der sich wiederholt. Sie ist zeitlich begrenzt und dient Sicherheit und Qualität. DIN = Deutsches Institut für Normung. ISO = Internationale Organisation für Normung (Genf). SNV = Schweizerische Normen-Vereinigung, sie betreut ISO und CEN. CEN = Europäisches Komitee für Normung. IEC = Internationale Elektrotechnische Kommission. Die Schweiz übernimmt alle EN als SN EN.',
+    'Normen-Auszug 1.2 (S. 8–13), Tabellenbuch (Normen)'),
+  zg('zg-formate', 'Zeichnungsgrundlagen', 'bild', 'Formate Reihe A',
+    'A0 = 841 × 1189 mm = 1 m², Seitenverhältnis 1 : √2. Halbiert man die lange Seite, entsteht das nächste Format: A1 594 × 841, A2 420 × 594, A3 297 × 420, A4 210 × 297, A5 148 × 210. A0 bis A3 nur quer, A4 quer oder hoch. Zeichenfläche A4: 180 × 277 mm, A3: 277 × 390 mm.',
+    'Normen-Auszug Tab. 44/1, Tabellenbuch S. 66', { bild: 'zg-formate', formel: 'A_n = 1 m² : 2^n' }),
+  zg('zg-schriftfeld', 'Zeichnungsgrundlagen', 'bild', 'Schriftfeld',
+    'Das Schriftfeld steht rechts unten in der Zeichenfläche und ist 180 mm breit. Die Feldmasse sind frei. Erforderlich: Eigentümer, Titel (max. 25 Zeichen), Sachnummer (max. 16), Ausgabedatum, Dokumentenart, Zeichnungs-Ersteller, genehmigende Person. Massstab, Projektionssinnbild, Toleranzen und Oberflächenangaben stehen nach Tabellenbuch ausserhalb des Schriftfeldes.',
+    'Tabellenbuch S. 66', { bild: 'zg-schriftfeld' }),
+  zg('zg-massstab', 'Zeichnungsgrundlagen', 'formel', 'Massstäbe',
+    'Vergrösserungen 50 : 1, 20 : 1, 10 : 1, 5 : 1, 2 : 1. Natürliche Grösse 1 : 1. Verkleinerungen 1 : 2, 1 : 5, 1 : 10, 1 : 20, 1 : 50, 1 : 100, 1 : 200, 1 : 500, 1 : 1000. Die Masszahl ist immer das wirkliche Mass. Zu grosser Massstab: mehr Papier- und Reprokosten. Zu kleiner Massstab: mehr Kleinarbeit.',
+    'Normen-Auszug Tab. 44/2, Tabellenbuch S. 65', { formel: 'l_Z = l_W · M' }),
+  zg('zg-linien', 'Zeichnungsgrundlagen', 'bild', 'Linienarten und Linienbreiten',
+    'Volllinie breit (01.2): sichtbare Kanten. Volllinie schmal (01.1): Mass-, Hilfs- und Hinweislinien, Schraffuren. Strichlinie schmal (02.1): verdeckte Kanten. Strich-Punktlinie schmal (04.1): Mittellinien, Lochkreise. Strich-Punktlinie breit (04.2): Schnittebenen. Strich-Zweipunktlinie schmal (05.1): Nachbarteile, Endstellungen. Breiten: A4–A2 0,5 und 0,25 mm, A1/A0 0,7 und 0,35 mm. Strich 12 · d, Lücke 3 · d, langer Strich 24 · d.',
+    'Tabellenbuch S. 68–69, Normen-Auszug Tab. 40/1', { bild: 'zg-linien' }),
+  zg('zg-schrift', 'Zeichnungsgrundlagen', 'bild', 'Normschrift',
+    'Empfohlen ist Schriftform B: Linienbreite d = h/10, Buchstabenabstand a = 2 · d, Kleinbuchstaben c ≈ 0,7 · h. Senkrecht oder 15° nach rechts geneigt. Schrifthöhe mindestens 3,5 mm (für Indexangaben 2,5 mm), weil Zeichnungen um 1 bis 3 Formatsprünge verkleinert werden. Bei LA, TV darf a auf d halbiert werden.',
+    'Normen-Auszug Tab. 42/1, Tabellenbuch S. 64', { bild: 'zg-schrift', formel: 'd = h/10 · a = 2 · d' }),
+  zg('zg-normzahlen', 'Zeichnungsgrundlagen', 'bild', 'Normzahlen',
+    'Normzahlen sind Vorzugszahlen, z. B. für Längen und Radien. In R5, R10, R20, R40 wird 1 bis 10 in 5, 10, 20, 40 verhältnisgleiche Stufen geteilt. Stufensprung R5 ≈ 1,6, R10 ≈ 1,25, R20 ≈ 1,12, R40 ≈ 1,06. R5 vor R10 vor R20 vor R40. Beispiel: Behälter d = 100, h = 125 mm (R10) fasst ca. 1 L.',
+    'Tabellenbuch S. 65, Normen-Auszug 2.7 (S. 85–86)', { bild: 'zg-normzahlen', formel: 'q = ⁿ√10' }),
+);

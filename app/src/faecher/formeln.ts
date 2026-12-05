@@ -620,5 +620,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     m3: ['Rundlauf = grösster Wert − kleinster Wert'],
     m4: ['Rundlauf = grösste Spannweite einer Stelle', 'Gesamtlauf = grösster Wert − kleinster Wert (alle Stellen)'],
   },
+  'zeichnung/grundlagen': {
+    zg13: [], zg34: [], zg39: [],
+    zg27: ['Strich = 12 · d', 'Lücke = 3 · d', 'langer Strich = 24 · d'],
+    zg35: ['d = h : 10', 'a = 2 · d', 'c ≈ 0,7 · h'],
+    zg36: ['h = 10 · d (Form B)', 'h = 14 · d (Form A)'],
+    zg42: ['q = ⁿ√10'],
+    zg43: ['q = ⁿ√10'],
+  },
   'zeichnung/zusammen': { zs10: [], zs13: [], zs15: [] },
 };
