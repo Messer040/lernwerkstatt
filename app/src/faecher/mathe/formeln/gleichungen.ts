@@ -105,10 +105,10 @@ export const GLEICHUNGEN: Task[] = [
       return { a, b, c: a + (d - b) * x, d, e: h + k, f, g, h };
     }),
     draw: (p) => waage(`${p.e} − ${ax(p.f)}`, `${ax(p.g)} + ${p.h}`),
-    text: (p) => `Löse mit vollständigem Lösungsweg: a) ${eq(`${p.a} − ${ax(p.b)} = ${p.c} − ${ax(p.d)}`)} &nbsp; b) ${eq(`${p.e} − ${ax(p.f)} = ${ax(p.g)} + ${p.h}`)} (Resultat als Bruch oder auf 3 Stellen)`,
+    text: (p) => `Löse mit vollständigem Lösungsweg: a) ${eq(`${p.a} − ${ax(p.b)} = ${p.c} − ${ax(p.d)}`)} &nbsp; b) ${eq(`${p.e} − ${ax(p.f)} = ${ax(p.g)} + ${p.h}`)} (b: auf 3 Stellen runden)`,
     asks: (p) => [{ k: 'a) x', unit: '', v: (p.c - p.a) / (p.d - p.b) }, { k: 'b) x', unit: '', v: (p.e - p.h) / (p.f + p.g), d: 3 }],
     fehler: (p) => [{ ask: 1, v: (p.f + p.g) / (p.e - p.h), msg: `Kehrwert erwischt. Aus ${p.e - p.h} = ${ax(p.f + p.g)} folgt x = ${p.e - p.h} : ${p.f + p.g}.` }],
-    tipps: () => ['Bring alle x auf die Seite, wo danach mehr x stehen. So bleibt die Zahl vor x positiv.', 'Zuerst | + (x-Glied), dann | − (Zahl), dann | : (Zahl vor x).', 'Geht die Division nicht auf, lass das Resultat als Bruch stehen.'],
+    tipps: () => ['Bring alle x auf die Seite, wo danach mehr x stehen. So bleibt die Zahl vor x positiv.', 'Zuerst | + (x-Glied), dann | − (Zahl), dann | : (Zahl vor x).', 'Geht die Division nicht auf, schreibst du im Lösungsweg den Bruch. In das Feld gehört die Zahl auf 3 Stellen.'],
     loesung: (p) => [...wegHtml(wegFu3a(p), 'a)'), ...wegHtml(wegFu3b(p), 'b)')],
     erklaerung: (p) => {
       const xa = (p.c - p.a) / (p.d - p.b), xb = (p.e - p.h) / (p.f + p.g);

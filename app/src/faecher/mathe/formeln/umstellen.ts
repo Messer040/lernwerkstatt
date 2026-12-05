@@ -23,6 +23,22 @@ export function gegeben(def: FormelDef, nach: string, w: Werte): Werte {
   return out;
 }
 
+/** Zufallswerte, bei denen keine falsche Umstellung (fast) dasselbe Resultat gibt wie die richtige.
+ * Sonst wäre eine Falle bei z. B. I = 1 A oder F_1 = F_2 nicht von der richtigen Formel zu unterscheiden (Probe mit Zahlen). */
+export function werteOhneKoinzidenz(def: FormelDef, u: Umstellung): Werte {
+  let w = gegeben(def, u.nach, def.werte());
+  for (let i = 0; i < 300; i++) {
+    const v = auswerten(formVon(u), w);
+    const nah = u.falsch.some((f) => {
+      const x = auswerten(f.form, w);
+      return Number.isFinite(x) && Math.abs(x - v) <= Math.abs(v) * TOL;
+    });
+    if (!nah) return w;
+    w = gegeben(def, u.nach, def.werte());
+  }
+  return w;
+}
+
 export const defVon = (p: PU) => formel(p.f);
 export const umVon = (p: PU): Umstellung => defVon(p).um.find((u) => u.nach === p.nach)!;
 /** Resultat aus den angezeigten Werten. */
@@ -89,7 +105,7 @@ function zufall(ids: string[], nur?: (u: Umstellung) => boolean): () => PU {
   return () => {
     const def = formel(pick(ids));
     const u = pick(def.um.filter((x) => !nur || nur(x)));
-    return { f: def.id, nach: u.nach, w: gegeben(def, u.nach, def.werte()), o: mische(4) };
+    return { f: def.id, nach: u.nach, w: werteOhneKoinzidenz(def, u), o: mische(4) };
   };
 }
 const buchPU = (id: string): PU => {
@@ -178,7 +194,7 @@ const fu9 = task<P9>({
   id: 'fu9', karte: 'umstellen', stufe: 1, familie: 'bild', title: 'Welcher Schritt hilft?', src: 'nach RB S. 29',
   gen: () => {
     const e = pick(EIN_SCHRITT), def = formel(e.f);
-    return { ...e, w: gegeben(def, e.nach, def.werte()), o: mische(4), o2: mische(4) };
+    return { ...e, w: werteOhneKoinzidenz(def, def.um.find((x) => x.nach === e.nach)!), o: mische(4), o2: mische(4) };
   },
   draw: formelWaage,
   text: (p) => `Die Formel ${grundHtml(defVon(p))} soll nach ${p.nach} umgestellt werden (Bild: ${p.nach} violett). a) Welchen Schritt machst du auf beiden Seiten? b) Wie lautet die umgestellte Formel?`,
