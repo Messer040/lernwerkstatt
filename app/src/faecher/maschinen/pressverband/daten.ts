@@ -67,7 +67,7 @@ export const smm = (x: number) => (x === 0 ? '0' : (x > 0 ? '+' : '−') + (Math
 
 /**
  * Übermass in µm, wie in der Klausur als positive Zahl (Welle minus Bohrung).
- * NA S. 99 und RB S. 154 rechnen Bohrung minus Welle und schreiben das Übermass negativ.
+ * NA S. 98–99 rechnet Bohrung minus Welle und schreiben das Übermass negativ.
  * g = Grösstübermass (Höchstübermass) = es − EI, k = Kleinstübermass (Mindestübermass) = ei − ES.
  */
 export const uebermass = (B: Abmass, W: Abmass) => ({ g: W[1] - B[0], k: W[0] - B[1] });

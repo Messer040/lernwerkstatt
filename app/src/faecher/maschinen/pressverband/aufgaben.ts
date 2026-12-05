@@ -55,6 +55,10 @@ const NENN_ALLE = [8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50];
 const RB = 'nach Rechenbuch Metall S. 132';
 const KL = 'nach Klausur Niet- und Pressverbindung';
 const NA = 'nach Normen-Auszug Tab. 106/1 und 107/1';
+/** Werkstoff im Dativ für «aus …»: unlegiertem Stahl, Gusseisen. */
+const AUS: Record<Werkstoff, string> = { stahl: 'unlegiertem Stahl', guss: 'Gusseisen', alu: 'Aluminium', cuzn: 'CuZn-Legierung', legiert: 'legiertem Stahl' };
+/** Hinweis für negativ eingegebene Übermasse (Normen-Auszug: Bohrung − Welle). */
+const NEG = 'Im Normen-Auszug steht das Übermass negativ (Bohrung − Welle). Hier rechnen wir wie in der Klausur: Welle − Bohrung, also positiv.';
 const KREATIV = 'Kreativ';
 const EIGEN = 'Eigene Variante';
 
@@ -115,7 +119,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'pv2', karte: 'laenge', stufe: 1, familie: 'schaetzen', src: KREATIV,
     title: 'Kopfrechnen: Faustregel für Stahl',
-    gen: () => ({ teil: pick(['Stahlbrücke', 'Kranbahn', 'Rohrleitung', 'Stahlträger']), lm: pick([5, 10, 20, 25, 50]), dt: pick([20, 30, 40, 50, 60, 80]) }),
+    gen: () => ({ teil: pick(['Brücke', 'Kranbahn', 'Rohrleitung', 'Schiene']), lm: pick([5, 10, 20, 25, 50]), dt: pick([20, 30, 40, 50, 60, 80]) }),
     draw: (p) => B.stabDehnung({ teil: p.teil, l1: `l_1 = ${p.lm} m`, dl: 'Δl ≈ ?', t1: 't_1', t2: `t_1 + ${p.dt} K` }),
     text: (p) => `Faustregel: Stahl wird pro Meter Länge und pro 100 K etwa ${l('1,2 mm')} länger. Eine ${p.teil} aus Stahl ist ${l(p.lm + ' m')} lang. Sie wird um ${v('Δt = ' + p.dt + ' K')} wärmer. Schätze Δl im Kopf.`,
     asks: (p) => [{ k: 'Δl ≈', unit: 'mm', v: (1.2 * p.lm * p.dt) / 100, tol: 0.05 }],
@@ -167,7 +171,7 @@ export const AUFGABEN: Task[] = [
       { k: 'b) Δl kalt', unit: 'mm', v: aenderung(A_ST, p.L, p.k), d: 4 },
       wahl('c) Lager', p.o[0], 'Das Loslager', [
         ['Das Festlager', 'Das Festlager hält die Welle in Längsrichtung fest. Es darf nicht nachgeben.'],
-        ['Beide Lager zur Hälfte', 'Dann wäre die Welle in Längsrichtung nicht mehr geführt.'],
+        ['Beide Lager gleich stark', 'Dann wäre die Welle in Längsrichtung nicht mehr geführt.'],
       ]),
     ],
     fehler: (p) => [{ ask: 0, v: aenderung(A_ST, p.L / 1000, p.w), msg: 'Setze l_1 in mm ein. Dann kommt Δl in mm heraus.' }],
@@ -238,7 +242,7 @@ export const AUFGABEN: Task[] = [
       return { w1, w2, dl1: Math.round(aenderung(WERKSTOFF[w1].a, L, dt) * 1000) / 1000, dt };
     },
     draw: (p) => B.zweiStaebe({ n1: WERKSTOFF[p.w1].name, n2: WERKSTOFF[p.w2].name, k: WERKSTOFF[p.w2].a / WERKSTOFF[p.w1].a, dl1: `Δl_1 = ${fmt(p.dl1, 3)}`, dl2: 'Δl_2 = ?', t: `beide um ${p.dt} K erwärmt` }),
-    text: (p) => `Ein Stab aus ${WERKSTOFF[p.w1].name} wird um ${v(p.dt + ' K')} erwärmt und dabei ${l('Δl_1 = ' + fmt(p.dl1, 3) + ' mm')} länger. Ein gleich langer Stab aus ${WERKSTOFF[p.w2].name} wird gleich stark erwärmt. Wie viel wird er länger? α_l: ${WERKSTOFF[p.w1].name} ${aT(WERKSTOFF[p.w1].a)}, ${WERKSTOFF[p.w2].name} ${aT(WERKSTOFF[p.w2].a)}.`,
+    text: (p) => `Ein Stab aus ${AUS[p.w1]} wird um ${v(p.dt + ' K')} erwärmt und dabei ${l('Δl_1 = ' + fmt(p.dl1, 3) + ' mm')} länger. Ein gleich langer Stab aus ${AUS[p.w2]} wird gleich stark erwärmt. Wie viel wird er länger? α_l: ${WERKSTOFF[p.w1].name} ${aT(WERKSTOFF[p.w1].a)}, ${WERKSTOFF[p.w2].name} ${aT(WERKSTOFF[p.w2].a)}.`,
     asks: (p) => [{ k: 'Δl_2', unit: 'mm', v: (p.dl1 * WERKSTOFF[p.w2].a) / WERKSTOFF[p.w1].a, d: 3 }],
     fehler: (p) => [{ ask: 0, v: (p.dl1 * WERKSTOFF[p.w1].a) / WERKSTOFF[p.w2].a, msg: 'Umgekehrt: Der Werkstoff mit dem grösseren α_l dehnt sich mehr.' }],
     tipps: () => ['Gleiche Länge, gleiches Δt: Nur α_l ist anders.', 'Δl wächst im gleichen Verhältnis wie α_l.'],
@@ -247,7 +251,7 @@ export const AUFGABEN: Task[] = [
       return [
         eq('Δl_2 = Δl_1 · α_2 : α_1'),
         eq(`Δl_2 = ${fmt(p.dl1, 3)} mm · ${alphaText(WERKSTOFF[p.w2].a)} : ${alphaText(WERKSTOFF[p.w1].a)} = ${fmt(p.dl1 * k, 3)} mm`),
-        `Der Stab aus ${WERKSTOFF[p.w2].name} dehnt sich ${fmt(k)}-mal so stark. Aluminium dehnt sich etwa doppelt so stark wie Stahl.`,
+        `Der Stab aus ${AUS[p.w2]} dehnt sich ${fmt(k)}-mal so stark. Aluminium dehnt sich etwa doppelt so stark wie Stahl.`,
       ];
     },
   }),
@@ -271,6 +275,8 @@ export const AUFGABEN: Task[] = [
       { k: `b) ${UK}`, unit: 'mm', v: (p.x - H7(p.n)[1]) / 1000, d: 3 },
     ],
     fehler: (p) => [
+      { ask: 0, v: -p.x / 1000, msg: NEG },
+      { ask: 1, v: -(p.x - H7(p.n)[1]) / 1000, msg: NEG },
       { ask: 0, v: (p.x - H7(p.n)[1]) / 1000, msg: 'Das ist das Kleinstübermass. Für das grösste Übermass nimmst du die kleinste Bohrung (Mindestmass).' },
       { ask: 1, v: p.x / 1000, msg: 'Das ist das Grösstübermass. Für das kleinste Übermass nimmst du die grösste Bohrung (Höchstmass).' },
     ],
@@ -324,6 +330,8 @@ export const AUFGABEN: Task[] = [
     fehler: (p) => {
       const b = H7(p.n), w = W6(p.n, p.kl), u = uebermass(b, w);
       return [
+        { ask: 0, v: -u.g / 1000, msg: NEG },
+        { ask: 1, v: -u.k / 1000, msg: NEG },
         { ask: 0, v: (w[0] - b[0]) / 1000, msg: 'Für das grösste Übermass nimmst du die grösste Welle: es, nicht ei.' },
         { ask: 1, v: (w[1] - b[1]) / 1000, msg: 'Für das kleinste Übermass nimmst du die kleinste Welle: ei, nicht es.' },
         { ask: 2, v: (u.g + u.k) / 1000, msg: 'Passtoleranz = Grösstübermass minus Kleinstübermass.' },
@@ -403,6 +411,7 @@ export const AUFGABEN: Task[] = [
     fehler: (p) => {
       const w = W6(p.n, p.kl);
       return [
+        { ask: 1, v: H7(p.n)[1] - w[0], msg: NEG },
         { ask: 1, v: w[0], msg: 'Das ist Leas Resultat. Für das kleinste Übermass brauchst du die grösste Bohrung: ES.' },
         { ask: 1, v: w[1] - H7(p.n)[1], msg: 'Für das kleinste Übermass nimmst du die kleinste Welle: ei, nicht es.' },
       ];
@@ -540,7 +549,7 @@ export const AUFGABEN: Task[] = [
       return r.t2 > -190 && r.t2 < -30;
     })),
     draw: (p) => B.welleNabe({ zustand: 'kuehlen', dW: `Ø${p.n} ${p.kl}`, dB: `Ø${p.n} H7`, tW: 't_2 = ?', tB: 't_1 = 20 °C', welle: `Welle, ${WERKSTOFF[p.w].name}`, nabe: 'Zahnrad (Schnitt)' }),
-    text: (p) => `Ein Zahnrad wird auf eine Welle gefügt. Passung ${l('Ø' + p.n + ' H7/' + p.kl)}. Die Welle aus ${WERKSTOFF[p.w].name} wird gekühlt (Dehnverbindung). Beim Fügen soll ein Spiel von ${l(p.s + ' µm')} bleiben. Raumtemperatur ${v('t_1 = 20 °C')}. α_l = ${aT(WERKSTOFF[p.w].a)}. Abmasse: ${abm(p.n, p.kl)}. Berechne a) die nötige Durchmesseränderung Δd in mm, b) die Temperaturänderung Δt und c) die Fügetemperatur t_2.`,
+    text: (p) => `Ein Zahnrad wird auf eine Welle gefügt. Passung ${l('Ø' + p.n + ' H7/' + p.kl)}. Die Welle aus ${AUS[p.w]} wird gekühlt (Dehnverbindung). Beim Fügen soll ein Spiel von ${l(p.s + ' µm')} bleiben. Raumtemperatur ${v('t_1 = 20 °C')}. α_l = ${aT(WERKSTOFF[p.w].a)}. Abmasse: ${abm(p.n, p.kl)}. Berechne a) die nötige Durchmesseränderung Δd in mm, b) die Temperaturänderung Δt und c) die Fügetemperatur t_2.`,
     asks: (p) => {
       const r = kuehl(p);
       return [
@@ -598,7 +607,7 @@ export const AUFGABEN: Task[] = [
       return r.t2 > 80 && r.t2 < 320;
     }),
     draw: (p) => B.welleNabe({ zustand: 'erwaermen', dW: `Ø${p.n} ${p.kl}`, dB: `Ø${p.n} H7`, tW: '20 °C', tB: 't_2 = ?', welle: 'Welle', nabe: `Zahnrad, ${WERKSTOFF[p.w].name}` }),
-    text: (p) => `Ein Zahnrad aus ${WERKSTOFF[p.w].name} wird auf eine Welle geschrumpft. Passung ${l('Ø' + p.n + ' H7/' + p.kl)}. Das Zahnrad wird erwärmt. Fügespiel ${l(p.s + ' µm')}, Raumtemperatur ${v('t_1 = 20 °C')}, α_l = ${aT(WERKSTOFF[p.w].a)}. Abmasse: ${abm(p.n, p.kl)}. Berechne a) Δd in mm, b) Δt und c) die Temperatur t_2 des Zahnrads. Rechne mit d_1 = Mindestmass der Bohrung.`,
+    text: (p) => `Ein Zahnrad aus ${AUS[p.w]} wird auf eine Welle geschrumpft. Passung ${l('Ø' + p.n + ' H7/' + p.kl)}. Das Zahnrad wird erwärmt. Fügespiel ${l(p.s + ' µm')}, Raumtemperatur ${v('t_1 = 20 °C')}, α_l = ${aT(WERKSTOFF[p.w].a)}. Abmasse: ${abm(p.n, p.kl)}. Berechne a) Δd in mm, b) Δt und c) die Temperatur t_2 des Zahnrads. Rechne mit d_1 = Mindestmass der Bohrung.`,
     asks: (p) => {
       const r = warmN(p);
       return [{ k: 'a) Δd', unit: 'mm', v: r.dd, d: 3 }, { k: 'b) Δt', unit: 'K', v: r.dt, d: 1 }, { k: 'c) t_2', unit: '°C', v: r.t2, d: 1 }];
@@ -680,7 +689,7 @@ export const AUFGABEN: Task[] = [
     title: 'Wälzlager vor dem Einbau erwärmen',
     gen: erst({ d1: 100, t2: 95 }, () => ({ d1: pick([40, 50, 60, 80, 100, 120]), t2: pick([80, 85, 90, 95, 100]) })),
     draw: (p) => B.welleNabe({ zustand: 'erwaermen', dB: 'd_2 = ?', tB: `t_2 = ${p.t2} °C`, tW: '20 °C', welle: 'Welle', nabe: 'Lager-Innenring (Schnitt)' }),
-    text: (p) => `Ein Rillenkugellager wird vor dem Einbau erwärmt. Die Bohrung des Innenrings misst bei ${v('t_1 = 20 °C')} genau ${l('d_1 = ' + gm(p.d1) + ' mm')}. Das Lager wird auf ${v('t_2 = ' + p.t2 + ' °C')} erwärmt. α_l = ${aT(ALPHA_WAELZLAGER)} (Wälzlagerstahl). Berechne a) die Durchmesseränderung Δd und b) den Durchmesser d_2.`,
+    text: (p) => `Ein Rillenkugellager wird vor dem Einbau erwärmt. Die Bohrung des Innenrings misst bei ${v('t_1 = 20 °C')} genau ${l('d_1 = ' + gm(p.d1) + ' mm')}. Das Lager wird auf ${v('t_2 = ' + p.t2 + ' °C')} erwärmt. α_l = ${aT(ALPHA_WAELZLAGER)}. Berechne a) die Durchmesseränderung Δd und b) den Durchmesser d_2.`,
     asks: (p) => {
       const dd = aenderung(ALPHA_WAELZLAGER, p.d1, p.t2 - 20);
       return [{ k: 'a) Δd', unit: 'mm', v: dd, d: 4 }, { k: 'b) d_2', unit: 'mm', v: p.d1 + dd, d: 3, tol: 0.0006 / (p.d1 + dd) }];
@@ -753,8 +762,8 @@ export const AUFGABEN: Task[] = [
       const r = kuehl({ ...p, w: 'stahl' });
       return [
         wahl('a) Fehler', p.o[0], 'Fügespiel und Raumtemperatur vergessen', [
-          ['Nur das Fügespiel vergessen', 'Auch die Raumtemperatur fehlt: Tim rechnet t_2 = −Δt, als ob die Welle bei 0 °C startet.'],
-          ['Nur die Raumtemperatur vergessen', 'Auch das Fügespiel fehlt: Δd = Ü<sub>g</sub> + Fügespiel.'],
+          ['Nur das Fügespiel in Δd vergessen', 'Auch die Raumtemperatur fehlt: Tim rechnet t_2 = −Δt, als ob die Welle bei 0 °C startet.'],
+          ['Nur die Raumtemperatur 20 °C vergessen', 'Auch das Fügespiel fehlt: Δd = Ü<sub>g</sub> + Fügespiel.'],
           ['Kleinst- statt Grösstübermass genommen', 'Tim hat das Grösstübermass genommen. Das ist richtig.'],
         ]),
         { k: 'b) t_2', unit: '°C', v: r.t2, d: 1, neg: true, tol: tolT(r.t2, r.dt) },
@@ -939,7 +948,7 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: () => ['Denk an Teile aus Kunststoff, die man von Hand zusammensteckt.', 'Es klickt: Ein Haken federt aus und rastet hinter einer Kante ein.'],
     loesung: () => [
-      'a) Kabelbinder oder Abdeckkappe für Bohrungen. Auch ein Klettverschluss zählt dazu.',
+      'a) Kabelbinder oder Abdeckkappe für Bohrungen.',
       'b) Ein federnder Haken biegt sich beim Fügen aus und rastet hinter einer Kante ein.',
       'Schnappverbindungen gibt es lösbar (z. B. Abdeckkappe) und unlösbar (z. B. Kabelbinder ohne Lösehebel).',
     ],
