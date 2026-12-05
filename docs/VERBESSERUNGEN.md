@@ -125,6 +125,12 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
   - Übermass: Die Klausur schreibt Ü_g und Ü_k positiv (Welle minus Bohrung). Normen-Auszug und Rechenbuch schreiben es negativ (Bohrung minus Welle, «Höchst-/Mindestübermass»). Die App folgt der Klausur und nennt beide Schreibweisen. Was will der Lehrer?
   - Rechenbuch S. 290 Nr. 1: α_l ist nicht angegeben. Die Aufgabenbank rechnet mit 0,000 0119 (Tabelle 1) und nennt 0,000 016 (wie S. 132 Nr. 4) als Variante.
   - Rechenbuch S. 132 Nr. 8 (Schwungscheibe: welche Masse) und Nr. 10 (Toranlage: wo liegt a?) brauchen das Bild. In der Aufgabenbank mit «unklar» markiert.
+- [ ] **Ansichten und Schnitte (P10): offene Fragen** (S, 05.12., Elias fragen):
+  - Axonometrie (av13): Winkel und Verkürzungen (isometrisch 30°/30°, dimetrisch 7°/42° mit Tiefe 1 : 2, Kavalier 45° mit Tiefe 1 : 1, Kabinett 45° mit Tiefe 1 : 2) stehen im TB S. 70 nur im Bild. Werte nach DIN ISO 5456-3. Stimmen sie mit dem Buchbild überein? Foto von TB S. 70 schicken.
+  - Sinnbild der Projektionsmethode: TB S. 70 sagt «im Schriftfeld», die Fussnote S. 71 «auf dem Zeichnungsvordruck», NA «im Schriftfeld oder in dessen Nähe». Die App sagt «im Schriftfeld oder in dessen Nähe». Und: Die Länge des Kegelstumpfs ist im Textauszug nicht bemasst, das Bild nimmt sie an (H = 2 · h und d = 0,1 · h stehen im Buch).
+  - Methode 3: Das Sinnbild ist mit Kegelstumpf links und Kreisen rechts gezeichnet, die schmale Seite zeigt zu den Kreisen. Bitte mit dem Buchbild vergleichen.
+  - Kennbuchstaben: Im NA-Textauszug fehlt das Wurzelzeichen («um den Faktor –/2 grösser»). Die App nimmt √2 (3,5 mm → 5 mm). Stimmt das?
+  - Voll- und Halbschnitte von Drehteilen durch die Symmetrieebene sind in der App ohne Schnittverlauf und ohne «A-A» gezeichnet (übliche Praxis). Der NA sagt «Jeder Schnitt muss … gekennzeichnet sein». Will der Lehrer auch hier die Kennzeichnung?
 - [ ] **Wärmedehnung doppelt** (S, 05.12.): `maschinen/wellen` w20 rechnet mit α = 0,000 012 und ΔT, das Kapitel Pressverband mit den Buchwerten (RB S. 131: 0,000 0119, Δt nach TB S. 51). Paket P23 «Wärme» soll die Daten aus `maschinen/pressverband/daten.ts` übernehmen. w20 bei Gelegenheit angleichen.
 - [ ] **Aufgabenbank: README-Tabelle nachführen** (S, 05.12.): Neu sind `rechenbuch-metall/waermeausdehnung.json` (S. 130–132 und S. 290 Nr. 1, 15 Aufgaben) und `flaechenpressung-niet.json` (nur S. 123 Nr. 3). Generator in Node (`werkzeug/gen_rbm_waermeausdehnung.mjs`), weil Python auf dem Rechner fehlt. P6 durfte die README nicht ändern.
 
