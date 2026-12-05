@@ -32,6 +32,7 @@ import { uebersetzung } from './maschinen/uebersetzung';
 import { wellen } from './maschinen/wellen';
 import { lagerarten } from './maschinen/lagerarten';
 import { fuehrungen } from './maschinen/fuehrungen';
+import { kegel } from './maschinen/kegel';
 import { gpsGrundsaetze, gpsVertieft } from './zeichnung/gps-grundsaetze';
 import { gpsWerkstatt } from './zeichnung/gps-werkstatt';
 import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
@@ -81,8 +82,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'maschinen',
     title: 'Maschinentechnik',
-    kurz: 'Zahnräder, Getriebearten, Übersetzung, Wellen, Lager, Führungen',
-    kapitel: [getriebearten, zahnrad, uebersetzung, wellen, lagerarten, fuehrungen],
+    kurz: 'Zahnräder, Getriebearten, Übersetzung, Wellen, Lager, Führungen, Kegel',
+    kapitel: [getriebearten, zahnrad, uebersetzung, wellen, lagerarten, fuehrungen, kegel],
     wissen: WISSEN_MASCHINEN,
   },
   {
