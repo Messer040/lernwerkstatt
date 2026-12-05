@@ -208,3 +208,38 @@ export function tau(A: number[], Bt: number[]) {
   txt(s, 580, y - 16, 'Team B', { 'font-size': 15, 'font-weight': 600, 'text-anchor': 'end' });
   return s;
 }
+
+/**
+ * Zentrales Kräftesystem (Tabellenbuch S. 33): zwei Kräfte an einer Ringschraube im X-Y-Koordinatensystem.
+ * a1, a2 = spitze Winkel zur x-Achse; F_1 zeigt nach rechts oben, F_2 nach links oben. Optional die Resultierende.
+ */
+export function komponenten(p: { F1: number; a1: number; F2: number; a2: number }, o: { F1?: string; F2?: string; res?: { F: number; a: number; lab: string } } = {}) {
+  const s = blatt(300, 'Zwei Kräfte im X-Y-Koordinatensystem');
+  const x0 = 320, y0 = 230, k = 160 / Math.max(p.F1, p.F2, o.res?.F ?? 0);
+  // Achsen
+  line(s, 90, y0, 560, y0, { stroke: C.GRAU, 'stroke-dasharray': '6 4' });
+  line(s, x0, y0 + 40, x0, 24, { stroke: C.GRAU, 'stroke-dasharray': '6 4' });
+  txt(s, 566, y0 + 5, 'x', { fill: C.GRAU, 'font-size': 16 });
+  txt(s, x0 + 8, 34, 'y', { fill: C.GRAU, 'font-size': 16 });
+  // Ringschraube auf der Platte
+  s.append(el('rect', { x: x0 - 60, y: y0 + 8, width: 120, height: 24, fill: C.GESTELL, stroke: '#555' }));
+  s.append(el('circle', { cx: x0, cy: y0, r: 11, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 5 }));
+  const bogen = (a0: number, a1: number, rr: number, lab: string, links: boolean) => {
+    const P = (a: number) => [x0 + rr * Math.cos((a * Math.PI) / 180), y0 - rr * Math.sin((a * Math.PI) / 180)];
+    const [ax, ay] = P(a0), [bx, by] = P(a1);
+    s.append(el('path', { d: `M${ax},${ay} A${rr},${rr} 0 0 ${links ? 1 : 0} ${bx},${by}`, fill: 'none', stroke: C.INK }));
+    const [tx, ty] = P((a0 + a1) / 2);
+    txt(s, tx + (links ? -6 : 6), ty + 4, lab, { 'font-size': 15, 'text-anchor': links ? 'end' : 'start' });
+  };
+  const [e1x, e1y] = kraftWinkel(s, x0, y0, p.a1, p.F1 * k, o.F1 ?? `F_1 = ${p.F1} N`, { dx: 6, dy: -8, t: { 'font-size': 16 } });
+  const [e2x, e2y] = kraftWinkel(s, x0, y0, 180 - p.a2, p.F2 * k, o.F2 ?? `F_2 = ${p.F2} N`, { dx: -6, dy: -8, t: { 'font-size': 16, 'text-anchor': 'end' } });
+  bogen(0, p.a1, 64, 'α_1', false);
+  bogen(180, 180 - p.a2, 64, 'α_2', true);
+  if (o.res) {
+    const a = o.res.a;
+    kraftWinkel(s, x0, y0, a, o.res.F * k, o.res.lab, { res: true, dx: a > 90 ? -6 : 6, dy: -8, t: { 'font-size': 16, 'text-anchor': a > 90 ? 'end' : 'start' } });
+    line(s, e1x, e1y, e1x + (e2x - x0), e1y + (e2y - y0), { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
+    line(s, e2x, e2y, e2x + (e1x - x0), e2y + (e1y - y0), { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
+  }
+  return s;
+}

@@ -3,20 +3,22 @@ import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 
+// Formelzeichen und Namen wie Tabellenbuch Metall S. 35 (Drehmoment und Hebel) und S. 33 (Vorzeichen der Momente).
 export const drehmoment: Kapitel = {
   id: 'dreh',
   title: 'Drehmoment, Hebelgesetz',
   kurz: 'Kraft mal Hebelarm, Gleichgewicht am Hebel',
   formeln: [
-    { name: 'Drehmoment', f: eq(m('M') + ' = ' + f('F') + ' · ' + l('l')), g: 'M in Nm, F in N, l in m' },
-    { name: 'Hebelgesetz', f: eq('Σ ' + m('M links') + ' = Σ ' + m('M rechts')), g: 'Gleichgewicht: Momente heben sich auf' },
-    { name: 'Zwei Kräfte', f: eq(f('F₁') + ' · ' + l('l₁') + ' = ' + f('F₂') + ' · ' + l('l₂')), g: 'l immer vom Drehpunkt aus messen' },
+    { name: 'Drehmoment', f: eq(m('M') + ' = ' + f('F') + ' · ' + l('l')), g: 'M in N·m, F in N, l = wirksame Hebellänge in m: rechtwinkliger Abstand zwischen Drehpunkt und Wirkungslinie. Bei Scheiben ist l der Radius r' },
+    { name: 'Hebelgesetz', f: eq('Σ' + m('M_l') + ' = Σ' + m('M_r')), g: 'ΣM_l = Summe aller linksdrehenden, ΣM_r = Summe aller rechtsdrehenden Drehmomente' },
+    { name: 'Hebelgesetz bei nur zwei Kräften', f: eq(f('F_1') + ' · ' + l('l_1') + ' = ' + f('F_2') + ' · ' + l('l_2')), g: 'l immer vom Drehpunkt aus messen' },
+    { name: 'Gleichgewicht der Drehmomente', f: eq('ΣM(D) = 0') + ' &nbsp;·&nbsp; ' + eq(m('M_l') + ' − ' + m('M_r') + ' = 0'), g: 'D = Drehpunkt. Vorzeichen: linksdrehend +, rechtsdrehend −' },
     { name: 'Schräge Kraft', f: eq(l('l') + ' = L · sin α'), g: 'l = senkrechter Abstand zur Wirkungslinie' },
     { name: 'Schräge Kraft (Tafel)', f: eq(m('M') + ' = ' + f('F') + ' · r · sin α = ' + f('F_y') + ' · r = ' + f('F') + " · r'"), g: "r = Abstand Drehpunkt–Angriffspunkt, F_y = F · sin α, r' = r · sin α (wirksamer Hebelarm)" },
   ],
   karten: [
     { id: 'moment', title: 'Drehmoment berechnen', ziel: 'Du berechnest M = F · l und stellst die Formel um.' },
-    { id: 'gleichgewicht', title: 'Gleichgewicht am Hebel', ziel: 'Du setzt linksdrehende und rechtsdrehende Momente gleich.', hilfreich: ['moment'] },
+    { id: 'gleichgewicht', title: 'Gleichgewicht am Hebel', ziel: 'Du setzt linksdrehende und rechtsdrehende Momente gleich (ΣM_l = ΣM_r) und rechnest mit Vorzeichen: ΣM(D) = 0.', hilfreich: ['moment'] },
     { id: 'einseitig', title: 'Hebel im Alltag', ziel: 'Du erkennst Drehpunkt und Hebelarme an echten Bauteilen.', hilfreich: ['gleichgewicht'] },
     { id: 'kombi', title: 'Kombiniert', ziel: 'Du verbindest Hebelgesetz mit Druck, Fläche oder Gewicht.', hilfreich: ['einseitig'] },
   ],

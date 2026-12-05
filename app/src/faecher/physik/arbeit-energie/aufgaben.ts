@@ -1,8 +1,9 @@
-// Aufgaben zum Kapitel Arbeit, Energie: Hub-, Reibungs-, Spannarbeit, potenzielle und kinetische Energie.
+// Aufgaben zum Kapitel Arbeit, Energie: Hub-, Reibungs-, Federarbeit, Federkraft, potenzielle und kinetische Energie.
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 
 const g = 9.81;
 const kin = (m: number, kmh: number) => (m * (kmh / 3.6) ** 2) / 2;
@@ -346,26 +347,26 @@ export const AUFGABEN: Task[] = [
     ],
   }),
 
-  // ---------- Feder: Spannarbeit ----------
+  // ---------- Feder: Federarbeit = Federenergie W_p (Tabellenbuch S. 36) ----------
 
   task({
     id: 'abx3', karte: 'feder', stufe: 1, familie: 'rechnen', src: 'Buch Arbeit, Beispiel Feder-Spannarbeit',
     title: 'Feder vorspannen',
     gen: () => ({ R: pick([5, 9.25, 12, 20]), s: pick([15, 20, 25, 30]) }),
     draw: (p) => B.feder(p, { R: `R = ${fmt(p.R)} N/mm`, F: 'F' }),
-    text: (p) => `Welche Spannarbeit ist nötig, wenn eine Feder mit der Federrate R = ${fmt(p.R)} N/mm um ${l(p.s + ' mm')} vorgespannt wird?`,
-    asks: (p) => [{ k: 'W', unit: 'N·m', v: (p.R * p.s * p.s) / 2000 }],
+    text: (p) => `Welche Federarbeit (Federenergie W_p) ist nötig, wenn eine Feder mit der Federrate R = ${fmt(p.R)} N/mm um ${l(p.s + ' mm')} vorgespannt wird?`,
+    asks: (p) => [{ k: 'W_p', unit: 'N·m', v: (p.R * p.s * p.s) / 2000 }],
     fehler: (p) => [
       { ask: 0, v: (p.R * p.s * p.s) / 2, msg: 'Das ist die Arbeit in N·mm. Für N·m teilst du noch durch 1000.' },
       { ask: 0, v: (p.R * p.s * p.s) / 1000, msg: 'Du hast den Faktor : 2 vergessen. Die Federkraft wächst von 0 an, das gibt ein Dreieck.' },
     ],
     tipps: () => [
       'Die Federkraft wächst mit dem Weg. Die Arbeit ist die Dreieckfläche.',
-      'W = R · s² : 2. Mit R in N/mm und s in mm kommt N·mm heraus.',
+      'W_p = R · s² : 2. Mit R in N/mm und s in mm kommt N·mm heraus.',
       'Teile durch 1000, dann hast du N·m.',
     ],
     loesung: (p) => [
-      `${eq(w('W') + ' = R · s² : 2 = ' + fmt(p.R) + ' N/mm · (' + p.s + ' mm)² : 2 = ' + fmt((p.R * p.s * p.s) / 2) + ' N·mm = ' + w(fmt((p.R * p.s * p.s) / 2000, 3) + ' N·m'))}`,
+      `${eq(w('W_p') + ' = R · s² : 2 = ' + fmt(p.R) + ' N/mm · (' + p.s + ' mm)² : 2 = ' + fmt((p.R * p.s * p.s) / 2) + ' N·mm = ' + w(fmt((p.R * p.s * p.s) / 2000, 3) + ' N·m'))}`,
       'Dreieck statt Rechteck: Die Federkraft wächst von 0 an. Darum : 2.',
     ],
   }),
@@ -375,10 +376,10 @@ export const AUFGABEN: Task[] = [
     title: 'Druckfeder',
     gen: () => ({ R: pick([10, 24.5, 30]), s: pick([15, 23, 30]) }),
     draw: (p) => B.feder(p, { R: `R = ${fmt(p.R)} N/mm`, F: 'F = ?' }),
-    text: (p) => `Eine Druckfeder mit R = ${fmt(p.R)} N/mm wird ohne Vorspannung eingebaut. Wie gross sind a) die Federkraft bei ${l('s = ' + p.s + ' mm')} und b) die Spannarbeit?`,
+    text: (p) => `Eine Druckfeder mit R = ${fmt(p.R)} N/mm wird ohne Vorspannung eingebaut. Wie gross sind a) die Federkraft bei ${l('s = ' + p.s + ' mm')} und b) die Federenergie W_p?`,
     asks: (p) => [
       { k: 'a) F', unit: 'N', v: p.R * p.s },
-      { k: 'b) W', unit: 'N·m', v: (p.R * p.s * p.s) / 2000 },
+      { k: 'b) W_p', unit: 'N·m', v: (p.R * p.s * p.s) / 2000 },
     ],
     fehler: (p) => [
       { ask: 0, v: p.R / p.s, msg: 'Du hast geteilt. Die Federkraft ist F = R · s.' },
@@ -387,12 +388,12 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: () => [
       'Die Feder folgt dem Federgesetz: Kraft und Weg sind proportional.',
-      'a) F = R · s. b) W = F · s : 2, weil die Kraft von 0 anwächst.',
+      'a) F = R · s. b) W_p = F · s : 2, weil die Kraft von 0 anwächst.',
       'Für N·m teilst du N·mm durch 1000.',
     ],
     loesung: (p) => [
       `a) ${eq(f('F') + ' = R · s = ' + fmt(p.R) + ' · ' + p.s + ' = ' + f(fmt(p.R * p.s) + ' N'))}`,
-      `b) ${eq(w('W') + ' = F · s : 2 = ' + fmt(p.R * p.s) + ' · ' + p.s + ' : 2 = ' + fmt((p.R * p.s * p.s) / 2) + ' N·mm = ' + w(fmt((p.R * p.s * p.s) / 2000, 3) + ' N·m'))}`,
+      `b) ${eq(w('W_p') + ' = F · s : 2 = ' + fmt(p.R * p.s) + ' · ' + p.s + ' : 2 = ' + fmt((p.R * p.s * p.s) / 2) + ' N·mm = ' + w(fmt((p.R * p.s * p.s) / 2000, 3) + ' N·m'))}`,
     ],
   }),
 
@@ -400,11 +401,11 @@ export const AUFGABEN: Task[] = [
     id: 'a6', karte: 'feder', stufe: 2, familie: 'waswaere', src: 'Kreativ · Was wäre wenn',
     title: 'Was wäre wenn: Feder doppelt so weit spannen',
     gen: () => ({ R: pick([5, 8, 10, 12]), s: pick([10, 15, 20]), k: pick([2, 3]) }),
-    draw: (p) => B.feder({ s: p.s }, { R: `R = ${fmt(p.R)} N/mm`, F: 'F', W: `W bei s = ${p.s} mm` }),
-    text: (p) => `Eine Feder mit R = ${fmt(p.R)} N/mm wird um ${l(p.s + ' mm')} gespannt. Dann spannst du sie um ${l('s = ' + p.k * p.s + ' mm')}, also ${p.k}-mal so weit. a) Wie ändert sich die Spannarbeit? b) Wie gross ist sie bei ${p.k * p.s} mm?`,
+    draw: (p) => B.feder({ s: p.s }, { R: `R = ${fmt(p.R)} N/mm`, F: 'F', W: `W_p bei s = ${p.s} mm` }),
+    text: (p) => `Eine Feder mit R = ${fmt(p.R)} N/mm wird um ${l(p.s + ' mm')} gespannt. Dann spannst du sie um ${l('s = ' + p.k * p.s + ' mm')}, also ${p.k}-mal so weit. a) Wie ändert sich die Federenergie W_p? b) Wie gross ist sie bei ${p.k * p.s} mm?`,
     asks: (p) => [
       {
-        kind: 'choice', k: 'a) Spannarbeit',
+        kind: 'choice', k: 'a) Federenergie',
         opts: [`${p.k}-mal so gross`, `${p.k * p.k}-mal so gross`, 'gleich gross'],
         a: 1,
         why: [
@@ -413,22 +414,151 @@ export const AUFGABEN: Task[] = [
           'Weiter spannen kostet mehr Arbeit. Die Arbeit bleibt nicht gleich.',
         ],
       },
-      { k: 'b) W', unit: 'N·m', v: (p.R * (p.k * p.s) ** 2) / 2000 },
+      { k: 'b) W_p', unit: 'N·m', v: (p.R * (p.k * p.s) ** 2) / 2000 },
     ],
     fehler: (p) => [
-      { ask: 1, v: (p.k * p.R * p.s * p.s) / 2000, msg: `Du hast die alte Arbeit mit ${p.k} multipliziert. Der Weg steht im Quadrat: W = R · s² : 2.` },
+      { ask: 1, v: (p.k * p.R * p.s * p.s) / 2000, msg: `Du hast die alte Arbeit mit ${p.k} multipliziert. Der Weg steht im Quadrat: W_p = R · s² : 2.` },
       { ask: 1, v: (p.R * (p.k * p.s) ** 2) / 2, msg: 'Das ist die Arbeit in N·mm. Für N·m teilst du noch durch 1000.' },
     ],
     tipps: () => [
       'Bei der Feder wächst die Kraft mit dem Weg. Wie wächst dann die Arbeit?',
-      'W = R · s² : 2. Der Weg steht im Quadrat.',
+      'W_p = R · s² : 2. Der Weg steht im Quadrat.',
       'Setze den neuen Weg s = k · s₁ ein. Dann durch 1000 für N·m.',
     ],
     loesung: (p) => [
       `Neuer Weg: ${eq(l('s') + ' = ' + p.k + ' · ' + p.s + ' mm = ' + l(p.k * p.s + ' mm'))}`,
-      `${eq(w('W') + ' = R · s² : 2 = ' + fmt(p.R) + ' · ' + p.k * p.s + '² : 2 = ' + fmt((p.R * (p.k * p.s) ** 2) / 2) + ' N·mm = ' + w(fmt((p.R * (p.k * p.s) ** 2) / 2000, 3) + ' N·m'))}`,
+      `${eq(w('W_p') + ' = R · s² : 2 = ' + fmt(p.R) + ' · ' + p.k * p.s + '² : 2 = ' + fmt((p.R * (p.k * p.s) ** 2) / 2) + ' N·mm = ' + w(fmt((p.R * (p.k * p.s) ** 2) / 2000, 3) + ' N·m'))}`,
       `Vergleich mit vorher (${fmt((p.R * p.s * p.s) / 2000, 3)} N·m): Faktor ${p.k}² = ${p.k * p.k}. Doppelter Weg gibt vierfache Arbeit.`,
     ],
+  }),
+
+  // Federkraft und Federkraftänderung (Tabellenbuch Metall S. 34: F = R · s, ΔF = R · Δs)
+
+  task({
+    id: 'af1', karte: 'feder', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 34, Beispiel Druckfeder',
+    title: 'Druckfeder: Federkraft und Kraftänderung',
+    gen: erst({ R: 8, s: 12, ds: 5 }, () => ({ R: pick([4, 6, 8, 12.5, 15]), s: pick([10, 12, 15, 20]), ds: pick([4, 5, 8, 10]) })),
+    draw: (p) => B.feder({ s: p.s }, { R: `R = ${fmt(p.R)} N/mm`, F: 'F = ?', W: 'F = R · s', linie: true }),
+    text: (p) => `Eine Druckfeder hat die Federrate R = ${fmt(p.R)} N/mm. Sie wird um den Federweg ${l('s = ' + p.s + ' mm')} zusammengedrückt. a) Wie gross ist die Federkraft F? b) Danach drückt man sie um ${l('Δs = ' + p.ds + ' mm')} weiter zusammen. Wie gross ist die Federkraftänderung ΔF? c) Wie gross ist die Federkraft am Schluss?`,
+    asks: (p) => [
+      { k: 'a) F', unit: 'N', v: p.R * p.s },
+      { k: 'b) ΔF', unit: 'N', v: p.R * p.ds },
+      { k: 'c) F am Schluss', unit: 'N', v: p.R * (p.s + p.ds) },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.R / p.s, msg: 'Du hast geteilt. Die Federkraft ist F = R · s.' },
+      { ask: 1, v: p.R * (p.s + p.ds), msg: 'Das ist die ganze Kraft am Schluss. Gesucht ist nur die Änderung: ΔF = R · Δs.' },
+    ],
+    tipps: () => [
+      'Im elastischen Bereich sind Kraft und Federweg proportional (Hooke’sches Gesetz).',
+      'a) F = R · s. b) Für die Änderung nur den zusätzlichen Weg nehmen: ΔF = R · Δs.',
+      'c) Kraft am Schluss = F + ΔF. Kontrolle: R · (s + Δs).',
+    ],
+    loesung: (p) => [
+      `a) ${eq(f('F') + ' = R · ' + l('s') + ' = ' + fmt(p.R) + ' N/mm · ' + p.s + ' mm = ' + f(fmt(p.R * p.s) + ' N'))}`,
+      `b) ${eq('Δ' + f('F') + ' = R · Δ' + l('s') + ' = ' + fmt(p.R) + ' N/mm · ' + p.ds + ' mm = ' + f(fmt(p.R * p.ds) + ' N'))}`,
+      `c) ${eq(f('F') + ' = ' + fmt(p.R * p.s) + ' N + ' + fmt(p.R * p.ds) + ' N = ' + f(fmt(p.R * (p.s + p.ds)) + ' N'))}`,
+      'Die Federrate sagt: So viele Newton braucht es für jeden Millimeter Federweg.',
+    ],
+  }),
+
+  task({
+    id: 'af2', karte: 'feder', stufe: 2, familie: 'umgekehrt', src: 'Kreativ · Umgekehrt gefragt',
+    title: 'Federrate aus zwei Messungen',
+    gen: () => ({ R: pick([5, 8, 10, 12, 20]), s1: pick([10, 15, 20]), ds: pick([5, 10]), s3: pick([30, 35, 40]) }),
+    draw: (p) => B.kennlinie({ R: p.R, s1: p.s1, s2: p.s1 + p.ds, smax: p.s3 + 5 }, { F1: `${fmt(p.R * p.s1)}`, F2: `${fmt(p.R * (p.s1 + p.ds))}` }),
+    text: (p) => `In der Werkstatt wird eine Feder geprüft. Bei ${f('F_1 = ' + fmt(p.R * p.s1) + ' N')} ist sie um ${l('s_1 = ' + p.s1 + ' mm')} zusammengedrückt, bei ${f('F_2 = ' + fmt(p.R * (p.s1 + p.ds)) + ' N')} um ${l('s_2 = ' + (p.s1 + p.ds) + ' mm')}. a) Wie gross ist die Federrate R? b) Welcher Federweg gehört zu ${f(fmt(p.R * p.s3) + ' N')}?`,
+    asks: (p) => [
+      { k: 'a) R', unit: 'N/mm', v: p.R },
+      { k: 'b) s', unit: 'mm', v: p.s3 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: 1 / p.R, msg: 'Du hast den Bruch verkehrt. R = ΔF : Δs, also Newton durch Millimeter.' },
+      { ask: 1, v: p.R * p.R * p.s3, msg: 'Du hast multipliziert. Gesucht ist der Weg: s = F : R.' },
+    ],
+    tipps: () => [
+      'Aus ΔF = R · Δs folgt R = ΔF : Δs.',
+      'ΔF = F_2 − F_1 und Δs = s_2 − s_1.',
+      'b) F = R · s nach s umstellen: s = F : R.',
+    ],
+    loesung: (p) => {
+      const F1 = p.R * p.s1, F2 = p.R * (p.s1 + p.ds);
+      return [
+        `${eq('Δ' + f('F') + ' = ' + fmt(F2) + ' N − ' + fmt(F1) + ' N = ' + f(fmt(F2 - F1) + ' N'))}, ${eq('Δ' + l('s') + ' = ' + (p.s1 + p.ds) + ' mm − ' + p.s1 + ' mm = ' + l(p.ds + ' mm'))}`,
+        `a) ${eq('R = Δ' + f('F') + ' : Δ' + l('s') + ' = ' + fmt(F2 - F1) + ' N : ' + p.ds + ' mm = ' + fmt(p.R) + ' N/mm')}`,
+        `b) ${eq(l('s') + ' = ' + f('F') + ' : R = ' + fmt(p.R * p.s3) + ' N : ' + fmt(p.R) + ' N/mm = ' + l(p.s3 + ' mm'))}`,
+        `Kontrolle: ${eq(fmt(F1) + ' N : ' + p.s1 + ' mm = ' + fmt(p.R) + ' N/mm')}. Die Kennlinie ist eine Gerade durch 0.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'af3', karte: 'feder', stufe: 2, familie: 'fehler', src: 'Kreativ · Fehler finden',
+    title: 'Ventilfeder: Wo steckt der Fehler?',
+    gen: () => ({ R: pick([20, 25, 30, 40]), s1: pick([6, 8, 10]), ds: pick([4, 5, 6]) }),
+    draw: (p) => B.feder({ s: p.s1 + p.ds }, { R: `R = ${p.R} N/mm`, F: 'F_2', sLab: `s_2 = ${p.s1 + p.ds} mm`, W: 'F = R · s', linie: true }),
+    text: (p) => `Eine Ventilfeder (R = ${p.R} N/mm) ist im geschlossenen Ventil um ${l('s_1 = ' + p.s1 + ' mm')} vorgespannt. Beim Öffnen wird sie um weitere ${l('Δs = ' + p.ds + ' mm')} auf ${l('s_2 = ' + (p.s1 + p.ds) + ' mm')} zusammengedrückt. Mia will wissen, um wie viel die Kraft beim Öffnen zunimmt. Sie rechnet: «ΔF = R · s_2 = ${p.R} · ${p.s1 + p.ds} = ${p.R * (p.s1 + p.ds)} N». a) Was ist falsch? b) Wie gross ist ΔF richtig?`,
+    asks: (p) => [
+      {
+        kind: 'choice', k: 'a) Fehler',
+        opts: [
+          'Sie hat den ganzen Federweg statt der Änderung genommen.',
+          'Sie hätte die Federrate durch den Federweg teilen müssen.',
+          'Sie hätte den Federweg zuerst in Meter umrechnen müssen.',
+          'Nichts, die Kraftänderung ist die ganze Kraft am Schluss.',
+        ],
+        a: 0,
+        why: [undefined, 'Die Federkraft ist R · s. Teilen gibt keine Kraft.', 'R ist in N/mm gegeben. Mit s in mm kommt N heraus. Das passt.', `${p.R * (p.s1 + p.ds)} N ist die Kraft F_2 bei offenem Ventil. Die Änderung ist kleiner.`],
+      },
+      { k: 'b) ΔF', unit: 'N', v: p.R * p.ds },
+    ],
+    fehler: (p) => [{ ask: 1, v: p.R * (p.s1 + p.ds), msg: 'Das ist Mias Wert, die ganze Kraft F_2. Nimm nur Δs.' }],
+    tipps: () => [
+      'Gesucht ist die Änderung, nicht die ganze Kraft.',
+      'Federkraftänderung: ΔF = R · Δs.',
+      'Kontrolle: ΔF = F_2 − F_1 = R · s_2 − R · s_1.',
+    ],
+    loesung: (p) => [
+      'Mia hat mit dem ganzen Federweg s_2 gerechnet. Das gibt die Kraft F_2, nicht die Änderung.',
+      `${eq('Δ' + f('F') + ' = R · Δ' + l('s') + ' = ' + p.R + ' N/mm · ' + p.ds + ' mm = ' + f(p.R * p.ds + ' N'))}`,
+      `Kontrolle: ${eq(f('F_2') + ' − ' + f('F_1') + ' = ' + p.R * (p.s1 + p.ds) + ' N − ' + p.R * p.s1 + ' N = ' + p.R * p.ds + ' N')}`,
+    ],
+  }),
+
+  task({
+    id: 'af4', karte: 'feder', stufe: 2, familie: 'bild', src: 'Kreativ · Bild deuten',
+    title: 'Federkennlinie lesen',
+    gen: () => ({ R: pick([2, 4, 5, 8, 10]), s1: pick([10, 15]), ds: pick([10, 15]) }),
+    draw: (p) => B.kennlinie({ R: p.R, s1: p.s1, s2: p.s1 + p.ds, smax: p.s1 + p.ds + 10 }),
+    text: (p) => `Das Diagramm zeigt die Kennlinie einer Druckfeder. Lies zwei Punkte ab. a) Wie gross ist die Federrate R? b) Welche Federenergie W_p ist in der Feder gespeichert, wenn sie um ${l((p.s1 + p.ds) + ' mm')} zusammengedrückt ist? Gib W_p in N·m an.`,
+    asks: (p) => {
+      const s2 = p.s1 + p.ds;
+      return [
+        { k: 'a) R', unit: 'N/mm', v: p.R },
+        { k: 'b) W_p', unit: 'N·m', v: (p.R * s2 * s2) / 2000 },
+      ];
+    },
+    fehler: (p) => {
+      const s2 = p.s1 + p.ds;
+      return [
+        { ask: 0, v: 1 / p.R, msg: 'Du hast den Bruch verkehrt. R = F : s, Newton durch Millimeter.' },
+        { ask: 1, v: (p.R * s2 * s2) / 1000, msg: 'Der Faktor : 2 fehlt. Die Energie ist die Dreieckfläche unter der Kennlinie.' },
+      ];
+    },
+    tipps: () => [
+      'Die Kennlinie ist eine Gerade durch 0. R = F : s an einem Punkt oder ΔF : Δs zwischen zwei Punkten.',
+      'Die Federenergie ist die Dreieckfläche unter der Kennlinie: W_p = F · s : 2.',
+      'N · mm durch 1000 gibt N·m.',
+    ],
+    loesung: (p) => {
+      const s2 = p.s1 + p.ds, F2 = p.R * s2;
+      return [
+        `Abgelesen: ${eq(l('s = ' + s2 + ' mm'))} gehört zu ${eq(f('F = ' + fmt(F2) + ' N'))}.`,
+        `a) ${eq('R = ' + f('F') + ' : ' + l('s') + ' = ' + fmt(F2) + ' N : ' + s2 + ' mm = ' + fmt(p.R) + ' N/mm')}`,
+        `b) ${eq(w('W_p') + ' = ' + f('F') + ' · ' + l('s') + ' : 2 = ' + fmt(F2) + ' N · ' + s2 + ' mm : 2 = ' + fmt((F2 * s2) / 2) + ' N·mm = ' + w(fmt((F2 * s2) / 2000, 3) + ' N·m'))}`,
+        'Je steiler die Kennlinie, desto härter die Feder.',
+      ];
+    },
   }),
 
   // ---------- Energie: potenziell und kinetisch ----------
@@ -437,21 +567,21 @@ export const AUFGABEN: Task[] = [
     id: 'a3', karte: 'energie', stufe: 2, familie: 'umgekehrt',
     title: 'Potenzielle Energie: Höhe gesucht',
     gen: () => ({ W: rng(4, 20, 2), m: rng(100, 400, 50) }),
-    draw: (p) => B.heben({ h: 'h = ?', m: `m = ${p.m} kg`, lines: [`W_pot = ${p.W} kJ`], c0: true }),
-    text: (p) => `Eine Last mit m = ${p.m} kg soll die potenzielle Energie ${w('W_pot = ' + p.W + ' kJ')} speichern. Auf welche Höhe h muss man sie heben? (g = 9,81 m/s²)`,
+    draw: (p) => B.heben({ h: 'h = ?', m: `m = ${p.m} kg`, lines: [`W_p = ${p.W} kJ`], c0: true }),
+    text: (p) => `Eine Last mit m = ${p.m} kg soll die potenzielle Energie ${w('W_p = ' + p.W + ' kJ')} speichern. Auf welche Höhe h muss man sie heben? (g = 9,81 m/s²)`,
     asks: (p) => [{ k: 'h', unit: 'm', v: (p.W * 1000) / (p.m * g) }],
     fehler: (p) => [
       { ask: 0, v: p.W / (p.m * g), msg: 'Du hast kJ nicht in J umgerechnet. 1 kJ = 1000 J.' },
-      { ask: 0, v: (p.W * 1000) / p.m, msg: 'Du hast g vergessen. Es gilt W_pot = m · g · h.' },
+      { ask: 0, v: (p.W * 1000) / p.m, msg: 'Du hast g vergessen. Es gilt W_p = m · g · h.' },
     ],
     tipps: () => [
-      'W_pot = m · g · h. Stelle nach h um.',
-      'h = W_pot : (m · g). Rechne W_pot in J.',
+      'W_p = m · g · h. Stelle nach h um.',
+      'h = W_p : (m · g). Rechne W_p in J.',
       '1 kJ = 1000 J. Dann teilst du durch m · g.',
     ],
     loesung: (p) => [
-      `Formel: ${eq(w('W_pot') + ' = m · g · ' + l('h'))}`,
-      `Umstellen: ${eq(l('h') + ' = ' + w('W_pot') + ' : (m · g)')}`,
+      `Formel: ${eq(w('W_p') + ' = m · g · ' + l('h'))}`,
+      `Umstellen: ${eq(l('h') + ' = ' + w('W_p') + ' : (m · g)')}`,
       `Einsetzen: ${eq(l('h') + ' = ' + p.W * 1000 + ' J : (' + p.m + ' kg · 9,81 m/s²)')}`,
       `Resultat: ${eq(l('h = ' + fmt((p.W * 1000) / (p.m * g)) + ' m'))}`,
       'Potenzielle Energie ist gespeicherte Hubarbeit. Je höher und je schwerer, desto mehr Energie.',
@@ -462,30 +592,30 @@ export const AUFGABEN: Task[] = [
     id: 'a4', karte: 'energie', stufe: 2, familie: 'rechnen',
     title: 'Kinetische Energie: fahrendes Auto',
     gen: () => ({ m: rng(800, 1600, 100), v: pick([36, 54, 72, 90, 108]) }),
-    draw: (p) => B.auto({ v: `v = ${p.v} km/h`, m: `m = ${p.m} kg`, W: 'W_kin = ?' }),
-    text: (p) => `Ein Auto mit m = ${p.m} kg fährt mit ${w('v = ' + p.v + ' km/h')}. Berechne a) die Geschwindigkeit in m/s und b) die kinetische Energie W_kin in kJ.`,
+    draw: (p) => B.auto({ v: `v = ${p.v} km/h`, m: `m = ${p.m} kg`, W: 'W_k = ?' }),
+    text: (p) => `Ein Auto mit m = ${p.m} kg fährt mit ${w('v = ' + p.v + ' km/h')}. Berechne a) die Geschwindigkeit in m/s und b) die kinetische Energie W_k in kJ.`,
     asks: (p) => [
       { k: 'a) v', unit: 'm/s', v: p.v / 3.6 },
-      { k: 'b) W_kin', unit: 'kJ', v: kin(p.m, p.v) / 1000 },
+      { k: 'b) W_k', unit: 'kJ', v: kin(p.m, p.v) / 1000 },
     ],
     fehler: (p) => [
       { ask: 0, v: p.v * 3.6, msg: 'Verkehrt herum. km/h in m/s: durch 3,6 teilen.' },
       { ask: 1, v: (p.m * p.v * p.v) / 2000, msg: 'Du hast v in km/h eingesetzt. Die Formel braucht m/s.' },
-      { ask: 1, v: (p.m * (p.v / 3.6)) / 2000, msg: 'Du hast das Quadrat bei v vergessen. W_kin = m · v² : 2.' },
-      { ask: 1, v: (p.m * (p.v / 3.6) ** 2) / 1000, msg: 'Du hast : 2 vergessen. W_kin = m · v² : 2.' },
+      { ask: 1, v: (p.m * (p.v / 3.6)) / 2000, msg: 'Du hast das Quadrat bei v vergessen. W_k = m · v² : 2.' },
+      { ask: 1, v: (p.m * (p.v / 3.6) ** 2) / 1000, msg: 'Du hast : 2 vergessen. W_k = m · v² : 2.' },
     ],
     tipps: () => [
       'km/h in m/s: durch 3,6 teilen.',
-      'W_kin = m · v² : 2. Die Geschwindigkeit wird quadriert.',
+      'W_k = m · v² : 2. Die Geschwindigkeit wird quadriert.',
       'Das Resultat kommt in J. Durch 1000 für kJ.',
     ],
     loesung: (p) => {
       const v = p.v / 3.6;
       return [
         `Umrechnen: ${eq('v = ' + p.v + ' km/h : 3,6 = ' + fmt(v) + ' m/s')}`,
-        `Formel: ${eq(w('W_kin') + ' = m · v² : 2')}`,
-        `Einsetzen: ${eq(w('W_kin') + ' = ' + p.m + ' kg · (' + fmt(v) + ' m/s)² : 2')}`,
-        `Resultat: ${eq(w('W_kin = ' + fmt(p.m * v * v / 2) + ' J = ' + fmt((p.m * v * v) / 2000) + ' kJ'))}`,
+        `Formel: ${eq(w('W_k') + ' = m · v² : 2')}`,
+        `Einsetzen: ${eq(w('W_k') + ' = ' + p.m + ' kg · (' + fmt(v) + ' m/s)² : 2')}`,
+        `Resultat: ${eq(w('W_k = ' + fmt(p.m * v * v / 2) + ' J = ' + fmt((p.m * v * v) / 2000) + ' kJ'))}`,
         'Doppelte Geschwindigkeit bedeutet vierfache Energie. Darum wird der Bremsweg viermal so lang.',
       ];
     },
@@ -690,24 +820,24 @@ export const AUFGABEN: Task[] = [
     title: 'Energieerhaltung: Fallhammer',
     gen: () => ({ m: rng(50, 300, 50), h: pick([0.8, 1, 1.25, 1.5, 1.8, 2, 2.5]) }),
     draw: (p) => B.fall({ h: `h = ${fmt(p.h, 2)} m`, m: `m = ${p.m} kg`, v: 'v = ?' }),
-    text: (p) => `Der Bär eines Fallhammers hat m = ${p.m} kg. Er fällt aus ${l('h = ' + fmt(p.h, 2) + ' m')} auf das Werkstück. Reibung wird vernachlässigt. Berechne a) die potenzielle Energie W_pot am Start und b) die Geschwindigkeit v beim Aufprall. (g = 9,81 m/s²)`,
+    text: (p) => `Der Bär eines Fallhammers hat m = ${p.m} kg. Er fällt aus ${l('h = ' + fmt(p.h, 2) + ' m')} auf das Werkstück. Reibung wird vernachlässigt. Berechne a) die potenzielle Energie W_p am Start und b) die Geschwindigkeit v beim Aufprall. (g = 9,81 m/s²)`,
     asks: (p) => [
-      { k: 'a) W_pot', unit: 'J', v: p.m * g * p.h },
+      { k: 'a) W_p', unit: 'J', v: p.m * g * p.h },
       { k: 'b) v', unit: 'm/s', v: Math.sqrt(2 * g * p.h) },
     ],
     fehler: (p) => [
-      { ask: 0, v: p.m * p.h, msg: 'Du hast g vergessen. Es gilt W_pot = m · g · h.' },
+      { ask: 0, v: p.m * p.h, msg: 'Du hast g vergessen. Es gilt W_p = m · g · h.' },
       { ask: 1, v: 2 * g * p.h, msg: 'Du hast die Wurzel vergessen. Aus m · g · h = m · v² : 2 folgt v = √(2 · g · h).' },
       { ask: 1, v: Math.sqrt(g * p.h), msg: 'Du hast den Faktor 2 vergessen. v = √(2 · g · h).' },
     ],
     tipps: () => [
-      'Oben hat der Bär nur potenzielle Energie: W_pot = m · g · h.',
-      'Beim Aufprall ist alles in kinetische Energie umgewandelt: W_kin = W_pot.',
+      'Oben hat der Bär nur potenzielle Energie: W_p = m · g · h.',
+      'Beim Aufprall ist alles in kinetische Energie umgewandelt: W_k = W_p.',
       'm · g · h = m · v² : 2. Die Masse kürzt sich: v = √(2 · g · h).',
     ],
     loesung: (p) => [
-      `Oben: ${eq(w('W_pot') + ' = m · g · ' + l('h') + ' = ' + p.m + ' kg · 9,81 m/s² · ' + fmt(p.h, 2) + ' m = ' + w(fmt(p.m * g * p.h) + ' J'))}`,
-      `Energieerhaltung: ${eq(w('W_kin') + ' = ' + w('W_pot'))}, also ${eq('m · v² : 2 = m · g · h')}`,
+      `Oben: ${eq(w('W_p') + ' = m · g · ' + l('h') + ' = ' + p.m + ' kg · 9,81 m/s² · ' + fmt(p.h, 2) + ' m = ' + w(fmt(p.m * g * p.h) + ' J'))}`,
+      `Energieerhaltung: ${eq(w('W_k') + ' = ' + w('W_p'))}, also ${eq('m · v² : 2 = m · g · h')}`,
       `Die Masse kürzt sich weg: ${eq('v = √(2 · g · h)')}`,
       `Einsetzen: ${eq('v = √(2 · 9,81 m/s² · ' + fmt(p.h, 2) + ' m)')}`,
       `Resultat: ${eq('v = ' + fmt(Math.sqrt(2 * g * p.h)) + ' m/s')}`,

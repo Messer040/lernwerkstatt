@@ -54,7 +54,7 @@ export function hebel(
   drehbock(s, xD, y + 7);
   balken(s, x0 - 16, x0 + 460 + 16, y);
   bolzen(s, xD, y);
-  txt(s, xD - 6, y + 40, 'D', { 'font-weight': 600, fill: '#fff', 'font-size': 14 });
+  txt(s, xD - 6, y + 40, 'D', { 'font-weight': 600, fill: '#fff', 'font-size': 15 });
   if (o.kiste) kiste(s, x0 - 28, y - 7 - 42, 56, 42);
   kraft(s, x0, y + 9, x0, y + 78, o.f1, x0 - 10, y + 100, { 'text-anchor': 'middle' });
   o.rechts.forEach(([len, lab]) => {
@@ -276,5 +276,27 @@ export function krag(p: { l1: number; l2: number; F1: number; F2: number }) {
   moment(s, xW, y, 30, false);
   txt(s, xW + 6, y + 130, 'M_E = ?', { fill: C.M, 'font-weight': 600 });
   txt(s, xW - 20, y - 88, 'Wand', { 'text-anchor': 'middle', 'font-size': 13, fill: C.GRAU });
+  return s;
+}
+
+/**
+ * Winkelhebel (Tabellenbuch S. 35): Drehpunkt D in der Ecke, waagrechter Arm l_1 mit F_1 nach unten,
+ * senkrechter Arm l_2 mit F_2 waagrecht. Hebellängen = rechtwinkliger Abstand D – Wirkungslinie.
+ */
+export function winkelhebel(p: { l1: number; l2: number }, o: { F1: string; F2: string; l1: string; l2: string }) {
+  const s = blatt(300, 'Winkelhebel mit zwei Kräften');
+  const cx = 250, cy = 215, k = Math.min(230 / p.l1, 160 / p.l2);
+  const a1 = Math.max(120, p.l1 * k), a2 = Math.max(110, p.l2 * k), xe = cx + a1, yt = cy - a2;
+  // Lagerplatte hinter dem Drehpunkt
+  s.append(el('rect', { x: cx - 22, y: cy - 16, width: 44, height: 44, rx: 4, fill: C.GESTELL, stroke: '#555' }));
+  balken(s, cx - 9, xe + 12, cy, 16);
+  s.append(el('rect', { x: cx - 8, y: yt - 12, width: 16, height: a2 + 12, rx: 8, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 }));
+  bolzen(s, cx, cy);
+  txt(s, cx - 30, cy + 22, 'D', { 'font-weight': 600, 'text-anchor': 'end' });
+  // F_1 drückt von oben auf das Ende des waagrechten Arms, F_2 zieht oben nach links
+  kraft(s, xe, cy - 92, xe, cy - 10, o.F1, xe + 10, cy - 60);
+  kraft(s, cx - 10, yt, cx - 110, yt, o.F2, cx - 60, yt - 14, { 'text-anchor': 'middle' });
+  massH(s, cx, xe, cy + 52, o.l1, cy + 10);
+  massV(s, yt, cy, cx + 44, o.l2, cx + 10);
   return s;
 }

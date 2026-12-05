@@ -121,24 +121,28 @@ export function schieb2(p: { s: number }, o: { F?: string; FR?: string; FG?: str
   return s;
 }
 
-/** Druckfeder mit Weg s und Kraft-Weg-Diagramm (Dreieck = Spannarbeit). */
-export function feder(p: { s: number }, o: { F?: string; R?: string; W?: string } = {}) {
+/** Druckfeder mit Weg s und Kraft-Weg-Diagramm (Dreieck = Federenergie W_p). */
+export function feder(p: { s: number }, o: { F?: string; R?: string; W?: string; sLab?: string; linie?: boolean } = {}) {
   const s = blatt(280, 'Druckfeder'), y = 110, L0 = 200, k = (L0 * 0.6) / Math.max(p.s, 1), Ls = Math.max(60, L0 - p.s * Math.min(k, 4));
   boden(s, 40, y - 40, 20, 80);
   let d = `M60,${y}`;
   for (let i = 1; i <= 10; i++) d += ` L${60 + (Ls * i) / 10},${y + (i % 2 ? -22 : 22)}`;
   s.append(el('path', { d, fill: 'none', stroke: '#2b4c7e', 'stroke-width': 2.5 }));
   s.append(el('rect', { x: 60 + Ls, y: y - 30, width: 12, height: 60, fill: C.GESTELL, stroke: '#555' }));
-  kraft(s, 60 + Ls + 90, y, 60 + Ls + 14, y, o.F ?? 'F', 60 + Ls + 50, y - 12);
+  kraft(s, 60 + Ls + 90, y, 60 + Ls + 14, y, o.F ?? 'F', 60 + Ls + 50, y - 12, { 'font-size': 17 });
   line(s, 60 + L0, y + 10, 60 + L0, y + 30, { stroke: '#777', 'stroke-dasharray': '4 3' });
-  massH(s, 60 + Ls, 60 + L0, y + 56, `s = ${p.s} mm`, y + 30, undefined, { aussen: true });
+  // Masszahl selbst gesetzt (Schrift 17), damit sie am Handy nicht unter 9 px fällt
+  massH(s, 60 + Ls, 60 + L0, y + 56, '', y + 30, undefined, { aussen: true });
+  txt(s, 60 + Math.max(Ls, L0) + 8, y + 62, o.sLab ?? `s = ${p.s} mm`, { fill: C.L, 'font-size': 17 });
   const gx = 380, gy = 250, W = 210, Hh = 170;
   line(s, gx, gy, gx + W + 10, gy, { 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
   line(s, gx, gy, gx, gy - Hh - 10, { 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
   s.append(el('polygon', { points: `${gx},${gy} ${gx + W * 0.85},${gy} ${gx + W * 0.85},${gy - Hh * 0.85}`, fill: C.V, opacity: 0.5, stroke: C.F }));
-  txt(s, gx + W * 0.6, gy - 20, o.W ?? 'W = F · s : 2', { 'font-size': 16, 'text-anchor': 'middle' });
-  txt(s, gx + W + 10, gy + 18, 's', { fill: C.L, 'font-weight': 600 });
-  txt(s, gx - 8, gy - Hh, 'F', { fill: C.F, 'font-weight': 600, 'text-anchor': 'end' });
+  // linie: Beschriftung gehört zur Kennlinie (F = R · s), sonst zur Fläche (Federenergie)
+  if (o.linie) txt(s, gx + W * 0.85 - 8, gy - Hh * 0.85 - 14, o.W ?? 'F = R · s', { 'font-size': 17, 'text-anchor': 'end' });
+  else txt(s, gx + W * 0.6, gy - 20, o.W ?? 'W_p = F · s : 2', { 'font-size': 17, 'text-anchor': 'middle' });
+  txt(s, gx + W + 10, gy + 18, 's', { fill: C.L, 'font-weight': 600, 'font-size': 17 });
+  txt(s, gx - 8, gy - Hh, 'F', { fill: C.F, 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
   if (o.R) txt(s, 30, 34, o.R, { 'font-size': 18 });
   return s;
 }
@@ -232,5 +236,25 @@ export function pendel(p: { m: number; h: number; h2: number }) {
   line(s, 140, h2y, 300, h2y, { stroke: '#777', 'stroke-dasharray': '4 3' });
   massV(s, h2y, yb, 110, `s_2 = ${p.h2} mm`, 140);
   txt(s, 30, 30, `m = ${fmt(p.m, 3)} kg`, { 'font-size': 14 });
+  return s;
+}
+
+/** Federkennlinie: F über s, Gerade durch 0 mit zwei Messpunkten. */
+export function kennlinie(p: { R: number; s1: number; s2: number; smax: number }, o: { F1?: string; F2?: string; titel?: string } = {}) {
+  const s = blatt(270, o.titel ?? 'Federkennlinie'), x0 = 100, y0 = 220, W = 420, H = 175, Fmax = p.R * p.smax;
+  const X = (v: number) => x0 + (v / p.smax) * W, Y = (F: number) => y0 - (F / Fmax) * H, mid = s.getAttribute('data-mid');
+  line(s, x0, y0, x0 + W + 30, y0, { 'marker-end': `url(#${mid}D)` });
+  line(s, x0, y0, x0, y0 - H - 25, { 'marker-end': `url(#${mid}D)` });
+  line(s, x0, y0, X(p.smax), Y(Fmax), { stroke: '#2b4c7e', 'stroke-width': 3 });
+  ([[p.s1, o.F1], [p.s2, o.F2]] as [number, string | undefined][]).forEach(([sv, lab]) => {
+    const x = X(sv), y = Y(p.R * sv);
+    line(s, x, y, x, y0, { stroke: '#777', 'stroke-dasharray': '4 3' });
+    line(s, x0, y, x, y, { stroke: '#777', 'stroke-dasharray': '4 3' });
+    s.append(el('circle', { cx: x, cy: y, r: 5, fill: C.F }));
+    txt(s, x, y0 + 22, fmt(sv), { fill: C.L, 'font-size': 15, 'font-weight': 600, 'text-anchor': 'middle' });
+    txt(s, x0 - 10, y + 5, lab ?? fmt(p.R * sv), { fill: C.F, 'font-size': 15, 'font-weight': 600, 'text-anchor': 'end' });
+  });
+  txt(s, x0 + W + 30, y0 + 22, 's in mm', { fill: C.L, 'font-size': 14, 'text-anchor': 'end' });
+  txt(s, x0 + 10, y0 - H - 12, 'F in N', { fill: C.F, 'font-size': 14 });
   return s;
 }

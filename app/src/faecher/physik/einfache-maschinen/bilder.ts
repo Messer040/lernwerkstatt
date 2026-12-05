@@ -87,7 +87,7 @@ export function keil(p: { al: number; F1: number }, o: { F1?: string; F2?: strin
   kraft(s, x0 + W + 124, yT + H * 0.65, x0 + W + 200, yT + H * 0.65, o.F2 ?? 'F_2 = ?', x0 + W + 150, yT + H * 0.65 - 12);
   s.append(el('path', { d: `M${x0},${yT + 60} A60,60 0 0 0 ${x0 + 60 * Math.sin(a)},${yT + 60 * Math.cos(a)}`, fill: 'none', stroke: C.INK }));
   line(s, x0, yT, x0, yT + 80, { stroke: '#777', 'stroke-dasharray': '4 3' });
-  kl(s, x0 + 6, yT + 80, `${p.al}°`);
+  kl(s, x0 + 6, yT + 80, `β = ${p.al}°`);
   if (o.note) kl(s, 560, 290, o.note, { 'font-size': 12, 'text-anchor': 'end' });
   return s;
 }
@@ -162,15 +162,15 @@ export function hebelSpindel(p: { FH: number; l: number; P: number; eta: number 
   for (let y = 100; y < 210; y += 9) line(s, 306, y + 5, 334, y - 3, { stroke: C.STAHLRAND });
   kiste(s, 275, 48, 90, 44);
   txt(s, 320, 75, 'Last', { 'text-anchor': 'middle', 'font-size': 13 });
-  kraft(s, 320, 2, 320, 46, 'F = ?', 330, 22);
+  kraft(s, 320, 2, 320, 46, 'F_2 = ?', 330, 22);
   balken(s, 320, 535, 150, 12);
   s.append(el('rect', { x: 520, y: 138, width: 28, height: 24, rx: 6, fill: '#444' }));
-  kraft(s, 534, 165, 534, 225, `F_H = ${p.FH} N`, 526, 215, { 'text-anchor': 'end' });
+  kraft(s, 534, 165, 534, 225, `F_1 = ${p.FH} N`, 526, 215, { 'text-anchor': 'end' });
   massH(s, 320, 534, 118, `l = ${p.l}`, 142);
   line(s, 340, 181, 372, 181);
   line(s, 340, 190, 372, 190);
   txt(s, 378, 191, `Steigung P = ${p.P}`, { 'font-size': 13, fill: C.L });
   txt(s, 30, 285, `η = ${fmt(p.eta, 2)}`, { 'font-size': 14 });
-  kl(s, 350, 285, 'F_H wirkt am Umfang des Hebelkreises', { 'font-size': 12, fill: C.GRAU });
+  kl(s, 350, 285, 'F_1 wirkt am Umfang des Hebelkreises', { 'font-size': 12, fill: C.GRAU });
   return s;
 }

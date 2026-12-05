@@ -16,7 +16,7 @@ export interface Last {
 /** Träger auf zwei Lagern (A links, B rechts). Lasten und Lagerkräfte als Pfeile. */
 export function traeger(
   p: { l: number; end?: number; loads: Last[] },
-  o: { segs?: string[] | null; ex?: [number, string]; tot?: string; RA?: string; RB?: string; negA?: boolean } = {},
+  o: { segs?: string[] | null; ex?: [number, string]; exB?: [number, string]; tot?: string; RA?: string; RB?: string; negA?: boolean } = {},
 ) {
   const s = blatt(315, 'Träger auf zwei Lagern');
   const tot = Math.max(p.l, p.end || 0, ...p.loads.map((q) => q.x));
@@ -27,8 +27,9 @@ export function traeger(
   drehbock(s, XB, y + 14, 30);
   [-12, 0, 12].forEach((d) => s.append(el('circle', { cx: XB + d, cy: y + 49, r: 4.5, fill: '#fff', stroke: '#555' })));
   balken(s, XA - 18, X(tot) + 18, y, 16);
-  txt(s, XA - 46, y + 40, 'A', { 'font-weight': 600 });
-  txt(s, XB + 34, y + 40, 'B', { 'font-weight': 600 });
+  // A und B näher an die Lager und Schrift 16: Das Bild wird schmaler, am Handy bleibt alle Schrift über 9 px
+  txt(s, XA - 34, y + 40, 'A', { 'font-weight': 600, 'font-size': 16 });
+  txt(s, XB + 25, y + 40, 'B', { 'font-weight': 600, 'font-size': 16 });
   p.loads.forEach((q) => {
     if (q.box) kiste(s, X(q.x) - 22, y - 8 - 34, 44, 34);
     kraft(s, X(q.x), y - (q.box ? 46 : 64), X(q.x), y - 10, q.lab, X(q.x) + 9, y - (q.box ? 52 : 44), q.anc ? { 'text-anchor': 'end', dx: -18 } : {});
@@ -47,6 +48,8 @@ export function traeger(
     if (o.segs && o.segs[i]) massH(s, X(pts[i]), X(v), y - 94, o.segs[i], y - 12);
   });
   if (o.ex) massH(s, XA, X(o.ex[0]), y - 118, o.ex[1], y - 12);
+  // Mass von B aus (Drehpunkt B, Tabellenbuch S. 34)
+  if (o.exB) massH(s, X(o.exB[0]), XB, y - 118, o.exB[1], y - 12);
   if (o.tot) massH(s, XA, XB, y - 142, o.tot, y - 12);
   return s;
 }

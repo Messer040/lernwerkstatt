@@ -3,6 +3,10 @@ import { task, type Task } from '../../../core/types';
 import { eq, l, v as w } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
+import { fallend, vt } from '../beschleunigung/bilder';
+import { erst } from '../../../core/erst';
+
+const g = 9.81;
 
 /** Umfangsgeschwindigkeit in m/min (d in mm, n in 1/min) */
 const vmin = (d: number, n: number) => (Math.PI * d / 1000) * n;
@@ -791,6 +795,309 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => [
       `a) ${eq('v_W = √(' + p.v + '² − ' + p.vH + '²) = √' + (p.v * p.v - p.vH * p.vH) + ' = ' + w(p.vW + ' m/min'))}`,
       `b) ${eq('t = ' + p.s + ' m : ' + p.v + ' m/min = ' + fmt(p.s / p.v, 3) + ' min = ' + fmt((p.s / p.v) * 60) + ' s')}`,
+    ],
+  }),
+  // ---------- Beschleunigte und verzögerte Bewegung (Tabellenbuch S. 30) ----------
+
+  task({
+    id: 'v34', karte: 'beschleunigt', stufe: 2, familie: 'rechnen', src: 'Tabellenbuch S. 30, Beispiel Bremsweg',
+    title: 'Bremsweg eines Kraftfahrzeugs',
+    gen: erst({ v: 80, a: 7 }, () => ({ v: pick([36, 50, 54, 72, 80, 100]), a: pick([4, 5, 6, 7, 8]) })),
+    draw: (p) => {
+      const vs = p.v / 3.6, t = vs / p.a;
+      return vt([[0, vs], [t, 0]], { tmax: Math.ceil(t) + 1, dt: 1, dv: 5, titel: 'Bremsen bis zum Stand', marken: [{ t: t / 3, v: vs / 3, text: 's' }] });
+    },
+    text: (p) => `Ein Kraftfahrzeug fährt mit ${w('v = ' + p.v + ' km/h')}. Es bremst mit der Verzögerung ${w('a = ' + p.a + ' m/s²')} gleichmässig bis zum Stand. Berechne a) v in m/s, b) die Bremszeit t und c) den Bremsweg s.`,
+    asks: (p) => {
+      const vs = p.v / 3.6;
+      return [
+        { k: 'a) v', unit: 'm/s', v: vs },
+        { k: 'b) t', unit: 's', v: vs / p.a },
+        { k: 'c) s', unit: 'm', v: (vs * vs) / (2 * p.a) },
+      ];
+    },
+    fehler: (p) => {
+      const vs = p.v / 3.6;
+      return [
+        { ask: 2, v: (p.v * p.v) / (2 * p.a), msg: 'Du hast km/h eingesetzt. Zuerst durch 3,6 teilen, dann quadrieren.' },
+        { ask: 2, v: (vs * vs) / p.a, msg: 'Der Faktor 2 fehlt: s = v² : (2 · a).' },
+        { ask: 1, v: p.a / vs, msg: 'Du hast den Bruch verkehrt. t = v : a.' },
+      ];
+    },
+    tipps: () => ['km/h : 3,6 = m/s.', 'Verzögerung bis zum Stand: t = v : a.', 'Bremsweg: s = v · t : 2 oder s = v² : (2 · a). Beide geben dasselbe.'],
+    loesung: (p) => {
+      const vs = p.v / 3.6, t = vs / p.a;
+      return [
+        `a) ${eq(w('v') + ' = ' + p.v + ' : 3,6 = ' + w(fmt(vs) + ' m/s'))}`,
+        `b) ${eq('t = ' + w('v') + ' : ' + w('a') + ' = ' + fmt(vs) + ' : ' + p.a + ' = ' + fmt(t) + ' s')}`,
+        `c) ${eq(l('s') + ' = ' + w('v') + '² : (2 · ' + w('a') + ') = ' + fmt(vs) + '² : (2 · ' + p.a + ') = ' + l(fmt((vs * vs) / (2 * p.a)) + ' m'))}`,
+        `Kontrolle: ${eq(l('s') + ' = v · t : 2 = ' + fmt(vs) + ' · ' + fmt(t) + ' : 2 = ' + fmt((vs * t) / 2) + ' m')}. Im v-t-Schaubild ist s die Dreieckfläche.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'v35', karte: 'beschleunigt', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 30, Beispiel freier Fall',
+    title: 'Freier Fall: Aufprallgeschwindigkeit',
+    gen: erst({ s: 3 }, () => ({ s: pick([1.2, 1.5, 2, 3, 5, 8]) })),
+    draw: (p) => fallend({ m: 'Teil', h: `s = ${fmt(p.s)} m` }),
+    text: (p) => `Ein Werkstück fällt aus ${l('s = ' + fmt(p.s) + ' m')} Höhe frei herunter. Der Luftwiderstand wird vernachlässigt (g = 9,81 m/s²). a) Mit welcher Geschwindigkeit v trifft es auf? b) Wie lange dauert der Fall?`,
+    asks: (p) => {
+      const v = Math.sqrt(2 * g * p.s);
+      return [
+        { k: 'a) v', unit: 'm/s', v },
+        { k: 'b) t', unit: 's', v: v / g },
+      ];
+    },
+    fehler: (p) => {
+      const v = Math.sqrt(2 * g * p.s);
+      return [
+        { ask: 0, v: 2 * g * p.s, msg: 'Die Wurzel fehlt: v = √(2 · g · s).' },
+        { ask: 0, v: Math.sqrt(g * p.s), msg: 'Der Faktor 2 fehlt: v = √(2 · g · s).' },
+        { ask: 1, v: p.s / v, msg: 'Beim Fallen wächst v von 0 an. Mit der Endgeschwindigkeit wird t zu klein. Rechne t = v : g.' },
+      ];
+    },
+    tipps: () => ['Der freie Fall ist eine gleichmässig beschleunigte Bewegung mit a = g.', 'Endgeschwindigkeit aus dem Stand: v = √(2 · a · s), hier mit a = g.', 'Falldauer: t = v : g.'],
+    loesung: (p) => {
+      const v = Math.sqrt(2 * g * p.s);
+      return [
+        `a) ${eq(w('v') + ' = √(2 · g · ' + l('s') + ') = √(2 · 9,81 · ' + fmt(p.s) + ') = ' + w(fmt(v) + ' m/s'))}`,
+        `b) ${eq('t = ' + w('v') + ' : g = ' + fmt(v) + ' : 9,81 = ' + fmt(v / g, 3) + ' s')}`,
+        `Kontrolle: ${eq(l('s') + ' = g · t² : 2 = 9,81 · ' + fmt(v / g, 3) + '² : 2 = ' + fmt((g * (v / g) ** 2) / 2) + ' m')}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'v36', karte: 'beschleunigt', stufe: 2, familie: 'rechnen', src: 'Rechenbuch S. 71, Nr. 5',
+    title: 'Werkzeugschlitten abbremsen',
+    gen: erst({ vf: 16, a: 2 }, () => ({ vf: pick([8, 10, 12, 16, 20]), a: pick([1, 1.5, 2, 2.5]) })),
+    draw: (p) => {
+      const vs = p.vf / 60, t = vs / p.a;
+      return vt([[0, vs * 1000], [t * 1000, 0]], { tmax: Math.ceil(t * 10) * 100 + 100, dt: 100, dv: 100, vl: 'v in mm/s', titel: 'Verzögern bis zum Stand (t in ms)', marken: [{ t: (t * 1000) / 3, v: (vs * 1000) / 3, text: 's' }] });
+    },
+    text: (p) => `Ein Werkzeugschlitten fährt mit der Vorschubgeschwindigkeit ${w('v_f = ' + p.vf + ' m/min')}. Er soll mit der Verzögerung ${w('a = ' + fmt(p.a) + ' m/s²')} zum Stillstand abgebremst werden. Wie gross sind a) die Verzögerungszeit t und b) der Verzögerungsweg s in mm?`,
+    asks: (p) => {
+      const vs = p.vf / 60;
+      return [
+        { k: 'a) t', unit: 's', v: vs / p.a, d: 3 },
+        { k: 'b) s', unit: 'mm', v: ((vs * vs) / (2 * p.a)) * 1000 },
+      ];
+    },
+    fehler: (p) => {
+      const vs = p.vf / 60;
+      return [
+        { ask: 0, v: p.vf / p.a, msg: 'Du hast m/min eingesetzt. Zuerst in m/s umrechnen: durch 60.' },
+        { ask: 1, v: ((vs * vs) / p.a) * 1000, msg: 'Der Faktor 2 fehlt: s = v² : (2 · a).' },
+      ];
+    },
+    tipps: () => ['v_f in m/s: m/min durch 60.', 't = v : a', 's = v² : (2 · a) in m. Mal 1000 gibt mm.'],
+    loesung: (p) => {
+      const vs = p.vf / 60, t = vs / p.a, s = (vs * vs) / (2 * p.a);
+      return [
+        `${eq(w('v') + ' = ' + p.vf + ' m/min : 60 = ' + w(fmt(vs, 4) + ' m/s'))}`,
+        `a) ${eq('t = ' + w('v') + ' : ' + w('a') + ' = ' + fmt(vs, 4) + ' : ' + fmt(p.a) + ' = ' + fmt(t, 4) + ' s')}`,
+        `b) ${eq(l('s') + ' = ' + w('v') + '² : (2 · ' + w('a') + ') = ' + fmt(vs, 4) + '² : (2 · ' + fmt(p.a) + ') = ' + fmt(s, 5) + ' m = ' + l(fmt(s * 1000) + ' mm'))}`,
+        'Der Schlitten steht schon nach wenigen Millimetern. Darum braucht er nur einen kurzen Überlauf.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'v37', karte: 'beschleunigt', stufe: 2, familie: 'umgekehrt', src: 'Kreativ · Umgekehrt gefragt',
+    title: 'Gabelstapler fährt an: Beschleunigung gesucht',
+    // v = 2 m/s fällt weg: dann wäre der Fehlwert v : s gleich dem richtigen v² : (2 · s).
+    gen: () => ({ v: pick([2.5, 3, 4]), s: pick([4, 5, 6, 8, 10]) }),
+    draw: (p) => {
+      const t = (2 * p.s) / p.v;
+      return vt([[0, 0], [t, p.v], [Math.ceil(t) + 1, p.v]], { tmax: Math.ceil(t) + 1, dt: t > 6 ? 2 : 1, dv: 1, vmax: 5, titel: 'Anfahren aus dem Stand', marken: [{ t: (2 * t) / 3, v: p.v / 3, text: `s = ${p.s} m` }] });
+    },
+    text: (p) => `Ein Gabelstapler fährt aus dem Stand gleichmässig beschleunigt an. Nach ${l('s = ' + p.s + ' m')} hat er die Geschwindigkeit ${w('v = ' + fmt(p.v) + ' m/s')} erreicht. Wie gross sind a) die Beschleunigungszeit t und b) die Beschleunigung a?`,
+    asks: (p) => [
+      { k: 'a) t', unit: 's', v: (2 * p.s) / p.v },
+      { k: 'b) a', unit: 'm/s²', v: (p.v * p.v) / (2 * p.s) },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.s / p.v, msg: 'Aus dem Stand ist die mittlere Geschwindigkeit nur v : 2. Also t = 2 · s : v.' },
+      { ask: 1, v: p.v / p.s, msg: 'a = v : t, nicht v : s. Rechne zuerst die Zeit.' },
+      { ask: 1, v: (p.v * p.v) / p.s, msg: 'Der Faktor 2 fehlt: a = v² : (2 · s).' },
+    ],
+    tipps: () => ['Aus dem Stand: mittlere Geschwindigkeit v_m = v : 2.', 's = v · t : 2, nach t umstellen: t = 2 · s : v.', 'a = v : t. Kontrolle: a = v² : (2 · s).'],
+    loesung: (p) => {
+      const t = (2 * p.s) / p.v;
+      return [
+        `a) ${eq('t = 2 · ' + l('s') + ' : ' + w('v') + ' = 2 · ' + p.s + ' : ' + fmt(p.v) + ' = ' + fmt(t) + ' s')}`,
+        `b) ${eq(w('a') + ' = ' + w('v') + ' : t = ' + fmt(p.v) + ' : ' + fmt(t) + ' = ' + w(fmt(p.v / t, 3) + ' m/s²'))}`,
+        `Kontrolle: ${eq(w('a') + ' = v² : (2 · s) = ' + fmt(p.v) + '² : (2 · ' + p.s + ') = ' + fmt((p.v * p.v) / (2 * p.s), 3) + ' m/s²')}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'v38', karte: 'beschleunigt', stufe: 2, familie: 'fehler', src: 'Kreativ · Fehler finden',
+    title: 'Fehler finden: Laras Bremsweg',
+    gen: () => ({ v: pick([36, 54, 72]), a: pick([4, 5, 6]) }),
+    draw: (p) => {
+      const vs = p.v / 3.6, t = vs / p.a;
+      return vt([[0, vs], [t, 0]], { tmax: Math.ceil(t) + 1, dt: 1, dv: 5, titel: 'Bremsen bis zum Stand' });
+    },
+    text: (p) => {
+      const vs = p.v / 3.6, t = vs / p.a;
+      return `Ein Lieferwagen bremst aus ${w('v = ' + p.v + ' km/h')} mit ${w('a = ' + p.a + ' m/s²')} bis zum Stand. Lara rechnet: «v = ${p.v} : 3,6 = ${fmt(vs)} m/s, t = v : a = ${fmt(t)} s, Bremsweg s = v · t = ${fmt(vs * t)} m.» a) Was ist falsch? b) Wie gross ist der Bremsweg richtig?`;
+    },
+    asks: (p) => {
+      const vs = p.v / 3.6;
+      return [
+        {
+          kind: 'choice', k: 'a) Fehler',
+          opts: [
+            'Sie hat die Bremszeit falsch gerechnet, richtig wäre t = a : v.',
+            'Sie hat v in m/s statt in km/h in die Formel eingesetzt.',
+            'Sie hat mit v statt mit der mittleren Geschwindigkeit v : 2 gerechnet.',
+            'Sie hat alles richtig gerechnet, der Bremsweg ist s = v · t.',
+          ],
+          a: 2,
+          why: ['t = v : a ist richtig. Der Fehler liegt beim Weg.', 'm/s ist richtig. Mit km/h käme ein falscher Wert heraus.', undefined, 'v sinkt beim Bremsen auf 0. Der Wagen fährt nicht die ganze Zeit mit v.'],
+        },
+        { k: 'b) s', unit: 'm', v: (vs * vs) / (2 * p.a) },
+      ];
+    },
+    fehler: (p) => {
+      const vs = p.v / 3.6;
+      return [{ ask: 1, v: (vs * vs) / p.a, msg: 'Das ist Laras Wert. Er ist doppelt so gross wie richtig.' }];
+    },
+    tipps: () => ['Fährt der Wagen beim Bremsen die ganze Zeit mit v?', 'Die mittlere Geschwindigkeit ist v : 2.', 's = v · t : 2 = v² : (2 · a)'],
+    loesung: (p) => {
+      const vs = p.v / 3.6, t = vs / p.a;
+      return [
+        'Lara hat so gerechnet, als ob der Wagen bis zum Stillstand mit voller Geschwindigkeit fährt.',
+        `Richtig: ${eq(l('s') + ' = ' + w('v') + ' · t : 2 = ' + fmt(vs) + ' · ' + fmt(t) + ' : 2 = ' + l(fmt((vs * t) / 2) + ' m'))}`,
+        'Im v-t-Schaubild ist der Weg die Dreieckfläche, nicht das Rechteck v · t.',
+      ];
+    },
+  }),
+
+  // ---------- Winkelgeschwindigkeit (Tabellenbuch S. 30) ----------
+
+  task({
+    id: 'v39', karte: 'umfang', stufe: 2, familie: 'rechnen', src: 'Tabellenbuch S. 30, Beispiel Riemenscheibe',
+    title: 'Riemenscheibe: Umfangs- und Winkelgeschwindigkeit',
+    gen: erst({ d: 250, n: 1400 }, () => ({ d: pick([100, 125, 160, 200, 250, 315]), n: pick([710, 960, 1400, 2800]) })),
+    draw: (p) => B.rund({ name: 'Riemenscheibe', d: `d = ${p.d} mm`, n: `n = ${p.n}/min`, v: 'v = ?' }),
+    text: (p) => `Eine Riemenscheibe mit ${l('d = ' + p.d + ' mm')} dreht mit n = ${p.n}/min. Berechne a) die Umfangsgeschwindigkeit v in m/s und b) die Winkelgeschwindigkeit ω in 1/s.`,
+    asks: (p) => [
+      { k: 'a) v', unit: 'm/s', v: (Math.PI * (p.d / 1000) * p.n) / 60 },
+      { k: 'b) ω', unit: '1/s', v: (2 * Math.PI * p.n) / 60 },
+    ],
+    fehler: (p) => [
+      { ask: 1, v: 2 * Math.PI * p.n, msg: 'n muss in 1/s stehen: 1/min durch 60.' },
+      { ask: 1, v: (Math.PI * p.n) / 60, msg: 'Der Faktor 2 fehlt: ω = 2 · π · n.' },
+      { ask: 0, v: Math.PI * p.d * p.n / 60, msg: 'd in m einsetzen: mm durch 1000.' },
+    ],
+    tipps: () => ['v = π · d · n mit d in m und n in 1/s gibt m/s.', 'ω = 2 · π · n mit n in 1/s. Einheit 1/s.', 'Kontrolle: v = ω · r mit r = d : 2 in m.'],
+    loesung: (p) => {
+      const ns = p.n / 60, v = Math.PI * (p.d / 1000) * ns, om = 2 * Math.PI * ns;
+      return [
+        `${eq('n = ' + p.n + ' : 60 = ' + fmt(ns, 3) + ' 1/s')}`,
+        `a) ${eq(w('v') + ' = π · ' + l('d') + ' · n = π · ' + fmt(p.d / 1000, 3) + ' m · ' + fmt(ns, 3) + ' 1/s = ' + w(fmt(v) + ' m/s'))}`,
+        `b) ${eq('ω = 2 · π · n = 2 · π · ' + fmt(ns, 3) + ' 1/s = ' + fmt(om, 1) + ' 1/s')}`,
+        `Kontrolle: ${eq(w('v') + ' = ω · ' + l('r') + ' = ' + fmt(om, 1) + ' 1/s · ' + fmt(p.d / 2000, 4) + ' m = ' + fmt(om * (p.d / 2000)) + ' m/s')}`,
+      ];
+    },
+  }),
+
+  // ---------- Geschwindigkeiten an Maschinen (Tabellenbuch S. 31) ----------
+
+  task({
+    id: 'v40', karte: 'maschinen', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 31, Beispiel Gewindespindel',
+    title: 'Vorschubantrieb mit Gewindespindel',
+    gen: erst({ P: 5, n: 112, L: 280 }, () => ({ P: pick([4, 5, 6, 10]), n: pick([80, 112, 150, 200]), L: pick([200, 280, 400]) })),
+    draw: (p) => B.gewindetrieb({ P: `P = ${p.P} mm`, n: `n = ${p.n}/min`, v: 'v_f = ?', s: `s = ${p.L} mm` }),
+    text: (p) => `Ein Schlitten wird von einer Gewindespindel mit der Steigung ${l('P = ' + p.P + ' mm')} angetrieben. Die Spindel dreht mit n = ${p.n}/min. a) Wie gross ist die Vorschubgeschwindigkeit v_f in mm/min? b) Wie lange braucht der Schlitten für ${l('s = ' + p.L + ' mm')}? Gib t in s an.`,
+    asks: (p) => [
+      { k: 'a) v_f', unit: 'mm/min', v: p.n * p.P },
+      { k: 'b) t', unit: 's', v: (p.L / (p.n * p.P)) * 60 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: Math.PI * p.P * p.n, msg: 'Kein π. Pro Umdrehung rückt die Mutter genau um die Steigung P vor.' },
+      { ask: 1, v: p.L / (p.n * p.P), msg: 'Das ist die Zeit in Minuten. Mal 60 gibt Sekunden.' },
+    ],
+    tipps: () => ['Pro Umdrehung bewegt sich die Mutter um eine Steigung P.', 'v_f = n · P', 't = s : v_f gibt Minuten. Mal 60 für Sekunden.'],
+    loesung: (p) => [
+      `a) ${eq(w('v_f') + ' = n · ' + l('P') + ' = ' + p.n + '/min · ' + p.P + ' mm = ' + w(p.n * p.P + ' mm/min'))}`,
+      `b) ${eq('t = ' + l('s') + ' : ' + w('v_f') + ' = ' + p.L + ' : ' + p.n * p.P + ' = ' + fmt(p.L / (p.n * p.P), 3) + ' min = ' + fmt((p.L / (p.n * p.P)) * 60, 1) + ' s')}`,
+    ],
+  }),
+
+  task({
+    id: 'v41', karte: 'maschinen', stufe: 2, familie: 'rechnen', src: 'Tabellenbuch S. 31, Beispiel Zahnstangentrieb',
+    title: 'Vorschub mit Zahnstangentrieb',
+    gen: erst({ n: 80, d: 75, z: 25 }, () => {
+      const [d, z] = pick([[75, 25], [60, 20], [90, 30], [48, 24], [40, 20]]);
+      return { n: pick([50, 63, 80, 100]), d, z };
+    }),
+    draw: (p) => B.zahnstange({ d: `d = ${p.d}`, n: `n = ${p.n}/min`, v: 'v_f = ?', zp: `Ritzel z = ${p.z}` }),
+    text: (p) => `Ein Ritzel mit z = ${p.z} Zähnen und dem Teilkreisdurchmesser ${l('d = ' + p.d + ' mm')} treibt eine Zahnstange. Es dreht mit n = ${p.n}/min. a) Wie gross ist die Teilung p der Zahnstange? b) Wie gross ist die Vorschubgeschwindigkeit v_f in m/min?`,
+    asks: (p) => [
+      { k: 'a) p', unit: 'mm', v: (Math.PI * p.d) / p.z },
+      { k: 'b) v_f', unit: 'm/min', v: (Math.PI * p.d * p.n) / 1000 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: Math.PI * p.d, msg: 'Das ist der ganze Teilkreisumfang. Pro Zahn: p = π · d : z.' },
+      { ask: 1, v: (p.n * (Math.PI * p.d) / p.z) / 1000, msg: 'Pro Umdrehung laufen z Zähne vorbei: v_f = n · z · p.' },
+    ],
+    tipps: () => ['Auf dem Teilkreis haben z Teilungen Platz: z · p = π · d.', 'v_f = n · z · p', 'Das ist dasselbe wie v_f = π · d · n. mm/min durch 1000 gibt m/min.'],
+    loesung: (p) => {
+      const t = (Math.PI * p.d) / p.z;
+      return [
+        `a) ${eq(l('p') + ' = π · ' + l('d') + ' : z = π · ' + p.d + ' : ' + p.z + ' = ' + l(fmt(t, 3) + ' mm'))}`,
+        `b) ${eq(w('v_f') + ' = n · z · ' + l('p') + ' = ' + p.n + ' · ' + p.z + ' · ' + fmt(t, 3) + ' = ' + fmt(p.n * p.z * t, 0) + ' mm/min = ' + w(fmt((Math.PI * p.d * p.n) / 1000, 2) + ' m/min'))}`,
+        `Kontrolle: ${eq(w('v_f') + ' = π · ' + l('d') + ' · n = π · ' + p.d + ' · ' + p.n + ' = ' + fmt(Math.PI * p.d * p.n, 0) + ' mm/min')}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'v42', karte: 'maschinen', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 31, Beispiel Maschinenbügelsäge',
+    title: 'Mittlere Geschwindigkeit der Bügelsäge',
+    gen: erst({ s: 280, n: 45 }, () => ({ s: pick([150, 200, 250, 280]), n: pick([30, 45, 60, 80]) })),
+    draw: (p) => B.kurbeltrieb({ s: `s = ${p.s} mm`, n: `n = ${p.n}/min`, v: 'v_m = ?' }),
+    text: (p) => `Eine Maschinenbügelsäge hat die Hublänge ${l('s = ' + p.s + ' mm')}. Sie macht n = ${p.n} Doppelhübe pro Minute. Wie gross ist die mittlere Geschwindigkeit v_m des Sägebügels a) in m/min und b) in m/s?`,
+    asks: (p) => [
+      { k: 'a) v_m', unit: 'm/min', v: (2 * p.s * p.n) / 1000 },
+      { k: 'b) v_m', unit: 'm/s', v: (2 * p.s * p.n) / 1000 / 60, d: 3 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: (p.s * p.n) / 1000, msg: 'Ein Doppelhub ist hin und zurück. Der Weg ist 2 · s.' },
+      { ask: 1, v: (2 * p.s * p.n) / 1000, msg: 'Das sind m/min. Für m/s durch 60 teilen.' },
+    ],
+    tipps: () => ['Ein Doppelhub = Vorhub + Rückhub = 2 · s.', 'v_m = 2 · s · n', 's in m einsetzen: mm durch 1000. m/min durch 60 gibt m/s.'],
+    loesung: (p) => [
+      `a) ${eq(w('v_m') + ' = 2 · ' + l('s') + ' · n = 2 · ' + fmt(p.s / 1000, 3) + ' m · ' + p.n + '/min = ' + w(fmt((2 * p.s * p.n) / 1000, 2) + ' m/min'))}`,
+      `b) ${eq(w('v_m') + ' = ' + fmt((2 * p.s * p.n) / 1000, 2) + ' : 60 = ' + w(fmt((2 * p.s * p.n) / 60000, 3) + ' m/s'))}`,
+      'Die Kurbel bewegt den Bügel nicht gleichmässig: In der Mitte ist er schneller, an den Enden steht er kurz still. Darum «mittlere» Geschwindigkeit.',
+    ],
+  }),
+
+  task({
+    id: 'v43', karte: 'maschinen', stufe: 2, familie: 'umgekehrt', src: 'Kreativ · Umgekehrt gefragt',
+    title: 'Kugelgewindespindel: Welche Drehzahl im Eilgang?',
+    gen: () => ({ P: pick([5, 10, 16, 20]), vf: pick([2, 3, 4.8, 6]), L: pick([300, 450, 600]) }),
+    draw: (p) => B.gewindetrieb({ P: `P = ${p.P} mm`, n: 'n = ?', v: `v_f = ${fmt(p.vf)} m/min`, s: `s = ${p.L} mm` }),
+    text: (p) => `Der Tisch einer CNC-Fräsmaschine wird von einer Kugelgewindespindel mit ${l('P = ' + p.P + ' mm')} angetrieben. Im Eilgang soll er mit ${w('v_f = ' + fmt(p.vf) + ' m/min')} fahren. a) Welche Drehzahl n braucht die Spindel? b) Wie lange dauert ein Eilgang über ${l('s = ' + p.L + ' mm')}? Gib t in s an.`,
+    asks: (p) => [
+      { k: 'a) n', unit: '1/min', v: (p.vf * 1000) / p.P },
+      { k: 'b) t', unit: 's', v: (p.L / (p.vf * 1000)) * 60 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.P * p.vf * 1000, msg: 'Du hast multipliziert. Aus v_f = n · P folgt n = v_f : P.' },
+      { ask: 1, v: p.L / (p.vf * 1000), msg: 'Das ist die Zeit in Minuten. Mal 60 gibt Sekunden.' },
+    ],
+    tipps: () => ['v_f = n · P, nach n umstellen.', 'Gleiche Einheiten: v_f in mm/min, P in mm.', 't = s : v_f in min, mal 60 für s.'],
+    loesung: (p) => [
+      `${eq(w('v_f') + ' = ' + fmt(p.vf) + ' m/min = ' + fmt(p.vf * 1000) + ' mm/min')}`,
+      `a) ${eq('n = ' + w('v_f') + ' : ' + l('P') + ' = ' + fmt(p.vf * 1000) + ' : ' + p.P + ' = ' + fmt((p.vf * 1000) / p.P) + '/min')}`,
+      `b) ${eq('t = ' + l('s') + ' : ' + w('v_f') + ' = ' + p.L + ' : ' + fmt(p.vf * 1000) + ' = ' + fmt(p.L / (p.vf * 1000), 4) + ' min = ' + fmt((p.L / (p.vf * 1000)) * 60, 2) + ' s')}`,
     ],
   }),
 ];

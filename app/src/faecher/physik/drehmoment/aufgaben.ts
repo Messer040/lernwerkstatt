@@ -3,6 +3,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 
 const g = 9.81;
 const rad = (a: number) => (a * Math.PI) / 180;
@@ -469,5 +470,84 @@ export const AUFGABEN: Task[] = [
       `Resultat: ${eq(m('M_E = ' + fmt((p.F1 * p.l1 + p.F2 * p.l2) / 1000) + ' Nm'))}`,
       'Die Wand muss dieses Moment aufnehmen. Darum ist die Einspannstelle die am stärksten belastete Stelle.',
     ],
+  }),
+
+  // ---------- Tabellenbuch S. 35: Drehmoment und Hebel ----------
+
+  task({
+    id: 'd19', karte: 'gleichgewicht', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 35, Beispiel Winkelhebel',
+    title: 'Winkelhebel: Hebelgesetz bei zwei Kräften',
+    // Buchwerte: F_1 = 30 N, l_1 = 0,15 m, l_2 = 0,45 m → F_2 = 10 N
+    gen: erst({ F1: 30, l1: 0.15, l2: 0.45 }, () => ({ F1: pick([20, 30, 40, 60, 80]), l1: pick([0.1, 0.12, 0.15, 0.2]), l2: pick([0.3, 0.4, 0.45, 0.6]) })),
+    draw: (p) => B.winkelhebel(p, { F1: `F_1 = ${p.F1} N`, F2: 'F_2 = ?', l1: `l_1 = ${fmt(p.l1)} m`, l2: `l_2 = ${fmt(p.l2)} m` }),
+    text: (p) => `Ein Winkelhebel dreht um den Drehpunkt D. Am waagrechten Arm wirkt ${f('F_1 = ' + p.F1 + ' N')} mit der wirksamen Hebellänge ${l('l_1 = ' + fmt(p.l1) + ' m')}. Am senkrechten Arm wirkt F_2 waagrecht mit ${l('l_2 = ' + fmt(p.l2) + ' m')}. Berechne a) das Drehmoment M_1 von F_1 und b) die Kraft F_2 für Gleichgewicht.`,
+    asks: (p) => [
+      { k: 'a) M_1', unit: 'N·m', v: p.F1 * p.l1 },
+      { k: 'b) F_2', unit: 'N', v: (p.F1 * p.l1) / p.l2 },
+    ],
+    fehler: (p) => [
+      { ask: 1, v: (p.F1 * p.l2) / p.l1, msg: 'Hebellängen vertauscht. Am längeren Arm braucht es die kleinere Kraft: F_2 = F_1 · l_1 : l_2.' },
+      { ask: 1, v: p.F1 * p.l1 * p.l2, msg: 'Du hast mit l_2 multipliziert. Für die Kraft teilst du das Moment durch die Hebellänge.' },
+    ],
+    tipps: () => [
+      'Die wirksame Hebellänge ist der rechtwinklige Abstand vom Drehpunkt zur Wirkungslinie der Kraft.',
+      'Hebelgesetz bei nur zwei Kräften: F_1 · l_1 = F_2 · l_2.',
+      'F_2 = F_1 · l_1 : l_2',
+    ],
+    loesung: (p) => [
+      `a) ${eq(m('M_1') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' = ' + p.F1 + ' N · ' + fmt(p.l1) + ' m = ' + m(fmt(p.F1 * p.l1) + ' N·m'))}`,
+      `Hebelgesetz: ${eq(f('F_1') + ' · ' + l('l_1') + ' = ' + f('F_2') + ' · ' + l('l_2'))}`,
+      `b) ${eq(f('F_2') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' : ' + l('l_2') + ' = ' + fmt(p.F1 * p.l1) + ' N·m : ' + fmt(p.l2) + ' m = ' + f(fmt((p.F1 * p.l1) / p.l2) + ' N'))}`,
+      'Die Form des Hebels spielt keine Rolle. Es zählen nur die rechtwinkligen Abstände zum Drehpunkt.',
+    ],
+  }),
+
+  task({
+    id: 'd20', karte: 'gleichgewicht', stufe: 2, familie: 'bild', src: 'nach Tabellenbuch S. 33 und 35, Vorzeichen der Momente',
+    title: 'Gleichgewicht der Drehmomente: Dreht der Hebel?',
+    gen: () => {
+      for (;;) {
+        const q = { F1: rng(400, 900, 100), l1: pick([300, 400, 500]), F2: pick([100, 150, 200]), l2: pick([200, 300]), F3: pick([200, 300, 400]), l3: pick([500, 600]) };
+        const S = (q.F1 * q.l1 - q.F2 * q.l2 - q.F3 * q.l3) / 1000;
+        if (Math.abs(S) >= 10) return q;
+      }
+    },
+    draw: (p) => B.hebel({ l1: p.l1, lr: p.l3 }, { f1: 'F_1', d1: `l_1 = ${p.l1}`, rechts: [[p.l2, 'F_2'], [p.l3, 'F_3']], masse: [[p.l2, `l_2 = ${p.l2}`, 0], [p.l3, `l_3 = ${p.l3}`, 1]] }),
+    text: (p) => `Am Hebel im Bild wirken drei Kräfte (Masse in mm): ${f('F_1 = ' + p.F1 + ' N')}, ${f('F_2 = ' + p.F2 + ' N')} und ${f('F_3 = ' + p.F3 + ' N')}. Rechne mit der Vorzeichenregel: linksdrehende Momente +, rechtsdrehende Momente −. a) Wie gross ist die Summe der Momente ΣM(D) um den Drehpunkt D? b) Was macht der Hebel?`,
+    asks: (p) => {
+      const S = (p.F1 * p.l1 - p.F2 * p.l2 - p.F3 * p.l3) / 1000;
+      return [
+        { k: 'a) ΣM(D)', unit: 'N·m', v: S, neg: true },
+        {
+          kind: 'choice', k: 'b) Der Hebel …',
+          opts: ['dreht links herum.', 'dreht rechts herum.', 'bleibt im Gleichgewicht.'],
+          a: S > 0 ? 0 : 1,
+          why: [
+            S > 0 ? undefined : 'Die Summe ist negativ. Die rechtsdrehenden Momente sind grösser.',
+            S < 0 ? undefined : 'Die Summe ist positiv. Die linksdrehenden Momente sind grösser.',
+            'Gleichgewicht heisst ΣM(D) = 0. Die Summe ist hier nicht null.',
+          ],
+        },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: (p.F1 * p.l1 + p.F2 * p.l2 + p.F3 * p.l3) / 1000, msg: 'Du hast alle Momente addiert. Rechtsdrehende Momente zählen negativ.' },
+      { ask: 0, v: p.F1 * p.l1 - p.F2 * p.l2 - p.F3 * p.l3, msg: 'Das ist N·mm. Für N·m teilst du durch 1000.' },
+    ],
+    tipps: () => [
+      'F_1 drückt links vom Drehpunkt nach unten: linksdrehend, also +.',
+      'F_2 und F_3 drücken rechts nach unten: rechtsdrehend, also −.',
+      'ΣM(D) = F_1 · l_1 − F_2 · l_2 − F_3 · l_3. Längen in m.',
+    ],
+    loesung: (p) => {
+      const M1 = (p.F1 * p.l1) / 1000, M2 = (p.F2 * p.l2) / 1000, M3 = (p.F3 * p.l3) / 1000, S = M1 - M2 - M3;
+      return [
+        `Formel: ${eq('ΣM(D) = ' + m('M_l') + ' − ' + m('M_r'))}`,
+        `Linksdrehend: ${eq(m('M_1') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 1000) + ' m = ' + m(fmt(M1) + ' N·m'))}`,
+        `Rechtsdrehend: ${eq(m('M_2') + ' = ' + p.F2 + ' N · ' + fmt(p.l2 / 1000) + ' m = ' + m(fmt(M2) + ' N·m'))}, ${eq(m('M_3') + ' = ' + p.F3 + ' N · ' + fmt(p.l3 / 1000) + ' m = ' + m(fmt(M3) + ' N·m'))}`,
+        `a) ${eq('ΣM(D) = ' + fmt(M1) + ' − ' + fmt(M2) + ' − ' + fmt(M3) + ' = ' + m(fmt(S) + ' N·m'))}`,
+        `b) ${S > 0 ? 'Die Summe ist positiv: Der Hebel dreht links herum.' : 'Die Summe ist negativ: Der Hebel dreht rechts herum.'} Gleichgewicht hätte er nur bei ΣM(D) = 0.`,
+      ];
+    },
   }),
 ];

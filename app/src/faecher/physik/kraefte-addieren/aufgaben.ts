@@ -2,8 +2,9 @@
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, r } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
-import { kraefteplan, saeulen } from '../../../core/draw/svg';
+import { C, kraefteplan, saeulen, txt } from '../../../core/draw/svg';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 
 const rad = (a: number) => (a * Math.PI) / 180;
 const deg = (x: number) => (x * 180) / Math.PI;
@@ -591,5 +592,104 @@ export const AUFGABEN: Task[] = [
     fehler: (p) => [{ ask: 0, v: p.S / 2, msg: 'Die Hälfte der Summe stimmt nur bei gleichen Kräften. Rechne (Summe + Differenz) : 2.' }],
     tipps: () => ['Zwei Gleichungen: F_1 + F_2 = Summe und F_1 − F_2 = Differenz.', 'Addiere beide Gleichungen: F_2 fällt weg.', 'F_1 = (Summe + Differenz) : 2'],
     loesung: (p) => [`${eq(f('F_1') + ' + ' + f('F_2') + ' = ' + p.S)} und ${eq(f('F_1') + ' − ' + f('F_2') + ' = ' + p.D)}`, `Addieren: ${eq('2 · ' + f('F_1') + ' = ' + (p.S + p.D) + ' → ' + f('F_1 = ' + p.F1 + ' N'))}`, `${eq(f('F_2') + ' = ' + p.S + ' − ' + p.F1 + ' = ' + f(p.F2 + ' N'))}`],
+  }),
+  // ───────── Tabellenbuch S. 32–33: Kräfteplan mit Massstab, zentrales Kräftesystem ─────────
+  task({
+    id: 'a26', karte: 'komponenten', stufe: 3, familie: 'rechnen', src: 'nach Tabellenbuch S. 33, Zentrales Kräftesystem',
+    title: 'Ringschraube: Resultierende aus den Komponenten',
+    gen: () => {
+      for (;;) {
+        const q = { F1: rng(200, 600, 50), a1: pick([30, 40, 45, 60]), F2: rng(200, 600, 50), a2: pick([30, 45, 50, 60]) };
+        const Fx = q.F1 * Math.cos(rad(q.a1)) - q.F2 * Math.cos(rad(q.a2));
+        if (Math.abs(Fx) >= 40) return q;
+      }
+    },
+    draw: (p) => B.komponenten(p),
+    loesungsbild: (p) => {
+      const Fx = p.F1 * Math.cos(rad(p.a1)) - p.F2 * Math.cos(rad(p.a2)), Fy = p.F1 * Math.sin(rad(p.a1)) + p.F2 * Math.sin(rad(p.a2));
+      return B.komponenten(p, { res: { F: Math.hypot(Fx, Fy), a: deg(Math.atan2(Fy, Fx)), lab: `F_r = ${fmt(Math.hypot(Fx, Fy))} N` } });
+    },
+    text: (p) => `An einer Ringschraube ziehen zwei Seile: ${f('F_1 = ' + p.F1 + ' N')} unter α_1 = ${p.a1}° nach rechts oben und ${f('F_2 = ' + p.F2 + ' N')} unter α_2 = ${p.a2}° nach links oben. Die Winkel sind spitze Winkel zur x-Achse. Rechne mit Komponenten: a) ΣF_x (nach rechts +), b) ΣF_y (nach oben +), c) ${r('F_r')} und d) den spitzen Winkel α_r von F_r zur x-Achse.`,
+    asks: (p) => {
+      const Fx = p.F1 * Math.cos(rad(p.a1)) - p.F2 * Math.cos(rad(p.a2)), Fy = p.F1 * Math.sin(rad(p.a1)) + p.F2 * Math.sin(rad(p.a2));
+      return [
+        { k: 'a) ΣF_x', unit: 'N', v: Fx, neg: true },
+        { k: 'b) ΣF_y', unit: 'N', v: Fy },
+        { k: 'c) F_r', unit: 'N', v: Math.hypot(Fx, Fy) },
+        { k: 'd) α_r', unit: '°', v: deg(Math.atan(Fy / Math.abs(Fx))) },
+      ];
+    },
+    fehler: (p) => {
+      const c1 = p.F1 * Math.cos(rad(p.a1)), c2 = p.F2 * Math.cos(rad(p.a2));
+      return [
+        { ask: 0, v: c1 + c2, msg: 'F_2 zeigt nach links. Ihre x-Komponente zählt negativ.' },
+        { ask: 2, v: p.F1 + p.F2, msg: 'Kräfte unter einem Winkel darfst du nicht einfach addieren. Zuerst die Komponenten addieren, dann Pythagoras.' },
+      ];
+    },
+    tipps: () => [
+      'Jede Kraft zerlegen: F_x = F · cos α, F_y = F · sin α. α ist der spitze Winkel zur x-Achse.',
+      'Vorzeichen: nach rechts und nach oben +, nach links und nach unten −.',
+      'F_r = √(ΣF_x² + ΣF_y²), tan α_r = ΣF_y : ΣF_x (Beträge).',
+    ],
+    loesung: (p) => {
+      const c1 = p.F1 * Math.cos(rad(p.a1)), s1 = p.F1 * Math.sin(rad(p.a1)), c2 = p.F2 * Math.cos(rad(p.a2)), s2 = p.F2 * Math.sin(rad(p.a2));
+      const Fx = c1 - c2, Fy = s1 + s2, Fr = Math.hypot(Fx, Fy);
+      return [
+        `Formel: ${eq(f('F_x') + ' = ' + f('F') + ' · cos α')} und ${eq(f('F_y') + ' = ' + f('F') + ' · sin α')}`,
+        `F_1: ${eq(f('F_1x') + ' = ' + p.F1 + ' · cos ' + p.a1 + '° = ' + fmt(c1, 1) + ' N')}, ${eq(f('F_1y') + ' = ' + p.F1 + ' · sin ' + p.a1 + '° = ' + fmt(s1, 1) + ' N')}`,
+        `F_2: ${eq(f('F_2x') + ' = −' + p.F2 + ' · cos ' + p.a2 + '° = −' + fmt(c2, 1) + ' N')}, ${eq(f('F_2y') + ' = ' + p.F2 + ' · sin ' + p.a2 + '° = ' + fmt(s2, 1) + ' N')}`,
+        `a) ${eq('ΣF_x = ' + fmt(c1, 1) + ' − ' + fmt(c2, 1) + ' = ' + fmt(Fx, 1) + ' N')}`,
+        `b) ${eq('ΣF_y = ' + fmt(s1, 1) + ' + ' + fmt(s2, 1) + ' = ' + fmt(Fy, 1) + ' N')}`,
+        `c) ${eq(r('F_r') + ' = √(' + fmt(Fx, 1) + '² + ' + fmt(Fy, 1) + '²) = ' + r(fmt(Fr) + ' N'))}`,
+        `d) ${eq('tan α_r = ' + fmt(Fy, 1) + ' : ' + fmt(Math.abs(Fx), 1) + ' → α_r = ' + fmt(deg(Math.atan(Fy / Math.abs(Fx))), 1) + '°')}, F_r zeigt nach ${Fx > 0 ? 'rechts' : 'links'} oben.`,
+        `Gleichgewicht: Eine dritte Kraft F_3 = ${fmt(Fr)} N in Gegenrichtung macht ΣF_x = 0 und ΣF_y = 0.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'a27', karte: 'plan', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 32, Beispiel Spannseile',
+    title: 'Spannseile: Resultierende aus dem Kräfteplan',
+    // Buchwerte: F_1 = 120 N, F_2 = 170 N, M_k = 10 N/mm, gemessen l_r = 25 mm → F_r = 250 N.
+    // Den Winkel zwischen den Seilen nennt der Buchtext nicht. 60° ist eine Annahme: Sie gibt l_r = 25,2 mm, gemessen 25 mm wie im Buch.
+    gen: erst({ F1: 120, F2: 170, g: 60 }, () => ({ F1: rng(80, 200, 10), F2: rng(100, 250, 10), g: pick([40, 50, 60, 70, 80]) })),
+    draw: (p) => {
+      // Titel und Massstab selbst gesetzt (Schrift 17), die Vorgabe im Kräfteplan (13) ist am Handy unter 9 px
+      const s = kraefteplan([{ F: p.F1, a: 0, lab: 'F_1' }, { F: p.F2, a: p.g, lab: 'F_2' }], { R: 'F_r = ?', titel: ' ' });
+      s.querySelectorAll('text').forEach((t) => { if (Number(t.getAttribute('font-size') ?? 15) < 16) t.setAttribute('font-size', '16'); });
+      txt(s, 20, 30, `Kräfteplan, M_k = 10 N/mm, Winkel ${p.g}°`, { 'font-size': 17, fill: C.GRAU });
+      return s;
+    },
+    text: (p) => {
+      const lr = Math.round(Math.sqrt(p.F1 ** 2 + p.F2 ** 2 + 2 * p.F1 * p.F2 * Math.cos(rad(p.g))) / 10);
+      return `Zwei Spannseile ziehen an einem Haken: ${f('F_1 = ' + p.F1 + ' N')} und ${f('F_2 = ' + p.F2 + ' N')}. Der Winkel zwischen den Seilen ist ${p.g}°. Du zeichnest den Kräfteplan mit dem Kräftemassstab M_k = 10 N/mm. a) Wie lang wird der Pfeil l_1 von F_1? b) Wie lang wird l_2? c) Im Plan misst du ${l('l_r = ' + lr + ' mm')}. Wie gross ist die Resultierende F_r?`;
+    },
+    asks: (p) => {
+      const lr = Math.round(Math.sqrt(p.F1 ** 2 + p.F2 ** 2 + 2 * p.F1 * p.F2 * Math.cos(rad(p.g))) / 10);
+      return [
+        { k: 'a) l_1', unit: 'mm', v: p.F1 / 10 },
+        { k: 'b) l_2', unit: 'mm', v: p.F2 / 10 },
+        { k: 'c) F_r', unit: 'N', v: lr * 10 },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: p.F1 * 10, msg: 'Verkehrt. Pfeillänge = Kraft : Kräftemassstab.' },
+      { ask: 2, v: p.F1 + p.F2, msg: 'Die Seile ziehen schräg zueinander. Darum ist F_r kleiner als F_1 + F_2. Nimm die gemessene Länge.' },
+    ],
+    tipps: () => [
+      'Kräftemassstab M_k = 10 N/mm: 10 N werden 1 mm lang.',
+      'Pfeillänge l = F : M_k',
+      'Resultierende aus dem Plan: F_r = l_r · M_k',
+    ],
+    loesung: (p) => {
+      const lr = Math.round(Math.sqrt(p.F1 ** 2 + p.F2 ** 2 + 2 * p.F1 * p.F2 * Math.cos(rad(p.g))) / 10);
+      return [
+        `Formel: ${eq(l('l') + ' = ' + f('F') + ' : M_k')} und ${eq(r('F_r') + ' = ' + l('l_r') + ' · M_k')}`,
+        `a) ${eq(l('l_1') + ' = ' + p.F1 + ' N : 10 N/mm = ' + l(fmt(p.F1 / 10) + ' mm'))}`,
+        `b) ${eq(l('l_2') + ' = ' + p.F2 + ' N : 10 N/mm = ' + l(fmt(p.F2 / 10) + ' mm'))}`,
+        `c) ${eq(r('F_r') + ' = ' + lr + ' mm · 10 N/mm = ' + r(lr * 10 + ' N'))}`,
+        'Die Pfeile werden winkeltreu aneinandergereiht. F_r geht vom Anfangspunkt A zum Endpunkt E.',
+      ];
+    },
   }),
 ];

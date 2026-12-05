@@ -73,7 +73,7 @@ export const ERKL: Record<string, ErklTexte> = {
     lesen: [ENERGIE, 'Breite Pfeile: zugeführte Leistung. Schmale Pfeile: abgegebene Leistung und Verluste.'],
     alltag: 'Ein Velofahrer, der schneller den Berg hinauffährt, leistet mehr, auch wenn die Arbeit gleich bleibt.',
     falle: 'Wirkungsgrade addieren. Mehrere Wirkungsgrade multipliziert man.',
-    test: 'P = W : t, P = F · v, η = P_ab : P_zu. Gesamtwirkungsgrad η = η_1 · η_2 · … .',
+    test: 'P = W : t, P = F · v, P = M · 2 · π · n, η = P_2 : P_1. Gesamtwirkungsgrad η = η_1 · η_2 · … .',
   },
   maschinen: {
     lesen: [KRAFT, LAENGE, 'Gelb: die Last.', GESTELL],

@@ -3,11 +3,21 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 
 const g = 9.81;
 const rad = (d: number) => (d * Math.PI) / 180;
 const b = (t: string) => `<b>${t}</b>`;
 const r2 = (x: number) => Math.round(x * 100) / 100;
+
+// Reibungszahlen (Richtwerte) aus Tabellenbuch Metall S. 38. Spalten: Haften trocken, Haften geschmiert, Gleiten trocken, Gleiten geschmiert.
+// Nur Zeilen mit vier verschiedenen Werten, damit die Auswahl eindeutig ist.
+const MU_TB = [
+  { paar: 'Stahl/Holz', satz: 'Ein Bauteil aus Stahl liegt auf einem Montagebock aus Holz', w: [0.55, 0.1, 0.35, 0.05] },
+  { paar: 'Holz/Holz', satz: 'Eine Holzkiste liegt auf Unterleghölzern', w: [0.5, 0.2, 0.3, 0.1] },
+  { paar: 'Gusseisen/Cu-Sn', satz: 'Eine Einstellleiste aus Cu-Sn-Legierung liegt an einer Führung aus Gusseisen', w: [0.25, 0.16, 0.2, 0.1] },
+];
+const ZUST = ['Haften, trocken', 'Haften, geschmiert', 'Gleiten, trocken', 'Gleiten, geschmiert'];
 
 export const AUFGABEN: Task[] = [
   // ---------- Gleiten: Haft- und Gleitreibung ----------
@@ -719,6 +729,152 @@ export const AUFGABEN: Task[] = [
         `b) ${eq('F_R,A = ' + fmt(p.f) + ' · ' + fmt(FA) + ' : ' + r + ' = ' + fmt((p.f * FA) / r) + ' N')}, ${eq('F_R,B = ' + fmt(p.f) + ' · ' + fmt(FB) + ' : ' + r + ' = ' + fmt((p.f * FB) / r) + ' N')}`,
         `c) ${eq(f('F') + ' = ' + f(fmt((p.f * p.FG) / r) + ' N'))}`,
         'Für die Schiebekraft allein hätte F = f · F_G : r gereicht. Die Aufteilung brauchst du für die Auslegung der Rollen.',
+      ];
+    },
+  }),
+  // ---------- Tabellenbuch S. 38: Reibungskraft, Reibungsmoment, Rollreibung, Reibungszahlen ----------
+
+  task({
+    id: 'rt1', karte: 'gleiten', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 38, 1. Beispiel Gleitlager',
+    title: 'Gleitlager: Reibungskraft und Schmierzustand',
+    // Buchwerte: F_N = 100 N, μ = 0,03 → F_R = 3 N
+    gen: erst({ FN: 100, mu: 0.03 }, () => ({ FN: pick([100, 250, 400, 800, 1500]), mu: pick([0.03, 0.04, 0.05, 0.06]) })),
+    draw: (p) => B.gleitlager({}, { FN: `F_N = ${p.FN} N`, FR: 'F_R = ?', M: 'M_R', paar: 'Stahl / Cu-Sn' }),
+    text: (p) => `Eine Stahlwelle dreht in einem Gleitlager aus Cu-Sn-Legierung. Die Normalkraft ist ${f('F_N = ' + p.FN + ' N')}, die Reibungszahl μ = ${fmt(p.mu)}. a) Wie gross ist die Reibungskraft F_R? b) Zu welchem Zustand passt μ = ${fmt(p.mu)} laut Tabelle der Reibungszahlen?`,
+    asks: (p) => [
+      { k: 'a) F_R', unit: 'N', v: p.mu * p.FN },
+      {
+        kind: 'choice', k: 'b) Zustand',
+        // Tabellenbuch S. 38, Stahl/Cu-Sn-Legierung: Haften 0,20 / 0,10, Gleiten 0,10 / 0,06 … 0,03
+        opts: ['Haften, trocken', 'Haften, geschmiert', 'Gleiten, trocken', 'Gleiten, geschmiert'],
+        a: 3,
+        why: ['Haften trocken hat μ = 0,20. Das ist viel grösser.', 'Haften geschmiert hat μ = 0,10.', 'Gleiten trocken hat μ = 0,10.', undefined],
+      },
+    ],
+    fehler: (p) => [{ ask: 0, v: p.FN / p.mu, msg: 'Nicht teilen. Die Reibungskraft ist ein kleiner Teil der Normalkraft: F_R = μ · F_N.' }],
+    tipps: () => [
+      'Reibungskraft bei Haft- und Gleitreibung: F_R = μ · F_N.',
+      'Tabelle Stahl/Cu-Sn-Legierung: Haften 0,20 (trocken), 0,10 (geschmiert). Gleiten 0,10 (trocken), 0,06 … 0,03 (geschmiert).',
+      'Eine drehende Welle gleitet in der Buchse.',
+    ],
+    loesung: (p) => [
+      `Formel: ${eq(f('F_R') + ' = μ · ' + f('F_N'))}`,
+      `a) ${eq(f('F_R') + ' = μ · ' + f('F_N') + ' = ' + fmt(p.mu) + ' · ' + p.FN + ' N = ' + f(fmt(p.mu * p.FN) + ' N'))}`,
+      'b) Die Welle dreht, sie gleitet also in der Buchse. μ = ' + fmt(p.mu) + ' liegt im Bereich 0,06 … 0,03: Gleiten, geschmiert.',
+      'Darum werden Gleitlager geschmiert: Trocken wäre die Reibung etwa doppelt so gross.',
+    ],
+  }),
+
+  task({
+    id: 'rt2', karte: 'moment', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 38, 3. Beispiel Stahlwelle in Cu-Sn-Gleitlager',
+    title: 'Stahlwelle im Gleitlager: Reibungsmoment',
+    // Buchwerte: μ = 0,05, F_N = 6 kN, d = 160 mm → F_R = 300 N, M_R = 24 N·m
+    gen: erst({ FN: 6, mu: 0.05, d: 160 }, () => ({ FN: pick([2, 4, 6, 8, 12]), mu: pick([0.03, 0.04, 0.05, 0.06]), d: pick([60, 80, 100, 120, 160]) })),
+    draw: (p) => B.gleitlager(p, { FN: `F_N = ${p.FN} kN`, FR: 'F_R', M: 'M_R = ?', paar: `Stahl / Cu-Sn, μ = ${fmt(p.mu)}` }),
+    text: (p) => `Eine Stahlwelle mit ${l('d = ' + p.d + ' mm')} dreht in einem Gleitlager aus Cu-Sn-Legierung. Die Reibungszahl ist μ = ${fmt(p.mu)}, die Normalkraft ${f('F_N = ' + p.FN + ' kN')}. Berechne a) die Reibungskraft F_R und b) das Reibungsmoment M_R.`,
+    asks: (p) => [
+      { k: 'a) F_R', unit: 'N', v: p.mu * p.FN * 1000 },
+      { k: 'b) M_R', unit: 'N·m', v: (p.mu * p.FN * 1000 * p.d) / 2000 },
+    ],
+    fehler: (p) => [
+      { ask: 1, v: (p.mu * p.FN * 1000 * p.d) / 1000, msg: 'Du hast d statt r genommen. Der Hebelarm ist der Radius r = d : 2.' },
+    ],
+    tipps: () => [
+      'Zuerst F_R = μ · F_N. F_N in N einsetzen.',
+      'Reibungsmoment: M_R = F_R · r. Die Reibungskraft greift am Umfang an.',
+      'r = d : 2, in m umrechnen.',
+    ],
+    loesung: (p) => {
+      const FR = p.mu * p.FN * 1000, r = p.d / 2000;
+      return [
+        `a) ${eq(f('F_R') + ' = μ · ' + f('F_N') + ' = ' + fmt(p.mu) + ' · ' + p.FN * 1000 + ' N = ' + f(fmt(FR) + ' N'))}`,
+        `Formel: ${eq(m('M_R') + ' = ' + f('F_R') + ' · ' + l('r'))}`,
+        `b) ${eq(m('M_R') + ' = ' + fmt(FR) + ' N · ' + l(fmt(r, 3) + ' m') + ' = ' + m(fmt(FR * r) + ' N·m'))}`,
+        'Dieses Moment muss der Antrieb zusätzlich aufbringen. Es wird im Lager zu Wärme.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'rt3', karte: 'rollen', stufe: 2, familie: 'rechnen', src: 'Tabellenbuch S. 38, 2. Beispiel Kranrad',
+    title: 'Kranrad: Rollen oder Gleiten?',
+    // Buchwerte: F_N = 45 kN, d = 320 mm, f = 0,5 mm → F_R = 140,6 N.
+    // Tabellenbuch S. 38: Rollreibungszahl Stahl/Stahl f = 0,5 mm; Gleitreibungszahl Stahl/Stahl trocken μ = 0,15.
+    gen: erst({ FN: 45, d: 320 }, () => ({ FN: pick([20, 30, 45, 60, 80]), d: pick([250, 320, 400, 500]) })),
+    draw: (p) => B.laufrad({ d: p.d, FN: p.FN, f: 0.5 }),
+    text: (p) => `Ein Kranrad aus Stahl rollt auf einer Stahlschiene. Es trägt ${f('F_N = ' + p.FN + ' kN')} und hat ${l('d = ' + p.d + ' mm')}. Rollreibungszahl Stahl/Stahl: f = 0,5 mm. a) Wie gross ist die Reibungskraft F_R beim Rollen? b) Das Rad blockiert und rutscht trocken über die Schiene (Gleitreibungszahl Stahl/Stahl μ = 0,15). Wie gross ist F_R jetzt? c) Wievielmal grösser ist die Gleitreibung?`,
+    asks: (p) => {
+      const roll = (0.5 * p.FN * 1000) / (p.d / 2), gleit = 0.15 * p.FN * 1000;
+      return [
+        { k: 'a) F_R Rollen', unit: 'N', v: roll },
+        { k: 'b) F_R Gleiten', unit: 'N', v: gleit },
+        { k: 'c) Faktor', unit: '', v: gleit / roll },
+      ];
+    },
+    fehler: (p) => {
+      const roll = (0.5 * p.FN * 1000) / (p.d / 2), gleit = 0.15 * p.FN * 1000;
+      return [
+        { ask: 0, v: (0.5 * p.FN * 1000) / p.d, msg: 'In F_R = f · F_N : r steht der Radius, nicht der Durchmesser.' },
+        { ask: 0, v: 0.5 * p.FN * 1000, msg: 'f ist keine Reibungszahl wie μ, sondern eine Länge in mm. Du musst noch durch r teilen.' },
+        { ask: 2, v: roll / gleit, msg: 'Verkehrt herum. Gleitreibung durch Rollreibung teilen.' },
+      ];
+    },
+    tipps: () => [
+      'Reibungskraft bei Rollreibung: F_R = f · F_N : r. f und r in mm, F_N in N.',
+      'Beim Gleiten gilt F_R = μ · F_N.',
+      'Faktor = F_R Gleiten : F_R Rollen.',
+    ],
+    loesung: (p) => {
+      const r = p.d / 2, roll = (0.5 * p.FN * 1000) / r, gleit = 0.15 * p.FN * 1000;
+      return [
+        `Formel: ${eq(f('F_R') + ' = f · ' + f('F_N') + ' : ' + l('r'))}`,
+        `a) ${eq(f('F_R') + ' = 0,5 mm · ' + p.FN * 1000 + ' N : ' + l(r + ' mm') + ' = ' + f(fmt(roll, 1) + ' N'))}`,
+        `b) ${eq(f('F_R') + ' = μ · ' + f('F_N') + ' = 0,15 · ' + p.FN * 1000 + ' N = ' + f(fmt(gleit) + ' N'))}`,
+        `c) ${eq(fmt(gleit) + ' N : ' + fmt(roll, 1) + ' N = ' + fmt(gleit / roll, 1))}`,
+        'Rollen braucht nur einen kleinen Teil der Kraft. Darum fahren Krane auf Rädern und nicht auf Kufen.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'rt4', karte: 'gleiten', stufe: 2, familie: 'rechnen', src: 'Tabellenbuch S. 38, Tabelle Reibungszahlen',
+    title: 'Reibungszahl aus der Tabelle wählen',
+    gen: () => ({ i: rng(0, MU_TB.length - 1, 1), j: rng(0, 3, 1), FN: pick([200, 500, 800, 1200]) }),
+    draw: (p) => B.kisteBoden({ F: 'F', FN: `F_N = ${p.FN} N`, FR: 'F_R = ?', mu: MU_TB[p.i].paar }),
+    text: (p) => {
+      const z = MU_TB[p.i];
+      const was = p.j < 2 ? 'Das Teil steht still und soll losgeschoben werden.' : 'Das Teil wird schon geschoben, es gleitet.';
+      const schmier = p.j % 2 === 0 ? 'Die Flächen sind trocken.' : 'Die Flächen sind geschmiert.';
+      return `${z.satz} (${z.paar}). ${was} ${schmier} Die Normalkraft ist ${f('F_N = ' + p.FN + ' N')}. a) Welche Reibungszahl μ gibt die Tabelle im Tabellenbuch an? b) Wie gross ist die Reibungskraft F_R?`;
+    },
+    asks: (p) => {
+      const w = MU_TB[p.i].w, sort = [...w].sort((x, y) => x - y);
+      return [
+        {
+          kind: 'choice', k: 'a) μ',
+          opts: sort.map((x) => fmt(x, 2)),
+          a: sort.indexOf(w[p.j]),
+          why: sort.map((x) => (x === w[p.j] ? undefined : `μ = ${fmt(x, 2)} gilt für ${ZUST[w.indexOf(x)]}.`)),
+        },
+        { k: 'b) F_R', unit: 'N', v: w[p.j] * p.FN },
+      ];
+    },
+    fehler: (p) => {
+      const w = MU_TB[p.i].w;
+      return w.filter((x) => Math.abs(x - w[p.j]) > 0.02).map((x) => ({ ask: 1, v: x * p.FN, msg: `Falsche Spalte: μ = ${fmt(x, 2)} gilt für ${ZUST[w.indexOf(x)]}.` }));
+    },
+    tipps: () => [
+      'Steht das Teil still, gilt die Haftreibungszahl. Bewegt es sich, die Gleitreibungszahl.',
+      'Dann die Spalte trocken oder geschmiert wählen.',
+      'F_R = μ · F_N',
+    ],
+    loesung: (p) => {
+      const z = MU_TB[p.i], mu = z.w[p.j];
+      return [
+        `a) ${z.paar}, ${ZUST[p.j]}: μ = ${fmt(mu, 2)}`,
+        `Formel: ${eq(f('F_R') + ' = μ · ' + f('F_N'))}`,
+        `b) ${eq(f('F_R') + ' = μ · ' + f('F_N') + ' = ' + fmt(mu, 2) + ' · ' + p.FN + ' N = ' + f(fmt(mu * p.FN) + ' N'))}`,
+        'Haften ist immer grösser als Gleiten, geschmiert immer kleiner als trocken.',
       ];
     },
   }),

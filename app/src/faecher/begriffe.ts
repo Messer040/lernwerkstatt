@@ -88,9 +88,9 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
   ],
   leistung: [
     b('Leistung P', 'Arbeit pro Zeit: P = W : t. Einheit W (Watt).'),
-    b('Wirkungsgrad η', 'Nutzen geteilt durch Aufwand: η = P_ab : P_zu. Immer kleiner als 1.'),
+    b('Wirkungsgrad η', 'Nutzen geteilt durch Aufwand: η = P_2 : P_1 (abgegeben : zugeführt). Immer kleiner als 1.'),
     b('Gesamtwirkungsgrad', 'Produkt der einzelnen Wirkungsgrade: η = η_1 · η_2 · … .'),
-    b('Verlustleistung', 'Teil der Leistung, der als Wärme verloren geht: P_zu − P_ab.'),
+    b('Verlustleistung', 'Teil der Leistung, der als Wärme verloren geht: P_V = P_1 − P_2.'),
     b('Kilowattstunde kWh', 'Energieeinheit für Strom: 1 kWh = 3,6 MJ.'),
   ],
   maschinen: [

@@ -312,3 +312,26 @@ export function trommel(p: { d: number; d2: number; FG: number }, o: { Fu?: stri
   txt(s, 24, 28, `Seiltrommel d = ${p.d} mm`, { fill: C.L, 'font-size': 14 });
   return s;
 }
+
+/** Getriebe als Kasten (Tabellenbuch S. 35, Drehmoment bei Zahnradtrieben): Antrieb links mit M_1, n_1, Abtrieb rechts mit M_2, n_2. */
+export function getriebeKasten(o: { i: string; M1: string; M2: string; n1?: string; n2?: string }) {
+  const s = blatt(250, 'Getriebe mit Antrieb und Abtrieb');
+  const y = 120;
+  boden(s, 200, 200, 240, 12);
+  s.append(el('rect', { x: 220, y: 50, width: 200, height: 150, rx: 10, fill: grau, stroke: '#555', 'stroke-width': 2 }));
+  zahnrad(s, 285, y + 20, 22, 9, { fill: '#cfe0f3', h: 6 });
+  zahnrad(s, 349, y - 8, 48, 18, { h: 6 });
+  txt(s, 320, 190, o.i, { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600 });
+  // Antriebswelle links, Abtriebswelle rechts
+  s.append(el('rect', { x: 70, y: y + 12, width: 150, height: 16, fill: C.STAHL, stroke: C.STAHLRAND }));
+  s.append(el('rect', { x: 420, y: y - 16, width: 150, height: 16, fill: C.STAHL, stroke: C.STAHLRAND }));
+  moment(s, 120, y + 20, 26, true);
+  moment(s, 520, y - 8, 30, false);
+  gl(s, 120, y - 22, o.M1, { 'text-anchor': 'middle', 'font-size': 15 });
+  gl(s, 520, y + 46, o.M2, { 'text-anchor': 'middle', 'font-size': 15 });
+  if (o.n1) txt(s, 120, y + 72, o.n1, { 'text-anchor': 'middle', 'font-size': 16 });
+  if (o.n2) txt(s, 520, y + 72, o.n2, { 'text-anchor': 'middle', 'font-size': 16 });
+  txt(s, 70, 30, 'Antrieb', { 'font-size': 16, fill: C.GRAU });
+  txt(s, 570, 30, 'Abtrieb', { 'font-size': 16, fill: C.GRAU, 'text-anchor': 'end' });
+  return s;
+}

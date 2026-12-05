@@ -309,3 +309,25 @@ export function kistenPaar(o: { m: string }) {
   kraft(s, 450, 160, 520, 160, 'F', 490, 150);
   return s;
 }
+
+/**
+ * Welle im Gleitlager (Tabellenbuch S. 38, Reibungsmoment): Lagerbuchse aus Cu-Sn, Welle drückt mit F_N nach unten.
+ * Die Reibungskraft F_R wirkt am Umfang gegen die Drehung, Hebelarm r = d : 2.
+ */
+export function gleitlager(p: { d?: number }, o: { FN: string; FR?: string; M?: string; paar?: string }) {
+  const s = blatt(330, 'Welle im Gleitlager'), cx = 300, cy = 160, r = 82;
+  // Lagerschale (Bronze) im Gehäuse
+  s.append(el('rect', { x: cx - r - 46, y: cy - r - 30, width: 2 * r + 92, height: 2 * r + 76, rx: 8, ...GRAU }));
+  s.append(el('circle', { cx, cy, r: r + 16, fill: '#e3c38f', stroke: '#8a6a3a', 'stroke-width': 1.6 }));
+  s.append(el('circle', { cx, cy: cy + 2, r, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 }));
+  bolzen(s, cx, cy + 2);
+  mittellinie(s, cx - r - 20, cy + 2, cx + r + 20, cy + 2);
+  kraft(s, cx, 10, cx, cy - 10, o.FN, cx + 12, 30);
+  // Reibungskraft am Berührpunkt unten, gegen die Drehrichtung (Welle dreht links herum)
+  kraft(s, cx - 6, cy + r + 2, cx + 70, cy + r + 2, o.FR ?? 'F_R', cx + 78, cy + r + 8);
+  moment(s, cx, cy + 2, 40, false);
+  gl(s, cx - 56, cy - 46, o.M ?? 'M_R = ?', { 'text-anchor': 'end' });
+  if (p.d) massV(s, cy + 2 - r, cy + 2 + r, cx - r - 74, `d = ${p.d}`, cx - 10);
+  if (o.paar) kl(s, 24, 30, o.paar, { 'font-size': 15, fill: C.GRAU });
+  return s;
+}

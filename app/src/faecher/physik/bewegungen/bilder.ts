@@ -1,12 +1,23 @@
 // Bauteilbilder für das Kapitel Bewegungen.
 // Geschwindigkeit orange, Längen blau, Drehzahl grün (feste Farben).
-import { C, blatt, boden, el, geschw, kiste, line, massH, massV, mittellinie, ref, seil, txt, bolzen } from '../../../core/draw/svg';
+import { C, blatt, boden, el, geschw, kiste, line, massH, massV, mittellinie, ref, seil, txt, bolzen, zahnrad } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
 
 const kl = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': 13, ...o });
 const GRAU = { fill: '#d7dbe2', stroke: '#555' };
+
+// Masszahl mit Schrift 17: Die breiten Maschinenbilder werden am Handy auf gut die Hälfte verkleinert, Schrift 15 fiele unter 9 px.
+const massH17 = (s: S, x1: number, x2: number, y: number, t: string, ya: number) => {
+  massH(s, x1, x2, y, '', ya);
+  txt(s, (x1 + x2) / 2, y - 6, t, { 'text-anchor': 'middle', fill: C.L, 'font-size': 17 });
+};
+const massV17 = (s: S, y1: number, y2: number, x: number, t: string, xa: number) => {
+  massV(s, y1, y2, x, '', xa);
+  const my = (y1 + y2) / 2, tx = x - 6;
+  txt(s, tx, my, t, { 'text-anchor': 'middle', fill: C.L, 'font-size': 17, transform: `rotate(-90 ${tx} ${my})` });
+};
 
 /** Hebebühne mit Pkw. h = Höhe der Plattform (px über dem Boden). */
 export function hebebuehne(o: { s?: string; t?: string; v?: string } = {}) {
@@ -174,6 +185,72 @@ export function fluss(o: { vB: string; vS: string; b: string }) {
   geschw(s, 206, 200, 290, 200, o.vS, 296, 204);
   [110, 400, 500].forEach((x) => geschw(s, x, 130, x + 40, 130));
   massV(s, 40, 220, 30, o.b, 60);
+  return s;
+}
+
+/** Vorschubantrieb mit Gewindespindel: Motor dreht die Spindel, die Mutter schiebt den Schlitten. */
+export function gewindetrieb(o: { P?: string; n?: string; v?: string; s?: string }) {
+  const s = blatt(260, 'Vorschubantrieb mit Gewindespindel'), y = 150;
+  s.append(el('rect', { x: 24, y: y - 32, width: 86, height: 64, rx: 6, ...GRAU }));
+  kl(s, 67, y + 6, 'Motor', { 'text-anchor': 'middle', 'font-size': 17 });
+  line(s, 110, y, 600, y, { stroke: '#666', 'stroke-width': 12 });
+  for (let x = 124; x < 594; x += 12) line(s, x, y + 6, x + 6, y - 6, { stroke: '#bbb', 'stroke-width': 1.5 });
+  [120, 588].forEach((x) => s.append(el('rect', { x: x - 8, y: y - 20, width: 16, height: 52, fill: C.GESTELL, stroke: '#555' })));
+  s.append(el('rect', { x: 250, y: y - 66, width: 150, height: 44, rx: 4, fill: C.STAHL, stroke: C.STAHLRAND }));
+  kl(s, 325, y - 38, 'Schlitten', { 'text-anchor': 'middle', 'font-size': 17 });
+  s.append(el('rect', { x: 295, y: y - 22, width: 60, height: 44, rx: 3, fill: C.GESTELL, stroke: '#555' }));
+  kl(s, 325, y + 42, 'Mutter', { 'text-anchor': 'middle', 'font-size': 17 });
+  geschw(s, 330, y - 82, 460, y - 82, o.v ?? 'v_f', 470, y - 76, { 'font-size': 17 });
+  if (o.n) txt(s, 67, y + 60, o.n, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 17 });
+  if (o.P) txt(s, 600, y + 60, o.P, { fill: C.L, 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
+  if (o.s) massH17(s, 250, 470, y + 92, o.s, y - 22);
+  return s;
+}
+
+/** Vorschub mit Zahnstangentrieb: Ritzel (Teilkreis d) schiebt die Zahnstange. */
+export function zahnstange(o: { d?: string; n?: string; v?: string; zp?: string }) {
+  const s = blatt(270, 'Vorschub mit Zahnstangentrieb'), cx = 300, cy = 110, r = 70, yz = cy + r;
+  zahnrad(s, cx, cy, r, 25);
+  s.append(el('circle', { cx, cy, r: 14, fill: C.GESTELL, stroke: '#555' }));
+  bolzen(s, cx, cy);
+  // Ritzel dreht links herum: Unten bewegen sich die Zähne nach rechts und schieben die Zahnstange nach rechts (v_f).
+  const a1 = (-150 * Math.PI) / 180, a2 = (-30 * Math.PI) / 180, rr = 38;
+  s.append(el('path', {
+    d: `M${cx + rr * Math.cos(a2)},${cy + rr * Math.sin(a2)} A${rr},${rr} 0 0 0 ${cx + rr * Math.cos(a1)},${cy + rr * Math.sin(a1)}`,
+    fill: 'none', stroke: C.M, 'stroke-width': 2.5, 'marker-end': ref(s, 'M'),
+  }));
+  let d = `M60,${yz + 30} L60,${yz + 3}`;
+  for (let x = 60; x < 600; x += 14) d += ` L${x + 3},${yz - 5} L${x + 7},${yz - 5} L${x + 10},${yz + 3} L${x + 14},${yz + 3}`;
+  d += ` L600,${yz + 30} Z`;
+  s.append(el('path', { d, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.2 }));
+  kl(s, 90, yz + 23, 'Zahnstange', { 'font-size': 17 });
+  geschw(s, 330, yz + 50, 470, yz + 50, o.v ?? 'v_f', 480, yz + 56, { 'font-size': 17 });
+  if (o.n) txt(s, cx - 60, 40, o.n, { fill: C.M, 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
+  if (o.d) massV17(s, cy - r, cy + r, cx + r + 60, o.d, cx);
+  if (o.zp) txt(s, 600, 30, o.zp, { 'text-anchor': 'end', 'font-size': 17 });
+  return s;
+}
+
+/** Maschinenbügelsäge: Kurbelscheibe bewegt den Sägebügel hin und her (Hublänge s). */
+export function kurbeltrieb(o: { s?: string; n?: string; v?: string }) {
+  // Hublänge s = 2 · Kurbelradius
+  const s = blatt(270, 'Maschinenbügelsäge'), cx = 110, cy = 140, hub = 115, rk = hub / 2, xb = 330;
+  s.append(el('circle', { cx, cy, r: 68, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
+  bolzen(s, cx, cy);
+  line(s, cx, cy, cx + rk, cy, { stroke: '#555', 'stroke-width': 4 });
+  bolzen(s, cx + rk, cy);
+  line(s, cx + rk, cy, xb, cy, { stroke: '#555', 'stroke-width': 7 });
+  bolzen(s, xb, cy);
+  s.append(el('polyline', { points: `${xb},${cy + 18} ${xb},${cy - 50} ${xb + 230},${cy - 50} ${xb + 230},${cy + 18}`, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 7 }));
+  let z = `M${xb},${cy + 18}`;
+  for (let x = xb; x < xb + 230; x += 10) z += ` L${x + 5},${cy + 25} L${x + 10},${cy + 18}`;
+  s.append(el('path', { d: z, fill: '#ddd', stroke: '#555', 'stroke-width': 1.5 }));
+  s.append(el('rect', { x: xb - hub, y: cy - 50, width: 6, height: 68, fill: 'none', stroke: '#777', 'stroke-dasharray': '5 4' }));
+  s.append(el('rect', { x: 400, y: cy + 28, width: 90, height: 40, rx: 3, fill: C.STAHL, stroke: C.STAHLRAND }));
+  boden(s, 380, cy + 68, 220, 12);
+  massH17(s, xb - hub, xb, cy - 80, o.s ?? 's', cy - 52);
+  geschw(s, 420, cy - 66, 540, cy - 66, o.v ?? 'v_m', 548, cy - 60, { 'font-size': 17 });
+  if (o.n) txt(s, cx, cy + 88, o.n, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 17 });
   return s;
 }
 

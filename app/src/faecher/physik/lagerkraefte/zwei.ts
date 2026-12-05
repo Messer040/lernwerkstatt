@@ -3,6 +3,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 import { buch } from '../../werkstoff/daten';
 
 /** Standardlösung: eine Last F im Abstand a von A, Lagerabstand ll. */
@@ -600,6 +601,61 @@ export const ZWEI: Task[] = [
         falle: 'Hebelarme ab A messen, obwohl der Drehpunkt in B liegt. Alle Hebelarme gehören zum gleichen Drehpunkt.',
         test: 'Drehpunkt in ein Lager. ΣM↻ = ΣM↺ ergibt die erste Lagerkraft. ↑F = ↓F ergibt die zweite.',
       };
+    },
+  }),
+  task({
+    id: 'l34', karte: 'zwei', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 34, Beispiel Laufkran',
+    title: 'Laufkran: Lagerkraft mit Drehpunkt B',
+    // Buchwerte: F_1 = 40 kN, F_2 = 15 kN, l_1 = 6 m, l_2 = 8 m, l = 12 m, Drehpunkt B → F_A = 30 kN (F_B = 25 kN).
+    // l_1 und l_2 sind die wirksamen Hebellängen um den gewählten Drehpunkt B, also von B aus gemessen.
+    gen: erst({ F1: 40, F2: 15, l1: 6, l2: 8, L: 12 }, () => {
+      const L = pick([8, 10, 12, 16]);
+      const l1 = rng(2, L - 2, 1);
+      let l2 = rng(1, L - 1, 1);
+      while (Math.abs(l2 - l1) < 2) l2 = rng(1, L - 1, 1);
+      return { F1: rng(20, 60, 5), F2: rng(5, 25, 5), l1, l2, L };
+    }),
+    draw: (p) => B.traeger(
+      { l: p.L, loads: [{ x: p.L - p.l1, F: p.F1, lab: `F_1 = ${p.F1} kN`, anc: p.l1 > p.l2 }, { x: p.L - p.l2, F: p.F2, lab: `F_2 = ${p.F2} kN`, anc: p.l2 > p.l1 }] },
+      {
+        segs: ['', '', `${p.l1 < p.l2 ? 'l_1' : 'l_2'} = ${Math.min(p.l1, p.l2)} m`],
+        exB: [p.L - Math.max(p.l1, p.l2), `${p.l1 > p.l2 ? 'l_1' : 'l_2'} = ${Math.max(p.l1, p.l2)} m`],
+        tot: `l = ${p.L} m`, RA: 'F_A = ?', RB: 'F_B = ?',
+      },
+    ),
+    loesungsbild: (p) => {
+      const FA = (p.F1 * p.l1 + p.F2 * p.l2) / p.L;
+      return B.traeger(
+        { l: p.L, loads: [{ x: p.L - p.l1, F: p.F1, lab: 'F_1', anc: p.l1 > p.l2 }, { x: p.L - p.l2, F: p.F2, lab: 'F_2', anc: p.l2 > p.l1 }] },
+        { segs: null, tot: `l = ${p.L} m`, RA: `F_A = ${fmt(FA)} kN`, RB: `F_B = ${fmt(p.F1 + p.F2 - FA)} kN` },
+      );
+    },
+    text: (p) => `Die Brücke eines Laufkrans liegt in A und B auf. Die Spannweite ist ${l('l = ' + p.L + ' m')}. Die Laufkatze mit Last drückt mit ${f('F_1 = ' + p.F1 + ' kN')}, ein Antrieb mit ${f('F_2 = ' + p.F2 + ' kN')}. Die wirksamen Hebellängen um B sind ${l('l_1 = ' + p.l1 + ' m')} (F_1) und ${l('l_2 = ' + p.l2 + ' m')} (F_2). Wähle B als Drehpunkt und berechne a) die Lagerkraft F_A und b) die Lagerkraft F_B.`,
+    asks: (p) => {
+      const FA = (p.F1 * p.l1 + p.F2 * p.l2) / p.L;
+      return [{ k: 'a) F_A', unit: 'kN', v: FA }, { k: 'b) F_B', unit: 'kN', v: p.F1 + p.F2 - FA }];
+    },
+    fehler: (p) => {
+      const FA = (p.F1 * p.l1 + p.F2 * p.l2) / p.L;
+      return [
+        { ask: 0, v: (p.F1 * (p.L - p.l1) + p.F2 * (p.L - p.l2)) / p.L, msg: 'Du hast die Abstände von A aus genommen. Mit Drehpunkt B gelten die Hebellängen von B aus: F_A · l = F_1 · l_1 + F_2 · l_2.' },
+        { ask: 0, v: p.F1 + p.F2, msg: 'Das ist die Summe der Lasten. Ein Teil davon trägt Lager B.' },
+      ].filter((e) => Math.abs(e.v - FA) > 0.05 * FA);
+    },
+    tipps: () => [
+      'Drehpunkt B: F_B hat dort keinen Hebelarm und fällt weg. F_A wirkt am einseitigen Hebel mit der Länge l.',
+      'ΣM(B) = 0: F_A · l = F_1 · l_1 + F_2 · l_2',
+      'Dann F_B aus F_A + F_B = F_1 + F_2.',
+    ],
+    loesung: (p) => {
+      const FA = (p.F1 * p.l1 + p.F2 * p.l2) / p.L;
+      return [
+        'Gleichgewicht der Momente um B: ΣM(B) = 0. F_B fällt weg.',
+        `Formel: ${eq(f('F_A') + ' · ' + l('l') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_2') + ' · ' + l('l_2'))}`,
+        `a) ${eq(f('F_A') + ' = (' + p.F1 + ' kN · ' + p.l1 + ' m + ' + p.F2 + ' kN · ' + p.l2 + ' m) : ' + p.L + ' m = ' + f(fmt(FA) + ' kN'))}`,
+        `Lagerkräfte: ${eq(f('F_A') + ' + ' + f('F_B') + ' = ' + f('F_1') + ' + ' + f('F_2'))}`,
+        `b) ${eq(f('F_B') + ' = ' + p.F1 + ' kN + ' + p.F2 + ' kN − ' + fmt(FA) + ' kN = ' + f(fmt(p.F1 + p.F2 - FA) + ' kN'))}`,
+      ];
     },
   }),
 ];

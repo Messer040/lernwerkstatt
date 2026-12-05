@@ -4,6 +4,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 
 const g = 9.81;
 const GM = 1.62;
@@ -672,5 +673,176 @@ export const AUFGABEN: Task[] = [
       `Richtig: ${eq(f('F_S') + ' = m · (g + a) = ' + p.m + ' · (9,81 + ' + fmt(p.a) + ') = ' + f(fmt(p.m * (g + p.a)) + ' N'))}`,
       `Kontrolle: Die Seilkraft muss grösser sein als die Gewichtskraft ${fmt(p.m * g)} N.`,
     ],
+  }),
+  // ---------- Zentripetalkraft (Tabellenbuch S. 34) ----------
+
+  task({
+    id: 'b24', karte: 'zentripetal', stufe: 2, familie: 'rechnen', src: 'Tabellenbuch S. 34, Beispiel Fliehkraftbremse',
+    title: 'Fliehkraftbremse: Zentripetalkraft',
+    gen: erst({ m: 160, v: 80, d: 400 }, () => ({ m: pick([100, 120, 160, 200, 250]), v: pick([40, 50, 60, 80]), d: pick([300, 400, 500]) })),
+    draw: (p) => B.kreisbahn({ m: `m = ${p.m} g`, r: `r = ${p.d / 2} mm`, v: `v = ${p.v} m/s`, F: 'F_z = ?', titel: 'Fliehkraftbremse: Bremsklotz' }),
+    text: (p) => `In einer Fliehkraftbremse läuft ein Bremsklotz mit ${'m = ' + p.m + ' g'} auf einem Kreis mit ${l('d = ' + p.d + ' mm')}. Seine Umfangsgeschwindigkeit ist ${w('v = ' + p.v + ' m/s')}. Berechne a) die Winkelgeschwindigkeit ω und b) die Zentripetalkraft F_z.`,
+    asks: (p) => {
+      const r = p.d / 2000, m = p.m / 1000;
+      return [
+        { k: 'a) ω', unit: '1/s', v: p.v / r },
+        { k: 'b) F_z', unit: 'N', v: (m * p.v * p.v) / r },
+      ];
+    },
+    fehler: (p) => {
+      const r = p.d / 2000, m = p.m / 1000;
+      return [
+        { ask: 1, v: (m * p.v * p.v) / (2 * r), msg: 'Du hast den Durchmesser statt den Radius eingesetzt. r = d : 2.' },
+        { ask: 1, v: (p.m * p.v * p.v) / r, msg: 'Die Masse muss in kg stehen: g durch 1000.' },
+        { ask: 1, v: (m * p.v) / r, msg: 'v steht im Quadrat: F_z = m · v² : r.' },
+      ];
+    },
+    tipps: () => ['Einheiten: m in kg, r in m, v in m/s.', 'Aus v = ω · r folgt ω = v : r.', 'F_z = m · r · ω² = m · v² : r'],
+    loesung: (p) => {
+      const r = p.d / 2000, m = p.m / 1000, om = p.v / r;
+      return [
+        `${eq('m = ' + fmt(m, 3) + ' kg')}, ${eq(l('r') + ' = ' + p.d + ' mm : 2 = ' + l(fmt(r, 3) + ' m'))}`,
+        `a) ${eq('ω = ' + w('v') + ' : ' + l('r') + ' = ' + p.v + ' : ' + fmt(r, 3) + ' = ' + fmt(om, 1) + ' 1/s')}`,
+        `b) ${eq(f('F_z') + ' = m · ' + l('r') + ' · ω² = ' + fmt(m, 3) + ' · ' + fmt(r, 3) + ' · ' + fmt(om, 1) + '² = ' + f(fmt(m * r * om * om, 0) + ' N'))}`,
+        `Kontrolle: ${eq(f('F_z') + ' = m · v² : r = ' + fmt(m, 3) + ' · ' + p.v + '² : ' + fmt(r, 3) + ' = ' + fmt((m * p.v * p.v) / r, 0) + ' N')}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'b25', karte: 'zentripetal', stufe: 2, familie: 'rechnen', src: 'Kreativ · Neue Situation',
+    title: 'Unwucht an der Schleifscheibe',
+    gen: () => ({ m: pick([5, 10, 20, 30]), r: pick([100, 125, 150]), n: pick([1500, 2800, 3000, 3600]) }),
+    draw: (p) => B.kreisbahn({ m: `m = ${p.m} g`, r: `r = ${p.r} mm`, n: `n = ${p.n}/min`, F: 'F_z = ?', v: 'v', titel: 'Unwucht an der Scheibe' }),
+    text: (p) => `An einer Schleifscheibe sitzt eine Unwucht von ${'m = ' + p.m + ' g'} im Radius ${l('r = ' + p.r + ' mm')}. Die Scheibe dreht mit n = ${p.n}/min. Berechne a) die Winkelgeschwindigkeit ω und b) die Zentripetalkraft F_z, die die Lager aufnehmen müssen.`,
+    asks: (p) => {
+      const om = (2 * Math.PI * p.n) / 60;
+      return [
+        { k: 'a) ω', unit: '1/s', v: om },
+        { k: 'b) F_z', unit: 'N', v: (p.m / 1000) * (p.r / 1000) * om * om },
+      ];
+    },
+    fehler: (p) => {
+      const om = (2 * Math.PI * p.n) / 60;
+      return [
+        { ask: 0, v: 2 * Math.PI * p.n, msg: 'n muss in 1/s stehen: 1/min durch 60.' },
+        { ask: 1, v: (p.m / 1000) * (p.r / 1000) * om, msg: 'ω steht im Quadrat: F_z = m · r · ω².' },
+      ];
+    },
+    tipps: () => ['ω = 2 · π · n mit n in 1/s.', 'F_z = m · r · ω². m in kg, r in m.', 'g : 1000 = kg, mm : 1000 = m.'],
+    loesung: (p) => {
+      const ns = p.n / 60, om = 2 * Math.PI * ns, F = (p.m / 1000) * (p.r / 1000) * om * om;
+      return [
+        `a) ${eq('ω = 2 · π · n = 2 · π · ' + fmt(ns, 2) + ' 1/s = ' + fmt(om, 1) + ' 1/s')}`,
+        `b) ${eq(f('F_z') + ' = m · ' + l('r') + ' · ω² = ' + fmt(p.m / 1000, 3) + ' kg · ' + fmt(p.r / 1000, 3) + ' m · ' + fmt(om, 1) + '² = ' + f(fmt(F, 0) + ' N'))}`,
+        `Wenige Gramm Unwucht geben so viel Kraft wie eine Masse von ${fmt(F / g, 0)} kg. Darum wuchtet man Scheiben aus.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'b26', karte: 'zentripetal', stufe: 2, familie: 'waswaere', src: 'Kreativ · Was wäre wenn',
+    title: 'Was wäre wenn: doppelte Drehzahl',
+    gen: () => ({ m: pick([0.5, 1, 2]), r: pick([0.2, 0.25, 0.3]), n: pick([300, 500, 600]) }),
+    draw: (p) => B.kreisbahn({ m: `m = ${fmt(p.m)} kg`, r: `r = ${fmt(p.r)} m`, n: `n = ${p.n}/min`, F: 'F_z', titel: 'Masse auf der Kreisbahn' }),
+    text: (p) => `Eine Masse ${'m = ' + fmt(p.m) + ' kg'} läuft im Radius ${l('r = ' + fmt(p.r) + ' m')} mit n = ${p.n}/min um. Dann verdoppelt man die Drehzahl. a) Wie ändert sich die Zentripetalkraft? b) Wie gross ist F_z bei der doppelten Drehzahl?`,
+    asks: (p) => {
+      const om = (2 * Math.PI * 2 * p.n) / 60;
+      return [
+        {
+          kind: 'choice', k: 'a) F_z bei doppelter Drehzahl',
+          opts: ['doppelt so gross', 'halb so gross', 'viermal so gross', 'gleich gross'],
+          a: 2,
+          why: ['ω steht im Quadrat. Doppelte Drehzahl gibt 2² = 4-mal mehr Kraft.', 'Schneller drehen braucht mehr Kraft, nicht weniger.', undefined, 'F_z hängt von ω ab. Die Kraft bleibt nicht gleich.'],
+        },
+        { k: 'b) F_z', unit: 'N', v: p.m * p.r * om * om },
+      ];
+    },
+    fehler: (p) => {
+      const om = (2 * Math.PI * p.n) / 60;
+      return [{ ask: 1, v: 2 * p.m * p.r * om * om, msg: 'Du hast nur verdoppelt. ω steht im Quadrat: Faktor 4.' }];
+    },
+    tipps: () => ['F_z = m · r · ω² und ω = 2 · π · n.', 'Doppelte Drehzahl heisst doppeltes ω.', 'ω² wird dann 4-mal so gross.'],
+    loesung: (p) => {
+      const om1 = (2 * Math.PI * p.n) / 60, om2 = 2 * om1, F1 = p.m * p.r * om1 * om1;
+      return [
+        `Formel: ${eq(f('F_z') + ' = m · ' + l('r') + ' · ω²')}, ${eq('ω = 2 · π · n')}`,
+        `Vorher: ${eq('ω = 2 · π · ' + p.n + ' : 60 = ' + fmt(om1, 2) + ' 1/s')}, ${eq(f('F_z') + ' = ' + fmt(p.m) + ' · ' + fmt(p.r) + ' · ' + fmt(om1, 2) + '² = ' + fmt(F1, 1) + ' N')}`,
+        `Nachher: ${eq('ω = ' + fmt(om2, 2) + ' 1/s')}, ${eq(f('F_z') + ' = ' + fmt(p.m) + ' · ' + fmt(p.r) + ' · ' + fmt(om2, 2) + '² = ' + f(fmt(p.m * p.r * om2 * om2, 1) + ' N'))}`,
+        'Doppelte Drehzahl, vierfache Kraft. Darum ist die Höchstdrehzahl von Schleifscheiben so wichtig.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'b27', karte: 'zentripetal', stufe: 2, familie: 'fehler', src: 'Kreativ · Fehler finden',
+    title: 'Fehler finden: Fliehkraft am Rotor',
+    gen: () => ({ m: pick([50, 80, 100]), d: pick([200, 300, 400]), n: pick([1200, 1500, 3000]) }),
+    draw: (p) => B.kreisbahn({ m: `m = ${p.m} g`, r: 'r', n: `n = ${p.n}/min`, F: 'F_z = ?', titel: 'Masse am Rotor' }),
+    text: (p) => {
+      const ns = p.n / 60, om = 2 * Math.PI * ns;
+      return `Eine Masse ${'m = ' + p.m + ' g'} sitzt am Umfang eines Rotors mit ${l('d = ' + p.d + ' mm')}, n = ${p.n}/min. Jan rechnet: «ω = 2 · π · n = ${fmt(om, 1)} 1/s, F_z = m · r · ω² = ${fmt(p.m / 1000, 3)} · ${fmt(p.d / 1000, 2)} · ${fmt(om, 1)}² = ${fmt((p.m / 1000) * (p.d / 1000) * om * om, 0)} N.» a) Was ist falsch? b) Wie gross ist F_z richtig?`;
+    },
+    asks: (p) => {
+      const om = (2 * Math.PI * p.n) / 60;
+      return [
+        {
+          kind: 'choice', k: 'a) Fehler',
+          opts: [
+            'Er hat n in 1/min statt in 1/s eingesetzt.',
+            'Er hat die Masse in g statt in kg eingesetzt.',
+            'Er hat ω nicht ins Quadrat genommen.',
+            'Er hat den Durchmesser statt den Radius eingesetzt.',
+          ],
+          a: 3,
+          why: [`ω = ${fmt(om, 1)} 1/s ist richtig, n wurde durch 60 geteilt.`, `${fmt(p.m / 1000, 3)} kg ist richtig umgerechnet.`, 'ω² steht in der Rechnung.', undefined],
+        },
+        { k: 'b) F_z', unit: 'N', v: (p.m / 1000) * (p.d / 2000) * om * om },
+      ];
+    },
+    fehler: (p) => {
+      const om = (2 * Math.PI * p.n) / 60;
+      return [{ ask: 1, v: (p.m / 1000) * (p.d / 1000) * om * om, msg: 'Das ist Jans Wert. Nimm r = d : 2.' }];
+    },
+    tipps: () => ['Welche Länge steht in der Formel F_z = m · r · ω²?', 'r ist der Radius, nicht der Durchmesser.', 'Jans Resultat ist doppelt so gross wie richtig.'],
+    loesung: (p) => {
+      const om = (2 * Math.PI * p.n) / 60, r = p.d / 2000;
+      return [
+        `Jan hat d = ${fmt(p.d / 1000, 2)} m statt r = ${fmt(r, 3)} m eingesetzt.`,
+        `Formel: ${eq(f('F_z') + ' = m · ' + l('r') + ' · ω²')} mit ${eq(l('r') + ' = ' + l('d') + ' : 2')}`,
+        `${eq(f('F_z') + ' = ' + fmt(p.m / 1000, 3) + ' · ' + fmt(r, 3) + ' · ' + fmt(om, 1) + '² = ' + f(fmt((p.m / 1000) * r * om * om, 0) + ' N'))}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'b28', karte: 'zentripetal', stufe: 3, familie: 'umgekehrt', src: 'Kreativ · Umgekehrt gefragt',
+    title: 'Gegengewicht auf der Planscheibe: Höchstdrehzahl',
+    gen: () => ({ m: pick([1, 1.5, 2, 3]), r: pick([100, 120, 150]), F: pick([1000, 1500, 2000]) }),
+    draw: (p) => B.kreisbahn({ m: `m = ${fmt(p.m)} kg`, r: `r = ${p.r} mm`, n: 'n = ?', F: `F_z ≤ ${p.F} N`, titel: 'Gegengewicht auf der Planscheibe' }),
+    text: (p) => `Auf der Planscheibe einer Drehmaschine ist ein Gegengewicht ${'m = ' + fmt(p.m) + ' kg'} im Radius ${l('r = ' + p.r + ' mm')} festgeschraubt. Die Schrauben dürfen höchstens ${f('F_z = ' + p.F + ' N')} aufnehmen. a) Wie gross darf ω höchstens sein? b) Welche Drehzahl n in 1/min ist das?`,
+    asks: (p) => {
+      const om = Math.sqrt(p.F / (p.m * (p.r / 1000)));
+      return [
+        { k: 'a) ω_max', unit: '1/s', v: om },
+        { k: 'b) n_max', unit: '1/min', v: (om / (2 * Math.PI)) * 60 },
+      ];
+    },
+    fehler: (p) => {
+      const om = Math.sqrt(p.F / (p.m * (p.r / 1000)));
+      return [
+        { ask: 0, v: p.F / (p.m * (p.r / 1000)), msg: 'Das ist ω². Zieh noch die Wurzel.' },
+        { ask: 1, v: om / (2 * Math.PI), msg: 'Das ist n in 1/s. Mal 60 gibt 1/min.' },
+      ];
+    },
+    tipps: () => ['F_z = m · r · ω² nach ω umstellen.', 'ω = √(F_z : (m · r)), r in m.', 'n = ω : (2 · π) in 1/s, mal 60 für 1/min.'],
+    loesung: (p) => {
+      const r = p.r / 1000, om = Math.sqrt(p.F / (p.m * r)), n = (om / (2 * Math.PI)) * 60;
+      return [
+        `a) ${eq('ω = √(' + f('F_z') + ' : (m · ' + l('r') + ')) = √(' + p.F + ' : (' + fmt(p.m) + ' · ' + fmt(r, 3) + ')) = ' + fmt(om, 2) + ' 1/s')}`,
+        `b) ${eq('n = ω : (2 · π) · 60 = ' + fmt(om, 2) + ' : (2 · π) · 60 = ' + fmt(n, 0) + '/min')}`,
+        'Die Drehzahl muss darunter bleiben. Sonst reissen die Schrauben.',
+      ];
+    },
   }),
 ];

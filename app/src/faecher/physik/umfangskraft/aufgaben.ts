@@ -3,6 +3,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l, m, v as vv } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst } from '../../../core/erst';
 
 const g = 9.81;
 const GANG = [4.12, 2.85, 1.95, 1.38, 1.09];
@@ -714,6 +715,35 @@ export const AUFGABEN: Task[] = [
       `Der Hebelarm ist der Radius: ${eq(l('d : 2 = ' + fmt(p.d / 2000, 3) + ' m'))}`,
       `${eq(f('F_u') + ' = ' + m(p.M + ' Nm') + ' : ' + l(fmt(p.d / 2000, 3) + ' m') + ' = ' + f(fmt((2000 * p.M) / p.d) + ' N'))}`,
       'Merke: Immer die Probe machen. F_u · d : 2 muss wieder M ergeben.',
+    ],
+  }),
+
+  // ---------- Tabellenbuch S. 35: Drehmoment bei Zahnradtrieben ----------
+
+  task({
+    id: 'u23', karte: 'getriebe', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 35, Beispiel Getriebe',
+    title: 'Getriebe: Drehmoment am Abtrieb',
+    // Buchwerte: i = 12, M_1 = 60 N·m → M_2 = 720 N·m. n_1 = 1440/min ist eine Annahme für Teil b).
+    gen: erst({ i: 12, M1: 60, n1: 1440 }, () => ({ i: pick([3, 4, 5, 8, 12, 16, 20]), M1: pick([20, 40, 60, 80, 120]), n1: pick([960, 1440, 2880]) })),
+    draw: (p) => B.getriebeKasten({ i: `i = ${p.i}`, M1: `M_1 = ${p.M1} N·m`, M2: 'M_2 = ?', n1: `n_1 = ${p.n1}/min`, n2: 'n_2 = ?' }),
+    text: (p) => `Ein Getriebe hat das Übersetzungsverhältnis i = ${p.i}. Der Motor treibt es mit ${m('M_1 = ' + p.M1 + ' N·m')} und n_1 = ${p.n1}/min an. Reibung wird vernachlässigt. Berechne a) das Drehmoment M_2 am Abtrieb und b) die Abtriebsdrehzahl n_2.`,
+    asks: (p) => [
+      { k: 'a) M_2', unit: 'N·m', v: p.i * p.M1 },
+      { k: 'b) n_2', unit: '1/min', v: p.n1 / p.i },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.M1 / p.i, msg: 'Verkehrt. Ins Langsame übersetzt wird das Drehmoment grösser: M_2 = i · M_1.' },
+      { ask: 1, v: p.n1 * p.i, msg: 'Verkehrt. Das Drehmoment wird grösser, die Drehzahl kleiner: n_2 = n_1 : i.' },
+    ],
+    tipps: () => [
+      'Bei Zahnradtrieben ergeben verschiedene Zähnezahlen verschiedene Drehmomente.',
+      'Drehmoment am getriebenen Rad: M_2 = i · M_1.',
+      'Die Drehzahl ändert sich umgekehrt: n_2 = n_1 : i.',
+    ],
+    loesung: (p) => [
+      `a) ${eq(m('M_2') + ' = i · ' + m('M_1') + ' = ' + p.i + ' · ' + p.M1 + ' N·m = ' + m(fmt(p.i * p.M1) + ' N·m'))}`,
+      `b) ${eq('n_2 = n_1 : i = ' + p.n1 + '/min : ' + p.i + ' = ' + fmt(p.n1 / p.i) + '/min')}`,
+      'Was an Drehmoment gewonnen wird, geht an Drehzahl verloren. Die Leistung bleibt (ohne Reibung) gleich.',
     ],
   }),
 ] as Task[];

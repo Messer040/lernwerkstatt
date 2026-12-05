@@ -1,26 +1,31 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
-import { eq, f, l, v as w } from '../../../core/text';
+import { eq, f, l, m, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 
+// Formelzeichen und Namen wie im Tabellenbuch Metall S. 37 (Leistung und Wirkungsgrad):
+// P_1 zugeführte Leistung, P_2 abgegebene Leistung, η Gesamtwirkungsgrad, η_1, η_2 Teilwirkungsgrade.
 export const leistungWirkungsgrad: Kapitel = {
   id: 'leistung',
   title: 'Leistung, Wirkungsgrad',
-  kurz: 'Leistung, Wirkungsgrad, Gesamtwirkungsgrad, Energie und Stromkosten',
+  kurz: 'Leistung, Leistung bei Drehbewegung, Wirkungsgrad, Gesamtwirkungsgrad, Energie und Stromkosten',
   formeln: [
-    { name: 'Leistung', f: eq(w('P') + ' = ' + w('W') + ' : t'), g: 'P in W = J/s, W = Arbeit in J, t = Zeit in s' },
-    { name: 'Leistung aus Kraft und Tempo', f: eq(w('P') + ' = ' + f('F') + ' · v'), g: 'F in N, v in m/s. km/h : 3,6 = m/s' },
-    { name: 'Wirkungsgrad', f: eq('η = ' + w('P_ab') + ' : ' + w('P_zu')), g: 'immer kleiner als 1. P_ab abgegeben, P_zu zugeführt, beide in W oder kW' },
-    { name: 'Verlustleistung', f: eq(w('P_V') + ' = ' + w('P_zu') + ' − ' + w('P_ab')), g: 'geht als Wärme verloren' },
-    { name: 'Gesamtwirkungsgrad', f: eq('η_ges = η_1 · η_2 · …'), g: 'Glieder hintereinander: multiplizieren, nie addieren' },
+    { name: 'Leistung', f: eq(w('P') + ' = ' + w('W') + ' : t'), g: 'P in W = J/s, W = Arbeit in J, t = Zeit in s. Mit W = F · s auch P = F · s : t' },
+    { name: 'Leistung bei geradliniger Bewegung', f: eq(w('P') + ' = ' + f('F') + ' · v'), g: 'F in N (in Wegrichtung), v in m/s. km/h : 3,6 = m/s' },
+    { name: 'Leistung bei kreisförmiger Bewegung', f: eq(w('P') + ' = ' + f('F') + ' · π · ' + l('d') + ' · n') + ' &nbsp;·&nbsp; ' + eq(w('P') + ' = ' + m('M') + ' · 2 · π · n = ' + m('M') + ' · ω'), g: 'F = Umfangskraft in N, d in m, M in N·m, n in 1/s (1/min : 60), ω = Winkelgeschwindigkeit in 1/s' },
+    { name: 'Leistung (Zahlenwertgleichung)', f: eq(w('P') + ' = ' + m('M') + ' · n : 9550'), g: 'nur so einsetzen: M in N·m, n in 1/min. P kommt in kW heraus' },
+    { name: 'Wirkungsgrad', f: eq('η = ' + w('P_2') + ' : ' + w('P_1') + ' = ' + w('W_2') + ' : ' + w('W_1')), g: 'P_1 zugeführte, P_2 abgegebene Leistung (W_1, W_2: Arbeit). η ist immer kleiner als 1' },
+    { name: 'Gesamtwirkungsgrad', f: eq('η = η_1 · η_2 · η_3 · …'), g: 'η_1, η_2 … = Teilwirkungsgrade. Multiplizieren, nie addieren. Richtwerte im Tabellenbuch, z. B. Zahnradgetriebe 0,97, Drehstrom-Motor 0,85' },
+    { name: 'Verlustleistung', f: eq(w('P_V') + ' = ' + w('P_1') + ' − ' + w('P_2')), g: 'geht als Wärme verloren' },
     { name: 'Energie aus Leistung', f: eq(w('W') + ' = P · t'), g: 'P in kW, t in h gibt kWh. 1 kWh = 3,6 MJ' },
     { name: 'Hubleistung', f: eq(w('P') + ' = m · g · ' + l('h') + ' : t'), g: 'm in kg, g = 9,81 m/s², h in m, t in s' },
   ],
   karten: [
     { id: 'leistung', title: 'Leistung = Arbeit pro Zeit', ziel: 'Du rechnest P = W : t und P = F · v und rechnest kW, W und km/h richtig um.' },
-    { id: 'wirkungsgrad', title: 'Wirkungsgrad und Verlust', ziel: 'Du rechnest η = P_ab : P_zu, stellst nach P_zu um und erkennst, dass P_zu immer grösser ist als P_ab.', hilfreich: ['leistung'] },
-    { id: 'kette', title: 'Gesamtwirkungsgrad', ziel: 'Du multiplizierst die Wirkungsgrade einer Kette und rechnest vom Ausgang zurück zur Motorleistung.', hilfreich: ['wirkungsgrad'] },
-    { id: 'kosten', title: 'Energie und Stromkosten', ziel: 'Du rechnest W = P · t in kWh und berechnest Stromkosten mit der zugeführten Leistung.', hilfreich: ['wirkungsgrad'] },
+    { id: 'kreis', title: 'Leistung bei Drehbewegung', ziel: 'Du rechnest P = M · 2 · π · n, P = M · ω und P = F · π · d · n und nutzt die Zahlenwertgleichung P = M · n : 9550.', hilfreich: ['leistung'] },
+    { id: 'wirkungsgrad', title: 'Wirkungsgrad und Verlust', ziel: 'Du rechnest η = P_2 : P_1, stellst nach P_1 um und erkennst, dass die zugeführte Leistung P_1 immer grösser ist als die abgegebene P_2.', hilfreich: ['leistung'] },
+    { id: 'kette', title: 'Gesamtwirkungsgrad', ziel: 'Du multiplizierst die Teilwirkungsgrade einer Kette und rechnest vom Ausgang zurück zur Motorleistung.', hilfreich: ['wirkungsgrad'] },
+    { id: 'kosten', title: 'Energie und Stromkosten', ziel: 'Du rechnest W = P · t in kWh und berechnest Stromkosten mit der zugeführten Leistung P_1.', hilfreich: ['wirkungsgrad'] },
   ],
   erkl: ERKL['leistung'],
   aufgaben: AUFGABEN,

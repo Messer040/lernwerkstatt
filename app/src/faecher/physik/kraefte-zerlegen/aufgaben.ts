@@ -5,6 +5,8 @@ import { fmt, pick, rng } from '../../../core/zahl';
 import { kraefteplan, saeulen } from '../../../core/draw/svg';
 import { buch } from '../../werkstoff/daten';
 import * as B from './bilder';
+import { ebene } from '../reibung/bilder';
+import { erst } from '../../../core/erst';
 
 const rad = (a: number) => (a * Math.PI) / 180;
 const deg = (x: number) => (x * 180) / Math.PI;
@@ -793,5 +795,43 @@ export const AUFGABEN: Task[] = [
         test: 'Zeichnerisch: Länge = F : M_F, Parallelen zu den Seilen, messen, zurückrechnen. Rechnerisch: F = (F_G : 2) : sin α.',
       };
     },
+  }),
+  // ───────── Tabellenbuch S. 32: Schiefe Ebene, zeichnerisch und rechnerisch ─────────
+  task({
+    id: 'z24', karte: 'rechtwinklig', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 32, Beispiel Schiefe Ebene',
+    title: 'Schiefe Ebene: F_G in F_N und F_H zerlegen',
+    // Buchwerte: F_G = 200 N, α = 35° → F_N = 163,8 N, F_H = 114,7 N; Kräftemassstab M_k = 10 N/mm
+    gen: erst({ FG: 200, al: 35 }, () => ({ FG: pick([150, 200, 250, 300, 400]), al: pick([20, 25, 30, 35, 40]) })),
+    draw: (p) => ebene({ al: p.al }, { FG: `F_G = ${p.FG} N`, comp: [78 * Math.sin(rad(p.al)), 78 * Math.cos(rad(p.al))], FN: 'F_N', FH: 'F_H', al: `α = ${p.al}°` }),
+    text: (p) => `Ein Körper liegt auf einer schiefen Ebene mit α = ${p.al}°. Seine Gewichtskraft ist ${f('F_G = ' + p.FG + ' N')}. Zerlege F_G in die Normalkraft F_N (rechtwinklig zur Ebene) und die Hangabtriebskraft F_H (parallel zur Ebene). Berechne a) F_N und b) F_H. c) Wie lang wird der Pfeil von F_N im Kräfteplan mit dem Kräftemassstab M_k = 10 N/mm?`,
+    asks: (p) => {
+      const FN = p.FG * Math.cos(rad(p.al));
+      return [
+        { k: 'a) F_N', unit: 'N', v: FN },
+        { k: 'b) F_H', unit: 'N', v: p.FG * Math.sin(rad(p.al)) },
+        { k: 'c) l_1', unit: 'mm', v: FN / 10, tol: 0.03 },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: p.FG * Math.sin(rad(p.al)), msg: 'Sinus und Kosinus vertauscht. Der Winkel zwischen F_G und F_N ist α, also F_N = F_G · cos α.' },
+      { ask: 1, v: p.FG * Math.cos(rad(p.al)), msg: 'Sinus und Kosinus vertauscht. F_H liegt dem Winkel α gegenüber: F_H = F_G · sin α.' },
+      { ask: 2, v: (p.FG * Math.cos(rad(p.al))) * 10, msg: 'Verkehrt. Die Pfeillänge ist Kraft durch Kräftemassstab: l = F : M_k.' },
+    ],
+    tipps: () => [
+      'Das Krafteck aus F_G, F_N und F_H ist rechtwinklig. F_G ist die Hypotenuse.',
+      'Zwischen F_G und F_N liegt der Neigungswinkel α: F_N = F_G · cos α, F_H = F_G · sin α.',
+      'Pfeillänge: l = F : M_k',
+    ],
+    loesung: (p) => {
+      const FN = p.FG * Math.cos(rad(p.al)), FH = p.FG * Math.sin(rad(p.al));
+      return [
+        `Formel: ${eq(f('F_N') + ' = ' + f('F_G') + ' · cos α')} und ${eq(f('F_H') + ' = ' + f('F_G') + ' · sin α')}`,
+        `a) ${eq(f('F_N') + ' = ' + p.FG + ' N · cos ' + p.al + '° = ' + f(fmt(FN, 1) + ' N'))}`,
+        `b) ${eq(f('F_H') + ' = ' + p.FG + ' N · sin ' + p.al + '° = ' + f(fmt(FH, 1) + ' N'))}`,
+        `c) ${eq(l('l_1') + ' = ' + f('F_N') + ' : M_k = ' + fmt(FN, 1) + ' N : 10 N/mm = ' + l(fmt(FN / 10, 1) + ' mm'))}`,
+        'Probe: F_N² + F_H² = F_G². Zeichnerisch misst man nur auf etwa 1 mm genau. Darum ist die Rechnung genauer.',
+      ];
+    },
+    loesungsbild: (p) => ebene({ al: p.al }, { FG: `F_G = ${p.FG} N`, comp: [78 * Math.sin(rad(p.al)), 78 * Math.cos(rad(p.al))], FN: `F_N = ${fmt(p.FG * Math.cos(rad(p.al)), 1)} N`, FH: `F_H = ${fmt(p.FG * Math.sin(rad(p.al)), 1)} N`, al: `α = ${p.al}°` }),
   }),
 ];

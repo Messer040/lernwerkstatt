@@ -1,7 +1,9 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
-import { eq, f } from '../../../core/text';
+import { eq, f, l } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+
+// Formelzeichen und Namen wie Tabellenbuch Metall S. 32–33 (Kräfte, Kraftkomponenten im X-Y-Koordinatensystem).
 import { ERKL_ZERLEGEN } from './erklaerung';
 import { mitSchritten } from '../../../core/erklaerung';
 
@@ -10,8 +12,10 @@ export const kraefteZerlegen: Kapitel = {
   title: 'Kräfte zerlegen',
   kurz: 'Teilkräfte: rechtwinklig, symmetrisch, an Streben und Seilen',
   formeln: [
-    { name: 'Rechtwinklig zerlegen', f: eq(f('F_x') + ' = F · cos α,  ' + f('F_y') + ' = F · sin α'), g: 'α = Winkel zur x-Richtung, F in N' },
-    { name: 'Pythagoras', f: eq(f('F') + '² = ' + f('F₁') + '² + ' + f('F₂') + '²'), g: 'F = Hypotenuse, die schräge Kraft ist die grösste' },
+    { name: 'X-Komponente, Y-Komponente der Kraft', f: eq(f('F_x') + ' = ' + f('F') + ' · cos α') + ' &nbsp;·&nbsp; ' + eq(f('F_y') + ' = ' + f('F') + ' · sin α'), g: 'α = spitzer Winkel zur x-Achse, F in N' },
+    { name: 'Betrag der Kraft', f: eq(f('F') + ' = √(' + f('F_x') + '² + ' + f('F_y') + '²)'), g: 'Pythagoras: F ist die Hypotenuse, die schräge Kraft ist die grösste' },
+    { name: 'Schiefe Ebene', f: eq(f('F_N') + ' = ' + f('F_G') + ' · cos α') + ' &nbsp;·&nbsp; ' + eq(f('F_H') + ' = ' + f('F_G') + ' · sin α'), g: 'F_N = Normalkraft, F_H = Hangabtriebskraft, α = Neigungswinkel' },
+    { name: 'Pfeillänge', f: eq(l('l') + ' = ' + f('F') + ' : M_k'), g: 'M_k = Kräftemassstab in N/mm. Zeichnerisch zerlegen: Kräfteparallelogramm, Teilkräfte ausmessen' },
     { name: 'Schräge Kraft', f: eq(f('F') + ' = ' + f('F_senkrecht') + ' : cos α'), g: 'α = Winkel zwischen F und der senkrechten Teilkraft' },
     { name: 'Zwei gleiche Teilkräfte', f: eq(f('F₁') + ' = ' + f('F_G') + ' : (2 · cos β)'), g: 'β = Winkel jeder Teilkraft zur Senkrechten' },
     { name: 'Flache Seile', f: eq(f('F₁') + ' = ' + f('F_G') + ' : (2 · sin α)'), g: 'α = Winkel zur Waagrechten, kleines α gibt grosse F₁' },
