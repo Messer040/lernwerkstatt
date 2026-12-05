@@ -34,7 +34,7 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 | P8 | Mathe: Volumen, Masse, Gewichtskraft, Volumen beim Umformen | RB S. 54–60, TB S. 25–27 | `mathe/volumen` | P1 | offen |
 | P9 | Mathe: Schluss-, Prozent-, Zeit- und Winkelrechnung, Koordinaten | RB S. 19–23; Prüfung QN Koordinaten, Zeit- und Winkelberechnungen | `mathe/allgemein` | P1 | offen |
 | P10 | Neues Kapitel «Ansichten und Schnitte»: Projektionsmethoden, Ansichten, Schnittarten, Schraffuren | TB S. 70–76, NA S. 45–54 | `zeichnung/ansichten` | – | in Arbeit (05.12., 15:54) |
-| P11 | Abgleich Messen und Prüfen: Grundbegriffe, Messabweichungen, Prüfmittel, Koordinatenmessgerät | FK S. 13–42 | `zeichnung/messen` | – | offen |
+| P11 | Abgleich Messen und Prüfen: Grundbegriffe, Messabweichungen, Prüfmittel, Koordinatenmessgerät | FK S. 13–42 | `zeichnung/messen` | – | in Arbeit (05.12., 16:58) |
 | P12 | Abgleich Toleranzen und Passungen: ISO-Toleranzsystem, Passungsauswahl, Allgemeintoleranzen | NA S. 95–125, FK S. 47–54, TB S. 81–82 | `zeichnung/passungen` | – | offen |
 | P13 | Abgleich Physik-Formelkarten: Bewegungen, Kräfte, Drehmoment, Arbeit, einfache Maschinen, Leistung, Reibung (Formelzeichen und Namen wie TB) | TB S. 30–38 | `physik/` (nur bestehende Kapitel) | – | in Arbeit (05.12., 15:40) |
 | P14 | Abgleich Festigkeitslehre: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion, Sicherheit | TB S. 41–49 | `werkstoff/festigkeit`, `werkstoff/beanspruchung` | – | in Arbeit (05.12., 15:50) |
