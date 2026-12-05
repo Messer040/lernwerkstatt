@@ -2,6 +2,7 @@
 // Quelle Schaltgetriebe: Buchseite mit Bildern von Elias, 02.12.2026 (unterlagen/bilder/2026-12-02-schaltgetriebe/).
 // Quelle Wellgetriebe: Schnittbild von Elias, 02.12.2026 (Original im privaten Repo, unterlagen/bilder/2026-12-02-wellgetriebe/).
 import type { Wissen } from '../../core/types';
+import { WISSEN_PRESSVERBAND } from './pressverband/wissen';
 
 const D = '2026-12-02';
 const BILD = 'Schnittbild Wellgetriebe von Elias, 02.12.2026';
@@ -108,3 +109,6 @@ WISSEN.push(
     '<b>Pneumatik</b> arbeitet mit Druckluft: schnell, sauber, Abluft geht ins Freie. Luft lässt sich zusammendrücken, darum federt der Kolben und hält nicht genau an einer Stelle. <b>Hydraulik</b> arbeitet mit Öl: Öl lässt sich fast nicht zusammendrücken, darum sind grosse Kräfte und genaues Anhalten möglich. Das Öl fliesst zurück in den Tank. Der Aufbau des Zylinders ist bei beiden gleich.<br><b>Warnung:</b> Hydrauliköl steht unter hohem Druck. Ein feiner Strahl aus einem Leck kann durch die Haut dringen und schwer verletzen. Leitungen nie unter Druck lösen und Lecks nie mit der Hand abtasten.',
     { bild: 'zylinder-oel' }),
 );
+
+// Pressverband und Nieten (Buchpaket P6)
+WISSEN.push(...WISSEN_PRESSVERBAND);

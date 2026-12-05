@@ -112,6 +112,15 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Wichtig
 
+- [ ] **Pressverband und Nieten (P6): offene Fragen** (S, 05.12.). Elias fragen:
+  - Fachkunde S. 235–238 (Press- und Schnappverbindungen) und S. 440 (Nieten), Tabellenbuch S. 397 (Fügen) und Normen-Auszug 4.10 (Blindniete) sind nicht lesbar. Nietarten (Halbrund-, Senk-, Blind-, Hohlniet), Einführfase und Einpressgeschwindigkeit stammen nur aus der Klausur und aus Allgemeinwissen. Begriffe «Längspressverbindung», «Schrumpfverbindung», «Dehnverbindung», «Lochleibung» mit dem Buch abgleichen. Fotos der Seiten schicken.
+  - α_l für legierten Stahl (0,000 0161 1/K) kommt nur aus der Klausur-Lösung. Die α-Tabelle im Tabellenbuch (S. 124/125) ist nicht lesbar. Welcher Wert gilt im Test?
+  - Übermass: Die Klausur schreibt Ü_g und Ü_k positiv (Welle minus Bohrung). Normen-Auszug und Rechenbuch schreiben es negativ (Bohrung minus Welle, «Höchst-/Mindestübermass»). Die App folgt der Klausur und nennt beide Schreibweisen. Was will der Lehrer?
+  - Rechenbuch S. 290 Nr. 1: α_l ist nicht angegeben. Die Aufgabenbank rechnet mit 0,000 0119 (Tabelle 1) und nennt 0,000 016 (wie S. 132 Nr. 4) als Variante.
+  - Rechenbuch S. 132 Nr. 8 (Schwungscheibe: welche Masse) und Nr. 10 (Toranlage: wo liegt a?) brauchen das Bild. In der Aufgabenbank mit «unklar» markiert.
+- [ ] **Wärmedehnung doppelt** (S, 05.12.): `maschinen/wellen` w20 rechnet mit α = 0,000 012 und ΔT, das Kapitel Pressverband mit den Buchwerten (RB S. 131: 0,000 0119, Δt nach TB S. 51). Paket P23 «Wärme» soll die Daten aus `maschinen/pressverband/daten.ts` übernehmen. w20 bei Gelegenheit angleichen.
+- [ ] **Aufgabenbank: README-Tabelle nachführen** (S, 05.12.): Neu sind `rechenbuch-metall/waermeausdehnung.json` (S. 130–132 und S. 290 Nr. 1, 15 Aufgaben) und `flaechenpressung-niet.json` (nur S. 123 Nr. 3). Generator in Node (`werkzeug/gen_rbm_waermeausdehnung.mjs`), weil Python auf dem Rechner fehlt. P6 durfte die README nicht ändern.
+
 - [x] **Relais: Buchwerte beim ersten Aufruf gehen verloren** (S, 02.12., erledigt 03.12.: war schon gemacht (`probeWerte`, Test `erst.test.ts`)): `erst()` liefert die Buchwerte nur beim ersten `gen()`. Die Vorschaubilder unter «Weitere Aufgaben» rufen `gen()` schon vorher auf. Darum zeigt re8 beim Öffnen oft Zufallswerte statt 48 V / 29 mA / 22 mA. Betrifft wohl alle Kapitel mit `erst`/`buch`. Lösung: Vorschau mit eigenem Aufruf, der den Zähler nicht verbraucht.
 - [ ] **Relais: Klemmen und Symbole mit Elias abgleichen** (S, 02.12.): Kapitel nutzt Schliesser 13–14, Öffner 11–12, Spule A1–A2 und den Öffner mit Haken. Fragen, ob die Schule dieselbe Darstellung lehrt.
 - [ ] **Relais: Bild `aufbau` Magnetfeld** (S, 02.12.): Die gestrichelte Feldlinie oben läuft durch den Anker. Schöner: Feldlinien durch Kern, Joch und Anker als geschlossene Schleife.
