@@ -52,7 +52,7 @@ function minutenFehler(ask: number, grad: number) {
 function doppelFehler(ask: number, C: number) {
   const a = kegelwinkel(C), t = Math.atan(C) * GRAD, h = einstellwinkel(C);
   const tolAbs = (0.0051 / h) * Math.max(a, t);
-  if (Math.abs(a - t) <= 2 * tolAbs) {
+  if (Math.abs(a - t) <= tolAbs) {
     return [{ ask, v: a, msg: 'Das ist etwa doppelt so viel: der ganze Kegelwinkel α oder tan(α/2) = C gerechnet. Richtig: tan(α/2) = C : 2.' }];
   }
   return [
@@ -217,7 +217,7 @@ export const AUFGABEN: Task[] = [
     draw: (p) => B.kegel({ D: `D = ${p.D}`, d: `d = ${p.d}`, L: `L = ${p.L}` }),
     text: (p) => `${p.wer} soll die Kegelverjüngung C berechnen: ${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}. Rechnung: «C = (D − d) : (2 · L) = ${p.D - p.d} : ${2 * p.L} = ${einsZu(2 * p.x)}.» a) Was ist falsch? b) Wie heisst das richtige Resultat?`,
     asks: (p) => [
-      wahl('a) Fehler', p.o[0], 'Das ist die Kegelneigung C/2, nicht die Verjüngung.', [
+      wahl('a) Fehler', p.o[0], 'Für C hätte man die 2 im Nenner weglassen müssen.', [
         ['Für C hätte man D + d statt D − d nehmen müssen.', 'Für C zählt die Differenz D − d, nicht die Summe.'],
         ['Für C hätte man die Radien statt der Durchmesser nehmen müssen.', 'Mit den Radien käme wieder die Neigung heraus, nicht die Verjüngung.'],
         ['Es ist nichts falsch, das Resultat stimmt so.', 'Mit 2 · L im Nenner kommt die Neigung heraus. C ist doppelt so gross.'],
@@ -628,7 +628,7 @@ export const AUFGABEN: Task[] = [
       const fl = 'AB'[p.reihe.indexOf('flach')], st = 'AB'[p.reihe.indexOf('steil')];
       return [
         wahl('a) F_N ist grösser bei …', p.o[0], `Kegel ${fl} (flacher Kegel)`, [
-          [`Kegel ${st} (steiler Kegel)`, 'Beim steilen Kegel trägt die Mantelfläche einen grossen Teil der Axialkraft direkt. F_N ist kleiner.'],
+          [`Kegel ${st} (steiler Kegel)`, 'Beim steilen Kegel zeigt F_N schon stark in Achsrichtung. Darum reicht ein kleineres F_N für die gleiche F_a.'],
           ['beiden gleich (gleiche F_a)', 'Gleiche Axialkraft heisst nicht gleiche Normalkraft. Der Winkel macht den Unterschied.'],
         ]),
         wahl('b) Ein kleinerer Kegelwinkel α ergibt …', p.o[1], 'grössere F_N, grösseres Drehmoment', [
@@ -743,7 +743,7 @@ export const AUFGABEN: Task[] = [
     draw: (p) => B.lehrdorn(p.lage, { frage: true }),
     text: () => 'Der Kegellehrdorn steckt im Innenkegel. Die zwei Ringmarken am Dorn stehen für die Toleranz des grossen Durchmessers. Wie beurteilst du den Innenkegel?',
     asks: (p) => {
-      const T = { gut: 'gut (in der Toleranz)', tief: 'Bohrung zu gross', flach: 'Bohrung zu klein' } as const;
+      const T = { gut: 'Bohrung in Ordnung', tief: 'Bohrung zu gross', flach: 'Bohrung zu klein' } as const;
       const W = {
         gut: 'Gut wäre es nur, wenn die Stirnfläche zwischen den Ringmarken liegt.',
         tief: 'Zu gross: Der Dorn sinkt dann zu tief ein, beide Ringmarken liegen in der Bohrung.',

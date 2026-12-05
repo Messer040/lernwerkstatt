@@ -42,9 +42,10 @@ export const kegel: Kapitel = {
   ],
   erkl: {
     lesen: [
-      'Grau: das Werkstück (Kegel oder Nabe).',
+      'Hellblau: das Werkstück (Kegel). Grau schraffiert: Nabe oder Hülse im Schnitt.',
       'Blau: Längen und Winkel, also D, d, L, α/2 und α.',
-      'Hellblaues Dreieck: die halbe Durchmesserdifferenz (D − d)/2 und die Länge L. Daraus folgt tan(α/2).',
+      'Helle Fläche im Kegel (Dreieck): die halbe Durchmesserdifferenz (D − d)/2 und die Länge L. Daraus folgt tan(α/2).',
+      'Magenta: Kräfte beim Kegelsitz, die Axialkraft F_a und die Normalkraft F_N.',
       'Sinnbild mit 1 : x über einer Bezugslinie: So steht die Kegelverjüngung auf der Zeichnung.',
     ],
     alltag: 'Ein Bohrer mit Morsekegel steckt in der Pinole der Bohrmaschine. Er hält ohne Schraube, nur durch Reibung im flachen Kegel.',
