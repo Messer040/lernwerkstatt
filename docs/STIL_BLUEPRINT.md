@@ -55,4 +55,5 @@ Code: `app/src/core/draw/blueprint.ts`. Beispiele: `faecher/zeichnung/messtechni
 
 ## Bilder in diesem Stil
 - `faecher/zeichnung/messtechnik.ts`: `messschraube({wert, zeigeWert})` Bügelmessschraube 0–15 mm mit Hülse und Trommel (ablesbar, `ablesen(wert)`), `interferometer({N, ds})`, `endmassLicht({L})`, `luftmessung({spalt})`, `messschraube({kraft: true})` (Ratsche, Bügel federt), `messuhrVergleich({stapel, abw, frage})` (Endmasse, Zifferblatt 0,01 mm, Zahnstange/Ritzel), `schaltTaster()` (Ruhe/angetastet).
+- `faecher/zeichnung/messen/bilder.ts` (05.12.): `messschieber({wert, teile: 20|50})` Hauptteilung und Nonius massstäblich, gelbe Marke an der Deckungsstelle; `endmassKombi({ziel, werte})` Stapel und 46-teiliger Satz; `summenTaster({A, B})` zwei induktive Taster an einer Platte.
 - `faecher/maschinen/zylinder.ts`: `dichtungRadialAxial()` Einsatz in Bohrung, 2 O-Ringe radial, Ring in der Stirnfläche axial, Druck von unten.

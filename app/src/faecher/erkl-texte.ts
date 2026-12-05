@@ -249,10 +249,10 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'Querstrich spanend, Kreis spanlos, offen frei. Ra in µm. Kein Symbol bei Gewinde, Fase, Senkung, gebohrtem Loch.',
   },
   messen: {
-    lesen: ['Silberne Teile: Messflächen, Hülse und Trommel. Messing: Ratsche und Rändel.', 'Hülse oben: ganze mm, unten: halbe mm. Trommel: 50 Striche = 0,01 mm.', 'Messuhr: Zeiger rechts von 0 = Plus, links von 0 = Minus.', 'Blauer Masspfeil: gemessene Länge.'],
+    lesen: ['Silberne Teile: Messflächen, Hülse und Trommel. Messing: Ratsche und Rändel.', 'Hülse oben: ganze mm, unten: halbe mm. Trommel: 50 Striche = 0,01 mm.', 'Messuhr: Zeiger rechts von 0 = Plus, links von 0 = Minus.', 'Messschieber: Nullstrich des Nonius = Komma, gelbe Marke = Striche decken sich.', 'Blau: gemessene Längen und Messwerte. Schraffiert: unsicherer Bereich ± U.'],
     alltag: 'Wie beim Wägen mit einer Küchenwaage auf «Tara»: Du stellst auf den Stapel auf 0 und siehst nur noch, wie viel mehr oder weniger das Werkstück ist.',
-    falle: 'Den halben mm unten auf der Hülse vergessen, die Trommel als 0,1 mm lesen oder das Vorzeichen der Messuhr verdrehen.',
-    test: 'Messschraube: Hülse (mit halbem mm) + Trommelstrich · 0,01 mm. Messuhr: Istmass = Stapel + Anzeige mit Vorzeichen.',
+    falle: 'Den halben mm unten auf der Hülse vergessen, die Trommel als 0,1 mm lesen, das Vorzeichen der Messuhr verdrehen oder beim Nonius die Striche statt der Zehntel zählen.',
+    test: 'Messschraube: Hülse (mit halbem mm) + Trommelstrich · 0,01 mm. Messuhr: Istmass = Stapel + Anzeige mit Vorzeichen. Fähig: U ≤ 0,1 · T.',
   },
   federnKeilwellen: {
     lesen: ['Blau gefüllt: Federdraht (wie im Tabellenbuch). Zickzack = Sinnbild der Schraubenfeder.', 'Breite Volllinie: Aussen-Ø und Kanten. Schmale Volllinie: Fusskreis.', 'Schmale Strichpunktlinie: Mittellinie und Teilkreis (nur bei Evolventen- und Kerbverzahnung).', 'Blau: Hinweislinie mit Profilsymbol und Masse.'],

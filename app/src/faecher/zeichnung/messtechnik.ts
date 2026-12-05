@@ -237,13 +237,13 @@ function zifferblatt(s: S, cx: number, cy: number, r: number, abw: number) {
 }
 
 /**
- * Vergleichsmessung mit der Messuhr: zuerst auf einem Endmass-Stapel auf 0 stellen, dann das Werkstück messen.
+ * Unterschiedsmessung (FK S. 31) mit der Messuhr: zuerst auf einem Endmass-Stapel auf 0 stellen, dann das Werkstück messen.
  * Rechts das Innere: Zahnstange am Messbolzen dreht ein Ritzel.
  */
 export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: boolean } = {}): S {
   const st = o.stapel ?? [40, 1.5], abw = o.abw ?? 0.03;
   const soll = st.reduce((a, b) => a + b, 0);
-  const s = bpBlatt(380, 'Vergleichsmessung mit Messuhr und Endmassen');
+  const s = bpBlatt(380, 'Unterschiedsmessung mit Messuhr und Endmassen');
   const yP = 320, yO = 236; // Platte oben, Oberkante Stapel
   metall(s, 30, yP, 580, 30, 'platte');
   // Stativ

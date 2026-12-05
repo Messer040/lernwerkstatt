@@ -114,8 +114,8 @@ const mt = (id: string, art: Wissen['art'], titel: string, text: string, extra: 
 });
 WISSEN.push(
   mt('mt-messschraube', 'bild', 'Bügelmessschraube ablesen',
-    'Die Spindel hat ein Feingewinde mit Steigung 0,5 mm. Eine ganze Umdrehung der Trommel schiebt die Spindel also 0,5 mm vor. Die Trommel hat 50 Teilstriche. Ein Teilstrich = 0,5 mm : 50 = 0,01 mm. Ablesen in zwei Schritten: 1. Auf der Hülse die ganzen mm (oben) und den halben mm (unten) bis zur Trommelkante. 2. Auf der Trommel den Strich, der auf der Längslinie steht, mal 0,01 mm dazuzählen. Beispiel im Bild: 7,0 + 0,38 = 7,38 mm.',
-    { bild: 'messschraube', formel: 'Skalenwert = P : Teilstriche = 0,5 mm : 50 = 0,01 mm' }),
+    'Die Spindel hat ein Feingewinde mit Steigung 0,5 mm. Eine ganze Umdrehung der Trommel schiebt die Spindel also 0,5 mm vor. Die Skalentrommel hat 50 Teilstriche. Ein Teilstrich = 0,5 mm : 50 = 0,01 mm (Skalenteilungswert Skw). Ablesen in zwei Schritten: 1. Auf der Hülse die ganzen mm (oben) und den halben mm (unten) bis zur Trommelkante. 2. Auf der Trommel den Strich, der auf der Längslinie steht, mal 0,01 mm dazuzählen. Beispiel im Bild: 7,0 + 0,38 = 7,38 mm.',
+    { bild: 'messschraube', formel: 'Skw = P : n = 0,5 mm : 50 = 0,01 mm' }),
   mt('mt-gewinde-prinzip', 'merksatz', 'Gewinde macht aus Drehen einen kleinen Weg',
     'Ein Gewinde übersetzt eine grosse Drehung in einen kleinen Längsweg. Weg = Steigung · Anzahl Umdrehungen. Je feiner die Steigung und je feiner die Teilung am Rad, desto kleiner der Schritt. Alte Messmaschinen (Whitworth, 19. Jh.) nutzten das: feines Gewinde und ein Rad mit Teilung bis auf einen Bruchteil einer Umdrehung. So erreichten sie etwa ein Millionstel Zoll (0,025 µm).',
     { formel: 's = P · Umdrehungen' }),
@@ -134,7 +134,7 @@ WISSEN.push(
   mt('mt-ratsche', 'bild', 'Messkraft und Ratsche',
     'Auch Stahl federt. Dreht man die Messschraube zu fest zu, biegt sich der Bügel auf und die Messflächen geben nach. Die Anzeige stimmt dann nicht mehr (Fehler von einigen µm). Darum dreht man zuletzt nur an der Ratsche (Gefühlsschraube). Sie rutscht durch, sobald eine kleine, immer gleiche Messkraft erreicht ist. Den Bügel an den Isolierplatten halten: Handwärme dehnt ihn.',
     { bild: 'messschraube-kraft' }),
-  mt('mt-messuhr', 'bild', 'Messuhr: Vergleichsmessung mit Endmassen',
+  mt('mt-messuhr', 'bild', 'Messuhr: Unterschiedsmessung mit Endmassen',
     'Die Messuhr misst keine Länge direkt, sondern einen Unterschied. 1. Endmasse zum Sollmass zusammensetzen (Beispiel 40 + 1,5 = 41,5 mm) und ansprengen. 2. Messuhr auf dem Stapel auf 0 stellen. 3. Werkstück darunter schieben und den Zeiger ablesen. Ein Skalenteil = 0,01 mm, eine Zeigerumdrehung = 1 mm. Beispiel: +0,03 mm → Istmass 41,5 + 0,03 = 41,53 mm. Im Innern trägt der Messbolzen eine Zahnstange. Sie dreht ein kleines Ritzel, Zahnräder übersetzen ins Schnelle auf den Zeiger.',
     { bild: 'messuhr-vergleich', formel: 'Istmass = Einstellmass + Anzeige' }),
   mt('mt-induktiv', 'merksatz', 'Elektronischer Messtaster',
@@ -144,9 +144,18 @@ WISSEN.push(
   mt('mt-schalttaster', 'bild', 'Schaltender Taster',
     'Der Tasteinsatz liegt mit drei Armen auf drei Auflagen (je zwei Kugeln). Die Lage ist damit eindeutig und kehrt nach jedem Antasten genau gleich zurück. Eine Feder drückt ihn an. Alle Auflagen bilden zusammen einen Stromkreis. Berührt die Kugel am Taststift (meist Rubin) das Werkstück, kippt der Einsatz. Mindestens ein Kontakt hebt ab, der Strom ist unterbrochen: Das ist das Signal «jetzt Position speichern».',
     { bild: 'schalt-taster' }),
+  ...([
+    ['mt-faehigkeit', 'formel', 'Ist das Messmittel fähig?', 'Die erweiterte Messunsicherheit U darf höchstens 10 % der Toleranz T sein. Faustregel Werkstatt: U ≈ 1 Skalenteilungswert bei mechanischen, U ≈ 3 Ziffernschrittwerte bei elektronischen Handmessgeräten. Beispiel: T = 0,05 mm → U_zul = 0,005 mm. Die Messschraube (U ≈ 0,01 mm) ist nicht fähig.', 'U ≤ U_zul = 0,1 · T'],
+    ['mt-abweichung', 'merksatz', 'Systematisch oder zufällig', 'Systematische Messabweichungen haben eine bekannte, gleichbleibende Ursache (z. B. Temperatur). Sie machen den Messwert unrichtig und lassen sich mit dem Korrektionswert K ausgleichen. Zufällige Abweichungen schwanken unbekannt. Sie machen den Messwert unsicher. Das vollständige Messergebnis nennt darum auch U.', 'A_s = x_a − x_r · K = −A_s · y = x + K · Y = y ± U'],
+    ['mt-taylor', 'merksatz', 'Grenzlehren nach Taylor', 'Die Gutlehre prüft Mass und Form: Sie muss sich mit dem ganzen Werkstück paaren lassen (langer Prüfzylinder). Die Ausschusslehre prüft nur ein einzelnes Mass (kurz, rot). Lehren geben nur Gut oder Ausschuss, keine Messwerte.', undefined],
+    ['mt-nonius', 'formel', 'Nonius am Messschieber', 'Beim 1/20-Nonius sind 39 mm in 20 Teile geteilt. Ein Noniusteil ist 1,95 mm, also 0,05 mm kürzer als 2 mm. Ablesen: volle mm links vom Nullstrich des Nonius, dann den Noniusstrich suchen, der sich mit einem Strich der Hauptteilung deckt.', 'Now = 1 mm : n (1/20 → 0,05 mm, 1/50 → 0,02 mm)'],
+  ] as [string, Wissen['art'], string, string, string | undefined][]).map(([id, art, titel, text, formel]) => ({
+    id, thema: 'Messen und Prüfen', art, titel, text, ...(formel ? { formel } : {}), kapitel: 'messen',
+    quelle: 'Fachkunde Metall S. 16–26, eigene Zusammenfassung (P11, 05.12.2026)', datum: '2026-12-05',
+  })),
   mt('mt-referenz', 'merksatz', 'Genau messen nur bei 20 °C',
-    'Alle Masse auf der Zeichnung gelten bei 20 °C (Referenztemperatur). Stahl dehnt sich um etwa 0,012 mm pro m und K. Ein warmes Werkstück misst darum zu gross. Messraum, Werkstück und Messmittel sollen dieselbe Temperatur haben.',
-    { formel: 'Δl = α · l · ΔT', kapitel: 'gps' }),
+    'Alle Masse auf der Zeichnung gelten bei 20 °C (Bezugstemperatur). Stahl dehnt sich um etwa 0,012 mm pro m und K. Ein warmes Werkstück misst darum zu gross. Messraum, Werkstück und Messmittel sollen dieselbe Temperatur haben.',
+    { formel: 'Δl = α_l · l_1 · Δt', kapitel: 'gps' }),
 );
 
 
