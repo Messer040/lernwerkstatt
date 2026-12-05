@@ -200,9 +200,9 @@ export const ERKL: Record<string, ErklTexte> = {
     test: 'Korrosion braucht Metall, Elektrolyt und Sauerstoff. Bei zwei Metallen löst sich das unedlere auf.',
   },
   festigkeit: {
-    lesen: ['Magenta Pfeile: Kräfte. Blau: Masse.', 'Orange: die tragende Fläche (Querschnitt, Auflagefläche oder Scherfläche).', 'Violetter Kasten: Resultat des Schritts.'],
+    lesen: ['Magenta Pfeile: Kräfte. Blau: Masse. Grün: Momente (Biegemoment, Torsionsmoment).', 'Orange: die tragende Fläche (Querschnitt, Auflagefläche oder Scherfläche).', 'Violetter Kasten: Resultat des Schritts.'],
     alltag: 'Wie Menschen, die eine schwere Kiste tragen: Je mehr Hände (Fläche), desto weniger muss jede Hand (Spannung) halten.',
-    falle: 'Kreisfläche ohne Quadrat (π · d : 4) oder kN statt N. Prüfe jede Fläche kurz mit S ≈ 0,8 · d².',
+    falle: 'Kreisfläche ohne Quadrat (π · d : 4) oder kN statt N. Prüfe jede Fläche kurz mit S ≈ 0,8 · d². Biegung: W = π · d³ : 32, Torsion: W_p = π · d³ : 16.',
     test: 'Immer geg / ges / Formel / Einsetzen mit Einheit / Resultat. Alles in N und mm², dann kommt N/mm² heraus.',
   },
   beanspruchung: {

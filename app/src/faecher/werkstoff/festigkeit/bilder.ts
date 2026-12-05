@@ -1,7 +1,7 @@
-// Bilder für das Kapitel «Festigkeitslehre rechnen»: Zug, Druck, Flächenpressung, Abscherung.
-// Farben: Kräfte magenta (C.F), Masse blau (C.L), tragende Fläche orange (C.V), Resultat violett (C.R).
+// Bilder für das Kapitel «Festigkeitslehre rechnen»: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion.
+// Farben: Kräfte magenta (C.F), Masse blau (C.L), Momente grün (C.M), tragende Fläche orange (C.V), Resultat violett (C.R).
 // Jedes Bild kann die tragende Fläche hervorheben (hervor) und ein Resultat zeigen (ergebnis).
-import { C, blatt, el, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { C, MASS, blatt, drehbock, el, kraft, line, massH, massV, mittellinie, moment, ref, txt } from '../../../core/draw/svg';
 
 const mitte = { 'text-anchor': 'middle' };
 const fett = { 'font-weight': 600 };
@@ -34,7 +34,9 @@ function querschnitt(s: SVGSVGElement, cx: number, cy: number, R: number, o: { r
   s.append(el('circle', { cx, cy, r: R, ...st }));
   if (o.r) s.append(el('circle', { cx, cy, r: o.r, fill: '#fff', stroke: C.STAHLRAND, 'stroke-width': 1.4 }));
   line(s, cx - R, cy, cx + R, cy, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-  txt(s, cx, o.r ? cy - R - 10 : cy - 10, o.label, { ...mitte, fill: C.L, ...fett, 'font-size': 18 });
+  // Beschriftung im Kreis nur, wenn sie hineinpasst (≈ 10 Einheiten pro Zeichen), sonst darüber
+  const innen = !o.r && o.label.length * 10 < 2 * R - 10;
+  txt(s, cx, innen ? cy - 10 : cy - R - 10, o.label, { ...mitte, fill: C.L, ...fett, 'font-size': 18 });
   txt(s, cx, cy + R + 22, o.unter ?? 'Querschnitt S', { ...mitte, 'font-size': 15, fill: o.hervor ? C.V : C.GRAU, ...(o.hervor ? fett : {}) });
 }
 
@@ -214,9 +216,11 @@ export function zapfen(o: Extra & { d: string; l: string; F: string }) {
   massH(s, 260, 400, 228, o.l, 196);
   massV(s, 85, 145, 430, o.d, 402);
   // projizierte Fläche
-  s.append(el('rect', { x: 470, y: 85, width: 130, height: 60, ...(o.hervor ? FLAECHE : { fill: '#eef1f4', stroke: C.STAHLRAND, 'stroke-width': 1.4 }) }));
-  txt(s, 535, 121, 'A = d · l', { ...mitte, ...fett, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU });
-  txt(s, 535, 172, 'projizierte Fläche', { ...mitte, 'font-size': 15, fill: C.GRAU });
+  // rechts kompakt, damit die Masszahlen am Handy ≥ 9 px bleiben
+  s.append(el('rect', { x: 458, y: 85, width: 104, height: 60, ...(o.hervor ? FLAECHE : { fill: '#eef1f4', stroke: C.STAHLRAND, 'stroke-width': 1.4 }) }));
+  txt(s, 510, 121, 'A = d · l', { ...mitte, ...fett, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU });
+  txt(s, 510, 172, 'projizierte', { ...mitte, 'font-size': 16, fill: C.GRAU });
+  txt(s, 510, 192, 'Fläche', { ...mitte, 'font-size': 16, fill: C.GRAU });
   return fertig(s, 310, o);
 }
 
@@ -297,8 +301,139 @@ export function bolzen(o: Extra & { schnitte: 1 | 2; d: string; F: string; zeige
   s.append(el('rect', { x: PX, y: y0, width: PW, height: y1 - y0, rx: 4, ...STAHL }));
   if (o.zeigeSchnitte || o.hervor) {
     ebenen.forEach((y) => line(s, PX - 14, y, PX + PW + 14, y, { stroke: C.V, 'stroke-width': 4, 'stroke-dasharray': '8 4' }));
-    txt(s, PX + PW + 20, y1 + 30, `${o.schnitte} Scherfläche${o.schnitte === 2 ? 'n' : ''}`, { ...fett, fill: C.V, 'font-size': 16 });
+    txt(s, PX + PW / 2, y1 + 56, `${o.schnitte} Scherfläche${o.schnitte === 2 ? 'n' : ''}`, { ...mitte, ...fett, fill: C.V, 'font-size': 17 });
   }
   txt(s, PX + PW / 2, y1 + 30, o.d, { ...mitte, fill: C.L, ...fett, 'font-size': 17 });
   return fertig(s, 280, o);
+}
+
+/** Bolzen in zwei Laschen (Schnitt) und die projizierte Fläche A = s · d (Flächenpressung, Lochleibung).
+ *  namen = Beschriftung der oberen und unteren Platte. */
+export function lasche(o: Extra & { s: string; d: string; F: string; namen?: [string, string] }) {
+  const h = hoehe(270, o);
+  const s = blatt(h, o.titel ?? 'Bolzen in zwei Laschen');
+  const platte = (x: number, y: number, w: number, hh: number) => s.append(el('rect', { x, y, width: w, height: hh, fill: '#d7dbe2', stroke: C.INK, 'stroke-width': 1.4 }));
+  const [n1, n2] = o.namen ?? ['Lasche 1', 'Lasche 2'];
+  // kompakt gezeichnet (Inhalt ≈ 500 breit), damit die Masszahlen am Handy ≥ 9 px bleiben
+  platte(60, 100, 170, 36);
+  platte(150, 136, 170, 36);
+  txt(s, 116, 124, n1, { ...mitte, 'font-size': 16, fill: C.GRAU });
+  txt(s, 264, 160, n2, { ...mitte, 'font-size': 16, fill: C.GRAU });
+  s.append(el('rect', { x: 172, y: 80, width: 36, height: 106, rx: 4, ...STAHL }));
+  if (o.hervor) {
+    // Lasche 1 zieht nach links: drückt auf die rechte Bolzenseite. Lasche 2 umgekehrt.
+    line(s, 210, 102, 210, 134, { stroke: C.V, 'stroke-width': 6 });
+    line(s, 170, 138, 170, 170, { stroke: C.V, 'stroke-width': 6 });
+  }
+  kraft(s, 56, 118, 14, 118, 'F', 18, 106, { 'font-size': 18 });
+  kraft(s, 324, 154, 372, 154, '', 0, 0);
+  txt(s, 372, 198, o.F, { fill: C.F, ...fett, 'font-size': 18, 'text-anchor': 'end' });
+  massH(s, 172, 208, 62, o.d, 80, undefined, { aussen: true });
+  // projizierte Fläche
+  s.append(el('rect', { x: 404, y: 100, width: 70, height: 48, ...(o.hervor ? FLAECHE : { fill: '#eef1f4', stroke: C.STAHLRAND, 'stroke-width': 1.4 }) }));
+  massH(s, 404, 474, 80, 'd', 100);
+  massV(s, 100, 148, 498, 's', 474);
+  txt(s, 439, 174, 'A = s · d', { ...mitte, ...fett, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU });
+  txt(s, 439, 200, 'projizierte', { ...mitte, 'font-size': 16, fill: C.GRAU });
+  txt(s, 439, 220, 'Fläche', { ...mitte, 'font-size': 16, fill: C.GRAU });
+  txt(s, 190, 240, `Laschendicke ${o.s}`, { ...mitte, fill: C.L, ...fett, 'font-size': 17 });
+  return fertig(s, 270, o);
+}
+
+// ---------------- Biegung ----------------
+
+/** Rechteck-Querschnitt mit Biegeachse x – x. breite/hoehe = Beschriftung waagrecht/senkrecht (h liegt in Kraftrichtung). */
+function rechteck(s: SVGSVGElement, cx: number, cy: number, w: number, hh: number, o: { breite: string; hoehe: string; hervor?: boolean; unter?: string }) {
+  s.append(el('rect', { x: cx - w / 2, y: cy - hh / 2, width: w, height: hh, ...(o.hervor ? FLAECHE : STAHL) }));
+  mittellinie(s, cx - w / 2 - 10, cy, cx + w / 2 + 16, cy);
+  txt(s, cx + w / 2 + 22, cy + 6, 'x', { 'font-size': 16, fill: C.GRAU });
+  // schmale Seite: Masszahl neben die Masslinie, sonst läuft sie über die Pfeile
+  massH(s, cx - w / 2, cx + w / 2, cy - hh / 2 - 22, o.breite, cy - hh / 2, undefined, { aussen: w < 60 });
+  if (hh < 60) {
+    massV(s, cy - hh / 2, cy + hh / 2, cx - w / 2 - 22, '', cx - w / 2);
+    txt(s, cx - w / 2 - 30, cy + 5, o.hoehe, { 'text-anchor': 'end', fill: C.L, 'font-size': MASS.schrift });
+  } else massV(s, cy - hh / 2, cy + hh / 2, cx - w / 2 - 22, o.hoehe, cx - w / 2);
+  txt(s, cx, cy + hh / 2 + 30, o.unter ?? 'Querschnitt', { ...mitte, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU, ...(o.hervor ? fett : {}) });
+}
+
+/** Kragträger aus Flachstahl: eingespannt, Kraft am freien Ende, Querschnitt flach oder hochkant.
+ *  Kompakt (Inhalt ≈ 500 breit), damit die Masszahlen am Handy ≥ 9 px bleiben. */
+export function kragtraeger(o: Extra & { F: string; l: string; breite: string; hoehe: string; lage: 'flach' | 'hochkant'; zeigeMb?: boolean }) {
+  const h = hoehe(290, o);
+  const s = blatt(h, o.titel ?? 'Kragträger aus Flachstahl');
+  const Y = 130, th = o.lage === 'flach' ? 14 : 44, XE = 66, XF = 280;
+  // Wand
+  s.append(el('rect', { x: 40, y: 54, width: 26, height: 150, fill: `url(#${s.getAttribute('data-mid')}hat)` }));
+  line(s, XE, 54, XE, 204, { 'stroke-width': 2 });
+  s.append(el('rect', { x: XE, y: Y - th / 2, width: XF + 14 - XE, height: th, ...STAHL }));
+  kraft(s, XF, 24, XF, Y - th / 2 - 4, o.F, XF + 12, 50, { 'font-size': 18 });
+  massH(s, XE, XF, Y + th / 2 + 48, o.l, Y + th / 2);
+  if (o.zeigeMb) {
+    s.append(el('circle', { cx: XE + 3, cy: Y, r: 6, fill: C.M }));
+    txt(s, XE + 12, Y - th / 2 - 12, 'grösstes M_b = F · l', { fill: C.M, ...fett, 'font-size': 17 });
+  }
+  // Querschnitt rechts
+  const [w, hh] = o.lage === 'flach' ? [110, 26] : [26, 110];
+  rechteck(s, 450, Y, w, hh, { breite: o.breite, hoehe: o.hoehe, hervor: o.hervor, unter: o.hervor ? 'W = b · h² : 6' : o.lage === 'flach' ? 'Querschnitt flach' : 'Querschnitt hochkant' });
+  return fertig(s, 290, o);
+}
+
+/** Achse auf zwei Lagern (Festlager A, Loslager B), runder Querschnitt.
+ *  Kraft F in der Mitte oder bei pos (0 … 1 von A aus) mit den Teillängen a und b. */
+export function achse(o: Extra & { F: string; l: string; d?: string; zeigeMb?: boolean; pos?: number; a?: string; b?: string }) {
+  const h = hoehe(280, o);
+  const s = blatt(h, o.titel ?? 'Achse auf zwei Lagern');
+  // kompakt (Inhalt ≈ 500 breit), damit die Masszahlen am Handy ≥ 9 px bleiben. Ohne d: kein Querschnitt, längere Achse.
+  const y = 116, XA = 76, XB = o.d ? 356 : 480, XM = XA + (o.pos ?? 0.5) * (XB - XA);
+  boden(s, XA - 30, XA + 30, y + 52);
+  drehbock(s, XA, y + 14, 38);
+  boden(s, XB - 30, XB + 30, y + 52);
+  drehbock(s, XB, y + 14, 28);
+  [-11, 0, 11].forEach((d) => s.append(el('circle', { cx: XB + d, cy: y + 47, r: 4.5, fill: '#fff', stroke: '#555' })));
+  s.append(el('rect', { x: XA - 30, y: y - 12, width: XB - XA + 60, height: 24, rx: 4, ...STAHL }));
+  mittellinie(s, XA - 40, y, XB + 40, y);
+  txt(s, XA - 42, y + 46, 'A', { ...fett, 'font-size': 17 });
+  txt(s, XB + 34, y + 46, 'B', { ...fett, 'font-size': 17 });
+  kraft(s, XM, 20, XM, y - 16, o.F, XM + 12, 46, { 'font-size': 18 });
+  if (o.zeigeMb) {
+    s.append(el('circle', { cx: XM, cy: y, r: 6, fill: C.M }));
+    txt(s, XM + 10, y - 20, 'grösstes M_b', { fill: C.M, ...fett, 'font-size': 17 });
+  }
+  massH(s, XA, XM, y + 104, o.a ?? 'l : 2', y + 74, y + 14);
+  massH(s, XM, XB, y + 104, o.b ?? 'l : 2', y + 14, y + 74);
+  massH(s, XA, XB, y + 136, o.l, y + 74);
+  if (o.d) querschnitt(s, 462, y, 44, { label: o.d, hervor: o.hervor, unter: o.hervor ? 'W = π · d³ : 32' : 'Querschnitt' });
+  return fertig(s, 280, o);
+}
+
+// ---------------- Torsion ----------------
+
+/** Welle auf Torsion: Torsionsmoment an beiden Enden (grün), Querschnitt voll oder als Rohr. */
+export function welle(o: Extra & { d: string; Mt: string; rohr?: { ri: number }; antrieb?: string }) {
+  const h = hoehe(250, o);
+  const s = blatt(h, o.titel ?? (o.rohr ? 'Hohlwelle auf Torsion' : 'Welle auf Torsion'));
+  // kompakt (Inhalt ≈ 480 breit), damit die Schrift am Handy ≥ 9 px bleibt
+  const y = 120, X1 = 130, X2 = 330;
+  s.append(el('rect', { x: X1, y: y - 16, width: X2 - X1, height: 32, rx: 3, ...STAHL }));
+  if (o.rohr) {
+    line(s, X1, y - 9, X2, y - 9, { stroke: C.STAHLRAND, 'stroke-dasharray': '6 4' });
+    line(s, X1, y + 9, X2, y + 9, { stroke: C.STAHLRAND, 'stroke-dasharray': '6 4' });
+  }
+  mittellinie(s, X1 - 16, y, X2 + 16, y);
+  moment(s, X1, y, 34, true);
+  moment(s, X2, y, 34, false);
+  txt(s, X1, y - 50, o.Mt, { ...mitte, fill: C.M, ...fett, 'font-size': 18 });
+  txt(s, X2, y - 50, 'M_t', { ...mitte, fill: C.M, ...fett, 'font-size': 18 });
+  if (o.antrieb) txt(s, (X1 + X2) / 2, y + 60, o.antrieb, { ...mitte, 'font-size': 17, fill: C.GRAU });
+  querschnitt(s, 446, y, 46, { r: o.rohr ? o.rohr.ri * 46 : undefined, label: o.d, hervor: o.hervor, unter: o.hervor ? (o.rohr ? 'W_p der Hohlwelle' : 'W_p = π · d³ : 16') : 'Querschnitt' });
+  return fertig(s, 250, o);
+}
+
+/** Zwei Wellenquerschnitte im Vergleich (kleiner und grosser Durchmesser). */
+export function zweiWellen(o: Extra & { links: string; rechts: string; unterL?: string; unterR?: string }) {
+  const h = hoehe(240, o);
+  const s = blatt(h, o.titel ?? 'Zwei Wellen im Vergleich');
+  querschnitt(s, 190, 116, 40, { label: o.links, unter: o.unterL ?? 'Welle 1' });
+  querschnitt(s, 430, 116, 80, { label: o.rechts, hervor: o.hervor, unter: o.unterR ?? 'Welle 2' });
+  return fertig(s, 240, o);
 }

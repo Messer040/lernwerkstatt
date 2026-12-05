@@ -298,6 +298,11 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Projizierte Fläche', 'Schatten eines Zapfens im Lager: A = d · l.'),
     b('Abscherung τ_a', 'Kraft quer zum Bauteil, wie eine Schere: τ_a = F : S.'),
     b('Zweischnittig', 'Der Bolzen wird an zwei Stellen geschert, z. B. im Gabelkopf.'),
+    b('Vordimensionierung', 'Erste Grösse eines Bauteils, bevor die Dicke feststeht. Stahl: ν = 1,7.'),
+    b('Biegespannung σ_b', 'Spannung durch ein Biegemoment: σ_b = M_b : W.'),
+    b('Axiales Widerstandsmoment W', 'Wie gut ein Querschnitt Biegung aushält. Rechteck b · h² : 6, Kreis π · d³ : 32.'),
+    b('Torsionsspannung τ_t', 'Spannung durch Verdrehen: τ_t = M_t : W_p.'),
+    b('Polares Widerstandsmoment W_p', 'Wie gut ein Querschnitt Torsion aushält. Kreis: π · d³ : 16.'),
   ],
   beanspruchung: [
     b('Zug', 'Kraft zieht das Bauteil auseinander.'),
@@ -309,6 +314,8 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Belastungsfall I, II, III', 'Ruhend, schwellend, wechselnd. Die Grenzspannung sinkt in dieser Reihenfolge.'),
     b('Sicherheit ν', 'Zahl, durch die man die Grenzspannung teilt: σ_zul = σ_lim : ν.'),
     b('Kerbwirkung', 'Kerben stören den Kraftfluss und erhöhen die Spannung örtlich.'),
+    b('Spannungsverhältnis S', 'S = σ_u : σ_o. Ruhend 1, schwellend 0, wechselnd −1 (Tabellenbuch).'),
+    b('Grenzspannung σ_grenz', 'Name im Tabellenbuch für σ_lim: R_e, R_m, σ_dF, σ_bF, τ_tF oder τ_aF.'),
   ],
   // ---------------- Zeichnungstechnik ----------------
   zusammen: [

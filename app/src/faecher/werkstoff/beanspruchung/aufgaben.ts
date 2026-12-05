@@ -350,5 +350,93 @@ export const AUFGABEN: Task[] = [
       return [eq(`S = π · ${p.d}² : 4 = ${fmt(r1(S(p.d)), 1)} mm²`), eq(`σ = F : S = ${fmt(p.F * 1000, 0)} N : ${fmt(r1(S(p.d)), 1)} mm² = ${fmt(r1(sig), 1)} N/mm²`), eq(`σ_zul = ${p.re} : 1,5 = ${fmt(r1(zul), 1)} N/mm²`), sig <= zul ? `σ < σ_zul: Die Stange ist sicher (ν vorhanden = ${fmt(p.re / sig, 2)}).` : `σ > σ_zul: zu wenig Sicherheit (ν vorhanden = ${fmt(p.re / sig, 2)}). Grösseren Durchmesser oder festeren Werkstoff wählen.`];
     },
   }),
+
+  // ============================================================ Tabellenbuch S. 41–42
+  // Im Tabellenbuch heisst die Grenzspannung σ_grenz (im Werkstoffbuch σ_lim).
+
+  task({
+    id: 'b21', karte: 'belastung', stufe: 2, familie: 'rechnen', src: 'nach Tabellenbuch S. 41',
+    title: 'Spannungsverhältnis S und Belastungsfall',
+    gen: () => ({ fall: pick([0, 1, 2]), so: pick([80, 120, 150, 200]), p: pos() }),
+    text: (p) => {
+      const su = [p.so, 0, -p.so][p.fall];
+      return `Die Spannung in einem Bauteil schwankt zwischen der Oberspannung σ_o = ${p.so} N/mm² und der Unterspannung σ_u = ${(su < 0 ? '−' + Math.abs(su) : String(su))} N/mm². Wie gross ist das Spannungsverhältnis S = σ_u : σ_o, und welcher Belastungsfall liegt vor?`;
+    },
+    asks: (p) => {
+      const o = ['S = 1: ruhend (Fall I)', 'S = 0: schwellend (Fall II)', 'S = −1: wechselnd (Fall III)'];
+      const why = ['Ruhend heisst σ_u = σ_o, also S = 1.', 'Schwellend heisst σ_u = 0, also S = 0.', 'Wechselnd heisst σ_u = −σ_o, also S = −1.'];
+      const order = [p.fall, ...[0, 1, 2].filter((k) => k !== p.fall)];
+      return [wahl('S und Fall', order.map((k) => o[k]), order.map((k) => why[k]), p.p)];
+    },
+    tipps: () => ['S = σ_u : σ_o', 'Achte auf das Vorzeichen von σ_u.', 'Fall I: S = 1, Fall II: S = 0, Fall III: S = −1.'],
+    loesung: (p) => {
+      const su = [p.so, 0, -p.so][p.fall];
+      return [
+        eq(`S = σ_u : σ_o = ${(su < 0 ? '−' + Math.abs(su) : String(su))} : ${p.so} = ${['1', '0', '−1'][p.fall]}`),
+        ['Fall I, ruhend: Grösse und Richtung bleiben gleich, z. B. eine Last an einer Aufhängung.', 'Fall II, schwellend: Die Spannung steigt auf den Höchstwert und geht auf null zurück, z. B. Kranseile und Federn.', 'Fall III, wechselnd: Die Spannung wechselt zwischen + und − gleich grossem Höchstwert, z. B. umlaufende Achsen.'][p.fall],
+      ];
+    },
+    loesungsbild: (p) => B.belastungsfall((['statisch', 'schwellend', 'wechselnd'] as const)[p.fall]),
+  }),
+
+  task({
+    id: 'b22', karte: 'zul', stufe: 2, familie: 'rechnen', src: 'nach Tabellenbuch S. 42, Beispiel Zugstab',
+    title: 'Vordimensionierung und Spannungsnachweis',
+    // Buchwerte TB S. 42: S275JR, Nennstreckgrenze 275 N/mm², für d = 25 mm R_e = 265 N/mm²; ν = 1,7 bzw. 1,5.
+    gen: () => ({ nenn: 275, dick: 265 }),
+    draw: () => B.zugstab(25, 'F'),
+    text: (p) => `Ein statisch belasteter Zugstab ist aus S275JR. a) Für die Vordimensionierung nimmst du die Nennstreckgrenze ${f(`σ_grenz = R_e = ${p.nenn} N/mm²`)} und ${f('ν = 1,7')}. b) Für den Spannungsnachweis bei d = 25 mm gilt ${f(`R_e = ${p.dick} N/mm²`)} und ${f('ν = 1,5')}. Berechne jeweils die zulässige Spannung σ_zul.`,
+    asks: (p) => [{ k: 'a) σ_zul Vordimensionierung', unit: 'N/mm²', v: p.nenn / 1.7, d: 1 }, { k: 'b) σ_zul Nachweis', unit: 'N/mm²', v: p.dick / 1.5, d: 1 }],
+    fehler: (p) => [
+      { ask: 0, v: p.nenn / 1.5, msg: 'ν = 1,5 gilt für den Spannungsnachweis. Für die Vordimensionierung ist ν = 1,7.' },
+      { ask: 1, v: p.dick / 1.7, msg: 'Beim Spannungsnachweis ist ν = 1,5, nicht 1,7.' },
+      { ask: 1, v: p.nenn / 1.5, msg: 'Für den Nachweis gilt R_e für die wirkliche Dicke: 265 N/mm², nicht die Nennstreckgrenze.' },
+    ],
+    tipps: () => ['σ_zul = σ_grenz : ν', 'Vordimensionierung: Nennstreckgrenze, ν = 1,7.', 'Spannungsnachweis: R_e für die Dicke des Bauteils, ν = 1,5.'],
+    loesung: (p) => [
+      `a) ${eq(`σ_zul = σ_grenz : ν = ${p.nenn} N/mm² : 1,7 = ${fmt(p.nenn / 1.7, 1)} N/mm²`)}`,
+      `b) ${eq(`σ_zul = σ_grenz : ν = ${p.dick} N/mm² : 1,5 = ${fmt(p.dick / 1.5, 1)} N/mm²`)}`,
+      'Das Tabellenbuch rundet ab: 161 und 176 N/mm². Abrunden ist auf der sicheren Seite.',
+      'Dicke Teile haben eine etwas tiefere Streckgrenze. Darum braucht der Nachweis R_e für die wirkliche Dicke.',
+    ],
+  }),
+
+  task({
+    id: 'b23', karte: 'zul', stufe: 2, familie: 'begruenden', src: 'nach Tabellenbuch S. 42',
+    title: 'Grenzspannung bei Stahl je Beanspruchungsart',
+    gen: () => ({ art: pick([0, 1, 2, 3]), p: pos() }),
+    draw: (p) => B.beanspruchung((['druck', 'biege', 'torsion', 'abscher'] as const)[p.art]),
+    text: (p) => `Ein Bauteil aus Stahl (zäh) wird statisch auf ${['Druck', 'Biegung', 'Torsion', 'Abscherung'][p.art]} beansprucht. Welche Grenzspannung σ_grenz nimmst du nach dem Tabellenbuch?`,
+    asks: (p) => {
+      const o = ['σ_dF ≈ R_e', 'σ_bF ≈ 1,2 · R_e', 'τ_tF ≈ 0,7 · R_e', 'τ_aF ≈ 0,6 · R_e'];
+      const why = ['Das ist die Quetschgrenze für Druck.', 'Das ist die Biegefliessgrenze für Biegung.', 'Das ist die Torsionsfliessgrenze für Torsion.', 'Das ist die Scherfliessgrenze für Abscherung.'];
+      const order = [p.art, ...[0, 1, 2, 3].filter((k) => k !== p.art)];
+      return [wahl('σ_grenz', order.map((k) => o[k]), order.map((k) => why[k]), p.p)];
+    },
+    tipps: () => ['Der Index sagt die Beanspruchung: d Druck, b Biegung, t Torsion, a Abscherung.', 'F heisst Fliessen: Grenze für bleibende Verformung.', 'Biegung hält etwas mehr als R_e, Torsion und Abscherung weniger.'],
+    loesung: (p) => [
+      `${['Druck: Quetschgrenze σ_dF ≈ R_e.', 'Biegung: Biegefliessgrenze σ_bF ≈ 1,2 · R_e.', 'Torsion: Torsionsfliessgrenze τ_tF ≈ 0,7 · R_e.', 'Abscherung: Scherfliessgrenze τ_aF ≈ 0,6 · R_e.'][p.art]}`,
+      'Dann σ_zul = σ_grenz : ν (bzw. τ_zul = τ_grenz : ν).',
+    ],
+    loesungsbild: (p) => B.beanspruchung((['druck', 'biege', 'torsion', 'abscher'] as const)[p.art]),
+  }),
+
+  task({
+    id: 'b24', karte: 'zul', stufe: 1, familie: 'begruenden', src: 'nach Tabellenbuch S. 42',
+    title: 'Welche Sicherheitszahl?',
+    gen: () => ({ fall: pick([0, 1, 2, 3]), p: pos() }),
+    text: (p) => `Statische Belastung: Welche Sicherheitszahl ν ist der Richtwert für ${['einen zähen Werkstoff (Stahl) beim Spannungsnachweis', 'einen zähen Werkstoff (Stahl) bei der Vordimensionierung', 'einen spröden Werkstoff (Gusseisen) beim Spannungsnachweis', 'einen spröden Werkstoff (Gusseisen) bei der Vordimensionierung'][p.fall]}?`,
+    asks: (p) => {
+      const o = ['ν = 1,5', 'ν = 1,7', 'ν = 2,0', 'ν = 2,1'];
+      const why = ['1,5 gilt für zähe Werkstoffe beim Spannungsnachweis.', '1,7 gilt für zähe Werkstoffe bei der Vordimensionierung.', '2,0 gilt für spröde Werkstoffe beim Spannungsnachweis.', '2,1 gilt für spröde Werkstoffe bei der Vordimensionierung.'];
+      const order = [p.fall, ...[0, 1, 2, 3].filter((k) => k !== p.fall)];
+      return [wahl('ν', order.map((k) => o[k]), order.map((k) => why[k]), p.p)];
+    },
+    tipps: () => ['Zäh: gegen Fliessen. Spröde: gegen Bruch, darum höher.', 'Vordimensionierung: Die Dicke ist noch offen, darum etwas mehr Sicherheit.', 'Zäh 1,5 / 1,7 · spröde 2,0 / 2,1.'],
+    loesung: (p) => [
+      `${['ν = 1,5', 'ν = 1,7', 'ν = 2,0', 'ν = 2,1'][p.fall]}.`,
+      'Richtwerte (Tabellenbuch): zäh gegen Fliessen 1,5 (Nachweis), 1,7 (Vordimensionierung). Spröde gegen Bruch 2,0 (Nachweis), 2,1 (Vordimensionierung).',
+    ],
+  }),
 ];
 
