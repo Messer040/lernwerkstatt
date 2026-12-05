@@ -259,6 +259,15 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 
 ## Klein
 
+- [ ] **Mathe «Formeln umstellen, Grössen, Einheiten»: Fragen an Elias** (S, 05.12., Paket P1). Elias fragen:
+  1. RB S. 28 Nr. 1c/d: «SI-Basiseinheit» für 773 ml und 1073 mbar? Volumen und Druck haben keine Basiseinheit (m³ und Pa sind abgeleitet). Gemeint l und bar oder m³ und Pa? Die Aufgabenbank nennt beides. Die App fragt in fu18 nur die 7 echten Basiseinheiten.
+  2. RB S. 28 Nr. 3a: 0,137 dm «ohne Dezimalstellen» geht mit keinem Vorsatz sauber (13,7 mm oder 13 700 µm). Was gilt?
+  3. RB S. 34 Nr. 5 Sicherungsblech: Gehören die zwei Bohrungen zur Schnittlänge? App fu29 zählt sie (S = 188,8 mm², Annahme steht im Text). Nur Aussenkontur: 129,1 mm².
+  4. RB S. 31 Nr. 8m: Formel im Textauszug nicht lesbar. Angenommen d = √(D² − l²). PDF-Seite ansehen.
+- [ ] **Mathe: Physik › Einheiten umrechnen nach Mathe verschieben?** (M, 05.12.): Mathe › Formeln umstellen, Grössen, Einheiten übt Vorsätze, SI, Liter, inch, Dichte, µm. Physik › Einheiten übt mm/m, Fläche, kN, N · m, bar, km/h, kWh. Nichts doppelt, aber zwei Orte. Später zusammenlegen? Elias fragen.
+- [ ] **Aufgabenbank: README-Stand und .md-Ansicht für «formeln-groessen-einheiten»** (S, 05.12.): P1 durfte im privaten Repo nur eigene neue Dateien schreiben. In `aufgabenbank/README.md` die Zeile «Rechenbuch Metall | Formeln, Grössen, Einheiten | 24–34 | 27 Beispiele, 24 Aufgaben | erfasst 05.12.» ergänzen. Die .md-Ansicht fehlt (`ansicht.py` braucht Python, das auf dem Rechner fehlt).
+- [ ] **Mathe: Buchabweichungen (nur Info)** (S, 05.12.): RB S. 24 zeigt 9,16 W (abgeschnitten), gerundet sind es 9,17 W. RB S. 33 Spannpratze: Lösungszeile 12 580,5 mm³ mit π = 3,14, der Rechner gibt 12 579,4 mm³. Die App rechnet genau.
+
 - [ ] **Vorschau: Bilder mit festen Zufallswerten** (S, neu): Die Vorschaubilder ziehen bei jedem Laden neue Zahlen. Für ein ruhigeres Bild die Werte der Vorschau fest halten (z. B. Mitte der Bereiche).
 
 - [x] 30.11.2026: **Design: Schriftfeld am Handy**: drei gleiche Spalten (Aufgabe, Stufe, Art). Lernkarte und Massstab erst ab 601 px.

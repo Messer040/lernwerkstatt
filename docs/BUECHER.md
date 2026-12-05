@@ -24,7 +24,7 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 
 | Nr. | Paket | Quelle | Ordner (`app/src/faecher/…`) | nach | Status |
 |---|---|---|---|---|---|
-| P1 | **Fach «Mathematik» anlegen** (Eintrag in `faecher/index.ts`, Karteikarten, Wissen) + Kapitel «Formeln umstellen, Grössen, Einheiten» | RB S. 24–34, Prüfung QN Gleichungen | `mathe/formeln` | – | in Arbeit (05.12., 00:09) |
+| P1 | **Fach «Mathematik» anlegen** (Eintrag in `faecher/index.ts`, Karteikarten, Wissen) + Kapitel «Formeln umstellen, Grössen, Einheiten» | RB S. 24–34, Prüfung QN Gleichungen | `mathe/formeln` | – | Prüfung (05.12.) – 31 Aufgaben fu1–fu31 (QN Gleichungen, Umstellen, Einheiten, Rechnen mit Grössen), 13 Karten, 19 Wissen, Aufgabenbank `formeln-groessen-einheiten.json` (51 Einträge) |
 | P2 | Neues Kapitel «Zeichnungsgrundlagen»: Papierformate, Massstäbe, Linienarten und -breiten, Normschrift, Schriftfeld, Normzahlen | TB S. 64–69, NA S. 8–30 und 39–44, 85–86; Prüfung Klausur 1 Zeichnungstechnik ohne Unterlagen | `zeichnung/grundlagen` | – | erledigt 05.12. (geprüft): 46 Aufgaben, 9 Formeln, 9 Begriffe, 7 Wissen-Einträge gegen TB und NA geprüft, 9 Korrekturen (Antwortlängen, Formulierungen, Toleranzen, Bildschrift); offene Fragen «Elias fragen» in VERBESSERUNGEN |
 | P3 | Neues Kapitel «Kegel»: Kegelverhältnis C, Kegelwinkel, Einstellwinkel, Morse- und Steilkegel, Kegelprüfung | FK S. 70; Prüfung Klausur 1 MT Kegel | `maschinen/kegel` | – | erledigt 05.12. (geprüft): neu/#/maschinen/kegel, 29 Aufgaben kg1–kg29 (RB S. 212–213, Klausur Kegel, FK S. 70), 8 Bilder, Aufgabenbank `rechenbuch-metall/kegelmasse.json` |
 | P4 | Mathe: Pythagoras | RB S. 35–37; Prüfung QN Pythagoras | `mathe/pythagoras` | P1 | offen |

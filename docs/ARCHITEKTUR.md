@@ -119,6 +119,7 @@ app/
 | Zahnräder darstellen und bemassen (Zeichnungstechnik) | neu geschrieben nach Tabellenbuch S. 122–123 (Heilige Bibliothek, Buchtreue) | neu/#/zeichnung/zahnraeder (26 Aufgaben zd1–zd26, 5 Lernkarten; Linien Kopf-/Teil-/Fusskreis, Schnitt ohne Zahn-Schraffur, Radpaar mit verdecktem Kopf im Eingriff, Schrägverzahnung links/rechts steigend, 8 Verzahnungsarten erkennen, Angaben 1–7, Verzahnungstabelle, 8 d 25, Qualität nach Anwendung/Herstellung) |
 | Probetest Kräfte (Physik) | physik/ Tab «Probetest Kräfte» (q1–q8) | in neu/#/physik/addieren als a18–a25 (Bilder `tau`, `haken`, `knoten`) |
 | Einheiten umrechnen (Physik) | physik/ Tab «Einheiten» (nur Tabelle) | neu/#/physik/einheiten (10 Aufgaben eh1–eh10, 3 Lernkarten) |
+| Formeln umstellen, Grössen, Einheiten (Mathematik, neues Fach `mathe`) | RB S. 24–34; QN «Gleichungen» (privat) | neu/#/mathe/formeln (31 Aufgaben fu1–fu31; Gleichungen, Umstellen, Einheiten, Rechnen mit Grössen; Buchwerte im Test `tests/mathe-formeln-buch.test.ts`) |
 
 ## Toleranzindikator (geometrische Tolerierung)
 - `core/gps.ts`: Symbole (ISO 1101) mit Art und Bezugsregel, `GtZeile` (sym, zone, wert, mod, bezug[3]), `z()` als Kurzform, `pruefeRahmen()` nennt alle Fehler mit Grund (Formtoleranz mit Bezug, ⌀ fehlt, Bezüge vertauscht, A-B, gestapelt vertauscht).
@@ -156,6 +157,7 @@ app/
 - `faecher/zeichnung/gps-grundsaetze/bilder.ts`: `hierarchie(fragen?)` (drei Stufen der GPS-Normen), `massmerkmale()` (vier Gruppen der Grössenmassmerkmale).
 
 - `faecher/elektro/relais/bilder.ts`: `selbsthaltung({s1, s2, k1, U, Rv, I, Usp, Urv, strom, hervor, zustand, ergebnis})` senkrechter Stromlaufplan, Stromweg grün nach Schaltzustand (`stromweg()`), `aufbau({an, nummern, hervor})` Relais mit Spule, Kern, Anker, Feder, Kontakten, `kontaktBild({art, zu, frage})` Schliesser/Öffner gross mit Klemmen, `zeitbild({Ian, Ih, hervor})` Spulenstrom über der Zeit. Auch für Steuerungstechnik nutzbar.
+- **Mathe (05.12., für alle Mathe-Kapitel):** `faecher/mathe/formelsatz.ts` Formeln mit Bruchstrich und Wurzel in Bild-Schreibweise (`[Zähler|Nenner]`, `√[…]`, `{…}` violett hervorgehoben): `formel()`, `rechenweg(zeilen)` Lösungsweg auf Karopapier mit «| Schritt», `waage(links, rechts)`, `linear()` für Auswahltexte, `bruch()`/`wurzel()` für HTML. `mathe/term.ts`: `auswerten()`, `einsetzen()`, `zeichenIn()` rechnen genau den angezeigten Text. `mathe/weg.ts`: Rechenweg als HTML und Bild-Erklärung (`erklWaage`). `mathe/qn.ts`: QN-Stil (`gg` geg/ges, `stellen`, `bruchText`). Karteikarten in `mathe/karteikarten.ts` (Schlüssel = Kapitel-ID), Wissen in `mathe/wissen.ts`. Bilder des Kapitels in `mathe/formeln/bilder.ts` (`vorsatzLeiste`, `basisTabelle`, `lineal` mm/inch, `sicherungsblech`, `taschenrechner`, `einheitenTreppe` u. a.).
 
 ## Wissensspeicher (Nachschlagen)
 - Pro Fach optional `wissen: Wissen[]` in `faecher/index.ts` (Typ `Wissen` in `core/types.ts`). Datei `faecher/<fach>/wissen.ts`.
