@@ -6,6 +6,7 @@ import * as BE from './werkstoff/beanspruchung/bilder';
 import { hierarchie, massmerkmale } from './zeichnung/gps-grundsaetze/bilder';
 import { tafel } from './englisch/fertigung/bilder';
 import { formatTafel, linienTafel, normzahlLeiter, schriftfeldBild, schriftRaster } from './zeichnung/grundlagen/bilder';
+import { einheitenTreppe, groesse } from './mathe/formeln/bilder';
 import { fuegeBild, fuegeTafel } from './zeichnung/schweissen/fuegen';
 import { dichtungRadialAxial, oringDruck, zylinderSchnitt } from './maschinen/zylinder';
 import { endmassLicht, interferometer, luftmessung, messschraube, messuhrVergleich, schaltTaster } from './zeichnung/messtechnik';
@@ -60,6 +61,9 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   'zg-linien': () => linienTafel(),
   'zg-schrift': () => schriftRaster({ masse: true }),
   'zg-normzahlen': () => normzahlLeiter(),
+  // Mathematik
+  'mathe-groesse': () => groesse(),
+  'mathe-treppe': () => einheitenTreppe(),
   // Englisch
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };

@@ -63,6 +63,8 @@ import { WISSEN as WISSEN_PHYSIK } from './physik/wissen';
 import { WISSEN as WISSEN_MASCHINEN } from './maschinen/wissen';
 import { fertigungEn } from './englisch/fertigung';
 import { WISSEN as WISSEN_ENGLISCH } from './englisch/wissen';
+import { formeln as matheFormeln } from './mathe/formeln';
+import { WISSEN as WISSEN_MATHE } from './mathe/wissen';
 
 export const FAECHER: Fach[] = [
   {
@@ -71,6 +73,14 @@ export const FAECHER: Fach[] = [
     kurz: 'Kräfte, Momente, Lager, Reibung, Arbeit',
     kapitel: [kraefteAddieren, kraefteZerlegen, drehmoment, anDerWand, lagerkraefte, kettenaufgaben, umfangskraft, reibung, arbeitEnergie, leistungWirkungsgrad, einfacheMaschinen, beschleunigungGewichtskraft, bewegungen, biegen, knobelaufgaben, einheiten],
     wissen: WISSEN_PHYSIK,
+  },
+  {
+    id: 'mathe',
+    title: 'Mathematik',
+    kurz: 'Gleichungen, Formeln umstellen, Grössen und Einheiten',
+    kapitel: [matheFormeln],
+    geplant: ['Pythagoras', 'Winkelfunktionen', 'Längen, Teilung, Kreisumfang', 'Flächen und Verschnitt', 'Volumen, Masse, Gewichtskraft', 'Schluss-, Prozent-, Zeit- und Winkelrechnung', 'Grundrechnen, Brüche, Potenzen, Wurzeln', 'Diagramme und Funktionen'],
+    wissen: WISSEN_MATHE,
   },
   {
     id: 'elektro',

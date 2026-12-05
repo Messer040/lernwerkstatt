@@ -50,6 +50,7 @@ const ZEICHEN: Record<string, string> = {
   physik: '<path d="M6 22h16M14 22V7"/><path d="M14 5l-3.5 5h7z" fill="currentColor" stroke="none"/>',
   elektro: '<path d="M3 14h4l2-5 3 10 3-10 3 10 2-5h5"/>',
   maschinen: '<circle cx="14" cy="14" r="5"/><path d="M14 4v3M14 21v3M4 14h3M21 14h3M7 7l2 2M19 19l2 2M7 21l2-2M19 9l2-2"/>',
+  mathe: '<path d="M8 4v8M4 8h8M17 8h7M5 17l6 6M11 17l-6 6M17 18h7M17 22h7"/>',
   zeichnung: '<path d="M5 8v13M23 8v13M5 14.5h18"/><path d="M5 14.5l4-2.4v4.8zM23 14.5l-4-2.4v4.8z" fill="currentColor" stroke="none"/>',
 };
 const zeichen = (id: string) =>

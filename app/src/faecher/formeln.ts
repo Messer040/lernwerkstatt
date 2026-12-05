@@ -629,4 +629,6 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     zg43: ['q = ⁿ√10'],
   },
   'zeichnung/zusammen': { zs10: [], zs13: [], zs15: [] },
+  // Mathe: Gleichungen haben keine Formel. Die übrigen Aufgaben schreiben «Formel ohne Zahlen» selbst (mit Bruchstrich).
+  'mathe/formeln': Object.fromEntries(Array.from({ length: 31 }, (_, i) => [`fu${i + 1}`, []])),
 };
