@@ -129,7 +129,7 @@ const NORMUNG: Task[] = [
     ],
     tipps: () => ['D = deutsch, I = international, S = schweizerisch.', 'Alle drei sind Stellen, die Normen erarbeiten oder betreuen.', 'Institut, Organisation, Vereinigung.'],
     loesung: () => [
-      'a) DIN = Deutsches Institut für Normung (Berlin). Früher hiess DIN «Deutsche Industrie-Norm».',
+      'a) DIN = Deutsches Institut für Normung (Berlin).',
       'b) ISO = Internationale Organisation für Normung (Genf). Im Kürzel sind O und S vertauscht.',
       'c) SNV = Schweizerische Normen-Vereinigung. Sie betreut für die Schweiz die Kontakte zu ISO und CEN.',
     ],
@@ -168,7 +168,7 @@ const NORMUNG: Task[] = [
   task({
     id: 'zg3', karte: 'normung', stufe: 1, familie: 'begruenden', src: 'nach Normen-Auszug 1.2 und 1.2.2',
     title: 'Was ist Normung? Ziele',
-    gen: () => ({ o: reihen(2), nein: pick(KEINE_ZIELE), ja: ziehe(ZIELE, 3) }),
+    gen: () => { const nein = pick(KEINE_ZIELE); const ja = [...ZIELE].sort((x, y) => Math.abs(x.length - nein[0].length) - Math.abs(y.length - nein[0].length) + (Math.random() - 0.5) * 6).slice(0, 3); return { o: reihen(2), nein, ja }; },
     text: () => 'Zwei Fragen zur Normung allgemein.',
     asks: (p) => [
       wahl('a) Was ist Normung?', p.o[0], 'Einmalige Lösung für einen Vorgang, der sich wiederholt', [
@@ -437,7 +437,7 @@ const FORMATE_A: Task[] = [
       ]),
       wahl('c) Welches Datenfeld ist erforderlich?', p.o[1], SF_KURZ[p.ja], p.nein.map((n) => [SF_KURZ[n], `«${SF_KURZ[n]}» ist freiwillig (optional).`] as [string, string])),
     ] as Ask[],
-    fehler: () => [{ ask: 0, v: 210, msg: 'Das ist die Breite von A4. Das Schriftfeld ist so breit wie die Zeichenfläche von A4 hoch.' }],
+    fehler: () => [{ ask: 0, v: 210, msg: 'Das ist die Breite von A4. Das Schriftfeld ist 180 mm breit, so breit wie die Zeichenfläche von A4 im Hochformat.' }],
     tipps: () => ['Die Zeichenfläche von A4 hoch ist 180 mm breit. Das Schriftfeld passt genau hinein.', 'Zeichnungsspezifische Angaben stehen auf dem Zeichnungsvordruck, nicht im Schriftfeld.', 'Erforderlich: Eigentümer, Titel, Sachnummer, Ausgabedatum, Dokumentenart, Ersteller, genehmigende Person.'],
     loesung: (p) => [
       `a) Das Schriftfeld ist <b>${SCHRIFTFELD_BREITE} mm</b> breit. Die einzelnen Feldmasse sind nicht mehr vorgeschrieben.`,
@@ -493,7 +493,7 @@ const MASSSTAB: Task[] = [
   task({
     id: 'zg16', karte: 'massstab', stufe: 1, familie: 'begruenden', src: 'nach Normen-Auszug Tab. 44/2, Tabellenbuch S. 65',
     title: 'Genormte Massstäbe',
-    gen: () => ({ ja: pick(MASSSTAEBE.filter((m) => m.z !== m.n)), nein: ziehe(NICHT_GENORMT, 3), art: pick(MASSSTAEBE), o: reihen(2) }),
+    gen: () => { const ja = pick(MASSSTAEBE.filter((m) => m.z !== m.n)); const L = mText(ja).length; const nein = [...NICHT_GENORMT].sort((x, y) => Math.abs(x.length - L) - Math.abs(y.length - L) + (Math.random() - 0.5) * 1.5).slice(0, 3); return { ja, nein, art: pick(MASSSTAEBE), o: reihen(2) }; },
     text: () => 'Zwei Fragen zu den genormten Massstäben.',
     asks: (p) => [
       wahl('a) Welcher Massstab ist genormt?', p.o[0], mText(p.ja), p.nein.map((x: string) => [x, `${x} steht nicht in der Tabelle der genormten Massstäbe.`] as [string, string])),
@@ -502,7 +502,7 @@ const MASSSTAB: Task[] = [
     ],
     tipps: () => ['Genormt sind nur Stufen mit 1, 2 und 5 (und mal 10, 100 …).', 'Massstab = Zeichnung : Teil. Steht vorne die grössere Zahl, ist die Zeichnung grösser.'],
     loesung: (p) => [
-      `a) ${mText(p.ja)} ist genormt. Vergrösserungen: 50 : 1, 20 : 1, 10 : 1, 5 : 1, 2 : 1. Natürliche Grösse 1 : 1. Verkleinerungen: 1 : 2, 1 : 5, 1 : 10, 1 : 20, 1 : 50, 1 : 100, 1 : 200, 1 : 500, 1 : 1000.`,
+      `a) ${mText(p.ja)} ist genormt. Vergrösserungen: 50 : 1, 20 : 1, 10 : 1, 5 : 1, 2 : 1. Natürliche Grösse 1 : 1. Verkleinerungen: 1 : 2, 1 : 5, 1 : 10, 1 : 20, 1 : 50, 1 : 100, 1 : 200, 1 : 500, 1 : 1000. Das Tabellenbuch nennt zusätzlich 1 : 2000, 1 : 5000 und 1 : 10 000.`,
       `b) ${mText(p.art)} ist ein ${mArt(p.art)}.`,
       'Für besondere Anwendungen darf man die Massstäbe mit ganzzahligen Vielfachen von 10 erweitern (Tabellenbuch S. 65).',
     ],
@@ -769,7 +769,7 @@ const LINIEN_A: Task[] = [
     title: 'Wie lang sind Strich und Lücke?',
     gen: erst({ d: 0.35 }, () => ({ d: pick([0.25, 0.35, 0.5]) })),
     draw: () => linienTafel({ ids: ['02.1', '04.1'] }),
-    text: (p) => `Die schmalen Linien sind d = ${mm(p.d)} breit. Wie lang zeichnest du von Hand …`,
+    text: (p) => `Die schmalen Linien sind d = ${mm(p.d)} breit. Wie lang sind …`,
     asks: (p) => [
       { k: 'a) einen Strich der Strichlinie', unit: 'mm', v: ELEMENT.strich * p.d, d: 2 },
       { k: 'b) eine Lücke', unit: 'mm', v: ELEMENT.luecke * p.d, d: 2 },
@@ -792,7 +792,7 @@ const LINIEN_A: Task[] = [
     id: 'zg28', karte: 'linien', stufe: 3, familie: 'kette', src: 'kreativ, nach Normen-Auszug Tab. 40/1 und S. 40',
     title: 'Kombiniert: Abstand paralleler Linien',
     gen: () => ({ n: pick([0, 1, 2, 3, 4]), breit: pick([true, false]) }),
-    text: (p) => `Auf einem Blatt <b>A${p.n}</b> zeichnest du zwei parallele ${p.breit ? 'sichtbare Kanten (breite Volllinien)' : 'Schraffurlinien (schmale Volllinien)'}. Wie nahe dürfen sie höchstens beieinander liegen?`,
+    text: (p) => `Auf einem Blatt <b>A${p.n}</b> zeichnest du zwei parallele ${p.breit ? 'sichtbare Kanten (breite Volllinien)' : 'Schraffurlinien (schmale Volllinien)'}. Welchen Abstand müssen sie mindestens haben?`,
     asks: (p) => {
       const d = p.breit ? BREITE.breit[formatGruppe(FMT_A(p.n))] : BREITE.schmal[formatGruppe(FMT_A(p.n))];
       return [{ k: 'a) Linienbreite d', unit: 'mm', v: d, tol: 0.01, d: 2 }, { k: 'b) kleinster Linienabstand', unit: 'mm', v: Math.max(ABSTAND_FAKTOR * d, ABSTAND_MIN), tol: 0.01, d: 2 }];
@@ -933,7 +933,7 @@ const SCHRIFT: Task[] = [
       { k: 'c) kleinste Schrifthöhe h auf Zeichnungen', unit: 'mm', v: H_MIN, tol: 0.001, d: 1 },
     ] as Ask[],
     fehler: () => [
-      { ask: 2, v: H_INDEX, msg: '2,5 mm sind nur für Indexangaben erlaubt (z. B. hochgestellte Zahlen).' },
+      { ask: 2, v: H_INDEX, msg: '2,5 mm sind nur für Indexangaben erlaubt (z. B. Indexangaben).' },
       { ask: 2, v: 1.8, msg: '1,8 mm ist die kleinste Höhe der Reihe. Auf Zeichnungen gilt aber mindestens 3,5 mm.' },
     ],
     tipps: () => ['Form B ist die normale Schrift, Form A die schmale.', 'Schräg heisst: 15° gegen die Senkrechte, nach rechts.', 'Die Zeichnung wird oft verkleinert. Darum darf die Schrift nicht zu klein sein.'],
@@ -1046,7 +1046,8 @@ const SCHRIFT: Task[] = [
     text: (p) => `a) Wie schreibt man ${p.n} mit römischen Ziffern?<br>b) Welche Zahl ist <b>${roemisch(p.m)}</b>?`,
     asks: (p) => {
       const nah = [...new Set([p.n + 1, p.n - 1, p.n + 10, p.n - 10, p.n + 100].filter((x) => x > 0))].filter((x) => roemisch(x) !== roemisch(p.n));
-      const falsch = ziehe(nah, 3);
+      const lang = nah.filter((x) => Math.abs(roemisch(x).length - roemisch(p.n).length) <= 2);
+      const falsch = ziehe(lang.length >= 3 ? lang : nah, 3);
       return [
         wahl('a) römisch', p.o[0], roemisch(p.n), falsch.map((x) => [roemisch(x), `${roemisch(x)} = ${x}.`] as [string, string])),
         { k: 'b) Zahl', unit: '', v: p.m, tol: 0.0001, d: 0 },
@@ -1109,7 +1110,7 @@ const NORMZAHLEN: Task[] = [
     asks: (p) => [
       { k: 'a) q', unit: '', v: STUFENSPRUNG[p.r as 5], d: 2 },
       { k: 'b) Stufen', unit: '', v: p.r, tol: 0.001, d: 0 },
-      { k: 'c) nächste Normzahl', unit: '', v: REIHE[p.r as 5][p.i + 1], tol: 0.005, d: 2 },
+      { k: 'c) nächste Normzahl', unit: '', v: REIHE[p.r as 5][p.i + 1], tol: 0.02, d: 2 },
     ],
     tipps: () => ['q ist die r-te Wurzel aus 10.', 'Nach r Stufen ist man von 1 bei 10.', 'Die Werte sind gerundet. Nimm den Wert aus der Reihe.'],
     loesung: (p) => {
@@ -1136,7 +1137,7 @@ const NORMZAHLEN: Task[] = [
     },
     asks: (p) => [
       wahl('a) Aus welcher Grundreihe?', p.o, `R${p.r}`, [5, 10, 20, 40].filter((x) => x !== p.r).map((x) => [`R${x}`, x > p.r ? `R${x} ist feiner. Es fehlen Zwischenwerte.` : `R${x} ist gröber. Einige Werte kommen dort nicht vor.`] as [string, string])),
-      { k: 'b) nächste Grösse', unit: '', v: REIHE[p.r as 5][p.s + 4] * 10 ** p.k, tol: 0.005, d: 2 },
+      { k: 'b) nächste Grösse', unit: '', v: REIHE[p.r as 5][p.s + 4] * 10 ** p.k, tol: 0.02, d: 2 },
     ] as Ask[],
     tipps: () => ['Teile zwei Nachbarn: Der Quotient ist der Stufensprung.', 'R5 ≈ 1,6, R10 ≈ 1,25, R20 ≈ 1,12, R40 ≈ 1,06.'],
     loesung: (p) => {
@@ -1158,9 +1159,9 @@ const NORMZAHLEN: Task[] = [
     asks: (p) => {
       const B = BEHAELTER[p.i];
       return [
-        { k: 'a) Inhalt V', unit: 'L', v: (Math.PI / 4) * B.d ** 2 * B.h / 1e6, d: 2 },
-        wahl('b) Aus welcher Reihe sind d und h?', p.o[0], 'R10', [['R5', 'R5 hat nach 100 gleich 160. 125 fehlt.'], ['R20', 'R20 hätte noch 112 und 140 dazwischen.'], ['R40', 'R40 ist viel feiner.']]),
-        wahl('c) Die Inhalte 1, 2, 4, 8 L bilden die Reihe', p.o[1], 'R10/3', [['R5', 'In R5 folgt auf 1 die 1,6, nicht die 2.'], ['R10', 'R10 hat zwischen 1 und 2 noch 1,25 und 1,6.'], ['R20', 'R20 ist noch feiner.']]),
+        { k: 'a) Inhalt V', unit: 'L', v: (Math.PI / 4) * B.d ** 2 * B.h / 1e6, tol: 0.03, d: 2 },
+        wahl('b) Was ist die gröbste Grundreihe, in der d und h stehen?', p.o[0], 'R10', [['R5', 'R5 hat nach 100 gleich 160. 125 fehlt.'], ['R20', 'R20 ist feiner. Beide Werte stehen schon in R10.'], ['R40', 'R40 ist viel feiner. Beide Werte stehen schon in R10.']]),
+        wahl('c) Die Inhalte 1, 2, 4, 8 L bilden die Reihe', p.o[1], 'R10/3', [['R5', 'In R5 folgt auf 1 die 1,6, nicht die 2.'], ['R10/2', 'Jedes zweite Glied von R10 ist 1, 1,6, 2,5 … Das sind nicht die Inhalte.'], ['R20/3', 'Jedes dritte Glied von R20 ist 1, 1,4, 2, 2,8 … Das sind nicht die Inhalte.'], ['R10', 'R10 hat zwischen 1 und 2 noch 1,25 und 1,6.']]),
       ] as Ask[];
     },
     fehler: (p) => [{ ask: 0, v: Math.PI * BEHAELTER[p.i].d ** 2 * BEHAELTER[p.i].h / 1e6, msg: 'Du hast d² nicht durch 4 geteilt. Kreisfläche = π · d² : 4.' }],

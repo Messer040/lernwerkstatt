@@ -408,19 +408,19 @@ export const SF_LAYOUT: { nr: number; x: number; w: number; z: number; zh?: numb
 export function schriftfeldBild(o: { hervor?: number; leer?: number } = {}): S {
   const k = 612 / 180, zh = 46, x0 = 14, y0 = 40;
   const s = blatt(y0 + 4 * zh + 52, 'Beispiel für ein Schriftfeld (eigene Aufteilung)');
-  txt(s, x0, 26, 'Breite 180 mm', { 'font-size': 17, fill: C.GRAU });
+  txt(s, x0, 26, 'Breite 180 mm', { 'font-size': 18, fill: C.GRAU });
   for (const f of SF_LAYOUT) {
     const x = x0 + f.x * k, y = y0 + f.z * zh, w = f.w * k, h = (f.zh ?? 1) * zh;
     s.append(el('rect', { x, y, width: w, height: h, fill: o.hervor === f.nr ? '#fdf1dc' : '#fff', stroke: C.INK, 'stroke-width': LB.schmal }));
     const t = o.leer === f.nr ? '?' : f.inhalt;
-    const fs = f.gross ? 22 : 17;
+    const fs = f.gross ? 22 : 18;
     txt(s, x + w / 2, y + h / 2 + fs * 0.36, t, { 'font-size': fs, 'text-anchor': 'middle', 'font-weight': f.gross || t === '?' ? 700 : 400, fill: t === '?' ? C.L : C.INK });
   }
   // Aussenrahmen breit
   s.append(el('rect', { x: x0, y: y0, width: 180 * k, height: 4 * zh, fill: 'none', stroke: C.INK, 'stroke-width': LB.breit }));
   const h = SF_LAYOUT.find((f) => f.nr === o.hervor);
   if (h) s.append(el('rect', { x: x0 + h.x * k + 2, y: y0 + h.z * zh + 2, width: h.w * k - 4, height: (h.zh ?? 1) * zh - 4, fill: 'none', stroke: ORANGE, 'stroke-width': 3, rx: 3 }));
-  txt(s, x0, y0 + 4 * zh + 30, 'Feldmasse frei wählbar', { 'font-size': 17, fill: C.GRAU });
+  txt(s, x0, y0 + 4 * zh + 30, 'Feldmasse frei wählbar', { 'font-size': 18, fill: C.GRAU });
   return s;
 }
 
