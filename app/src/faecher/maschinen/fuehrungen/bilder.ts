@@ -1,6 +1,7 @@
 // Bilder für «Führungen» (eigene Zeichnungen, vereinfacht).
 // Farben: Kräfte magenta, Längen blau, Geschwindigkeit orange. Bett schraffiert, Schlitten stahlblau.
 import { C, blatt, el, geschw, kraft, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { kgt } from '../mw-lager/bilder';
 
 type S = SVGSVGElement;
 const RAND = C.STAHLRAND;
@@ -96,25 +97,23 @@ export function kugelbuechse(o: { name?: boolean } = {}): S {
 
 /** Kugelgewindetrieb: Spindel dreht, Mutter fährt linear. */
 export function kugelgewinde(o: { P?: string } = {}): S {
-  const s = blatt(250, 'Kugelgewindetrieb');
-  const y = 130;
-  s.append(el('rect', { x: 30, y: y - 26, width: 580, height: 52, fill: C.STAHL, stroke: RAND, 'stroke-width': 1.5 }));
-  for (let x = 40; x < 600; x += 24) line(s, x, y - 26, x + 12, y + 26, { stroke: RAND, 'stroke-width': 1.2 });
-  s.append(el('rect', { x: 250, y: y - 60, width: 150, height: 120, rx: 6, fill: '#d9dee5', stroke: RAND, 'stroke-width': 1.5, opacity: 0.93 }));
-  for (let x = 262; x < 392; x += 24) [y - 30, y + 30].forEach((yy) => s.append(el('circle', { cx: x, cy: yy, r: 7, fill: '#eef2f7', stroke: C.INK, 'stroke-width': 1.2 })));
-  s.append(el('path', { d: `M270,${y - 60} Q325,${y - 96} 380,${y - 60}`, fill: 'none', stroke: '#8a96a3', 'stroke-width': 8, opacity: 0.8 }));
-  notiz(s, 325, y - 92, 'Kugelrückführung');
-  mittellinie(s, 15, y, 625, y);
-  // Drehsinn Spindel (orange) und Vorschub Mutter (orange)
-  s.append(el('path', { d: `M80,${y - 44} A18,44 0 1 0 80,${y + 44}`, fill: 'none', stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') }));
-  txt(s, 52, y - 50, 'n', { fill: C.V, 'font-weight': 600 });
-  geschw(s, 290, y + 86, 380, y + 86, 'v_f', 388, y + 91);
-  notiz(s, 325, y + 6, 'Mutter', { fill: C.INK });
-  notiz(s, 520, y + 52, 'Spindel', { fill: C.INK });
+  const s = kgt('extern'), h = 356, y = 190, rs = 42;
+  s.setAttribute('viewBox', `0 0 640 ${h}`);
+  s.setAttribute('data-blatt', `640 ${h}`);
+  s.querySelector(':scope > rect')?.setAttribute('height', String(h));
+  // Drehsinn der Spindel und Vorschub der Mutter (orange)
+  s.append(el('path', { d: `M46,${y - 56} A18,56 0 1 0 46,${y + 56}`, fill: 'none', stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') }));
+  txt(s, 14, y - 66, 'n', { fill: C.V, 'font-weight': 600, 'font-size': 21 });
+  geschw(s, 270, y + 136, 376, y + 136, '', 0, 0);
+  txt(s, 388, y + 143, 'v_f', { fill: C.V, 'font-weight': 600, 'font-size': 21 });
+  txt(s, 323, 30, 'Kugelrückführung', { fill: C.INK, 'text-anchor': 'middle', 'font-size': 21 });
   if (o.P) {
-    line(s, 448, y - 34, 448, y - 26); line(s, 472, y - 34, 472, y - 26);
-    line(s, 448, y - 34, 472, y - 34, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-    txt(s, 460, y - 40, o.P, { fill: C.L, 'text-anchor': 'middle' });
+    // Steigung: von Rille zu Rille
+    const a = 520, b = 556, ym = y - rs - 34;
+    line(s, a, ym - 5, a, y - rs + 6); line(s, b, ym - 5, b, y - rs + 6);
+    line(s, a - 22, ym, a, ym, { 'marker-end': ref(s, 'D') }); line(s, b, ym, b + 22, ym, { 'marker-start': ref(s, 'D') });
+    line(s, a, ym, b, ym);
+    txt(s, 538, ym - 12, o.P, { fill: C.L, 'text-anchor': 'middle', 'font-size': 21 });
   }
   return s;
 }

@@ -76,8 +76,8 @@ function kegelTeile(s: S, g: G, a = 18) {
 /** Obere Hälfte eines Lagers im Schnitt in die Gruppe g (Mitte x = 320). */
 function haelfte(s: S, g: G, typ: Typ) {
   if (typ === 'rille') {
-    ring(s, g, 270, 370, 40, 62);
-    ring(s, g, 270, 370, 98, 120);
+    ring(s, g, 270, 370, 40, 69); // Schultern neben der Kugel: Die Kugel liegt in der Rille
+    ring(s, g, 270, 370, 91, 120);
     kugel(g, 320, 80);
   } else if (typ === 'zylinder') {
     ring(s, g, 270, 370, 40, 62);
@@ -96,15 +96,14 @@ function haelfte(s: S, g: G, typ: Typ) {
     const w = (30 * Math.PI) / 180, L = 46;
     g.append(el('line', { x1: 320 - L * Math.sin(w), y1: Y(80) - L * Math.cos(w), x2: 320 + L * Math.sin(w), y2: Y(80) + L * Math.cos(w), stroke: C.GRAU, 'stroke-dasharray': '6 4', 'stroke-width': 1.2 }));
   } else if (typ === 'pendelrolle') {
-    ring(s, g, 270, 370, 40, 64);
-    ring(s, g, 314, 326, 64, 72);
+    poly(g, [[270, Y(40)], [370, Y(40)], [370, Y(69)], [326, Y(73)], [326, Y(79)], [314, Y(79)], [314, Y(73)], [270, Y(69)]], ref(s, 'hat'));
     const h = Math.sqrt(100 * 100 - 50 * 50);
     g.append(el('path', { d: `M270,${Y(120)} L370,${Y(120)} L370,${Y(h)} A100,100 0 0 0 270,${Y(h)} Z`, fill: ref(s, 'hat'), stroke: RAND, 'stroke-width': 1.4 }));
     const k = (sg: number) => tonne(g, 320 + sg * 23, 85, 21, 12, sg * 15);
     k(-1); k(1);
   } else if (typ === 'axialrille') {
-    ring(s, g, 280, 300, 40, 106);
-    ring(s, g, 340, 360, 52, 120);
+    ring(s, g, 280, 306, 40, 106);
+    ring(s, g, 334, 360, 52, 120);
     kugel(g, 320, 82);
   } else {
     // Axialpendelrollenlager: Rollen um 45° geneigt
@@ -117,13 +116,31 @@ function haelfte(s: S, g: G, typ: Typ) {
   }
 }
 
+/** Zwei Teile im Schnitt stossen aneinander: Der Aussenring (zuletzt gezeichnetes Teil) wird gegengleich schraffiert. */
+function gegengleich(s: S, g: G) {
+  const id = `${s.getAttribute('data-mid')}hat2`;
+  if (!s.querySelector(`[id="${id}"]`)) {
+    s.querySelector('defs')!.append(el('pattern', { id, patternUnits: 'userSpaceOnUse', width: 6, height: 6, patternTransform: 'rotate(-45)' },
+      el('rect', { width: 6, height: 6, fill: '#bdbdbd' }), el('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: '#8a8a8a', 'stroke-width': 1.2 })));
+  }
+  const ringe = [...g.children].filter((e) => e.getAttribute('fill') === ref(s, 'hat'));
+  ringe[ringe.length - 1]?.setAttribute('fill', `url(#${id})`);
+}
+/** Gespiegelte Gruppe: Muster tauschen, damit jedes Teil in beiden Hälften gleich gerichtet schraffiert ist. */
+function musterTauschen(s: S, g: G) {
+  const a = ref(s, 'hat'), b = ref(s, 'hat2');
+  [...g.children].forEach((e) => { const f = e.getAttribute('fill'); if (f === a) e.setAttribute('fill', b); else if (f === b) e.setAttribute('fill', a); });
+}
+
 /** Lager im Schnitt (beide Hälften), optional mit den Kräften, die es aufnehmen kann. */
 export function lagerSchnitt(typ: Typ, o: { kraefte?: boolean; name?: boolean; pfeile?: { r?: boolean; a?: boolean } } = {}): S {
   const s = blatt(300, o.name ? NAME[typ] : 'Wälzlager im Schnitt');
   const g = el('g', {});
   s.append(g);
   haelfte(s, g, typ);
+  gegengleich(s, g);
   const unten = g.cloneNode(true) as G;
+  musterTauschen(s, unten);
   unten.setAttribute('transform', `translate(0 ${2 * CY}) scale(1 -1)`);
   s.append(unten);
   mittellinie(s, 140, CY, 500, CY);
@@ -131,9 +148,11 @@ export function lagerSchnitt(typ: Typ, o: { kraefte?: boolean; name?: boolean; p
   const k = KRAFT[typ];
   if (o.kraefte) {
     if (k.r) kraft(s, 320, CY - 4 - len[k.r] / 2 - 10, 320, CY - 4 + len[k.r] / 2 - 10, 'F_r', 330, CY - 22);
+    // Axialkraft auf die Welle. Diese drei Lager stützen nur gegen Schub nach links (Innenring drückt den Wälzkörper in den Aussenring).
+    const nurLinks = typ === 'kegel' || typ === 'schraeg' || typ === 'axialpendel';
     if (k.a) {
-      kraft(s, 255 - len[k.a], CY + 24, 255, CY + 24, 'F_a', 255 - len[k.a], CY + 48);
-      if (k.beide) kraft(s, 385 + len[k.a], CY + 24, 385, CY + 24, 'F_a', 375 + len[k.a] - 20, CY + 48);
+      if (!nurLinks) kraft(s, 255 - len[k.a], CY + 24, 255, CY + 24, 'F_a', 255 - len[k.a], CY + 48);
+      if (k.beide || nurLinks) kraft(s, 385 + len[k.a], CY + 24, 385, CY + 24, 'F_a', 375 + len[k.a] - 20, CY + 48);
     }
   }
   if (o.pfeile?.r) kraft(s, 320, CY - 36, 320, CY + 4, 'F_1', 330, CY - 14);
@@ -235,6 +254,8 @@ export function anordnung(art: 'O' | 'X', o: { frage?: boolean } = {}): S {
     const g = el('g', { transform: spiegel ? `translate(${xc + 320} 0) scale(-1 1)` : `translate(${xc - 320} 0)` });
     s.append(g);
     const { c, n } = kegelTeile(s, g, 22);
+    gegengleich(s, g);
+    if (spiegel) musterTauschen(s, g);
     const sx = spiegel ? -1 : 1;
     const cx = spiegel ? xc + 320 - c[0] : c[0] + xc - 320;
     const t = (CY - c[1]) / n[1];
@@ -245,7 +266,8 @@ export function anordnung(art: 'O' | 'X', o: { frage?: boolean } = {}): S {
   mittellinie(s, 20, CY, 620, CY);
   treffer.forEach((x) => s.append(el('circle', { cx: x, cy: CY, r: 4, fill: C.F })));
   const [a, b] = [Math.min(...treffer), Math.max(...treffer)];
-  massH(s, a, b, CY + 50, 'H', CY, CY);
+  massH(s, a, b, CY + 50, '', CY, CY);
+  txt(s, (a + b) / 2, CY + 42, 'H', { 'text-anchor': 'middle', fill: C.L, 'font-size': 20 });
   if (!o.frage) txt(s, 320, 240, art === 'O' ? 'O-Anordnung: Drucklinien laufen nach aussen' : 'X-Anordnung: Drucklinien kreuzen sich innen', { 'text-anchor': 'middle', fill: C.GRAU });
   return s;
 }

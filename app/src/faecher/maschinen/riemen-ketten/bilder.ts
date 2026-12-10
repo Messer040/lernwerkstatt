@@ -159,7 +159,7 @@ export function massstab(d1: number, d2: number, a: number, o: { a1?: string } =
 
 /** Kräfte zwischen Riemen und Scheibe. */
 export function reibung(o: { FN?: string; FR?: string } = {}): S {
-  const s = bild('Riemen auf einer Scheibe mit Kräften', 340), x = 280, y = 160, r = 78, f = 4;
+  const s = bild('Riemen auf einer Scheibe mit Kräften', 372), x = 280, y = 160, r = 78, f = 4;
   const w2 = (120 * PI) / 180, p2: P = [x + (r + f) * Math.cos(w2), y + (r + f) * Math.sin(w2)], d2: P = [Math.sin(w2), -Math.cos(w2)];
   scheibe(s, x, y, r);
   const d = `M${x + 190},${y - r - f} H${x} A${r + f},${r + f} 0 0 0 ${p2[0]},${p2[1]} L${p2[0] + d2[0] * 190},${p2[1] + d2[1] * 190}`;

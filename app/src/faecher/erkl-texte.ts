@@ -171,7 +171,7 @@ export const ERKL: Record<string, ErklTexte> = {
   lagerarten: {
     lesen: ['Schraffiert: Lagerringe und Gehäuse im Schnitt.', 'Hell: Wälzkörper (Kugel, Rolle).', 'Strichpunktlinie: Wellenachse.', 'Magenta: Kräfte (F_r radial, F_a axial), gestrichelt: Drucklinie.'],
     alltag: 'Velo: In der Nabe laufen Kugellager. Sie tragen dein Gewicht (radial) und halten das Rad seitlich (axial).',
-    falle: 'Kegelrollenlager und Axialpendelrollenlager verwechseln. Stehen die Ringe als Scheiben quer zur Achse, ist es ein Axiallager.',
+    falle: 'Kegelrollenlager und Axial-Pendelrollenlager verwechseln. Stehen die Ringe als Scheiben quer zur Achse, ist es ein Axiallager.',
     test: 'Radial = quer, axial = längs. Zylinderrollen- und Nadellager: nur radial. Festlager: beide Ringe axial gesichert, Loslager: ein Ring verschiebbar.',
   },
   fuehrungen: {

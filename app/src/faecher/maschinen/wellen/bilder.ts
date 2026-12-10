@@ -50,9 +50,9 @@ export function szene(typ: Szene, o: { nr?: string } = {}): S {
     rad(s, 150, y, 70, 22);
     rad(s, 490, y, 70, 22);
     [100, 540].forEach((x) => lager(s, x, y, 34));
-    kraft(s, 100, y - 90, 100, y - 22, 'F', 110, y - 70);
-    kraft(s, 540, y - 90, 540, y - 22, 'F', 550, y - 70);
-    notiz(s, 320, 232, 'Räder fest aufgepresst, alles dreht mit', { 'text-anchor': 'middle' });
+    kraft(s, 100, y - 90, 100, y - 22, 'F', 110, y - 70, { 'font-size': 20 });
+    kraft(s, 540, y - 90, 540, y - 22, 'F', 550, y - 70, { 'font-size': 20 });
+    notiz(s, 320, 232, 'Räder fest aufgepresst, alles dreht mit', { 'text-anchor': 'middle', 'font-size': 19 });
   }
   mittellinie(s, 20, y, 620, y);
   if (o.nr) txt(s, 20, 30, o.nr, { 'font-size': 18, 'font-weight': 600 });

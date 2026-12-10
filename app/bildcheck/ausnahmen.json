@@ -292,6 +292,7 @@
   "teiler/st6|schrift": "«U» nur 8.2 px (min. 9 px)",
   "teiler/st7|schrift": "«Iq» nur 7.6 px (min. 9 px)",
   "teiler/st8|schrift": "«U = 12 V» nur 8.1 px (min. 9 px)",
+  "wellen/w28|ausserhalb": "Drahtlinien sind am Rand abgeschnitten (clipPath), im Bild nicht sichtbar",
   "uebersetzung/u11|schrift": "«z1​ = 14» nur 8.2 px (min. 9 px)",
   "umfang/u10|schrift": "«Motor» nur 7.3 px (min. 9 px)",
   "umfang/u12|schrift": "«Motor» nur 6.5 px (min. 9 px)",
