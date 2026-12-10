@@ -14,7 +14,7 @@ export interface Treffer {
   punkte: number;
 }
 
-interface Eintrag { art: Treffer['art']; titel: string; ort: string; href: string; kopf: string; rest: string }
+interface Eintrag { art: Treffer['art']; titel: string; ort: string; href: string; name: string; kopf: string; rest: string }
 
 /** Kleinbuchstaben, ohne HTML, ß → ss, Umlaute → a/o/u (so findet «Zahnrad» auch «Zahnräder»). */
 export const norm = (s: string) =>
@@ -34,14 +34,14 @@ function index(faecher: Fach[]): Eintrag[] {
         const karte = k.karten.find((x) => x.id === t.karte)?.title ?? '';
         L.push({
           art: 'aufgabe', titel: t.title, ort: `${f.title} › ${k.title}`, href: `#/${f.id}/${k.id}/a/${t.id}`,
-          kopf: norm(`${t.title} ${k.title} ${karte}`), rest: norm(`${text} ${t.src ?? ''} ${f.title}`),
+          name: norm(t.title), kopf: norm(`${t.title} ${k.title} ${karte}`), rest: norm(`${text} ${t.src ?? ''} ${f.title}`),
         });
       }
     }
     for (const w of f.wissen ?? []) {
       L.push({
         art: 'wissen', titel: w.titel, ort: `${f.title} › Nachschlagen › ${w.thema}`, href: `#/${f.id}/wissen?e=${w.id}`,
-        kopf: norm(`${w.titel} ${w.thema}`), rest: norm(`${w.text} ${w.formel ?? ''}`),
+        name: norm(w.titel), kopf: norm(`${w.titel} ${w.thema}`), rest: norm(`${w.text} ${w.formel ?? ''}`),
       });
     }
   }
@@ -58,7 +58,8 @@ export function suche(faecher: Fach[], q: string, max = 60): Treffer[] {
     let p = 0;
     let alle = true;
     for (const w of woerter) {
-      if (e.kopf.includes(w)) p += 3;
+      if (e.name.includes(w)) p += 5; // im eigenen Titel
+      else if (e.kopf.includes(w)) p += 3; // im Kapitel, in der Lernkarte oder im Thema
       else if (e.rest.includes(w)) p += 1;
       else { alle = false; break; }
     }
