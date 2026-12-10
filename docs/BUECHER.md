@@ -40,7 +40,7 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 | P14 | Abgleich Festigkeitslehre: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion, Sicherheit | TB S. 41–49 | `werkstoff/festigkeit`, `werkstoff/beanspruchung` | – | Prüfung (05.12.): 18 neue Aufgaben f23–f40 (Vordimensionierung, Guss, Biegung, Torsion), 4 neue b21–b24, Formelzeichen wie TB, Bilder 390 px, Buchtest `festigkeit-buch.test.ts`, Aufgabenbank `festigkeitslehre.json` (41 Aufgaben RB S. 121–129) |
 | P15 | Abgleich Elektro: Ohmsches Gesetz, Leiterwiderstand, Stromdichte, Schaltungen, Leistung | TB S. 53–56 | `elektro/` | – | erledigt 10.12. (31 Aufgaben el1–el31, dazu g22–g34 und p24–p26) |
 | P16 | Abgleich Oberflächen: Rauheit, Kenngrössen, Angaben in Zeichnungen | NA S. 87–94, FK S. 43–46, TB S. 98 nicht lesbar | `zeichnung/oberflaeche` | – | offen |
-| P17 | Mathe: Längen, Teilung, Kreisumfang, gestreckte Länge | RB S. 44–47, TB S. 20–21 | `mathe/laengen` | P1 | in Arbeit (10.12., 22:05) |
+| P17 | Mathe: Längen, Teilung, Kreisumfang, gestreckte Länge | RB S. 44–47, TB S. 20–21 | `mathe/laengen` | P1 | erledigt 10.12. (29 Aufgaben lg1–lg29) |
 | P18 | Abgleich Bemassung: Masslinien, Bemassungsregeln, Massarten, Zeichnungsvereinfachung | NA S. 55–81, TB S. 77–84 | `zeichnung/bemassung` | A7 (PLAN.md) | offen |
 | P19 | Abgleich ISO GPS und Form- und Lageprüfung | NA S. 31–38, FK S. 55–69 | `zeichnung/gps-grundsaetze`, `zeichnung/geometrische-tolerierung` | – | offen |
 | P20 | Abgleich Gewinde darstellen und bemassen | NA S. 82–84 | `zeichnung/gewinde` | – | offen |

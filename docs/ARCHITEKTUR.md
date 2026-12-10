@@ -126,6 +126,7 @@ app/
 | Einheiten umrechnen (Physik) | physik/ Tab «Einheiten» (nur Tabelle) | neu/#/physik/einheiten (10 Aufgaben eh1–eh10, 3 Lernkarten) |
 | Formeln umstellen, Grössen, Einheiten (Mathematik, neues Fach `mathe`) | RB S. 24–34; QN «Gleichungen» (privat) | neu/#/mathe/formeln (31 Aufgaben fu1–fu31; Gleichungen, Umstellen, Einheiten, Rechnen mit Grössen; Buchwerte im Test `tests/mathe-formeln-buch.test.ts`) |
 | Pythagoras (Mathematik) | RB S. 35–37; QN Pythagoras (privat) | neu/#/mathe/pythagoras (28 Aufgaben py1–py28, 4 Lernkarten) |
+| Längen und Teilung (Mathematik) | RB S. 44–47, TB S. 20–21 | neu/#/mathe/laengen (29 Aufgaben lg1–lg29, 5 Lernkarten; Teilung, Trennen, Kreis, gestreckte Länge) |
 | Winkelfunktionen (Mathematik) | RB S. 38–43; QN Winkelfunktionen (privat) | neu/#/mathe/winkelfunktionen (28 Aufgaben wf1–wf28, 6 Lernkarten; sin, cos, tan, Sinussatz, Kosinussatz) |
 | Flächen und Verschnitt (Mathematik) | RB S. 48–53, TB S. 22–24; QN Flächen (privat) | neu/#/mathe/flaechen (31 Aufgaben fl1–fl31, 7 Lernkarten) |
 | Volumen und Masse (Mathematik) | RB S. 54–60, TB S. 25–27; QN Volumen (privat) | neu/#/mathe/volumen (30 Aufgaben vo1–vo30, 6 Lernkarten; auch Volumen beim Umformen) |

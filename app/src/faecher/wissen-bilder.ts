@@ -21,6 +21,7 @@ import * as ML from './maschinen/mw-lager/extra';
 import * as ZM from './maschinen/zahnrad/mw/extra';
 import * as PD from './physik/druck/extra';
 import * as PW from './physik/waerme/extra';
+import * as LA from './mathe/laengen/extra';
 import * as EL from './elektro/leistung/extra';
 import * as PY from './mathe/pythagoras/extra';
 import * as WF from './mathe/winkelfunktionen/extra';
@@ -88,4 +89,4 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };
 
-Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER, PD.BILDER, PW.BILDER, EL.BILDER, PY.BILDER, WF.BILDER, FL.BILDER, VO.BILDER);
+Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER, PD.BILDER, PW.BILDER, LA.BILDER, EL.BILDER, PY.BILDER, WF.BILDER, FL.BILDER, VO.BILDER);

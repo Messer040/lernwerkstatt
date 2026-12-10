@@ -11,6 +11,7 @@ import * as ML from './maschinen/mw-lager/extra';
 import * as ZM from './maschinen/zahnrad/mw/extra';
 import * as PD from './physik/druck/extra';
 import * as PW from './physik/waerme/extra';
+import * as LA from './mathe/laengen/extra';
 import * as EL from './elektro/leistung/extra';
 import * as PY from './mathe/pythagoras/extra';
 import * as WF from './mathe/winkelfunktionen/extra';
@@ -720,6 +721,7 @@ Object.assign(FORMELN['maschinen/zahnrad'], ZM.FORMELN);
 // Buchpakete 10.12.2026
 FORMELN['physik/druck'] = PD.FORMELN;
 FORMELN['physik/waerme'] = PW.FORMELN;
+FORMELN['mathe/laengen'] = LA.FORMELN;
 FORMELN['elektro/eleistung'] = EL.FORMELN;
 FORMELN['mathe/pythagoras'] = PY.FORMELN;
 FORMELN['mathe/winkelfunktionen'] = WF.FORMELN;

@@ -389,7 +389,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 ## Aus Handy-Test und Mathe-Paketen (10.12.2026)
 - [ ] (M) Schrift am Handy unter 9 px: zahnrad z3, z5, z11; wellen w1, w6, w14, w17, w20–w22; fuehrungen fu2, fu3, fu11; Karteikarten Modul, Teilung, Kopfspiel, Welle und Achse, O-Anordnung, Stick-Slip.
 - [ ] (S) `mathe/formelsatz.ts`: Wurzelstrich läuft im HTML durch einen Bruch. Bis dahin unter der Wurzel «d : 2» schreiben.
-- [ ] (M) Neue Kapitel Pythagoras, Winkelfunktionen, Flächen, Volumen, Druck von einer zweiten, unabhängigen Stelle nachrechnen lassen.
+- [ ] (M) Neue Kapitel Pythagoras, Winkelfunktionen, Längen, Flächen, Volumen, Druck, Wärme, Elektrische Leistung von einer zweiten, unabhängigen Stelle nachrechnen lassen.
 - [ ] (S) `physik/druck`: Übersetzungsverhältnis i der Presse (TB S. 39) und Dichten am Buch prüfen.
 - [ ] (M) Winkelfunktionen: RB S. 40 Nr. 4–7 und S. 41 Nr. 10, 12–17 haben noch kein Gegenstück.
 - [ ] (M) Werkzeug: Schnittbilder mit CadQuery aus einem 3D-Modell erzeugen (statt jede Linie von Hand).

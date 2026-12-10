@@ -35,9 +35,11 @@ import { dichtungen } from './maschinen/dichtungen';
 import { riemenKetten } from './maschinen/riemen-ketten';
 import { druckHydraulik } from './physik/druck';
 import { waerme } from './physik/waerme';
+import { laengen } from './mathe/laengen';
 import { elektroLeistung } from './elektro/leistung';
 import { WISSEN as W_PD } from './physik/druck/extra';
 import { WISSEN as W_PW } from './physik/waerme/extra';
+import { WISSEN as W_LA } from './mathe/laengen/extra';
 import { WISSEN as W_EL } from './elektro/leistung/extra';
 import { pythagoras } from './mathe/pythagoras';
 import { WISSEN as W_PY } from './mathe/pythagoras/extra';
@@ -98,9 +100,9 @@ export const FAECHER: Fach[] = [
     id: 'mathe',
     title: 'Mathematik',
     kurz: 'Gleichungen, Formeln umstellen, Grössen und Einheiten',
-    kapitel: [matheFormeln, pythagoras, winkelfunktionen, flaechen, volumen],
-    geplant: ['Längen, Teilung, Kreisumfang', 'Schluss-, Prozent-, Zeit- und Winkelrechnung', 'Grundrechnen, Brüche, Potenzen, Wurzeln', 'Diagramme und Funktionen'],
-    wissen: [...WISSEN_MATHE, ...W_PY, ...W_WF, ...W_FL, ...W_VO],
+    kapitel: [matheFormeln, pythagoras, winkelfunktionen, laengen, flaechen, volumen],
+    geplant: ['Schluss-, Prozent-, Zeit- und Winkelrechnung', 'Grundrechnen, Brüche, Potenzen, Wurzeln', 'Diagramme und Funktionen'],
+    wissen: [...WISSEN_MATHE, ...W_LA, ...W_PY, ...W_WF, ...W_FL, ...W_VO],
   },
   {
     id: 'elektro',
