@@ -35,18 +35,18 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 | P9 | Mathe: Schluss-, Prozent-, Zeit- und Winkelrechnung, Koordinaten | RB S. 19–23; Prüfung QN Koordinaten, Zeit- und Winkelberechnungen | `mathe/allgemein` | P1 | in Arbeit (09.12., 16:00) |
 | P10 | Neues Kapitel «Ansichten und Schnitte»: Projektionsmethoden, Ansichten, Schnittarten, Schraffuren | TB S. 70–76, NA S. 45–54 | `zeichnung/ansichten` | – | Prüfung (05.12.): 36 Aufgaben av1–av36, 9 Formeln, 12 Begriffe; Ansichten und Schnitte aus einem Körpermodell gerechnet (fluchten, verdeckt/sichtbar im Test geprüft); offene Fragen «Elias fragen» in VERBESSERUNGEN |
 | P11 | Abgleich Messen und Prüfen: Grundbegriffe, Messabweichungen, Prüfmittel, Koordinatenmessgerät | FK S. 13–42 | `zeichnung/messen` | – | Prüfung (05.12.) – 26 neue Aufgaben (mg1–3, ma1–6, ml1–3, mn1–5, ms7, mu5–6, mw1–3, mk1–2, mr4), 39 total, 9 Karten; mr1/mr2/Endmass 2,5 korrigiert, Begriffe wie FK (Skw, Unterschiedsmessung, Bezugstemperatur); Aufgabenbank `fachkunde-metall/messen-pruefen.json` (25 Einträge) |
-| P12 | Abgleich Toleranzen und Passungen: ISO-Toleranzsystem, Passungsauswahl, Allgemeintoleranzen | NA S. 95–125, FK S. 47–54, TB S. 81–82 | `zeichnung/passungen` | – | offen |
+| P12 | Abgleich Toleranzen und Passungen: ISO-Toleranzsystem, Passungsauswahl, Allgemeintoleranzen | NA S. 95–125, FK S. 47–54, TB S. 81–82 | `zeichnung/passungen` | – | in Arbeit (10.12., 22:05) |
 | P13 | Abgleich Physik-Formelkarten: Bewegungen, Kräfte, Drehmoment, Arbeit, einfache Maschinen, Leistung, Reibung (Formelzeichen und Namen wie TB) | TB S. 30–38 | `physik/` (nur bestehende Kapitel) | – | Prüfung (05.12.): Formelkarten von 11 Kapiteln mit TB-Namen und -Zeichen, 39 neue Aufgaben (davon 21 TB-Beispiele), Buchwerte im Test `physik-tb-buch.test.ts`, Aufgabenbank `rechenbuch-metall/beschleunigte-bewegungen.json`; 5 Punkte in VERBESSERUNGEN (3 «Elias fragen») |
 | P14 | Abgleich Festigkeitslehre: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion, Sicherheit | TB S. 41–49 | `werkstoff/festigkeit`, `werkstoff/beanspruchung` | – | Prüfung (05.12.): 18 neue Aufgaben f23–f40 (Vordimensionierung, Guss, Biegung, Torsion), 4 neue b21–b24, Formelzeichen wie TB, Bilder 390 px, Buchtest `festigkeit-buch.test.ts`, Aufgabenbank `festigkeitslehre.json` (41 Aufgaben RB S. 121–129) |
-| P15 | Abgleich Elektro: Ohmsches Gesetz, Leiterwiderstand, Stromdichte, Schaltungen, Leistung | TB S. 53–56 | `elektro/` | – | offen |
-| P16 | Abgleich Oberflächen: Rauheit, Kenngrössen, Angaben in Zeichnungen | NA S. 87–94, FK S. 43–46, TB S. 98 nicht lesbar | `zeichnung/oberflaeche` | – | offen |
-| P17 | Mathe: Längen, Teilung, Kreisumfang, gestreckte Länge | RB S. 44–47, TB S. 20–21 | `mathe/laengen` | P1 | offen |
+| P15 | Abgleich Elektro: Ohmsches Gesetz, Leiterwiderstand, Stromdichte, Schaltungen, Leistung | TB S. 53–56 | `elektro/` | – | in Arbeit (10.12., 22:05) |
+| P16 | Abgleich Oberflächen: Rauheit, Kenngrössen, Angaben in Zeichnungen | NA S. 87–94, FK S. 43–46, TB S. 98 nicht lesbar | `zeichnung/oberflaeche` | – | in Arbeit (10.12., 22:05) |
+| P17 | Mathe: Längen, Teilung, Kreisumfang, gestreckte Länge | RB S. 44–47, TB S. 20–21 | `mathe/laengen` | P1 | in Arbeit (10.12., 22:05) |
 | P18 | Abgleich Bemassung: Masslinien, Bemassungsregeln, Massarten, Zeichnungsvereinfachung | NA S. 55–81, TB S. 77–84 | `zeichnung/bemassung` | A7 (PLAN.md) | offen |
 | P19 | Abgleich ISO GPS und Form- und Lageprüfung | NA S. 31–38, FK S. 55–69 | `zeichnung/gps-grundsaetze`, `zeichnung/geometrische-tolerierung` | – | offen |
 | P20 | Abgleich Gewinde darstellen und bemassen | NA S. 82–84 | `zeichnung/gewinde` | – | offen |
 | P21 | Mathe: Grundrechnen, Brüche, Potenzen, Wurzeln, Zahlensysteme | RB S. 9–18 | `mathe/grundrechnen` | P1 | offen |
-| P22 | Neues Kapitel «Druck und Hydraulik» (5. Sem.): Druck, Kolbenkraft, hydraulische Presse, Durchfluss | TB S. 39–40 | `physik/druck` | – | offen |
-| P23 | Neues Kapitel «Wärme» (5. Sem.): Längenänderung, Wärmemenge, Schwindung | TB S. 51–52 | `physik/waerme` | – | offen |
+| P22 | Neues Kapitel «Druck und Hydraulik» (5. Sem.): Druck, Kolbenkraft, hydraulische Presse, Durchfluss | TB S. 39–40 | `physik/druck` | – | in Arbeit (10.12., 22:05) |
+| P23 | Neues Kapitel «Wärme» (5. Sem.): Längenänderung, Wärmemenge, Schwindung | TB S. 51–52 | `physik/waerme` | – | in Arbeit (10.12., 22:05) |
 | P24 | Neues Kapitel «Qualitätsmanagement» (Wissen und Begriffe, wenig Rechnen) | FK S. 72–92 | `zeichnung/qualitaet` | – | offen |
 | P25 | Mathe: Diagramme und Funktionen | RB S. 61–62, TB S. 58–59 | `mathe/diagramme` | P1 | offen |
 
