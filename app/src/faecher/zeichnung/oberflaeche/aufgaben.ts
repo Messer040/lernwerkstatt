@@ -3,10 +3,16 @@
 import { task, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
-import { bolzen, grundsymbole, halter, nKlassen, profil, rillen, symbolLesen, vierSymbole } from './bilder';
+import { bolzen, cutoff, grundsymbole, gussteil, halter, nKlassen, profil, raRechteck, rillen, ringsum, symbolLesen, vierSymbole, zpZv } from './bilder';
 
 const o5 = (n = 8) => [...Array(n)].map(() => mische(5));
 const NRA = [0.025, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 6.3, 12.5, 25, 50];
+const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+/** Einzelmessstrecke Lr = Grenzwellenlänge λc in mm nach dem Ra-Wert (Auszug, wie Bild cutoff).
+ *  Buchprobe NA Tab. 93/1: Ra 3,2 → Lr 2,5 mm, Ln 12,5 mm; Ra 50 → Lr 8 mm, Ln 40 mm. Regelwert NA 2.8.2.1.2: Ra 0,4 → Lr 0,8 mm, Ln 4 mm.
+ *  FK S. 46: Ra 1,5 µm gehört zu λc 0,8 mm (Bereich 0,1 bis 2 µm). */
+export const lrVonRa = (ra: number) => (ra <= 0.1 ? 0.25 : ra <= 2 ? 0.8 : ra <= 10 ? 2.5 : 8);
+const LR_TXT = (lr: number) => fmt(lr, 2);
 
 export const AUFGABEN: Task[] = [
   task({
@@ -19,10 +25,10 @@ export const AUFGABEN: Task[] = [
       wahl('b) Symbol 2 (mit Kreis)', p.o[1], 'spanende Bearbeitung verboten', [['spanende Bearbeitung vorgeschrieben', 'Das wäre der Querstrich. Der Kreis heisst: Anlieferungszustand oder spanlos (walzen, ziehen, pressen).'], ['Herstellverfahren freigestellt', 'Freigestellt ist das offene Grundsymbol.']]),
       wahl('c) Symbol 3 (offen)', p.o[2], 'Herstellverfahren freigestellt', [['spanende Bearbeitung vorgeschrieben', 'Dafür fehlt der Querstrich.'], ['Oberfläche muss poliert sein', 'Ein Verfahren stünde als Text über der Linie.']]),
       wahl('d) Welches Verfahren passt zu Symbol 2?', p.o[3], 'Walzen', [['Fräsen', 'Fräsen ist spanend.'], ['Schleifen', 'Schleifen ist spanend.']]),
-      wahl('e) Ein Blechteil wird gestanzt. Welches Symbol?', p.o[4], 'keines oder das offene Grundsymbol', [['das Symbol mit Querstrich', 'Stanzen ist kein Spanen. Blechteile bekommen meist kein Symbol.'], ['das Symbol mit Kreis', 'Der Kreis verbietet spanende Bearbeitung, das ist hier nicht gemeint.']]),
+      wahl('e) Ein Blechteil bleibt, wie das Blech geliefert wird. Welches Symbol?', p.o[4], 'das Symbol mit Kreis', [['das Symbol mit Querstrich', 'Der Querstrich verlangt Materialabtrag. Das Blech bleibt aber im Anlieferungszustand.'], ['das offene Grundsymbol', 'Offen heisst: Verfahren frei. Hier ist Materialabtrag aber unzulässig.']]),
     ],
     tipps: () => ['Querstrich = Material wird weggenommen.', 'Kreis = Fläche bleibt, wie sie geliefert wird (oder spanlos).', 'Offen = egal wie.'],
-    loesung: () => ['1: spanend vorgeschrieben. 2: spanend verboten (spanlos, Anlieferungszustand). 3: Verfahren freigestellt.', 'Walzen, ziehen, pressen sind spanlos. Blechteile bekommen in der Regel kein Symbol.'],
+    loesung: () => ['1: spanend vorgeschrieben. 2: spanend verboten (spanlos, Anlieferungszustand). 3: Verfahren freigestellt.', 'Walzen, ziehen, pressen sind spanlos. Guss-, Walz-, Schmiede- und Blechteile im Anlieferungszustand bekommen den Kreis.'],
   }),
 
   task({
@@ -64,18 +70,19 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'ob4', karte: 'symbole', stufe: 2, familie: 'bild', title: 'Wo steht was am Symbol?', src: 'alt k11d',
+    id: 'ob4', karte: 'symbole', stufe: 2, familie: 'bild', title: 'Wo steht was am Symbol? (Positionen a–e)', src: 'alt k11d, NA 2.8.2',
     gen: () => ({ o: o5() }),
     draw: () => symbolLesen(),
-    text: () => 'Lies das vollständige Oberflächensymbol. Die Buchstaben A–D zeigen die Positionen.',
+    text: () => 'Lies das vollständige Oberflächensymbol. Die Buchstaben a–e zeigen die Positionen wie im Normen-Auszug.',
     asks: (p) => [
-      wahl('a) Die Zahl 0,25 links (A) ist …', p.o[0], 'die Bearbeitungszugabe in mm', [['der Ra-Wert in µm', 'Der Ra-Wert steht unter der langen Linie (C).'], ['die Rillentiefe in mm', 'Eine Rillentiefe gibt man nicht so an.']]),
-      wahl('b) Das Zeichen ⊥ unten (B) ist …', p.o[1], 'die Rillenrichtung', [['eine Rechtwinkligkeit', 'Das wäre ein Toleranzrahmen. Am Oberflächensymbol ist es die Rillenrichtung.'], ['die geforderte Härte', 'Härte steht nicht im Oberflächensymbol.']]),
-      { k: 'c) Ra-Wert (C)', unit: 'µm', v: 2.5, tol: 0.001 },
-      wahl('d) «gefräst» über der Linie (D) ist …', p.o[2], 'das Fertigungsverfahren', [['der Werkstoff', 'Der Werkstoff steht im Schriftfeld.'], ['eine Wärmebehandlung', 'Möglich wäre auch eine Behandlung, hier steht aber ein Verfahren.']]),
+      { k: 'a) Zahlenwert der Kenngrösse an Position a', unit: 'µm', v: 3.2, tol: 0.001 },
+      wahl('b) «Rz 16» an Position b ist …', p.o[0], 'eine zweite Oberflächenkenngrösse', [['der Mindestwert für den Ra-Wert', 'Ein Mindestwert hätte dieselbe Kenngrösse Ra. Hier steht Rz: eine zweite Kenngrösse.'], ['die Bearbeitungszugabe in µm', 'Die Zugabe steht links (Position e) und in mm.']]),
+      wahl('c) «gefräst» an Position c ist …', p.o[1], 'das Fertigungsverfahren', [['der Werkstoff des Teils', 'Der Werkstoff steht im Schriftfeld.'], ['das Prüfverfahren', 'Position c: Fertigungsverfahren, Behandlung oder Beschichtung.']]),
+      wahl('d) Das Zeichen ⊥ an Position d ist …', p.o[2], 'die Richtung der Oberflächenrillen', [['eine Toleranz für Rechtwinkligkeit', 'Das wäre ein Toleranzrahmen. Am Oberflächensymbol ist es die Rillenrichtung.'], ['die Lage der Bezugsfläche', 'Bezüge stehen im Toleranzrahmen, nicht am Oberflächensymbol.']]),
+      wahl('e) Die Zahl 0,25 an Position e ist …', p.o[3], 'die Bearbeitungszugabe in mm', [['der Ra-Wert in Mikrometer', 'Der Ra-Wert steht an Position a, unter der waagrechten Linie.'], ['die Rillentiefe in mm', 'Eine Rillentiefe gibt man nicht so an.']]),
     ],
-    tipps: () => ['Links neben dem Symbol: Zugabe. Unten rechts: Rillenrichtung.', 'Unter der langen Linie: Kennwert wie Ra.', 'Über der langen Linie: Verfahren oder Behandlung.'],
-    loesung: () => ['A: Bearbeitungszugabe 0,25 mm. B: Rillenrichtung ⊥. C: Ra 2,5 µm. D: Verfahren «gefräst».'],
+    tipps: () => ['a: erste Kenngrösse mit Zahlenwert, b: zweite Kenngrösse (darunter).', 'c: über der Linie (Verfahren, Behandlung, Beschichtung). d: unten rechts (Rillen).', 'e: links (Bearbeitungszugabe in mm).'],
+    loesung: () => ['a: Ra 3,2 µm. b: zweite Kenngrösse Rz 16 µm. c: Verfahren «gefräst». d: Rillenrichtung ⊥. e: Bearbeitungszugabe 0,25 mm.', 'Zwischen Kurzzeichen und Zahl steht ein Leerzeichen: Ra 3,2.'],
   }),
 
   task({
@@ -84,13 +91,13 @@ export const AUFGABEN: Task[] = [
     draw: () => rillen(),
     text: () => 'Die Rillenrichtung sagt, wie die Bearbeitungsspuren zur Projektionsebene liegen.',
     asks: (p) => [
-      wahl('a) = bedeutet', p.o[0], 'parallel zur Projektionsebene', [['senkrecht zur Projektionsebene', 'Das ist ⊥.'], ['gekreuzt in zwei Richtungen', 'Das ist X.']]),
-      wahl('b) X bedeutet', p.o[1], 'gekreuzt in zwei Richtungen', [['radial zur Mitte', 'Das ist R.'], ['mehrere Richtungen', 'Das ist M.']]),
-      wahl('c) C bedeutet', p.o[2], 'etwa kreisförmig um die Mitte', [['parallel zur Projektionsebene', 'Das ist =.'], ['gekreuzt in zwei Richtungen', 'Das ist X.']]),
-      wahl('d) M bedeutet', p.o[3], 'mehrere Richtungen, ungeordnet', [['Mitte der Fläche', 'M steht für «multidirektional».'], ['Messfläche', 'M steht für mehrere Richtungen.']]),
+      wahl('a) = bedeutet', p.o[0], 'parallel zur Projektionsebene', [['rechtwinklig zur Projektionsebene', 'Das ist ⊥.'], ['gekreuzt in zwei schrägen Richtungen', 'Das ist X.']]),
+      wahl('b) X bedeutet', p.o[1], 'gekreuzt in zwei schrägen Richtungen', [['annähernd radial zur Mitte', 'Das ist R.'], ['mehrfache Richtungen', 'Das ist M.']]),
+      wahl('c) C bedeutet', p.o[2], 'annähernd zentrisch zur Mitte', [['annähernd radial zur Mitte', 'Das ist R: Rillen laufen wie Speichen zur Mitte.'], ['parallel zur Projektionsebene', 'Das ist =.']]),
+      wahl('d) M bedeutet', p.o[3], 'mehrfache Richtungen', [['Mitte der Fläche', 'M steht für mehrfache Richtungen (multidirektional).'], ['Messfläche', 'M steht für mehrfache Richtungen.']]),
     ],
     tipps: () => ['= und ⊥ beziehen sich auf die Projektionsebene.', 'X sieht man beim Honen, C beim Plandrehen.', 'M: Läppen, ohne Richtung.'],
-    loesung: () => ['= parallel, ⊥ senkrecht, X gekreuzt (Honen), M mehrere Richtungen (Läppen), C kreisförmig (Plandrehen, Dichtflächen), R radial.'],
+    loesung: () => ['= parallel, ⊥ rechtwinklig zur Projektionsebene, X gekreuzt in zwei schrägen Richtungen (Honen), M mehrfache Richtungen (Läppen), C annähernd zentrisch zur Mitte (Plandrehen, Dichtflächen), R annähernd radial zur Mitte.'],
   }),
 
   task({
@@ -111,20 +118,20 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ o: o5() }),
     text: () => 'Ohne besondere Anforderung erhalten einige Elemente kein Oberflächensymbol. Braucht das Element ein eigenes Symbol?',
     asks: (p) => [
-      wahl('a) Gewinde M8', p.o[0], 'nein, kein eigenes Symbol', [['ja, immer ein eigenes Symbol', 'Gewinde, Fasen, Senkungen und gebohrte Löcher fallen unter die Sammelangabe.']]),
-      wahl('b) Fase 1 × 45°', p.o[1], 'nein, kein eigenes Symbol', [['ja, immer ein eigenes Symbol', 'Fasen und Kantenbruch bekommen kein Symbol.']]),
+      wahl('a) Gewinde M8', p.o[0], 'nein, kein eigenes Symbol', [['ja, immer ein eigenes Symbol', 'Gewinde, nur gebohrte oder gestanzte Löcher und Senkungen für Schrauben bekommen kein Symbol.']]),
+      wahl('b) Senkung für eine Zylinderschraube', p.o[1], 'nein, kein eigenes Symbol', [['ja, immer ein eigenes Symbol', 'Anfräsungen und Senkungen für Schrauben bekommen kein Symbol.']]),
       wahl('c) Lagersitz ⌀30 k6', p.o[2], 'ja, immer ein eigenes Symbol', [['nein, kein eigenes Symbol', 'Ein Lagersitz ist eine Funktionsfläche. Er braucht immer eine Angabe (z. B. Ra 0,8).']]),
       wahl('d) Wie müssen Symbole lesbar sein?', p.o[3], 'von unten oder von rechts', [['nur von oben', 'Wie Masszahlen: von unten oder von rechts.'], ['beliebig gedreht', 'Nein, die Regel gilt wie bei Masszahlen.']]),
     ],
     tipps: () => ['Was keine Funktion hat, fällt unter die Sammelangabe.', 'Funktionsflächen (Passungen, Lagersitze) brauchen eine eigene Angabe.', 'Lesbar wie Masszahlen.'],
-    loesung: () => ['Kein Symbol: Gewinde, Fasen, Senkungen, Kantenbruch, gebohrte Löcher.', 'Eigenes Symbol: Funktionsflächen wie der Lagersitz.', 'Lesbar von unten oder von rechts. Die Spitze zeigt von aussen auf die Fläche oder Masshilfslinie.'],
+    loesung: () => ['Kein Symbol (ohne besondere Anforderung): Gewinde, Löcher nur gebohrt oder gestanzt, Anfräsungen und Senkungen für Schrauben, Kantenbruch an Gussteilen, Kantenangaben mit Kantensymbol.', 'Eigenes Symbol: Funktionsflächen wie der Lagersitz.', 'Lesbar von unten oder von rechts. Die Spitze zeigt von aussen auf die Fläche oder Masshilfslinie.'],
   }),
 
   task({
     id: 'ob8', karte: 'regeln', stufe: 2, familie: 'bild', title: 'Bolzen: wahr oder falsch?', src: 'alt k11h',
     gen: () => ({ o: o5() }),
     draw: () => bolzen(),
-    text: () => 'Ein Bolzen aus blankgezogenem Rundstahl ⌀16 hat Gewinde M12 an beiden Enden. Die Sammelangabe ist Ra 12,5 (Ra 6,3). Die Stirnfläche hat Ra 6,3.',
+    text: () => 'Ein Bolzen aus Rundstahl wird rundum auf ⌀16 gedreht und hat Gewinde M12 an beiden Enden. Die Sammelangabe ist Ra 12,5 (Ra 6,3). Die Stirnfläche hat Ra 6,3.',
     asks: (p) => {
       const WF = ['wahr', 'falsch'];
       const wf = (k: string, r: 0 | 1, why: string) => ({ kind: 'choice' as const, k, opts: WF, a: r, why: WF.map((_, i) => (i === r ? undefined : why)) });
@@ -186,5 +193,224 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => ['Zuerst den Text lesen: Was bleibt roh, was wird gebohrt, was geschliffen?', 'Dann jede Nummer: Ort, Leserichtung, Art des Symbols.', 'Die Sammelangabe muss alle anderen Symbole der Zeichnung in Klammern nennen.'],
     loesung: () => ['1 richtig. 2 an der Mittellinie. 3 Bohrung ohne Symbol. 4 richtig. 5 auf dem Kopf. 6 spanend statt Anlieferungszustand (und Spitze von innen). 7 Kreis-Symbol fehlt in der Klammer.'],
+  }),
+
+  // ---- Abgleich P16 (10.12.2026): Normen-Auszug 2.8 (S. 87–94) und Fachkunde 1.4 (S. 43–46) ----
+
+  task({
+    id: 'ob12', karte: 'kenngroessen', stufe: 2, familie: 'rechnen', title: 'Rz aus Zp und Zv (fünf Einzelmessstrecken)', src: 'NA 2.8.2.1.1, FK 1.4.2',
+    gen: () => {
+      const zp = [...Array(5)].map(() => pick([3, 4, 5, 6, 7, 8]));
+      const zv = [...Array(5)].map(() => pick([3, 4, 5, 6, 7, 8, 9]));
+      return { zp, zv };
+    },
+    draw: (p) => zpZv(p.zp, p.zv),
+    text: (p) => `Geg.: Fünf Einzelmessstrecken Lr. Höchste Profilspitze Zp und tiefstes Profiltal Zv, je ab der Mittellinie in µm: ${p.zp.map((v, i) => `Lr ${i + 1}: Zp = ${v}, Zv = ${p.zv[i]}`).join('; ')}.<br>Ges.: a) Rz1 der ersten Einzelmessstrecke, b) Rz für die Zeichnung, c) Rmax.`,
+    asks: (p) => {
+      const rz = p.zp.map((v, i) => v + p.zv[i]);
+      return [
+        { k: 'a) Rz1', unit: 'µm', v: rz[0], d: 0 },
+        { k: 'b) Rz', unit: 'µm', v: sum(rz) / 5, d: 1 },
+        { k: 'c) Rmax', unit: 'µm', v: Math.max(...rz), d: 0 },
+      ];
+    },
+    fehler: (p) => {
+      const rz = p.zp.map((v, i) => v + p.zv[i]);
+      return [
+        { ask: 0, v: p.zp[0], msg: 'Das ist nur die Spitze Zp. Rz1 = Zp + Zv: Spitze und Tal zusammen.' },
+        { ask: 1, v: sum(rz), msg: 'Das ist die Summe. Rz ist der Mittelwert: Summe : 5.' },
+        { ask: 1, v: sum(p.zp) / 5, msg: 'Nur die Spitzen gemittelt. Zu jeder Strecke gehört Zp + Zv.' },
+        { ask: 2, v: Math.max(...p.zp), msg: 'Das ist die höchste Spitze. Rmax ist das grösste Rz einer Einzelmessstrecke.' },
+      ];
+    },
+    tipps: () => ['Pro Einzelmessstrecke: Rzi = Zp + Zv (höchste Spitze plus tiefstes Tal).', 'Rz in der Zeichnung = Mittelwert der fünf Einzelwerte.', 'Rmax = grösstes der fünf Rzi.'],
+    loesung: (p) => {
+      const rz = p.zp.map((v, i) => v + p.zv[i]);
+      return [
+        'Formel ohne Zahlen: Rzi = Zp + Zv · Rz = (Rz1 + Rz2 + Rz3 + Rz4 + Rz5) : 5',
+        `Rz1 = Zp + Zv = ${p.zp[0]} + ${p.zv[0]} = <b>${rz[0]} µm</b>`,
+        `Rz2 … Rz5 = ${rz.slice(1).join(', ')} µm`,
+        `Rz = (${rz.join(' + ')}) : 5 = ${sum(rz)} : 5 = <b>${fmt(sum(rz) / 5, 1)} µm</b>`,
+        `Rmax = grösstes Rzi = <b>${Math.max(...rz)} µm</b>`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'ob13', karte: 'kenngroessen', stufe: 1, familie: 'rechnen', title: 'Ra aus fünf Einzelmessstrecken', src: 'NA 2.8.2.1.1, FK 1.4.2',
+    gen: () => ({ r: [...Array(5)].map(() => pick([10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) / 10), o: o5() }),
+    draw: () => raRechteck(),
+    text: (p) => `Geg.: Ein Tastschnittgerät liefert für fünf Einzelmessstrecken Ra1 bis Ra5 = ${p.r.map((v: number) => fmt(v, 1)).join('; ')} µm.<br>Ges.: a) Ra für die Zeichnung, b) Bedeutung von Ra.`,
+    asks: (p) => [
+      { k: 'a) Ra', unit: 'µm', v: sum(p.r) / 5, d: 2 },
+      wahl('b) Ra ist die Höhe eines Rechtecks über Lr, das …', p.o[0], 'gleich viel Fläche hat wie das Profil', [['gleich hoch ist wie die höchste Spitze', 'Das wäre Zp. Ra mittelt alle Abweichungen.'], ['gleich lang ist wie die Gesamtmessstrecke', 'Das Rechteck ist so lang wie die Einzelmessstrecke Lr.']]),
+    ],
+    fehler: (p) => [
+      { ask: 0, v: sum(p.r), msg: 'Das ist die Summe. Ra = (Ra1 + … + Ra5) : 5.' },
+      { ask: 0, v: Math.max(...p.r), msg: 'Das ist der grösste Einzelwert. In der Zeichnung gilt der Mittelwert.' },
+    ],
+    tipps: () => ['Die Zeichnungsangabe bezieht sich auf den Mittelwert aller Einzelmessstrecken.', 'Ra = (Ra1 + Ra2 + Ra3 + Ra4 + Ra5) : 5', 'Flächen über und unter der Mittellinie zusammen = Rechteck Ra × Lr.'],
+    loesung: (p) => [
+      'Formel ohne Zahlen: Ra = (Ra1 + Ra2 + Ra3 + Ra4 + Ra5) : 5',
+      `a) Ra = (${p.r.map((v: number) => fmt(v, 1)).join(' + ')}) : 5 = ${fmt(sum(p.r), 1)} : 5 = <b>${fmt(sum(p.r) / 5, 2)} µm</b>`,
+      'b) Ra ist der arithmetische Mittelwert der Abweichungen von der Mittellinie: ein Rechteck Ra × Lr hat gleich viel Fläche wie alle Profilflächen.',
+    ],
+  }),
+
+  task({
+    id: 'ob14', karte: 'messen', stufe: 2, familie: 'rechnen', title: 'Einzel- und Gesamtmessstrecke', src: 'NA 2.8.2.1.2, Tab. 93/1, FK 1.4.3',
+    gen: () => ({ ra: pick([0.05, 0.4, 0.8, 1.6, 3.2, 6.3, 12.5, 25, 50]), n: pick([5, 5, 3, 1]) }),
+    draw: () => cutoff(),
+    text: (p) => `Geg.: Zeichnungsangabe <b>${p.n === 5 ? 'Ra' : `Ra${p.n}`} ${fmt(p.ra)}</b> (Regel-Übertragungscharakteristik). ${p.n === 5 ? 'Am Kurzzeichen steht keine Zahl.' : `Die Zahl ${p.n} am Kurzzeichen ist die Anzahl Einzelmessstrecken.`}<br>Ges.: a) Einzelmessstrecke Lr, b) Gesamtmessstrecke Ln.`,
+    asks: (p) => [
+      { k: 'a) Lr', unit: 'mm', v: lrVonRa(p.ra), d: 2 },
+      { k: 'b) Ln', unit: 'mm', v: p.n * lrVonRa(p.ra), d: 2 },
+    ],
+    fehler: (p) => {
+      const lr = lrVonRa(p.ra);
+      const f: { ask: number; v: number; msg: string }[] = [];
+      if (p.n !== 5) f.push({ ask: 1, v: 5 * lr, msg: `Fünf Strecken gelten nur ohne Zahl am Kurzzeichen. Hier steht Ra${p.n}: ${p.n} Strecken.` });
+      if (p.n !== 1) f.push({ ask: 1, v: lr, msg: `Das ist eine Einzelmessstrecke. Ln = ${p.n} × Lr.` });
+      return f;
+    },
+    tipps: () => ['Lr aus der Tabelle: Zeile mit dem Ra-Wert suchen.', 'Ohne Zahl am Kurzzeichen: 5 Einzelmessstrecken. «Ra3» heisst 3 Strecken.', 'Ln = Anzahl × Lr.'],
+    loesung: (p) => {
+      const lr = lrVonRa(p.ra);
+      return [
+        'Formel ohne Zahlen: Ln = n × Lr',
+        `a) Ra ${fmt(p.ra)} µm liegt in der Zeile «${p.ra <= 0.1 ? 'über 0,02 bis 0,1' : p.ra <= 2 ? 'über 0,1 bis 2' : p.ra <= 10 ? 'über 2 bis 10' : 'über 10 bis 80'}» → Lr = λc = <b>${LR_TXT(lr)} mm</b>`,
+        `b) Ln = ${p.n} × ${LR_TXT(lr)} mm = <b>${LR_TXT(p.n * lr)} mm</b>`,
+        'Beispiel Normen-Auszug: Ra 3,2 → Lr = 2,5 mm, Ln = 5 × 2,5 = 12,5 mm.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'ob15', karte: 'messen', stufe: 2, familie: 'rechnen', title: '16%-Regel: Ist die Fläche gut?', src: 'NA 2.8.2.1.2, FK 1.4.3',
+    gen: () => ({ n: pick([10, 12, 20, 25]), k: pick([1, 2, 3, 4]), ra: pick([0.8, 1.6, 3.2, 6.3]), o: o5() }),
+    text: (p) => `Geg.: Zeichnung: Ra ${fmt(p.ra)}. Die Prüferin misst ${p.n} Werte. ${p.k} davon liegen über Ra ${fmt(p.ra)} µm.<br>Ges.: a) Anteil der Werte über dem Grenzwert, b) Urteil nach der 16%-Regel, c) Urteil mit max-Regel, d) Grenze für den ersten Messwert.`,
+    asks: (p) => {
+      const ant = (p.k / p.n) * 100, gut = ant <= 16 + 1e-9;
+      return [
+        { k: 'a) Anteil über dem Grenzwert', unit: '%', v: ant, d: 1 },
+        wahl('b) Nach der 16%-Regel ist die Fläche …', p.o[0], gut ? 'gut, der Anteil ist höchstens 16 %' : 'Ausschuss, der Anteil ist über 16 %', [[gut ? 'Ausschuss, der Anteil ist über 16 %' : 'gut, der Anteil ist höchstens 16 %', gut ? `${fmt(ant, 1)} % ist nicht mehr als 16 %. Die Fläche ist gut.` : `${fmt(ant, 1)} % ist mehr als 16 %.`]]),
+        wahl('c) Mit dem Zusatz «max» (max-Regel) ist die Fläche …', p.o[1], 'Ausschuss, kein Wert darf darüber', [['gut, wie bei der 16%-Regel', 'Bei «max» darf kein einziger Messwert über dem Grenzwert liegen.'], ['gut, wenn der Mittelwert passt', 'Bei «max» zählt jeder einzelne Messwert.']]),
+        { k: 'd) Erster Messwert höchstens (70 %)', unit: 'µm', v: 0.7 * p.ra, d: 2 },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: p.k / p.n, msg: 'Als Dezimalzahl. In Prozent: mal 100.' },
+      { ask: 3, v: 0.3 * p.ra, msg: '70 % vom Grenzwert, nicht 30 %.' },
+    ],
+    tipps: () => ['Anteil = Anzahl über Grenzwert : Anzahl Messwerte × 100 %.', '16%-Regel (Regelfall): gut, wenn nicht mehr als 16 % der Werte über dem Grenzwert liegen. Genau 16 % ist noch gut.', 'max-Regel: kein Wert darf darüber. Fachkunde: Liegt der erste Messwert unter 70 % des Grenzwerts, gilt er als eingehalten.'],
+    loesung: (p) => {
+      const ant = (p.k / p.n) * 100;
+      return [
+        'Formel ohne Zahlen: Anteil = Anzahl darüber : Anzahl Messwerte × 100 % · Grenze erster Wert = 0,7 × Ra',
+        `a) ${p.k} : ${p.n} × 100 % = <b>${fmt(ant, 1)} %</b>`,
+        `b) ${ant <= 16 + 1e-9 ? `${fmt(ant, 1)} % ≤ 16 % → <b>gut</b>` : `${fmt(ant, 1)} % > 16 % → <b>Ausschuss</b>`}`,
+        'c) max-Regel: Schon ein Wert darüber ist zu viel → <b>Ausschuss</b>.',
+        `d) 0,7 × ${fmt(p.ra)} µm = <b>${fmt(0.7 * p.ra, 2)} µm</b>`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'ob16', karte: 'symbole', stufe: 2, familie: 'bild', title: 'Kreis an der Ecke: rund um die Kontur', src: 'NA 2.8.1.4',
+    gen: () => ({ o: o5() }),
+    draw: () => ringsum(),
+    text: () => 'Ein Profilstab (Ansicht von vorn). Das Symbol hat einen kleinen Kreis an der Ecke zwischen Schenkel und waagrechter Linie.',
+    asks: (p) => [
+      wahl('a) Der Kreis an der Ecke bedeutet …', p.o[0], 'gleiche Anforderung rund um die Kontur', [['Materialabtrag ist unzulässig', 'Das ist der Kreis im Dreieck des Symbols, nicht an der Ecke.'], ['die Fläche wird rund geschliffen', 'Der Kreis sagt nichts über eine Rundung.']]),
+      { k: 'b) Für wie viele Flächen gilt Ra 3,2?', unit: 'Flächen', v: 6, d: 0 },
+      wahl('c) Gilt die Angabe auch für Vorder- und Rückseite?', p.o[1], 'nein, nur für die Flächen der Kontur', [['ja, für alle Flächen des Teils', 'Vorder- und Rückseite liegen nicht auf der gezeichneten Kontur.'], ['nein, nur für die Fläche beim Pfeil', 'Ohne Kreis wäre es nur diese Fläche. Der Kreis gilt rundum.']]),
+    ],
+    fehler: () => [{ ask: 1, v: 1, msg: 'Ohne Kreis wäre es nur die Fläche beim Pfeil. Der Kreis gilt für alle Flächen der Kontur.' }, { ask: 1, v: 8, msg: 'Vorder- und Rückseite zählen nicht. Nur die 6 Flächen der Kontur.' }],
+    tipps: () => ['Kreis im Dreieck = Materialabtrag unzulässig. Kreis an der Ecke = rundum.', 'Zähle die Linien der Kontur: jede Linie ist eine Fläche.', 'Die Fläche vorne (Zeichenebene) und hinten gehört nicht zur Kontur.'],
+    loesung: () => ['Formel ohne Zahlen: Anzahl Flächen = Anzahl Linien der Kontur', 'a) Gleiche Oberfläche für alle Flächen rund um die gezeichnete Kontur.', 'b) Die Kontur hat 6 Linien → <b>6 Flächen</b> (1 bis 6).', 'c) Vorder- und Rückseite sind nicht betroffen.'],
+  }),
+
+  task({
+    id: 'ob17', karte: 'regeln', stufe: 2, familie: 'rechnen', title: 'Gussteil: Bearbeitungszugabe', src: 'NA 2.8.2.4',
+    gen: () => ({ h: pick([40, 50, 60, 80]), z: pick([2, 3, 4]), o: o5() }),
+    draw: (p) => gussteil(p.h, String(p.z)),
+    text: (p) => `Geg.: Gussteil, Höhe fertig bearbeitet ${p.h} mm. Ober- und Unterseite haben das Symbol mit Bearbeitungszugabe ${p.z} (Position e).<br>Ges.: a) Höhe des Rohteils, b) Einheit der Zugabe, c) wann man die Zugabe angibt.`,
+    asks: (p) => [
+      { k: 'a) Höhe Rohteil', unit: 'mm', v: p.h + 2 * p.z, d: 0 },
+      wahl('b) Die Zugabe steht …', p.o[0], 'in mm, wie die Masse', [['in µm, wie der Ra-Wert', 'Die Zugabe ist ein Mass: in mm wie die Bemassung.'], ['in Prozent des Masses', 'Die Zugabe ist ein Mass in mm.']]),
+      wahl('c) Man gibt die Zugabe an, …', p.o[1], 'wenn mehrere Fertigungsstufen gezeigt sind', [['bei jeder spanend bearbeiteten Fläche', 'Nur nötig, wenn z. B. Roh- und Fertigteil in derselben Zeichnung stehen (Guss, Schmiedestück).'], ['nur bei Flächen feiner als Ra 1,6', 'Die Zugabe hängt nicht vom Ra-Wert ab.']]),
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.h + p.z, msg: 'Zugabe nur einmal gerechnet. Ober- und Unterseite haben je eine Zugabe.' },
+      { ask: 0, v: p.h - 2 * p.z, msg: 'Die Zugabe kommt dazu: Das Rohteil ist grösser als das Fertigteil.' },
+    ],
+    tipps: () => ['Die Zugabe e wird weggespant. Das Rohteil ist also grösser.', 'Jede bearbeitete Fläche hat ihre eigene Zugabe.', `Rohmass = Fertigmass + 2 × Zugabe.`],
+    loesung: (p) => ['Formel ohne Zahlen: Rohmass = Fertigmass + 2 × Zugabe', `a) ${p.h} + 2 × ${p.z} = <b>${p.h + 2 * p.z} mm</b>`, 'b) In mm, wie die Bemassung.', 'c) Nur wenn mehrere Fertigungsstufen in derselben Zeichnung stehen, z. B. bei Guss- oder Schmiedeteilen.'],
+  }),
+
+  task({
+    id: 'ob18', karte: 'regeln', stufe: 2, familie: 'begruenden', title: 'Regeln zum Eintragen', src: 'NA 2.8.3',
+    gen: () => ({ o: o5() }),
+    text: () => 'Du zeichnest eine Welle mit mehreren bearbeiteten Flächen. Welche Regel gilt?',
+    asks: (p) => [
+      wahl('a) Wo darf das Symbol stehen, wenn keine Verwechslung möglich ist?', p.o[0], 'auf der Masslinie oder dem Toleranzrahmen', [['auf der Mittellinie der Welle', 'Nie an Mittellinien. Das Symbol zeigt auf eine Fläche.'], ['in der Schraffur der Schnittfläche', 'Das Symbol zeigt von aussen auf die Fläche oder ihre Verlängerung.']]),
+      wahl('b) Wie oft trägt man das Symbol für eine Fläche ein?', p.o[1], 'einmal, wo die Fläche bemasst ist', [['in jeder Ansicht, wo sie sichtbar ist', 'Wie bei Massen: jede Fläche nur einmal.'], ['zweimal, in zwei verschiedenen Ansichten', 'Wie bei Massen: jede Fläche nur einmal.'], ['einmal, immer in der Seitenansicht', 'Nach Möglichkeit dort, wo die Fläche bemasst ist.']]),
+      wahl('c) Die gleiche lange Angabe kommt an vier Flächen vor. Was ist erlaubt?', p.o[2], 'Symbol mit Kleinbuchstaben, Erklärung daneben', [['nur den Ra-Wert ohne Symbol schreiben', 'Ein Ra-Wert steht immer zusammen mit einem Symbol.'], ['gar nichts, die Sammelangabe genügt', 'Die Sammelangabe gilt nur für die übrigen Flächen.']]),
+      wahl('d) Die Fläche wird verchromt. Wann gilt die Angabe Ra 0,8?', p.o[3], 'nach dem Beschichten', [['vor dem Beschichten', 'Wenn nicht anders festgelegt, gilt die Angabe nach Materialabtrag oder Beschichtung.'], ['vor und nach dem Beschichten', 'Beides geht nur mit einer besonderen Angabe für vorher und nachher.']]),
+      wahl('e) Wo steht die Sammelangabe für die übrigen Flächen?', p.o[4], 'beim Schriftfeld oder bei der Positionsnummer', [['in der Stückliste bei der Benennung', 'Sie steht in der Zeichnung beim Schriftfeld oder neben der Positionsnummer.'], ['an der grössten Fläche des Teils', 'Sie steht beim Schriftfeld oder neben der Positionsnummer.']]),
+    ],
+    tipps: () => ['Symbole wie Masse: jede Fläche einmal, von unten oder rechts lesbar.', 'Erlaubt sind: Fläche, Verlängerung, Bezugslinie mit Pfeil, Masslinie, Toleranzrahmen.', 'Kenngrösse nie ohne Symbol. Angaben gelten nach der Bearbeitung oder Beschichtung.'],
+    loesung: () => ['a) Masslinie oder Toleranzrahmen sind erlaubt, Mittellinien nie.', 'b) Einmal, möglichst in der Ansicht, in der die Fläche bemasst ist.', 'c) Abgekürzte Angabe mit Kleinbuchstaben, Bedeutung an anderer Stelle erklärt.', 'd) Nach der Beschichtung.', 'e) Beim Schriftfeld oder neben der Positionsnummer.'],
+  }),
+
+  task({
+    id: 'ob19', karte: 'kenngroessen', stufe: 3, familie: 'begruenden', title: 'Kerbe an der Welle: Ra oder Rz?', src: 'NA 2.8.2.1.2, FK 1.4.2, Prüfung Wellen',
+    gen: () => ({ o: o5() }),
+    draw: () => profil([5, 6, 5, 16, 6]),
+    text: () => 'Eine Welle hat am Absatz einen Radius. Sie läuft unter Wechselbiegung. Am Übergang ist ein Anriss entstanden. Das Profil zeigt einen tiefen Kratzer in Strecke 4.',
+    asks: (p) => [
+      wahl('a) Welche Kenngrösse empfiehlt der Normen-Auszug bei hoher Kerbanfälligkeit?', p.o[0], 'Rz', [['Ra', 'Ra mittelt alles. Ein einzelnes tiefes Tal fällt kaum auf.'], ['RSm', 'RSm ist die mittlere Rillenbreite, keine Tiefe.']]),
+      wahl('b) Warum?', p.o[1], 'Rz erfasst tiefe Täler, Ra mittelt sie weg', [['Rz ist immer kleiner als Ra', 'Rz ist meist mehrmals grösser als Ra.'], ['Rz gibt die Rillenrichtung an', 'Die Rillenrichtung steht an Position d.']]),
+      wahl('c) Zwei Profile (spitz und rund) haben gleiche Ra und Rz. Was folgt?', p.o[2], 'Ra und Rz zeigen die Profilform nicht', [['beide Flächen tragen gleich gut', 'Gleiche Werte, aber andere Form: Die runde Fläche trägt besser.'], ['eines der Profile ist falsch gemessen', 'Das ist möglich: Ra und Rz sind reine Senkrechtgrössen.']]),
+      wahl('d) Was hilft gegen den Anriss am Absatz?', p.o[3], 'feinere Oberfläche und grösserer Radius', [['rauere Oberfläche für besseren Halt', 'Riefen sind Kerben. Rau macht es schlimmer.'], ['kleinerer Radius am Übergang', 'Ein kleiner Radius erhöht die Kerbwirkung.']]),
+    ],
+    tipps: () => ['Kerbe = Spannungsspitze. Tiefe Riefen wirken wie Kerben.', 'Rz = Spitze + Tal pro Strecke, Ra = mittlere Abweichung.', 'Lehrer (Prüfung Wellen): Auch schlechte Oberflächenqualität fördert Anrisse.'],
+    loesung: () => ['a) Rz (Normen-Auszug: empfohlen bei hoher Kerbanfälligkeit, sonst Ra).', 'b) Rz reagiert auf tiefe Täler und Spitzen, Ra mittelt sie aus.', 'c) Ra und Rz sind reine Senkrechtgrössen und sagen nichts über die Form.', 'd) Feine Oberfläche (wenig Riefen) und grosser Übergangsradius senken die Kerbwirkung.'],
+  }),
+
+  task({
+    id: 'ob20', karte: 'messen', stufe: 2, familie: 'umgekehrt', title: 'Messen mit dem Tastschnittgerät', src: 'FK 1.4.3',
+    gen: () => ({ ra: pick([0.05, 0.08, 0.5, 1.5, 4, 6, 15, 30]), o: o5() }),
+    draw: () => cutoff(),
+    text: (p) => {
+      const lr = lrVonRa(p.ra), falsch = lr === 0.8 ? 2.5 : 0.8;
+      return `Geg.: Ein gedrehter Zapfen wird mit der Grenzwellenlänge λc = ${LR_TXT(falsch)} mm gemessen. Ergebnis Ra = ${fmt(p.ra)} µm. Das passt nicht zur Tabelle.<br>Ges.: a) richtige Grenzwellenlänge, b)–d) Regeln zum Messen.`;
+    },
+    asks: (p) => [
+      { k: 'a) richtige λc', unit: 'mm', v: lrVonRa(p.ra), d: 2 },
+      wahl('b) Tastrichtung beim gedrehten Zapfen', p.o[0], 'rechtwinklig zu den Rillen', [['parallel zu den Rillen', 'Längs der Rille sieht der Taster fast keine Rauheit.'], ['beliebig, das spielt keine Rolle', 'Beliebig nur bei wechselnder Rillenrichtung (Schleifen, Läppen).']]),
+      wahl('c) Wo misst man?', p.o[1], 'wo die schlechtesten Werte zu erwarten sind', [['wo die Fläche am glattesten aussieht', 'Gemessen wird dort, wo die höchste Rauheit erwartet wird.'], ['immer genau in der Mitte der Fläche', 'Gemessen wird dort, wo die höchste Rauheit erwartet wird.']]),
+      wahl('d) Vergleichsmuster sind nur brauchbar bei …', p.o[2], 'gleichem Werkstoff und Verfahren', [['gleicher Grösse und Farbe', 'Wichtig sind Werkstoff und Herstellverfahren (z. B. Längsdrehen).'], ['gleicher Härte und Temperatur', 'Wichtig sind Werkstoff und Herstellverfahren.']]),
+    ],
+    fehler: (p) => {
+      const lr = lrVonRa(p.ra), falsch = lr === 0.8 ? 2.5 : 0.8;
+      return [{ ask: 0, v: falsch, msg: 'Das ist die falsche Einstellung aus der Aufgabe. Suche die Zeile mit dem gemessenen Ra.' }];
+    },
+    tipps: () => ['Zeile in der Tabelle mit dem gemessenen Ra-Wert suchen.', 'Passt der Wert nicht in den Bereich, mit der λc dieser Zeile neu messen.', 'Fachkunde-Beispiel: Ra 1,5 µm bei λc 2,5 mm → mit 0,8 mm wiederholen.'],
+    loesung: (p) => ['Formel ohne Zahlen: λc = Lr aus der Zeile des gemessenen Ra', `a) Ra ${fmt(p.ra)} µm → <b>λc = ${LR_TXT(lrVonRa(p.ra))} mm</b>, Messung damit wiederholen.`, 'b) Rechtwinklig zu den Rillen (periodisches Profil). c) Dort, wo die schlechtesten Werte zu erwarten sind. d) Gleicher Werkstoff, gleiches Verfahren.'],
+  }),
+
+  task({
+    id: 'ob21', karte: 'messen', stufe: 1, familie: 'begruenden', title: 'Profile und Gestaltabweichungen', src: 'FK 1.4.1, NA 2.8.2.1',
+    gen: () => ({ o: o5() }),
+    text: () => 'Die Diamantspitze tastet die Oberfläche ab. Aus dem ertasteten Profil berechnet das Gerät weitere Profile.',
+    asks: (p) => [
+      wahl('a) Ausgangsbasis für alle Kenngrössen ist …', p.o[0], 'das Primärprofil (P-Profil)', [['das Welligkeitsprofil (W-Profil)', 'Das W-Profil wird aus dem P-Profil gefiltert.'], ['das Rauheitsprofil (R-Profil)', 'Das R-Profil wird aus dem P-Profil gefiltert.']]),
+      wahl('b) Beim Rauheitsprofil filtert man heraus …', p.o[1], 'die langwelligen Anteile', [['die kurzwelligen Anteile', 'Das macht man beim Welligkeitsprofil.'], ['die Ausreisser über 16 %', 'Die 16%-Regel betrifft die Auswertung, nicht den Filter.']]),
+      wahl('c) Rillen beim Drehen entstehen durch …', p.o[2], 'den Vorschub', [['Schwingungen', 'Schwingungen erzeugen Wellen (Welligkeit).'], ['Führungsfehler', 'Führungsfehler erzeugen Unebenheit (Formabweichung).']]),
+      wahl('d) Wellen auf der Fläche entstehen durch …', p.o[3], 'Schwingungen', [['den Vorschub', 'Der Vorschub erzeugt Rillen (Rauheit).'], ['die Spanbildung', 'Spanbildung erzeugt Riefen und Schuppen (Rauheit).']]),
+    ],
+    tipps: () => ['P-Profil = alles, was die Spitze ertastet.', 'R-Profil: Hochpass (langwellig weg). W-Profil: Tiefpass (kurzwellig weg).', 'Rauheit: Rillen, Riefen. Welligkeit: Wellen. Form: Unebenheit, Unrundheit.'],
+    loesung: () => ['a) Primärprofil. b) Langwellige Anteile weg → Rauheitsprofil.', 'c) Vorschub → Rillen. d) Schwingungen → Wellen.'],
   }),
 ];

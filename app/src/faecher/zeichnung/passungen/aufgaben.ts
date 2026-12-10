@@ -161,22 +161,22 @@ const a3 = task<{ n: number; EI: number; ES: number; es: number; ei: number }>({
   asks: (p) => [
     mm('a) Höchstmass der Bohrung', p.n + p.ES / 1000),
     mm('b) Mindestmass der Welle', p.n + p.ei / 1000),
-    um('c) Grösstspiel', p.ES - p.ei),
-    um('d) Kleinstspiel', p.EI - p.es),
+    um('c) Höchstspiel', p.ES - p.ei),
+    um('d) Mindestspiel', p.EI - p.es),
   ],
   fehler: (p) => [
-    { ask: 2, v: p.ES - p.es, msg: 'Grösstspiel = grösste Bohrung − kleinste Welle = ES − ei. Du hast es genommen.' },
-    { ask: 3, v: p.EI - p.ei, msg: 'Kleinstspiel = kleinste Bohrung − grösste Welle = EI − es. Du hast ei genommen.' },
+    { ask: 2, v: p.ES - p.es, msg: 'Höchstspiel = grösste Bohrung − kleinste Welle = ES − ei. Du hast es genommen.' },
+    { ask: 3, v: p.EI - p.ei, msg: 'Mindestspiel = kleinste Bohrung − grösste Welle = EI − es. Du hast ei genommen.' },
   ],
   tipps: (p) => [
     'Grenzmass = Nennmass + Abmass. 1 µm = 0,001 mm.',
-    `Höchstmass Bohrung = ${p.n} + ${fmt(p.ES / 1000, 3)}. Grösstspiel: grösste Bohrung und kleinste Welle.`,
-    'Grösstspiel = ES − ei. Kleinstspiel = EI − es.',
+    `Höchstmass Bohrung = ${p.n} + ${fmt(p.ES / 1000, 3)}. Höchstspiel: grösste Bohrung und kleinste Welle.`,
+    'Höchstspiel = ES − ei. Mindestspiel = EI − es.',
   ],
   loesung: (p) => [
     `a) ${p.n} + ${fmt(p.ES / 1000, 3)} = ${mmT(p.n + p.ES / 1000)} mm. b) ${p.n} − ${fmt(-p.ei / 1000, 3)} = ${mmT(p.n + p.ei / 1000)} mm.`,
-    `c) Grösstspiel = ES − ei = ${su(p.ES)} − (${su(p.ei)}) = ${p.ES - p.ei} µm.`,
-    `d) Kleinstspiel = EI − es = ${su(p.EI)} − (${su(p.es)}) = ${p.EI - p.es} µm. Beide positiv: Spielpassung.`,
+    `c) Höchstspiel = ES − ei = ${su(p.ES)} − (${su(p.ei)}) = ${p.ES - p.ei} µm.`,
+    `d) Mindestspiel = EI − es = ${su(p.EI)} − (${su(p.es)}) = ${p.EI - p.es} µm. Beide positiv: Spielpassung.`,
   ],
 });
 
@@ -472,27 +472,27 @@ const a10 = task<O & { z: number; n: number }>({
 // =====================================================================
 
 const a11 = task<O & { n: number; Bo: number; Wo: number; Wu: number }>({
-  id: 'pa11', karte: 'passung', stufe: 1, familie: 'rechnen', title: 'Grösstspiel und Kleinstspiel', src: 'alt k9b',
+  id: 'pa11', karte: 'passung', stufe: 1, familie: 'rechnen', title: 'Höchstspiel und Mindestspiel', src: 'alt k9b',
   gen: () => { const Wo = -pick([0.02, 0.03, 0.05]); return { o: reihen(), n: pick([20, 25, 32, 40]), Bo: pick([0.03, 0.05, 0.1]), Wo, Wu: rd(Wo - pick([0.04, 0.06, 0.1])) }; },
   draw: (p) => B.bohrungWelle({ n: String(p.n), o: sg(p.Bo, 2), u: '0' }, { n: String(p.n), o: sg(p.Wo, 2), u: sg(p.Wu, 2) }),
-  text: (p) => `Eine Bohrung ⌀${p.n} ${sg(p.Bo, 2)}/0 nimmt eine Welle ⌀${p.n} ${sg(p.Wo, 2)}/${sg(p.Wu, 2)} auf. Wie gross sind das Grösstspiel und das Kleinstspiel?`,
+  text: (p) => `Eine Bohrung ⌀${p.n} ${sg(p.Bo, 2)}/0 nimmt eine Welle ⌀${p.n} ${sg(p.Wo, 2)}/${sg(p.Wu, 2)} auf. Wie gross sind das Höchstspiel und das Mindestspiel?`,
   asks: (p) => [
-    mm('a) Grösstspiel', p.Bo - p.Wu),
-    mm('b) Kleinstspiel', -p.Wo),
+    mm('a) Höchstspiel', p.Bo - p.Wu),
+    mm('b) Mindestspiel', -p.Wo),
     artFrage('c) Welche Passungsart ist das?', p.o[2], 'Spielpassung'),
   ],
   fehler: (p) => [
-    { ask: 0, v: rd(p.Bo - p.Wo), msg: 'Grösstspiel = grösste Bohrung − kleinste Welle. Du hast die grösste Welle genommen.' },
-    { ask: 1, v: rd(-p.Wu), msg: 'Kleinstspiel = kleinste Bohrung − grösste Welle. Du hast die kleinste Welle genommen.' },
+    { ask: 0, v: rd(p.Bo - p.Wo), msg: 'Höchstspiel = grösste Bohrung − kleinste Welle. Du hast die grösste Welle genommen.' },
+    { ask: 1, v: rd(-p.Wu), msg: 'Mindestspiel = kleinste Bohrung − grösste Welle. Du hast die kleinste Welle genommen.' },
   ],
   tipps: () => [
     'Spiel = Bohrung − Welle.',
-    'Grösstspiel: grösste Bohrung und kleinste Welle. Kleinstspiel: kleinste Bohrung und grösste Welle.',
+    'Höchstspiel: grösste Bohrung und kleinste Welle. Mindestspiel: kleinste Bohrung und grösste Welle.',
     'Sind beide Spiele positiv, ist es eine Spielpassung.',
   ],
   loesung: (p) => [
-    `a) Grösstspiel = ${mmT(p.n + p.Bo, 2)} − ${mmT(p.n + p.Wu, 2)} = ${mmT(p.Bo - p.Wu)} mm.`,
-    `b) Kleinstspiel = ${p.n},00 − ${mmT(p.n + p.Wo, 2)} = ${mmT(-p.Wo)} mm.`,
+    `a) Höchstspiel = ${mmT(p.n + p.Bo, 2)} − ${mmT(p.n + p.Wu, 2)} = ${mmT(p.Bo - p.Wu)} mm.`,
+    `b) Mindestspiel = ${p.n},00 − ${mmT(p.n + p.Wo, 2)} = ${mmT(-p.Wo)} mm.`,
     'c) Auch im ungünstigsten Fall bleibt Spiel: Spielpassung.',
   ],
 });
@@ -505,26 +505,28 @@ const a12 = task<O & { n: number }>({
   asks: (p) => {
     const t = ISO[band(p.n)];
     return [
-      um('a) H7/g6: Grösstspiel', t.H7[1] - t.g6[0]),
-      um('b) H7/g6: Kleinstspiel', t.H7[0] - t.g6[1]),
+      um('a) H7/g6: Höchstspiel', t.H7[1] - t.g6[0]),
+      um('b) H7/g6: Mindestspiel', t.H7[0] - t.g6[1]),
       artFrage('c) H7/n6 ist eine …', p.o[2], 'Übergangspassung'),
-      um('d) H7/r6: Kleinstübermass', t.r6[0] - t.H7[1]),
-      um('e) H7/r6: Grösstübermass', t.r6[1] - t.H7[0]),
+      um('d) H7/r6: Mindestübermass P<sub>ÜM</sub> (mit Vorzeichen)', t.H7[1] - t.r6[0]),
+      um('e) H7/r6: Höchstübermass P<sub>ÜH</sub> (mit Vorzeichen)', t.H7[0] - t.r6[1]),
     ];
   },
   fehler: (p) => { const t = ISO[band(p.n)]; return [
-    { ask: 0, v: t.H7[1] - t.g6[1], msg: 'Grösstspiel = ES − ei: grösste Bohrung minus kleinste Welle. Du hast es genommen.' },
-    { ask: 3, v: t.r6[1] - t.H7[1], msg: 'Kleinstübermass = kleinste Welle − grösste Bohrung = ei − ES.' },
+    { ask: 0, v: t.H7[1] - t.g6[1], msg: 'Höchstspiel = ES − ei: grösste Bohrung minus kleinste Welle. Du hast es genommen.' },
+    { ask: 3, v: t.H7[1] - t.r6[1], msg: 'Mindestübermass = Höchstmass Bohrung − Mindestmass Welle = ES − ei. Du hast es genommen.' },
+    { ask: 3, v: t.r6[0] - t.H7[1], msg: 'Der Betrag stimmt. Nach Buch ist Übermass eine negative Differenz (Bohrung − Welle). Schreibe das Minus dazu.' },
+    { ask: 4, v: t.r6[1] - t.H7[0], msg: 'Der Betrag stimmt. Nach Buch ist Übermass eine negative Differenz (Bohrung − Welle). Schreibe das Minus dazu.' },
   ]; },
   tipps: () => [
-    'Spiel = Bohrung − Welle. Übermass = Welle − Bohrung.',
-    'Grösstspiel = ES − ei. Kleinstspiel = EI − es. Kleinstübermass = ei − ES. Grösstübermass = es − EI.',
+    'Immer Bohrung − Welle rechnen. Positiv = Spiel, negativ = Übermass.',
+    'Höchstspiel = ES − ei. Mindestspiel = EI − es. Mindestübermass = ES − ei. Höchstübermass = EI − es.',
     'Überdecken sich die Felder, ist es eine Übergangspassung.',
   ],
   loesung: (p) => { const t = ISO[band(p.n)]; return [
     `a) ${t.H7[1]} − (${su(t.g6[0])}) = ${t.H7[1] - t.g6[0]} µm. b) 0 − (${su(t.g6[1])}) = ${-t.g6[1]} µm.`,
-    `c) H7/n6: Grösstspiel ${t.H7[1] - t.n6[0]} µm, Grösstübermass ${t.n6[1]} µm: Übergangspassung.`,
-    `d) ${t.r6[0]} − ${t.H7[1]} = ${t.r6[0] - t.H7[1]} µm. e) ${t.r6[1]} − 0 = ${t.r6[1]} µm. Immer Übermass: Übermasspassung.`,
+    `c) H7/n6: Höchstspiel ${t.H7[1] - t.n6[0]} µm, Höchstübermass −${t.n6[1]} µm: Übergangspassung.`,
+    `d) P<sub>ÜM</sub> = ES − ei = ${t.H7[1]} − ${t.r6[0]} = ${t.H7[1] - t.r6[0]} µm. e) P<sub>ÜH</sub> = EI − es = 0 − ${t.r6[1]} = −${t.r6[1]} µm. Immer Übermass: Übermasspassung.`,
   ]; },
 });
 
@@ -537,7 +539,7 @@ const a13 = task<O>({
     wahl('a) Fügestelle 1: Die Buchse soll fest im Gehäuse sitzen und sich nie drehen.', p.o[0], 'H7/r6, Übermasspassung', [
       ['H8/f7, Spielpassung', 'Mit Spiel würde die Buchse im Gehäuse mitdrehen.'],
       ['H7/k6, Übergangspassung', 'Eine Übergangspassung kann Spiel haben. Ohne zusätzliche Sicherung ist das zu unsicher.'],
-      ['H7/h6, Spielpassung', 'Diese Passung hat ein Kleinstspiel von 0. Sie hält nichts fest.'],
+      ['H7/h6, Spielpassung', 'Diese Passung hat ein Mindestspiel von 0. Sie hält nichts fest.'],
     ]),
     wahl('b) Fügestelle 2: Die Welle soll sich in der Buchse leicht drehen (Gleitlager).', p.o[1], 'H8/f7, Spielpassung', [
       ['H7/r6, Übermasspassung', 'Mit Übermass klemmt die Welle. Sie kann sich nicht drehen.'],
@@ -576,18 +578,18 @@ const a14 = task<{ n: number; TB: number; Smin: number; TW: number }>({
     mm('b) Unteres Abmass der Welle (mit Vorzeichen)', p.TB - (p.Smin + p.TB + p.TW), 2),
     mm('c) Masstoleranz der Welle', p.TW, 2),
   ],
-  fehler: (p) => [{ ask: 1, v: rd(-(p.Smin + p.TB + p.TW), 2), msg: 'Grösstspiel = grösste Bohrung − kleinste Welle. Die grösste Bohrung ist nicht das Nennmass, sie hat noch das obere Abmass.' }],
+  fehler: (p) => [{ ask: 1, v: rd(-(p.Smin + p.TB + p.TW), 2), msg: 'Höchstspiel = grösste Bohrung − kleinste Welle. Die grösste Bohrung ist nicht das Nennmass, sie hat noch das obere Abmass.' }],
   tipps: () => [
-    'Kleinstspiel = kleinste Bohrung − grösste Welle. Grösstspiel = grösste Bohrung − kleinste Welle.',
-    'Grösste Welle = kleinste Bohrung − Kleinstspiel.',
-    'Kleinste Welle = grösste Bohrung − Grösstspiel. Dann die Abmasse = Grenzmass − Nennmass.',
+    'Mindestspiel = kleinste Bohrung − grösste Welle. Höchstspiel = grösste Bohrung − kleinste Welle.',
+    'Grösste Welle = kleinste Bohrung − Mindestspiel.',
+    'Kleinste Welle = grösste Bohrung − Höchstspiel. Dann die Abmasse = Grenzmass − Nennmass.',
   ],
   loesung: (p) => {
     const Smax = p.Smin + p.TB + p.TW, gw = p.n - p.Smin, kw = p.n + p.TB - Smax;
     return [
       `a) Grösste Welle = ${p.n},00 − ${mmT(p.Smin, 2)} = ${mmT(gw, 2)} mm, also es = ${sg(-p.Smin, 2)} mm.`,
       `b) Kleinste Welle = ${mmT(p.n + p.TB, 2)} − ${mmT(Smax, 2)} = ${mmT(kw, 2)} mm, also ei = ${sg(kw - p.n, 2)} mm.`,
-      `c) Toleranz = ${mmT(gw, 2)} − ${mmT(kw, 2)} = ${mmT(p.TW, 2)} mm. Probe: Toleranz Bohrung + Toleranz Welle = Grösstspiel − Kleinstspiel.`,
+      `c) Toleranz = ${mmT(gw, 2)} − ${mmT(kw, 2)} = ${mmT(p.TW, 2)} mm. Probe: Toleranz Bohrung + Toleranz Welle = Höchstspiel − Mindestspiel.`,
     ];
   },
 });
@@ -623,7 +625,7 @@ const a16 = task<O & { n: number; bo: string; we: string }>({
   draw: (p) => { const t = ISO[band(p.n)], b = t[p.bo], w = t[p.we]; return B.felder([{ n: p.bo, lo: b[0], hi: b[1], art: 'B' }, { n: p.we, lo: w[0], hi: w[1], art: 'W' }], { titel: `⌀${p.n} ${p.bo}/${p.we}` }); },
   text: (p) => {
     const t = ISO[band(p.n)], b = t[p.bo], w = t[p.we];
-    return `Ein Kollege rechnet ⌀${p.n} ${p.bo}/${p.we}: «Grösstspiel = ES − es = ${b[1]} − (${su(w[1])}) = ${b[1] - w[1]} µm. Kleinstspiel = EI − ei = 0 − (${su(w[0])}) = ${-w[0]} µm.»`;
+    return `Ein Kollege rechnet ⌀${p.n} ${p.bo}/${p.we}: «Höchstspiel = ES − es = ${b[1]} − (${su(w[1])}) = ${b[1] - w[1]} µm. Mindestspiel = EI − ei = 0 − (${su(w[0])}) = ${-w[0]} µm.»`;
   },
   asks: (p) => {
     const t = ISO[band(p.n)], b = t[p.bo], w = t[p.we];
@@ -633,24 +635,24 @@ const a16 = task<O & { n: number; bo: string; we: string }>({
         ['Er hätte in mm rechnen müssen', 'µm sind korrekt. Die Paarung der Grenzen ist falsch.'],
         ['Er hat Bohrung und Welle vertauscht', 'Er rechnet Bohrung minus Welle, das stimmt. Nur die Grenzen passen nicht.'],
       ]),
-      um('b) Richtiges Grösstspiel', b[1] - w[0]),
-      um('c) Richtiges Kleinstspiel', b[0] - w[1]),
+      um('b) Richtiges Höchstspiel', b[1] - w[0]),
+      um('c) Richtiges Mindestspiel', b[0] - w[1]),
     ];
   },
   fehler: (p) => { const t = ISO[band(p.n)], b = t[p.bo], w = t[p.we]; return [
-    { ask: 1, v: b[1] - w[1], msg: 'Das ist der Wert des Kollegen. Grösstspiel: grösste Bohrung (ES) und kleinste Welle (ei).' },
-    { ask: 2, v: b[0] - w[0], msg: 'Das ist der Wert des Kollegen. Kleinstspiel: kleinste Bohrung (EI) und grösste Welle (es).' },
+    { ask: 1, v: b[1] - w[1], msg: 'Das ist der Wert des Kollegen. Höchstspiel: grösste Bohrung (ES) und kleinste Welle (ei).' },
+    { ask: 2, v: b[0] - w[0], msg: 'Das ist der Wert des Kollegen. Mindestspiel: kleinste Bohrung (EI) und grösste Welle (es).' },
   ]; },
   tipps: () => [
-    'Grösstspiel entsteht, wenn die Bohrung am grössten und die Welle am kleinsten ist.',
-    'Grösstspiel = ES − ei. Kleinstspiel = EI − es.',
-    'Probe: Grösstspiel − Kleinstspiel = Toleranz Bohrung + Toleranz Welle.',
+    'Höchstspiel entsteht, wenn die Bohrung am grössten und die Welle am kleinsten ist.',
+    'Höchstspiel = ES − ei. Mindestspiel = EI − es.',
+    'Probe: Höchstspiel − Mindestspiel = Toleranz Bohrung + Toleranz Welle.',
   ],
   loesung: (p) => {
     const t = ISO[band(p.n)], b = t[p.bo], w = t[p.we];
     return [
       'a) Er paart die Grenzen falsch.',
-      `b) Grösstspiel = ES − ei = ${b[1]} − (${su(w[0])}) = ${b[1] - w[0]} µm. c) Kleinstspiel = EI − es = 0 − (${su(w[1])}) = ${b[0] - w[1]} µm.`,
+      `b) Höchstspiel = ES − ei = ${b[1]} − (${su(w[0])}) = ${b[1] - w[0]} µm. c) Mindestspiel = EI − es = 0 − (${su(w[1])}) = ${b[0] - w[1]} µm.`,
       `Probe: ${b[1] - w[0]} − ${b[0] - w[1]} = ${b[1] - w[0] - (b[0] - w[1])} µm = ${b[1] - b[0]} + ${w[1] - w[0]} µm.`,
     ];
   },
@@ -670,22 +672,22 @@ const a17 = task<O & { n: number; we: 'g6' | 'k6' | 'f7' }>({
     return [
       mm('a) Höchstmass der Bohrung', p.n + b[1] / 1000),
       mm('b) Mindestmass der Welle', p.n + w[0] / 1000),
-      um('c) Grösstspiel', b[1] - w[0]),
+      um('c) Höchstspiel', b[1] - w[0]),
       artFrage('d) Welche Passungsart ist das?', p.o[3], artVon(b[0] - w[1], b[1] - w[0])),
     ];
   },
   fehler: (p) => { const t = ISO[band(p.n)], w = t[p.we]; return [{ ask: 1, v: rd(p.n + w[1] / 1000), msg: 'Das ist das Höchstmass der Welle. Mindestmass = Nennmass + unteres Abmass.' }]; },
   tipps: () => [
     'Zuerst die Zeilen H7 und die Welle suchen.',
-    'Grenzmass = Nennmass + Abmass : 1000. Grösstspiel = ES − ei.',
-    'Kleinstspiel = EI − es. Ist es negativ, gibt es auch Übermass: Übergangspassung.',
+    'Grenzmass = Nennmass + Abmass : 1000. Höchstspiel = ES − ei.',
+    'EI − es rechnen. Positiv: Mindestspiel (Spielpassung). Negativ: Das ist das Höchstübermass, es gibt auch Übermass (Übergangspassung).',
   ],
   loesung: (p) => {
     const t = ISO[band(p.n)], b = t.H7, w = t[p.we], smin = b[0] - w[1];
     return [
       `a) ${p.n} + ${fmt(b[1] / 1000, 3)} = ${mmT(p.n + b[1] / 1000)} mm. b) ${p.n} + (${sg(w[0] / 1000)}) = ${mmT(p.n + w[0] / 1000)} mm.`,
-      `c) Grösstspiel = ${b[1]} − (${su(w[0])}) = ${b[1] - w[0]} µm.`,
-      `d) Kleinstspiel = 0 − (${su(w[1])}) = ${smin} µm. ${smin >= 0 ? 'Immer Spiel: Spielpassung.' : `Negativ heisst ${-smin} µm Übermass möglich: Übergangspassung.`}`,
+      `c) Höchstspiel = ${b[1]} − (${su(w[0])}) = ${b[1] - w[0]} µm.`,
+      `d) EI − es = 0 − (${su(w[1])}) = ${smin} µm. ${smin >= 0 ? 'Mindestspiel positiv, immer Spiel: Spielpassung.' : `Negativ: Höchstübermass P<sub>ÜH</sub> = ${smin} µm. Spiel oder Übermass möglich: Übergangspassung.`}`,
     ];
   },
 });
@@ -818,4 +820,446 @@ const a21 = task<{ L: number; tL: number; a: number; ta: number }>({
   ],
 });
 
-export const AUFGABEN: Task[] = [a1, a2, a3, a4, a5, a22, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21];
+// =====================================================================
+// Abgleich Buchpaket P12 (NA S. 95–125, FK S. 47–54, TB S. 81–82): neue Aufgaben pa23–pa32.
+// Begriffe und Formelzeichen wie im Buch: Höchstspiel P_SH, Mindestspiel P_SM, Höchstübermass P_ÜH,
+// Mindestübermass P_ÜM (Übermass als negative Differenz Bohrung − Welle), Passtoleranz, IT = k · i.
+// =====================================================================
+
+/** Formelzeichen mit Index als HTML (Ü wird vom Tiefsteller nicht erkannt). */
+const Z = (b: string, i: string) => `${b}<sub>${i}</sub>`;
+const PSH = Z('P', 'SH'), PSM = Z('P', 'SM'), PUH = Z('P', 'ÜH'), PUM = Z('P', 'ÜM');
+const GoB = Z('G', 'oB'), GuB = Z('G', 'uB'), GoW = Z('G', 'oW'), GuW = Z('G', 'uW');
+/** Zahlenantwort in µm mit Vorzeichen (Übermass nach Buch negativ). */
+const umS = (k: string, v: number): NumAsk => ({ ...um(k, v), neg: true });
+const VORZ = 'Der Betrag stimmt. Nach Buch ist Übermass eine negative Differenz (Bohrung − Welle). Schreibe das Minus dazu.';
+
+// Weitere Abmasse in µm (ISO 286-2), [unteres, oberes]
+const ISO2: Record<'18-30' | '30-50' | '50-80', Record<string, Paar>> = {
+  '18-30': { H7: [0, 21], m6: [8, 21] },
+  '30-50': { H7: [0, 25], m6: [9, 25], K7: [-18, 7], M7: [-25, 0], N7: [-33, -8] },
+  '50-80': { H7: [0, 30], K7: [-21, 9], M7: [-30, 0], N7: [-39, -9] },
+};
+const ber3 = (n: number) => (n <= 30 ? '18-30' : n <= 50 ? '30-50' : '50-80') as '18-30' | '30-50' | '50-80';
+const tab = (n: number, k: string): Paar => {
+  const b = ber3(n);
+  const w = (b !== '50-80' && ISO[b][k]) || ISO2[b][k];
+  if (!w) throw new Error(`Kein Tabellenwert für ${n} ${k}`);
+  return w;
+};
+
+const a23 = task<O & { n: number; es: number; T: number }>({
+  id: 'pa23', karte: 'begriffe', stufe: 1, familie: 'rechnen', title: 'Formelzeichen wie im Buch: G_o, G_u, T', src: 'FK S. 47–48',
+  gen: () => ({ o: reihen(), n: pick([40, 50, 63, 80, 100]), es: -pick([20, 30, 40]), T: pick([20, 30, 40]) }),
+  draw: (p) => B.bohrungWelle(null, { n: String(p.n), o: sg(p.es / 1000, 2), u: sg((p.es - p.T) / 1000, 2) }, 'Welle mit Grenzabmassen'),
+  text: (p) => `geg.: Welle, Nennmass N = ${p.n} mm, es = ${su(p.es)} µm, ei = ${su(p.es - p.T)} µm.<br>ges.: Höchstmass ${GoW}, Mindestmass ${GuW}, Toleranz ${Z('T', 'W')}.`,
+  asks: (p) => [
+    mm(`a) Höchstmass ${GoW}`, p.n + p.es / 1000, 2),
+    mm(`b) Mindestmass ${GuW}`, p.n + (p.es - p.T) / 1000, 2),
+    mm(`c) Toleranz ${Z('T', 'W')}`, p.T / 1000, 2),
+    wahl(`d) Was bedeutet ${GuB}?`, p.o[3], 'Mindestmass der Bohrung', [
+      ['Höchstmass der Bohrung', 'o = oben (Höchstmass), u = unten (Mindestmass).'],
+      ['Mindestmass der Welle', 'B steht für Bohrung, W für Welle.'],
+      ['unteres Abmass der Bohrung', 'Das untere Abmass der Bohrung heisst EI. G steht für ein Grenzmass.'],
+    ]),
+  ],
+  fehler: (p) => [
+    { ask: 1, v: rd(p.n - (p.es - p.T) / 1000, 2), msg: `Das untere Abmass ist negativ: ${p.n} + (${sg((p.es - p.T) / 1000, 2)}).` },
+    { ask: 2, v: rd(-(2 * p.es - p.T) / 1000, 2), msg: 'T = es − ei. Minus mal minus gibt plus: Die Abmasse nicht addieren.' },
+  ],
+  tipps: () => [
+    'G = Grenzmass, o = oben (Höchstmass), u = unten (Mindestmass). Index B = Bohrung, W = Welle.',
+    `${GoW} = N + es. ${GuW} = N + ei. 1 µm = 0,001 mm.`,
+    `${Z('T', 'W')} = es − ei = ${GoW} − ${GuW}.`,
+  ],
+  loesung: (p) => [
+    `a) ${GoW} = N + es = ${p.n} mm + (${sg(p.es / 1000, 2)} mm) = ${mmT(p.n + p.es / 1000, 2)} mm.`,
+    `b) ${GuW} = N + ei = ${p.n} mm + (${sg((p.es - p.T) / 1000, 2)} mm) = ${mmT(p.n + (p.es - p.T) / 1000, 2)} mm.`,
+    `c) ${Z('T', 'W')} = es − ei = ${sg(p.es / 1000, 2)} − (${sg((p.es - p.T) / 1000, 2)}) = ${mmT(p.T / 1000, 2)} mm. d) ${GuB} = Mindestmass der Bohrung.`,
+  ],
+});
+
+const a24 = task<{ n: number; we: 'k6' | 'm6' | 'n6' }>({
+  id: 'pa24', karte: 'passung', stufe: 2, familie: 'rechnen', title: 'Übergangspassung: Höchstspiel und Höchstübermass', src: 'FK S. 52',
+  gen: () => {
+    const we = pick(['k6', 'm6', 'n6'] as const);
+    return { we, n: pick(we === 'm6' ? [20, 25, 28, 30, 35, 40] : NENN) };
+  },
+  draw: (p) => { const b = tab(p.n, 'H7'), w = tab(p.n, p.we); return B.felder([{ n: 'H7', lo: b[0], hi: b[1], art: 'B' }, { n: p.we, lo: w[0], hi: w[1], art: 'W' }], { titel: `Passung ⌀${p.n} H7/${p.we}` }); },
+  text: (p) => { const b = tab(p.n, 'H7'), w = tab(p.n, p.we); return `geg.: Passung ⌀${p.n} H7/${p.we}. Bohrung ES = ${su(b[1])} µm, EI = 0. Welle es = ${su(w[1])} µm, ei = ${su(w[0])} µm.<br>ges.: Grenzmasse, Höchstspiel ${PSH} und Höchstübermass ${PUH}.`; },
+  asks: (p) => {
+    const b = tab(p.n, 'H7'), w = tab(p.n, p.we);
+    return [
+      mm(`a) Höchstmass Bohrung ${GoB}`, p.n + b[1] / 1000),
+      mm(`b) Höchstmass Welle ${GoW}`, p.n + w[1] / 1000),
+      mm(`c) Mindestmass Welle ${GuW}`, p.n + w[0] / 1000),
+      um(`d) Höchstspiel ${PSH}`, b[1] - w[0]),
+      umS(`e) Höchstübermass ${PUH} (mit Vorzeichen)`, b[0] - w[1]),
+    ];
+  },
+  fehler: (p) => {
+    const b = tab(p.n, 'H7'), w = tab(p.n, p.we);
+    return [
+      { ask: 3, v: b[1] - w[1], msg: `${PSH} = ${GoB} − ${GuW}: grösste Bohrung minus kleinste Welle. Du hast die grösste Welle genommen.` },
+      { ask: 4, v: w[1] - b[0], msg: VORZ },
+    ];
+  },
+  tipps: () => [
+    'Grenzmass = Nennmass + Abmass. µm durch 1000 gibt mm.',
+    `${PSH} = ${GoB} − ${GuW}. ${PUH} = ${GuB} − ${GoW}.`,
+    'Immer Bohrung minus Welle. Positiv = Spiel, negativ = Übermass.',
+  ],
+  loesung: (p) => {
+    const b = tab(p.n, 'H7'), w = tab(p.n, p.we);
+    return [
+      `a) ${GoB} = ${p.n} + ${fmt(b[1] / 1000, 3)} = ${mmT(p.n + b[1] / 1000)} mm. ${GuB} = ${p.n},000 mm.`,
+      `b) ${GoW} = ${mmT(p.n + w[1] / 1000)} mm. c) ${GuW} = ${mmT(p.n + w[0] / 1000)} mm.`,
+      `d) ${PSH} = ${mmT(p.n + b[1] / 1000)} − ${mmT(p.n + w[0] / 1000)} = ${fmt((b[1] - w[0]) / 1000, 3)} mm = ${b[1] - w[0]} µm.`,
+      `e) ${PUH} = ${p.n},000 − ${mmT(p.n + w[1] / 1000)} = −${fmt(w[1] / 1000, 3)} mm = ${b[0] - w[1]} µm. Spiel und Übermass möglich: Übergangspassung.`,
+    ];
+  },
+});
+
+const PT_WELLEN = ['f7', 'g6', 'k6', 'n6', 'r6'] as const;
+const a25 = task<O & { n: number; we: (typeof PT_WELLEN)[number] }>({
+  id: 'pa25', karte: 'passung', stufe: 2, familie: 'rechnen', title: 'Passtoleranz: Wie stark schwankt die Passung?', src: 'NA S. 100',
+  gen: () => ({ o: reihen(), n: pick(NENN), we: pick([...PT_WELLEN]) }),
+  draw: (p) => { const b = tab(p.n, 'H7'), w = tab(p.n, p.we); return B.felder([{ n: 'H7', lo: b[0], hi: b[1], art: 'B' }, { n: p.we, lo: w[0], hi: w[1], art: 'W' }], { titel: `Passung ⌀${p.n} H7/${p.we}` }); },
+  text: (p) => `Passung ⌀${p.n} H7/${p.we} (Abmasse im Bild, in µm). Die Passtoleranz ${Z('P', 'T')} ist die Summe der beiden Masstoleranzen. Sie zeigt, wie stark Spiel oder Übermass von Teil zu Teil schwanken.`,
+  asks: (p) => {
+    const b = tab(p.n, 'H7'), w = tab(p.n, p.we);
+    return [
+      um(`a) Toleranz Bohrung ${Z('T', 'B')}`, b[1] - b[0]),
+      um(`b) Toleranz Welle ${Z('T', 'W')}`, w[1] - w[0]),
+      um(`c) Passtoleranz ${Z('P', 'T')}`, b[1] - b[0] + w[1] - w[0]),
+      artFrage('d) Welche Passungsart ist das?', p.o[3], artVon(b[0] - w[1], b[1] - w[0])),
+    ];
+  },
+  fehler: (p) => {
+    const b = tab(p.n, 'H7'), w = tab(p.n, p.we), PT = b[1] - b[0] + w[1] - w[0];
+    const f = [];
+    if (b[1] - w[0] > 0 && b[1] - w[0] !== PT) f.push({ ask: 2, v: b[1] - w[0], msg: `Das ist das Höchstspiel. Passtoleranz = ${Z('T', 'B')} + ${Z('T', 'W')}.` });
+    return f;
+  },
+  tipps: () => [
+    `${Z('T', 'B')} = ES − EI, ${Z('T', 'W')} = es − ei.`,
+    `${Z('P', 'T')} = ${Z('T', 'B')} + ${Z('T', 'W')}. Die Passtoleranz ist ein Betrag ohne Vorzeichen.`,
+    `Probe: Spielpassung ${PSH} − ${PSM}. Übergangspassung ${PSH} + Betrag von ${PUH}. Übermasspassung Betrag ${PUH} − Betrag ${PUM}.`,
+  ],
+  loesung: (p) => {
+    const b = tab(p.n, 'H7'), w = tab(p.n, p.we);
+    const TB = b[1] - b[0], TW = w[1] - w[0], PT = TB + TW;
+    const smax = b[1] - w[0], smin = b[0] - w[1];
+    const art = artVon(smin, smax);
+    const probe = art === 'Spielpassung' ? `${PSH} − ${PSM} = ${smax} − ${smin} = ${PT} µm`
+      : art === 'Übergangspassung' ? `${PSH} + Betrag ${PUH} = ${smax} + ${-smin} = ${PT} µm`
+        : `Betrag ${PUH} − Betrag ${PUM} = ${-smin} − ${-smax} = ${PT} µm`;
+    return [
+      `a) ${Z('T', 'B')} = ${b[1]} − ${b[0]} = ${TB} µm. b) ${Z('T', 'W')} = ${su(w[1])} − (${su(w[0])}) = ${TW} µm.`,
+      `c) ${Z('P', 'T')} = ${TB} + ${TW} = ${PT} µm. d) ${art}.`,
+      `Probe: ${probe}.`,
+    ];
+  },
+});
+
+const K_IT: Record<number, number> = { 5: 7, 6: 10, 7: 16, 8: 25, 9: 40, 10: 64, 11: 100 };
+const IT_BER: [number, number, number][] = [[18, 30, 1], [30, 50, 2], [50, 80, 3], [80, 120, 4]];
+const ITwert = (zeile: number, grad: number) => ({ 6: IT[zeile][1], 7: IT[zeile][2], 8: IT[zeile][3], 9: [52, 62, 74, 87][zeile - 1] } as Record<number, number>)[grad];
+export const tolFaktor = (D1: number, D2: number) => { const D = Math.sqrt(D1 * D2); return { D, i: 0.45 * Math.cbrt(D) + 0.001 * D }; };
+const a26 = task<{ b: number; g: number }>({
+  id: 'pa26', karte: 'iso', stufe: 3, familie: 'rechnen', title: 'Grundtoleranz rechnen: IT = k · i', src: 'NA S. 103–105',
+  gen: () => ({ b: Math.floor(Math.random() * IT_BER.length), g: pick([6, 7, 8, 9]) }),
+  draw: () => B.tabelle('Koeffizient k (Grundtoleranz IT = k · i)', [['Grad', 'IT5', 'IT6', 'IT7', 'IT8', 'IT9', 'IT10', 'IT11'], ['k', ...[5, 6, 7, 8, 9, 10, 11].map((g) => String(K_IT[g]))]], [70, 76, 76, 76, 76, 76, 76, 76]),
+  text: (p) => { const [D1, D2] = IT_BER[p.b]; return `Ein Nennmass liegt im Bereich über ${D1} bis ${D2} mm. Berechnen Sie die Grundtoleranz IT${p.g}. Toleranzfaktor: i = 0,45 · ∛D + 0,001 · D (i in µm, D in mm). D ist das geometrische Mittel des Bereichs: D = √(${Z('D', '1')} · ${Z('D', '2')}).`; },
+  asks: (p) => {
+    const [D1, D2] = IT_BER[p.b], { D, i } = tolFaktor(D1, D2), k = K_IT[p.g];
+    return [
+      mm('a) D (geometrisches Mittel)', D, 1),
+      { k: 'b) Toleranzfaktor i', unit: 'µm', v: rd(i, 2), d: 2, tol: 0.012 / i },
+      { k: `c) IT${p.g} = k · i (gerechnet)`, unit: 'µm', v: rd(k * i, 1), d: 1, tol: (0.4 * k * 0.012 + 0.05) / (k * i) },
+      um(`d) Tabellenwert IT${p.g} (auf ganze µm gerundet)`, Math.round(k * i)),
+    ];
+  },
+  fehler: (p) => {
+    const [D1, D2] = IT_BER[p.b];
+    return [{ ask: 0, v: (D1 + D2) / 2, msg: 'Das ist das arithmetische Mittel. Gesucht ist das geometrische: D = √(D₁ · D₂).' }];
+  },
+  tipps: (p) => { const [D1, D2] = IT_BER[p.b]; return [
+    `D = √(${D1} · ${D2}).`,
+    'i = 0,45 · ∛D + 0,001 · D. Die dritte Wurzel: D^(1/3).',
+    `IT${p.g}: k = ${K_IT[p.g]} aus der Tabelle. IT = k · i.`,
+  ]; },
+  loesung: (p) => {
+    const [D1, D2] = IT_BER[p.b], { D, i } = tolFaktor(D1, D2), k = K_IT[p.g];
+    return [
+      `a) D = √(${D1} · ${D2}) = √${D1 * D2} = ${fmt(D, 2)} mm.`,
+      `b) i = 0,45 · ∛${fmt(D, 2)} + 0,001 · ${fmt(D, 2)} = 0,45 · ${fmt(Math.cbrt(D), 3)} + ${fmt(0.001 * D, 3)} = ${fmt(i, 3)} µm.`,
+      `c) IT${p.g} = ${k} · ${fmt(i, 3)} = ${fmt(k * i, 1)} µm. d) Gerundet ${Math.round(k * i)} µm, wie in der Tabelle der Grundtoleranzen (${ITwert(IT_BER[p.b][2], p.g)} µm).`,
+    ];
+  },
+});
+
+// Allgemeintoleranzen ISO 2768-1: Radien und Fasenhöhen, Winkel (NA Tab. 114/2, 115/1)
+type Kl = 'f' | 'm' | 'c' | 'v';
+const RF = (h: number, k: Kl) => { const i = h <= 3 ? 0 : h <= 6 ? 1 : 2; return (k === 'f' || k === 'm' ? [0.2, 0.5, 1] : [0.4, 1, 2])[i]; };
+const WI: Record<'fm' | 'c' | 'v', string[]> = {
+  fm: ['±1°', '±0°30′', '±0°20′', '±0°10′'],
+  c: ['±1°30′', '±1°', '±0°30′', '±0°15′'],
+  v: ['±3°', '±2°', '±1°', '±0°30′'],
+};
+const WI_BER = ['bis 10', 'über 10 bis 50', 'über 50 bis 120', 'über 120 bis 400'];
+const wi = (L: number, k: Kl) => WI[k === 'f' || k === 'm' ? 'fm' : k][L <= 10 ? 0 : L <= 50 ? 1 : L <= 120 ? 2 : 3];
+const KL_NAME: Record<Kl, string> = { f: 'fein', m: 'mittel', c: 'grob', v: 'sehr grob' };
+const a27 = task<O & { k: Kl; h: number; r: number; al: number; L: number }>({
+  id: 'pa27', karte: 'ketten', stufe: 1, familie: 'rechnen', title: 'Allgemeintoleranz für Fasen, Radien und Winkel', src: 'NA S. 114–115',
+  gen: () => ({ o: reihen(), k: pick(['f', 'm', 'c', 'v'] as Kl[]), h: pick([1, 2, 4, 5]), r: pick([4, 8, 10, 16]), al: pick([30, 45, 60]), L: pick([8, 25, 40, 80, 150]) }),
+  draw: (p) => B.platteFaseRadiusWinkel(`${fmt(p.h, 0)} × 45°`, `R${p.r}`, `${p.al}°`, p.al),
+  text: (p) => `Im Schriftfeld steht «Allgemeintoleranzen ISO 2768-${p.k}» (${KL_NAME[p.k]}). Die Fase hat die Höhe ${p.h} mm, die Rundung R${p.r}. Der kürzere Schenkel des Winkels ${p.al}° ist ${p.L} mm lang. Für Radien, Fasen und Winkel gelten eigene Tabellen.`,
+  asks: (p) => {
+    const alle = [...new Set([...WI.fm, ...WI.c, ...WI.v])].filter((w) => w !== wi(p.L, p.k));
+    const falsch = mische(alle.length).slice(0, 3).map((i) => [alle[i], `Zeile ${KL_NAME[p.k]}, Spalte kürzerer Schenkel ${WI_BER[p.L <= 10 ? 0 : p.L <= 50 ? 1 : p.L <= 120 ? 2 : 3]} mm.`] as [string, string]);
+    return [
+      mm(`a) Grenzabmass (±) der Fasenhöhe ${p.h}`, RF(p.h, p.k), 1),
+      mm(`b) Grenzabmass (±) des Radius R${p.r}`, RF(p.r, p.k), 1),
+      mm(`c) Kleinster zulässiger Radius`, p.r - RF(p.r, p.k), 1),
+      wahl(`d) Grenzabmass des Winkels ${p.al}°`, p.o[3], wi(p.L, p.k), falsch),
+    ];
+  },
+  fehler: (p) => {
+    const f = [];
+    if (p.k !== 'v' && at(p.h, p.k) !== RF(p.h, p.k)) f.push({ ask: 0, v: at(p.h, p.k), msg: 'Das ist der Wert für Längenmasse. Für Fasenhöhen und Radien gilt eine eigene Tabelle.' });
+    f.push({ ask: 2, v: p.r + RF(p.r, p.k), msg: 'Das ist der grösste Radius. Für den kleinsten das Grenzabmass abziehen.' });
+    return f;
+  },
+  tipps: (p) => [
+    'Radien und Fasenhöhen: eigene Tabelle mit drei Bereichen (0,5 bis 3, über 3 bis 6, über 6).',
+    `Klassen f und m haben dort die gleichen Werte, c und v auch. Klasse ${p.k}: ${p.k === 'f' || p.k === 'm' ? '±0,2 / ±0,5 / ±1' : '±0,4 / ±1 / ±2'}.`,
+    'Winkel: Spalte nach der Länge des kürzeren Schenkels, nicht nach der Grösse des Winkels.',
+  ],
+  loesung: (p) => [
+    `a) Fase ${p.h} mm, Klasse ${p.k}: ±${fmt(RF(p.h, p.k), 1)} mm. b) R${p.r}: ±${fmt(RF(p.r, p.k), 1)} mm.`,
+    `c) ${p.r} − ${fmt(RF(p.r, p.k), 1)} = ${fmt(p.r - RF(p.r, p.k), 1)} mm.`,
+    `d) Kürzerer Schenkel ${p.L} mm (${WI_BER[p.L <= 10 ? 0 : p.L <= 50 ? 1 : p.L <= 120 ? 2 : 3]}), Klasse ${p.k}: ${wi(p.L, p.k)}. Die Grösse des Winkels (${p.al}°) spielt keine Rolle.`,
+  ],
+});
+
+const OHNE_AT: [string, string][] = [
+  ['ein Hilfsmass in Klammern, z. B. (30)', 'Hilfsmasse stehen in runden Klammern und haben keine Toleranz.'],
+  ['ein theoretisch genaues Mass im Rahmen', 'Theoretisch genaue Masse sind ideal. Die Abweichung regelt die Form- und Lagetoleranz.'],
+  ['ein Mass, das erst beim Zusammenbau entsteht', 'Dieses Mass entsteht aus mehreren Teilen. Die Allgemeintoleranz gilt nur für das Einzelteil.'],
+];
+const MIT_AT = ['ein Durchmesser ohne eigene Toleranz', 'ein Absatzmass ohne eigene Toleranz', 'ein Lochabstand ohne eigene Toleranz'];
+const a28 = task<O & { i: number; j: number }>({
+  id: 'pa28', karte: 'ketten', stufe: 2, familie: 'begruenden', title: 'Angabe «ISO 2768-mK» im Schriftfeld', src: 'NA S. 113–120, TB S. 81',
+  gen: () => ({ o: reihen(), i: Math.floor(Math.random() * 3), j: Math.floor(Math.random() * 3) }),
+  draw: () => B.tabelle('Ausschnitt Schriftfeld', [['Angabe', 'Eintrag'], ['Allgemeintoleranzen', 'ISO 2768-mK'], ['Werkstoff', 'S235JR'], ['Massstab', '1:2']], [260, 220]),
+  text: () => 'Im Schriftfeld steht «Allgemeintoleranzen ISO 2768-mK». Sie gelten für alle Masse und Formelemente ohne eigene Toleranzangabe.',
+  asks: (p) => [
+    wahl('a) Was legt der Buchstabe «m» fest?', p.o[0], 'die Toleranzklasse für Längen und Winkel', [
+      ['die Toleranzklasse für Form und Lage', 'Form und Lage haben die Klassen H, K und L (Grossbuchstaben).'],
+      ['die Rauheitsklasse für alle Flächen', 'Die Rauheit steht im Oberflächenzeichen, nicht in der Allgemeintoleranz.'],
+      ['die Genauigkeitsklasse der Messmittel', 'Die Angabe gilt für das Werkstück, nicht für die Messmittel.'],
+    ]),
+    wahl('b) Was legt der Buchstabe «K» fest?', p.o[1], 'die Toleranzklasse für Form und Lage', [
+      ['die Toleranzklasse für Längen und Winkel', 'Längen und Winkel haben die Klassen f, m, c, v (Kleinbuchstaben).'],
+      ['die Toleranzklasse für Kantenzustände', 'Kanten haben ein eigenes Symbol (ISO 13715).'],
+      ['die Toleranzklasse für Kegel und Konen', 'K steht hier für eine Klasse (H, K, L) der Form- und Lagetoleranz.'],
+    ]),
+    wahl('c) Für welches Mass gilt die Allgemeintoleranz nicht?', p.o[2], OHNE_AT[p.i][0], MIT_AT.map((t) => [t, 'Dafür gilt die Allgemeintoleranz. Ausgenommen sind Hilfsmasse, theoretisch genaue Masse und Masse, die erst beim Zusammenbau entstehen.'] as [string, string])),
+    wahl('d) Ein Teil hält eine Allgemeintoleranz nicht ein. Es funktioniert aber. Was gilt?', p.o[3], 'Es wird nicht automatisch zurückgewiesen', [
+      ['Es ist immer Ausschuss', 'Allgemeintoleranzen werden meist nicht systematisch geprüft. Ist die Funktion in Ordnung, wird nicht automatisch zurückgewiesen.'],
+      ['Es muss immer nachgearbeitet werden', 'Nacharbeit ist nicht vorgeschrieben, wenn die Funktion stimmt.'],
+      ['Es gilt dann die Klasse c', 'Die Klasse bleibt, was im Schriftfeld steht.'],
+    ]),
+    wahl('e) Was steht im Schriftfeld, wenn nur Form und Lage allgemein toleriert sein sollen?', p.o[4], 'ISO 2768-K', [
+      ['ISO 2768-m', '«m» gilt für Längen und Winkel. Für Form und Lage braucht es H, K oder L.'],
+      ['ISO 2768-mK', 'Das gilt für Längen, Winkel, Form und Lage zusammen.'],
+      ['ISO 2768-Km', 'Die Reihenfolge ist fest: zuerst die Klasse für Längen, dann die für Form und Lage.'],
+    ]),
+  ],
+  tipps: () => [
+    'Kleinbuchstabe (f, m, c, v): Längen- und Winkelmasse. Grossbuchstabe (H, K, L): Form und Lage.',
+    'Keine Allgemeintoleranz: Hilfsmasse (in Klammern), theoretisch genaue Masse (im Rahmen), Masse aus dem Zusammenbau.',
+    'Ohne Kleinbuchstaben gilt die Angabe nur für Form und Lage.',
+  ],
+  loesung: (p) => [
+    'a) m = mittel: Klasse für Längen- und Winkelmasse (ISO 2768-1). b) K = Klasse für Form und Lage (ISO 2768-2).',
+    `c) ${OHNE_AT[p.i][0][0].toUpperCase() + OHNE_AT[p.i][0].slice(1)}: ${OHNE_AT[p.i][1]}`,
+    'd) Ist die Funktion nicht beeinträchtigt, wird das Teil nicht automatisch zurückgewiesen. e) ISO 2768-K.',
+    'Funktionswichtige Masse (Passungen, Anlageflächen) bekommen immer eine eigene Toleranz.',
+  ],
+});
+
+type Anw = { t: string; k: string };
+const ANW: Anw[] = [
+  { t: 'Stellring auf der Welle, mit Schmiermittel gerade noch verschiebbar', k: 'h6' },
+  { t: 'Riemenscheibe, ohne grossen Kraftaufwand gefügt', k: 'k6' },
+  { t: 'Genaue Gleitlagerung ohne merkliches Spiel', k: 'g6' },
+  { t: 'Zahnrad unter Druck gefügt, mit zusätzlicher Verdrehsicherung', k: 'n6' },
+  { t: 'Führungsstein in einer Gleitbahn, kleines Spiel', k: 'f7' },
+];
+const KL_WHY: Record<string, string> = {
+  f7: 'f7: kleines Spiel, z. B. Führungsstein, Kreuzkopf.',
+  g6: 'g6: ohne merkliches Spiel, z. B. genaue Gleitlagerung.',
+  h6: 'h6: mit Schmiermittel gerade noch verschiebbar, z. B. Stellring, Wechselrad.',
+  k6: 'k6: ohne erheblichen Kraftaufwand gefügt, z. B. Handrad, Riemenscheibe.',
+  n6: 'n6: unter Druck gefügt, Drehmoment nur mit zusätzlicher Verdrehsicherung.',
+  r6: 'r6: Übermass, durch Pressen oder Schrumpfen gefügt.',
+};
+const a29 = task<O & { w: number[] }>({
+  id: 'pa29', karte: 'passung', stufe: 2, familie: 'begruenden', title: 'Passungsauswahl: welche Welle zu H7?', src: 'NA S. 110–112, FK S. 54',
+  gen: () => ({ o: reihen(), w: mische(ANW.length).slice(0, 3) }),
+  draw: () => { const t = ISO['18-30']; return B.felder((['f7', 'g6', 'h6', 'k6', 'n6', 'r6'] as const).map((k) => ({ n: k, lo: t[k][0], hi: t[k][1], art: 'W' as const })), { zahlen: false, titel: 'Lage der Wellen-Toleranzfelder (Beispiel ⌀25)' }); },
+  text: () => 'Einheitsbohrung H7. Wählen Sie für jede Anwendung die passende Welle nach den Anwendungsbeispielen der empfohlenen Passungen.',
+  asks: (p) => [
+    ...p.w.map((wi2, i) => {
+      const a = ANW[wi2];
+      const andere = Object.keys(KL_WHY).filter((k) => k !== a.k);
+      const f = mische(andere.length).slice(0, 3).map((j) => [`H7/${andere[j]}`, KL_WHY[andere[j]]] as [string, string]);
+      return wahl(`${'abc'[i]}) ${a.t}`, p.o[i], `H7/${a.k}`, f);
+    }),
+    wahl('d) Auf einer gezogenen Rundstahlwelle sitzen mehrere Teile mit verschiedenen Passungen. Welches System lohnt sich?', p.o[3], 'Einheitswelle', [
+      ['Einheitsbohrung', 'Die Welle bleibt hier über die ganze Länge gleich (h). Man passt die Bohrungen an.'],
+      ['gemischtes System', 'Gemischt wird nur, wenn Normteile es erzwingen, z. B. Passfedern h9 in der Nut P9.'],
+    ]),
+    wahl('e) Warum erhält die Bohrung oft einen Grad mehr als die Welle (z. B. H7/g6)?', p.o[4], 'Die Bohrung ist schwieriger zu fertigen', [
+      ['Die Bohrung trägt die grössere Last', 'Die Last hat mit dem Toleranzgrad nichts zu tun.'],
+      ['Die Welle ist schwieriger zu prüfen', 'Umgekehrt: Bohrungen sind schwieriger zu fertigen und zu prüfen.'],
+      ['Sonst entsteht keine Spielpassung', 'Die Passungsart bestimmt der Buchstabe, nicht der Grad.'],
+    ]),
+  ],
+  tipps: () => [
+    'Von f nach r: zuerst Spiel (f, g, h), dann Übergang (js, k, n), dann Übermass (p, r, s).',
+    'Verschiebbar: h6 oder Spiel. Ohne grosse Kraft montiert: k6. Unter Druck: n6.',
+    'Einheitswelle nur mit wirtschaftlichem Vorteil, sonst Einheitsbohrung.',
+  ],
+  loesung: (p) => [
+    ...p.w.map((wi2, i) => `${'abc'[i]}) H7/${ANW[wi2].k}. ${KL_WHY[ANW[wi2].k]}`),
+    'd) Einheitswelle: Die Welle bleibt h, die Bohrungen erhalten verschiedene Toleranzklassen.',
+    'e) Bohrungen sind schwieriger zu fertigen. Darum oft ein Grad gröber als die Welle (H7/g6).',
+  ],
+});
+
+const a30 = task<O & { D: number; kl: 'K7' | 'M7' | 'N7' }>({
+  id: 'pa30', karte: 'passung', stufe: 3, familie: 'rechnen', title: 'Wälzlager im Gehäuse: Einheitswelle', src: 'FK S. 54, Aufg. 7c',
+  gen: () => ({ o: reihen(), D: pick([42, 47, 52, 62, 72]), kl: pick(['K7', 'M7', 'N7'] as const) }),
+  draw: (p) => B.bohrungWelle({ n: `${p.D} ${p.kl}`, o: '', u: '' }, { n: String(p.D), o: '0', u: sg(-(p.D <= 50 ? 11 : 13) / 1000) }, 'Gehäusebohrung und Lager-Aussenring', ['Gehäuse (Schnitt)', 'Aussenring (Ansicht)']),
+  text: (p) => {
+    const b = tab(p.D, p.kl), ring = p.D <= 50 ? 11 : 13;
+    return `geg.: Rillenkugellager, Aussenring ⌀${p.D} 0/−${fmt(ring / 1000, 3)}. Gehäusebohrung ⌀${p.D} ${p.kl}: ES = ${su(b[1])} µm, EI = ${su(b[0])} µm.<br>ges.: Grenzmasse der Bohrung, Höchstspiel ${PSH}, Höchstübermass ${PUH}.`;
+  },
+  asks: (p) => {
+    const b = tab(p.D, p.kl), ring = p.D <= 50 ? 11 : 13;
+    return [
+      mm(`a) Höchstmass Bohrung ${GoB}`, p.D + b[1] / 1000),
+      mm(`b) Mindestmass Bohrung ${GuB}`, p.D + b[0] / 1000),
+      um(`c) Höchstspiel ${PSH}`, b[1] + ring),
+      umS(`d) Höchstübermass ${PUH} (mit Vorzeichen)`, b[0] - 0),
+      wahl('e) Zu welchem Passungssystem gehört diese Paarung?', p.o[4], 'Einheitswelle', [
+        ['Einheitsbohrung', `Die Bohrung hat ${p.kl}, nicht H. Der Aussenring liegt wie eine h-Welle unter der Nulllinie.`],
+        ['gar keinem System', 'Der Ring ist das feste Teil (wie h). Man passt die Bohrung an: Einheitswelle.'],
+      ]),
+    ];
+  },
+  fehler: (p) => {
+    const b = tab(p.D, p.kl), ring = p.D <= 50 ? 11 : 13;
+    const f = [{ ask: 3, v: -b[0], msg: VORZ }];
+    if (b[1] !== 0) f.push({ ask: 2, v: b[1], msg: `${PSH} = ${GoB} − ${GuW}. Das Mindestmass des Rings ist ${mmT(p.D - ring / 1000)}, nicht ${p.D},000.` });
+    return f;
+  },
+  tipps: () => [
+    'Der Aussenring ist das Aussenteil (Welle): es = 0, ei = negativ. Er liegt wie h an der Nulllinie.',
+    `${PSH} = ${GoB} − ${GuW} (grösste Bohrung, kleinster Ring).`,
+    `${PUH} = ${GuB} − ${GoW} (kleinste Bohrung, grösster Ring). Negativ = Übermass.`,
+  ],
+  loesung: (p) => {
+    const b = tab(p.D, p.kl), ring = p.D <= 50 ? 11 : 13;
+    return [
+      `a) ${GoB} = ${p.D} + (${sg(b[1] / 1000)}) = ${mmT(p.D + b[1] / 1000)} mm. b) ${GuB} = ${p.D} + (${sg(b[0] / 1000)}) = ${mmT(p.D + b[0] / 1000)} mm.`,
+      `c) ${PSH} = ${mmT(p.D + b[1] / 1000)} − ${mmT(p.D - ring / 1000)} = ${fmt((b[1] + ring) / 1000, 3)} mm = ${b[1] + ring} µm.`,
+      `d) ${PUH} = ${mmT(p.D + b[0] / 1000)} − ${p.D},000 = ${sg(b[0] / 1000)} mm = ${b[0]} µm. Spiel oder Übermass möglich: Übergangspassung.`,
+      'e) Einheitswelle: Der Lagerring ist gegeben, die Bohrung wird angepasst.',
+    ];
+  },
+});
+
+const a31 = task<O & { n: number; x: number }>({
+  id: 'pa31', karte: 'beurteilen', stufe: 2, familie: 'rechnen', title: 'Pressverband: Übermass mit gemessener Welle', src: 'Prüfung MT Niet- und Pressverbindung (40H7 / 40,038)',
+  gen: () => { const n = pick(NENN); return { o: reihen(), n, x: tab(n, 'H7')[1] + pick([5, 8, 13, 17]) }; },
+  draw: (p) => B.bohrungWelle({ n: `${p.n} H7`, o: '', u: '' }, { n: mmT(p.n + p.x / 1000), o: '', u: '' }, 'Bohrung H7 und gemessene Welle', ['Nabe mit Bohrung (Schnitt)', 'Welle, Istmass gemessen']),
+  text: (p) => `geg.: Nabe mit Bohrung ⌀${p.n} H7 (ES = +${tab(p.n, 'H7')[1]} µm, EI = 0). Die Welle wurde gemessen: Istmass ⌀${mmT(p.n + p.x / 1000)} mm.<br>ges.: Mit welchem Übermass ist zu rechnen?`,
+  asks: (p) => {
+    const T = tab(p.n, 'H7')[1];
+    return [
+      mm(`a) Höchstmass Bohrung ${GoB}`, p.n + T / 1000),
+      umS(`b) Höchstübermass ${PUH} (kleinste Bohrung, mit Vorzeichen)`, -p.x),
+      umS(`c) Mindestübermass ${PUM} (grösste Bohrung, mit Vorzeichen)`, T - p.x),
+      wahl('d) Gibt es mit dieser Welle sicher Übermass?', p.o[3], 'Ja, auch die grösste Bohrung ist kleiner', [
+        ['Nein, bei grosser Bohrung gibt es Spiel', `Die grösste Bohrung hat ${mmT(p.n + T / 1000)} mm. Die Welle ist grösser.`],
+        ['Das hängt vom Werkstoff der Nabe ab', 'Spiel oder Übermass ergibt sich nur aus den Massen vor dem Fügen.'],
+        ['Nein, H7 ist immer eine Spielpassung', 'H7 legt nur die Bohrung fest. Die Passungsart ergibt sich erst mit der Welle.'],
+      ]),
+    ];
+  },
+  fehler: (p) => { const T = tab(p.n, 'H7')[1]; return [{ ask: 1, v: p.x, msg: VORZ }, { ask: 2, v: p.x - T, msg: VORZ }, { ask: 2, v: -p.x, msg: `Für das Mindestübermass die grösste Bohrung nehmen: ${mmT(p.n + T / 1000)} mm.` }]; },
+  tipps: (p) => [
+    `${GoB} = ${p.n} + ${fmt(tab(p.n, 'H7')[1] / 1000, 3)}. ${GuB} = ${p.n},000.`,
+    `Übermass = Bohrung − Welle (negativ). Die Welle hat ein festes Istmass.`,
+    `${PUH}: kleinste Bohrung − Welle. ${PUM}: grösste Bohrung − Welle.`,
+  ],
+  loesung: (p) => {
+    const T = tab(p.n, 'H7')[1], ist = mmT(p.n + p.x / 1000);
+    return [
+      `a) ${GoB} = ${p.n} + ${fmt(T / 1000, 3)} = ${mmT(p.n + T / 1000)} mm.`,
+      `b) ${PUH} = ${p.n},000 − ${ist} = −${fmt(p.x / 1000, 3)} mm = −${p.x} µm.`,
+      `c) ${PUM} = ${mmT(p.n + T / 1000)} − ${ist} = −${fmt((p.x - T) / 1000, 3)} mm = ${T - p.x} µm.`,
+      `d) Beide Werte negativ: Es gibt sicher Übermass, zwischen ${p.x - T} und ${p.x} µm.`,
+    ];
+  },
+});
+
+const IT9: Record<string, number> = { '18-30': 52, '30-50': 62, '50-80': 74, '80-120': 87 };
+const IT12: Record<string, number> = { '18-30': 210, '30-50': 250, '50-80': 300, '80-120': 350 };
+const ber4 = (n: number) => (n <= 30 ? '18-30' : n <= 50 ? '30-50' : n <= 80 ? '50-80' : '80-120');
+const a32 = task<O & { n: number; m: number }>({
+  id: 'pa32', karte: 'iso', stufe: 2, familie: 'rechnen', title: 'js liegt symmetrisch, h liegt unter der Nulllinie', src: 'FK S. 49–50, TB S. 81',
+  gen: () => ({ o: reihen(), n: pick([25, 40, 63, 80, 100]), m: pick([25, 40, 63, 80, 100]) }),
+  draw: () => B.tabelle('Grundtoleranzen in µm', [['Nennmass (mm)', 'IT9', 'IT12'], ...['18-30', '30-50', '50-80', '80-120'].map((b) => [`über ${b.replace('-', ' bis ')}`, String(IT9[b]), String(IT12[b])])], [220, 110, 110]),
+  text: (p) => `Bestimmen Sie die Abmasse für ⌀${p.n} js12 und ⌀${p.m} h9. Bei js (JS) liegt das Toleranzfeld symmetrisch zur Nulllinie. Bei h ist das obere Abmass 0.`,
+  asks: (p) => {
+    const T12 = IT12[ber4(p.n)], T9 = IT9[ber4(p.m)];
+    return [
+      mm(`a) ⌀${p.n} js12: Grenzabmass (±)`, T12 / 2000),
+      mm(`b) ⌀${p.n} js12: Mindestmass`, p.n - T12 / 2000),
+      mm(`c) ⌀${p.m} h9: unteres Abmass ei (mit Vorzeichen)`, -T9 / 1000),
+      wahl(`d) Wie steht ⌀${p.m} h9 richtig mit Abmassen in der Zeichnung?`, p.o[3], `⌀${p.m} 0/−${fmt(T9 / 1000, 3)}`, [
+        [`⌀${p.m} +0/−${fmt(T9 / 1000, 3)}`, 'Ein Abmass null schreibt man ohne Vorzeichen.'],
+        [`⌀${p.m} −${fmt(T9 / 1000, 3)}/0`, 'Das obere (grössere) Abmass steht über dem unteren.'],
+        [`⌀${p.m} ±${fmt(T9 / 2000, 3)}`, 'Das gilt für js9, nicht für h9. h liegt ganz unter der Nulllinie.'],
+      ]),
+    ];
+  },
+  fehler: (p) => {
+    const T12 = IT12[ber4(p.n)], T9 = IT9[ber4(p.m)];
+    return [
+      { ask: 0, v: T12 / 1000, msg: 'Das ist die ganze Toleranz. Bei js liegt je die Hälfte über und unter der Nulllinie.' },
+      { ask: 2, v: T9 / 1000, msg: 'Bei h ist es = 0. Das untere Abmass ist negativ.' },
+    ];
+  },
+  tipps: (p) => [
+    `Zeile nach dem Nennmass: ⌀${p.n} liegt im Bereich ${ber4(p.n).replace('-', ' bis ')}, ⌀${p.m} im Bereich ${ber4(p.m).replace('-', ' bis ')}.`,
+    'js: Grenzabmass = ± Toleranz / 2. h: es = 0, ei = − Toleranz.',
+    'Abmass null ohne Vorzeichen schreiben. Das obere Abmass steht oben.',
+  ],
+  loesung: (p) => {
+    const T12 = IT12[ber4(p.n)], T9 = IT9[ber4(p.m)];
+    return [
+      `a) IT12 = ${T12} µm = ${fmt(T12 / 1000, 2)} mm. ⌀${p.n} js12 = ⌀${p.n} ±${fmt(T12 / 2000, 3)} mm.`,
+      `b) ${p.n} − ${fmt(T12 / 2000, 3)} = ${mmT(p.n - T12 / 2000)} mm.`,
+      `c) IT9 = ${T9} µm: ⌀${p.m} h9 = ⌀${p.m} 0/−${fmt(T9 / 1000, 3)}, also ei = −${fmt(T9 / 1000, 3)} mm.`,
+      'd) Null ohne Vorzeichen, oberes Abmass oben.',
+    ];
+  },
+});
+
+export const AUFGABEN: Task[] = [a1, a2, a3, a4, a5, a22, a23, a6, a7, a31, a8, a9, a10, a32, a26, a11, a12, a13, a29, a14, a15, a16, a17, a24, a25, a30, a18, a27, a28, a19, a20, a21];

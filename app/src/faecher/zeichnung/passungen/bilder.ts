@@ -52,7 +52,7 @@ function dmSenk(s: S, x: number, y1: number, y2: number, t: Tol) {
 }
 
 /** Nabe im Schnitt mit Bohrung (links) und/oder Welle in der Ansicht (rechts). */
-export function bohrungWelle(b: Tol | null, w: Tol | null, titel = 'Bohrung und Welle'): S {
+export function bohrungWelle(b: Tol | null, w: Tol | null, titel = 'Bohrung und Welle', noten: [string, string] = ['Nabe mit Bohrung (Schnitt)', 'Welle (Ansicht)']): S {
   const s = blatt(330, titel);
   const cy = 160;
   const zeichneB = (x0: number) => {
@@ -64,7 +64,7 @@ export function bohrungWelle(b: Tol | null, w: Tol | null, titel = 'Bohrung und 
     linie(s, x0, cy + d / 2, x0 + L, cy + d / 2, KANTE);
     mitte(s, x0 - 14, cy, x0 + L + 14, cy);
     if (b) dmSenk(s, x0 + L / 2 + 40, cy - d / 2, cy + d / 2, { ...b, n: '⌀' + b.n });
-    notiz(s, x0, bot + 24, 'Nabe mit Bohrung (Schnitt)');
+    notiz(s, x0, bot + 24, noten[0]);
   };
   const zeichneW = (x0: number) => {
     const L = 170, d = 150;
@@ -74,7 +74,7 @@ export function bohrungWelle(b: Tol | null, w: Tol | null, titel = 'Bohrung und 
     linie(s, x0 + L + 4, cy - d / 2, xm + 6, cy - d / 2);
     linie(s, x0 + L + 4, cy + d / 2, xm + 6, cy + d / 2);
     if (w) dmSenk(s, xm, cy - d / 2, cy + d / 2, { ...w, n: '⌀' + w.n });
-    notiz(s, x0, cy + 125 + 24, 'Welle (Ansicht)');
+    notiz(s, x0, cy + 125 + 24, noten[1]);
   };
   if (b && w) { zeichneB(20); zeichneW(340); }
   else if (b) zeichneB(220);
@@ -256,6 +256,32 @@ export function lagerstelle(): S {
   nr('2', x0 + L - 70, 112, 590, 98);
   notiz(s, x0 + 6, 24, 'Gehäuse');
   notiz(s, 20, 105, 'Welle');
-  notiz(s, x0 + 8, 106, 'Buchse', { fill: C.INK, 'font-size': 14 });
+  notiz(s, x0 + 8, 107, 'Buchse', { fill: C.INK, 'font-size': 16 });
+  return s;
+}
+
+/** Platte mit Fase (oben links), Rundung (unten links) und Schräge (rechts, Winkel alpha zur Waagrechten). Texte frei. */
+export function platteFaseRadiusWinkel(fase: string, radius: string, winkel: string, alpha: number): S {
+  const s = blatt(330, 'Platte mit Fase, Rundung und Schräge');
+  const xl = 80, xr = 560, yo = 90, yu = 250, f = 30, r = 34;
+  const dy = yu - 30 - yo;
+  const xb = xr - dy / Math.tan((alpha * Math.PI) / 180);
+  const d = `M ${xl + f} ${yo} L ${xb} ${yo} L ${xr} ${yu - 30} L ${xr} ${yu} L ${xl + r} ${yu} A ${r} ${r} 0 0 1 ${xl} ${yu - r} L ${xl} ${yo + f} Z`;
+  s.append(el('path', { d, fill: FUELL, stroke: C.INK, 'stroke-width': KANTE }));
+  // Winkel: waagrechte Hilfslinie und Bogen an der Ecke oben
+  linie(s, xb, yo, xb + 150, yo, DUENN);
+  const ra = 95, a = (alpha * Math.PI) / 180;
+  s.append(el('path', { d: `M ${xb + ra} ${yo} A ${ra} ${ra} 0 0 1 ${xb + ra * Math.cos(a)} ${yo + ra * Math.sin(a)}`, fill: 'none', stroke: C.INK, 'stroke-width': DUENN, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }));
+  txt(s, xb + ra + 10, yo + 34, winkel, { 'font-size': FS, fill: C.L });
+  // Fase: Hinweislinie
+  linie(s, xl + f / 2, yo + f / 2, xl - 20, yo - 40, DUENN);
+  linie(s, xl - 20, yo - 40, xl + 110, yo - 40, DUENN);
+  txt(s, xl - 14, yo - 47, fase, { 'font-size': FS, fill: C.L });
+  // Radius: Masslinie vom Mittelpunkt bis zum Bogen, aussen weitergeführt zur Masszahl
+  const mx = xl + r, my = yu - r, k = 0.7071;
+  linie(s, mx, my, mx - r * k, my + r * k, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
+  linie(s, mx - r * k, my + r * k, mx - r * k - 40, my + r * k + 44, DUENN);
+  linie(s, mx - r * k - 40, my + r * k + 44, mx - r * k + 64, my + r * k + 44, DUENN);
+  txt(s, mx - r * k - 34, my + r * k + 37, radius, { 'font-size': FS, fill: C.L });
   return s;
 }
