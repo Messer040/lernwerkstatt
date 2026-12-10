@@ -277,7 +277,7 @@ export function pyramide(o: { a1: number; a2: number; h: number; l1: string; l2:
 
 // ---------- Lochkreis ----------
 export function lochkreis(o: { d: number; loch: number; aussen: number; ld: string; lx: string; loes?: string }): S {
-  const m = 250 / o.aussen, R = (o.d * m) / 2, r = Math.max(8, (o.loch * m) / 2), s = blatt(345, 'Flansch mit vier Bohrungen'), x = 290, y = 148;
+  const m = 250 / o.aussen, R = (o.d * m) / 2, r = Math.max(8, (o.loch * m) / 2), s = blatt(365, 'Flansch mit vier Bohrungen'), x = 290, y = 168;
   kr(s, x, y, 125, C.STAHL);
   s.append(el('circle', { cx: x, cy: y, r: R, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3' }));
   const L: P[] = [[x + R, y], [x, y + R], [x - R, y], [x, y - R]];
@@ -358,7 +358,7 @@ export function kugelzapfen(o: { D: number; d: number; L: number; lD: string; ld
 
 // ---------- Brinell ----------
 export function brinell(o: { D: number; d: number; lD: string; ld: string; lh: string; loes?: [string, string, string] }): S {
-  const s = blatt(400, 'Kugeleindruck im Schnitt'), R = 120, m = (2 * R) / o.D, e = (o.d * m) / 2, u = Math.sqrt(R * R - e * e), x = 280, y = 175, ys = y + u;
+  const s = blatt(412, 'Kugeleindruck im Schnitt'), R = 120, m = (2 * R) / o.D, e = (o.d * m) / 2, u = Math.sqrt(R * R - e * e), x = 280, y = 175, ys = y + u;
   schnitt(s, `M${x - 170},${ys} L${x - e},${ys} A${R},${R} 0 0 0 ${x + e},${ys} L${x + 170},${ys} L${x + 170},${ys + 70} L${x - 170},${ys + 70} Z`);
   s.append(el('circle', { cx: x, cy: y, r: R, fill: '#eef1f5', stroke: C.INK, 'stroke-width': LB.breit }));
   if (o.loes) hilfe(s, [x, ys], [x + e, ys], [x, y], { ges: 'kat2', r: 16 });
@@ -400,8 +400,8 @@ export function fraeser(o: { d: number; a: number; ld: string; la: string; ls: s
 
 // ---------- Lochabstand schräg ----------
 export function lochung(o: { u: number; v: number; d: number; lu: string; lv: string; ld: string; lx: string; loes?: string }): S {
-  const m = Math.min(300 / o.u, 170 / o.v), u = o.u * m, v = o.v * m, r = (o.d * m) / 2, s = blatt(Math.round(v + 190), 'Platte mit zwei Bohrungen');
-  const x = 320 - u / 2, y = 68 + v, A: P = [x, y], B: P = [x + u, y - v], rand = 46;
+  const m = Math.min(300 / o.u, 170 / o.v), u = o.u * m, v = o.v * m, r = (o.d * m) / 2, s = blatt(Math.round(v + 222), 'Platte mit zwei Bohrungen');
+  const x = 320 - u / 2, y = 100 + v, A: P = [x, y], B: P = [x + u, y - v], rand = 46;
   poly(s, [[x - rand, y - v - rand], [x + u + rand, y - v - rand], [x + u + rand, y + rand], [x - rand, y + rand]]);
   kr(s, A[0], A[1], r); kr(s, B[0], B[1], r);
   if (o.loes) hilfe(s, [B[0], A[1]], A, B, { ges: 'hyp' });
@@ -418,7 +418,7 @@ export function lochung(o: { u: number; v: number; d: number; lu: string; lv: st
 export function zahntrieb(o: { D: number; d: number; h: number; lD: string; ld: string; lh: string; lx: string; loes?: string }): S {
   const c = (o.D + o.d) / 2, b = Math.sqrt(c * c - o.h * o.h), m = Math.min(380 / (b + c), 250 / Math.max(o.D, o.h + c));
   const R = (o.D * m) / 2, r = (o.d * m) / 2, h = o.h * m, w = b * m;
-  const x1 = 100 + r, x2 = x1 + w, y2 = Math.max(R, r - h) + 50, y1 = y2 + h, yu = Math.max(y1 + r, y2 + R), s = blatt(Math.round(yu + 90), 'Zahntrieb: zwei Teilkreise');
+  const x1 = 100 + r, x2 = x1 + w, y2 = Math.max(R, r - h) + 62, y1 = y2 + h, yu = Math.max(y1 + r, y2 + R), s = blatt(Math.round(yu + 90), 'Zahntrieb: zwei Teilkreise');
   for (const [x, y, q] of [[x1, y1, r], [x2, y2, R]]) {
     s.append(el('circle', { cx: x, cy: y, r: q, fill: '#eef4fb', stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3', 'stroke-width': 1.4 }));
     kr(s, x, y, 13);

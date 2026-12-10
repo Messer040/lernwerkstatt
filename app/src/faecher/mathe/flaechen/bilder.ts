@@ -186,7 +186,7 @@ export const quadrat = (l: number) => zeichne('Querschnitt eines Stabs', l, l, {
 export const schief = (l: number, b: number, v: number, c: number) => zeichne('Viereck mit schrägen Seiten', l + v, b, {
   formen: [{ w: poly([0, 0], [l, 0], [l + v, b], [v, b]), f: 'blech' }], maxH: 190,
   masse: [{ m: 'h', a: [0, 0], b: [l, 0], t: `${l}`, s: -1 }, { m: 'v', a: [l, 0], b: [l + v, b], t: `b = ${b}`, s: 1 }, { m: 's', a: [0, 0], b: [v, b], t: `${c}`, ab: 30 }],
-  rand: { l: 60, r: 70 },
+  rand: { l: 60, r: 70, o: 30 },
 });
 export function trapez(l1: number, l2: number, b: number, o: { lm?: boolean; l2?: string } = {}): S {
   const d = (l1 - l2) / 2;
@@ -231,7 +231,7 @@ export function vieleck(n: number, D: number, o: { l?: string; d?: string } = {}
   return zeichne('Regelmässiges Vieleck', D, D, {
     formen: [{ kreis: [c[0], c[1], D / 2], f: 'ohne', duenn: true, strich: true }, { w: poly(...e), f: 'blech' }, { kreis: [c[0], c[1], u], f: 'ohne', duenn: true, strich: true }], mitte: kreuz(c, D / 2), maxH: 240,
     masse: [{ m: 'v', a: [D / 2, 0], b: [D / 2, D], t: `D = ${D}`, s: -1 }, { m: 'd', c, r: u, w, t: o.d ?? 'd = ?', lang: 46 }, { m: 'h', a: q[0], b: q[1], t: o.l ?? 'l = ?', s: -1 }],
-    rand: { r: 150, o: 30 },
+    rand: { r: 150, o: 44 },
   });
 }
 
@@ -274,7 +274,7 @@ export function bogen(art: 'ausschnitt' | 'abschnitt', r: number, a: number, o: 
   if (o.l) m.push({ m: 'h', a: q, b: p, t: o.l, s: 1 });
   if (o.b) m.push({ m: 'v', a: q, b: [r, 2 * r], t: o.b, s: -1 });
   return zeichne('Teil einer Kreisfläche', 2 * r, 2 * r, {
-    formen: [{ kreis: [r, r, r], f: 'ohne', duenn: true, strich: true }, { w, f: 'blech' }], mitte: kreuz(c, r), maxH: 250, masse: m, rand: { r: 110, l: 66 },
+    formen: [{ kreis: [r, r, r], f: 'ohne', duenn: true, strich: true }, { w, f: 'blech' }], mitte: kreuz(c, r), maxH: 250, masse: m, rand: { r: 110, l: 66, o: o.lB ? 34 : undefined },
     linien: art === 'abschnitt' ? [[c, p], [c, q]] : [], texte: o.lB ? [A(auf(c, r * 1.16, 90 - a * 0.28), 'l_B', { fill: C.L, 'text-anchor': 'start' })] : [],
   });
 }

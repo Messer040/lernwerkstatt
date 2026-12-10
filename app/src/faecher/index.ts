@@ -33,6 +33,16 @@ import { federn } from './maschinen/federn';
 import { daempfung } from './maschinen/daempfung';
 import { dichtungen } from './maschinen/dichtungen';
 import { riemenKetten } from './maschinen/riemen-ketten';
+import { druckHydraulik } from './physik/druck';
+import { WISSEN as W_PD } from './physik/druck/extra';
+import { pythagoras } from './mathe/pythagoras';
+import { WISSEN as W_PY } from './mathe/pythagoras/extra';
+import { winkelfunktionen } from './mathe/winkelfunktionen';
+import { WISSEN as W_WF } from './mathe/winkelfunktionen/extra';
+import { flaechen } from './mathe/flaechen';
+import { WISSEN as W_FL } from './mathe/flaechen/extra';
+import { volumen } from './mathe/volumen';
+import { WISSEN as W_VO } from './mathe/volumen/extra';
 import { uebersetzung } from './maschinen/uebersetzung';
 import { wellen } from './maschinen/wellen';
 import { lagerarten } from './maschinen/lagerarten';
@@ -77,16 +87,16 @@ export const FAECHER: Fach[] = [
     id: 'physik',
     title: 'Physik',
     kurz: 'Kräfte, Momente, Lager, Reibung, Arbeit',
-    kapitel: [kraefteAddieren, kraefteZerlegen, drehmoment, anDerWand, lagerkraefte, kettenaufgaben, umfangskraft, reibung, arbeitEnergie, leistungWirkungsgrad, einfacheMaschinen, beschleunigungGewichtskraft, bewegungen, biegen, knobelaufgaben, einheiten],
-    wissen: WISSEN_PHYSIK,
+    kapitel: [kraefteAddieren, kraefteZerlegen, drehmoment, anDerWand, lagerkraefte, kettenaufgaben, umfangskraft, reibung, arbeitEnergie, leistungWirkungsgrad, einfacheMaschinen, beschleunigungGewichtskraft, bewegungen, biegen, druckHydraulik, knobelaufgaben, einheiten],
+    wissen: [...WISSEN_PHYSIK, ...W_PD],
   },
   {
     id: 'mathe',
     title: 'Mathematik',
     kurz: 'Gleichungen, Formeln umstellen, Grössen und Einheiten',
-    kapitel: [matheFormeln],
-    geplant: ['Pythagoras', 'Winkelfunktionen', 'Längen, Teilung, Kreisumfang', 'Flächen und Verschnitt', 'Volumen, Masse, Gewichtskraft', 'Schluss-, Prozent-, Zeit- und Winkelrechnung', 'Grundrechnen, Brüche, Potenzen, Wurzeln', 'Diagramme und Funktionen'],
-    wissen: WISSEN_MATHE,
+    kapitel: [matheFormeln, pythagoras, winkelfunktionen, flaechen, volumen],
+    geplant: ['Längen, Teilung, Kreisumfang', 'Schluss-, Prozent-, Zeit- und Winkelrechnung', 'Grundrechnen, Brüche, Potenzen, Wurzeln', 'Diagramme und Funktionen'],
+    wissen: [...WISSEN_MATHE, ...W_PY, ...W_WF, ...W_FL, ...W_VO],
   },
   {
     id: 'elektro',

@@ -10,7 +10,7 @@ export const OP = (op: string) => ` &nbsp;<span style="color:${C.GRAU};font-weig
 /** Eine Zeile des Rechenwegs als HTML. Resultat doppelt unterstrichen (wie an der Prüfung). */
 export function zeileHtml(z: Zeile): string {
   const gl = `${alsHtml(z.l)} = ${alsHtml(z.r)}`;
-  if (z.ergebnis) return `<span class="eq" style="border-bottom:4px double ${C.R};padding-bottom:2px">${gl}</span>`;
+  if (z.ergebnis) return `<span class="eq" style="display:inline-block;vertical-align:middle;max-width:100%;border-bottom:4px double ${C.R};padding-bottom:2px">${gl}</span>`;
   return eq(gl) + (z.op ? OP(z.op) : '');
 }
 

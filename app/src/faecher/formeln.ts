@@ -9,6 +9,11 @@ import * as MW from './maschinen/getriebearten/mw/extra';
 import * as RK from './maschinen/riemen-ketten/extra';
 import * as ML from './maschinen/mw-lager/extra';
 import * as ZM from './maschinen/zahnrad/mw/extra';
+import * as PD from './physik/druck/extra';
+import * as PY from './mathe/pythagoras/extra';
+import * as WF from './mathe/winkelfunktionen/extra';
+import * as FL from './mathe/flaechen/extra';
+import * as VO from './mathe/volumen/extra';
 
 export const FORMELN: Record<string, Record<string, string[]>> = {
   'physik/addieren': {
@@ -696,3 +701,9 @@ Object.assign(FORMELN['maschinen/wellen'], ML.FORMELN_WELLEN);
 Object.assign(FORMELN['maschinen/lagerarten'], ML.FORMELN_LAGER);
 Object.assign(FORMELN['maschinen/fuehrungen'], ML.FORMELN_FUEHRUNGEN);
 Object.assign(FORMELN['maschinen/zahnrad'], ZM.FORMELN);
+// Buchpakete 10.12.2026
+FORMELN['physik/druck'] = PD.FORMELN;
+FORMELN['mathe/pythagoras'] = PY.FORMELN;
+FORMELN['mathe/winkelfunktionen'] = WF.FORMELN;
+FORMELN['mathe/flaechen'] = FL.FORMELN;
+FORMELN['mathe/volumen'] = VO.FORMELN;

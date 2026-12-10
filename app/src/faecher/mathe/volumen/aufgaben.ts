@@ -24,8 +24,7 @@ const FO = (...f: string[]) => `Formel ohne Zahlen: ${f.map((x) => eq(alsHtml(x)
 /** Rechenzeile. */
 const Z = (t: string, vor = '') => `${vor ? `${vor} ` : ''}${eq(alsHtml(t))}`;
 /** Resultat, doppelt unterstrichen. */
-// inline-block: Der Doppelstrich liegt unter dem ganzen Bruch, nicht im Nenner.
-const E = (l: string, r: string, vor = '') => `${vor ? `${vor} ` : ''}${zeileHtml({ l, r, ergebnis: true }).replace('style="', 'style="display:inline-block;vertical-align:middle;max-width:100%;')}`;
+const E = (l: string, r: string, vor = '') => `${vor ? `${vor} ` : ''}${zeileHtml({ l, r, ergebnis: true })}`;
 /** Wert mit Einheit, vier gültige Ziffern. */
 const q = (v: number, e: string, d = v >= 1000 ? 0 : stellen(v) + 1) => `${fmt(v, d)} ${e}`;
 /** Gegebener Wert mit Einheit. */

@@ -177,7 +177,7 @@ export function skala(o: { pabs: number; tabs: string; te: string }): S {
   const s = bild('Druckskala mit absolutem Druck und Überdruck', 310);
   const X = (b: number) => 92 + 125 * b;
   for (const b of [0, 1]) for (const [a, e] of [[30, 192], [227, 258]]) line(s, X(b), a, X(b), e, { stroke: C.GRAU, 'stroke-dasharray': '7 5' });
-  const pfeil = (y: number, a: number, b: number, t: string, x: number) => { vPfeil(s, X(a), y, X(b), y, 4); T(s, x, y - 10, t, { ...VT, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5 }); };
+  const pfeil = (y: number, a: number, b: number, t: string, x: number) => { vPfeil(s, X(a), y, X(b), y, 4); T(s, x, y - 16, t, { ...VT, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5 }); };
   pfeil(46, 0, o.pabs, o.tabs, X(0) + 4);
   pfeil(98, 0, 1, 'p_amb = 1 bar', X(0) + 4);
   pfeil(150, 1, o.pabs, o.te, X(1) + (o.pabs > 1 ? 4 : 10));

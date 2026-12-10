@@ -31,11 +31,11 @@ Prüfungsstil: Qualifikationsnachweis (QN) = 5–7 Rechenaufgaben à 2 P mit Bil
 | Sem. | Fach | Prüfung | In der Lernwerkstatt |
 | --- | --- | --- | --- |
 | 1 | Zeichnungstechnik | Klausur 1 ohne Unterlagen: Papierformate, Massstäbe, Linienarten und -breiten, Normung, Normschrift | ja: `zeichnung/grundlagen` (46 Aufgaben zg1–zg46, viele Auswahlfragen im Klausurstil), 05.12. |
-| 1 | Technische Grundlagen | QN Flächen, Volumen, Masse, Gewichtskraft | teilweise (Knobel ●, Biegen), Mathe-Fach fehlt |
+| 1 | Technische Grundlagen | QN Flächen, Volumen, Masse, Gewichtskraft | erledigt 10.12., `mathe/flaechen` (fl21, fl22, fl31), `mathe/volumen` (vo16, vo17) |
 | 1 | Technische Grundlagen | QN Koordinaten, Zeit- und Winkelberechnungen, Flächen | fehlt (Mathe) |
 | 1 | Technische Grundlagen | QN Gleichungen | abgedeckt 05.12.: neu/#/mathe/formeln fu1–fu8 (alle 10 QN-Aufgaben, x im Nenner, Probe, Fehler finden), dazu Formeln umstellen fu9–fu16 |
-| 2 | Technische Grundlagen | QN Pythagoras | fehlt (Mathe), nur in Physik-Aufgaben |
-| 2 | Technische Grundlagen | QN Winkelfunktionen am rechtwinkligen Dreieck | fehlt (Mathe), nur in Kräfte zerlegen |
+| 2 | Technische Grundlagen | QN Pythagoras | erledigt 10.12., `mathe/pythagoras` (py14, py15, py20, py24, py25) |
+| 2 | Technische Grundlagen | QN Winkelfunktionen am rechtwinkligen Dreieck | erledigt 10.12., `mathe/winkelfunktionen` (wf12–wf16) |
 | 2 | Technische Grundlagen | QN Mathematik Repetition (F_G, Pythagoras, Bohrer-Anschnitt, gestreckte Länge, Fläche) | teilweise |
 | 2 | Maschinentechnik | Klausur 1 Kegel (Kegelverhältnis, Morse-/Steilkegel, Kegelwinkel) | neu/#/maschinen/kegel (29 Aufgaben kg1–kg29 seit 05.12.: Morse-/Steilkegel, Konizität, Δd = L : x, Kegelwinkel in ° ′ ″ im Klausurstil, Angabe auf der Zeichnung) |
 | 2 | Zeichnungstechnik | Klausur 1 Bemassung (Drehteil fertigungsgerecht, Gewindefreistich, Parallel-/Koordinatenbemassung) | ja: `zeichnung/bemassung`, `zeichnung/gewinde` |
@@ -123,7 +123,7 @@ Ausnahme: Kommt in der Schule ein Test (z. B. Zahnräder, ISO GPS), diesen kurz 
 - [x] Anwendung Biegen (gestreckte Länge) → neu/#/physik/biegen, 24.11.
 
 ### Etappe 3: Physik, fehlende Themen (ca. 2 Sitzungen, Schule erst 5. Sem.)
-- [ ] Druck: Druck, Luftdruck, Über- und Unterdruck, Schweredruck, Pascal, Hydraulik
+- [x] (10.12., `physik/druck`) Druck: Druck, Luftdruck, Über- und Unterdruck, Schweredruck, Pascal, Hydraulik
 - [ ] Wärmelehre: Temperatur (°C, K), Wärmeausdehnung, Wärmeenergie, Aggregatzustände, Wärmeübertragung
 
 ### Etappe 4: Abschluss (ca. 2 Sitzungen)

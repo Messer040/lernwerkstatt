@@ -19,6 +19,11 @@ import * as MW from './maschinen/getriebearten/mw/extra';
 import * as RK from './maschinen/riemen-ketten/extra';
 import * as ML from './maschinen/mw-lager/extra';
 import * as ZM from './maschinen/zahnrad/mw/extra';
+import * as PD from './physik/druck/extra';
+import * as PY from './mathe/pythagoras/extra';
+import * as WF from './mathe/winkelfunktionen/extra';
+import * as FL from './mathe/flaechen/extra';
+import * as VO from './mathe/volumen/extra';
 
 export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   // Werkstoff: Wärmebehandlung
@@ -81,4 +86,4 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };
 
-Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER);
+Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER, PD.BILDER, PY.BILDER, WF.BILDER, FL.BILDER, VO.BILDER);
