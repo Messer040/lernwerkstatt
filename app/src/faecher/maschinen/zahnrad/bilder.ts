@@ -1,5 +1,5 @@
 // Bauteilbilder für das Kapitel Zahnräder: Masse berechnen.
-import { C, blatt, el, line, massH, massV, mittellinie, txt } from '../../../core/draw/svg';
+import { C, blatt, el, gross, line, massH, massV, mittellinie, txt } from '../../../core/draw/svg';
 
 const blau = (s: SVGSVGElement, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
   txt(s, x, y, t, { fill: C.L, 'font-weight': 600, 'font-size': 14, ...o });
@@ -58,32 +58,33 @@ export function rad(p: { z: number }, o: { d?: string; da?: string; df?: string;
   return s;
 }
 
-/** Ausschnitt Verzahnung (gestreckt) mit h_a, h_f, h, p und Kopfspiel c. */
+/**
+ * Ausschnitt Verzahnung (gestreckt) mit h_a, h_f, h, p und Kopfspiel c.
+ * Echte Verhältnisse: h_a = m, h_f = 1,25 · m, c = 0,25 · m, p = π · m, Flanke unter 20° (m = 80 Bildpunkte).
+ */
 export function zahn(o: { ha?: string; hf?: string; h?: string; p?: string; c?: string; m?: string } = {}) {
-  const s = blatt(300, 'Zahn mit Kopfhöhe, Fusshöhe und Teilung');
-  const yK = 60, yT = 124, yF = 204, x0 = 170, pw = 150; // Kopf-, Teil-, Fusslinie; Teilung in px
-  const pts: string[] = [`${x0 - 20},${yF}`];
-  for (let i = 0; i < 3; i++) {
-    const a = x0 + i * pw;
-    pts.push(`${a},${yF}`, `${a + 30},${yK}`, `${a + 50},${yK}`, `${a + 80},${yF}`);
-  }
-  pts.push(`${x0 + 3 * pw - 20},${yF}`, `${x0 + 3 * pw - 20},${yF + 40}`, `${x0 - 20},${yF + 40}`);
-  s.append(el('polygon', { points: pts.join(' '), fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.2 }));
-  line(s, x0 - 30, yK, x0 + 3 * pw - 10, yK, { stroke: C.GRAU, 'stroke-width': 0.6 });
-  line(s, x0 - 30, yT, x0 + 3 * pw - 10, yT, { stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': '12 3 2 3' });
-  txt(s, x0 + 3 * pw - 24, yT - 6, 'Teilkreis', { fill: C.L, 'font-size': 13, 'text-anchor': 'end' });
-  // Gegenrad: Kopf reicht bis yF - c
-  const yG = yF - 16;
-  line(s, x0 + 88, yG, x0 + pw - 8, yG, { stroke: C.GRAU, 'stroke-dasharray': '5 3' });
-  txt(s, x0 + 115, yG - 8, 'Kopf Gegenrad', { fill: C.GRAU, 'font-size': 11, 'text-anchor': 'middle' });
-  massV(s, yK, yT, x0 - 45, o.ha ?? 'h_a', x0 - 30);
-  massV(s, yT, yF, x0 - 45, o.hf ?? 'h_f', x0 - 30);
-  massV(s, yK, yF, x0 - 105, o.h ?? 'h', x0 - 30);
-  massH(s, x0 + 40, x0 + pw + 40, 32, o.p ?? 'p', yK);
-  line(s, x0 + 115, yG, x0 + 115, yF, { stroke: C.L, 'stroke-width': 1.6 });
-  blau(s, x0 + 121, yF - 3, o.c ?? 'c', { 'font-size': 13 });
-  if (o.m) blau(s, 20, 28, o.m, { 'font-weight': 400 });
-  return s;
+  const s = blatt(342, 'Zahn mit Kopfhöhe, Fusshöhe und Teilung');
+  const m = 80, p = Math.PI * m, yK = 72, yT = yK + m, yF = yT + 1.25 * m, yG = yT + m, x1 = 235, x2 = x1 + p, xl = 120, xr = 606;
+  /** halbe Zahnbreite auf der Höhe y */
+  const b = (y: number) => p / 4 + (y - yT) * Math.tan(ALPHA);
+  const pts = [[xl, yF], ...[x1, x2].flatMap((x) => [[x - b(yF), yF], [x - b(yK), yK], [x + b(yK), yK], [x + b(yF), yF]]), [xr, yF], [xr, yF + 40], [xl, yF + 40]];
+  s.append(el('polygon', { points: pts.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' '), fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
+  line(s, xl - 8, yT, 634, yT, { stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': '12 3 2 3' });
+  txt(s, 636, yT - 10, 'Teilkreis', { fill: C.L, 'text-anchor': 'end' });
+  // Kopf des Gegenrads: reicht bis auf c an den Zahngrund
+  const xm = (x1 + x2) / 2, kb = p / 4 - m * Math.tan(ALPHA);
+  line(s, xm - kb, yG, xm + kb, yG, { stroke: C.GRAU, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' });
+  s.append(el('circle', { cx: xm - kb + 8, cy: yG, r: 3, fill: C.GRAU }));
+  line(s, xm - kb + 8, yG, xm - 60, yF + 62, { stroke: C.GRAU });
+  txt(s, xm - 64, yF + 78, 'Kopf Gegenrad', { fill: C.GRAU, 'text-anchor': 'middle' });
+  massV(s, yK, yT, 88, o.ha ?? 'h_a', x1 - b(yK) - 4);
+  massV(s, yT, yF, 88, o.hf ?? 'h_f', xl - 4);
+  massV(s, yK, yF, 36, o.h ?? 'h', 84);
+  massH(s, x1, x2, 36, o.p ?? 'p', yK);
+  line(s, xm + 10, yG, xm + 10, yF, { stroke: C.L, 'stroke-width': 2.2 });
+  blau(s, xm, yG - 12, o.c ?? 'c', { 'text-anchor': 'middle' });
+  if (o.m) blau(s, 14, 28, o.m, { 'font-weight': 400 });
+  return gross(s);
 }
 
 /** Zwei Räder im Eingriff mit Achsabstand a. */

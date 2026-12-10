@@ -211,7 +211,7 @@ export const bruch = (z: string, n: string) => {
   return `<span class="bruch" style="${BR}"><span style="border-bottom:1.5px solid currentColor;padding:0 .2em">${still(kz ? '(' : '')}${z}${still(kz ? ')' : '')}</span>${still(' : ')}<span style="padding:0 .2em">${still(kn ? '(' : '')}${n}${still(kn ? ')' : '')}</span></span>`;
 };
 /** Wurzel im Text (HTML). Ohne HTML gelesen: «√(…)». */
-export const wurzel = (k: string) => `√${still('(')}<span style="border-top:1.5px solid currentColor;padding:0 .15em">${k}</span>${still(')')}`;
+export const wurzel = (k: string) => `√${still('(')}<span style="display:inline-block;vertical-align:middle;border-top:1.5px solid currentColor;padding:0 .15em">${k}</span>${still(')')}`;
 
 /** Bild-Schreibweise → HTML (Brüche und Wurzeln wie im Bild). */
 export function alsHtml(ausdruck: string): string {

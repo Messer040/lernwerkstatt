@@ -1,6 +1,6 @@
 // Bilder für «Führungen» (eigene Zeichnungen, vereinfacht).
 // Farben: Kräfte magenta, Längen blau, Geschwindigkeit orange. Bett schraffiert, Schlitten stahlblau.
-import { C, blatt, el, geschw, kraft, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, gross, el, geschw, kraft, line, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { kgt } from '../mw-lager/bilder';
 
 type S = SVGSVGElement;
@@ -61,11 +61,11 @@ export function fuehrungQuer(form: Form, o: { kraefte?: boolean; name?: boolean;
     poly(s, [[150, 80], [490, 80], [490, 150], [446, 150], [446, 144], [394, 144], [394, 150], [246, 150], [246, 144], [194, 144], [194, 150], [150, 150]], ST);
     if (o.kraefte) { flaeche(s, 204, 154, 236, 154); flaeche(s, 404, 154, 436, 154); }
   }
-  notiz(s, 320, 40, 'Schlitten', { fill: C.INK });
+  notiz(s, 70, 62, 'Schlitten', { fill: C.INK });
   notiz(s, 320, 275, 'Bett', { fill: C.INK });
   if (o.kraefte) kraft(s, 320, 6 + 40, 320, form === 'flach' ? 120 : 100, 'F', 332, 66);
   if (o.name) txt(s, 600, 30, FORM_NAME[form], { 'text-anchor': 'end', 'font-weight': 600 });
-  return s;
+  return gross(s);
 }
 
 /** Kugelbüchse auf einer Rundwelle: Längsschnitt und Stirnansicht. */
@@ -93,8 +93,8 @@ export function kugelbuechse(o: { name?: boolean } = {}): S {
     s.append(el('circle', { cx: cx + 54 * Math.cos(a + 0.25), cy: y + 54 * Math.sin(a + 0.25), r: 6, fill: '#eef2f7', stroke: '#8a96a3', 'stroke-width': 1 }));
   }
   notiz(s, cx, 222, 'Stirnansicht');
-  notiz(s, 230, 222, 'Längsschnitt: tragende und rücklaufende Kugeln');
-  return s;
+  notiz(s, 230, 222, 'Längsschnitt');
+  return gross(s);
 }
 
 /** Kugelgewindetrieb: Spindel dreht, Mutter fährt linear. */
@@ -117,19 +117,19 @@ export function kugelgewinde(o: { P?: string } = {}): S {
     line(s, a, ym, b, ym);
     txt(s, 538, ym - 12, o.P, { fill: C.L, 'text-anchor': 'middle', 'font-size': 21 });
   }
-  return s;
+  return gross(s);
 }
 
 /** Hydrodynamische Schmierung: Ölkeil zwischen Gleitschuh und bewegter Bahn, Druckberg und Tragkraft. */
 export function schmierkeil(o: { druck?: boolean } = {}): S {
-  const s = blatt(260, 'Ölkeil');
+  const s = blatt(272, 'Ölkeil');
   const H = ref(s, 'hat');
   poly(s, [[60, 190], [580, 190], [580, 230], [60, 230]], H, '#555');
   // Gleitschuh leicht schräg: Spalt links gross, rechts klein
   poly(s, [[180, 120], [460, 120], [460, 176], [180, 150]], C.STAHL);
   poly(s, [[180, 150], [460, 176], [460, 190], [180, 190]], '#f6dc8a', '#b08a10');
   notiz(s, 300, 140, 'Gleitschuh (steht)', { fill: C.INK });
-  notiz(s, 320, 250, 'Bahn bewegt sich', { fill: C.INK });
+  notiz(s, 320, 258, 'Bahn bewegt sich', { fill: C.INK });
   geschw(s, 90, 210, 170, 210, 'v', 176, 215);
   txt(s, 500, 186, 'Ölkeil', { fill: '#8a6a00', 'font-size': 15 });
   if (o.druck) {
@@ -141,7 +141,7 @@ export function schmierkeil(o: { druck?: boolean } = {}): S {
     s.append(el('polyline', { points: pts.join(' '), fill: 'none', stroke: C.F, 'stroke-width': 2, 'stroke-dasharray': '6 3' }));
     kraft(s, 342, 114, 342, 26, 'F (trägt)', 354, 36);
   }
-  return s;
+  return gross(s);
 }
 
 /** Stick-Slip: Schlitten an einer Feder, darunter Reibkraft über der Zeit (Sägezahn). */
@@ -156,7 +156,7 @@ export function stickSlip(o: { werte?: { FH: string; FG: string } } = {}): S {
   for (let i = 0; i < 8; i++) d += ` L${380 + i * 12},${i % 2 ? 73 : 93}`;
   d += ' L480,83';
   s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': 1.6 }));
-  geschw(s, 485, 83, 560, 83, 'Antrieb', 566, 88);
+  geschw(s, 485, 83, 540, 83, 'Antrieb', 547, 90);
   // Diagramm
   const x0 = 80, y0 = 270, W = 480;
   line(s, x0, 150, x0, y0, { stroke: C.INK, 'stroke-width': 1.3 });
@@ -171,5 +171,5 @@ export function stickSlip(o: { werte?: { FH: string; FG: string } } = {}): S {
   line(s, x0, mid, x0 + W, mid, { stroke: C.GRAU, 'stroke-dasharray': '5 4' });
   txt(s, x0 + W + 4, top + 5, o.werte?.FH ?? 'F_H', { fill: C.F, 'font-size': 14 });
   txt(s, x0 + W + 4, mid + 5, o.werte?.FG ?? 'F_G', { fill: C.F, 'font-size': 14 });
-  return s;
+  return gross(s);
 }

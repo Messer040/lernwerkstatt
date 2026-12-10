@@ -1,6 +1,6 @@
 // Bilder für «Wellen und Achsen» (eigene Motive, vereinfacht).
 // Farben: Kräfte magenta, Längen blau, Drehmoment grün, Geschwindigkeit orange.
-import { C, blatt, boden, el, kraft, line, massH, mittellinie, moment, txt } from '../../../core/draw/svg';
+import { C, blatt, gross, boden, el, kraft, line, massH, mittellinie, moment, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const STAHL = C.STAHL, RAND = C.STAHLRAND;
@@ -43,7 +43,7 @@ export function szene(typ: Szene, o: { nr?: string } = {}): S {
     rect(s, 170, y - 8, 300, 16);
     rad(s, 320, y, 80, 60, '#666');
     rect(s, 300, y - 14, 40, 28, '#e6e9ee', 3);
-    notiz(s, 320, 232, 'Rad dreht lose, die Achse steht', { 'text-anchor': 'middle' });
+    notiz(s, 320, 232, 'Rad dreht lose, das blaue Teil steht still', { 'text-anchor': 'middle' });
     [185, 455].forEach((x) => s.append(el('circle', { cx: x, cy: y, r: 9, fill: '#888', stroke: '#444' })));
   } else {
     rect(s, 80, y - 10, 480, 20);
@@ -56,7 +56,7 @@ export function szene(typ: Szene, o: { nr?: string } = {}): S {
   }
   mittellinie(s, 20, y, 620, y);
   if (o.nr) txt(s, 20, 30, o.nr, { 'font-size': 18, 'font-weight': 600 });
-  return s;
+  return gross(s);
 }
 
 /** Kraft-Zeit-Verlauf für Belastungsfall I, II oder III. */
@@ -77,7 +77,7 @@ export function lastfall(fall: 1 | 2 | 3, titel = 'Kraft über der Zeit'): S {
     pts.push(`${x.toFixed(1)},${(y0 - f).toFixed(1)}`);
   }
   s.append(el('polyline', { points: pts.join(' '), fill: 'none', stroke: C.F, 'stroke-width': 3 }));
-  return s;
+  return gross(s);
 }
 
 export type Kerbe = 'riss' | 'rille' | 'scharf' | 'rund' | 'glatt';
@@ -98,12 +98,12 @@ export function kerben(reihe: Kerbe[], buchstaben = ['A', 'B', 'C', 'D']): S {
     mittellinie(s, x - 6, y + h / 2, x + w + 6, y + h / 2);
     txt(s, m, y + h + 34, buchstaben[i], { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 600 });
   });
-  return s;
+  return gross(s);
 }
 
 /** Gelenkwelle zwischen zwei nicht fluchtenden Wellen, optional mit Teleskopstück. */
 export function gelenkwelle(o: { teleskop?: boolean; winkel?: string } = {}): S {
-  const s = blatt(240, 'Gelenkwelle');
+  const s = blatt(256, 'Gelenkwelle');
   rect(s, 20, 70, 120, 26);
   notiz(s, 30, 60, 'Getriebe');
   const g1 = { x: 150, y: 83 }, g2 = { x: 470, y: 160 };
@@ -121,11 +121,11 @@ export function gelenkwelle(o: { teleskop?: boolean; winkel?: string } = {}): S 
     txt(s, mid[0] + 10, mid[1] - 26, 'Teleskopstück', { fill: C.L, 'font-size': 15 });
   }
   rect(s, 484, 147, 130, 26);
-  notiz(s, 484, 205, 'Hinterachse');
-  notiz(s, 484, 225, 'federt ein und aus');
+  notiz(s, 626, 208, 'Hinterachse', { 'text-anchor': 'end' });
+  notiz(s, 626, 236, 'federt ein und aus', { 'text-anchor': 'end' });
   txt(s, 600, 138, '↕', { 'font-size': 26, fill: C.GRAU });
   if (o.winkel) txt(s, 300, 60, o.winkel, { fill: C.L });
-  return s;
+  return gross(s);
 }
 
 /** Vollwelle und Hohlwelle im Querschnitt. */
@@ -140,7 +140,7 @@ export function querschnitte(o: { D: string; d: string }): S {
   massH(s, 370, 530, 225, o.D, cy, cy);
   notiz(s, 170, 25, 'Vollwelle', { 'text-anchor': 'middle', fill: C.INK });
   notiz(s, 450, 25, 'Hohlwelle', { 'text-anchor': 'middle', fill: C.INK });
-  return s;
+  return gross(s);
 }
 
 /** Abgesetzte Welle mit Stirnzapfen, Halszapfen und Lagern; Nummern 1–3. */
@@ -158,7 +158,7 @@ export function zapfenWelle(): S {
   nummer(s, '2', 435, 30, 435, y - 30);
   nummer(s, '3', 560, 190, 560, y + 12);
   notiz(s, 250, y + 6, 'Wellenmitte', { 'text-anchor': 'middle', fill: C.INK });
-  return s;
+  return gross(s);
 }
 
 /** Welle in Fest- und Loslager mit Wärmedehnung. */
@@ -182,7 +182,7 @@ export function festLos(o: { L?: string; dl?: string; Fax?: string; zweiFest?: b
   if (o.L) massH(s, A, B, 40, o.L, y - 30, y - 30);
   if (o.dl) txt(s, B + 30, y - 70, o.dl, { fill: C.L });
   mittellinie(s, 40, y, 600, y);
-  return s;
+  return gross(s);
 }
 
 /** Kurbelwelle vereinfacht mit Nummern: 1 Wellenzapfen, 2 Wange, 3 Kurbelzapfen. */
@@ -201,5 +201,5 @@ export function kurbelwelle(): S {
   nummer(s, '1', 90, 210, 90, y + 14);
   nummer(s, '2', 171, 30, 171, y - 80);
   nummer(s, '3', 242, 30, 242, y - 80);
-  return s;
+  return gross(s);
 }

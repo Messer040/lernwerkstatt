@@ -145,6 +145,12 @@ export function txt(s: SVGSVGElement, x: number, y: number, t: string, o: Attrs 
   return e;
 }
 
+/** Hebt alle kleineren Schriften im Bild auf `min` an, damit sie am Handy (360 px) lesbar bleiben. Als letzter Schritt aufrufen. */
+export function gross(s: SVGSVGElement, min = 21): SVGSVGElement {
+  s.querySelectorAll('text').forEach((t) => { if (Number(t.getAttribute('font-size') ?? 0) < min) t.setAttribute('font-size', String(min)); });
+  return s;
+}
+
 /** Linie. Standard: Volllinie schmal (Linienart B). */
 export function line(s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number, o: Attrs = {}) {
   const e = el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': LB.schmal, ...o });
