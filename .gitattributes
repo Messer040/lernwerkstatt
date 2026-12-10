@@ -1,0 +1,3 @@
+# Immer Unix-Zeilenenden, sonst meldet die GitHub-Pruefung einen veralteten Build
+app/index.html text eol=lf
+neu/index.html text eol=lf
