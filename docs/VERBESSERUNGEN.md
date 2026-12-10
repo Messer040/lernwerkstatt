@@ -393,3 +393,4 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] (S) `physik/druck`: Übersetzungsverhältnis i der Presse (TB S. 39) und Dichten am Buch prüfen.
 - [ ] (M) Winkelfunktionen: RB S. 40 Nr. 4–7 und S. 41 Nr. 10, 12–17 haben noch kein Gegenstück.
 - [ ] (M) Werkzeug: Schnittbilder mit CadQuery aus einem 3D-Modell erzeugen (statt jede Linie von Hand).
+- [ ] (S) `physik/waerme`: Formel Wärmeleitung (TB S. 52) und λ-Werte (TB S. 124–125, fehlen) am Buch prüfen.

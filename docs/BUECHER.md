@@ -46,7 +46,7 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 | P20 | Abgleich Gewinde darstellen und bemassen | NA S. 82–84 | `zeichnung/gewinde` | – | offen |
 | P21 | Mathe: Grundrechnen, Brüche, Potenzen, Wurzeln, Zahlensysteme | RB S. 9–18 | `mathe/grundrechnen` | P1 | offen |
 | P22 | Neues Kapitel «Druck und Hydraulik» (5. Sem.): Druck, Kolbenkraft, hydraulische Presse, Durchfluss | TB S. 39–40 | `physik/druck` | – | erledigt 10.12. (28 Aufgaben dr1–dr28) |
-| P23 | Neues Kapitel «Wärme» (5. Sem.): Längenänderung, Wärmemenge, Schwindung | TB S. 51–52 | `physik/waerme` | – | in Arbeit (10.12., 22:05) |
+| P23 | Neues Kapitel «Wärme» (5. Sem.): Längenänderung, Wärmemenge, Schwindung | TB S. 51–52 | `physik/waerme` | – | erledigt 10.12. (28 Aufgaben wa1–wa28) |
 | P24 | Neues Kapitel «Qualitätsmanagement» (Wissen und Begriffe, wenig Rechnen) | FK S. 72–92 | `zeichnung/qualitaet` | – | offen |
 | P25 | Mathe: Diagramme und Funktionen | RB S. 61–62, TB S. 58–59 | `mathe/diagramme` | P1 | offen |
 
