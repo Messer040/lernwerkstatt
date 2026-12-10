@@ -4,6 +4,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { knoten, parallel } from './bilder';
+import { AUFGABEN_GEMISCHT } from './aufgaben-gemischt';
 
 const sp = l; // Spannung
 const it = f; // Teilstrom
@@ -725,4 +726,7 @@ export const AUFGABEN: Task[] = [
       'Die Spannung an den Lampen bleibt fast gleich. Darum hängen alle Geräte im Haus parallel am Netz.',
     ],
   }),
+
+  // ---------- Gemischte Schaltung, Rechenbuch Metall S. 141–142 (p24 bis p26) ----------
+  ...AUFGABEN_GEMISCHT,
 ];

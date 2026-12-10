@@ -10,6 +10,7 @@ import * as RK from './maschinen/riemen-ketten/extra';
 import * as ML from './maschinen/mw-lager/extra';
 import * as ZM from './maschinen/zahnrad/mw/extra';
 import * as PD from './physik/druck/extra';
+import * as EL from './elektro/leistung/extra';
 import * as PY from './mathe/pythagoras/extra';
 import * as WF from './mathe/winkelfunktionen/extra';
 import * as FL from './mathe/flaechen/extra';
@@ -324,6 +325,17 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     g18: ['R = (Ziffer 1, Ziffer 2) · Multiplikator', 'R_min = R · (1 − Toleranz)'],
     g20: ['R = (Ziffer 1, Ziffer 2) · Multiplikator'],
     g21: ['A = π · d² : 4', 'R = ρ · l : A', 'I = U : R', 'J = I : A'],
+    g22: ['I = Q : t', 'J = I : A'],
+    g24: ['I = U : R'],
+    g25: ['R = U : I', 'I = U : R'],
+    g26: ['γ = 1 : ρ', 'R = ρ · l : A'],
+    g27: ['R = ρ · l : A'],
+    g28: ['A = I : J', 'd = √(4 · A : π)'],
+    g29: ['R_Ltg = ρ · l : A', 'U_a = 2 · I · R_Ltg', 'U_v = U − U_a'],
+    g30: ['ΔR = α · R_20 · Δt', 'R_t = R_20 + ΔR'],
+    g31: ['ΔR = R_t − R_20', 'Δt = ΔR : (α · R_20)'],
+    g32: ['ΔR = R_t − R_20', 'α = ΔR : (R_20 · Δt)'],
+    g34: ['ΔR = α · R_20 · Δt', 'R_t = R_20 + ΔR'],
   },
   'elektro/relais': {
     re4: ['R_Sp = U : I_an', 'P_an = U · I_an'],
@@ -373,6 +385,9 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     p20: ['I = n · I1', 'R1 = U : I1', 'R = R1 : n'],
     p21: ['I1 = U : R1', 'I1 : I2 = R2 : R1'],
     p22: ['I1 + I2 = I3 + I4 + I5'],
+    p24: ['R34 = R3 + R4', 'R234 = R2 · R34 : (R2 + R34)', 'R = R1 + R234'],
+    p25: ['R34 = R3 + R4', 'R234 = R2 · R34 : (R2 + R34)', 'R = R1 + R234', 'I = U : R', 'U1 = R1 · I', 'I2 = (U − U1) : R2'],
+    p26: ['U3 = R3 · I3', 'I2 = U3 : R2', 'I = I2 + I3', 'U = R1 · I + U3'],
   },
   'elektro/teiler': {
     st1: ['U2 = U · R2 : (R1 + R2)'],
@@ -703,6 +718,7 @@ Object.assign(FORMELN['maschinen/fuehrungen'], ML.FORMELN_FUEHRUNGEN);
 Object.assign(FORMELN['maschinen/zahnrad'], ZM.FORMELN);
 // Buchpakete 10.12.2026
 FORMELN['physik/druck'] = PD.FORMELN;
+FORMELN['elektro/eleistung'] = EL.FORMELN;
 FORMELN['mathe/pythagoras'] = PY.FORMELN;
 FORMELN['mathe/winkelfunktionen'] = WF.FORMELN;
 FORMELN['mathe/flaechen'] = FL.FORMELN;

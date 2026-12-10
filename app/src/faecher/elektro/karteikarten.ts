@@ -3,9 +3,9 @@
 // Eigene Worte, keine Buchtexte. Gleicher Aufbau wie faecher/maschinen/karteikarten.ts.
 import type { Begriff } from '../../core/types';
 import { aufbau, kontaktBild, selbsthaltung } from './relais/bilder';
-import { kehrwert, kreis, ringe } from './grundgroessen/bilder';
+import { kehrwert, kennlinien, kreis, ringe } from './grundgroessen/bilder';
 import { reihe } from './reihenschaltung/bilder';
-import { knoten, parallel } from './parallelschaltung/bilder';
+import { gemischt, knoten, parallel } from './parallelschaltung/bilder';
 import { schaltung } from './masche/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
@@ -24,7 +24,7 @@ export const BEGRIFFE_ELEKTRO: Record<string, Begriff[]> = {
       { merk: 'Technisch: + → −. Elektronen: − → +.', bild: () => kreis({ zeige: 'beide' }) }),
     q('Wofür stehen die Abkürzungen AC und DC?', 'AC / DC',
       'AC = Alternating Current = Wechselstrom. DC = Direct Current = Gleichstrom.',
-      { falle: 'Schreibweise im Test: «Alternating», nicht «Alternative». (Hier ging ein Punkt verloren.)', bsp: 'Steckdose 230 V AC, Autobatterie 12 V DC.' }),
+      { falle: 'Schreibweise im Test: «Alternating», nicht «Alternative».', bsp: 'Steckdose 230 V AC, Autobatterie 12 V DC.' }),
     q('Welche Grösse sagt, wie viel Strom auf einen mm² Leiterquerschnitt kommt?', 'Stromdichte J',
       'J = I : A in A/mm². Je grösser J, desto wärmer wird der Leiter.',
       { merk: 'Dünner Draht, gleicher Strom → grössere Stromdichte → heisser.', bsp: '10 A in 1,5 mm² → J ≈ 6,7 A/mm².' }),
@@ -37,6 +37,17 @@ export const BEGRIFFE_ELEKTRO: Record<string, Begriff[]> = {
     q('Wie liest man die Ringe auf einem Widerstand mit 4 Farbringen?', 'Farbcode',
       'Ring 1 und 2: Ziffern. Ring 3: Multiplikator (Anzahl Nullen). Ring 4: Toleranz (Gold 5 %, Silber 10 %).',
       { bsp: 'Gelb, Violett, Rot, Gold = 4, 7, × 100 = 4,7 kΩ ± 5 %.', bild: () => ringe(['Gelb', 'Violett', 'Rot', 'Gold']) }),
+    q('Wie heisst der Kehrwert des spezifischen Widerstands ρ?', 'Elektrische Leitfähigkeit γ',
+      'γ = 1 : ρ in m/(Ω · mm²). Kupfer: 1 : 0,0178 ≈ 56. So viele Meter mit 1 mm² haben 1 Ω.',
+      { falle: 'Nicht mit dem Leitwert G verwechseln: γ gehört zum Werkstoff, G zum ganzen Leiter.' }),
+    q('Welche Spannung geht in der Hin- und Rückleitung eines Kabels verloren?', 'Spannungsabfall U_a',
+      'U_a = 2 · I · R_Ltg. Am Verbraucher bleibt U_v = U − U_a.', { merk: 'Langes, dünnes Kabel und grosser Strom: viel Verlust.' }),
+    q('Welcher Werkstoffwert sagt, wie stark sich der Widerstand pro Kelvin ändert?', 'Temperaturkoeffizient α',
+      'ΔR = α · R_20 · Δt. Kupfer: 0,0039 1/K, also etwa 4 % mehr Widerstand pro 10 K.', { falle: 'Grafit hat einen negativen Wert: Dort sinkt der Widerstand.' }),
+    q('Wie heisst ein Bauteil, dessen Widerstand bei Erwärmung zunimmt?', 'Kaltleiter (PTC)',
+      'Er leitet kalt gut. Man nutzt ihn als Motorschutz in der Wicklung.', { merk: 'P = positiv: wärmer, mehr Widerstand.', bild: () => kennlinien({ namen: true }) }),
+    q('Wie heisst ein Bauteil, dessen Widerstand bei Erwärmung abnimmt?', 'Heissleiter (NTC)',
+      'Er leitet heiss gut. Man nutzt ihn als Temperaturfühler.', { merk: 'N = negativ: wärmer, weniger Widerstand.', bild: () => kennlinien({ namen: true }) }),
     q('Welche Wirkungen kann elektrischer Strom haben?', 'Stromwirkungen',
       'Wärme, Licht, magnetische Wirkung, chemische Wirkung und Wirkung auf Lebewesen.',
       { bsp: 'Wärme: Lötkolben. Magnet: Relais. Chemisch: Akku laden.', merk: 'Die magnetische Wirkung tritt immer auf, wenn Strom fliesst.' }),
@@ -74,6 +85,9 @@ export const BEGRIFFE_ELEKTRO: Record<string, Begriff[]> = {
     q('Wie heisst der Strom in einem einzelnen Zweig einer Parallelschaltung?', 'Teilstrom',
       'I1 = U : R1. Der kleinste Widerstand bekommt den grössten Teilstrom.',
       { merk: 'Kleiner Widerstand → grosser Strom.' }),
+    q('Wie heisst eine Schaltung, in der manche Widerstände hintereinander und manche nebeneinander liegen?', 'Gemischte Schaltung',
+      'Man fasst Gruppen Schritt für Schritt zusammen, bis nur noch ein Ersatzwiderstand übrig ist.',
+      { merk: 'Innen anfangen, zur Quelle hin arbeiten.', bild: () => gemischt({ oben: [['R1', '220 Ω']], links: [['R2', '40 Ω']], rechts: [['R3', '10 Ω'], ['R4', '30 Ω']] }) }),
   ],
   masche: [
     q('Wie heisst ein geschlossener Umlauf durch eine Schaltung?', 'Masche',

@@ -8,6 +8,7 @@ import { eq, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
 import { erst } from '../../../core/erst';
+import { AUFGABEN_TB } from './aufgaben-tb';
 
 type Bild = () => SVGSVGElement;
 /** Bild-Erklärung aus [Text, Bild]-Paaren. */
@@ -228,7 +229,7 @@ export const AUFGABEN: Task[] = [
     erklaerung: () => E(
       [gg('Typenschild: Input 230 V AC, Output 12 V DC', 'Bedeutung von AC, Aufgabe des Netzteils'), () => B.netzteil()],
       ['Links ist der Eingang (Steckdose), rechts der Ausgang (zum Gerät).', () => B.netzteil()],
-      ['AC = <b>A</b>lternating <b>C</b>urrent = Wechselstrom. Die Richtung wechselt dauernd hin und her (Steckdose: 50 Mal pro Sekunde).', () => B.netzteil({ stufe: 1 })],
+      ['AC = <b>A</b>lternating <b>C</b>urrent = Wechselstrom. Die Richtung wechselt dauernd hin und her (Steckdose: 50 Perioden pro Sekunde).', () => B.netzteil({ stufe: 1 })],
       ['DC = <b>D</b>irect <b>C</b>urrent = Gleichstrom. Er fliesst immer in die gleiche Richtung (Akku, Batterie).', () => B.netzteil({ stufe: 2 })],
       ['Also: Das Netzteil macht aus Wechselstrom Gleichstrom und senkt die Spannung von 230 V auf 12 V.', () => B.netzteil({ stufe: 2, ergebnis: '230 V Wechselstrom → 12 V Gleichstrom' })],
     ),
@@ -740,5 +741,7 @@ export const AUFGABEN: Task[] = [
       );
     },
   }),
-];
 
+  // ================= Abgleich Tabellenbuch und Rechenbuch (g22 bis g34) =================
+  ...AUFGABEN_TB,
+];

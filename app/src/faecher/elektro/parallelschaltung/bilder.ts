@@ -109,3 +109,43 @@ export function knoten(stroeme: { name: string; rein: boolean }[], titel = 'Knot
   txt(s, cx + 12, cy + 26, 'Knoten', { 'font-size': 12, fill: C.GRAU });
   return s;
 }
+
+/** [Name, Wert], z. B. ['R_1', '220 Ω'] */
+export type RW = [string, string];
+/**
+ * Gemischte Schaltung: ein oder zwei Widerstände in Reihe (oben), danach zwei parallele Zweige (links, rechts)
+ * mit je einem oder zwei Widerständen in Reihe. I = Gesamtstrom, Il / Ir = Teilströme.
+ */
+export function gemischt(o: { oben: RW[]; links: RW[]; rechts: RW[]; U?: string; I?: string; Il?: string; Ir?: string }) {
+  const s = blatt(330, 'Gemischte Schaltung');
+  const D = { 'stroke-width': 2 }, F = 21, XQ = 60, X1 = 370, X2 = 520, YT = 80, YB = 296, YM = 188;
+  const T = (x: number, y: number, t: string, a: Record<string, string | number> = {}) => txt(s, x, y, t, { 'font-size': F, ...a });
+  line(s, XQ, YT, X2, YT, D); line(s, XQ, YB, X2, YB, D);
+  line(s, XQ, YT, XQ, YM - 30, D); line(s, XQ, YM + 30, XQ, YB, D);
+  s.append(el('rect', { x: XQ - 28, y: YM - 30, width: 56, height: 60, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 }));
+  T(XQ, YM + 7, 'G', { 'text-anchor': 'middle', 'font-weight': 600 });
+  T(XQ + 10, YM - 38, '+', { 'font-weight': 600 }); T(XQ + 10, YM + 52, '−', { 'font-weight': 600 });
+  const r = (x: number, y: number, w: number, h: number) => s.append(el('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 3, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+  const ox = o.oben.length === 1 ? [235] : [190, 300];
+  o.oben.forEach(([n, v], i) => {
+    r(ox[i], YT, 76, 34);
+    T(ox[i], YT + 42, n, { 'text-anchor': 'middle', 'font-weight': 600 }); T(ox[i], YT + 68, v, { 'text-anchor': 'middle' });
+  });
+  ([[o.links, X1], [o.rechts, X2]] as [RW[], number][]).forEach(([zweig, x]) => {
+    line(s, x, YT, x, YB, D);
+    const ys = zweig.length === 1 ? [200] : [160, 246];
+    zweig.forEach(([n, v], i) => {
+      r(x, ys[i], 34, zweig.length === 1 ? 76 : 62);
+      T(x + 26, ys[i] - 4, n, { 'font-weight': 600 }); T(x + 26, ys[i] + 22, v);
+    });
+  });
+  for (const y of [YT, YB]) s.append(el('circle', { cx: X1, cy: y, r: 4.5, fill: C.INK }));
+  if (o.I) { line(s, 72, YT - 16, 140, YT - 16, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') }); T(72, YT - 30, o.I, { fill: C.M, 'font-weight': 600 }); }
+  if (o.U) { line(s, 120, YT + 24, 120, YB - 16, { stroke: C.L, 'stroke-width': 3, 'marker-end': ref(s, 'L') }); T(130, YM + 40, o.U, { fill: C.L, 'font-weight': 600 }); }
+  ([[o.Il, X1], [o.Ir, X2]] as [string | undefined, number][]).forEach(([t, x]) => {
+    if (!t) return;
+    line(s, x + 12, YT + 6, x + 12, YT + 44, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
+    T(x + 4, YT - 14, t, { fill: C.F, 'font-weight': 600, 'text-anchor': 'middle' });
+  });
+  return s;
+}

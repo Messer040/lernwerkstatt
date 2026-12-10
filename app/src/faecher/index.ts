@@ -34,7 +34,9 @@ import { daempfung } from './maschinen/daempfung';
 import { dichtungen } from './maschinen/dichtungen';
 import { riemenKetten } from './maschinen/riemen-ketten';
 import { druckHydraulik } from './physik/druck';
+import { elektroLeistung } from './elektro/leistung';
 import { WISSEN as W_PD } from './physik/druck/extra';
+import { WISSEN as W_EL } from './elektro/leistung/extra';
 import { pythagoras } from './mathe/pythagoras';
 import { WISSEN as W_PY } from './mathe/pythagoras/extra';
 import { winkelfunktionen } from './mathe/winkelfunktionen';
@@ -102,9 +104,9 @@ export const FAECHER: Fach[] = [
     id: 'elektro',
     title: 'Elektrotechnik',
     kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Relais und Selbsthaltung',
-    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, spannungsteiler, masche, relais],
-    geplant: ['Gemischte Schaltungen', 'Brückenschaltung', 'Widerstand messen', 'Spannungsquelle und Anpassung', 'Elektrische Leistung'],
-    wissen: WISSEN_ELEKTRO,
+    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, spannungsteiler, masche, elektroLeistung, relais],
+    geplant: ['Gemischte Schaltungen', 'Brückenschaltung', 'Widerstand messen', 'Spannungsquelle und Anpassung'],
+    wissen: [...WISSEN_ELEKTRO, ...W_EL],
   },
   {
     id: 'maschinen',

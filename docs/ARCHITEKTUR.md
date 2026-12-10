@@ -130,6 +130,7 @@ app/
 | Flächen und Verschnitt (Mathematik) | RB S. 48–53, TB S. 22–24; QN Flächen (privat) | neu/#/mathe/flaechen (31 Aufgaben fl1–fl31, 7 Lernkarten) |
 | Volumen und Masse (Mathematik) | RB S. 54–60, TB S. 25–27; QN Volumen (privat) | neu/#/mathe/volumen (30 Aufgaben vo1–vo30, 6 Lernkarten; auch Volumen beim Umformen) |
 | Druck und Hydraulik (Physik) | TB S. 39–40, RB S. 95–105 | neu/#/physik/druck (28 Aufgaben dr1–dr28, 7 Lernkarten) |
+| Elektrische Leistung und Arbeit (Elektrotechnik) | TB S. 53–56, RB S. 136–151 | neu/#/elektro/eleistung (31 Aufgaben el1–el31, 6 Lernkarten; Leistung, Stromkosten, Motoren, Transformator). Dazu Grundgrössen g22–g34 und gemischte Schaltung p24–p26 |
 
 ## Toleranzindikator (geometrische Tolerierung)
 - `core/gps.ts`: Symbole (ISO 1101) mit Art und Bezugsregel, `GtZeile` (sym, zone, wert, mod, bezug[3]), `z()` als Kurzform, `pruefeRahmen()` nennt alle Fehler mit Grund (Formtoleranz mit Bezug, ⌀ fehlt, Bezüge vertauscht, A-B, gestapelt vertauscht).
