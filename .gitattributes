@@ -1,3 +1,2 @@
-# Immer Unix-Zeilenenden, sonst meldet die GitHub-Pruefung einen veralteten Build
-app/index.html text eol=lf
-neu/index.html text eol=lf
+# Überall Unix-Zeilenenden. Sonst baut Windows andere Dateien als GitHub und die Prüfung «Build im Repo aktuell?» wird rot.
+* text=auto eol=lf
