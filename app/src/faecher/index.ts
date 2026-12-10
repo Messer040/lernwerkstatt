@@ -32,6 +32,7 @@ import { kupplungen } from './maschinen/kupplungen';
 import { federn } from './maschinen/federn';
 import { daempfung } from './maschinen/daempfung';
 import { dichtungen } from './maschinen/dichtungen';
+import { riemenKetten } from './maschinen/riemen-ketten';
 import { uebersetzung } from './maschinen/uebersetzung';
 import { wellen } from './maschinen/wellen';
 import { lagerarten } from './maschinen/lagerarten';
@@ -98,8 +99,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'maschinen',
     title: 'Maschinentechnik',
-    kurz: 'Zahnräder, Getriebearten, Übersetzung, Kupplungen, Wellen, Lager, Führungen, Federn, Dämpfung, Dichtungen, Kegel, Pressverband und Nieten',
-    kapitel: [getriebearten, zahnrad, uebersetzung, kupplungen, wellen, lagerarten, fuehrungen, federn, daempfung, dichtungen, kegel, pressverband],
+    kurz: 'Zahnräder, Getriebearten, Übersetzung, Riemen und Ketten, Kupplungen, Wellen, Lager, Führungen, Federn, Dämpfung, Dichtungen, Kegel, Pressverband und Nieten',
+    kapitel: [getriebearten, zahnrad, uebersetzung, riemenKetten, kupplungen, wellen, lagerarten, fuehrungen, federn, daempfung, dichtungen, kegel, pressverband],
     wissen: WISSEN_MASCHINEN,
   },
   {

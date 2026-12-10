@@ -16,6 +16,9 @@ import * as FE from './maschinen/federn/extra';
 import * as DA from './maschinen/daempfung/extra';
 import * as DI from './maschinen/dichtungen/extra';
 import * as MW from './maschinen/getriebearten/mw/extra';
+import * as RK from './maschinen/riemen-ketten/extra';
+import * as ML from './maschinen/mw-lager/extra';
+import * as ZM from './maschinen/zahnrad/mw/extra';
 
 export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   // Werkstoff: Wärmebehandlung
@@ -78,4 +81,4 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };
 
-Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER);
+Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER);

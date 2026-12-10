@@ -8,6 +8,9 @@ import { WISSEN as W_F } from './federn/extra';
 import { WISSEN as W_DA } from './daempfung/extra';
 import { WISSEN as W_DI } from './dichtungen/extra';
 import { WISSEN as W_MW } from './getriebearten/mw/extra';
+import { WISSEN as W_RK } from './riemen-ketten/extra';
+import { WISSEN as W_ML } from './mw-lager/extra';
+import { WISSEN as W_ZM } from './zahnrad/mw/extra';
 
 const D = '2026-12-02';
 const BILD = 'Schnittbild Wellgetriebe von Elias, 02.12.2026';
@@ -139,3 +142,5 @@ WISSEN.push(...WISSEN_PRESSVERBAND);
 
 // Machine World 4.6 bis 4.10 (Seiten von Elias, 10.12.2026)
 WISSEN.push(...W_MW, ...W_K, ...W_F, ...W_DA, ...W_DI);
+// Machine World 4.1 bis 4.5
+WISSEN.push(...W_ML, ...W_RK, ...W_ZM);

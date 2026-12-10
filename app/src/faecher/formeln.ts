@@ -6,6 +6,9 @@ import * as F from './maschinen/federn/extra';
 import * as DA from './maschinen/daempfung/extra';
 import * as DI from './maschinen/dichtungen/extra';
 import * as MW from './maschinen/getriebearten/mw/extra';
+import * as RK from './maschinen/riemen-ketten/extra';
+import * as ML from './maschinen/mw-lager/extra';
+import * as ZM from './maschinen/zahnrad/mw/extra';
 
 export const FORMELN: Record<string, Record<string, string[]>> = {
   'physik/addieren': {
@@ -687,3 +690,9 @@ FORMELN['maschinen/daempfung'] = DA.FORMELN;
 FORMELN['maschinen/dichtungen'] = DI.FORMELN;
 Object.assign(FORMELN['maschinen/getriebe'], MW.FORMELN_GETRIEBE);
 Object.assign(FORMELN['maschinen/uebersetzung'], MW.FORMELN_UEBERSETZUNG);
+// Machine World 4.1 bis 4.5
+FORMELN['maschinen/riemen'] = RK.FORMELN;
+Object.assign(FORMELN['maschinen/wellen'], ML.FORMELN_WELLEN);
+Object.assign(FORMELN['maschinen/lagerarten'], ML.FORMELN_LAGER);
+Object.assign(FORMELN['maschinen/fuehrungen'], ML.FORMELN_FUEHRUNGEN);
+Object.assign(FORMELN['maschinen/zahnrad'], ZM.FORMELN);

@@ -2,7 +2,7 @@
 import { einpassen } from '../draw/einpassen';
 import { h } from './dom';
 
-const BILDER = '.blatt .bild svg, .loesung .bild svg';
+const BILDER = '.blatt .bild svg, .loesung .bild svg, .stepper .bild svg, .kk-bild svg';
 
 let dialog: HTMLDialogElement | null = null;
 
@@ -26,7 +26,8 @@ function lupeOeffnen(svg: SVGSVGElement) {
 
 function vorbereiten(svg: SVGSVGElement) {
   if (svg.dataset.lupe) return;
-  if (!einpassen(svg, { begrenzen: true })) return; // noch nicht sichtbar: später erneut
+  // Bild-Erklärung: Der Stepper setzt einen gemeinsamen Ausschnitt für alle Schritte. Hier nicht zuschneiden.
+  if (!svg.closest('.stepper') && !einpassen(svg, { begrenzen: true })) return; // noch nicht sichtbar: später erneut
   svg.dataset.lupe = '1';
   const huelle = svg.parentElement as HTMLElement;
   huelle.classList.add('mit-lupe');
@@ -34,9 +35,10 @@ function vorbereiten(svg: SVGSVGElement) {
   huelle.setAttribute('tabindex', '0');
   huelle.setAttribute('aria-label', 'Bild vergrössern');
   huelle.title = 'Antippen zum Vergrössern';
-  huelle.onclick = () => lupeOeffnen(svg);
+  // Antippen nicht weitergeben: Auf der Karteikarte liegt das Bild in einem Knopf, der die Karte umdreht.
+  huelle.onclick = (e) => { e.stopPropagation(); lupeOeffnen(svg); };
   huelle.onkeydown = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lupeOeffnen(svg); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); lupeOeffnen(svg); }
   };
 }
 

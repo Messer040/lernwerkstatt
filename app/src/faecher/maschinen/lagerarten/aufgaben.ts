@@ -55,7 +55,7 @@ export const AUFGABEN: Task[] = [
     text: () => 'Lager werden nach der Richtung der Kraft eingeteilt. Welche Einteilung stimmt?',
     asks: (p) => [
       wahl('Einteilung', p.o[0], 'Radiallager, Axiallager, Radial-Axiallager', [
-        ['Gleitlager, Wälzlager, Magnetlager', 'Das ist die Einteilung nach der Reibungsart, nicht nach der Kraftrichtung.'],
+        ['Gleitlager, Wälzlager, Magnetlager', 'Das ist die Einteilung nach der Bauart, nicht nach der Kraftrichtung.'],
         ['Festlager, Loslager, Stützlager', 'Das beschreibt die Aufgabe in der Lagerung, nicht die Kraftrichtung.'],
         ['Kugellager, Rollenlager, Nadellager', 'Das ist die Einteilung nach dem Wälzkörper.'],
       ]),
@@ -228,7 +228,7 @@ export const AUFGABEN: Task[] = [
       ]),
     ],
     tipps: () => ['Hohe Gleitgeschwindigkeit gibt viel Reibungswärme.', 'Wer führt die Wärme ab und hält die Flächen getrennt?', 'Das Öl.'],
-    loesung: () => ['Nur bedingt. Es hängt stark von der Schmierung ab.', 'Mit guter Ölschmierung (Ölfilm trägt, Öl kühlt) geht es. Ohne Öl wird das Lager heiss und frisst.'],
+    loesung: () => ['Nur bedingt. Es hängt stark von der Schmierung ab.', 'Mit guter Ölschmierung (Ölfilm trägt, Öl kühlt) geht es. Ohne Öl wird das Lager heiss und frisst.', 'Machine World (Tabelle Gleitwerkstoffe) ist strenger: massive Bronze gilt dort für hohe Gleitgeschwindigkeit als nicht geeignet, Sinterbronze als sehr gut. Ohne gute Ölschmierung stimmt das.'],
   }),
   task<P>({
     id: 'la10', karte: 'gleit', stufe: 2, familie: 'begruenden',

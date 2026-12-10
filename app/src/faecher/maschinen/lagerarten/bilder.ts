@@ -18,7 +18,7 @@ export const NAME: Record<Typ, string> = {
   schraeg: 'Schrägkugellager',
   pendelrolle: 'Pendelrollenlager',
   axialrille: 'Axial-Rillenkugellager',
-  axialpendel: 'Axialpendelrollenlager',
+  axialpendel: 'Axial-Pendelrollenlager',
 };
 
 /** Grösse der Kraft, die das Lager aufnehmen kann: 0 keine, 1 klein, 2 mittel, 3 gross. r = radial, a = axial, beide = axial in beide Richtungen. */

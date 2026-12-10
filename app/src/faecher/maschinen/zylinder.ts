@@ -77,8 +77,8 @@ export function zylinderSchnitt(o: { medium?: Medium; nummern?: boolean; frage?:
 
   // Beschriftung Druckmittel (in beiden Räumen)
   if (!o.ohneText) {
-    txt(s, (xRohr + xK) / 2, yA - 6, m.name, { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600 });
-    txt(s, (xRohr + xK) / 2, yA + 14, `(${m.gebiet})`, { 'text-anchor': 'middle', 'font-size': 14, fill: C.GRAU });
+    txt(s, (xRohr + xK) / 2, yA - 6, m.name, { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 600 });
+    txt(s, (xRohr + xK) / 2, yA + 20, `(${m.gebiet})`, { 'text-anchor': 'middle', 'font-size': 20, fill: C.INK });
   }
 
   // Positionsnummern mit Hinweislinie: [Nummer, Ziel x, Ziel y, Kreis x, Kreis y]
@@ -86,7 +86,7 @@ export function zylinderSchnitt(o: { medium?: Medium; nummern?: boolean; frage?:
     const pos: [number, number, number, number, number][] = [
       [1, 330, yo + 10, 330, 24],
       [2, xK + 8, yA + 60, 120, 336],
-      [3, 590, yA, 600, 140],
+      [3, 590, yA, 602, 124],
       [4, xKM, yo + wand + rO, 230, 24],
       [5, xN, yA + rS + rO, 590, 336],
       [6, xD2 - 10, yo + 20, 570, 24],
@@ -95,8 +95,8 @@ export function zylinderSchnitt(o: { medium?: Medium; nummern?: boolean; frage?:
       s.append(el('line', { x1: cx, y1: cy, x2: x, y2: y, stroke: C.INK, 'stroke-width': 1 }));
       s.append(el('circle', { cx: x, cy: y, r: 2.5, fill: C.INK }));
       const frage = o.frage === n;
-      s.append(el('circle', { cx, cy, r: 14, fill: frage ? '#fff3cd' : '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
-      txt(s, cx, cy + 6, frage ? '?' : String(n), { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700 });
+      s.append(el('circle', { cx, cy, r: 16, fill: frage ? '#fff3cd' : '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
+      txt(s, cx, cy + 7, frage ? '?' : String(n), { 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 700 });
     }
   }
   return s;
@@ -115,7 +115,7 @@ export function oringDruck(o: { medium?: Medium; nur?: 'ohne' | 'mit' } = {}): S
   seiten.forEach((art, i) => {
     const x0 = o.nur ? 180 : 20 + i * 320, w = 280;
     const yO = 30, yN = 100, yS = 170, sp = 10; // Teil oben, Nutgrund, Unterkante Teil oben, Spalt
-    const xN = x0 + 110, nB = 64; // Nut
+    const xN = x0 + 106, nB = 78; // Nut
     // Druckmittel, Teil oben mit Nut (nach unten offen), Teil unten
     s.append(el('rect', { x: x0, y: yS, width: w, height: sp, fill: m.fill }));
     s.append(el('path', { d: `M${x0},${yO} L${x0 + w},${yO} L${x0 + w},${yS} L${xN + nB},${yS} L${xN + nB},${yN} L${xN},${yN} L${xN},${yS} L${x0},${yS} Z`, fill: stahl, stroke: C.INK, 'stroke-width': 2 }));
@@ -124,19 +124,19 @@ export function oringDruck(o: { medium?: Medium; nur?: 'ohne' | 'mit' } = {}): S
     if (art === 'ohne') {
       s.append(el('rect', { x: xN, y: yN, width: nB, height: yS - yN, fill: m.fill }));
       s.append(el('ellipse', { cx: xN + nB / 2, cy: yN + h / 2, rx: 27, ry: h / 2, fill: C.INK }));
-      txt(s, x0 + w / 2, 272, 'ohne Druck: nur Vorspannung', { 'text-anchor': 'middle', 'font-size': 16 });
+      txt(s, x0 + w / 2, 272, 'ohne Druck: nur Vorspannung', { 'text-anchor': 'middle', 'font-size': 20 });
     } else {
       // Druckmittel dringt links in die Nut, Ring liegt rechts an und füllt den Spalt
       s.append(el('rect', { x: xN, y: yN, width: nB, height: yS - yN, fill: m.fill }));
-      const a = xN + 10, b = xN + nB;
+      const a = xN + 24, b = xN + nB;
       s.append(el('path', { d: `M${a + 18},${yN} L${b},${yN} L${b},${yS} L${b + 5},${yS + 2} L${b},${yS + sp} L${a + 18},${yS + sp} Q${a},${yS + sp} ${a},${yS + sp - 18} L${a},${yN + 18} Q${a},${yN} ${a + 18},${yN} Z`, fill: C.INK }));
       for (const y of [yS + sp / 2, yN + h / 2]) {
-        const x1 = y > yS ? x0 + 20 : xN - 0, x2 = y > yS ? xN - 8 : a - 4;
+        const x1 = y > yS ? x0 + 20 : xN - 0, x2 = y > yS ? xN + 4 : a - 2;
         if (y > yS) s.append(el('line', { x1, y1: y, x2, y2: y, stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') }));
         else s.append(el('line', { x1: xN + 1, y1: y, x2: x2, y2: y, stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') }));
       }
-      txt(s, x0 + 30, yS - 8, 'p', { fill: C.F, 'font-size': 20, 'font-weight': 700, 'font-style': 'italic' });
-      txt(s, x0 + w / 2, 272, 'mit Druck p von links', { 'text-anchor': 'middle', 'font-size': 16 });
+      txt(s, x0 + 30, yS - 8, 'p', { fill: C.F, 'font-size': 24, 'font-weight': 700, 'font-style': 'italic' });
+      txt(s, x0 + w / 2, 272, 'mit Druck p von links', { 'text-anchor': 'middle', 'font-size': 20 });
     }
   });
   return s;
@@ -175,16 +175,16 @@ export function dichtungRadialAxial(o: { beschriften?: boolean } = {}): S {
     s.append(e('path', { d: `M${x - 7},366 L${x},354 L${x + 7},366 Z`, fill: '#fff' }));
   }
   if (o.beschriften !== false) {
-    titel(s, 60, 226, 'radial', { 'font-size': 15 });
-    titel(s, 60, 246, '2 O-Ringe', { 'font-size': 12, fill: BP.TEXT2 });
-    s.append(e('line', { x1: 126, y1: 232, x2: xa + 2, y2: 192, stroke: '#fff', 'stroke-width': 1 }));
-    s.append(e('line', { x1: 126, y1: 238, x2: xa + 2, y2: 258, stroke: '#fff', 'stroke-width': 1 }));
-    titel(s, 580, 56, 'axial', { 'font-size': 15 });
-    titel(s, 580, 76, 'Stirnfläche', { 'font-size': 12, fill: BP.TEXT2 });
-    s.append(e('line', { x1: 560, y1: 82, x2: mx + 82, y2: yT + 6, stroke: '#fff', 'stroke-width': 1 }));
-    titel(s, 60, 56, 'Deckel', { 'font-size': 13 });
-    s.append(e('line', { x1: 92, y1: 60, x2: 160, y2: 100, stroke: '#fff', 'stroke-width': 1 }));
-    titel(s, 580, 380, 'Druck p', { 'font-size': 14, roh: 1, fill: BP.TEXT });
+    titel(s, 58, 222, 'radial', { 'font-size': 20 });
+    titel(s, 58, 246, '2 O-Ringe', { 'font-size': 20, roh: 1, fill: BP.TEXT2 });
+    s.append(e('line', { x1: 112, y1: 226, x2: xa + 2, y2: 192, stroke: '#fff', 'stroke-width': 1 }));
+    s.append(e('line', { x1: 112, y1: 236, x2: xa + 2, y2: 258, stroke: '#fff', 'stroke-width': 1 }));
+    titel(s, 560, 42, 'axial', { 'font-size': 20 });
+    titel(s, 560, 66, 'Stirnfläche', { 'font-size': 20, roh: 1, fill: BP.TEXT2 });
+    s.append(e('line', { x1: 520, y1: 76, x2: mx + 82, y2: yT + 6, stroke: '#fff', 'stroke-width': 1 }));
+    titel(s, 68, 56, 'Deckel', { 'font-size': 20 });
+    s.append(e('line', { x1: 100, y1: 66, x2: 160, y2: 100, stroke: '#fff', 'stroke-width': 1 }));
+    titel(s, 582, 380, 'Druck p', { 'font-size': 20, roh: 1, fill: BP.TEXT });
   }
   return s;
 }

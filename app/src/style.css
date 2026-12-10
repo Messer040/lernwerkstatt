@@ -214,6 +214,12 @@ details.formeln[open] > summary::after { transform: rotate(225deg); }
 
 /* Zeichnungsblatt mit Schriftfeld */
 .blatt { border: 1px solid var(--control); border-radius: 2px; background: #ffffff; color: #0a0a0a; margin: 0 0 16px; }
+/* Aufgabe ohne Bild: Das Schriftfeld liegt direkt auf der Karte, darum Farben der Oberfläche statt Papierfarben. */
+.aufgabe > .schriftfeld { border: 1px solid var(--control); border-radius: 2px; margin: 0 0 16px; }
+.aufgabe > .schriftfeld > div { border-left-color: var(--control); }
+.aufgabe > .schriftfeld b { color: var(--muted); }
+.aufgabe > .schriftfeld .stufenmarke i { background: var(--control); }
+.aufgabe > .schriftfeld .stufenmarke i.an { background: var(--text); }
 /* Bilder passen in die Breite (kein Wischen). einpassen() schneidet sie auf den Inhalt zu, Antippen öffnet die Lupe. */
 .blatt .bild svg, .loesung .bild svg { display: block; width: 100%; height: auto; margin: 0 auto; }
 .loesung .bild { margin: 0 0 12px; }
@@ -467,7 +473,7 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 /* Karteikarten */
 .karteikarten .kk-stand { color: var(--muted); font-size: 14px; margin: 8px 0; }
 .kk-flaeche { margin: 8px 0 16px; }
-.kk-karte { display: flex; flex-direction: column; justify-content: center; gap: 12px; width: 100%; min-height: 260px; padding: 22px 18px 18px; position: relative;
+.kk-karte { display: flex; flex-direction: column; justify-content: center; gap: 12px; width: 100%; min-height: 260px; padding: 38px 18px 18px; position: relative;
   background: var(--surface); color: var(--text); border: 1px solid var(--control); border-radius: 12px; text-align: center; font: inherit; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
 .kk-karte.offen { cursor: default; border-color: var(--positive); }
 .kk-art { position: absolute; top: 10px; left: 14px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
@@ -479,7 +485,10 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .kk-knoepfe { margin-top: 12px; justify-content: center; }
 .kk-knoepfe .knopf { min-width: 130px; }
 .kk-fertig { text-align: center; }
+.kk-liste > summary { cursor: pointer; padding: 12px var(--pad); min-height: 48px; font-weight: 600; line-height: 24px; }
+.kk-liste > dl { margin: 0; padding: 0 var(--pad) var(--pad); }
 .kk-liste dt { font-weight: 600; margin-top: 12px; }
+.kk-liste dt:first-child { margin-top: 0; }
 .kk-wort { font-size: 21px; font-weight: 700; color: var(--text); }
 .kk-hinten { text-align: left; }
 .kk-hinten > p { color: var(--text); font-size: 16px; }
@@ -488,8 +497,8 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .kk-bsp { background: color-mix(in srgb, var(--muted) 10%, transparent); }
 .kk-merk { background: color-mix(in srgb, var(--positive) 14%, transparent); }
 .kk-falle { background: color-mix(in srgb, var(--cV) 14%, transparent); }
-.kk-bild { margin-top: 12px; }
-.kk-bild svg { width: 100%; height: auto; max-height: 260px; }
+.kk-bild { margin-top: 12px; padding: 4px; border-radius: 6px; background: #ffffff; color: #0a0a0a; }
+.kk-bild svg { display: block; width: 100%; height: auto; max-height: 300px; margin: 0 auto; }
 .kk-quiz { min-height: 0; }
 .kk-opts { display: grid; gap: 8px; margin: 12px 0; }
 .kk-opt { text-align: left; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 17px; color: var(--text); }

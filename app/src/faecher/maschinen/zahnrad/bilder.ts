@@ -4,6 +4,14 @@ import { C, blatt, el, line, massH, massV, mittellinie, txt } from '../../../cor
 const blau = (s: SVGSVGElement, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
   txt(s, x, y, t, { fill: C.L, 'font-weight': 600, 'font-size': 14, ...o });
 
+const ALPHA = (20 * Math.PI) / 180; // Eingriffswinkel
+const inv = (a: number) => Math.tan(a) - a;
+/** Halber Winkel eines Zahns mit Evolventenflanke im Abstand rho von der Radmitte (r = Teilkreisradius, z = Zähnezahl). */
+export function zahnWinkel(rho: number, r: number, z: number): number {
+  const rb = r * Math.cos(ALPHA); // Grundkreis: darunter läuft die Flanke radial zum Fuss
+  return 0.96 * (Math.PI / (2 * z)) + inv(ALPHA) - (rho > rb ? inv(Math.acos(rb / rho)) : 0);
+}
+
 /** Zahnkranz mit Kopf-, Teil- und Fusskreis. zv = gezeichnete Zähnezahl. */
 export function kranz(s: SVGSVGElement, cx: number, cy: number, r: number, z: number, fill: string = C.STAHL, o: { echt?: boolean; phase?: number } = {}) {
   const zv = o.echt ? Math.round(z) : Math.max(18, Math.min(36, Math.round(z)));
@@ -11,8 +19,11 @@ export function kranz(s: SVGSVGElement, cx: number, cy: number, r: number, z: nu
   const pts: string[] = [];
   const P = (rr: number, a: number) => `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`;
   for (let i = 0; i < zv; i++) {
-    const a0 = i * ap - Math.PI / 2 + ph;
-    pts.push(P(rf, a0), P(ra, a0 + 0.16 * ap), P(ra, a0 + 0.34 * ap), P(rf, a0 + 0.5 * ap));
+    const am = (i + 0.25) * ap - Math.PI / 2 + ph; // Zahnmitte
+    const stufen = [rf, ...[0, 0.25, 0.5, 0.75, 1].map((q) => Math.max(rf, r * Math.cos(ALPHA)) + q * (ra - Math.max(rf, r * Math.cos(ALPHA))))];
+    const halb = stufen.map((rho): [number, number] => [rho, zahnWinkel(rho, r, zv)]);
+    for (const [rho, w] of halb) pts.push(P(rho, am - w));
+    for (const [rho, w] of [...halb].reverse()) pts.push(P(rho, am + w));
   }
   s.append(el('polygon', { points: pts.join(' '), fill, stroke: C.STAHLRAND, 'stroke-width': 1.2 }));
   s.append(el('circle', { cx, cy, r: Math.min(16, r * 0.25), fill: C.GESTELL, stroke: '#555' }));
@@ -81,8 +92,13 @@ export function paar(p: { z1: number; z2: number }, o: { z1?: string; z2?: strin
   kranz(s, c1, cy, r1, p.z1, '#cfe0f3', { echt: true, phase: Math.PI / 2 - 0.25 * ap1 });
   kranz(s, c2, cy, r2, p.z2, C.STAHL, { echt: true, phase: (3 * Math.PI) / 2 - 0.75 * ap2 });
   massH(s, c1, c2, cy + Math.max(r1, r2) + k + 30, o.a ?? 'a', cy);
-  txt(s, c1, cy - r1 - k - 18, o.z1 ?? `z_1 = ${p.z1}`, { 'text-anchor': 'middle' });
-  txt(s, Math.min(c2 + r2 * 0.6, 600), cy - r2 * 0.8 - k - 6, o.z2 ?? `z_2 = ${p.z2}`, { 'text-anchor': 'start' });
+  // Beschriftung von Rad 1: nach links rücken, wenn sie sonst ins grosse Rad läuft
+  const t1 = o.z1 ?? `z_1 = ${p.z1}`, h1 = r1 + k + 14, b1 = t1.replace(/_/g, '').length * 5;
+  const rand = c2 - Math.sqrt(Math.max(0, (r2 + k) ** 2 - h1 ** 2)) - 10;
+  txt(s, Math.min(c1, rand - b1), cy - r1 - k - 18, t1, { 'text-anchor': 'middle' });
+  // Beschriftung von Rad 2: rechts oben, knapp ausserhalb des Kopfkreises
+  const h2 = r2 * 0.8;
+  txt(s, c2 + Math.sqrt((r2 + k) ** 2 - h2 ** 2) + 10, cy - h2 - k - 8, o.z2 ?? `z_2 = ${p.z2}`, { 'text-anchor': 'start' });
   if (o.m) blau(s, 20, 28, o.m, { 'font-weight': 400 });
   return s;
 }

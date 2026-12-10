@@ -8,6 +8,8 @@ import { kupplung } from './getriebearten/schaltgetriebe';
 import { breitkeil, reibrad } from './getriebearten/stufenlos';
 import { zahn } from './zahnrad/bilder';
 import { BEGRIFFE_MW } from './getriebearten/mw/aufgaben';
+import * as ML from './mw-lager/aufgaben';
+import { BEGRIFFE_MW as BEGRIFFE_ZM } from './zahnrad/mw/aufgaben';
 import { szene, lastfall, kerben, querschnitte } from './wellen/bilder';
 import { lagerSchnitt, anordnung, festLosLagerung } from './lagerarten/bilder';
 import { fuehrungQuer, kugelgewinde, stickSlip } from './fuehrungen/bilder';
@@ -204,3 +206,7 @@ export const BEGRIFFE_MASCHINEN: Record<string, Begriff[]> = {
 };
 
 BEGRIFFE_MASCHINEN.getriebe.push(...BEGRIFFE_MW);
+BEGRIFFE_MASCHINEN.wellen.push(...ML.BEGRIFFE_MW_WELLEN);
+BEGRIFFE_MASCHINEN.lagerarten.push(...ML.BEGRIFFE_MW_LAGER);
+BEGRIFFE_MASCHINEN.fuehrungen.push(...ML.BEGRIFFE_MW_FUEHRUNGEN);
+BEGRIFFE_MASCHINEN.zahnrad.push(...BEGRIFFE_ZM);
