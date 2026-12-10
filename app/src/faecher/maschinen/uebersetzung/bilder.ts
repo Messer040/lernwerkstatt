@@ -98,7 +98,7 @@ export function schema(o: Schema) {
   const yG1 = 18, yG2 = Math.max(unten + 34, Y[n] + 40);
   const h = Math.round(yG2 + (o.ab && !o.trommel ? 36 : 14));
   const s = blatt(h, 'Getriebeschema mit Gehäuse, Lagern, Wellen und Zahnrädern');
-  const FS = 18;
+  const FS = 20;
   // Gehäuse links vor dem ersten Rad, rechts nach dem letzten (Platz für die Beschriftung rechts der Räder)
   const xL = X[0] - 44, xR = X[n - 1] + 112;
   gehaeuse(s, xL, yG1, xR, yG2);

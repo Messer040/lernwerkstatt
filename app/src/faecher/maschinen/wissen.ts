@@ -3,6 +3,11 @@
 // Quelle Wellgetriebe: Schnittbild von Elias, 02.12.2026 (Original im privaten Repo, unterlagen/bilder/2026-12-02-wellgetriebe/).
 import type { Wissen } from '../../core/types';
 import { WISSEN_PRESSVERBAND } from './pressverband/wissen';
+import { WISSEN as W_K } from './kupplungen/extra';
+import { WISSEN as W_F } from './federn/extra';
+import { WISSEN as W_DA } from './daempfung/extra';
+import { WISSEN as W_DI } from './dichtungen/extra';
+import { WISSEN as W_MW } from './getriebearten/mw/extra';
 
 const D = '2026-12-02';
 const BILD = 'Schnittbild Wellgetriebe von Elias, 02.12.2026';
@@ -32,7 +37,7 @@ export const WISSEN: Wissen[] = [
     'Circular Spline fest, Wellengenerator treibt, Flexspline treibt ab. Beispiel: z_FS = 100, z_CS = 102 ergibt i = 50.',
     { formel: 'i = z_FS : (z_CS − z_FS)' }),
   w('mt-well-einsatz', 'Wellgetriebe (Harmonic Drive)', 'merksatz', 'Vorteile und Einsatz',
-    'Sehr grosse Übersetzung in einer Stufe (etwa 50 bis 160), praktisch spielfrei, kompakt und leicht. Antrieb und Abtrieb liegen auf einer Achse. Einsatz: Industrieroboter, Drehtische, Raumfahrt. Nachteil: teures Spezialteil, Wirkungsgrad tiefer als bei Stirnrädern.'),
+    'Sehr grosse Übersetzung in einer Stufe (je nach Bauart etwa 30 bis 320), praktisch spielfrei, kompakt und leicht. Antrieb und Abtrieb liegen auf einer Achse. Einsatz: Industrieroboter, Drehtische, Raumfahrt. Nachteil: teures Spezialteil, Wirkungsgrad tiefer als bei Stirnrädern.'),
   s('mt-schalt-was', 'Schaltbare Getriebe', 'merksatz', 'Was ist ein schaltbares Getriebe?',
     'In einem Gehäuse sind mehrere Rädergetriebe zusammengebaut. Man wählt eine Stufe und bekommt so eine andere Drehzahl, ein anderes Drehmoment oder eine andere Drehrichtung.'),
   s('mt-schalt-schieberad', 'Schaltbare Getriebe', 'bild', 'Schieberad-Getriebe',
@@ -131,3 +136,6 @@ WISSEN.push(
 
 // Pressverband und Nieten (Buchpaket P6)
 WISSEN.push(...WISSEN_PRESSVERBAND);
+
+// Machine World 4.6 bis 4.10 (Seiten von Elias, 10.12.2026)
+WISSEN.push(...W_MW, ...W_K, ...W_F, ...W_DA, ...W_DI);

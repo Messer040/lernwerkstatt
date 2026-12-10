@@ -1,7 +1,8 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
-import { eq, l, m, v } from '../../../core/text';
+import { eq, f, l, m, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { MW_UEBERSETZUNG } from '../getriebearten/mw/aufgaben';
 
 // Stirnräder: Übersetzung, Drehsinn, mehrstufige Getriebe, Drehmoment.
 export const uebersetzung: Kapitel = {
@@ -18,6 +19,8 @@ export const uebersetzung: Kapitel = {
     { name: 'Mehrstufig', f: eq('i_ges = i_1 · i_2 · i_3 …') + ' · ' + eq('η_ges = η_1 · η_2 · …'), g: 'Stufen werden multipliziert, nie addiert' },
     { name: 'Drehmoment', f: eq(m('M_2') + ' = ' + m('M_1') + ' · i · η'), g: 'M in Nm, η = Wirkungsgrad (0 bis 1)' },
     { name: 'Leistung', f: eq('P = ' + m('M') + ' · ω = ' + m('M') + ' · 2 · π · ' + v('n') + ' : 60'), g: 'P in W, n in 1/min. P_2 = P_1 · η' },
+    { name: 'Kräfte am Zahnradpaar', f: eq(f('F_1') + ' = ' + f('F_2')) + ' · ' + eq(v('v_u1') + ' = ' + v('v_u2')), g: 'Kraft und Umfangsgeschwindigkeit sind an beiden Rädern gleich. Die Drehmomente sind verschieden, weil die Radien verschieden sind' },
+    { name: 'Vorschub mit Zahnstange', f: eq(v('v_f') + ' = π · ' + l('m') + ' · z · ' + v('n')), g: 'm = Modul in mm, z und n vom Ritzel, v_f in mm/min. Schnecke davor: n_2 = n_1 · z_1 : z_2' },
   ],
   karten: [
     { id: 'einstufig', title: 'Ein Radpaar', ziel: 'Du rechnest i, n_2 und z_2 und weisst, ob es ins Langsame oder ins Schnelle geht.' },
@@ -27,5 +30,5 @@ export const uebersetzung: Kapitel = {
     { id: 'moment', title: 'Drehmoment und Wirkungsgrad', ziel: 'Du rechnest M_2 = M_1 · i · η, auch rückwärts, und weisst, dass ein Getriebe keine Leistung gewinnt.', hilfreich: ['mehrstufig'] },
   ],
   erkl: ERKL['uebersetzung'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...MW_UEBERSETZUNG],
 };

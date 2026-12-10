@@ -2,12 +2,18 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN, DARST, DIFF, KOMBI, PLANET, SCHALT } from './aufgaben';
 import { HAUPT, SCHALT2, STUFENLOS, WAHL2 } from './aufgaben-stufenlos';
+import { MW_GETRIEBE } from './mw/aufgaben';
 
 export const getriebearten: Kapitel = {
   id: 'getriebe',
   title: 'Getriebearten',
   kurz: 'Zahnradgetriebe erkennen, schaltbare, stufenlose, Planeten- und Differentialgetriebe',
   formeln: [
+    { name: 'Aufgaben der Getriebe', f: 'Drehzahl · Drehmoment · Drehrichtung · Bewegungsart · Achsrichtung · Achsabstand', g: 'Diese Grössen passt ein Getriebe an. Leistung gewinnt es nie' },
+    { name: 'Energieübertragung', f: 'mechanisch · pneumatisch · hydraulisch', g: 'Mechanisch: feste Teile. Pneumatisch: schnell, keine Rückleitung. Hydraulisch: grosse Kräfte, Öl fliesst zurück' },
+    { name: 'Gleichförmig, ungleichförmig', f: 'Antrieb konstant: Abtrieb konstant oder wechselnd', g: 'Gleichförmig: Zahnräder, Ritzel mit Zahnstange. Ungleichförmig: Kurbeltrieb, Nocken, Malteserkreuz' },
+    { name: 'Malteserkreuz', f: 'β = 360° : z', g: 'β = Drehwinkel des Kreuzes pro Umdrehung des Treibers, z = Anzahl Schlitze. Der Treiber braucht dafür α = 180° − 360° : z' },
+    { name: 'Kurbeltrieb', f: 's = 2 · r, v_m = 2 · s · n', g: 's = Hub in m, r = Kurbelradius, n in 1/min, v_m = mittlere Geschwindigkeit in m/min' },
     { name: 'Stirnradgetriebe', f: 'Wellen liegen parallel', g: 'Gerade oder schräg verzahnte Stirnräder' },
     { name: 'Kegelradgetriebe', f: 'Wellen schneiden sich', g: 'Achsen treffen sich im Punkt S, meist unter 90°' },
     { name: 'Schraubenradgetriebe', f: 'Wellen kreuzen sich', g: 'Zwei schrägverzahnte Räder, verschiedene Ebenen, kleine Kräfte' },
@@ -24,6 +30,7 @@ export const getriebearten: Kapitel = {
     { name: 'Breitkeilriemen-Getriebe', f: 'd_1 und d_2 gegenläufig verstellbar', g: 'Zwei Kegelscheibenpaare, Scheibenabstand verstellbar. Ins Langsame und ins Schnelle' },
     { name: 'Getriebemotor', f: 'i_ges = i_1 · i_2 · …', g: 'Pro Stirnradstufe höchstens etwa i = 6. Mehr Übersetzung: mehr Stufen' },
     { name: 'Getriebedarstellung', f: 'Getriebeplan · Drehzahlbild · Kraftflussbild', g: 'Plan = Bauteile. Drehzahlbild = wie schnell (rechts = schneller, Linie nach links = ins Langsame). Kraftflussbild = welcher Weg (Stufe = Wechsel auf die nächste Welle)' },
+    { name: 'Anzahl Drehzahlen', f: 'Z = Z_1 · Z_2 · Z_3', g: 'Z_1, Z_2 … = schaltbare Radpaare zwischen zwei Wellen. Multiplizieren, nicht addieren' },
     { name: 'Planetengetriebe', f: 'z_H = z_S + 2 · z_P', g: 'Sonnenrad, Planetenräder, Steg (Planetenträger), Hohlrad. Ein Teil fest, eines treibt, eines treibt ab' },
     { name: 'Hohlrad fest (Sonne → Steg)', f: 'i = 1 + z_H : z_S', g: 'gleiche Drehrichtung, langsamer' },
     { name: 'Steg fest (Sonne → Hohlrad)', f: 'i = z_H : z_S', g: 'Gegenrichtung (Rückwärtsgang)' },
@@ -33,6 +40,8 @@ export const getriebearten: Kapitel = {
     { name: 'Merkhilfe', f: 'gleiche Ebene: parallel oder schneiden · verschiedene Ebenen: kreuzen', g: '' },
   ],
   karten: [
+    { id: 'grund', title: 'Aufgaben der Getriebe', ziel: 'Du sagst, was ein Getriebe anpasst, und unterscheidest mechanische, pneumatische und hydraulische Energieübertragung.' },
+    { id: 'ungleich', title: 'Gleichförmig und ungleichförmig', ziel: 'Du erkennst Malteserkreuz, Kurbeltrieb und Nocken und rechnest Schaltwinkel, Hub und mittlere Geschwindigkeit.', hilfreich: ['grund'] },
     { id: 'arten', title: 'Getriebe erkennen', ziel: 'Du benennst Stirnrad-, Kegelrad-, Schraubenrad- und Schneckengetriebe am Bild.' },
     { id: 'lage', title: 'Lage der Wellen', ziel: 'Du sagst, ob die Wellen parallel liegen, sich schneiden oder sich kreuzen.', hilfreich: ['arten'] },
     { id: 'well', title: 'Wellgetriebe (Harmonic Drive)', ziel: 'Du benennst die Teile, erklärst, wie es funktioniert, und rechnest die Übersetzung.', hilfreich: ['arten'] },
@@ -46,5 +55,5 @@ export const getriebearten: Kapitel = {
     { id: 'wahl', title: 'Getriebe auswählen', ziel: 'Du wählst das passende Getriebe für eine Aufgabe und findest Fehler in einer Zuordnung.', hilfreich: ['lage'] },
   ],
   erkl: ERKL['getriebe'],
-  aufgaben: [...AUFGABEN, ...SCHALT, ...SCHALT2, ...KOMBI, ...HAUPT, ...STUFENLOS, ...DARST, ...PLANET, ...DIFF, ...WAHL2],
+  aufgaben: [...AUFGABEN, ...SCHALT, ...SCHALT2, ...KOMBI, ...HAUPT, ...STUFENLOS, ...DARST, ...PLANET, ...DIFF, ...WAHL2, ...MW_GETRIEBE],
 };

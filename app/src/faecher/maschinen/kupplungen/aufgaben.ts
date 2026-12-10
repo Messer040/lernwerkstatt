@@ -1,0 +1,542 @@
+// Aufgaben zum Kapitel Kupplungen, nach Machine World Kap. 4.7 (Seiten von Elias, 10.12.2026). Eigene Worte und Bilder.
+import { task, type Task } from '../../../core/types';
+import { f, eq, l, m, v } from '../../../core/text';
+import { fmt, pick } from '../../../core/zahl';
+import { ord, RF, sauber, W } from '../hilfe';
+import * as B from './bilder';
+import type { Art, Schalt, Versatz } from './bilder';
+
+const MW = 'nach Machine World, Aufgabe ';
+const PI = Math.PI;
+const E: [string, string] = ['elastisch', 'Elastisch heisst: Gummi, Kunststoff oder Federn geben in Drehrichtung nach und dämpfen Stösse.'];
+const D: [string, string] = ['drehstarr', 'Drehstarr heisst: in Drehrichtung fest, aber die Wellen dürfen gegeneinander verlagert sein.'];
+const ST: [string, string] = ['starr', 'Starr heisst: Beide Hälften sind fest verbunden. Die Wellen müssen genau fluchten.'];
+
+/** Alle Arten mit Name und Erkennungsmerkmal. */
+export const NAME: Record<Art, [string, string]> = {
+  flansch: ['Flanschkupplung (Scheibenkupplung)', 'zwei Scheiben, direkt miteinander verschraubt'],
+  schalen: ['Schalenkupplung', 'zwei halbe Schalen, quer über beide Wellenenden verschraubt'],
+  huelse: ['Gummihülsenkupplung', 'Bolzen stecken in Gummihülsen'],
+  wulst: ['Gummiwulstkupplung', 'ein dicker Gummireifen verbindet beide Naben'],
+  bogenzahn: ['Bogenzahnkupplung', 'ballige Zähne an den Naben, Hülse mit Innenverzahnung darüber'],
+  kreuzgelenk: ['Kreuzgelenk', 'zwei Gabeln um 90° verdreht, dazwischen ein Zapfenkreuz'],
+  oldham: ['Kreuzscheibenkupplung (Oldham)', 'Zwischenscheibe mit zwei Leisten, die sich kreuzen'],
+  balg: ['Metallbalgkupplung', 'ein gewellter Metallbalg zwischen zwei Klemmnaben'],
+  kette: ['Kettenkupplung', 'eine Rollenkette liegt um zwei gleiche Kettenräder'],
+  stahlband: ['Stahlbandkupplung', 'ein Federband aus Stahl liegt in den Nuten beider Naben'],
+  klauen: ['Klauenkupplung', 'Klauen greifen ineinander, eine Hälfte ist verschiebbar'],
+  kegel: ['Kegelkupplung', 'kegelige Reibflächen werden ineinander gedrückt'],
+  einscheiben: ['Einscheiben-Reibungskupplung', 'eine Scheibe mit Belägen wird zwischen Schwungrad und Druckplatte gepresst'],
+  doppel: ['Doppelreibungskupplung', 'zwei Kegelscheiben pressen von beiden Seiten gegen einen Belag'],
+  lamellen: ['Lamellenkupplung', 'viele dünne Scheiben liegen abwechselnd hintereinander'],
+  rutsch: ['Rutschkupplung', 'Federn pressen Reibbeläge an, die Vorspannung ist einstellbar'],
+  brechbolzen: ['Brechbolzenkupplung', 'ein Bolzen mit Kerbe verbindet die Hälften'],
+  flieh: ['Fliehkraftkupplung', 'Gewichte mit Belägen und Zugfedern in einer Glocke'],
+  freilauf: ['Freilaufkupplung', 'Rollen klemmen in Taschen, die enger werden'],
+  stroemung: ['Strömungskupplung', 'zwei Schaufelräder stehen sich in Öl gegenüber'],
+};
+const REIHEN: Art[][] = [['schalen', 'kette', 'stahlband'], ['einscheiben', 'kegel', 'wulst'], ['flansch', 'doppel', 'oldham']];
+const NACHBAR: Partial<Record<Art, Art[]>> = {
+  schalen: ['flansch', 'balg'], kette: ['stahlband', 'bogenzahn'], stahlband: ['kette', 'wulst'], einscheiben: ['lamellen', 'kegel'],
+  kegel: ['einscheiben', 'doppel'], wulst: ['huelse', 'balg'], flansch: ['schalen', 'huelse'], doppel: ['lamellen', 'kegel'], oldham: ['kreuzgelenk', 'klauen'],
+};
+
+// Aufgabe 4.7.1: Bauart, Schluss, Eigenschaft
+interface Zuord { a: Art; bau: 'S' | 'D' | 'E'; schluss: 'F' | 'K'; t: boolean; grund: string }
+const ZU: Zuord[] = [
+  { a: 'huelse', bau: 'E', schluss: 'F', t: false, grund: 'Die Bolzen greifen in Löcher: formschlüssig. Die Gummihülsen geben nach und dämpfen, ertragen aber keine grosse Hitze.' },
+  { a: 'bogenzahn', bau: 'D', schluss: 'F', t: true, grund: 'Zähne übertragen formschlüssig. In Drehrichtung gibt nichts nach. Die balligen Zähne lassen eine kleine Schräglage zu. Alles aus Stahl.' },
+  { a: 'balg', bau: 'D', schluss: 'K', t: true, grund: 'Die Naben klemmen auf der Welle: kraftschlüssig. Der Balg ist in Drehrichtung steif, gleicht aber Verlagerungen aus. Alles aus Metall.' },
+  { a: 'kreuzgelenk', bau: 'D', schluss: 'F', t: true, grund: 'Gabeln und Zapfenkreuz greifen ineinander: formschlüssig. Drehstarr, aber winkelbeweglich. Alles aus Stahl.' },
+  { a: 'flansch', bau: 'S', schluss: 'F', t: true, grund: 'Die Scheiben sind fest verschraubt: starr. Passfedern (hier nicht gezeichnet) greifen in die Nuten von Welle und Nabe: formschlüssig. Es gibt keinen Gummi.' },
+];
+const BAU = { S: ST, D, E };
+/** Die übrigen Kupplungen aus 4.7.1, ohne Bild beschrieben. */
+const ZU2: { name: string; text: string; bau: 'S' | 'D' | 'E'; schluss: 'F' | 'K'; daempft: boolean; grund: string }[] = [
+  { name: 'Topfgelenkkupplung', text: 'Stahlkugeln sitzen in Laufbahnen zwischen einem Kugelstern und einer Kugelschale.', bau: 'D', schluss: 'F', daempft: false, grund: 'Die Kugeln sitzen in den Laufbahnen und nehmen die Schale mit: formschlüssig. In Drehrichtung gibt nichts nach. Im Winkel und längs ist sie beweglich. Sie ist aus Stahl, also auch für höhere Temperaturen.' },
+  { name: 'Metallfederkupplung', text: 'Zwischen den zwei Hälften liegen Schraubendruckfedern am Umfang. Das Moment geht über diese Federn.', bau: 'E', schluss: 'F', daempft: true, grund: 'Die Federn liegen zwischen Anschlägen beider Hälften: formschlüssig. Sie geben in Drehrichtung nach und dämpfen. Ohne Gummi erträgt sie auch mehr Wärme.' },
+  { name: 'Schalenkupplung mit Kegelhülse', text: 'Schrauben ziehen zwei Ringe auf eine kegelige Hülse. Die Hülse klemmt beide Wellenenden fest.', bau: 'S', schluss: 'K', daempft: false, grund: 'Die Hülse klemmt auf den Wellen: Die Reibung überträgt, also kraftschlüssig. Beide Wellen sind fest verbunden. Alles ist aus Stahl, also auch für höhere Temperaturen.' },
+];
+/** Bericht über die Lamellenkupplung, in der richtigen Reihenfolge (4.7.12). */
+const BERICHT = [
+  'Eine Lamellenkupplung hat zwei Hälften, auf jedem Wellenende eine.',
+  'Das Moment geht von Hälfte zu Hälfte über dünne Scheiben, die Lamellen.',
+  'Von diesen Scheiben gibt es zwei Sorten: Aussen- und Innenlamellen.',
+  'Die erste Sorte wird vom Gehäuse mitgenommen.',
+  'Die zweite Sorte sitzt in den Nuten der Nabe auf der getriebenen Welle.',
+  'Beim Einschalten werden alle Lamellen zusammengepresst.',
+  'Durch diesen Druck entsteht Reibung. Sie gibt das Moment von aussen nach innen weiter.',
+  'Die Anpresskraft erzeugt man mechanisch, hydraulisch, pneumatisch oder elektrisch.',
+];
+
+const VERS: Record<Versatz, { name: string; text: string }> = {
+  axial: { name: 'längs (axial)', text: 'Die Wellenenden sind auseinander gerückt, die Achsen fluchten noch.' },
+  radial: { name: 'quer (radial)', text: 'Die Achsen liegen parallel nebeneinander.' },
+  winklig: { name: 'winklig', text: 'Die Achsen schneiden sich unter einem kleinen Winkel.' },
+  fluchtend: { name: 'kein Versatz', text: 'Beide Achsen liegen auf einer Geraden.' },
+};
+
+const SCHALT: Record<Exclude<Schalt, 'keine'>, { fkt: string; merk: string; bsp: string }> = {
+  mechanisch: { fkt: 'Eine Schiebemuffe kippt Winkelhebel an die Lamellen.', merk: 'feinfühlig, aber ungenau und nicht fernbedienbar', bsp: 'Bootsgetriebe' },
+  hydraulisch: { fkt: 'Drucköl schiebt einen Ringkolben gegen die Lamellen.', merk: 'klein und robust, überträgt grosse Drehmomente', bsp: 'Bagger' },
+  elektrisch: { fkt: 'Eine Magnetspule zieht die Ankerscheibe an sich.', merk: 'sehr genau und einfach fernbedienbar', bsp: 'programmgesteuerte Förderanlage' },
+};
+const SA = ['mechanisch', 'hydraulisch', 'elektrisch'] as const;
+
+const LISTE: Task[] = [
+  // ---------- Grundlagen ----------
+  task({
+    id: 'ku1', karte: 'grund', stufe: 1, familie: 'begruenden', title: 'Wozu eine Kupplung?', src: 'nach Machine World, 4.7 Grundlagen',
+    gen: () => ({ o: ord(4, 4) }),
+    draw: () => B.kupplungsbild('flansch'),
+    text: () => 'Zwischen Motor und Pumpe sitzt eine Kupplung. Links ist die treibende Welle, rechts die getriebene.',
+    asks: (p) => [
+      W('a) Hauptaufgabe', p.o[0], 'Drehmoment von Welle zu Welle übertragen', [
+        ['Drehzahl der getriebenen Welle erhöhen', 'Die Drehzahl ändert ein Getriebe. Eine Kupplung hat i = 1.'],
+        ['Drehmoment der Motorwelle vergrössern', 'Auch das macht ein Getriebe. Die Kupplung gibt das Moment nur weiter.'],
+        ['Gewicht der beiden Wellen abstützen', 'Wellen werden von Lagern getragen, nicht von der Kupplung.'],
+      ]),
+      W('b) Welche Aufgabe kann dazukommen?', p.o[1], 'kleine Lagefehler der Wellen ausgleichen', [
+        ['Übersetzung zwischen den Wellen ändern', 'Das kann nur ein Getriebe.'],
+        ['Leistung des Motors vergrössern', 'Keine Kupplung gibt Leistung dazu.'],
+        ['Achsabstand der Wellen überbrücken', 'Dafür braucht es Riemen, Kette oder Zahnräder.'],
+      ]),
+    ],
+    tipps: () => ['Eine Kupplung verbindet zwei Wellenenden.', 'Getriebe ändern M und n. Eine Kupplung lässt beides gleich.', 'Zusätzliche Aufgaben: ausgleichen, dämpfen, schalten, vor Überlast schützen.'],
+    loesung: () => ['a) Die Kupplung überträgt das Drehmoment von einer Welle auf die andere.', 'b) Zusätzlich kann sie ausgleichen, dämpfen, schalten und bei Überlast trennen.', 'M und n sind auf beiden Seiten gleich, solange nichts rutscht.'],
+  }),
+  task({
+    id: 'ku2', karte: 'grund', stufe: 1, familie: 'bild', title: 'Einteilung der Kupplungen', src: 'nach Machine World, 4.7 Einteilung',
+    gen: () => ({ x: pick(['starr', 'drehstarr', 'elastisch', 'fremdbetätigt', 'drehmomentbetätigt', 'drehzahlbetätigt', 'richtungsbetätigt']), o: ord(3) }),
+    draw: (p) => B.baum(p.x),
+    text: () => 'Die Namen einer Reihe sind verdeckt. Wie heisst die Gruppe im gelben Feld (?)?',
+    asks: (p) => {
+      const T: Record<string, string> = {
+        starr: 'Starr: zwei fest verschraubte Hälften.', drehstarr: 'Drehstarr: verlagerbar, aber in Drehrichtung fest (Zähne, Gelenke).', elastisch: 'Elastisch: mit Gummi oder Federn.',
+        fremdbetätigt: 'Fremdbetätigt: Jemand schaltet von aussen (Pedal, Öl, Strom).', drehmomentbetätigt: 'Drehmomentbetätigt: Sie trennt bei zu grossem Moment.',
+        drehzahlbetätigt: 'Drehzahlbetätigt: Sie kuppelt, wenn die Welle schnell genug dreht.', richtungsbetätigt: 'Richtungsbetätigt: Sie wirkt nur in einer Drehrichtung.',
+      };
+      const g = ['starr', 'drehstarr', 'elastisch'].includes(p.x) ? ['starr', 'drehstarr', 'elastisch'] : ['fremdbetätigt', 'drehmomentbetätigt', 'drehzahlbetätigt', 'richtungsbetätigt'];
+      return [W('Gruppe', p.o[0], p.x, g.filter((y) => y !== p.x).slice(0, 2).map((y) => [y, T[y]] as [string, string]))];
+    },
+    tipps: () => ['Nicht schaltbar: immer verbunden. Schaltbar: kann trennen.', 'Lies das Beispiel unter dem Fragezeichen.', 'Bei schaltbaren Kupplungen: Was löst das Schalten aus?'],
+    loesung: (p) => [`Gesucht ist <b>${p.x}</b>.`, 'Nicht schaltbar: starr, drehstarr, elastisch.', 'Schaltbar: von aussen, durch das Drehmoment, durch die Drehzahl oder durch die Drehrichtung.'],
+    loesungsbild: () => B.baum(),
+  }),
+  task({
+    id: 'ku3', karte: 'grund', stufe: 2, familie: 'bild', title: 'Lagefehler der Wellen', src: 'Kreativ · Bild deuten',
+    gen: () => ({ a: pick(['axial', 'radial', 'winklig'] as Versatz[]), o: ord(4, 3) }),
+    draw: (p) => B.versatz(p.a),
+    text: () => 'Zwei Wellenenden sollen verbunden werden. Sie liegen nicht ganz richtig zueinander.',
+    asks: (p) => [
+      W('a) Lagefehler', p.o[0], VERS[p.a].name, (Object.keys(VERS) as Versatz[]).filter((x) => x !== p.a).map((x) => [VERS[x].name, VERS[x].text] as [string, string])),
+      W('b) Ungeeignet ist', p.o[1], 'die Schalenkupplung', [['die Gummiwulstkupplung', 'Gummi gibt nach und gleicht kleine Lagefehler aus.'], ['die Bogenzahnkupplung', 'Sie ist drehstarr, lässt aber kleine Verlagerungen zu.']]),
+    ],
+    tipps: () => ['Vergleiche die zwei Strichpunktlinien.', 'Längs der Achse = axial. Quer dazu = radial. Schräg = winklig.', 'Starre Kupplungen brauchen genau fluchtende Wellen.'],
+    loesung: (p) => [`a) ${VERS[p.a].text} Das ist ${VERS[p.a].name}.`, p.a === 'axial' ? 'b) Die Schalenkupplung ist starr. Ändert sich der Abstand, zum Beispiel durch Wärme, kann sie nicht nachgeben. Das belastet die Lager.' : 'b) Die Schalenkupplung ist starr. Sie würde die Wellen verbiegen und die Lager überlasten.'],
+  }),
+
+  // ---------- nicht schaltbar ----------
+  task({
+    id: 'ku4', karte: 'nicht', stufe: 2, familie: 'bild', title: 'Eigenschaften zuordnen', src: MW + '4.7.1',
+    gen: () => ({ i: pick([0, 1, 2, 3, 4]), o: ord(3) }),
+    draw: (p) => B.kupplungsbild(ZU[p.i].a),
+    text: (p) => `Das Bild zeigt eine ${NAME[ZU[p.i].a][0].replace(/^Kreuzgelenk$/, 'Kupplung mit Kreuzgelenk')}. Ordne ihr die Eigenschaften zu.`,
+    asks: (p) => {
+      const z = ZU[p.i];
+      return [
+        W('a) Bauart', p.o[0], BAU[z.bau][0], [ST, D, E].filter((x) => x !== BAU[z.bau])),
+        { kind: 'choice', k: 'b) Kraftübertragung', opts: ['formschlüssig', 'kraftschlüssig'], a: z.schluss === 'F' ? 0 : 1, why: [z.grund, z.grund] },
+        { kind: 'choice', k: 'c) Besonders', opts: ['dämpft Schwingungen', 'für höhere Temperaturen'], a: z.t ? 1 : 0, why: [z.grund, z.grund] },
+      ];
+    },
+    tipps: () => ['Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Teile werden aufeinander gepresst.', 'Suche Gummi im Bild (dunkel). Gummi dämpft, verträgt aber wenig Hitze.', 'Drehstarr: Ganz aus Metall, aber beweglich gebaut.'],
+    loesung: (p) => { const z = ZU[p.i]; return [`a) ${BAU[z.bau][0]}, b) ${z.schluss === 'F' ? 'formschlüssig' : 'kraftschlüssig'}, c) ${z.t ? 'für höhere Temperaturen' : 'schwingungsdämpfend'}.`, z.grund]; },
+  }),
+  task({
+    id: 'ku5', karte: 'nicht', stufe: 1, familie: 'begruenden', title: 'Einsatz elastischer Kupplungen', src: MW + '4.7.10',
+    gen: () => ({ o: ord(4) }),
+    draw: () => B.kupplungsbild('wulst'),
+    text: () => 'Wo baut man eine elastische Kupplung ein?',
+    asks: (p) => [W('Einsatz', p.o[0], 'zwischen Motor und Kolbenpumpe, wegen der Stösse', [
+      ['zwischen Getriebe und Messgerät, wegen der Genauigkeit', 'Eine elastische Kupplung verdreht sich. Für genaue Winkel nimmt man eine drehstarre, z. B. mit Metallbalg.'],
+      ['zwischen Ofen und Gebläse, wegen der grossen Hitze', 'Gummi wird bei Hitze hart und spröde.'],
+      ['zwischen Motor und Schaltgetriebe, wegen der Gangwechsel', 'Zum Schalten braucht es eine schaltbare Kupplung.'],
+    ])],
+    tipps: () => ['Was kann Gummi gut? Was verträgt er schlecht?', 'Elastisch heisst: nachgeben und dämpfen.', 'Eine Kolbenpumpe läuft stossweise.'],
+    loesung: () => ['Elastische Kupplungen dämpfen Stösse und Drehschwingungen und gleichen kleine Lagefehler aus.', 'Typisch: Elektromotor mit Pumpe, Verdichter, Förderband, Verbrennungsmotor mit Generator.'],
+  }),
+  task({
+    id: 'ku6', karte: 'nicht', stufe: 2, familie: 'waswaere', title: 'Schlecht ausgerichtet', src: MW + '4.7.11',
+    gen: () => ({ a: pick(['radial', 'winklig'] as Versatz[]), o: ord(4, 3) }),
+    draw: (p) => B.versatz(p.a),
+    text: () => 'Eine elastische Kupplung verbindet zwei Wellen, die nicht genau ausgerichtet sind. Die Maschine läuft dauernd.',
+    asks: (p) => [
+      W('a) Folge für die Kupplung', p.o[0], 'Der Gummi wird warm und verschleisst früh', [
+        ['Der Gummi gleicht alles aus und hält gleich lang', 'Er gleicht aus, aber er wird bei jeder Umdrehung neu verformt. Das kostet Lebensdauer.'],
+        ['Die Kupplung trennt und schaltet den Antrieb ab', 'Eine elastische Kupplung ist nicht schaltbar.'],
+        ['Die getriebene Welle dreht deutlich langsamer', 'Die Drehzahl bleibt gleich. Es rutscht nichts.'],
+      ]),
+      W('b) Folge für die Lager', p.o[1], 'zusätzliche Kräfte belasten sie', [['sie werden spürbar entlastet', 'Der verformte Gummi drückt zurück auf die Wellen.'], ['es ändert sich gar nichts', 'Der verformte Gummi drückt auf die Wellen, und die Wellen drücken auf die Lager.']]),
+    ],
+    tipps: () => ['Der Gummi wird bei jeder Umdrehung einmal gewalkt.', 'Walken erzeugt Wärme durch innere Reibung.', 'Eine verformte Feder drückt zurück.'],
+    loesung: () => ['a) Der Gummi wird dauernd gewalkt. Er wird warm, altert und reisst früher.', 'b) Die Rückstellkräfte belasten Wellen und Lager. Es gibt Vibrationen und Lärm.', 'Darum auch elastische Kupplungen so genau wie möglich ausrichten.'],
+  }),
+  task({
+    id: 'ku7', karte: 'nicht', stufe: 3, familie: 'begruenden', title: 'Kupplung bei Winkelfehler vorschlagen', src: MW + '4.7.15',
+    gen: () => ({ o: ord(4, 3) }),
+    draw: () => B.versatz('winklig'),
+    text: () => 'Zwei Wellenenden stehen sich genau gegenüber, sind aber leicht winklig zueinander. Die Kupplung muss nicht schalten.',
+    asks: (p) => [
+      W('a) Vorschlag', p.o[0], 'Bogenzahnkupplung', [
+        ['Flanschkupplung', 'Sie ist starr. Der Winkelfehler würde Wellen und Lager verbiegen.'],
+        ['Schalenkupplung', 'Sie ist starr und verlangt genau fluchtende Wellen.'],
+        ['Lamellenkupplung', 'Sie ist schaltbar. Das braucht es hier nicht, und sie gleicht den Winkel nicht aus.'],
+      ]),
+      W('b) Ebenfalls möglich', p.o[1], 'eine Gummiwulstkupplung', [['eine Kegelkupplung', 'Sie ist schaltbar, und die Kegel müssen genau fluchten.'], ['eine verstiftete Muffe', 'Eine Muffe ist starr wie die Schalenkupplung.']]),
+    ],
+    tipps: () => ['Gesucht: nicht schaltbar und winkelbeweglich.', 'Starre Kupplungen fallen weg.', 'Drehstarr mit balligen Zähnen oder elastisch mit Gummi.'],
+    loesung: () => ['a) Bogenzahnkupplung: Die balligen Zähne kippen leicht in der Hülse.', 'b) Elastische Kupplung: Der Gummi verformt sich. Sie dämpft zusätzlich.', 'Bei grossen Winkeln: Kreuzgelenke an einer Gelenkwelle.'],
+    loesungsbild: () => B.kupplungsbild('bogenzahn'),
+  }),
+  task({
+    id: 'ku8', karte: 'nicht', stufe: 2, familie: 'bild', title: 'Kupplung am Bild benennen', src: MW + '4.7.14',
+    gen: () => ({ a: pick(REIHEN.flat()), o: ord(4) }),
+    draw: (p) => B.kupplungsbild(p.a),
+    text: () => 'Wie heisst diese Kupplung? Blau ist die treibende, grün die getriebene Hälfte.',
+    asks: (p) => {
+      const n = NACHBAR[p.a]!, rest = (['kreuzgelenk', 'bogenzahn', 'klauen'] as Art[]).find((x) => !n.includes(x))!;
+      return [W('Name', p.o[0], NAME[p.a][0], [...n, rest].map((x) => [NAME[x][0], `${NAME[x][0]}: ${NAME[x][1]}.`] as [string, string]))];
+    },
+    tipps: () => ['Was liegt zwischen den zwei Hälften: Schrauben, Gummi, Kette, Reibbelag?', 'Braun = Reibbelag, dunkelgrau = Gummi, gelb = Zwischenteil.', 'Der Name sagt oft genau, was man sieht.'],
+    loesung: (p) => [`Das ist die <b>${NAME[p.a][0]}</b>.`, `Merkmal: ${NAME[p.a][1]}.`],
+  }),
+
+  // ---------- schaltbar ----------
+  task({
+    id: 'ku9', karte: 'schalt', stufe: 2, familie: 'begruenden', title: 'Formschlüssige Schaltkupplung', src: MW + '4.7.2',
+    gen: () => ({ zu: Math.random() < 0.5, o: ord(4, 4, 4) }),
+    draw: (p) => B.klauen(p.zu),
+    text: () => 'Das Bild zeigt eine Klauenkupplung. Die grüne Hälfte lässt sich auf der Welle verschieben.',
+    asks: (p) => [
+      { kind: 'choice', k: 'a) Zustand im Bild', opts: ['eingekuppelt', 'ausgekuppelt'], a: p.zu ? 0 : 1, why: p.zu ? [undefined, 'Die Klauen greifen ineinander. Die Kupplung überträgt.'] : ['Zwischen den Klauen ist Luft. Es wird nichts übertragen.', undefined] },
+      W('b) Schalten darf man', p.o[0], 'im Stillstand oder bei gleicher Drehzahl', [
+        ['bei voller Drehzahl und unter voller Last', 'Die Klauen schlagen aufeinander und brechen aus.'],
+        ['nur bei grossem Drehzahlunterschied der Wellen', 'Dann treffen die Klauen die Lücken nicht.'],
+        ['jederzeit, weil die Reibung den Stoss dämpft', 'Hier gibt es keine Reibflächen. Es ist eine formschlüssige Kupplung.'],
+      ]),
+      W('c) Vorteil', p.o[1], 'überträgt ohne Schlupf grosse Momente', [
+        ['rutscht bei Überlast von selbst durch', 'Formschluss rutscht nicht. Bei Überlast bricht etwas.'],
+        ['schaltet weich und ohne jeden Stoss', 'Weich schalten Reibungskupplungen.'],
+        ['gleicht grosse Winkelfehler gut aus', 'Das können Gelenke, nicht die Klauenkupplung.'],
+      ]),
+      W('d) Typischer Einsatz', p.o[2], 'Gänge im Zahnradgetriebe schalten', [
+        ['ein Auto aus dem Stand anfahren', 'Der Motor dreht, die Räder stehen noch. Das geht nur mit einer Reibungskupplung.'],
+        ['eine Presse vor Überlast schützen', 'Formschluss rutscht nicht. Dafür gibt es Sicherheitskupplungen.'],
+        ['schief stehende Wellen verbinden', 'Die Hälften müssen fluchten. Schräge gleicht zum Beispiel eine Bogenzahnkupplung aus.'],
+      ]),
+    ],
+    tipps: () => ['Formschluss: Teile greifen ineinander.', 'Damit die Klauen die Lücken finden, müssen beide Hälften gleich schnell drehen.', 'Beim Einsatz: Können beide Hälften vor dem Schalten gleich schnell drehen?'],
+    loesung: (p) => [`a) ${p.zu ? 'Eingekuppelt: Die Klauen greifen ineinander.' : 'Ausgekuppelt: Zwischen den Klauen ist Luft.'}`, 'b) Eine Hälfte wird axial verschoben. Das geht nur im Stillstand oder bei Gleichlauf.', 'c) Formschluss überträgt grosse Momente ohne Schlupf.', 'd) Einsatz: Schaltmuffen in Werkzeugmaschinen- und Fahrzeuggetrieben.'],
+  }),
+  task({
+    id: 'ku10', karte: 'schalt', stufe: 2, familie: 'bild', title: 'Teile der Einscheibenkupplung', src: MW + '4.7.3',
+    gen: () => ({ a: ord(8)[0].slice(0, 3), o: ord(4, 4, 4) }),
+    draw: () => B.einscheiben({ nummern: true }),
+    text: () => 'Schnitt durch die Kupplung eines Autos. Links ist der Motor, rechts das Getriebe.',
+    asks: (p) => p.a.map((t, i) => {
+      const falsch = [1, 2, 3].map((d) => (t + d) % 8);
+      return W(`${'abc'[i]}) Teil ${t + 1}`, p.o[i], B.EINSCHEIBEN_TEILE[t], falsch.map((x) => [B.EINSCHEIBEN_TEILE[x], `Das ist Teil ${x + 1}.`] as [string, string]));
+    }),
+    tipps: () => ['Links ist der Antrieb (Motor), rechts der Abtrieb (Getriebe).', 'Braun = Reibbelag. Er sitzt auf der Kupplungsscheibe.', 'Reihenfolge von links: Kurbelwelle, Schwungrad, Kupplungsscheibe mit Belägen, Druckplatte, Membranfeder.'],
+    loesung: () => [B.EINSCHEIBEN_TEILE.map((t, i) => `${i + 1} ${t}`).join(', ') + '.', 'Kraftfluss: Kurbelwelle, Schwungrad und Druckplatte, Reibbeläge, Kupplungsscheibe, Getriebewelle.'],
+  }),
+  task({
+    id: 'ku11', karte: 'schalt', stufe: 2, familie: 'waswaere', title: 'Kupplungspedal treten', src: 'Kreativ · Was passiert',
+    gen: () => ({ offen: Math.random() < 0.5, o: ord(4, 3) }),
+    draw: (p) => B.einscheiben({ offen: p.offen }),
+    text: (p) => `Das Bild zeigt die Einscheibenkupplung mit ${p.offen ? 'getretenem' : 'losgelassenem'} Pedal.`,
+    asks: (p) => [
+      W('a) Was macht die Membranfeder?', p.o[0], p.offen ? 'Sie ist gekippt und zieht die Druckplatte weg' : 'Sie presst die Druckplatte gegen die Scheibe', [
+        [p.offen ? 'Sie presst die Druckplatte gegen die Scheibe' : 'Sie ist gekippt und zieht die Druckplatte weg', p.offen ? 'Das gilt ohne Pedalkraft. Im Bild ist links und rechts der Scheibe Luft.' : 'Das gilt bei getretenem Pedal.'],
+        ['Sie dreht die Kupplungsscheibe auf der Welle', 'Die Feder wirkt nur in Längsrichtung.'],
+        ['Sie dämpft die Stösse der Getriebewelle', 'Dafür gibt es eigene Torsionsfedern in der Scheibe.'],
+      ]),
+      W('b) Das Motormoment', p.o[1], p.offen ? 'erreicht das Getriebe nicht' : 'geht vollständig ins Getriebe', [
+        [p.offen ? 'geht vollständig ins Getriebe' : 'erreicht das Getriebe nicht', p.offen ? 'Ohne Anpresskraft gibt es keine Reibung.' : 'Die Scheibe ist eingeklemmt und wird mitgenommen.'],
+        ['wird im Getriebe verdoppelt', 'Die Kupplung vergrössert kein Moment.'],
+      ]),
+    ],
+    tipps: () => ['Schau auf die Spalte links und rechts der Reibbeläge.', 'Ohne Pedal ist die Kupplung geschlossen. Die Feder macht die Anpresskraft.', 'Das Pedal drückt über Hebel und Lager auf die Mitte der Membranfeder.'],
+    loesung: (p) => [p.offen ? 'Pedal getreten: Die Membranfeder kippt, die Druckplatte hebt ab, die Scheibe ist frei.' : 'Pedal losgelassen: Die Membranfeder presst die Druckplatte an, die Scheibe dreht mit.', 'Ohne Anpresskraft gibt es keine Reibung, also kein Moment.'],
+    loesungsbild: (p) => B.einscheiben({ offen: !p.offen }),
+  }),
+  task({
+    id: 'ku12', karte: 'schalt', stufe: 2, familie: 'kette', title: 'Kraftfluss in der Lamellenkupplung', src: MW + '4.7.4 und 4.7.12',
+    gen: () => ({ o: ord(4, 4, 4, 4) }),
+    draw: () => B.lamellen({ text: true }),
+    text: () => 'Ordne den Weg des Drehmoments von links nach rechts: Antriebswelle, dann (1), dann (2), dann Reibung, dann (3), dann die Nabe mit der getriebenen Welle.',
+    asks: (p) => {
+      const T: [string, string][] = [['Gehäuse', 'Das Gehäuse sitzt fest auf der treibenden Welle.'], ['Aussenlamellen', 'Die Aussenlamellen (blau) greifen aussen in die Nuten des Gehäuses.'], ['Innenlamellen', 'Die Innenlamellen (grün) greifen innen in die Nuten der Nabe.'], ['Druckplatte', 'Sie presst nur. Über sie läuft nicht der Kraftfluss.']];
+      return [
+        ...[0, 1, 2].map((i) => W(`Stelle (${i + 1})`, p.o[i], T[i][0], T.filter((_, j) => j !== i))),
+        W('Typischer Einsatz', p.o[3], 'im Motorrad, zum Schalten der Gänge', [
+          ['im Velo, zum Rollen ohne Treten', 'Dafür braucht es einen Freilauf.'],
+          ['am Ofen, zum Ausgleich der Wärmedehnung', 'Dafür nimmt man eine drehstarre Kupplung, die längsbeweglich ist.'],
+          ['am Messgerät, zum Ausgleich von Winkelfehlern', 'Dafür nimmt man zum Beispiel eine Metallbalgkupplung. Lamellen brauchen fluchtende Wellen.'],
+        ]),
+      ];
+    },
+    tipps: () => ['Blau gehört zur treibenden Seite, grün zur getriebenen.', 'Aussenlamellen greifen aussen ein, Innenlamellen innen.', 'Das Moment springt durch Reibung von Blau nach Grün.', 'Beim Einsatz: Reibung lässt sich im Betrieb ein- und ausschalten.'],
+    loesung: () => ['(1) Gehäuse, (2) Aussenlamellen, dann Reibung, (3) Innenlamellen, dann Nabe und getriebene Welle.', 'So klingt ein kurzer Bericht: Die Kupplung hat zwei Hälften. Lamellen übertragen das Moment. Das Gehäuse nimmt die Aussenlamellen mit, die Nabe die Innenlamellen. Beim Einschalten werden sie zusammengepresst, und die Reibung überträgt das Moment.', 'Die Anpresskraft kommt mechanisch, hydraulisch, pneumatisch oder elektrisch.', 'Einsatz: Motorrad, Automatikgetriebe, Werkzeugmaschine.'],
+  }),
+  task({
+    id: 'ku13', karte: 'schalt', stufe: 2, familie: 'bild', title: 'So wird die Lamellenkupplung geschaltet', src: MW + '4.7.9',
+    gen: () => ({ a: pick(SA), o: ord(3, 3) }),
+    draw: (p) => B.lamellen({ schalt: p.a }),
+    text: () => 'Wie wird diese Lamellenkupplung geschaltet? Schau, was die Lamellen zusammenpresst.',
+    asks: (p) => [
+      W('a) Funktionsweise', p.o[0], SCHALT[p.a].fkt, SA.filter((x) => x !== p.a).map((x) => [SCHALT[x].fkt, `Das wäre ${x} geschaltet.`] as [string, string])),
+      W('b) Merkmal', p.o[1], SCHALT[p.a].merk, SA.filter((x) => x !== p.a).map((x) => [SCHALT[x].merk, `Das gilt für ${x} geschaltete Kupplungen.`] as [string, string])),
+    ],
+    tipps: () => ['Orange Fläche mit Zuleitung = Drucköl. Kupferfarben = Spule. Gelbe Hebel = Winkelhebel.', 'Frage dich: Woher kommt die Kraft?', 'Strom lässt sich am genauesten steuern, Handhebel am wenigsten.'],
+    loesung: (p) => [`Die Kupplung wird <b>${p.a}</b> geschaltet. ${SCHALT[p.a].fkt}`, `Merkmal: ${SCHALT[p.a].merk}. Beispiel: ${SCHALT[p.a].bsp}.`],
+  }),
+  task({
+    id: 'ku14', karte: 'rechnen', stufe: 2, familie: 'rechnen', title: 'Drehmoment der Lamellenkupplung', src: 'nach Machine World, Aufgaben 4.7.4 und 4.7.13',
+    gen: () => ({ n: pick([2, 3, 4]), mu: pick([0.08, 0.1, 0.12]), FN: pick([1500, 2000, 2500, 3000]), d: pick([80, 100, 120]) }),
+    draw: (p) => B.lamellen({ n: p.n }),
+    text: (p) => `Eine Lamellenkupplung in Öl hat ${p.n} Innenlamellen (grün). Jede reibt auf beiden Seiten. ${f('F_N = ' + p.FN + ' N')}, µ = ${fmt(p.mu)}, mittlerer Reibdurchmesser ${l('d_m = ' + p.d + ' mm')}. a) Wie viele Reibflächen z gibt es? b) Welches Drehmoment überträgt die Kupplung höchstens?`,
+    asks: (p) => [{ k: 'a) z', unit: '', v: 2 * p.n, d: 0 }, { k: 'b) M', unit: 'N·m', v: (p.mu * p.FN * p.d * 2 * p.n) / 2000 }],
+    fehler: (p) => [
+      { ask: 0, v: p.n, msg: 'Jede Innenlamelle reibt vorne und hinten. Also zwei Reibflächen pro Innenlamelle.' },
+      { ask: 1, v: (p.mu * p.FN * p.d * p.n) / 2000, msg: 'Du hast nur eine Seite pro Lamelle gezählt. z = 2 · Anzahl Innenlamellen.' },
+      { ask: 1, v: (p.mu * p.FN * p.d * 2 * p.n) / 1000, msg: 'Du hast den Durchmesser eingesetzt. Der Hebelarm ist der Radius r_m = d_m : 2.' },
+    ],
+    tipps: () => ['Jede Reibfläche überträgt F_R = µ · F_N.', 'Die gleiche Kraft F_N presst alle Flächen. Darum zählt jede Fläche voll.', 'M = µ · F_N · r_m · z, mit r_m = d_m : 2 in Metern.'],
+    loesung: (p) => [`a) ${eq('z = 2 · ' + p.n + ' = ' + 2 * p.n)}`, `b) ${eq(m('M') + ' = µ · ' + f('F_N') + ' · ' + l('r_m') + ' · z')}`, eq(m('M') + ' = ' + fmt(p.mu) + ' · ' + p.FN + ' N · ' + fmt(p.d / 2000, 3) + ' m · ' + 2 * p.n + ' = ' + m(fmt((p.mu * p.FN * p.d * 2 * p.n) / 2000) + ' N·m')), 'Mehr Lamellen heisst mehr Moment bei gleichem Durchmesser.'],
+  }),
+  task({
+    id: 'ku15', karte: 'schalt', stufe: 1, familie: 'begruenden', title: 'Reibkupplung stärker machen', src: MW + '4.7.13',
+    gen: () => ({ o: ord(4, 3) }),
+    draw: () => B.lamellen({ n: 2 }),
+    text: () => 'Eine Reibkupplung rutscht unter Last. Sie soll mehr übertragen.',
+    asks: (p) => [
+      W('a) Das hilft', p.o[0], 'Anpresskraft erhöhen oder mehr Lamellen einbauen', [
+        ['Anpresskraft senken und die Beläge gut einölen', 'Beides macht die Reibkraft kleiner.'],
+        ['Reibflächen verbreitern bei gleicher Anpresskraft', 'Die Reibkraft hängt nicht von der Flächengrösse ab. Breitere Beläge leben nur länger.'],
+        ['Drehzahl der treibenden Welle weiter erhöhen', 'Das übertragbare Moment hängt nicht von der Drehzahl ab.'],
+      ]),
+      W('b) Das hilft auch', p.o[1], 'ein grösserer Reibdurchmesser', [['eine dickere Antriebswelle', 'Die Welle hält dann mehr aus, aber die Beläge rutschen weiter.'], ['eine leichtere Druckplatte', 'Das Gewicht der Platte macht die Reibung nicht grösser.']]),
+    ],
+    tipps: () => ['M = µ · F_N · r_m · z.', 'Jede Grösse auf der rechten Seite hilft, wenn sie grösser wird.', 'Die Fläche steht nicht in der Formel.'],
+    loesung: () => [`${eq(m('M') + ' = µ · ' + f('F_N') + ' · ' + l('r_m') + ' · z')}`, 'Vergrössern kann man: Anpresskraft F_N, Reibzahl µ (anderer Belag, trocken statt Öl), mittleren Radius r_m und die Anzahl Reibflächen z.'],
+  }),
+
+  // ---------- selbst schaltend ----------
+  task({
+    id: 'ku16', karte: 'selbst', stufe: 2, familie: 'begruenden', title: 'Schutz vor Überlast', src: MW + '4.7.5',
+    gen: () => ({ a: pick(['rutsch', 'brechbolzen'] as Art[]), o: ord(4, 3, 3) }),
+    draw: (p) => (p.a === 'rutsch' ? B.rutsch(true) : B.kupplungsbild('brechbolzen')),
+    text: (p) => `Das Bild zeigt eine ${NAME[p.a][0]}. Die Maschine blockiert plötzlich.`,
+    asks: (p) => {
+      const r = p.a === 'rutsch';
+      return [
+        W('a) Was geschieht?', p.o[0], r ? 'Die Beläge rutschen durch, nichts bricht' : 'Der Bolzen schert an der Kerbe ab', [
+          [r ? 'Der Bolzen schert an der Kerbe ab' : 'Die Beläge rutschen durch, nichts bricht', r ? 'Das macht die Brechbolzenkupplung. Hier gibt es keinen Brechbolzen.' : 'Reibbeläge hat die Rutschkupplung. Hier verbindet ein Bolzen.'],
+          ['Die Kupplung überträgt weiter das volle Motormoment', 'Dann würde ein teures Teil brechen. Genau das soll sie verhindern.'],
+          ['Eine Feder drückt die zwei Hälften sofort auseinander', 'Die Hälften bleiben an ihrem Platz.'],
+        ]),
+        W('b) Danach', p.o[1], r ? 'läuft sie ohne Reparatur wieder' : 'braucht es einen neuen Bolzen', [
+          [r ? 'braucht es einen neuen Bolzen' : 'läuft sie ohne Reparatur wieder', r ? 'Es ist nichts gebrochen. Nur die Beläge nutzen sich etwas ab.' : 'Der Bolzen ist gebrochen. Er ist die Sollbruchstelle.'],
+          ['muss man beide Wellen ersetzen', 'Die Kupplung hat die Wellen ja geschützt.'],
+        ]),
+        W('c) Typischer Einsatz', p.o[2], r ? 'Förderband, das ab und zu klemmt' : 'Schneefräse, die einen Stein trifft', [
+          ['Auto, das weich anfahren soll', 'Dafür nimmt man eine Schaltkupplung, zum Beispiel eine Einscheibenkupplung.'],
+          ['Velo, das ohne Treten rollen soll', 'Dafür nimmt man einen Freilauf.'],
+        ]),
+      ];
+    },
+    tipps: () => ['Sicherheitskupplungen reagieren auf das Drehmoment.', 'Rutschkupplung: Reibung begrenzt das Moment. Brechbolzen: Festigkeit begrenzt das Moment.', 'Bei der Rutschkupplung stellt eine Mutter die Federvorspannung ein.'],
+    loesung: (p) => p.a === 'rutsch'
+      ? ['Ist das Moment grösser als M = µ · F_N · r_m · z, rutschen die Beläge durch.', 'c) Einsatz: Förderbänder, Verpackungsmaschinen, Landmaschinen.', 'Mit der Mutter stellt man die Federvorspannung ein, also die Anpresskraft F_N und das Grenzmoment.', 'Warnung: Dauernd rutschen macht die Beläge heiss.']
+      : ['Der Bolzen hat eine Kerbe. Dort ist der Querschnitt klein. Er bricht, bevor etwas Teures bricht.', 'c) Einsatz: Schneefräse, Mähwerk, Walzwerk.', 'Danach: Ursache suchen, gleichen Bolzen einsetzen. Nie einen stärkeren Bolzen nehmen.'],
+    loesungsbild: (p) => (p.a === 'rutsch' ? B.rutsch(true) : B.gebrochen()),
+  }),
+  task({
+    id: 'ku17', karte: 'rechnen', stufe: 3, familie: 'rechnen', title: 'Brechbolzen auslegen', src: 'Kreativ · Rechnen',
+    gen: () => ({ d: pick([5, 6, 8]), r: pick([40, 50, 60, 85]), tau: pick([300, 360, 400]), M: pick([250, 300, 350]) }),
+    draw: () => B.kupplungsbild('brechbolzen'),
+    text: (p) => `Eine Kupplung hat <b>einen</b> Brechbolzen. An der Kerbe ist er ${l('d = ' + p.d + ' mm')} dick, die Scherfestigkeit ist τ_aB = ${p.tau} N/mm². Er sitzt auf dem Radius ${l('r = ' + p.r + ' mm')}. a) Bei welcher Kraft schert er ab? b) Bei welchem Drehmoment trennt die Kupplung?`,
+    asks: (p) => { const F = (p.tau * PI * p.d * p.d) / 4; return [{ k: 'a) F', unit: 'N', v: F }, { k: 'b) M', unit: 'N·m', v: (F * p.r) / 1000 }]; },
+    fehler: (p) => { const F = (p.tau * PI * p.d * p.d) / 4; return [{ ask: 0, v: 4 * F, msg: 'Du hast π · d² gerechnet. Die Kreisfläche ist π · d² : 4.' }, { ask: 1, v: F * p.r, msg: 'Das sind N·mm. Teile durch 1000 für N·m.' }, { ask: 1, v: (2 * F * p.r) / 1000, msg: 'Es gibt nur einen Bolzen. Der Hebelarm ist r, nicht der Durchmesser.' }]; },
+    tipps: () => ['Der Bolzen wird auf Abscherung beansprucht, in einer Ebene.', 'F = τ_aB · S mit S = π · d² : 4.', 'M = F · r. r in Metern einsetzen.'],
+    loesung: (p) => { const S = (PI * p.d * p.d) / 4, F = p.tau * S; return [`a) ${eq(f('F') + ' = τ_aB · S = τ_aB · π · ' + l('d') + '² : 4')}`, eq(f('F') + ' = ' + p.tau + ' N/mm² · ' + fmt(S, 2) + ' mm² = ' + f(fmt(F) + ' N')), `b) ${eq(m('M') + ' = ' + f('F') + ' · ' + l('r') + ' = ' + fmt(F) + ' N · ' + fmt(p.r / 1000, 3) + ' m = ' + m(fmt((F * p.r) / 1000) + ' N·m'))}`, 'Dickerer Bolzen: Das Grenzmoment steigt mit d². Darum nie einfach einen dickeren einsetzen.']; },
+    loesungsbild: () => B.gebrochen(),
+  }),
+  task({
+    id: 'ku18', karte: 'selbst', stufe: 1, familie: 'bild', title: 'Fliehkraftkupplung', src: MW + '4.7.6',
+    gen: () => ({ an: Math.random() < 0.5, o: ord(4, 3, 3) }),
+    draw: (p) => B.flieh(p.an, true),
+    text: () => 'Kupplung einer Motorsäge von vorne. Die Nabe sitzt auf der Motorwelle, die Glocke treibt die Kette.',
+    asks: (p) => [
+      W('a) Zustand im Bild', p.o[0], p.an ? 'Motor dreht schnell, die Glocke dreht mit' : 'Motor im Leerlauf, die Glocke steht', [
+        [p.an ? 'Motor im Leerlauf, die Glocke steht' : 'Motor dreht schnell, die Glocke dreht mit', p.an ? 'Im Leerlauf ziehen die Federn die Gewichte nach innen. Hier liegen sie an der Glocke an.' : 'Dann lägen die Beläge an der Glocke an. Im Bild ist dort ein Spalt.'],
+        ['Motor dreht schnell, die Glocke steht still', 'Bei hoher Drehzahl liegen die Beläge an und nehmen die Glocke mit.'],
+        ['Motor steht, die Glocke treibt die Nabe an', 'Ohne Drehung gibt es keine Fliehkraft.'],
+      ]),
+      W('b) Im Leerlauf trennt', p.o[1], 'die Kraft der Zugfedern', [['die Fliehkraft der Gewichte', 'Die Fliehkraft drückt die Gewichte nach aussen. Sie kuppelt ein.'], ['die Reibung in der Glocke', 'Die Reibung überträgt das Moment, sie trennt nicht.']]),
+      W('c) Weiterer Einsatz', p.o[2], 'Mofa, das ohne Schalten anfährt', [
+        ['Seilwinde, die im Stand die Last hält', 'Im Stand fehlt die Fliehkraft. Die Kupplung ist dann offen.'],
+        ['Schneefräse, die Schutz vor Steinen braucht', 'Dafür nimmt man eine Sicherheitskupplung. Sie reagiert auf das Drehmoment.'],
+      ]),
+    ],
+    tipps: () => ['Gibt es einen Spalt zwischen Belag und Glocke?', 'Fliehkraft wirkt nach aussen, Zugfedern ziehen nach innen.', 'Die Fliehkraft steigt mit dem Quadrat der Drehzahl.'],
+    loesung: (p) => [`a) ${p.an ? 'Kein Spalt: Die Fliehkraft presst die Beläge an. Die Glocke dreht mit.' : 'Spalt: Die Zugfedern halten die Gewichte innen. Die Glocke steht.'}`, 'b) Die Zugfedern ziehen die Gewichte zurück, sobald die Drehzahl sinkt.', 'c) Einsatz: Mofa, Motorsäge, Rasentrimmer. Im Leerlauf läuft der Motor frei. Mit mehr Gas kuppelt er von selbst ein.'],
+    loesungsbild: (p) => B.flieh(!p.an, true),
+  }),
+  task({
+    id: 'ku19', karte: 'rechnen', stufe: 3, familie: 'umgekehrt', knobel: true, title: 'Ab welcher Drehzahl kuppelt sie ein?', src: 'Kreativ · Knobel',
+    gen: () => ({ m: pick([60, 80, 100, 120]), r: pick([25, 30, 35, 40]), F: pick([120, 160, 200, 250]) }),
+    draw: () => B.flieh(false, true),
+    text: (p) => `Jedes Fliehgewicht hat die Masse ${fmt(p.m)} g. Sein Schwerpunkt liegt auf dem Radius ${l('r = ' + p.r + ' mm')}. Die Zugfedern halten es mit ${f('F = ' + p.F + ' N')} zurück. Ab welcher Drehzahl heben die Gewichte ab? (Fliehkraft ${f('F_z')} = m · r · ω²)`,
+    asks: (p) => { const w = Math.sqrt(p.F / ((p.m / 1000) * (p.r / 1000))); return [{ k: 'a) ω', unit: '1/s', v: w }, { k: 'b) n', unit: '/min', v: (w * 60) / (2 * PI) }]; },
+    fehler: (p) => { const w = Math.sqrt(p.F / ((p.m / 1000) * (p.r / 1000))); return [{ ask: 0, v: w * w, msg: 'Das ist ω². Zieh noch die Wurzel.' }, { ask: 1, v: w / (2 * PI), msg: 'Das sind Umdrehungen pro Sekunde. Mal 60 für /min.' }, { ask: 1, v: w * 60, msg: 'ω = 2 · π · n. Du musst noch durch 2 · π teilen.' }]; },
+    tipps: () => ['Beim Abheben ist die Fliehkraft gleich gross wie die Federkraft.', 'F = m · r · ω², also ω = √(F : (m · r)). Masse in kg, Radius in m.', 'n = ω : (2 · π) in 1/s, dann mal 60.'],
+    loesung: (p) => { const mk = p.m / 1000, rm = p.r / 1000, w = Math.sqrt(p.F / (mk * rm)); return [`Grenzfall: ${eq(f('F_z') + ' = ' + f('F') + ' = m · ' + l('r') + ' · ω²')}`, `a) ${eq('ω = √(' + f('F') + ' : (m · ' + l('r') + '))')}`, eq('ω = √(' + p.F + ' N : (' + fmt(mk, 3) + ' kg · ' + fmt(rm, 3) + ' m)) = ' + v(fmt(w) + ' 1/s')), `b) ${eq(v('n') + ' = ω : (2 · π) · 60 = ' + v(fmt((w * 60) / (2 * PI)) + ' /min'))}`, 'Stärkere Federn: Die Kupplung greift erst bei höherer Drehzahl.']; },
+  }),
+  task({
+    id: 'ku20', karte: 'selbst', stufe: 2, familie: 'waswaere', title: 'Freilauf am Velo', src: MW + '4.7.7',
+    gen: () => ({ zu: Math.random() < 0.5, o: ord(4, 3) }),
+    draw: (p) => B.freilauf(p.zu, true),
+    text: (p) => `Freilauf mit Klemmrollen. Der Aussenring gehört zum Ritzel, der Innenstern zum Hinterrad. ${p.zu ? 'Der Aussenring treibt im Uhrzeigersinn. Die Rollen sitzen im engen Teil der Taschen.' : 'Die Rollen liegen locker im weiten Teil der Taschen. Der Innenstern dreht schneller als der Aussenring.'}`,
+    asks: (p) => [
+      W('a) Wozu passt das am Velo?', p.o[0], p.zu ? 'Du trittst in die Pedale und beschleunigst' : 'Du rollst und hältst die Pedale still', [
+        [p.zu ? 'Du rollst und hältst die Pedale still' : 'Du trittst in die Pedale und beschleunigst', p.zu ? 'Beim Rollen sind die Rollen locker, nichts klemmt.' : 'Beim Treten klemmen die Rollen.'],
+        ['Du stehst mit beiden Füssen am Boden', 'Im Stand dreht sich nichts. Der Pfeil im Bild zeigt aber eine Drehung.'],
+        ['Du schaltest auf ein grösseres Ritzel', 'Das Schalten ändert die Übersetzung, nicht den Freilauf.'],
+      ]),
+      W('b) Der Freilauf trennt, wenn', p.o[1], 'das getriebene Teil schneller dreht', [['das treibende Teil schneller dreht', 'Dann klemmt er und nimmt das getriebene Teil mit.'], ['beide Teile genau gleich schnell drehen', 'Dann überträgt er gerade noch.']]),
+    ],
+    tipps: () => ['Enge Tasche: Die Rolle klemmt, das Moment geht durch.', 'Weite Tasche: Die Rolle ist locker, nichts wird übertragen.', 'Freilauf heisst auch Überholkupplung.'],
+    loesung: (p) => [p.zu ? 'Beim Treten dreht das treibende Teil die Rollen in die enge Stelle. Sie klemmen, das Hinterrad wird angetrieben.' : 'Beim Rollen überholt das Hinterrad die Kette. Die Rollen gehen in die weite Stelle. Die Pedale stehen still.', 'Am Velo machen das meist Sperrklinken statt Rollen. Darum klickt es.'],
+    loesungsbild: (p) => B.freilauf(!p.zu, true),
+  }),
+  task({
+    id: 'ku21', karte: 'selbst', stufe: 2, familie: 'bild', title: 'Strömungskupplung', src: MW + '4.7.8',
+    gen: () => ({ leit: Math.random() < 0.5, o: ord(4, 4) }),
+    draw: (p) => B.stroemung({ nummern: true, leitrad: p.leit }),
+    text: () => 'Links ist der Motor. Die orangen Pfeile zeigen, wie das Öl fliesst.',
+    asks: (p) => {
+      const T = ['Pumpenrad', 'Turbinenrad', 'Gehäuse mit Öl', 'Leitrad'];
+      const i = p.leit ? 3 : 0;
+      return [
+        W(`a) Teil ${i + 1}`, p.o[0], T[i], T.filter((_, j) => j !== i).map((x) => [x, { Pumpenrad: 'Das Pumpenrad sitzt auf der Motorseite (1).', Turbinenrad: 'Das Turbinenrad sitzt auf der getriebenen Welle (2).', 'Gehäuse mit Öl': 'Das Gehäuse (3) hält das Öl.', Leitrad: 'Ein Leitrad stünde zwischen den zwei Rädern. Hier fehlt es.' }[x]!] as [string, string])),
+        W('b) Guter Einsatz', p.o[1], 'Förderband, das voll beladen anläuft', [
+          ['Vorschubantrieb, der genau positioniert', 'Das Öl lässt Schlupf zu. Für genaue Wege ungeeignet.'],
+          ['Uhrwerk, das sehr wenig Kraft braucht', 'Viel zu gross und zu teuer dafür.'],
+          ['Teilapparat, der nach Winkeln stoppt', 'Wegen des Schlupfs stimmt der Winkel nicht.'],
+        ]),
+      ];
+    },
+    tipps: () => ['Das treibende Rad wirkt wie eine Pumpe, das getriebene wie eine Turbine.', 'Beide Räder berühren sich nicht. Nur das Öl überträgt.', 'Gut für grosse Massen: weiches Anfahren, kein Verschleiss.'],
+    loesung: (p) => ['1 Pumpenrad (treibt), 2 Turbinenrad (getrieben), 3 Gehäuse mit Öl' + (p.leit ? ', 4 Leitrad.' : '.'), p.leit ? 'Mit Leitrad ist es ein Drehmomentwandler: Das Leitrad lenkt das Öl um und vergrössert beim Anfahren das Moment.' : 'Ohne Leitrad ist das Moment auf beiden Seiten gleich gross.', 'Einsatz: Förderbänder, grosse Ventilatoren, Bagger, Lokomotiven, Automatikgetriebe.'],
+  }),
+  task({
+    id: 'ku22', karte: 'rechnen', stufe: 2, familie: 'rechnen', title: 'Schlupf der Strömungskupplung', src: 'Kreativ · Rechnen',
+    gen: () => ({ P: pick([22, 30, 45, 55]), n1: pick([1450, 1470, 1480]), s: pick([2, 3, 4, 5]) }),
+    draw: () => B.stroemung({ nummern: true }),
+    text: (p) => `Ein Motor gibt ${v('P_1 = ' + p.P + ' kW')} bei ${v('n_1 = ' + p.n1 + ' /min')} an eine Strömungskupplung ab. Der Schlupf ist ${p.s} %. a) Wie schnell dreht die getriebene Welle? b) Wie viel Leistung wird im Öl zu Wärme?`,
+    asks: (p) => [{ k: 'a) n_2', unit: '/min', v: p.n1 * (1 - p.s / 100), tol: 0.003 }, { k: 'b) P_V', unit: 'kW', v: (p.P * p.s) / 100, d: 2 }],
+    fehler: (p) => [{ ask: 0, v: (p.n1 * p.s) / 100, msg: 'Das ist nur der Drehzahlunterschied. Zieh ihn von n_1 ab.' }, { ask: 0, v: p.n1 * (1 + p.s / 100), msg: 'Die getriebene Welle dreht langsamer, nicht schneller.' }, { ask: 1, v: p.P * (1 - p.s / 100), msg: 'Das ist die Leistung am Abtrieb. Gefragt ist der Verlust.' }],
+    tipps: () => ['Schlupf s = (n_1 − n_2) : n_1.', 'n_2 = n_1 · (1 − s). 3 % sind 0,03.', 'Das Moment ist auf beiden Seiten gleich. Darum geht genau der Anteil s der Leistung verloren.'],
+    loesung: (p) => [`a) ${eq(v('n_2') + ' = ' + v('n_1') + ' · (1 − s)')}`, eq(v('n_2') + ' = ' + p.n1 + ' /min · (1 − ' + fmt(p.s / 100, 2) + ') = ' + v(fmt(p.n1 * (1 - p.s / 100)) + ' /min')), `b) ${eq(v('P_V') + ' = ' + v('P_1') + ' · s = ' + p.P + ' kW · ' + fmt(p.s / 100, 2) + ' = ' + v(fmt((p.P * p.s) / 100, 2) + ' kW'))}`, 'Das Öl muss diese Wärme abgeben. Beim Anfahren ist der Schlupf 100 %.'],
+  }),
+
+  task({
+    id: 'ku27', karte: 'nicht', stufe: 2, familie: 'begruenden', title: 'Eigenschaften aus der Beschreibung', src: MW + '4.7.1',
+    gen: () => ({ i: pick([0, 1, 2]), o: ord(3) }),
+    text: (p) => `<b>${ZU2[p.i].name}:</b> ${ZU2[p.i].text} Ordne ihr die Eigenschaften zu.`,
+    asks: (p) => {
+      const z = ZU2[p.i], k = z.schluss === 'F' ? 0 : 1, j = z.daempft ? 0 : 1;
+      return [
+        W('a) Bauart', p.o[0], BAU[z.bau][0], [ST, D, E].filter((x) => x !== BAU[z.bau])),
+        { kind: 'choice', k: 'b) Kraftübertragung', opts: ['formschlüssig', 'kraftschlüssig'], a: k, why: [0, 1].map((x) => (x === k ? undefined : z.grund)) },
+        { kind: 'choice', k: 'c) Dämpft sie Schwingungen?', opts: ['ja', 'nein'], a: j, why: [0, 1].map((x) => (x === j ? undefined : z.grund)) },
+      ];
+    },
+    tipps: () => ['Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Reibung überträgt.', 'Gibt ein Teil in Drehrichtung federnd nach? Dann ist sie elastisch.', 'Dürfen sich die Wellen gegeneinander bewegen? Wenn gar nicht, ist sie starr.'],
+    loesung: (p) => { const z = ZU2[p.i]; return [`a) ${BAU[z.bau][0]}, b) ${z.schluss === 'F' ? 'formschlüssig' : 'kraftschlüssig'}, c) ${z.daempft ? 'ja' : 'nein'}.`, z.grund]; },
+  }),
+  task({
+    id: 'ku28', karte: 'schalt', stufe: 2, familie: 'kette', title: 'Bericht über die Lamellenkupplung ordnen', src: MW + '4.7.12',
+    gen: () => ({ x: ord(8)[0], o: ord(4, 4, 4) }),
+    text: (p) => `Die Sätze eines kurzen Berichts sind durcheinander:<br>${p.x.map((i, n) => `<b>${'ABCDEFGH'[n]}</b> ${BERICHT[i]}`).join('<br>')}<br>Ordne sie zu einem Bericht.`,
+    asks: (p) => {
+      const satz = (i: number) => `Satz ${'ABCDEFGH'[p.x.indexOf(i)]}`;
+      const frage = (k: string, o: number[], r: number, falsch: number[], grund: string) => W(k, o, satz(r), falsch.map((i) => [satz(i), grund] as [string, string]));
+      return [
+        frage('a) Der erste Satz', p.o[0], 0, [1, 5, 7], 'Zuerst sagt man, woraus die ganze Kupplung besteht.'),
+        frage(`b) Direkt nach ${satz(2)}`, p.o[1], 3, [4, 5, 6], 'Nach den zwei Sorten folgt zuerst, was die erste Sorte mitnimmt.'),
+        frage(`c) Direkt nach ${satz(5)}`, p.o[2], 6, [1, 3, 4], 'Nach dem Zusammenpressen folgt die Wirkung: die Reibung.'),
+      ];
+    },
+    tipps: () => ['Zuerst der Aufbau, dann die Funktion.', 'Achte auf Wörter wie «diese», «erste Sorte», «durch diesen Druck». Sie zeigen auf den Satz davor.', 'Am Schluss steht, womit man die Kraft erzeugt.'],
+    loesung: (p) => ['Reihenfolge: ' + BERICHT.map((_, i) => 'ABCDEFGH'[p.x.indexOf(i)]).join(', ') + '.', ...BERICHT.map((t, i) => `${i + 1}. ${t}`)],
+  }),
+
+  // ---------- rechnen und auswählen ----------
+  task({
+    id: 'ku23', karte: 'rechnen', stufe: 1, familie: 'rechnen', title: 'Welche Kupplungsgrösse?', src: 'Kreativ · Rechnen',
+    gen: () => ({ P: pick([4, 5.5, 7.5, 11, 15]), n: pick([960, 1450, 2900]), k: pick([1.5, 2]) }),
+    draw: () => B.kupplungsbild('wulst'),
+    text: (p) => `Ein Motor mit ${v('P = ' + fmt(p.P) + ' kW')} und ${v('n = ' + p.n + ' /min')} treibt eine Pumpe. Wegen der Stösse rechnet man mit dem Betriebsfaktor K = ${fmt(p.k)}. a) Welches Drehmoment gibt der Motor ab? b) Für welches Drehmoment muss die Kupplung ausgelegt sein?`,
+    asks: (p) => { const M = (p.P * 1000 * 60) / (2 * PI * p.n); return [{ k: 'a) M', unit: 'N·m', v: M }, { k: 'b) M_K', unit: 'N·m', v: M * p.k }]; },
+    fehler: (p) => { const M = (p.P * 1000 * 60) / (2 * PI * p.n); return [{ ask: 0, v: M / 60, msg: 'Die Drehzahl muss in 1/s stehen: n : 60.' }, { ask: 0, v: M * 2 * PI, msg: 'Es fehlt 2 · π im Nenner: M = P : (2 · π · n).' }, { ask: 1, v: M / p.k, msg: 'Die Kupplung muss mehr aushalten, nicht weniger. Mit K multiplizieren.' }]; },
+    tipps: () => ['P = M · 2 · π · n.', 'P in W, n in 1/s einsetzen.', 'M_K = K · M.'],
+    loesung: (p) => { const M = (p.P * 1000 * 60) / (2 * PI * p.n); return [`a) ${eq(m('M') + ' = ' + v('P') + ' : (2 · π · ' + v('n') + ')')}`, eq(m('M') + ' = ' + fmt(p.P * 1000) + ' W : (2 · π · ' + p.n + ' : 60 1/s) = ' + m(fmt(M) + ' N·m')), `b) ${eq(m('M_K') + ' = K · ' + m('M') + ' = ' + fmt(p.k) + ' · ' + fmt(M) + ' N·m = ' + m(fmt(M * p.k) + ' N·m'))}`, 'Man nimmt die nächstgrössere Kupplung aus dem Katalog.']; },
+  }),
+  task({
+    id: 'ku24', karte: 'rechnen', stufe: 3, familie: 'umgekehrt', title: 'Anpresskraft der Autokupplung', src: 'Kreativ · Umgekehrt',
+    gen: () => ({ M: pick([180, 220, 260, 300]), d: pick([180, 190, 200]), mu: pick([0.3, 0.35]), S: pick([1.3, 1.4, 1.5]) }),
+    draw: () => B.einscheiben({ nummern: true }),
+    text: (p) => `Ein Motor gibt höchstens ${m(p.M + ' N·m')} ab. Die Einscheibenkupplung soll mit der Sicherheit ${fmt(p.S)} nicht rutschen. Mittlerer Reibdurchmesser ${l('d_m = ' + p.d + ' mm')}, µ = ${fmt(p.mu)}, zwei Reibflächen. Welche Anpresskraft braucht die Membranfeder?`,
+    asks: (p) => [{ k: 'F_N', unit: 'N', v: (p.M * p.S) / (p.mu * (p.d / 2000) * 2) }],
+    fehler: (p) => { const F = (p.M * p.S) / (p.mu * (p.d / 2000) * 2); return [{ ask: 0, v: 2 * F, msg: 'Die Scheibe hat zwei Reibflächen (vorne und hinten). z = 2.' }, { ask: 0, v: F / 2, msg: 'Du hast den Durchmesser statt den Radius als Hebelarm genommen.' }, { ask: 0, v: F / p.S, msg: 'Die Sicherheit fehlt. Rechne mit S · M.' }]; },
+    tipps: () => ['Die Scheibe reibt am Schwungrad und an der Druckplatte: z = 2.', 'M_K = S · M = µ · F_N · r_m · z.', 'F_N = S · M : (µ · r_m · z), r_m in Metern.'],
+    loesung: (p) => { const F = (p.M * p.S) / (p.mu * (p.d / 2000) * 2); return [eq(f('F_N') + ' = S · ' + m('M') + ' : (µ · ' + l('r_m') + ' · z)'), eq(f('F_N') + ' = ' + fmt(p.S) + ' · ' + p.M + ' N·m : (' + fmt(p.mu) + ' · ' + fmt(p.d / 2000, 3) + ' m · 2) = ' + f(fmt(F) + ' N')), `Das sind etwa ${fmt(F / 1000, 1)} kN. Darum braucht es am Pedal eine Übersetzung mit Hebeln oder Öl.`]; },
+  }),
+  task({
+    id: 'ku25', karte: 'selbst', stufe: 3, familie: 'fehler', title: 'Fehler in der Kupplungswahl', src: 'Kreativ · Fehler finden',
+    gen: () => ({ o: ord(4) }),
+    text: () => 'Ein Kollege hat Kupplungen ausgewählt:<br>① Motorsäge: Fliehkraftkupplung<br>② Velo-Hinterrad: Freilauf<br>③ Schneefräse gegen Steine: Flanschkupplung<br>④ Motorrad zum Schalten: Lamellenkupplung<br>Welche Wahl ist falsch?',
+    asks: (p) => [W('Falsch ist', p.o[0], '③ Schneefräse', [
+      ['① Motorsäge', 'Richtig gewählt: Im Leerlauf steht die Kette still.'],
+      ['② Velo-Hinterrad', 'Richtig gewählt: Beim Rollen stehen die Pedale still.'],
+      ['④ Motorrad', 'Richtig gewählt: klein gebaut und unter Last schaltbar.'],
+    ])],
+    tipps: () => ['Was muss die Kupplung jeweils können?', 'Bei der Schneefräse geht es um plötzliche Überlast.', 'Eine Flanschkupplung ist starr.'],
+    loesung: () => ['③ ist falsch. Die Flanschkupplung ist starr. Klemmt ein Stein, bricht das Getriebe.', 'Richtig: Brechbolzen- oder Rutschkupplung (Sicherheitskupplung).'],
+  }),
+  task({
+    id: 'ku26', karte: 'grund', stufe: 2, familie: 'begruenden', title: 'Kupplungen: richtig oder falsch', src: 'Kreativ · Richtig oder falsch',
+    gen: () => ({ x: ord(8)[0].slice(0, 3) }),
+    text: () => 'Beurteile die Aussagen.',
+    asks: (p) => p.x.map((i, n) => { const a = AUSSAGEN[i]; return RF(`${'abc'[n]}) ${a[0]}`, a[1], a[2]); }),
+    tipps: () => ['Trenne: formschlüssig (greift ineinander) und kraftschlüssig (Reibung).', 'Kupplung ist kein Getriebe: i = 1.', 'Überlege je ein Beispiel.'],
+    loesung: (p) => p.x.map((i, n) => `${'abc'[n]}) ${AUSSAGEN[i][1] ? 'Richtig' : 'Falsch'}. ${AUSSAGEN[i][2]}`),
+  }),
+];
+
+const AUSSAGEN: [string, boolean, string][] = [
+  ['Eine Kupplung kann das Drehmoment vergrössern wie ein Getriebe.', false, 'Eine Kupplung gibt das Moment nur weiter. Ausnahme ist nur der Drehmomentwandler mit Leitrad.'],
+  ['Reibungskupplungen lassen sich im Betrieb unter Last schalten.', true, 'Die Beläge rutschen kurz und gleichen die Drehzahlen an.'],
+  ['Eine Klauenkupplung rutscht bei Überlast durch.', false, 'Sie ist formschlüssig. Bei Überlast bricht ein Teil.'],
+  ['Eine drehstarre Kupplung kann Verlagerungen der Wellen ausgleichen.', true, 'Nur in Drehrichtung ist sie fest. Längs, quer oder im Winkel ist sie beweglich.'],
+  ['Elastische Kupplungen dämpfen Stösse.', true, 'Gummi oder Federn nehmen den Stoss auf.'],
+  ['Eine Fliehkraftkupplung braucht ein Pedal.', false, 'Sie schaltet von selbst, ausgelöst durch die Drehzahl.'],
+  ['Beim Freilauf überträgt die Kupplung in beide Drehrichtungen.', false, 'Sie überträgt nur in einer Richtung. In der anderen dreht sie leer.'],
+  ['Bei einer starren Kupplung müssen die Wellen genau fluchten.', true, 'Sonst verbiegen sich die Wellen, und die Lager werden überlastet.'],
+];
+
+export const AUFGABEN: Task[] = sauber(LISTE);

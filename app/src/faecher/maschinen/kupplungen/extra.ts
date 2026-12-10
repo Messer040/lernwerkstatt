@@ -1,0 +1,72 @@
+// Formeln ohne Zahlen, Einträge für «Nachschlagen», deren Bilder und Karteikarten zum Kapitel Kupplungen. Eigene Worte.
+import type { Begriff, ErklTexte, Wissen } from '../../../core/types';
+import * as B from './bilder';
+
+/** Schlüssel = Aufgaben-ID, Wert = Formeln ohne Zahlen. */
+export const FORMELN: Record<string, string[]> = {
+  ku14: ['z = 2 · Anzahl Innenlamellen', 'M = µ · F_N · r_m · z'],
+  ku17: ['F = τ_aB · S', 'S = π · d² : 4', 'M = F · r'],
+  ku19: ['F_z = m · r · ω²', 'ω = √(F : (m · r))', 'n = ω : (2 · π)'],
+  ku22: ['n₂ = n₁ · (1 − s)', 'P_V = P₁ · s'],
+  ku23: ['M = P : (2 · π · n)', 'M_K = K · M'],
+  ku24: ['F_N = S · M : (µ · r_m · z)'],
+};
+
+const w = (id: string, art: Wissen['art'], titel: string, text: string, extra: Partial<Wissen> = {}): Wissen => ({
+  id: `mw-ku-${id}`, thema: 'Kupplungen', art, titel, text, quelle: 'Machine World Kap. 4.7, Seiten von Elias, 10.12.2026', datum: '2026-12-10', kapitel: 'kupplungen', ...extra,
+});
+
+export const WISSEN: Wissen[] = [
+  w('einteilung', 'bild', 'Einteilung der Kupplungen', 'Nicht schaltbare Kupplungen sind immer verbunden: starr, drehstarr oder elastisch. Schaltbare Kupplungen trennen: von aussen betätigt, durch das Drehmoment, durch die Drehzahl oder durch die Drehrichtung.', { bild: 'ku-baum' }),
+  w('aufgabe', 'begriff', 'Aufgabe einer Kupplung', 'Sie überträgt das Drehmoment von einer Welle auf die andere. Dazu kann sie Lagefehler ausgleichen, Stösse dämpfen, schalten und bei Überlast trennen. Ohne Schlupf bleiben Drehzahl und Moment gleich. Ändern ist die Aufgabe des Getriebes.'),
+  w('drehstarr', 'begriff', 'Drehstarr', 'In Drehrichtung fest, sonst beweglich: längs (axial), quer (radial) oder im Winkel. Beispiele: Bogenzahnkupplung, Kreuzscheibenkupplung (Oldham), Kreuzgelenk, Metallbalgkupplung.', { bild: 'ku-bogenzahn' }),
+  w('elastisch', 'merksatz', 'Elastische Kupplung', 'Gummi oder Federn dämpfen Stösse und gleichen kleine Lagefehler aus. Trotzdem genau ausrichten: Sonst wird der Gummi dauernd gewalkt, wird warm und verschleisst.', { bild: 'ku-wulst' }),
+  w('form-kraft', 'merksatz', 'Formschluss oder Kraftschluss', '<b>Formschluss</b> (Klauen, Zähne, Bolzen): kein Schlupf, schalten nur im Stillstand oder bei gleicher Drehzahl. <b>Kraftschluss</b> (Reibflächen): im Betrieb schaltbar, rutscht bei Überlast.', { bild: 'ku-klauen' }),
+  w('einscheiben', 'bild', 'Einscheibenkupplung: Teile', B.EINSCHEIBEN_TEILE.map((t, i) => `${i + 1} ${t}`).join(', ') + '. Ohne Pedal presst die Membranfeder die Scheibe zwischen Schwungrad und Druckplatte. Mit Pedal kippt sie und gibt die Scheibe frei.', { bild: 'ku-einscheiben' }),
+  w('lamellen', 'bild', 'Lamellenkupplung', 'Aussenlamellen greifen ins Gehäuse (treibend), Innenlamellen in die Nabe (getrieben). Zusammengepresst überträgt die Reibung das Moment. Viele Reibflächen geben viel Moment auf kleinem Durchmesser. Einsatz: Motorrad, Automatikgetriebe, Werkzeugmaschine.', { bild: 'ku-lamellen', formel: 'M = µ · F_N · r_m · z' }),
+  w('schalten', 'merksatz', 'Lamellenkupplung schalten', '<b>Mechanisch</b> (Schiebemuffe, Winkelhebel): feinfühlig, aber ungenau, keine Fernbedienung. <b>Hydraulisch</b> (Drucköl, Ringkolben): klein, robust, grosse Momente, wenig Wartung. <b>Elektrisch</b> (Magnetspule, Ankerscheibe): sehr genau, gut fernbedienbar.', { bild: 'ku-hydraulisch' }),
+  w('sicherheit', 'begriff', 'Sicherheitskupplung', 'Sie trennt, wenn das Drehmoment zu gross wird. <b>Rutschkupplung:</b> Die Federvorspannung bestimmt das Grenzmoment, danach läuft sie weiter. <b>Brechbolzenkupplung:</b> Der Bolzen schert an der Kerbe ab und muss ersetzt werden.', { bild: 'ku-rutsch' }),
+  w('flieh', 'begriff', 'Fliehkraftkupplung', 'Fliehgewichte mit Reibbelägen sitzen auf der Motorwelle. Im Leerlauf halten Zugfedern sie innen. Steigt die Drehzahl, presst die Fliehkraft sie an die Glocke. Einsatz: Mofa, Motorsäge.', { bild: 'ku-flieh', formel: 'F_z = m · r · ω²' }),
+  w('freilauf', 'begriff', 'Freilaufkupplung (Überholkupplung)', 'Sie überträgt nur in einer Richtung. Dreht das getriebene Teil schneller als das treibende, trennt sie. Beispiel: Velo-Hinterrad beim Rollen.', { bild: 'ku-freilauf' }),
+  w('stroemung', 'begriff', 'Strömungskupplung', 'Das Pumpenrad (treibend) schleudert Öl nach aussen. Das Öl treibt das Turbinenrad an. Die Räder berühren sich nicht: weiches Anfahren, kein Verschleiss, aber immer etwas Schlupf. Mit Leitrad wird sie zum Drehmomentwandler. Im Bild: 1 Pumpenrad, 2 Turbinenrad, 3 Gehäuse mit Öl, 4 Leitrad.', { bild: 'ku-stroemung', formel: 's = (n_1 − n_2) : n_1' }),
+];
+
+/** Bildname (Feld `bild` im Wissen) → Funktion. */
+export const BILDER: Record<string, () => SVGSVGElement> = {
+  'ku-baum': () => B.baum(),
+  'ku-bogenzahn': () => B.kupplungsbild('bogenzahn'),
+  'ku-wulst': () => B.kupplungsbild('wulst'),
+  'ku-klauen': () => B.klauen(true),
+  'ku-einscheiben': () => B.einscheiben({ nummern: true }),
+  'ku-lamellen': () => B.lamellen({ text: true }),
+  'ku-hydraulisch': () => B.lamellen({ schalt: 'hydraulisch' }),
+  'ku-rutsch': () => B.rutsch(true),
+  'ku-flieh': () => B.flieh(true, true),
+  'ku-freilauf': () => B.freilauf(true, true),
+  'ku-stroemung': () => B.stroemung({ nummern: true, leitrad: true }),
+};
+
+export const ERKLAERUNG: ErklTexte = {
+  lesen: ['Blau: treibende Hälfte. Grün: getriebene Hälfte. Gelb: Teil dazwischen.', 'Braun: Reibbelag. Dunkelgrau: Gummi.', 'Schraffiert: geschnittenes Teil. Strichpunktlinie: Achse der Wellen.'],
+  alltag: 'Zwei Personen geben sich die Hand. Fest verhakte Finger sind Formschluss. Nur zusammendrücken ist Kraftschluss: Zieht einer zu stark, rutscht die Hand weg.',
+  falle: 'Drehstarr und starr verwechseln. Drehstarr heisst nur: in Drehrichtung fest. Längs, quer oder im Winkel darf sich die Kupplung bewegen.',
+  test: 'Frag zuerst: Kann sie trennen? Nein: starr, drehstarr oder elastisch. Ja: Was löst das Schalten aus?',
+};
+
+const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
+export const BEGRIFFE: Begriff[] = [
+  q('Welches Maschinenelement überträgt ein Drehmoment von einer Welle auf die nächste, ohne es zu ändern?', 'Kupplung', 'Sie verbindet zwei Wellenenden. Das Moment bleibt gleich, ohne Schlupf auch die Drehzahl.', { falle: 'Ein Getriebe ändert M und n, sie nicht.' }),
+  q('Welche nicht schaltbare Kupplung gleicht keine Lagefehler aus und verlangt genau fluchtende Wellen?', 'Starre Kupplung', 'Beide Hälften sind fest verbunden. Man unterteilt oder verlängert damit Wellen.', { bsp: 'Scheibenkupplung, Schalenkupplung.', falle: 'Nicht mit drehstarr verwechseln.', bild: () => B.kupplungsbild('flansch') }),
+  q('Wie heisst eine Verbindung, die in Drehrichtung fest ist, aber kleine Lagefehler der Wellen zulässt?', 'drehstarr', 'Sie ist längs-, quer- oder winkelbeweglich.', { bsp: 'Bogenzahnkupplung, Kreuzgelenk, Oldham-Kupplung.', bild: () => B.kupplungsbild('bogenzahn') }),
+  q('Welche Kupplung hat eine Zwischenscheibe mit zwei gekreuzten Leisten?', 'Kreuzscheibenkupplung (Oldham)', 'Sie gleicht parallel versetzte Wellen aus.', { bild: () => B.kupplungsbild('oldham') }),
+  q('Welche Kupplungsart dämpft Stösse mit Gummi oder Federn?', 'elastische Kupplung', 'Sie gibt in Drehrichtung etwas nach und gleicht kleine Lagefehler aus.', { bsp: 'Elektromotor mit Kolbenpumpe.', bild: () => B.kupplungsbild('wulst') }),
+  q('Welche Schaltkupplung greift formschlüssig ineinander und darf nur im Stillstand oder bei Gleichlauf geschaltet werden?', 'Klauenkupplung', 'Eine Hälfte ist axial verschiebbar. Kein Schlupf.', { bild: () => B.klauen(false) }),
+  q('Welche Kupplung hat viele dünne Scheiben, abwechselnd aussen und innen mitgenommen?', 'Lamellenkupplung', 'Viele Reibflächen übertragen viel Moment bei kleinem Durchmesser.', { merk: 'M = µ · F_N · r_m · z.', bild: () => B.lamellen({ text: true }) }),
+  q('Welches Teil der Einscheibenkupplung erzeugt die Anpresskraft?', 'Membranfeder', 'Sie drückt die Druckplatte gegen Scheibe und Schwungrad. Das Pedal kippt sie.', { bsp: 'Im Bild Teil 6.', bild: () => B.einscheiben({ nummern: true }) }),
+  q('Welche Sicherheitskupplung läuft nach einer Überlast ohne Reparatur weiter?', 'Rutschkupplung', 'Reibbeläge rutschen durch, wenn das Moment zu gross ist. Die Federvorspannung ist einstellbar.', { bild: () => B.rutsch(true) }),
+  q('Welche Sicherheitskupplung hat eine Sollbruchstelle?', 'Brechbolzenkupplung', 'Der Bolzen schert an der Kerbe ab. Danach setzt man einen gleichen neuen ein.', { falle: 'Nie einen stärkeren Bolzen einsetzen.', bild: () => B.gebrochen() }),
+  q('Welche Kupplung schaltet von selbst ein, sobald der Motor schnell genug dreht?', 'Fliehkraftkupplung', 'Fliehgewichte pressen Beläge an die Glocke. Zugfedern holen sie im Leerlauf zurück.', { bsp: 'Mofa, Motorsäge.', bild: () => B.flieh(true, true) }),
+  q('Welche Kupplung erlaubt am Velo das Rollen mit stillstehenden Pedalen?', 'Freilauf', 'Sie trennt, wenn das getriebene Teil das treibende überholt.', { bild: () => B.freilauf(false, true) }),
+  q('Wie heisst das treibende Schaufelrad einer Strömungskupplung?', 'Pumpenrad', 'Es schleudert das Öl nach aussen. Das getriebene Rad heisst Turbinenrad.', { bsp: 'Im Bild 1 Pumpenrad, 2 Turbinenrad, 3 Gehäuse mit Öl.', bild: () => B.stroemung({ nummern: true }) }),
+  q('Wie heisst der Drehzahlunterschied zwischen treibender und getriebener Seite, bezogen auf die treibende?', 'Schlupf', 's = (n_1 − n_2) : n_1, oft in Prozent.', { merk: 'Was als Schlupf verloren geht, wird Wärme.' }),
+];

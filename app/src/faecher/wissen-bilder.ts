@@ -11,6 +11,11 @@ import { fuegeBild, fuegeTafel } from './zeichnung/schweissen/fuegen';
 import { dichtungRadialAxial, oringDruck, zylinderSchnitt } from './maschinen/zylinder';
 import { breitkeil, kennlinieP, reibrad } from './maschinen/getriebearten/stufenlos';
 import { endmassLicht, interferometer, luftmessung, messschraube, messuhrVergleich, schaltTaster } from './zeichnung/messtechnik';
+import * as KU from './maschinen/kupplungen/extra';
+import * as FE from './maschinen/federn/extra';
+import * as DA from './maschinen/daempfung/extra';
+import * as DI from './maschinen/dichtungen/extra';
+import * as MW from './maschinen/getriebearten/mw/extra';
 
 export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   // Werkstoff: Wärmebehandlung
@@ -72,3 +77,5 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   // Englisch
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };
+
+Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER);

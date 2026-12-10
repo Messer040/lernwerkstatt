@@ -7,6 +7,7 @@ import { getriebe } from './getriebearten/bilder';
 import { kupplung } from './getriebearten/schaltgetriebe';
 import { breitkeil, reibrad } from './getriebearten/stufenlos';
 import { zahn } from './zahnrad/bilder';
+import { BEGRIFFE_MW } from './getriebearten/mw/aufgaben';
 import { szene, lastfall, kerben, querschnitte } from './wellen/bilder';
 import { lagerSchnitt, anordnung, festLosLagerung } from './lagerarten/bilder';
 import { fuehrungQuer, kugelgewinde, stickSlip } from './fuehrungen/bilder';
@@ -201,3 +202,5 @@ export const BEGRIFFE_MASCHINEN: Record<string, Begriff[]> = {
       'Linearkugellager: wenig Reibung, kein Stick-Slip. Die Welle muss gehärtet und geschliffen sein.' ),
   ],
 };
+
+BEGRIFFE_MASCHINEN.getriebe.push(...BEGRIFFE_MW);

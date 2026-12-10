@@ -1,6 +1,12 @@
 // Formeln ohne Zahlen pro Aufgabe (Elias 02.12.2026: «die komplette Formel ohne eingesetzte Zahlen»).
 // Schlüssel «fach/kapitel», dann Aufgaben-ID. Leere Liste = keine Formel passt. Fehlt eine Aufgabe hier,
 // zieht core/formel.ts die Formel aus dem Lösungsweg. Die Zeile steht zuoberst im Lösungsweg und in der Bild-Erklärung.
+import * as K from './maschinen/kupplungen/extra';
+import * as F from './maschinen/federn/extra';
+import * as DA from './maschinen/daempfung/extra';
+import * as DI from './maschinen/dichtungen/extra';
+import * as MW from './maschinen/getriebearten/mw/extra';
+
 export const FORMELN: Record<string, Record<string, string[]>> = {
   'physik/addieren': {
     a18: ['F_r = ΣF_rechts − ΣF_links'],
@@ -673,3 +679,11 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   'mathe/formeln': Object.fromEntries(Array.from({ length: 31 }, (_, i) => [`fu${i + 1}`, []])),
   'zeichnung/ansichten': { av35: [] },
 };
+
+// Kapitel mit eigener Datei `extra.ts` (Machine World 4.6 bis 4.10)
+FORMELN['maschinen/kupplungen'] = K.FORMELN;
+FORMELN['maschinen/federn'] = F.FORMELN;
+FORMELN['maschinen/daempfung'] = DA.FORMELN;
+FORMELN['maschinen/dichtungen'] = DI.FORMELN;
+Object.assign(FORMELN['maschinen/getriebe'], MW.FORMELN_GETRIEBE);
+Object.assign(FORMELN['maschinen/uebersetzung'], MW.FORMELN_UEBERSETZUNG);

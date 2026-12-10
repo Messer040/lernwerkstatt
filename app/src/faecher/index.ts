@@ -28,6 +28,10 @@ import { relais } from './elektro/relais';
 import { spannungsteiler } from './elektro/spannungsteiler';
 import { zahnrad } from './maschinen/zahnrad';
 import { getriebearten } from './maschinen/getriebearten';
+import { kupplungen } from './maschinen/kupplungen';
+import { federn } from './maschinen/federn';
+import { daempfung } from './maschinen/daempfung';
+import { dichtungen } from './maschinen/dichtungen';
 import { uebersetzung } from './maschinen/uebersetzung';
 import { wellen } from './maschinen/wellen';
 import { lagerarten } from './maschinen/lagerarten';
@@ -94,8 +98,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'maschinen',
     title: 'Maschinentechnik',
-    kurz: 'Zahnräder, Getriebearten, Übersetzung, Wellen, Lager, Führungen, Kegel, Pressverband und Nieten',
-    kapitel: [getriebearten, zahnrad, uebersetzung, wellen, lagerarten, fuehrungen, kegel, pressverband],
+    kurz: 'Zahnräder, Getriebearten, Übersetzung, Kupplungen, Wellen, Lager, Führungen, Federn, Dämpfung, Dichtungen, Kegel, Pressverband und Nieten',
+    kapitel: [getriebearten, zahnrad, uebersetzung, kupplungen, wellen, lagerarten, fuehrungen, federn, daempfung, dichtungen, kegel, pressverband],
     wissen: WISSEN_MASCHINEN,
   },
   {

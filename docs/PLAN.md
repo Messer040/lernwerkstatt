@@ -19,7 +19,7 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | A6 | Klebe-, Falz-, Druckfügeverbindungen (S. 130), als Nachschlagen | `faecher/zeichnung/wissen.ts` | erledigt 04.12. |
 | A7 | Übung «Konturpunkt berechnen» (Fase/Radius, X/Y), aus VERBESSERUNGEN | `faecher/zeichnung/bemassung` | erledigt 04.12. |
 | A8 | Getriebearten ergänzen: stufenlose Getriebe, Hauptspindel-Kennlinie, Kupplungsarten (Buchseiten 10.12.) | `faecher/maschinen/getriebearten` | erledigt 10.12. (g36–g47) |
-| A9 | Neues Kapitel Kupplungen (Machine World 4.7) und Getriebe-Lücken aus 4.6 (Drehzahlbild mehrstufig, Malteserkreuz, Vorschubgetriebe, Richtig/Falsch) | `faecher/maschinen/kupplungen`, `getriebearten`, `uebersetzung` | in Arbeit (10.12., nachts) |
+| A9 | Machine World Kap. 4.6 bis 4.10: neue Kapitel Kupplungen, Federn, Dämpfungselemente, Dichtungen und Getriebe-Lücken aus 4.6 | `faecher/maschinen/kupplungen`, `federn`, `daempfung`, `dichtungen`, `getriebearten/mw` | erledigt 10.12. |
 
 ## Spur B: Optik (Handy)
 | Nr. | Punkt | Status |

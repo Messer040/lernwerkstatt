@@ -30,6 +30,8 @@ for (const fach of FAECHER) {
             const p = t.gen();
             const asks = t.asks(p);
             expect(asks.length).toBeGreaterThan(0);
+            const worte = [t.text(p), ...(t.tipps?.(p) ?? []), ...(t.loesung?.(p) ?? [])].join(' ');
+            expect(worte, `${t.id}: Platzhalter im Text`).not.toMatch(/undefined|NaN|Infinity|\[object/);
             for (const a of asks) {
               if (isRahmen(a)) {
                 expect(a.soll.length).toBeGreaterThan(0);
@@ -64,6 +66,7 @@ for (const fach of FAECHER) {
               if (isChoice(a)) {
                 expect(a.a).toBeGreaterThanOrEqual(0);
                 expect(a.a).toBeLessThan(a.opts.length);
+                for (const o of a.opts) expect(o, `${t.id}: leere Option bei «${a.k}»`).toBeTruthy();
                 expect(new Set(a.opts).size, `${t.id}: doppelte Optionen`).toBe(a.opts.length);
                 expect(pruefeAuswahl(a.a, a).ok).toBe(true);
               } else {

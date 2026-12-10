@@ -226,7 +226,7 @@ export const AUFGABEN: Task[] = [
         'Der Circular Spline ist starr.', 'Der Wellengenerator ist starr und elliptisch, er verformt den anderen.', 'Das Gehäuse ist starr.']),
     ],
     tipps: () => ['Denk an einen Roboterarm: Er muss genau und ohne Wackeln positionieren.', 'Spielfrei, weil viele Zähne gleichzeitig im Eingriff sind.', 'Das elastische Teil heisst «flex».'],
-    loesung: () => ['a) Sehr grosse Übersetzung (etwa 50 bis 160) in einer Stufe, praktisch spielfrei, kompakt und leicht.', 'b) Der Flexspline verformt sich elastisch bei jeder Umdrehung des Wellengenerators.'],
+    loesung: () => ['a) Sehr grosse Übersetzung (je nach Bauart etwa 30 bis 320) in einer Stufe, praktisch spielfrei, kompakt und leicht.', 'b) Der Flexspline verformt sich elastisch bei jeder Umdrehung des Wellengenerators.'],
   }),
 ];
 
