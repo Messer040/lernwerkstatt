@@ -95,6 +95,8 @@
 :root[data-modus='hell'] { color-scheme: light; }
 
 * { box-sizing: border-box; }
+/* hidden gilt immer, auch bei .knopf und .filter (display: flex). Sonst stehen im Test Tipps und Erklärung offen. */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.5 var(--font); }
 a { color: inherit; }
@@ -469,6 +471,11 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .ebox ul { padding-left: 20px; }
 .ebox.test { border-left: 4px solid var(--positive); }
 .stepper .schritt-nav { display: flex; gap: 8px; }
+/* Am Handy: Erklärbild so breit wie das Blatt der Aufgabe, sonst wird die Schrift im Bild unter 9 px klein */
+@media (max-width: 600px) {
+  .erklaerung { margin-left: calc(-1 * var(--pad) + 4px); margin-right: calc(-1 * var(--pad) + 4px); }
+  .stepper .bild { margin: 0 -14px; padding: 4px 0; border-radius: 0; }
+}
 
 /* Karteikarten */
 .karteikarten .kk-stand { color: var(--muted); font-size: 14px; margin: 8px 0; }
@@ -499,6 +506,14 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .kk-falle { background: color-mix(in srgb, var(--cV) 14%, transparent); }
 .kk-bild { margin-top: 12px; padding: 4px; border-radius: 6px; background: #ffffff; color: #0a0a0a; }
 .kk-bild svg { display: block; width: 100%; height: auto; max-height: 300px; margin: 0 auto; }
+.kk-lupe { display: flex; margin: 4px auto 0; }
+/* Lange Wörter wie «Schwalbenschwanzführung» passen so auch bei 360 px in die Karte */
+@media (max-width: 380px) { .kk-vorne { font-size: 20px; } .kk-wort { font-size: 19px; } }
+/* Am Handy: Kartenbild bis an den Kartenrand, damit die Schrift im Bild lesbar bleibt */
+@media (max-width: 600px) {
+  .kk-karte .kk-bild { margin-left: -14px; margin-right: -14px; }
+  .kk-liste .kk-bild { margin-left: calc(-1 * var(--pad) + 4px); margin-right: calc(-1 * var(--pad) + 4px); }
+}
 .kk-quiz { min-height: 0; }
 .kk-opts { display: grid; gap: 8px; margin: 12px 0; }
 .kk-opt { text-align: left; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 17px; color: var(--text); }
