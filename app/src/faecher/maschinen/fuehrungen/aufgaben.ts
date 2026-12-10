@@ -23,7 +23,7 @@ export const AUFGABEN: Task[] = [
     gen: reihen,
     text: () => 'Führungen sollen bestimmte Eigenschaften haben. Welche Eigenschaft ist <b>nicht</b> erwünscht?',
     asks: (p) => [
-      wahl('nicht erwünscht', p.o[0], 'Grosses Spiel, damit es leicht läuft', [
+      wahl('nicht erwünscht', p.o[0], 'Grosses seitliches Spiel', [
         ['Hohe Führungsgenauigkeit', 'Die Führung soll genau auf der Bahn bleiben. Das ist erwünscht.'],
         ['Geringe Reibung', 'Wenig Reibung heisst wenig Kraft und wenig Wärme. Erwünscht.'],
         ['Geringer Verschleiss', 'Die Führung soll lange genau bleiben. Erwünscht.'],
@@ -45,7 +45,7 @@ export const AUFGABEN: Task[] = [
         ['Der Schlitten ist zu leicht', 'Das Gewicht ändert beide Reibkräfte gleich. Der Sprung bleibt.'],
         ['Die Führung hat zu wenig Spiel', 'Spiel ist nicht die Ursache. Es geht um Haften und Gleiten.'],
       ]),
-      wahl('b) Abhilfe', p.o[1], 'Wälzführung oder hydrostatische Schmierung', [
+      wahl('b) Abhilfe', p.o[1], 'Eine Wälzführung einbauen', [
         ['Mehr Gewicht auf den Schlitten', 'Mehr Gewicht macht den Sprung grösser.'],
         ['Die Führung trocken laufen lassen', 'Ohne Schmierung wird die Haftreibung noch grösser.'],
         ['Noch langsamer ziehen', 'Gerade bei kleiner Geschwindigkeit tritt Stick-Slip auf.'],
@@ -95,7 +95,7 @@ export const AUFGABEN: Task[] = [
         ['Ein 3D-Drucker soll leicht, schnell und genau fahren.', 'Wälzführung', 'Wälzführungen haben wenig Reibung, laufen ohne Ruckgleiten und sind praktisch spielfrei.'],
         ['Das Bett einer grossen Drehmaschine trägt schwere Teile und muss Stösse dämpfen.', 'Gleitführung', 'Grosse Gleitflächen tragen viel und dämpfen Schwingungen gut.'],
         ['Eine Präzisions-Schleifmaschine soll ohne Verschleiss und ohne Ruckgleiten laufen, auch beim Anfahren.', 'Hydrostatische Gleitführung', 'Öl unter Druck trennt die Flächen schon im Stillstand: kein Kontakt, kein Stick-Slip.'],
-        ['Eine Messmaschine soll mit sehr kleiner Kraft genau positionieren.', 'Wälzführung', 'Wälzführungen brauchen kaum Kraft und laufen gleichmässig.'],
+        ['Eine Messmaschine soll mit sehr kleiner Kraft genau positionieren. Eine Pumpe ist nicht erlaubt.', 'Wälzführung', 'Wälzführungen brauchen kaum Kraft und laufen gleichmässig.'],
       ];
       return { i: rng(0, L.length - 1, 1), L, ...reihen() };
     },
@@ -127,7 +127,7 @@ export const AUFGABEN: Task[] = [
     draw: () => B.fuehrungQuer('schwalbe', { kraefte: true, name: true }),
     text: () => 'Eine Schwalbenschwanzführung. Blau sind die Berührflächen. a) Wozu dient die gelbe Leiste mit der Schraube rechts? b) Was verhindern die schrägen Flächen?',
     asks: (p) => [
-      wahl('a) Leiste', p.o[0], 'Spiel einstellen (nachstellen), wenn die Führung abgenützt ist', [
+      wahl('a) Leiste', p.o[0], 'Das Spiel nach Verschleiss nachstellen', [
         ['Den Schlitten in der Endlage festschrauben', 'Zum Festklemmen gibt es eine Klemmschraube. Die Leiste stellt das Spiel ein.'],
         ['Öl zur Gleitfläche leiten', 'Öl kommt über Schmiernuten. Die Leiste ist ein Keil zum Nachstellen.'],
         ['Späne von der Führung abstreifen', 'Dafür gibt es Abstreifer an den Enden.'],
@@ -152,7 +152,7 @@ export const AUFGABEN: Task[] = [
     draw: () => B.fuehrungQuer('prisma', { kraefte: true, name: true }),
     text: () => 'Warum braucht eine Prismenführung (V-Führung) mit Last von oben keine Nachstellleiste?',
     asks: (p) => [
-      wahl('Grund', p.o[0], 'Das Gewicht drückt den Schlitten ins V, so stellt sie sich selbst nach', [
+      wahl('Grund', p.o[0], 'Das Gewicht drückt den Schlitten immer ins V', [
         ['Sie nützt sich nie ab, weil sie aus Stahl ist', 'Jede Gleitführung nützt sich ab. Die V-Form gleicht es aus.'],
         ['Sie hat immer grosses Spiel, das ist gewollt', 'Spiel ist nie gewollt.'],
         ['Der Schlitten wird mit Schrauben festgeklemmt', 'Dann könnte er nicht mehr fahren.'],
@@ -167,7 +167,7 @@ export const AUFGABEN: Task[] = [
     gen: reihen,
     text: () => 'Wie werden Gleitführungen geschmiert?',
     asks: (p) => [
-      wahl('Schmierung', p.o[0], 'Mit Öl oder Fett über Schmiernuten und Schmiertaschen', [
+      wahl('Schmierung', p.o[0], 'Mit Öl oder Fett über Schmiernuten', [
         ['Gar nicht, sie laufen trocken am besten', 'Trocken gibt es viel Reibung, Stick-Slip und Verschleiss.'],
         ['Mit Wasser, damit es kühlt', 'Wasser schmiert nicht und lässt Stahl rosten.'],
         ['Nur beim Einbau einmal mit Graphitpulver', 'Gleitführungen brauchen laufend Schmierstoff.'],
@@ -199,7 +199,7 @@ export const AUFGABEN: Task[] = [
     gen: reihen,
     text: () => 'Eine Gleitführung mit hydrostatischer Schmierung hat viele Vorteile. Welche Aussage nennt ihre Nachteile?',
     asks: (p) => [
-      wahl('Nachteile', p.o[0], 'Pumpe, Tank, Filter und Leitungen nötig: teuer und braucht Energie', [
+      wahl('Nachteile', p.o[0], 'Teuer: braucht Pumpe, Filter und Energie', [
         ['Starker Stick-Slip beim Anfahren', 'Im Gegenteil: Der Ölfilm trägt schon im Stillstand. Kein Stick-Slip.'],
         ['Grosser Verschleiss der Gleitflächen', 'Die Flächen berühren sich nicht. Es gibt kaum Verschleiss.'],
         ['Schlechte Dämpfung, weil kein Öl dazwischen ist', 'Das Öl unter Druck dämpft sehr gut.'],
@@ -217,7 +217,7 @@ export const AUFGABEN: Task[] = [
     draw: () => B.kugelbuechse(),
     text: () => 'a) Wie heisst diese Führung? b) Was sind ihre drei Hauptvorteile gegenüber einer Gleitführung?',
     asks: (p) => [
-      wahl('a) Name', p.o[0], 'Kugelbüchse (Linearkugellager)', [
+      wahl('a) Name', p.o[0], 'Kugelbüchse', [
         ['Rillenkugellager', 'Ein Rillenkugellager lässt drehen. Hier fährt die Büchse längs der Welle.'],
         ['Kugelgewindetrieb', 'Beim Kugelgewindetrieb läuft die Mutter auf einem Gewinde.'],
         ['Gleitbuchse aus Bronze', 'Eine Gleitbuchse hat keine Kugeln.'],
@@ -243,7 +243,7 @@ export const AUFGABEN: Task[] = [
         ['Er überträgt ein Drehmoment auf eine zweite Welle', 'Das macht ein Zahnrad- oder Riemengetriebe.'],
         ['Er lagert eine Welle radial', 'Das macht ein Lager.'],
       ]),
-      wahl('b) Einsatz', p.o[1], 'CNC-Werkzeugmaschinen, 3D-Drucker, Positionierachsen', [
+      wahl('b) Einsatz', p.o[1], 'CNC-Maschinen, 3D-Drucker, Roboterachsen', [
         ['Fahrradnaben, Türscharniere, Schubladen', 'Dort braucht es keine genaue, angetriebene Längsbewegung.'],
         ['Schraubstock, Wagenheber, Spindelpresse', 'Dort genügt ein selbsthemmendes Trapezgewinde.'],
         ['Kurbelwellen, Kolben, Pleuel', 'Das ist ein Kurbeltrieb, kein Gewindetrieb.'],
@@ -285,7 +285,7 @@ export const AUFGABEN: Task[] = [
     gen: reihen,
     text: () => 'Wo werden Wälzführungen eingesetzt, und wie werden sie geschmiert?',
     asks: (p) => [
-      wahl('Antwort', p.o[0], 'Werkzeugmaschinen und 3D-Drucker, geschmiert mit Fett oder Öl', [
+      wahl('Antwort', p.o[0], 'In Werkzeugmaschinen, geschmiert mit Fett oder Öl', [
         ['Nur in Uhren, geschmiert mit Wasser', 'Wasser schmiert nicht, und Wälzführungen sind in vielen Maschinen.'],
         ['In Gleitlagern von Motoren, ohne jede Schmierung', 'Ohne Schmierung rosten und verschleissen die Laufbahnen.'],
         ['Nur in Pressen, geschmiert mit Graphitpulver', 'Pressen brauchen eher grosse Gleitflächen.'],

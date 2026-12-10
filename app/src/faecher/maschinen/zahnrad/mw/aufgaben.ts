@@ -2,7 +2,8 @@
 import { task, type Begriff, type Task } from '../../../../core/types';
 import { eq, f, l, r as res } from '../../../../core/text';
 import { fmt, pick, rng } from '../../../../core/zahl';
-import { buch, ord, RF, sauber, W } from '../../hilfe';
+import { buch, ord, RF, W } from '../../hilfe';
+import { FEIN, ohneTreffer } from '../aufgaben';
 import * as B from './bilder';
 import type { Kegel, Kurve, Verz } from './bilder';
 
@@ -141,7 +142,7 @@ const LISTE: Task[] = [
       { k: 'a) m', unit: 'mm', v: p.m },
       { k: 'b) d', unit: 'mm', v: p.m * p.z, d: 2 },
       { k: 'c) p', unit: 'mm', v: PI * p.m, d: 2 },
-      { k: 'd) d_f', unit: 'mm', v: p.m * (p.z - 2.5), d: 2 },
+      { k: 'd) d_f', unit: 'mm', v: p.m * (p.z - 2.5), d: 2, tol: FEIN },
     ],
     fehler: (p) => [
       { ask: 0, v: (p.m * (p.z + 2)) / p.z, msg: 'Gemessen ist der Kopfkreis. Teile durch (z + 2), nicht durch z.' },
@@ -233,7 +234,7 @@ const LISTE: Task[] = [
     draw: (p) => B.zahnkraft(p.b, { b: `β = ${p.b}°`, fa: 'F_a = ?', fu: `F_u = ${N(p.F)}` }),
     text: (p) => `Der Zahn eines Schrägstirnrades ist um ${eq(`β = ${p.b}°`)} zur Achse geneigt. Die Umfangskraft ist ${f('F_u = ' + N(p.F))}. Die Zahnkraft ${res('F')} steht senkrecht auf dem Zahn. a) Wie gross ist die Axialkraft F_a? b) Wer nimmt sie auf?`,
     asks: (p) => [
-      { k: 'a) F_a', unit: 'N', v: p.F * Math.tan((p.b * PI) / 180), d: 0 },
+      { k: 'a) F_a', unit: 'N', v: p.F * Math.tan((p.b * PI) / 180), d: 0, tol: 0.006 },
       W('b) Die Axialkraft übernimmt', p.o[0], 'das Festlager der Welle', [
         ['das Loslager der Welle', 'Das Loslager lässt sich axial verschieben. Es hält keine Axialkraft.'],
         ['die Passfeder im Rad', 'Die Passfeder überträgt das Drehmoment, also die Umfangskraft.'],
@@ -292,7 +293,7 @@ const LISTE: Task[] = [
         wahl('b) Am ruhigsten läuft', 'bogen'),
         W('c) Was ist bei Hypoidrädern besonders?', p.o[0], 'Die Wellenachsen sind leicht versetzt.', [
           ['Die Wellenachsen liegen genau parallel.', 'Parallele Wellen verbindet man mit Stirnrädern.'],
-          ['Die Wellenachsen treffen sich im Punkt S.', 'Das gilt für normale Kegelräder. Hypoidräder haben einen Versatz e.'],
+          ['Die Wellenachsen treffen sich in einem Punkt.', 'Das gilt für normale Kegelräder. Hypoidräder haben einen Versatz e.'],
         ]),
       ];
     },
@@ -415,8 +416,7 @@ const AUS: [string, boolean, string][] = [
   ['Öl ist nur bei schrägen Zähnen nötig, nicht bei geraden.', false, 'Beide Arten brauchen Schmierung. Überall läuft Metall auf Metall.'],
 ];
 
-/** Fehlwerte zu nah am richtigen Wert fallen weg. */
-export const AUFGABEN_MW: Task[] = sauber(LISTE);
+export const AUFGABEN_MW: Task[] = ohneTreffer(LISTE);
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });

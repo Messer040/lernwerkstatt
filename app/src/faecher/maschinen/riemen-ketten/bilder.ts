@@ -355,9 +355,10 @@ const lasche = (s: S, x1: number, x2: number, y: number, r: number, t: number, f
 };
 export function rollenkette(o: { nummern?: boolean; teil?: number } = {}): S {
   const s = bild('Rollenkette in zwei Ansichten, unten im Schnitt', 385), X = [125, 255, 385, 515], y1 = 98, y2 = 238, rl = 34;
-  lasche(s, X[0], X[1], y1, rl, 23, '#d7e3f1'); lasche(s, X[2], X[3], y1, rl, 23, '#d7e3f1');
+  // gleiche Farben wie im Schnitt: Innenlasche blau, Aussenlasche grün
+  lasche(s, X[0], X[1], y1, rl, 23, '#bcd3ee'); lasche(s, X[2], X[3], y1, rl, 23, '#bcd3ee');
   for (const x of [X[0], X[3]]) { kr(s, x, y1, 17, '#f3e3b4'); kr(s, x, y1, 11.5, '#fff'); }
-  lasche(s, X[1], X[2], y1, rl, 23, C.STAHL);
+  lasche(s, X[1], X[2], y1, rl, 23, '#d3e6cd');
   for (const x of [X[1], X[2]]) kr(s, x, y1, 11, NABE);
   mittellinie(s, 78, y1, 562, y1);
   for (const x of X) { mittellinie(s, x, y1 - 42, x, y1 + 42); }

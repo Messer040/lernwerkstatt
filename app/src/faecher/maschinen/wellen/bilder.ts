@@ -162,20 +162,22 @@ export function zapfenWelle(): S {
 }
 
 /** Welle in Fest- und Loslager mit Wärmedehnung. */
-export function festLos(o: { L?: string; dl?: string; Fax?: string } = {}): S {
-  const s = blatt(250, 'Fest- und Loslager');
+export function festLos(o: { L?: string; dl?: string; Fax?: string; zweiFest?: boolean } = {}): S {
+  const s = blatt(250, o.zweiFest ? 'Welle mit zwei Festlagern' : 'Fest- und Loslager');
   const y = 110, A = 120, B = 500;
   rect(s, 60, y - 14, 520, 28);
   // Festlager: Lager mit beidseitigen Anschlägen
   lager(s, A, y, 50);
-  rect(s, A - 22, y - 30, 6, 60, '#888');
-  rect(s, A + 16, y - 30, 6, 60, '#888');
+  for (const x of o.zweiFest ? [A, B] : [A]) {
+    rect(s, x - 22, y - 30, 6, 60, '#888');
+    rect(s, x + 16, y - 30, 6, 60, '#888');
+  }
   lager(s, B, y, 50);
   boden(s, A - 40, y + 30, 80, 14);
   boden(s, B - 40, y + 30, 80, 14);
   notiz(s, A, y + 70, 'Festlager', { 'text-anchor': 'middle', fill: C.INK });
-  notiz(s, B, y + 70, 'Loslager', { 'text-anchor': 'middle', fill: C.INK });
-  txt(s, B + 40, y - 30, '↔', { 'font-size': 22, fill: C.L });
+  notiz(s, B, y + 70, o.zweiFest ? 'Festlager' : 'Loslager', { 'text-anchor': 'middle', fill: C.INK });
+  if (!o.zweiFest) txt(s, B + 40, y - 30, '↔', { 'font-size': 22, fill: C.L });
   if (o.Fax) kraft(s, 20, y, 58, y, o.Fax, 10, y - 16);
   if (o.L) massH(s, A, B, 40, o.L, y - 30, y - 30);
   if (o.dl) txt(s, B + 30, y - 70, o.dl, { fill: C.L });

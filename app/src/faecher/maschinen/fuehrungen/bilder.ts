@@ -36,19 +36,21 @@ export function fuehrungQuer(form: Form, o: { kraefte?: boolean; name?: boolean;
     if (o.kraefte) { flaeche(s, 175, 160, 230, 160); flaeche(s, 410, 160, 465, 160); }
   } else if (form === 'prisma') {
     poly(s, [[150, 250], [490, 250], [490, 170], [360, 170], [320, 130], [280, 170], [150, 170]], H, '#555');
-    poly(s, [[140, 70], [500, 70], [500, 166], [366, 166], [320, 120], [274, 166], [140, 166]], ST);
-    if (o.kraefte) { flaeche(s, 282, 166, 318, 130); flaeche(s, 322, 130, 358, 166); }
+    // Schlitten liegt auf beiden Dachflächen auf, an der Spitze ist er freigestellt
+    poly(s, [[140, 70], [500, 70], [500, 166], [356, 166], [326, 136], [326, 122], [314, 122], [314, 136], [284, 166], [140, 166]], ST);
+    if (o.kraefte) { flaeche(s, 287, 163, 312, 138); flaeche(s, 328, 138, 353, 163); }
   } else if (form === 'schwalbe') {
     // Bett mit Schwalbenschwanz (oben breiter), Schlitten mit Nut, rechts Keilleiste mit Schraube
     poly(s, [[140, 250], [500, 250], [500, 200], [420, 200], [440, 140], [200, 140], [220, 200], [140, 200]], H, '#555');
-    poly(s, [[130, 70], [510, 70], [510, 196], [462, 196], [440, 132], [440, 132], [200, 132], [222, 196], [130, 196]], ST);
-    poly(s, [[200, 132], [190, 132], [212, 196], [222, 196]], ST);
+    // Der Schlitten greift auf beiden Seiten unter das Bett, oben liegt er auf (Mitte freigestellt)
+    const r = o.leiste !== false ? 454 : 441;
+    poly(s, [[130, 70], [510, 70], [510, 196], [r - 18.7, 196], [r, 140], [360, 140], [360, 133], [280, 133], [280, 140], [200, 140], [218.7, 196], [130, 196]], ST);
     if (o.leiste !== false) {
-      poly(s, [[442, 136], [452, 136], [472, 196], [460, 196]], '#e0c36a', '#7a5d00');
-      line(s, 470, 168, 540, 168, { stroke: C.INK, 'stroke-width': 4 });
+      poly(s, [[441, 140], [453, 140], [434.3, 196], [422.3, 196]], '#e0c36a', '#7a5d00');
+      line(s, 445, 168, 540, 168, { stroke: C.INK, 'stroke-width': 4 });
       poly(s, [[540, 158], [556, 158], [556, 178], [540, 178]], '#7d8794', C.INK);
     }
-    if (o.kraefte) { flaeche(s, 205, 138, 435, 138); flaeche(s, 202, 142, 220, 196); flaeche(s, 438, 142, 420, 196); }
+    if (o.kraefte) { flaeche(s, 207, 140, 276, 140); flaeche(s, 364, 140, 433, 140); flaeche(s, 202, 146, 217, 191); flaeche(s, 438, 146, 423, 191); }
   } else {
     // zwei Rundstangen auf Böcken, Schlitten mit Buchsen
     [220, 420].forEach((x) => {
@@ -101,8 +103,8 @@ export function kugelgewinde(o: { P?: string } = {}): S {
   s.setAttribute('viewBox', `0 0 640 ${h}`);
   s.setAttribute('data-blatt', `640 ${h}`);
   s.querySelector(':scope > rect')?.setAttribute('height', String(h));
-  // Drehsinn der Spindel und Vorschub der Mutter (orange)
-  s.append(el('path', { d: `M46,${y - 56} A18,56 0 1 0 46,${y + 56}`, fill: 'none', stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') }));
+  // Drehsinn der Spindel und Vorschub der Mutter (orange). Rechtsgewinde: Dreht die Vorderseite nach oben, fährt die Mutter nach rechts.
+  s.append(el('path', { d: `M46,${y + 56} A18,56 0 1 1 46,${y - 56}`, fill: 'none', stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') }));
   txt(s, 14, y - 66, 'n', { fill: C.V, 'font-weight': 600, 'font-size': 21 });
   geschw(s, 270, y + 136, 376, y + 136, '', 0, 0);
   txt(s, 388, y + 143, 'v_f', { fill: C.V, 'font-weight': 600, 'font-size': 21 });
@@ -137,7 +139,7 @@ export function schmierkeil(o: { druck?: boolean } = {}): S {
       pts.push(`${x.toFixed(1)},${(120 - p).toFixed(1)}`);
     }
     s.append(el('polyline', { points: pts.join(' '), fill: 'none', stroke: C.F, 'stroke-width': 2, 'stroke-dasharray': '6 3' }));
-    kraft(s, 420, 112, 420, 30, 'F (trägt)', 430, 50);
+    kraft(s, 342, 114, 342, 26, 'F (trägt)', 354, 36);
   }
   return s;
 }

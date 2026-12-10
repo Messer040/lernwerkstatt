@@ -241,7 +241,7 @@ export const AUFGABEN: Task[] = [
         ['Rollreibung: die Welle rollt im Lager ab', 'Rollreibung gibt es im Wälzlager, nicht im Gleitlager.'],
         ['Keine Reibung: das Lager schwebt immer', 'Beim Stillstand liegt die Welle auf der Lagerschale.'],
       ]),
-      wahl('b) Abhilfe', p.o[1], 'Hydrostatisch: eine Pumpe drückt Öl schon vor dem Anlauf hinein', [
+      wahl('b) Abhilfe', p.o[1], 'Vor dem Anlauf Öl mit einer Pumpe einpressen', [
         ['Schneller anfahren, damit es kürzer dauert', 'Das verkürzt die Mischreibung nur, es vermeidet sie nicht.'],
         ['Weniger Öl einfüllen, damit es weniger bremst', 'Weniger Öl gibt mehr Verschleiss.'],
         ['Eine härtere Lagerschale einbauen', 'Eine härtere Schale schützt die Welle nicht. Der Kontakt bleibt.'],
@@ -328,11 +328,11 @@ export const AUFGABEN: Task[] = [
     title: 'Den passenden Lagertyp wählen',
     gen: () => {
       const L: [string, B.Typ, string][] = [
-        ['Welle und Gehäuse fluchten nicht genau (Winkelfehler). Die Last ist gross.', 'pendelrolle', 'Das Pendelrollenlager ist innen kugelig. Es stellt sich selbst ein.'],
+        ['Welle und Gehäuse fluchten nicht genau (Winkelfehler). Die Radialkraft ist gross.', 'pendelrolle', 'Das Pendelrollenlager ist innen kugelig. Es stellt sich selbst ein.'],
         ['Radial ist kaum Platz. Die Radialkraft ist aber gross.', 'nadel', 'Das Nadellager hat die kleinste Bauhöhe.'],
-        ['Ein Drehtisch dreht langsam. Es wirkt nur eine senkrechte Kraft auf der Achse.', 'axialrille', 'Reine Axialkraft: Axial-Rillenkugellager.'],
-        ['Ein Radnabenlager braucht grosse Radial- und Axialkräfte. Zwei Lager werden gegeneinander eingebaut.', 'kegel', 'Kegelrollenlager nehmen grosse kombinierte Kräfte auf, paarweise in beide Richtungen.'],
-        ['Ein Loslager soll eine grosse Radialkraft tragen. Die Welle soll sich im Lager dehnen dürfen.', 'zylinder', 'Beim Zylinderrollenlager ohne Borde am Innenring verschiebt sich die Welle im Lager.'],
+        ['Ein kleiner Drehtisch steht waagrecht auf einer senkrechten Welle. Es wirkt nur eine Kraft längs der Welle. Alles fluchtet genau.', 'axialrille', 'Reine Axialkraft: Axial-Rillenkugellager. Das Axial-Pendelrollenlager braucht man erst bei sehr grosser Last oder Winkelfehlern.'],
+        ['Ein Radlager am Lastwagen muss sehr grosse Radial- und Axialkräfte aufnehmen. Zwei Lager werden gegeneinander eingebaut.', 'kegel', 'Kegelrollenlager tragen mit Linienberührung sehr grosse kombinierte Kräfte, paarweise in beide Richtungen. Schrägkugellager tragen weniger.'],
+        ['Ein Loslager soll eine grosse Radialkraft tragen. Die Welle soll sich im Lager dehnen dürfen.', 'zylinder', 'Beim Zylinderrollenlager ohne Borde am Innenring verschiebt sich der Innenring mit der Welle im Lager. Kugel-, Kegel- und Pendelrollenlager halten den Innenring axial.'],
         ['Ein kleiner Elektromotor braucht ein billiges Lager für alles: radial und ein wenig axial.', 'rille', 'Das Rillenkugellager ist das Allround-Lager.'],
       ];
       return { i: rng(0, L.length - 1, 1), L, ...reihen() };
@@ -340,7 +340,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `${p.L[p.i][0]} Welches Lager wählst du?`,
     asks: (p) => {
       const [, t, why] = p.L[p.i];
-      return [wahl('Lager', p.o[0], B.NAME[t], verwandt(t).map(([n]) => [n, why] as [string, string]))];
+      return [wahl('Lager', p.o[0], B.NAME[t], (t === 'zylinder' ? (['rille', 'kegel', 'pendelrolle'] as B.Typ[]) : VERWANDT[t]).map((x) => [B.NAME[x], why] as [string, string]))];
     },
     tipps: () => ['Was ist hier besonders: Winkelfehler, wenig Platz, Kraftrichtung, Wärmedehnung?', 'Pendel- = stellt sich ein. Nadel = flach. Axial = Scheiben. Kegel = kombiniert. Zylinder = Loslager.', 'Rillenkugellager = Allround.'],
     loesung: (p) => [`${B.NAME[p.L[p.i][1]]}.`, p.L[p.i][2]],
@@ -355,7 +355,7 @@ export const AUFGABEN: Task[] = [
     text: () => 'Die Welle sitzt in zwei Rillenkugellagern A und B. a) Welches ist das Festlager? b) Woran erkennst du das Loslager?',
     asks: (p) => [
       wahl('a) Festlager', p.o[0], 'B', [['A', 'Bei A hat der Aussenring links und rechts Luft. Er kann verschieben.'], ['Beide', 'Zwei Festlager würden die Welle bei Wärme verspannen.']]),
-      wahl('b) Loslager', p.o[1], 'Der Aussenring hat seitlich Luft und kann verschieben', [
+      wahl('b) Loslager', p.o[1], 'Der Aussenring hat seitlich Luft', [
         ['Der Innenring hat seitlich Luft', 'Der Innenring sitzt fest an Absatz und Sicherungsring.'],
         ['Das Lager hat weniger Kugeln', 'Beide Lager sind gleich gebaut. Es kommt auf den Einbau an.'],
         ['Das Lager ist grösser', 'Die Grösse sagt nichts über Fest oder Los.'],
@@ -375,13 +375,13 @@ export const AUFGABEN: Task[] = [
     draw: () => B.festLosLagerung({ nummern: true }),
     text: () => 'Benenne die Teile, die axial sichern. a) Was ist Teil 4 am Festlager? b) Was ist Teil 1 am Loslager?',
     asks: (p) => [
-      wahl('a) Teil 4', p.o[0], 'Nutmutter (mit Sicherungsblech)', [
+      wahl('a) Teil 4', p.o[0], 'Nutmutter', [
         ['Sicherungsring', 'Der Sicherungsring ist Teil 1 links. Teil 4 ist eine Mutter auf einem Gewinde.'],
         ['Deckel', 'Der Deckel ist Teil 3. Er klemmt den Aussenring.'],
         ['Passfeder', 'Eine Passfeder überträgt ein Drehmoment, sie sichert kein Lager axial.'],
       ]),
       wahl('b) Teil 1', p.o[1], 'Sicherungsring', [
-        ['Nutmutter (mit Sicherungsblech)', 'Die Nutmutter sitzt rechts am Festlager (Teil 4).'],
+        ['Nutmutter', 'Die Nutmutter sitzt rechts am Festlager (Teil 4).'],
         ['Dichtungsflansch', 'Der Flansch ist Teil 2 im Gehäuse, nicht auf der Welle.'],
         ['Distanzhülse', 'Eine Hülse wäre ein langes Rohr. Hier ist es ein dünner Ring in einer Nut.'],
       ]),

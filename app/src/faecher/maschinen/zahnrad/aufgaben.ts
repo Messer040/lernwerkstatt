@@ -1,6 +1,7 @@
 // Aufgaben zum Kapitel Zahnräder: Masse berechnen (Stirnräder, geradverzahnt, Kopfspiel c = 0,25 · m).
 import { task, type Task } from '../../../core/types';
 import { eq, l } from '../../../core/text';
+import { TOL } from '../../../core/pruefen';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
 
@@ -18,6 +19,8 @@ function buch<P>(b: P, zufall: () => P): () => P {
 
 const MODUL = [0.8, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5] as const;
 const PI = Math.PI;
+/** Enge Toleranz: Sonst gilt ein Zahn daneben oder ein vergessenes Kopfspiel bei grossem z als richtig. */
+export const FEIN = 0.004;
 const mm = (x: number) => fmt(x, 2) + ' mm';
 
 // Kurzformeln
@@ -43,7 +46,7 @@ const LISTE: Task[] = [
     gen: () => ({ m: pick(MODUL), z: rng(14, 80, 1) }),
     draw: (p) => B.rad(p, { z: `z = ${p.z}`, m: `m = ${fmt(p.m)} mm`, d: 'd = ?' }),
     text: (p) => `Ein Stirnrad hat ${p.z} Zähne und den Modul ${l('m = ' + fmt(p.m) + ' mm')}. Wie gross ist der Teilkreisdurchmesser d?`,
-    asks: (p) => [{ k: 'd', unit: 'mm', v: d_(p.m, p.z) }],
+    asks: (p) => [{ k: 'd', unit: 'mm', v: d_(p.m, p.z), d: 2 }],
     fehler: (p) => [
       { ask: 0, v: p.z / p.m, msg: 'Du hast geteilt. Der Teilkreisdurchmesser ist Modul mal Zähnezahl: d = m · z.' },
       { ask: 0, v: da_(p.m, p.z), msg: 'Das ist der Kopfkreisdurchmesser d_a. Gefragt ist der Teilkreis: d = m · z.' },
@@ -158,7 +161,7 @@ const LISTE: Task[] = [
     gen: () => ({ m: pick(MODUL), z: rng(14, 80, 1) }),
     draw: (p) => B.rad(p, { z: `z = ${p.z}`, m: `m = ${fmt(p.m)} mm`, da: 'd_a = ?' }),
     text: (p) => `Berechne den Kopfkreisdurchmesser d_a eines Stirnrades mit ${p.z} Zähnen und dem Modul ${l('m = ' + fmt(p.m) + ' mm')}.`,
-    asks: (p) => [{ k: 'd_a', unit: 'mm', v: da_(p.m, p.z) }],
+    asks: (p) => [{ k: 'd_a', unit: 'mm', v: da_(p.m, p.z), d: 2, tol: FEIN }],
     fehler: (p) => [
       { ask: 0, v: p.m * (p.z + 1), msg: 'Die Kopfhöhe kommt zweimal dazu, oben und unten: d_a = d + 2 · h_a.' },
       { ask: 0, v: d_(p.m, p.z), msg: 'Das ist der Teilkreis. Der Kopfkreis ist um 2 · h_a grösser.' },
@@ -177,7 +180,7 @@ const LISTE: Task[] = [
     gen: () => ({ m: pick(MODUL), z: rng(14, 80, 1) }),
     draw: (p) => B.rad(p, { z: `z = ${p.z}`, m: `m = ${fmt(p.m)} mm`, df: 'd_f = ?' }),
     text: (p) => `Berechne den Fusskreisdurchmesser d_f eines Stirnrades mit ${p.z} Zähnen und dem Modul ${l('m = ' + fmt(p.m) + ' mm')}. Das Kopfspiel ist c = 0,25 · m.`,
-    asks: (p) => [{ k: 'd_f', unit: 'mm', v: df_(p.m, p.z) }],
+    asks: (p) => [{ k: 'd_f', unit: 'mm', v: df_(p.m, p.z), d: 2, tol: FEIN }],
     fehler: (p) => [
       { ask: 0, v: p.m * (p.z - 2), msg: 'Du hast mit h_f = m gerechnet. Das Kopfspiel fehlt: h_f = 1,25 · m, also d_f = m · (z − 2,5).' },
       { ask: 0, v: p.m * (p.z - 1.25), msg: 'Die Fusshöhe geht zweimal weg, oben und unten: d_f = d − 2 · h_f.' },
@@ -197,10 +200,10 @@ const LISTE: Task[] = [
     draw: (p) => B.rad(p, { m: `m = ${fmt(p.m)} mm`, d: `d = ${fmt(d_(p.m, p.z), 2)} mm`, z: 'z = ?', da: 'd_a = ?', df: 'd_f = ?' }),
     text: (p) => `Der Teilkreisdurchmesser eines Zahnrades mit dem Modul ${l('m = ' + fmt(p.m) + ' mm')} beträgt ${l('d = ' + fmt(d_(p.m, p.z), 2) + ' mm')}. Berechne a) die Zähnezahl z, b) die Teilung p, c) den Kopfkreisdurchmesser d_a, d) den Fusskreisdurchmesser d_f.`,
     asks: (p) => [
-      { k: 'a) z', unit: '', v: p.z },
+      { k: 'a) z', unit: '', v: p.z, tol: FEIN },
       { k: 'b) p', unit: 'mm', v: PI * p.m },
-      { k: 'c) d_a', unit: 'mm', v: da_(p.m, p.z) },
-      { k: 'd) d_f', unit: 'mm', v: df_(p.m, p.z) },
+      { k: 'c) d_a', unit: 'mm', v: da_(p.m, p.z), d: 2, tol: FEIN },
+      { k: 'd) d_f', unit: 'mm', v: df_(p.m, p.z), d: 2, tol: FEIN },
     ],
     fehler: (p) => [
       { ask: 2, v: p.m * (p.z + 1), msg: 'Die Kopfhöhe kommt zweimal dazu: d_a = d + 2 · m.' },
@@ -243,7 +246,7 @@ const LISTE: Task[] = [
     gen: () => { const m = pick(MODUL), z = rng(16, 80, 1); return { m, z, da: da_(m, z) }; },
     draw: (p) => B.rad(p, { m: `m = ${fmt(p.m)} mm`, da: `d_a = ${fmt(p.da, 2)} mm`, z: 'z = ?' }),
     text: (p) => `Ein Rohling für ein Zahnrad ist auf ${l('d_a = ' + fmt(p.da, 2) + ' mm')} gedreht. Es soll mit dem Modul ${l('m = ' + fmt(p.m) + ' mm')} verzahnt werden. Wie viele Zähne z bekommt das Rad?`,
-    asks: (p) => [{ k: 'z', unit: '', v: p.z }],
+    asks: (p) => [{ k: 'z', unit: '', v: p.z, tol: FEIN }],
     fehler: (p) => [
       { ask: 0, v: p.da / p.m, msg: 'd_a : m gibt z + 2. Ziehe noch 2 ab.' },
     ],
@@ -282,7 +285,7 @@ const LISTE: Task[] = [
     gen: buch({ m: 4, z1: 17, z2: 84 }, () => ({ m: pick(MODUL), z1: rng(14, 30, 1), z2: rng(32, 90, 1) })),
     draw: (p) => B.paar(p, { m: `m = ${fmt(p.m)} mm`, a: 'a = ?' }),
     text: (p) => `Zwei geradverzahnte Stirnräder mit dem Modul ${l('m = ' + fmt(p.m) + ' mm')} und den Zähnezahlen ${p.z1} und ${p.z2} stehen im Eingriff. Berechne den Achsabstand a.`,
-    asks: (p) => [{ k: 'a', unit: 'mm', v: a_(p.m, p.z1, p.z2) }],
+    asks: (p) => [{ k: 'a', unit: 'mm', v: a_(p.m, p.z1, p.z2), d: 2 }],
     fehler: (p) => [
       { ask: 0, v: p.m * (p.z1 + p.z2), msg: 'Das ist die Summe der Durchmesser. Der Achsabstand ist die Summe der Radien: durch 2 teilen.' },
       { ask: 0, v: (da_(p.m, p.z1) + da_(p.m, p.z2)) / 2, msg: 'Du hast mit den Kopfkreisen gerechnet. Die Räder berühren sich auf dem Teilkreis.' },
@@ -301,7 +304,7 @@ const LISTE: Task[] = [
     gen: buch({ m: 2, z1: 36, z2: 108 }, () => ({ m: pick(MODUL), z1: rng(14, 40, 1), z2: rng(42, 120, 1) })),
     draw: (p) => B.paar(p, { m: `m = ${fmt(p.m)} mm`, a: `a = ${fmt(a_(p.m, p.z1, p.z2), 2)} mm`, z2: 'z_2 = ?' }),
     text: (p) => `Der Achsabstand zweier geradverzahnter Stirnräder ist ${l('a = ' + fmt(a_(p.m, p.z1, p.z2), 2) + ' mm')}. Das erste Zahnrad hat ${p.z1} Zähne und den Modul ${l('m = ' + fmt(p.m) + ' mm')}. Berechne die Zähnezahl z_2 des zweiten Zahnrades.`,
-    asks: (p) => [{ k: 'z_2', unit: '', v: p.z2 }],
+    asks: (p) => [{ k: 'z_2', unit: '', v: p.z2, tol: FEIN }],
     fehler: (p) => [
       { ask: 0, v: p.z1 + p.z2, msg: '2 · a : m ist die Summe beider Zähnezahlen. Ziehe z_1 noch ab.' },
       { ask: 0, v: a_(p.m, p.z1, p.z2) / p.m - p.z1, msg: 'Du hast vergessen, den Achsabstand zu verdoppeln: z_1 + z_2 = 2 · a : m.' },
@@ -325,8 +328,8 @@ const LISTE: Task[] = [
     draw: (p) => B.paar(p, { m: `m = ${fmt(p.m)} mm`, a: `a = ${fmt(a_(p.m, p.z1, p.z2), 2)} mm`, z1: 'z_1 = ?', z2: 'z_2 = ?' }),
     text: (p) => `Ein Getriebe soll die Übersetzung ${eq('i = z_2 : z_1 = ' + p.i)} haben. Der Achsabstand ist ${l('a = ' + fmt(a_(p.m, p.z1, p.z2), 2) + ' mm')}, der Modul ${l('m = ' + fmt(p.m) + ' mm')}. Berechne a) die Zähnezahl z_1 des Ritzels, b) die Zähnezahl z_2 des grossen Rades.`,
     asks: (p) => [
-      { k: 'a) z_1', unit: '', v: p.z1 },
-      { k: 'b) z_2', unit: '', v: p.z2 },
+      { k: 'a) z_1', unit: '', v: p.z1, tol: FEIN },
+      { k: 'b) z_2', unit: '', v: p.z2, tol: FEIN },
     ],
     fehler: (p) => [
       { ask: 0, v: p.z1 + p.z2, msg: '2 · a : m ist z_1 + z_2. Teile diese Summe im Verhältnis 1 : i auf.' },
@@ -349,7 +352,7 @@ const LISTE: Task[] = [
     text: (p) => `Am Ritzel eines Getriebes zählst du ${p.z1} Zähne und misst ${l('d_a1 = ' + fmt(da_(p.m, p.z1), 2) + ' mm')}. Das Gegenrad hat ${p.z2} Zähne. Berechne a) den Modul m, b) den Achsabstand a.`,
     asks: (p) => [
       { k: 'a) m', unit: 'mm', v: p.m },
-      { k: 'b) a', unit: 'mm', v: a_(p.m, p.z1, p.z2) },
+      { k: 'b) a', unit: 'mm', v: a_(p.m, p.z1, p.z2), d: 2 },
     ],
     fehler: (p) => [
       { ask: 0, v: da_(p.m, p.z1) / p.z1, msg: 'Gemessen ist der Kopfkreis. m = d_a : (z + 2).' },
@@ -371,10 +374,10 @@ const LISTE: Task[] = [
     asks: () => [{
       kind: 'choice', k: 'Aussage',
       opts: [
-        'Das geht, wenn der Achsabstand stimmt.',
-        'Das geht nicht. Räder im Eingriff brauchen denselben Modul.',
-        'Das geht, das kleine Rad muss treiben.',
-        'Das geht mit mehr Kopfspiel.',
+        'Das geht, wenn man den Achsabstand anpasst.',
+        'Das geht nicht. Der Modul muss gleich sein.',
+        'Das geht, wenn das kleine Rad treibt.',
+        'Das geht, wenn man mehr Kopfspiel lässt.',
       ],
       a: 1,
       why: [
@@ -459,16 +462,12 @@ const LISTE: Task[] = [
   }),
 ];
 
-/** Fehlwerte, die zu nah am richtigen Wert liegen (z. B. m = 1 oder grosse z), fallen weg. */
-export const AUFGABEN: Task[] = LISTE.map((t) =>
-  t.fehler
-    ? {
-        ...t,
-        fehler: (p) =>
-          t.fehler!(p).filter((e) => {
-            const a = t.asks(p)[e.ask];
-            return !('kind' in a) || a.kind !== 'choice' ? Math.abs(e.v - (a as { v: number }).v) > 0.05 * Math.abs((a as { v: number }).v) : true;
-          }),
-      }
-    : t,
-);
+/** Fehlwerte, die als richtig gelten würden (z. B. m = 1 oder grosse z), fallen weg. Alle anderen behalten ihre Meldung. */
+export const ohneTreffer = (ts: Task[]): Task[] => ts.map((t) => (t.fehler ? {
+  ...t,
+  fehler: (p) => t.fehler!(p).filter((e) => {
+    const a = t.asks(p)[e.ask];
+    return 'v' in a ? Math.abs(e.v - a.v) > 1.2 * (a.tol ?? TOL) * Math.abs(a.v) : true;
+  }),
+} : t));
+export const AUFGABEN: Task[] = ohneTreffer(LISTE);

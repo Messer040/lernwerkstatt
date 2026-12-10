@@ -36,8 +36,10 @@ export function kranz(s: SVGSVGElement, cx: number, cy: number, r: number, z: nu
 /** Ein Zahnrad mit beschrifteten Kreisen d_a, d, d_f. */
 export function rad(p: { z: number }, o: { d?: string; da?: string; df?: string; z?: string; m?: string } = {}) {
   const s = blatt(300, 'Zahnrad mit Kopf-, Teil- und Fusskreis');
-  const cx = 170, cy = 150, r = 105;
-  const { ra, rf } = kranz(s, cx, cy, r, p.z);
+  // Ist z angeschrieben, stimmt die gezeichnete Zähnezahl. Ist z gesucht, verrät das Bild sie nicht.
+  const gesucht = !!o.z?.includes('?');
+  const cx = 185, cy = 150, r = gesucht ? 100 : Math.min(105, 112 / (1 + 2 / p.z));
+  const { ra, rf, ap } = kranz(s, cx, cy, r, p.z, C.STAHL, { echt: !gesucht });
   const marke = (rr: number, a: number, ty: number, t: string) => {
     const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
     s.append(el('circle', { cx: x, cy: y, r: 3, fill: C.L }));
@@ -45,11 +47,14 @@ export function rad(p: { z: number }, o: { d?: string; da?: string; df?: string;
     line(s, 330, ty, 350, ty, { stroke: C.L });
     blau(s, 356, ty + 5, t);
   };
-  marke(ra, -0.75, 60, o.da ?? 'd_a  Kopfkreis');
+  // Punkt auf dem Kopfkreis an einem Zahn, auf dem Fusskreis in einer Lücke
+  const bei = (a: number, q: number) => (Math.round((a + Math.PI / 2) / ap - q) + q) * ap - Math.PI / 2;
+  marke(ra, bei(-0.75, 0.25), 60, o.da ?? 'd_a  Kopfkreis');
   marke(r, -0.1, 140, o.d ?? 'd  Teilkreis');
-  marke(rf, 0.55, 220, o.df ?? 'd_f  Fusskreis');
-  if (o.z) txt(s, 30, 30, o.z);
-  if (o.m) blau(s, 30, 52, o.m, { 'font-weight': 400 });
+  marke(rf, bei(0.55, 0.75), 220, o.df ?? 'd_f  Fusskreis');
+  if (o.z) txt(s, 14, 30, o.z);
+  if (o.m) blau(s, 14, 52, o.m, { 'font-weight': 400 });
+  if (gesucht) txt(s, 14, 290, 'Zähnezahl im Bild nicht echt', { fill: C.GRAU, 'font-size': 13 });
   return s;
 }
 

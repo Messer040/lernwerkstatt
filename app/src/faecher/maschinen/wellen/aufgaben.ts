@@ -115,7 +115,7 @@ export const AUFGABEN: Task[] = [
     title: 'Welcher Fall am Bauteil?',
     gen: () => {
       const L: [string, number, string][] = [
-        ['Biegung in einer umlaufenden Achse unter gleichbleibender Last', 3, 'Jede Faser ist bei jeder Umdrehung einmal oben (Druck) und einmal unten (Zug).'],
+        ['Biegung in einer umlaufenden Achse unter gleichbleibender Last', 3, 'Jede Faser kommt bei jeder Umdrehung einmal auf die Zugseite und einmal auf die Druckseite.'],
         ['Biegung in einer feststehenden Achse unter gleichbleibender Last', 1, 'Die Achse dreht nicht. Die Spannung an einer Stelle bleibt gleich.'],
         ['Kranhaken, der immer wieder Lasten hebt und absetzt', 2, 'Die Kraft geht von null auf einen Höchstwert, immer in dieselbe Richtung.'],
         ['Pleuelstange, die abwechselnd zieht und drückt', 3, 'Zug und Druck wechseln sich ab: Richtungswechsel.'],
@@ -192,12 +192,12 @@ export const AUFGABEN: Task[] = [
       ]),
       wahl('Abhilfe', p.o[1], 'Übergang mit möglichst grossem Radius ausführen', [
         ['Übergang mit einer scharfen Kante ausführen', 'Die scharfe Kante ist genau das Problem.'],
-        ['Am Übergang eine zusätzliche Nut einstechen', 'Eine Nut ist eine weitere Kerbe.'],
+        ['Am Übergang eine scharfkantige Nut einstechen', 'Eine scharfkantige Nut ist eine weitere Kerbe.'],
         ['Den dünnen Teil noch dünner drehen', 'Dann wird die Spannung noch grösser.'],
       ]),
     ],
     tipps: () => ['Bruch nach Monaten = Dauerbruch (Ermüdung).', 'Wo beginnen Dauerbrüche? An Kerben.', 'Ein Radius am Übergang senkt die Kerbwirkung.'],
-    loesung: () => ['Ursache: Kerbwirkung am scharfkantigen Absatz. Die Spannungsspitze führt zum Dauerbruch.', 'Abhilfe: grosser Übergangsradius, feine Oberfläche, ggf. Entlastungskerbe.'],
+    loesung: () => ['Ursache: Kerbwirkung am scharfkantigen Absatz. Die Spannungsspitze führt zum Dauerbruch.', 'Abhilfe: grosser Übergangsradius, feine Oberfläche, evtl. eine weich gerundete Entlastungskerbe neben dem Absatz.'],
   }),
   task<P>({
     id: 'w11', karte: 'belastung', stufe: 3, familie: 'begruenden',
@@ -222,8 +222,8 @@ export const AUFGABEN: Task[] = [
     draw: () => B.zapfenWelle(),
     text: () => 'Eine Welle ist am Übergang zum Zapfen eingerissen. In der Prüfung gibt es nur volle Punkte, wenn du alle Ursachen nennst. Welche Antwort ist vollständig?',
     asks: (p) => [
-      wahl('Ursachen', p.o[0], 'Kerbwirkung (Übergang ohne Radius), schlechte Oberfläche, Wechselbiegung: Ermüdungsriss', [
-        ['Kerbwirkung (Übergang ohne Radius): Ermüdungsriss', 'Richtig, aber unvollständig. Auch Riefen einer schlechten Oberfläche wirken als Kerben.'],
+      wahl('Ursachen', p.o[0], 'Übergang ohne Radius, schlechte Oberfläche, Wechselbiegung', [
+        ['Übergang ohne Radius, zu wenig Öl, zu hohe Drehzahl', 'Nur der erste Punkt stimmt. Es fehlen die schlechte Oberfläche (Riefen sind Kerben) und die Wechselbiegung.'],
         ['Zu grosser Übergangsradius und zu glatte Oberfläche', 'Ein grosser Radius und eine glatte Oberfläche sind gut, nicht die Ursache.'],
         ['Die Welle war zu weich, sie hat sich nur verbogen', 'Ein Riss ist kein Verbiegen. Er kommt von vielen Lastwechseln.'],
       ]),
@@ -319,7 +319,7 @@ export const AUFGABEN: Task[] = [
         ['Ein Zahnrad soll auf der Welle axial verschiebbar sein und ein grosses Drehmoment übertragen.', 'Keilwelle', 'Die Keilwelle (Profilwelle) überträgt grosse Momente. Die Nabe lässt sich verschieben.'],
         ['Ein Handschleifer soll an verschiedenen Stellen arbeiten, der Motor bleibt stehen.', 'Biegsame Welle', 'Die biegsame Welle folgt jeder Lage. Sie überträgt nur kleine Momente.'],
         ['Die Ventile eines Motors sollen im richtigen Takt öffnen.', 'Nockenwelle', 'Die Nocken drücken die Ventile im Takt auf.'],
-        ['Zwei Wellen mit wechselndem Winkel sollen verbunden werden.', 'Gelenkwelle', 'Die Gelenkwelle verbindet Wellen, die nicht fluchten.'],
+        ['Zwei Wellen mit wechselndem Winkel sollen verbunden werden. Das Drehmoment ist gross.', 'Gelenkwelle', 'Die Gelenkwelle verbindet Wellen, die nicht fluchten.'],
         ['Durch die Welle soll ein Kabel oder Kühlmittel laufen.', 'Hohlwelle', 'Die Hohlwelle hat innen Platz und ist leicht.'],
       ];
       return { i: rng(0, L.length - 1, 1), L, ...reihen() };
@@ -426,10 +426,10 @@ export const AUFGABEN: Task[] = [
     id: 'w21', karte: 'zapfen', stufe: 2, familie: 'fehler',
     title: 'Fehler finden: zwei Festlager',
     gen: reihen,
-    draw: () => B.festLos({}),
+    draw: () => B.festLos({ zweiFest: true }),
     text: () => 'Ein Konstrukteur baut eine lange Welle mit zwei Festlagern ein. Im Betrieb wird die Welle warm. Was passiert?',
     asks: (p) => [
-      wahl('Folge', p.o[0], 'Die Welle kann sich nicht dehnen: Lager verspannen und werden heiss', [
+      wahl('Folge', p.o[0], 'Die Lager verspannen sich und werden heiss', [
         ['Nichts, Stahl dehnt sich bei Wärme nicht messbar aus', 'Stahl dehnt sich aus, etwa 0,012 mm pro Meter und Kelvin.'],
         ['Die Welle wird kürzer und fällt aus den Lagern', 'Bei Wärme wird die Welle länger, nicht kürzer.'],
         ['Die Welle dreht schneller, weil sie leichter läuft', 'Die Drehzahl kommt vom Antrieb, nicht von der Wärme.'],

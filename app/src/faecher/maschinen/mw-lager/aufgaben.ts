@@ -30,7 +30,7 @@ const BOLZEN: Record<B.BolzenArt, [string, string]> = {
   splint: ['Splint mit Scheibe', 'Splint mit Scheibe: Ein Stift steckt quer im Bolzen, seine Enden sind umgebogen.'],
   ring: ['Sicherungsring in einer Nut', 'Sicherungsring: Ein dünner Ring sitzt in einer Nut des Bolzens.'],
   mutter: ['Gewindezapfen mit Mutter', 'Gewindezapfen mit Mutter: Das Bolzenende ist dünner und hat ein Gewinde.'],
-  halter: ['Achshalter (Platte in einer Quernut)', 'Achshalter: Eine angeschraubte Platte greift in eine Quernut des Bolzens.'],
+  halter: ['Achshalter in einer Quernut', 'Achshalter: Eine angeschraubte Platte greift in eine Quernut des Bolzens.'],
 };
 const PROFIL: Record<B.Profil, [string, string]> = {
   keil: ['Keilwelle', 'Keilwelle: wenige breite Keile mit parallelen Flanken am Umfang.'],
@@ -117,7 +117,7 @@ export const AUFGABEN_MW_WELLEN: Task[] = sauber([
     draw: () => B.biegsam(),
     text: () => 'Eine biegsame Welle besteht aus mehreren Lagen Stahldraht. a) Wie sind die Lagen gewickelt? b) Die Welle überträgt in eine Drehrichtung mehr als in die andere. Warum?',
     asks: (p) => [
-      W('a) Wicklung', p.o[0], 'Abwechselnd links- und rechtsgängig', [['Alle Lagen rechtsgängig', 'Im Bild wechselt die Neigung der Drähte von Lage zu Lage.'], ['Alle Lagen linksgängig', 'Im Bild wechselt die Neigung der Drähte von Lage zu Lage.'], ['Alle Drähte längs zur Achse', 'Längsdrähte liessen sich kaum biegen. Die Drähte sind schraubenförmig gewickelt.']]),
+      W('a) Wicklung', p.o[0], 'Abwechselnd links und rechts', [['Alle Lagen rechtsgängig', 'Im Bild wechselt die Neigung der Drähte von Lage zu Lage.'], ['Alle Lagen linksgängig', 'Im Bild wechselt die Neigung der Drähte von Lage zu Lage.'], ['Alle Drähte längs zur Achse', 'Längsdrähte liessen sich kaum biegen. Die Drähte sind schraubenförmig gewickelt.']]),
       W('b) Grund', p.o[1], 'Die äussere Lage zieht sich nur in eine Richtung zu', [['Die Lager des Motors halten nur eine Richtung aus', 'Der Motor hat damit nichts zu tun. Es liegt am Aufbau der Welle.'], ['Der Schutzschlauch dreht nur in eine Richtung mit', 'Der Schlauch dreht nie mit. Er führt und schützt die Welle.']]),
     ],
     tipps: () => ['Vergleiche die Neigung der Drähte bei A, B und C.', 'Denk an ein Seil: In eine Richtung verdreht wird es fester, in die andere geht es auf.', 'Aussen ist der Hebelarm am grössten. Diese Lage trägt am meisten.'],
@@ -477,8 +477,8 @@ export const AUFGABEN_MW_LAGER: Task[] = sauber([
     text: () => 'Die Welle schwebt zwischen Elektromagneten. a) Die Welle sinkt ein wenig ab. Was macht der Regler? b) Wo passt ein Magnetlager gut? c) Was ist ein Nachteil?',
     asks: (p) => [
       W('a) Regler', p.o[0], 'Er gibt den oberen Magneten mehr Strom', [['Er gibt den unteren Magneten mehr Strom', 'Elektromagnete ziehen den Rotor an. Die unteren würden ihn noch weiter nach unten ziehen.'], ['Er schaltet alle Magnete kurz aus', 'Dann fällt die Welle ganz ab.']]),
-      W('b) Anwendung', p.o[1], 'Turbo-Vakuumpumpe mit sehr hoher Drehzahl', [['Radlager an einem Anhänger', 'Das ist zu teuer und braucht dauernd Strom. Hier genügen Wälzlager.'], ['Scharnier an einer Schranktüre', 'Hier genügt ein einfaches Gleitlager.']]),
-      W('c) Nachteil', p.o[2], 'Braucht Sensoren, Elektronik und dauernd Strom', [['Nützt sich im Betrieb schnell ab', 'Die Teile berühren sich nicht. Es gibt keinen Verschleiss.'], ['Braucht viel Öl zum Schmieren', 'Ohne Berührung braucht es keinen Schmierstoff.']]),
+      W('b) Anwendung', p.o[1], 'Schnelle Turbo-Vakuumpumpe', [['Radlager an einem Anhänger', 'Das ist zu teuer und braucht dauernd Strom. Hier genügen Wälzlager.'], ['Scharnier an einer Schranktüre', 'Hier genügt ein einfaches Gleitlager.']]),
+      W('c) Nachteil', p.o[2], 'Braucht dauernd Strom und Regler', [['Nützt sich im Betrieb schnell ab', 'Die Teile berühren sich nicht. Es gibt keinen Verschleiss.'], ['Braucht viel Öl zum Schmieren', 'Ohne Berührung braucht es keinen Schmierstoff.']]),
     ],
     tipps: () => ['Ein Elektromagnet zieht Stahl nur an. Abstossen kann er ihn nicht.', 'Der Sensor misst die Lage, der Regler stellt den Strom.', 'Kein Kontakt heisst: kein Verschleiss, kein Öl, wenig Reibung.'],
     loesung: () => ['a) Die oberen Magnete bekommen mehr Strom und ziehen die Welle zurück in die Mitte. Das passiert dauernd und sehr schnell.', 'b) Beispiele: Turbo-Vakuumpumpen, schnelle Frässpindeln, Turboverdichter, Zentrifugen. Schwebebahnen nutzen dasselbe Prinzip.', 'c) Das Lager braucht Sensoren, Regler, Verstärker und Strom. Dafür gibt es kaum Reibung, keinen Verschleiss und kein Öl.'],

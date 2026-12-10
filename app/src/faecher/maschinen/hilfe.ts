@@ -24,6 +24,6 @@ export const sauber = (ts: Task[]): Task[] => ts.map((t) => (t.fehler ? {
   ...t,
   fehler: (p) => t.fehler!(p).filter((e) => {
     const a = t.asks(p)[e.ask];
-    return 'v' in a ? Math.abs(e.v - a.v) > 0.05 * Math.abs(a.v) : true;
+    return 'v' in a ? Math.abs(e.v - a.v) > 2 * (a.tol ?? 0.015) * Math.abs(a.v) : true; // doppelte Toleranz
   }),
 } : t));

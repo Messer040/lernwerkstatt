@@ -197,7 +197,7 @@ export const AUFGABEN_BUCH: Task[] = [
     gen: reihen,
     draw: () => Q.vorderansicht(),
     text: () => 'Das Lager ist rechtwinklig zur Wälzkörperachse gezeichnet. Was zeigt der kleine Kreis?',
-    asks: (p) => [wahl('Kreis', p.o[0], 'einen Wälzkörper beliebiger Form (Kugel, Rolle, Nadel)', [
+    asks: (p) => [wahl('Kreis', p.o[0], 'einen Wälzkörper, die Form ist beliebig', [
       ['nur eine Kugel, Rollen hätten ein Rechteck', 'In dieser Ansicht zeichnet man jeden Wälzkörper als Kreis.'],
       ['eine Schmierbohrung im Aussenring', 'Der Kreis liegt auf dem Teilkreis der Wälzkörper, nicht im Ring.'],
       ['eine Befestigungsbohrung im Innenring', 'Der Kreis liegt auf dem Teilkreis der Wälzkörper, nicht im Ring.'],
