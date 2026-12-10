@@ -9,6 +9,7 @@ import { formatTafel, linienTafel, normzahlLeiter, schriftfeldBild, schriftRaste
 import { einheitenTreppe, groesse } from './mathe/formeln/bilder';
 import { fuegeBild, fuegeTafel } from './zeichnung/schweissen/fuegen';
 import { dichtungRadialAxial, oringDruck, zylinderSchnitt } from './maschinen/zylinder';
+import { breitkeil, kennlinieP, reibrad } from './maschinen/getriebearten/stufenlos';
 import { endmassLicht, interferometer, luftmessung, messschraube, messuhrVergleich, schaltTaster } from './zeichnung/messtechnik';
 
 export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
@@ -36,6 +37,10 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   // Zeichnung
   hierarchie: () => hierarchie(),
   massmerkmale: () => massmerkmale(),
+  // Maschinentechnik: stufenlose Getriebe, Hauptspindel
+  breitkeil: () => breitkeil(80, 190),
+  reibrad: () => reibrad(120, 180),
+  'kennlinie-spindel': () => kennlinieP({ P: 25, nE: 500, nM: 2000, nX: 4000 }, { moment: true }),
   // Maschinentechnik: Dichtungen am Zylinder
   'zylinder-luft': () => zylinderSchnitt({ medium: 'luft', nummern: true }),
   'zylinder-oel': () => zylinderSchnitt({ medium: 'oel' }),

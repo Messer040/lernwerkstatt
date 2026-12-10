@@ -14,6 +14,10 @@ const SCHALT_Q = 'Buchseite Schieberad- und Kupplungs-Getriebe von Elias, 02.12.
 const s = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, extra: Partial<Wissen> = {}): Wissen =>
   w(id, thema, art, titel, text, { quelle: SCHALT_Q, ...extra });
 
+const FK_Q = 'Fachkunde-Seiten zu Getrieben von Elias, 10.12.2026';
+const f = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, extra: Partial<Wissen> = {}): Wissen =>
+  w(id, thema, art, titel, text, { quelle: FK_Q, datum: '2026-12-10', ...extra });
+
 const UNT_Q = 'Unterricht Maschinentechnik 02.12.2026 (Abschrift einer Aufnahme) via Elias';
 const u = (id: string, art: Wissen['art'], titel: string, text: string, extra: Partial<Wissen> = {}): Wissen => ({
   id, thema: 'Übersetzung und Getriebe', art, titel, text, quelle: UNT_Q, datum: D, kapitel: 'uebersetzung', ...extra,
@@ -34,7 +38,22 @@ export const WISSEN: Wissen[] = [
   s('mt-schalt-schieberad', 'Schaltbare Getriebe', 'bild', 'Schieberad-Getriebe',
     'Ein Räderblock (z1, z3, z5) sitzt verschiebbar auf einer Keilwelle. Eine Schaltgabel schiebt ihn axial, bis das gewünschte Paar mit dem festen Gegenrad (z2, z4, z6) greift. Es greift immer nur ein Paar. Die Räder sind geradverzahnt, sonst würde die Axialkraft den Block verschieben. Verschieben von Hand, hydraulisch, pneumatisch oder elektrisch. Schalten nur im Stillstand oder bei sehr kleiner Drehzahl.'),
   s('mt-schalt-kupplung', 'Schaltbare Getriebe', 'bild', 'Kupplungs-Getriebe',
-    'Alle Zahnräder sind immer im Eingriff. Die Räder z1, z3, z5 drehen lose auf der Antriebswelle (Losräder). Eine elektrisch oder mechanisch betätigte Kupplung (K1, K2, K3) verbindet genau ein Losrad mit der Welle. Nur dieses Paar überträgt das Drehmoment, die anderen laufen leer mit. Schalten ist auch während des Laufs möglich.'),
+    'Alle Zahnräder sind immer im Eingriff. Die Räder z1, z3, z5 drehen lose auf der Antriebswelle (Losräder). Eine elektrisch oder mechanisch betätigte Kupplung (K1, K2, K3) verbindet genau ein Losrad mit der Welle. Nur dieses Paar überträgt das Drehmoment, die anderen laufen leer mit. Ob man im Lauf schalten kann, hängt von der Kupplung ab (siehe «Im Lauf schalten?»).'),
+  f('mt-schalt-lauf', 'Schaltbare Getriebe', 'merksatz', 'Im Lauf schalten?',
+    'Reibschlüssige Kupplungen (z. B. Lamellenkupplungen) rutschen beim Schalten kurz und gleichen die Drehzahlen an. Damit schaltet man auch unter Last. Zahnkupplungen sind formschlüssig: nur im Stillstand schalten, gleich wie Schieberäder. Autogetriebe haben Zahnkupplungen mit Sperrsynchronisierung. Sie bringt Rad und Schaltmuffe zuerst auf gleiche Drehzahl, vorher lässt sich der Gang nicht einlegen. Darum geht es dort auch während der Fahrt.'),
+  f('mt-stufenlos-was', 'Stufenlose Getriebe', 'merksatz', 'So wird stufenlos verstellt',
+    'Die Antriebsdrehzahl bleibt gleich. Verstellt wird der wirksame Durchmesser, also die Stelle, wo Riemen oder Reibring auf der kegeligen Scheibe laufen. So ist jede Drehzahl zwischen kleinster und grösster einstellbar. Beispiel: n_1 = 1450 /min, d_1 = 80 mm, d_2 = 200 mm gibt n_2 = 580 /min.',
+    { formel: 'n_2 = n_1 · d_1 : d_2;  i = d_2 : d_1' }),
+  f('mt-stufenlos-reibrad', 'Stufenlose Getriebe', 'bild', 'Reibrad-Getriebe',
+    'Der Motor trägt eine kegelige Antriebsscheibe. Sie drückt gegen einen Reibring am Abtrieb. Wird der Motor radial verschoben, ändert sich d_1, d_2 bleibt fest. Die Kraft geht über Reibung (Kraftschluss). Bei Überlast rutscht der Ring durch.', { bild: 'reibrad' }),
+  f('mt-stufenlos-breitkeil', 'Stufenlose Getriebe', 'bild', 'Breitkeilriemen-Getriebe',
+    'Zwei Kegelscheibenpaare mit verstellbarem Scheibenabstand. Scheiben eng: Der Riemen läuft weit aussen. Scheiben weit: Er läuft innen. Antrieb und Abtrieb ändern sich gegenläufig, weil der Riemen gleich lang bleibt. Eine Feder spannt ihn. Übersetzt ins Langsame und ins Schnelle. Breite Riemen erlauben grosse Verstellwege, laufen ruhig und trocken.', { bild: 'breitkeil' }),
+  f('mt-haupt-kennlinie', 'Hauptspindel-Antrieb', 'formel', 'Leistung und Drehmoment über der Drehzahl',
+    'Bis zur Eckdrehzahl steigt die Leistung gleichmässig, das Drehmoment ist konstant. Darüber bleibt die Leistung gleich und das Drehmoment sinkt. Beispiel 25 kW: 500 /min → 477 N·m, 2000 /min → 119 N·m, 4000 /min → 59,7 N·m. Ein Zahnriemen mit i = 2,5 teilt die Drehzahl durch 2,5 und macht das Drehmoment 2,5-mal so gross.',
+    { formel: 'M = P : (2 · π · n);  n_S = n_M : i;  M_S = M_M · i', bild: 'kennlinie-spindel' }),
+  f('mt-getriebemotor', 'Übersetzung und Getriebe', 'merksatz', 'Getriebemotor: höchstens etwa i = 6 pro Stufe',
+    'Motor und Getriebe sind zusammengebaut. Pro Stirnradstufe ist nur etwa i = 6 möglich, sonst hat das Ritzel zu wenig Zähne und eine ungünstige Zahnform. Für mehr Übersetzung nimmt man mehr Stufen: zwei Stufen mit je i = 4 geben i = 16. Einsatz: Förderbänder, Walzgerüste, Druckmaschinen.',
+    { formel: 'i_ges = i_1 · i_2 · …' }),
   s('mt-schalt-achsabstand', 'Schaltbare Getriebe', 'formel', 'Gleicher Achsabstand in allen Stufen',
     'Die beiden Wellen haben einen festen Abstand. Bei gleichem Modul muss darum jedes Radpaar die gleiche Zähnesumme haben. Beispiel: 18 + 72 = 36 + 54 = 54 + 36 = 90.',
     { formel: 'z_1 + z_2 = z_3 + z_4 = z_5 + z_6;  a = m · (z_1 + z_2) : 2' }),

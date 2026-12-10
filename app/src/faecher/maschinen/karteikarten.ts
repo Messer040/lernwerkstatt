@@ -5,6 +5,7 @@ import type { Begriff } from '../../core/types';
 import { reihe, schema } from './uebersetzung/bilder';
 import { getriebe } from './getriebearten/bilder';
 import { kupplung } from './getriebearten/schaltgetriebe';
+import { breitkeil, reibrad } from './getriebearten/stufenlos';
 import { zahn } from './zahnrad/bilder';
 import { szene, lastfall, kerben, querschnitte } from './wellen/bilder';
 import { lagerSchnitt, anordnung, festLosLagerung } from './lagerarten/bilder';
@@ -99,6 +100,15 @@ export const BEGRIFFE_MASCHINEN: Record<string, Begriff[]> = {
     q('Welches Getriebe hat einen elastischen Zahnring und erreicht spielfrei sehr grosse Übersetzungen?', 'Wellgetriebe',
       'Ein Wellengenerator verformt den elastischen Flexspline. Der Circular Spline hat 2 Zähne mehr.',
       { bsp: 'Roboterarme, Gelenke von Industrierobotern.' }),
+    q('Welches stufenlose Getriebe verstellt den Abstand von zwei Kegelscheibenpaaren?', 'Breitkeilriemen-Getriebe',
+      'Je enger die Scheiben, desto weiter aussen läuft der Riemen. So ändern sich die wirksamen Durchmesser.',
+      { merk: 'Antrieb klein, Abtrieb gross = ins Langsame.', falle: 'Es zählt der wirksame Durchmesser, nicht der Aussendurchmesser der Scheibe.', bild: () => breitkeil(80, 190) }),
+    q('Bei welchem stufenlosen Getriebe wird der Motor mit einer kegeligen Scheibe gegenüber einem Reibring verschoben?', 'Reibrad-Getriebe',
+      'Der wirksame Durchmesser der Antriebsscheibe ändert sich, der Reibring bleibt gleich gross.',
+      { merk: 'Kraftschluss: Bei Überlast rutscht es.', bild: () => reibrad(120, 180) }),
+    q('Was sorgt im Autogetriebe dafür, dass Zahnrad und Schaltmuffe vor dem Schalten gleich schnell drehen?', 'Sperrsynchronisierung',
+      'Sie gleicht die Drehzahlen an. Vorher lässt sich die Schaltmuffe nicht verschieben.',
+      { falle: 'Nicht mit der Fahrzeugkupplung verwechseln. Diese trennt den Motor vom Getriebe.' }),
   ],
 
   wellen: [

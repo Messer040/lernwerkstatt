@@ -10,13 +10,13 @@ import { eq, l, v } from '../../../core/text';
 import { ART, ARTEN, type Art } from './bilder';
 
 /** Mischt Optionen; gibt Reihenfolge zurück, damit asks() bei jedem Aufruf gleich bleibt. */
-const mische = (n: number) => {
+export const mische = (n: number) => {
   const r = [...Array(n).keys()];
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
   return r;
 };
 /** Auswahl aus Optionen (Index 0 = richtig) in gemischter Reihenfolge. */
-const wahl = (k: string, ord: number[], opts: string[], why: (string | undefined)[]) => ({
+export const wahl = (k: string, ord: number[], opts: string[], why: (string | undefined)[]) => ({
   kind: 'choice' as const, k,
   opts: ord.map((i) => opts[i]),
   a: ord.indexOf(0),
@@ -287,7 +287,7 @@ export const SCHALT: Task[] = [
     title: 'Schieberad oder Kupplung?',
     gen: () => ({ ord: [mische(2), mische(2), mische(2), mische(2)] }),
     draw: () => kupplung(2),
-    text: () => 'Ordne jede Aussage dem richtigen Getriebe zu.',
+    text: () => 'Ordne jede Aussage dem richtigen Getriebe zu. Das Kupplungs-Getriebe hat Lamellenkupplungen.',
     asks: (p) => {
       const SR = 'Schieberad-Getriebe', KG = 'Kupplungs-Getriebe';
       const z = (k: string, o: number[], richtig: string, falsch: string, w: string) => wahl(k, o, [richtig, falsch], [undefined, w]);
@@ -295,7 +295,7 @@ export const SCHALT: Task[] = [
         z('a) Alle Räder sind immer im Eingriff.', p.ord[0], KG, SR, 'Beim Schieberad-Getriebe greift immer nur ein Paar.'),
         z('b) Räder werden axial verschoben.', p.ord[1], SR, KG, 'Beim Kupplungs-Getriebe bleiben die Räder an ihrem Platz.'),
         z('c) Räder drehen lose auf der Welle.', p.ord[2], KG, SR, 'Der Schiebeblock dreht mit der Welle (Keilwelle).'),
-        z('d) Meist nur im Stillstand schaltbar.', p.ord[3], SR, KG, 'Kupplungen kann man auch während des Laufs schalten.'),
+        z('d) Meist nur im Stillstand schaltbar.', p.ord[3], SR, KG, 'Lamellenkupplungen sind reibschlüssig. Damit schaltet man auch im Lauf und unter Last.'),
       ];
     },
     tipps: () => ['Schieberad: Es wird geschoben.', 'Kupplung: Es wird gekuppelt, die Räder bleiben im Eingriff.', 'Zähne, die sich drehen, kann man schlecht ineinander schieben.'],

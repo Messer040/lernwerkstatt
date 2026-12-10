@@ -18,7 +18,7 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | A5 | Gewinde und Schrauben darstellen, Federn, Keilwellen (S. 121, 126) | `faecher/zeichnung/gewinde` | erledigt 04.12. (Sicherungsringe von S. 126 bei A4) |
 | A6 | Klebe-, Falz-, Druckfügeverbindungen (S. 130), als Nachschlagen | `faecher/zeichnung/wissen.ts` | erledigt 04.12. |
 | A7 | Übung «Konturpunkt berechnen» (Fase/Radius, X/Y), aus VERBESSERUNGEN | `faecher/zeichnung/bemassung` | erledigt 04.12. |
-| A8 | Getriebearten ergänzen: stufenlose Getriebe, Hauptspindel-Kennlinie, Kupplungsarten (Buchseiten 10.12.) | `faecher/maschinen/getriebearten` | in Arbeit (10.12., abends) |
+| A8 | Getriebearten ergänzen: stufenlose Getriebe, Hauptspindel-Kennlinie, Kupplungsarten (Buchseiten 10.12.) | `faecher/maschinen/getriebearten` | erledigt 10.12. (g36–g47) |
 
 ## Spur B: Optik (Handy)
 | Nr. | Punkt | Status |

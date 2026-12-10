@@ -8,8 +8,8 @@ import { flussBand, radSchnitt } from '../../../core/draw/getriebe';
 type S = SVGSVGElement;
 export type Stufe3 = 1 | 2 | 3;
 
-const YA = 150; // Antriebswelle
-const YB = 280; // Abtriebswelle
+const YA = 175; // Antriebswelle
+const YB = 305; // Abtriebswelle
 const AB = YB - YA; // Achsabstand im Bild
 const XS = [200, 330, 460]; // Lage der Räder auf der Abtriebswelle
 const BLOCK = [0, 45, 90]; // Abstand der Räder im Schiebeblock
@@ -33,17 +33,17 @@ function welle(s: S, x1: number, x2: number, y: number) {
 }
 
 function rahmen(s: S, titel: string) {
-  s.append(el('rect', { x: 120, y: 18, width: 470, height: 402, rx: 14, fill: 'none', stroke: '#9aa5b1', 'stroke-width': 3 }));
+  s.append(el('rect', { x: 120, y: 18, width: 470, height: 427, rx: 14, fill: 'none', stroke: '#9aa5b1', 'stroke-width': 3 }));
   // Motor links
   rect(s, 18, YA - 30, 84, 60, '#cfe3c8', '#4c7a3f', 1.5);
   for (let x = 26; x < 98; x += 8) s.append(el('line', { x1: x, y1: YA - 26, x2: x, y2: YA + 26, stroke: '#4c7a3f', 'stroke-width': 0.8 }));
-  txt(s, 60, YA + 48, 'Motor', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, 610, YB - 20, 'Abtrieb', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 20, 440, titel, { 'font-size': 16, fill: C.GRAU }); // links beginnen, lange Titel passen sonst nicht ins Blatt
+  txt(s, 60, YA + 48, 'Motor', { 'font-size': 21, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 610, YB - 20, 'Abtrieb', { 'font-size': 21, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 20, 466, titel, { 'font-size': 21, fill: C.GRAU }); // links beginnen, lange Titel passen sonst nicht ins Blatt
 }
 
 function zLabel(s: S, n: number, x: number, y: number) {
-  txt(s, x, y, 'z' + SUB[n - 1], { 'font-size': 15, 'text-anchor': 'middle', 'font-style': 'italic' });
+  txt(s, x, y, 'z' + SUB[n - 1], { 'font-size': 21, 'text-anchor': 'middle', 'font-style': 'italic' });
 }
 
 function kraftfluss(s: S, xRad: number, xEin = 104) {
@@ -58,10 +58,10 @@ const radien = (zs: [number, number][]) => zs.map(([a, b]) => [AB * a / (a + b),
  * stufe = welches Radpaar im Eingriff ist. fluss: Kraftfluss zeigen. zahlen: Zähnezahlen statt nur z1…z6 anschreiben.
  */
 export function schieberad(stufe: Stufe3, o: { zs?: [number, number][]; fluss?: boolean; zahlen?: boolean; titel?: string } = {}): S {
-  const s = blatt(450, o.titel ?? 'Schieberad-Getriebe');
+  const s = blatt(475, o.titel ?? 'Schieberad-Getriebe');
   const zs = o.zs ?? Z_STANDARD;
   const R = radien(zs);
-  rahmen(s, 'Schieberad-Getriebe: Räderblock wird axial verschoben');
+  rahmen(s, 'Räderblock wird axial verschoben');
   welle(s, 100, 560, YA);
   welle(s, 150, 610, YB);
   // Keilwelle andeuten (Block kann gleiten)
@@ -73,16 +73,16 @@ export function schieberad(stufe: Stufe3, o: { zs?: [number, number][]; fluss?: 
   XS.forEach((x, i) => {
     rad(s, x, YB, R[i][1]);
     zLabel(s, 2 * i + 2, x, YB + R[i][1] + 26);
-    if (o.zahlen) txt(s, x + 16, YB + R[i][1] - 4, String(zs[i][1]), { 'font-size': 16, fill: C.GRAU });
+    if (o.zahlen) txt(s, x + 16, YB + R[i][1] - 4, String(zs[i][1]), { 'font-size': 21, fill: C.GRAU });
   });
   // Räder im Block
   BLOCK.forEach((d, i) => {
     rad(s, B + d, YA, R[i][0]);
     zLabel(s, 2 * i + 1, B + d, YA - R[i][0] - 14);
   });
-  if (o.zahlen) BLOCK.forEach((d, i) => txt(s, B + d - 14, YA - R[i][0] + 12, String(zs[i][0]), { 'font-size': 16, fill: C.GRAU, 'text-anchor': 'end' }));
+  if (o.zahlen) BLOCK.forEach((d, i) => txt(s, B + d, YA - R[i][0] - 35, String(zs[i][0]), { 'font-size': 21, fill: C.GRAU, 'text-anchor': 'middle' }));
   // Schaltgabel und Schaltweg
-  const xm = B + BLOCK[2] + 17;
+  const xm = B + BLOCK[2] + 22;
   s.append(el('line', { x1: xm, y1: YA - 22, x2: xm, y2: 34, stroke: C.INK, 'stroke-width': 2 }));
   s.append(el('circle', { cx: xm, cy: 34, r: 6, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
   [-1, 1].forEach((r) => s.append(el('line', { x1: xm + r * 8, y1: 34, x2: xm + r * 70, y2: 34, stroke: C.L, 'stroke-width': 4, 'marker-end': ref(s, 'L') })));
@@ -95,10 +95,10 @@ export function schieberad(stufe: Stufe3, o: { zs?: [number, number][]; fluss?: 
  * Die geschlossene Kupplung (K1, K2 oder K3) verbindet ihr Rad mit der Welle.
  */
 export function kupplung(zu: Stufe3 | null, o: { zs?: [number, number][]; fluss?: boolean; titel?: string } = {}): S {
-  const s = blatt(450, o.titel ?? 'Kupplungs-Getriebe');
+  const s = blatt(475, o.titel ?? 'Kupplungs-Getriebe');
   const zs = o.zs ?? Z_STANDARD;
   const R = radien(zs);
-  rahmen(s, 'Kupplungs-Getriebe: alle Räder immer im Eingriff · ' + (zu ? `geschlossen: K${zu}` : 'alle Kupplungen offen'));
+  rahmen(s, 'Alle Räder im Eingriff · ' + (zu ? `K${zu} geschlossen` : 'alle Kupplungen offen'));
   welle(s, 100, 560, YA);
   welle(s, 150, 610, YB);
   XS.forEach((x, i) => {
@@ -116,7 +116,7 @@ export function kupplung(zu: Stufe3 | null, o: { zs?: [number, number][]; fluss?
     const spalt = offen ? 9 : 0;
     rect(s, xr - 16 - spalt, YA - 26, 8, 52, KUPPL, KUPPL_R);
     rect(s, xr - 26 - spalt, YA - 12, 10, 24, '#9fb8d4', C.STAHLRAND);
-    txt(s, xr - 14, YA + 46, 'K' + k, { 'font-size': 14, 'text-anchor': 'middle', 'font-weight': 600, fill: offen ? C.GRAU : KUPPL_R });
+    txt(s, xr - 14, YA + 46, 'K' + k, { 'font-size': 21, 'text-anchor': 'middle', 'font-weight': 600, fill: offen ? C.GRAU : KUPPL_R });
   });
   if (zu && o.fluss !== false) kraftfluss(s, XS[zu - 1]);
   return s;

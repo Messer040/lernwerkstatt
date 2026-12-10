@@ -402,6 +402,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     g31: ['z_H = z_S + 2 · z_P', 'i = z_H : z_S', 'n_H = n_S : i'],
     g34: ['n_K = n₁ · z_1 : z_2', 'n₂ + n₃ = 2 · n_K'],
     g35: ['n₂ + n₃ = 2 · n_K'],
+    g37: ['n_2 = n_1 · d_1 : d_2'],
+    g38: ['n_2 = n_1 · d_1 : d_2'],
+    g39: ['d_1 = n_2 · d_2 : n_1', 'i = n_1 : n_2'],
+    g42: ['i = z_2 : z_1', 'n_2 = n_1 : i', 'P_2 = P_1 · η', 'M_2 = P_2 : (2 · π · n_2)'],
+    g45: ['M = P : (2 · π · n)'],
+    g46: ['n_S = n_M : i', 'M_M = P : (2 · π · n_M)', 'M_S = M_M · i'],
+    g47: ['i_ges = i_1 · i_2 · i_3', 'n_2 = n_1 : i_ges'],
   },
   'maschinen/uebersetzung': {
     u32: ['i = z₂ : z₁', 'n₂ = n₁ : i'],
