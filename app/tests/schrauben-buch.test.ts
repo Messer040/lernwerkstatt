@@ -1,0 +1,123 @@
+// Buchbeispiele «Schraubenverbindungen» (P35): Rechenbuch Metall S. 183–186, 289; Fachkunde S. 428–437; Tabellenbuch S. 214, 230–231.
+import { describe, expect, it } from 'vitest';
+import {
+  DH, DW, FV_HAND, REGEL, TAB, auflage, dK, fbKupplung, fvAusMA, fvErf, gewindeFuerFV, gewindeFuerS, klassenRB, kupplungM,
+  maAusFV, maVDI, pZul, re, reMin, reibwinkel, rm, sAusD, schiefeEbene, sigmaV, steigungswinkel, TB_GEWINDE,
+} from '../src/faecher/maschinen/schrauben/rechnen';
+import { AUFGABEN } from '../src/faecher/maschinen/schrauben/aufgaben';
+import type { NumAsk } from '../src/core/types';
+
+const nah = (a: number, b: number, rel = 0.005) => expect(Math.abs(a - b) / Math.abs(b)).toBeLessThan(rel);
+
+describe('Rechenbuch Metall S. 183–186', () => {
+  it('S. 183, 1. Beispiel: 6.8 → 480, 8.8 → 640 N/mm²', () => {
+    expect(re('6.8')).toBe(480);
+    expect(re('8.8')).toBe(640);
+    expect(rm('8.8')).toBe(800);
+  });
+  it('S. 183, 2. Beispiel: M6 – 6.8 reicht nicht (525 > 480)', () => {
+    expect(reMin(sigmaV(6))).toBe(525);
+    expect(re('6.8')).toBeLessThan(reMin(sigmaV(6)));
+    expect(klassenRB(6)).toEqual(['8.8']);
+  });
+  it('S. 184, Beispiel Schneckenwelle: 1875 N, 300, 120, 15,6 mm² → M6', () => {
+    const FB = 7500 / 4, sz = re('5.6') / 2.5, S = FB / sz;
+    expect(FB).toBe(1875);
+    expect(sz).toBe(120);
+    nah(S, 15.6, 0.01);
+    expect(gewindeFuerS(S)).toBe(6);
+  });
+  it('S. 185, Beispiel Scheibenkupplung: A = 69,2 mm², p ≈ 248,6, p_zul 402, M = 825,6 N·m', () => {
+    const t = TAB[8]['8.8'];
+    expect(t.MA).toBe(23.1);
+    expect(t.FV).toBe(17200);
+    const A = auflage(DW.zylinder[8], DH.mittel[8]);
+    nah(A, 69.2, 0.002);
+    nah(t.FV / A, 248.6, 0.003);
+    nah(pZul(335), 402);
+    nah(kupplungM(6, t.FV, 0.2, 1.5, 0.06), 825.6);
+  });
+  it('S. 186 Nr. 1 Druckzylinder: F_B = 39 270 N → M16', () => {
+    const F = 0.8 * Math.PI / 4 * 500 ** 2, FB = 1.5 * F / 6;
+    nah(FB, 39270);
+    expect(gewindeFuerS(FB / 256, TB_GEWINDE)).toBe(16);
+  });
+  it('S. 186 Nr. 3 Flachstäbe: 16 000 N je Schraube → M8, p über p_zul von S235JR', () => {
+    const Fs = fvErf(3200, 2, 0.2) / 2;
+    expect(Fs).toBeCloseTo(16000, 6);
+    expect(gewindeFuerFV(Fs, '8.8')).toBe(8);
+    const p = TAB[8]['8.8'].FV / auflage(DW.sechskant[8], DH.mittel[8]);
+    nah(p, 408.8);
+    expect(p).toBeGreaterThan(pZul(235));
+  });
+  it('S. 289 Nr. 1: σ_z = 470 N/mm², p = 342 N/mm² (d_h = 8,4)', () => {
+    nah(17200 / REGEL[8].S, 469.9);
+    nah(17200 / auflage(DW.sechskant[8], 8.4), 342.2);
+  });
+});
+
+describe('Fachkunde Metall S. 428–437', () => {
+  it('S. 428 Tr20x4: F_H 507 N, F_N 7983 N, F_R 798 N, selbsthemmend', () => {
+    const e = schiefeEbene(8000, 3.64, 0.1);
+    nah(e.FH, 507, 0.003);
+    nah(e.FN, 7983, 0.001);
+    nah(e.FR, 798, 0.002);
+    expect(e.haelt).toBe(true);
+  });
+  it('S. 433 Blindflansch: σ_zul 600, F = 48 000 N, A_s = 80 mm² → M12', () => {
+    expect(re('10.9') / 1.5).toBe(600);
+    expect(gewindeFuerS(48000 / 600, TB_GEWINDE)).toBe(12);
+  });
+  it('S. 436: M10 – 8.8, ℓ = 200 mm → 230 N; Rohr 500 mm → 2,5-fach', () => {
+    nah(TAB[10]['8.8'].MA / 0.2, 230);
+  });
+  it('S. 437: F_V = 21 722 N; M_A = 212 N·m; Nr. 9: 29,8 N·m; Nr. 8: ν = 1,54', () => {
+    nah(fvAusMA(55000, 1.75, 0.11), 21722, 0.0005);
+    nah(maAusFV(100000, 2, 0.15) / 1000, 212.2, 0.001);
+    nah(maAusFV(15000, 1.5, 0.12) / 1000, 29.84, 0.001);
+    nah(re('12.9') / (110000 / 157), 1.54, 0.003);
+  });
+});
+
+describe('Tabellenbuch Metall S. 214, 230–231', () => {
+  it('S. 214: S aus d_2 und d_3 passt zur Tabelle', () => {
+    for (const d of TB_GEWINDE) nah(sAusD(REGEL[d].d2, REGEL[d].d3), REGEL[d].S, 0.01);
+  });
+  it('S. 230 Kupplung: F_B 1600 N, F_V erf 16 000 N → M10', () => {
+    const FB = fbKupplung(256, 4, 0.08);
+    nah(FB, 1600);
+    nah(fvErf(FB, 2, 0.2), 16000);
+    expect(FV_HAND[10]).toBe(16000);
+  });
+  it('S. 230 axial: 1875 N, 8.8 → S = 7,32 mm² → M4', () => {
+    nah(1875 / (640 / 2.5), 7.32, 0.002);
+    expect(gewindeFuerS(7.32, TB_GEWINDE)).toBe(4);
+  });
+  it('S. 230 Erfahrungswerte passen zu σ_v · S (± 3 %)', () => {
+    for (const [d, F] of Object.entries(FV_HAND)) nah(sigmaV(Number(d) as 4) * REGEL[Number(d) as 4].S, F!, 0.03);
+  });
+  it('S. 231 VDI-Beispiel: M12, 50 kN, μ 0,16 → M_A = 127,1 N·m', () => {
+    const g = REGEL[12];
+    const ph = steigungswinkel(g.P, g.d2), rh = reibwinkel(0.16);
+    nah(ph, 2.9, 0.02);
+    nah(rh, 10.5, 0.005);
+    nah(maVDI(50000, g.d2, ph, rh, 0.16, dK(12)) / 1000, 127.1, 0.003);
+  });
+});
+
+describe('Erster Aufruf zeigt Buchwerte', () => {
+  const erst = (id: string) => {
+    const t = AUFGABEN.find((x) => x.id === id)!;
+    return t.asks(t.gen()).filter((a) => !('kind' in a) || a.kind === 'num') as NumAsk[];
+  };
+  it('sv7, sv8, sv9, sv16, sv17, sv23, sv24, sv26', () => {
+    expect(erst('sv7')[0].v).toBe(1875);
+    nah(erst('sv8')[0].v, 39270);
+    nah(erst('sv9')[2].v, 80);
+    nah(erst('sv16')[0].v, 21722, 0.0005);
+    nah(erst('sv17')[0].v, 212.2, 0.001);
+    nah(erst('sv23')[4].v, 825.6);
+    nah(erst('sv24')[0].v, 16000);
+    nah(erst('sv26')[1].v, 16000);
+  });
+});
