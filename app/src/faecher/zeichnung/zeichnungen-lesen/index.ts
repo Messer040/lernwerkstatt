@@ -1,5 +1,5 @@
 import type { Kapitel } from '../../../core/types';
-import { ANGABEN_TASKS, VORRICHTUNG_TASKS, WELLE_TASKS } from './aufgaben';
+import { ANGABEN_TASKS, BLECH_TASKS, HEBEL_TASKS, VORRICHTUNG_TASKS, WELLE_TASKS } from './aufgaben';
 import { einzelheitX, schriftfeld, welleAnsicht } from './bilder';
 
 // Kapitel «Zeichnungen lesen» (Paket P37) nach Normen-Auszug Kap. 8 «Zeichnungsbeispiele» (S. 468–516).
@@ -20,6 +20,8 @@ export const zeichnungenLesen: Kapitel = {
   karten: [
     { id: 'welle', title: 'Einzelteilzeichnung: Welle', ziel: 'Du liest Durchmesser, Toleranzklassen, Oberflächen, Bezüge, Freistich, Zentrierbohrung und Passfedernut einer Wellenzeichnung.' },
     { id: 'vorrichtung', title: 'Gruppenzeichnung: Bohrvorrichtung', ziel: 'Du benennst die Teile einer Gruppenzeichnung, kennst Schnittregeln und Stückliste und rechnest die Passungen der Bohrbuchse.' },
+    { id: 'schwenkhebel', title: 'Explosionsdarstellung und Rohteil: Schwenkhebel', ziel: 'Du liest eine Explosionsdarstellung, leitest die Montagereihenfolge ab und unterscheidest Rohteil- und Fertigteilzeichnung.' },
+    { id: 'blech', title: 'Blechteil: Hebel und Abwicklung', ziel: 'Du liest ein gebogenes Blechteil mit Abwicklung, die Angabe zum thermischen Schnitt und rechnest die gestreckte Länge.' },
     { id: 'angaben', title: 'Schriftfeld und allgemeine Angaben', ziel: 'Du liest Schriftfeld, Massstab, Änderungen, Allgemeintoleranz, allgemeine Oberfläche und Kantenangaben.' },
   ],
   begriffe: [
@@ -38,5 +40,5 @@ export const zeichnungenLesen: Kapitel = {
     falle: 'Eigene Angaben gehen immer vor die Sammelangabe beim Schriftfeld. Und: Die Masszahl ist immer das wirkliche Mass.',
     test: 'Zuerst Schriftfeld lesen (Teil, Werkstoff, Massstab), dann Ansichten, dann Masse und Toleranzen.',
   },
-  aufgaben: [...WELLE_TASKS, ...ANGABEN_TASKS, ...VORRICHTUNG_TASKS],
+  aufgaben: [...WELLE_TASKS, ...ANGABEN_TASKS, ...VORRICHTUNG_TASKS, ...HEBEL_TASKS, ...BLECH_TASKS],
 };

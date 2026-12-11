@@ -6,6 +6,7 @@ import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 import { mm, um } from '../passungen/aufgaben';
 import * as B from './bilder';
+import * as H from './bilder-hebel';
 import * as D from './daten';
 
 const reihen = (n = 6) => [...Array(n)].map(() => mische(5));
@@ -341,7 +342,7 @@ const za4 = task({
       ['Die Zeichnung gilt nur für Teile aus Stahl.', 'Der Werkstoff steht im Schriftfeld.'],
       ['Die Zeichnung gilt nur mit Allgemeintoleranz.', 'Allgemeintoleranzen sind ein eigener Eintrag (ISO 2768).'],
     ]),
-    wahl('b) Wie wird ⌀30 k6 nach ISO 14405 geprüft?', p.o[1], 'als Zweipunktmass (LP)', [['als Hüllmass (E)', 'Die Hülle gilt nur mit dem Zeichen Ⓔ.'], ['als Pferchmass (GX)', 'GX müsste man extra angeben.'], ['als Umfangsmass (CC)', 'CC müsste man extra angeben.']]),
+    wahl('b) Wie wird ⌀30 k6 nach ISO 14405 geprüft?', p.o[1], 'als Zweipunktmass (LP)', [['als Hüllbedingung (E)', 'Die Hüllbedingung gilt nur mit dem Zeichen Ⓔ hinter dem Mass.'], ['als Pferchmass (GX)', 'GX müsste man hinter dem Mass angeben.'], ['als Umfangsmass (CC)', 'CC müsste man hinter dem Mass angeben.']]),
   ],
   tipps: () => ['Der Eintrag unterscheidet neue Zeichnungen von alten.', 'Ohne Zusatz gilt für lineare Grössenmasse das Zweipunktmass.'],
   loesung: () => ['a) Es gelten die Regeln von ISO 8015 und damit alle ISO-GPS-Normen. Der Eintrag zeigt: neue Zeichnung (NA S. 468).', 'b) Für lineare Grössenmasse gilt standardmässig das Zweipunktmass LP (ISO 14405-1, NA S. 470).'],
@@ -525,3 +526,177 @@ const zv7 = task({
 });
 
 export const VORRICHTUNG_TASKS: Task[] = [zv1, zv2, zv3, zv4, zv5, zv6, zv7];
+
+// ================================================================= Karte «schwenkhebel»: Explosionsdarstellung, Roh- und Fertigteil
+
+const H_WARUM: Record<H.HPos, string> = {
+  griff: 'Die Kugel oben auf dem Hebel ist der Ballengriff.',
+  hebel: 'Der lange, senkrechte Arm mit Nabe ist der Hebel.',
+  welle: 'Der abgesetzte Bolzen mit Nut rechts ist die Schwenkwelle.',
+  gehaeuse: 'Der grosse Block mit verdeckter Bohrung und Fuss ist das Gehäuse.',
+  buchse: 'Die kurze Hülse mit Bund ist die Gleitlagerbuchse.',
+  feder: 'Die Zickzacklinie ist die Druckfeder.',
+  scheibe: 'Die dünne, helle Scheibe vor dem Ring ist die Scheibe.',
+  ring: 'Der schwarze Ring mit Auge ganz aussen ist der Sicherungsring.',
+};
+
+const zh1 = task({
+  id: 'zh1', karte: 'schwenkhebel', stufe: 1, familie: 'bild', src: 'nach NA S. 502 (Schwenkhebel komplett)',
+  title: 'Teile in der Explosionsdarstellung',
+  gen: () => ({ n: ziehe(H.HPOS, 4), o: reihen() }),
+  draw: (p) => H.schwenkhebel({ nummern: p.n }),
+  text: () => 'Der Schwenkhebel ist in Explosionsdarstellung gezeichnet. Benenne die Teile 1 bis 4.',
+  asks: (p) => (p.n as H.HPos[]).map((v, i) => wahl(`Teil ${i + 1}`, p.o[i], H.HPOS_NAME[v], ziehe(H.HPOS.filter((x) => x !== v), 3).map((x) => [H.HPOS_NAME[x], H_WARUM[v]] as [string, string]))),
+  tipps: () => ['Alle Teile liegen auf derselben Montageachse (Strich-Punkt).', 'Von links nach rechts: so werden sie nacheinander zusammengesteckt.'],
+  loesung: (p) => (p.n as H.HPos[]).map((v, i) => `${i + 1}: ${H.HPOS_NAME[v]}. ${H_WARUM[v]}`),
+  loesungsbild: () => H.schwenkhebel({ nummern: H.HPOS }),
+});
+
+const zh2 = task({
+  id: 'zh2', karte: 'schwenkhebel', stufe: 1, familie: 'begruenden', src: 'NA S. 474',
+  title: 'Wozu eine Explosionsdarstellung?',
+  gen: () => ({ o: reihen() }),
+  draw: () => H.schwenkhebel(),
+  text: () => 'Die Zeichnung zeigt alle Teile auseinandergezogen auf einer Achse.',
+  asks: (p) => [
+    wahl('a) Wie heisst diese Darstellung?', p.o[0], 'Explosionsdarstellung', [['Abwicklung', 'Eine Abwicklung zeigt ein Blechteil flach ausgebreitet.'], ['Einzelteilzeichnung', 'Eine Einzelteilzeichnung zeigt nur ein Teil.'], ['Teilschnitt', 'Ein Teilschnitt zeigt einen kleinen Bereich geschnitten.']]),
+    wahl('b) Wofür braucht man sie vor allem?', p.o[1], 'Montageanleitung und Ersatzteilkatalog', [
+      ['Fertigung und Prüfung der Einzelteile', 'Dafür fehlen Masse und Toleranzen. Das leistet die Einzelteilzeichnung.'],
+      ['Festigkeitsrechnung und Werkstoffwahl', 'Die Darstellung zeigt nur, wie die Teile zusammengehören.'],
+      ['Bestellung von Rohmaterial und Halbzeug', 'Dafür braucht es die Stückliste mit Abmessungen.'],
+    ]),
+  ],
+  tipps: () => ['Ohne Masse kann man nichts fertigen. Was kann man trotzdem damit machen?', 'NA S. 474: Montagezeichnungen, Ersatzteilkataloge, Präsentationen, Betriebs- und Wartungsanleitungen.'],
+  loesung: () => ['a) Explosionsdarstellung (meist räumlich, hier vereinfacht in einer Ebene).', 'b) Für Montage, Ersatzteilkatalog, Präsentation sowie Betriebs- und Wartungsanleitung (NA S. 474).'],
+});
+
+const zh3 = task({
+  id: 'zh3', karte: 'schwenkhebel', stufe: 2, familie: 'kette',
+  title: 'Montagereihenfolge aus der Explosionsdarstellung',
+  gen: () => ({ o: reihen() }),
+  draw: () => H.schwenkhebel({ nummern: H.HPOS }),
+  text: () => 'Die Welle (3) wird von links durch das Gehäuse (4) gesteckt. Rechts kommen die Teile 5 bis 8 dazu.',
+  asks: (p) => [
+    wahl('a) Welches Teil kommt zuletzt auf die Welle?', p.o[0], 'Sicherungsring', [['Scheibe', 'Die Scheibe liegt unter dem Ring. Sie kommt davor.'], ['Druckfeder', 'Die Feder kommt vor Scheibe und Ring.'], ['Gleitlagerbuchse', 'Die Buchse sitzt im Gehäuse, sie kommt früh.']]),
+    wahl('b) Wozu dient die Scheibe (7)?', p.o[1], 'Die Feder stützt sich flach am Ring ab.', [['Die Feder stützt sich schräg an der Nut ab.', 'Die Scheibe gibt eine flache Auflage, keine schräge.'], ['Die Welle dreht sich leichter im Gehäuse.', 'Das macht die Gleitlagerbuchse.'], ['Der Hebel sitzt fester auf der Welle.', 'Der Hebel sitzt auf der anderen Seite.']]),
+  ],
+  tipps: () => ['Was hält alle Teile auf der Welle?', 'Ein Sicherungsring ist dünn. Eine Feder würde direkt auf ihm verrutschen.'],
+  loesung: () => ['a) Der Sicherungsring in der Nut der Welle hält alles zusammen. Er kommt zuletzt.', 'b) Die Scheibe verteilt die Federkraft und gibt eine ebene Auflage am Sicherungsring.'],
+});
+
+const zh4 = task({
+  id: 'zh4', karte: 'schwenkhebel', stufe: 2, familie: 'begruenden', src: 'NA S. 474',
+  title: 'Gehäuse roh und bearbeitet',
+  gen: () => ({ o: reihen() }),
+  draw: () => H.gehaeuse('roh'),
+  loesungsbild: () => H.gehaeuse('fertig'),
+  text: () => 'Vom Gehäuse gibt es zwei Zeichnungen: «Gehäuse roh» (Gussteil) und «Gehäuse bearbeitet».',
+  asks: (p) => [
+    wahl('a) Warum zwei Zeichnungen für dasselbe Teil?', p.o[0], 'Jede zeigt einen anderen Fabrikationszustand.', [['Jede zeigt einen anderen Massstab.', 'Der Massstab allein ist kein Grund für eine eigene Zeichnung.'], ['Jede zeigt einen anderen Werkstoff.', 'Das Gussteil und das Fertigteil sind derselbe Werkstoff.'], ['Jede zeigt eine andere Projektionsmethode.', 'Die Methode ist in einer Firma immer dieselbe.']]),
+    wahl('b) Was gehört typisch in die Rohteilzeichnung?', p.o[1], 'Formschrägen, Gussradien und Bearbeitungszugaben', [
+      ['Passungen, Oberflächen Ra 0,8 und Gewinde', 'Das sind Angaben für die Bearbeitung, also fürs Fertigteil.'],
+      ['Stückliste, Positionsnummern und Normteile', 'Das gehört in eine Gruppenzeichnung.'],
+      ['Abwicklung, Biegeradien und Biegelinien', 'Das gehört zu Blechteilen.'],
+    ]),
+  ],
+  tipps: () => ['Die Giesserei braucht andere Angaben als die mechanische Werkstatt.', 'Aus einem Rohteil können verschiedene Fertigteile entstehen.'],
+  loesung: () => ['a) Verschiedene Fabrikationszustände bekommen eigene Zeichnungen (NA S. 474). Aus einem Rohteil kann man auch verschiedene Fertigteile machen.', 'b) Rohteil: Formschrägen (für das Entformen), Gussradien und Bearbeitungszugaben an den Flächen, die später bearbeitet werden.'],
+});
+
+const zh5 = task({
+  id: 'zh5', karte: 'schwenkhebel', stufe: 3, familie: 'rechnen',
+  title: 'Rohmass aus Fertigmass und Zugabe',
+  gen: () => ({ z: pick([2, 3, 4]) }),
+  draw: (p) => H.gehaeuse('roh', { zugabe: p.z, frage: true }),
+  text: (p) => `Das fertige Gehäuse ist 60 mm hoch. Am Fuss steht im Oberflächensymbol eine Bearbeitungszugabe von ${p.z} mm. Die vorgegossene Bohrung hat ⌀14, fertig wird sie ⌀20 H7.<br>ges.: a) Höhe des Rohteils, b) Abtrag an der Bohrung je Seite.`,
+  asks: (p) => [zahl('a) Höhe roh', 60 + p.z, 'mm', 0), zahl('b) Abtrag je Seite', 3, 'mm', 0)],
+  fehler: (p) => [{ ask: 0, v: 60 + 2 * p.z, msg: 'Nur die Fussfläche hat das Symbol. Die Zugabe kommt einmal dazu.' }, { ask: 1, v: 6, msg: 'Das ist der Unterschied der Durchmesser. Je Seite ist es die Hälfte.' }],
+  tipps: () => ['Die Zahl links im Symbol ist die Bearbeitungszugabe in mm.', 'Am Durchmesser wird auf beiden Seiten abgetragen.'],
+  loesung: (p) => [`a) 60 mm + ${p.z} mm = ${60 + p.z} mm`, 'b) (20 − 14) : 2 = 3 mm je Seite'],
+});
+
+// ================================================================= Karte «blech»: Blechhebel, Abwicklung
+
+const BLECH = [
+  { a: 80, b: 40, s: 3, r: 3 },
+  { a: 90, b: 50, s: 2, r: 4 },
+  { a: 70, b: 45, s: 4, r: 4 },
+  { a: 100, b: 35, s: 2, r: 2 },
+] as const;
+
+const zb1 = task({
+  id: 'zb1', karte: 'blech', stufe: 1, familie: 'begruenden', src: 'NA S. 474, 508–509',
+  title: 'Warum ist die Abwicklung nicht bemasst?',
+  gen: () => ({ ...pick(BLECH), o: reihen() }),
+  draw: (p) => H.blechHebel(p),
+  text: () => 'Der Hebel ist als gebogenes Teil bemasst. Die Abwicklung darunter hat keine Gesamtlänge.',
+  asks: (p) => [
+    wahl('a) Warum fehlt die Länge der Abwicklung?', p.o[0], 'Sie hängt vom Biegeverfahren ab.', [['Sie hängt vom Laserschneiden ab.', 'Das Schneiden ändert die Länge nicht.'], ['Sie hängt vom Werkstoff nicht ab.', 'Gerade Werkstoff und Verfahren beeinflussen die Länge.'], ['Sie ist im Schriftfeld eingetragen.', 'Im Schriftfeld steht keine Länge.']]),
+    wahl('b) Was zählt für die Montage?', p.o[1], 'die Masse am fertig gebogenen Teil', [['die Masse an der flachen Abwicklung', 'Eingebaut wird das gebogene Teil.'], ['die Masse am rohen Blechstreifen', 'Der Streifen wird noch geschnitten und gebogen.'], ['die Masse am Laserprogramm', 'Das Programm ist ein Fertigungsmittel, keine Zeichnung.']]),
+  ],
+  tipps: () => ['Beim Biegen wird die Aussenseite gestreckt, die Innenseite gestaucht.', 'Je nach Maschine und Werkzeug wird die Länge etwas anders.'],
+  loesung: () => ['a) Die Gesamtlänge der Abwicklung ist je nach Biegeverfahren verschieden. Darum wird sie nicht bemasst (NA S. 474).', 'b) Für die Montage zählen die Masse und die Funktion des fertig gebogenen Teils.'],
+});
+
+const zb2 = task({
+  id: 'zb2', karte: 'blech', stufe: 2, familie: 'bild', src: 'NA S. 474',
+  title: 'Thermischer Schnitt ISO 9013-231',
+  gen: () => ({ i: pick([0, 1, 2]), o: reihen() }),
+  draw: () => H.blechHebel(BLECH[0]),
+  text: (p) => `Über dem Schriftfeld steht «Geometrie und Qualität ISO 9013-231». Was gibt die ${['erste', 'zweite', 'dritte'][p.i]} Ziffer nach dem Bindestrich an?`,
+  asks: (p) => [wahl('Ziffer', p.o[0], D.SCHNITT_ZIFFERN[p.i], [...D.SCHNITT_ZIFFERN.filter((_, j) => j !== p.i).map((t) => [t, 'Reihenfolge nach NA: Rechtwinkligkeit (2), Rautiefe (3), Toleranzklasse (1).'] as [string, string]), ['Blechdicke in Millimetern (Bereich)', 'Die Blechdicke steht in der Zeichnung, nicht in der Schnittangabe.']])],
+  tipps: () => ['Die Angabe hat drei Ziffern: 2, 3, 1.', 'Reihenfolge: zuerst die Schnittfläche (Winkel, Rauheit), dann die Masse.'],
+  loesung: () => ['ISO 9013-231: 2 = Bereich der Rechtwinkligkeits- oder Neigungstoleranz, 3 = Bereich der gemittelten Rautiefe, 1 = Toleranzklasse für die Grenzabmasse (NA S. 474).'],
+});
+
+const zb3 = task({
+  id: 'zb3', karte: 'blech', stufe: 2, familie: 'begruenden', src: 'NA S. 474',
+  title: 'Biegeradius mit eigener Toleranz',
+  gen: () => ({ o: reihen() }),
+  draw: () => H.blechHebel(BLECH[1]),
+  text: () => 'Am Hebel sind Biegeradius und Abbugmasse mit eigener Toleranz eingetragen, obwohl «ISO 2768-mK» über dem Schriftfeld steht.',
+  asks: (p) => [wahl('Grund', p.o[0], 'Für sie gelten weder ISO 2768-1 noch ISO 9013.', [
+    ['Für sie gelten ISO 2768-1 und ISO 9013 doppelt.', 'Gerade umgekehrt: Keine der beiden Normen deckt sie ab.'],
+    ['Für sie gilt nur ISO 9013, nicht ISO 2768-1.', 'Die Schnittnorm gilt für Schnittkanten, nicht für Biegungen.'],
+    ['Für sie gilt nur ISO 2768-1, nicht ISO 9013.', 'Biegeradien und Abbugmasse fallen nicht unter ISO 2768-1.'],
+  ])],
+  tipps: () => ['Welche Norm gilt für Schnittkanten, welche für gewöhnliche Masse?', 'Was keine Allgemeintoleranz hat, braucht eine eigene Angabe.'],
+  loesung: () => ['Biegeradien und Abbugmasse unterliegen weder ISO 2768-1 noch ISO 9013. Darum stehen sie toleriert in der Zeichnung (NA S. 474).'],
+});
+
+const zb4 = task({
+  id: 'zb4', karte: 'blech', stufe: 3, familie: 'rechnen',
+  title: 'Länge der Abwicklung rechnen',
+  gen: () => pick(BLECH),
+  draw: (p) => H.blechHebel({ ...p, frage: true }),
+  text: (p) => `geg.: Blechhebel 90°, Aussenmasse a = ${p.a} mm und b = ${p.b} mm, Blechdicke s = ${p.s} mm, Innenradius r = ${p.r} mm. Annahme: Die neutrale Faser liegt bei k · s von innen, k = 0,33 (Abwicklungsfaktor wie im NA-Beispiel).<br>ges.: a) gerade Längen zusammen, b) Bogenlänge, c) gestreckte Länge L.`,
+  asks: (p) => { const g = D.gestreckt(p.a, p.b, p.s, p.r, 0.33); return [{ k: 'a) gerade Längen', unit: 'mm', v: +g.gerade.toFixed(2), d: 1 }, { k: 'b) Bogen', unit: 'mm', v: +g.bogen.toFixed(2), d: 2 }, { k: 'c) L', unit: 'mm', v: +g.L.toFixed(1), d: 1 }]; },
+  fehler: (p) => { return [
+    { ask: 0, v: p.a + p.b, msg: 'Die Aussenmasse enthalten noch Blechdicke und Radius. Je Schenkel s + r abziehen.' },
+    { ask: 2, v: p.a + p.b, msg: 'Aussenmasse einfach addieren gibt zu viel. Gerade Stücke plus Bogen der neutralen Faser.' },
+    { ask: 0, v: p.a + p.b - p.s - p.r, msg: 'Bei beiden Schenkeln s + r abziehen, nicht nur bei einem.' },
+  ]; },
+  tipps: () => ['Gerade Länge je Schenkel = Aussenmass − s − r.', 'Bogen = π/2 · (r + k · s) für 90°.', 'L = gerade Längen + Bogen.'],
+  loesung: (p) => { const g = D.gestreckt(p.a, p.b, p.s, p.r, 0.33); return [
+    `a) (${p.a} − ${p.s} − ${p.r}) + (${p.b} − ${p.s} − ${p.r}) = ${fmt(g.gerade, 1)} mm`,
+    `b) π/2 · (${p.r} + 0,33 · ${p.s}) = ${fmt(g.bogen, 2)} mm`,
+    `c) L = ${fmt(g.gerade, 1)} + ${fmt(g.bogen, 2)} = ${fmt(g.L, 1)} mm. Andere Verfahren (Ausgleichswert v aus Tabelle) geben leicht andere Werte.`,
+  ]; },
+});
+
+const zb5 = task({
+  id: 'zb5', karte: 'blech', stufe: 1, familie: 'bild',
+  title: 'Angaben am Blechhebel lesen',
+  gen: () => ({ ...pick(BLECH), o: reihen() }),
+  draw: (p) => H.blechHebel(p),
+  text: () => 'Lies die Angaben am Blechhebel.',
+  asks: (p) => [
+    wahl('a) «laserstrahlgeschnitten» im Symbol', p.o[0], 'Fertigungsverfahren der Oberfläche', [['Werkstoff der Oberfläche', 'Der Werkstoff steht im Schriftfeld.'], ['Rauheitswert der Oberfläche', 'Der Rauheitswert steht als Ra oder Rz mit Zahl.'], ['Rillenrichtung der Oberfläche', 'Die Rillenrichtung ist ein Zeichen wie = oder ⊥.']]),
+    wahl('b) Linie in der Abwicklung', p.o[1], 'Biegelinie', [['Schnittlinie', 'Schnittlinien haben Pfeile und Buchstaben.'], ['Mittellinie', 'Mittellinien sind Strich-Punkt-Linien.'], ['Bruchlinie', 'Bruchlinien sind freihand gezeichnet.']]),
+  ],
+  tipps: () => ['Über dem langen Schenkel des Oberflächensymbols steht das Verfahren.', 'Die Abwicklung ist das Teil vor dem Biegen.'],
+  loesung: () => ['a) Das Verfahren steht über dem langen Schenkel: Die Fläche entsteht durch Laserstrahlschneiden.', 'b) Die schmale Volllinie in der Abwicklung zeigt, wo gebogen wird (Biegelinie, TB S. 68).'],
+});
+
+export const HEBEL_TASKS: Task[] = [zh1, zh2, zh3, zh4, zh5];
+export const BLECH_TASKS: Task[] = [zb1, zb2, zb3, zb4, zb5];

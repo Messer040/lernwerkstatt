@@ -86,13 +86,15 @@ export function gehaeuse(zustand: 'roh' | 'fertig', o: { zugabe?: number; frage?
   if (zustand === 'roh') {
     txt(s, 450, 96, 'Formschräge', { 'font-size': 15, fill: C.GRAU });
     line(s, 448, 92, x0 + w - 4, 120, { stroke: C.GRAU });
-    oSym(s, cx - 40, y0 + h, { art: 'spanend', zugabe: o.frage ? '?' : String(o.zugabe ?? 3), dreh: 180 });
+    line(s, cx - 50, y0 + h, cx - 80, y0 + h + 34); line(s, cx - 80, y0 + h + 34, cx - 220, y0 + h + 34);
+    oSym(s, cx - 150, y0 + h + 34, { art: 'spanend', zugabe: String(o.zugabe ?? 3) });
     txt(s, 20, 40, 'Rohteil: gegossen, Radien und Formschrägen', { 'font-size': 16 });
-    massV(s, yb - rb, yb + rb, x0 - 46, '⌀30', x0);
+    massV(s, yb - rb, yb + rb, x0 - 46, '⌀14', x0);
   } else {
-    oSym(s, cx - 40, y0 + h, { art: 'spanend', ra: 'Ra 3,2', dreh: 180 });
+    line(s, cx - 50, y0 + h, cx - 80, y0 + h + 34); line(s, cx - 80, y0 + h + 34, cx - 220, y0 + h + 34);
+    oSym(s, cx - 200, y0 + h + 34, { art: 'spanend', ra: 'Ra 3,2' });
     txt(s, 20, 40, 'Fertigteil: Bohrung und Fussfläche bearbeitet', { 'font-size': 16 });
-    massV(s, yb - rb, yb + rb, x0 - 46, '⌀40 H7', x0);
+    massV(s, yb - rb, yb + rb, x0 - 46, '⌀20 H7', x0);
   }
   const hoehe = zustand === 'roh' ? (o.frage ? '?' : String(60 + (o.zugabe ?? 3))) : '60';
   massV(s, y0, y0 + h, x0 + w + 50, hoehe, x0 + w);
