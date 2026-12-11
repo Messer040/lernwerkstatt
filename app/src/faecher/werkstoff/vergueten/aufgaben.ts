@@ -4,7 +4,7 @@ import { eq, f, l, v } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from '../bilder';
 import { haertetemp } from '../fe-c/diagramm';
-import { ANLASS, anlassFuer, anlassRaster, ANLASS_HAERTEN, ANLASS_VERGUETEN, buch, GROESSE, hoechsteT, kalt, KALT, pos, RAND, STAEHLE, verg, VERG, wahl, wert, type Groesse, type Stahl } from '../daten';
+import { ANLASS, anlassFuer, anlassRaster, ANLASS_HAERTEN, ANLASS_VERGUETEN, buch, GROESSE, hoechsteT, kalt, KALT, kurve, pos, RAND, STAEHLE, verg, VERG, wahl, wert, type Groesse, type Stahl } from '../daten';
 
 const SRC = 'nach Buch Aufgabe';
 const weit = (richtig: number, fe: Fehler[], rel = 0.06) => fe.filter((x) => Math.abs(x.v - richtig) > Math.abs(richtig) * rel);
@@ -21,9 +21,9 @@ export const AUFGABEN: Task[] = [
     text: () => 'Welche Eigenschaften soll ein Stahlteil durch das Vergüten bekommen?',
     asks: (p) => [wahl('Eigenschaften', [
       'hohe Festigkeit, hohe Streckgrenze und genügend Zähigkeit',
-      'grösste Härte an der Oberfläche, weicher Kern',
-      'weiches, gut spanbares Gefüge',
-      'feines Korn ohne Härtesteigerung',
+      'grösste Härte an der Oberfläche und ein weicher, zäher Kern',
+      'weiches, gut spanbares Gefüge mit körnigem Zementit',
+      'feines, gleichmässiges Korn ohne Steigerung der Festigkeit',
     ], [
       '', 'Harter Rand und zäher Kern: Das ist Einsatz- oder Randschichthärten.', 'Das ist Weichglühen.', 'Das ist Normalglühen.',
     ], p.p % 4)],
@@ -38,7 +38,7 @@ export const AUFGABEN: Task[] = [
     draw: () => B.verlauf('vergueten'),
     text: () => 'Vergüten besteht aus Härten und anschliessendem Anlassen. Worin unterscheidet es sich vom Härten mit Anlassen?',
     asks: (p) => [wahl('Unterschied', [
-      `Die Anlasstemperatur ist viel höher (${ANLASS_VERGUETEN.fk} statt ${ANLASS_HAERTEN.fk}).`,
+      `Es wird viel höher angelassen (${ANLASS_VERGUETEN.fk}).`,
       'Beim Vergüten wird nicht abgeschreckt.',
       'Beim Vergüten ist die Härtetemperatur viel höher.',
       'Beim Vergüten wird Kohlenstoff in den Rand gebracht.',
@@ -46,6 +46,7 @@ export const AUFGABEN: Task[] = [
       '', 'Doch, Vergüten beginnt mit einem normalen Härten mit Abschrecken.', 'Die Härtetemperatur ist gleich, rund 40 °C über GSK.', 'Das ist Aufkohlen beim Einsatzhärten.',
     ], p.p % 4)],
     tipps: () => ['Vergleiche die Höhe des Buckels am Schluss.', 'Höher anlassen = mehr Zähigkeit, weniger Härte.', 'Vergüten: Anlassen bei 500 °C bis 700 °C (FK).'],
+    loesungsbild: () => B.anlassBereiche(),
     loesung: () => [`Vergüten = Härten + Anlassen bei hoher Temperatur: FK ${ANLASS_VERGUETEN.fk}, TB ${ANLASS_VERGUETEN.tb}.`, `Härten: Anlassen nur bei FK ${ANLASS_HAERTEN.fk}, TB ${ANLASS_HAERTEN.tb}, damit die Härte bleibt.`],
   }),
 
@@ -72,7 +73,7 @@ export const AUFGABEN: Task[] = [
     title: 'Mindest-Streckgrenze gegeben',
     gen: () => {
       const s = pick(STAEHLE), r = anlassRaster(s), t = pick(r.slice(1));
-      return { s, t, min: wert(s, 're', t) };
+      return { s, t, min: Math.floor(kurve(s, 're', t) / 5) * 5 };
     },
     draw: (p) => B.schaubild(p.s),
     text: (p) => `Ein Bolzen aus ${p.s} braucht mindestens ${f(`R_e = ${p.min} N/mm²`)}. Er soll möglichst zäh sein. Auf welche Anlasstemperatur lässt du höchstens an?`,
@@ -90,9 +91,9 @@ export const AUFGABEN: Task[] = [
     draw: (p) => B.schaubild(p.s),
     text: (p) => `Ein Teil aus ${p.s} wird statt bei 550 °C bei 650 °C angelassen. Wie ändern sich die Werte?`,
     asks: (p) => [wahl('Änderung', [
-      'R_m und R_e sinken, die Bruchdehnung A steigt.',
+      'R_m und R_e sinken, A steigt.',
       'R_m und R_e steigen, A sinkt.',
-      'Alle drei Werte steigen.',
+      'Alle drei Werte steigen an.',
       'R_m sinkt, R_e und A bleiben gleich.',
     ], [
       '', 'Umgekehrt: Höher anlassen macht weicher und zäher.', 'Mehr Festigkeit und mehr Dehnung zugleich gibt es durch höheres Anlassen nicht.', 'Im Schaubild fallen beide Festigkeitskurven.',
@@ -231,10 +232,10 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ p: pos() }),
     text: () => 'Wie wird beim Randschichthärten nur die Oberfläche hart?',
     asks: (p) => [wahl('Ablauf', [
-      'Eine dünne Aussenschicht wird rasch stark erwärmt und sofort abgeschreckt. Der Kern bleibt kalt.',
-      'Kohlenstoff wird in den Rand eingebracht, dann wird gehärtet.',
-      'Stickstoff bildet im Rand harte Nitride.',
-      'Das ganze Teil wird erwärmt und nur der Rand angelassen.',
+      'Nur die Aussenschicht rasch erwärmen und sofort abschrecken.',
+      'Kohlenstoff in den Rand einbringen, dann das Teil härten.',
+      'Stickstoff bildet im Rand harte Nitride, ganz ohne Abschrecken.',
+      'Das ganze Teil erwärmen und nur den Rand anlassen.',
     ], [
       '', 'Das ist Einsatzhärten (Aufkohlen).', 'Das ist Nitrieren.', 'Dann würde das ganze Teil hart. Anlassen macht nicht hart.',
     ], p.p % 4)],
@@ -249,9 +250,9 @@ export const AUFGABEN: Task[] = [
     text: () => 'Einsatzstähle haben nur 0,1 bis 0,2 % Kohlenstoff. Wie wird ihre Randschicht härtbar?',
     asks: (p) => [wahl('Verfahren', [
       'Durch Aufkohlen: Kohlenstoff diffundiert in die Randzone.',
-      'Durch Nitrieren: Stickstoff bildet Nitride.',
-      'Durch Normalglühen: das Korn wird fein.',
-      'Durch Abschrecken in Wasser statt Öl.',
+      'Durch Nitrieren: Stickstoff bildet harte Nitride im Rand.',
+      'Durch Normalglühen: Das Korn wird fein und gleichmässig.',
+      'Durch schrofferes Abschrecken in Wasser statt in Öl.',
     ], [
       '', 'Nitrieren härtet ohne Abschrecken über Nitride. Mit Einsatzhärten ist Aufkohlen gemeint.', 'Feines Korn macht nicht härtbar.', 'Ohne genug Kohlenstoff bildet sich kein harter Martensit, egal wie schnell.',
     ], p.p % 4)],
@@ -300,10 +301,10 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ p: pos() }),
     text: () => 'Was passiert beim Nitrieren?',
     asks: (p) => [wahl('Nitrieren', [
-      'Stickstoff diffundiert in die Randzone und bildet sehr harte Nitride.',
+      'Stickstoff diffundiert in die Randzone und bildet Nitride.',
       'Kohlenstoff diffundiert in die Randzone, danach wird abgeschreckt.',
-      'Die Randzone wird mit der Flamme erwärmt und abgeschreckt.',
-      'Das Teil wird über GSK geglüht und langsam abgekühlt.',
+      'Die Randzone wird mit der Flamme erwärmt und dann abgeschreckt.',
+      'Das Teil wird über G–S–K geglüht und langsam abgekühlt.',
     ], ['', 'Das ist Aufkohlen.', 'Das ist Flammhärten (Randschichthärten).', 'Das ist Normalglühen.'], p.p % 4)],
     tipps: () => ['«Nitr-» kommt von Nitrogenium.', 'Nitrogenium = Stickstoff.', 'Stickstoffverbindungen heissen Nitride.'],
     loesung: () => ['Anreichern der Randzone mit Stickstoff.', 'Der Stickstoff bildet sehr harte Nitride (Stickstoffverbindungen).'],

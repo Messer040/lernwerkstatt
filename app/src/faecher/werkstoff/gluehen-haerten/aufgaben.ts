@@ -19,14 +19,14 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ p: pos() }),
     text: () => 'Welche Liste nennt nur Glühverfahren?',
     asks: (p) => [wahl('Glühverfahren', [
-      'Spannungsarm-, Rekristallisations-, Weich-, Normal- und Diffusionsglühen',
-      'Spannungsarm-, Weich-, Normalglühen, Härten und Anlassen',
-      'Normal-, Weich-, Diffusionsglühen, Nitrieren und Aufkohlen',
-      'Rekristallisations-, Weich-, Normalglühen, Vergüten und Abschrecken',
+      'Spannungsarm-, Rekristallisations-, Weich-, Normal-, Diffusionsglühen',
+      'Spannungsarm-, Rekristallisations-, Weichglühen, Härten und Anlassen',
+      'Normal-, Weich-, Diffusions-, Spannungsarmglühen und Nitrieren',
+      'Rekristallisations-, Weich-, Normalglühen, Vergüten und das Abschrecken',
     ], [
       '',
       'Härten und Anlassen sind keine Glühverfahren. Beim Härten wird abgeschreckt.',
-      'Nitrieren und Aufkohlen verändern die Randschicht chemisch. Das ist kein Glühen.',
+      'Nitrieren verändert die Randschicht chemisch. Das ist kein Glühen.',
       'Vergüten = Härten + Anlassen. Abschrecken ist ein Schritt beim Härten.',
     ], p.p % 4)],
     tipps: () => ['Beim Glühen wird langsam abgekühlt, nie abgeschreckt.', 'Es sind fünf Verfahren.', 'Alle Namen enden auf «-glühen».'],
@@ -192,8 +192,8 @@ export const AUFGABEN: Task[] = [
     title: 'Gefüge nach dem Abschrecken',
     gen: () => ({ p: pos() }),
     text: () => 'Ein Stahl wird von der Härtetemperatur abgeschreckt. Welches Gefüge entsteht?',
-    asks: (p) => [wahl('Gefüge', ['Martensit', 'Perlit', 'Austenit', 'Ferrit'], [
-      '', 'Perlit entsteht beim langsamen Abkühlen.', 'Austenit liegt bei Härtetemperatur vor. Beim Abschrecken wandelt er sich um.', 'Ferrit ist weich. Er entsteht beim langsamen Abkühlen.',
+    asks: (p) => [wahl('Gefüge', ['Martensit', 'Perlit', 'Austenit', 'Ledeburit'], [
+      '', 'Perlit entsteht beim langsamen Abkühlen.', 'Austenit liegt bei Härtetemperatur vor. Beim Abschrecken wandelt er sich um.', 'Ledeburit gibt es nur im Gusseisen, über 2,06 % C.',
     ], p.p % 4)],
     tipps: () => ['Der Kohlenstoff hat keine Zeit, aus dem Gitter herauszuwandern.', 'Es entsteht ein feinnadeliges, sehr hartes Gefüge.', 'Je mehr davon, desto härter der Stahl.'],
     loesung: () => ['Martensit: feinnadelig und sehr hart.', 'Je höher der Martensitanteil, desto härter ist der Stahl.'],
@@ -207,9 +207,9 @@ export const AUFGABEN: Task[] = [
     text: () => `Ein Lernender härtet C45 nicht bei rund ${haertetemp(0.45)} °C, sondern bei 1000 °C. Was ist die Folge?`,
     asks: (p) => [wahl('Folge', [
       'Grobes Korn, sprödes Gefüge, mehr Verzug und Rissgefahr',
-      'Der Stahl wird gar nicht hart',
-      'Der Stahl wird weicher und gut spanbar',
-      'Es passiert nichts, heisser ist immer besser',
+      'Der Stahl wird gar nicht hart, weil der Austenit fehlt',
+      'Der Stahl wird weich, feinkörnig und gut spanbar',
+      'Kein Unterschied, das Gefüge wird nur schneller Austenit',
     ], [
       '', 'Hart wird er schon, denn er ist ganz im Austenit. Aber das Korn wächst.',
       'Weich und spanbar macht das Weichglühen bei ca. 700 °C.',
@@ -226,10 +226,10 @@ export const AUFGABEN: Task[] = [
     draw: () => B.verlauf('haerten', { frage: 'Anlassen' }),
     text: () => 'Warum wird ein Werkstück nach dem Abschrecken angelassen?',
     asks: (p) => [wahl('Grund', [
-      'Es baut Spannungen und Sprödigkeit ab. Die Zähigkeit steigt, die Härte sinkt etwas.',
-      'Es macht den Stahl noch härter.',
-      'Es macht das Gefüge feinkörnig.',
-      'Es bringt Kohlenstoff in die Randschicht.',
+      'Es baut Spannungen ab und macht zäher, die Härte sinkt etwas.',
+      'Es macht den Stahl noch härter und verschleissfester.',
+      'Es bildet ein ganz neues, feinkörniges und gleichmässiges Gefüge.',
+      'Es bringt zusätzlich Kohlenstoff in die Randschicht.',
     ], [
       '', 'Anlassen senkt die Härte etwas. Dafür bricht das Teil nicht mehr so leicht.',
       'Feinkörnig wird das Gefüge beim Normalglühen.',
@@ -259,10 +259,10 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ p: pos() }),
     text: () => 'Ein unlegierter Stahl braucht Wasser zum Härten. Jemand schreckt ihn an bewegter Luft ab. Was passiert?',
     asks: (p) => [wahl('Folge', [
-      'Er wird kaum hart, weil sich zu wenig Martensit bildet.',
-      'Er wird härter als mit Wasser.',
-      'Er bekommt mehr Härterisse.',
-      'Er wird grobkörnig.',
+      'Er wird kaum hart, es bildet sich zu wenig Martensit.',
+      'Er wird härter, weil Luft gleichmässiger abkühlt.',
+      'Er bekommt mehr Härterisse als beim Härten in Wasser.',
+      'Er wird grobkörnig, weil er zu lange heiss bleibt.',
     ], [
       '', 'Langsamer abkühlen gibt weniger Martensit, also weniger Härte.',
       'Mild abschrecken gibt eher weniger Risse.',
@@ -310,10 +310,10 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ p: pos() }),
     text: () => 'Wie kann man den Härteverzug bei einem Drehteil verkleinern?',
     asks: (p) => [wahl('Massnahme', [
-      'Milder abschrecken (z. B. Öl, Warmbad) und einen legierten Stahl wählen',
-      'Höher erwärmen, damit es schneller geht',
-      'In kaltes Wasser werfen und nicht bewegen',
-      'Das Anlassen weglassen',
+      'Milder abschrecken (Öl, Warmbad), legierten Stahl wählen',
+      'Höher erwärmen und kürzer halten, damit es schneller geht',
+      'Schroffer abschrecken (Eiswasser), dabei nicht bewegen',
+      'Das Anlassen weglassen, damit keine Wärme mehr wirkt',
     ], [
       '', 'Höhere Temperatur gibt grösseren Temperaturunterschied und grobes Korn.', 'Schroffes Abschrecken ist die Ursache des Verzugs.', 'Ohne Anlassen bleiben die Spannungen im Teil.',
     ], p.p % 4)],
@@ -325,8 +325,8 @@ export const AUFGABEN: Task[] = [
     id: 'h19', karte: 'haerten', stufe: 3, familie: 'kette', src: 'FK S. 376, TB S. 169',
     title: 'Härtetemperatur: Diagramm und Tabelle',
     gen: () => ({ st: pick(['C35E', 'C45E', 'C60E']), oel: pick([true, false]), p: pos() }),
-    draw: (p) => B.anlassBereiche({ c: cAusName(p.st) }),
-    loesungsbild: (p) => B.anlassBereiche({ c: cAusName(p.st), wert: true }),
+    draw: (p) => B.fec({ baender: ['haerten'], c: cAusName(p.st) }),
+    loesungsbild: (p) => B.fec({ baender: ['haerten'], c: cAusName(p.st), zeigeH: true }),
     text: (p) => {
       const v = verg(p.st);
       return `Der Vergütungsstahl ${p.st} hat ${l(`C = ${fmt(cAusName(p.st), 2)} %`)} (Zahl im Kurznamen : 100). a) Bestimme die Härtetemperatur mit der Regel «40 °C über G–S–K». b) Das Tabellenbuch gibt für ${p.st} ${v.von} … ${v.bis} °C an (unterer Wert für Wasser, oberer für Öl). Du schreckst in ${p.oel ? 'Öl' : 'Wasser'} ab. Welche Temperatur stellst du ein?`;
@@ -357,11 +357,11 @@ export const AUFGABEN: Task[] = [
     draw: (p) => B.fec({ baender: ['haerten'], c: p.c }),
     text: (p) => `Ein unlegierter Stahl mit ${l(`C = ${fmt(p.c, 2)} %`)} wird schon bei ${p.t} °C abgeschreckt. Die Linie G–S liegt bei ${gsk(p.c)} °C. Was ist die Folge?`,
     asks: (p) => [wahl('Folge', [
-      'Weichfleckigkeit: Der Ferrit wandelt nicht um und bleibt weich.',
-      'Grobnadeliges Härtegefüge mit grosser Sprödigkeit.',
-      'Gar nichts, das Teil wird überall gleich hart.',
-      'Der Stahl schmilzt an der Oberfläche an.',
-    ], ['', 'Das passiert bei zu hoher Härtetemperatur.', `Bei ${p.t} °C ist noch Ferrit da. Nur der Austenit wird zu Martensit.`, `Schmelzen beginnt erst über 1400 °C.`], p.p % 4)],
+      'Weichfleckigkeit: Ferrit bleibt, er wird nicht hart.',
+      'Grobnadeliges Härtegefüge mit sehr grosser Sprödigkeit.',
+      'Kein Fehler, das Teil wird überall gleich hart.',
+      'Der Rand verbrennt und die Oberfläche wird porös.',
+    ], ['', 'Das passiert bei zu hoher Härtetemperatur.', `Bei ${p.t} °C ist noch Ferrit da. Nur der Austenit wird zu Martensit.`, 'Verbrennen gibt es erst weit über der Härtetemperatur.'], p.p % 4)],
     tipps: () => ['Wo liegt der Punkt im Fe-C-Diagramm: über oder unter G–S?', 'Zwischen P–S und G–S liegen Austenit und Ferrit nebeneinander.', 'Nur Austenit wird beim Abschrecken zu Martensit.'],
     loesung: (p) => [`Bei ${p.t} °C liegt ${fmt(p.c, 2)} % C im Feld «${feldName(p.c, p.t)}».`, 'Der Ferrit wird nicht zu Austenit, also auch nicht zu Martensit. Es bleiben weiche Stellen: Weichfleckigkeit.', `Richtig: etwa 40 °C über G–S, also rund ${haertetemp(p.c)} °C.`],
   }),
@@ -373,10 +373,10 @@ export const AUFGABEN: Task[] = [
     draw: (p) => B.fec({ baender: ['weich', 'haerten'], c: cAusName(p.st), zeigeH: true }),
     text: (p) => `Ein Meissel aus ${p.st} (${fmt(cAusName(p.st), 2)} % C) soll gehärtet werden. Warum wird er vorher weichgeglüht?`,
     asks: (p) => [wahl('Grund', [
-      'Der Zementit wird körnig. Nach dem Härten liegen harte Zementitkörner im Martensit.',
-      'Das Weichglühen ersetzt das Anlassen. Danach braucht es kein Anlassen mehr.',
-      'Das Weichglühen bringt mehr Kohlenstoff in die Randschicht des Meissels.',
-      'Das Weichglühen senkt die Härtetemperatur unter die Linie P–S–K.',
+      'Der Zementit wird körnig, die Körner bleiben im Martensit.',
+      'Das Weichglühen ersetzt das spätere Anlassen.',
+      'Das Weichglühen bringt zusätzlich Kohlenstoff in die Randschicht.',
+      'Es senkt die Härtetemperatur unter die Linie P–S–K.',
     ], ['', 'Angelassen wird immer nach dem Abschrecken.', 'Kohlenstoff bringt man nur beim Aufkohlen in den Rand.', 'Die Härtetemperatur bleibt über S–K, rund 763 °C.'], p.p % 4)],
     tipps: () => ['Über 0,8 % C hat der Stahl Perlit und Korngrenzenzementit.', 'Weichglühen formt Streifenzementit in Körner um.', 'Gehärtet wird nur knapp über S–K: Die Körner bleiben und machen verschleissfest.'],
     loesung: () => ['FK S. 376: Stähle über 0,8 % C weichglühen, dann bestehen sie aus Ferrit mit kleinen Zementitkörnern.', `Beim Härten bei rund ${haertetemp(1)} °C (S–K + 40 °C) entsteht feinnadeliger Martensit mit eingelagerten Zementitkörnern.`],

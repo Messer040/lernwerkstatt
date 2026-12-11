@@ -42,15 +42,15 @@ export function fec(o: FecOpt = {}) {
   // Raster und Achsen
   for (let t = 500; t <= 1100; t += 100) {
     line(s, X(0), Y(t), X(1.4), Y(t), { stroke: '#e3e6ea' });
-    txt(s, X(0) - 8, Y(t) + 5, String(t), { 'font-size': 15, 'text-anchor': 'end', fill: C.GRAU });
+    txt(s, X(0) - 8, Y(t) + 5, String(t), { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
   }
   for (let c = 0; c <= 1.4001; c += 0.2) {
     line(s, X(c), Y(500), X(c), Y(500) + 5, { stroke: C.INK });
-    txt(s, X(c), Y(500) + 20, fmt(c, 1), { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, X(c), Y(500) + 20, fmt(c, 1), { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   }
   line(s, X(0), Y(500), X(1.4), Y(500), { stroke: C.INK });
   line(s, X(0), Y(500), X(0), Y(1150), { stroke: C.INK });
-  txt(s, X(0) - 8, Y(1150) + 4, '°C', { 'font-size': 15, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, X(0) - 8, Y(1150) + 4, '°C', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, X(0.7), Y(500) + 40, 'Kohlenstoffgehalt in %', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   // Bänder
   const gezeichnet = new Set<string>();
@@ -72,7 +72,7 @@ export function fec(o: FecOpt = {}) {
     // Weichglühen: Name unter der Linie P–S–K, sonst wird er durchgestrichen
     const ty = b === 'weich' ? Y(d.lo + 4) : Y(d.base(tc) + (d.lo + d.hi) / 2) + 5;
     if (stark) txt(s, X(tc), ty, '?', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle' });
-    else if (!o.frage) txt(s, X(tc), d.base === gsk ? Y(d.base(tc) + d.hi) - 6 : ty, d.text, { 'font-size': 15.5, 'text-anchor': 'middle', fill: '#7a2e12' });
+    else if (!o.frage) txt(s, X(tc), d.base === gsk ? Y(d.base(tc) + d.hi) - 6 : ty, d.text, { 'font-size': 16, 'text-anchor': 'middle', fill: '#7a2e12' });
   }
   // Linien G–S, S–E, P–S–K, G–P (Daten aus dem Fe-C-Diagramm)
   const gs: string[] = [];
@@ -85,18 +85,18 @@ export function fec(o: FecOpt = {}) {
   s.append(el('path', { d: `M${X(gp(911))},${Y(911)} L${X(gp(723))},${Y(723)} L${X(0.008)},${Y(500)}`, fill: 'none', stroke: C.INK, 'stroke-width': 2 }));
   const pkt = (c: number, t: number, n: string, dx: number, dy: number) => {
     s.append(el('circle', { cx: X(c), cy: Y(t), r: 3.2, fill: C.INK }));
-    txt(s, X(c) + dx, Y(t) + dy, n, { 'font-size': 14, 'font-weight': 700 });
+    txt(s, X(c) + dx, Y(t) + dy, n, { 'font-size': 16, 'font-weight': 700 });
   };
   pkt(0, 911, 'G', 6, -6);
   pkt(0.02, 723, 'P', 6, -8);
-  pkt(0.8, 723, 'S', -4, 20);
-  txt(s, X(1.4) - 14, Y(723) + 18, 'K', { 'font-size': 14, 'font-weight': 700 });
-  txt(s, X(1.4) - 16, Y(se(1.4)) + 22, 'E', { 'font-size': 14, 'font-weight': 700 });
+  pkt(0.8, 723, 'S', o.c !== undefined && Math.abs(o.c - 0.8) < 0.06 ? -20 : -4, 20);
+  txt(s, X(1.4) - 14, Y(723) + 18, 'K', { 'font-size': 16, 'font-weight': 700 });
+  txt(s, X(1.4) - 16, Y(se(1.4)) + 22, 'E', { 'font-size': 16, 'font-weight': 700 });
   // Gefüge
-  txt(s, X(1.05), Y(980), 'Austenit', { 'font-size': 14, 'text-anchor': 'middle' });
-  txt(s, X(0.35), Y(510), 'Ferrit + Perlit', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, X(0.8), Y(510), 'Perlit', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, X(1.15), Y(510), 'Perlit + Zementit', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, X(1.05), Y(980), 'Austenit', { 'font-size': 16, 'text-anchor': 'middle' });
+  txt(s, X(0.35), Y(510), 'Ferrit + Perlit', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, X(0.8), Y(510), 'Perlit', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, X(1.15), Y(510), 'Perlit + Zementit', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   // Marker
   if (o.c !== undefined) {
     const c = o.c, th = haertetemp(c);
@@ -138,7 +138,7 @@ const VERLAUF: Record<Verlauf, { titel: string; h: number; segs: Seg[] }> = {
     titel: 'Direkthärten', h: 110,
     segs: [
       { name: 'Aufkohlen', d: 'M70,250 L110,70 L230,70', lx: 170, ly: 60 },
-      { name: 'Abkühlen auf Härtetemperatur', d: 'M230,70 L250,110', lx: 256, ly: 98 },
+      { name: 'Abkühlen auf Härtetemperatur', d: 'M230,70 L250,110', lx: 272, ly: 142 },
       { name: 'Abschrecken', d: 'M250,110 L262,250', lx: 160, ly: 150 },
       { name: 'Anlassen', d: 'M262,250 L300,195 L380,195 L400,250 L560,250', lx: 340, ly: 185 },
     ],
@@ -148,7 +148,7 @@ const VERLAUF: Record<Verlauf, { titel: string; h: number; segs: Seg[] }> = {
     segs: [
       { name: 'Aufkohlen', d: 'M70,250 L110,70 L200,70', lx: 155, ly: 60 },
       { name: 'Abkühlen', d: 'M200,70 C230,170 260,250 290,250', lx: 140, ly: 190 },
-      { name: 'Erwärmen', d: 'M290,250 L330,110', lx: 300, ly: 160, ende: true },
+      { name: 'Erwärmen', d: 'M290,250 L330,110', lx: 318, ly: 100, ende: true },
       { name: 'Abschrecken', d: 'M330,110 L342,250', lx: 348, ly: 160 },
       { name: 'Anlassen', d: 'M342,250 L380,195 L450,195 L470,250 L560,250', lx: 415, ly: 185 },
     ],
@@ -157,7 +157,7 @@ const VERLAUF: Record<Verlauf, { titel: string; h: number; segs: Seg[] }> = {
     titel: 'Härten nach isothermischer Umwandlung', h: 110,
     segs: [
       { name: 'Aufkohlen', d: 'M70,250 L110,70 L200,70', lx: 155, ly: 60 },
-      { name: 'Halten im Salzbad', d: 'M200,70 L220,165 L320,165', lx: 215, ly: 185 },
+      { name: 'Halten im Salzbad', d: 'M200,70 L220,165 L320,165', lx: 150, ly: 188 },
       { name: 'Erwärmen', d: 'M320,165 L340,110', lx: 322, ly: 125, ende: true },
       { name: 'Abschrecken', d: 'M340,110 L352,250', lx: 358, ly: 160 },
       { name: 'Anlassen', d: 'M352,250 L390,200 L460,200 L480,250 L560,250', lx: 425, ly: 190 },
@@ -170,14 +170,14 @@ export const verlaufSegmente = (a: Verlauf) => VERLAUF[a].segs.map((x) => x.name
 export function verlauf(a: Verlauf, o: { frage?: string; ohneTitel?: boolean } = {}) {
   const v = VERLAUF[a];
   const s = blatt(300, v.titel);
-  txt(s, 320, 28, o.ohneTitel ? 'Welches Verfahren?' : v.titel, { 'font-size': 15, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, 320, 28, o.ohneTitel ? 'Welches Verfahren?' : v.titel, { 'font-size': 16, 'font-weight': 600, 'text-anchor': 'middle' });
   // Achsen
   line(s, 60, 260, 600, 260, { stroke: C.INK, 'marker-end': ref(s, 'D') });
   line(s, 60, 260, 60, 45, { stroke: C.INK, 'marker-end': ref(s, 'D') });
   txt(s, 590, 282, 'Zeit', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, 48, 150, 'Temperatur', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU, transform: 'rotate(-90 48 150)' });
   line(s, 60, v.h, 590, v.h, { stroke: C.GRAU, 'stroke-dasharray': '10 4 2 4' });
-  txt(s, 590, v.h - 6, 'Härtetemperatur', { 'font-size': 15, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 590, v.h - 6, 'Härtetemperatur', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
   // Fläche unter der Kurve
   const ganz = v.segs.map((x, i) => (i === 0 ? x.d : x.d.replace(/^M[\d.,]+\s*/, ' '))).join(' ');
   s.append(el('path', { d: `${ganz} L560,260 L70,260 Z`, fill: '#fbe3da', stroke: 'none' }));
@@ -185,7 +185,7 @@ export function verlauf(a: Verlauf, o: { frage?: string; ohneTitel?: boolean } =
     const rot = o.frage === g.name;
     s.append(el('path', { d: g.d, fill: 'none', stroke: rot ? C.F : ROT, 'stroke-width': rot ? 5 : 2.6 }));
     const t = rot ? '?' : g.name;
-    txt(s, g.lx, g.ly, t, { 'font-size': rot ? 20 : 15.5, 'font-weight': rot ? 700 : 400, fill: rot ? C.F : C.INK, ...(g.ende ? { 'text-anchor': 'end' } : {}), ...(g.rot && !rot ? { transform: `rotate(${g.rot} ${g.lx} ${g.ly})`, 'text-anchor': 'middle' } : {}) });
+    txt(s, g.lx, g.ly, t, { 'font-size': rot ? 20 : 16.5, 'font-weight': rot ? 700 : 400, fill: rot ? C.F : C.INK, ...(g.ende ? { 'text-anchor': 'end' } : {}), ...(g.rot && !rot ? { transform: `rotate(${g.rot} ${g.lx} ${g.ly})`, 'text-anchor': 'middle' } : {}) });
   }
   return s;
 }
@@ -219,14 +219,14 @@ function koerner(s: SVGSVGElement, x: number, y: number, w: number, n: number, s
 /** Grobkörniges und feinkörniges Gefüge mit Pfeil. frage = Verfahren als «?». */
 export function gefuege(o: { frage?: boolean } = {}) {
   const s = blatt(270, 'Gefüge grob und fein');
-  txt(s, 130, 30, 'grobkörnig', { 'font-size': 14, 'text-anchor': 'middle' });
-  txt(s, 510, 30, 'feinkörnig, gleichmässig', { 'font-size': 14, 'text-anchor': 'middle' });
+  txt(s, 130, 30, 'grobkörnig', { 'font-size': 16, 'text-anchor': 'middle' });
+  txt(s, 510, 30, 'feinkörnig, gleichmässig', { 'font-size': 16, 'text-anchor': 'middle' });
   koerner(s, 40, 45, 180, 4, 7);
   koerner(s, 420, 45, 180, 11, 3);
   line(s, 240, 135, 400, 135, { stroke: C.V, 'stroke-width': 6, 'marker-end': ref(s, 'V') });
   txt(s, 320, 115, o.frage ? '?' : 'Normalglühen', { 'font-size': o.frage ? 22 : 14, 'font-weight': 700, 'text-anchor': 'middle', fill: C.V });
-  txt(s, 320, 165, 'über GSK, dann', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, 320, 182, 'langsam abkühlen', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, 165, 'über G–S–K, dann', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, 182, 'langsam abkühlen', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   return s;
 }
 
@@ -265,7 +265,7 @@ export function verzug(phase: 1 | 2) {
   lbl(70, cx + 80, cy - 70, 'Randzone (schon kalt)');
   lbl(150, cx + rk - 10, cy, phase === 1 ? 'Kern (noch heiss)' : 'Kern (kühlt jetzt ab)');
   lbl(230, cx - 95, cy + 58, 'Härterisse');
-  txt(s, 405, 270, 'Pfeile: wer schrumpfen will', { 'font-size': 15, fill: C.F });
+  txt(s, 405, 270, 'Pfeile: wer schrumpfen will', { 'font-size': 16, fill: C.F });
   return s;
 }
 
@@ -282,39 +282,43 @@ export function schaubild(st: Stahl, o: { t?: number } = {}) {
     for (let t = k.von; t <= k.bis + 0.1; t += 5) p.push(`${X(t).toFixed(1)},${y(kurve(st, g, t)).toFixed(1)}`);
     return p.join(' ');
   };
-  txt(s, 310, 26, `Vergütungsschaubild ${st}`, { 'font-size': 15, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, 310, 26, `Vergütungsschaubild ${st}`, { 'font-size': 16, 'font-weight': 600, 'text-anchor': 'middle' });
   const schritt = k.max > 1000 ? 200 : 100;
   for (let v = 0; v <= k.max; v += schritt) {
     line(s, X(450), Y(v), X(700), Y(v), { stroke: '#e3e6ea' });
-    txt(s, X(450) - 8, Y(v) + 4, String(v), { 'font-size': 14.5, 'text-anchor': 'end', fill: C.GRAU });
+    txt(s, X(450) - 8, Y(v) + 4, String(v), { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
   }
   for (let t = 450; t <= 700; t += 25) line(s, X(t), Y(0), X(t), Y(k.max), { stroke: t % 50 === 0 ? '#dde1e6' : '#eef0f3' });
-  for (let t = 450; t <= 700; t += 50) txt(s, X(t), Y(0) + 18, String(t), { 'font-size': 14.5, 'text-anchor': 'middle', fill: C.GRAU });
-  for (let a = 0; a <= 30; a += 10) txt(s, X(700) + 8, YA(a) + 4, String(a), { 'font-size': 14.5, fill: C.V });
+  for (let t = 450; t <= 700; t += 50) txt(s, X(t), Y(0) + 18, String(t), { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+  for (let a = 0; a <= 30; a += 10) txt(s, X(700) + 8, YA(a) + 4, String(a), { 'font-size': 16, fill: C.V });
   line(s, X(450), Y(0), X(700), Y(0), { stroke: C.INK });
   line(s, X(450), Y(0), X(450), Y(k.max), { stroke: C.INK });
   line(s, X(700), Y(0), X(700), YA(30), { stroke: C.V });
-  txt(s, X(450) - 8, Y(k.max) - 10, 'N/mm²', { 'font-size': 14.5, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, X(700) + 8, YA(30) - 10, 'A in %', { 'font-size': 14.5, fill: C.V });
-  txt(s, X(575), Y(0) + 38, 'Anlasstemperatur in °C', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, X(450) - 8, Y(k.max) - 10, 'N/mm²', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, X(700) + 8, YA(30) - 10, 'A in %', { 'font-size': 16, fill: C.V });
+  txt(s, X(575), Y(0) + 38, 'Anlasstemperatur in °C', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   s.append(el('polyline', { points: pfad('rm', Y), fill: 'none', stroke: C.F, 'stroke-width': 2.6 }));
   s.append(el('polyline', { points: pfad('re', Y), fill: 'none', stroke: C.F, 'stroke-width': 2.6, 'stroke-dasharray': '10 6' }));
   s.append(el('polyline', { points: pfad('a', YA), fill: 'none', stroke: C.V, 'stroke-width': 2.6, 'stroke-dasharray': '12 4 2 4' }));
   // Namen links vom Kurvenanfang, A in der Mitte unter der Kurve
   const t0 = k.von;
-  txt(s, X(t0) - 4, Y(kurve(st, 'rm', t0)) + 5, 'R_m', { 'font-size': 14, fill: C.F, 'font-weight': 600, 'text-anchor': 'end' });
-  txt(s, X(t0) - 4, Y(kurve(st, 're', t0)) + 5, 'R_e', { 'font-size': 14, fill: C.F, 'font-weight': 600, 'text-anchor': 'end' });
-  // «A» dort, wo die Kurve A am weitesten von R_e weg ist, auf der Seite weg von R_e
-  let tm = k.von + 25, best = -1;
-  for (let t = k.von + 25; t <= k.bis - 25; t += 5) {
-    const d = Math.abs(YA(kurve(st, 'a', t)) - Y(kurve(st, 're', t)));
-    if (d > best) { best = d; tm = t; }
+  txt(s, X(t0) - 4, Y(kurve(st, 'rm', t0)) + 5, 'R_m', { 'font-size': 16, fill: C.F, 'font-weight': 600, 'text-anchor': 'end' });
+  txt(s, X(t0) - 4, Y(kurve(st, 're', t0)) + 5, 'R_e', { 'font-size': 16, fill: C.F, 'font-weight': 600, 'text-anchor': 'end' });
+  // «A» über oder unter der Kurve A, dort wo der Abstand zu R_m und R_e am grössten ist
+  let bestT = k.von + 25, bestY = 0, best = -1;
+  for (let t = k.von + 20; t <= k.bis - 20; t += 5) {
+    if (o.t !== undefined && Math.abs(t - o.t) < 20) continue;
+    const ya = YA(kurve(st, 'a', t));
+    for (const y of [ya - 10, ya + 22]) {
+      const mitte = y - 6;
+      const d = Math.min(Math.abs(mitte - Y(kurve(st, 're', t))), Math.abs(mitte - Y(kurve(st, 'rm', t))));
+      if (d > best) { best = d; bestT = t; bestY = y; }
+    }
   }
-  const ya = YA(kurve(st, 'a', tm)), unter = ya > Y(kurve(st, 're', tm));
-  txt(s, X(tm), unter ? ya + 22 : ya - 10, 'A', { 'font-size': 14, fill: C.V, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, X(bestT), bestY, 'A', { 'font-size': 16, fill: C.V, 'font-weight': 600, 'text-anchor': 'middle' });
   if (o.t !== undefined) {
     line(s, X(o.t), Y(0), X(o.t), Y(k.max), { stroke: C.L, 'stroke-width': 2 });
-    txt(s, X(o.t) + 5, Y(0) - 6, `${o.t} °C`, { 'font-size': 15.5, fill: C.L, 'font-weight': 600 });
+    txt(s, X(o.t) + 5, Y(0) - 6, `${o.t} °C`, { 'font-size': 16, fill: C.L, 'font-weight': 600 });
     for (const [v, y] of [[wert(st, 'rm', o.t), Y], [wert(st, 're', o.t), Y]] as const) s.append(el('circle', { cx: X(o.t), cy: y(v), r: 3.5, fill: C.L }));
     s.append(el('circle', { cx: X(o.t), cy: YA(wert(st, 'a', o.t)), r: 3.5, fill: C.L }));
   }
@@ -332,13 +336,13 @@ export function tabelle(hervor?: string) {
   s.append(el('rect', { x: xs[0], y: y0, width: xs[8] - xs[0], height: KH, fill: '#f6efe0', stroke: C.INK }));
   const kopf1 = ['Stahl', 'Werkst.-', 'Härtet.', 'Abkühl-', 'HRC n.', 'HRC nach Anlassen bei'];
   const kopf2 = ['', 'Nr.', 'in °C', 'mittel', 'Härten', '100 °C', '200 °C', '300 °C'];
-  kopf1.forEach((t, i) => txt(s, i === 5 ? (xs[5] + xs[8]) / 2 : (xs[i] + xs[i + 1]) / 2, y0 + 26, t, { 'font-size': 15, 'text-anchor': 'middle' }));
-  kopf2.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y0 + 60, t, { 'font-size': 15, 'text-anchor': 'middle' }));
+  kopf1.forEach((t, i) => txt(s, i === 5 ? (xs[5] + xs[8]) / 2 : (xs[i] + xs[i + 1]) / 2, y0 + 26, t, { 'font-size': 18, 'text-anchor': 'middle' }));
+  kopf2.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y0 + 60, t, { 'font-size': 18, 'text-anchor': 'middle' }));
   KALT.forEach((k, r) => {
     const y = y0 + KH + r * RH;
     if (k.name === hervor) s.append(el('rect', { x: xs[0], y, width: xs[8] - xs[0], height: RH, fill: '#dbe6fb' }));
     const zellen = [k.name, k.nr, `${k.von}…${k.bis}`, k.mittel, ...k.hrc.map(String)];
-    zellen.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y + 27, t, { 'font-size': 16, 'text-anchor': 'middle' }));
+    zellen.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y + 27, t, { 'font-size': 18, 'text-anchor': 'middle' }));
     line(s, xs[0], y + RH, xs[8], y + RH, { stroke: '#c9ced6' });
   });
   const yEnde = y0 + KH + KALT.length * RH;
@@ -372,17 +376,17 @@ export function flamm() {
   line(s, 360, 105, 360, 80, { stroke: '#a68512', 'stroke-width': 3 });
   // Vorschub
   line(s, 420, 135, 520, 135, { stroke: C.V, 'stroke-width': 4, 'marker-end': ref(s, 'V') });
-  txt(s, 470, 122, 'Vorschub', { 'font-size': 16, 'text-anchor': 'middle', fill: C.V });
+  txt(s, 470, 122, 'Vorschub', { 'font-size': 17, 'text-anchor': 'middle', fill: C.V });
   // Nummern
   const nr = (n: number, x: number, y: number, px: number, py: number) => {
     line(s, x, y, px, py, { stroke: C.INK });
-    s.append(el('circle', { cx: x, cy: y, r: 12, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
-    txt(s, x, y + 5, String(n), { 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle' });
+    s.append(el('circle', { cx: x, cy: y, r: 14, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
+    txt(s, x, y + 6, String(n), { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' });
   };
   nr(1, 430, 60, 385, 110);
   nr(2, 200, 60, 265, 110);
-  nr(3, 120, 288, 150, 206);
-  nr(4, 420, 288, 360, 208);
+  nr(3, 120, 283, 150, 206);
+  nr(4, 420, 283, 360, 208);
   return s;
 }
 export const FLAMM_TEILE = ['Brenner', 'Wasserbrause', 'gehärtete Randschicht', 'glühende Randzone'];
@@ -411,15 +415,15 @@ export function anlassBereiche(o: { frage?: 'haerte' | 'verg' | 'anlass'; c?: nu
   // Raster und Achsen
   for (let t = 0; t <= 1200; t += 200) {
     line(s, X(0), Y(t), X(1.3), Y(t), { stroke: '#e3e6ea' });
-    txt(s, X(0) - 8, Y(t) + 5, String(t), { 'font-size': 15, 'text-anchor': 'end', fill: C.GRAU });
+    txt(s, X(0) - 8, Y(t) + 5, String(t), { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
   }
   for (let c = 0; c <= 1.2001; c += 0.2) {
     line(s, X(c), Y(0), X(c), Y(0) + 5, { stroke: C.INK });
-    txt(s, X(c), Y(0) + 20, fmt(c, 1), { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, X(c), Y(0) + 20, fmt(c, 1), { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   }
   line(s, X(0), Y(0), X(1.3), Y(0), { stroke: C.INK });
   line(s, X(0), Y(0), X(0), Y(1200), { stroke: C.INK });
-  txt(s, X(0) - 8, Y(1200) - 10, '°C', { 'font-size': 15, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, X(0) - 8, Y(1200) - 10, '°C', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, X(0.65), Y(0) + 42, 'Kohlenstoffgehalt in %', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   // Linien
   const gsP: string[] = [], seP: string[] = [];
@@ -429,18 +433,18 @@ export function anlassBereiche(o: { frage?: 'haerte' | 'verg' | 'anlass'; c?: nu
   s.append(el('polyline', { points: seP.join(' '), fill: 'none', stroke: C.INK, 'stroke-width': 2.5 }));
   line(s, X(0.02), Y(723), X(1.3), Y(723), { stroke: C.INK, 'stroke-width': 2.5 });
   s.append(el('path', { d: `M${X(0)},${Y(911)} L${X(0.02)},${Y(723)} L${X(0.008)},${Y(0)}`, fill: 'none', stroke: C.INK, 'stroke-width': 2 }));
-  txt(s, X(0) + 6, Y(911) - 8, 'G', { 'font-size': 14, 'font-weight': 700 });
-  txt(s, X(0.02) + 6, Y(723) + 18, 'P', { 'font-size': 14, 'font-weight': 700 });
-  txt(s, X(0.8) - 5, Y(723) + 20, 'S', { 'font-size': 14, 'font-weight': 700 });
-  txt(s, X(1.3) - 14, Y(723) + 20, 'K', { 'font-size': 14, 'font-weight': 700 });
-  txt(s, X(1.3) - 14, Y(se(1.3)) - 8, 'E', { 'font-size': 14, 'font-weight': 700 });
-  txt(s, X(0.65), Y(1080), 'Austenit', { 'font-size': 15.5, 'text-anchor': 'middle' });
+  txt(s, X(0) + 6, Y(911) - 8, 'G', { 'font-size': 16, 'font-weight': 700 });
+  txt(s, X(0.02) + 6, Y(723) + 18, 'P', { 'font-size': 16, 'font-weight': 700 });
+  txt(s, X(0.8) - 5, Y(723) + 20, 'S', { 'font-size': 16, 'font-weight': 700 });
+  txt(s, X(1.3) - 14, Y(723) + 20, 'K', { 'font-size': 16, 'font-weight': 700 });
+  txt(s, X(1.3) - 14, Y(se(1.3)) - 8, 'E', { 'font-size': 16, 'font-weight': 700 });
+  txt(s, X(0.65), Y(1080), 'Austenit', { 'font-size': 16, 'text-anchor': 'middle' });
   // Namen der Bänder
   const name = (k: 'haerte' | 'verg' | 'anlass', x: number, y: number, t: string) =>
-    txt(s, x, y, o.frage === k ? '?' : o.frage ? '' : t, { 'font-size': o.frage === k ? 20 : 15, 'font-weight': o.frage === k ? 700 : 400, 'text-anchor': 'middle', fill: '#1f3b57' });
+    txt(s, x, y, o.frage === k ? '?' : o.frage ? '' : t, { 'font-size': o.frage === k ? 20 : 16, 'font-weight': o.frage === k ? 700 : 400, 'text-anchor': 'middle', fill: '#1f3b57' });
   name('haerte', X(0.3), Y(gsk(0.3) + 60) - 8, 'Härtetemperatur');
   name('verg', X(0.4), Y(640) + 4, 'Anlassen beim');
-  if (o.frage !== 'verg' && !o.frage) txt(s, X(0.4), Y(640) + 24, 'Vergüten', { 'font-size': 15, 'text-anchor': 'middle', fill: '#1f3b57' });
+  if (o.frage !== 'verg' && !o.frage) txt(s, X(0.4), Y(640) + 24, 'Vergüten', { 'font-size': 16, 'text-anchor': 'middle', fill: '#1f3b57' });
   name('anlass', X(0.75), Y(275) + 6, 'Anlassen beim Härten');
   if (o.c !== undefined) {
     const th = haertetemp(o.c), bis = o.wert ? th : gsk(o.c);
@@ -471,10 +475,10 @@ export function einhaertung(d: number, tiefe: number, durch: boolean) {
     txt(s, 335, y, t, { 'font-size': 16.5 });
   };
   lbl(70, cx + R * 0.72, cy - R * 0.62, 'gehärtete Randschicht');
-  txt(s, 335, 92, '(Martensit, hart)', { 'font-size': 15, fill: C.GRAU });
+  txt(s, 335, 92, '(Martensit, hart)', { 'font-size': 16, fill: C.GRAU });
   if (rk > 0) {
     lbl(170, cx + rk * 0.4, cy + rk * 0.3, 'Kern ungehärtet');
-    txt(s, 335, 192, '(Perlit, zäh)', { 'font-size': 15, fill: C.GRAU });
+    txt(s, 335, 192, '(Perlit, zäh)', { 'font-size': 16, fill: C.GRAU });
   } else txt(s, 335, 180, 'ganz durchgehärtet', { 'font-size': 16.5 });
   return s;
 }
@@ -490,9 +494,9 @@ export function anlassfarben(o: { frage?: boolean } = {}) {
   // Brenner links
   for (let i = 0; i < 3; i++) s.append(el('path', { d: `M${20 + i * 10},200 L${28 + i * 10},150 L${36 + i * 10},200 Z`, fill: '#f28b2e', stroke: '#c2410c', 'stroke-width': 0.8 }));
   line(s, 120, 175, 520, 175, { stroke: C.V, 'stroke-width': 4, 'marker-end': ref(s, 'V') });
-  txt(s, 320, 200, 'Wärme fliesst vom heissen Ende zum kühlen Ende', { 'font-size': 15, 'text-anchor': 'middle', fill: C.V });
-  txt(s, 60, 55, o.frage ? 'heisses Ende' : 'heiss: blau', { 'font-size': 15.5 });
-  txt(s, 580, 55, o.frage ? 'kühles Ende' : 'kühler: gelb, dann blank', { 'font-size': 15.5, 'text-anchor': 'end' });
+  txt(s, 320, 200, 'Wärme fliesst vom heissen Ende zum kühlen Ende', { 'font-size': 16, 'text-anchor': 'middle', fill: C.V });
+  txt(s, 60, 55, o.frage ? 'heisses Ende' : 'heiss: blau', { 'font-size': 16 });
+  txt(s, 580, 55, o.frage ? 'kühles Ende' : 'kühler: gelb, dann blank', { 'font-size': 16, 'text-anchor': 'end' });
   if (o.frage) ['A', 'B', 'C', 'D'].forEach((n, i) => txt(s, 50 + w * (i * 1.5 + 0.9), 112, n, { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: '#fff', stroke: '#222', 'stroke-width': 0.6 }));
   return s;
 }
@@ -526,26 +530,26 @@ export function waermeAngabe(zeilen: string[]) {
 export function tabelleVerg(hervor?: string) {
   const L = VERG;
   const RH = 40, KH = 70;
-  const s = blatt(KH + L.length * RH + 70, 'Wärmebehandlung von Vergütungsstählen');
+  const s = blatt(KH + L.length * RH + 100, 'Wärmebehandlung von Vergütungsstählen');
   const xs = [6, 126, 210, 330, 500, 634];
   const y0 = 40;
   txt(s, 320, 26, 'Vergüten (Auszug TB)', { 'font-size': 18, 'font-weight': 600, 'text-anchor': 'middle' });
   s.append(el('rect', { x: xs[0], y: y0, width: xs[5] - xs[0], height: KH, fill: '#f6efe0', stroke: C.INK }));
   const kopf1 = ['Stahl', 'Werkst.-', 'Härten¹⁾', 'Abschreck-', 'Anlassen'];
   const kopf2 = ['', 'Nr.', 'in °C', 'mittel', 'in °C'];
-  kopf1.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y0 + 28, t, { 'font-size': 15, 'text-anchor': 'middle' }));
-  kopf2.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y0 + 54, t, { 'font-size': 15, 'text-anchor': 'middle' }));
+  kopf1.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y0 + 28, t, { 'font-size': 18, 'text-anchor': 'middle' }));
+  kopf2.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y0 + 54, t, { 'font-size': 18, 'text-anchor': 'middle' }));
   L.forEach((k, r) => {
     const y = y0 + KH + r * RH;
     if (k.name === hervor) s.append(el('rect', { x: xs[0], y, width: xs[5] - xs[0], height: RH, fill: '#dbe6fb' }));
     const zellen = [k.name, k.nr, `${k.von}…${k.bis}`, k.mittel, `${k.anlassen[0]}…${k.anlassen[1]}`];
-    zellen.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y + 26, t, { 'font-size': 16, 'text-anchor': 'middle' }));
+    zellen.forEach((t, i) => txt(s, (xs[i] + xs[i + 1]) / 2, y + 26, t, { 'font-size': 18, 'text-anchor': 'middle' }));
     line(s, xs[0], y + RH, xs[5], y + RH, { stroke: '#c9ced6' });
   });
   const yEnde = y0 + KH + L.length * RH;
   s.append(el('rect', { x: xs[0], y: y0, width: xs[5] - xs[0], height: yEnde - y0, fill: 'none', stroke: C.INK }));
   for (let i = 1; i < 5; i++) line(s, xs[i], y0, xs[i], yEnde, { stroke: C.INK, 'stroke-width': 0.8 });
-  txt(s, xs[0] + 4, yEnde + 26, '¹⁾ unterer Wert: Abschrecken in Wasser,', { 'font-size': 15, fill: C.GRAU });
-  txt(s, xs[0] + 24, yEnde + 46, 'oberer Wert: Abschrecken in Öl', { 'font-size': 15, fill: C.GRAU });
+  txt(s, xs[0] + 4, yEnde + 28, '¹⁾ unterer Wert: Abschrecken in Wasser,', { 'font-size': 18, fill: C.GRAU });
+  txt(s, xs[0] + 24, yEnde + 52, 'oberer Wert: Abschrecken in Öl', { 'font-size': 18, fill: C.GRAU });
   return s;
 }
