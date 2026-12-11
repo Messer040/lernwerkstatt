@@ -39,6 +39,8 @@ import { druckHydraulik } from './physik/druck';
 import { waerme } from './physik/waerme';
 import { laengen } from './mathe/laengen';
 import { elektroLeistung } from './elektro/leistung';
+import { gemischt } from './elektro/gemischt';
+import { WISSEN as W_GM } from './elektro/gemischt/extra';
 import { WISSEN as W_PD } from './physik/druck/extra';
 import { WISSEN as W_PW } from './physik/waerme/extra';
 import { WISSEN as W_LA } from './mathe/laengen/extra';
@@ -117,9 +119,9 @@ export const FAECHER: Fach[] = [
     id: 'elektro',
     title: 'Elektrotechnik',
     kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Relais und Selbsthaltung',
-    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, spannungsteiler, masche, elektroLeistung, relais],
-    geplant: ['Gemischte Schaltungen', 'Brückenschaltung', 'Widerstand messen', 'Spannungsquelle und Anpassung'],
-    wissen: [...WISSEN_ELEKTRO, ...W_EL],
+    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, elektroLeistung, relais],
+    geplant: ['Brückenschaltung', 'Widerstand messen', 'Spannungsquelle und Anpassung'],
+    wissen: [...WISSEN_ELEKTRO, ...W_EL, ...W_GM],
   },
   {
     id: 'maschinen',

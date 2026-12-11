@@ -21,6 +21,7 @@ import * as AG from './mathe/allgemein/extra';
 import * as GR from './mathe/grundrechnen/extra';
 import * as QM from './zeichnung/qualitaet/extra';
 import * as DG from './mathe/diagramme/extra';
+import * as GM from './elektro/gemischt/extra';
 
 export const FORMELN: Record<string, Record<string, string[]>> = {
   'physik/addieren': {
@@ -765,3 +766,4 @@ FORMELN['mathe/allgemein'] = AG.FORMELN;
 FORMELN['mathe/grundrechnen'] = GR.FORMELN;
 FORMELN['zeichnung/qualitaet'] = QM.FORMELN;
 FORMELN['mathe/diagramme'] = DG.FORMELN;
+FORMELN['elektro/gemischt'] = GM.FORMELN;

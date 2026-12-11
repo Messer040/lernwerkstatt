@@ -23,6 +23,7 @@ import * as PD from './physik/druck/extra';
 import * as PW from './physik/waerme/extra';
 import * as LA from './mathe/laengen/extra';
 import * as EL from './elektro/leistung/extra';
+import * as GM from './elektro/gemischt/extra';
 import * as PY from './mathe/pythagoras/extra';
 import * as WF from './mathe/winkelfunktionen/extra';
 import * as FL from './mathe/flaechen/extra';
@@ -93,4 +94,4 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };
 
-Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER, PD.BILDER, PW.BILDER, LA.BILDER, EL.BILDER, PY.BILDER, WF.BILDER, FL.BILDER, VO.BILDER, AG.BILDER, GR.BILDER, QM.BILDER, DG.BILDER);
+Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER, PD.BILDER, PW.BILDER, LA.BILDER, EL.BILDER, PY.BILDER, WF.BILDER, FL.BILDER, VO.BILDER, AG.BILDER, GR.BILDER, QM.BILDER, DG.BILDER, GM.BILDER);
