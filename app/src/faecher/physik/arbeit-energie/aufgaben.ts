@@ -66,7 +66,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'abx1', karte: 'arbeit', stufe: 1, familie: 'rechnen', src: 'Buch Arbeit, Beispiel Hubarbeit',
     title: 'Gussstück heben',
-    gen: () => ({ FG: pick([1500, 2000, 3000]), h: pick([1.5, 2, 2.5]) }),
+    gen: erst({ FG: 2000, h: 1.5 }, () => ({ FG: pick([1500, 2000, 3000]), h: pick([1.5, 2, 2.5]) })),
     draw: (p) => B.lift(p, { lab: 'Gussstück', FG: `F_G = ${p.FG} N` }),
     text: (p) => `Ein Gussstück mit ${f('F_G = ' + p.FG + ' N')} wird ${l(fmt(p.h) + ' m')} hoch gehoben. Welche Arbeit ist dafür nötig?`,
     asks: (p) => [{ k: 'W', unit: 'N·m', v: p.FG * p.h }],
@@ -88,7 +88,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'abx2', karte: 'arbeit', stufe: 1, familie: 'rechnen', src: 'Buch Arbeit, Beispiel Reibungsarbeit',
     title: 'Maschinentisch verschieben',
-    gen: () => ({ m: pick([200, 300, 500]), s: pick([1000, 1500, 2000]), mu: pick([0.05, 0.08, 0.1]) }),
+    gen: erst({ m: 300, s: 1500, mu: 0.08 }, () => ({ m: pick([200, 300, 500]), s: pick([1000, 1500, 2000]), mu: pick([0.05, 0.08, 0.1]) })),
     draw: (p) => B.schieb2({ s: p.s }, { FG: `m = ${p.m} kg`, s: `s = ${fmt(p.s / 1000)} m`, mu: `μ = ${fmt(p.mu)}` }),
     text: (p) => `Ein Maschinentisch mit m = ${p.m} kg wird ${l(fmt(p.s / 1000) + ' m')} weit verschoben. Wie gross ist die Reibungsarbeit bei μ = ${fmt(p.mu)}? (g = 9,81 m/s²)`,
     asks: (p) => [
@@ -116,7 +116,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab1', karte: 'arbeit', stufe: 1, familie: 'rechnen', src: 'Buch Arbeit, Nr. 1',
     title: 'Aufzug',
-    gen: () => ({ FG: pick([8000, 11200, 15000]), h: pick([9, 12.5, 15]) }),
+    gen: erst({ FG: 11200, h: 12.5 }, () => ({ FG: pick([8000, 11200, 15000]), h: pick([9, 12.5, 15]) })),
     draw: (p) => B.lift(p, { lab: 'Maschine', FG: `F_G = ${p.FG} N` }),
     text: (p) => `Ein Aufzug fördert eine Maschine mit ${f('F_G = ' + p.FG + ' N')} auf ${l(fmt(p.h) + ' m')} Höhe. Welche Hubarbeit ist nötig (in kN·m)?`,
     asks: (p) => [{ k: 'W', unit: 'kN·m', v: (p.FG * p.h) / 1000 }],
@@ -138,7 +138,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab2', karte: 'arbeit', stufe: 2, familie: 'kette', src: 'Buch Arbeit, Nr. 2',
     title: 'Betonpumpe',
-    gen: () => ({ V: pick([3, 5, 8]), rho: 2.45, h: pick([8, 11.5, 15]) }),
+    gen: erst({ V: 5, rho: 2.45, h: 11.5 }, () => ({ V: pick([3, 5, 8]), rho: 2.45, h: pick([8, 11.5, 15]) })),
     draw: (p) => B.beton({ h: `h = ${fmt(p.h)} m`, V: `V = ${p.V} m³ Beton, ρ = ${fmt(p.rho)} kg/dm³` }),
     text: (p) => `Eine Betonpumpe fördert ${p.V} m³ Beton (ρ = ${fmt(p.rho)} kg/dm³) auf ${l(fmt(p.h) + ' m')} Höhe. Wie gross sind a) die Masse und b) die Hubarbeit in kN·m? (g = 9,81 m/s²)`,
     asks: (p) => {
@@ -173,7 +173,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab3', karte: 'arbeit', stufe: 2, familie: 'kette', src: 'Buch Arbeit, Nr. 3',
     title: 'Zylindrisches Werkstück heben',
-    gen: () => ({ L: pick([1, 1.5, 2]), d: pick([300, 435, 500]), rho: 7.25, h: pick([0.8, 1.2]) }),
+    gen: erst({ L: 1.5, d: 435, rho: 7.25, h: 0.8 }, () => ({ L: pick([1, 1.5, 2]), d: pick([300, 435, 500]), rho: 7.25, h: pick([0.8, 1.2]) })),
     draw: (p) => B.lift({ h: p.h }, { cyl: true, lab: `ø${p.d} × ${fmt(p.L)} m`, FG: 'F_G = ?' }),
     text: (p) => `Ein zylindrisches Werkstück aus Gusseisen (ρ = ${fmt(p.rho)} kg/dm³) ist ${l(fmt(p.L) + ' m')} lang und hat ${l('ø' + p.d + ' mm')}. Es wird mit einem Kran ${l(fmt(p.h) + ' m')} hoch gehoben. Berechne a) das Volumen, b) die Masse und c) die Hubarbeit in kN·m. (g = 9,81 m/s²)`,
     asks: (p) => {
@@ -210,7 +210,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab4', karte: 'arbeit', stufe: 1, familie: 'rechnen', src: 'Buch Arbeit, Nr. 4',
     title: 'Vorschubeinheit',
-    gen: () => ({ FG: pick([2000, 3250, 4000]), s: pick([300, 430, 600]), mu: pick([0.05, 0.08, 0.1]) }),
+    gen: erst({ FG: 3250, s: 430, mu: 0.08 }, () => ({ FG: pick([2000, 3250, 4000]), s: pick([300, 430, 600]), mu: pick([0.05, 0.08, 0.1]) })),
     draw: (p) => B.schieb2({ s: p.s }, { FG: `F_G = ${p.FG} N`, mu: `μ = ${fmt(p.mu)}` }),
     text: (p) => `Eine Vorschubeinheit (${f('F_G = ' + p.FG + ' N')}) legt ${l(p.s + ' mm')} zurück. Die Reibungszahl der Führung ist μ = ${fmt(p.mu)}. Wie gross sind a) die Reibungskraft und b) die Reibungsarbeit?`,
     asks: (p) => [
@@ -235,7 +235,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab6', karte: 'arbeit', stufe: 3, familie: 'kette', src: 'Buch Arbeit, Nr. 6',
     title: 'Drehversuch: Arbeit in W·h',
-    gen: () => ({ Fc: pick([500, 650, 800]), l: pick([300, 425, 500]), d: pick([60, 85, 100]), f: pick([0.25, 0.5]) }),
+    gen: erst({ Fc: 650, l: 425, d: 85, f: 0.5 }, () => ({ Fc: pick([500, 650, 800]), l: pick([300, 425, 500]), d: pick([60, 85, 100]), f: pick([0.25, 0.5]) })),
     draw: (p) => B.drehV(p),
     text: (p) => `Bei einem Drehversuch wirkt die Schnittkraft ${f('F_c = ' + p.Fc + ' N')}. Eine Welle (${l('l = ' + p.l + ' mm')}, mittlerer ${l('d = ' + p.d + ' mm')}) wird mit dem Vorschub f = ${fmt(p.f)} mm pro Umdrehung überdreht. Berechne a) die Anzahl Umdrehungen, b) den Schnittweg s und c) die Arbeit in W·h.`,
     asks: (p) => {
@@ -352,7 +352,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'abx3', karte: 'feder', stufe: 1, familie: 'rechnen', src: 'Buch Arbeit, Beispiel Feder-Spannarbeit',
     title: 'Feder vorspannen',
-    gen: () => ({ R: pick([5, 9.25, 12, 20]), s: pick([15, 20, 25, 30]) }),
+    gen: erst({ R: 9.25, s: 25 }, () => ({ R: pick([5, 9.25, 12, 20]), s: pick([15, 20, 25, 30]) })),
     draw: (p) => B.feder(p, { R: `R = ${fmt(p.R)} N/mm`, F: 'F' }),
     text: (p) => `Welche Federarbeit (Federenergie W_p) ist nötig, wenn eine Feder mit der Federrate R = ${fmt(p.R)} N/mm um ${l(p.s + ' mm')} vorgespannt wird?`,
     asks: (p) => [{ k: 'W_p', unit: 'N·m', v: (p.R * p.s * p.s) / 2000 }],
@@ -374,7 +374,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab5', karte: 'feder', stufe: 1, familie: 'rechnen', src: 'Buch Arbeit, Nr. 5',
     title: 'Druckfeder',
-    gen: () => ({ R: pick([10, 24.5, 30]), s: pick([15, 23, 30]) }),
+    gen: erst({ R: 24.5, s: 23 }, () => ({ R: pick([10, 24.5, 30]), s: pick([15, 23, 30]) })),
     draw: (p) => B.feder(p, { R: `R = ${fmt(p.R)} N/mm`, F: 'F = ?' }),
     text: (p) => `Eine Druckfeder mit R = ${fmt(p.R)} N/mm wird ohne Vorspannung eingebaut. Wie gross sind a) die Federkraft bei ${l('s = ' + p.s + ' mm')} und b) die Federenergie W_p?`,
     asks: (p) => [
@@ -624,7 +624,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'abx4', karte: 'energie', stufe: 1, familie: 'rechnen', src: 'Buch Energie, Beispiel Standuhr',
     title: 'Uhrengewicht hochziehen',
-    gen: () => ({ FG: pick([30, 45, 60]), h: pick([1.2, 1.6, 1.8]) }),
+    gen: erst({ FG: 45, h: 1.6 }, () => ({ FG: pick([30, 45, 60]), h: pick([1.2, 1.6, 1.8]) })),
     draw: (p) => B.lift(p, { lab: 'Uhrengewicht', FG: `F_G = ${p.FG} N` }),
     text: (p) => `Das Gewicht einer Standuhr (${f('F_G = ' + p.FG + ' N')}) wird ${l(fmt(p.h) + ' m')} hochgezogen. Wie gross ist seine potenzielle Energie?`,
     asks: (p) => [{ k: 'W_p', unit: 'N·m', v: p.FG * p.h }],
@@ -646,7 +646,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab7', karte: 'energie', stufe: 2, familie: 'kette', src: 'Buch Energie, Nr. 7',
     title: 'Pumpspeicherwerk',
-    gen: () => ({ L: pick([0.3, 0.32, 0.5]), B: pick([60, 85, 100]), T: pick([10, 16.5, 20]), h: pick([200, 283, 400]) }),
+    gen: erst({ L: 0.32, B: 85, T: 16.5, h: 283 }, () => ({ L: pick([0.3, 0.32, 0.5]), B: pick([60, 85, 100]), T: pick([10, 16.5, 20]), h: pick([200, 283, 400]) })),
     draw: (p) => B.pumpspeicher(p),
     text: (p) => `Das Oberbecken eines Pumpspeicherwerks ist ${fmt(p.L)} km lang, ${p.B} m breit und ${fmt(p.T)} m tief. Die Fallhöhe bis zum Unterbecken ist ${l(p.h + ' m')}. Berechne a) das Volumen und b) die gespeicherte Energie in kW·h und c) in MW·h. (ρ Wasser = 1000 kg/m³, g = 9,81 m/s²)`,
     asks: (p) => {
@@ -685,7 +685,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab8', karte: 'energie', stufe: 2, familie: 'kette', src: 'Buch Energie, Nr. 8',
     title: 'Splitter einer Schleifscheibe',
-    gen: () => ({ v: pick([35, 50, 80]), m: pick([5, 12, 20]), s: pick([1, 1.5, 3]) }),
+    gen: erst({ v: 80, m: 12, s: 1.5 }, () => ({ v: pick([35, 50, 80]), m: pick([5, 12, 20]), s: pick([1, 1.5, 3]) })),
     draw: (p) => B.schleifscheibe({ m: `m = ${p.m} g`, v: `v_c = ${p.v} m/s` }),
     text: (p) => `Von einer Hochgeschwindigkeits-Schleifscheibe (${w('v_c = ' + p.v + ' m/s')}) löst sich ein Teilchen mit m = ${p.m} g. Wie gross sind a) seine kinetische Energie und b) die mittlere Bremskraft, wenn es in der Haut nach ${l(fmt(p.s) + ' mm')} gestoppt wird?`,
     asks: (p) => {
@@ -720,7 +720,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab9', karte: 'energie', stufe: 1, familie: 'rechnen', src: 'Buch Energie, Nr. 9',
     title: 'Pkw abbremsen',
-    gen: () => ({ m: pick([900, 1200, 1600]), v1: pick([30, 50, 60]), v2: pick([80, 100, 120]) }),
+    gen: erst({ m: 1200, v1: 60, v2: 120 }, () => ({ m: pick([900, 1200, 1600]), v1: pick([30, 50, 60]), v2: pick([80, 100, 120]) })),
     draw: (p) => B.wagen({ m: `m = ${p.m} kg`, v: `${p.v1} / ${p.v2} km/h` }),
     text: (p) => `Ein Pkw (m = ${p.m} kg) wird bis zum Stillstand abgebremst. Welche Bremsarbeit ist nötig a) bei ${w('v_1 = ' + p.v1 + ' km/h')} und b) bei ${w('v_2 = ' + p.v2 + ' km/h')}?`,
     asks: (p) => [
@@ -848,7 +848,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'abx5', karte: 'erhaltung', stufe: 2, familie: 'kette', src: 'Buch Energie, Beispiel Fallhammer',
     title: 'Riemenfallhammer',
-    gen: () => ({ m: pick([150, 250, 400]), v: pick([5, 6, 7]), s: pick([3, 5, 8]) }),
+    gen: erst({ m: 250, v: 6, s: 5 }, () => ({ m: pick([150, 250, 400]), v: pick([5, 6, 7]), s: pick([3, 5, 8]) })),
     draw: (p) => B.hammer(p, { v: `v = ${p.v} m/s` }),
     text: (p) => `Der Bär eines Riemenfallhammers (m = ${p.m} kg) trifft mit ${w('v = ' + p.v + ' m/s')} auf. Wie gross sind a) seine kinetische Energie und b) die mittlere Verformungskraft bei ${l(p.s + ' mm')} Verformungsweg?`,
     asks: (p) => {
@@ -884,7 +884,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'ab10', karte: 'erhaltung', stufe: 3, familie: 'kette', src: 'Buch Energie, Nr. 10',
     title: 'Pendelschlagwerk',
-    gen: () => ({ m: pick([15, 21.735, 30]), h: pick([1200, 1407, 1500]), h2: pick([150, 220, 400]) }),
+    gen: erst({ m: 21.735, h: 1407, h2: 220 }, () => ({ m: pick([15, 21.735, 30]), h: pick([1200, 1407, 1500]), h2: pick([150, 220, 400]) })),
     draw: (p) => B.pendel(p),
     text: (p) => `Der Hammer eines Pendelschlagwerks (m = ${fmt(p.m, 3)} kg) wird ${l(p.h + ' mm')} hoch angehoben. Berechne a) seine potenzielle Energie, b) seine Geschwindigkeit beim Auftreffen auf die Probe und c) die verbrauchte Schlagarbeit, wenn er danach bis ${l('s_2 = ' + p.h2 + ' mm')} durchschwingt. (g = 9,81 m/s²)`,
     asks: (p) => [

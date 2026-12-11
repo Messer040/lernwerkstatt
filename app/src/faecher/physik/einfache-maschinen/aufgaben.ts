@@ -1,6 +1,7 @@
 // Aufgaben zum Kapitel Einfache Maschinen, Flaschenzüge: Rollen, schiefe Ebene, Keil, Schraube.
 import { task, type Task } from '../../../core/types';
-import { eq, f, l } from '../../../core/text';
+import { eq, f, l, v as w } from '../../../core/text';
+import { erst } from '../../../core/erst';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
 
@@ -19,17 +20,8 @@ const KR = {
   beg: 'Kreativ · Begründen',
 };
 
-/** Beim ersten Aufruf die Buchwerte, danach Zufallswerte. */
-function buch<P>(b: P, zufall: () => P): () => P {
-  let erst = true;
-  return () => {
-    if (erst) {
-      erst = false;
-      return b;
-    }
-    return zufall();
-  };
-}
+/** Beim ersten Aufruf die Buchwerte, danach Zufallswerte (mit Vorschau, die den ersten Aufruf nicht verbraucht). */
+const buch = erst;
 
 /** Schiefe Ebene aus Höhe und Länge zeichnen. */
 const eb = (p: { h: number; s: number }, o: Parameters<typeof B.ebene>[1] = {}) =>
@@ -852,5 +844,308 @@ export const AUFGABEN: Task[] = [
         'Kombiniert: Schraube und Reibung.',
       ];
     },
+  }),
+
+  // ---------- Abgleich Rechenbuch S. 91–94, 263 (P28, 11.12.2026) ----------
+
+  task({
+    id: 'm33', karte: 'rollen', stufe: 1, familie: 'umgekehrt', src: 'Rechenbuch S. 94, Nr. 1',
+    title: 'Rollenflaschenzug: Last aus der Handkraft',
+    // Buchwerte: 3 feste und 3 lose Rollen, F = 300 N, h = 12 m → n = 6, F_G = 1800 N, s = 72 m
+    gen: buch({ r: 3, F: 300, h: 12 }, () => ({ r: pick([2, 3]), F: pick([200, 250, 300, 400]), h: pick([3, 5, 8, 12]) })),
+    draw: (p) => B.rolle({ typ: 'zug', n: 2 * p.r, F: `F = ${p.F} N`, FG: 'F_G = ?', h: `h = ${p.h} m`, m: `${p.r} feste, ${p.r} lose Rollen`, anzahl: false }),
+    text: (p) => `Ein Rollenflaschenzug hat ${p.r} feste und ${p.r} lose Rollen. Die Handkraft ist ${f('F = ' + p.F + ' N')}. Reibung und Gewicht der Unterflasche werden vernachlässigt. Berechne a) die Last F_G, die man damit heben kann, und b) den Kraftweg s bei einem Lastweg ${l('h = ' + p.h + ' m')}.`,
+    asks: (p) => [
+      { k: 'a) F_G', unit: 'N', v: 2 * p.r * p.F },
+      { k: 'b) s', unit: 'm', v: 2 * p.r * p.h },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.r * p.F, msg: 'Du hast nur die losen Rollen gezählt. Jede lose Rolle hängt an 2 Seilen: n = 2 · ' + p.r + ' = ' + 2 * p.r + '.' },
+      { ask: 0, v: p.F / (2 * p.r), msg: 'Du hast geteilt. Die Last ist grösser als die Handkraft: F_G = n · F.' },
+      { ask: 1, v: p.h / (2 * p.r), msg: 'Der Kraftweg ist länger als der Lastweg: s = n · h.' },
+    ],
+    tipps: () => ['Meist gilt: Anzahl tragende Seile = Anzahl Rollen (feste und lose zusammen).', 'F = F_G : n, also F_G = n · F. Und s = n · h.', 'n = 2 · Anzahl lose Rollen'],
+    loesung: (p) => [
+      `Tragende Seile: ${eq('n = ' + p.r + ' + ' + p.r + ' = ' + 2 * p.r)} (jede lose Rolle hängt an 2 Seilen)`,
+      `a) ${eq(f('F') + ' = ' + f('F_G') + ' : n ⇒ ' + f('F_G') + ' = n · ' + f('F') + ' = ' + 2 * p.r + ' · ' + p.F + ' N = ' + f(2 * p.r * p.F + ' N'))}`,
+      `b) ${eq(l('s') + ' = n · ' + l('h') + ' = ' + 2 * p.r + ' · ' + p.h + ' m = ' + l(2 * p.r * p.h + ' m'))}`,
+      `Kontrolle: ${eq(w('W') + ' = ' + f('F') + ' · ' + l('s') + ' = ' + p.F + ' N · ' + 2 * p.r * p.h + ' m = ' + w(fmt(p.F * 2 * p.r * p.h) + ' N·m'))} = F_G · h. Goldene Regel.`,
+    ],
+  }),
+
+  task({
+    id: 'm34', karte: 'rollen', stufe: 2, familie: 'rechnen', src: 'Rechenbuch S. 94, Nr. 2',
+    title: 'Flaschenzug mit schwerer Unterflasche',
+    // Buchwerte: F_G = 1880 N, Unterflasche 120 N, n = 5 (Buchbild 2), h = 2500 mm → F = 400 N, s = 12,5 m
+    gen: buch({ FG: 1880, U: 120, n: 5, h: 2500 }, () => ({ FG: pick([1480, 1880, 2380, 2900]), U: pick([80, 100, 120]), n: pick([3, 4, 5]), h: pick([1500, 2000, 2500, 3000]) })),
+    draw: (p) => B.rolle({ typ: 'zug', n: p.n, F: 'F = ?', FG: `F_G = ${p.FG} N`, h: `Hub h = ${p.h} mm`, m: `Unterflasche ${p.U} N` }),
+    text: (p) => `Mit dem Flaschenzug im Bild (${p.n} tragende Seile) soll eine Last ${f('F_G = ' + p.FG + ' N')} gehoben werden. Die Unterflasche (untere Rollen mit Haken) wiegt ${f(p.U + ' N')}. Reibung wird vernachlässigt. a) Welche Handkraft F ist nötig? b) Wie lang ist der Kraftweg s bei einem Hub von ${l(p.h + ' mm')}?`,
+    asks: (p) => [
+      { k: 'a) F', unit: 'N', v: (p.FG + p.U) / p.n },
+      { k: 'b) s', unit: 'm', v: (p.n * p.h) / 1000 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.FG / p.n, msg: 'Du hast die Unterflasche vergessen. Sie hängt auch an den Seilen und wird mitgehoben.' },
+      { ask: 0, v: (p.FG + p.U) / (p.n + 1), msg: 'Du hast das Zugseil mitgezählt. Es trägt nicht.' },
+      { ask: 1, v: p.n * p.h, msg: 'Das ist in mm. Gefragt ist der Weg in m.' },
+    ],
+    tipps: () => ['Die Seile tragen die Last und die Unterflasche.', 'F = (F_G + Unterflasche) : n', 's = n · h'],
+    loesung: (p) => [
+      `Getragen wird: ${eq(p.FG + ' N + ' + p.U + ' N = ' + f(p.FG + p.U + ' N'))}`,
+      `a) ${eq(f('F') + ' = ' + (p.FG + p.U) + ' N : ' + p.n + ' = ' + f(fmt((p.FG + p.U) / p.n) + ' N'))}`,
+      `b) ${eq(l('s') + ' = n · ' + l('h') + ' = ' + p.n + ' · ' + fmt(p.h / 1000) + ' m = ' + l(fmt((p.n * p.h) / 1000) + ' m'))}`,
+      'Merke: Eine schwere Unterflasche gehört zur Last.',
+    ],
+  }),
+
+  task({
+    id: 'm35', karte: 'rollen', stufe: 2, familie: 'umgekehrt', src: 'Rechenbuch S. 94, Nr. 3',
+    title: 'Lose Rolle: Last, Höhe und Arbeit',
+    // Buchwerte: F = 450 N, s = 8 m, Unterflasche 50 N, n = 2 (Buchbild 3) → F_G = 850 N, h = 4 m, W = 3400 N·m (Last), 3600 N·m (aufgewendet)
+    gen: buch({ F: 450, s: 8, U: 50 }, () => ({ F: pick([300, 350, 450, 500]), s: pick([4, 6, 8, 10]), U: pick([30, 40, 50]) })),
+    draw: (p) => B.rolle({ typ: 'lose', F: `F = ${p.F} N`, FG: 'F_G = ?', h: `Kraftweg s = ${p.s} m`, m: `Rolle mit Haken ${p.U} N` }),
+    text: (p) => `Eine Last hängt an einer losen Rolle (2 tragende Seile). Die Handkraft ist ${f('F = ' + p.F + ' N')}, der Kraftweg ${l('s = ' + p.s + ' m')}. Die lose Rolle mit Haken (Unterflasche) wiegt ${f(p.U + ' N')}. a) Wie gross ist die Last F_G? b) Auf welche Höhe h wird sie gehoben? c) Wie gross ist die Hubarbeit an der Last? d) Wie viel Arbeit verrichtet die Hand?`,
+    asks: (p) => [
+      { k: 'a) F_G', unit: 'N', v: 2 * p.F - p.U },
+      { k: 'b) h', unit: 'm', v: p.s / 2 },
+      { k: 'c) W (Last)', unit: 'N·m', v: (2 * p.F - p.U) * (p.s / 2) },
+      { k: 'd) W (Hand)', unit: 'N·m', v: p.F * p.s },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: 2 * p.F, msg: 'Davon trägt ein Teil die Unterflasche. Ziehe ' + p.U + ' N ab.' },
+      { ask: 1, v: 2 * p.s, msg: 'Umgekehrt: Die Last steigt nur halb so weit wie die Hand zieht. h = s : n.' },
+      { ask: 2, v: p.F * p.s, msg: 'Das ist die Arbeit der Hand (Frage d). Darin steckt auch das Heben der Unterflasche.' },
+    ],
+    tipps: () => ['Die 2 Seile tragen zusammen 2 · F. Davon geht die Unterflasche ab.', 'h = s : n', 'Hubarbeit an der Last: W = F_G · h. Arbeit der Hand: W = F · s.'],
+    loesung: (p) => {
+      const FG = 2 * p.F - p.U, h = p.s / 2;
+      return [
+        `a) ${eq('n · ' + f('F') + ' = ' + f('F_G') + ' + Unterflasche ⇒ ' + f('F_G') + ' = 2 · ' + p.F + ' N − ' + p.U + ' N = ' + f(FG + ' N'))}`,
+        `b) ${eq(l('h') + ' = ' + l('s') + ' : n = ' + p.s + ' m : 2 = ' + l(fmt(h) + ' m'))}`,
+        `c) ${eq(w('W') + ' = ' + f('F_G') + ' · ' + l('h') + ' = ' + FG + ' N · ' + fmt(h) + ' m = ' + w(fmt(FG * h) + ' N·m'))}`,
+        `d) ${eq(w('W') + ' = ' + f('F') + ' · ' + l('s') + ' = ' + p.F + ' N · ' + p.s + ' m = ' + w(fmt(p.F * p.s) + ' N·m'))}`,
+        `Der Unterschied ${fmt(p.F * p.s - FG * h)} N·m = ${p.U} N · ${fmt(h)} m hebt die Unterflasche.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'm36', karte: 'ebene', stufe: 1, familie: 'rechnen', src: 'Rechenbuch S. 91, Beispiel Verladerampe',
+    title: 'Ölfass: Rampe oder Hubstapler?',
+    // Buchwerte: F_G = 1000 N, h = 1,40 m, s = 2,80 m → F = 500 N, W_1 = W_2 = 1400 N·m
+    gen: buch({ FG: 1000, h: 1.4, s: 2.8 }, () => ({ FG: pick([800, 1000, 1200, 1500]), h: pick([1, 1.2, 1.4]), s: pick([2.5, 2.8, 3.5, 4]) })),
+    draw: (p) => eb(p, { FG: `F_G = ${p.FG} N`, F: 'F = ?', l: `s = ${fmt(p.s)} m` }),
+    text: (p) => `Ein Ölfass ${f('F_G = ' + p.FG + ' N')} soll auf eine ${l(fmt(p.h) + ' m')} hohe Verladerampe. Reibung wird vernachlässigt. a) Welche Kraft F braucht es, wenn man es über die ${l(fmt(p.s) + ' m')} lange Rampe rollt? b) Welche Arbeit W_1 ist das? c) Welche Arbeit W_2 braucht ein Hubstapler, der es senkrecht hebt?`,
+    asks: (p) => [
+      { k: 'a) F', unit: 'N', v: (p.FG * p.h) / p.s },
+      { k: 'b) W_1', unit: 'N·m', v: p.FG * p.h },
+      { k: 'c) W_2', unit: 'N·m', v: p.FG * p.h },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: (p.FG * p.s) / p.h, msg: 'Du hast h und s vertauscht. Auf der Rampe braucht es weniger Kraft als F_G.' },
+      { ask: 1, v: p.FG * p.s, msg: 'Auf der Rampe wirkt nicht F_G, sondern die kleinere Kraft F. W_1 = F · s.' },
+    ],
+    tipps: () => ['Goldene Regel der Mechanik: Was an Kraft gespart wird, muss an Weg zugesetzt werden.', 'F · s = F_G · h', 'W_1 = F · s und W_2 = F_G · h'],
+    loesung: (p) => {
+      const F = (p.FG * p.h) / p.s;
+      return [
+        `a) ${eq(f('F') + ' = ' + f('F_G') + ' · ' + l('h') + ' : ' + l('s') + ' = ' + p.FG + ' N · ' + fmt(p.h) + ' m : ' + fmt(p.s) + ' m = ' + f(fmt(F) + ' N'))}`,
+        `b) ${eq(w('W_1') + ' = ' + f('F') + ' · ' + l('s') + ' = ' + fmt(F) + ' N · ' + fmt(p.s) + ' m = ' + w(fmt(F * p.s) + ' N·m'))}`,
+        `c) ${eq(w('W_2') + ' = ' + f('F_G') + ' · ' + l('h') + ' = ' + p.FG + ' N · ' + fmt(p.h) + ' m = ' + w(fmt(p.FG * p.h) + ' N·m'))}`,
+        'Beide Arbeiten sind gleich gross. Das ist die goldene Regel: Die Rampe spart Kraft, aber keine Arbeit.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'm37', karte: 'keil', stufe: 1, familie: 'rechnen', src: 'Rechenbuch S. 91, Beispiel Stellkeil',
+    title: 'Stellkeil hebt eine Maschine',
+    // Buchwerte: F_G = 1800 N, h = 20 mm, s = 120 mm → F = 300 N
+    gen: buch({ FG: 1800, h: 20, s: 120 }, () => ({ FG: pick([1200, 1800, 2400, 3000]), h: pick([10, 15, 20, 25]), s: pick([100, 120, 150, 200]) })),
+    draw: (p) => B.stellkeil({ F: 'F = ?', FG: `F_G = ${p.FG} N`, h: `h = ${p.h}`, s: `Kraftweg s = ${p.s}` }),
+    text: (p) => `Ein einseitiger Stellkeil hebt eine Last ${f('F_G = ' + p.FG + ' N')} um den Hubweg ${l('h = ' + p.h + ' mm')}. Dabei wird der Keil um den Kraftweg ${l('s = ' + p.s + ' mm')} verschoben. Welche Kraft F braucht es ohne Reibung?`,
+    asks: (p) => [{ k: 'F', unit: 'N', v: (p.FG * p.h) / p.s }],
+    fehler: (p) => [{ ask: 0, v: (p.FG * p.s) / p.h, msg: 'Du hast h und s vertauscht. Der Keil spart Kraft: F ist kleiner als F_G.' }],
+    tipps: () => ['Auch beim Keil gilt die goldene Regel.', 'F · s = F_G · h', 'F = F_G · h : s. Beide Wege in mm, das kürzt sich.'],
+    loesung: (p) => [
+      `Formel: ${eq(f('F') + ' · ' + l('s') + ' = ' + f('F_G') + ' · ' + l('h'))}`,
+      `${eq(f('F') + ' = ' + p.FG + ' N · ' + p.h + ' mm : ' + p.s + ' mm = ' + f(fmt((p.FG * p.h) / p.s) + ' N'))}`,
+      `Schreibweise Tabellenbuch: ${eq(f('F_1') + ' · ' + l('s_1') + ' = ' + f('F_2') + ' · ' + l('h'))}. Gleiche Rechnung.`,
+    ],
+  }),
+
+  task({
+    id: 'm38', karte: 'ebene', stufe: 1, familie: 'rechnen', src: 'Rechenbuch S. 263, Nr. 1',
+    title: 'Verladerampe: Kräfte am Fass',
+    // Buchwerte: F_G = 1000 N, α = 30° → F_N = 866 N, F_H = 500 N, F = 500 N
+    gen: buch({ FG: 1000, al: 30 }, () => ({ FG: pick([600, 800, 1000, 1200]), al: pick([15, 20, 25, 30, 35]) })),
+    draw: (p) => B.ebene({ al: p.al }, { FG: `F_G = ${p.FG} N`, comp: [60, 80], FH: 'F_H = ?', FN: 'F_N = ?', al: `α = ${p.al}°` }),
+    text: (p) => `Fässer mit ${f('F_G = ' + p.FG + ' N')} werden über eine Laderampe mit α = ${p.al}° auf einen Lastwagen gerollt. Reibung wird vernachlässigt. a) Berechne die Normalkraft F_N und b) die Hangabtriebskraft F_H. c) Welche Kraft F braucht es, um ein Fass auf der Rampe zu halten? d) Der Winkel wird kleiner. Was passiert mit F_H?`,
+    asks: (p) => [
+      { k: 'a) F_N', unit: 'N', v: p.FG * Math.cos(rad(p.al)) },
+      { k: 'b) F_H', unit: 'N', v: p.FG * Math.sin(rad(p.al)) },
+      { k: 'c) F', unit: 'N', v: p.FG * Math.sin(rad(p.al)) },
+      {
+        kind: 'choice', k: 'd) F_H wird', opts: ['kleiner', 'grösser', 'bleibt gleich'], a: 0,
+        why: [undefined, 'sin α wird mit kleinerem Winkel kleiner, also auch F_H = F_G · sin α.', 'F_H hängt vom Winkel ab: F_H = F_G · sin α.'],
+      },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.FG * Math.sin(rad(p.al)), msg: 'Sinus und Kosinus vertauscht. Die Normalkraft steht senkrecht zur Rampe: F_N = F_G · cos α.' },
+      { ask: 1, v: p.FG * Math.cos(rad(p.al)), msg: 'Sinus und Kosinus vertauscht. Hangabtrieb: F_H = F_G · sin α.' },
+    ],
+    tipps: () => ['Zerlege F_G in eine Kraft senkrecht zur Rampe (F_N) und eine Kraft entlang der Rampe (F_H).', 'F_N = F_G · cos α und F_H = F_G · sin α', 'Halten: Die Kraft F muss gleich gross sein wie F_H.'],
+    loesung: (p) => {
+      const FN = p.FG * Math.cos(rad(p.al)), FH = p.FG * Math.sin(rad(p.al));
+      return [
+        `a) ${eq(f('F_N') + ' = ' + f('F_G') + ' · cos α = ' + p.FG + ' N · cos ' + p.al + '° = ' + f(fmt(FN) + ' N'))}`,
+        `b) ${eq(f('F_H') + ' = ' + f('F_G') + ' · sin α = ' + p.FG + ' N · sin ' + p.al + '° = ' + f(fmt(FH) + ' N'))}`,
+        `c) Gleichgewicht entlang der Rampe: ${eq(f('F') + ' = ' + f('F_H') + ' = ' + f(fmt(FH) + ' N'))}`,
+        'd) Flachere Rampe: sin α wird kleiner, also auch F_H. Bei α = 0° ist F_H = 0 und F_N = F_G.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'm39', karte: 'ebene', stufe: 2, familie: 'umgekehrt', src: 'Rechenbuch S. 263, Nr. 2',
+    title: 'Bandförderer: Winkel aus der Hangabtriebskraft',
+    // Buchwerte: F_G = 1000 N, F_H = 573,58 N → α = 35°, F_N = 819,15 N; b) 2 Pakete bei 40°: 1285,6 N > 1,2 kN → nein
+    gen: buch({ al: 35, Fmax: 1.2 }, () => ({ al: pick([25, 30, 40, 50, 55, 60]), Fmax: pick([1.2, 1.5, 1.8]) })),
+    draw: (p) => B.ebene({ al: p.al }, { FG: 'F_G = 1000 N', comp: [60, 80], FH: `F_H = ${fmt(1000 * Math.sin(rad(p.al)), 2)} N`, FN: 'F_N = ?', al: 'α = ?' }),
+    text: (p) => `Ein Bandförderer bringt Pakete mit ${f('F_G = 1000 N')} nach oben. Der Winkel α ist zwischen 25° und 60° verstellbar. Gemessen wird die Hangabtriebskraft ${f('F_H = ' + fmt(1000 * Math.sin(rad(p.al)), 2) + ' N')}. a) Wie gross ist der Winkel α? b) Wie gross ist die Normalkraft F_N? c) Das Band zieht höchstens ${f('F = ' + fmt(p.Fmax) + ' kN')}. Kann es bei α = 40° zwei Pakete gleichzeitig hochziehen?`,
+    asks: (p) => {
+      const ok = 2 * 1000 * Math.sin(rad(40)) <= p.Fmax * 1000;
+      return [
+        { k: 'a) α', unit: '°', v: p.al },
+        { k: 'b) F_N', unit: 'N', v: 1000 * Math.cos(rad(p.al)) },
+        {
+          kind: 'choice', k: 'c) zwei Pakete', opts: ['ja, die Zugkraft reicht', 'nein, die Zugkraft reicht nicht'], a: ok ? 0 : 1,
+          why: ok ? [undefined, `2 · 642,79 N = 1285,6 N ist kleiner als ${fmt(p.Fmax * 1000)} N. Es reicht.`] : ['2 · F_H = 2 · 642,79 N = 1285,6 N. Das ist mehr als 1200 N.', undefined],
+        },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: 90 - p.al, msg: 'Du hast den Kosinus genommen. F_H = F_G · sin α, also sin α = F_H : F_G.' },
+      { ask: 1, v: 1000 * Math.sin(rad(p.al)), msg: 'Das ist F_H. Die Normalkraft ist F_N = F_G · cos α.' },
+    ],
+    tipps: () => ['F_H = F_G · sin α. Stelle nach sin α um.', 'sin α = F_H : F_G, dann sin⁻¹ (Taschenrechner auf DEG).', 'c) Zwei Pakete: 2 · F_G · sin 40° mit der Zugkraft vergleichen.'],
+    loesung: (p) => {
+      const FH = 1000 * Math.sin(rad(p.al)), z = 2 * 1000 * Math.sin(rad(40));
+      return [
+        `a) ${eq('sin α = ' + f('F_H') + ' : ' + f('F_G') + ' = ' + fmt(FH, 2) + ' : 1000 = ' + fmt(FH / 1000, 4) + ' ⇒ α = ' + p.al + '°')}`,
+        `b) ${eq(f('F_N') + ' = 1000 N · cos ' + p.al + '° = ' + f(fmt(1000 * Math.cos(rad(p.al)), 2) + ' N'))}`,
+        `c) ${eq('2 · ' + f('F_H') + ' = 2 · 1000 N · sin 40° = ' + f(fmt(z, 1) + ' N'))}. ${z <= p.Fmax * 1000 ? 'Das ist weniger als ' + fmt(p.Fmax * 1000) + ' N: Es reicht.' : 'Das ist mehr als ' + fmt(p.Fmax * 1000) + ' N: Es reicht nicht.'}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'm40', karte: 'ebene', stufe: 2, familie: 'umgekehrt', src: 'Rechenbuch S. 263, Nr. 3',
+    title: 'Maschinenteil auf der Gleitschiene',
+    // Buchwerte: m = 180 kg, α = 20°, F_max = 500 N → F = 603,96 N, α_max = 16,45°
+    gen: buch({ m: 180, al: 20, F: 500 }, () => ({ m: pick([120, 150, 180, 220]), al: pick([15, 20, 25]), F: pick([300, 400, 500]) })),
+    draw: (p) => B.ebene({ al: p.al }, { FG: `m = ${p.m} kg`, F: 'F = ?', al: `α = ${p.al}°` }),
+    text: (p) => `Ein Maschinenteil (m = ${p.m} kg) wird über eine Gleitschiene unter α = ${p.al}° auf eine Rampe gezogen. Reibung wird vernachlässigt. a) Welche Zugkraft F ist mindestens nötig? b) Wie steil darf die Schiene höchstens sein, wenn nur ${f(p.F + ' N')} Zugkraft zur Verfügung stehen? (g = 9,81 m/s²)`,
+    asks: (p) => {
+      const FG = p.m * g;
+      const am = Math.asin(p.F / FG) * (180 / Math.PI);
+      return [
+        { k: 'a) F', unit: 'N', v: FG * Math.sin(rad(p.al)) },
+        { k: 'b) α_max', unit: '°', v: am },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: p.m * g * Math.cos(rad(p.al)), msg: 'Das ist die Normalkraft. Ziehen musst du gegen die Hangabtriebskraft F_H = F_G · sin α.' },
+      { ask: 0, v: p.m * Math.sin(rad(p.al)), msg: 'Du hast g vergessen. F_G = m · g.' },
+      { ask: 1, v: Math.acos(p.F / (p.m * g)) * (180 / Math.PI), msg: 'Du hast cos⁻¹ genommen. F = F_G · sin α, also sin⁻¹.' },
+    ],
+    tipps: () => ['F_G = m · g', 'Zugkraft = Hangabtriebskraft: F = F_G · sin α', 'b) sin α_max = F : F_G, dann sin⁻¹'],
+    loesung: (p) => {
+      const FG = p.m * g, am = Math.asin(p.F / FG) * (180 / Math.PI);
+      return [
+        `${eq(f('F_G') + ' = ' + p.m + ' kg · 9,81 m/s² = ' + f(fmt(FG, 1) + ' N'))}`,
+        `a) ${eq(f('F') + ' = ' + f('F_H') + ' = ' + fmt(FG, 1) + ' N · sin ' + p.al + '° = ' + f(fmt(FG * Math.sin(rad(p.al)), 1) + ' N'))}`,
+        `b) ${eq('sin α = ' + p.F + ' N : ' + fmt(FG, 1) + ' N = ' + fmt(p.F / FG, 4) + ' ⇒ α_max = ' + fmt(am, 2) + '°')}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'm41', karte: 'ebene', stufe: 2, familie: 'kette', src: 'Rechenbuch S. 263, Nr. 4',
+    title: 'Lastenaufzug: Reicht die Winde?',
+    // Buchwerte: Schlitten 50 kg + 250 kg, α = 70°, Winde 3000 N → F_G = 2943 N, F_H = 2765,5 N, F_N = 1006,6 N → reicht
+    gen: buch({ mS: 50, mL: 250, al: 70, F: 3000 }, () => ({ mS: pick([40, 50, 60]), mL: pick([200, 250, 300]), al: pick([50, 60, 70]), F: pick([2500, 3000]) })),
+    draw: (p) => B.ebene({ al: p.al }, { FG: 'F_G = ?', comp: [60, 50], FH: 'F_H', FN: 'F_N', al: `α = ${p.al}°`, m: `${p.mS} kg + ${p.mL} kg` }),
+    text: (p) => `Der Transportschlitten eines Schrägaufzugs wiegt leer ${p.mS} kg und trägt höchstens ${p.mL} kg. Die Schiene ist unter α = ${p.al}° geneigt. Reibung wird vernachlässigt. a) Wie gross ist die grösste Gewichtskraft F_G? b) Berechne F_H und c) F_N bei voller Last. d) Die Winde zieht höchstens ${f(p.F + ' N')}. Reicht das? (g = 9,81 m/s²)`,
+    asks: (p) => {
+      const FG = (p.mS + p.mL) * g, FH = FG * Math.sin(rad(p.al));
+      return [
+        { k: 'a) F_G', unit: 'N', v: FG },
+        { k: 'b) F_H', unit: 'N', v: FH },
+        { k: 'c) F_N', unit: 'N', v: FG * Math.cos(rad(p.al)) },
+        {
+          kind: 'choice', k: 'd) Winde', opts: ['reicht', 'reicht nicht'], a: FH <= p.F ? 0 : 1,
+          why: FH <= p.F ? [undefined, `F_H = ${fmt(FH)} N ist kleiner als ${p.F} N.`] : [`F_H = ${fmt(FH)} N ist grösser als ${p.F} N.`, undefined],
+        },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: p.mL * g, msg: 'Der leere Schlitten fährt auch mit. Zähle beide Massen zusammen.' },
+      { ask: 1, v: (p.mS + p.mL) * g * Math.cos(rad(p.al)), msg: 'Sinus und Kosinus vertauscht: F_H = F_G · sin α.' },
+    ],
+    tipps: () => ['F_G = (Schlitten + Last) · g', 'F_H = F_G · sin α und F_N = F_G · cos α', 'Die Winde muss mindestens F_H ziehen.'],
+    loesung: (p) => {
+      const FG = (p.mS + p.mL) * g, FH = FG * Math.sin(rad(p.al));
+      return [
+      `Formel: ${eq(f('F_H') + ' = ' + f('F_G') + ' · sin α')}`,
+        `a) ${eq(f('F_G') + ' = (' + p.mS + ' + ' + p.mL + ') kg · 9,81 m/s² = ' + f(fmt(FG) + ' N'))}`,
+        `b) ${eq(f('F_H') + ' = ' + fmt(FG) + ' N · sin ' + p.al + '° = ' + f(fmt(FH, 1) + ' N'))}`,
+        `c) ${eq(f('F_N') + ' = ' + fmt(FG) + ' N · cos ' + p.al + '° = ' + f(fmt(FG * Math.cos(rad(p.al)), 1) + ' N'))}`,
+        `d) ${FH <= p.F ? 'Es reicht: ' + fmt(FH, 1) + ' N < ' + p.F + ' N.' : 'Es reicht nicht: ' + fmt(FH, 1) + ' N > ' + p.F + ' N.'} Je steiler, desto näher kommt F_H an F_G.`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'm42', karte: 'rollen', stufe: 2, familie: 'fehler', src: KR.fehl,
+    title: 'Fehler finden: Saras Flaschenzug',
+    gen: () => ({ FG: pick([1500, 1880, 2400]), U: pick([100, 120, 150]), n: pick([4, 5, 6]) }),
+    draw: (p) => B.rolle({ typ: 'zug', n: p.n, F: 'F = ?', FG: `F_G = ${p.FG} N`, m: `Unterflasche ${p.U} N` }),
+    text: (p) => `Sara rechnet die Handkraft für einen Flaschenzug mit ${p.n} tragenden Seilen. Last ${f('F_G = ' + p.FG + ' N')}, Unterflasche ${f(p.U + ' N')}.<br>Zeile 1: n = ${p.n}<br>Zeile 2: F = F_G : n = ${p.FG} N : ${p.n}<br>Zeile 3: F = ${fmt(p.FG / p.n)} N<br>a) Was ist falsch? b) Wie gross ist die richtige Handkraft?`,
+    asks: (p) => [
+      {
+        kind: 'choice', k: 'a) Fehler',
+        opts: ['Die Unterflasche fehlt in Zeile 2.', 'Das Zugseil fehlt bei n in Zeile 1.', 'In Zeile 2 muss sie mal n rechnen.', 'In Zeile 3 ist falsch gerundet.'],
+        a: 0,
+        why: [undefined, 'Das Zugseil trägt nicht. n = ' + p.n + ' stimmt.', 'Die Handkraft ist kleiner als die Last. Teilen stimmt.', `${p.FG} : ${p.n} = ${fmt(p.FG / p.n)} stimmt.`],
+      },
+      { k: 'b) F', unit: 'N', v: (p.FG + p.U) / p.n },
+    ],
+    fehler: (p) => [{ ask: 1, v: p.FG / p.n, msg: 'Das ist Saras Wert. Die Unterflasche hängt auch an den Seilen.' }],
+    tipps: () => ['Was hängt alles an den tragenden Seilen?', 'Last und Unterflasche zusammen.', 'F = (F_G + Unterflasche) : n'],
+    loesung: (p) => [
+      `Formel: ${eq(f('F') + ' = (' + f('F_G') + ' + ' + f('F_U') + ') : n')} (F_U = Gewichtskraft der Unterflasche)`,
+      'a) Sara hat die Unterflasche vergessen. Sie wird mitgehoben.',
+      `b) ${eq(f('F') + ' = (' + p.FG + ' N + ' + p.U + ' N) : ' + p.n + ' = ' + f(fmt((p.FG + p.U) / p.n) + ' N'))}`,
+    ],
+  }),
+
+  task({
+    id: 'm43', karte: 'ebene', stufe: 1, familie: 'bild', src: KR.bild + ' (nach Rechenbuch S. 91, Bild 1)',
+    title: 'Kraft-Weg-Diagramm: zwei gleiche Flächen',
+    gen: buch({ F1: 500, s1: 2.8, F2: 1000 }, () => ({ F1: pick([200, 300, 400, 500]), s1: pick([2, 2.4, 3, 3.6]), F2: pick([800, 1000, 1200]) })),
+    draw: (p) => B.kwDiagramm({ F1: p.F1, s1: p.s1, F2: p.F2, s2: (p.F1 * p.s1) / p.F2 }, { s2: 's_2 = ?' }),
+    text: (p) => `Das Diagramm zeigt eine einfache Maschine ohne Reibung. Zugeführt: ${f('F_1 = ' + p.F1 + ' N')} über ${l('s_1 = ' + fmt(p.s1) + ' m')}. Abgegeben wird die Kraft ${f('F_2 = ' + p.F2 + ' N')}. a) Wie gross ist die zugeführte Arbeit W_1? b) Wie lang ist der Weg s_2?`,
+    asks: (p) => [
+      { k: 'a) W_1', unit: 'N·m', v: p.F1 * p.s1 },
+      { k: 'b) s_2', unit: 'm', v: (p.F1 * p.s1) / p.F2, d: 2 },
+    ],
+    fehler: (p) => [{ ask: 1, v: (p.F2 * p.s1) / p.F1, msg: 'Umgekehrt: Mehr Kraft heisst weniger Weg. s_2 = W_1 : F_2.' }],
+    tipps: () => ['Die Fläche eines Rechtecks im Kraft-Weg-Diagramm ist eine Arbeit.', 'Ohne Reibung: W_1 = W_2, also beide Rechtecke gleich gross.', 's_2 = F_1 · s_1 : F_2'],
+    loesung: (p) => [
+      `a) ${eq(w('W_1') + ' = ' + f('F_1') + ' · ' + l('s_1') + ' = ' + p.F1 + ' N · ' + fmt(p.s1) + ' m = ' + w(fmt(p.F1 * p.s1) + ' N·m'))}`,
+      `b) ${eq(w('W_2') + ' = ' + w('W_1') + ' ⇒ ' + l('s_2') + ' = ' + fmt(p.F1 * p.s1) + ' N·m : ' + p.F2 + ' N = ' + l(fmt((p.F1 * p.s1) / p.F2, 2) + ' m'))}`,
+      'Goldene Regel: Beide Rechtecke haben die gleiche Fläche. Hohes, schmales Rechteck = viel Kraft, wenig Weg.',
+    ],
   }),
 ];

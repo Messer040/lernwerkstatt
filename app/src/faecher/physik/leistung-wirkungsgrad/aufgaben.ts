@@ -561,7 +561,7 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: () => ['Zahlenwertgleichung: P = M · n : 9550 mit P in kW, M in N·m, n in 1/min.', 'Nach M umstellen: M = 9550 · P : n.', `Einsetzen ohne Umrechnen: P in kW, n in 1/min.`],
     loesung: (p) => [
-      `Formel: ${eq(w('P') + ' = ' + mo('M') + ' · n : 9550')}`,
+      `Formel: ${eq(w('P') + ' = 2 · π · n · ' + mo('M'))} (als Zahlenwertgleichung P = M · n : 9550)`,
       `Umstellen: ${eq(mo('M') + ' = 9550 · ' + w('P') + ' : n')}`,
       `Einsetzen: ${eq(mo('M') + ' = 9550 · ' + fmt(p.P, 1) + ' : ' + p.n + ' = ' + mo(fmt((9550 * p.P) / p.n, 1) + ' N·m'))}`,
       `Kontrolle mit SI-Einheiten: ${eq('M = P : (2 · π · n) = ' + fmt(p.P * 1000) + ' W : (2 · π · ' + fmt(p.n / 60, 2) + ' 1/s) = ' + fmt((p.P * 1000) / ((2 * Math.PI * p.n) / 60), 1) + ' N·m')}`,
@@ -739,5 +739,565 @@ export const AUFGABEN: Task[] = [
       `Umrechnen: ${eq(w('v') + ' = ' + p.v + ' m/min : 60 = ' + w(fmt(p.v / 60, 3) + ' m/s'))}`,
       `${eq(w('P') + ' = ' + p.F * 1000 + ' N · ' + fmt(p.v / 60, 4) + ' m/s = ' + w(fmt((p.F * 1000 * p.v) / 60) + ' W') + ' = ' + w(fmt((p.F * p.v) / 60, 2) + ' kW'))}`,
     ],
+  }),
+
+  // ---------- Abgleich Rechenbuch S. 87–90 (P28, 11.12.2026) ----------
+
+  task({
+    id: 'p27', karte: 'kreis', stufe: 2, familie: 'rechnen', src: 'Rechenbuch S. 87, Beispiel Motorenprüfstand',
+    title: 'Motorenprüfstand: zwei Wege zur Leistung',
+    // Buchwerte: n = 5300/min, M = 117 N·m → P = 64 936,7 W = 64,9 kW (beide Wege)
+    gen: erst({ n: 5300, M: 117 }, () => ({ n: pick([2400, 3600, 4500, 5300, 6000]), M: pick([85, 117, 140, 180, 250]) })),
+    draw: (p) => B.antrieb({ titel: 'Motor auf dem Prüfstand', M: `M = ${p.M} N·m`, zeilen: [`n = ${p.n} 1/min`, 'P = ?'] }),
+    text: (p) => `Auf einem Motoren-Leistungsprüfstand wird bei der Drehzahl n = ${p.n} 1/min ein Drehmoment ${mo('M = ' + p.M + ' N·m')} gemessen. Berechne die Motorleistung a) mit der Grössengleichung P = 2 · π · n · M in W und b) mit der Zahlenwertgleichung P = M · n : 9550 in kW.`,
+    asks: (p) => [
+      { k: 'a) P', unit: 'W', v: 2 * Math.PI * (p.n / 60) * p.M },
+      { k: 'b) P', unit: 'kW', v: (p.M * p.n) / 9550 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: 2 * Math.PI * p.n * p.M, msg: 'n ist in 1/min. In der Grössengleichung brauchst du 1/s: durch 60.' },
+      { ask: 1, v: (p.M * p.n) / 9550 / 60, msg: 'In der Zahlenwertgleichung bleibt n in 1/min. Nicht durch 60 teilen.' },
+    ],
+    tipps: () => ['Grössengleichung: alle Einheiten mitnehmen, n in 1/s.', 'P = 2 · π · n · M mit n = Drehzahl : 60', 'Zahlenwertgleichung: nur M in N·m, n in 1/min, P kommt in kW.'],
+    loesung: (p) => {
+      const P = 2 * Math.PI * (p.n / 60) * p.M;
+      return [
+      `Formel: ${eq(w('P') + ' = 2 · π · n · ' + mo('M'))}`,
+        `a) ${eq(w('P') + ' = 2 · π · ' + mo(p.M + ' N·m') + ' · ' + p.n + ' : 60 s = ' + w(fmt(P, 1) + ' W'))} = ${fmt(P / 1000, 1)} kW`,
+        `b) ${eq(w('P') + ' = ' + p.M + ' · ' + p.n + ' : 9550 = ' + w(fmt((p.M * p.n) / 9550, 1) + ' kW'))}`,
+        'Beide Wege geben dasselbe. Die 9550 kommen aus 60 · 1000 : (2 · π).',
+      ];
+    },
+  }),
+
+  task({
+    id: 'p28', karte: 'kette', stufe: 3, familie: 'kette', src: 'Rechenbuch S. 88, Beispiel Hydraulikanlage',
+    title: 'Hydraulikanlage: vom Zylinder zurück zum Motor',
+    // Buchwerte: η_1 = 0,8 (Motor), η_2 = 0,7 (Pumpe), η_3 = 0,9 (Zylinder), P_Z2 = 3 kW → P_Z1 = 3,33 kW, P_P1 = 4,76 kW, P_M1 = 5,95 kW
+    gen: erst({ e1: 0.8, e2: 0.7, e3: 0.9, P: 3 }, () => ({ e1: pick([0.8, 0.85, 0.9]), e2: pick([0.7, 0.75, 0.8]), e3: pick([0.85, 0.9, 0.95]), P: pick([2, 3, 4, 5.5]) })),
+    draw: (p) => B.fluss([['Motor', `η_1 = ${fmt(p.e1, 2)}`], ['Pumpe', `η_2 = ${fmt(p.e2, 2)}`], ['Zylinder', `η_3 = ${fmt(p.e3, 2)}`]], ['P_M1 = ?', '', '', `P_Z2 = ${fmt(p.P)} kW`]),
+    text: (p) => `Ein Elektromotor (η_1 = ${fmt(p.e1, 2)}) treibt eine Hydraulikpumpe (η_2 = ${fmt(p.e2, 2)}) an. Diese versorgt einen Hydraulikzylinder (η_3 = ${fmt(p.e3, 2)}). Der Zylinder gibt ${w('P_Z2 = ' + fmt(p.P) + ' kW')} ab. a) Welche Leistung P_Z1 nimmt der Zylinder auf? b) Welche Leistung P_P1 nimmt die Pumpe auf? c) Welche Leistung P_M1 nimmt der Motor auf? d) Wie gross ist der Gesamtwirkungsgrad η?`,
+    asks: (p) => [
+      { k: 'a) P_Z1', unit: 'kW', v: p.P / p.e3 },
+      { k: 'b) P_P1', unit: 'kW', v: p.P / p.e3 / p.e2 },
+      { k: 'c) P_M1', unit: 'kW', v: p.P / p.e3 / p.e2 / p.e1 },
+      { k: 'd) η', unit: '–', v: p.e1 * p.e2 * p.e3, d: 3 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.P * p.e3, msg: 'Rückwärts gerechnet wird die Leistung grösser: P_Z1 = P_Z2 : η_3.' },
+      { ask: 2, v: p.P * p.e1 * p.e2 * p.e3, msg: 'Du hast multipliziert. Die Motorleistung muss grösser sein als 3 kW: durch η teilen.' },
+      { ask: 3, v: p.e1 + p.e2 + p.e3, msg: 'Wirkungsgrade werden multipliziert, nie addiert.' },
+    ],
+    tipps: () => ['Was eine Stufe aufnimmt, gibt die Stufe davor ab: P_P2 = P_Z1, P_M2 = P_P1.', 'Rückwärts: aufgenommen = abgegeben : η', 'η = η_1 · η_2 · η_3. Kontrolle: P_M1 = P_Z2 : η'],
+    loesung: (p) => {
+      const a = p.P / p.e3, b = a / p.e2, c = b / p.e1, e = p.e1 * p.e2 * p.e3;
+      return [
+        `a) ${eq(w('P_Z1') + ' = ' + w('P_Z2') + ' : η_3 = ' + fmt(p.P) + ' kW : ' + fmt(p.e3, 2) + ' = ' + w(fmt(a, 3) + ' kW'))} = P_P2`,
+        `b) ${eq(w('P_P1') + ' = ' + fmt(a, 3) + ' kW : ' + fmt(p.e2, 2) + ' = ' + w(fmt(b, 3) + ' kW'))} = P_M2`,
+        `c) ${eq(w('P_M1') + ' = ' + fmt(b, 3) + ' kW : ' + fmt(p.e1, 2) + ' = ' + w(fmt(c, 2) + ' kW'))}`,
+        `d) ${eq('η = ' + fmt(p.e1, 2) + ' · ' + fmt(p.e2, 2) + ' · ' + fmt(p.e3, 2) + ' = ' + fmt(e, 3))}. Kontrolle: ${fmt(p.P)} kW : ${fmt(e, 3)} = ${fmt(c, 2)} kW.`,
+        'Der Gesamtwirkungsgrad ist immer kleiner als der kleinste Einzelwirkungsgrad.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'p29', karte: 'leistung', stufe: 1, familie: 'rechnen', src: 'Rechenbuch S. 89, Nr. 1 und 2',
+    title: 'Kran und Hebebühne',
+    // Buchwerte: Kran 15 kN·m in 0,5 min → 0,5 kW; Hebebühne 11 500 N, 1,80 m, 5,5 s → 3763,6 W
+    gen: erst({ W: 15, t: 0.5, FG: 11500, h: 1.8, t2: 5.5 }, () => ({ W: pick([12, 15, 18, 24]), t: pick([0.5, 1, 2]), FG: pick([9500, 11500, 14000]), h: pick([1.6, 1.8, 2]), t2: pick([5, 5.5, 8]) })),
+    draw: (p) => B.heben({ h: `h = ${fmt(p.h)} m`, lines: ['P = ?', `F_G = ${p.FG} N`, `t = ${fmt(p.t2)} s`], c0: true }),
+    text: (p) => `a) Ein Kran verrichtet in ${fmt(p.t)} min eine Hubarbeit von ${w(p.W + ' kN·m')}. Wie gross ist seine Leistung in kW? b) Eine Hebebühne hebt einen Pkw mit ${f('F_G = ' + p.FG + ' N')} in ${fmt(p.t2)} s auf ${l(fmt(p.h) + ' m')} Höhe. Wie gross ist ihre Leistung in W?`,
+    asks: (p) => [
+      { k: 'a) P', unit: 'kW', v: p.W / (p.t * 60), d: 3 },
+      { k: 'b) P', unit: 'W', v: (p.FG * p.h) / p.t2 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.W / p.t, msg: 'Die Zeit ist in min. Für kW (= kN·m/s) brauchst du Sekunden.' },
+      { ask: 1, v: p.FG * p.h, msg: 'Das ist die Arbeit. Leistung = Arbeit : Zeit.' },
+    ],
+    tipps: () => ['P = W : t, Zeit in s.', '1 kN·m/s = 1 kW', 'b) W = F_G · h, dann P = W : t'],
+    loesung: (p) => [
+      `a) ${eq(w('P') + ' = ' + p.W + ' kN·m : ' + fmt(p.t * 60) + ' s = ' + w(fmt(p.W / (p.t * 60), 3) + ' kW'))}`,
+      `b) ${eq(w('P') + ' = ' + f('F_G') + ' · ' + l('h') + ' : t = ' + p.FG + ' N · ' + fmt(p.h) + ' m : ' + fmt(p.t2) + ' s = ' + w(fmt((p.FG * p.h) / p.t2, 1) + ' W'))}`,
+    ],
+  }),
+
+  task({
+    id: 'p30', karte: 'leistung', stufe: 1, familie: 'rechnen', src: 'Rechenbuch S. 89, Nr. 3',
+    title: 'Hubstapler stellt eine Last ins Regal',
+    // Buchwerte: F_G = 6550 N, h = 1,65 m, t = 2,5 s → P = 4323 W
+    gen: erst({ FG: 6550, h: 1.65, t: 2.5 }, () => ({ FG: pick([4800, 6550, 8000]), h: pick([1.2, 1.65, 2.4, 3]), t: pick([2, 2.5, 3, 4]) })),
+    draw: (p) => B.stapler({ F: `F_G = ${p.FG} N`, v: 'v', zeilen: ['P = ?', `h = ${fmt(p.h)} m`, `t = ${fmt(p.t)} s`] }),
+    text: (p) => `Ein Hubstapler hebt eine Last ${f('F_G = ' + p.FG + ' N')} in ein ${l(fmt(p.h) + ' m')} hohes Regal. Die Hubzeit ist ${fmt(p.t)} s. a) Wie gross ist die Hubgeschwindigkeit v? b) Welche Leistung muss der Antriebsmotor abgeben?`,
+    asks: (p) => [
+      { k: 'a) v', unit: 'm/s', v: p.h / p.t, d: 3 },
+      { k: 'b) P', unit: 'W', v: (p.FG * p.h) / p.t },
+    ],
+    fehler: (p) => [{ ask: 1, v: p.FG / p.t, msg: 'Du hast die Höhe vergessen. P = F · s : t.' }],
+    tipps: () => ['v = s : t', 'P = F · v', 'Oder: P = F_G · h : t. Gleiches Resultat.'],
+    loesung: (p) => [
+      `a) ${eq('v = ' + l(fmt(p.h) + ' m') + ' : ' + fmt(p.t) + ' s = ' + w(fmt(p.h / p.t, 3) + ' m/s'))}`,
+      `b) ${eq(w('P') + ' = ' + f('F') + ' · v = ' + p.FG + ' N · ' + fmt(p.h / p.t, 3) + ' m/s = ' + w(fmt((p.FG * p.h) / p.t) + ' W'))} = ${fmt((p.FG * p.h) / p.t / 1000, 2)} kW`,
+    ],
+  }),
+
+  task({
+    id: 'p31', karte: 'kreis', stufe: 2, familie: 'umgekehrt', src: 'Rechenbuch S. 89, Nr. 4',
+    title: 'Riementrieb: Zugkraft im Riemen',
+    // Buchwerte: P = 7,4 kW, n = 1450/min, d = 355 mm → v = 26,95 m/s, F = 274,6 N
+    gen: erst({ P: 7.4, n: 1450, d: 355 }, () => ({ P: pick([4, 5.5, 7.4, 11]), n: pick([960, 1450, 2900]), d: pick([160, 250, 355]) })),
+    draw: (p) => B.antrieb({ d: `d = ${p.d}`, F: 'F = ?', zeilen: [`P = ${fmt(p.P)} kW`, `n = ${p.n} 1/min`] }),
+    text: (p) => `Ein Elektromotor treibt über einen Riemen eine Maschine an. Seine Leistung ist ${w('P = ' + fmt(p.P) + ' kW')}, seine Drehzahl n = ${p.n} 1/min. Die Riemenscheibe hat ${l('d = ' + p.d + ' mm')}. a) Wie gross ist die Riemengeschwindigkeit v? b) Wie gross ist die Zugkraft F im Riemen?`,
+    asks: (p) => {
+      const v = Math.PI * (p.d / 1000) * (p.n / 60);
+      return [
+        { k: 'a) v', unit: 'm/s', v },
+        { k: 'b) F', unit: 'N', v: (p.P * 1000) / v },
+      ];
+    },
+    fehler: (p) => {
+      const v = Math.PI * (p.d / 1000) * (p.n / 60);
+      return [
+        { ask: 0, v: Math.PI * (p.d / 1000) * p.n, msg: 'Das ist m/min. Durch 60 für m/s.' },
+        { ask: 1, v: p.P / v, msg: 'P ist in kW. Für N rechnest du mit W: mal 1000.' },
+      ];
+    },
+    tipps: () => ['P = F · v, also F = P : v.', 'v = π · d · n mit d in m und n in 1/s.', 'P in W einsetzen.'],
+    loesung: (p) => {
+      const v = Math.PI * (p.d / 1000) * (p.n / 60);
+      return [
+        `a) ${eq('v = π · ' + l('d') + ' · n = π · ' + fmt(p.d / 1000, 3) + ' m · ' + p.n + ' : 60 s = ' + w(fmt(v, 2) + ' m/s'))}`,
+        `b) ${eq(f('F') + ' = ' + w('P') + ' : v = ' + fmt(p.P * 1000) + ' W : ' + fmt(v, 3) + ' m/s = ' + f(fmt((p.P * 1000) / v, 1) + ' N'))}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'p32', karte: 'kreis', stufe: 1, familie: 'rechnen', src: 'Rechenbuch S. 89, Nr. 5',
+    title: 'Hydraulikmotor',
+    // Buchwerte: n = 720/min, M = 67,5 N·m → P = 5,09 kW
+    gen: erst({ n: 720, M: 67.5 }, () => ({ n: pick([480, 720, 960, 1200]), M: pick([45, 67.5, 90, 120]) })),
+    draw: (p) => B.antrieb({ titel: 'Hydraulikmotor', M: `M = ${fmt(p.M)} N·m`, zeilen: [`n = ${p.n} 1/min`, 'P = ?'] }),
+    text: (p) => `Ein Hydraulikmotor gibt bei n = ${p.n} 1/min ein Drehmoment ${mo('M = ' + fmt(p.M) + ' N·m')} ab. Welche Leistung hat er in kW?`,
+    asks: (p) => [{ k: 'P', unit: 'kW', v: (p.M * p.n) / 9550 }],
+    fehler: (p) => [{ ask: 0, v: (p.M * p.n) / 9550 * 1000, msg: 'Die Zahlenwertgleichung gibt direkt kW.' }],
+    tipps: () => ['P = M · n : 9550', 'M in N·m, n in 1/min, P in kW.', 'Kontrolle: P = 2 · π · n · M mit n in 1/s.'],
+    loesung: (p) => [
+      `Formel: ${eq(w('P') + ' = 2 · π · n · ' + mo('M'))} (als Zahlenwertgleichung P = M · n : 9550)`,
+      `${eq(w('P') + ' = ' + mo('M') + ' · n : 9550 = ' + fmt(p.M) + ' · ' + p.n + ' : 9550 = ' + w(fmt((p.M * p.n) / 9550, 2) + ' kW'))}`,
+      `Kontrolle: ${eq('2 · π · ' + p.n + ' : 60 s · ' + fmt(p.M) + ' N·m = ' + fmt(2 * Math.PI * (p.n / 60) * p.M) + ' W')}`,
+    ],
+  }),
+
+  task({
+    id: 'p33', karte: 'leistung', stufe: 2, familie: 'umgekehrt', src: 'Rechenbuch S. 89, Nr. 6',
+    title: 'Pumpspeicherwerk: Wasser pro Sekunde',
+    // Buchwerte: P = 34 MW, h = 283 m → m/t = 12 247 kg/s ≈ 12,25 m³/s
+    gen: erst({ P: 34, h: 283 }, () => ({ P: pick([20, 34, 50, 80]), h: pick([150, 283, 400, 550]) })),
+    draw: (p) => B.wasser({ titel: 'Pumpspeicherwerk', masch: 'Pumpe', h: `h = ${p.h} m`, hoch: true, zeilen: [`P = ${p.P} MW`, 'Wasser pro s = ?'] }),
+    text: (p) => `Die Pumpe eines Pumpspeicherwerks fördert Wasser in das ${l(p.h + ' m')} höher liegende Oberbecken. Die Pumpenleistung beträgt ${w('P = ' + p.P + ' MW')}. Wie viel Wasser kann sie pro Sekunde fördern? a) in kg/s, b) in m³/s (1 m³ Wasser = 1000 kg; g = 9,81 m/s²)`,
+    asks: (p) => {
+      const mt = (p.P * 1e6) / (g * p.h);
+      return [
+        { k: 'a) m : t', unit: 'kg/s', v: mt },
+        { k: 'b) V : t', unit: 'm³/s', v: mt / 1000 },
+      ];
+    },
+    fehler: (p) => [{ ask: 0, v: (p.P * 1e6) / p.h, msg: 'Das ist die Gewichtskraft pro Sekunde in N/s. Teile noch durch g.' }],
+    tipps: () => ['P = W : t = m · g · h : t', 'Umstellen: m : t = P : (g · h)', 'P in W einsetzen: 1 MW = 1 000 000 W.'],
+    loesung: (p) => {
+      const mt = (p.P * 1e6) / (g * p.h);
+      return [
+        `a) ${eq('m : t = ' + w('P') + ' : (g · ' + l('h') + ') = ' + fmt(p.P * 1e6) + ' W : (9,81 m/s² · ' + p.h + ' m) = ' + fmt(mt) + ' kg/s')}`,
+        `b) ${eq('V : t = ' + fmt(mt) + ' kg/s : 1000 kg/m³ = ' + fmt(mt / 1000, 2) + ' m³/s')}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'p34', karte: 'kreis', stufe: 3, familie: 'kette', src: 'Rechenbuch S. 89, Nr. 7',
+    title: 'Aufzug mit Gegengewicht',
+    // Buchwerte: Höchstlast 50 kN, Gegengewicht 38 kN, v = 2,3 m/s, d = 450 mm → P = 27,6 kW, M = 2700 N·m
+    gen: erst({ Fmax: 50, Fg: 38, v: 2.3, d: 450 }, () => ({ Fmax: pick([40, 50, 60]), Fg: pick([28, 32, 38]), v: pick([1.6, 2, 2.3]), d: pick([400, 450, 500]) })),
+    draw: (p) => B.aufzug({ korb: `F_G,max = ${p.Fmax} kN`, gegen: `F_G = ${p.Fg} kN`, v: `v = ${fmt(p.v)} m/s`, d: `d = ${p.d} mm`, M: 'M = ?' }),
+    text: (p) => `Das Seil eines Aufzugs trägt am Fahrkorb höchstens ${f(p.Fmax + ' kN')}. Auf der anderen Seite der Seilrolle hängt ein Gegengewicht mit ${f(p.Fg + ' kN')}. Die Hubgeschwindigkeit ist ${w('v = ' + fmt(p.v) + ' m/s')}. Annahme: Der Antrieb muss nur den Unterschied der beiden Kräfte heben, Reibung wird vernachlässigt. a) Wie gross ist die Antriebsleistung der Seilrolle? b) Wie gross ist das Drehmoment an der Seiltrommel mit ${l('d = ' + p.d + ' mm')}?`,
+    asks: (p) => [
+      { k: 'a) P', unit: 'kW', v: (p.Fmax - p.Fg) * p.v },
+      { k: 'b) M', unit: 'N·m', v: (p.Fmax - p.Fg) * 1000 * (p.d / 2000) },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.Fmax * p.v, msg: 'Das Gegengewicht zieht auf der anderen Seite mit. Nur der Unterschied muss gehoben werden.' },
+      { ask: 1, v: (p.Fmax - p.Fg) * 1000 * (p.d / 1000), msg: 'Hebelarm ist der Radius, nicht der Durchmesser: d : 2.' },
+    ],
+    tipps: () => ['Am Seil zieht links der Fahrkorb, rechts das Gegengewicht.', 'F = F_G,max − F_Gegengewicht, dann P = F · v', 'M = F · d : 2 mit d in m'],
+    loesung: (p) => {
+      const F = p.Fmax - p.Fg;
+      return [
+        `${eq(f('F') + ' = ' + p.Fmax + ' kN − ' + p.Fg + ' kN = ' + f(F + ' kN'))}`,
+        `a) ${eq(w('P') + ' = ' + f('F') + ' · v = ' + F + ' kN · ' + fmt(p.v) + ' m/s = ' + w(fmt(F * p.v, 1) + ' kW'))}`,
+        `b) ${eq(mo('M') + ' = ' + f('F') + ' · ' + l('d') + ' : 2 = ' + F * 1000 + ' N · ' + fmt(p.d / 2000, 3) + ' m = ' + mo(fmt(F * 1000 * (p.d / 2000)) + ' N·m'))}`,
+        'Das Gegengewicht spart viel Antriebsleistung.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'p35', karte: 'wirkungsgrad', stufe: 1, familie: 'rechnen', src: 'Rechenbuch S. 89, Nr. 8 und 9',
+    title: 'Elektromotor und Antriebseinheit',
+    // Buchwerte: P_1 = 24,3 kW, P_2 = 22 kW → η = 0,905; η = 0,85 · 0,83 · 0,78 = 0,550
+    gen: erst({ P1: 24.3, P2: 22, e1: 0.85, e2: 0.83, e3: 0.78 }, () => {
+      const P1 = pick([12, 18.5, 24.3, 30]);
+      return { P1, P2: Math.round(P1 * pick([0.84, 0.88, 0.92]) * 10) / 10, e1: pick([0.85, 0.9]), e2: pick([0.8, 0.83, 0.88]), e3: pick([0.75, 0.78, 0.82]) };
+    }),
+    draw: (p) => B.fluss([['Elektro', `η_1 = ${fmt(p.e1, 2)}`], ['Pumpe', `η_2 = ${fmt(p.e2, 2)}`], ['Hydromotor', `η_3 = ${fmt(p.e3, 2)}`]], ['', '', '', 'η = ?']),
+    text: (p) => {
+      const P2 = p.P2;
+      return `a) Einem Elektromotor werden ${w('P_1 = ' + fmt(p.P1) + ' kW')} zugeführt. Er gibt ${w('P_2 = ' + fmt(P2) + ' kW')} ab. Wie gross ist sein Wirkungsgrad? b) Eine elektrohydraulische Antriebseinheit besteht aus Elektromotor (η_1 = ${fmt(p.e1, 2)}), Verstellpumpe (η_2 = ${fmt(p.e2, 2)}) und Hydraulikmotor (η_3 = ${fmt(p.e3, 2)}). Wie gross ist der Gesamtwirkungsgrad?`;
+    },
+    asks: (p) => {
+      const P2 = p.P2;
+      return [
+        { k: 'a) η', unit: '–', v: P2 / p.P1, d: 3 },
+        { k: 'b) η', unit: '–', v: p.e1 * p.e2 * p.e3, d: 3 },
+      ];
+    },
+    fehler: (p) => {
+      const P2 = p.P2;
+      return [
+        { ask: 0, v: p.P1 / P2, msg: 'Umgekehrt: abgegeben durch zugeführt. η ist kleiner als 1.' },
+        { ask: 1, v: (p.e1 + p.e2 + p.e3) / 3, msg: 'Das ist der Mittelwert. Wirkungsgrade werden multipliziert.' },
+      ];
+    },
+    tipps: () => ['η = P_2 : P_1', 'Gesamtwirkungsgrad: η = η_1 · η_2 · η_3', 'Kontrolle: η ist kleiner als der kleinste Einzelwirkungsgrad.'],
+    loesung: (p) => {
+      const P2 = p.P2;
+      return [
+        `a) ${eq('η = ' + w('P_2') + ' : ' + w('P_1') + ' = ' + fmt(P2) + ' kW : ' + fmt(p.P1) + ' kW = ' + fmt(P2 / p.P1, 3))} = ${fmt((P2 / p.P1) * 100, 1)} %`,
+        `b) ${eq('η = ' + fmt(p.e1, 2) + ' · ' + fmt(p.e2, 2) + ' · ' + fmt(p.e3, 2) + ' = ' + fmt(p.e1 * p.e2 * p.e3, 3))}`,
+        'Fast die Hälfte der Leistung geht in der Kette als Wärme verloren.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'p36', karte: 'wirkungsgrad', stufe: 2, familie: 'kette', src: 'Rechenbuch S. 89, Nr. 10',
+    title: 'Dieselmotor: Wirkungsgrad aus dem Verbrauch',
+    // Buchwerte: P_2 = 160 kW, 20,18 l in 0,5 h, 37 000 kJ/l → P_1 = 414,8 kW, η = 0,386
+    gen: erst({ P2: 160, V: 20.18, t: 0.5 }, () => ({ P2: pick([120, 160, 200]), V: pick([16, 20.18, 24]), t: pick([0.5, 1]) })),
+    draw: (p) => B.fluss([['Dieselmotor', 'η = ?']], [`${fmt(p.V)} l in ${fmt(p.t)} h`, `P_2 = ${p.P2} kW`], { loss: ['Abgas, Kühlung'] }),
+    text: (p) => `Ein Dieselmotor für einen Schiffsantrieb gibt beim Probelauf ${w('P_2 = ' + p.P2 + ' kW')} ab. Er verbraucht dabei in ${fmt(p.t)} h ${fmt(p.V)} Liter Diesel. 1 Liter Diesel enthält rund 37 000 kJ Energie. a) Wie viel Energie W_1 wird zugeführt? b) Wie gross ist die zugeführte Leistung P_1? c) Wie gross ist der Wirkungsgrad?`,
+    asks: (p) => {
+      const W = p.V * 37000, P1 = W / (p.t * 3600);
+      return [
+        { k: 'a) W_1', unit: 'kJ', v: W },
+        { k: 'b) P_1', unit: 'kW', v: P1 },
+        { k: 'c) η', unit: '–', v: p.P2 / P1, d: 3 },
+      ];
+    },
+    fehler: (p) => [{ ask: 1, v: (p.V * 37000) / p.t, msg: 'Die Zeit muss in s sein: kJ : s = kW.' }],
+    tipps: () => ['W_1 = Liter · 37 000 kJ', 'P_1 = W_1 : t, t in s', 'η = P_2 : P_1'],
+    loesung: (p) => {
+      const W = p.V * 37000, P1 = W / (p.t * 3600);
+      return [
+      `Formel: ${eq('η = ' + w('P_2') + ' : ' + w('P_1'))}`,
+        `a) ${eq(w('W_1') + ' = ' + fmt(p.V) + ' · 37 000 kJ = ' + w(fmt(W) + ' kJ'))}`,
+        `b) ${eq(w('P_1') + ' = ' + fmt(W) + ' kJ : ' + fmt(p.t * 3600) + ' s = ' + w(fmt(P1, 1) + ' kW'))}`,
+        `c) ${eq('η = ' + p.P2 + ' kW : ' + fmt(P1, 1) + ' kW = ' + fmt(p.P2 / P1, 3))}`,
+        'Ein Dieselmotor setzt nur rund 40 % der Energie im Kraftstoff in Arbeit um.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'p37', karte: 'kreis', stufe: 3, familie: 'kette', src: 'Rechenbuch S. 90, Nr. 11',
+    title: 'Kaltkreissäge: Leistung, Moment, Schnittkraft',
+    // Buchwerte: n = 18/min, d = 630 mm, P_1 = 4,3 kW, η = 0,65 → P_2 = 2,795 kW, M = 1482,8 N·m, F = 4707 N
+    gen: erst({ n: 18, d: 630, P1: 4.3, eta: 0.65 }, () => ({ n: pick([15, 18, 24]), d: pick([400, 500, 630]), P1: pick([3, 4.3, 5.5]), eta: pick([0.6, 0.65, 0.7]) })),
+    draw: (p) => B.antrieb({ titel: 'Sägeblatt der Kaltkreissäge', d: `⌀${p.d}`, F: 'F = ?', M: 'M = ?', zeilen: [`n = ${p.n} 1/min`, `P_1 = ${fmt(p.P1)} kW`, `η = ${fmt(p.eta, 2)}`] }),
+    text: (p) => `Das Sägeblatt einer Kaltkreissäge läuft mit n = ${p.n} 1/min und hat ${l('d = ' + p.d + ' mm')}. Der Motor nimmt ${w('P_1 = ' + fmt(p.P1) + ' kW')} auf, der Gesamtwirkungsgrad ist ${fmt(p.eta, 2)}. a) Wie gross ist die Leistung am Sägeblatt? b) Wie gross ist das Drehmoment am Sägeblatt? c) Welche Schnittkraft F wirkt am Umfang?`,
+    asks: (p) => {
+      const P2 = p.P1 * 1000 * p.eta, M = P2 / (2 * Math.PI * (p.n / 60));
+      return [
+        { k: 'a) P_2', unit: 'kW', v: P2 / 1000, d: 3 },
+        { k: 'b) M', unit: 'N·m', v: M },
+        { k: 'c) F', unit: 'N', v: M / (p.d / 2000) },
+      ];
+    },
+    fehler: (p) => {
+      const P2 = p.P1 * 1000 * p.eta, M = P2 / (2 * Math.PI * (p.n / 60));
+      return [
+        { ask: 0, v: p.P1 / p.eta, msg: 'Am Sägeblatt kommt weniger an als zugeführt: P_2 = P_1 · η.' },
+        { ask: 1, v: (p.P1 * 1000) / (2 * Math.PI * (p.n / 60)), msg: 'Du hast mit P_1 gerechnet. Am Sägeblatt wirkt P_2.' },
+        { ask: 2, v: M / (p.d / 1000), msg: 'Hebelarm ist der Radius: d : 2.' },
+      ];
+    },
+    tipps: () => ['P_2 = P_1 · η', 'M = P_2 : (2 · π · n), n in 1/s. Oder M = 9550 · P : n.', 'F = M : r = 2 · M : d'],
+    loesung: (p) => {
+      const P2 = p.P1 * 1000 * p.eta, M = P2 / (2 * Math.PI * (p.n / 60));
+      return [
+        `a) ${eq(w('P_2') + ' = ' + fmt(p.P1) + ' kW · ' + fmt(p.eta, 2) + ' = ' + w(fmt(P2 / 1000, 3) + ' kW'))}`,
+        `b) ${eq(mo('M') + ' = ' + w('P_2') + ' : (2 · π · n) = ' + fmt(P2) + ' W : (2 · π · ' + p.n + ' : 60 s) = ' + mo(fmt(M, 1) + ' N·m'))}`,
+        `c) ${eq(f('F') + ' = ' + mo('M') + ' : r = ' + fmt(M, 1) + ' N·m : ' + fmt(p.d / 2000, 3) + ' m = ' + f(fmt(M / (p.d / 2000)) + ' N'))}`,
+        'Kleine Drehzahl, grosses Moment: Darum dreht die Kaltkreissäge so langsam.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'p38', karte: 'wirkungsgrad', stufe: 2, familie: 'rechnen', src: 'Rechenbuch S. 90, Nr. 12',
+    title: 'Strangpresse: Hydraulikkolben',
+    // Buchwerte: F = 120 kN, v = 12,5 m/min, η = 0,84 → P_2 = 25 kW, P_1 = 29,76 kW
+    gen: erst({ F: 120, v: 12.5, eta: 0.84 }, () => ({ F: pick([80, 120, 160]), v: pick([6, 9, 12.5]), eta: pick([0.8, 0.84, 0.88]) })),
+    draw: (p) => B.stapler({ F: `F = ${p.F} kN`, v: `v = ${fmt(p.v)} m/min`, zeilen: ['P_2 = ?', `η = ${fmt(p.eta, 2)}`] }),
+    text: (p) => `Beim Strangpressen eines Profils muss der Hydraulikkolben eine Kraft ${f('F = ' + p.F + ' kN')} bei ${w('v = ' + fmt(p.v) + ' m/min')} aufbringen. a) Welche Leistung gibt der Zylinder ab? b) Welche Leistung muss man der Hydraulikpumpe zuführen, wenn Zylinder und Pumpe zusammen den Wirkungsgrad ${fmt(p.eta, 2)} haben?`,
+    asks: (p) => [
+      { k: 'a) P_2', unit: 'kW', v: (p.F * p.v) / 60 },
+      { k: 'b) P_1', unit: 'kW', v: (p.F * p.v) / 60 / p.eta },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.F * p.v, msg: 'v in m/min. Für kW: m/s, also durch 60.' },
+      { ask: 1, v: ((p.F * p.v) / 60) * p.eta, msg: 'Zugeführt wird mehr als abgegeben: P_1 = P_2 : η.' },
+    ],
+    tipps: () => ['P = F · v, v in m/s', 'kN · m/s = kW', 'P_1 = P_2 : η'],
+    loesung: (p) => [
+      `Formel: ${eq(w('P_1') + ' = ' + w('P_2') + ' : η')}`,
+      `a) ${eq(w('P_2') + ' = ' + p.F + ' kN · ' + fmt(p.v) + ' : 60 m/s = ' + w(fmt((p.F * p.v) / 60, 2) + ' kW'))}`,
+      `b) ${eq(w('P_1') + ' = ' + fmt((p.F * p.v) / 60, 2) + ' kW : ' + fmt(p.eta, 2) + ' = ' + w(fmt((p.F * p.v) / 60 / p.eta, 2) + ' kW'))}`,
+    ],
+  }),
+
+  task({
+    id: 'p39', karte: 'kette', stufe: 2, familie: 'kette', src: 'Rechenbuch S. 90, Nr. 13',
+    title: 'Seilwinde mit Schneckentrieb',
+    // Buchwerte: m = 5 t, v = 1,5 m/min, η_S = 0,8, η_M = 0,86 → P_2 = 1226 W, P_1 = 1782 W
+    gen: erst({ m: 5, v: 1.5, eS: 0.8, eM: 0.86 }, () => ({ m: pick([2, 3, 5, 8]), v: pick([1.5, 2, 3]), eS: pick([0.6, 0.7, 0.8]), eM: pick([0.84, 0.86, 0.9]) })),
+    draw: (p) => B.fluss([['Motor', `η = ${fmt(p.eM, 2)}`], ['Schnecke', `η = ${fmt(p.eS, 2)}`]], ['P_1 = ?', '', `${p.m} t, ${fmt(p.v)} m/min`]),
+    text: (p) => `Eine Seilwinde hebt ${p.m} t Stahl mit der Hubgeschwindigkeit ${w('v = ' + fmt(p.v) + ' m/min')}. Der Schneckentrieb hat den Wirkungsgrad ${fmt(p.eS, 2)}, der Elektromotor ${fmt(p.eM, 2)}. a) Wie gross ist die Hubleistung? b) Welche Leistung nimmt der Motor auf? (g = 9,81 m/s²)`,
+    asks: (p) => {
+      const P2 = p.m * 1000 * g * (p.v / 60);
+      return [
+        { k: 'a) P_2', unit: 'W', v: P2 },
+        { k: 'b) P_1', unit: 'W', v: P2 / (p.eS * p.eM) },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: p.m * 1000 * g * p.v, msg: 'v ist in m/min. Durch 60 für m/s.' },
+      { ask: 1, v: (p.m * 1000 * g * (p.v / 60)) / p.eS, msg: 'Auch der Motor hat Verluste. Teile durch beide Wirkungsgrade.' },
+    ],
+    tipps: () => ['F_G = m · g, v in m/s', 'P_2 = F_G · v', 'P_1 = P_2 : (η_S · η_M)'],
+    loesung: (p) => {
+      const FG = p.m * 1000 * g, P2 = FG * (p.v / 60);
+      return [
+      `Formel: ${eq(w('P_1') + ' = ' + f('F_G') + ' · v : (η_S · η_M)')}`,
+        `${eq(f('F_G') + ' = ' + p.m * 1000 + ' kg · 9,81 m/s² = ' + f(fmt(FG) + ' N'))}, ${eq('v = ' + fmt(p.v) + ' : 60 = ' + fmt(p.v / 60, 3) + ' m/s')}`,
+        `a) ${eq(w('P_2') + ' = ' + fmt(FG) + ' N · ' + fmt(p.v / 60, 4) + ' m/s = ' + w(fmt(P2, 1) + ' W'))}`,
+        `b) ${eq(w('P_1') + ' = ' + fmt(P2, 1) + ' W : (' + fmt(p.eS, 2) + ' · ' + fmt(p.eM, 2) + ') = ' + w(fmt(P2 / (p.eS * p.eM), 1) + ' W'))}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'p40', karte: 'wirkungsgrad', stufe: 2, familie: 'kette', src: 'Rechenbuch S. 90, Nr. 14',
+    title: 'Wasserturbine',
+    // Buchwerte: 144 m³/min, h = 37 m, η = 0,85 → P_1 = 871,1 kW, P_2 = 740,5 kW
+    gen: erst({ V: 144, h: 37, eta: 0.85 }, () => ({ V: pick([60, 90, 144, 200]), h: pick([20, 37, 50, 80]), eta: pick([0.8, 0.85, 0.9]) })),
+    draw: (p) => B.wasser({ titel: 'Wasserturbine', masch: 'Turbine', h: `h = ${p.h} m`, hoch: false, zeilen: ['P_2 = ?', `${p.V} m³/min`, `η = ${fmt(p.eta, 2)}`] }),
+    text: (p) => `Einer Wasserturbine werden pro Minute ${p.V} m³ Wasser aus ${l(p.h + ' m')} Höhe zugeführt. Welche Leistung gibt sie bei einem Wirkungsgrad von ${fmt(p.eta, 2)} ab? a) zugeführte Leistung P_1, b) abgegebene Leistung P_2 (1 m³ Wasser = 1000 kg; g = 9,81 m/s²)`,
+    asks: (p) => {
+      const P1 = ((p.V * 1000) / 60) * g * p.h;
+      return [
+        { k: 'a) P_1', unit: 'kW', v: P1 / 1000 },
+        { k: 'b) P_2', unit: 'kW', v: (P1 * p.eta) / 1000 },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: (p.V * 1000 * g * p.h) / 1000, msg: 'Pro Minute, nicht pro Sekunde. Teile durch 60.' },
+      { ask: 1, v: (((p.V * 1000) / 60) * g * p.h) / p.eta / 1000, msg: 'Die Turbine gibt weniger ab als sie bekommt: P_2 = P_1 · η.' },
+    ],
+    tipps: () => ['Masse pro Sekunde: m : t = V · 1000 kg/m³ : 60 s', 'P_1 = m · g · h : t', 'P_2 = P_1 · η'],
+    loesung: (p) => {
+      const mt = (p.V * 1000) / 60, P1 = mt * g * p.h;
+      return [
+      `Formel: ${eq(w('P_2') + ' = m · g · ' + l('h') + ' : t · η')}`,
+        `${eq('m : t = ' + p.V + ' · 1000 kg : 60 s = ' + fmt(mt) + ' kg/s')}`,
+        `a) ${eq(w('P_1') + ' = ' + fmt(mt) + ' kg/s · 9,81 m/s² · ' + p.h + ' m = ' + w(fmt(P1 / 1000, 1) + ' kW'))}`,
+        `b) ${eq(w('P_2') + ' = ' + fmt(P1 / 1000, 1) + ' kW · ' + fmt(p.eta, 2) + ' = ' + w(fmt((P1 * p.eta) / 1000, 1) + ' kW'))}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'p41', karte: 'kette', stufe: 3, familie: 'kette', src: 'Rechenbuch S. 90, Nr. 15',
+    title: 'Kreiselpumpe: vom Wasser zum Netz',
+    // Buchwerte: 66 l/s, h = 51 m, η_P = 0,75, η_M = 0,85 → 33,02 kW, 44,03 kW, 51,80 kW, η = 0,6375
+    gen: erst({ q: 66, h: 51, eP: 0.75, eM: 0.85 }, () => ({ q: pick([20, 40, 66, 80]), h: pick([25, 40, 51, 60]), eP: pick([0.7, 0.75, 0.8]), eM: pick([0.85, 0.9]) })),
+    draw: (p) => B.wasser({ titel: 'Kreiselpumpe', masch: 'Motor + Pumpe', h: `h = ${p.h} m`, hoch: true, zeilen: [`${p.q} l/s`, `η_P = ${fmt(p.eP, 2)}`, `η_M = ${fmt(p.eM, 2)}`] }),
+    text: (p) => `Eine Kreiselpumpe fördert ${p.q} Liter Wasser pro Sekunde auf ${l(p.h + ' m')} Höhe. Berechne a) die Förderleistung P_P2 der Pumpe, b) die Leistung P_M2, die der Motor an die Pumpe abgeben muss (Pumpenwirkungsgrad ${fmt(p.eP, 2)}), c) die Leistung P_M1, die der Motor aufnimmt (Motorwirkungsgrad ${fmt(p.eM, 2)}), d) den Gesamtwirkungsgrad. (1 l Wasser = 1 kg; g = 9,81 m/s²)`,
+    asks: (p) => {
+      const a = p.q * g * p.h;
+      return [
+        { k: 'a) P_P2', unit: 'kW', v: a / 1000 },
+        { k: 'b) P_M2', unit: 'kW', v: a / p.eP / 1000 },
+        { k: 'c) P_M1', unit: 'kW', v: a / p.eP / p.eM / 1000 },
+        { k: 'd) η', unit: '–', v: p.eP * p.eM, d: 4 },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 1, v: (p.q * g * p.h * p.eP) / 1000, msg: 'Der Motor muss mehr liefern als die Pumpe ans Wasser abgibt: durch η_P teilen.' },
+      { ask: 3, v: p.eP + p.eM - 1, msg: 'Wirkungsgrade multiplizieren: η = η_P · η_M.' },
+    ],
+    tipps: () => ['P_P2 = m · g · h : t mit m : t = 66 kg/s', 'P_M2 = P_P1 = P_P2 : η_P, dann P_M1 = P_M2 : η_M', 'η = η_P · η_M = P_P2 : P_M1'],
+    loesung: (p) => {
+      const a = p.q * g * p.h, b = a / p.eP, c = b / p.eM;
+      return [
+      `Formel: ${eq(w('P_M1') + ' = ' + w('P_P2') + ' : (η_P · η_M)')}`,
+        `a) ${eq(w('P_P2') + ' = ' + p.q + ' kg/s · 9,81 m/s² · ' + p.h + ' m = ' + w(fmt(a / 1000, 2) + ' kW'))}`,
+        `b) ${eq(w('P_M2') + ' = ' + fmt(a / 1000, 2) + ' kW : ' + fmt(p.eP, 2) + ' = ' + w(fmt(b / 1000, 2) + ' kW'))}`,
+        `c) ${eq(w('P_M1') + ' = ' + fmt(b / 1000, 2) + ' kW : ' + fmt(p.eM, 2) + ' = ' + w(fmt(c / 1000, 2) + ' kW'))}`,
+        `d) ${eq('η = ' + fmt(p.eP, 2) + ' · ' + fmt(p.eM, 2) + ' = ' + fmt(p.eP * p.eM, 4))}`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'p42', karte: 'kreis', stufe: 3, familie: 'kette', src: 'Rechenbuch S. 90, Nr. 16',
+    title: 'Windturbine: Blattspitze, Moment, Generator',
+    // Buchwerte: d = 116 m, n = 14,8/min, P = 5 MW, i = 10 : 1 → v = 323,6 km/h, M = 3226 kN·m, n_Gen = 148/min
+    gen: erst({ d: 116, n: 14.8, P: 5, i: 10 }, () => ({ d: pick([80, 100, 116, 126]), n: pick([12, 14.8, 16]), P: pick([2, 3.5, 5]), i: pick([8, 10, 12]) })),
+    draw: (p) => B.windrad({ d: `d = ${p.d} m`, zeilen: [`P = ${fmt(p.P)} MW`, `n = ${fmt(p.n)} 1/min`, `i = ${p.i} : 1`] }),
+    text: (p) => `Eine Offshore-Windturbine hat einen Rotor mit ${l('d = ' + p.d + ' m')}, die Nenndrehzahl n = ${fmt(p.n)} 1/min und die Nennleistung ${w('P = ' + fmt(p.P) + ' MW')}. Ein Planetengetriebe übersetzt ins Schnelle: i = ${p.i} : 1. Berechne a) die Umfangsgeschwindigkeit der Blattspitzen in km/h, b) das Nenn-Drehmoment des Rotors in kN·m, c) die Nenndrehzahl des Generators.`,
+    asks: (p) => {
+      const v = Math.PI * p.d * (p.n / 60);
+      return [
+        { k: 'a) v', unit: 'km/h', v: v * 3.6 },
+        { k: 'b) M', unit: 'kN·m', v: (p.P * 1e6) / (2 * Math.PI * (p.n / 60)) / 1000 },
+        { k: 'c) n_Gen', unit: '1/min', v: p.n * p.i },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: Math.PI * p.d * (p.n / 60), msg: 'Das ist m/s. Mal 3,6 für km/h.' },
+      { ask: 2, v: p.n / p.i, msg: 'Das Getriebe übersetzt ins Schnelle: Der Generator dreht schneller als der Rotor.' },
+    ],
+    tipps: () => ['v = π · d · n mit n in 1/s, dann mal 3,6', 'M = P : (2 · π · n) oder M = 9550 · P : n (P in kW)', 'n_Gen = i · n_Rotor'],
+    loesung: (p) => {
+      const v = Math.PI * p.d * (p.n / 60), M = (p.P * 1e6) / (2 * Math.PI * (p.n / 60));
+      return [
+      `Formel: ${eq(mo('M') + ' = ' + w('P') + ' : (2 · π · n)')}`,
+        `a) ${eq('v = π · ' + p.d + ' m · ' + fmt(p.n) + ' : 60 s = ' + w(fmt(v, 2) + ' m/s') + ' = ' + w(fmt(v * 3.6, 1) + ' km/h'))}`,
+        `b) ${eq(mo('M') + ' = ' + fmt(p.P * 1e6) + ' W : (2 · π · ' + fmt(p.n) + ' : 60 s) = ' + mo(fmt(M / 1000) + ' kN·m'))}`,
+        `c) ${eq('n_Gen = ' + p.i + ' · ' + fmt(p.n) + ' 1/min = ' + fmt(p.n * p.i) + ' 1/min')}`,
+        'Riesiges Moment bei kleiner Drehzahl. Das Getriebe macht daraus kleines Moment bei hoher Drehzahl.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'p43', karte: 'kreis', stufe: 3, familie: 'kette', src: 'Rechenbuch S. 90, Nr. 17',
+    title: 'Pkw-Dieselmotor: Moment, Leistung, Antriebskraft',
+    // Buchwerte: 105 kW bei 4200/min → 238,75 N·m; 315 N·m bei 2200/min → 72,57 kW; 300 N·m, i = 13,515, d = 616 mm, η = 0,9 → 11 848 N
+    gen: erst({ P: 105, n1: 4200, M2: 315, n2: 2200, M: 300, i: 13.515, d: 616, eta: 0.9 }, () => ({ P: pick([85, 105, 125]), n1: pick([4000, 4200, 4500]), M2: pick([280, 315, 350]), n2: pick([1800, 2200]), M: pick([250, 300]), i: pick([12.5, 13.515, 14.2]), d: pick([600, 616, 640]), eta: pick([0.88, 0.9]) })),
+    draw: (p) => B.antrieb({ titel: 'Kurbelwelle des Dieselmotors', M: 'M = ?', zeilen: [`P = ${p.P} kW`, `n = ${p.n1} 1/min`] }),
+    text: (p) => `Ein Pkw-Dieselmotor hat bei n = ${p.n1} 1/min seine höchste Leistung ${w('P = ' + p.P + ' kW')}. a) Welches Drehmoment gibt er dabei an der Kurbelwelle ab? b) Das höchste Drehmoment ${mo('M = ' + p.M2 + ' N·m')} erreicht er bei n = ${p.n2} 1/min. Wie gross ist dort die Leistung? c) Im ersten Gang ist die Gesamtübersetzung zwischen Kurbelwelle und Hinterrad i = ${fmt(p.i, 3)}. Das Moment an der Kurbelwelle ist ${mo(p.M + ' N·m')}, der wirksame Reifendurchmesser ${l(p.d + ' mm')}, der Gesamtwirkungsgrad ${fmt(p.eta, 2)}. Wie gross ist die Antriebskraft am Hinterrad?`,
+    asks: (p) => [
+      { k: 'a) M', unit: 'N·m', v: (9550 * p.P) / p.n1 },
+      { k: 'b) P', unit: 'kW', v: (p.M2 * p.n2) / 9550 },
+      { k: 'c) F', unit: 'N', v: (p.M * p.i * p.eta) / (p.d / 2000) },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: (p.P * p.n1) / 9550, msg: 'Falsch umgestellt. Aus P = M · n : 9550 folgt M = 9550 · P : n.' },
+      { ask: 2, v: (p.M * p.i * p.eta) / (p.d / 1000), msg: 'Hebelarm ist der Radius des Reifens: d : 2.' },
+      { ask: 2, v: (p.M * p.i) / (p.d / 2000), msg: 'Der Wirkungsgrad fehlt. Am Rad kommt nur 90 % des Moments an.' },
+    ],
+    tipps: () => ['P = M · n : 9550, nach M umstellen.', 'Moment am Rad: M_Rad = M · i · η', 'F = M_Rad : r, r = d : 2 in m'],
+    loesung: (p) => {
+      const MR = p.M * p.i * p.eta;
+      return [
+      `Formel: ${eq(mo('M') + ' = ' + w('P') + ' : (2 · π · n)')} (als Zahlenwertgleichung M = 9550 · P : n)`,
+        `a) ${eq(mo('M') + ' = 9550 · ' + w('P') + ' : n = 9550 · ' + p.P + ' : ' + p.n1 + ' = ' + mo(fmt((9550 * p.P) / p.n1, 2) + ' N·m'))}`,
+        `b) ${eq(w('P') + ' = ' + p.M2 + ' · ' + p.n2 + ' : 9550 = ' + w(fmt((p.M2 * p.n2) / 9550, 2) + ' kW'))}`,
+        `c) ${eq(mo('M_Rad') + ' = ' + p.M + ' N·m · ' + fmt(p.i, 3) + ' · ' + fmt(p.eta, 2) + ' = ' + mo(fmt(MR, 1) + ' N·m'))}`,
+        `${eq(f('F') + ' = ' + fmt(MR, 1) + ' N·m : ' + fmt(p.d / 2000, 3) + ' m = ' + f(fmt(MR / (p.d / 2000)) + ' N'))}`,
+        'Höchstes Moment und höchste Leistung liegen bei verschiedenen Drehzahlen.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'p44', karte: 'kreis', stufe: 2, familie: 'fehler', src: 'Kreativ · Fehler finden',
+    title: 'Fehler finden: Zahlenwertgleichung mit 1/s',
+    gen: () => ({ M: pick([40, 60, 80, 120]), n: pick([960, 1440, 2880]) }),
+    draw: (p) => B.antrieb({ titel: 'Motorwelle', M: `M = ${p.M} N·m`, zeilen: [`n = ${p.n} 1/min`, 'P = ?'] }),
+    text: (p) => `Jan rechnet die Leistung einer Motorwelle mit ${mo('M = ' + p.M + ' N·m')} und n = ${p.n} 1/min.<br>Zeile 1: n = ${p.n} : 60 = ${fmt(p.n / 60, 1)} 1/s<br>Zeile 2: P = M · n : 9550 = ${p.M} · ${fmt(p.n / 60, 1)} : 9550<br>Zeile 3: P = ${fmt((p.M * p.n) / 60 / 9550, 3)} kW<br>a) Wo steckt der Fehler? b) Wie gross ist P richtig?`,
+    asks: (p) => [
+      {
+        kind: 'choice', k: 'a) Fehler',
+        opts: ['Zeile 1: Hier muss n in 1/min bleiben.', 'Zeile 2: Statt 9550 gehört 1000 in den Nenner.', 'Zeile 3: Das Resultat ist in W, nicht in kW.', 'Zeile 2: M muss in N·mm eingesetzt werden.'],
+        a: 0,
+        why: [undefined, '9550 stimmt. Die Zahl enthält 60 · 1000 : (2 · π).', 'Die Zahlenwertgleichung liefert kW.', 'M wird in N·m eingesetzt.'],
+      },
+      { k: 'b) P', unit: 'kW', v: (p.M * p.n) / 9550 },
+    ],
+    fehler: (p) => [{ ask: 1, v: (p.M * p.n) / 60 / 9550, msg: 'Das ist Jans Wert. n bleibt in 1/min.' }],
+    tipps: () => ['In der Zahlenwertgleichung stecken die Einheiten schon drin.', 'Vorgeschrieben: P in kW, M in N·m, n in 1/min.', 'Kontrolle: P = 2 · π · n · M mit n in 1/s gibt W.'],
+    loesung: (p) => [
+      `Formel: ${eq(w('P') + ' = 2 · π · n · ' + mo('M'))} (als Zahlenwertgleichung P = M · n : 9550)`,
+      'a) Jan hat n in 1/s umgerechnet. Die Zahlenwertgleichung P = M · n : 9550 gilt nur mit n in 1/min.',
+      `b) ${eq(w('P') + ' = ' + p.M + ' · ' + p.n + ' : 9550 = ' + w(fmt((p.M * p.n) / 9550, 2) + ' kW'))}`,
+      `Kontrolle: ${eq('2 · π · ' + fmt(p.n / 60, 1) + ' 1/s · ' + p.M + ' N·m = ' + fmt(2 * Math.PI * (p.n / 60) * p.M) + ' W')}`,
+    ],
+  }),
+
+  task({
+    id: 'p45', karte: 'kette', stufe: 1, familie: 'schaetzen', src: 'Kreativ · Abschätzen, ohne Taschenrechner',
+    title: 'Welcher Gesamtwirkungsgrad ist möglich?',
+    gen: () => pick([
+      { e1: 0.9, e2: 0.8, opts: ['0,72', '0,85', '0,80', '1,70'] },
+      { e1: 0.9, e2: 0.9, opts: ['0,81', '0,90', '0,95', '1,80'] },
+      { e1: 0.8, e2: 0.5, opts: ['0,40', '0,65', '0,50', '1,30'] },
+      { e1: 0.5, e2: 0.6, opts: ['0,30', '0,55', '0,60', '1,10'] },
+    ]),
+    draw: (p) => B.fluss([['Motor', `η_1 = ${fmt(p.e1, 1)}`], ['Getriebe', `η_2 = ${fmt(p.e2, 1)}`]], ['P_1', '', 'P_2']),
+    text: (p) => `Ein Motor (η_1 = ${fmt(p.e1, 1)}) treibt ein Getriebe (η_2 = ${fmt(p.e2, 1)}). Welcher Gesamtwirkungsgrad stimmt? Rechne im Kopf.`,
+    asks: (p) => {
+      const o = [p.opts[0], p.opts[1], p.opts[2], p.opts[3]];
+      return [{
+        kind: 'choice', k: 'η', opts: o, a: 0,
+        why: [undefined, 'Das ist der Mittelwert. Wirkungsgrade werden multipliziert.', 'Der Gesamtwirkungsgrad ist kleiner als der kleinste Einzelwirkungsgrad.', 'Addiert und über 1: unmöglich.'],
+      }];
+    },
+    tipps: () => ['Multiplizieren, nie addieren.', 'Das Produkt ist kleiner als der kleinste Faktor.', 'Zum Beispiel 0,9 · 0,8 = 0,72'],
+    loesung: (p) => [`${eq('η = ' + fmt(p.e1, 1) + ' · ' + fmt(p.e2, 1) + ' = ' + p.opts[0])}`, 'Merke: Jede Stufe verliert etwas. Darum ist η immer kleiner als der kleinste Einzelwirkungsgrad.'],
+  }),
+
+  task({
+    id: 'p46', karte: 'leistung', stufe: 3, familie: 'kette', src: 'Kreativ · Themen kombiniert (schiefe Ebene und Leistung)',
+    title: 'Schräges Förderband: Motorleistung',
+    gen: () => ({ m: pick([10, 15, 20, 25]), z: pick([4, 6, 8]), al: pick([15, 20, 25, 30]), v: pick([0.4, 0.5, 0.8]), eta: pick([0.7, 0.75, 0.8]) }),
+    draw: (p) => B.ebene({ al: p.al }, { FG: `je ${p.m} kg`, F: 'F', comp: [60, 0], compN: false, FH: 'F_H', al: `α = ${p.al}°` }),
+    text: (p) => `Auf einem schrägen Förderband (α = ${p.al}°) liegen gleichzeitig ${p.z} Pakete mit je ${p.m} kg. Das Band läuft mit ${w('v = ' + fmt(p.v, 1) + ' m/s')}. Reibung im Band wird nur über den Wirkungsgrad η = ${fmt(p.eta, 2)} von Motor und Getriebe berücksichtigt. a) Wie gross ist die Zugkraft F (= Summe der Hangabtriebskräfte)? b) Welche Leistung braucht das Band? c) Welche Leistung nimmt der Motor auf? (g = 9,81 m/s²)`,
+    asks: (p) => {
+      const F = p.z * p.m * g * Math.sin((p.al * Math.PI) / 180);
+      return [
+        { k: 'a) F', unit: 'N', v: F },
+        { k: 'b) P_2', unit: 'W', v: F * p.v },
+        { k: 'c) P_1', unit: 'W', v: (F * p.v) / p.eta },
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: p.z * p.m * g, msg: 'Auf der Schräge zieht nur die Hangabtriebskraft F_H = F_G · sin α.' },
+      { ask: 0, v: p.z * p.m * g * Math.cos((p.al * Math.PI) / 180), msg: 'Das ist die Normalkraft. Entlang des Bandes wirkt F_H = F_G · sin α.' },
+      { ask: 2, v: ((p.z * p.m * g * Math.sin((p.al * Math.PI) / 180)) * p.v) * p.eta, msg: 'Der Motor braucht mehr als das Band: P_1 = P_2 : η.' },
+    ],
+    tipps: () => ['F_G aller Pakete = Anzahl · m · g', 'F = F_G · sin α, dann P_2 = F · v', 'P_1 = P_2 : η'],
+    loesung: (p) => {
+      const FG = p.z * p.m * g, F = FG * Math.sin((p.al * Math.PI) / 180);
+      return [
+        `${eq(f('F_G') + ' = ' + p.z + ' · ' + p.m + ' kg · 9,81 m/s² = ' + f(fmt(FG, 1) + ' N'))}`,
+        `a) ${eq(f('F') + ' = ' + f('F_H') + ' = ' + fmt(FG, 1) + ' N · sin ' + p.al + '° = ' + f(fmt(F, 1) + ' N'))}`,
+        `b) ${eq(w('P_2') + ' = ' + f('F') + ' · v = ' + fmt(F, 1) + ' N · ' + fmt(p.v, 1) + ' m/s = ' + w(fmt(F * p.v, 1) + ' W'))}`,
+        `c) ${eq(w('P_1') + ' = ' + fmt(F * p.v, 1) + ' W : ' + fmt(p.eta, 2) + ' = ' + w(fmt((F * p.v) / p.eta, 1) + ' W'))}`,
+      ];
+    },
   }),
 ];

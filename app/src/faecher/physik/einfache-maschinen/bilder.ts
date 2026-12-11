@@ -61,7 +61,7 @@ export function rolle(o: { typ: 'fest' | 'lose' | 'zug'; n?: number; F?: string;
     kiste(s, 298, 232, 44, 38);
     if (o.FG) kraft(s, 320, 270, 320, 304, o.FG, 328, 302);
     if (o.anzahl !== false) txt(s, 270, 135, `${n} tragende Seile`, { 'text-anchor': 'end', 'font-size': 14, fill: C.L });
-    kl(s, 465, 60, 'Schema', { fill: C.GRAU, 'font-size': 12 });
+    kl(s, 465, 60, 'Schema', { fill: C.GRAU, 'font-size': 15 });
   }
   if (o.h) txt(s, 60, 240, o.h, { 'font-size': 14, fill: C.L });
   if (o.m) txt(s, 60, 262, o.m, { 'font-size': 14 });
@@ -172,5 +172,50 @@ export function hebelSpindel(p: { FH: number; l: number; P: number; eta: number 
   txt(s, 378, 191, `Steigung P = ${p.P}`, { 'font-size': 13, fill: C.L });
   txt(s, 30, 285, `η = ${fmt(p.eta, 2)}`, { 'font-size': 14 });
   kl(s, 350, 285, 'F_1 wirkt am Umfang des Hebelkreises', { 'font-size': 12, fill: C.GRAU });
+  return s;
+}
+
+/** Stellkeil (Rechenbuch S. 91): Keil wird waagrecht um s verschoben und hebt die Last um h. */
+export function stellkeil(o: { F?: string; FG?: string; h?: string; s?: string }) {
+  const s = blatt(300, 'Stellkeil'), yB = 232, x0 = 150, L = 330, H = 62;
+  boden(s, 90, yB, 460, 16);
+  // Führung links und rechts der Last
+  [250, 410].forEach((x) => s.append(el('rect', { x: x - 12, y: 40, width: 12, height: 130, fill: ref(s, 'hat'), stroke: '#555' })));
+  // Keil: unten flach, dickes Ende rechts. Wird er nach links geschoben, hebt er die Last.
+  s.append(el('polygon', { points: `${x0},${yB} ${x0 + L},${yB} ${x0 + L},${yB - H} ${x0},${yB - 8}`, ...HOLZ }));
+  kl(s, x0 + L - 50, yB - 12, 'Keil', { 'font-size': 16 });
+  // Last auf dem Keil
+  s.append(el('rect', { x: 250, y: 64, width: 148, height: 96, ...STAHL, 'stroke-width': 1.4 }));
+  const yTop = (x: number) => yB - 8 - ((H - 8) * (x - x0)) / L;
+  s.append(el('polygon', { points: `250,160 398,160 398,${yTop(398)} 250,${yTop(250)}`, ...STAHL }));
+  kl(s, 324, 116, 'Last', { 'text-anchor': 'middle', 'font-size': 16 });
+  if (o.FG) kraft(s, 324, 20, 324, 70, o.FG, 336, 36);
+  if (o.F) kraft(s, x0 + L + 92, yB - 20, x0 + L + 6, yB - 20, o.F, x0 + L + 20, yB - 34);
+  if (o.s) massH(s, x0, x0 + L, yB + 46, o.s, yB);
+  if (o.h) {
+    line(s, 420, 60, 470, 60, { stroke: '#777', 'stroke-dasharray': '4 3' });
+    line(s, 420, 40, 470, 40, { stroke: '#777', 'stroke-dasharray': '4 3' });
+    massV(s, 40, 60, 470, o.h, 420);
+  }
+  return s;
+}
+
+/** Kraft-Weg-Diagramm (Rechenbuch S. 91, Bild 1): zugeführte und abgegebene Arbeit als zwei flächengleiche Rechtecke. */
+export function kwDiagramm(p: { F1: number; s1: number; F2: number; s2: number }, o: { F1?: string; s1?: string; F2?: string; s2?: string } = {}) {
+  const s = blatt(330, 'Kraft-Weg-Diagramm'), x0 = 110, y0 = 270, w = 430, hh = 230;
+  const sMax = Math.max(p.s1, p.s2) * 1.15, FMax = Math.max(p.F1, p.F2) * 1.15;
+  const X = (v: number) => x0 + (v / sMax) * w, Y = (v: number) => y0 - (v / FMax) * hh;
+  s.append(el('rect', { x: x0, y: Y(p.F1), width: X(p.s1) - x0, height: y0 - Y(p.F1), fill: '#cfe0f5', stroke: C.L, 'stroke-width': 2, opacity: 0.8 }));
+  s.append(el('rect', { x: x0, y: Y(p.F2), width: X(p.s2) - x0, height: y0 - Y(p.F2), fill: '#f4d4e2', stroke: C.F, 'stroke-width': 2, opacity: 0.7 }));
+  line(s, x0, y0, x0 + w + 20, y0, { stroke: C.INK, 'stroke-width': 1.6, 'marker-end': ref(s, 'L') });
+  line(s, x0, y0, x0, y0 - hh - 20, { stroke: C.INK, 'stroke-width': 1.6, 'marker-end': ref(s, 'L') });
+  txt(s, x0 + w + 10, y0 + 50, 'Weg s', { 'text-anchor': 'end', fill: C.L });
+  txt(s, x0 - 10, y0 - hh - 6, 'Kraft F', { 'text-anchor': 'end', fill: C.F });
+  txt(s, x0 - 8, Y(p.F1) + 6, o.F1 ?? `${fmt(p.F1)} N`, { 'text-anchor': 'end', 'font-size': 15 });
+  txt(s, x0 - 8, Y(p.F2) + 6, o.F2 ?? `${fmt(p.F2)} N`, { 'text-anchor': 'end', 'font-size': 15 });
+  txt(s, X(p.s1), y0 + 22, o.s1 ?? `${fmt(p.s1)} m`, { 'text-anchor': 'middle', 'font-size': 15 });
+  txt(s, X(p.s2), y0 + 22, o.s2 ?? `${fmt(p.s2)} m`, { 'text-anchor': 'middle', 'font-size': 15 });
+  txt(s, p.s2 < p.s1 ? (X(p.s2) + X(p.s1)) / 2 : (x0 + X(p.s1)) / 2, (Y(p.F1) + y0) / 2 + 8, 'W_1 = F_1 · s_1', { 'text-anchor': 'middle', fill: C.L, 'font-weight': 600, 'font-size': 15 });
+  txt(s, (x0 + X(p.s2)) / 2, Y(p.F2) + 26, 'W_2 = F_2 · s_2', { 'text-anchor': 'middle', fill: C.F, 'font-weight': 600, 'font-size': 15 });
   return s;
 }
