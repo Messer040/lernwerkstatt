@@ -23,6 +23,7 @@ import * as QM from './zeichnung/qualitaet/extra';
 import * as DG from './mathe/diagramme/extra';
 import * as GM from './elektro/gemischt/extra';
 import * as SI from './elektro/sicherheit/extra';
+import * as FG from './maschinen/fuegen/extra';
 import * as SV from './maschinen/schrauben/extra';
 
 export const FORMELN: Record<string, Record<string, string[]>> = {
@@ -808,4 +809,5 @@ FORMELN['zeichnung/qualitaet'] = QM.FORMELN;
 FORMELN['mathe/diagramme'] = DG.FORMELN;
 FORMELN['elektro/gemischt'] = GM.FORMELN;
 FORMELN['elektro/sicherheit'] = SI.FORMELN;
+FORMELN['maschinen/fuegen'] = FG.FORMELN;
 FORMELN['maschinen/schrauben'] = SV.FORMELN;
