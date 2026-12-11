@@ -51,6 +51,8 @@ import { volumen } from './mathe/volumen';
 import { WISSEN as W_VO } from './mathe/volumen/extra';
 import { allgemein } from './mathe/allgemein';
 import { WISSEN as W_AG } from './mathe/allgemein/extra';
+import { grundrechnen } from './mathe/grundrechnen';
+import { WISSEN as W_GR } from './mathe/grundrechnen/extra';
 import { uebersetzung } from './maschinen/uebersetzung';
 import { wellen } from './maschinen/wellen';
 import { lagerarten } from './maschinen/lagerarten';
@@ -101,10 +103,10 @@ export const FAECHER: Fach[] = [
   {
     id: 'mathe',
     title: 'Mathematik',
-    kurz: 'Gleichungen, Formeln umstellen, Grössen und Einheiten, Dreisatz, Prozente, Zeit, Winkel, Koordinaten',
-    kapitel: [matheFormeln, allgemein, pythagoras, winkelfunktionen, laengen, flaechen, volumen],
-    geplant: ['Grundrechnen, Brüche, Potenzen, Wurzeln', 'Diagramme und Funktionen'],
-    wissen: [...WISSEN_MATHE, ...W_AG, ...W_LA, ...W_PY, ...W_WF, ...W_FL, ...W_VO],
+    kurz: 'Gleichungen, Formeln umstellen, Grössen und Einheiten, Dreisatz, Prozente, Zeit, Winkel, Koordinaten, Brüche, Potenzen, Wurzeln, Zahlensysteme',
+    kapitel: [grundrechnen, matheFormeln, allgemein, pythagoras, winkelfunktionen, laengen, flaechen, volumen],
+    geplant: ['Diagramme und Funktionen'],
+    wissen: [...WISSEN_MATHE, ...W_AG, ...W_LA, ...W_PY, ...W_WF, ...W_FL, ...W_VO, ...W_GR],
   },
   {
     id: 'elektro',

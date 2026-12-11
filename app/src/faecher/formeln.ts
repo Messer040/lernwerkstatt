@@ -18,6 +18,7 @@ import * as WF from './mathe/winkelfunktionen/extra';
 import * as FL from './mathe/flaechen/extra';
 import * as VO from './mathe/volumen/extra';
 import * as AG from './mathe/allgemein/extra';
+import * as GR from './mathe/grundrechnen/extra';
 
 export const FORMELN: Record<string, Record<string, string[]>> = {
   'physik/addieren': {
@@ -758,3 +759,4 @@ FORMELN['mathe/winkelfunktionen'] = WF.FORMELN;
 FORMELN['mathe/flaechen'] = FL.FORMELN;
 FORMELN['mathe/volumen'] = VO.FORMELN;
 FORMELN['mathe/allgemein'] = AG.FORMELN;
+FORMELN['mathe/grundrechnen'] = GR.FORMELN;

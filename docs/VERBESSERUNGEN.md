@@ -412,3 +412,6 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] (S) Oberflächen ob13 «Ra aus fünf Einzelmessstrecken»: Test scheitert selten bei bestimmten Zufallswerten (einmal bei LAEUFE=300). Werte suchen und Generator absichern. (11.12.)
 - [ ] (M) Bild-Check mit Startwerten 4 und 5: neue Funde in wand, lager, dreh, vo17, u11, ke6, e7. Ansehen und beheben. (11.12.)
 - [x] (S) P9 «Mathe allgemein» (ag1–ag30) braucht noch die zweite Kontrolle. (11.12.) (erledigt 11.12.: alle Resultate nachgerechnet, ag3 c) wechselt richtig/falsch, ag16 Nachtschicht über Mitternacht, Uhr-Bild Zeiger vor den Ziffern)
+- [ ] **Grundrechnen: Zahlensysteme und Teilkopf im Schulstoff?** (S, 11.12., Elias fragen): Kapitel `mathe/grundrechnen` hat Dual-/Hexadezimalzahlen (RB S. 9–10) und den Teilkopf (i = 40, gr14) als Werkstattbezug. Kommt beides in der Schule (BBZ BL) vor? Sonst Karte «Zahlensysteme» als Zusatz kennzeichnen.
+- [ ] (S, 11.12.) Aufgabenbank: Buchaufgaben RB S. 10, 13, 14, 18 (P21 Grundrechnen) noch nicht als JSON im privaten `aufgabenbank/` abgelegt.
+- [ ] (S, 11.12.) Gewinde gw29 «Beispiele im Normen-Auszug» scheiterte einmal im vollen Testlauf (Zufallswerte), dreimal einzeln ok. Ansehen.
