@@ -392,7 +392,7 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [x] (10.12.) Schrift am Handy: Zahn-Bild neu in echten Verhältnissen (`zahn()`), Wellen und Führungen mit `gross()` aus `core/draw/svg.ts` mindestens 21.
 - [ ] (S) Karteikarte O-Anordnung (`maschinen/lagerarten`): Schrift am Handy noch zu klein.
 - [x] (10.12.) `mathe/formelsatz.ts`: Wurzelstrich liegt jetzt über dem ganzen Bruch.
-- [ ] (M) Neue Kapitel Pythagoras, Winkelfunktionen, Längen, Flächen, Volumen, Druck, Wärme, Elektrische Leistung von einer zweiten, unabhängigen Stelle nachrechnen lassen.
+- [ ] (M) Neue Kapitel Pythagoras, Winkelfunktionen, Längen, Flächen, Volumen, Druck, Wärme, Elektrische Leistung von einer zweiten, unabhängigen Stelle nachrechnen lassen. Teil erledigt 11.12.: Druck, Wärme, Elektrische Leistung nachgerechnet (BUECHER P22, P23, P15).
 - [x] 11.12.2026: `physik/druck`: Dichten am Buch geprüft (TB S. 124–125: Stahl 7,85, Al 2,7, Wasser 1,00; Öl → Maschinenöl 0,91 kg/dm³ in dr8). i = F_1 : F_2 = A_1 : A_2 = s_2 : s_1 in der Formelkarte ergänzt.
 - [ ] **Druck: Formel für i im Tabellenbuch** (S, 11.12., Elias fragen): Im Textauszug von TB S. 39 fehlt die Formelzeile für das Übersetzungsverhältnis i (nur Legende und Beispiel «i = ?»). Die App schreibt i = F_1 : F_2 = A_1 : A_2 = s_2 : s_1 (dr14). Seite als Bild ansehen: Steht dort dieselbe Reihenfolge (oder i = F_2 : F_1)?
 - [ ] (M) Winkelfunktionen: RB S. 40 Nr. 4–7 und S. 41 Nr. 10, 12–17 haben noch kein Gegenstück.
