@@ -156,20 +156,20 @@ const SEITE: Task[] = [
     loesung: (p) => los(`${U5[p.art].geg} = ${mm(p.s)}, α = ${p.t.alpha}°`, `${U5[p.art].ges} in mm`, w5(p)),
     loesungsbild: (p) => weg(w5(p)),
   }),
-  task<{ w: number; b: number; art: 0 | 1 | 2 }>({
+  task<{ w: number; b: number; art: 0 | 1 | 2 | 3 }>({
     id: 'wf6', karte: 'seite', stufe: 3, familie: 'fehler', title: 'Welche Zeile ist falsch?', src: 'Kreativ · Fehler finden',
-    gen: () => ({ w: pick([25, 38, 50, 57]), b: rng(40, 120, 5), art: pick([0, 1, 2] as const) }),
+    gen: () => ({ w: pick([25, 38, 50, 57]), b: rng(40, 120, 5), art: pick([0, 1, 2, 3] as const) }),
     draw: (p) => rechenweg(w6(p).map((x, i) => ({ ...x, nr: `${i + 1}` })), { titel: 'Rechenweg mit einem Fehler' }),
     text: ({ w, b }) => `In einem rechtwinkligen Dreieck liegt die Seite ${l(`b = ${mm(b)}`)} am Winkel α = ${w}°. Gesucht ist die Hypotenuse ${l('c')}. Im Rechenweg steckt genau ein Fehler. Danach wurde mit dem Fehler richtig weitergerechnet.<br>a) In welcher Zeile steckt er? b) Wie lang ist c wirklich?`,
     asks: ({ w, b, art }) => {
-      const a = [0, 1, 3][art];
+      const a = [0, 1, 3, 2][art];
       const why = ['Zeile 1 stimmt: b liegt am Winkel α, also Ankathete durch Hypotenuse.', art === 0 ? 'Zeile 2 ist richtig aus Zeile 1 umgestellt. Der Fehler steckt schon früher.' : 'Zeile 2 stimmt: zuerst mal c, dann durch cos α.', 'In Zeile 3 sind nur die Werte eingesetzt. Das passt zu Zeile 2.', 'Zeile 4 ist aus Zeile 3 richtig ausgerechnet. Der Fehler steckt früher.'];
       return [{ kind: 'choice', k: 'a) Fehler in', opts: ['Zeile 1', 'Zeile 2', 'Zeile 3', 'Zeile 4'], a, why: why.map((x, i) => (i === a ? undefined : x)) }, { k: 'b) c', unit: 'mm', v: b / K(w), d: 2 }];
     },
-    fehler: ({ w, b }) => [{ ask: 1, v: b / S(w), msg: VERT }, { ask: 1, v: b * K(w), msg: UMST }, { ask: 1, v: b / Math.cos(w), msg: BOGEN }],
-    tipps: () => ['Prüfe Zeile für Zeile: Stimmt die Funktion? Stimmt das Umstellen? Stimmt das Ausrechnen?', 'Die Hypotenuse ist immer die längste Seite. Rechne Zeile 4 mit dem Rechner auf DEG nach.', `Richtig ist ${fo('cos α = [b|c]')}, also ${fo('c = [b|cos α]')}.`],
+    fehler: ({ w, b }) => [{ ask: 1, v: b / S(w), msg: VERT }, { ask: 1, v: b * K(w), msg: UMST }, { ask: 1, v: b / Math.cos(w), msg: BOGEN }, { ask: 1, v: b / K(90 - w), msg: `Das ist das Resultat mit ${90 - w}°. Eingesetzt wird α = ${w}°, nicht der andere spitze Winkel.` }],
+    tipps: () => ['Prüfe Zeile für Zeile: Stimmt die Funktion? Stimmt das Umstellen? Stimmen die eingesetzten Werte? Stimmt das Ausrechnen?', 'Die Hypotenuse ist immer die längste Seite. Rechne Zeile 4 mit dem Rechner auf DEG nach.', `Richtig ist ${fo('cos α = [b|c]')}, also ${fo('c = [b|cos α]')}.`],
     loesung: ({ w, b, art }) => los(`b = ${mm(b)}, α = ${w}°`, 'c in mm', [
-      ['Der Fehler ist in Zeile 1: b ist die Ankathete von α. Also Kosinus, nicht Sinus.', 'Der Fehler ist in Zeile 2: Falsch umgestellt. Aus cos α = b : c folgt c = b : cos α.', 'Der Fehler ist in Zeile 4: Der Rechner stand auf RAD. Darum stimmt die Zahl nicht.'][art],
+      ['Der Fehler ist in Zeile 1: b ist die Ankathete von α. Also Kosinus, nicht Sinus.', 'Der Fehler ist in Zeile 2: Falsch umgestellt. Aus cos α = b : c folgt c = b : cos α.', 'Der Fehler ist in Zeile 4: Der Rechner stand auf RAD. Darum stimmt die Zahl nicht.', `Der Fehler ist in Zeile 3: Eingesetzt ist ${90 - w}°. Das ist der andere spitze Winkel β. Richtig ist α = ${w}°.`][art],
       z('cos α', '[b|c]', '| · c'), z('c · cos α', 'b', '| : cos α'), z('c', '[b|cos α]'), z('c', `[${mm(b)}|cos ${w}°]`), E('c', mm(b / K(w))),
     ]),
     loesungsbild: ({ w, b }) => B.dreieck({ alpha: w, b: `b = ${b} mm`, c: 'c', A: `${w}°`, ges: ['c'] }),
@@ -189,9 +189,9 @@ function w5({ t, art, s }: { t: Lage; art: number; s: number }): LZ[] {
   return [z(`${a.fn} α`, `[${a.geg}|${a.ges}]`, `| · ${a.ges}`), z(`${a.ges} · ${a.fn} α`, a.geg, `| : ${a.fn} α`), z(a.ges, `[${a.geg}|${a.fn} α]`), z(a.ges, `[${mm(s)}|${a.fn} ${t.alpha}°]`), E(a.ges, mm(s / FN[a.fn](t.alpha)))];
 }
 /** Rechenweg mit Fehler: 0 = falsche Funktion (Zeile 1), 1 = falsch umgestellt (Zeile 2), 2 = Bogenmass (Zeile 4). */
-function w6({ w, b, art }: { w: number; b: number; art: 0 | 1 | 2 }): Zeile[] {
-  const fn = art === 0 ? 'sin' : 'cos', v = art === 0 ? b / S(w) : art === 1 ? b * K(w) : b / Math.cos(w);
-  return [z(`${fn} α`, '[b|c]'), z('c', art === 1 ? 'b · cos α' : `[b|${fn} α]`), z('c', art === 1 ? `${b} mm · cos ${w}°` : `[${b} mm|${fn} ${w}°]`), z('c', `${fmt(v, 2)} mm`)];
+function w6({ w, b, art }: { w: number; b: number; art: 0 | 1 | 2 | 3 }): Zeile[] {
+  const fn = art === 0 ? 'sin' : 'cos', g = art === 3 ? 90 - w : w, v = art === 0 ? b / S(w) : art === 1 ? b * K(w) : art === 2 ? b / Math.cos(w) : b / K(g);
+  return [z(`${fn} α`, '[b|c]'), z('c', art === 1 ? 'b · cos α' : `[b|${fn} α]`), z('c', art === 1 ? `${b} mm · cos ${g}°` : `[${b} mm|${fn} ${g}°]`), z('c', `${fmt(v, 2)} mm`)];
 }
 
 // ---------- Karte «winkel» ----------
