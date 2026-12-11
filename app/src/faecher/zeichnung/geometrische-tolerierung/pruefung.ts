@@ -199,7 +199,7 @@ const p9 = task<{ n: number; L: number; o: number[] }>({
   asks: (p) => [
     { k: 'a) Neigung', unit: 'mm/m', v: p.n * 0.01, d: 2 },
     { k: 'b) Höhenunterschied über die ganze Bettlänge', unit: 'mm', v: p.n * 0.01 * p.L, d: 3 },
-    wahl('c) Wofür ist die Richtwaage vor allem da?', p.o, 'Maschinen beim Aufstellen ausrichten', [
+    wahl('c) Wofür ist die Richtwaage vor allem da?', p.o, 'Maschinen waagrecht ausrichten', [
       ['Wellen auf Rundlauf prüfen', 'Rundlauf misst man mit der Messuhr, während die Welle dreht.'],
       ['Flächen auf Rauheit prüfen', 'Rauheit misst man mit dem Tastschnittgerät.'],
       ['Gewinde auf Steigung prüfen', 'Die Steigung prüft man mit Gewindeschablonen oder dem Koordinatenmessgerät.'],

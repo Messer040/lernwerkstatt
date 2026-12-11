@@ -18,7 +18,7 @@ export const AUFGABEN3: Task[] = [
     gen: () => {
       const l = pick([1, 2, 3, 4, 5]);
       const k = pick(KEINE);
-      return { l, o: reihen().o, k, f: mische(9).filter((i) => i !== l).slice(0, 3) };
+      return { l, o: reihen().o, k, f: mische(6).filter((i) => i !== l).slice(0, 3) };
     },
     draw: (p) => B.matrix(p.l),
     text: () => 'ISO GPS ordnet seine Normen in einer Matrix. Jede Zeile ist ein geometrisches Merkmal. In einer Zeile fehlt der Name.',
@@ -27,12 +27,12 @@ export const AUFGABEN3: Task[] = [
       wahl('b) Welcher Begriff ist kein geometrisches Merkmal von ISO GPS?', p.o[1], p.k, [
         ['Abstand', 'Abstand ist eines der neun Merkmale.'],
         ['Lauf', 'Lauf ist eines der neun Merkmale.'],
-        ['Oberflächenunvollkommenheit', 'Oberflächenunvollkommenheit ist eines der neun Merkmale.'],
+        ['Richtung', 'Richtung ist eines der neun Merkmale.'],
       ]),
       wahl('c) Durch welche Merkmale werden Winkel abgedeckt?', p.o[2], 'Grössenmass und Abstand', [
         ['Abstand und Form', 'Abstand und Form decken die Radien ab.'],
+        ['Grössenmass und Richtung', 'Richtung ist ein eigenes Merkmal. Winkel laufen über Grössenmass und Abstand.'],
         ['Richtung und Ort', 'Richtung und Ort sind eigene Merkmale. Winkel laufen über Grössenmass und Abstand.'],
-        ['Form und Richtung', 'Winkel laufen über Grössenmass und Abstand.'],
       ]),
       wahl('d) Durch welche Merkmale werden Radien abgedeckt?', p.o[3], 'Abstand und Form', [
         ['Grössenmass und Abstand', 'Das gilt für Winkel. Radien laufen über Abstand und Form.'],
@@ -77,17 +77,17 @@ export const AUFGABEN3: Task[] = [
   task<P>({
     id: 'g27', karte: 'system', stufe: 2, familie: 'waswaere', src: 'nach Normen-Auszug S. 33', title: 'Grundannahmen beim Lesen',
     gen: reihen,
-    text: () => 'Eine Welle hat das Grenzmass 20,00. Ein Teil misst 20,001 mm, ein anderes 19,999 mm. Die Norm macht für das Lesen von Zeichnungen drei Grundannahmen.',
+    text: () => 'Eine Welle hat das Höchstmass 20,00 mm. Ein Teil misst 20,001 mm, ein anderes 19,999 mm. Die Norm macht für das Lesen von Zeichnungen drei Grundannahmen.',
     asks: (p) => [
       wahl('a) Was nimmt die Norm für das Teil mit 20,001 mm an?', p.o[0], 'Es funktioniert zu 0 %.', [
-        ['Es funktioniert noch zu 99 %.', 'Die Norm kennt keine Zwischenstufen: innerhalb 100 %, ausserhalb 0 %.'],
-        ['Es funktioniert noch zu 50 %.', 'Die Norm kennt keine Zwischenstufen: innerhalb 100 %, ausserhalb 0 %.'],
-        ['Es funktioniert noch zu 100 %.', 'Ausserhalb der Toleranzgrenzen nimmt die Norm 0 % an.'],
+        ['Es funktioniert zu 99 %.', 'Die Norm kennt keine Zwischenstufen: innerhalb 100 %, ausserhalb 0 %.'],
+        ['Es funktioniert zu 50 %.', 'Die Norm kennt keine Zwischenstufen: innerhalb 100 %, ausserhalb 0 %.'],
+        ['Es funktioniert zu 100 %.', 'Ausserhalb der Toleranzgrenzen nimmt die Norm 0 % an.'],
       ]),
-      wahl('b) Was nimmt die Norm über Toleranzgrenzen und Funktionsgrenzen an?', p.o[1], 'Sie stimmen überein.', [
+      wahl('b) Was nimmt die Norm über Toleranzgrenzen und Funktionsgrenzen an?', p.o[1], 'Beide Grenzen stimmen überein.', [
         ['Die Funktionsgrenzen sind weiter.', 'Für das Lesen gilt: Beide Grenzen sind gleich.'],
         ['Die Toleranzgrenzen sind weiter.', 'Für das Lesen gilt: Beide Grenzen sind gleich.'],
-        ['Sie haben nichts miteinander zu tun.', 'Doch: Für das Lesen nimmt man an, dass sie übereinstimmen.'],
+        ['Beide Grenzen sind unabhängig.', 'Doch: Für das Lesen nimmt man an, dass sie übereinstimmen.'],
       ]),
       wahl('c) Wie gut sind die Funktionsgrenzen bekannt?', p.o[2], 'ohne Unsicherheit', [
         ['mit kleiner Unsicherheit', 'Die Norm nimmt an: vollständig untersucht, also ohne Unsicherheit.'],
