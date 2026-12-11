@@ -4,6 +4,7 @@ import { fmt, pick, rng } from '../../../core/zahl';
 import { eq } from '../../../core/text';
 import { reihen, wahl, type P } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import * as B from './bilder';
+import { mischen } from '../../../core/zahl';
 
 const SZENE: Record<B.Szene, string> = { welle: 'Welle', fest: 'Feststehende Achse', umlauf: 'Umlaufende Achse' };
 const SZ_WHY: Record<B.Szene, string> = {
@@ -154,7 +155,7 @@ export const AUFGABEN: Task[] = [
     title: 'Kerben ordnen',
     gen: () => {
       const alle: B.Kerbe[] = ['rund', 'scharf', 'rille', 'riss'];
-      const r = [...alle].sort(() => Math.random() - 0.5);
+      const r = mischen(alle);
       return { r, ...reihen() };
     },
     draw: (p) => B.kerben(p.r),

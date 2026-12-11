@@ -7,6 +7,7 @@ import * as B from './bilder';
 import { kupplung } from '../getriebearten/schaltgetriebe';
 import { buch } from '../../werkstoff/daten';
 import { getriebe } from '../getriebearten/bilder';
+import { mischen as gemischt } from '../../../core/zahl';
 
 const MOTOR = [710, 940, 1440, 1450, 2850, 2900] as const;
 const MODUL = [1, 1.5, 2, 2.5, 3, 4] as const;
@@ -15,7 +16,7 @@ const rpm = (x: number) => fmt(x) + ' /min';
 
 /** Reihenfolge der Antworten mischen. Die richtige Antwort steht in der Eingabe an erster Stelle. */
 function mischen(opts: string[], why: (string | undefined)[]): { opts: string[]; a: number; why: (string | undefined)[] } {
-  const idx = opts.map((_, i) => i).sort(() => Math.random() - 0.5);
+  const idx = gemischt(opts.map((_, i) => i));
   return { opts: idx.map((i) => opts[i]), a: idx.indexOf(0), why: idx.map((i) => why[i]) };
 }
 const auswahl = (k: string, x: { opts: string[]; a: number; why: (string | undefined)[] }): ChoiceAsk => ({ kind: 'choice', k, ...x });
@@ -915,7 +916,7 @@ const LISTE: Task[] = [
     title: 'Kette: zweistufiges Getriebe bis zur Umfangskraft',
     gen: () => {
       const z1 = 2 * rng(8, 11, 1), i1 = pick([2, 2.5, 3]), z3 = 2 * rng(9, 12, 1), i2 = pick([2, 2.5, 3]);
-      const ord = [0, 1].sort(() => Math.random() - 0.5);
+      const ord = gemischt([0, 1]);
       return { z1, z2: z1 * i1, i1, z3, z4: z3 * i2, i2, m2: pick([2.5, 3, 4]), n1: pick(MOTOR), M1: pick([8, 10, 12, 15, 20]), ord };
     },
     draw: (p) => B.schema({ stufen: [[p.z1, p.z2], [p.z3, p.z4]], an: 'n_1 = ' + rpm(p.n1), ab: 'n_ab = ?' }),
@@ -1018,7 +1019,7 @@ const LISTE: Task[] = [
     title: 'Kette: Kupplungs-Getriebe auslegen',
     gen: () => {
       const S = pick([60, 72, 80]), z1 = S / 4, z3 = Math.round(S * 0.4), z5 = S / 2;
-      return { mm: pick([2, 2.5, 3]), S, z1, z3, z5, n1: pick(MOTOR), M1: pick([20, 25, 30]), ord: [0, 1, 2].sort(() => Math.random() - 0.5) };
+      return { mm: pick([2, 2.5, 3]), S, z1, z3, z5, n1: pick(MOTOR), M1: pick([20, 25, 30]), ord: gemischt([0, 1, 2]) };
     },
     draw: (p) => kupplung(null, { zs: [[p.z1, p.S - p.z1], [p.z3, p.S - p.z3], [p.z5, p.S - p.z5]], fluss: false, titel: 'Kupplungs-Getriebe mit drei Gängen' }),
     text: (p) => `Im Kupplungs-Getriebe sind alle Räder stets im Eingriff. Auf der Antriebswelle drehen z_1 = ${p.z1}, z_3 = ${p.z3} und z_5 = ${p.z5} lose. Die Kupplungen K1, K2, K3 verbinden je ein Rad mit der Welle. z_2, z_4, z_6 sitzen fest auf der Abtriebswelle. Alle Räder: ${l('m = ' + fmt(p.mm) + ' mm')}, Achsabstand ${l('a = ' + fmt((p.mm * p.S) / 2) + ' mm')}. Der Motor dreht mit ${v('n_1 = ' + rpm(p.n1))} und gibt ${m('M_1 = ' + p.M1 + ' Nm')} ab. Verluste vernachlässigen. Berechne a) die Zähnezahlsumme z_1 + z_2, b) z_2, c) z_4, d) z_6, e)–g) n_ab mit K1, K2 und K3, h) M_ab im langsamsten Gang. i) Warum haben alle Radpaare dieselbe Zähnezahlsumme?`,
@@ -1086,7 +1087,7 @@ const LISTE: Task[] = [
 
   task({
     id: 'u34', karte: 'andere', stufe: 1, familie: 'begruenden', title: 'Kegelrad und Schnecke: Besonderheiten',
-    gen: () => ({ o: [0, 1, 2].map(() => [0, 1, 2, 3].sort(() => Math.random() - 0.5)) }),
+    gen: () => ({ o: [0, 1, 2].map(() => gemischt([0, 1, 2, 3])) }),
     draw: () => getriebe('kegel'),
     text: () => 'Was stimmt?',
     asks: (p) => {

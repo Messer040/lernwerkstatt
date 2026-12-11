@@ -6,6 +6,7 @@ import { fmt, pick, rng } from '../../../core/zahl';
 import { selbsthaltung } from '../relais/bilder';
 import { PUNKTE, reihe } from './bilder';
 import { e12ueber, e12unter } from '../relais/aufgaben';
+import { mischen } from '../../../core/zahl';
 
 const ug = l; // Gesamtspannung
 const ut = f; // Teilspannung
@@ -621,7 +622,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'r21', karte: 'gleich', stufe: 2, familie: 'fehler', src: 'Kreativ · Fehlersuche mit dem Voltmeter',
     title: 'Fehlersuche: Welche Lampe ist defekt?',
-    gen: () => ({ u: pick([12, 24, 230]), def: rng(0, 3, 1), o: [0, 1, 2, 3].sort(() => Math.random() - 0.5) }),
+    gen: () => ({ u: pick([12, 24, 230]), def: rng(0, 3, 1), o: mischen([0, 1, 2, 3]) }),
     draw: (p) => reihe([1, 2, 3, 4].map((i) => ({ name: 'L' + i, typ: 'lampe' as const })), { U: `U = ${p.u} V`, punkte: true }),
     text: (p) => {
       // Messungen: A–C, C–E und eine Messung an einer einzelnen Lampe

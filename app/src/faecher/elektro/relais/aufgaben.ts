@@ -8,6 +8,7 @@ import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
 import { erst } from '../../../core/erst';
+import { mischen } from '../../../core/zahl';
 
 const ug = l; // Gesamtspannung
 const ut = f; // Teilspannung
@@ -650,8 +651,8 @@ export const AUFGABEN: Task[] = [
     title: 'Ablauf der Selbsthaltung ordnen',
     gen: () => {
       // zufällige Buchstaben für die Schritte
-      const perm = [0, 1, 2, 3, 4, 5, 6].sort(() => Math.random() - 0.5);
-      const swaps = [1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, 3);
+      const perm = mischen([0, 1, 2, 3, 4, 5, 6]);
+      const swaps = mischen([1, 2, 3, 4, 5]).slice(0, 3);
       return { perm, swaps, p1: pos() };
     },
     draw: () => B.selbsthaltung({ U: 'U' }),

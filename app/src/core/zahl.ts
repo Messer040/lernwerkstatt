@@ -6,6 +6,16 @@ export const rng = (a: number, b: number, st: number): number => {
   return +(a + st * Math.floor(Math.random() * (n + 1))).toFixed(10);
 };
 
+/** Gleichmässig gemischte Kopie (Fisher-Yates). Nie sort(() => Math.random() - 0.5): das ist verzerrt. */
+export const mischen = <T>(a: readonly T[]): T[] => {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+};
+
 export const pick = <T>(a: readonly T[]): T => a[Math.floor(Math.random() * a.length)];
 
 /** Zahl mit Komma; ohne d werden je nach Grösse 0 bis 2 Stellen gezeigt. */

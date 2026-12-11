@@ -6,12 +6,13 @@ import { fmt, pick } from '../../../core/zahl';
 import { buch, pos, wahl } from '../daten';
 import * as B from './bilder';
 import { anode, ARTEN, ART_LISTE, BESTAENDIG, katode, MEDIEN, metall, paar, spannung, STUFE_NAME, type Art, type Stufe } from './daten';
+import { mischen } from '../../../core/zahl';
 
 const SRC = 'nach Buch Wiederholung';
 const V = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${fmt(Math.abs(x), 2)} V`;
 const name = (sym: string) => `${metall(sym).name} (${sym})`;
 /** n verschiedene Elemente aus a ohne x */
-const andere = <T>(a: readonly T[], x: T, n: number) => [...a].filter((y) => y !== x).sort(() => Math.random() - 0.5).slice(0, n);
+const andere = <T>(a: readonly T[], x: T, n: number) => mischen([...a].filter((y) => y !== x)).slice(0, n);
 
 /** Kandidaten für «unbekanntes Metall»: ohne Cr (zu nah bei Zn) und Pb (zu nah bei Sn) */
 const K8 = ['Mg', 'Al', 'Zn', 'Fe', 'Ni', 'Sn'];
@@ -548,7 +549,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ i: pick([0, 1, 2, 3, 4, 5]), p: pos() }),
     text: (p) => `Bei der Untersuchung findet man: ${SCHADEN[p.i][0]}. Was ist die wahrscheinliche Ursache?`,
     asks: (p) => {
-      const rest = [0, 1, 2, 3, 4, 5].filter((k) => k !== p.i).sort(() => Math.random() - 0.5).slice(0, 3);
+      const rest = mischen([0, 1, 2, 3, 4, 5].filter((k) => k !== p.i)).slice(0, 3);
       return [wahl('Ursache', [p.i, ...rest].map((k) => SCHADEN[k][1]), ['', ...rest.map((k) => `Passt zu: ${SCHADEN[k][0]}.`)], p.p)];
     },
     tipps: () => ['Bruch, Korrosion, Gefüge, Oberfläche: Was ist sichtbar?', 'Denke an Belastung, Medium, Temperatur, Schmierung.', 'Jedes Schadensbild hat eine typische Ursache.'],

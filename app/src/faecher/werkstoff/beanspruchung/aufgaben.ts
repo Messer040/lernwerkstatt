@@ -6,13 +6,14 @@ import { fmt, pick } from '../../../core/zahl';
 import { buch, pos, wahl } from '../daten';
 import * as B from './bilder';
 import { BART, BART_LISTE, FAELLE, FALL } from './bilder';
+import { mischen } from '../../../core/zahl';
 
 const SRC = 'nach Buch Wiederholung';
 const weit = (richtig: number, fe: Fehler[], rel = 0.06) => fe.filter((x) => Math.abs(x.v - richtig) > Math.abs(richtig) * rel);
 const RE = [235, 295, 355, 440, 540, 620];
 const NU = [1.2, 1.5, 1.8, 2, 2.5];
 const r1 = (x: number) => Math.round(x * 10) / 10;
-const andere = <T>(a: readonly T[], x: T, n: number) => [...a].filter((y) => y !== x).sort(() => Math.random() - 0.5).slice(0, n);
+const andere = <T>(a: readonly T[], x: T, n: number) => mischen([...a].filter((y) => y !== x)).slice(0, n);
 const S = (d: number) => (Math.PI * d * d) / 4;
 
 export const AUFGABEN: Task[] = [

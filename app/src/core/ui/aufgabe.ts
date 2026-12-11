@@ -8,6 +8,7 @@ import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, type Urteil } 
 import { h, tiefstellen } from './dom';
 import { erklaerungBox } from './erklaerung';
 import { ohneHtml } from '../formel';
+import { mischen } from '../zahl';
 
 export interface KartenOptionen {
   /** Testmodus: Tipps kosten Punkte, keine neuen Zahlen */
@@ -85,7 +86,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       } else if (isChoice(a)) {
         let wahl: number | null = null;
         // Reihenfolge mischen, damit die richtige Antwort nicht immer am selben Platz steht.
-        const reihe = a.opts.map((_, j) => j).sort(() => Math.random() - 0.5);
+        const reihe = mischen(a.opts.map((_, j) => j));
         const knoepfe: HTMLButtonElement[] = [];
         reihe.forEach((j) => {
           const b = h('button', { type: 'button', class: 'option', 'aria-pressed': 'false' }, a.opts[j]);
