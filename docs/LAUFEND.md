@@ -11,7 +11,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 |---|---|---|---|---|---|
 | P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | `werkstoff/bezeichnung` | 11.12. 22:14 | 11.12. 22:38: Kapitel mit 43 Aufgaben, Bildern, Buchtest im Code (noch ohne Build) | Screenshots prüfen, bildcheck, Build, Docs |
 | P34 Normbezeichnungen Schrauben … | LW 6 Agenten P30–P37 | `zeichnung/normbezeichnungen` | 11.12. 22:14 | 11.12. 22:38: Kapitel mit 26 Aufgaben nb1–nb26, Bilder, Buchtest, Tests grün | Bilder prüfen (390 px, bildcheck 2 Funde), Docs (BUECHER, LEHRPLAN), Abschluss |
-| P35 Schraubenverbindungen | LW 6 Agenten P30–P37 | `maschinen/schrauben` | 11.12. 22:14 | – | siehe BUECHER.md |
+| P35 Schraubenverbindungen | LW 6 Agenten P30–P37 | `maschinen/schrauben` | 11.12. 22:14 | 22:42: Kapitel mit 36 Aufgaben, Bildern, Formelkarte, Buchtest gepusht | Wissen/Karteikarten, Aufgabenbank pushen, Docs (BUECHER, LEHRPLAN, VERBESSERUNGEN), bildcheck |
 | P36 Welle-Nabe-Verbindungen und Stifte | LW 6 Agenten P30–P37 | `maschinen/welle-nabe` | 11.12. 22:45 | – | siehe BUECHER.md |
 | P37 Zeichnungen lesen | LW 6 Agenten P30–P37 | `zeichnung/zeichnungen-lesen` | 11.12. 22:45 | – | siehe BUECHER.md |
 | P28 Arbeit, Energie, Leistung, einfache Maschinen | LW 6 Agenten P30–P37 | `physik/arbeit-energie`, `einfache-maschinen`, `leistung-wirkungsgrad` | 11.12. 22:41 | – | siehe BUECHER.md |
