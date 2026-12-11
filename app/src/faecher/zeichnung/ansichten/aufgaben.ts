@@ -10,7 +10,7 @@ import {
   angrenzend, baugruppe, einzelheit, flansch, geschwaerzt, halbschnitte, kantenBild, oertlich, profilschnitte, randzone, rippen, schnittArten,
   schnittverlauf, symmetrisch, unterbrochen, vollschnitt, wiederkehrend, type RippeArt, type SchraffurArt,
 } from './bilder-schnitt';
-import { ANSICHT, AXO, KENN_FAKTOR, LAGE, LAGE_TEXT, METHODE_LAND, SCHRAFFUR, SINNBILD, naechsteStufe, type AnsichtId, type AxoId, type Lage } from './daten';
+import { ANSICHT, AXO, KENN_FAKTOR, LAGE, LAGE_TEXT, SCHRAFFUR, SINNBILD, naechsteStufe, type AnsichtId, type AxoId, type Lage } from './daten';
 import { DREHTEILE, type DFehler } from './drehteil';
 import { KOERPER, ansicht, gespiegelt, kennung, type Ansicht } from './koerper';
 
@@ -107,7 +107,7 @@ const PROJEKTION: Task[] = [
     loesung: (p) => [
       lageSatz(3, p.id),
       'Merke Methode 3: Die Ansicht steht auf der Seite, von der du schaust (bisher A).',
-      `Methode 3 gilt vor allem in ${METHODE_LAND[3]}. In Europa ist Methode 1 üblich.`,
+      `Methode 3 gilt vor allem in englischsprachigen Ländern, z. B. USA. In Europa ist Methode 1 üblich.`,
     ],
   }),
 
