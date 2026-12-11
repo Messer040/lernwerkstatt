@@ -33,6 +33,7 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | B6 | Kleine Beschriftungen: Schubkarre F_G, Parallelschaltung p20 | erledigt 04.12. |
 | B7 | Getriebe g24/g26: Getriebeplan und Drehzahlbild untereinander statt nebeneinander (`faecher/maschinen/getriebearten/schaltgetriebe.ts`) | erledigt 05.12. |
 | B8 | Kleine Bildfehler: la29 «?» oben aus dem Blatt, Drehmoment d11 rechts abgeschnitten, Festigkeit `bolzen` Pfeile kürzer (aus VERBESSERUNGEN) | erledigt 04.12. |
+| B9 | Bild-Check: Text ragt aus dem Blatt (Reibung cr1/rb7, Maschinen m15–m20, Stückliste sl1/sl13, Flächen fl2; ohne Oberflächen, P16) | in Arbeit (11.12.) |
 
 **Spur C: Buchpakete P1–P25** (für viele Chats gleichzeitig): `docs/BUECHER.md`. Chats mit «Lernwerkstatt: Buchpakete» arbeiten nur dort.
 
