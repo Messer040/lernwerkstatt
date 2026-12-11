@@ -148,3 +148,10 @@
 - Formelkarte: Schraffur, Linienabstand, verdeckt, Weglassen, Bezeichnung, Freistich TB S. 90; Kernloch mit Tabellenwerten. 6 neue Begriffe (Bolzengewinde wie TB S. 121, Stirndarstellung, Feingewinde, Linksgewinde, Durchgangsgewinde, Gewindeeinsatz aus Draht).
 - Nichts Falsches gefunden. Offen: Einschraubtiefe Buch 9.2.3 gegen NA S. 239 (Elias fragen), Fig. 83/5 und 84/4–6 nur als Nummer, Sechskantmutter ausführlich, Rohrgewinde.
 
+## Qualitätsmanagement (11.12.2026, Buchpaket P24)
+- Neues Kapitel `zeichnung/qualitaet` (neu/#/zeichnung/qualitaet): 28 Aufgaben qm1–qm28 in 5 Lernkarten: QM, Normen, Audit (qm1–qm4), Merkmale, Fehler, Prüfplanung (qm5–qm10), Qualitätswerkzeuge (qm11–qm16), Kennwerte und Fähigkeit (qm17–qm23), Regelkarte und Stichprobe (qm24–qm28). Kreativ: qm4 Stimmt das?, qm16 Histogramm deuten, qm21 umgekehrt s_max, qm22 Fehler finden C_mk, qm23 Lackierroboter zentrieren, qm26 Werkstatt: eingreifen?
+- Quellen: FK S. 72–92, TB S. 286–294 (Seitenversatz +6). Formeln und Faktorentabelle (DGQ, n = 2–10) und Leittabelle AQL in `qualitaet/rechnen.ts`. Prozessverläufe (Run, Trend, Middle Third, Perioden, Überschreiten) werden zufällig erzeugt und vom Code nachgeprüft (genau ein Muster).
+- Buchtest `tests/qualitaet-buch.test.ts`: FK S. 81 (x̄ 80,43, x̃ 80,44, R 0,21, s 0,077), TB S. 289–290 (40 Werte: x̄ 8,00225, s 0,02348, D 7,99, k 6, w 0,018), TB S. 288 (P 2,5 %), FK S. 74 (37 %), FK S. 82 (60 Teile), TB S. 291 (C_m 1,85, C_mk 1,74), FK S. 84–85 (C_m 1,82, C_mk 1,18), TB S. 293 (s-Karte), TB S. 294 (0,67 %, 40 %, 74 %, Leittabelle).
+- Bilder in `qualitaet/bilder.ts`: `regelkarte`, `pareto`, `histogramm`, `ishikawa`, `faehigkeit`, `normalverteilung`, `fehlersammelkarte`, `aqlTabelle`, `zehnerregel`, `pruefplan`, `bereiche`. Nachschlagen: 13 Einträge (Thema «Qualitätsmanagement»).
+- Nicht gebaut: PDCA (steht nicht im FK-Text), W-Netz zeichnen (nur Ergebnisse genutzt). Offene Fragen in VERBESSERUNGEN.
+
