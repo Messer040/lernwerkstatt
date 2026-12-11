@@ -9,7 +9,6 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| P28 Arbeit, Energie, Leistung, einfache Maschinen | LW 6 Agenten P30–P37 | `physik/arbeit-energie`, `einfache-maschinen`, `leistung-wirkungsgrad` | 11.12. 22:41 | – | siehe BUECHER.md |
 | P40 Zahnräder und Übersetzung (Abgleich RB) | LW 6 Agenten P30–P37 | `maschinen/zahnrad`, `maschinen/uebersetzung` | 11.12. 22:46 | 11.12. 23:18: 11 neue Zahnrad-Aufgaben z35–z45 (Schrägverzahnung, Innenverzahnung, Kopfspiel nach Buch, Scheibenfräser), 8 Übersetzung u42–u49, Buchtest (25abb1e) | Screenshots 390 px, bildcheck, Aufgabenbank ergänzen, Docs |
 | P42 Fach Fertigungstechnik + Drehen | LW 6 Agenten P30–P37 | `fertigung/drehen` (+ `faecher/index.ts`) | 11.12. 23:22 | – | siehe BUECHER.md |
 | P39 Wärmebehandlung (Abgleich) | LW 6 Agenten P30–P37 | `werkstoff/gluehen-haerten`, `werkstoff/vergueten` | 11.12. 23:25 | – | siehe BUECHER.md |
@@ -19,6 +18,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| P28 Arbeit, Energie, Leistung, einfache Maschinen | LW 6 Agenten P30–P37 | 11.12. 23:30 | 31 neue Aufgaben (m33–m43, p27–p46, alle RB-Aufgaben S. 84–94, 263 mit Buchtest), 5 Bilder, Aufgabenbank 58 Einträge; bildcheck ohne neue Funde |
 | P37 Zeichnungen lesen | LW 6 Agenten P30–P37 | 11.12. 23:29 | Neues Kapitel `zeichnung/zlesen`: 34 Aufgaben, 5 Karten (Welle, Schriftfeld, Bohrvorrichtung, Schwenkhebel, Blechhebel), 10 Karteikarten, Buchtest, bildcheck ohne neue Funde (3f9e0f9) |
 | P36 Welle-Nabe-Verbindungen und Stifte | LW 6 Agenten P30–P37 | 11.12. 23:24 | 30 Aufgaben wn1–wn30 (Passfeder-Tabelle, l_tr/h_tr, Spannungsnachweis RB S. 181–182 und 289, Keil, Profile, Spannelemente, Stifte, Scherung), Buchtest, Aufgabenbank 7 Einträge |
 | P38 Eisen-Kohlenstoff-Diagramm und Gefüge | LW 6 Agenten P30–P37 | 11.12. 23:24 | Neues Kapitel `werkstoff/fe-c`: 43 Aufgaben, Diagrammdaten für P39 (`fe-c/diagramm.ts`), 9 Bildarten, Buchtest, bildcheck ohne Funde |
@@ -28,4 +28,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P34 Normbezeichnungen Schrauben, Muttern, Stifte | LW 6 Agenten P30–P37 | 11.12. 22:43 | Neues Kapitel `zeichnung/normbezeichnungen`: 26 Aufgaben, 13 Bilder, Buchtest, bildcheck ohne neue Funde |
 | P32 Elektrische Sicherheit | LW 6 Agenten P30–P37 | 11.12. 22:41 | Neues Kapitel elektro/sicherheit: 30 Aufgaben si1–si30, 9 Bilder (2 Blueprint), 12 Karteikarten, 9 Nachschlagen, Buchtest; bildcheck ohne neue Funde |
 | P31 Elektrische Leistung und Arbeit | LW 6 Agenten P30–P37 | 11.12. 22:20 | 6 neue Aufgaben el32–el37, Formeln Momentanwert, Buchtest (f2b03a8) |
-| P30 Elektro Grundgrössen, Reihe, Parallel | LW 6 Agenten P30–P37 | 11.12. 22:35 | 9 neue Aufgaben, Buchtest, Aufgabenbank 33 Einträge (511179f) |

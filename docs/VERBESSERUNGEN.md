@@ -477,6 +477,10 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **P36 Welle-Nabe: NA S. 277 Tabelle 277/3 «lose Verbindung»** (S, 11.12.): Der Textauszug zeigt für die lose Verbindung H9 in Welle und Bohrung (DIN 6885 kennt Nabe D10). Im Tool nur fester (P9/P9) und leichter Sitz (N9/JS9), die TB und NA gleich haben. Gedrucktes NA ansehen, dann evtl. in wn12 ergänzen.
 - [ ] **P36 Welle-Nabe: Scheibenfeder- und Keiltabelle noch ohne Aufgabe** (S, 11.12.): TB S. 252 (Keile DIN 6886, Nuttiefen) und S. 253 (Scheibenfedern DIN 6888, d_1-Bereich, b × h) sind nur als Wissen drin. 1–2 Tabellenaufgaben wie wn8 ergänzen.
 - [ ] **P36 Welle-Nabe: Klemmverbindung rechnen?** (S, 11.12., Elias fragen): Die Bücher (FK S. 444, TB S. 251) beschreiben Klemm- und Spannverbindungen nur, ohne Formel. Im Tool nur Wissen und RB S. 182 Nr. 4 (Reibmoment → Passfeder). Kommt eine Rechnung (M = μ · F_N · d) im Unterricht vor?
+- [ ] **P28 Aufzug RB S. 89 Nr. 7: nur Differenz heben?** (S, 11.12., Elias fragen): Seil-Höchstlast 50 kN, Gegengewicht 38 kN. p34 nimmt an, dass der Antrieb nur 12 kN hebt (P = 27,6 kW, M = 2700 N·m). Buch ohne Lösung. Stimmt die Annahme mit der Schullösung?
+- [ ] **P28 Last RB S. 94 Nr. 3: «zu verrichtende Hubarbeit» 3400 oder 3600 N·m?** (S, 11.12., Elias fragen): Last 850 N · 4 m = 3400 N·m, Hand 450 N · 8 m = 3600 N·m (mit Unterflasche). m35 fragt beides. Welche Zahl will der Lehrer?
+- [ ] **P28 Keilwinkel: α (Rechenbuch) oder β (Tabellenbuch)?** (S, 11.12., Elias fragen): RB S. 92 Nr. 7 schreibt «Winkel α = 30°», TB S. 36 β. Formelkarte und m21–m23 nutzen β (TB), die Karteikarte «Keil» noch α. Welches Zeichen gilt an der Prüfung? Dann Karteikarte angleichen.
+- [ ] (S, 11.12., P28) RB S. 263 Nr. 2 Bandförderer: ganze Tabelle (6 Zeilen) als eigene Tabellen-Aufgabe; m39 fragt nur eine Zeile (Winkel aus F_H) und Teil b.
 
 ## Buchklärung 11.12. – Korrekturen offen (Quelle: Bücher als PDF, Elias 11.12.)
 

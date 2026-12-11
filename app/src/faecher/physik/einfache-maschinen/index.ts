@@ -10,14 +10,14 @@ export const einfacheMaschinen: Kapitel = {
   title: 'Einfache Maschinen, Flaschenzüge',
   kurz: 'Goldene Regel, Rollen, Flaschenzug, schiefe Ebene, Keil, Schraube',
   formeln: [
-    { name: 'Einfache Maschinen (ohne Reibung)', f: eq(w('W_1') + ' = ' + w('W_2')) + ' &nbsp;·&nbsp; ' + eq(f('F_1') + ' · ' + l('s_1') + ' = ' + f('F_G') + ' · ' + l('h')), g: 'W_1 aufgewendete, W_2 abgegebene Arbeit. Was an Kraft gewonnen wird, geht an Weg verloren (goldene Regel)' },
+    { name: 'Einfache Maschinen (ohne Reibung)', f: eq(w('W_1') + ' = ' + w('W_2')) + ' &nbsp;·&nbsp; ' + eq(f('F_1') + ' · ' + l('s_1') + ' = ' + f('F_G') + ' · ' + l('h')), g: 'W_1 zugeführte, W_2 abgegebene Arbeit. Rechenbuch S. 91: F_1 · s_1 = F_2 · s_2. Was an Kraft gewonnen wird, geht an Weg verloren (goldene Regel). Im Kraft-Weg-Diagramm sind W_1 und W_2 zwei gleich grosse Rechtecke' },
     { name: 'Feste Rolle', f: eq(f('F_1') + ' = ' + f('F_G') + ' · ' + l('s_1') + ' = ' + l('h')), g: 'ändert nur die Richtung der Kraft (n = 1)' },
-    { name: 'Flaschenzug', f: eq(f('F_1') + ' = ' + f('F_G') + ' : n · ' + l('s_1') + ' = n · ' + l('h')) + ' &nbsp;·&nbsp; ' + eq(w('W_2') + ' = ' + f('F_G') + ' · ' + l('h')), g: 'n = Anzahl der tragenden Seilstränge (ohne Zugseil). Lose Rolle: n = 2' },
+    { name: 'Flaschenzug', f: eq(f('F_1') + ' = ' + f('F_G') + ' : n · ' + l('s_1') + ' = n · ' + l('h')) + ' &nbsp;·&nbsp; ' + eq(w('W_2') + ' = ' + f('F_G') + ' · ' + l('h')), g: 'n = Anzahl der tragenden Seilstränge (ohne Zugseil), meist = Anzahl Rollen. Lose Rolle: n = 2. Rechenbuch S. 94 schreibt F = F_G : n und s = n · h (F Handkraft, s Kraftweg, h Lastweg). Schwere Unterflasche zur Last zählen' },
     { name: 'Flaschenzug mit Wirkungsgrad', f: eq(f('F_1') + ' = ' + f('F_G') + ' : (n · η)'), g: 'Mit Reibung braucht es mehr Kraft. η kleiner als 1' },
     { name: 'Schiefe Ebene', f: eq(f('F_1') + ' · ' + l('s_1') + ' = ' + f('F_G') + ' · ' + l('h')) + ' &nbsp;·&nbsp; ' + eq(f('F_1') + ' = ' + f('F_G') + ' · sin α'), g: 'F_1 parallel zur Ebene, s_1 = Länge der Ebene, h = Höhe, α = Neigungswinkel, ohne Reibung' },
     { name: 'Zerlegung auf der Schräge', f: eq(f('F_H') + ' = ' + f('F_G') + ' · sin α · ' + f('F_N') + ' = ' + f('F_G') + ' · cos α'), g: 'F_H = Hangabtriebskraft, F_N = Normalkraft' },
-    { name: 'Keil', f: eq(f('F_1') + ' · ' + l('s_1') + ' = ' + f('F_2') + ' · ' + l('h')) + ' &nbsp;·&nbsp; ' + eq(l('h') + ' = ' + l('s_1') + ' · tan β'), g: 'Schreibweise Tabellenbuch: h = Hub des Schiebers (= Weg s_2). β = Neigungswinkel, tan β = Neigung. Daraus F_2 = F_1 : tan β, ohne Reibung' },
-    { name: 'Schraube (Bewegungsgewinde)', f: eq(f('F_1') + ' · 2 · π · ' + l('l') + ' = ' + f('F_2') + ' · ' + l('P')), g: 'für 1 volle Umdrehung: s_1 = 2 · π · l. l = Hebellänge, P = Gewindesteigung. Handrad mit Durchmesser d: 2 · π · l = π · d. Mit Reibung: mal η' },
+    { name: 'Keil', f: eq(f('F_1') + ' · ' + l('s_1') + ' = ' + f('F_2') + ' · ' + l('h')) + ' &nbsp;·&nbsp; ' + eq(l('h') + ' = ' + l('s_1') + ' · tan β'), g: 'Schreibweise Tabellenbuch: h = Hub des Schiebers (= Weg s_2). Rechenbuch S. 91 (Stellkeil): F · s = F_G · h. β = Neigungswinkel, tan β = Neigung. Daraus F_2 = F_1 : tan β, ohne Reibung' },
+    { name: 'Schraube (Bewegungsgewinde)', f: eq(f('F_1') + ' · 2 · π · ' + l('l') + ' = ' + f('F_2') + ' · ' + l('P')), g: 'für 1 volle Umdrehung: s_1 = 2 · π · l. l = Hebellänge, P = Gewindesteigung. Handrad mit Durchmesser d: 2 · π · l = π · d (Rechenbuch S. 93: F_1 · π · d = F_2 · P). Mit Reibung: mal η' },
   ],
   karten: [
     { id: 'rollen', title: 'Rollen und Flaschenzüge', ziel: 'Du zählst die tragenden Seilstränge, rechnest F_1 = F_G : n und s_1 = n · h und erklärst, warum die Arbeit gleich bleibt.' },

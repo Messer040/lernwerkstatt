@@ -12,13 +12,13 @@ export const leistungWirkungsgrad: Kapitel = {
   formeln: [
     { name: 'Leistung', f: eq(w('P') + ' = ' + w('W') + ' : t'), g: 'P in W = J/s, W = Arbeit in J, t = Zeit in s. Mit W = F · s auch P = F · s : t' },
     { name: 'Leistung bei geradliniger Bewegung', f: eq(w('P') + ' = ' + f('F') + ' · v'), g: 'F in N (in Wegrichtung), v in m/s. km/h : 3,6 = m/s' },
-    { name: 'Leistung bei kreisförmiger Bewegung', f: eq(w('P') + ' = ' + f('F') + ' · π · ' + l('d') + ' · n') + ' &nbsp;·&nbsp; ' + eq(w('P') + ' = ' + m('M') + ' · 2 · π · n = ' + m('M') + ' · ω'), g: 'F = Umfangskraft in N, d in m, M in N·m, n in 1/s (1/min : 60), ω = Winkelgeschwindigkeit in 1/s' },
+    { name: 'Leistung bei kreisförmiger Bewegung', f: eq(w('P') + ' = ' + f('F') + ' · π · ' + l('d') + ' · n') + ' &nbsp;·&nbsp; ' + eq(w('P') + ' = ' + m('M') + ' · 2 · π · n = ' + m('M') + ' · ω'), g: 'F = Umfangskraft in N, d in m, M in N·m, n in 1/s (1/min : 60), ω = Winkelgeschwindigkeit in 1/s. Rechenbuch S. 87 schreibt P = 2 · π · n · M' },
     { name: 'Leistung (Zahlenwertgleichung)', f: eq(w('P') + ' = ' + m('M') + ' · n : 9550'), g: 'nur so einsetzen: M in N·m, n in 1/min. P kommt in kW heraus' },
     { name: 'Wirkungsgrad', f: eq('η = ' + w('P_2') + ' : ' + w('P_1') + ' = ' + w('W_2') + ' : ' + w('W_1')), g: 'P_1 zugeführte, P_2 abgegebene Leistung (W_1, W_2: Arbeit). η ist immer kleiner als 1' },
-    { name: 'Gesamtwirkungsgrad', f: eq('η = η_1 · η_2 · η_3 · …'), g: 'η_1, η_2 … = Teilwirkungsgrade. Multiplizieren, nie addieren. Richtwerte im Tabellenbuch, z. B. Zahnradgetriebe 0,97, Drehstrom-Motor 0,85' },
+    { name: 'Gesamtwirkungsgrad', f: eq('η = η_1 · η_2 · η_3 · …'), g: 'η_1, η_2 … = Teilwirkungsgrade. Multiplizieren, nie addieren. η ist kleiner als der kleinste Teilwirkungsgrad. Rückwärts rechnen: P_1 = P_2 : η. Richtwerte im Tabellenbuch, z. B. Zahnradgetriebe 0,97, Drehstrom-Motor 0,85' },
     { name: 'Verlustleistung', f: eq(w('P_V') + ' = ' + w('P_1') + ' − ' + w('P_2')), g: 'geht als Wärme verloren' },
     { name: 'Energie aus Leistung', f: eq(w('W') + ' = P · t'), g: 'P in kW, t in h gibt kWh. 1 kWh = 3,6 MJ' },
-    { name: 'Hubleistung', f: eq(w('P') + ' = m · g · ' + l('h') + ' : t'), g: 'm in kg, g = 9,81 m/s², h in m, t in s' },
+    { name: 'Hubleistung', f: eq(w('P') + ' = m · g · ' + l('h') + ' : t'), g: 'm in kg, g = 9,81 m/s², h in m, t in s. Auch Pumpe und Turbine: 1 l Wasser = 1 kg, also m : t aus l/s' },
   ],
   karten: [
     { id: 'leistung', title: 'Leistung = Arbeit pro Zeit', ziel: 'Du rechnest P = W : t und P = F · v und rechnest kW, W und km/h richtig um.' },

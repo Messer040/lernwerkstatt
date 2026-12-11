@@ -14,7 +14,7 @@ export const arbeitEnergie: Kapitel = {
     { name: 'Reibungsarbeit', f: eq(w('W') + ' = ' + f('F_R') + ' · ' + l('s') + ' = μ · ' + f('F_N') + ' · ' + l('s')), g: 'μ = Reibungszahl, F_N = Normalkraft in N' },
     { name: 'Federkraft (Hooke’sches Gesetz)', f: eq(f('F') + ' = R · ' + l('s')), g: 'R = Federrate in N/mm, s = Federweg in mm. Gilt im elastischen Bereich' },
     { name: 'Federkraftänderung', f: eq('Δ' + f('F') + ' = R · Δ' + l('s')), g: 'Δs = Änderung des Federwegs, ΔF = Änderung der Federkraft' },
-    { name: 'Federenergie (Federarbeit)', f: eq(w('W_p') + ' = ' + f('F') + ' · ' + l('s') + ' : 2 = R · ' + l('s') + '² : 2'), g: 'gespeicherte Verformungsarbeit. Mit N/mm und mm kommt N·mm heraus, durch 1000 für N·m' },
+    { name: 'Federenergie (Federarbeit)', f: eq(w('W_p') + ' = ' + f('F') + ' · ' + l('s') + ' : 2 = R · ' + l('s') + '² : 2'), g: 'gespeicherte Verformungsarbeit. Rechenbuch S. 84: Feder-Spannarbeit W = R · s² : 2 (Dreiecksfläche im F-s-Diagramm). Mit N/mm und mm kommt N·mm heraus, durch 1000 für N·m' },
     { name: 'Lageenergie (potenzielle Energie)', f: eq(w('W_p') + ' = ' + f('F_G') + ' · ' + l('h') + ' = m · g · ' + l('h')), g: 'gespeicherte Hubarbeit. h = Hub- oder Fallhöhe in m' },
     { name: 'Kinetische Energie bei geradliniger Bewegung', f: eq(w('W_k') + ' = m · v² : 2'), g: 'Bewegungsenergie, m in kg, v in m/s. km/h : 3,6 = m/s' },
     { name: 'Energieerhaltung', f: eq(w('W_p') + ' = ' + w('W_k')), g: 'ohne Reibung. Daraus folgt v = √(2 · g · h)' },
