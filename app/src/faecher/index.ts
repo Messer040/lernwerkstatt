@@ -68,6 +68,7 @@ import { fuehrungen } from './maschinen/fuehrungen';
 import { kegel } from './maschinen/kegel';
 import { pressverband } from './maschinen/pressverband';
 import { schrauben } from './maschinen/schrauben';
+import { welleNabe } from './maschinen/welle-nabe';
 import { gpsGrundsaetze, gpsVertieft } from './zeichnung/gps-grundsaetze';
 import { gpsWerkstatt } from './zeichnung/gps-werkstatt';
 import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
@@ -133,8 +134,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'maschinen',
     title: 'Maschinentechnik',
-    kurz: 'Zahnräder, Getriebearten, Übersetzung, Riemen und Ketten, Kupplungen, Wellen, Lager, Führungen, Federn, Dämpfung, Dichtungen, Kegel, Pressverband und Nieten, Schraubenverbindungen',
-    kapitel: [getriebearten, zahnrad, uebersetzung, riemenKetten, kupplungen, wellen, lagerarten, fuehrungen, federn, daempfung, dichtungen, kegel, pressverband, schrauben],
+    kurz: 'Zahnräder, Getriebearten, Übersetzung, Riemen und Ketten, Kupplungen, Wellen, Lager, Führungen, Federn, Dämpfung, Dichtungen, Kegel, Pressverband und Nieten, Schraubenverbindungen, Welle-Nabe-Verbindungen und Stifte',
+    kapitel: [getriebearten, zahnrad, uebersetzung, riemenKetten, kupplungen, wellen, lagerarten, fuehrungen, federn, daempfung, dichtungen, kegel, pressverband, schrauben, welleNabe],
     wissen: WISSEN_MASCHINEN,
   },
   {

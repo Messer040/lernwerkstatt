@@ -639,6 +639,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     ob12: ['Rzi = Zp + Zv', 'Rz = (Rz1 + Rz2 + Rz3 + Rz4 + Rz5) : 5', 'Rmax = grösstes Rzi'],
     ob15: ['Anteil = Anzahl darüber : Anzahl Messwerte × 100 %', 'Grenze erster Wert = 0,7 × Ra'],
   },
+  'maschinen/welle-nabe': {
+    wn6: ['Δh = l : 100'],
+    wn8: [],
+    wn11: [],
+    wn16: ['F_u = M_t · 2 : d_1', 'p_vorh = F_u : (h_tr · l_tr)', 'p_zul = R_e : v'],
+    wn28: ['D = d + l : 50'],
+  },
   'zeichnung/federn-keilwellen': {
     fk9: ['h = (D − d) : 2'],
   },
