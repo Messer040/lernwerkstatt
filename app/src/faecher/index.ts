@@ -1,6 +1,8 @@
 // Alle Fächer. Ein neues Fach = ein neuer Ordner + ein Eintrag hier.
 import type { Fach } from '../core/types';
 import { mitErklaerung } from '../core/erklaerung';
+import { exaktBei } from '../core/pruefen';
+import { EXAKT } from './exakt';
 import { FORMELN } from './formeln';
 import { BEGRIFFE } from './begriffe';
 import { KNOBEL_ROT } from './physik/knobel-rot/aufgaben';
@@ -154,6 +156,11 @@ export const FAECHER: Fach[] = [
 // Jede Aufgabe bekommt eine Bild-Erklärung (eigene oder Standard aus Bild, Lösungsweg und Kapiteltexten).
 // Knobelaufgaben mit rotem Punkt in die Physik-Kapitel einreihen (vor der Bild-Erklärung)
 FAECHER.find((f) => f.id === 'physik')?.kapitel.forEach((k) => { if (KNOBEL_ROT[k.id]) k.aufgaben = [...k.aufgaben, ...KNOBEL_ROT[k.id]]; });
+// Zahlenantworten, die nur genau gelten (Anzahl, Zähnezahl, Koordinate, Umwandlung, Normwert): faecher/exakt.ts
+FAECHER.forEach((f) => f.kapitel.forEach((k) => {
+  const wo = EXAKT[`${f.id}/${k.id}`];
+  if (wo) k.aufgaben = k.aufgaben.map((t) => (wo[t.id] ? exaktBei(t, wo[t.id]) : t));
+}));
 FAECHER.forEach((f) => f.kapitel.forEach((k) => mitErklaerung(k, FORMELN[`${f.id}/${k.id}`])));
 // Fachwörter für die Karteikarten
 FAECHER.forEach((f) => f.kapitel.forEach((k) => { k.begriffe ??= BEGRIFFE[k.id]; }));
