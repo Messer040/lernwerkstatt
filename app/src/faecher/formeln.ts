@@ -543,8 +543,10 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     b22: ['σ_zul = σ_grenz : ν'],
   },
   'werkstoff/haerten': {
-    h5: ['ϑ = ϑ_GS + (30 … 50 °C)'],
-    h9: ['ϑ_H = ϑ_GS + (30 … 50 °C)'],
+    h5: ['ϑ = ϑ_GSK + 40 °C'],
+    h9: ['ϑ_H = ϑ_GSK + 40 °C'],
+    h19: ['ϑ_H = ϑ_GSK + 40 °C'],
+    h23: ['d_K = d − 2 · Einhärtetiefe'],
   },
   'werkstoff/fe-c': {
     fc26: [], fc27: [], fc28: [], fc33: [], fc35: [], fc36: [],
@@ -557,7 +559,9 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     k8: ['U = E_Ag − E', 'E = E_Ag − U'],
   },
   'werkstoff/vergueten': {
-    v3: [], v4: [], v8: [], v9: [],
+    v3: [], v4: [], v8: [], v9: [], v20: [], v23: [],
+    v24: ['ϑ_H = ϑ_GSK + 40 °C'],
+    v25: ['ϑ_A = ϑ_N + 50 °C'],
     v6: ['S = π · d² : 4', 'F = R_e · S'],
     v10: ['ΔHRC = HRC_alt − HRC_neu'],
   },

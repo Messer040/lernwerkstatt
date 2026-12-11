@@ -10,7 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | P42 Fach Fertigungstechnik + Drehen | LW 6 Agenten P30–P37 | `fertigung/drehen` (+ `faecher/index.ts`) | 11.12. 23:22 | 11.12. 23:41: Fach `fertigung` + Kapitel Drehen mit 34 Aufgaben dr1–dr34, Bilder, 19 Karteikarten, 15 Nachschlagen, Buchtest gepusht (2c2eb5c) | Screenshots 390 px, bildcheck, Aufgabenbank-JSON, Docs |
-| P39 Wärmebehandlung (Abgleich) | LW 6 Agenten P30–P37 | `werkstoff/gluehen-haerten`, `werkstoff/vergueten` | 11.12. 23:25 | – | siehe BUECHER.md |
+| P39 Wärmebehandlung (Abgleich) | LW 6 Agenten P30–P37 | `werkstoff/gluehen-haerten`, `werkstoff/vergueten` | 11.12. 23:25 | 11.12. 23:55: daten.ts und fec() auf fe-c/diagramm.ts umgestellt, Vergütungsschaubild mit FK-Kurven, Tabellen TB S. 168–169, 16 neue Aufgaben h19–h26, v20–v27, Buchtest | Antwortlängen, bildcheck, Docs, Abschluss |
 | P45 Fügen: Schweissen, Löten, Kleben | LW 6 Agenten P30–P37 | `maschinen/fuegen` | 11.12. 23:29 | – | siehe BUECHER.md |
 | Q1 Kontrolle nach P30–P38: Tests stabil (sv32), Bild-Check-Funde in fertigen Kapiteln (zlesen, normbezeichnungen, fe-c, lagerarten la35) | LW 6 Agenten P30–P37 | nur fertige Kapitel: `zeichnung/zeichnungen-lesen`, `normbezeichnungen`, `werkstoff/fe-c`, `bezeichnung`, `maschinen/lagerarten`, `schrauben` | 11.12. 23:31 | – | Funde sammeln |
 | P48 Nichteisenmetalle und Sinterwerkstoffe | LW 6 Agenten P30–P37 | `werkstoff/ne-metalle` | 11.12. 23:33 | – | siehe BUECHER.md |

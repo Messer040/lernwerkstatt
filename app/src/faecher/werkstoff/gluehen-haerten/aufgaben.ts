@@ -3,7 +3,8 @@ import { task, type Fehler, type Task } from '../../../core/types';
 import { eq, l } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from '../bilder';
-import { GLUEH_ARTEN, GLUEHEN, gse, gsk, haertetemp, pos, wahl, type Gluehen } from '../daten';
+import { ANLASS_HAERTEN, cAusName, GLUEH_ARTEN, GLUEHEN, gse, gsk, haertetemp, kalt, KALT, PSK, pos, verg, wahl, type Gluehen } from '../daten';
+import { feldName } from '../fe-c/diagramm';
 
 const SRC = 'nach Buch Wiederholung';
 const name = (g: Gluehen) => GLUEHEN[g].name;
@@ -42,7 +43,7 @@ export const AUFGABEN: Task[] = [
       const richtig = p.g === 'spannung' ? 'Spannungsarm- oder Rekristallisationsglühen' : name(p.g);
       const alle: [string, string][] = [
         ['Weichglühen', 'Weichglühen liegt knapp um die Linie PSK (ca. 680–750 °C).'],
-        ['Normalglühen', 'Normalglühen folgt der Linie GSK, ca. 30–50 °C darüber.'],
+        ['Normalglühen', 'Normalglühen folgt der Linie G–S–K, knapp darüber.'],
         ['Diffusionsglühen', 'Diffusionsglühen liegt ganz oben, über 1050 °C.'],
         ['Spannungsarm- oder Rekristallisationsglühen', 'Diese beiden liegen tief, unter PSK, ca. 550–650 °C.'],
       ];
@@ -79,7 +80,7 @@ export const AUFGABEN: Task[] = [
       'Diffusionsglühen ist sehr heiss und lang. Die Körner werden dabei eher gröber.',
     ], p.p % 4)],
     tipps: () => ['Das Gefüge muss sich ganz neu bilden.', 'Dazu muss der Stahl über GSK, also ganz in den Austenit.', 'Man sagt auch «Rückfeinen».'],
-    loesung: () => ['Normalglühen: ca. 30–50 °C über GSK, dann langsam an Luft abkühlen.', 'Fachwort: Rückfeinen.'],
+    loesung: () => ['Normalglühen: kurz knapp über G–S–K glühen, dann an Luft abkühlen. Das Korn bildet sich ganz neu.', 'Fachwort: Rückfeinen.'],
   }),
 
   task({
@@ -87,14 +88,14 @@ export const AUFGABEN: Task[] = [
     title: 'Normalglühtemperatur bestimmen',
     gen: () => ({ c: pick([0.15, 0.2, 0.3, 0.35, 0.45, 0.6]) }),
     draw: (p) => B.fec({ baender: ['normal'], c: p.c }),
-    text: (p) => `Ein unlegierter Stahl hat ${l(`C = ${fmt(p.c, 2)} %`)}. Die Linie GS liegt bei diesem Gehalt bei ${gsk(p.c)} °C. Auf welche Temperatur glühst du ihn ungefähr zum Normalglühen? Nimm die Mitte des Bereichs (40 °C über GSK).`,
+    text: (p) => `Ein unlegierter Stahl hat ${l(`C = ${fmt(p.c, 2)} %`)}. Die Linie GS liegt bei diesem Gehalt bei ${gsk(p.c)} °C. Auf welche Temperatur glühst du ihn ungefähr zum Normalglühen? Rechne mit 40 °C über G–S–K (Mitte des Bands im Tabellenbuch).`,
     asks: (p) => [{ k: 'ϑ', unit: '°C', v: haertetemp(p.c), tol: 0.02 }],
     fehler: (p) => weit(haertetemp(p.c), [
-      { ask: 0, v: gsk(p.c), msg: 'Das ist die Linie GS selbst. Normalglühen liegt 30–50 °C darüber.' },
+      { ask: 0, v: gsk(p.c), msg: 'Das ist die Linie GS selbst. Normalglühen liegt knapp darüber.' },
       { ask: 0, v: 763, msg: 'Du hast PSK + 40 °C genommen. Unter 0,8 % C zählt die schräge Linie GS.' },
     ]),
     tipps: () => ['Normalglühen: knapp über GSK.', 'Lies GS beim Kohlenstoffgehalt ab.', 'ϑ = GS + 40 °C.'],
-    loesung: (p) => [eq(`ϑ = ${gsk(p.c)} °C + 40 °C = ${haertetemp(p.c)} °C`), 'Bereich: 30–50 °C über GSK.'],
+    loesung: (p) => [eq(`ϑ = ${gsk(p.c)} °C + 40 °C = ${haertetemp(p.c)} °C`), 'FK: «knapp oberhalb der GSK-Linie». Im TB-Bild liegt das Band etwa 30 … 60 °C über G–S–K.'],
   }),
 
   task({
@@ -203,7 +204,7 @@ export const AUFGABEN: Task[] = [
     title: 'Härtetemperatur viel zu hoch',
     gen: () => ({ p: pos() }),
     draw: () => B.fec({ baender: ['haerten'], c: 0.45, zeigeH: true }),
-    text: () => 'Ein Lernender härtet C45 nicht bei 815 °C, sondern bei 1000 °C. Was ist die Folge?',
+    text: () => `Ein Lernender härtet C45 nicht bei rund ${haertetemp(0.45)} °C, sondern bei 1000 °C. Was ist die Folge?`,
     asks: (p) => [wahl('Folge', [
       'Grobes Korn, sprödes Gefüge, mehr Verzug und Rissgefahr',
       'Der Stahl wird gar nicht hart',
@@ -318,6 +319,171 @@ export const AUFGABEN: Task[] = [
     ], p.p % 4)],
     tipps: () => ['Ursache: grosser Unterschied zwischen Rand und Kern.', 'Kleinerer Unterschied = langsamer abkühlen.', 'Legierte Stähle werden auch bei mildem Abschrecken hart.'],
     loesung: () => ['Milder abschrecken verkleinert den Temperaturunterschied zwischen Rand und Kern.', 'Legierte Stähle härten auch in Öl oder Luft. Danach anlassen baut Spannungen ab.'],
+  }),
+  // ------------------------------------------------------------ Abgleich P39 (FK S. 374–378, TB S. 166–169)
+  task({
+    id: 'h19', karte: 'haerten', stufe: 3, familie: 'kette', src: 'FK S. 376, TB S. 169',
+    title: 'Härtetemperatur: Diagramm und Tabelle',
+    gen: () => ({ st: pick(['C35E', 'C45E', 'C60E']), oel: pick([true, false]), p: pos() }),
+    draw: (p) => B.anlassBereiche({ c: cAusName(p.st) }),
+    loesungsbild: (p) => B.anlassBereiche({ c: cAusName(p.st), wert: true }),
+    text: (p) => {
+      const v = verg(p.st);
+      return `Der Vergütungsstahl ${p.st} hat ${l(`C = ${fmt(cAusName(p.st), 2)} %`)} (Zahl im Kurznamen : 100). a) Bestimme die Härtetemperatur mit der Regel «40 °C über G–S–K». b) Das Tabellenbuch gibt für ${p.st} ${v.von} … ${v.bis} °C an (unterer Wert für Wasser, oberer für Öl). Du schreckst in ${p.oel ? 'Öl' : 'Wasser'} ab. Welche Temperatur stellst du ein?`;
+    },
+    asks: (p) => {
+      const v = verg(p.st), r = p.oel ? v.bis : v.von, a = p.oel ? v.von : v.bis;
+      return [
+        { k: 'a) ϑ_H', unit: '°C', v: haertetemp(cAusName(p.st)), tol: 0.025 },
+        wahl('b) Ofen', [`${r} °C`, `${a} °C`, `${haertetemp(cAusName(p.st)) - 40} °C`], ['', p.oel ? 'Der untere Wert gilt für Wasser. Öl schreckt milder ab, darum etwas heisser.' : 'Der obere Wert gilt für Öl. Wasser schreckt schroffer ab, darum der untere Wert.', 'Das ist die Linie G–S selbst. Dort ist der Stahl noch nicht sicher ganz Austenit.'], p.p % 3),
+      ];
+    },
+    fehler: (p) => weit(haertetemp(cAusName(p.st)), [{ ask: 0, v: gsk(cAusName(p.st)), msg: 'Das ist die Linie G–S. Die Härtetemperatur liegt etwa 40 °C darüber.' }, { ask: 0, v: PSK + 40, msg: 'Du hast P–S–K + 40 °C genommen. Unter 0,8 % C gilt die schräge Linie G–S.' }]),
+    tipps: (p) => [`${p.st}: Die Zahl 45 bedeutet 0,45 % C (Zahl : 100).`, 'Lies die Linie G–S beim C-Gehalt ab und zähle 40 °C dazu.', 'Tabelle: Fussnote lesen. Wasser = unterer Wert, Öl = oberer Wert.'],
+    loesung: (p) => {
+      const c = cAusName(p.st), v = verg(p.st);
+      return [eq(`ϑ_H ≈ ϑ_GS + 40 °C = ${gsk(c)} °C + 40 °C = ${haertetemp(c)} °C`), `b) ${p.oel ? 'Öl' : 'Wasser'}: ${p.oel ? v.bis : v.von} °C (Tabelle ${v.von} … ${v.bis} °C).`, 'Die Faustregel aus dem Diagramm trifft etwa den unteren Rand der Tabelle. Für legierte Stähle gilt nur die Tabelle.'];
+    },
+  }),
+
+  task({
+    id: 'h20', karte: 'haerten', stufe: 2, familie: 'waswaere', src: 'FK S. 376',
+    title: 'Härtetemperatur zu tief',
+    gen: () => {
+      const c = pick([0.35, 0.45, 0.6]);
+      const t = Math.round((PSK + gsk(c)) / 2 / 5) * 5;
+      return { c, t, p: pos() };
+    },
+    draw: (p) => B.fec({ baender: ['haerten'], c: p.c }),
+    text: (p) => `Ein unlegierter Stahl mit ${l(`C = ${fmt(p.c, 2)} %`)} wird schon bei ${p.t} °C abgeschreckt. Die Linie G–S liegt bei ${gsk(p.c)} °C. Was ist die Folge?`,
+    asks: (p) => [wahl('Folge', [
+      'Weichfleckigkeit: Der Ferrit wandelt nicht um und bleibt weich.',
+      'Grobnadeliges Härtegefüge mit grosser Sprödigkeit.',
+      'Gar nichts, das Teil wird überall gleich hart.',
+      'Der Stahl schmilzt an der Oberfläche an.',
+    ], ['', 'Das passiert bei zu hoher Härtetemperatur.', `Bei ${p.t} °C ist noch Ferrit da. Nur der Austenit wird zu Martensit.`, `Schmelzen beginnt erst über 1400 °C.`], p.p % 4)],
+    tipps: () => ['Wo liegt der Punkt im Fe-C-Diagramm: über oder unter G–S?', 'Zwischen P–S und G–S liegen Austenit und Ferrit nebeneinander.', 'Nur Austenit wird beim Abschrecken zu Martensit.'],
+    loesung: (p) => [`Bei ${p.t} °C liegt ${fmt(p.c, 2)} % C im Feld «${feldName(p.c, p.t)}».`, 'Der Ferrit wird nicht zu Austenit, also auch nicht zu Martensit. Es bleiben weiche Stellen: Weichfleckigkeit.', `Richtig: etwa 40 °C über G–S, also rund ${haertetemp(p.c)} °C.`],
+  }),
+
+  task({
+    id: 'h21', karte: 'haerten', stufe: 2, familie: 'begruenden', src: 'FK S. 376',
+    title: 'Über 0,8 % C: vorher weichglühen',
+    gen: () => ({ st: pick(['C90U', 'C105U']), p: pos() }),
+    draw: (p) => B.fec({ baender: ['weich', 'haerten'], c: cAusName(p.st), zeigeH: true }),
+    text: (p) => `Ein Meissel aus ${p.st} (${fmt(cAusName(p.st), 2)} % C) soll gehärtet werden. Warum wird er vorher weichgeglüht?`,
+    asks: (p) => [wahl('Grund', [
+      'Der Zementit wird körnig. Nach dem Härten liegen harte Zementitkörner im Martensit.',
+      'Das Weichglühen ersetzt das Anlassen. Danach braucht es kein Anlassen mehr.',
+      'Das Weichglühen bringt mehr Kohlenstoff in die Randschicht des Meissels.',
+      'Das Weichglühen senkt die Härtetemperatur unter die Linie P–S–K.',
+    ], ['', 'Angelassen wird immer nach dem Abschrecken.', 'Kohlenstoff bringt man nur beim Aufkohlen in den Rand.', 'Die Härtetemperatur bleibt über S–K, rund 763 °C.'], p.p % 4)],
+    tipps: () => ['Über 0,8 % C hat der Stahl Perlit und Korngrenzenzementit.', 'Weichglühen formt Streifenzementit in Körner um.', 'Gehärtet wird nur knapp über S–K: Die Körner bleiben und machen verschleissfest.'],
+    loesung: () => ['FK S. 376: Stähle über 0,8 % C weichglühen, dann bestehen sie aus Ferrit mit kleinen Zementitkörnern.', `Beim Härten bei rund ${haertetemp(1)} °C (S–K + 40 °C) entsteht feinnadeliger Martensit mit eingelagerten Zementitkörnern.`],
+  }),
+
+  task({
+    id: 'h22', karte: 'haerten', stufe: 1, familie: 'bild', src: 'FK S. 376',
+    title: 'Anlassfarben',
+    gen: () => ({ f: pick([0, 1]), p: pos() }),
+    draw: () => B.anlassfarben({ frage: true }),
+    text: (p) => p.f === 0
+      ? 'Ein gehärteter Flachstab wird von links angelassen. Auf der blank geschliffenen Fläche erscheinen Anlassfarben A bis D. Wo war es am heissesten?'
+      : 'Warum muss man vor dem Anlassen eine Stelle des Werkstücks blank schleifen?',
+    asks: (p) => p.f === 0
+      ? [wahl('am heissesten', ['A (blau)', 'B (violett)', 'C (braun)', 'D (hellgelb)'], ['', 'Violett kommt vor Blau. Blau ist noch heisser.', 'Braun liegt zwischen Gelb und Violett.', 'Hellgelb erscheint zuerst, also bei der tiefsten Temperatur.'], p.p % 4)]
+      : [wahl('Grund', [
+        'Nur auf blankem Stahl sieht man die Anlassfarben und kann die Temperatur abschätzen.',
+        'Die blanke Stelle wird beim Anlassen härter als der Rest des Werkstücks.',
+        'Die Zunderschicht würde sonst beim Anlassen in den Stahl hineindiffundieren.',
+        'Beim Schleifen entsteht Wärme, die das Anlassen beschleunigt und abkürzt.',
+      ], ['', 'Anlassen macht nicht härter, es senkt die Härte etwas.', 'Zunder diffundiert nicht in den Stahl.', 'Die Schleifwärme ist viel zu klein und vor dem Anlassen schon weg.'], p.p % 4)],
+    tipps: () => ['Anlassfarben sind dünne Oxidschichten.', 'Mit steigender Temperatur: hellgelb, gelb, braun, violett, blau.', 'Auf einer verzunderten Fläche sieht man keine Farben.'],
+    loesung: () => ['Anlassfarben bilden sich auf blanken Flächen. Mit ihnen schätzt man die Anlasstemperatur ab (FK S. 376).', 'Reihenfolge mit steigender Temperatur: hellgelb → gelb → braun → violett → blau. Blau = am heissesten.', `Unlegierte Stähle anlassen: FK ${ANLASS_HAERTEN.fk}, TB ${ANLASS_HAERTEN.tb}.`],
+  }),
+
+  task({
+    id: 'h23', karte: 'abschrecken', stufe: 2, familie: 'rechnen', src: 'TB S. 168, FK S. 377',
+    title: 'Härtet das Teil durch?',
+    gen: () => {
+      const k = pick(KALT), ja = pick([true, false]);
+      return { st: k.name, d: pick([6, 8, 12, 16, 20, 25, 30].filter((d) => (ja ? d < k.durch : d > k.durch))), p: pos() };
+    },
+    draw: (p) => B.einhaertung(p.d, kalt(p.st).tiefe, p.d <= kalt(p.st).durch),
+    text: (p) => `Ein runder Stempel ${l(`⌀ ${p.d} mm`)} aus ${p.st} wird in Wasser gehärtet. Das Tabellenbuch gibt an: Einhärtetiefe ${fmt(kalt(p.st).tiefe)} mm, Durchhärtung bis ⌀ ${kalt(p.st).durch} mm. a) Härtet der Stempel durch? b) ${p.d <= kalt(p.st).durch ? 'Wie viele Millimeter dürfte der Durchmesser noch grösser sein, damit er gerade noch durchhärtet?' : 'Wie gross ist der ungehärtete Kern ⌀ d_K?'}`,
+    asks: (p) => {
+      const k = kalt(p.st), ja = p.d <= k.durch;
+      return [
+        wahl('a) durchgehärtet', ja ? ['ja', 'nein'] : ['nein', 'ja'], ['', ja ? `⌀ ${p.d} mm ist nicht grösser als ⌀ ${k.durch} mm.` : `⌀ ${p.d} mm ist grösser als ⌀ ${k.durch} mm.`], p.p % 2),
+        ja ? { k: 'b) Δd', unit: 'mm', v: k.durch - p.d, tol: 0.02 } : { k: 'b) d_K', unit: 'mm', v: p.d - 2 * k.tiefe, tol: 0.02 },
+      ];
+    },
+    fehler: (p) => (p.d <= kalt(p.st).durch ? [] : [{ ask: 1, v: p.d - kalt(p.st).tiefe, msg: 'Die Randschicht liegt rundum, also zweimal im Durchmesser: d_K = d − 2 · Einhärtetiefe.' }]),
+    tipps: () => ['Vergleiche den Durchmesser mit «Durchhärtung bis ⌀».', 'Die gehärtete Schicht liegt rundum am Rand.', 'd_K = d − 2 · Einhärtetiefe'],
+    loesung: (p) => {
+      const k = kalt(p.st);
+      return p.d <= k.durch
+        ? [`⌀ ${p.d} mm < ⌀ ${k.durch} mm: Der Stempel härtet durch, kein weicher Kern.`, eq(`Δd = ${k.durch} mm − ${p.d} mm = ${k.durch - p.d} mm`), 'Für dickere Teile: d_K = d − 2 · Einhärtetiefe']
+        : [`⌀ ${p.d} mm > ⌀ ${k.durch} mm: nur der Rand wird hart.`, eq(`d_K = d − 2 · Einhärtetiefe = ${p.d} mm − 2 · ${fmt(k.tiefe)} mm = ${fmt(p.d - 2 * k.tiefe)} mm`), 'Unlegierte Stähle härten nicht durch (FK S. 377). Legierte Stähle härten meist durch.'];
+    },
+  }),
+
+  task({
+    id: 'h24', karte: 'abschrecken', stufe: 2, familie: 'umgekehrt', src: 'FK S. 377',
+    title: 'Verzugsarm härten: welches Verfahren?',
+    gen: () => ({ i: pick([0, 1, 2]), p: pos() }),
+    text: (p) => `${[
+      'Das Werkstück wird kurz in Wasser abgeschreckt, dann herausgenommen und im Ölbad fertig abgekühlt.',
+      'Das Werkstück wird in einem Salzbad von z. B. 450 °C abgeschreckt und danach an der Luft abgekühlt.',
+      'Statt in Wasser wird das Werkstück gleich in Öl abgeschreckt.',
+    ][p.i]} Wie heisst dieses verzugsarme Härten?`,
+    asks: (p) => {
+      const n = ['gebrochenes Härten', 'Stufenhärten', 'milderes Abschreckmittel', 'Direkthärten'];
+      const w = ['Gebrochen: kurz Wasser, dann Öl.', 'Stufenhärten: im Salzbad abschrecken, dann Luft.', 'Mildes Mittel: ganz in Öl statt Wasser.', 'Direkthärten gehört zum Einsatzhärten: aus der Aufkohlungswärme abschrecken.'];
+      const idx = [0, 1, 2, 3].filter((x) => x !== p.i);
+      return [wahl('Verfahren', [n[p.i], ...idx.map((x) => n[x])], ['', ...idx.map((x) => w[x])], p.p % 4)];
+    },
+    tipps: () => ['Wie viele Abschreckmittel werden nacheinander gebraucht?', 'Salzbad = Warmbad, eine «Stufe» zwischen heiss und kalt.', 'Gebrochen: Das Abschrecken wird unterbrochen.'],
+    loesung: (p) => [['Gebrochenes Härten: kurz in Wasser, dann im Ölbad abkühlen.', 'Stufenhärten: im Salzbad (z. B. 450 °C) abschrecken, dann an der Luft abkühlen.', 'Milderes Abschreckmittel: Öl statt Wasser.'][p.i], 'Alle drei verkleinern den Temperaturunterschied zwischen Rand und Kern (FK S. 377).'],
+  }),
+
+  task({
+    id: 'h25', karte: 'abschrecken', stufe: 1, familie: 'umgekehrt', src: 'FK S. 377–378',
+    title: 'Wasserhärter, Ölhärter, Lufthärter',
+    gen: () => ({ i: pick([0, 1, 2]), p: pos() }),
+    text: (p) => `In welchem Mittel wird der Stahl ${['C60U (unlegiert)', '50CrMo4 (niedrig legiert)', 'HS6-5-2-5 (hochlegiert)'][p.i]} abgeschreckt?`,
+    asks: (p) => {
+      const n = ['Wasser', 'Öl', 'bewegte Luft'];
+      const w = ['Wasser ist zu schroff für legierte Stähle: Verzug und Risse.', 'Öl ist für unlegierte Stähle zu mild, für hochlegierte meist zu schroff.', 'Luft ist für unlegierte und niedrig legierte Stähle viel zu mild.'];
+      const idx = [0, 1, 2].filter((x) => x !== p.i);
+      return [wahl('Mittel', [n[p.i], ...idx.map((x) => n[x])], ['', ...idx.map((x) => w[x])], p.p % 3)];
+    },
+    tipps: () => ['Legierungselemente senken die nötige Abkühlgeschwindigkeit.', 'Je mehr legiert, desto milder darf man abschrecken.', 'Unlegiert: Wasser. Niedrig legiert: Öl. Hochlegiert: Luft.'],
+    loesung: (p) => [['C60U: Wasser. Unlegierte Stähle brauchen schroffes Abschrecken.', '50CrMo4: Öl. Niedrig legierte Stähle sind Ölhärter.', 'HS6-5-2-5: bewegte Luft. Hochlegierte Stähle sind Lufthärter (oder Öl).'][p.i], 'Beispiele aus FK S. 377.'],
+  }),
+
+  task({
+    id: 'h26', karte: 'gluehen', stufe: 2, familie: 'fehler', src: 'FK S. 374',
+    title: 'Fehler finden im Glühplan',
+    gen: () => ({ f: pick([0, 1, 2, 3]), p: pos() }),
+    draw: () => B.fec({ baender: ['spannung', 'weich', 'normal', 'diffusion'] }),
+    text: (p) => {
+      const z = [
+        ['Spannungsarmglühen einer Schweisskonstruktion', '600 °C, 1 bis 2 Stunden', '850 °C, 1 bis 2 Stunden'],
+        ['Weichglühen von C80U', '700 °C, mehrere Stunden', '950 °C, mehrere Stunden'],
+        ['Normalglühen von C45', '830 °C, kurz', '650 °C, kurz'],
+        ['Diffusionsglühen eines Gussblocks', '1150 °C, sehr lange', '750 °C, sehr lange'],
+      ];
+      return 'Ein Glühplan hat vier Zeilen. Welche Zeile ist falsch?<br>' + z.map((x, i) => `${i + 1}) ${x[0]}: ${i === p.f ? x[2] : x[1]}`).join('<br>');
+    },
+    asks: (p) => [wahl('falsch', ['Zeile 1', 'Zeile 2', 'Zeile 3', 'Zeile 4'].map((_, i) => `Zeile ${((p.f + i) % 4) + 1}`), ['', 'Stimmt mit dem Fe-C-Diagramm überein.', 'Stimmt mit dem Fe-C-Diagramm überein.', 'Stimmt mit dem Fe-C-Diagramm überein.'], p.p % 4)],
+    tipps: () => ['Vergleiche jede Temperatur mit dem Band im Diagramm.', 'Spannungsarm 550–650 °C, Weich 680–750 °C, Normal knapp über G–S–K, Diffusion 1050–1250 °C.', 'Eine Temperatur liegt im Band eines anderen Verfahrens.'],
+    loesung: (p) => [`Zeile ${p.f + 1} ist falsch.`, [
+      'Spannungsarmglühen bei 550–650 °C. Bei 850 °C wandelt das Gefüge um, das ist Normalglühen.',
+      'Weichglühen bei 680–750 °C, um P–S–K. 950 °C wäre weit über G–S–K.',
+      `Normalglühen knapp über G–S–K: C45 etwa ${haertetemp(0.45)} °C. 650 °C ist Spannungsarmglühen.`,
+      'Diffusionsglühen bei 1050–1250 °C. 750 °C ist der Bereich des Weichglühens.',
+    ][p.f]],
   }),
 ];
 

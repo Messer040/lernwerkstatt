@@ -1,13 +1,15 @@
 // Aufgaben zum Kapitel Vergüten und Oberflächenhärten (nach Buch 1–11 und eigene Aufgaben).
 import { task, type Fehler, type Task } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
-import { fmt, pick, rng } from '../../../core/zahl';
+import { fmt, pick } from '../../../core/zahl';
 import * as B from '../bilder';
-import { ANLASS, anlassFuer, buch, GROESSE, hoechsteT, kalt, KALT, pos, STAEHLE, wahl, wert, type Groesse, type Stahl } from '../daten';
+import { haertetemp } from '../fe-c/diagramm';
+import { ANLASS, anlassFuer, anlassRaster, ANLASS_HAERTEN, ANLASS_VERGUETEN, buch, GROESSE, hoechsteT, kalt, KALT, pos, RAND, STAEHLE, verg, VERG, wahl, wert, type Groesse, type Stahl } from '../daten';
 
 const SRC = 'nach Buch Aufgabe';
 const weit = (richtig: number, fe: Fehler[], rel = 0.06) => fe.filter((x) => Math.abs(x.v - richtig) > Math.abs(richtig) * rel);
-const ts = () => rng(450, 700, 25);
+/** Anlasstemperatur im Raster 25 °C innerhalb der Kurven des Stahls */
+const ts = (s: Stahl) => pick(anlassRaster(s));
 
 export const AUFGABEN: Task[] = [
   // ------------------------------------------------------------ Vergüten
@@ -36,21 +38,21 @@ export const AUFGABEN: Task[] = [
     draw: () => B.verlauf('vergueten'),
     text: () => 'Vergüten besteht aus Härten und anschliessendem Anlassen. Worin unterscheidet es sich vom Härten mit Anlassen?',
     asks: (p) => [wahl('Unterschied', [
-      'Die Anlasstemperatur ist viel höher (ca. 450–700 °C statt ca. 100–300 °C).',
+      `Die Anlasstemperatur ist viel höher (${ANLASS_VERGUETEN.fk} statt ${ANLASS_HAERTEN.fk}).`,
       'Beim Vergüten wird nicht abgeschreckt.',
       'Beim Vergüten ist die Härtetemperatur viel höher.',
       'Beim Vergüten wird Kohlenstoff in den Rand gebracht.',
     ], [
       '', 'Doch, Vergüten beginnt mit einem normalen Härten mit Abschrecken.', 'Die Härtetemperatur ist gleich, rund 40 °C über GSK.', 'Das ist Aufkohlen beim Einsatzhärten.',
     ], p.p % 4)],
-    tipps: () => ['Vergleiche die Höhe des Buckels am Schluss.', 'Höher anlassen = mehr Zähigkeit, weniger Härte.', 'Vergüten: Anlassen bei 450 °C bis 700 °C.'],
-    loesung: () => ['Vergüten = Härten + Anlassen bei hoher Temperatur (ca. 450–700 °C).', 'Härten: Anlassen nur bei ca. 100–300 °C, damit die Härte bleibt.'],
+    tipps: () => ['Vergleiche die Höhe des Buckels am Schluss.', 'Höher anlassen = mehr Zähigkeit, weniger Härte.', 'Vergüten: Anlassen bei 500 °C bis 700 °C (FK).'],
+    loesung: () => [`Vergüten = Härten + Anlassen bei hoher Temperatur: FK ${ANLASS_VERGUETEN.fk}, TB ${ANLASS_VERGUETEN.tb}.`, `Härten: Anlassen nur bei FK ${ANLASS_HAERTEN.fk}, TB ${ANLASS_HAERTEN.tb}, damit die Härte bleibt.`],
   }),
 
   task({
     id: 'v3', karte: 'schaubild', stufe: 2, familie: 'bild', src: `${SRC} 4`,
     title: 'Streckgrenze aus dem Vergütungsschaubild',
-    gen: buch<{ s: Stahl; t: number; g: Groesse }>({ s: '34Cr4', t: 550, g: 're' }, () => ({ s: pick(STAEHLE), t: ts(), g: pick(['rm', 're', 'a'] as Groesse[]) })),
+    gen: buch<{ s: Stahl; t: number; g: Groesse }>({ s: '34Cr4', t: 550, g: 're' }, () => { const s = pick(STAEHLE); return { s, t: ts(s), g: pick(['rm', 're', 'a'] as Groesse[]) }; }),
     draw: (p) => B.schaubild(p.s),
     text: (p) => `Ein Werkstück aus ${p.s} wird beim Vergüten auf ${l(`${p.t} °C`)} angelassen. Lies die ${GROESSE[p.g].name} ${GROESSE[p.g].zeichen} ab.`,
     asks: (p) => [{ k: GROESSE[p.g].zeichen, unit: GROESSE[p.g].unit, v: wert(p.s, p.g, p.t), tol: p.g === 'a' ? 0.08 : 0.04 }],
@@ -69,7 +71,7 @@ export const AUFGABEN: Task[] = [
     id: 'v4', karte: 'schaubild', stufe: 2, familie: 'umgekehrt',
     title: 'Mindest-Streckgrenze gegeben',
     gen: () => {
-      const s = pick(STAEHLE), t = rng(475, 675, 25);
+      const s = pick(STAEHLE), r = anlassRaster(s), t = pick(r.slice(1));
       return { s, t, min: wert(s, 're', t) };
     },
     draw: (p) => B.schaubild(p.s),
@@ -86,7 +88,7 @@ export const AUFGABEN: Task[] = [
     title: 'Höher anlassen: was ändert sich?',
     gen: () => ({ s: pick(STAEHLE), p: pos() }),
     draw: (p) => B.schaubild(p.s),
-    text: (p) => `Ein Teil aus ${p.s} wird statt bei 500 °C bei 650 °C angelassen. Wie ändern sich die Werte?`,
+    text: (p) => `Ein Teil aus ${p.s} wird statt bei 550 °C bei 650 °C angelassen. Wie ändern sich die Werte?`,
     asks: (p) => [wahl('Änderung', [
       'R_m und R_e sinken, die Bruchdehnung A steigt.',
       'R_m und R_e steigen, A sinkt.',
@@ -96,13 +98,13 @@ export const AUFGABEN: Task[] = [
       '', 'Umgekehrt: Höher anlassen macht weicher und zäher.', 'Mehr Festigkeit und mehr Dehnung zugleich gibt es durch höheres Anlassen nicht.', 'Im Schaubild fallen beide Festigkeitskurven.',
     ], p.p % 4)],
     tipps: () => ['Schau, in welche Richtung die Kurven laufen.', 'Festigkeitskurven fallen nach rechts.', 'A steigt nach rechts.'],
-    loesung: (p) => [`${p.s} bei 500 °C: R_m ≈ ${wert(p.s, 'rm', 500)}, R_e ≈ ${wert(p.s, 're', 500)} N/mm², A ≈ ${fmt(wert(p.s, 'a', 500))} %.`, `Bei 650 °C: R_m ≈ ${wert(p.s, 'rm', 650)}, R_e ≈ ${wert(p.s, 're', 650)} N/mm², A ≈ ${fmt(wert(p.s, 'a', 650))} %.`],
+    loesung: (p) => [`${p.s} bei 550 °C: R_m ≈ ${wert(p.s, 'rm', 550)}, R_e ≈ ${wert(p.s, 're', 550)} N/mm², A ≈ ${fmt(wert(p.s, 'a', 550))} %.`, `Bei 650 °C: R_m ≈ ${wert(p.s, 'rm', 650)}, R_e ≈ ${wert(p.s, 're', 650)} N/mm², A ≈ ${fmt(wert(p.s, 'a', 650))} %.`],
   }),
 
   task({
     id: 'v6', karte: 'schaubild', stufe: 3, familie: 'kette',
     title: 'Zugstange: zulässige Kraft bis zur Streckgrenze',
-    gen: () => ({ s: pick(STAEHLE), t: ts(), d: pick([12, 16, 20, 24]) }),
+    gen: () => { const s = pick(STAEHLE); return { s, t: ts(s), d: pick([12, 16, 20, 24]) }; },
     draw: (p) => B.schaubild(p.s),
     text: (p) => `Eine Zugstange aus ${p.s} (Durchmesser ${l(`d = ${p.d} mm`)}) wird auf ${p.t} °C angelassen. a) Lies R_e ab. b) Welche Zugkraft F hält sie, bis sie zu fliessen beginnt?`,
     asks: (p) => {
@@ -126,7 +128,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'v7', karte: 'schaubild', stufe: 2, familie: 'fehler',
     title: 'Fehler finden: falsche Kurve abgelesen',
-    gen: () => ({ s: pick(STAEHLE), t: rng(500, 650, 50), p: pos() }),
+    gen: () => { const s = pick(STAEHLE); return { s, t: pick(anlassRaster(s).filter((t) => t % 50 === 0)), p: pos() }; },
     draw: (p) => B.schaubild(p.s, { t: p.t }),
     text: (p) => `Eine Kollegin liest für ${p.s} bei ${p.t} °C ab: «R_e = ${wert(p.s, 'rm', p.t)} N/mm²». Was ist falsch?`,
     asks: (p) => [wahl('Fehler', [
@@ -171,7 +173,7 @@ export const AUFGABEN: Task[] = [
     tipps: (p) => [`Suche die Zeile ${p.st} in der Tabelle.`, 'Härtetemperatur und Mittel stehen links.', `Geh rechts zur höchsten Anlasstemperatur mit mindestens ${p.min} HRC.`],
     loesung: (p) => {
       const k = kalt(p.st), t = anlassFuer(k, p.min);
-      return [`Härten bei ${k.von}…${k.bis} °C, abschrecken in ${k.mittel}.`, `Anlassen auf ${t} °C: ${k.hrc[ANLASS.indexOf(t)]} HRC ≥ ${p.min} HRC.`];
+      return [`Härten bei ${k.von}…${k.bis} °C (TB S. 168), abschrecken in ${k.mittel}.`, `Anlassen auf ${t} °C: ${k.hrc[ANLASS.indexOf(t)]} HRC ≥ ${p.min} HRC.`, ...(p.st === 'C80U' ? ['Hinweis: Die FK-Lösung zu Aufgabe 11 nennt 780…820 °C (ältere Tabelle). Dein Tabellenbuch zeigt 780…800 °C.'] : [])];
     },
   }),
 
@@ -253,7 +255,7 @@ export const AUFGABEN: Task[] = [
     ], [
       '', 'Nitrieren härtet ohne Abschrecken über Nitride. Mit Einsatzhärten ist Aufkohlen gemeint.', 'Feines Korn macht nicht härtbar.', 'Ohne genug Kohlenstoff bildet sich kein harter Martensit, egal wie schnell.',
     ], p.p % 4)],
-    tipps: () => ['Was fehlt dem Stahl zum Härten?', 'Unter ca. 0,3 % C wird Stahl kaum hart.', 'Mehr Kohlenstoff in den Rand bringen.'],
+    tipps: () => ['Was fehlt dem Stahl zum Härten?', 'Nur Stähle mit mehr als 0,2 % C sind härtbar (FK S. 375).', 'Mehr Kohlenstoff in den Rand bringen.'],
     loesung: () => ['Aufkohlen: Kohlenstoff diffundiert in die Randzone und lagert sich ins Kristallgitter ein.', 'Danach härten: harte Randzone, zäher Kern.'],
   }),
 
@@ -340,14 +342,14 @@ export const AUFGABEN: Task[] = [
         'Randschichthärten: nur die Oberfläche eines härtbaren Stahls wird erwärmt und abgeschreckt.',
         'Einsatzhärten: für Stähle mit wenig C. Erst aufkohlen, dann härten.',
         'Vergüten: Härten und hoch anlassen gibt Festigkeit und Zähigkeit im ganzen Teil.',
-        'Härten und tief anlassen (100–300 °C) gibt die grösste Härte im ganzen Teil.',
+        `Härten und tief anlassen (${ANLASS_HAERTEN.tb}) gibt die grösste Härte im ganzen Teil.`,
       ];
       const r = n[p.i];
       const idx = [0, 1, 2, 3].filter((x) => x !== p.i);
       return [wahl('Verfahren', [r, ...idx.map((x) => n[x])], ['', ...idx.map((x) => why[x])], p.p % 4)];
     },
     tipps: () => ['Wie viel Kohlenstoff hat der Stahl?', 'Soll nur die Oberfläche oder das ganze Teil behandelt werden?', 'Festigkeit + Zähigkeit = Vergüten. Wenig C + harter Rand = Einsatzhärten.'],
-    loesung: (p) => [['Randschichthärten: C45 ist härtbar, nur der Rand wird heiss.', 'Einsatzhärten: 16MnCr5 hat wenig C. Aufkohlen, härten, anlassen.', 'Vergüten: härten und bei 450–700 °C anlassen.', 'Härten bei 780…820 °C in Wasser, anlassen bei 200 °C.'][p.i]],
+    loesung: (p) => [['Randschichthärten: C45 ist härtbar, nur der Rand wird heiss.', 'Einsatzhärten: 16MnCr5 hat wenig C. Aufkohlen, härten, anlassen.', `Vergüten: härten und bei ${ANLASS_VERGUETEN.fk} anlassen.`, `Härten bei ${kalt('C80U').von}…${kalt('C80U').bis} °C in Wasser, anlassen bei 200 °C.`][p.i]],
   }),
 
   task({
@@ -365,6 +367,162 @@ export const AUFGABEN: Task[] = [
     ], p.p % 4)],
     tipps: () => ['Woher kommt die Härte beim Nitrieren?', 'Die Nitride sind schon hart.', 'Nitrieren braucht kein Abschrecken.'],
     loesung: () => ['Falsch: Nitrieren braucht kein Abschrecken. Die Härte kommt von den Nitriden.', 'Darum ist der Verzug beim Nitrieren klein.'],
+  }),
+  // ------------------------------------------------------------ Abgleich P39 (FK S. 379–383, TB S. 167–170, NA S. 324–327)
+  task({
+    id: 'v20', karte: 'schaubild', stufe: 3, familie: 'kette', src: 'FK S. 383 (Spannpratze)',
+    title: 'Spannpratze vergüten',
+    gen: buch<{ rm: number; oel: boolean; p: number }>({ rm: 700, oel: true, p: 0 }, () => ({ rm: pick([690, 700, 710, 720, 730, 740]), oel: pick([true, false]), p: pos() })),
+    draw: () => B.schaubild('C45E'),
+    text: (p) => `Spannpratzen aus C45E sollen auf ${f(`R_m = ${p.rm} N/mm²`)} vergütet werden. Sie werden in ${p.oel ? 'Öl' : 'Wasser'} abgeschreckt. a) Welche Härtetemperatur nimmst du aus dem Tabellenbuch (${verg('C45E').von} … ${verg('C45E').bis} °C, unten Wasser, oben Öl)? b) Auf welche Temperatur lässt du an (Schaubild)?`,
+    asks: (p) => {
+      const v = verg('C45E');
+      return [
+        wahl('a) Härten', [`${p.oel ? v.bis : v.von} °C`, `${p.oel ? v.von : v.bis} °C`, `${haertetemp(0.45) - 40} °C`], ['', p.oel ? 'Der untere Wert gilt für Wasser.' : 'Der obere Wert gilt für Öl.', 'Das ist die Linie G–S. Dort ist C45E noch nicht ganz Austenit.'], p.p % 3),
+        { k: 'b) ϑ_A', unit: '°C', v: hoechsteT('C45E', 'rm', p.rm), tol: 0.025 },
+      ];
+    },
+    tipps: () => ['Tabelle: Wasser = unterer Wert, Öl = oberer Wert.', 'Schaubild: Wert links auf der Achse suchen, waagrecht zur Kurve R_m.', 'Dann senkrecht hinunter zur Anlasstemperatur.'],
+    loesung: (p) => {
+      const v = verg('C45E'), t = hoechsteT('C45E', 'rm', p.rm);
+      return [`a) ${p.oel ? 'Öl' : 'Wasser'}: ${p.oel ? v.bis : v.von} °C. FK wählt Öl, weil Wasser mehr Härteverzug gibt.`, `b) R_m = ${p.rm} N/mm² liegt auf der Kurve bei rund ${t} °C.`, 'Buchbeispiel FK S. 383: 700 N/mm² → 630 °C. Anlassbereich laut Tabelle 550 … 660 °C.'];
+    },
+    loesungsbild: (p) => B.schaubild('C45E', { t: Math.round(hoechsteT('C45E', 'rm', p.rm) / 5) * 5 }),
+  }),
+
+  task({
+    id: 'v21', karte: 'vergueten', stufe: 2, familie: 'umgekehrt', src: 'FK S. 380',
+    title: 'Hart vergütet oder zäh vergütet?',
+    gen: () => ({ zaeh: pick([true, false]), p: pos() }),
+    draw: () => B.schaubild('34Cr4'),
+    text: (p) => `Zwei Wellen aus 34Cr4 werden vergütet: eine bei 500 °C, eine bei 650 °C angelassen. Welche ist ${p.zaeh ? 'zähvergütet' : 'hartvergütet'}, und was hat sie?`,
+    asks: (p) => {
+      const hart = 'bei 500 °C: höhere Zugfestigkeit, kleinere Bruchdehnung';
+      const zaeh = 'bei 650 °C: kleinere Zugfestigkeit, grössere Bruchdehnung';
+      const r = p.zaeh ? zaeh : hart, a = p.zaeh ? hart : zaeh;
+      return [wahl('Welle', [r, a, 'bei 500 °C: kleinere Zugfestigkeit, grössere Bruchdehnung', 'bei 650 °C: höhere Zugfestigkeit, kleinere Bruchdehnung'].filter((x, i, l) => l.indexOf(x) === i),
+        ['', p.zaeh ? 'Das ist die hartvergütete Welle.' : 'Das ist die zähvergütete Welle.', 'Tiefer angelassen gibt mehr Festigkeit, nicht weniger.', 'Höher angelassen gibt weniger Festigkeit, nicht mehr.'], p.p % 4)];
+    },
+    tipps: () => ['Im Schaubild fällt R_m nach rechts, A steigt.', 'Hart vergütet = mehr auf Festigkeit angelassen.', 'Zäh vergütet = mehr auf Zähigkeit (Bruchdehnung) angelassen.'],
+    loesung: () => [`500 °C: R_m ≈ ${wert('34Cr4', 'rm', 500)} N/mm², A ≈ ${fmt(wert('34Cr4', 'a', 500))} % → hartvergütet.`, `650 °C: R_m ≈ ${wert('34Cr4', 'rm', 650)} N/mm², A ≈ ${fmt(wert('34Cr4', 'a', 650))} % → zähvergütet.`, 'FK S. 380: Je nach Anlasstemperatur mehr auf Zugfestigkeit oder mehr auf Zähigkeit.'],
+  }),
+
+  task({
+    id: 'v22', karte: 'vergueten', stufe: 2, familie: 'begruenden', src: 'FK S. 379, Bild 4',
+    title: 'Gefüge nach dem Anlassen',
+    gen: () => ({ i: pick([0, 1, 2, 3]), p: pos() }),
+    draw: () => B.verlauf('vergueten'),
+    text: (p) => `Ein Teil aus C45E wird ${['nur gehärtet (abgeschreckt, nicht angelassen)', 'gehärtet und bei 400 °C angelassen', 'gehärtet und bei 550 °C angelassen', 'gehärtet und bei 700 °C angelassen'][p.i]}. Welches Gefüge liegt vor?`,
+    asks: (p) => {
+      const n = ['nadeliger Martensit, hart und spröde, nicht zerfallen', 'Martensit, teils zerfallen in Ferrit und Zementitnadeln', 'Ferrit und Zementitnadeln, Martensit ganz zerfallen', 'Ferrit mit körnigem Zementit, Nadeln zu Körnern geballt'];
+      const idx = [0, 1, 2, 3].filter((x) => x !== p.i);
+      const w = ['Nadeliger Martensit liegt nur direkt nach dem Abschrecken vor.', 'Teilweiser Zerfall: bei rund 400 °C.', 'Vollständiger Zerfall in Ferrit und Nadeln: bei rund 550 °C.', 'Körner statt Nadeln: erst bei rund 700 °C.'];
+      return [wahl('Gefüge', [n[p.i], ...idx.map((x) => n[x])], ['', ...idx.map((x) => w[x])], p.p % 4)];
+    },
+    tipps: () => ['Nach dem Abschrecken: nadeliger Martensit.', 'Mit steigender Anlasstemperatur zerfällt der Martensit immer mehr.', 'Bei der höchsten Temperatur ballen sich die Nadeln zu Körnern.'],
+    loesung: () => ['FK S. 379: abgeschreckt 60 HRC, Martensit · 400 °C: 41 HRC, Martensit + Ferrit + Zementitnadeln · 550 °C: 23 HRC, Ferrit + Zementitnadeln · 700 °C: 14 HRC, körniger Zementit.', 'Je höher angelassen, desto weicher und zäher.'],
+  }),
+
+  task({
+    id: 'v23', karte: 'tabelle', stufe: 2, familie: 'rechnen', src: 'TB S. 169',
+    title: 'Vergütungsstahl: Werte aus der Tabelle',
+    gen: () => ({ st: pick(VERG).name, oel: pick([true, false]) }),
+    draw: (p) => B.tabelleVerg(p.st),
+    text: (p) => {
+      const v = verg(p.st);
+      const mittel = v.mittel === 'Öl' ? 'Öl' : p.oel ? 'Öl' : 'Wasser';
+      return `Eine Welle aus ${p.st} wird vergütet und in ${mittel} abgeschreckt. a) Auf welche Temperatur härtest du? b) Was ist die tiefste Anlasstemperatur laut Tabelle? c) Was die höchste?`;
+    },
+    asks: (p) => {
+      const v = verg(p.st), oel = v.mittel === 'Öl' || p.oel;
+      return [
+        { k: 'a) Härten', unit: '°C', v: oel ? v.bis : v.von, tol: 0.001 },
+        { k: 'b) Anlassen min', unit: '°C', v: v.anlassen[0], tol: 0.001 },
+        { k: 'c) Anlassen max', unit: '°C', v: v.anlassen[1], tol: 0.001 },
+      ];
+    },
+    fehler: (p) => {
+      const v = verg(p.st), oel = v.mittel === 'Öl' || p.oel;
+      return [{ ask: 0, v: oel ? v.von : v.bis, msg: oel ? 'Der untere Wert gilt für Wasser. In Öl nimmst du den oberen Wert.' : 'Der obere Wert gilt für Öl. In Wasser nimmst du den unteren Wert.' }];
+    },
+    tipps: (p) => [`Zeile ${p.st} suchen.`, 'Fussnote ¹⁾: unterer Wert Wasser, oberer Wert Öl.', 'Anlassen: linker Wert = tiefste, rechter Wert = höchste Temperatur.'],
+    loesung: (p) => {
+      const v = verg(p.st), oel = v.mittel === 'Öl' || p.oel;
+      return [`a) ${oel ? 'Öl → oberer Wert' : 'Wasser → unterer Wert'}: ${oel ? v.bis : v.von} °C (Tabelle ${v.von} … ${v.bis} °C).`, `b) und c) Anlassen ${v.anlassen[0]} … ${v.anlassen[1]} °C.`, 'Die genaue Anlasstemperatur für eine Festigkeit liest man im Vergütungsschaubild ab.'];
+    },
+  }),
+
+  task({
+    id: 'v24', karte: 'rand', stufe: 3, familie: 'kette', src: 'FK S. 381–382, TB S. 166',
+    title: 'Einsatzhärten: Rand und Kern im Diagramm',
+    gen: () => ({ rand: pick([0.6, 0.7, 0.8]), kern: pick([0.1, 0.15, 0.2]) }),
+    draw: (p) => B.fec({ baender: ['haerten'], c: p.rand }),
+    text: (p) => `Ein Zahnrad aus Einsatzstahl (${l(`C = ${fmt(p.kern, 2)} %`)}) wird aufgekohlt. Der Rand hat danach ${l(`C = ${fmt(p.rand, 1)} %`)}. Beim Einfachhärten wird nur der Rand gehärtet. a) Welche Härtetemperatur braucht der Rand? b) Welche bräuchte der Kern, um ganz Austenit zu werden?`,
+    asks: (p) => [
+      { k: 'a) ϑ_Rand', unit: '°C', v: haertetemp(p.rand), tol: 0.025 },
+      { k: 'b) ϑ_Kern', unit: '°C', v: haertetemp(p.kern), tol: 0.025 },
+    ],
+    fehler: (p) => [{ ask: 0, v: haertetemp(p.kern), msg: 'Das ist die Temperatur für den Kern. Der Rand hat mehr Kohlenstoff, die Linie G–S liegt tiefer.' }],
+    tipps: () => ['Mehr Kohlenstoff: Die Linie G–S liegt tiefer.', 'Lies G–S beim C-Gehalt des Randes ab, dann beim C-Gehalt des Kerns.', 'Je 40 °C dazuzählen.'],
+    loesung: (p) => [
+      eq(`ϑ_Rand ≈ ${p.rand < 0.8 ? 'ϑ_GS' : 'ϑ_SK'} + 40 °C = ${haertetemp(p.rand) - 40} °C + 40 °C = ${haertetemp(p.rand)} °C`),
+      eq(`ϑ_Kern ≈ ϑ_GS + 40 °C = ${haertetemp(p.kern) - 40} °C + 40 °C = ${haertetemp(p.kern)} °C`),
+      'Beim Randhärten bei der tieferen Temperatur wird der Kern nicht ganz Austenit. Er bleibt zäh, der Rand wird feinkörnig und hart (TB S. 167).',
+      `Aufkohlen selbst: ${RAND.aufkohlen[0]} … ${RAND.aufkohlen[1]} °C, Rand danach ${fmt(RAND.randC[0], 1)} … ${fmt(RAND.randC[1], 1)} % C (FK S. 381–382).`,
+    ],
+  }),
+
+  task({
+    id: 'v25', karte: 'rand', stufe: 2, familie: 'rechnen', src: 'FK S. 382, TB S. 170',
+    title: 'Nitrieren: Temperaturen',
+    gen: () => ({ gas: pick([true, false]) }),
+    text: (p) => `Ein Nitrierstahl wird ${p.gas ? `im Gas (Ammoniak) bei ${RAND.nitrierGas[1]} °C` : `im Salzbad bei ${RAND.nitrierSalz[1]} °C`} nitriert. Vorher wird er vergütet. Das Tabellenbuch sagt: Die Anlasstemperatur soll mindestens ${RAND.nitrierAnlassPlus} °C über der Nitriertemperatur liegen. a) Wie hoch lässt du mindestens an? b) Wie hart wird die Nitrierschicht höchstens (in HV)?`,
+    asks: (p) => [
+      { k: 'a) ϑ_A min', unit: '°C', v: (p.gas ? RAND.nitrierGas[1] : RAND.nitrierSalz[1]) + RAND.nitrierAnlassPlus, tol: 0.005 },
+      { k: 'b) Härte', unit: 'HV', v: RAND.nitrierHV, tol: 0.01 },
+    ],
+    fehler: (p) => [{ ask: 0, v: (p.gas ? RAND.nitrierGas[1] : RAND.nitrierSalz[1]) - RAND.nitrierAnlassPlus, msg: 'Die Anlasstemperatur liegt über der Nitriertemperatur, nicht darunter. Sonst wird das Teil beim Nitrieren weiter angelassen.' }],
+    tipps: () => ['Anlassen über der Nitriertemperatur, damit das Nitrieren das Gefüge nicht mehr ändert.', 'ϑ_A = ϑ_N + 50 °C', 'FK S. 382: Nitrierschichten bis 1200 HV, die höchste Härte bei Stählen.'],
+    loesung: (p) => {
+      const n = p.gas ? RAND.nitrierGas[1] : RAND.nitrierSalz[1];
+      return [eq(`ϑ_A = ϑ_N + 50 °C = ${n} °C + 50 °C = ${n + 50} °C`), `b) bis ${RAND.nitrierHV} HV, Einhärtetiefe nur wenige Zehntel Millimeter.`, `Nitriertemperaturen FK S. 382: Gas ${RAND.nitrierGas[0]} … ${RAND.nitrierGas[1]} °C, Salzbad ${RAND.nitrierSalz[0]} … ${RAND.nitrierSalz[1]} °C. Kein Abschrecken, darum fast kein Verzug.`];
+    },
+  }),
+
+  task({
+    id: 'v26', karte: 'rand', stufe: 2, familie: 'bild', src: 'NA S. 325–327 (ISO 15787)',
+    title: 'Zeichnungsangabe: welches Kurzzeichen?',
+    gen: () => ({ i: pick([0, 1, 2, 3]), p: pos() }),
+    draw: (p) => B.waermeAngabe([
+      ['randschichtgehärtet und ganzes Teil angelassen', '(58 ±3) HRC', '??? 475 = 1,5 ±0,5'],
+      ['einsatzgehärtet und angelassen', '(62 ±2) HRC', '??? = 1 ±0,2'],
+      ['plasmanitriert', '??? = 0,3 ±0,05', '≥ 950 HV10'],
+      ['nitrocarburiert', '??? = (15 ±5) µm'],
+    ][p.i]),
+    text: () => 'Auf der Zeichnung steht beim Schriftfeld die Wärmebehandlung. Welches Kurzzeichen gehört an die Stelle «???»?',
+    asks: (p) => {
+      const n = ['SHD', 'CHD', 'NHD', 'CLT'];
+      const w = ['SHD: Einhärtungstiefe nach Randschichthärten.', 'CHD: Einsatzhärtungs-Härtetiefe.', 'NHD: Nitrier-Härtetiefe.', 'CLT: Verbindungsschichtdicke beim Nitrocarburieren.'];
+      const idx = [0, 1, 2, 3].filter((x) => x !== p.i);
+      return [wahl('Kurzzeichen', [n[p.i], ...idx.map((x) => n[x])], ['', ...idx.map((x) => w[x])], p.p % 4)];
+    },
+    tipps: () => ['Lies die Wortangabe: Welches Verfahren?', 'S = surface (Rand), C = case (Einsatz), N = nitriding.', 'CLT ist eine Schichtdicke, keine Härtetiefe.'],
+    loesung: (p) => [['SHD 475 = 1,5 ±0,5: In 1,5 mm Tiefe (± 0,5 mm) noch mindestens 475 HV10 (Grenzhärte, in der Regel 80 % der Oberflächen-Mindesthärte).', 'CHD = 1 ±0,2: Einsatzhärtungs-Härtetiefe 1 mm. Dazu gibt es CD = Aufkohlungstiefe.', 'NHD = 0,3 ±0,05: Nitrier-Härtetiefe 0,3 mm.', 'CLT = (15 ±5) µm: Verbindungsschichtdicke beim Nitrocarburieren.'][p.i], 'Die breite Strich-Punkt-Linie (Typ 04.2) ausserhalb der Kontur zeigt: Dieser Bereich muss wärmebehandelt sein (NA S. 325).'],
+  }),
+
+  task({
+    id: 'v27', karte: 'rand', stufe: 2, familie: 'umgekehrt', src: 'FK S. 380–381',
+    title: 'Härtetiefe einstellen',
+    gen: () => ({ i: pick([0, 1, 2]), p: pos() }),
+    text: (p) => `Beim ${['Induktionshärten', 'Flammhärten', 'Einsatzhärten'][p.i]} soll die gehärtete Schicht dicker werden. Was änderst du?`,
+    asks: (p) => {
+      const n = ['Durchlaufgeschwindigkeit oder Stromfrequenz', 'Vorschubgeschwindigkeit des Brenners', 'Temperatur und Dauer beim Aufkohlen', 'Anlasstemperatur nach dem Härten'];
+      const w = ['Das gilt fürs Induktionshärten.', 'Das gilt fürs Flammhärten.', 'Das gilt fürs Aufkohlen beim Einsatzhärten.', 'Anlassen ändert die Härte, nicht die Tiefe der Schicht.'];
+      const idx = [0, 1, 2, 3].filter((x) => x !== p.i);
+      return [wahl('ändern', [n[p.i], ...idx.map((x) => n[x])], ['', ...idx.map((x) => w[x])], p.p % 4)];
+    },
+    tipps: () => ['Je länger die Wärme einwirkt, desto tiefer wird es heiss.', 'Induktion: Wirbelströme, hängen von der Frequenz ab.', 'Einsatzhärten: Wie tief dringt der Kohlenstoff ein?'],
+    loesung: (p) => [['Induktionshärten: Einhärtetiefe über Durchlaufgeschwindigkeit und Stromfrequenz (FK S. 380).', 'Flammhärten: Tiefe über die Vorschubgeschwindigkeit des Brenners (FK S. 381).', 'Einsatzhärten: Aufkohlungstiefe hängt von Temperatur und Dauer ab (FK S. 381).'][p.i], 'Langsamer = tiefer.'],
   }),
 ];
 
