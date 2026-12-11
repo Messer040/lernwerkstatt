@@ -1,6 +1,7 @@
 import type { Kapitel } from '../../../core/types';
 import { ANGABEN_TASKS, BLECH_TASKS, HEBEL_TASKS, VORRICHTUNG_TASKS, WELLE_TASKS } from './aufgaben';
-import { einzelheitX, schriftfeld, welleAnsicht } from './bilder';
+import { bohrvorrichtung, einzelheitX, schriftfeld, welleAnsicht } from './bilder';
+import { blechHebel, gehaeuse, schwenkhebel } from './bilder-hebel';
 
 // Kapitel «Zeichnungen lesen» (Paket P37) nach Normen-Auszug Kap. 8 «Zeichnungsbeispiele» (S. 468–516).
 // Eigene Bauteile: Antriebswelle (wie 8.2.6 Welle), Bohrvorrichtung (8.2.7), Schwenkhebel (8.2.15/8.2.16), Blechhebel (8.2.19).
@@ -28,6 +29,12 @@ export const zeichnungenLesen: Kapitel = {
     { wort: 'Einzelteilzeichnung', erkl: 'Zeichnung eines einzigen Teils mit allen Angaben für die Fertigung: Masse, Toleranzen, Oberflächen, Werkstoff.', frage: 'Wie heisst die Zeichnung eines einzigen Teils mit allen Fertigungsangaben?', bild: () => welleAnsicht() },
     { wort: 'Einzelheit', erkl: 'Vergrösserte Darstellung einer kleinen Stelle, z. B. «X (5 : 1)». Die Stelle ist in der Ansicht mit einem Kreis und Buchstaben markiert.', frage: 'Wie heisst die vergrösserte Darstellung einer kleinen Stelle, z. B. X (5 : 1)?', bild: () => einzelheitX() },
     { wort: 'Sammelangabe', erkl: 'Eine Angabe in der Nähe des Schriftfeldes, die für alle Flächen oder Kanten ohne eigene Angabe gilt, z. B. Ra 3,2 (✓).', frage: 'Wie heisst eine Angabe beim Schriftfeld, die für alle Flächen ohne eigenes Symbol gilt?', bild: () => schriftfeld({ hervor: 'ra' }) },
+    { wort: 'Gruppenzeichnung', erkl: 'Zeichnung mehrerer zusammengebauter Teile mit Positionsnummern. Die Teile stehen in der Stückliste.', frage: 'Wie heisst die Zeichnung mehrerer zusammengebauter Teile mit Positionsnummern?', bild: () => bohrvorrichtung({ nummern: ['grundplatte', 'bohrplatte', 'buchse', 'schraube', 'stift', 'spann'] }) },
+    { wort: 'Explosionsdarstellung', erkl: 'Alle Teile einer Baugruppe auseinandergezogen auf ihrer Montageachse. Für Montageanleitung und Ersatzteilkatalog (NA S. 474).', frage: 'Wie heisst die Darstellung, die alle Teile auseinandergezogen auf der Montageachse zeigt?', bild: () => schwenkhebel() },
+    { wort: 'Rohteilzeichnung', erkl: 'Zeichnung des Teils vor der Bearbeitung, z. B. als Gussteil mit Formschrägen, Gussradien und Bearbeitungszugaben.', frage: 'Wie heisst die Zeichnung eines Gussteils vor der Bearbeitung?', bild: () => gehaeuse('roh') },
+    { wort: 'Abwicklung', erkl: 'Blechteil flach ausgebreitet, vor dem Biegen. Biegelinien als schmale Volllinien. Die Gesamtlänge wird oft nicht bemasst.', frage: 'Wie heisst die flach ausgebreitete Darstellung eines Blechteils vor dem Biegen?', bild: () => blechHebel({ a: 80, b: 40, s: 3, r: 3 }) },
+    { wort: 'Bohrbuchse', erkl: 'Gehärtete Hülse in der Bohrvorrichtung. Führt den Bohrer genau an die richtige Stelle. Innen z. B. F7, aussen n6.', frage: 'Wie heisst die gehärtete Hülse, die in einer Vorrichtung den Bohrer führt?' },
+    { wort: 'Katalogteil', erkl: 'Fertig eingekauftes Teil. Man zeichnet es nicht selbst und verzichtet auf die Herstellbemassung.', frage: 'Wie heisst ein fertig eingekauftes Teil ohne eigene Fertigungszeichnung?' },
     { wort: 'Änderungsindex', erkl: 'Buchstabe A, B, C … im Änderungsfeld. Jede Änderung bekommt den nächsten Buchstaben. Es gilt der neueste Stand.', frage: 'Wie heisst der Buchstabe, der jede Änderung einer Zeichnung kennzeichnet?' },
   ],
   erkl: {

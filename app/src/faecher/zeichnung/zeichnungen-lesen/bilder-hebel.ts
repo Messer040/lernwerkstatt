@@ -126,8 +126,8 @@ export function blechHebel(o: { a: number; b: number; s: number; r: number; frag
   // Oberflächensymbol mit Verfahren
   oSym(sv, 380, 90, { art: 'spanlos', verf: 'laserstrahlgeschnitten', w: 46 });
   // Abwicklung unten (Rechteck mit Biegelinie), nicht bemasst ausser «?»
-  const ya = 270, L = 520;
-  const xa = 60;
+  const ya = 270, L = 470;
+  const xa = 70;
   sv.append(el('rect', { x: xa, y: ya, width: L, height: 54, fill: '#fff', stroke: C.INK, 'stroke-width': K }));
   const xb = xa + L * (o.b / (o.a + o.b));
   line(sv, xb, ya, xb, ya + 54);

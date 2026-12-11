@@ -169,8 +169,8 @@ const zl7 = task({
   draw: () => B.einzelheitX(),
   text: (p) => `Einzelheit X ist im Massstab 5 : 1 gezeichnet. Auf dem Papier misst du an einer Stelle ${fmt(p.pap, 1)} mm.`,
   asks: (p) => [
-    wahl('a) Was bedeutet 1,2 in «DIN 509-E 1,2 × 0,2»?', p.o[0], 'Radius r', [['Einstichtiefe t₁', 'Die Tiefe steht an zweiter Stelle (0,2).'], ['Breite f', 'Die Breite steht nicht in der Bezeichnung.'], ['Fase am Gegenstück', 'Die Senkung am Gegenstück steht in der Tabelle.']]),
-    wahl('b) Was bedeutet 0,2?', p.o[1], 'Einstichtiefe t₁', [['Radius r', 'Der Radius steht an erster Stelle (1,2).'], ['Breite f', 'Die Breite steht nicht in der Bezeichnung.'], ['Rautiefe', 'Die Rauheit steht im Oberflächensymbol.']]),
+    wahl('a) Was bedeutet 1,2 in «DIN 509-E 1,2 × 0,2»?', p.o[0], 'Einstichradius r', [['Einstichtiefe t₁', 'Die Tiefe steht an zweiter Stelle (0,2).'], ['Einstichbreite f', 'Die Breite steht nicht in der Bezeichnung.'], ['Senkung am Gegenstück', 'Die Senkung am Gegenstück steht in der Tabelle.']]),
+    wahl('b) Was bedeutet 0,2?', p.o[1], 'Einstichtiefe t₁', [['Einstichradius r', 'Der Radius steht an erster Stelle (1,2).'], ['Einstichbreite f', 'Die Breite steht nicht in der Bezeichnung.'], ['Rautiefe im Einstich', 'Die Rauheit steht im Oberflächensymbol.']]),
     zahl('c) wirkliche Länge', D.wirklich(p.pap, 5), 'mm', 1),
   ],
   fehler: (p) => [{ ask: 2, v: p.pap * 5, msg: 'Bei 5 : 1 ist die Zeichnung grösser als das Teil. Teilen, nicht malnehmen.' }],
@@ -241,15 +241,15 @@ const zl11 = task({
   text: () => 'An der Zentrierbohrung (1) steht «Zentrierbohrung ISO 6411-A2,5/5,3».',
   asks: (p) => [
     wahl('a) Was bedeutet 2,5?', p.o[0], 'Führungsdurchmesser d₁', [['Senklochdurchmesser d₂', 'Der äussere Senklochdurchmesser steht hinter dem Schrägstrich.'], ['Bohrtiefe t₁', 'Die Tiefe steht nicht in der Bezeichnung.'], ['Wellendurchmesser', 'Die Welle ist viel grösser.']]),
-    wahl('b) Was bedeutet A?', p.o[1], 'Form ohne Schutzsenkung', [['Form mit Schutzsenkung', 'Mit Schutzsenkung ist Form B.'], ['Form mit Radiusform', 'Mit Radius ist Form R.'], ['Form mit Gewinde', 'Mit Gewinde ist Form D (DIN 332-2).']]),
-    wahl('c) Wozu dient sie?', p.o[2], 'Aufnahme für die Spitze beim Drehen und Schleifen', [
-      ['Aufnahme für das Lager beim Drehen und Schleifen', 'Das Lager sitzt aussen auf dem Lagersitz.'],
+    wahl('b) Was bedeutet A?', p.o[1], 'Form ohne Schutzsenkung', [['Form mit Schutzsenkung', 'Mit Schutzsenkung ist Form B.'], ['Form mit Radiusform', 'Mit Radius ist Form R.'], ['Form mit Gewindebohrung', 'Mit Gewinde ist Form D (DIN 332-2).']]),
+    wahl('c) Wozu dient sie?', p.o[2], 'Aufnahme für die Spitze beim Drehen', [
+      ['Aufnahme für das Lager beim Drehen', 'Das Lager sitzt aussen auf dem Lagersitz.'],
       ['Aufnahme für die Schraube beim Montieren', 'Für eine Schraube bräuchte es ein Gewinde (Form D).'],
       ['Aufnahme für die Passfeder beim Montieren', 'Die Passfeder liegt in der Nut.'],
     ]),
   ],
   tipps: () => ['Bezeichnung nach NA S. 224: Form, d₁/d₂.', 'Form A = ohne Schutzsenkung, B = mit, R = Radiusform.'],
-  loesung: () => ['a) d₁ = 2,5 mm (Führungsdurchmesser), d₂ = 5,3 mm (äusserer Senklochdurchmesser).', 'b) A = ohne Schutzsenkung.', 'c) Die Welle wird zwischen Spitzen gedreht und geschliffen. So laufen alle Durchmesser genau rund.'],
+  loesung: () => ['a) d₁ = 2,5 mm (Führungsdurchmesser), d₂ = 5,3 mm (äusserer Senklochdurchmesser).', 'b) A = ohne Schutzsenkung.', 'c) Die Welle wird zwischen Spitzen gedreht und auch geschliffen. So laufen alle Durchmesser genau rund.'],
 });
 
 // ================================================================= Karte «angaben»: Schriftfeld und allgemeine Angaben
@@ -268,12 +268,12 @@ const za1 = task({
     const alle = Object.keys(FELD_NAME) as B.Feld[];
     const warum: Record<string, string> = {
       werkstoff: 'Hier steht C45E: ein Stahl, also der Werkstoff.', massstab: 'Hier steht ein Verhältnis wie 1:1: der Massstab.', nummer: 'Die Zahlenreihe ganz rechts unten identifiziert die Zeichnung.',
-      benennung: 'Das gross geschriebene Wort nennt das Teil.', projektion: 'Kegelstumpf und zwei Kreise: das Sinnbild der Projektionsmethode 1.', aenderung: 'Buchstaben mit Datum: das Änderungsfeld.',
+      benennung: 'Das gross geschriebene Wort nennt das Teil.', projektion: 'Kegelstumpf und zwei Kreise: das Sinnbild der Projektionsmethode 1.', aenderung: 'Buchstaben mit kurzem Inhalt: das Änderungsfeld.',
     };
     return [wahl('markiertes Feld', p.o[0], FELD_NAME[p.f as B.Feld]!, ziehe(alle.filter((x) => x !== p.f), 3).map((x) => [FELD_NAME[x]!, warum[p.f]] as [string, string]))];
   },
   tipps: () => ['Schau, was in den Nachbarfeldern steht.', 'Die Benennung und die Nummer sind am grössten geschrieben.'],
-  loesung: (p) => [`${FELD_NAME[p.f as B.Feld]}. Inhalt im Beispiel: ${({ werkstoff: 'C45E', massstab: '1:1', nummer: '4 2026 0712-B', benennung: 'Antriebswelle', projektion: 'Sinnbild Projektionsmethode 1', aenderung: 'A und B mit Datum' } as Record<string, string>)[p.f]}.`],
+  loesung: (p) => [`${FELD_NAME[p.f as B.Feld]}. Inhalt im Beispiel: ${({ werkstoff: 'C45E', massstab: '1:1', nummer: '4 2026 0712-B', benennung: 'Antriebswelle', projektion: 'Sinnbild Projektionsmethode 1', aenderung: 'A und B' } as Record<string, string>)[p.f]}.`],
 });
 
 const za2 = task({
@@ -323,7 +323,7 @@ const za3 = task({
     wahl('c) Innenkanten +0,3', p.o[2], 'Übergang bis 0,3 zugelassen, keine Abtragung', [
       ['Abtragung bis 0,3 gefordert, kein Übergang', 'Minus wäre Abtragung. Hier steht Plus.'],
       ['Grat bis 0,3 zugelassen, keine Abtragung', 'Grat gibt es an Aussenkanten. Innen heisst es Übergang.'],
-      ['Radius genau 0,3 an allen Innenkanten', 'Das Kantenmass ist ein Grösstmass, kein genauer Radius.'],
+      ['Rundung genau 0,3 gefordert, keine Abtragung', 'Das Kantenmass ist ein Grösstmass, keine genaue Rundung.'],
     ]),
   ],
   tipps: () => ['Plus: Grat (aussen) oder Übergang (innen) zugelassen. Minus: Abtragung gefordert.', 'Zwei Werte übereinander = obere und untere Grenze.'],
@@ -442,8 +442,8 @@ const zv3 = task({
     ]),
     wahl('b) Warum hat sie eine engere Schraffur als die Bohrplatte?', p.o[1], 'Angrenzende Teile müssen sich unterscheiden.', [
       ['Angrenzende Teile müssen gleich aussehen.', 'Gleiche Schraffur würde die Teile verschmelzen lassen.'],
-      ['Enge Schraffur steht für Kunststoff.', 'Beide Teile sind aus Stahl. Der Abstand trennt nur die Teile.'],
-      ['Enge Schraffur steht für kleine Masse.', 'Der Abstand hängt nicht von den Massen ab.'],
+      ['Enge Schraffur steht für gehärtete Teile.', 'Die Härte steht in der Stückliste. Der Abstand trennt nur die Teile.'],
+      ['Enge Schraffur steht für dünne Wandstärken.', 'Der Abstand hängt nicht von den Massen ab.'],
     ]),
   ],
   tipps: () => ['Volle Teile (Schrauben, Stifte, Bolzen) schneidet man längs nicht.', 'Nachbarteile: andere Richtung oder anderer Abstand der Schraffur.'],
@@ -559,7 +559,7 @@ const zh2 = task({
   draw: () => H.schwenkhebel(),
   text: () => 'Die Zeichnung zeigt alle Teile auseinandergezogen auf einer Achse.',
   asks: (p) => [
-    wahl('a) Wie heisst diese Darstellung?', p.o[0], 'Explosionsdarstellung', [['Abwicklung', 'Eine Abwicklung zeigt ein Blechteil flach ausgebreitet.'], ['Einzelteilzeichnung', 'Eine Einzelteilzeichnung zeigt nur ein Teil.'], ['Teilschnitt', 'Ein Teilschnitt zeigt einen kleinen Bereich geschnitten.']]),
+    wahl('a) Wie heisst diese Darstellung?', p.o[0], 'Explosionsdarstellung', [['Rohteilzeichnung', 'Eine Rohteilzeichnung zeigt ein Teil vor der Bearbeitung.'], ['Einzelteilzeichnung', 'Eine Einzelteilzeichnung zeigt nur ein Teil.'], ['Gruppenzeichnung im Schnitt', 'Eine Gruppenzeichnung zeigt die Teile zusammengebaut, nicht auseinandergezogen.']]),
     wahl('b) Wofür braucht man sie vor allem?', p.o[1], 'Montageanleitung und Ersatzteilkatalog', [
       ['Fertigung und Prüfung der Einzelteile', 'Dafür fehlen Masse und Toleranzen. Das leistet die Einzelteilzeichnung.'],
       ['Festigkeitsrechnung und Werkstoffwahl', 'Die Darstellung zeigt nur, wie die Teile zusammengehören.'],
@@ -592,8 +592,8 @@ const zh4 = task({
   loesungsbild: () => H.gehaeuse('fertig'),
   text: () => 'Vom Gehäuse gibt es zwei Zeichnungen: «Gehäuse roh» (Gussteil) und «Gehäuse bearbeitet».',
   asks: (p) => [
-    wahl('a) Warum zwei Zeichnungen für dasselbe Teil?', p.o[0], 'Jede zeigt einen anderen Fabrikationszustand.', [['Jede zeigt einen anderen Massstab.', 'Der Massstab allein ist kein Grund für eine eigene Zeichnung.'], ['Jede zeigt einen anderen Werkstoff.', 'Das Gussteil und das Fertigteil sind derselbe Werkstoff.'], ['Jede zeigt eine andere Projektionsmethode.', 'Die Methode ist in einer Firma immer dieselbe.']]),
-    wahl('b) Was gehört typisch in die Rohteilzeichnung?', p.o[1], 'Formschrägen, Gussradien und Bearbeitungszugaben', [
+    wahl('a) Warum zwei Zeichnungen für dasselbe Teil?', p.o[0], 'Jede zeigt einen anderen Fabrikationszustand.', [['Jede zeigt einen anderen Zeichnungsmassstab.', 'Der Massstab allein ist kein Grund für eine eigene Zeichnung.'], ['Jede zeigt einen anderen Werkstoff für das Teil.', 'Das Gussteil und das Fertigteil sind derselbe Werkstoff.'], ['Jede zeigt eine andere Projektionsmethode.', 'Die Methode ist in einer Firma immer dieselbe.']]),
+    wahl('b) Was gehört typisch in die Rohteilzeichnung?', p.o[1], 'Formschrägen, Gussradien, Bearbeitungszugaben', [
       ['Passungen, Oberflächen Ra 0,8 und Gewinde', 'Das sind Angaben für die Bearbeitung, also fürs Fertigteil.'],
       ['Stückliste, Positionsnummern und Normteile', 'Das gehört in eine Gruppenzeichnung.'],
       ['Abwicklung, Biegeradien und Biegelinien', 'Das gehört zu Blechteilen.'],
@@ -691,7 +691,7 @@ const zb5 = task({
   draw: (p) => H.blechHebel(p),
   text: () => 'Lies die Angaben am Blechhebel.',
   asks: (p) => [
-    wahl('a) «laserstrahlgeschnitten» im Symbol', p.o[0], 'Fertigungsverfahren der Oberfläche', [['Werkstoff der Oberfläche', 'Der Werkstoff steht im Schriftfeld.'], ['Rauheitswert der Oberfläche', 'Der Rauheitswert steht als Ra oder Rz mit Zahl.'], ['Rillenrichtung der Oberfläche', 'Die Rillenrichtung ist ein Zeichen wie = oder ⊥.']]),
+    wahl('a) «laserstrahlgeschnitten» im Symbol', p.o[0], 'Fertigungsverfahren der Oberfläche', [['Beschichtungsart der Oberfläche', 'Eine Beschichtung wäre z. B. «verzinkt».'], ['Rauheitskennwert der Oberfläche', 'Der Rauheitswert steht als Ra oder Rz mit Zahl.'], ['Rillenrichtung der Oberfläche', 'Die Rillenrichtung ist ein Zeichen wie = oder ⊥.']]),
     wahl('b) Linie in der Abwicklung', p.o[1], 'Biegelinie', [['Schnittlinie', 'Schnittlinien haben Pfeile und Buchstaben.'], ['Mittellinie', 'Mittellinien sind Strich-Punkt-Linien.'], ['Bruchlinie', 'Bruchlinien sind freihand gezeichnet.']]),
   ],
   tipps: () => ['Über dem langen Schenkel des Oberflächensymbols steht das Verfahren.', 'Die Abwicklung ist das Teil vor dem Biegen.'],
