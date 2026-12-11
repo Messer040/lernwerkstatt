@@ -673,6 +673,11 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     gw5: ['b ≥ 0,8 · d', 't₁ = b + e'],
     gw10: ['Einschraubtiefe = 1,2 · d', 'l ≥ s + Einschraubtiefe', 't₁ = b + e'],
     gw12: [],
+    gw25: ['a ≈ d : 10', 'a_min = grösserer Wert von 2 · Linienbreite und 0,7 mm'],
+    gw27: ['Kernloch-Bohrer = d − P'],
+    gw28: ['Kernloch-Bohrer = d − P'],
+    gw30: ['d_g = d − Tabellenwert'],
+    gw31: ['Gewindelänge = Länge bis Bund − g₁'],
   },
   'zeichnung/gps2': {
     m1: ['SR = SX − SN'],

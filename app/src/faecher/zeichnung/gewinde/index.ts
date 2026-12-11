@@ -2,20 +2,26 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_S121 } from './aufgaben-s121';
+import { AUFGABEN_NA } from './aufgaben-na';
 
 export const gewinde: Kapitel = {
   id: 'gewinde',
   title: 'Gewinde und Schrauben darstellen',
-  kurz: 'Aussen- und Innengewinde, Seitenansicht, Freistiche, Baugruppen, Kernloch und Gewindetiefe, Schraubenverbindungen (S. 121)',
+  kurz: 'Aussen- und Innengewinde, Seitenansicht, Freistiche, Baugruppen, Kernloch und Gewindetiefe, Schraubenverbindungen (TB S. 121), Normen-Auszug S. 82–84, Bezeichnung und Tabellen',
   formeln: [
     { name: 'Aussengewinde', f: 'Aussen-Ø breit · Kern-Ø schmal', g: 'Ende der nutzbaren Gewindelänge: breite Linie. Gilt für alle Gewindearten' },
     { name: 'Innengewinde im Schnitt', f: 'Kern-Ø breit · Aussen-Ø schmal', g: 'nutzbare Gewindetiefe breit; Schraffur bis zur breiten Linie' },
     { name: 'Seitenansicht', f: 'schmale Linie als ¾-Kreis', g: 'Fase wird nicht gezeichnet. Aussen: Kern = ¾-Kreis. Innen: Aussen-Ø = ¾-Kreis' },
-    { name: 'Verdecktes Gewinde', f: 'alles schmale Strichlinie', g: '' },
+    { name: 'Schraffur (NA S. 82)', f: 'aussen bis Aussen-Ø · innen bis Kern-Ø', g: 'die Schraffur endet immer an der breiten Linie' },
+    { name: 'Linienabstand (NA S. 82)', f: 'a ≈ d/10 · a ≥ 2 × breite Linie · a ≥ 0,7 mm', g: 'Abstand zwischen breiter und schmaler Linie ≈ Gewindetiefe; der grössere Mindestwert gilt' },
+    { name: 'Verdecktes Gewinde', f: 'alles schmale Strichlinie', g: 'Aussen- und Kern-Ø gleiche Strichlinien; Stirnansicht: innen Aussen-Ø, aussen Kern-Ø als ¾-Kreis; nutzbare Länge schmale Strichlinie' },
+    { name: 'Weglassen (NA S. 83)', f: 'Gewindeauslauf nur aus Funktionsgründen · Fasenkante in der Stirnansicht nie', g: 'verschraubt: Anfasung und Auslauf weg, Aussengewinde verdeckt Innengewinde; Gewindeeinsätze aus Draht konventionell, nicht detailliert' },
+    { name: 'Bezeichnung (NA S. 234)', f: 'M8 · M8×1 · M10-LH', g: 'Regelgewinde ohne Steigung, Feingewinde mit Steigung P, Linksgewinde LH; Toleranzklasse nur, wenn die normale nicht genügt' },
     { name: 'Bemassen', f: 'M10 · b · t₁', g: 'Gewindeart mit Aussen-Ø, nutzbare Gewindelänge/-tiefe b, beim Grundloch die Bohrlochtiefe t₁' },
-    { name: 'Kernloch', f: 'Kernloch-Ø ≈ d − P', g: 'P = Steigung, z. B. M10: P = 1,5 → 8,5 mm' },
+    { name: 'Kernloch', f: 'Kernlochbohrer-Ø = d − P', g: 'P = Steigung, z. B. M10: P = 1,5 → 8,5 mm. Tabelle TB S. 214 rundet auf handelsübliche Bohrer: M8 6,8 · M12 10,2. Feingewinde M10×1,25 → 8,75' },
+    { name: 'Gewindefreistich (TB S. 90)', f: 'Form A: d_g = d − x (h13) · Form C: d_g = D + 0,5 (H13)', g: 'Breite g₁ und Radius r aus der Tabelle; Form A/C Regelfall, B/D kurz. M16: ⌀13 h13×4,5×R1 und ⌀16,5 H13×8×R1' },
     { name: 'Bohrlochtiefe', f: 't₁ = b + e', g: 'e = Gewindeauslauf (Tabelle); Bohrspitze nicht mitgemessen' },
-    { name: 'Nutzbare Gewindetiefe (Richtwerte)', f: 'hochfester Stahl ≥ 0,8 · d · normaler Stahl ≥ 1,2 · d · Bunt- und Leichtmetalle ≥ 1,6 · d', g: 'hängt ab von Platz, Schraubenlänge und Festigkeit von Bauteil- und Schraubenwerkstoff; b wählt der Konstrukteur, gern etwas tiefer' },
+    { name: 'Nutzbare Gewindetiefe (Richtwerte)', f: 'hochfester Stahl ≥ 0,8 · d · normaler Stahl ≥ 1,2 · d · Bunt- und Leichtmetalle ≥ 1,6 · d', g: 'hängt ab von Platz, Schraubenlänge und Festigkeit von Bauteil- und Schraubenwerkstoff; b wählt der Konstrukteur, gern etwas tiefer. NA S. 239 nennt für den Eingriff Le: hochfester Stahl min. 0,8 d, normaler Stahl min. 1 d, Bunt- und Leichtmetalle min. 1…2 d' },
     { name: 'Schraubenlänge', f: 'l ≥ s + Einschraubtiefe', g: 's = Dicke der aufgeschraubten Platte; Normlänge wählen, b ≥ l − s' },
     { name: 'Gewindeauslauf e (Grundloch)', f: 'M10: e₁ = 7,3 · e₂ = 4,6 · e₃ = 11,6 mm', g: 'e₁ Regel, e₂ kurz, e₃ lang; Werte aus der Tabelle, hängen von Steigung, Platz und Bearbeitungsverfahren ab' },
     { name: 'Freistich vereinfacht', f: '⌀d<sub>g</sub> Toleranz × Breite × R', g: 'aussen z. B. ⌀13 h13×4,5×R1 (M16), innen z. B. ⌀16,5 H13×8×R1 (M16); ausführlich als Einzelheit X (2:1)' },
@@ -41,8 +47,14 @@ export const gewinde: Kapitel = {
     { wort: 'Grundloch', erkl: 'Bohrung, die nicht durchgeht. Hat am Ende die Bohrspitze (118°, gezeichnet 120°).' },
     { wort: 'Eckenmass e', erkl: 'Mass über die Ecken des Sechskants. Zeichenwert e ≈ 2 · d.' },
     { wort: 'Schlüsselweite s', erkl: 'Mass über die Flächen des Sechskants. Zeichenwert s ≈ 0,87 · e.' },
+    { wort: 'Bolzengewinde', erkl: 'So heisst das Aussengewinde im Tabellenbuch S. 121.' },
+    { wort: 'Stirndarstellung', erkl: 'Gewinde von vorne gesehen. Der Gewindegrund ist ein schmaler ¾-Kreis, die Fasenkante fehlt.' },
+    { wort: 'Feingewinde', erkl: 'Kleinere Steigung als das Regelgewinde. Bezeichnung mit Steigung: M8×1.' },
+    { wort: 'Linksgewinde', erkl: 'Gewinde, das man nach links dreht zum Anziehen. Bezeichnung LH (left hand): M10-LH.' },
+    { wort: 'Durchgangsgewinde', erkl: 'Gewinde durch das ganze Teil. Bemasst nur mit M…, ohne Tiefe.' },
+    { wort: 'Gewindeeinsatz aus Draht', erkl: 'Drahtspirale als Gewinde in weichem Werkstoff. Zeichnen: konventionell, nicht detailliert.' },
     { wort: 'Befestigungs- und Bewegungsgewinde', erkl: 'Befestigung: Schrauben, Muttern. Bewegung: z. B. Spindeln an Maschinen.' },
   ],
   erkl: ERKL['gewinde'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_S121],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA],
 };

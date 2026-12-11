@@ -140,3 +140,11 @@
 - `zeichnung/geometrische-tolerierung`: 2 neue Lernkarten «Prüfverfahren» und «Rundheit, Rundlauf, Koaxialität» mit 11 Aufgaben p1–p11 (`pruefung.ts`, Bilder `pruefbilder.ts`): Kurzzeichen t/f mit Index wie FK, Gleichdick aus dem Dreibackenfutter, Geradheit nach der Minimumbedingung (Lösungsbild mit Zone), Planglas-Streifen, Richtwaage, Rundheit im Prisma f_K = (A_max − A_min) : k, Rundlauf in drei Messebenen, Koaxialität ersatzweise (Versatz ≈ f_L : 2), Aufnahme in Prismen vs. Spitzen, Formmessgerät (LSCI Standard, kippen vor zentrieren), Ersatzprüfung. Formelkarte +7 Zeilen.
 - `zeichnung/gps`: neue Karte «GPS-System und Operatoren», g25–g30 (`aufgaben3.ts`, Bild `matrix()`): 9 Merkmale × 7 Kettenglieder, Winkel/Radien, Grundannahmen (100 % / 0 %), Operatorkonzept und Funktionsbeherrschung, abgewandelter Standard (AD), «ergänzend» (FK) = «komplementär» (NA). Formelkarte +4 Zeilen.
 - Optik: Bilder `hierarchie()` und `symbolTafel()` mit grösserer Schrift (Bild-Check: gps/g3 und geotol/t1 jetzt ohne Ausnahme). Quellen: NA S. 31–38, FK S. 55–69.
+
+## Gewinde darstellen und bemassen (11.12.2026, Buchpaket P20)
+- Abgleich `zeichnung/gewinde` mit NA S. 82–84 (Gewindedarstellung ISO 6410-1/-2), NA S. 234 (Bezeichnung, Feingewinde), NA S. 239 (Eingriff Le), TB S. 90 (Gewindefreistiche DIN 76-1), TB S. 121, TB S. 214 (Regelgewinde).
+- 11 neue Aufgaben gw24–gw34 (`gewinde/aufgaben-na.ts`, Bilder `bilder-na.ts`: `stutzen`, `verdecktKreise`, `durchgang`, `drehteil`). Kreativ: gw28 umgekehrt (Bohrer → Gewinde), gw31 Prüfungsstil (Gewindelänge nicht doppelt bemassen, wie Klausur Bemassung), gw32 Fehler finden, gw25 Linienabstand rechnen.
+- Buchdaten mit Seite in `gewinde/daten.ts` (Kernlochbohrer und SW TB S. 214, Feingewinde NA Tab. 234/1, Freistich Form A/C TB S. 90). Test `tests/gewinde-buch.test.ts`: D_B = d − P, M16 ⌀13 h13×4,5×R1 und ⌀16,5 H13×8×R1, Freistich kleiner als Kern, Linienabstand M10/M6/M20.
+- Formelkarte: Schraffur, Linienabstand, verdeckt, Weglassen, Bezeichnung, Freistich TB S. 90; Kernloch mit Tabellenwerten. 6 neue Begriffe (Bolzengewinde wie TB S. 121, Stirndarstellung, Feingewinde, Linksgewinde, Durchgangsgewinde, Gewindeeinsatz aus Draht).
+- Nichts Falsches gefunden. Offen: Einschraubtiefe Buch 9.2.3 gegen NA S. 239 (Elias fragen), Fig. 83/5 und 84/4–6 nur als Nummer, Sechskantmutter ausführlich, Rohrgewinde.
+
