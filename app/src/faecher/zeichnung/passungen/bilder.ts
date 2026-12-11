@@ -111,10 +111,12 @@ export function felder(fs: Feld[], o: { zahlen?: boolean; titel?: string } = {})
     const ny = f.lo < 0 ? Math.max(yl, y0) + 30 : Math.min(yh, y0) - 12;
     txt(s, x + bw / 2, ny, f.n, { 'font-size': 23, 'text-anchor': 'middle', 'font-weight': 600 });
   });
-  rechteck(s, 20, h - 36, 26, 20, FELD_B, 1.2);
-  txt(s, 54, h - 20, 'Bohrung', { 'font-size': 19 });
-  rechteck(s, 190, h - 36, 26, 20, FELD_W, 1.2);
-  txt(s, 224, h - 20, 'Welle', { 'font-size': 19 });
+  // Legende nur für Feldarten, die im Bild vorkommen
+  const arten = [['B', FELD_B, 'Bohrung'], ['W', FELD_W, 'Welle']].filter(([a]) => fs.some((f) => f.art === a));
+  arten.forEach(([, farbe, name], i) => {
+    rechteck(s, 20 + i * 170, h - 36, 26, 20, farbe, 1.2);
+    txt(s, 54 + i * 170, h - 20, name, { 'font-size': 19 });
+  });
   return s;
 }
 
@@ -254,9 +256,15 @@ export function lagerstelle(): S {
   };
   nr('1', x0 + L - 40, 90, 540, 50);
   nr('2', x0 + L - 70, 112, 590, 98);
-  notiz(s, x0 + 6, 24, 'Gehäuse');
-  notiz(s, 20, 105, 'Welle');
-  notiz(s, x0 + 8, 107, 'Buchse', { fill: C.INK, 'font-size': 16 });
+  // Beschriftung aussen, mit Hinweislinie (am Handy lesbar)
+  const hin = (t: string, xt: number, yt: number, xz: number, yz: number) => {
+    linie(s, xt + 92, yt - 7, xz, yz, 1.2, C.GRAU);
+    s.append(el('circle', { cx: xz, cy: yz, r: 2.5, fill: C.GRAU }));
+    notiz(s, xt, yt, t, { 'font-size': 21 });
+  };
+  hin('Gehäuse', 14, 52, x0 + 30, 52);
+  hin('Buchse', 14, 92, x0 + 30, 101);
+  notiz(s, 548, 202, 'Welle', { 'font-size': 21 });
   return s;
 }
 

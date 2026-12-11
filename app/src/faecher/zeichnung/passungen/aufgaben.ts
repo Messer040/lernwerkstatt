@@ -800,8 +800,8 @@ const a21 = task<{ L: number; tL: number; a: number; ta: number }>({
   draw: (p) => B.masskette(`${p.a} ${sg(p.ta, 1)}/0`, 'x = ?', `${p.L} ±${fmt(p.tL, 1)}`),
   text: (p) => `Ein Bauteil ist ${p.L} ±${fmt(p.tL, 1)} lang. Der Absatz links ist ${p.a} ${sg(p.ta, 1)}/0. x ist der Rest (nicht bemasst).`,
   asks: (p) => [
-    mm('a) Kleinstmass von x', p.L - p.tL - (p.a + p.ta), 2),
-    mm('b) Grösstmass von x', p.L + p.tL - p.a, 2),
+    mm('a) Mindestmass von x', p.L - p.tL - (p.a + p.ta), 2),
+    mm('b) Höchstmass von x', p.L + p.tL - p.a, 2),
     mm('c) Toleranz von x', 2 * p.tL + p.ta, 2),
   ],
   fehler: (p) => [
@@ -969,7 +969,7 @@ export const tolFaktor = (D1: number, D2: number) => { const D = Math.sqrt(D1 * 
 const a26 = task<{ b: number; g: number }>({
   id: 'pa26', karte: 'iso', stufe: 3, familie: 'rechnen', title: 'Grundtoleranz rechnen: IT = k · i', src: 'NA S. 103–105',
   gen: () => ({ b: Math.floor(Math.random() * IT_BER.length), g: pick([6, 7, 8, 9]) }),
-  draw: () => B.tabelle('Koeffizient k (Grundtoleranz IT = k · i)', [['Grad', 'IT5', 'IT6', 'IT7', 'IT8', 'IT9', 'IT10', 'IT11'], ['k', ...[5, 6, 7, 8, 9, 10, 11].map((g) => String(K_IT[g]))]], [70, 76, 76, 76, 76, 76, 76, 76]),
+  draw: () => B.tabelle('Koeffizient k (Grundtoleranz IT = k · i)', [['Grad', 'k', 'Grad', 'k'], ...[5, 6, 7, 8].map((g) => [`IT${g}`, String(K_IT[g]), g + 4 <= 11 ? `IT${g + 4}` : '', g + 4 <= 11 ? String(K_IT[g + 4]) : ''])], [110, 90, 110, 90]),
   text: (p) => { const [D1, D2] = IT_BER[p.b]; return `Ein Nennmass liegt im Bereich über ${D1} bis ${D2} mm. Berechnen Sie die Grundtoleranz IT${p.g}. Toleranzfaktor: i = 0,45 · ∛D + 0,001 · D (i in µm, D in mm). D ist das geometrische Mittel des Bereichs: D = √(${Z('D', '1')} · ${Z('D', '2')}).`; },
   asks: (p) => {
     const [D1, D2] = IT_BER[p.b], { D, i } = tolFaktor(D1, D2), k = K_IT[p.g];
@@ -1262,4 +1262,7 @@ const a32 = task<O & { n: number; m: number }>({
   },
 });
 
-export const AUFGABEN: Task[] = [a1, a2, a3, a4, a5, a22, a23, a6, a7, a31, a8, a9, a10, a32, a26, a11, a12, a13, a29, a14, a15, a16, a17, a24, a25, a30, a18, a27, a28, a19, a20, a21];
+/** Negative Zahlen im Lösungsweg mit echtem Minuszeichen (−5 µm statt -5 µm). */
+const minus = (t: Task): Task => (t.loesung ? { ...t, loesung: (p) => t.loesung!(p).map((z) => z.replace(/(^|[\s(=])-(?=\d)/g, '$1−')) } : t);
+
+export const AUFGABEN: Task[] = [a1, a2, a3, a4, a5, a22, a23, a6, a7, a31, a8, a9, a10, a32, a26, a11, a12, a13, a29, a14, a15, a16, a17, a24, a25, a30, a18, a27, a28, a19, a20, a21].map(minus);
