@@ -33,7 +33,7 @@ export const lagerarten: Kapitel = {
     { name: 'Nachsetzzeichen', f: 'Z / 2Z Deckscheibe · RS / 2RS Dichtscheibe · K kegelige Bohrung · P2 höchste Genauigkeit', g: '2RS: beidseitig abgedichtet, Fettfüllung für die Lebensdauer' },
     { name: 'Wärmedehnung der Welle', f: 'Δl = α · l · ΔT', g: 'Stahl α = 0,000012 1/K: 1 m und 100 K geben 1,2 mm. Darum ein Festlager und ein Loslager' },
     { name: 'Einbau', f: 'Einpresskraft nie über die Wälzkörper', g: 'Hülse am Ring mit der festen Passung. Grosse Lager im Ölbad auf 80–100 °C erwärmen' },
-    { name: 'Gehäusebohrung (NA S. 288)', f: 'Punktlast Aussenring: H7 · Umfangslast: M7 → N7 → P7', g: 'Unbestimmte Lastrichtung, normale Last (Elektromotoren, Pumpen): K7' },
+    { name: 'Gehäusebohrung (NA S. 288)', f: 'Punktlast Aussenring: H7 · Umfangslast: M7 → N7 → P7', g: 'Unbestimmte Lastrichtung, grosse und normale Last (Elektromotoren, Pumpen): K7' },
     { name: 'Schmierstoff-Bezeichnung', f: 'Öl: CLP 220 · Fett: K3N −20', g: 'C Umlauföl, L Korrosion/Alterung, P Verschleissschutz, Zahl = ISO VG. K Wälz-/Gleitlager, 3 NLGI-Klasse, N +140 °C, −20 °C unten' },
   ],
   karten: [

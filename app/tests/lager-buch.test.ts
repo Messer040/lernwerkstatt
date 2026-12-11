@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { findeKapitel } from '../src/faecher';
 import { OBEN, P_ZUL, bohrungD, werkstoffFuer } from '../src/faecher/maschinen/lagerarten/aufgaben-abgleich';
 import type { ChoiceAsk, NumAsk } from '../src/core/types';
+import { KRAFT } from '../src/faecher/maschinen/lagerarten/bilder';
 
 const kap = findeKapitel('maschinen', 'lagerarten')!;
 const erstLauf = (id: string) => {
@@ -48,6 +49,12 @@ describe('Lager: Tabellenbuch', () => {
     expect(bohrungD(8)).toBe(40);
     expect([0, 1, 2, 3].map(bohrungD)).toEqual([10, 12, 15, 17]);
     expect(bohrungD(20)).toBe(100);
+  });
+  it('S. 280 Eignung: Schrägkugellager radial und axial gut (gleich gross), Kegelrollenlager beide sehr gut, Zylinderrollen- und Nadellager axial nicht', () => {
+    expect(KRAFT.schraeg.r).toBe(KRAFT.schraeg.a);
+    expect([KRAFT.kegel.r, KRAFT.kegel.a]).toEqual([3, 3]);
+    expect([KRAFT.zylinder.a, KRAFT.nadel.a, KRAFT.axialrille.r]).toEqual([0, 0, 0]);
+    expect(KRAFT.axialpendel.a).toBeGreaterThan(KRAFT.axialpendel.r);
   });
   it('S. 282 Schmierfett: N = +140 °C, R = +180 °C', () => {
     expect(OBEN.N).toBe(140);

@@ -27,7 +27,7 @@ export const KRAFT: Record<Typ, { r: 0 | 1 | 2 | 3; a: 0 | 1 | 2 | 3; beide: boo
   zylinder: { r: 3, a: 0, beide: false },
   nadel: { r: 3, a: 0, beide: false },
   kegel: { r: 3, a: 3, beide: false },
-  schraeg: { r: 2, a: 3, beide: false },
+  schraeg: { r: 2, a: 2, beide: false }, // TB S. 280: radial gut, axial gut
   pendelrolle: { r: 3, a: 2, beide: true },
   axialrille: { r: 0, a: 2, beide: false },
   axialpendel: { r: 1, a: 3, beide: false },

@@ -101,17 +101,25 @@ export const bohrungD = (k: number) => (k <= 3 ? [10, 12, 15, 17][k] : k * 5);
 
 // ============================================================ Nachsetzzeichen
 const NACH: Record<string, string> = {
-  '2RS': 'Dichtscheibe auf beiden Seiten',
-  RS: 'Dichtscheibe auf einer Seite',
-  '2Z': 'Deckscheibe auf beiden Seiten',
-  Z: 'Deckscheibe auf einer Seite',
+  '2RS': 'Lager mit Dichtscheibe auf beiden Seiten',
+  RS: 'Lager mit Dichtscheibe auf einer Seite',
+  '2Z': 'Lager mit Deckscheibe auf zwei Seiten',
+  Z: 'Lager mit Deckscheibe auf einer Seite',
   K: 'Lager mit kegeliger Bohrung',
-  P2: 'Höchste Mass- und Laufgenauigkeit',
-  E: 'Verstärkte Ausführung des Lagers',
+  P2: 'Höchste Mass-, Form- und Laufgenauigkeit',
+  E: 'Verstärkte Ausführung',
+};
+/** Teil b) von la65: gefragte Eigenschaft → Nachsetzzeichen. */
+const B_ZIEL = ['2RS', 'RS', 'K', 'P2'];
+const B_FRAGE: Record<string, string> = {
+  '2RS': 'ist auf beiden Seiten abgedichtet und ab Werk für die ganze Lebensdauer mit Fett gefüllt',
+  RS: 'ist nur auf einer Seite mit einer Dichtscheibe abgedichtet',
+  K: 'hat eine kegelige Bohrung für eine Spannhülse',
+  P2: 'hat die höchste Mass-, Form- und Laufgenauigkeit',
 };
 const NACH_NAH: Record<string, string[]> = {
   '2RS': ['RS', '2Z', 'Z'], RS: ['2RS', 'Z', '2Z'], '2Z': ['Z', '2RS', 'RS'], Z: ['2Z', 'RS', '2RS'],
-  K: ['E', 'P2', 'Z'], P2: ['E', 'K', '2Z'],
+  K: ['E', 'P2', 'Z'], P2: ['2RS', 'K', '2Z'],
 };
 
 // ============================================================ Gleitlagerwerkstoffe (FK S. 451, Tabelle 1)
@@ -152,7 +160,7 @@ function oel(): Schmier {
 function fett(): Schmier {
   const si = Math.random() < 0.35;
   const nlgi = pick([1, 2, 3]);
-  const ob = si ? pick(['P', 'R']) : pick(['E', 'G', 'K', 'N']);
+  const ob = si ? pick(['P', 'R']) : pick(['E', 'G', 'N']); // nicht K: sonst zweimal «K» im Zeichen
   const un = pick([-10, -20, -30]);
   const teile: Teil[] = [{ z: 'K', bed: BED.K }];
   if (si) teile.push({ z: 'SI', bed: BED.SI });
@@ -166,7 +174,7 @@ const GEH: [string, 'punkt' | 'umfang' | 'unbestimmt', string, string][] = [
   ['Ein Laufrad mit Kugellagern dreht auf einer stillstehenden Achse. Die Last ist normal.', 'umfang', 'N7', 'Der Aussenring dreht mit dem Rad gegenüber der Last: Umfangslast. Er braucht einen festen Sitz (Radnaben mit Kugellager).'],
   ['Eine Radnabe mit Rollenlagern hat ein dünnwandiges Gehäuse und grosse Stossbelastungen.', 'umfang', 'P7', 'Umfangslast für den Aussenring, dazu grosse Stösse in dünner Wand: der festeste Sitz der Tabelle.'],
   ['Eine Seilrolle dreht auf einer festen Achse. Die Belastung ist klein und wechselt.', 'umfang', 'M7', 'Der Aussenring dreht mit der Rolle: Umfangslast, aber nur kleine Belastung. Darum ein leichterer fester Sitz.'],
-  ['Eine Pumpe mit Elektromotor läuft mit Unwucht. Die Lastrichtung ist unbestimmt, die Belastung normal.', 'unbestimmt', 'K7', 'Unbestimmte Lastrichtung bei normaler Belastung (Elektromotoren, Pumpen). Der Aussenring ist in der Regel nicht verschiebbar.'],
+  ['Eine Pumpe mit Elektromotor läuft mit Unwucht. Die Lastrichtung ist unbestimmt, die Belastung gross.', 'unbestimmt', 'K7', 'Unbestimmte Lastrichtung bei grosser und normaler Belastung (Elektromotoren, Pumpen). Der Aussenring ist in der Regel nicht verschiebbar. Bei normaler und kleiner Belastung wäre es JS7.'],
 ];
 const LAST_NAME = { punkt: 'Punktlast', umfang: 'Umfangslast', unbestimmt: 'Unbestimmte Lastrichtung' };
 
@@ -215,7 +223,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
         pendelrolle: 'Zwei Tonnen, Laufbahn im Aussenring kugelig',
         schraeg: 'Kugel, Schulter nur auf einer Seite der Rille',
       };
-      const last = ['Radial und axial, axial nur in eine Richtung', 'Vor allem axial, radial nur wenig', 'Vor allem radial, axial in beide Richtungen', 'Nur radial, axial gar nicht'];
+      const last = ['Radial und axial, axial nur einseitig', 'Vor allem axial, radial nur sehr wenig', 'Vor allem radial, axial beidseitig', 'Nur radial, axial überhaupt nicht'];
       const li = p.t === 'axialpendel' ? 1 : p.t === 'pendelrolle' ? 2 : 0;
       return [
         wahl('a) Lager', p.o[0], B.NAME[p.t], vier.filter((x) => x !== p.t).map((x) => [B.NAME[x], nahWhy(x)] as [string, string])),
@@ -274,8 +282,8 @@ export const AUFGABEN_ABGLEICH: Task[] = [
         ]),
         wahl('c) Aussenring', p.o[2], p.aussen === 'deckel' ? deckel : gring, [
           [p.aussen === 'deckel' ? gring : deckel, p.aussen === 'deckel' ? 'In der Bohrung ist kein Sicherungsring. Der Ansatz des Deckels drückt auf den Aussenring.' : 'Der Deckel hat hier Spiel. Ein Sicherungsring in der Gehäusebohrung hält den Aussenring.'],
-          ['Nicht gesichert, er hat Spiel', 'Das gilt für das Loslager. Beim Festlager liegt der Aussenring auf beiden Seiten an.'],
-          ['Nur über die Kugeln vom Innenring', 'Die Kugeln übertragen die Kraft, aber der Ring muss im Gehäuse selbst gehalten sein.'],
+          ['Nicht gesichert, er hat axial Spiel', 'Das gilt für das Loslager. Beim Festlager liegt der Aussenring auf beiden Seiten an.'],
+          ['Nur über die Kugeln vom Innenring aus', 'Die Kugeln übertragen die Kraft, aber der Ring muss im Gehäuse selbst gehalten sein.'],
         ]),
         wahl('d) Loslager aussen', p.o[3], 'Verschiebbar, mit Spiel zu beiden Seiten', [
           ['Zwischen Schulter und Deckel verspannt', 'Dann wäre es ein zweites Festlager. Die Welle könnte sich bei Wärme nicht dehnen.'],
@@ -293,6 +301,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
         `c) Aussenring: innen an der Gehäuseschulter, aussen ${p.aussen === 'deckel' ? 'mit dem Deckel verspannt (Zentrieransatz)' : 'mit dem Sicherungsring in der Gehäusebohrung'}.`,
         'd) Loslager: Innenring am Wellenbund und mit Sicherungsring. Der Aussenring hat Spiel und kann bei Wärmedehnung verschieben. Es nimmt nur radiale Kräfte auf.',
         'Aus der Prüfung: Es fehlte, wie der Aussenring gehalten ist (Deckel bzw. Dichtungsflansch verspannt). Immer beide Ringe beschreiben.',
+        'Achtung: Ein Zylinderrollenlager ohne Borde an einem Ring (z. B. NU) oder ein Nadellager gleicht die Verschiebung im Lager selbst aus (Fachkunde S. 453). Dann sind als Loslager beide Ringe axial gehalten, wie links in der Prüfung (Aussenring mit dem Dichtungsflansch verspannt).',
       ];
     },
     loesungsbild: (p) => N.lagerung({ fest: p.fest, innen: p.innen, aussen: p.aussen, marken: 'namen', loesung: true }),
@@ -312,7 +321,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
         aussenFrei: 'Aussenring des Festlagers nur einseitig gestützt',
       };
       const W: Record<N.Fehl, string> = {
-        ok: 'Schau genau: Ein Ring liegt nicht auf beiden Seiten an, wo er sollte, oder kein Ring hat Spiel.',
+        ok: 'Hier stimmt alles: Am Festlager liegen beide Ringe auf beiden Seiten an, am Loslager hat der Aussenring Spiel.',
         zweiFest: 'Bei A und B liegt der Aussenring an Schulter und Deckel an. Keines kann verschieben.',
         ohneMutter: 'Am Festlager fehlt aussen auf der Welle die Mutter oder der Sicherungsring.',
         aussenFrei: 'Am Festlager hat der Aussenring aussen Spiel. Weder Deckel noch Sicherungsring liegen an.',
@@ -384,7 +393,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
         'Formel ohne Zahlen: d = Kennzahl · 5 (ab 04)',
         `a) «${ART_ZEICHEN[art]}» = ${ART_NAME[art]}.`,
         k <= 3 ? `b) Kennzahl 0${k}: Tabellenwert d = ${bohrungD(k)} mm.` : `b) ${eq(`d = ${k} · 5 = ${bohrungD(k)} mm`)}`,
-        `Aufbau: ${kz} = Lagerart, Massreihe (Breiten- und Durchmesserreihe), Bohrungskennzahl ${String(k).padStart(2, '0')}. Der Buchstabe B am Schluss (Schrägkugellager) ist ein Nachsetzzeichen.`,
+        `Aufbau: ${kz} = Lagerart, Massreihe (Breiten- und Durchmesserreihe), Bohrungskennzahl ${String(k).padStart(2, '0')}.${kz.endsWith('B') ? ' Der Buchstabe B am Schluss ist ein Nachsetzzeichen.' : ''}`,
       ];
     },
   }),
@@ -392,19 +401,19 @@ export const AUFGABEN_ABGLEICH: Task[] = [
   task({
     id: 'la65', karte: 'waelz', stufe: 1, familie: 'begruenden', src: `${TB('273')}, ${FK('455')}`,
     title: 'Nachsetzzeichen: 2RS, 2Z, K, P2',
-    gen: () => ({ z: pick(Object.keys(NACH_NAH)), basis: pick(['6206', '6305', '6008']), ...oo() }),
+    gen: () => {
+      const z = pick(Object.keys(NACH_NAH));
+      // b) fragt nach einem anderen Zeichen als a), sonst verrät die Frage b) die Antwort a)
+      return { z, basis: pick(['6206', '6305', '6008']), b: pick(B_ZIEL.filter((x) => x !== z)), ...oo() };
+    },
     draw: (p) => N.lagerKennung(`${p.basis}-${p.z}`),
-    text: (p) => `Auf einem Rillenkugellager steht «${p.basis}-${p.z}». a) Was bedeutet das Nachsetzzeichen ${p.z}? b) Welches dieser Lager ist ab Werk für die ganze Lebensdauer geschmiert?`,
+    text: (p) => `Auf einem Rillenkugellager steht «${p.basis}-${p.z}». a) Was bedeutet das Nachsetzzeichen ${p.z}? b) Welches Lager ${B_FRAGE[p.b]}?`,
     asks: (p) => [
       wahl(`a) ${p.z}`, p.o[0], NACH[p.z], NACH_NAH[p.z].map((x) => [NACH[x], `Das wäre «${x}».`] as [string, string])),
-      wahl('b) lebensdauergeschmiert', p.o[1], `${p.basis}-2RS`, [
-        [p.basis, 'Ohne Nachsetzzeichen ist das Lager offen. Es wird beim Einbau geschmiert.'],
-        [`${p.basis}-K`, 'K heisst kegelige Bohrung. Das sagt nichts über die Schmierung.'],
-        [`${p.basis}-P2`, 'P2 heisst höchste Genauigkeit. Das sagt nichts über die Schmierung.'],
-      ]),
+      wahl('b) Lager', p.o[1], `${p.basis}-${p.b}`, B_ZIEL.filter((x) => x !== p.b).map((x) => [`${p.basis}-${x}`, `${x} heisst: ${NACH[x]}.`] as [string, string])),
     ],
     tipps: () => ['Z = Deckscheibe (Blech), RS = Dichtscheibe (Gummi). Die 2 davor heisst: auf beiden Seiten.', 'K = kegelige Bohrung, P2 = höchste Genauigkeit.', 'Lager mit Dichtscheiben bekommen vom Hersteller eine Fettfüllung für die ganze Lebensdauer.'],
-    loesung: (p) => [`a) ${p.z}: ${NACH[p.z]}.`, `b) ${p.basis}-2RS: Dichtscheiben auf beiden Seiten. Der Hersteller füllt es mit Fett für die ganze Lebensdauer. Es ist wartungsfrei.`, 'Übersicht: Z / 2Z Deckscheibe, RS / 2RS Dichtscheibe, K kegelige Bohrung, E verstärkte Ausführung, P2 höchste Genauigkeit.'],
+    loesung: (p) => [`a) ${p.z}: ${NACH[p.z]}.`, `b) ${p.basis}-${p.b}: ${NACH[p.b]}.`, 'Lager mit Dichtscheiben auf beiden Seiten (2RS) füllt der Hersteller mit Fett für die ganze Lebensdauer (Fachkunde S. 455).', 'Übersicht: Z / 2Z Deckscheibe, RS / 2RS Dichtscheibe, K kegelige Bohrung, E verstärkte Ausführung, P2 höchste Genauigkeit.'],
   }),
   // ------------------------------------------------------------ 9 Gleitlager: Flächenpressung und Werkstoff (FK S. 451 Beispiel)
   task({
@@ -570,7 +579,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
       const r = p.links === 'innen' ? '1' : '2', f = r === '1' ? '2' : '1';
       return [
         wahl('a) richtig', p.o[0], `Bild ${r}`, [[`Bild ${f}`, `In Bild ${f} drückt die Hülse auf den Aussenring. Die Kraft geht durch die Kugeln.`], ['Beide sind richtig', 'Die Kraft darf nie über die Wälzkörper gehen.']]),
-        wahl('b) falsches Bild', p.o[1], 'Die Kugeln drücken Dellen in die Laufbahnen', [
+        wahl('b) falsches Bild', p.o[1], 'Die Kugeln drücken Dellen in die Laufbahn ein', [
           ['Die Hülse ist zu kurz: das Lager sitzt schief', 'Die Länge der Hülse ist nicht das Problem.'],
           ['Der Aussenring dehnt sich und sitzt dann lose', 'Der Aussenring wird nicht gedehnt. Die Kugeln werden in die Laufbahn gedrückt.'],
           ['Nichts, das Lager ist ja aus gehärtetem Stahl', 'Gerade gehärtete Laufbahnen bekommen bei Schlag und Druck über die Kugeln Eindrücke.'],
@@ -620,13 +629,16 @@ export const AUFGABEN_ABGLEICH: Task[] = [
       return [
         wahl('a) Name', p.o[0], NAME[p.a], [
           [NAME[andere as N.Kombi], p.a === 'nadelSchraeg' ? 'Hier gibt es keine senkrechte Linie und keinen L-förmigen Umriss.' : 'Hier gibt es keine schräge Linie.'],
-          ['Nadellager, Nadelkranz, zweireihig', 'Zwei Reihen Nadeln hätten zwei kurze Striche auf einer waagrechten Linie.'],
-          ['Schrägkugellager, zweireihig', 'Das wäre ein flaches V aus zwei schrägen Linien.'],
+          ...(p.a === 'nadelSchraeg'
+            ? [['Kombiniertes Radial-Nadellager mit Rillenkugellager', 'Ein Rillenkugellager hätte eine waagrechte Linie. Hier ist die zweite Linie schräg.'],
+              ['Kombiniertes Radial-Nadellager mit Pendelkugellager', 'Ein Pendellager hätte eine gebogene Linie. Hier ist sie gerade.']]
+            : [['Kombiniertes Axial-Kugellager mit Zylinderrollenlager', 'Der flache, breite Teil mit der Linie oben ist ein Nadellager.'],
+              ['Kombiniertes Axial-Pendelrollenlager mit Radial-Nadellager', 'Ein Pendellager hätte eine gebogene Linie. Hier ist die senkrechte Linie gerade.']]) as [string, string][],
         ]),
         wahl('b) axial', p.o[1], teil, [
           [p.a === 'nadelSchraeg' ? 'Der Teil mit der senkrechten langen Linie' : 'Der Teil mit der schrägen langen Linie', 'Diese Linie gibt es in diesem Sinnbild nicht.'],
           ['Der Teil mit der waagrechten langen Linie', 'Waagrecht = Achse des Wälzelements parallel zur Welle: Radiallager (hier das Nadellager).'],
-          ['Das Quadrat mit dem freistehenden Kreuz', 'Das ist die vereinfachte Darstellung eines Wälzlagers allgemein.'],
+          ['Das Quadrat mit dem Kreuz', 'Ein Quadrat mit freistehendem Kreuz ist die vereinfachte Darstellung eines Wälzlagers allgemein.'],
         ]),
       ];
     },

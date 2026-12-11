@@ -63,7 +63,9 @@ export function lagerung(o: LagerungOpt): S {
   ];
   // Welle (Ansicht, nicht geschnitten): Gewindezapfen aussen, Lagersitz, Bund zwischen den Lagern
   const welle: number[][] = [[64, Y(0)], [64, Y(RG)], [134, Y(RG)], [134, Y(RW)], [206, Y(RW)], [206, Y(RB)], [434, Y(RB)], [434, Y(RW)], [506, Y(RW)], [506, Y(RG)], [576, Y(RG)], [576, Y(0)]];
-  poly(s, welle, C.STAHL, { 'stroke-width': 2 });
+  // Nur die obere Hälfte: an der Achse keine Körperkante, dort liegt die Mittellinie
+  poly(s, welle, C.STAHL, { stroke: 'none' });
+  s.append(el('polyline', { points: welle.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '), fill: 'none', stroke: RAND, 'stroke-width': 2 }));
   // Gehäuse mit Bohrung RH und Schultern RS (Kontakt beim Festlager, mit Spiel beim Loslager)
   const bohrung: number[][] = [];
   for (const sd of [seiten[1], seiten[0]]) {
@@ -128,7 +130,8 @@ export function montage(oben: 'innen' | 'aussen'): S {
   [oben, oben === 'innen' ? 'aussen' : 'innen'].forEach((art, i) => {
     const vorher = s.childNodes.length;
     // Welle
-    poly(s, [[180, Y(0)], [180, Y(50)], [312, Y(50)], [312, Y(0)]], C.STAHL, { 'stroke-width': 1.4 });
+    poly(s, [[180, Y(0)], [180, Y(50)], [312, Y(50)], [312, Y(0)]], C.STAHL, { stroke: 'none' });
+    s.append(el('polyline', { points: `180,${Y(0)} 180,${Y(50)} 312,${Y(50)} 312,${Y(0)}`, fill: 'none', stroke: RAND, 'stroke-width': 1.4 }));
     // Lager, erst teilweise auf der Welle
     const x1 = 148, x2 = 204;
     rechteck(s, x1, x2, Y(50), Y(70), H2, { 'stroke-width': 0.9 });
@@ -169,7 +172,7 @@ export function zapfen(o: { d: string; l: string; f: string; n?: string; flaeche
   mittellinie(s, 70, cy, x2 + 60, cy);
   if (o.l) massH(s, x1, x2, 40, o.l, cy - r - 46);
   massV(s, cy - r, cy + r, x2 + 64, o.d, x2 + 20);
-  kraft(s, (x1 + x2) / 2, 60, (x1 + x2) / 2, cy - 10, o.f, (x1 + x2) / 2 + 12, 90, { 'font-size': 21 });
+  kraft(s, (x1 + x2) / 2, 56, (x1 + x2) / 2, cy - 10, o.f, (x1 + x2) / 2 + 12, 69, { 'font-size': 21 }); // Beschriftung über dem Lagerbock, nicht auf der Schraffur
   if (o.n) {
     s.append(el('path', { d: `M130,${cy + r + 34} A40,14 0 1 0 170,${cy + r + 34}`, fill: 'none', stroke: C.V, 'stroke-width': 2.4, 'marker-end': ref(s, 'V') }));
     txt(s, 196, cy + r + 52, o.n, { fill: C.V, 'font-size': 20, 'font-weight': 600 });

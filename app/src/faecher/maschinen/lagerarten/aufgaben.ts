@@ -357,9 +357,9 @@ export const AUFGABEN: Task[] = [
     asks: (p) => [
       wahl('a) Festlager', p.o[0], 'B', [['A', 'Bei A hat der Aussenring links und rechts Luft. Er kann verschieben.'], ['Beide', 'Zwei Festlager würden die Welle bei Wärme verspannen.']]),
       wahl('b) Loslager', p.o[1], 'Der Aussenring hat seitlich Luft', [
-        ['Der Innenring hat seitlich Luft', 'Der Innenring sitzt fest an Absatz und Sicherungsring.'],
-        ['Das Lager hat weniger Kugeln', 'Beide Lager sind gleich gebaut. Es kommt auf den Einbau an.'],
-        ['Das Lager ist grösser', 'Die Grösse sagt nichts über Fest oder Los.'],
+        ['Der Innenring hat seitlich Luft', 'Der Innenring sitzt fest an Wellenbund und Sicherungsring.'],
+        ['Der Deckel liegt am Aussenring an', 'Das ist das Zeichen für das Festlager: Der Aussenring ist zwischen Schulter und Deckel verspannt.'],
+        ['Die Nutmutter hält den Innenring', 'Die Nutmutter sitzt beim Festlager B. Beim Loslager hält ein Sicherungsring den Innenring.'],
       ]),
     ],
     tipps: () => ['Schau auf den Aussenring: Ist er links und rechts festgeklemmt?', 'Bei B klemmen Gehäuseschulter und Deckel den Aussenring.', 'Bei A hat der Aussenring Luft.'],
