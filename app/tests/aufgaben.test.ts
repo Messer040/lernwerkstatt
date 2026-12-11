@@ -1,7 +1,7 @@
 // Prüft jede Aufgabe aller Fächer mit vielen Zufallswerten.
 import { describe, expect, it } from 'vitest';
 import { FAECHER } from '../src/faecher';
-import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, TOL } from '../src/core/pruefen';
+import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, tolVon } from '../src/core/pruefen';
 import { leereZeile, pruefeRahmen, pruefeSetzen, z } from '../src/core/gps';
 import { fmt } from '../src/core/zahl';
 import { aufgabenKarte } from '../src/core/ui/aufgabe';
@@ -83,7 +83,7 @@ for (const fach of FAECHER) {
               expect(a, `${t.id}: Fehler zeigt auf Teilfrage ${fe.ask}`).toBeDefined();
               if (!a || isChoice(a) || isRahmen(a) || isSetzen(a)) continue;
               // Fehlwert darf nicht mit der richtigen Antwort zusammenfallen
-              expect(Math.abs(fe.v - a.v) > Math.abs(a.v) * (a.tol ?? TOL), `${t.id}: Fehlwert ${fe.v} ≈ richtig ${a.v}`).toBe(true);
+              expect(Math.abs(fe.v - a.v) > Math.abs(a.v) * tolVon(a), `${t.id}: Fehlwert ${fe.v} ≈ richtig ${a.v}`).toBe(true);
               const u = pruefeZahl(String(fe.v), a, [fe]);
               expect(u.ok).toBe(false);
               expect(u.msg).toBe(fe.msg);

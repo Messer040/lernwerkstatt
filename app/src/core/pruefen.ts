@@ -1,8 +1,28 @@
 // Antworten prüfen und passende Rückmeldung finden.
-import type { Ask, ChoiceAsk, Fehler, NumAsk, RahmenAsk, SetzenAsk } from './types';
+import type { Ask, ChoiceAsk, Fehler, NumAsk, RahmenAsk, SetzenAsk, Task } from './types';
 import { parseZahl } from './zahl';
 
 export const TOL = 0.015;
+/** Relative Toleranz für exakte Antworten: fängt nur Rundungsrauschen der Gleitkommazahl ab. */
+export const TOL_EXAKT = 1e-9;
+
+/** Wirksame relative Toleranz einer Zahlenantwort. */
+export const tolVon = (a: NumAsk): number => (a.exakt ? TOL_EXAKT : a.tol ?? TOL);
+
+/** Zahlenantwort, die nur genau gilt (Anzahl, Umwandlung, Koordinate …). Musterlösung ohne Nachkommastellen, falls ganzzahlig. */
+export const exaktNum = (a: NumAsk): NumAsk => ({ ...a, exakt: true, ...(Number.isInteger(a.v) && a.d === undefined ? { d: 0 } : {}) });
+
+const istNum = (a: Ask): a is NumAsk => a.kind === undefined || a.kind === 'num';
+
+/**
+ * Alle ganzzahligen Zahlenantworten einer Aufgabe exakt prüfen (Teilfragen mit eigener tol bleiben).
+ * Nur für Aufgaben, deren ganze Zahlen immer genau gemeint sind (Zählen, Umwandeln, Kürzen).
+ * Mit nur = [0, 2] nur diese Teilfragen.
+ */
+export const exaktGanz = <P>(t: Task<P>, nur?: number[]): Task<P> => ({
+  ...t,
+  asks: (p) => t.asks(p).map((a, i) => (istNum(a) && a.tol === undefined && Number.isInteger(a.v) && (!nur || nur.includes(i)) ? exaktNum(a) : a)),
+});
 
 export type Urteil =
   | { ok: true; msg?: string }
@@ -20,7 +40,7 @@ export function pruefeZahl(eingabe: string, a: NumAsk, fehler: Fehler[] = []): U
   const x = parseZahl(eingabe);
   if (eingabe.trim() === '') return { ok: false, leer: true, msg: 'Noch keine Zahl eingegeben.' };
   if (isNaN(x)) return { ok: false, msg: 'Das ist keine Zahl. Beispiel: 12,5' };
-  const tol = a.tol ?? TOL;
+  const tol = tolVon(a);
   if (nah(x, a.v, tol)) return { ok: true };
   const f = fehler.find((e) => nah(x, e.v, tol));
   if (f) return { ok: false, msg: f.msg };
@@ -38,3 +58,9 @@ export function pruefeAuswahl(i: number | null, a: ChoiceAsk): Urteil {
   if (i === a.a) return { ok: true };
   return { ok: false, msg: a.why?.[i] };
 }
+
+/** Nur die genannten Teilfragen exakt prüfen (Index in asks()), auch wenn sie eine eigene tol haben. */
+export const exaktBei = <P>(t: Task<P>, nur: number[]): Task<P> => ({
+  ...t,
+  asks: (p) => t.asks(p).map((a, i) => (istNum(a) && nur.includes(i) ? exaktNum(a) : a)),
+});

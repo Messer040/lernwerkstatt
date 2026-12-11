@@ -1,6 +1,7 @@
 // Aufgaben zum Kapitel «Grundrechnen» (Paket P21, 11.12.2026), nach Rechenbuch Metall S. 9–18. Eigene Zahlen, Worte und Bilder.
 // Prüfungsstil (QN): Formel ohne Zahlen, Werte einsetzen, Resultat doppelt unterstrichen.
 import { task, type Fehler, type Task } from '../../../core/types';
+import { exaktGanz } from '../../../core/pruefen';
 import { erst } from '../../../core/erst';
 import { C } from '../../../core/draw/svg';
 import { eq } from '../../../core/text';
@@ -924,9 +925,4 @@ const LISTE: Task[] = [
 ];
 
 /** Ganzzahlige Resultate (Zählen, Umwandeln, Kürzen) nur exakt annehmen: Standard-Toleranz 1,5 % liesse bei 2607 auch 2600 gelten. */
-const exaktGanz = (t: Task): Task => ({
-  ...t,
-  asks: (p) => t.asks(p).map((a) => ((a.kind === undefined || a.kind === 'num') && a.tol === undefined && Number.isInteger(a.v) && a.v !== 0 ? { ...a, tol: Math.min(0.015, 0.45 / Math.abs(a.v)) } : a)),
-});
-
-export const AUFGABEN: Task[] = LISTE.map(exaktGanz);
+export const AUFGABEN: Task[] = LISTE.map((t) => exaktGanz(t));

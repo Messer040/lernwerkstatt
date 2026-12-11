@@ -38,6 +38,8 @@ export interface NumAsk {
   v: number;
   /** relative Toleranz, Standard 0.015 */
   tol?: number;
+  /** true: nur der genaue Wert gilt (Anzahl, Zähnezahl, Koordinate aus Bemassung, Umwandlung, Kürzen, Normwert). Überschreibt tol. */
+  exakt?: boolean;
   /** Nachkommastellen der Musterlösung (z. B. 3 für 30,021 mm). Ohne Angabe: je nach Grösse 0 bis 2. */
   d?: number;
   /** true: negative Lösung ist erlaubt (z. B. unteres Abmass −0,04) */

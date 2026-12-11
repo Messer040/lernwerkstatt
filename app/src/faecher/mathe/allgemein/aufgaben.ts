@@ -27,7 +27,7 @@ const E = (l: string, r: string, vor = '') => `${vor ? `${vor} ` : ''}${zeileHtm
 const w = (v: number, e: string, d = 3) => `${fmt(v, d)}${NB}${e}`;
 const num = (k: string, unit: string, v: number, d: number, o: Partial<NumAsk> = {}): NumAsk => ({ k, unit, v, d, ...o });
 /** Ganze Zahl, genau. */
-const ganz = (k: string, unit: string, v: number, o: Partial<NumAsk> = {}): NumAsk => ({ k, unit, v, d: 0, tol: 1e-4, ...o });
+const ganz = (k: string, unit: string, v: number, o: Partial<NumAsk> = {}): NumAsk => ({ k, unit, v, d: 0, exakt: true, ...o });
 /** Dezimalzahl mit absoluter Toleranz. */
 const genau = (k: string, unit: string, v: number, d: number, abs: number): NumAsk => ({ k, unit, v, d, tol: abs / Math.abs(v) });
 /** Zweistellig: 7 → «07». */
