@@ -16,7 +16,7 @@ export const druckHydraulik: Kapitel = {
     { name: 'Schweredruck', f: eq(`${v('p_e')} = g · ρ · ${l('h')}`), g: 'ρ in kg/m³, h = Flüssigkeitstiefe in m, g = 9,81 m/s². Ergebnis in Pa' },
     { name: 'Auftriebskraft', f: eq(`${f('F_A')} = g · ρ · V`), g: 'ρ = Dichte der Flüssigkeit, V = Eintauchvolumen' },
     { name: 'Wirksame Kolbenkraft', f: eq(`${f('F')} = ${v('p_e')} · A · η`), g: 'Ausfahren: A = π · D² : 4. Einfahren: A = π · (D² − d²) : 4. p_e in N/mm², A in mm²' },
-    { name: 'Hydraulische Presse: Kräfte', f: eq(`${f('F_1')} : ${f('F_2')} = A_1 : A_2`), g: 'gleicher Druck p_e unter beiden Kolben. Mit Durchmessern: d_1² : d_2²' },
+    { name: 'Hydraulische Presse: Kräfte', f: eq(`${f('F_1')} : ${f('F_2')} = A_1 : A_2`), g: 'gleicher Druck p_e unter beiden Kolben. Mit Durchmessern: d_1² : d_2². Übersetzungsverhältnis i = F_1 : F_2 = A_1 : A_2 = s_2 : s_1' },
     { name: 'Hydraulische Presse: Wege', f: eq(`A_1 · ${l('s_1')} = A_2 · ${l('s_2')}`), g: 'gleiches Ölvolumen. Arbeit: F_1 · s_1 = F_2 · s_2' },
     { name: 'Druckübersetzer', f: eq(`${v('p_e2')} = ${v('p_e1')} · A_1 : A_2 · η`), g: 'A_1 = grosse Kolbenfläche (Luft), A_2 = kleine Kolbenfläche (Öl)' },
     { name: 'Volumenstrom', f: eq(`${v('Q')} = A · ${v('v')}`), g: '1 l/min = 1 dm³/min. Pumpe: Q = n · V' },

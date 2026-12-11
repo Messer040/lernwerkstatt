@@ -201,7 +201,7 @@ const LISTE: Task[] = [
         ['bei Gefäss 2 am grössten', 'In Gefäss 2 ist zwar mehr Wasser. Die schrägen Wände tragen aber einen Teil davon.'],
         ['bei Gefäss 3 am grössten', 'Die enge Öffnung ändert nichts. In p_e = g · ρ · h kommt keine Breite vor.'],
       ]),
-      p.w ? W('b) Statt Wasser füllt man Öl ein (ρ = 900 kg/m³), gleich hoch. Der Bodendruck wird', p.o[1], 'kleiner', [['grösser', 'Öl ist leichter als Wasser. ρ sinkt, also sinkt der Druck.'], ['nicht anders', 'Die Dichte ρ steht in der Formel p_e = g · ρ · h.']])
+      p.w ? W('b) Statt Wasser füllt man Maschinenöl ein (ρ = 910 kg/m³), gleich hoch. Der Bodendruck wird', p.o[1], 'kleiner', [['grösser', 'Öl ist leichter als Wasser. ρ sinkt, also sinkt der Druck.'], ['nicht anders', 'Die Dichte ρ steht in der Formel p_e = g · ρ · h.']])
         : W('b) Man füllt doppelt so hoch. Der Überdruck am Boden wird', p.o[1], 'doppelt so gross', [['viermal so gross', 'Die Höhe steht ohne Quadrat in der Formel p_e = g · ρ · h.'], ['nicht anders', 'Mehr Höhe heisst mehr Gewicht über jedem cm² Boden.']]),
       RF('c) «Die Kraft auf den Boden ist bei allen drei gleich gross.»', true, 'Doch: gleicher Druck mal gleiche Bodenfläche gibt die gleiche Kraft.'),
     ],
@@ -209,7 +209,7 @@ const LISTE: Task[] = [
     loesung: (p) => [
       `Formel: ${eq(`${v('p_e')} = g · ρ · ${l('h')}`)}. Die Form des Gefässes kommt nicht vor.`,
       'a) Höhe und Flüssigkeit sind gleich, also ist der Druck am Boden gleich.',
-      p.w ? 'b) ρ sinkt von 1000 auf 900 kg/m³. Der Druck sinkt auf 90 %.' : 'b) Doppelte Höhe gibt doppelten Überdruck.',
+      p.w ? 'b) ρ sinkt von 1000 auf 910 kg/m³ (Tabellenbuch). Der Druck sinkt auf 91 %.' : 'b) Doppelte Höhe gibt doppelten Überdruck.',
       `c) Richtig: ${eq(`${f('F')} = ${v('p_e')} · A`)}. Beides ist gleich. Den Rest des Gewichts tragen die schrägen Wände.`,
     ],
   }),
