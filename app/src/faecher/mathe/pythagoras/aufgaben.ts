@@ -215,19 +215,21 @@ const LISTE: Task[] = [
   }),
   task({
     id: 'py7', karte: 'satz', stufe: 2, familie: 'waswaere', title: 'Alles doppelt so lang?', src: 'Kreativ · Was wäre wenn',
-    gen: erst({ k: 2, o: ord(3, 3) }, () => ({ k: pick([2, 3]), o: ord(3, 3) })),
+    gen: erst({ k: 2, o: ord(3, 3), wahr: false }, () => ({ k: pick([2, 3]), o: ord(3, 3), wahr: pick([true, false]) })),
     draw: () => B.dreieck({ a: 4, b: 3, rot: 180, quadrate: ['a²', 'b²', 'c²'] }),
     text: (p) => `Das Bild zeigt die Quadrate über den drei Seiten. Jetzt werden beide Katheten ${p.k}-mal so lang gemacht.`,
     asks: (p) => [
       W('a) Die Hypotenuse c wird', p.o[0], `${p.k}-mal so lang`, [[`${p.k * p.k}-mal so lang`, 'So viel wächst das Quadrat c², nicht die Seite c.'], [`${fmt(Math.sqrt(p.k), 2)}-mal so lang`, 'Die Wurzel gilt für die ganze Summe der Quadrate. Der Faktor kommt ganz heraus.']]),
       W('b) Die Fläche c² wird', p.o[1], `${p.k * p.k}-mal so gross`, [[`${p.k}-mal so gross`, 'So viel wächst die Seite. Die Fläche wächst mit dem Quadrat.'], [`${2 * p.k * p.k}-mal so gross`, 'a² und b² wachsen beide gleich. Darum wächst auch ihre Summe nur mit diesem Faktor.']]),
-      RF(`c) «Wird nur eine Kathete ${p.k}-mal so lang, wird auch c ${p.k}-mal so lang.»`, false, 'Dann wächst nur eines der beiden Quadrate. c wächst weniger stark.'),
+      p.wahr
+        ? RF(`c) «Wird nur eine Kathete ${p.k}-mal so lang, wird c weniger als ${p.k}-mal so lang.»`, true, 'Doch: Es wächst nur eines der beiden Quadrate. Darum wächst c weniger stark.')
+        : RF(`c) «Wird nur eine Kathete ${p.k}-mal so lang, wird auch c ${p.k}-mal so lang.»`, false, 'Dann wächst nur eines der beiden Quadrate. c wächst weniger stark.'),
     ],
     tipps: () => ['Rechne mit 3, 4 und 5 ein Beispiel.', 'Das ist wie ein anderer Massstab: Alle Seiten wachsen gleich.', 'Flächen wachsen mit dem Quadrat des Faktors.'],
     loesung: (p) => [
       `a) Beispiel: aus 3 und 4 werden ${3 * p.k} und ${4 * p.k}. Dann ist c = √(${9 * p.k * p.k} + ${16 * p.k * p.k}) = ${5 * p.k} statt 5. Also <b>${p.k}-mal</b> so lang.`,
       `b) c² wird ${25 * p.k * p.k} statt 25. Das ist <b>${p.k * p.k}-mal</b> so gross.`,
-      `c) Falsch. Beispiel: ${3 * p.k} und 4 geben c = √(${9 * p.k * p.k} + 16) = ${fmt(hyp(3 * p.k, 4), 2)} und nicht ${5 * p.k}.`,
+      `c) ${p.wahr ? 'Richtig' : 'Falsch'}. Beispiel: ${3 * p.k} und 4 geben c = √(${9 * p.k * p.k} + 16) = ${fmt(hyp(3 * p.k, 4), 2)} und nicht ${5 * p.k}.`,
     ],
   }),
 
