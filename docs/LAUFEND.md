@@ -14,6 +14,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Q1 Kontrolle nach P30–P38: Tests stabil (sv32), Bild-Check-Funde in fertigen Kapiteln (zlesen, normbezeichnungen, fe-c, lagerarten la35) | LW 6 Agenten P30–P37 | nur fertige Kapitel: `zeichnung/zeichnungen-lesen`, `normbezeichnungen`, `werkstoff/fe-c`, `bezeichnung`, `maschinen/lagerarten`, `schrauben` | 11.12. 23:31 | – | Funde sammeln |
 | P48 Nichteisenmetalle und Sinterwerkstoffe | LW 6 Agenten P30–P37 | `werkstoff/ne-metalle` | 11.12. 23:33 | – | siehe BUECHER.md |
 | P50 Werkstückelemente | LW 6 Agenten P30–P37 | `zeichnung/werkstueckelemente` | 11.12. 23:34 | – | siehe BUECHER.md |
+| P43 Bohren, Senken, Reiben | LW 6 Agenten P30–P37 | `fertigung/bohren` | 11.12. 23:59 | – | siehe BUECHER.md |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
