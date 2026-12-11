@@ -85,10 +85,10 @@ export function zustandBild(kante: 'aussen' | 'innen', z: Zustand): S {
 export function sammelBild(art: 'alle' | 'aussen' | 'innen', a1: string, ausnahme?: boolean | KantenOpt): S {
   const s = blatt(220, 'Sammelangabe Werkstückkanten');
   // Schriftfeld-Ausschnitt rechts unten
-  s.append(el('rect', { x: 330, y: 140, width: 250, height: 60, fill: 'none', stroke: C.INK, 'stroke-width': B }));
-  line(s, 330, 170, 580, 170); line(s, 450, 140, 450, 200);
-  txt(s, 340, 162, 'Massstab 1:1', grau); txt(s, 460, 162, 'Werkstoff', grau);
-  txt(s, 340, 192, 'Benennung', grau); txt(s, 460, 192, 'Blatt 1', grau);
+  s.append(el('rect', { x: 300, y: 136, width: 320, height: 70, fill: 'none', stroke: C.INK, 'stroke-width': B }));
+  line(s, 300, 171, 620, 171); line(s, 462, 136, 462, 206);
+  txt(s, 308, 162, 'Massstab 1:1', grau); txt(s, 470, 162, 'Werkstoff', grau);
+  txt(s, 308, 197, 'Benennung', grau); txt(s, 470, 197, 'Blatt 1', grau);
   sammelangabe(s, art === 'alle' ? 180 : 170, 120, art, a1, { ausnahme });
   return gross(s, 21);
 }
@@ -128,7 +128,7 @@ export function zbSchnittBild(form: 'A' | 'B' | 'R', z: Zb, o: { mitWerten?: boo
 /** Ausführlicher Freistich (Einzelheit) mit Buchstaben r, t₁, f (und t₂ bei Form F). Beschriftung im freien Raum. */
 export function fsDetailBild(form: 'E' | 'F', x: Fs, o: { werte?: boolean; zeigeForm?: boolean } = {}): S {
   const s = blatt(300, `Freistich Form ${form}`);
-  const k = Math.min(75, 300 / (x.f + x.t2 + 1));
+  const k = Math.min(75, 300 / (x.f + x.t2 + 1), 95 / x.r);
   const ox = 210, oy = 200, H = 130;
   const p = freistichDetail(s, form, ox, oy, k, { r: x.r, t1: x.t1, f: x.f, t2: x.t2, g: Math.min(x.g, (H * 0.7) / k) }, { H, xl: ox - 120, xe: Math.max(p0(ox, x, k) + 150, 560), tief: 80 });
   const w = (n: number) => (o.werte ? ' = ' + String(n).replace('.', ',') : '');
@@ -169,7 +169,8 @@ export function fsVereinfachtBild(text: string, o: { bohrung?: boolean } = {}): 
 
 // ---------------------------------------------------------------- Rändel
 /** Gerändelter Bund: Typ A achsparallel, Typ B gekreuzt 30°. Optional Bezeichnung mit Hinweislinie. */
-export function raendelBild(typ: 'A' | 'B', o: { bez?: string; d1?: string; b?: string } = {}): S {
+export type RaendelMuster = 'A' | 'B' | 'R' | 'L' | 'K' | 'leer';
+export function raendelBild(typ: RaendelMuster, o: { bez?: string; d1?: string; b?: string } = {}): S {
   const s = blatt(280, `Rändel Typ ${typ}`);
   const x1 = 230, x2 = 390, y1 = 90, y2 = 230, c = 8, ya = (y1 + y2) / 2;
   pfad(s, `M120,120 L${x1},120 M${x2},120 L500,120 M120,200 L${x1},200 M${x2},200 L500,200`);
@@ -179,12 +180,15 @@ export function raendelBild(typ: 'A' | 'B', o: { bez?: string; d1?: string; b?: 
   const id = `${s.getAttribute('data-mid')}rk`;
   s.querySelector('defs')!.append(el('clipPath', { id }, el('rect', { x: x1 + c, y: y1, width: x2 - x1 - 2 * c, height: y2 - y1 })));
   g.setAttribute('clip-path', `url(#${id})`);
-  if (typ === 'A') for (let y = y1 + 7; y < y2; y += 7) g.append(el('line', { x1: x1 + c, y1: y, x2: x2 - c, y2: y, stroke: C.INK, 'stroke-width': 0.9 }));
-  else {
+  const ln = (a: number, b: number, c2: number, d: number) => g.append(el('line', { x1: a, y1: b, x2: c2, y2: d, stroke: C.INK, 'stroke-width': 0.9 }));
+  if (typ === 'A' || typ === 'K') for (let y = y1 + 7; y < y2; y += 7) ln(x1 + c, y, x2 - c, y);
+  if (typ === 'K') for (let x = x1 + c + 7; x < x2 - c; x += 7) ln(x, y1, x, y2);
+  if (typ === 'B' || typ === 'R' || typ === 'L') {
+    // Riefen unter 30° zur Achse (TB S. 92: Rechts-, Links-, Links-Rechtsrändel)
     const t = Math.tan(Math.PI / 6);
     for (let x = x1 + c - (y2 - y1) * t; x < x2 - c; x += 14) {
-      g.append(el('line', { x1: x, y1, x2: x + (y2 - y1) * t, y2, stroke: C.INK, 'stroke-width': 0.9 }));
-      g.append(el('line', { x1: x, y1: y2, x2: x + (y2 - y1) * t, y2: y1, stroke: C.INK, 'stroke-width': 0.9 }));
+      if (typ !== 'L') ln(x, y1, x + (y2 - y1) * t, y2);
+      if (typ !== 'R') ln(x, y2, x + (y2 - y1) * t, y1);
     }
   }
   s.append(g);

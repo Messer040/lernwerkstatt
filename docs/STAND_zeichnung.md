@@ -165,3 +165,10 @@
 - Kleben: Fussnote «Klebemittel wird nicht dargestellt» im Nachschlagen.
 - Maschinen: Wälzlager 5 Eignungsstufen + Fussnoten 2)/3) (TB S. 280), Harmonic-Drive-Getriebe/Wave Generator (FK), Morsekegel d_1 und α/2 (TB S. 254, kg30), RB S. 213 Nr. 6 (kg31), Pressverband Höchst-/Mindestübermass.
 - Mathe/Physik: Kegel Mantelhöhe h_s (py12, py13), Keil F_1 · s_1 = F_2 · h (m21–m23).
+
+## Werkstückelemente (11.12.2026, Buchpaket P50)
+- Neues Kapitel `zeichnung/werkstueckelemente` (neu/#/zeichnung/werkstueckelemente): 42 Aufgaben we1–we42 in 6 Lernkarten (Kanten, Zentrierbohrungen, Freistiche, Rändel und Butzen, Neigung, Bezeichnung lesen und eintragen), 14 Karteikarten, Formelkarte.
+- Quellen: NA S. 221–232 (Neigung ISO 2538 Tab. 222/1, Rändel ISO 13444 Tab. 223/1, Zentrierbohrung ISO 6411 Tab. 224/1 und 224/2, DIN 332-2 Tab. 225/1, Freistich DIN 509 Tab. 226/1, Werkstückkanten ISO 13715 S. 228–232), TB S. 89 (Butzen DIN 6785, Kanten), S. 92 (DIN 332-1 Formen R/A/B/C, Rändel DIN 82), S. 93 (Freistiche).
+- Beide Schreibweisen: NA «ISO 13444-A p0,8» und TB «DIN 82-RGE 0,8»; NA Formen A/B/R, TB zusätzlich C.
+- Zeichenbausteine für alle Kapitel in `app/src/core/draw/werkstueck.ts`: `kantenSymbol` (Felder a₁–a₃, Klammer, Kreis), `sammelangabe`, `zentrierAngabe` (muss/darf/darf nicht), `zentrierSchnitt` (Form A/B/R), `freistichDetail`/`freistichVereinfacht` (Form E/F), `butzenAngabe`, `neigungSymbol`, `hinweis`.
+- Buchtest `tests/werkstueckelemente-buch.test.ts`. Abweichung im NA: 1 : 7,142857 gibt gerechnet 7° 58' 11" (Buch 7° 58' 16").

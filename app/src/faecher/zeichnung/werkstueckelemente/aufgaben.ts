@@ -612,7 +612,8 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'we31', karte: 'raendel', stufe: 1, familie: 'begruenden', title: 'Rändel im Tabellenbuch (DIN 82)', src: 'TB S. 92',
     gen: () => ({ k: pick(Object.keys(DIN82)), d1: pick([16, 20, 25, 30]), t: pick(DIN82_T), o: o() }),
-    draw: (p) => raendelBild(p.k === 'RAA' ? 'A' : 'B', { bez: `DIN 82-${p.k} ${fz(p.t)}`, d1: `⌀${p.d1}` }),
+    draw: (p) => raendelBild('leer', { bez: `DIN 82-${p.k} ${fz(p.t)}`, d1: `⌀${p.d1}` }),
+    loesungsbild: (p) => raendelBild(MUSTER82[p.k], { bez: `DIN 82-${p.k} ${fz(p.t)}`, d1: `⌀${p.d1}` }),
     text: (p) => `Im Tabellenbuch (DIN 82) steht «DIN 82-${p.k} ${fz(p.t)}». Der Normen-Auszug schreibt Rändel nach ISO 13444 (Typ A, B).`,
     asks: (p) => {
       const n = (k: string) => `${DIN82[k].ben}${DIN82[k].spitze !== '–' ? ', Spitzen ' + DIN82[k].spitze : ''}`;
@@ -793,6 +794,7 @@ function grenze(ob: number, un: number): string {
   if (ob > 0 && un < 0) return `Grat bis ${fz(ob)} mm oder Abtragung bis ${fz(-un)} mm`;
   return `Abtragung bis ${fz(-ob)} mm oder Grat bis ${fz(un)} mm`;
 }
+const MUSTER82: Record<string, 'A' | 'R' | 'L' | 'B' | 'K'> = { RAA: 'A', RBR: 'R', RBL: 'L', RGE: 'B', RGV: 'B', RKE: 'K', RKV: 'K' };
 function dIn(b: [number, number]) { return fz(Math.round((b[0] + b[1]) / 2)); }
 
 interface Fall { k: Kante; wunsch: string; z: Zeichen; feld: string; warum: string }

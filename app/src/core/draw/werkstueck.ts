@@ -108,7 +108,7 @@ export function zentrierAngabe(s: S, xf: number, ya: number, art: ZbArt, text: s
   const farbe = o.farbe ?? C.INK;
   if (art === 'darf') return hinweis(s, xf, ya, xf + 34, ya - 34, text, { farbe });
   let x0 = xf;
-  if (art === 'darfNicht') { x0 = xf + 6; line(s, x0, ya - 12, x0, ya + 12, st); }
+  if (art === 'darfNicht') { x0 = xf + 8; line(s, x0, ya - 14, x0, ya + 14, st); }
   line(s, x0, ya, x0 + 15, ya - 10, st); line(s, x0, ya, x0 + 15, ya + 10, st);
   txt(s, x0 + 20, ya + 6, text, { 'font-size': WS, fill: farbe });
   return x0 + 20 + textBreite(text);
