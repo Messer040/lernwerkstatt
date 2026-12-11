@@ -49,7 +49,7 @@ Elias arbeitet manchmal mit 2–3 Chats parallel, manchmal nur mit einem. Es mus
 - Auf «mach was von der Liste» oder «Verbesserungen» hin: oberste offene S-Punkte zuerst erledigen.
 
 ## Ablauf
-1. Ändern. 2. Tests: neu `cd app && npm test && npm run build`; alt `tests/` (alle «fb ok», keine JS-Fehler). 3. Neue Zeichnungen per Screenshot prüfen (keine Überlappungen, Handy-Breite). 4. Commit mit kurzer deutscher Nachricht, push auf `main`. 5. Elias kurz berichten.
+1. Ändern. 2. Tests: neu `cd app && npm test && npm run build`; alt `tests/` (alle «fb ok», keine JS-Fehler). 3. Neue Zeichnungen per Screenshot prüfen (keine Überlappungen, Handy-Breite). 4. Commit mit kurzer deutscher Nachricht, push auf `main`. 5. Elias kurz berichten. Ist alles erledigt und gepusht (keine Agenten mehr aktiv, nichts Ungesichertes), am Schluss klar schreiben: «✅ Chat fertig, du kannst ihn archivieren.» Sonst sagen, was noch offen ist.
 
 ## Alte Artifacts als Quelle
 - Liste aller alten Lern-Artifacts mit Links: README im privaten Repo `Messer040/lernwerkstatt-unterlagen`.
