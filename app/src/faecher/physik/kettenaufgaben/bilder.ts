@@ -152,8 +152,12 @@ export function rampeWinde(p: { m: number; al: number; mu: number; d: number; l:
 
 /** Hebel mit schrägem Zug F1 links (Winkel be zum Hebel), Last F2 rechts. */
 export function hebelSchraeg(p: { l1: number; l2: number; be: number; F1: number }, o: { F1?: string; F2?: string } = {}) {
-  const s = blatt(280, 'Hebel mit schrägem Zug');
-  const y = 130, xD = 400, k = Math.min(1.15, 190 / Math.max(p.l1, p.l2)), x1 = xD - p.l1 * k, x2 = xD + p.l2 * k, b = rad(p.be);
+  const s = blatt(290, 'Hebel mit schrägem Zug');
+  const k = Math.min(1.15, 190 / Math.max(p.l1, p.l2));
+  // Drehpunkt nach links schieben, damit die Beschriftung von F_2 rechts im Blatt bleibt (links braucht F_1 Platz)
+  const lab2 = o.F2 ?? 'F_2 = ?', w2 = lab2.replace(/_/g, '').length * 8.6;
+  const y = 130, xD = Math.max(310, Math.min(400, 628 - w2 - 50 - p.l2 * k)), x1 = xD - p.l1 * k, x2 = xD + p.l2 * k, b = rad(p.be);
+  const rechtsPlatz = x2 + 50 + w2 <= 632;
   balken(s, x1 - 10, x2 + 10, y, 12);
   s.append(el('polygon', { points: `${xD},${y + 6} ${xD - 18},${y + 40} ${xD + 18},${y + 40}`, fill: C.GESTELL, stroke: '#555' }));
   bolzen(s, xD, y);
@@ -165,7 +169,8 @@ export function hebelSchraeg(p: { l1: number; l2: number; be: number; F1: number
   txt(s, x1 - 58, y - 8, `β = ${p.be}°`, { 'font-size': 17, 'text-anchor': 'end' });
   seil(s, x2, y + 6, x2, y + 80);
   kiste(s, x2 - 22, y + 80, 44, 34);
-  kraft(s, x2 + 40, y + 86, x2 + 40, y + 134, o.F2 ?? 'F_2 = ?', x2 + 50, y + 126);
+  if (rechtsPlatz) kraft(s, x2 + 40, y + 86, x2 + 40, y + 134, lab2, x2 + 50, y + 126);
+  else kraft(s, x2 + 40, y + 86, x2 + 40, y + 134, lab2, x2 + 48, y + 154, { 'text-anchor': 'end' });
   massH(s, x1, xD, y - 44, `l_1 = ${p.l1}`, y - 8);
   massH(s, xD, x2, y - 44, `l_2 = ${p.l2}`, y - 8);
   return s;

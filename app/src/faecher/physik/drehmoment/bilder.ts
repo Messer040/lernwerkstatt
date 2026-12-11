@@ -11,11 +11,13 @@ export function schluessel(p: { F?: number; l: number; M?: number }, gesucht: 'M
   balken(s, cx - 6, x + 18, cy, 18);
   sechskant(s, cx, cy);
   bolzen(s, cx, cy);
-  txt(s, cx - 40, cy + 6, 'D', { 'font-weight': 600 });
-  kraft(s, x, cy + 10, x, cy + 80, gesucht === 'F' ? 'F = ?' : `F = ${p.F} N`, x + 10, cy + 60);
+  txt(s, cx - 40, cy + 6, 'D', { 'font-weight': 600, 'font-size': 17 });
+  // Schrift 17: das Bild ist breit, am Handy sonst unter 9 px. Langer Schlüssel: F links vom Pfeil
+  kraft(s, x, cy + 10, x, cy + 80, gesucht === 'F' ? 'F = ?' : `F = ${p.F} N`, x > 480 ? x - 10 : x + 10, cy + 60, { 'font-size': 17, ...(x > 480 ? { 'text-anchor': 'end' } : {}) });
   massH(s, cx, x, cy - 58, `l = ${p.l} mm`, cy - 26, cy - 12);
+  (s.lastElementChild as SVGElement).setAttribute('font-size', '17');
   moment(s, cx, cy, 38, true);
-  txt(s, cx - 46, cy - 34, gesucht === 'M' ? 'M = ?' : `M = ${p.M} Nm`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'end' });
+  txt(s, cx - 46, cy - 34, gesucht === 'M' ? 'M = ?' : `M = ${p.M} Nm`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
   return s;
 }
 
@@ -28,7 +30,7 @@ export function schraeg(p: { F: number; L: number; al: number }, zeigeL: boolean
   txt(s, cx - 42, cy + 6, 'D', { 'font-weight': 600 });
   const t = L * Math.cos(a), fx = ex + ux * t, fy = cy + uy * t;
   line(s, ex - ux * 45, cy - uy * 45, fx + ux * 25, fy + uy * 25, { stroke: C.F, 'stroke-dasharray': '6 4' });
-  txt(s, ex - ux * 45 + 6, cy - uy * 45 + 4, 'Wirkungslinie', { fill: C.F, 'font-size': 13 });
+  txt(s, ex - ux * 45 + 6, cy - uy * 45 + 4, 'Wirkungslinie', { fill: C.F, 'font-size': 15 });
   kraft(s, ex, cy, ex + ux * 80, cy + uy * 80, `F = ${p.F} N`, ex + ux * 80 + 14, cy + uy * 80 + 12);
   line(s, cx, cy, fx, fy, { stroke: C.L, 'stroke-width': 2.5, 'stroke-dasharray': '7 4' });
   const n = 9, h = Math.hypot(cx - fx, cy - fy), wx = (cx - fx) / h, wy = (cy - fy) / h;
@@ -57,9 +59,15 @@ export function hebel(
   txt(s, xD - 6, y + 40, 'D', { 'font-weight': 600, fill: '#fff', 'font-size': 15 });
   if (o.kiste) kiste(s, x0 - 28, y - 7 - 42, 56, 42);
   kraft(s, x0, y + 9, x0, y + 78, o.f1, x0 - 10, y + 100, { 'text-anchor': 'middle' });
+  // Beschriftungen rechts: tiefer setzen, wenn sie eine frühere deckt (z. B. F_3 am rechten Rand über F_2)
+  const belegt: [number, number, number][] = [];
   o.rechts.forEach(([len, lab]) => {
-    const x = xD + len * k, nah = Math.abs(x - xD) < 90;
-    kraft(s, x, y + 9, x, y + 78, lab, x + 10, nah ? y + 98 : y + 70, x > 520 ? { 'text-anchor': 'end', dx: -20 } : {});
+    const x = xD + len * k, nah = Math.abs(x - xD) < 90, rand = x > 520;
+    const w = lab.replace(/_/g, '').length * 8.5, x1 = rand ? x - 10 - w : x + 10;
+    let ly = nah ? y + 98 : y + 70;
+    while (belegt.some(([a, b, yy]) => x1 < b + 6 && x1 + w > a - 6 && Math.abs(yy - ly) < 18)) ly += 24;
+    belegt.push([x1, x1 + w, ly]);
+    kraft(s, x, y + 9, x, y + 78, lab, x + 10, ly, rand ? { 'text-anchor': 'end', dx: -20 } : {});
   });
   massH(s, x0, xD, y - 70, o.d1, y - 12);
   o.masse.forEach(([len, lab, reihe]) => massH(s, xD, xD + len * k, y - 70 - reihe * 26, lab, y - 12));
@@ -76,12 +84,14 @@ export function schubkarre(p: { m: number; l1: number; l2: number }) {
   s.append(el('polygon', { points: `${xL - 55},${y - 7} ${xL + 55},${y - 7} ${xL + 68},${y - 62} ${xL - 68},${y - 62}`, fill: C.HOLZ, stroke: '#555' }));
   s.append(el('rect', { x: xH - 4, y: y - 13, width: 26, height: 26, rx: 6, fill: '#444' }));
   bolzen(s, x0, y);
-  txt(s, x0 - 52, y + 6, 'D', { 'font-weight': 600 });
-  kraft(s, xL, y - 40, xL, y + 26, 'F_G = ?', xL + 74, y - 22);
-  txt(s, xL + 12, y - 70, `m = ${p.m} kg`, { 'font-size': 14 });
-  kraft(s, xH, y + 85, xH, y + 12, 'F = ?', xH + 12, y + 70);
+  txt(s, x0 - 52, y + 6, 'D', { 'font-weight': 600, 'font-size': 17 });
+  kraft(s, xL, y - 40, xL, y + 26, 'F_G = ?', xL + 74, y - 22, { 'font-size': 17 });
+  txt(s, xL + 12, y - 70, `m = ${p.m} kg`, { 'font-size': 16 });
+  kraft(s, xH, y + 85, xH, y + 12, 'F = ?', xH + 12, y + 70, { 'font-size': 17 });
   massH(s, x0, xL, y - 100, `l_1 = ${p.l1}`, y - 35, y - 64);
+  (s.lastElementChild as SVGElement).setAttribute('font-size', '17');
   massH(s, x0, xH, y - 128, `l_2 = ${p.l2}`, y - 35, y - 16);
+  (s.lastElementChild as SVGElement).setAttribute('font-size', '17');
   return s;
 }
 

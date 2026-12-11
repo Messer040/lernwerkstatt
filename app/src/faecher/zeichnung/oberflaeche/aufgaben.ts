@@ -237,7 +237,14 @@ export const AUFGABEN: Task[] = [
 
   task({
     id: 'ob13', karte: 'kenngroessen', stufe: 1, familie: 'rechnen', title: 'Ra aus fünf Einzelmessstrecken', src: 'NA 2.8.2.1.1, FK 1.4.2',
-    gen: () => ({ r: [...Array(5)].map(() => pick([10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) / 10), o: o5() }),
+    gen: () => {
+      // Grösster Einzelwert deutlich über dem Mittelwert (mind. 3 %): sonst gilt der Fehlwert «Maximum» als richtig
+      // (Test scheiterte selten, z. B. 2,0; 2,0; 2,0; 2,0; 1,9 → Mittel 1,98)
+      let r: number[];
+      do r = [...Array(5)].map(() => pick([10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) / 10);
+      while (Math.max(...r) <= 1.03 * (r.reduce((a, b) => a + b, 0) / 5));
+      return { r, o: o5() };
+    },
     draw: () => raRechteck(),
     text: (p) => `Geg.: Ein Tastschnittgerät liefert für fünf Einzelmessstrecken Ra1 bis Ra5 = ${p.r.map((v: number) => fmt(v, 1)).join('; ')} µm.<br>Ges.: a) Ra für die Zeichnung, b) Bedeutung von Ra.`,
     asks: (p) => [

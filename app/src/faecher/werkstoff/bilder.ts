@@ -53,9 +53,11 @@ export function fec(o: FecOpt = {}) {
       unten.unshift(`${X(c).toFixed(1)},${Y(base + d.lo).toFixed(1)}`);
     }
     s.append(el('polygon', { points: [...oben, ...unten].join(' '), fill: stark ? BAND_STARK : o.frage ? BAND_HELL : BAND, stroke: 'none' }));
-    const ty = Y(d.base(d.tc) + (d.lo + d.hi) / 2) + 5;
-    if (stark) txt(s, X(d.tc), ty, '?', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle' });
-    else if (!o.frage) txt(s, X(d.tc), d.base === gsk ? Y(d.base(d.tc) + d.hi) - 6 : ty, d.text, { 'font-size': 15.5, 'text-anchor': 'middle', fill: '#7a2e12' });
+    // Steht der C-Marker mit seiner Temperatur links, wandert der Name des schrägen Bands nach rechts (sonst decken sie sich)
+    const tc = d.base === gsk && o.c !== undefined && o.c < 0.55 ? 0.75 : d.tc;
+    const ty = Y(d.base(tc) + (d.lo + d.hi) / 2) + 5;
+    if (stark) txt(s, X(tc), ty, '?', { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle' });
+    else if (!o.frage) txt(s, X(tc), d.base === gsk ? Y(d.base(tc) + d.hi) - 6 : ty, d.text, { 'font-size': 15.5, 'text-anchor': 'middle', fill: '#7a2e12' });
   }
   // Raster und Achsen
   for (let t = 500; t <= 1100; t += 100) {

@@ -26,6 +26,9 @@ export function reihe(o: Reihe) {
   const summe = o.zs.reduce((a, b) => a + b, 0);
   const k = Math.min(540 / (summe + 4), 170 / Math.max(...o.zs));
   const cy = 145;
+  const start = s.childNodes.length;
+  let yMin = Infinity, yMax = -Infinity;
+  const belegt: { x0: number; x1: number; y: number }[] = [];
   let cx = 320 - (k * summe) / 2 + (k * o.zs[0]) / 2;
   const mitten: { cx: number; cy: number; r: number }[] = [];
   let ph = 0, cyAkt = cy;
@@ -58,11 +61,38 @@ export function reihe(o: Reihe) {
     // Erstes Rad: Text nach links, letztes Rad: nach rechts, damit er nicht über das Nachbarrad läuft
     const letzt = i === mitten.length - 1;
     const [xt, anker] = i === 0 && g.r < 50 ? [g.cx + 12, 'end'] : letzt && i > 0 && g.r < 50 && g.cx < 540 ? [g.cx - 12, 'start'] : [g.cx, 'middle'];
-    txt(s, xt, Math.min(g.cy - ra - 16, g.cy - rp - 12), o.oben?.[i] ?? `z_${i + 1} = ${o.zs[i]}`, { 'text-anchor': anker, 'font-size': 14 });
+    // Deckt die obere Beschriftung eine frühere (lange Texte wie «z_Z = 20 → 300»), kommt sie unter das Rad
+    const oben = o.oben?.[i] ?? `z_${i + 1} = ${o.zs[i]}`;
+    const w = oben.replace(/_/g, '').length * 7.8;
+    const x0 = anker === 'end' ? xt - w : anker === 'middle' ? xt - w / 2 : xt;
+    let yO = Math.min(g.cy - ra - 16, g.cy - rp - 12);
+    const deckt = (y: number) => belegt.some((b) => x0 < b.x1 + 6 && x0 + w > b.x0 - 6 && Math.abs(b.y - y) < 17);
+    let xO = xt;
+    if (deckt(yO)) {
+      if (o.unten?.[i]) yO -= 18;
+      else {
+        // unter das Rad, und nicht in das nächste Rad hinein
+        yO = g.cy + ra + 22;
+        const n = mitten[i + 1];
+        if (n) xO -= Math.max(0, x0 + w - (n.cx - n.r - 8));
+      }
+    }
+    while (deckt(yO)) yO -= 18;
+    belegt.push({ x0: x0 + xO - xt, x1: x0 + xO - xt + w, y: yO });
+    txt(s, xO, yO, oben, { 'text-anchor': anker, 'font-size': 14 });
     // Untere Beschriftung tiefer setzen, wenn sie der vorherigen zu nahe kommt
     const yU = g.cy + ra + 22 + (i > 0 && o.unten?.[i - 1] && g.cx - mitten[i - 1].cx < 110 ? 20 : 0);
     if (o.unten?.[i]) txt(s, xt, yU, o.unten[i], { 'text-anchor': anker, 'font-size': 14, fill: o.unten[i].startsWith('M') ? C.M : C.V, 'font-weight': 600 });
+    yMin = Math.min(yMin, yO - 14, g.cy - ra);
+    yMax = Math.max(yMax, g.cy + ra, yO + 4, o.unten?.[i] ? yU + 4 : -Infinity);
   });
+  // Die Räder wandern je nach Zähnezahl nach oben oder unten: alles senkrecht ins Blatt schieben (Rand 6)
+  const dy = yMin < 6 ? 6 - yMin : yMax > 294 ? Math.max(294 - yMax, 6 - yMin) : 0;
+  if (dy) {
+    const g = el('g', { transform: `translate(0 ${dy.toFixed(1)})` });
+    g.append(...[...s.childNodes].slice(start));
+    s.append(g);
+  }
   return s;
 }
 

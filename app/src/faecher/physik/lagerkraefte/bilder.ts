@@ -32,12 +32,13 @@ export function traeger(
   txt(s, XB + 25, y + 40, 'B', { 'font-weight': 600, 'font-size': 16 });
   p.loads.forEach((q) => {
     if (q.box) kiste(s, X(q.x) - 22, y - 8 - 34, 44, 34);
-    kraft(s, X(q.x), y - (q.box ? 46 : 64), X(q.x), y - 10, q.lab, X(q.x) + 9, y - (q.box ? 52 : 44), q.anc ? { 'text-anchor': 'end', dx: -18 } : {});
+    // Schrift 16: Lösungsbilder sind breit, mit 15 fiel sie am Handy knapp unter 9 px
+    kraft(s, X(q.x), y - (q.box ? 46 : 64), X(q.x), y - 10, q.lab, X(q.x) + 9, y - (q.box ? 52 : 44), { 'font-size': 16, ...(q.anc ? { 'text-anchor': 'end', dx: -18 } : {}) });
   });
   const R = (x: number, lab: string, neg?: boolean) => {
     // Lange Beschriftung am rechten Rand: links vom Pfeil, damit sie im Blatt bleibt
-    const links = x + 12 + lab.replace(/_/g, '').length * 8.5 > 630;
-    const lx = links ? x - 10 : x + 10, to: Record<string, string> = links ? { 'text-anchor': 'end' } : {};
+    const links = x + 12 + lab.replace(/_/g, '').length * 9 > 630;
+    const lx = links ? x - 10 : x + 10, to: Record<string, string | number> = { 'font-size': 16, ...(links ? { 'text-anchor': 'end' } : {}) };
     if (neg) kraft(s, x, y + 70, x, y + 116, lab, lx, y + 104, to);
     else kraft(s, x, y + 118, x, y + 72, lab, lx, y + 104, to);
   };
@@ -317,9 +318,10 @@ export function ersatzbildB(
   kraft(s, XA, y + 70, XA, y + 4, o.FA ?? 'F_A', XA - 12, y + 60, { 'text-anchor': 'end' });
   kraft(s, XB, y + 70, XB, y + 4, o.FB ?? 'F_B', XB + 12, y + 60);
   // F_1 links vom Pfeil, wenn F_G rechts daneben steht (sonst decken sich die Beschriftungen)
-  const l1 = X1 < XG && XG - X1 < 160;
+  // F_G links, wenn F_1 knapp rechts davon steht. Gleicher Ort: F_1 links, F_G rechts.
+  const l1 = X1 <= XG && XG - X1 < 160, lG = X1 > XG && X1 - XG < 160;
   kraft(s, X1, y - 66, X1, y - 4, `F_1 = ${fmt(p.F1)} N`, l1 ? X1 - 8 : X1 + 8, y - 48, l1 ? { 'text-anchor': 'end' } : {});
-  kraft(s, XG, y - 66, XG, y - 4, `F_G = ${fmt(p.FG)} N`, XG + 8, y - 48);
+  kraft(s, XG, y - 66, XG, y - 4, `F_G = ${fmt(p.FG)} N`, lG ? XG - 8 : XG + 8, y - 48, lG ? { 'text-anchor': 'end' } : {});
   txt(s, XA - 6, y - 12, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, XB + 8, y - 12, 'B', { 'font-weight': 600 });
   if (st >= 1) {

@@ -68,7 +68,13 @@ export function schaltung(p: Schalt, titel = 'Masche mit Quellen und Widerständ
   // Quelle links: treibt im Uhrzeigersinn (links nach oben)
   quelle(s, XL);
   erzeugerPfeil(s, XL - 42, true);
-  txt(s, XL - 52, YM + 5, p.u01, { 'text-anchor': 'end', fill: C.L, 'font-weight': 600, ...klein });
+  // Lange Angabe (z. B. «U01 = 20,75 V») zweizeilig, sonst ragt sie links aus dem Blatt
+  const uL = { 'text-anchor': 'end', fill: C.L, 'font-weight': 600, ...klein };
+  if (p.u01.length > 11 && p.u01.includes(' = ')) {
+    const [n, w] = p.u01.split(' = ');
+    txt(s, XL - 52, YM - 6, `${n} =`, uL);
+    txt(s, XL - 52, YM + 16, w, uL);
+  } else txt(s, XL - 52, YM + 5, p.u01, uL);
   txt(s, XL + 44, YM - 12, '+', { 'text-anchor': 'middle', 'font-size': 20 });
   txt(s, XL + 44, YM + 22, '−', { 'text-anchor': 'middle', 'font-size': 20 });
 

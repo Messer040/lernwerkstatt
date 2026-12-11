@@ -100,7 +100,7 @@ export function fraeser(o: { z: number; n: string; fz: string; v?: string }) {
 /** Grundlochbohrung im Schnitt. t = Tiefe in mm. */
 export function bohrung(o: { t: number; la: number; ls: number }) {
   const s = blatt(300, 'Grundlochbohrung');
-  const k = 2.8, yT = 110, x = 320, d = 40;
+  const k = Math.min(2.8, 145 / o.t), yT = 110, x = 320, d = 40; // tiefe Löcher kleiner, damit das Bild im Blatt bleibt
   s.append(el('rect', { x: 200, y: yT, width: 240, height: o.t * k + 40, fill: ref(s, 'hat'), stroke: '#555' }));
   s.append(el('polygon', { points: `${x - d / 2},${yT} ${x + d / 2},${yT} ${x + d / 2},${yT + o.t * k} ${x},${yT + o.t * k + 12} ${x - d / 2},${yT + o.t * k}`, fill: '#fff', stroke: '#555' }));
   s.append(el('rect', { x: x - d / 2 + 3, y: 20, width: d - 6, height: yT - 30, fill: C.HOLZ, stroke: '#555' }));
@@ -148,7 +148,8 @@ export function hallenkran(o: { vH: number; vW: number; res?: boolean; labH?: st
   const hy = yB + 120;
   seil(s, xc, yB + 8, xc, hy);
   kiste(s, xc - 20, hy + 10, 40, 40);
-  const k = 5, x0 = xc + 26, y0 = hy + 30, mx = o.vW * k, my = o.vH * k;
+  // Massstab so, dass das Geschwindigkeitsdreieck gross genug ist: sonst decken sich «v» und «α»
+  const k = Math.min(9, 150 / o.vH, 290 / o.vW), x0 = xc + 26, y0 = hy + 30, mx = o.vW * k, my = o.vH * k;
   geschw(s, x0, y0, x0 + mx, y0, o.labW ?? `v_W = ${o.vW} m/min`, x0 + 4, y0 + 18);
   geschw(s, x0, y0, x0, y0 - my, o.labH ?? `v_H = ${o.vH} m/min`, x0 + 6, y0 - my - 6);
   if (o.res) {

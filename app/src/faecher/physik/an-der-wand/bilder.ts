@@ -42,8 +42,8 @@ export function konsole(p: { F: number; b: number; h: number }, o: { Z?: string;
   [[110, yT], [110, yB], [xE, yT]].forEach(([x, y]) => bolzen(s, x, y));
   kiste(s, xE - 24, yT - 48, 48, 40);
   kraft(s, xE, yT - 30, xE, yT + 60, `F = ${p.F} N`, xE + 16, yT + 52);
-  txt(s, (110 + xE) / 2 - 10, yT - 12, o.Z ?? 'Zugstab: F_Z = ?', { fill: C.F, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 14 });
-  txt(s, xE - 14, (yT + yB) / 2 + 46, o.D ?? 'Druckstrebe: F_D = ?', { fill: C.F, 'font-weight': 600, 'font-size': 14, 'text-anchor': 'end' });
+  txt(s, (110 + xE) / 2 - 10, yT - 12, o.Z ?? 'Zugstab: F_Z = ?', { fill: C.F, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 15 });
+  txt(s, xE - 14, (yT + yB) / 2 + 46, o.D ?? 'Druckstrebe: F_D = ?', { fill: C.F, 'font-weight': 600, 'font-size': 15, 'text-anchor': 'end' });
   massV(s, yT, yB, 48, `h = ${p.h}`, 110);
   massH(s, 110, xE, yB + 34, `b = ${p.b}`, yB + 8, yT + 8);
   return s;
@@ -52,7 +52,8 @@ export function konsole(p: { F: number; b: number; h: number }, o: { Z?: string;
 /** Wandwinkel, oben angeschraubt, unten an der Kippkante K. */
 export function schraubK(p: { F: number; a: number; h: number }, o: { S?: string } = {}) {
   const s = blatt(300, 'Wandwinkel mit Schrauben und Kippkante');
-  const k = Math.min(330 / p.a, 170 / p.h), yTop = 90, yS = yTop + 16, yK = yS + p.h * k, xL = 150 + p.a * k, xE = xL + 40;
+  // Kurzes a nicht kürzer als 190 zeichnen: sonst läuft der F-Pfeil durch «Schraubenkraft» und F_S
+  const k = Math.min(330 / p.a, 170 / p.h), yTop = 90, yS = yTop + 16, yK = yS + p.h * k, xL = 150 + Math.max(p.a * k, 190), xE = xL + 40;
   wand(s, 150, 20, 290);
   s.append(el('rect', { x: 150, y: yTop, width: 12, height: yK - yTop, fill: C.STAHL, stroke: C.STAHLRAND }));
   s.append(el('rect', { x: 150, y: yTop, width: xE - 150, height: 12, fill: C.STAHL, stroke: C.STAHLRAND }));
@@ -60,11 +61,12 @@ export function schraubK(p: { F: number; a: number; h: number }, o: { S?: string
   s.append(el('rect', { x: 112, y: yS - 4, width: 50, height: 8, fill: '#555' }));
   s.append(el('rect', { x: 162, y: yS - 8, width: 7, height: 16, fill: '#555' }));
   s.append(el('circle', { cx: 150, cy: yK, r: 5, fill: '#fff', stroke: C.INK }));
-  txt(s, 160, yK + 18, 'Kippkante K', { 'font-size': 13, fill: C.M });
+  txt(s, 160, yK + 18, 'Kippkante K', { 'font-size': 15, fill: C.M });
   kiste(s, xL - 24, yTop - 42, 48, 42);
-  kraft(s, xL, yTop - 22, xL, yTop + 60, `F = ${p.F} N`, xL + 16, yTop + 54);
+  // F-Beschriftung rechts neben der Kiste: unten am Pfeil kollidiert sie bei kurzem a mit F_S
+  kraft(s, xL, yTop - 22, xL, yTop + 60, `F = ${p.F} N`, xL + 30, yTop - 14);
   kraft(s, 240, yS + 30, 172, yS + 30, o.S ?? 'F_S = ?', 246, yS + 35);
-  txt(s, 176, yS + 16, 'Schraubenkraft', { 'font-size': 12, fill: C.GRAU });
+  txt(s, 176, yS + 14, 'Schraubenkraft', { 'font-size': 15, fill: C.GRAU });
   massV(s, yS, yK, 78, `h = ${p.h}`, 150);
   massH(s, 150, xL, yTop - 62, `a = ${p.a}`, yTop - 4, yTop - 46);
   return s;

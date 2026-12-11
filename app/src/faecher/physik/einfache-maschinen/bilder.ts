@@ -75,14 +75,14 @@ export function keil(p: { al: number; F1: number }, o: { F1?: string; F2?: strin
   s.append(el('rect', { x: 120, y: 20, width: 30, height: 260, fill: ref(s, 'hat'), stroke: '#555' }));
   boden(s, 120, 262, 420, 18);
   s.append(el('polygon', { points: `150,${yT} ${x0},${yT} ${x0 + W},${yT + H} 150,${yT + H}`, ...HOLZ }));
-  kl(s, 156, yT + 120, 'Keilstempel', { 'font-size': 12 });
+  kl(s, 156, yT + 120, 'Keilstempel', { 'font-size': 13 });
   s.append(
     el('polygon', {
       points: `${x0 + W + 4},${yT + H} ${x0 + 4 + W * 0.35},${yT + H * 0.35} ${x0 + W + 120},${yT + H * 0.35} ${x0 + W + 120},${yT + H}`,
       ...STAHL,
     }),
   );
-  kl(s, x0 + W + 60, yT + H - 14, 'Schieber', { 'font-size': 12, 'text-anchor': 'middle' });
+  kl(s, x0 + W + 60, yT + H - 14, 'Schieber', { 'font-size': 13, 'text-anchor': 'middle' });
   kraft(s, 175, yT - 30, 175, yT + 30, o.F1 ?? `F_1 = ${fmt(p.F1)} N`, 185, yT - 14);
   kraft(s, x0 + W + 124, yT + H * 0.65, x0 + W + 200, yT + H * 0.65, o.F2 ?? 'F_2 = ?', x0 + W + 150, yT + H * 0.65 - 12);
   s.append(el('path', { d: `M${x0},${yT + 60} A60,60 0 0 0 ${x0 + 60 * Math.sin(a)},${yT + 60 * Math.cos(a)}`, fill: 'none', stroke: C.INK }));

@@ -77,7 +77,8 @@ export function ebene(
   p: { al: number },
   o: { FG?: string; F?: string; FR?: string; FH?: string; FN?: string; comp?: [number, number]; compN?: boolean; h?: string; l?: string; al?: string; m?: string; mu?: string } = {},
 ) {
-  const s = blatt(330, 'Schiefe Ebene'), a = rad(p.al), A = [110, 262], bw = 400 * Math.cos(a), bh = 400 * Math.sin(a);
+  // Steile Ebenen kürzer zeichnen, damit die Spitze im Blatt bleibt (Höhe höchstens 225)
+  const s = blatt(330, 'Schiefe Ebene'), a = rad(p.al), A = [110, 262], LE = Math.min(400, 225 / Math.sin(a)), bw = LE * Math.cos(a), bh = LE * Math.sin(a);
   const B = [A[0] + bw, 262], T = [A[0] + bw, 262 - bh], u = [Math.cos(a), -Math.sin(a)], n = [-Math.sin(a), -Math.cos(a)];
   s.append(el('polygon', { points: `${A} ${B} ${T}`, fill: ref(s, 'hat'), stroke: '#555' }));
   const M = [A[0] + bw * 0.55, 262 - bh * 0.55], c = [M[0] + n[0] * 20, M[1] + n[1] * 20], deg = -p.al;

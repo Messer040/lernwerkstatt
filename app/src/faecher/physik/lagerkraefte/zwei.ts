@@ -554,7 +554,13 @@ export const ZWEI: Task[] = [
       const l = pick([1.6, 2, 2.4, 3]);
       return { l, a: pick([0.25, 0.4, 0.5, 0.6].map((x) => Math.round(x * l * 10) / 10)), F1: rng(300, 900, 50), FG: rng(100, 300, 20) };
     }),
-    draw: (p) => B.traeger({ l: p.l, loads: [{ x: p.a, F: p.F1, lab: `F_1 = ${p.F1} N`, box: true, anc: true }, { x: p.l / 2, F: p.FG, lab: `F_G = ${p.FG} N` }] }, { segs: [`${fmt(p.a)} m`, `${fmt(p.l / 2 - p.a)} m`, `${fmt(p.l / 2)} m`] }),
+    // Kiste links der Mitte: F_1 links vom Pfeil beschriften, sonst F_G links (sonst decken sich die Texte).
+    // Masse in der Reihenfolge von A nach B, auch wenn die Kiste rechts der Mitte oder in der Mitte steht.
+    draw: (p) => {
+      const m = p.l / 2, links = p.a <= m;
+      const pts = [...new Set([0, p.a, m, p.l])].sort((x, y) => x - y);
+      return B.traeger({ l: p.l, loads: [{ x: p.a, F: p.F1, lab: `F_1 = ${p.F1} N`, box: true, anc: links }, { x: m, F: p.FG, lab: `F_G = ${p.FG} N`, anc: !links }] }, { segs: pts.slice(1).map((v, i) => `${fmt(Math.round((v - pts[i]) * 100) / 100)} m`) });
+    },
     loesungsbild: (p) => {
       const FA = (p.F1 * (p.l - p.a) + p.FG * (p.l / 2)) / p.l;
       return B.ersatzbildB(p, { FA: `F_A = ${fmt(FA)} N`, FB: `F_B = ${fmt(p.F1 + p.FG - FA)} N` });

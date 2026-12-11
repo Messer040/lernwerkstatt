@@ -362,7 +362,7 @@ export function kraefteplan(
   const kk = Math.min(420 / W, (h - 110) / Hh); // oben 65 frei für den Titel
   const X = (u: number) => 110 + (u - Math.min(...xs)) * kk;
   const Y = (v: number) => h - 45 - (v - Math.min(...ys)) * kk;
-  txt(s, 20, 26, o.titel ?? 'Kräfteplan: Kräfte aneinanderreihen', { 'font-size': 13, fill: C.GRAU });
+  txt(s, 20, 26, o.titel ?? 'Kräfteplan: Kräfte aneinanderreihen', { 'font-size': 17, fill: C.GRAU }); // 17: am Handy mind. 9 px
   const cxm = pts.reduce((a, p) => a + X(p[0]), 0) / pts.length, cym = pts.reduce((a, p) => a + Y(p[1]), 0) / pts.length;
   // Beschriftungen liegen immer auf der Seite ohne andere Pfeile (weg vom Schwerpunkt des Plans)
   const aussen = (px: number, py: number, t: string) => {
@@ -370,14 +370,14 @@ export function kraefteplan(
     const n = Math.hypot(dx, dy);
     if (n < 1) { dx = -1; dy = 1; } else { dx /= n; dy /= n; }
     if (Math.abs(dy) < 0.3) dy = 1;
-    txt(s, px + dx * 16, py + dy * 16 + 5, t, { 'font-weight': 600, 'text-anchor': 'middle' });
+    txt(s, px + dx * 18, py + dy * 18 + 5, t, { 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 17 });
   };
   const seitlich = (x0: number, y0: number, x1: number, y1: number, t: string, oben: boolean) => {
     const len = Math.hypot(x1 - x0, y1 - y0) || 1, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
     let nx = -(y1 - y0) / len, ny = (x1 - x0) / len;
     const d = nx * (mx - cxm) + ny * (my - cym);
     if (Math.abs(d) < 1) { if (oben ? ny > 0 : ny < 0) { nx = -nx; ny = -ny; } } else if (d < 0) { nx = -nx; ny = -ny; }
-    const w = t.replace(/_/g, '').length * 8.5;
+    const w = t.replace(/_/g, '').length * 9.5;
     const off = 12 + (w / 2) * Math.abs(nx) + 9 * Math.abs(ny);
     return [mx + nx * off, my + ny * off + 5];
   };
@@ -386,7 +386,7 @@ export function kraefteplan(
     if (i >= nZeig) return;
     const [a, b] = pts[i], [c, d] = pts[i + 1];
     const [lx, ly] = seitlich(X(a), Y(b), X(c), Y(d), q.lab, true);
-    kraft(s, X(a), Y(b), X(c), Y(d), q.lab, lx, ly - 4, { 'font-size': 13, 'text-anchor': 'middle' });
+    kraft(s, X(a), Y(b), X(c), Y(d), q.lab, lx, ly - 4, { 'font-size': 17, 'text-anchor': 'middle' });
   });
   const [ex, ey] = pts[pts.length - 1];
   if (nZeig < fs.length) return s;
@@ -395,8 +395,9 @@ export function kraefteplan(
     const [lx, ly] = seitlich(X(0), Y(0), X(ex), Y(ey), o.R ?? 'F_r', false);
     resultierende(s, X(0), Y(0), X(ex), Y(ey), o.R ?? 'F_r', lx, ly);
     s.lastElementChild!.setAttribute('text-anchor', 'middle');
+    s.lastElementChild!.setAttribute('font-size', '17');
   }
-  if (o.Mk) txt(s, 20, 48, `M_k = ${o.Mk} N/mm`, { 'font-size': 13, fill: C.GRAU });
+  if (o.Mk) txt(s, 20, 50, `M_k = ${o.Mk} N/mm`, { 'font-size': 16, fill: C.GRAU });
   return s;
 }
 

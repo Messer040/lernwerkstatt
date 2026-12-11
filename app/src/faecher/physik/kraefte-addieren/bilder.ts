@@ -25,10 +25,10 @@ export function wagen(fs: WKraft[], o: { plan?: boolean; R?: string; planN?: num
     if (q.F <= 0) return;
     if (q.dir > 0) {
       const y = yPfeil(1, nr++);
-      kraft(s, 365, y, 365 + q.F * sc, y, q.lab, 365 + q.F * sc + 8, y + 5);
+      kraft(s, 365, y, 365 + q.F * sc, y, q.lab, 365 + q.F * sc + 8, y + 5, { 'font-size': 16 });
     } else {
       const y = yPfeil(-1, nl++);
-      kraft(s, 275, y, 275 - q.F * sc, y, q.lab, 275 - q.F * sc - 8, y + 5, { 'text-anchor': 'end' });
+      kraft(s, 275, y, 275 - q.F * sc, y, q.lab, 275 - q.F * sc - 8, y + 5, { 'text-anchor': 'end', 'font-size': 16 });
     }
   });
   if (o.plan) {
@@ -147,10 +147,10 @@ export function hubseil(p: { al: number; F: number }, o: { FG?: string; F?: stri
   line(s, hx, hy, xr, yb, { stroke: '#444', 'stroke-width': 2.5 });
   kiste(s, xl - 30, yb, xr - xl + 60, 70);
   txt(s, hx, yb + 40, 'Behälter', { 'text-anchor': 'middle', 'font-size': 16 });
-  kraft(s, hx, yb + 74, hx, yb + 120, o.FG ?? 'F_G = ?', hx + 10, yb + 110);
+  kraft(s, hx, yb + 74, hx, yb + 120, o.FG ?? 'F_G = ?', hx + 10, yb + 110, { 'font-size': 17 });
   s.append(el('path', { d: `M${hx - 30 * Math.sin(a)},${hy + 30 * Math.cos(a)} A30,30 0 0 0 ${hx + 30 * Math.sin(a)},${hy + 30 * Math.cos(a)}`, fill: 'none', stroke: C.INK }));
   txt(s, hx, hy + 52, `α = ${p.al}°`, { 'text-anchor': 'middle', 'font-size': 16 });
-  kraftWinkel(s, xr, yb, 90 - p.al / 2, 60, o.F ?? `F = ${p.F} kN`, { dx: 6 });
+  kraftWinkel(s, xr, yb, 90 - p.al / 2, 60, o.F ?? `F = ${p.F} kN`, { dx: 6, t: { 'font-size': 17 } });
   txt(s, 30, 30, o.note ?? 'Seil: Tragkraft je Strang', { 'font-size': 16 });
   return s;
 }
@@ -189,8 +189,9 @@ export function knoten(p: { F1: number; F2: number; F3: number }) {
   const x0 = 320, y0 = 200, sc = 170 / Math.max(p.F1, p.F2, p.F3);
   s.append(el('polygon', { points: `${x0 - 30},${y0 + 24} ${x0 + 30},${y0 + 24} ${x0 + 18},${y0 - 22} ${x0 - 18},${y0 - 22}`, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.4 }));
   bolzen(s, x0, y0);
-  kraft(s, x0 + 8, y0, x0 + 8 + p.F1 * sc, y0, `F_1 = ${p.F1} N`, x0 + 8 + p.F1 * sc, y0 - 14, { 'text-anchor': 'end' });
-  kraft(s, x0 - 8, y0, x0 - 8 - p.F3 * sc, y0, `F_3 = ${p.F3} N`, x0 - 8 - p.F3 * sc, y0 - 14);
+  // Beschriftung aussen an der Pfeilspitze: bei kurzen Pfeilen deckten sich F_1 und F_3 über dem Blech
+  kraft(s, x0 + 8, y0, x0 + 8 + p.F1 * sc, y0, `F_1 = ${p.F1} N`, x0 + 16 + p.F1 * sc, y0 + 5);
+  kraft(s, x0 - 8, y0, x0 - 8 - p.F3 * sc, y0, `F_3 = ${p.F3} N`, x0 - 16 - p.F3 * sc, y0 + 5, { 'text-anchor': 'end' });
   kraft(s, x0, y0 - 8, x0, y0 - 8 - p.F2 * sc, `F_2 = ${p.F2} N`, x0 + 12, y0 - 8 - p.F2 * sc + 14);
   return s;
 }
