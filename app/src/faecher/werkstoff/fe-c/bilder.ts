@@ -52,23 +52,23 @@ export function stahlecke(o: DiaOpt = {}) {
   poly(s, P([[0, T0], [C_S, T0], [C_S, T_PSK], [0.02, T_PSK], [0.004, T0]]), FILL.FP!);
   poly(s, P([[C_S, T0], [2.1, T0], [2.1, T_PSK], [C_S, T_PSK]]), FILL.PZ!);
   poly(s, P([[0, T1], [2.1, T1], [2.1, T_ECF], [C_E, T_ECF], ...[...seK].reverse(), ...[...gsK].reverse()]), FILL.A!);
-  poly(s, P([[0, 911], [0.02, T_PSK], ...gsK.slice().reverse().filter(([c]) => c > 0.02).reverse()]), FILL.AF!);
+  poly(s, P([[0, 911], ...gsK.filter(([c]) => c > 0), [0.02, T_PSK]]), FILL.AF!);
   poly(s, P([...seK, [2.1, T_ECF], [2.1, T_PSK]]), FILL.AZ!);
   poly(s, P([[0, 911], [0.02, T_PSK], [0.004, T0], [0, T0]]), FILL.F!);
   // Raster
   for (let t = 500; t <= 1200; t += 100) {
     line(s, X(0), Y(t), X(2.1), Y(t), { stroke: '#000', 'stroke-opacity': 0.12 });
-    txt(s, X(0) - 8, Y(t) + 6, String(t), { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+    if (t !== 700) txt(s, X(0) - 8, Y(t) + 6, String(t), { 'font-size': 17.5, 'text-anchor': 'end', fill: C.GRAU });
   }
   for (let c = 0; c <= 2.0001; c += 0.2) {
     line(s, X(c), Y(500), X(c), Y(1200), { stroke: '#000', 'stroke-opacity': 0.12 });
-    if (Math.abs(c - 0.8) > 0.01) txt(s, X(c), Y(500) + 22, fmt(c, 1), { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+    if (Math.abs(c - 0.8) > 0.01) txt(s, X(c), Y(500) + 22, fmt(c, 1), { 'font-size': 17.5, 'text-anchor': 'middle', fill: C.GRAU });
   }
-  txt(s, X(0.8), Y(500) + 22, '0,8', { 'font-size': 16, 'text-anchor': 'middle', 'font-weight': 700 });
-  txt(s, X(0) - 8, Y(T_PSK) + 6, '723', { 'font-size': 16, 'text-anchor': 'end', 'font-weight': 700 });
+  txt(s, X(0.8), Y(500) + 22, '0,8', { 'font-size': 17.5, 'text-anchor': 'middle', 'font-weight': 700 });
+  txt(s, X(0) - 8, Y(T_PSK) + 6, '723', { 'font-size': 17.5, 'text-anchor': 'end', 'font-weight': 700 });
   line(s, X(0), Y(500), X(2.1), Y(500), { stroke: C.INK, 'stroke-width': 1.5 });
   line(s, X(0), Y(500), X(0), Y(1200), { stroke: C.INK, 'stroke-width': 1.5 });
-  txt(s, X(0) - 8, Y(1200) - 10, '°C', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, X(0) - 8, Y(1200) - 10, '°C', { 'font-size': 17.5, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, X(1.05), Y(500) + 48, 'Kohlenstoffgehalt in %', { 'font-size': 17, 'text-anchor': 'middle', fill: C.GRAU });
   // Linien
   const L = { fill: 'none', stroke: C.INK, 'stroke-width': 2.6, 'stroke-linejoin': 'round' };
@@ -103,8 +103,8 @@ export function stahlecke(o: DiaOpt = {}) {
       txt(s, X(0.38), Y(595), 'Perlit', F);
       txt(s, X(1.45), Y(630), 'Perlit +', F);
       txt(s, X(1.45), Y(595), 'Korngrenzenzementit', F);
-      txt(s, X(0.8), Y(535), 'Perlit', { ...F, 'font-weight': 600 });
-      line(s, X(0.8), Y(560), X(0.8), Y(T_PSK) + 4, { stroke: C.INK, 'stroke-dasharray': '4 4' });
+      if (!o.haerte) txt(s, X(0.8), Y(535), 'Perlit', { ...F, 'font-weight': 600 });
+      if (!o.haerte) line(s, X(0.8), Y(560), X(0.8), Y(T_PSK) + 4, { stroke: C.INK, 'stroke-dasharray': '4 4' });
     }
   }
   // Punkte
@@ -124,7 +124,7 @@ export function stahlecke(o: DiaOpt = {}) {
     poly(s, [...band, ...band2], 'rgba(106,63,181,0.25)');
     line(s, X(c), Y(500), X(c), Y(o.haerte.zeige ? th : tg), { stroke: C.L, 'stroke-width': 2.4, 'stroke-dasharray': '7 5' });
     s.append(el('circle', { cx: X(c), cy: Y(tg), r: 5.5, fill: C.L }));
-    txt(s, X(c) + (c > 1.4 ? -10 : 10), Y(560), `C = ${fmt(c, 2)} %`, { 'font-size': 18, fill: C.L, 'font-weight': 700, 'text-anchor': c > 1.4 ? 'end' : 'start' });
+    txt(s, X(c) + (c > 1.4 ? -10 : 10), Y(513), `C = ${fmt(c, 2)} %`, { 'font-size': 18, fill: C.L, 'font-weight': 700, 'text-anchor': c > 1.4 ? 'end' : 'start' });
     if (o.haerte.zeige) {
       s.append(el('circle', { cx: X(c), cy: Y(th), r: 5.5, fill: C.R }));
       txt(s, X(c) + 10, Y(th) - 12, `${th} °C`, { 'font-size': 18, fill: C.R, 'font-weight': 700 });
@@ -146,15 +146,18 @@ function markiere(s: SVGSVGElement, X: (c: number) => number, Y: (t: number) => 
   line(s, x, y, x, Y(500), { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
   s.append(el('circle', { cx: x, cy: y, r: 9, fill: 'rgba(29,90,158,0.2)', stroke: C.L, 'stroke-width': 2.5 }));
   s.append(el('circle', { cx: x, cy: y, r: 3, fill: C.L }));
+  if (m.frage) s.querySelectorAll('text').forEach((t) => {
+    if (t.textContent === '?' && Math.hypot(Number(t.getAttribute('x')) - x, Number(t.getAttribute('y')) - y) < 75) t.remove();
+  });
   if (m.frage) txt(s, x + 13, y - 10, '?', { 'font-size': 22, 'font-weight': 700, fill: C.L });
 }
 
 // ---------------------------------------------------------------- ganzes Diagramm
 /** Ganzes Eisen-Kohlenstoff-Diagramm (0 … 6,67 % C, 500 … 1600 °C) wie FK S. 372 und TB S. 165, Felder abgekürzt. */
 export function fecGanz(o: DiaOpt = {}) {
-  const s = blatt(520, 'Eisen-Kohlenstoff-Zustandsdiagramm');
+  const s = blatt(535, 'Eisen-Kohlenstoff-Zustandsdiagramm');
   const X = (c: number) => 80 + (c / 6.67) * 530;
-  const Y = (t: number) => 410 - ((t - 500) / 1100) * 385;
+  const Y = (t: number) => 422 - ((t - 500) / 1100) * 385;
   const P = (a: [number, number][]) => a.map(([c, t]) => [X(c), Y(t)] as [number, number]);
   const liq = kurve((c) => ip(LIQ_PTS, c), 0, 6.67, 40);
   // Felder
@@ -173,19 +176,19 @@ export function fecGanz(o: DiaOpt = {}) {
   // Raster
   for (let t = 500; t <= 1600; t += 100) {
     line(s, X(0), Y(t), X(6.67), Y(t), { stroke: '#000', 'stroke-opacity': 0.1 });
-    if (t % 200 === 100 || t === 500) txt(s, X(0) - 8, Y(t) + 6, String(t), { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+    if (t === 500 || t === 1100 || t === 1300) txt(s, X(0) - 8, Y(t) + 6, String(t), { 'font-size': 17.5, 'text-anchor': 'end', fill: C.GRAU });
   }
   for (let c = 0; c <= 6; c++) {
     line(s, X(c), Y(500), X(c), Y(1600), { stroke: '#000', 'stroke-opacity': 0.1 });
-    if (c !== 2 && c !== 4) txt(s, X(c), Y(500) + 22, String(c), { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+    if (c !== 1 && c !== 2 && c !== 4) txt(s, X(c), Y(500) + 22, String(c), { 'font-size': 17.5, 'text-anchor': 'middle', fill: C.GRAU });
   }
-  for (const [c, t] of [[0.8, '0,8'], [2.06, '2,06'], [4.3, '4,3'], [6.67, '6,67']] as [number, string][]) txt(s, X(c), Y(500) + 22, t, { 'font-size': 16, 'text-anchor': 'middle', 'font-weight': 700 });
-  txt(s, X(0) - 8, Y(T_PSK) + 6, '723', { 'font-size': 16, 'text-anchor': 'end', 'font-weight': 700 });
-  txt(s, X(0) - 8, Y(911) + 6, '911', { 'font-size': 16, 'text-anchor': 'end', 'font-weight': 700 });
-  txt(s, X(0) - 8, Y(1536) + 10, '1536', { 'font-size': 16, 'text-anchor': 'end', 'font-weight': 700 });
+  for (const [c, t] of [[0.8, '0,8'], [2.06, '2,06'], [4.3, '4,3'], [6.67, '6,67']] as [number, string][]) txt(s, X(c), Y(500) + 22, t, { 'font-size': 17.5, 'text-anchor': 'middle', 'font-weight': 700 });
+  txt(s, X(0) - 8, Y(T_PSK) + 6, '723', { 'font-size': 17.5, 'text-anchor': 'end', 'font-weight': 700 });
+  txt(s, X(0) - 8, Y(911) + 6, '911', { 'font-size': 17.5, 'text-anchor': 'end', 'font-weight': 700 });
+  txt(s, X(0) - 8, Y(1536) + 10, '1536', { 'font-size': 17.5, 'text-anchor': 'end', 'font-weight': 700 });
   line(s, X(0), Y(500), X(6.67), Y(500), { stroke: C.INK, 'stroke-width': 1.5 });
   line(s, X(0), Y(500), X(0), Y(1600), { stroke: C.INK, 'stroke-width': 1.5 });
-  txt(s, X(0) - 8, Y(1600) - 8, '°C', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, X(0) - 8, Y(1600) - 8, '°C', { 'font-size': 17.5, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, X(3.3), Y(500) + 46, 'Kohlenstoffgehalt in %', { 'font-size': 17, 'text-anchor': 'middle', fill: C.GRAU });
   // Linien
   const L = { fill: 'none', stroke: C.INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' };
@@ -198,7 +201,7 @@ export function fecGanz(o: DiaOpt = {}) {
   if (o.linie) s.append(el('polyline', { points: pts(P(ln[o.linie])), fill: 'none', stroke: C.R, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-opacity': 0.85 }));
   // Felder (abgekürzt, Legende unten)
   if (o.felder !== false) {
-    const F = { 'font-size': 16, 'text-anchor': 'middle', fill: C.INK };
+    const F = { 'font-size': 17.5, 'text-anchor': 'middle', fill: C.INK };
     const n = (z: string) => (o.ohneNamen ? '?' : z);
     txt(s, X(3.6), Y(1470), n('Schmelze'), { ...F, 'font-weight': 600 });
     txt(s, X(2.55), Y(1245), n('S + A'), F);
@@ -212,8 +215,8 @@ export function fecGanz(o: DiaOpt = {}) {
     txt(s, X(3.15), Y(600), n('P + KZ + Led'), F);
     txt(s, X(5.5), Y(600), n('Led + Z'), F);
     if (!o.ohneNamen) {
-      txt(s, 30, 486, 'S Schmelze · A Austenit · F Ferrit · P Perlit', { 'font-size': 16, fill: C.GRAU });
-      txt(s, 30, 510, 'Z Zementit · KZ Korngrenzenzementit · Led Ledeburit', { 'font-size': 16, fill: C.GRAU });
+      txt(s, 30, 500, 'S Schmelze · A Austenit · F Ferrit · P Perlit', { 'font-size': 17.5, fill: C.GRAU });
+      txt(s, 30, 525, 'Z Zementit · KZ Korngrenzenzementit · Led Ledeburit', { 'font-size': 17.5, fill: C.GRAU });
     }
   }
   // Punkte
@@ -300,37 +303,40 @@ export function schliff(art: Schliff, o: { anteilPerlit?: number; titel?: string
   const g = el('g', { 'clip-path': `url(#${id})` });
   s.append(g);
   g.append(el('rect', { x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, fill: '#eef0f2' }));
+  const klemm = (v: number, m: number) => Math.max(m - r - 2, Math.min(m + r + 2, v));
   if (art === 'martensit') {
     for (let i = 0; i < 170; i++) {
       const x = cx - r + zufall() * 2 * r, y = cy - r + zufall() * 2 * r, w = (pick3() * Math.PI) / 3 + zufall() * 0.3, l = 14 + zufall() * 30;
-      g.append(el('line', { x1: x, y1: y, x2: x + l * Math.cos(w), y2: y + l * Math.sin(w), stroke: '#3c4650', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
+      g.append(el('line', { x1: x, y1: y, x2: klemm(x + l * Math.cos(w), cx), y2: klemm(y + l * Math.sin(w), cy), stroke: '#3c4650', 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
     }
   } else {
-    const n = 7, w = (2 * r) / (n - 1.6), h = w * 0.82;
-    const P: [number, number][][] = [];
-    for (let j = 0; j <= n; j++) {
-      P.push([]);
-      for (let i = 0; i <= n + 1; i++) P[j].push([cx - r - w * 0.6 + i * w + (j % 2) * w * 0.5 + (zufall() - 0.5) * w * 0.5, cy - r - h * 0.4 + j * h + (zufall() - 0.5) * h * 0.5]);
-    }
+    const R = 36, sq = Math.sqrt(3), jit = new Map<string, [number, number]>();
+    const ecke = (x: number, y: number): [number, number] => {
+      const k = `${Math.round(x)}|${Math.round(y)}`;
+      if (!jit.has(k)) jit.set(k, [klemm(x + (zufall() - 0.5) * R * 0.55, cx), klemm(y + (zufall() - 0.5) * R * 0.55, cy)]);
+      return jit.get(k)!;
+    };
+    const zellen: [number, number][][] = [];
+    for (let row = -1; row * 1.5 * R < 2 * r + 2 * R; row++)
+      for (let col = -1; col * sq * R < 2 * r + 2 * R; col++) {
+        const mx = cx - r + col * sq * R + (row % 2 ? (sq * R) / 2 : 0), my = cy - r + row * 1.5 * R;
+        zellen.push(Array.from({ length: 6 }, (_, k) => ecke(mx + R * Math.cos(((30 + 60 * k) * Math.PI) / 180), my + R * Math.sin(((30 + 60 * k) * Math.PI) / 180))));
+      }
     const anteil = art === 'ferritPerlit' ? o.anteilPerlit ?? 0.5 : art === 'ferrit' || art === 'austenit' ? 0 : 1;
-    for (let j = 0; j < n; j++) for (let i = 0; i < n + 1; i++) {
-      const q: [number, number][] = j % 2 === 0 ? [P[j][i], P[j][i + 1], P[j + 1][i], P[j + 1][i - 1] ?? [P[j + 1][i][0] - w, P[j + 1][i][1]]] : [P[j][i], P[j][i + 1], P[j + 1][i + 1], P[j + 1][i]];
+    for (const q of zellen) {
       const perl = zufall() < anteil;
       g.append(el('polygon', { points: pts(q), fill: perl ? '#c9ccd2' : '#f4f5f6', stroke: '#2a333c', 'stroke-width': 1.5 }));
       if (perl) streifen(g, q, zufall() * Math.PI, 5, { stroke: '#4a525b', 'stroke-width': 1.6 });
-      if (art === 'austenit' && zufall() < 0.35) streifen(g, q, zufall() * Math.PI, 11 + zufall() * 6, { stroke: '#7b848d', 'stroke-width': 1.2 });
+      if (art === 'austenit' && zufall() < 0.35) streifen(g, q, zufall() * Math.PI, 12 + zufall() * 6, { stroke: '#7b848d', 'stroke-width': 1.2 });
     }
     if (art === 'perlitKz') {
-      for (let j = 0; j < n; j++) for (let i = 0; i < n + 1; i++) {
-        const [x1, y1] = P[j][i], [x2, y2] = P[j][i + 1];
-        g.append(el('line', { x1, y1, x2, y2, stroke: '#f7f7f7', 'stroke-width': 7 }));
-        g.append(el('line', { x1, y1, x2, y2, stroke: '#2a333c', 'stroke-width': 1.5 }));
-      }
+      for (const q of zellen) g.append(el('polygon', { points: pts(q), fill: 'none', stroke: '#f7f7f7', 'stroke-width': 7, 'stroke-linejoin': 'round' }));
+      for (const q of zellen) g.append(el('polygon', { points: pts(q), fill: 'none', stroke: '#2a333c', 'stroke-width': 1.5 }));
     }
     if (art === 'grauguss') {
       for (let i = 0; i < 26; i++) {
         const x = cx - r + zufall() * 2 * r, y = cy - r + zufall() * 2 * r, a = zufall() * Math.PI, l = 30 + zufall() * 45, k = (zufall() - 0.5) * 30;
-        const x2 = x + l * Math.cos(a), y2 = y + l * Math.sin(a);
+        const x2 = klemm(x + l * Math.cos(a), cx), y2 = klemm(y + l * Math.sin(a), cy);
         g.append(el('path', { d: `M${x},${y} Q${(x + x2) / 2 + k},${(y + y2) / 2 - k} ${x2},${y2}`, fill: 'none', stroke: '#1d2228', 'stroke-width': 4.5, 'stroke-linecap': 'round' }));
       }
     }
@@ -353,7 +359,7 @@ export function abkuehlkurve(o: { frage?: boolean; nummern?: boolean } = {}) {
   const yH = 140;
   s.append(el('path', { d: `M${X0 + 10},50 C${X0 + 60},90 ${X0 + 110},${yH - 10} 230,${yH} L420,${yH} C470,${yH + 20} 520,${yH + 90} 590,${Y0 - 30}`, fill: 'none', stroke: C.V, 'stroke-width': 3.5 }));
   line(s, X0, yH, 230, yH, { stroke: C.GRAU, 'stroke-dasharray': '5 4' });
-  txt(s, X0 - 10, yH + 6, o.frage ? '?' : '1536 °C', { 'font-size': 16, 'text-anchor': 'end', 'font-weight': 700, fill: o.frage ? C.V : C.INK });
+  txt(s, X0 - 10, yH + 6, o.frage ? '?' : '1536 °C', { 'font-size': 17.5, 'text-anchor': 'end', 'font-weight': 700, fill: o.frage ? C.V : C.INK });
   txt(s, 325, yH - 14, 'Haltepunkt', { 'font-size': 17, 'text-anchor': 'middle', fill: C.GRAU });
   if (o.nummern !== false) {
     for (const [n, x, y] of [[1, 150, 82], [2, 230, yH], [3, 325, yH], [4, 420, yH]] as [number, number, number][]) {
@@ -362,8 +368,8 @@ export function abkuehlkurve(o: { frage?: boolean; nummern?: boolean } = {}) {
       if (n > 1) line(s, x, y + 16, x, y + 2, { stroke: C.INK });
     }
   }
-  txt(s, 160, Y0 - 12, 'flüssig', { 'font-size': 16, fill: C.GRAU });
-  txt(s, 480, Y0 - 12, 'fest', { 'font-size': 16, fill: C.GRAU });
+  txt(s, 160, Y0 - 12, 'flüssig', { 'font-size': 17.5, fill: C.GRAU });
+  txt(s, 480, Y0 - 12, 'fest', { 'font-size': 17.5, fill: C.GRAU });
   return s;
 }
 
@@ -375,14 +381,15 @@ const atom = (s: SVGSVGElement, x: number, y: number, r = 15, fill: string = C.S
 export function baufehler(art: Fehlerart, o: { frage?: boolean } = {}) {
   const s = blatt(300, 'Baufehler im Kristall');
   const d = 36, x0 = 200, y0 = 60;
-  for (let j = 0; j < 6; j++) for (let i = 0; i < 7; i++) {
-    let x = x0 + i * d, y = y0 + j * d;
-    if (art === 'luecke' && i === 3 && j === 2) continue;
-    if (art === 'versetzung' && j < 3) x = x0 + (i < 4 ? i * d * 0.86 : (i + 0.5) * d * 0.9 + 8) + (i >= 4 ? 0 : 0);
-    if (art === 'fremd' && i === 4 && j === 3) { atom(s, x, y, 22, '#f2b84b'); continue; }
-    atom(s, x, y);
+  for (let j = 0; j < 6; j++) {
+    const oben = art === 'versetzung' && j < 3, n = oben ? 8 : 7, dd = oben ? (6 * d) / 7 : d;
+    for (let i = 0; i < n; i++) {
+      const x = x0 + i * dd, y = y0 + j * d;
+      if (art === 'luecke' && i === 3 && j === 2) continue;
+      if (art === 'fremd' && i === 4 && j === 3) { atom(s, x, y, 22, '#f2b84b'); continue; }
+      atom(s, x, y, oben ? 14 : 15, oben && i === 4 ? '#dcecfa' : C.STAHL);
+    }
   }
-  if (art === 'versetzung') for (let j = 0; j < 3; j++) atom(s, x0 + 3.5 * d * 0.86 + 6, y0 + j * d, 15, '#bcd9f3');
   if (o.frage) txt(s, 560, 160, '?', { 'font-size': 30, 'font-weight': 700, fill: C.R });
   return s;
 }

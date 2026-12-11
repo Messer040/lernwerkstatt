@@ -99,6 +99,7 @@ import { festigkeit } from './werkstoff/festigkeit';
 import { WISSEN as WISSEN_WERKSTOFF } from './werkstoff/wissen';
 import { bezeichnung } from './werkstoff/bezeichnung';
 import { feC } from './werkstoff/fe-c';
+import { WISSEN as W_FC } from './werkstoff/fe-c/extra';
 import { WISSEN as W_BZ } from './werkstoff/bezeichnung/extra';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
@@ -145,7 +146,7 @@ export const FAECHER: Fach[] = [
     kurz: 'Stahl- und Gussbezeichnungen, Fe-C-Diagramm und Gefüge, Wärmebehandlung, Korrosion, Beanspruchung, Festigkeitslehre rechnen',
     kapitel: [bezeichnung, feC, gluehenHaerten, vergueten, korrosion, beanspruchung, festigkeit],
     geplant: ['Werkstoffprüfung, Härteprüfung'],
-    wissen: [...WISSEN_WERKSTOFF, ...W_BZ],
+    wissen: [...WISSEN_WERKSTOFF, ...W_BZ, ...W_FC],
   },
   {
     id: 'zeichnung',

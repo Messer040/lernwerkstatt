@@ -113,7 +113,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Reines Eisen (0 % C) hat ${p.t} °C. Welches Kristallgitter hat es?`,
     asks: (p) => {
       const krz = p.t < 911;
-      return [wahl('Gitter', [krz ? 'kubisch-raumzentriert (Ferrit)' : 'kubisch-flächenzentriert (Austenit)', krz ? 'kubisch-flächenzentriert (Austenit)' : 'kubisch-raumzentriert (Ferrit)', 'hexagonal (wie Zink)'],
+      return [wahl('Gitter', [krz ? 'krz (Ferrit)' : 'kfz (Austenit)', krz ? 'kfz (Austenit)' : 'krz (Ferrit)', 'hex (wie Zink)'],
         ['', krz ? 'Austenit (kfz) gibt es bei reinem Eisen erst über 911 °C (Punkt G).' : 'Unter 911 °C wäre es Ferrit (krz). Hier ist es heisser.', 'Eisen ist nie hexagonal.'], p.p)];
     },
     tipps: () => ['Schau auf die linke Achse: Punkt G.', 'G liegt bei 911 °C.', 'Unter 911 °C: krz (Ferrit). Über 911 °C: kfz (Austenit).'],
@@ -258,11 +258,11 @@ export const AUFGABEN: Task[] = [
     draw: () => B.stahlecke({ ohneNamen: true }),
     text: (p) => `Ein unlegierter Stahl mit ${prozent(p.c)} ist langsam abgekühlt. Welches Gefüge hat er bei Raumtemperatur?`,
     asks: (p) => {
-      const g = ['Ferrit + Perlit', 'Perlit', 'Perlit + Korngrenzenzementit', 'Austenit + Ferrit'];
       const r = gefuegeRaum(p.c);
+      const g = ['Ferrit + Perlit', 'Perlit', 'Perlit + Korngrenzenzementit', p.c > C_S ? 'Austenit + Korngrenzenzementit' : 'Austenit + Ferrit'];
       const W: Record<string, string> = {
         'Ferrit + Perlit': 'Ferrit + Perlit gilt nur unter 0,8 % C.', Perlit: 'Reiner Perlit nur bei genau 0,8 % C.',
-        'Perlit + Korngrenzenzementit': 'Korngrenzenzementit gibt es erst über 0,8 % C.', 'Austenit + Ferrit': 'Austenit gibt es nur über 723 °C.',
+        'Perlit + Korngrenzenzementit': 'Korngrenzenzementit gibt es erst über 0,8 % C.', 'Austenit + Ferrit': 'Austenit gibt es nur über 723 °C.', 'Austenit + Korngrenzenzementit': 'Austenit gibt es nur über 723 °C.',
       };
       const rest = g.filter((x) => x !== r);
       return [wahl('Gefüge', [r, ...rest], ['', ...rest.map((x) => W[x])], p.p)];
@@ -690,8 +690,8 @@ export const AUFGABEN: Task[] = [
       return `Noah bestimmt die Härtetemperatur:<br>Zeile 1: ${z1}<br>Zeile 2: ${z2}<br>Zeile 3: ${z3}<br>Wo steckt der Fehler?`;
     },
     asks: (p) => [wahl('Fehler', [
-      ['Zeile 3: Man muss 40 °C dazuzählen.', 'Zeile 2: Ab 0,8 % C gilt S–K (723 °C).', 'Zeile 1: Die Kennzahl wird durch 100 geteilt.'][p.f],
-      ...['Zeile 3: Man muss 40 °C dazuzählen.', 'Zeile 2: Ab 0,8 % C gilt S–K (723 °C).', 'Zeile 1: Die Kennzahl wird durch 100 geteilt.'].filter((_, i) => i !== p.f),
+      ['Zeile 3: Es heisst + 40 °C, nicht − 40.', 'Zeile 2: Ab 0,8 % C gilt S–K = 723 °C.', 'Zeile 1: C-Gehalt = Kennzahl : 100.'][p.f],
+      ...['Zeile 3: Es heisst + 40 °C, nicht − 40.', 'Zeile 2: Ab 0,8 % C gilt S–K = 723 °C.', 'Zeile 1: C-Gehalt = Kennzahl : 100.'].filter((_, i) => i !== p.f),
     ], ['', 'Diese Zeile stimmt hier. Prüfe die anderen Zeilen.', 'Diese Zeile stimmt hier. Prüfe die anderen Zeilen.'], p.p)],
     tipps: () => ['Prüfe jede Zeile einzeln.', 'C-Gehalt = Kennzahl : 100. Ab 0,8 % C gilt S–K = 723 °C.', 'Härtetemperatur = G–S–K + 40 °C, nicht minus.'],
     loesung: (p) => [`${p.k}: ${prozent(p.c)}, G–S–K rund ${gsk(p.c)} °C.`, eq(`ϑ_H ≈ ${gsk(p.c)} °C + 40 °C ≈ ${haertetemp(p.c)} °C`)],
@@ -703,9 +703,9 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ w: pick(['tief', 'hoch'] as const), p: pos() }),
     text: (p) => `Ein Werkstück aus C45 wird bei einer viel zu ${p.w === 'tief' ? 'tiefen' : 'hohen'} Temperatur gehärtet. Was ist die Folge?`,
     asks: (p) => {
-      const a = 'Weiche Stellen, weil nicht alles zu Austenit wurde (Weichfleckigkeit).';
-      const b = 'Grobnadeliges Härtegefüge, das sehr spröde ist.';
-      return [wahl('Folge', [p.w === 'tief' ? a : b, p.w === 'tief' ? b : a, 'Gar keine, die Härtetemperatur spielt keine Rolle.', 'Der Stahl schmilzt an den Kanten an.'],
+      const a = 'Weichfleckigkeit: Ferrit wurde nicht ganz zu Austenit.';
+      const b = 'Grobnadeliges Härtegefüge mit grosser Sprödigkeit.';
+      return [wahl('Folge', [p.w === 'tief' ? a : b, p.w === 'tief' ? b : a, 'Keine, die Härtetemperatur spielt keine Rolle.', 'Der Stahl schmilzt an den Kanten an und verzieht sich.'],
         ['', p.w === 'tief' ? 'Das ist die Folge einer zu hohen Härtetemperatur.' : 'Das ist die Folge einer zu tiefen Härtetemperatur.', 'Doch: Zu tief und zu hoch schaden beide.', 'Schmelzen beginnt erst weit über 1400 °C.'], p.p)];
     },
     tipps: () => ['Darum: etwa 40 °C über G–S–K.', 'Zu tief: Ein Teil des Ferrits wandelt nicht in Austenit um.', 'Zu hoch: Das Korn wächst, das Härtegefüge wird grob.'],
