@@ -164,7 +164,7 @@ export function aushaerten(o: { frage?: number } = {}) {
   line(s, 80, 270, 620, 270, { stroke: C.INK, 'stroke-width': 2 });
   line(s, 80, 270, 80, 30, { stroke: C.INK, 'stroke-width': 2 });
   txt(s, 600, 300, 'Zeit t', { 'font-size': 20, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 88, 30, 'ϑ in °C', { 'font-size': 20, fill: C.GRAU });
+  txt(s, 74, 30, 'ϑ in °C', { 'font-size': 20, 'text-anchor': 'end', fill: C.GRAU });
   const pts = [[0, 20], [10, 500], [30, 500], [32, 20], [104, 20]];
   s.append(el('polyline', { points: pts.map(([t, T]) => `${X(t)},${Y(T)}`).join(' '), fill: 'none', stroke: C.V, 'stroke-width': 4, 'stroke-linejoin': 'round' }));
   line(s, 80, Y(500), X(10), Y(500), { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
