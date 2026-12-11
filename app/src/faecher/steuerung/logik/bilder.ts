@@ -65,8 +65,9 @@ function kasten(s: S, x: number, y: number, w: number, h: number, sym: string, n
 /** Einzelnes Logiksymbol mit Eingängen und Ausgang A (Funktionsplan). */
 export function gatterBild(g: Gatter, o: { ein?: Ein[]; aus?: string; frage?: boolean; ohneSymbol?: boolean; titel?: string; ausWert?: Bit } = {}): S {
   const ein: Ein[] = o.ein ?? (g === 'NICHT' ? [{ n: 'E1' }] : [{ n: 'E1' }, { n: 'E2' }]);
-  const s = blatt(260, o.titel ?? 'Logiksymbol');
-  const h = Math.max(140, 60 * ein.length), x = 260, y = 130 - h / 2;
+  const h = Math.max(140, 50 * ein.length), H = Math.max(260, h + 50);
+  const s = blatt(H, o.titel ?? 'Logiksymbol');
+  const x = 260, y = H / 2 - h / 2;
   const { ins, aus } = kasten(s, x, y, 120, h, o.ohneSymbol ? '?' : SYMBOL[g], ein.length, ein.map((e) => !!e.neg), o.ohneSymbol ? false : NEG_AUS[g], !!o.frage);
   ein.forEach((e, i) => {
     const [xi, yi] = ins[i];
