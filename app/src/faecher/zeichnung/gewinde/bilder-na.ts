@@ -22,10 +22,10 @@ function schraffur(s: S, id = 'na', winkel = 45): string {
   return `url(#${full})`;
 }
 
-/** ¾-Kreis (offen oben rechts wie im Buch). */
+/** ¾-Kreis, offen oben rechts wie im Tabellenbuch S. 121 (Bogen von 10° im Uhrzeigersinn bis 280°). */
 function dreiviertel(s: S, cx: number, cy: number, r: number, w: number, dash?: string) {
   const p = (a: number) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
-  const [x0, y0] = p(-80), [x1, y1] = p(190);
+  const [x0, y0] = p(10), [x1, y1] = p(280);
   s.append(el('path', { d: `M${x0},${y0} A${r},${r} 0 1 1 ${x1},${y1}`, fill: 'none', stroke: C.INK, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': dash } : {}) }));
 }
 
@@ -88,12 +88,13 @@ export function durchgang(o: { m?: string; titel?: string } = {}): S {
   L(s, x0, cy - rk, x1, cy - rk); L(s, x0, cy + rk, x1, cy + rk);
   L(s, x0, cy - ra, x1, cy - ra, N); L(s, x0, cy + ra, x1, cy + ra, N);
   mitte(s, x0 - 14, cy, x1 + 14, cy);
-  // Schnittverlauf A-A: breite Enden, Pfeile zeigen die Blickrichtung
-  for (const [ya, yb, yp, yt] of [[cy - h - 26, cy - h - 6, cy - h - 20, cy - h - 30], [cy + h + 6, cy + h + 26, cy + h + 20, cy + h + 42]]) {
+  // Schnittverlauf A-A (NA S. 50): breite Enden, kurz davor die Bezugspfeile als breite Volllinie
+  // (Länge ≈ Buchstabenhöhe), der Buchstabe in der Verlängerung der Schnittlinie.
+  for (const [ya, yb, yp, yt] of [[cy - h - 24, cy - h - 4, cy - h - 16, cy - h - 30], [cy + h + 4, cy + h + 24, cy + h + 16, cy + h + 44]]) {
     L(s, xa, ya, xa, yb, 2.6);
-    L(s, xa, yp, xa - 26, yp, N);
-    s.append(el('polygon', { points: `${xa - 30},${yp} ${xa - 20},${yp - 4} ${xa - 20},${yp + 4}`, fill: C.INK }));
-    txt(s, xa - 44, yt, 'A', { 'font-size': 18, 'font-weight': 700 });
+    L(s, xa, yp, xa - 8, yp, B);
+    s.append(el('polygon', { points: `${xa - 16},${yp} ${xa - 7},${yp - 3.5} ${xa - 7},${yp + 3.5}`, fill: C.INK }));
+    txt(s, xa, yt, 'A', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' });
   }
   if (o.m) { massV(s, cy - ra, cy + ra, 40, o.m, x0); gross(s); }
   // Schnitt A-A
@@ -109,8 +110,9 @@ export function durchgang(o: { m?: string; titel?: string } = {}): S {
 /**
  * Drehteil mit Aussengewinde und Gewindefreistich (Prüfungsstil, wie Klausur Bemassung).
  * d: Nenndurchmesser, l: Länge bis zum Bund. Die Gewindelänge ist mit «?» markiert.
+ * freistichFrage: Werte des Freistichs als «?» (sonst verrät das Bild die Lösung), dafür ohne «?» an der Gewindelänge.
  */
-export function drehteil(o: { d: number; l: number; titel?: string }): S {
+export function drehteil(o: { d: number; l: number; titel?: string; freistichFrage?: boolean }): S {
   const s = blatt(300, o.titel ?? 'Drehteil mit Gewindefreistich');
   const cy = 150, x0 = 110, f = 5, xf = 270, xb = 300, xr = 370, xe = 520;
   const ra = 36, rk = 30, rfr = 26, rb = 70, rw = 44;
@@ -125,11 +127,11 @@ export function drehteil(o: { d: number; l: number; titel?: string }): S {
   mitte(s, x0 - 16, cy, xe + 16, cy);
   massV(s, cy - ra, cy + ra, 70, `M${o.d}`, x0 + f); gross(s);
   massH(s, x0, xb, cy + rb + 34, String(o.l), cy + ra + 2, cy + rb + 2); gross(s);
-  massH(s, x0, xf, cy - ra - 30, '?', cy - ra - 2); gross(s);
+  if (!o.freistichFrage) { massH(s, x0, xf, cy - ra - 30, '?', cy - ra - 2); gross(s); }
   // Hinweislinie zum Freistich
   const px = xf + 16, py = cy - rfr;
   L(s, px, py, 330, 44, 1); L(s, 330, 44, 600, 44, 1);
   s.append(el('circle', { cx: px, cy: py, r: 3, fill: C.INK }));
-  txt(s, 336, 38, freistichText(o.d, 'aussen'), { 'font-size': 16, fill: C.L });
+  txt(s, 336, 38, o.freistichFrage ? '⌀? h13×?×R?' : freistichText(o.d, 'aussen'), { 'font-size': 16, fill: C.L });
   return s;
 }

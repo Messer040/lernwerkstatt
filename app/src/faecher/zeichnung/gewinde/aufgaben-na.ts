@@ -81,10 +81,9 @@ export const AUFGABEN_NA: Task[] = [
         { t: 'Verschraubt gezeichnet: Das Innengewinde verdeckt das Aussengewinde.', w: false, g: 'Falsch: In jedem Fall verdeckt das Aussengewinde das Innengewinde.' },
         { t: 'Gewindeeinsätze aus Draht zeichnet man üblicherweise detailliert mit jeder Windung.', w: false, g: 'Falsch: Detailliert ist zu vermeiden. Üblich ist die konventionelle Darstellung.' },
       ];
-      const wahr = mische(4).slice(0, 2).map((i) => S[i]), falsch = mische(4).slice(0, 2).map((i) => S[4 + i]);
-      const liste = [...wahr, ...falsch];
-      const ord = mische(4);
-      return { s: ord.map((i) => liste[i]), o: reihen(4) };
+      // jedes Thema genau einmal (sonst verrät das Gegenstück die Antwort), ein bis drei davon wahr
+      const wahr = mische(4).slice(0, 1 + Math.floor(Math.random() * 3));
+      return { s: mische(4).map((i) => S[wahr.includes(i) ? i : 4 + i]), o: reihen(4) };
     },
     draw: () => innengewinde({ m: 'M10' }),
     text: () => 'Stimmt die Aussage nach dem Normen-Auszug?',
@@ -173,7 +172,8 @@ export const AUFGABEN_NA: Task[] = [
     id: 'gw30', karte: 'freistich', stufe: 2, familie: 'rechnen', src: 'Tabellenbuch S. 90 (Gewindefreistiche, DIN 76-1)',
     title: 'Freistich aus der Tabelle bestimmen',
     gen: () => ({ d: pick([8, 10, 12, 16, 20]) }),
-    draw: (p) => drehteil({ d: p.d, l: Math.round(p.d * 1.8) }),
+    draw: (p) => drehteil({ d: p.d, l: Math.round(p.d * 1.8), freistichFrage: true }),
+    loesungsbild: (p) => drehteil({ d: p.d, l: Math.round(p.d * 1.8) }),
     text: (p) => {
       const t = FREISTICH_TB[p.d], f = [t.P, t.r, t.xa, t.gA];
       return `Ein Bolzen bekommt ein Gewinde M${p.d} mit Gewindefreistich Form A (Regelfall). Auszug aus der Tabelle (TB S. 90) für M${p.d}: P = ${fmt(f[0])} mm, r = ${fmt(f[1])} mm, d<sub>g</sub> = d − ${fmt(f[2])} (h13), g₁ min = ${fmt(f[3])} mm. Bestimme die Werte für die vereinfachte Angabe «⌀d<sub>g</sub> h13×g₁×R».`;
@@ -200,10 +200,10 @@ export const AUFGABEN_NA: Task[] = [
       const f = freistichAussen(p.d);
       return [
         { k: 'a) Gewindelänge bis zum Freistich', unit: 'mm', v: p.l - f.g, d: 1 },
-        wahl('b) Trägst du die Gewindelänge zusätzlich ein?', p.o[0], 'Nein, sie folgt aus der Länge und der Freistichbreite.', [
-          ['Ja, die Werkstatt braucht jede Länge einzeln.', 'Dann wäre die Länge doppelt bestimmt (überbestimmt). In der Klausur gab es dafür Abzug.'],
-          ['Ja, aber nur in Klammern als Prüfmass.', 'Ein Hilfsmass ist nicht nötig. Die Länge ergibt sich klar aus Länge und Freistich.'],
-          ['Nein, Gewindelängen werden nie bemasst.', 'Ohne Freistich bemasst man die nutzbare Gewindelänge b. Hier legt der Freistich sie fest.'],
+        wahl('b) Trägst du die Gewindelänge zusätzlich ein?', p.o[0], 'Nein, sie folgt aus der Länge und dem Freistich.', [
+          ['Ja, die Werkstatt braucht jede Länge einzeln.', 'Dann wäre die Länge doppelt bestimmt (überbestimmt). In der Klausur Bemassung stand dazu: «Wird nicht bemasst».'],
+          ['Ja, aber nur in Klammern als Hilfsmass dazu.', 'Ein Hilfsmass ist nicht nötig. Die Länge ergibt sich klar aus Länge und Freistich.'],
+          ['Nein, Gewindelängen bemasst man grundsätzlich nie.', 'Ohne Freistich bemasst man die nutzbare Gewindelänge b. Hier legt der Freistich sie fest.'],
         ]),
       ];
     },
@@ -252,7 +252,7 @@ export const AUFGABEN_NA: Task[] = [
   ]),
   wahl('b) Bis wohin geht im Schnitt A-A die Schraffur?', p.o[1], 'bis zum Kerndurchmesser', [
     ['bis zum Aussendurchmesser', 'Beim Innengewinde liegt der Aussendurchmesser im Material. Die Schraffur geht darüber.'],
-    ['bis zur Mittellinie', 'Im Kernloch ist kein Material, also keine Schraffur.'],
+    ['bis zur Mitte der Bohrung', 'Im Kernloch ist kein Material, also keine Schraffur.'],
   ]),
   wahl(`c) Wie bemasst du das Durchgangsgewinde?`, p.o[2], `nur M${p.d}, ohne Tiefe`, [
     [`M${p.d} mit Gewindetiefe`, 'Eine Tiefe braucht nur das Grundloch. Ohne Tiefe heisst: Das Gewinde geht ganz durch.'],

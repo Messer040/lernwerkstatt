@@ -679,6 +679,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     gw25: ['a ≈ d : 10', 'a_min = grösserer Wert von 2 · Linienbreite und 0,7 mm'],
     gw27: ['Kernloch-Bohrer = d − P'],
     gw28: ['Kernloch-Bohrer = d − P'],
+    gw29: [], // Steigung nur ablesen (M8×1), keine Formel
     gw30: ['d_g = d − Tabellenwert'],
     gw31: ['Gewindelänge = Länge bis Bund − g₁'],
   },

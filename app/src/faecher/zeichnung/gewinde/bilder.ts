@@ -1,7 +1,7 @@
 // Gewindedarstellung: eigene Zeichnungen (keine Buchbilder).
 // Regeln: Aussengewinde: Aussen-Ø breit, Kern-Ø schmal. Innengewinde im Schnitt: Kern-Ø breit, Aussen-Ø schmal.
 // Nutzbare Gewindelänge/-tiefe: breite Linie. Seitenansicht: Fase nicht gezeichnet, schmale Linie als ¾-Kreis.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, ref, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.2, N = 0.9; // breite und schmale Linie
@@ -28,10 +28,10 @@ export type Kreisart = 'innen' | 'aussen' | 'beideVoll' | 'vertauscht';
 function kreise(s: S, cx: number, cy: number, art: Kreisart) {
   const ra = 42, rk = 34;
   const voll = (r: number, w: number) => s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.INK, 'stroke-width': w }));
-  if (art === 'innen') { voll(rk, B); bogen(s, cx, cy, ra, -80, 190, N); }
-  if (art === 'aussen') { voll(ra, B); bogen(s, cx, cy, rk, -80, 190, N); }
+  if (art === 'innen') { voll(rk, B); bogen(s, cx, cy, ra, 10, 280, N); }
+  if (art === 'aussen') { voll(ra, B); bogen(s, cx, cy, rk, 10, 280, N); }
   if (art === 'beideVoll') { voll(ra, B); voll(rk, N); }
-  if (art === 'vertauscht') { voll(ra, N); bogen(s, cx, cy, rk, -80, 190, B); }
+  if (art === 'vertauscht') { voll(ra, N); bogen(s, cx, cy, rk, 10, 280, B); }
   mitte(s, cx - 56, cy, cx + 56, cy); mitte(s, cx, cy - 56, cx, cy + 56);
 }
 
@@ -66,8 +66,10 @@ export function aussengewinde(o: { m?: string; b?: string; titel?: string } = {}
     txt(s, (xb + xe) / 2, cy + ra + 32, o.b, blau);
   }
   if (o.m) {
-    L(s, 200, cy - ra, 200, cy + ra, 1);
-    txt(s, 214, cy + 20, o.m, { ...blau, transform: `rotate(-90 214 ${cy + 20})` });
+    // Nenndurchmesser am Gewinde bemassen, Masspfeile am Aussendurchmesser (breite Linie)
+    const xm = 380;
+    line(s, xm, cy - ra, xm, cy + ra, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+    txt(s, xm - 7, cy, o.m, { ...blau, transform: `rotate(-90 ${xm - 7} ${cy})` });
   }
   return s;
 }

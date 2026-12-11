@@ -15,7 +15,7 @@ export const gewinde: Kapitel = {
     { name: 'Schraffur (NA S. 82)', f: 'aussen bis Aussen-Ø · innen bis Kern-Ø', g: 'die Schraffur endet immer an der breiten Linie' },
     { name: 'Linienabstand (NA S. 82)', f: 'a ≈ d/10 · a ≥ 2 × breite Linie · a ≥ 0,7 mm', g: 'Abstand zwischen breiter und schmaler Linie ≈ Gewindetiefe; der grössere Mindestwert gilt' },
     { name: 'Verdecktes Gewinde', f: 'alles schmale Strichlinie', g: 'Aussen- und Kern-Ø gleiche Strichlinien; Stirnansicht: innen Aussen-Ø, aussen Kern-Ø als ¾-Kreis; nutzbare Länge schmale Strichlinie' },
-    { name: 'Weglassen (NA S. 83)', f: 'Gewindeauslauf nur aus Funktionsgründen · Fasenkante in der Stirnansicht nie', g: 'verschraubt: Anfasung und Auslauf weg, Aussengewinde verdeckt Innengewinde; Gewindeeinsätze aus Draht konventionell, nicht detailliert' },
+    { name: 'Weglassen (NA S. 83)', f: 'Gewindeauslauf nur aus Funktionsgründen · Fasenkante (übliche Grösse) in der Stirnansicht nicht', g: 'verschraubt: Anfasung und Auslauf weg, Aussengewinde verdeckt Innengewinde; Gewindeeinsätze aus Draht konventionell, nicht detailliert' },
     { name: 'Bezeichnung (NA S. 234)', f: 'M8 · M8×1 · M10-LH', g: 'Regelgewinde ohne Steigung, Feingewinde mit Steigung P, Linksgewinde LH; Toleranzklasse nur, wenn die normale nicht genügt' },
     { name: 'Bemassen', f: 'M10 · b · t₁', g: 'Gewindeart mit Aussen-Ø, nutzbare Gewindelänge/-tiefe b, beim Grundloch die Bohrlochtiefe t₁' },
     { name: 'Kernloch', f: 'Kernlochbohrer-Ø = d − P', g: 'P = Steigung, z. B. M10: P = 1,5 → 8,5 mm. Tabelle TB S. 214 rundet auf handelsübliche Bohrer: M8 6,8 · M12 10,2. Feingewinde M10×1,25 → 8,75' },
