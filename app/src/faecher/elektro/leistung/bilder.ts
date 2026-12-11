@@ -180,7 +180,7 @@ export function kocher(o: { m: string; von: string; bis: string; P: string }) {
 }
 
 /** Wechselspannung über der Zeit. f = 50 Hz, eine Periode. */
-export function sinus(o: { max?: string; eff?: string; T?: string; t?: number; tText?: string; uText?: string; achse?: boolean } = {}) {
+export function sinus(o: { max?: string; eff?: string; T?: string; t?: number; tText?: string; uText?: string; achse?: boolean; gr?: 'u' | 'i' } = {}) {
   const s = blatt(330, 'Wechselspannung über der Zeit');
   const X0 = 120, Y0 = 165, W = 400, H = 105;
   const X = (ms: number) => X0 + (ms / 20) * W, Y = (a: number) => Y0 - a * H;
@@ -197,7 +197,7 @@ export function sinus(o: { max?: string; eff?: string; T?: string; t?: number; t
   s.append(el('path', { d, fill: 'none', stroke: C.V, 'stroke-width': 3.2 }));
   line(s, X0, Y0, X(22) + 22, Y0, { 'stroke-width': 2, 'marker-end': ref(s, 'D') });
   line(s, X0, Y(-1.1), X0, Y(1) - 40, { 'stroke-width': 2, 'marker-end': ref(s, 'D') });
-  T(s, X0 - 12, Y(1) - 26, 'u', { ...ende, ...fett(C.L) }); T(s, X(22) + 28, Y0 + 7, 't');
+  T(s, X0 - 12, Y(1) - 26, o.gr ?? 'u', { ...ende, ...fett(o.gr === 'i' ? C.M : C.L) }); T(s, X(22) + 28, Y0 + 7, 't');
   if (o.achse) [5, 10, 15, 20].forEach((ms) => { line(s, X(ms), Y0 - 5, X(ms), Y0 + 5, D); T(s, X(ms) + (ms === 10 ? -16 : ms === 20 ? 20 : 0), Y0 + 27, String(ms), mitte); });
   if (o.achse) T(s, 612, Y0 + 34, 'in ms', mitte);
   if (o.t !== undefined) {
@@ -212,6 +212,32 @@ export function sinus(o: { max?: string; eff?: string; T?: string; t?: number; t
     line(s, X0, 294, X(20), 294, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
     T(s, X(10), 320, o.T, mitte);
   }
+  return s;
+}
+
+/** Sinus über eine Periode mit einem Pegel a (0 bis 1): Die Kurve erreicht ihn zweimal, bei t_1 und t_2. */
+export function pegel(o: { a: number; uText: string; t1: string; t2: string }) {
+  const s = blatt(330, 'Zeitpunkte zu einem Momentanwert');
+  const X0 = 120, Y0 = 175, W = 400, H = 115;
+  const X = (ph: number) => X0 + ph * W, Y = (a: number) => Y0 - a * H;
+  let d = `M${X0},${Y0}`;
+  for (let k = 1; k <= 110; k++) d += `L${X(k / 100).toFixed(1)},${Y(Math.sin((k / 100) * 2 * Math.PI)).toFixed(1)}`;
+  const p1 = Math.asin(o.a) / (2 * Math.PI), p2 = 0.5 - p1;
+  line(s, X0, Y(o.a), X(0.75), Y(o.a), { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '7 5' });
+  s.append(el('path', { d, fill: 'none', stroke: C.V, 'stroke-width': 3.2 }));
+  line(s, X0, Y0, X(1.1) + 22, Y0, { 'stroke-width': 2, 'marker-end': ref(s, 'D') });
+  line(s, X0, Y(-1.1), X0, Y(1) - 34, { 'stroke-width': 2, 'marker-end': ref(s, 'D') });
+  T(s, X0 - 12, Y(1) - 20, 'u', { ...ende, ...fett(C.L) }); T(s, X(1.1) + 28, Y0 + 7, 't');
+  T(s, X0 - 10, Y(o.a) + 7, o.uText, { ...ende, ...fett(C.L) });
+  [[p1, o.t1], [p2, o.t2]].forEach(([ph, n], i) => {
+    const x = X(ph as number);
+    line(s, x, Y(o.a), x, Y0 + 8, { stroke: C.INK, 'stroke-width': 2, 'stroke-dasharray': '4 4' });
+    s.append(el('circle', { cx: x, cy: Y(o.a), r: 6, fill: C.R }));
+    const links = i === 0 && x - X0 > 50;
+    T(s, x + (links ? -6 : 6), Y0 + 32, n as string, { 'text-anchor': links ? 'end' : 'start', 'font-weight': 600 });
+  });
+  line(s, X(1), Y0 - 6, X(1), Y0 + 6, D); line(s, X(0.5), Y0 - 6, X(0.5), Y0 + 6, D);
+  T(s, X(1) + 8, Y0 + 30, 'T');
   return s;
 }
 

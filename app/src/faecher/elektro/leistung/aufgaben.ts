@@ -166,6 +166,60 @@ export const AUFGABEN: Task[] = sauber([
 
   // ================= Reihe und parallel =================
   task({
+    id: 'el32', karte: 'leist', stufe: 2, familie: 'rechnen', src: RB + '143, Beispiel, und S. 144, Aufgabe 7',
+    title: 'Anlasser: zugeführte Leistung und Wirkungsgrad',
+    gen: erst({ U: 10.5, I: 480, P2: 2.2 }, () => {
+      const U = pick([9.6, 10, 10.5, 11]), I = pick([300, 400, 480, 600]);
+      return { U, I, P2: Math.round((U * I * pick([0.42, 0.48, 0.55])) / 100) / 10 };
+    }),
+    draw: (p) => B.kreis({ name: 'Anlasser', last: 'motor', U: `${fmt(p.U)} V`, I: `I = ${p.I} A`, P: `P_2 = ${fmt(p.P2)} kW` }),
+    text: (p) => `Der Anlasser eines Gabelstaplers liegt beim Start an ${sp('U = ' + fmt(p.U) + ' V')} Gleichspannung und nimmt ${st('I = ' + p.I + ' A')} auf. An den Zahnkranz gibt er ${le('P_2 = ' + fmt(p.P2) + ' kW')} ab. Berechne a) die zugeführte Leistung P_1 in kW und b) den Wirkungsgrad η.`,
+    asks: (p) => [{ k: 'a) P_1', unit: 'kW', v: (p.U * p.I) / 1000, d: 3 }, { k: 'b) η', unit: '', v: (p.P2 * 1000) / (p.U * p.I), d: 3 }],
+    fehler: (p) => [
+      { ask: 0, v: p.P2, msg: 'Das ist die abgegebene Leistung. Die zugeführte rechnest du aus U und I.' },
+      { ask: 1, v: (p.U * p.I) / (p.P2 * 1000), msg: 'Umgekehrt geteilt. η = P_2 : P_1 ist immer kleiner als 1.' },
+    ],
+    tipps: () => ['Bei Gleichspannung gilt P = U · I auch für einen Motor.', 'P_1 = U · I. Durch 1000 gibt kW.', 'η = P_2 : P_1, beide in kW.'],
+    loesung: (p) => {
+      const P1 = (p.U * p.I) / 1000;
+      return [
+        `a) ${eq(`${le('P_1')} = ${sp('U')} · ${st('I')} = ${fmt(p.U)} V · ${p.I} A = ${fmt(p.U * p.I)} W = ${le(f3(P1) + ' kW')}`)}`,
+        `b) ${eq(`η = ${le('P_2')} : ${le('P_1')} = ${fmt(p.P2)} kW : ${f3(P1)} kW = ${f3((p.P2 * 1000) / (p.U * p.I))}`)}`,
+        'Mehr als die Hälfte geht als Wärme verloren: in den Wicklungen und in den Lagern. Darum soll man nie länger als ein paar Sekunden starten.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'el33', karte: 'leist', stufe: 2, familie: 'kette', src: 'Kreativ · kombiniert, nach Rechenbuch Metall, S. 144, Aufgabe 4',
+    title: 'Glühlampe oder LED: gleich viel Licht',
+    gen: erst({ P: 60, e: 0.3 }, () => ({ P: pick([40, 60, 75, 100]), e: pick([0.25, 0.3]) })),
+    draw: (p) => B.kette([{ name: 'Glühlampe', eta: 'η = 0,05' }], [`P_1 = ${p.P} W`, 'P_2 = ?']),
+    text: (p) => `Eine Glühlampe in der Werkstatt hat ${le('P_1 = ' + p.P + ' W')}. Nimm an: Ihr Wirkungsgrad ist η = 0,05, der Rest wird Wärme. Eine LED-Lampe hat η = ${fmt(p.e)}. Sie soll gleich viel Licht geben. Berechne a) die Lichtleistung P_2, b) die Leistung P_1 der LED-Lampe und c) die Ersparnis K in Fr. für 1000 h Betrieb bei K_p = 0,30 Fr./(kW·h).`,
+    asks: (p) => {
+      const P2 = p.P * 0.05, PL = P2 / p.e;
+      return [{ k: 'a) P_2', unit: 'W', v: P2 }, { k: 'b) P_1 LED', unit: 'W', v: PL }, { k: 'c) K', unit: 'Fr.', v: ((p.P - PL) * 1000 * 0.3) / 1000 }];
+    },
+    fehler: (p) => {
+      const P2 = p.P * 0.05;
+      return [
+        { ask: 0, v: p.P / 0.05, msg: 'Das Licht ist nur ein kleiner Teil der zugeführten Leistung: P_2 = η · P_1.' },
+        { ask: 1, v: P2 * p.e, msg: 'Die LED muss mehr aufnehmen, als sie als Licht abgibt: P_1 = P_2 : η.' },
+        { ask: 2, v: (p.P * 1000 * 0.3) / 1000, msg: 'Die LED braucht auch Strom. Gespart wird nur der Unterschied.' },
+      ];
+    },
+    tipps: () => ['Gleich viel Licht heisst: gleiche Lichtleistung P_2.', 'P_2 = η · P_1 bei der Glühlampe, dann P_1 = P_2 : η bei der LED.', 'Ersparnis: Unterschied der Leistungen mal Zeit mal Preis.'],
+    loesung: (p) => {
+      const P2 = p.P * 0.05, PL = P2 / p.e, dW = ((p.P - PL) * 1000) / 1000;
+      return [
+        `a) ${eq(`${le('P_2')} = η · ${le('P_1')} = 0,05 · ${p.P} W = ${le(fmt(P2) + ' W')}`)}`,
+        `b) ${eq(`${le('P_1')} = ${le('P_2')} : η = ${fmt(P2)} W : ${fmt(p.e)} = ${le(fmt(PL) + ' W')}`)}`,
+        `c) ${eq(`${le('W')} = (${p.P} W − ${fmt(PL)} W) · 1000 h = ${fmt(dW)} kW·h`)}, ${eq(`K = ${le('W')} · K_p = ${fmt(dW)} kW·h · 0,30 Fr./(kW·h) = ${fr(dW * 0.3)} Fr.`)}`,
+      ];
+    },
+  }),
+
+  task({
     id: 'el7', karte: 'schalt', stufe: 2, familie: 'rechnen', src: 'nach Tabellenbuch Metall, S. 54 und 56',
     title: 'Leistung in der Reihenschaltung',
     gen: erst({ U: 24, a: 20, b: 30 }, () => ({ U: pick([12, 24, 48]), ...pick([{ a: 10, b: 15 }, { a: 12, b: 24 }, { a: 18, b: 30 }, { a: 8, b: 40 }]) })),
@@ -512,6 +566,73 @@ export const AUFGABEN: Task[] = sauber([
     },
   }),
 
+  task({
+    id: 'el34', karte: 'wechsel', stufe: 3, familie: 'umgekehrt', src: RB + '147, Aufgabe 8',
+    title: 'Wann erreicht die Spannung diesen Wert?',
+    gen: erst({ f: 50, U: 325, u: 200 }, () => ({ f: 50, U: 325, u: pick([100, 150, 230, 280, 300]) })),
+    draw: (p) => B.pegel({ a: p.u / p.U, uText: `u = ${p.u} V`, t1: 't_1 = ?', t2: 't_2 = ?' }),
+    text: (p) => `Eine Wechselspannung hat f = ${p.f} Hz und ${sp('U_max = ' + fmt(p.U) + ' V')}. Nach dem Nulldurchgang steigt sie an. a) Nach welcher Zeit t_1 erreicht sie zum ersten Mal ${sp('u = ' + p.u + ' V')}? b) Zu welcher Zeit t_2 hat sie in der gleichen Halbwelle wieder diesen Wert? Gib beide Zeiten in ms an.`,
+    asks: (p) => {
+      const w = 2 * Math.PI * p.f, t1 = Math.asin(p.u / p.U) / w;
+      return [{ k: 'a) t_1', unit: 'ms', v: t1 * 1000 }, { k: 'b) t_2', unit: 'ms', v: (1 / (2 * p.f) - t1) * 1000 }];
+    },
+    fehler: (p) => {
+      const w = 2 * Math.PI * p.f, t1 = Math.asin(p.u / p.U) / w, T = 1 / p.f;
+      return [
+        { ask: 0, v: ((Math.asin(p.u / p.U) * 180) / Math.PI / w) * 1000, msg: 'Dein Rechner steht auf DEG. sin⁻¹ muss im Bogenmass kommen: Modus RAD.' },
+        { ask: 1, v: (T - t1) * 1000, msg: 'Bei T − t_1 ist die Spannung schon negativ. Die Halbwelle endet bei T : 2.' },
+        { ask: 1, v: 2 * t1 * 1000, msg: 'Die Kurve ist um die Spitze bei T : 4 gespiegelt. t_2 = T : 2 − t_1.' },
+      ];
+    },
+    tipps: () => ['u = U_max · sin(ω · t). Gesucht ist jetzt t.', 'sin(ω · t) = u : U_max, also ω · t = sin⁻¹(u : U_max) im Modus RAD.', 'Die Halbwelle ist gespiegelt: t_2 = T : 2 − t_1.'],
+    loesung: (p) => {
+      const w = 2 * Math.PI * p.f, x = Math.asin(p.u / p.U), t1 = x / w, T2 = 1 / (2 * p.f);
+      return [
+        `${eq(`ω = 2 · π · f = 2 · π · ${p.f} 1/s = ${fmt(w)} 1/s`)}`,
+        `${eq(`sin(ω · t_1) = ${sp('u')} : ${sp('U_max')} = ${p.u} V : ${fmt(p.U)} V = ${fmt(p.u / p.U, 4)}`)}`,
+        `a) ${eq(`t_1 = sin⁻¹(${sp('u')} : ${sp('U_max')}) : ω = ${fmt(x, 4)} : ${fmt(w)} 1/s = ${fmt(t1 * 1000, 3)} ms`)}`,
+        `b) ${eq(`t_2 = T : 2 − t_1 = ${fmt(T2 * 1000, 3)} ms − ${fmt(t1 * 1000, 3)} ms = ${fmt((T2 - t1) * 1000, 3)} ms`)}`,
+        'Kontrolle im Bild: Beide Punkte liegen gleich weit von der Spitze entfernt.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'el35', karte: 'wechsel', stufe: 3, familie: 'kette', knobel: true, src: RB + '147, Aufgabe 11',
+    title: 'Vom Momentanwert zum Effektivwert',
+    gen: erst({ i: 15, t: 1.5, tc: 4 }, () => ({ i: pick([10, 15, 20, 25]), t: pick([1, 1.5, 2, 2.5]), tc: pick([3, 4, 6]) })),
+    draw: (p) => B.sinus({ t: p.t, uText: `i = ${p.i} A`, achse: true, gr: 'i' }),
+    text: (p) => `Ein sinusförmiger Wechselstrom mit f = 50 Hz hat ${fmt(p.t)} ms nach dem Nulldurchgang den Momentanwert ${st('i = ' + p.i + ' A')}. Berechne a) den Maximalwert I_max, b) den Effektivwert I_eff, c) den Momentanwert i nach ${p.tc} ms und d) die Zeit nach dem Nulldurchgang, bei der i = ${fmt(p.i / 2)} A zum ersten Mal erreicht wird.`,
+    asks: (p) => {
+      const w = 2 * Math.PI * 50, I = p.i / Math.sin((w * p.t) / 1000);
+      return [
+        { k: 'a) I_max', unit: 'A', v: I },
+        { k: 'b) I_eff', unit: 'A', v: I / W2 },
+        { k: 'c) i', unit: 'A', v: I * Math.sin((w * p.tc) / 1000), tol: 0.02 },
+        { k: 'd) t', unit: 'ms', v: (Math.asin(p.i / 2 / I) / w) * 1000 },
+      ];
+    },
+    fehler: (p) => {
+      const w = 2 * Math.PI * 50, I = p.i / Math.sin((w * p.t) / 1000);
+      return [
+        { ask: 0, v: p.i * W2, msg: 'Der Momentanwert ist nicht der Effektivwert. Rechne aus i = I_max · sin(ω · t) zurück.' },
+        { ask: 1, v: I * W2, msg: 'Der Effektivwert ist kleiner als der Maximalwert: durch √2.' },
+        { ask: 3, v: (p.t / 2), msg: 'Der Sinus ist keine Gerade. Halber Strom heisst nicht halbe Zeit.' },
+      ];
+    },
+    tipps: () => ['i = I_max · sin(ω · t), mit ω = 2 · π · 50 1/s und t in s. Rechner auf RAD.', 'I_max = i : sin(ω · t), dann I_eff = I_max : √2.', 'Für d: ω · t = sin⁻¹(i : I_max), dann t = … : ω.'],
+    loesung: (p) => {
+      const w = 2 * Math.PI * 50, s1 = Math.sin((w * p.t) / 1000), I = p.i / s1, ic = I * Math.sin((w * p.tc) / 1000), td = Math.asin(p.i / 2 / I) / w;
+      return [
+        `${eq(`ω · t = 2 · π · 50 1/s · ${fmt(p.t / 1000, 4)} s = ${fmt((w * p.t) / 1000, 4)}`)}, ${eq(`sin(${fmt((w * p.t) / 1000, 4)}) = ${fmt(s1, 4)}`)}`,
+        `a) ${eq(`${st('I_max')} = ${st('i')} : sin(ω · t) = ${p.i} A : ${fmt(s1, 4)} = ${st(fmt(I) + ' A')}`)}`,
+        `b) ${eq(`${st('I_eff')} = ${st('I_max')} : √2 = ${fmt(I)} A : √2 = ${st(fmt(I / W2) + ' A')}`)}`,
+        `c) ${eq(`${st('i')} = ${st('I_max')} · sin(ω · t) = ${fmt(I)} A · sin(2 · π · 50 1/s · ${fmt(p.tc / 1000, 4)} s) = ${st(fmt(ic) + ' A')}`)}`,
+        `d) ${eq(`t = sin⁻¹(${st('i')} : ${st('I_max')}) : ω = sin⁻¹(${fmt(p.i / 2)} A : ${fmt(I)} A) : ${fmt(w)} 1/s = ${fmt(td * 1000, 3)} ms`)}`,
+      ];
+    },
+  }),
+
   // ================= Motoren und Absicherung =================
   task({
     id: 'el22', karte: 'motor', stufe: 2, familie: 'rechnen', src: RB + '294, Aufgabe 3 und S. 295, Aufgabe 1',
@@ -688,6 +809,62 @@ export const AUFGABEN: Task[] = sauber([
         `c) ${eq(`${st('I')} = ${le('P_1')} : (√3 · ${sp('U')} · cos φ) = ${fmt(P1 * 1000)} W : (√3 · 400 V · ${fmt(p.c)}) = ${st(fmt((P1 * 1000) / (W3 * 400 * p.c)) + ' A')}`)}`,
       ];
     },
+  }),
+
+  task({
+    id: 'el36', karte: 'motor', stufe: 3, familie: 'kette', src: RB + '149, Aufgabe 5',
+    title: 'Schweissumformer: Wie gross ist die Schweissspannung?',
+    gen: erst({ P: 6, m: 0.86, g: 0.9, I: 300 }, () => ({ P: pick([5, 6, 7.5, 9]), m: pick([0.84, 0.86, 0.88]), g: pick([0.85, 0.9]), I: pick([250, 300, 350, 400]) })),
+    draw: (p) => B.kette([{ name: 'Motor', eta: `η_M = ${fmt(p.m)}` }, { name: 'Generator', eta: `η_G = ${fmt(p.g)}` }], [`P_1 = ${fmt(p.P)} kW`, 'P_2', 'P_3 = ?']),
+    text: (p) => `Ein Schweissumformer besteht aus einem Drehstrommotor und einem Generator für Gleichstrom. Der Motor nimmt aus dem Netz ${le('P_1 = ' + fmt(p.P) + ' kW')} auf, sein Leistungsfaktor ist cos φ = 0,8. Wirkungsgrade: Motor η_M = ${fmt(p.m)}, Generator η_G = ${fmt(p.g)}. Der Schweissstrom ist höchstens ${st('I = ' + p.I + ' A')}. Berechne a) die Leistung P_3, die der Generator abgibt, und b) die grösste Schweissspannung U.`,
+    asks: (p) => { const P3 = p.P * p.m * p.g; return [{ k: 'a) P_3', unit: 'kW', v: P3, d: 3 }, { k: 'b) U', unit: 'V', v: (P3 * 1000) / p.I }]; },
+    fehler: (p) => {
+      const P3 = p.P * p.m * p.g;
+      return [
+        { ask: 0, v: P3 * 0.8, msg: 'cos φ steckt schon in P_1. P_1 ist die Wirkleistung aus dem Netz. Hier brauchst du cos φ nicht.' },
+        { ask: 0, v: p.P / p.m / p.g, msg: 'Vorwärts durch die Kette wird die Leistung kleiner: mal η.' },
+        { ask: 1, v: (p.P * 1000) / p.I, msg: 'Du hast P_1 genommen. Am Schweissgerät kommt nur P_3 an.' },
+        { ask: 1, v: (P3 * 800) / p.I, msg: 'cos φ gehört hier nicht in die Rechnung. P_1 ist schon die Wirkleistung.' },
+      ];
+    },
+    tipps: () => ['Zeichne die Kette: Netz → Motor → Generator → Lichtbogen.', 'P_3 = P_1 · η_M · η_G. cos φ brauchst du nicht, P_1 ist schon die Wirkleistung.', 'Generator gibt Gleichstrom: U = P_3 : I, mit P_3 in W.'],
+    loesung: (p) => {
+      const P2 = p.P * p.m, P3 = P2 * p.g;
+      return [
+        `${eq(`${le('P_2')} = ${le('P_1')} · η_M = ${fmt(p.P)} kW · ${fmt(p.m)} = ${f3(P2)} kW`)}`,
+        `a) ${eq(`${le('P_3')} = ${le('P_2')} · η_G = ${f3(P2)} kW · ${fmt(p.g)} = ${le(f3(P3) + ' kW')}`)}`,
+        `b) ${eq(`${sp('U')} = ${le('P_3')} : ${st('I')} = ${fmt(P3 * 1000)} W : ${p.I} A = ${sp(fmt((P3 * 1000) / p.I) + ' V')}`)}`,
+        'cos φ = 0,8 war eine überflüssige Angabe. Du brauchst ihn nur, wenn du P_1 aus U und I rechnest.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'el37', karte: 'motor', stufe: 2, familie: 'schaetzen', src: 'Kreativ · Kopfrechnen, Formeln nach Tabellenbuch Metall, S. 56',
+    title: 'Steckdose oder Drehstromdose: Wie viel mehr Leistung?',
+    gen: () => ({ I: pick([10, 16]), o: ord(4) }),
+    draw: (p) => B.ofenDrehstrom({ name: 'Heizgerät', P: 'P = ?', F: `je ${p.I} A`, I: `I = ${p.I} A` }),
+    text: (p) => `Ein Heizgerät mit Heizwiderständen darf höchstens ${st('I = ' + p.I + ' A')} pro Leiter ziehen. Rechne zuerst im Kopf, dann genau. a) Leistung an einer Wechselstromsteckdose mit ${sp('230 V')}? b) Leistung an einer Drehstromdose mit ${sp('400 V')}? c) Warum ist b) etwa dreimal so gross?`,
+    asks: (p) => [
+      { k: 'a) P', unit: 'kW', v: (230 * p.I) / 1000, d: 3 },
+      { k: 'b) P', unit: 'kW', v: (W3 * 400 * p.I) / 1000, d: 3 },
+      W('c) Grund', p.o[0], 'Drei Leiter liefern je 230 V · I, zusammen dreimal so viel.', [
+        ['Der Verkettungsfaktor √3 macht die Leistung dreimal so gross.', '√3 ist nur 1,73. Dazu kommt 400 V statt 230 V. Zusammen: √3 · 400 V ≈ 3 · 230 V.'],
+        ['Die Spannung 400 V ist dreimal so gross wie die Spannung 230 V.', '400 V : 230 V ≈ 1,73, also nur √3-mal so gross.'],
+        ['Der Leistungsfaktor ist im Drehstromnetz dreimal so gross.', 'Bei Heizwiderständen ist cos φ = 1, in beiden Netzen. Grösser als 1 geht nicht.'],
+      ]),
+    ],
+    fehler: (p) => [
+      { ask: 1, v: (400 * p.I) / 1000, msg: 'Bei Drehstrom gehört √3 in die Formel: P = √3 · U · I.' },
+      { ask: 1, v: (3 * 400 * p.I) / 1000, msg: 'Nicht 3, sondern √3 mal 400 V. Die 400 V sind schon zwischen zwei Leitern gemessen.' },
+    ],
+    tipps: () => ['Kopfrechnen: 230 V · 10 A = 2300 W. Bei 16 A etwa 3,7 kW.', 'Drehstrom ohne cos φ (Heizgerät): P = √3 · U · I.', '400 V = √3 · 230 V. Also ist √3 · 400 V = 3 · 230 V.'],
+    loesung: (p) => [
+      `a) ${eq(`${le('P')} = ${sp('U')} · ${st('I')} = 230 V · ${p.I} A = ${fmt(230 * p.I)} W = ${le(fmt((230 * p.I) / 1000, 3) + ' kW')}`)}`,
+      `b) ${eq(`${le('P')} = √3 · ${sp('U')} · ${st('I')} = √3 · 400 V · ${p.I} A = ${fmt(W3 * 400 * p.I)} W = ${le(fmt((W3 * 400 * p.I) / 1000, 3) + ' kW')}`)}`,
+      `c) ${eq('√3 · 400 V ≈ 1,73 · 400 V ≈ 693 V ≈ 3 · 230 V')}. Jeder der drei Leiter führt ${p.I} A bei 230 V gegen den Neutralleiter. Das gibt die dreifache Leistung einer Steckdose.`,
+      'Der Faktor √3 (Verkettungsfaktor) allein macht nur 73 % mehr, wenn U und I gleich bleiben (Rechenbuch Metall, S. 148).',
+    ],
   }),
 
   // ================= Transformator =================

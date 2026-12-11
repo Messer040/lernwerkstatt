@@ -468,4 +468,5 @@ Alle Metall-Bücher liegen jetzt als PDF mit Bildern im privaten Repo (`unterlag
 - [x] **K13 Fussnote Kleben** (erledigt 11.12.: kf-uebersicht, kf-flaeche) (S): Nachschlagen «Kleben, Falzen, Druckfügen»: «Bei Klebeverbindungen wird das Klebemittel nicht dargestellt.»
 - [ ] **K14 Form- und Lageprüfung p11** (S): FK S. 67 Tabelle 1 (Ersatzweise prüfbare Komponenten) einbauen: Ebenheit → Geradheit; Parallelität → Geradheit, Ebenheit; Zylindrizität → Geradheit, Rundheit, Parallelität; Koaxialität → Rundlauf, Gesamtrundlauf; Gesamtrundlauf → Geradheit, Rundheit, Rundlauf; Gesamtplanlauf → Rechtwinkligkeit, Planlauf, Ebenheit.
 - [ ] **K15 Messschieber-Variante cm** (S, Optik): FK S. 26 Bild 2 zeigt Skala in cm-Zahlen. Variante dazu bauen, mm bleibt Standard.
+- [ ] **Elektro-Leistung: Momentanwert rückwärts prüfungsrelevant?** (S, 11.12., Elias fragen): el34/el35 rechnen den Zeitpunkt aus dem Momentanwert mit sin⁻¹ (RB S. 147, Aufgaben 8 und 11). Kommt das in der Schule dran? Sonst nur als Knobelaufgabe lassen.
 - [ ] **K16 Video-Standbilder** (S, Elias fragen): «Non-impact/Impact» und «zwei O-Ringe 9:35» – weiss Elias es nicht mehr, Standbilder streichen.
