@@ -12,7 +12,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P36 Welle-Nabe-Verbindungen und Stifte | LW 6 Agenten P30–P37 | `maschinen/welle-nabe` | 11.12. 22:45 | 11.12. 23:02: Kapitel mit 30 Aufgaben wn1–wn30, Bilder, Buchtest, Aufgabenbank | Kontrolle: Bildcheck, Screenshots, Antwortlängen, Docs |
 | P37 Zeichnungen lesen | LW 6 Agenten P30–P37 | `zeichnung/zeichnungen-lesen` | 11.12. 22:45 | 11.12. 22:53: Kapitel `zlesen` mit Karte Welle (11) und Schriftfeld (6), Bilder Welle, Einzelheit X, Schnitt Nut, Schriftfeld | Bohrvorrichtung (Gruppenzeichnung + Stückliste) |
 | P28 Arbeit, Energie, Leistung, einfache Maschinen | LW 6 Agenten P30–P37 | `physik/arbeit-energie`, `einfache-maschinen`, `leistung-wirkungsgrad` | 11.12. 22:41 | – | siehe BUECHER.md |
-| P38 Eisen-Kohlenstoff-Diagramm und Gefüge | LW 6 Agenten P30–P37 | `werkstoff/fe-c` | 11.12. 22:44 | – | siehe BUECHER.md |
+| P38 Eisen-Kohlenstoff-Diagramm und Gefüge | LW 6 Agenten P30–P37 | `werkstoff/fe-c` | 11.12. 22:44 | 11.12. 23:07: Kapitel `werkstoff/fe-c` mit 43 Aufgaben, Diagramm-Daten (`fe-c/diagramm.ts`), Bildern, Buchtest gepusht (Bilder noch ungeprüft) | Screenshots 390 px, bildcheck, Wissen/Karteikarten, Docs |
 | P40 Zahnräder und Übersetzung (Abgleich RB) | LW 6 Agenten P30–P37 | `maschinen/zahnrad`, `maschinen/uebersetzung` | 11.12. 22:46 | – | siehe BUECHER.md |
 | P41 Riemen, Ketten, Kupplungen, Wellen (Abgleich) | LW 6 Agenten P30–P37 | `maschinen/riemen-ketten`, `kupplungen`, `wellen` | 11.12. 22:46 | – | siehe BUECHER.md |
 

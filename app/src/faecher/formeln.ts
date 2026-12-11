@@ -546,6 +546,12 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     h5: ['ϑ = ϑ_GS + (30 … 50 °C)'],
     h9: ['ϑ_H = ϑ_GS + (30 … 50 °C)'],
   },
+  'werkstoff/fe-c': {
+    fc26: [], fc27: [], fc28: [], fc33: [], fc35: [], fc36: [],
+    fc29: ['Δϑ = ϑ_1 − ϑ_2'],
+    fc38: ['ϑ_H = ϑ_GSK + 40 °C'],
+    fc39: ['ϑ_GS = ϑ_H − 40 °C'],
+  },
   'werkstoff/korrosion': {
     k6: ['U = E_Cu − E_Zn'],
     k8: ['U = E_Ag − E', 'E = E_Ag − U'],
