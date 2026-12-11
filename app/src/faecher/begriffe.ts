@@ -6,6 +6,7 @@ import type { Begriff } from '../core/types';
 import { BEGRIFFE_MASCHINEN } from './maschinen/karteikarten';
 import { BEGRIFFE_PHYSIK } from './physik/karteikarten';
 import { BEGRIFFE_MATHE } from './mathe/karteikarten';
+import { BEGRIFFE_FERTIGUNG } from './fertigung/karteikarten';
 
 const b = (wort: string, erkl: string): Begriff => ({ wort, erkl });
 
@@ -399,4 +400,4 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
 };
 
 // Neue Prüfungsfragen-Karten (03.12., Physik 04.12.) ersetzen die alten Einträge dieser Kapitel.
-Object.assign(BEGRIFFE, BEGRIFFE_PHYSIK, BEGRIFFE_MASCHINEN, BEGRIFFE_ELEKTRO, BEGRIFFE_WERKSTOFF, BEGRIFFE_MATHE);
+Object.assign(BEGRIFFE, BEGRIFFE_PHYSIK, BEGRIFFE_MASCHINEN, BEGRIFFE_ELEKTRO, BEGRIFFE_WERKSTOFF, BEGRIFFE_MATHE, BEGRIFFE_FERTIGUNG);

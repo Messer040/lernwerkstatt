@@ -109,6 +109,8 @@ import { fertigungEn } from './englisch/fertigung';
 import { WISSEN as WISSEN_ENGLISCH } from './englisch/wissen';
 import { formeln as matheFormeln } from './mathe/formeln';
 import { WISSEN as WISSEN_MATHE } from './mathe/wissen';
+import { drehen } from './fertigung/drehen';
+import { WISSEN as WISSEN_FERTIGUNG } from './fertigung/wissen';
 
 export const FAECHER: Fach[] = [
   {
@@ -155,6 +157,14 @@ export const FAECHER: Fach[] = [
     kapitel: [grundlagen, ansichten, bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
     wissen: [...WISSEN_ZEICHNUNG, ...W_QM],
+  },
+  {
+    id: 'fertigung',
+    title: 'Fertigungstechnik',
+    kurz: 'Drehen: Verfahren, Schnittdaten, Drehzahl, Schnittkraft und Leistung, Rautiefe, Hauptnutzungszeit, Schneidstoffe, Kühlschmierung',
+    kapitel: [drehen],
+    geplant: ['Bohren, Senken, Reiben', 'Fräsen', 'Urformen und additive Fertigung', 'Umformen und Schneiden', 'CNC-Grundlagen'],
+    wissen: WISSEN_FERTIGUNG,
   },
   {
     id: 'englisch',

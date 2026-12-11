@@ -135,7 +135,7 @@ function tief(t: string): string {
   return String(t)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
-    .replace(/_([A-Za-z0-9]+(?:,max)?)/g, '<tspan dy="4" font-size="70%">$1</tspan><tspan dy="-4" font-size="1">​</tspan>');
+    .replace(/_([A-Za-z0-9ε]+(?:,max)?)/g, '<tspan dy="4" font-size="70%">$1</tspan><tspan dy="-4" font-size="1">​</tspan>');
 }
 
 export function txt(s: SVGSVGElement, x: number, y: number, t: string, o: Attrs = {}): SVGTextElement {

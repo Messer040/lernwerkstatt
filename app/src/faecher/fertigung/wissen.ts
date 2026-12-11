@@ -1,0 +1,6 @@
+// Wissensspeicher Fertigungstechnik («Nachschlagen»). Eigene Worte, nie Buchtext wörtlich (Paket P42, 11.12.2026).
+// Pro Kapitel eine Datei <kapitel>/extra.ts mit WISSEN; hier zusammengefasst. Spätere Kapitel hier anhängen.
+import type { Wissen } from '../../core/types';
+import { WISSEN as W_DREHEN } from './drehen/extra';
+
+export const WISSEN: Wissen[] = [...W_DREHEN];
