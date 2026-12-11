@@ -18,7 +18,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
-| P41 Riemen, Ketten, Kupplungen, Wellen (Abgleich) | LW 6 Agenten P30–P37 | 11.12. 23:21 | 11 neue Aufgaben rk30–rk35, ku29–ku30, w31–w33, Formelkarten und Begriffe nach FK/TB, Buchtest, bildcheck ohne neue Funde (e2be77a) |
+| P41 Riemen, Ketten, Kupplungen, Wellen (Abgleich) | LW 6 Agenten P30–P37 | 11.12. 23:21 | 11 neue Aufgaben rk30–rk35, ku29–ku30, w31–w33, Formelkarten und Begriffe nach FK/TB, Buchtest, bildcheck ohne neue Funde (02f1f0a) |
 | P35 Schraubenverbindungen | LW 6 Agenten P30–P37 | 11.12. 22:45 | neu/#/maschinen/schrauben: 36 Aufgaben sv1–sv36, Buchtest, Aufgabenbank 9 Einträge, 3 Fragen an Elias (a589007) |
 | P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | 11.12. 22:44 | Neues Kapitel werkstoff/bezeichnung: 42 Aufgaben, 16 Karteikarten, 12 Nachschlagen, Buchtest |
 | P34 Normbezeichnungen Schrauben, Muttern, Stifte | LW 6 Agenten P30–P37 | 11.12. 22:43 | Neues Kapitel `zeichnung/normbezeichnungen`: 26 Aufgaben, 13 Bilder, Buchtest, bildcheck ohne neue Funde |
