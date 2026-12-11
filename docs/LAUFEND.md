@@ -9,7 +9,6 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| P32 Elektrische Sicherheit | LW 6 Agenten P30–P37 | `elektro/sicherheit` | 11.12. 22:07 | – | siehe BUECHER.md |
 | P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | `werkstoff/bezeichnung` | 11.12. 22:14 | 11.12. 22:38: Kapitel mit 43 Aufgaben, Bildern, Buchtest im Code (noch ohne Build) | Screenshots prüfen, bildcheck, Build, Docs |
 | P34 Normbezeichnungen Schrauben … | LW 6 Agenten P30–P37 | `zeichnung/normbezeichnungen` | 11.12. 22:14 | 11.12. 22:38: Kapitel mit 26 Aufgaben nb1–nb26, Bilder, Buchtest, Tests grün | Bilder prüfen (390 px, bildcheck 2 Funde), Docs (BUECHER, LEHRPLAN), Abschluss |
 | P35 Schraubenverbindungen | LW 6 Agenten P30–P37 | `maschinen/schrauben` | 11.12. 22:14 | – | siehe BUECHER.md |
@@ -19,6 +18,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| P32 Elektrische Sicherheit | LW 6 Agenten P30–P37 | 11.12. 22:41 | Neues Kapitel elektro/sicherheit: 30 Aufgaben si1–si30, 9 Bilder (2 Blueprint), 12 Karteikarten, 9 Nachschlagen, Buchtest; bildcheck ohne neue Funde |
 | P31 Elektrische Leistung und Arbeit | LW 6 Agenten P30–P37 | 11.12. 22:20 | 6 neue Aufgaben el32–el37, Formeln Momentanwert, Buchtest (f2b03a8) |
 | P30 Elektro Grundgrössen, Reihe, Parallel | LW 6 Agenten P30–P37 | 11.12. 22:35 | 9 neue Aufgaben, Buchtest, Aufgabenbank 33 Einträge (511179f) |
 | A11 Korrekturen Buchklärung K1–K16 | LW A11 Buchklärung | 11.12. 22:35 | Alle K erledigt; K7 nur Wörter, Vorzeichen-Frage an Elias (VERBESSERUNGEN) |
