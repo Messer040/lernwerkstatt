@@ -12,13 +12,13 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P36 Welle-Nabe-Verbindungen und Stifte | LW 6 Agenten P30–P37 | `maschinen/welle-nabe` | 11.12. 22:45 | 11.12. 23:02: Kapitel mit 30 Aufgaben wn1–wn30, Bilder, Buchtest, Aufgabenbank | Kontrolle: Bildcheck, Screenshots, Antwortlängen, Docs |
 | P37 Zeichnungen lesen | LW 6 Agenten P30–P37 | `zeichnung/zeichnungen-lesen` | 11.12. 22:45 | 11.12. 23:17: 5 Karten, 33 Aufgaben (Welle, Schriftfeld, Bohrvorrichtung, Schwenkhebel, Blechhebel), Buchtest | Begriffe ergänzen, Antwortlängen, bildcheck, Abschluss |
 | P28 Arbeit, Energie, Leistung, einfache Maschinen | LW 6 Agenten P30–P37 | `physik/arbeit-energie`, `einfache-maschinen`, `leistung-wirkungsgrad` | 11.12. 22:41 | – | siehe BUECHER.md |
-| P38 Eisen-Kohlenstoff-Diagramm und Gefüge | LW 6 Agenten P30–P37 | `werkstoff/fe-c` | 11.12. 22:44 | 11.12. 23:07: Kapitel `werkstoff/fe-c` mit 43 Aufgaben, Diagramm-Daten (`fe-c/diagramm.ts`), Bildern, Buchtest gepusht (Bilder noch ungeprüft) | Screenshots 390 px, bildcheck, Wissen/Karteikarten, Docs |
 | P40 Zahnräder und Übersetzung (Abgleich RB) | LW 6 Agenten P30–P37 | `maschinen/zahnrad`, `maschinen/uebersetzung` | 11.12. 22:46 | 11.12. 23:18: 11 neue Zahnrad-Aufgaben z35–z45 (Schrägverzahnung, Innenverzahnung, Kopfspiel nach Buch, Scheibenfräser), 8 Übersetzung u42–u49, Buchtest (25abb1e) | Screenshots 390 px, bildcheck, Aufgabenbank ergänzen, Docs |
 | P42 Fach Fertigungstechnik + Drehen | LW 6 Agenten P30–P37 | `fertigung/drehen` (+ `faecher/index.ts`) | 11.12. 23:22 | – | siehe BUECHER.md |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| P38 Eisen-Kohlenstoff-Diagramm und Gefüge | LW 6 Agenten P30–P37 | 11.12. 23:24 | Neues Kapitel `werkstoff/fe-c`: 43 Aufgaben, Diagrammdaten für P39 (`fe-c/diagramm.ts`), 9 Bildarten, Buchtest, bildcheck ohne Funde |
 | P41 Riemen, Ketten, Kupplungen, Wellen (Abgleich) | LW 6 Agenten P30–P37 | 11.12. 23:21 | 11 neue Aufgaben rk30–rk35, ku29–ku30, w31–w33, Formelkarten und Begriffe nach FK/TB, Buchtest, bildcheck ohne neue Funde (02f1f0a) |
 | P35 Schraubenverbindungen | LW 6 Agenten P30–P37 | 11.12. 22:45 | neu/#/maschinen/schrauben: 36 Aufgaben sv1–sv36, Buchtest, Aufgabenbank 9 Einträge, 3 Fragen an Elias (a589007) |
 | P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | 11.12. 22:44 | Neues Kapitel werkstoff/bezeichnung: 42 Aufgaben, 16 Karteikarten, 12 Nachschlagen, Buchtest |
