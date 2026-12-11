@@ -212,9 +212,9 @@ export function ersatzTabelle(frage?: number): SVGSVGElement {
   const s = new Zeichnung((y0 + kopf + ERSATZ.length * zh + 10) / E, 'Ersatzweise prüfbare Komponenten').s;
   const xa = 8, xb = 250, xc = 632;
   s.append(el('rect', { x: xa, y: y0, width: xc - xa, height: kopf, fill: '#eef1f5', stroke: C.INK, 'stroke-width': 1.2 }));
-  txt(s, xa + 10, y0 + 24, 'Zusammengesetzte', { 'font-size': 17, 'font-weight': 600 });
-  txt(s, xa + 10, y0 + 46, 'Toleranz', { 'font-size': 17, 'font-weight': 600 });
-  txt(s, xb + 12, y0 + 34, 'Ersatzweise prüfbare Komponenten', { 'font-size': 17, 'font-weight': 600 });
+  txt(s, xa + 10, y0 + 24, 'Zusammengesetzte', { 'font-size': 18, 'font-weight': 600 });
+  txt(s, xa + 10, y0 + 46, 'Toleranz', { 'font-size': 18, 'font-weight': 600 });
+  txt(s, xb + 12, y0 + 34, 'Ersatzweise prüfbare Komponenten', { 'font-size': 18, 'font-weight': 600 });
   ERSATZ.forEach((r, i) => {
     const y = y0 + kopf + i * zh;
     s.append(el('rect', { x: xa, y, width: xc - xa, height: zh, fill: i === frage ? '#e3edf9' : '#fff', stroke: C.INK, 'stroke-width': 1 }));
