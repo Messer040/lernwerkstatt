@@ -345,7 +345,7 @@ export const AUFGABEN: Task[] = [
     id: 'bz17', karte: 'chemie', stufe: 2, familie: 'rechnen', src: 'nach NA S. 315',
     title: 'Niedriglegierter Stahl: Gehalte rechnen',
     gen: buch({ k: '42CrMo4' }, () => ({ k: pick(NIEDRIG) })),
-    draw: (p) => B.kurzname(p.k, { frage: B.kurznameSegs(p.k).findIndex((s) => s.farbe === B.FB.gehalt) }),
+    draw: (p) => B.kurzname(p.k, { frage: [0, B.kurznameSegs(p.k).findIndex((s) => s.farbe === B.FB.gehalt)] }),
     text: (p) => { const a = lies(p.k).anteile[0]; return `Wie viel Kohlenstoff (a) und wie viel ${ELEMENT[a.sym]} (b) enthält der Stahl ${p.k}?`; },
     asks: (p) => { const L = lies(p.k); return [{ k: 'a) C', unit: '%', v: L.c!, exakt: true, d: 2 }, { k: `b) ${L.anteile[0].sym}`, unit: '%', v: L.anteile[0].gehalt!, exakt: true, d: 2 }]; },
     fehler: (p) => {
@@ -369,7 +369,7 @@ export const AUFGABEN: Task[] = [
     id: 'bz18', karte: 'chemie', stufe: 2, familie: 'rechnen', src: `${TB} S. 133`,
     title: 'Zweites Legierungselement rechnen',
     gen: buch({ k: '18CrNiMo7-6' }, () => ({ k: pick(ZWEI) })),
-    draw: (p) => B.kurzname(p.k),
+    draw: (p) => B.kurzname(p.k, { frage: B.kurznameSegs(p.k).findIndex((s) => s.farbe === B.FB.gehalt) }),
     text: (p) => { const a = lies(p.k).anteile[1]; return `Wie viel % ${ELEMENT[a.sym]} (${a.sym}) enthält der Stahl ${p.k}?`; },
     asks: (p) => [{ k: lies(p.k).anteile[1].sym, unit: '%', v: lies(p.k).anteile[1].gehalt!, exakt: true, d: 2 }],
     fehler: (p) => {
@@ -388,7 +388,7 @@ export const AUFGABEN: Task[] = [
     id: 'bz19', karte: 'chemie', stufe: 2, familie: 'rechnen', src: 'nach NA S. 316',
     title: 'Hochlegierter Stahl: Gehalte lesen',
     gen: buch({ k: 'X5CrNi18-10' }, () => ({ k: pick(HOCH) })),
-    draw: (p) => B.kurzname(p.k, { frage: 3 }),
+    draw: (p) => B.kurzname(p.k, { frage: [1, 3] }),
     text: (p) => `Wie viel Kohlenstoff (a) und wie viel Chrom (b) enthält der Stahl ${p.k}?`,
     asks: (p) => { const L = lies(p.k); return [{ k: 'a) C', unit: '%', v: L.c!, exakt: true, d: 2 }, { k: 'b) Cr', unit: '%', v: L.anteile[0].gehalt!, exakt: true, d: 2 }]; },
     fehler: (p) => { const L = lies(p.k), z = L.anteile[0].zahl!; return [{ ask: 1, v: z / 4, msg: 'Nach X stehen die Gehalte direkt in %. Hier gibt es keinen Faktor.' }, { ask: 0, v: L.cZahl!, msg: 'Die Kennzahl für C wird auch bei X durch 100 geteilt.' }]; },
@@ -401,7 +401,7 @@ export const AUFGABEN: Task[] = [
     id: 'bz20', karte: 'chemie', stufe: 1, familie: 'rechnen', src: 'nach FK S. 350',
     title: 'Schnellarbeitsstahl lesen',
     gen: buch({ k: 'HS6-5-2-5', i: 3 }, () => { const k = pick(HS); const L = lies(k); const i = pick(L.anteile.map((a, j) => (a.gehalt ? j : -1)).filter((j) => j >= 0)); return { k, i }; }),
-    draw: (p) => B.kurzname(p.k),
+    draw: (p) => B.kurzname(p.k, { frage: 1 }),
     text: (p) => `Wie viel % ${ELEMENT[lies(p.k).anteile[p.i].sym]} enthält der Schnellarbeitsstahl ${p.k}?`,
     asks: (p) => [{ k: lies(p.k).anteile[p.i].sym, unit: '%', v: lies(p.k).anteile[p.i].gehalt!, exakt: true, d: 0 }],
     fehler: (p) => { const L = lies(p.k); const r = L.anteile[p.i].gehalt!; return L.anteile.filter((a, j) => j !== p.i && a.gehalt && a.gehalt !== r).slice(0, 1).map((a) => ({ ask: 0, v: a.gehalt!, msg: 'Falsche Stelle. Reihenfolge immer W-Mo-V-Co.' })); },
@@ -474,7 +474,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'bz25', karte: 'nummer', stufe: 1, familie: 'bild', src: 'nach FK S. 351',
     title: 'Werkstoffnummer: Hauptgüteklasse',
-    gen: buch({ k: 'S275J0', p: 2 }, () => ({ k: pick(STAEHLE.filter((s) => s.sorte !== 'nichtrostend')).k, p: pos() })),
+    gen: buch({ k: 'S275J0', p: 2 }, () => ({ k: pick(STAEHLE.filter((s) => s.sorte !== 'nichtrostend' && s.sorte !== 'feinkorn')).k, p: pos() })),
     draw: (p) => B.nummer(STAEHLE.find((s) => s.k === p.k)!.nr, { frage: 2 }),
     text: (p) => `Die Werkstoffnummer ${STAEHLE.find((s) => s.k === p.k)!.nr} gehört zu welcher Hauptgüteklasse?`,
     asks: (p) => {
@@ -543,7 +543,7 @@ export const AUFGABEN: Task[] = [
     id: 'bz29', karte: 'nummer', stufe: 2, familie: 'bild', src: `${FK} S. 358, Nr. 2`,
     title: 'Gusseisen-Nummer entschlüsseln',
     gen: buch({ nr: '5.3100', p: 0 }, () => ({ nr: pick(GUSS).nr, p: pos() })),
-    draw: (p) => B.nummer(p.nr, { frage: 1 }),
+    draw: (p) => B.nummer(p.nr, { frage: [1, 2] }),
     text: (p) => `Entschlüssle die Werkstoffnummer ${p.nr}: a) Grafitstruktur, b) Matrix (Grundgefüge).`,
     asks: (p) => {
       const g = gussNummer(p.nr);
@@ -584,7 +584,8 @@ export const AUFGABEN: Task[] = [
     id: 'bz31', karte: 'guss', stufe: 1, familie: 'rechnen', src: `${TB} S. 173`,
     title: 'Gusseisen: Werte aus dem Kurznamen',
     gen: buch({ k: 'EN-GJS-400-18' }, () => ({ k: pick(GUSS.filter((g) => g.a)).k })),
-    draw: (p) => B.gussname(p.k),
+    draw: (p) => B.gussname(p.k, { frage: [3, 4] }),
+    loesungsbild: (p) => B.gussname(p.k),
     text: (p) => `Welche Mindestzugfestigkeit R<sub>m</sub> (a) und welche Bruchdehnung A (b) hat ${p.k}?`,
     asks: (p) => { const g = liesGuss(p.k); return [{ k: 'a) R_m', unit: 'N/mm²', v: g.rm!, exakt: true, d: 0 }, { k: 'b) A', unit: '%', v: g.a!, exakt: true, d: 0 }]; },
     fehler: (p) => { const g = liesGuss(p.k); return g.a !== g.rm ? [{ ask: 1, v: g.rm!, msg: 'Die erste Zahl ist R_m, die zweite ist die Bruchdehnung.' }] : []; },
@@ -677,9 +678,9 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Ein Maschinenfuss aus EN-GJL-${p.rm} wird nur auf Druck belastet. Etwa wie gross ist seine Druckfestigkeit?`,
     asks: (p) => [wahl('Druckfestigkeit', [
       `etwa ${3 * p.rm} … ${4 * p.rm} N/mm²`,
-      `etwa ${p.rm} N/mm²`,
+      `etwa ${p.rm} … ${fmt(1.2 * p.rm, 0)} N/mm²`,
       `etwa ${fmt(p.rm / 4, 0)} … ${fmt(p.rm / 3, 0)} N/mm²`,
-      `etwa ${10 * p.rm} N/mm²`,
+      `etwa ${10 * p.rm} … ${12 * p.rm} N/mm²`,
     ], ['', 'Druck hält Grauguss viel besser als Zug. Die Lamellen wirken unter Druck kaum als Kerben.', 'Umgekehrt: Die Druckfestigkeit ist ein Vielfaches der Zugfestigkeit.', 'Zehnfach ist zu viel.'], p.p)],
     tipps: () => ['Unter Druck schliessen sich die Lamellen-Kerben.', 'Tabellenbuch: etwa das Dreifache der Zugfestigkeit. Fachkunde: etwa das Vierfache.', `${p_rm_hinweis}`],
     loesung: (p) => [`R<sub>m</sub> = ${p.rm} N/mm². Druckfestigkeit etwa 3- bis 4-mal so gross: ${3 * p.rm} … ${4 * p.rm} N/mm².`, 'Das Tabellenbuch (S. 173) sagt etwa 3-fach, die Fachkunde (S. 359) etwa 4-fach. Darum Grauguss für Maschinenbetten und Ständer.'],
