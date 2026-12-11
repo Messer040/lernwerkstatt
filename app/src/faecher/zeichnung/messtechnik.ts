@@ -112,7 +112,7 @@ export function luftmessung(o: { spalt?: string } = {}): S {
   leit('M200,50 L200,180', 4);
   // Drossel (Verengung) und Durchflussanzeige
   s.append(e('path', { d: 'M74,170 L86,170 L82,190 L78,190 Z', fill: '#cfd6e0' }));
-  titel(s, 96, 186, 'Drossel', { 'font-size': 13, 'text-anchor': 'start' });
+  titel(s, 96, 186, 'Drossel', { 'font-size': 18, 'text-anchor': 'start' });
   // U-Rohr-Manometer mit Wasserständen
   s.append(e('path', { d: 'M200,180 L200,290 Q200,320 225,320 Q250,320 250,290 L250,130', fill: 'none', stroke: '#cfe3f7', 'stroke-width': 12, opacity: 0.35 }));
   s.append(e('path', { d: 'M200,240 L200,290 Q200,320 225,320 Q250,320 250,290 L250,190', fill: 'none', stroke: '#8fd0ff', 'stroke-width': 8, filter: url(s, 'schein') }));
@@ -120,7 +120,7 @@ export function luftmessung(o: { spalt?: string } = {}): S {
   hilfslinie(s, 150, 240, 188, 240);
   mass(s, 156, 190, 156, 240, '', { farbe: BP.L });
   titel(s, 140, 222, 'Δh', { 'font-size': 18, 'text-anchor': 'end', fill: BP.L, roh: 1, 'font-style': 'italic' });
-  titel(s, 225, 350, 'Manometer', { 'font-size': 13 });
+  titel(s, 225, 352, 'Manometer', { 'font-size': 18 });
   // Werkstück mit Bohrung (Schnitt) und Messdorn
   medium(s, 372, 110, 76, 230, 'luft');
   s.append(e('rect', { x: 372, y: 110, width: 76, height: 230, fill: '#3f74ad', opacity: 0.55 }));
@@ -133,11 +133,11 @@ export function luftmessung(o: { spalt?: string } = {}): S {
   hilfslinie(s, 372, 360, 372, 384);
   hilfslinie(s, 448, 360, 448, 384);
   mass(s, 372, 378, 448, 378, '', { farbe: BP.L });
-  titel(s, 410, 396, 'Bohrung d', { 'font-size': 14, fill: BP.L, roh: 1 });
-  titel(s, 510, 140, o.spalt ?? 'Spalt s', { 'font-size': 15, 'text-anchor': 'start', roh: 1 });
+  titel(s, 410, 396, 'Bohrung d', { 'font-size': 18, fill: BP.L, roh: 1 });
+  titel(s, 510, 140, o.spalt ?? 'Spalt s', { 'font-size': 18, 'text-anchor': 'start', roh: 1 });
   s.append(e('line', { x1: 506, y1: 146, x2: 440, y2: 200, stroke: BP.TEXT, 'stroke-width': 1 }));
-  titel(s, 120, 80, 'Druckluft', { 'font-size': 13, 'text-anchor': 'start' });
-  titel(s, 560, 260, 'Messdorn', { 'font-size': 13 });
+  titel(s, 96, 384, 'Druckluft', { 'font-size': 18, 'text-anchor': 'start' });
+  titel(s, 562, 260, 'Messdorn', { 'font-size': 18 });
   s.append(e('line', { x1: 520, y1: 254, x2: 438, y2: 260, stroke: BP.TEXT, 'stroke-width': 1 }));
   return s;
 }
@@ -201,8 +201,8 @@ export function messschraube(o: { wert?: number; zeigeWert?: boolean; kraft?: bo
     s.append(e('path', { d: `M${xr - 26},${y - 40} L${xr - 18},${y - 52} L${xr - 8},${y - 42} Z`, fill: BP.V }));
     s.append(e('line', { x1: 250, y1: y - 60, x2: 160, y2: y - 60, stroke: BP.F, 'stroke-width': 4 }));
     s.append(e('path', { d: `M150,${y - 60} L164,${y - 68} L164,${y - 52} Z`, fill: BP.F }));
-    titel(s, 450, 40, 'Ratsche begrenzt die Messkraft', { 'font-size': 16 });
-    titel(s, 450, 64, 'zu viel Kraft: Bügel federt auf', { 'font-size': 15, fill: BP.TEXT2 });
+    titel(s, 410, 36, 'Ratsche begrenzt die Messkraft', { 'font-size': 18 });
+    titel(s, 410, 62, 'zu viel Kraft: Bügel federt auf', { 'font-size': 18, fill: BP.TEXT2 });
   } else if (o.zeigeWert) titel(s, 320, 310, `Anzeige ${w.toFixed(2).replace('.', ',')} mm`, { 'font-size': 19, roh: 1 });
   else titel(s, 320, 310, 'Wie gross ist der Messwert?', { 'font-size': 19 });
   return s;
@@ -326,12 +326,13 @@ export function schaltTaster(): S {
     if (kipp) {
       // Kontakt links offen: Signal
       glanz(s, cx - 95, 140, 14, BP.STRAHL_GELB);
-      titel(s, cx - 95, 196, 'Kontakt offen', { 'font-size': 12 });
+      titel(s, cx - 95, 194, 'Kontakt', { 'font-size': 18 });
+      titel(s, cx - 95, 216, 'offen', { 'font-size': 18 });
       // Antastkraft
       s.append(e('line', { x1: cx + 50, y1: 305, x2: cx + 6, y2: 305, stroke: BP.F, 'stroke-width': 4 }));
       s.append(e('path', { d: `M${cx - 6},305 L${cx + 8},297 L${cx + 8},313 Z`, fill: BP.F }));
-      titel(s, cx, 370, 'angetastet: Signal', { 'font-size': 14 });
-    } else titel(s, cx, 370, 'in Ruhe: alle Kontakte zu', { 'font-size': 14 });
+      titel(s, cx, 370, 'angetastet: Signal', { 'font-size': 18 });
+    } else titel(s, cx, 370, 'in Ruhe: Kontakte zu', { 'font-size': 18 });
   };
   teil(10, false);
   teil(330, true);

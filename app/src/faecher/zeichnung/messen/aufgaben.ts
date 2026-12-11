@@ -827,7 +827,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ o: reihen() }),
     draw: () => messschraube({ wert: 6.5, kraft: true }),
     text: () => 'Warum dreht man die Bügelmessschraube zum Schluss nur an der Ratsche?',
-    asks: (p) => [wahl('Grund', p.o[0], 'Sie begrenzt die Messkraft, so misst jeder mit derselben Kraft', [
+    asks: (p) => [wahl('Grund', p.o[0], 'Sie begrenzt die Messkraft', [
       ['Sie macht die Messung schneller', 'Schneller wird es nicht. Es geht um die Kraft beim Antasten.'],
       ['Sie stellt den Nullpunkt ein', 'Der Nullpunkt wird mit geschlossenen Messflächen oder einem Einstellmass kontrolliert.'],
       ['Sie klemmt die Spindel fest', 'Das macht die Feststellschraube (Klemmhebel).'],
@@ -869,9 +869,9 @@ export const AUFGABEN: Task[] = [
         ['500 N bis 1000 N', 'Viel zu gross.'],
       ]),
       wahl('c) Womit prüfst du Parallelität und Ebenheit der Messflächen?', p.o[2], 'mit einem planparallelen Prüfglas', [
-        ['mit einem Haarlineal', 'Das Haarlineal prüft eine einzelne Fläche. Für beide Messflächen zusammen nimmt man ein planparalleles Prüfglas.'],
-        ['mit der Fühlerlehre', 'Die Fühlerlehre misst Spalte, nicht die Ebenheit der Messflächen.'],
-        ['mit einem Lehrring', 'Der Lehrring prüft Wellen, nicht die Messflächen.'],
+        ['mit einem geschliffenen Haarlineal', 'Das Haarlineal prüft eine einzelne Fläche. Für beide Messflächen zusammen nimmt man ein planparalleles Prüfglas.'],
+        ['mit einer dünnen Fühlerlehre', 'Die Fühlerlehre misst Spalte, nicht die Ebenheit der Messflächen.'],
+        ['mit einem passenden Lehrring', 'Der Lehrring prüft Wellen, nicht die Messflächen.'],
       ]),
     ],
     tipps: () => ['Die Ratsche begrenzt die Kraft nur, wenn du langsam drehst.', 'Einflüsse: Steigung der Spindel, Parallelität und Ebenheit der Messflächen, Aufbiegen des Bügels, Temperatur, zu schnelles Drehen.', 'Messflächen prüft man mit Licht durch ein planparalleles Glas.'],
@@ -937,13 +937,13 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Ein Bolzen soll ${fmt(summe(p.st), 3)} mm messen, Abmasse ${vz(p.es)} / ${vz(p.ei)} mm. Die Messuhr ist auf dem Stapel ${fmt(summe(p.st), 3)} mm auf 0 gestellt und zeigt beim Bolzen ${vz(p.abw)} mm. a) Istmass? b) Ist der Bolzen gut?`,
     asks: (p) => {
       const ist = r3(summe(p.st) + p.abw);
-      const R = p.abw > p.es ? 'Ausschuss: zu gross (nacharbeiten)' : p.abw < p.ei ? 'Ausschuss: zu klein' : 'gut';
+      const R = p.abw > p.es ? 'Ausschuss: zu gross' : p.abw < p.ei ? 'Ausschuss: zu klein' : 'gut';
       const W: Record<string, string> = {
         gut: `Prüfe die Grenzen: ${vz(p.abw)} liegt ${p.abw > p.es ? 'über dem oberen' : 'unter dem unteren'} Abmass.`,
-        'Ausschuss: zu gross (nacharbeiten)': p.abw <= p.es ? `${vz(p.abw)} ist nicht grösser als das obere Abmass ${vz(p.es)}.` : '',
+        'Ausschuss: zu gross': p.abw <= p.es ? `${vz(p.abw)} ist nicht grösser als das obere Abmass ${vz(p.es)}.` : '',
         'Ausschuss: zu klein': p.abw >= p.ei ? `${vz(p.abw)} ist nicht kleiner als das untere Abmass ${vz(p.ei)}.` : '',
       };
-      const alle = ['gut', 'Ausschuss: zu gross (nacharbeiten)', 'Ausschuss: zu klein'];
+      const alle = ['gut', 'Ausschuss: zu gross', 'Ausschuss: zu klein'];
       return [
         { k: 'a) Istmass', unit: 'mm', v: ist, d: 3, tol: 0.003 / ist },
         wahl('b) Urteil', p.o[0].filter((i) => i < 3), R, alle.filter((a) => a !== R).map((a) => [a, W[a]] as [string, string])),
@@ -1039,7 +1039,7 @@ export const AUFGABEN: Task[] = [
     asks: (p) => [
       { k: 'a) Dicke', unit: 'µm', v: p.t, d: 0, tol: 0.4 / Math.abs(p.t), neg: true },
       { k: 'b) Lage', unit: 'µm', v: p.h, d: 0, tol: 0.4 / Math.abs(p.h), neg: true },
-      wahl('c) Grund', p.o[0], 'A ändert sich gleich viel wie B, aber mit Gegenvorzeichen', [
+      wahl('c) Grund', p.o[0], 'A und B ändern sich gegengleich', [
         ['Die Taster messen berührungslos', 'Induktive Messtaster berühren die Messstelle.'],
         ['Die Platte ist immer festgeklemmt', 'Sie muss nicht geklemmt sein. Die Summe A + B hebt die Lage auf.'],
         ['Die Elektronik mittelt viele Messungen', 'Es geht nicht um Mittelwerte. Die Summe A + B hebt die Lage auf.'],
@@ -1108,7 +1108,7 @@ export const AUFGABEN: Task[] = [
       return [
         `a) x₁ = X − X_0 = ${fmt(p.X0 + x1, 3)} − ${fmt(p.X0, 3)} = <b>${mm(x1, 3)}</b>`,
         `b) y₁ = Y − Y_0 = ${fmt(p.Y0 + y1, 3)} − ${fmt(p.Y0, 3)} = <b>${mm(y1, 3)}</b>`,
-        `c) Δx = ${fmt(dx, 3)} mm, Δy = ${fmt(dy, 3)} mm → l = √(Δx² + Δy²) = √(${fmt(dx, 3)}² + ${fmt(dy, 3)}²) = <b>${mm(Math.hypot(dx, dy), 3)}</b>`,
+        `c) Δx = ${fmt(dx, 3).replace('-', '−')} mm, Δy = ${fmt(dy, 3).replace('-', '−')} mm → l = √(Δx² + Δy²) = √(${fmt(Math.abs(dx), 3)}² + ${fmt(Math.abs(dy), 3)}²) = <b>${mm(Math.hypot(dx, dy), 3)}</b>`,
         'Den Abstand kann man auch direkt mit den Gerätekoordinaten rechnen: Er ändert sich beim Verschieben nicht.',
       ];
     },
@@ -1193,7 +1193,7 @@ export const AUFGABEN: Task[] = [
         { k: 'a) Δl Werkstück', unit: 'µm', v: dW, d: 1 },
         { k: 'b) Δl Skala', unit: 'µm', v: dM, d: 1 },
         { k: 'c) Messabweichung', unit: 'µm', v: dW - dM, d: 1 },
-        wahl('d) Werkstück aus Stahl', p.o[0], 'fast keine Abweichung, beide dehnen sich gleich', [
+        wahl('d) Werkstück aus Stahl', p.o[0], 'praktisch keine Abweichung', [
           ['doppelt so grosse Abweichung', 'Gleicher Werkstoff, gleiche Temperatur: Werkstück und Skala dehnen sich gleich.'],
           ['halb so grosse Abweichung', 'Nicht halb: Bei gleichem Werkstoff und gleicher Temperatur hebt es sich auf.'],
         ]),
@@ -1207,7 +1207,7 @@ export const AUFGABEN: Task[] = [
         `Δt = ${p.t} − 20 = ${dt} K`,
         `a) Δl = α_l · l_1 · Δt = ${alphaText(ALPHA_ALU)} · ${p.l} mm · ${dt} K = ${mm(dW / 1000, 4)} = <b>${um(dW, 1)}</b>`,
         `b) Δl = ${alphaText(ALPHA_STAHL)} · ${p.l} mm · ${dt} K = ${mm(dM / 1000, 4)} = <b>${um(dM, 1)}</b>`,
-        `c) Messabweichung = ${fmt(dW, 1)} − ${fmt(dM, 1)} = <b>${um(dW - dM, 1)}</b> zu viel`,
+        `c) Messabweichung = ${fmt(dW, 2)} − ${fmt(dM, 2)} = <b>${um(dW - dM, 2)}</b> ≈ ${fmt(dW - dM, 1)} µm zu viel`,
         'd) Gleicher Werkstoff und gleiche Temperatur: Beide dehnen sich gleich, die Abweichung hebt sich auf. Aluminium dehnt sich etwa doppelt so stark wie Stahl. Darum ist es beim Messen besonders heikel.',
       ];
     },
