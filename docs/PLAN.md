@@ -21,6 +21,7 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | A8 | Getriebearten ergänzen: stufenlose Getriebe, Hauptspindel-Kennlinie, Kupplungsarten (Buchseiten 10.12.) | `faecher/maschinen/getriebearten` | erledigt 10.12. (g36–g47) |
 | A9 | Machine World Kap. 4.6 bis 4.10: neue Kapitel Kupplungen, Federn, Dämpfungselemente, Dichtungen und Getriebe-Lücken aus 4.6 | `faecher/maschinen/kupplungen`, `federn`, `daempfung`, `dichtungen`, `getriebearten/mw` | erledigt 10.12. |
 | A10 | Machine World Kap. 4.1 bis 4.5: neues Kapitel Riemen und Ketten, Lücken bei Wellen, Lagern, Führungen und Zahnrädern | `faecher/maschinen/riemen-ketten`, `mw-lager`, `zahnrad/mw` | erledigt 10.12. |
+| A11 | Korrekturen aus der Buchklärung 11.12. (K1–K16 in VERBESSERUNGEN): Kegel h_s, Keil h, Sinnbild Methode 3, «A-A», Lücke Masshilfslinie, Linien C/D/K, Übermass-Wörter, Harmonic Drive, Morsekegel-Tabelle, Wälzlager-Stufen u. a. | mehrere: `mathe/pythagoras`, `physik/einfache-maschinen`, `zeichnung/ansichten`, `zeichnung/bemassung`, `zeichnung/grundlagen`, `maschinen/pressverband`, `maschinen/getriebearten`, `maschinen/kegel`, `maschinen/lagerarten` | offen |
 
 ## Spur B: Optik (Handy)
 | Nr. | Punkt | Status |
