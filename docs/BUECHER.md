@@ -5,11 +5,12 @@ Stand 04.12.2026, Pakete P26–P56 geplant 11.12.2026. Ziel: Die Schulbücher Ka
 
 ## Start eines Chats (Elias fügt ein: «Lernwerkstatt: Buchpakete»)
 1. `git pull --rebase origin main` in `lernwerkstatt`. Privates Repo holen (`add_repo` Messer040/lernwerkstatt-unterlagen, dann klonen oder `git pull`).
-2. Diese Datei lesen. Das **oberste Paket mit Status «offen»** nehmen, dessen Spalte «nach» erledigt ist und dessen Ordner nicht bei einem anderen Paket «in Arbeit» steht.
-3. **Sofort reservieren:** Status auf «in Arbeit (Datum, Zeit)», committen, `git push origin HEAD:main`. Push scheitert: `git pull --rebase origin main`, prüfen, ob das Paket schon vergeben ist, sonst das nächste nehmen.
+2. `docs/LAUFEND.md` lesen: Verwaiste Zeile (Zwischenstand älter als 2 Stunden) zuerst übernehmen (CLAUDE.md «Mehrere Chats», Regel 2). Sonst diese Datei lesen und das **oberste Paket mit Status «offen»** nehmen, dessen Spalte «nach» erledigt ist und dessen Ordner nicht bei einem anderen Paket «in Arbeit» steht.
+3. **Sofort reservieren:** Chat-Titel «LW <Nr> <Kurzname>» setzen (`set_session_title`), Zeile in `docs/LAUFEND.md`, Status hier «in Arbeit (Datum Zeit, Chat «Titel»)», committen, `git push origin HEAD:main`. Push scheitert: `git pull --rebase origin main`, prüfen, ob das Paket schon vergeben ist, sonst das nächste nehmen.
 4. Buchseiten lesen: `unterlagen/buecher/<buch>/text/sAAA-BBB.md` (Datei, deren Bereich die Seite enthält). Prüfungen dazu: `unterlagen/pruefungen/` und `UEBERSICHT.md`.
 5. Arbeiten nach dem Rezept (unten). Nicht nachfragen. Unklares als Punkt in `docs/VERBESSERUNGEN.md` eintragen (mit «Elias fragen») und weitermachen.
-6. Fertig: `cd app && npm test && npm run build`, Screenshot neuer Bilder (Handy 390 px), Status «erledigt <Datum>» + 1 Zeile Ergebnis, `docs/LEHRPLAN.md` Abdeckung nachführen. `git pull --rebase origin main`, bei Konflikt in `neu/` neu bauen, push auf `main`.
+6. **Zwischendurch sichern:** Nach jedem Teilschritt (etwa alle 20–45 Minuten) Tests, Build, Commit, Push auf `main` und in LAUFEND.md «Zwischenstand» und «Nächster Schritt» nachführen. So kann Elias den Chat jederzeit beenden.
+   **Fertig mit Kontrolle:** `cd app && npm test && npm run build && npm run bildcheck`, Screenshot neuer Bilder (Handy 390 px), alle Teile des Pakets abgehakt (Rest als offener Punkt in VERBESSERUNGEN). Dann Status «erledigt <Datum> (geprüft)» + 1 Zeile Ergebnis, Zeile in LAUFEND.md nach «Zuletzt fertig», `docs/LEHRPLAN.md` Abdeckung nachführen. `git pull --rebase origin main`, bei Konflikt in `neu/` neu bauen, push auf `main`.
 7. **Danach sofort das nächste Paket nehmen.** Aufhören erst, wenn kein Paket mehr frei ist oder der Chat sehr lang wird. Dann Elias in 3 Zeilen berichten.
 
 ## Rezept pro Paket

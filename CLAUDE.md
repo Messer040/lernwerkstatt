@@ -3,6 +3,7 @@
 Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, kurze Sätze, Schweizer ss, Warnungen mit «Warnung:». Er arbeitet oft am Handy.
 
 ## Zuerst lesen
+- **`docs/LAUFEND.md`** = wer gerade wo arbeitet (zuerst lesen, siehe «Mehrere Chats»).
 - **`docs/PLAN.md`** = aktuelle Reihenfolge (was kommt als Nächstes). Fragt Elias «was kommt dran?» oder «weiter», dort den nächsten offenen Punkt nehmen. Nach jedem Punkt Status nachführen.
 
 ## Projekt
@@ -30,17 +31,26 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 - Auf «Lernwerkstatt: Buchpakete» oder «nächstes Buchpaket»: `docs/BUECHER.md` befolgen. Selbständig arbeiten, nicht nachfragen, nach jedem Paket das nächste nehmen.
 - Buchtext liegt privat in `unterlagen/buecher/` (Repo lernwerkstatt-unterlagen). Nie Buchtext ins öffentliche Repo kopieren.
 
-## Mehrere Chats gleichzeitig (Elias 04.12.)
-Elias arbeitet manchmal mit 2–3 Chats parallel, manchmal nur mit einem. Es muss simpel bleiben:
-1. **Beim Start zuerst `git pull --rebase origin main`**, dann `docs/PLAN.md` lesen. Den nächsten offenen Punkt nehmen (sonst aus `docs/VERBESSERUNGEN.md`). Punkte mit «in Arbeit» nicht anfassen.
-2. **Sofort reservieren:** in `PLAN.md` «in Arbeit (Datum, Zeit)» eintragen, committen und **auf `main` pushen** (`git push origin HEAD:main`), nicht nur auf den eigenen Zweig. Nur so sehen die anderen Chats die Reservation.
-3. **Gleichzeitig gestartet:** Schlägt der Push fehl, `git pull --rebase origin main`. Hat ein anderer Chat denselben Punkt schon reserviert, die eigene Reservation verwerfen und den nächsten offenen Punkt nehmen.
-4. **Aufteilung bei 3 Chats:** Spur A hat Vorrang. Sind dort schon 2 Punkte in Arbeit, nimmt der dritte Chat Spur B (Optik). Spur-B-Punkte ändern nur die Dateien, die der Punkt nennt, nie einen Ordner, der in Spur A «in Arbeit» ist.
-5. Jeder Chat bleibt in seinem eigenen Kapitel-Ordner (steht in der Spalte «Ordner»).
-6. Gemeinsame Dateien (`core/`, `faecher/index.ts`, `formeln.ts`, `begriffe.ts`, `wissen.ts`, Docs) nur kurz und am Schluss ändern. Vor jedem Push `git pull --rebase origin main`. Bei Konflikt in `neu/`: nach dem Rebase neu bauen (`npm run build`) und den Build committen.
-7. Am Ende «in Arbeit» durch «erledigt <Datum>» ersetzen und auf `main` pushen.
-8. **Liegengeblieben:** Steht ein Punkt seit mehr als einem Tag auf «in Arbeit» und hat sein Ordner seither keinen Commit, darf ein Chat ihn übernehmen (Notiz «übernommen <Datum>»).
-9. Elias nie nach den anderen Chats fragen. Arbeitet nur ein Chat, ist «in Arbeit» einfach eine Notiz.
+## Mehrere Chats gleichzeitig (Elias 04.12., ausgebaut 11.12.)
+Elias arbeitet manchmal mit mehreren Chats parallel und muss Chats manchmal vorzeitig beenden. Ziel: Man weiss immer, wer wo arbeitet. Nichts wird doppelt gemacht. Nichts bleibt halb fertig liegen.
+**Die Tafel `docs/LAUFEND.md` zeigt, wer wo arbeitet.** Zeit immer Schweizer Zeit: `TZ=Europe/Zurich date "+%d.%m. %H:%M"`.
+1. **Start:** `git pull --rebase origin main`, dann `docs/LAUFEND.md` lesen, dann `docs/PLAN.md` (oder `docs/BUECHER.md` bei Buchpaketen).
+2. **Verwaistes zuerst:** Steht in LAUFEND.md eine Zeile, deren Zwischenstand älter als **2 Stunden** ist, übernimmt der Chat diesen Punkt zuerst. Er schreibt «übernommen <Zeit> von <alter Titel>» in die Zeile und macht bei «Nächster Schritt» weiter. Vorher kurz prüfen, was im Ordner schon committet ist (`git log -- <Ordner>`).
+3. **Sonst neu reservieren:** den nächsten offenen Punkt nehmen (Punkte «in Arbeit» nicht anfassen). Dann sofort:
+   - eigenen Chat-Titel setzen mit `set_session_title`: «LW <Nr> <Kurzname>», z. B. «LW P35 Schrauben». So sieht Elias in der Chatliste, welcher Chat was macht.
+   - Zeile in LAUFEND.md eintragen (Punkt, Chat-Titel, Ordner, Start, Zwischenstand «–», Nächster Schritt).
+   - Status in PLAN.md bzw. BUECHER.md: «in Arbeit (Datum Zeit, Chat «Titel»)».
+   - committen und **auf `main` pushen** (`git push origin HEAD:main`).
+4. **Gleichzeitig gestartet:** Schlägt der Push fehl, `git pull --rebase origin main`. Hat ein anderer Chat denselben Punkt schon, die eigene Reservation verwerfen und den nächsten nehmen.
+5. **In kleinen Schritten arbeiten und sichern:** Jeden Punkt in Teilschritte (je etwa 20–45 Minuten) teilen. Nach jedem Teilschritt: Tests grün, `npm run build`, committen, **auf `main` pushen**, in LAUFEND.md «Zwischenstand» (Zeit: was fertig ist) und «Nächster Schritt» nachführen. So kann jeder Chat jederzeit beendet werden, und ein anderer macht nahtlos weiter. Nie lange ungesicherte Arbeit liegen lassen.
+6. Jeder Chat bleibt in seinem Ordner (Spalte «Ordner»). Spur A hat Vorrang; sind dort schon 2 Punkte in Arbeit, nimmt ein dritter Chat Spur B (Optik). Spur-B-Punkte ändern nur die Dateien, die der Punkt nennt.
+7. Gemeinsame Dateien (`core/`, `faecher/index.ts`, `formeln.ts`, `begriffe.ts`, `wissen.ts`, Docs) nur kurz ändern. Vor jedem Push `git pull --rebase origin main`. Bei Konflikt in `neu/`: nach dem Rebase neu bauen (`npm run build`) und den Build committen.
+8. **Abschluss mit Kontrolle (erst dann abhaken):**
+   - Kontrolle: alle Teilpunkte des Punkts erledigt (Liste in VERBESSERUNGEN/BUECHER durchgehen), `npm test` grün, `npm run build`, `npm run bildcheck` ohne neue Funde, neue Bilder per Screenshot (390 px) angesehen.
+   - Was nicht fertig wurde, als eigener offener Punkt in `docs/VERBESSERUNGEN.md` (nie stillschweigend weglassen).
+   - Erst dann Status «erledigt <Datum> (geprüft)» setzen, Zeile aus «Laufend» in «Zuletzt fertig» verschieben (1 Zeile Ergebnis), pushen auf `main`.
+   - «erledigt (geprüft)» heisst: Kein Chat fängt diesen Punkt wieder an.
+9. Elias nie nach den anderen Chats fragen. Fragt Elias «wer arbeitet wo?», die Tafel LAUFEND.md kurz zusammenfassen.
 
 ## Verbesserungsliste
 - **Reihenfolge (Elias 03.12.):** 1. prüfungsnah (Prüfungen, aktueller Schulstoff, schwache Themen), 2. **Optik** (Bilder am Handy, Schrift, Layout: Elias legt viel Wert darauf, nie vernachlässigen; bei jeder Runde 1–2 Optik-Punkte mitnehmen), 3. Komfort (Offline, Drucken). Keine Labore mit Schiebereglern.
