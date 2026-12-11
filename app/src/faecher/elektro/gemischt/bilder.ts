@@ -29,7 +29,7 @@ function mass(e: El, eh: string): Mass {
       const top = e.typ === 'lampe' ? 18 + 22 : BH / 2;
       return { w: e.sch ? Math.max(w, 76) : w, up: top + (w0 && e.typ !== 'lampe' ? 22 : 0) + (e.sch ? 62 : 0) + (e.i ? 42 : 0) + 4, dn: BH / 2 + (e.u ? 44 : 0) + (e.typ === 'lampe' && w0 ? 26 : 0) + 4 };
     }
-    case 'Sch': return { w: 68, up: 46, dn: 8 };
+    case 'Sch': return { w: schB(e), up: 46, dn: 8 };
     case 'A': return { w: 52, up: 20, dn: 20 };
     case 'D': return { w: 40, up: 6, dn: 6 };
     case 'S': {
@@ -56,6 +56,10 @@ function anker(m: Mass[]) {
   });
   return ys;
 }
+
+/** Schalter mit Beschriftung «S_1 offen»: so breit, dass der Text nicht über die Nachbarleitungen ragt. */
+const schText = (e: { n: string; zu?: boolean }) => `${e.n} ${e.zu ? 'zu' : 'offen'}`;
+function schB(e: { n: string; zu?: boolean }) { return Math.max(68, Math.ceil(tw(schText(e))) + 12); }
 
 const punkt = (s: SVGSVGElement, x: number, y: number) => s.append(el('circle', { cx: x, cy: y, r: 4.5, fill: C.INK }));
 function spannung(s: SVGSVGElement, x1: number, x2: number, y: number, t: string) {
@@ -106,12 +110,12 @@ function zeichne(s: SVGSVGElement, e: El, x: number, y: number, eh: string): voi
       return;
     }
     case 'Sch': {
-      const a = x + 14, b = x + 54;
-      line(s, x, y, a, y, D); line(s, b, y, x + 68, y, D);
+      const w = schB(e), a = x + w / 2 - 20, b = x + w / 2 + 20;
+      line(s, x, y, a, y, D); line(s, b, y, x + w, y, D);
       punkt(s, a, y); punkt(s, b, y);
       if (e.zu) line(s, a, y, b, y, { 'stroke-width': 3 });
       else line(s, a, y, b - 2, y - 22, { 'stroke-width': 3 });
-      txt(s, x + 34, y - 30, `${e.n} ${e.zu ? 'zu' : 'offen'}`, { 'text-anchor': 'middle', 'font-size': FS, 'font-weight': 600 });
+      txt(s, x + w / 2, y - 30, schText(e), { 'text-anchor': 'middle', 'font-size': FS, 'font-weight': 600 });
       return;
     }
     case 'A': {

@@ -227,7 +227,7 @@ export const AUFGABEN: Task[] = sauber([
     draw: (p) => schaltung(S(R('R_1', p.a), P(R('R_2', p.b), R('R_x', undefined, { w: '?' }))), {}),
     text: (p) => `Die Schaltung soll den Gesamtwiderstand ${ev('R = ' + om(p.R))} haben. R_1 = ${om(p.a)} und R_2 = ${om(p.b)} sind eingebaut. Berechne a) den Ersatzwiderstand ${ev('R_2x')} der Parallelgruppe und b) den fehlenden Widerstand R_x.`,
     asks: (p) => { const q = p.R - p.a; return [{ k: 'a) R_2x', unit: 'Ω', v: q }, { k: 'b) R_x', unit: 'Ω', v: (p.b * q) / (p.b - q) }]; },
-    fehler: (p) => { const q = p.R - p.a; return [{ ask: 1, v: p.R - p.a - p.b, msg: 'R_x liegt parallel zu R_2, nicht in Reihe. Rückwärts: 1 : R_x = 1 : R_2x − 1 : R_2.' }, { ask: 1, v: q, msg: 'Das ist R_2x, der Ersatz der ganzen Parallelgruppe. R_x ist grösser.' }]; },
+    fehler: (p) => { const q = p.R - p.a; return [{ ask: 1, v: p.R - p.a - p.b, msg: 'R_x liegt parallel zu R_2, nicht in Reihe. Rückwärts: 1 : R_x = 1 : R_2x − 1 : R_2.' }, { ask: 1, v: q, msg: 'Das ist R_2x, der Ersatz der ganzen Parallelgruppe. R_x ist grösser.' }].filter((f) => f.v > 0); },
     tipps: () => ['Zuerst R_1 abziehen: Der Rest ist die Parallelgruppe.', 'Parallel rückwärts mit den Kehrwerten: 1 : R_x = 1 : R_2x − 1 : R_2.', 'Oder: R_x = R_2 · R_2x : (R_2 − R_2x).'],
     loesung: (p) => {
       const q = p.R - p.a, x = (p.b * q) / (p.b - q);
@@ -322,7 +322,7 @@ export const AUFGABEN: Task[] = sauber([
     },
     fehler: (p) => {
       const u2 = p.U - p.I * p.a;
-      return [{ ask: 2, v: u2 / p.b, msg: 'Das ist I_2. I_3 ist der Rest: I_3 = I − I_2.' }, { ask: 3, v: p.U / p.I - p.a - p.b, msg: 'R_3 liegt parallel zu R_2, nicht in Reihe.' }];
+      return [{ ask: 2, v: u2 / p.b, msg: 'Das ist I_2. I_3 ist der Rest: I_3 = I − I_2.' }, { ask: 3, v: p.U / p.I - p.a - p.b, msg: 'R_3 liegt parallel zu R_2, nicht in Reihe.' }].filter((f) => f.v > 0);
     },
     tipps: () => ['Durch R_1 fliesst der gemessene Gesamtstrom.', 'U_2 = U − U_1 liegt an R_2 und an R_3.', 'I_2 = U_2 : R_2, I_3 = I − I_2, R_3 = U_2 : I_3.'],
     loesung: (p) => {
@@ -385,7 +385,7 @@ export const AUFGABEN: Task[] = sauber([
     text: () => 'Die Lampen L_1 und L_2 sind gleich. a) Welche Lampe leuchtet heller? b) Wo schliesst du den Strommesser an, um den Strom durch L_2 zu messen? c) Wie wird L_2 heller?',
     asks: (p) => [
       W('a) heller', p.o[0], 'L_1, durch sie fliesst der ganze Strom', [['L_2, sie liegt näher beim Minuspol', 'Die Lage zum Pol spielt keine Rolle. Es zählt der Strom durch die Lampe.'], ['beide gleich, sie sind ja gleich gebaut', 'Gleich gebaut, aber nicht gleicher Strom. Der Strom teilt sich nach L_1 auf.']]),
-      W('b) Strommesser', p.o[1], 'in Reihe direkt vor L_2', [['parallel zu L_2', 'Ein Strommesser hat fast keinen Widerstand. Parallel würde er L_2 kurzschliessen.'], ['in Reihe direkt vor L_1', 'Dort misst du den Gesamtstrom, nicht den Strom durch L_2.'], ['parallel zu R_2', 'Parallel zu R_2 schliesst er R_2 kurz und misst keinen Zweigstrom.']]),
+      W('b) Strommesser', p.o[1], 'in Reihe direkt vor L_2', [['parallel direkt an L_2', 'Ein Strommesser hat fast keinen Widerstand. Parallel würde er L_2 kurzschliessen.'], ['in Reihe direkt vor L_1', 'Dort misst du den Gesamtstrom, nicht den Strom durch L_2.'], ['parallel direkt an R_2', 'Parallel zu R_2 schliesst er R_2 kurz und misst keinen Zweigstrom.']]),
       W('c) L_2 heller', p.o[2], 'R_4 kleiner machen', [['R_4 grösser machen', 'Mehr Widerstand im Zweig gibt weniger Strom durch L_2.'], ['R_2 kleiner machen', 'Ein kleineres R_2 senkt die Spannung an der Parallelgruppe. L_2 wird dunkler.']]),
     ],
     tipps: () => ['Helligkeit hängt vom Strom durch die Lampe ab.', 'Strommesser immer in Reihe zum Bauteil, Spannungsmesser parallel.', 'Weniger Widerstand im Zweig von L_2 lässt mehr Strom hindurch.'],
@@ -610,9 +610,9 @@ export const AUFGABEN: Task[] = sauber([
       const r23 = par(p.b, p.c), R0 = p.a + r23, I = p.U / R0, u1 = I * p.a;
       return [
         `geg.: R_1 = ${om(p.a)}, R_2 = ${om(p.b)}, R_3 = ${om(p.c)}, U = ${p.U} V · ges.: U_1, U_2, I_3`,
-        `${eq(`R_23 = R_2 · R_3 : (R_2 + R_3) = ${om(r23)}`)}, ${eq(`R = R_1 + R_23 = ${om(R0)}`)}, ${eq(`${st('I')} = ${sp('U')} : R = ${d(I, 4)} A`)}`,
+        `${eq(`R_23 = R_2 · R_3 : (R_2 + R_3) = ${om(p.b)} · ${om(p.c)} : ${om(p.b + p.c)} = ${om(r23)}`)}, ${eq(`R = R_1 + R_23 = ${om(p.a)} + ${om(r23)} = ${om(R0)}`)}, ${eq(`${st('I')} = ${sp('U')} : R = ${p.U} V : ${om(R0)} = ${d(I, 4)} A`)}`,
         `a) ${eq(`${sp('U_1')} = ${st('I')} · R_1 = ${d(I, 4)} A · ${om(p.a)} = ${sp(fmt(u1) + ' V')}`)}`,
-        `b) ${eq(`${sp('U_2')} = ${sp('U')} − ${sp('U_1')} = ${sp(fmt(p.U - u1) + ' V')}`)}`,
+        `b) ${eq(`${sp('U_2')} = ${sp('U')} − ${sp('U_1')} = ${p.U} V − ${fmt(u1)} V = ${sp(fmt(p.U - u1) + ' V')}`)}`,
         `c) ${eq(`${st('I_3')} = ${sp('U_2')} : R_3 = ${fmt(p.U - u1)} V : ${om(p.c)} = ${st(d((p.U - u1) / p.c) + ' A')}`)}`,
       ];
     },
@@ -630,10 +630,10 @@ export const AUFGABEN: Task[] = sauber([
     loesung: (p) => {
       const n = netzD(p.a, p.b, p.c, p.e), r12 = par(p.a, p.b), r34 = par(p.c, p.e), I = p.U / (r12 + r34), u12 = I * r12;
       return [
-        `geg.: R_1 … R_4, U = ${p.U} V · ges.: R, U_12, I_3`,
+        `geg.: R_1 = ${om(p.a)}, R_2 = ${om(p.b)}, R_3 = ${om(p.c)}, R_4 = ${om(p.e)}, U = ${p.U} V · ges.: R, U_12, I_3`,
         ...wegR(n),
-        `b) ${eq(`${st('I')} = ${sp('U')} : R = ${d(I, 4)} A`)}, ${eq(`${sp('U_12')} = ${st('I')} · R_12 = ${d(I, 4)} A · ${om(r12)} = ${sp(fmt(u12) + ' V')}`)}`,
-        `c) ${eq(`${sp('U_34')} = ${sp('U')} − ${sp('U_12')} = ${fmt(p.U - u12)} V`)}, ${eq(`${st('I_3')} = ${sp('U_34')} : R_3 = ${st(fmt((1000 * (p.U - u12)) / p.c) + ' mA')}`)}`,
+        `b) ${eq(`${st('I')} = ${sp('U')} : R = ${p.U} V : ${om(r12 + r34)} = ${d(I, 4)} A`)}, ${eq(`${sp('U_12')} = ${st('I')} · R_12 = ${d(I, 4)} A · ${om(r12)} = ${sp(fmt(u12) + ' V')}`)}`,
+        `c) ${eq(`${sp('U_34')} = ${sp('U')} − ${sp('U_12')} = ${p.U} V − ${fmt(u12)} V = ${fmt(p.U - u12)} V`)}, ${eq(`${st('I_3')} = ${sp('U_34')} : R_3 = ${fmt(p.U - u12)} V : ${om(p.c)} = ${st(fmt((1000 * (p.U - u12)) / p.c) + ' mA')}`)}`,
       ];
     },
   }),
