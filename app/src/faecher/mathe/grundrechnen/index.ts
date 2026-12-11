@@ -22,7 +22,7 @@ export const grundrechnen: Kapitel = {
     { name: 'Bruch ↔ Dezimalzahl', f: `${fo('[3|8] = 3 : 8 = 0,375')} &nbsp; ${fo('0,48 = [48|100] = [12|25]')}`, g: 'Zähler durch Nenner. Umgekehrt: Nenner 1 mit so vielen Nullen, wie Stellen nach dem Komma' },
     { name: 'Potenzregeln', f: eq('x<sup>m</sup> · x<sup>n</sup> = x<sup>m+n</sup> &nbsp; x<sup>m</sup> : x<sup>n</sup> = x<sup>m−n</sup> &nbsp; x<sup>n</sup> · y<sup>n</sup> = (xy)<sup>n</sup>'), g: 'Addieren und subtrahieren nur bei gleicher Basis und gleichem Exponenten' },
     { name: 'Negativer Exponent, Exponent null', f: eq('a<sup>−n</sup> = 1 : a<sup>n</sup> &nbsp; a<sup>0</sup> = 1'), g: '10⁻³ = 0,001. Jede Zahl (ausser 0) hoch 0 ist 1' },
-    { name: 'Zehnerpotenz', f: eq('4 200 000 = 4,2 · 10<sup>6</sup> &nbsp; 0,000 004 2 = 4,2 · 10<sup>−6</sup>'), g: 'Zahl vor der Zehnerpotenz zwischen 1 und 10. Exponent = Stellen, um die das Komma wandert' },
+    { name: 'Zehnerpotenz', f: eq('4\'200\'000 = 4,2 · 10<sup>6</sup> &nbsp; 0,000 004 2 = 4,2 · 10<sup>−6</sup>'), g: 'Zahl vor der Zehnerpotenz zwischen 1 und 10. Exponent = Stellen, um die das Komma wandert' },
     { name: 'Wurzel', f: `${fo('√[a · b] = √[a] · √[b]')} &nbsp; ${fo('√[[a|b]] = [√[a]|√[b]]')}`, g: 'Bei Summe oder Differenz zuerst ausrechnen: √(9 + 16) = 5, nicht 7. ∛27 = 3' },
     { name: 'Dual und hexadezimal', f: eq('z<sub>10</sub> = Σ Ziffer · Stellenwert'), g: 'Dual: Stellenwerte 1, 2, 4, 8, 16 … Hex: 1, 16, 256 …, A = 10 … F = 15. Zurück: Restverfahren, Reste von unten nach oben' },
   ],

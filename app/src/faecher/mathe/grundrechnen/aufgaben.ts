@@ -62,6 +62,9 @@ export function lang(m: number, e: number): string {
   return `${g},${(d.match(/.{1,3}/g) ?? []).join(NB)}`;
 }
 
+/** gr4: kaufmännisch auf 2 Stellen, robust gegen Gleitkomma (176,665 → 176,67). */
+const rund4 = (p: { a: number; b: number; c: number; d: number }) => Math.round((p.a - p.b * p.c + p.d) * 100 + 1e-7) / 100;
+
 // ---------- Fehler finden (gr13) ----------
 type Art13 = 'summe' | 'dezimal' | 'runden';
 interface P13 { art: Art13; a: number; b: number; c: number; o: number[][] }
@@ -156,11 +159,11 @@ const LISTE: Task[] = [
     gen: erst({ a: 217.583, b: 27.14, c: 0.043, d: 12 }, () => ({ a: rng(100, 300, 0.001), b: rng(10, 40, 0.01), c: rng(0.011, 0.099, 0.001), d: ganz(5, 30) })),
     draw: (p) => B.tasten([{ titel: 'Tastenfolge', keys: [n(p.a), '−', n(p.b), '×', n(p.c), '+', `${p.d}`, '='] }]),
     text: (p) => `Berechne mit dem Taschenrechner und runde auf 2 Stellen nach dem Komma: ${eq(`x = ${n(p.a)} − ${n(p.b)} · ${n(p.c)} + ${p.d}`)}`,
-    asks: (p) => [{ k: 'x', unit: '', v: Math.round((p.a - p.b * p.c + p.d) * 100) / 100, d: 2, tol: 0.0001 }],
-    fehler: (p) => nurKlar(pos([{ ask: 0, v: (p.a - p.b) * p.c + p.d, msg: 'Du hast von links nach rechts gerechnet. Zuerst b · c, dann Plus und Minus.' }]), [Math.round((p.a - p.b * p.c + p.d) * 100) / 100], 0.0001),
+    asks: (p) => { const r = rund4(p); return [{ k: 'x', unit: '', v: r, d: 2, tol: 0.004 / r }]; },
+    fehler: (p) => nurKlar(pos([{ ask: 0, v: (p.a - p.b) * p.c + p.d, msg: 'Du hast von links nach rechts gerechnet. Zuerst b · c, dann Plus und Minus.' }, { ask: 0, v: Math.floor((p.a - p.b * p.c + p.d) * 100 + 1e-7) / 100 === rund4(p) ? NaN : Math.floor((p.a - p.b * p.c + p.d) * 100 + 1e-7) / 100, msg: 'Abgeschnitten statt gerundet. Ist die 3. Stelle 5 bis 9, wird aufgerundet.' }]), [rund4(p)], 0.004 / rund4(p)),
     tipps: () => ['Auch mit dem Rechner gilt Punkt vor Strich. Moderne Rechner beachten das selbst.', 'Rechne zur Kontrolle zuerst b · c allein.', 'Runden: Ist die 3. Stelle nach dem Komma 0 bis 4, abrunden. Ist sie 5 bis 9, aufrunden.'],
     loesung: (p) => {
-      const bc = p.b * p.c, v = p.a - bc + p.d, r = Math.round(v * 100) / 100, dritte = Math.floor(v * 1000 + 1e-9) % 10;
+      const bc = p.b * p.c, v = p.a - bc + p.d, r = rund4(p), dritte = Math.floor(v * 1000 + 1e-7) % 10;
       return [
         Z('x', 'a − b · c + d'),
         R(`x = ${n(p.a)} − ${n(p.b)} · ${n(p.c)} + ${p.d}`),
@@ -202,7 +205,8 @@ const LISTE: Task[] = [
   }),
   task({
     id: 'gr6', karte: 'grund', stufe: 1, familie: 'begruenden', title: 'Richtig runden', src: RB('11') + ' · Kreativ: Kettenrunden',
-    gen: erst({ g: 1, c: 57, t: 4, m: 24, d1: 3, d4: 7, o: O3() }, () => ({ g: ganz(0, 9), c: ganz(10, 98), t: pick([3, 4, 5, 6]), m: ganz(5, 60), d1: ganz(0, 8), d4: ganz(5, 9), o: O3() })),
+    // c endet nie auf 0 oder 9: sonst wäre «x,y» (1 Stelle) gleich viel wert wie «x,y0» (eine der Antworten).
+    gen: erst({ g: 1, c: 57, t: 4, m: 24, d1: 3, d4: 7, o: O3() }, () => ({ g: ganz(0, 9), c: pick([...Array(89).keys()].map((i) => i + 10).filter((x) => x % 10 !== 0 && x % 10 !== 9)), t: pick([3, 4, 5, 6]), m: ganz(5, 60), d1: ganz(0, 8), d4: ganz(5, 9), o: O3() })),
     draw: (p) => {
       const lo = p.g + p.c / 100, v = lo + p.t / 1000;
       return B.zahlenstrahl({ von: lo, bis: lo + 0.01, teil: 0.001, jeder: 5, text: (x) => fmt(x, 3).replace(/^(\d+,\d\d)$/, '$10').replace(/^(\d+,\d)$/, '$100'), punkte: [{ v, t: (v).toFixed(3).replace('.', ',') + ' Fr.' }], titel: 'Zahlenstrahl' });
@@ -238,7 +242,7 @@ const LISTE: Task[] = [
     draw: (p) => {
       const ei = +(p.es - p.T).toFixed(3), u = Math.round(ei * 1000), o = Math.round(p.es * 1000);
       const von = -10 * Math.ceil((-u + 6) / 10);
-      return B.zahlenstrahl({ von, bis: 10, teil: 5, jeder: 2, text: (v) => zahl(v, 0), einheit: 'µm', feld: { a: u, b: o, t: 'T' }, punkte: [{ v: 0, t: 'Nulllinie (N)', farbe: C.GRAU }, { v: o, t: `es = ${o}` }, { v: u, t: `ei = ${u}` }], titel: 'Toleranzfeld' });
+      return B.zahlenstrahl({ von, bis: 10, teil: 5, jeder: 2, text: (v) => zahl(v, 0), einheit: 'µm', feld: { a: u, b: o, t: 'T' }, punkte: [{ v: 0, t: 'Nulllinie (N)', farbe: C.GRAU }, { v: o, t: `es = ${zahl(o, 0)}` }, { v: u, t: `ei = ${zahl(u, 0)}` }], titel: 'Toleranzfeld' });
     },
     text: (p) => `Eine Welle hat das Nennmass N = ${p.N} mm und die Abmasse es = ${zahl(p.es, 3)} mm und ei = ${zahl(+(p.es - p.T).toFixed(3), 3)} mm (eigene Werte). Beide Abmasse sind negativ. Achte auf die Vorzeichen.`,
     asks: (p) => {
@@ -565,7 +569,7 @@ const LISTE: Task[] = [
       punkte: [{ v: p.e + Math.log10(p.m), t: lang(p.m, p.e) }], titel: 'Zehnerpotenzen',
     }),
     text: (p) => `Schreibe die Zahl ${lang(p.m, p.e)} als Zehnerpotenz: m · 10ⁿ, mit m zwischen 1 und 10.`,
-    asks: (p) => [{ k: 'a) m', unit: '', v: p.m, d: 1 }, { k: 'b) n', unit: '', v: p.e, d: 0, neg: true }],
+    asks: (p) => [{ k: 'a) m', unit: '', v: p.m, d: 1, tol: 0.004 }, { k: 'b) n', unit: '', v: p.e, d: 0, neg: true }],
     fehler: (p) => nurKlar([
       { ask: 0, v: p.m * 10, msg: 'Die Zahl vor der Zehnerpotenz soll zwischen 1 und 10 liegen, mit einer Stelle vor dem Komma.' },
       { ask: 1, v: p.e + 1, msg: 'Um eine Stelle verzählt. Zähle, um wie viele Stellen das Komma wandert, bis eine Ziffer vor dem Komma steht.' },
@@ -583,8 +587,10 @@ const LISTE: Task[] = [
     id: 'gr19', karte: 'potenzen', stufe: 3, familie: 'kette', title: 'Welle wird warm: Rechnen mit 10⁻⁶', src: 'Kreativ · Zehnerpotenzen in der Werkstatt',
     gen: erst({ l: 200, dt: 20, T: 25, o: O3() }, () => {
       const l = rng(100, 500, 50), dt = ganz(10, 40), dl = 12e-3 * l * dt;
-      let T = pick([16, 21, 25, 30, 35, 40, 46, 52]);
-      while (Math.abs(T - dl) < 2) T = pick([16, 21, 25, 30, 35, 40, 46, 52]);
+      // Je zur Hälfte grösser und kleiner als die Toleranz (sonst wäre «grösser» fast immer richtig).
+      const TOLS = [10, 13, 16, 19, 22, 25, 30, 35, 40, 46, 52, 63, 74, 87, 100, 115, 140, 160, 185, 210, 250, 290];
+      const ueber = TOLS.filter((t) => t > dl + 2), unter = TOLS.filter((t) => t < dl - 2);
+      const T = pick(unter.length && (!ueber.length || Math.random() < 0.5) ? unter : ueber);
       return { l, dt, T, o: O3() };
     }),
     draw: (p) => B.welle({ ll: `l = ${p.l}`, ldl: 'Δl = ?', lt: `Δt = ${p.dt} K` }),
@@ -917,4 +923,10 @@ const LISTE: Task[] = [
   }),
 ];
 
-export const AUFGABEN: Task[] = LISTE;
+/** Ganzzahlige Resultate (Zählen, Umwandeln, Kürzen) nur exakt annehmen: Standard-Toleranz 1,5 % liesse bei 2607 auch 2600 gelten. */
+const exaktGanz = (t: Task): Task => ({
+  ...t,
+  asks: (p) => t.asks(p).map((a) => ((a.kind === undefined || a.kind === 'num') && a.tol === undefined && Number.isInteger(a.v) && a.v !== 0 ? { ...a, tol: Math.min(0.015, 0.45 / Math.abs(a.v)) } : a)),
+});
+
+export const AUFGABEN: Task[] = LISTE.map(exaktGanz);

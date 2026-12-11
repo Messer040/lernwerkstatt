@@ -2,6 +2,7 @@
 // Nur Zahlen und Seiten, kein Buchtext.
 import { describe, expect, it } from 'vitest';
 import { findeKapitel } from '../src/faecher';
+import { pruefeZahl } from '../src/core/pruefen';
 import type { ChoiceAsk, NumAsk } from '../src/core/types';
 import { dual, hex, lang, teilkopf, vonLinks } from '../src/faecher/mathe/grundrechnen/aufgaben';
 
@@ -78,5 +79,37 @@ describe('Potenzen und Wurzeln (RB S. 15–18)', () => {
     nahe(a, 12);
     nahe(b, 0.6);
     nahe(c, 0.2);
+  });
+});
+
+describe('Prüfer 11.12.: Annahme der Antworten', () => {
+  const num = (id: string, p: Record<string, unknown>, i = 0) => (aufgabe(id).asks(p) as NumAsk[])[i];
+  it('Ganze Resultate nur exakt: A2F = 2607, 2606 und 2600 gelten nicht', () => {
+    const a = num('gr28', { h: 'A2F' });
+    expect(pruefeZahl('2607', a).ok).toBe(true);
+    expect(pruefeZahl('2606', a).ok).toBe(false);
+    expect(pruefeZahl('2600', a).ok).toBe(false);
+  });
+  it('gr4: 176,665 kaufmännisch → 176,67; abgeschnitten 176,66 gilt nicht', () => {
+    const p = { a: 159.953, b: 16.1, c: 0.08, d: 18 };
+    const a = num('gr4', p);
+    expect(pruefeZahl('176,67', a).ok).toBe(true);
+    expect(pruefeZahl('176,66', a).ok).toBe(false);
+  });
+  it('gr6: keine Antwort hat den gleichen Wert wie die richtige (6,6 = 6,60)', () => {
+    const wert = (s: string) => Number(s.replace(' Fr.', '').replace(',', '.'));
+    for (let i = 0; i < 2000; i++) {
+      const t = aufgabe('gr6'), c = t.asks(t.gen())[0] as ChoiceAsk;
+      c.opts.forEach((s, j) => j !== c.a && expect(wert(s)).not.toBe(wert(c.opts[c.a])));
+    }
+  });
+  it('gr19: «grösser» und «kleiner als die Toleranz» etwa gleich oft', () => {
+    let g = 0;
+    for (let i = 0; i < 2000; i++) {
+      const t = aufgabe('gr19'), c = t.asks(t.gen())[2] as ChoiceAsk;
+      if (c.opts[c.a].startsWith('grösser')) g++;
+    }
+    expect(g).toBeGreaterThan(700);
+    expect(g).toBeLessThan(1300);
   });
 });
