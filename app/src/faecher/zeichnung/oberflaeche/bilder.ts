@@ -132,7 +132,7 @@ export function raRechteck() {
   s.append(el('path', { d: d + ` L${x0},${y} Z`, fill: '#dbe7f5', stroke: 'none' }));
   s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
   s.append(el('line', { x1: x0 - 20, y1: y, x2: x1 + 20, y2: y, stroke: C.GRAU, 'stroke-dasharray': '14 4 3 4' }));
-  txt(s, x1 + 20, y - 8, 'Mittellinie', { 'text-anchor': 'end', 'font-size': 16, fill: C.GRAU });
+  txt(s, x1 + 20, y - 44, 'Mittellinie', { 'text-anchor': 'end', 'font-size': 18, fill: C.GRAU });
   // Rechteck Ra × Lr unten
   const yr = 190, ra = 16;
   s.append(el('rect', { x: x0, y: yr - ra, width: x1 - x0, height: ra, fill: '#dbe7f5', stroke: C.L, 'stroke-width': 1.6 }));

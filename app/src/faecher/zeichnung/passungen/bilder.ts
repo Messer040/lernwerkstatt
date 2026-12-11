@@ -282,6 +282,6 @@ export function platteFaseRadiusWinkel(fase: string, radius: string, winkel: str
   linie(s, mx, my, mx - r * k, my + r * k, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
   linie(s, mx - r * k, my + r * k, mx - r * k - 40, my + r * k + 44, DUENN);
   linie(s, mx - r * k - 40, my + r * k + 44, mx - r * k + 64, my + r * k + 44, DUENN);
-  txt(s, mx - r * k - 34, my + r * k + 37, radius, { 'font-size': FS, fill: C.L });
+  txt(s, mx - r * k + 4, my + r * k + 37, radius, { 'font-size': FS, fill: C.L });
   return s;
 }

@@ -293,7 +293,7 @@ export const ERKL: Record<string, ErklTexte> = {
   passungen: {
     lesen: [MASS, 'Hellviolettes Feld: Toleranzfeld der Bohrung. Hellblaues Feld: Toleranzfeld der Welle.', 'Dicke Linie: Nulllinie = Nennmass. Abmasse zählen nach oben positiv, nach unten negativ.'],
     alltag: 'Ein Deckel auf einer Dose: Mit etwas Spiel geht er leicht drauf, mit Übermass muss man drücken.',
-    falle: 'Grenzmasse falsch paaren. Grösstspiel = grösste Bohrung − kleinste Welle.',
+    falle: 'Grenzmasse falsch paaren. Höchstspiel = grösste Bohrung − kleinste Welle.',
     test: 'Grenzmass = Nennmass + Abmass. Spiel = Bohrung − Welle: S_max = ES − ei, S_min = EI − es.',
   },
   gps: {
