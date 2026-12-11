@@ -15,9 +15,10 @@ const poly = (s: S, pts: [number, number][], fill: string, a: Record<string, str
 const pfad = (s: S, d: string, a: Record<string, string | number> = {}) => s.append(el('path', { d, fill: 'none', ...a }));
 
 /** Drehsinn als orange Bogen um die Achse (von der Stirnseite aus gesehen als Ellipse). */
-function drehpfeil(s: S, x: number, y: number, ry: number, label?: string) {
+function drehpfeil(s: S, x: number, y: number, ry: number, label?: string, unten = false) {
   pfad(s, `M ${x} ${y - ry} A 14 ${ry} 0 1 1 ${x} ${y + ry}`, { stroke: C.V, 'stroke-width': 2.6, 'marker-end': ref(s, 'V') });
-  if (label) txt(s, x + 22, y + 6, label, { fill: C.V, 'font-weight': 600 });
+  if (label && unten) txt(s, x + 30, y + ry + 58, label, { fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
+  else if (label) txt(s, x + 22, y + 6, label, { fill: C.V, 'font-weight': 600 });
 }
 
 /** Spannfutter mit zwei Backen links. */
@@ -39,13 +40,12 @@ export interface LaengsOpt {
 /** Längs-Runddrehen: Futter links, Werkstück, Drehmeissel oben, Vorschub nach links. */
 export function laengs(o: LaengsOpt = {}): S {
   const s = blatt(o.l ? 360 : 300, o.titel ?? 'Längs-Runddrehen');
-  const y = 150, R = 72, r1 = 50, x0 = 90, x1 = 540, xt = 330;
+  const y = 150, R = 72, r1 = 50, x0 = 90, x1 = 530, xt = 320;
   futter(s, x0, y, R);
   // Rohteil links vom Werkzeug, fertiger Durchmesser rechts (Vorschub zum Futter hin)
-  const xa = o.ansatz ? 470 : x1;
+  const xa = x1;
   rect(s, x0 + 26, y - R, xt - x0 - 26, 2 * R);
   rect(s, xt, y - r1, xa - xt, 2 * r1);
-  if (o.ansatz) rect(s, xa, y - R, x1 - xa, 2 * R);
   // abgetragener Werkstoff (gestrichelt) rechts vom Werkzeug
   s.append(el('rect', { x: xt, y: y - R, width: xa - xt, height: R - r1, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '6 4', 'stroke-width': 1.2 }));
   s.append(el('rect', { x: xt, y: y + r1, width: xa - xt, height: R - r1, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '6 4', 'stroke-width': 1.2 }));
@@ -53,7 +53,7 @@ export function laengs(o: LaengsOpt = {}): S {
   // Drehmeissel: Spitze bei (xt, y − r1)
   poly(s, [[xt, y - r1], [xt + 26, y - r1 - 30], [xt + 26, y - r1 - 90], [xt + 56, y - r1 - 90], [xt + 56, y - r1 - 34], [xt + 14, y - r1 - 8]], WZ);
   // Drehsinn und Vorschub
-  drehpfeil(s, x1 + 50, y, 38, o.vc);
+  drehpfeil(s, x1 + 50, y, 38, o.vc, true);
   geschw(s, xt - 8, y - R - 18, xt - 78, y - R - 18, o.f, xt - 66, y - R - 28);
   // a_p
   if (o.ap) {
@@ -66,13 +66,23 @@ export function laengs(o: LaengsOpt = {}): S {
   if (o.d) massV(s, y - R, y + R, x0 + 60, o.d, x0 + 70);
   if (o.d1) massV(s, y - r1, y + r1, xa - 30, o.d1, xa - 20);
   if (o.l) {
-    const ym = y + R + 52;
-    // l vom Werkzeugende (Futterseite) … vereinfachte Lage: l = gedrehte Länge
-    const xl0 = x0 + 60, xl1 = xa;
-    massH(s, xl0, xl1, ym, o.l, y + r1 + 4, y + r1 + 4);
-    if (o.la && !o.ansatz) massH(s, xl1, xl1 + 34, ym, o.la, y + r1 + 4, y + r1 + 4, { aussen: true });
-    if (o.la && o.ansatz) txt(s, xa - 70, ym + 34, `Anlauf ${o.la}`, { fill: C.L, 'font-size': 15 });
-    if (o.lu && !o.ansatz) txt(s, xl0 - 70, ym + 34, `Überlauf ${o.lu}`, { fill: C.L, 'font-size': 15 });
+    const ym = y + R + 52, xs = o.ansatz ? 190 : x0 + 26;
+    if (o.ansatz) {
+      line(s, xs, y - R, xs, y - r1, { stroke: C.GRAU, 'stroke-dasharray': '5 4' });
+      line(s, xs, y + r1, xs, y + R, { stroke: C.GRAU, 'stroke-dasharray': '5 4' });
+      txt(s, xs + 6, y + R - 6, 'Ansatz', { fill: C.GRAU, 'font-size': 15 });
+    }
+    massH(s, xs, xa, ym, o.l, o.ansatz ? y + R + 4 : y + R + 4, y + r1 + 4);
+    if (o.la) {
+      line(s, xa + 30, y + r1 + 4, xa + 30, ym + 8);
+      line(s, xa, ym, xa + 30, ym, { stroke: C.L, 'stroke-width': 1.4 });
+      txt(s, xa + 40, ym + 30, o.la, { fill: C.L, 'text-anchor': 'end' });
+    }
+    if (o.lu && !o.ansatz) {
+      line(s, xs - 26, y + R + 4, xs - 26, ym + 8);
+      line(s, xs - 26, ym, xs, ym, { stroke: C.L, 'stroke-width': 1.4 });
+      txt(s, xs - 30, ym + 30, o.lu, { fill: C.L });
+    }
   }
   return gross(s, 17);
 }
@@ -92,7 +102,7 @@ export function plan(o: PlanOpt = {}): S {
   const yt = y - (R + r1) / 2 - 20;
   poly(s, [[xf, yt], [xf + 26, yt - 18], [xf + 90, yt - 18], [xf + 90, yt + 14], [xf + 30, yt + 14]], WZ);
   geschw(s, xf + 110, yt - 30, xf + 110, yt + 50, o.f, xf + 120, yt + 30);
-  drehpfeil(s, x0 - 70, y, 50, o.vc);
+  drehpfeil(s, x0 - 70, y, 50, o.vc, true);
   // Durchmesser rechts
   if (o.d) massV(s, y - R, y + R, xf + 200, o.d, xf + 4);
   if (o.d1 && o.hohl) massV(s, y - r1, y + r1, xf + 150, o.d1, xf + 4);
@@ -170,7 +180,7 @@ export function rautiefe(o: RauOpt = {}): S {
   s.append(el('circle', { cx, cy, r: Rr, fill: 'none', stroke: WZ, 'stroke-width': 2, 'stroke-dasharray': '7 5' }));
   if (o.r) {
     line(s, cx, cy, cx - Rr * Math.sin(0.5), cy + Rr * Math.cos(0.5), { stroke: C.L, 'stroke-width': 1.6, 'marker-end': ref(s, 'L') });
-    txt(s, cx - 58, cy + 52, o.r, { fill: C.L, 'font-weight': 600 });
+    txt(s, cx + 14, cy + 34, o.r, { fill: C.L, 'font-weight': 600 });
   }
   if (o.f) {
     const xa = 40 + F, xb = 40 + 2 * F;
@@ -219,8 +229,8 @@ export const VERFAHREN: Record<Verfahren, string> = {
 
 /** Ein Drehverfahren in der Seitenansicht (nur obere Hälfte gezeichnet ist zu wenig: ganzes Werkstück). */
 export function verfahren(art: Verfahren, nr?: string): S {
-  const s = blatt(260, 'Drehverfahren');
-  const y = 140, R = 70, x0 = 110, x1 = 480;
+  const s = blatt(280, 'Drehverfahren');
+  const y = 165, R = 70, x0 = 110, x1 = 480;
   futter(s, x0, y, R - 20);
   if (art === 'kontur') {
     // Absatz, Fase und Radius: Kontur
@@ -282,7 +292,7 @@ export function stufen(o: { stufen?: number[]; n?: number; nText?: string; wahl?
     line(s, x, 50, x, 104, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
     txt(s, Math.min(Math.max(x, 110), 530), 40, o.nText ?? `n = ${Math.round(o.n)}`, { 'text-anchor': 'middle', fill: C.V, 'font-weight': 600 });
   }
-  return gross(s, 15);
+  return gross(s, 17);
 }
 
 /** Schneidstoffe: Verschleissfestigkeit gegen Zähigkeit (qualitativ, eigene Darstellung). */
@@ -294,14 +304,14 @@ export function schneidstoffe(hervor?: string): S {
   txt(s, 52, 330, 'Verschleissfestigkeit, Warmhärte →', { transform: 'rotate(-90 52 330)' });
   const P: [string, number, number][] = [
     ['Diamant (PKD)', 140, 60], ['Bornitrid (CBN)', 190, 100], ['Schneidkeramik', 240, 150], ['Cermet', 330, 190],
-    ['Hartmetall beschichtet', 400, 220], ['Hartmetall', 420, 260], ['Schnellarbeitsstahl', 520, 300],
+    ['Hartmetall beschichtet', 380, 220], ['Hartmetall', 410, 260], ['Schnellarbeitsstahl', 440, 300],
   ];
   for (const [t, x, y] of P) {
     const h = t === hervor;
     s.append(el('circle', { cx: x, cy: y, r: h ? 10 : 7, fill: h ? C.R : C.L }));
     txt(s, x + 16, y + 6, t, { fill: h ? C.R : C.INK, 'font-weight': h ? 700 : 400 });
   }
-  return gross(s, 16);
+  return gross(s, 18);
 }
 
 /** Zerspanungs-Hauptgruppen nach DIN ISO 513 mit Kennfarbe. */

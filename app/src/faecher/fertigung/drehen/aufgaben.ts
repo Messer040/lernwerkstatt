@@ -310,7 +310,7 @@ export const AUFGABEN: Task[] = [
       ? 'Die Schnittgeschwindigkeit v_c bleibt gleich. Der Durchmesser ist nur noch halb so gross. Was passiert mit der Drehzahl n?'
       : 'Die Drehzahl n bleibt gleich. Der Meissel dreht von aussen zur Mitte plan. Was passiert mit der Schnittgeschwindigkeit v_c?',
     asks: (p) => p.q === 0
-      ? [wahl('n', p.o, 'n wird doppelt so gross', [['n wird halb so gross', 'n = v_c : (π · d). d steht im Nenner: kleineres d gibt grösseres n.'], ['n bleibt gleich', 'Bei gleichem n wäre v_c am kleineren Durchmesser kleiner.'], ['n wird viermal so gross', 'd steht nicht im Quadrat. Halbes d gibt doppeltes n.']])]
+      ? [wahl('n', p.o, 'n wird doppelt so gross', [['n wird halb so gross', 'n = v_c : (π · d). d steht im Nenner: kleineres d gibt grösseres n.'], ['n bleibt genau gleich gross', 'Bei gleichem n wäre v_c am kleineren Durchmesser kleiner.'], ['n wird viermal so gross', 'd steht nicht im Quadrat. Halbes d gibt doppeltes n.']])]
       : [wahl('v_c', p.o, 'v_c sinkt bis auf null', [['v_c bleibt überall gleich', 'v_c = π · d · n hängt vom Durchmesser ab.'], ['v_c steigt zur Mitte hin', 'Zur Mitte wird d kleiner, also auch v_c.'], ['v_c sinkt auf die Hälfte', 'In der Mitte ist d = 0, also v_c = 0.']])],
     tipps: () => ['n = v_c : (π · d) und v_c = π · d · n.', 'Welche Grösse steht im Nenner, welche im Zähler?', 'Proportional: doppelt so viel gibt doppelt so viel.'],
     loesung: (p) => p.q === 0 ? [eq('n = v_c : (π · d)'), 'd halb so gross → n doppelt so gross (indirekt proportional).'] : [eq('v_c = π · d · n'), 'n gleich, d wird kleiner → v_c wird kleiner, in der Mitte null. Darum rechnet man beim Plandrehen mit d_m oder hält v_c an der CNC konstant.'],
@@ -390,7 +390,7 @@ export const AUFGABEN: Task[] = [
 
   task({
     id: 'dr16', karte: 'kraft', stufe: 3, familie: 'kette', src: `${RB('285')}, Nr. 2; ${TB('311')}`,
-    title: 'Von k<sub>c1.1</sub> bis zur Antriebsleistung',
+    title: 'Schnittkraft mit Basiswert und Antriebsleistung',
     gen: erst({ w: '16MnCr5', d: 60, d1: 50, f: 0.35, vc: 150, k: 60, eta: 0.85 }, () => {
       const d = rng(40, 120, 5);
       return { w: pick(KC_STAHL), d, d1: d - pick([4, 6, 8, 10]), f: pick([0.2, 0.25, 0.3, 0.35, 0.4]), vc: rng(100, 250, 10), k: pick([60, 75, 90, 95]), eta: pick([0.75, 0.8, 0.85]) };
@@ -666,8 +666,8 @@ export const AUFGABEN: Task[] = [
     ][p.q],
     asks: (p) => [[
       wahl('Fehler', p.o, 'Der Überlauf l_u fehlt', [['Der Anlauf l_a ist zu viel', 'Der Anlauf gehört immer dazu.'], ['Es braucht d statt l', 'Beim Längsdrehen zählt die Länge l.'], ['Es fehlt die halbe Länge', 'L = l + l_a + l_u, ohne halbe Länge.']]),
-      wahl('Fehler', p.o, 'Mit Ansatz gibt es keinen Überlauf', [['Der Anlauf fällt weg', 'Der Anlauf bleibt. Nur der Überlauf fällt weg.'], ['Es braucht 2 · l', 'Der Meissel fährt die Länge l nur einmal pro Schnitt.'], ['Der Überlauf zählt doppelt', 'Am Bund kann der Meissel nicht überlaufen.']]),
-      wahl('Fehler', p.o, 'Bis zur Mitte ist es nur d : 2', [['Es braucht d_m statt d', 'd_m braucht man für n, nicht für L.'], ['Es fehlt der Überlauf l_u', 'Bei der vollen Scheibe endet der Meissel in der Mitte.'], ['Es braucht 2 · d', 'Der Meissel fährt vom Rand zur Mitte.']]),
+      wahl('Fehler', p.o, 'l_u fällt mit Ansatz weg', [['l_a fällt mit Ansatz weg', 'Der Anlauf bleibt. Nur der Überlauf fällt weg.'], ['Es braucht zweimal l', 'Der Meissel fährt die Länge l nur einmal pro Schnitt.'], ['l_u zählt mit Ansatz doppelt', 'Am Bund kann der Meissel nicht überlaufen.']]),
+      wahl('Fehler', p.o, 'Es braucht d : 2 statt d', [['Es braucht d_m statt d', 'd_m braucht man für n, nicht für L. Bis zur Mitte ist es nur d : 2.'], ['Es fehlt der Überlauf l_u', 'Bei der vollen Scheibe endet der Meissel in der Mitte.'], ['Es braucht 2 · d statt d', 'Der Meissel fährt nur vom Rand zur Mitte.']]),
     ][p.q]],
     tipps: () => ['Wo beginnt, wo endet der Meissel?', 'Anlauf vor dem Werkstück, Überlauf danach (nur wenn Platz ist).', 'Plandrehen: vom Rand bis zur Mitte bzw. bis zur Bohrung.'],
     loesung: (p) => [['Ohne Ansatz: ' + eq('L = l + l_a + l_u'), 'Mit Ansatz: ' + eq('L = l + l_a'), 'Plan, Vollzylinder: ' + eq('L = d : 2 + l_a')][p.q], 'Rechenbuch S. 210, Tabelle 1.'],
