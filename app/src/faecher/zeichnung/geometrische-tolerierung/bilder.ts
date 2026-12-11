@@ -195,3 +195,34 @@ export function gestell(): SVGSVGElement {
   d.notiz(70, 82, '4 Auflagestellen bilden A');
   return d.s;
 }
+
+/** Fachkunde Metall S. 67, Tabelle 1: zusammengesetzte Toleranzen und ihre ersatzweise prüfbaren Komponenten. */
+export const ERSATZ: { name: string; sym: SymId; komp: string[] }[] = [
+  { name: 'Ebenheit', sym: 'ebenheit', komp: ['Geradheit'] },
+  { name: 'Parallelität', sym: 'parallelitaet', komp: ['Geradheit', 'Ebenheit'] },
+  { name: 'Zylindrizität', sym: 'zylinderform', komp: ['Geradheit', 'Rundheit', 'Parallelität'] },
+  { name: 'Koaxialität', sym: 'koaxialitaet', komp: ['Rundlauf', 'Gesamtrundlauf'] },
+  { name: 'Gesamtrundlauf', sym: 'gesamtlauf', komp: ['Geradheit', 'Rundheit', 'Rundlauf'] },
+  { name: 'Gesamtplanlauf', sym: 'gesamtlauf', komp: ['Rechtwinkligkeit', 'Planlauf', 'Ebenheit'] },
+];
+
+/** Tabelle «Zusammengesetzte Toleranzen → ersatzweise prüfbare Komponenten». frage = Zeile mit «?» statt Komponenten. */
+export function ersatzTabelle(frage?: number): SVGSVGElement {
+  const zh = 50, kopf = 56, y0 = 8;
+  const s = new Zeichnung((y0 + kopf + ERSATZ.length * zh + 10) / E, 'Ersatzweise prüfbare Komponenten').s;
+  const xa = 8, xb = 250, xc = 632;
+  s.append(el('rect', { x: xa, y: y0, width: xc - xa, height: kopf, fill: '#eef1f5', stroke: C.INK, 'stroke-width': 1.2 }));
+  txt(s, xa + 10, y0 + 24, 'Zusammengesetzte', { 'font-size': 17, 'font-weight': 600 });
+  txt(s, xa + 10, y0 + 46, 'Toleranz', { 'font-size': 17, 'font-weight': 600 });
+  txt(s, xb + 12, y0 + 34, 'Ersatzweise prüfbare Komponenten', { 'font-size': 17, 'font-weight': 600 });
+  ERSATZ.forEach((r, i) => {
+    const y = y0 + kopf + i * zh;
+    s.append(el('rect', { x: xa, y, width: xc - xa, height: zh, fill: i === frage ? '#e3edf9' : '#fff', stroke: C.INK, 'stroke-width': 1 }));
+    s.append(el('rect', { x: xa + 8, y: y + 8, width: 34, height: 34, fill: '#fff', stroke: C.INK, 'stroke-width': 1.2 }));
+    symbol(s, r.sym, xa + 25, y + 25, 22);
+    txt(s, xa + 52, y + 31, r.name, { 'font-size': 18 });
+    txt(s, xb + 12, y + 31, i === frage ? '?' : r.komp.join(', '), { 'font-size': 18, fill: i === frage ? C.L : C.INK, 'font-weight': i === frage ? 700 : 400 });
+  });
+  s.append(el('line', { x1: xb, y1: y0, x2: xb, y2: y0 + kopf + ERSATZ.length * zh, stroke: C.INK, 'stroke-width': 1.2 }));
+  return s;
+}

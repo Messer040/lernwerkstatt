@@ -5,7 +5,7 @@ import { task, type ChoiceAsk, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 import { hs, tabelle, zufall } from '../gps-werkstatt/aufgaben';
-import { symbolTafel } from './bilder';
+import { ERSATZ, ersatzTabelle, symbolTafel } from './bilder';
 import * as B from './pruefbilder';
 
 const reihen = (n = 5) => [0, 1, 2, 3, 4].map(() => mische(n));
@@ -414,9 +414,10 @@ const p10 = task<{ o: number[][] }>({
 });
 
 const p11 = task<{ o: number[][] }>({
-  id: 'p11', karte: 'rund', stufe: 3, familie: 'waswaere', title: 'Ersatzweise prüfen', src: 'nach Fachkunde Metall S. 66–67',
+  id: 'p11', karte: 'rund', stufe: 3, familie: 'waswaere', title: 'Ersatzweise prüfen', src: 'nach Fachkunde Metall S. 66–67 (Tabelle 1)',
   gen: () => ({ o: reihen() }),
   draw: () => B.rundlaufBild('prismen', 'koaxialitaet', '0,04', 3),
+  loesungsbild: () => ersatzTabelle(),
   text: () =>
     'Zylindrizität und Koaxialität sind ohne Formmessgerät schwer zu messen. In der Werkstatt prüft man darum oft einfachere Teilmerkmale (Komponenten).',
   asks: (p) => [
@@ -425,20 +426,20 @@ const p11 = task<{ o: number[][] }>({
       ['Rundlauf, Planlauf und Koaxialität', 'Das sind Lauf- und Ortstoleranzen mit Bezug. Zylinderform hat keinen Bezug.'],
       ['Geradheit, Symmetrie und Position', 'Symmetrie und Position sind Ortstoleranzen mit Bezug.'],
     ]),
-    wahl('b) Was misst man ersatzweise für die Zylindrizität mit Feinzeigern?', p.o[1], 'Rundheit und Parallelität der Mantellinien', [
-      ['Rundlauf und Parallelität der Mantellinien', 'Rundlauf hat einen Bezug. Zylinderform ist eine Formtoleranz.'],
-      ['Rundheit und Rechtwinkligkeit der Stirnseite', 'Die Stirnseite gehört nicht zum Zylindermantel.'],
-      ['Ebenheit und Parallelität der Stirnseiten', 'Die Stirnseiten gehören nicht zum Zylindermantel.'],
+    wahl('b) Welche Komponenten prüft man laut Fachkunde ersatzweise für die Zylindrizität?', p.o[1], 'Geradheit, Rundheit und Parallelität', [
+      ['Geradheit, Rundheit und Rundlauf', 'Das sind die Komponenten für den Gesamtrundlauf. Rundlauf hat einen Bezug.'],
+      ['Geradheit, Ebenheit und Parallelität', 'Ebenheit betrifft ebene Flächen, nicht den Zylindermantel.'],
+      ['Rundheit, Planlauf und Parallelität', 'Der Planlauf gehört zur Planfläche, nicht zum Mantel.'],
     ]),
-    wahl('c) Was misst man ersatzweise für die Koaxialität?', p.o[2], 'den Rundlauf am tolerierten Zylinder', [
-      ['die Rundheit am tolerierten Zylinder', 'Die Rundheit sagt nichts über die Lage der Achse.'],
-      ['den Durchmesser am tolerierten Zylinder', 'Der Durchmesser sagt nichts über die Lage der Achse.'],
-      ['die Geradheit am tolerierten Zylinder', 'Eine gerade Achse kann trotzdem versetzt sein.'],
+    wahl('c) Welche Komponenten prüft man ersatzweise für die Koaxialität?', p.o[2], 'Rundlauf und Gesamtrundlauf', [
+      ['Rundheit und Gesamtrundlauf', 'Die Rundheit sagt nichts über die Lage der Achse.'],
+      ['Rundlauf und Geradheit', 'Die Geradheit sagt nichts über den Versatz der Achse.'],
+      ['Planlauf und Gesamtrundlauf', 'Der Planlauf prüft die Planfläche, nicht die Achse.'],
     ]),
-    wahl('d) Welche Toleranz überwacht an einer Planfläche Ebenheit und Planlauf zusammen und ist einfach zu messen?', p.o[3], 'Gesamtplanlauf', [
-      ['Planlauf', 'Der Planlauf prüft nur einzelne Kreise. Die Ebenheit der ganzen Fläche bleibt offen.'],
-      ['Parallelität', 'Parallelität braucht eine Bezugsfläche, keine Drehachse.'],
-      ['Rechtwinkligkeit', 'Rechtwinkligkeit begrenzt die Richtung, aber nicht die Drehung um die Achse.'],
+    wahl('d) Welche Komponenten prüft man ersatzweise für den Gesamtplanlauf?', p.o[3], 'Rechtwinkligkeit, Planlauf und Ebenheit', [
+      ['Parallelität, Planlauf und Ebenheit', 'Parallelität braucht eine Bezugsfläche, keine Drehachse.'],
+      ['Rechtwinkligkeit, Rundlauf und Ebenheit', 'Der Rundlauf gehört zum Mantel, nicht zur Planfläche.'],
+      ['Rechtwinkligkeit, Planlauf und Rundheit', 'Die Rundheit gehört zum Mantel, nicht zur Planfläche.'],
     ]),
     wahl('e) Die Ersatzprüfung zeigt eine Überschreitung. Was jetzt?', p.o[4], 'mit dem genaueren Verfahren nachmessen', [
       ['das Teil sofort als Ausschuss ablegen', 'Die Ersatzprüfung ist nur eine Näherung. Vor dem Urteil genauer messen.'],
@@ -448,15 +449,40 @@ const p11 = task<{ o: number[][] }>({
   ],
   tipps: () => [
     'Zylinderform = Rundheit in den Querschnitten + Geradheit und Parallelität der Mantellinien.',
-    'Koaxialität: Achsenversatz. Den sieht die Messuhr beim Drehen als Rundlauf.',
+    'Fachkunde S. 67, Tabelle 1: Koaxialität → Rundlauf, Gesamtrundlauf. Gesamtplanlauf → Rechtwinkligkeit, Planlauf, Ebenheit.',
     'Ersatzprüfung zuerst. Erst bei Überschreitung das aufwendige Verfahren.',
   ],
   loesung: () => [
-    'a) Zylinderform: Rundheit, Geradheit und Parallelität der Mantellinien. b) Ersatzweise: Rundheit und Parallelität.',
-    'c) Koaxialität ersatzweise über den Rundlauf (Versatz ≈ f<sub>L</sub> : 2).',
-    'd) Der Gesamtplanlauf erfasst Planlauf und Ebenheit der Planfläche zusammen.',
+    'a) Zylinderform: Rundheit, Geradheit und Parallelität der Mantellinien. b) Ersatzweise prüft man genau diese drei: Geradheit, Rundheit, Parallelität.',
+    'c) Koaxialität ersatzweise über Rundlauf und Gesamtrundlauf (Versatz ≈ f<sub>L</sub> : 2).',
+    'd) Gesamtplanlauf ersatzweise über Rechtwinkligkeit, Planlauf und Ebenheit (Fachkunde S. 67, Tabelle 1).',
     'e) Erst bei einer Überschreitung genauer messen (Formmessgerät, Koordinatenmessgerät).',
   ],
 });
 
-export const PRUEFUNG: Task[] = [p1, p2, p7, p8, p9, p3, p4, p5, p6, p10, p11] as Task[];
+
+/** Pool für falsche Komponenten (nahe Verwandte). */
+const KOMP_POOL = ['Geradheit', 'Ebenheit', 'Rundheit', 'Parallelität', 'Rundlauf', 'Planlauf', 'Rechtwinkligkeit', 'Gesamtrundlauf'];
+const listeText = (k: string[]) => (k.length === 1 ? k[0] : `${k.slice(0, -1).join(', ')} und ${k[k.length - 1]}`);
+
+const p12 = task<{ i: number; falsch: string[][]; o: number[][] }>({
+  id: 'p12', karte: 'rund', stufe: 2, familie: 'bild', title: 'Tabelle: ersatzweise prüfbare Komponenten', src: 'nach Fachkunde Metall S. 67, Tabelle 1',
+  gen: () => {
+    const i = pick([0, 1, 2, 3, 4, 5]), k = ERSATZ[i].komp;
+    const falsch: string[][] = [];
+    const frei = KOMP_POOL.filter((x) => !k.includes(x));
+    for (const j of mische(k.length * frei.length)) {
+      const v = k.slice(); v[j % k.length] = frei[Math.floor(j / k.length)];
+      if (falsch.length < 3 && !falsch.some((f) => f.join() === v.join())) falsch.push(v);
+    }
+    return { i, falsch, o: reihen() };
+  },
+  draw: (p) => ersatzTabelle(p.i),
+  text: (p) => `Die Tabelle aus der Fachkunde zeigt, welche einfacheren Merkmale man ersatzweise prüft. Was gehört in die Zeile «${ERSATZ[p.i].name}»?`,
+  asks: (p) => [wahl('Komponenten', p.o[0], listeText(ERSATZ[p.i].komp), p.falsch.map((f) => [listeText(f), `Nicht ganz. Für ${ERSATZ[p.i].name} gilt: ${listeText(ERSATZ[p.i].komp)}.`] as [string, string]))],
+  tipps: () => ['Formtoleranz an der Fläche (Ebenheit): eine einfachere Form prüfen.', 'Am Mantel: Geradheit, Rundheit. Mit Drehachse: Rundlauf. An der Planfläche: Planlauf, Rechtwinkligkeit.'],
+  loesung: (p) => [`${ERSATZ[p.i].name}: ${listeText(ERSATZ[p.i].komp)}.`, ...ERSATZ.map((r) => `${r.name} → ${r.komp.join(', ')}`)],
+  loesungsbild: () => ersatzTabelle(),
+});
+
+export const PRUEFUNG: Task[] = [p1, p2, p7, p8, p9, p3, p4, p5, p6, p10, p11, p12] as Task[];
