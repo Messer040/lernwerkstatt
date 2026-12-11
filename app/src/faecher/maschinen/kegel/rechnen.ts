@@ -58,6 +58,10 @@ export const einsZu = (x: number) => `1 : ${x.toFixed(3).replace('.', ',').repla
 export const MORSE = ['19,212', '20,047', '20,020', '19,922', '19,254', '19,002', '19,180'] as const;
 export const morseX = (n: number) => Number(MORSE[n].replace(',', '.'));
 
+/** Morsekegel 0 bis 6: Prüfmass d_1 in mm und Einstellwinkel α/2 in Grad (Tabellenbuch S. 254, DIN 228-1). */
+export const MORSE_D1 = [9.045, 12.065, 17.78, 23.825, 31.267, 44.399, 63.348] as const;
+export const MORSE_HALB_TB = ['1,491', '1,429', '1,431', '1,438', '1,488', '1,507', '1,493'] as const;
+
 /** Steilkegel: C = 7 : 24 (Klausur Nr. 1, Rechenbuch S. 213 Nr. 5). */
 export const STEIL_C = 7 / 24;
 

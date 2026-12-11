@@ -10,7 +10,7 @@ import { erst } from '../../../core/erst';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import * as B from './bilder';
 import {
-  A40, GRAD, MORSE, STEIL_C, cAusWinkel, dezimal, einsZu, einstellwinkel, gms, gmsRund, gmsText, kegelwinkel, morseX,
+  A40, GRAD, MORSE, MORSE_D1, MORSE_HALB_TB, STEIL_C, cAusWinkel, dezimal, einsZu, einstellwinkel, gms, gmsRund, gmsText, kegelwinkel, morseX,
 } from './rechnen';
 
 const RB212 = 'Rechenbuch Metall S. 212';
@@ -679,6 +679,63 @@ export const AUFGABEN: Task[] = [
         `a) ${eq(`tan(α/2) = C : 2 = 1 : ${fmt(2 * x, 3)} → α/2 = ${fmt(h, 3)}°`)}`,
         `b) ${eq(`Δl = ${fmt(p.z)} mm · ${MORSE[p.n]} = ${fmt(p.z * x, 3)} mm`)}`,
         'Nach dem Schleifen auf Fertigmass ist der Kegel bündig mit dem Lehrring.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'kg30', karte: 'werkzeug', stufe: 2, familie: 'rechnen', src: 'nach Tabellenbuch S. 254 (Morsekegel, DIN 228-1)',
+    title: 'Morsekegel: Werte aus der Tabelle',
+    gen: erst({ n: 4, l: 30 }, () => ({ n: rng(1, 6, 1), l: pick([20, 25, 30, 40, 50]) })),
+    draw: (p) => B.kegelTabelle({ hervor: p.n, d1: true }),
+    text: (p) => `Ein Bohrer hat einen Kegelschaft Morsekegel ${p.n}. Lies in der Tabelle das Prüfmass d_1 und die Verjüngung C. Berechne a) den Einstellwinkel α/2 und b) den Durchmesser d des Kegels ${p.l} mm vom Prüfmass in Richtung kleines Ende.`,
+    asks: (p) => [gradAsk('a) α/2', einstellwinkel(1 / morseX(p.n))), mmAsk('b) d', MORSE_D1[p.n] - p.l / morseX(p.n))],
+    fehler: (p) => [
+      { ask: 1, v: MORSE_D1[p.n] + p.l / morseX(p.n), msg: 'Zum kleinen Ende hin wird der Kegel dünner. Ziehe die Änderung ab.' },
+      { ask: 1, v: MORSE_D1[p.n] - p.l / morseX(p.n) / 2, msg: 'C gilt für den Durchmesser, nicht für den Radius. Nicht halbieren: Δd = l : x.' },
+      { ask: 0, v: kegelwinkel(1 / morseX(p.n)), msg: 'Das ist der ganze Kegelwinkel α. Gefragt ist α/2.' },
+    ],
+    tipps: (p) => [`Morsekegel ${p.n}: d_1 = ${fmt(MORSE_D1[p.n], 3)} mm, C = 1 : ${MORSE[p.n]}.`, 'tan(α/2) = C : 2', `Auf ${MORSE[p.n]} mm Länge ändert sich der Durchmesser um 1 mm: Δd = l : x.`],
+    loesung: (p) => {
+      const x = morseX(p.n), dd = p.l / x;
+      return [
+        eq('d = d_1 − l · C'),
+        `Tabelle: d_1 = ${fmt(MORSE_D1[p.n], 3)} mm, C = 1 : ${MORSE[p.n]}.`,
+        `a) ${eq(`tan(α/2) = 1 : ${fmt(2 * x, 3)} → α/2 = ${fmt(einstellwinkel(1 / x), 3)}°`)} (Tabelle: ${MORSE_HALB_TB[p.n]}°)`,
+        `b) ${eq(`Δd = ${p.l} mm : ${MORSE[p.n]} = ${fmt(dd, 3)} mm`)}`,
+        eq(`d = ${fmt(MORSE_D1[p.n], 3)} mm − ${fmt(dd, 3)} mm = ${fmt(MORSE_D1[p.n] - dd, 3)} mm`),
+      ];
+    },
+  }),
+
+  task({
+    id: 'kg31', karte: 'werkzeug', stufe: 3, familie: 'kette', src: `${RB213}, Nr. 6`,
+    title: 'Morsekegel 4: Vordrehdurchmesser',
+    gen: () => ({}),
+    draw: () => B.morseRing({ D: 'D = ?' }),
+    text: () => 'Der Aufnahmedorn eines Spannfutters hat einen Morsekegel 4 (C = 1 : 19,254). Er wird mit 0,3 mm Schleifzugabe auf den Durchmesser vorgedreht und mit einem Kegel-Lehrring geprüft. Am fertigen Kegel liegt der Nenndurchmesser ⌀26,2 an der Prüffläche, 109 mm vom grossen Ende D. Berechne a) den Einstellwinkel α/2, b) den Vordrehdurchmesser D, c) das Prüfmass x: Um so viel steht der vorgedrehte Kegel beim Prüfen vor.',
+    asks: () => {
+      const x = morseX(4);
+      return [gradAsk('a) α/2', einstellwinkel(1 / x)), mmAsk('b) D', 26.2 + 109 / x + 0.3), mmAsk('c) x', 0.3 * x)];
+    },
+    fehler: () => {
+      const x = morseX(4);
+      return [
+        { ask: 1, v: 26.2 + 109 / x, msg: 'Das ist der Durchmesser nach dem Schleifen. Beim Vordrehen kommt die Schleifzugabe 0,3 mm dazu.' },
+        { ask: 1, v: 26.2 + 109 / x / 2 + 0.3, msg: 'C gilt für den Durchmesser. Nicht halbieren: Δd = 109 mm : 19,254.' },
+        { ask: 2, v: 0.3 / x, msg: 'Nicht durch x teilen. Auf 19,254 mm Länge ändert sich der Durchmesser um 1 mm: x = 0,3 mm · 19,254.' },
+      ];
+    },
+    tipps: () => ['tan(α/2) = C : 2', 'Fertiger Kegel: D = 26,2 mm + 109 mm : 19,254. Dann die Schleifzugabe addieren.', 'Prüfmass: x = Δd · 19,254 mit Δd = 0,3 mm.'],
+    loesung: () => {
+      const x = morseX(4), Df = 26.2 + 109 / x;
+      return [
+        eq('D = d + L · C + Δd'),
+        `a) ${eq(`tan(α/2) = 1 : ${fmt(2 * x, 3)} → α/2 = ${fmt(einstellwinkel(1 / x), 3)}°`)}`,
+        `b) ${eq(`D_fertig = 26,2 mm + 109 mm : 19,254 = ${fmt(Df, 3)} mm`)}`,
+        eq(`D = ${fmt(Df, 3)} mm + 0,3 mm = ${fmt(Df + 0.3, 3)} mm`),
+        `c) ${eq(`x = 0,3 mm · 19,254 = ${fmt(0.3 * x, 3)} mm`)}`,
+        'Deutung des Buchbilds (11.12. geklärt): 109 mm ist die Kegellänge von D bis zum Nenndurchmesser ⌀26,2. Im Buch steht keine Lösung.',
       ];
     },
   }),

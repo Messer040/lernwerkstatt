@@ -3,7 +3,7 @@
 // Sinnbild für die Verjüngung nach Tabellenbuch S. 79: Dreieck vor der Zahl auf einer Bezugslinie,
 // Spitze in Richtung der Verjüngung, Hinweislinie mit Pfeil zum Umriss.
 import { C, LB, blatt, el, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
-import { MORSE } from './rechnen';
+import { MORSE, MORSE_D1 } from './rechnen';
 
 type S = SVGSVGElement;
 type Attrs = Record<string, string | number>;
@@ -190,23 +190,52 @@ export function lehrdorn(lage: Lage, o: { frage?: boolean } = {}): S {
   return s;
 }
 
-/** Tabelle Morsekegel 0–6 und Steilkegel (Werte aus Klausur/Tabellenbuch). hervor = Zeile (0–6 Morse, 7 Steilkegel). */
-export function kegelTabelle(o: { hervor?: number; frage?: number } = {}): S {
-  const zeilen: [string, string][] = MORSE.map((x, i) => [`Morsekegel ${i}`, `1 : ${x}`]);
-  zeilen.push(['Steilkegel', '7 : 24']);
-  const h0 = 52, zh = 34, x0 = 110, x1 = 530, xm = 330;
-  const s = blatt(h0 + zh * zeilen.length + 24, 'Werkzeugkegel: Kegelverjüngung C');
+/** Tabelle Morsekegel 0–6 und Steilkegel (Tabellenbuch S. 254). hervor = Zeile (0–6 Morse, 7 Steilkegel). d1: Spalte Prüfmass d_1. */
+export function kegelTabelle(o: { hervor?: number; frage?: number; d1?: boolean } = {}): S {
+  const zeilen: [string, string, string][] = MORSE.map((x, i) => [`Morsekegel ${i}`, fmtD(MORSE_D1[i]), `1 : ${x}`]);
+  zeilen.push([o.d1 ? 'Steilkegel 40' : 'Steilkegel', '44,45', '7 : 24']);
+  const h0 = 52, zh = 34;
+  const [x0, xa, xb, x1] = o.d1 ? [40, 250, 420, 600] : [110, 330, 330, 530];
+  const s = blatt(h0 + zh * zeilen.length + 24, o.d1 ? 'Werkzeugkegel: Prüfmass d₁ und Verjüngung C' : 'Werkzeugkegel: Kegelverjüngung C');
   s.append(el('rect', { x: x0, y: 14, width: x1 - x0, height: h0 - 14, fill: '#e8edf3', stroke: C.INK, 'stroke-width': 1.2 }));
-  txt(s, (x0 + xm) / 2, 40, 'Kegel', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' });
-  txt(s, (xm + x1) / 2, 40, 'Verjüngung C', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' });
-  zeilen.forEach(([a, b], i) => {
+  const kopf = { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' };
+  txt(s, (x0 + xa) / 2, 40, 'Kegel', kopf);
+  if (o.d1) txt(s, (xa + xb) / 2, 40, 'd₁ in mm', kopf);
+  txt(s, (xb + x1) / 2, 40, 'Verjüngung C', kopf);
+  zeilen.forEach(([a, d, c], i) => {
     const y = h0 + i * zh;
     const hell = i === o.hervor ? '#d6e6f7' : '#fff';
     s.append(el('rect', { x: x0, y, width: x1 - x0, height: zh, fill: hell, stroke: C.INK, 'stroke-width': 1 }));
+    const w = { 'font-size': 18, fill: C.L, 'font-weight': i === o.hervor ? 700 : 400 };
     txt(s, x0 + 16, y + 23, a, { 'font-size': 18 });
-    txt(s, xm + 24, y + 23, i === o.frage ? '1 : ?' : b, { 'font-size': 18, fill: C.L, 'font-weight': i === o.hervor ? 700 : 400 });
+    if (o.d1) txt(s, xa + 24, y + 23, d, w);
+    txt(s, xb + 24, y + 23, i === o.frage ? '1 : ?' : c, w);
   });
-  line(s, xm, 14, xm, h0 + zh * zeilen.length, { 'stroke-width': 1.2 });
+  for (const x of o.d1 ? [xa, xb] : [xa]) line(s, x, 14, x, h0 + zh * zeilen.length, { 'stroke-width': 1.2 });
+  return s;
+}
+const fmtD = (v: number) => v.toFixed(3).replace('.', ','); // 3 Stellen wie im Tabellenbuch (17,780)
+
+/**
+ * Morsekegel mit Kegel-Lehrring (nach Rechenbuch S. 213, Bild 5, eigene Zeichnung, steiler gezeichnet).
+ * Grosses Ende D links, Lehrring rechts. 109 = Kegellänge von D bis zum Nenndurchmesser ⌀26,2 an der Prüffläche.
+ */
+export function morseRing(o: { D?: string } = {}): S {
+  const s = blatt(330, 'Morsekegel 4 mit Kegel-Lehrring');
+  const H = ref(s, 'hat');
+  const y0 = 150, x0 = 120, x1 = 520, R = 82, r = 46, xr = 400;
+  const rp = (x: number) => R - ((R - r) * (x - x0)) / (x1 - x0);
+  poly(s, [[x0, y0 - R], [x1, y0 - r], [x1, y0 + r], [x0, y0 + R]]);
+  // Lehrring im Schnitt: Bohrung passt zum Kegel, Stirnfläche (Prüffläche) bei xr
+  const RO = 104, xe = 560;
+  poly(s, [[xr, y0 - RO], [xe, y0 - RO], [xe, y0 - rp(xe)], [xr, y0 - rp(xr)]], { fill: H, stroke: C.INK });
+  poly(s, [[xr, y0 + RO], [xe, y0 + RO], [xe, y0 + rp(xe)], [xr, y0 + rp(xr)]], { fill: H, stroke: C.INK });
+  mittellinie(s, x0 - 16, y0, xe + 16, y0);
+  massV(s, y0 - R, y0 + R, x0 - 46, o.D ?? 'D', x0);
+  massH(s, x0, xr, y0 + RO + 34, '109', y0 + R, y0 + RO);
+  notiz(s, xr - 6, y0 - RO - 14, 'Prüffläche ⌀26,2 (Nenndurchmesser)', { 'text-anchor': 'middle', fill: C.L });
+  line(s, xr, y0 - RO - 8, xr, y0 - rp(xr), { stroke: C.L, 'stroke-width': 1.4, 'stroke-dasharray': '5 3' });
+  notiz(s, 330, 322, 'C = 1 : 19,254', { 'text-anchor': 'middle', fill: C.L });
   return s;
 }
 
