@@ -670,25 +670,25 @@ const vo29 = task<P29>({
     E('V', `${q(V, 'mm³')} = ${q(V / 1000, 'cm³')}`), E('l_1', `[${q(V, 'mm³')}|${q(kreis(p.d0), 'mm²')}] = ${q(V / kreis(p.d0), 'mm')}`, 'b)')]; },
 });
 
-interface P30 { art: 'minus' | 'prozent' | 'flaeche'; Ve: number; qz: number; d: number }
+interface P30 { art: 'minus' | 'prozent' | 'flaeche' | 'einheit'; Ve: number; qz: number; d: number }
 const r30 = (p: P30) => {
   const k = p.qz / 100, A = kreis(p.d / 10), Va = p.Ve * (1 + k);
   const A1 = p.art === 'flaeche' ? 4 * A : A, V1 = p.Ve * (p.art === 'minus' ? 1 - k : p.art === 'prozent' ? 1 + k * 10 : 1 + k);
-  return { l: (Va / A) * 10, falsch: p.art === 'flaeche' ? 0 : 1, zeilen: [
+  return { l: (Va / A) * 10, falsch: p.art === 'flaeche' ? 0 : p.art === 'einheit' ? 2 : 1, zeilen: [
     { nr: '1', l: 'A_1', r: `π · (${fmt(p.d / 10)} cm)² ${p.art === 'flaeche' ? '' : ': 4 '}= ${fmt(A1, 2)} cm²` },
     { nr: '2', l: 'V_a', r: `${p.Ve} cm³ · ${p.art === 'minus' ? `(1 − ${fmt(k, 3)})` : `(1 + ${fmt(p.art === 'prozent' ? k * 10 : k, 3)})`} = ${fmt(V1, 1)} cm³` },
-    { nr: '3', l: 'l_1', r: `V_a : A_1 = ${fmt((V1 / A1) * 10, 0)} mm` }] };
+    { nr: '3', l: 'l_1', r: p.art === 'einheit' ? `V_a : A_1 = ${fmt(V1 / A1, 1)} mm` : `V_a : A_1 = ${fmt((V1 / A1) * 10, 0)} mm` }] };
 };
 const vo30 = task<P30>({
   id: 'vo30', karte: 'umformen', stufe: 2, familie: 'fehler', title: 'Das Rohteil passt nicht', src: 'Kreativ · Fehler finden',
-  gen: erst({ art: 'minus', Ve: 400, qz: 8, d: 50 }, () => ({ art: pick(['minus', 'prozent', 'flaeche'] as const), Ve: rng(200, 900, 50), qz: pick([4, 5, 6, 8]), d: pick([30, 40, 50, 60]) })),
+  gen: erst({ art: 'minus', Ve: 400, qz: 8, d: 50 }, () => ({ art: pick(['minus', 'prozent', 'flaeche', 'einheit'] as const), Ve: rng(200, 900, 50), qz: pick([4, 5, 6, 8]), d: pick([30, 40, 50, 60]) })),
   draw: (p) => rechenweg(r30(p).zeilen, { titel: 'Rechnung für das Rohteil' }),
   text: (p) => `Ein Schmiedeteil wird aus Rundstahl gefertigt. Mit der gerechneten Länge passt das Rohteil nicht. In genau einer Zeile steckt der Fehler, danach geht die Rechnung mit dem falschen Wert weiter.<br>${gg(`V_e = ${w(p.Ve, 'cm³')}, q = ${p.qz} % für Grat und Abbrand, d = ${w(p.d, 'mm')}`, 'a) falsche Zeile, b) richtige Länge l_1 in mm')}`,
-  asks: (p) => { const f = r30(p).falsch, grund = ['Zeile 1 stimmt: A = π · d² : 4 mit d in cm.', `Zeile 2 stimmt: V_a = V_e · (1 + q) mit q = ${fmt(p.qz / 100, 3)}.`, 'Zeile 3 stimmt für sich: V_a : A_1. Der Fehler kommt von vorher.']; return [{ kind: 'choice', k: 'a) Falsch ist', opts: ['Zeile 1', 'Zeile 2', 'Zeile 3'], a: f, why: grund.map((x, i) => (i === f ? undefined : x)) }, num('b) l_1', 'mm', r30(p).l)]; },
-  fehler: (p) => { const l = r30(p).l, k = 1 + p.qz / 100; return [{ ask: 1, v: l / k, msg: 'Der Zuschlag q fehlt.' }, { ask: 1, v: (l / k) * (2 - k), msg: 'Grat und Abbrand brauchen zusätzlichen Werkstoff. Also 1 + q.' }, { ask: 1, v: l / 4, msg: 'd statt r: A_1 = π · d² : 4.' }]; },
-  tipps: () => ['Ist die Kreisfläche richtig? Ist V_a grösser als V_e? Um wie viel?', 'Prozent in Dezimalzahl: 8 % = 0,08.', 'V_a = V_e · (1 + q) und l_1 = V_a : A_1.'],
+  asks: (p) => { const f = r30(p).falsch, grund = ['Zeile 1 stimmt: A = π · d² : 4 mit d in cm.', `Zeile 2 stimmt: V_a = V_e · (1 + q) mit q = ${fmt(p.qz / 100, 3)}.`, 'Zeile 3 stimmt für sich: V_a : A_1, richtig in mm umgerechnet. Der Fehler kommt von vorher.']; return [{ kind: 'choice', k: 'a) Falsch ist', opts: ['Zeile 1', 'Zeile 2', 'Zeile 3'], a: f, why: grund.map((x, i) => (i === f ? undefined : x)) }, num('b) l_1', 'mm', r30(p).l)]; },
+  fehler: (p) => { const l = r30(p).l, k = 1 + p.qz / 100; return [{ ask: 1, v: l / k, msg: 'Der Zuschlag q fehlt.' }, { ask: 1, v: (l / k) * (2 - k), msg: 'Grat und Abbrand brauchen zusätzlichen Werkstoff. Also 1 + q.' }, { ask: 1, v: l / 4, msg: 'd statt r: A_1 = π · d² : 4.' }, { ask: 1, v: l / 10, msg: 'cm³ : cm² gibt cm. Für mm noch mal 10 rechnen.' }]; },
+  tipps: () => ['Ist die Kreisfläche richtig? Ist V_a grösser als V_e? Um wie viel? Stimmt die Einheit am Schluss?', 'Prozent in Dezimalzahl: 8 % = 0,08.', 'V_a = V_e · (1 + q) und l_1 = V_a : A_1.'],
   loesung: (p) => { const k = p.qz / 100, A = kreis(p.d / 10), Va = p.Ve * (1 + k); return [FO('V_a = V_e · (1 + q)', 'l_1 = [V_a|A_1]', 'A_1 = [π · d²|4]'),
-    `a) Falsch ist Zeile ${r30(p).falsch + 1}. ${{ minus: 'Grat und Abbrand gehen verloren. Darum muss das Rohteil grösser sein als das Fertigteil: 1 + q, nicht 1 − q.', prozent: `${p.qz} % sind ${fmt(k, 3)}, nicht ${fmt(k * 10, 2)}.`, flaeche: 'π · d² ist viermal zu gross. Die Kreisfläche ist π · d² : 4.' }[p.art]}`,
+    `a) Falsch ist Zeile ${r30(p).falsch + 1}. ${{ minus: 'Grat und Abbrand gehen verloren. Darum muss das Rohteil grösser sein als das Fertigteil: 1 + q, nicht 1 − q.', prozent: `${p.qz} % sind ${fmt(k, 3)}, nicht ${fmt(k * 10, 2)}.`, flaeche: 'π · d² ist viermal zu gross. Die Kreisfläche ist π · d² : 4.', einheit: 'cm³ : cm² gibt cm, nicht mm. Die Zahl muss noch mal 10.' }[p.art]}`,
     Z(`A_1 = [π · (${w(p.d / 10, 'cm')})²|4] = ${q(A, 'cm²')}`, 'b)'), Z(`V_a = ${w(p.Ve, 'cm³')} · (1 + ${fmt(k, 3)}) = ${w(Va, 'cm³')}`), E('l_1', `[${w(Va, 'cm³')}|${q(A, 'cm²')}] = ${q(Va / A, 'cm')} = ${q((Va / A) * 10, 'mm')}`)]; },
 });
 

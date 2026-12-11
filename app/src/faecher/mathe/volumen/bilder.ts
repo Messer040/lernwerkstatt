@@ -155,8 +155,8 @@ function zeichne(s: S, art: Koerper, x: number, y: number, g: number) {
 }
 /** Ein Körper ohne Namen. */
 export function koerper(art: Koerper): S {
-  const s = bild('Ein Körper in räumlicher Darstellung', 260);
-  zeichne(s, art, 320, 235, 190);
+  const s = bild('Ein Körper in räumlicher Darstellung', 272);
+  zeichne(s, art, 320, 248, 190);
   return s;
 }
 /** Übersicht der Grundkörper mit Namen. */
@@ -269,7 +269,8 @@ export function kegel(p: { d: number; h: number }, sym = false): S {
   return s;
 }
 export function formnest(p: { a: number; t: number }): S {
-  const s = bild('Formnest: Schnitt und Draufsicht, vergrössert', 400), sc = 130 / p.a, x0 = 200, x1 = 330, xm = 265, y = 70, yt = y + p.t * sc, yb = yt + 34;
+  const sc = 130 / p.a, x0 = 200, x1 = 330, xm = 265, y = 70, yt = y + p.t * sc, yb = yt + 34;
+  const s = bild('Formnest: Schnitt und Draufsicht, vergrössert', Math.max(400, Math.ceil(yb + 34 + 184)));
   poly(s, [[120, y], [x0, y], [xm, yt], [x1, y], [410, y], [410, yb], [120, yb]], hat(s));
   line(s, x0, y, x1, y, { 'stroke-width': 2 });
   mV(s, y, yt, 470, `t = ${M(p.t)}`, 410, xm);
@@ -375,7 +376,7 @@ export interface Schiene { B: number; H1: number; H: number; a: number; c: numbe
 /** Profil als Punktliste (Millimeter, y nach oben), Mitte x = 0. */
 const schiene = (p: Schiene): P[] => [[-p.B / 2, 0], [-p.b2 / 2, 0], [-p.b2 / 2, p.h2], [p.b2 / 2, p.h2], [p.b2 / 2, 0], [p.B / 2, 0], [p.B / 2, p.H1], [p.c / 2, p.H1], [p.a / 2, p.H], [-p.a / 2, p.H], [-p.c / 2, p.H1], [-p.B / 2, p.H1]];
 export function fuehrung(p: Schiene, teile = false): S {
-  const s = bild('Schwalbenschwanzführung: Vorderansicht und räumliches Bild', 360), sc = Math.min(252 / p.B, 150 / p.H), x = 232, y1 = 235;
+  const s = bild('Schwalbenschwanzführung: Vorderansicht und räumliches Bild', 360), sc = Math.min(260 / p.B, 150 / p.H), x = 242, y1 = 235;
   const q = (u: number, v: number): P => [x + u * sc, y1 - v * sc], P2 = schiene(p).map(([u, v]) => q(u, v));
   poly(s, P2, C.STAHL);
   if (teile) {
