@@ -638,6 +638,7 @@ const ANW: { a: string; l: LinieId; nah?: LinieId[] }[] = [
   { a: 'Symmetrielinien', l: '04.1' },
   { a: 'verdeckte Umrisse', l: '02.1' },
   { a: 'Lichtkanten bei Durchdringungen', l: '01.1' },
+  { a: 'Bereiche, in denen Wärmebehandlung nicht zulässig ist', l: 'punkt' },
 ];
 /** Diese Anwendungen dürfen nicht als falsche Antwort bei dieser Linie stehen (sie passen teilweise auch). */
 const ANW_TEILWEISE: Partial<Record<LinieId, string[]>> = {
@@ -666,14 +667,14 @@ const LINIEN_A: Task[] = [
     id: 'zg22', karte: 'linien', stufe: 1, familie: 'bild', src: 'nach Tabellenbuch S. 68',
     title: 'Linienarten erkennen',
     gen: () => {
-      const ids = ['01.1', '01.2', ...ziehe(['02.1', '04.1', '04.2', '05.1', 'freihand', 'zickzack'] as LinieId[], 3)];
+      const ids = ['01.1', '01.2', ...ziehe(['02.1', '04.1', '04.2', '05.1', 'freihand', 'zickzack', 'punkt'] as LinieId[], 3)];
       const ord = mische(5).map((i) => ids[i] as LinieId);
       return { ids: ord, q: ziehe([0, 1, 2, 3, 4], 2), o: reihen(2) };
     },
     draw: (p) => linienTafel({ ids: p.ids, namen: false, nummern: true }),
     text: () => 'Das Bild zeigt fünf Linienarten, vergrössert. Wie heissen die Linien?',
     asks: (p) => p.q.map((i: number, j: number) => linienWahl(`${'ab'[j]}) Linie ${i + 1}`, p.o[j], p.ids[i])),
-    tipps: () => ['Zuerst: voll, Strich, Strich-Punkt oder Strich-Zweipunkt?', 'Dann: breit oder schmal? Vergleiche mit den anderen Linien im Bild.', 'Eine gewellte Linie ist die Freihandlinie, eine mit Zacken die Zickzacklinie.'],
+    tipps: () => ['Zuerst: voll, Strich, Strich-Punkt oder Strich-Zweipunkt?', 'Dann: breit oder schmal? Vergleiche mit den anderen Linien im Bild.', 'Eine gewellte Linie ist die Freihandlinie, eine mit Zacken die Zickzacklinie, eine aus Punkten die Punktlinie.'],
     loesung: (p) => p.q.map((i: number, j: number) => `${'ab'[j]}) Linie ${i + 1}: ${LN(p.ids[i])} (${LINIEN[p.ids[i] as LinieId].nr}), z. B. für ${LINIEN[p.ids[i] as LinieId].anw[0]}.`),
   }),
 
@@ -1221,4 +1222,64 @@ const NORMZAHLEN: Task[] = [
   }),
 ];
 
-export const AUFGABEN: Task[] = [...NORMUNG, ...FORMATE_A, ...MASSSTAB, ...LINIEN_A, ...SCHRIFT, ...NORMZAHLEN].map(mitBild);
+// Linienbuchstaben A–K nach Normen-Auszug, gedruckte Ausgabe Tab. 22/1 (Foto Elias 11.12.). Kein E.
+const MIT_BUCHSTABE = (Object.keys(LINIEN) as LinieId[]).filter((id) => LINIEN[id].na);
+const BU = (id: LinieId) => LINIEN[id].na!;
+/** Drei falsche Buchstaben: zuerst die der nahen Verwandten, dann die Nachbarn im Alphabet. */
+function falscheBuchstaben(id: LinieId): LinieId[] {
+  const r: LinieId[] = LINIE_NAH[id].filter((x) => LINIEN[x].na && x !== id);
+  const abc = MIT_BUCHSTABE.slice().sort((a, b) => Math.abs(BU(a).charCodeAt(0) - BU(id).charCodeAt(0)) - Math.abs(BU(b).charCodeAt(0) - BU(id).charCodeAt(0)));
+  for (const x of abc) if (r.length < 3 && x !== id && !r.includes(x)) r.push(x);
+  return r.slice(0, 3);
+}
+
+const LINIEN_B: Task[] = [
+  task({
+    id: 'zg47', karte: 'linien', stufe: 2, familie: 'bild', src: 'nach Normen-Auszug Tab. 22/1 (gedruckte Ausgabe)',
+    title: 'Linienbuchstaben A bis K',
+    gen: erst({ id: 'punkt' as LinieId, o: reihen(2) }, () => ({ id: pick(MIT_BUCHSTABE), o: reihen(2) })),
+    draw: (p) => linienTafel({ ids: [p.id], namen: false }),
+    text: () => 'Der Normen-Auszug bezeichnet die Linienarten mit Grossbuchstaben (Tabelle «Linienarten»). Das Bild zeigt eine Linie, vergrössert.',
+    asks: (p) => [
+      linienWahl('a) Wie heisst die Linie?', p.o[0], p.id),
+      wahl('b) Welchen Buchstaben hat sie im Normen-Auszug?', p.o[1], `Linie ${BU(p.id)}`,
+        falscheBuchstaben(p.id).map((x) => [`Linie ${BU(x)}`, `Linie ${BU(x)} ist die ${LN(x)}.`] as [string, string])),
+    ] as Ask[],
+    tipps: () => [
+      'Reihenfolge im Buch: zuerst die Volllinien (A breit, B schmal), dann Freihand (C) und Zickzack (D).',
+      'Danach F Strichlinie, G und H Strichpunktlinien, J Strich-Zweipunktlinie, K Punktlinie. Ein E gibt es nicht.',
+    ],
+    loesung: (p) => [
+      `a) ${LN(p.id)} (ISO Nr. ${LINIEN[p.id as LinieId].nr}). b) Linie ${BU(p.id)}.`,
+      `Anwendung: ${LINIEN[p.id as LinieId].anw[0]}.`,
+      'Alle Buchstaben: A Volllinie breit, B Volllinie schmal, C Freihandlinie schmal, D Zickzacklinie schmal (für maschinenerstellte Zeichnungen), F Strichlinie schmal, G Strichpunktlinie schmal, H Strichpunktlinie breit, J Strich-Zweipunktlinie schmal, K Punktlinie breit.',
+    ],
+  }),
+
+  task({
+    id: 'zg48', karte: 'linien', stufe: 2, familie: 'begruenden', src: 'nach Normen-Auszug Tab. 22/1 (gedruckte Ausgabe)',
+    title: 'Bruchlinie: Freihand oder Zickzack?',
+    gen: () => ({ cad: pick([true, false]), o: reihen(2) }),
+    draw: () => linienTafel({ ids: ['freihand', 'zickzack'], nummern: true, namen: false }),
+    text: (p) => `Du begrenzt einen Teilschnitt mit einer Bruchlinie. Die Zeichnung entsteht ${p.cad ? 'am CAD (maschinenerstellt)' : 'von Hand'}.`,
+    asks: (p) => [
+      wahl('a) Welche Linie nimmst du?', p.o[0], p.cad ? 'Linie 2, schmal' : 'Linie 1, schmal', [
+        [p.cad ? 'Linie 1, schmal' : 'Linie 2, schmal', p.cad ? 'Linie 1 ist die Freihandlinie (C). Sie ist für Zeichnungen von Hand.' : 'Linie 2 ist die Zickzacklinie (D). Sie ist für maschinenerstellte Zeichnungen vorgesehen.'],
+        [p.cad ? 'Linie 2, breit' : 'Linie 1, breit', 'Beide Bruchlinien sind schmal.'],
+        [p.cad ? 'Linie 1, breit' : 'Linie 2, breit', 'Beide Bruchlinien sind schmal.'],
+      ]),
+      wahl('b) Wann nimmt man keine Bruchlinie?', p.o[1], 'Wenn die Begrenzung eine Mittellinie ist', [
+        ['Wenn der Schnitt sehr klein ist', 'Die Grösse spielt keine Rolle. Ausnahme ist nur die Mittellinie.'],
+        ['Wenn das Teil aus Kunststoff ist', 'Der Werkstoff spielt keine Rolle.'],
+        ['Wenn die Zeichnung 1 : 1 ist', 'Der Massstab spielt keine Rolle.'],
+      ]),
+    ] as Ask[],
+    tipps: () => ['Beide Linien sind schmal und begrenzen abgebrochene Ansichten und Schnitte.', 'Fussnote im Normen-Auszug: Die Zickzacklinie ist für maschinenerstellte Zeichnungen vorgesehen.'],
+    loesung: (p) => [
+      `a) ${p.cad ? 'Linie 2: Zickzacklinie schmal (D), weil maschinenerstellt.' : 'Linie 1: Freihandlinie schmal (C), weil von Hand gezeichnet.'}`,
+      'b) Bruchlinien begrenzen abgebrochene oder unterbrochen dargestellte Ansichten und Schnitte, wenn die Begrenzung keine Mittellinie ist.',
+    ],
+  }),
+];
+
+export const AUFGABEN: Task[] = [...NORMUNG, ...FORMATE_A, ...MASSSTAB, ...LINIEN_A, ...LINIEN_B, ...SCHRIFT, ...NORMZAHLEN].map(mitBild);

@@ -28,6 +28,7 @@ export function strichmuster(m: Muster, d: number, punktMin = 0): string | undef
   const r = (x: number) => +x.toFixed(2);
   if (m === 'strich') return `${r(s)} ${r(g)}`;
   if (m === 'strichpunkt') return `${r(l)} ${r(g)} ${r(p)} ${r(g)}`;
+  if (m === 'punkt') return `0.01 ${r(2 * g)}`; // runde Kappen machen daraus Punkte
   if (m === 'zweipunkt') return `${r(l)} ${r(g)} ${r(p)} ${r(g)} ${r(p)} ${r(g)}`;
   return undefined;
 }
@@ -65,7 +66,7 @@ export function linie(s: S, id: LinieId, x1: number, y1: number, x2: number, y2:
     return;
   }
   const dash = strichmuster(m, d, o.punktMin);
-  s.append(el('line', { x1, y1, x2, y2, ...st, ...(dash ? { 'stroke-dasharray': dash } : {}) }));
+  s.append(el('line', { x1, y1, x2, y2, ...st, ...(dash ? { 'stroke-dasharray': dash } : {}), ...(m === 'punkt' ? { 'stroke-linecap': 'round' } : {}) }));
 }
 
 // ================================================================= Linientafel

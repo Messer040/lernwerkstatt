@@ -36,8 +36,8 @@ export const mText = (m: Massstab) => `${m.z} : ${m.n}`;
 export const MASSSTAEBE: Massstab[] = [...M_VERGR.map((z) => ({ z, n: 1 })), { z: 1, n: 1 }, ...M_VERKL.map((n) => ({ z: 1, n }))];
 
 // ---------------------------------------------------------------- Linien
-export type LinieId = '01.1' | 'freihand' | 'zickzack' | '01.2' | '02.1' | '02.2' | '04.1' | '04.2' | '05.1';
-export type Muster = 'voll' | 'freihand' | 'zickzack' | 'strich' | 'strichpunkt' | 'zweipunkt';
+export type LinieId = '01.1' | 'freihand' | 'zickzack' | '01.2' | '02.1' | '02.2' | '04.1' | '04.2' | '05.1' | 'punkt';
+export type Muster = 'voll' | 'freihand' | 'zickzack' | 'strich' | 'strichpunkt' | 'zweipunkt' | 'punkt';
 export interface Linie {
   /** Benennung wie TB S. 68 (Kurzform ohne «(langer Strich)») */
   name: string;
@@ -45,7 +45,7 @@ export interface Linie {
   nr: string;
   breit: boolean;
   muster: Muster;
-  /** Linienart-Buchstabe im NA (nur wo der Text ihn nennt: NA S. 40–41) */
+  /** Linienart-Buchstabe im NA, Tab. 22/1 der gedruckten Ausgabe (Foto 11.12.): A, B, C, D, F, G, H, J, K. Kein E. */
   na?: string;
   /** Anwendungsbeispiele, TB S. 68 (Auswahl, Wortlaut gekürzt) */
   anw: string[];
@@ -58,11 +58,11 @@ export const LINIEN: Record<LinieId, Linie> = {
       'Diagonalkreuze zur Kennzeichnung ebener Flächen', 'Umrahmungen von Einzelheiten', 'Umrisse eingeklappter Schnitte', 'Ursprungskreise und Masslinienbegrenzungen'],
   },
   freihand: {
-    name: 'Freihandlinie, schmal', nr: '01.1', breit: false, muster: 'freihand',
+    name: 'Freihandlinie, schmal', nr: '01.1', breit: false, muster: 'freihand', na: 'C',
     anw: ['Begrenzung von Teilansichten und Teilschnitten, vorzugsweise von Hand gezeichnet'],
   },
   zickzack: {
-    name: 'Zickzacklinie, schmal', nr: '01.1', breit: false, muster: 'zickzack',
+    name: 'Zickzacklinie, schmal', nr: '01.1', breit: false, muster: 'zickzack', na: 'D',
     anw: ['Begrenzung von Teilansichten und Teilschnitten, vorzugsweise mit CAD gezeichnet'],
   },
   '01.2': {
@@ -80,6 +80,8 @@ export const LINIEN: Record<LinieId, Linie> = {
     name: 'Strich-Zweipunktlinie, schmal', nr: '05.1', breit: false, muster: 'zweipunkt', na: 'J',
     anw: ['Umrisse benachbarter Teile', 'Endstellungen beweglicher Teile', 'Schwerlinien', 'Umrisse vor der Formgebung', 'Teile vor der Schnittebene', 'Projizierte Toleranzzone'],
   },
+  // Nur im Normen-Auszug (Tab. 22/1 gedruckt): Punktlinie breit, ISO Nr. 07.2, Breite 0,5 / 0,7 mm.
+  punkt: { name: 'Punktlinie, breit', nr: '07.2', breit: true, muster: 'punkt', na: 'K', anw: ['Bereiche, in denen eine Wärmebehandlung nicht zulässig ist'] },
 };
 export const LINIE_IDS = Object.keys(LINIEN) as LinieId[];
 /** Nahe Verwandte (für falsche Antworten aus der gleichen Familie). */
@@ -93,6 +95,7 @@ export const LINIE_NAH: Record<LinieId, LinieId[]> = {
   '04.1': ['04.2', '05.1', '02.1'],
   '04.2': ['04.1', '02.2', '01.2'],
   '05.1': ['04.1', '02.1', '01.1'],
+  punkt: ['02.2', '04.2', '02.1'],
 };
 
 /** Empfohlene Linienbreiten in mm, NA S. 40, Tab. 40/1. */
