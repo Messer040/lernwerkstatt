@@ -462,6 +462,11 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **P35 Schrauben: Zeichen für die Rutschsicherheit im TB S. 230** (S, 11.12., Elias fragen): Im Text-Auszug ist das Zeichen nicht lesbar (erscheint wie φ). Die App nimmt ν wie RB S. 185 («Sicherheit gegen Durchrutschen ν»). Im gedruckten TB nachsehen.
 - [ ] **P35 Schrauben: RB S. 186 Nr. 4 und S. 289 Nr. 1 ohne Buchlösung** (S, 11.12., Elias fragen): Spanneisen (Aufteilung der Reibung auf 4 Stellen, Masse 35/74 aus dem Bild) und Kupplung (Lochkreis ⌀60 oder ⌀80?) mit Annahmen gerechnet (sv29, Aufgabenbank «unklar»). Hat Elias die Lösungen aus der Schule?
 
+- [ ] **P41 Kettentrieb: Lasttrum oben oder unten?** (S, 11.12., Elias fragen): FK S. 475 verlangt das Lasttrum oben. Die Bilder aus Machine World (rk24, Nachschlagen «Kettentrieb», Begriff Kettenspanner) zeigen Rad 1 im Uhrzeigersinn, also Lasttrum unten und Spanner oben. Im Tool steht jetzt bei rk24 ein Hinweis, rk34 fragt nach FK. Was gilt im Unterricht?
+- [ ] **P41 Zahlen MW gegen FK/TB** (S, 11.12., Elias fragen): Wirkungsgrad Kette MW 98 %, TB S. 36 Richtwert 0,90; grösste Übersetzung Flachriemen MW 6 : 1, FK S. 472 bis 20 : 1; Umschlingungswinkel MW α, TB S. 264 β. Im Tool sind beide gezeigt. Welche Werte nimmt der Lehrer?
+- [ ] **P41 Durchrastkupplung als Schnittbild** (M, 11.12., Optik): ku30 zeigt nur das Moment-Zeit-Diagramm. Ein Schnittbild (Tellerfedern, Kugeln, Einstellmutter, Schaltteil, Sensor) nach FK S. 471 Bild 2 wäre anschaulicher. Ebenso ku29: Bild «Lage der Wellen» ist bei fluchtenden Wellen sehr schlicht.
+- [ ] **P41 Riemen: Normlängen und Leistungsdiagramm** (S, 11.12.): Die Riemenlänge (rk33) ist reine Geometrie, nicht im FK/TB. Die Profilwahl nach dem Diagramm TB S. 264 (P · c_B über n_k) fehlt, weil das Diagramm im Buchtext nicht lesbar ist. Mit Bild aus dem PDF nachbauen.
+
 ## Buchklärung 11.12. – Korrekturen offen (Quelle: Bücher als PDF, Elias 11.12.)
 
 Alle Metall-Bücher liegen jetzt als PDF mit Bildern im privaten Repo (`unterlagen/pdf/`, je README + `SEITEN.txt`, Seiten mit `pdftocairo -cropbox` rendern). Regel Elias 11.12.: **Es zählen die Bücher** (FK, RB, TB, NA). Achtung: Elias' gedruckte TB- und NA-Ausgaben haben andere Seitenzahlen als die PDFs.

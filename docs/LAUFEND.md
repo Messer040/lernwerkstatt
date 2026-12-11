@@ -14,11 +14,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P28 Arbeit, Energie, Leistung, einfache Maschinen | LW 6 Agenten P30–P37 | `physik/arbeit-energie`, `einfache-maschinen`, `leistung-wirkungsgrad` | 11.12. 22:41 | – | siehe BUECHER.md |
 | P38 Eisen-Kohlenstoff-Diagramm und Gefüge | LW 6 Agenten P30–P37 | `werkstoff/fe-c` | 11.12. 22:44 | 11.12. 23:07: Kapitel `werkstoff/fe-c` mit 43 Aufgaben, Diagramm-Daten (`fe-c/diagramm.ts`), Bildern, Buchtest gepusht (Bilder noch ungeprüft) | Screenshots 390 px, bildcheck, Wissen/Karteikarten, Docs |
 | P40 Zahnräder und Übersetzung (Abgleich RB) | LW 6 Agenten P30–P37 | `maschinen/zahnrad`, `maschinen/uebersetzung` | 11.12. 22:46 | 11.12. 23:18: 11 neue Zahnrad-Aufgaben z35–z45 (Schrägverzahnung, Innenverzahnung, Kopfspiel nach Buch, Scheibenfräser), 8 Übersetzung u42–u49, Buchtest (25abb1e) | Screenshots 390 px, bildcheck, Aufgabenbank ergänzen, Docs |
-| P41 Riemen, Ketten, Kupplungen, Wellen (Abgleich) | LW 6 Agenten P30–P37 | `maschinen/riemen-ketten`, `kupplungen`, `wellen` | 11.12. 22:46 | – | siehe BUECHER.md |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| P41 Riemen, Ketten, Kupplungen, Wellen (Abgleich) | LW 6 Agenten P30–P37 | 11.12. 23:21 | 11 neue Aufgaben rk30–rk35, ku29–ku30, w31–w33, Formelkarten und Begriffe nach FK/TB, Buchtest, bildcheck ohne neue Funde (e2be77a) |
 | P35 Schraubenverbindungen | LW 6 Agenten P30–P37 | 11.12. 22:45 | neu/#/maschinen/schrauben: 36 Aufgaben sv1–sv36, Buchtest, Aufgabenbank 9 Einträge, 3 Fragen an Elias (a589007) |
 | P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | 11.12. 22:44 | Neues Kapitel werkstoff/bezeichnung: 42 Aufgaben, 16 Karteikarten, 12 Nachschlagen, Buchtest |
 | P34 Normbezeichnungen Schrauben, Muttern, Stifte | LW 6 Agenten P30–P37 | 11.12. 22:43 | Neues Kapitel `zeichnung/normbezeichnungen`: 26 Aufgaben, 13 Bilder, Buchtest, bildcheck ohne neue Funde |
