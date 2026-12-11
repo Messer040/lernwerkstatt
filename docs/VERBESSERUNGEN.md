@@ -458,6 +458,10 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] (M, 11.12.) RB S. 77 Hebel Nr. 2–10 (Kipphebel, Ausgleichsgewicht, Spannexzenter, Umlenkhebel, Pressvorrichtung, Spanneisen, Auswerfer, Spannrolle, Kippschaufel): Masse stehen nur im Bild (Textauszug unvollständig). PDF-Seite ansehen, dann 2–3 davon mit eigenen Werten in `physik/dreh` (Pressvorrichtung mit Eigengewicht im Schwerpunkt, Auswerfer mit Feder). Aufgabenbank `kraefte.json` hat sie ohne Resultat.
 - [ ] (S, 11.12.) RB S. 261 Teil B Nr. 2 (Riementrieb drei Scheiben, Abtrieb in m/min?) und S. 279 (Deckenschwenkkran, Greifbacke) noch nicht in der App: Zuordnung der Scheiben bzw. Geometrie nur im Bild.
 
+- [ ] **P35 Schrauben: welche Tabelle in der Prüfung?** (S, 11.12., Elias fragen): Das Kapitel rechnet F_V und M_A mit der Tabelle aus RB S. 185 / FK S. 436 (M8 – 8.8: 17,2 kN, 23,1 N·m). Das Tabellenbuch S. 232 (VDI 2230, 2015) hat andere Werte (M8 – 8.8, μ = 0,12: 18,6 kN, 24,6 N·m). Welche Tabelle gilt beim Lehrer? Ebenso p_zul: RB S. 185 p_zul = 1,2 · R_e (S235: 282 N/mm²), TB S. 233 Grenzflächenpressung p_G (S235JR: 490 N/mm²).
+- [ ] **P35 Schrauben: Zeichen für die Rutschsicherheit im TB S. 230** (S, 11.12., Elias fragen): Im Text-Auszug ist das Zeichen nicht lesbar (erscheint wie φ). Die App nimmt ν wie RB S. 185 («Sicherheit gegen Durchrutschen ν»). Im gedruckten TB nachsehen.
+- [ ] **P35 Schrauben: RB S. 186 Nr. 4 und S. 289 Nr. 1 ohne Buchlösung** (S, 11.12., Elias fragen): Spanneisen (Aufteilung der Reibung auf 4 Stellen, Masse 35/74 aus dem Bild) und Kupplung (Lochkreis ⌀60 oder ⌀80?) mit Annahmen gerechnet (sv29, Aufgabenbank «unklar»). Hat Elias die Lösungen aus der Schule?
+
 ## Buchklärung 11.12. – Korrekturen offen (Quelle: Bücher als PDF, Elias 11.12.)
 
 Alle Metall-Bücher liegen jetzt als PDF mit Bildern im privaten Repo (`unterlagen/pdf/`, je README + `SEITEN.txt`, Seiten mit `pdftocairo -cropbox` rendern). Regel Elias 11.12.: **Es zählen die Bücher** (FK, RB, TB, NA). Achtung: Elias' gedruckte TB- und NA-Ausgaben haben andere Seitenzahlen als die PDFs.
