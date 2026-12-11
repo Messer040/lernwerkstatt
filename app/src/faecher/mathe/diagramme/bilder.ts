@@ -184,7 +184,8 @@ export function saeulen(o: { s: Saeule[]; y: Achse; titel?: string; summe?: bool
   const h = o.h ?? 420, s = blatt(h, o.titel ?? 'Säulendiagramm');
   const X0 = 96, X1 = o.summe ? 548 : 600, Y0 = h - 96, Y1 = 58, n = o.s.length;
   const Y = (y: number) => Y0 - (y / o.y.max) * (Y0 - Y1), ny = Math.round(o.y.max / o.y.schritt);
-  for (let i = 1; i <= ny; i++) { const y = Y(i * o.y.schritt); line(s, X0, y, X1, y, { stroke: '#cfd6df', 'stroke-width': NETZ }); }
+  const ty = o.y.teil ?? 1;
+  for (let i = 1; i <= ny * ty; i++) { const y = Y((i * o.y.schritt) / ty); line(s, X0, y, X1, y, { stroke: i % ty ? '#e6eaf0' : '#cfd6df', 'stroke-width': NETZ }); }
   const feld = (X1 - X0) / n, bw = o.luecke === false ? feld : feld * 0.62;
   o.s.forEach((q, i) => {
     const w = o.ungleich ? bw * (i % 2 ? 0.55 : 1) : bw, x = X0 + feld * i + (feld - w) / 2;
@@ -265,19 +266,49 @@ export function geraden(o: { g: { m: number; b: number; name: string }[]; xmax: 
   text(s, X0 - 10, Y(0) + 24, '0', { 'font-size': FK, fill: C.GRAU, 'text-anchor': 'end' });
   text(s, X1 + 40, Y(0) + 40, 'x', { 'text-anchor': 'end', 'font-style': 'italic' });
   text(s, X0 - 14, Yo - 14, 'y', { 'text-anchor': 'end', 'font-style': 'italic' });
-  o.g.forEach((g, i) => {
-    // sichtbares Stück der Geraden im Feld
+  // sichtbare Stücke der Geraden im Feld
+  const linienPx = o.g.map((g) => {
     const pts: P[] = [];
     for (let k = 0; k <= 200; k++) { const x = (o.xmax * k) / 200, y = g.m * x + g.b; if (y >= ymin - 1e-9 && y <= o.ymax + 1e-9) pts.push([X(x), Y(y)]); }
+    return pts;
+  });
+  // Schnittpunkte der Geraden im Feld: Dort soll kein Name stehen.
+  const schnitte: P[] = [];
+  o.g.forEach((g, i) => o.g.slice(i + 1).forEach((h) => {
+    if (g.m === h.m) return;
+    const x = (h.b - g.b) / (g.m - h.m), y = g.m * x + g.b;
+    if (x >= 0 && x <= o.xmax && y >= ymin && y <= o.ymax) schnitte.push([X(x), Y(y)]);
+  }));
+  const kaesten: [number, number, number, number][] = [];
+  o.g.forEach((g, i) => {
+    const pts = linienPx[i];
     if (pts.length < 2) return;
     s.append(el('polyline', { points: pkt(pts), fill: 'none', stroke: FARBEN[i], 'stroke-width': KENN, 'stroke-linecap': 'round' }));
-    // Name an verschiedenen Stellen der Geraden, damit sich die Namen nicht decken
-    const e = pts[Math.round((pts.length - 1) * [0.9, 0.62, 0.34][i % 3])], bw = breite(g.name, 24);
-    // steigend: links oben neben die Gerade, fallend: rechts oben (dort liegt die Gerade tiefer)
-    let links = g.m >= 0;
-    if (links && e[0] - 12 - bw < 20) links = false;
-    if (!links && e[0] + 12 + bw > 630) links = true;
-    wort(s, e[0] + (links ? -12 : 12), e[1] - 12, g.name, { fill: FARBEN[i], 'font-size': 24, 'text-anchor': links ? 'end' : 'start' });
+  });
+  o.g.forEach((g, i) => {
+    const pts = linienPx[i];
+    if (pts.length < 2) return;
+    const bw = breite(g.name, 24);
+    // Kandidaten entlang der Geraden, vom Ende her. Name oberhalb, steigend links, fallend rechts der Geraden.
+    let best: { x: number; y: number; links: boolean; wert: number } | null = null;
+    for (let f = 0.92; f >= 0.08; f -= 0.04) {
+      const e = pts[Math.round((pts.length - 1) * f)];
+      for (const links of g.m >= 0 ? [true, false] : [false, true]) {
+        const x0 = links ? e[0] - 12 - bw : e[0] + 12, x1 = x0 + bw, y1 = e[1] - 8, y0 = y1 - 22;
+        if (x0 < X0 + 8 || x1 > 630 || y0 < Yo - 30 || y1 > Yu) continue;
+        const mitte: P = [(x0 + x1) / 2, (y0 + y1) / 2];
+        let wert = Math.min(80, ...schnitte.map((q) => Math.hypot(q[0] - mitte[0], q[1] - mitte[1])));
+        // andere Geraden und andere Namen dürfen den Kasten nicht berühren
+        const trifft = linienPx.some((l, j) => j !== i && l.some(([px, py]) => px > x0 - 4 && px < x1 + 4 && py > y0 - 4 && py < y1 + 4));
+        const deckt = kaesten.some(([a0, b0, a1, b1]) => x0 < a1 + 6 && x1 > a0 - 6 && y0 < b1 + 6 && y1 > b0 - 6);
+        if (trifft || deckt) wert -= 100;
+        if (!best || wert > best.wert + 0.5) best = { x: links ? x1 : x0, y: y1 - 4, links, wert };
+      }
+      if (best && best.wert >= 80) break;
+    }
+    if (!best) return;
+    kaesten.push(best.links ? [best.x - bw, best.y - 18, best.x, best.y + 4] : [best.x, best.y - 18, best.x + bw, best.y + 4]);
+    wort(s, best.x, best.y, g.name, { fill: FARBEN[i], 'font-size': 24, 'text-anchor': best.links ? 'end' : 'start' });
   });
   return s;
 }

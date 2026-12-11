@@ -28,8 +28,8 @@ const E = (l: string, r: string, vor = '') => `${vor ? `${vor} ` : ''}${zeileHtm
 const w = (v: number, e: string, d = 3) => `${zahl(v, d)}${e ? `${NB}${e}` : ''}`;
 const num = (k: string, unit: string, v: number, d: number, o: Partial<NumAsk> = {}): NumAsk => ({ k, unit, v, d, ...o });
 const ganz = (k: string, unit: string, v: number, o: Partial<NumAsk> = {}): NumAsk => ({ k, unit, v, d: 0, tol: 1e-4, ...o });
-/** Abgelesener Wert: 3 % Toleranz. */
-const ab = (k: string, unit: string, v: number, d: number): NumAsk => ({ k, unit, v, d, tol: 0.03 });
+/** Abgelesener Wert: 3 % Toleranz, aber mindestens ± min (etwa ein Fünftel des feinsten Netzabstands). */
+const ab = (k: string, unit: string, v: number, d: number, min = 0): NumAsk => ({ k, unit, v, d, tol: Math.max(0.03, min / Math.abs(v)) });
 const gz = (a: number, b: number) => rng(a, b, 1);
 /** Koordinaten mit «｜», damit der Formelsatz keinen Bruch daraus macht. */
 const pk = (x: number, y: number) => `(${zahl(x)}｜${zahl(y)})`;
@@ -65,7 +65,7 @@ const ag1 = task<P1>({
       const xs = new Set(pts.map((q) => q[0])), ys = new Set(pts.map((q) => q[1]));
       const swap = pts.some((a) => pts.some((b) => a !== b && a[0] === b[1] && a[1] === b[0]));
       if (xs.size === 3 && ys.size === 3 && !swap && pts.every((q) => q[0] !== q[1])) {
-        const o = [0, 1, 2].sort(() => Math.random() - 0.5);
+        const o = ord(3)[0];
         return { pts, i: o[0], j: o[1], k: o[2] };
       }
     }
@@ -107,7 +107,7 @@ const ag2 = task<P2>({
   }),
   draw: (p) => federBild(p, false),
   text: (p) => `Eine Schraubenfeder wurde geprüft: P1 ${pk(1, p.c)}, P2 ${pk(2, 2 * p.c)}, P3 ${pk(3, 3 * p.c)} (F in N, s in mm). Die Verbindungslinie ist die Federkennlinie.<br>${gg(`Kennlinie im Bild, F_1 = ${w(p.F1, 'N', 1)}, s_2 = ${w(p.c * p.F2, 'mm')}`, 'a) Federweg s_1 bei F_1, b) Federkraft F_2 bei s_2, c) Art des Zusammenhangs')}`,
-  asks: (p) => [ab('a) s_1', 'mm', p.c * p.F1, 1), ab('b) F_2', 'N', p.F2, 1),
+  asks: (p) => [ab('a) s_1', 'mm', p.c * p.F1, 1, 4), ab('b) F_2', 'N', p.F2, 1),
     W('c) Federweg und Federkraft sind', p.o ?? [0, 1, 2], 'direkt proportional', [['indirekt proportional', 'Mehr Kraft gibt mehr Weg, nicht weniger. Die Kennlinie ist keine Hyperbel.'], ['nicht proportional', 'Die Kennlinie ist eine Gerade durch den Nullpunkt. Das heisst direkt proportional.']])],
   fehler: (p) => [{ ask: 0, v: p.F1 * 10, msg: 'Lies an der s-Achse ab (senkrecht), nicht an der F-Achse.' }, { ask: 1, v: p.c * p.F2, msg: 'Das ist der Federweg. Gesucht ist die Kraft auf der waagrechten Achse.' }],
   tipps: () => ['F ist die Abszisse (waagrecht), s die Ordinate (senkrecht).', 'a) Bei F_1 senkrecht hoch bis zur Kennlinie, dann waagrecht nach links zur s-Achse.', 'b) Bei s_2 waagrecht bis zur Kennlinie, dann senkrecht nach unten zur F-Achse. Kontrolle mit dem Dreisatz: s = s_1 : F_1 · F.'],
@@ -131,7 +131,7 @@ const REGELN: [string, string, X, X][] = [
 interface P3 { q: number[]; o: number[][] }
 const ag3 = task<P3>({
   id: 'dg3', karte: 'lesen', stufe: 1, familie: 'begruenden', title: 'Achsen, Punkte, Linien: die Regeln', src: TB('58–59'),
-  gen: erst({ q: [0, 2, 4], o: ord(3, 3, 3) }, () => { const q = [0, 1, 2, 3, 4, 5, 6].sort(() => Math.random() - 0.5).slice(0, 3); return { q, o: ord(3, 3, 3) }; }),
+  gen: erst({ q: [0, 2, 4], o: ord(3, 3, 3) }, () => { const q = ord(7)[0].slice(0, 3); return { q, o: ord(3, 3, 3) }; }),
   draw: () => B.linien({ x: { max: 6, schritt: 1, zeichen: 'x', einheit: '' }, y: { max: 5, schritt: 1, zeichen: 'y', einheit: '' }, punkte: [{ x: 4, y: 3, t: 'P(4｜3)', ablesen: true, lage: 'or', farbe: C.L }], titel: 'Koordinatensystem', h: 360 }),
   text: () => `Beantworte die Fragen zum Zeichnen von Diagrammen.<br>${gg('Regeln aus dem Tabellenbuch', 'a) bis c)')}`,
   asks: (p) => p.q.map((i, n) => W(`${'abc'[n]}) ${REGELN[i][0]}`, p.o[n], REGELN[i][1], [REGELN[i][2], REGELN[i][3]])),
@@ -189,7 +189,7 @@ const ag5 = task<P5>({
   }),
   draw: (p) => parabel(p, false),
   text: (p) => `Das Bild zeigt die Kreisfläche A in Abhängigkeit vom Durchmesser d. Die Kurve ist eine Parabel.<br>${gg(`Parabel im Bild, d_1 = ${w(p.d1, 'mm', 1)}, A_2 = ${w(p.A2, 'mm²', 1)}`, 'a) A_1 zu d_1, b) d_2 zu A_2 (ablesen, dann mit der Formel kontrollieren)')}`,
-  asks: (p) => [ab('a) A_1', 'mm²', kreisflaeche(p.d1), 1), ab('b) d_2', 'mm', durchmesser(p.A2), 1)],
+  asks: (p) => [ab('a) A_1', 'mm²', kreisflaeche(p.d1), 1, 0.5), ab('b) d_2', 'mm', durchmesser(p.A2), 1, 0.1)],
   fehler: (p) => [{ ask: 0, v: Math.PI * p.d1, msg: 'Das ist der Umfang. Die Fläche wächst mit d², darum ist die Kurve gebogen.' }, { ask: 1, v: (p.A2 * 4) / Math.PI, msg: 'Am Schluss fehlt die Wurzel: d = √(4 · A : π).' }, { ask: 0, v: (Math.PI / 4) * p.d1, msg: 'Der Durchmesser gehört ins Quadrat: d².' }],
   tipps: () => ['a) Bei d_1 senkrecht hoch zur Kurve, dann waagrecht zur A-Achse.', 'b) Bei A_2 waagrecht zur Kurve, dann senkrecht zur d-Achse.', 'Kontrolle: A = π : 4 · d², umgekehrt d = √(4 · A : π).'],
   loesung: (p) => [FO('A = [π|4] · d²', 'd = √[4 · A : π]'),
@@ -208,13 +208,14 @@ const bild6 = (p: P6, loes: boolean) => {
   const m = m6(p), c = p.a[1] - m * p.a[0];
   return B.linien({ x: { max: 8, schritt: 1, zeichen: 'x', einheit: '' }, y: { max: 8, schritt: 1, zeichen: 'y', einheit: '' },
     kurven: [{ f: (x) => m * x + c, von: 0, bis: 8 }], dreieck: { a: p.a, b: p.b, tx: loes ? `*Δx = ${p.b[0] - p.a[0]}` : 'Δx', ty: loes ? `*Δy = ${zahl(p.b[1] - p.a[1])}` : 'Δy' },
-    punkte: [{ x: p.a[0], y: p.a[1], t: `P1 ${pk(p.a[0], p.a[1])}`, lage: m > 0 ? 'ol' : 'ur' }, { x: p.b[0], y: p.b[1], t: `P2 ${pk(p.b[0], p.b[1])}`, lage: m > 0 ? 'ol' : 'ur' }], titel: 'Steigungsdreieck' });
+    punkte: [{ x: p.a[0], y: p.a[1], t: `P1 ${pk(p.a[0], p.a[1])}`, lage: m > 0 ? 'ol' : 'ul' }, { x: p.b[0], y: p.b[1], t: `P2 ${pk(p.b[0], p.b[1])}`, lage: m > 0 ? 'ol' : 'ul' }], titel: 'Steigungsdreieck' });
 };
 const ag6 = task<P6>({
   id: 'dg6', karte: 'linear', stufe: 1, familie: 'rechnen', title: 'Steigung aus zwei Punkten', src: 'Lernwerkstatt · lineare Funktion',
-  gen: erst({ a: [1, 2], b: [5, 7] }, () => {
+  gen: erst({ a: [2, 2], b: [6, 7] }, () => {
     for (;;) {
-      const a: B.P = [gz(0, 4), gz(1, 7)], b: B.P = [a[0] + gz(2, 4), gz(1, 7)];
+      // x_1 ab 2: Der Name «P1 (x｜y)» links vom Punkt hat so Platz neben der Teilung der y-Achse.
+      const a: B.P = [gz(2, 4), gz(1, 7)], b: B.P = [a[0] + gz(2, 4), gz(1, 7)];
       if (b[1] !== a[1] && b[0] <= 8 && Math.abs(b[1] - a[1]) >= 2 && Math.abs(b[1] - a[1]) !== b[0] - a[0]) return { a, b };
     }
   }),
@@ -290,7 +291,7 @@ const bild9 = (p: P9, loes: boolean) => {
   const ymax = Math.ceil((10 * Math.max(p.vA, p.vB)) / 50) * 50;
   return B.linien({ x: { max: 10, schritt: 1, zeichen: 't', einheit: 'min' }, y: { max: ymax, schritt: ymax / 5, zeichen: 's', einheit: 'm' },
     kurven: [{ f: (t) => p.vA * t, name: 'A', farbe: B.FARBEN[0] }, { f: (t) => p.vB * t, name: 'B', farbe: B.FARBEN[1] }],
-    punkte: [{ x: 5, y: 5 * p.vA, ablesen: true, tx: '5', ty: fmt(5 * p.vA), farbe: B.FARBEN[0] }, ...(loes ? [{ x: p.t, y: p.vB * p.t, ablesen: 'x' as const, tx: fmt(p.t), t: `*s_B = ${fmt(p.vB * p.t)} m`, lage: 'ur' as const }] : [])], titel: 'Weg-Zeit-Diagramm' });
+    punkte: [{ x: 5, y: 5 * p.vA, ablesen: true, tx: '5', ty: fmt(5 * p.vA), farbe: B.FARBEN[0] }, ...(loes ? [] : [{ x: 6, y: 6 * p.vB, t: `6 min → ${fmt(6 * p.vB)} m`, lage: p.vB > p.vA ? 'ol' as const : 'ur' as const, farbe: B.FARBEN[1] }]), ...(loes ? [{ x: p.t, y: p.vB * p.t, ablesen: 'x' as const, tx: fmt(p.t), t: `*s_B = ${fmt(p.vB * p.t)} m`, lage: p.vB > p.vA ? 'ol' as const : 'ur' as const }] : [])], titel: 'Weg-Zeit-Diagramm' });
 };
 const ag9 = task<P9>({
   id: 'dg9', karte: 'linear', stufe: 2, familie: 'bild', title: 'Weg-Zeit-Diagramm von zwei Staplern', src: 'Lernwerkstatt · gleichförmige Bewegung',
@@ -303,21 +304,25 @@ const ag9 = task<P9>({
   tipps: () => ['Die Steigung im Weg-Zeit-Diagramm ist die Geschwindigkeit.', 'v = Δs : Δt. Nimm einen gut ablesbaren Punkt, z. B. bei 5 min.', 'Weg = v · t. Steiler = schneller.'],
   loesung: (p) => [FO('v = [Δs|Δt]', 's = v · t'),
     Z(`v_A = [${fmt(5 * p.vA)} m|5 min]`, 'a)'), E('v_A', w(p.vA, 'm/min', 0)),
-    `b) Von B: ${fmt(p.vB)} m pro min (z. B. ${fmt(5 * p.vB)} m nach 5 min).`, Z(`s_B = ${p.vB} m/min · ${p.t} min`), E('s_B', w(p.vB * p.t, 'm', 0)),
+    `b) Von B: ${fmt(6 * p.vB)} m nach 6 min, also ${fmt(p.vB)} m pro min.`, Z(`s_B = ${p.vB} m/min · ${p.t} min`), E('s_B', w(p.vB * p.t, 'm', 0)),
     `c) <b>Stapler ${p.vA > p.vB ? 'A' : 'B'}</b>: Seine Gerade ist steiler.`],
   loesungsbild: (p) => bild9(p, true),
 });
 
 interface P10 { R: number; k: number; n2: number; n3: number; o?: number[] }
+const ymax10 = (p: P10) => Math.ceil((p.R + p.k * 100) / 500) * 500;
 const bild10 = (p: P10, loes: boolean) => {
-  const ymax = Math.ceil((p.R + p.k * 100) / 500) * 500;
-  return B.linien({ x: { max: 100, schritt: 10, zeichen: 'n', einheit: 'Stück' }, y: { max: ymax, schritt: ymax / 5, zeichen: 'K', einheit: 'CHF' },
+  const ymax = ymax10(p);
+  return B.linien({ x: { max: 100, schritt: 10, zeichen: 'n', einheit: 'Stück' }, y: { max: ymax, schritt: ymax / 5, zeichen: 'K', einheit: 'CHF', teil: 2 },
     kurven: [{ f: (n) => p.R + p.k * n, bis: 100 }],
     punkte: [{ x: 0, y: p.R, t: loes ? `*K_R = ${p.R}` : 'K_R = ?', lage: 'ur' }, { x: p.n2, y: p.R + p.k * p.n2, ablesen: true, tx: `${p.n2}`, ty: fmt(p.R + p.k * p.n2) }], titel: 'Kosten einer Serie' });
 };
 const ag10 = task<P10>({
   id: 'dg10', karte: 'linear', stufe: 2, familie: 'rechnen', title: 'Kosten mit Rüstkosten', src: 'Lernwerkstatt · Kostendiagramm',
-  gen: erst({ R: 400, k: 12, n2: 50, n3: 85, o: [2, 0, 1] }, () => ({ R: rng(200, 800, 100), k: pick([4, 5, 6, 8, 12, 15, 20, 24]), n2: pick([40, 50, 60]), n3: rng(65, 95, 5), o: ord(3)[0] })),
+  gen: erst({ R: 400, k: 12, n2: 50, n3: 85, o: [2, 0, 1] }, () => {
+    // K_R liegt auf einer Netzlinie (halber Teilstrich), damit man es genau ablesen kann.
+    for (;;) { const p = { R: rng(200, 800, 100), k: pick([4, 5, 6, 8, 12, 15, 20, 24]), n2: pick([40, 50, 60]), n3: rng(65, 95, 5), o: ord(3)[0] }; if (p.R % (ymax10(p) / 10) === 0) return p; }
+  }),
   draw: (p) => bild10(p, false),
   text: (p) => `Für eine Serie Drehteile rechnet ein Betrieb mit festen Rüstkosten K_R und gleichen Kosten pro Stück. Das Bild zeigt die Kosten K über der Stückzahl n.<br>${gg(`Diagramm, Punkt bei n = ${p.n2} Stück`, `a) Rüstkosten K_R, b) Kosten pro Stück k, c) K für ${p.n3} Stück, d) Art des Zusammenhangs`)}`,
   asks: (p) => [num('a) K_R', 'CHF', p.R, 0), num('b) k', 'CHF/Stück', p.k, 2), num('c) K', 'CHF', p.R + p.k * p.n3, 0),
@@ -437,13 +442,13 @@ const ag14 = task<P14>({
   gen: erst({ k: 1, s: 0.9, o: ord(3) }, () => ({ k: pick([0.5, 1, 1.5, 2]), s: pick([0.15, 0.45, 0.5, 0.75, 0.8, 0.9, 1.15, 1.2]), o: ord(3) })),
   draw: (p) => bild14(p, false),
   text: (p) => `Von einer Tellerfeder sind Messwerte bekannt (Kreise im Bild): ${TELLER.map(([s, F]) => `s = ${fmt(s, 1)} mm → F = ${fmt(F * p.k)} N`).join(', ')}. Die Punkte sind mit einer Kennlinie verbunden.<br>${gg(`Kennlinie im Bild, s = ${w(p.s, 'mm', 2)}`, 'a) Federkraft F bei s (ablesen), b) Form der Kennlinie')}`,
-  asks: (p) => [ab('a) F', 'N', kennlinie(TELLER)(p.s) * p.k, 0),
+  asks: (p) => [ab('a) F', 'N', kennlinie(TELLER)(p.s) * p.k, 0, 25 * p.k),
     W('b) Die Kennlinie', p.o[0], 'wird flacher (degressiv)', [['ist eine Gerade (linear)', 'Die Punkte liegen nicht auf einer Geraden: Von 0 bis 0,3 mm kommen 600 N dazu, von 1,0 bis 1,3 mm nur 100 N.'], ['wird steiler (progressiv)', 'Pro 0,3 mm kommt immer weniger Kraft dazu. Die Kurve wird flacher, nicht steiler.']])],
   fehler: (p) => { const i = TELLER.findIndex(([s]) => s > p.s), a = TELLER[i - 1], b = TELLER[i]; return [{ ask: 0, v: a[1] * p.k, msg: 'Das ist der Messpunkt links davon. Lies genau bei s auf der Kennlinie ab.' }, { ask: 0, v: b[1] * p.k, msg: 'Das ist der Messpunkt rechts davon. Lies genau bei s auf der Kennlinie ab.' }]; },
   tipps: () => ['Senkrechte Linie bei s bis zur Kennlinie: Punkt A.', 'Durch A eine waagrechte Linie bis zur F-Achse.', 'Der Wert liegt zwischen den Messpunkten links und rechts. Die Kennlinie ist gebogen, nicht gerade.'],
   loesung: (p) => [FO('F = f(s) (ablesen)'),
     `a) Senkrechte bei s = ${w(p.s, 'mm', 2)} schneidet die Kennlinie im Punkt A. Waagrechte durch A bis zur F-Achse.`, E('F', `≈ ${w(kennlinie(TELLER)(p.s) * p.k, 'N', 0)}`),
-    'Das Tabellenbuch liest bei s = 0,9 mm etwa 1250 N ab. Eine Ablesung auf ±3 % genau ist gut.',
+    `Das Tabellenbuch liest bei s = 0,9 mm etwa 1250 N ab. Eine Ablesung auf ±3 % (mindestens ±${fmt(25 * p.k)} N) genau ist gut.`,
     'b) <b>degressiv</b>: Pro 0,3 mm Federweg kommt immer weniger Kraft dazu. Die Kennlinie wird flacher.'],
   loesungsbild: (p) => bild14(p, true),
 });
@@ -577,7 +582,7 @@ const ag20 = task<P20>({
   gen: erst({ v: [240, 310, 280, 350, 200], i: 2, a: 0, b: 3 }, () => {
     for (;;) { const v = TAGE.map(() => rng(150, 400, 10)), a = gz(0, 3), b = gz(a + 1, 4); if (new Set(v).size === 5 && v[b] > v[a]) return { v, i: gz(0, 4), a, b }; }
   }),
-  draw: (p) => B.saeulen({ s: p.v.map((v, j) => ({ t: TAGE[j], v })), y: { max: 450, schritt: 50, zeichen: 'Teile', einheit: 'Stück' }, titel: 'Gefertigte Teile pro Tag' }),
+  draw: (p) => B.saeulen({ s: p.v.map((v, j) => ({ t: TAGE[j], v })), y: { max: 450, schritt: 50, zeichen: 'Teile', einheit: 'Stück', teil: 5 }, titel: 'Gefertigte Teile pro Tag' }),
   text: (p) => `Das Säulendiagramm zeigt, wie viele Teile an jedem Tag gefertigt wurden.<br>${gg('Säulendiagramm', `a) Teile am ${TAGE[p.i]}, b) Unterschied höchster − tiefster Tag, c) Zunahme von ${TAGE[p.a]} bis ${TAGE[p.b]} in %`)}`,
   asks: (p) => [ab('a) Teile', 'Stück', p.v[p.i], 0), ab('b) Unterschied', 'Stück', Math.max(...p.v) - Math.min(...p.v), 0), num('c) Zunahme', '%', ((p.v[p.b] - p.v[p.a]) / p.v[p.a]) * 100, 1, { tol: 0.04 })],
   fehler: (p) => [{ ask: 2, v: ((p.v[p.b] - p.v[p.a]) / p.v[p.b]) * 100, msg: `Der Grundwert (100 %) ist der Anfangswert am ${TAGE[p.a]}.` }, { ask: 2, v: (p.v[p.b] / p.v[p.a]) * 100, msg: 'Das ist der neue Wert in %. Die Zunahme ist das minus 100 %.' }],
@@ -586,10 +591,10 @@ const ag20 = task<P20>({
     E(`a) ${TAGE[p.i]}`, w(p.v[p.i], 'Stück', 0)),
     E('b) Δ', `${mx} Stück − ${mn} Stück = ${w(mx - mn, 'Stück', 0)}`),
     Z(`P_s = [${p.v[p.b]} − ${p.v[p.a]}|${p.v[p.a]}] · 100 %`, 'c)'), E('P_s', w(((p.v[p.b] - p.v[p.a]) / p.v[p.a]) * 100, '%', 1))]; },
-  loesungsbild: (p) => B.saeulen({ s: p.v.map((v, j) => ({ t: TAGE[j], v, w: j === p.i ? `*${v}` : `${v}` })), y: { max: 450, schritt: 50, zeichen: 'Teile', einheit: 'Stück' }, titel: 'Gefertigte Teile pro Tag' }),
+  loesungsbild: (p) => B.saeulen({ s: p.v.map((v, j) => ({ t: TAGE[j], v, w: j === p.i ? `*${v}` : `${v}` })), y: { max: 450, schritt: 50, zeichen: 'Teile', einheit: 'Stück', teil: 5 }, titel: 'Gefertigte Teile pro Tag' }),
 });
 
-const FEHLER = ['Lose Schraube', 'Kratzer', 'Falsche Anleitung', 'Kabel fehlt', 'Anzeige defekt', 'Netzteil defekt'];
+const FEHLER = ['Lose Schraube', 'Gehäuse zerkratzt', 'Falsche Anleitung', 'Kabel fehlt', 'Anzeige defekt', 'Netzteil defekt'];
 const KURZ = ['Schraube', 'Kratzer', 'Anleitung', 'Kabel', 'Anzeige', 'Netzteil'];
 interface P21 { h: number[]; o: number[][] }
 const sortiert = (p: P21) => p.h.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v);
@@ -613,7 +618,7 @@ const ag21 = task<P21>({
       Z(`h_1 + h_2 = [${s[0].v} + ${s[1].v}|${tot}] · 100 %`, 'c)'), E('h_1 + h_2', w(((s[0].v + s[1].v) / tot) * 100, '%', 2)),
       `d) Ganz links steht <b>${FEHLER[s[0].i]}</b>. Wer diesen Fehler zuerst bekämpft, erreicht am meisten.`];
   },
-  loesungsbild: (p) => { const s = sortiert(p); return B.saeulen({ s: s.map((q, j) => ({ t: KURZ[q.i], v: q.v, w: j < 2 ? `*${q.v}` : `${q.v}` })), y: { max: Math.ceil(s[0].v / 5) * 5 + 5, schritt: 5, zeichen: 'h', einheit: '' }, summe: true, titel: 'Paretodiagramm' }); },
+  loesungsbild: (p) => { const s = sortiert(p); return B.saeulen({ s: s.map((q, j) => ({ t: KURZ[q.i], v: q.v, w: j < 2 ? `*${q.v}` : `${q.v}` })), y: { max: Math.ceil(s[0].v / 5) * 5 + 5, schritt: 5, zeichen: 'Anzahl', einheit: '' }, summe: true, titel: 'Paretodiagramm' }); },
 });
 
 const GRENZEN = ['39,75', '39,80', '39,85', '39,90', '39,95', '40,00', '40,05', '40,10', '40,15', '40,20', '40,25'];
@@ -720,13 +725,13 @@ const WAS: [string, string, X, X][] = [
   ['b wird grösser, m bleibt gleich. Die Gerade', 'wird nach oben verschoben', ['dreht sich und wird steiler', 'Die Steigung hängt nur von m ab. b verschiebt die Gerade parallel.'], ['wird nach unten verschoben', 'Grösseres b heisst höherer Schnittpunkt mit der y-Achse.']],
   ['m wird doppelt so gross, b bleibt gleich. Die Gerade', 'wird doppelt so steil', ['wird parallel verschoben', 'Parallel verschiebt nur b. m ändert die Steigung.'], ['wird halb so steil', 'Doppeltes m heisst doppelt so viel Δy pro Δx.']],
   ['m wird negativ. Die Gerade', 'fällt nach rechts', ['steigt nach rechts', 'Steigen heisst positive Steigung. Negativ heisst fallen.'], ['bleibt waagrecht', 'Waagrecht ist sie nur bei m = 0.']],
-  ['b wird 0. Die Gerade', 'geht durch den Nullpunkt', ['geht durch den Punkt (0｜1)', 'Bei x = 0 ist y = b = 0.'], ['wird waagrecht', 'Waagrecht ist sie bei m = 0, nicht bei b = 0.']],
+  ['b wird 0. Die Gerade', 'geht durch den Nullpunkt', ['geht durch den Punkt (0｜1)', 'Bei x = 0 ist y = b = 0.'], ['verläuft dann waagrecht', 'Waagrecht ist sie bei m = 0, nicht bei b = 0.']],
   ['m wird 0. Die Gerade', 'wird waagrecht', ['wird senkrecht', 'Senkrechte Geraden lassen sich nicht als y = m · x + b schreiben.'], ['geht durch null', 'Durch den Nullpunkt geht sie bei b = 0.']],
 ];
 interface P27 { q: number[]; o: number[][]; m: number; b: number }
 const ag27 = task<P27>({
   id: 'dg27', karte: 'linear', stufe: 2, familie: 'waswaere', title: 'Was passiert mit der Geraden?', src: 'Kreativ · Was wäre wenn',
-  gen: erst({ q: [0, 1], o: ord(3, 3), m: 1, b: 2 }, () => { const q = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5).slice(0, 2); return { q, o: ord(3, 3), m: pick([0.5, 1, 1.5]), b: gz(1, 4) }; }),
+  gen: erst({ q: [0, 1], o: ord(3, 3), m: 1, b: 2 }, () => { const q = ord(5)[0].slice(0, 2); return { q, o: ord(3, 3), m: pick([0.5, 1, 1.5]), b: gz(1, 4) }; }),
   draw: (p) => B.geraden({ g: [{ m: p.m, b: p.b, name: `y = ${p.m === 1 ? '' : `${fmt(p.m, 1)} · `}x + ${p.b}` }], xmax: 8, ymax: 10 }),
   text: (p) => `Die Gerade im Bild hat die Gleichung y = ${fmt(p.m, 1)} · x + ${p.b}. Was passiert, wenn du m oder b änderst?<br>${gg(`y = m · x + b mit m = ${fmt(p.m, 1)}, b = ${p.b}`, 'a), b)')}`,
   asks: (p) => p.q.map((i, n) => W(`${'ab'[n]}) ${WAS[i][0]}`, p.o[n], WAS[i][1], [WAS[i][2], WAS[i][3]])),
