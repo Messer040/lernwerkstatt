@@ -13,6 +13,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P40 Zahnräder und Übersetzung (Abgleich RB) | LW 6 Agenten P30–P37 | `maschinen/zahnrad`, `maschinen/uebersetzung` | 11.12. 22:46 | 11.12. 23:18: 11 neue Zahnrad-Aufgaben z35–z45 (Schrägverzahnung, Innenverzahnung, Kopfspiel nach Buch, Scheibenfräser), 8 Übersetzung u42–u49, Buchtest (25abb1e) | Screenshots 390 px, bildcheck, Aufgabenbank ergänzen, Docs |
 | P42 Fach Fertigungstechnik + Drehen | LW 6 Agenten P30–P37 | `fertigung/drehen` (+ `faecher/index.ts`) | 11.12. 23:22 | – | siehe BUECHER.md |
 | P39 Wärmebehandlung (Abgleich) | LW 6 Agenten P30–P37 | `werkstoff/gluehen-haerten`, `werkstoff/vergueten` | 11.12. 23:25 | – | siehe BUECHER.md |
+| P45 Fügen: Schweissen, Löten, Kleben | LW 6 Agenten P30–P37 | `maschinen/fuegen` | 11.12. 23:29 | – | siehe BUECHER.md |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
