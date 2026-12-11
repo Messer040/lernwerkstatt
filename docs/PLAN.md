@@ -35,6 +35,6 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | B8 | Kleine Bildfehler: la29 «?» oben aus dem Blatt, Drehmoment d11 rechts abgeschnitten, Festigkeit `bolzen` Pfeile kürzer (aus VERBESSERUNGEN) | erledigt 04.12. |
 | B9 | Bild-Check: Text ragt aus dem Blatt (Reibung cr1/rb7, Maschinen m15–m20, Stückliste sl1/sl13, Flächen fl2; ohne Oberflächen, P16) | erledigt 11.12. (10 von 11 Bildern; ob4 gehört zu P16) |
 
-**Spur C: Buchpakete P1–P25** (für viele Chats gleichzeitig): `docs/BUECHER.md`. Chats mit «Lernwerkstatt: Buchpakete» arbeiten nur dort.
+**Spur C: Buchpakete P1–P56 (P26–P56 geplant 11.12.)** (für viele Chats gleichzeitig): `docs/BUECHER.md`. Chats mit «Lernwerkstatt: Buchpakete» arbeiten nur dort.
 
 Alles Weitere: `docs/VERBESSERUNGEN.md`. Wenn eine Spur leer ist, die nächsten Punkte von dort hier eintragen.
