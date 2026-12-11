@@ -79,14 +79,14 @@ export function velo(p: { F: number; l: number; d1: number; d2: number; D: numbe
 }
 
 /** Zahnradpaar mit Zähnezahlen und Modul. */
-export function zahnradpaar(p: { z1: number; z2: number; M1: number; m?: number }, o: { Fu?: string; M2?: string } = {}) {
+export function zahnradpaar(p: { z1: number; z2: number; M1: number; m?: number }, o: { Fu?: string; M1?: string; M2?: string } = {}) {
   const s = blatt(300, 'Zahnradgetriebe');
   const k = Math.min(2.2, 95 / p.z2), r1 = p.z1 * k, r2 = p.z2 * k, cy = 145, c1 = 170 + r1 * 0.2, c2 = c1 + r1 + r2;
   zahnrad(s, c1, cy, r1, p.z1, { fill: '#cfe0f3' });
   zahnrad(s, c2, cy, r2, p.z2);
   moment(s, c1, cy, Math.max(16, r1 * 0.6), true);
   moment(s, c2, cy, Math.max(18, r2 * 0.5), false);
-  gl(s, c1 + r1, cy + r1 + 30, `M_1 = ${p.M1} N·m`, { 'text-anchor': 'end' });
+  gl(s, c1 + r1, cy + r1 + 30, o.M1 ?? `M_1 = ${p.M1} N·m`, { 'text-anchor': 'end' });
   gl(s, c2, cy + r2 + 28, o.M2 ?? 'M_2 = ?', { 'text-anchor': 'middle' });
   txt(s, c1 - r1 - 6, cy - r1 - 6, `z_1 = ${p.z1}`, { 'text-anchor': 'end' });
   txt(s, c2 + r2 * 0.5, cy - r2 - 10, `z_2 = ${p.z2}`);

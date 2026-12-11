@@ -44,7 +44,7 @@ export const RB: Task[] = [
   task({
     id: 'r9', karte: 'moment', stufe: 2, familie: 'umgekehrt', src: 'Kreativ · Umgekehrt gefragt (Rechenbuch S. 82, 1. Beispiel)',
     title: 'Umgekehrt: Wie stark müssen die Tellerfedern drücken?',
-    gen: erst({ M: 257, mu: 0.67, d: 160, n: 2 }, () => ({ M: pick([120, 180, 250, 300]), mu: pick([0.3, 0.4, 0.5, 0.67]), d: pick([120, 160, 200]), n: pick([1, 2]) })),
+    gen: erst({ M: 257, mu: 0.67, d: 160, n: 2 }, () => ({ M: pick([120, 180, 250, 300]), mu: pick([0.3, 0.4, 0.5, 0.67]), d: pick([120, 160, 200]), n: 2 })), // Bild zeigt 2 Reibflächen
     draw: (p) => gross(B.rutschkupplung({ FN: 0, d: p.d, mu: p.mu }, { FN: 'F_N = ?' }), 17), // Schrift 17: am Handy sonst unter 9 px
     text: (p) => `Eine Rutschkupplung soll ein Drehmoment bis ${m('M = ' + p.M + ' N·m')} übertragen. Die Reibungszahl ist μ = ${fmt(p.mu)}, der mittlere Reibdurchmesser ${l('d = ' + p.d + ' mm')}. Sie hat ${p.n === 2 ? 'zwei Reibflächen' : 'eine Reibfläche'}. Mit welcher Normalkraft F_N müssen die Tellerfedern mindestens drücken?`,
     asks: (p) => [{ k: 'F_N', unit: 'N', v: (p.M * 1000) / (p.n * p.mu * (p.d / 2)) }],

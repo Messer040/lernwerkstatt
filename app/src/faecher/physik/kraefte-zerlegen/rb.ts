@@ -129,17 +129,17 @@ export const RB: Task[] = [
   task({
     id: 'z27', karte: 'symmetrisch', stufe: 1, familie: 'begruenden', src: 'nach QN «Kräfte, Drehmoment und Hebelgesetz», Nr. 7',
     title: 'Tragseil: Welcher Ansatz ist richtig?',
-    gen: erst({ a: 120, Fr: 18, o: 0 }, () => ({ a: pick([60, 90, 120]), Fr: pick([12, 15, 18, 24]), o: dreh() })),
+    gen: erst({ a: 120, Fr: 18, o: 0 }, () => ({ a: pick([60, 100, 120]) /* nicht 90°: dort sin = cos */, Fr: pick([12, 15, 18, 24]), o: dreh() })),
     draw: (p) => anschlag(p.a, { last: 'G', oben: `F_r = ${p.Fr} kN`, strang: 'F_1 = ?' }),
     text: (p) => `Ein Behälter hängt an einem Tragseil, das am Haken einen Winkel α = ${p.a}° bildet. Im Hakenseil wirkt ${f('F_r = ' + p.Fr + ' kN')}. a) Mit welchem Ansatz berechnest du die Kraft F_1 in einem Seilstrang? b) Wie gross ist F_1?`,
     asks: (p) => {
       const h = p.a / 2;
       return [
         W('a) richtiger Ansatz', p.o, `F_1 = F_r : (2 · cos ${h}°)`, [
-          [`F_1 = F_r · sin ${p.a}°`, 'Der ganze Winkel α gehört nicht in die Formel. Jeder Strang ist um α : 2 gegen die Senkrechte geneigt.'],
-          [`F_1 = cos ${h}° : F_r`, 'Kraft durch Kraft ergibt keine Kraft. F_r gehört in den Zähler.'],
-          [`F_1 = 2 · cos ${p.a}° : F_r`, 'Hier stehen der ganze Winkel und F_r im Nenner. Beides ist falsch.'],
-          [`F_1 = F_r · cos ${h}°`, 'Die senkrechte Teilkraft eines Strangs ist F_1 · cos(α : 2) und trägt F_r : 2. Also wird durch 2 · cos geteilt.'],
+          [`F_1 = F_r : (2 · sin ${h}°)`, 'Die senkrechte Teilkraft eines Strangs liegt am Winkel α : 2 an (Ankathete). Darum cos, nicht sin.'],
+          [`F_1 = F_r : (2 · cos ${p.a}°)`, 'Der ganze Winkel α gehört nicht in die Formel. Jeder Strang ist nur um α : 2 gegen die Senkrechte geneigt.'],
+          [`F_1 = F_r · (cos ${h}° : 2)`, 'Die senkrechte Teilkraft F_1 · cos(α : 2) trägt F_r : 2. Nach F_1 umgestellt wird durch 2 · cos geteilt, nicht multipliziert.'],
+          [`F_1 = (2 · cos ${h}°) : F_r`, 'Kraft im Nenner ergibt keine Kraft. F_r gehört in den Zähler.'],
         ]),
         { k: 'b) F_1', unit: 'kN', v: p.Fr / (2 * Math.cos(rad(h))) },
       ];

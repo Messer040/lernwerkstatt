@@ -124,7 +124,7 @@ describe('Rechenbuch S. 78, 80, 82, 277: Lagerkräfte, Umfangskraft, Reibung', (
     expect(wert('l36', 1)).toBeCloseTo(2.854, 3);
     expect(wert('l36', 2)).toBeCloseTo(2.246, 3);
   });
-  it('l35 S. 277 Nr. 4 Gabelstapler 1,7 t, 2100 / 1200 mm (gerechnet; Radstand 2300 mm angenommen): F′ = 29,2 kN', () => {
+  it('l35 S. 277 Nr. 4 Gabelstapler 1,7 t, 2100 / 1200 mm (gerechnet; Radstand 2300 mm = 3500 − 1200 aus Buchbild 4): F′ = 29,2 kN', () => {
     expect(wert('l35', 0)).toBeCloseTo(29.185, 3);
     expect(wert('l35', 1)).toBeCloseTo(31.307, 3);
     expect(wert('l35', 2)).toBeCloseTo(4.990, 3);
@@ -148,5 +148,29 @@ describe('Rechenbuch S. 78, 80, 82, 277: Lagerkräfte, Umfangskraft, Reibung', (
   });
   it('r9 S. 82 1. Beispiel umgekehrt: M = 257 N·m, μ = 0,67, ø160, 2 Reibflächen → F_N ≈ 2,4 kN (Buch: F_N = 2,4 kN gibt 257 N·m)', () => {
     expect(wert('r9', 0)).toBeCloseTo(2397.4, 1);
+  });
+});
+
+describe('Prüfer P27 (11.12.): Texte und Auswahl mit Zufallswerten', () => {
+  const ids = ['v44', 'v45', 'v46', 'v47', 'v48', 'v49', 'v50', 'v51', 'v52', 'v53', 'b29', 'b30', 'b31', 'a28', 'a29', 'a30', 'z25', 'z26', 'z27', 'd21', 'd22', 'd23', 'd24', 'd25', 'd26', 'l35', 'l36', 'u24', 'u25', 'r8', 'r9'];
+  it('kein Dezimalpunkt (27.5°, 3.5 cm) in Text, Tipps, Lösung und Antworten', () => {
+    for (const id of ids) {
+      const a = t(id);
+      for (let n = 0; n < 300; n++) {
+        const p = a.gen();
+        const asks = a.asks(p) as { kind?: string; opts?: string[] }[];
+        const worte = [a.text(p), ...(a.tipps?.(p) ?? []), ...(a.loesung?.(p) ?? []), ...asks.flatMap((q) => q.opts ?? [])].join(' ');
+        expect(worte, id).not.toMatch(/\d\.\d/);
+      }
+    }
+  });
+  it('z27: kein falscher Ansatz gibt den richtigen Wert (darum kein 90°)', () => {
+    const a = t('z27');
+    for (let n = 0; n < 300; n++) {
+      const p = a.gen() as { a: number; Fr: number };
+      const h = (p.a / 2) * (Math.PI / 180), ok = p.Fr / (2 * Math.cos(h));
+      const falsch = [p.Fr / (2 * Math.sin(h)), p.Fr / (2 * Math.cos(2 * h)), (p.Fr * Math.cos(h)) / 2, (2 * Math.cos(h)) / p.Fr];
+      for (const x of falsch) expect(Math.abs(x - ok) / ok).toBeGreaterThan(0.05);
+    }
   });
 });

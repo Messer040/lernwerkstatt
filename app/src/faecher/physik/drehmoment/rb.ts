@@ -160,8 +160,8 @@ export const RB: Task[] = [
     id: 'd22', karte: 'einseitig', stufe: 1, familie: 'rechnen', src: 'Rechenbuch S. 262, Teil B Nr. 4',
     title: 'Zange: Kraft an der Schneide',
     gen: erst({ F1: 18, l1: 120, l2: 50 }, () => ({ F1: pick([15, 18, 20, 25, 30]), l1: pick([100, 120, 150]), l2: pick([20, 30, 40, 50]) })),
-    draw: (p) => zange({ F1: `F_1 = ${p.F1} N`, F2: 'F_2 = ?', l1: `l_1 = ${p.l1 / 10} cm`, l2: `l_2 = ${p.l2 / 10} cm` }),
-    text: (p) => `Mit einer Zange wird ein dünner Draht durchtrennt. Die Handkraft ist ${f('F_1 = ' + p.F1 + ' N')} im Abstand ${l('l_1 = ' + p.l1 / 10 + ' cm')} vom Gelenk. Die Schneide sitzt ${l('l_2 = ' + p.l2 / 10 + ' cm')} vom Gelenk entfernt. Berechne a) das Drehmoment der Handkraft und b) die Kraft F_2 an der Schneide.`,
+    draw: (p) => zange({ F1: `F_1 = ${p.F1} N`, F2: 'F_2 = ?', l1: `l_1 = ${fmt(p.l1 / 10)} cm`, l2: `l_2 = ${fmt(p.l2 / 10)} cm` }),
+    text: (p) => `Mit einer Zange wird ein dünner Draht durchtrennt. Die Handkraft ist ${f('F_1 = ' + p.F1 + ' N')} im Abstand ${l('l_1 = ' + fmt(p.l1 / 10) + ' cm')} vom Gelenk. Die Schneide sitzt ${l('l_2 = ' + fmt(p.l2 / 10) + ' cm')} vom Gelenk entfernt. Berechne a) das Drehmoment der Handkraft und b) die Kraft F_2 an der Schneide.`,
     asks: (p) => [
       { k: 'a) M', unit: 'N·m', v: (p.F1 * p.l1) / 1000 },
       { k: 'b) F_2', unit: 'N', v: (p.F1 * p.l1) / p.l2 },
@@ -172,10 +172,10 @@ export const RB: Task[] = [
     ],
     tipps: () => ['Die Zange ist ein zweiseitiger Hebel. Das Gelenk ist der Drehpunkt.', 'ΣM_l = ΣM_r (an der Tafel ΣM↺ = ΣM↻): F_1 · l_1 = F_2 · l_2.', 'F_2 = F_1 · l_1 : l_2. Gleiche Einheiten für l_1 und l_2.'],
     loesung: (p) => [
-      `geg: ${f('F_1 = ' + p.F1 + ' N')}, ${l('l_1 = ' + p.l1 / 10 + ' cm')}, ${l('l_2 = ' + p.l2 / 10 + ' cm')}. ges: M, F_2`,
+      `geg: ${f('F_1 = ' + p.F1 + ' N')}, ${l('l_1 = ' + fmt(p.l1 / 10) + ' cm')}, ${l('l_2 = ' + fmt(p.l2 / 10) + ' cm')}. ges: M, F_2`,
       `Formel: ${eq(m('M') + ' = ' + f('F_1') + ' · ' + l('l_1'))} und ${eq(f('F_1') + ' · ' + l('l_1') + ' = ' + f('F_2') + ' · ' + l('l_2'))}`,
       `a) ${eq(m('M') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 1000, 2) + ' m = ' + m(fmt((p.F1 * p.l1) / 1000, 2) + ' N·m'))}`,
-      `b) ${eq(f('F_2') + ' = ' + p.F1 + ' N · ' + p.l1 / 10 + ' cm : ' + p.l2 / 10 + ' cm = ' + f(fmt((p.F1 * p.l1) / p.l2, 1) + ' N'))}`,
+      `b) ${eq(f('F_2') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 10) + ' cm : ' + fmt(p.l2 / 10) + ' cm = ' + f(fmt((p.F1 * p.l1) / p.l2, 1) + ' N'))}`,
     ],
   }),
 
@@ -183,8 +183,8 @@ export const RB: Task[] = [
     id: 'd23', karte: 'einseitig', stufe: 1, familie: 'begruenden', src: 'Rechenbuch S. 262, Teil B Nr. 5',
     title: 'Nussknacker: einseitiger Hebel',
     gen: erst({ F1: 22, l1: 100, l2: 40, o: 1 }, () => ({ F1: pick([15, 20, 22, 25, 30]), l1: pick([100, 120, 140]), l2: pick([30, 35, 40, 50]), o: dreh() })),
-    draw: (p) => nussknacker({ F1: `F_1 = ${p.F1} N`, F2: 'F_2 = ?', l1: `l_1 = ${p.l1 / 10} cm`, l2: `l_2 = ${p.l2 / 10} cm` }),
-    text: (p) => `Eine Baumnuss wird mit dem Nussknacker geöffnet. Die Handkraft ist ${f('F_1 = ' + p.F1 + ' N')}, ihr Hebelarm ${l('l_1 = ' + p.l1 / 10 + ' cm')}. Die Nuss liegt ${l('l_2 = ' + p.l2 / 10 + ' cm')} vom Gelenk entfernt. a) Welche Hebelart ist der Nussknacker? b) Wie gross ist die Kraft F_2 auf die Nuss?`,
+    draw: (p) => nussknacker({ F1: `F_1 = ${p.F1} N`, F2: 'F_2 = ?', l1: `l_1 = ${fmt(p.l1 / 10)} cm`, l2: `l_2 = ${fmt(p.l2 / 10)} cm` }),
+    text: (p) => `Eine Baumnuss wird mit dem Nussknacker geöffnet. Die Handkraft ist ${f('F_1 = ' + p.F1 + ' N')}, ihr Hebelarm ${l('l_1 = ' + fmt(p.l1 / 10) + ' cm')}. Die Nuss liegt ${l('l_2 = ' + fmt(p.l2 / 10) + ' cm')} vom Gelenk entfernt. a) Welche Hebelart ist der Nussknacker? b) Wie gross ist die Kraft F_2 auf die Nuss?`,
     asks: (p) => [
       W('a) Hebelart', p.o, 'einseitiger Hebel', [
         ['zweiseitiger Hebel', 'Beim zweiseitigen Hebel liegt der Drehpunkt zwischen den Kräften (Zange, Wippe). Hier liegen Hand und Nuss auf der gleichen Seite.'],
@@ -200,7 +200,7 @@ export const RB: Task[] = [
     loesung: (p) => [
       'a) Der Drehpunkt liegt am Ende. Hand und Nuss liegen auf der gleichen Seite: einseitiger Hebel.',
       `Formel: ${eq(f('F_1') + ' · ' + l('l_1') + ' = ' + f('F_2') + ' · ' + l('l_2'))}`,
-      `b) ${eq(f('F_2') + ' = ' + p.F1 + ' N · ' + p.l1 / 10 + ' cm : ' + p.l2 / 10 + ' cm = ' + f(fmt((p.F1 * p.l1) / p.l2, 1) + ' N'))}`,
+      `b) ${eq(f('F_2') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 10) + ' cm : ' + fmt(p.l2 / 10) + ' cm = ' + f(fmt((p.F1 * p.l1) / p.l2, 1) + ' N'))}`,
     ],
   }),
 
@@ -256,8 +256,8 @@ export const RB: Task[] = [
     asks: (p) => [
       { k: 'a) M', unit: 'N·m', v: (p.F1 * p.l1) / 1000 },
       W('b) M in Lage b', p.o, '0 N·m, die Wirkungslinie geht durch den Drehpunkt', [
-        [`${fmt((p.F1 * p.l1) / 1000)} N·m, die Kraft und der Arm sind ja gleich`, 'Massgebend ist der senkrechte Abstand zur Wirkungslinie. Er ist in Lage b null.'],
-        [`${fmt((p.F1 * p.l1) / 2000)} N·m, der Arm steht jetzt schräg zur Kraft`, 'Der Arm steht nicht schräg, er liegt genau auf der Wirkungslinie. Der wirksame Hebelarm ist null.'],
+        [`${fmt((p.F1 * p.l1) / 1000)} N·m, die Kraft und der Hebelarm bleiben gleich`, 'Massgebend ist der senkrechte Abstand zur Wirkungslinie. Er ist in Lage b null.'],
+        [`${fmt((p.F1 * p.l1) / 2000)} N·m, der Arm steht jetzt schräg zur Wirkungslinie`, 'Der Arm steht nicht schräg, er liegt genau auf der Wirkungslinie. Der wirksame Hebelarm ist null.'],
       ]),
       { k: 'c) F_2', unit: 'N', v: (p.F1 * p.l1) / p.l2 },
     ],
@@ -292,7 +292,7 @@ export const RB: Task[] = [
         ['F_2 = F_1 · a : d', 'a ist die Länge des Arms, aber nicht der senkrechte Abstand zur Wirkungslinie von F_1.'],
         ['F_2 = F_1 · c : d', 'c ist waagrecht. F_1 wirkt auch waagrecht. Der wirksame Hebelarm steht senkrecht zur Kraft: b.'],
         ['F_2 = F_1 · d : c', 'Hier sind die Arme vertauscht und c ist nicht der wirksame Arm von F_1.'],
-        ['Kein Ansatz ist richtig', 'Doch: F_1 · b = F_2 · d. b steht senkrecht zu F_1, d senkrecht zu F_2.'],
+        ['F_2 = F_1 · d : b', 'Die Arme sind vertauscht. Jede Kraft mal ihr eigener Hebelarm: F_1 · b = F_2 · d.'],
       ]),
       { k: 'b) F_2', unit: 'N', v: (p.F1 * p.b) / p.d },
     ],

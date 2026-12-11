@@ -4,7 +4,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l, r } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
-import { C, blatt, el, kraft as kraft0, line, resultierende as res0, txt } from '../../../core/draw/svg';
+import { C, blatt, el, kraft as kraft0, line, massH, resultierende as res0, txt } from '../../../core/draw/svg';
 import { W, dreh } from '../rb-hilfe';
 
 type S = SVGSVGElement;
@@ -73,18 +73,13 @@ function traktoren(p: { F1: number; F2: number; g1: number; g2: number }, o: { l
   return s;
 }
 
-/** Massstab mit Kraftpfeil, Länge gesucht. */
+/** Kraftpfeil mit Masslinie, Länge gesucht. Ohne Lineal: der Pfeil ist nur skizziert, nicht massstäblich. */
 function pfeilMass(o: { F: string; Mk: string }) {
   const s = blatt(220, 'Kraftpfeil im Kräftemassstab');
-  const x0 = 80, y = 120;
-  for (let i = 0; i <= 10; i++) {
-    line(s, x0 + i * 46, y + 24, x0 + i * 46, y + (i % 5 ? 36 : 44), { stroke: C.INK });
-    if (i % 2 === 0) txt(s, x0 + i * 46, y + 64, `${i}`, { 'text-anchor': 'middle', 'font-size': 17 });
-  }
-  line(s, x0, y + 24, x0 + 460, y + 24, { stroke: C.INK });
-  txt(s, x0 + 470, y + 64, 'cm', { 'font-size': 17 });
-  kraft(s, x0, y, x0 + 300, y, o.F, x0, y - 18);
-  txt(s, x0 + 330, y + 6, 'l = ?', { fill: C.L, 'font-weight': 600, 'font-size': 18 });
+  const x0 = 80, y = 110, L = 360;
+  kraft(s, x0, y, x0 + L, y, o.F, x0, y - 18);
+  massH(s, x0, x0 + L, y + 50, '', y + 10);
+  txt(s, x0 + L / 2, y + 42, 'l = ? (Skizze)', { fill: C.L, 'font-weight': 600, 'font-size': 18, 'text-anchor': 'middle' });
   txt(s, 360, 40, o.Mk, { 'font-size': 18 });
   return s;
 }
@@ -121,7 +116,7 @@ export const RB: Task[] = [
     id: 'a29', karte: 'plan', stufe: 2, familie: 'rechnen', src: 'nach QN «Kräfte, Drehmoment und Hebelgesetz», Nr. 6',
     title: 'Zwei Traktoren ziehen einen Baum um (1 cm ≙ 10 kN)',
     gen: erst({ F1: 35, F2: 25, g1: 25, g2: 20, MF: 10 }, () => {
-      const g = pick([40, 45, 50, 60]), d = pick([0, 5, 10]);
+      const g = pick([40, 50, 60]), d = pick([0, 5, 10]); // g gerade: g1, g2 ganze Grad
       return { F1: pick([30, 35, 40, 45]), F2: pick([20, 25, 30]), g1: g / 2 + d, g2: g / 2 - d, MF: pick([5, 10]) };
     }),
     draw: (p) => traktoren(p, { lab1: `F_1 = ${p.F1} kN`, lab2: `F_2 = ${p.F2} kN` }),
@@ -158,7 +153,8 @@ export const RB: Task[] = [
         `b) ${eq(l('l_2') + ' = ' + p.F2 + ' kN : ' + p.MF + ' kN/cm = ' + l(fmt(p.F2 / p.MF, 2) + ' cm'))}`,
         `c) ${eq(r('F_r') + ' = √(' + p.F1 + '² + ' + p.F2 + '² + 2 · ' + p.F1 + ' · ' + p.F2 + ' · cos ' + gg + '°) kN = ' + r(fmt(Fr, 1) + ' kN'))}. Im Plan: ${eq(l('l_r') + ' = ' + fmt(Fr / p.MF, 2) + ' cm')}`,
         `d) ${eq('sin δ = ' + f('F_2') + ' · sin γ : ' + r('F_r') + ' = ' + p.F2 + ' · sin ' + gg + '° : ' + fmt(Fr, 1) + ' = ' + fmt(Math.sin(rad(de)), 3))}, ${eq('δ = ' + fmt(de, 1) + '°')}`,
-        'An der Tafel: M_F = 1 cm ≙ 10 kN. Im Rechenbuch heisst der Kräftemassstab M_k und steht in N/mm. Beides meint dasselbe.',
+        `Wie im Rechenbuch (Krafteck, Winkel im Dreieck 180° − γ = ${180 - gg}°): ${eq(r('F_r') + '² = ' + f('F_1') + '² + ' + f('F_2') + '² − 2 · ' + f('F_1') + ' · ' + f('F_2') + ' · cos ' + (180 - gg) + '°')} gibt dasselbe.`,
+        `An der Tafel: M_F = 1 cm ≙ ${p.MF} kN. Im Rechenbuch heisst der Kräftemassstab M_k und steht in N/mm. Beides meint dasselbe.`,
       ];
     },
     loesungsbild: (p) => {
@@ -182,7 +178,7 @@ export const RB: Task[] = [
         W('a) Toms Fehler', p.o, 'Er multipliziert statt durch M_k zu teilen', [
           ['Er hätte den Massstab in N/cm nehmen müssen', 'N/mm ist erlaubt (Rechenbuch). Der Fehler liegt in der Rechenart.'],
           ['Er hätte F zuerst in kN umrechnen müssen', 'Mit kN und N/mm passen die Einheiten nicht zusammen. F in N ist richtig.'],
-          ['Die Rechnung ist richtig, nur zu lang gezeichnet', `${fmt(F * p.Mk)} mm passt auf kein Blatt. Das zeigt schon, dass die Rechnung falsch ist.`],
+          ['Die Rechnung stimmt, nur der Pfeil ist zu lang', `${fmt(F * p.Mk)} mm passt auf kein Blatt. Das zeigt schon, dass die Rechnung falsch ist.`],
         ]),
         { k: 'b) l', unit: 'mm', v: F / p.Mk },
         { k: 'c) M_F', unit: 'N/cm', v: p.Mk * 10, exakt: true },

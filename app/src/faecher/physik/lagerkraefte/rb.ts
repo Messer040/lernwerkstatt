@@ -51,7 +51,7 @@ export const RB: Task[] = [
     id: 'l35', karte: 'kragarm', stufe: 3, familie: 'kette', src: 'nach Rechenbuch S. 277, Teil C Nr. 4',
     title: 'Gabelstapler: Kipplast und Achslasten',
     // Buch: m = 1,7 t, S 2100 mm hinter, Last 1200 mm vor der Vorderachse, Last 2 t.
-    // Den Radstand nennt der Buchtext nicht. Annahme l = 2300 mm (steht im Aufgabentext).
+    // Radstand: Buchbild 4 bemasst 3500 mm von der Last bis zur Hinterachse, also l = 3500 − 1200 = 2300 mm (steht im Aufgabentext).
     gen: erst({ mS: 1.7, mL: 2, a: 1200, b: 2100, l: 2300 }, () => {
       const l = pick([1400, 1600, 1800]), b = Math.round((l * pick([0.5, 0.6, 0.7])) / 10) * 10, a = pick([450, 500, 600]), mS = pick([1.5, 1.7, 2.2]);
       const mK = (mS * b) / a; // Kipplast in t

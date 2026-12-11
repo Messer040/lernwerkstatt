@@ -14,7 +14,7 @@ const VERSUCHE = [
   { v: [40, 60, 80], t: [2, 3, 4] },
 ];
 /** Drei Beschleunigungen in m/s², im Diagramm an Rasterpunkten ablesbar. */
-const DREI = [[4, 10, 40], [5, 8, 20], [3, 6, 25]];
+const DREI = [[4, 10, 40], [5, 8, 20], [2, 6, 25]]; // jede Linie trifft einen Rasterpunkt (v Vielfaches von 5, t von 0,5)
 
 export const RB: Task[] = [
   task({

@@ -56,7 +56,7 @@ export const RB: Task[] = [
     gen: () => ({ mm: pick([2, 2.5, 3, 4]), z1: pick([15, 17, 20, 24]), z2: pick([45, 51, 60]), Fu: pick([3000, 4000, 5000, 6000]) }),
     draw: (p) => {
       // kurze Beschriftung am Pfeil (sonst deckt sie «z_1» beim kleinen Ritzel), Wert oben links
-      const s = B.zahnradpaar({ z1: p.z1, z2: p.z2, M1: '?' as unknown as number, m: p.mm }, { Fu: 'F_u', M2: 'M_2 = ?' });
+      const s = B.zahnradpaar({ z1: p.z1, z2: p.z2, M1: 0, m: p.mm }, { Fu: 'F_u', M1: 'M_1 = ?', M2: 'M_2 = ?' });
       txt(s, 30, 56, `F_u = ${fmt(p.Fu)} N`, { fill: C.F, 'font-weight': 600 });
       return s;
     },
