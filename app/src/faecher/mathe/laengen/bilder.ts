@@ -305,7 +305,7 @@ export function umfang(td: string, tu: string): S {
   return s;
 }
 export function bandsaege(d: number, a: number): S {
-  const k = 330 / (a + d), r = (d * k) / 2, s = blatt(396, 'Bandsäge mit zwei Rollen'), c1: P = [270, 34 + r], c2: P = [270, 34 + r + a * k], yt = c1[1] + a * k * 0.56;
+  const k = 330 / (a + d), r = (d * k) / 2, s = blatt(412, 'Bandsäge mit zwei Rollen'), c1: P = [270, 34 + r], c2: P = [270, 34 + r + a * k], yt = c1[1] + a * k * 0.56;
   re(s, 110, c1[0] - r - 9, yt, yt + 14, '#cfd6de'); re(s, c1[0] - r + 9, c1[0] + r - 16, yt, yt + 14, '#cfd6de');
   const x1 = c1[0] - r, x2 = c1[0] + r;
   s.append(el('path', { d: `M${x1},${c1[1]} A${r},${r} 0 0 1 ${x2},${c1[1]} L${x2},${c2[1]} A${r},${r} 0 0 1 ${x1},${c2[1]} z`, fill: 'none', stroke: C.R, 'stroke-width': 6 }));
