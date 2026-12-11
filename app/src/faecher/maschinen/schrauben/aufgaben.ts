@@ -886,7 +886,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sv32', karte: 'sicherung', stufe: 2, familie: 'rechnen', src: `${NA('246')} und 248`,
     title: 'Klemmlänge und Sicherung',
-    gen: erst({ d: 10, t1: 12, t2: 15, o: [[2, 0, 1]] }, () => ({ d: pick([6, 8, 10, 12, 16]), t1: rng(5, 40, 1), t2: rng(5, 60, 1), o: [mische(3)] })),
+    gen: erst({ d: 10, t1: 12, t2: 15, o: [[2, 0, 1]] }, () => ({ d: pick([6, 8, 10, 12, 16]), t1: rng(8, 40, 1), t2: rng(9, 60, 1), o: [mische(3)] })), // L_k > d, sonst fällt der Fehlwert d : L_k mit L_k : d zusammen
     draw: (p) => B.verbindung({ art: 'durchsteck', Lk: 'L_k', titel: `${M(p.d)}: Teile ${p.t1} mm und ${p.t2} mm` }),
     text: (p) => `Zwei Teile (${l(`${p.t1} mm`)} und ${l(`${p.t2} mm`)} dick) werden mit einer Durchsteckschraube ${M(p.d)} verbunden. Es wirken dynamische Querkräfte. a) Wie gross ist das Klemmlängenverhältnis L_k : d? b) Was gilt nach dem Normen-Auszug?`,
     asks: (p) => {

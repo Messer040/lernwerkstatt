@@ -67,12 +67,12 @@ function schenkel(s: S, px: P[], texte: (string | undefined)[], th: number) {
     }
     const d = th / 2 + 12;
     const an = nx > 0.4 ? 'start' : nx < -0.4 ? 'end' : 'middle';
-    txt(s, mx + nx * d, my + ny * d + 5, t, { fill: C.L, 'font-size': 14, 'text-anchor': an });
+    txt(s, mx + nx * d, my + ny * d + 5, t, { fill: C.L, 'font-size': 16, 'text-anchor': an });
   });
 }
 
 function infos(s: S, zeilen: string[]) {
-  zeilen.forEach((t, i) => txt(s, 480, 70 + i * 24, t, { 'font-size': 14, 'font-weight': t.startsWith('L ') || t.startsWith('L=') ? 600 : 400 }));
+  zeilen.forEach((t, i) => txt(s, 466, 70 + i * 26, t, { 'font-size': 16, 'font-weight': t.startsWith('L ') || t.startsWith('L=') ? 600 : 400 }));
 }
 
 /** Blechwinkel mit Öffnungswinkel be. Schenkel a waagrecht, Schenkel b unter dem Winkel. */
@@ -101,7 +101,7 @@ export function winkel(o: { a: number; b: number; be: number; s: number; r: numb
   const bx = u1[0] + u2[0];
   const by = u1[1] + u2[1];
   const bn = Math.hypot(bx, by) || 1;
-  txt(s, c[0] + (bx / bn) * (th / 2 + 52), c[1] + (by / bn) * (th / 2 + 52) + 5, `β = ${o.be}°`, { 'text-anchor': 'middle', 'font-size': 14 });
+  txt(s, c[0] + (bx / bn) * (th / 2 + 52), c[1] + (by / bn) * (th / 2 + 52) + 5, `β = ${o.be}°`, { 'text-anchor': 'middle', 'font-size': 16 });
   infos(s, [`s = ${o.s} mm`, `r = ${o.r} mm (innen)`, ...(o.info ?? [])]);
   return s;
 }
@@ -145,10 +145,10 @@ export function rueckfeder(o: { a2: number; a1?: number; t1?: string; t2?: strin
   const e2 = pol(o.a2, L - 20);
   stab(s, cx, cy, e2[0], e2[1], 9);
   bogen(o.a2, 55);
-  txt(s, e2[0] + 12, e2[1] + 4, o.t2 ?? `Werkstück: α_2 = ${o.a2}°`, { 'font-size': 14 });
+  txt(s, e2[0] + 12, e2[1] + 4, o.t2 ?? `Werkstück: α_2 = ${o.a2}°`, { 'font-size': 16 });
   // Werkzeug-Beschriftung (gestrichelt) im rechten Feld, damit sie nie am Rand klebt
   const t1 = o.a1 !== undefined ? (o.t1 ?? `Werkzeug: α_1 = ${o.a1}°`) : o.t1;
-  if (t1) txt(s, 480, 70, t1, { 'font-size': 14, fill: C.GRAU });
-  (o.info ?? []).forEach((t, i) => txt(s, 480, 94 + i * 24, t, { 'font-size': 14 }));
+  if (t1) txt(s, 466, 70, t1, { 'font-size': 16, fill: C.GRAU });
+  (o.info ?? []).forEach((t, i) => txt(s, 466, 96 + i * 26, t, { 'font-size': 16 }));
   return s;
 }

@@ -18,8 +18,10 @@ export function haken(p: { F: number; al: number }, o: { F?: string; al?: string
   kraft(s, hx, hy, hx + ux * 125, hy + uy * 125, o.F ?? `F = ${p.F} N`, hx + ux * 125 + 10, hy + uy * 125);
   line(s, hx, hy, hx, hy + 190, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
   s.append(el('path', { d: `M${hx},${hy + 58} A58,58 0 0 0 ${hx + 58 * ux},${hy + 58 * uy}`, fill: 'none', stroke: C.INK }));
+  // Lösungsbild: α rechts neben F_Q, aber nicht auf gleicher Höhe wie «F_Q» (sonst Überlappung, z. B. bei α = 60°)
+  const yQ = hy + uy * 125 - 28;
   const lx = o.comp ? hx + ux * 125 + 14 : hx + 66 * ux + 14 * Math.cos(a);
-  const ly = o.comp ? hy + 34 : hy + 66 * uy - 14 * Math.sin(a) + 4;
+  const ly = o.comp ? (Math.abs(yQ - (hy + 34)) < 24 ? yQ - 24 : hy + 34) : hy + 66 * uy - 14 * Math.sin(a) + 4;
   txt(s, lx, ly, o.al ?? `α = ${p.al}°`, { 'font-size': 14 });
   txt(s, 120, hy - 14, 'Dübel', { 'font-size': 12, fill: C.GRAU });
   txt(s, 215, 282, 'Wand', { 'font-size': 12, fill: C.GRAU });
@@ -27,7 +29,7 @@ export function haken(p: { F: number; al: number }, o: { F?: string; al?: string
     line(s, hx, hy, hx + ux * 125, hy, { stroke: '#e08aa9', 'stroke-width': 3, 'marker-end': ref(s, 'F') });
     line(s, hx + ux * 125, hy, hx + ux * 125, hy + uy * 125, { stroke: '#e08aa9', 'stroke-width': 3, 'marker-end': ref(s, 'F') });
     txt(s, hx + ux * 62, hy - 8, 'F_A', { fill: C.F, 'font-weight': 600, 'text-anchor': 'middle' });
-    txt(s, hx + ux * 125 + 12, hy + uy * 125 - 28, 'F_Q', { fill: C.F, 'font-weight': 600 });
+    txt(s, hx + ux * 125 + 12, yQ, 'F_Q', { fill: C.F, 'font-weight': 600 });
   }
   return s;
 }

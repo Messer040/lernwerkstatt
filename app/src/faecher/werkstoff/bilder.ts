@@ -318,7 +318,9 @@ export function schaubild(st: Stahl, o: { t?: number } = {}) {
   txt(s, X(bestT), bestY, 'A', { 'font-size': 16, fill: C.V, 'font-weight': 600, 'text-anchor': 'middle' });
   if (o.t !== undefined) {
     line(s, X(o.t), Y(0), X(o.t), Y(k.max), { stroke: C.L, 'stroke-width': 2 });
-    txt(s, X(o.t) + 5, Y(0) - 6, `${o.t} °C`, { 'font-size': 16, fill: C.L, 'font-weight': 600 });
+    // Nahe am rechten Rand links von der Linie, sonst deckt die Zahl die «0» der A-Achse
+    const links = X(o.t) + 70 > X(700);
+    txt(s, X(o.t) + (links ? -5 : 5), Y(0) - 6, `${o.t} °C`, { 'font-size': 16, fill: C.L, 'font-weight': 600, 'text-anchor': links ? 'end' : 'start' });
     for (const [v, y] of [[wert(st, 'rm', o.t), Y], [wert(st, 're', o.t), Y]] as const) s.append(el('circle', { cx: X(o.t), cy: y(v), r: 3.5, fill: C.L }));
     s.append(el('circle', { cx: X(o.t), cy: YA(wert(st, 'a', o.t)), r: 3.5, fill: C.L }));
   }

@@ -193,7 +193,9 @@ export function lampe(p: { w: number; d: number; H: number; l1: number; l2: numb
   massH(s, xa, xb, 36, `w = ${p.w} m`, yh - 4);
   txt(s, (xa + lx) / 2 + 12, (yh + ly) / 2 - 2, `l_1 = ${p.l1} m`, { fill: C.L, 'font-size': 14 });
   txt(s, (xb + lx) / 2, (yh + ly) / 2 + 20, `l_2 = ${p.l2} m`, { fill: C.L, 'font-size': 14, 'text-anchor': 'middle' });
-  massV(s, ly, 280, xb - 40, `H = ${p.H} m`, lx + 14);
+  // Höhenmass auf der freien Seite: Steht die Leuchte rechts, kollidiert F_G sonst mit «H = …»
+  if (lx + 150 > xb - 40) massV(s, ly, 280, xa + 40, `H = ${p.H} m`, lx - 14);
+  else massV(s, ly, 280, xb - 40, `H = ${p.H} m`, lx + 14);
   return s;
 }
 

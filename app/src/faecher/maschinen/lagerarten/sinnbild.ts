@@ -263,7 +263,7 @@ export function eignungTabelle(zeilen: { name: string[]; e: (Stufe | null)[]; fn
       if (st === null) return;
       eignungKreis(s, xm, y0 + kopf + j * zh + zh / 2, st, 15);
       const n = z.fn?.[j];
-      if (n) txt(s, xm + 19, y0 + kopf + j * zh + zh / 2 - 4, `${n})`, { 'font-size': 16 });
+      if (n) txt(s, xm + 19, y0 + kopf + j * zh + zh / 2 - 3, `${n})`, { 'font-size': 18 });
     });
   });
   SPALTEN.forEach((n, j) => {

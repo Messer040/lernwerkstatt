@@ -153,7 +153,7 @@ export function rampeWinde(p: { m: number; al: number; mu: number; d: number; l:
 /** Hebel mit schrägem Zug F1 links (Winkel be zum Hebel), Last F2 rechts. */
 export function hebelSchraeg(p: { l1: number; l2: number; be: number; F1: number }, o: { F1?: string; F2?: string } = {}) {
   const s = blatt(290, 'Hebel mit schrägem Zug');
-  const k = Math.min(1.15, 190 / Math.max(p.l1, p.l2));
+  const k = Math.min(1, 150 / Math.max(p.l1, p.l2));
   // Drehpunkt nach links schieben, damit die Beschriftung von F_2 rechts im Blatt bleibt (links braucht F_1 Platz)
   const lab2 = o.F2 ?? 'F_2 = ?', w2 = lab2.replace(/_/g, '').length * 8.6;
   const y = 130, xD = Math.max(310, Math.min(400, 628 - w2 - 50 - p.l2 * k)), x1 = xD - p.l1 * k, x2 = xD + p.l2 * k, b = rad(p.be);
@@ -162,7 +162,7 @@ export function hebelSchraeg(p: { l1: number; l2: number; be: number; F1: number
   s.append(el('polygon', { points: `${xD},${y + 6} ${xD - 18},${y + 40} ${xD + 18},${y + 40}`, fill: C.GESTELL, stroke: '#555' }));
   bolzen(s, xD, y);
   boden(s, xD - 50, y + 40, 100, 10);
-  txt(s, xD + 12, y + 28, 'D', { 'font-weight': 600 });
+  txt(s, xD + 12, y + 28, 'D', { 'font-size': 18, 'font-weight': 600 });
   const ex = x1 - 110 * Math.cos(b), ey = y + 110 * Math.sin(b);
   kraft(s, x1, y, ex, ey, o.F1 ?? `F_1 = ${p.F1} N`, ex - 10, ey + 20);
   s.append(el('path', { d: `M${x1 - 50},${y} A50,50 0 0 0 ${x1 - 50 * Math.cos(b)},${y + 50 * Math.sin(b)}`, fill: 'none', stroke: C.INK }));
