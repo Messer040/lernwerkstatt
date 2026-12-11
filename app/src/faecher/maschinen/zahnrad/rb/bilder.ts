@@ -15,21 +15,17 @@ export function abwicklung(o: { beta: number; pt?: string; pn?: string; b?: stri
   const s = blatt(330 + info.length * 28, 'Schräge Zähne auf dem Teilkreis abgewickelt');
   const be = Math.max(8, Math.min(30, o.beta)) * G, tb = Math.tan(be);
   const x1 = 40, x2 = 600, yo = 84, yu = 254, pt = 150, zb = pt / 2;
-  const id = (s.getAttribute('data-mid') ?? 'm') + 'clipAbw';
-  const clip = el('clipPath', { id });
-  clip.append(el('rect', { x: x1, y: yo, width: x2 - x1, height: yu - yo }));
-  s.append(clip);
   s.append(el('rect', { x: x1, y: yo, width: x2 - x1, height: yu - yo, fill: '#e8eef5', stroke: C.STAHLRAND, 'stroke-width': 1.2 }));
-  const g = el('g', { 'clip-path': `url(#${id})` });
   const h = yu - yo, xs = (k: number) => 70 + k * pt; // linke Zahnkante unten
-  for (let k = -2; k < 5; k++) {
+  // nur ganze Zähne zeichnen (keine Teile ausserhalb des Blatts)
+  for (let k = 0; xs(k) + zb + h * tb <= x2; k++) {
     const a = xs(k), pts = [[a, yu], [a + zb, yu], [a + zb + h * tb, yo], [a + h * tb, yo]];
-    g.append(el('polygon', { points: pts.map((q) => q.map(n1).join(',')).join(' '), fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
+    s.append(el('polygon', { points: pts.map((q) => q.map(n1).join(',')).join(' '), fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
   }
-  s.append(g);
   // p_t: waagrecht oben, von linker Kante Zahn 1 zu linker Kante Zahn 2
   const xa = xs(1) + h * tb;
-  massH(s, xa, xa + pt, yo - 28, o.pt ?? 'p_t', yo);
+  massH(s, xa, xa + pt, yo - 28, '', yo);
+  txt(s, xa + pt / 2, yo - 38, o.pt ?? 'p_t', { fill: C.L, 'font-weight': 600, 'font-size': 21, 'text-anchor': 'middle' });
   // p_n: senkrecht zu den Zähnen, von linker Kante Zahn 1 zur linken Kante Zahn 2 (halbe Höhe)
   const ym = yo + h * 0.62, xP = xs(1) + (yu - ym) * tb, d = pt * Math.cos(be);
   const xQ = xP + d * Math.cos(be), yQ = ym + d * Math.sin(be);

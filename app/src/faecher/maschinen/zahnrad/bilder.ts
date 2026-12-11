@@ -105,6 +105,6 @@ export function paar(p: { z1: number; z2: number }, o: { z1?: string; z2?: strin
   // Beschriftung von Rad 2: rechts oben, knapp ausserhalb des Kopfkreises
   const h2 = r2 * 0.8;
   txt(s, c2 + Math.sqrt((r2 + k) ** 2 - h2 ** 2) + 10, cy - h2 - k - 8, o.z2 ?? `z_2 = ${p.z2}`, { 'text-anchor': 'start' });
-  if (o.m) blau(s, 20, 28, o.m, { 'font-weight': 400 });
+  if (o.m) blau(s, 20, 28, o.m, { 'font-weight': 400, 'font-size': 17 });
   return s;
 }

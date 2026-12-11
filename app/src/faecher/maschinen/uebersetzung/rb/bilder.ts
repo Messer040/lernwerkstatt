@@ -14,7 +14,7 @@ export function zahnstange(o: { z: number; al?: number; m?: string; n?: string; 
   // Zahnstange: Teilungslinie auf yt
   const p = Math.PI * mv, x0 = 30, x1 = 620;
   let d = `M${x0},${yt + 2 * mv + 18} L${x0},${yt + 1.25 * mv}`;
-  for (let x = cx - Math.ceil((cx - x0) / p) * p; x < x1; x += p) {
+  for (let x = cx - Math.floor((cx - x0 - p / 2) / p) * p; x + p / 2 <= x1; x += p) { // nur ganze Zähne im Blatt
     const b = p / 4, t = mv * Math.tan(20 * G);
     d += ` L${n1(x - b - 1.25 * mv * Math.tan(20 * G))},${n1(yt + 1.25 * mv)} L${n1(x - b + t)},${n1(yt - mv)} L${n1(x + b - t)},${n1(yt - mv)} L${n1(x + b + 1.25 * mv * Math.tan(20 * G))},${n1(yt + 1.25 * mv)}`;
   }
@@ -30,12 +30,17 @@ export function zahnstange(o: { z: number; al?: number; m?: string; n?: string; 
     line(s, cx, cy, ...(P(a0, r - 6) as [number, number]), { stroke: C.INK, 'stroke-width': 1.4 });
     line(s, cx, cy, ...(P(a0 - a, r - 6) as [number, number]), { stroke: C.INK, 'stroke-width': 1.4 });
     s.append(el('path', { d: `M${n1(sx)},${n1(sy)} A${ra},${ra} 0 ${a > Math.PI ? 1 : 0} 0 ${n1(ex)},${n1(ey)}`, fill: 'none', stroke: C.INK, 'stroke-width': 2 }));
-    const [tx, ty] = P(a0 - a / 2, ra - 22);
-    txt(s, tx, ty + 7, o.al_t ?? 'α', { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 600 });
+    // Beschriftung rechts neben dem Rad, mit Hinweislinie zum Bogen
+    const [mx, my] = P(a0 - a / 2, ra), lx = cx + r + 18, ly = cy + r - 14;
+    line(s, mx, my, lx - 4, ly - 6, { stroke: C.INK, 'stroke-width': 1 });
+    txt(s, lx, ly, o.al_t ?? 'α', { 'font-size': 20, 'font-weight': 600 });
   } else drehsinn(s, cx, cy, 44, false, -90, 120);
   // Weg der Zahnstange
-  if (o.s) massH(s, cx, cx + 230, yt + 2 * mv + 70, o.s, yt + 2 * mv + 18);
-  if (o.vf) geschw(s, 420, 60, 560, 60, o.vf, 566, 66, { 'font-size': 20 });
+  if (o.s) {
+    massH(s, cx, cx + 230, yt + 2 * mv + 70, '', yt + 2 * mv + 18);
+    txt(s, cx + 115, yt + 2 * mv + 62, o.s, { fill: C.L, 'font-weight': 600, 'font-size': 20, 'text-anchor': 'middle' });
+  }
+  if (o.vf) geschw(s, 440, 66, 580, 66, o.vf, 620, 46, { 'font-size': 20, 'text-anchor': 'end' });
   txt(s, cx + r + 30, 40, `z = ${o.z}`, { 'font-size': 20 });
   if (o.m) txt(s, cx + r + 30, 68, o.m, { 'font-size': 20, fill: C.L, 'font-weight': 600 });
   if (o.n) txt(s, 20, 36, o.n, { 'font-size': 20, fill: C.V, 'font-weight': 600 });

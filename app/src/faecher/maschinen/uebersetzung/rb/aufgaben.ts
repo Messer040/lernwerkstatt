@@ -1,7 +1,7 @@
 // P40 Abgleich mit Rechenbuch Metall S. 176–180, 271, 276 und Tabellenbuch S. 269.
 // Buch-Schreibweise: Antriebsformel n_1 · z_1 = n_2 · z_2, Gesamtübersetzung i = n_a : n_e = i_1 · i_2 (im Tool auch i_ges),
 // Zahnstangenweg s = z · p · α : 360°, Vorschubgeschwindigkeit v_f = π · d · n.
-import { task, type ChoiceAsk, type Task } from '../../../../core/types';
+import { task, type Begriff, type ChoiceAsk, type Task } from '../../../../core/types';
 import { eq, l, v } from '../../../../core/text';
 import { fmt, mischen as gemischt, pick, rng } from '../../../../core/zahl';
 import { buch } from '../../../werkstoff/daten';
@@ -240,7 +240,7 @@ const LISTE: Task[] = [
         if (vv >= 40) return { n1, z1, z2, z3, z4, D, v: vv };
       }
     }),
-    draw: (p) => U.schema({ stufen: [[p.z1, p.z2], [p.z3, p.z4]], namen: [`z_1 = ${p.z1}`, `z_2 = ${p.z2}`, 'z_3 = ?', `z_4 = ${p.z4}`], an: 'n_1 = ' + rpm(p.n1), trommel: 'ø' + p.D + ' mm', ab: `v = ${p.v} m/min` }),
+    draw: (p) => U.schema({ stufen: [[p.z1, p.z2], [p.z3, p.z4]], namen: [`z_1 = ${p.z1}`, `z_2 = ${p.z2}`, 'z_3 = ?', `z_4 = ${p.z4}`], an: 'n_1 = ' + rpm(p.n1), trommel: 'ø' + p.D + ' mm' }),
     text: (p) => `Die Laufkatze eines Krans wird von einem Motor mit ${v('n_1 = ' + rpm(p.n1))} über ein zweistufiges Stirnradgetriebe angetrieben (z_1 = ${p.z1}, z_2 = ${p.z2}, z_3 = ?, z_4 = ${p.z4}). Sie soll mit ${v('v = ' + p.v + ' m/min')} fahren. Laufrad ${l('ø' + p.D + ' mm')}. Berechne a) die Drehzahl n_L des Laufrades, b) die Zähnezahl z_3 (ganze Zahl), c) das Gesamtübersetzungsverhältnis i mit diesem z_3.`,
     asks: (p) => {
       const nL = p.v / (PI * (p.D / 1000));
@@ -300,3 +300,9 @@ const LISTE: Task[] = [
 
 /** Fehlwerte, die zufällig gleich wie die Lösung sind (z. B. 1,5 + 3 = 1,5 · 3), fallen weg. */
 export const AUFGABEN_RB: Task[] = ohneTreffer(LISTE);
+
+/** Karteikarten nach RB S. 176–179 und TB S. 269. */
+export const BEGRIFFE_RB: Begriff[] = [
+  { frage: 'Wie heisst im Tabellenbuch die Gleichung n_1 · z_1 = n_2 · z_2?', wort: 'Antriebsformel', erkl: 'Drehzahl mal Zähnezahl ist an beiden Rädern gleich. Beim Riemen: n_1 · d_1 = n_2 · d_2.', merk: 'Grosses Rad, kleine Drehzahl.' },
+  { frage: 'Wie heisst die Drehzahl am Ende eines mehrstufigen Getriebes im Rechenbuch?', wort: 'Enddrehzahl n_e', erkl: 'i = n_a : n_e. n_a ist die Anfangsdrehzahl am Antrieb.', falle: 'n_e = n_a : i, nicht n_a · i.' },
+];

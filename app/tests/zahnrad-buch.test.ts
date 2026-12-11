@@ -94,3 +94,25 @@ describe('Rechenbuch Metall S. 177–180, 276 und Tabellenbuch S. 269', () => {
     }
   });
 });
+
+describe('Zufallswerte unabhängig nachgerechnet', () => {
+  const lauf = (ts: typeof ZR, id: string, f: (p: any) => number[]) => {
+    const t = ts.find((x) => x.id === id)!;
+    for (let k = 0; k < 200; k++) {
+      const p = t.gen();
+      const v = (t.asks(p) as { kind?: string; v: number }[]).filter((a) => a.kind !== 'choice').map((a) => a.v);
+      f(p).forEach((x, i) => nah(v[i], x, 1e-9));
+    }
+  };
+  const c = (g: number) => Math.cos((g * Math.PI) / 180);
+  it('z35, z38, z40', () => {
+    lauf(ZR, 'z35', (p) => { const d = (p.mn / c(p.beta)) * p.z; return [p.mn / c(p.beta), (Math.PI * p.mn) / c(p.beta), d, d + 2 * p.mn, d - 2 * p.mn * (1 + p.cf)]; });
+    lauf(ZR, 'z38', (p) => [(p.mn * p.z1) / c(p.beta) + 2 * p.mn, (p.mn * p.z2) / c(p.beta) + 2 * p.mn, (Math.PI * p.mn) / c(p.beta), p.mn * (2 + p.cf)]);
+    lauf(ZR, 'z40', (p) => { const t = (2 * p.a) / (p.z1 + p.z2); return [t, (Math.acos(p.mn / t) * 180) / Math.PI]; });
+  });
+  it('u43, u44, u47', () => {
+    lauf(UE, 'u43', (p) => [p.m * p.z, Math.PI * p.m, (Math.PI * p.m * p.z * p.al) / 360, Math.PI * p.m * p.z * p.n]);
+    lauf(UE, 'u44', (p) => { const U = Math.PI * p.m * p.z; return [p.m * p.z, p.vf / U, p.vf * p.t, ((p.vf * p.t) / U) * 360]; });
+    lauf(UE, 'u47', (p) => [p.n1 / p.ig / p.i1, p.n1 / p.ik / p.i1, p.n1 / p.ig / p.i2, p.n1 / p.ik / p.i2]);
+  });
+});

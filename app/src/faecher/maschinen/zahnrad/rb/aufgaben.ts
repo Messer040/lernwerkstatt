@@ -1,7 +1,7 @@
 // P40 Abgleich mit Rechenbuch Metall S. 172–175, Tabellenbuch S. 266–267, Fachkunde S. 476–478.
 // Neu: Schrägverzahnung (m_n, m_t, p_n, p_t, β), Innenverzahnung, Kopfspiel nach Buch (c = 0,1 … 0,3 · m, häufig 0,167 · m),
 // Modul-Scheibenfräser (TB S. 267), Herstellung und Unterschnitt (FK S. 477–478).
-import { task, type ChoiceAsk, type Task } from '../../../../core/types';
+import { task, type Begriff, type ChoiceAsk, type Task } from '../../../../core/types';
 import { eq, l } from '../../../../core/text';
 import { fmt, mischen as gemischt, pick, rng } from '../../../../core/zahl';
 import { buch } from '../../../werkstoff/daten';
@@ -303,7 +303,7 @@ const LISTE: Task[] = [
     id: 'z42', karte: 'kreise', stufe: 2, familie: 'rechnen', src: RB('173, 2. Beispiel') + ' · ' + TB('266'),
     title: 'Innenverzahnung: Kopf- und Fusskreis',
     gen: buch({ z: 40, m: 1.5, cf: 0.167 }, () => ({ z: rng(40, 90, 1), m: pick([1, 1.5, 2, 2.5, 3]), cf: pick([0.167, 0.25]) })),
-    draw: (p) => hohlrad({ z1: Math.round(p.z / 3), z2: p.z }, { z2: `z = ${p.z}`, z1: 'Ritzel', a: '' }),
+    draw: (p) => hohlrad({ z1: Math.round(p.z / 3), z2: p.z }, { z2: `z = ${p.z}`, z1: 'Ritzel', a: 'a' }),
     text: (p) => `Ein Hohlrad (Innenverzahnung) soll z = ${p.z} Zähne erhalten. Modul ${l('m = ' + mm(p.m))}, Kopfspiel c = ${fmt(p.cf, 3)} · m. Berechne a) den Teilkreisdurchmesser d, b) den Kopfkreisdurchmesser d_a, c) den Fusskreisdurchmesser d_f.`,
     asks: (p) => {
       const r = innen(p.m, p.z, p.cf);
@@ -425,3 +425,16 @@ const LISTE: Task[] = [
 ];
 
 export const AUFGABEN_RB: Task[] = ohneTreffer(LISTE);
+
+const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
+/** Karteikarten nach TB S. 267 und FK S. 477–478. */
+export const BEGRIFFE_RB: Begriff[] = [
+  q('Wie heisst der Modul, der senkrecht zum schrägen Zahn gemessen wird und nach dem man das Werkzeug wählt?', 'Normalmodul m_n',
+    'Er ist genormt (Modulreihe). Zahnhöhen rechnen mit ihm: h_a = m_n, h_f = m_n + c.', { merk: 'Werkzeug = Normalschnitt = m_n.', bild: () => B.abwicklung({ beta: 20 }) }),
+  q('Wie heisst der Modul im Schnitt quer zur Radachse eines schrägverzahnten Rades?', 'Stirnmodul m_t',
+    'm_t = m_n : cos β. Er ist grösser als m_n. Teilkreis d = m_t · z und Achsabstand a = m_t · (z_1 + z_2) : 2.', { falle: 'Im Achsabstand nicht m_n einsetzen.' }),
+  q('Wie heisst das Herstellverfahren, bei dem ein Werkzeug pro Modul für alle Zähnezahlen reicht?', 'Wälzverfahren',
+    'Werkzeug und Werkrad wälzen aufeinander ab, z. B. Wälzfräsen, Wälzstossen, Wälzschleifen (Fachkunde S. 478).', { bsp: 'Wälzfräser mit hintereinander angeordneten «Zahnstangen».' }),
+  q('Was passiert bei Nullrädern mit weniger als 17 Zähnen am Zahnfuss?', 'Unterschnitt',
+    'Der Zahnfuss wird beim Herstellen ausgehöhlt. Der Zahn wird schwächer. Abhilfe: Profilverschiebung nach aussen.', { merk: 'Unter 17 Zähnen: Unterschnitt.' }),
+];
