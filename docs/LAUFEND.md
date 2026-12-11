@@ -14,6 +14,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P51 Fach Steuerungstechnik + Logik | LW 6 Agenten P30–P37 | `steuerung/logik` (+ `faecher/index.ts`) | 11.12. 00:11 | – | siehe BUECHER.md |
 | P49 Kunststoffe und Verbundwerkstoffe | LW 6 Agenten P30–P37 | `werkstoff/kunststoffe` | 12.12. 00:12 | – | siehe BUECHER.md |
 | P55 Werkstoffe: Übersicht und Eigenschaften | LW 6 Agenten P30–P37 | `werkstoff/grundlagen` | 12.12. 00:20 | – | siehe BUECHER.md |
+| P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | `werkstoff/pruefung` | 12.12. 00:32 | – | siehe BUECHER.md |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
