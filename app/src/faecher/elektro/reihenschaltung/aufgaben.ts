@@ -7,6 +7,7 @@ import { selbsthaltung } from '../relais/bilder';
 import { PUNKTE, reihe } from './bilder';
 import { e12ueber, e12unter } from '../relais/aufgaben';
 import { mischen } from '../../../core/zahl';
+import { AUFGABEN_RB } from './aufgaben-rb';
 
 const ug = l; // Gesamtspannung
 const ut = f; // Teilspannung
@@ -657,4 +658,6 @@ export const AUFGABEN: Task[] = [
     tipps: (p) => [`R2 ist ${p.k}-mal so gross wie R1.`, `Die Spannung teilt sich im Verhältnis 1 : ${p.k}, also in ${p.k + 1} Teile.`, `U2 = ${p.k} Teile von ${p.k + 1}.`],
     loesung: (p) => [`${eq('U2 : U = R2 : R')} → ${p.k} von ${p.k + 1} Teilen`, `${eq(ut('U2') + ' = ' + p.u + ' V · ' + p.k + ' : ' + (p.k + 1) + ' = ' + ut(fmt((p.u * p.k) / (p.k + 1)) + ' V'))}`],
   }),
+  // ---------- Rechenbuch Metall S. 267 und 293 (P30) ----------
+  ...AUFGABEN_RB,
 ];

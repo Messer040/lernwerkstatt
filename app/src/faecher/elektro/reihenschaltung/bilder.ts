@@ -17,7 +17,7 @@ export interface Teil {
 const XL = 130, XR = 590, YT = 100, YB = 250, X0 = 205, X1 = 580;
 const draht = { 'stroke-width': 1.8 };
 
-function bauteil(s: SVGSVGElement, cx: number, t: Teil) {
+function bauteil(s: SVGSVGElement, cx: number, t: Teil, fs = 13) {
   const typ = t.typ ?? 'R';
   if (typ === 'lampe') {
     s.append(el('circle', { cx, cy: YT, r: 16, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.6 }));
@@ -25,7 +25,7 @@ function bauteil(s: SVGSVGElement, cx: number, t: Teil) {
     line(s, cx - 11, YT + 11, cx + 11, YT - 11, { 'stroke-width': 1.4 });
     line(s, cx - 30, YT, cx - 16, YT, draht);
     line(s, cx + 16, YT, cx + 30, YT, draht);
-    txt(s, cx, YT - 22, t.name, { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600 });
+    txt(s, cx, YT - 22, t.name, { 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600 });
     return;
   }
   if (typ === 'led') {
@@ -38,14 +38,15 @@ function bauteil(s: SVGSVGElement, cx: number, t: Teil) {
   }
   const spule = typ === 'spule';
   s.append(el('rect', { x: cx - 30, y: YT - 13, width: 60, height: 26, rx: 3, fill: spule ? '#d7dbe2' : '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
-  txt(s, cx, YT + 5, t.name, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 14 });
+  txt(s, cx, YT + 5, t.name, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': fs + 1 });
 }
 
 /** Reihenschaltung: Quelle links, bis 4 Bauteile oben, Gesamtspannung unten. */
 /** Messpunkte A, B, C … auf der oberen Leitung: vor dem ersten Bauteil, zwischen den Bauteilen, nach dem letzten. */
 export const PUNKTE = 'ABCDEF';
 
-export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string; zellen?: string; punkte?: boolean; messen?: [number, number] } = {}) {
+export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string; zellen?: string; punkte?: boolean; messen?: [number, number]; gross?: boolean } = {}) {
+  const fs = o.gross ? 17 : 13;
   const s = blatt(300, o.titel ?? 'Reihenschaltung');
   const n = teile.length, d = (X1 - X0) / n;
   const xs = teile.map((_, i) => X0 + (i + 0.5) * d);
@@ -65,7 +66,7 @@ export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string
 
   teile.forEach((t, i) => {
     const x = xs[i];
-    bauteil(s, x, t);
+    bauteil(s, x, t, fs);
     if (t.schalter) {
       line(s, x - 38, YT, x - 38, YT - 40, draht);
       line(s, x + 38, YT, x + 38, YT - 40, draht);
@@ -75,11 +76,11 @@ export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string
       [x - 38, x + 38].forEach((cx) => s.append(el('circle', { cx, cy: YT, r: 3, fill: C.INK })));
       txt(s, x, YT - 62, t.schalter, { 'text-anchor': 'middle', 'font-size': 13 });
     } else if (t.wert) {
-      txt(s, x, (t.typ ?? 'R') === 'R' || t.typ === 'spule' ? YT - 22 : YT - 44, t.wert, { 'text-anchor': 'middle', 'font-size': 13 });
+      txt(s, x, (t.typ ?? 'R') === 'R' || t.typ === 'spule' ? YT - 22 : YT - 44, t.wert, { 'text-anchor': 'middle', 'font-size': fs });
     }
     if (t.u) {
       line(s, x - 28, YT + 28, x + 28, YT + 28, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
-      txt(s, x, YT + 50, t.u, { 'text-anchor': 'middle', fill: C.F, 'font-weight': 600, 'font-size': 13 });
+      txt(s, x, YT + 50 + (fs - 13), t.u, { 'text-anchor': 'middle', fill: C.F, 'font-weight': 600, 'font-size': fs });
     }
   });
 
@@ -104,12 +105,12 @@ export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string
   // Strom oben links
   if (o.I) {
     line(s, XL + 8, YT - 12, xs[0] - (teile[0].schalter ? 50 : 38), YT - 12, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });
-    txt(s, XL + 2, YT - 22, o.I, { fill: C.M, 'font-weight': 600, 'font-size': 13 });
+    txt(s, XL + 2, YT - 22, o.I, { fill: C.M, 'font-weight': 600, 'font-size': fs });
   }
   // Gesamtspannung unten
   if (o.U) {
     line(s, X0, YB - 32, X1, YB - 32, { stroke: C.L, 'stroke-width': 3, 'marker-end': ref(s, 'L') });
-    txt(s, (X0 + X1) / 2, YB + 26, o.U, { 'text-anchor': 'middle', fill: C.L, 'font-weight': 600, 'font-size': 14 });
+    txt(s, (X0 + X1) / 2, YB + 26, o.U, { 'text-anchor': 'middle', fill: C.L, 'font-weight': 600, 'font-size': fs + 1 });
   }
   return s;
 }

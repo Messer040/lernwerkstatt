@@ -3,7 +3,7 @@
 // Eigene Worte, keine Buchtexte. Gleicher Aufbau wie faecher/maschinen/karteikarten.ts.
 import type { Begriff } from '../../core/types';
 import { aufbau, kontaktBild, selbsthaltung } from './relais/bilder';
-import { kehrwert, kennlinien, kreis, ringe } from './grundgroessen/bilder';
+import { kehrwert, kennlinien, kreis, messkreis, ringe } from './grundgroessen/bilder';
 import { reihe } from './reihenschaltung/bilder';
 import { gemischt, knoten, parallel } from './parallelschaltung/bilder';
 import { schaltung } from './masche/bilder';
@@ -29,7 +29,7 @@ export const BEGRIFFE_ELEKTRO: Record<string, Begriff[]> = {
       'J = I : A in A/mm². Je grösser J, desto wärmer wird der Leiter.',
       { merk: 'Dünner Draht, gleicher Strom → grössere Stromdichte → heisser.', bsp: '10 A in 1,5 mm² → J ≈ 6,7 A/mm².' }),
     q('Welcher Werkstoffwert gibt den Widerstand eines Drahts von 1 m Länge und 1 mm² Querschnitt an?', 'Spezifischer Widerstand ρ',
-      'Einheit Ω · mm²/m. Kupfer 0,0178, Aluminium etwa 0,028, Konstantan 0,49. R = ρ · l : A.',
+      'Einheit Ω · mm²/m. Kupfer 0,0178, Aluminium etwa 0,028, Konstantan 0,49 (Rechenbuch). Die Fachkunde nennt Kupfer 0,0179 und Aluminium 0,0265. R = ρ · l : A.',
       { merk: 'Länger → mehr Widerstand. Dicker → weniger Widerstand.', falle: 'Den Querschnitt A in mm² einsetzen, nicht den Durchmesser.' }),
     q('Wie heisst der Kehrwert des Widerstands, und welche Einheit hat er?', 'Leitwert G',
       'G = 1 : R. Einheit Siemens (S). Ein guter Leiter hat einen grossen Leitwert.',
@@ -43,14 +43,23 @@ export const BEGRIFFE_ELEKTRO: Record<string, Begriff[]> = {
     q('Welche Spannung geht in der Hin- und Rückleitung eines Kabels verloren?', 'Spannungsabfall U_a',
       'U_a = 2 · I · R_Ltg. Am Verbraucher bleibt U_v = U − U_a.', { merk: 'Langes, dünnes Kabel und grosser Strom: viel Verlust.' }),
     q('Welcher Werkstoffwert sagt, wie stark sich der Widerstand pro Kelvin ändert?', 'Temperaturkoeffizient α',
-      'ΔR = α · R_20 · Δt. Kupfer: 0,0039 1/K, also etwa 4 % mehr Widerstand pro 10 K.', { falle: 'Grafit hat einen negativen Wert: Dort sinkt der Widerstand.' }),
+      'ΔR = α · R_20 · Δt und R_t = R_20 + ΔR (Rechenbuch). Die Fachkunde schreibt ϑ für die Temperatur: ΔR = R_20 · α · Δϑ, R_ϑ = R_20 + ΔR. Kupfer: 0,0039 1/K, also etwa 4 % mehr Widerstand pro 10 K.', { falle: 'Grafit hat einen negativen Wert: Dort sinkt der Widerstand.' }),
     q('Wie heisst ein Bauteil, dessen Widerstand bei Erwärmung zunimmt?', 'Kaltleiter (PTC)',
       'Er leitet kalt gut. Man nutzt ihn als Motorschutz in der Wicklung.', { merk: 'P = positiv: wärmer, mehr Widerstand.', bild: () => kennlinien({ namen: true }) }),
     q('Wie heisst ein Bauteil, dessen Widerstand bei Erwärmung abnimmt?', 'Heissleiter (NTC)',
       'Er leitet heiss gut. Man nutzt ihn als Temperaturfühler.', { merk: 'N = negativ: wärmer, weniger Widerstand.', bild: () => kennlinien({ namen: true }) }),
     q('Welche Wirkungen kann elektrischer Strom haben?', 'Stromwirkungen',
-      'Wärme, Licht, magnetische Wirkung, chemische Wirkung und Wirkung auf Lebewesen.',
+      'Wärme, Licht, magnetische Wirkung, chemische Wirkung und Wirkung auf Lebewesen (physiologische Wirkung). Ab 50 mA ist Strom durch den Körper lebensgefährlich.',
       { bsp: 'Wärme: Lötkolben. Magnet: Relais. Chemisch: Akku laden.', merk: 'Die magnetische Wirkung tritt immer auf, wenn Strom fliesst.' }),
+    q('Was braucht es mindestens, damit elektrischer Strom fliessen kann?', 'Geschlossener Stromkreis',
+      'Erzeuger, Verbraucher, Hin- und Rückleitung. Strom fliesst nur, wenn der Kreis nirgends offen ist.',
+      { merk: 'Offener Schalter oder Unterbruch: kein Strom.', bild: () => messkreis({ reiheIst: 1, zeige: true }) }),
+    q('Wie schliesst man ein Gerät für I und eines für U an den Stromkreis an?', 'Messgeräte anschliessen',
+      'Strommesser in Reihe zum Verbraucher: Der Strom fliesst hindurch. Spannungsmesser parallel zum Verbraucher oder zur Quelle: Er misst zwischen zwei Punkten.',
+      { falle: 'Strommesser parallel zur Lampe gibt einen Kurzschluss.', bild: () => messkreis({ reiheIst: 1, zeige: true }) }),
+    q('Was entsteht, wenn man positive und negative Ladungen trennt?', 'Elektrische Spannung U',
+      'Die getrennten Ladungen wollen sich wieder ausgleichen. Einheit Volt (V). Gleichspannung bleibt gleich, Wechselspannung ändert sich dauernd.',
+      { bsp: 'Monozelle 1,5 V, Autobatterie 12 V, Steckdose 230 V, Drehstromnetz 400 V.' }),
   ],
   reihe: [
     q('Wie heisst eine Schaltung, in der alle Bauteile hintereinander liegen und derselbe Strom fliesst?', 'Reihenschaltung',

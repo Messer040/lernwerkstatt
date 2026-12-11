@@ -219,9 +219,10 @@ export function kreis(o: { last?: string; zeige?: 'tech' | 'elek' | 'beide'; wir
   txt(s, XL - 40, 112, '+', { ...fett, 'font-size': 24, fill: '#c62828', ...mitte });
   txt(s, XL - 40, 155, '−', { ...fett, 'font-size': 26, fill: '#1565c0', ...mitte });
   // Verbraucher
-  s.append(el('rect', { x: XR - 45, y: 100, width: 90, height: 60, rx: 6, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.5 }));
   const name = o.last ?? 'Lampe';
-  txt(s, XR, 136, name, { ...mitte, 'font-size': name.length > 10 ? 11 : 13, ...fett });
+  const bw = Math.max(90, name.length * 10 + 24);
+  s.append(el('rect', { x: XR - bw / 2, y: 100, width: bw, height: 60, rx: 6, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.5 }));
+  txt(s, XR, 137, name, { ...mitte, 'font-size': 17, ...fett });
   const z = o.zeige;
   if (z === 'tech' || z === 'beide') {
     strom(s, XL + 40, YT - 14, XR - 60, YT - 14);
@@ -442,5 +443,98 @@ export function zuleitung(o: { U: string; I: string; Uv: string; last: string })
   t21(s, X2 + 48, 167, o.Uv, { fill: C.F, ...fett });
   line(s, 100, YT - 16, 200, YT - 16, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });
   t21(s, 100, YT - 30, o.I, { fill: C.M, ...fett });
+  return s;
+}
+
+// ------------------------------------------------------------------
+// Abgleich Rechenbuch Metall S. 136–140, 266–267, 293 und Fachkunde Metall S. 495–499 (P30, 11.12.2026)
+// ------------------------------------------------------------------
+
+/** Messgerät als Kreis mit Buchstabe oder Nummer. */
+function messer(s: SVGSVGElement, x: number, y: number, t: string, farbe: string = C.INK) {
+  s.append(el('circle', { cx: x, cy: y, r: 22, fill: '#fff', stroke: farbe, 'stroke-width': 2 }));
+  txt(s, x, y + 8, t, { ...mitte, ...fett, 'font-size': 22, fill: farbe });
+}
+
+/**
+ * Stromkreis mit zwei Messgeräten (Fachkunde Metall S. 496, Bild 1): eines in der Hinleitung, eines parallel zur Lampe.
+ * reiheIst = Nummer des Geräts in der Leitung (1 oder 2). zeige: statt Nummern die Buchstaben A und V.
+ */
+export function messkreis(o: { reiheIst: 1 | 2; zeige?: boolean; ergebnis?: string }) {
+  const h = o.ergebnis ? 300 : 260;
+  const s = blatt(h, 'Stromkreis mit zwei Messgeräten');
+  const XL = 110, XR = 380, YT = 50, YB = 210, XP = 530, XS = 245;
+  // Hin- und Rückleitung
+  line(s, XL, YT, XS - 22, YT, dr); line(s, XS + 22, YT, XR, YT, dr);
+  line(s, XL, YB, XR, YB, dr);
+  line(s, XL, YT, XL, 100, dr); line(s, XL, 160, XL, YB, dr);
+  line(s, XR, YT, XR, 100, dr); line(s, XR, 160, XR, YB, dr);
+  // Erzeuger
+  line(s, XL - 26, 115, XL + 26, 115, { 'stroke-width': 3 });
+  line(s, XL - 14, 145, XL + 14, 145, { 'stroke-width': 6 });
+  line(s, XL, 100, XL, 115, dr); line(s, XL, 145, XL, 160, dr);
+  txt(s, XL - 40, 112, '+', { ...fett, 'font-size': 24, fill: '#c62828', ...mitte });
+  txt(s, XL - 40, 155, '−', { ...fett, 'font-size': 26, fill: '#1565c0', ...mitte });
+  // Verbraucher (Lampe)
+  s.append(el('circle', { cx: XR, cy: 130, r: 26, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.6 }));
+  line(s, XR - 18, 112, XR + 18, 148, { 'stroke-width': 1.4 }); line(s, XR - 18, 148, XR + 18, 112, { 'stroke-width': 1.4 });
+  line(s, XR, 100, XR, 104, dr); line(s, XR, 156, XR, 160, dr);
+  txt(s, XR - 36, 136, 'Lampe', { 'text-anchor': 'end', 'font-size': 17, ...fett });
+  // Abzweig zum Gerät parallel zur Lampe
+  line(s, XR, 80, XP, 80, dr); line(s, XP, 80, XP, 108, dr); line(s, XP, 152, XP, 180, dr); line(s, XR, 180, XP, 180, dr);
+  [[XR, 80], [XR, 180]].forEach(([cx, cy]) => s.append(el('circle', { cx, cy, r: 4, fill: C.INK })));
+  const nr = (reihe: boolean) => (reihe ? o.reiheIst : 3 - o.reiheIst);
+  messer(s, XS, YT, o.zeige ? 'A' : String(nr(true)), o.zeige ? C.M : C.INK);
+  messer(s, XP, 130, o.zeige ? 'V' : String(nr(false)), o.zeige ? C.L : C.INK);
+  if (o.zeige) {
+    txt(s, XS, YT + 44, 'in Reihe', { ...mitte, 'font-size': 16, fill: C.M, ...fett });
+    txt(s, XP, 214, 'parallel', { ...mitte, 'font-size': 16, fill: C.L, ...fett });
+  }
+  txt(s, (XL + XR) / 2, YB + 30, 'Erzeuger, Verbraucher, Hin- und Rückleitung', { ...mitte, 'font-size': 15, fill: C.GRAU });
+  if (o.ergebnis) ergebnis(s, h - 18, o.ergebnis);
+  return s;
+}
+
+/** Messtabelle mit beliebig vielen Spalten. Zellen mit «?» sind orange und fett. */
+export function versuchsTabelle(kopf: string[], zeilen: string[][], titel = 'Versuchsreihe') {
+  const X0 = 20, B = 600, HK = 44, HZ = 42, n = kopf.length, w = B / n;
+  const s = blatt(16 + HK + zeilen.length * HZ + 12, titel);
+  const y0 = 12;
+  s.append(el('rect', { x: X0, y: y0, width: B, height: HK, fill: '#dfe8f2', stroke: C.INK, 'stroke-width': 1.4 }));
+  kopf.forEach((k, j) => t21(s, X0 + (j + 0.5) * w, y0 + 29, k, { ...mitte, ...fett, 'font-size': n > 4 ? 19 : 21 }));
+  zeilen.forEach((z, i) => {
+    const y = y0 + HK + i * HZ;
+    s.append(el('rect', { x: X0, y, width: B, height: HZ, fill: i % 2 ? '#f5f7fa' : '#fff', stroke: '#9aa3ad', 'stroke-width': 1 }));
+    z.forEach((c, j) => {
+      const frage = c.trim() === '?';
+      t21(s, X0 + (j + 0.5) * w, y + 28, c, { ...mitte, 'font-size': n > 4 ? 19 : 21, ...(frage ? { fill: C.V, 'font-weight': 700 } : {}) });
+    });
+  });
+  for (let j = 1; j < n; j++) line(s, X0 + j * w, y0, X0 + j * w, y0 + HK + zeilen.length * HZ, { stroke: '#9aa3ad', 'stroke-width': 1 });
+  return s;
+}
+
+/** Schaubild Widerstand über Länge eines Heizleiters (Rechenbuch Metall S. 137, Bild 2). k = Widerstand je Meter in Ω/m. */
+export function rlSchaubild(k: number, o: { punkt?: number } = {}) {
+  const s = blatt(350, 'Schaubild Widerstand über Länge');
+  const X0 = 80, Y0 = 290, W = 450, H = 240, LM = 5, RM = 3;
+  const X = (x: number) => X0 + (x / LM) * W, Y = (r: number) => Y0 - (r / RM) * H;
+  for (let i = 1; i <= 10; i++) line(s, X(i / 2), Y0, X(i / 2), Y(RM), { stroke: i % 2 ? '#e6e9ed' : '#c8ced6' });
+  for (let i = 1; i <= 12; i++) line(s, X0, Y(i / 4), X(LM), Y(i / 4), { stroke: i % 2 ? '#e6e9ed' : '#c8ced6' });
+  for (let i = 1; i <= 5; i++) t21(s, X(i), Y0 + 26, String(i), mitte);
+  for (let i = 1; i <= 3; i++) t21(s, X0 - 10, Y(i) + 7, String(i), { 'text-anchor': 'end' });
+  t21(s, X0 - 10, Y0 + 7, '0', { 'text-anchor': 'end' });
+  line(s, X0, Y0, X(LM), Y(k * LM), { stroke: C.R, 'stroke-width': 3.2 });
+  if (o.punkt !== undefined) {
+    const x = X(o.punkt), y = Y(k * o.punkt);
+    line(s, x, Y0, x, y, { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+    line(s, X0, y, x, y, { stroke: C.R, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+    s.append(el('circle', { cx: x, cy: y, r: 5, fill: C.R }));
+  }
+  line(s, X0, Y0, X(LM) + 30, Y0, { 'stroke-width': 2, 'marker-end': ref(s, 'D') });
+  line(s, X0, Y0, X0, 26, { 'stroke-width': 2, 'marker-end': ref(s, 'D') });
+  t21(s, X(LM) + 4, Y0 - 12, 'l in m', { fill: C.L, ...fett });
+  t21(s, X0 + 12, 34, 'R in Ω', { fill: C.R, ...fett });
+  t21(s, X(2.6), Y(2.75), 'Heizleiter CrAl20 5', { ...mitte, 'font-size': 19, fill: C.GRAU });
   return s;
 }

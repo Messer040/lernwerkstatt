@@ -5,6 +5,7 @@ import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { knoten, parallel } from './bilder';
 import { AUFGABEN_GEMISCHT } from './aufgaben-gemischt';
+import { AUFGABEN_RB } from './aufgaben-rb';
 
 const sp = l; // Spannung
 const it = f; // Teilstrom
@@ -729,4 +730,6 @@ export const AUFGABEN: Task[] = [
 
   // ---------- Gemischte Schaltung, Rechenbuch Metall S. 141–142 (p24 bis p26) ----------
   ...AUFGABEN_GEMISCHT,
+  // ---------- Rechenbuch Metall S. 267, Fachkunde Metall S. 499 (P30) ----------
+  ...AUFGABEN_RB,
 ];

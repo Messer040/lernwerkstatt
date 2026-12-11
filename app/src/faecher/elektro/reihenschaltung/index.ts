@@ -6,9 +6,10 @@ import { AUFGABEN } from './aufgaben';
 export const reihenschaltung: Kapitel = {
   id: 'reihe',
   title: 'Reihenschaltung',
-  kurz: 'Ersatzwiderstand, Teilspannungen, Vorwiderstand (Buch 3.7.1)',
+  kurz: 'Ersatzwiderstand, Teilspannungen, Vorwiderstand (Buch 3.7.1, Rechenbuch Metall S. 139, Fachkunde Metall S. 498)',
   formeln: [
-    { name: 'Ersatzwiderstand', f: eq('R = R1 + R2 + R3 + …'), g: 'R in Ω. Für n gleiche: R = n · R1' },
+    { name: 'Gesamtwiderstand (Ersatzwiderstand)', f: eq('R = R1 + R2 + … + Rn'), g: 'R in Ω. Für n gleiche: R = n · R1' },
+    { name: 'Gesamtstrom', f: eq(m('I') + ' = ' + m('I1') + ' = ' + m('I2') + ' = … = ' + m('In')), g: 'Durch jeden Widerstand fliesst derselbe Strom' },
     { name: 'Strom', f: eq(m('I') + ' = ' + l('U') + ' : R'), g: 'überall gleich gross. I in A, 1 A = 1000 mA' },
     { name: 'Gesamtspannung', f: eq(l('U') + ' = ' + f('U1') + ' + ' + f('U2') + ' + ' + f('U3') + ' + …'), g: 'Maschenregel. Für n gleiche: U = n · U1' },
     { name: 'Teilspannung', f: eq(f('U1') + ' = R1 · ' + m('I')), g: 'gilt für jedes Bauteil' },

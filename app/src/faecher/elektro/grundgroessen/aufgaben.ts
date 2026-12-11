@@ -9,6 +9,7 @@ import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
 import { erst } from '../../../core/erst';
 import { AUFGABEN_TB } from './aufgaben-tb';
+import { AUFGABEN_RB } from './aufgaben-rb';
 
 type Bild = () => SVGSVGElement;
 /** Bild-Erklärung aus [Text, Bild]-Paaren. */
@@ -48,7 +49,7 @@ const WIRK_WHY = [
   'Licht: Der Strom bringt etwas zum Leuchten, z. B. LED oder Glühlampe.',
   'Magnetisch: Um eine Spule entsteht ein Magnetfeld, z. B. Elektromagnet, Motor, Relais.',
   'Chemisch: Der Strom verändert Stoffe, z. B. Galvanik, Akku laden.',
-  'Lebewesen: Der Strom wirkt auf Nerven und Muskeln, z. B. Weidezaun, Herzschrittmacher.',
+  'Lebewesen (physiologische Wirkung): Der Strom wirkt auf Nerven und Muskeln, z. B. Weidezaun, Herzschrittmacher. Ab 50 mA lebensgefährlich.',
 ];
 const GERAETE = [
   { name: 'eine Schmelzsicherung', kurz: 'Sicherung', w: 0, satz: 'Der dünne Draht in der Sicherung wird bei zu viel Strom heiss und schmilzt.' },
@@ -744,4 +745,5 @@ export const AUFGABEN: Task[] = [
 
   // ================= Abgleich Tabellenbuch und Rechenbuch (g22 bis g34) =================
   ...AUFGABEN_TB,
+  ...AUFGABEN_RB,
 ];
