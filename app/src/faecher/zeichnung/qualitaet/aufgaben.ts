@@ -95,14 +95,14 @@ const FARTEN = Object.keys(FEHLERART) as FArt[];
 const STUFEN = ['Entwicklung', 'Fertigung', 'Endprüfung', 'beim Kunden'];
 
 // ---------- Werkzeuge ----------
-const WERKZEUG: { name: string; fall: string }[] = [
-  { name: 'Fehlersammelkarte', fall: 'Du willst während einer Schicht notieren, welche Fehlerarten wie oft vorkommen.' },
-  { name: 'Pareto-Diagramm', fall: 'Du willst zeigen, welche wenigen Fehlerarten den grössten Teil aller Fehler ausmachen.' },
-  { name: 'Ursache-Wirkungs-Diagramm', fall: 'Ihr sammelt im Team alle möglichen Ursachen eines Problems und ordnet sie nach den M.' },
-  { name: 'Histogramm', fall: 'Du willst sehen, wie 50 gemessene Durchmesser verteilt sind.' },
-  { name: 'Korrelationsdiagramm', fall: 'Du willst prüfen, ob die Rautiefe mit dem Vorschub zusammenhängt.' },
-  { name: 'Flussdiagramm', fall: 'Du willst den Ablauf einer Prüfung mit allen Verzweigungen darstellen.' },
-  { name: 'Qualitätsregelkarte', fall: 'Du willst den Mittelwert jeder Stichprobe über die Zeit verfolgen und rechtzeitig eingreifen.' },
+const WERKZEUG: { name: string; fall: string; zweck: string }[] = [
+  { name: 'Fehlersammelkarte', fall: 'Du willst während einer Schicht notieren, welche Fehlerarten wie oft vorkommen.', zweck: 'Fehler nach Art und Anzahl zählen' },
+  { name: 'Pareto-Diagramm', fall: 'Du willst zeigen, welche wenigen Fehlerarten den grössten Teil aller Fehler ausmachen.', zweck: 'Fehler nach Häufigkeit ordnen' },
+  { name: 'Ursache-Wirkungs-Diagramm', fall: 'Ihr sammelt im Team alle möglichen Ursachen eines Problems und ordnet sie nach den M.', zweck: 'Ursachen eines Problems nach den M ordnen' },
+  { name: 'Histogramm', fall: 'Du willst sehen, wie 50 gemessene Durchmesser verteilt sind.', zweck: 'die Verteilung von Messwerten zeigen' },
+  { name: 'Korrelationsdiagramm', fall: 'Du willst prüfen, ob die Rautiefe mit dem Vorschub zusammenhängt.', zweck: 'den Zusammenhang zweier Grössen zeigen' },
+  { name: 'Flussdiagramm', fall: 'Du willst den Ablauf einer Prüfung mit allen Verzweigungen darstellen.', zweck: 'einen Ablauf mit Verzweigungen darstellen' },
+  { name: 'Qualitätsregelkarte', fall: 'Du willst den Mittelwert jeder Stichprobe über die Zeit verfolgen und rechtzeitig eingreifen.', zweck: 'Kennwerte über die Zeit verfolgen' },
 ];
 
 const FEHLERNAMEN = ['Grat', 'Druckstelle', 'Mass zu gross', 'Kratzer', 'Winkelfehler', 'Gewinde fehlt'];
@@ -149,8 +149,8 @@ function histoDaten(art: Histo, j: number) {
 
 // ---------- Prozessverläufe ----------
 const VERLAUF: Record<R.Verlauf, { name: string; tun: string; erkl: string }> = {
-  natuerlich: { name: 'natürlicher Verlauf', tun: 'ohne Eingriff weiter fertigen', erkl: 'Etwa 2/3 der Werte liegen innerhalb ± s, alle innerhalb der Eingriffsgrenzen.' },
-  ueber: { name: 'Überschreiten der Eingriffsgrenze', tun: 'eingreifen, Teile seit letzter Stichprobe 100 % prüfen', erkl: 'Ein Wert liegt ausserhalb der Eingriffsgrenze.' },
+  natuerlich: { name: 'natürlicher Verlauf', tun: 'ohne Eingriff weiter fertigen und beobachten', erkl: 'Etwa 2/3 der Werte liegen innerhalb ± s, alle innerhalb der Eingriffsgrenzen.' },
+  ueber: { name: 'Überschreiten der Eingriffsgrenze', tun: 'eingreifen, Teile seit letzter Probe 100 % prüfen', erkl: 'Ein Wert liegt ausserhalb der Eingriffsgrenze.' },
   run: { name: 'Run', tun: 'unterbrechen, Lage ergründen und nachstellen', erkl: '7 oder mehr Werte in Folge liegen auf einer Seite der Mittellinie.' },
   trend: { name: 'Trend', tun: 'unterbrechen, Verschleiss an Werkzeug suchen', erkl: '7 oder mehr Werte in Folge steigen oder fallen.' },
   middle: { name: 'Middle Third', tun: 'prüfen, was besser wurde oder ob beschönigt', erkl: 'Mindestens 15 Werte in Folge liegen innerhalb ± s.' },
@@ -362,7 +362,7 @@ const LISTE: Task[] = [
     id: 'qm11', karte: 'werkzeuge', stufe: 1, familie: 'begruenden', title: 'Welches Qualitätswerkzeug passt?', src: FK('75–77'),
     gen: () => { const w = ziehe(WERKZEUG.map((_, i) => i), 3); return { w, falsch: w.map((i) => ziehe(WERKZEUG.map((_, j) => j).filter((j) => j !== i), 3)), o: ord(4, 4, 4) }; },
     text: () => 'Wähle für jede Aufgabe das passende Qualitätswerkzeug.',
-    asks: (p) => p.w.map((wi, i) => W(`${abc[i]}) ${WERKZEUG[wi].fall}`, p.o[i], WERKZEUG[wi].name, p.falsch[i].map((j): X => [WERKZEUG[j].name, `Das ${WERKZEUG[j].name} passt zu: ${WERKZEUG[j].fall.replace(/^Du willst |^Ihr /, '').replace(/\.$/, '')}.`]))),
+    asks: (p) => p.w.map((wi, i) => W(`${abc[i]}) ${WERKZEUG[wi].fall}`, p.o[i], WERKZEUG[wi].name, p.falsch[i].map((j): X => [WERKZEUG[j].name, `${WERKZEUG[j].name}: ${WERKZEUG[j].zweck}. Das passt hier nicht.`]))),
     tipps: () => ['Fehler zählen: Fehlersammelkarte. Wichtigste Fehler zeigen: Pareto.', 'Ursachen suchen: Ursache-Wirkungs-Diagramm (Fischgräte).', 'Verteilung: Histogramm. Zusammenhang zweier Grössen: Korrelationsdiagramm. Ablauf: Flussdiagramm.'],
     loesung: (p) => p.w.map((wi, i) => `${abc[i]}) <b>${WERKZEUG[wi].name}</b>`),
   }),
@@ -408,7 +408,7 @@ const LISTE: Task[] = [
     asks: (p) => {
       const g = p.rows.reduce((a, x) => a + x.n, 0);
       return [{ k: `a) ${p.rows[0].k}`, unit: '%', v: R.anteil(p.rows[0].n, g), d: 1 }, { k: `b) ${p.rows[0].k} + ${p.rows[1].k}`, unit: '%', v: R.anteil(p.rows[0].n + p.rows[1].n, g), d: 1 },
-        W('c) Zuerst', p.o[0], `${p.rows[0].k} und ${p.rows[1].k} beheben`, [[`${p.rows[4].k} und ${p.rows[5].k} beheben`, 'Das sind die seltensten Fehler. Ihr Beheben bringt wenig.'], [`${p.rows[2].k} und ${p.rows[3].k} beheben`, 'Diese sind mittel. Die zwei grössten Balken bringen mehr.'], ['alle sechs gleichzeitig beheben', 'Pareto heisst: die wenigen wichtigen Fehler zuerst.']])];
+        W('c) Zuerst', p.o[0], `${p.rows[0].k} und ${p.rows[1].k} beheben`, [[`${p.rows[4].k} und ${p.rows[5].k} beheben`, 'Das sind die seltensten Fehler. Ihr Beheben bringt wenig.'], [`${p.rows[2].k} und ${p.rows[3].k} beheben`, 'Diese sind mittel. Die zwei grössten Balken bringen mehr.'], ['alle zugleich beheben', 'Pareto heisst: die wenigen wichtigen Fehler zuerst.']])];
     },
     fehler: (p) => {
       const g = p.rows.reduce((a, x) => a + x.n, 0);
@@ -643,8 +643,8 @@ const LISTE: Task[] = [
     draw: (p) => B.regelkarte({ werte: p.w, namen: 'buchstaben' }),
     text: (p) => `Die Mittelwertkarte (x̄-Spur) hat drei Arten Linien: A (breite Volllinie), B (Strich-Punkt) und C (gestrichelt).<br>d) ${KARTE[p.k].fall} Welche Karte nimmst du?`,
     asks: (p) => [
-      W('a) Linie A ist die', p.o[0], 'obere Eingriffsgrenze OEG', [['obere Warngrenze OWG', 'Die Warngrenze ist gestrichelt (C).'], ['oberer Grenzwert OGW', 'Der Grenzwert ist die Toleranzgrenze, nicht die Regelgrenze.'], ['Mittellinie M', 'Die Mittellinie ist strichpunktiert (B).']]),
-      W('b) Linie C ist die', p.o[1], 'obere Warngrenze OWG', [['obere Eingriffsgrenze OEG', 'Die Eingriffsgrenze ist eine breite Volllinie (A).'], ['oberer Grenzwert OGW', 'Der Grenzwert ist die Toleranzgrenze.'], ['Mittellinie M', 'Die Mittellinie ist strichpunktiert (B).']]),
+      W('a) Linie A ist die', p.o[0], 'obere Eingriffsgrenze OEG', [['obere Warngrenze OWG', 'Die Warngrenze ist gestrichelt (C).'], ['oberer Grenzwert OGW', 'Der Grenzwert ist die Toleranzgrenze, nicht die Regelgrenze.'], ['Mittellinie M (Mittenmass)', 'Die Mittellinie ist strichpunktiert (B).']]),
+      W('b) Linie C ist die', p.o[1], 'obere Warngrenze OWG', [['obere Eingriffsgrenze OEG', 'Die Eingriffsgrenze ist eine breite Volllinie (A).'], ['oberer Grenzwert OGW', 'Der Grenzwert ist die Toleranzgrenze.'], ['Mittellinie M (Mittenmass)', 'Die Mittellinie ist strichpunktiert (B).']]),
       W('c) Bei ungestörter Fertigung liegen innerhalb der Eingriffsgrenzen etwa', p.o[2], '99 % der Werte', [['95 % der Werte', '95 % gilt für die Warngrenzen.'], ['68 % der Werte', '68 % liegen innerhalb ± s.'], ['100 % der Werte', 'Auch im ungestörten Prozess liegt etwa 1 % draussen.']]),
       W('d) Karte', p.o[3], KARTE[p.k].name, KARTE.filter((_, i) => i !== p.k).map((x): X => [x.name, `Die ${x.name} passt zu: ${x.fall}`])),
     ],
