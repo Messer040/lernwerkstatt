@@ -47,8 +47,8 @@ export function massS(s: S, y1: number, y2: number, x: number, t: string, xa1: n
 
 /** Nummer im Kreis (blau), z. B. für «Welches Mass ist falsch?» */
 function nummer(s: S, x: number, y: number, n: number | string) {
-  s.append(el('circle', { cx: x, cy: y, r: 13, fill: '#fff', stroke: C.L, 'stroke-width': 1.6 }));
-  txt(s, x, y + 6, String(n), { 'text-anchor': 'middle', 'font-size': 16, fill: C.L, 'font-weight': 600 });
+  s.append(el('circle', { cx: x, cy: y, r: 14, fill: '#fff', stroke: C.L, 'stroke-width': 1.6 }));
+  txt(s, x, y + 6.5, String(n), { 'text-anchor': 'middle', 'font-size': 18, fill: C.L, 'font-weight': 600 });
 }
 
 // ---------- Grundregeln: Fertigmass und Hilfsmass ----------
@@ -413,5 +413,318 @@ export function hebelKontur(R1: number, R2: number, L: number, loesung = false):
     s.append(el('circle', { cx: px, cy: py, r: 6, fill: C.V, stroke: '#fff', 'stroke-width': 1.5 }));
     txt(s, px + 8, py - 12, n as string, { 'font-size': 19, fill: C.V, 'font-weight': 700 });
   });
+  return s;
+}
+
+// =====================================================================
+// P18 Abgleich mit Normen-Auszug 2.5 und Tabellenbuch 3.5 (11.12.2026). Eigene Bilder.
+// =====================================================================
+
+/** ungefähre Breite einer Masszahl in Bildeinheiten */
+const breite = (t: string, fs = FS) => t.length * fs * 0.56;
+/** Bogensymbol (kleiner Halbbogen) vor einer Zahl, linke untere Ecke bei (x, y) */
+const bogenSym = (s: S, x: number, y: number) =>
+  s.append(el('path', { d: `M${x},${y} A7 7 0 0 1 ${x + 14},${y}`, fill: 'none', stroke: C.L, 'stroke-width': 1.6 }));
+/** Masslinie mit Masshilfslinien, ohne Zahl (für Zahlen mit Rahmen, Klammern, Symbolen) */
+function massWleer(s: S, x1: number, x2: number, y: number, y1: number, y2 = y1) {
+  const r = (ya: number) => (ya > y ? -1 : 1);
+  linie(s, x1, y1 - r(y1) * LUECKE, x1, y - r(y1) * UEBER);
+  linie(s, x2, y2 - r(y2) * LUECKE, x2, y - r(y2) * UEBER);
+  linie(s, x1, y, x2, y, DUENN, C.INK, pfeile(s));
+}
+function massSleer(s: S, y1: number, y2: number, x: number, xa1: number, xa2 = xa1) {
+  const r = (xa: number) => (xa > x ? -1 : 1);
+  linie(s, xa1 - r(xa1) * LUECKE, y1, x - r(xa1) * UEBER, y1);
+  linie(s, xa2 - r(xa2) * LUECKE, y2, x - r(xa2) * UEBER, y2);
+  linie(s, x, y1, x, y2, DUENN, C.INK, pfeile(s));
+}
+/** Pfeilspitze (gefüllt) bei (x, y), zeigt in Richtung dx (±1) */
+const spitze = (s: S, x: number, y: number, dx: number) =>
+  s.append(el('path', { d: `M${x - dx * 10},${y - 3} L${x},${y} L${x - dx * 10},${y + 3} Z`, fill: C.INK }));
+
+// ---------- Masslinienbegrenzung und Ursprung (NA 2.5.2.3/2.5.2.4, TB S. 77) ----------
+export function begrenzungen(): S {
+  const s = blatt(300, 'Masslinienbegrenzungen');
+  // 1 Masspfeil
+  notiz(s, 20, 28, 'Masspfeil', { 'font-size': 18 });
+  poly(s, [[60, 120], [280, 120], [280, 138], [60, 138]]);
+  massW(s, 60, 280, 84, '50', 120);
+  // 2 Schrägstrich
+  notiz(s, 340, 28, 'Schrägstrich', { 'font-size': 18 });
+  poly(s, [[360, 120], [440, 120], [440, 104], [462, 104], [462, 120], [600, 120], [600, 138], [360, 138]]);
+  linie(s, 440, 104 - LUECKE, 440, 78); linie(s, 462, 104 - LUECKE, 462, 78);
+  linie(s, 410, 84, 530, 84);
+  [440, 462].forEach((x) => linie(s, x - 6, 90, x + 6, 78, 1.6));
+  zahl(s, 505, 78, '3');
+  // 3 Punkt
+  notiz(s, 20, 178, 'Punkt', { 'font-size': 18 });
+  poly(s, [[60, 262], [280, 262], [280, 280], [60, 280]]);
+  [100, 124, 148].forEach((x) => linie(s, x, 262 - LUECKE, x, 226));
+  linie(s, 74, 232, 100, 232, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
+  linie(s, 100, 232, 148, 232);
+  linie(s, 176, 232, 148, 232, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
+  s.append(el('circle', { cx: 124, cy: 232, r: 3, fill: C.INK }));
+  zahl(s, 112, 225, '3'); zahl(s, 136, 225, '3');
+  // 4 Ursprung (laufende Bemassung)
+  notiz(s, 340, 178, 'Ursprung', { 'font-size': 18 });
+  poly(s, [[380, 262], [600, 262], [600, 280], [380, 280]]);
+  const y = 232;
+  linie(s, 380, 262 - LUECKE, 380, y + 6);
+  s.append(el('circle', { cx: 380, cy: y, r: 6, fill: '#fff', stroke: C.INK, 'stroke-width': DUENN }));
+  linie(s, 386, y, 580, y, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
+  [480, 580].forEach((x, i) => {
+    linie(s, x, 262 - LUECKE, x, y - UEBER);
+    if (!i) spitze(s, x, y, 1);
+    zahl(s, x + 6, y - 10, String(40 * (i + 1)), { 'text-anchor': 'start', transform: `rotate(-90 ${x + 6} ${y - 10})` });
+  });
+  zahl(s, 372, y - 10, '0', { 'text-anchor': 'end' });
+  return s;
+}
+
+// ---------- Masszahlen lesbar eintragen (NA 2.5.3.1, TB S. 77) ----------
+export function lesbarkeit(): S {
+  const s = blatt(300, 'Masszahlen eintragen');
+  poly(s, [[170, 100], [420, 100], [420, 114], [432, 114], [432, 100], [480, 100], [480, 210], [170, 210]]);
+  mitte(s, 320, 84, 320, 272);
+  // 1: senkrechtes Mass, von rechts lesbar, mit Punkt hinter der 66
+  massS(s, 100, 210, 126, '66.', 170);
+  nummer(s, 84, 155, 1);
+  // 2: kleiner Absatz, Pfeile von aussen, Zahl über der Verlängerung der Masslinie
+  linie(s, 420, 114 - LUECKE, 420, 54); linie(s, 432, 114 - LUECKE, 432, 54);
+  linie(s, 396, 60, 420, 60, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
+  linie(s, 420, 60, 432, 60);
+  linie(s, 500, 60, 432, 60, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
+  zahl(s, 478, 54, '3');
+  nummer(s, 530, 54, 2);
+  // 3: Mass mit Mittellinie: Zahl neben der Mittellinie
+  massWleer(s, 170, 480, 250, 210);
+  zahl(s, 266, 244, '120');
+  nummer(s, 520, 250, 3);
+  return s;
+}
+
+// ---------- Weitere Masssymbole: SR, Bogen, t=, Quadrat ----------
+export function symbole2(r: number, bogen: number, t: string, q: number): S {
+  const s = blatt(290, 'Masssymbole');
+  const rahmen = (x: number, y: number) =>
+    s.append(el('rect', { x: x + 6, y: y + 6, width: 308, height: 132, rx: 8, fill: '#fafbfc', stroke: '#d6d9dd' }));
+  rahmen(0, 0); rahmen(320, 0); rahmen(0, 144); rahmen(320, 144);
+  // A: Zapfen mit Kugelkuppe
+  s.append(el('path', { d: 'M40,62 L190,62 A44 44 0 0 1 190,122 L40,122 Z', fill: FUELL, stroke: C.INK, 'stroke-width': KANTE }));
+  mitte(s, 30, 92, 248, 92);
+  linie(s, 214, 70, 240, 42); linie(s, 240, 42, 300, 42);
+  zahl(s, 300, 36, `SR${r}`, { 'text-anchor': 'end' });
+  nummer(s, 30, 30, 1);
+  // B: gebogenes Teil mit Bogenmass
+  const cx = 480, cy = 138, ra = 78, ri = 54, h = (50 * Math.PI) / 180;
+  const P = (rr: number, a: number) => [cx + rr * Math.sin(a), cy - rr * Math.cos(a)];
+  const [ax1, ay1] = P(ra, -h), [ax2, ay2] = P(ra, h), [ix1, iy1] = P(ri, -h), [ix2, iy2] = P(ri, h);
+  s.append(el('path', { d: `M${ax1},${ay1} A${ra} ${ra} 0 0 1 ${ax2},${ay2} L${ix2},${iy2} A${ri} ${ri} 0 0 0 ${ix1},${iy1} Z`, fill: FUELL, stroke: C.INK, 'stroke-width': KANTE }));
+  const rm = 100;
+  [ax1, ax2].forEach((x, i) => {
+    const ay = i ? ay2 : ay1;
+    const ym = cy - Math.sqrt(rm * rm - (x - cx) ** 2);
+    linie(s, x, ay - LUECKE, x, ym - UEBER);
+  });
+  const xm1 = ax1, ym1 = cy - Math.sqrt(rm * rm - (ax1 - cx) ** 2), xm2 = ax2;
+  s.append(el('path', { d: `M${xm1},${ym1} A${rm} ${rm} 0 0 1 ${xm2},${ym1}`, fill: 'none', stroke: C.INK, 'stroke-width': DUENN, ...pfeile(s) }));
+  bogenSym(s, cx - 24, 28);
+  zahl(s, cx - 6, 30, String(bogen), { 'text-anchor': 'start' });
+  nummer(s, 350, 30, 2);
+  // C: Blechteil, nur eine Ansicht, Dicke mit t=
+  poly(s, [[50, 180], [250, 180], [250, 262], [50, 262]], '#f4f6f9');
+  kreis(s, 100, 221, 14, 2);
+  mitte(s, 78, 221, 122, 221); mitte(s, 100, 199, 100, 243);
+  zahl(s, 200, 228, `t=${t}`);
+  nummer(s, 30, 174, 3);
+  // D: Vierkant, nur eine Seite bemasst
+  poly(s, [[450, 176], [530, 176], [530, 256], [450, 256]]);
+  linie(s, 450, 176, 530, 256); linie(s, 530, 176, 450, 256);
+  massSleer(s, 176, 256, 412, 450);
+  zahl(s, 404, 216, `□${q}`, { transform: 'rotate(-90 404 216)' });
+  nummer(s, 350, 174, 4);
+  return s;
+}
+
+// ---------- Bogenmass und Sehne (NA 2.5.4.4) ----------
+/** Kreisausschnitt mit Winkel a (Grad). b, sTxt = Texte für Bogen und Sehne. */
+export function bogenSehne(R: number, a: number, bTxt: string, sTxt: string): S {
+  const cy = 244, cx = 320, r = 150, rm = 196, h = (a / 2) * (Math.PI / 180);
+  const s = blatt(300, 'Bogen und Sehne');
+  const P = (rr: number, w: number) => [cx + rr * Math.sin(w), cy - rr * Math.cos(w)];
+  const [x1, y1] = P(r, -h), [x2, y2] = P(r, h);
+  s.append(el('path', { d: `M${cx},${cy} L${x1},${y1} A${r} ${r} 0 0 1 ${x2},${y2} Z`, fill: FUELL, stroke: C.INK, 'stroke-width': KANTE, 'stroke-linejoin': 'round' }));
+  // Bogenmass: Masshilfslinien bis 90° parallel zur Winkelhalbierenden, sonst zum Mittelpunkt
+  let m1: number[], m2: number[];
+  if (a <= 90) {
+    const yy = cy - Math.sqrt(rm * rm - (x1 - cx) ** 2);
+    linie(s, x1, y1 - LUECKE, x1, yy - UEBER); linie(s, x2, y2 - LUECKE, x2, yy - UEBER);
+    m1 = [x1, yy]; m2 = [x2, yy];
+  } else {
+    const [e1x, e1y] = P(rm + UEBER, -h), [e2x, e2y] = P(rm + UEBER, h), [l1x, l1y] = P(r + LUECKE, -h), [l2x, l2y] = P(r + LUECKE, h);
+    linie(s, l1x, l1y, e1x, e1y); linie(s, l2x, l2y, e2x, e2y);
+    m1 = P(rm, -h); m2 = P(rm, h);
+  }
+  s.append(el('path', { d: `M${m1[0]},${m1[1]} A${rm} ${rm} 0 0 1 ${m2[0]},${m2[1]}`, fill: 'none', stroke: C.INK, 'stroke-width': DUENN, ...pfeile(s) }));
+  const wb = breite(bTxt);
+  bogenSym(s, cx - wb / 2 - 10, cy - rm - 12);
+  zahl(s, cx - wb / 2 + 8, cy - rm - 8, bTxt, { 'text-anchor': 'start' });
+  // Sehne: unterhalb, Masshilfslinien senkrecht zur Sehne
+  const ys = cy + 34;
+  linie(s, x1, y1 + LUECKE, x1, ys + UEBER); linie(s, x2, y2 + LUECKE, x2, ys + UEBER);
+  linie(s, x1, ys, x2, ys, DUENN, C.INK, pfeile(s));
+  zahl(s, cx, ys - 6, sTxt);
+  // Winkel und Radius
+  s.append(el('path', { d: `M${P(36, -h).join(',')} A36 36 0 0 1 ${P(36, h).join(',')}`, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.2 }));
+  txt(s, cx, cy - 46, `${a}°`, { 'text-anchor': 'middle', 'font-size': 18, fill: C.INK });
+  if (a > 90) {
+    const [mx, my] = P(r * 0.62, -h);
+    txt(s, mx - 12, my + 22, `R${R}`, { 'text-anchor': 'end', 'font-size': 18, fill: C.L });
+  } else {
+    // zwischen Masshilfslinie der Sehne und Kante des Ausschnitts
+    const kx = cx - 36 * Math.tan(h);
+    txt(s, (x1 + kx) / 2, cy - 30, `R${R}`, { 'text-anchor': 'middle', 'font-size': 18, fill: C.L });
+  }
+  return s;
+}
+
+// ---------- Funktionsmass, Nichtfunktionsmass, Hilfsmass (NA 2.5.1.4) ----------
+export function bolzenMasse(a: number, b: number, c: number, d: number, tb: string, L: string): S {
+  const s = blatt(250, 'Bolzen mit Sicherungsring');
+  poly(s, [[60, 110], [110, 110], [110, 132], [470, 132], [470, 138], [480, 138], [480, 132], [574, 132], [580, 138], [580, 182], [574, 188], [480, 188], [480, 182], [470, 182], [470, 188], [110, 188], [110, 210], [60, 210]]);
+  mitte(s, 46, 160, 596, 160);
+  massW(s, 60, 110, 84, String(a), 110, 110);
+  massW(s, 110, 470, 84, `${b} ${tb}`, 110, 132);
+  massW(s, 480, 580, 84, String(c), 132, 138);
+  massW(s, 60, 580, 40, L, 110, 132);
+  massSleer(s, 132, 188, 616, 574);
+  zahl(s, 608, 160, `⌀${d} f7`, { transform: 'rotate(-90 608 160)' });
+  nummer(s, 30, 84, 1);
+  nummer(s, 290 - breite(`${b} ${tb}`) / 2 - 18, 70, 2);
+  nummer(s, 530 - breite(String(c)) / 2 - 18, 70, 3);
+  nummer(s, 320 - breite(L) / 2 - 18, 26, 4);
+  nummer(s, 616, 112, 5);
+  notiz(s, 60, 238, 'Bund und Sicherungsring halten zwei Laschen', { 'font-size': 18 });
+  return s;
+}
+
+// ---------- Besondere Masse: Klammern, Rahmen, unterstrichen (TB S. 82) ----------
+export type Sonder = 'roh' | 'hilf' | 'ted' | 'pruef' | 'unter';
+/** Zahl mit Kennzeichnung bei (x, y) = Grundlinie Mitte */
+function sonderZahl(s: S, x: number, y: number, v: number, k: Sonder, rot = false) {
+  const g = el('g', rot ? { transform: `rotate(-90 ${x} ${y})` } : {});
+  s.append(g);
+  const t = k === 'roh' ? `[${v}]` : k === 'hilf' ? `(${v})` : String(v);
+  const w = breite(t);
+  const box = (rx: number) => g.append(el('rect', { x: x - w / 2 - 6, y: y - 19, width: w + 12, height: 25, rx, fill: '#fff', stroke: C.L, 'stroke-width': 1.4 }));
+  if (k === 'ted') box(0);
+  if (k === 'pruef') box(12.5);
+  txt(g as unknown as S, x, y, t, { 'text-anchor': 'middle', 'font-size': FS, fill: C.L });
+  if (k === 'unter') g.append(el('line', { x1: x - w / 2, y1: y + 4, x2: x + w / 2, y2: y + 4, stroke: C.L, 'stroke-width': 1.4 }));
+}
+export const SONDER_W = [160, 60, 40, 45, 100];
+export function besondereMasse(k: Sonder[]): S {
+  const s = blatt(320, 'Besondere Masse');
+  poly(s, [[110, 90], [380, 90], [380, 130], [530, 130], [530, 200], [110, 200]]);
+  kreis(s, 220, 150, 16); mitte(s, 196, 150, 244, 150); mitte(s, 220, 126, 220, 224);
+  const W = SONDER_W;
+  massWleer(s, 110, 530, 42, 90, 130); sonderZahl(s, 320, 34, W[0], k[0]);
+  massSleer(s, 90, 200, 70, 110); sonderZahl(s, 62, 145, W[1], k[1], true);
+  massSleer(s, 130, 200, 572, 530); sonderZahl(s, 564, 165, W[2], k[2], true);
+  massWleer(s, 110, 220, 244, 200, 228); sonderZahl(s, 165, 236, W[3], k[3]);
+  massWleer(s, 110, 380, 290, 200, 130); sonderZahl(s, 300, 282, W[4], k[4]);
+  nummer(s, 320 - 52, 28, 1);
+  nummer(s, 30, 145, 2);
+  nummer(s, 610, 165, 3);
+  nummer(s, 165 + 46, 230, 4);
+  nummer(s, 300 + 52, 276, 5);
+  return s;
+}
+
+// ---------- Polarkoordinaten (TB S. 83) ----------
+export function polar(r: number, phi: number, loes?: [string, string]): S {
+  const s = blatt(300, 'Polarkoordinaten');
+  const cx = 190, cy = 156, R = 124, k = 1.75;
+  kreis(s, cx, cy, R, KANTE, FUELL);
+  mitte(s, cx - R - 16, cy, cx + R + 16, cy); mitte(s, cx, cy - R - 16, cx, cy + R + 16);
+  notiz(s, cx + R + 16, cy + 6, 'X', { fill: C.INK, 'font-size': 18 });
+  notiz(s, cx + 10, cy - R + 4, 'Y', { fill: C.INK, 'font-size': 18 });
+  const w = (phi * Math.PI) / 180, px = cx + r * k * Math.cos(w), py = cy - r * k * Math.sin(w);
+  linie(s, cx, cy, px, py, 1.2, C.L, { 'stroke-dasharray': '6 4' });
+  s.append(el('path', { d: `M${cx + 34},${cy} A34 34 0 ${phi > 180 ? 1 : 0} 0 ${cx + 34 * Math.cos(w)},${cy - 34 * Math.sin(w)}`, fill: 'none', stroke: C.M, 'stroke-width': 1.6 }));
+  kreis(s, px, py, 11, 2);
+  s.append(el('circle', { cx, cy, r: 7, fill: '#fff', stroke: C.INK, 'stroke-width': DUENN }));
+  linie(s, cx - 7, cy, cx + 7, cy); linie(s, cx, cy - 7, cx, cy + 7);
+  txt(s, px + (Math.cos(w) >= 0 ? 16 : -28), py + (Math.sin(w) >= 0 ? -12 : 24), '1', { 'font-size': 18, fill: C.L, 'font-weight': 600 });
+  // Tabelle
+  const tx = 360, ty = 40;
+  const kopf = loes ? ['Pos.', 'r', 'φ', 'X', 'Y'] : ['Pos.', 'r', 'φ'];
+  const zeile = loes ? ['1', String(r), `${phi}°`, loes[0], loes[1]] : ['1', String(r), `${phi}°`];
+  const cw = loes ? 54 : 80;
+  [kopf, zeile].forEach((z, ri) => z.forEach((t, c) => {
+    s.append(el('rect', { x: tx + c * cw, y: ty + ri * 28, width: cw, height: 28, fill: ri ? '#fff' : '#eef2f7', stroke: C.INK, 'stroke-width': 1 }));
+    txt(s, tx + c * cw + cw / 2, ty + ri * 28 + 20, t, { 'text-anchor': 'middle', 'font-size': 18, fill: ri && c ? C.L : C.INK });
+  }));
+  notiz(s, tx, ty + 86, 'φ ab der X-Achse,', { 'font-size': 18 });
+  notiz(s, tx, ty + 110, 'gegen den Uhrzeigersinn', { 'font-size': 18 });
+  return s;
+}
+
+// ---------- Vereinfachte Darstellung von Löchern (TB S. 84) ----------
+export function lochVereinfacht(): S {
+  const s = blatt(320, 'Vereinfachte Lochangaben');
+  notiz(s, 30, 104, 'Draufsicht', { 'font-size': 18 });
+  poly(s, [[30, 112], [290, 112], [290, 270], [30, 270]]);
+  const kreuz = (x: number, y: number) => { linie(s, x - 12, y, x + 12, y, KANTE); linie(s, x, y - 12, x, y + 12, KANTE); };
+  kreuz(90, 170); kreuz(220, 230);
+  // Hinweislinie A mit zwei Zeilen
+  linie(s, 90, 170, 150, 80); linie(s, 150, 80, 250, 80);
+  txt(s, 156, 50, '⌀11 × 6', { 'font-size': 18, fill: C.L });
+  txt(s, 156, 74, '⌀6,6', { 'font-size': 18, fill: C.L });
+  nummer(s, 270, 62, 1);
+  // Hinweislinie B
+  linie(s, 220, 230, 300, 302); linie(s, 300, 302, 390, 302);
+  txt(s, 306, 296, '⌀10H7', { 'font-size': 18, fill: C.L });
+  nummer(s, 410, 296, 2);
+  // Schnitt mit achsparallelem Loch
+  notiz(s, 380, 104, 'Schnitt', { 'font-size': 18 });
+  s.append(el('rect', { x: 380, y: 130, width: 230, height: 70, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': KANTE }));
+  mitte(s, 495, 112, 495, 218);
+  nummer(s, 530, 236, 3);
+  return s;
+}
+
+// ---------- Hinweislinien, begrenzter Bereich (TB S. 78, NA 2.5.5.1) ----------
+export function hinweisBereich(a: number, l: number): S {
+  const s = blatt(290, 'Hinweislinien und Bereich');
+  poly(s, [[80, 120], [470, 120], [470, 200], [80, 200]]);
+  mitte(s, 64, 160, 486, 160);
+  // breite Strichpunktlinie oben
+  linie(s, 260, 110, 400, 110, KANTE, C.INK, { 'stroke-dasharray': '22 5 3 5' });
+  massW(s, 80, 260, 64, String(a), 120, 110);
+  massW(s, 260, 400, 64, String(l), 110, 110);
+  nummer(s, 430, 96, 4);
+  // 1: Pfeil auf Körperkante (rechte Stirnkante)
+  linie(s, 540, 250, 470, 186, DUENN, C.INK, { 'marker-end': ref(s, 'D') });
+  linie(s, 540, 250, 580, 250);
+  nummer(s, 596, 250, 1);
+  // 2: Punkt in der Fläche
+  s.append(el('circle', { cx: 180, cy: 182, r: 3.5, fill: C.INK }));
+  linie(s, 180, 182, 140, 250); linie(s, 140, 250, 100, 250);
+  nummer(s, 84, 250, 2);
+  // 3: endet auf einer Linie (Mittellinie), ohne Zeichen
+  linie(s, 380, 160, 410, 250); linie(s, 410, 250, 450, 250);
+  nummer(s, 466, 250, 3);
+  return s;
+}
+
+// ---------- Geschlossene Masskette (TB S. 78) ----------
+export function kette(a: number, b: number, c: string, L: string): S {
+  const s = blatt(240, 'Masskette');
+  poly(s, [[80, 100], [220, 100], [220, 130], [380, 130], [380, 150], [560, 150], [560, 210], [80, 210]]);
+  massW(s, 80, 220, 76, String(a), 100, 100);
+  massW(s, 220, 380, 76, String(b), 100, 130);
+  massW(s, 380, 560, 76, c, 130, 150);
+  massW(s, 80, 560, 36, L, 100, 150);
   return s;
 }

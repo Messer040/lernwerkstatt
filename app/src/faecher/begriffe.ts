@@ -337,6 +337,10 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Koordinatenbemassung', 'Lage von Punkten als x/y-Werte ab einem Nullpunkt, oft als Tabelle.'),
     b('Formsymbol', 'Zeichen vor der Masszahl, z. B. ⌀ Durchmesser, R Radius, □ Quadrat.'),
     b('Hilfsmass', 'Mass in Klammern, nur zur Information, nicht toleriert.'),
+    b('Laufende Bemassung', 'Vereinfachte Parallelbemassung: eine Masslinie ab dem Ursprung (kleiner Kreis). Im Tabellenbuch «steigende Bemassung».'),
+    b('Funktionsmass', 'Mass, das für die Funktion wichtig ist (F). Immer eintragen, direkt toleriert.'),
+    b('Rohmass', 'Mass vor der Bearbeitung, z. B. Gussteil. In eckigen Klammern [ ].'),
+    b('Prüfmass', 'Mass, das der Besteller besonders prüft. In einem Rahmen mit runden Enden.'),
   ],
   passungen: [
     b('Nennmass', 'Mass ohne Abmasse, auf das sich die Abmasse beziehen.'),

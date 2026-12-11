@@ -24,7 +24,7 @@ const b1 = task<O & { a: number; b: number }>({
   asks: (p) => [
     wahl(`a) Was bedeutet die Klammer bei (${p.a + p.b})?`, p.o[0], 'Hilfsmass, nur zur Information', [
       ['Prüfmass, muss gemessen werden', 'Ein Prüfmass steht in einem Rahmen mit runden Enden, nicht in Klammern.'],
-      ['Rohmass vor der Bearbeitung', 'Rohmasse stehen nicht in der Fertigungszeichnung. Die Klammer heisst: nur zur Information.'],
+      ['Rohmass vor der Bearbeitung', 'Rohmasse stehen in eckigen Klammern [ ]. Runde Klammern heissen: nur zur Information.'],
       ['wichtiges Mass, eng toleriert', 'Ein Hilfsmass ist das Gegenteil: nicht toleriert und nicht verbindlich.'],
     ]),
     wahl('b) Welche Masse zeigt eine Fertigungszeichnung?', p.o[1], 'die Masse des fertigen Teils', [
@@ -175,16 +175,16 @@ const b4 = task<O & { gp: number; m1: number; m2: number }>({
 // Karte «arten»: Bemassungsarten und Bemassungssysteme
 // =====================================================================
 
-const ARTNAME: Record<B.Art, string> = { reihe: 'Reihenbemassung', parallel: 'Parallelbemassung', steigend: 'steigende Bemassung', koord: 'Koordinatenbemassung' };
+const ARTNAME: Record<B.Art, string> = { reihe: 'Kettenbemassung', parallel: 'Parallelbemassung', steigend: 'laufende Bemassung', koord: 'Koordinatenbemassung' };
 const ARTWHY: Record<B.Art, string> = {
-  reihe: 'Bei der Reihenbemassung hängen die Masse aneinander, von Bohrung zu Bohrung.',
+  reihe: 'Bei der Kettenbemassung (Reihenmasse) hängen die Masse aneinander, von Bohrung zu Bohrung.',
   parallel: 'Bei der Parallelbemassung starten alle Masslinien an derselben Kante, übereinander.',
-  steigend: 'Die steigende Bemassung hat nur eine Masslinie mit Kreis am Nullpunkt.',
+  steigend: 'Die laufende Bemassung (Stufenbemassung, im Tabellenbuch «steigende Bemassung») hat nur eine Masslinie mit Kreis am Ursprung.',
   koord: 'Bei der Koordinatenbemassung stehen die Werte in einer Tabelle.',
 };
 
 const b5 = task<O & { art: B.Art; xs: number[] }>({
-  id: 'bm5', karte: 'arten', stufe: 1, familie: 'bild', title: 'Reihe, parallel, steigend, Koordinaten',
+  id: 'bm5', karte: 'arten', stufe: 1, familie: 'bild', title: 'Kette, parallel, laufend, Koordinaten',
   gen: () => {
     const a = zufall(15, 25), b = a + zufall(25, 35), c = b + zufall(25, 35);
     return { o: reihen(), art: pick(['reihe', 'parallel', 'steigend', 'koord'] as B.Art[]), xs: [a, b, c] };
@@ -194,14 +194,14 @@ const b5 = task<O & { art: B.Art; xs: number[] }>({
   asks: (p) => [
     wahl('a) Welche Bemassungsart zeigt das Bild?', p.o[0], ARTNAME[p.art],
       (Object.keys(ARTNAME) as B.Art[]).filter((a) => a !== p.art).map((a) => [ARTNAME[a], ARTWHY[p.art]] as [string, string])),
-    wahl('b) Was ist der Nachteil der Reihenbemassung?', p.o[1], 'Die Toleranzen summieren sich.', [
-      ['Sie braucht sehr viel Platz.', 'Die Reihe braucht wenig Platz, alles liegt auf einer Linie.'],
+    wahl('b) Was ist der Nachteil der Kettenbemassung?', p.o[1], 'Die Toleranzen summieren sich.', [
+      ['Sie braucht sehr viel Platz.', 'Die Kette braucht wenig Platz, alles liegt auf einer Linie.'],
       ['Sie ist nicht normgerecht.', 'Sie ist normgerecht. Man nimmt sie, wenn die Summe nicht stört.'],
       ['Man kann sie nicht messen.', 'Jedes einzelne Mass kann man messen.'],
     ]),
     wahl('c) Wann wählt man die Parallelbemassung?', p.o[2], 'wenn alle Masse eine Bezugskante haben', [
       ['wenn die Abstände gleich gross sind', 'Für gleiche Abstände gibt es das Teilungsmass.'],
-      ['wenn sehr wenig Platz vorhanden ist', 'Bei wenig Platz ist die steigende Bemassung besser.'],
+      ['wenn sehr wenig Platz vorhanden ist', 'Bei wenig Platz ist die laufende Bemassung besser.'],
       ['wenn die Bohrungen kreisförmig liegen', 'Für Lochkreise nimmt man Teilkreis und Winkel.'],
     ]),
     wahl('d) Für welche Fertigung ist die Koordinatenbemassung besonders praktisch?', p.o[3], 'CNC-Bearbeitung von Lochbildern', [
@@ -209,16 +209,22 @@ const b5 = task<O & { art: B.Art; xs: number[] }>({
       ['Schweissen von Rahmen', 'Schweissrahmen bemasst man nach Funktion. Koordinatentabellen sind für Lochbilder gedacht.'],
       ['Abkanten von Blechteilen', 'Beim Abkanten zählen Biegelinien, keine Lochkoordinaten.'],
     ]),
+    wahl('e) Welche Masseintragung ist in der Praxis am häufigsten?', p.o[4], 'kombinierte Masseintragung', [
+      ['reine Kettenbemassung', 'Eine reine Kette summiert Toleranzen. Meist mischt man mehrere Arten.'],
+      ['reine Parallelbemassung', 'Reine Parallelbemassung braucht viel Platz. Meist mischt man mehrere Arten.'],
+      ['reine Koordinatenbemassung', 'Koordinaten nimmt man für Lochbilder. Meist mischt man mehrere Arten.'],
+    ]),
   ],
   tipps: () => [
     'Schau, wo jede Masslinie anfängt.',
-    'Aneinander: Reihe. Alle ab einer Kante übereinander: parallel. Eine Linie mit Nullpunkt-Kreis: steigend. Tabelle: Koordinaten.',
-    'Jede Reihe summiert Toleranzen. Mit einem Bezug (parallel, steigend, Koordinaten) passiert das nicht.',
+    'Aneinander: Kette. Alle ab einer Kante übereinander: parallel. Eine Linie mit Kreis am Ursprung: laufend. Tabelle: Koordinaten.',
+    'Jede Kette summiert Toleranzen. Mit einem Bezug (parallel, laufend, Koordinaten) passiert das nicht.',
   ],
   loesung: (p) => [
     `a) ${ARTNAME[p.art]}. ${ARTWHY[p.art]}`,
-    'b) Reihe: Die Toleranzen der Einzelmasse addieren sich. c) Parallel: alle Masse ab einer Bezugskante.',
+    'b) Kette: Die Toleranzen der Einzelmasse addieren sich. c) Parallel: alle Masse ab einer Bezugskante.',
     'd) Koordinaten: Die Werte lassen sich direkt ins CNC-Programm übernehmen.',
+    'e) Am häufigsten ist die kombinierte Masseintragung, z. B. parallel mit Kette oder laufend.',
   ],
 });
 
@@ -252,49 +258,49 @@ const b6 = task<O & { t: number; L: number }>({
 });
 
 const b7 = task<O & { n: number; t: number; a: number }>({
-  id: 'bm7', karte: 'arten', stufe: 2, familie: 'waswaere', title: 'Was wäre wenn: Reihe statt parallel',
+  id: 'bm7', karte: 'arten', stufe: 2, familie: 'waswaere', title: 'Was wäre wenn: Kette statt parallel',
   gen: () => ({ o: reihen(), n: pick([3, 4, 5, 6]), t: pick([0.05, 0.1, 0.2]), a: pick([20, 25, 30]) }),
   draw: (p) => B.bemassungsart('reihe', [p.a, 2 * p.a + 5, 3 * p.a + 10]),
   text: (p) => `Ein Flachstab hat ${p.n} Bohrungen hintereinander. Jedes Mass hat die Toleranz ±${fmt(p.t)} (Allgemeintoleranz). Das Bild zeigt nur den Anfang. Was passiert mit dem Abstand von der linken Kante zur letzten Bohrung?`,
   asks: (p) => [
-    { k: 'a) Grösste Abweichung bei Reihenbemassung: ±', unit: 'mm', v: p.n * p.t, tol: 0.001 },
+    { k: 'a) Grösste Abweichung bei Kettenbemassung: ±', unit: 'mm', v: p.n * p.t, tol: 0.001 },
     { k: 'b) Grösste Abweichung bei Parallelbemassung: ±', unit: 'mm', v: p.t, tol: 0.001 },
     wahl('c) Was schliesst du daraus?', p.o[2], 'Ein wichtiges Mass ab der Kante direkt eintragen.', [
       ['Die Allgemeintoleranz einfach halbieren.', 'Das hilft nur wenig und verteuert jedes Mass.'],
       ['Die Bohrungen grösser machen.', 'Grössere Bohrungen verstecken den Fehler, beheben ihn aber nicht.'],
-      ['Mehr Masse in die Reihe setzen.', 'Mehr Masse in der Reihe summieren noch mehr Toleranzen.'],
+      ['Mehr Masse in die Kette setzen.', 'Mehr Masse in der Kette summieren noch mehr Toleranzen.'],
     ]),
   ],
   fehler: (p) => [
-    { ask: 0, v: p.t, msg: 'Bei der Reihe addieren sich alle Toleranzen bis zur letzten Bohrung.' },
+    { ask: 0, v: p.t, msg: 'Bei der Kette addieren sich alle Toleranzen bis zur letzten Bohrung.' },
     { ask: 0, v: (p.n - 1) * p.t, msg: `Von der Kante bis zur letzten Bohrung sind es ${p.n} Masse, nicht ${p.n - 1}.` },
     { ask: 1, v: p.n * p.t, msg: 'Bei der Parallelbemassung gilt jedes Mass allein ab der Kante. Es addiert sich nichts.' },
   ],
   tipps: (p) => [
-    'Bei der Reihe hängt jede Bohrung an der vorherigen.',
-    `Von der Kante bis zur letzten Bohrung liegen ${p.n} Masse in der Reihe.`,
-    `Reihe: ${p.n} · ${fmt(p.t)}. Parallel: Das Mass zur letzten Bohrung hat nur seine eigene Toleranz.`,
+    'Bei der Kette hängt jede Bohrung an der vorherigen.',
+    `Von der Kante bis zur letzten Bohrung liegen ${p.n} Masse in der Kette.`,
+    `Kette: ${p.n} · ${fmt(p.t)}. Parallel: Das Mass zur letzten Bohrung hat nur seine eigene Toleranz.`,
   ],
   loesung: (p) => [
-    `a) Reihe: ${p.n} Masse × ±${fmt(p.t)} = ±${fmt(p.n * p.t)} mm im ungünstigsten Fall.`,
+    `a) Kette: ${p.n} Masse × ±${fmt(p.t)} = ±${fmt(p.n * p.t)} mm im ungünstigsten Fall.`,
     `b) Parallel: Das Mass zur letzten Bohrung steht direkt ab der Kante: ±${fmt(p.t)} mm.`,
     'c) Funktionswichtige Masse direkt ab dem Bezug eintragen.',
   ],
 });
 
 const b8 = task<O & { xs: number[] }>({
-  id: 'bm8', karte: 'arten', stufe: 2, familie: 'umgekehrt', title: 'Umgekehrt: von steigend zu Einzelmassen',
+  id: 'bm8', karte: 'arten', stufe: 2, familie: 'umgekehrt', title: 'Umgekehrt: von laufend zu Einzelmassen',
   gen: () => {
     const a = zufall(12, 22), b = a + zufall(22, 34), c = b + zufall(22, 34);
     return { o: reihen(), xs: [a, b, c] };
   },
   draw: (p) => B.bemassungsart('steigend', p.xs),
-  text: (p) => `Der Flachstab ist steigend bemasst: ${p.xs.join(', ')}. Die Werkstatt will die Abstände von Bohrung zu Bohrung wissen.`,
+  text: (p) => `Der Flachstab ist laufend bemasst (Tabellenbuch: steigende Bemassung): ${p.xs.join(', ')}. Die Werkstatt will die Abstände von Bohrung zu Bohrung wissen.`,
   asks: (p) => [
     { k: 'a) Abstand Bohrung 1 bis 2', unit: 'mm', v: p.xs[1] - p.xs[0], tol: 0.001 },
     { k: 'b) Abstand Bohrung 2 bis 3', unit: 'mm', v: p.xs[2] - p.xs[1], tol: 0.001 },
-    wahl('c) Woran erkennst du die steigende Bemassung?', p.o[2], 'Kreis am Nullpunkt, eine Masslinie', [
-      ['Klammer um jede Masszahl', 'Klammern bedeuten Hilfsmass. Damit hat die steigende Bemassung nichts zu tun.'],
+    wahl('c) Woran erkennst du die laufende Bemassung?', p.o[2], 'Kreis am Nullpunkt, eine Masslinie', [
+      ['Klammer um jede Masszahl', 'Klammern bedeuten Hilfsmass. Damit hat die laufende Bemassung nichts zu tun.'],
       ['Tabelle mit X- und Y-Werten', 'Das ist die Koordinatenbemassung.'],
       ['Masslinien übereinander gestuft', 'Das ist die Parallelbemassung.'],
     ]),
@@ -304,7 +310,7 @@ const b8 = task<O & { xs: number[] }>({
     { ask: 1, v: p.xs[2], msg: `${p.xs[2]} ist der Abstand ab dem Nullpunkt. Zieh ${p.xs[1]} ab.` },
   ],
   tipps: () => [
-    'Bei der steigenden Bemassung gilt jede Zahl ab dem Nullpunkt (Kreis).',
+    'Bei der laufenden Bemassung gilt jede Zahl ab dem Ursprung (Kreis).',
     'Der Abstand zweier Bohrungen ist die Differenz ihrer Zahlen.',
     'Grössere Zahl minus kleinere Zahl.',
   ],
@@ -760,4 +766,464 @@ const b21 = task<{ R1: number; R2: number; L: number }>({
   },
 });
 
-export const AUFGABEN: Task[] = [b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b17, b18, b19, b21, b15, b16, b20] as Task[];
+// =====================================================================
+// P18 Abgleich mit Normen-Auszug (2.5 Masseintragung) und Tabellenbuch (3.5 Masseintragung), 11.12.2026
+// =====================================================================
+
+const ordn = (n: number) => [...Array(n)].map(() => mische(5));
+/** Auswahl aus einer festen Liste: richtig = Index r, Falsche = die übrigen, jede mit derselben Begründung. */
+const ausListe = (k: string, o: number[], liste: string[], r: number, why: string) =>
+  wahl(k, o, liste[r], liste.filter((_, i) => i !== r).map((t) => [t, why] as [string, string]));
+
+const b22 = task<O & { h: number }>({
+  id: 'bm22', karte: 'grundregeln', stufe: 1, familie: 'rechnen', title: 'Masspfeil, Punkt und Ursprung: Grösse aus h',
+  src: 'Normen-Auszug 2.5.2.3/2.5.2.4, Tabellenbuch S. 77',
+  gen: () => ({ o: reihen(), h: pick([2.5, 3.5, 5]) }),
+  draw: () => B.begrenzungen(),
+  text: (p) => `Die Masszahlen haben die Schrifthöhe h = ${fmt(p.h)} mm. Mass- und Masshilfslinien sind schmale Linien mit d = ${fmt(p.h / 10)} mm. Wie gross zeichnest du die Masslinienbegrenzungen?`,
+  asks: (p) => [
+    { k: 'a) Länge des Masspfeils', unit: 'mm', v: p.h, tol: 0.001, d: 2 },
+    { k: 'b) Durchmesser des Punkts', unit: 'mm', v: 0.5 * p.h, tol: 0.001, d: 2 },
+    { k: 'c) Durchmesser des Ursprungskreises', unit: 'mm', v: 0.8 * p.h, tol: 0.001, d: 2 },
+    { k: 'd) Überstand der Masshilfslinie (ca.)', unit: 'mm', v: 8 * (p.h / 10), tol: 0.001, d: 2 },
+    wahl('e) Wie gross ist der Pfeilwinkel (Öffnung der ganzen Spitze)?', p.o[4], '30°', [
+      ['15°', '15° ist der Schenkelwinkel im Tabellenbuch: jede Seite 15° zur Masslinie. Die ganze Spitze hat 30°.'],
+      ['45°', 'So stumpfe Pfeile sind nicht normgerecht. Der Pfeilwinkel ist 30°.'],
+      ['60°', 'So stumpfe Pfeile sind nicht normgerecht. Der Pfeilwinkel ist 30°.'],
+    ]),
+  ],
+  fehler: (p) => [
+    { ask: 1, v: p.h, msg: 'Das ist die Länge von Pfeil und Schrägstrich. Der Punkt ist halb so gross: 0,5 · h.' },
+    { ask: 2, v: 0.5 * p.h, msg: 'Das ist der Punkt. Der Ursprungskreis ist grösser: 0,8 · h.' },
+    { ask: 3, v: 8 * p.h, msg: 'Der Überstand richtet sich nach der Linienbreite d, nicht nach der Schrifthöhe h.' },
+  ],
+  tipps: (p) => [
+    'Alles richtet sich nach der Schrifthöhe h der Masszahl. Nur der Überstand richtet sich nach der Linienbreite.',
+    'Pfeil und Schrägstrich: Länge h. Punkt: 0,5 · h. Ursprungskreis: 0,8 · h.',
+    `Überstand der Masshilfslinie: etwa 8 · d = 8 · ${fmt(p.h / 10)} mm.`,
+  ],
+  loesung: (p) => [
+    'l<sub>Pfeil</sub> = h',
+    `a) Pfeil (und Schrägstrich): ${fmt(p.h)} mm. b) Punkt: 0,5 · ${fmt(p.h)} = ${fmt(0.5 * p.h, 2)} mm.`,
+    `c) Ursprungskreis: 0,8 · ${fmt(p.h)} = ${fmt(0.8 * p.h, 2)} mm. d) Überstand: 8 · ${fmt(p.h / 10)} = ${fmt(0.8 * p.h, 2)} mm.`,
+    'e) Pfeilwinkel 30° (Tabellenbuch: Schenkelwinkel 15° je Seite). Das Tabellenbuch nennt die Pfeillänge auch als 10 × Masslinienbreite: bei d = h : 10 ist das wieder h.',
+  ],
+});
+
+const b23 = task<O>({
+  id: 'bm23', karte: 'grundregeln', stufe: 1, familie: 'bild', title: 'Masszahlen richtig eintragen',
+  src: 'Normen-Auszug 2.5.3.1, Tabellenbuch S. 77',
+  gen: () => ({ o: reihen() }),
+  draw: () => B.lesbarkeit(),
+  text: () => 'Die Platte hat drei nummerierte Masse. Prüfe, wie die Masszahlen eingetragen sind.',
+  asks: (p) => [
+    wahl('a) Nr. 1 steht senkrecht. Von welcher Seite liest man sie?', p.o[0], 'von rechts', [
+      ['von links', 'Masszahlen müssen von unten oder von rechts lesbar sein.'],
+      ['von oben', 'Masszahlen müssen von unten oder von rechts lesbar sein.'],
+      ['von hinten', 'Masszahlen müssen von unten oder von rechts lesbar sein.'],
+    ]),
+    wahl('b) Warum steht hinter der 66 ein Punkt?', p.o[1], 'damit man sie nicht als 99 liest', [
+      ['damit man sie als Hilfsmass liest', 'Ein Hilfsmass steht in runden Klammern.'],
+      ['damit man sie als Prüfmass liest', 'Ein Prüfmass steht in einem Rahmen mit runden Enden.'],
+      ['damit man sie als Rundung liest', 'Der Punkt sagt nichts über die Form. Er verhindert die Verwechslung 66/99.'],
+    ]),
+    wahl('c) Bei Nr. 2 ist wenig Platz. Wo steht die Masszahl?', p.o[2], 'über der verlängerten Masslinie', [
+      ['unter der verlängerten Masslinie', 'Die Zahl steht immer über der Masslinie.'],
+      ['klein zwischen den Masshilfslinien', 'Die Schrift wird nie kleiner. Die Zahl wandert nach aussen.'],
+      ['im Werkstück neben dem Absatz', 'Im Werkstück stört die Zahl. Sie kommt über die Verlängerung oder an eine Hinweislinie.'],
+    ]),
+    wahl('d) Warum steht die 120 bei Nr. 3 nicht genau in der Mitte?', p.o[3], 'damit sie die Mittellinie nicht kreuzt', [
+      ['damit sie näher beim Ursprung steht', 'Ein Ursprung gibt es hier nicht. Die Mittellinie soll ganz bleiben.'],
+      ['weil das Mass nicht symmetrisch ist', 'Das Teil ist symmetrisch. Die Zahl weicht nur der Mittellinie aus.'],
+      ['weil sie links mehr Platz braucht', 'Platz hat es genug. Die Zahl darf nur nicht von einer Linie gekreuzt werden.'],
+    ]),
+    wahl('e) Welche Mindesthöhe haben Masszahlen nach Tabellenbuch?', p.o[4], '3,5 mm', [
+      ['2,5 mm', '2,5 mm ist zu klein für Masszahlen. Mindestens 3,5 mm.'],
+      ['5 mm', '5 mm ist erlaubt, aber nicht das Minimum. Mindestens 3,5 mm.'],
+      ['1,8 mm', '1,8 mm ist viel zu klein, nach dem Verkleinern nicht mehr lesbar.'],
+    ]),
+    wahl('f) Mehrere Masslinien liegen parallel. Wie setzt du die Zahlen?', p.o[5], 'versetzt untereinander', [
+      ['genau übereinander', 'Genau übereinander verwechselt man die Zahlen leicht.'],
+      ['alle an den linken Pfeil', 'Nicht alle an eine Stelle. Versetzt, damit man jede Zahl ihrer Linie zuordnet.'],
+      ['alle an eine Hinweislinie', 'Eine Hinweislinie ist nur bei Platzmangel für ein einzelnes Mass gedacht.'],
+    ]),
+  ],
+  tipps: () => [
+    'Lesbar von unten oder von rechts.',
+    'Zahlen werden nie von Linien gekreuzt. Bei 6, 9, 66, 68, 86, 89, 98, 99 hilft ein Punkt.',
+    'Bei Platzmangel: Pfeile aussen, Zahl über der Verlängerung der Masslinie oder an einer Hinweislinie.',
+  ],
+  loesung: () => [
+    'a) Senkrechte Masse liest man von rechts. b) «66.»: Der Punkt verhindert die Verwechslung mit 99.',
+    'c) Bei Platzmangel steht die Zahl über der Verlängerung der Masslinie. d) Die Zahl steht neben der Mittellinie, damit keine Linie sie kreuzt.',
+    'e) Masszahlen mindestens 3,5 mm hoch (Normschrift). f) Bei parallelen Masslinien versetzt untereinander.',
+  ],
+});
+
+const b24 = task<O & { r: number; bo: number; t: number; q: number }>({
+  id: 'bm24', karte: 'grundregeln', stufe: 1, familie: 'bild', title: 'Masssymbole SR, Bogen, t=, Quadrat',
+  src: 'Normen-Auszug 2.5.4.1, Tabellenbuch S. 78–79',
+  gen: () => ({ o: reihen(), r: pick([8, 10, 12]), bo: pick([40, 48, 56]), t: pick([1.5, 2, 3]), q: pick([10, 14, 17]) }),
+  draw: (p) => B.symbole2(p.r, p.bo, fmt(p.t), p.q),
+  text: () => 'Vier Teile, vier Masssymbole. Was bedeuten sie?',
+  asks: (p) => [
+    wahl(`a) Nr. 1: Was bedeutet SR${p.r}?`, p.o[0], `Kugelradius ${p.r} mm`, [
+      [`Kugeldurchmesser ${p.r} mm`, 'Für den Kugeldurchmesser steht S⌀. SR ist der Kugelradius.'],
+      [`Kantenradius ${p.r} mm`, 'Ein gewöhnlicher Radius hat nur R. Das S heisst Kugel (sphärisch).'],
+      [`Kegelradius ${p.r} mm`, 'S steht für Kugel (Sphäre), nicht für Kegel.'],
+    ]),
+    wahl(`b) Nr. 2: Was bedeutet das Bogensymbol vor ${p.bo}?`, p.o[1], `Bogenlänge ${p.bo} mm`, [
+      [`Sehnenlänge ${p.bo} mm`, 'Die Sehne ist gerade und hat kein Symbol. Das Bogensymbol misst entlang des Bogens.'],
+      [`Bogenwinkel ${p.bo} Grad`, 'Ein Winkel hätte das Zeichen ° hinter der Zahl.'],
+      [`Bogenradius ${p.bo} mm`, 'Ein Radius hätte ein R vor der Zahl.'],
+    ]),
+    wahl(`c) Nr. 3: Was bedeutet t=${fmt(p.t)}?`, p.o[2], `Dicke ${fmt(p.t)} mm`, [
+      [`Tiefe ${fmt(p.t)} mm`, 'Eine Tiefe wird bemasst. t= kennzeichnet die Dicke von flachen Teilen.'],
+      [`Teilung ${fmt(p.t)} mm`, 'Eine Teilung schreibt man n × Abstand.'],
+      [`Toleranz ${fmt(p.t)} mm`, 'Toleranzen stehen hinter dem Nennmass, nicht mit t=.'],
+    ]),
+    wahl(`d) Nr. 4: Was bedeutet □${p.q}?`, p.o[3], 'Seitenlänge, gilt für beide Seiten', [
+      ['Diagonale von Ecke zu Ecke', 'Die Diagonale ist grösser. □ gibt die Seitenlänge an.'],
+      ['nur Breite, Höhe fehlt noch', 'Beim Quadrat genügt eine Seite. Das Symbol sagt: Die andere ist gleich.'],
+      ['Schlüsselweite eines Sechskants', 'Für den Sechskant steht SW.'],
+    ]),
+    wahl('e) Wo steht ein Masssymbol wie SR, □ oder t=?', p.o[4], 'unmittelbar vor der Masszahl', [
+      ['unmittelbar hinter der Masszahl', 'Das Symbol steht immer vor der Zahl.'],
+      ['klein unter der Masslinie', 'Symbol und Zahl stehen zusammen über der Masslinie.'],
+      ['in der Stückliste beim Teil', 'Das Symbol gehört direkt zur Masszahl in der Zeichnung.'],
+    ]),
+  ],
+  tipps: () => [
+    'S heisst sphärisch (Kugel): S⌀ Kugeldurchmesser, SR Kugelradius.',
+    'Das Bogensymbol steht vor der Bogenlänge. t= steht für die Dicke flacher Teile, die nur in einer Ansicht gezeichnet sind.',
+    'Beim Quadrat genügt eine Seite mit □.',
+  ],
+  loesung: (p) => [
+    `a) SR${p.r}: Kugelradius. b) Bogen ${p.bo}: Länge entlang des Bogens.`,
+    `c) t=${fmt(p.t)}: Dicke des Blechteils. d) □${p.q}: Quadrat, beide Seiten ${p.q} mm.`,
+    'e) Masssymbole stehen unmittelbar vor der Masszahl.',
+  ],
+});
+
+const b25 = task<O & { R: number; a: number }>({
+  id: 'bm25', karte: 'rechnen', stufe: 2, familie: 'rechnen', title: 'Bogenmass und Sehne',
+  src: 'Normen-Auszug 2.5.4.4',
+  gen: () => ({ o: reihen(), R: pick([40, 50, 60, 80]), a: pick([60, 72, 90, 120, 135, 150]) }),
+  draw: (p) => B.bogenSehne(p.R, p.a, '?', 's = ?'),
+  loesungsbild: (p) => B.bogenSehne(p.R, p.a, fmt((Math.PI * p.R * p.a) / 180, 2), fmt(2 * p.R * Math.sin(rad(p.a / 2)), 2)),
+  text: (p) => `Ein Kreisausschnitt hat R${p.R} und den Winkel ${p.a}°. Oben soll das Bogenmass stehen, unten die Sehne. Rechne beide Masse aus.`,
+  asks: (p) => [
+    { k: 'a) Bogenlänge', unit: 'mm', v: (Math.PI * p.R * p.a) / 180, tol: 0.002, d: 2 },
+    { k: 'b) Sehne s', unit: 'mm', v: 2 * p.R * Math.sin(rad(p.a / 2)), tol: 0.002, d: 2 },
+    ausListe('c) Wie verlaufen hier die Masshilfslinien des Bogenmasses?', p.o[2],
+      ['parallel zur Winkelhalbierenden', 'zum Mittelpunkt des Bogens', 'senkrecht zur Sehne nach unten', 'waagrecht zum Blattrand'],
+      p.a <= 90 ? 0 : 1, 'Bis 90° laufen sie parallel zur Winkelhalbierenden, über 90° zum Mittelpunkt.'),
+    wahl('d) Wie zeichnet man die Masslinie eines Bogenmasses?', p.o[3], 'Kreisbogen um den Mittelpunkt', [
+      ['Gerade parallel zur Sehne', 'Eine Gerade parallel zur Sehne bemasst die Sehne, nicht den Bogen.'],
+      ['Gerade vom Mittelpunkt aus', 'Vom Mittelpunkt aus zeichnet man Radiusmasse.'],
+      ['Kreisbogen um eine Ecke', 'Der Bogen um eine Ecke wäre ein Winkelmass. Der Bogen hat seinen Mittelpunkt.'],
+    ]),
+  ],
+  fehler: (p) => [
+    { ask: 0, v: 2 * p.R * Math.sin(rad(p.a / 2)), msg: 'Das ist die Sehne. Der Bogen ist länger: b = π · R · α : 180°.' },
+    { ask: 0, v: (Math.PI * 2 * p.R * p.a) / 180, msg: 'Du hast mit dem Durchmesser gerechnet. Nimm den Radius: b = π · R · α : 180°.' },
+    { ask: 1, v: (Math.PI * p.R * p.a) / 180, msg: 'Das ist der Bogen. Die Sehne ist die gerade Verbindung: s = 2 · R · sin(α : 2).' },
+    { ask: 1, v: p.R * Math.sin(rad(p.a / 2)), msg: 'Das ist nur die halbe Sehne. Mal 2.' },
+  ],
+  tipps: (p) => [
+    'Der Bogen ist ein Teil vom Umfang: Anteil α : 360° vom ganzen Kreis.',
+    `b = 2 · π · R · α : 360° = π · ${p.R} · ${p.a}° : 180°.`,
+    `Die Sehne halbieren: rechtwinkliges Dreieck mit Hypotenuse R und Winkel α : 2. s = 2 · R · sin(${p.a / 2}°).`,
+  ],
+  loesung: (p) => {
+    const b = (Math.PI * p.R * p.a) / 180, s = 2 * p.R * Math.sin(rad(p.a / 2));
+    return [
+      'b = 2 · π · R · α : 360°',
+      `a) b = 2 · π · ${p.R} · ${p.a}° : 360° = ${f2(b)} mm.`,
+      `b) s = 2 · R · sin(α : 2) = 2 · ${p.R} · sin ${p.a / 2}° = ${f2(s)} mm. Kontrolle: Die Sehne ist kürzer als der Bogen.`,
+      `c) ${p.a}° ${p.a <= 90 ? '≤ 90°: Masshilfslinien parallel zur Winkelhalbierenden' : '> 90°: Masshilfslinien zeigen zum Mittelpunkt'}. d) Masslinie = Kreisbogen um den Mittelpunkt, Bogensymbol vor der Zahl.`,
+    ];
+  },
+});
+
+const FNH = ['Funktionsmass (F)', 'Nichtfunktionsmass (NF)', 'Hilfsmass (H)'];
+const FNH_WHY = [
+  'Funktionsmass: bestimmt, ob die Baugruppe funktioniert. Immer eintragen, direkt toleriert.',
+  'Nichtfunktionsmass: für die Funktion nicht wichtig. Es gilt die Allgemeintoleranz.',
+  'Hilfsmass: nur zur Information, in Klammern, nie toleriert.',
+];
+const b26 = task<O & { a: number; b: number; c: number; d: number }>({
+  id: 'bm26', karte: 'arten', stufe: 1, familie: 'begruenden', title: 'Funktionsmass, Nichtfunktionsmass, Hilfsmass',
+  src: 'Normen-Auszug 2.5.1.4',
+  gen: () => ({ o: reihen(), a: pick([8, 10, 12]), b: pick([24, 28, 32]), c: pick([12, 14, 16]), d: pick([12, 16, 20]) }),
+  draw: (p) => B.bolzenMasse(p.a, p.b, p.c, p.d, '±0,05', '( ? )'),
+  loesungsbild: (p) => B.bolzenMasse(p.a, p.b, p.c, p.d, '±0,05', `(${p.a + p.b + p.c})`),
+  text: (p) => `Ein Bolzen ⌀${p.d} f7 sitzt in zwei Laschen. Bund und Sicherungsring halten die Laschen. Ordne die nummerierten Masse ein und ergänze das Mass in der Klammer.`,
+  asks: (p) => {
+    const w = (k: string, o: number[], i: number) =>
+      ausListe(k, o, FNH, i, FNH_WHY[i]);
+    return [
+      { k: 'a) Wert in der Klammer (Nr. 4)', unit: 'mm', v: p.a + p.b + p.c, tol: 0.001 },
+      w(`b) Nr. 2 (${p.b} ±0,05, Bund bis Nut) entscheidet, ob die Laschen spielfrei sitzen. Das ist ein …`, p.o[1], 0),
+      w(`c) Nr. 1 (Dicke des Bunds, ${p.a}) ist für die Funktion nicht wichtig. Das ist ein …`, p.o[2], 1),
+      w(`d) Nr. 5 (⌀${p.d} f7) bestimmt die Passung in den Laschen. Das ist ein …`, p.o[3], 0),
+      wahl('e) Darf man Nr. 4 eine Toleranz geben?', p.o[4], 'nein, Hilfsmasse nie', [
+        ['ja, wie jedes Mass', 'Hilfsmasse unterliegen keinen Toleranzvorschriften.'],
+        ['ja, aber nur einseitig', 'Hilfsmasse unterliegen keinen Toleranzvorschriften.'],
+        ['ja, Allgemeintoleranz', 'Hilfsmasse unterliegen keinen Toleranzvorschriften, auch keiner Allgemeintoleranz.'],
+      ]),
+    ];
+  },
+  fehler: (p) => [
+    { ask: 0, v: p.a + p.b, msg: `Bis zur Nut fehlt noch das Stück von der Nut bis zum Ende: ${p.c} mm.` },
+  ],
+  tipps: () => [
+    'Funktion – Herstellung – Prüfung: Zuerst fragt man, was für die Funktion wichtig ist.',
+    'Funktionsmasse stehen direkt und toleriert. Nichtfunktionsmasse wählt man so, wie man fertigt und prüft.',
+    'Hilfsmasse ergänzen nur. Sie stehen in Klammern und sind nie toleriert.',
+  ],
+  loesung: (p) => [
+    'L = a + b + c',
+    `a) (${p.a} + ${p.b} + ${p.c}) = (${p.a + p.b + p.c}) mm, nur zur Information.`,
+    'b) Bund bis Nut: Funktionsmass (F). c) Dicke des Bunds: Nichtfunktionsmass (NF). d) Passungsdurchmesser: Funktionsmass (F).',
+    'e) Nein. Eingeklammerte Hilfsmasse werden nie toleriert.',
+  ],
+});
+
+const SNAME: Record<B.Sonder, string> = {
+  roh: 'Rohmass: Mass vor der Bearbeitung',
+  hilf: 'Hilfsmass: nur zur Information',
+  ted: 'Theoretisch genau: ideale Lage',
+  pruef: 'Prüfmass: Besteller prüft es',
+  unter: 'Nicht massstäblich gezeichnet',
+};
+const SKENN: Record<B.Sonder, string> = {
+  roh: 'Eckige Klammern [ ] kennzeichnen ein Rohmass.',
+  hilf: 'Runde Klammern ( ) kennzeichnen ein Hilfsmass.',
+  ted: 'Ein eckiger Rahmen kennzeichnet ein theoretisch genaues Mass (ohne Toleranz).',
+  pruef: 'Ein Rahmen mit runden Enden kennzeichnet ein Prüfmass.',
+  unter: 'Eine unterstrichene Zahl ist nicht massstäblich gezeichnet.',
+};
+const SKEYS = Object.keys(SNAME) as B.Sonder[];
+const b27 = task<{ o: number[][]; k: B.Sonder[] }>({
+  id: 'bm27', karte: 'arten', stufe: 2, familie: 'bild', title: 'Besondere Masse: Klammern, Rahmen, Strich',
+  src: 'Tabellenbuch S. 82, Normen-Auszug 2.5.5.2',
+  gen: () => ({ o: ordn(7), k: mische(5).map((i) => SKEYS[i]) }),
+  draw: (p) => B.besondereMasse(p.k),
+  text: () => 'Die fünf Masse der Stufenplatte sind verschieden gekennzeichnet. Was bedeuten sie?',
+  asks: (p) => [
+    ...[0, 1, 2, 3, 4].map((i) => {
+      const k = p.k[i], j = SKEYS.indexOf(k);
+      const falsch = [1, 2, 3].map((d) => SKEYS[(j + d) % 5]);
+      return wahl(`${'abcde'[i]}) Was bedeutet Nr. ${i + 1}?`, p.o[i], SNAME[k], falsch.map((f) => [SNAME[f], SKENN[k]] as [string, string]));
+    }),
+    wahl('f) Nr. 1 ist die Gesamtlänge. Wie heisst diese Massart?', p.o[5], 'Grundmass', [
+      ['Formmass', 'Formmasse beschreiben Nuten oder Absätze. Gesamtlänge, -breite und -höhe sind Grundmasse.'],
+      ['Lagemass', 'Lagemasse legen fest, wo eine Bohrung oder Nut liegt. Gesamtmasse sind Grundmasse.'],
+      ['Prüfmass', 'Prüfmass ist eine Kennzeichnung (Rahmen), keine Massart nach Aufgabe.'],
+    ]),
+    wahl('g) Nr. 4 legt fest, wo die Bohrung liegt. Wie heisst diese Massart?', p.o[6], 'Lagemass', [
+      ['Grundmass', 'Grundmasse sind Gesamtlänge, -breite und -höhe.'],
+      ['Formmass', 'Formmasse beschreiben die Form, z. B. Breite einer Nut. Die Lage einer Bohrung ist ein Lagemass.'],
+      ['Hilfsmass', 'Ein Hilfsmass ist eine Kennzeichnung (Klammer), keine Massart nach Aufgabe.'],
+    ]),
+  ],
+  tipps: () => [
+    'Achte auf die Zeichen um die Zahl: rund ( ), eckig [ ], Rahmen eckig, Rahmen rund, Strich unten.',
+    '( ) Hilfsmass, [ ] Rohmass, eckiger Rahmen: theoretisch genaues Mass, runder Rahmen: Prüfmass, unterstrichen: nicht massstäblich.',
+    'Nach der Aufgabe gibt es Grundmasse (Gesamtmasse), Formmasse (Nuten, Absätze) und Lagemasse (wo liegt etwas).',
+  ],
+  loesung: (p) => [
+    ...p.k.map((k, i) => `Nr. ${i + 1}: ${SNAME[k]}. ${SKENN[k]}`),
+    'Unterstreichen ist eine Ausnahme bei Änderungen. In CAD-Zeichnungen ist es unzulässig.',
+    'f) Gesamtlänge: Grundmass. g) Lage der Bohrung: Lagemass.',
+  ],
+});
+
+const b28 = task<O & { r: number; phi: number }>({
+  id: 'bm28', karte: 'rechnen', stufe: 2, familie: 'rechnen', title: 'Polarkoordinaten umrechnen',
+  src: 'Tabellenbuch S. 83',
+  gen: () => ({ o: reihen(), r: pick([30, 35, 40, 45, 50, 55, 60]), phi: pick([30, 60, 120, 150, 210, 240, 300, 330]) }),
+  draw: (p) => B.polar(p.r, p.phi),
+  loesungsbild: (p) => B.polar(p.r, p.phi, [fmt(p.r * Math.cos(rad(p.phi)), 2), fmt(p.r * Math.sin(rad(p.phi)), 2)]),
+  text: (p) => `Die Bohrung 1 im Flansch ist in Polarkoordinaten bemasst: r = ${p.r} mm, φ = ${p.phi}°. Für das CNC-Programm brauchst du X und Y ab dem Ursprung in der Mitte.`,
+  asks: (p) => [
+    { k: 'a) X', unit: 'mm', v: p.r * Math.cos(rad(p.phi)), tol: 0.002, d: 2, neg: true },
+    { k: 'b) Y', unit: 'mm', v: p.r * Math.sin(rad(p.phi)), tol: 0.002, d: 2, neg: true },
+    wahl('c) Was bedeutet ein Minuszeichen bei X oder Y?', p.o[2], 'Punkt liegt in der Gegenrichtung', [
+      ['unteres Abmass vom Mass', 'Abmasse stehen hinter einem Nennmass, nicht in der Koordinatentabelle.'],
+      ['Mass ist ein Hilfsmass', 'Hilfsmasse stehen in Klammern. Minus heisst: vom Ursprung aus in die Gegenrichtung.'],
+      ['Bohrung ist verdeckt', 'Ob eine Bohrung sichtbar ist, zeigt die Linienart, nicht das Vorzeichen.'],
+    ]),
+  ],
+  fehler: (p) => {
+    const X = p.r * Math.cos(rad(p.phi)), Y = p.r * Math.sin(rad(p.phi));
+    const f = [
+      { ask: 0, v: Y, msg: 'sin und cos vertauscht. X liegt am Winkel an: X = r · cos φ.' },
+      { ask: 1, v: X, msg: 'sin und cos vertauscht. Y liegt dem Winkel gegenüber: Y = r · sin φ.' },
+    ];
+    if (X < 0) f.push({ ask: 0, v: -X, msg: 'Vorzeichen vergessen. Der Punkt liegt links vom Ursprung: X ist negativ.' });
+    if (Y < 0) f.push({ ask: 1, v: -Y, msg: 'Vorzeichen vergessen. Der Punkt liegt unter dem Ursprung: Y ist negativ.' });
+    return f;
+  },
+  tipps: (p) => [
+    'φ zählt ab der X-Achse gegen den Uhrzeigersinn.',
+    'X = r · cos φ, Y = r · sin φ. Der Rechner gibt das Vorzeichen selbst.',
+    `Kontrolle mit dem Bild: Liegt der Punkt links (X < 0) oder unten (Y < 0)? φ = ${p.phi}°.`,
+  ],
+  loesung: (p) => {
+    const X = p.r * Math.cos(rad(p.phi)), Y = p.r * Math.sin(rad(p.phi));
+    return [
+      'X = r · cos φ',
+      `a) X = ${p.r} · cos ${p.phi}° = ${f2(X)} mm. b) Y = ${p.r} · sin ${p.phi}° = ${f2(Y)} mm.`,
+      'c) Minus heisst: vom Ursprung aus in die Gegenrichtung. Kontrolle: √(X² + Y²) = r.',
+    ];
+  },
+});
+
+const b29 = task<{ o: number[][] }>({
+  id: 'bm29', karte: 'grundregeln', stufe: 2, familie: 'bild', title: 'Vereinfachte Angabe von Löchern',
+  src: 'Tabellenbuch S. 84',
+  gen: () => ({ o: ordn(7) }),
+  draw: () => B.lochVereinfacht(),
+  text: () => 'Die Löcher sind vereinfacht dargestellt und bemasst. Lies die Angaben.',
+  asks: (p) => [
+    wahl('a) Nr. 1: Warum steht ⌀11 × 6 in der ersten Zeile?', p.o[0], 'grösster Durchmesser zuerst', [
+      ['kleinster Durchmesser zuerst', 'Bei gestuften Löchern steht der grösste Durchmesser in der ersten Zeile.'],
+      ['tiefste Stufe zuerst', 'Bei gestuften Löchern steht der grösste Durchmesser in der ersten Zeile.'],
+      ['tolerierte Stufe zuerst', 'Bei gestuften Löchern steht der grösste Durchmesser in der ersten Zeile.'],
+    ]),
+    wahl('b) Was bedeutet «× 6» bei ⌀11 × 6?', p.o[1], 'Tiefe der Senkung 6 mm', [
+      ['Anzahl: sechs Senkungen', 'Eine Anzahl stünde vorne: 6 × ⌀11.'],
+      ['Senkwinkel von 6 Grad', 'Ein Winkel hätte das Zeichen °.'],
+      ['Abstand zur Kante 6 mm', 'Der Abstand zur Kante ist ein eigenes Lagemass.'],
+    ]),
+    wahl('c) Nr. 2: ⌀10H7 hat keine Tiefenangabe. Was gilt?', p.o[2], 'durch das ganze Teil gebohrt', [
+      ['10 mm tief, wie der ⌀', 'Ohne Tiefenangabe wird durchgebohrt.'],
+      ['Tiefe nach Wahl der Werkstatt', 'Ohne Tiefenangabe wird durchgebohrt.'],
+      ['Tiefe 1,5 × Durchmesser', 'Ohne Tiefenangabe wird durchgebohrt.'],
+    ]),
+    wahl('d) Wie ist das Loch in der Draufsicht vereinfacht gezeichnet?', p.o[3], 'Kreuz aus breiten Volllinien', [
+      ['Kreuz aus schmalen Volllinien', 'Das Kreuz wird breit gezeichnet, damit man es als Loch erkennt.'],
+      ['Kreis aus Strichpunktlinie', 'Ein Strichpunktkreis wäre ein Teilkreis. Das Loch ist ein breites Kreuz.'],
+      ['Kreuz aus Strichlinien', 'Strichlinien wären verdeckte Kanten. Das Loch ist ein breites Kreuz.'],
+    ]),
+    wahl('e) Nr. 3: Wie ist das Loch im Schnitt (achsparallel) vereinfacht?', p.o[4], 'schmale Strichpunktlinie', [
+      ['breite Strichpunktlinie', 'Breit ist die Strichpunktlinie für besondere Bereiche. Das Loch zeigt nur die Mittellinie.'],
+      ['schmale Strichlinie', 'Strichlinien sind verdeckte Kanten. Das Loch zeigt nur die Mittellinie.'],
+      ['breite Volllinie', 'Breite Volllinien sind sichtbare Kanten. Vereinfacht bleibt nur die Mittellinie.'],
+    ]),
+    wahl('f) Bei einem Gewindeloch stehen zwei Längen mit Schrägstrich. Was bedeuten sie?', p.o[5], 'Gewindelänge / Bohrlochtiefe', [
+      ['Bohrlochtiefe / Gewindelänge', 'Zuerst kommt die Gewindelänge, nach dem Schrägstrich die Bohrlochtiefe.'],
+      ['Steigung / Gewindelänge', 'Die Steigung gehört zur Gewindebezeichnung. Die zwei Längen sind Gewindelänge und Bohrlochtiefe.'],
+      ['Kernloch-⌀ / Bohrlochtiefe', 'Der Kernlochdurchmesser folgt aus dem Gewinde. Zuerst steht die Gewindelänge.'],
+    ]),
+    wahl('g) Am Lochgrund steht das Sinnbild U. Was heisst das?', p.o[6], 'flacher Lochgrund (Ansenkung)', [
+      ['Spitze vom Bohrer am Grund', 'Die Bohrerspitze hat das Sinnbild V. U heisst: flacher Lochgrund.'],
+      ['Gewindeauslauf am Lochgrund', 'Der Gewindeauslauf hat kein Lochgrund-Sinnbild. U heisst: flacher Lochgrund.'],
+      ['Freistich am Lochgrund', 'Ein Freistich wird anders angegeben. U heisst: flacher Lochgrund.'],
+    ]),
+  ],
+  tipps: () => [
+    'Gestufte Löcher: untereinander, grösster Durchmesser zuerst. «× Zahl» hinter dem ⌀ ist die Tiefe.',
+    'Draufsicht: Kreuz aus breiten Volllinien. Längs der Achse: nur die Mittellinie.',
+    'Keine Tiefe heisst durchgebohrt. Gewinde: Gewindelänge / Bohrlochtiefe. Lochgrund: V Bohrerspitze, U flach.',
+  ],
+  loesung: () => [
+    'a) Gestufte Löcher: grösster Durchmesser in der ersten Zeile. b) ⌀11 × 6: Senkung ⌀11, 6 mm tief.',
+    'c) Ohne Tiefe: durchgebohrt. d) Draufsicht: Kreuz aus breiten Volllinien. e) Achsparallel: schmale Strichpunktlinie.',
+    'f) Gewindelänge und Bohrlochtiefe, durch Schrägstrich getrennt. g) U: flacher Lochgrund, V: werkstoffabhängige Bohrerspitze.',
+  ],
+});
+
+const ENDE = ['auf eine Körperkante zeigt', 'in eine Fläche zeigt', 'auf eine andere Linie zeigt', 'auf ein Gewinde zeigt'];
+const ENDE_WHY = 'Pfeil: auf eine Körperkante. Punkt: in eine Fläche. Ohne Zeichen: auf eine andere Linie.';
+const b30 = task<{ o: number[][]; a: number; l: number }>({
+  id: 'bm30', karte: 'grundregeln', stufe: 2, familie: 'bild', title: 'Hinweislinien und begrenzter Bereich',
+  src: 'Tabellenbuch S. 78, Normen-Auszug 2.5.2.2, 2.5.5.1, 2.5.5.4',
+  gen: () => ({ o: ordn(7), a: pick([30, 40, 50]), l: pick([40, 50, 60]) }),
+  draw: (p) => B.hinweisBereich(p.a, p.l),
+  text: () => 'Die Welle hat drei Hinweislinien (1–3) und oben eine breite Strichpunktlinie (4). Warum sehen sie so aus?',
+  asks: (p) => [
+    ausListe('a) Hinweislinie 1 endet mit einem Pfeil, weil sie …', p.o[0], ENDE, 0, ENDE_WHY),
+    ausListe('b) Hinweislinie 2 endet mit einem Punkt, weil sie …', p.o[1], ENDE, 1, ENDE_WHY),
+    ausListe('c) Hinweislinie 3 endet ohne Zeichen, weil sie …', p.o[2], ENDE, 2, ENDE_WHY),
+    wahl('d) Was zeigt die breite Strichpunktlinie 4?', p.o[3], 'Bereich mit besonderer Anforderung', [
+      ['Verlauf einer Schnittebene', 'Der Schnittverlauf liegt quer durchs Teil. Parallel zur Oberfläche heisst: begrenzter Bereich.'],
+      ['verdeckte Kante der Welle', 'Verdeckte Kanten sind Strichlinien.'],
+      ['Teilkreis einer Verzahnung', 'Teilkreise sind schmale Strichpunktlinien.'],
+    ]),
+    wahl('e) Warum ist die Linie 4 nur oben gezeichnet?', p.o[4], 'Drehteil: eine Seite genügt', [
+      ['unten gilt keine Anforderung', 'Bei einem Rotationskörper gilt die Anforderung rundum. Eine Seite genügt.'],
+      ['unten wäre sie verdeckt', 'Sie wäre unten genauso sichtbar. Beim Rotationskörper zeichnet man sie nur einmal.'],
+      ['oben ist die Bezugsseite', 'Mit einem Bezug hat das nichts zu tun. Beim Rotationskörper genügt eine Seite.'],
+    ]),
+    wahl('f) Wie kennzeichnet man eine Höhenangabe (Niveau) in der Draufsicht?', p.o[5], 'mit einem Kreuz ×', [
+      ['mit offener 90°-Spitze', 'Die offene 90°-Pfeilspitze gilt in der Vorderansicht. In der Draufsicht steht ein ×.'],
+      ['mit einem kleinen Kreis', 'Der kleine Kreis ist der Ursprung einer Bemassung.'],
+      ['mit einem Dreieck', 'Das Dreieck kennzeichnet einen Bezug.'],
+    ]),
+    wahl('g) In einer schraffierten Fläche: Wie legst du die Hinweislinie?', p.o[6], 'schräg, anders als die Schraffur', [
+      ['parallel zur Schraffur', 'Parallel zur Schraffur geht sie unter. Der Winkel muss sich deutlich unterscheiden.'],
+      ['immer genau waagrecht', 'Hinweislinien sollen schräg zum Element stehen.'],
+      ['immer genau senkrecht', 'Hinweislinien sollen schräg zum Element stehen.'],
+    ]),
+  ],
+  tipps: () => [
+    'Hinweislinie: Pfeil auf Körperkante, Punkt in Fläche, nichts auf Linie.',
+    'Breite Strichpunktlinie parallel zur Oberfläche: begrenzter Bereich. Lage und Länge werden bemasst.',
+    'Niveau: Vorderansicht offene 90°-Pfeilspitze, Draufsicht ×.',
+  ],
+  loesung: (p) => [
+    'a) Pfeil: Körperkante. b) Punkt: Fläche. c) Ohne Zeichen: auf einer anderen Linie (hier Mittellinie).',
+    `d) Breite Strichpunktlinie: Bereich mit besonderer Anforderung, ab ${p.a} mm, ${p.l} mm lang. e) Beim Rotationskörper nur auf einer Seite.`,
+    'f) Niveau in der Draufsicht: ×. g) Hinweislinien schräg, deutlich anders als die Schraffur.',
+  ],
+});
+
+const b31 = task<O & { a: number; b: number; c: number; T: number }>({
+  id: 'bm31', karte: 'pruefen', stufe: 2, familie: 'fehler', title: 'Fehler finden: geschlossene Masskette',
+  src: 'Tabellenbuch S. 78',
+  gen: () => {
+    const a = zufall(25, 50);
+    let b = zufall(25, 50), c = zufall(25, 50);
+    while (b === a) b = zufall(25, 50);
+    while (c === a || c === b) c = zufall(25, 50);
+    return { o: reihen(), a, b, c, T: pick([0.1, 0.2, 0.3]) };
+  },
+  draw: (p) => B.kette(p.a, p.b, String(p.c), String(p.a + p.b + p.c)),
+  loesungsbild: (p) => B.kette(p.a, p.b, `(${p.c})`, String(p.a + p.b + p.c)),
+  text: (p) => `Ein Lernender hat alle vier Masse eingetragen. Jedes Mass hat die Allgemeintoleranz ±${fmt(p.T)}. Funktionswichtig sind die Gesamtlänge und die Masse ${p.a} und ${p.b}.`,
+  asks: (p) => [
+    wahl('a) Was ist an der Bemassung falsch?', p.o[0], 'Die Masskette ist geschlossen.', [
+      ['Das Gesamtmass fehlt hier.', 'Das Gesamtmass ist da. Zu viel ist eingetragen, nicht zu wenig.'],
+      ['Die Kette ist zu kurz.', 'Die Kette geht über das ganze Teil. Sie ist zu, darum widerspricht sie sich.'],
+      ['Die Masse sind verwechselt.', 'Die Zahlen stimmen. Das Problem: ein Mass zu viel.'],
+    ]),
+    { k: 'b) Grösste Abweichung von a + b + c gegenüber dem Gesamtmass: ±', unit: 'mm', v: 3 * p.T, tol: 0.001 },
+    ausListe('c) Welches Mass setzt du in Klammern?', p.o[2], [String(p.c), String(p.a), String(p.b), String(p.a + p.b + p.c)], 0,
+      `Das unwichtigste Mass kommt in Klammern. Wichtig sind die Gesamtlänge, ${p.a} und ${p.b}. Also (${p.c}).`),
+    { k: `d) Bleibt ${p.c} offen, folgt es aus den anderen Massen. Grösstmass`, unit: 'mm', v: p.c + 3 * p.T, tol: 0.0005, d: 2 },
+  ],
+  fehler: (p) => [
+    { ask: 1, v: p.T, msg: 'Jedes der drei Masse kann um ±T abweichen. Die Abweichungen summieren sich.' },
+    { ask: 3, v: p.c + p.T, msg: 'c folgt aus drei Massen: Gesamtlänge gross, a und b klein. Das sind 3 · T.' },
+  ],
+  tipps: (p) => [
+    'Eine Kette ist geschlossen, wenn alle Teilmasse und das Gesamtmass eingetragen sind. Ein Mass ist dann doppelt bestimmt.',
+    `Kette: drei Masse mit je ±${fmt(p.T)}.`,
+    'Grösstes c: Gesamtlänge möglichst gross, a und b möglichst klein. c_max = L_max − a_min − b_min.',
+  ],
+  loesung: (p) => {
+    const L = p.a + p.b + p.c;
+    return [
+      'c<sub>max</sub> = L<sub>max</sub> − a<sub>min</sub> − b<sub>min</sub>',
+      `a) Geschlossene Masskette: ${p.a} + ${p.b} + ${p.c} = ${L}. Ein Mass ist zu viel.`,
+      `b) Die Kette summiert 3 · ±${fmt(p.T)} = ±${fmt(3 * p.T)} mm. Das widerspricht ±${fmt(p.T)} am Gesamtmass.`,
+      `c) Das unwichtigste Mass ${p.c} kommt als Hilfsmass in Klammern: (${p.c}).`,
+      `d) c<sub>max</sub> = ${fmt(L + p.T)} − ${fmt(p.a - p.T)} − ${fmt(p.b - p.T)} = ${fmt(p.c + 3 * p.T, 2)} mm.`,
+    ];
+  },
+});
+
+export const AUFGABEN: Task[] = [b1, b2, b22, b23, b24, b3, b4, b29, b30, b5, b26, b6, b7, b8, b27, b9, b10, b25, b11, b12, b28, b13, b14, b17, b18, b19, b21, b15, b16, b31, b20] as Task[];

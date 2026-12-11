@@ -549,7 +549,12 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     v10: ['ΔHRC = HRC_alt − HRC_neu'],
   },
   'zeichnung/bemassung': {
-    bm7: ['T_Reihe = n · T', 'T_parallel = T'],
+    bm7: ['T_Kette = n · T', 'T_parallel = T'],
+    bm22: ['l_Pfeil = h', 'd_Punkt = 0,5 · h', 'd_Ursprung = 0,8 · h', 'Überstand ≈ 8 · d'],
+    bm25: ['b = π · R · α : 180°', 's = 2 · R · sin(α : 2)'],
+    bm26: ['L = a + b + c'],
+    bm28: ['X = r · cos φ', 'Y = r · sin φ'],
+    bm31: ['T_Kette = 3 · T', 'c_max = L_max − a_min − b_min'],
     bm8: ['l = x_2 − x_1'],
     bm9: ['L = n · p', 'Bohrungen = n + 1'],
     bm10: ['α = 360° : n', 's = d · sin(180° : n)'],
