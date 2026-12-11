@@ -7,7 +7,7 @@ const box = (s: SVGSVGElement, x: number, y: number, w: number, h: number, fill 
 
 /** Drei Stufen der GPS-Normenhierarchie. `fragen` ersetzt Namen durch Fragezeichen. */
 export function hierarchie(fragen = false): SVGSVGElement {
-  const s = blatt(250, 'Hierarchie der GPS-Normen');
+  const s = blatt(252, 'Hierarchie der GPS-Normen');
   const stufen = [
     ['1. Stufe', 'Fundamentale GPS-Normen', 'Grundsätze und Regeln'],
     ['2. Stufe', 'Allgemeine GPS-Normen', 'Tolerierung im Allgemeinen'],
@@ -15,16 +15,15 @@ export function hierarchie(fragen = false): SVGSVGElement {
   ];
   stufen.forEach(([st, name, wie], i) => {
     const y = 20 + i * 70;
-    box(s, 150, y, 340, 48, i === 0 ? '#dbe8f6' : '#f2f4f7');
-    txt(s, 320, y + 21, fragen ? '?' : name, { 'text-anchor': 'middle', 'font-weight': 600 });
-    txt(s, 320, y + 39, fragen ? '' : wie, { 'text-anchor': 'middle', 'font-size': 12, fill: C.GRAU });
-    txt(s, 60, y + 29, st, { 'font-size': 14, fill: C.L });
+    box(s, 130, y, 380, 54, i === 0 ? '#dbe8f6' : '#f2f4f7');
+    txt(s, 320, y + 22, fragen ? '?' : name, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 18 });
+    txt(s, 320, y + 45, fragen ? '' : wie, { 'text-anchor': 'middle', 'font-size': 17, fill: C.GRAU });
+    txt(s, 14, y + 32, st, { 'font-size': 17, fill: C.L });
     if (i < 2) {
-      s.append(el('line', { x1: 320, y1: y + 48, x2: 320, y2: y + 70, stroke: C.INK, 'stroke-width': 1.4, 'marker-end': `url(#${s.getAttribute('data-mid')}D)` }));
+      s.append(el('line', { x1: 320, y1: y + 54, x2: 320, y2: y + 70, stroke: C.INK, 'stroke-width': 1.4, 'marker-end': `url(#${s.getAttribute('data-mid')}D)` }));
     }
   });
-  txt(s, 500, 134, 'Regeln der höheren Stufe', { 'font-size': 12, fill: C.GRAU });
-  txt(s, 500, 151, 'gelten auch unten', { 'font-size': 12, fill: C.GRAU });
+  txt(s, 320, 240, 'Regeln der höheren Stufe gelten auch unten', { 'text-anchor': 'middle', 'font-size': 17, fill: C.GRAU });
   return s;
 }
 
@@ -52,5 +51,23 @@ export function massmerkmale(): SVGSVGElement {
       txt(s, x + 62, y + 20, rest.join(' '), { 'font-size': 16, fill: C.INK });
     });
   });
+  return s;
+}
+
+/** GPS-Matrix (eigene Darstellung): neun geometrische Merkmale × sieben Kettenglieder. `luecke` = Zeile mit «?». */
+export const MERKMALE9 = ['Grössenmass', 'Abstand', 'Form', 'Richtung', 'Ort', 'Lauf', 'Oberflächenbeschaffenheit Profil', 'Oberflächenbeschaffenheit Fläche', 'Oberflächenunvollkommenheit'];
+export function matrix(luecke = -1): SVGSVGElement {
+  const s = blatt(430, 'GPS-Matrix');
+  const x0 = 8, wN = 300, x1 = x0 + wN + 6, wz = 44, rh = 38, y0 = 50;
+  txt(s, x0, 22, 'Merkmal', { 'font-size': 18, 'font-weight': 600 });
+  txt(s, x1, 22, 'Kettenglied 1 bis 7', { 'font-size': 18, 'font-weight': 600 });
+  for (let j = 0; j < 7; j++) txt(s, x1 + j * wz + (wz - 6) / 2, 44, String(j + 1), { 'text-anchor': 'middle', 'font-size': 18, fill: C.L });
+  MERKMALE9.forEach((m, i) => {
+    const y = y0 + i * rh;
+    box(s, x0, y, wN, rh - 6, i === luecke ? '#fff3e0' : '#dbe8f6');
+    txt(s, x0 + 10, y + 22, i === luecke ? '?' : m, { 'font-size': 17, fill: i === luecke ? C.V : C.INK, 'font-weight': i === luecke ? 700 : 400 });
+    for (let j = 0; j < 7; j++) box(s, x1 + j * wz, y, wz - 6, rh - 6);
+  });
+  txt(s, x0, y0 + 9 * rh + 18, 'Jede Zeile = eine Normenkette', { 'font-size': 18, fill: C.GRAU });
   return s;
 }

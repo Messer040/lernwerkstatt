@@ -579,6 +579,15 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     t9: ['e = |x − y| : 2', 'e ≤ t : 2'],
     t10: ['GK = h · tan α', 'tan α = t : h'],
     t11: ['GK = h · tan α'],
+    p3: ['f_K = (A_max − A_min) : k'],
+    p4: ['f_L = A_max − A_min'],
+    p5: ['Versatz = f_L : 2', 'Versatz_zul = t_KO : 2'],
+    p7: ['f_G = Abstand_max zur Geraden'],
+    p8: ['Δ = (n − 1) · 0,3 µm'],
+    p9: ['h = Neigung · L'],
+  },
+  'zeichnung/gps': {
+    g26: [],
   },
   'zeichnung/normteile': {
     nt8: [], nt9: [], nt12: [], nt14: [],

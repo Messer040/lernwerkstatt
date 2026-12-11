@@ -283,6 +283,8 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 
 ## Klein
 
+- [ ] **P19 Form- und Lageprüfung: Elias fragen** (S, 11.12.): (1) FK S. 64 Tabelle «Korrekturwerte k»: Im Textauszug sind nur Oval/90° (k = 1), 3-Bogen/90° (k = 2) und Oval/Zweipunkt (k = 2) sicher lesbar. Die Werte für 108° und 120° sind durcheinander. Foto der Tabelle schicken, dann mehr Fälle in `geotol` p3. (2) FK S. 67 Tabelle «Zusammengesetzte Toleranzen / ersatzweise prüfbare Komponenten» ist im Text nicht lesbar. p11 stützt sich nur auf den Fliesstext.
+- [ ] **FK S. 62 und 68–69 noch nicht im Tool** (M, 11.12., beim Abgleich P19 aufgefallen): Universalwinkelmesser mit Nonius ablesen (5′, stumpfer Winkel = 180° − Anzeige), Arbeitsregeln Winkelprüfung, Gewindeprüfung (Flankendurchmesser, Kegel-Kimme, Dreidraht, Gewindelehren, Ausschusslehre rot, «anschnäbeln»). Passt in `zeichnung/messen` oder `zeichnung/gewinde` (Sinuslineal ist schon in `mathe/winkelfunktionen`).
 - [ ] **Mathe «Formeln umstellen, Grössen, Einheiten»: Fragen an Elias** (S, 05.12., Paket P1). Elias fragen:
   1. RB S. 28 Nr. 1c/d: «SI-Basiseinheit» für 773 ml und 1073 mbar? Volumen und Druck haben keine Basiseinheit (m³ und Pa sind abgeleitet). Gemeint l und bar oder m³ und Pa? Die Aufgabenbank nennt beides. Die App fragt in fu18 nur die 7 echten Basiseinheiten.
   2. RB S. 28 Nr. 3a: 0,137 dm «ohne Dezimalstellen» geht mit keinem Vorsatz sauber (13,7 mm oder 13 700 µm). Was gilt?

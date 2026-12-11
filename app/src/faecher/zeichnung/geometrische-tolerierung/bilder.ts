@@ -20,10 +20,10 @@ export function symbolTafel(): SVGSVGElement {
   const reihe: SymId[] = ['parallelitaet', 'rundheit', 'position', 'lauf', 'geradheit', 'symmetrie', 'neigung', 'zylinderform', 'gesamtlauf', 'ebenheit', 'koaxialitaet', 'rechtwinkligkeit'];
   const d = new Zeichnung(62, 'Zwölf Symbole');
   reihe.forEach((k, i) => {
-    const x = 16 + (i % 3) * 200, y = 16 + Math.floor(i / 3) * 56;
+    const x = 8 + (i % 3) * 212, y = 16 + Math.floor(i / 3) * 56;
     d.s.append(el('rect', { x, y, width: 36, height: 36, fill: '#fff', stroke: C.INK, 'stroke-width': 1.3 }));
     symbol(d.s, k, x + 18, y + 18, 24);
-    txt(d.s, x + 46, y + 24, SYMBOLE[k].n, { 'font-size': 15 });
+    txt(d.s, x + 44, y + 24, SYMBOLE[k].n, { 'font-size': 17 });
   });
   return d.s;
 }

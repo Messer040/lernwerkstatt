@@ -472,7 +472,7 @@ const t12 = task<{ o: number[][] }>({
     'Rechtwinkligkeit: Haarwinkel auf A stellen, Lichtspalt mit der Fühlerlehre messen (oder Messuhr an der Säule).',
   ],
   loesung: () => [
-    '1) Ebenheit: Haarlineal auflegen, grössten Spalt mit der Fühlerlehre messen.',
+    '1) Ebenheit: Haarlineal in mehreren Richtungen auflegen, grössten Spalt mit der Fühlerlehre messen. Das ist nur annähernd, denn das Lineal prüft immer nur eine Linie. Genauer: Teil auf die Messplatte legen und mit dem Messtaster abtasten.',
     '2) Parallelität: Teil mit A auf den Messtisch legen, Messuhr über die Fläche führen. Spannweite = Abweichung.',
     '3) Rechtwinkligkeit: Haarwinkel auf A stellen, Spalt messen. Oder Messtisch, Säule und liegende Messuhr.',
   ],
