@@ -9,12 +9,16 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| P32 Elektrische Sicherheit | unbekannt (vor Regel 11.12.) | `elektro/sicherheit` | 11.12. 22:07 | – | siehe BUECHER.md |
-| P33 Stahl und Gusseisen: Bezeichnungen | unbekannt (vor Regel 11.12.) | `werkstoff/bezeichnung` | 11.12. 22:14 | – | siehe BUECHER.md |
-| P34 Normbezeichnungen Schrauben … | unbekannt (vor Regel 11.12.) | `zeichnung/normbezeichnungen` | 11.12. 22:14 | – | siehe BUECHER.md |
-| P35 Schraubenverbindungen | unbekannt (vor Regel 11.12.) | `maschinen/schrauben` | 11.12. 22:14 | – | siehe BUECHER.md |
+| P32 Elektrische Sicherheit | LW 6 Agenten P30–P37 | `elektro/sicherheit` | 11.12. 22:07 | – | siehe BUECHER.md |
+| P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | `werkstoff/bezeichnung` | 11.12. 22:14 | – | siehe BUECHER.md |
+| P34 Normbezeichnungen Schrauben … | LW 6 Agenten P30–P37 | `zeichnung/normbezeichnungen` | 11.12. 22:14 | – | siehe BUECHER.md |
+| P35 Schraubenverbindungen | LW 6 Agenten P30–P37 | `maschinen/schrauben` | 11.12. 22:14 | – | siehe BUECHER.md |
+| P36 Welle-Nabe-Verbindungen und Stifte | LW 6 Agenten P30–P37 | `maschinen/welle-nabe` | 11.12. 22:45 | – | siehe BUECHER.md |
+| P37 Zeichnungen lesen | LW 6 Agenten P30–P37 | `zeichnung/zeichnungen-lesen` | 11.12. 22:45 | – | siehe BUECHER.md |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| P31 Elektrische Leistung und Arbeit | LW 6 Agenten P30–P37 | 11.12. 22:20 | 6 neue Aufgaben el32–el37, Formeln Momentanwert, Buchtest (f2b03a8) |
+| P30 Elektro Grundgrössen, Reihe, Parallel | LW 6 Agenten P30–P37 | 11.12. 22:35 | 9 neue Aufgaben, Buchtest, Aufgabenbank 33 Einträge (511179f) |
 | A11 Korrekturen Buchklärung K1–K16 | LW A11 Buchklärung | 11.12. 22:35 | Alle K erledigt; K7 nur Wörter, Vorzeichen-Frage an Elias (VERBESSERUNGEN) |
