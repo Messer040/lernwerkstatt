@@ -100,9 +100,9 @@ export const wirklich = (papier: number, m: number) => +(papier / m).toFixed(4);
 // ---------- Bohrvorrichtung ----------
 /** Bohrbuchse: innen ⌀d F7 (führt den Bohrer), aussen ⌀D n6, sitzt in der Bohrplatte ⌀D H7. */
 export const BUCHSEN = [
-  { d: 8, D: 12 },
+  { d: 6, D: 10 },
   { d: 10, D: 15 },
-  { d: 12, D: 18 },
+  { d: 15, D: 22 },
 ] as const;
 
 // ---------- Blechhebel (gebogen, laserstrahlgeschnitten) ----------

@@ -6,6 +6,7 @@ import { bezug, hinweislinie, indikator } from '../../../core/draw/gps';
 import { z } from '../../../core/gps';
 import { symbol as oSym } from '../oberflaeche/bilder';
 import { sinnbild } from '../ansichten/bilder';
+import { stueckliste } from '../stueckliste/bilder';
 import { NUT, WELLE_ABSCHNITTE } from './daten';
 
 type S = SVGSVGElement;
@@ -284,3 +285,79 @@ export function schriftfeld(o: { hervor?: Feld | null; leer?: Feld | null; masss
   if (o.hervor) { const [x, y, w, h] = bx[o.hervor]; hervor(s, x + 2, y + 2, w - 4, h - 4); }
   return s;
 }
+
+// ================================================================= Bohrvorrichtung (Gruppenzeichnung)
+
+export type VPos = 'grundplatte' | 'bohrplatte' | 'buchse' | 'schraube' | 'stift' | 'spann';
+export const VPOS: VPos[] = ['grundplatte', 'bohrplatte', 'buchse', 'schraube', 'stift', 'spann'];
+export const VPOS_NAME: Record<VPos, string> = {
+  grundplatte: 'Grundplatte', bohrplatte: 'Bohrplatte', buchse: 'Bohrbuchse', schraube: 'Zylinderschraube', stift: 'Zylinderstift', spann: 'Rändelschraube',
+};
+
+/**
+ * Bohrvorrichtung im Schnitt A-A: Grundplatte (1), Bohrplatte (2), Bohrbuchse (3), Zylinderschraube (4), Zylinderstift (5),
+ * Rändelschraube zum Spannen (6). Werkstück als Strich-Zweipunkt-Linie. nummern = Positionsnummern in dieser Reihenfolge.
+ * fehler: 'schraube' = Schraube schraffiert, 'werkstueck' = Werkstück wie ein Teil der Vorrichtung schraffiert.
+ */
+export function bohrvorrichtung(o: { nummern?: VPos[]; fehler?: 'schraube' | 'werkstueck' | null; mitWerkstueck?: boolean } = {}): S {
+  const s = blatt(380, 'Bohrvorrichtung, Schnitt A-A');
+  const h1 = schraffur(s, 'g', 45, 9), h2 = schraffur(s, 'b', -45, 9), h3 = schraffur(s, 'u', 45, 4);
+  const R = (x: number, y: number, w: number, h: number, f: string, sw: number = K) => s.append(el('rect', { x, y, width: w, height: h, fill: f, stroke: C.INK, 'stroke-width': sw }));
+  const yB = 250; // Oberkante Grundplatte
+  // 1 Grundplatte mit Anschlagleiste links, Senkung für Schraube und Stiftbohrung rechts
+  poly(s, [[60, yB + 56], [60, yB - 40], [104, yB - 40], [104, yB], [540, yB], [540, yB + 56]], h1);
+  // 2 Bohrplatte (Winkel): senkrechter Schenkel rechts, Arm nach links über dem Werkstück
+  poly(s, [[440, yB], [440, 150], [220, 150], [220, 116], [500, 116], [500, yB]], h2);
+  // 3 Bohrbuchse im Arm (Hülse, geschnitten, enge Schraffur), Bohrung frei
+  const bx = 300, bi = 11, ba = 20;
+  s.append(el('rect', { x: bx - bi, y: 114, width: 2 * bi, height: 38, fill: '#fff' }));
+  R(bx - ba, 110, ba - bi, 46, h3, 1.6); R(bx + bi, 110, ba - bi, 46, h3, 1.6);
+  line(s, bx - bi, 110, bx - bi, 156, { 'stroke-width': K }); line(s, bx + bi, 110, bx + bi, 156, { 'stroke-width': K });
+  // 4 Zylinderschraube von unten (Kopf in der Senkung), ungeschnitten
+  const sx = 462;
+  R(sx - 14, yB + 56, 28, 0.1, '#fff', 0);
+  const schrH = o.fehler === 'schraube' ? schraffur(s, 's', 45, 6) : '#fff';
+  R(sx - 14, yB + 30, 28, 26, '#fff', K); // Senkung (Platz für Kopf)
+  R(sx - 12, yB + 32, 24, 24, schrH, K);
+  R(sx - 8, yB - 40, 16, 72, schrH, K);
+  for (let y = yB - 36; y < yB - 4; y += 4) line(s, sx - 8, y, sx + 8, y, { 'stroke-width': 0.5 });
+  // 5 Zylinderstift (ungeschnitten) durch Grundplatte und Schenkel
+  R(483, yB - 30, 10, 58, '#fff', K);
+  // 6 Rändelschraube: Gewinde im Arm, drückt auf das Werkstück
+  const rx = 400;
+  R(rx - 22, 70, 44, 26, '#fff', K);
+  for (let x = rx - 18; x < rx + 22; x += 6) line(s, x, 70, x, 96, { 'stroke-width': 0.6 });
+  R(rx - 8, 96, 16, 120, '#fff', K);
+  // Werkstück (Lasche) als Nachbarteil: Strich-Zweipunkt-Linie
+  if (o.mitWerkstueck !== false) {
+    if (o.fehler === 'werkstueck') poly(s, [[104, yB - 34], [424, yB - 34], [424, yB], [104, yB]], schraffur(s, 'w', 45, 6), K);
+    else zweipunkt(s, [[104, yB - 34], [424, yB - 34], [424, yB], [104, yB]]);
+  }
+  // Mittellinien (Bohrachse, Schrauben, Stift)
+  mitte(s, bx, 60, bx, yB + 20);
+  mitte(s, sx, yB - 50, sx, yB + 70); mitte(s, 488, yB - 40, 488, yB + 36); mitte(s, rx, 56, rx, 226);
+  txt(s, 24, 40, 'A-A', { 'font-size': 20, 'font-weight': 700 });
+  const ORT: Record<VPos, [number, number, number, number]> = {
+    grundplatte: [80, 350, 160, yB + 30],
+    bohrplatte: [590, 140, 470, 140],
+    buchse: [230, 70, bx - 15, 124],
+    schraube: [590, 330, sx + 4, yB + 44],
+    stift: [590, 230, 488, yB - 14],
+    spann: [490, 60, rx + 16, 82],
+  };
+  (o.nummern ?? []).forEach((p, i) => marke(s, ORT[p][0], ORT[p][1], String(i + 1), { zu: [ORT[p][2], ORT[p][3]] }));
+  return s;
+}
+
+/** Stückliste der Bohrvorrichtung (Reihenfolge der Positionen wie gegeben). */
+export const V_ZEILEN: Record<VPos, string[]> = {
+  grundplatte: ['1', 'Grundplatte', '–', 'S235JR'],
+  bohrplatte: ['1', 'Bohrplatte', '–', 'S235JR'],
+  buchse: ['1', 'Bohrbuchse', 'Katalogteil', 'gehärtet'],
+  schraube: ['2', 'Zylinderschraube', 'ISO 4762-M6×25-8.8', ''],
+  stift: ['2', 'Zylinderstift', 'ISO 2338-6 m6×24-St', ''],
+  spann: ['1', 'Rändelschraube', 'Katalogteil', 'M8'],
+};
+
+/** Stückliste der Bohrvorrichtung. */
+export const stueck = (rows: string[][], hervor?: number) => stueckliste(rows, { hervor, titel: 'Stückliste der Bohrvorrichtung' });

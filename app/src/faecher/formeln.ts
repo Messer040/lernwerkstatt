@@ -765,6 +765,8 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     zl7: ['wirkliche Länge = Länge auf dem Papier : Massstabsfaktor'],
     zl9: ['Restmass = d − t_1', 'G_o = N + ES', 'G_u = N + EI'],
     za5: ['wirkliche Länge = Länge auf dem Papier : Massstabsfaktor'],
+    zv5: ['G_oB = N + ES', 'G_uB = N + EI', 'T_B = ES − EI'],
+    zv7: [],
   },
   // Mathe: Gleichungen haben keine Formel. Die übrigen Aufgaben schreiben «Formel ohne Zahlen» selbst (mit Bruchstrich).
   'mathe/formeln': Object.fromEntries(Array.from({ length: 31 }, (_, i) => [`fu${i + 1}`, []])),

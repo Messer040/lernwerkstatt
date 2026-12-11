@@ -379,3 +379,149 @@ const za6 = task({
 
 export const WELLE_TASKS: Task[] = [zl1, zl2, zl3, zl4, zl5, zl6, zl7, zl8, zl9, zl10, zl11];
 export const ANGABEN_TASKS: Task[] = [za1, za2, za3, za4, za5, za6];
+
+// ================================================================= Karte «vorrichtung»: Gruppenzeichnung Bohrvorrichtung
+
+const V_VERWANDT: Record<B.VPos, string> = {
+  grundplatte: 'Das grosse, schraffierte Teil unten mit der Anschlagleiste links ist die Grundplatte.',
+  bohrplatte: 'Der Winkel, der über das Werkstück greift und die Buchse trägt, ist die Bohrplatte.',
+  buchse: 'Die eng schraffierte Hülse im Arm führt den Bohrer: die Bohrbuchse.',
+  schraube: 'Das Teil mit Kopf und Gewinde von unten ist die Zylinderschraube.',
+  stift: 'Der glatte, kurze Bolzen ohne Kopf und Gewinde ist der Zylinderstift.',
+  spann: 'Die Schraube mit geriffeltem Kopf oben drückt auf das Werkstück: die Rändelschraube.',
+};
+const MEHRZAHL: Record<B.VPos, string> = { grundplatte: 'Grundplatten', bohrplatte: 'Bohrplatten', buchse: 'Bohrbuchsen', schraube: 'Zylinderschrauben', stift: 'Zylinderstifte', spann: 'Rändelschrauben' };
+const stueckRows = () => [...B.VPOS].reverse().map((p) => [String(B.VPOS.indexOf(p) + 1), ...B.V_ZEILEN[p]]);
+
+const zv1 = task({
+  id: 'zv1', karte: 'vorrichtung', stufe: 1, familie: 'bild', src: 'nach NA S. 486 (Bohrvorrichtung)',
+  title: 'Teile der Bohrvorrichtung benennen',
+  gen: () => ({ n: ziehe(B.VPOS, 4), o: reihen() }),
+  draw: (p) => B.bohrvorrichtung({ nummern: p.n }),
+  text: () => 'Gruppenzeichnung einer Bohrvorrichtung im Schnitt A-A. Benenne die Teile 1 bis 4.',
+  asks: (p) => (p.n as B.VPos[]).map((v, i) => wahl(`Teil ${i + 1}`, p.o[i], B.VPOS_NAME[v], ziehe(B.VPOS.filter((x) => x !== v), 3).map((x) => [B.VPOS_NAME[x], V_VERWANDT[v]] as [string, string]))),
+  tipps: () => ['Schraffiert = geschnitten. Schrauben, Stifte und volle Bolzen bleiben ungeschnitten.', 'Die Bohrbuchse sitzt genau über der Stelle, an der gebohrt wird.', 'Gewinde erkennst du an den feinen Querstrichen.'],
+  loesung: (p) => (p.n as B.VPos[]).map((v, i) => `${i + 1}: ${B.VPOS_NAME[v]}. ${V_VERWANDT[v]}`),
+  loesungsbild: () => B.bohrvorrichtung({ nummern: B.VPOS }),
+});
+
+const zv2 = task({
+  id: 'zv2', karte: 'vorrichtung', stufe: 1, familie: 'begruenden', src: 'NA S. 471',
+  title: 'Gruppenzeichnung mit Stückliste auf dem Blatt',
+  gen: () => ({ o: reihen() }),
+  draw: () => B.bohrvorrichtung({ nummern: B.VPOS }),
+  text: () => 'Im Vorrichtungsbau stehen Gruppenzeichnung, Stückliste und Einzelteile oft auf demselben Blatt.',
+  asks: (p) => [
+    wahl('a) Warum ist das in der Werkstatt praktisch?', p.o[0], 'Eine Person baut die ganze Vorrichtung zusammen.', [
+      ['Eine Maschine baut die ganze Vorrichtung zusammen.', 'Für automatische Fertigung (CAD-CAM) ist die Methode gerade nicht geeignet.'],
+      ['Eine Person zeichnet die ganze Vorrichtung schneller.', 'Es geht um den Zusammenbau in der Werkstatt, nicht ums Zeichnen.'],
+      ['Eine Firma kauft die ganze Vorrichtung als Normteil.', 'Eine Vorrichtung ist ein Einzelstück, kein Normteil.'],
+    ]),
+    wahl('b) Warum ist das Werkstück mit Strich-Zweipunkt-Linie gezeichnet?', p.o[1], 'Es gehört nicht zur Vorrichtung.', [
+      ['Es ist hinter der Schnittebene.', 'Verdeckte Kanten zeichnet man mit Strichlinien.'],
+      ['Es ist eine Symmetrieachse.', 'Achsen zeichnet man mit Strich-Punktlinie.'],
+      ['Es wird erst später gebohrt.', 'Die Linie sagt «Nachbarteil», nicht «später».'],
+    ]),
+  ],
+  tipps: () => ['NA S. 471: Werkstattpraxis im Vorrichtungsbau.', 'Strich-Zweipunkt-Linie: Nachbarteile, Grenzstellungen, Werkstück in der Vorrichtung.'],
+  loesung: () => ['a) Der Zusammenbau erfolgt oft durch eine Person. Sie hat alles auf einem Blatt. Für CAD-CAM ist das weniger geeignet.', 'b) Strich-Zweipunkt-Linie schmal = Nachbarteil. Das Werkstück ist nur eingelegt, es gehört nicht zur Vorrichtung.'],
+});
+
+const zv3 = task({
+  id: 'zv3', karte: 'vorrichtung', stufe: 2, familie: 'begruenden',
+  title: 'Schnittregeln in der Gruppenzeichnung',
+  gen: () => ({ o: reihen() }),
+  draw: () => B.bohrvorrichtung({ nummern: B.VPOS }),
+  text: () => 'Teil 3 (Bohrbuchse) ist geschnitten, die Teile 4, 5 und 6 nicht.',
+  asks: (p) => [
+    wahl('a) Warum ist die Bohrbuchse geschnitten?', p.o[0], 'Sie ist hohl, der Schnitt zeigt die Bohrung.', [
+      ['Sie ist gehärtet, der Schnitt zeigt die Härte.', 'Die Härte steht in der Stückliste, nicht in der Schraffur.'],
+      ['Sie ist ein Normteil, der Schnitt zeigt die Norm.', 'Normteile wie Schrauben bleiben gerade ungeschnitten.'],
+      ['Sie ist eingepresst, der Schnitt zeigt die Passung.', 'Die Passung steht als Toleranzklasse in der Einzelteilzeichnung.'],
+    ]),
+    wahl('b) Warum hat sie eine engere Schraffur als die Bohrplatte?', p.o[1], 'Angrenzende Teile müssen sich unterscheiden.', [
+      ['Angrenzende Teile müssen gleich aussehen.', 'Gleiche Schraffur würde die Teile verschmelzen lassen.'],
+      ['Enge Schraffur steht für Kunststoff.', 'Beide Teile sind aus Stahl. Der Abstand trennt nur die Teile.'],
+      ['Enge Schraffur steht für kleine Masse.', 'Der Abstand hängt nicht von den Massen ab.'],
+    ]),
+  ],
+  tipps: () => ['Volle Teile (Schrauben, Stifte, Bolzen) schneidet man längs nicht.', 'Nachbarteile: andere Richtung oder anderer Abstand der Schraffur.'],
+  loesung: () => ['a) Die Buchse ist ein Hohlkörper. Erst der Schnitt zeigt die Führungsbohrung für den Bohrer.', 'b) Aneinanderstossende Teile bekommen verschiedene Schraffuren (Richtung oder Abstand). Jedes Teil hat überall dieselbe Schraffur.'],
+});
+
+const zv4 = task({
+  id: 'zv4', karte: 'vorrichtung', stufe: 2, familie: 'begruenden',
+  title: 'Schraube oder Stift?',
+  gen: () => ({ o: reihen() }),
+  draw: () => B.bohrvorrichtung({ nummern: ['schraube', 'stift'] }),
+  text: () => 'Die Bohrplatte ist mit Zylinderschrauben (1) und Zylinderstiften (2) auf der Grundplatte befestigt.',
+  asks: (p) => [
+    wahl('a) Aufgabe der Zylinderschraube', p.o[0], 'Sie presst die Teile zusammen.', [['Sie legt die Lage genau fest.', 'Eine Schraube hat Spiel im Durchgangsloch. Genau legt sie nichts fest.'], ['Sie führt den Bohrer genau.', 'Das macht die Bohrbuchse.'], ['Sie spannt das Werkstück fest.', 'Das macht die Rändelschraube.']]),
+    wahl('b) Aufgabe des Zylinderstifts', p.o[1], 'Er legt die Lage genau fest.', [['Er presst die Teile zusammen.', 'Ein Stift hat keinen Kopf und kein Gewinde. Er hält nicht zusammen.'], ['Er führt den Bohrer genau.', 'Das macht die Bohrbuchse.'], ['Er spannt das Werkstück fest.', 'Das macht die Rändelschraube.']]),
+  ],
+  tipps: () => ['Was passiert, wenn man die Bohrplatte abnimmt und wieder montiert?', 'Stifte sitzen mit Passung (m6) in geriebenen Bohrungen.'],
+  loesung: () => ['a) Schrauben halten die Teile zusammen (Kraftschluss).', 'b) Stifte sitzen ohne Spiel. Nach dem Wiederzusammenbau sitzt die Bohrbuchse genau am alten Ort.'],
+});
+
+const zv5 = task({
+  id: 'zv5', karte: 'vorrichtung', stufe: 2, familie: 'rechnen', src: 'NA Tab. 107/1',
+  title: 'Führungsbohrung der Bohrbuchse',
+  gen: () => pick(D.BUCHSEN),
+  draw: () => B.bohrvorrichtung({ nummern: ['buchse'] }),
+  text: (p) => { const [u, o] = D.abmass(p.d, 'F7'); return `geg.: Bohrbuchse (1), Bohrung ⌀${p.d} F7. Aus NA Tab. 107/1 (${D.BAND_TEXT[D.band(p.d)]} mm): ES = ${su(o)} µm, EI = ${su(u)} µm.<br>ges.: Höchstmass G<sub>oB</sub>, Mindestmass G<sub>uB</sub>, Toleranz T<sub>B</sub>.`; },
+  asks: (p) => { const g = D.grenzmasse(p.d, 'F7'); return [mm('a) G_oB', g.go), mm('b) G_uB', g.gu), um('c) T_B', g.T)]; },
+  fehler: (p) => { const [u, o] = D.abmass(p.d, 'F7'); return [
+    { ask: 1, v: p.d, msg: `Bei F liegt das ganze Feld über der Nulllinie: EI = ${su(u)} µm, nicht 0.` },
+    { ask: 2, v: o, msg: 'Toleranz = ES − EI. Das untere Abmass ist nicht 0.' },
+  ]; },
+  tipps: () => ['Grossbuchstabe: Bohrung. Beide Abmasse von F sind positiv.', 'G_oB = N + ES, G_uB = N + EI.', 'Die Bohrung ist immer etwas grösser als der Bohrer: Er soll gleiten, aber nicht wackeln.'],
+  loesung: (p) => { const [u, o] = D.abmass(p.d, 'F7'), g = D.grenzmasse(p.d, 'F7'); return [
+    `a) G<sub>oB</sub> = ${p.d} + ${fmt(o / 1000, 3)} = ${m3(g.go)} mm`, `b) G<sub>uB</sub> = ${p.d} + ${fmt(u / 1000, 3)} = ${m3(g.gu)} mm`, `c) T<sub>B</sub> = ${o} − ${u} = ${g.T} µm`,
+  ]; },
+});
+
+const zv6 = task({
+  id: 'zv6', karte: 'vorrichtung', stufe: 3, familie: 'rechnen', src: 'NA Tab. 106/1, 107/1',
+  title: 'Bohrbuchse in der Bohrplatte: Passung',
+  gen: () => ({ ...pick(D.BUCHSEN), o: reihen() }),
+  draw: () => B.bohrvorrichtung({ nummern: ['buchse', 'bohrplatte'] }),
+  text: (p) => { const b = D.abmass(p.D, 'H7'), w = D.abmass(p.D, 'n6'); return `geg.: Bohrbuchse (1) aussen ⌀${p.D} n6 (es = ${su(w[1])} µm, ei = ${su(w[0])} µm) in der Bohrplatte (2) ⌀${p.D} H7 (ES = ${su(b[1])} µm, EI = 0).<br>ges.: a) Höchstspiel P<sub>SH</sub>, b) Höchstübermass P<sub>ÜH</sub> (mit Vorzeichen), c) Passungsart.`; },
+  asks: (p) => { const r = D.passung(p.D, 'H7', 'n6'); return [
+    { ...um('a) P_SH', r.psh) },
+    { ...um('b) P_ÜH', r.psm) },
+    wahl('c) Passungsart', p.o[0], r.art, (['Spielpassung', 'Übermasspassung', 'Presspassung'] as const).filter((x) => x !== r.art).map((x) => [x, 'Es gibt Spiel und Übermass: Höchstspiel positiv, Höchstübermass negativ.'] as [string, string])),
+  ]; },
+  fehler: (p) => { const b = D.abmass(p.D, 'H7'), w = D.abmass(p.D, 'n6'); return [
+    { ask: 0, v: b[1] - w[1], msg: 'Höchstspiel = grösste Bohrung − kleinste Welle = ES − ei.' },
+    { ask: 1, v: -(b[0] - w[1]), msg: 'Nach Buch hat das Übermass ein Minuszeichen: P_ÜH = EI − es.' },
+  ]; },
+  tipps: () => ['Höchstspiel: grösste Bohrung, kleinste Welle.', 'Höchstübermass: kleinste Bohrung, grösste Welle (EI − es, negativ).', 'Positives Höchstspiel und negatives Höchstübermass: beides ist möglich.'],
+  loesung: (p) => { const b = D.abmass(p.D, 'H7'), w = D.abmass(p.D, 'n6'), r = D.passung(p.D, 'H7', 'n6'); return [
+    `a) P<sub>SH</sub> = ES − ei = ${b[1]} − ${w[0]} = ${r.psh} µm`,
+    `b) P<sub>ÜH</sub> = EI − es = 0 − ${w[1]} = ${r.psm} µm`,
+    `c) ${r.art}: Die Buchse wird eingepresst, kann aber auch einmal mit wenig Spiel sitzen.`,
+  ]; },
+});
+
+const zv7 = task({
+  id: 'zv7', karte: 'vorrichtung', stufe: 2, familie: 'bild',
+  title: 'Stückliste der Bohrvorrichtung lesen',
+  gen: () => ({ z: pick([3, 4, 5]), o: reihen() }),
+  draw: (p) => B.stueck(stueckRows(), 5 - p.z),
+  text: (p) => `Lies in der Stückliste der Bohrvorrichtung die Position ${p.z + 1}.`,
+  asks: (p) => {
+    const pos = B.VPOS[p.z];
+    return [
+      zahl(`a) Wie viele ${MEHRZAHL[pos]} braucht es?`, Number(B.V_ZEILEN[pos][0]), 'Stück', 0),
+      wahl('b) Was bedeutet «Katalogteil» bei der Bohrbuchse?', p.o[0], 'Man kauft sie fertig ein und zeichnet sie nicht.', [
+        ['Man kauft sie roh ein und bearbeitet sie selbst.', 'Katalogteile werden fertig eingebaut, ohne eigene Fertigungszeichnung.'],
+        ['Man fertigt sie selbst nach einer Norm-Zeichnung.', 'Dann bräuchte es eine Einzelteilzeichnung.'],
+        ['Man zeichnet sie und lässt sie auswärts fertigen.', 'Bei Katalogteilen verzichtet man auf die Herstellbemassung.'],
+      ]),
+    ];
+  },
+  tipps: () => ['Die Spalte «Stk.» gibt die Menge je Baugruppe.', 'Bei Norm-, Einkaufs- und Katalogteilen verzichtet man auf die Herstellbemassung (NA S. 474).'],
+  loesung: (p) => { const pos = B.VPOS[p.z]; return [`a) ${B.V_ZEILEN[pos][0]} Stück (Position ${p.z + 1}).`, 'b) Katalogteile kauft man fertig ein. Es gibt keine eigene Fertigungszeichnung.']; },
+});
+
+export const VORRICHTUNG_TASKS: Task[] = [zv1, zv2, zv3, zv4, zv5, zv6, zv7];
