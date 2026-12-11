@@ -409,17 +409,19 @@ const fl16 = task<P16>({
   ],
 });
 
-interface P17 { D: number; n: number }
+interface P17 { D: number; n: number; wahr: boolean }
 const fl17 = task<P17>({
   id: 'fl17', karte: 'kreis', stufe: 3, familie: 'waswaere', title: 'Ein Rohr wird zu mehreren', src: K('Rohrverzweigung, Idee RB S. 51'),
   // Kontrolle RB S. 51 Nr. 6: 38,1 mm auf 3 Rohre → 22,0 mm
-  gen: erst({ D: 60, n: 3 }, () => ({ D: rng(30, 100, 5), n: pick([2, 3, 4]) })),
+  gen: erst({ D: 60, n: 3, wahr: false }, () => ({ D: rng(30, 100, 5), n: pick([2, 3, 4]), wahr: pick([true, false]) })),
   draw: (p) => B.verzweigung(p.D, p.n),
   text: (p) => `Ein Rohr mit ${mm(p.D)} Innendurchmesser verzweigt sich auf ${p.n} gleiche Rohre. Zusammen sollen sie gleich viel freien Querschnitt haben wie das grosse Rohr.<br>${gg(`D = ${mm(p.D)}, n = ${p.n}`, 'a) A des grossen Rohrs in cm², b) d eines kleinen Rohrs in mm')}`,
   asks: (p) => [
     { k: 'a) A', unit: 'cm²', v: kr(p.D) / 100, d: 2 },
     { k: 'b) d', unit: 'mm', v: p.D / Math.sqrt(p.n), d: 1 },
-    RF(`c) «${p.n} Rohre mit D : ${p.n} Innendurchmesser wären auch genug.»`, false, `Falsch: Ein Rohr mit D : ${p.n} hat nur 1/${p.n ** 2} der Fläche. ${p.n} Stück geben zusammen nur 1/${p.n} des grossen Rohrs.`),
+    p.wahr
+      ? RF(`c) «Ist D doppelt so gross, brauchen auch die ${p.n} kleinen Rohre den doppelten Durchmesser.»`, true, `Doch: d = D : √${p.n}. Der Faktor 2 geht direkt auf d über.`)
+      : RF(`c) «${p.n} Rohre mit D : ${p.n} Innendurchmesser wären auch genug.»`, false, `Falsch: Ein Rohr mit D : ${p.n} hat nur 1/${p.n ** 2} der Fläche. ${p.n} Stück geben zusammen nur 1/${p.n} des grossen Rohrs.`),
   ],
   fehler: (p) => nurKlar([
     { ask: 0, v: (4 * kr(p.D)) / 100, msg: 'd statt r eingesetzt: Es fehlt «: 4».' },
@@ -432,7 +434,9 @@ const fl17 = task<P17>({
     `a) A = ${bruch(`π · (${mm(p.D)})²`, '4')} = ${mm2(kr(p.D), 1)} = ${b(cm2(kr(p.D) / 100, 2))}`,
     `b) Ein kleines Rohr: ${mm2(kr(p.D), 1)} : ${p.n} = ${mm2(kr(p.D) / p.n, 1)}`,
     `d = ${wurzel(bruch(`4 · ${mm2(kr(p.D) / p.n, 1)}`, 'π'))} = ${b(mm(p.D / Math.sqrt(p.n), 1))}`,
-    `c) Falsch. Halber Durchmesser heisst nur ein Viertel Fläche. Die Fläche hängt von d² ab.`,
+    p.wahr
+      ? `c) Richtig. d = D : √${p.n}. Wird D doppelt so gross, wird auch d doppelt so gross. Die Flächen werden beide 4-mal so gross.`
+      : `c) Falsch. Ein Rohr mit D : ${p.n} hat nur 1/${p.n ** 2} der Fläche, denn die Fläche hängt von d² ab. ${p.n} Stück geben zusammen nur 1/${p.n} des grossen Rohrs.`,
   ],
 });
 
