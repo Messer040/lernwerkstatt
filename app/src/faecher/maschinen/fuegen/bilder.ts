@@ -3,7 +3,7 @@
 // Überlappverbindungen mit Kräften (magenta), Spannscheiben (Reibung), Schnapphaken, Schweisspositionen, Schlussarten.
 // Blueprint-Stil (Erklärbilder von Abläufen): Schweissbrenner (MAG, WIG, Stabelektrode), Kapillarwirkung im Lötspalt.
 // Gasflaschen-Farben genau nach Tabellenbuch S. 400 und 407 (Schulter verbindlich, Mantel nicht genormt).
-import { C, blatt, el, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, gross, line, massH, massV, ref, txt } from '../../../core/draw/svg';
 import { BP, bpBlatt, e, glanz, medium, metall, strahl, titel, url } from '../../../core/draw/blueprint';
 import { GASE, REGEL, type GasId } from './rechnen';
 
@@ -60,7 +60,7 @@ export const NAHTNAME: Record<NahtArt, string> = { kehl: 'Kehlnaht', kehl2: 'Dop
  * V/X: t = Nahtdicke (Blechdicke), s = Spalt, alpha = Öffnungswinkel. I: t, s. Kehlnaht: a.
  */
 export function nahtQuer(o: { art: NahtArt; t?: number; s?: number; alpha?: number; a?: number; lab?: { t?: string; s?: string; alpha?: string; a?: string }; info?: string }) {
-  const h = o.info ? 300 : 270;
+  const h = (o.info ? 30 : 0) + (o.art === 'V' || o.art === 'X' ? 300 : 270);
   const sv = blatt(h, NAHTNAME[o.art]);
   const lab = o.lab ?? {};
   const x0 = 300;
@@ -128,7 +128,7 @@ export function nahtQuer(o: { art: NahtArt; t?: number; s?: number; alpha?: numb
     winkel(sv, x0, cyA, r - 4, wR, wL, lab.alpha ?? 'α');
   }
   if (o.info) txt(sv, 320, h - 16, o.info, { 'text-anchor': 'middle', 'font-size': 17, fill: C.INK });
-  return sv;
+  return gross(sv, 17);
 }
 
 /** Stabelektrode d × ℓ mit Einspannende (Stummel 30 mm) und nutzbarer Länge ℓ_E. */
@@ -150,7 +150,7 @@ export function elektrode(o: { d?: string; l?: string; zeigeE?: boolean } = {}) 
   line(s, x2 + 24, y + 34, x2 + 24, y + 12, { 'marker-end': ref(s, 'D') });
   blau(s, x2 + 24, y - 40, o.d ? `⌀${o.d}` : 'd');
   txt(s, 320, 205, 'Stummelverlust beim Einspannen: 30 mm', { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
-  return s;
+  return gross(s, 17);
 }
 
 /** Kreisring auf Gehäuse, innen und aussen mit Kehlnaht umlaufend verschweisst (Draufsicht). */
@@ -166,7 +166,7 @@ export function kreisring(o: { D: string; d: string; a?: string }) {
   line(s, cx - r, cy + 22, cx + r, cy + 22, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
   blau(s, cx, cy + 46, `⌀${o.d}`);
   if (o.a) txt(s, 320, 322, `Kehlnaht a = ${o.a} mm innen und aussen`, { 'text-anchor': 'middle', 'font-size': 16, fill: NAHTRAND });
-  return s;
+  return gross(s, 17);
 }
 
 /** Absperrgitter (Draufsicht, Ausschnitt): Grundträger mit Füllstäben Hohlprofil 60 × 40 × 4. */
@@ -186,7 +186,7 @@ export function gitter(o: { rand?: string; licht?: string; b?: string } = {}) {
   massH(s, x0 + rw, x0 + rw + bw, y + H + 40, o.b ?? '40', y + 75, y + 75, { aussen: false });
   massH(s, x0 + rw + bw, x0 + rw + bw + lw, y + H + 40, o.licht ?? '140', y + 75, y + 75);
   txt(s, 330, 40, 'Hohlprofil 60 × 40 × 4, ringsum geschweisst', { 'text-anchor': 'middle', 'font-size': 16, fill: C.INK });
-  return s;
+  return gross(s, 17);
 }
 
 /** Eine Gasflasche: Schulter und Mantel farbig (Farben nach Tabellenbuch S. 407). */
@@ -207,7 +207,7 @@ export function flaschen(o: { gase: GasId[]; frage?: boolean; mantel?: boolean; 
     const G = GASE[g], x = 20 + gap + i * (w + gap);
     flascheZeichnen(s, x, 50, w, 190, o.schulterFrage ? '#ffffff' : G.css, o.mantel === false || o.schulterFrage ? '#8a8e92' : G.cssMantel, o.frage ? '?' : G.name.replace('Argon-Kohlendioxid-Gemisch', 'Ar-CO₂'), 270);
     if (o.schulterFrage) txt(s, x + w / 2, 84, '?', { 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: C.V });
-    txt(s, x + w + 6, 72, 'Schulter', { 'font-size': 13, fill: C.GRAU });
+    if (n === 1) txt(s, x + w + 6, 72, 'Schulter', { 'font-size': 17, fill: C.GRAU });
   });
   if (o.manometer) {
     const cx = 470, cy = 110;
@@ -220,7 +220,7 @@ export function flaschen(o: { gase: GasId[]; frage?: boolean; mantel?: boolean; 
     txt(s, cx, cy + 82, o.manometer, { 'text-anchor': 'middle', 'font-size': 18, fill: C.V, 'font-weight': 700 });
     line(s, cx, cy, cx - 22, cy - 28, { 'stroke-width': 3, stroke: C.V });
   }
-  return s;
+  return gross(s, 17);
 }
 
 /** Allgemeine Kennzeichenregel (TB S. 406): vier Schulterfarben nach der Gefahr. */
@@ -235,7 +235,7 @@ export function kennregel(o: { frage?: number } = {}) {
     else if (o.frage === i) txt(s, x + 50, 172, '?', { 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700, fill: C.V });
   });
   txt(s, 320, 225, '→ abnehmende Gefahr →', { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
-  return s;
+  return gross(s, 17);
 }
 
 /** Text mit «l_ü» (ü tiefgestellt): Platzhalter «l_ü» im Text wird ersetzt. */
@@ -265,7 +265,7 @@ export function ueberlapp(o: { art: 'kleben' | 'loeten'; F?: string; l?: string;
     txt(s, xA + 34, yU + d + 60, o.F ?? 'F', { fill: C.F, 'font-weight': 600, 'font-size': 18 });
     txt(s, 420, 250, 'Die Kraft zieht das Blech', { 'font-size': 17, fill: C.GRAU, 'text-anchor': 'middle' });
     txt(s, 420, 274, 'vom Rand der Schicht weg', { 'font-size': 17, fill: C.GRAU, 'text-anchor': 'middle' });
-    return s;
+    return gross(s, 17);
   }
   s.append(el('rect', { x: xB, y, width: xD - xB, height: d, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
   s.append(el('rect', { x: xB, y: y + d, width: xC - xB, height: 6, fill: farbe, stroke: C.INK, 'stroke-width': 1 }));
@@ -273,7 +273,7 @@ export function ueberlapp(o: { art: 'kleben' | 'loeten'; F?: string; l?: string;
   line(s, xA - 4, yU + d / 2, xA - 74, yU + d / 2, { stroke: C.F, 'stroke-width': 3.2, 'marker-end': ref(s, 'F') });
   txt(s, xA - 40, yU + d / 2 + 30, o.F ?? 'F', { fill: C.F, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'middle' });
   line(s, xD + 4, y + d / 2, xD + 70, y + d / 2, { stroke: C.F, 'stroke-width': 3.2, 'marker-end': ref(s, 'F') });
-  txt(s, xD + 36, y - 12, o.F ?? 'F', { fill: C.F, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'middle' });
+  txt(s, 634, y - 12, o.F ?? 'F', { fill: C.F, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'end' });
   massH(s, xB, xC, y - 34, '', y, y);
   lue(s, (xB + xC) / 2, y - 40, o.l ?? 'l_ü');
   if (o.s) massV(s, y, y + d, xB - 26, o.s, xB);
@@ -284,7 +284,7 @@ export function ueberlapp(o: { art: 'kleben' | 'loeten'; F?: string; l?: string;
   s.append(el('rect', { x: xB, y: yT, width: xC - xB, height: bT, fill: farbe, opacity: 0.55, stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': '6 3' }));
   massV(s, yT, yT + bT, xD + 26, o.b ?? 'b', xD);
   lue(s, (xB + xC) / 2, yT + bT + 28, 'Fläche A = b · l_ü', { fill: C.GRAU, 'font-size': 16 });
-  return s;
+  return gross(s, 17);
 }
 
 /** Sägeblatt zwischen Anlage und Spannscheibe (Schnitt). Reibflächen rot, F_N magenta. */
@@ -305,7 +305,7 @@ export function spannscheiben(o: { FN?: string } = {}) {
   txt(s, 300, 255, 'Spannscheibe', { 'font-size': 16 });
   txt(s, 345, 105, 'Mutter', { 'font-size': 16 });
   txt(s, 460, 250, 'rot: 2 Reibflächen', { 'font-size': 16, fill: '#d32f2f' });
-  return s;
+  return gross(s, 17);
 }
 
 /** Schnapphaken durch ein Blech: lösbar (Nase mit zwei Schrägen) oder unlösbar (Nase innen mit Planfläche). */
@@ -321,7 +321,7 @@ export function schnapp(o: { loesbar: boolean; namen?: boolean }) {
     txt(s, 200, 120, 'elastischer Haken', { 'font-size': 16, 'text-anchor': 'middle' });
     txt(s, 430, 236, o.loesbar ? 'Nase: Schräge oben und unten' : 'Nase oben: Planfläche', { 'font-size': 16, 'text-anchor': 'middle' });
   }
-  return s;
+  return gross(s, 17);
 }
 
 /** Schweissposition nach ISO 6947 schematisch: Bleche grau, Naht braun, Brenner dunkel, Schwerkraft nach unten. */
@@ -355,7 +355,7 @@ export function position(o: { pos: string }) {
   }
   line(s, 590, 60, 590, 120, { stroke: C.GRAU, 'stroke-width': 2, 'marker-end': ref(s, 'L') });
   txt(s, 590, 145, 'unten', { 'font-size': 15, fill: C.GRAU, 'text-anchor': 'middle' });
-  return s;
+  return gross(s, 17);
 }
 
 export type Schluss = 'form' | 'kraft' | 'vorgespannt' | 'stoff';
@@ -389,7 +389,7 @@ export function schluss(o: { art: Schluss; namen?: boolean }) {
     poly(s, [[331, 130], [331, 108], [353, 130]], { fill: NAHTRAND });
     if (o.namen) txt(s, cx, 200, 'Schweissnaht', { 'text-anchor': 'middle', 'font-size': 16 });
   }
-  return s;
+  return gross(s, 17);
 }
 
 // ======================= Blueprint =======================
@@ -416,8 +416,8 @@ export function brenner(o: { art: Brenner; namen?: boolean }) {
     s.append(e('ellipse', { cx, cy: yW - 30, rx: 60, ry: 34, fill: BP.GAS, opacity: 0.6, filter: url(s, 'weich') }));
     if (o.namen) {
       titel(s, 150, 40, 'Stabelektrode', { 'font-size': 18 });
-      titel(s, 470, yW - 36, 'Schlacke', { 'font-size': 16 });
-      titel(s, cx + 100, yW - 80, 'Schutzgasmantel', { 'font-size': 15 });
+      titel(s, 470, yW - 36, 'Schlacke', { 'font-size': 18 });
+      titel(s, cx + 100, yW - 80, 'Schutzgasmantel', { 'font-size': 18 });
     }
     return s;
   }
@@ -431,9 +431,9 @@ export function brenner(o: { art: Brenner; namen?: boolean }) {
     strahl(s, [[cx, yW - 24], [cx, yW - 2]], BP.STRAHL_BLAU, 4);
     glanz(s, cx, yW - 10, 28, BP.STRAHL_BLAU);
     if (o.namen) {
-      titel(s, cx + 150, 70, 'Drahtelektrode', { 'font-size': 17 });
-      titel(s, cx + 150, 95, 'schmilzt ab', { 'font-size': 14, fill: BP.TEXT2 });
-      titel(s, cx - 170, 230, 'Schutzgas', { 'font-size': 17 });
+      titel(s, cx + 150, 70, 'Drahtelektrode', { 'font-size': 18 });
+      titel(s, cx + 150, 95, 'schmilzt ab', { 'font-size': 18, fill: BP.TEXT2 });
+      titel(s, cx - 170, 230, 'Schutzgas', { 'font-size': 18 });
     }
   } else {
     s.append(e('path', { d: `M${cx - 4},${yD + 66} L${cx + 4},${yD + 66} L${cx + 1},${yW - 26} L${cx - 1},${yW - 26} Z`, fill: '#d6d9de' }));
@@ -443,9 +443,9 @@ export function brenner(o: { art: Brenner; namen?: boolean }) {
     s.append(e('line', { x1: cx - 34, y1: yW - 6, x2: cx - 220, y2: yW - 110, stroke: url(s, 'messingH'), 'stroke-width': 7, 'stroke-linecap': 'round' }));
     s.append(e('line', { x1: cx - 34, y1: yW - 6, x2: cx - 220, y2: yW - 110, stroke: '#d9b560', 'stroke-width': 5, 'stroke-linecap': 'round' }));
     if (o.namen) {
-      titel(s, cx + 160, 230, 'Wolframelektrode', { 'font-size': 17 });
-      titel(s, cx + 160, 255, 'schmilzt nicht', { 'font-size': 14, fill: BP.TEXT2 });
-      titel(s, cx - 190, 150, 'Zusatzstab', { 'font-size': 17 });
+      titel(s, cx + 160, 230, 'Wolframelektrode', { 'font-size': 18 });
+      titel(s, cx + 160, 255, 'schmilzt nicht', { 'font-size': 18, fill: BP.TEXT2 });
+      titel(s, cx - 190, 150, 'Zusatzstab', { 'font-size': 18 });
     }
   }
   return s;
@@ -463,10 +463,10 @@ export function kapillar(o: { namen?: boolean } = {}) {
   metall(s, 380, 60, 60, yB - 40, 'metall'); metall(s, 470, 60, 60, yB - 40, 'metall');
   s.append(e('rect', { x: 440, y: yB - 40, width: 30, height: 40, fill: '#e6c766', filter: url(s, 'schein') }));
   if (o.namen) {
-    titel(s, 183, 45, 'Lötspalt', { 'font-size': 17 });
-    titel(s, 455, 45, 'Lötfuge', { 'font-size': 17 });
-    titel(s, 183, 330, '0,05 … 0,2 mm', { 'font-size': 15, roh: 1 });
-    titel(s, 455, 330, 'zu breit', { 'font-size': 15 });
+    titel(s, 183, 45, 'Lötspalt', { 'font-size': 18 });
+    titel(s, 455, 45, 'Lötfuge', { 'font-size': 18 });
+    titel(s, 183, 330, '0,05 … 0,2 mm', { 'font-size': 18, roh: 1 });
+    titel(s, 455, 330, 'zu breit', { 'font-size': 18 });
   }
   return s;
 }

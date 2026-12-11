@@ -492,6 +492,12 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **P28 Keilwinkel: α (Rechenbuch) oder β (Tabellenbuch)?** (S, 11.12., Elias fragen): RB S. 92 Nr. 7 schreibt «Winkel α = 30°», TB S. 36 β. Formelkarte und m21–m23 nutzen β (TB), die Karteikarte «Keil» noch α. Welches Zeichen gilt an der Prüfung? Dann Karteikarte angleichen.
 - [ ] (S, 11.12., P28) RB S. 263 Nr. 2 Bandförderer: ganze Tabelle (6 Zeilen) als eigene Tabellen-Aufgabe; m39 fragt nur eine Zeile (Winkel aus F_H) und Teil b.
 
+- [ ] **P45 Fügen: Lagen der Kehlnaht a = 10 und 12 – Rechenbuch oder Tabellenbuch?** (S, 11.12., Elias fragen): RB S. 258 Tabelle 1: a = 10 → 1 W + 4 D (Elektrodenbedarf je Lage), TB S. 401: 1 W + 2 F + 2 D (nur Nahtmasse). Gleiche Nahtmassen. Die App rechnet nach RB (fg17, fg19).
+- [ ] **P45 Fügen: Formelzeichen Nahtdicke und Spalt** (S, 11.12., Elias fragen): RB S. 257 schreibt Nahtdicke a und Spalt s, TB S. 401–402 Nahtdicke s (bzw. t) und Spalt b. Formelkarte zeigt beide, Aufgaben nach RB. Welche Schreibweise gilt in der Schule?
+- [ ] (S, 11.12., P45) RB S. 259 Nr. 3 (Abdeckplatte), Nr. 4 (Versteifungsblech) und Nr. 8 (Doppel-V-Naht, Mass 10 je Hälfte?) noch nicht als eigene App-Aufgabe: Geometrie nur im Bild, Annahmen in der Aufgabenbank `schmelzschweissen.json`. fg21 (X-Naht) mit eigenen Werten.
+- [ ] (M, 11.12., P45) Fügen ergänzen: Brennschneiden mit Schnittqualität und Grenzabmassen (TB S. 404–405, ISO 9013), Schweissanweisung WPS und Schweisserprüfung (TB S. 403), Prüfen von Schweissnähten (FK S. 260), Strom-Spannungs-Kennlinie (FK S. 250), MAG-Einstellwerte (TB S. 402).
+- [ ] (S, 11.12., P45 Optik) Bild `position()` (fg9, Schweisspositionen) zeigt den Brenner nur als Stab. Schöner: kleiner Brenner wie im Blueprint-Bild, Naht und Bleche etwas grösser.
+
 ## Buchklärung 11.12. – Korrekturen offen (Quelle: Bücher als PDF, Elias 11.12.)
 
 Alle Metall-Bücher liegen jetzt als PDF mit Bildern im privaten Repo (`unterlagen/pdf/`, je README + `SEITEN.txt`, Seiten mit `pdftocairo -cropbox` rendern). Regel Elias 11.12.: **Es zählen die Bücher** (FK, RB, TB, NA). Achtung: Elias' gedruckte TB- und NA-Ausgaben haben andere Seitenzahlen als die PDFs.
