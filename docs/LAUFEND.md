@@ -10,7 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | Q1 Kontrolle nach P30–P38: Tests stabil (sv32), Bild-Check-Funde in fertigen Kapiteln (zlesen, normbezeichnungen, fe-c, lagerarten la35) | LW 6 Agenten P30–P37 | nur fertige Kapitel: `zeichnung/zeichnungen-lesen`, `normbezeichnungen`, `werkstoff/fe-c`, `bezeichnung`, `maschinen/lagerarten`, `schrauben` | 11.12. 23:31 | – | Funde sammeln |
-| P50 Werkstückelemente | LW 6 Agenten P30–P37 | `zeichnung/werkstueckelemente` | 11.12. 23:34 | – | siehe BUECHER.md |
+| P50 Werkstückelemente | LW 6 Agenten P30–P37 | `zeichnung/werkstueckelemente` | 11.12. 23:34 | 00:14: Kapitel mit 42 Aufgaben we1–we42, Bausteine `core/draw/werkstueck.ts`, Buchtest (a95deb7) | Bildcheck, Screenshots, Docs, Abschluss |
 | P43 Bohren, Senken, Reiben | LW 6 Agenten P30–P37 | `fertigung/bohren` | 11.12. 23:59 | – | siehe BUECHER.md |
 | P44 Fräsen | LW 6 Agenten P30–P37 | `fertigung/fraesen` | 11.12. 00:07 | – | siehe BUECHER.md |
 | P51 Fach Steuerungstechnik + Logik | LW 6 Agenten P30–P37 | `steuerung/logik` (+ `faecher/index.ts`) | 11.12. 00:11 | – | siehe BUECHER.md |
