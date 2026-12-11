@@ -63,18 +63,18 @@ export function profil(z: number[]) {
   return s;
 }
 
-/** Tabelle der alten Rauheitsklassen N1–N12. */
+/** Tabelle der alten Rauheitsklassen N1–N12 (zwei Zeilen, damit die Schrift am Handy gross bleibt). */
 export function nKlassen(hervor?: number) {
-  const s = blatt(130, 'Rauheitsklassen N1 bis N12 mit Ra in µm');
+  const s = blatt(250, 'Rauheitsklassen N1 bis N12 mit Ra in µm');
   const ra = ['0,025', '0,05', '0,1', '0,2', '0,4', '0,8', '1,6', '3,2', '6,3', '12,5', '25', '50'];
-  const x0 = 14, w = 51;
+  const x0 = 20, w = 100, h = 92;
   ra.forEach((v, i) => {
-    const x = x0 + i * w, on = hervor === i + 1;
-    s.append(el('rect', { x, y: 30, width: w, height: 80, fill: on ? '#fff3cd' : i % 2 ? '#f4f6f9' : '#fff', stroke: '#c9ced6' }));
-    txt(s, x + w / 2, 60, `N${i + 1}`, { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700 });
-    txt(s, x + w / 2, 94, v, { 'text-anchor': 'middle', 'font-size': 15, fill: C.L });
+    const x = x0 + (i % 6) * w, y = 42 + Math.floor(i / 6) * (h + 14), on = hervor === i + 1;
+    s.append(el('rect', { x, y, width: w, height: h, fill: on ? '#fff3cd' : i % 2 ? '#f4f6f9' : '#fff', stroke: '#c9ced6' }));
+    txt(s, x + w / 2, y + 36, `N${i + 1}`, { 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 700 });
+    txt(s, x + w / 2, y + 74, v, { 'text-anchor': 'middle', 'font-size': 24, fill: C.L });
   });
-  txt(s, x0, 22, 'Ra in µm (alte Rauheitsklassen)', { 'font-size': 18, fill: C.GRAU });
+  txt(s, x0, 28, 'Ra in µm (alte Rauheitsklassen)', { 'font-size': 22, fill: C.GRAU });
   return s;
 }
 
@@ -196,20 +196,19 @@ export function gussteil(h: number, z: string) {
 
 /** Sechs Rillenrichtungen. */
 export function rillen() {
-  const s = blatt(140, 'Sechs Zeichen für die Rillenrichtung');
-  ['=', '⊥', 'X', 'M', 'C', 'R'].forEach((r, i) => symbol(s, 50 + i * 104, 110, { art: 'spanend', rille: r, lang: false, k: 6, fs: 22 }));
+  const s = blatt(300, 'Sechs Zeichen für die Rillenrichtung');
+  ['=', '⊥', 'X', 'M', 'C', 'R'].forEach((r, i) => symbol(s, 100 + (i % 3) * 210, 125 + Math.floor(i / 3) * 140, { art: 'spanend', rille: r, lang: false, k: 9, fs: 30 }));
   return s;
 }
 
-/** Vier Symbole A–D mit Ra 3,2 (für Zuordnung). */
+/** Vier Symbole A–D mit Ra 3,2 (für Zuordnung), zwei Reihen. */
 export function vierSymbole() {
-  const s = blatt(180, 'Vier Oberflächensymbole A bis D');
-  const s2 = s;
-  const o = { k: 5, fs: 17, w: 11 };
-  symbol(s2, 40, 120, { ...o, art: 'spanend', ra: 'Ra 3,2', lbl: 'A' });
-  symbol(s2, 200, 120, { ...o, art: 'spanlos', ra: 'Ra 3,2', lbl: 'B' });
-  symbol(s2, 360, 120, { ...o, ra: 'Ra 3,2', lbl: 'C' });
-  symbol(s2, 520, 120, { ...o, art: 'spanend', ra: 'Ra 3,2', ra2: 'Ra 0,8', lbl: 'D' });
+  const s = blatt(390, 'Vier Oberflächensymbole A bis D');
+  const o = { k: 8, fs: 26, w: 11 };
+  symbol(s, 110, 140, { ...o, art: 'spanend', ra: 'Ra 3,2', lbl: 'A' });
+  symbol(s, 410, 140, { ...o, art: 'spanlos', ra: 'Ra 3,2', lbl: 'B' });
+  symbol(s, 110, 320, { ...o, ra: 'Ra 3,2', lbl: 'C' });
+  symbol(s, 410, 320, { ...o, art: 'spanend', ra: 'Ra 3,2', ra2: 'Ra 0,8', lbl: 'D' });
   return s;
 }
 

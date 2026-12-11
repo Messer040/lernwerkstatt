@@ -121,7 +121,7 @@ export const AUFGABEN: Task[] = [
       wahl('a) Gewinde M8', p.o[0], 'nein, kein eigenes Symbol', [['ja, immer ein eigenes Symbol', 'Gewinde, nur gebohrte oder gestanzte Löcher und Senkungen für Schrauben bekommen kein Symbol.']]),
       wahl('b) Senkung für eine Zylinderschraube', p.o[1], 'nein, kein eigenes Symbol', [['ja, immer ein eigenes Symbol', 'Anfräsungen und Senkungen für Schrauben bekommen kein Symbol.']]),
       wahl('c) Lagersitz ⌀30 k6', p.o[2], 'ja, immer ein eigenes Symbol', [['nein, kein eigenes Symbol', 'Ein Lagersitz ist eine Funktionsfläche. Er braucht immer eine Angabe (z. B. Ra 0,8).']]),
-      wahl('d) Wie müssen Symbole lesbar sein?', p.o[3], 'von unten oder von rechts', [['nur von oben', 'Wie Masszahlen: von unten oder von rechts.'], ['beliebig gedreht', 'Nein, die Regel gilt wie bei Masszahlen.']]),
+      wahl('d) Wie müssen Symbole lesbar sein?', p.o[3], 'von unten oder von rechts', [['von oben oder von links', 'Wie Masszahlen: von unten oder von rechts.'], ['von unten oder von links', 'Von links nicht: wie Masszahlen von unten oder von rechts.']]),
     ],
     tipps: () => ['Was keine Funktion hat, fällt unter die Sammelangabe.', 'Funktionsflächen (Passungen, Lagersitze) brauchen eine eigene Angabe.', 'Lesbar wie Masszahlen.'],
     loesung: () => ['Kein Symbol (ohne besondere Anforderung): Gewinde, Löcher nur gebohrt oder gestanzt, Anfräsungen und Senkungen für Schrauben, Kantenbruch an Gussteilen, Kantenangaben mit Kantensymbol.', 'Eigenes Symbol: Funktionsflächen wie der Lagersitz.', 'Lesbar von unten oder von rechts. Die Spitze zeigt von aussen auf die Fläche oder Masshilfslinie.'],
@@ -227,7 +227,6 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => {
       const rz = p.zp.map((v, i) => v + p.zv[i]);
       return [
-        'Formel ohne Zahlen: Rzi = Zp + Zv · Rz = (Rz1 + Rz2 + Rz3 + Rz4 + Rz5) : 5',
         `Rz1 = Zp + Zv = ${p.zp[0]} + ${p.zv[0]} = <b>${rz[0]} µm</b>`,
         `Rz2 … Rz5 = ${rz.slice(1).join(', ')} µm`,
         `Rz = (${rz.join(' + ')}) : 5 = ${sum(rz)} : 5 = <b>${fmt(sum(rz) / 5, 1)} µm</b>`,
@@ -306,7 +305,6 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => {
       const ant = (p.k / p.n) * 100;
       return [
-        'Formel ohne Zahlen: Anteil = Anzahl darüber : Anzahl Messwerte × 100 % · Grenze erster Wert = 0,7 × Ra',
         `a) ${p.k} : ${p.n} × 100 % = <b>${fmt(ant, 1)} %</b>`,
         `b) ${ant <= 16 + 1e-9 ? `${fmt(ant, 1)} % ≤ 16 % → <b>gut</b>` : `${fmt(ant, 1)} % > 16 % → <b>Ausschuss</b>`}`,
         'c) max-Regel: Schon ein Wert darüber ist zu viel → <b>Ausschuss</b>.',
@@ -370,7 +368,7 @@ export const AUFGABEN: Task[] = [
     text: () => 'Eine Welle hat am Absatz einen Radius. Sie läuft unter Wechselbiegung. Am Übergang ist ein Anriss entstanden. Das Profil zeigt einen tiefen Kratzer in Strecke 4.',
     asks: (p) => [
       wahl('a) Welche Kenngrösse empfiehlt der Normen-Auszug bei hoher Kerbanfälligkeit?', p.o[0], 'Rz', [['Ra', 'Ra mittelt alles. Ein einzelnes tiefes Tal fällt kaum auf.'], ['RSm', 'RSm ist die mittlere Rillenbreite, keine Tiefe.']]),
-      wahl('b) Warum?', p.o[1], 'Rz erfasst tiefe Täler, Ra mittelt sie weg', [['Rz ist immer kleiner als Ra', 'Rz ist meist mehrmals grösser als Ra.'], ['Rz gibt die Rillenrichtung an', 'Die Rillenrichtung steht an Position d.']]),
+      wahl('b) Warum?', p.o[1], 'Rz erfasst tiefe Täler, Ra mittelt sie weg', [['Rz ist immer kleiner als der Ra-Wert', 'Rz ist meist mehrmals grösser als Ra.'], ['Rz zeigt zusätzlich die Rillenrichtung', 'Die Rillenrichtung steht an Position d.']]),
       wahl('c) Zwei Profile (spitz und rund) haben gleiche Ra und Rz. Was folgt?', p.o[2], 'Ra und Rz zeigen die Profilform nicht', [['beide Flächen tragen gleich gut', 'Gleiche Werte, aber andere Form: Die runde Fläche trägt besser.'], ['eines der Profile ist falsch gemessen', 'Das ist möglich: Ra und Rz sind reine Senkrechtgrössen.']]),
       wahl('d) Was hilft gegen den Anriss am Absatz?', p.o[3], 'feinere Oberfläche und grösserer Radius', [['rauere Oberfläche für besseren Halt', 'Riefen sind Kerben. Rau macht es schlimmer.'], ['kleinerer Radius am Übergang', 'Ein kleiner Radius erhöht die Kerbwirkung.']]),
     ],

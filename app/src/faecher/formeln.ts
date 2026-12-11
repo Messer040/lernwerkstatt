@@ -606,6 +606,8 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     ob3: [],
     ob4: [],
     ob10: ['mm = µm : 1000'],
+    ob12: ['Rzi = Zp + Zv', 'Rz = (Rz1 + Rz2 + Rz3 + Rz4 + Rz5) : 5', 'Rmax = grösstes Rzi'],
+    ob15: ['Anteil = Anzahl darüber : Anzahl Messwerte × 100 %', 'Grenze erster Wert = 0,7 × Ra'],
   },
   'zeichnung/federn-keilwellen': {
     fk9: ['h = (D − d) : 2'],
