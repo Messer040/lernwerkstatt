@@ -27,4 +27,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P32 Elektrische Sicherheit | LW 6 Agenten P30–P37 | 11.12. 22:41 | Neues Kapitel elektro/sicherheit: 30 Aufgaben si1–si30, 9 Bilder (2 Blueprint), 12 Karteikarten, 9 Nachschlagen, Buchtest; bildcheck ohne neue Funde |
 | P31 Elektrische Leistung und Arbeit | LW 6 Agenten P30–P37 | 11.12. 22:20 | 6 neue Aufgaben el32–el37, Formeln Momentanwert, Buchtest (f2b03a8) |
 | P30 Elektro Grundgrössen, Reihe, Parallel | LW 6 Agenten P30–P37 | 11.12. 22:35 | 9 neue Aufgaben, Buchtest, Aufgabenbank 33 Einträge (511179f) |
-| A11 Korrekturen Buchklärung K1–K16 | LW A11 Buchklärung | 11.12. 22:35 | Alle K erledigt; K7 nur Wörter, Vorzeichen-Frage an Elias (VERBESSERUNGEN) |
