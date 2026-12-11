@@ -42,7 +42,7 @@ export const AUFGABEN: Task[] = [
     asks: (p) => [
       { k: 'a) Gewinde-Nenn-Ø d', unit: 'mm', v: p.d, exakt: true },
       { k: 'b) Länge l', unit: 'mm', v: p.l, exakt: true },
-      wahl('c) Der Teil «' + SCHR[p.a as Schr].norm + '» ist …', p.o[0], 'die Bezugsnorm (Nummer des Normblatts)', [
+      wahl('c) Der Teil «' + SCHR[p.a as Schr].norm + '» ist …', p.o[0], 'die Nummer des Normblatts', [
         ['die Festigkeitsklasse der Schraube', 'Die Festigkeitsklasse steht am Schluss: ' + p.fk + '.'],
         ['die Nummer des Schraubenherstellers', 'Hersteller stehen nicht in der Normbezeichnung.'],
         ['die Bestellnummer im Lieferkatalog', 'Die Normnummer gilt bei allen Lieferanten gleich.'],
@@ -417,7 +417,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ o: o() }),
     text: () => 'Wähle die Mutter. (Normnummern stehen in der Erklärung.)',
     asks: (p) => [
-      wahl('a) selbstsichernd, Betrieb bis etwa 120 °C', p.o[0], 'Sechskantmutter mit Klemmteil aus Kunststoff', [['Sechskantmutter mit Klemmteil aus Metall', 'ISO 7719: Ganzmetall, für höhere Temperaturen.'], ['niedrige Sechskantmutter', 'ISO 4035: niedrig, nicht selbstsichernd.'], ['Sechskantmutter mit Flansch', 'EN 1661: verteilt die Pressung, sichert nicht.']]),
+      wahl('a) selbstsichernd, Betrieb bis etwa 120 °C', p.o[0], 'Sechskantmutter mit Klemmteil aus Kunststoff', [['Sechskantmutter mit Klemmteil aus Metall', 'ISO 7719: Ganzmetall, für höhere Temperaturen.'], ['niedrige Sechskantmutter ohne Klemmteil', 'ISO 4035: niedrig, nicht selbstsichernd.'], ['Sechskantmutter mit Flansch ohne Klemmteil', 'EN 1661: verteilt die Pressung, sichert nicht.']]),
       wahl('b) Sicherung mit Splint, z. B. Lenkung', p.o[1], 'Kronenmutter', [['Hutmutter', 'DIN 1587: schützt das Gewindeende.'], ['Nutmutter', 'DIN 70852/981: für Wellen.'], ['Rändelmutter', 'DIN 466: von Hand.']]),
       wahl('c) dichter Abschluss, Schutz vor Verletzung', p.o[2], 'Hutmutter', [['Kronenmutter', 'DIN 935: Splintsicherung.'], ['Schweissmutter', 'DIN 929: wird aufgeschweisst.'], ['Ringmutter', 'DIN 582: Transportöse.']]),
       wahl('d) Wälzlager axial fixieren, Lagerspiel einstellen', p.o[3], 'Nutmutter mit Sicherungsblech', [['Kronenmutter mit Splint', 'Sie braucht eine Querbohrung in der Schraube.'], ['Hutmutter mit Scheibe', 'Sie deckt nur ab.'], ['Spannschlossmutter mit Gegenmutter', 'DIN 1479: für Gewindestangen.']]),

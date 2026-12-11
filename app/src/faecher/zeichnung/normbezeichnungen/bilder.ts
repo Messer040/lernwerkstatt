@@ -1,7 +1,7 @@
 // Bilder «Normbezeichnungen»: eigene Zeichnungen im weissen Normstil (keine Buchbilder).
 // Breite Linie = sichtbare Kante, schmale Linie = Mass-, Gewinde-Kern-, Schraffurlinien, Strichlinie = verdeckt.
 // Masse blau (Längen). Buchstaben wie im Tabellenbuch: d, l, k, s, e, d_k, m, h, d_h, t.
-import { C, blatt, el, massH, massV, txt } from '../../../core/draw/svg';
+import { C, blatt, el, gross, massH, massV, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.2, N = 1;
@@ -249,8 +249,7 @@ export function senkungKegel(lab: { d1?: string; d2?: string; titel?: string } =
 export type Stift = 'zylinder' | 'kegel' | 'spann' | 'splint' | 'kerb';
 export const STIFT_NAME: Record<Stift, string> = { zylinder: 'Zylinderstift', kegel: 'Kegelstift', spann: 'Spannstift', splint: 'Splint', kerb: 'Kerbstift' };
 
-function stift(s: S, a: Stift, x0: number, x1: number, cy: number) {
-  const r = 15;
+function stift(s: S, a: Stift, x0: number, x1: number, cy: number, r = 15) {
   if (a === 'zylinder' || a === 'spann' || a === 'kerb') {
     pfad(s, `M${x0 + 6},${cy - r} L${x1 - 6},${cy - r} L${x1},${cy - r + 6} L${x1},${cy + r - 6} L${x1 - 6},${cy + r} L${x0 + 6},${cy + r} L${x0},${cy + r - 6} L${x0},${cy - r + 6} Z`, B, '#fff');
     if (a === 'spann') { L(s, x0 + 4, cy - 4, x1 - 4, cy - 4, N); L(s, x0 + 4, cy + 1, x1 - 4, cy + 1, N); }
@@ -258,8 +257,11 @@ function stift(s: S, a: Stift, x0: number, x1: number, cy: number) {
   }
   if (a === 'kegel') pfad(s, `M${x0 + 4},${cy - r + 4} L${x1 - 4},${cy - r - 3} Q${x1 + 4},${cy} ${x1 - 4},${cy + r + 3} L${x0 + 4},${cy + r - 4} Q${x0 - 4},${cy} ${x0 + 4},${cy - r + 4} Z`, B, '#fff');
   if (a === 'splint') {
-    s.append(el('circle', { cx: x0 + 14, cy, r: 14, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
-    pfad(s, `M${x0 + 27},${cy - 6} L${x1},${cy - 6} L${x1},${cy} L${x0 + 28},${cy} M${x0 + 28},${cy} L${x1 - 30},${cy} L${x1 - 30},${cy + 6} L${x0 + 27},${cy + 6}`, B, '#fff');
+    s.append(el('ellipse', { cx: x0 + 16, cy, rx: 16, ry: 17, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
+    s.append(el('ellipse', { cx: x0 + 16, cy, rx: 7, ry: 8, fill: '#fff', stroke: C.INK, 'stroke-width': N }));
+    pfad(s, `M${x0 + 30},${cy - 9} L${x1 - 4},${cy - 9} Q${x1 + 2},${cy - 5} ${x1 - 4},${cy - 1} L${x0 + 32},${cy - 1}`, B, '#fff');
+    pfad(s, `M${x0 + 32},${cy + 1} L${x1 - 34},${cy + 1} Q${x1 - 28},${cy + 5} ${x1 - 34},${cy + 9} L${x0 + 30},${cy + 9}`, B, '#fff');
+    return;
   }
   mitte(s, x0 - 12, cy, x1 + 12, cy);
 }
@@ -298,8 +300,7 @@ export function kegelstift(lab: { d?: string; D?: string; l?: string } = {}): S 
 export function spannstift(lab: { d?: string; l?: string; s?: string } = {}): S {
   const s = blatt(250, 'Spannstift (Spannhülse), geschlitzt');
   const cy = 118;
-  stift(s, 'spann', 90, 400, cy);
-  // grösser gezeichnet: r = 15 → Stirnansicht r = 50
+  stift(s, 'spann', 110, 400, cy, 24);
   const cx = 530, R = 50, ri = 38;
   pfad(s, `M${cx + R * Math.cos(0.18)},${cy - R * Math.sin(0.18)} A${R},${R} 0 1 0 ${cx + R * Math.cos(0.18)},${cy + R * Math.sin(0.18)} L${cx + ri * Math.cos(0.24)},${cy + ri * Math.sin(0.24)} A${ri},${ri} 0 1 1 ${cx + ri * Math.cos(0.24)},${cy - ri * Math.sin(0.24)} Z`, B, schraffur(s));
   mitte(s, cx - R - 12, cy, cx + R + 12, cy); mitte(s, cx, cy - R - 12, cx, cy + R + 12);
@@ -307,22 +308,26 @@ export function spannstift(lab: { d?: string; l?: string; s?: string } = {}): S 
     L(s, cx, cy - R, cx - 70, cy - R, N); L(s, cx, cy - ri, cx - 70, cy - ri, N);
     txt(s, cx - 76, cy - 40, lab.s, { ...blau, 'text-anchor': 'end' });
   }
-  if (lab.d) massV(s, cy - 15, cy + 15, 60, lab.d, 90);
-  if (lab.l) massH(s, 90, 400, cy + 70, lab.l, cy + 15);
-  return s;
+  if (lab.d) {
+    massV(s, cy - 24, cy + 24, 84, '', 110);
+    txt(s, 74, cy + 6, lab.d, { ...blau, 'text-anchor': 'end' });
+  }
+  if (lab.l) massH(s, 110, 400, cy + 74, lab.l, cy + 24);
+  return gross(s, 17);
 }
 
 /** Blindniet vor dem Setzen in zwei Blechen: Klemmlänge x, Schaftlänge L. Werte in mm. */
 export function blindniet(o: { s1: number; s2: number; L: number; lab?: { x?: string; L?: string; s1?: string; s2?: string } }): S {
-  const k = 13; // px pro mm
-  const s = blatt(Math.round(120 + (o.L + 6) * k), 'Blindniet vor dem Setzen');
-  const cx = 300, y0 = 70, yM = y0 + o.s1 * k, y1 = yM + o.s2 * k, rs = 22, rd = 8;
-  s.append(el('rect', { x: cx - 150, y: y0, width: 150 - rs - 3, height: o.s1 * k, fill: schraffur(s), stroke: C.INK, 'stroke-width': B }));
-  s.append(el('rect', { x: cx + rs + 3, y: y0, width: 150 - rs - 3, height: o.s1 * k, fill: schraffur(s), stroke: C.INK, 'stroke-width': B }));
-  s.append(el('rect', { x: cx - 150, y: yM, width: 150 - rs - 3, height: o.s2 * k, fill: schraffur(s, true), stroke: C.INK, 'stroke-width': B }));
-  s.append(el('rect', { x: cx + rs + 3, y: yM, width: 150 - rs - 3, height: o.s2 * k, fill: schraffur(s, true), stroke: C.INK, 'stroke-width': B }));
+  const k = 10; // px pro mm für die Länge; Bleche dicker gezeichnet (nicht massstäblich)
+  const p1 = 24 + o.s1 * 8, p2 = 24 + o.s2 * 8;
+  const s = blatt(Math.round(130 + p1 + p2 + (o.L - o.s1 - o.s2 + 3) * k), 'Blindniet vor dem Setzen (nicht massstäblich)');
+  const cx = 300, y0 = 70, yM = y0 + p1, y1 = yM + p2, rs = 22, rd = 8;
+  s.append(el('rect', { x: cx - 150, y: y0, width: 150 - rs - 3, height: p1, fill: schraffur(s), stroke: C.INK, 'stroke-width': B }));
+  s.append(el('rect', { x: cx + rs + 3, y: y0, width: 150 - rs - 3, height: p1, fill: schraffur(s), stroke: C.INK, 'stroke-width': B }));
+  s.append(el('rect', { x: cx - 150, y: yM, width: 150 - rs - 3, height: p2, fill: schraffur(s, true), stroke: C.INK, 'stroke-width': B }));
+  s.append(el('rect', { x: cx + rs + 3, y: yM, width: 150 - rs - 3, height: p2, fill: schraffur(s, true), stroke: C.INK, 'stroke-width': B }));
   // Niethülse mit Flachkopf
-  const yE = y0 + o.L * k;
+  const yE = y1 + (o.L - o.s1 - o.s2) * k;
   pfad(s, `M${cx - 52},${y0} Q${cx - 50},${y0 - 18} ${cx - 30},${y0 - 18} L${cx + 30},${y0 - 18} Q${cx + 50},${y0 - 18} ${cx + 52},${y0} Z`, B, '#fff');
   s.append(el('rect', { x: cx - rs, y: y0, width: 2 * rs, height: yE - y0, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
   // Dorn
@@ -332,8 +337,8 @@ export function blindniet(o: { s1: number; s2: number; L: number; lab?: { x?: st
   const lb = o.lab ?? {};
   if (lb.x) massV(s, y0, y1, cx - 190, lb.x, cx - 150);
   if (lb.L) massV(s, y0, yE, cx + 190, lb.L, cx + rs);
-  if (lb.s1) txt(s, cx + 205, (y0 + yM) / 2 + 7, lb.s1, blau);
-  if (lb.s2) txt(s, cx + 205, (yM + y1) / 2 + 12, lb.s2, blau);
+  if (lb.s1) txt(s, cx + 205, (y0 + yM) / 2 + 6, lb.s1, blau);
+  if (lb.s2) txt(s, cx + 205, (yM + y1) / 2 + 6, lb.s2, blau);
   return s;
 }
 
