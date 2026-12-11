@@ -820,7 +820,7 @@ const b23 = task<O>({
     wahl('a) Nr. 1 steht senkrecht. Von welcher Seite liest man sie?', p.o[0], 'von rechts', [
       ['von links', 'Masszahlen müssen von unten oder von rechts lesbar sein.'],
       ['von oben', 'Masszahlen müssen von unten oder von rechts lesbar sein.'],
-      ['von hinten', 'Masszahlen müssen von unten oder von rechts lesbar sein.'],
+      ['von unten', 'Von unten liest man waagrechte Masse. Senkrechte Masse liest man von rechts.'],
     ]),
     wahl('b) Warum steht hinter der 66 ein Punkt?', p.o[1], 'damit man sie nicht als 99 liest', [
       ['damit man sie als Hilfsmass liest', 'Ein Hilfsmass steht in runden Klammern.'],
@@ -1051,9 +1051,9 @@ const b28 = task<O & { r: number; phi: number }>({
     { k: 'a) X', unit: 'mm', v: p.r * Math.cos(rad(p.phi)), tol: 0.002, d: 2, neg: true },
     { k: 'b) Y', unit: 'mm', v: p.r * Math.sin(rad(p.phi)), tol: 0.002, d: 2, neg: true },
     wahl('c) Was bedeutet ein Minuszeichen bei X oder Y?', p.o[2], 'Punkt liegt in der Gegenrichtung', [
-      ['unteres Abmass vom Mass', 'Abmasse stehen hinter einem Nennmass, nicht in der Koordinatentabelle.'],
-      ['Mass ist ein Hilfsmass', 'Hilfsmasse stehen in Klammern. Minus heisst: vom Ursprung aus in die Gegenrichtung.'],
-      ['Bohrung ist verdeckt', 'Ob eine Bohrung sichtbar ist, zeigt die Linienart, nicht das Vorzeichen.'],
+      ['Wert ist ein unteres Abmass', 'Abmasse stehen hinter einem Nennmass, nicht in der Koordinatentabelle.'],
+      ['Mass ist nur ein Hilfsmass', 'Hilfsmasse stehen in Klammern. Minus heisst: vom Ursprung aus in die Gegenrichtung.'],
+      ['Bohrung ist in der Ansicht verdeckt', 'Ob eine Bohrung sichtbar ist, zeigt die Linienart, nicht das Vorzeichen.'],
     ]),
   ],
   fehler: (p) => {
@@ -1118,10 +1118,10 @@ const b29 = task<{ o: number[][] }>({
       ['Steigung / Gewindelänge', 'Die Steigung gehört zur Gewindebezeichnung. Die zwei Längen sind Gewindelänge und Bohrlochtiefe.'],
       ['Kernloch-⌀ / Bohrlochtiefe', 'Der Kernlochdurchmesser folgt aus dem Gewinde. Zuerst steht die Gewindelänge.'],
     ]),
-    wahl('g) Am Lochgrund steht das Sinnbild U. Was heisst das?', p.o[6], 'flacher Lochgrund (Ansenkung)', [
-      ['Spitze vom Bohrer am Grund', 'Die Bohrerspitze hat das Sinnbild V. U heisst: flacher Lochgrund.'],
-      ['Gewindeauslauf am Lochgrund', 'Der Gewindeauslauf hat kein Lochgrund-Sinnbild. U heisst: flacher Lochgrund.'],
-      ['Freistich am Lochgrund', 'Ein Freistich wird anders angegeben. U heisst: flacher Lochgrund.'],
+    wahl('g) Am Lochgrund steht das Sinnbild U. Was heisst das?', p.o[6], 'flacher Lochgrund', [
+      ['spitzer Lochgrund', 'V heisst: werkstoffabhängige Bohrerspitze. U heisst: flacher Lochgrund (zylindrische Senkung).'],
+      ['Lochgrund mit Auslauf', 'Der Gewindeauslauf hat kein Lochgrund-Sinnbild. U heisst: flacher Lochgrund (zylindrische Senkung).'],
+      ['Lochgrund mit Freistich', 'Ein Freistich wird anders angegeben. U heisst: flacher Lochgrund (zylindrische Senkung).'],
     ]),
   ],
   tipps: () => [
@@ -1132,7 +1132,7 @@ const b29 = task<{ o: number[][] }>({
   loesung: () => [
     'a) Gestufte Löcher: grösster Durchmesser in der ersten Zeile. b) ⌀11 × 6: Senkung ⌀11, 6 mm tief.',
     'c) Ohne Tiefe: durchgebohrt. d) Draufsicht: Kreuz aus breiten Volllinien. e) Achsparallel: schmale Strichpunktlinie.',
-    'f) Gewindelänge und Bohrlochtiefe, durch Schrägstrich getrennt. g) U: flacher Lochgrund, V: werkstoffabhängige Bohrerspitze.',
+    'f) Gewindelänge und Bohrlochtiefe, durch Schrägstrich getrennt. g) U: flacher Lochgrund (zylindrische Senkung), V: werkstoffabhängige Bohrerspitze.',
   ],
 });
 
@@ -1149,9 +1149,9 @@ const b30 = task<{ o: number[][]; a: number; l: number }>({
     ausListe('b) Hinweislinie 2 endet mit einem Punkt, weil sie …', p.o[1], ENDE, 1, ENDE_WHY),
     ausListe('c) Hinweislinie 3 endet ohne Zeichen, weil sie …', p.o[2], ENDE, 2, ENDE_WHY),
     wahl('d) Was zeigt die breite Strichpunktlinie 4?', p.o[3], 'Bereich mit besonderer Anforderung', [
-      ['Verlauf einer Schnittebene', 'Der Schnittverlauf liegt quer durchs Teil. Parallel zur Oberfläche heisst: begrenzter Bereich.'],
-      ['verdeckte Kante der Welle', 'Verdeckte Kanten sind Strichlinien.'],
-      ['Teilkreis einer Verzahnung', 'Teilkreise sind schmale Strichpunktlinien.'],
+      ['Verlauf der Schnittebene im Teil', 'Der Schnittverlauf liegt quer durchs Teil. Parallel zur Oberfläche heisst: begrenzter Bereich.'],
+      ['verdeckte Kante unter der Fläche', 'Verdeckte Kanten sind Strichlinien.'],
+      ['Teilkreis einer Verzahnung am Teil', 'Teilkreise sind schmale Strichpunktlinien.'],
     ]),
     wahl('e) Warum ist die Linie 4 nur oben gezeichnet?', p.o[4], 'Drehteil: eine Seite genügt', [
       ['unten gilt keine Anforderung', 'Bei einem Rotationskörper gilt die Anforderung rundum. Eine Seite genügt.'],
@@ -1164,9 +1164,9 @@ const b30 = task<{ o: number[][]; a: number; l: number }>({
       ['mit einem Dreieck', 'Das Dreieck kennzeichnet einen Bezug.'],
     ]),
     wahl('g) In einer schraffierten Fläche: Wie legst du die Hinweislinie?', p.o[6], 'schräg, anders als die Schraffur', [
-      ['parallel zur Schraffur', 'Parallel zur Schraffur geht sie unter. Der Winkel muss sich deutlich unterscheiden.'],
-      ['immer genau waagrecht', 'Hinweislinien sollen schräg zum Element stehen.'],
-      ['immer genau senkrecht', 'Hinweislinien sollen schräg zum Element stehen.'],
+      ['genau parallel zur Schraffur', 'Parallel zur Schraffur geht sie unter. Der Winkel muss sich deutlich unterscheiden.'],
+      ['waagrecht, wie die Bezugslinie', 'Hinweislinien sollen schräg zum Element stehen.'],
+      ['senkrecht auf die Fläche gestellt', 'Hinweislinien sollen schräg zum Element stehen.'],
     ]),
   ],
   tipps: () => [
