@@ -421,3 +421,4 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] (M) Ganze Zahlen mit 1,5 % Toleranz: In P21 galt z. B. 2600 statt 2607 als richtig (behoben mit `exaktGanz` in `mathe/grundrechnen/aufgaben.ts`). Alle Kapitel nach Zahlenantworten durchsuchen, die exakt sein müssen (Anzahl, Zähnezahl, Koordinaten, Umwandlungen, Lochabstände), und dort exakt prüfen. Helfer nach `core/` verschieben. (11.12.)
 - [ ] (S) P25 «Diagramme und Funktionen» (dg1–dg27) braucht noch die zweite Kontrolle. (11.12.)
 - [ ] (S) P25 Optik: In dg26 kann der Name einer Geraden nahe am Schnittpunkt zweier Geraden stehen (lesbar, aber eng). Eventuell Namen am Rand des Felds setzen. (11.12.)
+- [ ] (S) Tests rk15, rk16 (Riemen) und h3 (Härten) waren in einem vollen Lauf einmal rot (11.12., Kontrolle P24), in zwei weiteren Läufen grün. Mit vielen Läufen den Zufallsfall suchen. (11.12.)
