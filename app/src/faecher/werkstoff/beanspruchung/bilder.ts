@@ -13,7 +13,7 @@ export const BART: Record<BArt, { name: string; beispiel: string }> = {
   druck: { name: 'Druck', beispiel: 'Säule, Pressenstempel, Stütze' },
   abscher: { name: 'Abscherung', beispiel: 'Passstift, Niet, Scherstift' },
   biege: { name: 'Biegung', beispiel: 'Kragträger, Achse zwischen zwei Lagern' },
-  torsion: { name: 'Verdrehung (Torsion)', beispiel: 'Antriebswelle, Schraubendreher, Bohrer' },
+  torsion: { name: 'Torsion', beispiel: 'Antriebswelle, Schraubendreher, Bohrer' },
   knick: { name: 'Knickung', beispiel: 'dünner Stempel, schlanke Kolbenstange' },
   flaeche: { name: 'Flächenpressung', beispiel: 'Lagerzapfen in der Lagerschale' },
 };
