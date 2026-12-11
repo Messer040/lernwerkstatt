@@ -635,16 +635,17 @@ export const AUFGABEN: Task[] = [
     gen: () => {
       const n = pick([20, 50] as const);
       const W = rng(6, 95, 1), k = rng(1, n - 1, 1);
-      return { n, W, k, wert: r2(W + k / n) };
+      return { n, W, k, wert: r2(W + k / n), cm: Math.random() < 0.35 };
     },
-    draw: (p) => messschieber({ wert: p.wert, teile: p.n }),
-    text: (p) => `Lies den Messschieber ab (Nonius 1/${p.n}). Die gelbe Marke zeigt die Stelle, wo sich ein Noniusstrich mit einem Strich der Hauptteilung deckt.`,
+    draw: (p) => messschieber({ wert: p.wert, teile: p.n, cm: p.cm }),
+    text: (p) => `Lies den Messschieber ab (Nonius 1/${p.n}). Die gelbe Marke zeigt die Stelle, wo sich ein Noniusstrich mit einem Strich der Hauptteilung deckt.${p.cm ? ' Die Hauptteilung trägt cm-Zahlen wie viele echte Messschieber: 1 = 10 mm, 2 = 20 mm.' : ''}`,
     asks: (p) => [{ k: 'Messwert', unit: 'mm', v: p.wert, d: 2, tol: genau(p.wert) }],
     fehler: (p) => [
+      ...(p.cm ? [{ ask: 0, v: r2(p.wert / 10), msg: 'Gefragt ist der Messwert in mm. Die Zahl 1 auf der Hauptteilung heisst 10 mm.' }] : []),
       { ask: 0, v: r2(p.W + p.k / 10), msg: `Ein Noniusstrich ist ${mm(1 / p.n)}, nicht 0,1 mm. Die Zahlen am Nonius zeigen Zehntel, nicht die Anzahl Striche.` },
       { ask: 0, v: deckStrich(p.W, p.k, p.n), msg: 'Das ist der Strich der Hauptteilung, mit dem sich der Nonius deckt. Die ganzen mm liest du links vom Nullstrich des Nonius ab.' },
     ],
-    tipps: (p) => ['Der Nullstrich des Nonius ist das Komma.', 'Links vom Nullstrich: volle mm auf der Hauptteilung.', `Dann die Striche des Nonius bis zur Marke zählen. Jeder Strich = 1/${p.n} mm = ${mm(1 / p.n)}.`],
+    tipps: (p) => [p.cm ? 'Die Zahlen der Hauptteilung sind cm: 1 = 10 mm. Jeder kleine Strich ist 1 mm.' : 'Der Nullstrich des Nonius ist das Komma.', 'Links vom Nullstrich: volle mm auf der Hauptteilung.', `Dann die Striche des Nonius bis zur Marke zählen. Jeder Strich = 1/${p.n} mm = ${mm(1 / p.n)}.`],
     loesung: (p) => [
       `Der Nullstrich des Nonius steht zwischen ${p.W} und ${p.W + 1} mm → volle mm: <b>${p.W} mm</b>`,
       `Der ${p.k}. Noniusstrich deckt sich → ${p.k} · ${fmt(1 / p.n, 2)} mm = ${mm(p.k / p.n)}`,

@@ -11,8 +11,9 @@ const DUNKEL = '#16181c';
 /**
  * Messschieber, Ausschnitt mit Hauptteilung (mm) und Nonius (FK S. 26: 1/20 = 39 mm in 20 Teile, 1/50 = 49 mm in 50 Teile).
  * Die Striche stehen massstäblich. `deckt`: gelbe Marke unter dem Strich, der sich deckt.
+ * cm: Hauptteilung mit cm-Zahlen (1, 2, 3 …) wie FK S. 26, Bild 2. Standard sind mm-Zahlen.
  */
-export function messschieber(o: { wert: number; teile: 20 | 50; deckt?: boolean }): S {
+export function messschieber(o: { wert: number; teile: 20 | 50; deckt?: boolean; cm?: boolean }): S {
   const n = o.teile, L = NONIUS_L[n], now = 1 / n;
   const W = Math.floor(o.wert + 1e-9);
   const kStrich = Math.round((o.wert - W) / now);
@@ -21,7 +22,7 @@ export function messschieber(o: { wert: number; teile: 20 | 50; deckt?: boolean 
   const X = (mm: number) => 20 + (mm - start) * k;
   const s = bpBlatt(280, `Messschieber mit 1/${n}-Nonius`);
   const yK = 122; // Kante zwischen Schiene und Schieber
-  titel(s, 320, 32, `Hauptteilung in mm · Nonius 1/${n}`, { 'font-size': 20, roh: 1 });
+  titel(s, 320, 32, o.cm ? `Hauptteilung mit cm-Zahlen · Nonius 1/${n}` : `Hauptteilung in mm · Nonius 1/${n}`, { 'font-size': 20, roh: 1 });
   // Schiene mit Hauptteilung
   metall(s, 12, 46, 616, yK - 46, 'silber', { rx: 2 });
   for (let m = Math.ceil(start); m <= Math.floor(ende); m++) {
@@ -29,7 +30,7 @@ export function messschieber(o: { wert: number; teile: 20 | 50; deckt?: boolean 
     if (x < 16 || x > 624) continue;
     const h = m % 10 === 0 ? 24 : m % 5 === 0 ? 17 : 10;
     s.append(e('line', { x1: x, y1: yK, x2: x, y2: yK - h, stroke: DUNKEL, 'stroke-width': m % 5 === 0 ? 1.6 : 1.2 }));
-    if (m % 10 === 0) titel(s, x, yK - 30, String(m), { fill: DUNKEL, 'font-size': 21, roh: 1 });
+    if (m % 10 === 0) titel(s, x, yK - 30, String(o.cm ? m / 10 : m), { fill: DUNKEL, 'font-size': 21, roh: 1 });
   }
   // Schieber mit Nonius (etwas dunkler)
   const xa = Math.max(14, X(o.wert) - 22), xb = Math.min(626, X(o.wert + L) + 22);

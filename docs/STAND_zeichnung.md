@@ -155,3 +155,13 @@
 - Bilder in `qualitaet/bilder.ts`: `regelkarte`, `pareto`, `histogramm`, `ishikawa`, `faehigkeit`, `normalverteilung`, `fehlersammelkarte`, `aqlTabelle`, `zehnerregel`, `pruefplan`, `bereiche`. Nachschlagen: 13 Einträge (Thema «Qualitätsmanagement»).
 - Nicht gebaut: PDCA (steht nicht im FK-Text), W-Netz zeichnen (nur Ergebnisse genutzt). Offene Fragen in VERBESSERUNGEN.
 
+
+## Buchklärung 11.12. eingebaut (A11)
+- Ansichten: Sinnbild Methode 3 korrigiert (Kreise links, Kegelstumpf rechts, TB S. 71). av28 Vollschnitt mit Seitenansicht, Schnittverlauf und «A-A» (NA 2.4.3.2).
+- Bemassung: Masshilfslinie ohne Lücke (NA Fig. 57/1, TB S. 77).
+- Grundlagen: Linienbuchstaben C, D und neue Linie K Punktlinie breit (07.2) nach NA Tab. 22/1 (gedruckt). Neue Aufgaben zg47, zg48.
+- Geometrische Tolerierung: Ersatzprüfung nach FK S. 67 Tabelle 1 (p11 angepasst, neu p12 mit Tabellenbild `ersatzTabelle`).
+- Messen: Messschieber mit cm-Zahlen als Variante (FK S. 26, Bild 2).
+- Kleben: Fussnote «Klebemittel wird nicht dargestellt» im Nachschlagen.
+- Maschinen: Wälzlager 5 Eignungsstufen + Fussnoten 2)/3) (TB S. 280), Harmonic-Drive-Getriebe/Wave Generator (FK), Morsekegel d_1 und α/2 (TB S. 254, kg30), RB S. 213 Nr. 6 (kg31), Pressverband Höchst-/Mindestübermass.
+- Mathe/Physik: Kegel Mantelhöhe h_s (py12, py13), Keil F_1 · s_1 = F_2 · h (m21–m23).

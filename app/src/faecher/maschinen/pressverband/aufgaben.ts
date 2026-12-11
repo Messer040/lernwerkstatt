@@ -262,14 +262,14 @@ export const AUFGABEN: Task[] = [
 
   task({
     id: 'pv7', karte: 'uebermass', stufe: 1, familie: 'rechnen', src: KL + ' Nr. 8c',
-    title: 'Zahnrad auf Achse: Grösst- und Kleinstübermass',
+    title: 'Zahnrad auf Achse: Höchst- und Mindestübermass',
     gen: erst({ n: 40, x: 38 }, () => {
       const n = pick(NENN);
       return { n, x: H7(n)[1] + rng(5, 25, 1) };
     }),
     draw: (p) => B.uebermassFelder({ B: H7(p.n), W: [p.x, p.x], n: p.n, mm: true, g: 'Ü_g = ?', k: 'Ü_k = ?', nameW: 'Achse', nameB: 'Bohrung H7' }),
     loesungsbild: (p) => B.uebermassFelder({ B: H7(p.n), W: [p.x, p.x], n: p.n, mm: true, g: `Ü_g = ${gm(p.x / 1000)}`, k: `Ü_k = ${gm((p.x - H7(p.n)[1]) / 1000)}`, nameW: 'Achse', nameB: 'Bohrung H7' }),
-    text: (p) => `Ein Zahnrad mit der Bohrung ${l('Ø' + p.n + ' H7')} wird auf eine Achse gepresst. Die Achse ist gemessen ${l(gm(p.n + p.x / 1000) + ' mm')}. Abmasse H7: ES = ${su(H7(p.n)[1])} µm, EI = 0. Berechne in mm a) das Grösstübermass ${UG} und b) das Kleinstübermass ${UK}.`,
+    text: (p) => `Ein Zahnrad mit der Bohrung ${l('Ø' + p.n + ' H7')} wird auf eine Achse gepresst. Die Achse ist gemessen ${l(gm(p.n + p.x / 1000) + ' mm')}. Abmasse H7: ES = ${su(H7(p.n)[1])} µm, EI = 0. Berechne in mm a) das Höchstübermass ${UG} und b) das Mindestübermass ${UK}.`,
     asks: (p) => [
       { k: `a) ${UG}`, unit: 'mm', v: p.x / 1000, d: 3 },
       { k: `b) ${UK}`, unit: 'mm', v: (p.x - H7(p.n)[1]) / 1000, d: 3 },
@@ -277,13 +277,13 @@ export const AUFGABEN: Task[] = [
     fehler: (p) => [
       { ask: 0, v: -p.x / 1000, msg: NEG },
       { ask: 1, v: -(p.x - H7(p.n)[1]) / 1000, msg: NEG },
-      { ask: 0, v: (p.x - H7(p.n)[1]) / 1000, msg: 'Das ist das Kleinstübermass. Für das grösste Übermass nimmst du die kleinste Bohrung (Mindestmass).' },
-      { ask: 1, v: p.x / 1000, msg: 'Das ist das Grösstübermass. Für das kleinste Übermass nimmst du die grösste Bohrung (Höchstmass).' },
+      { ask: 0, v: (p.x - H7(p.n)[1]) / 1000, msg: 'Das ist das Mindestübermass. Für das grösste Übermass nimmst du die kleinste Bohrung (Mindestmass).' },
+      { ask: 1, v: p.x / 1000, msg: 'Das ist das Höchstübermass. Für das kleinste Übermass nimmst du die grösste Bohrung (Höchstmass).' },
     ],
     tipps: (p) => [
       'Übermass = Welle minus Bohrung (vor dem Fügen).',
       `Grenzmasse der Bohrung: ${gm(p.n)} mm und ${gm(p.n + H7(p.n)[1] / 1000)} mm.`,
-      'Grösstübermass mit der kleinsten Bohrung, Kleinstübermass mit der grössten Bohrung.',
+      'Höchstübermass mit der kleinsten Bohrung, Mindestübermass mit der grössten Bohrung.',
     ],
     loesung: (p) => {
       const ES = H7(p.n)[1], w = p.n + p.x / 1000;
@@ -300,8 +300,8 @@ export const AUFGABEN: Task[] = [
       return E(
         [gg(`Bohrung Ø${p.n} H7 (ES = ${su(ES)} µm, EI = 0), Achse ${gm(w)} mm`, `${UG} und ${UK} in mm`), bild('', '')],
         ['Die Achse ist ein einziges Mass (schwarzer Strich). Die Bohrung hat ein Toleranzfeld (blau). Die Achse liegt ganz über der Bohrung.', bild('', '')],
-        [`Grösstes Übermass: Achse gegen die kleinste Bohrung. ${UG} = ${gm(w)} − ${gm(p.n)} = ${gm(p.x / 1000)} mm.`, bild(`Ü_g = ${gm(p.x / 1000)}`, '')],
-        [`Kleinstes Übermass: Achse gegen die grösste Bohrung. ${UK} = ${gm(w)} − ${gm(p.n + ES / 1000)} = ${gm((p.x - ES) / 1000)} mm.`, bild(`Ü_g = ${gm(p.x / 1000)}`, `Ü_k = ${gm((p.x - ES) / 1000)}`)],
+        [`Höchstübermass: Achse gegen die kleinste Bohrung. ${UG} = ${gm(w)} − ${gm(p.n)} = ${gm(p.x / 1000)} mm.`, bild(`Ü_g = ${gm(p.x / 1000)}`, '')],
+        [`Mindestübermass: Achse gegen die grösste Bohrung. ${UK} = ${gm(w)} − ${gm(p.n + ES / 1000)} = ${gm((p.x - ES) / 1000)} mm.`, bild(`Ü_g = ${gm(p.x / 1000)}`, `Ü_k = ${gm((p.x - ES) / 1000)}`)],
       );
     },
   }),
@@ -318,7 +318,7 @@ export const AUFGABEN: Task[] = [
       const u = uebermass(H7(p.n), W6(p.n, p.kl));
       return B.uebermassFelder({ B: H7(p.n), W: W6(p.n, p.kl), n: p.n, g: `Ü_g = ${u.g} µm`, k: `Ü_k = ${u.k} µm`, nameB: 'H7', nameW: p.kl });
     },
-    text: (p) => `Passung ${l('Ø' + p.n + ' H7/' + p.kl)}. Die Abmasse aus dem Normen-Auszug stehen in der Tabelle. Berechne in mm a) das Grösstübermass ${UG}, b) das Kleinstübermass ${UK} und c) die Passtoleranz.`,
+    text: (p) => `Passung ${l('Ø' + p.n + ' H7/' + p.kl)}. Die Abmasse aus dem Normen-Auszug stehen in der Tabelle. Berechne in mm a) das Höchstübermass ${UG}, b) das Mindestübermass ${UK} und c) die Passtoleranz.`,
     asks: (p) => {
       const b = H7(p.n), w = W6(p.n, p.kl), u = uebermass(b, w);
       return [
@@ -334,15 +334,15 @@ export const AUFGABEN: Task[] = [
         { ask: 1, v: -u.k / 1000, msg: NEG },
         { ask: 0, v: (w[0] - b[0]) / 1000, msg: 'Für das grösste Übermass nimmst du die grösste Welle: es, nicht ei.' },
         { ask: 1, v: (w[1] - b[1]) / 1000, msg: 'Für das kleinste Übermass nimmst du die kleinste Welle: ei, nicht es.' },
-        { ask: 2, v: (u.g + u.k) / 1000, msg: 'Passtoleranz = Grösstübermass minus Kleinstübermass.' },
+        { ask: 2, v: (u.g + u.k) / 1000, msg: 'Passtoleranz = Höchstübermass minus Mindestübermass.' },
       ];
     },
-    tipps: () => ['Grösstübermass: grösste Welle in kleinste Bohrung. Kleinstübermass: kleinste Welle in grösste Bohrung.', 'Ü<sub>g</sub> = es − EI und Ü<sub>k</sub> = ei − ES (in µm, dann durch 1000).', 'Passtoleranz = Ü<sub>g</sub> − Ü<sub>k</sub>. Kontrolle: Toleranz der Bohrung plus Toleranz der Welle.'],
+    tipps: () => ['Höchstübermass: grösste Welle in kleinste Bohrung. Mindestübermass: kleinste Welle in grösste Bohrung.', 'Ü<sub>g</sub> = es − EI und Ü<sub>k</sub> = ei − ES (in µm, dann durch 1000).', 'Passtoleranz = Ü<sub>g</sub> − Ü<sub>k</sub>. Kontrolle: Toleranz der Bohrung plus Toleranz der Welle.'],
     loesung: (p) => {
       const b = H7(p.n), w = W6(p.n, p.kl), u = uebermass(b, w), pt = passtoleranz(b, w);
       return [
-        `a) Grösstübermass (Höchstübermass): ${eq(`${UG} = es − EI = ${umK(w[1])} − ${umK(b[0])} = ${u.g} µm = ${gm(u.g / 1000)} mm`)}`,
-        `b) Kleinstübermass (Mindestübermass): ${eq(`${UK} = ei − ES = ${umK(w[0])} − ${umK(b[1])} = ${u.k} µm = ${gm(u.k / 1000)} mm`)}`,
+        `a) Höchstübermass: ${eq(`${UG} = es − EI = ${umK(w[1])} − ${umK(b[0])} = ${u.g} µm = ${gm(u.g / 1000)} mm`)}`,
+        `b) Mindestübermass: ${eq(`${UK} = ei − ES = ${umK(w[0])} − ${umK(b[1])} = ${u.k} µm = ${gm(u.k / 1000)} mm`)}`,
         `c) ${eq(`Passtoleranz = ${UG} − ${UK} = ${u.g} µm − ${u.k} µm = ${pt} µm = ${gm(pt / 1000)} mm`)}`,
         `Kontrolle: Toleranz H7 ${b[1] - b[0]} µm + Toleranz ${p.kl} ${w[1] - w[0]} µm = ${pt} µm.`,
         `Der Normen-Auszug rechnet Bohrung minus Welle und schreibt das Übermass darum negativ: −${gm(u.g / 1000)} mm und −${gm(u.k / 1000)} mm.`,
@@ -369,8 +369,8 @@ export const AUFGABEN: Task[] = [
     draw: (p) => B.uebermassFelder({ B: H7(p.n), W: W6(p.n, p.kl), n: p.n, g: p.tausch ? 'B' : 'A', k: p.tausch ? 'A' : 'B', nameB: 'Bohrung', nameW: 'Welle' }),
     text: () => 'Das Bild zeigt die Toleranzfelder einer Welle und einer Bohrung. a) Was zeigt Pfeil A? b) Was zeigt Pfeil B? c) Welche Passungsart ist das?',
     asks: (p) => {
-      const G: [string, string] = ['Grösstübermass', 'Das Grösstübermass reicht von der kleinsten Bohrung bis zur grössten Welle: der lange Pfeil links.'];
-      const K: [string, string] = ['Kleinstübermass', 'Das Kleinstübermass liegt zwischen der grössten Bohrung und der kleinsten Welle: der kurze Pfeil zwischen den Feldern.'];
+      const G: [string, string] = ['Höchstübermass', 'Das Höchstübermass reicht von der kleinsten Bohrung bis zur grössten Welle: der lange Pfeil links.'];
+      const K: [string, string] = ['Mindestübermass', 'Das Mindestübermass liegt zwischen der grössten Bohrung und der kleinsten Welle: der kurze Pfeil zwischen den Feldern.'];
       const P: [string, string] = ['Passtoleranz', 'Die Passtoleranz ist die Differenz der beiden Übermasse. Sie ist kein Pfeil im Bild.'];
       const S: [string, string] = ['Grösstspiel', 'Spiel gibt es nur, wenn die Bohrung grösser sein kann als die Welle. Hier ist die Welle immer grösser.'];
       const [a, b] = p.tausch ? [K, G] : [G, K];
@@ -383,22 +383,22 @@ export const AUFGABEN: Task[] = [
         ]),
       ];
     },
-    tipps: () => ['Übermass = Welle minus Bohrung. Der Pfeil zeigt immer von der Bohrung zur Welle.', 'Grösstübermass: kleinste Bohrung bis grösste Welle. Kleinstübermass: grösste Bohrung bis kleinste Welle.'],
+    tipps: () => ['Übermass = Welle minus Bohrung. Der Pfeil zeigt immer von der Bohrung zur Welle.', 'Höchstübermass: kleinste Bohrung bis grösste Welle. Mindestübermass: grösste Bohrung bis kleinste Welle.'],
     loesung: (p) => [
-      `Pfeil ${p.tausch ? 'B' : 'A'} reicht von der Unterkante der Bohrung bis zur Oberkante der Welle: Grösstübermass.`,
-      `Pfeil ${p.tausch ? 'A' : 'B'} liegt zwischen der Oberkante der Bohrung und der Unterkante der Welle: Kleinstübermass.`,
+      `Pfeil ${p.tausch ? 'B' : 'A'} reicht von der Unterkante der Bohrung bis zur Oberkante der Welle: Höchstübermass.`,
+      `Pfeil ${p.tausch ? 'A' : 'B'} liegt zwischen der Oberkante der Bohrung und der Unterkante der Welle: Mindestübermass.`,
       'Die Welle ist immer grösser als die Bohrung: Übermasspassung.',
     ],
   }),
 
   task({
     id: 'pv10', karte: 'uebermass', stufe: 2, familie: 'fehler', src: KREATIV,
-    title: 'Fehler finden: Kleinstübermass',
+    title: 'Fehler finden: Mindestübermass',
     gen: () => ({ ...PASS(), ...reihen() }),
     draw: (p) => B.uebermassFelder({ B: H7(p.n), W: W6(p.n, p.kl), n: p.n, k: 'Ü_k = ?', nameB: 'H7', nameW: p.kl }),
     text: (p) => {
       const w = W6(p.n, p.kl);
-      return `Lea berechnet für Ø${p.n} H7/${p.kl} das Kleinstübermass: «${UK} = ei − EI = ${w[0]} µm − 0 µm = ${w[0]} µm». Abmasse: ${abm(p.n, p.kl)}. a) Was hat Lea falsch gemacht? b) Rechne ${UK} richtig in µm.`;
+      return `Lea berechnet für Ø${p.n} H7/${p.kl} das Mindestübermass: «${UK} = ei − EI = ${w[0]} µm − 0 µm = ${w[0]} µm». Abmasse: ${abm(p.n, p.kl)}. a) Was hat Lea falsch gemacht? b) Rechne ${UK} richtig in µm.`;
     },
     asks: (p) => [
       wahl('a) Fehler', p.o[0], 'Sie nimmt die kleinste statt die grösste Bohrung.', [
@@ -416,7 +416,7 @@ export const AUFGABEN: Task[] = [
         { ask: 1, v: w[1] - H7(p.n)[1], msg: 'Für das kleinste Übermass nimmst du die kleinste Welle: ei, nicht es.' },
       ];
     },
-    tipps: () => ['Kleinstes Übermass: Die Welle ist so klein wie möglich, die Bohrung so gross wie möglich.', 'Ü<sub>k</sub> = ei − ES'],
+    tipps: () => ['Mindestübermass: Die Welle ist so klein wie möglich, die Bohrung so gross wie möglich.', 'Ü<sub>k</sub> = ei − ES'],
     loesung: (p) => {
       const b = H7(p.n), w = W6(p.n, p.kl);
       return [
@@ -468,12 +468,12 @@ export const AUFGABEN: Task[] = [
       const z = (kl: WelleKl) => [kl, su(W6(p.n, kl)[1]), su(W6(p.n, kl)[0])];
       return tabelle(`Abmasse in µm, ${BEREICH_TEXT[bereich(p.n)]}`, [['Klasse', 'oberes Abmass', 'unteres Abmass'], ['H7', su(b[1]), su(b[0])], z('n6'), z('p6'), z('r6'), z('s6')], [160, 200, 200]);
     },
-    text: (p) => `Ein Zahnrad hat die Bohrung Ø${p.n} H7. Es soll sicher halten: Das Kleinstübermass muss mindestens ${p.kmin} µm sein. Die Nabe darf nicht überlastet werden: Das Grösstübermass darf höchstens ${p.gmax} µm sein. a) Welche Welle aus der Tabelle passt? b) Wie gross ist ${UK} mit dieser Welle?`,
+    text: (p) => `Ein Zahnrad hat die Bohrung Ø${p.n} H7. Es soll sicher halten: Das Mindestübermass muss mindestens ${p.kmin} µm sein. Die Nabe darf nicht überlastet werden: Das Höchstübermass darf höchstens ${p.gmax} µm sein. a) Welche Welle aus der Tabelle passt? b) Wie gross ist ${UK} mit dieser Welle?`,
     asks: (p) => {
       const b = H7(p.n);
       const grund = (kl: WelleKl) => {
         const u = uebermass(b, W6(p.n, kl));
-        return u.k < p.kmin ? `${kl}: Kleinstübermass nur ${u.k} µm. Das ist zu wenig.` : `${kl}: Grösstübermass ${u.g} µm. Das ist zu viel.`;
+        return u.k < p.kmin ? `${kl}: Mindestübermass nur ${u.k} µm. Das ist zu wenig.` : `${kl}: Höchstübermass ${u.g} µm. Das ist zu viel.`;
       };
       const andere = (['n6', 'p6', 'r6', 's6'] as WelleKl[]).filter((k) => k !== p.ziel);
       return [
@@ -481,7 +481,7 @@ export const AUFGABEN: Task[] = [
         { k: `b) ${UK}`, unit: 'µm', v: uebermass(b, W6(p.n, p.ziel)).k },
       ];
     },
-    fehler: (p) => [{ ask: 1, v: uebermass(H7(p.n), W6(p.n, p.ziel)).g, msg: 'Das ist das Grösstübermass. Kleinstübermass: ei − ES.' }],
+    fehler: (p) => [{ ask: 1, v: uebermass(H7(p.n), W6(p.n, p.ziel)).g, msg: 'Das ist das Höchstübermass. Mindestübermass: ei − ES.' }],
     tipps: () => ['Rechne für jede Welle Ü<sub>k</sub> = ei − ES und Ü<sub>g</sub> = es − EI.', 'Die Welle muss beide Bedingungen erfüllen.'],
     loesung: (p) => {
       const b = H7(p.n);
@@ -562,7 +562,7 @@ export const AUFGABEN: Task[] = [
       const r = kuehl(p), ohne = fuegen({ d1: r.d1, ug: r.ug, spiel: 0, a: WERKSTOFF[p.w].a, t1: 20, art: 'kuehlen' });
       return [
         { ask: 0, v: r.ug, msg: 'Das Fügespiel fehlt: Δd = Ü<sub>g</sub> + Fügespiel.' },
-        { ask: 0, v: r.uk + p.s / 1000, msg: 'Nimm das Grösstübermass. Auch die grösste Welle muss in die kleinste Bohrung passen.' },
+        { ask: 0, v: r.uk + p.s / 1000, msg: 'Nimm das Höchstübermass. Auch die grösste Welle muss in die kleinste Bohrung passen.' },
         { ask: 1, v: ohne.dt, msg: 'Das Fügespiel fehlt: Δd = Ü<sub>g</sub> + Fügespiel.' },
         { ask: 2, v: -r.dt, msg: 'Die Welle startet bei Raumtemperatur: t_2 = t_1 − Δt.' },
         { ask: 2, v: 20 + r.dt, msg: 'Die Welle wird gekühlt: t_2 = t_1 − Δt, nicht plus.' },
@@ -576,7 +576,7 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => {
       const r = kuehl(p), a = WERKSTOFF[p.w].a;
       return [
-        `Grösstübermass: ${eq(`${UG} = es − EI = ${r.w[1]} µm − 0 µm = ${r.w[1]} µm = ${gm(r.ug)} mm`)}`,
+        `Höchstübermass: ${eq(`${UG} = es − EI = ${r.w[1]} µm − 0 µm = ${r.w[1]} µm = ${gm(r.ug)} mm`)}`,
         `a) ${eq(`Δd = ${UG} + Fügespiel = ${gm(r.ug)} mm + ${gm(p.s / 1000)} mm = ${gm(r.dd)} mm`)}`,
         `b) ${eq(`Δt = Δd : (α_l · d_1) = ${gm(r.dd)} mm : (${aT(a)} · ${gm(r.d1)} mm) = ${fmt(r.dt, 2)} K`)}`,
         `c) ${eq(`t_2 = t_1 − Δt = 20 °C − ${fmt(r.dt, 2)} K = ${grad(r.t2)} °C`)}`,
@@ -636,7 +636,7 @@ export const AUFGABEN: Task[] = [
       const warmB = (t: string) => () => B.welleNabe({ zustand: 'erwaermen', dW: `Ø${p.n} ${p.kl}`, dB: `Ø${p.n} H7`, tW: '20 °C', tB: t, welle: 'Welle', nabe: `Zahnrad, ${WERKSTOFF[p.w].name}`, notiz: `Beim Fügen bleiben ${p.s} µm Spiel.` });
       return E(
         [gg(`Ø${p.n} H7/${p.kl}, ${WERKSTOFF[p.w].name}, Fügespiel ${p.s} µm, t_1 = 20 °C`, 'Δd, Δt, t_2'), warmB('t_2 = ?')],
-        [`Grösstübermass: ${UG} = es − EI = ${r.ug * 1000} µm. Dazu kommt das Fügespiel: Δd = ${gm(r.dd)} mm.`, () => B.uebermassFelder({ B: r.b, W: r.w, n: p.n, g: `Ü_g = ${r.ug * 1000} µm`, nameB: 'H7', nameW: p.kl })],
+        [`Höchstübermass: ${UG} = es − EI = ${r.ug * 1000} µm. Dazu kommt das Fügespiel: Δd = ${gm(r.dd)} mm.`, () => B.uebermassFelder({ B: r.b, W: r.w, n: p.n, g: `Ü_g = ${r.ug * 1000} µm`, nameB: 'H7', nameW: p.kl })],
         [`Δt = Δd : (α_l · d_1) = ${gm(r.dd)} : (${alphaText(WERKSTOFF[p.w].a)} · ${gm(r.d1)}) = ${fmt(r.dt, 1)} K.`, warmB('t_2 = ?')],
         [`Das Zahnrad wird wärmer: t_2 = 20 °C + ${fmt(r.dt, 1)} K = ${fmt(r.t2, 1)} °C.`, warmB(`t_2 = ${fmt(r.t2, 0)} °C`)],
       );
@@ -764,7 +764,7 @@ export const AUFGABEN: Task[] = [
         wahl('a) Fehler', p.o[0], 'Fügespiel und Raumtemperatur vergessen', [
           ['Nur das Fügespiel in Δd vergessen', 'Auch die Raumtemperatur fehlt: Tim rechnet t_2 = −Δt, als ob die Welle bei 0 °C startet.'],
           ['Nur die Raumtemperatur 20 °C vergessen', 'Auch das Fügespiel fehlt: Δd = Ü<sub>g</sub> + Fügespiel.'],
-          ['Kleinst- statt Grösstübermass genommen', 'Tim hat das Grösstübermass genommen. Das ist richtig.'],
+          ['Mindest- statt Höchstübermass genommen', 'Tim hat das Höchstübermass genommen. Das ist richtig.'],
         ]),
         { k: 'b) t_2', unit: '°C', v: r.t2, d: 1, neg: true, tol: tolT(r.t2, r.dt) },
       ];
