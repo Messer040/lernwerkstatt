@@ -119,28 +119,35 @@ const SIT: [string, 0 | 1 | 2, string][] = [
   ['Taxi mit Grundtaxe: Strecke und Fahrpreis', 2, 'Wegen der Grundtaxe kostet die doppelte Strecke nicht genau das Doppelte.'],
   ['Velotour: Länge der Strecke und Höhe des Passes', 2, 'Die Höhe hängt von der Landschaft ab, nicht von der Länge.'],
 ];
-interface P3 { i: number[]; o: number[][] }
+interface P3 { i: number[]; o: number[][]; c?: number }
+/** Aussagen zu c): [Text, wahr, Begründung]. */
+const AUS3: [string, boolean, string][] = [
+  ['Bei direkter Proportionalität ist der Quotient aus Wert und Menge immer gleich.', true, 'Stimmt: 2800 g : 25 Stück = 112 g/Stück, 672 g : 6 Stück = 112 g/Stück. Indirekt bleibt dagegen das Produkt gleich.'],
+  ['Bei indirekter Proportionalität ist der Quotient aus Wert und Menge immer gleich.', false, 'Indirekt bleibt das Produkt gleich: 4 · 3 h = 6 · 2 h = 12 h. Der Quotient bleibt bei direkter Proportionalität gleich.'],
+  ['Bei indirekter Proportionalität ist das Produkt aus Menge und Wert immer gleich.', true, 'Stimmt: 4 Mitarbeiter · 3 h = 6 Mitarbeiter · 2 h = 12 h. Direkt bleibt dagegen der Quotient gleich.'],
+  ['Bei direkter Proportionalität ist das Produkt aus Menge und Wert immer gleich.', false, 'Direkt bleibt der Quotient gleich: 2800 g : 25 = 672 g : 6 = 112 g. Das Produkt bleibt bei indirekter Proportionalität gleich.'],
+];
 const sitFrage = (k: string, i: number, o: number[]) => {
   const [, a, warum] = SIT[i];
   return W(k, o, ART[a], [0, 1, 2].filter((j) => j !== a).map((j): X => [ART[j], `Nein. ${warum}`]));
 };
 const ag3 = task<P3>({
   id: 'ag3', karte: 'schluss', stufe: 1, familie: 'begruenden', title: 'Direkt, indirekt oder gar nicht?', src: 'Kreativ · Test mit «doppelt so viel»',
-  gen: erst({ i: [1, 8], o: ord(3, 3) }, () => {
+  gen: erst({ i: [1, 8], o: ord(3, 3), c: 0 }, () => {
     const a = ganzZahl(0, SIT.length - 1);
     let b = a;
     while (b === a) b = ganzZahl(0, SIT.length - 1);
-    return { i: [a, b], o: ord(3, 3) };
+    return { i: [a, b], o: ord(3, 3), c: ganzZahl(0, AUS3.length - 1) };
   }),
   draw: () => B.zweiKurven(),
   text: (p) => `Wie hängen die beiden Grössen zusammen?<br>a) ${SIT[p.i[0]][0]}<br>b) ${SIT[p.i[1]][0]}`,
   asks: (p) => [sitFrage('a)', p.i[0], p.o[0]), sitFrage('b)', p.i[1], p.o[1]),
-    RF('c) «Bei direkter Proportionalität ist der Quotient aus Wert und Menge immer gleich.»', true, 'Stimmt: 2800 g : 25 Stück = 112 g/Stück, 672 g : 6 Stück = 112 g/Stück. Indirekt bleibt dagegen das Produkt gleich.')],
+    RF(`c) «${AUS3[p.c ?? 0][0]}»`, AUS3[p.c ?? 0][1], AUS3[p.c ?? 0][2])],
   tipps: () => ['Mach den Test: Verdopple die erste Grösse. Was passiert mit der zweiten?', 'Doppelt → doppelt: direkt. Doppelt → halb: indirekt.', 'Passt weder das eine noch das andere genau, ist es nicht proportional. Dann geht kein Dreisatz.'],
   loesung: (p) => [
     `a) ${SIT[p.i[0]][0]}: <b>${ART[SIT[p.i[0]][1]]}</b>. ${SIT[p.i[0]][2]}`,
     `b) ${SIT[p.i[1]][0]}: <b>${ART[SIT[p.i[1]][1]]}</b>. ${SIT[p.i[1]][2]}`,
-    'c) Richtig. Direkt: der Quotient bleibt gleich (Gerade durch null). Indirekt: das Produkt bleibt gleich (Hyperbel).',
+    `c) <b>${AUS3[p.c ?? 0][1] ? 'Richtig' : 'Falsch'}</b>. Direkt: der Quotient bleibt gleich (Gerade durch null). Indirekt: das Produkt bleibt gleich (Hyperbel).`,
   ],
 });
 
@@ -453,9 +460,15 @@ const ag15 = task<P13>({
 interface P16 { b: number; d: number }
 const ag16 = task<P16>({
   id: 'ag16', karte: 'zeit', stufe: 1, familie: 'rechnen', title: 'Wie lange dauert der Auftrag?', src: RB('21, Aufgabe 1'),
-  gen: erst({ b: sek(7, 15), d: sek(4, 20) }, () => ({ b: sek(ganzZahl(6, 9), rng(0, 55, 5)), d: sek(ganzZahl(1, 8), rng(5, 55, 5)) })),
+  gen: erst({ b: sek(7, 15), d: sek(4, 20) }, () => {
+    // Jede vierte Aufgabe: Nachtschicht über Mitternacht
+    if (Math.random() < 0.25) {
+      for (;;) { const p = { b: sek(ganzZahl(19, 23), rng(0, 55, 5)), d: sek(ganzZahl(2, 8), rng(5, 55, 5)) }; if (p.b + p.d > sek(24, 5)) return p; }
+    }
+    return { b: sek(ganzZahl(6, 9), rng(0, 55, 5)), d: sek(ganzZahl(1, 8), rng(5, 55, 5)) };
+  }),
   draw: (p) => B.zeitstrahl({ teile: [{ d: p.d, art: 'arbeit', t: 'Dauer t = ?' }], links: `Beginn ${uhrKurz(p.b, false)}`, rechts: `Ende ${uhrKurz(p.b + p.d, false)}` }),
-  text: (p) => `Ein Arbeitsauftrag beginnt um ${uhrText(p.b, false)} und endet um ${uhrText(p.b + p.d, false)}. Wie lange dauert er?<br>${gg(`Beginn ${uhrText(p.b, false)}, Ende ${uhrText(p.b + p.d, false)}`, 'a) t in h und min, b) t in h (dezimal)')}`,
+  text: (p) => `${p.b + p.d >= 86400 ? 'Ein Auftrag in der Nachtschicht' : 'Ein Arbeitsauftrag'} beginnt um ${uhrText(p.b, false)} und endet um ${uhrText(p.b + p.d, false)}${p.b + p.d >= 86400 ? ' am nächsten Morgen' : ''}. Wie lange dauert er?<br>${gg(`Beginn ${uhrText(p.b, false)}, Ende ${uhrText(p.b + p.d, false)}`, 'a) t in h und min, b) t in h (dezimal)')}`,
   asks: (p) => { const t = hms(p.d); return [ganz('a) Stunden', 'h', t.h), ganz('a) Minuten', 'min', t.m), genau('b) t', 'h', stunden(p.d), 3, 0.001)]; },
   fehler: (p) => {
     const b = hms(p.b), e = hms(p.b + p.d), t = hms(p.d);
@@ -465,10 +478,11 @@ const ag16 = task<P16>({
       { ask: 2, v: t.h + t.m / 100, msg: `Zeit ist nicht dezimal. ${t.m} min = ${t.m} : 60 h.` },
     ];
   },
-  tipps: () => ['Dauer = Ende − Beginn.', 'Zuerst die Minuten abziehen. Reichen sie nicht, borgst du 1 h = 60 min.', 'Dezimal: h + min : 60.'],
+  tipps: (p) => [p.b + p.d >= 86400 ? 'Dauer = Ende − Beginn. Über Mitternacht zählst du zur Endzeit 24 h dazu.' : 'Dauer = Ende − Beginn.', 'Zuerst die Minuten abziehen. Reichen sie nicht, borgst du 1 h = 60 min.', 'Dezimal: h + min : 60.'],
   loesung: (p) => {
-    const b = hms(p.b), e = hms(p.b + p.d), t = hms(p.d), borg = e.m < b.m;
+    const b = hms(p.b), e = hms(p.b + p.d), t = hms(p.d), borg = e.m < b.m, nacht = p.b + p.d >= 86400;
     return [FO('t = Ende − Beginn', 't_h = h + [min|60]'),
+      ...(nacht ? [`Über Mitternacht: Zur Endzeit 24 h dazuzählen. ${uhrText(p.b + p.d, false)} → ${e.h} h ${e.m} min.`] : []),
       borg ? `Die Minuten reichen nicht (${e.m} < ${b.m}). Borgen: ${e.h} h ${e.m} min = ${e.h - 1} h ${e.m + 60} min.` : 'Die Minuten reichen, kein Borgen nötig.',
       `a) ${borg ? e.h - 1 : e.h} h ${borg ? e.m + 60 : e.m} min − ${b.h} h ${b.m} min`, E('t', `${t.h} h ${t.m} min`),
       Z(`t = ${t.h} h + [${t.m}|60] h`, 'b)'), E('t', w(stunden(p.d), 'h', 3))];
@@ -534,7 +548,7 @@ const ag18 = task<P18>({
       { ask: 0, v: a0.h, msg: 'Die Pausen fehlen. Sie gehören zur Zeit unterwegs.' },
       { ask: 1, v: a0.m, msg: 'Die Pausen fehlen. Sie gehören zur Zeit unterwegs.' },
       { ask: 4, v: hms(p.f).m, msg: 'Das ist nur die reine Fahrzeit. Die Pausen kommen dazu.' },
-      { ask: 4, v: t.m + 60, msg: 'Ab 60 min gibt es eine Stunde mehr. Übertrag nicht vergessen.' },
+      ...(hms(p.f).m + hms(p.p1).m + hms(p.p2).m >= 60 ? [{ ask: 4, v: t.m + 60, msg: 'Ab 60 min gibt es eine Stunde mehr. Übertrag nicht vergessen.' }] : []),
     ];
   },
   tipps: () => ['Zuerst alle Zeiten zusammenzählen: Fahrt + Pausen.', 'Getrennt nach h, min und s addieren. Ab 60 s gibt es 1 min mehr, ab 60 min 1 h mehr.', 'Ankunft = Abfahrt + Zeit unterwegs.'],
@@ -565,7 +579,7 @@ const ag19 = task<P19>({
   fehler: (p) => [
     { ask: 3, v: (p.n * (p.m + p.s / 100)) / 60, msg: `Sekunden sind keine Hundertstel: ${p.s} s = ${p.s} : 60 min.` },
     { ask: 3, v: (p.n * (p.m + p.s / 60)) / 100, msg: 'Von Minuten zu Stunden teilt man durch 60.' },
-    { ask: 1, v: p.n * p.m, msg: 'Die Sekunden geben zusammen auch noch Minuten. Rechne alles zuerst in Sekunden.' },
+    { ask: 1, v: hms(p.n * p.m * 60).m, msg: 'Die Sekunden geben zusammen auch noch Minuten. Rechne alles zuerst in Sekunden.' },
   ],
   tipps: () => ['Rechne die Zeit für 1 Gerät zuerst ganz in Sekunden.', 'Mal die Anzahl. Dann zurück: durch 3600 gibt ganze Stunden, der Rest durch 60 gibt Minuten.', 'Dezimal: Sekunden durch 3600.'],
   loesung: (p) => {

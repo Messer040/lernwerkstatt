@@ -255,8 +255,8 @@ export function uhr(o: { h: number; m: number; t?: string }): S {
     winkel(s, c, 48, a, a + d, o.t);
   }
   const zeiger = (w: number, l: number, b: number) => { const e = pol(c, l, w), z = pol(c, -18, w); line(s, z[0], z[1], e[0], e[1], { 'stroke-width': b, 'stroke-linecap': 'round' }); };
-  zeiger(wh, 96, 8);
-  zeiger(wm, 148, 4.5);
+  zeiger(wh, 86, 8);
+  zeiger(wm, 122, 4.5); // endet vor den Ziffern (R − 42)
   kr(s, c, 7, C.INK);
   return s;
 }

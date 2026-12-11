@@ -35,6 +35,13 @@ describe('Allgemeine Berechnungen: Buchbeispiele', () => {
     expect(mittelpunkt(5)).toBe(72);
     expect(90 - 17 - 15).toBe(58); // Drehmeissel: β = 90° − α − γ
   });
+  it('Grenzfälle: Mitternacht und Übertrag 59′ 59″', () => {
+    expect(uhrText(tag(sek(22, 30) + sek(4, 15)))).toBe('2 Uhr 45 min 0 s');
+    expect(uhrText(tag(sek(0, 0, 5) - sek(0, 0, 10)))).toBe('23 Uhr 59 min 55 s');
+    expect(gmsText(grad(10, 59, 59.6))).toBe('11° 00′ 00″');
+    expect(gms(grad(24, 59, 59))).toEqual({ g: 24, m: 59, s: 59 });
+    expect(hms(3599.6)).toEqual({ h: 1, m: 0, s: 0 });
+  });
   it('Uhrzeiger', () => {
     expect(zeiger(3, 0)).toBe(90);
     expect(zeiger(3, 30)).toBe(75);

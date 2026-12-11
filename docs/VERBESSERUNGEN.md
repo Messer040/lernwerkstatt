@@ -411,4 +411,4 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [x] 11.12.2026: `physik/waerme`: Wärmeleitung Φ = λ · A · Δt : s passt zur Legende TB S. 52 (Φ, λ, A, Δt, s); λ-Werte jetzt da (TB S. 124–125): wa26 nimmt λ = 0,04 … 0,06 wie Kork/Schaumgummi statt 0,08. α, c, q, r, k, H_i, Schwindmasse (TB S. 176) stimmen.
 - [ ] (S) Oberflächen ob13 «Ra aus fünf Einzelmessstrecken»: Test scheitert selten bei bestimmten Zufallswerten (einmal bei LAEUFE=300). Werte suchen und Generator absichern. (11.12.)
 - [ ] (M) Bild-Check mit Startwerten 4 und 5: neue Funde in wand, lager, dreh, vo17, u11, ke6, e7. Ansehen und beheben. (11.12.)
-- [ ] (S) P9 «Mathe allgemein» (ag1–ag30) braucht noch die zweite Kontrolle. (11.12.)
+- [x] (S) P9 «Mathe allgemein» (ag1–ag30) braucht noch die zweite Kontrolle. (11.12.) (erledigt 11.12.: alle Resultate nachgerechnet, ag3 c) wechselt richtig/falsch, ag16 Nachtschicht über Mitternacht, Uhr-Bild Zeiger vor den Ziffern)
