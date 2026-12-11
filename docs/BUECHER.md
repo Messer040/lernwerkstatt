@@ -41,8 +41,8 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 | P15 | Abgleich Elektro: Ohmsches Gesetz, Leiterwiderstand, Stromdichte, Schaltungen, Leistung | TB S. 53–56 | `elektro/` | – | Kontrolle läuft (11.12., 11:05); erledigt 10.12. (31 Aufgaben el1–el31, dazu g22–g34 und p24–p26) |
 | P16 | Abgleich Oberflächen: Rauheit, Kenngrössen, Angaben in Zeichnungen | NA S. 87–94, FK S. 43–46, TB S. 98 nicht lesbar | `zeichnung/oberflaeche` | – | Kontrolle läuft (11.12., 11:05); erledigt 11.12.: 10 neue Aufgaben ob12–ob21, Symbol mit Positionen a–e wie NA (ob4), Blechteil = Kreis (ob5), Karte «Messen und prüfen», 6 neue Bilder |
 | P17 | Mathe: Längen, Teilung, Kreisumfang, gestreckte Länge | RB S. 44–47, TB S. 20–21 | `mathe/laengen` | P1 | Kontrolle läuft (11.12., 11:05); erledigt 10.12. (29 Aufgaben lg1–lg29) |
-| P18 | Abgleich Bemassung: Masslinien, Bemassungsregeln, Massarten, Zeichnungsvereinfachung | NA S. 55–81, TB S. 77–84 | `zeichnung/bemassung` | A7 (PLAN.md) | offen |
-| P19 | Abgleich ISO GPS und Form- und Lageprüfung | NA S. 31–38, FK S. 55–69 | `zeichnung/gps-grundsaetze`, `zeichnung/geometrische-tolerierung` | – | offen |
+| P18 | Abgleich Bemassung: Masslinien, Bemassungsregeln, Massarten, Zeichnungsvereinfachung | NA S. 55–81, TB S. 77–84 | `zeichnung/bemassung` | A7 (PLAN.md) | in Arbeit (11.12., 12:00) |
+| P19 | Abgleich ISO GPS und Form- und Lageprüfung | NA S. 31–38, FK S. 55–69 | `zeichnung/gps-grundsaetze`, `zeichnung/geometrische-tolerierung` | – | in Arbeit (11.12., 12:00) |
 | P20 | Abgleich Gewinde darstellen und bemassen | NA S. 82–84 | `zeichnung/gewinde` | – | offen |
 | P21 | Mathe: Grundrechnen, Brüche, Potenzen, Wurzeln, Zahlensysteme | RB S. 9–18 | `mathe/grundrechnen` | P1 | offen |
 | P22 | Neues Kapitel «Druck und Hydraulik» (5. Sem.): Druck, Kolbenkraft, hydraulische Presse, Durchfluss | TB S. 39–40 | `physik/druck` | – | Kontrolle läuft (11.12., 11:05); erledigt 10.12. (28 Aufgaben dr1–dr28) |
