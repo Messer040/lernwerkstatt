@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_BUCH } from './aufgaben-buch';
+import { AUFGABEN_ABGLEICH } from './aufgaben-abgleich';
 import { AUFGABEN_MW_LAGER } from '../mw-lager/aufgaben';
 
 export const lagerarten: Kapitel = {
@@ -25,6 +26,15 @@ export const lagerarten: Kapitel = {
     { name: 'Eignungsstufen (S. 280)', f: '● sehr gut · ◕ gut · ◑ normal', g: 'Je mehr vom Kreis schwarz ist, desto besser. Leerer Kreis ○: am schlechtesten' },
     { name: 'Lager ohne Berührung', f: 'Luftlager: aerodynamisch, aerostatisch · Magnetlager', g: 'Aerodynamisch: Bewegung baut den Film auf. Aerostatisch: Druckluft trägt schon im Stillstand. Magnetlager: Sensor, Regler, Elektromagnete' },
     { name: 'Schmierung Wälzlager', f: 'Fett · Ölbad · Ölumlauf · Ölnebel', g: 'Fett: einfach. Ölnebel: sehr hohe Drehzahl. Ölumlauf: kühlen und filtern' },
+    { name: 'Flächenpressung Gleitlager', f: 'p = F : (d · l) ≤ p_zul', g: 'Tragend ist die projizierte Fläche A = d · l. p_zul (FK): G-CuSn12 25, SnSb12Cu6Pb 15, PbSb14Sn9CuAs 12,5, PA 66 7, EN-GJL-250 5 N/mm²' },
+    { name: 'Reibung im Lager', f: 'F_R = µ · F_N · M_R = F_R · r · W_R = F_R · π · d · n · t', g: 'Die Reibungsenergie wird zu Wärme. Gleitlager geschmiert µ ≈ 0,05–0,1, Wälzlager viel weniger' },
+    { name: 'Reibungszustände', f: 'Festkörperreibung → Mischreibung → Flüssigkeitsreibung', g: 'Mischreibung beim Anlaufen und bei Schmierstoffmangel. Im Rillenkugellager: Wälzreibung (Rollen + Gleiten)' },
+    { name: 'Lagerart im Kurzzeichen', f: '6 Rillenkugel- · 7 Schrägkugel- · 3 Kegelrollen- · 5 Axial-Rillenkugel- · N.. Zylinderrollen- · NA Nadellager', g: '1 Pendelkugel-, 2 Tonnen- und Pendelrollen-, 4 Rillenkugellager zweireihig, 8 Axial-Zylinderrollen-, QJ Vierpunktlager (TB S. 273)' },
+    { name: 'Nachsetzzeichen', f: 'Z / 2Z Deckscheibe · RS / 2RS Dichtscheibe · K kegelige Bohrung · P2 höchste Genauigkeit', g: '2RS: beidseitig abgedichtet, Fettfüllung für die Lebensdauer' },
+    { name: 'Wärmedehnung der Welle', f: 'Δl = α · l · ΔT', g: 'Stahl α = 0,000012 1/K: 1 m und 100 K geben 1,2 mm. Darum ein Festlager und ein Loslager' },
+    { name: 'Einbau', f: 'Einpresskraft nie über die Wälzkörper', g: 'Hülse am Ring mit der festen Passung. Grosse Lager im Ölbad auf 80–100 °C erwärmen' },
+    { name: 'Gehäusebohrung (NA S. 288)', f: 'Punktlast Aussenring: H7 · Umfangslast: M7 → N7 → P7', g: 'Unbestimmte Lastrichtung, normale Last (Elektromotoren, Pumpen): K7' },
+    { name: 'Schmierstoff-Bezeichnung', f: 'Öl: CLP 220 · Fett: K3N −20', g: 'C Umlauföl, L Korrosion/Alterung, P Verschleissschutz, Zahl = ISO VG. K Wälz-/Gleitlager, 3 NLGI-Klasse, N +140 °C, −20 °C unten' },
   ],
   karten: [
     { id: 'einteilung', title: 'Einteilung und Vergleich', ziel: 'Du teilst Lager nach Kraftrichtung ein, kennst die Wälzkörper und wählst zwischen Gleit- und Wälzlager.' },
@@ -36,5 +46,5 @@ export const lagerarten: Kapitel = {
     { id: 'spezial', title: 'Spezielle Lager', ziel: 'Du erklärst Mehrflächenlager, Luftlager und Magnetlager und nennst Anwendungen.', hilfreich: ['gleit'] },
   ],
   erkl: ERKL['lagerarten'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_BUCH, ...AUFGABEN_MW_LAGER],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_BUCH, ...AUFGABEN_MW_LAGER, ...AUFGABEN_ABGLEICH],
 };

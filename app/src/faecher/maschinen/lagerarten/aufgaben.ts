@@ -5,6 +5,7 @@ import { pick, rng } from '../../../core/zahl';
 import { eq } from '../../../core/text';
 import { reihen, wahl, type P } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import * as B from './bilder';
+import * as N from './bilder-abgleich';
 
 const SRC = 'im Stil der Klausur 2 «Lager», 3. Sem.';
 
@@ -351,8 +352,8 @@ export const AUFGABEN: Task[] = [
     id: 'la16', karte: 'lagerung', stufe: 2, familie: 'bild', src: SRC,
     title: 'Fest- und Loslager erkennen',
     gen: reihen,
-    draw: () => B.festLosLagerung({ frage: true }),
-    text: () => 'Die Welle sitzt in zwei Rillenkugellagern A und B. a) Welches ist das Festlager? b) Woran erkennst du das Loslager?',
+    draw: () => N.lagerung({ fest: 'rechts', innen: 'mutter', aussen: 'deckel', marken: 'AB' }),
+    text: () => 'Die Welle sitzt in zwei Rillenkugellagern A und B (Halbschnitt, unten gleich). a) Welches ist das Festlager? b) Woran erkennst du das Loslager?',
     asks: (p) => [
       wahl('a) Festlager', p.o[0], 'B', [['A', 'Bei A hat der Aussenring links und rechts Luft. Er kann verschieben.'], ['Beide', 'Zwei Festlager würden die Welle bei Wärme verspannen.']]),
       wahl('b) Loslager', p.o[1], 'Der Aussenring hat seitlich Luft', [
@@ -363,10 +364,10 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: () => ['Schau auf den Aussenring: Ist er links und rechts festgeklemmt?', 'Bei B klemmen Gehäuseschulter und Deckel den Aussenring.', 'Bei A hat der Aussenring Luft.'],
     loesung: () => [
-      'a) B ist das Festlager: Innenring zwischen Wellenabsatz und Nutmutter, Aussenring zwischen Gehäuseschulter und Deckel. Es nimmt radiale und axiale Kräfte auf.',
-      'b) A ist das Loslager: Der Innenring sitzt fest (Absatz und Sicherungsring), der Aussenring kann in der Bohrung axial verschieben. Es nimmt nur radiale Kräfte auf und lässt die Wärmedehnung zu.',
+      'a) B ist das Festlager: Innenring zwischen Wellenbund und Nutmutter, Aussenring zwischen Gehäuseschulter und Deckel. Es nimmt radiale und axiale Kräfte auf.',
+      'b) A ist das Loslager: Der Innenring sitzt fest (Wellenbund und Sicherungsring), der Aussenring hat Spiel zu Schulter und Deckel und kann axial verschieben. Es nimmt nur radiale Kräfte auf und lässt die Wärmedehnung zu.',
     ],
-    loesungsbild: () => B.festLosLagerung(),
+    loesungsbild: () => N.lagerung({ fest: 'rechts', innen: 'mutter', aussen: 'deckel', marken: 'namen', loesung: true }),
   }),
   task<P>({
     id: 'la17', karte: 'lagerung', stufe: 2, familie: 'bild', src: SRC,

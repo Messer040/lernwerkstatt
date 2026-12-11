@@ -268,6 +268,6 @@ export function anordnung(art: 'O' | 'X', o: { frage?: boolean } = {}): S {
   const [a, b] = [Math.min(...treffer), Math.max(...treffer)];
   massH(s, a, b, CY + 50, '', CY, CY);
   txt(s, (a + b) / 2, CY + 42, 'H', { 'text-anchor': 'middle', fill: C.L, 'font-size': 20 });
-  if (!o.frage) txt(s, 320, 240, art === 'O' ? 'O-Anordnung: Drucklinien laufen nach aussen' : 'X-Anordnung: Drucklinien kreuzen sich innen', { 'text-anchor': 'middle', fill: C.GRAU });
+  if (!o.frage) txt(s, 320, 240, art === 'O' ? 'O-Anordnung: Drucklinien laufen nach aussen' : 'X-Anordnung: Drucklinien kreuzen sich innen', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 21 });
   return s;
 }
