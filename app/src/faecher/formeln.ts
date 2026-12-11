@@ -607,6 +607,15 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     nt3: [],
     nt7: ['D_Kern ≈ d − P'],
   },
+  'zeichnung/normbezeichnungen': {
+    nb1: [], nb9: [], nb13: [], nb15: [], nb16: [], nb19: [], nb20: [], nb21: [],
+    nb3: ['l_min = t₁ + t₂ + h + m + 3 · P'],
+    nb4: ['ISO-Nr. = DIN-EN-Nr. − 20000'],
+    nb6: ['R_m = a · 100 N/mm²', 'R_e = a · b · 10 N/mm²'],
+    nb8: ['R_e : R_m = b · 10 %'],
+    nb10: ['Prüfspannung = Kennzahl · 100 N/mm²'],
+    nb24: ['D = d + l : 50'],
+  },
   'zeichnung/flzeichnung': {
     fz8: ['e ≤ t : 2'],
     fz14: ['e = √(Δx² + Δy²)'],
