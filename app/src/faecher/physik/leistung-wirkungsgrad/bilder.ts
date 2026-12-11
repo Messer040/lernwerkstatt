@@ -69,7 +69,8 @@ export function antrieb(o: { d?: string; F?: string; M?: string; zeilen?: string
   if (o.F) kraft(s, cx - 30, cy - r - 14, cx - 160, cy - r - 4, o.F, 60, cy - r - 22);
   if (o.M) {
     moment(s, cx, cy, 36, true);
-    txt(s, cx, cy + 62, o.M, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 14 });
+    // Beschriftung rechts über den Angaben, nicht auf den Speichen
+    txt(s, cx + r + 68, cy - 60, o.M, { fill: C.M, 'font-weight': 600, 'font-size': 15 });
   }
   if (o.d) massV(s, cy - r, cy + r, cx + r + 40, o.d, cx);
   (o.zeilen ?? []).forEach((z, i) => txt(s, cx + r + 68, cy - 30 + i * 30, z, { fill: C.V, 'font-weight': 600, 'font-size': 15 }));

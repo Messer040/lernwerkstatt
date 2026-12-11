@@ -761,7 +761,7 @@ export const AUFGABEN: Task[] = [
       `Formel: ${eq(f('F_R') + ' = μ · ' + f('F_N'))}`,
       `a) ${eq(f('F_R') + ' = μ · ' + f('F_N') + ' = ' + fmt(p.mu) + ' · ' + p.FN + ' N = ' + f(fmt(p.mu * p.FN) + ' N'))}`,
       'b) Die Welle dreht, sie gleitet also in der Buchse. μ = ' + fmt(p.mu) + ' liegt im Bereich 0,06 … 0,03: Gleiten, geschmiert.',
-      'Darum werden Gleitlager geschmiert: Trocken wäre die Reibung etwa doppelt so gross.',
+      'Darum werden Gleitlager geschmiert: Trocken (μ = 0,10) wäre die Reibung bis dreimal so gross.',
     ],
   }),
 

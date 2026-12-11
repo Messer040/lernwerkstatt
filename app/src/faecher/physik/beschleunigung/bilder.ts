@@ -227,12 +227,12 @@ export function kreisbahn(o: { m?: string; r?: string; v?: string; F?: string; n
   }));
   if (o.n) txt(s, cx - 50, cy + 6, o.n, { fill: C.M, 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
   const mx = cx + R, my = cy;
-  const ra = (50 * Math.PI) / 180;
-  line(s, cx, cy, cx + R * Math.cos(ra), cy + R * Math.sin(ra), { stroke: C.L, 'stroke-width': 2 });
-  if (o.r) txt(s, cx + (R / 2) * Math.cos(ra) + 14, cy + (R / 2) * Math.sin(ra) + 6, o.r, { fill: C.L, 'font-weight': 600, 'font-size': 17 });
-  if (o.F) kraft(s, mx - 18, my, cx + 18, my, o.F, cx + 40, my - 12);
+  // Radius senkrecht nach unten, Beschriftungen frei von Linien und Pfeilen (F_z unter dem Pfeil, m rechts der Masse)
+  line(s, cx, cy + 12, cx, cy + R, { stroke: C.L, 'stroke-width': 2 });
+  if (o.r) txt(s, cx + 10, cy + R * 0.66, o.r, { fill: C.L, 'font-weight': 600, 'font-size': 17 });
+  if (o.F) kraft(s, mx - 18, my, cx + 18, my, o.F, (cx + mx) / 2 + 6, my + 36, { 'text-anchor': 'middle' });
   s.append(el('circle', { cx: mx, cy: my, r: 16, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
-  if (o.m) txt(s, mx + 24, my + 34, o.m, { 'font-size': 17 });
+  if (o.m) txt(s, mx + 22, my + 6, o.m, { 'font-size': 17 });
   geschw(s, mx, my - 20, mx, my - 110, o.v ?? 'v', mx + 12, my - 80);
   return s;
 }
