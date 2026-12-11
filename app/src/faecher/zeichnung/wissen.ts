@@ -166,10 +166,10 @@ const kf = (id: string, art: Wissen['art'], titel: string, text: string, extra: 
 });
 WISSEN.push(
   kf('kf-uebersicht', 'bild', 'Symbole für Klebe-, Falz- und Druckfügeverbindungen',
-    'Diese Verbindungen gibt man auf der Zeichnung wie Schweissnähte an: Pfeillinie, Bezugs-Volllinie und ein Symbol darauf. Das Buch zeigt vier Beispiele. Klebeverbindungen: Flächennaht (zwei waagrechte Striche) und Schrägnaht (zwei schräge Striche). Falzverbindung: Falznaht (zwei ineinander gehakte Bogen). Druckfügeverbindung: Symbol wie ein offenes Trapez mit zwei Fahnen.',
+    'Diese Verbindungen gibt man auf der Zeichnung wie Schweissnähte an: Pfeillinie, Bezugs-Volllinie und ein Symbol darauf. Das Buch zeigt vier Beispiele. Klebeverbindungen: Flächennaht (zwei waagrechte Striche) und Schrägnaht (zwei schräge Striche). Falzverbindung: Falznaht (zwei ineinander gehakte Bogen). Druckfügeverbindung: Symbol wie ein offenes Trapez mit zwei Fahnen. Fussnote im Buch zu den Klebeverbindungen: «Bei Klebeverbindungen wird das Klebemittel nicht dargestellt.»',
     { bild: 'fuege-tafel', formel: 'Angabe: Masse × Masse + Symbol auf der Bezugs-Volllinie' }),
   kf('kf-flaeche', 'bild', 'Klebeverbindung: Flächennaht',
-    'Zwei Bleche überlappen und sind flächig verklebt. Oben die Bedeutung mit den Massen 20 (Überlappung) und 5. In der Ansicht zeigt die Pfeillinie auf die Kante des oberen Blechs. Auf der Bezugs-Volllinie steht «5×20» und das Symbol der Flächennaht. Die Zahlen sind die Masse aus dem Bild darüber.',
+    'Zwei Bleche überlappen und sind flächig verklebt. Oben die Bedeutung mit den Massen 20 (Überlappung) und 5. In der Ansicht zeigt die Pfeillinie auf die Kante des oberen Blechs. Auf der Bezugs-Volllinie steht «5×20» und das Symbol der Flächennaht. Die Zahlen sind die Masse aus dem Bild darüber. Das Klebemittel selbst zeichnet man nicht (Fussnote im Buch).',
     { bild: 'fuege-flaeche', formel: '5×20 =' }),
   kf('kf-schraeg', 'bild', 'Klebeverbindung: Schrägnaht',
     'Zwei Bleche stossen mit schräg angeschnittenen Enden aneinander und sind dort verklebt. Die Klebefläche ist dadurch grösser als bei einem geraden Stoss. In der Ansicht zeigt die Pfeillinie auf die Stosslinie, das Symbol (zwei schräge Striche) steht auf der kurzen Bezugs-Volllinie.',

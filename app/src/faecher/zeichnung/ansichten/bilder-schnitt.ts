@@ -225,11 +225,36 @@ export function halbschnitte(t: Drehteil, fehler: (DFehler | null)[]): S {
   return s;
 }
 
-/** Vollschnitt mit einem Zeichenfehler (oder richtig). */
+/**
+ * Seitenansicht von links eines Drehteils (Methode 1: rechts angeordnet), nur sichtbare Kanten.
+ * Aussen sichtbar: jeder Absatz, der grösser ist als alle Absätze links davon. Innen (Bohrung von links): jeder Absatz, der kleiner ist.
+ */
+function seitenansichtLinks(s: S, t: Drehteil, cx: number, cy: number, m: number) {
+  let max = 0;
+  for (const [, d] of t.aussen) if (d > max) { kreis(s, cx, cy, (d / 2) * m); max = d; }
+  let min = Infinity;
+  for (const [, d] of t.innen ?? []) { if (d <= 0) break; if (d < min) { kreis(s, cx, cy, (d / 2) * m); min = d; } }
+}
+
+/** Vollschnitt A-A mit einem Zeichenfehler (oder richtig). Rechts die Seitenansicht mit Schnittverlauf (NA 2.4.3.2: jeder Schnitt gekennzeichnet). */
 export function vollschnitt(t: Drehteil, f: DFehler | null): S {
-  const m = 2.6, D = dMax(t) * m, l = laenge(t) * m;
-  const s = blatt(D + 60, 'Vollschnitt eines Drehteils');
-  drehteil(s, t, 320 - l / 2, 30 + D / 2, m, 'voll', { ds: 1.2, fehler: f });
+  const m = 2.6, D = dMax(t) * m, l = laenge(t) * m, gap = 80;
+  const xs = 320 - (l + gap + D) / 2, ya = 70 + D / 2, xk = xs + l + gap + D / 2;
+  const s = blatt(D + 150, 'Vollschnitt A-A eines Drehteils mit Seitenansicht');
+  drehteil(s, t, xs, ya, m, 'voll', { ds: 1.2, fehler: f });
+  kennTxt(s, xs + l / 2, ya - D / 2 - 18, 'A-A');
+  // Seitenansicht mit Mittellinien
+  seitenansichtLinks(s, t, xk, ya, m);
+  mitte(s, xk - D / 2 - 10, ya, xk + D / 2 + 10, ya);
+  // Schnittlinie senkrecht durch die Achse: schmale Strich-Punktlinie, Enden breit, Pfeile in Blickrichtung (nach hinten = nach links)
+  const yo = ya - D / 2 - 26, yu = ya + D / 2 + 26;
+  mitte(s, xk, yo + 10, xk, yu - 10);
+  L(s, '04.2', xk, yo - 4, xk, yo + 12);
+  L(s, '04.2', xk, yu - 12, xk, yu + 4);
+  kennPfeil(s, xk, yo, xk - 26, yo);
+  kennPfeil(s, xk, yu, xk - 26, yu);
+  kennTxt(s, xk, yo - 12, 'A');
+  kennTxt(s, xk, yu + 26, 'A');
   return s;
 }
 

@@ -25,7 +25,7 @@ const SB_VERWANDT: Partial<Record<Q.Sb, Q.Sb[]>> = {
 const sbWhy = (x: Q.Sb) => `Das wäre «${Q.SB_NAME[x]}»: ${Q.SB_MERK[x]}.`;
 
 const STUFE_ZEICHEN: Record<Q.Stufe, string> = { 0: '○', 1: '◔', 2: '◑', 3: '◕', 4: '●' };
-const zeileBild = (z: Q.Zeile) => ({ name: z.kurz, e: z.e as (Q.Stufe | null)[] });
+const zeileBild = (z: Q.Zeile) => ({ name: z.kurz, e: z.e as (Q.Stufe | null)[], fn: z.fn });
 
 /** Anforderungsprofile: genau ein Lager der Tabelle passt (im Test geprüft). */
 export const PROFILE: { text: string; e: (Q.Stufe | null)[]; id: string }[] = [
@@ -239,18 +239,21 @@ export const AUFGABEN_BUCH: Task[] = [
     title: 'Eignung in der Tabelle ablesen',
     gen: () => {
       let z: Q.Zeile, j: number;
-      do { z = pick(Q.TABELLE); j = rng(0, 4, 1); } while (z.e[j] < 2);
+      z = pick(Q.TABELLE); j = rng(0, 4, 1);
       return { id: z.id, j, ...reihen() };
     },
     draw: (p) => { const z = Q.ZEILE(p.id); return Q.eignungTabelle([zeileBild(z)], { mark: p.j, legende: true }); },
     text: (p) => `Wie gut eignet sich das ${Q.ZEILE(p.id).name} für «${Q.SPALTEN[p.j]}»? Lies den Kreis in der markierten Spalte.`,
     asks: (p) => {
       const st = Q.ZEILE(p.id).e[p.j];
-      const W: Record<number, string> = { 4: 'Sehr gut = Kreis ganz schwarz (●).', 3: 'Gut = drei Viertel schwarz (◕).', 2: 'Normal = halb schwarz (◑).' };
-      return [wahl('Eignung', p.o[0], Q.STUFE_WORT[st]!, [4, 3, 2].filter((x) => x !== st).map((x) => [Q.STUFE_WORT[x as Q.Stufe]!, W[x]] as [string, string]))];
+      const W: Record<number, string> = { 4: 'Sehr gut = Kreis ganz schwarz (●).', 3: 'Gut = drei Viertel schwarz (◕).', 2: 'Normal = halb schwarz (◑).', 1: 'Eingeschränkt = ein Viertel schwarz (◔).', 0: 'Nicht geeignet = Kreis leer (○).' };
+      return [wahl('Eignung', p.o[0], Q.STUFE_WORT[st], ([4, 3, 2, 1, 0] as Q.Stufe[]).filter((x) => x !== st).map((x) => [Q.STUFE_WORT[x], W[x]] as [string, string]))];
     },
-    tipps: () => ['Je mehr vom Kreis schwarz ist, desto besser.', '● sehr gut, ◕ gut, ◑ normal.', 'Lies nur den Kreis in der markierten Spalte.'],
-    loesung: (p) => { const st = Q.ZEILE(p.id).e[p.j]; return [`${STUFE_ZEICHEN[st]} = ${Q.STUFE_WORT[st]}.`]; },
+    tipps: () => ['Je mehr vom Kreis schwarz ist, desto besser.', '● sehr gut, ◕ gut, ◑ normal, ◔ eingeschränkt, ○ nicht geeignet.', 'Lies nur den Kreis in der markierten Spalte.'],
+    loesung: (p) => {
+      const z = Q.ZEILE(p.id), st = z.e[p.j], n = z.fn?.[p.j];
+      return [`${STUFE_ZEICHEN[st]} = ${Q.STUFE_WORT[st]}.`, ...(n ? [`Fussnote ${n}): ${Q.FUSSNOTE[n]}.`] : [])];
+    },
   }),
   task({
     id: 'la33', karte: 'auswahl', stufe: 3, familie: 'kette', src: S280,

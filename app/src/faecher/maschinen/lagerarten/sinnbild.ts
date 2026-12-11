@@ -213,25 +213,29 @@ export interface Zeile {
   d: [number, number]; // Innen-Ø von … bis in mm
   e: [Stufe, Stufe, Stufe, Stufe, Stufe];
   anw: string;
+  /** Fussnoten 2) und 3) im Buch, je Spalte (null = keine). */
+  fn?: (2 | 3 | null)[];
 }
 /** Werte genau aus dem Tabellenbuch S. 280 «Eigenschaften von Wälzlagern». */
 export const TABELLE: Zeile[] = [
   { id: 'rille', name: 'Rillenkugellager', kurz: ['Rillenkugel-', 'lager'], kugel: true, d: [1.5, 600], e: [3, 2, 4, 2, 4], anw: 'Universallager im Maschinen- und Fahrzeugbau' },
   { id: 'pendelkugel', name: 'Pendelkugellager', kurz: ['Pendelkugel-', 'lager'], kugel: true, d: [5, 120], e: [3, 1, 3, 1, 1], anw: 'Ausgleich bei Fluchtungsfehlern' },
-  { id: 'schraeg1', name: 'Schrägkugellager einreihig', kurz: ['Schrägkugel-', 'lager einr.'], kugel: true, d: [10, 170], e: [3, 3, 4, 3, 3], anw: 'werden nur paarweise verwendet, grosse Kräfte, Fahrzeugbau' },
+  { id: 'schraeg1', name: 'Schrägkugellager einreihig', kurz: ['Schrägkugel-', 'lager einr.'], kugel: true, d: [10, 170], e: [3, 3, 4, 3, 3], fn: [null, null, 2, 3, null], anw: 'werden nur paarweise verwendet, grosse Kräfte, Fahrzeugbau' },
   { id: 'schraeg2', name: 'Schrägkugellager zweireihig', kurz: ['Schrägkugel-', 'lager zweir.'], kugel: true, d: [10, 110], e: [3, 3, 2, 3, 1], anw: 'grosse Kräfte, Fahrzeugbau, bei geringem Platzbedarf' },
   { id: 'axialrille', name: 'Axial-Rillenkugellager', kurz: ['Axial-Rillen-', 'kugellager'], kugel: true, d: [8, 360], e: [0, 3, 2, 2, 1], anw: 'Aufnahme sehr hoher Axialkräfte, Bohrspindeln, Reitstockspitzen' },
   { id: 'vierpunkt', name: 'Vierpunktlager', kurz: ['Vierpunkt-', 'lager'], kugel: true, d: [20, 240], e: [1, 3, 1, 2, 1], anw: 'bei geringstem Platzbedarf, Spindellagerungen, Räder- und Rollenlagerung' },
   { id: 'zylN', name: 'Zylinderrollenlager (Form N)', kurz: ['Zylinderrollen-', 'lager Form N'], kugel: false, d: [17, 240], e: [4, 0, 4, 3, 2], anw: 'Aufnahme sehr grosser radialer Kräfte, Walzenlagerungen, Getriebe' },
   { id: 'zylNUP', name: 'Zylinderrollenlager (Form NUP)', kurz: ['Zylinderrollen-', 'lager Form NUP'], kugel: false, d: [15, 240], e: [4, 2, 3, 3, 1], anw: 'wie Form N, zusätzlich durch Bordscheibe Aufnahme von Axialkräften' },
   { id: 'nadel', name: 'Nadellager', kurz: ['Nadellager'], kugel: false, d: [90, 360], e: [4, 0, 1, 4, 2], anw: 'hohe Tragfähigkeit bei geringem Einbauraum' },
-  { id: 'kegel', name: 'Kegelrollenlager', kurz: ['Kegelrollen-', 'lager'], kugel: false, d: [15, 360], e: [4, 4, 2, 4, 1], anw: 'in der Regel paarweiser Einbau, Radlager bei Kfz, Spindellager' },
+  { id: 'kegel', name: 'Kegelrollenlager', kurz: ['Kegelrollen-', 'lager'], kugel: false, d: [15, 360], e: [4, 4, 2, 4, 1], fn: [null, null, 2, 3, null], anw: 'in der Regel paarweiser Einbau, Radlager bei Kfz, Spindellager' },
   { id: 'axialzyl', name: 'Axial-Zylinderrollenlager', kurz: ['Axial-Zylinder-', 'rollenlager'], kugel: false, d: [15, 600], e: [0, 4, 1, 3, 0], anw: 'steife Lagerung bei geringem axialen Platzbedarf, hohe Reibung' },
   { id: 'axialpendel', name: 'Axial-Pendelrollenlager', kurz: ['Axial-Pendel-', 'rollenlager'], kugel: false, d: [60, 1060], e: [1, 4, 1, 3, 0], anw: 'winkelbewegliches Drucklager, Spurlager bei Kränen' },
 ];
 export const ZEILE = (id: string) => TABELLE.find((z) => z.id === id)!;
-/** Wörter der Eignungsstufen, die auf S. 280 lesbar sind. */
-export const STUFE_WORT: Partial<Record<Stufe, string>> = { 4: 'sehr gut', 3: 'gut', 2: 'normal' };
+/** Wörter der Eignungsstufen (TB S. 280, ◔ und ○ geklärt 11.12. mit TB-PDF S. 272). */
+export const STUFE_WORT: Record<Stufe, string> = { 4: 'sehr gut', 3: 'gut', 2: 'normal', 1: 'eingeschränkt', 0: 'nicht geeignet' };
+/** Fussnoten der Tabelle (TB S. 280). */
+export const FUSSNOTE: Record<2 | 3, string> = { 2: 'verminderte Eignung bei paarweisem Einbau', 3: 'bei paarweisem Einbau' };
 
 /** Kreis für eine Eignungsstufe. */
 export function eignungKreis(s: S, x: number, y: number, st: Stufe, r = 12) {
@@ -243,18 +247,24 @@ export function eignungKreis(s: S, x: number, y: number, st: Stufe, r = 12) {
 }
 
 /** Auszug aus der Eignungstabelle, hochkant fürs Handy: Eigenschaften untereinander, Lager nebeneinander (1–2). null = Feld leer. mark = Zeile hervorheben. */
-export function eignungTabelle(zeilen: { name: string[]; e: (Stufe | null)[] }[], o: { mark?: number; legende?: boolean } = {}): S {
+export function eignungTabelle(zeilen: { name: string[]; e: (Stufe | null)[]; fn?: (2 | 3 | null)[] }[], o: { mark?: number; legende?: boolean } = {}): S {
   const x0 = 10, xn = zeilen.length === 1 ? 400 : 300, cw = (630 - xn) / zeilen.length;
   const kopf = 70, zh = 50, y0 = 8;
   const yb = y0 + kopf + SPALTEN.length * zh;
-  const s = blatt(yb + (o.legende ? 56 : 12), 'Auszug aus der Tabelle Eigenschaften von Wälzlagern');
+  const fns = [...new Set(zeilen.flatMap((z) => (z.fn ?? []).filter((x): x is 2 | 3 => x !== null)))].sort();
+  const s = blatt(yb + (o.legende ? 100 : 12) + fns.length * 32, 'Auszug aus der Tabelle Eigenschaften von Wälzlagern');
   s.append(el('rect', { x: x0, y: y0, width: 620, height: kopf, fill: '#eef1f5' }));
   if (o.mark !== undefined) s.append(el('rect', { x: x0, y: y0 + kopf + o.mark * zh, width: 620, height: zh, fill: '#e3edf9' }));
   txt(s, x0 + 10, y0 + 44, 'Eigenschaft', { 'font-size': 22, 'font-weight': 600 });
   zeilen.forEach((z, i) => {
     const xm = xn + i * cw + cw / 2;
     z.name.forEach((n, j) => txt(s, xm, y0 + (z.name.length === 1 ? 44 : 30 + j * 26), n, { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 600 }));
-    z.e.forEach((st, j) => { if (st !== null) eignungKreis(s, xm, y0 + kopf + j * zh + zh / 2, st, 15); });
+    z.e.forEach((st, j) => {
+      if (st === null) return;
+      eignungKreis(s, xm, y0 + kopf + j * zh + zh / 2, st, 15);
+      const n = z.fn?.[j];
+      if (n) txt(s, xm + 19, y0 + kopf + j * zh + zh / 2 - 4, `${n})`, { 'font-size': 16 });
+    });
   });
   SPALTEN.forEach((n, j) => {
     const y = y0 + kopf + j * zh;
@@ -263,12 +273,16 @@ export function eignungTabelle(zeilen: { name: string[]; e: (Stufe | null)[] }[]
   });
   line(s, x0, yb, 630, yb, { 'stroke-width': 1.4 });
   for (let i = 0; i <= zeilen.length; i++) line(s, xn + i * cw, y0, xn + i * cw, yb, { 'stroke-width': 1 });
+  let yl = yb;
   if (o.legende) {
-    ([[4, 'sehr gut'], [3, 'gut'], [2, 'normal']] as [Stufe, string][]).forEach(([st, w], i) => {
-      eignungKreis(s, 32 + i * 200, yb + 30, st, 13);
-      txt(s, 54 + i * 200, yb + 38, w, { 'font-size': 22 });
+    ([4, 3, 2, 1, 0] as Stufe[]).forEach((st, i) => {
+      const x = 32 + (i % 3) * 205, y = yb + 30 + Math.floor(i / 3) * 42;
+      eignungKreis(s, x, y, st, 13);
+      txt(s, x + 22, y + 8, STUFE_WORT[st], { 'font-size': 22 });
     });
+    yl = yb + 84;
   }
+  fns.forEach((n, i) => txt(s, x0 + 10, yl + 26 + i * 32, `${n}) ${FUSSNOTE[n]}`, { 'font-size': 20 }));
   return s;
 }
 

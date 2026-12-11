@@ -6,7 +6,7 @@ import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
 const FS = 20; // Schriftgrösse der Masszahlen
 const KANTE = 2.6;
 const DUENN = 1.1;
-const LUECKE = 4; // Masshilfslinie beginnt mit kleinem Abstand zur Kante
+const LUECKE = 0; // Masshilfslinie beginnt ohne Lücke an der Kante (NA Fig. 57/1, TB S. 77)
 const UEBER = 6; // und ragt etwas über die Masslinie hinaus
 const FUELL = '#eef2f7';
 

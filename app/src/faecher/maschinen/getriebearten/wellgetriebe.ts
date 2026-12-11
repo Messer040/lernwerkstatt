@@ -1,5 +1,5 @@
-// Wellgetriebe (Harmonic Drive): eigene, vereinfachte Zeichnungen.
-// Schnitt mit Nummern 1–6 und Stirnansicht, in der die Zahneingriffe mit dem Wellengenerator wandern.
+// Harmonic-Drive-Getriebe: eigene, vereinfachte Zeichnungen.
+// Schnitt mit Nummern 1–6 und Stirnansicht, in der die Zahneingriffe mit dem Wave Generator wandern.
 // Farben: Antrieb grün, Flexspline und Abtrieb rot, Circular Spline blau, Gehäuse grau.
 import { C, blatt, el, txt } from '../../../core/draw/svg';
 
@@ -28,7 +28,7 @@ function kugellager(s: S, x: number, y: number, w: number, h: number) {
 }
 
 /** Längsschnitt (halbiert gedacht, oben und unten gleich). zeige = welche Nummern beschriftet werden. */
-export function wellSchnitt(zeige: number[] = [1, 2, 3, 4, 5, 6], titel = 'Wellgetriebe im Schnitt'): S {
+export function wellSchnitt(zeige: number[] = [1, 2, 3, 4, 5, 6], titel = 'Harmonic-Drive-Getriebe im Schnitt'): S {
   const s = blatt(330, titel);
   const cy = 170;
   // Gehäuse (6)
@@ -50,7 +50,7 @@ export function wellSchnitt(zeige: number[] = [1, 2, 3, 4, 5, 6], titel = 'Wellg
   fs(cy - 68, cy - 62);
   fs(cy + 62, cy + 68);
   r(s, 392, cy - 68, 8, 136, ROT, ROT_R, 1);
-  // Antriebswelle (1) mit Wellengenerator (2)
+  // Antriebswelle (1) mit Wave Generator (2)
   r(s, 40, cy - 16, 230, 32, GRUEN, GRUEN_R);
   r(s, 236, cy - 56, 30, 112, GRUEN, GRUEN_R);
   kugellager(s, 234, cy - 62, 34, 10);
@@ -76,9 +76,9 @@ export function wellSchnitt(zeige: number[] = [1, 2, 3, 4, 5, 6], titel = 'Wellg
   return s;
 }
 
-/** Stirnansicht: Circular Spline (Ring), Flexspline (Ellipse) und Wellengenerator. w = Drehwinkel des Wellengenerators in Grad. */
+/** Stirnansicht: Circular Spline (Ring), Flexspline (Ellipse) und Wave Generator. w = Drehwinkel des Wave Generators in Grad. */
 export function wellFront(w = 0, o: { pfeil?: boolean; titel?: string } = {}): S {
-  const s = blatt(360, o.titel ?? 'Wellgetriebe von vorne');
+  const s = blatt(360, o.titel ?? 'Harmonic-Drive-Getriebe von vorne');
   const cx = 320, cy = 165, R = 128;
   const rad = (g: number) => (g * Math.PI) / 180;
   // Circular Spline: Ring mit Innenzähnen
@@ -99,7 +99,7 @@ export function wellFront(w = 0, o: { pfeil?: boolean; titel?: string } = {}): S
     g.append(el('line', { x1: x, y1: y, x2: x + (nx / n) * 6, y2: y + (ny / n) * 6, stroke: ROT_R, 'stroke-width': 2 }));
   }
   g.append(el('ellipse', { cx, cy, rx: ra - 12, ry: rb - 12, fill: LAGER, stroke: '#777' }));
-  // Wellengenerator (elliptische Scheibe)
+  // Wave Generator (elliptische Scheibe)
   g.append(el('ellipse', { cx, cy, rx: ra - 24, ry: rb - 24, fill: GRUEN, stroke: GRUEN_R, 'stroke-width': 1.5 }));
   g.append(el('circle', { cx, cy, r: 14, fill: '#fff', stroke: GRUEN_R }));
   // Eingriffszonen markieren
@@ -112,7 +112,7 @@ export function wellFront(w = 0, o: { pfeil?: boolean; titel?: string } = {}): S
   }
   txt(s, 18, 30, 'blau: Circular Spline (fest)', { 'font-size': 14, fill: BLAU_R });
   txt(s, 18, 50, 'rot: Flexspline', { 'font-size': 14, fill: ROT_R });
-  txt(s, 18, 70, 'grün: Wellengenerator', { 'font-size': 14, fill: GRUEN_R });
+  txt(s, 18, 70, 'grün: Wave Generator', { 'font-size': 14, fill: GRUEN_R });
   txt(s, 18, 345, 'Orange Kreise: hier greifen die Zähne ein', { 'font-size': 14, fill: C.V });
   return s;
 }

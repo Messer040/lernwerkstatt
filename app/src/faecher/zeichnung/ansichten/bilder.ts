@@ -91,16 +91,19 @@ export function anordnungBild(k: Koerper, methode: 1 | 3, o: { ids?: AnsichtId[]
  * Methode 3: zu den Kreisen hin (Kreise = Ansicht von der schmalen Seite).
  */
 export function sinnbild(s: S, methode: 1 | 3, x: number, cy: number, h: number, o: { masse?: boolean } = {}) {
-  const H = 2 * h, d = Math.max(1.4, 0.1 * h), lang = H * 1.1, xk = x + lang + 0.6 * H + H / 2;
-  const kl = h / 2, gr = H / 2;
-  const [li, re] = methode === 1 ? [kl, gr] : [gr, kl];
-  s.append(el('path', { d: `M${x},${cy - li} L${x + lang},${cy - re} L${x + lang},${cy + re} L${x},${cy + li} Z`, fill: 'none', stroke: C.INK, 'stroke-width': d, 'stroke-linejoin': 'round' }));
+  // TB S. 71: Methode 1 = Kegelstumpf links, Kreise rechts. Methode 3 = Kreise links, Kegelstumpf rechts.
+  // In beiden Fällen ist das schmale Ende des Kegelstumpfs links.
+  const H = 2 * h, d = Math.max(1.4, 0.1 * h), lang = H * 1.1, kl = h / 2, gr = H / 2;
+  const xf = methode === 1 ? x : x + H + 0.6 * H; // linkes Ende Kegelstumpf
+  const xk = methode === 1 ? x + lang + 0.6 * H + gr : x + gr; // Mitte Kreise
+  const ende = methode === 1 ? xk + gr : xf + lang;
+  s.append(el('path', { d: `M${xf},${cy - kl} L${xf + lang},${cy - gr} L${xf + lang},${cy + gr} L${xf},${cy + kl} Z`, fill: 'none', stroke: C.INK, 'stroke-width': d, 'stroke-linejoin': 'round' }));
   s.append(el('circle', { cx: xk, cy, r: gr, fill: 'none', stroke: C.INK, 'stroke-width': d }));
   s.append(el('circle', { cx: xk, cy, r: kl, fill: 'none', stroke: C.INK, 'stroke-width': d }));
-  linie(s, '04.1', x - 8, cy, xk + gr + 8, cy, { ds: 1, punktMin: 2 });
+  linie(s, '04.1', x - 8, cy, ende + 8, cy, { ds: 1, punktMin: 2 });
   linie(s, '04.1', xk, cy - gr - 8, xk, cy + gr + 8, { ds: 1, punktMin: 2 });
-  if (o.masse) mV(s, cy - gr, cy + gr, xk + gr + 34, 'H', xk);
-  return xk + gr;
+  if (o.masse) mV(s, cy - gr, cy + gr, ende + 34, 'H', ende);
+  return ende;
 }
 
 /** Zwei Sinnbilder A und B nebeneinander. reihe = Methode von A und B. masse: H eintragen. */

@@ -453,19 +453,19 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 
 Alle Metall-Bücher liegen jetzt als PDF mit Bildern im privaten Repo (`unterlagen/pdf/`, je README + `SEITEN.txt`, Seiten mit `pdftocairo -cropbox` rendern). Regel Elias 11.12.: **Es zählen die Bücher** (FK, RB, TB, NA). Achtung: Elias' gedruckte TB- und NA-Ausgaben haben andere Seitenzahlen als die PDFs.
 
-- [ ] **K1 Kegel h_s** (S): Pythagoras py12, py13, Formelkarte, Karteikarte: «Mantellinie s» → «Mantelhöhe h_s».
-- [ ] **K2 Keil h** (S): `physik/einfache-maschinen` Formelkarte und m21–m23: F_1 · s_1 = F_2 · h (s_2 = h, s_2 = s_1 · tan β).
-- [ ] **K3 Sinnbild Methode 3 falsch** (S): TB S. 71: Methode 3 = Kreise links, Kegelstumpf rechts. App zeichnet Kegelstumpf links. `zeichnung/ansichten` (av5–av7, Sinnbild-Bild) prüfen und korrigieren. Methode 1 (Bild A) stimmt.
-- [ ] **K4 «A-A» bei Vollschnitten** (S): NA 2.4.3.2 «Jeder Schnitt muss … gekennzeichnet sein». Vollschnitte in `zeichnung/ansichten` mit Schnittverlauf und «A-A», Halbschnitte ohne (wie NA Fig. 51/2).
-- [ ] **K5 Lücke Masshilfslinie entfernen** (S): `LUECKE = 4` in `zeichnung/bemassung/bilder.ts` auf 0 (NA Fig. 57/1, TB S. 77). Bilder per Screenshot prüfen.
+- [x] **K1 Kegel h_s** (erledigt 11.12.: py12, py13, Formelkarte, Karteikarte) (S): Pythagoras py12, py13, Formelkarte, Karteikarte: «Mantellinie s» → «Mantelhöhe h_s».
+- [x] **K2 Keil h** (erledigt 11.12.: Formelkarte, m21–m23, formeln.ts) (S): `physik/einfache-maschinen` Formelkarte und m21–m23: F_1 · s_1 = F_2 · h (s_2 = h, s_2 = s_1 · tan β).
+- [x] **K3 Sinnbild Methode 3 falsch** (erledigt 11.12.: Kreise links, Kegelstumpf rechts (av4–av7)) (S): TB S. 71: Methode 3 = Kreise links, Kegelstumpf rechts. App zeichnet Kegelstumpf links. `zeichnung/ansichten` (av5–av7, Sinnbild-Bild) prüfen und korrigieren. Methode 1 (Bild A) stimmt.
+- [x] **K4 «A-A» bei Vollschnitten** (erledigt 11.12.: av28 mit Seitenansicht, Schnittverlauf und «A-A». Offen: schnittArten (av-Bild «Drei Schnittarten») bleibt ohne, weil die Kennzeichnung dort die Lösung verraten würde) (S): NA 2.4.3.2 «Jeder Schnitt muss … gekennzeichnet sein». Vollschnitte in `zeichnung/ansichten` mit Schnittverlauf und «A-A», Halbschnitte ohne (wie NA Fig. 51/2).
+- [x] **K5 Lücke Masshilfslinie entfernen** (erledigt 11.12.: LUECKE = 0) (S): `LUECKE = 4` in `zeichnung/bemassung/bilder.ts` auf 0 (NA Fig. 57/1, TB S. 77). Bilder per Screenshot prüfen.
 - [ ] **K6 Linien in Zeichnungsgrundlagen** (S): C Freihandlinie schmal, D Zickzacklinie schmal (nur maschinenerstellt), K Punktlinie breit (Bereiche ohne Wärmebehandlung) aufnehmen; kein E. Breiten 0,5/0,7 und 0,25/0,35 (Foto `unterlagen/bilder/2026-12-11-normen-auszug/`).
 - [ ] **K7 Pressverband Übermass-Wörter** (M): Höchst-/Mindestübermass wie Passungen, Ü_g/Ü_k nur noch als Hinweis «Klausur».
-- [ ] **K8 Harmonic-Drive-Getriebe** (S): `maschinen/getriebearten` g9–g11: «Wellengenerator» → «Wave Generator», Name «Harmonic-Drive-Getriebe» (FK 6.6.2.4), Flexspline/Circular Spline bleiben.
+- [x] **K8 Harmonic-Drive-Getriebe** (erledigt 11.12.: überall «Harmonic-Drive-Getriebe» und «Wave Generator») (S): `maschinen/getriebearten` g9–g11: «Wellengenerator» → «Wave Generator», Name «Harmonic-Drive-Getriebe» (FK 6.6.2.4), Flexspline/Circular Spline bleiben.
 - [ ] **K9 Linienbuchstaben-Aufgaben** (S): Nach K6 Aufgaben zu C, D, K in `zeichnung/grundlagen` ergänzen.
 - [ ] **K10 Morsekegel-Tabelle** (M): TB S. 254 (PDF teil4) in `maschinen/kegel`: Aufgaben mit d_1, Verjüngung, α/2 (z. B. MK 4: 31,267 mm, 1 : 19,254, 1,488°), Steilkegel 7 : 24.
 - [ ] **K11 RB S. 213 Nr. 6 b** (S): D = 26,2 + 109 : 19,254 (+ Schleifzugabe 0,3 prüfen), dann kg23 um b) ergänzen.
-- [ ] **K12 Wälzlager-Eignungsstufen** (S): `maschinen/lagerarten` la22–la36: alle 5 Stufen (sehr gut, gut, normal, eingeschränkt, nicht geeignet) und Fussnoten 2)/3).
-- [ ] **K13 Fussnote Kleben** (S): Nachschlagen «Kleben, Falzen, Druckfügen»: «Bei Klebeverbindungen wird das Klebemittel nicht dargestellt.»
+- [x] **K12 Wälzlager-Eignungsstufen** (erledigt 11.12.: 5 Stufen in Legende und la32, Fussnoten 2)/3) im Bild) (S): `maschinen/lagerarten` la22–la36: alle 5 Stufen (sehr gut, gut, normal, eingeschränkt, nicht geeignet) und Fussnoten 2)/3).
+- [x] **K13 Fussnote Kleben** (erledigt 11.12.: kf-uebersicht, kf-flaeche) (S): Nachschlagen «Kleben, Falzen, Druckfügen»: «Bei Klebeverbindungen wird das Klebemittel nicht dargestellt.»
 - [ ] **K14 Form- und Lageprüfung p11** (S): FK S. 67 Tabelle 1 (Ersatzweise prüfbare Komponenten) einbauen: Ebenheit → Geradheit; Parallelität → Geradheit, Ebenheit; Zylindrizität → Geradheit, Rundheit, Parallelität; Koaxialität → Rundlauf, Gesamtrundlauf; Gesamtrundlauf → Geradheit, Rundheit, Rundlauf; Gesamtplanlauf → Rechtwinkligkeit, Planlauf, Ebenheit.
 - [ ] **K15 Messschieber-Variante cm** (S, Optik): FK S. 26 Bild 2 zeigt Skala in cm-Zahlen. Variante dazu bauen, mm bleibt Standard.
 - [ ] **K16 Video-Standbilder** (S, Elias fragen): «Non-impact/Impact» und «zwei O-Ringe 9:35» – weiss Elias es nicht mehr, Standbilder streichen.

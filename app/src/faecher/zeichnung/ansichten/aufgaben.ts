@@ -786,7 +786,7 @@ const SCHNITTE: Task[] = [
     gen: erst({ t: 1, f: 'umlaufFehlt' as DFehler, o: reihen(1) }, () => ({ t: pick(bis(DREHTEILE.length)), f: pick(FEHLER_VOLL), o: reihen(1) })),
     draw: (p) => vollschnitt(DREHTEILE[p.t], p.f),
     loesungsbild: (p) => vollschnitt(DREHTEILE[p.t], null),
-    text: (p) => `Die ${DREHTEILE[p.t].name} ist im Vollschnitt gezeichnet. Ein Fehler ist drin. Welcher?`,
+    text: (p) => `Die ${DREHTEILE[p.t].name} ist im Vollschnitt A-A gezeichnet. Rechts die Seitenansicht mit dem Schnittverlauf. Im Schnitt ist ein Fehler drin. Welcher?`,
     asks: (p) => [wahl('Fehler', p.o[0], FEHLER_TEXT[p.f].kurz, FEHLER_VOLL.filter((f) => f !== p.f).map((f) => [FEHLER_TEXT[f].kurz, 'Das ist hier richtig gezeichnet. Schau genau hin.'] as [string, string]))],
     tipps: () => ['Schraffiert wird nur Material, das die Schnittebene trifft.', 'Kanten, die durch das Schneiden sichtbar werden, zeichnet man.'],
     loesung: (p) => [`Fehler: ${FEHLER_TEXT[p.f].kurz}.`, FEHLER_TEXT[p.f].why, 'Das Lösungsbild zeigt den richtigen Vollschnitt.'],

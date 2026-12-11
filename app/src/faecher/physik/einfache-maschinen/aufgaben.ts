@@ -530,18 +530,18 @@ export const AUFGABEN: Task[] = [
     title: 'Rollbiegewerkzeug',
     gen: buch({ F1: 2400, al: 30 }, () => ({ F1: pick([1500, 2400, 3000]), al: pick([20, 30, 40]) })),
     draw: (p) => B.keil(p, { note: 'Keilfläche zur Senkrechten geneigt' }),
-    text: (p) => `Ein Keilstempel drückt mit ${f('F_1 = ' + fmt(p.F1) + ' N')} senkrecht nach unten. Seine Keilfläche ist um den Neigungswinkel β = ${p.al}° zur Senkrechten geneigt und schiebt einen Seitenschieber waagrecht. Berechne a) das Wegverhältnis s_2 : s_1 und b) die Kraft F_2 im Seitenschieber (ohne Reibung).`,
+    text: (p) => `Ein Keilstempel drückt mit ${f('F_1 = ' + fmt(p.F1) + ' N')} senkrecht nach unten. Seine Keilfläche ist um den Neigungswinkel β = ${p.al}° zur Senkrechten geneigt und schiebt einen Seitenschieber waagrecht. Der Schieber fährt dabei den Hub h. Berechne a) das Wegverhältnis h : s_1 und b) die Kraft F_2 im Seitenschieber (ohne Reibung).`,
     asks: (p) => [
-      { k: 'a) s_2 : s_1', unit: '', v: Math.tan(rad(p.al)) },
+      { k: 'a) h : s_1', unit: '', v: Math.tan(rad(p.al)) },
       { k: 'b) F_2', unit: 'N', v: p.F1 / Math.tan(rad(p.al)) },
     ],
     fehler: (p) => [
-      { ask: 0, v: 1 / Math.tan(rad(p.al)), msg: 'Du hast den Kehrwert. Der Schieber fährt weniger weit als der Stempel: s_2 : s_1 = tan β.' },
-      { ask: 1, v: p.F1 * Math.tan(rad(p.al)), msg: 'Du hast mit tan β multipliziert. Aus F_1 · s_1 = F_2 · s_2 folgt F_2 = F_1 : tan β.' },
+      { ask: 0, v: 1 / Math.tan(rad(p.al)), msg: 'Du hast den Kehrwert. Der Schieber fährt weniger weit als der Stempel: h : s_1 = tan β.' },
+      { ask: 1, v: p.F1 * Math.tan(rad(p.al)), msg: 'Du hast mit tan β multipliziert. Aus F_1 · s_1 = F_2 · h folgt F_2 = F_1 : tan β.' },
     ],
-    tipps: () => ['Goldene Regel: F_1 · s_1 = F_2 · s_2.', 'Senkt sich der Stempel um s_1, fährt der Schieber s_2 = s_1 · tan β.', 'F_2 = F_1 : tan β'],
+    tipps: () => ['Goldene Regel (Tabellenbuch): F_1 · s_1 = F_2 · h.', 'Senkt sich der Stempel um s_1, fährt der Schieber den Hub h = s_1 · tan β.', 'F_2 = F_1 : tan β'],
     loesung: (p) => [
-      `${eq('s_2 : s_1 = tan ' + p.al + '° = ' + fmt(Math.tan(rad(p.al)), 3))}`,
+      `${eq('h : s_1 = tan ' + p.al + '° = ' + fmt(Math.tan(rad(p.al)), 3))}`,
       `${eq(f('F_2') + ' = ' + fmt(p.F1) + ' : ' + fmt(Math.tan(rad(p.al)), 3) + ' = ' + f(fmt(p.F1 / Math.tan(rad(p.al))) + ' N'))}`,
       'Ein schlanker Keil (kleiner Winkel) gibt grosse Kraft, aber wenig Weg.',
     ],
@@ -552,7 +552,7 @@ export const AUFGABEN: Task[] = [
     title: 'Keiltriebpresse mit Verlusten',
     gen: buch({ F1: 12.5, al: 30, v: 60 }, () => ({ F1: pick([10, 12.5, 20]), al: pick([20, 30]), v: pick([40, 50, 60]) })),
     draw: (p) => B.keil({ F1: p.F1 * 1000, al: p.al }, { F1: `F_1 = ${fmt(p.F1)} kN`, note: `Reibungsverluste ${p.v} %` }),
-    text: (p) => `Bei einer Keiltriebpresse drückt der Keil mit ${f('F_1 = ' + fmt(p.F1) + ' kN')}. Der Neigungswinkel ist β = ${p.al}°, so dass s_2 = s_1 · tan β. Die Reibungsverluste betragen ${p.v} %. Wie gross ist die Stösselkraft F_2 a) ohne Verluste und b) mit Verlusten?`,
+    text: (p) => `Bei einer Keiltriebpresse drückt der Keil mit ${f('F_1 = ' + fmt(p.F1) + ' kN')}. Der Neigungswinkel ist β = ${p.al}°, so dass für den Hub h = s_1 · tan β gilt. Die Reibungsverluste betragen ${p.v} %. Wie gross ist die Stösselkraft F_2 a) ohne Verluste und b) mit Verlusten?`,
     asks: (p) => [
       { k: 'a) F_2 ohne Verluste', unit: 'kN', v: p.F1 / Math.tan(rad(p.al)) },
       { k: 'b) F_2 mit Verlusten', unit: 'kN', v: (p.F1 / Math.tan(rad(p.al))) * (1 - p.v / 100) },
@@ -597,11 +597,11 @@ export const AUFGABEN: Task[] = [
       },
     ],
     fehler: (p) => [{ ask: 1, v: 2 * (p.F1 / Math.tan(rad(p.al))), msg: 'Du hast nur verdoppelt. Der Tangens ist nicht proportional zum Winkel. Rechne F_1 : tan(β : 2).' }],
-    tipps: () => ['F_2 = F_1 : tan β. Setze den neuen Winkel ein.', 'tan(15°) ist nicht die Hälfte von tan(30°). Rechne beide mit dem Taschenrechner.', 'Kleiner Winkel gibt grosse Kraft, aber kleinen Weg: s_2 = s_1 · tan β.'],
+    tipps: () => ['F_2 = F_1 : tan β. Setze den neuen Winkel ein.', 'tan(15°) ist nicht die Hälfte von tan(30°). Rechne beide mit dem Taschenrechner.', 'Kleiner Winkel gibt grosse Kraft, aber kleinen Hub: h = s_1 · tan β.'],
     loesung: (p) => [
       `Alt: ${eq(f('F_2') + ' = ' + fmt(p.F1) + ' : tan ' + p.al + '° = ' + f(fmt(p.F1 / Math.tan(rad(p.al))) + ' N'))}`,
       `Neu: ${eq(f('F_2') + ' = ' + fmt(p.F1) + ' : tan ' + p.al / 2 + '° = ' + f(fmt(p.F1 / Math.tan(rad(p.al / 2))) + ' N'))}`,
-      'Der schlankere Keil gibt mehr Kraft. Der Schieber fährt dafür weniger weit (s_2 = s_1 · tan β).',
+      'Der schlankere Keil gibt mehr Kraft. Der Schieber fährt dafür weniger weit (h = s_1 · tan β).',
     ],
   }),
 
