@@ -169,7 +169,7 @@ export function raster(): S {
   const l: [P, P][] = [];
   for (let i = 1; i < 10; i++) l.push([[i, 0], [i, 10]], [[0, i], [10, i]]);
   return zeichne('Ein Quadratzentimeter', 10, 10, {
-    formen: [{ w: recht(0, 0, 10, 10), f: 'blech' }, { w: recht(9, 0, 10, 1), f: 'tafel' }], linien: l, maxH: 220,
+    formen: [{ w: recht(0, 0, 10, 10), f: 'blech' }, { w: recht(9, 0, 10, 1), f: 'tafel' }], linien: l, maxH: 220, rand: { u: 44 },
     masse: [{ m: 'h', a: [0, 10], b: [10, 10], t: '1 cm = 10 mm', s: 1 }, { m: 'v', a: [0, 0], b: [0, 10], t: '1 cm = 10 mm', s: -1 }, { m: 'v', a: [10, 0], b: [10, 1], t: '1 mm', s: 1 }],
   });
 }

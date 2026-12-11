@@ -77,7 +77,7 @@ export function ebene(
   p: { al: number },
   o: { FG?: string; F?: string; FR?: string; FH?: string; FN?: string; comp?: [number, number]; compN?: boolean; h?: string; l?: string; al?: string; m?: string; mu?: string } = {},
 ) {
-  const s = blatt(300, 'Schiefe Ebene'), a = rad(p.al), A = [110, 262], bw = 400 * Math.cos(a), bh = 400 * Math.sin(a);
+  const s = blatt(330, 'Schiefe Ebene'), a = rad(p.al), A = [110, 262], bw = 400 * Math.cos(a), bh = 400 * Math.sin(a);
   const B = [A[0] + bw, 262], T = [A[0] + bw, 262 - bh], u = [Math.cos(a), -Math.sin(a)], n = [-Math.sin(a), -Math.cos(a)];
   s.append(el('polygon', { points: `${A} ${B} ${T}`, fill: ref(s, 'hat'), stroke: '#555' }));
   const M = [A[0] + bw * 0.55, 262 - bh * 0.55], c = [M[0] + n[0] * 20, M[1] + n[1] * 20], deg = -p.al;
@@ -261,7 +261,7 @@ export function getriebewelle(
   kraft(s, x1, y - 150, x1, y - 94, `F_1 = ${fmt(p.F1)} kN`, x1 + 8, y - 136);
   kraft(s, x2, y - 130, x2, y - 74, `F_2 = ${fmt(p.F2)} kN`, x2 + 8, y - 116);
   kraft(s, xA, y + 100, xA, y + 42, o.FA ?? 'F_A = ?', xA + 10, y + 90, { 'font-size': 17 });
-  kraft(s, xB, y + 100, xB, y + 42, o.FB ?? 'F_B = ?', xB + 10, y + 90, { 'font-size': 17 });
+  kraft(s, xB, y + 100, xB, y + 42, o.FB ?? 'F_B = ?', xB - 10, y + 90, { 'font-size': 17, 'text-anchor': 'end' });
   txt(s, xA, y - 46, 'A', { 'font-weight': 600, 'text-anchor': 'middle' });
   txt(s, xB, y - 46, 'B', { 'font-weight': 600, 'text-anchor': 'middle' });
   massH(s, xA, x1, y + 122, `${p.a}`, y + 40);

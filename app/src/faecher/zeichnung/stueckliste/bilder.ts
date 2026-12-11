@@ -20,7 +20,7 @@ const nr = (s: S, x: number, y: number, n: string | number, zx?: number, zy?: nu
 /** Stückliste: Zeilen von unten nach oben, Kopfzeile zuunterst (über dem Schriftfeld). hervor = Zeile rot umrahmen. */
 export function stueckliste(rows: string[][], o: { hervor?: number; titel?: string } = {}) {
   const ws = [52, 46, 170, 250, 102], h = 34, n = rows.length + 1;
-  const s = blatt(n * h + 30, o.titel ?? 'Stückliste');
+  const s = blatt(n * h + 38, o.titel ?? 'Stückliste');
   const kopf = ['Pos.', 'Stk.', 'Benennung', 'Norm-Kurzbezeichnung', 'Bemerkung'];
   const alle = [...rows, kopf];
   alle.forEach((r, i) => {
