@@ -10,7 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | P32 Elektrische Sicherheit | LW 6 Agenten P30–P37 | `elektro/sicherheit` | 11.12. 22:07 | – | siehe BUECHER.md |
-| P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | `werkstoff/bezeichnung` | 11.12. 22:14 | – | siehe BUECHER.md |
+| P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | `werkstoff/bezeichnung` | 11.12. 22:14 | 11.12. 22:38: Kapitel mit 43 Aufgaben, Bildern, Buchtest im Code (noch ohne Build) | Screenshots prüfen, bildcheck, Build, Docs |
 | P34 Normbezeichnungen Schrauben … | LW 6 Agenten P30–P37 | `zeichnung/normbezeichnungen` | 11.12. 22:14 | – | siehe BUECHER.md |
 | P35 Schraubenverbindungen | LW 6 Agenten P30–P37 | `maschinen/schrauben` | 11.12. 22:14 | – | siehe BUECHER.md |
 | P36 Welle-Nabe-Verbindungen und Stifte | LW 6 Agenten P30–P37 | `maschinen/welle-nabe` | 11.12. 22:45 | – | siehe BUECHER.md |
