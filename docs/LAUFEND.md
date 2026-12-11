@@ -9,7 +9,6 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | `werkstoff/bezeichnung` | 11.12. 22:14 | 11.12. 22:38: Kapitel mit 43 Aufgaben, Bildern, Buchtest im Code (noch ohne Build) | Screenshots prüfen, bildcheck, Build, Docs |
 | P35 Schraubenverbindungen | LW 6 Agenten P30–P37 | `maschinen/schrauben` | 11.12. 22:14 | 22:42: Kapitel mit 36 Aufgaben, Bildern, Formelkarte, Buchtest gepusht | Wissen/Karteikarten, Aufgabenbank pushen, Docs (BUECHER, LEHRPLAN, VERBESSERUNGEN), bildcheck |
 | P36 Welle-Nabe-Verbindungen und Stifte | LW 6 Agenten P30–P37 | `maschinen/welle-nabe` | 11.12. 22:45 | – | siehe BUECHER.md |
 | P37 Zeichnungen lesen | LW 6 Agenten P30–P37 | `zeichnung/zeichnungen-lesen` | 11.12. 22:45 | – | siehe BUECHER.md |
@@ -19,6 +18,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| P33 Stahl und Gusseisen: Bezeichnungen | LW 6 Agenten P30–P37 | 11.12. 22:44 | Neues Kapitel werkstoff/bezeichnung: 42 Aufgaben, 16 Karteikarten, 12 Nachschlagen, Buchtest |
 | P34 Normbezeichnungen Schrauben, Muttern, Stifte | LW 6 Agenten P30–P37 | 11.12. 22:43 | Neues Kapitel `zeichnung/normbezeichnungen`: 26 Aufgaben, 13 Bilder, Buchtest, bildcheck ohne neue Funde |
 | P32 Elektrische Sicherheit | LW 6 Agenten P30–P37 | 11.12. 22:41 | Neues Kapitel elektro/sicherheit: 30 Aufgaben si1–si30, 9 Bilder (2 Blueprint), 12 Karteikarten, 9 Nachschlagen, Buchtest; bildcheck ohne neue Funde |
 | P31 Elektrische Leistung und Arbeit | LW 6 Agenten P30–P37 | 11.12. 22:20 | 6 neue Aufgaben el32–el37, Formeln Momentanwert, Buchtest (f2b03a8) |
