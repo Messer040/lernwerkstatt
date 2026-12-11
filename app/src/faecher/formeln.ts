@@ -746,6 +746,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     zg43: ['q = ⁿ√10'],
   },
   'zeichnung/zusammen': { zs10: [], zs13: [], zs15: [] },
+  'zeichnung/zlesen': {
+    zl5: ['l_x = L − (l_1 + l_2 + l_3 + l_4)', 'G_o = N + Grenzabmass', 'G_u = N − Grenzabmass'],
+    zl6: [],
+    zl7: ['wirkliche Länge = Länge auf dem Papier : Massstabsfaktor'],
+    zl9: ['Restmass = d − t_1', 'G_o = N + ES', 'G_u = N + EI'],
+    za5: ['wirkliche Länge = Länge auf dem Papier : Massstabsfaktor'],
+  },
   // Mathe: Gleichungen haben keine Formel. Die übrigen Aufgaben schreiben «Formel ohne Zahlen» selbst (mit Bruchstrich).
   'mathe/formeln': Object.fromEntries(Array.from({ length: 31 }, (_, i) => [`fu${i + 1}`, []])),
   'zeichnung/ansichten': { av35: [] },

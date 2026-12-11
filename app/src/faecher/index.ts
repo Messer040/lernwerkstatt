@@ -89,6 +89,7 @@ import { formLageZeichnungen } from './zeichnung/form-lage-zeichnungen';
 import { normteile } from './zeichnung/normteile';
 import { normbezeichnungen } from './zeichnung/normbezeichnungen';
 import { zahnradDarstellung } from './zeichnung/zahnrad-darstellung';
+import { zeichnungenLesen } from './zeichnung/zeichnungen-lesen';
 import { gluehenHaerten } from './werkstoff/gluehen-haerten';
 import { vergueten } from './werkstoff/vergueten';
 import { korrosion } from './werkstoff/korrosion';
@@ -148,7 +149,7 @@ export const FAECHER: Fach[] = [
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
     kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen',
-    kapitel: [grundlagen, ansichten, bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, normteile, normbezeichnungen, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet],
+    kapitel: [grundlagen, ansichten, bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
     wissen: [...WISSEN_ZEICHNUNG, ...W_QM],
   },

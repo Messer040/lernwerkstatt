@@ -1,0 +1,286 @@
+// Bilder für «Zeichnungen lesen» (Paket P37). Eigene Bauteile im weissen Normstil, nach der Art der
+// Zeichnungsbeispiele im Normen-Auszug Kap. 8 (Welle, Bohrvorrichtung, Schwenkhebel, Hebel). Nichts abgezeichnet.
+// Grosse Zeichnungen sind in Ausschnitte geteilt (Ansicht, Einzelheit, Schriftfeld), damit die Schrift am Handy lesbar bleibt.
+import { C, LB, MASS, blatt, el, line, massH, ref, txt } from '../../../core/draw/svg';
+import { bezug, hinweislinie, indikator } from '../../../core/draw/gps';
+import { z } from '../../../core/gps';
+import { symbol as oSym } from '../oberflaeche/bilder';
+import { sinnbild } from '../ansichten/bilder';
+import { NUT, WELLE_ABSCHNITTE } from './daten';
+
+type S = SVGSVGElement;
+const K = LB.breit;
+export const ORANGE = '#e8890c';
+
+/** Schraffurmuster (45°, schmale Linien). */
+export function schraffur(s: S, id: string, winkel = 45, abstand = 7): string {
+  const defs = s.querySelector('defs')!;
+  const full = `${s.getAttribute('data-mid')}${id}`;
+  defs.append(el('pattern', { id: full, patternUnits: 'userSpaceOnUse', width: abstand, height: abstand, patternTransform: `rotate(${winkel})` },
+    el('rect', { width: abstand, height: abstand, fill: '#fff' }),
+    el('line', { x1: 0, y1: 0, x2: 0, y2: abstand, stroke: C.INK, 'stroke-width': 0.9 })));
+  return `url(#${full})`;
+}
+
+/** Strich-Punkt-Linie schmal (Mittellinie). */
+export const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
+  line(s, x1, y1, x2, y2, { 'stroke-dasharray': '18 3 2 3' });
+/** Strichlinie schmal (verdeckte Kante). */
+export const verdeckt = (s: S, x1: number, y1: number, x2: number, y2: number) =>
+  line(s, x1, y1, x2, y2, { 'stroke-dasharray': '7 3' });
+/** Strich-Zweipunkt-Linie schmal (Nachbarteil, Werkstück in der Vorrichtung). */
+export const zweipunkt = (s: S, pts: number[][], fill = 'none') =>
+  s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': LB.schmal, 'stroke-dasharray': '18 3 2 3 2 3' }));
+const poly = (s: S, pts: number[][], fill = '#fff', sw: number = K) =>
+  s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': sw, 'stroke-linejoin': 'round' }));
+
+/** Durchmessermass quer durch die Ansicht: Masslinie bei x von y1 bis y2, Masszahl links, von rechts lesbar. */
+export function massD(s: S, x: number, y1: number, y2: number, t: string, farbe: string = C.L) {
+  line(s, x, y1, x, y2, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+  const tx = x - MASS.zahlAbstand, my = (y1 + y2) / 2, b = t.length * 7.6 + 6;
+  // Mittellinie hinter der Masszahl unterbrechen
+  s.append(el('rect', { x: tx - 13, y: my - b / 2, width: 12, height: b, fill: '#fff' }));
+  txt(s, tx, my, t, { 'text-anchor': 'middle', fill: farbe, 'font-size': MASS.schrift, transform: `rotate(-90 ${tx} ${my})` });
+}
+
+/** Kreis mit Buchstabe oder Zahl (Positionsnummer, Kennbuchstabe einer Einzelheit). */
+export function marke(s: S, x: number, y: number, t: string, o: { zu?: [number, number]; r?: number; farbe?: string } = {}) {
+  const f = o.farbe ?? C.L, r = o.r ?? 13;
+  if (o.zu) {
+    line(s, x, y, o.zu[0], o.zu[1], { stroke: f, 'stroke-width': 1.2 });
+    s.append(el('circle', { cx: o.zu[0], cy: o.zu[1], r: 2.8, fill: f }));
+  }
+  s.append(el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: f, 'stroke-width': 1.6 }));
+  txt(s, x, y + 5.5, t, { 'font-size': 16, 'text-anchor': 'middle', 'font-weight': 700, fill: f });
+}
+
+/** Oranger Rahmen um ein gefragtes Element. */
+export const hervor = (s: S, x: number, y: number, w: number, h: number) =>
+  s.append(el('rect', { x, y, width: w, height: h, rx: 6, fill: 'none', stroke: ORANGE, 'stroke-width': 3 }));
+
+// ================================================================= Welle
+
+export type WelleFehler = 'schraffur' | 'kette' | 'mitte' | 'klasse';
+export const WELLE_FEHLER: Record<WelleFehler, string> = {
+  schraffur: 'Die Welle ist längs geschnitten und schraffiert.',
+  kette: 'Die Masskette ist geschlossen, ein Mass ist doppelt.',
+  mitte: 'Die Mittellinie der Welle fehlt in der Ansicht.',
+  klasse: 'Ein Wellensitz hat einen Grossbuchstaben als Klasse.',
+};
+export type WelleMarke = 'nut' | 'zentrier' | 'freistich' | 'lager' | 'rundlauf' | 'bezug' | 'fase' | 'ra';
+
+const KW = 3; // Bildeinheiten pro mm
+const X0 = 50, CY = 150;
+
+/** Lage der Abschnitte im Bild. */
+function abschnitte() {
+  let x = X0;
+  return WELLE_ABSCHNITTE.map((a) => {
+    const r = { ...a, x1: x, x2: x + a.l * KW, r: (a.d / 2) * KW };
+    x = r.x2;
+    return r;
+  });
+}
+
+/**
+ * Antriebswelle als Einzelteilzeichnung (Ansicht, Ausschnitt ohne Schriftfeld).
+ * fehler = ein eingebauter Zeichnungsfehler. marken = Nummern 1, 2, … an diesen Stellen. frage = Mass «?» statt Zahl.
+ */
+export function welleAnsicht(o: { fehler?: WelleFehler | null; marken?: WelleMarke[]; frage?: 'laenge' | null; ohneLaengen?: boolean } = {}): S {
+  const s = blatt(340, 'Antriebswelle, Ansicht');
+  const A = abschnitte();
+  const f = 1 * KW; // Fase 1 × 45°
+  const nx1 = A[0].x1 + 4 * KW, nx2 = nx1 + NUT.l * KW, nt = NUT.t1 * KW;
+  // Umriss oben (mit Passfedernut auf dem Kupplungssitz) und unten
+  const oben: number[][] = [];
+  A.forEach((a, i) => {
+    const y = CY - a.r;
+    if (i === 0) { oben.push([a.x1, y + f], [a.x1 + f, y], [nx1, y], [nx1, y + nt], [nx2, y + nt], [nx2, y], [a.x2, y]); return; }
+    if (i === A.length - 1) { oben.push([a.x1, y], [a.x2 - f, y], [a.x2, y + f]); return; }
+    oben.push([a.x1, y], [a.x2, y]);
+  });
+  const unten = oben.map(([x, y]) => [x, 2 * CY - y]).reverse();
+  // Nut nur oben: unten gerade
+  const u = unten.filter(([x]) => !(x === nx1 || x === nx2));
+  const hat = o.fehler === 'schraffur' ? schraffur(s, 'w') : '#fff';
+  poly(s, [...oben, ...u], hat);
+  // Kanten an den Absätzen und Fasen (sichtbare Körperkanten)
+  A.forEach((a, i) => { if (i > 0) line(s, a.x1, CY - Math.min(a.r, A[i - 1].r), a.x1, CY + Math.min(a.r, A[i - 1].r), { 'stroke-width': K }); });
+  line(s, A[0].x1 + f, CY - A[0].r, A[0].x1 + f, CY + A[0].r, { 'stroke-width': K });
+  const E = A[A.length - 1];
+  line(s, E.x2 - f, CY - E.r, E.x2 - f, CY + E.r, { 'stroke-width': K });
+  // Freistiche vereinfacht: kleine Kerbe an den Lagersitzen, am Bund
+  for (const [x, dir] of [[A[1].x2, -1], [A[3].x1, 1]] as const) {
+    for (const sg of [-1, 1]) {
+      const y = CY + sg * A[1].r;
+      s.append(el('path', { d: `M${x + dir * 7},${y} q${-dir * 3.5},${-sg * 3} ${-dir * 7},${-sg * 1.5}`, fill: 'none', stroke: C.INK, 'stroke-width': 1.4 }));
+    }
+  }
+  // Zentrierbohrung links (verdeckt)
+  const zl = A[0].x1;
+  verdeckt(s, zl, CY - 8, zl + 9, CY - 3); verdeckt(s, zl, CY + 8, zl + 9, CY + 3);
+  verdeckt(s, zl + 9, CY - 3, zl + 20, CY - 3); verdeckt(s, zl + 9, CY + 3, zl + 20, CY + 3);
+  // Mittellinie
+  if (o.fehler !== 'mitte') mitte(s, X0 - 16, CY, E.x2 + 16, CY);
+  // Durchmesser
+  const kl = (i: number) => (o.fehler === 'klasse' && i === 3 ? 'K6' : A[i].kl);
+  A.forEach((a, i) => {
+    const x = i === 0 ? nx2 + 12 : (a.x1 + a.x2) / 2 + (i === 2 ? 0 : 4);
+    massD(s, x, CY - a.r, CY + a.r, `⌀${a.d}${kl(i) ? ' ' + kl(i) : ''}`);
+  });
+  // Längen: Kette ohne das letzte Mass, dazu die Gesamtlänge
+  if (!o.ohneLaengen) {
+    const yk = 278, yg = yk + MASS.abstandMasslinien + 4;
+    A.forEach((a, i) => {
+      if (i === A.length - 1 && o.fehler !== 'kette') return;
+      const t = o.frage === 'laenge' && i === 2 ? '?' : String(a.l);
+      massH(s, a.x1, a.x2, yk, t, CY + a.r, CY + (A[i + 1]?.r ?? a.r));
+    });
+    massH(s, A[0].x1, E.x2, yg, String(A.reduce((x, a) => x + a.l, 0)), CY + A[0].r, CY + E.r);
+  }
+  // Rauheit an den Lagersitzen
+  for (const i of [1, 3]) oSym(s, A[i].x1 + 14, CY - A[i].r, { art: 'spanend', ra: 'Ra 0,8', w: 13 });
+  // Bezüge A und B an den Lagersitzen (in Verlängerung der Masslinie: Achse)
+  bezug(s, (A[1].x1 + A[1].x2) / 2 + 4, CY + A[1].r, 'A', 'down', 10);
+  bezug(s, (A[3].x1 + A[3].x2) / 2 + 4, CY + A[3].r, 'B', 'down', 10);
+  // Rundlauf des Kupplungssitzes zu A-B
+  const ind = indikator(s, 64, 18, [z('lauf', '0,02', ['A-B'])]);
+  hinweislinie(s, [[ind.x + ind.w - 12, ind.y + ind.h], [ind.x + ind.w - 12, CY - A[0].r - 22], [nx2 + 6, CY - A[0].r]]);
+  // Fase am rechten Ende
+  line(s, E.x2 - 2, CY - E.r + 2, E.x2 + 14, CY - E.r - 26);
+  line(s, E.x2 + 14, CY - E.r - 26, E.x2 + 48, CY - E.r - 26);
+  txt(s, E.x2 + 16, CY - E.r - 31, '1×45°', { fill: C.L, 'font-size': MASS.schrift });
+  // Kennzeichnung Einzelheit X (Freistich am rechten Lagersitz)
+  s.append(el('circle', { cx: A[3].x1, cy: CY + A[3].r, r: 13, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal }));
+  txt(s, A[3].x1 - 32, CY + A[3].r + 30, 'X', { 'font-size': 18, 'font-weight': 700 });
+  // Marken
+  const ORT: Record<WelleMarke, [number, number, number, number]> = {
+    nut: [(nx1 + nx2) / 2 - 20, 62, (nx1 + nx2) / 2 - 20, CY - A[0].r + nt],
+    zentrier: [24, 214, zl + 6, CY + 4],
+    freistich: [A[3].x1 - 62, 250, A[3].x1 + 2, CY + A[3].r - 2],
+    lager: [A[1].x2 + 30, 44, A[1].x2 - 6, CY - A[1].r],
+    rundlauf: [40, 34, ind.x, ind.y + 14],
+    bezug: [A[1].x1 - 22, 252, A[1].x1 + 24, CY + A[1].r + 34],
+    fase: [E.x2 - 4, 236, E.x2 - 2, CY + E.r - 2],
+    ra: [A[3].x1 - 34, 50, A[3].x1 + 9, CY - A[3].r - 9],
+  };
+  (o.marken ?? []).forEach((m, i) => marke(s, ORT[m][0], ORT[m][1], String(i + 1), { zu: [ORT[m][2], ORT[m][3]] }));
+  return s;
+}
+
+/** Einzelheit X (5 : 1): Freistich am Lagersitz, ausführlich bemasst. */
+export function einzelheitX(o: { frage?: 'r' | 't' | null } = {}): S {
+  const s = blatt(300, 'Einzelheit X (5 : 1), Freistich');
+  const k = 5 * KW; // 5 : 1 → 15 Bildeinheiten pro mm
+  const yW = 210, xS = 360; // Oberfläche Lagersitz (unten = Mantellinie) und Bundfläche
+  const r = 1.2 * k, t = 0.2 * k * 1.0;
+  // Werkstück-Ausschnitt: links Lagersitz ⌀30 (Mantel bei yW), rechts Bund ⌀40 (höher)
+  const yB = yW - 5 * k; // Bund 5 mm höher (Radius 20 statt 15)
+  const d = `M60,${yW + 70} L60,${yW} L${xS - 2.2 * k},${yW} Q${xS - 1.2 * k},${yW + t + 6} ${xS},${yW + t} L${xS},${yB} L600,${yB} L600,${yW + 70}`;
+  s.append(el('path', { d, fill: '#fff', stroke: C.INK, 'stroke-width': K }));
+  // Bruchlinien (Freihand, schmal)
+  s.append(el('path', { d: `M60,${yW + 70} q60,10 120,0 t140,0 t140,0 t140,0`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal }));
+  s.append(el('path', { d: `M600,${yB} q8,40 0,${yW + 70 - yB}`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal }));
+  // Masse: Radius und Tiefe t1, Breite f
+  line(s, xS - 1.2 * k, yW + t + 2, xS - 50, yW - 18); line(s, xS - 50, yW - 18, xS - 100, yW - 18);
+  txt(s, xS - 98, yW - 23, o.frage === 'r' ? 'R?' : 'R1,2', { fill: C.L, 'font-size': MASS.schrift });
+  line(s, xS - 2.2 * k, yW, 180, yW, { 'stroke-dasharray': '' });
+  line(s, xS - 1 * k, yW + t, 180, yW + t);
+  const xm = 200;
+  line(s, xm, yW - 30, xm, yW, { 'marker-end': ref(s, 'D') });
+  line(s, xm, yW + t + 30, xm, yW + t, { 'marker-end': ref(s, 'D') });
+  txt(s, xm - 12, yW + t + 34, o.frage === 't' ? '?' : '0,2', { fill: C.L, 'font-size': MASS.schrift, 'text-anchor': 'end' });
+  massH(s, xS - 2.2 * k, xS, yW + 52, '2,2', yW + 4, yW + t + 4);
+  // Oberfläche im Freistich
+  line(s, xS - 6, yW + 2, xS - 24, yW - 95); line(s, xS - 24, yW - 95, xS - 170, yW - 95);
+  oSym(s, xS - 156, yW - 95, { art: 'spanend', ra: 'Rz1max 25', w: 22 });
+  txt(s, 64, 36, 'Freistich DIN 509-E 1,2 × 0,2', { 'font-size': 17, 'font-weight': 600 });
+  txt(s, 64, 58, 'gemessen auf dem Papier: 5-mal grösser', { 'font-size': 15, fill: C.GRAU });
+  return s;
+}
+
+/** Querschnitt durch die Passfedernut (Schnitt C-C). frage = Restmass als «?». */
+export function nutSchnitt(o: { frage?: boolean } = {}): S {
+  const s = blatt(300, 'Schnitt C-C, Passfedernut');
+  const k = 6, cx = 230, cy = 160, R = 12.5 * k, b = NUT.b * k, t = NUT.t1 * k;
+  const hat = schraffur(s, 'n', 45, 8);
+  const yN = cy - R + t, a = Math.asin(b / 2 / R);
+  const xl = cx - b / 2, xr = cx + b / 2, ye = cy - R * Math.cos(a);
+  s.append(el('path', { d: `M${xr},${ye} L${xr},${yN} L${xl},${yN} L${xl},${ye} A${R},${R} 0 1 0 ${xr},${ye} Z`, fill: hat, stroke: C.INK, 'stroke-width': K }));
+  mitte(s, cx - R - 20, cy, cx + R + 20, cy); mitte(s, cx, cy - R - 24, cx, cy + R + 20);
+  // Masse: Nutbreite oben, Restmass rechts
+  massH(s, xl, xr, cy - R - 34, `${NUT.b} P9`, yN, yN);
+  const xm = cx + R + 50;
+  line(s, cx, yN, xm + 4, yN); line(s, cx + 8, cy + R, xm + 4, cy + R);
+  line(s, xm, yN, xm, cy + R, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+  const tx = xm - MASS.zahlAbstand, my = (yN + cy + R) / 2;
+  txt(s, tx, my, o.frage ? '?' : String(25 - NUT.t1), { 'text-anchor': 'middle', fill: C.L, 'font-size': MASS.schrift, transform: `rotate(-90 ${tx} ${my})` });
+  txt(s, 420, 120, 'Welle ⌀25 k6', { 'font-size': 16 });
+  txt(s, 420, 144, 'Passfeder 8 × 7', { 'font-size': 16 });
+  txt(s, 30, 40, 'C-C', { 'font-size': 20, 'font-weight': 700 });
+  return s;
+}
+
+// ================================================================= Angaben über dem Schriftfeld und Schriftfeld
+
+export type Feld = 'werkstoff' | 'massstab' | 'nummer' | 'aenderung' | 'benennung' | 'projektion' | 'allgemein' | 'kanten' | 'ra' | 'iso8015' | 'iso14405';
+
+/** Kantensymbol ISO 13715 (vereinfacht): Hinweis 45°, Bezugslinie mit Winkel, Werte oben. */
+function kantenSym(s: S, x: number, y: number, art: 'aussen' | 'innen', werte: string[]) {
+  if (art === 'aussen') { line(s, x - 12, y, x + 2, y, { 'stroke-width': 1.6 }); line(s, x, y, x, y + 14, { 'stroke-width': 1.6 }); }
+  else { line(s, x, y, x - 12, y + 12, { 'stroke-width': 1.6 }); line(s, x - 12, y + 12, x - 12, y + 2, { 'stroke-width': 1.6 }); line(s, x - 12, y + 12, x - 2, y + 12, { 'stroke-width': 1.6 }); }
+  line(s, x, y, x + 18, y - 18, { 'stroke-width': 1.3 });
+  line(s, x + 18, y - 18, x + 74, y - 18, { 'stroke-width': 1.3 });
+  line(s, x + 22, y - 18, x + 22, y - 30, { 'stroke-width': 1.3 });
+  line(s, x + 22, y - 18, x + 34, y - 18, { 'stroke-width': 2.2 });
+  werte.forEach((w, i) => txt(s, x + 26, y - 22 - (werte.length - 1 - i) * 17, w, { 'font-size': 15 }));
+}
+
+/** Allgemeine Angaben über dem Schriftfeld und vereinfachtes Schriftfeld der Antriebswelle. */
+export function schriftfeld(o: { hervor?: Feld | null; leer?: Feld | null; massstab?: string; aend?: string[] } = {}): S {
+  const s = blatt(400, 'Angaben und Schriftfeld der Antriebswelle');
+  const L = (f: Feld, t: string) => (o.leer === f ? '?' : t);
+  const bx: Record<Feld, [number, number, number, number]> = {} as Record<Feld, [number, number, number, number]>;
+  // Allgemeine Oberfläche Ra 3,2 (✓)
+  oSym(s, 34, 66, { art: 'spanend', ra: L('ra', 'Ra 3,2'), w: 14 });
+  txt(s, 128, 52, '(', { 'font-size': 34, 'font-weight': 300 });
+  oSym(s, 150, 58, { k: 2.4 });
+  txt(s, 178, 52, ')', { 'font-size': 34, 'font-weight': 300 });
+  bx.ra = [16, 18, 186, 56];
+  // Kanten
+  kantenSym(s, 330, 64, 'aussen', ['−0,1', '−0,3']);
+  kantenSym(s, 470, 64, 'innen', ['+0,3']);
+  txt(s, 318, 92, 'Aussenkanten', { 'font-size': 13, fill: C.GRAU });
+  txt(s, 452, 92, 'Innenkanten', { 'font-size': 13, fill: C.GRAU });
+  bx.kanten = [300, 14, 280, 86];
+  // Allgemeintoleranz und GPS
+  const zeilen: [Feld, string][] = [['allgemein', 'Allgemeintoleranzen ISO 2768-mK'], ['iso8015', 'Tolerierung ISO 8015'], ['iso14405', 'Grössenmasse ISO 14405']];
+  zeilen.forEach(([f, t], i) => { txt(s, 24, 124 + i * 22, L(f, t), { 'font-size': 16 }); bx[f] = [16, 108 + i * 22, 300, 22]; });
+  // Schriftfeld (vereinfacht)
+  const y0 = 200, x0 = 16, W = 608, zh = 44;
+  const R = (x: number, y: number, w: number, h: number) => s.append(el('rect', { x, y, width: w, height: h, fill: '#fff', stroke: C.INK, 'stroke-width': LB.schmal }));
+  const F = (f: Feld | null, x: number, y: number, w: number, h: number, kopf: string, inhalt: string, gross = false) => {
+    R(x, y, w, h);
+    txt(s, x + 5, y + 14, kopf, { 'font-size': 11.5, fill: C.GRAU });
+    const t = f ? L(f, inhalt) : inhalt;
+    txt(s, x + 8, y + h - 10, t, { 'font-size': gross ? 21 : 16, 'font-weight': gross || t === '?' ? 700 : 400, fill: t === '?' ? C.L : C.INK });
+    if (f) bx[f] = [x, y, w, h];
+  };
+  const aend = o.aend ?? ['A 2026-03-02 Fase', 'B 2026-09-14 Ra 0,8'];
+  // Änderungen (oben links)
+  R(x0, y0, 300, zh);
+  txt(s, x0 + 5, y0 + 14, 'Änderungen (Index, Datum, Inhalt)', { 'font-size': 11.5, fill: C.GRAU });
+  txt(s, x0 + 8, y0 + 34, L('aenderung', aend.join(' · ')), { 'font-size': 14, fill: o.leer === 'aenderung' ? C.L : C.INK });
+  bx.aenderung = [x0, y0, 300, zh];
+  F(null, x0 + 300, y0, 160, zh, 'Gezeichnet', 'E. Muster');
+  F('massstab', x0 + 460, y0, 148, zh, 'Massstab', o.massstab ?? '1:1');
+  F('werkstoff', x0, y0 + zh, 300, zh, 'Werkstoff', 'C45E');
+  F(null, x0 + 300, y0 + zh, 160, zh, 'Geprüft', 'P. Meier');
+  R(x0 + 460, y0 + zh, 148, zh); sinnbild(s, 1, x0 + 500, y0 + zh + 22, 10); bx.projektion = [x0 + 460, y0 + zh, 148, zh];
+  F(null, x0, y0 + 2 * zh, 150, zh * 1.4, 'Firma', 'Muster AG');
+  F('benennung', x0 + 150, y0 + 2 * zh, 270, zh * 1.4, 'Benennung', 'Antriebswelle', true);
+  F('nummer', x0 + 420, y0 + 2 * zh, 188, zh * 1.4, 'Zeichnungsnummer', '4 2026 0712-B', true);
+  s.append(el('rect', { x: x0, y: y0, width: W, height: zh * 3.4, fill: 'none', stroke: C.INK, 'stroke-width': LB.breit }));
+  if (o.hervor) { const [x, y, w, h] = bx[o.hervor]; hervor(s, x + 2, y + 2, w - 4, h - 4); }
+  return s;
+}
