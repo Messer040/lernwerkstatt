@@ -173,7 +173,7 @@ export function einzelheitX(o: { frage?: 'r' | 't' | null } = {}): S {
   const s = blatt(300, 'Einzelheit X (5 : 1), Freistich');
   const k = 5 * KW; // 5 : 1 → 15 Bildeinheiten pro mm
   const yW = 210, xS = 360; // Oberfläche Lagersitz (unten = Mantellinie) und Bundfläche
-  const r = 1.2 * k, t = 0.2 * k * 1.0;
+  const t = 0.2 * k;
   // Werkstück-Ausschnitt: links Lagersitz ⌀30 (Mantel bei yW), rechts Bund ⌀40 (höher)
   const yB = yW - 5 * k; // Bund 5 mm höher (Radius 20 statt 15)
   const d = `M60,${yW + 70} L60,${yW} L${xS - 2.2 * k},${yW} Q${xS - 1.2 * k},${yW + t + 6} ${xS},${yW + t} L${xS},${yB} L600,${yB} L600,${yW + 70}`;
