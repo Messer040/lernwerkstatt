@@ -72,7 +72,7 @@ const FEDER_W = ['E295', 'C45E (vergütet)'];
 // Karte arten: Welle-Nabe-Verbindungen einteilen
 // ======================================================================
 type Art = 'form' | 'vor' | 'kraft' | 'stoff';
-const ART_TEXT: Record<Art, string> = { form: 'Formschluss', vor: 'vorgespannter Formschluss', kraft: 'Kraftschluss', stoff: 'Stoffschluss' };
+const ART_TEXT: Record<Art, string> = { form: 'Formschluss ohne Vorspannung', vor: 'Formschluss mit Vorspannung', kraft: 'Kraftschluss über Reibung', stoff: 'Stoffschluss über Fügestoff' };
 const FUEGE: [string, Art, string][] = [
   ['Passfeder', 'form', 'Die Seitenflächen der Passfeder liegen in den Nuten an. Die Form nimmt die Nabe mit.'],
   ['Keilwelle', 'form', 'Mehrere Mitnehmer am Umfang greifen in die Nabe. Die Form überträgt das Moment.'],
@@ -148,7 +148,7 @@ const ANFORDERUNG: { t: string; r: string; falsch: [string, string][] }[] = [
 ];
 
 type Wer = 'pf' | 'keil' | 'beide';
-const WER_TEXT: Record<Wer, string> = { pf: 'nur die Passfeder', keil: 'nur der Keil', beide: 'beide' };
+const WER_TEXT: Record<Wer, string> = { pf: 'nur Passfeder', keil: 'nur Keil', beide: 'beide' };
 const PF_KEIL: [string, Wer, string][] = [
   ['Zwischen Rücken und Nutgrund der Nabe ist Spiel.', 'pf', 'Die Passfeder trägt nur an den Seiten. Der Keil liegt oben und unten fest an.'],
   ['Wird eingetrieben und verspannt Welle und Nabe.', 'keil', 'Nur der Keil wird eingetrieben. Die Passfeder wird eingelegt.'],
@@ -554,7 +554,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Eine Welle ${l(`d_1 = ${p.d1} mm`)} soll ${m(`M_t = ${p.Mt} N·m`)} über eine Passfeder Form A aus ${p.fed} (R_e = ${RE[p.fed]} N/mm²) übertragen. Sicherheit ${l(`v = ${fmt(p.v)}`)}, die Feder ist das schwächste Teil. a) Wie gross muss die tragende Länge ${l('l_tr')} mindestens sein? b) Welche Nennlänge ${l('l')} wählst du (Tabellenbuch S. 253)?`,
     asks: (p) => {
       const fe = feder(p.d1), lt = fu(p.Mt, p.d1) / (htrNabe(fe.h, fe.t1) * pzul(RE[p.fed], p.v));
-      return [mmAsk('a) l_tr erf', lt), ex('b) l gewählt', 'mm', nennlaenge(lt + fe.b, fe))];
+      return [mmAsk('a) l_tr erf', lt, 2), ex('b) l gewählt', 'mm', nennlaenge(lt + fe.b, fe))];
     },
     fehler: (p) => {
       const fe = feder(p.d1), lt = fu(p.Mt, p.d1) / (htrNabe(fe.h, fe.t1) * pzul(RE[p.fed], p.v));
@@ -633,20 +633,26 @@ export const AUFGABEN: Task[] = [
         ['Das Drehmoment M_t wird doppelt so gross.', '× 2', 'F_u wird doppelt so gross, die Fläche bleibt: p × 2.'],
         ['Die tragende Länge l_tr wird doppelt so lang.', '× 0,5', 'Doppelte Fläche, gleiche Kraft: p halb so gross.'],
         ['Der Fugendurchmesser d_1 wird doppelt so gross (gleiche Feder).', '× 0,5', 'Grösserer Hebelarm: F_u halb so gross, p auch.'],
-        ['M_t doppelt so gross und l_tr doppelt so lang.', 'bleibt gleich', 'Kraft × 2, Fläche × 2: p bleibt.'],
+        ['M_t doppelt so gross und l_tr doppelt so lang.', '× 1', 'Kraft × 2, Fläche × 2: p bleibt gleich (× 1).'],
         ['M_t doppelt so gross und d_1 halb so gross (gleiche Feder).', '× 4', 'F_u = M_t · 2 : d_1 wird × 2 und noch einmal × 2: p × 4.'],
       ];
-      const alle = ['× 2', '× 0,5', '× 4', 'bleibt gleich'];
+      const alle = ['× 2', '× 0,5', '× 4', '× 1'];
       return p.w.map((i, n) => wahl(`${'abc'[n]}) ${S[i][0]}`, p.o[n], S[i][1], alle.filter((x) => x !== S[i][1]).map((x) => [x, S[i][2]] as [string, string])));
     },
     tipps: () => ['p ist proportional zu F_u und umgekehrt proportional zur Fläche h_tr · l_tr.', 'F_u ist proportional zu M_t und umgekehrt proportional zu d_1.', 'Die Faktoren multiplizieren.'],
-    loesung: () => ['M_t × 2 → p × 2. l_tr × 2 → p × 0,5. d_1 × 2 → F_u × 0,5 → p × 0,5.', 'M_t × 2 und l_tr × 2 → p bleibt. M_t × 2 und d_1 × 0,5 → p × 4.'],
+    loesung: () => ['M_t × 2 → p × 2. l_tr × 2 → p × 0,5. d_1 × 2 → F_u × 0,5 → p × 0,5.', 'M_t × 2 und l_tr × 2 → p × 1 (bleibt gleich). M_t × 2 und d_1 × 0,5 → p × 4.'],
   }),
 
   task({
     id: 'wn21', karte: 'pressung', stufe: 2, familie: 'schaetzen', src: `${RB181}, ${TB233}`,
     title: 'Wo ist die Passfederverbindung am schwächsten?',
-    gen: () => { const w = mische(NABE.length); return { d1: pick(D1), welle: NABE[w[0]], nabe: NABE[w[1]], fed: pick(FEDER_W), o: [mische(3), mische(3)] }; },
+    gen: () => {
+      for (;;) {
+        const w = mische(NABE.length), welle = NABE[w[0]], nabe = NABE[w[1]], fed = pick(FEDER_W);
+        const re = [RE[welle], RE[nabe], RE[fed]], min = Math.min(...re);
+        if (re.filter((x) => x === min).length === 1) return { d1: pick(D1), welle, nabe, fed, o: [mische(3), mische(3)] };
+      }
+    },
     draw: (p) => { const fe = feder(p.d1); return B.verbindung({ h: `h = ${fe.h}`, t1: `t_1 = ${fmt(fe.t1)}`, tragend: 'h − t_1', titel: 'Tragende Höhen' }); },
     text: (p) => { const fe = feder(p.d1); return `Passfeder ${fe.b} × ${fe.h} (t_1 = ${fmt(fe.t1)} mm) auf ${l(`d_1 = ${p.d1} mm`)}. Welle aus ${p.welle} (R_e ${RE[p.welle]}), Nabe aus ${p.nabe} (R_e ${RE[p.nabe]}), Passfeder aus ${p.fed} (R_e ${RE[p.fed]} N/mm²). a) Wo ist die tragende Fläche am kleinsten? b) Welches Teil hat das kleinste p_zul?`; },
     asks: (p) => {

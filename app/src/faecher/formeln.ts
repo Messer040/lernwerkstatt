@@ -651,6 +651,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     wn11: [],
     wn16: ['F_u = M_t · 2 : d_1', 'p_vorh = F_u : (h_tr · l_tr)', 'p_zul = R_e : v'],
     wn28: ['D = d + l : 50'],
+    wn29: ['F = 2 · M : d_W', 'S_erf = F : (τ_a zul · n)', 'd = √(4 · S_erf : π)'],
   },
   'zeichnung/federn-keilwellen': {
     fk9: ['h = (D − d) : 2'],

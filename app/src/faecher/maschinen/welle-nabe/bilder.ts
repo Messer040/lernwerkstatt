@@ -263,7 +263,7 @@ export function querstift(o: QuerOpt = {}): S {
   mittellinie(s, cx, cy - RN - 16, cx, cy + RN + 16);
   if (o.schnitte) {
     [-1, 1].forEach((k) => line(s, cx + k * RW, cy - d / 2 - 12, cx + k * RW, cy + d / 2 + 12, { stroke: C.V, 'stroke-width': 4, 'stroke-dasharray': '7 4' }));
-    txt(s, cx, o.hand ? cy + RN + 40 : cy - RN - 22, '2 Scherflächen', { ...mitte, ...fett, fill: C.V, 'font-size': 18 });
+    txt(s, cx, o.hand ? cy + RN + 26 : cy - RN - 22, '2 Scherflächen', { ...mitte, ...fett, fill: C.V, 'font-size': 18 });
   }
   if (o.F) {
     kraft(s, cx + RW, cy - d / 2 - 2, cx + RW, cy - d / 2 - 52, o.F, cx + RW + 8, cy - d / 2 - 40, { 'font-size': 19 });
@@ -284,7 +284,7 @@ export function querstift(o: QuerOpt = {}): S {
     kraft(s, cx + 250, cy + 18, cx + 250, cy + 84, o.hand.F, cx + 262, cy + 74, { 'font-size': 19 });
     massH(s, cx, cx + 250, cy - 190, o.hand.r, cy - 20, cy - 20);
   }
-  return s;
+  return gross(s, 19);
 }
 
 /** Zylinderstift in zwei Platten (Schnitt): Bohrung H7, Stift m6 oder h8. */
