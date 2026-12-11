@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { RB } from './rb';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 30 (Bewegungen) und S. 31 (Geschwindigkeiten an Maschinen).
 export const bewegungen: Kapitel = {
@@ -32,5 +33,5 @@ export const bewegungen: Kapitel = {
     { id: 'zusammen', title: 'Zwei Bewegungen zusammen', ziel: 'Du setzt zwei Geschwindigkeiten im rechten Winkel zusammen: Kran und Boot im Fluss.', hilfreich: ['gerade'] },
   ],
   erkl: ERKL['bewegungen'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...RB],
 };

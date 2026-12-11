@@ -159,3 +159,14 @@ Bsp: 2000 N·1,5 m; m 300 kg μ 0,08 s 1,5 m; Feder 150 N/60 mm; R 9,25 s 25; St
 - Elektro: Kapitel Spannungsteiler (st1–st8). Maschinen: Schnecke, Kegelrad, Kette (u32–u35).
 - Optik/Komfort: Messuhr mit Lupe, Suche springt zum Nachschlagen-Eintrag, Knobel-Chip vorne.
 - Labore mit Schiebereglern gestrichen (Wunsch Elias). Reihenfolge der Liste in CLAUDE.md festgehalten.
+
+## Abgleich Rechenbuch «Bewegungen und Kräfte» (P27, 11.12.2026)
+- Quelle: RB S. 65–83 (33. Aufl.), Teil B S. 261–262, Teil C S. 277; QN Bewegungen, QN Geradlinige gleichförmige Bewegung, QN Kräfte/Drehmoment/Hebelgesetz. Neue Aufgaben je Kapitel in `rb.ts` (an AUFGABEN angehängt), Bilder in `bewegungen/rb-bilder.ts` (fahrt, brennschneiden, band, rampe, segment, bohreinheit, hobeltisch, bandZweiRaeder, diagramm, tabelle) bzw. lokal in `rb.ts`. Helfer `physik/rb-hilfe.ts` (W = Auswahl mit fester Reihenfolge aus p.o, st = Nachkommastellen).
+- Bewegungen v44–v53: Kilometerstand (RB S. 65), Brennschneiden, Abstand auf dem Band, Transportanlage 15° (QN), Segment R180/50° (QN), Bohreinheit (S. 71 Nr. 7), Langhobeltisch (Nr. 6), Tabelle a–d (Nr. 1, `spalte()`), Drehscheibe, Förderband zwei Räder (S. 261).
+- Beschleunigung b29–b31: Bremsversuche aus v-t-Diagramm, Rennwagen (S. 71 Nr. 2), a aus Schaubild (QN Nr. 6).
+- Kräfte a28–a30 (Zerspankräfte S. 277, Traktoren QN Nr. 6 mit M_F in kN/cm, Fehler Pfeillänge), z25–z27 (Kranausleger S. 73/74, Tragkette S. 277, Ansatz Tragseil QN Nr. 7).
+- Drehmoment d21–d26: Kettentrieb (S. 76 Nr. 1), Zange und Nussknacker (S. 262), Versuchsreihe (S. 262 Nr. 2), Winkelhebel Lage a/b (S. 76 Bsp), Ansatz wählen (QN Nr. 5). Formelkarte: ΣM↺ = ΣM↻, Hebelarten.
+- Lagerkräfte l35 (Gabelstapler S. 277, Radstand 2300 mm angenommen), l36 (Getriebewelle S. 78 mit Ansatz ΣM↻ = ΣM↺). Umfangskraft u24 (Seilwinde mit Kurbel S. 277), u25 (umgekehrt M_max); u6–u13 starten mit RB-Werten. Reibung r8 (Rollreibungszahl umgekehrt), r9 (Federkraft Rutschkupplung umgekehrt).
+- Buchresultate (gerechnet): Bohreinheit t = 0,991 s; Hobeltisch 4,1 s; Tabelle a 3 m/s², 486 m · b 34,64 m/s, 6,93 s · c 0,4 s, 120 mm · d 0,072 m/s, 0,144 m/s²; Rennwagen 11,57 m/s², 33,3 m, 41,7 km/h; Kranausleger 2419 N / 2100 N (Buch 2422/2104 mit α gerundet); Tragkette 24,5 / 14,16 kN; Getriebewelle 2,854 / 2,246 kN; Seilwinde n_K 40,4 1/min, M_T 185,4 N·m, F 222,5 N.
+- Nicht übernommen: RB S. 77 Nr. 2–10 (Masse nur im Bild), S. 279 (Deckenschwenkkran, Greifbacke). Siehe VERBESSERUNGEN.
+

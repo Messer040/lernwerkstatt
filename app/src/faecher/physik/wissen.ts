@@ -13,7 +13,7 @@ export const WISSEN: Wissen[] = [
     '1. Ersatzbild zeichnen: Balken als Linie, Lasten und Eigengewicht F_G als Pfeile nach unten, F_A und F_B nach oben. 2. Drehpunkt in ein Lager legen (an der Tafel: B). 3. Alle Hebelarme ab diesem Drehpunkt messen, rechtwinklig zur Kraft (l_A, l_1, l_G). 4. ΣM↻ = ΣM↺, z. B. F_A · l_A = F_1 · l_1 + F_G · l_G. 5. ↑F = ↓F: F_A + F_B = F_1 + F_G. Beispiel: F_1 = 600 N, F_G = 180 N, l = 2 m ergibt F_A = 540 N und F_B = 240 N.',
     { kapitel: 'lager', formel: 'F_A · l_A = F_1 · l_1 + F_G · l_G ; F_A + F_B = F_1 + F_G' }),
   w('ph-dreh-tafel', 'Drehmoment', 'formel', 'Drehmoment M = F · r',
-    'M: Drehmoment in Nm. F: Kraft in N. r: Abstand vom Drehpunkt in m, rechtwinklig zur Kraft.',
+    'M: Drehmoment in N·m. F: Kraft in N. r: Abstand vom Drehpunkt in m, rechtwinklig zur Kraft.',
     { kapitel: 'dreh', formel: 'M = F · r' }),
   w('ph-dreh-schraeg', 'Drehmoment', 'lehrer', 'Schräge Kraft: zwei Wege',
     'Weg 1: Die Kraft zerlegen. Nur die Teilkraft senkrecht zum Hebel dreht: F_y = F · sin α, also M = F_y · r = F · sin α · r. Weg 2: Den wirksamen Hebelarm nehmen. Er steht senkrecht auf der Wirkungslinie: r\' = r · sin α, also M = F · r\'. Beide Wege geben dasselbe Moment.',

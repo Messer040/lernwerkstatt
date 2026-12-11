@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { RB } from './rb';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 35 (Drehmoment bei Zahnradtrieben): F_u1, F_u2, M_1, M_2, d_1, d_2, z_1, z_2, n_1, n_2, i.
 
@@ -28,5 +29,5 @@ export const umfangskraft: Kapitel = {
     { id: 'pruefen', title: 'Fehler und Plausibilität', ziel: 'Du erkennst die typischen Fehler (d statt d : 2, i verkehrt) und prüfst, ob ein Resultat sinnvoll ist.', hilfreich: ['getriebe'] },
   ],
   erkl: ERKL['umfang'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...RB],
 };

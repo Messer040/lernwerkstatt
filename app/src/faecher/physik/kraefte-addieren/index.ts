@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, r } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { RB } from './rb';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 32–33 (Kräfte: Resultierende, Kräftemassstab, Gleichgewicht).
 import { ERKL_ADDIEREN } from './erklaerung';
@@ -18,7 +19,7 @@ export const kraefteAddieren: Kapitel = {
     { name: 'Gleichgewicht in der Ebene', f: eq('Σ' + f('F_x') + ' = 0') + ' &nbsp;·&nbsp; ' + eq('Σ' + f('F_y') + ' = 0'), g: 'Zentrales Kräftesystem. Die Resultierende ist null, der Kräfteplan schliesst sich' },
     { name: 'Rechtwinklig', f: eq(r('F_r') + ' = √(' + f('F₁') + '² + ' + f('F₂') + '²)'), g: 'tan α = F₂ : F₁, α = Winkel zwischen F_r und F₁' },
     { name: 'Gleich grosse Kräfte', f: eq(r('F_r') + ' = 2 · F · cos(γ : 2)'), g: 'γ = Winkel zwischen den beiden Kräften' },
-    { name: 'Kräftemassstab', f: eq(l('l') + ' = ' + f('F') + ' : M_k') + ' &nbsp;·&nbsp; ' + eq(r('F_r') + ' = ' + l('l_r') + ' · M_k'), g: 'M_k in N/mm, l = Pfeillänge in mm, l_r = gemessene Länge der Resultierenden' },
+    { name: 'Kräftemassstab', f: eq(l('l') + ' = ' + f('F') + ' : M_k') + ' &nbsp;·&nbsp; ' + eq(r('F_r') + ' = ' + l('l_r') + ' · M_k'), g: 'M_k in N/mm (Rechenbuch), l = Pfeillänge in mm, l_r = gemessene Länge der Resultierenden. An der Tafel: M_F in N/cm, z. B. 1 cm ≙ 10 kN (l in cm)' },
     { name: 'Resultierende aus Komponenten', f: eq(r('F_r') + ' = √((Σ' + f('F_x') + ')² + (Σ' + f('F_y') + ')²)'), g: 'F_x = F · cos α, F_y = F · sin α, α = spitzer Winkel zur x-Achse. Nach rechts und oben +' },
   ],
   karten: [
@@ -29,5 +30,5 @@ export const kraefteAddieren: Kapitel = {
     { id: 'komponenten', title: 'Zentrales Kräftesystem: Komponenten', ziel: 'Du zerlegst jede Kraft in F_x und F_y, addierst die Komponenten mit Vorzeichen und rechnest F_r und den Winkel zur x-Achse.', hilfreich: ['winkel'] },
   ],
   erkl: ERKL['addieren'],
-  aufgaben: mitSchritten(AUFGABEN, ERKL_ADDIEREN),
+  aufgaben: mitSchritten([...AUFGABEN, ...RB], ERKL_ADDIEREN),
 };

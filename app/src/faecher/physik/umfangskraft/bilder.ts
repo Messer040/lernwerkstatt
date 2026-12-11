@@ -86,7 +86,7 @@ export function zahnradpaar(p: { z1: number; z2: number; M1: number; m?: number 
   zahnrad(s, c2, cy, r2, p.z2);
   moment(s, c1, cy, Math.max(16, r1 * 0.6), true);
   moment(s, c2, cy, Math.max(18, r2 * 0.5), false);
-  gl(s, c1 + r1, cy + r1 + 30, `M_1 = ${p.M1} Nm`, { 'text-anchor': 'end' });
+  gl(s, c1 + r1, cy + r1 + 30, `M_1 = ${p.M1} N·m`, { 'text-anchor': 'end' });
   gl(s, c2, cy + r2 + 28, o.M2 ?? 'M_2 = ?', { 'text-anchor': 'middle' });
   txt(s, c1 - r1 - 6, cy - r1 - 6, `z_1 = ${p.z1}`, { 'text-anchor': 'end' });
   txt(s, c2 + r2 * 0.5, cy - r2 - 10, `z_2 = ${p.z2}`);
@@ -114,7 +114,7 @@ export function zahnriemen(p: { z1: number; z2: number; M1: number }, o: { M2?: 
   moment(s, c2, cy, 40, true);
   txt(s, c1, cy - r1 - 12, `z_1 = ${p.z1}`, { 'text-anchor': 'middle' });
   txt(s, c2, cy - r2 - 14, `z_2 = ${p.z2}`, { 'text-anchor': 'middle' });
-  gl(s, c1 - r1 - 12, cy + 5, `M_1 = ${p.M1} Nm`, { 'text-anchor': 'end' });
+  gl(s, c1 - r1 - 12, cy + 5, `M_1 = ${p.M1} N·m`, { 'text-anchor': 'end' });
   gl(s, c2 + r2 + 8, cy + 6, o.M2 ?? 'M_2 = ?');
   return s;
 }
@@ -128,7 +128,7 @@ export function schnecke(p: { z1: number; z2: number; n1: number; M2: number }, 
   zahnrad(s, cx, cy, R, p.z2, { h: 5 });
   moment(s, cx, cy, 36, true);
   txt(s, cx + R + 12, cy - R + 10, `z_2 = ${p.z2}`);
-  gl(s, cx + R + 12, cy + 10, `M_2 = ${p.M2} Nm`);
+  gl(s, cx + R + 12, cy + 10, `M_2 = ${p.M2} N·m`);
   gl(s, cx + R + 12, cy + 34, o.n2 ?? 'n_2 = ?');
   s.append(el('rect', { x: 300, y: yS - 12, width: 120, height: 24, rx: 4, fill: C.HOLZ, stroke: '#555' }));
   for (let x = 306; x < 416; x += 10) line(s, x, yS - 12, x + 8, yS + 12, { stroke: '#8a6a3a' });
@@ -178,7 +178,7 @@ export function verdichter(p: { M1: number; d1: number; i: number }) {
   txt(s, c2 + 46, cy - 54, 'Motor', { 'font-size': 16, 'text-anchor': 'middle' });
   txt(s, c1, 20, 'Kompressor (Schwungrad)', { 'font-size': 16, 'text-anchor': 'middle' });
   moment(s, c2, cy, r * 0.6, true);
-  gl(s, c2 + 46, cy - 76, `M_1 = ${p.M1} Nm`, { 'text-anchor': 'middle' });
+  gl(s, c2 + 46, cy - 76, `M_1 = ${p.M1} N·m`, { 'text-anchor': 'middle' });
   kraft(s, 320, cy - R / 2 - 34, 390, cy - R / 2 - 46, 'F = ?', 330, cy - R / 2 - 50);
   gl(s, 24, 56, 'M_2 = ?');
   txt(s, 24, 80, `i = ${fmt(p.i)}`, { 'font-size': 14 });
@@ -232,7 +232,7 @@ export function pkw(p: { M: number; n: number; rR: number }, o: { Fu?: string } 
   kraft(s, xr, yG - 2, xr + 70, yG - 2);
   txt(s, xr + 10, yG + 28, o.Fu ?? 'F_u = ?', { fill: C.F, 'font-weight': 600, 'font-size': 17 });
   massV(s, yG - rR, yG, xr + rR + 70, `r_R = ${p.rR}`, xr + 4);
-  gl(s, 90, 40, `M = ${p.M} Nm bei n = ${p.n}/min`, { 'font-size': 17 });
+  gl(s, 90, 40, `M = ${p.M} N·m bei n = ${p.n}/min`, { 'font-size': 17 });
   return s;
 }
 
@@ -284,7 +284,7 @@ export function welle(p: { M: number; d: number; l: number; a: number }, o: { Fu
   kraft(s, xZ + 30, y - R - 4, xZ + 30, y - R + 44, o.Fu ?? 'F_u = ?', xZ + 38, y - R + 30, { 'font-size': 16 });
   txt(s, xZ + 22, y + R - 6, `d = ${p.d} mm`, { fill: C.L, 'font-size': 16 });
   s.append(el('rect', { x: xA - 110, y: y - 26, width: 56, height: 52, rx: 6, ...gruen }));
-  gl(s, xA - 82, y - 36, `M = ${p.M} Nm`, { 'text-anchor': 'middle', 'font-size': 16 });
+  gl(s, xA - 82, y - 36, `M = ${p.M} N·m`, { 'text-anchor': 'middle', 'font-size': 16 });
   txt(s, xA - 6, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600 });
   kraft(s, xA, y + 70, xA, y + 20, o.RA ?? 'F_A = ?', xA - 26, y + 62, { 'font-size': 16, 'text-anchor': 'end' });

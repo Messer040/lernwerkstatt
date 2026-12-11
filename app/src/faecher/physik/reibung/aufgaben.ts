@@ -359,7 +359,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Eine Bohreinheit (${f('F_G = ' + p.FG + ' N')}) fährt auf einer um ${p.al}° geneigten Führung nach oben. Beim Bohren wirkt die Vorschubkraft ${f('F_f = ' + p.Ff + ' N')} parallel zur Führung gegen die Bewegung. Sie wird über Zahnrad (${l('d = ' + p.d + ' mm')}) und Zahnstange angetrieben. Wie gross sind a) die Umfangskraft am Zahnrad bei μ = ${fmt(p.mu)} und b) das Antriebsmoment?`,
     asks: (p) => {
       const a = rad(p.al), F = p.Ff + p.FG * Math.sin(a) + p.mu * p.FG * Math.cos(a);
-      return [{ k: 'a) F_u', unit: 'N', v: F }, { k: 'b) M', unit: 'Nm', v: (F * p.d) / 2000 }];
+      return [{ k: 'a) F_u', unit: 'N', v: F }, { k: 'b) M', unit: 'N·m', v: (F * p.d) / 2000 }];
     },
     fehler: (p) => {
       const a = rad(p.al), F = p.Ff + p.FG * Math.sin(a) + p.mu * p.FG * Math.cos(a);
@@ -380,7 +380,7 @@ export const AUFGABEN: Task[] = [
         `${eq(f('F_H') + ' = ' + p.FG + ' · sin ' + p.al + '° = ' + fmt(FH) + ' N')}`,
         `${eq(f('F_N') + ' = ' + p.FG + ' · cos ' + p.al + '° = ' + fmt(FN) + ' N')}, ${eq(f('F_R') + ' = ' + fmt(p.mu) + ' · ' + fmt(FN) + ' = ' + fmt(FR) + ' N')}`,
         `a) ${eq(f('F_u') + ' = ' + p.Ff + ' + ' + fmt(FH) + ' + ' + fmt(FR) + ' = ' + f(fmt(F) + ' N'))}`,
-        `b) ${eq(m('M') + ' = ' + fmt(F) + ' N · ' + fmt(p.d / 2000, 3) + ' m = ' + m(fmt((F * p.d) / 2000) + ' Nm'))}`,
+        `b) ${eq(m('M') + ' = ' + fmt(F) + ' N · ' + fmt(p.d / 2000, 3) + ' m = ' + m(fmt((F * p.d) / 2000) + ' N·m'))}`,
       ];
     },
   }),
@@ -433,15 +433,15 @@ export const AUFGABEN: Task[] = [
     title: 'Backenbremse: Bremsmoment',
     gen: () => ({ FN: rng(400, 1500, 100), mu: pick([0.3, 0.35, 0.4, 0.45]), d: pick([200, 250, 300, 400]) }),
     draw: (p) => B.bremse(p),
-    loesungsbild: (p) => B.bremse(p, { FR: `F_R = ${fmt(p.mu * p.FN)} N`, M: `M = ${fmt((p.mu * p.FN * p.d) / 2000)} Nm` }),
+    loesungsbild: (p) => B.bremse(p, { FR: `F_R = ${fmt(p.mu * p.FN)} N`, M: `M = ${fmt((p.mu * p.FN * p.d) / 2000)} N·m` }),
     text: (p) => `Eine Bremsbacke drückt mit ${f('F_N = ' + p.FN + ' N')} auf eine Bremstrommel mit ${l('d = ' + p.d + ' mm')}. Die Reibungszahl ist ${b('μ = ' + fmt(p.mu, 2))}. Berechne a) die Reibungskraft F_R am Umfang und b) das Bremsmoment M.`,
     asks: (p) => [
       { k: 'a) F_R', unit: 'N', v: p.mu * p.FN },
-      { k: 'b) M', unit: 'Nm', v: (p.mu * p.FN * p.d) / 2000 },
+      { k: 'b) M', unit: 'N·m', v: (p.mu * p.FN * p.d) / 2000 },
     ],
     fehler: (p) => [
       { ask: 1, v: (p.mu * p.FN * p.d) / 1000, msg: 'Du hast den Durchmesser als Hebelarm genommen. Der Hebelarm ist der Radius d : 2.' },
-      { ask: 1, v: (p.mu * p.FN * p.d) / 2, msg: 'Das Resultat steht in Nmm, weil d in mm war. Teile durch 1000 für Nm.' },
+      { ask: 1, v: (p.mu * p.FN * p.d) / 2, msg: 'Das Resultat steht in N·mm, weil d in mm war. Teile durch 1000 für N·m.' },
     ],
     tipps: () => [
       'Zuerst die Reibungskraft: F_R = μ · F_N.',
@@ -454,7 +454,7 @@ export const AUFGABEN: Task[] = [
         `Reibungskraft: ${eq(f('F_R') + ' = μ · ' + f('F_N') + ' = ' + fmt(p.mu, 2) + ' · ' + p.FN + ' N = ' + f(fmt(FR) + ' N'))}`,
         `Sie greift am Umfang an, gegen die Drehrichtung. Hebelarm: ${eq(l('d : 2 = ' + fmt(p.d / 2000, 3) + ' m'))}`,
         `Bremsmoment: ${eq(m('M') + ' = ' + f('F_R') + ' · ' + l('d : 2') + ' = ' + fmt(FR) + ' N · ' + fmt(p.d / 2000, 3) + ' m')}`,
-        `Resultat: ${eq(m('M = ' + fmt((FR * p.d) / 2000) + ' Nm'))}`,
+        `Resultat: ${eq(m('M = ' + fmt((FR * p.d) / 2000) + ' N·m'))}`,
         'Hier kommen zwei Themen zusammen: Reibung und Umfangskraft.',
       ];
     },
@@ -468,7 +468,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Die Tellerfedern einer Rutschkupplung drücken mit ${f('F_N = ' + fmt(p.FN) + ' kN')} auf die Beläge. Der mittlere Reibdurchmesser ist ${l('ø' + p.d + ' mm')}. Wie gross sind a) die Reibungskraft F_R bei μ = ${fmt(p.mu)} und b) das übertragbare Drehmoment M am Kettenrad? Es gibt zwei Reibflächen.`,
     asks: (p) => {
       const FR = p.mu * p.FN * 1000;
-      return [{ k: 'a) F_R', unit: 'N', v: FR }, { k: 'b) M', unit: 'Nm', v: (2 * FR * p.d) / 2000 }];
+      return [{ k: 'a) F_R', unit: 'N', v: FR }, { k: 'b) M', unit: 'N·m', v: (2 * FR * p.d) / 2000 }];
     },
     fehler: (p) => {
       const FR = p.mu * p.FN * 1000;
@@ -487,7 +487,7 @@ export const AUFGABEN: Task[] = [
       const FR = p.mu * p.FN * 1000;
       return [
         `a) ${eq(f('F_R') + ' = ' + fmt(p.mu) + ' · ' + fmt(p.FN * 1000) + ' N = ' + f(fmt(FR) + ' N'))}`,
-        `b) ${eq(m('M') + ' = 2 · ' + fmt(FR) + ' N · ' + l(fmt(p.d / 2000, 3) + ' m') + ' = ' + m(fmt((2 * FR * p.d) / 2000) + ' Nm'))}`,
+        `b) ${eq(m('M') + ' = 2 · ' + fmt(FR) + ' N · ' + l(fmt(p.d / 2000, 3) + ' m') + ' = ' + m(fmt((2 * FR * p.d) / 2000) + ' N·m'))}`,
         'Wird das Drehmoment grösser, rutscht die Kupplung. So schützt sie die Maschine vor Überlast.',
       ];
     },
@@ -501,22 +501,22 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Ein Lüftergebläse wird über eine elektromagnetische Kupplung geschaltet. Wie gross sind bei ${f('F_N = ' + p.FN + ' N')} und μ = ${fmt(p.mu)} a) die Reibungskraft F_R und b) das Reibungsmoment M_R? Der Reibdurchmesser ist ${l('ø' + p.d + ' mm')}. Die Kupplung hat eine Reibfläche.`,
     asks: (p) => {
       const FR = p.mu * p.FN;
-      return [{ k: 'a) F_R', unit: 'N', v: FR }, { k: 'b) M_R', unit: 'Nm', v: (FR * p.d) / 2000 }];
+      return [{ k: 'a) F_R', unit: 'N', v: FR }, { k: 'b) M_R', unit: 'N·m', v: (FR * p.d) / 2000 }];
     },
     fehler: (p) => [
       { ask: 1, v: (p.mu * p.FN * p.d) / 1000, msg: 'Du hast den Durchmesser als Hebelarm genommen. Der Hebelarm ist der Radius d : 2.' },
-      { ask: 1, v: (p.mu * p.FN * p.d) / 2, msg: 'Das Resultat steht in Nmm, weil d in mm war. Teile durch 1000 für Nm.' },
+      { ask: 1, v: (p.mu * p.FN * p.d) / 2, msg: 'Das Resultat steht in N·mm, weil d in mm war. Teile durch 1000 für N·m.' },
     ],
     tipps: () => [
       'F_R = μ · F_N',
       'M_R = F_R · r, mit r = d : 2.',
-      'Der Radius muss in Meter stehen, damit das Resultat in Nm kommt.',
+      'Der Radius muss in Meter stehen, damit das Resultat in N·m kommt.',
     ],
     loesung: (p) => {
       const FR = p.mu * p.FN;
       return [
         `a) ${eq(f('F_R') + ' = ' + fmt(p.mu) + ' · ' + p.FN + ' = ' + f(fmt(FR) + ' N'))}`,
-        `b) ${eq(m('M_R') + ' = ' + fmt(FR) + ' N · ' + fmt(p.d / 2000, 4) + ' m = ' + m(fmt((FR * p.d) / 2000, 3) + ' Nm'))}`,
+        `b) ${eq(m('M_R') + ' = ' + fmt(FR) + ' N · ' + fmt(p.d / 2000, 4) + ' m = ' + m(fmt((FR * p.d) / 2000, 3) + ' N·m'))}`,
       ];
     },
   }),
@@ -528,11 +528,11 @@ export const AUFGABEN: Task[] = [
     draw: (p) => B.rutschkupplung(p),
     text: (p) => {
       const FR = p.mu * p.FN * 1000;
-      return `Eine Lernende berechnet das übertragbare Drehmoment der Rutschkupplung (zwei Reibflächen, ø${p.d}):<br>Zeile 1: ${eq(f('F_R') + ' = ' + fmt(p.mu) + ' · ' + fmt(p.FN * 1000) + ' N = ' + fmt(FR) + ' N')}<br>Zeile 2: ${eq(m('M') + ' = ' + f('F_R') + ' · d = ' + fmt(FR) + ' N · ' + fmt(p.d / 1000, 2) + ' m = ' + fmt((FR * p.d) / 1000) + ' Nm')}<br>Das Resultat stimmt zufällig. Der Weg ist trotzdem falsch. Finde die zwei Fehler. Wie gross ist M_R je Reibfläche und das gesamte M?`;
+      return `Eine Lernende berechnet das übertragbare Drehmoment der Rutschkupplung (zwei Reibflächen, ø${p.d}):<br>Zeile 1: ${eq(f('F_R') + ' = ' + fmt(p.mu) + ' · ' + fmt(p.FN * 1000) + ' N = ' + fmt(FR) + ' N')}<br>Zeile 2: ${eq(m('M') + ' = ' + f('F_R') + ' · d = ' + fmt(FR) + ' N · ' + fmt(p.d / 1000, 2) + ' m = ' + fmt((FR * p.d) / 1000) + ' N·m')}<br>Das Resultat stimmt zufällig. Der Weg ist trotzdem falsch. Finde die zwei Fehler. Wie gross ist M_R je Reibfläche und das gesamte M?`;
     },
     asks: (p) => {
       const FR = p.mu * p.FN * 1000;
-      return [{ k: 'M_R je Fläche', unit: 'Nm', v: (FR * p.d) / 2000 }, { k: 'M gesamt', unit: 'Nm', v: (FR * p.d) / 1000 }];
+      return [{ k: 'M_R je Fläche', unit: 'N·m', v: (FR * p.d) / 2000 }, { k: 'M gesamt', unit: 'N·m', v: (FR * p.d) / 1000 }];
     },
     fehler: (p) => {
       const FR = p.mu * p.FN * 1000;
@@ -551,8 +551,8 @@ export const AUFGABEN: Task[] = [
       return [
         'Fehler 1: Der Hebelarm ist der Radius r = d : 2, nicht d.',
         'Fehler 2: Die zwei Reibflächen fehlen. M = 2 · F_R · r.',
-        `${eq(m('M_R') + ' = ' + fmt(FR) + ' · ' + fmt(p.d / 2000, 3) + ' = ' + m(fmt((FR * p.d) / 2000) + ' Nm'))} je Fläche`,
-        `${eq(m('M') + ' = 2 · ' + fmt((FR * p.d) / 2000) + ' = ' + m(fmt((FR * p.d) / 1000) + ' Nm'))}`,
+        `${eq(m('M_R') + ' = ' + fmt(FR) + ' · ' + fmt(p.d / 2000, 3) + ' = ' + m(fmt((FR * p.d) / 2000) + ' N·m'))} je Fläche`,
+        `${eq(m('M') + ' = 2 · ' + fmt((FR * p.d) / 2000) + ' = ' + m(fmt((FR * p.d) / 1000) + ' N·m'))}`,
         'Die zwei Fehler heben sich hier auf, weil d = 2 · r. Bei einer Kupplung mit nur einer Reibfläche wäre das Resultat doppelt zu gross.',
       ];
     },
@@ -575,7 +575,7 @@ export const AUFGABEN: Task[] = [
         { k: 'a) F_B', unit: 'kN', v: FB },
         { k: 'b) F_RA', unit: 'N', v: p.mu * FA * 1000 },
         { k: 'b) F_RB', unit: 'N', v: p.mu * FB * 1000 },
-        { k: 'c) M_R', unit: 'Nm', v: (p.mu * (FA * 1000 * p.dA + FB * 1000 * p.dB)) / 2000 },
+        { k: 'c) M_R', unit: 'N·m', v: (p.mu * (FA * 1000 * p.dA + FB * 1000 * p.dB)) / 2000 },
       ];
     },
     fehler: (p) => {
@@ -596,7 +596,7 @@ export const AUFGABEN: Task[] = [
       return [
         `a) ${eq(f('F_B') + ' = (' + fmt(p.F1) + ' · ' + p.a + ' + ' + fmt(p.F2) + ' · ' + (p.a + p.b) + ') : ' + p.l + ' = ' + f(fmt(FB, 2) + ' kN'))}, ${eq(f('F_A') + ' = ' + fmt(p.F1 + p.F2) + ' − ' + fmt(FB, 2) + ' = ' + f(fmt(FA, 2) + ' kN'))}`,
         `b) ${eq(f('F_RA') + ' = ' + fmt(p.mu) + ' · ' + fmt(FA * 1000) + ' = ' + fmt(RA) + ' N')}, ${eq(f('F_RB') + ' = ' + fmt(p.mu) + ' · ' + fmt(FB * 1000) + ' = ' + fmt(RBf) + ' N')}`,
-        `c) ${eq(m('M_R') + ' = ' + fmt(RA) + ' · ' + fmt(p.dA / 2000, 4) + ' + ' + fmt(RBf) + ' · ' + fmt(p.dB / 2000, 4) + ' = ' + m(fmt((RA * p.dA) / 2000 + (RBf * p.dB) / 2000) + ' Nm'))}`,
+        `c) ${eq(m('M_R') + ' = ' + fmt(RA) + ' · ' + fmt(p.dA / 2000, 4) + ' + ' + fmt(RBf) + ' · ' + fmt(p.dB / 2000, 4) + ' = ' + m(fmt((RA * p.dA) / 2000 + (RBf * p.dB) / 2000) + ' N·m'))}`,
         'Drei Themen in einer Aufgabe: Lagerkräfte, Reibung und Drehmoment.',
       ];
     },
@@ -669,7 +669,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Die Elektrodenrollen einer Rollennaht-Schweissmaschine (${l('ø' + p.d + ' mm')}) drücken mit ${f('F_N = ' + fmt(p.FN) + ' kN')} auf die Bleche. Wie gross sind a) die Rollreibungskraft F_R je Rolle bei f = ${fmt(p.f)} cm und b) das Antriebsmoment M an der unteren Elektrode? Nur die untere Rolle wird angetrieben. Die obere läuft über das Blech mit. Das Antriebsmoment muss darum die Rollreibung beider Rollen überwinden.`,
     asks: (p) => {
       const FR = (p.f * 10 * p.FN * 1000) / (p.d / 2);
-      return [{ k: 'a) F_R', unit: 'N', v: FR }, { k: 'b) M', unit: 'Nm', v: (2 * FR * p.d) / 2000 }];
+      return [{ k: 'a) F_R', unit: 'N', v: FR }, { k: 'b) M', unit: 'N·m', v: (2 * FR * p.d) / 2000 }];
     },
     fehler: (p) => {
       const FR = (p.f * 10 * p.FN * 1000) / (p.d / 2);
@@ -687,7 +687,7 @@ export const AUFGABEN: Task[] = [
       const FR = (p.f * 10 * p.FN * 1000) / (p.d / 2);
       return [
         `a) ${eq(f('F_R') + ' = ' + fmt(p.f * 10) + ' mm · ' + fmt(p.FN * 1000) + ' N : ' + p.d / 2 + ' mm = ' + f(fmt(FR) + ' N'))}`,
-        `b) ${eq(m('M') + ' = 2 · ' + fmt(FR) + ' N · ' + fmt(p.d / 2000, 3) + ' m = ' + m(fmt((2 * FR * p.d) / 2000) + ' Nm'))}`,
+        `b) ${eq(m('M') + ' = 2 · ' + fmt(FR) + ' N · ' + fmt(p.d / 2000, 3) + ' m = ' + m(fmt((2 * FR * p.d) / 2000) + ' N·m'))}`,
         'Die obere Rolle hat keinen eigenen Antrieb. Ihre Rollreibung muss über das Blech von der unteren Rolle überwunden werden.',
       ];
     },

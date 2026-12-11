@@ -17,7 +17,7 @@ export function schluessel(p: { F?: number; l: number; M?: number }, gesucht: 'M
   massH(s, cx, x, cy - 58, `l = ${p.l} mm`, cy - 26, cy - 12);
   (s.lastElementChild as SVGElement).setAttribute('font-size', '17');
   moment(s, cx, cy, 38, true);
-  txt(s, cx - 46, cy - 34, gesucht === 'M' ? 'M = ?' : `M = ${p.M} Nm`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
+  txt(s, cx - 46, cy - 34, gesucht === 'M' ? 'M = ?' : `M = ${p.M} N·m`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
   return s;
 }
 
@@ -209,7 +209,7 @@ export function riemenscheibe(p: { d: number; F?: number; M?: number }) {
   txt(s, cx + 8, cy - r / 2, 'r', { fill: C.L, 'font-weight': 600 });
   massH(s, cx - r, cx + r, cy + r + 30, `d = ${p.d} mm`, cy, cy);
   moment(s, cx, cy, 40, true);
-  txt(s, cx + 52, cy + 30, p.M === undefined ? 'M = ?' : `M = ${fmt(p.M)} Nm`, { fill: C.M, 'font-weight': 600 });
+  txt(s, cx + 52, cy + 30, p.M === undefined ? 'M = ?' : `M = ${fmt(p.M)} N·m`, { fill: C.M, 'font-weight': 600 });
   return s;
 }
 
@@ -225,7 +225,7 @@ export function knebel(p: { L: number; M?: number; F?: number }) {
   massH(s, cx - h, cx + h, 32, `L = ${p.L} mm`, cy - 12);
   massH(s, cx, cx + h, 222, 'L : 2', cy + 12);
   moment(s, cx, cy, 44, false);
-  txt(s, cx - 60, cy + 54, p.M === undefined ? 'M = ?' : `M = ${fmt(p.M)} Nm`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'end' });
+  txt(s, cx - 60, cy + 54, p.M === undefined ? 'M = ?' : `M = ${fmt(p.M)} N·m`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'end' });
   return s;
 }
 
@@ -267,8 +267,8 @@ export function radtrieb(p: { r1: number; r2: number; M1?: number; M2?: number; 
   txt(s, x2 + 8, cy - R2 / 2, `r₂ = ${p.r2}`, { fill: C.L, 'font-weight': 600, 'font-size': 14 });
   moment(s, x1, cy, Math.max(16, Math.min(26, R1 - 12)), true);
   moment(s, x2, cy, 34, false);
-  txt(s, x1 - 10, cy + R1 + 56, p.M1 === undefined ? 'M₁ = ?' : `M₁ = ${fmt(p.M1)} Nm`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle' });
-  txt(s, x2, cy + R2 + 26, p.M2 === undefined ? 'M₂ = ?' : `M₂ = ${fmt(p.M2)} Nm`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, x1 - 10, cy + R1 + 56, p.M1 === undefined ? 'M₁ = ?' : `M₁ = ${fmt(p.M1)} N·m`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, x2, cy + R2 + 26, p.M2 === undefined ? 'M₂ = ?' : `M₂ = ${fmt(p.M2)} N·m`, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle' });
   txt(s, 20, 22, 'Motor treibt Rad 1', { 'font-size': 13, fill: C.GRAU });
   return s;
 }

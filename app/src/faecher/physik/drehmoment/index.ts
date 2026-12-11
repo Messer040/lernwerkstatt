@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { RB } from './rb';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 35 (Drehmoment und Hebel) und S. 33 (Vorzeichen der Momente).
 export const drehmoment: Kapitel = {
@@ -10,9 +11,10 @@ export const drehmoment: Kapitel = {
   kurz: 'Kraft mal Hebelarm, Gleichgewicht am Hebel',
   formeln: [
     { name: 'Drehmoment', f: eq(m('M') + ' = ' + f('F') + ' · ' + l('l')), g: 'M in N·m, F in N, l = wirksame Hebellänge in m: rechtwinkliger Abstand zwischen Drehpunkt und Wirkungslinie. Bei Scheiben ist l der Radius r' },
-    { name: 'Hebelgesetz', f: eq('Σ' + m('M_l') + ' = Σ' + m('M_r')), g: 'ΣM_l = Summe aller linksdrehenden, ΣM_r = Summe aller rechtsdrehenden Drehmomente' },
+    { name: 'Hebelgesetz', f: eq('Σ' + m('M_l') + ' = Σ' + m('M_r')), g: 'ΣM_l = Summe aller linksdrehenden, ΣM_r = Summe aller rechtsdrehenden Drehmomente (Rechenbuch). An der Tafel: ΣM↺ = ΣM↻, gleiche Bedeutung' },
     { name: 'Hebelgesetz bei nur zwei Kräften', f: eq(f('F_1') + ' · ' + l('l_1') + ' = ' + f('F_2') + ' · ' + l('l_2')), g: 'l immer vom Drehpunkt aus messen' },
     { name: 'Gleichgewicht der Drehmomente', f: eq('ΣM(D) = 0') + ' &nbsp;·&nbsp; ' + eq(m('M_l') + ' − ' + m('M_r') + ' = 0'), g: 'D = Drehpunkt. Vorzeichen: linksdrehend +, rechtsdrehend −' },
+    { name: 'Hebelarten', f: 'einseitig · zweiseitig · Winkelhebel', g: 'Einseitig: beide Kräfte auf der gleichen Seite des Drehpunkts (Nussknacker, Schubkarre). Zweiseitig: Drehpunkt zwischen den Kräften (Zange, Wippe). Winkelhebel: Arme bilden einen Winkel' },
     { name: 'Schräge Kraft', f: eq(l('l') + ' = L · sin α'), g: 'l = senkrechter Abstand zur Wirkungslinie' },
     { name: 'Schräge Kraft (Tafel)', f: eq(m('M') + ' = ' + f('F') + ' · r · sin α = ' + f('F_y') + ' · r = ' + f('F') + " · r'"), g: "r = Abstand Drehpunkt–Angriffspunkt, F_y = F · sin α, r' = r · sin α (wirksamer Hebelarm)" },
   ],
@@ -23,5 +25,5 @@ export const drehmoment: Kapitel = {
     { id: 'kombi', title: 'Kombiniert', ziel: 'Du verbindest Hebelgesetz mit Druck, Fläche oder Gewicht.', hilfreich: ['einseitig'] },
   ],
   erkl: ERKL['dreh'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...RB],
 };

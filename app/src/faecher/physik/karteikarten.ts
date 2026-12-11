@@ -72,8 +72,8 @@ export const BEGRIFFE_PHYSIK: Record<string, Begriff[]> = {
   ],
   dreh: [
     q('Welche Grösse beschreibt die Drehwirkung einer Kraft um einen Drehpunkt?', 'Drehmoment M',
-      'M = F · r. Einheit Nm. Grössere Kraft oder längerer Hebelarm geben ein grösseres Moment.',
-      { bsp: '150 N am Schlüssel mit r = 0,3 m → M = 45 Nm.', falle: 'r in Metern einsetzen, sonst kommt Nmm heraus (1 Nm = 1000 Nmm).', bild: () => schluessel({ F: 150, l: 300 }, 'M') }),
+      'M = F · r. Einheit N·m. Grössere Kraft oder längerer Hebelarm geben ein grösseres Moment.',
+      { bsp: '150 N am Schlüssel mit r = 0,3 m → M = 45 N·m.', falle: 'r in Metern einsetzen, sonst kommt N·mm heraus (1 N·m = 1000 N·mm).', bild: () => schluessel({ F: 150, l: 300 }, 'M') }),
     q('Welcher Abstand zählt für das Moment: vom Drehpunkt senkrecht bis wohin?', 'Hebelarm',
       'Der senkrechte Abstand vom Drehpunkt zur Wirkungslinie der Kraft, nicht zum Angriffspunkt.',
       { merk: 'Immer senkrecht zur Kraft messen.' }),
@@ -151,8 +151,8 @@ export const BEGRIFFE_PHYSIK: Record<string, Begriff[]> = {
   ],
   umfang: [
     q('Wie heisst die Kraft, die am Umfang eines Rads oder einer Scheibe angreift?', 'Umfangskraft F_u',
-      'F_u = M : r = 2 · M : d. Mit d in mm und M in Nm: F_u = 2000 · M : d.',
-      { falle: 'Durch den Radius teilen, nicht durch den Durchmesser.', bild: () => paar({ d1: 80, d2: 200 }, { M1: 'M_1 = 40 Nm', M2: 'M_2 = ?', Fu: 'F_u = ?' }) }),
+      'F_u = M : r = 2 · M : d. Mit d in mm und M in N·m: F_u = 2000 · M : d.',
+      { falle: 'Durch den Radius teilen, nicht durch den Durchmesser.', bild: () => paar({ d1: 80, d2: 200 }, { M1: 'M_1 = 40 N·m', M2: 'M_2 = ?', Fu: 'F_u = ?' }) }),
     q('Auf welchem Kreis berühren sich zwei Zahnräder und übertragen die Umfangskraft?', 'Teilkreis',
       'Sein Durchmesser ist d = m · z. Mit diesem d rechnet man die Umfangskraft.',
       { falle: 'Nicht den Kopfkreis d_a nehmen.' }),

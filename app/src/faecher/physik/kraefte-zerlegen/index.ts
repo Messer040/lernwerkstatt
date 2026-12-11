@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { RB } from './rb';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 32–33 (Kräfte, Kraftkomponenten im X-Y-Koordinatensystem).
 import { ERKL_ZERLEGEN } from './erklaerung';
@@ -29,5 +30,5 @@ export const kraefteZerlegen: Kapitel = {
     { id: 'ungleich', title: 'Ungleiche Seile und räumlich', ziel: 'Du zerlegst mit dem Sinussatz und in drei Dimensionen.', hilfreich: ['streben', 'symmetrisch'] },
   ],
   erkl: ERKL['zerlegen'],
-  aufgaben: mitSchritten(AUFGABEN, ERKL_ZERLEGEN),
+  aufgaben: mitSchritten([...AUFGABEN, ...RB], ERKL_ZERLEGEN),
 };

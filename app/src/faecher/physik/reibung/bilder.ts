@@ -149,7 +149,7 @@ export function rutschkupplung(p: { FN: number; d: number; mu: number }, o: { FN
 }
 
 /** Laufrad auf einer Schiene. */
-export function laufrad(p: { d: number; FN: number; f: number }, o: { FN?: string; FR?: string } = {}) {
+export function laufrad(p: { d: number; FN: number; f: number }, o: { FN?: string; FR?: string; fLab?: string } = {}) {
   const s = blatt(290, 'Laufrad auf Schiene'), cx = 320, cy = 130, r = 90;
   schiene(s, 140, 500, cy + r);
   boden(s, 140, cy + r + 12, 360, 10);
@@ -160,7 +160,7 @@ export function laufrad(p: { d: number; FN: number; f: number }, o: { FN?: strin
   kraft(s, cx + 20, cy + r - 4, cx + 90, cy + r - 4);
   kt(s, cx + 96, cy + r - 8, o.FR ?? 'F_R = ?', { 'font-size': 18 });
   massV(s, cy, cy + r, cx - r - 30, `r = ${p.d / 2}`, cx);
-  txt(s, 30, 30, `f = ${fmt(p.f)} mm`, { 'font-size': 18 });
+  txt(s, 30, 30, o.fLab ?? `f = ${fmt(p.f)} mm`, { 'font-size': 18 });
   return s;
 }
 

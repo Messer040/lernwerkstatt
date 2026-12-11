@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { RB } from './rb';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 34 (Kräftearten).
 export const beschleunigungGewichtskraft: Kapitel = {
@@ -25,5 +26,5 @@ export const beschleunigungGewichtskraft: Kapitel = {
     { id: 'kombi', title: 'Gewichtskraft und Beschleunigung zusammen', ziel: 'Du setzt F_G und F_a zusammen: Seilkraft beim Aufzug und Haltekraft der Ladung beim Bremsen.', hilfreich: ['kraftgesetz', 'gewicht'] },
   ],
   erkl: ERKL['beschleunigung'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...RB],
 };

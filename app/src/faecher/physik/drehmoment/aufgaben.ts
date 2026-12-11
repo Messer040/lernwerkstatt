@@ -15,7 +15,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ F: rng(80, 250, 10), l: rng(150, 400, 25) }),
     draw: (p) => B.schluessel(p, 'M'),
     text: (p) => `Ein Monteur zieht eine Schraube an. Er drückt mit ${f('F = ' + p.F + ' N')} senkrecht auf den Schlüssel. Der Hebelarm ist ${l('l = ' + p.l + ' mm')}. Wie gross ist das Drehmoment M?`,
-    asks: (p) => [{ k: 'M', unit: 'Nm', v: (p.F * p.l) / 1000 }],
+    asks: (p) => [{ k: 'M', unit: 'N·m', v: (p.F * p.l) / 1000 }],
     fehler: (p) => [
       { ask: 0, v: p.F / (p.l / 1000), msg: 'Drehmoment heisst Kraft <b>mal</b> Hebelarm, nicht geteilt.' },
     ],
@@ -28,7 +28,7 @@ export const AUFGABEN: Task[] = [
       `Formel: ${eq(m('M') + ' = ' + f('F') + ' · ' + l('l'))}`,
       `Hebelarm in Meter: ${l(p.l + ' mm = ' + fmt(p.l / 1000, 3) + ' m')}`,
       `Einsetzen: ${eq(m('M') + ' = ' + f(p.F + ' N') + ' · ' + l(fmt(p.l / 1000, 3) + ' m'))}`,
-      `Resultat: ${eq(m('M = ' + fmt((p.F * p.l) / 1000) + ' Nm'))}`,
+      `Resultat: ${eq(m('M = ' + fmt((p.F * p.l) / 1000) + ' N·m'))}`,
       'Vorstellung: Doppelter Hebelarm ergibt doppeltes Drehmoment bei gleicher Kraft.',
     ],
   }),
@@ -38,17 +38,17 @@ export const AUFGABEN: Task[] = [
     title: 'Schraubenschlüssel: Kraft berechnen',
     gen: () => ({ M: rng(20, 120, 10), l: rng(200, 400, 25) }),
     draw: (p) => B.schluessel(p, 'F'),
-    text: (p) => `Eine Schraube soll mit ${m('M = ' + p.M + ' Nm')} angezogen werden. Der Schlüssel hat den Hebelarm ${l('l = ' + p.l + ' mm')}. Welche Kraft F ist nötig?`,
+    text: (p) => `Eine Schraube soll mit ${m('M = ' + p.M + ' N·m')} angezogen werden. Der Schlüssel hat den Hebelarm ${l('l = ' + p.l + ' mm')}. Welche Kraft F ist nötig?`,
     asks: (p) => [{ k: 'F', unit: 'N', v: (p.M * 1000) / p.l }],
     fehler: (p) => [{ ask: 0, v: (p.M * p.l) / 1000, msg: 'Du hast M mal l gerechnet. Für die Kraft musst du M <b>durch</b> l teilen.' }],
     tipps: (p) => [
       'Stelle M = F · l nach F um.',
       'F = M : l. Der Hebelarm muss in Meter stehen.',
-      `F = ${p.M} Nm : ${fmt(p.l / 1000, 3)} m`,
+      `F = ${p.M} N·m : ${fmt(p.l / 1000, 3)} m`,
     ],
     loesung: (p) => [
       `Formel umstellen: ${eq(f('F') + ' = ' + m('M') + ' : ' + l('l'))}`,
-      `Einsetzen: ${eq(f('F') + ' = ' + m(p.M + ' Nm') + ' : ' + l(fmt(p.l / 1000, 3) + ' m'))}`,
+      `Einsetzen: ${eq(f('F') + ' = ' + m(p.M + ' N·m') + ' : ' + l(fmt(p.l / 1000, 3) + ' m'))}`,
       `Resultat: ${eq(f('F = ' + fmt((p.M * 1000) / p.l) + ' N'))}`,
       'Vorstellung: Ein längerer Schlüssel braucht weniger Kraft für dasselbe Drehmoment.',
     ],
@@ -129,10 +129,10 @@ export const AUFGABEN: Task[] = [
       return [
         `Hebelgesetz: ${eq('Σ ' + m('M links') + ' = Σ ' + m('M rechts'))}`,
         `Ausgeschrieben: ${eq(f('F₁') + ' · ' + l('l₁') + ' = ' + f('F₂') + ' · ' + l('l₂') + ' + ' + f('F₃') + ' · ' + l('l₃'))}`,
-        `Linksdrehend: ${eq(m('M₁') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 1000, 2) + ' m = ' + m(fmt(ML) + ' Nm'))}`,
-        `Rechtsdrehend von F₂: ${eq(m('M₂') + ' = ' + p.F2 + ' N · ' + fmt(p.l2 / 1000, 2) + ' m = ' + m(fmt(M2) + ' Nm'))}`,
-        `Für F₃ bleibt: ${eq(m('M₃') + ' = ' + fmt(ML) + ' Nm − ' + fmt(M2) + ' Nm = ' + m(fmt(ML - M2) + ' Nm'))}`,
-        `Resultat: ${eq(f('F₃') + ' = ' + m(fmt(ML - M2) + ' Nm') + ' : ' + l(fmt(p.l3 / 1000, 2) + ' m') + ' = ' + f(fmt(F3) + ' N'))}`,
+        `Linksdrehend: ${eq(m('M₁') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 1000, 2) + ' m = ' + m(fmt(ML) + ' N·m'))}`,
+        `Rechtsdrehend von F₂: ${eq(m('M₂') + ' = ' + p.F2 + ' N · ' + fmt(p.l2 / 1000, 2) + ' m = ' + m(fmt(M2) + ' N·m'))}`,
+        `Für F₃ bleibt: ${eq(m('M₃') + ' = ' + fmt(ML) + ' N·m − ' + fmt(M2) + ' N·m = ' + m(fmt(ML - M2) + ' N·m'))}`,
+        `Resultat: ${eq(f('F₃') + ' = ' + m(fmt(ML - M2) + ' N·m') + ' : ' + l(fmt(p.l3 / 1000, 2) + ' m') + ' = ' + f(fmt(F3) + ' N'))}`,
       ];
     },
   }),
@@ -235,7 +235,7 @@ export const AUFGABEN: Task[] = [
       const le = p.L * Math.sin(rad(p.al));
       return [
         { k: 'a) l', unit: 'mm', v: le },
-        { k: 'b) M', unit: 'Nm', v: (p.F * le) / 1000 },
+        { k: 'b) M', unit: 'N·m', v: (p.F * le) / 1000 },
       ];
     },
     fehler: (p) => [
@@ -254,8 +254,8 @@ export const AUFGABEN: Task[] = [
         'Der Hebelarm steht immer senkrecht auf der Wirkungslinie. Im Bild ist er blau gestrichelt.',
         `Rechtwinkliges Dreieck: ${eq(l('l') + ' = L · sin α = ' + p.L + ' mm · sin ' + p.al + '° = ' + l(fmt(le) + ' mm'))}`,
         `Drehmoment: ${eq(m('M') + ' = ' + f('F') + ' · ' + l('l') + ' = ' + f(p.F + ' N') + ' · ' + l(fmt(le / 1000, 3) + ' m'))}`,
-        `Resultat: ${eq(m('M = ' + fmt((p.F * le) / 1000) + ' Nm'))}`,
-        `Vergleich: Senkrecht (α = 90°) wäre M = ${fmt((p.F * p.L) / 1000)} Nm. Schräg ziehen verschenkt Drehmoment.`,
+        `Resultat: ${eq(m('M = ' + fmt((p.F * le) / 1000) + ' N·m'))}`,
+        `Vergleich: Senkrecht (α = 90°) wäre M = ${fmt((p.F * p.L) / 1000)} N·m. Schräg ziehen verschenkt Drehmoment.`,
       ];
     },
     // Zwei Wege wie an der Tafel (Lehrer, 02.12.2026). Lehrer schreibt r statt L und r' statt l.
@@ -265,9 +265,9 @@ export const AUFGABEN: Task[] = [
         schritte: [
           { cap: `Die Kraft F = ${p.F} N greift schräg am Schlüssel an, α = ${p.al}° zum Schlüssel. Nur was senkrecht zum Schlüssel wirkt, dreht.`, bild: () => B.schraegZerlegt(p, false) },
           { cap: `Weg 1 (Tafel): F zerlegen. F_x zeigt entlang dem Schlüssel zum Drehpunkt und dreht nicht. F_y = F · sin α = ${fmt(Fy)} N dreht.`, bild: () => B.schraegZerlegt(p, true) },
-          { cap: `M = F_y · r = F · sin α · r = ${fmt(Fy)} N · ${fmt(p.L / 1000, 3)} m = ${fmt(M)} Nm.`, bild: () => B.schraegZerlegt(p, true) },
+          { cap: `M = F_y · r = F · sin α · r = ${fmt(Fy)} N · ${fmt(p.L / 1000, 3)} m = ${fmt(M)} N·m.`, bild: () => B.schraegZerlegt(p, true) },
           { cap: `Weg 2 (Tafel): wirksamer Hebelarm r' (im Bild l, und r heisst hier L). Er steht senkrecht auf der Wirkungslinie: r' = r · sin α = ${fmt(le)} mm.`, bild: () => B.schraeg(p, true) },
-          { cap: `M = F · r' = F · r · sin α = ${fmt(M)} Nm. Beide Wege geben dasselbe.`, bild: () => B.schraeg(p, true) },
+          { cap: `M = F · r' = F · r · sin α = ${fmt(M)} N·m. Beide Wege geben dasselbe.`, bild: () => B.schraeg(p, true) },
         ],
         alltag: 'Eine Tür lässt sich am leichtesten öffnen, wenn du senkrecht zur Tür drückst. Schräg drücken braucht mehr Kraft.',
         falle: 'Mit der ganzen Länge r rechnen. Bei schräger Kraft zählt nur F_y oder der wirksame Hebelarm r\'.',
@@ -283,23 +283,23 @@ export const AUFGABEN: Task[] = [
     title: 'Fehler finden: Lenas Drehmoment',
     gen: () => ({ F: rng(100, 200, 10), l: pick([250, 300, 400]) }),
     draw: (p) => B.schluessel(p, 'M'),
-    text: (p) => `Lena rechnet das Drehmoment am Schlüssel aus: «M = ${p.F} N · ${p.l} mm = ${fmt(p.F * p.l)} Nm». Was ist falsch?`,
+    text: (p) => `Lena rechnet das Drehmoment am Schlüssel aus: «M = ${p.F} N · ${p.l} mm = ${fmt(p.F * p.l)} N·m». Was ist falsch?`,
     asks: (p) => [{
       kind: 'choice', k: 'Fehler',
       opts: [
-        `Sie hat mm nicht in m umgerechnet. Richtig ist M = ${fmt((p.F * p.l) / 1000)} Nm.`,
+        `Sie hat mm nicht in m umgerechnet. Richtig ist M = ${fmt((p.F * p.l) / 1000)} N·m.`,
         'Sie hätte F durch l teilen müssen.',
         'Sie hätte den doppelten Hebelarm nehmen müssen.',
         'Nichts, die Rechnung stimmt.',
       ],
       a: 0,
-      why: [undefined, 'M = F · l bleibt richtig. Das Problem ist die Einheit.', 'Der Hebelarm geht vom Drehpunkt bis zur Kraft. Er wird nicht verdoppelt.', `Ein Monteur schafft mit der Hand etwa 20 bis 100 Nm. ${fmt(p.F * p.l)} Nm ist viel zu gross.`],
+      why: [undefined, 'M = F · l bleibt richtig. Das Problem ist die Einheit.', 'Der Hebelarm geht vom Drehpunkt bis zur Kraft. Er wird nicht verdoppelt.', `Ein Monteur schafft mit der Hand etwa 20 bis 100 N·m. ${fmt(p.F * p.l)} N·m ist viel zu gross.`],
     }],
-    tipps: () => ['Schau auf die Einheiten in Lenas Rechnung.', 'N · mm ergibt Nmm, nicht Nm.', '1 Nm = 1000 Nmm'],
+    tipps: () => ['Schau auf die Einheiten in Lenas Rechnung.', 'N · mm ergibt N·mm, nicht N·m.', '1 N·m = 1000 N·mm'],
     loesung: (p) => [
-      `N · mm ergibt ${m('Nmm')}. Lena hat ${fmt(p.F * p.l)} Nmm gerechnet, aber Nm hingeschrieben.`,
-      `Umrechnen: ${eq(m(fmt(p.F * p.l) + ' Nmm = ' + fmt((p.F * p.l) / 1000) + ' Nm'))}`,
-      'Kontrolle mit Gefühl: Ein Monteur schafft von Hand etwa 20 bis 100 Nm.',
+      `N · mm ergibt ${m('N·mm')}. Lena hat ${fmt(p.F * p.l)} N·mm gerechnet, aber N·m hingeschrieben.`,
+      `Umrechnen: ${eq(m(fmt(p.F * p.l) + ' N·mm = ' + fmt((p.F * p.l) / 1000) + ' N·m'))}`,
+      'Kontrolle mit Gefühl: Ein Monteur schafft von Hand etwa 20 bis 100 N·m.',
     ],
   }),
 
@@ -308,7 +308,7 @@ export const AUFGABEN: Task[] = [
     title: 'Schätzen: Radmutter anziehen',
     gen: () => ({ M: pick([100, 110, 120, 130]), l: pick([400, 500]) }),
     draw: (p) => B.schluessel(p, 'F'),
-    text: (p) => `Du ziehst eine Radmutter am Auto mit ${m('M = ' + p.M + ' Nm')} an. Dein Schlüssel ist ${l('l = ' + p.l + ' mm')} lang. Ohne Taschenrechner: Welche Handkraft brauchst du ungefähr?`,
+    text: (p) => `Du ziehst eine Radmutter am Auto mit ${m('M = ' + p.M + ' N·m')} an. Dein Schlüssel ist ${l('l = ' + p.l + ' mm')} lang. Ohne Taschenrechner: Welche Handkraft brauchst du ungefähr?`,
     asks: (p) => {
       const F = (p.M * 1000) / p.l;
       return [{
@@ -320,7 +320,7 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => ['F = M : l', 'Rechne l in Meter: 500 mm = 0,5 m.', 'Durch 0,5 teilen heisst mal 2 rechnen.'],
     loesung: (p) => [
-      `${eq(f('F') + ' = ' + m(p.M + ' Nm') + ' : ' + l(fmt(p.l / 1000, 1) + ' m') + ' = ' + f(fmt((p.M * 1000) / p.l, 0) + ' N'))}`,
+      `${eq(f('F') + ' = ' + m(p.M + ' N·m') + ' : ' + l(fmt(p.l / 1000, 1) + ' m') + ' = ' + f(fmt((p.M * 1000) / p.l, 0) + ' N'))}`,
       'Das entspricht etwa dem Gewicht von 20 bis 30 kg. Das schafft man gut von Hand.',
     ],
   }),
@@ -371,16 +371,16 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ d: rng(160, 400, 20), F: rng(200, 900, 50) }),
     draw: (p) => B.riemenscheibe({ d: p.d, F: p.F }),
     text: (p) => `Ein Riemen zieht mit ${f('F = ' + p.F + ' N')} an einer Riemenscheibe mit ${l('d = ' + p.d + ' mm')}. Wie gross ist das Drehmoment an der Welle?`,
-    asks: (p) => [{ k: 'M', unit: 'Nm', v: (p.F * p.d) / 2000 }],
+    asks: (p) => [{ k: 'M', unit: 'N·m', v: (p.F * p.d) / 2000 }],
     fehler: (p) => [
       { ask: 0, v: (p.F * p.d) / 1000, msg: 'Der Hebelarm ist der Radius r = d : 2, nicht der Durchmesser.' },
-      { ask: 0, v: (p.F * p.d) / 2, msg: 'Das ist das Moment in Nmm. Rechne r in m um (oder teile durch 1000).' },
+      { ask: 0, v: (p.F * p.d) / 2, msg: 'Das ist das Moment in N·mm. Rechne r in m um (oder teile durch 1000).' },
     ],
     tipps: (p) => ['Der Riemen zieht tangential am Rand der Scheibe.', `Hebelarm = Radius: r = ${p.d} : 2 = ${p.d / 2} mm = ${fmt(p.d / 2000, 3)} m`, 'M = F · r'],
     loesung: (p) => [
       `Formel: ${eq(m('M') + ' = ' + f('F') + ' · ' + l('r'))}`,
       `Hebelarm: ${l('r = d : 2 = ' + p.d / 2 + ' mm = ' + fmt(p.d / 2000, 3) + ' m')}`,
-      `Einsetzen: ${eq(m('M') + ' = ' + f(p.F + ' N') + ' · ' + l(fmt(p.d / 2000, 3) + ' m') + ' = ' + m(fmt((p.F * p.d) / 2000) + ' Nm'))}`,
+      `Einsetzen: ${eq(m('M') + ' = ' + f(p.F + ' N') + ' · ' + l(fmt(p.d / 2000, 3) + ' m') + ' = ' + m(fmt((p.F * p.d) / 2000) + ' N·m'))}`,
     ],
   }),
 
@@ -389,7 +389,7 @@ export const AUFGABEN: Task[] = [
     title: 'Knebel: Kraft pro Hand',
     gen: () => ({ L: rng(200, 500, 50), M: rng(15, 60, 5) }),
     draw: (p) => B.knebel({ L: p.L, M: p.M }),
-    text: (p) => `Mit einem Knebel (Windeisen, ${l('L = ' + p.L + ' mm')} lang) schneidest du ein Gewinde. Dafür brauchst du ${m('M = ' + p.M + ' Nm')}. Beide Hände drücken gleich stark und entgegengesetzt an den Enden. Wie gross ist die Kraft F pro Hand?`,
+    text: (p) => `Mit einem Knebel (Windeisen, ${l('L = ' + p.L + ' mm')} lang) schneidest du ein Gewinde. Dafür brauchst du ${m('M = ' + p.M + ' N·m')}. Beide Hände drücken gleich stark und entgegengesetzt an den Enden. Wie gross ist die Kraft F pro Hand?`,
     asks: (p) => [{ k: 'F', unit: 'N', v: (p.M * 1000) / p.L }],
     fehler: (p) => [
       { ask: 0, v: (p.M * 2000) / p.L, msg: 'Das wäre die Kraft einer Hand allein. Hier drücken zwei Hände, jede mit Hebelarm L : 2.' },
@@ -399,7 +399,7 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => [
       `Formel: ${eq(m('M') + ' = 2 · ' + f('F') + ' · ' + l('L : 2') + ' = ' + f('F') + ' · ' + l('L'))}`,
       `Umstellen: ${eq(f('F') + ' = ' + m('M') + ' : ' + l('L'))}`,
-      `Einsetzen: ${eq(f('F') + ' = ' + m(p.M + ' Nm') + ' : ' + l(fmt(p.L / 1000, 3) + ' m') + ' = ' + f(fmt((p.M * 1000) / p.L) + ' N'))}`,
+      `Einsetzen: ${eq(f('F') + ' = ' + m(p.M + ' N·m') + ' : ' + l(fmt(p.L / 1000, 3) + ' m') + ' = ' + f(fmt((p.M * 1000) / p.L) + ' N'))}`,
       'Zwei Hände an einem Knebel nennt man Kräftepaar. Die Welle wird dabei nicht seitlich belastet.',
     ],
   }),
@@ -410,12 +410,12 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ l: rng(400, 1000, 50), F: rng(30, 150, 5) }),
     draw: (p) => B.zaum({ l: p.l, F: p.F }),
     text: (p) => `Mit einem Bremszaum (Pronyscher Zaum) misst du das Drehmoment eines Motors. Die Bremsbacken klemmen auf der Welle. Der Hebel drückt im Abstand ${l('l = ' + p.l + ' mm')} von der Wellenmitte auf eine Waage. Sie zeigt ${f('F = ' + p.F + ' N')}. Wie gross ist das Motormoment?`,
-    asks: (p) => [{ k: 'M', unit: 'Nm', v: (p.F * p.l) / 1000 }],
-    fehler: (p) => [{ ask: 0, v: p.F * p.l, msg: 'Das ist das Moment in Nmm. In Nm musst du l in Meter umrechnen.' }],
+    asks: (p) => [{ k: 'M', unit: 'N·m', v: (p.F * p.l) / 1000 }],
+    fehler: (p) => [{ ask: 0, v: p.F * p.l, msg: 'Das ist das Moment in N·mm. In N·m musst du l in Meter umrechnen.' }],
     tipps: () => ['Die Welle will den Zaum mitdrehen. Die Waage hält ihn fest.', 'Im Gleichgewicht: Motormoment = Moment der Waagenkraft.', 'M = F · l, l in m'],
     loesung: (p) => [
       `Gleichgewicht am Zaum: ${eq(m('M_Motor') + ' = ' + f('F') + ' · ' + l('l'))}`,
-      `Einsetzen: ${eq(m('M') + ' = ' + f(p.F + ' N') + ' · ' + l(fmt(p.l / 1000, 3) + ' m') + ' = ' + m(fmt((p.F * p.l) / 1000) + ' Nm'))}`,
+      `Einsetzen: ${eq(m('M') + ' = ' + f(p.F + ' N') + ' · ' + l(fmt(p.l / 1000, 3) + ' m') + ' = ' + m(fmt((p.F * p.l) / 1000) + ' N·m'))}`,
       'Die Bremse macht aus der Motorleistung Wärme. Darum kühlt man die Backen.',
     ],
   }),
@@ -428,10 +428,10 @@ export const AUFGABEN: Task[] = [
       return { r1, r2, M1: rng(10, 60, 2) };
     },
     draw: (p) => B.radtrieb({ r1: p.r1, r2: p.r2, M1: p.M1 }),
-    text: (p) => `Ein Motor treibt das kleine Zahnrad mit ${m('M₁ = ' + p.M1 + ' Nm')} an (${l('r₁ = ' + p.r1 + ' mm')}). Es greift in ein grosses Rad mit ${l('r₂ = ' + p.r2 + ' mm')}. a) Wie gross ist die Zahnkraft F? b) Wie gross ist das Moment M₂ am grossen Rad?`,
+    text: (p) => `Ein Motor treibt das kleine Zahnrad mit ${m('M₁ = ' + p.M1 + ' N·m')} an (${l('r₁ = ' + p.r1 + ' mm')}). Es greift in ein grosses Rad mit ${l('r₂ = ' + p.r2 + ' mm')}. a) Wie gross ist die Zahnkraft F? b) Wie gross ist das Moment M₂ am grossen Rad?`,
     asks: (p) => [
       { k: 'a) F', unit: 'N', v: (p.M1 * 1000) / p.r1 },
-      { k: 'b) M₂', unit: 'Nm', v: (p.M1 * p.r2) / p.r1 },
+      { k: 'b) M₂', unit: 'N·m', v: (p.M1 * p.r2) / p.r1 },
     ],
     fehler: (p) => [
       { ask: 1, v: p.M1, msg: 'Das Moment bleibt nicht gleich. Die Zahnkraft ist gleich, aber der Hebelarm r₂ ist grösser.' },
@@ -442,8 +442,8 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => {
       const F = (p.M1 * 1000) / p.r1;
       return [
-        `a) ${eq(f('F') + ' = ' + m('M₁') + ' : ' + l('r₁') + ' = ' + m(p.M1 + ' Nm') + ' : ' + l(fmt(p.r1 / 1000, 3) + ' m') + ' = ' + f(fmt(F) + ' N'))}`,
-        `b) ${eq(m('M₂') + ' = ' + f('F') + ' · ' + l('r₂') + ' = ' + f(fmt(F) + ' N') + ' · ' + l(fmt(p.r2 / 1000, 3) + ' m') + ' = ' + m(fmt((p.M1 * p.r2) / p.r1) + ' Nm'))}`,
+        `a) ${eq(f('F') + ' = ' + m('M₁') + ' : ' + l('r₁') + ' = ' + m(p.M1 + ' N·m') + ' : ' + l(fmt(p.r1 / 1000, 3) + ' m') + ' = ' + f(fmt(F) + ' N'))}`,
+        `b) ${eq(m('M₂') + ' = ' + f('F') + ' · ' + l('r₂') + ' = ' + f(fmt(F) + ' N') + ' · ' + l(fmt(p.r2 / 1000, 3) + ' m') + ' = ' + m(fmt((p.M1 * p.r2) / p.r1) + ' N·m'))}`,
         `Kontrolle: M₂ : M₁ = r₂ : r₁ = ${fmt(p.r2 / p.r1)}. Das grosse Rad dreht dafür langsamer.`,
       ];
     },
@@ -458,7 +458,7 @@ export const AUFGABEN: Task[] = [
     },
     draw: (p) => B.krag(p),
     text: (p) => `Ein Kragträger ist in der Wand eingespannt. Er trägt ${f('F₁ = ' + p.F1 + ' N')} im Abstand ${l('l₁ = ' + p.l1 + ' mm')} und ${f('F₂ = ' + p.F2 + ' N')} im Abstand ${l('l₂ = ' + p.l2 + ' mm')} von der Wand. Wie gross ist das Einspannmoment M_E an der Wand?`,
-    asks: (p) => [{ k: 'M_E', unit: 'Nm', v: (p.F1 * p.l1 + p.F2 * p.l2) / 1000 }],
+    asks: (p) => [{ k: 'M_E', unit: 'N·m', v: (p.F1 * p.l1 + p.F2 * p.l2) / 1000 }],
     fehler: (p) => [
       { ask: 0, v: ((p.F1 + p.F2) * p.l2) / 1000, msg: 'Jede Kraft hat ihren eigenen Hebelarm. F₁ wirkt nur mit l₁.' },
       { ask: 0, v: Math.abs(p.F1 * p.l1 - p.F2 * p.l2) / 1000, msg: 'Beide Kräfte drehen in die gleiche Richtung. Die Momente zählen zusammen, nicht abziehen.' },
@@ -467,7 +467,7 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => [
       `Formel: ${eq(m('M_E') + ' = ' + f('F₁') + ' · ' + l('l₁') + ' + ' + f('F₂') + ' · ' + l('l₂'))}`,
       `Einsetzen: ${eq(m('M_E') + ' = ' + f(p.F1 + ' N') + ' · ' + l(fmt(p.l1 / 1000, 2) + ' m') + ' + ' + f(p.F2 + ' N') + ' · ' + l(fmt(p.l2 / 1000, 2) + ' m'))}`,
-      `Resultat: ${eq(m('M_E = ' + fmt((p.F1 * p.l1 + p.F2 * p.l2) / 1000) + ' Nm'))}`,
+      `Resultat: ${eq(m('M_E = ' + fmt((p.F1 * p.l1 + p.F2 * p.l2) / 1000) + ' N·m'))}`,
       'Die Wand muss dieses Moment aufnehmen. Darum ist die Einspannstelle die am stärksten belastete Stelle.',
     ],
   }),

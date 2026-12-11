@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { RB } from './rb';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 38 (Reibung). Das Buch schreibt μ für Haft- und Gleitreibungszahl,
 // die App unterscheidet μ₀ (Haften) und μ (Gleiten), siehe VERBESSERUNGEN «Elias fragen».
@@ -27,5 +28,5 @@ export const reibung: Kapitel = {
     { id: 'rollen', title: 'Rollreibung und Wälzführungen', ziel: 'Du rechnest F_R = f · F_N : r und vergleichst Rollen mit Gleiten.', hilfreich: ['gleiten'] },
   ],
   erkl: ERKL['reibung'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...RB],
 };
