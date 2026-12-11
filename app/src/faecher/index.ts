@@ -102,6 +102,8 @@ import { WISSEN as WISSEN_WERKSTOFF } from './werkstoff/wissen';
 import { bezeichnung } from './werkstoff/bezeichnung';
 import { feC } from './werkstoff/fe-c';
 import { WISSEN as W_FC } from './werkstoff/fe-c/extra';
+import { neMetalle } from './werkstoff/ne-metalle';
+import { WISSEN as W_NM } from './werkstoff/ne-metalle/extra';
 import { WISSEN as W_BZ } from './werkstoff/bezeichnung/extra';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
@@ -147,10 +149,10 @@ export const FAECHER: Fach[] = [
   {
     id: 'werkstoff',
     title: 'Werkstofftechnik',
-    kurz: 'Stahl- und Gussbezeichnungen, Fe-C-Diagramm und Gefüge, Wärmebehandlung, Korrosion, Beanspruchung, Festigkeitslehre rechnen',
-    kapitel: [bezeichnung, feC, gluehenHaerten, vergueten, korrosion, beanspruchung, festigkeit],
+    kurz: 'Stahl- und Gussbezeichnungen, Fe-C-Diagramm und Gefüge, Wärmebehandlung, NE-Metalle und Sinterwerkstoffe, Korrosion, Beanspruchung, Festigkeitslehre rechnen',
+    kapitel: [bezeichnung, feC, gluehenHaerten, vergueten, neMetalle, korrosion, beanspruchung, festigkeit],
     geplant: ['Werkstoffprüfung, Härteprüfung'],
-    wissen: [...WISSEN_WERKSTOFF, ...W_BZ, ...W_FC],
+    wissen: [...WISSEN_WERKSTOFF, ...W_BZ, ...W_FC, ...W_NM],
   },
   {
     id: 'zeichnung',
