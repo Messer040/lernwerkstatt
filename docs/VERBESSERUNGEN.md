@@ -397,4 +397,4 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Druck: Formel für i im Tabellenbuch** (S, 11.12., Elias fragen): Im Textauszug von TB S. 39 fehlt die Formelzeile für das Übersetzungsverhältnis i (nur Legende und Beispiel «i = ?»). Die App schreibt i = F_1 : F_2 = A_1 : A_2 = s_2 : s_1 (dr14). Seite als Bild ansehen: Steht dort dieselbe Reihenfolge (oder i = F_2 : F_1)?
 - [ ] (M) Winkelfunktionen: RB S. 40 Nr. 4–7 und S. 41 Nr. 10, 12–17 haben noch kein Gegenstück.
 - [ ] (M) Werkzeug: Schnittbilder mit CadQuery aus einem 3D-Modell erzeugen (statt jede Linie von Hand).
-- [ ] (S) `physik/waerme`: Formel Wärmeleitung (TB S. 52) und λ-Werte (TB S. 124–125, fehlen) am Buch prüfen.
+- [x] 11.12.2026: `physik/waerme`: Wärmeleitung Φ = λ · A · Δt : s passt zur Legende TB S. 52 (Φ, λ, A, Δt, s); λ-Werte jetzt da (TB S. 124–125): wa26 nimmt λ = 0,04 … 0,06 wie Kork/Schaumgummi statt 0,08. α, c, q, r, k, H_i, Schwindmasse (TB S. 176) stimmen.

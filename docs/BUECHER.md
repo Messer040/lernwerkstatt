@@ -46,7 +46,7 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 | P20 | Abgleich Gewinde darstellen und bemassen | NA S. 82–84 | `zeichnung/gewinde` | – | offen |
 | P21 | Mathe: Grundrechnen, Brüche, Potenzen, Wurzeln, Zahlensysteme | RB S. 9–18 | `mathe/grundrechnen` | P1 | offen |
 | P22 | Neues Kapitel «Druck und Hydraulik» (5. Sem.): Druck, Kolbenkraft, hydraulische Presse, Durchfluss | TB S. 39–40 | `physik/druck` | – | erledigt 10.12. (geprüft 11.12.): 28 Aufgaben dr1–dr28; Prüfer 11.12.: alle Resultate nachgerechnet, Bilder 390 px ok, Öl in dr8 → Maschinenöl 910 kg/m³ (TB S. 125), i in der Formelkarte, offen: Elias fragen i-Formel TB S. 39 |
-| P23 | Neues Kapitel «Wärme» (5. Sem.): Längenänderung, Wärmemenge, Schwindung | TB S. 51–52 | `physik/waerme` | – | Kontrolle läuft (11.12., 11:05); erledigt 10.12. (28 Aufgaben wa1–wa28) |
+| P23 | Neues Kapitel «Wärme» (5. Sem.): Längenänderung, Wärmemenge, Schwindung | TB S. 51–52 | `physik/waerme` | – | erledigt 10.12. (geprüft 11.12.): 28 Aufgaben wa1–wa28; Prüfer 11.12.: alle Resultate nachgerechnet, Stoffwerte gegen TB S. 51–52, 124–125, 176 geprüft, wa26 λ aus TB (0,04–0,06), Bilder 390 px ok |
 | P24 | Neues Kapitel «Qualitätsmanagement» (Wissen und Begriffe, wenig Rechnen) | FK S. 72–92 | `zeichnung/qualitaet` | – | offen |
 | P25 | Mathe: Diagramme und Funktionen | RB S. 61–62, TB S. 58–59 | `mathe/diagramme` | P1 | offen |
 

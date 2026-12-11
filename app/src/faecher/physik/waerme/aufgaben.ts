@@ -494,9 +494,9 @@ const LISTE: Task[] = [
   }),
   task({
     id: 'wa26', karte: 'strom', stufe: 3, familie: 'umgekehrt', title: 'Wie dick muss die Dämmung sein?', src: TB + '52, Wärmeleitung',
-    gen: () => ({ la: pick([0.04, 0.05, 0.08]), A: pick([2, 3, 4, 6]), t1: pick([120, 150, 180]), t2: pick([30, 40]), s: pick([40, 50, 60]), n: pick([2, 3, 4]) }),
+    gen: () => ({ la: pick([0.04, 0.05, 0.06]), A: pick([2, 3, 4, 6]), t1: pick([120, 150, 180]), t2: pick([30, 40]), s: pick([40, 50, 60]), n: pick([2, 3, 4]) }),
     draw: (p) => B.wand({ th: C(p.t1), tn: C(p.t2), s: `s = ${p.s} mm`, phi: 'Φ = ?' }),
-    text: (p) => `Die Dämmung eines Ofens ist ${l(`s = ${u(p.s, 'mm')}`)} dick und hat ${u(p.A, 'm²')} Fläche. Innen an der Dämmung sind ${C(p.t1)}, aussen ${C(p.t2)}. Annahme: ${eq(`λ = ${fmt(p.la)} W/(m · °C)`)}. a) Wie gross ist der Wärmestrom? b) Er soll nur noch ${['', '', 'halb', 'ein Drittel', 'ein Viertel'][p.n]} so gross sein, bei gleichen Temperaturen. Wie dick muss die Dämmung dann sein?`,
+    text: (p) => `Die Dämmung eines Ofens ist ${l(`s = ${u(p.s, 'mm')}`)} dick und hat ${u(p.A, 'm²')} Fläche. Innen an der Dämmung sind ${C(p.t1)}, aussen ${C(p.t2)}. Annahme: Der Dämmstoff hat ${eq(`λ = ${fmt(p.la)} W/(m · °C)`)} (so wenig wie Kork oder Schaumgummi, Tabellenbuch S. 124: 0,04 bis 0,06). a) Wie gross ist der Wärmestrom? b) Er soll nur noch ${['', '', 'halb', 'ein Drittel', 'ein Viertel'][p.n]} so gross sein, bei gleichen Temperaturen. Wie dick muss die Dämmung dann sein?`,
     asks: (p) => [{ k: 'a) Φ', unit: 'W', v: (p.la * p.A * (p.t1 - p.t2)) / (p.s / 1000) }, { k: 'b) neue Dicke s', unit: 'mm', v: p.s * p.n }],
     fehler: (p) => [
       { ask: 0, v: (p.la * p.A * (p.t1 - p.t2)) / p.s, msg: 'Die Dicke muss in m stehen, weil λ in W/(m · °C) angegeben ist.' },
