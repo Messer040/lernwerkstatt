@@ -5,6 +5,7 @@ import { fmt, pick } from '../../../core/zahl';
 import { ord, RF, sauber, W } from '../hilfe';
 import * as B from './bilder';
 import type { Art, Schalt, Versatz } from './bilder';
+import { AUFGABEN_BUCH } from './aufgaben-buch';
 
 const MW = 'nach Machine World, Aufgabe ';
 const PI = Math.PI;
@@ -539,4 +540,4 @@ const AUSSAGEN: [string, boolean, string][] = [
   ['Bei einer starren Kupplung müssen die Wellen genau fluchten.', true, 'Sonst verbiegen sich die Wellen, und die Lager werden überlastet.'],
 ];
 
-export const AUFGABEN: Task[] = sauber(LISTE);
+export const AUFGABEN: Task[] = sauber([...LISTE, ...AUFGABEN_BUCH]);

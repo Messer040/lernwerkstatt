@@ -12,6 +12,8 @@ export const kupplungen: Kapitel = {
     { name: 'Aufgabe', f: 'Drehmoment von Welle zu Welle übertragen', g: 'Zusätzlich: ausgleichen, dämpfen, schalten, bei Überlast trennen. Ohne Schlupf bleiben M und n gleich (i = 1)' },
     { name: 'Nicht schaltbar', f: 'starr · drehstarr · elastisch', g: 'Starr: Wellen müssen fluchten. Drehstarr: längs-, quer- oder winkelbeweglich, in Drehrichtung fest. Elastisch: dämpft Stösse' },
     { name: 'Schaltbar', f: 'fremd-, drehmoment-, drehzahl-, richtungsbetätigt', g: 'Schaltkupplung, Sicherheitskupplung, Fliehkraftkupplung, Freilaufkupplung' },
+    { name: 'Einteilung nach FK (S. 467)', f: 'nicht schaltbar · schaltbar · für Sonderzwecke', g: 'Sonderzwecke: Sicherheitskupplungen (Brechbolzen, Rutsch-, Durchrast-, Schleppfehlerkupplung), Anlaufkupplungen, Freilaufkupplungen. Machine World teilt die schaltbaren nach dem Auslöser ein' },
+    { name: 'Durchrastkupplung (FK S. 471)', f: 'Tellerfedern halten Kugeln im Sitz', g: 'Grenzdrehmoment mit Einstellmutter einstellen. Bei Überlast rasten die Kugeln aus, ein Sensor schaltet in 2 bis 3 ms ab. Rastet von selbst wieder ein' },
     { name: 'Formschlüssig schalten', f: 'Klauen, Zähne oder Bolzen greifen ineinander', g: 'Nur im Stillstand oder bei gleicher Drehzahl. Kein Schlupf' },
     { name: 'Kraftschlüssig schalten', f: 'Reibflächen werden aufeinander gepresst', g: 'Im Betrieb schaltbar. Scheiben-, Lamellen-, Kegelkupplung' },
     { name: 'Reibmoment', f: eq(`${m('M')} = µ · ${f('F_N')} · ${l('r_m')} · z`), g: 'z = Anzahl Reibflächen, r_m = mittlerer Reibradius in m' },

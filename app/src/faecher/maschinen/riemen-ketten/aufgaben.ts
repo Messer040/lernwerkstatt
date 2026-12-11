@@ -5,6 +5,7 @@ import { fmt, pick } from '../../../core/zahl';
 import { ord, RF, sauber, W } from '../hilfe';
 import * as B from './bilder';
 import type { Bolzen, Profil, Rille } from './bilder';
+import { AUFGABEN_BUCH } from './aufgaben-buch';
 
 const MW = 'nach Machine World, Aufgabe ';
 const PI = Math.PI;
@@ -16,8 +17,8 @@ const ART: Record<Profil, { name: string; merk: string; schluss: 'K' | 'F' }> = 
   flach: { name: 'Flachriemen', merk: 'ein flaches Band aus mehreren Schichten', schluss: 'K' },
   rund: { name: 'Rundriemen', merk: 'ein runder Querschnitt', schluss: 'K' },
   keil: { name: 'Keilriemen', merk: 'ein einzelnes Trapez mit Kordfäden', schluss: 'K' },
-  verbund: { name: 'Verbundriemen', merk: 'wenige grosse Keile unter einem gemeinsamen Rücken', schluss: 'K' },
-  polyv: { name: 'Poly-V-Riemen', merk: 'viele kleine, spitze Rippen unter einem flachen Rücken', schluss: 'K' },
+  verbund: { name: 'Verbundkeilriemen', merk: 'wenige grosse Keile unter einem gemeinsamen Rücken (Kraftband)', schluss: 'K' },
+  polyv: { name: 'Keilrippenriemen', merk: 'viele kleine, spitze Rippen unter einem flachen Rücken (Rippenband, Poly-V)', schluss: 'K' },
   zahn: { name: 'Zahnriemen', merk: 'Zähne quer zur Laufrichtung', schluss: 'F' },
 };
 const ARTEN = Object.keys(ART) as Profil[];
@@ -391,11 +392,11 @@ const LISTE: Task[] = [
     asks: (p) => [
       W('a) Vorteil', p.o[0], 'kein Schlupf, hält grosse Kräfte aus', [['leiser Lauf, dämpft Stösse gut', 'Das ist der Vorteil des Riemens. Die Kette ist aus Stahl und dämpft kaum.'], ['kein Schmieren, läuft ganz trocken', 'Eine Kette braucht Schmierung. Trocken verschleissen die Gelenke.']]),
       W('b) Nachteil', p.o[1], 'lauter und muss geschmiert werden', [['rutscht bei Last und wird ungenau', 'Die Kette greift formschlüssig ein. Sie rutscht nicht.'], ['belastet die Lager stark durch Spannung', 'Sie braucht nur wenig Spannung, denn sie hält mit Formschluss.']]),
-      p.w ? RF('c) «Der Wirkungsgrad eines guten Kettentriebs ist etwa 98 %.»', true, 'Doch: Ohne Schlupf und mit rollender Reibung geht nur wenig verloren.')
+      p.w ? RF('c) «Ein Kettentrieb hat einen Wirkungsgrad von etwa 90 % bis 98 %.»', true, 'Doch: Das TB (S. 36) nennt als Richtwert 0,90, Machine World für einen guten Kettentrieb etwa 98 %.')
         : RF('c) «Mit einer Kette kann man nur genau zwei Wellen verbinden.»', false, 'Eine Kette kann über mehrere Räder laufen, zum Beispiel über Kurbelwelle, zwei Nockenwellen und Ölpumpe.'),
     ],
     tipps: () => ['Stahl gegen Gummi: Was ist stärker, was ist leiser?', 'Zähne greifen in die Glieder. Rutscht da etwas?', 'Denk an dein Velo: Was musst du an der Kette regelmässig machen?'],
-    loesung: (p) => ['a) <b>Vorteile:</b> kein Schlupf, grosse Kräfte, Wirkungsgrad um 98 %, kleine Vorspannung und kleine Lagerlast, grosse Abstände, mehrere Wellen, verträgt Wärme.', 'b) <b>Nachteile:</b> braucht Schmierung, lauter, dämpft Stösse kaum, wird durch Verschleiss länger, läuft nicht ganz gleichmässig, nur für parallele Wellen, teurer als ein Riemen.', p.w ? 'c) Richtig. Rund 98 %.' : 'c) Falsch. Mehrere Räder und Abstände sind möglich.'],
+    loesung: (p) => ['a) <b>Vorteile:</b> kein Schlupf, grosse Kräfte, Wirkungsgrad um 98 %, kleine Vorspannung und kleine Lagerlast, grosse Abstände, mehrere Wellen, verträgt Wärme.', 'b) <b>Nachteile:</b> braucht Schmierung, lauter, dämpft Stösse kaum, wird durch Verschleiss länger, läuft nicht ganz gleichmässig, nur für parallele Wellen, teurer als ein Riemen.', p.w ? 'c) Richtig. Das TB (S. 36) rechnet mit η = 0,90 als Richtwert, Machine World nennt für einen guten Kettentrieb rund 98 %.' : 'c) Falsch. Mehrere Räder und Abstände sind möglich.'],
   }),
   task({
     id: 'rk22', karte: 'kette', stufe: 2, familie: 'bild', title: 'Teile der Rollenkette und ihr Werkstoff', src: MW + '4.4.2',
@@ -417,7 +418,7 @@ const LISTE: Task[] = [
     text: () => 'Bolzenketten bestehen nur aus Laschen und Bolzen. Oben siehst du die Kette von der Seite, unten schaust du auf die Kanten der Laschen.',
     asks: (p) => { const t = BOLZ[p.a]; return [W('a) Name', p.o[0], t.name, BOLZEN.filter((x) => x !== p.a).map((x) => [BOLZ[x].name, `Merkmal der ${BOLZ[x].name}: ${BOLZ[x].merk}.`] as X)), W('b) Merkmal', p.o[1], t.merk, t.mf), W('c) Einsatz', p.o[2], t.ein, t.ef)]; },
     tipps: () => ['Haben die Laschen Zähne?', 'Schau unten in die Mitte: Ist dort Platz für einen Zahn vom Kettenrad?', 'Viele Laschen nebeneinander tragen viel Last. Eine solche Kette läuft über glatte Rollen.'],
-    loesung: (p) => { const t = BOLZ[p.a]; return [`a) <b>${t.name}</b>.`, `b) ${t.merk}.`, `c) ${t.ein}.`, 'Übersicht: Zahnkette = leiser Antrieb. Flyerkette = Last heben (Stapler, Gegengewicht). Gallkette = langsame Hebezeuge. Allgemein: Krane, Hebezeuge, Transportketten.']; },
+    loesung: (p) => { const t = BOLZ[p.a]; return [`a) <b>${t.name}</b>.`, `b) ${t.merk}.`, `c) ${t.ein}.`, 'Das FK schreibt «Fleyerkette», Machine World «Flyerkette». Gemeint ist dieselbe Kette.', 'Übersicht: Zahnkette = leiser Antrieb (bis 30 m/s, FK). Flyerkette = Last heben (Stapler, Gegengewicht). Gallkette = langsame Hebezeuge. Allgemein: Krane, Hebezeuge, Transportketten.']; },
   }),
   task({
     id: 'rk24', karte: 'kette', stufe: 3, familie: 'fehler', title: 'Die Kette rasselt', src: 'nach Machine World, 4.4 Kettentrieb',
@@ -430,7 +431,7 @@ const LISTE: Task[] = [
       W('c) Folge der losen Kette', p.o[2], 'mehr Verschleiss an Kette und Rädern', [['weniger Verschleiss, weil der Zug fehlt', 'Eine lose Kette hat Spiel und schlägt. Das nützt die Teile ab.'], ['weniger Drehzahl am getriebenen Rad', 'Die Zähne greifen weiter ein. Die Drehzahl bleibt gleich.']]),
     ],
     tipps: () => ['Wo läuft die Kette auf das treibende Rad auf? Dort ist das Lasttrum.', 'Teil 2 drückt auf die Kette, Teil 3 liegt nur daran an.', 'Lose Kette: Spiel, Schläge, Lärm.'],
-    loesung: () => ['a) Der Kettenspanner hält die Kette dauernd leicht gespannt. Er sitzt im losen Trum, hier oben.', 'b) Die Kettenführung ist eine Schiene. Sie hält die Kette ruhig, vor allem bei langen Strecken.', 'c) Eine lose Kette hat Spiel. Sie schlägt, rasselt und verschleisst die Gelenke und Zähne.'],
+    loesung: () => ['a) Der Kettenspanner hält die Kette dauernd leicht gespannt. Er sitzt im losen Trum, hier oben.', 'b) Die Kettenführung ist eine Schiene. Sie hält die Kette ruhig, vor allem bei langen Strecken.', 'c) Eine lose Kette hat Spiel. Sie schlägt, rasselt und verschleisst die Gelenke und Zähne.', 'Hinweis FK S. 475: Günstiger wäre das Lasttrum oben (Rad 1 dreht dann gegen den Uhrzeigersinn). Das lose Trum hängt dann unten 1 % bis 2 % des Achsabstands durch.'],
   }),
   task({
     id: 'rk25', karte: 'kette', stufe: 2, familie: 'rechnen', title: 'Kettentrieb rechnen', src: 'Kreativ · Rechnen',
@@ -473,7 +474,7 @@ const LISTE: Task[] = [
       W('d) Geräusch', p.o[3], 'klein, klein, klein, gross', [['gross, gross, klein, klein', 'Flach- und Keilriemen laufen sehr leise. Laut ist die Stahlkette.'], ['klein, gross, gross, klein', 'Riemen sind leise. Bei der Kette schlägt Stahl auf Stahl.']]),
     ],
     tipps: () => ['Schlupf hat nur, wer mit Reibung überträgt.', 'Gummi dämpft und ist leise. Stahl auf Stahl ist laut.', 'Öl und Gummi passen nicht zusammen. Gelenke aus Stahl brauchen Öl.'],
-    loesung: () => B.VGL.map(([n, w], i) => `${'abcd'[i]}) <b>${n}:</b> ${['Flach', 'Keil', 'Zahn', 'Kette'].map((x, j) => `${x} ${w[j]}`).join(', ')}.`).concat('Der Zahnriemen ist bei hoher Geschwindigkeit hörbar, aber leiser als die Kette.', 'Grösste Übersetzung nach Buch: Flachriemen 6 : 1, Keilriemen 10 : 1, Zahnriemen 15 : 1, Kette über 15 : 1.'),
+    loesung: () => B.VGL.map(([n, w], i) => `${'abcd'[i]}) <b>${n}:</b> ${['Flach', 'Keil', 'Zahn', 'Kette'].map((x, j) => `${x} ${w[j]}`).join(', ')}.`).concat('Der Zahnriemen ist bei hoher Geschwindigkeit hörbar, aber leiser als die Kette.', 'Grösste Übersetzung nach Machine World: Flachriemen 6 : 1, Keilriemen 10 : 1, Zahnriemen 15 : 1, Kette über 15 : 1. Das FK (S. 472) nennt für moderne Flachriemen aus Kunststoff bis 20 : 1 und bis 100 m/s.'),
     loesungsbild: () => B.tabelle(true),
   }),
   task({
@@ -508,4 +509,4 @@ const LISTE: Task[] = [
   }),
 ];
 
-export const AUFGABEN: Task[] = sauber(LISTE);
+export const AUFGABEN: Task[] = sauber([...LISTE, ...AUFGABEN_BUCH]);
