@@ -4,6 +4,7 @@
 import type { Begriff } from '../../core/types';
 import * as D from './drehen/bilder';
 import * as BO from './bohren/bilder';
+import * as FR from './fraesen/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -36,6 +37,39 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Stahl 0,2 mm (bis 20 mm), 0,3 mm (darüber), am Durchmesser. NE-Metalle 0,1 mm mehr.', { merk: 'Vorbohren = d − Reibzugabe' }),
     q('Wie heisst der Teil der Reibahle, der die Zerspanung macht?', 'Anschnitt (Reibahle)',
       'Die Führung dahinter sorgt für Mass, Form und Oberfläche. Handreibahle: langer Anschnitt.', { bild: () => BO.reibahle({ hand: true }) }),
+  fraesen: [
+    q('Wie heisst das Fräsverfahren, bei dem die Fräserachse parallel zur gefrästen Fläche liegt?', 'Umfangsfräsen',
+      'Die Schneiden am Umfang erzeugen die Fläche, zum Beispiel mit einem Walzenfräser. Der Span ist kommaförmig.', { bild: () => FR.verfahren('umfang') }),
+    q('Wie heisst das Fräsverfahren, bei dem die Fräserachse senkrecht zur gefrästen Fläche steht?', 'Stirnfräsen',
+      'Typisch mit Planfräser (Fräskopf). Die Hauptschneiden am Umfang zerspanen, die Nebenschneiden an der Stirn glätten.', { bild: () => FR.verfahren('stirn') }),
+    q('Wie heisst das Fräsen, bei dem die Schneide im Eingriff in die gleiche Richtung läuft wie das Werkstück?', 'Gleichlauffräsen',
+      'Die Schneide dringt schlagartig ein, der Span wird von dick zu dünn. Bessere Oberfläche, braucht einen spielfreien Tisch.', { bild: () => FR.lauf('gleich', { n: 'n', vc: 'v_c', vf: 'v_f', eintritt: true }) }),
+    q('Wie heisst das Fräsen, bei dem die Schneide zuerst über die Fläche gleitet und dünne Teile abheben können?', 'Gegenlauffräsen',
+      'Die Schneide läuft im Eingriff gegen den Vorschub. Vorteilhaft bei Gusshaut und wenn der Tischantrieb Spiel hat.', { bild: () => FR.lauf('gegen', { n: 'n', vc: 'v_c', vf: 'v_f', eintritt: true }), falle: 'Nicht verwechseln: Gleichlauf braucht den spielfreien Tisch, nicht Gegenlauf.' }),
+    q('Wie heisst der Weg, den eine einzelne Schneide des Fräsers pro Umdrehung vorrückt?', 'Vorschub je Schneide f_z',
+      'Einheit mm. f = f_z · z ist der Vorschub je Umdrehung, v_f = n · f_z · z die Vorschubgeschwindigkeit.', { merk: 'v_f = n · f_z · z' }),
+    q('Wie heisst die Geschwindigkeit in mm/min, mit der Tisch oder Fräser beim Fräsen vorrückt?', 'Vorschubgeschwindigkeit v_f',
+      'v_f = n · f = n · f_z · z. Mit ihr rechnet man die Hauptnutzungszeit t_h = L · i : v_f.'),
+    q('Wie heisst die Breite, mit der der Fräser quer zum Vorschub ins Werkstück eingreift?', 'Schnittbreite a_e',
+      'Auch Fräsbreite oder Eingriffsbreite. Günstig: d = (1,2 … 1,6) · a_e. Die Zustelltiefe in Achsrichtung heisst a_p.', { bild: () => FR.stirn({ d: 125, ae: 80, aeText: 'a_e', dText: 'd' }) }),
+    q('Wie heisst der Winkel zwischen Eintritt und Austritt der Schneide beim Stirnfräsen?', 'Eingriffswinkel φ',
+      'Mittig: sin(φ : 2) = a_e : d. Daraus z_e = z · φ : 360°. Je mehr Schneiden im Eingriff, desto ruhiger.', { bild: () => FR.stirn({ d: 125, ae: 80, phi: 'φ' }) }),
+    q('Wie heisst die Zahl der Schneiden, die beim Fräsen gleichzeitig Späne abnehmen?', 'Schneiden im Eingriff z_e',
+      'z_e = z · φ : 360°. Sie zählt für die Schnittleistung: P_c = z_e · F_c · v_c.', { falle: 'Für P_c nicht alle Schneiden z nehmen.' }),
+    q('Wie heisst das abgetragene Werkstoffvolumen pro Minute beim Fräsen?', 'Zeitspanungsvolumen Q',
+      'Q = a_p · a_e · v_f, in cm³/min. Mass für die Wirtschaftlichkeit beim Schruppen.'),
+    q('Wie heisst die Strecke, die der Fräser vor dem Eingriff einschneiden muss und die beim Vorschubweg dazukommt oder wegfällt?', 'Anschnitt l_s',
+      'Mittig: l_s = 0,5 · √(d² − a_e²), wird abgezogen. Umfangsfräsen und aussermittig mit kleinem a_e: l_s = √(a_e · d − a_e²), wird addiert.', { bild: () => FR.weg('mittig', { d: 125, ae: 80, l: 'l', ls: 'l_s', L: 'L' }) }),
+    q('Wie heisst der Abstand der Schneiden am Fräserumfang, nach dem man weit, mittel oder eng unterscheidet?', 'Teilung',
+      'Weit: wenige Schneiden, kleine Kräfte, instabile Bedingungen. Eng: viele Schneiden, hohe Leistung. Extra eng: kleine Schnittbreite, Gusseisen.'),
+    q('Wie heisst der Fräser mit Wendeschneidplatten, der grosse ebene Flächen im Stirnfräsen bearbeitet?', 'Planfräser',
+      'Auch Fräskopf. Einstellwinkel oft 45° (kleine Kräfte, gut für schwache Maschinen) oder 90° als Eckfräser.'),
+    q('Wie heisst der Schaftfräser mit Schneiden bis zur Mitte, der senkrecht eintauchen und geschlossene Nuten fräsen kann?', 'Langlochfräser',
+      'Schaftfräser mit Zentrumsschnitt (auch Bohrnutenfräser). Ohne Zentrumsschnitt kann ein Schaftfräser nicht ins Volle eintauchen.'),
+    q('Wie heisst der scheibenförmige Fräser mit Schneiden am Umfang, der schmale Nuten von der Seite fräst?', 'Scheibenfräser',
+      'Für Nuten an Wellen, zum Beispiel Keilwellen. Es ist Umfangsfräsen: L = l + l_a + l_u + l_s.', { bild: () => FR.verfahren('scheibe') }),
+    q('Wie heisst das Fräsen mit fünf- bis zehnmal höherer Schnittgeschwindigkeit und kleiner Zustellung?', 'Hochgeschwindigkeitsfräsen',
+      'Abkürzung HSC. Die Wärme geht mit dem Span weg. Für Formenbau, gehärtete Werkzeuge und dünnwandige Teile.'),
   ],
   drehen: [
     q('Wie heisst das Drehverfahren, bei dem eine ebene Fläche senkrecht zur Drehachse entsteht?', 'Quer-Plandrehen',

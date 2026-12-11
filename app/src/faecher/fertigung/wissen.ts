@@ -3,5 +3,6 @@
 import type { Wissen } from '../../core/types';
 import { WISSEN as W_DREHEN } from './drehen/extra';
 import { WISSEN as W_BOHREN } from './bohren/extra';
+import { WISSEN as W_FRAESEN } from './fraesen/extra';
 
-export const WISSEN: Wissen[] = [...W_DREHEN, ...W_BOHREN];
+export const WISSEN: Wissen[] = [...W_DREHEN, ...W_BOHREN, ...W_FRAESEN];

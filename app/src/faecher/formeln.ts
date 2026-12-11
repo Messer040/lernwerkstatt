@@ -494,6 +494,10 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     z14: ['a = m · (z_1 + z_2) : 2', 'z_1 = (z_1 + z_2) : (1 + i)', 'z_2 = i · z_1'],
     z15: ['m = d_a1 : (z_1 + 2)', 'a = m · (z_1 + z_2) : 2'],
   },
+  'fertigung/fraesen': {
+    fr5: ['d_min = 1,2 · a_e', 'd_max = 1,6 · a_e'],
+    fr25: ['k_c = k_c1.1 : h^m_c', 'F_c = A · k_c · C_1 · C_2', 'z_e = z · φ : 360°', 'P_c = z_e · F_c · v_c'],
+  },
   'englisch/fertigung': {
     e15: ['n = v_c · 1000 : (π · d)'],
     e16: ['L = a + b + c − 2 · v'],
