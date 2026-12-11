@@ -116,6 +116,8 @@ import { formeln as matheFormeln } from './mathe/formeln';
 import { WISSEN as WISSEN_MATHE } from './mathe/wissen';
 import { drehen } from './fertigung/drehen';
 import { WISSEN as WISSEN_FERTIGUNG } from './fertigung/wissen';
+import { logik } from './steuerung/logik';
+import { WISSEN as WISSEN_STEUERUNG } from './steuerung/wissen';
 
 export const FAECHER: Fach[] = [
   {
@@ -170,6 +172,14 @@ export const FAECHER: Fach[] = [
     kapitel: [drehen],
     geplant: ['Bohren, Senken, Reiben', 'Fräsen', 'Urformen und additive Fertigung', 'Umformen und Schneiden', 'CNC-Grundlagen'],
     wissen: WISSEN_FERTIGUNG,
+  },
+  {
+    id: 'steuerung',
+    title: 'Steuerungstechnik',
+    kurz: 'Steuern und Regeln, Signalarten, Logik UND/ODER/NICHT, Funktionstabelle und -gleichung, Selbsthaltung, Regelkreis',
+    kapitel: [logik],
+    geplant: ['Pneumatik: Bauteile, Schaltzeichen, Schaltplan', 'Grafcet und Ablaufsteuerung'],
+    wissen: WISSEN_STEUERUNG,
   },
   {
     id: 'englisch',
