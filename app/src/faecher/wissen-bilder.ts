@@ -32,6 +32,7 @@ import * as AG from './mathe/allgemein/extra';
 import * as GR from './mathe/grundrechnen/extra';
 import * as QM from './zeichnung/qualitaet/extra';
 import * as DG from './mathe/diagramme/extra';
+import * as BZ from './werkstoff/bezeichnung/extra';
 
 export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   // Werkstoff: Wärmebehandlung
@@ -94,4 +95,4 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };
 
-Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER, PD.BILDER, PW.BILDER, LA.BILDER, EL.BILDER, PY.BILDER, WF.BILDER, FL.BILDER, VO.BILDER, AG.BILDER, GR.BILDER, QM.BILDER, DG.BILDER, GM.BILDER);
+Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER, PD.BILDER, PW.BILDER, LA.BILDER, EL.BILDER, PY.BILDER, WF.BILDER, FL.BILDER, VO.BILDER, AG.BILDER, GR.BILDER, QM.BILDER, DG.BILDER, GM.BILDER, BZ.BILDER);

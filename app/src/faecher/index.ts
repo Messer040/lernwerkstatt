@@ -91,6 +91,8 @@ import { korrosion } from './werkstoff/korrosion';
 import { beanspruchung } from './werkstoff/beanspruchung';
 import { festigkeit } from './werkstoff/festigkeit';
 import { WISSEN as WISSEN_WERKSTOFF } from './werkstoff/wissen';
+import { bezeichnung } from './werkstoff/bezeichnung';
+import { WISSEN as W_BZ } from './werkstoff/bezeichnung/extra';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
 import { WISSEN as WISSEN_PHYSIK } from './physik/wissen';
@@ -133,10 +135,10 @@ export const FAECHER: Fach[] = [
   {
     id: 'werkstoff',
     title: 'Werkstofftechnik',
-    kurz: 'Wärmebehandlung, Korrosion, Beanspruchung, Festigkeitslehre rechnen',
-    kapitel: [gluehenHaerten, vergueten, korrosion, beanspruchung, festigkeit],
-    geplant: ['Eisen-Kohlenstoff-Diagramm', 'Werkstoffbezeichnungen (Stahl, Guss)', 'Werkstoffprüfung, Härteprüfung'],
-    wissen: WISSEN_WERKSTOFF,
+    kurz: 'Stahl- und Gussbezeichnungen, Wärmebehandlung, Korrosion, Beanspruchung, Festigkeitslehre rechnen',
+    kapitel: [bezeichnung, gluehenHaerten, vergueten, korrosion, beanspruchung, festigkeit],
+    geplant: ['Eisen-Kohlenstoff-Diagramm', 'Werkstoffprüfung, Härteprüfung'],
+    wissen: [...WISSEN_WERKSTOFF, ...W_BZ],
   },
   {
     id: 'zeichnung',
