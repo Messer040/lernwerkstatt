@@ -3,11 +3,40 @@
 // Schlüssel = Kapitel-ID. Spätere Kapitel (bohren, fraesen, urformen, umformen, cnc) ergänzen hier ihren Schlüssel.
 import type { Begriff } from '../../core/types';
 import * as D from './drehen/bilder';
+import * as BO from './bohren/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
 
 export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
+  bohren: [
+    q('Wie heisst der Winkel zwischen den beiden Hauptschneiden eines Spiralbohrers?', 'Spitzenwinkel σ',
+      'Normalfall 118°. Typ W 130°. Kleiner Winkel zentriert gut, grosser Winkel verläuft eher.', { bild: () => BO.bohrer({ sigmaText: 'σ = 118°' }) }),
+    q('Wie heisst die Schneide in der Mitte der Bohrerspitze, die den Werkstoff nur quetscht?', 'Querschneide',
+      'Sie verbindet die Hauptschneiden und erhöht die Vorschubkraft. Grosse Bohrer werden darum ausgespitzt.', { falle: 'Nicht mit der Hauptschneide verwechseln: Die Hauptschneiden spanen.' }),
+    q('Wie heisst die schmale Fläche am Umfang, die den Bohrer in der Bohrung führt?', 'Führungsfase',
+      'Wird ihr Verschleiss beim Nachschleifen nicht entfernt, klemmt der Bohrer.'),
+    q('Wie heisst der Bohrertyp mit kleinem Drallwinkel für Messing und Plexiglas?', 'Typ H',
+      'Drall 10° … 19°, σ = 118°. Für spröde, kurzspanende Werkstoffe.', { bild: () => BO.typen(), merk: 'N normal, H hart/spröde, W weich.' }),
+    q('Wie heisst der Bohrertyp mit grossem Drallwinkel und 130° Spitzenwinkel für Aluminium?', 'Typ W',
+      'Drall 27° … 47°. Für weiche, langspanende Werkstoffe wie Aluminium, PA und PVC.', { bild: () => BO.typen() }),
+    q('Wie heisst die Länge der kegeligen Bohrerspitze, die man beim Vorschubweg dazuzählt?', 'Anschnitt l_s',
+      'l_s = d : (2 · tan (σ : 2)), bei 118° etwa 0,3 · d.', { falle: 'In der Schule heisst sie auch l_a. Im Rechenbuch ist l_a der Anlauf.', bild: () => BO.bohrung({ ls: 'l_s', la: 'l_a', l: 'l', lu: 'l_u', L: 'L' }) }),
+    q('Wie heisst die Geschwindigkeit, mit der der Bohrer in mm/min nach unten fährt?', 'Vorschubgeschwindigkeit v_f',
+      'v_f = n · f. Bei CNC-Maschinen programmiert man oft v_f statt f.'),
+    q('Wie heisst das Senkverfahren für eine zylindrische Vertiefung, in der der Kopf einer Zylinderschraube verschwindet?', 'Planeinsenken',
+      'Mit dem Flachsenker mit Führungszapfen. Vorschubweg L = l + l_a.', { bild: () => BO.senken('planeinsenken'), falle: 'Planansenken macht nur eine ebene Auflagefläche.' }),
+    q('Wie heisst das Senkverfahren für eine kegelige Senkung, z. B. für eine Senkschraube?', 'Profilsenken',
+      'Mit dem Kegelsenker 90°. Andere Senkwinkel: 60° Entgraten, 75° Nietkopf, 120° Blechniet.', { bild: () => BO.senken('profilsenken') }),
+    q('Wie heisst der Zapfen am Senker, der in der Vorbohrung läuft?', 'Führungszapfen',
+      'Er führt den Senker mittig. Auswechselbar: leichter nachschleifen und für verschiedene Bohrungen.'),
+    q('Wie heisst das Feinbearbeiten einer vorgebohrten Bohrung mit dünnem Span auf ein Passmass wie H7?', 'Reiben',
+      'Bis IT6 (Fachkunde: IT5). v_c etwa halb so gross wie beim Bohren.', { bild: () => BO.reibahle() }),
+    q('Wie heisst der Werkstoff, der für das Reiben in der Bohrung stehen bleibt?', 'Reibzugabe',
+      'Stahl 0,2 mm (bis 20 mm), 0,3 mm (darüber), am Durchmesser. NE-Metalle 0,1 mm mehr.', { merk: 'Vorbohren = d − Reibzugabe' }),
+    q('Wie heisst der Teil der Reibahle, der die Zerspanung macht?', 'Anschnitt (Reibahle)',
+      'Die Führung dahinter sorgt für Mass, Form und Oberfläche. Handreibahle: langer Anschnitt.', { bild: () => BO.reibahle({ hand: true }) }),
+  ],
   drehen: [
     q('Wie heisst das Drehverfahren, bei dem eine ebene Fläche senkrecht zur Drehachse entsteht?', 'Quer-Plandrehen',
       'Der Meissel fährt quer zur Achse über die Stirnfläche. Die Drehzahl rechnet man mit dem mittleren Durchmesser d_m.', { bild: () => D.verfahren('plan') }),

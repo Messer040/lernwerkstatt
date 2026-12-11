@@ -115,6 +115,7 @@ import { WISSEN as WISSEN_ENGLISCH } from './englisch/wissen';
 import { formeln as matheFormeln } from './mathe/formeln';
 import { WISSEN as WISSEN_MATHE } from './mathe/wissen';
 import { drehen } from './fertigung/drehen';
+import { bohren } from './fertigung/bohren';
 import { WISSEN as WISSEN_FERTIGUNG } from './fertigung/wissen';
 import { logik } from './steuerung/logik';
 import { WISSEN as WISSEN_STEUERUNG } from './steuerung/wissen';
@@ -168,9 +169,9 @@ export const FAECHER: Fach[] = [
   {
     id: 'fertigung',
     title: 'Fertigungstechnik',
-    kurz: 'Drehen: Verfahren, Schnittdaten, Drehzahl, Schnittkraft und Leistung, Rautiefe, Hauptnutzungszeit, Schneidstoffe, Kühlschmierung',
-    kapitel: [drehen],
-    geplant: ['Bohren, Senken, Reiben', 'Fräsen', 'Urformen und additive Fertigung', 'Umformen und Schneiden', 'CNC-Grundlagen'],
+    kurz: 'Drehen, Bohren, Senken, Reiben: Schnittdaten, Drehzahl, Schnittkraft und Leistung, Hauptnutzungszeit, Werkzeuge, Kühlschmierung',
+    kapitel: [drehen, bohren],
+    geplant: ['Fräsen', 'Urformen und additive Fertigung', 'Umformen und Schneiden', 'CNC-Grundlagen'],
     wissen: WISSEN_FERTIGUNG,
   },
   {

@@ -2,5 +2,6 @@
 // Pro Kapitel eine Datei <kapitel>/extra.ts mit WISSEN; hier zusammengefasst. Spätere Kapitel hier anhängen.
 import type { Wissen } from '../../core/types';
 import { WISSEN as W_DREHEN } from './drehen/extra';
+import { WISSEN as W_BOHREN } from './bohren/extra';
 
-export const WISSEN: Wissen[] = [...W_DREHEN];
+export const WISSEN: Wissen[] = [...W_DREHEN, ...W_BOHREN];
