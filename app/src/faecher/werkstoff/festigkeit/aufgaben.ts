@@ -70,6 +70,9 @@ const GUSS = [
 const STAEHLE = [{ w: 'S235JR', Re: 235 }, { w: 'S275JR', Re: 275 }, { w: 'E295', Re: 295 }, { w: 'E335', Re: 335 }, { w: 'S355J2', Re: 355 }];
 
 const N = (x: number) => `${fmt(x)} N`;
+const kN = (x: number) => `${fmt(x / 1000)} kN`;
+/** Länge in mm als m anzeigen (wie im QN: 1,5 m) */
+const meter = (x: number) => `${fmt(x / 1000)} m`;
 const Nmm = (x: number) => `${fmt(x)} N·mm`;
 const BUCH = 'nach Rechenbuch S. 120–122';
 const QN = 'nach QN Druckfestigkeit, Flächenpressung';
@@ -615,36 +618,44 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'f15', karte: 'flaeche', stufe: 3, familie: 'kette', src: QN + ', Prismenführung',
-    title: 'Prismenführung: Pressung auf den Flanken',
-    gen: () => ({ al: pick([60, 90, 120]), F: pick([4000, 6000, 9000]), b: pick([20, 25, 30]), L: pick([200, 300, 400]) }),
-    draw: (p) => B.prisma({ alpha: p.al, F: `F = ${N(p.F)}`, b: `Flanke ${p.b} mm breit, ${p.L} mm lang` }),
-    text: (p) => `Ein Schlitten drückt mit ${f('F = ' + N(p.F))} senkrecht in eine Prismenführung mit dem Winkel α = ${p.al}°. Jede Flanke ist ${l(p.b + ' mm')} breit und ${l(p.L + ' mm')} lang. Berechne a) die Normalkraft F_N auf eine Flanke (F_N = F : (2 · sin(α : 2))), b) die Fläche einer Flanke und c) die Flächenpressung p.`,
+    id: 'f15', karte: 'flaeche', stufe: 2, familie: 'rechnen', src: QN + ', Nr. 5 Prismenführung',
+    title: 'Prismenführung: Flächenpressung',
+    gen: erst({ F: 8400, L: 1500, a: 60, b: 8 }, () => ({ F: pick([4800, 6000, 7500, 8400, 12000]), L: pick([600, 800, 1200, 1500, 2000]), a: pick([40, 50, 60, 80]), b: pick([6, 8, 10]) })),
+    draw: (p) => B.prisma({ F: `F = ${kN(p.F)}`, a: `a = ${p.a}`, b: `b = ${p.b}`, l: `l = ${meter(p.L)}` }),
+    text: (p) => `Eine Prismenführung mit ${l('l = ' + meter(p.L))} Länge wird mit einer Kraft von ${f('F = ' + kN(p.F))} beansprucht. Die Öffnung ist ${l('a = ' + p.a + ' mm')} breit, die Nut unten ${l('b = ' + p.b + ' mm')}. Wie gross ist die Flächenpressung p? Berechne a) die projizierte Fläche A und b) p in N/mm².`,
     asks: (p) => {
-      const FN = p.F / (2 * Math.sin(((p.al / 2) * Math.PI) / 180)), A = p.b * p.L;
-      return [{ k: 'a) F_N', unit: 'N', v: FN }, { k: 'b) A', unit: 'mm²', v: A }, { k: 'c) p', unit: 'N/mm²', v: FN / A, d: 3 }];
+      const A = p.a * p.L - p.b * p.L;
+      return [{ k: 'a) A', unit: 'mm²', v: A }, { k: 'b) p', unit: 'N/mm²', v: p.F / A, d: 3 }];
     },
-    fehler: (p) => [{ ask: 0, v: p.F / 2, msg: 'Die Flanken sind schräg. Die Normalkraft ist grösser als F : 2, weil nur ein Teil von ihr nach oben wirkt.' }],
-    tipps: () => ['Zwei Flanken tragen. Die Kraft steht senkrecht auf der schrägen Flanke.', 'F_N = F : (2 · sin(α : 2)), A = b · l.', 'p = F_N : A'],
+    fehler: (p) => {
+      const A = p.a * p.L - p.b * p.L;
+      return weg([A, p.F / A], [
+        { ask: 0, v: p.a * p.L, msg: 'Die Nut b trägt nicht. Ziehe b · l ab: A = a · l − b · l.' },
+        { ask: 0, v: p.a * (p.L / 1000) - p.b * (p.L / 1000), msg: 'l in mm einsetzen: ' + meter(p.L) + ' = ' + fmt(p.L) + ' mm.' },
+        { ask: 1, v: p.F / (p.a * p.L), msg: 'Mit A = a · l ist die Nut nicht abgezogen. Nimm A = a · l − b · l.' },
+        { ask: 1, v: p.F / 1000 / A, msg: 'F zuerst in N umrechnen: ' + kN(p.F) + ' = ' + N(p.F) + '.' },
+      ]);
+    },
+    tipps: () => ['Schau von oben auf die Führung: Du siehst ein Rechteck a × l. In der Mitte liegt die Nut b, sie trägt nicht.', 'A = a · l − b · l (l in mm, F in N).', 'p = F : A'],
     loesung: (p) => {
-      const s = Math.sin(((p.al / 2) * Math.PI) / 180), FN = p.F / (2 * s), A = p.b * p.L;
+      const A = p.a * p.L - p.b * p.L;
       return [
-        `a) ${eq('F_N = ' + f('F') + ' : (2 · sin ' + p.al / 2 + '°) = ' + N(p.F) + ' : (2 · ' + fmt(s, 3) + ') = ' + f(N(FN)))}`,
-        `b) ${eq('A = b · l = ' + p.b + ' mm · ' + p.L + ' mm = ' + fmt(A) + ' mm²')}`,
-        `c) ${eq('p = F_N : A = ' + N(FN) + ' : ' + fmt(A) + ' mm² = ' + fmt(FN / A, 3) + ' N/mm²')}`,
+        `${eq('l = ' + meter(p.L) + ' = ' + fmt(p.L) + ' mm, F = ' + kN(p.F) + ' = ' + N(p.F))}`,
+        `a) ${eq('A = a · l − b · l = ' + p.a + ' mm · ' + fmt(p.L) + ' mm − ' + p.b + ' mm · ' + fmt(p.L) + ' mm = ' + fmt(p.a * p.L) + ' mm² − ' + fmt(p.b * p.L) + ' mm² = ' + fmt(A) + ' mm²')}`,
+        `b) ${eq('p = ' + f('F') + ' : A = ' + N(p.F) + ' : ' + fmt(A) + ' mm² = ' + fmt(p.F / A, 3) + ' N/mm²')}`,
       ];
     },
     erklaerung: (p) => {
-      const s = Math.sin(((p.al / 2) * Math.PI) / 180), FN = p.F / (2 * s), A = p.b * p.L;
-      const b = (st: number, hv: boolean, e?: string) => () => B.prisma({ alpha: p.al, F: `F = ${N(p.F)}`, b: `Flanke ${p.b} mm breit, ${p.L} mm lang`, stufe: st, hervor: hv, ergebnis: e });
+      const A = p.a * p.L - p.b * p.L, pp = p.F / A;
+      const b = (hv: boolean, e?: string) => () => B.prisma({ F: `F = ${kN(p.F)}`, a: `a = ${p.a}`, b: `b = ${p.b}`, l: `l = ${meter(p.L)}`, hervor: hv, ergebnis: e });
       return E(
-        [gg(`F = ${N(p.F)}, α = ${p.al}°, Flanke ${p.b} mm × ${p.L} mm`, 'F_N, A, p'), b(0, false)],
-        ['Der Schlitten liegt auf zwei schrägen Flanken. Die Flanken drücken senkrecht zu ihrer Fläche zurück: die Normalkräfte F_N.', b(1, false)],
-        [`Nur der senkrechte Teil von F_N trägt die Last. Darum ist F_N grösser als F : 2. Es gilt F_N = F : (2 · sin(α : 2)), mit sin ${p.al / 2}° = ${fmt(s, 3)}.`, b(1, false)],
-        [`a) F_N = ${N(p.F)} : (2 · ${fmt(s, 3)}) = ${N(FN)}`, b(1, false, `F_N = ${N(FN)}`)],
-        [`b) Eine Flanke ist ein Rechteck: A = ${p.b} mm · ${p.L} mm = ${fmt(A)} mm²`, b(1, true, `A = ${fmt(A)} mm²`)],
-        [`c) p = F_N : A = ${N(FN)} : ${fmt(A)} mm² = ${fmt(FN / A, 3)} N/mm²`, b(1, true, `p = ${fmt(FN / A, 3)} N/mm²`)],
-        [`Kontrolle: Je spitzer das Prisma (kleines α), desto grösser F_N. Bei α = 180° (flach) wäre F_N genau F : 2.`, b(1, true, `p = ${fmt(FN / A, 3)} N/mm² = ${fmt((FN / A) * 100, 1)} N/cm²`)],
+        [gg(`F = ${kN(p.F)}, l = ${meter(p.L)}, a = ${p.a} mm, b = ${p.b} mm`, 'Flächenpressung p'), b(false)],
+        ['Der Schlitten drückt auf die zwei schrägen Flanken (orange). Wie beim Lagerzapfen rechnest du mit der projizierten Fläche: Du schaust von oben.', b(true)],
+        ['Von oben siehst du ein Rechteck a × l. In der Mitte liegt die Nut b. Dort berührt der Schlitten nicht. Also: <b>A = a · l − b · l</b>.', b(true)],
+        [`Zuerst umrechnen: l = ${meter(p.L)} = ${fmt(p.L)} mm, F = ${kN(p.F)} = ${N(p.F)}.`, b(true)],
+        [`a) A = ${p.a} mm · ${fmt(p.L)} mm − ${p.b} mm · ${fmt(p.L)} mm = ${fmt(p.a * p.L)} mm² − ${fmt(p.b * p.L)} mm² = ${fmt(A)} mm²`, b(true, `A = ${fmt(A)} mm²`)],
+        [`b) p = F : A = ${N(p.F)} : ${fmt(A)} mm² = ${fmt(pp, 3)} N/mm²`, b(true, `p = ${fmt(pp, 3)} N/mm²`)],
+        [`Kontrolle: Der Winkel der Flanken kommt nicht vor. Zusatz: Rechnet man mit der Normalkraft auf die schräge Flanke, kommt dasselbe p heraus. Die Flanke ist grösser, aber die Normalkraft auch.`, b(true, `p = ${fmt(pp, 3)} N/mm²`)],
       );
     },
   }),

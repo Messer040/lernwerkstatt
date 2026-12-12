@@ -9,13 +9,13 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| A2 Prismenführung wie Schule | LW A2 Prismenführung | `physik/festigkeit` (f15) | 12.12. 17:48 | – | f15 auf p = F : projizierte Fläche umbauen |
 | Konstruktionsmethodik (TopDesign Kap. 13) | LW Konstruktionsmethodik | `zeichnung/konstruktionsmethodik` | 12.12. 17:45 | – | TopDesign Kap. 13 lesen, Kapitel anlegen |
 | A1 Normbezeichnungen NA-Schreibweise | LW A1 Normbezeichnungen | `zeichnung/normbezeichnungen`, `zeichnung/stueckliste` | 12.12. 17:35 | – | Schreibweise im Kapitel auf NA umstellen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| A2 Prismenführung wie Schule | LW A2 Prismenführung | 12.12. 17:41 | f15 jetzt wie QN Nr. 5: A = a · l − b · l, p = F : A (Startwerte 8,4 kN, 1,5 m, 60/8 mm → 0,108 N/mm²), neues Bild vorne/oben, Normalkraft nur als Zusatz-Hinweis, bildcheck ohne Funde |
 | Fragen-Runde vorbereiten | LW Fragen-Runde vorbereiten | 12.12. 16:59 | 55 «Elias fragen»-Punkte gesichtet: 47 mit TB/NA/TopDesign/Klausuren geklärt, 5 später, 3 Fragen gestellt und beantwortet (zg13: Massstab im Schriftfeld); neue Aufgaben A1–A7 in VERBESSERUNGEN |
 | F72 Netzwerk und Relais RB S. 142 | LW F72 Netzwerk und Relais RB S. 142 | 12.12. 11:27 | gm5 jetzt Buchschaltung Bild 4 (R_ges = 5/8 · R, Buch 32 Ω), neu gm29 Relaisschaltung Bild 5 (R_1 = R_2 = 3 kΩ), Knotenpotenzial-Test, bildcheck ohne neue Funde |
 | P53 Grafcet und Ablaufsteuerung | LW 6 Agenten P30–P37 | 12.12. 11:03 | Neues Kapitel `steuerung/grafcet`: 45 Aufgaben gr1–gr45 (Schritte, Transitionen, Schrittentwicklung simuliert, Zeit 4s/X8, Aktionsarten, Signal-Zeit-Diagramm, alternativ/parallel, Weg-Schritt-Diagramm, Entwurf, Fehler finden, Ampel, Kaffeemaschine, Stanz-/Bohrvorrichtung), 19 Karten, 11 Nachschlagen, Buchtest, bildcheck 1–16 ohne Funde im Kapitel |

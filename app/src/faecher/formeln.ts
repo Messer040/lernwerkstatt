@@ -542,7 +542,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     f11: ['F_1 = F_G : n', 'σ_d = F_1 : S', 'ν = σ_d zul : σ_d'],
     f13: ['A = a · b', 'p = F : A', 'p in N/cm² = p in N/mm² · 100'],
     f14: ['p = F : (d · l)', 'l = F : (p_zul · d)'],
-    f15: ['F_N = F : (2 · sin(α : 2))', 'A = b · l', 'p = F_N : A'],
+    f15: ['A = a · l − b · l', 'p = F : A'],
     f18: ['S = π · d² : 4', 'τ_a = F : S'],
     f19: ['S_erf = F : τ_a zul', 'S_1 = S_erf : 2', 'd = √(4 · S_1 : π)'],
     f21: ['F in N = F in kN · 1000', 'σ_z = F : S'],

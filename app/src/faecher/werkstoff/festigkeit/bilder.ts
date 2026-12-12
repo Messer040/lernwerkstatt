@@ -224,34 +224,37 @@ export function zapfen(o: Extra & { d: string; l: string; F: string }) {
   return fertig(s, 310, o);
 }
 
-/** Prismenführung (V-Führung) von vorne. stufe 1: Normalkräfte auf die Flanken. */
-export function prisma(o: Extra & { alpha: number; F: string; b?: string; stufe?: number }) {
-  const h = hoehe(320, o);
-  const s = blatt(h, o.titel ?? 'Prismenführung (von vorne)');
-  const ax = 320, ay = 220, hv = 90;
-  const dx = hv * Math.tan(((o.alpha / 2) * Math.PI) / 180);
-  // Bett mit V-Nut
-  s.append(el('path', { d: `M100,${ay - hv} L${ax - dx},${ay - hv} L${ax},${ay} L${ax + dx},${ay - hv} L540,${ay - hv} L540,250 L100,250 Z`, fill: C.GESTELL, stroke: C.INK, 'stroke-width': 1.6 }));
+/** Prismenführung wie im QN Nr. 5: links Ansicht von vorne (Breite a, Nut b), rechts projizierte Fläche von oben.
+ *  hervor: tragende Flanken und projizierte Fläche orange. Das Bild ist nicht massstäblich. */
+export function prisma(o: Extra & { F: string; a: string; b: string; l: string }) {
+  const h = hoehe(330, o);
+  const s = blatt(h, o.titel ?? 'Prismenführung');
+  const X = 175, A = 75, B = 10; // Mitte, halbe Öffnung a, halbe Nut b (Bildeinheiten)
+  const yo = 150, yu = 210, yn = 230;
+  // Bett mit V-Nut und Freistich (Nut b) unten
+  s.append(el('path', { d: `M60,${yo} L${X - A},${yo} L${X - B},${yu} L${X - B},${yn} L${X + B},${yn} L${X + B},${yu} L${X + A},${yo} L290,${yo} L290,250 L60,250 Z`, fill: C.GESTELL, stroke: C.INK, 'stroke-width': 1.6 }));
   // Schlitten mit V-Leiste
-  const sy = ay - hv - 70;
-  s.append(el('path', { d: `M150,${sy} L490,${sy} L490,${ay - hv - 4} L${ax + dx - 4},${ay - hv - 4} L${ax},${ay - 6} L${ax - dx + 4},${ay - hv - 4} L150,${ay - hv - 4} Z`, ...STAHL }));
+  s.append(el('path', { d: `M75,86 L275,86 L275,${yo - 4} L${X + A},${yo - 4} L${X + B},${yu - 4} L${X - B},${yu - 4} L${X - A},${yo - 4} L75,${yo - 4} Z`, ...STAHL }));
   if (o.hervor) {
-    line(s, ax - dx, ay - hv, ax, ay, { stroke: C.V, 'stroke-width': 6 });
-    line(s, ax + dx, ay - hv, ax, ay, { stroke: C.V, 'stroke-width': 6 });
+    line(s, X - A, yo, X - B, yu, { stroke: C.V, 'stroke-width': 6 });
+    line(s, X + A, yo, X + B, yu, { stroke: C.V, 'stroke-width': 6 });
   }
-  kraft(s, ax, sy - 60, ax, sy - 4, o.F, ax + 14, sy - 30, { 'font-size': 18 });
-  // Winkel
-  txt(s, ax, ay + 30, `α = ${o.alpha}°`, { ...mitte, ...fett, 'font-size': 17, fill: '#fff' });
-  if ((o.stufe ?? 0) >= 1) {
-    // Normalkraft steht senkrecht auf der Flanke und drückt auf den Schlitten (nach oben, schräg)
-    const t = ((o.alpha / 2) * Math.PI) / 180; // Flanke gegen die Senkrechte
-    const nx = Math.cos(t), ny = Math.sin(t); // Einheitsnormale der linken Flanke, nach rechts oben
-    const mxL = ax - dx / 2, mxR = ax + dx / 2, my = ay - hv / 2, L = 64;
-    kraft(s, mxL - nx * L, my + ny * L, mxL - nx * 4, my + ny * 4, 'F_N', mxL - nx * L - 44, my + ny * L + 16, { 'font-size': 17 });
-    kraft(s, mxR + nx * L, my + ny * L, mxR + nx * 4, my + ny * 4, 'F_N', mxR + nx * L + 6, my + ny * L + 16, { 'font-size': 17 });
-  }
-  if (o.b) txt(s, ax, 280, o.b, { ...mitte, fill: C.L, ...fett, 'font-size': 16 });
-  return fertig(s, 320, o);
+  kraft(s, X, 26, X, 82, o.F, X + 12, 52, { 'font-size': 18 });
+  txt(s, 60, 40, 'von vorne', { 'font-size': 16, fill: C.GRAU });
+  massH(s, X - A, X + A, 302, o.a, yo, yo);
+  massH(s, X - B, X + B, 262, o.b, yn, yn, { aussen: true });
+  // Projizierte Fläche von oben: Rechteck a × l ohne den Streifen b
+  const x0 = 345, x1 = 515, y0 = 70, y1 = 240, m = (x0 + x1) / 2, nb = 14;
+  txt(s, m, 40, 'von oben', { ...mitte, 'font-size': 16, fill: C.GRAU });
+  const st = o.hervor ? { ...FLAECHE, 'stroke-width': 2 } : { fill: '#eef1f4', stroke: C.STAHLRAND, 'stroke-width': 1.4 };
+  s.append(el('rect', { x: x0, y: y0, width: m - nb - x0, height: y1 - y0, ...st }));
+  s.append(el('rect', { x: m + nb, y: y0, width: x1 - m - nb, height: y1 - y0, ...st }));
+  s.append(el('rect', { x: m - nb, y: y0, width: 2 * nb, height: y1 - y0, fill: '#fff', stroke: C.STAHLRAND, 'stroke-width': 1.4, 'stroke-dasharray': '6 4' }));
+  massH(s, x0, x1, 270, o.a, y1, y1);
+  massH(s, m - nb, m + nb, 58, o.b, y0, y0, { aussen: true });
+  massV(s, y0, y1, 550, o.l, x1);
+  txt(s, m, 318, 'A = a · l − b · l', { ...mitte, ...fett, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU });
+  return fertig(s, 330, o);
 }
 
 /** Schraubenkopf auf Holz, ohne und mit Unterlegscheibe. */
