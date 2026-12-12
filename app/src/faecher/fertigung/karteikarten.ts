@@ -37,6 +37,7 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Stahl 0,2 mm (bis 20 mm), 0,3 mm (darüber), am Durchmesser. NE-Metalle 0,1 mm mehr.', { merk: 'Vorbohren = d − Reibzugabe' }),
     q('Wie heisst der Teil der Reibahle, der die Zerspanung macht?', 'Anschnitt (Reibahle)',
       'Die Führung dahinter sorgt für Mass, Form und Oberfläche. Handreibahle: langer Anschnitt.', { bild: () => BO.reibahle({ hand: true }) }),
+  ],
   fraesen: [
     q('Wie heisst das Fräsverfahren, bei dem die Fräserachse parallel zur gefrästen Fläche liegt?', 'Umfangsfräsen',
       'Die Schneiden am Umfang erzeugen die Fläche, zum Beispiel mit einem Walzenfräser. Der Span ist kommaförmig.', { bild: () => FR.verfahren('umfang') }),
