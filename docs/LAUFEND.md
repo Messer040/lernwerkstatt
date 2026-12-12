@@ -14,7 +14,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P52 Pneumatik | LW 6 Agenten P30–P37 | `steuerung/pneumatik` | 12.12. 09:32 | – | siehe BUECHER.md |
 | P47 Umformen und Schneiden | LW P47 Umformen | `fertigung/umformen` | 12.12. 09:36 | – | Buchseiten lesen, Kapitel anlegen |
 | P54 CNC-Grundlagen | LW P54 CNC | `fertigung/cnc` | 12.12. 09:37 | – | Buchseiten lesen, Kapitel anlegen |
-| Q2 Kontrolle nach P39–P55: Bild-Check-Funde in fertigen Kapiteln (u. a. logik/lo8), Tests stabil | LW 6 Agenten P30–P37 | nur fertige Kapitel (nicht fertigung/urformen, werkstoff/kunststoffe, werkstoff/pruefung, steuerung/pneumatik) | 12.12. 09:35 | – | Funde sammeln |
+| Q2 Kontrolle nach P39–P55: Bild-Check-Funde in fertigen Kapiteln (u. a. logik/lo8), Tests stabil | LW 6 Agenten P30–P37 | nur fertige Kapitel (nicht fertigung/urformen, werkstoff/kunststoffe, werkstoff/pruefung, steuerung/pneumatik) | 12.12. 09:35 | 12.12. 09:54: Bild-Check `--kapitel`/`--fach`/`--alle`, Screenshots je Bild, Wartezeit 240 s; fr6, fr16, bo30, d8, w6 behoben (ac974b6) | Tests LAEUFE=1000, dann Bild-Check 1–16 auf neuem main |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
