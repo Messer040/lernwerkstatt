@@ -163,7 +163,7 @@ export const AUFGABEN: Task[] = [
         ['Die Festigkeit wird meist kleiner', 'Falsch: Meist wird die Festigkeit grösser (Kaltverfestigung, Faserverlauf).'],
       ];
       const richtig: [string, string][] = [
-        ['Kein Werkstoffverlust', 'Stimmt: Der Werkstoff wird verschoben, nicht weggenommen.'],
+        ['Kaum Werkstoffverlust durch Späne', 'Stimmt: Der Werkstoff wird verschoben, nicht weggenommen.'],
         ['Nicht unterbrochener Faserverlauf', 'Stimmt: Die Fasern folgen der Form. Das erhöht die Dauerfestigkeit.'],
         ['Gute Mass- und Formgenauigkeit', 'Stimmt: Das Werkzeug gibt die Form genau vor.'],
       ];
@@ -625,9 +625,9 @@ export const AUFGABEN: Task[] = [
     asks: (p) => {
       const S: [string, string][][] = [
         [['Die Ziehmatrize', 'Stimmt: Das Wasserkissen ersetzt die Matrize. Der Stempel gibt die Form.'], ['Der Ziehstempel', 'Der Stempel gibt die Form, er bleibt.'], ['Der Niederhalter', 'Der Niederhalter spannt das Blech auch hier.'], ['Der Zuschnitt', 'Ohne Zuschnitt gibt es kein Teil.']],
-        [['Keine Reibung an der Ziehkante', 'Stimmt: Ohne Matrize reibt das Blech nicht an der Ziehkante.'], ['Das Blech wird dicker', 'Die Blechdicke ändert sich kaum.'], ['Es wird warm umgeformt', 'Es wird kalt umgeformt.'], ['Der Stempel ist poliert', 'Die Aussenseite berührt den Stempel nicht.']],
+        [['Keine Reibung an der Ziehkante', 'Stimmt: Ohne Matrize reibt das Blech nicht an der Ziehkante.'], ['Das Blech wird dabei etwas dicker', 'Die Blechdicke ändert sich kaum.'], ['Es wird über 900 °C warm umgeformt', 'Es wird kalt umgeformt.'], ['Der Ziehstempel ist hochglanzpoliert', 'Die Aussenseite berührt den Stempel nicht.']],
         [['Rohre, mit Druckflüssigkeit', 'Stimmt: Das Rohr weitet sich bis zu 4000 bar an die Werkzeugwand.'], ['Bleche, mit einem Gummikissen', 'Das ist Tiefziehen mit Elastikkissen.'], ['Drähte, mit einem Ziehstein', 'Das ist Durchziehen.'], ['Blöcke, mit einem Stempel', 'Das ist Strangpressen.']],
-        [['Kegelig oder parabolförmig', 'Stimmt: Das Wasser drückt das Blech überall an den Stempel.'], ['Zylindrischer Napf', 'Der geht auch mechanisch gut.'], ['Flaches Blech mit Loch', 'Das ist Schneiden.'], ['Gerader Winkel', 'Das ist Biegen.']],
+        [['Kegelig oder parabolförmig', 'Stimmt: Das Wasser drückt das Blech überall an den Stempel.'], ['Zylindrischer Napf ohne Rand', 'Der geht auch mechanisch gut.'], ['Flaches Blech mit einem Loch', 'Das ist Schneiden.'], ['Gerader Winkel aus Flachstahl', 'Das ist Biegen.']],
       ];
       const z = S[p.q];
       return [wahl('Antwort', p.o, z[0][0], z.slice(1))];
@@ -711,7 +711,7 @@ export const AUFGABEN: Task[] = [
     id: 'um30', karte: 'schneidkraft', stufe: 2, familie: 'kette', src: TB('379'),
     title: 'Kombiniert: Scheibe mit Loch in einem Hub',
     gen: () => ({ D: rng(30, 90, 5), d: rng(8, 24, 2), s: pick([1, 1.5, 2, 3]), tau: pick([280, 340, 380, 420, 450]) }),
-    draw: (p) => B.schnittteil({ form: 'platte', a: `${p.D}`, b: `${p.D}`, d: `⌀${p.d}` }),
+    draw: (p) => B.schnittteil({ form: 'platte', a: `${p.D}`, b: `${p.D}`, d: `Loch ⌀${p.d}`, quadrat: true }),
     text: (p) => `Ein Gesamtschneidwerkzeug schneidet in einem Hub ein quadratisches Blech ${l(`${p.D} mm × ${p.D} mm`)} mit einem Loch ${l(`⌀${p.d} mm`)} aus. ${l(`s = ${fmt(p.s)} mm`)}, ${fk(`τ_aB max = ${p.tau} N/mm²`)}. Berechne a) die gesamte Schnittlänge l, b) die Schneidkraft F in kN.`,
     asks: (p) => { const lS = 4 * p.D + Math.PI * p.d; return [num('a) l', 'mm', lS, 1), num('b) F', 'kN', schneidkraft(scherflaeche(lS, p.s), p.tau) / 1000, 1)]; },
     fehler: (p) => fehlerOhneGleiche(asksVon('um30', p), [
@@ -1038,7 +1038,7 @@ export const AUFGABEN: Task[] = [
     id: 'um47', karte: 'strahl', stufe: 2, familie: 'rechnen', src: FK('127–130'),
     title: 'Schneidzeit für eine Platte mit Löchern',
     gen: () => ({ a: rng(100, 600, 10), b: rng(80, 400, 10), n: rng(0, 6, 1), d: rng(20, 60, 5), verf: rng(0, 2, 1) }),
-    draw: (p) => B.schnittteil({ form: 'platte', a: `${p.b}`, b: `${p.a}`, d: `${p.n} × ⌀${p.d}` }),
+    draw: (p) => B.schnittteil({ form: 'platte', a: `${p.b}`, b: `${p.a}`, d: `${p.n} × ⌀${p.d}`, loecher: p.n }),
     text: (p) => {
       const [name, vv] = [['Brennschneiden (20 mm Stahl)', 600], ['Plasma-Schmelzschneiden (Güteschnitt)', 4000], ['Wasserstrahl-Schneiden (Stahl)', 400]][p.verf] as [string, number];
       return `Eine Platte ${l(`${p.a} mm × ${p.b} mm`)} mit ${p.n} Löchern ${l(`⌀${p.d} mm`)} wird mit ${name} geschnitten, ${v(`v = ${fmt(vv, 0)} mm/min`)}. Berechne a) die gesamte Schnittlänge L und b) die Schneidzeit t (ohne Anfahren).`;
@@ -1062,15 +1062,15 @@ export const AUFGABEN: Task[] = [
     text: (p) => ['Warum kann man nichtrostenden Stahl nicht autogen brennschneiden?', 'Welche Aufgabe hat die Vorwärmflamme beim Brennschneiden?', 'Warum ist die Schnittfuge beim Plasmaschneiden oben breiter als unten?', 'Welches Gas nimmt man beim Laser-Schmelzschneiden?'][p.q],
     asks: (p) => {
       const S: [string, string][][] = [
-        [['Seine Oxide schmelzen höher als das Metall', 'Stimmt: Er verbrennt nicht im Sauerstoffstrahl, die Oxide bleiben fest.'], ['Er ist elektrisch nicht leitend', 'Rostfreier Stahl leitet Strom.'], ['Er ist zu hart für die Düse', 'Die Düse berührt das Werkstück nicht.'], ['Er hat zu viel Kohlenstoff', 'Rostfreie Stähle haben wenig Kohlenstoff.']],
-        [['Sie erhitzt auf Zündtemperatur (ca. 1200 °C)', 'Stimmt: Erst danach verbrennt der Stahl im Schneidsauerstoff.'], ['Sie schmilzt den Stahl ganz auf', 'Die Zündtemperatur liegt unter der Schmelztemperatur.'], ['Sie bläst die Schlacke aus der Fuge', 'Das macht der Sauerstoffstrahl.'], ['Sie kühlt die Düse', 'Die Flamme kühlt nicht.']],
-        [['Der Strahl verliert nach unten Energie', 'Stimmt: Die Energie des Plasmastrahls nimmt mit der Tiefe ab.'], ['Die Düse ist oben breiter', 'Die Fugenform kommt vom Strahl.'], ['Das Blech ist oben weicher', 'Der Werkstoff ist überall gleich.'], ['Unten wird mit Wasser gekühlt', 'Kühlung erklärt die Form nicht.']],
-        [['Ein inertes Gas: Stickstoff oder Argon', 'Stimmt: Es bläst nur aus, ohne zu verbrennen.'], ['Reinen Sauerstoff', 'Sauerstoff nimmt man beim Laser-Brennschneiden.'], ['Acetylen', 'Acetylen ist ein Brenngas fürs Brennschneiden.'], ['Druckluft mit Quarzsand', 'Sand gehört zum Wasserstrahl.']],
+        [['Seine Oxide schmelzen höher als das Metall', 'Stimmt: Er verbrennt nicht im Sauerstoffstrahl, die Oxide bleiben fest.'], ['Er leitet den elektrischen Strom nicht', 'Rostfreier Stahl leitet Strom.'], ['Er ist für die Schneiddüse viel zu hart', 'Die Düse berührt das Werkstück nicht.'], ['Er enthält zu viel Kohlenstoff dafür', 'Rostfreie Stähle haben wenig Kohlenstoff.']],
+        [['Sie erhitzt den Stahl auf Zündtemperatur', 'Stimmt: Erst danach verbrennt der Stahl im Schneidsauerstoff.'], ['Sie schmilzt den Stahl vollständig auf', 'Die Zündtemperatur liegt unter der Schmelztemperatur.'], ['Sie bläst die Schlacke aus der Fuge', 'Das macht der Sauerstoffstrahl.'], ['Sie kühlt die Düse während des Schnitts', 'Die Flamme kühlt nicht.']],
+        [['Der Strahl verliert nach unten Energie', 'Stimmt: Die Energie des Plasmastrahls nimmt mit der Tiefe ab.'], ['Die Düse ist oben breiter geformt', 'Die Fugenform kommt vom Strahl.'], ['Das Blech ist oben weicher als unten', 'Der Werkstoff ist überall gleich.'], ['Unten wird der Schnitt mit Wasser gekühlt', 'Kühlung erklärt die Form nicht.']],
+        [['Ein inertes Gas: Stickstoff oder Argon', 'Stimmt: Es bläst nur aus, ohne zu verbrennen.'], ['Reinen Sauerstoff aus der Gasflasche', 'Sauerstoff nimmt man beim Laser-Brennschneiden.'], ['Acetylen als Brenngas für die Heizflamme', 'Acetylen ist ein Brenngas fürs Brennschneiden.'], ['Druckluft mit beigemischtem Quarzsand', 'Sand gehört zum Wasserstrahl.']],
       ];
       const z = S[p.q];
       return [wahl('Antwort', p.o, z[0][0], z.slice(1))];
     },
     tipps: () => ['Brennschneiden = Stahl verbrennt im Sauerstoff.', 'Plasma: sehr heisser, elektrisch geladener Gasstrahl.', 'Laser-Schmelzschneiden: Gas bläst nur aus.'],
-    loesung: (p) => [`Richtig: ${r(['Seine Oxide schmelzen höher als das Metall', 'Sie erhitzt auf Zündtemperatur (ca. 1200 °C)', 'Der Strahl verliert nach unten Energie', 'Ein inertes Gas: Stickstoff oder Argon'][p.q])}.`, 'Plasma: Fachkunde nennt bis ca. 30 000 °C, der Normen-Auszug bis 50 000 °C. Beide Werte sind möglich, je nach Brenner.'],
+    loesung: (p) => [`Richtig: ${r(['Seine Oxide schmelzen höher als das Metall', 'Sie erhitzt den Stahl auf Zündtemperatur', 'Der Strahl verliert nach unten Energie', 'Ein inertes Gas: Stickstoff oder Argon'][p.q])}.`, 'Plasma: Fachkunde nennt bis ca. 30 000 °C, der Normen-Auszug bis 50 000 °C. Beide Werte sind möglich, je nach Brenner.'],
   }),
 ];

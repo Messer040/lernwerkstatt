@@ -64,7 +64,7 @@ export const VERFAHREN_NAME: Record<Verfahren, string> = {
 export function verfahren(art: Verfahren, o: { namen?: boolean } = {}): S {
   const s = blatt(330, VERFAHREN_NAME[art]);
   const cx = 320;
-  if (o.namen !== false) name(s, cx, 30, VERFAHREN_NAME[art]);
+  if (o.namen !== false) name(s, 16, 30, VERFAHREN_NAME[art], 'start');
   switch (art) {
     case 'abkanten': {
       wzPfad(s, `M ${cx - 30} 60 L ${cx + 30} 60 L ${cx + 30} 150 L ${cx} 190 L ${cx - 30} 150 Z`);
@@ -153,8 +153,18 @@ export interface BiegeOpt {
 /** Biegeteil von der Seite: waagrechter Schenkel, Biegung um α_2, optional Werkzeuglage α_1 gestrichelt (Rückfederung). */
 export function biegeteil(o: BiegeOpt): S {
   const s = blatt(340, 'Biegeteil');
-  const R = o.R ?? 60, t = o.t ?? 18, cx = 360, cy = 170, L1 = 280, L2 = 170;
+  const R = o.R ?? 60, t = o.t ?? 18, cx = 360, cy = 190, L1 = 280;
   const P = (r: number, th: number): [number, number] => [cx + r * Math.sin(th * RAD), cy + r * Math.cos(th * RAD)];
+  /** Länge des zweiten Schenkels: so, dass er im Blatt bleibt (oben 24, rechts 616). */
+  const laenge = (a: number) => {
+    const [x0, y0] = P(R + t, a), dx = Math.cos(a * RAD), dy = -Math.sin(a * RAD);
+    let L = 170;
+    if (dy < 0) L = Math.min(L, (y0 - 24) / -dy);
+    if (dx > 0) L = Math.min(L, (616 - x0) / dx);
+    if (dx < 0) L = Math.min(L, (x0 - 24) / -dx);
+    return Math.max(L, 40);
+  };
+  const L2 = Math.min(laenge(o.a2), o.a1 ? laenge(o.a1) : 170);
   const umriss = (a: number) => {
     const ri = R, ro = R + t;
     const [xi, yi] = P(ri, a), [xo, yo] = P(ro, a);
@@ -174,8 +184,9 @@ export function biegeteil(o: BiegeOpt): S {
   const [lx, ly] = P(46, o.a2 / 2 + 180);
   txt(s, lx, ly, o.tA2 ?? 'α_2', { 'text-anchor': 'middle', 'font-weight': 600 });
   if (o.a1 && o.tA1) {
-    const [x1, y1] = P(R + t + 150, o.a1);
-    txt(s, x1 - 10, y1 - 6, o.tA1, { 'text-anchor': 'end', fill: C.GRAU, 'font-weight': 600 });
+    const [xe, ye] = P(R + t / 2, o.a1), dx = Math.cos(o.a1 * RAD), dy = -Math.sin(o.a1 * RAD);
+    const ex = xe + dx * L2, ey = ye + dy * L2;
+    txt(s, ex - 14, Math.max(ey + 4, 40), o.tA1, { 'text-anchor': 'end', fill: C.GRAU, 'font-weight': 600 });
   }
   // Radius r_2 (Innenradius) und Dicke s
   if (o.tR) {
@@ -203,7 +214,7 @@ export const BIEGE_NAME: Record<BiegeVerf, string> = {
 export function biegeverfahren(art: BiegeVerf, o: { namen?: boolean } = {}): S {
   const s = blatt(320, BIEGE_NAME[art]);
   const cx = 320;
-  if (o.namen !== false) name(s, cx, 30, BIEGE_NAME[art]);
+  if (o.namen !== false) name(s, 16, 30, BIEGE_NAME[art], 'start');
   switch (art) {
     case 'frei':
     case 'v': {
@@ -324,8 +335,7 @@ export function ziehwerkzeug(o: { nummern?: boolean; w?: string; rr?: string; kr
   }
   if (o.kraefte) {
     kraft(s, cx, 4, cx, 36, 'F_Z', cx + 12, 28);
-    kraft(s, cx - 160, 110, cx - 160, 146, 'F_N', cx - 148, 130);
-    kraft(s, cx + 160, 110, cx + 160, 146, 'F_N', cx + 172, 130);
+    kraft(s, cx + 160, 104, cx + 160, 146, 'F_N', cx + 172, 130);
   }
   if (o.nummern) {
     nummer(s, 120, 60, 1, cx - 60, 80);
@@ -333,9 +343,9 @@ export function ziehwerkzeug(o: { nummern?: boolean; w?: string; rr?: string; kr
     nummer(s, 70, 270, 3, cx - 150, 260);
     nummer(s, 560, 120, 4, cx + 190, 190);
   } else {
-    name(s, cx - 82, 110, 'Ziehstempel', 'end');
-    name(s, cx - 160, 140, 'Niederhalter');
-    name(s, cx + 160, 316, 'Ziehring');
+    name(s, cx - 82, 70, 'Ziehstempel', 'end');
+    name(s, cx - 160, 138, 'Niederhalter');
+    name(s, cx - 160, 312, 'Ziehring');
   }
   return gross(s);
 }
@@ -344,13 +354,13 @@ export function ziehwerkzeug(o: { nummern?: boolean; w?: string; rr?: string; kr
 
 /** Schneidvorgang im Schnitt: Stempel, Blech, Schneidplatte, Schneidspalt u (übertrieben gross). */
 export function schneidwerkzeug(o: { art?: 'lochen' | 'ausschneiden'; u?: string; zeigeSoll?: boolean; F?: string } = {}): S {
-  const s = blatt(330, 'Schneidwerkzeug');
+  const s = blatt(o.zeigeSoll && o.art === 'ausschneiden' ? 370 : 330, 'Schneidwerkzeug');
   const cx = 320, sp = 12;
   wz(s, cx - 70, 50, 140, 140); // Stempel
   wz(s, cx - 240, 220, 170 - sp, 90); wz(s, cx + 70 + sp, 220, 170 - sp, 90); // Schneidplatte
   rect(s, cx - 240, 190, 170 - sp, 30); rect(s, cx + 70 + sp, 190, 170 - sp, 30); // Streifen
   rect(s, cx - 70, 196, 140, 30, { opacity: 0.75 }); // Butzen / Werkstück, wird ausgeschnitten
-  kraft(s, cx, 10, cx, 46, o.F ?? 'F', cx + 14, 34);
+  if (!(o.zeigeSoll && o.art !== 'ausschneiden')) kraft(s, cx, 10, cx, 46, o.F ?? 'F', cx + 14, 34);
   if (o.u) {
     line(s, cx + 70, 266, cx + 70 + sp, 266, { stroke: C.L, 'stroke-width': 1.4 });
     line(s, cx + 40, 266, cx + 70, 266, { stroke: C.L, 'stroke-width': 1.4, 'marker-end': ref(s, 'D') });
@@ -359,7 +369,7 @@ export function schneidwerkzeug(o: { art?: 'lochen' | 'ausschneiden'; u?: string
   }
   if (o.zeigeSoll) {
     const loch = o.art !== 'ausschneiden';
-    massH(s, loch ? cx - 70 : cx - 70 - sp, loch ? cx + 70 : cx + 70 + sp, loch ? 40 : 322, loch ? 'Sollmass am Stempel' : 'Sollmass an der Schneidplatte', loch ? 50 : 310);
+    massH(s, loch ? cx - 70 : cx - 70 - sp, loch ? cx + 70 : cx + 70 + sp, loch ? 40 : 356, loch ? 'Sollmass am Stempel' : 'Sollmass an der Schneidplatte', loch ? 50 : 310);
   }
   name(s, cx - 80, 120, 'Schneidstempel', 'end');
   name(s, cx - 160, 290, 'Schneidplatte');
@@ -368,15 +378,18 @@ export function schneidwerkzeug(o: { art?: 'lochen' | 'ausschneiden'; u?: string
 }
 
 /** Schnittteil: Rechteck a × b mit Loch ⌀d oder Scheibe ⌀D mit Vierkantloch. */
-export function schnittteil(o: { form: 'platte' | 'scheibe'; a?: string; b?: string; d?: string }): S {
+export function schnittteil(o: { form: 'platte' | 'scheibe'; a?: string; b?: string; d?: string; loecher?: number; quadrat?: boolean }): S {
   const s = blatt(300, 'Schnittteil');
   if (o.form === 'platte') {
-    rect(s, 190, 70, 260, 170);
-    s.append(el('circle', { cx: 320, cy: 155, r: 36, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
-    massH(s, 190, 450, 40, o.b ?? 'b', 70);
-    massV(s, 70, 240, 150, o.a ?? 'a', 190);
-    txt(s, 370, 130, o.d ?? '⌀d', { fill: C.L, 'font-weight': 600 });
-    line(s, 352, 132, 345, 130, { stroke: C.L });
+    const n = o.loecher ?? 1;
+    const w = o.quadrat ? 170 : 340, x0 = 320 - w / 2;
+    rect(s, x0, 70, w, 170);
+    const r = n <= 1 ? 36 : n <= 3 ? 30 : 22;
+    const xs = n <= 1 ? [320] : Array.from({ length: n }, (_, i) => x0 + (w * (i + 1)) / (n + 1));
+    if (n > 0) xs.forEach((x) => s.append(el('circle', { cx: x, cy: 155, r, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 })));
+    massH(s, x0, x0 + w, 40, o.b ?? 'b', 70);
+    massV(s, 70, 240, x0 - 40, o.a ?? 'a', x0);
+    if (n > 0) txt(s, 320, 280, o.d ?? '⌀d', { 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
   } else {
     s.append(el('circle', { cx: 320, cy: 150, r: 110, fill: BLECH, stroke: C.INK, 'stroke-width': 1.6 }));
     rect(s, 285, 115, 70, 70, { fill: '#fff' });

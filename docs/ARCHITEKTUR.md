@@ -139,6 +139,7 @@ app/
 | Druck und Hydraulik (Physik) | TB S. 39–40, RB S. 95–105 | neu/#/physik/druck (28 Aufgaben dr1–dr28, 7 Lernkarten) |
 | Wärme (Physik) | TB S. 51–52, RB S. 130–135, FK S. 98 | neu/#/physik/waerme (28 Aufgaben wa1–wa28, 7 Lernkarten; Längenänderung, Schwindung, Wärmemenge, Wärmeleitung, Heizwert) |
 | Elektrische Leistung und Arbeit (Elektrotechnik) | TB S. 53–56, RB S. 136–151 | neu/#/elektro/eleistung (31 Aufgaben el1–el31, 6 Lernkarten; Leistung, Stromkosten, Motoren, Transformator). Dazu Grundgrössen g22–g34 und gemischte Schaltung p24–p26 |
+| Umformen und Schneiden (Fertigungstechnik) | neu geschrieben nach FK S. 111–130, TB S. 379–391, RB S. 239–251, NA S. 199–204 (Paket P47) | neu/#/fertigung/umformen (48 Aufgaben um1–um48, 7 Lernkarten, 21 Einträge Nachschlagen in `umformen/extra.ts`, Rechnungen in `umformen/rechnen.ts`, Bilder `verfahren`, `biegeverfahren`, `biegeteil`, `napf`, `ziehstufen`, `ziehwerkzeug`, `schneidwerkzeug`, `schnittteil`, `kraftHub`, `presse`, `streifen`, `strahlschneiden` (Blueprint), `brennFehler`; Buchtest `tests/umformen-buch.test.ts`) |
 
 ## Toleranzindikator (geometrische Tolerierung)
 - `core/gps.ts`: Symbole (ISO 1101) mit Art und Bezugsregel, `GtZeile` (sym, zone, wert, mod, bezug[3]), `z()` als Kurzform, `pruefeRahmen()` nennt alle Fehler mit Grund (Formtoleranz mit Bezug, ⌀ fehlt, Bezüge vertauscht, A-B, gestapelt vertauscht).
