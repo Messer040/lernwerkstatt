@@ -14,6 +14,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P55 Werkstoffe: Übersicht und Eigenschaften | LW 6 Agenten P30–P37 | `werkstoff/grundlagen` | 12.12. 00:20 | 12.12. 09:23: Kapitel mit 54 Aufgaben, Bildern, Begriffen, Nachschlagen, Buchtest gepusht (037c97b) | Bildcheck, Screenshots 390 px, Antwortlängen, Docs |
 | P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | `werkstoff/pruefung` | 12.12. 00:32 | – | siehe BUECHER.md |
 | P46 Urformen und additive Fertigung | LW 6 Agenten P30–P37 | `fertigung/urformen` | 12.12. 00:37 | – | siehe BUECHER.md |
+| P52 Pneumatik | LW 6 Agenten P30–P37 | `steuerung/pneumatik` | 12.12. 09:32 | – | siehe BUECHER.md |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
