@@ -25,6 +25,7 @@ import * as GM from './elektro/gemischt/extra';
 import * as SI from './elektro/sicherheit/extra';
 import * as FG from './maschinen/fuegen/extra';
 import * as SV from './maschinen/schrauben/extra';
+import * as GW from './zeichnung/gewinde/extra';
 import * as UMF from './fertigung/umformen/extra';
 import * as PN from './steuerung/pneumatik/extra';
 import * as GC from './steuerung/grafcet/extra';
@@ -857,6 +858,7 @@ FORMELN['elektro/gemischt'] = GM.FORMELN;
 FORMELN['elektro/sicherheit'] = SI.FORMELN;
 FORMELN['maschinen/fuegen'] = FG.FORMELN;
 FORMELN['maschinen/schrauben'] = SV.FORMELN;
+FORMELN['zeichnung/gewinde'] = { ...FORMELN['zeichnung/gewinde'], ...GW.FORMELN };
 FORMELN['fertigung/urformen'] = { ur9: [] }; // Tabellenwert ablesen, keine Formel
 FORMELN['fertigung/umformen'] = UMF.FORMELN;
 FORMELN['steuerung/pneumatik'] = PN.FORMELN;

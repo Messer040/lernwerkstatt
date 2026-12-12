@@ -3,12 +3,17 @@ import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_S121 } from './aufgaben-s121';
 import { AUFGABEN_NA } from './aufgaben-na';
+import { AUFGABEN_MW } from './aufgaben-mw';
 
 export const gewinde: Kapitel = {
   id: 'gewinde',
   title: 'Gewinde und Schrauben darstellen',
-  kurz: 'Aussen- und Innengewinde, Seitenansicht, Freistiche, Baugruppen, Kernloch und Gewindetiefe, Schraubenverbindungen (TB S. 121), Normen-Auszug S. 82–84, Bezeichnung und Tabellen',
+  kurz: 'Gewindearten und -masse (Machine World 2.1), Aussen- und Innengewinde, Seitenansicht, Freistiche, Baugruppen, Kernloch und Gewindetiefe, Schraubenverbindungen (TB S. 121), Normen-Auszug S. 82–84, Bezeichnung und Tabellen',
   formeln: [
+    { name: 'Steigungswinkel (MW S. 11)', f: 'tan α = P : (π · d₂)', g: 'Abgewickelte Schraubenlinie = schiefe Ebene. MW und FK: α, TB S. 231: φ. M16: α = 2,48°' },
+    { name: 'Gewindemasse (TB S. 214)', f: 'd₂ = d − 0,6495 · P · d₃ = d − 1,2269 · P · h₃ = 0,6134 · P', g: 'Innengewinde: D₁ = d − 1,0825 · P, H₁ = 0,5413 · P. Passgrössen: Flanken-⌀, Steigung, Flankenwinkel' },
+    { name: 'Gangzahl (TB S. 212, NA S. 236)', f: 'n = Ph : P', g: 'Ph Steigung, P Teilung. NA: Tr48×16 (P8) = zweigängig. TB schreibt M 16 x Ph 3 P 1,5' },
+    { name: 'Flankenwinkel', f: 'M 60° · G/R/Rp 55° · Tr 30° · S 3° + 30° = 33° · Rd 30°', g: 'Befestigung: M (Regel, Fein), Rohrgewinde. Bewegung: Tr, S (einseitig hohe Kraft), Rd (rauer Betrieb)' },
     { name: 'Aussengewinde', f: 'Aussen-Ø breit · Kern-Ø schmal', g: 'Ende der nutzbaren Gewindelänge: breite Linie. Gilt für alle Gewindearten' },
     { name: 'Innengewinde im Schnitt', f: 'Kern-Ø breit · Aussen-Ø schmal', g: 'nutzbare Gewindetiefe breit; Schraffur bis zur breiten Linie' },
     { name: 'Seitenansicht', f: 'schmale Linie als ¾-Kreis', g: 'Fase wird nicht gezeichnet. Aussen: Kern = ¾-Kreis. Innen: Aussen-Ø = ¾-Kreis' },
@@ -30,6 +35,7 @@ export const gewinde: Kapitel = {
     { name: 'Gewinde in der Baugruppe', f: 'Aussengewinde verdeckt Innengewinde', g: 'Schrauben, Muttern, Scheiben längs nicht schneiden; Trennfuge als Kante bis zur Schraube; Gewindeanfasung weglassen' },
   ],
   karten: [
+    { id: 'grundlagen', title: 'Gewindearten und Gewindemasse (MW 2.1)', ziel: 'Du kennst Steigung, Flanken- und Kerndurchmesser, Gangzahl und Drehsinn, unterscheidest M, Tr, S, Rd und G und rechnest den Steigungswinkel.' },
     { id: 'aussen', title: 'Aussengewinde', ziel: 'Du zeichnest Aussen- und Kerndurchmesser und die nutzbare Länge mit der richtigen Linie.' },
     { id: 'innen', title: 'Innengewinde', ziel: 'Du zeichnest das Grundloch im Schnitt und verdeckt richtig und kennst die Herstellung.', hilfreich: ['aussen'] },
     { id: 'ansicht', title: 'Seitenansicht', ziel: 'Du erkennst die richtige Seitenansicht mit dem ¾-Kreis.', hilfreich: ['aussen', 'innen'] },
@@ -39,6 +45,12 @@ export const gewinde: Kapitel = {
     { id: 'bemassen', title: 'Bemassen und berechnen', ziel: 'Du bemasst Gewinde und rechnest Kernloch, Gewindetiefe und Bohrlochtiefe.', hilfreich: ['innen'] },
   ],
   begriffe: [
+    { wort: 'Flankendurchmesser d₂', erkl: 'Durchmesser, auf dem Zahn und Lücke gleich breit sind. Passgrösse von Schraube und Mutter. M10: 9,03 mm (TB S. 214).' },
+    { wort: 'Steigungswinkel', erkl: 'Winkel der abgewickelten Schraubenlinie: tan α = P : (π · d₂). Klein bei Befestigungsgewinden → Selbsthemmung.' },
+    { wort: 'Teilung P', erkl: 'Abstand zweier Nachbarzähne. Bei mehrgängigen Gewinden ist die Steigung Ph = n · P.' },
+    { wort: 'Mehrgängiges Gewinde', erkl: 'Mehrere Gewindegänge nebeneinander, grosse Steigung. Bezeichnung Tr40×14 (P7): Ph 14, P 7, zweigängig.' },
+    { wort: 'Sägengewinde', erkl: 'Unsymmetrisches Bewegungsgewinde S, Flanken 3° und 30°. Nimmt einseitig sehr hohe Axialkräfte auf (Pressen).' },
+    { wort: 'Rohrgewinde', erkl: 'Flankenwinkel 55°. G zylindrisch, nicht dichtend. R kegelig aussen mit Rp zylindrisch innen: dichtet im Gewinde.' },
     { wort: 'Nenndurchmesser d', erkl: 'Gewinde-Aussendurchmesser, steht in der Bezeichnung: M10 = 10 mm.' },
     { wort: 'Kerndurchmesser', erkl: 'Durchmesser am Grund der Gewindegänge (aussen) bzw. Kernloch (innen).' },
     { wort: 'Steigung P', erkl: 'Weg, den sich die Schraube bei einer Umdrehung bewegt. Regelgewinde M10: 1,5 mm.' },
@@ -56,5 +68,5 @@ export const gewinde: Kapitel = {
     { wort: 'Befestigungs- und Bewegungsgewinde', erkl: 'Befestigung: Schrauben, Muttern. Bewegung: z. B. Spindeln an Maschinen.' },
   ],
   erkl: ERKL['gewinde'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA, ...AUFGABEN_MW],
 };

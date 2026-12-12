@@ -60,3 +60,38 @@ export function freistichText(d: number, art: 'aussen' | 'innen') {
   const f = art === 'aussen' ? freistichAussen(d) : freistichInnen(d);
   return `⌀${fz(f.dg)} ${art === 'aussen' ? 'h13' : 'H13'}×${fz(f.g)}×R${fz(f.r)}`;
 }
+
+// ---------------------------------------------------------------- Machine World 2.1 (P57, 12.12.2026)
+/**
+ * Metrisches ISO-Regelgewinde, Nennmasse (TB S. 214): Steigung P, Flanken-⌀ d₂ = D₂, Kern-⌀ d₃ (aussen), D₁ (innen),
+ * Gewindetiefe h₃ (aussen), H₁ (innen).
+ */
+export const REGEL_MASSE: Record<number, { P: number; d2: number; d3: number; D1: number; h3: number; H1: number }> = {
+  6: { P: 1, d2: 5.35, d3: 4.77, D1: 4.92, h3: 0.61, H1: 0.54 },
+  8: { P: 1.25, d2: 7.19, d3: 6.47, D1: 6.65, h3: 0.77, H1: 0.68 },
+  10: { P: 1.5, d2: 9.03, d3: 8.16, D1: 8.38, h3: 0.92, H1: 0.81 },
+  12: { P: 1.75, d2: 10.86, d3: 9.85, D1: 10.11, h3: 1.07, H1: 0.95 },
+  16: { P: 2, d2: 14.7, d3: 13.55, D1: 13.84, h3: 1.23, H1: 1.08 },
+  20: { P: 2.5, d2: 18.38, d3: 16.93, D1: 17.29, h3: 1.53, H1: 1.35 },
+  24: { P: 3, d2: 22.05, d3: 20.32, D1: 20.75, h3: 1.84, H1: 1.62 },
+  30: { P: 3.5, d2: 27.73, d3: 25.71, D1: 26.21, h3: 2.15, H1: 1.89 },
+};
+/** Formeln TB S. 214 (Nennprofil): gelten für Regel- und Feingewinde. */
+export const gewindeMasse = (d: number, P: number) => ({
+  d2: d - 0.6495 * P, d3: d - 1.2269 * P, D1: d - 1.0825 * P, h3: 0.6134 * P, H1: 0.5413 * P,
+});
+/** Feingewinde (NA Tab. 234/1): d, P, d₂, d₃. */
+export const FEIN_MASSE: [number, number, number, number][] = [
+  [8, 1, 7.35, 6.773], [10, 1.25, 9.188, 8.466], [12, 1.5, 11.026, 10.16], [16, 1.5, 15.026, 14.16], [20, 1.5, 19.026, 18.16], [24, 2, 22.701, 21.546],
+];
+/** Steigungswinkel in Grad: tan α = P_h : (π · d₂) (MW S. 11, FK S. 428; TB S. 231 schreibt φ). */
+export const steigungsWinkel = (Ph: number, d2: number) => (Math.atan(Ph / (Math.PI * d2)) * 180) / Math.PI;
+/** Gangzahl n = P_h : P (TB S. 212 und 215). */
+export const gangzahl = (Ph: number, P: number) => Ph / P;
+/** Rundgewinde und Whitworth-Gewinde: Steigung aus Gängen pro Zoll, 1 inch = 25,4 mm. */
+export const steigungAusZoll = (gaengeProZoll: number) => 25.4 / gaengeProZoll;
+/** Zylindrisches Rohrgewinde G (TB S. 216): Aussen-⌀ d, Steigung P, Gänge je inch Z. */
+export const ROHR_G: Record<string, { d: number; P: number; Z: number }> = {
+  '1/8': { d: 9.728, P: 0.907, Z: 28 }, '1/4': { d: 13.157, P: 1.337, Z: 19 }, '3/8': { d: 16.662, P: 1.337, Z: 19 },
+  '1/2': { d: 20.955, P: 1.814, Z: 14 }, '3/4': { d: 26.442, P: 1.814, Z: 14 }, '1': { d: 33.249, P: 2.309, Z: 11 },
+};

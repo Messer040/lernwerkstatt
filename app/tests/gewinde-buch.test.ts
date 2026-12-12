@@ -79,3 +79,57 @@ describe('Auswahlantworten gw24–gw34 (Kontrolle 11.12.)', () => {
     }
   });
 });
+
+// ---- P57: Machine World 2.1 (Gewinde-Grundlagen), Werte nach TB S. 212–216 und NA S. 234–237
+import { FEIN_MASSE, REGEL_MASSE, ROHR_G, gangzahl, gewindeMasse, steigungAusZoll, steigungsWinkel } from '../src/faecher/zeichnung/gewinde/daten';
+import { AUFGABEN_MW } from '../src/faecher/zeichnung/gewinde/aufgaben-mw';
+import { WINKEL } from '../src/faecher/zeichnung/gewinde/bilder-mw';
+
+describe('Machine World 2.1: Gewindemasse und Gewindearten', () => {
+  it('Formeln TB S. 214 treffen die Tabellenwerte (±0,01 mm)', () => {
+    for (const [d, t] of Object.entries(REGEL_MASSE)) {
+      const g = gewindeMasse(Number(d), t.P);
+      expect(Math.abs(g.d2 - t.d2)).toBeLessThanOrEqual(0.011);
+      expect(Math.abs(g.d3 - t.d3)).toBeLessThanOrEqual(0.011);
+      expect(Math.abs(g.D1 - t.D1)).toBeLessThanOrEqual(0.011);
+      expect(Math.abs(g.h3 - t.h3)).toBeLessThanOrEqual(0.011);
+      expect(Math.abs(g.H1 - t.H1)).toBeLessThanOrEqual(0.011);
+    }
+    for (const [d, P, d2, d3] of FEIN_MASSE) {
+      expect(gewindeMasse(d, P).d2).toBeCloseTo(d2, 2);
+      expect(gewindeMasse(d, P).d3).toBeCloseTo(d3, 2);
+    }
+  });
+  it('Steigungswinkel: MW mit d₂ (Tr20×4: 4,05°); FK S. 428 nennt 3,64° = mit d gerechnet; M16 → 2,48°', () => {
+    expect(steigungsWinkel(4, 18)).toBeCloseTo(4.05, 2);
+    expect(steigungsWinkel(4, 20)).toBeCloseTo(3.64, 2);
+    expect(steigungsWinkel(2, 14.7)).toBeCloseTo(2.48, 2);
+  });
+  it('Gangzahl: MW Tr40×14 (P7) → 2, NA Tr48×16 (P8) → 2, FK Tr32×18 P6 → 3, TB M16×Ph3 P1,5 → 2', () => {
+    expect(gangzahl(14, 7)).toBe(2);
+    expect(gangzahl(16, 8)).toBe(2);
+    expect(gangzahl(18, 6)).toBe(3);
+    expect(gangzahl(3, 1.5)).toBe(2);
+  });
+  it('Zoll-Steigungen: MW Rd16 → 3,175; NA Rd 40×1/6 → 4,233; TB G 3/8 → 1,337', () => {
+    expect(steigungAusZoll(8)).toBeCloseTo(3.175, 3);
+    expect(steigungAusZoll(6)).toBeCloseTo(4.233, 3);
+    for (const g of Object.values(ROHR_G)) expect(steigungAusZoll(g.Z)).toBeCloseTo(g.P, 3);
+  });
+  it('Flankenwinkel wie FK S. 429 und TB S. 214/215', () => {
+    expect(WINKEL).toEqual({ M: 60, MF: 60, G: 55, Tr: 30, S: 33, Rd: 30 });
+  });
+  it('gw42 erster Aufruf = MW-Tabelle (Rd16, P = 3,175)', () => {
+    const t = AUFGABEN_MW.find((x) => x.id === 'gw42')!;
+    const a = t.asks(t.gen()) as { k: string; v?: number }[];
+    expect(a[2].v).toBe(16);
+    expect(a[3].v).toBe(30);
+    expect(a[4].v).toBeCloseTo(3.175, 3);
+  });
+  it('gw41 erster Aufruf = MW Tr40×14 (P7): zweigängig', () => {
+    const t = AUFGABEN_MW.find((x) => x.id === 'gw41')!;
+    const a = t.asks(t.gen()) as { v: number }[];
+    expect(a[0].v).toBe(14);
+    expect(a[1].v).toBe(2);
+  });
+});
