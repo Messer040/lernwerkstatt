@@ -9,13 +9,13 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | `werkstoff/pruefung` | 12.12. 00:32 | 12.12. 09:54: Kapitel `werkstoff/werkstoffpruefung` mit 56 Aufgaben, Formelkarte, Karten, Nachschlagen, Buchtest (Tests grün) | Screenshots 390 px, Bild-Check, Aufgabenbank RB S. 114–119, Abschluss |
 | P52 Pneumatik | LW 6 Agenten P30–P37 | `steuerung/pneumatik` | 12.12. 09:32 | 12.12. 10:18: Kapitel mit 45 Aufgaben pn1–pn45, Schaltzeichen, Schaltpläne, Karten, Nachschlagen, Buchtest, Aufgabenbank gepusht (f374f03) | Bildcheck 16 Startwerte, Screenshots 390 px, Docs |
 | Q2 Kontrolle nach P39–P55: Bild-Check-Funde in fertigen Kapiteln (u. a. logik/lo8), Tests stabil | LW 6 Agenten P30–P37 | nur fertige Kapitel (nicht fertigung/urformen, werkstoff/kunststoffe, werkstoff/pruefung, steuerung/pneumatik) | 12.12. 09:35 | 12.12. 09:54: Bild-Check `--kapitel`/`--fach`/`--alle`, Screenshots je Bild, Wartezeit 240 s; fr6, fr16, bo30, d8, w6 behoben (ac974b6) | Tests LAEUFE=1000, dann Bild-Check 1–16 auf neuem main |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | 12.12. 10:26 | Neues Kapitel `werkstoff/werkstoffpruefung`: 56 Aufgaben wp1–wp56 (Zugversuch, σ-ε-Diagramm, R_p0,2, Hooke/E-Modul, Kerbschlag, Wöhler, HBW/HV/HRC, Umwertung, ZfP), 18 Formeln, 18 Karteikarten, 15 Nachschlagen, Buchtest, Aufgabenbank RB S. 114–119 (16), bildcheck Startwerte 1–16 ohne Funde im Kapitel |
 | P46 Urformen und additive Fertigung | LW 6 Agenten P30–P37 | 12.12. 10:11 | Neues Kapitel `fertigung/urformen`: 47 Aufgaben ur1–ur47 (Sandform, Modellfarben, Schwindmass, Formschräge, Rohgussmass, Giessverfahren, Gussfehler, Extruder, Spritzgiessen, Kühlzeit, Dosierung, Zuhaltekraft, SL/FLM/3D-Printing/Laserschmelzen), Buchtest, Aufgabenbank 14 Einträge, bildcheck 1–16 ohne Funde im Kapitel |
 | P54 CNC-Grundlagen | LW P54 CNC | 12.12. 10:09 | Neues Kapitel `fertigung/cnc`: 44 Aufgaben cn1–cn44 (Achsen, M/W/R/T, Absolut-/Kettenmass, Polarkoordinaten, Konturpunkte, G02/G03 mit I/J/K, Korrekturen Q/L/Lage, G41/G42, Programmaufbau, G90/G91 verfolgen), 18 Karteikarten, 15 Nachschlagen, Buchtest, bildcheck 6 Startwerte ohne Funde |
 | P47 Umformen und Schneiden | LW P47 Umformen | 12.12. 10:04 | Neues Kapitel `fertigung/umformen`: 48 Aufgaben um1–um48 (Biegen, Tiefziehen, Schneidkraft, Pressen, Schneidspalt, Streifen, Strahlschneiden), 13 Karten, 21 Nachschlagen, Buchtest, bildcheck ohne Funde |
@@ -25,4 +25,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P51 Fach Steuerungstechnik + Logik | LW 6 Agenten P30–P37 | 12.12. 09:26 | Neues Fach `steuerung` mit Kapitel «Steuern, Regeln, Logik»: 43 Aufgaben lo1–lo43, 22 Karten, 12 Nachschlagen, Logik im Code, Buchtest, Aufgabenbank 19 Einträge, bildcheck ohne neue Funde |
 | P43 Bohren, Senken, Reiben | LW 6 Agenten P30–P37 | 12.12. 00:33 | Neues Kapitel `fertigung/bohren`: 39 Aufgaben bo1–bo39, 13 Karten, 12 Nachschlagen, Buchtest, Aufgabenbank 16 Einträge, bildcheck ohne Funde im Kapitel |
 | Q1 Kontrolle nach P28–P48 | LW 6 Agenten P30–P37 | 12.12. 00:35 | Tests 3× grün, sv32 behoben (Generator), Zeitlimite für LAEUFE-Stresstest, Bild-Check Startwerte 1–16 ohne neue Funde (la35, ke6, z9, w1, v3/v4, Biegen Schrift 16), 18 Ausnahmen gelöscht; Ursache der Widersprüche in VERBESSERUNGEN |
-| P50 Werkstückelemente | LW 6 Agenten P30–P37 | 12.12. 00:19 | Neues Kapitel `zeichnung/werkstueckelemente`: 42 Aufgaben we1–we42 (Kanten ISO 13715, Zentrierbohrung ISO 6411/DIN 332, Freistich DIN 509, Rändel, Butzen, Neigung), Bausteine `core/draw/werkstueck.ts`, Buchtest, bildcheck ohne Funde |
