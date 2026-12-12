@@ -5,11 +5,48 @@ import type { Begriff } from '../../core/types';
 import * as D from './drehen/bilder';
 import * as BO from './bohren/bilder';
 import * as FR from './fraesen/bilder';
+import * as UR from './urformen/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
 
 export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
+  urformen: [
+    q('Wie heisst die Hauptgruppe der Fertigungsverfahren, bei der aus formlosem Stoff ein fester Körper entsteht?', 'Urformen',
+      'Der Zusammenhalt des Werkstoffs entsteht erst beim Verfahren. Beispiele: Giessen, Spritzgiessen, Extrudieren, Sintern.', { bild: () => UR.hauptgruppen({ hervor: 0 }) }),
+    q('Wie heisst der Teil der Gussform, der beim Schwinden flüssiges Metall nachliefert?', 'Speiser',
+      'Er verhindert Lunker. Er sitzt an der dicksten Stelle und muss länger flüssig bleiben als das Gussstück.', { bild: () => UR.sandform() }),
+    q('Wie heisst der Formteil aus Sand, der eine Bohrung im Gussstück ausspart?', 'Kern',
+      'Er wird im Kernkasten hergestellt und liegt mit den Kernmarken in den Kernlagern.', { falle: 'Kernmarken sind am Modell schwarz gestrichen.' }),
+    q('Wie heisst das Prozentmass, um das ein Modell grösser sein muss als das Gussstück?', 'Schwindmass S',
+      'l_1 = l · 100 % : (100 % − S). GJL 1 %, Stahlguss 2 %, Al-Legierungen 1,2 %.', { bild: () => UR.modell({ S: 'S in %' }), merk: 'Modell = 100 %.' }),
+    q('Wie heisst die Neigung an den Seitenflächen des Modells, damit es sich aus dem Sand heben lässt?', 'Formschräge',
+      'Tabellenbuch: T in mm je nach Höhe H, Aushebefläche und Formerei, z. B. 1 mm bis 30 mm Höhe.', { bild: () => UR.formschraege() }),
+    q('Wie heisst eine Gussform, die beim Entformen zerstört wird?', 'verlorene Form',
+      'Meist aus Quarzsand und Binder. Gegenteil: Dauerform aus Stahl für viele Abgüsse.'),
+    q('Wie heisst das Giessverfahren mit Wachsmodell und Keramikschale für dünnwandige Turbinenschaufeln?', 'Feingiessen',
+      'Auch Wachsausschmelzverfahren. Form wird bei etwa 1000 °C gebrannt und heiss abgegossen.'),
+    q('Wie heisst das Verfahren, bei dem Zink- oder Aluminiumschmelze mit hohem Druck in eine Stahlform gepresst wird?', 'Druckgiessen',
+      'Warmkammer: Zn, Pb, Sn, Mg. Kaltkammer: Al, Cu. Grosse Serien, dünne Wände.', { bild: () => UR.druckguss('kalt') }),
+    q('Wie heisst der Schwindungshohlraum, der entsteht, wenn kein flüssiges Metall mehr nachfliessen kann?', 'Lunker',
+      'Abhilfe: Speiser an die dickste Stelle, gussgerecht konstruieren.', { bild: () => UR.gussfehler('Lunker', { name: true }), falle: 'Gasblasen sind rund und kommen von Gasen, nicht von der Schwindung.' }),
+    q('Wie heisst der Gussfehler, bei dem Ober- und Unterkasten gegeneinander verschoben waren?', 'versetzter Guss',
+      'Ursache: schlechte Führung der Formkästen.', { bild: () => UR.gussfehler('Versetzter Guss', { name: true }) }),
+    q('Wie heisst das stetige Verfahren, bei dem eine Schnecke Kunststoff durch eine Profildüse zu einem endlosen Strang presst?', 'Extrudieren',
+      'Dreizonenschnecke: Einzugs-, Kompressions-, Meteringzone. Produkte: Rohre, Profile, Platten.', { bild: () => UR.extruder() }),
+    q('Wie heisst das taktweise Verfahren, bei dem Formmasse in ein gekühltes Werkzeug gespritzt wird?', 'Spritzgiessen',
+      'Zyklus: schliessen, einspritzen, nachdrücken, kühlen und dosieren, öffnen, auswerfen.', { bild: () => UR.spritzmaschine() }),
+    q('Wie heisst die Kraft, mit der die Schliesseinheit das Werkzeug gegen den Spritzdruck geschlossen hält?', 'Zuhaltekraft F_Z',
+      'F_Z = F_A · j mit F_A = p_W · A_p (1 bar = 10 N/cm²).', { bild: () => UR.formnest({ n: 2, kraefte: true }) }),
+    q('Wie heisst die Zeit vom Ende des Einspritzens bis zum Öffnen des Werkzeugs?', 'Kühlzeit t_K',
+      't_K = s · (1 + 2 · s) bei Werkzeug bis 60 °C. Sie besteht aus Nachdruckzeit und Restkühlzeit.', { bild: () => UR.kuehlDiagramm({ s: 3, zeige: true }) }),
+    q('Wie heisst das additive Verfahren, bei dem ein Laser flüssiges Harz Schicht für Schicht aushärtet?', 'Stereolithografie',
+      'Abkürzung SL. Beste Detailwiedergabe, braucht Stützen, wird in der UV-Kammer nachvernetzt.', { bild: () => UR.druckverfahren('sl') }),
+    q('Wie heisst das Verfahren, bei dem ein Laser Metallpulver im Pulverbett örtlich ganz aufschmilzt?', 'Selektives Laserschmelzen',
+      'Fast 100 % dichtes Gefüge, Serieneigenschaften. Normen-Auszug: Laser-Strahlschmelzen LBM.', { bild: () => UR.druckverfahren('slm') }),
+    q('Wie heisst die generative Herstellung von Werkzeugen und Werkzeugeinsätzen?', 'Rapid Tooling',
+      'Z. B. Formeinsätze mit oberflächennahen Kühlkanälen oder Reparatur durch Laserauftragsschweissen.', { falle: 'Rapid Manufacturing = Endprodukte, Rapid Prototyping = Muster.' }),
+  ],
   bohren: [
     q('Wie heisst der Winkel zwischen den beiden Hauptschneiden eines Spiralbohrers?', 'Spitzenwinkel σ',
       'Normalfall 118°. Typ W 130°. Kleiner Winkel zentriert gut, grosser Winkel verläuft eher.', { bild: () => BO.bohrer({ sigmaText: 'σ = 118°' }) }),

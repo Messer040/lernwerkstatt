@@ -829,3 +829,4 @@ FORMELN['elektro/gemischt'] = GM.FORMELN;
 FORMELN['elektro/sicherheit'] = SI.FORMELN;
 FORMELN['maschinen/fuegen'] = FG.FORMELN;
 FORMELN['maschinen/schrauben'] = SV.FORMELN;
+FORMELN['fertigung/urformen'] = { ur9: [] }; // Tabellenwert ablesen, keine Formel
