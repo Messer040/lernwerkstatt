@@ -48,7 +48,7 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'wg-zugprobe': () => B.zugprobe(),
   'wg-hochofen': () => B.hochofen(),
   'wg-konverter': () => B.konverter(1),
-  'wg-ghs': () => B.ghsReihe(['GHS01', 'GHS02', 'GHS03', 'GHS04']),
+  'wg-ghs': () => B.ghsTafel(),
   'wg-schutz': () => B.rangfolge('Rangfolge der Schutzmassnahmen', SCHUTZ),
   'wg-energie': () => B.energie(),
 };

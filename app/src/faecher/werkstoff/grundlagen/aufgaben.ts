@@ -103,7 +103,7 @@ export const AUFGABEN: Task[] = [
       const falschLeicht = pick(schwer), falschSchwer = pick(leicht);
       return { art: pick(['L', 'S'] as const), falschLeicht, falschSchwer, p: pos() };
     },
-    draw: () => B.koerper({ form: 'platte', l: 300, b: 150, h: 20, werkstoff: 'Leicht oder Schwer?' }),
+    draw: () => B.stoffTabelle(['Mg', 'Al', 'Ti', 'Zn', 'Fe', 'Cu', 'Pb'], ['rho']),
     text: (p) => p.art === 'L'
       ? `Ein Lernender ordnet als Leichtmetalle ein: Aluminium, Magnesium, Titan, ${SW[p.falschLeicht].name.replace(', rein', '')}. Welches Metall ist falsch?`
       : `Ein Lernender ordnet als Schwermetalle ein: Kupfer, Zink, Blei, ${SW[p.falschSchwer].name}. Welches Metall ist falsch?`,
@@ -148,7 +148,7 @@ export const AUFGABEN: Task[] = [
       const sp = pick(['rho', 'q', 'c', 'lambda'] as B.Spalte[]);
       return { ids, id, sp };
     },
-    draw: (p) => B.stoffTabelle(p.ids, ['rho', 'schmelz', 'q', 'lambda', 'c'], { mark: p.id }),
+    draw: (p) => B.stoffTabelle(p.ids, ['rho', 'q', 'lambda', 'c'], { mark: p.id }),
     text: (p) => {
       const n: Record<string, string> = { rho: 'die Dichte ρ', q: 'die spezifische Schmelzwärme q', c: 'die spezifische Wärmekapazität c', lambda: 'die Wärmeleitfähigkeit λ' };
       return `Lies aus dem Tabellen-Auszug ${n[p.sp]} von ${SW[p.id].name} ab.`;
@@ -188,7 +188,7 @@ export const AUFGABEN: Task[] = [
       const V = rng(0.4, 3.6, 0.2);
       return { id, V, m: Math.round(SW[id].rho * V * 100) / 100, p: pos() };
     }),
-    draw: (p) => B.koerper({ form: 'platte', l: 300, b: 160, h: 40, werkstoff: `m = ${k(p.m, 2)} kg · V = ${k(p.V, 1)} dm³` }),
+    draw: (p) => B.stoffTabelle([p.id, ...NAH_DICHTE[p.id]].sort((a, b) => SW[a].rho - SW[b].rho), ['rho', 'schmelz']),
     text: (p) => `Ein Werkstück hat die Masse m = ${k(p.m, 2)} kg und das Volumen V = ${k(p.V, 1)} dm³. a) Welche Dichte hat der Werkstoff? b) Um welchen Werkstoff könnte es sich handeln?`,
     asks: (p) => [{ k: 'a) ρ', unit: 'kg/dm³', v: dichte(p.m, p.V), d: 2 },
       wahl('b) Werkstoff', [SW[p.id].name, ...NAH_DICHTE[p.id].map((x) => SW[x].name)], ['', ...NAH_DICHTE[p.id].map((x) => `${SW[x].name} hat ${k(SW[x].rho, 2)} kg/dm³.`)], p.p)],
@@ -361,7 +361,7 @@ export const AUFGABEN: Task[] = [
       const S = kreis(d);
       return { d, st, Fe: Math.round((re * S) / 10) * 10, Fm: Math.round((rm * S) / 10) * 10 };
     }),
-    draw: (p) => B.zugprobe({ S0: `π · (${p.d} mm)² : 4`, F: 'F' }),
+    draw: (p) => B.zugprobe({ S0: `d_0 = ${p.d} mm`, F: 'F' }),
     text: (p) => `Ein Probestab aus ${p.st} (d_0 = ${p.d} mm) wird im Zugversuch belastet. Er beginnt bei F_e = ${k(p.Fe, 0)} N sich zu strecken. Die grösste Kraft ist F_m = ${k(p.Fm, 0)} N. Berechne a) S_0, b) R_e, c) R_m.`,
     asks: (p) => [{ k: 'a) S_0', unit: 'mm²', v: kreis(p.d), d: 2 }, { k: 'b) R_e', unit: 'N/mm²', v: spannung(p.Fe, kreis(p.d)) }, { k: 'c) R_m', unit: 'N/mm²', v: spannung(p.Fm, kreis(p.d)) }],
     fehler: (p) => [{ ask: 1, v: p.Fe / p.d, msg: 'Durch den Durchmesser geteilt. Teile durch die Fläche S_0 = π · d² : 4.' }, { ask: 0, v: Math.PI * p.d * p.d, msg: 'Durch 4 vergessen: S_0 = π · d² : 4.' }],
@@ -471,7 +471,7 @@ export const AUFGABEN: Task[] = [
     title: 'Korrosion vermeiden',
     gen: () => ({ p: pos() }),
     text: () => 'Ein Gestell aus unlegiertem Stahl steht in feuchter Luft. Wie vermeidet man Korrosion für lange Zeit?',
-    asks: (p) => [wahl('Massnahme', ['Oberfläche anstreichen oder beschichten', 'Oberfläche feiner schleifen', 'Gestell vor dem Einbau härten', 'Gestell vor dem Einbau vergüten'], ['', 'Glatter rostet genauso.', 'Härten ändert die Härte, nicht die Korrosion.', 'Vergüten ändert die Festigkeit, nicht die Korrosion.'], p.p % 4)],
+    asks: (p) => [wahl('Massnahme', ['Oberfläche beschichten', 'Oberfläche feiner schleifen', 'Gestell vorher härten', 'Gestell vorher vergüten'], ['', 'Glatter rostet genauso.', 'Härten ändert die Härte, nicht die Korrosion.', 'Vergüten ändert die Festigkeit, nicht die Korrosion.'], p.p % 4)],
     tipps: () => ['Korrosion beginnt an der Oberfläche.', 'Feuchte Luft darf nicht an das Metall.', 'Anstrich, Beschichtung oder Oberflächenbehandlung.'],
     loesung: () => ['<b>Anstreichen oder beschichten</b> (oder eine andere Oberflächenbehandlung).', 'Unlegierter Stahl und Gusseisen rosten an feuchter Luft. Nichtrostende Stähle und viele Cu- und Al-Werkstoffe sind beständig. Mehr: Werkstoff › Korrosion.'],
   }),
@@ -501,7 +501,7 @@ export const AUFGABEN: Task[] = [
     title: 'Maschinenfuss geschweisst statt gegossen?',
     gen: () => ({ p: pos() }),
     text: () => 'Ein Konstrukteur will den Fuss einer Bohrmaschine nicht mehr aus Gusseisen giessen, sondern aus Baustahl-Blech schweissen. Welche Eigenschaft des Gusseisens fehlt dann vor allem?',
-    asks: (p) => [wahl('Eigenschaft', ['gute Schwingungsdämpfung', 'gute Schweissbarkeit', 'hohe Zugfestigkeit', 'hohe Zähigkeit'], ['', 'Baustahl ist besser schweissbar als Gusseisen.', 'Baustahl hat eine höhere Zugfestigkeit.', 'Baustahl ist zäher als Gusseisen.'], p.p % 4)],
+    asks: (p) => [wahl('Eigenschaft', ['Schwingungsdämpfung', 'Schweissbarkeit', 'Zugfestigkeit', 'Kerbschlagzähigkeit'], ['', 'Baustahl ist besser schweissbar als Gusseisen.', 'Baustahl hat eine höhere Zugfestigkeit.', 'Baustahl ist zäher als Gusseisen.'], p.p % 4)],
     tipps: () => ['Warum nimmt die FK für den Fuss Gusseisen?', 'Zwei Gründe: schwierige Form und …', '… Gusseisen dämpft Schwingungen.'],
     loesung: () => ['Es fehlt die <b>gute Schwingungsdämpfung</b> des Gusseisens.', 'Geschweisste Gestelle sind fester und zäher, können aber mehr schwingen. Man füllt sie darum manchmal mit Beton oder Sand.'],
   }),

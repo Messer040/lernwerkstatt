@@ -2,7 +2,7 @@
 // Weisser Stil: Einteilung, Stoffwerte-Tabelle, Verformung, Zugprobe, Ablauf Stahl, Energie, Rangfolgen, GHS-Piktogramme, Etikett, Sicherheitszeichen.
 // Blueprint-Stil: Hochofen und Konverter (Geräte und Abläufe, docs/STIL_BLUEPRINT.md).
 // Wiederverwendet: Stab kalt/warm (physik/waerme), Beanspruchung (werkstoff/beanspruchung), Rohteil (werkstoff/ne-metalle).
-import { blatt, C, el, kraft, line, LB, massH, txt } from '../../../core/draw/svg';
+import { blatt, C, el, gross, kraft, line, LB, massH, txt } from '../../../core/draw/svg';
 import { BP, bpBlatt, e, glanz, strahl, titel, url } from '../../../core/draw/blueprint';
 import { fmt } from '../../../core/zahl';
 import {
@@ -11,7 +11,6 @@ import {
 
 export { stab as dehnStab } from '../../physik/waerme/bilder';
 export { beanspruchung } from '../beanspruchung/bilder';
-export { koerper } from '../ne-metalle/bilder';
 
 type S = SVGSVGElement;
 const ROT = '#d0021b';
@@ -21,42 +20,43 @@ const box = (s: S, x: number, y: number, w: number, h: number, o: Record<string,
 const mitte = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) => txt(s, x, y, t, { 'font-size': FS, 'text-anchor': 'middle', ...o });
 
 // ================================================================ Einteilung der Werkstoffe (FK S. 332)
-/** Baum: Werkstoffe → Metalle / Nichtmetalle / Verbund → Untergruppen. frage = Gruppe mit «?». */
+/** Baum als Liste (handytauglich): Werkstoffe → Hauptgruppen → Untergruppen → Gruppen. frage = Gruppe mit «?». */
 export function einteilung(o: { frage?: Gruppe } = {}) {
-  const s = blatt(400, 'Einteilung der Werkstoffe');
-  box(s, 220, 14, 200, 40, { fill: '#e4e9f2' });
-  mitte(s, 320, 41, 'Werkstoffe', { 'font-weight': 700, 'font-size': 21 });
-  const haupt: [string, number][] = [['Metalle', 140], ['Nichtmetalle', 400], ['Verbund-', 565]];
-  haupt.forEach(([t, x]) => {
-    line(s, 320, 54, x, 88, { stroke: C.GRAU, 'stroke-width': 1.5 });
-    box(s, x - 70, 88, 140, 40, { fill: '#e4e9f2' });
-    mitte(s, x, 115, t, { 'font-weight': 700 });
-  });
-  txt(s, 565, 150, 'werkstoffe', { 'font-size': 17, 'text-anchor': 'middle', fill: C.GRAU });
-  const mittelreihe: [string, number, number][] = [['Eisen-', 75, 140], ['NE-Metalle', 205, 140], ['natürlich', 335, 400], ['künstlich', 465, 400]];
-  mittelreihe.forEach(([t, x, px]) => {
-    line(s, px, 128, x, 172, { stroke: C.GRAU, 'stroke-width': 1.5 });
-    box(s, x - 60, 172, 120, 40);
-    mitte(s, x, 198, t, { 'font-size': 18 });
-  });
-  txt(s, 75, 232, 'werkstoffe', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
-  const blatt2: [Gruppe, number, number, string[]][] = [
-    ['stahl', 40, 75, ['Stähle']], ['guss', 110, 75, ['Guss-', 'eisen']],
-    ['schwer', 170, 205, ['Schwer-', 'metalle']], ['leicht', 240, 205, ['Leicht-', 'metalle']],
-    ['natur', 335, 335, ['Gestein,', 'Holz']], ['kuenstlich', 465, 465, ['Kunststoff,', 'Glas, Keramik']],
-    ['verbund', 565, 565, ['GFK,', 'Hartmetall']],
+  const s = blatt(430, 'Einteilung der Werkstoffe');
+  const Z = 40;
+  // [Ebene, Text, Blätter]
+  const zeilen: [number, string, [Gruppe, string][]][] = [
+    [0, 'Werkstoffe', []],
+    [1, 'Metalle', []],
+    [2, 'Eisenwerkstoffe', [['stahl', 'Stähle'], ['guss', 'Gusseisen']]],
+    [2, 'NE-Metalle', [['schwer', 'Schwermetalle'], ['leicht', 'Leichtmetalle']]],
+    [1, 'Nichtmetalle', []],
+    [2, 'natürlich', [['natur', 'Gestein, Holz']]],
+    [2, 'künstlich', [['kuenstlich', 'Kunststoffe, Glas, Keramik']]],
+    [1, 'Verbundwerkstoffe', [['verbund', 'GFK, Hartmetall']]],
   ];
-  blatt2.forEach(([g, x, px, zeilen]) => {
-    const yTop = g === 'verbund' ? 128 : 212;
-    line(s, px, g === 'stahl' || g === 'guss' ? 240 : yTop, x, 284, { stroke: C.GRAU, 'stroke-width': 1.5 });
-    const fr = o.frage === g;
-    const w = g === 'kuenstlich' ? 120 : g === 'natur' || g === 'verbund' ? 100 : 66;
-    box(s, x - w / 2, 284, w, 66, { fill: fr ? '#fde7ef' : '#fff', stroke: fr ? C.F : C.INK });
-    if (fr) mitte(s, x, 326, '?', { 'font-size': 26, fill: C.F, 'font-weight': 700 });
-    else zeilen.forEach((z, i) => mitte(s, x, 310 + i * 22, z, { 'font-size': 16 }));
+  const X = [20, 50, 90];
+  let yLetzt1 = 0, yLetzt0 = 0;
+  zeilen.forEach(([e, t, bl], i) => {
+    const y = 34 + i * Z * 1.2;
+    if (e > 0) {
+      const xv = X[e - 1] + 10;
+      line(s, xv, (e === 1 ? yLetzt0 : yLetzt1) + 8, xv, y - 7, { stroke: C.GRAU, 'stroke-width': 1.5 });
+      line(s, xv, y - 7, X[e] - 4, y - 7, { stroke: C.GRAU, 'stroke-width': 1.5 });
+    }
+    if (e === 0) yLetzt0 = y;
+    if (e === 1) yLetzt1 = y;
+    txt(s, X[e], y, t, { 'font-size': e === 2 ? 19 : 21, 'font-weight': e < 2 ? 700 : 400, fill: e === 2 ? C.GRAU : C.INK });
+    const breit = bl.length === 1;
+    bl.forEach(([g, n], j) => {
+      const x = breit ? 290 : 290 + j * 175, w = breit ? 330 : 165;
+      const fr = o.frage === g;
+      box(s, x, y - 29, w, 38, { fill: fr ? '#fde7ef' : '#fff', stroke: fr ? C.F : C.INK });
+      mitte(s, x + w / 2, y - 3, fr ? '?' : n, { 'font-size': fr ? 26 : 19, fill: fr ? C.F : C.INK, 'font-weight': fr ? 700 : 400 });
+    });
   });
-  txt(s, 205, 385, 'Grenze Leicht/Schwer: ρ = 5 kg/dm³', { 'font-size': 17, fill: C.L, 'text-anchor': 'middle' });
-  return s;
+  txt(s, 20, 418, 'Grenze Leicht/Schwer: ρ = 5 kg/dm³ (FK, TB)', { 'font-size': 19, fill: C.L });
+  return gross(s, 20);
 }
 
 /** Vom Rohstoff zum Werkstück, mit Hilfsstoffen und Energie (FK S. 333). frage = Index der Stufe. */
@@ -77,14 +77,14 @@ export function rohstoffKette(o: { frage?: number } = {}) {
   mitte(s, 320, 228, 'Hilfsstoffe und Energie', { 'font-weight': 700, fill: C.V });
   mitte(s, 320, 256, 'Kühlschmierstoff · Schmieröl · Strom', { 'font-size': 17, fill: C.V });
   [175, 330, 485].forEach((x) => line(s, x, 198, x, 168, { stroke: C.V, 'stroke-width': 2.5, 'marker-end': `url(#${s.getAttribute('data-mid')}V)` }));
-  return s;
+  return gross(s, 20);
 }
 
 // ================================================================ Stoffwerte-Tabelle (TB S. 124–125)
 export type Spalte = 'rho' | 'schmelz' | 'q' | 'lambda' | 'c' | 'r20' | 'alpha';
 export const SPALTE: Record<Spalte, { kopf: string; einheit: string }> = {
   rho: { kopf: 'ρ', einheit: 'kg/dm³' },
-  schmelz: { kopf: 'Schmelz-', einheit: '°C' },
+  schmelz: { kopf: 'ϑ', einheit: '°C' },
   q: { kopf: 'q', einheit: 'kJ/kg' },
   lambda: { kopf: 'λ', einheit: 'W/(m·K)' },
   c: { kopf: 'c', einheit: 'kJ/(kg·K)' },
@@ -98,7 +98,7 @@ export function zelle(id: StoffId, sp: Spalte): string {
     case 'rho': return w.rhoT ?? fmt(w.rho, 2);
     case 'schmelz': return w.schmelzT ?? (w.schmelz === undefined ? '–' : fmt(w.schmelz, 1));
     case 'q': return w.q === undefined ? '–' : fmt(w.q, 1);
-    case 'lambda': return w.lambdaT ?? (w.lambda === undefined ? '–' : fmt(w.lambda, 1));
+    case 'lambda': return w.lambdaT ?? (w.lambda === undefined ? '–' : fmt(w.lambda, w.lambda < 1 ? 2 : 1));
     case 'c': return fmt(w.c, 2);
     case 'r20': return w.r20T ?? (w.r20 === undefined ? '–' : fmt(w.r20, 4));
     case 'alpha': return w.alpha === undefined ? '–' : `${fmt(w.alpha * 1e6, 2)}·10⁻⁶`;
@@ -108,7 +108,7 @@ export function zelle(id: StoffId, sp: Spalte): string {
 export function stoffTabelle(ids: StoffId[], spalten: Spalte[], o: { frage?: [StoffId, Spalte]; mark?: StoffId } = {}) {
   const zh = 40, y0 = 92;
   const s = blatt(y0 + ids.length * zh + 30, 'Stoffwerte');
-  const x0 = 20, nameW = 200, sw = (600 - nameW) / spalten.length;
+  const x0 = 20, nameW = spalten.length > 4 ? 150 : 180, sw = (600 - nameW) / spalten.length;
   txt(s, x0, 30, 'Auszug Stoffwerte (nach TB)', { 'font-size': 18, fill: C.GRAU });
   box(s, x0, 42, 600, y0 - 42 + ids.length * zh, { fill: '#fff', rx: 0 });
   s.append(el('rect', { x: x0, y: 42, width: 600, height: y0 - 42, fill: '#e4e9f2', stroke: C.INK, 'stroke-width': LB.schmal }));
@@ -116,7 +116,7 @@ export function stoffTabelle(ids: StoffId[], spalten: Spalte[], o: { frage?: [St
   spalten.forEach((sp, j) => {
     const cx = x0 + nameW + sw * j + sw / 2;
     txt(s, cx, 64, SPALTE[sp].kopf, { 'font-size': 17, 'font-weight': 700, 'text-anchor': 'middle' });
-    txt(s, cx, 84, SPALTE[sp].einheit, { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, cx, 87, SPALTE[sp].einheit, { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
     line(s, x0 + nameW + sw * j, 42, x0 + nameW + sw * j, y0 + ids.length * zh);
   });
   ids.forEach((id, i) => {
@@ -130,7 +130,7 @@ export function stoffTabelle(ids: StoffId[], spalten: Spalte[], o: { frage?: [St
       txt(s, cx, y + 27, fr ? '?' : zelle(id, sp), { 'font-size': fr ? 22 : 17, 'text-anchor': 'middle', fill: fr ? C.F : C.L, 'font-weight': fr ? 700 : 400 });
     });
   });
-  return s;
+  return gross(s, 20);
 }
 
 // ================================================================ Verformung (FK S. 336)
@@ -157,19 +157,19 @@ export function verformung(art: Verf | '?', o: { werkstoff?: string } = {}) {
     mitte(s, 520, 262, 'nach dem Entlasten', { 'font-size': 18 });
   } else feld(430, 'nach dem Entlasten', rest, false, rest > 0);
   if (o.werkstoff) txt(s, 20, 34, o.werkstoff, { 'font-size': 19, 'font-weight': 600 });
-  return s;
+  return gross(s, 20);
 }
 
 // ================================================================ Zugprobe (FK S. 337)
 /** Probestab unbelastet und gezogen: L_0, S_0, ΔL, F. frage: welches Mass als «?». */
 export function zugprobe(o: { L0?: string; dL?: string; S0?: string; F?: string; bruch?: boolean } = {}) {
-  const s = blatt(330, 'Probestab im Zugversuch');
+  const s = blatt(360, 'Probestab im Zugversuch');
   const kopf = (x: number, y: number) => s.append(el('rect', { x, y: y - 26, width: 60, height: 52, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
   // unbelastet
   kopf(60, 90); kopf(400, 90);
   s.append(el('rect', { x: 120, y: 76, width: 280, height: 28, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
   massH(s, 150, 370, 50, o.L0 ?? 'L_0', 76);
-  txt(s, 480, 97, o.S0 ? `S_0 = ${o.S0}` : 'S_0', { 'font-size': 19, fill: C.L });
+  txt(s, 620, 97, o.S0 ? `S_0: ${o.S0}` : 'S_0', { 'font-size': 19, fill: C.L, 'text-anchor': 'end' });
   // gezogen
   const y = 230, x1 = 120, x2 = 470;
   kopf(60, y); kopf(x2, y);
@@ -186,8 +186,8 @@ export function zugprobe(o: { L0?: string; dL?: string; S0?: string; F?: string;
   txt(s, 280, y + 80, 'L_0 + ΔL', { 'font-size': 19, fill: C.L, 'text-anchor': 'middle' });
   line(s, 370, 118, 370, y - 16, { stroke: C.GRAU, 'stroke-dasharray': '5 4' });
   txt(s, 420, y - 30, o.dL ?? 'ΔL', { 'font-size': 20, fill: C.L, 'text-anchor': 'middle', 'font-weight': 700 });
-  txt(s, 20, 34, o.bruch ? 'unbelastet und nach dem Bruch' : 'unbelastet und unter Zug', { 'font-size': 18, fill: C.GRAU });
-  return s;
+  txt(s, 320, 350, o.bruch ? 'oben unbelastet, unten nach dem Bruch' : 'oben unbelastet, unten unter Zug', { 'font-size': 18, fill: C.GRAU, 'text-anchor': 'middle' });
+  return gross(s, 20);
 }
 
 // ================================================================ Weg vom Erz zum Halbzeug (FK S. 345–348)
@@ -216,7 +216,7 @@ export function stahlweg(o: { frage?: number } = {}) {
       else line(s, x + 135, y + 72, xn + 135, yn - 2, { stroke: C.R, 'stroke-width': 2.5, 'marker-end': mk });
     }
   });
-  return s;
+  return gross(s, 20);
 }
 
 // ================================================================ Hochofen (Blueprint, FK S. 345)
@@ -240,8 +240,9 @@ export function hochofen(o: { frage?: 'Roheisen' | 'Schlacke' | 'Heissluft' | 'G
   s.append(e('rect', { x: 248, y: 330, width: 144, height: 14, fill: '#d9c27a' }));
   s.append(e('rect', { x: 248, y: 344, width: 144, height: 22, fill: '#ff6b2b', filter: url(s, 'schein') }));
   // Beschickung oben
-  strahl(s, [[320, 20], [320, 64]], BP.TEXT, 2);
-  titel(s, 320, 40, q('Beschickung', 'Erz · Koks · Zuschläge'), { 'font-size': 17, x: 470, 'text-anchor': 'start', fill: o.frage === 'Beschickung' ? BP.F : BP.TEXT });
+  strahl(s, [[380, 36], [330, 64]], BP.TEXT, 2);
+  titel(s, 470, 40, q('Beschickung', 'Erz, Koks,'), { 'font-size': 20, fill: o.frage === 'Beschickung' ? BP.F : BP.TEXT });
+  if (o.frage !== 'Beschickung') titel(s, 470, 64, 'Zuschläge', { 'font-size': 20 });
   // Gichtgas
   strahl(s, [[250, 76], [140, 60]], BP.STRAHL_BLAU, 3);
   titel(s, 110, 52, q('Gichtgas', 'Gichtgas'), { 'font-size': 17, fill: o.frage === 'Gichtgas' ? BP.F : BP.TEXT });
@@ -256,8 +257,9 @@ export function hochofen(o: { frage?: 'Roheisen' | 'Schlacke' | 'Heissluft' | 'G
   strahl(s, [[248, 358], [170, 358], [140, 400]], '#ff7a3a', 5);
   titel(s, 130, 430, q('Roheisen', 'Roheisen'), { 'font-size': 17, fill: o.frage === 'Roheisen' ? BP.F : BP.TEXT });
   glanz(s, 140, 402, 12, '#ff9a4a');
-  titel(s, 320, 455, 'Reduktion: Erz wird zu Eisen', { 'font-size': 16, fill: BP.TEXT2 });
-  return s;
+  titel(s, 360, 455, 'Reduktion: Erz → Eisen', { 'font-size': 20, fill: BP.TEXT2 });
+  s.querySelectorAll('text').forEach((t) => { if (t.textContent === '?') t.setAttribute('font-size', '30'); });
+  return gross(s, 20);
 }
 
 // ================================================================ Konverter (Blueprint, FK S. 346)
@@ -303,12 +305,12 @@ export function konverter(schritt: 0 | 1 | 2 | 3, o: { frage?: boolean } = {}) {
     titel(s, 470, 350, 'Schlackenkübel', { 'font-size': 16 });
   }
   titel(s, 320, 24 + (schritt === 1 ? 330 : 0), `${schritt + 1}. ${o.frage ? '?' : KONV[schritt].t}`, { 'font-size': 20, fill: o.frage ? BP.F : BP.TEXT });
-  return s;
+  return gross(s, 20);
 }
 
 // ================================================================ Energie (FK S. 409)
 export function energie(o: { frage?: string } = {}) {
-  const s = blatt(330, 'Energie für 1 t Werkstoff');
+  const s = blatt(370, 'Energie für 1 t Werkstoff');
   txt(s, 20, 30, 'Energie in kWh für 1 t Werkstoff', { 'font-size': 18, fill: C.GRAU });
   const sc = 360 / 16000;
   ENERGIE_MET.forEach((r, i) => {
@@ -320,11 +322,11 @@ export function energie(o: { frage?: string } = {}) {
     txt(s, 176 + r.primaer * sc, y + 22, fr ? '?' : fmt(r.primaer, 0), { 'font-size': 17, fill: fr ? C.F : C.V });
     txt(s, 176 + r.rec * sc, y + 58, fmt(r.rec, 0), { 'font-size': 17, fill: C.M });
   });
-  s.append(el('rect', { x: 170, y: 300, width: 18, height: 14, fill: '#f0b48a', stroke: C.V }));
-  txt(s, 194, 313, 'aus Erz', { 'font-size': 16, fill: C.V });
-  s.append(el('rect', { x: 320, y: 300, width: 18, height: 14, fill: '#a7d7b3', stroke: C.M }));
-  txt(s, 344, 313, 'aus Schrott', { 'font-size': 16, fill: C.M });
-  return s;
+  s.append(el('rect', { x: 170, y: 336, width: 18, height: 14, fill: '#f0b48a', stroke: C.V }));
+  txt(s, 194, 349, 'aus Erz', { 'font-size': 16, fill: C.V });
+  s.append(el('rect', { x: 340, y: 336, width: 18, height: 14, fill: '#a7d7b3', stroke: C.M }));
+  txt(s, 364, 349, 'aus Schrott', { 'font-size': 16, fill: C.M });
+  return gross(s, 20);
 }
 
 // ================================================================ Rangfolge (Abfall, Schutzmassnahmen)
@@ -343,7 +345,7 @@ export function rangfolge(titelText: string, stufen: readonly string[], o: { fra
   });
   const yE = 50 + n * (h + 8) + 22;
   txt(s, 20, yE, `↑ ${o.oben ?? 'zuerst'}   ↓ ${o.unten ?? 'zuletzt'}`, { 'font-size': 17, fill: C.GRAU });
-  return s;
+  return gross(s, 20);
 }
 
 // ================================================================ GHS-Piktogramme (eigene Zeichnung, TB S. 415)
@@ -421,7 +423,7 @@ export function ghs(code: Ghs | '?', o: { mitText?: boolean } = {}) {
     mitte(s, 320, 280, `${code} · ${GHS[code].symbol}`, { 'font-size': 19, 'font-weight': 600 });
     mitte(s, 320, 310, GHS[code].wort, { 'font-size': 19, fill: ROT, 'font-weight': 700 });
   }
-  return s;
+  return gross(s, 20);
 }
 
 /** Mehrere Piktogramme nebeneinander (max. 4), mit Code darunter. frage = Index, der «?» zeigt. */
@@ -436,7 +438,19 @@ export function ghsReihe(codes: (Ghs | '?')[], o: { ohneCode?: boolean; nr?: boo
     if (o.nr) mitte(s, cx, 2 * r + 56, String.fromCharCode(65 + i), { 'font-size': 22, 'font-weight': 700 });
     else if (!o.ohneCode) mitte(s, cx, 2 * r + 56, c, { 'font-size': 19, 'font-weight': 600 });
   });
-  return s;
+  return gross(s, 20);
+}
+
+/** Alle neun Piktogramme (3 × 3) mit Code und Signalwort wie TB S. 415. */
+export function ghsTafel() {
+  const s = blatt(3 * 215 + 10, 'GHS-Piktogramme GHS01 bis GHS09');
+  (Object.keys(GHS) as Ghs[]).forEach((c, i) => {
+    const cx = 107 + (i % 3) * 213, cy = 85 + Math.floor(i / 3) * 215;
+    ghsRaute(s, cx, cy, 72, c);
+    mitte(s, cx, cy + 102, c, { 'font-size': 20, 'font-weight': 700 });
+    mitte(s, cx, cy + 126, GHS[c].wort, { 'font-size': 20, fill: ROT });
+  });
+  return gross(s, 20);
 }
 
 /** Etikett eines Gefahrstoffs: Name, Piktogramme, Signalwort, H- und P-Sätze (Codes). ohne: was als «?» erscheint. */
@@ -452,7 +466,7 @@ export function etikett(st: Gefstoff, o: { ohne?: 'wort' | 'name' | 'h' } = {}) 
   const hs = st.h.join(' · '), ps = st.p.slice(0, 4).join(' · ');
   txt(s, 40, yW + 36, o.ohne === 'h' ? 'H-Sätze: ?' : hs, { 'font-size': hs.length > 34 ? 17 : 19, fill: o.ohne === 'h' ? C.F : C.INK });
   txt(s, 40, yW + 66, ps, { 'font-size': ps.length > 34 ? 17 : 19, fill: C.GRAU });
-  return s;
+  return gross(s, 20);
 }
 
 // ================================================================ Sicherheitszeichen (TB S. 421)
@@ -485,5 +499,5 @@ export function sicherheitszeichen(zs: (Zeichen | '?')[], o: { namen?: boolean; 
     if (o.nr) mitte(s, cx, 2 * r + 70, String.fromCharCode(65 + i), { 'font-size': 22, 'font-weight': 700 });
     else if (o.namen && z !== '?') mitte(s, cx, 2 * r + 70, ZEICHEN[z].name.replace('zeichen', '-'), { 'font-size': 17 });
   });
-  return s;
+  return gross(s, 20);
 }
