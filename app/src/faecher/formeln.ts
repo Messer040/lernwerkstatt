@@ -25,6 +25,7 @@ import * as GM from './elektro/gemischt/extra';
 import * as SI from './elektro/sicherheit/extra';
 import * as FG from './maschinen/fuegen/extra';
 import * as SV from './maschinen/schrauben/extra';
+import * as UMF from './fertigung/umformen/extra';
 
 export const FORMELN: Record<string, Record<string, string[]>> = {
   'physik/addieren': {
@@ -832,3 +833,4 @@ FORMELN['elektro/sicherheit'] = SI.FORMELN;
 FORMELN['maschinen/fuegen'] = FG.FORMELN;
 FORMELN['maschinen/schrauben'] = SV.FORMELN;
 FORMELN['fertigung/urformen'] = { ur9: [] }; // Tabellenwert ablesen, keine Formel
+FORMELN['fertigung/umformen'] = UMF.FORMELN;

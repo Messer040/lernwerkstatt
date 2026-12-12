@@ -6,6 +6,7 @@ import * as D from './drehen/bilder';
 import * as BO from './bohren/bilder';
 import * as FR from './fraesen/bilder';
 import * as UR from './urformen/bilder';
+import * as UM from './umformen/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -108,6 +109,34 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Für Nuten an Wellen, zum Beispiel Keilwellen. Es ist Umfangsfräsen: L = l + l_a + l_u + l_s.', { bild: () => FR.verfahren('scheibe') }),
     q('Wie heisst das Fräsen mit fünf- bis zehnmal höherer Schnittgeschwindigkeit und kleiner Zustellung?', 'Hochgeschwindigkeitsfräsen',
       'Abkürzung HSC. Die Wärme geht mit dem Span weg. Für Formenbau, gehärtete Werkzeuge und dünnwandige Teile.'),
+  ],
+  umformen: [
+    q('Wie heisst der Bereich im Spannungs-Dehnungs-Diagramm zwischen Streckgrenze und Zugfestigkeit, in dem man Bleche bleibend formt?', 'Umformbereich (plastischer Bereich)',
+      'Unter R_e federt der Werkstoff ganz zurück, über R_m reisst er.', { bild: () => UM.spannungDehnung() }),
+    q('Wie heisst die Festigkeitszunahme, wenn man bei Raumtemperatur umformt?', 'Kaltverfestigung',
+      'Der Werkstoff wird fester und spröder. Zwischenglühen beseitigt sie.', { falle: 'Beim Warmumformen über der Rekristallisationstemperatur gibt es sie nicht.' }),
+    q('Wie heisst der Faktor, durch den man den Biegewinkel am Werkstück teilt, um den Winkel am Werkzeug zu erhalten?', 'Rückfederungsfaktor k_R',
+      'α_1 = α_2 : k_R. k_R ist kleiner als 1 und hängt von Werkstoff und r_2 : s ab.', { bild: () => UM.biegeteil({ a2: 80, a1: 92, tA2: 'α_2', tA1: 'α_1' }), falle: 'Nicht malnehmen: Das Werkzeug muss überbiegen.' }),
+    q('Wie heisst das Biegeverfahren, bei dem Ober- und Unterwange das Blech spannen und eine Wange um die Kante dreht?', 'Schwenkbiegen',
+      'Gut für kurze Schenkel und empfindliche Oberflächen.', { bild: () => UM.biegeverfahren('schwenk', { namen: false }) }),
+    q('Wie heisst das Verhältnis von Zuschnittdurchmesser zu Stempeldurchmesser beim Tiefziehen?', 'Ziehverhältnis β',
+      'β_1 = D : d_1. Ist β grösser als der Tabellenwert, braucht es mehrere Züge.', { bild: () => UM.ziehstufen({ D: 'D', d: ['d_1', 'd_2'] }) }),
+    q('Wie heisst das Werkzeugteil, das beim Tiefziehen den Blechrand festhält und Falten verhindert?', 'Niederhalter',
+      'Zu wenig Kraft: Falten. Zu viel Kraft: Risse am Boden.', { bild: () => UM.ziehwerkzeug() }),
+    q('Wie heisst der Abstand zwischen Ziehstempel und Ziehring, der etwas grösser als die Blechdicke ist?', 'Ziehspalt w',
+      'w = s + k · √(10 · s). Zu eng: Risse, zu weit: Falten.'),
+    q('Wie heisst der kleine Abstand zwischen Schneidstempel und Schneidplatte beim Scherschneiden?', 'Schneidspalt u',
+      'Etwa 2 … 5 % der Blechdicke, aus der Tabelle. Beim Lochen hat der Stempel das Sollmass, beim Ausschneiden die Schneidplatte.', { bild: () => UM.schneidwerkzeug({ u: 'u' }) }),
+    q('Wie heisst das Schneidwerkzeug, das Innen- und Aussenform in einem Hub in derselben Streifenlage schneidet?', 'Gesamtschneidwerkzeug',
+      'Keine Lageabweichung zwischen Loch und Aussenkontur.', { falle: 'Das Folgeschneidwerkzeug schneidet in mehreren Stufen nacheinander.' }),
+    q('Wie heisst die Kenngrösse einer Presse in N · m, die bei jedem Hub im Dauerbetrieb als Arbeit zur Verfügung steht?', 'Arbeitsvermögen im Dauerhub W_D',
+      'W_D = F_n · H : 15. Im Einzelhub ist es doppelt so gross.', { bild: () => UM.presse() }),
+    q('Wie heisst das Verhältnis der Fläche der Teile zur Fläche des dafür verbrauchten Streifens?', 'Ausnutzungsgrad η',
+      'η = R · A : (V · B). Mehrreihig versetzt wird es grösser.', { bild: () => UM.streifen({ form: 'rund', reihen: 2 }) }),
+    q('Wie heisst das Trennverfahren, bei dem Stahl im Sauerstoffstrahl verbrennt, nachdem eine Flamme ihn auf Zündtemperatur gebracht hat?', 'Autogenes Brennschneiden',
+      'Nur für un- und niedriglegierte Stähle. Schräge Markierungen: zu schnell.', { bild: () => UM.strahlschneiden('brenn', { namen: false }) }),
+    q('Wie heisst das Trennverfahren mit ca. 4000 bar und Quarzsand, das keine Wärme ins Werkstück bringt?', 'Wasserstrahl-Schneiden',
+      'Schneidet fast alle Stoffe ohne Verzug, auch Gummi und Verbundwerkstoffe.', { bild: () => UM.strahlschneiden('wasser', { namen: false }) }),
   ],
   drehen: [
     q('Wie heisst das Drehverfahren, bei dem eine ebene Fläche senkrecht zur Drehachse entsteht?', 'Quer-Plandrehen',

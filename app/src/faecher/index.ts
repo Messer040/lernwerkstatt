@@ -124,6 +124,7 @@ import { drehen } from './fertigung/drehen';
 import { bohren } from './fertigung/bohren';
 import { fraesen } from './fertigung/fraesen';
 import { urformen } from './fertigung/urformen';
+import { umformen } from './fertigung/umformen';
 import { WISSEN as WISSEN_FERTIGUNG } from './fertigung/wissen';
 import { logik } from './steuerung/logik';
 import { WISSEN as WISSEN_STEUERUNG } from './steuerung/wissen';
@@ -176,9 +177,9 @@ export const FAECHER: Fach[] = [
   {
     id: 'fertigung',
     title: 'Fertigungstechnik',
-    kurz: 'Drehen, Bohren, Fräsen, Giessen, Spritzgiessen, 3D-Druck: Verfahren, Schnittdaten, Drehzahl, Vorschub, Schnittkraft und Leistung, Hauptnutzungszeit, Werkzeuge, Kühlschmierung, Gussfehler, Zuhaltekraft',
-    kapitel: [drehen, bohren, fraesen, urformen],
-    geplant: ['Umformen und Schneiden', 'CNC-Grundlagen'],
+    kurz: 'Drehen, Bohren, Fräsen, Giessen, Spritzgiessen, 3D-Druck: Verfahren, Schnittdaten, Drehzahl, Vorschub, Schnittkraft und Leistung, Hauptnutzungszeit, Werkzeuge, Kühlschmierung, Gussfehler, Zuhaltekraft, Biegen, Tiefziehen, Scherschneiden, Strahlschneiden',
+    kapitel: [drehen, bohren, fraesen, urformen, umformen],
+    geplant: ['CNC-Grundlagen'],
     wissen: WISSEN_FERTIGUNG,
   },
   {
