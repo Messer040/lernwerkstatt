@@ -50,7 +50,8 @@ Werte nur aus den Quellen unten. Was dort fehlt, steht unter «Nicht in den Unte
 | Abstand Masslinie – Masslinie | mind. 7 mm | TB S. 77 |
 
 ## Widerspruch zwischen den Quellen
-- **Pfeillänge:** NA sagt Pfeillänge = h (3,5 mm). TB sagt 10 × Masslinienbreite (bei 0,25 mm also 2,5 mm). Umgesetzt ist die NA-Regel, weil die Schule mit dem Normen-Auszug arbeitet.
+Regel (Elias 12.12.): **Bei Widerspruch gilt immer der Normen-Auszug.**
+- **Pfeillänge:** NA sagt Pfeillänge = h (3,5 mm). TB sagt 10 × Masslinienbreite (bei 0,25 mm also 2,5 mm). Es gilt die NA-Regel.
 - **Punkt:** NA sagt Ø 0,5 h (1,75 mm). TB sagt 5 × Masslinienbreite (1,25 mm). Umgesetzt: NA.
 
 ## Nicht in den Unterlagen (nicht geraten)
