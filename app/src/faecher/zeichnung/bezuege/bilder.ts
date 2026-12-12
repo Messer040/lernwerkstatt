@@ -288,3 +288,21 @@ export function nurRahmen(zeilen: GtZeile[], titel: string): SVGSVGElement {
   return s;
 }
 
+
+// ---------- 9. Erlaubte Bezugsbuchstaben (NA S. 137, Fussnote) ----------
+/**
+ * Abgesetzte Welle mit vier Bezugsdreiecken: zwei Lagersitze (an der Masslinie), zwei Stirnflächen.
+ * b = vier Buchstaben in der Reihenfolge linker Sitz, rechter Sitz, linke Stirn, rechte Stirn.
+ * rot = Index des Buchstabens, der rot erscheint (Lösung).
+ */
+export function vierBezuege(b: string[], rot?: number): SVGSVGElement {
+  const d = new Zeichnung(80, 'Welle mit vier Bezügen');
+  d.teil([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
+  d.mitte(20, 44, 128, 44);
+  d.mass(34, 36, 34, 52, '⌀20');
+  d.mass(114, 36, 114, 52, '⌀20');
+  d.mass(74, 28, 74, 60, '⌀32');
+  const ort: [number, number, 'down' | 'left' | 'right'][] = [[34, 52, 'down'], [114, 52, 'down'], [26, 40, 'left'], [122, 40, 'right']];
+  ort.forEach(([x, y, dir], i) => bezug(d.s, x * E, y * E, b[i], dir, 8, i === rot ? '#c4242a' : C.INK));
+  return d.s;
+}

@@ -209,3 +209,10 @@ WISSEN.push(
     'Normzahlen sind Vorzugszahlen, z. B. für Längen und Radien. In R5, R10, R20, R40 wird 1 bis 10 in 5, 10, 20, 40 verhältnisgleiche Stufen geteilt. Stufensprung R5 ≈ 1,6, R10 ≈ 1,25, R20 ≈ 1,12, R40 ≈ 1,06. R5 vor R10 vor R20 vor R40. Beispiel: Behälter d = 100, h = 125 mm (R10) fasst ca. 1 L.',
     'Tabellenbuch S. 65, Normen-Auszug 2.7 (S. 85–86)', { bild: 'zg-normzahlen', formel: 'q = ⁿ√10' }),
 );
+
+// Bezugsbuchstaben: Normen-Auszug 2.13.4.3, Fussnote (A6, 12.12.)
+WISSEN.push({
+  id: 'bz-buchstaben', thema: 'Bezüge und Bezugssysteme', art: 'merksatz', titel: 'Bezugsbuchstaben: nicht I, O, Q, X',
+  text: 'Ein Bezugselement wird mit einem Grossbuchstaben gekennzeichnet. Derselbe Buchstabe steht im Toleranzindikator. Die Buchstaben I, O, Q und X sollen nicht verwendet werden, weil man sie falsch lesen kann (z. B. als 1, 0 oder ×).',
+  kapitel: 'bezuege', quelle: 'Normen-Auszug 2.13.4.3 (S. 137, Fussnote)', datum: '2026-12-12',
+});

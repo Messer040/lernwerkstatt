@@ -8,6 +8,7 @@ import { BEGRIFFE_PHYSIK } from './physik/karteikarten';
 import { BEGRIFFE_MATHE } from './mathe/karteikarten';
 import { BEGRIFFE_FERTIGUNG } from './fertigung/karteikarten';
 import { BEGRIFFE_STEUERUNG } from './steuerung/karteikarten';
+import { vierBezuege } from './zeichnung/bezuege/bilder';
 
 const b = (wort: string, erkl: string): Begriff => ({ wort, erkl });
 
@@ -398,6 +399,14 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Primärbezug', 'Erster Bezug im Indikator. Bestimmt die Lage am stärksten.'),
     b('Sekundär-, Tertiärbezug', 'Zweiter und dritter Bezug. Sie legen die restlichen Freiheitsgrade fest.'),
     b('Bezugsstelle', 'Punkt, Linie oder kleine Fläche, an der das Teil für den Bezug aufliegt.'),
+    {
+      wort: 'Bezugsbuchstabe',
+      erkl: 'Grossbuchstabe im Bezugsrahmen, z. B. A. Derselbe Buchstabe steht im Toleranzindikator im Bezugsfeld.',
+      frage: 'Wie heisst der Grossbuchstabe, der ein Bezugselement kennzeichnet und im Toleranzindikator wiederholt wird?',
+      merk: '<b>I, O, Q und X</b> nicht als Bezugsbuchstaben verwenden: Man kann sie falsch lesen, z. B. als 1, 0 oder × (Normen-Auszug S. 137, Fussnote).',
+      falle: 'Beim Weiterzählen aufpassen: Nach H kommt nicht I, sondern J. Nach N kommt nicht O, sondern P.',
+      bild: () => vierBezuege(['A', 'B', 'C', 'X'], 3),
+    },
     b('Freiheitsgrad', 'Mögliche Bewegung: drei Verschiebungen und drei Drehungen.'),
   ],
   werkstatt: [

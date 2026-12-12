@@ -56,6 +56,56 @@ const b1 = task<O3>({
   loesungsbild: () => B.bezugElement(true),
 });
 
+// ---------- b21: Bezugsbuchstaben I, O, Q, X (NA S. 137, Fussnote 1) ----------
+const VERBOTEN = ['I', 'O', 'Q', 'X'];
+const ERLAUBT = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const VERWECHSLUNG: Record<string, string> = {
+  I: 'I sieht aus wie die Zahl 1 oder ein senkrechter Strich.',
+  O: 'O sieht aus wie die Zahl 0 oder ein Kreis.',
+  Q: 'Q sieht aus wie O oder die Zahl 0.',
+  X: 'X sieht aus wie das Zeichen × (z. B. 4× oder Bezugsstelle).',
+};
+const b21 = task<{ b: string[]; f: number; o: number[][] }>({
+  id: 'b21', karte: 'begriffe', stufe: 1, familie: 'bild', title: 'Welcher Bezugsbuchstabe ist nicht erlaubt?', src: 'Normen-Auszug S. 137 (2.13.4.3, Fussnote 1)',
+  gen: () => {
+    const gut = mische(ERLAUBT.length).slice(0, 3).map((i) => ERLAUBT[i]).sort();
+    const f = Math.floor(Math.random() * 4);
+    const b = [...gut];
+    b.splice(f, 0, pick(VERBOTEN));
+    return { b, f, o: [mische(4), mische(4), mische(4)] };
+  },
+  draw: (p) => B.vierBezuege(p.b),
+  text: () => 'Eine Welle hat vier Bezugselemente: zwei Lagersitze und zwei Stirnflächen. Jedes ist mit einem Bezugsbuchstaben gekennzeichnet. Ein Buchstabe soll nach dem Normen-Auszug nicht verwendet werden.',
+  asks: (p) => {
+    const x = p.b[p.f];
+    return [
+      wahl('a) Welcher Buchstabe soll nicht als Bezugsbuchstabe stehen?', p.o[0], x,
+        p.b.filter((_, i) => i !== p.f).map((g) => [g, `${g} ist erlaubt. Gesperrt sind nur I, O, Q und X.`] as Opt)),
+      wahl('b) Warum soll man diesen Buchstaben nicht verwenden?', p.o[1], 'Er kann falsch gelesen werden', [
+        ['Er ist für Schnittverläufe reserviert', 'Nein. Auch Schnitte und Ansichten nutzen gewöhnliche Grossbuchstaben.'],
+        ['Er ist für Bezugsstellen reserviert', 'Nein. Bezugsstellen haben Buchstabe und Nummer, z. B. A1.'],
+        ['Er gilt nur für gemeinsame Bezüge', 'Nein. Gemeinsame Bezüge schreibt man mit Bindestrich, z. B. A-B.'],
+      ]),
+      wahl('c) Welche Gruppe soll man nie als Bezugsbuchstaben verwenden?', p.o[2], 'I, O, Q und X', [
+        ['I, O, S und Z', 'Nein. S und Z sind erlaubt. Gesperrt sind I, O, Q und X.'],
+        ['B, D, O und Q', 'Nein. B und D sind erlaubt. Gesperrt sind I, O, Q und X.'],
+        ['I, L, O und X', 'Nein. L ist erlaubt. Gesperrt sind I, O, Q und X.'],
+      ]),
+    ];
+  },
+  tipps: () => [
+    'Suche einen Buchstaben, der wie eine Zahl oder ein Zeichen aussieht.',
+    'Denk an 1, 0 und das Zeichen ×.',
+    'Gesperrt sind I, O, Q und X.',
+  ],
+  loesung: (p) => [
+    `a) <b>${p.b[p.f]}</b> soll nicht stehen. ${VERWECHSLUNG[p.b[p.f]]}`,
+    'b) Normen-Auszug (Bezüge, Fussnote): Die Buchstaben I, O, Q und X sollen nicht verwendet werden, weil man sie falsch interpretieren kann.',
+    'c) Merke: <b>I, O, Q, X</b> nie als Bezugsbuchstaben. Gut sind z. B. A, B, C, D.',
+  ],
+  loesungsbild: (p) => B.vierBezuege(p.b, p.f),
+});
+
 const TEILE5: Opt[] = [
   ['Bezugsrahmen', 'Nein. Der Bezugsrahmen ist das Kästchen mit dem Buchstaben.'],
   ['Bezugsbuchstabe', 'Nein. Der Bezugsbuchstabe steht im Kästchen.'],
@@ -573,7 +623,7 @@ const b18 = task<{ f: 'kreuz' | 'toleranz'; o: number[] }>({
 });
 
 export const AUFGABEN: Task[] = [
-  b1, b2, ...SETZEN.slice(0, 2).map(setzenAufgabe),
+  b1, b2, b21, ...SETZEN.slice(0, 2).map(setzenAufgabe),
   b5, ...RAHMEN.slice(0, 2).map(rahmenAufgabe),
   b8, b9, rahmenAufgabe(RAHMEN[2]), b11, setzenAufgabe(SETZEN[2]), b20,
   b12, b13, b14,
