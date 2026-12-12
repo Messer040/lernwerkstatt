@@ -167,6 +167,16 @@ export function kontur(el0: Elem[], o: KonturOpt = {}): S {
   // Punkte; ein Punkt auf W heisst «P1 = W»
   const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = P.reduce((a, p) => a + p[1], 0) / P.length;
   let wBenannt = false;
+  // Namen ohne Überlappung setzen: je Punkt Kandidaten der Reihe nach, der erste freie gilt.
+  type Ort = [number, number, 'start' | 'end' | 'middle'];
+  const belegt: { l: number; r: number; t: number; b: number }[] = [];
+  const box = ([x, y, a]: Ort, t: string) => { const w = t.length * 11, l = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; return { l, r: l + w, t: y - 15, b: y + 4 }; };
+  const frei = (q: { l: number; r: number; t: number; b: number }) => belegt.every((u) => q.r <= u.l || q.l >= u.r || q.b <= u.t || q.t >= u.b);
+  const setze = (orte: Ort[], t: string, a: Record<string, string | number>) => {
+    const ort = orte.find((q) => frei(box(q, t))) ?? orte[0];
+    belegt.push(box(ort, t));
+    txt(s, ort[0], ort[1], t, { 'font-weight': 700, 'font-size': 18, 'text-anchor': ort[2], ...a });
+  };
   el0.forEach((x, i) => {
     const px = X(P[i][0]), py = Y(P[i][1]);
     const frage = o.frage === i, aufW = mitW && P[i][0] === 0 && P[i][1] === 0;
@@ -174,15 +184,23 @@ export function kontur(el0: Elem[], o: KonturOpt = {}): S {
     if (!x.name) return;
     if (aufW) {
       wBenannt = true;
-      txt(s, px + 16, py + 26, `${x.name} = W`, { 'font-weight': 700, 'font-size': 18 });
+      setze([[px + 16, py + 26, 'start'], [px - 16, py - 12, 'end'], [px - 16, py + 26, 'end']], `${x.name} = W`, {});
       return;
     }
     let ux = P[i][0] - cx, uy = P[i][1] - cy;
     const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
-    // Mit Bemassung oben keine Namen über den Punkt setzen (dort stehen die X-Werte)
-    if (o.masse && uy > 0.5) { txt(s, px + 10, py + 26, x.name, { 'font-weight': 700, 'font-size': 18, fill: frage ? C.R : C.INK }); return; }
-    const tx = px + ux * 22, ty = py - uy * 20 + 7;
-    txt(s, tx, ty, x.name, { 'font-weight': 700, 'font-size': 18, fill: frage ? C.R : C.INK, 'text-anchor': ux > 0.3 ? 'start' : ux < -0.3 ? 'end' : 'middle' });
+    // Mit Bemassung oben keine Namen über den Punkt setzen (dort stehen die X-Werte),
+    // nahe am linken Rand keine Namen links vom Punkt (dort stehen die Y- bzw. ⌀-Werte)
+    const obenFrei = !(o.masse && uy > 0.5), linksFrei = !(o.masse && px - 82 < L);
+    const orte: Ort[] = [];
+    if (obenFrei && (linksFrei || ux >= -0.3)) orte.push([px + ux * 22, py - uy * 20 + 7, ux > 0.3 ? 'start' : ux < -0.3 ? 'end' : 'middle']);
+    orte.push([px + 10, py + 26, 'start']);
+    if (linksFrei) orte.push([px - 10, py + 26, 'end']);
+    if (obenFrei) orte.push([px + 12, py - 12, 'start']);
+    if (obenFrei && linksFrei) orte.push([px - 12, py - 12, 'end']);
+    orte.push([px + 14, py + 7, 'start']);
+    if (linksFrei) orte.push([px - 14, py + 7, 'end']);
+    setze(orte, x.name, { fill: frage ? C.R : C.INK });
   });
   // Nullpunkt W und Achsen
   if (mitW) {
@@ -595,7 +613,8 @@ export function polar(o: { R: number; phi: number; Rt?: string; phit?: string; k
   const am = (o.phi / 2) * RAD, seite = o.phi >= 0 ? 1 : -1;
   // φ-Text ausserhalb des Bogens; bei kleinem Winkel weiter rechts
   const rt = Math.abs(o.phi) < 40 ? 96 : 80;
-  txt(s, c[0] + rt * Math.cos(am), c[1] - rt * Math.sin(am) + 7, o.phit ?? `φ = ${fmt(o.phi)}°`, { fill: C.M, 'font-weight': 700, 'text-anchor': Math.abs(o.phi) < 40 ? 'start' : 'middle', 'font-size': 18 });
+  const phiText = o.phit ?? `φ = ${fmt(o.phi)}°`, phiX = c[0] + rt * Math.cos(am), phiY = c[1] - rt * Math.sin(am) + 7;
+  txt(s, phiX, phiY, phiText, { fill: C.M, 'font-weight': 700, 'text-anchor': Math.abs(o.phi) < 40 ? 'start' : 'middle', 'font-size': 18 });
   line(s, c[0], c[1], px, py, { stroke: C.L, 'stroke-width': 2.6 });
   // R-Text auf der Seite der Linie, die vom Winkelbogen weg zeigt
   const lx = c[0] + (px - c[0]) * 0.62 - seite * 24 * Math.sin(o.phi * RAD), ly = c[1] + (py - c[1]) * 0.62 - seite * 24 * Math.cos(o.phi * RAD);
@@ -604,11 +623,23 @@ export function polar(o: { R: number; phi: number; Rt?: string; phit?: string; k
     line(s, px, py, px, c[1], { stroke: C.R, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' });
     line(s, px, py, c[0], py, { stroke: C.R, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' });
     txt(s, px, c[1] + (py < c[1] ? 26 : -12), 'X', { fill: C.R, 'font-weight': 700, 'text-anchor': 'middle' });
-    txt(s, c[0] + (px > c[0] ? -14 : 14), py + 6, 'Y', { fill: C.R, 'font-weight': 700, 'text-anchor': px > c[0] ? 'end' : 'start' });
+    // Y-Text neben der Y-Achse; liegt der φ-Text auf gleicher Höhe, Y darüber oder darunter setzen
+    const yX0 = px > c[0] ? c[0] - 28 : c[0] + 14, phiB = phiText.length * 10;
+    const phiL = Math.abs(o.phi) < 40 ? phiX : phiX - phiB / 2;
+    const kollision = yX0 < phiL + phiB && yX0 + 14 > phiL && Math.abs(py - (phiY - 6)) < 22;
+    const yY = !kollision ? py + 6 : phiY - 6 < py ? py + 28 : py - 14;
+    txt(s, c[0] + (px > c[0] ? -14 : 14), yY, 'Y', { fill: C.R, 'font-weight': 700, 'text-anchor': px > c[0] ? 'end' : 'start' });
   }
   s.append(el('circle', { cx: px, cy: py, r: 7, fill: C.R }));
   txt(s, px + (px >= c[0] ? 12 : -12), py - 12, 'P', { 'font-weight': 700, fill: C.R, 'text-anchor': px >= c[0] ? 'start' : 'end', 'font-size': 20 });
   symbol(s, c[0], c[1], 'W', 10, false);
-  txt(s, c[0] - 14, c[1] + 30, 'W (Pol)', { 'font-weight': 700, 'text-anchor': 'end', 'font-size': 17 });
+  // «W (Pol)» in einen Quadranten ohne Winkelbogen, ohne P und ohne X/Y-Text (1 = rechts oben … 4 = rechts unten)
+  const quad = (a: number) => { const w = ((a % 360) + 360) % 360; return w < 90 ? 1 : w < 180 ? 2 : w < 270 ? 3 : 4; };
+  const belegt = new Set<number>([quad(o.phi)]);
+  for (let a = 0; Math.abs(a) < Math.abs(o.phi); a += Math.sign(o.phi) * 5) belegt.add(quad(a + Math.sign(o.phi)));
+  if (o.xy) { belegt.add(quad(-o.phi)); belegt.add(quad(180 - o.phi)); }
+  const wq = [3, 1, 4, 2].find((q) => !belegt.has(q)) ?? 3;
+  const wx = wq === 1 || wq === 4 ? c[0] + 14 : c[0] - 14, wy = wq <= 2 ? c[1] - 14 : c[1] + 30;
+  txt(s, wx, wy, 'W (Pol)', { 'font-weight': 700, 'text-anchor': wq === 1 || wq === 4 ? 'start' : 'end', 'font-size': 17 });
   return gross(s, 17);
 }
