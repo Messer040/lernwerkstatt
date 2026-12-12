@@ -73,8 +73,8 @@ const TEIL_WARUM: Record<(typeof B.FORMTEILE)[number], string> = {
 /** Modellfarben TB S. 175: Grundfarbe für unbearbeitete Flächen je Gusswerkstoff, Streifen für zu bearbeitende Flächen. */
 const FARBEN: { werkstoff: string; grund: string; streifen: string }[] = [
   { werkstoff: 'Stahlguss', grund: 'blau', streifen: 'gelbe Streifen' },
-  { werkstoff: 'Gusseisen mit Kugelgrafit', grund: 'violett', streifen: 'gelbe Streifen' },
-  { werkstoff: 'Gusseisen mit Lamellengrafit', grund: 'rot', streifen: 'gelbe Streifen' },
+  { werkstoff: 'GJS (Kugelgrafit)', grund: 'violett', streifen: 'gelbe Streifen' },
+  { werkstoff: 'GJL (Lamellengrafit)', grund: 'rot', streifen: 'gelbe Streifen' },
   { werkstoff: 'Temperguss', grund: 'grau', streifen: 'gelbe Streifen' },
   { werkstoff: 'Schwermetallguss', grund: 'gelb', streifen: 'rote Streifen' },
   { werkstoff: 'Leichtmetallguss', grund: 'grün', streifen: 'gelbe Streifen' },
@@ -133,7 +133,7 @@ const KV: [string, string][] = [
   ['Schäumen', 'Treibmittel bläht den Kunststoff auf (Polystyrol- oder PUR-Schaum).'],
 ];
 
-const ABLAUF = ['Werkzeug schliessen', 'Spritzeinheit fährt an', 'Einspritzen', 'Nachdrücken', 'Kühlen und dosieren', 'Werkzeug öffnen', 'Formteil auswerfen'];
+const ABLAUF = ['Werkzeug schliessen', 'Düse fährt heran', 'Masse einspritzen', 'Masse nachdrücken', 'Kühlen, dosieren', 'Werkzeug öffnen', 'Teil auswerfen'];
 
 const ADD: [string, string][] = [
   ['Stereolithografie (SL)', 'Ein Laser härtet flüssiges, lichtempfindliches Harz Schicht für Schicht aus.'],
@@ -396,11 +396,11 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ k: rng(0, 4, 1), o: mische(4) }),
     draw: () => B.traube(),
     text: (p) => {
-      const S = ['Wachsmodelle spritzen', 'Modelle zur Traube zusammensetzen', 'Traube in Keramikbrei tauchen und besanden', 'Wachs ausschmelzen', 'Form bei etwa 1000 °C brennen', 'heisse Form abgiessen'];
+      const S = ['Wachsmodelle spritzen', 'Traube zusammensetzen', 'Traube mit Keramik umhüllen', 'Wachs ausschmelzen', 'Form bei etwa 1000 °C brennen', 'heisse Form abgiessen'];
       return `Feingiessen (Wachsausschmelzverfahren). Welcher Schritt folgt direkt nach «${S[p.k]}»?`;
     },
     asks: (p) => {
-      const S = ['Wachsmodelle spritzen', 'Modelle zur Traube zusammensetzen', 'Traube in Keramikbrei tauchen und besanden', 'Wachs ausschmelzen', 'Form bei etwa 1000 °C brennen', 'heisse Form abgiessen'];
+      const S = ['Wachsmodelle spritzen', 'Traube zusammensetzen', 'Traube mit Keramik umhüllen', 'Wachs ausschmelzen', 'Form bei etwa 1000 °C brennen', 'heisse Form abgiessen'];
       const richtig = S[p.k + 1];
       const falsch = S.filter((_, i) => i !== p.k + 1 && i !== p.k).slice(0, 3).map((x) => [x, 'Dieser Schritt kommt an einer anderen Stelle.'] as [string, string]);
       return [wahl('nächster Schritt', p.o, richtig, falsch)];
