@@ -10,6 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | A2 Prismenführung wie Schule | LW A2 Prismenführung | `physik/festigkeit` (f15) | 12.12. 17:48 | – | f15 auf p = F : projizierte Fläche umbauen |
+| Konstruktionsmethodik (TopDesign Kap. 13) | LW Konstruktionsmethodik | `zeichnung/konstruktionsmethodik` | 12.12. 17:45 | – | TopDesign Kap. 13 lesen, Kapitel anlegen |
 | A1 Normbezeichnungen NA-Schreibweise | LW A1 Normbezeichnungen | `zeichnung/normbezeichnungen`, `zeichnung/stueckliste` | 12.12. 17:35 | – | Schreibweise im Kapitel auf NA umstellen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
