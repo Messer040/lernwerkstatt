@@ -1,7 +1,7 @@
 // Kapitel «Kegel»: Rechenwege an Buch- und Klausurbeispielen prüfen.
 import { describe, expect, it } from 'vitest';
 import {
-  A40, MORSE, STEIL_C, cAusWinkel, dezimal, einsZu, einstellwinkel, gms, gmsText, kegelwinkel, morseX, verjuengung,
+  A40, MORSE, STEIL_C, cAusWinkel, dezimal, einsZu, einstellwinkel, gms, gmsText, kegelwinkel, morseX, normalkraft, radialWeg, verjuengung,
 } from '../src/faecher/maschinen/kegel/rechnen';
 import { AUFGABEN } from '../src/faecher/maschinen/kegel/aufgaben';
 
@@ -88,5 +88,32 @@ describe('Kegel: Hilfsfunktionen', () => {
     expect((kg4.asks(p4)[0] as { v: number }).v).toBe(56);
     const kg5 = t('kg5'), p5 = kg5.gen();
     expect((kg5.asks(p5)[0] as { v: number }).v).toBeCloseTo(32.333, 3);
+  });
+});
+
+describe('Kegel: Machine World S. 53–58 und Normen-Auszug S. 215–218 (P58)', () => {
+  it('2.5.1/2.5.2: 1 : 5 heisst auf 5 mm Länge 1 mm Durchmesser, also auf L = 10 mm Δd = 2 mm; tan(α/2) = 1 : 10 → α/2 = 5,71°', () => {
+    expect(10 / 5).toBe(2);
+    expect(einstellwinkel(1 / 5)).toBeCloseTo(5.71, 2);
+  });
+  it('2.5.3: F_a = 1 kN, s = 1 mm → 1 : 5: F_N = 10,05 kN, h = 0,1 mm; 1 : 100: F_N = 200 kN, h = 0,005 mm', () => {
+    expect(normalkraft(1, 1 / 5)).toBeCloseTo(10.05, 2);
+    expect(radialWeg(1, 1 / 5)).toBeCloseTo(0.1, 10);
+    expect(normalkraft(1, 1 / 100)).toBeCloseTo(200.0, 1);
+    expect(radialWeg(1, 1 / 100)).toBeCloseTo(0.005, 10);
+  });
+  it('2.5.6: Drehteil ⌀50/⌀20, Mass 40 mit Zapfen 10 → L = 30, C = 1 : 1, α/2 = 26,565°', () => {
+    const t = AUFGABEN.find((a) => a.id === 'kg35')!;
+    const v = (t.asks(t.gen()) as { v?: number }[]).map((a) => a.v);
+    expect(v[0]).toBe(30);
+    expect(v[1]).toBeCloseTo(1, 10);
+    expect(v[2]).toBeCloseTo(26.565, 3);
+  });
+  it('2.5.7: 1 : 20 → α/2 = 1,432°, α = 2,864°', () => {
+    expect(einstellwinkel(1 / 20)).toBeCloseTo(1.432, 3);
+    expect(kegelwinkel(1 / 20)).toBeCloseTo(2.864, 3);
+  });
+  it('HSK (NA Tab. 218/1): 1 : 9,98 → α/2 = 2° 52′ 05″', () => {
+    expect(ab(einstellwinkel(1 / 9.98))).toEqual([2, 52, 5]);
   });
 });

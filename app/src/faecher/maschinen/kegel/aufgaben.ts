@@ -4,13 +4,14 @@
 // Klausur 1 Maschinentechnik «Kegel» (Morse- und Steilkegel, Begriff, Δd, Kegelwinkel in ° ′ ″).
 // Alle Resultate kommen aus rechnen.ts. Beim ersten Aufruf zeigen viele Aufgaben die Buch- oder Klausurwerte.
 import { task, type NumAsk, type Task } from '../../../core/types';
-import { eq, l } from '../../../core/text';
+import { eq, f, l } from '../../../core/text';
+import { exaktNum } from '../../../core/pruefen';
 import { fmt, pick, rng } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import * as B from './bilder';
 import {
-  A40, GRAD, MORSE, MORSE_D1, MORSE_HALB_TB, STEIL_C, cAusWinkel, dezimal, einsZu, einstellwinkel, gms, gmsRund, gmsText, kegelwinkel, morseX,
+  A40, GRAD, MORSE, MORSE_D1, MORSE_HALB_TB, STEIL_C, cAusWinkel, dezimal, einsZu, einstellwinkel, gms, gmsRund, gmsText, kegelwinkel, morseX, normalkraft, radialWeg,
 } from './rechnen';
 
 const RB212 = 'Rechenbuch Metall S. 212';
@@ -18,6 +19,13 @@ const RB213 = 'Rechenbuch Metall S. 213';
 const RB22 = 'Rechenbuch Metall S. 22';
 const FK70 = 'Fachkunde Metall S. 70';
 const KL = 'Klausur 1 MT «Kegel»';
+const MW = (x: string) => `Machine World S. ${x}`;
+/** Werkzeugkegel nach Normen-Auszug S. 216–218 (Tabellen 217/1, 217/2, 218/1). */
+const WKZ_KEGEL = [
+  { name: 'Morsekegel', C: 'etwa 1 : 20', nr: 'Nr. 0 bis 6', anw: 'Bohrer, Reibahlen, Zentrierspitzen' },
+  { name: 'Steilkegel', C: '7 : 24', nr: 'Nr. 30 bis 60', anw: 'Fräsdorne und Messerköpfe an Fräsmaschinen' },
+  { name: 'Hohlschaftkegel', C: '1 : 9,98', nr: 'HSK-A 32 bis HSK-A 100', anw: 'schneller Werkzeugwechsel mit Plananlage' },
+];
 
 // ---------- Antworten ----------
 /** Durchmesser oder Länge in mm: Musterlösung mit 3 Stellen, gilt auf ±0,011 mm (auch auf 2 Stellen gerundet). */
@@ -81,10 +89,10 @@ export const AUFGABEN: Task[] = [
   // ================= Karte verjuengung =================
   task({
     id: 'kg1', karte: 'verjuengung', stufe: 1, familie: 'rechnen', src: `${RB212}, Beispiel`,
-    title: 'Kegelverjüngung und Kegelneigung',
+    title: 'Kegelverhältnis und Kegelneigung',
     gen: erst({ D: 60, d: 46, L: 70, x: 5 }, () => zufallsKegel()),
     draw: (p) => B.kegel({ D: `D = ${p.D}`, d: `d = ${p.d}`, L: `L = ${p.L}`, C: '1 : ?' }),
-    text: (p) => `Ein Kegel hat ${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)} und ${l(`L = ${p.L} mm`)}. Berechne a) die Kegelverjüngung C und b) die Kegelneigung C/2. Schreibe beide als 1 : x.`,
+    text: (p) => `Ein Kegel hat ${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)} und ${l(`L = ${p.L} mm`)}. Berechne a) das Kegelverhältnis C und b) die Kegelneigung C/2. Schreibe beide als 1 : x.`,
     asks: (p) => [xAsk('a) C = 1 :', p.x), xAsk('b) C/2 = 1 :', 2 * p.x)],
     fehler: (p) => [
       { ask: 0, v: 2 * p.x, msg: 'Das ist die Neigung C/2. Für die Verjüngung C zählt die ganze Differenz D − d.' },
@@ -135,7 +143,7 @@ export const AUFGABEN: Task[] = [
     title: 'Was bedeutet 1 : x?',
     gen: erst({ x: 12, o: [[2, 0, 3, 1, 4]] }, () => ({ x: pick([8, 10, 12, 15, 20, 50]), o: [mische(5)] })),
     draw: (p) => B.kegel({ D: 'D', d: 'd', L: 'L', C: einsZu(p.x) }),
-    text: (p) => `Erkläre den Begriff Kegelverhältnis (Kegelverjüngung, Konizität) am Beispiel ${einsZu(p.x)}.`,
+    text: (p) => `Erkläre den Begriff Kegelverhältnis (Konizität, Rechenbuch: Kegelverjüngung) am Beispiel ${einsZu(p.x)}.`,
     asks: (p) => [wahl('Bedeutung', p.o[0], `Auf ${p.x} mm Länge ändert sich der Durchmesser um 1 mm.`, [
       [`Auf ${p.x} mm Länge ändert sich der Radius um 1 mm.`, `Das wäre die Neigung 1 : ${p.x} (also C = ${einsZu(p.x / 2)}). Die Verjüngung bezieht sich auf den Durchmesser.`],
       [`Auf 1 mm Länge ändert sich der Durchmesser um ${p.x} mm.`, 'Vertauscht. Die 1 steht für die Durchmesseränderung, das x für die Länge.'],
@@ -215,7 +223,7 @@ export const AUFGABEN: Task[] = [
     title: 'Fehler finden: Verjüngung oder Neigung?',
     gen: () => ({ ...zufallsKegel([5, 8, 10, 12, 15, 20]), wer: pick(CHEF), o: [mische(5)] }),
     draw: (p) => B.kegel({ D: `D = ${p.D}`, d: `d = ${p.d}`, L: `L = ${p.L}` }),
-    text: (p) => `${p.wer} soll die Kegelverjüngung C berechnen: ${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}. Rechnung: «C = (D − d) : (2 · L) = ${p.D - p.d} : ${2 * p.L} = ${einsZu(2 * p.x)}.» a) Was ist falsch? b) Wie heisst das richtige Resultat?`,
+    text: (p) => `${p.wer} soll das Kegelverhältnis C berechnen: ${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}. Rechnung: «C = (D − d) : (2 · L) = ${p.D - p.d} : ${2 * p.L} = ${einsZu(2 * p.x)}.» a) Was ist falsch? b) Wie heisst das richtige Resultat?`,
     asks: (p) => [
       wahl('a) Fehler', p.o[0], 'Für C hätte man die 2 im Nenner weglassen müssen.', [
         ['Für C hätte man D + d statt D − d nehmen müssen.', 'Für C zählt die Differenz D − d, nicht die Summe.'],
@@ -236,7 +244,7 @@ export const AUFGABEN: Task[] = [
   // ================= Karte winkel =================
   task({
     id: 'kg8', karte: 'winkel', stufe: 1, familie: 'rechnen', src: `${KL}, Nr. 6`,
-    title: 'Einstellwinkel und Kegelwinkel aus 1 : x',
+    title: 'Kegelerzeugungswinkel und Kegelwinkel aus 1 : x',
     gen: erst({ x: 30 }, () => {
       for (;;) { const x = pick([5, 8, 10, 12, 15, 20, 30, 40, 50]); if (gmsOk(kegelwinkel(1 / x))) return { x }; }
     }),
@@ -313,7 +321,7 @@ export const AUFGABEN: Task[] = [
     gen: erst({ D: 48, d: 40, L: 120, x: 15, o: [[3, 1, 0, 2, 4]] }, () => ({ ...zufallsKegel(), o: [mische(5)] })),
     draw: (p) => B.kegel({ D: `D = ${p.D}`, d: `d = ${p.d}`, L: `L = ${p.L}`, halb: 'α/2 = ?' }),
     loesungsbild: (p) => B.oberschlitten({ halb: `α/2 = ${fmt(einstellwinkel(1 / p.x), 3)}°` }),
-    text: (p) => `Ein kurzer Kegel wird mit dem Oberschlitten gedreht: ${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}. Berechne a) die Kegelverjüngung, b) die Kegelneigung und c) den Einstellwinkel α/2 in Grad. d) Um welchen Winkel schwenkst du den Oberschlitten?`,
+    text: (p) => `Ein kurzer Kegel wird mit dem Oberschlitten gedreht: ${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}. Berechne a) das Kegelverhältnis, b) die Kegelneigung und c) den Kegelerzeugungswinkel α/2 in Grad. d) Um welchen Winkel schwenkst du den Oberschlitten?`,
     asks: (p) => [
       xAsk('a) C = 1 :', p.x),
       xAsk('b) C/2 = 1 :', 2 * p.x),
@@ -344,10 +352,10 @@ export const AUFGABEN: Task[] = [
 
   task({
     id: 'kg12', karte: 'winkel', stufe: 2, familie: 'umgekehrt',
-    title: 'Vom Einstellwinkel zur Verjüngung',
+    title: 'Vom Kegelerzeugungswinkel zum Kegelverhältnis',
     gen: () => ({ x: pick([5, 8, 10, 12, 15, 20, 30]), wer: pick(CHEF) }),
     draw: (p) => B.oberschlitten({ halb: `α/2 = ${gmsText(einstellwinkel(1 / p.x))}` }),
-    text: (p) => `${p.wer} findet an der Drehmaschine den Oberschlitten auf α/2 = ${gmsText(einstellwinkel(1 / p.x))} geschwenkt. Welche Kegelverjüngung C = 1 : x entsteht? Runde x auf eine ganze Zahl.`,
+    text: (p) => `${p.wer} findet an der Drehmaschine den Oberschlitten auf α/2 = ${gmsText(einstellwinkel(1 / p.x))} geschwenkt. Welches Kegelverhältnis C = 1 : x entsteht? Runde x auf eine ganze Zahl.`,
     asks: (p) => [xAsk('C = 1 :', p.x)],
     fehler: (p) => [
       { ask: 0, v: 2 * p.x, msg: 'Du hast C = tan(α/2) gerechnet. Richtig: C = 2 · tan(α/2).' },
@@ -371,7 +379,7 @@ export const AUFGABEN: Task[] = [
     title: 'Was wäre, wenn der Oberschlitten auf α steht?',
     gen: () => ({ x: pick([8, 10, 12, 15, 20]), wer: pick(CHEF) }),
     draw: (p) => B.oberschlitten({ halb: gmsText(kegelwinkel(1 / p.x)) }),
-    text: (p) => `${p.wer} soll einen Kegel ${einsZu(p.x)} drehen. Er stellt den Oberschlitten aber auf den Kegelwinkel α = ${gmsText(kegelwinkel(1 / p.x))}. a) Welche Kegelverjüngung C = 1 : x dreht er wirklich? (x auf 2 Stellen) b) Auf welchen Winkel in Grad hätte er stellen müssen?`,
+    text: (p) => `${p.wer} soll einen Kegel ${einsZu(p.x)} drehen. Er stellt den Oberschlitten aber auf den Kegelwinkel α = ${gmsText(kegelwinkel(1 / p.x))}. a) Welches Kegelverhältnis C = 1 : x dreht er wirklich? (x auf 2 Stellen) b) Auf welchen Winkel in Grad hätte er stellen müssen?`,
     asks: (p) => [xAsk('a) C = 1 :', 1 / cAusWinkel(kegelwinkel(1 / p.x))), gradAsk('b) α/2', einstellwinkel(1 / p.x))],
     fehler: (p) => [
       { ask: 0, v: p.x, msg: 'Mit dem doppelten Winkel entsteht nicht der gleiche Kegel. Er wird etwa doppelt so steil.' },
@@ -408,8 +416,8 @@ export const AUFGABEN: Task[] = [
     }),
     text: (p) => {
       const g = [p.fehlt !== 'D' && l(`D = ${p.D} mm`), p.fehlt !== 'd' && l(`d = ${p.d} mm`), p.fehlt !== 'L' && l(`L = ${p.L} mm`), p.fehlt !== 'C' && `C = ${einsZu(p.x)}`].filter(Boolean).join(', ');
-      const was = p.fehlt === 'C' ? 'die Kegelverjüngung C als 1 : x' : p.fehlt === 'L' ? `die Kegellänge ${l('L')}` : `den Durchmesser ${l(p.fehlt)}`;
-      return `Tabelle Kegelmasse${p.sp.length === 1 ? `, Spalte ${p.sp}` : ''}: ${g}. Berechne a) ${was}, b) die Kegelneigung C/2 als 1 : 2x und c) den Einstellwinkel α/2 in Grad.`;
+      const was = p.fehlt === 'C' ? 'das Kegelverhältnis C als 1 : x' : p.fehlt === 'L' ? `die Kegellänge ${l('L')}` : `den Durchmesser ${l(p.fehlt)}`;
+      return `Tabelle Kegelmasse${p.sp.length === 1 ? `, Spalte ${p.sp}` : ''}: ${g}. Berechne a) ${was}, b) die Kegelneigung C/2 als 1 : 2x und c) den Kegelerzeugungswinkel α/2 in Grad.`;
     },
     asks: (p) => {
       const a: NumAsk = p.fehlt === 'C' ? xAsk('a) C = 1 :', p.x) : mmAsk(`a) ${p.fehlt}`, p[p.fehlt]);
@@ -477,17 +485,17 @@ export const AUFGABEN: Task[] = [
     draw: (p) => p.welcher === 'halb' ? B.kegel({ halb: '?', dreieck: true, D: 'D', L: 'L' }) : B.kegel({ spitze: '?', D: 'D', L: 'L' }),
     text: () => 'Im Bild ist ein Winkel mit «?» markiert. Wie heisst er?',
     asks: (p) => {
-      const n = { halb: 'Einstellwinkel α/2', ganz: 'Kegelwinkel α' } as const;
+      const n = { halb: 'Kegelerzeugungswinkel α/2', ganz: 'Kegelwinkel α' } as const;
       const anders = p.welcher === 'halb' ? 'ganz' : 'halb';
       return [wahl('Name', p.o[0], n[p.welcher], [
-        [n[anders], p.welcher === 'halb' ? 'Der Kegelwinkel liegt an der Spitze zwischen zwei gegenüberliegenden Mantellinien.' : 'Der Einstellwinkel ist nur der halbe Winkel: zwischen Mantellinie und Achse.'],
+        [n[anders], p.welcher === 'halb' ? 'Der Kegelwinkel liegt an der Spitze zwischen zwei gegenüberliegenden Mantellinien.' : 'Der Kegelerzeugungswinkel ist nur der halbe Winkel: zwischen Mantellinie und Achse.'],
         ['Kegelneigung C/2', 'Die Neigung ist ein Verhältnis (1 : 2x), kein Winkel.'],
-        ['Kegelverjüngung C', 'Die Verjüngung ist ein Verhältnis (1 : x), kein Winkel.'],
+        ['Kegelverhältnis C', 'Das Kegelverhältnis ist ein Verhältnis (1 : x), kein Winkel.'],
       ])];
     },
     tipps: () => ['Liegt der Winkel zwischen den beiden Mantellinien oder zwischen einer Mantellinie und der Achse?', 'An der Spitze zwischen beiden Mantellinien: Kegelwinkel α.', 'Zwischen Mantellinie und Achse (oder Parallele dazu): Einstellwinkel α/2.'],
     loesung: (p) => [p.welcher === 'halb'
-      ? 'Einstellwinkel α/2 (Kegelerzeugungswinkel). Auf diesen Winkel schwenkt man den Oberschlitten. tan(α/2) = (D − d) : (2 · L).'
+      ? 'Kegelerzeugungswinkel α/2 (Einstellwinkel). Auf diesen Winkel schwenkt man den Oberschlitten. tan(α/2) = (D − d) : (2 · L).'
       : 'Kegelwinkel α: der ganze Winkel an der Spitze. α = 2 · α/2.'],
   }),
 
@@ -496,7 +504,7 @@ export const AUFGABEN: Task[] = [
     id: 'kg17', karte: 'werkzeug', stufe: 1, familie: 'begruenden', src: `${KL}, Nr. 1`,
     title: 'Morsekegel und Steilkegel: welche Verjüngung?',
     gen: () => ({ o: [mische(5), mische(5)] }),
-    text: () => 'Wie gross ist die Kegelverjüngung a) bei einem Morsekegel und b) bei einem Steilkegel?',
+    text: () => 'Wie gross ist das Kegelverhältnis a) bei einem Morsekegel und b) bei einem Steilkegel?',
     asks: (p) => [
       wahl('a) Morsekegel', p.o[0], 'etwa 1 : 20 (je nach Grösse)', [
         ['genau 7 : 24 (alle Grössen)', 'Das ist der Steilkegel. Er ist viel steiler.'],
@@ -521,7 +529,7 @@ export const AUFGABEN: Task[] = [
     title: 'Kegelwinkel eines Morsekegels',
     gen: erst({ n: 5, o: [[1, 3, 0, 2, 4]] }, () => ({ n: rng(0, 6, 1), o: [mische(5)] })),
     draw: (p) => B.kegelTabelle({ hervor: p.n }),
-    text: (p) => `Ein Werkzeug hat einen Morsekegel ${p.n}. Lies C in der Tabelle ab. Berechne a) den Einstellwinkel α/2 und b) den Kegelwinkel α (beide in Grad, 3 Stellen). c) Welche Angabe in Grad, Minuten, Sekunden stimmt für α?`,
+    text: (p) => `Ein Werkzeug hat einen Morsekegel ${p.n}. Lies C in der Tabelle ab. Berechne a) den Kegelerzeugungswinkel α/2 und b) den Kegelwinkel α (beide in Grad, 3 Stellen). c) Welche Angabe in Grad, Minuten, Sekunden stimmt für α?`,
     asks: (p) => {
       const C = 1 / morseX(p.n), h = einstellwinkel(C), a = kegelwinkel(C);
       return [
@@ -564,7 +572,7 @@ export const AUFGABEN: Task[] = [
       const d = A40.D - A40.L * STEIL_C;
       const g = [p.fehlt !== 'D' && l(`D = ${fmt(A40.D, 2)} mm`), p.fehlt !== 'd' && l(`d = ${fmt(d, 3)} mm`), p.fehlt !== 'L' && l(`L = ${fmt(A40.L)} mm`)].filter(Boolean).join(' und ');
       const was = p.fehlt === 'L' ? `die Kegellänge ${l('L')}` : `den Durchmesser ${l(p.fehlt)}`;
-      return `Ein Fräsdorn hat einen Steilkegel A40 (C = 7 : 24) mit ${g}. Berechne a) den Einstellwinkel α/2 in Grad und b) ${was}.`;
+      return `Ein Fräsdorn hat einen Steilkegel A40 (C = 7 : 24) mit ${g}. Berechne a) den Kegelerzeugungswinkel α/2 in Grad und b) ${was}.`;
     },
     asks: (p) => {
       const d = A40.D - A40.L * STEIL_C;
@@ -665,7 +673,7 @@ export const AUFGABEN: Task[] = [
     title: 'Schleifzugabe am Morsekegel',
     gen: erst({ n: 4, z: 0.3 }, () => ({ n: rng(0, 6, 1), z: pick([0.2, 0.25, 0.3, 0.4, 0.5]) })),
     draw: (p) => B.kegelTabelle({ hervor: p.n }),
-    text: (p) => `Ein Aufnahmedorn mit Morsekegel ${p.n} wird vorgedreht. Auf den Durchmesser bleiben ${fmt(p.z)} mm Schleifzugabe (Δd). Beim Prüfen mit dem Kegel-Lehrring steht der vorgedrehte Kegel darum vor. Berechne a) den Einstellwinkel α/2 in Grad und b) um wie viele mm der Kegel vorsteht (Δl).`,
+    text: (p) => `Ein Aufnahmedorn mit Morsekegel ${p.n} wird vorgedreht. Auf den Durchmesser bleiben ${fmt(p.z)} mm Schleifzugabe (Δd). Beim Prüfen mit dem Kegel-Lehrring steht der vorgedrehte Kegel darum vor. Berechne a) den Kegelerzeugungswinkel α/2 in Grad und b) um wie viele mm der Kegel vorsteht (Δl).`,
     asks: (p) => [gradAsk('a) α/2', einstellwinkel(1 / morseX(p.n))), mmAsk('b) Δl', p.z * morseX(p.n))],
     fehler: (p) => [
       { ask: 1, v: (p.z * morseX(p.n)) / 2, msg: 'Die Zugabe gilt auf den Durchmesser. Mit der ganzen Verjüngung rechnen: Δl = Δd : C.' },
@@ -688,7 +696,7 @@ export const AUFGABEN: Task[] = [
     title: 'Morsekegel: Werte aus der Tabelle',
     gen: erst({ n: 4, l: 30 }, () => ({ n: rng(1, 6, 1), l: pick([20, 25, 30, 40, 50]) })),
     draw: (p) => B.kegelTabelle({ hervor: p.n, d1: true }),
-    text: (p) => `Ein Bohrer hat einen Kegelschaft Morsekegel ${p.n}. Lies in der Tabelle das Prüfmass d_1 und die Verjüngung C. Berechne a) den Einstellwinkel α/2 und b) den Durchmesser d des Kegels ${p.l} mm vom Prüfmass in Richtung kleines Ende.`,
+    text: (p) => `Ein Bohrer hat einen Kegelschaft Morsekegel ${p.n}. Lies in der Tabelle das Prüfmass d_1 und das Kegelverhältnis C. Berechne a) den Kegelerzeugungswinkel α/2 und b) den Durchmesser d des Kegels ${p.l} mm vom Prüfmass in Richtung kleines Ende.`,
     asks: (p) => [gradAsk('a) α/2', einstellwinkel(1 / morseX(p.n))), mmAsk('b) d', MORSE_D1[p.n] - p.l / morseX(p.n))],
     fehler: (p) => [
       { ask: 1, v: MORSE_D1[p.n] + p.l / morseX(p.n), msg: 'Zum kleinen Ende hin wird der Kegel dünner. Ziehe die Änderung ab.' },
@@ -713,7 +721,7 @@ export const AUFGABEN: Task[] = [
     title: 'Morsekegel 4: Vordrehdurchmesser',
     gen: () => ({}),
     draw: () => B.morseRing({ D: 'D = ?' }),
-    text: () => 'Der Aufnahmedorn eines Spannfutters hat einen Morsekegel 4 (C = 1 : 19,254). Er wird mit 0,3 mm Schleifzugabe auf den Durchmesser vorgedreht und mit einem Kegel-Lehrring geprüft. Am fertigen Kegel liegt der Nenndurchmesser ⌀26,2 an der Prüffläche, 109 mm vom grossen Ende D. Berechne a) den Einstellwinkel α/2, b) den Vordrehdurchmesser D, c) das Prüfmass x: Um so viel steht der vorgedrehte Kegel beim Prüfen vor.',
+    text: () => 'Der Aufnahmedorn eines Spannfutters hat einen Morsekegel 4 (C = 1 : 19,254). Er wird mit 0,3 mm Schleifzugabe auf den Durchmesser vorgedreht und mit einem Kegel-Lehrring geprüft. Am fertigen Kegel liegt der Nenndurchmesser ⌀26,2 an der Prüffläche, 109 mm vom grossen Ende D. Berechne a) den Kegelerzeugungswinkel α/2, b) den Vordrehdurchmesser D, c) das Prüfmass x: Um so viel steht der vorgedrehte Kegel beim Prüfen vor.',
     asks: () => {
       const x = morseX(4);
       return [gradAsk('a) α/2', einstellwinkel(1 / x)), mmAsk('b) D', 26.2 + 109 / x + 0.3), mmAsk('c) x', 0.3 * x)];
@@ -860,7 +868,7 @@ export const AUFGABEN: Task[] = [
     title: 'Verjüngung auf der Zeichnung angeben',
     gen: () => ({ reihe: mische(4).map((i) => (['richtig', 'verkehrt', 'neigung', 'ohne'] as const)[i]), x: pick([5, 10, 12, 20]) }),
     draw: (p) => B.angabenTafel([...p.reihe], einsZu(p.x)),
-    text: (p) => `Wie wird die Kegelverjüngung ${einsZu(p.x)} auf einer Zeichnung richtig angegeben?`,
+    text: (p) => `Wie wird das Kegelverhältnis ${einsZu(p.x)} auf einer Zeichnung richtig angegeben?`,
     asks: (p) => [{
       kind: 'choice', k: 'Richtige Angabe', opts: ['A', 'B', 'C', 'D'], a: p.reihe.indexOf('richtig'),
       why: p.reihe.map((r) => (r === 'richtig' ? undefined : B.ANGABE_WHY[r])),
@@ -876,10 +884,110 @@ export const AUFGABEN: Task[] = [
     draw: () => B.kegel({ D: 'D', d: 'd', L: 'L', C: '1 : x', spitze: 'α' }),
     text: () => 'Zusammengefügte Innen- und Aussenkegel müssen tragen. Daraus folgen die Prüfgrössen. Welche Grösse gehört nicht dazu?',
     asks: (p) => {
-      const ok = ['Kegelwinkel α', 'Kegellänge L', 'Kegelverjüngung C', 'Durchmesser D', 'Rautiefe'];
+      const ok = ['Kegelwinkel α', 'Kegellänge L', 'Kegelverhältnis C', 'Durchmesser D', 'Rautiefe'];
       return [wahl('Gehört nicht dazu', p.o[0], p.falsch, p.drei.map((i) => [ok[i], `${ok[i]} ist eine Prüfgrösse am Kegel.`] as [string, string]))];
     },
     tipps: () => ['Was beschreibt die Form eines Kegels?', 'Prüfgrössen: D, d, C, L, α, Form und Rautiefe der Mantelfläche.', 'Eine Grösse gehört zum Gewinde.'],
-    loesung: (p) => [`${p.falsch} gehört zum Gewinde, nicht zum Kegel.`, 'Prüfgrössen am Kegel: Durchmesser D und d, Kegelverjüngung C, Kegellänge L, Kegelwinkel α, Formabweichung und Rautiefe der Mantelfläche.'],
+    loesung: (p) => [`${p.falsch} gehört zum Gewinde, nicht zum Kegel.`, 'Prüfgrössen am Kegel: Durchmesser D und d, Kegelverhältnis C, Kegellänge L, Kegelwinkel α, Formabweichung und Rautiefe der Mantelfläche.'],
   }),
+  // ================= Machine World Kap. 2.5 (P58) =================
+  task({
+    id: 'kg32', karte: 'werkzeug', stufe: 3, familie: 'rechnen', src: `${MW('55')}, Aufgabe 2.5.3`,
+    title: 'Kraftverhältnisse am Kegel: steil gegen flach',
+    gen: erst({ x1: 5, x2: 100, F: 1, s: 1 }, () => ({ x1: pick([4, 5, 8]), x2: pick([20, 30, 50, 100]), F: pick([1, 2, 5]), s: pick([1, 2]) })),
+    draw: () => B.kegelsitz({ reihe: ['steil', 'flach'] }),
+    text: (p) => `Zwei Naben werden mit derselben Axialkraft ${f(`F_a = ${p.F} kN`)} auf einen Wellenkegel gedrückt: Kegel A mit C = 1 : ${p.x1}, Kegel B mit C = 1 : ${p.x2}. Reibung vernachlässigt. Berechne die Normalkraft ${f('F_N')} für a) Kegel A und b) Kegel B. Die Nabe wird ${l(`s = ${p.s} mm`)} axial weitergeschoben. Um wie viel wird sie radial gedehnt (radialer Weg ${l('h')}) bei c) Kegel A und d) Kegel B?`,
+    asks: (p) => [
+      { k: 'a) F_N (A)', unit: 'kN', v: normalkraft(p.F, 1 / p.x1), d: 2 },
+      { k: 'b) F_N (B)', unit: 'kN', v: normalkraft(p.F, 1 / p.x2), d: 1 },
+      { k: 'c) h (A)', unit: 'mm', v: radialWeg(p.s, 1 / p.x1), d: 4 },
+      { k: 'd) h (B)', unit: 'mm', v: radialWeg(p.s, 1 / p.x2), d: 4 },
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.F * Math.sin(Math.atan(1 / (2 * p.x1))), msg: 'Mal statt geteilt: F_N ist grösser als F_a. F_N = F_a : sin(α/2).' },
+      { ask: 2, v: p.s / p.x1, msg: 'Das ist die Änderung des Durchmessers. Radial (am Radius) ist es die Hälfte: h = s · C : 2.' },
+    ],
+    tipps: () => ['Zuerst α/2 aus tan(α/2) = C : 2.', 'Ohne Reibung: F_N = F_a : sin(α/2). Je flacher der Kegel, desto grösser F_N.', 'Radialer Weg: h = s · tan(α/2) = s · C : 2.'],
+    loesung: (p) => {
+      const a = einstellwinkel(1 / p.x1), b = einstellwinkel(1 / p.x2);
+      return [
+        eq('F_N = F_a : sin(α/2)'), eq('h = s · C : 2'),
+        `A: α/2 = ${fmt(a, 3)}°, B: α/2 = ${fmt(b, 3)}°.`,
+        `a) ${eq(`F_N = ${p.F} kN : sin ${fmt(a, 3)}° = ${fmt(normalkraft(p.F, 1 / p.x1), 2)} kN`)}`,
+        `b) ${eq(`F_N = ${p.F} kN : sin ${fmt(b, 3)}° = ${fmt(normalkraft(p.F, 1 / p.x2), 1)} kN`)}`,
+        `c) ${eq(`h = ${p.s} mm · 1 : ${2 * p.x1} = ${fmt(radialWeg(p.s, 1 / p.x1), 4)} mm`)}`,
+        `d) ${eq(`h = ${p.s} mm · 1 : ${2 * p.x2} = ${fmt(radialWeg(p.s, 1 / p.x2), 4)} mm`)}`,
+        'Erkenntnis (Machine World): Der flache Kegel gibt bei gleicher Axialkraft eine viel grössere Normalkraft und Flächenpressung. Er ist selbsthemmend (klemmt). Für die gleiche radiale Dehnung braucht er einen viel längeren axialen Weg: Er lässt sich fein einstellen. Der steile Kegel klemmt nicht und löst sich leicht.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'kg33', karte: 'werkzeug', stufe: 1, familie: 'begruenden', src: `${MW('56')}, Aufgabe 2.5.4; Normen-Auszug S. 216–218`,
+    title: 'Morsekegel, Steilkegel, Hohlschaftkegel',
+    gen: () => ({ i: Math.floor(Math.random() * WKZ_KEGEL.length), o: [mische(3), mische(3), mische(3)] }),
+    draw: () => B.kegelTabelle({}),
+    text: (p) => `Ergänze die Tabelle der Werkzeugkegel für den <b>${WKZ_KEGEL[p.i].name}</b>: a) Kegelverhältnis C, b) Bezeichnungs-Nummern, c) Anwendung.`,
+    asks: (p) => {
+      const z = WKZ_KEGEL[p.i], andere = WKZ_KEGEL.filter((x) => x !== z);
+      return [
+        wahl('a) C', p.o[0], z.C, andere.map((x) => [x.C, `${x.C} gehört zum ${x.name}.`] as [string, string])),
+        wahl('b) Nummern', p.o[1], z.nr, andere.map((x) => [x.nr, `${x.nr}: ${x.name}.`] as [string, string])),
+        wahl('c) Anwendung', p.o[2], z.anw, andere.map((x) => [x.anw, `Diese Anwendung gehört zum ${x.name}.`] as [string, string])),
+      ];
+    },
+    tipps: () => ['Normen-Auszug 3.7.2: Morsekegel (ISO 296), Steilkegel (ISO 297), Hohlschaftkegel HSK (ISO 12164-1).', 'Morse etwa 1 : 20 (Nr. 0 bis 6), Steilkegel 7 : 24 (Nr. 30 bis 60), HSK 1 : 9,98 (HSK-A 32 bis 100).', 'Morse: Bohrer, Reibahlen. Steilkegel: Fräsdorne. HSK: Werkzeugwechsel mit hoher Wiederholgenauigkeit.'],
+    loesung: (p) => [...WKZ_KEGEL.map((x) => `${x.name}: C = ${x.C}, ${x.nr}, ${x.anw}.`), 'Der Hohlschaftkegel liegt zusätzlich plan an (Plananlage). Darum wiederholt er die Lage der Schneide beim Werkzeugwechsel sehr genau (Fachkunde S. 189).'],
+  }),
+
+  task({
+    id: 'kg34', karte: 'winkel', stufe: 2, familie: 'rechnen', src: 'Normen-Auszug S. 218 (HSK, ISO 12164-1)',
+    title: 'Hohlschaftkegel: Kegelerzeugungswinkel',
+    gen: () => ({}),
+    draw: () => B.kegel({ C: '1 : 9,98', halb: 'α/2', dreieck: true, titel: 'Hohlschaftkegel HSK (Kegelteil)' }),
+    text: () => `Der Hohlschaftkegel HSK hat das Kegelverhältnis C = 1 : 9,98. Berechne den Kegelerzeugungswinkel α/2 a) in Grad und b) in Grad, Minuten, Sekunden. Vergleiche mit dem Normen-Auszug (2° 52′ 05″).`,
+    asks: () => { const h = einstellwinkel(1 / 9.98); return [gradAsk('a) α/2', h), ...gmsAsks('b) α/2', h)]; },
+    fehler: () => doppelFehler(0, 1 / 9.98),
+    tipps: () => ['tan(α/2) = C : 2 = 1 : (2 · 9,98).', 'Nenner nicht kürzen: 1 : 19,96.', 'Kommastellen · 60 = Minuten, Rest · 60 = Sekunden.'],
+    loesung: () => { const h = einstellwinkel(1 / 9.98); return [eq('tan(α/2) = C : 2'), `a) ${eq(`tan(α/2) = 1 : 19,96 → α/2 = ${fmt(h, 4)}°`)}`, `b) α/2 = ${gmsText(h)}`, 'Der Normen-Auszug gibt 2° 52′ 05″ an. Die kleine Abweichung kommt vom Runden der Sekunden.']; },
+  }),
+
+  task({
+    id: 'kg35', karte: 'winkel', stufe: 2, familie: 'kette', src: `${MW('58')}, Aufgabe 2.5.6; ${RB212}`,
+    title: 'Drehteil: Kegelverhältnis, Winkel und Herstellung',
+    gen: erst({ D: 50, d: 20, a: 40, b: 10, ges: 70, o: [[0, 1, 2]] }, () => {
+      for (;;) {
+        const d = pick([16, 20, 24, 30]), D = d + pick([6, 10, 20, 30]), b = pick([10, 15, 20]), L = pick([20, 30, 40, 60]);
+        if (L < (D - d) / 2) continue;
+        return { D, d, a: L + b, b, ges: L + b + pick([20, 30, 40]), o: [mische(3)] };
+      }
+    }),
+    draw: (p) => B.drehteil({ D: `⌀${p.D}`, d: `⌀${p.d}`, a: `${p.a}`, b: `${p.b}`, ges: `${p.ges}` }),
+    loesungsbild: (p) => B.drehteil({ D: `⌀${p.D}`, d: `⌀${p.d}`, a: `${p.a}`, b: `${p.b}`, ges: `${p.ges}`, L: `L = ${p.a - p.b}` }),
+    text: (p) => `Das Drehteil wird auf einer konventionellen Drehmaschine hergestellt. a) Wie lang ist der Kegel (Kegellänge ${l('L')})? b) Berechne das Kegelverhältnis C = 1 : x. c) Welchen Kegelerzeugungswinkel α/2 stellt der Mechaniker ein (Grad)? d) Wie stellt er den Kegel her?`,
+    asks: (p) => {
+      const L = p.a - p.b, C = (p.D - p.d) / L;
+      return [
+        exaktNum({ k: 'a) L', unit: 'mm', v: L }),
+        xAsk('b) C = 1 :', 1 / C),
+        gradAsk('c) α/2', einstellwinkel(C)),
+        wahl('d) Herstellung', p.o[0], 'Oberschlitten um α/2 schwenken', [['Reitstock seitlich verstellen', 'Die Reitstockverstellung nimmt man selten, nur für lange, schlanke Kegel zwischen Spitzen. Dieser Kegel ist kurz.'], ['Oberschlitten um α schwenken', 'Geschwenkt wird um den Kegelerzeugungswinkel α/2, nicht um den ganzen Kegelwinkel.']]),
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: p.a, msg: `Das Mass ${p.a} enthält auch den Zapfen. L = ${p.a} − ${p.b}.` },
+      ...doppelFehler(2, (p.D - p.d) / (p.a - p.b)),
+    ],
+    tipps: (p) => [`Die Kegellänge steht nicht direkt da: ${p.a} mm minus Zapfen ${p.b} mm.`, 'C = (D − d) : L, tan(α/2) = C : 2.', 'Konventionell: Oberschlittenverstellung (kurze Kegel), selten Reitstockverstellung. Sonst CNC-Drehmaschine.'],
+    loesung: (p) => {
+      const L = p.a - p.b, C = (p.D - p.d) / L, h = einstellwinkel(C);
+      return [
+        `a) ${eq(`L = ${p.a} mm − ${p.b} mm = ${L} mm`)}`,
+        `b) ${eq(`C = (D − d) : L = (${p.D} − ${p.d}) : ${L} = 1 : ${fmt(1 / C, 3)}`)}`,
+        `c) ${eq(`tan(α/2) = C : 2 → α/2 = ${fmt(h, 3)}°`)} (${gmsText(h)})`,
+        'd) Konventionell: Oberschlitten um α/2 schwenken, Vorschub von Hand. Selten: Reitstock verstellen (lange, schlanke Kegel). Heute meist: CNC-Drehmaschine (Rechenbuch S. 212).',
+      ];
+    },
+  }),
+
 ];

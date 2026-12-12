@@ -2,7 +2,7 @@
 // Farben: Längen und Winkelmasse blau, Kräfte magenta, Bewegung orange. Werkstück stahlblau, Schnitt schraffiert.
 // Sinnbild für die Verjüngung nach Tabellenbuch S. 79: Dreieck vor der Zahl auf einer Bezugslinie,
 // Spitze in Richtung der Verjüngung, Hinweislinie mit Pfeil zum Umriss.
-import { C, LB, blatt, el, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, LB, blatt, el, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { MORSE, MORSE_D1 } from './rechnen';
 
 type S = SVGSVGElement;
@@ -196,7 +196,7 @@ export function kegelTabelle(o: { hervor?: number; frage?: number; d1?: boolean 
   zeilen.push([o.d1 ? 'Steilkegel 40' : 'Steilkegel', '44,45', '7 : 24']);
   const h0 = 52, zh = 34;
   const [x0, xa, xb, x1] = o.d1 ? [40, 250, 420, 600] : [110, 330, 330, 530];
-  const s = blatt(h0 + zh * zeilen.length + 24, o.d1 ? 'Werkzeugkegel: Prüfmass d₁ und Verjüngung C' : 'Werkzeugkegel: Kegelverjüngung C');
+  const s = blatt(h0 + zh * zeilen.length + 24, o.d1 ? 'Werkzeugkegel: Prüfmass d₁ und Kegelverhältnis C' : 'Werkzeugkegel: Kegelverhältnis C');
   s.append(el('rect', { x: x0, y: 14, width: x1 - x0, height: h0 - 14, fill: '#e8edf3', stroke: C.INK, 'stroke-width': 1.2 }));
   const kopf = { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' };
   txt(s, (x0 + xa) / 2, 40, 'Kegel', kopf);
@@ -332,4 +332,24 @@ export function kreidestrich(nicht: 'gross' | 'klein' | null): S {
   notiz(s, x0, y0 + R + 30, 'grosser Durchmesser', { 'text-anchor': 'middle' });
   notiz(s, x1, y0 + R + 30, 'kleiner Durchmesser', { 'text-anchor': 'middle' });
   return s;
+}
+
+/**
+ * Drehteil mit Kegel (Machine World Aufgabe 2.5.6, eigene Masse): Zylinder ⌀D links, Kegel, Zapfen ⌀d rechts.
+ * Bemasst: Gesamtlänge, Länge a (Kegel + Zapfen) und Zapfenlänge b. Die Kegellänge L ist nicht bemasst.
+ */
+export function drehteil(o: { D: string; d: string; a: string; b: string; ges: string; L?: string }): S {
+  const s = blatt(330, 'Drehteil mit Kegel');
+  const y0 = 150, xa = 90, xk = 300, xz = 450, xe = 520, R = 90, r = 34;
+  poly(s, [[xa, y0 - R], [xk, y0 - R], [xz, y0 - r], [xe, y0 - r], [xe, y0 + r], [xz, y0 + r], [xk, y0 + R], [xa, y0 + R]]);
+  line(s, xk, y0 - R, xk, y0 + R, BREIT);
+  line(s, xz, y0 - r, xz, y0 + r, BREIT);
+  mittellinie(s, xa - 16, y0, xe + 16, y0);
+  massV(s, y0 - R, y0 + R, xa - 34, o.D, xa);
+  massV(s, y0 - r, y0 + r, xe + 40, o.d, xe);
+  massH(s, xz, xe, y0 + R + 26, o.b, y0 + r, y0 + r);
+  massH(s, xk, xe, y0 + R + 70, o.a, y0 + R, y0 + r);
+  massH(s, xa, xe, y0 - R - 26, o.ges, y0 - R, y0 - r);
+  if (o.L) massH(s, xk, xz, y0 + R + 26, o.L, y0 + R, y0 + r);
+  return gross(s, 19);
 }

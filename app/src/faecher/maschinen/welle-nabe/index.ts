@@ -18,7 +18,7 @@ export const welleNabe: Kapitel = {
     { name: 'Vorhandene Flächenpressung', f: eq(`p_vorh = ${f('F_u')} : (${l('h_tr')} · ${l('l_tr')})`), g: 'p in N/mm², F_u in N, h_tr und l_tr in mm' },
     { name: 'Spannungsnachweis', f: eq('p_zul = R_e : v ≥ p_vorh'), g: 'Teil (Welle, Nabe, Feder) mit dem kleinsten p_zul zählt. v Sicherheitszahl. Tabellenbuch: R_m (R_e) : v' },
     { name: 'Passfeder aus der Tabelle', f: 'd_1 über … bis → b, h, t_1, t_2, l von … bis', g: 'Tabellenbuch S. 253 (DIN 6885-1). Bezeichnung: Passfeder DIN 6885-A 12 × 8 × 56 (Form, b × h × l)' },
-    { name: 'Nutpassung Passfeder', f: 'fester Sitz: Welle P9, Nabe P9 · leichter Sitz: Welle N9, Nabe JS9', g: 'fest bei wechselnder Belastung, leicht = leicht montierbar (Tabellenbuch S. 253). Machine World S. 45 nennt dazu den Gleitsitz H9/H9 (lose Verbindung, verschiebbare Nabe) und sagt «Übergangssitz» und «Festsitz»' },
+    { name: 'Nutpassung Passfeder', f: 'fester Sitz: Welle P9, Nabe P9 · leichter Sitz: Welle N9, Nabe JS9', g: 'fest bei wechselnder Belastung, leicht = leicht montierbar (Tabellenbuch S. 253). Normen-Auszug Tab. 277/3 und Machine World S. 45 nennen dazu die lose Verbindung H9/H9 (Gleitsitz, verschiebbare Nabe)' },
     { name: 'Keil', f: 'Neigung 1 : 100 (Normen-Auszug: Anzug 1 %)', g: 'DIN 6886 Form A Einlegekeil, Form B Treibkeil, DIN 6887 Nasenkeil. Trägt oben und unten, Seiten mit Spiel. Vorgespannter Formschluss, Unwucht, Drehzahl höchstens etwa 1200 min⁻¹ (Machine World S. 47)' },
     { name: 'Kraft am Querstift', f: eq(`${f('F')} = 2 · ${m('M')} : ${l('d_W')}`), g: 'Fachkunde S. 439. Je Querschnitt trägt F : n' },
     { name: 'Scherspannung', f: eq(`τ_a = ${f('F')} : (n · S)`), g: 'S = π · d² : 4 Stiftquerschnitt, n Anzahl Querschnitte (Querstift: 2)' },

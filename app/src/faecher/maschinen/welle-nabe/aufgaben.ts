@@ -1089,7 +1089,7 @@ export const AUFGABEN: Task[] = [
 
   // ================= Machine World Kap. 2.4: Welle-Nabe-Verbindungen (P58) =================
   task({
-    id: 'wn41', karte: 'passfeder', stufe: 2, familie: 'begruenden', src: `${MW('45')}, Aufgabe 2.4.10; ${TB253}`,
+    id: 'wn41', karte: 'passfeder', stufe: 2, familie: 'begruenden', src: `${MW('45')}, Aufgabe 2.4.10; Normen-Auszug Tab. 277/3; ${TB253}`,
     title: 'Passungscharakter: lose, leicht oder fest?',
     gen: () => ({ i: Math.floor(Math.random() * SITZ.length), o: [mische(3), mische(3)] }),
     draw: () => B.verbindung({ b: 'b', titel: 'Nutbreite b in Welle und Nabe' }),
@@ -1101,11 +1101,11 @@ export const AUFGABEN: Task[] = [
         wahl('b) Welle / Nabe', p.o[1], z.tol, SITZ.filter((x) => x !== z).map((x) => [x.tol, `${x.tol} gehört zum ${x.name}.`] as [string, string])),
       ];
     },
-    tipps: () => ['Machine World: Gleitsitz (lose), Übergangssitz (leicht), Festsitz (fest).', 'Verschiebbare Nabe = lose. Lange Welle, Nabe leicht montieren = leicht. Nabe auf dem Wellenende = fest.', 'Gleitsitz H9/H9, Übergangssitz N9/JS9, Festsitz P9/P9.'],
+    tipps: () => ['Machine World: Gleitsitz (lose), Übergangssitz (leicht), Festsitz (fest).', 'Verschiebbare Nabe = lose. Lange Welle, Nabe leicht montieren = leicht. Nabe auf dem Wellenende = fest.', 'Gleitsitz H9/H9, Übergangssitz N9/JS9, Festsitz P9/P9 (auch Normen-Auszug Tab. 277/3).'],
     loesung: (p) => [
       `a) ${SITZ[p.i].name}: ${SITZ[p.i].wozu}`,
       `b) Nutbreite Welle / Nabe: ${SITZ[p.i].tol}.`,
-      'Hinweis Bücher: Das Tabellenbuch (S. 253) nennt nur zwei Sitze: fester Sitz P9/P9 (wechselnde Belastung) und leichter Sitz N9/JS9 (leicht montierbar). Den Gleitsitz H9/H9 zeigt nur Machine World. Die Toleranzen für fest und leicht sind in beiden Büchern gleich. In der Prüfung gilt das Tabellenbuch.',
+      'Hinweis Bücher: Normen-Auszug (Tabelle 277/3: lose, leichte, feste Verbindung) und Machine World haben dieselben drei Passungen. Das Tabellenbuch (S. 253) nennt nur den festen Sitz P9/P9 (wechselnde Belastung) und den leichten Sitz N9/JS9 (leicht montierbar). Für Normen und Begriffe gilt der Normen-Auszug.',
     ],
   }),
 

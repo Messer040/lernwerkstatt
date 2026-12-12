@@ -67,3 +67,9 @@ export const STEIL_C = 7 / 24;
 
 /** Steilkegel A40 am Fräsdorn: D = 44,45 mm, Kegellänge 65,4 mm (Rechenbuch S. 213, Bild 4). */
 export const A40 = { D: 44.45, L: 65.4 } as const;
+
+/** Normalkraft am Kegel ohne Reibung (kN, wenn F_a in kN): F_N = F_a : sin(α/2) (Machine World S. 55, Aufgabe 2.5.3). */
+export const normalkraft = (Fa: number, C: number) => Fa / Math.sin(Math.atan(C / 2));
+
+/** Radialer Weg h (Radiusänderung), wenn die Nabe den axialen Weg s auf den Kegel geschoben wird: h = s · C : 2. */
+export const radialWeg = (s: number, C: number) => (s * C) / 2;
