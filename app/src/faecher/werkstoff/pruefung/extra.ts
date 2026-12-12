@@ -64,7 +64,7 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'wp-zugstab': () => B.zugstab({ d: 'd', L0: 'L_0', dL: 'ΔL', F: 'F' }),
   'wp-pendel': () => B.pendel({ h1: 'h_1', h2: 'h_2', m: 'm', kerb: 'V' }),
   'wp-woehler': () => B.woehler({ Re: 600, sD: 180, ND: 1e6 }, { zeigeD: true }),
-  'wp-brinell': () => B.brinell({ D: 'D', d1: 'd' }),
+  'wp-brinell': () => B.brinell(),
   'wp-vickers': () => B.vickers(),
   'wp-rockwell': () => B.rockwell(),
   'wp-umwertung': () => B.umwertTabelle(UMWERTUNG.filter((z) => [200, 400, 600, 800].includes(z[1]))),

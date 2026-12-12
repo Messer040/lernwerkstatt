@@ -134,7 +134,7 @@ export const AUFGABEN: Task[] = [
     id: 'wp6', karte: 'zug', stufe: 1, familie: 'bild', src: `${TB} S. 205`,
     title: 'Zugprobe DIN 50125 lesen',
     gen: () => { const z = pick(ZUGPROBEN.filter((x) => x.d0 >= 5)); return { ...z, form: pick(['A', 'B']) }; },
-    draw: (p) => B.zugprobe({ d0: p.d0, L0: p.L0, frage: 'L0', kraefte: false }),
+    draw: (p) => B.zugprobe({ d0: p.d0, L0: p.L0, frage: ['L0', 'd0'], kraefte: false }),
     text: (p) => `Auf dem Prüfauftrag steht «Zugprobe DIN 50125 – ${p.form}${p.d0}x${p.L0}». a) Wie gross ist der Anfangsdurchmesser d<sub>0</sub>? b) Wie gross ist L<sub>0</sub>? c) Wie viel mal d<sub>0</sub> ist L<sub>0</sub>?`,
     asks: (p) => [{ k: 'a) d_0', unit: 'mm', v: p.d0, exakt: true }, { k: 'b) L_0', unit: 'mm', v: p.L0, exakt: true }, { k: 'c) L_0 : d_0', unit: '', v: 5, exakt: true }],
     tipps: () => ['Nach der Form kommt d_0, nach dem «x» L_0.', 'Form A: glatte Köpfe für Spannkeile. Form B: Gewindeköpfe.', 'Proportionalstab: L_0 = 5 · d_0.'],
@@ -293,7 +293,7 @@ export const AUFGABEN: Task[] = [
 
   task({
     id: 'wp16', karte: 'diagramm', stufe: 2, familie: 'bild', src: `${RB} S. 115–116, Beispiel`,
-    title: `Dehngrenze R_p0,2 aus dem Diagramm`,
+    title: 'Dehngrenze aus dem Diagramm ablesen',
     gen: buch({ d0: 10, L0: 50, Fp: 20, E: 205000 }, rpGen),
     draw: (p) => B.kvAusschnitt(kvOpt(p, { parallel: true, punkt: true, frageF: true })),
     text: (p) => `Ein Stahl ohne ausgeprägte Streckgrenze wird geprüft: ${l(`d_0 = ${p.d0} mm`)}, ${l(`L_0 = ${p.L0} mm`)}. Im Diagramm ist die Parallele schon gezeichnet. a) Berechne ΔL<sub>p0,2</sub>. b) Lies F<sub>p0,2</sub> ab. c) Berechne ${Rp}.`,
@@ -593,7 +593,7 @@ export const AUFGABEN: Task[] = [
       const d = Math.round(D * rng(0.28, 0.55, 0.01) * 100) / 100; const dd = Math.round(D * rng(-0.01, 0.01, 0.002) * 100) / 100;
       return { D, F: Math.round(F * 10) / 10, d1: Math.round((d + dd) * 100) / 100, d2: Math.round((d - dd) * 100) / 100 };
     }),
-    draw: (p) => B.brinell({ D: `D = ${fmt(p.D)} mm`, d1: `d = ?`, d2: `d_2 = ${fmt(p.d2, 2)} mm`, F: `F = ${fmt(p.F)} N` }),
+    draw: (p) => B.brinell({ D: `D = ${fmt(p.D)} mm`, d: 'd = ?', unten: [`d_1 = ${fmt(p.d1, 2)} mm`, `d_2 = ${fmt(p.d2, 2)} mm`], F: `F = ${fmt(p.F)} N` }),
     text: (p) => `Brinellprüfung mit Hartmetallkugel ${l(`D = ${fmt(p.D)} mm`)} und ${f(`F = ${fmt(p.F)} N`)}. Gemessen: ${l(`d_1 = ${fmt(p.d1, 2)} mm`)}, ${l(`d_2 = ${fmt(p.d2, 2)} mm`)}. Berechne a) den mittleren Eindruckdurchmesser d, b) die Brinellhärte.`,
     asks: (p) => [{ k: 'a) d', unit: 'mm', v: mittel(p.d1, p.d2), d: 3 }, { k: 'b) Härte', unit: 'HBW', v: hbw(p.F, p.D, mittel(p.d1, p.d2)), d: 0 }],
     fehler: (p) => [{ ask: 1, v: hbw(p.F, p.D, mittel(p.d1, p.d2)) / 2, msg: 'Faktor: 0,204 = 2 · 0,102. Du hast 0,102 genommen.' }],
@@ -615,7 +615,7 @@ export const AUFGABEN: Task[] = [
       const r = (x: number) => Math.round(x * 1000) / 1000;
       return { k: z.k, d1: r(d + dd), d2: r(d - dd) };
     }),
-    draw: (p) => B.vickers({ d1: `d_1 = ${fmt(p.d1, 3)} mm`, d2: `d_2 = ${fmt(p.d2, 3)} mm`, F: `F = ${fmt(HV_KRAFT.find((x) => x.k === p.k)!.F)} N` }),
+    draw: (p) => B.vickers({ unten: [`d_1 = ${fmt(p.d1, 3)} mm`, `d_2 = ${fmt(p.d2, 3)} mm`], F: `F = ${fmt(HV_KRAFT.find((x) => x.k === p.k)!.F, 2)} N` }),
     text: (p) => `Vickersprüfung ${p.k} an einem Werkstück. Eindruckdiagonalen ${l(`d_1 = ${fmt(p.d1, 3)} mm`)} und ${l(`d_2 = ${fmt(p.d2, 3)} mm`)}. a) Prüfkraft F (TB S. 208), b) mittlere Diagonale d, c) Vickershärte.`,
     asks: (p) => { const F = HV_KRAFT.find((x) => x.k === p.k)!.F, d = mittel(p.d1, p.d2); return [{ k: 'a) F', unit: 'N', v: F, d: 2 }, { k: 'b) d', unit: 'mm', v: d, d: 4 }, { k: 'c) Härte', unit: 'HV', v: hv(F, d), d: 0 }]; },
     fehler: (p) => { const F = HV_KRAFT.find((x) => x.k === p.k)!.F, d = mittel(p.d1, p.d2); return [{ ask: 2, v: 0.1891 * F / d, msg: 'Die Diagonale gehört ins Quadrat: d².' }]; },
@@ -639,7 +639,7 @@ export const AUFGABEN: Task[] = [
     id: 'wp41', karte: 'haerte', stufe: 3, familie: 'umgekehrt', src: 'eigene Aufgabe nach TB S. 208',
     title: 'Umgekehrt: Welche Diagonale erwartest du?',
     gen: () => ({ H: rng(200, 750, 10), k: pick(['HV10', 'HV30', 'HV50', 'HV5']) }),
-    draw: (p) => B.vickers({ d1: 'd = ?', d2: 'd = ?', F: `F = ${fmt(HV_KRAFT.find((x) => x.k === p.k)!.F)} N` }),
+    draw: (p) => B.vickers({ unten: ['d = ?'], F: `F = ${fmt(HV_KRAFT.find((x) => x.k === p.k)!.F, 2)} N` }),
     text: (p) => `Ein Teil soll ${p.H} ${p.k.replace('HV', 'HV ')} haben. Wie gross muss die mittlere Eindruckdiagonale d sein? (HV = 0,1891 · F : d²)`,
     asks: (p) => [{ k: 'd', unit: 'mm', v: Math.sqrt(0.1891 * HV_KRAFT.find((x) => x.k === p.k)!.F / p.H), d: 4 }],
     fehler: (p) => [{ ask: 0, v: 0.1891 * HV_KRAFT.find((x) => x.k === p.k)!.F / p.H, msg: 'Das ist d². Noch die Wurzel ziehen.' }],
@@ -651,7 +651,7 @@ export const AUFGABEN: Task[] = [
     id: 'wp42', karte: 'haerte', stufe: 2, familie: 'rechnen', src: `${TB} S. 207, FK S. 403`,
     title: 'Brinell: Prüfkraft aus dem Beanspruchungsgrad',
     gen: () => { const g = pick(GRAD); return { gi: GRAD.indexOf(g), D: pick(g.g === 2.5 || g.g === 1 ? [5, 10] : [2.5, 5, 10]) }; },
-    draw: (p) => B.brinell({ D: `D = ${p.D} mm`, d1: 'd', F: 'F = ?' }),
+    draw: (p) => B.brinell({ D: `D = ${p.D} mm`, F: 'F = ?' }),
     text: (p) => `Werkstoff: ${GRAD[p.gi].w}${GRAD[p.gi].bereich === 'alle' ? '' : ` (${GRAD[p.gi].bereich})`}. Kugel ${l(`D = ${p.D} mm`)}. a) Welcher Beanspruchungsgrad 0,102 · F : D² gilt (TB S. 207)? b) Welche Prüfkraft F stellst du ein?`,
     asks: (p) => [{ k: 'a) Grad', unit: '', v: GRAD[p.gi].g, exakt: true }, { k: 'b) F', unit: 'N', v: fAusGrad(GRAD[p.gi].g, p.D), d: 1 }],
     fehler: (p) => [{ ask: 1, v: GRAD[p.gi].g * p.D * p.D, msg: 'Das sind kgf. Mal 9,80665 gibt Newton (oder durch 0,102).' }],
@@ -663,7 +663,7 @@ export const AUFGABEN: Task[] = [
     id: 'wp43', karte: 'haerte', stufe: 3, familie: 'kette', src: `${TB} S. 207`,
     title: 'Ist die Brinellprüfung gültig?',
     gen: buch({ D: 2.5, d: 1.2, s: 1.5, p: 0 }, () => { const D = pick([2.5, 5, 10]); return { D, d: Math.round(D * rng(0.2, 0.62, 0.01) * 100) / 100, s: pick([1, 1.5, 2, 3, 4, 6, 8]), p: pos() }; }),
-    draw: (p) => B.brinell({ D: `D = ${fmt(p.D)} mm`, d1: `d = ${fmt(p.d, 2)} mm` }),
+    draw: (p) => B.brinell({ D: `D = ${fmt(p.D)} mm`, d: `d = ${fmt(p.d, 2)} mm` }),
     text: (p) => `Brinell mit ${l(`D = ${fmt(p.D)} mm`)} an einem Blech ${l(`s = ${fmt(p.s)} mm`)}. Eindruck ${l(`d = ${fmt(p.d, 2)} mm`)}. a) Eindrucktiefe h = (D − √(D² − d²)) : 2, b) Mindestdicke 8 · h, c) Ist die Prüfung gültig?`,
     asks: (p) => {
       const h = hKugel(p.D, p.d), ok1 = brinellGueltig(p.D, p.d), ok2 = p.s >= sMin(h);

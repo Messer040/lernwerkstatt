@@ -32,7 +32,7 @@ const BEGRIFFE: Begriff[] = [
   q('Wie heisst der Bruch nach vielen Lastwechseln weit unter der Streckgrenze, mit Rastlinien?', 'Dauerbruch (Ermüdungsbruch)', 'Anriss, Dauerbruchfläche mit Rastlinien, Gewaltbruch-Restfläche.'),
   q('Wie nennt man den Widerstand eines Werkstoffs gegen das Eindringen eines Prüfkörpers?', 'Härte', 'Prüfungen nach Brinell (Kugel), Vickers (Pyramide), Rockwell (Kegel/Kugel, Tiefe), Martens.'),
   q('Bei welchem Härteprüfverfahren drückt eine Hartmetallkugel ein und man misst den Eindruckdurchmesser?', 'Brinell (HBW)', 'HBW = 0,204 · F : (π · D · (D − √(D² − d²))). Für weiche bis mittelharte Werkstoffe.',
-    { bild: () => B.brinell({ D: 'D', d1: 'd' }), bsp: '350 HBW 10/3000' }),
+    { bild: () => B.brinell(), bsp: '350 HBW 10/3000' }),
   q('Bei welchem Härteprüfverfahren drückt eine Diamantpyramide mit 136° ein und man misst die Diagonalen?', 'Vickers (HV)', 'HV = 0,1891 · F : d². Universell, auch dünne Schichten (Kleinlast, Mikrohärte).',
     { bild: () => B.vickers(), bsp: '540 HV 1/20' }),
   q('Bei welchem Härteprüfverfahren wird die bleibende Eindringtiefe gemessen und der Wert direkt angezeigt?', 'Rockwell (HRC, HRBW)', 'HRC = 100 − h : 0,002 mm mit Diamantkegel 120°, HRBW = 130 − h : 0,002 mm mit Kugel.',

@@ -2,7 +2,7 @@
 // Zugprobe vorher/nachher, Spannungs-Dehnungs-Diagramm, Kraft-Verlängerungs-Ausschnitt mit Dehngrenze, Zugstab (Hooke),
 // Brinell-Kugel, Vickers-Pyramide, Rockwell-Ablauf, Härteangabe zerlegt, Pendelschlagwerk, Wöhlerkurve, Ultraschall,
 // Umlaufbiegeprobe, zerstörungsfreie Verfahren. Farben: Kräfte magenta, Längen blau, Energie orange, Spannungen violett.
-import { blatt, C, el, kraft, LB, line, massH, massV, txt } from '../../../core/draw/svg';
+import { blatt, C, el, gross, kraft, LB, line, massH, massV, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { FB, zerlegt, type Seg } from '../bezeichnung/bilder';
 import { bruchPunkt, dLvonF, liesHbw, liesHv, sigmaEpsKurve, woehlerSigma, type Kurve, type Woehler } from './rechnen';
@@ -36,9 +36,9 @@ function probe(s: SVGSVGElement, y: number, lp: number, o: { bruch?: boolean; ha
     const gap = 5;
     for (const sg of [-1, 1]) {
       const xe = sg < 0 ? xl : xr, xb = cx + sg * gap;
-      const d = `M${xe - sg * (ueb + kopf)},${y - hk} H${xe - sg * ueb} C${xe - sg * 6},${y - hk} ${xe - sg * 6},${y - hm} ${xe},${y - hm}`
+      const d = `M${xe + sg * (ueb + kopf)},${y - hk} H${xe + sg * ueb} C${xe + sg * 6},${y - hk} ${xe + sg * 6},${y - hm} ${xe},${y - hm}`
         + ` H${cx + sg * 40} Q${cx + sg * 14},${y - hm} ${xb},${y - h} L${xb + sg * 3},${y - 2} L${xb - sg * 2},${y + 3} L${xb},${y + h}`
-        + ` Q${cx + sg * 14},${y + hm} ${cx + sg * 40},${y + hm} H${xe} C${xe - sg * 6},${y + hm} ${xe - sg * 6},${y + hk} ${xe - sg * ueb},${y + hk} H${xe - sg * (ueb + kopf)} Z`;
+        + ` Q${cx + sg * 14},${y + hm} ${cx + sg * 40},${y + hm} H${xe} C${xe + sg * 6},${y + hm} ${xe + sg * 6},${y + hk} ${xe + sg * ueb},${y + hk} H${xe + sg * (ueb + kopf)} Z`;
       s.append(el('path', { d, fill, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
     }
   }
@@ -48,11 +48,12 @@ function probe(s: SVGSVGElement, y: number, lp: number, o: { bruch?: boolean; ha
 }
 
 /** Zugprobe vor (und nach) dem Versuch mit Messlänge, Durchmesser und Zugkräften. */
-export function zugprobe(o: { d0: number; L0: number; Lu?: number; du?: number; frage?: 'L0' | 'Lu' | 'd0' | 'du'; kraefte?: boolean; titel?: boolean } = { d0: 10, L0: 50 }) {
+export function zugprobe(o: { d0: number; L0: number; Lu?: number; du?: number; frage?: 'L0' | 'Lu' | 'd0' | 'du' | ('L0' | 'Lu' | 'd0' | 'du')[]; kraefte?: boolean; titel?: boolean } = { d0: 10, L0: 50 }) {
   const zwei = o.Lu !== undefined;
   const s = blatt(zwei ? 360 : 190, 'Zugprobe vor und nach dem Versuch');
   const lp0 = 220;
-  const w = (k: 'L0' | 'Lu' | 'd0' | 'du', v: string) => (o.frage === k ? '?' : v);
+  const fr = Array.isArray(o.frage) ? o.frage : o.frage ? [o.frage] : [];
+  const w = (k: 'L0' | 'Lu' | 'd0' | 'du', v: string) => (fr.includes(k) ? `${k[0]}_${k.slice(1)} = ?` : v);
   let y = 92;
   txt(s, 20, 30, 'Zugprobe vor dem Versuch', { 'font-size': FS, fill: C.GRAU });
   const g = probe(s, y, lp0);
@@ -73,7 +74,7 @@ export function zugprobe(o: { d0: number; L0: number; Lu?: number; du?: number; 
       txt(s, 364, y - 50, w('du', `d_u = ${fmt(o.du)} mm`), { 'font-size': FS, fill: C.L, 'font-weight': 600 });
     } else txt(s, 360, y - 40, 'Einschnürung, Bruch', { 'font-size': FS, fill: C.GRAU });
   }
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Diagramm-Rahmen
@@ -145,7 +146,7 @@ export function sigmaEps(o: SeOpt) {
     line(s, X(0) + 4, Y(o.yMax * 0.32), X(0) + 40, Y(o.yMax * 0.24), { stroke: C.GRAU });
     txt(s, X(0) + 44, Y(o.yMax * 0.22), 'elastisch', { 'font-size': FS, fill: C.GRAU });
   }
-  return s;
+  return gross(s, 18);
 }
 
 /** Mehrere Kurven im Vergleich (FK S. 399, Bild 2): Name → Kurve. */
@@ -161,7 +162,7 @@ export function vergleich(kurven: { name: string; k: Kurve; frage?: boolean }[],
     txt(s, tx, Y(sb) + (i % 2 ? 22 : -10), `${i + 1}`, { 'font-size': 20, fill: farben[i], 'font-weight': 700 });
     void k.name;
   });
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Kraft-Verlängerungs-Ausschnitt (Dehngrenze)
@@ -192,7 +193,7 @@ export function kvAusschnitt(o: KvOpt) {
     line(s, X(0), Y(F), X(x), Y(F), { stroke: C.F, 'stroke-dasharray': '6 5', 'stroke-width': 1.5 });
     txtI(s, X(0) + 8, Y(F) - 8, 'F', 'p0,2', { fill: C.F, 'font-weight': 600 }, o.frageF ? ' = ?' : ` = ${fmt(F, 1)} kN`);
   }
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Zugstab (Hooke)
@@ -207,43 +208,51 @@ export function zugstab(o: { d?: string; L0: string; dL?: string; F?: string; na
   massH(s, x0, x1, y + 62, o.L0, y + hm);
   if (o.dL) {
     line(s, x1, y + hm, x1, y + 34); line(s, xe, y + hm, xe, y + 34);
-    txt(s, xe + 8, y + 40, o.dL, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+    txt(s, xe + 4, y + 40, o.dL, { 'font-size': FS, fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
   }
   if (o.d) txt(s, (x0 + x1) / 2, y - hm - 12, o.d, { 'font-size': FS, fill: C.L, 'text-anchor': 'middle', 'font-weight': 600 });
   if (o.name) txt(s, 600, 34, o.name, { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'end' });
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Brinell
-/** Kugeleindruck im Schnitt und von oben. */
-export function brinell(o: { D: string; d1: string; d2?: string; F?: string; frage?: boolean } = { D: 'D', d1: 'd' }) {
-  const s = blatt(330, 'Härteprüfung nach Brinell');
-  // Schnitt links
+/** Draufsicht auf den Eindruck mit Diagonalen bzw. Durchmessern d_1, d_2 und Werten darunter. */
+function draufsicht(s: SVGSVGElement, form: 'kreis' | 'raute', unten: string[]) {
+  const qx = 480, qy = 160, r = 66;
+  s.append(el('rect', { x: 380, y: 60, width: 200, height: 200, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
+  if (form === 'kreis') s.append(el('circle', { cx: qx, cy: qy, r, fill: '#cbd9ea', stroke: C.INK, 'stroke-width': LB.breit }));
+  else s.append(el('path', { d: `M${qx - r},${qy} L${qx},${qy - r} L${qx + r},${qy} L${qx},${qy + r} Z`, fill: '#cbd9ea', stroke: C.INK, 'stroke-width': LB.breit }));
+  line(s, qx - r, qy, qx + r, qy, { stroke: C.L, 'stroke-width': 2 });
+  line(s, qx, qy - r, qx, qy + r, { stroke: C.L, 'stroke-width': 2 });
+  txt(s, qx + 22, qy - 8, 'd_1', { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+  txt(s, qx + 6, qy + 40, 'd_2', { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+  txt(s, qx, 40, 'von oben', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'middle' });
+  unten.forEach((t, i) => txt(s, qx, 290 + i * 26, t, { 'font-size': FS, fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' }));
+}
+
+/** Kugeleindruck im Schnitt (links) und von oben (rechts). */
+export function brinell(o: { D?: string; d?: string; unten?: string[]; F?: string } = {}) {
+  const unten = o.unten ?? [];
+  const s = blatt(unten.length > 1 ? 350 : 320, 'Härteprüfung nach Brinell');
   const cx = 170, top = 200, R = 70, eind = 26;
   const cy = top + eind - R;
   const hx = Math.sqrt(R * R - (R - eind) ** 2);
   s.append(el('path', { d: `M40,${top} H${cx - hx} A${R},${R} 0 0 0 ${cx + hx},${top} H300 V290 H40 Z`, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   s.append(el('circle', { cx, cy, r: R, fill: '#d9dde3', stroke: C.INK, 'stroke-width': LB.breit }));
-  txt(s, cx, cy + 6, 'Kugel', { 'font-size': FS, 'text-anchor': 'middle', fill: C.INK });
-  kraft(s, cx, 20, cx, cy - R - 4, o.F ?? 'F', cx + 12, 42);
-  massH(s, cx - R, cx + R, cy - R - 16 < 60 ? 70 : cy - R - 16, o.D, cy, cy);
-  massH(s, cx - hx, cx + hx, 312, o.d1, top, top);
-  txt(s, 300, 286, 'Probe', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'end' });
-  // Draufsicht rechts
-  const qx = 480, qy = 170, r = 70;
-  s.append(el('rect', { x: 370, y: 60, width: 220, height: 220, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
-  s.append(el('circle', { cx: qx, cy: qy, r, fill: '#cbd9ea', stroke: C.INK, 'stroke-width': LB.breit }));
-  line(s, qx - r, qy, qx + r, qy, { stroke: C.L, 'stroke-width': 2 });
-  line(s, qx, qy - r, qx, qy + r, { stroke: C.L, 'stroke-width': 2 });
-  txt(s, qx + 20, qy - 10, o.frage ? 'd_1' : o.d1.replace(/^d\s*=\s*/, 'd_1 = '), { 'font-size': FS, fill: C.L, 'font-weight': 600 });
-  txt(s, qx + 8, qy + r + 32, o.d2 ?? 'd_2', { 'font-size': FS, fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
-  txt(s, 480, 30, 'von oben', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'middle' });
-  return s;
+  txt(s, cx, cy + 34, 'Kugel', { 'font-size': FS, 'text-anchor': 'middle', fill: C.INK });
+  kraft(s, cx, 16, cx, cy - R - 4, o.F ?? 'F', cx + 12, 40);
+  line(s, cx - R, cy, cx + R, cy, { 'marker-start': `url(#${s.getAttribute('data-mid')}D)`, 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
+  txt(s, cx, cy - 8, o.D ?? 'D', { 'font-size': FS, fill: C.L, 'text-anchor': 'middle', 'font-weight': 600 });
+  massH(s, cx - hx, cx + hx, 314, o.d ?? 'd', top, top);
+  txt(s, 296, 284, 'Probe', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'end' });
+  draufsicht(s, 'kreis', unten);
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Vickers
-export function vickers(o: { d1: string; d2: string; F?: string } = { d1: 'd_1', d2: 'd_2' }) {
-  const s = blatt(330, 'Härteprüfung nach Vickers');
+export function vickers(o: { unten?: string[]; F?: string } = {}) {
+  const unten = o.unten ?? [];
+  const s = blatt(unten.length > 1 ? 350 : 320, 'Härteprüfung nach Vickers');
   const cx = 170, top = 200;
   // Diamant-Pyramide (Spitzenwinkel 136°: Flanken flach)
   const tief = 28, halb = tief * Math.tan((68 * Math.PI) / 180);
@@ -252,17 +261,9 @@ export function vickers(o: { d1: string; d2: string; F?: string } = { d1: 'd_1',
   txt(s, cx, 120, 'Diamant', { 'font-size': FS, 'text-anchor': 'middle' });
   txt(s, cx, top + tief + 40, '136°', { 'font-size': FS, 'text-anchor': 'middle', fill: C.GRAU });
   kraft(s, cx, 14, cx, 64, o.F ?? 'F', cx + 12, 36);
-  txt(s, 300, 286, 'Probe', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'end' });
-  // Draufsicht: Raute
-  const qx = 480, qy = 170, a = 72;
-  s.append(el('rect', { x: 370, y: 60, width: 220, height: 220, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
-  s.append(el('path', { d: `M${qx - a},${qy} L${qx},${qy - a} L${qx + a},${qy} L${qx},${qy + a} Z`, fill: '#cbd9ea', stroke: C.INK, 'stroke-width': LB.breit }));
-  line(s, qx - a, qy, qx + a, qy, { stroke: C.L, 'stroke-width': 2 });
-  line(s, qx, qy - a, qx, qy + a, { stroke: C.L, 'stroke-width': 2 });
-  txt(s, qx + 14, qy - 10, o.d1, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
-  txt(s, qx + 10, qy + a - 10, o.d2, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
-  txt(s, 480, 30, 'von oben', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'middle' });
-  return s;
+  txt(s, 296, 284, 'Probe', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'end' });
+  draufsicht(s, 'raute', unten);
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Rockwell
@@ -287,10 +288,10 @@ export function rockwell(o: { h?: string } = {}) {
   line(s, 40, top + t[0], 600, top + t[0], { stroke: C.GRAU, 'stroke-dasharray': '6 5' });
   line(s, xs[2] - 10, top + t[2], xs[2] + 60, top + t[2], { stroke: C.L });
   massV(s, top + t[0], top + t[2], xs[2] + 56, '', xs[2] + 20);
-  txt(s, xs[2] + 66, top + 60, o.h ?? 'h', { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+  txt(s, 604, top + t[2] + 30, o.h ?? 'h', { 'font-size': FS, fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, 40, top + 64, 'Probe', { 'font-size': FS, fill: C.GRAU });
   txt(s, 200, top + 64, 'Bezugsebene (gestrichelt)', { 'font-size': FS, fill: C.GRAU });
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Härteangabe zerlegt
@@ -332,16 +333,16 @@ export function haerteAngabe(t: string, o: { frage?: number | number[] } = {}) {
 // ---------------------------------------------------------------- Pendelschlagwerk (Charpy)
 export function pendel(o: { h1: string; h2?: string; m?: string; kerb?: 'U' | 'V' }) {
   const s = blatt(380, 'Kerbschlagbiegeversuch nach Charpy');
-  const px = 320, py = 50, L = 240;
+  const px = 320, py = 66, L = 224;
   const pos = (grad: number) => [px + L * Math.sin((grad * Math.PI) / 180), py + L * Math.cos((grad * Math.PI) / 180)] as const;
   const yUnten = py + L;
   // Gestell und Probe
   s.append(el('rect', { x: px - 70, y: yUnten + 18, width: 140, height: 16, fill: C.GESTELL, stroke: '#555' }));
   s.append(el('rect', { x: px - 40, y: yUnten - 4, width: 80, height: 20, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   s.append(el('path', { d: o.kerb === 'U' ? `M${px - 4},${yUnten - 4} v10 h8 v-10` : `M${px - 6},${yUnten - 4} L${px},${yUnten + 8} L${px + 6},${yUnten - 4}`, fill: '#fff', stroke: C.STAHLRAND }));
-  txt(s, px + 50, yUnten + 12, `Probe mit ${o.kerb ?? 'V'}-Kerb`, { 'font-size': FS, fill: C.GRAU });
+  txt(s, px + 72, yUnten + 12, `Probe mit ${o.kerb ?? 'V'}-Kerb`, { 'font-size': FS, fill: C.GRAU });
   // Startlage links oben (120°), Umkehrpunkt rechts
-  const a1 = -125, a2 = o.h2 ? 95 : 0;
+  const a1 = -96, a2 = o.h2 ? 62 : 0;
   const ham = (g: number, dash: boolean) => {
     const [x, y] = pos(g);
     line(s, px, py, x, y, { stroke: C.INK, 'stroke-width': 3, ...(dash ? { 'stroke-dasharray': '7 5' } : {}) });
@@ -349,7 +350,7 @@ export function pendel(o: { h1: string; h2?: string; m?: string; kerb?: 'U' | 'V
     return [x, y] as const;
   };
   const [x1, y1] = ham(a1, false);
-  if (o.m) txt(s, x1 - 30, y1 + 6, o.m, { 'font-size': FS, fill: C.INK, 'text-anchor': 'end', 'font-weight': 600 });
+  if (o.m) txt(s, x1 + 28, y1 - 16, o.m, { 'font-size': FS, fill: C.INK, 'font-weight': 600 });
   const [x2, y2] = o.h2 ? ham(a2, true) : [px, yUnten];
   s.append(el('circle', { cx: px, cy: py, r: 6, fill: C.INK }));
   // Höhen ab tiefstem Punkt
@@ -362,7 +363,7 @@ export function pendel(o: { h1: string; h2?: string; m?: string; kerb?: 'U' | 'V
   }
   // Schwungbahn
   s.append(el('path', { d: `M${pos(a1 + 8)[0]},${pos(a1 + 8)[1] + 10} A${L},${L} 0 0 0 ${pos(-10)[0]},${pos(-10)[1]}`, fill: 'none', stroke: C.V, 'stroke-width': 2, 'marker-end': `url(#${s.getAttribute('data-mid')}V)` }));
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Wöhlerkurve
@@ -401,7 +402,7 @@ export function woehler(w: Woehler, o: { punkt?: { N: number; s: number }; sMax?
     line(s, x0, Y(o.punkt.s), X(o.punkt.N), Y(o.punkt.s), { stroke: C.F, 'stroke-dasharray': '6 5' });
     line(s, X(o.punkt.N), Y(o.punkt.s), X(o.punkt.N), y0, { stroke: C.F, 'stroke-dasharray': '6 5' });
   }
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Ultraschall
@@ -439,7 +440,7 @@ export function ultraschall(o: { dicke: string; xFehler?: number; xRueck: number
   txt(s, X(o.xRueck), by + 52, 'Rückwand', { 'font-size': 16, fill: '#d4e4f4', 'text-anchor': o.xRueck > 7 ? 'end' : 'middle' });
   if (o.xFehler !== undefined) txt(s, X(o.xFehler), base - 80, o.frage ? 'Fehler ?' : 'Fehler', { 'font-size': 16, fill: '#ffd2a8', 'text-anchor': 'middle' });
   txt(s, bx + bw / 2, by + bh + 50, 'Skalenteile auf dem Bildschirm', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'middle' });
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Umlaufbiegeprobe
@@ -455,7 +456,7 @@ export function umlauf(o: { d: string; l: string; F?: string }) {
   txt(s, 300, y + 50, o.d, { 'font-size': FS, fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
   s.append(el('path', { d: `M560,70 A24,24 0 1 1 559,70.5`, fill: 'none', stroke: C.M, 'stroke-width': 2, 'marker-end': `url(#${s.getAttribute('data-mid')}M)` }));
   txt(s, 584, 130, 'n', { 'font-size': FS, fill: C.M });
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Zerstörungsfreie Verfahren
@@ -487,14 +488,14 @@ export function zfp(art: Zfp, o: { name?: boolean } = {}) {
     s.append(el('circle', { cx: 345, cy: 229, r: 7, fill: '#e8eef4' }));
     txt(s, 520, 250, 'Film / Bildschirm', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'end' });
   } else return ultraschall({ dicke: 'Wanddicke', xRueck: 8, xFehler: 5, fehlerTiefe: 5 / 8 });
-  return s;
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Umwertungstabelle (Auszug TB S. 209)
 /** Auszug aus der Umwertungstabelle. zeilen = [R_m, HV, HB, HRC] (0 = –), hervor = Index der blauen Zeile. */
 export function umwertTabelle(zeilen: [number, number, number, number][], hervor?: number) {
   const RH = 40, KH = 52;
-  const s = blatt(KH + zeilen.length * RH + 54, 'Umwertung Härte und Zugfestigkeit');
+  const s = blatt(KH + zeilen.length * RH + 70, 'Umwertung Härte und Zugfestigkeit');
   const xs = [40, 190, 320, 450, 600];
   const kopf = [['R', 'm', ' in N/mm²'], ['HV', '', ''], ['HB', '', ''], ['HRC', '', '']] as const;
   s.append(el('rect', { x: xs[0], y: 20, width: xs[4] - xs[0], height: KH, fill: '#eef1f5', stroke: C.GRAU }));
@@ -506,5 +507,5 @@ export function umwertTabelle(zeilen: [number, number, number, number][], hervor
   });
   for (const x of xs) line(s, x, 20, x, 20 + KH + zeilen.length * RH, { stroke: '#c9d0d8' });
   txt(s, xs[0], 20 + KH + zeilen.length * RH + 32, 'unlegierte und niedriglegierte Stähle (Auszug)', { 'font-size': FS, fill: C.GRAU });
-  return s;
+  return gross(s, 18);
 }
