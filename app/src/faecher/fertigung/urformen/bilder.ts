@@ -28,6 +28,12 @@ function koerner(s: S, x: number, y: number, w: number, h: number) {
   s.append(g);
 }
 
+/** Blueprint: kleine Schriften auf 18 anheben (Handy 390 px: mindestens 9 px). */
+function bpGross(s: S, min = 18): S {
+  s.querySelectorAll('text').forEach((t) => { if (Number(t.getAttribute('font-size') ?? 0) < min) t.setAttribute('font-size', String(min)); });
+  return s;
+}
+
 /** Nummer im Kreis mit Hinweislinie zum Punkt (x, y). */
 function nummer(s: S, n: string, x: number, y: number, tx: number, ty: number) {
   line(s, tx, ty, x, y, { stroke: C.INK, 'stroke-width': 1.2 });
@@ -60,7 +66,7 @@ export function hauptgruppen(o: { hervor?: number; ohne?: boolean } = {}): S {
       teile.forEach((t, k) => txt(s, x + 95, y + 55 + k * 22 - (teile.length - 1) * 11, t, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 18 }));
     }
   });
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 // ======================= Sandform =======================
@@ -110,7 +116,7 @@ export function sandform(o: SandformOpt = {}): S {
     txt(s, 590, 95, 'Oberkasten', { 'text-anchor': 'end', 'font-size': 17 });
     txt(s, 590, 378, 'Unterkasten', { 'text-anchor': 'end', 'font-size': 17 });
   }
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 // ======================= Modell und Schwindung =======================
@@ -128,7 +134,7 @@ export function modell(o: { l1?: string; l?: string; S?: string; kunst?: boolean
   massH(s, x0, x0 + w1, 36, o.l1 ?? 'l_1', 60);
   massH(s, x0, x0 + w, 298, o.l ?? 'l', 260);
   if (o.S) txt(s, x0 + w1 + 8, 168, o.S, { fill: C.V, 'font-weight': 700 });
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 /** Modell in der Form mit Formschräge T an der Aushebefläche (Höhe H). */
@@ -144,7 +150,7 @@ export function formschraege(o: { H?: string; T?: string } = {}): S {
   txt(s, 335, 56, 'ausheben', { fill: C.V, 'font-weight': 600 });
   massV(s, 110, 270, 610, o.H ?? 'H', 470);
   massH(s, 440, 470, 305, o.T ?? 'T', 270, 270, { aussen: true });
-  return gross(s, 17);
+  return gross(s, 18);
 }
 function geschwPfeil(s: S, x1: number, y1: number, x2: number, y2: number) {
   line(s, x1, y1, x2, y2, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
@@ -163,7 +169,7 @@ export function rohguss(o: { F?: string; RMA?: string; R?: string } = {}): S {
   massH(s, 480, 520, 285, '', 210, 240);
   txt(s, 140, 318, o.RMA ?? 'RMA', { 'text-anchor': 'middle', fill: C.L, 'font-size': 15 });
   txt(s, 500, 318, o.RMA ?? 'RMA', { 'text-anchor': 'middle', fill: C.L, 'font-size': 15 });
-  return gross(s, 15);
+  return gross(s, 18);
 }
 
 
@@ -179,7 +185,7 @@ export function modellFarben(grund: string, streifen: string): S {
   rect(s, 90, 155, 50, 40, '#111'); rect(s, 500, 155, 50, 40, '#111');
   name(s, 'Kernmarke', 110, 190, 90, 270, 'middle');
   name(s, 'Grundfarbe', 360, 200, 420, 270, 'start');
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 /** Feingiessen: Modelltraube aus Wachs mit Keramikschale (Schnitt). */
@@ -191,13 +197,13 @@ export function traube(): S {
   rect(s, 300, 90, 40, 240, sch); rect(s, 308, 84, 24, 238, '#f6e7a6', { stroke: 'none' });
   [[130, 140], [130, 240], [370, 140], [370, 240]].forEach(([x, y]) => {
     const links = x < 320;
-    rect(s, links ? x - 6 : 334, y + 14, links ? 306 - x + 6 : x - 334 + 6, 12, '#f6e7a6');
+    rect(s, links ? x - 6 : 334, y + 14, links ? 306 - x + 6 : x + 54 - 334, 12, '#f6e7a6');
     poly(s, links ? [[x - 90, y], [x, y + 8], [x, y + 32], [x - 90, y + 40]] : [[x + 140, y], [x + 50, y + 8], [x + 50, y + 32], [x + 140, y + 40]], '#f6e7a6', { stroke: '#8a7a5a', 'stroke-width': 6 });
   });
   name(s, 'Wachsmodell', 80, 160, 20, 330, 'start');
   name(s, 'Keramikschale', 516, 141, 500, 330, 'middle');
   name(s, 'Einguss', 290, 52, 180, 30, 'end');
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 // ======================= Gussfehler =======================
@@ -237,7 +243,7 @@ export function gussfehler(art?: FehlerArt, o: { name?: boolean } = {}): S {
     hinweis(495, 148, 'Schlacke');
   }
   if (!o.name && art) txt(s, 320, 310, 'Wo liegt der Fehler?', { 'text-anchor': 'middle', fill: C.GRAU });
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 // ======================= Druckgiessen (Blueprint) =======================
@@ -269,7 +275,7 @@ export function druckguss(art: 'warm' | 'kalt', o: { namen?: boolean } = {}): S 
     mass(s, 140, 240, 260, 240, undefined, { farbe: BP.F });
     if (o.namen !== false) { titel(s, 380, 90, 'Löffel', { 'font-size': 15 }); titel(s, 200, 290, 'Kolben', { 'font-size': 15 }); titel(s, 545, 320, 'Form', { 'font-size': 15 }); }
   }
-  return s;
+  return bpGross(s);
 }
 
 // ======================= Extruder (Blueprint) =======================
@@ -310,7 +316,7 @@ export function extruder(o: { nummern?: boolean; namen?: boolean } = {}): S {
     titel(s, x1 + 75, y - 26, 'Strang', { 'font-size': 15 });
     titel(s, 320, 340, 'Zylinder mit Schnecke', { 'font-size': 15 });
   }
-  return s;
+  return bpGross(s);
 }
 
 // ======================= Spritzgiessmaschine (Blueprint) =======================
@@ -354,7 +360,7 @@ export function spritzmaschine(o: { nummern?: boolean; kraefte?: boolean } = {})
     mass(s, 130, 336, 200, 336, undefined, { farbe: BP.F });
     titel(s, 300, 342, 'Zuhaltekraft', { 'font-size': 14, fill: BP.F });
   }
-  return s;
+  return bpGross(s);
 }
 
 // ======================= Kavitäten, projizierte Fläche, Kräfte (weiss) =======================
@@ -383,7 +389,7 @@ export function formnest(o: { n?: number; d?: string; kanal?: string; kraefte?: 
     kraft(s, 630, 250, 575, 250, 'F_Z', 590, 278);
     if (o.pw) txt(s, 500, 320, o.pw, { 'text-anchor': 'middle', 'font-size': 16 });
   }
-  return gross(s, 15);
+  return gross(s, 18);
 }
 
 // ======================= Kühlzeit-Diagramm und Zyklus =======================
@@ -408,7 +414,7 @@ export function kuehlDiagramm(o: { s?: number; heiss?: boolean; zeige?: boolean 
     line(sv, px(o.s), Y0, px(o.s), py(Math.min(t, tMax)), { stroke: C.L, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' });
     if (o.zeige && t <= tMax) { line(sv, X0, py(t), px(o.s), py(t), { stroke: C.V, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }); sv.append(el('circle', { cx: px(o.s), cy: py(t), r: 5, fill: C.V })); }
   }
-  return gross(sv, 15);
+  return gross(sv, 18);
 }
 
 /** Spritzzyklus als Zeitbalken (Gantt). `teile`: Name und Zeit in s; `frage`: Index, dessen Zeit «?» zeigt. */
@@ -430,7 +436,7 @@ export function zyklus(teile: { name: string; t: number }[], o: { frage?: number
     line(s, X0 + ta * k, y, X0 + tb * k, y, { stroke: C.V, 'stroke-width': 2, 'marker-start': ref(s, 'V'), 'marker-end': ref(s, 'V') });
     txt(s, X0 + ((ta + tb) / 2) * k, y + 18, 'Kühlzeit t_K', { 'text-anchor': 'middle', fill: C.V, 'font-size': 15 });
   }
-  return gross(s, 15);
+  return gross(s, 18);
 }
 
 // ======================= Additive Fertigung (Blueprint) =======================
@@ -481,7 +487,7 @@ export function druckverfahren(art: DruckArt, o: { namen?: boolean } = {}): S {
     }
   }
   if (namen) titel(s, 560, by + 110, 'Plattform', { 'font-size': 14 });
-  return s;
+  return bpGross(s);
 }
 
 /** Bauteil aus Schichten (weiss): Bauhöhe h und Schichtdicke s, Plattform senkt sich. */
@@ -498,7 +504,7 @@ export function schichten(o: { h?: string; s?: string } = {}): S {
   massV(sv, yB - n * dh, yB - (n - 1) * dh, 540, '', x0 + 190);
   txt(sv, 556, yB - n * dh + 14, o.s ?? 's', { fill: C.L, 'font-size': 17 });
   txt(sv, x0 + 150, yB + 44, 'Plattform senkt sich', { fill: C.V, 'font-size': 15 });
-  return gross(sv, 15);
+  return gross(sv, 18);
 }
 
 export const DATENFLUSS = ['3D-CAD-Modell', 'STL-Datei', 'Schichten (Slicen)', 'Bauprozess', 'Nachbearbeitung'] as const;
@@ -512,5 +518,5 @@ export function datenfluss(o: { luecke?: number } = {}): S {
     txt(s, 320, y + 28, i === o.luecke ? '?' : t, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 18 });
     if (i < DATENFLUSS.length - 1) line(s, 320, y + 42, 320, y + 60, { stroke: C.V, 'stroke-width': 2.4, 'marker-end': ref(s, 'V') });
   });
-  return gross(s, 17);
+  return gross(s, 18);
 }
