@@ -144,7 +144,9 @@ describe('Pneumatik: Schaltpläne (FK S. 565–566, 574)', () => {
     expect(zylinderNach(p, { a: 1, b: 1 }, 0)).toBe(0);
   });
   it('FK S. 574: 3 Eingänge → 8 Zeilen, nur 1 1 1 ergibt 14 = 1 (Buchwerte pn33)', () => {
-    expect(nums('pn33')).toEqual([8, 1]);
+    const t = task('pn33'), a = t.asks(probeWerte(t)) as [NumAsk, ChoiceAsk];
+    expect(a[0].v).toBe(8);
+    expect(a[1].opts[a[1].a]).toMatch(/^14 = 1/);
   });
 });
 
