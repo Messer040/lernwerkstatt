@@ -9,6 +9,9 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| P57 MW Gewinde und Schrauben | LW 3 Agenten P57 P58 A6/A7 | `zeichnung/gewinde`, `maschinen/schrauben` | 12.12. 17:55 | – | MW S. 10–32 lesen, Abgleich |
+| P58 MW Stifte, Welle-Nabe, Kegel | LW 3 Agenten P57 P58 A6/A7 | `maschinen/welle-nabe`, `maschinen/kegel` | 12.12. 17:55 | – | MW S. 33–59 lesen, Abgleich |
+| A6 + A7 Bezugsbuchstaben, Begriffe Toleranzrahmen | LW 3 Agenten P57 P58 A6/A7 | `zeichnung/geometrische-tolerierung`, `bezuege`, `form-lage-zeichnungen`, `gps-*` | 12.12. 17:55 | – | Fundstellen «Bezugspfeil»/«Zylinderform» suchen |
 | Konstruktionsmethodik (TopDesign Kap. 13) | LW Konstruktionsmethodik | `zeichnung/konstruktionsmethodik` | 12.12. 17:45 | – | TopDesign Kap. 13 lesen, Kapitel anlegen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
