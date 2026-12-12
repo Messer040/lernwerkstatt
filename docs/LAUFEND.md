@@ -13,7 +13,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P46 Urformen und additive Fertigung | LW 6 Agenten P30–P37 | `fertigung/urformen` | 12.12. 00:37 | 12.12. 09:47: Kapitel `fertigung/urformen` mit 47 Aufgaben ur1–ur47, 9 Formeln, 17 Karten, 14 Nachschlagen, Buchtest gepusht (b75614b) | Aufgabenbank RB S. 252–256, Antwortlängen, Bild-Check 16 Startwerte, Docs (BUECHER, LEHRPLAN, VERBESSERUNGEN) |
 | P52 Pneumatik | LW 6 Agenten P30–P37 | `steuerung/pneumatik` | 12.12. 09:32 | – | siehe BUECHER.md |
 | P47 Umformen und Schneiden | LW P47 Umformen | `fertigung/umformen` | 12.12. 09:36 | 12.12. 09:58: Kapitel `fertigung/umformen` mit 48 Aufgaben um1–um48, Bildern, Karteikarten, Nachschlagen, Buchtest gepusht | Screenshots 390 px, bildcheck, Antwortlängen, Docs (LEHRPLAN, STAND, ARCHITEKTUR) |
-| P54 CNC-Grundlagen | LW P54 CNC | `fertigung/cnc` | 12.12. 09:37 | – | Buchseiten lesen, Kapitel anlegen |
+| P54 CNC-Grundlagen | LW P54 CNC | `fertigung/cnc` | 12.12. 09:37 | 12.12. 10:05: Kapitel mit 44 Aufgaben cn1–cn44 (8 Karten), Formelkarte, Bilder, 18 Karteikarten, 15 Nachschlagen, Buchtest; Tests grün | Bild-Check ohne Funde, Docs (LEHRPLAN, BUECHER, VERBESSERUNGEN), abhaken |
 | Q2 Kontrolle nach P39–P55: Bild-Check-Funde in fertigen Kapiteln (u. a. logik/lo8), Tests stabil | LW 6 Agenten P30–P37 | nur fertige Kapitel (nicht fertigung/urformen, werkstoff/kunststoffe, werkstoff/pruefung, steuerung/pneumatik) | 12.12. 09:35 | 12.12. 09:54: Bild-Check `--kapitel`/`--fach`/`--alle`, Screenshots je Bild, Wartezeit 240 s; fr6, fr16, bo30, d8, w6 behoben (ac974b6) | Tests LAEUFE=1000, dann Bild-Check 1–16 auf neuem main |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)

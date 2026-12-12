@@ -7,11 +7,50 @@ import * as BO from './bohren/bilder';
 import * as FR from './fraesen/bilder';
 import * as UR from './urformen/bilder';
 import * as UM from './umformen/bilder';
+import * as CN from './cnc/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
 
 export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
+  cnc: [
+    q('Wie heisst die Steuerung, bei der ein Zentralrechner die Programme mehrerer CNC-Maschinen verwaltet?', 'DNC',
+      'Direct numerical control. CNC = Steuerung mit Computer an einer Maschine, NC = durch Zahlen gesteuert.'),
+    q('Wie heisst die Wegmessung, bei der ein Strichmassstab direkt am Schlitten die Lage misst?', 'Direkte Wegmessung',
+      'Am genauesten, muss aber gut abgedeckt sein. Indirekt: Drehgeber an der Spindel, Weg = Umdrehungen · Steigung.', { bild: () => CN.wegmessung('direkt') }),
+    q('Wie heisst das Wegmesssystem, das nach dem Einschalten zuerst eine Referenzmarke anfahren muss?', 'Inkrementales Wegmesssystem',
+      'Es zählt nur gleich grosse Schritte. Beim absoluten System hat jede Stelle einen eigenen Wert.', { bild: () => CN.massstab('inkremental') }),
+    q('Welche Achse liegt bei jeder CNC-Maschine in Richtung der Hauptspindel?', 'Z-Achse',
+      '+Z zeigt vom Werkstück weg. X, Y, Z wie Daumen, Zeigefinger, Mittelfinger der rechten Hand.', { bild: () => CN.maschine('senkrecht') }),
+    q('Wie heisst die gesteuerte Drehachse um die Z-Achse?', 'C-Achse',
+      'A dreht um X, B um Y, C um Z.', { bild: () => CN.kartesisch() }),
+    q('Wie heisst der Ursprung des Maschinen-Koordinatensystems, den der Hersteller festlegt?', 'Maschinennullpunkt M',
+      'Unveränderlich. Bei Drehmaschinen meist in der Spindelachse an der Anschlagfläche des Futters.', { bild: () => CN.nullpunkteDrehen() }),
+    q('Wie heisst der Nullpunkt, den der Programmierer so legt, dass er die Masse aus der Zeichnung übernehmen kann?', 'Werkstücknullpunkt W',
+      'Der Abstand M → W heisst Nullpunktverschiebung (X_MW, Y_MW, Z_MW).', { falle: 'Nicht mit dem Programmnullpunkt P0 verwechseln: P0 ist der Startpunkt des Werkzeugs.' }),
+    q('Wie heisst der Punkt, den man anfährt, um die inkrementale Wegmessung auf null zu setzen?', 'Referenzpunkt R',
+      'Liegt fest im Arbeitsraum. Ohne Werkzeugkorrektur steht dann der Werkzeugträger-Bezugspunkt T genau auf R.'),
+    q('Wie heisst die Massangabe, bei der jeder Punkt vom vorherigen Punkt aus mit Vorzeichen angegeben wird?', 'Kettenmass (inkremental, G91)',
+      'Gegenteil: Absolutmass G90, alles ab W. Unterprogramme schreibt man meist in G91.'),
+    q('Wie heissen Koordinaten aus Radius und Winkel ab einem Pol?', 'Polarkoordinaten',
+      'X = R · cos φ, Y = R · sin φ. Winkel ab +X, gegen den Uhrzeigersinn positiv.', { bild: () => CN.polar({ R: 50, phi: 35, kreis: true }) }),
+    q('Wie heissen die Adressbuchstaben für den Abstand vom Kreisanfang zum Kreismittelpunkt?', 'Mittelpunktsparameter I, J, K',
+      'I zu X, J zu Y, K zu Z. Immer inkremental ab dem Kreisanfang. Beim Drehen I im Radius.', { merk: 'I = X_M − X_Start' }),
+    q('Wie heisst die Steuerungsart, bei der mehrere Achsen gleichzeitig verfahren, z. B. für einen Kegel?', 'Bahnsteuerung',
+      'Der Interpolator berechnet die Zwischenpunkte. 2D, 2½D (Ebene wählbar mit G17–G19) oder 3D.', { bild: () => CN.steuerung('bahn') }),
+    q('Wie heisst die Bahnkorrektur, wenn das Werkzeug in Vorschubrichtung links der Kontur liegt?', 'G41',
+      'Rechts = G42, aufheben mit G40. Bei rechtsdrehender Spindel gibt G41 Gleichlauffräsen.', { bild: () => CN.bahnkorrektur({ seite: 'links', richtung: 'rechts', zeige: true }) }),
+    q('Wie heisst beim Drehwerkzeug der Korrekturwert in Richtung der X-Achse?', 'Querablage Q',
+      'In Z-Richtung: Längenkorrektur L. Dazu Schneidenradius r_ε und Lage-Kennziffer.', { bild: () => CN.korrekturDrehen({ Q: 'Q', L: 'L' }) }),
+    q('Wie heisst die Zahl 1 … 8, die die Lage des Schneidenpunkts P zum Mittelpunkt des Schneidenradius angibt?', 'Lage-Kennziffer',
+      'Ecken 1 bis 4, Seiten 5 bis 8 (Tabellenbuch). Die Steuerung braucht sie für die Schneidenradiuskorrektur.', { bild: () => CN.lagen() }),
+    q('Wie heissen Wegbedingungen, die gelten, bis ein Befehl der gleichen Gruppe kommt?', 'Gespeichert (modal) wirksam',
+      'Zum Beispiel G01 bis G00, G02 oder G03 kommt. Gegenteil: satzweise wirksam (nur in einem Satz, z. B. G04).'),
+    q('Welche Wegbedingung hält die Schnittgeschwindigkeit beim Drehen konstant?', 'G96',
+      'Unter S steht dann v_c in m/min. G97: konstante Drehzahl, S in 1/min.', { falle: 'G96 S200 heisst nicht 200 1/min.' }),
+    q('Wie heisst ein vom Steuerungshersteller gespeicherter Ablauf, z. B. für das Bohren, dem man nur noch Parameter gibt?', 'Bearbeitungszyklus',
+      'Erst definieren, dann aufrufen. Ein Unterprogramm schreibt dagegen der Programmierer selbst (Ende M17).'),
+  ],
   urformen: [
     q('Wie heisst die Hauptgruppe der Fertigungsverfahren, bei der aus formlosem Stoff ein fester Körper entsteht?', 'Urformen',
       'Der Zusammenhalt des Werkstoffs entsteht erst beim Verfahren. Beispiele: Giessen, Spritzgiessen, Extrudieren, Sintern.', { bild: () => UR.hauptgruppen({ hervor: 0 }) }),

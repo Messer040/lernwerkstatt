@@ -6,5 +6,6 @@ import { WISSEN as W_BOHREN } from './bohren/extra';
 import { WISSEN as W_FRAESEN } from './fraesen/extra';
 import { WISSEN as W_URFORMEN } from './urformen/extra';
 import { WISSEN as W_UMFORMEN } from './umformen/extra';
+import { WISSEN as W_CNC } from './cnc/extra';
 
-export const WISSEN: Wissen[] = [...W_DREHEN, ...W_BOHREN, ...W_FRAESEN, ...W_URFORMEN, ...W_UMFORMEN];
+export const WISSEN: Wissen[] = [...W_DREHEN, ...W_BOHREN, ...W_FRAESEN, ...W_URFORMEN, ...W_UMFORMEN, ...W_CNC];
