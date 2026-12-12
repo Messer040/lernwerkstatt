@@ -782,10 +782,10 @@ export const AUFGABEN: Task[] = [
     ][p.q],
     asks: (p) => p.q === 1
       ? [wahl('Folge', p.o, 'P_c steigt, mehr Schneiden im Eingriff', [['P_c bleibt, F_c je Schneide gleich', 'F_c bleibt zwar, aber mit grösserem φ arbeiten mehr Schneiden gleichzeitig.'], ['P_c sinkt, weil φ kleiner wird', 'Grössere Breite gibt einen grösseren Eingriffswinkel φ.'], ['P_c steigt, weil k_c grösser wird', 'k_c hängt von h ≈ f_z ab, nicht von a_e.']])]
-      : [wahl('Folge', p.o, p.q === 0 ? 'Grösser, aber weniger als doppelt' : 'Genau doppelt so gross', [
-        p.q === 0 ? ['Genau doppelt so gross', 'A wird doppelt, aber k_c sinkt bei dickerem Span. Darum weniger als doppelt.'] : ['Grösser, aber weniger als doppelt', 'a_p ändert die Spanungsdicke h nicht. k_c bleibt, A doppelt: F_c doppelt.'],
+      : [wahl('Folge', p.o, p.q === 0 ? 'Weniger als doppelt so gross' : 'Genau doppelt so gross', [
+        p.q === 0 ? ['Genau doppelt so gross', 'A wird doppelt, aber k_c sinkt bei dickerem Span. Darum weniger als doppelt.'] : ['Weniger als doppelt so gross', 'a_p ändert die Spanungsdicke h nicht. k_c bleibt, A doppelt: F_c doppelt.'],
         ['Mehr als doppelt so gross', 'Das wäre nur so, wenn k_c steigen würde. Es sinkt oder bleibt.'],
-        ['Bleibt gleich gross', 'A = a_p · f_z wird grösser, also auch F_c.'],
+        ['Bleibt genau gleich gross', 'A = a_p · f_z wird grösser, also auch F_c.'],
       ])],
     tipps: () => ['F_c = A · k_c · C_1 · C_2 mit A = a_p · f_z.', 'k_c hängt von der Spanungsdicke h ab: dicker Span → kleineres k_c.', 'P_c = z_e · F_c · v_c, z_e = z · φ : 360°.'],
     loesung: () => ['f_z doppelt: A doppelt, k_c kleiner (dickerer Span) → F_c weniger als doppelt.', 'a_p doppelt: A doppelt, h gleich, k_c gleich → F_c doppelt.', 'a_e grösser: φ grösser → z_e grösser → P_c grösser.'],
@@ -993,9 +993,9 @@ export const AUFGABEN: Task[] = [
       'Jan kennt L und die Drehzahl n. Er rechnet t_h = L : n. Was ist falsch?',
     ][p.q],
     asks: (p) => [[
-      wahl('Fehler', p.o, 'l_s wird abgezogen, nicht addiert', [['0,5 · d wird abgezogen', 'Der halbe Durchmesser kommt dazu. Abgezogen wird l_s.'], ['l_a wird abgezogen', 'Der Anlauf gehört immer dazu.'], ['Es braucht d statt 0,5 · d', 'Mittig fährt die Fräsermitte nur bis l_s vor die Kante.']]),
+      wahl('Fehler', p.o, 'l_s muss man abziehen', [['0,5 · d muss man abziehen', 'Der halbe Durchmesser kommt dazu. Abgezogen wird l_s.'], ['l_a muss man abziehen', 'Der Anlauf gehört immer dazu.'], ['Es braucht d statt 0,5 · d', 'Mittig fährt die Fräsermitte nur bis l_s vor die Kante.']]),
       wahl('Fehler', p.o, 'Statt 0,5 · d kommt l_s dazu', [['Statt 0,5 · d kommt d dazu', 'Beim Umfangsfräsen zählt nur der Anschnitt l_s.'], ['Statt l_a kommt l_s dazu', 'Der Anlauf bleibt, l_s ersetzt 0,5 · d.'], ['l_u fällt immer weg', 'Der Überlauf gehört dazu, wenn Platz ist.']]),
-      wahl('Fehler', p.o, 'Es braucht v_f = n · f_z · z', [['Es braucht v_c statt n', 'v_c ist die Geschwindigkeit am Fräserumfang, nicht der Vorschub.'], ['Es braucht n : L', 'Dann wäre die Einheit 1/(min · mm).'], ['Es braucht L · n', 'Weg mal Drehzahl ist keine Zeit.']]),
+      wahl('Fehler', p.o, 'Es braucht v_f statt n', [['Es braucht v_c statt n', 'v_c ist die Geschwindigkeit am Fräserumfang, nicht der Vorschub.'], ['Es braucht n : L statt L : n', 'Dann wäre die Einheit 1/(min · mm).'], ['Es braucht L · n statt L : n', 'Weg mal Drehzahl ist keine Zeit.']]),
     ][p.q]],
     tipps: () => ['Mittig: Der Fräser hört auf, sobald die Ecken überfahren sind.', 'Umfangsfräsen: Der Fräser schneidet zuerst auf der Länge l_s ein.', 'Zeit = Weg : Geschwindigkeit, und die Geschwindigkeit ist v_f.'],
     loesung: (p) => [['Mittig: ' + eq('L = l + 0,5 · d + l_a + l_u − l_s'), 'Umfangsfräsen: ' + eq('L = l + l_a + l_u + l_s'), eq('t_h = L · i : v_f = L · i : (n · f_z · z)')][p.q]],
