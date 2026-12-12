@@ -116,10 +116,16 @@ describe('Netz-Werkzeuge', () => {
     expect(ersatzName(['R_2', 'R_L'])).toBe('R_2L');
     expect(ersatzName(['R_3', 'R_12'])).toBe('R_123');
   });
-  it('Netzwerk aus fünf gleichen R: 8/3 · R (gm5, 12 V und 600 mA → 7,5 Ω)', () => {
-    const n = S(R('R_1', 7.5), P(S(R('R_2', 7.5), R('R_3', 7.5)), R('R_4', 7.5)), R('R_5', 7.5));
+  it('Netzwerk RB S. 142 Nr. 7, Bild 4: R_ges = 5/8 · R (gm5, 12 V und 600 mA → 32 Ω)', () => {
+    const n = P(S(R('R_1', 32), P(S(R('R_2', 32), R('R_3', 32)), R('R_4', 32))), R('R_5', 32));
     expect(ersatz(n)).toBeCloseTo(20, 10);
-    expect(zahlen('gm5')[1]).toBeCloseTo(7.5, 10);
+    const z = zahlen('gm5');
+    expect(z[1]).toBeCloseTo(32, 10);
+    expect(z[2]).toBeCloseTo(7.2, 10); expect(z[3]).toBeCloseTo(2.4, 10); expect(z[4]).toBeCloseTo(12, 10);
+  });
+  it('Relais RB S. 142 Nr. 8, Bild 5: R_1 = R_2 = 3 kΩ, I_Sp = 5,33 mA (gm29)', () => {
+    const z = zahlen('gm29');
+    expect(z[0]).toBeCloseTo(3000, 8); expect(z[1]).toBeCloseTo(3000, 8); expect(z[2]).toBeCloseTo(16 / 3, 8);
   });
   it('alle Aufgabenbilder passen aufs Blatt (Breite)', () => {
     for (const a of AUFGABEN) for (let i = 0; i < 20; i++) {

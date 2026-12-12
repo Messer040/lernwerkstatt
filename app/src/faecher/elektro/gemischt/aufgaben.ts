@@ -153,29 +153,29 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'gm5', karte: 'ersatz', stufe: 3, familie: 'kette', src: RB + '142, Aufgabe 7 (eigene Schaltung)',
+    id: 'gm5', karte: 'ersatz', stufe: 3, familie: 'kette', src: RB + '142, Aufgabe 7 (Bild 4)',
     title: 'Netzwerk aus gleichen Widerständen',
-    gen: erst({ U: 12, r: 7.5 }, () => pick([{ U: 24, r: 15 }, { U: 12, r: 3 }, { U: 24, r: 6 }, { U: 6, r: 7.5 }, { U: 48, r: 30 }])),
-    draw: (p) => schaltung(S(R('R_1', undefined, { w: '' }), P(S(R('R_2', undefined, { w: '' }), R('R_3', undefined, { w: '' })), R('R_4', undefined, { w: '' })), R('R_5', undefined, { w: '' })), { U: `U = ${p.U} V`, I: `I = ${ma(p.U / (8 * p.r / 3))}` }),
-    text: (p) => `In diesem Netzwerk haben alle fünf Widerstände den gleichen Wert R. Gemessen: ${sp('U = ' + p.U + ' V')} und ${st('I = ' + ma(p.U / (8 * p.r / 3)))}. Berechne a) den Gesamtwiderstand, b) einen Einzelwiderstand R, c) die Spannung ${sp('U_1')} an R_1 und d) die Spannung ${sp('U_4')} an R_4.`,
-    asks: (p) => { const I = p.U / (8 * p.r / 3); return [{ k: 'a) R_ges', unit: 'Ω', v: 8 * p.r / 3 }, { k: 'b) R', unit: 'Ω', v: p.r }, { k: 'c) U_1', unit: 'V', v: I * p.r }, { k: 'd) U_4', unit: 'V', v: I * 2 * p.r / 3 }]; },
-    fehler: (p) => {
-      const Rg = 8 * p.r / 3, I = p.U / Rg;
-      return [
-        { ask: 1, v: Rg / 5, msg: 'Nicht alle fünf liegen in Reihe. Fasse zuerst mit R zusammen: R_ges = R + 2R ∥ R + R = 8/3 · R.' },
-        { ask: 3, v: I * p.r, msg: 'Durch R_4 fliesst nur ein Teil des Stroms. Rechne mit der Parallelgruppe: U_4 = I · R_234.' },
-      ];
-    },
-    tipps: () => ['Gesamtwiderstand aus der Messung: R_ges = U : I.', 'Mit R ausgedrückt: R_23 = 2R, parallel zu R_4 gibt 2R · R : 3R = 2/3 · R. Dazu R_1 und R_5: R_ges = 8/3 · R.', 'U_1 = I · R. An der Parallelgruppe: U_4 = I · 2/3 · R.'],
+    // Buchschaltung (Foto Elias 12.12.): R_5 direkt an U; parallel dazu R_1 in Reihe zu (R_4 parallel (R_2 + R_3)).
+    // Mit R: R_23 = 2R, R_234 = 2/3 R, R_1234 = 5/3 R, R_ges = 5/8 R. Buch: U = 12 V, I = 600 mA → R = 32 Ω.
+    gen: erst({ U: 12, r: 32 }, () => pick([{ U: 12, r: 16 }, { U: 24, r: 8 }, { U: 24, r: 48 }, { U: 12, r: 40 }, { U: 48, r: 64 }])),
+    draw: (p) => schaltung(gm5Netz(), { U: `U = ${p.U} V`, I: `I = ${ma(p.U / (5 * p.r / 8))}` }),
+    text: (p) => `In diesem Netzwerk haben alle fünf Widerstände den gleichen Wert R. Gemessen: ${sp('U = ' + p.U + ' V')} und ${st('I = ' + ma(p.U / (5 * p.r / 8)))}. Berechne a) den Gesamtwiderstand, b) einen Einzelwiderstand R, c) die Spannungen ${sp('U_1')}, ${sp('U_3')} und ${sp('U_5')}.`,
+    asks: (p) => [{ k: 'a) R_ges', unit: 'Ω', v: 5 * p.r / 8 }, { k: 'b) R', unit: 'Ω', v: p.r }, { k: 'c) U_1', unit: 'V', v: 3 * p.U / 5 }, { k: 'c) U_3', unit: 'V', v: p.U / 5 }, { k: 'c) U_5', unit: 'V', v: p.U }],
+    fehler: (p) => [
+      { ask: 1, v: p.r / 8, msg: 'Nicht alle fünf liegen in Reihe. Fasse von innen nach aussen zusammen: R_ges = 5/8 · R.' },
+      { ask: 4, v: p.U / 2, msg: 'R_5 liegt direkt an den zwei Klemmen. An ihm liegt die ganze Spannung U.' },
+      { ask: 3, v: 2 * p.U / 5, msg: 'Das ist die Spannung an R_4. R_2 und R_3 teilen sie sich, jeder bekommt die Hälfte.' },
+    ],
+    tipps: () => ['Gesamtwiderstand aus der Messung: R_ges = U : I.', 'Von innen nach aussen: R_23 = 2R, mit R_4 parallel: 2/3 · R, mit R_1 in Reihe: 5/3 · R, mit R_5 parallel: 5/8 · R.', 'R_5 liegt direkt an U. Im anderen Zweig teilt sich U im Verhältnis R_1 : R_234 = 1 : 2/3.'],
     loesung: (p) => {
-      const Rg = 8 * p.r / 3, I = p.U / Rg;
+      const Rg = 5 * p.r / 8, Iz = 3 * p.U / (5 * p.r);
       return [
-        `a) ${eq(`${ev('R_ges')} = ${sp('U')} : ${st('I')} = ${p.U} V : ${d(I, 4)} A = ${ev(om(Rg))}`)}`,
-        `b) ${eq('R_23 = R + R = 2 · R')}, ${eq('R_234 = 2 · R · R : (3 · R) = 2/3 · R')}, ${eq('R_ges = R + 2/3 · R + R = 8/3 · R')}. ${eq(`R = 3 · R_ges : 8 = 3 · ${om(Rg)} : 8 = ${om(p.r)}`)}`,
-        `c) ${eq(`${sp('U_1')} = ${st('I')} · R_1 = ${d(I, 4)} A · ${om(p.r)} = ${sp(fmt(I * p.r) + ' V')}`)}. ${sp('U_5')} ist gleich gross.`,
-        `d) ${eq(`${sp('U_4')} = ${st('I')} · R_234 = ${d(I, 4)} A · ${om(2 * p.r / 3)} = ${sp(fmt(I * 2 * p.r / 3) + ' V')}`)}. Kontrolle: ${fmt(I * p.r)} + ${fmt(I * 2 * p.r / 3)} + ${fmt(I * p.r)} = ${p.U} V.`,
+        `a) ${eq(`${ev('R_ges')} = ${sp('U')} : ${st('I')} = ${p.U} V : ${d(p.U / Rg, 4)} A = ${ev(om(Rg))}`)}`,
+        `b) ${eq('R_23 = R + R = 2 · R')}, ${eq('R_234 = 2R · R : 3R = 2/3 · R')}, ${eq('R_1234 = R + 2/3 · R = 5/3 · R')}, ${eq('R_ges = 5/3 · R · R : (8/3 · R) = 5/8 · R')}. ${eq(`R = 8 · R_ges : 5 = 8 · ${om(Rg)} : 5 = ${om(p.r)}`)}`,
+        `c) R_5 liegt direkt an den Klemmen: ${eq(`${sp('U_5')} = ${sp('U')} = ${sp(p.U + ' V')}`)}. Strom im linken Zweig: ${eq(`${st('I_1')} = ${sp('U')} : R_1234 = ${p.U} V : ${om(5 * p.r / 3)} = ${d(Iz, 4)} A`)}. ${eq(`${sp('U_1')} = ${st('I_1')} · R = ${d(Iz, 4)} A · ${om(p.r)} = ${sp(fmt(3 * p.U / 5) + ' V')}`)}. An R_4 bleiben ${eq(`${p.U} V − ${fmt(3 * p.U / 5)} V = ${fmt(2 * p.U / 5)} V`)}, R_2 und R_3 teilen sie: ${eq(`${sp('U_3')} = ${sp(fmt(p.U / 5) + ' V')}`)}`,
       ];
     },
+    erklaerung: (p) => E(...stufen(gm5Netz(p.r)), [`Spannungen: ${sp('U_5')} = U, im linken Zweig ${sp('U_1')} = 3/5 · U und ${sp('U_3')} = 1/5 · U.`, () => schaltung(gm5Netz(p.r), { U: `U = ${p.U} V` })]),
   }),
 
   task({
@@ -679,7 +679,43 @@ export const AUFGABEN: Task[] = sauber([
     tipps: () => ['Eine Parallelgruppe ist kleiner als ihr kleinster Widerstand.', 'Dazu kommt R_1 in Reihe.', 'R_1 < R < R_1 + kleinster Zweig'],
     loesung: (p) => [`a) ${om(p.a)} < R < ${om(p.a + Math.min(p.b, p.c))}`, `b) ${eq(`R = R_1 + R_2 · R_3 : (R_2 + R_3) = ${om(p.a)} + ${om(par(p.b, p.c))} = ${om(p.a + par(p.b, p.c))}`)}. Passt.`],
   }),
+
+  task({
+    id: 'gm29', karte: 'schalter', stufe: 3, familie: 'kette', src: RB + '142, Aufgabe 8 (Bild 5)',
+    title: 'Relaisschaltung mit Taster',
+    // Buch: U = 48 V, Spule R = 3 kΩ, I = 8 mA bei offenem S1; mit S1 zu sinkt U_Spule um 8 V. → R_1 = 3 kΩ, R_2 = 3 kΩ, I_Sp = 5,33 mA.
+    gen: erst({ U: 48, rs: 3000, i0: 0.008, du: 8 }, () => pick([{ U: 48, rs: 2000, i0: 0.012, du: 6 }, { U: 24, rs: 1000, i0: 0.012, du: 4 }, { U: 24, rs: 600, i0: 0.02, du: 3 }, { U: 48, rs: 3000, i0: 0.008, du: 8 }])),
+    draw: (p) => schaltung(gm29Netz(p.rs), { U: `U = ${p.U} V`, I: 'I' }),
+    text: (p) => `Durch ein Gleichstromrelais (Spule ${om(p.rs)}) fliesst bei geöffnetem Taster S_1 ein Strom von ${st(ma(p.i0))}. Wird S_1 geschlossen, sinkt die Spannung an der Relaisspule um ${sp(p.du + ' V')}. Berechne a) die Widerstände R_1 und R_2, b) den Strom durch die Relaisspule bei geschlossenem S_1.`,
+    asks: (p) => { const r = gm29(p); return [{ k: 'a) R_1', unit: 'Ω', v: r.r1 }, { k: 'a) R_2', unit: 'Ω', v: r.r2 }, { k: 'b) I_Sp', unit: 'mA', v: r.isp * 1000 }]; },
+    fehler: (p) => { const r = gm29(p); return [
+      { ask: 0, v: p.U / p.i0, msg: 'Das ist der Gesamtwiderstand. R_1 ist nur der Teil ohne die Spule: R_1 = R_ges − R_Sp.' },
+      { ask: 2, v: p.i0 * 1000, msg: 'Mit S_1 zu ist die Spannung an der Spule kleiner. Also fliesst auch weniger Strom: I_Sp = U_Sp : R_Sp.' },
+      { ask: 1, v: r.usp1 / r.i1, msg: 'Durch R_2 fliesst nur der Teil des Stroms, der nicht durch die Spule geht: I_2 = I − I_Sp.' },
+    ]; },
+    tipps: () => ['S_1 offen: R_1 und Spule in Reihe. U_Sp = I · R_Sp, der Rest liegt an R_1.', 'S_1 zu: R_2 liegt parallel zur Spule. Neue Spulenspannung = alte − Abfall. Den Rest trägt R_1, daraus der neue Gesamtstrom.', 'I_2 = I − I_Sp, dann R_2 = U_Sp : I_2.'],
+    loesung: (p) => { const r = gm29(p); return [
+      `a) S_1 offen: ${eq(`${sp('U_Sp')} = ${st('I')} · R_Sp = ${ma(p.i0)} · ${om(p.rs)} = ${fmt(r.usp0)} V`)}, ${eq(`U_R1 = ${p.U} V − ${fmt(r.usp0)} V = ${fmt(p.U - r.usp0)} V`)}, ${eq(`R_1 = U_R1 : I = ${fmt(p.U - r.usp0)} V : ${ma(p.i0)} = ${om(r.r1)}`)}`,
+      `S_1 zu: ${eq(`${sp('U_Sp')} = ${fmt(r.usp0)} V − ${p.du} V = ${fmt(r.usp1)} V`)}, an R_1 liegen ${eq(`${fmt(p.U - r.usp1)} V`)}, ${eq(`${st('I')} = ${fmt(p.U - r.usp1)} V : ${om(r.r1)} = ${ma(r.i1)}`)}.`,
+      `b) ${eq(`${st('I_Sp')} = ${fmt(r.usp1)} V : ${om(p.rs)} = ${ma(r.isp)}`)}`,
+      `R_2: ${eq(`${st('I_2')} = ${ma(r.i1)} − ${ma(r.isp)} = ${ma(r.i1 - r.isp)}`)}, ${eq(`R_2 = ${fmt(r.usp1)} V : ${ma(r.i1 - r.isp)} = ${om(r.r2)}`)}`,
+    ]; },
+  }),
 ]);
+
+/** RB S. 142 Bild 4: R_5 parallel (R_1 + (R_4 parallel (R_2 + R_3))). */
+function gm5Netz(r?: number): El {
+  const x = (n: string) => R(n, r, r === undefined ? { w: '' } : {});
+  return P(S(x('R_1'), P(S(x('R_2'), x('R_3')), x('R_4'))), x('R_5'));
+}
+/** RB S. 142 Bild 5: R_1 in Reihe zu (Spule parallel (S_1 + R_2)). */
+function gm29Netz(rs: number): El {
+  return S(R('R_1', undefined, { w: '' }), P(R('R_Sp', rs, { w: rs >= 1000 ? fmt(rs / 1000) + ' kΩ' : rs + ' Ω' }), S(Sch('S_1'), R('R_2', undefined, { w: '' }))));
+}
+function gm29(p: { U: number; rs: number; i0: number; du: number }) {
+  const usp0 = p.i0 * p.rs, r1 = (p.U - usp0) / p.i0, usp1 = usp0 - p.du, isp = usp1 / p.rs, i1 = (p.U - usp1) / r1;
+  return { usp0, r1, usp1, isp, i1, r2: usp1 / (i1 - isp) };
+}
 
 /** Fachkunde Metall S. 498–499 (Kurzname). */
 function FKM() { return 'nach Fachkunde Metall, S. 498–499'; }

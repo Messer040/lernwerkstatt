@@ -67,13 +67,18 @@ describe('Gemischte Schaltungen: unabhängig nachgerechnet', () => {
     const r = loese([['+', 'k', p.c], ['k', '0', p.a], ['k', '0', p.b], ['+', '0', p.e]], 1);
     ok('gm3', v[2], r.R); ok('gm3', v[0], 1 / (1 / p.a + 1 / p.b)); ok('gm3', v[1], p.c + 1 / (1 / p.a + 1 / p.b));
   }));
-  it('gm5 Netzwerk', () => laeufe('gm5', (p, v) => {
-    const I = p.U / (8 * p.r / 3);
-    const R = p.U / I; // aus Messung
-    // R_1 + ((R_2+R_3) ∥ R_4) + R_5 mit R = x → x aus R
-    const x = R * 3 / 8;
-    const r = loese([['+', 'a', x], ['a', 'm', x], ['m', 'b', x], ['a', 'b', x], ['b', '0', x]], p.U);
-    ok('gm5', v[0], r.R); ok('gm5', v[1], x); ok('gm5', v[2], p.U - r.V.a); ok('gm5', v[3], r.V.a - r.V.b);
+  it('gm5 Netzwerk (RB S. 142 Bild 4)', () => laeufe('gm5', (p, v) => {
+    const x = p.r;
+    const r = loese([['+', '0', x], ['+', 'n', x], ['n', 'm', x], ['m', '0', x], ['n', '0', x]], p.U);
+    ok('gm5', v[0], r.R); ok('gm5', v[1], x); ok('gm5', v[2], p.U - r.V.n); ok('gm5', v[3], r.V.m); ok('gm5', v[4], p.U);
+  }));
+  it('gm29 Relais (RB S. 142 Bild 5)', () => laeufe('gm29', (p, v) => {
+    const R1 = v[0]!, R2 = v[1]!;
+    const offen = loese([['+', 'k', R1], ['k', '0', p.rs]], p.U);
+    ok('gm29', offen.I, p.i0);
+    const zu = loese([['+', 'k', R1], ['k', '0', p.rs], ['k', '0', R2]], p.U);
+    ok('gm29', offen.V.k - zu.V.k, p.du);
+    ok('gm29', v[2], zu.V.k / p.rs * 1000);
   }));
   it('gm6 Kopfrechnen', () => laeufe('gm6', (p, v) => {
     const x = p.r;
