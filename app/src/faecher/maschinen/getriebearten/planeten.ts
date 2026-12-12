@@ -33,12 +33,16 @@ export function planet(o: { fest?: Teil | null; an?: Teil[]; dreh?: Partial<Reco
   const cx = 320, cy = 190, RS = 48, RP = 36, RH = RS + 2 * RP; // Teilkreise
   // Hohlrad: Ring mit Innenzähnen
   s.append(el('circle', { cx, cy, r: RH + 30, fill: fuell('hohlrad', fest, an), stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
-  s.append(el('circle', { cx, cy, r: RH + 3, fill: '#fff', stroke: C.STAHLRAND, 'stroke-width': 1 }));
-  for (let i = 0; i < 80; i++) {
-    const a = (i * 2 * Math.PI) / 80, d = Math.PI / 80;
-    const p = (rr: number, w: number) => `${cx + rr * Math.cos(a + w)},${cy + rr * Math.sin(a + w)}`;
-    s.append(el('polygon', { points: `${p(RH + 3, -d * 0.7)} ${p(RH - 4, -d * 0.3)} ${p(RH - 4, d * 0.3)} ${p(RH + 3, d * 0.7)}`, fill: fuell('hohlrad', fest, an), stroke: C.STAHLRAND, 'stroke-width': 0.8 }));
+  // Gleicher Modul für alle Räder: z_S = 24, z_P = 18, z_H = z_S + 2 · z_P = 60 (Teilkreise 48 : 36 : 120).
+  // Zahnhöhe wie Formeltabelle: h_a = m, h_f = 1,25 · m. Hohlrad: Zähne zeigen nach innen, Zahn gegenüber Planetenlücke.
+  const ZH = 60, tH = (2 * Math.PI) / ZH, hH = 6, haH = hH / 2.25, hfH = (1.25 * hH) / 2.25;
+  s.append(el('circle', { cx, cy, r: RH + hfH, fill: '#fff', stroke: C.STAHLRAND, 'stroke-width': 1 }));
+  for (let i = 0; i < ZH; i++) {
+    const a = -Math.PI / 2 + i * tH;
+    const p = (rr: number, w: number) => `${(cx + rr * Math.cos(a + w)).toFixed(1)},${(cy + rr * Math.sin(a + w)).toFixed(1)}`;
+    s.append(el('polygon', { points: `${p(RH + hfH, -0.34 * tH)} ${p(RH - haH, -0.16 * tH)} ${p(RH - haH, 0.16 * tH)} ${p(RH + hfH, 0.34 * tH)}`, fill: fuell('hohlrad', fest, an), stroke: C.STAHLRAND, 'stroke-width': 0.8 }));
   }
+  s.append(el('circle', { cx, cy, r: RH, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 0.6, 'stroke-dasharray': '10 3 2 3' }));
   // Steg: Ring hinter den Planeten
   s.append(el('circle', { cx, cy, r: RS + RP, fill: 'none', stroke: fuell('steg', fest, an) === FREI ? '#c9d3df' : fuell('steg', fest, an), 'stroke-width': 26 }));
   s.append(el('circle', { cx, cy, r: RS + RP, fill: 'none', stroke: FEST_R, 'stroke-width': 0.8, 'stroke-dasharray': '6 4' }));
@@ -46,11 +50,11 @@ export function planet(o: { fest?: Teil | null; an?: Teil[]; dreh?: Partial<Reco
   const PW = [-90, 30, 150];
   PW.forEach((w) => {
     const a = (w * Math.PI) / 180;
-    zahnrad(s, cx + (RS + RP) * Math.cos(a), cy + (RS + RP) * Math.sin(a), RP, 16, { fill: FREI, nabe: false });
+    zahnrad(s, cx + (RS + RP) * Math.cos(a), cy + (RS + RP) * Math.sin(a), RP, 18, { fill: FREI, nabe: false, lueckeAn: a + Math.PI });
     s.append(el('circle', { cx: cx + (RS + RP) * Math.cos(a), cy: cy + (RS + RP) * Math.sin(a), r: 6, fill: '#fff', stroke: C.INK }));
   });
   // Sonnenrad
-  zahnrad(s, cx, cy, RS, 22, { fill: fuell('sonne', fest, an), nabe: false });
+  zahnrad(s, cx, cy, RS, 24, { fill: fuell('sonne', fest, an), nabe: false, zahnAn: -Math.PI / 2 });
   s.append(el('circle', { cx, cy, r: 16, fill: '#fff', stroke: C.INK }));
   // Drehsinn
   const d = o.dreh ?? {};

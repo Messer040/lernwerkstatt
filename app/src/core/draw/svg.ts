@@ -314,7 +314,9 @@ export function zahnrad(s: SVGSVGElement, cx: number, cy: number, r: number, z: 
   // Drehlage: zahnAn = Winkel (rad), an dem die Mitte eines Zahns sitzt; lueckeAn = dort sitzt die Mitte einer Lücke.
   // So greift im Eingriff ein Zahn in eine Lücke (Zahnmitte bei q = 0,34, Lückenmitte bei q = 0,84 der Teilung).
   const t = (2 * Math.PI) / n, off = o.zahnAn !== undefined ? o.zahnAn - 0.34 * t : o.lueckeAn !== undefined ? o.lueckeAn - 0.84 * t : 0;
-  const prof: [number, number][] = [[0, -h / 2], [0.18, h / 2], [0.5, h / 2], [0.68, -h / 2]];
+  // Zahnhöhe h = h_a + h_f mit h_a = 1 · m und h_f = 1,25 · m (Kopfspiel c = 0,25 · m, Unterricht): Teilkreis r liegt näher am Kopf.
+  const ha = h / 2.25, hf = (1.25 * h) / 2.25;
+  const prof: [number, number][] = [[0, -hf], [0.18, ha], [0.5, ha], [0.68, -hf]];
   for (let i = 0; i < n; i++) {
     const a0 = off + i * t, da = t;
     prof.forEach(([q, dr]) => pts.push(`${(cx + (r + dr) * Math.cos(a0 + q * da)).toFixed(1)},${(cy + (r + dr) * Math.sin(a0 + q * da)).toFixed(1)}`));
