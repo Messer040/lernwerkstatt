@@ -153,7 +153,7 @@ export const AUFGABEN: Task[] = [
       return `Mia wertet einen Zugversuch aus: d<sub>0</sub> = ${p.d0} mm, L<sub>0</sub> = ${p.L0} mm, F<sub>e</sub> = ${fmt(p.Fe)} N, F<sub>m</sub> = ${fmt(p.Fm)} N, L<sub>u</sub> = ${fmt(p.Lu)} mm.<br>Zeile 1: ${z2}<br>Zeile 2: ${z3}<br>Zeile 3: ${z4}<br>Welche Zeile ist falsch?`;
     },
     asks: (p) => {
-      const o = ['Zeile 1', 'Zeile 2', 'Zeile 3', 'Alle drei Zeilen stimmen'];
+      const o = ['Zeile 1 ist falsch', 'Zeile 2 ist falsch', 'Zeile 3 ist falsch', 'Keine ist falsch'];
       const why = ['Zeile 1 stimmt: π · r² ist gleich π · d² : 4.', p.fall === 1 ? '' : 'Zeile 2 stimmt: R_m = F_m : S_0.', p.fall === 2 ? '' : 'Zeile 3 stimmt: A = (L_u − L_0) : L_0 · 100 %.', 'Eine Zeile hat einen Fehler.'];
       const r = p.fall === 0 ? 3 : p.fall;
       const idx = [r, ...[0, 1, 2, 3].filter((i) => i !== r)];
@@ -221,8 +221,8 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Ein Stahl hat R<sub>e</sub> = ${p.Re} N/mm² und R<sub>m</sub> = ${p.Rm} N/mm². a) Berechne das Streckgrenzenverhältnis V<sub>s</sub>. b) In welchem Zustand ist der Stahl wahrscheinlich?`,
     asks: (p) => {
       const V = vs(p.Re, p.Rm), verg = V >= 0.7;
-      return [{ k: 'a) V_s', unit: '', v: V, d: 2 }, wahl('b) Zustand', verg ? ['vergütet', 'normalgeglüht', 'weichgeglüht'] : ['normalgeglüht', 'vergütet', 'gehärtet ohne Anlassen'],
-        verg ? ['', 'Normalgeglüht: V_s ≈ 0,5 … 0,7.', 'Weichgeglüht hat eine tiefe Streckgrenze, also ein kleines V_s.'] : ['', 'Vergütet: V_s ≈ 0,7 … 0,95.', 'Gehärtet ohne Anlassen ist spröde, dazu gibt TB keinen Bereich.'], p.p % 3)];
+      return [{ k: 'a) V_s', unit: '', v: V, d: 2 }, wahl('b) Zustand', verg ? ['vergütet (gehärtet und hoch angelassen)', 'normalgeglüht (feinkörnig geglüht)', 'weichgeglüht (Zementit kugelig)'] : ['normalgeglüht (feinkörnig geglüht)', 'vergütet (gehärtet und hoch angelassen)', 'weichgeglüht (Zementit kugelig)'],
+        verg ? ['', 'Normalgeglüht: V_s ≈ 0,5 … 0,7.', 'Weichgeglüht hat eine tiefe Streckgrenze, also ein kleines V_s.'] : ['', 'Vergütet: V_s ≈ 0,7 … 0,95.', 'Weichgeglüht hat eine tiefe Streckgrenze, also ein kleines V_s.'], p.p % 3)];
     },
     fehler: (p) => [{ ask: 0, v: p.Rm / p.Re, msg: 'Umgekehrt: V_s = R_e : R_m, also kleiner als 1.' }],
     tipps: () => ['V_s = R_e : R_m', 'TB: normalgeglüht 0,5 … 0,7, vergütet 0,7 … 0,95.', 'Vergüten hebt vor allem die Streckgrenze.'],
@@ -236,7 +236,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Ist die Prüfung «${['Zugversuch', 'Kerbschlagbiegeversuch', 'Härteprüfung nach Vickers', 'Dauerschwingversuch', 'Druckversuch', 'Bauteil-Betriebslasten-Prüfung'][p.i]}» eine statische oder eine dynamische Prüfung?`,
     asks: (p) => {
       const stat = [0, 2, 4].includes(p.i);
-      return [wahl('Art', stat ? ['statisch: Last langsam oder konstant', 'dynamisch: Last schlagartig oder wechselnd'] : ['dynamisch: Last schlagartig oder wechselnd', 'statisch: Last langsam oder konstant'],
+      return [wahl('Art', stat ? ['statisch: Last langsam oder gleichbleibend', 'dynamisch: Last schlagartig oder wechselnd'] : ['dynamisch: Last schlagartig oder wechselnd', 'statisch: Last langsam oder gleichbleibend'],
         ['', stat ? 'Hier steigt die Kraft langsam an oder bleibt konstant.' : 'Hier wirkt die Last schlagartig oder wechselt sehr oft.'], p.p % 2)];
     },
     tipps: () => ['Wie schnell wird die Last aufgebracht?', 'Langsam oder konstant = statisch.', 'Schlag oder viele Lastwechsel = dynamisch.'],
@@ -406,9 +406,9 @@ export const AUFGABEN: Task[] = [
     gen: buch({ F: 850, dL: 1.2, L0: 28, d: 30 }, () => ({ F: rng(400, 1500, 50), dL: rng(0.6, 2.5, 0.1), L0: rng(20, 40, 2), d: pick([20, 25, 30, 40]) })),
     text: (p) => `Ein Gummipuffer ${l(`⌀${p.d} mm`)}, ${l(`L_0 = ${p.L0} mm`)} wird mit ${f(`F = ${p.F} N`)} auf Druck belastet und verkürzt sich um ${l(`ΔL = ${fmt(p.dL)} mm`)}. Berechne a) die elastische Dehnung ε (als Zahl), b) die Spannung σ, c) den E-Modul.`,
     draw: (p) => B.zugstab({ L0: `L_0 = ${p.L0} mm`, dL: `ΔL = ${fmt(p.dL)} mm`, F: `F = ${p.F} N`, d: `⌀${p.d} mm`, name: 'Gummi (Druck)' }),
-    asks: (p) => { const e = p.dL / p.L0, sg = p.F / s0(p.d); return [{ k: 'a) ε', unit: '', v: e, d: 4 }, { k: 'b) σ', unit: 'N/mm²', v: sg, d: 3 }, { k: 'c) E', unit: 'N/mm²', v: sg / e, d: 1 }]; },
+    asks: (p) => { const e = p.dL / p.L0, sg = p.F / s0(p.d); return [{ k: 'a) ε', unit: '', v: e, d: 4 }, { k: 'b) σ', unit: 'N/mm²', v: sg, d: 3 }, { k: 'c) E', unit: 'N/mm²', v: sg / e, d: 2 }]; },
     tipps: () => ['Hooke gilt auch für Druck.', 'ε = ΔL : L_0, σ = F : S', 'E = σ : ε. Gummi hat einen sehr kleinen E-Modul.'],
-    loesung: (p) => { const e = p.dL / p.L0, sg = p.F / s0(p.d); return [`a) ε = ${fmt(p.dL)} : ${p.L0} = <b>${fmt(e, 4)}</b>`, `b) σ = ${p.F} N : ${n2(s0(p.d))} mm² = <b>${fmt(sg, 3)} N/mm²</b>`, eq('E = σ : ε') + ` = <b>${fmt(sg / e, 1)} N/mm²</b>`, 'Rund 10 000-mal weicher als Stahl.']; },
+    loesung: (p) => { const e = p.dL / p.L0, sg = p.F / s0(p.d); return [`a) ε = ${fmt(p.dL)} : ${p.L0} = <b>${fmt(e, 4)}</b>`, `b) σ = ${p.F} N : ${n2(s0(p.d))} mm² = <b>${fmt(sg, 3)} N/mm²</b>`, eq('E = σ : ε') + ` = <b>${fmt(sg / e, 2)} N/mm²</b>`, 'Rund 10 000-mal weicher als Stahl.']; },
   }),
 
   task({
@@ -430,7 +430,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => p.i === 0 ? 'Ein Bauteil wird bis unter die Streckgrenze R<sub>e</sub> belastet und dann entlastet. Was bleibt?' : 'Ein Bauteil wird über die Streckgrenze R<sub>e</sub> hinaus belastet und dann entlastet. Was bleibt?',
     asks: (p) => [wahl('Verformung', p.i === 0
       ? ['keine bleibende Verformung, es federt ganz zurück', 'eine bleibende Verformung von genau 0,2 %', 'eine bleibende Verformung bis zur Bruchdehnung']
-      : ['eine bleibende (plastische) Verformung', 'keine bleibende Verformung, es federt ganz zurück', 'eine Verformung, die nach einigen Tagen verschwindet'],
+      : ['eine bleibende Verformung, sie federt nur zum Teil zurück', 'keine bleibende Verformung, es federt ganz zurück', 'eine Verformung, die nach einigen Tagen verschwindet'],
     p.i === 0 ? ['', '0,2 % gilt für die Dehngrenze, nicht unterhalb R_e.', 'Bruchdehnung bleibt nur nach dem Bruch.'] : ['', 'Über R_e beginnt das plastische Fliessen.', 'Stahl kriecht bei Raumtemperatur nicht zurück.'], p.p % 3)],
     tipps: () => ['Bis R_e: gerader Teil, Hooke.', 'Elastisch = geht ganz zurück.', 'Plastisch = bleibt.'],
     loesung: () => ['Bis R<sub>e</sub> verformt sich der Werkstoff elastisch: σ<sub>z</sub> = E · ε, die Verformung geht zurück.', 'Darüber kommt eine bleibende (plastische) Verformung dazu. Darum rechnet man Bauteile mit σ<sub>zul</sub> = R<sub>e</sub> : ν.'],
@@ -528,7 +528,7 @@ export const AUFGABEN: Task[] = [
     },
     draw: (p) => B.pendel({ h1: 'h_1', h2: 'h_2', kerb: 'V' }),
     text: (p) => { const k = kerb(p.z)!; return `Ein Blech aus S355${p.z} wird bei ${gradC(k.temp)} mit drei V-Kerb-Proben geprüft: KV = ${p.werte.join(' J, ')} J. Annahme: Der Mittelwert muss die Mindest-Kerbschlagarbeit der Gütegruppe erreichen. a) Mittelwert? b) Erfüllt?`; },
-    asks: (p) => { const k = kerb(p.z)!, mw = (p.werte[0] + p.werte[1] + p.werte[2]) / 3, ok = mw >= k.arbeit; return [{ k: 'a) Mittelwert', unit: 'J', v: mw, d: 1 }, wahl('b) Ergebnis', ok ? [`erfüllt, mindestens ${k.arbeit} J verlangt`, `nicht erfüllt, mindestens ${k.arbeit + 13} J verlangt`] : [`nicht erfüllt, mindestens ${k.arbeit} J verlangt`, `erfüllt, mindestens ${k.arbeit - 13} J verlangt`], ['', `${p.z[0]} heisst ${k.arbeit} J (J 27, K 40, L 60).`], p.p % 2)]; },
+    asks: (p) => { const k = kerb(p.z)!, mw = (p.werte[0] + p.werte[1] + p.werte[2]) / 3, ok = mw >= k.arbeit; return [{ k: 'a) Mittelwert', unit: 'J', v: mw, d: 1 }, wahl('b) Ergebnis', ok ? ['erfüllt: Mittelwert reicht aus', 'nicht erfüllt: Mittelwert zu klein'] : ['nicht erfüllt: Mittelwert zu klein', 'erfüllt: Mittelwert reicht aus'], ['', `${p.z} verlangt ${k.arbeit} J (J 27, K 40, L 60).`], p.p % 2)]; },
     tipps: () => ['J = 27 J, K = 40 J, L = 60 J.', 'Zweites Zeichen = Prüftemperatur: R +20 °C, 0 0 °C, 2 −20 °C.', 'Mittelwert = Summe : 3, dann vergleichen.'],
     loesung: (p) => { const k = kerb(p.z)!, mw = (p.werte[0] + p.werte[1] + p.werte[2]) / 3; return [`${p.z}: mindestens ${k.arbeit} J bei ${gradC(k.temp)} (Kapitel Stahlbezeichnungen).`, `a) (${p.werte.join(' + ')}) J : 3 = <b>${fmt(mw, 1)} J</b>`, `b) ${fmt(mw, 1)} J ${mw >= k.arbeit ? '≥' : '<'} ${k.arbeit} J: <b>${mw >= k.arbeit ? 'erfüllt' : 'nicht erfüllt'}</b>`]; },
   }),
@@ -551,7 +551,7 @@ export const AUFGABEN: Task[] = [
     gen: () => { const w = { Re: 600, sD: rng(150, 300, 10), ND: 1e6 }; const ueber = Math.random() < 0.5; return { ...w, s: ueber ? w.sD + rng(30, 200, 10) : w.sD - rng(20, 80, 10), p: pos() }; },
     draw: (p) => B.woehler({ Re: p.Re, sD: p.sD, ND: p.ND }, { zeigeD: true }),
     text: (p) => `Eine Welle aus diesem Stahl wird wechselnd mit σ<sub>A</sub> = ${p.s} N/mm² belastet. Was gilt?`,
-    asks: (p) => { const zeit = p.s > p.sD; return [wahl('Verhalten', zeit ? ['zeitfest: Bruch nach einer bestimmten Zahl Schwingspiele', 'dauerfest: hält beliebig viele Schwingspiele aus', 'bricht sofort beim ersten Lastwechsel'] : ['dauerfest: hält beliebig viele Schwingspiele aus', 'zeitfest: Bruch nach einer bestimmten Zahl Schwingspiele', 'bricht sofort beim ersten Lastwechsel'],
+    asks: (p) => { const zeit = p.s > p.sD; return [wahl('Verhalten', zeit ? ['zeitfest: Bruch nach einer gewissen Zahl Lastwechsel', 'dauerfest: hält beliebig viele Lastwechsel aus', 'gewaltfest: bricht beim ersten Lastwechsel'] : ['dauerfest: hält beliebig viele Lastwechsel aus', 'zeitfest: Bruch nach einer gewissen Zahl Lastwechsel', 'gewaltfest: bricht beim ersten Lastwechsel'],
       zeit ? ['', `σ_A liegt über σ_D = ${p.sD} N/mm².`, 'Dafür müsste σ_A über der Zugfestigkeit liegen.'] : ['', `σ_A liegt unter σ_D = ${p.sD} N/mm².`, 'Dafür müsste σ_A über der Zugfestigkeit liegen.'], p.p % 3)]; },
     tipps: () => ['Vergleiche σ_A mit σ_D.', 'Unter σ_D: dauerfest.', 'Über σ_D: zeitfest, Dauerbruch nach N Schwingspielen.'],
     loesung: (p) => [`σ<sub>A</sub> = ${p.s} N/mm² ${p.s > p.sD ? '>' : '<'} σ<sub>D</sub> = ${p.sD} N/mm²: <b>${p.s > p.sD ? 'zeitfest' : 'dauerfest'}</b>.`, 'Achtung: Ein Dauerbruch kann weit unter der Streckgrenze entstehen.'],
@@ -575,7 +575,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ p: pos() }),
     text: () => 'Eine Welle ist nach langer Laufzeit gebrochen. Woran erkennst du an der Bruchfläche einen Dauerbruch (Ermüdungsbruch)?',
     asks: (p) => [wahl('Merkmale', [
-      'Anriss, glatte Fläche mit Rastlinien, kleine raue Restbruchfläche',
+      'Anriss, Rastlinien auf glatter Fläche, rauer Restbruch',
       'ganze Fläche rau und körnig, Probe stark eingeschnürt',
       'ganze Fläche glänzend glatt, ohne Linien und ohne Anriss',
       'Fläche schräg unter 45°, mit vielen kleinen Kratern',
@@ -667,7 +667,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Brinell mit ${l(`D = ${fmt(p.D)} mm`)} an einem Blech ${l(`s = ${fmt(p.s)} mm`)}. Eindruck ${l(`d = ${fmt(p.d, 2)} mm`)}. a) Eindrucktiefe h = (D − √(D² − d²)) : 2, b) Mindestdicke 8 · h, c) Ist die Prüfung gültig?`,
     asks: (p) => {
       const h = hKugel(p.D, p.d), ok1 = brinellGueltig(p.D, p.d), ok2 = p.s >= sMin(h);
-      const opts = ['gültig: d im Prüfbereich, Blech dick genug', 'ungültig: d ausserhalb 0,24 · D … 0,6 · D', 'ungültig: Blech dünner als 8 · h'];
+      const opts = ['gültig: d im Prüfbereich, Blech dick genug', 'ungültig: d ausserhalb 0,24 · D … 0,6 · D', 'ungültig: Blechdicke s kleiner als 8 · h'];
       const r = !ok1 ? 1 : !ok2 ? 2 : 0;
       const o = [opts[r], ...opts.filter((_, i) => i !== r)];
       return [{ k: 'a) h', unit: 'mm', v: h, d: 3 }, { k: 'b) s_min', unit: 'mm', v: sMin(h), d: 3 }, wahl('c) Ergebnis', o, ['', ...o.slice(1).map(() => `Prüfe: 0,24 · D = ${fmt(0.24 * p.D, 2)} mm, 0,6 · D = ${fmt(0.6 * p.D, 2)} mm, s_min = ${fmt(sMin(h), 2)} mm.`)], p.p % 3)];
@@ -697,8 +697,8 @@ export const AUFGABEN: Task[] = [
       return `HV 30, gemessen d<sub>1</sub> = ${fmt(p.d1, 2)} mm, d<sub>2</sub> = ${fmt(d2, 2)} mm. Nora schreibt: «${rech} HV». Was ist falsch?`;
     },
     asks: (p) => [wahl('Fehler', p.fall === 0
-      ? ['d nicht quadriert', 'nur d_1 statt des Mittelwerts genommen', 'Faktor 0,102 statt 0,1891 genommen', 'Prüfkraft in kgf statt in N eingesetzt']
-      : ['nur d_1 statt des Mittelwerts genommen', 'd nicht quadriert', 'Faktor 0,102 statt 0,1891 genommen', 'Prüfkraft in kgf statt in N eingesetzt'],
+      ? ['Diagonale d nicht ins Quadrat gesetzt', 'nur d_1 statt des Mittelwerts genommen', 'Faktor 0,102 statt 0,1891 genommen', 'Prüfkraft in kgf statt in N eingesetzt']
+      : ['nur d_1 statt des Mittelwerts genommen', 'Diagonale d nicht ins Quadrat gesetzt', 'Faktor 0,102 statt 0,1891 genommen', 'Prüfkraft in kgf statt in N eingesetzt'],
     ['', 'Prüfe, was im Nenner steht.', '0,1891 steht richtig in der Rechnung.', '294,2 N ist richtig für HV 30.'], p.p % 4)],
     tipps: () => ['HV = 0,1891 · F : d²', 'd = (d_1 + d_2) : 2', 'Vergleiche Schritt für Schritt.'],
     loesung: (p) => { const d = mittel(p.d1, p.d1 + 0.04); return [p.fall === 0 ? 'Die Diagonale muss ins Quadrat.' : 'Zuerst den Mittelwert beider Diagonalen bilden.', `Richtig: d = ${fmt(d, 3)} mm, HV = 0,1891 · 294,2 : ${fmt(d, 3)}² = <b>${fmt(hv(294.2, d), 0)} HV 30</b>`]; },
@@ -748,7 +748,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ i: pick([0, 1, 2, 3]), p: pos() }),
     text: (p) => `Was misst man bei der Härteprüfung nach ${['Brinell', 'Vickers', 'Rockwell', 'Martens'][p.i]}?`,
     asks: (p) => {
-      const A = ['den Durchmesser des Kugeleindrucks', 'die Diagonalen des Pyramideneindrucks', 'die bleibende Eindringtiefe', 'Prüfkraft und Eindringtiefe laufend'];
+      const A = ['den Durchmesser des runden Kugeleindrucks', 'die Diagonalen des Pyramideneindrucks', 'die bleibende Tiefe des Eindringkörpers', 'Prüfkraft und Eindringtiefe fortlaufend'];
       const o = [A[p.i], ...A.filter((_, i) => i !== p.i)];
       const N = ['Brinell', 'Vickers', 'Rockwell', 'Martens'];
       return [wahl('Messwert', o, ['', ...[0, 1, 2, 3].filter((i) => i !== p.i).map((i) => `Das gilt für ${N[i]}.`)], p.p % 4)];
@@ -776,7 +776,7 @@ export const AUFGABEN: Task[] = [
     draw: (p) => B.zfp(p.a),
     text: () => 'Welches zerstörungsfreie Prüfverfahren zeigt das Bild?',
     asks: (p) => {
-      const N = { eindring: 'Eindringverfahren', magnet: 'Magnetpulververfahren', roentgen: 'Röntgenprüfung', ultraschall: 'Ultraschallprüfung' } as const;
+      const N = { eindring: 'Farbeindringprüfung', magnet: 'Magnetpulverprüfung', roentgen: 'Röntgenstrahlprüfung', ultraschall: 'Ultraschallprüfung' } as const;
       const k = Object.keys(N) as (keyof typeof N)[];
       const o = [p.a, ...k.filter((x) => x !== p.a)];
       const W = { eindring: 'rote Farbe und weisser Entwickler', magnet: 'Eisenpulver an den Feldlinien', roentgen: 'Strahlen durch das Teil auf einen Film', ultraschall: 'Schallkopf und Echos auf dem Bildschirm' };
@@ -906,11 +906,11 @@ const KERB_ANG = [
 ];
 
 const WAHL_HAERTE = [
-  { fall: 'Ein gehärteter Fräser soll schnell in der Werkstatt geprüft werden, der Wert soll direkt angezeigt werden.', a: 'Rockwell HRC', f: ['Brinell HBW', 'Shore', 'Rockwell HRBW'], w: ['Brinell eignet sich nur für weiche bis mittelharte Werkstoffe.', 'Shore ist für Elastomere (Gummi).', 'HRBW mit Kugel ist für weichen Stahl und NE-Metalle.'], warum: 'Diamantkegel für gehärteten Stahl, Wert direkt am Gerät.' },
-  { fall: 'Eine nur 0,3 mm dicke Nitrierschicht soll geprüft werden.', a: 'Vickers mit kleiner Prüfkraft', f: ['Brinell mit 10-mm-Kugel', 'Rockwell HRC', 'Shore'], w: ['Die grosse Kugel drückt durch die dünne Schicht.', 'Die HRC-Kraft von 1373 N ist für dünne Schichten zu gross.', 'Shore ist für Gummi und Kunststoff.'], warum: 'Kleinlast-Vickers (HV 0,2 … HV 5) gibt kleine Eindrücke, ideal für dünne Schichten.' },
-  { fall: 'Ein Gussblock aus Grauguss (weich, grobes Gefüge) soll geprüft werden.', a: 'Brinell HBW', f: ['Vickers HV 0,2', 'Rockwell HRC', 'Shore'], w: ['Die kleine Pyramide trifft nur einzelne Gefügeteile.', 'HRC ist für gehärteten Stahl.', 'Shore ist für Elastomere.'], warum: 'Die grosse Kugel mittelt über das grobe Gefüge (Kugel ≥ 2,5 mm bei Gusseisen).' },
-  { fall: 'Eine 4 m lange Walze soll direkt in der Halle geprüft werden.', a: 'mobiles Härteprüfgerät', f: ['Universal-Härteprüfmaschine', 'Brinell im Labor', 'Martens im Labor'], w: ['Die Walze passt nicht in die Maschine.', 'Dazu müsste man eine Probe herausschneiden.', 'Martens braucht ebenfalls eine Laborprobe.'], warum: 'UCI- oder Rückprallgerät aufsetzen und messen.' },
-  { fall: 'Eine Gummidichtung soll auf ihre Härte geprüft werden.', a: 'Shore', f: ['Brinell HBW', 'Rockwell HRC', 'Vickers HV 30'], w: ['Brinell ist für Metalle gedacht.', 'HRC ist für gehärteten Stahl.', 'Im Gummi bleibt kein messbarer Pyramideneindruck.'], warum: 'Durometer mit Federstift, Anzeige direkt (TB S. 204).' },
+  { fall: 'Ein gehärteter Fräser soll schnell in der Werkstatt geprüft werden, der Wert soll direkt angezeigt werden.', a: 'Rockwell HRC (Diamantkegel)', f: ['Brinell HBW (Hartmetallkugel)', 'Shore (Durometer mit Stift)', 'Rockwell HRBW (Kugel 1,6 mm)'], w: ['Brinell eignet sich nur für weiche bis mittelharte Werkstoffe.', 'Shore ist für Elastomere (Gummi).', 'HRBW mit Kugel ist für weichen Stahl und NE-Metalle.'], warum: 'Diamantkegel für gehärteten Stahl, Wert direkt am Gerät.' },
+  { fall: 'Eine nur 0,3 mm dicke Nitrierschicht soll geprüft werden.', a: 'Vickers HV 1 (Diamantpyramide)', f: ['Brinell HBW 10/3000 (Kugel)', 'Rockwell HRC (Diamantkegel)', 'Shore (Durometer mit Stift)'], w: ['Die grosse Kugel drückt durch die dünne Schicht.', 'Die HRC-Kraft von 1373 N ist für dünne Schichten zu gross.', 'Shore ist für Gummi und Kunststoff.'], warum: 'Kleinlast-Vickers (HV 0,2 … HV 5) gibt kleine Eindrücke, ideal für dünne Schichten.' },
+  { fall: 'Ein Gussblock aus Grauguss (weich, grobes Gefüge) soll geprüft werden.', a: 'Brinell HBW (Hartmetallkugel)', f: ['Vickers HV 0,2 (Kleinlast)', 'Rockwell HRC (Diamantkegel)', 'Shore (Durometer mit Stift)'], w: ['Die kleine Pyramide trifft nur einzelne Gefügeteile.', 'HRC ist für gehärteten Stahl.', 'Shore ist für Elastomere.'], warum: 'Die grosse Kugel mittelt über das grobe Gefüge (Kugel ≥ 2,5 mm bei Gusseisen).' },
+  { fall: 'Eine 4 m lange Walze soll direkt in der Halle geprüft werden.', a: 'mobiles Gerät direkt an der Walze', f: ['Universal-Härteprüfmaschine', 'Brinell im Labor an einer Probe', 'Martens im Labor an einer Probe'], w: ['Die Walze passt nicht in die Maschine.', 'Dazu müsste man eine Probe herausschneiden.', 'Martens braucht ebenfalls eine Laborprobe.'], warum: 'UCI- oder Rückprallgerät aufsetzen und messen.' },
+  { fall: 'Eine Gummidichtung soll auf ihre Härte geprüft werden.', a: 'Shore (Durometer mit Stift)', f: ['Brinell HBW (Hartmetallkugel)', 'Rockwell HRC (Diamantkegel)', 'Vickers HV 30 (Pyramide)'], w: ['Brinell ist für Metalle gedacht.', 'HRC ist für gehärteten Stahl.', 'Im Gummi bleibt kein messbarer Pyramideneindruck.'], warum: 'Durometer mit Federstift, Anzeige direkt (TB S. 204).' },
 ];
 
 const ZFP_WAHL = [
@@ -922,8 +922,8 @@ const ZFP_WAHL = [
 
 const TECH = [
   { n: 'Tiefungsversuch nach Erichsen', z: 'die Tiefziehfähigkeit von Blechen', wie: 'Eine Kugel drückt das Blech bis zum Anriss, die Eindrücktiefe IE ist der Kennwert.' },
-  { n: 'Stauchversuch', z: 'die Warmstauchfähigkeit von Nieten und Schrauben', wie: 'Ohne Riss bis auf 1/3 der Höhe stauchen.' },
-  { n: 'Ausbreitversuch', z: 'die Schmiedbarkeit von Stählen', wie: 'Bei Rotglut auf 1,5-fache Breite schmieden, ohne Riss.' },
+  { n: 'Stauchversuch', z: 'die Warmstauchfähigkeit von Nieten', wie: 'Ohne Riss bis auf 1/3 der Höhe stauchen.' },
+  { n: 'Ausbreitversuch', z: 'die Schmiedbarkeit von Flachproben', wie: 'Bei Rotglut auf 1,5-fache Breite schmieden, ohne Riss.' },
   { n: 'Hin- und Herbiegeversuch', z: 'die Eignung zum mehrmaligen Biegen', wie: 'Anzahl Biegungen bis zum Riss zählen.' },
-  { n: 'Biege- und Faltversuch', z: 'das Umformvermögen von Stäben und Nähten', wie: 'Biegewinkel beim ersten Riss messen, sonst bis 180° falten.' },
+  { n: 'Biege- und Faltversuch', z: 'das Umformvermögen von Schweissnähten', wie: 'Biegewinkel beim ersten Riss messen, sonst bis 180° falten.' },
 ];
