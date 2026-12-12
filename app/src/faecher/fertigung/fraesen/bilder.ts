@@ -78,10 +78,11 @@ export interface StirnOpt {
 
 /** Stirnfräsen von oben: Werkstückband mit Breite a_e, Fräser mit d, Eingriffswinkel φ (Sektor). */
 export function stirn(o: StirnOpt): S {
-  const s = blatt(380, o.titel ?? 'Stirnfräsen von oben');
   const R = 130, k = (2 * R) / o.d, cx = 300, cy = 190;
   const h = o.ae * k, dy = (o.versatz ?? 0) * k;
   const y1 = cy - h / 2 + dy, y2 = cy + h / 2 + dy;
+  // Blatt so hoch, dass der v_f-Pfeil unter dem Werkstück Platz hat
+  const s = blatt(Math.max(380, Math.ceil(y2 + 56)), o.titel ?? 'Stirnfräsen von oben');
   // Werkstück: links gefräst, rechts roh (Fräser bewegt sich relativ nach rechts, Tisch nach links)
   rect(s, 40, y1, cx - 40, h, { fill: FERTIG });
   rect(s, cx, y1, 590 - cx, h);
@@ -100,7 +101,7 @@ export function stirn(o: StirnOpt): S {
   }
   drehsinn(s, cx, cy, R * 0.34 + 14, true, -90, 120);
   if (o.n) txt(s, cx - 10, cy - R * 0.34 - 22, o.n, { fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
-  geschw(s, 560, y2 + 28, 470, y2 + 28, o.vf ?? 'v_f', 570, y2 + 34);
+  geschw(s, 530, y2 + 28, 440, y2 + 28, o.vf ?? 'v_f', 540, y2 + 34);
   if (o.aeText) massV(s, y1, y2, 620, o.aeText, 592);
   if (o.dText) {
     const a = rad(-140);

@@ -210,7 +210,7 @@ app/
 - Linienbreiten nicht frei wählen: `LB.schmal` (Hilfs-, Masslinien) und `LB.breit` (Umrisse). Abstände für neue Bilder: `MASS.abstandKante`, `MASS.abstandMasslinien`.
 - `blatt()` merkt sich die Blattgrösse in `data-blatt`. Der Bild-Check braucht das.
 - Galerie: `#/galerie` zeigt alle Aufgaben- und Lösungsbilder. Gleicher Startwert = gleiche Zahlen.
-- Bild-Check nach jeder Bildänderung: `cd app && npm run bildcheck`. Prüft Überlappung von Texten, Schrift < 9 px bei 390 px, Inhalt ausserhalb des Blatts. Screenshots: `npm run bildcheck -- --screens <ordner>`. Braucht Playwright mit Chromium, läuft darum nicht in `npm test` und nicht in GitHub.
+- Bild-Check nach jeder Bildänderung: `cd app && npm run bildcheck`. Prüft Überlappung von Texten, Schrift < 9 px bei 390 px, Inhalt ausserhalb des Blatts. Nur einzelne Kapitel (schneller): `npm run bildcheck -- --kapitel fraesen,bohren` (Kapitel-ID, nicht Ordnername; «Behoben» nur für diese Kapitel), `--fach fertigung`, `--alle` zeigt auch bekannte Funde. Startwerte: `--seeds 1,2,3,4`. Screenshots je Bild: `npm run bildcheck -- --kapitel fraesen --screens <ordner>` (PNG je Bild in `<ordner>/390/` und `/1440/`). Braucht Playwright mit Chromium, läuft darum nicht in `npm test` und nicht in GitHub.
 
 ## Design
 - Stil «Achromatic ledger» (Design-Skill, Seed 1226934261): Oberfläche ohne Farbe, Hauptknopf fast schwarz, Grund blaugrau #f2f4f7 (Zeichenpapier). Farbe nur auf Daten: Bauteilbilder, Formeln, richtig/falsch.

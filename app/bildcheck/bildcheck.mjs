@@ -4,7 +4,12 @@
 //   3. Inhalt ausserhalb des Blatts (ausserhalb 640 × h)
 // Aufruf: cd app && npm run bildcheck            (Startwerte 1,2,3)
 //         npm run bildcheck -- --seeds 1,2,3,4,5 --screens <ordner>   (zusätzlich Screenshots 390/1440 px)
+//         npm run bildcheck -- --kapitel fraesen,bohren   (nur diese Kapitel, schneller; «Behoben» nur für diese Kapitel)
+//         npm run bildcheck -- --fach fertigung          (nur dieses Fach)
+//         npm run bildcheck -- --alle                     (bekannte Funde auch zeigen)
 //         npm run bildcheck -- --ausnahmen-neu   (schreibt alle heutigen Funde als Ausnahmen, nur bewusst benutzen)
+// Screenshots: je Bild ein PNG (<ordner>/<breite>/<kapitel>_<id>.png), nur für den ersten Startwert.
+//   Ohne --kapitel/--fach sind das über 2000 Bilder je Breite; besser mit Filter.
 // Bekannte Funde stehen in bildcheck/ausnahmen.json. Nur neue Funde lassen den Check scheitern.
 // Braucht Playwright mit Chromium (in der Cloud-Umgebung vorhanden, lokal: npm i -D playwright && npx playwright install chromium).
 import { createRequire } from 'node:module';
@@ -36,6 +41,15 @@ const arg = (n, d) => {
 const seeds = String(arg('--seeds', '1,2,3')).split(',').map(Number);
 const screens = arg('--screens', '');
 const neuSchreiben = process.argv.includes('--ausnahmen-neu');
+const nurKapitel = String(arg('--kapitel', '')).split(',').map((s) => s.trim()).filter(Boolean);
+const nurFach = String(arg('--fach', '')).trim();
+const gefiltert = nurKapitel.length > 0 || !!nurFach;
+if (gefiltert && neuSchreiben) {
+  console.error('--ausnahmen-neu geht nur ohne --kapitel/--fach (sonst würden fremde Ausnahmen gelöscht).');
+  process.exit(2);
+}
+/** Wartezeit für das Aufbauen der Galerie. Ganze Galerie unter Last (parallele Chats) braucht über 30 s. */
+const WARTEN = 240000;
 
 let chromium;
 try {
@@ -119,20 +133,35 @@ try {
     const page = await browser.newPage({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1 });
     const jsFehler = [];
     page.on('pageerror', (e) => jsFehler.push(String(e)));
+    page.setDefaultTimeout(WARTEN);
+    const kapitelListe = nurKapitel.length ? nurKapitel : [''];
     for (const seed of seeds) {
-      await page.goto(`${url}#/galerie?seed=${seed}`);
-      await page.waitForSelector('figure.galerie-bild svg');
-      // einpassen() läuft über die Lupe: warten, bis alle Bilder zugeschnitten sind
-      await page.waitForFunction(() => [...document.querySelectorAll('figure.galerie-bild svg')].every((s) => s.dataset.eingepasst), null, { timeout: 30000 }).catch(() => {});
-      const r = await page.evaluate(messen, { ...GRENZEN, handy });
-      anzahlBilder = Math.max(anzahlBilder, r.bilder);
-      for (const f of r.funde) {
-        const k = `${f.bild}|${f.typ}`;
-        if (!alle.has(k)) alle.set(k, { ...f, seed, breite });
-      }
-      if (screens && seed === seeds[0]) {
-        mkdirSync(screens, { recursive: true });
-        await page.screenshot({ path: join(screens, `galerie-${breite}.png`), fullPage: true });
+      for (const kap of kapitelListe) {
+        const filter = `${nurFach ? `&fach=${encodeURIComponent(nurFach)}` : ''}${kap ? `&kapitel=${encodeURIComponent(kap)}` : ''}`;
+        await page.goto(`${url}#/galerie?seed=${seed}${filter}`);
+        await page.waitForSelector('section.galerie', { timeout: WARTEN });
+        const leer = await page.evaluate(() => !document.querySelector('figure.galerie-bild svg'));
+        if (leer) {
+          if (seed === seeds[0] && handy) console.log(`  Hinweis: keine Bilder für ${kap || nurFach} (Kapitel-ID richtig?)`);
+          continue;
+        }
+        // einpassen() läuft über die Lupe: warten, bis alle Bilder zugeschnitten sind
+        await page.waitForFunction(() => [...document.querySelectorAll('figure.galerie-bild svg')].every((s) => s.dataset.eingepasst), null, { timeout: WARTEN }).catch(() => {});
+        const r = await page.evaluate(messen, { ...GRENZEN, handy });
+        if (seed === seeds[0] && handy) anzahlBilder += r.bilder;
+        for (const f of r.funde) {
+          const k = `${f.bild}|${f.typ}`;
+          if (!alle.has(k)) alle.set(k, { ...f, seed, breite });
+        }
+        if (screens && seed === seeds[0]) {
+          // Je Bild ein Screenshot: Ein ganzseitiges Bild der Galerie ist zu gross für Chromium («Unable to capture screenshot»).
+          const ordner = join(screens, String(breite));
+          mkdirSync(ordner, { recursive: true });
+          for (const fig of await page.$$('figure.galerie-bild')) {
+            const name = String(await fig.getAttribute('data-bild')).replace(/[^\w.-]+/g, '_');
+            await fig.screenshot({ path: join(ordner, `${name}.png`) });
+          }
+        }
       }
     }
     for (const e of jsFehler) alle.set(`js|${e}`, { bild: 'js', typ: 'js-fehler', text: e, breite });
@@ -159,11 +188,15 @@ if (neuSchreiben) {
 }
 
 const neu = [...alle].filter(([k]) => !(k in ausnahmen));
-const erledigt = Object.keys(ausnahmen).filter((k) => !alle.has(k));
+// Mit Filter nur Ausnahmen der geprüften Kapitel als «behoben» melden (Schlüssel: <kapitel>/<id>|typ).
+// Mit --fach allein ist die Kapitelliste unbekannt: dann keine «Behoben»-Meldung.
+const geprueft = (k) => (!gefiltert ? true : nurKapitel.some((kap) => k.startsWith(`${kap}/`)));
+const erledigt = Object.keys(ausnahmen).filter((k) => geprueft(k) && !alle.has(k));
 const zaehle = (typ) => [...alle.values()].filter((f) => f.typ === typ).length;
-console.log(`Bild-Check: ${anzahlBilder} Bilder, Startwerte ${seeds.join(',')}`);
+console.log(`Bild-Check: ${anzahlBilder} Bilder, Startwerte ${seeds.join(',')}${gefiltert ? ` (nur ${[nurFach, ...nurKapitel].filter(Boolean).join(', ')})` : ''}`);
 console.log(`  Überlappung ${zaehle('ueberlappung')} · Schrift ${zaehle('schrift')} · ausserhalb ${zaehle('ausserhalb')} · Fehler ${zaehle('fehler') + zaehle('js-fehler')}`);
 console.log(`  davon bekannt (ausnahmen.json): ${alle.size - neu.length}, neu: ${neu.length}`);
 if (erledigt.length) console.log(`  Behoben, bitte aus ausnahmen.json löschen: ${erledigt.length}\n    ${erledigt.join('\n    ')}`);
+if (process.argv.includes('--alle')) for (const [k, f] of alle) if (k in ausnahmen) console.log(`  bekannt ${f.typ.padEnd(12)} ${f.bild}  ${f.text}  (Startwert ${f.seed}, ${f.breite} px)`);
 for (const [, f] of neu) console.log(`  NEU ${f.typ.padEnd(12)} ${f.bild}  ${f.text}  (Startwert ${f.seed}, ${f.breite} px)`);
 process.exit(neu.length && !neuSchreiben ? 1 : 0);

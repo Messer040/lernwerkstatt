@@ -289,7 +289,7 @@ export function senken(art: Senkart, o: { winkel?: string; l?: string; la?: stri
 /** Kegelsenker mit Senkwinkel (Ansicht). */
 export function kegelsenker(winkel: string, wert = 90): S {
   const s = blatt(330, 'Kegelsenker');
-  const cx = 320, rk = 90, a = (wert / 2) * RAD, h = rk / Math.tan(a), yK = 190;
+  const cx = 320, rk = 90, a = (wert / 2) * RAD, h = rk / Math.tan(a), yK = Math.min(190, 250 - h); // spitze Senker (60°) höher setzen, sonst ragt die Spitze aus dem Blatt
   poly(s, [[cx - 40, 20], [cx + 40, 20], [cx + 40, yK - 40], [cx + rk, yK - 40], [cx + rk, yK], [cx, yK + h], [cx - rk, yK], [cx - rk, yK - 40], [cx - 40, yK - 40]], WZ, { stroke: WZR });
   for (let i = -2; i <= 2; i++) line(s, cx + i * 30, yK - 36, cx + i * 12, yK + h - 10 - Math.abs(i) * 12, { stroke: NUT, 'stroke-width': 3 });
   mittellinie(s, cx, 10, cx, yK + h + 30);

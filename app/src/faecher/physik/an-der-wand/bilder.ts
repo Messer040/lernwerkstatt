@@ -139,8 +139,8 @@ export function ausleger(p: { L: number; h: number; a: number; F: number; FE: nu
   bolzen(s, xE, yA);
   seil(s, xL, yA + 5, xL, yA + 26);
   kiste(s, xL - 18, yA + 26, 36, 30);
-  kraft(s, xL, yA + 56, xL, yA + 92, `F = ${p.F} kN`, xL + 16, yA + 86, { 'font-size': 14 });
-  kraft(s, xM, yA, xM, yA + 46, `F_E = ${fmt(p.FE)} kN`, xM - 16, yA + 40, { 'text-anchor': 'end', 'font-size': 13 });
+  kraft(s, xL, yA + 56, xL, yA + 92, `F = ${p.F} kN`, xL + 16, yA + 86, { 'font-size': 16 });
+  kraft(s, xM, yA, xM, yA + 46, `F_E = ${fmt(p.FE)} kN`, xM - 16, yA + 40, { 'text-anchor': 'end', 'font-size': 16 });
   txt(s, (100 + xE) / 2 + 10, (yA + yT) / 2 - 8, 'Seil: F_S = ?', { fill: C.F, 'font-weight': 600 });
   txt(s, 110, yA + 26, 'A', { 'font-weight': 600 });
   massV(s, yT, yA, 46, `h = ${p.h}`, 100);

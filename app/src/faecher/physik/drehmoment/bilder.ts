@@ -154,7 +154,7 @@ export function ventil(p: { p: number; d: number; a: number; b: number }) {
   txt(s, 70, 222, 'Dampfkessel');
   txt(s, 70, 244, `p = ${p.p} bar`);
   kraft(s, xv, 250, xv, 188, 'F_V = ?', xv + 12, 236);
-  txt(s, xv + 30, y + 48, `Ventil ⌀ d = ${p.d}`, { 'font-size': 14 });
+  txt(s, xv + 30, y + 48, `Ventil ⌀ d = ${p.d}`, { 'font-size': 16 });
   line(s, xw, y + 6, xw, 150, { 'stroke-width': 1.6 });
   kiste(s, xw - 20, 150, 40, 50);
   kraft(s, xw, 200, xw, 262, 'F_G = ?', xw + 12, 250);
