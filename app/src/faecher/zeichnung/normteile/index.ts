@@ -11,10 +11,10 @@ export const normteile: Kapitel = {
     { name: 'Durchgangsbohrung M8', f: 'fein 8,4 · mittel 9 · grob 10 mm', g: '' },
     { name: 'Sicherungen', f: 'Kunststoffring bis ≈ 80 °C · anaerober Klebstoff bis ≈ 200 °C', g: 'darüber Ganzmetall-Sicherungsmuttern' },
     { name: 'Dichtungen', f: 'drehend: Radial-Wellendichtring · ruhend: O-Ring in Nut', g: '' },
-    { name: 'Sicherungsring', f: 'DIN 471 Welle · DIN 472 Bohrung · Bezeichnung d1 x s', g: 'z. B. Sicherungsring DIN 471 – 40 x 1,75' },
+    { name: 'Sicherungsring', f: 'DIN 471 Welle · DIN 472 Bohrung · Bezeichnung d1×s', g: 'z. B. Sicherungsring DIN 471-40×1,75' },
     { name: 'Nutlage', f: 'a = Wälzlagerbreite + Sicherungsringbreite', g: 'a: oben positiv, unten 0 · d2 Welle: oben 0, unten negativ' },
-    { name: 'RWDR', f: 'RWDR DIN 3760 – A d1 x d2 x b – NBR', g: 'Bohrung H8, Tiefe b + 0,3 min · Welle h11, Ra 0,2…0,8 drallfrei' },
-    { name: 'O-Ring', f: 'O-Ring ISO 3601-1 121B – 26,64 × 2,62-N', g: 'Grösse, Toleranzklasse, d1 innen × d2 Schnur, Sortenmerkmal' },
+    { name: 'RWDR', f: 'RWDR DIN 3760-A d1×d2×b-NBR', g: 'Bohrung H8, Tiefe b + 0,3 min · Welle h11, Ra 0,2…0,8 drallfrei' },
+    { name: 'O-Ring', f: 'O-Ring ISO 3601-1-121B-26,64×2,62-N', g: 'Grösse, Toleranzklasse, d1 innen × d2 Schnur, Sortenmerkmal' },
     { name: 'O-Ring-Verpressung', f: 'Verpressung = (d2 − h) : d2 · 100 %', g: 'h = Nuttiefe aus der Tabelle' },
   ],
   karten: [

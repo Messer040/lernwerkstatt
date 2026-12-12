@@ -22,7 +22,7 @@ export const dichtungen: Kapitel = {
     { name: 'Verpressung des O-Rings', f: eq(`Verpressung = (${l('d_2')} − ${l('h')}) : ${l('d_2')}`), g: 'd_2 = Schnurstärke. Mal 100 gibt Prozent' },
     { name: 'Spalt- und Rillendichtung', f: 'enger Spalt, gefüllt mit Fett', g: 'Nur bei gleichem Druck auf beiden Seiten. Rillen halten das Fett besser als ein glatter Spalt' },
     { name: 'Labyrinth', f: 'enger Spalt → Kammer → enger Spalt …', g: 'Druck wird zu Geschwindigkeit, dann zu Wirbel und Wärme. Besser: kleiner Spalt h, viele Stufen' },
-    { name: 'Normbezeichnung', f: 'RWDR DIN 3760 – A30 x 52 x 8 – NBR', g: 'Form, Welle, aussen, Breite, Werkstoff. O-Ring ISO 3601-1 223B – 40,87 × 3,53-N: Grösse, Klasse, innen × Schnur' },
+    { name: 'Normbezeichnung', f: 'RWDR DIN 3760-A 30×52×8-NBR', g: 'Form, Welle, aussen, Breite, Werkstoff. O-Ring ISO 3601-1-223B-40,87×3,53-N: Grösse, Klasse, innen × Schnur' },
   ],
   karten: [
     { id: 'grund', title: 'Aufgabe, Einteilung und Werkstoffe', ziel: 'Du erklärst, wozu Dichtungen dienen, ordnest sie in Gruppen und kennst die Kurzzeichen der Werkstoffe.' },

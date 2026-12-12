@@ -9,11 +9,11 @@ export const normbezeichnungen: Kapitel = {
   title: 'Normbezeichnungen: Schrauben, Muttern, Stifte',
   kurz: 'Bezeichnung lesen und schreiben, Festigkeitsklassen, Köpfe, Antriebe, Durchgangslöcher, Senkungen, Spannstifte, Blindniete',
   formeln: [
-    { name: 'Bezeichnung Schraube (TB)', f: 'Sechskantschraube ISO 4017 – M12 x 80 – 8.8', g: 'Benennung – Norm – Nenndaten M d x l – Festigkeitsklasse. NA schreibt: ISO 4017-M12×80-8.8' },
+    { name: 'Bezeichnung Schraube (NA)', f: 'Sechskantschraube ISO 4017-M12×80-8.8', g: 'Benennung Norm-Nenndaten M d×l-Festigkeitsklasse, ohne Leerzeichen, mit ×. Kurz: 6kt-Schr ISO 4017-M12×80-8.8. TB schreibt: ISO 4017 – M12 x 80 – 8.8' },
     { name: 'Festigkeitsklasse a.b', f: 'R_m = a · 100 N/mm² · R_e = a · b · 10 N/mm²', g: '8.8: R_m = 800, R_e = 640 N/mm²; 10.9: 1000 und 900 N/mm²' },
     { name: 'Rostfrei A2-70', f: 'R_m = 70 · 10 N/mm² = 700 N/mm²', g: 'A2 rostbeständig, A4 rost- und säurebeständig; R_e aus Tabelle (A2-70: 450 N/mm²)' },
     { name: 'Mutter zur Schraube', f: 'Schraube 8.8 → Mutter 8 · 10.9 → 10', g: 'Prüfspannung = Kennzahl · 100 N/mm²; 04 = niedrige Mutter' },
-    { name: 'Scheibe', f: 'Scheibe ISO 7089 – 12 – 200 HV', g: 'Nenngrösse = Gewinde-Nenn-Ø; 200 HV bis 8.8, 300 HV bis 10.9' },
+    { name: 'Scheibe', f: 'Scheibe ISO 7089-12-200 HV', g: 'Nenngrösse = Gewinde-Nenn-Ø; 200 HV bis 8.8, 300 HV bis 10.9' },
     { name: 'ISO-Nummer', f: 'ISO-Nr. = DIN-EN-Nr. − 20000', g: 'DIN EN 24017 = ISO 4017' },
     { name: 'Durchgangsloch', f: 'fein H12 · mittel H13 · grob H14', g: 'M8: 8,4 / 9 / 10 mm, M10: 10,5 / 11 / 12 mm' },
     { name: 'Senktiefe', f: 't = k_max + h_max + Z', g: 'Z: über 1,4 bis 6 mm 0,4; über 6 bis 20 mm 0,6 (TB S. 237)' },
@@ -30,7 +30,7 @@ export const normbezeichnungen: Kapitel = {
   ],
   begriffe: [
     { wort: 'Festigkeitsklasse', erkl: 'Zwei Zahlen mit Punkt, z. B. 8.8. Erste Zahl · 100 = R_m, erste · zweite · 10 = R_e.', frage: 'Wie heisst die Angabe «10.9» auf einem Schraubenkopf?', merk: '8.8 → 800 und 640 N/mm².', bild: () => kopfStempel('10.9') },
-    { wort: 'Nennlänge', erkl: 'Länge l in der Bezeichnung (M d x l). Bei Sechskant- und Zylinderschrauben ohne Kopf gemessen. Genormte Stufen: … 30, 35, 40 …', frage: 'Wie heisst die Zahl nach dem «x» in «M10 x 40»?' },
+    { wort: 'Nennlänge', erkl: 'Länge l in der Bezeichnung (M d×l). Bei Sechskant- und Zylinderschrauben ohne Kopf gemessen. Genormte Stufen: … 30, 35, 40 …', frage: 'Wie heisst die Zahl nach dem «×» in «M10×40»?' },
     { wort: 'Durchgangsloch', erkl: 'Bohrung, durch die die Schraube ohne Gewinde geht. Reihen fein (H12), mittel (H13), grob (H14).', frage: 'Wie heisst die Bohrung mit Spiel, durch die eine Schraube gesteckt wird?' },
     { wort: 'Senkung', erkl: 'Erweiterung eines Lochs, damit der Schraubenkopf versenkt ist: zylindrisch für Zylinderköpfe, kegelig 90° für Senkköpfe.', frage: 'Wie heisst die Erweiterung einer Bohrung, in der ein Schraubenkopf verschwindet?', bild: () => senkungZyl({ d1: 'd₁', t: 't' }) },
     { wort: 'Innensechsrund', erkl: 'Antrieb mit sechs runden Nasen (Torx, T30 …). Gute Kraftübertragung, wenig Ausrutschen.', frage: 'Welcher Antrieb hat ein Loch mit sechs runden Nasen?' },
@@ -42,7 +42,7 @@ export const normbezeichnungen: Kapitel = {
     lesen: ['Breite Linie: sichtbare Kante. Schmale Linie: Gewinde-Kern, Mass- und Hilfslinien.', 'Strichlinie: verdeckte Kante (z. B. Innensechskant im Kopf).', 'Schraffur: geschnittenes Bauteil.', 'Blau: Masse und gesuchte Grössen.'],
     alltag: 'Wie eine Postadresse: Name, Strasse, Ort. Bei der Schraube: Benennung, Norm, Grösse, Festigkeit. Fehlt ein Teil, kommt das falsche Teil an.',
     falle: 'Bei der Scheibe den Loch-Ø statt der Gewindegrösse schreiben. R_e mit · 100 statt · 10 rechnen. Die Mutter zu schwach wählen.',
-    test: 'Benennung – Norm – M d x l – Klasse. R_m = a · 100, R_e = a · b · 10. Mutter = erste Zahl. Durchgangsloch mittel H13. Senktiefe t = k + h + Z.',
+    test: 'Benennung Norm-M d×l-Klasse, z. B. ISO 4017-M12×80-8.8. R_m = a · 100, R_e = a · b · 10. Mutter = erste Zahl. Durchgangsloch mittel H13. Senktiefe t = k + h + Z.',
   },
   aufgaben: AUFGABEN,
 };

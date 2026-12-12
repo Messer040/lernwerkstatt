@@ -1,7 +1,7 @@
 // Kapitel «Normbezeichnungen: Schrauben, Muttern, Scheiben, Stifte, Niete» (P34, 11.12.2026).
 // Quellen: Tabellenbuch Metall (TB) S. 218–249 und Normen-Auszug (NA) S. 244–276. Werte in tabellen.ts.
-// Bezeichnungen wie im TB (Heilige Bibliothek): «Sechskantschraube ISO 4017 – M12 x 80 – 8.8».
-// Der NA schreibt ohne Leerzeichen und mit ×: «ISO 4017-M12×80-8.8». Beide Schreibweisen gelten.
+// Bezeichnungen wie im Normen-Auszug und in TopDesign (NA geht vor, Elias 12.12.): «Sechskantschraube ISO 4017-M12×80-8.8».
+// Das TB schreibt mit Leerzeichen und x: «ISO 4017 – M12 x 80 – 8.8». Die TB-Form steht nur noch als Hinweis in Lösungen.
 // Normnummern in Antworten: entweder bei allen Antworten einer Frage oder bei keiner (Regel Elias 24.11.).
 import { task, type Task } from '../../../core/types';
 import { eq, l } from '../../../core/text';
@@ -15,8 +15,8 @@ import {
 
 const o = () => [...Array(8)].map(() => mische(5));
 const T = (x: string) => l(x);
-/** Bezeichnung im TB-Stil */
-const bez = (ben: string, norm: string, nenn: string, wst: string) => `${ben} ${norm} – ${nenn} – ${wst}`;
+/** Bezeichnung im NA-Stil (wie TopDesign) */
+const bez = (ben: string, norm: string, nenn: string, wst: string) => `${ben} ${norm}-${nenn}-${wst}`;
 
 // Schraubenarten für die Bezeichnung (TB S. 218–219, 221; NA Tab. 250/1)
 type Schr = 'sk4014' | 'sk4017' | 'zyl' | 'senk';
@@ -38,7 +38,7 @@ export const AUFGABEN: Task[] = [
     id: 'nb1', karte: 'lesen', stufe: 1, familie: 'bild', title: 'Schraubenbezeichnung lesen', src: 'TB S. 219, NA Tab. 250/1',
     gen: () => ({ ...genSchr(), o: o() }),
     draw: (p) => schraube(p.a as Schr, { d: 'd = ?', l: 'l = ?' }),
-    text: (p) => `In der Stückliste steht: <b>${bez(SCHR[p.a as Schr].ben, SCHR[p.a as Schr].norm, `M${p.d} x ${p.l}`, p.fk)}</b>. Lies die Bezeichnung.`,
+    text: (p) => `In der Stückliste steht: <b>${bez(SCHR[p.a as Schr].ben, SCHR[p.a as Schr].norm, `M${p.d}×${p.l}`, p.fk)}</b>. Lies die Bezeichnung.`,
     asks: (p) => [
       { k: 'a) Gewinde-Nenn-Ø d', unit: 'mm', v: p.d, exakt: true },
       { k: 'b) Länge l', unit: 'mm', v: p.l, exakt: true },
@@ -53,13 +53,13 @@ export const AUFGABEN: Task[] = [
         ['die Produktklasse der Schraube', 'Produktklassen heissen A, B oder C (TB S. 220).'],
       ]),
     ],
-    fehler: (p) => [{ ask: 1, v: p.d, msg: 'Das ist d. Nach dem «x» steht die Länge l.' }],
-    tipps: () => ['Aufbau: Benennung – Norm – Nenndaten – Festigkeitsklasse (oder Werkstoff).', 'M… ist das metrische Gewinde mit dem Nenn-Ø d, nach «x» kommt die Länge l.', 'Am Schluss steht die Festigkeitsklasse, z. B. 8.8, oder Stahlsorte und Klasse, z. B. A2-70.'],
+    fehler: (p) => [{ ask: 1, v: p.d, msg: 'Das ist d. Nach dem «×» steht die Länge l.' }],
+    tipps: () => ['Aufbau: Benennung, dann Norm-Nenndaten-Festigkeitsklasse (oder Werkstoff), verbunden mit Bindestrichen.', 'M… ist das metrische Gewinde mit dem Nenn-Ø d, nach «×» kommt die Länge l.', 'Am Schluss steht die Festigkeitsklasse, z. B. 8.8, oder Stahlsorte und Klasse, z. B. A2-70.'],
     loesung: (p) => [
       `Benennung: ${SCHR[p.a as Schr].ben}. Norm: ${SCHR[p.a as Schr].norm} (${SCHR[p.a as Schr].was}).`,
       `Nenndaten: M${p.d} → d = ${p.d} mm, Länge l = ${p.l} mm.`,
       `${p.fk}: ${p.fk.startsWith('A') ? 'A = austenitischer Stahl, ' + p.fk.slice(0, 2) + ' = Stahlsorte, ' + p.fk.slice(3) + ' → R_m = ' + p.fk.slice(3) + ' · 10 N/mm²' : 'Festigkeitsklasse'}.`,
-      'Im Normen-Auszug steht dieselbe Angabe ohne Leerzeichen: ' + `${SCHR[p.a as Schr].norm}-M${p.d}×${p.l}-${p.fk}.`,
+      'Das Tabellenbuch schreibt dieselbe Angabe mit Leerzeichen und x: ' + `${SCHR[p.a as Schr].norm} – M${p.d} x ${p.l} – ${p.fk}. In der Schule gilt die Form des Normen-Auszugs.`,
     ],
   }),
 
@@ -72,14 +72,48 @@ export const AUFGABEN: Task[] = [
       const S = SCHR[p.a as Schr];
       const falschNorm = p.a === 'sk4014' ? 'ISO 4017' : p.a === 'sk4017' ? 'ISO 4014' : 'DIN 7984';
       const whyNorm = p.a === 'zyl' ? 'DIN 7984 ist die Zylinderschraube mit niedrigem Kopf (TB S. 218).' : `${falschNorm} ist die Sechskantschraube ${falschNorm === 'ISO 4014' ? 'mit Schaft' : 'mit Gewinde bis zum Kopf'}.`;
-      return [wahl('Bezeichnung', p.o[0], bez(S.ben, S.norm, `M${p.d} x ${p.l}`, p.fk), [
-        [bez(S.ben, falschNorm, `M${p.d} x ${p.l}`, p.fk), whyNorm],
-        [bez(S.ben, S.norm, `${p.l} x M${p.d}`, p.fk), 'Reihenfolge: zuerst das Gewinde M…, dann die Länge.'],
-        [bez(S.ben, S.norm, `M${p.l} x ${p.d}`, p.fk), 'Nach M steht der Gewinde-Nenn-Ø, nicht die Länge.'],
+      return [wahl('Bezeichnung', p.o[0], bez(S.ben, S.norm, `M${p.d}×${p.l}`, p.fk), [
+        [bez(S.ben, falschNorm, `M${p.d}×${p.l}`, p.fk), whyNorm],
+        [bez(S.ben, S.norm, `${p.l}×M${p.d}`, p.fk), 'Reihenfolge: zuerst das Gewinde M…, dann die Länge.'],
+        [bez(S.ben, S.norm, `M${p.l}×${p.d}`, p.fk), 'Nach M steht der Gewinde-Nenn-Ø, nicht die Länge.'],
       ])];
     },
-    tipps: () => ['Zuerst die Norm zur Schraubenart suchen (TB «Schrauben – Übersicht»).', 'Nenndaten: M d x l.', 'Zum Schluss Festigkeitsklasse oder Werkstoff.'],
-    loesung: (p) => [`${bez(SCHR[p.a as Schr].ben, SCHR[p.a as Schr].norm, `M${p.d} x ${p.l}`, p.fk)}`, `${SCHR[p.a as Schr].norm} = ${SCHR[p.a as Schr].was}.`],
+    tipps: () => ['Zuerst die Norm zur Schraubenart suchen (TB «Schrauben – Übersicht»).', 'Nenndaten: M d×l (NA: ohne Leerzeichen, mit ×).', 'Zum Schluss Festigkeitsklasse oder Werkstoff.'],
+    loesung: (p) => [`${bez(SCHR[p.a as Schr].ben, SCHR[p.a as Schr].norm, `M${p.d}×${p.l}`, p.fk)}`, `${SCHR[p.a as Schr].norm} = ${SCHR[p.a as Schr].was}.`],
+  }),
+
+  task({
+    id: 'nb27', karte: 'lesen', stufe: 1, familie: 'fehler', title: 'Schreibweise nach Normen-Auszug', src: 'NA S. 250 ff. (Bezeichnung ungekürzt und abgekürzt), TopDesign Kap. 9',
+    gen: () => {
+      const t = pick([
+        { ben: 'Sechskantschraube', kurz: '6kt-Schr', norm: 'ISO 4017', d: pick([8, 10, 12]), l: pick([30, 40, 60, 80]), k: '8.8', mutter: false },
+        { ben: 'Zylinderschraube', kurz: 'Zyl-Schr', norm: 'ISO 4762', d: pick([5, 6, 8]), l: pick([12, 16, 20, 25]), k: '8.8', mutter: false },
+        { ben: 'Sechskantmutter', kurz: '6kt-Mu', norm: 'ISO 4032', d: pick([8, 10, 12]), l: 0, k: '8', mutter: true },
+      ]);
+      return { ...t, o: o() };
+    },
+    text: (p) => `Du schreibst ${p.mutter ? 'eine Sechskantmutter M' + p.d + ', Festigkeitsklasse ' + p.k : 'eine ' + p.ben + ' M' + p.d + ', Länge ' + p.l + ' mm, Festigkeitsklasse ' + p.k} in die Stückliste. Welche Schreibweise entspricht dem Normen-Auszug?`,
+    asks: (p) => {
+      const n = p.mutter ? `M${p.d}` : `M${p.d}×${p.l}`;
+      const nTB = p.mutter ? `M${p.d}` : `M${p.d} x ${p.l}`;
+      return [
+        wahl('a) Bezeichnung ungekürzt', p.o[0], `${p.ben} ${p.norm}-${n}-${p.k}`, [
+          [`${p.ben} ${p.norm} – ${nTB} – ${p.k}`, 'So schreibt das Tabellenbuch (Leerzeichen, x). Der Normen-Auszug schreibt ohne Leerzeichen und mit ×.'],
+          [p.mutter ? `${p.ben} ${p.norm}-${p.k}-M${p.d}` : `${p.ben} ${p.norm}-${p.k}-M${p.d}×${p.l}`, 'Die Festigkeitsklasse steht am Schluss.'],
+          [p.mutter ? `${p.ben} ${p.norm}/M${p.d}/${p.k}` : `${p.ben} ${p.norm}-M${p.d}-${p.l}-${p.k}`, p.mutter ? 'Die Teile sind mit Bindestrichen verbunden, nicht mit Schrägstrichen.' : 'Zwischen Gewinde und Länge steht ×, kein Bindestrich.'],
+        ]),
+        wahl('b) Bezeichnung abgekürzt (Kurzform)', p.o[1], `${p.kurz} ${p.norm}-${n}-${p.k}`, [
+          [`${p.kurz} ${p.norm}`, 'Die Kurzform kürzt nur die Benennung. Nenndaten und Klasse bleiben.'],
+          [`${p.norm}-${n}`, 'Die Festigkeitsklasse fehlt.'],
+          [`${p.kurz}-${n}-${p.k}`, 'Die Normnummer darf nie fehlen.'],
+        ]),
+      ];
+    },
+    tipps: () => ['Normen-Auszug: Norm-Nenndaten-Klasse ohne Leerzeichen, Gewinde × Länge mit dem Malzeichen ×.', 'Abgekürzt wird nur die Benennung: Sechskantschraube → 6kt-Schr, Zylinderschraube → Zyl-Schr, Sechskantmutter → 6kt-Mu.'],
+    loesung: (p) => {
+      const n = p.mutter ? `M${p.d}` : `M${p.d}×${p.l}`;
+      return [`a) <b>${p.ben} ${p.norm}-${n}-${p.k}</b>`, `b) <b>${p.kurz} ${p.norm}-${n}-${p.k}</b>`, 'Das Tabellenbuch schreibt mit Leerzeichen und x. In der Schule (TopDesign, Normen-Auszug) gilt die Form ohne Leerzeichen.'];
+    },
   }),
 
   task({
@@ -107,7 +141,7 @@ export const AUFGABEN: Task[] = [
       const D = p.d as Gew, lm = p.t1 + p.t2 + SCHEIBE_N[D].h + MUTTER_M[D] + 3 * STEIGUNG[D];
       return [
         `${eq(`l_min = ${p.t1} + ${p.t2} + ${z(SCHEIBE_N[D].h)} + ${z(MUTTER_M[D])} + 3 · ${z(STEIGUNG[D])} = ${T(fmt(lm, 2) + ' mm')}`)}`,
-        `Nächste Nennlänge nach oben: <b>l = ${naechsteL(lm)} mm</b> → Sechskantschraube ISO 4017 – M${p.d} x ${naechsteL(lm)} – 8.8.`,
+        `Nächste Nennlänge nach oben: <b>l = ${naechsteL(lm)} mm</b> → Sechskantschraube ISO 4017-M${p.d}×${naechsteL(lm)}-8.8.`,
       ];
     },
   }),
@@ -214,20 +248,20 @@ export const AUFGABEN: Task[] = [
     ],
     fehler: (p) => (Number(p.k.split('.')[1]) === MUTTER_ZU[p.k] ? [] : [{ ask: 0, v: Number(p.k.split('.')[1]), msg: 'Die Mutter bekommt die erste Zahl der Schraube, nicht die zweite.' }]),
     tipps: () => ['Die Mutterklasse entspricht der ersten Zahl der Schraube.', '8.8 → 8, 10.9 → 10.', 'Nennprüfspannung = Kennzahl · 100 N/mm².'],
-    loesung: (p) => [`Schraube ${p.k} → Mutter <b>${MUTTER_ZU[p.k]}</b>, z. B. Sechskantmutter ISO 4032 – M12 – ${MUTTER_ZU[p.k]}.`, `Nennprüfspannung ${MUTTER_ZU[p.k]} · 100 = ${MUTTER_ZU[p.k] * 100} N/mm².`, 'Eine Mutter höherer Klasse darf man immer nehmen. 04 = niedrige Mutter (0,45 · d ≤ m < 0,8 · d), Prüfspannung 400 N/mm².'],
+    loesung: (p) => [`Schraube ${p.k} → Mutter <b>${MUTTER_ZU[p.k]}</b>, z. B. Sechskantmutter ISO 4032-M12-${MUTTER_ZU[p.k]}.`, `Nennprüfspannung ${MUTTER_ZU[p.k]} · 100 = ${MUTTER_ZU[p.k] * 100} N/mm².`, 'Eine Mutter höherer Klasse darf man immer nehmen. 04 = niedrige Mutter (0,45 · d ≤ m < 0,8 · d), Prüfspannung 400 N/mm².'],
   }),
 
   task({
     id: 'nb11', karte: 'festigkeit', stufe: 3, familie: 'fehler', title: 'Fehler finden: Verschraubung 10.9', src: 'TB S. 240, 245',
     gen: () => ({ o: o() }),
     draw: () => senkungZyl({ scheibe: true, titel: 'Zylinderschraube 10.9 mit Scheibe' }),
-    text: () => 'Lena bestellt für eine hoch belastete Verbindung: <b>Zylinderschraube ISO 4762 – M10 x 40 – 10.9</b>, <b>Scheibe ISO 7092 – 10 – 200 HV</b> und für die Durchsteckvariante <b>Sechskantmutter ISO 4032 – M10 – 8</b>. Was stimmt nicht?',
+    text: () => 'Lena bestellt für eine hoch belastete Verbindung: <b>Zylinderschraube ISO 4762-M10×40-10.9</b>, <b>Scheibe ISO 7092-10-200 HV</b> und für die Durchsteckvariante <b>Sechskantmutter ISO 4032-M10-8</b>. Was stimmt nicht?',
     asks: (p) => [
       wahl('a) Scheibe', p.o[0], 'Härteklasse zu tief, 300 HV nötig', [['Nenngrösse muss 10,5 heissen', 'Die Nenngrösse ist der Gewinde-Nenn-Ø: 10.'], ['kleine Reihe passt nicht zu Zylinderkopf', 'Die kleine Reihe ISO 7092 ist gerade für Zylinderschrauben.'], ['alles richtig bestellt', '200 HV reicht nur bis 8.8 (TB S. 245/246).']]),
       wahl('b) Mutter', p.o[1], 'Klasse zu tief, Klasse 10 nötig', [['Klasse zu hoch, Klasse 6 reicht', 'Zu schwach: Die Mutter würde vor der Schraube versagen.'], ['Gewinde M10 passt nicht', 'M10 passt zur Schraube M10.'], ['alles richtig bestellt', 'Zu 10.9 gehört eine Mutter der Klasse 10.']]),
     ],
     tipps: () => ['Scheiben: 200 HV bis 8.8, 300 HV bis 10.9.', 'Mutter: erste Zahl der Schraube.', 'Die schwächste Stelle bestimmt die Verbindung.'],
-    loesung: () => ['a) Scheibe ISO 7092 – 10 – 300 HV (300 HV für Schrauben bis 10.9).', 'b) Sechskantmutter ISO 4032 – M10 – 10.'],
+    loesung: () => ['a) Scheibe ISO 7092-10-300 HV (300 HV für Schrauben bis 10.9).', 'b) Sechskantmutter ISO 4032-M10-10.'],
   }),
 
   // ================================================================ Kopfformen und Antriebe
@@ -355,10 +389,10 @@ export const AUFGABEN: Task[] = [
     asks: (p) => {
       const t = p.art === 'kreuz' ? SENK_15065[p.d as Gew]! : SENK_74F[p.d as Gew]!;
       return [
-        wahl('a) Welche Senkung?', p.o[0], p.art === 'kreuz' ? 'Senkung ISO 15065 – ' + p.d : 'Senkung DIN 74 – F' + p.d, [
-          [p.art === 'kreuz' ? 'Senkung DIN 74 – F' + p.d : 'Senkung ISO 15065 – ' + p.d, p.art === 'kreuz' ? 'DIN 74 Form F gilt für Innensechskant ISO 10642.' : 'ISO 15065 gilt für Kreuzschlitz, Schlitz und Innensechsrund.'],
-          ['Senkung DIN 74 – A' + p.d, 'Form A ist für Holzschrauben.'],
-          ['Senkung DIN 74 – E' + p.d, 'Form E ist für Senkschrauben im Stahlbau (75° bzw. 60°).'],
+        wahl('a) Welche Senkung?', p.o[0], p.art === 'kreuz' ? 'Senkung ISO 15065-' + p.d : 'Senkung DIN 74-F' + p.d, [
+          [p.art === 'kreuz' ? 'Senkung DIN 74-F' + p.d : 'Senkung ISO 15065-' + p.d, p.art === 'kreuz' ? 'DIN 74 Form F gilt für Innensechskant ISO 10642.' : 'ISO 15065 gilt für Kreuzschlitz, Schlitz und Innensechsrund.'],
+          ['Senkung DIN 74-A' + p.d, 'Form A ist für Holzschrauben.'],
+          ['Senkung DIN 74-E' + p.d, 'Form E ist für Senkschrauben im Stahlbau (75° bzw. 60°).'],
         ]),
         { k: 'b) Durchgangsloch d₁', unit: 'mm', v: t.d1, exakt: true, d: 1 },
         { k: 'c) Senk-Ø d₂' + (p.art === 'kreuz' ? ' (min.)' : ''), unit: 'mm', v: t.d2, d: 1 },
@@ -371,7 +405,7 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Kreuzschlitz, Schlitz, Innensechsrund → ISO 15065. Innensechskant ISO 10642 → DIN 74 Form F.', 'Senkwinkel 90°.', 'd₁ = Durchgangsloch mittel H13.'],
     loesung: (p) => {
       const t = p.art === 'kreuz' ? SENK_15065[p.d as Gew]! : SENK_74F[p.d as Gew]!;
-      return [p.art === 'kreuz' ? `Senkung ISO 15065 – ${p.d}: d₁ = ${z(t.d1)} mm H13, d₂ min. = ${z(t.d2)} mm, 90°.` : `Senkung DIN 74 – F${p.d}: d₁ = ${z(t.d1)} mm H13, d₂ = ${z(t.d2)} mm H13, 90°.`, p.art === 'innen' ? 'Der NA gibt d₂ mit zwei Stellen an (z. B. 13,71 statt 13,7). Beides gilt.' : 'In der Zeichnung darf man vereinfacht «ISO 15065 – ' + p.d + '» an die Senkung schreiben (NA Fig. 259/6).'];
+      return [p.art === 'kreuz' ? `Senkung ISO 15065-${p.d}: d₁ = ${z(t.d1)} mm H13, d₂ min. = ${z(t.d2)} mm, 90°.` : `Senkung DIN 74-F${p.d}: d₁ = ${z(t.d1)} mm H13, d₂ = ${z(t.d2)} mm H13, 90°.`, p.art === 'innen' ? 'Der NA gibt d₂ mit zwei Stellen an (z. B. 13,71 statt 13,7). Beides gilt.' : 'In der Zeichnung darf man vereinfacht «ISO 15065-' + p.d + '» an die Senkung schreiben (NA Fig. 259/6).'];
     },
   }),
 
@@ -380,7 +414,7 @@ export const AUFGABEN: Task[] = [
     id: 'nb20', karte: 'mutter', stufe: 1, familie: 'bild', title: 'Mutterbezeichnung lesen', src: 'TB S. 239–240, NA S. 256',
     gen: () => ({ d: pick([6, 8, 10, 12, 16, 20] as Gew[]), k: pick([5, 6, 8, 10]), o: o() }),
     draw: (p) => mutter({ m: 'm = ?', s: 's = ?' }),
-    text: (p) => `Stückliste: <b>Sechskantmutter ISO 4032 – M${p.d} – ${p.k}</b>.`,
+    text: (p) => `Stückliste: <b>Sechskantmutter ISO 4032-M${p.d}-${p.k}</b>.`,
     asks: (p) => [
       { k: 'a) Mutterhöhe m (max.)', unit: 'mm', v: MUTTER_M[p.d as Gew], exakt: true, d: 1 },
       { k: 'b) Schlüsselweite s', unit: 'mm', v: SK[p.d as Gew].s, exakt: true },
@@ -400,7 +434,7 @@ export const AUFGABEN: Task[] = [
     id: 'nb21', karte: 'mutter', stufe: 2, familie: 'fehler', title: 'Fehler finden: Scheibe bestellt', src: 'TB S. 245–246, NA S. 257',
     gen: () => ({ d: pick([6, 8, 10, 12, 16, 20] as Gew[]), o: o() }),
     draw: (p) => scheibe({ d1: 'd₁', d2: 'd₂', h: 'h', titel: 'Flache Scheibe ISO 7089' }),
-    text: (p) => `Für eine Sechskantschraube M${p.d} (8.8) bestellt Timo: <b>Scheibe ISO 7089 – ${z(SCHEIBE_N[p.d as Gew].d1)} – 200 HV</b>. Er hat den Lochdurchmesser der Scheibe hingeschrieben.`,
+    text: (p) => `Für eine Sechskantschraube M${p.d} (8.8) bestellt Timo: <b>Scheibe ISO 7089-${z(SCHEIBE_N[p.d as Gew].d1)} -200 HV</b>. Er hat den Lochdurchmesser der Scheibe hingeschrieben.`,
     asks: (p) => [
       wahl('a) Was ist falsch?', p.o[0], 'Nenngrösse = Gewinde-Nenn-Ø', [['Härteklasse muss 300 HV sein', '200 HV reicht bis 8.8 (TB S. 246).'], ['Norm muss ISO 7092 sein', 'ISO 7092 ist die kleine Reihe für Zylinderschrauben. Für Sechskant passt ISO 7089.'], ['nichts, die Angabe stimmt', `Die Nenngrösse ist ${p.d}, nicht der Loch-Ø ${z(SCHEIBE_N[p.d as Gew].d1)}.`]]),
       { k: 'b) richtige Nenngrösse', unit: '', v: p.d, exakt: true },
@@ -409,7 +443,7 @@ export const AUFGABEN: Task[] = [
     ],
     fehler: (p) => [{ ask: 1, v: SCHEIBE_N[p.d as Gew].d1, msg: 'Das ist der Loch-Ø d₁. Die Nenngrösse ist der Gewinde-Nenn-Ø.' }, { ask: 2, v: SCHEIBE_K[p.d as Gew].d2, msg: 'Das ist d₂ der kleinen Reihe ISO 7092.' }],
     tipps: () => ['TB: Nenngrösse = Gewinde-Nenn-Ø.', 'ISO 7089 = normale Reihe (für Sechskant), ISO 7092 = kleine Reihe (für Zylinderköpfe).', 'd₂ und h aus NA Tab. 257/1.'],
-    loesung: (p) => [`Richtig: <b>Scheibe ISO 7089 – ${p.d} – 200 HV</b>.`, `d₁ = ${z(SCHEIBE_N[p.d as Gew].d1)} mm, d₂ = ${z(SCHEIBE_N[p.d as Gew].d2)} mm, h = ${z(SCHEIBE_N[p.d as Gew].h)} mm.`, 'Der NA schreibt «Scheibe ISO 7089-12-200 HV», das TB «Scheibe ISO 7090 – 8 – 300 HV – A2».'],
+    loesung: (p) => [`Richtig: <b>Scheibe ISO 7089-${p.d}-200 HV</b>.`, `d₁ = ${z(SCHEIBE_N[p.d as Gew].d1)} mm, d₂ = ${z(SCHEIBE_N[p.d as Gew].d2)} mm, h = ${z(SCHEIBE_N[p.d as Gew].h)} mm.`, 'Der NA schreibt «Scheibe ISO 7089-12-200 HV», das TB «Scheibe ISO 7090-8-300 HV – A2».'],
   }),
 
   task({
@@ -439,9 +473,9 @@ export const AUFGABEN: Task[] = [
       ...(p.r as Stift[]).map((a, i) => wahl('ABCD'[i], p.f[i], STIFT_NAME[a], (['zylinder', 'kegel', 'spann', 'splint', 'kerb'] as Stift[]).filter((x) => x !== a).slice(0, 3).map((x) => [STIFT_NAME[x], {
         zylinder: 'Zylinderstift: glatt und zylindrisch (ISO 2338).', kegel: 'Kegelstift: wird dicker, Kegel 1 : 50 (ISO 2339).', spann: 'Spannstift: geschlitzte Hülse, federt (ISO 8752).', splint: 'Splint: gebogener Draht mit Öse (ISO 1234).', kerb: 'Kerbstift: drei Kerben am Umfang (z. B. ISO 8744).',
       }[x]] as [string, string]))),
-      wahl('Bezeichnung lesen: «Zylinderstift ISO 2338 – 6 m6 x 30 – St». «m6» ist …', p.o[0], 'die Toleranzklasse von d', [['die Festigkeitsklasse', 'Stifte haben keine Festigkeitsklasse, sondern Werkstoff St, A1 …'], ['die Steigung des Gewindes', 'Stifte haben kein Gewinde.'], ['die Härte in HRC', 'Die Härte steht nicht in der Bezeichnung.']]),
+      wahl('Bezeichnung lesen: «Zylinderstift ISO 2338-6m6×30-St». «m6» ist …', p.o[0], 'die Toleranzklasse von d', [['die Festigkeitsklasse', 'Stifte haben keine Festigkeitsklasse, sondern Werkstoff St, A1 …'], ['die Steigung des Gewindes', 'Stifte haben kein Gewinde.'], ['die Härte in HRC', 'Die Härte steht nicht in der Bezeichnung.']]),
     ],
-    tipps: () => ['Kegelstift: ein Ende dicker.', 'Spannstift: Schlitz, Stirnansicht wie ein C.', 'TB S. 248: Benennung – Norm – Form – d x l – Werkstoff.'],
+    tipps: () => ['Kegelstift: ein Ende dicker.', 'Spannstift: Schlitz, Stirnansicht wie ein C.', 'Aufbau (NA): Benennung Norm-Form-d×l-Werkstoff, z. B. Kegelstift ISO 2339-A-6×30-St.'],
     loesung: (p) => [(p.r as Stift[]).map((a, i) => `${'ABCD'[i]} ${STIFT_NAME[a]}`).join(', ') + '.', 'm6 = Toleranzklasse des Durchmessers (lieferbar m6 oder h8). St = Stahl.'],
   }),
 
@@ -454,7 +488,7 @@ export const AUFGABEN: Task[] = [
       return { d, l, o: o() };
     },
     draw: (p) => kegelstift({ d: `d = ${p.d}`, D: 'D = ?', l: `l = ${p.l}` }),
-    text: (p) => `<b>Kegelstift ISO 2339 – A – ${p.d} x ${p.l} – St</b>. Der Nenn-Ø d gilt am dünnen Ende. Der Kegel ist 1 : 50. Wie gross ist der Durchmesser D am dicken Ende?`,
+    text: (p) => `<b>Kegelstift ISO 2339-A-${p.d}×${p.l}-St</b>. Der Nenn-Ø d gilt am dünnen Ende. Der Kegel ist 1 : 50. Wie gross ist der Durchmesser D am dicken Ende?`,
     asks: (p) => [
       { k: 'D', unit: 'mm', v: p.d + p.l / 50, d: 2, tol: 0.002 },
       wahl('Form «A» heisst …', p.o[0], 'geschliffen, Ra = 0,8 µm', [['gedreht, Ra = 3,2 µm', 'Das ist Form B.'], ['gehärtet, 550 HV', 'A ist die Ausführung der Oberfläche.'], ['austenitisch, rostfrei', 'Rostfrei wäre der Werkstoff A1 am Schluss.']]),
@@ -468,7 +502,7 @@ export const AUFGABEN: Task[] = [
     id: 'nb25', karte: 'stifte', stufe: 2, familie: 'kette', title: 'Spannstift: Bohrung und Scherkraft', src: 'TB S. 249, NA Tab. 273/1',
     gen: () => ({ d: pick([3, 4, 5, 6, 8, 10, 12]), l: pick([20, 24, 30, 40]), n: pick([2, 3, 4]), o: o() }),
     draw: (p) => spannstift({ d: `d₁ = ${p.d}`, l: `l = ${p.l}`, s: 's = ?' }),
-    text: (p) => `<b>Spannstift ISO 8752 – ${p.d} x ${p.l} – St</b> (schwere Ausführung) verbindet Nabe und Welle (zweischnittig). Bestimme a) den Bohrungs-Ø, b) die Wanddicke s, c) die Mindest-Abscherkraft F (NA) und d) die zulässige Kraft bei Sicherheit ${p.n}.`,
+    text: (p) => `<b>Spannstift ISO 8752-${p.d}×${p.l}-St</b> (schwere Ausführung) verbindet Nabe und Welle (zweischnittig). Bestimme a) den Bohrungs-Ø, b) die Wanddicke s, c) die Mindest-Abscherkraft F (NA) und d) die zulässige Kraft bei Sicherheit ${p.n}.`,
     asks: (p) => [
       { k: 'a) Bohrung', unit: 'mm', v: p.d, exakt: true },
       { k: 'b) s', unit: 'mm', v: SPANN[p.d].s, exakt: true, d: 1 },

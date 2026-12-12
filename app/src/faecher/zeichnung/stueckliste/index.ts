@@ -8,7 +8,7 @@ export const stueckliste: Kapitel = {
   kurz: 'Stückliste, Normbezeichnungen, Festigkeitsklassen, Werkstoffe, Teilzeichnung lesen, Montage',
   formeln: [
     { name: 'Stückliste', f: 'Pos. · Stk. · Benennung (Einzahl) · Norm-Kurzbezeichnung · Bemerkung', g: 'Pos. 1 unten über dem Schriftfeld, nach oben steigend' },
-    { name: 'Schraube', f: 'Norm – Gewinde × Länge – Festigkeitsklasse', g: 'z. B. ISO 4762 – M8 × 20 – 8.8; Länge ab Kopfauflage' },
+    { name: 'Schraube', f: 'Norm – Gewinde × Länge – Festigkeitsklasse', g: 'z. B. ISO 4762-M8×20-8.8; Länge ab Kopfauflage' },
     { name: 'Festigkeitsklasse a.b', f: 'Rm = a · 100 N/mm² · Re = a · b · 10 N/mm²', g: '8.8: Rm 800, Re 640' },
     { name: 'Werkstoffe', f: 'C-Kennzahl : 100 · niedriglegiert Cr, Mn, Ni, Si : 4 · X = hochlegiert (Zahlen = %)', g: 'S235: Re ≥ 235 N/mm²' },
     { name: 'Spiel', f: 'Höchstspiel = ES − ei · Mindestspiel = EI − es', g: 'auch für Einstich und Haltestück' },

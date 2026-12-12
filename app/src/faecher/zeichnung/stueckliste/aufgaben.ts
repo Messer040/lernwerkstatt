@@ -14,7 +14,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sl1', karte: 'regeln', stufe: 1, familie: 'bild', title: 'Regeln für Gruppenzeichnung und Stückliste', src: 'alt k12a',
     gen: () => ({ o: o8() }),
-    draw: () => stueckliste([['3', '2', 'Zylinderstift', 'ISO 2338 – 6 m6 × 25', 'Bohrung H7'], ['2', '4', 'Zylinderschraube', 'ISO 4762 – M8 × 20 – 8.8', '–'], ['1', '1', 'Grundplatte', 'LF3 – 001', 'S235JR']]),
+    draw: () => stueckliste([['3', '2', 'Zylinderstift', 'ISO 2338-6m6×25', 'Bohrung H7'], ['2', '4', 'Zylinderschraube', 'ISO 4762-M8×20-8.8', '–'], ['1', '1', 'Grundplatte', 'LF3 – 001', 'S235JR']]),
     text: () => 'Eine Gruppenzeichnung zeigt eine Baugruppe zusammengebaut. Die Stückliste nennt alle Teile.',
     asks: (p) => [
       wahl('a) Reihenfolge der Positionen über dem Schriftfeld', p.o[0], 'Pos. 1 unten, nach oben steigend', [['Pos. 1 oben, nach unten steigend', 'Die Stückliste steht auf dem Schriftfeld und wächst nach oben.'], ['alphabetisch nach Benennung', 'Die Reihenfolge folgt den Positionsnummern.']]),
@@ -31,7 +31,7 @@ export const AUFGABEN: Task[] = [
     id: 'sl2', karte: 'norm', stufe: 1, familie: 'bild', title: 'Schraubenbezeichnung lesen', src: 'alt k12b',
     gen: () => ({ d: pick([6, 8, 10, 12]), l: pick([16, 20, 25, 30, 35, 40]), k: pick(KLASSEN), o: o8() }),
     draw: (p) => zylinderschraube({ d: `M${p.d}`, l: 'l = ?' }),
-    text: (p) => `Lies die Bezeichnung: <b>Zylinderschraube ISO 4762 – M${p.d} × ${p.l} – ${kl(p.k)}</b>`,
+    text: (p) => `Lies die Bezeichnung: <b>Zylinderschraube ISO 4762-M${p.d}×${p.l}-${kl(p.k)}</b>`,
     asks: (p) => [
       wahl(`a) Was bedeutet ${p.l}?`, p.o[0], 'Länge ab Kopfauflage', [['Gesamtlänge mit Kopf', 'Bei Schrauben mit Kopf (nicht versenkt) misst man ab der Kopfauflage.'], ['nutzbare Gewindelänge', 'Die Gewindelänge steht nicht in der Bezeichnung.']]),
       wahl(`b) Was bedeutet ${kl(p.k)}?`, p.o[1], 'Festigkeitsklasse', [['Toleranzklasse', 'Gewindetoleranz stünde als 6g o. ä.'], ['Steigung in mm', 'Die Regelsteigung steht nicht in der Bezeichnung.']]),
@@ -46,7 +46,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sl3', karte: 'norm', stufe: 2, familie: 'begruenden', title: 'Stift und Sicherungsring lesen', src: 'alt k12b',
     gen: () => ({ o: o8() }),
-    text: () => 'Zylinderstift ISO 2338 – 6 m6 × 16 und Sicherungsring DIN 471 – 40 × 1,75.',
+    text: () => 'Zylinderstift ISO 2338-6m6×16 und Sicherungsring DIN 471-40×1,75.',
     asks: (p) => [
       wahl('a) Was bedeutet m6 beim Stift?', p.o[0], 'ISO-Toleranz des Durchmessers', [['Werkstoff des Stifts', 'Der Werkstoff stünde nach der Länge (z. B. St, A2).'], ['Länge in mm', 'Die Länge ist 16.']]),
       wahl('b) Wofür steht 40 beim Sicherungsring?', p.o[1], 'Wellendurchmesser 40 mm', [['Bohrungsdurchmesser 40 mm', 'DIN 471 ist für Wellen, DIN 472 für Bohrungen.'], ['Ringbreite 40 mm', 'Die Dicke ist 1,75 mm.']]),
@@ -196,8 +196,8 @@ export const AUFGABEN: Task[] = [
       wahl('a) Fehler 1', p.o[0], 'Benennung in der Mehrzahl', [['Positionsnummer zu hoch', 'Die Nummer kann stimmen.'], ['Menge fehlt', 'Die Menge 4 steht da.']]),
       wahl('b) Fehler 2', p.o[1], 'Norm und Festigkeitsklasse fehlen', [['Länge ist zu kurz', 'Die Länge können wir nicht prüfen.'], ['kein weiterer Fehler', 'Ohne Norm weiss niemand, welche Kopfform gemeint ist.']]),
     ],
-    tipps: () => ['Benennung immer in der Einzahl.', 'Ein Normteil braucht die Normnummer.', 'Vollständig: ISO 4762 – M8 × 20 – 8.8.'],
-    loesung: () => ['Richtig: 5 | 4 | Zylinderschraube | ISO 4762 – M8 × 20 – 8.8 | –'],
+    tipps: () => ['Benennung immer in der Einzahl.', 'Ein Normteil braucht die Normnummer.', 'Vollständig: ISO 4762-M8×20-8.8.'],
+    loesung: () => ['Richtig: 5 | 4 | Zylinderschraube | ISO 4762-M8×20-8.8 | –'],
   }),
 
   task({
@@ -205,12 +205,12 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ o: o8() }),
     text: () => 'Bilde die vollständige Normbezeichnung aus der Beschreibung.',
     asks: (p) => [
-      wahl('a) Innensechskant, M10, 35 mm lang, 8.8', p.o[0], 'ISO 4762 – M10 × 35 – 8.8', [['ISO 4014 – M10 × 35 – 8.8', 'ISO 4014 ist die Sechskantschraube mit Schaft.'], ['DIN 935 – M10 × 35 – 8.8', 'DIN 935 ist die Kronenmutter.']]),
-      wahl('b) Zylinderstift gehärtet, ⌀8, 30 lang, Form A', p.o[1], 'ISO 8734 – 8 × 30 – A', [['ISO 2338 – 8 × 30 – A', 'ISO 2338 ist der ungehärtete Zylinderstift.'], ['ISO 1234 – 8 × 30 – A', 'ISO 1234 ist der Splint.']]),
-      wahl('c) Scheibe mit Fase für M16, 200 HV', p.o[2], 'ISO 7090 – 16 – 200 HV', [['ISO 7091 – 16 – 200 HV', 'ISO 7091 ist die Scheibe ohne Fase, Produktklasse C.'], ['DIN 471 – 16 – 200 HV', 'DIN 471 ist ein Sicherungsring.']]),
+      wahl('a) Innensechskant, M10, 35 mm lang, 8.8', p.o[0], 'ISO 4762-M10×35-8.8', [['ISO 4014-M10×35-8.8', 'ISO 4014 ist die Sechskantschraube mit Schaft.'], ['DIN 935-M10×35-8.8', 'DIN 935 ist die Kronenmutter.']]),
+      wahl('b) Zylinderstift gehärtet, ⌀8, 30 lang, Form A', p.o[1], 'ISO 8734-8×30-A', [['ISO 2338-8×30-A', 'ISO 2338 ist der ungehärtete Zylinderstift.'], ['ISO 1234-8×30-A', 'ISO 1234 ist der Splint.']]),
+      wahl('c) Scheibe mit Fase für M16, 200 HV', p.o[2], 'ISO 7090-16-200 HV', [['ISO 7091-16-200 HV', 'ISO 7091 ist die Scheibe ohne Fase, Produktklasse C.'], ['DIN 471-16-200 HV', 'DIN 471 ist ein Sicherungsring.']]),
     ],
     tipps: () => ['Innensechskant = ISO 4762.', 'Gehärteter Zylinderstift = ISO 8734.', 'Scheibe mit Fase = ISO 7090.'],
-    loesung: () => ['a) ISO 4762 – M10 × 35 – 8.8. b) ISO 8734 – 8 × 30 – A. c) ISO 7090 – 16 – 200 HV.'],
+    loesung: () => ['a) ISO 4762-M10×35-8.8. b) ISO 8734-8×30-A. c) ISO 7090-16-200 HV.'],
   }),
 
   task({

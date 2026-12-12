@@ -334,7 +334,7 @@ export const AUFGABEN: Task[] = [
     tipps: (p) => ['Tabellenbuch: Gusstoleranzen, Zeile Nennmass, Spalte DCTG.', `Nennmass ≈ ${p.F} + 2 · ${p.RMA} = ${p.F + 2 * p.RMA} mm.`, 'R = F + 2 · RMA + T/2'],
     loesung: (p) => {
       const T = gussToleranz(p.F + 2 * p.RMA, p.g), R = rohgussmass(p.F, p.RMA, T);
-      return [eq('R = F + 2 · RMA + T/2'), `a) Nennmass ${p.F + 2 * p.RMA} mm, DCTG ${p.g}: ${eq(`T = ${fmt(T, 1)} mm`)}`, `b) ${eq(`R = ${p.F} mm + 2 · ${p.RMA} mm + ${fmt(T, 1)} mm : 2 = ${fmt(R, 1)} mm`)}`, 'Zeichnungsangabe im Tabellenbuch: «ISO 8062-3 – DCTG 12 – RMA 6 (RMAG H)».'];
+      return [eq('R = F + 2 · RMA + T/2'), `a) Nennmass ${p.F + 2 * p.RMA} mm, DCTG ${p.g}: ${eq(`T = ${fmt(T, 1)} mm`)}`, `b) ${eq(`R = ${p.F} mm + 2 · ${p.RMA} mm + ${fmt(T, 1)} mm : 2 = ${fmt(R, 1)} mm`)}`, 'Zeichnungsangabe im Tabellenbuch: «ISO 8062-3-DCTG 12-RMA 6 (RMAG H)».'];
     },
   }),
 

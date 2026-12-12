@@ -172,3 +172,4 @@
 - Beide Schreibweisen: NA «ISO 13444-A p0,8» und TB «DIN 82-RGE 0,8»; NA Formen A/B/R, TB zusätzlich C.
 - Zeichenbausteine für alle Kapitel in `app/src/core/draw/werkstueck.ts`: `kantenSymbol` (Felder a₁–a₃, Klammer, Kreis), `sammelangabe`, `zentrierAngabe` (muss/darf/darf nicht), `zentrierSchnitt` (Form A/B/R), `freistichDetail`/`freistichVereinfacht` (Form E/F), `butzenAngabe`, `neigungSymbol`, `hinweis`.
 - Buchtest `tests/werkstueckelemente-buch.test.ts`. Abweichung im NA: 1 : 7,142857 gibt gerechnet 7° 58' 11" (Buch 7° 58' 16").
+- 12.12.: Normbezeichnungen nach Normen-Auszug und TopDesign («Sechskantschraube ISO 4017-M12×80-8.8», Kurzform «6kt-Schr»), auch Sicherungsring, RWDR, O-Ring. Neue Aufgabe nb27. TB-Form nur als Hinweis.

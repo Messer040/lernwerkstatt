@@ -270,7 +270,7 @@ export const AUFGABEN: Task[] = [
       wahl(`c) Form ${p.f} heisst …`, p.o[0], ZB_FORM[p.f], [...(['A', 'B', 'R'] as const).filter((x) => x !== p.f).map((x) => [ZB_FORM[x], `Das ist Form ${x}.`] as [string, string]), ['mit Gewinde im Grund', 'Mit Gewinde: DIN 332-2, Form D und DS.']]),
     ],
     fehler: (p) => [{ ask: 0, v: p.z.d2, msg: 'Das ist d₂. Zuerst steht d₁ (Führungs-Ø), nach dem Schrägstrich d₂.' }, { ask: 1, v: p.z.d1, msg: 'Das ist d₁. Nach dem Schrägstrich steht d₂.' }],
-    tipps: () => ['Aufbau: ISO 6411 – Form – d₁ / d₂.', 'd₁ = Führungsdurchmesser (kleine Bohrung), d₂ = äusserer Senkloch-Ø.', 'Form A ohne Schutzsenkung, B mit Schutzsenkung, R mit Radiusform.'],
+    tipps: () => ['Aufbau (NA): ISO 6411-Form d₁/d₂, z. B. ISO 6411-A4/8.', 'd₁ = Führungsdurchmesser (kleine Bohrung), d₂ = äusserer Senkloch-Ø.', 'Form A ohne Schutzsenkung, B mit Schutzsenkung, R mit Radiusform.'],
     loesung: (p) => [`${zbBez(p.f, p.z)}: Form ${p.f} (${ZB_FORM[p.f]}), d₁ = ${mm(p.z.d1)}, d₂ = ${mm(p.z.d2)}.`, 'NA Tab. 224/1, TB S. 92.'],
   }),
 
@@ -432,7 +432,7 @@ export const AUFGABEN: Task[] = [
       ]),
     ],
     fehler: (p) => [{ ask: 0, v: p.x.t1, msg: 'Das ist t₁. Zuerst steht der Radius r, nach dem × die Tiefe t₁.' }, { ask: 1, v: p.x.r, msg: 'Das ist r. Nach dem × steht t₁.' }],
-    tipps: () => ['Aufbau: DIN 509 – Form – r × t₁.', 'Form E: Zylinderfläche wird weiterbearbeitet (z. B. geschliffen). Form F: auch die Planfläche.', 'Die Masse gelten für Wellen und Bohrungen.'],
+    tipps: () => ['Aufbau (NA): DIN 509-Form r × t₁, z. B. DIN 509-E 0,8 × 0,3.', 'Form E: Zylinderfläche wird weiterbearbeitet (z. B. geschliffen). Form F: auch die Planfläche.', 'Die Masse gelten für Wellen und Bohrungen.'],
     loesung: (p) => [`${fsBez(p.f, p.x)}: Form ${p.f}, r = ${mm(p.x.r)}, t₁ = ${mm(p.x.t1)}.`, p.f === 'E' ? 'Form E: Zylinderfläche wird weiterbearbeitet.' : 'Form F: Plan- und Zylinderfläche werden weiterbearbeitet.'],
   }),
 
@@ -569,7 +569,7 @@ export const AUFGABEN: Task[] = [
       wahl('b) Was ist p?', p.o[0], 'der Abstand von Riefe zu Riefe', [['die Tiefe einer einzelnen Riefe', 'Die Tiefe steht nicht in der Bezeichnung.'], ['die Breite b des Rändels', 'Die Breite b wird bemasst.'], ['die Grösse der Fase am Rand', 'Die Fase heisst c.']]),
       wahl('c) Welcher Durchmesser wird auf der Zeichnung angegeben?', p.o[1], 'Aussen-Ø d₁ des fertigen Rändels', [['Ausgangs-Ø d vor dem Rändeln', 'd ist kleiner und wird nur gerechnet (für das Drehen).'], ['Kern-Ø im Grund der Riefen', 'Der Kern-Ø wird nicht angegeben.'], ['Mittlerer Ø zwischen d und d₁', 'Angegeben wird d₁.']]),
     ],
-    tipps: () => ['Aufbau: Rändel ISO 13444 – Typ – p Teilung.', 'Typ A: achsparallele Riefen, Typ B: gekreuzte Riefen (30°).', 'Auf der Zeichnung steht der Aussen-Ø d₁ des fertigen Rändels.'],
+    tipps: () => ['Aufbau (NA): Rändel ISO 13444-Typ p Teilung, z. B. ISO 13444-A p0,8.', 'Typ A: achsparallele Riefen, Typ B: gekreuzte Riefen (30°).', 'Auf der Zeichnung steht der Aussen-Ø d₁ des fertigen Rändels.'],
     loesung: (p) => [`Typ ${p.t} (${p.t === 'A' ? 'achsparallele Riefen' : 'gekreuzte Riefen'}), Teilung p = ${mm(p.p)}.`, 'Bemasst wird d₁ (fertig). Der Ausgangs-Ø d ist kleiner (NA S. 223).'],
   }),
 

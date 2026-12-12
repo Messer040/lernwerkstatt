@@ -138,7 +138,7 @@ export const AUFGABEN: Task[] = [
     ],
     fehler: (p) => [{ ask: 1, v: p.r.d3, msg: 'd3 ist der Innendurchmesser des Rings (entspannt). Die Nut ist d2 in der Spalte «Nut».' }],
     tipps: () => ['Zeile mit dem Nennmass d1 suchen.', 'Spalten «Ring»: s, d3, d4, b. Spalten «Nut»: d2, m, n.', 'Die Toleranzklasse für d2 steht unter der Tabelle.'],
-    loesung: (p) => [`Zeile d1 = ${p.r.d1}: s = <b>${kz(p.r.s)} mm</b>, d2 = <b>${kz(p.r.d2)} mm</b>, m = <b>${kz(p.r.m)} mm</b> (H13), n = <b>${kz(p.r.n)} mm</b> min.`, `d2 = ${kz(p.r.d2)} ${tolD2('welle', p.r.d1)}. Bezeichnung: Sicherungsring DIN 471 – ${p.r.d1} x ${kz(p.r.s)}.`],
+    loesung: (p) => [`Zeile d1 = ${p.r.d1}: s = <b>${kz(p.r.s)} mm</b>, d2 = <b>${kz(p.r.d2)} mm</b>, m = <b>${kz(p.r.m)} mm</b> (H13), n = <b>${kz(p.r.n)} mm</b> min.`, `d2 = ${kz(p.r.d2)} ${tolD2('welle', p.r.d1)}. Bezeichnung: Sicherungsring DIN 471-${p.r.d1}×${kz(p.r.s)}.`],
     loesungsbild: (p) => ringTabelle('welle', p.r.d1, true),
   }),
 
@@ -156,7 +156,7 @@ export const AUFGABEN: Task[] = [
     ],
     fehler: (p) => [{ ask: 1, v: p.r.d3, msg: 'd3 ist der Aussendurchmesser des Rings (entspannt). Die Nut ist d2.' }],
     tipps: () => ['Tabelle DIN 472 = für Bohrungen.', 'Bei der Bohrung liegt die Nut aussen: d2 > d1.', 'Bohrungen: Toleranzklasse mit grossem Buchstaben.'],
-    loesung: (p) => [`DIN 472, d1 = ${p.r.d1}: s = <b>${kz(p.r.s)} mm</b>, d2 = <b>${kz(p.r.d2)} mm</b> ${tolD2('bohrung', p.r.d1)}, m = <b>${kz(p.r.m)} mm</b>.`, `Bezeichnung: Sicherungsring DIN 472 – ${p.r.d1} x ${kz(p.r.s)}.`],
+    loesung: (p) => [`DIN 472, d1 = ${p.r.d1}: s = <b>${kz(p.r.s)} mm</b>, d2 = <b>${kz(p.r.d2)} mm</b> ${tolD2('bohrung', p.r.d1)}, m = <b>${kz(p.r.m)} mm</b>.`, `Bezeichnung: Sicherungsring DIN 472-${p.r.d1}×${kz(p.r.s)}.`],
     loesungsbild: (p) => ringTabelle('bohrung', p.r.d1, true),
   }),
 
@@ -173,7 +173,7 @@ export const AUFGABEN: Task[] = [
         [`Sicherungsring DIN ${din} – ${kz(p.r.d2)} x ${kz(p.r.s)}`, 'Vorne steht das Nennmass d1, nicht der Nutdurchmesser d2.'],
       ])];
     },
-    tipps: () => ['DIN 471 = Wellen, DIN 472 = Bohrungen.', 'Muster im Buch: Sicherungsring DIN 471 – 40 x 1,75.', 'd1 × s, beides in mm.'],
+    tipps: () => ['DIN 471 = Wellen, DIN 472 = Bohrungen.', 'Muster im Buch: Sicherungsring DIN 471-40×1,75.', 'd1 × s, beides in mm.'],
     loesung: (p) => [`<b>Sicherungsring DIN ${p.art === 'welle' ? 471 : 472} – ${p.r.d1} x ${kz(p.r.s)}</b>: d1 = ${p.r.d1} mm, s = ${kz(p.r.s)} mm.`],
   }),
 
@@ -181,7 +181,7 @@ export const AUFGABEN: Task[] = [
     id: 'nt11', karte: 'ringe', stufe: 2, familie: 'rechnen', title: 'Nutlage für den Sicherungsring', src: 'Buch S. 126, 287',
     gen: () => ({ r: pick(DIN471.filter((x) => x.d1 >= 15 && x.d1 <= 60)), B: pick([12, 14, 15, 16, 18, 20]), o: o() }),
     draw: (p) => wellenNut({ a: 'a = ?', B: `B = ${p.B}`, d1: `⌀${p.r.d1}`, d2: 'd2' }),
-    text: (p) => `Ein Wälzlager mit Breite B = ${p.B} mm liegt an der Wellenschulter an. Ein Sicherungsring DIN 471 – ${p.r.d1} x ${kz(p.r.s)} hält es axial. Das Buch sagt: a = Wälzlagerbreite + Sicherungsringbreite. Die Bezugsfläche ist die Schulter.`,
+    text: (p) => `Ein Wälzlager mit Breite B = ${p.B} mm liegt an der Wellenschulter an. Ein Sicherungsring DIN 471-${p.r.d1}×${kz(p.r.s)} hält es axial. Das Buch sagt: a = Wälzlagerbreite + Sicherungsringbreite. Die Bezugsfläche ist die Schulter.`,
     asks: (p) => [
       { k: 'a) Mass a', unit: 'mm', v: p.B + p.r.s, d: 2 },
       { k: 'b) Nutdurchmesser d2', unit: 'mm', v: p.r.d2, d: 1 },
@@ -201,13 +201,13 @@ export const AUFGABEN: Task[] = [
     asks: (p) => [
       { k: 'a) Breite b', unit: 'mm', v: p.r.b, d: 0 },
       { k: 'b) d3', unit: 'mm', v: p.r.d3, d: 1 },
-      wahl('c) Bezeichnung', p.o[0], `RWDR DIN 3760 – A${p.r.d1} x ${p.d2} x ${p.r.b} – NBR`, [
-        [`RWDR DIN 3760 – A${p.d2} x ${p.r.d1} x ${p.r.b} – NBR`, 'Zuerst kommt d1 (Welle), dann d2 (aussen).'],
-        [`RWDR DIN 3760 – A${p.r.d1} x ${p.r.b} x ${p.d2} – NBR`, 'Reihenfolge: d1 x d2 x b.'],
+      wahl('c) Bezeichnung', p.o[0], `RWDR DIN 3760-A ${p.r.d1}×${p.d2}×${p.r.b}-NBR`, [
+        [`RWDR DIN 3760-A ${p.d2}×${p.r.d1}×${p.r.b}-NBR`, 'Zuerst kommt d1 (Welle), dann d2 (aussen).'],
+        [`RWDR DIN 3760-A ${p.r.d1}×${p.r.b}×${p.d2}-NBR`, 'Reihenfolge: d1×d2×b.'],
       ]),
     ],
-    tipps: () => ['Zeile d1 suchen, d2 muss dort vorkommen.', 'b und d3 gelten für die ganze Zeile.', 'Muster: RWDR DIN 3760 – A25 x 40 x 7 – NBR.'],
-    loesung: (p) => [`d1 = ${p.r.d1}: b = <b>${p.r.b} mm</b>, d3 = <b>${kz(p.r.d3)} mm</b>.`, `<b>RWDR DIN 3760 – A${p.r.d1} x ${p.d2} x ${p.r.b} – NBR</b>: Form A, d1 = ${p.r.d1} mm, d2 = ${p.d2} mm, b = ${p.r.b} mm, Nitril-Butadien-Kautschuk.`],
+    tipps: () => ['Zeile d1 suchen, d2 muss dort vorkommen.', 'b und d3 gelten für die ganze Zeile.', 'Muster: RWDR DIN 3760-A 25×40×7-NBR.'],
+    loesung: (p) => [`d1 = ${p.r.d1}: b = <b>${p.r.b} mm</b>, d3 = <b>${kz(p.r.d3)} mm</b>.`, `<b>RWDR DIN 3760-A ${p.r.d1}×${p.d2}×${p.r.b}-NBR</b>: Form A, d1 = ${p.r.d1} mm, d2 = ${p.d2} mm, b = ${p.r.b} mm, Nitril-Butadien-Kautschuk.`],
     loesungsbild: (p) => rwdrTabelle(p.r.d1, true),
   }),
 
@@ -215,7 +215,7 @@ export const AUFGABEN: Task[] = [
     id: 'nt13', karte: 'dichtungen', stufe: 2, familie: 'rechnen', title: 'Einbaumasse für den Wellendichtring', src: 'Buch S. 288',
     gen: () => { const r = pick(DIN3760); return { r, d2: pick(r.d2), o: o() }; },
     draw: (p) => rwdrEinbau({ d1: `⌀${p.r.d1}`, d2: `⌀${p.d2}`, tiefe: 'Tiefe ?' }),
-    text: (p) => `Der Ring RWDR DIN 3760 – A${p.r.d1} x ${p.d2} x ${p.r.b} – NBR kommt in die Gehäusebohrung. Das Buch gibt die Einbaumasse: Bohrungstiefe b + 0,3 (min), zylindrische Länge 0,85 · b (min).`,
+    text: (p) => `Der Ring RWDR DIN 3760-A ${p.r.d1}×${p.d2}×${p.r.b}-NBR kommt in die Gehäusebohrung. Das Buch gibt die Einbaumasse: Bohrungstiefe b + 0,3 (min), zylindrische Länge 0,85 · b (min).`,
     asks: (p) => [
       { k: 'a) Bohrungstiefe min', unit: 'mm', v: p.r.b + 0.3, d: 1 },
       { k: 'b) Zylindrische Länge min', unit: 'mm', v: 0.85 * p.r.b, d: 2 },
@@ -231,7 +231,7 @@ export const AUFGABEN: Task[] = [
     id: 'nt14', karte: 'dichtungen', stufe: 1, familie: 'bild', title: 'O-Ring-Bezeichnung lesen', src: 'Buch S. 288',
     gen: () => ({ r: pick(ISO3601), o: o() }),
     draw: (p) => oringTabelle(p.r.d2, p.r.g),
-    text: (p) => `In der Stückliste steht: <b>O-Ring ISO 3601-1 ${p.r.g}B – ${kz(p.r.d1)} × ${kz(p.r.d2)}-N</b>.`,
+    text: (p) => `In der Stückliste steht: <b>O-Ring ISO 3601-1-${p.r.g}B-${kz(p.r.d1)}×${kz(p.r.d2)}-N</b>.`,
     asks: (p) => [
       { k: 'a) Innendurchmesser d1', unit: 'mm', v: p.r.d1, d: 2 },
       { k: 'b) Schnurstärke d2', unit: 'mm', v: p.r.d2, d: 2 },
@@ -240,7 +240,7 @@ export const AUFGABEN: Task[] = [
       wahl('e) «N» am Ende ist …', p.o[2], 'das Sortenmerkmal: allgemein', [['das Sortenmerkmal: speziell', 'Speziell wäre «S».'], ['der Werkstoff: Naturkautschuk', 'N ist das Sortenmerkmal «allgemeine Anwendungen».']]),
     ],
     fehler: (p) => [{ ask: 0, v: p.r.d1 + 2 * p.r.d2, msg: 'Das wäre der Aussendurchmesser. d1 ist der Innendurchmesser.' }],
-    tipps: () => ['Muster im Buch: O-Ring ISO 3601-1 121B – 26,64 × 2,62-N.', 'Zahl = Grösse, Buchstabe danach = Toleranzklasse.', 'd1 × d2 = Innendurchmesser × Schnurstärke, am Ende das Sortenmerkmal.'],
+    tipps: () => ['Muster im Buch: O-Ring ISO 3601-1-121B-26,64×2,62-N.', 'Zahl = Grösse, Buchstabe danach = Toleranzklasse.', 'd1 × d2 = Innendurchmesser × Schnurstärke, am Ende das Sortenmerkmal.'],
     loesung: (p) => [`Grösse ${p.r.g}, Toleranzklasse B, d1 = <b>${kz(p.r.d1)} mm</b> innen, d2 = <b>${kz(p.r.d2)} mm</b> Schnurstärke, Sortenmerkmal N (allgemein).`],
   }),
 

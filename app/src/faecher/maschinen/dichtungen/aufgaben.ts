@@ -107,9 +107,9 @@ const ELFE: Elf[] = ['filz', 'membrane', 'flach', 'klemm', 'x', 'balg', 'nutring
 
 // ---------- Normbezeichnungen ----------
 const kz = (x: number) => String(x).replace('.', ',');
-const orBez = (r: ORing) => `O-Ring ISO 3601-1 ${r.g}B – ${kz(r.d1)} × ${kz(r.d2)}-N`;
-const orTausch = (r: ORing) => `O-Ring ISO 3601-1 ${r.g}B – ${kz(r.d2)} × ${kz(r.d1)}-N`;
-const rw = (a: number, b: number, c: number) => `RWDR DIN 3760 – A${a} x ${b} x ${c} – NBR`;
+const orBez = (r: ORing) => `O-Ring ISO 3601-1-${r.g}B-${kz(r.d1)}×${kz(r.d2)}-N`;
+const orTausch = (r: ORing) => `O-Ring ISO 3601-1-${r.g}B-${kz(r.d2)}×${kz(r.d1)}-N`;
+const rw = (a: number, b: number, c: number) => `RWDR DIN 3760-A ${a}×${b}×${c}-NBR`;
 const R30 = DIN3760.find((x) => x.d1 === 30)!;
 /** O-Ringe mit Achsdurchmesser d, für die die Tabelle genau einen passenden Ring hat (1 bis 4 % gedehnt). */
 const PASST = ISO3601.flatMap((r, i) => {
@@ -549,7 +549,7 @@ const LISTE: Task[] = [
         W('c) Dichtung 3', p.o[2], 'Labyrinthdichtung', [['Gleitringdichtung', 'Dort würden sich zwei Ringe berühren. Hier ist überall ein Spalt.'], ['Dichtungslamellen', 'Lamellen sind einzelne dünne Blechringe. Hier greifen feste Stege an Deckel und Wellenring ineinander.']]),
       ];
     },
-    tipps: () => ['Dichtung 1 hat eine Feder und eine Lippe. Muster: RWDR DIN 3760 – A d1 x d2 x b – NBR.', 'Dichtung 2 ist ein runder Ring in einer Nut. Er soll leicht gedehnt sitzen.', 'Bei Dichtung 3 greifen zwei Teile ineinander, ohne sich zu berühren.'],
+    tipps: () => ['Dichtung 1 hat eine Feder und eine Lippe. Muster: RWDR DIN 3760-A d1×d2×b-NBR.', 'Dichtung 2 ist ein runder Ring in einer Nut. Er soll leicht gedehnt sitzen.', 'Bei Dichtung 3 greifen zwei Teile ineinander, ohne sich zu berühren.'],
     loesung: (p) => [`1: <b>${rw(30, p.D, R30.b)}</b> (Form A, Welle 30, aussen ${p.D}, Breite ${R30.b}).`, `2: <b>${orBez(ISO3601.find((x) => x.g === '332')!)}</b>. Er wird von 59,69 auf 62 mm gedehnt, das sind knapp 4 %.`, '3: <b>Labyrinthdichtung</b>. Sie arbeitet ohne Berührung und hält rechts den Schmutz ab.'],
   }),
   task({
@@ -567,9 +567,9 @@ const LISTE: Task[] = [
         ['Die Kugeln schieben sie zur Seite', 'Die Kugeln verriegeln nur die zwei Hälften.'],
       ]),
       { kind: 'choice', k: `c) Normteil ${p.t + 1}`, opts: B.KUPPLUNG_TEILE, a: p.t, why: B.KUPPLUNG_TEILE.map((t, i) => (i === p.t ? undefined : `${t} ist Nummer ${i + 1}.`)) },
-      W('d) Normbezeichnung des O-Rings', p.o[2], orBez(p.r), [[orTausch(p.r), 'Zuerst der Innendurchmesser, dann die Schnurstärke.'], [`O-Ring ISO 3601-1 B${p.r.g} – ${kz(p.r.d1)}-N × ${kz(p.r.d2)}`, 'Muster: Grösse, Toleranzklasse B, Strich, d1 × d2, Sortenmerkmal N.']]),
+      W('d) Normbezeichnung des O-Rings', p.o[2], orBez(p.r), [[orTausch(p.r), 'Zuerst der Innendurchmesser, dann die Schnurstärke.'], [`O-Ring ISO 3601-1-B${p.r.g}-${kz(p.r.d1)}-N×${kz(p.r.d2)}`, 'Muster: Grösse, Toleranzklasse B, Strich, d1 × d2, Sortenmerkmal N.']]),
     ],
-    tipps: () => ['Hat es Luft zwischen Kegel und Gehäuse oder liegt er an?', 'Getrennt: Die Feder schliesst. Gekuppelt: Die Zapfen stossen gegeneinander.', 'Muster im Tabellenbuch: O-Ring ISO 3601-1 121B – 26,64 × 2,62-N.'],
+    tipps: () => ['Hat es Luft zwischen Kegel und Gehäuse oder liegt er an?', 'Getrennt: Die Feder schliesst. Gekuppelt: Die Zapfen stossen gegeneinander.', 'Muster im Tabellenbuch: O-Ring ISO 3601-1-121B-26,64×2,62-N.'],
     loesung: (p) => [p.zu ? 'a) Gekuppelt: Die Zapfen schieben beide Kegel zurück. Das Öl fliesst aussen um die Kegel herum (Lösungsbild).' : 'a) Getrennt: Die Federn drücken beide Kegel auf ihre Sitze. Es läuft kein Öl aus. Im Lösungsbild ist die Kupplung verbunden, und das Öl fliesst.', 'b) Beim Zusammenstecken stossen die Zapfen aneinander und öffnen beide Ventile gleichzeitig.', 'c) 1 Druckfeder, 2 Kugel (verriegelt, gehalten von der Schiebehülse), 3 O-Ring. Im Buchbild gibt es weitere Dichtungen, zum Beispiel an beiden Ventilkegeln. Dazu kommt ein Drahtring als Anschlag der Hülse.', `d) <b>${orBez(p.r)}</b>.`],
     loesungsbild: () => B.schnell(true, { nummern: true, fluss: true }),
   }),
