@@ -102,10 +102,10 @@ describe('Logik: Fachkunde S. 557–558', () => {
 });
 
 describe('Logik: Aufgaben', () => {
-  it('Fach Steuerungstechnik mit Pneumatik (P52) und geplantem Grafcet', () => {
+  it('Fach Steuerungstechnik mit Pneumatik (P52) und Grafcet (P53)', () => {
     const f = findeFach('steuerung')!;
     expect(f.kapitel.some((k) => k.id === 'pneumatik')).toBe(true);
-    expect(f.geplant?.some((g) => /Grafcet/.test(g))).toBe(true);
+    expect(f.kapitel.some((k) => k.id === 'grafcet')).toBe(true);
   });
   it('Gleichung aus der Tabelle: genau eine Option passt (1000 Läufe)', () => {
     const t = task('lo21');

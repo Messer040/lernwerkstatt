@@ -3,5 +3,6 @@
 import type { Wissen } from '../../core/types';
 import { WISSEN as W_LOGIK } from './logik/extra';
 import { WISSEN as W_PNEU } from './pneumatik/extra';
+import { WISSEN as W_GRAF } from './grafcet/extra';
 
-export const WISSEN: Wissen[] = [...W_LOGIK, ...W_PNEU];
+export const WISSEN: Wissen[] = [...W_LOGIK, ...W_PNEU, ...W_GRAF];

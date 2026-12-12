@@ -4,6 +4,9 @@
 import type { Begriff } from '../../core/types';
 import * as L from './logik/bilder';
 import * as P from './pneumatik/bilder';
+import * as G from './grafcet/bilder';
+import { E, UND } from './logik/logik';
+import { ALT, PAR, S, T, bx, grafcetAus, k, setze } from './grafcet/grafcet';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -94,5 +97,45 @@ export const BEGRIFFE_STEUERUNG: Record<string, Begriff[]> = {
       'Bistabil, speichert wie ein Flipflop. Signal an 14 und 12 gleichzeitig: Signalüberschneidung.'),
     q('Was zeigt das Manometer einer Pneumatikanlage meistens an?', 'Überdruck p_e',
       'p_e = p_abs − p_amb. Mit p_e rechnet man die Kolbenkraft F = p_e · A · η.', { merk: '1 bar = 10 N/cm².' }),
+  ],
+  grafcet: [
+    q('Wie heisst die grafische Entwurfssprache für Ablaufsteuerungen mit Schritten und Übergangsbedingungen (DIN EN 60848)?', 'GRAFCET',
+      'Beschreibt den Ablauf geräteneutral. Ersetzt Funktionsplan und Weg-Schritt-Diagramm.', { bild: () => G.teileBild() }),
+    q('Wie heisst der Schritt mit doppeltem Rahmen, der beim Start aktiv ist?', 'Anfangsschritt',
+      'Auch Initialschritt. Er kennzeichnet die Ausgangsstellung (Grundstellung). TB: Nummer 1, FK: Nummer 0.'),
+    q('Wie heisst der Querstrich zwischen zwei Schritten mit der Übergangsbedingung?', 'Transition',
+      'Links in Klammern der Name, rechts die Bedingung als Text oder Boole’scher Ausdruck.', { merk: 'Schritt und Transition wechseln sich immer ab.' }),
+    q('Wie heisst der Teil des Grafcets mit Schritten und Transitionen?', 'Strukturteil',
+      'Der Wirkungsteil enthält die Aktionen in den Rechtecken rechts.'),
+    q('Wie heisst der Teil des Grafcets mit den Aktionen?', 'Wirkungsteil',
+      'Aktionen stehen in Rechtecken rechts vom Schritt. Mehrere Aktionen in beliebiger Reihenfolge, ohne zeitliche Folge.'),
+    q('Wie heisst die Variable X3, die 1 ist, solange Schritt 3 aktiv ist?', 'Schrittvariable',
+      'X3 = 1 (TRUE) wenn aktiv, sonst 0. Abfrage z. B. 5s/X3: 5 s nach Aktivierung von Schritt 3.'),
+    q('Wann ist eine Transition freigegeben?', 'wenn alle Schritte davor aktiv sind',
+      'Sie schaltet erst, wenn sie freigegeben ist UND ihre Bedingung erfüllt ist.', { falle: 'Eine Meldung bei nicht freigegebener Transition bewirkt nichts.' }),
+    q('Welches Zeichen steht im Tabellenbuch (DIN EN 60848) in einer Transitionsbedingung für UND?', '*',
+      'ODER: +, NICHT: Überstrich. Fachkunde: Malpunkt · für UND. Boole: ∧ und ∨.'),
+    q('Was bedeutet die unterstrichene «1» an einer Transition?', 'immer erfüllt',
+      'Die Transition schaltet sofort, der Schritt davor wird nur durchlaufen. Typisch zurück zum Anfangsschritt.'),
+    q('Wie heisst eine Aktion, die nur so lange wirkt, wie ihr Schritt aktiv ist?', 'kontinuierlich wirkende Aktion',
+      'Variable = 1, solange der Schritt aktiv ist, danach 0. Rechteck ohne Zusatzzeichen.', { bild: () => G.aktionBild('8', k('–MM1', 'Zyl. ausf.')) }),
+    q('Wie heisst eine Aktion «–MB1:=1» mit Pfeil nach oben?', 'gespeichert bei Aktivierung',
+      'Der Wert bleibt über den Schritt hinaus, bis eine andere Aktion ihn überschreibt (–MB1:=0).', { bild: () => G.aktionBild('2', setze('–MB1', 1)) }),
+    q('Welche Aktion hat ein Fähnchen und wird bei einem Signalwechsel gespeichert?', 'Aktion bei Ereignis',
+      'Seitwärts weisender Pfeil: Zuweisung erst, wenn sich das Signal im aktiven Schritt ändert (steigende Flanke).', { bild: () => G.aktionBild('10', { v: '–MM2', art: 'ereignis', wert: 1, sig: '–BG2' }) }),
+    q('Wie heisst die Aktion «4s/X11» mit Überstrich?', 'zeitbegrenzte Aktion',
+      'Die Aktion läuft höchstens 4 s. Ohne Überstrich (4s/X9) beginnt sie erst nach 4 s (Verzögerung).', { bild: () => G.aktionBild('11', { v: '–MB1', art: 'begr', t: 4 }) }),
+    q('Welche Verzweigung hat eine Doppellinie und lässt alle Zweige gleichzeitig laufen?', 'parallele Verzweigung',
+      'Ablaufspaltung. Die Zusammenführung wartet, bis alle Zweige fertig sind.', { bild: () => G.grafcetBild([S(1, [], true), T(bx(E('–SF1'))), PAR([S('2A', [setze('–MA1', 1)])], [S('2B', [setze('–QM2', 1)])]), T(bx(E('–BG2')))]) }),
+    q('Welche Verzweigung hat eine einfache Linie, und nur ein Zweig läuft?', 'alternative Verzweigung',
+      'Ablaufverzweigung. Jeder Zweig beginnt mit eigener Transition, die Bedingungen schliessen sich gegenseitig aus.', { bild: () => G.grafcetBild([S(2, [k('–MB1')], true), ALT([T(bx(UND(E('–BG2'), E('–BG8')))), S('3A', [k('–MB4')]), T(bx(E('–BG3')))], [T(bx(UND(E('–BG2'), E('–BG9')))), S('3B', [k('–MB3')]), T(bx(E('–BG4')))])]) }),
+    q('Wie heisst das Diagramm, das die Stellungen der Zylinder (1 aus, 0 ein) über den Schritten zeigt?', 'Weg-Schritt-Diagramm',
+      'Im Tabellenbuch «Funktionsdiagramm», wird durch Grafcet ersetzt (TB S. 435).', { bild: () => G.wegSchritt([['1+'], ['2+'], ['2-'], ['1-']]) }),
+    q('Wie schreibt man den Ablauf «–MM1 aus, –MM2 aus, –MM2 ein, –MM1 ein» kurz?', '–MM1+ –MM2+ –MM2– –MM1–',
+      '+ = ausfahren, – = einfahren. Gleichzeitige Bewegungen in Klammern.', { bild: () => G.grafcetBild(grafcetAus([['1+'], ['2+'], ['2-'], ['1-']]).bloecke) }),
+    q('Wie heisst die Störung, wenn an einem Impulsventil 14 und 12 gleichzeitig anstehen?', 'Signalüberschneidung',
+      'Das Ventil kann nicht umschalten. Abhilfe: Kaskade mit Umschaltventil, Zeitglied, Rollenhebel mit Leerrücklauf (FK S. 576).'),
+    q('Wie heisst eine Steuerung, deren Schritte zwangsläufig nacheinander ablaufen?', 'Ablaufsteuerung',
+      'Sequentielle Steuerung, Entwurf mit GRAFCET. Gegenteil: Verknüpfungssteuerung (Funktionstabelle, Logikplan).'),
   ],
 };

@@ -39,6 +39,7 @@ import * as FC from './werkstoff/fe-c/extra';
 import * as DR from './fertigung/drehen/extra';
 import * as LO from './steuerung/logik/extra';
 import * as PN from './steuerung/pneumatik/extra';
+import * as GC from './steuerung/grafcet/extra';
 import * as NM from './werkstoff/ne-metalle/extra';
 import * as WP from './werkstoff/pruefung/extra';
 import * as BO from './fertigung/bohren/extra';
@@ -110,4 +111,4 @@ export const WISSEN_BILDER: Record<string, () => SVGSVGElement> = {
   tafel: () => tafel(['facing', 'longitudinal', 'parting', 'internal']),
 };
 
-Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER, PD.BILDER, PW.BILDER, LA.BILDER, EL.BILDER, PY.BILDER, WF.BILDER, FL.BILDER, VO.BILDER, AG.BILDER, GR.BILDER, QM.BILDER, DG.BILDER, GM.BILDER, BZ.BILDER, FC.BILDER, SI.BILDER, DR.BILDER, FG.BILDER, NM.BILDER, LO.BILDER, PN.BILDER, BO.BILDER, WG.BILDER, FR.BILDER, KS.BILDER, UR.BILDER, WP.BILDER, UMF.BILDER, CNX.BILDER);
+Object.assign(WISSEN_BILDER, KU.BILDER, FE.BILDER, DA.BILDER, DI.BILDER, MW.BILDER, RK.BILDER, ML.BILDER, ZM.BILDER, PD.BILDER, PW.BILDER, LA.BILDER, EL.BILDER, PY.BILDER, WF.BILDER, FL.BILDER, VO.BILDER, AG.BILDER, GR.BILDER, QM.BILDER, DG.BILDER, GM.BILDER, BZ.BILDER, FC.BILDER, SI.BILDER, DR.BILDER, FG.BILDER, NM.BILDER, LO.BILDER, PN.BILDER, GC.BILDER, BO.BILDER, WG.BILDER, FR.BILDER, KS.BILDER, UR.BILDER, WP.BILDER, UMF.BILDER, CNX.BILDER);

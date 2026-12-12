@@ -129,6 +129,7 @@ import { cnc } from './fertigung/cnc';
 import { WISSEN as WISSEN_FERTIGUNG } from './fertigung/wissen';
 import { logik } from './steuerung/logik';
 import { pneumatik } from './steuerung/pneumatik';
+import { grafcet } from './steuerung/grafcet';
 import { WISSEN as WISSEN_STEUERUNG } from './steuerung/wissen';
 
 export const FAECHER: Fach[] = [
@@ -186,9 +187,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'steuerung',
     title: 'Steuerungstechnik',
-    kurz: 'Steuern und Regeln, Signalarten, Logik UND/ODER/NICHT, Funktionstabelle und -gleichung, Selbsthaltung, Regelkreis, Pneumatik: Zylinder, Wegeventile, Schaltplan, Kolbenkraft, Luftverbrauch',
-    kapitel: [logik, pneumatik],
-    geplant: ['Grafcet und Ablaufsteuerung'],
+    kurz: 'Steuern und Regeln, Signalarten, Logik UND/ODER/NICHT, Funktionstabelle und -gleichung, Selbsthaltung, Regelkreis, Pneumatik: Zylinder, Wegeventile, Schaltplan, Kolbenkraft, Luftverbrauch, Grafcet: Schritte, Transitionen, Aktionen, Verzweigungen, Weg-Schritt-Diagramm',
+    kapitel: [logik, pneumatik, grafcet],
     wissen: WISSEN_STEUERUNG,
   },
   {
