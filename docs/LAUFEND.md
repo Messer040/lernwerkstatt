@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| Fragen-Runde vorbereiten (PLAN Nr. 3) | LW Fragen-Runde vorbereiten | `docs/FRAGEN.md`, `docs/VERBESSERUNGEN.md` | 12.12. 16:55 | – | offene «Elias fragen» sichten, selbst klären was TB/NA beantworten, Rest in FRAGEN.md |
+| Fragen-Runde vorbereiten | LW Fragen-Runde vorbereiten | 12.12. 16:52 | 55 «Elias fragen»-Punkte gesichtet: 47 mit TB/NA/TopDesign/Klausuren geklärt, 5 später, 3 Fragen in `docs/FRAGEN.md`; neue Aufgaben A1–A7 in VERBESSERUNGEN |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |

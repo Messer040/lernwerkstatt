@@ -1,0 +1,53 @@
+# Fragen an Elias
+
+Stand: 12.12.2026. Es gab 55 offene «Elias fragen»-Punkte. 47 habe ich selbst geklärt, mit den Büchern oder deinen Klausuren. 5 kommen später dran. Übrig sind 3 Fragen. Sie stehen in keinem Buch.
+
+**So antwortest du:** Schreib einfach «F1: ja, F2: nein …». Kurz reicht.
+
+## Jetzt fragen (3 Fragen)
+
+### F1 Massstab im Schriftfeld?
+**Was ich nicht weiss:** Hat euer Zeichnungsvordruck in der Schule ein Feld «Massstab»?
+- **Warum ich frage:** Das Tabellenbuch sagt: Der Massstab gehört nicht ins Schriftfeld. Normen-Auszug und TopDesign sagen dazu nichts. Viele Firmenvordrucke haben aber ein Feld «Massstab».
+- **Was sich ändert:** Bei «ja» ändere ich Aufgabe zg13. Bei «nein» bleibt sie.
+- **Wichtig für:** Teilprüfung Zeichnungstechnik.
+
+### F2 Lösungen zum Rechenbuch?
+**Was ich nicht weiss:** Hast du Lösungen zum Rechenbuch Metall (Lösungsbuch oder Blätter vom Lehrer)?
+- **Warum ich frage:** Bei etwa 15 Buchaufgaben fehlt die Lösung. Das Tool rechnet dort mit Annahmen.
+- **Was sich ändert:** Bei «ja» schickst du Fotos oder das PDF. Dann prüfe ich die Annahmen.
+- **Bei «nein»:** Kein Problem. Ich sehe mir die Buchbilder selbst an (Aufgabe A3).
+
+### F3 Anlassfarben mit Temperaturen?
+**Was ich nicht weiss:** Habt ihr im Unterricht eine Tabelle mit Anlassfarben und Temperaturen bekommen (z. B. strohgelb ≈ 220 °C, blau ≈ 300 °C)?
+- **Warum ich frage:** Die Bücher nennen nur die Reihenfolge der Farben, keine Temperaturen.
+- **Was sich ändert:** Bei «ja» schickst du ein Foto. Dann baue ich Aufgaben dazu.
+
+## Später fragen (nicht jetzt)
+Das kommt erst im 4. Semester oder du weisst es noch nicht. Ich frage wieder, wenn es so weit ist.
+- Steuerungstechnik: Schulskript, Schreibweise (A = E1*E2 oder E1 ∧ E2), Grafcet-Anfangsschritt 0 oder 1, Relais-Klemmen.
+- Elektrische Sicherheit: Schweizer Begriffe (NIV, NIN, FI)?
+- Qualitätsmanagement: Kommt es an eine Prüfung?
+
+## Das habe ich selbst entschieden
+Regel (CLAUDE.md): Gerechnet wird nach dem **Tabellenbuch**. Bei Zeichnungsnormen geht der **Normen-Auszug** vor. Verlangt der **Lehrer** in einer Klausur etwas anderes, gilt der Lehrer.
+
+**Sag es mir nur, wenn der Lehrer etwas anderes verlangt:**
+
+| Thema | Entscheid | Grund |
+|---|---|---|
+| Normbezeichnung Schrauben | «ISO 4017-M10×60-8.8» | Normen-Auszug und TopDesign |
+| Bezugsbuchstaben | I, O, Q, X nicht verwenden | Normen-Auszug |
+| Linie zum Toleranzrahmen | «Hinweislinie» mit Hinweispfeil | Normen-Auszug |
+| Zeilenabstand Normschrift | b = h · √2 | Normen-Auszug |
+| Übermass Pressverband | positiv (Ü_g, Ü_k) | so in deiner Klausur |
+| Kegelwinkel | Sekunden abgeschnitten, ±2″ gilt | so in deiner Klausur |
+| Prismenführung | p = F : projizierte Fläche | so in deinem QN |
+| Schrauben F_V, M_A | Tabelle TB (VDI 2230) | Tabellenbuch |
+| Zugversuch | R und e (σ_z, ε als Hinweis) | Tabellenbuch |
+| Keilwinkel | β | Tabellenbuch |
+| Drehzahlstufe | nächstliegende oder kleinere | Tabellenbuch |
+| Anlassen, Vergüten | 100 … 300 °C, 400 … 650 °C | Tabellenbuch |
+| α legierter Stahl | 0,000 016 1 1/K | Tabellenbuch (passt zur Klausur) |
+
+Alle Einzelheiten stehen in `docs/VERBESSERUNGEN.md` bei den abgehakten Punkten («Fragen-Runde 12.12.»). Die Arbeit, die daraus folgt, steht dort als Aufgaben A1–A7.

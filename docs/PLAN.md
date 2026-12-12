@@ -10,7 +10,7 @@ Status: offen · in Arbeit (Datum Zeit, Chat «Titel») · erledigt (Datum, gepr
 Buchpakete P1–P56 sind alle erledigt (P53 Grafcet 12.12.). Reihenfolge für die nächsten Chats:
 1. ~~P53 Grafcet~~ erledigt 12.12. (geprüft).
 2. **Q3 Schlusskontrolle** (S), wenn kein anderer Chat testet: `cd app && npm test` komplett und `npm run bildcheck` mit Startwerten 1–16 in 4er-Gruppen auf `main`. Funde beheben (Ablauf wie Q1/Q2 in VERBESSERUNGEN).
-3. **Fragen-Runde vorbereiten** (S–M) – in Arbeit (12.12. 16:55, Chat «LW Fragen-Runde vorbereiten»): In `VERBESSERUNGEN.md` stehen rund 100 Punkte «Elias fragen» (viele: welche Schreibweise/welcher Wert gilt an der Prüfung, vermutete Druckfehler im gedruckten Buch prüfen). Gruppieren nach Buch und Thema in `docs/FRAGEN.md` (privat nicht nötig, keine Buchtexte), damit Elias sie gesammelt beantworten kann. Erst auf «Fragen-Runde» hin stellen.
+3. ~~**Fragen-Runde vorbereiten**~~ erledigt 12.12. (geprüft): `docs/FRAGEN.md` (3 Fragen), Folgeaufgaben A1–A7 oben in `VERBESSERUNGEN.md` (A1 Normbezeichnungen prüfungsnah). Alt: In `VERBESSERUNGEN.md` stehen rund 100 Punkte «Elias fragen» (viele: welche Schreibweise/welcher Wert gilt an der Prüfung, vermutete Druckfehler im gedruckten Buch prüfen). Gruppieren nach Buch und Thema in `docs/FRAGEN.md` (privat nicht nötig, keine Buchtexte), damit Elias sie gesammelt beantworten kann. Erst auf «Fragen-Runde» hin stellen.
 4. **Buchpakete P57–P60** (Machine World, Schulbuch Maschinentechnik): `docs/BUECHER.md`, Start mit «Lernwerkstatt: Buchpakete».
 5. Optik-Punkte aus Spur B und `VERBESSERUNGEN.md` (1–2 pro Runde).
 
