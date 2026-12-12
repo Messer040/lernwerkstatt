@@ -90,8 +90,8 @@ export function zahnradwelle(p: { M: number; d: number; l: number; a: number }, 
   txt(s, xZ + 20, y + R + 14, `d = ${p.d} mm`, { 'font-size': 17, fill: C.L });
   txt(s, xZ + 20, y + R + 34, 'Eingriffswinkel 20°', { 'font-size': 17, fill: C.L });
   kraft(s, xZ + 34, y - R - 44, xZ + 34, y - R + 2, o.Fn ?? 'F_n = ?', xZ + 44, y - R - 24, { 'font-size': 17 });
-  txt(s, xA - 6, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
-  txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600 });
+  txt(s, xA - 6, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
+  txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600, 'font-size': 17 });
   kraft(s, xA, y + 76, xA, y + 22, o.RA ?? 'F_A = ?', xA - 22, y + 66, { 'font-size': 17, 'text-anchor': 'end' });
   kraft(s, xB, y + 76, xB, y + 22, o.RB ?? 'F_B = ?', xB + 22, y + 66, { 'font-size': 17 });
   massH(s, xA, xZ, 286, `a = ${p.a}`, y + 90);
@@ -118,8 +118,8 @@ export function riemenscheibe(p: { M: number; d: number; l: number; c: number },
   txt(s, xP + 14, y - R - 10, 'Zugtrum', { 'font-size': 16 });
   txt(s, xP + 14, y + R + 58, 'Leertrum', { 'font-size': 16 });
   txt(s, xP + 16, y + 4, `d = ${p.d}`, { fill: C.L, 'font-size': 17 });
-  txt(s, xA - 6, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
-  txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600 });
+  txt(s, xA - 6, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
+  txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600, 'font-size': 17 });
   if (o.RA) kraft(s, xA, y + 22, xA, y + 76, o.RA, xA - 22, y + 66, { 'font-size': 17, 'text-anchor': 'end' });
   if (o.RB) kraft(s, xB, y + 76, xB, y + 22, o.RB, xB + 22, y + 66, { 'font-size': 17 });
   massH(s, xA, xB, 290, `l = ${p.l}`, y + 90);

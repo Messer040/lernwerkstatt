@@ -134,15 +134,29 @@ try {
     const jsFehler = [];
     page.on('pageerror', (e) => jsFehler.push(String(e)));
     page.setDefaultTimeout(WARTEN);
-    const kapitelListe = nurKapitel.length ? nurKapitel : [''];
+    // Ohne Filter Fach für Fach prüfen: Die ganze Galerie (fast 3000 Bilder) auf einer Seite
+    // braucht so viel Speicher, dass Chromium abstürzt («Page crashed»), wenn parallele Chats laufen.
+    let teile = nurKapitel.length ? nurKapitel.map((k) => ({ fach: nurFach, kap: k })) : [{ fach: nurFach, kap: '' }];
+    // Schrift zuerst laden: einpassen() schneidet auf den Inhalt zu. Läuft es, bevor Geist geladen ist,
+    // misst es Texte in der Ersatzschrift, der Ausschnitt (und damit die Schriftgrösse am Handy) wird
+    // leicht anders. Das gab je nach Seite und Reihenfolge widersprüchliche Funde um 9,0 px (Q2, 12.12.).
+    await page.goto(url);
+    await page.evaluate(async () => {
+      for (const w of ['400', '600', '700']) await document.fonts.load(`${w} 16px "Geist Variable"`);
+      await document.fonts.ready;
+    });
+    if (!gefiltert) {
+      const ids = await page.evaluate(async () => (await import('/src/faecher/index.ts')).FAECHER.map((f) => f.id));
+      teile = ids.map((fach) => ({ fach, kap: '' }));
+    }
     for (const seed of seeds) {
-      for (const kap of kapitelListe) {
-        const filter = `${nurFach ? `&fach=${encodeURIComponent(nurFach)}` : ''}${kap ? `&kapitel=${encodeURIComponent(kap)}` : ''}`;
+      for (const { fach, kap } of teile) {
+        const filter = `${fach ? `&fach=${encodeURIComponent(fach)}` : ''}${kap ? `&kapitel=${encodeURIComponent(kap)}` : ''}`;
         await page.goto(`${url}#/galerie?seed=${seed}${filter}`);
         await page.waitForSelector('section.galerie', { timeout: WARTEN });
         const leer = await page.evaluate(() => !document.querySelector('figure.galerie-bild svg'));
         if (leer) {
-          if (seed === seeds[0] && handy) console.log(`  Hinweis: keine Bilder für ${kap || nurFach} (Kapitel-ID richtig?)`);
+          if (seed === seeds[0] && handy) console.log(`  Hinweis: keine Bilder für ${kap || fach} (ID richtig?)`);
           continue;
         }
         // einpassen() läuft über die Lupe: warten, bis alle Bilder zugeschnitten sind

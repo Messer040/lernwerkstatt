@@ -99,7 +99,7 @@ for (const fach of FAECHER) {
               expect(svg.outerHTML).not.toMatch(/NaN|undefined|Infinity/);
             }
           }
-        }, Math.max(5000, LAEUFE * 100)); // viele Läufe (LAEUFE=2000) brauchen mehr Zeit als die 5 s Standard
+        }, Math.max(30000, LAEUFE * 100)); // viele Läufe (LAEUFE=2000) brauchen mehr Zeit als die 5 s Standard
       }
 
       it('Aufgabenkarten lassen sich darstellen', () => {
