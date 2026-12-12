@@ -25,7 +25,7 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 ## Heilige Bibliothek (Elias 04.12.)
 - Die Tabellenbuch-Auszüge in `unterlagen/bilder/2026-12-04-tabellenbuch/` (privates Repo, mit `INHALT.md` und `ausschnitte/`) sind die Unterlagen, mit denen Elias benotet und kontrolliert wird. Gilt auch für spätere Auszüge, die er so bezeichnet.
 - Für diese Themen gilt **Buchtreue**: Begriffe, Symbole, Darstellung und Bezeichnungen genau wie dort (Ausnahme zur Regel «Buchtreue ist unwichtig» oben). Vor jeder Aufgabe zu Schweissen, Gewinde, Schrauben, Zahnrädern, Wälzlagern, Sicherungsringen, Federn, Keilwellen, Dichtungen, Kleben/Falzen die passende Seite ansehen.
-- Kein Vorrang: Zurzeit stehen keine Prüfungen an (Elias 04.12.). Normal in die Reihenfolge der Verbesserungsliste einordnen.
+- **Nächste Prüfungen (Elias 12.12.): TP-Probelauf 09.04.2027, Teilprüfung 21./22.06.2027** (Zeichnungstechnik 1+2, Gestaltungstechnik, Konstruktionsmethodik; Stoff TopDesign und Machine World Kap. 1–4). Prüfungsnahe Punkte dafür haben Vorrang.
 
 ## Buchpakete (Elias 04.12.)
 - Auf «Lernwerkstatt: Buchpakete» oder «nächstes Buchpaket»: `docs/BUECHER.md` befolgen. Selbständig arbeiten, nicht nachfragen, nach jedem Paket das nächste nehmen.
