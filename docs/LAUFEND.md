@@ -9,7 +9,6 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| P49 Kunststoffe und Verbundwerkstoffe | LW 6 Agenten P30–P37 | `werkstoff/kunststoffe` | 12.12. 00:12 | – | siehe BUECHER.md |
 | P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | `werkstoff/pruefung` | 12.12. 00:32 | – | siehe BUECHER.md |
 | P46 Urformen und additive Fertigung | LW 6 Agenten P30–P37 | `fertigung/urformen` | 12.12. 00:37 | – | siehe BUECHER.md |
 | P52 Pneumatik | LW 6 Agenten P30–P37 | `steuerung/pneumatik` | 12.12. 09:32 | – | siehe BUECHER.md |
@@ -20,6 +19,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| P49 Kunststoffe und Verbundwerkstoffe | LW 6 Agenten P30–P37 | 12.12. 09:35 | Neues Kapitel `werkstoff/kunststoffe`: 51 Aufgaben ks1–ks51, Molekülbilder, Bauteile mit Werkstoffschild, Faserverbund/Laminat, Kurzzeichen farbig zerlegt, 17 Karteikarten, 12 Nachschlagen, Buchtest; bildcheck ohne Funde im Kapitel |
 | P55 Werkstoffe: Übersicht und Eigenschaften | LW 6 Agenten P30–P37 | 12.12. 09:35 | Neues Kapitel `werkstoff/grundlagen`: 54 Aufgaben wg1–wg54 (Einteilung, Stoffwerte TB S. 124–125, ρ, Δl, Q, R, R_e/R_m/A, Fertigungseigenschaften, Hochofen und Konverter im Blueprint-Stil, GHS-Piktogramme als eigene SVG, H-/P-Sätze, Etiketten TB S. 419, Schutz- und Abfall-Rangfolge, Recycling-Energie), 22 Karteikarten, 10 Nachschlagen, Buchtest, bildcheck ohne Funde im Kapitel |
 | P44 Fräsen | LW 6 Agenten P30–P37 | 12.12. 09:35 | Neues Kapitel `fertigung/fraesen`: 40 Aufgaben fr1–fr40 (Gleich-/Gegenlauf, Schnittdaten, F_c, φ, P_c, Vorschubweg nach Lage, t_h), Buchtest, Aufgabenbank 15 Einträge, bildcheck (Startwerte 1–4) ohne Funde im Kapitel |
 | P51 Fach Steuerungstechnik + Logik | LW 6 Agenten P30–P37 | 12.12. 09:26 | Neues Fach `steuerung` mit Kapitel «Steuern, Regeln, Logik»: 43 Aufgaben lo1–lo43, 22 Karten, 12 Nachschlagen, Logik im Code, Buchtest, Aufgabenbank 19 Einträge, bildcheck ohne neue Funde |
@@ -29,4 +29,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P48 Nichteisenmetalle und Sinterwerkstoffe | LW 6 Agenten P30–P37 | 12.12. 00:10 | Neues Kapitel `werkstoff/ne-metalle`: 45 Aufgaben nm1–nm45, 14 Bauteilbilder mit Werkstoffschild, Bezeichnungen farbig zerlegt, 16 Karteikarten, 12 Nachschlagen, Buchtest; bildcheck ohne Funde im Kapitel |
 | P39 Wärmebehandlung (Abgleich) | LW 6 Agenten P30–P37 | 12.12. 00:10 | Härtetemperatur aus `fe-c/diagramm.ts`, Vergütungsschaubild mit FK-Kurven, Tabellen TB S. 168–169, 16 neue Aufgaben h19–h26, v20–v27, Buchtest, bildcheck ohne neue Funde |
 | P45 Fügen: Schweissen, Löten, Kleben | LW 6 Agenten P30–P37 | 12.12. 00:06 | Neues Kapitel `maschinen/fuegen`: 41 Aufgaben, Formelkarte, Gasflaschen-Kennfarben nach TB, 2 Blueprint-Bilder, Buchtest, Aufgabenbank 12 Einträge, bildcheck ohne Funde |
-| P42 Fach Fertigungstechnik + Drehen | LW 6 Agenten P30–P37 | 11.12. 23:57 | Neues Fach `fertigung` mit Kapitel Drehen: 34 Aufgaben dr1–dr34, 19 Karten, 15 Nachschlagen, Buchtest, Aufgabenbank 24 Einträge, bildcheck ohne neue Funde (bca1725) |
