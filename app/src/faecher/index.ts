@@ -94,6 +94,8 @@ import { normbezeichnungen } from './zeichnung/normbezeichnungen';
 import { zahnradDarstellung } from './zeichnung/zahnrad-darstellung';
 import { zeichnungenLesen } from './zeichnung/zeichnungen-lesen';
 import { werkstueckelemente } from './zeichnung/werkstueckelemente';
+import { konstruktionsmethodik } from './zeichnung/konstruktionsmethodik';
+import { WISSEN as W_KM } from './zeichnung/konstruktionsmethodik/extra';
 import { gluehenHaerten } from './werkstoff/gluehen-haerten';
 import { vergueten } from './werkstoff/vergueten';
 import { korrosion } from './werkstoff/korrosion';
@@ -172,10 +174,10 @@ export const FAECHER: Fach[] = [
   {
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
-    kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen',
-    kapitel: [grundlagen, ansichten, bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet],
+    kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen, Konstruktionsmethodik',
+    kapitel: [grundlagen, ansichten, bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
-    wissen: [...WISSEN_ZEICHNUNG, ...W_QM],
+    wissen: [...WISSEN_ZEICHNUNG, ...W_QM, ...W_KM],
   },
   {
     id: 'fertigung',
