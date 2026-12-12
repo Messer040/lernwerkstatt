@@ -89,6 +89,13 @@ const FUEGE: [string, Art, string][] = [
   ['Kegelpressverband', 'kraft', 'Der Kegel wird axial aufgepresst. Reibung in der Kegelfläche überträgt das Moment.'],
   ['Klemmnabe mit Schraube', 'kraft', 'Die Schraube klemmt die geschlitzte Nabe auf die Welle. Reibung überträgt das Moment.'],
   ['Klebverbindung', 'stoff', 'Der Klebstoff verbindet die Teile stofflich.'],
+  // Machine World S. 44, Aufgabe 2.4.9
+  ['Scheibenfeder', 'form', 'Die halbrunde Scheibe greift in Welle und Nabe: Formschluss.'],
+  ['Kerbzahnprofil', 'form', 'Viele feine Kerbzähne greifen ineinander: Formschluss.'],
+  ['Nasenkeil', 'vor', 'Der Nasenkeil wird eingetrieben und verspannt Welle und Nabe: Formschluss mit Vorspannung.'],
+  ['Sternscheibe', 'kraft', 'Die flachkegeligen Scheiben verspannen sich zwischen Welle und Nabe. Reibung überträgt das Moment.'],
+  ['Spannbuchse', 'kraft', 'Die Buchse wird gespannt und presst sich an Welle und Nabe. Reibung überträgt das Moment.'],
+  ['Schweissnaht zwischen Welle und Nabe', 'stoff', 'Das Schweissgut verbindet Welle und Nabe stofflich (nicht lösbar).'],
 ];
 const ART_WHY: Record<Art, string> = {
   form: 'Formschluss heisst: Ein Teil greift in das andere. Hier fehlt das, oder es kommt Vorspannung dazu.',
@@ -243,12 +250,43 @@ const VERWENDUNG: [string, string, string, number][] = [
   ['Ein Stift ragt aus einer Platte und hält das Ende einer Zugfeder.', 'Bauelement', 'Der Stift ist hier selbst ein Bauteil (Federhalterung).', 0],
 ];
 
+// ---------- Machine World Kap. 2.4 (P58) ----------
+const SITZ: { name: string; fall: string; wozu: string; tol: string }[] = [
+  { name: 'Gleitsitz (lose Verbindung)', fall: 'Ein Schieberad im Getriebe soll auf der Welle verschoben werden.', wozu: 'verschiebbare Nabe, z. B. im Getriebe.', tol: 'H9 / H9' },
+  { name: 'Übergangssitz (leichte Verbindung)', fall: 'Eine Nabe muss über eine lange Welle bis in die Mitte geschoben werden.', wozu: 'Bei einer langen Welle lässt sich die Nabe leichter montieren.', tol: 'N9 / JS9' },
+  { name: 'Festsitz (feste Verbindung)', fall: 'Ein Zahnrad sitzt am Wellenende und wird wechselnd belastet.', wozu: 'Montage der Nabe auf dem Wellenende, wechselnde Belastung.', tol: 'P9 / P9' },
+];
+/** Passfedern für Bezeichnungen (Tabellenbuch S. 253). */
+const PASSFEDERN_MW = [{ b: 8, h: 7 }, { b: 10, h: 8 }, { b: 12, h: 8 }, { b: 14, h: 9 }, { b: 16, h: 10 }, { b: 18, h: 11 }, { b: 20, h: 12 }, { b: 22, h: 14 }];
+const VERBINDUNG4 = ['Passfeder', 'Keilwelle', 'Keil', 'Spannelement'];
+const VERB4_WHY: Record<string, string> = {
+  Passfeder: 'Passfeder: geringer Aufwand, einseitige Momente, nicht für Stösse.',
+  Keilwelle: 'Keilwelle: grosse, wechselnde Momente, Nabe verschiebbar, selbstzentrierend, teuer.',
+  Keil: 'Keil: stossartige Momente, Nabe fest, aber Unwucht und nicht verschiebbar.',
+  Spannelement: 'Spannelement: glatte Welle, nachstellbar, selbstzentrierend, nicht verschiebbar im Betrieb.',
+};
+const VERGLEICH: [string, string, string][] = [
+  ['Ein Schieberad soll axial verschiebbar sein und grosse, wechselnde Momente übertragen.', 'Keilwelle', 'verschiebbar und grosse, wechselnde Momente.'],
+  ['Eine Riemenscheibe soll auf einer glatten Welle sitzen und später nachgestellt werden.', 'Spannelement', 'glatte Welle und nachstellbar.'],
+  ['Ein schweres Schwungrad einer langsam laufenden Grossmaschine bekommt harte Stösse. Unwucht stört wenig.', 'Keil', 'raue, stossartige Belastung bei kleiner Drehzahl.'],
+  ['Ein kleines Zahnrad überträgt ein gleichmässiges Moment in eine Richtung. Die Fertigung soll billig sein.', 'Passfeder', 'geringer Fertigungsaufwand bei einseitigem Moment.'],
+];
+const KRAFT_AUSSAGE: [string, boolean, string][] = [
+  ['Je mehr Sternscheiben hintereinander sitzen, desto grösser ist das übertragbare Moment.', true, 'Jede Sternscheibe klemmt mit. Mehr Scheiben übertragen mehr Moment (Machine World S. 50).'],
+  ['Ein Spannelement zieht man zuerst fest und richtet die Nabe danach aus.', false, 'Umgekehrt: Die Nabe wird zuerst axial und radial ausgerichtet, dann wird das Spannelement fixiert.'],
+  ['Für eine Ringfeder-Spannverbindung braucht die Welle eine Nut.', false, 'Die Welle bleibt glatt. Keine Nut, keine Schwächung, hohe Dauerfestigkeit.'],
+  ['Eine Kegelverbindung sitzt genau zentrisch, lässt sich aber axial nicht nachstellen.', true, 'Der Kegel zentriert genau (Laufruhe). Ein nachträgliches axiales Verschieben ist nicht möglich.'],
+  ['Eine zweigeteilte Klemmverbindung lässt sich nachträglich einbauen.', true, 'Die zwei Hälften werden um die Welle gelegt und verschraubt. Darum eignet sie sich für den nachträglichen Einbau.'],
+  ['Eine Druckhülse besteht aus Grauguss und wird eingepresst.', false, 'Die Druckhülse ist aus Federstahl. Die Spannschraube verformt ihre gewellte Form.'],
+  ['Kegel- und Klemmverbindungen kann man zusätzlich mit einer Passfeder kombinieren.', true, 'Machine World: Beide lassen sich mit einer Pass- oder Scheibenfeder kombinieren.'],
+];
+
 const FAELLE: Fall[] = ['I', 'II', 'III'];
 
 export const AUFGABEN: Task[] = [
   // ================= Karte arten =================
   task({
-    id: 'wn1', karte: 'arten', stufe: 1, familie: 'begruenden', src: `${FK442}, ${TB251}`,
+    id: 'wn1', karte: 'arten', stufe: 1, familie: 'begruenden', src: `${FK442}, ${TB251}, ${MW('44')}, Aufgabe 2.4.9`,
     title: 'Formschluss, Kraftschluss oder Stoffschluss?',
     gen: () => {
       const i = Math.floor(Math.random() * FUEGE.length);
@@ -1047,6 +1085,102 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: () => ['ISO 2340: ohne Kopf, ISO 2341: mit Kopf.', 'Form A ohne Splintloch, Form B mit Splintloch (beim Bolzen ohne Kopf zwei Löcher).', 'St = Automatenstahl.'],
     loesung: (p) => [`a) ISO ${p.kopf ? '2341: mit Kopf' : '2340: ohne Kopf'}.`, `b) Form ${p.form}: ${p.form === 'B' ? `mit Splintloch${p.kopf ? '' : 'en (an beiden Enden)'}` : 'ohne Splintloch'}.`, `c) St = Automatenstahl. d = ${p.d} mm (h11), l = ${p.l} mm.`],
+  }),
+
+  // ================= Machine World Kap. 2.4: Welle-Nabe-Verbindungen (P58) =================
+  task({
+    id: 'wn41', karte: 'passfeder', stufe: 2, familie: 'begruenden', src: `${MW('45')}, Aufgabe 2.4.10; ${TB253}`,
+    title: 'Passungscharakter: lose, leicht oder fest?',
+    gen: () => ({ i: Math.floor(Math.random() * SITZ.length), o: [mische(3), mische(3)] }),
+    draw: () => B.verbindung({ b: 'b', titel: 'Nutbreite b in Welle und Nabe' }),
+    text: (p) => `${SITZ[p.i].fall} a) Welchen Passungscharakter wählst du? b) Welche Toleranzen bekommen die Nutbreiten (Welle / Nabe) nach Machine World?`,
+    asks: (p) => {
+      const z = SITZ[p.i];
+      return [
+        wahl('a) Passungscharakter', p.o[0], z.name, SITZ.filter((x) => x !== z).map((x) => [x.name, `${x.name}: ${x.wozu}`] as [string, string])),
+        wahl('b) Welle / Nabe', p.o[1], z.tol, SITZ.filter((x) => x !== z).map((x) => [x.tol, `${x.tol} gehört zum ${x.name}.`] as [string, string])),
+      ];
+    },
+    tipps: () => ['Machine World: Gleitsitz (lose), Übergangssitz (leicht), Festsitz (fest).', 'Verschiebbare Nabe = lose. Lange Welle, Nabe leicht montieren = leicht. Nabe auf dem Wellenende = fest.', 'Gleitsitz H9/H9, Übergangssitz N9/JS9, Festsitz P9/P9.'],
+    loesung: (p) => [
+      `a) ${SITZ[p.i].name}: ${SITZ[p.i].wozu}`,
+      `b) Nutbreite Welle / Nabe: ${SITZ[p.i].tol}.`,
+      'Hinweis Bücher: Das Tabellenbuch (S. 253) nennt nur zwei Sitze: fester Sitz P9/P9 (wechselnde Belastung) und leichter Sitz N9/JS9 (leicht montierbar). Den Gleitsitz H9/H9 zeigt nur Machine World. Die Toleranzen für fest und leicht sind in beiden Büchern gleich. In der Prüfung gilt das Tabellenbuch.',
+    ],
+  }),
+
+  task({
+    id: 'wn42', karte: 'passfeder', stufe: 1, familie: 'bild', src: `${MW('45')}, Aufgabe 2.4.1; ${NA277}`,
+    title: 'Passfeder: Bezeichnung, Halteschraube, Scheibenfeder',
+    gen: erst({ b: 20, h: 12, l: 80, o: [[0, 1, 2], [0, 1, 2], [0, 1, 2]] }, () => { const fe = pick(PASSFEDERN_MW); return { ...fe, l: pick([40, 50, 63, 80, 100]), o: [mische(3), mische(3), mische(3)] }; }),
+    draw: () => B.formen(['A', 'B', 'C'], {}),
+    text: (p) => `<b>Passfeder DIN 6885-A ${p.b}×${p.h}×${p.l}</b>. a) Was bedeutet die Zahl ${p.h}? b) Wozu haben die Formen C und D eine Halteschraube? c) Warum nimmt man statt der Passfeder oft eine Scheibenfeder DIN 6888?`,
+    asks: (p) => [
+      wahl(`a) ${p.h}`, p.o[0], `Höhe h = ${p.h} mm`, [[`Breite b = ${p.h} mm`, `Die Reihenfolge ist b × h × l: Breite ${p.b}, Höhe ${p.h}, Länge ${p.l}.`], [`Wellennuttiefe t₁ = ${p.h} mm`, 'Die Nuttiefe steht nicht in der Bezeichnung. Reihenfolge: b × h × l.']]),
+      wahl('b) Halteschraube', p.o[1], 'Sie sichert die Feder in der Wellennut, wenn die Nabe verschoben wird.', [['Sie verspannt Welle und Nabe wie ein Keil.', 'Die Passfeder verspannt nicht. Die Schraube hält sie in der Nut, z. B. bei Schieberädern.'], ['Sie drückt die Feder aus der Nut beim Ausbau.', 'Dafür gibt es Abdrückgewinde. Die Halteschraube hält die Feder in der Nut fest.']]),
+      wahl('c) Scheibenfeder', p.o[2], 'Sie ist günstiger, die Nut ist einfach herzustellen.', [['Sie überträgt grössere Momente.', 'Die tiefe Nut schwächt die Welle. Grund ist der Preis und die einfache Nut.'], ['Sie schwächt die Welle weniger.', 'Umgekehrt: Die tiefe Nut der Scheibenfeder schwächt die Welle stark (Tabellenbuch S. 251).']]),
+    ],
+    tipps: () => ['Bezeichnung: Passfeder DIN 6885 – Form – b × h × l.', 'Formen C und D: wie A und B, aber mit Halteschraube.', 'Scheibenfeder («Woodruff-Keil»): billig, einfache Nut, gut bei Kegelverbindungen.'],
+    loesung: (p) => [`a) Passfeder Form A, b = ${p.b} mm, h = ${p.h} mm, l = ${p.l} mm.`, 'b) Mit der Halteschraube der Formen C und D bleibt die Feder in der Wellennut, wenn z. B. Zahnräder zum Schalten verschoben werden.', 'c) Scheibenfeder DIN 6888: kostengünstig, einfache Herstellung der Nut, besonders bei Kegelverbindungen. Nachteil: Die tiefe Nut schwächt die Welle.'],
+  }),
+
+  task({
+    id: 'wn43', karte: 'arten', stufe: 2, familie: 'begruenden', src: `${MW('51')}, Aufgabe 2.4.5; ${TB251}`,
+    title: 'Passfeder, Keilwelle, Keil oder Spannelement?',
+    gen: () => { const w = mische(VERGLEICH.length); return { a: w[0], b: w[1], o: [mische(4), mische(4)] }; },
+    draw: () => B.profil('keilwelle', { name: true }),
+    text: (p) => `Vergleiche Passfeder, Keilwelle, Keil und Spannelement. Welche Verbindung erfüllt die Anforderung am besten? a) ${VERGLEICH[p.a][0]} b) ${VERGLEICH[p.b][0]}`,
+    asks: (p) => [p.a, p.b].map((i, n) => wahl(`${'ab'[n]}) ${VERGLEICH[i][0]}`, p.o[n], VERGLEICH[i][1], VERBINDUNG4.filter((x) => x !== VERGLEICH[i][1]).map((x) => [x, `${VERB4_WHY[x]} Gesucht: ${VERGLEICH[i][2]}`] as [string, string]))),
+    tipps: () => ['Keilwelle: grosse, wechselnde Momente, Nabe verschiebbar, selbstzentrierend.', 'Keil: stossartige Momente bei Grossmaschinen, aber Unwucht. Spannelement: glatte Welle, nachstellbar.', 'Passfeder: geringer Fertigungsaufwand, einseitige Momente.'],
+    loesung: (p) => [p.a, p.b].map((i, n) => `${'ab'[n]}) ${VERGLEICH[i][1]}: ${VERGLEICH[i][2]}`),
+  }),
+
+  task({
+    id: 'wn44', karte: 'arten', stufe: 2, familie: 'begruenden', src: `${MW('46')}; Fachkunde Metall S. 443`,
+    title: 'Keilwelle: Zentrierung und Anzahl Nuten',
+    gen: () => ({ z: pick(['innen', 'flanke'] as const), o: [mische(3), mische(3)] }),
+    draw: () => B.profil('keilwelle', { name: true, titel: 'Keilwelle und Keilnabe' }),
+    text: (p) => `${p.z === 'innen' ? 'Die Arbeitsspindel einer Werkzeugmaschine muss sehr genau rund laufen.' : 'Ein Antrieb wird mit wechselnden und stossartigen Drehmomenten belastet.'} a) Welche Zentrierung der Keilwelle wählst du? b) Warum hat eine Keilwelle eine gerade Anzahl Nuten?`,
+    asks: (p) => [
+      wahl('a) Zentrierung', p.o[0], p.z === 'innen' ? 'Innenzentrierung' : 'Flankenzentrierung', [[p.z === 'innen' ? 'Flankenzentrierung' : 'Innenzentrierung', 'Innenzentrierung für genauen Rundlauf (Werkzeugmaschinen), Flankenzentrierung für wechselnde oder stossartige Drehmomente.'], ['keine Zentrierung, die Passfeder genügt', 'Die Keilwelle braucht keine Passfeder. Sie zentriert innen oder an den Flanken.']]),
+      wahl('b) gerade Anzahl', p.o[1], 'Das Moment verteilt sich gleichmässig auf den Umfang.', [['Die Nuten lassen sich so schneller fräsen.', 'Der Grund ist die Kraft: gleichmässig verteilt, darum grösseres Moment als mit einer Passfeder.'], ['So kann die Nabe nicht verschoben werden.', 'Die Nabe einer Keilwelle ist axial verschiebbar. Die gerade Anzahl verteilt das Moment.']]),
+    ],
+    tipps: () => ['Innenzentrierung: Welle und Nabe liegen am Innendurchmesser an.', 'Flankenzentrierung: Die Flanken tragen und zentrieren, kein Spiel bei Lastwechsel.', 'Gerade Anzahl Nuten: Moment gleichmässig über den Umfang, grösseres Moment als bei einer Passfeder.'],
+    loesung: (p) => [`a) ${p.z === 'innen' ? 'Innenzentrierung: genauer Rundlauf, z. B. bei Werkzeugmaschinen.' : 'Flankenzentrierung: für wechselnde oder stossartige Drehmomente.'}`, 'b) Eine gerade Anzahl Nuten verteilt das Drehmoment gleichmässig über den Umfang von Welle und Nabe. So überträgt die Keilwelle mehr als eine Passfeder.'],
+  }),
+
+  task({
+    id: 'wn45', karte: 'arten', stufe: 2, familie: 'begruenden', src: `${MW('47 und 52')}, Aufgaben 2.4.2 und 2.4.11; ${NA277.replace('277', '278')}`,
+    title: 'Keil: Formen, Kraftübertragung, Vor- und Nachteile',
+    gen: () => ({ f: pick(['A', 'B'] as const), o: [mische(3), mische(4), mische(3)] }),
+    draw: () => B.profil('keil', { titel: 'Keilverbindung (Bild: Nasenkeil)' }),
+    text: (p) => `<b>Keil DIN 6886-${p.f} 20×12×100</b>. a) Wie heisst diese Keilform? b) Womit trägt der Keil? c) Welcher Nachteil gegenüber der Passfeder stimmt?`,
+    asks: (p) => {
+      const n = { A: 'Einlegekeil', B: 'Treibkeil' } as const;
+      return [
+        wahl('a) Keilform', p.o[0], n[p.f], [[n[p.f === 'A' ? 'B' : 'A'], 'DIN 6886 Form A = Einlegekeil, Form B = Treibkeil (Normen-Auszug S. 278).'], ['Nasenkeil', 'Der Nasenkeil hat eine eigene Norm: DIN 6887. Hier steht DIN 6886.']]),
+        wahl('b) trägt mit', p.o[1], 'der oberen und unteren Fläche, die Seiten haben Spiel', [['den Seitenflächen, der Rücken hat Spiel', 'So trägt die Passfeder. Der Keil trägt oben und unten (Anzugsfläche 1 : 100).'], ['allen vier Flächen gleich', 'Die Seiten haben beim Keil Spiel.'], ['nur der Nase', 'Die Nase dient zum Austreiben.']]),
+        wahl('c) Nachteil', p.o[2], 'Die Nabe läuft mit Unwucht, nur bis etwa 1200 min⁻¹.', [['Die Nabe muss zusätzlich axial gesichert werden.', 'Der verspannte Keil hält die Nabe auch axial. Nachteil ist die Unwucht.'], ['Er verträgt keine stossartigen Momente.', 'Gerade für stossartige, wechselnde Momente nimmt man Keile. Nachteil: Unwucht.']]),
+      ];
+    },
+    tipps: () => ['Normen-Auszug S. 278: Keil DIN 6886 Form A (Einlegekeil), Form B (Treibkeil), Nasenkeil DIN 6887, Anzug 1 %.', 'Der Keil trägt mit der oberen und unteren Fläche. Kraft über Reibschluss, wenn dieser überwunden wird zusätzlich über Formschluss.', 'Die Mittelachsen verschieben sich: Unwucht. Machine World: Drehzahl höchstens 1200 min⁻¹.'],
+    loesung: (p) => [
+      `a) ${p.f === 'A' ? 'Einlegekeil (DIN 6886 Form A): Er wird in die Wellennut gelegt, die Nabe wird aufgetrieben.' : 'Treibkeil (DIN 6886 Form B): Er wird zwischen Welle und Nabe eingetrieben.'} Der Nasenkeil (DIN 6887) hat zusätzlich eine Nase zum Austreiben.`,
+      'b) Obere und untere Fläche (Anzugsfläche mit Neigung 1 : 100), Seiten mit Spiel. Die Kraft geht über Reibschluss, wird er überwunden, zusätzlich über Formschluss.',
+      'c) Vorteile: für raue Betriebe mit stossartigen, wechselnden Momenten, Nabe axial festgehalten. Nachteile: Mittelachsen verschoben, Unwucht, Drehzahl höchstens etwa 1200 min⁻¹.',
+      'Hinweis Bücher: Machine World und Fachkunde schreiben «Neigung 1 : 100», der Normen-Auszug «Anzug 1 %». Das ist dasselbe. Bezeichnung nach Normen-Auszug: Keil DIN 6886-A 20×12×100. Das Tabellenbuch schreibt «Keil A 20 x 12 x 125 DIN 6886».',
+    ],
+  }),
+
+  task({
+    id: 'wn46', karte: 'arten', stufe: 2, familie: 'waswaere', src: `${MW('48–50')}, Aufgaben 2.4.3 und 2.4.4`,
+    title: 'Kraftschlüssige Verbindungen: stimmt das?',
+    gen: () => ({ w: mische(KRAFT_AUSSAGE.length).slice(0, 3), o: [mische(2), mische(2), mische(2)] }),
+    draw: () => B.profil('klemm', { name: true, titel: 'Kraftschluss: Klemmverbindung' }),
+    text: () => 'Kraftschlüssige Welle-Nabe-Verbindungen übertragen das Moment durch Reibung. Stimmt die Aussage?',
+    asks: (p) => p.w.map((i, n) => wahl(`${'abc'[n]}) ${KRAFT_AUSSAGE[i][0]}`, p.o[n], KRAFT_AUSSAGE[i][1] ? 'stimmt' : 'stimmt nicht', [[KRAFT_AUSSAGE[i][1] ? 'stimmt nicht' : 'stimmt', KRAFT_AUSSAGE[i][2]]])),
+    tipps: () => ['Sternscheiben: je mehr hintereinander, desto grösser das Moment.', 'Spannelemente: glatte Welle ohne Nut, erst nach dem Ausrichten der Nabe festziehen.', 'Kegelverbindung: genau zentrisch, aber nicht axial nachstellbar. Klemmverbindung zweigeteilt: nachträglich einbaubar.'],
+    loesung: (p) => p.w.map((i, n) => `${'abc'[n]}) ${KRAFT_AUSSAGE[i][1] ? 'Stimmt' : 'Stimmt nicht'}: ${KRAFT_AUSSAGE[i][2]}`),
   }),
 
 ];
