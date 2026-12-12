@@ -38,7 +38,7 @@ export interface GOpt {
   /** aktive Schritte (Lösungsbild) */
   aktiv?: string[];
   /** Transition, deren Bedingung als «?» erscheint */
-  frageT?: string;
+  frageT?: string | string[];
   /** Schritt, dessen Aktionen als «?» erscheinen */
   frageS?: string;
   /** Transition hervorheben (orange) */
@@ -59,19 +59,21 @@ const aktBreite = (a: Aktion, n: string) => Math.max(tw(aktText(a) + (a.zusatz ?
 const hatOben = (a: Aktion[]) => a.some((x) => gespeichert(x.art) || ['kb', 'verz', 'begr', 'einaus'].includes(x.art));
 const hatUnten = (a: Aktion[]) => a.some((x) => x.art === 'deakt');
 
+const istFrage = (o: GOpt, n: string) => (Array.isArray(o.frageT) ? o.frageT.includes(n) : o.frageT === n);
 function bedTextB(b: Extract<Block, { t: 't' }>, o: GOpt, n: string) {
-  if (o.frageT === n) return '?';
+  if (istFrage(o, n)) return '?';
   return bedText(b.bed, o.fk ? 'fk' : 'tb');
 }
 
-function messe(bl: Block[], o: GOpt): Mass {
+function messe(bl: Block[], o: GOpt, stapel = false): Mass {
   let l = SQ / 2, r = SQ / 2, h = 0;
   for (const b of bl) {
     if (b.t === 's') {
       const ak = b.s.akt;
-      const w = o.frageS === b.s.n ? 70 : ak.reduce((a, x) => a + aktBreite(x, b.s.n), 0);
+      const st = stapel && ak.length > 1;
+      const w = o.frageS === b.s.n ? 70 : st ? Math.max(...ak.map((x) => aktBreite(x, b.s.n))) : ak.reduce((a, x) => a + aktBreite(x, b.s.n), 0);
       r = Math.max(r, SQ / 2 + (ak.length || o.frageS === b.s.n ? LINK + w : 0));
-      h += SQ + (hatOben(ak) ? 30 : 0) + (hatUnten(ak) ? 26 : 0);
+      h += SQ + (hatOben(ak) ? 30 : 0) + (hatUnten(ak) ? 26 : 0) + (st ? (ak.length - 1) * SQ : 0);
     } else if (b.t === 't') {
       const n = b.n ?? '?';
       const bt = bedTextB(b, o, n);
@@ -80,7 +82,7 @@ function messe(bl: Block[], o: GOpt): Mass {
       l = Math.max(l, 16 + tw(`(${n})`));
       h += TH;
     } else {
-      const ms = b.zw.map((z) => messe(z, o));
+      const ms = b.zw.map((z) => messe(z, o, true));
       let w = 0;
       ms.forEach((m, i) => { if (i) w += ms[i - 1].r + 26 + m.l; });
       l = Math.max(l, ms[0].l);
@@ -110,7 +112,7 @@ export function grafcetBild(bl: Block[], o: GOpt = {}): S {
   return s;
 }
 
-function zeichne(s: S, bl: Block[], x: number, y: number, o: GOpt): number {
+function zeichne(s: S, bl: Block[], x: number, y: number, o: GOpt, stapel = false): number {
   for (const b of bl) {
     if (b.t === 's') {
       const ak = b.s.akt;
@@ -130,16 +132,21 @@ function zeichne(s: S, bl: Block[], x: number, y: number, o: GOpt): number {
       } else if (ak.length) {
         L(s, ax, yy + SQ / 2, ax + LINK, yy + SQ / 2);
         ax += LINK;
-        for (const a of ak) {
-          const w = aktBreite(a, b.s.n);
-          R(s, ax, yy, w, SQ);
-          txt(s, ax + 9, yy + 28, aktText(a) + (a.zusatz ? ' ' + a.zusatz : ''), { 'font-size': FS });
-          aktZeichen(s, a, b.s.n, ax, yy);
-          ax += w;
-        }
+        const st = stapel && ak.length > 1;
+        const ws = Math.max(...ak.map((a) => aktBreite(a, b.s.n)));
+        ak.forEach((a, i) => {
+          const w = st ? ws : aktBreite(a, b.s.n);
+          const ya = st ? yy + i * SQ : yy;
+          R(s, ax, ya, w, SQ);
+          txt(s, ax + 9, ya + 28, aktText(a) + (a.zusatz ? ' ' + a.zusatz : ''), { 'font-size': FS });
+          if (!st || i === 0) aktZeichen(s, a, b.s.n, ax, ya);
+          if (!st) ax += w;
+        });
+        if (st) L(s, x, yy + SQ, x, yy + ak.length * SQ);
       }
-      y = yy + SQ + (hatUnten(ak) ? 26 : 0);
-      if (hatUnten(ak)) L(s, x, yy + SQ, x, y);
+      const stH = stapel && ak.length > 1 ? (ak.length - 1) * SQ : 0;
+      y = yy + SQ + stH + (hatUnten(ak) ? 26 : 0);
+      if (hatUnten(ak)) L(s, x, yy + SQ + stH, x, y);
     } else if (b.t === 't') {
       const n = b.n ?? '?';
       const mark = o.markT?.includes(n);
@@ -147,12 +154,12 @@ function zeichne(s: S, bl: Block[], x: number, y: number, o: GOpt): number {
       L(s, x - 11, y + TH / 2, x + 11, y + TH / 2, { 'stroke-width': 3, ...(mark ? { stroke: C.V } : {}) });
       txt(s, x - 16, y + TH / 2 + 6, `(${n})`, { 'font-size': FS, 'text-anchor': 'end' });
       const bt = bedTextB(b, o, n);
-      const t = htxt(s, x + 16, y + TH / 2 + 6, bt, o.frageT === n ? { fill: C.V, 'font-weight': 700 } : mark ? { fill: C.V } : {});
-      if (b.bed.t === 'eins' && o.frageT !== n) t.setAttribute('text-decoration', 'underline');
+      const t = htxt(s, x + 16, y + TH / 2 + 6, bt, istFrage(o, n) ? { fill: C.V, 'font-weight': 700 } : mark ? { fill: C.V } : {});
+      if (b.bed.t === 'eins' && !istFrage(o, n)) t.setAttribute('text-decoration', 'underline');
       if (o.kommentar && b.text) txt(s, x + 30 + tw(bt), y + TH / 2 + 6, b.text, { 'font-size': FS, fill: C.GRAU });
       y += TH;
     } else {
-      const ms = b.zw.map((z) => messe(z, o));
+      const ms = b.zw.map((z) => messe(z, o, true));
       const xs: number[] = [x];
       ms.forEach((mm, i) => { if (i) xs.push(xs[i - 1] + ms[i - 1].r + 26 + mm.l); });
       const par = b.t === 'par' && o.fehler !== 'parEinfach';
@@ -165,7 +172,7 @@ function zeichne(s: S, bl: Block[], x: number, y: number, o: GOpt): number {
       b.zw.forEach((z, i) => {
         if (par) L(s, xs[i], y + 5, xs[i], y1);
         else L(s, xs[i], y, xs[i], y1);
-        const ye = zeichne(s, z, xs[i], y1, o);
+        const ye = zeichne(s, z, xs[i], y1, o, true);
         L(s, xs[i], ye, xs[i], y2 + (par ? 0 : d));
       });
       doppel(y2 + (par ? 0 : d));
@@ -217,7 +224,7 @@ export function aktionBild(n: string, a: Aktion, o: { titel?: string } = {}): S 
 export const TEIL_NAMEN = ['Anfangsschritt', 'Transition', 'Schritt', 'Aktion', 'Wirkverbindung', 'Rückführung'] as const;
 export function teileBild(): S {
   const s = blatt(330, 'Teile eines Grafcets');
-  const x = 170;
+  const x = 240, lx = x - 110;
   const kreis = (cx: number, cy: number, nr: number, zx: number, zy: number) => {
     L(s, cx, cy, zx, zy, { 'stroke-width': 1, stroke: C.L });
     s.append(el('circle', { cx, cy, r: 14, fill: '#fff', stroke: C.L, 'stroke-width': 2 }));
@@ -231,14 +238,14 @@ export function teileBild(): S {
   L(s, x + 22, 168, x + 40, 168); R(s, x + 40, 146, 110, 44); txt(s, x + 49, 174, '–QM1-14', { 'font-size': FS });
   L(s, x, 190, x, 252); L(s, x - 11, 221, x + 11, 221, { 'stroke-width': 3 });
   txt(s, x - 16, 227, '(2)', { 'font-size': FS, 'text-anchor': 'end' }); htxt(s, x + 16, 227, '–BG2');
-  L(s, x, 252, x, 270); L(s, x, 270, x - 80, 270); L(s, x - 80, 270, x - 80, 26); L(s, x - 80, 26, x, 26); L(s, x, 26, x, 40);
-  s.append(el('path', { d: `M${x - 86},156 L${x - 80},140 L${x - 74},156 Z`, fill: C.INK }));
-  kreis(330, 62, 1, x + 22, 62);
-  kreis(330, 118, 2, x + 120, 118);
-  kreis(x - 30, 300, 3, x - 10, 188);
-  kreis(470, 168, 4, x + 150, 168);
-  kreis(300, 220, 5, x + 31, 168);
-  kreis(x - 130, 200, 6, x - 80, 200);
+  L(s, x, 252, x, 270); L(s, x, 270, lx, 270); L(s, lx, 270, lx, 26); L(s, lx, 26, x, 26); L(s, x, 26, x, 40);
+  s.append(el('path', { d: `M${lx - 6},156 L${lx},140 L${lx + 6},156 Z`, fill: C.INK }));
+  kreis(x + 110, 62, 1, x + 22, 62);
+  kreis(lx + 35, 144, 2, x - 9, 117);
+  kreis(x - 80, 244, 3, x - 22, 186);
+  kreis(x + 220, 220, 4, x + 140, 190);
+  kreis(x + 100, 230, 5, x + 31, 169);
+  kreis(lx - 50, 200, 6, lx, 200);
   return s;
 }
 
@@ -299,10 +306,10 @@ export interface ZZeile { name: string; iv: [number, number][]; frage?: boolean 
 export function zeitDiagramm(zeilen: ZZeile[], T: number, o: { titel?: string; mass?: { zeile: number; a: number; b: number; t: string }[] } = {}): S {
   const RH = 58;
   const top = o.titel ? 30 : 6;
-  const H = top + zeilen.length * RH + 60;
+  const H = top + zeilen.length * RH + 46;
   const s = blatt(H, 'Signal-Zeit-Diagramm');
   if (o.titel) txt(s, 20, 24, o.titel, { 'font-size': FS, 'font-weight': 600 });
-  const xL = 170, xR = 610;
+  const xL = 170, xR = 550;
   const X = (t: number) => xL + (t / T) * (xR - xL);
   zeilen.forEach((z, i) => {
     const y1 = top + 14 + i * RH, y0 = y1 + 30;
@@ -326,7 +333,7 @@ export function zeitDiagramm(zeilen: ZZeile[], T: number, o: { titel?: string; m
     L(s, X(t), ya, X(t), ya + 6, { 'stroke-width': 1.5 });
     txt(s, X(t), ya + 26, String(t), { 'font-size': FS, ...mitte });
   }
-  txt(s, xR, ya + 50, 't in s', { 'font-size': FS, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, xL - 14, ya + 26, 't in s', { 'font-size': FS, 'text-anchor': 'end', fill: C.GRAU });
   return s;
 }
 
@@ -344,11 +351,11 @@ function zylinderT(s: S, x: number, y: number, richtung: 'r' | 'u' | 'o', name: 
     const xs = x + len + (aus ? hub : 0);
     s.append(el('rect', { x: x + 30 + (aus ? hub : 0), y: y - dick / 2 + 3, width: 10, height: dick - 6, fill: '#9fb3c8' }));
     L(s, x + 40 + (aus ? hub : 0), y, xs + 20, y, { 'stroke-width': 7, stroke: '#7d8b99' });
-    txt(s, x + len / 2, y - dick / 2 - 30, name, { 'font-size': FS, ...mitte, 'font-weight': 600 });
+    txt(s, x - 10, y + 6, name, { 'font-size': FS, 'text-anchor': 'end', 'font-weight': 600 });
     // Endschalter oben auf dem Rohr
-    for (const [xx, t] of [[x + 22, bgEin], [x + len - 14, bgAus]] as [number, string][]) {
+    for (const [xx, t] of [[x + 18, bgEin], [x + len - 14, bgAus]] as [number, string][]) {
       s.append(el('rect', { x: xx - 5, y: y - dick / 2 - 10, width: 10, height: 10, fill: C.L }));
-      txt(s, xx, y + dick / 2 + 22, t, { 'font-size': FS, ...mitte, fill: C.L });
+      txt(s, xx, y - dick / 2 - 16, t, { 'font-size': FS, ...mitte, fill: C.L });
     }
     return xs + 20;
   }
@@ -372,12 +379,13 @@ export function vorrichtung(art: Vorrichtung, o: { namen?: [string, string] } = 
   const [n1, n2] = o.namen ?? ['–MM1', '–MM2'];
   txt(s, 20, 28, VORRICHTUNG_NAME[art], { 'font-size': FS, 'font-weight': 600 });
   if (art === 'hub') {
-    // Hubzylinder von unten, Verschiebezylinder oben links
-    s.append(el('rect', { x: 330, y: 210, width: 90, height: 40, fill: C.HOLZ, stroke: C.INK, 'stroke-width': 2 }));
-    zylinderT(s, 375, 300, 'o', n1, false, '–BG1', '–BG2');
-    zylinderT(s, 120, 150, 'r', n2, false, '–BG3', '–BG4');
-    L(s, 430, 150, 600, 150, { 'stroke-width': 3 });
-    txt(s, 520, 140, 'Rollenbahn', { 'font-size': FS, ...mitte, fill: C.GRAU });
+    // Hubzylinder von unten, Verschiebezylinder links, Rollenbahn rechts
+    zylinderT(s, 380, 330, 'o', n1, false, '–BG1', '–BG2');
+    s.append(el('rect', { x: 330, y: 160, width: 100, height: 40, fill: C.HOLZ, stroke: C.INK, 'stroke-width': 2 }));
+    txt(s, 380, 187, 'Teil', { 'font-size': FS, ...mitte });
+    zylinderT(s, 110, 180, 'r', n2, false, '–BG3', '–BG4');
+    L(s, 450, 160, 610, 160, { 'stroke-width': 3 });
+    txt(s, 530, 148, 'Rollenbahn', { 'font-size': FS, ...mitte, fill: C.GRAU });
     return s;
   }
   // Tisch
@@ -385,7 +393,7 @@ export function vorrichtung(art: Vorrichtung, o: { namen?: [string, string] } = 
   s.append(el('rect', { x: 330, y: 226, width: 110, height: 44, fill: C.HOLZ, stroke: C.INK, 'stroke-width': 2 }));
   txt(s, 385, 254, 'Teil', { 'font-size': FS, ...mitte });
   s.append(el('rect', { x: 450, y: 226, width: 24, height: 44, fill: '#8a96a3', stroke: C.INK, 'stroke-width': 2 }));
-  zylinderT(s, 120, 248, 'r', n1, false, '–BG1', '–BG2');
+  zylinderT(s, 130, 248, 'r', n1, false, '–BG1', '–BG2');
   zylinderT(s, 385, 50, 'u', n2, false, '–BG3', '–BG4');
   if (art === 'bohr') {
     s.append(el('rect', { x: 365, y: 160, width: 40, height: 26, fill: '#c9d1d9', stroke: C.INK, 'stroke-width': 2 }));

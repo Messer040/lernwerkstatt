@@ -94,7 +94,7 @@ const ELEMENT_TEIL: { el: string; teil: 0 | 1 | 2 }[] = [
 const TEILE: [string, string][] = [
   ['Strukturteil', 'Strukturteil: Schritte, Transitionen und Wirkverbindungen (TB S. 440, FK S. 571).'],
   ['Wirkungsteil', 'Wirkungsteil: die Aktionen in den Rechtecken rechts der Schritte.'],
-  ['kein Teil des Grafcets', 'Technologieschema und Schaltplan sind keine Bestandteile eines GRAFCET, helfen aber beim Verstehen (TB S. 440).'],
+  ['keiner von beiden', 'Technologieschema und Schaltplan sind keine Bestandteile eines GRAFCET, helfen aber beim Verstehen (TB S. 440).'],
 ];
 
 const SITUATION: { s: string; ablauf: boolean }[] = [
@@ -467,7 +467,7 @@ export const AUFGABEN: Task[] = [
     text: () => 'Unter Schritt 3 steht die Transition «1» (unterstrichen). Wie lange bleibt Schritt 3 aktiv?',
     asks: (p) => [auswahl('Schritt 3', p.o, 'nur einen Augenblick lang', [
       ['bis –SF1 wieder gedrückt wird', 'Nein: Die Bedingung «1» ist immer erfüllt. Sie wartet auf kein Signal.'],
-      ['eine Sekunde lang', 'Nein: Ohne Zeitangabe (z. B. 1s/X3) gibt es keine Wartezeit.'],
+      ['genau eine Sekunde lang', 'Nein: Ohne Zeitangabe (z. B. 1s/X3) gibt es keine Wartezeit.'],
       ['für immer, bis zum Neustart', 'Nein: Die Transition «1» schaltet sofort zum Anfangsschritt.'],
     ])],
     tipps: () => ['«1» heisst: Die Bedingung ist immer erfüllt (TRUE).', 'Die Transition ist freigegeben, sobald Schritt 3 aktiv ist.', 'Sie schaltet sofort: Schritt 3 wird nur durchlaufen, seine gespeicherte Aktion –MB1:=0 wird trotzdem ausgeführt.'],
@@ -704,7 +704,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ o: mische(4) }),
     draw: () => B.grafcetBild(parGrafcet().bloecke, { aktiv: ['3A', '2B'] }),
     text: () => 'Zweig A ist fertig (Schritt 3A aktiv), Zweig B noch nicht (–MM2 fährt noch aus). –BG1 meldet schon «–MM1 eingefahren». Was passiert?',
-    asks: (p) => [auswahl('Zusammenführung', p.o, 'Schritt 3A wartet, bis Zweig B fertig ist.', [
+    asks: (p) => [auswahl('Zusammenführung', p.o, '3A wartet, bis Zweig B fertig ist.', [
       ['Schritt 4 wird sofort aktiv.', 'Nein: Die Bedingung –BG1*–BG4 ist noch nicht erfüllt (–BG4 = 0).'],
       ['Zweig A beginnt wieder von vorn.', 'Nein: Es gibt keine Transition von 3A zurück zu 2A.'],
       ['Zweig B wird sofort abgebrochen.', 'Nein: Parallele Zweige laufen unabhängig. Keiner bricht den anderen ab.'],
@@ -733,7 +733,7 @@ export const AUFGABEN: Task[] = [
     id: 'gr27', karte: 'verzw', stufe: 3, familie: 'fehler', src: TB('445'),
     title: 'Fehler finden: Bedingungen der Alternative',
     gen: () => ({ i: rng(0, 2, 1), o: mische(4) }),
-    draw: () => B.grafcetBild([S(2, [k('–MB1')], true), ALT([T(EINS, '?'), S('3A', [k('–MB4')]), T(bx(E('–BG3')))], [T(EINS, '?'), S('3B', [k('–MB3')]), T(bx(E('–BG4')))])], { frageT: '1', fehler: 'keinRueck' }),
+    draw: () => B.grafcetBild([S(2, [k('–MB1')], true), ALT([T(EINS, '?'), S('3A', [k('–MB4')]), T(bx(E('–BG3')))], [T(EINS, '?'), S('3B', [k('–MB3')]), T(bx(E('–BG4')))])], { frageT: ['1', '3'], fehler: 'keinRueck' }),
     text: () => 'Nach Schritt 2 folgt eine alternative Verzweigung. Die beiden Transitionen dürfen nie gleichzeitig erfüllt sein. Welches Paar von Bedingungen (links / rechts) ist sicher?',
     asks: (p) => {
       const gut = [`–BG2*–BG8 / –BG2*–BG9`, `–SF1 / ${txtB(NICHT(E('–SF1')))}`, `–BG2*–BG8 / –BG2*${txtB(NICHT(E('–BG8')))}`][p.i];
