@@ -9,8 +9,8 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| P44 Fräsen | LW 6 Agenten P30–P37 | `fertigung/fraesen` | 11.12. 00:07 | – | siehe BUECHER.md |
-| P51 Fach Steuerungstechnik + Logik | LW 6 Agenten P30–P37 | `steuerung/logik` (+ `faecher/index.ts`) | 11.12. 00:11 | 12.12. 00:32: Fach `steuerung` + Kapitel Logik mit 43 Aufgaben lo1–lo43, 9 Formeln, 22 Karten, 12 Nachschlagen, Buchtest gepusht (b5fc66b) | Kontrolle: bildcheck, Antwortlängen, Docs (BUECHER, LEHRPLAN, VERBESSERUNGEN) |
+| P44 Fräsen | LW 6 Agenten P30–P37 | `fertigung/fraesen` | 12.12. 00:07 | – | siehe BUECHER.md |
+| P51 Fach Steuerungstechnik + Logik | LW 6 Agenten P30–P37 | `steuerung/logik` (+ `faecher/index.ts`) | 12.12. 00:11 | 12.12. 00:32: Fach `steuerung` + Kapitel Logik mit 43 Aufgaben lo1–lo43, 9 Formeln, 22 Karten, 12 Nachschlagen, Buchtest gepusht (b5fc66b) | Kontrolle: bildcheck, Antwortlängen, Docs (BUECHER, LEHRPLAN, VERBESSERUNGEN) |
 | P49 Kunststoffe und Verbundwerkstoffe | LW 6 Agenten P30–P37 | `werkstoff/kunststoffe` | 12.12. 00:12 | – | siehe BUECHER.md |
 | P55 Werkstoffe: Übersicht und Eigenschaften | LW 6 Agenten P30–P37 | `werkstoff/grundlagen` | 12.12. 00:20 | 12.12. 09:23: Kapitel mit 54 Aufgaben, Bildern, Begriffen, Nachschlagen, Buchtest gepusht (037c97b) | Bildcheck, Screenshots 390 px, Antwortlängen, Docs |
 | P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | `werkstoff/pruefung` | 12.12. 00:32 | – | siehe BUECHER.md |
