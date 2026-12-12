@@ -86,7 +86,7 @@ Abkürzungen: RB = Rechenbuch Metall, TB = Tabellenbuch Metall, NA = Normen-Ausz
 **Parallel:** Pakete mit verschiedenen Ordnern laufen gleichzeitig. Nicht gleichzeitig: P27 und P28 (beide `physik/`, gemeinsame Karteikarten), P38 und P39 (P39 nach P38), alle `fertigung/…` erst nach P42, alle `steuerung/…` erst nach P51. Werkstoff-Pakete (P33, P38, P48, P49, P55, P56) teilen `werkstoff/daten.ts`, `wissen.ts`, `karteikarten.ts`: nur am Schluss und kurz ändern.
 
 ## Bücher: Stand der Texte (11.12.)
-Ganz lesbar (Text in `unterlagen/buecher/<buch>/text/`, Kapitel und Seiten in `INHALT.md`): Tabellenbuch Metall (S. 1–496), Normen-Auszug (S. 1–532, 11 Seiten fehlen im PDF), Fachkunde Metall (S. 1–704), Rechenbuch Metall (S. 1–333). Quelle: OneDrive über Microsoft 365, 11.12.2026 (RB schon seit 04.12.).
+Ganz lesbar (Text in `unterlagen/buecher/<buch>/text/`, Kapitel und Seiten in `INHALT.md`): Tabellenbuch Metall (S. 1–496), Normen-Auszug (S. 1–532, 11 Seiten fehlen im PDF), Fachkunde Metall (S. 1–704), Rechenbuch Metall (S. 1–333). **TopDesign (Swissmem, 5. Aufl. 2021) vollständig seit 12.12.** (Kap. 1–15, S. 3–266, `unterlagen/buecher/topdesign/INHALT.md`). Machine World: alte Teilstücke am 12.12. gelöscht, Elias schickt das ganze Buch. Quelle: OneDrive über Microsoft 365, 11.12.2026 (RB schon seit 04.12.).
 **Aufgabenbank:** privat `aufgabenbank/` (README dort). Jedes Paket aus dem RB legt seine Buchaufgaben dort als JSON ab.
 
 ## Noch nicht lesbar (braucht Elias)
