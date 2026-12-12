@@ -489,3 +489,22 @@ export function zfp(art: Zfp, o: { name?: boolean } = {}) {
   } else return ultraschall({ dicke: 'Wanddicke', xRueck: 8, xFehler: 5, fehlerTiefe: 5 / 8 });
   return s;
 }
+
+// ---------------------------------------------------------------- Umwertungstabelle (Auszug TB S. 209)
+/** Auszug aus der Umwertungstabelle. zeilen = [R_m, HV, HB, HRC] (0 = –), hervor = Index der blauen Zeile. */
+export function umwertTabelle(zeilen: [number, number, number, number][], hervor?: number) {
+  const RH = 40, KH = 52;
+  const s = blatt(KH + zeilen.length * RH + 54, 'Umwertung Härte und Zugfestigkeit');
+  const xs = [40, 190, 320, 450, 600];
+  const kopf = [['R', 'm', ' in N/mm²'], ['HV', '', ''], ['HB', '', ''], ['HRC', '', '']] as const;
+  s.append(el('rect', { x: xs[0], y: 20, width: xs[4] - xs[0], height: KH, fill: '#eef1f5', stroke: C.GRAU }));
+  kopf.forEach(([b, i, n], k) => txtI(s, (xs[k] + xs[k + 1]) / 2 - (k === 0 ? 50 : 14), 20 + 34, b, i, { 'font-weight': 600 }, n));
+  zeilen.forEach((z, r) => {
+    const y = 20 + KH + r * RH;
+    s.append(el('rect', { x: xs[0], y, width: xs[4] - xs[0], height: RH, fill: r === hervor ? '#d6e6f7' : '#fff', stroke: '#c9d0d8' }));
+    z.forEach((v, k) => txt(s, (xs[k] + xs[k + 1]) / 2, y + 27, v ? fmt(v, k === 3 || (k === 2 && v < 100 && v % 1 !== 0) ? 1 : 0) : '–', { 'font-size': 20, 'text-anchor': 'middle', fill: k === 0 ? C.R : C.INK }));
+  });
+  for (const x of xs) line(s, x, 20, x, 20 + KH + zeilen.length * RH, { stroke: '#c9d0d8' });
+  txt(s, xs[0], 20 + KH + zeilen.length * RH + 32, 'unlegierte und niedriglegierte Stähle (Auszug)', { 'font-size': FS, fill: C.GRAU });
+  return s;
+}

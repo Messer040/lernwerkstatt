@@ -110,6 +110,8 @@ import { WISSEN as W_KS } from './werkstoff/kunststoffe/extra';
 import { WISSEN as W_BZ } from './werkstoff/bezeichnung/extra';
 import { wsGrundlagen } from './werkstoff/grundlagen';
 import { WISSEN as W_WG } from './werkstoff/grundlagen/extra';
+import { werkstoffpruefung } from './werkstoff/pruefung';
+import { WISSEN as W_WP } from './werkstoff/pruefung/extra';
 import { WISSEN as WISSEN_ZEICHNUNG } from './zeichnung/wissen';
 import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
 import { WISSEN as WISSEN_PHYSIK } from './physik/wissen';
@@ -159,10 +161,9 @@ export const FAECHER: Fach[] = [
   {
     id: 'werkstoff',
     title: 'Werkstofftechnik',
-    kurz: 'Werkstoffe und Eigenschaften, Stahlherstellung, Gefahrstoffe, Stahl- und Gussbezeichnungen, Fe-C-Diagramm und Gefüge, Wärmebehandlung, NE-Metalle und Sinterwerkstoffe, Kunststoffe und Verbundwerkstoffe, Korrosion, Beanspruchung, Festigkeitslehre rechnen',
-    kapitel: [wsGrundlagen, bezeichnung, feC, gluehenHaerten, vergueten, neMetalle, kunststoffe, korrosion, beanspruchung, festigkeit],
-    geplant: ['Werkstoffprüfung, Härteprüfung'],
-    wissen: [...WISSEN_WERKSTOFF, ...W_WG, ...W_BZ, ...W_FC, ...W_NM, ...W_KS],
+    kurz: 'Werkstoffe und Eigenschaften, Stahlherstellung, Gefahrstoffe, Stahl- und Gussbezeichnungen, Fe-C-Diagramm und Gefüge, Wärmebehandlung, NE-Metalle und Sinterwerkstoffe, Kunststoffe und Verbundwerkstoffe, Korrosion, Beanspruchung, Festigkeitslehre rechnen, Werkstoffprüfung und Härteprüfung',
+    kapitel: [wsGrundlagen, bezeichnung, feC, gluehenHaerten, vergueten, neMetalle, kunststoffe, korrosion, beanspruchung, festigkeit, werkstoffpruefung],
+    wissen: [...WISSEN_WERKSTOFF, ...W_WG, ...W_BZ, ...W_FC, ...W_NM, ...W_KS, ...W_WP],
   },
   {
     id: 'zeichnung',

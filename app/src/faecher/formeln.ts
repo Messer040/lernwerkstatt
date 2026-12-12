@@ -559,6 +559,8 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     fc38: ['ϑ_H = ϑ_GSK + 40 °C'],
     fc39: ['ϑ_GS = ϑ_H − 40 °C'],
   },
+  // Werkstoffprüfung (P56): reine Ableseaufgaben ohne Formel
+  'werkstoff/werkstoffpruefung': { wp13: [], wp34: [], wp48: [] },
   'werkstoff/korrosion': {
     k6: ['U = E_Cu − E_Zn'],
     k8: ['U = E_Ag − E', 'E = E_Ag − U'],
