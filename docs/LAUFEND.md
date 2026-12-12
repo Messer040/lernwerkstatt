@@ -9,12 +9,12 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| Q2 Kontrolle nach P39–P55: Bild-Check-Funde in fertigen Kapiteln (u. a. logik/lo8), Tests stabil | LW 6 Agenten P30–P37 | nur fertige Kapitel (nicht fertigung/urformen, werkstoff/kunststoffe, werkstoff/pruefung, steuerung/pneumatik) | 12.12. 09:35 | 12.12. 09:54: Bild-Check `--kapitel`/`--fach`/`--alle`, Screenshots je Bild, Wartezeit 240 s; fr6, fr16, bo30, d8, w6 behoben (ac974b6) | Tests LAEUFE=1000, dann Bild-Check 1–16 auf neuem main |
 | P53 Grafcet und Ablaufsteuerung | LW 6 Agenten P30–P37 | `steuerung/grafcet` | 12.12. 10:36 | – | siehe BUECHER.md |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| Q2 Kontrolle nach P39–P56 | LW 6 Agenten P30–P37 | 12.12. 10:39 | Bild-Check 1–16 ohne neue Funde (3126 Bilder, 2ba3a46): fr6/fr16, bo30, d8, w6, ke4/9/11, cnc cn17–cn23 behoben; Check mit `--kapitel`/`--fach`, Screenshots je Bild, Schrift vor dem Messen geladen, Fach für Fach; Tests 4× grün, «einmal rot» = Zeitlimite unter Last (jetzt 30 s) |
 | P52 Pneumatik | LW 6 Agenten P30–P37 | 12.12. 10:32 | Neues Kapitel `steuerung/pneumatik`: 45 Aufgaben pn1–pn45, Schaltzeichen nach TB S. 428–429, Schaltpläne mit Druckweg, 19 Karten, 13 Nachschlagen, Buchtest, Aufgabenbank 28 Einträge, bildcheck 1–16 ohne Funde im Kapitel |
 | P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | 12.12. 10:26 | Neues Kapitel `werkstoff/werkstoffpruefung`: 56 Aufgaben wp1–wp56 (Zugversuch, σ-ε-Diagramm, R_p0,2, Hooke/E-Modul, Kerbschlag, Wöhler, HBW/HV/HRC, Umwertung, ZfP), 18 Formeln, 18 Karteikarten, 15 Nachschlagen, Buchtest, Aufgabenbank RB S. 114–119 (16), bildcheck Startwerte 1–16 ohne Funde im Kapitel |
 | P46 Urformen und additive Fertigung | LW 6 Agenten P30–P37 | 12.12. 10:11 | Neues Kapitel `fertigung/urformen`: 47 Aufgaben ur1–ur47 (Sandform, Modellfarben, Schwindmass, Formschräge, Rohgussmass, Giessverfahren, Gussfehler, Extruder, Spritzgiessen, Kühlzeit, Dosierung, Zuhaltekraft, SL/FLM/3D-Printing/Laserschmelzen), Buchtest, Aufgabenbank 14 Einträge, bildcheck 1–16 ohne Funde im Kapitel |
@@ -24,4 +24,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P55 Werkstoffe: Übersicht und Eigenschaften | LW 6 Agenten P30–P37 | 12.12. 09:35 | Neues Kapitel `werkstoff/grundlagen`: 54 Aufgaben wg1–wg54 (Einteilung, Stoffwerte TB S. 124–125, ρ, Δl, Q, R, R_e/R_m/A, Fertigungseigenschaften, Hochofen und Konverter im Blueprint-Stil, GHS-Piktogramme als eigene SVG, H-/P-Sätze, Etiketten TB S. 419, Schutz- und Abfall-Rangfolge, Recycling-Energie), 22 Karteikarten, 10 Nachschlagen, Buchtest, bildcheck ohne Funde im Kapitel |
 | P44 Fräsen | LW 6 Agenten P30–P37 | 12.12. 09:35 | Neues Kapitel `fertigung/fraesen`: 40 Aufgaben fr1–fr40 (Gleich-/Gegenlauf, Schnittdaten, F_c, φ, P_c, Vorschubweg nach Lage, t_h), Buchtest, Aufgabenbank 15 Einträge, bildcheck (Startwerte 1–4) ohne Funde im Kapitel |
 | P51 Fach Steuerungstechnik + Logik | LW 6 Agenten P30–P37 | 12.12. 09:26 | Neues Fach `steuerung` mit Kapitel «Steuern, Regeln, Logik»: 43 Aufgaben lo1–lo43, 22 Karten, 12 Nachschlagen, Logik im Code, Buchtest, Aufgabenbank 19 Einträge, bildcheck ohne neue Funde |
-| P43 Bohren, Senken, Reiben | LW 6 Agenten P30–P37 | 12.12. 00:33 | Neues Kapitel `fertigung/bohren`: 39 Aufgaben bo1–bo39, 13 Karten, 12 Nachschlagen, Buchtest, Aufgabenbank 16 Einträge, bildcheck ohne Funde im Kapitel |
