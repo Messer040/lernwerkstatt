@@ -90,11 +90,11 @@ const AUFGABEN_DEF: RahmenDef[] = [
     },
   },
   {
-    id: 'w2', karte: 'form', stufe: 2, familie: 'bild', title: 'Bolzen: Zylinderform',
+    id: 'w2', karte: 'form', stufe: 2, familie: 'bild', title: 'Bolzen: Zylindrizität',
     text: 'Die ganze Mantelfläche des Bolzens muss zwischen zwei koaxialen Zylindern liegen. Ihr radialer Abstand ist 0,02 mm. Die Lage zu anderen Flächen spielt keine Rolle.',
     element: 'Mantelfläche', soll: [z('zylinderform', '0,02')], hoehe: 70,
     hilfe: { zone: 'Kein ⌀: Die Zone liegt zwischen zwei koaxialen Zylindern. Der Wert ist ihr radialer Abstand, kein Durchmesser.' },
-    warum: 'Zylinderform (Zylindrizität) ist eine Formtoleranz, also ohne Bezug. Die Zone ist ein Raum zwischen zwei Zylindern, darum steht kein ⌀ vor dem Wert.',
+    warum: 'Zylindrizität (auch: Zylinderform) ist eine Formtoleranz, also ohne Bezug. Die Zone ist ein Raum zwischen zwei Zylindern, darum steht kein ⌀ vor dem Wert.',
     bild(d, l) {
       d.teil([[30, 32], [130, 32], [130, 56], [30, 56]]);
       d.mitte(24, 44, 136, 44);
@@ -425,8 +425,8 @@ export function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
     return z_;
   };
   const setzenText = bezuege.length
-    ? `Setze den Pfeil und ${bezuege.length > 1 ? 'die Bezugsdreiecke' : 'das Bezugsdreieck'}.`
-    : 'Setze den Pfeil.';
+    ? `Setze den Hinweispfeil und ${bezuege.length > 1 ? 'die Bezugsdreiecke' : 'das Bezugsdreieck'}.`
+    : 'Setze den Hinweispfeil.';
   const zeilenWorte = d.zeile.map(zeileWorte);
   return task({
     id: d.id,
@@ -444,7 +444,7 @@ export function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
       ...(d.kombi ? [{ kind: 'rahmen' as const, k: '1. Rahmen ausfüllen', soll: d.zeile }] : []),
       {
         kind: 'setzen' as const,
-        k: d.kombi ? '2. Pfeil und Bezug setzen' : bezuege.length ? 'Pfeil und Bezug setzen' : 'Pfeil setzen',
+        k: d.kombi ? '2. Hinweispfeil und Bezug setzen' : bezuege.length ? 'Hinweispfeil und Bezug setzen' : 'Hinweispfeil setzen',
         basis: () => grund(d.title, !!d.kombi).s,
         vorschau, pfeilOrte, pfeil: d.pfeil, bezuege,
         ...(d.kombi ? { fertig: (g: SVGGElement) => indikator(g, d.rahmen[0] * 4, d.rahmen[1] * 4, d.zeile) } : {}),
@@ -452,7 +452,7 @@ export function setzenAufgabe(d: SetzenDef): Task<Record<string, never>> {
     ],
     tipps: () => [
       ...(d.kombi ? ['Rahmen: Geht es um Form, Richtung, Ort oder Lauf? Ist das tolerierte Element eine Achse? Dann ⌀ vor den Wert.'] : []),
-      'Fläche oder Achse? Bei einer Fläche zeigt der Pfeil deutlich neben die Masslinie. Bei einer Achse oder Mittelebene steht er in Verlängerung der Masslinie.',
+      'Fläche oder Achse? Bei einer Fläche zeigt der Hinweispfeil deutlich neben die Masslinie. Bei einer Achse oder Mittelebene steht er in Verlängerung der Masslinie.',
       'Für das Bezugsdreieck gilt dasselbe: Bezug ist eine Achse oder Mittelebene → Dreieck an die Masslinie. Bezug ist eine Fläche → Dreieck auf die Fläche.',
       ...(d.kombi ? zeilenWorte : []),
       d.warum,
@@ -592,7 +592,7 @@ const LESEN_DEF: LesenDef[] = [
       { k: 'Was ist toleriert?', opts: ['die Mantelfläche des Zapfens', 'die Achse des dicken Teils', 'die Achse des Zapfens', 'die Stirnfläche des Zapfens'], a: 2,
         why: ['Der Pfeil steht in Verlängerung der Masslinie ⌀20. Gemeint ist die Achse.', 'Das ist der Bezug A.', undefined, 'Der Pfeil zeigt nicht auf die Stirnfläche.'] },
       { k: 'Wie sieht die Toleranzzone aus?', opts: ['zwei koaxiale Zylinder, radialer Abstand 0,02 mm', 'ein Zylinder ⌀0,02 mm um die Achse A', 'ein Zylinder ⌀0,04 mm um die Achse A'], a: 1,
-        why: ['Das wäre Zylinderform. Hier steht ⌀ vor dem Wert.', undefined, 'Der Wert im Rahmen ist schon der Durchmesser der Zone: ⌀0,02.'] },
+        why: ['Das wäre Zylindrizität. Hier steht ⌀ vor dem Wert.', undefined, 'Der Wert im Rahmen ist schon der Durchmesser der Zone: ⌀0,02.'] },
     ],
   },
   {

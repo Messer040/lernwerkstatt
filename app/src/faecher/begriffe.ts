@@ -387,7 +387,8 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
   geotol: [
     b('Toleranzindikator', 'Rahmen mit Symbol, Toleranzwert und Bezügen (früher Toleranzrahmen).'),
     b('Toleranzzone', 'Raum, in dem das tolerierte Element liegen muss.'),
-    b('Formtoleranz', 'Ohne Bezug: Geradheit, Ebenheit, Rundheit, Zylinderform, Linien- und Flächenprofil.'),
+    b('Hinweislinie mit Hinweispfeil', 'Verbindet den Toleranzindikator mit dem tolerierten Element. Fläche: Pfeil auf die Kontur, mind. 4 mm neben dem Masspfeil. Achse oder Mittelebene: in Verlängerung der Masslinie (Normen-Auszug 2.13.3.1).'),
+    b('Formtoleranz', 'Ohne Bezug: Geradheit, Ebenheit, Rundheit, Zylindrizität, Linien- und Flächenprofil.'),
     b('Richtungstoleranz', 'Mit Bezug: Parallelität, Rechtwinkligkeit, Neigung.'),
     b('Ortstoleranz', 'Mit Bezug: Position, Koaxialität, Symmetrie.'),
     b('Lauftoleranz', 'Mit Bezug: Rundlauf, Planlauf, Gesamtlauf.'),

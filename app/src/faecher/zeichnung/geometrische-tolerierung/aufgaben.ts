@@ -88,7 +88,7 @@ const t1 = task<PArten>({
     ]),
   ],
   tipps: () => [
-    'Form: Geradheit, Ebenheit, Rundheit, Zylinderform. Richtung: Parallelität, Rechtwinkligkeit, Neigung.',
+    'Form: Geradheit, Ebenheit, Rundheit, Zylindrizität. Richtung: Parallelität, Rechtwinkligkeit, Neigung.',
     'Ort: Position, Koaxialität, Symmetrie. Lauf: Rund- oder Planlauf, Gesamtlauf.',
     'Formtoleranzen haben nie einen Bezug. Richtung, Ort (ausser Position) und Lauf haben immer einen Bezug.',
   ],

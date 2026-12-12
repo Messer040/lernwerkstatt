@@ -34,7 +34,7 @@ export function setzenFeld(a: SetzenAsk): SetzenFeld {
 
   const huelle = h('div', { class: 'setzen-bild' }, svg);
   const knoepfe = [
-    { m: -1, t: 'Pfeil setzen' },
+    { m: -1, t: 'Hinweispfeil setzen' },
     ...a.bezuege.map((b, i) => ({ m: i, t: `Bezug ${b.name} setzen` })),
   ].map(({ m, t }) => {
     const k = h('button', { type: 'button', class: 'option', 'aria-pressed': 'false' }, t);

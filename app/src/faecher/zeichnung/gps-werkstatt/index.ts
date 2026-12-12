@@ -8,7 +8,7 @@ export const gpsWerkstatt: Kapitel = {
   kurz: 'Toleranzindikator mit dem Dialog wie in SolidWorks ausfüllen',
   formeln: [
     { name: 'Aufbau', f: 'Symbol | Toleranz 1 | Primär | Sekundär | Tertiär', g: 'Bezugsfelder nur, wenn es einen Bezug braucht' },
-    { name: 'Formtoleranz', f: 'Geradheit, Ebenheit, Rundheit, Zylinderform', g: 'nie ein Bezug' },
+    { name: 'Formtoleranz', f: 'Geradheit, Ebenheit, Rundheit, Zylindrizität', g: 'nie ein Bezug' },
     { name: 'Richtungstoleranz', f: 'Parallelität, Rechtwinkligkeit, Neigung', g: 'immer ein Bezug' },
     { name: 'Ortstoleranz', f: 'Position, Koaxialität, Symmetrie', g: 'Koaxialität und Symmetrie immer mit Bezug' },
     { name: 'Lauftoleranz', f: 'Rund-/Planlauf, Gesamtlauf', g: 'immer mit Bezugsachse, gemessen beim Drehen' },
@@ -22,7 +22,7 @@ export const gpsWerkstatt: Kapitel = {
     { id: 'form', title: 'Formtoleranzen', ziel: 'Du füllst Rahmen für Formtoleranzen aus und lässt den Bezug weg.' },
     { id: 'richtung', title: 'Richtung mit Bezug', ziel: 'Du wählst Parallelität, Rechtwinkligkeit oder Neigung und setzt ⌀ nur bei Achsen.', hilfreich: ['form'] },
     { id: 'ort', title: 'Ort und Lauf', ziel: 'Du unterscheidest Koaxialität, Symmetrie, Rundlauf und Gesamtlauf.', hilfreich: ['richtung'] },
-    { id: 'setzen', title: 'Pfeil und Bezug setzen', ziel: 'Du setzt den Pfeil auf die Fläche oder in Verlängerung der Masslinie und das Bezugsdreieck an die richtige Stelle.', hilfreich: ['richtung'] },
+    { id: 'setzen', title: 'Hinweispfeil und Bezug setzen', ziel: 'Du setzt den Hinweispfeil auf die Fläche oder in Verlängerung der Masslinie und das Bezugsdreieck an die richtige Stelle.', hilfreich: ['richtung'] },
     { id: 'lesen', title: 'Rahmen lesen', ziel: 'Du liest einen fertigen Toleranzindikator: Was ist toleriert, wie sieht die Zone aus, wie wird geprüft?', hilfreich: ['setzen'] },
     { id: 'fehler', title: 'Fehler finden', ziel: 'Du findest Fehler in fremden Zeichnungen: falsches Symbol, fehlender Bezug, ⌀ zu viel oder zu wenig, Pfeil oder Dreieck am falschen Ort.', hilfreich: ['lesen'] },
     { id: 'pruefen', title: 'Prüfen mit der Messuhr', ziel: 'Du wertest Messuhr-Anzeigen aus und entscheidest: gut oder Ausschuss. Du unterscheidest Rundlauf und Gesamtlauf.', hilfreich: ['lesen'] },

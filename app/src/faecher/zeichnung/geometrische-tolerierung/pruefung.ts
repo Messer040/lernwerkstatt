@@ -43,7 +43,7 @@ const p1 = task<{ o: number[][]; k: number; f: number[] }>({
     wahl('a) Was bedeutet f<sub>K</sub>?', p.o[0], 'die gemessene Rundheitsabweichung', [
       ['die vorgegebene Rundheitstoleranz', 't ist die Toleranz aus der Zeichnung. f ist die gemessene Abweichung.'],
       ['die gemessene Koaxialitätsabweichung', 'Koaxialität hat den Index KO: f<sub>KO</sub>. K steht für Kreisform = Rundheit.'],
-      ['die gemessene Zylinderformabweichung', 'Zylinderform (Zylindrizität) hat den Index Z: f<sub>Z</sub>.'],
+      ['die gemessene Zylindrizitätsabweichung', 'Zylindrizität (Fachkunde auch: Zylinderform) hat den Index Z: f<sub>Z</sub>.'],
     ]),
     wahl(`b) Wofür steht t<sub>${KZ[p.k][0]}</sub>?`, p.o[1], `Toleranz der ${KZ[p.k][1]}`, p.f.map((i) => [`Toleranz der ${KZ[i][1]}`, `${KZ[i][1]} hat den Index ${KZ[i][0]}.`] as [string, string])),
     wahl('c) Zu welcher Gruppe gehören Geradheit und Ebenheit?', p.o[2], 'Flachformtoleranzen', [
@@ -57,7 +57,7 @@ const p1 = task<{ o: number[][]; k: number; f: number[] }>({
       ['Form, Ort und Lauf', 'Form hat keinen Bezug. Lagetoleranzen beziehen sich immer auf einen Bezug.'],
     ]),
   ],
-  tipps: () => ['t = Toleranz (Zeichnung), f = Abweichung (gemessen).', 'K = Kreisform (Rundheit), Z = Zylinderform, KO = Koaxialität, PS = Position.', 'Lagetoleranzen haben immer einen Bezug.'],
+  tipps: () => ['t = Toleranz (Zeichnung), f = Abweichung (gemessen).', 'K = Kreisform (Rundheit), Z = Zylindrizität, KO = Koaxialität, PS = Position.', 'Lagetoleranzen haben immer einen Bezug.'],
   loesung: (p) => [
     'a) f<sub>K</sub> = gemessene Rundheitsabweichung (K für Kreisform).',
     `b) t<sub>${KZ[p.k][0]}</sub> = Toleranz der ${KZ[p.k][1]}.`,
@@ -421,9 +421,9 @@ const p11 = task<{ o: number[][] }>({
   text: () =>
     'Zylindrizität und Koaxialität sind ohne Formmessgerät schwer zu messen. In der Werkstatt prüft man darum oft einfachere Teilmerkmale (Komponenten).',
   asks: (p) => [
-    wahl('a) Aus welchen Abweichungen setzt sich die Zylinderformabweichung zusammen?', p.o[0], 'Rundheit, Geradheit und Parallelität', [
+    wahl('a) Aus welchen Abweichungen setzt sich die Zylindrizitätsabweichung zusammen?', p.o[0], 'Rundheit, Geradheit und Parallelität', [
       ['Rundheit, Ebenheit und Rechtwinkligkeit', 'Ebenheit und Rechtwinkligkeit betreffen ebene Flächen, nicht den Mantel.'],
-      ['Rundlauf, Planlauf und Koaxialität', 'Das sind Lauf- und Ortstoleranzen mit Bezug. Zylinderform hat keinen Bezug.'],
+      ['Rundlauf, Planlauf und Koaxialität', 'Das sind Lauf- und Ortstoleranzen mit Bezug. Zylindrizität hat keinen Bezug.'],
       ['Geradheit, Symmetrie und Position', 'Symmetrie und Position sind Ortstoleranzen mit Bezug.'],
     ]),
     wahl('b) Welche Komponenten prüft man laut Fachkunde ersatzweise für die Zylindrizität?', p.o[1], 'Geradheit, Rundheit und Parallelität', [
@@ -448,12 +448,12 @@ const p11 = task<{ o: number[][] }>({
     ]),
   ],
   tipps: () => [
-    'Zylinderform = Rundheit in den Querschnitten + Geradheit und Parallelität der Mantellinien.',
+    'Zylindrizität = Rundheit in den Querschnitten + Geradheit und Parallelität der Mantellinien.',
     'Fachkunde S. 67, Tabelle 1: Koaxialität → Rundlauf, Gesamtrundlauf. Gesamtplanlauf → Rechtwinkligkeit, Planlauf, Ebenheit.',
     'Ersatzprüfung zuerst. Erst bei Überschreitung das aufwendige Verfahren.',
   ],
   loesung: () => [
-    'a) Zylinderform: Rundheit, Geradheit und Parallelität der Mantellinien. b) Ersatzweise prüft man genau diese drei: Geradheit, Rundheit, Parallelität.',
+    'a) Zylindrizität (Fachkunde auch: Zylinderform): Rundheit, Geradheit und Parallelität der Mantellinien. b) Ersatzweise prüft man genau diese drei: Geradheit, Rundheit, Parallelität.',
     'c) Koaxialität ersatzweise über Rundlauf und Gesamtrundlauf (Versatz ≈ f<sub>L</sub> : 2).',
     'd) Gesamtplanlauf ersatzweise über Rechtwinkligkeit, Planlauf und Ebenheit (Fachkunde S. 67, Tabelle 1).',
     'e) Erst bei einer Überschreitung genauer messen (Formmessgerät, Koordinatenmessgerät).',

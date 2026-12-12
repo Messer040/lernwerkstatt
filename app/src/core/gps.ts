@@ -24,7 +24,7 @@ export const SYMBOLE: Record<SymId, { n: string; art: Art; bezug: 'nie' | 'immer
   geradheit: { n: 'Geradheit', art: 'form', bezug: 'nie' },
   ebenheit: { n: 'Ebenheit', art: 'form', bezug: 'nie' },
   rundheit: { n: 'Rundheit', art: 'form', bezug: 'nie' },
-  zylinderform: { n: 'Zylinderform', art: 'form', bezug: 'nie' },
+  zylinderform: { n: 'Zylindrizität', art: 'form', bezug: 'nie' },
   linienprofil: { n: 'Linienprofil', art: 'profil', bezug: 'frei' },
   flaechenprofil: { n: 'Flächenprofil', art: 'profil', bezug: 'frei' },
   parallelitaet: { n: 'Parallelität', art: 'richtung', bezug: 'immer' },

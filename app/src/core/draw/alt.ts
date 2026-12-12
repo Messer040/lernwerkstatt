@@ -126,7 +126,7 @@ export function dim(g,x1,y1,x2,y2,off,txt,opt={}){
 export function note(g,x,y,txt,tx,ty){L(g,tx,ty,x,y,'thin',{'marker-end':'url(#arr)'});L(g,tx,ty,tx+(txt.length*2.2+1)*(tx<x?-1:1),ty,'thin');T(g,tx+(tx<x?-1:1)*1,ty-1,txt,{'text-anchor':tx<x?'end':'start'});}
 // Toleranzrahmen (x,y links oben), Höhe 7, Symbol als Normschrift-Glyphe
 export const SYM={
-  geradheit:{ch:'⏤',n:'Geradheit',k:'Form'},ebenheit:{ch:'⏥',n:'Ebenheit',k:'Form'},rundheit:{ch:'○',n:'Rundheit',k:'Form'},zylindrizitaet:{ch:'⌭',n:'Zylinderform (Zylindrizität)',k:'Form'},
+  geradheit:{ch:'⏤',n:'Geradheit',k:'Form'},ebenheit:{ch:'⏥',n:'Ebenheit',k:'Form'},rundheit:{ch:'○',n:'Rundheit',k:'Form'},zylindrizitaet:{ch:'⌭',n:'Zylindrizität',k:'Form'},
   linienprofil:{ch:'⌒',n:'Linienprofil',k:'Form/Lage'},flaechenprofil:{ch:'⌓',n:'Flächenprofil',k:'Form/Lage'},
   parallelitaet:{ch:'//',n:'Parallelität',k:'Richtung'},rechtwinkligkeit:{ch:'⊥',n:'Rechtwinkligkeit',k:'Richtung'},neigung:{ch:'∠',n:'Neigung',k:'Richtung'},
   position:{ch:'⌖',n:'Position',k:'Ort'},koaxialitaet:{ch:'◎',n:'Koaxialität / Konzentrizität',k:'Ort'},symmetrie:{ch:'⌯',n:'Symmetrie',k:'Ort'},
