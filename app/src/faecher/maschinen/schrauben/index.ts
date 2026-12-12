@@ -4,6 +4,7 @@
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_MW } from './aufgaben-mw';
 import * as B from './bilder';
 
 export const schrauben: Kapitel = {
@@ -28,6 +29,9 @@ export const schrauben: Kapitel = {
     { name: 'Zulässige Flächenpressung', f: eq('p_zul = 1,2 · R_e ≥ p'), g: 'R_e des Bauteils (RB S. 185). Das TB S. 233 nennt Grenzflächenpressungen p_G, z. B. S235JR 490 N/mm²' },
     { name: 'Anziehdrehmoment nach VDI 2230', f: eq(`${m('M_A')} = ${f('F_V')} · ½ · [d_2 · tan(φ + ρ′) + μ_K · d_K]`), g: 'tan φ = P : (π · d_2), tan ρ′ = μ_G : cos 30°, d_K ≈ 1,3 · d bei Sechskantschrauben (TB S. 231)' },
     { name: 'Selbsthemmung', f: `${eq('F_H = F_S · sin α')} · ${eq('F_R = μ · F_S · cos α')}`, g: 'Selbsthemmend, wenn F_H < F_R. Befestigungsgewinde sind immer selbsthemmend (FK S. 428)' },
+    { name: 'Kraftverteilung in der Mutter (MW S. 22)', f: '1. Gang 32 % · 2. Gang 25 %', g: 'Die ersten Gänge an der Auflage tragen am meisten (Buchwerte Machine World). Eine Scheibe verteilt die Last unter der Mutter' },
+    { name: 'Teile zur Schraube (TB S. 220, 245, 240)', f: 'Mutter = 1. Zahl · Scheibe 200 HV bis 8.8, 300 HV bis 10.9', g: 'Durchgangsloch ISO 273 fein/mittel/grob, M10: 10,5/11/12. MW: ISO 4014-M10×45-8.8, ISO 7090-10-200 HV, ISO 4032-M10-8' },
+    { name: 'Ringschraube DIN 580 (TB S. 228)', f: 'Tragfähigkeit senkrecht ≥ m', g: 'M20 1,2 t · M30 3,2 t · M36 4,6 t · M42 6,3 t. Bei Schrägzug (45°) deutlich weniger' },
     { name: 'Klemmlänge', f: eq('L_k ≥ 5 · d'), g: 'Mit wenigen Trennfugen und hoher Vorspannung ohne weitere Sicherung ausreichend (NA S. 246). Fall I: L_k < 2d' },
   ],
   karten: [
@@ -51,6 +55,8 @@ export const schrauben: Kapitel = {
     { wort: 'Losdrehsicherung', erkl: 'Verhindert jedes selbsttätige Losdrehen, die Vorspannkraft bleibt fast ganz: Klebstoff, Sperrzahnschraube.', frage: 'Welche Art Sicherung verhindert jedes selbsttätige Lösen, z. B. Klebstoff im Gewinde?', merk: 'Beste Sicherungsmöglichkeit (TB S. 234).', bild: () => B.element('sperrzahn') },
     { wort: 'Verliersicherung', erkl: 'Lässt teilweises Losdrehen zu, verhindert aber das Auseinanderfallen: Kronenmutter mit Splint, Drahtsicherung.', frage: 'Welche Art Sicherung lässt etwas Losdrehen zu, aber nichts fällt ab?', bild: () => B.element('kronenmutter') },
     { wort: 'Klemmlänge', erkl: 'Dicke der verspannten Teile L_k. Mit L_k ≥ 5 · d ist die Verbindung ohne weitere Massnahmen gesichert (NA S. 246).', frage: 'Wie heisst die Länge L_k der zusammengepressten Teile?', bild: () => B.gestaltung([0, 1, 2, 3], ['I', 'II', 'III', 'IV']) },
+    { wort: 'Einziehschraube', erkl: 'Schraube ohne Mutter, sie zieht sich ins Innengewinde des Bauteils ein (MW, FK). Im Kapitel auch Kopfschraube.', frage: 'Wie heisst die Schraube, die ohne Mutter direkt ins Innengewinde des Gehäuses geschraubt wird (Machine World)?' },
+    { wort: 'Innensechsrund', erkl: 'Antrieb innen mit sechs runden Nasen (Torx). Kopf wird nicht beschädigt, keine Axialkraft nötig, gut für Roboter.', frage: 'Welcher Innenantrieb ersetzt den Schlitz immer mehr, weil das Werkzeug nicht abrutscht?' },
     { wort: 'Selbsthemmung', erkl: 'Das Gewinde dreht sich unter Last nicht von selbst zurück: Hangabtriebskraft kleiner als Reibungskraft.', frage: 'Wie heisst es, wenn ein Gewinde unter Last nicht von selbst zurückdreht?', bild: () => B.ebene({ alpha: 'α', zeigeTeile: true }) },
   ],
   erkl: {
@@ -65,5 +71,5 @@ export const schrauben: Kapitel = {
     falle: 'σ_zul = R_e : ν, nicht R_m. Kräfte durch die Anzahl Schrauben teilen. Bei Reibschluss durch μ teilen: Die Vorspannkraft muss viel grösser sein als die Querkraft.',
     test: 'Ohne Drehmomentkontrolle: F_B → R_e → σ_zul = R_e : 2,5 → S = F_B : σ_zul → Gewinde. Mit Kontrolle: F_V und M_A aus der Tabelle, p = F_V : A ≤ p_zul.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW],
 };

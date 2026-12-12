@@ -121,3 +121,37 @@ describe('Erster Aufruf zeigt Buchwerte', () => {
     nah(erst('sv26')[1].v, 16000);
   });
 });
+
+// ---- P57: Machine World 2.2 (Schraubverbindungen), Tabellenwerte TB S. 220, 224, 228, 240, 245
+import { DH273, ISO4762, RING580, ringFuer, scheibeHV, AUFGABEN_MW as SV_MW } from '../src/faecher/maschinen/schrauben/aufgaben-mw';
+import { re as reMW, rm as rmMW } from '../src/faecher/maschinen/schrauben/rechnen';
+
+describe('Machine World 2.2: Schraubverbindungen', () => {
+  it('MW 2.2.10: ISO 4762 M6×50 und M12×80 (TB S. 224)', () => {
+    expect(ISO4762[6]).toMatchObject({ b: 24, k: 6, s: 5, dk: 10 });
+    expect(ISO4762[12]).toMatchObject({ b: 36, k: 12, s: 10, dk: 18 });
+    expect(50).toBeGreaterThan(ISO4762[6].lb);
+    expect(80).toBeGreaterThan(ISO4762[12].lb);
+    for (const [d, t] of Object.entries(ISO4762)) expect(t.k).toBe(Number(d)); // k = d
+  });
+  it('MW 2.2.11: 6.8 → R_m 600, R_e 480; MW S. 27: 12.9 → 1200/1080', () => {
+    expect(rmMW('6.8')).toBe(600); expect(reMW('6.8')).toBe(480);
+    expect(rmMW('12.9')).toBe(1200); expect(reMW('12.9')).toBe(1080);
+  });
+  it('MW 2.2.16: 5 t senkrecht → M42 (TB S. 228: M36 4,6 t zu wenig)', () => {
+    expect(ringFuer(5)).toBe(42);
+    expect(ringFuer(1.2)).toBe(20);
+    for (let i = 1; i < RING580.length; i++) expect(RING580[i][1]).toBeGreaterThan(RING580[i - 1][1]);
+  });
+  it('MW S. 22: M10 Durchgangsloch mittel ⌀11, Scheibe 200 HV zu 8.8', () => {
+    expect(DH273[10][1]).toBe(11);
+    expect(scheibeHV('8.8')).toBe(200);
+    expect(scheibeHV('10.9')).toBe(300);
+  });
+  it('sv37 Buchwert: 20 kN → 6,4 kN im 1. Gang, 11,4 kN in den ersten zwei', () => {
+    const t = SV_MW.find((x) => x.id === 'sv37')!;
+    const a = t.asks(t.gen()) as { v: number }[];
+    expect(a[0].v).toBeCloseTo(6.4, 6);
+    expect(a[1].v).toBeCloseTo(11.4, 6);
+  });
+});

@@ -81,7 +81,7 @@ function profilFeld(s: S, x: number, y: number, w: number, hh: number, a: Profil
     const ext = 18;
     L(s, xL, y0 - f.h, xL - ext * Math.tan((f.aR * Math.PI) / 180), y0 - f.h - ext, N);
     L(s, xR + tl, y0 - f.h, xR + tl + ext * Math.tan((f.aL * Math.PI) / 180), y0 - f.h - ext, N);
-    txt(s, (xL + xR + tl) / 2, y0 - f.h - ext - 6, WINKEL_TEXT[a], { ...mittig, 'font-size': 16 });
+    txt(s, (xL + xR + tl) / 2, y0 - f.h - ext - 6, WINKEL_TEXT[a], { ...mittig, 'font-size': 18 });
   }
   return { y0, f };
 }
@@ -192,7 +192,7 @@ export function bezeichnungen(o: { zeichen?: Mass[]; titel?: string } = {}): S {
   L(s, xg - r0, ya, xg - r0 - ext * Math.tan(Math.PI / 6), ya - ext, N);
   L(s, xg + r0, ya, xg + r0 + ext * Math.tan(Math.PI / 6), ya - ext, N);
   txt(s, xg, ya - ext - 6, lab('winkel'), { ...mittig, 'font-size': 17 });
-  txt(s, 230, yAchse + 22 - 30, 'Schraube (Aussengewinde), Schnitt bis zur Achse', { ...mittig, 'font-size': 16, fill: C.GRAU });
+  txt(s, 250, yAchse - 8, 'Schraube (Aussengewinde), Schnitt bis zur Achse', { ...mittig, 'font-size': 18, fill: C.GRAU });
   return s;
 }
 
@@ -263,7 +263,7 @@ export function saege(o: { loesung?: boolean; titel?: string } = {}): S {
   txt(s, xB + 14, y0 - f.h - 10, 'B', { ...mittig, 'font-weight': 700, 'font-size': 20 });
   if (o.loesung) {
     // Kraft der Mutter auf die steile Flanke A (fast senkrecht zur Flanke)
-    kraft(s, xA - 62, y0 - f.h / 2 + 8, xA - 6, y0 - f.h / 2 + 8, 'F', xA - 60, y0 - f.h / 2 - 4);
+    kraft(s, xA - 62, y0 - f.h / 2 + 8, xA - 6, y0 - f.h / 2 + 8, 'F', xA - 60, y0 - f.h / 2 - 4, { 'font-size': 20 });
     txt(s, xA - 70, 40, 'A: 3° → trägt die Hauptlast', { ...mittig, 'font-size': 16 });
     txt(s, xB + 60, 40, 'B: 30°', { ...mittig, 'font-size': 16 });
   }
