@@ -194,7 +194,7 @@ WISSEN.push(
     'A0 = 841 × 1189 mm = 1 m², Seitenverhältnis 1 : √2. Halbiert man die lange Seite, entsteht das nächste Format: A1 594 × 841, A2 420 × 594, A3 297 × 420, A4 210 × 297, A5 148 × 210. A0 bis A3 nur quer, A4 quer oder hoch. Zeichenfläche A4: 180 × 277 mm, A3: 277 × 390 mm.',
     'Normen-Auszug Tab. 44/1, Tabellenbuch S. 66', { bild: 'zg-formate', formel: 'A_n = 1 m² : 2^n' }),
   zg('zg-schriftfeld', 'Zeichnungsgrundlagen', 'bild', 'Schriftfeld',
-    'Das Schriftfeld steht rechts unten in der Zeichenfläche und ist 180 mm breit. Die Feldmasse sind frei. Erforderlich: Eigentümer, Titel (max. 25 Zeichen), Sachnummer (max. 16), Ausgabedatum, Dokumentenart, Zeichnungs-Ersteller, genehmigende Person. Massstab, Projektionssinnbild, Toleranzen und Oberflächenangaben stehen nach Tabellenbuch ausserhalb des Schriftfeldes.',
+    'Das Schriftfeld steht rechts unten in der Zeichenfläche und ist 180 mm breit. Die Feldmasse sind frei. Erforderlich: Eigentümer, Titel (max. 25 Zeichen), Sachnummer (max. 16), Ausgabedatum, Dokumentenart, Zeichnungs-Ersteller, genehmigende Person. Im Schulvordruck steht auch der Massstab im Schriftfeld (das Tabellenbuch zählt ihn nicht zu den Datenfeldern).',
     'Tabellenbuch S. 66', { bild: 'zg-schriftfeld' }),
   zg('zg-massstab', 'Zeichnungsgrundlagen', 'formel', 'Massstäbe',
     'Vergrösserungen 50 : 1, 20 : 1, 10 : 1, 5 : 1, 2 : 1. Natürliche Grösse 1 : 1. Verkleinerungen 1 : 2, 1 : 5, 1 : 10, 1 : 20, 1 : 50, 1 : 100, 1 : 200, 1 : 500, 1 : 1000. Die Masszahl ist immer das wirkliche Mass. Zu grosser Massstab: mehr Papier- und Reprokosten. Zu kleiner Massstab: mehr Kleinarbeit.',

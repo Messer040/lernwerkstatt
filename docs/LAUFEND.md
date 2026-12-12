@@ -9,11 +9,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| Fragen-Runde vorbereiten | LW Fragen-Runde vorbereiten | 12.12. 16:52 | 55 «Elias fragen»-Punkte gesichtet: 47 mit TB/NA/TopDesign/Klausuren geklärt, 5 später, 3 Fragen in `docs/FRAGEN.md`; neue Aufgaben A1–A7 in VERBESSERUNGEN |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| Fragen-Runde vorbereiten | LW Fragen-Runde vorbereiten | 12.12. 16:59 | 55 «Elias fragen»-Punkte gesichtet: 47 mit TB/NA/TopDesign/Klausuren geklärt, 5 später, 3 Fragen gestellt und beantwortet (zg13: Massstab im Schriftfeld); neue Aufgaben A1–A7 in VERBESSERUNGEN |
 | F72 Netzwerk und Relais RB S. 142 | LW F72 Netzwerk und Relais RB S. 142 | 12.12. 11:27 | gm5 jetzt Buchschaltung Bild 4 (R_ges = 5/8 · R, Buch 32 Ω), neu gm29 Relaisschaltung Bild 5 (R_1 = R_2 = 3 kΩ), Knotenpotenzial-Test, bildcheck ohne neue Funde |
 | P53 Grafcet und Ablaufsteuerung | LW 6 Agenten P30–P37 | 12.12. 11:03 | Neues Kapitel `steuerung/grafcet`: 45 Aufgaben gr1–gr45 (Schritte, Transitionen, Schrittentwicklung simuliert, Zeit 4s/X8, Aktionsarten, Signal-Zeit-Diagramm, alternativ/parallel, Weg-Schritt-Diagramm, Entwurf, Fehler finden, Ampel, Kaffeemaschine, Stanz-/Bohrvorrichtung), 19 Karten, 11 Nachschlagen, Buchtest, bildcheck 1–16 ohne Funde im Kapitel |
 | Q2 Kontrolle nach P39–P56 | LW 6 Agenten P30–P37 | 12.12. 10:39 | Bild-Check 1–16 ohne neue Funde (3126 Bilder, 2ba3a46): fr6/fr16, bo30, d8, w6, ke4/9/11, cnc cn17–cn23 behoben; Check mit `--kapitel`/`--fach`, Screenshots je Bild, Schrift vor dem Messen geladen, Fach für Fach; Tests 4× grün, «einmal rot» = Zeitlimite unter Last (jetzt 30 s) |

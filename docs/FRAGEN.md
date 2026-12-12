@@ -4,7 +4,14 @@ Stand: 12.12.2026. Es gab 55 offene «Elias fragen»-Punkte. 47 habe ich selbst 
 
 **So antwortest du:** Schreib einfach «F1: ja, F2: nein …». Kurz reicht.
 
-## Jetzt fragen (3 Fragen)
+## Antworten Elias 12.12.
+- **F1:** Der Massstab steht im Schriftfeld (unten bei Titel und Beschreibung), nicht auf der Zeichenfläche. → zg13, Formelkarte, Karte und Wissen angepasst.
+- **F2:** Keine Lösungen. → Buchaufgaben selbst rechnen, Bilder im RB-PDF ansehen (Aufgabe A3).
+- **F3:** Nur was im Buch steht. → Keine Temperaturtabelle, h22 fragt weiter nur die Reihenfolge.
+
+Zurzeit keine offenen Fragen.
+
+## Gestellte Fragen (beantwortet)
 
 ### F1 Massstab im Schriftfeld?
 **Was ich nicht weiss:** Hat euer Zeichnungsvordruck in der Schule ein Feld «Massstab»?

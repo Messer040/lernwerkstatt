@@ -10,7 +10,7 @@ export const grundlagen: Kapitel = {
   kurz: 'Normung (DIN, ISO, SNV), Formate und Schriftfeld, Massstäbe, Linienarten und Linienbreiten, Normschrift, Normzahlen',
   formeln: [
     { name: 'Formate Reihe A', f: 'A0 = 841 × 1189 mm (1 m²) · nächstes Format: lange Seite halbieren', g: 'A1 594 × 841 · A2 420 × 594 · A3 297 × 420 · A4 210 × 297 · A5 148 × 210 · Seiten 1 : √2' },
-    { name: 'Zeichenfläche und Schriftfeld', f: 'A4: 180 × 277 · A3: 277 × 390 · A2: 400 × 564 · A1: 574 × 811 · A0: 821 × 1159', g: 'A0 bis A3 nur quer, A4 quer oder hoch · Schriftfeld 180 mm breit, rechts unten · Massstab ausserhalb des Schriftfeldes' },
+    { name: 'Zeichenfläche und Schriftfeld', f: 'A4: 180 × 277 · A3: 277 × 390 · A2: 400 × 564 · A1: 574 × 811 · A0: 821 × 1159', g: 'A0 bis A3 nur quer, A4 quer oder hoch · Schriftfeld 180 mm breit, rechts unten · Massstab im Schriftfeld (Schulvordruck)' },
     { name: 'Massstab', f: 'l_Z = l_W · M', g: 'l_Z = Länge auf der Zeichnung, l_W = wirkliche Länge, M = 1 : 2 → 0,5 · Masszahl = immer das wirkliche Mass' },
     { name: 'Genormte Massstäbe', f: '50 : 1 · 20 : 1 · 10 : 1 · 5 : 1 · 2 : 1 · 1 : 1 · 1 : 2 · 1 : 5 · 1 : 10 · 1 : 20 · 1 : 50 · 1 : 100 …', g: 'Vergrösserung · natürlicher Massstab · Verkleinerung' },
     { name: 'Linienbreiten', f: 'A4, A3, A2: breit 0,5 · schmal 0,25 · A1, A0: breit 0,7 · schmal 0,35 (mm)', g: 'breit : schmal = 2 : 1 · Linienabstand ≥ 2 · d, mindestens 0,7 mm' },
@@ -29,7 +29,7 @@ export const grundlagen: Kapitel = {
   ],
   begriffe: [
     { wort: 'Zeichenfläche', erkl: 'Teil des Blattes innerhalb des Randes. Darin stehen die Ansichten und das Schriftfeld. A4: 180 × 277 mm.', frage: 'Wie heisst der Teil des Blattes innerhalb des Randes?', bild: () => blattBild({ f: 'A4', masse: true }) },
-    { wort: 'Schriftfeld', erkl: 'Feld rechts unten in der Zeichenfläche, 180 mm breit. Enthält z. B. Titel, Sachnummer, Ersteller und Datum.', frage: 'In welchem Feld stehen Titel, Sachnummer und Ersteller einer Zeichnung?', merk: 'Massstab und Toleranzen stehen nach Tabellenbuch ausserhalb.', bild: () => schriftfeldBild() },
+    { wort: 'Schriftfeld', erkl: 'Feld rechts unten in der Zeichenfläche, 180 mm breit. Enthält z. B. Titel, Sachnummer, Ersteller und Datum.', frage: 'In welchem Feld stehen Titel, Sachnummer und Ersteller einer Zeichnung?', merk: 'Im Schulvordruck steht auch der Massstab im Schriftfeld.', bild: () => schriftfeldBild() },
     { wort: 'Massstab', erkl: 'Verhältnis Länge auf der Zeichnung : wirkliche Länge. 1 : 2 = halb so gross, 2 : 1 = doppelt so gross.', frage: 'Wie heisst das Verhältnis zwischen der Länge auf der Zeichnung und der wirklichen Länge?', falle: 'Die Masszahl ist immer das wirkliche Mass.' },
     { wort: 'Liniengruppe', erkl: 'Satz aus breiter und schmaler Linienbreite im Verhältnis 2 : 1, z. B. 0,5 und 0,25 mm.', frage: 'Wie heisst ein Satz aus breiter und schmaler Linienbreite, z. B. 0,5 und 0,25 mm?' },
     { wort: 'Strich-Punktlinie, schmal', erkl: 'Linie 04.1 für Mittellinien, Symmetrielinien, Lochkreise und Teilkreise bei Verzahnungen.', frage: 'Mit welcher Linie zeichnet man Mittellinien und Lochkreise?', bild: () => linienTafel({ ids: ['04.1', '04.2', '05.1'] }) },

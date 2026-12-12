@@ -424,24 +424,24 @@ const FORMATE_A: Task[] = [
   }),
 
   task({
-    id: 'zg13', karte: 'formate', stufe: 1, familie: 'begruenden', src: 'nach Tabellenbuch S. 66 (Schriftfelder)',
+    id: 'zg13', karte: 'formate', stufe: 1, familie: 'begruenden', src: 'nach Tabellenbuch S. 66 (Schriftfelder), Massstab nach Schulvordruck (Elias 12.12.)',
     title: 'Schriftfeld: Breite und Inhalt',
     gen: () => ({ ja: pick(FELDER.filter((f) => f.pflicht && f.nr !== 1).map((f) => f.nr)), nein: ziehe(FELDER.filter((f) => !f.pflicht).map((f) => f.nr), 3), o: reihen(2) }),
-    text: () => 'Drei Fragen zum Schriftfeld nach Tabellenbuch.',
+    text: () => 'Drei Fragen zum Schriftfeld.',
     asks: (p) => [
       { k: 'a) Breite des Schriftfeldes', unit: 'mm', v: SCHRIFTFELD_BREITE, tol: 0.001, d: 0 },
-      wahl('b) Wo gibt man den Massstab der Zeichnung an?', p.o[0], 'ausserhalb des Schriftfeldes', [
-        ['in einem Feld im Schriftfeld', 'Nach Tabellenbuch gehören Massstab, Projektionssinnbild, Toleranzen und Oberflächenangaben nicht ins Schriftfeld. Viele Vorlagen haben trotzdem ein Feld dafür.'],
+      wahl('b) Wo gibt man den Massstab der Zeichnung an (Schulvordruck)?', p.o[0], 'in einem Feld im Schriftfeld', [
+        ['frei auf der Zeichenfläche', 'Auf der Zeichenfläche steht nur die Darstellung. Ein abweichender Massstab für eine Einzelheit steht in Klammern beim Kennbuchstaben, z. B. Z (5 : 1).'],
         ['nur in der Stückliste', 'Die Stückliste nennt die Teile, nicht den Massstab.'],
         ['nirgends, er ist immer 1 : 1', 'Es gibt viele Massstäbe. Man muss ihn angeben.'],
       ]),
       wahl('c) Welches Datenfeld ist erforderlich?', p.o[1], SF_KURZ[p.ja], p.nein.map((n) => [SF_KURZ[n], `«${SF_KURZ[n]}» ist freiwillig (optional).`] as [string, string])),
     ] as Ask[],
     fehler: () => [{ ask: 0, v: 210, msg: 'Das ist die Breite von A4. Das Schriftfeld ist 180 mm breit, so breit wie die Zeichenfläche von A4 im Hochformat.' }],
-    tipps: () => ['Die Zeichenfläche von A4 hoch ist 180 mm breit. Das Schriftfeld passt genau hinein.', 'Zeichnungsspezifische Angaben stehen auf dem Zeichnungsvordruck, nicht im Schriftfeld.', 'Erforderlich: Eigentümer, Titel, Sachnummer, Ausgabedatum, Dokumentenart, Ersteller, genehmigende Person.'],
+    tipps: () => ['Die Zeichenfläche von A4 hoch ist 180 mm breit. Das Schriftfeld passt genau hinein.', 'Im Schulvordruck hat der Massstab ein eigenes Feld im Schriftfeld.', 'Erforderlich: Eigentümer, Titel, Sachnummer, Ausgabedatum, Dokumentenart, Ersteller, genehmigende Person.'],
     loesung: (p) => [
       `a) Das Schriftfeld ist <b>${SCHRIFTFELD_BREITE} mm</b> breit. Die einzelnen Feldmasse sind nicht mehr vorgeschrieben.`,
-      'b) Massstab, Projektionssinnbild, Toleranzen und Oberflächenangaben stehen ausserhalb des Schriftfeldes auf dem Zeichnungsvordruck.',
+      'b) Im Schulvordruck steht der Massstab in einem Feld im Schriftfeld. Hinweis: Das Tabellenbuch (S. 66) zählt ihn nicht zu den Datenfeldern des Schriftfelds nach ISO 7200. In der Schule gilt der Vordruck.',
       `c) Erforderlich ist «${SF_KURZ[p.ja]}». Die anderen drei sind freiwillig.`,
     ],
   }),
