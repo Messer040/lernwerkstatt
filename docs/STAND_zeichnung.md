@@ -173,3 +173,10 @@
 - Zeichenbausteine für alle Kapitel in `app/src/core/draw/werkstueck.ts`: `kantenSymbol` (Felder a₁–a₃, Klammer, Kreis), `sammelangabe`, `zentrierAngabe` (muss/darf/darf nicht), `zentrierSchnitt` (Form A/B/R), `freistichDetail`/`freistichVereinfacht` (Form E/F), `butzenAngabe`, `neigungSymbol`, `hinweis`.
 - Buchtest `tests/werkstueckelemente-buch.test.ts`. Abweichung im NA: 1 : 7,142857 gibt gerechnet 7° 58' 11" (Buch 7° 58' 16").
 - 12.12.: Normbezeichnungen nach Normen-Auszug und TopDesign («Sechskantschraube ISO 4017-M12×80-8.8», Kurzform «6kt-Schr»), auch Sicherungsring, RWDR, O-Ring. Neue Aufgabe nb27. TB-Form nur als Hinweis.
+
+## Konstruktionsmethodik (12.12.2026, Chat «LW Konstruktionsmethodik»)
+- Neues Kapitel `zeichnung/konstruktionsmethodik` (neu/#/zeichnung/konstruktionsmethodik): 44 Aufgaben km1–km44 in 6 Lernkarten (Prozess und IPERKA, Planen, intuitive Lösungssuche, systematische Lösungssuche, Entscheiden und bewerten, Ausarbeiten und Dokumentation), 7 Formeln, 14 Karteikarten, 12 Nachschlagen. Prüfungsblock «Konstruktionsmethodik» der Teilprüfung 21./22.06.2027.
+- Quelle: TopDesign Kap. 13 (Buchseiten 213–230), Seiten als Bild angesehen. Eigene Worte und eigene Beispiele (Velohalter, Spannvorrichtung, Bohrmaschine, Händetrockner), Buchbeispiele Lampen-Drehgelenk und Kaffeemaschine gekennzeichnet.
+- Bilder `bilder.ts`: Phasentreppe, IPERKA-Kreis, Pflichtenheft-Stern, Zeitplan (Soll blau, Ist orange), morphologischer Kasten mit Lösungslinie, Black-Box, S-Diagramm mit Feldern 1–4, Bewertungstabelle, Gestaltvariation, Dokumentations-Ordner, Formular 635, Pinnwand.
+- Wertigkeit wie Tabelle S. 229: x = Σ(g · n) : (5 · Σg). Buchtest `tests/konstruktionsmethodik-buch.test.ts` (44/69 von 100 → 0,44/0,69; 54/60 von 95 → 0,57/0,63; 6 · 3 · 6 = 108).
+- Buch-Ungereimtheiten (in VERBESSERUNGEN): Text S. 229 «durch die Summe der Gewichtungsfaktoren teilen» vs. Tabelle «Gesamtwert : Idealwert»; «einfacher Zusammenbau» g = 2 (S. 228) vs. g = 3 (S. 229).
