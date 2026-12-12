@@ -305,3 +305,125 @@ export function stiftLoch(o: { bohrung: string; stift: string }): S {
   notiz(s, x0, y1 + 34, 'Platten im Schnitt');
   return gross(s, 19);
 }
+
+// ---------------- Bolzen (Machine World Kap. 2.3.6, Tabellenbuch S. 250) ----------------
+
+/** Zweite Schraffur (Gegenrichtung) für ein anliegendes Teil im Schnitt. */
+function schraffur2(s: S): string {
+  const id = `${s.getAttribute('data-mid')}hat2`;
+  if (!s.querySelector(`#${id}`)) {
+    s.querySelector('defs')!.append(el('pattern', { id, patternUnits: 'userSpaceOnUse', width: 7, height: 7, patternTransform: 'rotate(-45)' },
+      el('rect', { width: 7, height: 7, fill: '#d6dde6' }), el('line', { x1: 0, y1: 0, x2: 0, y2: 7, stroke: '#7c8796', 'stroke-width': 1.2 })));
+  }
+  return `url(#${id})`;
+}
+
+/** Beschriftung mit Hinweislinie (schmal, Punkt am Teil). */
+function hinweis(s: S, x: number, y: number, tx: number, ty: number, t: string, anchor: 'start' | 'end' | 'middle' = 'start') {
+  // Hinweislinie beginnt am Ende der unterstrichenen Beschriftung (Unterstrich = Bezugslinie), nicht im Text
+  const w = t.length * 10.5 + 6;
+  const x0 = anchor === 'start' ? tx : anchor === 'end' ? tx - w : tx - w / 2;
+  line(s, x0, ty + 5, x0 + w, ty + 5, { 'stroke-width': LB.schmal });
+  const xa = x < x0 ? x0 : x > x0 + w ? x0 + w : x0 + w / 2;
+  line(s, xa, ty + 5, x, y, { 'stroke-width': LB.schmal });
+  kreisEl(s, x, y, 3, { fill: C.INK });
+  txt(s, x0 + 3, ty, t, { 'font-size': 19 });
+}
+
+/**
+ * Bolzenverbindung als Gelenk (Schnitt durch die Bolzenachse): Gabel unten, Lasche dazwischen,
+ * Bolzen mit Kopf (ISO 2341), Scheibe und Splint auf der Splintseite.
+ * fehlt: ein Teil weglassen (für «Was fehlt?»). namen: Teile beschriften.
+ */
+export function bolzenVerbindung(o: { namen?: boolean; fehlt?: 'scheibe' | 'splint'; d?: string; titel?: string } = {}): S {
+  const s = blatt(430, o.titel ?? 'Bolzenverbindung (Gelenk)');
+  const cy = 190, d = 46, x0 = 150, xe = 488;
+  const gL = [210, 262], gR = [372, 424], la = [270, 364];
+  // Gabel: zwei Arme und Grund, geschnitten
+  [gL, gR].forEach(([a, b]) => rect(s, a, cy - 80, b - a, 200, { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit }));
+  rect(s, gL[0], cy + 120, gR[1] - gL[0], 44, { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit });
+  // Lasche (anderes Teil, Gegenschraffur), oben aus der Gabel heraus
+  rect(s, la[0], cy - 150, la[1] - la[0], 230, { fill: schraffur2(s), stroke: C.INK, 'stroke-width': LB.breit });
+  // Bolzen mit Kopf (nicht geschnitten)
+  pfad(s, `M${x0},${cy - 44} H${gL[0] - 2} V${cy - d / 2} H${xe - 4} L${xe},${cy - d / 2 + 4} V${cy + d / 2 - 4} L${xe - 4},${cy + d / 2} H${gL[0] - 2} V${cy + 44} H${x0} Z`, TEIL);
+  mittellinie(s, x0 - 16, cy, xe + 18, cy);
+  // Scheibe
+  if (o.fehlt !== 'scheibe') rect(s, gR[1], cy - 40, 12, 80, { fill: '#e9eef4', stroke: C.INK, 'stroke-width': LB.breit });
+  // Splint durch das Splintloch (Öse oben, Schenkel unten aufgebogen)
+  const xs = 455;
+  if (o.fehlt !== 'splint') {
+    rect(s, xs - 6, cy - d / 2 - 6, 12, d + 12, { fill: '#c9ced6', stroke: C.INK, 'stroke-width': LB.breit });
+    kreisEl(s, xs, cy - d / 2 - 16, 10, { fill: 'none', stroke: C.INK, 'stroke-width': LB.breit });
+    pfad(s, `M${xs - 4},${cy + d / 2 + 6} L${xs - 22},${cy + d / 2 + 30} M${xs + 4},${cy + d / 2 + 6} L${xs + 22},${cy + d / 2 + 30}`, { fill: 'none', stroke: C.INK, 'stroke-width': 3 });
+  } else {
+    kreisEl(s, xs, cy, 6, { fill: '#fff', stroke: C.INK, 'stroke-width': LB.schmal });
+  }
+  if (o.d) massV(s, cy - d / 2, cy + d / 2, 318, o.d, 318);
+  if (o.namen) {
+    hinweis(s, 180, cy - 30, 40, 70, 'Bolzen');
+    hinweis(s, 236, cy + 90, 40, 330, 'Gabel');
+    hinweis(s, 300, cy - 120, 380, 40, 'Lasche');
+    if (o.fehlt !== 'scheibe') hinweis(s, gR[1] + 6, cy + 34, 520, 330, 'Scheibe');
+    if (o.fehlt !== 'splint') hinweis(s, xs + 8, cy - d / 2 - 22, 520, 80, 'Splint');
+  }
+  notiz(s, 40, 405, 'Schnitt durch die Bolzenachse, nicht massstäblich');
+  return gross(s, 19);
+}
+
+/** Bolzen ohne Kopf (ISO 2340) oder mit Kopf (ISO 2341), Form B mit Splintloch, bemasst wie im Tabellenbuch. */
+export function bolzenMasse(o: { kopf: boolean; d?: string; d1?: string; dk?: string; k?: string; le?: string; l?: string; titel?: string }): S {
+  const s = blatt(360, o.titel ?? (o.kopf ? 'Bolzen mit Kopf, Form B' : 'Bolzen ohne Kopf, Form B'));
+  const cy = 170, h = 80, xa = 170, xe = 500, kw = 40, hk = 130, ri = 9, le = 46;
+  if (o.kopf) pfad(s, `M${xa - kw + 4},${cy - hk / 2} H${xa} V${cy + hk / 2} H${xa - kw + 4} L${xa - kw},${cy + hk / 2 - 4} V${cy - hk / 2 + 4} Z`, TEIL);
+  pfad(s, `M${xa + (o.kopf ? 0 : 5)},${cy - h / 2} H${xe - 5} L${xe},${cy - h / 2 + 5} V${cy + h / 2 - 5} L${xe - 5},${cy + h / 2} H${xa + (o.kopf ? 0 : 5)} ${o.kopf ? '' : `L${xa},${cy + h / 2 - 5} V${cy - h / 2 + 5}`} Z`, TEIL);
+  // Splintlöcher (Seitenansicht: Kreis mit Mittellinien)
+  const loecher = o.kopf ? [xe - le] : [xa + le, xe - le];
+  loecher.forEach((x) => { kreisEl(s, x, cy, ri, { fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }); mittellinie(s, x, cy - ri - 12, x, cy + ri + 12); });
+  mittellinie(s, xa - (o.kopf ? kw : 0) - 16, cy, xe + 16, cy);
+  const yU = cy + (o.kopf ? hk / 2 : h / 2);
+  if (o.l) massH(s, xa, xe, yU + 50, o.l, o.kopf ? cy + hk / 2 : cy + h / 2, cy + h / 2);
+  if (o.k && o.kopf) massH(s, xa - kw, xa, cy - hk / 2 - 30, o.k, cy - hk / 2, cy - hk / 2, { aussen: true });
+  if (o.le) massH(s, xe - le, xe, cy - h / 2 - 34, o.le, cy - ri, cy - h / 2);
+  if (o.d) massV(s, cy - h / 2, cy + h / 2, xe + 50, o.d, xe);
+  if (o.dk && o.kopf) massV(s, cy - hk / 2, cy + hk / 2, xa - kw - 46, o.dk, xa - kw);
+  if (o.d1) {
+    const x = loecher[loecher.length - 1];
+    line(s, x - 6, cy + 7, x - 60, yU + 18, { 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') });
+    txt(s, x - 64, yU + 26, o.d1, { 'font-size': 20, 'text-anchor': 'end', fill: C.L });
+  }
+  return gross(s, 19);
+}
+
+/** Zylinderstift im Sackloch (Machine World Aufgabe 2.3.3): eingeschlossene Luft, Demontage schwierig. Lösungen zeigen. */
+export function sackloch(o: { art: 'problem' | 'durch' | 'innen' }): S {
+  const s = blatt(360, o.art === 'problem' ? 'Zylinderstift im Sackloch' : o.art === 'durch' ? 'Lösung: Durchgangsloch' : 'Lösung: Stift mit Innengewinde');
+  const x0 = 90, x1 = 550, y0 = 70, ym = 150, y1 = 290, sx = 320, d = 50;
+  const tief = o.art === 'durch' ? y1 : 250;
+  // Platte oben (Durchgangsbohrung) und Grundplatte (Sackloch bis «tief»)
+  rect(s, x0, y0, sx - d / 2 - x0, ym - y0, { fill: schraffur2(s), stroke: C.INK, 'stroke-width': LB.breit });
+  rect(s, sx + d / 2, y0, x1 - sx - d / 2, ym - y0, { fill: schraffur2(s), stroke: C.INK, 'stroke-width': LB.breit });
+  rect(s, x0, ym, sx - d / 2 - x0, y1 - ym, { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit });
+  rect(s, sx + d / 2, ym, x1 - sx - d / 2, y1 - ym, { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit });
+  if (o.art !== 'durch') {
+    rect(s, sx - d / 2, tief, d, y1 - tief, { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit });
+    pfad(s, `M${sx - d / 2},${tief} L${sx},${tief + 14} L${sx + d / 2},${tief}`, { fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit });
+  }
+  // Stift von y0 + 10 bis 220 (unten bleibt ein Hohlraum)
+  const ys = y0 + 4, yu = 220;
+  pfad(s, `M${sx - d / 2 + 4},${ys} H${sx + d / 2 - 4} L${sx + d / 2},${ys + 4} V${yu - 4} L${sx + d / 2 - 4},${yu} H${sx - d / 2 + 4} L${sx - d / 2},${yu - 4} V${ys + 4} Z`, TEIL);
+  if (o.art === 'innen') {
+    // Innengewinde im Stift: verdeckt (Strichlinie), Abziehschraube angedeutet
+    [-1, 1].forEach((k) => line(s, sx + k * 12, ys, sx + k * 12, ys + 56, { 'stroke-dasharray': '8 4', 'stroke-width': LB.breit }));
+    [-1, 1].forEach((k) => line(s, sx + k * 15, ys, sx + k * 15, ys + 50, { 'stroke-dasharray': '8 4', 'stroke-width': LB.schmal }));
+    notiz(s, sx + d / 2 + 14, ys - 12, 'Innengewinde zum Abziehen', { fill: C.INK });
+  }
+  mittellinie(s, sx, y0 - 22, sx, y1 + 22);
+  if (o.art === 'problem') {
+    rect(s, sx - d / 2 + 2, yu + 2, d - 4, tief - yu - 2, { fill: '#fde7d6', stroke: C.V, 'stroke-width': 2, 'stroke-dasharray': '5 3' });
+    txt(s, sx + d / 2 + 14, yu + 22, 'Luft eingeschlossen', { fill: C.V, 'font-weight': 600, 'font-size': 19 });
+    txt(s, sx - d / 2 - 14, yu + 22, '?', { fill: C.V, 'font-weight': 700, 'font-size': 26, 'text-anchor': 'end' });
+  }
+  if (o.art === 'durch') txt(s, sx + d / 2 + 14, y1 - 14, 'von unten austreiben', { fill: C.M, 'font-weight': 600, 'font-size': 19 });
+  notiz(s, x0, y1 + 40, 'Teile im Schnitt, Stift ungeschnitten');
+  return gross(s, 19);
+}

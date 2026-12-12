@@ -101,3 +101,29 @@ export function stiftPassung(d: number, welle: 'm6' | 'h8') {
   const r = (x: number) => Math.round(x * 1000) / 1000;
   return { GoB: r(GoB), GuB: r(GuB), GoW: r(GoW), GuW: r(GuW), PSH: r(GoB - GuW), PUH: r(GuB - GoW), PSM: r(GuB - GoW) };
 }
+
+// ---------- Machine World Kap. 2.3 (Buchpaket P58, 12.12.2026) ----------
+
+/**
+ * Bolzen ohne Kopf ISO 2340 und mit Kopf ISO 2341 (Tabellenbuch S. 250, DIN EN 22340/22341).
+ * d h11 Nenn-Ø, d1 H13 Splintloch-Ø (= Nenngrösse des Splints), dk h14 Kopf-Ø, k js14 Kopfhöhe,
+ * le Abstand Splintloch-Mitte bis Bolzenende, lVon/lBis Längenbereich.
+ */
+export interface BolzenZeile { d: number; d1: number; dk: number; k: number; le: number; lVon: number; lBis: number }
+export const BOLZEN: BolzenZeile[] = [
+  [3, 0.8, 5, 1, 1.6, 6, 30], [4, 1, 6, 1, 2.2, 8, 40], [5, 1.2, 8, 1.6, 2.9, 10, 50], [6, 1.6, 10, 2, 3.2, 12, 60],
+  [8, 2, 14, 3, 3.5, 16, 80], [10, 3.2, 18, 4, 4.5, 20, 100], [12, 3.2, 20, 4, 5.5, 24, 120], [14, 4, 22, 4, 6, 28, 140],
+  [16, 4, 25, 4.5, 6, 30, 160], [18, 5, 28, 5, 7, 35, 180], [20, 5, 30, 5, 8, 40, 200], [22, 5, 33, 5.5, 8, 45, 200],
+  [24, 6.3, 36, 6, 9, 50, 200],
+].map(([d, d1, dk, k, le, lVon, lBis]) => ({ d, d1, dk, k, le, lVon, lBis }));
+export const bolzen = (d: number) => BOLZEN.find((z) => z.d === d)!;
+
+/** Wanddicke s der Spannstifte (Tabellenbuch S. 249): schwere Ausführung ISO 8752, leichte ISO 13337. */
+export const SPANN_S: Record<number, { schwer: number; leicht: number }> = {
+  2: { schwer: 0.4, leicht: 0.2 }, 2.5: { schwer: 0.5, leicht: 0.25 }, 3: { schwer: 0.6, leicht: 0.3 }, 4: { schwer: 0.8, leicht: 0.5 },
+  5: { schwer: 1, leicht: 0.5 }, 6: { schwer: 1.2, leicht: 0.75 }, 8: { schwer: 1.5, leicht: 0.75 }, 10: { schwer: 2, leicht: 1 },
+  12: { schwer: 2.5, leicht: 1 }, 16: { schwer: 3, leicht: 1.5 }, 20: { schwer: 4, leicht: 2 },
+};
+
+/** Wirksame Querschnittsfläche S = n · π · d² : 4 (n = 1 einschnittig, 2 zweischnittig; Machine World S. 36). */
+export const scherflaeche = (d: number, n: number) => n * kreis(d);

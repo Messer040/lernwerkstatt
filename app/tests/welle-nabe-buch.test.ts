@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { findeKapitel } from '../src/faecher';
 import {
-  dErf, feder, fu, htrNabe, kegelstiftGross, kreis, ltr, nennlaenge, pvorh, pzul, stiftKraft, stiftPassung, stiftWahl,
+  bolzen, dErf, feder, fu, scherflaeche, SPANN_S, htrNabe, kegelstiftGross, kreis, ltr, nennlaenge, pvorh, pzul, stiftKraft, stiftPassung, stiftWahl,
 } from '../src/faecher/maschinen/welle-nabe/rechnen';
 import type { NumAsk } from '../src/core/types';
 
@@ -180,6 +180,30 @@ describe('Zufallswerte unabhängig nachgerechnet (ohne rechnen.ts)', () => {
       const [l1, lw] = num(t, p);
       expect(l1).toBeCloseTo(lt, 6);
       expect(lw).toBeGreaterThanOrEqual(lt + b - 1e-9);
+    }
+  });
+});
+
+describe('Machine World Kap. 2.3–2.4 (P58)', () => {
+  it('Aufgabe 2.4.6: d = 30 mm → Passfeder h = 7, b = 8', () => {
+    expect(feder(30)).toMatchObject({ b: 8, h: 7 });
+  });
+  it('Aufgabe 2.3.7: Kegelstift Nenn-⌀ 10, L 40 → D = 10,8 mm', () => {
+    expect(kegelstiftGross(10, 40)).toBeCloseTo(10.8, 10);
+    expect(werte('wn28')).toEqual([10.8]);
+  });
+  it('Aufgabe 2.3.9: Zylinderstift ISO 2338-6×80 als Querstift (zweischnittig) → S = 56,55 mm²', () => {
+    expect(scherflaeche(6, 2)).toBeCloseTo(56.549, 3);
+    expect(werte('wn35')[0]).toBeCloseTo(56.549, 3);
+  });
+  it('Aufgabe 2.3.6: Bolzen ISO 2341-B-16×70 → Splintloch 4 mm (Splint ISO 1234-4×…), Tabellenbuch S. 250', () => {
+    expect(bolzen(16)).toMatchObject({ d1: 4, dk: 25, k: 4.5, le: 6 });
+    expect(werte('wn39')).toEqual([4, 25, 4.5, 6]);
+  });
+  it('Spannstift: Faustregel 0,1 · d / 0,2 · d liegt nahe am Tabellenbuch (S. 249)', () => {
+    for (const [d, z] of Object.entries(SPANN_S)) {
+      expect(Math.abs(z.schwer - 0.2 * Number(d))).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(z.leicht - 0.1 * Number(d))).toBeLessThanOrEqual(0.25);
     }
   });
 });

@@ -10,10 +10,10 @@ import { fmt, pick, rng } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { exaktNum } from '../../../core/pruefen';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
-import { lasche } from '../../werkstoff/festigkeit/bilder';
+import { bolzen as scherBild, lasche } from '../../werkstoff/festigkeit/bilder';
 import * as B from './bilder';
 import {
-  FALL_TEXT, NENNLAENGEN, P_ZUL_BOHRUNG, RE, TAU_ZUL, dErf, feder, federB, fu, htrNabe, kegelstiftGross, keilAnzug, kreis,
+  BOLZEN, FALL_TEXT, NENNLAENGEN, P_ZUL_BOHRUNG, RE, SPANN_S, TAU_ZUL, bolzen, dErf, scherflaeche, feder, federB, fu, htrNabe, kegelstiftGross, keilAnzug, kreis,
   ltr, nennlaenge, pvorh, pzul, stiftKraft, stiftPassung, stiftWahl, type Fall, type Feder, type Form,
 } from './rechnen';
 
@@ -31,6 +31,9 @@ const TB252 = 'Tabellenbuch S. 252';
 const TB253 = 'Tabellenbuch S. 253';
 const NA277 = 'Normen-Auszug S. 277';
 const KREATIV = 'eigene Aufgabe';
+// Machine World (Swissmem 2014), Schulbuch Maschinentechnik: Kap. 2.3 Stifte und Bolzen S. 33–42, Kap. 2.4 Welle-Nabe S. 43–52.
+const MW = (s: string) => `Machine World S. ${s}`;
+const TB250 = 'Tabellenbuch S. 250';
 
 // ---------- Formatieren und Antworten ----------
 const N = (v: number) => `${fmt(v, 0)} N`;
@@ -205,6 +208,39 @@ const ZWECK: [string, string, string][] = [
   ['Zwei Teile sollen nach dem Zerlegen wieder genau gleich zusammenpassen.', 'Passstift', 'Passstifte sichern die Lage.'],
   ['Ein Zahnrad soll auf der Welle mitgenommen werden.', 'Befestigungsstift', 'Befestigungsstifte verbinden kraft- oder formschlüssig.'],
   ['Bei Überlast soll der Stift brechen, damit das Getriebe ganz bleibt.', 'Abscherstift', 'Abscherstifte verhindern Schäden an Bauteilen.'],
+];
+
+// ---------- Machine World Kap. 2.3 (P58) ----------
+const ZYL_BEZ: { norm: string; art: string; tol: 'm6' | 'h8'; tolWarum: string; bez: (l: number) => string }[] = [
+  { norm: 'ISO 2338', art: 'ungehärtet', tol: 'h8', tolWarum: 'Bei ISO 2338 steht die Toleranzklasse in der Bezeichnung: hier h8.', bez: (l) => `Zylinderstift ISO 2338-6 h8×${l}-St` },
+  { norm: 'ISO 8734', art: 'gehärtet', tol: 'm6', tolWarum: 'Gehärtete Zylinderstifte (ISO 8734) haben m6 (Tabellenbuch S. 249).', bez: (l) => `Zylinderstift ISO 8734-6×${l}-A-St` },
+  { norm: 'ISO 8735', art: 'gehärtet, mit Innengewinde', tol: 'm6', tolWarum: 'Gehärtete Zylinderstifte haben m6 (Machine World S. 35).', bez: (l) => `Zylinderstift ISO 8735-6×${l}-A-St` },
+];
+type StiftK = 'zyl' | 'kgl' | 'kerb' | 'spann' | 'bolzen';
+const STIFT_K: Record<StiftK, string> = { zyl: 'Zylinderstift', kgl: 'Kegelstift', kerb: 'Kerbstift', spann: 'Spannstift', bolzen: 'Bolzen' };
+const RUETTEL: Record<StiftK, boolean> = { zyl: false, kgl: false, kerb: true, spann: true, bolzen: false };
+const BEURTEILEN: [string, StiftK, string][] = [
+  ['Aus Federstahl, Bohrung H12, mehrfach verwendbar', 'spann', 'Federstahl, H12 und mehrfach verwendbar: Das ist der Spannstift.'],
+  ['Drei Kerbwulstpaare, nur bohren, rüttelfest', 'kerb', 'Kerbwulste, die sich beim Eintreiben verformen: Das ist der Kerbstift.'],
+  ['Kegelig ausreiben, leicht lösbar, für oft zu lösende Verbindungen', 'kgl', 'Kegelige Bohrung, leicht lösbar, Lochaufweitung wird ausgeglichen: Das ist der Kegelstift.'],
+  ['Meist als Passstift, Bohrung ausgerieben, Toleranz m6 oder h8', 'zyl', 'Passstift in geriebener Bohrung mit m6 oder h8: Das ist der Zylinderstift.'],
+  ['Kurze Achse für bewegliche Verbindungen, axial sichern', 'bolzen', 'Kurze Achse, kein Drehmoment, mit Splint gesichert: Das ist der Bolzen.'],
+  ['Zentriert besser als ein Zylinderstift', 'kgl', 'Die fertigungsbedingte Zentriergenauigkeit ist beim Kegelstift besser (Machine World S. 37).'],
+];
+const KATEGORIE = ['Passstift', 'Befestigungsstift', 'Sicherungselement', 'Bauelement'];
+const KAT_WHY: Record<string, string> = {
+  Passstift: 'Passstift: sichert die genaue Lage zweier Teile.',
+  Befestigungsstift: 'Befestigungsstift: verbindet Teile miteinander.',
+  Sicherungselement: 'Sicherungselement (Abscherstift): schert bei Überlast ab.',
+  Bauelement: 'Bauelement: Der Stift ist selbst ein Bauteil, z. B. ein Federhalter.',
+};
+/** Situation, Kategorie, Begründung, hervorgehobener Stift im Bild (0–3). */
+const VERWENDUNG: [string, string, string, number][] = [
+  ['Die zwei Hälften eines Getriebegehäuses sollen nach dem Zerlegen wieder genau gleich zusammenpassen.', 'Passstift', 'Die Stifte sichern die Lage der Gehäusehälften.', 0],
+  ['Ein Handhebel wird mit einem Querstift auf seiner Welle festgemacht.', 'Befestigungsstift', 'Der Stift verbindet Hebel und Welle.', 0],
+  ['Ein Typenschild wird mit Kerbnägeln an einem Gehäuse befestigt.', 'Befestigungsstift', 'Kerbnägel befestigen wenig beanspruchte Teile.', 1],
+  ['Zwei Flanschnaben sind über gekerbte Stifte verbunden. Bei Überlast scheren die Stifte an der Eindrehung ab.', 'Sicherungselement', 'Der Sollbruchquerschnitt unterbricht den Kraftfluss und schützt die Maschine.', 1],
+  ['Ein Stift ragt aus einer Platte und hält das Ende einer Zugfeder.', 'Bauelement', 'Der Stift ist hier selbst ein Bauteil (Federhalterung).', 0],
 ];
 
 const FAELLE: Fall[] = ['I', 'II', 'III'];
@@ -786,9 +822,9 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'wn28', karte: 'stifte', stufe: 1, familie: 'schaetzen', src: `${KREATIV} (Verjüngung nach ${FK438})`,
+    id: 'wn28', karte: 'stifte', stufe: 1, familie: 'schaetzen', src: `${MW('41')}, Aufgabe 2.3.7 (Verjüngung nach ${FK438})`,
     title: 'Kopfrechnen: Kegelstift 1 : 50',
-    gen: erst({ d: 5, l: 40 }, () => ({ d: pick([3, 4, 5, 6, 8, 10, 12]), l: pick([20, 25, 30, 40, 50, 60, 80, 100]) })),
+    gen: erst({ d: 10, l: 40 }, () => ({ d: pick([3, 4, 5, 6, 8, 10, 12]), l: pick([20, 25, 30, 40, 50, 60, 80, 100]) })),
     draw: (p) => B.kegelstift({ d: `d = ${p.d}`, l: `l = ${p.l}`, D: 'D = ?' }),
     text: (p) => `Ohne Taschenrechner: Ein Kegelstift hat den Nenndurchmesser ${l(`d = ${p.d} mm`)} und die Länge ${l(`l = ${p.l} mm`)}. Die Verjüngung ist 1 : 50. Wie gross ist der Durchmesser am dicken Ende?`,
     asks: (p) => [mmAsk('D', kegelstiftGross(p.d, p.l), 2)],
@@ -845,6 +881,174 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Die Bohrungswand drückt auf den halben Umfang. Man rechnet mit der Projektion: Rechteck d · s.', 'p = F : A.', 'Vergleiche mit p_zul aus Fachkunde S. 439, Tabelle 1.'],
     loesung: (p) => { const A = p.d * p.s, pv = p.F / A; return [`a) ${eq(`A = d · s = ${p.d} mm · ${p.s} mm = ${A} mm²`)}`, `b) ${eq(`p = F : A = ${N(p.F)} : ${A} mm² = ${Pt(pv)}`)}`, `c) ${pv <= P_ZUL_BOHRUNG[p.w] ? 'Ja' : 'Nein'}: ${Pt(pv)} ${pv <= P_ZUL_BOHRUNG[p.w] ? '≤' : '>'} ${P_ZUL_BOHRUNG[p.w]} N/mm².`]; },
   }),
+  // ================= Machine World Kap. 2.3: Stifte (P58) =================
+  task({
+    id: 'wn31', karte: 'stifte', stufe: 1, familie: 'begruenden', src: `${MW('35')}, Aufgabe 2.3.1; ${TB249}`,
+    title: 'Bezeichnung eines Zylinderstifts lesen',
+    gen: erst({ i: 1, l: 32, o: [[0, 1, 2], [0, 1, 2]] }, () => ({ i: Math.floor(Math.random() * ZYL_BEZ.length), l: pick([16, 20, 24, 28, 32, 40, 50]), o: [mische(3), mische(3)] })),
+    draw: (p) => B.stiftLoch({ bohrung: '⌀6 H7', stift: `⌀6 ${ZYL_BEZ[p.i].tol}` }),
+    text: (p) => `Auf der Stückliste steht <b>${ZYL_BEZ[p.i].bez(p.l)}</b>. a) Welche Ausführung ist das? b) Welche Toleranzklasse hat der Durchmesser? c) Wie lang ist der Stift?`,
+    asks: (p) => {
+      const z = ZYL_BEZ[p.i];
+      return [
+        wahl('a) Ausführung', p.o[0], z.art, ZYL_BEZ.filter((x) => x.art !== z.art).map((x) => [x.art, `${x.norm} ist der Zylinderstift ${x.art}.`] as [string, string])),
+        wahl('b) Toleranzklasse von d', p.o[1], z.tol, (['m6', 'h8', 'h11'] as const).filter((x) => x !== z.tol).map((x) => [x, z.tolWarum] as [string, string])),
+        ex('c) l', 'mm', p.l),
+      ];
+    },
+    tipps: () => ['Die Normnummer sagt die Ausführung: ISO 2338 ungehärtet, ISO 8734 gehärtet, ISO 8735 gehärtet mit Innengewinde.', 'Bei ISO 2338 steht die Toleranzklasse in der Bezeichnung (m6 oder h8). Gehärtete Stifte haben m6.', 'Aufbau: Benennung, Norm, d × l, Form, Werkstoff (Tabellenbuch S. 248).'],
+    loesung: (p) => {
+      const z = ZYL_BEZ[p.i];
+      return [`a) ${z.norm}: Zylinderstift ${z.art}.`, `b) ${z.tol}. ${z.tolWarum}`, `c) l = ${p.l} mm.`, 'Machine World nennt für Zylinderstifte die Toleranzklassen h11, h8, h6 und m6. Das Tabellenbuch (S. 249) führt ISO 2338 in m6 und h8, ISO 8734 in m6. Gerechnet und abgefragt wird nach dem Tabellenbuch.'];
+    },
+  }),
+
+  task({
+    id: 'wn32', karte: 'stifte', stufe: 2, familie: 'begruenden', src: `${MW('35–40')}, Aufgabe 2.3.5`,
+    title: 'Stiftverbindungen beurteilen',
+    gen: () => ({ w: mische(BEURTEILEN.length).slice(0, 2), r: pick(['zyl', 'kgl', 'kerb', 'spann'] as StiftK[]), o: [mische(5), mische(5), mische(2)] }),
+    draw: () => B.stifte(['zylinder', 'kegel', 'kerb', 'spann'], { namen: true }),
+    text: (p) => `Beurteile die Stiftverbindungen. Zu welchem Element passt die Aussage? a) «${BEURTEILEN[p.w[0]][0]}» b) «${BEURTEILEN[p.w[1]][0]}» c) Ist eine Verbindung mit ${STIFT_K[p.r]} rüttelfest?`,
+    asks: (p) => [
+      ...p.w.map((i, n) => {
+        const [, r, warum] = BEURTEILEN[i];
+        return wahl(`${'ab'[n]}) ${BEURTEILEN[i][0]}`, p.o[n], STIFT_K[r], (Object.keys(STIFT_K) as StiftK[]).filter((x) => x !== r).map((x) => [STIFT_K[x], warum] as [string, string]));
+      }),
+      wahl(`c) ${STIFT_K[p.r]} rüttelfest?`, p.o[2], RUETTEL[p.r] ? 'Ja, rüttelfest' : 'Nein, nicht rüttelfest', [[RUETTEL[p.r] ? 'Nein, nicht rüttelfest' : 'Ja, rüttelfest', 'Rüttelfest sind Kerbstift und Spannstift: Sie sitzen federnd oder verformt in der Bohrung. Zylinder- und Kegelstift sind nicht rüttelfest.']]),
+    ],
+    tipps: () => ['Zylinder- und Kegelstift: Bohrung ausreiben, nicht rüttelfest. Kerb- und Spannstift: nur bohren, rüttelfest.', 'Kegelstift: leicht lösbar, Lochaufweitung wird bei häufigem Ein- und Ausbau ausgeglichen. Spannstift: Federstahl, mehrfach verwendbar.', 'Bolzen: kurze Achse für bewegliche Verbindungen, kein Drehmoment, axial sichern.'],
+    loesung: (p) => [...p.w.map((i, n) => `${'ab'[n]}) ${STIFT_K[BEURTEILEN[i][1]]}: ${BEURTEILEN[i][2]}`), `c) ${STIFT_K[p.r]}: ${RUETTEL[p.r] ? 'rüttelfest' : 'nicht rüttelfest'} (Machine World S. 35–38).`],
+  }),
+
+  task({
+    id: 'wn33', karte: 'stifte', stufe: 1, familie: 'begruenden', src: `${MW('34')}, Aufgabe 2.3.8`,
+    title: 'Passstift, Befestigungsstift, Sicherungselement oder Bauelement?',
+    gen: () => ({ i: Math.floor(Math.random() * VERWENDUNG.length), o: [mische(4), mische(3)] }),
+    draw: (p) => B.stifte(['zylinder', 'kerb', 'kegel', 'spann'], { namen: true, hervor: VERWENDUNG[p.i][3] }),
+    text: (p) => `${VERWENDUNG[p.i][0]} a) Wozu dient der Stift hier? b) Zwei Passstifte an einem Gehäusedeckel werden unsymmetrisch angeordnet. Warum?`,
+    asks: (p) => {
+      const [, r, warum] = VERWENDUNG[p.i];
+      return [
+        wahl('a) Verwendung', p.o[0], r, KATEGORIE.filter((k) => k !== r).map((k) => [k, `${KAT_WHY[k]} Hier: ${warum}`] as [string, string])),
+        wahl('b) unsymmetrisch', p.o[1], 'Der Deckel passt nur in einer Lage.', [['Die Stifte tragen so mehr Kraft.', 'Die Kraft ändert sich nicht. Die Anordnung verhindert eine falsche Montage.'], ['Die Bohrungen lassen sich so leichter reiben.', 'Das Reiben ist gleich. Unsymmetrisch heisst: nur eine Einbaulage möglich.']]),
+      ];
+    },
+    tipps: () => ['Passstift: sichert die genaue Lage. Befestigungsstift: verbindet Teile.', 'Sicherungselement (Abscherstift): schert bei Überlast ab. Bauelement: der Stift ist selbst ein Bauteil, z. B. Federhalter.', 'Unsymmetrisch angeordnete Passstifte: lagerichtige Montage.'],
+    loesung: (p) => [`a) ${VERWENDUNG[p.i][1]}: ${VERWENDUNG[p.i][2]}`, 'b) Unsymmetrisch angeordnete Passstifte erlauben nur eine Einbaulage (lagerichtige Montage, Machine World S. 34).'],
+  }),
+
+  task({
+    id: 'wn34', karte: 'stifte', stufe: 2, familie: 'waswaere', src: `${MW('35–36, 40')}, Aufgabe 2.3.3`,
+    title: 'Zylinderstift im Sackloch: Was ist das Problem?',
+    gen: () => ({ o: [mische(4), mische(4), mische(3)] }),
+    draw: () => B.sackloch({ art: 'problem' }),
+    text: () => 'Ein Zylinderstift wird in eine geriebene Bohrung gepresst. Die Bohrung in der Grundplatte ist ein Sackloch. a) Welches Problem entsteht? b) Wie löst du es? c) Wie tief soll ein Zylinderstift ⌀d ungefähr in jeder Bohrung stecken?',
+    asks: (p) => [
+      wahl('a) Problem', p.o[0], 'Die Luft kann nicht entweichen. Der Stift lässt sich nicht austreiben.', [['Der Stift kann im Sackloch nicht ausgerichtet werden.', 'Der Stift richtet sich in der geriebenen Bohrung von selbst aus. Das Problem ist die eingeschlossene Luft und die Demontage.'], ['Das Sackloch lässt sich nicht bohren und nicht reiben.', 'Ein Sackloch lässt sich bohren und reiben. Das Problem: Luft und Demontage.'], ['Der Stift wird im Sackloch auf Biegung belastet.', 'Die Belastung ist gleich. Das Problem: Luft und Demontage.']]),
+      wahl('b) Lösung', p.o[1], 'Durchgangsloch oder Zylinderstift mit Innengewinde', [['Stift mit kleinerer Toleranzklasse h11 wählen', 'Ein loser Stift sichert die Lage nicht mehr genau. Besser: Durchgangsloch oder Stift mit Innengewinde.'], ['Sackloch tiefer bohren', 'Die Luft bleibt eingeschlossen, und austreiben geht immer noch nicht.'], ['Stift vor dem Einpressen kühlen', 'Das hilft beim Fügen, nicht beim Lösen.']]),
+      wahl('c) Länge im Loch', p.o[2], 'etwa d', [['etwa d : 2', 'Zu kurz: Der Stift kippt. Machine World: Länge in der Bohrung etwa gleich dem Durchmesser.'], ['etwa 3 · d', 'Unnötig lang: mehr Reibarbeit beim Reiben. Etwa d genügt.']]),
+    ],
+    tipps: () => ['Was passiert mit der Luft unter dem Stift?', 'Für die Demontage braucht ein Zylinderstift ein Durchgangsloch. Ausnahme: Zylinderstift mit Innengewinde (zum Abziehen).', 'Machine World: Länge des Stiftes in der Bohrung etwa gleich dem Durchmesser.'],
+    loesung: () => [
+      'a) Die Luft im Sackloch wird zusammengepresst und kann nicht entweichen. Ausbauen geht nicht, denn von unten kommt man nicht an den Stift.',
+      'b) Durchgangsloch (von unten austreiben) oder Zylinderstift mit Innengewinde (mit einer Schraube abziehen). Auch eine Entlüftung (Längsrille) hilft beim Einpressen.',
+      'c) Etwa d tief in jeder Bohrung. Oft wird eine Seite eingepresst und die andere mit Spiel gefügt: So geht der Stift bei der Wartung nicht verloren.',
+    ],
+    loesungsbild: () => B.sackloch({ art: 'innen' }),
+  }),
+
+  task({
+    id: 'wn35', karte: 'stifte', stufe: 1, familie: 'rechnen', src: `${MW('36 und 42')}, Aufgabe 2.3.9`,
+    title: 'Wirksame Querschnittsfläche S',
+    gen: erst({ d: 6, l: 80, n: 2 as 1 | 2 }, () => ({ d: pick([3, 4, 5, 6, 8, 10, 12]), l: pick([20, 30, 40, 60, 80]), n: pick([1, 2] as const) })),
+    draw: (p) => scherBild({ schnitte: p.n, d: `d = ${p.d}`, F: 'F', zeigeSchnitte: true, titel: p.n === 2 ? 'Querstift: zweischnittig' : 'zwei Platten: einschnittig' }),
+    text: (p) => `${p.n === 2 ? `Ein Hebel ist mit einem <b>Zylinderstift ISO 2338-${p.d}×${p.l}-St</b> quer auf seiner Welle befestigt.` : `Zwei aufeinanderliegende Platten sind mit einem <b>Zylinderstift ISO 2338-${p.d}×${p.l}-St</b> verbunden.`} Wie gross ist die wirksame Querschnittsfläche ${l('S')}, die für die Kraftübertragung genutzt wird?`,
+    asks: (p) => [mmAsk2('S', scherflaeche(p.d, p.n))],
+    fehler: (p) => [
+      ...(p.n === 2 ? [{ ask: 0, v: kreis(p.d), msg: 'Ein Querstift wird an zwei Stellen abgeschert (zweischnittig): S = 2 · π · d² : 4.' }] : [{ ask: 0, v: 2 * kreis(p.d), msg: 'Zwei Platten: Der Stift wird nur an einer Stelle abgeschert (einschnittig).' }]),
+      { ask: 0, v: p.d * p.l, msg: 'd · l ist die projizierte Fläche für die Flächenpressung. Für die Abscherung zählt der Kreisquerschnitt.' },
+    ],
+    tipps: (p) => ['Zähle die Trennfugen, durch die der Stift geht.', p.n === 2 ? 'Querstift durch Nabe und Welle: zwei Fugen, also zweischnittig.' : 'Zwei Platten: eine Fuge, also einschnittig.', 'S = n · π · d² : 4. Die Länge l spielt keine Rolle.'],
+    loesung: (p) => [`${p.n === 2 ? 'Zweischnittig' : 'Einschnittig'}: n = ${p.n}.`, eq(`S = n · π · d² : 4 = ${p.n} · π · (${p.d} mm)² : 4 = ${fmt(scherflaeche(p.d, p.n), 2)} mm²`), 'Die Länge l braucht man für die Flächenpressung in der Bohrung (projizierte Fläche d × Länge), nicht für die Abscherung.'],
+  }),
+
+  task({
+    id: 'wn36', karte: 'stifte', stufe: 2, familie: 'schaetzen', src: `${MW('38')}; ${TB249}`,
+    title: 'Spannstift: Wanddicke leicht oder schwer',
+    gen: () => ({ d: pick([4, 5, 6, 8, 10, 12, 16, 20]), schwer: Math.random() < 0.5, o: [mische(3)] }),
+    draw: () => B.stifte(['spann', 'zylinder', 'kerb', 'kegel'], { namen: true, hervor: 0 }),
+    text: (p) => `Ein Spannstift ${l(`d = ${p.d} mm`)} in ${p.schwer ? 'schwerer Ausführung (ISO 8752)' : 'leichter Ausführung (ISO 13337)'}. a) Schätze die Wanddicke ${l('s')} mit der Faustregel aus Machine World. b) Lies ${l('s')} im Tabellenbuch ab. c) Wie wird die Aufnahmebohrung gefertigt?`,
+    asks: (p) => [mmAsk('a) s (Faustregel)', (p.schwer ? 0.2 : 0.1) * p.d, 2), exaktNum({ k: 'b) s (Tabellenbuch)', unit: 'mm', v: SPANN_S[p.d][p.schwer ? 'schwer' : 'leicht'], d: 2 }),
+      wahl('c) Bohrung', p.o[0], `nur gebohrt, ⌀${p.d} H12`, [[`gerieben, ⌀${p.d} H7`, 'Ausreiben ist beim Spannstift nicht nötig. Die Bohrung hat H12.'], [`gebohrt, ⌀${fmt(p.d - 0.2 * p.d)} mm`, 'Die Bohrung hat den Nenndurchmesser d (H12). Der Stift federt beim Einpressen zusammen.']])],
+    tipps: () => ['Machine World: leichte Ausführung Wanddicke 0,1 · d, schwere 0,2 · d.', 'Tabellenbuch S. 249: Zeile s ISO 8752 (schwer) bzw. ISO 13337 (leicht).', 'Spannstift: kein Ausreiben, Bohrung H12 = Nenndurchmesser.'],
+    loesung: (p) => {
+      const tb = SPANN_S[p.d][p.schwer ? 'schwer' : 'leicht'];
+      return [`a) ${eq(`s ≈ ${p.schwer ? '0,2' : '0,1'} · d = ${p.schwer ? '0,2' : '0,1'} · ${p.d} mm = ${fmt((p.schwer ? 0.2 : 0.1) * p.d, 2)} mm`)} (Faustregel Machine World)`, `b) Tabellenbuch: s = ${fmt(tb, 2)} mm.`, `c) Nur bohren: ⌀${p.d} H12.`, 'Hinweis: Die Faustregel ist eine Näherung. Gerechnet und abgefragt wird mit dem Wert aus dem Tabellenbuch.'];
+    },
+  }),
+
+  // ================= Machine World Kap. 2.3.6: Bolzen (P58) =================
+  task({
+    id: 'wn37', karte: 'bolzen', stufe: 1, familie: 'begruenden', src: `${MW('39')}; ${TB250}`,
+    title: 'Bolzen: Eigenschaften',
+    gen: () => ({ o: [mische(3), mische(4), mische(4), mische(3)] }),
+    draw: () => B.bolzenVerbindung({ namen: true }),
+    text: () => 'Ein Bolzen verbindet Gabel und Lasche eines Gelenks. a) Was überträgt ein Bolzen nicht? b) Welche Toleranzklasse hat ein Bolzen meist? c) Welche Toleranzen empfiehlt Machine World für die Bohrung? d) Warum braucht es einen Splint?',
+    asks: (p) => [
+      wahl('a) überträgt nicht', p.o[0], 'ein Drehmoment', [['eine Querkraft', 'Querkräfte überträgt der Bolzen: Er wird auf Abscherung und Biegung belastet.'], ['eine Gelenkbewegung', 'Das Gelenk soll beweglich sein. Ein Bolzen ist eine kurze Achse: kein Drehmoment.']]),
+      wahl('b) Bolzen', p.o[1], 'h11', [['m6', 'm6 haben Passstifte. Bolzen: meist h11.'], ['P9', 'P9 ist die Nutbreite für Passfedern.'], ['H7', 'H7 ist eine Bohrungstoleranz.']]),
+      wahl('c) Bohrung', p.o[2], 'H11, H8 oder D10', [['P9 oder N9', 'Das sind Toleranzen für Passfedernuten.'], ['H12', 'H12 hat die Bohrung für Spannstifte.'], ['m6 oder h8', 'Das sind Toleranzen von Stiften (Wellen), nicht von Bohrungen.']]),
+      wahl('d) Splint', p.o[3], 'Der Bolzen muss axial gesichert werden.', [['Der Splint überträgt das Drehmoment.', 'Ein Bolzen überträgt kein Drehmoment. Der Splint sichert ihn axial.'], ['Der Splint zentriert die Lasche.', 'Zentriert wird durch Bolzen und Bohrung. Der Splint verhindert, dass der Bolzen herauswandert.']]),
+    ],
+    tipps: () => ['Bolzen sind kurze «Achsen» zum beweglichen Verbinden.', 'Bolzen meist h11. Bohrung H11, H8 oder D10: Spiel, damit das Gelenk dreht.', 'Bolzen müssen axial gesichert werden (Splint, Sicherungsring).'],
+    loesung: () => ['a) Kein Drehmoment: Ein Bolzen ist eine kurze Achse. Er wird auf Abscherung, Biegung und Flächenpressung belastet.', 'b) Bolzen meist h11 (Tabellenbuch S. 250: d h11).', 'c) Bohrung H11, H8 oder D10: immer Spiel, damit sich das Gelenk bewegt.', 'd) Axiale Sicherung, z. B. mit Scheibe und Splint.'],
+  }),
+
+  task({
+    id: 'wn38', karte: 'bolzen', stufe: 1, familie: 'bild', src: `${MW('41')}, Aufgabe 2.3.6; Tabellenbuch S. 247`,
+    title: 'Bolzenverbindung: Was fehlt?',
+    gen: () => ({ f: pick(['scheibe', 'splint', 'nichts'] as const), o: [mische(3), mische(3)] }),
+    draw: (p) => B.bolzenVerbindung({ fehlt: p.f === 'nichts' ? undefined : p.f }),
+    text: () => 'Das Bild zeigt eine Bolzenverbindung (Gelenk) im Schnitt. a) Fehlt ein Teil? b) Wo sitzt die Scheibe ISO 8738 für Bolzen?',
+    asks: (p) => {
+      const n = { scheibe: 'Die Scheibe fehlt.', splint: 'Der Splint fehlt.', nichts: 'Nichts fehlt.' } as const;
+      const w = { scheibe: 'Zwischen Gabel und Splint fehlt die Scheibe.', splint: 'Im Splintloch steckt kein Splint: Der Bolzen ist nicht gesichert.', nichts: 'Bolzen mit Kopf, Scheibe und Splint sind da.' } as const;
+      return [
+        wahl('a) Fehlt ein Teil?', p.o[0], n[p.f], (['scheibe', 'splint', 'nichts'] as const).filter((x) => x !== p.f).map((x) => [n[x], w[p.f]] as [string, string])),
+        wahl('b) Scheibe', p.o[1], 'nur auf der Splintseite', [['nur unter dem Bolzenkopf', 'Der Kopf hat eine grosse Auflage. Die Scheibe gehört auf die Splintseite (Tabellenbuch S. 247).'], ['auf beiden Seiten', 'Tabellenbuch S. 247: Scheibe für Bolzen nur auf der Splintseite.']]),
+      ];
+    },
+    tipps: () => ['Zähle die Teile: Bolzen mit Kopf, Gabel, Lasche, Scheibe, Splint.', 'Der Splint steckt im Splintloch und sichert den Bolzen axial.', 'Tabellenbuch S. 247: Scheiben für Bolzen ISO 2340/2341 nur auf der Splintseite.'],
+    loesung: (p) => [{ scheibe: 'a) Die Scheibe fehlt.', splint: 'a) Der Splint fehlt. Ohne Splint wandert der Bolzen heraus.', nichts: 'a) Nichts fehlt.' }[p.f], 'b) Die Scheibe ISO 8738 sitzt nur auf der Splintseite, zwischen Gabel und Splint.', 'Machine World Aufgabe 2.3.6: Bolzen ISO 2341-B-16×70-St, Scheibe ISO 8738-16-160 HV, Splint ISO 1234-4×40-St.'],
+    loesungsbild: () => B.bolzenVerbindung({ namen: true }),
+  }),
+
+  task({
+    id: 'wn39', karte: 'bolzen', stufe: 2, familie: 'rechnen', src: `${TB250}; ${MW('41')}, Aufgabe 2.3.6`,
+    title: 'Bolzen mit Kopf aus der Tabelle',
+    gen: erst({ d: 16, l: 70 }, () => { const z = pick(BOLZEN.filter((x) => x.d >= 6)); return { d: z.d, l: pick([40, 50, 60, 70, 80, 100].filter((x) => x >= z.lVon && x <= z.lBis)) }; }),
+    draw: () => B.bolzenMasse({ kopf: true, d: 'd', d1: '⌀d₁', dk: 'd_k', k: 'k', le: 'l_e', l: 'l' }),
+    text: (p) => `Für ein Gelenk ist der <b>Bolzen ISO 2341-B-${p.d}×${p.l}-St</b> vorgesehen. Lies im Tabellenbuch a) den Splintloch-Durchmesser ${l('d₁')}, b) den Kopfdurchmesser ${l('d_k')}, c) die Kopfhöhe ${l('k')} und d) den Abstand ${l('l_e')} der Splintloch-Mitte vom Bolzenende.`,
+    asks: (p) => { const z = bolzen(p.d); return [ex('a) d₁', 'mm', z.d1), ex('b) d_k', 'mm', z.dk), ex('c) k', 'mm', z.k), ex('d) l_e', 'mm', z.le)]; },
+    tipps: (p) => ['Tabellenbuch S. 250: Bolzen ohne Kopf und mit Kopf (ISO 2340, ISO 2341).', `Spalte d = ${p.d} mm.`, 'Der Splint hat als Nenngrösse den Splintloch-Durchmesser d₁.'],
+    loesung: (p) => { const z = bolzen(p.d); return [`Spalte d = ${p.d} mm (h11):`, eq(`d₁ = ${fmt(z.d1)} mm, d_k = ${z.dk} mm, k = ${fmt(z.k)} mm, l_e = ${fmt(z.le)} mm`), `Passender Splint: Splint ISO 1234-${fmt(z.d1)} × … (Länge nach Klemmlänge). Form B = mit Splintloch.`]; },
+  }),
+
+  task({
+    id: 'wn40', karte: 'bolzen', stufe: 2, familie: 'begruenden', src: `${MW('39')}, Aufgabe 2.3.2; ${TB250}`,
+    title: 'Normbezeichnung eines Bolzens lesen',
+    gen: () => ({ kopf: Math.random() < 0.5, form: pick(['A', 'B'] as const), d: pick([8, 10, 12, 16, 20]), l: pick([40, 50, 60, 80]), o: [mische(3), mische(3), mische(3)] }),
+    draw: () => scherBild({ schnitte: 2, d: 'd', F: 'F', titel: 'Gabelkopf mit Bolzen' }),
+    text: (p) => `<b>Bolzen ISO ${p.kopf ? 2341 : 2340}-${p.form}-${p.d}×${p.l}-St</b>. a) Hat der Bolzen einen Kopf? b) Was bedeutet Form ${p.form}? c) Was bedeutet «St»?`,
+    asks: (p) => [
+      wahl('a) Kopf', p.o[0], p.kopf ? 'mit Kopf (ISO 2341)' : 'ohne Kopf (ISO 2340)', [[p.kopf ? 'ohne Kopf (ISO 2340)' : 'mit Kopf (ISO 2341)', 'ISO 2340 = ohne Kopf, ISO 2341 = mit Kopf.'], ['mit Gewindezapfen (DIN 1445)', 'Der Bolzen mit Gewindezapfen hat eine eigene Norm (DIN 1445).']]),
+      wahl(`b) Form ${p.form}`, p.o[1], p.form === 'B' ? 'mit Splintloch' : 'ohne Splintloch', [[p.form === 'B' ? 'ohne Splintloch' : 'mit Splintloch', 'Form A ohne, Form B mit Splintloch.'], ['mit Innengewinde', 'Die Form sagt nur, ob ein Splintloch da ist.']]),
+      wahl('c) St', p.o[2], 'Automatenstahl', [['nichtrostender Stahl', 'Nichtrostend wäre A1 oder C1.'], ['Stahlguss', 'St steht bei Bolzen für Automatenstahl (Tabellenbuch S. 250).']]),
+    ],
+    tipps: () => ['ISO 2340: ohne Kopf, ISO 2341: mit Kopf.', 'Form A ohne Splintloch, Form B mit Splintloch (beim Bolzen ohne Kopf zwei Löcher).', 'St = Automatenstahl.'],
+    loesung: (p) => [`a) ISO ${p.kopf ? '2341: mit Kopf' : '2340: ohne Kopf'}.`, `b) Form ${p.form}: ${p.form === 'B' ? `mit Splintloch${p.kopf ? '' : 'en (an beiden Enden)'}` : 'ohne Splintloch'}.`, `c) St = Automatenstahl. d = ${p.d} mm (h11), l = ${p.l} mm.`],
+  }),
+
 ];
 
 function mmAsk2(k: string, v: number): NumAsk { return { k, unit: 'mm²', v, d: 2 }; }

@@ -10,7 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | P57 MW Gewinde und Schrauben | LW 3 Agenten P57 P58 A6/A7 | `zeichnung/gewinde`, `maschinen/schrauben` | 12.12. 17:55 | 12.12. 18:07: Gewinde MW 2.1 fertig (neue Karte «Gewindearten und Gewindemasse», gw35–gw47, Buchtest) | Schrauben MW 2.2 (sv37–sv46), Bilder prüfen |
-| P58 MW Stifte, Welle-Nabe, Kegel | LW 3 Agenten P57 P58 A6/A7 | `maschinen/welle-nabe`, `maschinen/kegel` | 12.12. 17:55 | – | MW S. 33–59 lesen, Abgleich |
+| P58 MW Stifte, Welle-Nabe, Kegel | LW 3 Agenten P57 P58 A6/A7 | `maschinen/welle-nabe`, `maschinen/kegel` | 12.12. 17:55 | 12.12. 18:08: Stifte und Bolzen nach MW 2.3 (wn31–wn40, Karte «Bolzen», 3 neue Bilder) | Welle-Nabe nach MW 2.4 (Passungscharakter, Keil, Keilwelle, Vergleich), dann Kegel 2.5 |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |

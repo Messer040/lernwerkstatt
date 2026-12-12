@@ -1,4 +1,4 @@
-// Kapitel «Welle-Nabe-Verbindungen und Stifte» (Buchpaket P36, 11.12.2026).
+// Kapitel «Welle-Nabe-Verbindungen und Stifte» (Buchpaket P36, 11.12.2026; Abgleich Machine World Kap. 2.3–2.4 im Paket P58, 12.12.2026).
 // Formelzeichen wie Rechenbuch Metall S. 181 und Tabellenbuch S. 233 (Passfeder), Fachkunde S. 439 und Tabellenbuch S. 44 (Scherung).
 // Darstellung von Keilwellen und Zahnwellen auf der Zeichnung: Kapitel «Federn und Keilwellen darstellen» (zeichnung/federn-keilwellen).
 // Kegelpressverband: Kapitel «Kegel», Querpressverband: Kapitel «Pressverband», Stift-Bezeichnungen: Kapitel «Normbezeichnungen».
@@ -9,8 +9,8 @@ import * as B from './bilder';
 
 export const welleNabe: Kapitel = {
   id: 'welle-nabe',
-  title: 'Welle-Nabe-Verbindungen und Stifte',
-  kurz: 'Passfeder (Tabelle, tragende Länge, Flächenpressung), Keil, Scheibenfeder, Keil-, Zahn- und Polygonwelle, Spannelemente, Stiftarten, Stiftpassung und Scherung',
+  title: 'Welle-Nabe-Verbindungen, Stifte und Bolzen',
+  kurz: 'Passfeder (Tabelle, tragende Länge, Flächenpressung), Keil, Scheibenfeder, Keil-, Zahn- und Polygonwelle, Spannelemente, Stiftarten, Stiftpassung und Scherung, Bolzen',
   formeln: [
     { name: 'Umfangskraft am Fugendurchmesser', f: eq(`${f('F_u')} = ${m('M_t')} · 2 : ${l('d_1')}`), g: 'aus M_t = F_u · d_1 : 2. M_t in N·m, d_1 in m → F_u in N (Rechenbuch S. 181, Tabellenbuch S. 233)' },
     { name: 'Tragende Länge', f: `${eq(`${l('l_tr')} = ${l('l')} − ${l('b')}`)} (Form A, C) · ${eq(`${l('l_tr')} = ${l('l')}`)} (Form B)`, g: 'runde Stirnflächen tragen nicht' },
@@ -25,12 +25,16 @@ export const welleNabe: Kapitel = {
     { name: 'Mindestdurchmesser Stift', f: `${eq(`S_erf = ${f('F')} : (τ_a zul · n)`)} · ${eq(`${l('d')} = √(4 · S_erf : π)`)}`, g: 'τ_a zul ungehärtet: ruhend 80, schwellend 60, wechselnd 40 N/mm²' },
     { name: 'Flächenpressung in der Bohrung', f: eq(`p = ${f('F')} : A`), g: 'A = d · s projizierte Fläche. p_zul z. B. S235 70, E295 75, EN-GJL-150 50 N/mm² (schwellend)' },
     { name: 'Kegelstift', f: eq(`D = ${l('d')} + ${l('l')} : 50`), g: 'Verjüngung 1 : 50, Nenndurchmesser d = kleiner Durchmesser' },
+    { name: 'Wirksame Querschnittsfläche', f: eq(`S = n · π · ${l('d')}² : 4`), g: 'n = 1 einschnittig, n = 2 zweischnittig (Querstift, Gabel). Machine World S. 36' },
+    { name: 'Spannstift: Wanddicke', f: `leicht ${eq(`s ≈ 0,1 · ${l('d')}`)} · schwer ${eq(`s ≈ 0,2 · ${l('d')}`)}`, g: 'Faustregel Machine World S. 38. Genaue Werte: Tabellenbuch S. 249 (ISO 13337 leicht, ISO 8752 schwer). Bohrung H12' },
+    { name: 'Bolzen', f: 'Bolzen h11 · Bohrung H11, H8 oder D10', g: 'kurze Achse, kein Drehmoment, axial sichern (Scheibe und Splint). ISO 2340 ohne Kopf, ISO 2341 mit Kopf; Form A ohne, Form B mit Splintloch (Tabellenbuch S. 250)' },
   ],
   karten: [
     { id: 'arten', title: 'Arten von Welle-Nabe-Verbindungen', ziel: 'Du ordnest Passfeder, Keil, Keil-, Zahn- und Polygonwelle und Spannelemente nach Form- und Kraftschluss und wählst die passende Verbindung.' },
     { id: 'passfeder', title: 'Passfeder: Tabelle und Masse', ziel: 'Du liest b, h, t_1, t_2 aus dem Tabellenbuch, kennst die Formen A, B, C und berechnest l_tr und h_tr.', hilfreich: ['arten'] },
     { id: 'pressung', title: 'Passfeder: Flächenpressung', ziel: 'Du berechnest F_u und p_vorh, machst den Spannungsnachweis und bestimmst die nötige Länge.', hilfreich: ['passfeder'] },
-    { id: 'stifte', title: 'Stifte und Scherung', ziel: 'Du unterscheidest die Stiftarten, rechnest Spiel und Übermass im Stiftloch und weist Querstifte auf Abscherung nach.' },
+    { id: 'stifte', title: 'Stifte und Scherung', ziel: 'Du unterscheidest die Stiftarten, liest ihre Bezeichnung, ordnest sie Passstift, Befestigungsstift, Sicherungselement und Bauelement zu und weist Querstifte auf Abscherung nach.' },
+    { id: 'bolzen', title: 'Bolzen', ziel: 'Du kennst Eigenschaften und Toleranzen von Bolzen, liest ihre Bezeichnung und die Masse im Tabellenbuch und sicherst sie mit Scheibe und Splint.', hilfreich: ['stifte'] },
   ],
   begriffe: [
     { wort: 'Welle-Nabe-Verbindung', erkl: 'Verbindet eine Nabe (Zahnrad, Riemenscheibe, Kupplung) drehfest mit der Welle, damit das Drehmoment übertragen wird.', frage: 'Wie heisst jede Verbindung, die ein Zahnrad drehfest mit seiner Welle verbindet?' },
@@ -44,6 +48,9 @@ export const welleNabe: Kapitel = {
     { wort: 'Kraftschluss', erkl: 'Druck in der Fuge und Reibung übertragen das Moment, z. B. Spannelemente, Klemmnabe, Pressverband.', frage: 'Wie heisst die Übertragung über Druck und Reibung, ohne Nut in der Welle?', bild: () => B.profil('klemm', { name: true }) },
     { wort: 'Passstift', erkl: 'Stift zur Lagesicherung: Teile passen nach dem Zerlegen wieder genau. Meist Zylinderstift m6 in H7.', frage: 'Wie heisst ein Stift, der die Lage von zwei Teilen sichert?' },
     { wort: 'Kegelstift', erkl: 'Stift mit Verjüngung 1 : 50. Nenndurchmesser = kleiner Durchmesser. Wird eingetrieben.', frage: 'Welcher Stift hat eine Verjüngung von 1 : 50?', bild: () => B.kegelstift({ d: 'd', l: 'l', D: 'd + l : 50' }) },
+    { wort: 'Bolzen', erkl: 'Kurze Achse zum beweglichen Verbinden von Maschinenteilen. Überträgt kein Drehmoment, Toleranz meist h11, muss axial gesichert werden.', frage: 'Wie heisst die kurze Achse, die Gabel und Lasche eines Gelenks beweglich verbindet?', merk: 'ISO 2340 ohne Kopf, ISO 2341 mit Kopf. Form B = mit Splintloch.', bild: () => B.bolzenVerbindung({ namen: true }) },
+    { wort: 'Kerbstift', erkl: 'Stift mit drei Kerbwulstpaaren am Umfang (120° versetzt). Sie verformen sich beim Eintreiben. Kein Ausreiben, rüttelfest.', frage: 'Welcher Stift hat drei Kerbwulstpaare und sitzt ohne Ausreiben rüttelfest in der Bohrung?' },
+    { wort: 'Spannstift', erkl: 'Geschlitzte Hülse aus Federstahl. Bohrung H12, kein Ausreiben, rüttelfest, mehrfach verwendbar. Leichte (ISO 13337) und schwere Ausführung (ISO 8752).', frage: 'Welcher geschlitzte Stift aus Federstahl sitzt federnd in einer Bohrung H12?' },
     { wort: 'Abscherstift', erkl: 'Stift als Sollbruchstelle: Er schert bei Überlast ab und schützt teure Bauteile.', frage: 'Wie heisst ein Stift, der bei Überlast absichtlich bricht?' },
   ],
   erkl: {
