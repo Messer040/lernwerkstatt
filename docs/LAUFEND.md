@@ -14,6 +14,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P46 Urformen und additive Fertigung | LW 6 Agenten P30–P37 | `fertigung/urformen` | 12.12. 00:37 | – | siehe BUECHER.md |
 | P52 Pneumatik | LW 6 Agenten P30–P37 | `steuerung/pneumatik` | 12.12. 09:32 | – | siehe BUECHER.md |
 | P47 Umformen und Schneiden | LW P47 Umformen | `fertigung/umformen` | 12.12. 09:36 | – | Buchseiten lesen, Kapitel anlegen |
+| P54 CNC-Grundlagen | LW P54 CNC | `fertigung/cnc` | 12.12. 09:37 | – | Buchseiten lesen, Kapitel anlegen |
 | Q2 Kontrolle nach P39–P55: Bild-Check-Funde in fertigen Kapiteln (u. a. logik/lo8), Tests stabil | LW 6 Agenten P30–P37 | nur fertige Kapitel (nicht fertigung/urformen, werkstoff/kunststoffe, werkstoff/pruefung, steuerung/pneumatik) | 12.12. 09:35 | – | Funde sammeln |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
