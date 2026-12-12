@@ -64,8 +64,8 @@ function grundAufgaben(): Task[] {
       const ok = p.art === 'direkt' ? D : I;
       return [wahl('Wegmessung', p.o, ok, [
         [p.art === 'direkt' ? I : D, p.art === 'direkt' ? 'Indirekt misst ein Drehgeber an der Spindel. Hier liegt ein Strichmassstab am Bett.' : 'Direkt läge ein Strichmassstab am Schlitten. Hier misst eine Strichscheibe an der Spindel.'],
-        ['Absolute Drehzahlmessung', 'Die Drehzahl misst der Tachogenerator am Spindelmotor. Hier geht es um den Weg des Schlittens.'],
-        ['Optische Werkzeugvermessung', 'Die Werkzeugvermessung geschieht im Voreinstellgerät, nicht am Vorschubantrieb.'],
+        ['Drehzahlmessung am Motor', 'Die Drehzahl misst der Tachogenerator am Spindelmotor. Hier geht es um den Weg des Schlittens.'],
+        ['Werkzeugvermessung', 'Die Werkzeugvermessung geschieht im Voreinstellgerät, nicht am Vorschubantrieb.'],
       ])];
     },
     tipps: () => ['Direkt: Die Messeinrichtung sitzt am Schlitten selbst (Strichmassstab).', 'Indirekt: Ein Drehgeber zählt die Umdrehungen der Vorschubspindel.'],
@@ -83,7 +83,7 @@ function grundAufgaben(): Task[] {
     text: (p) => `Die Maschine hat ein ${p.art === 'inkremental' ? 'inkrementales' : 'absolutes'} Wegmesssystem (Bild). Nach einem Stromausfall schaltest du sie wieder ein. Was musst du tun, bevor die Steuerung die Schlittenposition kennt?`,
     asks: (p) => {
       const ink = 'Zuerst den Referenzpunkt anfahren';
-      const abs = 'Nichts, die Position ist sofort bekannt';
+      const abs = 'Nichts, die Position ist bekannt';
       return [wahl('Vorgehen', p.o, p.art === 'inkremental' ? ink : abs, [
         [p.art === 'inkremental' ? abs : ink, p.art === 'inkremental' ? 'Ein inkrementales System zählt nur Schritte. Nach dem Ausschalten fehlt der Zählerstand.' : 'Beim absoluten System hat jede Stelle des Massstabs einen eigenen Wert. Ein Referenzlauf ist nicht nötig.'],
         ['Den Werkstücknullpunkt neu antasten', 'W ist in der Steuerung gespeichert (Nullpunktverschiebung). Es fehlt nur die Schlittenposition.'],
@@ -91,7 +91,7 @@ function grundAufgaben(): Task[] {
       ])];
     },
     tipps: () => ['Inkrementell = Schritte zählen. Absolut = jeder Ort hat eine Nummer.', 'Wer nur zählt, braucht nach dem Einschalten einen bekannten Startpunkt.'],
-    loesung: (p) => [`Richtig: ${r(p.art === 'inkremental' ? 'zuerst den Referenzpunkt anfahren' : 'nichts, die Position ist sofort bekannt')}.`, 'Inkremental: Die Summe der Zählimpulse gibt den Weg. Nach dem Einschalten fährt man eine Referenzmarke an. Absolut: Codierte Spuren geben jeder Stelle einen Wert.'],
+    loesung: (p) => [`Richtig: ${r(p.art === 'inkremental' ? 'zuerst den Referenzpunkt anfahren' : 'nichts, die Position ist bekannt')}.`, 'Inkremental: Die Summe der Zählimpulse gibt den Weg. Nach dem Einschalten fährt man eine Referenzmarke an. Absolut: Codierte Spuren geben jeder Stelle einen Wert.'],
   }),
 
   task({
@@ -317,7 +317,7 @@ function grundAufgaben(): Task[] {
   (() => {
     const L: Frage[] = [
       { t: 'Wo legst du den Werkstücknullpunkt W bei einem Drehteil meistens hin?', ok: 'In die Drehachse auf die rechte Stirnfläche', falsch: [['In die Drehachse an die Anschlagfläche des Futters', 'Dort liegt meist der Maschinennullpunkt M.'], ['Auf die Spitze des Drehmeissels', 'Das ist der Schneidenpunkt P des Werkzeugs.'], ['Auf den Aussendurchmesser am Futter', 'X wird ab der Drehachse gemessen (Durchmesser). W gehört in die Achse.']], warum: 'In der Drehachse gibt X direkt den Durchmesser aus der Zeichnung. Auf der Stirnfläche lässt sich W leicht antasten.' },
-      { t: 'Eine Platte ist vom Punkt links unten aus bemasst. Wo legst du W beim Fräsen hin?', ok: 'In die Ecke links unten, wo die Masse beginnen', falsch: [['In die Mitte der Platte', 'Die Masse beginnen in der Ecke. In der Mitte müsstest du alles umrechnen.'], ['Auf den Maschinennullpunkt M', 'M ist fest. Dann müsstest du jedes Mass um die Lage im Arbeitsraum verschieben.'], ['Auf den Referenzpunkt R', 'R dient der Wegmessung, nicht dem Programmieren.']], warum: 'W so wählen, dass möglichst viele Koordinaten direkt aus der Zeichnung kommen. Bei Bezugsbemassung liegt W im Bemassungsursprung.' },
+      { t: 'Eine Platte ist vom Punkt links unten aus bemasst. Wo legst du W beim Fräsen hin?', ok: 'In die Ecke links unten', falsch: [['In die Mitte der Platte', 'Die Masse beginnen in der Ecke. In der Mitte müsstest du alles umrechnen.'], ['Auf den Maschinennullpunkt M', 'M ist fest. Dann müsstest du jedes Mass um die Lage im Arbeitsraum verschieben.'], ['Auf den Referenzpunkt R', 'R dient der Wegmessung, nicht dem Programmieren.']], warum: 'W so wählen, dass möglichst viele Koordinaten direkt aus der Zeichnung kommen. Bei Bezugsbemassung liegt W im Bemassungsursprung.' },
     ];
     const F = fragen(L);
     return task({
@@ -635,6 +635,7 @@ function steuerungAufgaben(): Task[] {
     { t: 'Eine einfache Maschine dreht nur zylindrische Absätze und Planflächen.', ok: 1 },
     { t: 'Eine Kontur mit Schrägen und Radien wird gefräst.', ok: 2 },
     { t: 'Eine Punktschweissmaschine setzt Schweisspunkte an festen Stellen.', ok: 0 },
+    { t: 'Ein Handhabungsgerät legt Werkstücke ab: zuerst nur in X, dann nur in Y verfahren.', ok: 1 },
   ];
   const EBENEN: { t: string; ok: string }[] = [
     { t: 'Senkrecht-Fräsmaschine: Ein Kreisbogen liegt in der Ebene von X und Y (Draufsicht).', ok: 'G17' },
@@ -745,14 +746,14 @@ const MONO = (t: string) => `<code>${t}</code>`;
 function programmAufgaben(): Task[] {
   // Satz aus dem Tabellenbuch S. 359
   const WOERTER: { w: string; ok: string; falsch: [string, string][] }[] = [
-    { w: 'N30', ok: 'Satznummer 30', falsch: [['Werkzeug Nummer 30', 'Das Werkzeug ruft man mit T auf.'], ['Drehzahl 30 1/min', 'Die Drehzahl steht unter S.']] },
-    { w: 'G96', ok: 'Konstante Schnittgeschwindigkeit', falsch: [['Konstante Drehzahl', 'Konstante Drehzahl ist G97.'], ['Vorschub in mm je Umdrehung', 'Vorschub je Umdrehung ist G95.']] },
+    { w: 'N30', ok: 'Satznummer 30', falsch: [['Werkzeug 30', 'Das Werkzeug ruft man mit T auf.'], ['Drehzahl 30 1/min', 'Die Drehzahl steht unter S.']] },
+    { w: 'G96', ok: 'Konstante Schnittgeschwindigkeit', falsch: [['Konstante Vorschubgeschwindigkeit', 'Vorschubgeschwindigkeit in mm/min ist G94.'], ['Konstante Drehzahl in 1/min', 'Konstante Drehzahl ist G97.']] },
     { w: 'G00', ok: 'Positionieren im Eilgang', falsch: [['Gerade im Vorschub', 'Gerade im Vorschub ist G01.'], ['Nullpunktverschiebung aufheben', 'Das ist G53.']] },
-    { w: 'X14', ok: 'Zielpunkt X: Durchmesser 14 mm', falsch: [['Zielpunkt X: Radius 14 mm', 'Beim Drehen ist X der Durchmesser.'], ['Weg von 14 mm in X', 'Bei G90 ist X ein Zielpunkt ab W, kein Weg.']] },
-    { w: 'F0.15', ok: 'Vorschub 0,15 mm je Umdrehung', falsch: [['Vorschub 0,15 mm je Minute', 'Beim Drehen gibt man den Vorschub in mm je Umdrehung an.'], ['Schnitttiefe 0,15 mm', 'Die Schnitttiefe ist kein eigenes Wort im Satz.']] },
-    { w: 'S300', ok: 'Schnittgeschwindigkeit 300 m/min', falsch: [['Drehzahl 300 1/min', 'Mit G96 steht unter S die Schnittgeschwindigkeit. Drehzahl gilt nur mit G97.'], ['Vorschub 300 mm/min', 'Der Vorschub steht unter F.']] },
+    { w: 'X14', ok: 'Zielpunkt X als Durchmesser 14 mm', falsch: [['Zielpunkt X als Radius 14 mm', 'Beim Drehen ist X der Durchmesser.'], ['Verfahrweg 14 mm in X-Richtung (G91)', 'Bei G90 ist X ein Zielpunkt ab W, kein Weg.']] },
+    { w: 'F0.15', ok: 'Vorschub 0,15 mm je Umdrehung', falsch: [['Vorschub 0,15 mm je Minute (G94)', 'Beim Drehen gibt man den Vorschub in mm je Umdrehung an.'], ['Schnitttiefe a_p von 0,15 mm', 'Die Schnitttiefe ist kein eigenes Wort im Satz.']] },
+    { w: 'S300', ok: 'Schnittgeschwindigkeit 300 m/min', falsch: [['Drehzahl 300 Umdrehungen je Minute', 'Mit G96 steht unter S die Schnittgeschwindigkeit. Drehzahl gilt nur mit G97.'], ['Vorschubgeschwindigkeit 300 mm/min', 'Der Vorschub steht unter F.']] },
     { w: 'T01', ok: 'Werkzeug Nummer 01', falsch: [['Verweilzeit 1 s', 'Die Verweilzeit ist G04.'], ['Korrekturnummer 1 allein', 'T01 ruft das Werkzeug auf; die Korrektur steht je nach Steuerung dabei.']] },
-    { w: 'M04', ok: 'Spindel gegen den Uhrzeigersinn', falsch: [['Spindel im Uhrzeigersinn', 'Im Uhrzeigersinn ist M03.'], ['Spindel halt', 'Spindel halt ist M05.']] },
+    { w: 'M04', ok: 'Spindel gegen den Uhrzeigersinn', falsch: [['Spindel im Uhrzeigersinn', 'Im Uhrzeigersinn ist M03.'], ['Spindel halt, Programm angehalten', 'Spindel halt ist M05, programmierter Halt M00.']] },
     { w: 'M08', ok: 'Kühlschmiermittel ein', falsch: [['Kühlschmiermittel aus', 'Aus ist M09.'], ['Werkzeugwechsel', 'Werkzeugwechsel ist M06.']] },
   ];
   const SATZ = ['N30', 'G96', 'G00', 'X14', 'Z2', 'F0.15', 'S300', 'T01', 'M04', 'M08'];
@@ -878,8 +879,8 @@ function programmAufgaben(): Task[] {
     (() => {
       const L: Frage[] = [
         { t: 'Warum gibt man die Koordinaten in Unterprogrammen meist als Kettenmass (G91) an?', ok: 'Es passt so an jeder Startstelle gleich', falsch: [['Kettenmasse sind genauer als Absolutmasse', 'Beide sind gleich genau. Es geht um die Wiederverwendung.'], ['Die Steuerung kennt dort kein G90', 'G90 gibt es auch im Unterprogramm.'], ['Es spart die Nullpunktverschiebung ein', 'W bleibt gleich. Kettenmasse hängen nur vom Startpunkt ab.']], warum: 'Ein Einstich-Unterprogramm in G91 kann man bei P1, P2 oder jeder anderen Stelle aufrufen. Am Ende steht das Werkzeug wieder am Startpunkt.' },
-        { t: 'Was bewirkt M17 am Ende eines Unterprogramms?', ok: 'Rücksprung ins aufrufende Programm', falsch: [['Programmende mit Rücksetzen', 'Das ist M30 (Hauptprogramm).'], ['Programmierter Halt', 'Das ist M00.'], ['Werkzeugwechsel', 'Das ist M06.']], warum: 'Mit M17 springt die Steuerung in den Satz nach dem Unterprogrammaufruf zurück.' },
-        { t: 'Was ist ein Bearbeitungszyklus (z. B. Bohrzyklus)?', ok: 'Vom Hersteller gespeicherter Ablauf mit Parametern', falsch: [['Vom Bediener geschriebenes Unterprogramm', 'Unterprogramme schreibt der Programmierer selbst. Zyklen liefert der Steuerungshersteller.'], ['Eine Wiederholung des ganzen Programms', 'Ein Zyklus ist nur ein Ablauf wie Bohren oder Taschenfräsen.'], ['Ein Wechsel aller Werkzeuge im Magazin', 'Das hat nichts mit einem Zyklus zu tun.']], warum: 'In der Zyklusdefinition setzt der Programmierer die Parameter (z. B. Tiefe, Vorschub). Danach ruft er den Zyklus auf. Am Ende steht das Werkzeug wieder am Start.' },
+        { t: 'Was bewirkt M17 am Ende eines Unterprogramms?', ok: 'Rücksprung ins aufrufende Programm', falsch: [['Programmende und Rücksetzen auf den Anfang', 'Das ist M30 (Hauptprogramm).'], ['Programmierter Halt bis zur Starttaste', 'Das ist M00.'], ['Werkzeugwechsel am Wechselpunkt', 'Das ist M06.']], warum: 'Mit M17 springt die Steuerung in den Satz nach dem Unterprogrammaufruf zurück.' },
+        { t: 'Was ist ein Bearbeitungszyklus (z. B. Bohrzyklus)?', ok: 'Gespeicherter Ablauf des Herstellers', falsch: [['Vom Bediener geschriebenes Unterprogramm', 'Unterprogramme schreibt der Programmierer selbst. Zyklen liefert der Steuerungshersteller.'], ['Eine Wiederholung des ganzen Programms', 'Ein Zyklus ist nur ein Ablauf wie Bohren oder Taschenfräsen.'], ['Ein Wechsel aller Werkzeuge im Magazin', 'Das hat nichts mit einem Zyklus zu tun.']], warum: 'In der Zyklusdefinition setzt der Programmierer die Parameter (z. B. Tiefe, Vorschub). Danach ruft er den Zyklus auf. Am Ende steht das Werkzeug wieder am Start.' },
         { t: 'Warum nummeriert man Sätze oft in Sprüngen (N5, N10, N15 …)?', ok: 'Man kann später Sätze dazwischenschieben', falsch: [['Die Steuerung liest nur jeden fünften Satz', 'Die Steuerung liest alle Sätze der Reihe nach.'], ['Die Nummer gibt die Zeit in Sekunden', 'Die Satznummer ist nur ein Name.'], ['Sonst ist kein Werkzeugwechsel möglich', 'Werkzeugwechsel hängt nicht von der Satznummer ab.']], warum: 'Mit Sprüngen lassen sich neue Sätze einfügen, ohne alle folgenden Nummern zu ändern.' },
       ];
       const F = fragen(L);
