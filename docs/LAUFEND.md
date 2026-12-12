@@ -10,7 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | `werkstoff/pruefung` | 12.12. 00:32 | 12.12. 09:54: Kapitel `werkstoff/werkstoffpruefung` mit 56 Aufgaben, Formelkarte, Karten, Nachschlagen, Buchtest (Tests grün) | Screenshots 390 px, Bild-Check, Aufgabenbank RB S. 114–119, Abschluss |
-| P52 Pneumatik | LW 6 Agenten P30–P37 | `steuerung/pneumatik` | 12.12. 09:32 | – | siehe BUECHER.md |
+| P52 Pneumatik | LW 6 Agenten P30–P37 | `steuerung/pneumatik` | 12.12. 09:32 | 12.12. 10:18: Kapitel mit 45 Aufgaben pn1–pn45, Schaltzeichen, Schaltpläne, Karten, Nachschlagen, Buchtest, Aufgabenbank gepusht (f374f03) | Bildcheck 16 Startwerte, Screenshots 390 px, Docs |
 | Q2 Kontrolle nach P39–P55: Bild-Check-Funde in fertigen Kapiteln (u. a. logik/lo8), Tests stabil | LW 6 Agenten P30–P37 | nur fertige Kapitel (nicht fertigung/urformen, werkstoff/kunststoffe, werkstoff/pruefung, steuerung/pneumatik) | 12.12. 09:35 | 12.12. 09:54: Bild-Check `--kapitel`/`--fach`/`--alle`, Screenshots je Bild, Wartezeit 240 s; fr6, fr16, bo30, d8, w6 behoben (ac974b6) | Tests LAEUFE=1000, dann Bild-Check 1–16 auf neuem main |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
