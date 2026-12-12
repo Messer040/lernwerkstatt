@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| A1 Normbezeichnungen NA-Schreibweise | LW A1 Normbezeichnungen | `zeichnung/normbezeichnungen`, `zeichnung/stueckliste` | 12.12. 17:35 | – | Schreibweise im Kapitel auf NA umstellen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
