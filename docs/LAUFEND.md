@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | `werkstoff/pruefung` | 12.12. 00:32 | – | siehe BUECHER.md |
+| P56 Werkstoffprüfung | LW 6 Agenten P30–P37 | `werkstoff/pruefung` | 12.12. 00:32 | 12.12. 09:54: Kapitel `werkstoff/werkstoffpruefung` mit 56 Aufgaben, Formelkarte, Karten, Nachschlagen, Buchtest (Tests grün) | Screenshots 390 px, Bild-Check, Aufgabenbank RB S. 114–119, Abschluss |
 | P46 Urformen und additive Fertigung | LW 6 Agenten P30–P37 | `fertigung/urformen` | 12.12. 00:37 | 12.12. 09:47: Kapitel `fertigung/urformen` mit 47 Aufgaben ur1–ur47, 9 Formeln, 17 Karten, 14 Nachschlagen, Buchtest gepusht (b75614b) | Aufgabenbank RB S. 252–256, Antwortlängen, Bild-Check 16 Startwerte, Docs (BUECHER, LEHRPLAN, VERBESSERUNGEN) |
 | P52 Pneumatik | LW 6 Agenten P30–P37 | `steuerung/pneumatik` | 12.12. 09:32 | – | siehe BUECHER.md |
 | P47 Umformen und Schneiden | LW P47 Umformen | `fertigung/umformen` | 12.12. 09:36 | – | Buchseiten lesen, Kapitel anlegen |
