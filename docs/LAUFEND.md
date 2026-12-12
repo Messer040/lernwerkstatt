@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| P53 Grafcet und Ablaufsteuerung | LW 6 Agenten P30–P37 | `steuerung/grafcet` | 12.12. 10:36 | 12.12. 10:53: `steuerung/grafcet/` grafcet.ts (Simulation nach DIN EN 60848, Anlage mit Zylindern), bilder.ts (Grafcet, Aktionen, Weg-Schritt, Signal-Zeit, Vorrichtung), aufgaben.ts gr1–gr45, Buchtest tests/grafcet-buch.test.ts grün; noch NICHT in faecher/index.ts eingehängt | index.ts + extra.ts (Wissen, FORMELN), in faecher/index.ts (geplant → echt), formeln.ts, wissen-bilder.ts, steuerung/wissen.ts, karteikarten.ts eintragen; logik-buch.test.ts «geplant Grafcet» anpassen; npm test (LAEUFE=1000), Bilder 390 px, bildcheck --kapitel grafcet 1–16 |
+| P53 Grafcet und Ablaufsteuerung | LW 6 Agenten P30–P37 | `steuerung/grafcet` | 12.12. 10:36 | 12.12. 10:57: Kapitel `steuerung/grafcet` eingehängt und gepusht (09ae0e7): 45 Aufgaben gr1–gr45, Formelkarte, 19 Karteikarten, 11 Nachschlagen, Buchtest; npm test grün, LAEUFE=1000 grün | Bilder 390 px ansehen und verbessern, bildcheck --kapitel grafcet Startwerte 1–16, Antwortlängen prüfen, dann Docs (BUECHER, LAUFEND, LEHRPLAN, VERBESSERUNGEN) |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
