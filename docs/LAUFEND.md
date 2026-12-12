@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| F72 RB S. 142 Nr. 7 Netzwerk und Nr. 8 Relais (Buchbilder von Elias) | LW F72 Netzwerk und Relais RB S. 142 | `elektro/gemischt` | 12.12. 11:22 | – | gm5 auf Buchschaltung, neue Aufgabe Relais Nr. 8 |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
