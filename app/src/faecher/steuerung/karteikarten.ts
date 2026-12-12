@@ -3,6 +3,7 @@
 // Schlüssel = Kapitel-ID. Spätere Kapitel (pneumatik, grafcet) ergänzen hier ihren Schlüssel.
 import type { Begriff } from '../../core/types';
 import * as L from './logik/bilder';
+import * as P from './pneumatik/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -53,5 +54,45 @@ export const BEGRIFFE_STEUERUNG: Record<string, Begriff[]> = {
       'Sicherer als zeitabhängig. Folgen die Schritte den Wegen eines Tisches: Wegplansteuerung.'),
     q('Wie heisst ein unstetiger Regler mit nur den Stellungen EIN und AUS?', 'Zweipunktregler',
       'Beispiel: Bimetall in der Ofenheizung. Unterschied der Schaltpunkte = Schaltdifferenz.', { bild: () => L.zweipunkt({ oben: 'oben', unten: 'unten' }) }),
+  ],
+  pneumatik: [
+    q('Welche drei Baugruppen hat eine Pneumatikanlage?', 'Erzeugung, Aufbereitung, Steuerung',
+      'Drucklufterzeugung (Verdichter, Kühler, Behälter), Druckluftaufbereitung (Wartungseinheit), pneumatische Steuerung (Ventile, Zylinder).', { bild: () => P.baugruppen() }),
+    q('Welche Baugruppe vor der Steuerung besteht aus Filter, Druckregelventil und Öler?', 'Wartungseinheit',
+      'Auch Aufbereitungseinheit. Kennzeichen –AZ1. Vereinfachtes Zeichen: Kasten mit Manometer.', { bild: () => P.wartungAusfuehrlich({ namen: true }) }),
+    q('Welcher Zylinder wird nur in eine Richtung von Druckluft bewegt und von einer Feder zurückgeholt?', 'einfachwirkender Zylinder',
+      'Ein Anschluss, Entlüftung auf der Federseite. Stellglied: 3/2-Wegeventil.', { bild: () => P.zeichenBild('zylEW') }),
+    q('Welcher Zylinder wird in beide Richtungen von Druckluft bewegt?', 'doppeltwirkender Zylinder',
+      'Zwei Anschlüsse. Stellglied: 5/2- oder 4/2-Wegeventil. Rückzugkraft kleiner (Ringfläche).', { bild: () => P.zeichenBild('zylDW') }),
+    q('Wie heisst die Einrichtung, die den Kolben am Hubende mit einem Luftpolster und Drosselspalt abbremst?', 'Endlagendämpfung',
+      'Ein Dämpfungszapfen sperrt die Mittelbohrung, die Luft muss durch den einstellbaren Drosselspalt.', { bild: () => P.zeichenBild('zylDaempf') }),
+    q('Wofür stehen die beiden Zahlen in «5/2-Wegeventil»?', 'Anschlüsse / Schaltstellungen',
+      '5 Anschlüsse (1, 2, 3, 4, 5), 2 Schaltstellungen (2 Rechtecke).', { bild: () => P.ventilBild({ art: '5/2', links: 'pneu', rechts: 'feder', nummern: true }) }),
+    q('Welche Zahl hat der Druckanschluss (Zufluss) eines pneumatischen Ventils?', '1',
+      'Arbeitsanschlüsse 2, 4, entlüftet wird über 3, 5. Steueranschlüsse 12, 14. Hydraulik: P, A/B, R/S/T, X/Y.', { merk: '1 = Druck, gerade = Arbeit, ungerade = Entlüftung.' }),
+    q('Welche Anschlüsse verbindet ein Signal am Steueranschluss 14?', '1 mit 4',
+      'Erste Ziffer «von», zweite «nach». 12 verbindet 1 mit 2.'),
+    q('Wie heisst die Stellung, die ein Wegeventil ohne Betätigung einnimmt?', 'Ruhestellung',
+      'Die Anschlussleitungen sitzen am Rechteck der Ruhestellung. Bei Federrückstellung: Rechteck neben der Feder.', { falle: 'Nicht mit der «Grundstellung» der ganzen Anlage verwechseln.' }),
+    q('Wie heisst ein 3/2-Ventil, bei dem in Ruhe die Luft von 1 nach 2 strömt?', 'Durchfluss-Ruhestellung',
+      'Betätigen sperrt die Luft: NICHT-Funktion. Gegenteil: Sperr-Ruhestellung.', { bild: () => P.ventilBild({ art: '3/2o', links: 'druckknopf', rechts: 'feder', nummern: true }) }),
+    q('Welches Ventil gibt Luft weiter, wenn an einem seiner zwei Eingänge Druck ist (ODER)?', 'Wechselventil',
+      'Eine Kugel sperrt den Eingang ohne Druck. Anwendung: Bedienung von zwei Stellen aus.', { bild: () => P.zeichenBild('wechsel') }),
+    q('Welches Ventil lässt die Luft in einer Richtung frei durch und drosselt die andere Richtung?', 'Drosselrückschlagventil',
+      'Meist in der Abluft auf der Stangenseite (Abluftdrosselung): Der Kolben fährt gleichmässig aus.', { bild: () => P.zeichenBild('drosselRS') }),
+    q('Welches Ventil leitet die Abluft direkt am Zylinder ins Freie, damit er schneller zurückfährt?', 'Schnellentlüftungsventil',
+      'Die Abluft muss nicht zurück durch das Wegeventil.', { bild: () => P.zeichenBild('schnellentl') }),
+    q('Welches Druckventil ist in Ruhe geschlossen und sichert gegen zu hohen Druck?', 'Druckbegrenzungsventil',
+      'Öffnet ins Freie, wenn die Druckkraft grösser als die Federkraft wird. Das Druckregelventil ist dagegen in Ruhe offen.', { bild: () => P.zeichenBild('druckbegr') }),
+    q('Wie heisst die Zeitfunktion, bei der das Ausgangssignal erst nach der eingestellten Zeit kommt?', 'Einschaltverzögerung',
+      'Die Luft füllt einen kleinen Speicher durch eine Drossel. Gegenteil: Ausschaltverzögerung.'),
+    q('Wie heisst das Wegeventil direkt unter dem Zylinder, das ihn ausfahren und einfahren lässt?', 'Stellglied',
+      'Kennzeichen –QM1. Darunter: Steuerglied (–KH), Signalglieder (–SJ, –BG), ganz unten Versorgung.', { bild: () => P.planBild({ zyl: 'dw', stell: '52f', logik: 'ODER', signale: [{ name: '–SJ1', bet: 'druckknopf' }, { name: '–SJ2', bet: 'druckknopf' }] }, { ebenen: true }) }),
+    q('Welches Kennzeichen hat nach DIN EN 81346 ein handbetätigtes Ventil, das ein pneumatisches Signal gibt?', '–SJ1',
+      'S = Handbetätigung in anderes Signal wandeln, J = in pneumatisches Signal. Zylinder –MM, Wegeventil –QM, Endschalter –BG.'),
+    q('Wie heisst ein 5/2-Ventil ohne Feder, das die letzte Stellung behält, bis ein Signal an der anderen Seite kommt?', 'Impulsventil',
+      'Bistabil, speichert wie ein Flipflop. Signal an 14 und 12 gleichzeitig: Signalüberschneidung.'),
+    q('Was zeigt das Manometer einer Pneumatikanlage meistens an?', 'Überdruck p_e',
+      'p_e = p_abs − p_amb. Mit p_e rechnet man die Kolbenkraft F = p_e · A · η.', { merk: '1 bar = 10 N/cm².' }),
   ],
 };

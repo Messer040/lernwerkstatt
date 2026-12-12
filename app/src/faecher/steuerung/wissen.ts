@@ -1,6 +1,7 @@
-// Wissensspeicher Steuerungstechnik («Nachschlagen»). Eigene Worte, nie Buchtext wörtlich (Paket P51, 11.12.2026).
-// Pro Kapitel eine Datei <kapitel>/extra.ts mit WISSEN; hier zusammengefasst. Spätere Kapitel (Pneumatik, Grafcet) hier anhängen.
+// Wissensspeicher Steuerungstechnik («Nachschlagen»). Eigene Worte, nie Buchtext wörtlich (Paket P51, 11.12.2026; P52 Pneumatik 12.12.2026).
+// Pro Kapitel eine Datei <kapitel>/extra.ts mit WISSEN; hier zusammengefasst. Spätere Kapitel (Grafcet) hier anhängen.
 import type { Wissen } from '../../core/types';
 import { WISSEN as W_LOGIK } from './logik/extra';
+import { WISSEN as W_PNEU } from './pneumatik/extra';
 
-export const WISSEN: Wissen[] = [...W_LOGIK];
+export const WISSEN: Wissen[] = [...W_LOGIK, ...W_PNEU];
