@@ -6,6 +6,14 @@ Stand: 04.12.2026. Zurzeit keine Prüfungen.
 Zwei Spuren, damit zwei Chats sich nicht stören. Arbeitet nur ein Chat: Spur A zuerst, dazwischen 1–2 Punkte aus Spur B.
 Status: offen · in Arbeit (Datum Zeit, Chat «Titel») · erledigt (Datum, geprüft). Regeln für mehrere Chats: CLAUDE.md. Zwischenstände stehen in `docs/LAUFEND.md`.
 
+## Nächste Schritte (Stand 12.12., nach Chat «LW 6 Agenten P30–P37»)
+Buchpakete P1–P56 sind erledigt bis auf P53. Reihenfolge für die nächsten Chats:
+1. **P53 Grafcet fertig machen** (`steuerung/grafcet`). Lief im Chat «LW 6 Agenten». Steht die Zeile in `LAUFEND.md` länger als 2 h still: übernehmen (CLAUDE.md Regel 2), bei «Nächster Schritt» weitermachen, Stand mit `git log -- app/src/faecher/steuerung/grafcet` prüfen. Ungepushte Arbeit des alten Chats ist verloren.
+2. **Q3 Schlusskontrolle** (S), wenn kein anderer Chat testet: `cd app && npm test` komplett und `npm run bildcheck` mit Startwerten 1–16 in 4er-Gruppen auf `main`. Funde beheben (Ablauf wie Q1/Q2 in VERBESSERUNGEN).
+3. **Fragen-Runde vorbereiten** (S–M): In `VERBESSERUNGEN.md` stehen rund 100 Punkte «Elias fragen» (viele: welche Schreibweise/welcher Wert gilt an der Prüfung, vermutete Druckfehler im gedruckten Buch prüfen). Gruppieren nach Buch und Thema in `docs/FRAGEN.md` (privat nicht nötig, keine Buchtexte), damit Elias sie gesammelt beantworten kann. Erst auf «Fragen-Runde» hin stellen.
+4. **Buchpakete P57–P60** (Machine World, Schulbuch Maschinentechnik): `docs/BUECHER.md`, Start mit «Lernwerkstatt: Buchpakete».
+5. Optik-Punkte aus Spur B und `VERBESSERUNGEN.md` (1–2 pro Runde).
+
 ## Spur A: Inhalt (Heilige Bibliothek, Buchtreue)
 Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.md, ausschnitte/).
 
