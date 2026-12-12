@@ -309,15 +309,19 @@ export function mittellinie(s: SVGSVGElement, x1: number, y1: number, x2: number
 }
 
 /** Zahnrad mit Teilkreisradius r. Die Zähnezahl z wirkt nur auf die Optik (8 bis 46 Zähne). */
-export function zahnrad(s: SVGSVGElement, cx: number, cy: number, r: number, z: number, o: { h?: number; fill?: string; nabe?: boolean } = {}) {
+export function zahnrad(s: SVGSVGElement, cx: number, cy: number, r: number, z: number, o: { h?: number; fill?: string; nabe?: boolean; zahnAn?: number; lueckeAn?: number } = {}) {
   const n = Math.max(8, Math.min(46, Math.round(z))), h = o.h ?? 6, pts: string[] = [];
+  // Drehlage: zahnAn = Winkel (rad), an dem die Mitte eines Zahns sitzt; lueckeAn = dort sitzt die Mitte einer Lücke.
+  // So greift im Eingriff ein Zahn in eine Lücke (Zahnmitte bei q = 0,34, Lückenmitte bei q = 0,84 der Teilung).
+  const t = (2 * Math.PI) / n, off = o.zahnAn !== undefined ? o.zahnAn - 0.34 * t : o.lueckeAn !== undefined ? o.lueckeAn - 0.84 * t : 0;
   const prof: [number, number][] = [[0, -h / 2], [0.18, h / 2], [0.5, h / 2], [0.68, -h / 2]];
   for (let i = 0; i < n; i++) {
-    const a0 = (i * 2 * Math.PI) / n, da = (2 * Math.PI) / n;
+    const a0 = off + i * t, da = t;
     prof.forEach(([q, dr]) => pts.push(`${(cx + (r + dr) * Math.cos(a0 + q * da)).toFixed(1)},${(cy + (r + dr) * Math.sin(a0 + q * da)).toFixed(1)}`));
   }
   s.append(el('polygon', { points: pts.join(' '), fill: o.fill ?? C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
-  s.append(el('circle', { cx, cy, r: r - h / 2 - 1, fill: 'none', stroke: '#fff', 'stroke-dasharray': '8 3 2 3' }));
+  // Teilkreis (Strichpunktlinie) auf r: zwischen Zahnfuss und Zahnkopf; bei zwei Rädern im Eingriff berühren sich die Teilkreise.
+  s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': LB.schmal, 'stroke-dasharray': '10 3 2 3' }));
   if (o.nabe !== false) {
     s.append(el('circle', { cx, cy, r: Math.min(12, r * 0.3), fill: C.GESTELL, stroke: '#555' }));
     bolzen(s, cx, cy);

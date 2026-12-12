@@ -256,8 +256,8 @@ export function radtrieb(p: { r1: number; r2: number; M1?: number; M2?: number; 
   const s = blatt(300, 'Zahnradtrieb mit Zahnkraft');
   const k = 120 / Math.max(p.r1, p.r2), R1 = p.r1 * k, R2 = p.r2 * k;
   const cy = 150, x1 = 120, x2 = x1 + R1 + R2;
-  zahnrad(s, x1, cy, R1, Math.round(R1 / 3.5));
-  zahnrad(s, x2, cy, R2, Math.round(R2 / 3.5));
+  zahnrad(s, x1, cy, R1, Math.round(R1 / 3.5), { zahnAn: 0, fill: '#cfe0f3' });
+  zahnrad(s, x2, cy, R2, Math.round(R2 / 3.5), { lueckeAn: Math.PI });
   // Zahnkraft am Eingriffspunkt: auf Rad 2 nach unten, auf Rad 1 nach oben
   const xe = x1 + R1;
   kraft(s, xe + 4, cy - 6, xe + 4, cy + 60, p.F === undefined ? 'F' : `F = ${fmt(p.F)} N`, xe - 6, cy + 48, { 'text-anchor': 'end' });

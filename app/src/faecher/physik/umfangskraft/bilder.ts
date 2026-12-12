@@ -41,8 +41,8 @@ export function paar(p: { d1: number; d2: number }, o: { M1: string; M2: string;
   const s = blatt(310, 'Zahnradpaar im Eingriff');
   const k = Math.min(360 / (p.d1 + p.d2), 230 / p.d2), r1 = (p.d1 * k) / 2, r2 = (p.d2 * k) / 2, cy = 150;
   const c1 = 175 + r1, c2 = c1 + r1 + r2;
-  zahnrad(s, c1, cy, r1, 18, { fill: '#cfe0f3', h: 8 });
-  zahnrad(s, c2, cy, r2, 36, { h: 8 });
+  zahnrad(s, c1, cy, r1, 18, { fill: '#cfe0f3', h: 8, zahnAn: 0 });
+  zahnrad(s, c2, cy, r2, 36, { h: 8, lueckeAn: Math.PI });
   moment(s, c1, cy, 22, true);
   moment(s, c2, cy, 22, false);
   gl(s, c1 - r1 - 14, cy + 5, o.M1, { 'text-anchor': 'end' });
@@ -82,8 +82,8 @@ export function velo(p: { F: number; l: number; d1: number; d2: number; D: numbe
 export function zahnradpaar(p: { z1: number; z2: number; M1: number; m?: number }, o: { Fu?: string; M1?: string; M2?: string } = {}) {
   const s = blatt(300, 'Zahnradgetriebe');
   const k = Math.min(2.2, 95 / p.z2), r1 = p.z1 * k, r2 = p.z2 * k, cy = 145, c1 = 170 + r1 * 0.2, c2 = c1 + r1 + r2;
-  zahnrad(s, c1, cy, r1, p.z1, { fill: '#cfe0f3' });
-  zahnrad(s, c2, cy, r2, p.z2);
+  zahnrad(s, c1, cy, r1, p.z1, { fill: '#cfe0f3', zahnAn: 0 });
+  zahnrad(s, c2, cy, r2, p.z2, { lueckeAn: Math.PI });
   moment(s, c1, cy, Math.max(16, r1 * 0.6), true);
   moment(s, c2, cy, Math.max(18, r2 * 0.5), false);
   gl(s, c1 + r1, cy + r1 + 30, o.M1 ?? `M_1 = ${p.M1} N·m`, { 'text-anchor': 'end' });
@@ -106,8 +106,8 @@ export function zahnriemen(p: { z1: number; z2: number; M1: number }, o: { M2?: 
   line(s, c1, cy + r1, L[0], L[1], band);
   s.append(el('path', { d: `M${L[0]},${L[1]} A${R},${R} 0 0 1 ${Rt[0]},${Rt[1]}`, fill: 'none', ...band }));
   line(s, Rt[0], Rt[1], c2, cy + r2, band);
-  zahnrad(s, c1, cy, r1, p.z1, { h: 5, fill: '#cfe0f3' });
-  zahnrad(s, c2, cy, r2, p.z2, { h: 5 });
+  zahnrad(s, c1, cy, r1, p.z1, { h: 5, fill: '#cfe0f3', zahnAn: 0 });
+  zahnrad(s, c2, cy, r2, p.z2, { h: 5, lueckeAn: Math.PI });
   scheibe(s, px, py, pr, { fill: grau });
   txt(s, px, py + pr + 18, 'Spannrolle (drückt von aussen)', { 'font-size': 15, 'text-anchor': 'middle' });
   moment(s, c1, cy, 20, true);
@@ -150,8 +150,9 @@ export function presse(p: { F: number; d: number; z1: number; mm: number }) {
   s.append(el('rect', { x: xR - 50, y: 10, width: 52, height: 280, fill: grau, stroke: '#555' }));
   for (let y = 20; y < 280; y += 12) line(s, xR + 2, y, xR + 10, y + 6, { stroke: '#555' });
   txt(s, xR - 24, 30, 'Pinole', { 'font-size': 15, 'text-anchor': 'middle' });
-  zahnrad(s, c2, cy, R, 48, { h: 5 });
-  zahnrad(s, c1x, c1y, r1, p.z1, { h: 5, fill: '#cfe0f3' });
+  const aE = Math.atan2(c1y - cy, c1x - c2);
+  zahnrad(s, c2, cy, R, 48, { h: 5, lueckeAn: aE });
+  zahnrad(s, c1x, c1y, r1, p.z1, { h: 5, fill: '#cfe0f3', zahnAn: aE + Math.PI });
   moment(s, c2, cy, 30, false);
   moment(s, c1x, c1y, Math.max(16, r1 * 0.6), true);
   gl(s, c2 + 8, cy - R - 8, 'M_2 = ?');
@@ -192,9 +193,9 @@ export function winde(p: { dT: number; i: number; l1: number; FG?: number }, o: 
   const cx = 380, cy = 150, Rz = 105, Rt = (p.dT / 2) * 0.55, rp = Rz / p.i;
   const px = cx - Rz - rp, py = cy - 60, ang = Math.atan2(py - cy, px - cx);
   const pX = cx + (Rz + rp) * Math.cos(ang), pY = cy + (Rz + rp) * Math.sin(ang);
-  zahnrad(s, cx, cy, Rz, 60, { h: 5, nabe: false });
+  zahnrad(s, cx, cy, Rz, 60, { h: 5, nabe: false, lueckeAn: ang });
   scheibe(s, cx, cy, Rt, { fill: C.HOLZ });
-  zahnrad(s, pX, pY, rp, 18, { h: 5, fill: '#cfe0f3' });
+  zahnrad(s, pX, pY, rp, 18, { h: 5, fill: '#cfe0f3', zahnAn: ang + Math.PI });
   const L = 150;
   balken(s, pX - L - 10, pX + 8, pY, 11);
   s.append(el('circle', { cx: pX - L, cy: pY, r: 8, fill: '#444' }));
@@ -319,8 +320,9 @@ export function getriebeKasten(o: { i: string; M1: string; M2: string; n1?: stri
   const y = 120;
   boden(s, 200, 200, 240, 12);
   s.append(el('rect', { x: 220, y: 50, width: 200, height: 150, rx: 10, fill: grau, stroke: '#555', 'stroke-width': 2 }));
-  zahnrad(s, 285, y + 20, 22, 9, { fill: '#cfe0f3', h: 6 });
-  zahnrad(s, 349, y - 8, 48, 18, { h: 6 });
+  const aG = Math.atan2(-28, 64);
+  zahnrad(s, 285, y + 20, 22, 9, { fill: '#cfe0f3', h: 6, zahnAn: aG });
+  zahnrad(s, 349, y - 8, 48, 18, { h: 6, lueckeAn: aG + Math.PI });
   txt(s, 320, 190, o.i, { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600 });
   // Antriebswelle links, Abtriebswelle rechts
   s.append(el('rect', { x: 70, y: y + 12, width: 150, height: 16, fill: C.STAHL, stroke: C.STAHLRAND }));
