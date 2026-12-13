@@ -21,7 +21,7 @@ export const normteile: Kapitel = {
     { id: 'schrauben', title: 'Schraubenarten', ziel: 'Du erkennst acht Schraubenarten und weisst, wofür man sie nimmt.' },
     { id: 'muttern', title: 'Muttern und Sicherungen', ziel: 'Du wählst Mutter, Scheibe und Schraubensicherung passend zur Aufgabe und Temperatur.' },
     { id: 'elemente', title: 'Maschinenelemente nach Funktion', ziel: 'Du wählst Kupplung, Gelenk, Dichtung, Führung oder Spannelement nach der Funktion.' },
-    { id: 'formelemente', title: 'Formelemente', ziel: 'Du kennst Zentrierbohrung, Freistich, Kernloch, Durchgangsbohrung, Anfräsung und T-Nut.' },
+    { id: 'formelemente', title: 'Formelemente', ziel: 'Du kennst Zentrierbohrung, Freistich, Kernloch, Durchgangsbohrung, Anfräsung und T-Nut und ihre Normen.' },
     { id: 'ringe', title: 'Sicherungsringe nach Tabelle', ziel: 'Du liest s, d2, m und n aus DIN 471/472, bezeichnest den Ring und bemasst die Nut.' },
     { id: 'dichtungen', title: 'Wellendichtringe und O-Ringe nach Tabelle', ziel: 'Du wählst einen RWDR nach DIN 3760 und einen O-Ring nach ISO 3601 und legst die Nut aus.' },
   ],

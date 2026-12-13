@@ -55,6 +55,7 @@ Elias arbeitet manchmal mit mehreren Chats parallel und muss Chats manchmal vorz
 
 ## Verbesserungsliste
 - **Reihenfolge (Elias 03.12.):** 1. prüfungsnah (Prüfungen, aktueller Schulstoff, schwache Themen), 2. **Optik** (Bilder am Handy, Schrift, Layout: Elias legt viel Wert darauf, nie vernachlässigen; bei jeder Runde 1–2 Optik-Punkte mitnehmen), 3. Komfort (Offline, Drucken). Keine Labore mit Schiebereglern.
+- **Erst selbst klären, dann fragen (Elias 13.12.: «kläre das ab bevor du mich fragst»):** Vor jeder Frage an Elias im privaten Repo suchen: `unterlagen/INDEX.md` (Schulblätter, Arbeitsbuch, Fotos), `unterlagen/pdf/`, `unterlagen/bilder/`, `unterlagen/pruefungen/`, `unterlagen/buecher/*/text/`. Nur fragen, was dort sicher nicht steht, und dann sagen, wo schon gesucht wurde.
 - Punkte mit «Elias fragen» sammeln und auf «Fragen-Runde» hin kurz hintereinander stellen.
 - `docs/VERBESSERUNGEN.md` führen. Alles, was beim Arbeiten auffällt (Fehler, Ideen, Schulden), sofort dort eintragen, mit Aufwand S/M/L. Erledigtes abhaken mit Datum.
 - Auf «mach was von der Liste» oder «Verbesserungen» hin: oberste offene S-Punkte zuerst erledigen.
