@@ -863,6 +863,7 @@ FORMELN['maschinen/fuegen'] = FG.FORMELN;
 FORMELN['maschinen/schrauben'] = SV.FORMELN;
 FORMELN['zeichnung/gewinde'] = { ...FORMELN['zeichnung/gewinde'], ...GW.FORMELN };
 FORMELN['fertigung/urformen'] = { ur9: [] }; // Tabellenwert ablesen, keine Formel
+FORMELN['maschinen/pressverband'] = { pv36: [] }; // Normbezeichnung ablesen, keine Formel
 FORMELN['fertigung/umformen'] = UMF.FORMELN;
 FORMELN['steuerung/pneumatik'] = PN.FORMELN;
 FORMELN['steuerung/grafcet'] = GC.FORMELN;

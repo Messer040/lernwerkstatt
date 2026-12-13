@@ -1,7 +1,9 @@
 // Kapitel «Pressverband und Nieten» (Buchpaket P6).
-// Quellen: TB S. 51, RB S. 123 und 130–132, NA S. 98–112, Klausur 1 MT «Niet- und Pressverbindung».
+// Quellen: TB S. 51, RB S. 123 und 130–132, NA S. 98–112 und 274–276, Klausur 1 MT «Niet- und Pressverbindung».
+// P59 (13.12.2026): Machine World 3.1–3.2 in mw.ts (pv33–pv45).
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { MW_AUFGABEN } from './mw';
 import * as B from './bilder';
 
 export const pressverband: Kapitel = {
@@ -17,7 +19,11 @@ export const pressverband: Kapitel = {
     { name: 'Mindestübermass', f: 'Ü<sub>k</sub> = ei − ES', g: 'Kleinste Welle in grösste Bohrung. Bücher: P<sub>ÜM</sub> = ES − ei (negativ). Ü<sub>k</sub> positiv wie in der Klausur' },
     { name: 'Passtoleranz', f: 'Passtoleranz = Ü<sub>g</sub> − Ü<sub>k</sub>', g: 'Gleich Toleranz der Bohrung plus Toleranz der Welle' },
     { name: 'Fügetemperatur', f: 'Δd = Ü<sub>g</sub> + Fügespiel · Δt = Δd : (α_l · d_1)', g: 'Welle kühlen (Dehnen): t_2 = t_1 − Δt, d_1 = Höchstmass der Welle. Nabe erwärmen (Schrumpfen): t_2 = t_1 + Δt, d_1 = Mindestmass der Bohrung' },
-    { name: 'Einpressen', f: 'Fase ≈ 5°, 2 … 3 mm · v ≤ 2 mm/s', g: 'Passflächen säubern und einfetten, Teile genau ausrichten' },
+    { name: 'Einpressen', f: 'Fase ≈ 5°, 2 … 3 mm · v ≤ 2 mm/s', g: 'Passflächen säubern und einfetten, Teile genau ausrichten. Fasenlänge 2 … 3 mm verlangt der Lehrer (Klausur); Machine World und Fachkunde nennen 2 … 5 mm, höchstens 5°' },
+    { name: 'Schreibweise Machine World', f: 'Δd = α · d_0 · ΔT', g: 'd_0 Ausgangsdurchmesser, ΔT Temperaturdifferenz in K. Gleiche Rechnung wie Δd = α_l · d_1 · Δt (Tabellenbuch)' },
+    { name: 'Kühlmittel', f: 'Gefrierschrank −30 °C · Trockeneis −79 °C · flüssiger Stickstoff −196 °C', g: 'MW S. 69, Stickstoff TB S. 125 (Fachkunde: −190 °C). Unfallverhütung beachten' },
+    { name: 'Niet auf Abscheren', f: 'τ_a = F : S · S = n · π · d² : 4', g: 'Tabellenbuch S. 44, einschnittig. Kaltniet: Formschluss, Abscherung. Warmniet: Kraftschluss, Zug im Niet (MW S. 61)' },
+    { name: 'Blindniet (Normen-Auszug)', f: 'x = Klemmlänge · L = Schaftlänge · h ≈ L − x − 1', g: 'L aus Tab. 276/2 so wählen, dass x im Klemmbereich liegt. Bezeichnung z. B. Blindniet ISO 15973-3,2×12,5-AlA/St (NA S. 274). MW (Hammerniet): k Klemmlänge, z Zugabe, l Nietlänge' },
     { name: 'Flächenpressung am Niet', f: 'p = F : (n · d · s)', g: 'n Anzahl Niete, d Nietdurchmesser, s Blechdicke. A = d · s ist die gedrückte Fläche (Projektion)' },
   ],
   karten: [
@@ -25,7 +31,7 @@ export const pressverband: Kapitel = {
     { id: 'uebermass', title: 'Übermass', ziel: 'Du berechnest Höchst- und Mindestübermass aus den Abmassen und wählst eine Übermasspassung.', hilfreich: ['laenge'] },
     { id: 'fuegen', title: 'Fügetemperatur', ziel: 'Du berechnest, wie warm die Nabe oder wie kalt die Welle für das Fügen sein muss.', hilfreich: ['laenge', 'uebermass'] },
     { id: 'pressen', title: 'Pressverbindung herstellen', ziel: 'Du weisst, wie man einpresst, schrumpft und dehnt, und wählst das passende Verfahren.', hilfreich: ['fuegen'] },
-    { id: 'nieten', title: 'Nietverbindungen', ziel: 'Du nennst Vor- und Nachteile, erkennst Nietarten und rechnest die Flächenpressung am Niet.' },
+    { id: 'nieten', title: 'Nietverbindungen', ziel: 'Du nennst Vor- und Nachteile, teilst Nietsysteme ein (MW), liest Blindniet-Bezeichnungen (NA), wählst die Schaftlänge und rechnest Flächenpressung und Abscheren am Niet.' },
   ],
   erkl: {
     lesen: [
@@ -49,7 +55,9 @@ export const pressverband: Kapitel = {
     { wort: 'Längenausdehnungskoeffizient', erkl: 'α_l sagt, um wie viel ein Stück von 1 mm pro 1 K länger wird. Stahl unlegiert: 0,0000119 1/K.', frage: 'Wie heisst die Werkstoffzahl α_l in der Formel Δl = α_l · l_1 · Δt?' },
     { wort: 'Blindniet', erkl: 'Niet, den man von einer Seite setzt. Die Nietzange zieht einen Dorn heraus und formt so den Schliesskopf.', frage: 'Welchen Niet nimmt man, wenn die Rückseite nicht zugänglich ist?', bsp: 'Typenschilder, Karosseriebau, Flugzeugbau.', bild: () => B.nietArten(['blind', 'halbrund', 'senk', 'hohl'], { namen: true }) },
     { wort: 'Schliesskopf', erkl: 'Der Kopf, der erst beim Nieten entsteht. Der andere, schon vorhandene Kopf heisst Setzkopf.', frage: 'Wie heisst der Nietkopf, der erst beim Nieten geformt wird?', bild: () => B.nietTeile() },
-    { wort: 'Klemmlänge', erkl: 'Dicke aller Bauteile, die der Niet zusammenhält.', frage: 'Wie heisst die Dicke aller Bleche, die ein Niet zusammenhält?' },
+    { wort: 'Klemmlänge', erkl: 'Dicke aller Bauteile, die der Niet zusammenhält. Normen-Auszug (Blindniet): x. Machine World (Hammerniet): k, dazu Zugabe z und Nietlänge l.', frage: 'Wie heisst die Dicke aller Bleche, die ein Niet zusammenhält?' },
+    { wort: 'Durchsetzfügen', erkl: 'Clinchen: Bleche werden ohne Niet mit Stempel und Matrize punktuell umgeformt. Der Hinterschnitt hält sie formschlüssig.', frage: 'Wie heisst das Nieten ohne Hilfsbauteil mit Stempel und Matrize?', bsp: 'Schubladenschienen (MW S. 65).' },
+    { wort: 'Stanzniet', erkl: 'Niet, der sein Loch selbst stanzt. Kein Vorlochen, aber Zugang von beiden Seiten.', frage: 'Welcher Niet braucht kein vorgebohrtes Loch, aber Zugang von beiden Seiten?' },
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...MW_AUFGABEN],
 };

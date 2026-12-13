@@ -873,7 +873,7 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: () => ['Die Nabe soll sanft auf die Welle finden.', 'Die Flächen dürfen beim Einpressen nicht fressen.'],
     loesung: () => [
-      'a) Einführfase am Achsenende: etwa 5°, 2 bis 3 mm lang.',
+      'a) Einführfase am Achsenende: etwa 5°, 2 bis 3 mm lang (Lehrer, Klausur). Machine World und Fachkunde: 2 … 5 mm, höchstens 5°.',
       'b) Passflächen säubern und einfetten (oder einölen).',
       'c) Langsam einpressen, höchstens etwa 2 mm/s. Achse und Nabe genau ausrichten.',
     ],

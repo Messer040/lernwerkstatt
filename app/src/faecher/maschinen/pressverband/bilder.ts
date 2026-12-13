@@ -403,3 +403,60 @@ export function ueberlappung(o: { F: string; angaben: string }): S {
   txt(s, 40, 280, o.angaben, { 'font-size': 18, fill: C.L });
   return s;
 }
+
+// ---------------- Machine World 3.1 (P59): Kalt- und Warmnietung, Blindniet nach Normen-Auszug ----------------
+
+/** Kalt- und Warmnietung nebeneinander (MW 3.1.1). Links A, rechts B in der Reihenfolge `reihe`. */
+export function kaltWarm(reihe: ('kalt' | 'warm')[], o: { namen?: boolean } = {}): S {
+  const s = blatt(o.namen ? 310 : 290, 'Kalt- und Warmnietung');
+  reihe.forEach((art, i) => {
+    const cx = 165 + i * 310, cy = 150, t = 30, r = 14;
+    fett(s, cx, 34, 'AB'[i]);
+    rect(s, cx - 140, cy - t, 190, t, ref(s, 'hat'), 1.6);
+    rect(s, cx - 50, cy, 190, t, ref(s, 'hat'), 1.6);
+    nietForm(s, 'halbrund', cx, cy, t, r);
+    if (art === 'kalt') {
+      // Kräfte an den Blechen, Scherfuge magenta
+      kraft(s, cx - 70, cy - t - 38, cx - 130, cy - t - 38, 'F', cx - 104, cy - t - 48, { 'font-size': 20 });
+      kraft(s, cx + 70, cy + t + 38, cx + 130, cy + t + 38, 'F', cx + 94, cy + t + 66, { 'font-size': 20 });
+      line(s, cx - r - 8, cy, cx + r + 8, cy, { stroke: C.F, 'stroke-width': 4 });
+    } else {
+      // Schaft schrumpft: Zug im Niet (magenta, nach oben und unten), warm orange
+      s.append(el('rect', { x: cx - r, y: cy - t, width: 2 * r, height: 2 * t, fill: WARM, stroke: C.INK, 'stroke-width': 2 }));
+      kraft(s, cx, cy - 8, cx, cy - t - 34);
+      kraft(s, cx, cy + 8, cx, cy + t + 34);
+      temp(s, cx - 70, cy + t + 62, '1000 °C → 20 °C', { 'font-size': 18 });
+    }
+    if (o.namen) notiz(s, cx, 296, art === 'kalt' ? 'Kaltnietung: Abscherung' : 'Warmnietung: Zug im Niet', { 'text-anchor': 'middle', 'font-size': 18 });
+  });
+  return s;
+}
+
+/** Offener Blindniet im Schnitt durch zwei Bleche, mit Klemmlänge x, Schaftlänge L und d₁ (NA Fig. 276/1). */
+export function blindniet(o: { x?: string; L?: string; d1?: string; t1?: string; t2?: string; gesetzt?: boolean } = {}): S {
+  const s = blatt(360, 'Blindniet');
+  const cx = 300, top = 120, t = 34, r = 18;
+  rect(s, cx - 170, top, 340, t, ref(s, 'hat'), 1.6);
+  rect(s, cx - 170, top + t, 340, t, ref(s, 'hat'), 1.6);
+  const unten = top + 2 * t;
+  // Niethülse mit Flachkopf
+  rect(s, cx - 2.2 * r, top - 0.6 * r, 4.4 * r, 0.6 * r, C.STAHL, 2);
+  if (o.gesetzt) {
+    s.append(el('path', { d: `M${cx - r},${unten} L${cx - 1.8 * r},${unten + 0.9 * r} L${cx + 1.8 * r},${unten + 0.9 * r} L${cx + r},${unten} Z`, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
+    rect(s, cx - r, top, 2 * r, 2 * t, C.STAHL, 2);
+    rect(s, cx - 0.35 * r, top - 0.6 * r - 10, 0.7 * r, 2 * t + 0.6 * r + 10, DORN, 1.6);
+  } else {
+    rect(s, cx - r, top, 2 * r, 2 * t + 1.6 * r, C.STAHL, 2);
+    rect(s, cx - 0.35 * r, top - 0.6 * r - 70, 0.7 * r, 2 * t + 0.6 * r + 70 + 1.6 * r, DORN, 1.6);
+    s.append(el('ellipse', { cx, cy: unten + 1.9 * r, rx: 0.8 * r, ry: 0.5 * r, fill: DORN, stroke: C.INK, 'stroke-width': 1.6 }));
+    notiz(s, cx + 22, top - 0.6 * r - 50, 'Dorn mit Sollbruchstelle');
+  }
+  mittellinie(s, cx, top - 100, cx, unten + 3 * r);
+  if (o.t1) mV(s, top, top + t, cx + 230, o.t1, cx + 170);
+  if (o.t2) mV(s, top + t, unten, cx + 230, o.t2, cx + 170);
+  if (o.x) mV(s, top, unten, cx - 250, o.x, cx - 170);
+  if (o.L && !o.gesetzt) mV(s, top, unten + 1.6 * r, cx - 195, o.L, cx - r);
+  if (o.d1) mH(s, cx - r, cx + r, unten + 1.6 * r + 80, o.d1, unten + 1.6 * r, unten + 1.6 * r, o.d1.length > 3);
+  notiz(s, 30, 348, 'Niethülse grau, Dorn hellblau. Setzkopf (Flachkopf) oben.', { 'font-size': 17 });
+  return s;
+}

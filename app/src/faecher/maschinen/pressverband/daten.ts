@@ -92,3 +92,33 @@ export function fuegen(o: { d1: number; ug: number; spiel: number; a: number; t1
 
 /** Flächenpressung am Niet (Lochleibung), RB S. 123: p = F : A mit A = d · s je Niet. */
 export const lochleibung = (F: number, n: number, d: number, s: number) => F / (n * d * s);
+
+// ---------- Blindniete (Normen-Auszug S. 274–276, P59) ----------
+/** Offener Blindniet mit Flachkopf ISO 15977 (NA Tab. 276/2): Schaftlänge L (Nennmass) → empfohlener Klemmbereich x in mm. */
+export const BLIND_15977: Record<string, [number, [number, number] | null][]> = {
+  '3,2': [[6, [1.5, 3.5]], [8, [3.5, 5]], [10, [5, 7]], [12, [7, 9]], [16, [9, 13]], [20, [13, 17]], [25, [17, 22]], [30, null]],
+  '4,0': [[6, [1, 3]], [8, [3, 5]], [10, [5, 6.5]], [12, [6.5, 8.5]], [16, [8.5, 12.5]], [20, [12.5, 16.5]], [25, [16.5, 21]], [30, null]],
+  '4,8': [[6, [1.5, 2.5]], [8, [2.5, 4]], [10, [4, 6]], [12, [6, 8]], [16, [8, 12]], [20, [12, 15]], [25, [15, 20]], [30, [20, 25]]],
+};
+/** Nietlochdurchmesser d₂ min … max (NA Tab. 276/1). */
+export const BLIND_LOCH: Record<string, [number, number]> = { '2,4': [2.5, 2.6], '3,2': [3.3, 3.4], '4,0': [4.1, 4.2], '4,8': [4.9, 5] };
+/** Schaftlänge für Klemmlänge x (ISO 15977). x muss klar in einem Bereich liegen (nicht auf einer Grenze). */
+export const schaftlaenge = (d1: string, x: number) => BLIND_15977[d1].find(([, b]) => b && x > b[0] && x < b[1])?.[0];
+/** Gesetzte Nietlänge (Näherung, NA S. 275/276 Fussnote 1): h = L − x − 1. */
+export const gesetzt = (L: number, x: number) => L - x - 1;
+/** Bezeichnung der genormten Blindniete (NA S. 274). */
+export const BLIND_NORM: Record<string, { offen: boolean; kopf: 'Flachkopf' | 'Senkkopf' }> = {
+  'ISO 15973': { offen: false, kopf: 'Flachkopf' },
+  'ISO 15974': { offen: false, kopf: 'Senkkopf' },
+  'ISO 15977': { offen: true, kopf: 'Flachkopf' },
+  'ISO 15978': { offen: true, kopf: 'Senkkopf' },
+};
+
+// ---------- Abscheren des Niets (TB S. 44) ----------
+/** Scherspannung bei n einschnittigen Nieten: τ_a = F : S, S = n · π · d² : 4. */
+export const scherNiet = (F: number, n: number, d: number) => F / ((n * Math.PI * d * d) / 4);
+
+// ---------- Kühlmittel (MW 3.2.2, FK S. 238, TB S. 125 Siedetemperatur N₂ −196 °C) ----------
+export const KUEHLMITTEL: [string, number][] = [['Gefrierschrank', -30], ['Trockeneis', -79], ['flüssiger Stickstoff', -196]];
+/** Erstes Kühlmittel, das die Temperatur t₂ erreicht. */
+export const kuehlmittel = (t2: number) => KUEHLMITTEL.find(([, t]) => t <= t2)?.[0] ?? 'keines';
