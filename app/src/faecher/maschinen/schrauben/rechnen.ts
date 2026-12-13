@@ -77,46 +77,89 @@ export const sErf = (FB: number, szul: number) => FB / szul;
 
 // ---------- Montage mit kontrolliertem Anziehdrehmoment ----------
 /**
- * Vorspannkräfte F_V in N und Anziehdrehmomente M_A in N·m für Schaftschrauben, leicht geölt (μ = 0,12).
- * RB S. 185, Tabelle 1 (M8–M16, 8.8 und 10.9) und FK S. 436, Tabelle 1 (dazu 12.9, M20, M24, μ = 0,08 und 0,14).
- * Hinweis: TB S. 232 (VDI 2230, 2015) hat etwas andere Werte, z. B. M8 – 8.8: F_V = 18,6 kN, M_A = 24,6 N·m.
+ * Maximale Vorspannkräfte F_V in N und Anziehdrehmomente M_A in N·m für Schaftschrauben nach VDI 2230 (2015-11),
+ * Tabellenbuch Metall S. 232 (gilt: Sechskant- und Zylinderschrauben, d_h «mittel»). Index μ: 0,08 · 0,12 · 0,16.
+ * Regel (Elias 12.12.): gerechnet wird mit dem Tabellenbuch. μ = 0,12 = phosphatiert, leicht geölt.
  */
-export const TAB: Record<8 | 10 | 12 | 16 | 20 | 24, Record<'8.8' | '10.9' | '12.9', { FV: number; MA: number }>> = {
-  8: { '8.8': { FV: 17200, MA: 23.1 }, '10.9': { FV: 25200, MA: 34 }, '12.9': { FV: 29500, MA: 39.6 } },
-  10: { '8.8': { FV: 27300, MA: 46 }, '10.9': { FV: 40200, MA: 68 }, '12.9': { FV: 47000, MA: 80 } },
-  12: { '8.8': { FV: 39900, MA: 80 }, '10.9': { FV: 58500, MA: 117 }, '12.9': { FV: 68500, MA: 137 } },
-  16: { '8.8': { FV: 75300, MA: 194 }, '10.9': { FV: 111000, MA: 285 }, '12.9': { FV: 130000, MA: 333 } },
-  20: { '8.8': { FV: 121000, MA: 391 }, '10.9': { FV: 173000, MA: 557 }, '12.9': { FV: 202000, MA: 653 } },
-  24: { '8.8': { FV: 175000, MA: 675 }, '10.9': { FV: 250000, MA: 960 }, '12.9': { FV: 291000, MA: 1125 } },
+export const MU_TB = [0.08, 0.12, 0.16] as const;
+export type MuTB = (typeof MU_TB)[number];
+type Zeile = { FV: [number, number, number]; MA: [number, number, number] };
+export const TB232: Record<8 | 10 | 12 | 16 | 20 | 24, Record<'8.8' | '10.9' | '12.9', Zeile>> = {
+  8: { '8.8': { FV: [19500, 18600, 17600], MA: [18.5, 24.6, 29.8] }, '10.9': { FV: [28700, 27300, 25800], MA: [27.2, 36.1, 43.8] }, '12.9': { FV: [33600, 32000, 30200], MA: [31.8, 42.2, 51.2] } },
+  10: { '8.8': { FV: [31000, 29600, 27900], MA: [36, 48, 59] }, '10.9': { FV: [45600, 43400, 41000], MA: [53, 71, 87] }, '12.9': { FV: [53300, 50800, 48000], MA: [62, 83, 101] } },
+  12: { '8.8': { FV: [45200, 43000, 40700], MA: [63, 84, 102] }, '10.9': { FV: [66300, 63200, 59800], MA: [92, 123, 149] }, '12.9': { FV: [77600, 74000, 70000], MA: [108, 144, 175] } },
+  16: { '8.8': { FV: [84700, 80900, 76600], MA: [153, 206, 252] }, '10.9': { FV: [124400, 118800, 112600], MA: [224, 302, 370] }, '12.9': { FV: [145500, 139000, 131700], MA: [262, 354, 433] } },
+  20: { '8.8': { FV: [136000, 130000, 123000], MA: [308, 415, 509] }, '10.9': { FV: [194000, 186000, 176000], MA: [438, 592, 725] }, '12.9': { FV: [227000, 217000, 206000], MA: [513, 692, 848] } },
+  24: { '8.8': { FV: [196000, 188000, 178000], MA: [529, 714, 875] }, '10.9': { FV: [280000, 267000, 253000], MA: [754, 1017, 1246] }, '12.9': { FV: [327000, 313000, 296000], MA: [882, 1190, 1458] } },
 };
-export type TabGewinde = keyof typeof TAB;
+/** F_V und M_A nach TB S. 232 für eine Reibungszahl μ (Standard 0,12). */
+export function tb232(d: TabGewinde, kl: '8.8' | '10.9' | '12.9', mu: MuTB = 0.12): { FV: number; MA: number } {
+  const i = MU_TB.indexOf(mu), z = TB232[d][kl];
+  return { FV: z.FV[i], MA: z.MA[i] };
+}
+type TabZeile = Record<'8.8' | '10.9' | '12.9', { FV: number; MA: number }>;
+/** Haupttabelle für alle Aufgaben: TB S. 232, μ = 0,12. */
+export const TAB = Object.fromEntries(
+  Object.entries(TB232).map(([d, z]) => [d, Object.fromEntries(Object.keys(z).map((k) => [k, tb232(Number(d) as TabGewinde, k as '8.8', 0.12)]))]),
+) as unknown as Record<8 | 10 | 12 | 16 | 20 | 24, TabZeile>;
+/**
+ * Buchwerte Rechenbuch Metall S. 185, Tabelle 1 (= FK S. 436, μ = 0,12). Nur für die Buchaufgaben aus RB/FK,
+ * dort als «Buchwert RB» gekennzeichnet. Sonst gilt TAB (TB S. 232).
+ */
+export const TAB_RB: Record<8 | 10 | 12 | 16, Record<'8.8' | '10.9', { FV: number; MA: number }>> = {
+  8: { '8.8': { FV: 17200, MA: 23.1 }, '10.9': { FV: 25200, MA: 34 } },
+  10: { '8.8': { FV: 27300, MA: 46 }, '10.9': { FV: 40200, MA: 68 } },
+  12: { '8.8': { FV: 39900, MA: 80 }, '10.9': { FV: 58500, MA: 117 } },
+  16: { '8.8': { FV: 75300, MA: 194 }, '10.9': { FV: 111000, MA: 285 } },
+};
+export type TabGewinde = 8 | 10 | 12 | 16 | 20 | 24;
 export const TAB_GEWINDE: TabGewinde[] = [8, 10, 12, 16, 20, 24];
-/** Gewinde der RB-Tabelle S. 185 (nur 8.8 und 10.9). */
+/** Gewinde mit d_w und d_h in diesem Kapitel (M8–M16). */
 export const RB185_GEWINDE: TabGewinde[] = [8, 10, 12, 16];
+/** F_V und M_A: Buchaufgabe aus RB/FK (rb = true) → Buchwert RB S. 185, sonst TB S. 232 (μ = 0,12). */
+export function tabelle(d: TabGewinde, kl: '8.8' | '10.9', rb = false) {
+  return rb && d in TAB_RB ? TAB_RB[d as 8][kl] : TAB[d][kl];
+}
+/** Quelle der Tabellenwerte für Texte. */
+export const tabQuelle = (rb = false) => (rb ? 'Buchwert RB S. 185' : 'TB S. 232, μ = 0,12');
 
-/** Kleinstes Gewinde mit F_V (Tabelle, μ = 0,12) ≥ F_erf. */
-export function gewindeFuerFV(Ferf: number, kl: '8.8' | '10.9' | '12.9', liste: TabGewinde[] = RB185_GEWINDE): TabGewinde | null {
-  for (const d of liste) if (TAB[d][kl].FV >= Ferf - 1e-9) return d;
+/** Kleinstes Gewinde mit F_V (Tabelle, μ = 0,12) ≥ F_erf. rb = true: Buchwerte RB S. 185. */
+export function gewindeFuerFV(Ferf: number, kl: '8.8' | '10.9' | '12.9', liste: TabGewinde[] = RB185_GEWINDE, rb = false): TabGewinde | null {
+  for (const d of liste) {
+    const FV = rb && kl !== '12.9' ? tabelle(d, kl, true).FV : TAB[d][kl].FV;
+    if (FV >= Ferf - 1e-9) return d;
+  }
   return null;
 }
 
-/** Auflagedurchmesser d_w in mm (RB S. 185, Tabelle 2): Sechskantschraube ISO 4014 und Zylinderschraube ISO 4762. */
+/** Auflagedurchmesser in mm: d_w Sechskantschraube ISO 4014 (TB S. 221), d_k Zylinderschraube ISO 4762 (TB S. 224). Gleich in RB S. 185. */
 export const DW: Record<'sechskant' | 'zylinder', Record<8 | 10 | 12 | 16, number>> = {
   sechskant: { 8: 11.6, 10: 14.6, 12: 16.6, 16: 22 },
   zylinder: { 8: 13, 10: 16, 12: 18, 16: 24 },
 };
-/** Durchgangsbohrung d_h in mm (RB S. 185, Tabelle 3). */
+/** Durchgangsbohrung d_h in mm nach ISO 273 (TB S. 220). Gleich in RB S. 185, Tabelle 3. */
 export const DH: Record<'fein' | 'mittel', Record<8 | 10 | 12 | 16, number>> = {
   fein: { 8: 8.4, 10: 10.5, 12: 13, 16: 17 },
   mittel: { 8: 9, 10: 11, 12: 13.5, 16: 17.5 },
 };
 
-/** Auflagefläche A = π/4 · (d_w² − d_h²). */
+/** Auflagefläche A_P = π/4 · (d_k(w)² − d_h²) (TB S. 233; RB S. 185: A). */
 export const auflage = (dw: number, dh: number) => (Math.PI / 4) * (dw * dw - dh * dh);
-/** Flächenpressung p = F_V : A. */
+/** Flächenpressung p_vorh = F_V : A_P (TB S. 233). */
 export const pressung = (FV: number, A: number) => FV / A;
-/** Zulässige Flächenpressung an der Kopfauflage p_zul = 1,2 · R_e (RB S. 185). */
+/** Nur Buchaufgaben RB: zulässige Flächenpressung p_zul = 1,2 · R_e (RB S. 185, Buchwert). Sonst p_G nach TB S. 233. */
 export const pZul = (ReBauteil: number) => 1.2 * ReBauteil;
+
+// ---------- Flächenpressung nach TB S. 233 (VDI 2230) ----------
+/** Grenzflächenpressung p_G in N/mm² (TB S. 233, Auswahl). */
+export const PG: Record<string, number> = {
+  S235JR: 490, E295: 710, C45: 770, '34CrNiMo6': 1430, '42CrMo4': 1300, 'X5CrNi18-10': 630,
+  'GJL-250': 850, 'GJS-400': 600, 'GJV-300': 480, 'AlMgSi1 F31': 360, 'G-AlSi9Cu3': 200, MgAl9Zn1: 280,
+};
+/** Maximale Flächenpressung p_max = F_V max : A_P min · 1,4 (TB S. 233). */
+export const pMax = (FVmax: number, AP: number) => (FVmax / AP) * 1.4;
+/** Sicherheit der Flächenpressung S_P = p_G : p_max ≥ 1,0 (TB S. 233). */
+export const sP = (pG: number, pmax: number) => pG / pmax;
 
 /** Erforderliche Vorspannkraft (alle Schrauben zusammen) F_V erf = ν · F_Q : μ (TB S. 230). */
 export const fvErf = (FQ: number, nu: number, mu: number) => (nu * FQ) / mu;

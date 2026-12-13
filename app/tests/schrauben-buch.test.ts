@@ -1,7 +1,7 @@
 // Buchbeispiele «Schraubenverbindungen» (P35): Rechenbuch Metall S. 183–186, 289; Fachkunde S. 428–437; Tabellenbuch S. 214, 230–231.
 import { describe, expect, it } from 'vitest';
 import {
-  DH, DW, FV_HAND, REGEL, TAB, auflage, dK, fbKupplung, fvAusMA, fvErf, gewindeFuerFV, gewindeFuerS, klassenRB, kupplungM,
+  DH, DW, FV_HAND, PG, REGEL, TAB, TAB_RB, TB232, auflage, pMax, sP, tabelle, tb232, dK, fbKupplung, fvAusMA, fvErf, gewindeFuerFV, gewindeFuerS, klassenRB, kupplungM,
   maAusFV, maVDI, pZul, re, reMin, reibwinkel, rm, sAusD, schiefeEbene, sigmaV, steigungswinkel, TB_GEWINDE,
 } from '../src/faecher/maschinen/schrauben/rechnen';
 import { AUFGABEN } from '../src/faecher/maschinen/schrauben/aufgaben';
@@ -28,7 +28,8 @@ describe('Rechenbuch Metall S. 183–186', () => {
     expect(gewindeFuerS(S)).toBe(6);
   });
   it('S. 185, Beispiel Scheibenkupplung: A = 69,2 mm², p ≈ 248,6, p_zul 402, M = 825,6 N·m', () => {
-    const t = TAB[8]['8.8'];
+    const t = TAB_RB[8]['8.8'];
+    expect(tabelle(8, '8.8', true)).toBe(t);
     expect(t.MA).toBe(23.1);
     expect(t.FV).toBe(17200);
     const A = auflage(DW.zylinder[8], DH.mittel[8]);
@@ -45,8 +46,8 @@ describe('Rechenbuch Metall S. 183–186', () => {
   it('S. 186 Nr. 3 Flachstäbe: 16 000 N je Schraube → M8, p über p_zul von S235JR', () => {
     const Fs = fvErf(3200, 2, 0.2) / 2;
     expect(Fs).toBeCloseTo(16000, 6);
-    expect(gewindeFuerFV(Fs, '8.8')).toBe(8);
-    const p = TAB[8]['8.8'].FV / auflage(DW.sechskant[8], DH.mittel[8]);
+    expect(gewindeFuerFV(Fs, '8.8', undefined, true)).toBe(8);
+    const p = TAB_RB[8]['8.8'].FV / auflage(DW.sechskant[8], DH.mittel[8]);
     nah(p, 408.8);
     expect(p).toBeGreaterThan(pZul(235));
   });
@@ -69,7 +70,7 @@ describe('Fachkunde Metall S. 428–437', () => {
     expect(gewindeFuerS(48000 / 600, TB_GEWINDE)).toBe(12);
   });
   it('S. 436: M10 – 8.8, ℓ = 200 mm → 230 N; Rohr 500 mm → 2,5-fach', () => {
-    nah(TAB[10]['8.8'].MA / 0.2, 230);
+    nah(TAB_RB[10]['8.8'].MA / 0.2, 230);
   });
   it('S. 437: F_V = 21 722 N; M_A = 212 N·m; Nr. 9: 29,8 N·m; Nr. 8: ν = 1,54', () => {
     nah(fvAusMA(55000, 1.75, 0.11), 21722, 0.0005);
@@ -102,6 +103,37 @@ describe('Tabellenbuch Metall S. 214, 230–231', () => {
     nah(ph, 2.9, 0.02);
     nah(rh, 10.5, 0.005);
     nah(maVDI(50000, g.d2, ph, rh, 0.16, dK(12)) / 1000, 127.1, 0.003);
+  });
+});
+
+describe('Tabellenbuch Metall S. 232–233 (VDI 2230, Regel A5)', () => {
+  it('S. 232: M8 – 8.8, μ = 0,12: F_V = 18,6 kN, M_A = 24,6 N·m; TAB = TB-Werte', () => {
+    expect(TAB[8]['8.8']).toEqual({ FV: 18600, MA: 24.6 });
+    expect(tabelle(8, '8.8')).toEqual({ FV: 18600, MA: 24.6 });
+    expect(tb232(12, '10.9', 0.16)).toEqual({ FV: 59800, MA: 149 });
+    expect(tb232(24, '12.9', 0.08)).toEqual({ FV: 327000, MA: 882 });
+  });
+  it('S. 232: F_V sinkt und M_A steigt mit μ; höhere Klasse gibt mehr', () => {
+    for (const [d, z] of Object.entries(TB232)) for (const k of ['8.8', '10.9', '12.9'] as const) {
+      const r = z[k];
+      expect(r.FV[0], `${d} ${k}`).toBeGreaterThan(r.FV[1]); expect(r.FV[1]).toBeGreaterThan(r.FV[2]);
+      expect(r.MA[0]).toBeLessThan(r.MA[1]); expect(r.MA[1]).toBeLessThan(r.MA[2]);
+    }
+    for (const z of Object.values(TB232)) { expect(z['10.9'].FV[1]).toBeGreaterThan(z['8.8'].FV[1]); expect(z['12.9'].FV[1]).toBeGreaterThan(z['10.9'].FV[1]); }
+  });
+  it('S. 231/232: M_A nach VDI-Formel passt zur Tabelle (M12 – 10.9, μ 0,16, ± 3 %)', () => {
+    const g = REGEL[12], t = tb232(12, '10.9', 0.16);
+    nah(maVDI(t.FV, g.d2, steigungswinkel(g.P, g.d2), reibwinkel(0.16), 0.16, dK(12)) / 1000, t.MA, 0.03);
+  });
+  it('S. 233: RB-Aufgabe Flachstäbe mit TB: M8 – 8.8, p_max · 1,4, S235JR p_G = 490 → S_P < 1', () => {
+    expect(gewindeFuerFV(16000, '8.8')).toBe(8);
+    const A = auflage(DW.sechskant[8], DH.mittel[8]), pv = 18600 / A, pm = pMax(18600, A);
+    nah(pv, 442.2, 0.002);
+    nah(pm, 1.4 * pv, 1e-9);
+    expect(PG.S235JR).toBe(490);
+    expect(sP(PG.S235JR, pm)).toBeLessThan(1);
+    expect(sP(PG.C45, pm)).toBeGreaterThan(1);
+    expect(sP(PG['42CrMo4'], pm)).toBeGreaterThan(1);
   });
 });
 
@@ -153,5 +185,21 @@ describe('Machine World 2.2: Schraubverbindungen', () => {
     const a = t.asks(t.gen()) as { v: number }[];
     expect(a[0].v).toBeCloseTo(6.4, 6);
     expect(a[1].v).toBeCloseTo(11.4, 6);
+  });
+});
+
+// Nach «Erster Aufruf»: Varianten (ab dem 2. Aufruf) rechnen mit TB-Werten.
+describe('Varianten nach TB S. 232–233', () => {
+  it('Varianten der Aufgaben rechnen mit TB-Werten (sv23, sv24, sv29)', () => {
+    for (const id of ['sv14', 'sv23', 'sv24', 'sv25', 'sv29']) {
+      const t = AUFGABEN.find((x) => x.id === id)!;
+      t.gen(); // erster Aufruf = Buchwerte
+      for (let i = 0; i < 30; i++) {
+        const p = t.gen() as { rb: boolean };
+        expect(p.rb).toBe(false);
+        for (const a of t.asks(p)) if (!('kind' in a) || a.kind === 'num') expect(Number.isFinite((a as NumAsk).v)).toBe(true);
+        expect(t.loesung(p).join(' ')).not.toContain('Buchwert');
+      }
+    }
   });
 });

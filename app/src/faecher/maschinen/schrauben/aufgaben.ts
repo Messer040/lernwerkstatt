@@ -3,6 +3,8 @@
 // Tabellenbuch Metall (TB) S. 214, 230–234; Normen-Auszug (NA) S. 244–249.
 // Bezeichnungen von Normteilen (ISO 4014 usw. lesen und schreiben) übt das Kapitel «Normbezeichnungen» (Zeichnungstechnik).
 // Alle Resultate kommen aus rechnen.ts. Beim ersten Aufruf zeigen viele Aufgaben die Buchwerte.
+// Regel A5 (12.12.): F_V/M_A nach TB S. 232, Flächenpressung mit p_G nach TB S. 233. Die RB-Tabelle S. 185 nur bei
+// RB/FK-Buchaufgaben (Parameter rb = true, im Text als Buchwert gekennzeichnet).
 import { task, type ChoiceAsk, type NumAsk, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
@@ -10,9 +12,9 @@ import { erst } from '../../../core/erst';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import * as B from './bilder';
 import {
-  DH, DW, FV_HAND, GRAD, KLASSEN, NU_B, RB_GEWINDE, REGEL, TAB, TB_GEWINDE, auflage, dK, fbKupplung, fvAusMA, fvErf,
-  gewindeFuerFV, gewindeFuerS, klassenRB, kupplungM, maAusFV, maVDI, mutterKlasse, pZul, pressung, re, reMin, reibwinkel,
-  rm, schiefeEbene, sigmaV, sigmaZ, steigungswinkel, type Gewinde, type Klasse, type TabGewinde,
+  DH, DW, FV_HAND, GRAD, KLASSEN, MU_TB, NU_B, PG, RB_GEWINDE, REGEL, TAB, TB_GEWINDE, auflage, dK, fbKupplung, fvAusMA, fvErf,
+  gewindeFuerFV, gewindeFuerS, klassenRB, kupplungM, maAusFV, maVDI, mutterKlasse, pMax, pZul, pressung, re, reMin, reibwinkel,
+  rm, sP, schiefeEbene, sigmaV, sigmaZ, steigungswinkel, tabQuelle, tabelle, tb232, type Gewinde, type Klasse, type MuTB, type TabGewinde,
 } from './rechnen';
 
 const RB183 = 'Rechenbuch Metall S. 183';
@@ -49,19 +51,24 @@ function gewindeWahl(k: string, richtig: Gewinde, liste: Gewinde[], start: numbe
   };
 }
 /** Auswahl des Gewindes nach der Vorspannkraft aus der Tabelle (μ = 0,12). */
-function fvWahl(k: string, richtig: TabGewinde, kl: '8.8' | '10.9', liste: TabGewinde[], Ferf: number): ChoiceAsk {
+function fvWahl(k: string, richtig: TabGewinde, kl: '8.8' | '10.9', liste: TabGewinde[], Ferf: number, rb = false): ChoiceAsk {
   const opts = liste;
   return {
     kind: 'choice', k, opts: opts.map(M), a: opts.indexOf(richtig),
     why: opts.map((d) =>
       d === richtig ? undefined
-        : TAB[d][kl].FV < Ferf ? `${M(d)} – ${kl}: F_V = ${N(TAB[d][kl].FV)} N. Das ist kleiner als ${N(Ferf)} N.`
+        : tabelle(d, kl, rb).FV < Ferf ? `${M(d)} – ${kl}: F_V = ${N(tabelle(d, kl, rb).FV)} N. Das ist kleiner als ${N(Ferf)} N.`
           : `${M(d)} hält auch, ist aber grösser als nötig. Man nimmt das kleinste Gewinde mit F_V ≥ ${N(Ferf)} N.`),
   };
 }
 /** true, wenn x nicht knapp (±rel) an einer Tabellengrenze liegt. */
 const nichtKnapp = (x: number, grenzen: number[], rel = 0.03) => grenzen.every((g) => Math.abs(x - g) / g > rel);
 const S_GRENZEN = TB_GEWINDE.map((d) => REGEL[d].S);
+/** Werkstoffe mit Grenzflächenpressung p_G (TB S. 233) für Bauteile unter dem Schraubenkopf. */
+const PG_WS = ['S235JR', 'E295', 'C45', 'GJL-250', 'GJS-400', 'AlMgSi1 F31'];
+/** Reibungszahlen nach TB S. 232. */
+const MU_TEXT: Record<number, string> = { 0.08: 'phosphatiert, MoS₂-geschmiert', 0.12: 'phosphatiert, leicht geölt', 0.16: 'phosphatiert, mit Klebstoff gesichert' };
+const RB_HINWEIS = 'Buchaufgabe: gerechnet mit den Buchwerten RB S. 185 / FK S. 436. Im Tabellenbuch S. 232 (VDI 2230) stehen etwas andere Werte; ausserhalb der Buchaufgaben gilt das Tabellenbuch.';
 
 // ---------- Texte zu Schraubenarten ----------
 const ARTEN: { art: B.VerbArt; name: string; fall: string; why: string }[] = [
@@ -475,26 +482,29 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sv14', karte: 'vorspannung', stufe: 1, familie: 'rechnen', src: `${FK(436)}, Beispiel a`,
     title: 'Höchste Handkraft am Maulschlüssel',
-    gen: erst({ d: 10 as TabGewinde, kl: '8.8' as '8.8' | '10.9', l: 200 }, () => ({ d: pick([8, 10, 12, 16] as TabGewinde[]), kl: pick(['8.8', '10.9'] as const), l: rng(120, 400, 20) })),
+    gen: erst({ d: 10 as TabGewinde, kl: '8.8' as '8.8' | '10.9', l: 200, mu: 0.12 as MuTB, rb: true }, () => ({ d: pick([8, 10, 12, 16] as TabGewinde[]), kl: pick(['8.8', '10.9'] as const), l: rng(120, 400, 20), mu: pick([...MU_TB]), rb: false })),
     draw: (p) => B.schluessel({ l: `ℓ = ${p.l}`, MA: 'M_A', FH: 'F_H = ?' }),
-    text: (p) => `Eine Schraube ${M(p.d)} der Festigkeitsklasse ${p.kl} (leicht geölt, μ = 0,12) wird mit einem Maulschlüssel angezogen. Wirksame Länge ${l(`ℓ = ${p.l} mm`)}. a) Wie gross ist das Anziehdrehmoment M_A nach Tabelle? b) Welche Handkraft F_H darf höchstens wirken?`,
-    asks: (p) => [num('a) M_A', 'N·m', TAB[p.d][p.kl].MA, { tol: 0.005 }), num('b) F_H', 'N', TAB[p.d][p.kl].MA / (p.l / 1000))],
-    fehler: (p) => [{ ask: 1, v: TAB[p.d][p.kl].MA / p.l, msg: 'ℓ in Meter einsetzen: N·m geteilt durch m gibt N.' }],
-    tipps: () => ['M_A aus der Tabelle (RB S. 185 oder FK S. 436, μ = 0,12).', 'M_A = F_H · ℓ, also F_H = M_A : ℓ.', 'ℓ in m: 200 mm = 0,2 m.'],
+    text: (p) => `Eine Schraube ${M(p.d)} der Festigkeitsklasse ${p.kl} (${MU_TEXT[p.mu]}, μ = ${N(p.mu)}) wird mit einem Maulschlüssel angezogen. Wirksame Länge ${l(`ℓ = ${p.l} mm`)}. a) Wie gross ist das Anziehdrehmoment M_A nach Tabelle (${p.rb ? 'Buchaufgabe: Tabelle FK S. 436 / RB S. 185' : 'Tabellenbuch S. 232'})? b) Welche Handkraft F_H darf höchstens wirken?`,
+    asks: (p) => {
+      const MA = p.rb ? tabelle(p.d, p.kl, true).MA : tb232(p.d, p.kl, p.mu).MA;
+      return [num('a) M_A', 'N·m', MA, { tol: 0.005 }), num('b) F_H', 'N', MA / (p.l / 1000))];
+    },
+    fehler: (p) => [{ ask: 1, v: (p.rb ? tabelle(p.d, p.kl, true).MA : tb232(p.d, p.kl, p.mu).MA) / p.l, msg: 'ℓ in Meter einsetzen: N·m geteilt durch m gibt N.' }],
+    tipps: (p) => [p.rb ? 'M_A aus der Buchtabelle (FK S. 436 = RB S. 185, μ = 0,12).' : `M_A aus dem Tabellenbuch S. 232, Schaftschraube, Spalte μ = ${N(p.mu)}.`, 'M_A = F_H · ℓ, also F_H = M_A : ℓ.', 'ℓ in m: 200 mm = 0,2 m.'],
     loesung: (p) => {
-      const MA = TAB[p.d][p.kl].MA;
-      return [eq('F_H = M_A : ℓ'), `a) ${M(p.d)} – ${p.kl}, μ = 0,12: ${m(`M_A = ${N(MA)} N·m`)}`, `b) ${eq(`F_H = ${N(MA)} N·m : ${N(p.l / 1000, 3)} m = ${N(MA / (p.l / 1000))} N`)}`];
+      const MA = p.rb ? tabelle(p.d, p.kl, true).MA : tb232(p.d, p.kl, p.mu).MA;
+      return [eq('F_H = M_A : ℓ'), `a) ${M(p.d)} – ${p.kl}, μ = ${N(p.mu)}: ${m(`M_A = ${N(MA)} N·m`)} (${p.rb ? 'Buchwert FK S. 436 / RB S. 185' : 'TB S. 232'})`, `b) ${eq(`F_H = ${N(MA)} N·m : ${N(p.l / 1000, 3)} m = ${N(MA / (p.l / 1000))} N`)}`, ...(p.rb ? [`Hinweis: Das Tabellenbuch S. 232 gibt für ${M(p.d)} – ${p.kl} M_A = ${N(TAB[p.d][p.kl].MA)} N·m. ${RB_HINWEIS}`] : [])];
     },
   }),
 
   task({
     id: 'sv15', karte: 'vorspannung', stufe: 2, familie: 'waswaere', src: `${FK(436)}, Beispiel b`,
     title: 'Was wäre, wenn ein Rohr den Schlüssel verlängert?',
-    gen: erst({ d: 10 as TabGewinde, l1: 200, l2: 500, o: [[2, 1, 0, 3]] }, () => ({ d: pick([8, 10, 12, 16] as TabGewinde[]), l1: rng(150, 300, 50), l2: rng(400, 900, 100), o: [mische(4)] })),
+    gen: erst({ d: 10 as TabGewinde, l1: 200, l2: 500, o: [[2, 1, 0, 3]], rb: true }, () => ({ d: pick([8, 10, 12, 16] as TabGewinde[]), l1: rng(150, 300, 50), l2: rng(400, 900, 100), o: [mische(4)], rb: false })),
     draw: (p) => B.schluessel({ l: `ℓ = ${p.l2}`, MA: 'M_A', rohr: 'Rohr', FH: 'F_H' }),
     text: (p) => `Mit dem Maulschlüssel (ℓ = ${p.l1} mm) zieht Nico eine Schraube ${M(p.d)} – 8.8 gerade mit dem zulässigen Moment an. Er steckt ein Rohr auf, die wirksame Länge wird ${l(`${p.l2} mm`)}. Er drückt mit der gleichen Handkraft. a) Um welchen Faktor x steigt das Anziehdrehmoment? b) Wie gross wird M_A? c) Was passiert?`,
     asks: (p) => {
-      const x = p.l2 / p.l1, MA = TAB[p.d]['8.8'].MA;
+      const x = p.l2 / p.l1, MA = tabelle(p.d, '8.8', p.rb).MA;
       return [num('a) x', '', x), num('b) M_A', 'N·m', x * MA), wahl('c) Folge', p.o[0], 'Die Schraube wird überlastet und kann plastisch verformt werden oder brechen.', [
         ['Die Vorspannkraft wird grösser und die Verbindung damit sicherer.', 'Über dem Tabellenwert wird die Schraube bleibend verformt. Das ist nicht sicherer.'],
         ['Nichts, das Anziehdrehmoment hängt nur von der Schraube ab.', 'M_A = F_H · ℓ: Mit dem längeren Hebel steigt M_A.'],
@@ -502,10 +512,10 @@ export const AUFGABEN: Task[] = [
       ])];
     },
     fehler: (p) => [{ ask: 0, v: p.l1 / p.l2, msg: 'Umgekehrt: x = ℓ_neu : ℓ_alt. Der Hebel wird länger, das Moment grösser.' }],
-    tipps: () => ['M_A = F_H · ℓ. F_H bleibt gleich.', 'x = ℓ_neu : ℓ_alt', 'Die Tabellenwerte sind Höchstwerte (FK S. 436).'],
+    tipps: (p) => ['M_A = F_H · ℓ. F_H bleibt gleich.', 'x = ℓ_neu : ℓ_alt', `Die Tabellenwerte sind Höchstwerte (${p.rb ? 'Buchwert FK S. 436' : 'TB S. 232: R_p0,2 zu 90 % ausgenutzt'}).`],
     loesung: (p) => {
-      const x = p.l2 / p.l1, MA = TAB[p.d]['8.8'].MA;
-      return [eq('x = ℓ_neu : ℓ_alt'), `a) ${eq(`x = ${p.l2} mm : ${p.l1} mm = ${N(x)}`)}`, `b) ${eq(`M_A = ${N(x)} · ${N(MA)} N·m = ${N(x * MA)} N·m`)} statt ${N(MA)} N·m`, 'c) Der Höchstwert ist überschritten. Die Schraube wird bleibend verformt oder bricht.'];
+      const x = p.l2 / p.l1, MA = tabelle(p.d, '8.8', p.rb).MA;
+      return [eq('x = ℓ_neu : ℓ_alt'), `a) ${eq(`x = ${p.l2} mm : ${p.l1} mm = ${N(x)}`)}`, `b) ${eq(`M_A = ${N(x)} · ${N(MA)} N·m = ${N(x * MA)} N·m`)} statt ${N(MA)} N·m (${tabQuelle(p.rb)})`, 'c) Der Höchstwert ist überschritten. Die Schraube wird bleibend verformt oder bricht.'];
     },
   }),
 
@@ -644,94 +654,114 @@ export const AUFGABEN: Task[] = [
 
   // ================= Karte reibschluss =================
   task({
-    id: 'sv23', karte: 'reibschluss', stufe: 3, familie: 'kette', src: `${RB185}, Beispiel Scheibenkupplung`,
+    id: 'sv23', karte: 'reibschluss', stufe: 3, familie: 'kette', src: `${RB185}, Beispiel Scheibenkupplung; ${TB(232)}–233`,
     title: 'Scheibenkupplung: Pressung und Drehmoment',
-    gen: erst({ n: 6, d: 8 as 8 | 10 | 12 | 16, Re: 335, mu: 0.2, nu: 1.5, LK: 120 }, () => ({ n: pick([4, 6, 8]), d: pick([8, 10, 12, 16] as const), Re: pick([235, 275, 295, 335, 355]), mu: pick([0.15, 0.2, 0.25]), nu: pick([1.5, 2]), LK: rng(80, 240, 10) })),
+    gen: erst({ n: 6, d: 8 as 8 | 10 | 12 | 16, Re: 335, ws: 'S235JR', mu: 0.2, nu: 1.5, LK: 120, rb: true }, () => ({ n: pick([4, 6, 8]), d: pick([8, 10, 12, 16] as const), Re: 0, ws: pick(PG_WS.slice(0, 5)), mu: pick([0.15, 0.2, 0.25]), nu: pick([1.5, 2]), LK: rng(80, 240, 10), rb: false })),
     draw: (p) => B.kupplung({ n: p.n, d: `⌀${p.LK}`, M: 'M = ?', F: 'F_R' }),
-    text: (p) => `Die Scheiben einer Kupplung werden mit n = ${p.n} Zylinderschrauben ${M(p.d)} – 8.8 auf dem Lochkreis ${l(`⌀${p.LK} mm`)} kontrolliert angezogen. Durchgangsbohrung «mittel» (RB S. 185, Tabelle 3), Scheibe aus Stahl mit R_e = ${p.Re} N/mm², μ = ${N(p.mu)}, Sicherheit gegen Durchrutschen ν = ${N(p.nu)}. Bestimme a) M_A und F_V (Tabelle), b) die Flächenpressung p unter dem Kopf, c) p_zul, d) das übertragbare Drehmoment M.`,
+    text: (p) => p.rb
+      ? `Buchaufgabe (RB S. 185): Die Scheiben einer Kupplung werden mit n = ${p.n} Zylinderschrauben ${M(p.d)} – 8.8 auf dem Lochkreis ${l(`⌀${p.LK} mm`)} kontrolliert angezogen. Durchgangsbohrung «mittel», Scheibe aus Stahl mit R_e = ${p.Re} N/mm², μ = ${N(p.mu)}, Sicherheit gegen Durchrutschen ν = ${N(p.nu)}. Bestimme a) M_A und F_V (Buchtabelle RB S. 185), b) die Flächenpressung p unter dem Kopf, c) p_zul = 1,2 · R_e (RB), d) das übertragbare Drehmoment M.`
+      : `Die Scheiben einer Kupplung aus ${p.ws} werden mit n = ${p.n} Zylinderschrauben ${M(p.d)} – 8.8 (leicht geölt, μ = 0,12) auf dem Lochkreis ${l(`⌀${p.LK} mm`)} kontrolliert angezogen. Durchgangsbohrung «mittel», Reibungszahl zwischen den Scheiben μ = ${N(p.mu)}, Sicherheit gegen Durchrutschen ν = ${N(p.nu)}. Bestimme a) M_A und F_V (TB S. 232), b) die Flächenpressung p_vorh unter dem Kopf, c) die Sicherheit S_P = p_G : p_max (TB S. 233), d) das übertragbare Drehmoment M.`,
     asks: (p) => {
-      const t = TAB[p.d]['8.8'], A = auflage(DW.zylinder[p.d], DH.mittel[p.d]);
-      return [num('a) M_A', 'N·m', t.MA, { tol: 0.005 }), num('a) F_V', 'N', t.FV, { tol: 0.005 }), num('b) p', 'N/mm²', pressung(t.FV, A)), num('c) p_zul', 'N/mm²', pZul(p.Re)), num('d) M', 'N·m', kupplungM(p.n, t.FV, p.mu, p.nu, p.LK / 2000))];
+      const t = tabelle(p.d, '8.8', p.rb), A = auflage(DW.zylinder[p.d], DH.mittel[p.d]), pp = pressung(t.FV, A);
+      return [num('a) M_A', 'N·m', t.MA, { tol: 0.005 }), num('a) F_V', 'N', t.FV, { tol: 0.005 }), num('b) p', 'N/mm²', pp),
+        p.rb ? num('c) p_zul', 'N/mm²', pZul(p.Re)) : num('c) S_P', '', sP(PG[p.ws], pMax(t.FV, A))),
+        num('d) M', 'N·m', kupplungM(p.n, t.FV, p.mu, p.nu, p.LK / 2000))];
     },
     fehler: (p) => {
-      const t = TAB[p.d]['8.8'];
+      const t = tabelle(p.d, '8.8', p.rb), A = auflage(DW.zylinder[p.d], DH.mittel[p.d]);
       return [
         { ask: 4, v: kupplungM(p.n, t.FV, p.mu, p.nu, p.LK / 1000), msg: 'Mit dem Durchmesser statt dem Radius gerechnet: r = d : 2.' },
         { ask: 4, v: kupplungM(p.n, t.FV, p.mu, 1, p.LK / 2000), msg: 'Die Sicherheit fehlt: durch ν teilen.' },
-        { ask: 2, v: t.FV / (Math.PI / 4 * DW.zylinder[p.d] ** 2), msg: 'Die Bohrung fehlt: A = π/4 · (d_w² − d_h²).' },
+        { ask: 2, v: t.FV / (Math.PI / 4 * DW.zylinder[p.d] ** 2), msg: 'Die Bohrung fehlt: A = π/4 · (d_k² − d_h²).' },
+        ...(p.rb ? [] : [{ ask: 3, v: PG[p.ws] / pressung(t.FV, A), msg: 'Der Faktor 1,4 fehlt: p_max = F_V : A_P · 1,4 (TB S. 233).' }]),
       ];
     },
-    tipps: (p) => [`Tabellen RB S. 185: d_w = ${N(DW.zylinder[p.d])} mm (Zylinderschraube), d_h = ${N(DH.mittel[p.d])} mm (mittel).`, 'p = F_V : A mit A = π/4 · (d_w² − d_h²); p_zul = 1,2 · R_e.', 'M = n · F_V · μ : ν · r, mit r = Lochkreis : 2 in m.'],
+    tipps: (p) => [`d_k = ${N(DW.zylinder[p.d])} mm (Zylinderschraube, TB S. 224), d_h = ${N(DH.mittel[p.d])} mm («mittel», TB S. 220).`,
+      p.rb ? 'p = F_V : A mit A = π/4 · (d_k² − d_h²); p_zul = 1,2 · R_e (Buchwert RB).' : `p_vorh = F_V : A_P mit A_P = π/4 · (d_k² − d_h²); p_max = p_vorh · 1,4; ${p.ws}: p_G = ${PG[p.ws]} N/mm² (TB S. 233).`,
+      'M = n · F_V · μ : ν · r, mit r = Lochkreis : 2 in m.'],
     loesung: (p) => {
-      const t = TAB[p.d]['8.8'], dw = DW.zylinder[p.d], dh = DH.mittel[p.d], A = auflage(dw, dh), pp = pressung(t.FV, A), pz = pZul(p.Re);
+      const t = tabelle(p.d, '8.8', p.rb), dw = DW.zylinder[p.d], dh = DH.mittel[p.d], A = auflage(dw, dh), pp = pressung(t.FV, A);
+      const c = p.rb
+        ? (() => { const pz = pZul(p.Re); return `c) ${eq(`p_zul = 1,2 · ${p.Re} N/mm² = ${N(pz)} N/mm²`)} → ${pz >= pp ? 'p_zul ≥ p, in Ordnung.' : 'p_zul < p: zu hoch! Scheibe unter den Kopf legen.'}`; })()
+        : (() => { const pm = pMax(t.FV, A), s = sP(PG[p.ws], pm); return `c) ${eq(`p_max = ${N(pp)} N/mm² · 1,4 = ${N(pm)} N/mm²`)}; ${eq(`S_P = ${PG[p.ws]} : ${N(pm)} = ${N(s)}`)} → ${s >= 1 ? 'S_P ≥ 1, in Ordnung.' : 'S_P < 1: Pressung zu hoch! Gehärtete Scheibe unter den Kopf legen.'}`; })();
       return [
         eq('M = n · F_V · μ : ν · r'),
-        `a) Tabelle 1: ${m(`M_A = ${N(t.MA)} N·m`)}, ${f(`F_V = ${N(t.FV)} N`)}`,
-        `b) ${eq(`A = π/4 · (${N(dw)}² − ${N(dh)}²) mm² = ${N(A)} mm²`)}; ${eq(`p = ${N(t.FV)} N : ${N(A)} mm² = ${N(pp)} N/mm²`)}`,
-        `c) ${eq(`p_zul = 1,2 · ${p.Re} N/mm² = ${N(pz)} N/mm²`)} → ${pz >= pp ? 'p_zul ≥ p, in Ordnung.' : 'p_zul < p: zu hoch! Scheibe unter den Kopf legen.'}`,
+        `a) ${tabQuelle(p.rb)}: ${m(`M_A = ${N(t.MA)} N·m`)}, ${f(`F_V = ${N(t.FV)} N`)}`,
+        `b) ${eq(`A_P = π/4 · (${N(dw)}² − ${N(dh)}²) mm² = ${N(A)} mm²`)}; ${eq(`p = ${N(t.FV)} N : ${N(A)} mm² = ${N(pp)} N/mm²`)}`,
+        c,
         `d) ${eq(`M = ${p.n} · ${N(t.FV)} N · ${N(p.mu)} : ${N(p.nu)} · ${N(p.LK / 2000, 3)} m = ${N(kupplungM(p.n, t.FV, p.mu, p.nu, p.LK / 2000))} N·m`)}`,
+        ...(p.rb ? [`Hinweis: ${RB_HINWEIS} Nach TB S. 233 prüft man mit p_G (S235JR: 490 N/mm²) und p_max = p · 1,4.`] : []),
       ];
     },
   }),
 
   task({
-    id: 'sv24', karte: 'reibschluss', stufe: 3, familie: 'kette', src: `${RB186}, Nr. 3`,
+    id: 'sv24', karte: 'reibschluss', stufe: 3, familie: 'kette', src: `${RB186}, Nr. 3; ${TB(232)}–233`,
     title: 'Flachstäbe: Querkraft nur durch Reibung',
-    gen: erst({ FQ: 3.2, n: 2, mu: 0.2, nu: 2, Re: 235, o: [[0, 1]] }, () => {
+    gen: erst({ FQ: 3.2, n: 2, mu: 0.2, nu: 2, Re: 235, ws: 'S235JR', o: [[0, 1]], rb: true }, () => {
+      const grenzen = [8, 10, 12, 16].map((d) => TAB[d as TabGewinde]['8.8'].FV);
       for (;;) {
         const FQ = rng(1, 20, 0.2), n = pick([1, 2, 3]), mu = pick([0.15, 0.2, 0.25]), nu = pick([1.5, 2, 2.5]);
         const Fs = fvErf(FQ * 1000, nu, mu) / n;
-        if (Fs > 75300 || !nichtKnapp(Fs, [17200, 27300, 39900, 75300], 0.02)) continue;
-        return { FQ: +FQ.toFixed(1), n, mu, nu, Re: pick([235, 275, 355]), o: [mische(2)] };
+        if (Fs > grenzen[3] || !nichtKnapp(Fs, grenzen, 0.02)) continue;
+        return { FQ: +FQ.toFixed(1), n, mu, nu, Re: 0, ws: pick(PG_WS), o: [mische(2)], rb: false };
       }
     }),
     draw: (p) => B.flachstaebe({ FQ: `F_Q = ${N(p.FQ)} kN`, FN: 'F_V', n: p.n }),
-    text: (p) => `Flachstäbe aus Stahl (R_e = ${p.Re} N/mm²) werden mit ${p.n === 1 ? 'einer Sechskantschraube' : `${p.n} Sechskantschrauben`} der Klasse 8.8 verbunden. Die Querkraft ${f(`F_Q = ${N(p.FQ)} kN`)} wird nur durch Reibung übertragen, μ = ${N(p.mu)}, Sicherheit ν = ${N(p.nu)}. a) Erforderliche Vorspannkraft je Schraube? b) Gewinde nach Tabelle (RB S. 185, μ = 0,12) und sein M_A? c) Flächenpressung unter dem Kopf (d_h «mittel»)? d) Wird p_zul = 1,2 · R_e überschritten?`,
+    text: (p) => p.rb
+      ? `Buchaufgabe (RB S. 186): Flachstäbe aus Stahl (R_e = ${p.Re} N/mm²) werden mit ${p.n === 1 ? 'einer Sechskantschraube' : `${p.n} Sechskantschrauben`} der Klasse 8.8 verbunden. Die Querkraft ${f(`F_Q = ${N(p.FQ)} kN`)} wird nur durch Reibung übertragen, μ = ${N(p.mu)}, Sicherheit ν = ${N(p.nu)}. a) Erforderliche Vorspannkraft je Schraube? b) Gewinde nach Buchtabelle (RB S. 185, μ = 0,12) und sein M_A? c) Flächenpressung unter dem Kopf (d_h «mittel»)? d) Wird p_zul = 1,2 · R_e (RB) überschritten?`
+      : `Flachstäbe aus ${p.ws} werden mit ${p.n === 1 ? 'einer Sechskantschraube' : `${p.n} Sechskantschrauben`} der Klasse 8.8 (leicht geölt) verbunden. Die Querkraft ${f(`F_Q = ${N(p.FQ)} kN`)} wird nur durch Reibung übertragen, μ = ${N(p.mu)}, Sicherheit ν = ${N(p.nu)}. a) Erforderliche Vorspannkraft je Schraube? b) Gewinde nach Tabellenbuch S. 232 (μ = 0,12) und sein M_A? c) Flächenpressung p_vorh unter dem Kopf (d_h «mittel»)? d) Hält der Werkstoff: S_P = p_G : p_max ≥ 1 (TB S. 233)?`,
     asks: (p) => {
-      const Fs = fvErf(p.FQ * 1000, p.nu, p.mu) / p.n, d = gewindeFuerFV(Fs, '8.8')!, t = TAB[d]['8.8'];
-      const pp = pressung(t.FV, auflage(DW.sechskant[d as 8], DH.mittel[d as 8])), ueber = pp > pZul(p.Re);
+      const Fs = fvErf(p.FQ * 1000, p.nu, p.mu) / p.n, d = gewindeFuerFV(Fs, '8.8', undefined, p.rb)!, t = tabelle(d, '8.8', p.rb);
+      const A = auflage(DW.sechskant[d as 8], DH.mittel[d as 8]), pp = pressung(t.FV, A);
+      const ueber = p.rb ? pp > pZul(p.Re) : sP(PG[p.ws], pMax(t.FV, A)) < 1;
+      const why = p.rb ? `p = ${N(pp)} N/mm², p_zul = ${N(pZul(p.Re))} N/mm².` : `p_max = ${N(pMax(t.FV, A))} N/mm², p_G = ${PG[p.ws]} N/mm², S_P = ${N(sP(PG[p.ws], pMax(t.FV, A)))}.`;
       return [
-        num('a) F_V erf', 'N', Fs), fvWahl('b) Gewinde', d, '8.8', [8, 10, 12, 16], Fs), num('b) M_A', 'N·m', t.MA, { tol: 0.005 }), num('c) p', 'N/mm²', pp),
-        { kind: 'choice', k: 'd) p_zul überschritten?', opts: p.o[0].map((i) => ['Ja, Scheibe nötig', 'Nein, in Ordnung'][i]), a: p.o[0].indexOf(ueber ? 0 : 1),
-          why: p.o[0].map((i) => (i === (ueber ? 0 : 1) ? undefined : `p = ${N(pp)} N/mm², p_zul = ${N(pZul(p.Re))} N/mm².`)) },
+        num('a) F_V erf', 'N', Fs), fvWahl('b) Gewinde', d, '8.8', [8, 10, 12, 16], Fs, p.rb), num('b) M_A', 'N·m', t.MA, { tol: 0.005 }), num('c) p', 'N/mm²', pp),
+        { kind: 'choice', k: p.rb ? 'd) p_zul überschritten?' : 'd) Pressung zu hoch (S_P < 1)?', opts: p.o[0].map((i) => ['Ja, Scheibe nötig', 'Nein, in Ordnung'][i]), a: p.o[0].indexOf(ueber ? 0 : 1),
+          why: p.o[0].map((i) => (i === (ueber ? 0 : 1) ? undefined : why)) },
       ];
     },
     fehler: (p) => [
       { ask: 0, v: p.FQ * 1000 * p.mu * p.nu / p.n, msg: 'Durch μ teilen, nicht mal μ: F_V erf = ν · F_Q : μ. Die Reibung ist viel kleiner als die Normalkraft.' },
       { ask: 0, v: fvErf(p.FQ * 1000, p.nu, p.mu), msg: `Das ist die Kraft aller Schrauben zusammen. Je Schraube: durch ${p.n} teilen.` },
     ].filter((x) => p.n > 1 || !x.msg.startsWith('Das ist die Kraft')),
-    tipps: () => ['F_R = μ · F_V muss ν · F_Q halten: F_V erf = ν · F_Q : μ (TB S. 230).', 'In der Tabelle das kleinste Gewinde mit F_V ≥ F_V erf.', 'A = π/4 · (d_w² − d_h²) mit d_w (ISO 4014) und d_h «mittel» aus RB S. 185.'],
+    tipps: (p) => ['F_R = μ · F_V muss ν · F_Q halten: F_V erf = ν · F_Q : μ (TB S. 230).', `In der Tabelle (${tabQuelle(p.rb)}) das kleinste Gewinde mit F_V ≥ F_V erf.`, `A = π/4 · (d_w² − d_h²) mit d_w (ISO 4014, TB S. 221) und d_h «mittel» (TB S. 220).${p.rb ? '' : ` p_max = p_vorh · 1,4; ${p.ws}: p_G = ${PG[p.ws]} N/mm².`}`],
     loesung: (p) => {
-      const F = fvErf(p.FQ * 1000, p.nu, p.mu), Fs = F / p.n, d = gewindeFuerFV(Fs, '8.8')!, t = TAB[d]['8.8'];
+      const F = fvErf(p.FQ * 1000, p.nu, p.mu), Fs = F / p.n, d = gewindeFuerFV(Fs, '8.8', undefined, p.rb)!, t = tabelle(d, '8.8', p.rb);
       const dw = DW.sechskant[d as 8], dh = DH.mittel[d as 8], A = auflage(dw, dh), pp = pressung(t.FV, A);
+      const dz = p.rb
+        ? `d) ${eq(`p_zul = 1,2 · ${p.Re} = ${N(pZul(p.Re))} N/mm²`)} → ${pp > pZul(p.Re) ? 'überschritten: Unterlegscheibe oder Schraube mit Flansch nehmen.' : 'nicht überschritten.'}`
+        : (() => { const pm = pMax(t.FV, A), s = sP(PG[p.ws], pm); return `d) ${eq(`p_max = ${N(pp)} · 1,4 = ${N(pm)} N/mm²`)}; ${eq(`S_P = ${PG[p.ws]} : ${N(pm)} = ${N(s)}`)} → ${s < 1 ? 'zu hoch: gehärtete Scheibe oder Schraube mit Flansch nehmen.' : 'in Ordnung.'}`; })();
       return [
         gg(`F_Q = ${N(p.FQ * 1000)} N, n = ${p.n}, μ = ${N(p.mu)}, ν = ${N(p.nu)}`, 'F_V erf, Gewinde, p'),
         eq('F_V erf = ν · F_Q : μ'),
         `a) ${eq(`F_V erf = ${N(p.nu)} · ${N(p.FQ * 1000)} N : ${N(p.mu)} = ${N(F)} N`)}${p.n > 1 ? `; je Schraube ${N(Fs)} N` : ''}`,
-        `b) ${M(d)} – 8.8: F_V = ${N(t.FV)} N ≥ ${N(Fs)} N, ${m(`M_A = ${N(t.MA)} N·m`)}`,
+        `b) ${M(d)} – 8.8 (${tabQuelle(p.rb)}): F_V = ${N(t.FV)} N ≥ ${N(Fs)} N, ${m(`M_A = ${N(t.MA)} N·m`)}`,
         `c) ${eq(`A = π/4 · (${N(dw)}² − ${N(dh)}²) = ${N(A)} mm²`)}; ${eq(`p = ${N(t.FV)} N : ${N(A)} mm² = ${N(pp)} N/mm²`)}`,
-        `d) ${eq(`p_zul = 1,2 · ${p.Re} = ${N(pZul(p.Re))} N/mm²`)} → ${pp > pZul(p.Re) ? 'überschritten: Unterlegscheibe oder Schraube mit Flansch nehmen.' : 'nicht überschritten.'}`,
+        dz,
+        ...(p.rb ? [`Hinweis: ${RB_HINWEIS}`] : []),
       ];
     },
   }),
 
   task({
-    id: 'sv25', karte: 'reibschluss', stufe: 1, familie: 'rechnen', src: `${RB289}, Nr. 1d; ${RB185}`,
+    id: 'sv25', karte: 'reibschluss', stufe: 1, familie: 'rechnen', src: `${RB289}, Nr. 1d; ${TB(233)}`,
     title: 'Flächenpressung an der Kopfauflage',
-    gen: erst({ d: 8 as 8 | 10 | 12 | 16, art: 'sechskant' as 'sechskant' | 'zylinder', reihe: 'fein' as 'fein' | 'mittel', kl: '8.8' as '8.8' | '10.9' }, () => ({ d: pick([8, 10, 12, 16] as const), art: pick(['sechskant', 'zylinder'] as const), reihe: pick(['fein', 'mittel'] as const), kl: pick(['8.8', '10.9'] as const) })),
+    gen: erst({ d: 8 as 8 | 10 | 12 | 16, art: 'sechskant' as 'sechskant' | 'zylinder', reihe: 'fein' as 'fein' | 'mittel', kl: '8.8' as '8.8' | '10.9', rb: true }, () => ({ d: pick([8, 10, 12, 16] as const), art: pick(['sechskant', 'zylinder'] as const), reihe: pick(['fein', 'mittel'] as const), kl: pick(['8.8', '10.9'] as const), rb: false })),
     draw: (p) => B.kopfauflage({ dw: `d_w = ${N(DW[p.art][p.d])}`, dh: `d_h = ${N(DH[p.reihe][p.d])}`, FV: 'F_V', art: p.art }),
-    text: (p) => `Eine ${p.art === 'sechskant' ? 'Sechskantschraube' : 'Zylinderschraube'} ${M(p.d)} – ${p.kl} ist kontrolliert angezogen (F_V = ${N(TAB[p.d][p.kl].FV)} N). Auflagedurchmesser ${l(`d_w = ${N(DW[p.art][p.d])} mm`)}, Bohrung ${l(`d_h = ${N(DH[p.reihe][p.d])} mm`)}. Berechne a) die Auflagefläche A und b) die Flächenpressung p.`,
+    text: (p) => `Eine ${p.art === 'sechskant' ? 'Sechskantschraube' : 'Zylinderschraube'} ${M(p.d)} – ${p.kl} ist kontrolliert angezogen (F_V = ${N(tabelle(p.d, p.kl, p.rb).FV)} N, ${tabQuelle(p.rb)}). Auflagedurchmesser ${l(`d_w = ${N(DW[p.art][p.d])} mm`)}, Bohrung ${l(`d_h = ${N(DH[p.reihe][p.d])} mm`)}. Berechne a) die Auflagefläche A und b) die Flächenpressung p.`,
     asks: (p) => {
       const A = auflage(DW[p.art][p.d], DH[p.reihe][p.d]);
-      return [num('a) A', 'mm²', A), num('b) p', 'N/mm²', pressung(TAB[p.d][p.kl].FV, A))];
+      return [num('a) A', 'mm²', A), num('b) p', 'N/mm²', pressung(tabelle(p.d, p.kl, p.rb).FV, A))];
     },
     fehler: (p) => [
       { ask: 0, v: Math.PI / 4 * (DW[p.art][p.d] - DH[p.reihe][p.d]) ** 2, msg: 'Erst quadrieren, dann abziehen: d_w² − d_h², nicht (d_w − d_h)².' },
       { ask: 0, v: Math.PI * (DW[p.art][p.d] ** 2 - DH[p.reihe][p.d] ** 2), msg: 'Kreisfläche mit π/4 · d², nicht π · d².' },
     ],
-    tipps: () => ['Die Fläche ist ein Kreisring.', 'A = π/4 · (d_w² − d_h²)', 'p = F_V : A'],
+    tipps: () => ['Die Fläche ist ein Kreisring.', 'A_P = π/4 · (d_w² − d_h²), bei Zylinderschrauben d_k statt d_w (TB S. 233)', 'p_vorh = F_V : A_P'],
     loesung: (p) => {
-      const dw = DW[p.art][p.d], dh = DH[p.reihe][p.d], A = auflage(dw, dh), FV = TAB[p.d][p.kl].FV;
+      const dw = DW[p.art][p.d], dh = DH[p.reihe][p.d], A = auflage(dw, dh), FV = tabelle(p.d, p.kl, p.rb).FV;
       return [eq('A = π/4 · (d_w² − d_h²)'), `a) ${eq(`A = π/4 · (${N(dw)}² − ${N(dh)}²) mm² = ${N(A)} mm²`)}`, `b) ${eq(`p = F_V : A = ${N(FV)} N : ${N(A)} mm² = ${N(FV / A)} N/mm²`)}`];
     },
   }),
@@ -771,13 +801,13 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'sv27', karte: 'reibschluss', stufe: 3, familie: 'fehler', src: `nach ${RB185}`,
+    id: 'sv27', karte: 'reibschluss', stufe: 3, familie: 'fehler', src: `nach ${RB185}; Werte ${TB(232)}`,
     title: 'Fehler finden: Drehmoment der Kupplung',
     gen: erst({ n: 6, d: 10 as 8 | 10 | 12 | 16, mu: 0.2, nu: 1.5, LK: 140, z: 3 }, () => ({ n: pick([4, 6, 8]), d: pick([8, 10, 12, 16] as const), mu: pick([0.15, 0.2, 0.25]), nu: pick([1.5, 2]), LK: rng(80, 220, 10), z: rng(0, 3, 1) })),
     draw: (p) => B.kupplung({ n: p.n, d: `⌀${p.LK}`, M: 'M', F: 'F_R' }),
     text: (p) => {
       const Z = kupplungZeilen(p);
-      return `Kupplung mit ${p.n} Schrauben ${M(p.d)} – 8.8 (F_V = ${N(TAB[p.d]['8.8'].FV)} N), Lochkreis ⌀${p.LK} mm, μ = ${N(p.mu)}, ν = ${N(p.nu)}. Tim rechnet das übertragbare Drehmoment:<br>${Z.map((z, i) => `${i + 1}) ${z.text}`).join('<br>')}<br>a) In welcher Zeile ist der erste Fehler? b) Wie gross ist M richtig?`;
+      return `Kupplung mit ${p.n} Schrauben ${M(p.d)} – 8.8 (F_V = ${N(TAB[p.d]['8.8'].FV)} N nach TB S. 232), Lochkreis ⌀${p.LK} mm, μ = ${N(p.mu)}, ν = ${N(p.nu)}. Tim rechnet das übertragbare Drehmoment:<br>${Z.map((z, i) => `${i + 1}) ${z.text}`).join('<br>')}<br>a) In welcher Zeile ist der erste Fehler? b) Wie gross ist M richtig?`;
     },
     asks: (p) => [{ kind: 'choice', k: 'a) Fehler in', opts: ['Zeile 1', 'Zeile 2', 'Zeile 3', 'Zeile 4'], a: p.z, why: [0, 1, 2, 3].map((i) => (i === p.z ? undefined : 'Diese Zeile ist richtig (mit dem Wert der Zeile davor).')) }, num('b) M', 'N·m', kupplungM(p.n, TAB[p.d]['8.8'].FV, p.mu, p.nu, p.LK / 2000))],
     fehler: (p) => [{ ask: 1, v: kupplungZeilen(p)[3].wert, msg: 'Das ist Tims Resultat mit dem Fehler.' }],
@@ -807,14 +837,14 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sv29', karte: 'reibschluss', stufe: 3, familie: 'kette', knobel: true, src: `${RB186}, Nr. 4 (mit Annahmen)`,
     title: 'Spanneisen: reicht die Schraube?',
-    gen: erst({ Fc: 6800, nu: 3, mu: 0.15, a: 35, b: 74, o: [[1, 0]] }, () => ({ Fc: rng(1000, 8000, 200), nu: pick([2, 2.5, 3]), mu: pick([0.1, 0.15, 0.2]), a: rng(25, 50, 5), b: rng(60, 100, 2), o: [mische(2)] })),
+    gen: erst({ Fc: 6800, nu: 3, mu: 0.15, a: 35, b: 74, o: [[1, 0]], rb: true }, () => ({ Fc: rng(1000, 8000, 200), nu: pick([2, 2.5, 3]), mu: pick([0.1, 0.15, 0.2]), a: rng(25, 50, 5), b: rng(60, 100, 2), o: [mische(2)], rb: false })),
     draw: (p) => B.spanneisen({ a: `${p.a}`, b: `${p.b}`, Fc: `F_c = ${N(p.Fc)} N`, FN: 'F_N', FV: 'F_V' }),
-    text: (p) => `Ein Werkstück wird mit zwei Spanneisen auf den Tisch gespannt. Die Schnittkraft ${f(`F_c = ${N(p.Fc)} N`)} muss durch Reibung gehalten werden, Sicherheit ν = ${N(p.nu)}, μ = ${N(p.mu)}. Annahmen: Jedes Spanneisen drückt mit F_N auf das Werkstück. Reibung wirkt oben (2 Spanneisen) und unten am Tisch (Normalkraft 2 · F_N), das Gewicht zählt nicht. Die Schraube sitzt ${p.a} mm vom Werkstück und ${p.b} mm vom Treppenbock. a) Reibungskraft je Spanneisen? b) F_N je Spanneisen? c) Vorspannkraft der Schraube? d) Reicht M10 – 8.8 (F_V = 27 300 N)?`,
+    text: (p) => `Ein Werkstück wird mit zwei Spanneisen auf den Tisch gespannt. Die Schnittkraft ${f(`F_c = ${N(p.Fc)} N`)} muss durch Reibung gehalten werden, Sicherheit ν = ${N(p.nu)}, μ = ${N(p.mu)}. Annahmen: Jedes Spanneisen drückt mit F_N auf das Werkstück. Reibung wirkt oben (2 Spanneisen) und unten am Tisch (Normalkraft 2 · F_N), das Gewicht zählt nicht. Die Schraube sitzt ${p.a} mm vom Werkstück und ${p.b} mm vom Treppenbock. a) Reibungskraft je Spanneisen? b) F_N je Spanneisen? c) Vorspannkraft der Schraube? d) Reicht M10 – 8.8 (F_V = ${N(tabelle(10, '8.8', p.rb).FV)} N, ${tabQuelle(p.rb)})?`,
     asks: (p) => {
-      const FR = p.nu * p.Fc / 4, FN = FR / p.mu, FV = FN * (p.a + p.b) / p.b, ok = TAB[10]['8.8'].FV >= FV;
+      const FR = p.nu * p.Fc / 4, FN = FR / p.mu, FV = FN * (p.a + p.b) / p.b, ok = tabelle(10, '8.8', p.rb).FV >= FV;
       return [num('a) F_R', 'N', FR), num('b) F_N', 'N', FN), num('c) F_V', 'N', FV), {
         kind: 'choice', k: 'd) M10 – 8.8 reicht?', opts: p.o[0].map((i) => ['Ja', 'Nein'][i]), a: p.o[0].indexOf(ok ? 0 : 1),
-        why: p.o[0].map((i) => (i === (ok ? 0 : 1) ? undefined : `Vergleiche: nötig ${N(FV)} N, M10 – 8.8 gibt 27 300 N.`)),
+        why: p.o[0].map((i) => (i === (ok ? 0 : 1) ? undefined : `Vergleiche: nötig ${N(FV)} N, M10 – 8.8 gibt ${N(tabelle(10, '8.8', p.rb).FV)} N.`)),
       }];
     },
     fehler: (p) => [
@@ -829,7 +859,7 @@ export const AUFGABEN: Task[] = [
         `a) ${eq(`F_R = ν · F_c : 4 = ${N(p.nu)} · ${N(p.Fc)} N : 4 = ${N(FR)} N`)}`,
         `b) ${eq(`F_N = F_R : μ = ${N(FR)} N : ${N(p.mu)} = ${N(FN)} N`)}`,
         `c) ${eq(`F_V = F_N · (a + b) : b = ${N(FN)} N · ${p.a + p.b} mm : ${p.b} mm = ${N(FV)} N`)}`,
-        `d) ${FV <= 27300 ? 'Ja, 27 300 N reichen.' : 'Nein, 27 300 N reichen nicht. Grössere Schraube (z. B. M12 oder M16) oder Schraube näher ans Werkstück.'}`,
+        (() => { const F10 = tabelle(10, '8.8', p.rb).FV; return `d) ${FV <= F10 ? `Ja, ${N(F10)} N reichen.` : `Nein, ${N(F10)} N reichen nicht. Grössere Schraube (z. B. M12 oder M16) oder Schraube näher ans Werkstück.`}`; })(),
       ];
     },
   }),
