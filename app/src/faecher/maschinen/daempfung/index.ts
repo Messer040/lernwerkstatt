@@ -2,6 +2,7 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { KLAUSUR } from './klausur';
 import * as B from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -43,6 +44,7 @@ export const daempfung: Kapitel = {
     { id: 'fluid', title: 'Dämpfen mit Luft und Öl', ziel: 'Du unterscheidest die Kennlinien und erklärst Luftfeder und hydropneumatischen Stossdämpfer.', hilfreich: ['grund'] },
     { id: 'stoss', title: 'Stossdämpfer im Schnitt', ziel: 'Du benennst die Teile von Industrie-Stossdämpfer und Zweirohr-Dämpfer und erklärst den Weg des Öls.', hilfreich: ['fluid'] },
     { id: 'rechnen', title: 'Bremsen rechnen', ziel: 'Du rechnest Energie, Bremskraft, Wärme und die Geschwindigkeit im Hub.', hilfreich: ['stoss'] },
+    { id: 'klausur', title: 'Probeklausur Dämpfungselemente (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Aufgabe und Einteilung, Gummi, Luft und Öl, Kennlinien, Stossdämpfer und die Buchaufgaben nach Machine World 4.9.' },
   ],
   erkl: {
     lesen: ['Dunkel mit Kreuzschraffur ist Gummi.', 'Gelb ist Öl, hellblau ist Luft oder Gas.', 'Schraffiert ist geschnittenes Metall. Kolbenstangen und Schrauben sind nicht schraffiert.', 'Magenta sind Kräfte, blau Längen, orange Bewegung, Schwingung und Ölfluss.'],
@@ -51,5 +53,5 @@ export const daempfung: Kapitel = {
     test: 'Gummi auf Druck oder Schub beanspruchen und Platz lassen. Luft: Kraft steigt am Ende. Öl: Kraft gross am Anfang. Industrie-Stossdämpfer: Kraft fast konstant.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };
