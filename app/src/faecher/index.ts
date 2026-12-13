@@ -96,6 +96,8 @@ import { zeichnungenLesen } from './zeichnung/zeichnungen-lesen';
 import { werkstueckelemente } from './zeichnung/werkstueckelemente';
 import { konstruktionsmethodik } from './zeichnung/konstruktionsmethodik';
 import { WISSEN as W_KM } from './zeichnung/konstruktionsmethodik/extra';
+import { gestaltungstechnik } from './zeichnung/gestaltungstechnik';
+import { WISSEN as W_GT } from './zeichnung/gestaltungstechnik/extra';
 import { gluehenHaerten } from './werkstoff/gluehen-haerten';
 import { vergueten } from './werkstoff/vergueten';
 import { korrosion } from './werkstoff/korrosion';
@@ -175,9 +177,9 @@ export const FAECHER: Fach[] = [
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
     kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen, Konstruktionsmethodik',
-    kapitel: [grundlagen, ansichten, bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik],
+    kapitel: [grundlagen, ansichten, bemassung, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, gestaltungstechnik],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
-    wissen: [...WISSEN_ZEICHNUNG, ...W_QM, ...W_KM],
+    wissen: [...WISSEN_ZEICHNUNG, ...W_QM, ...W_KM, ...W_GT],
   },
   {
     id: 'fertigung',

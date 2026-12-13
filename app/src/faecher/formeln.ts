@@ -29,6 +29,7 @@ import * as GW from './zeichnung/gewinde/extra';
 import * as UMF from './fertigung/umformen/extra';
 import * as PN from './steuerung/pneumatik/extra';
 import * as GC from './steuerung/grafcet/extra';
+import * as GT from './zeichnung/gestaltungstechnik/extra';
 
 export const FORMELN: Record<string, Record<string, string[]>> = {
   'physik/addieren': {
@@ -867,3 +868,4 @@ FORMELN['maschinen/pressverband'] = { pv36: [] }; // Normbezeichnung ablesen, ke
 FORMELN['fertigung/umformen'] = UMF.FORMELN;
 FORMELN['steuerung/pneumatik'] = PN.FORMELN;
 FORMELN['steuerung/grafcet'] = GC.FORMELN;
+FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;
