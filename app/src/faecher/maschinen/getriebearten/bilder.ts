@@ -101,8 +101,8 @@ export function getriebeUebersicht(reihe: Art[] = ARTEN) {
     zeichne(s, g, art);
     s.append(g);
     const x = i * 158 + 80;
-    s.append(el('circle', { cx: x, cy: 240, r: 13, fill: 'none', stroke: C.INK }));
-    txt(s, x, 245, String(i + 1), { 'text-anchor': 'middle' });
+    s.append(el('circle', { cx: x, cy: 240, r: 15, fill: 'none', stroke: C.INK }));
+    txt(s, x, 246, String(i + 1), { 'text-anchor': 'middle', 'font-size': 17 });
   });
   return s;
 }

@@ -220,5 +220,7 @@
   "zusammen/zs5|schrift": "«1» nur 8.8 px (min. 9 px)",
   "zusammen/zs6|schrift": "«1» nur 8.8 px (min. 9 px)",
   "zusammen/zs7|schrift": "«1» nur 8.8 px (min. 9 px)",
-  "zusammen/zs8|schrift": "«1» nur 8.8 px (min. 9 px)"
+  "zusammen/zs8|schrift": "«1» nur 8.8 px (min. 9 px)",
+  "zahnrad/zk1|schrift": "«S» nur 8.4 px (min. 9 px) (gleiches Bild wie getriebe/g1)",
+  "getriebe/gk8|schrift": "«n₁» nur 8.8 px (min. 9 px) (Differential-Bild wie getriebe g-Aufgaben)"
 }

@@ -4,6 +4,7 @@ import { eq, f, l } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW } from './mw/aufgaben';
 import { AUFGABEN_RB } from './rb/aufgaben';
+import { KLAUSUR } from './klausur';
 
 // Formeln wie in der Tabelle aus dem Unterricht (Kopfspiel c = 0,25 · m) und wie TB S. 266–267 / RB S. 172–175 (Kopfspiel c = 0,1 … 0,3 · m).
 export const zahnrad: Kapitel = {
@@ -37,7 +38,8 @@ export const zahnrad: Kapitel = {
     { id: 'schraeg', title: 'Schrägverzahnung: m_n und m_t', ziel: 'Du rechnest m_t, p_t, d, d_a, d_f und den Achsabstand schräger Stirnräder und weisst, wo m_n und wo m_t hingehört.', hilfreich: ['kreise', 'paar'] },
     { id: 'verzahnung', title: 'Verzahnungsarten und Axialkraft', ziel: 'Du erkennst gerade, schräge, pfeil- und bogenverzahnte Räder und weisst, welche leise laufen und welche eine Axialkraft erzeugen.' },
     { id: 'flanken', title: 'Eigenschaften und Zahnflanken', ziel: 'Du nennst Vor- und Nachteile von Zahnrädern und erklärst, wie Evolvente und Zykloide entstehen.' },
+    { id: 'klausur', title: 'Probeklausur Zahnräder (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Grundformen, Begriffe, Verzahnungsarten, Flanken und Rechnen nach Machine World 4.5.' },
   ],
   erkl: { ...ERKL['zahnrad'], lesen: [...ERKL['zahnrad'].lesen, `${f('Magenta')}: Kräfte am Zahn und der Berührpunkt der Teilkreise.`] },
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...AUFGABEN_RB],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...AUFGABEN_RB, ...KLAUSUR],
 };
