@@ -25,7 +25,7 @@ export const WISSEN: Wissen[] = [
     'Ersatz für R_e bei Werkstoffen ohne ausgeprägte Streckgrenze (Al, Cu, vergüteter Stahl). Spannung, bei der nach Entlastung 0,2 % Dehnung bleiben. Vorgehen: ΔL_p0,2 = 0,2 % · L_0 : 100 % rechnen, Parallele zur Anfangsgeraden ab ΔL_p0,2 zeichnen, Schnittpunkt mit der Kurve gibt F_p0,2, dann R_p0,2 = F_p0,2 : S_0. RB-Beispiel: L_0 = 50 mm → 0,1 mm, F = 20 kN, R_p0,2 = 254,6 N/mm².',
     'FK S. 399, RB S. 115–116', { bild: 'wp-rp02' }),
   w('wp-hooke', 'formel', 'Hooke’sches Gesetz und E-Modul',
-    'Im elastischen Bereich: σ_z = E · ε (ε als Zahl). Daraus ΔL = F · L_0 : (S_0 · E). E ist die Steigung der Anfangsgeraden und ein Mass für die Steifigkeit. E in N/mm²: Stahl und Stahlguss 210 000, EN-GJL-150 85 000, EN-GJL-300 125 000, Ti-Legierung 120 000, Al 72 000, Al-Legierung 70 000, Cu 125 000, Cu-Legierung 90 000, Glas 56 000. Bei Federn gilt F = R · s (Federrate R).',
+    'Im elastischen Bereich: R = E · e (e als Zahl; FK schreibt σ_z = E · ε). Daraus ΔL = F · L_0 : (S_0 · E). E ist die Steigung der Anfangsgeraden und ein Mass für die Steifigkeit. E in N/mm²: Stahl und Stahlguss 210 000, EN-GJL-150 85 000, EN-GJL-300 125 000, Ti-Legierung 120 000, Al 72 000, Al-Legierung 70 000, Cu 125 000, Cu-Legierung 90 000, Glas 56 000. Bei Federn gilt F = R · s (Federrate R).',
     'RB S. 117–118, FK S. 399', { bild: 'wp-zugstab' }),
   w('wp-kerb', 'bild', 'Kerbschlagbiegeversuch nach Charpy',
     'Pendelhammer schlägt eine gekerbte Probe (55 × 10 × 10 mm, U- oder V-Kerb) mit einem Schlag durch. Verbrauchte Arbeit = Mass für die Zähigkeit, auch bei tiefer Temperatur. Angabe: KV 2 150 = 71 J (V-Kerb, Finne R = 2 mm, Pendel 150 J, 71 J verbraucht); ohne Pendelangabe 300 J. Aus den Höhen: W = m · g · (h_1 − h_2).',

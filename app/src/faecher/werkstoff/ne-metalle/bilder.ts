@@ -119,9 +119,9 @@ export function cuNr(nr: string, f: { frage?: number | number[]; unten?: string 
 export function sintSegs(k: string): Seg[] {
   const S = liesSint(k);
   return [
-    { t: 'Sint-', farbe: FB.kenn, label: 'Sintermetall' },
+    { t: 'SINT-', farbe: FB.kenn, label: 'Sintermetall' },
     { t: S.klasse, farbe: FB.elem, label: `Klasse ${S.klasse}: R_x ${S.rxText} %, ${S.verw}` },
-    { t: ` ${S.z1}`, farbe: FB.gehalt, label: S_ZIFFER[S.z1] },
+    { t: String(S.z1), farbe: FB.gehalt, label: S_ZIFFER[S.z1] },
     { t: String(S.z2), farbe: FB.zahl, label: '2. Ziffer: weitere Unterscheidung' },
   ];
 }

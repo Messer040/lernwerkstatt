@@ -586,7 +586,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'nm35', karte: 'sinter', stufe: 1, familie: 'bild', src: `${TB} S. 191, NA S. 362–364`,
     title: 'Bild deuten: Kurzname eines Sintermetalls',
-    gen: buch({ k: 'Sint-D 10', teil: 1, p: 2 }, () => ({ k: pick(SINT.filter((s) => !s.k.includes('AF'))).k, teil: pick([1, 2]), p: pos() })),
+    gen: buch({ k: 'SINT-D10', teil: 1, p: 2 }, () => ({ k: pick(SINT.filter((s) => !s.k.includes('AF'))).k, teil: pick([1, 2]), p: pos() })),
     draw: (p) => B.sint(p.k, { frage: p.teil }),
     text: (p) => { const S = liesSint(p.k); return `Was bedeutet ${p.teil === 1 ? `der Buchstabe «${S.klasse}»` : `die erste Ziffer «${S.z1}»`} in ${p.k}?`; },
     asks: (p) => {
@@ -595,16 +595,16 @@ export const AUFGABEN: Task[] = [
       const o = andere([0, 1, 3, 4, 5, 7], S.z1, 3);
       return [wahl('Ziffer', [S_ZIFFER[S.z1], ...o.map((x) => S_ZIFFER[x])], ['', ...o.map((x) => `Das ist die Ziffer ${x}.`)], p.p)];
     },
-    tipps: () => ['Sint, dann Klasse (Buchstabe), dann zwei Ziffern.', 'Klasse = Raumerfüllung: A 75 %, B 80 %, C 85 %, D 90 %, E 94 %.', '1. Ziffer = Zusammensetzung: 0 Eisen, 1 Stahl mit Cu, 5 Bronze, 7 Aluminium.'],
-    loesung: (p) => { const S = liesSint(p.k); return [`${p.k}: Klasse ${S.klasse} = R_x ${S.rxText} % (Porenraum ${S.poren} %), ${S.verw}.`, `1. Ziffer ${S.z1}: ${S_ZIFFER[S.z1]}. 2. Ziffer: weitere Unterscheidung.`, 'TB schreibt «Sint-D 10», der Normen-Auszug «SINT-D10».']; },
+    tipps: () => ['SINT-, dann Klasse (Buchstabe), dann zwei Ziffern.', 'Klasse = Raumerfüllung: A 75 %, B 80 %, C 85 %, D 90 %, E 94 %.', '1. Ziffer = Zusammensetzung: 0 Eisen, 1 Stahl mit Cu, 5 Bronze, 7 Aluminium.'],
+    loesung: (p) => { const S = liesSint(p.k); return [`${p.k}: Klasse ${S.klasse} = R_x ${S.rxText} % (Porenraum ${S.poren} %), ${S.verw}.`, `1. Ziffer ${S.z1}: ${S_ZIFFER[S.z1]}. 2. Ziffer: weitere Unterscheidung.`, 'Schreibweise nach Normen-Auszug: «SINT-D10» (gilt). Das Tabellenbuch schreibt «Sint-D 10».']; },
   }),
 
   task({
     id: 'nm36', karte: 'sinter', stufe: 2, familie: 'rechnen', src: 'eigene Aufgabe, Klassen TB S. 191, NA Tab. 363/1',
     title: 'Wie viel Öl fasst das Sinterlager?',
     gen: buch<{ kl: SKlasse; D: number; d: number; l: number }>({ kl: 'A', D: 30, d: 20, l: 25 }, () => { const d = pick([10, 12, 16, 20, 25, 30]); return { kl: pick(['A', 'B', 'C'] as SKlasse[]), d, D: d + pick([6, 8, 10, 12]), l: pick([10, 15, 20, 25, 30]) }; }),
-    draw: (p) => B.koerper({ form: 'buchse', D: p.D, d: p.d, l: p.l, werkstoff: `Sint-${p.kl} 50`, fill: '#c99a5c' }),
-    text: (p) => `Eine Lagerbuchse aus Sint-${p.kl} 50 (Raumerfüllung R_x = ${S_KLASSE[p.kl].rx} %) misst ⌀${p.D} / ⌀${p.d} × ${p.l} mm. Alle Poren sind mit Öl gefüllt. a) Porenraum in %, b) Ölvolumen in cm³.`,
+    draw: (p) => B.koerper({ form: 'buchse', D: p.D, d: p.d, l: p.l, werkstoff: `SINT-${p.kl}50`, fill: '#c99a5c' }),
+    text: (p) => `Eine Lagerbuchse aus SINT-${p.kl}50 (Raumerfüllung R_x = ${S_KLASSE[p.kl].rx} %) misst ⌀${p.D} / ⌀${p.d} × ${p.l} mm. Alle Poren sind mit Öl gefüllt. a) Porenraum in %, b) Ölvolumen in cm³.`,
     asks: (p) => [{ k: 'a) Porenraum', unit: '%', v: porenraum(S_KLASSE[p.kl].rx), exakt: true, d: 0 }, { k: 'b) V_Öl', unit: 'cm³', v: (porenraum(S_KLASSE[p.kl].rx) / 100) * vBuchse(p.D, p.d, p.l), d: 3 }],
     fehler: (p) => [{ ask: 1, v: (S_KLASSE[p.kl].rx / 100) * vBuchse(p.D, p.d, p.l), msg: 'Das ist das Metallvolumen. Öl ist nur in den Poren.' }],
     tipps: () => ['Porenraum = 100 % − Raumerfüllung.', 'Volumen der Buchse: V = π · (D² − d²) : 4 · l.', 'V_Öl = Porenraum · V.'],
@@ -623,7 +623,7 @@ export const AUFGABEN: Task[] = [
     asks: (p) => { const r = rhoSinter(S_KLASSE[p.kl].rx, 7.85); return [{ k: 'a) ρ', unit: 'kg/dm³', v: r, d: 2 }, { k: 'b) m', unit: 'g', v: masse(r, p.V) }]; },
     fehler: (p) => [{ ask: 1, v: masse(7.85, p.V), msg: 'Das wäre massiver Stahl. Das Sinterteil hat Poren.' }],
     tipps: () => ['Nur R_x des Volumens ist Metall.', 'ρ_Sinter = R_x · ρ_voll.', 'Dann m = ρ · V (g/cm³ · cm³ = g).'],
-    loesung: (p) => { const r = rhoSinter(S_KLASSE[p.kl].rx, 7.85); return [eq('ρ = R_x · ρ_voll'), `a) ρ = ${fmt(S_KLASSE[p.kl].rx / 100, 2)} · 7,85 kg/dm³ = <b>${k2(r)} kg/dm³</b>`, eq('m = ρ · V'), `b) m = ${k2(r)} g/cm³ · ${p.V} cm³ = <b>${fmt(masse(r, p.V), 1)} g</b>`, p.kl === 'D' ? 'Vergleich NA: Sint-D 10 hat 6,8 … 7,2 g/cm³. Passt.' : 'Je höher die Klasse, desto dichter und fester das Teil.']; },
+    loesung: (p) => { const r = rhoSinter(S_KLASSE[p.kl].rx, 7.85); return [eq('ρ = R_x · ρ_voll'), `a) ρ = ${fmt(S_KLASSE[p.kl].rx / 100, 2)} · 7,85 kg/dm³ = <b>${k2(r)} kg/dm³</b>`, eq('m = ρ · V'), `b) m = ${k2(r)} g/cm³ · ${p.V} cm³ = <b>${fmt(masse(r, p.V), 1)} g</b>`, p.kl === 'D' ? 'Vergleich NA: SINT-D10 hat 6,8 … 7,2 g/cm³. Passt.' : 'Je höher die Klasse, desto dichter und fester das Teil.']; },
   }),
 
   task({
@@ -645,7 +645,7 @@ export const AUFGABEN: Task[] = [
     id: 'nm39', karte: 'sinter', stufe: 1, familie: 'begruenden', src: `${FK} S. 368, Nr. 4`,
     title: 'Warum ist ein Sinter-Gleitlager wartungsfrei?',
     gen: () => ({ p: pos() }),
-    draw: () => B.teil('sinterlager', { werkstoff: 'Sint-A 50' }),
+    draw: () => B.teil('sinterlager', { werkstoff: 'SINT-A50' }),
     text: () => 'Warum muss man ein Gleitlager aus Sinterbronze nicht nachschmieren?',
     asks: (p) => [wahl('Grund', [
       'Die Poren sind mit Öl getränkt, es tritt beim Erwärmen aus',
@@ -786,15 +786,15 @@ const WAHL: Record<B.Teil, [string, string]> = {
   armatur: ['CuZn33Pb2-C', 'Messing-Guss: korrosionsbeständig, gut giess- und spanbar'],
   lager: ['CuSn8P', 'Zinnbronze: sehr gute Gleiteigenschaften, verschleissfest'],
   schnecke: ['CuSn12-C', 'Zinnbronze-Guss: hohe Verschleissfestigkeit, gleitet gut'],
-  sinterlager: ['Sint-A 50', 'Sinterbronze, Klasse A: viele Poren für Öl'],
-  filter: ['Sint-AF 50', 'Sinterbronze, Klasse AF: sehr grosser Porenraum zum Filtern'],
+  sinterlager: ['SINT-A50', 'Sinterbronze, Klasse A: viele Poren für Öl'],
+  filter: ['SINT-AF50', 'Sinterbronze, Klasse AF: sehr grosser Porenraum zum Filtern'],
   drehteil: ['CuZn36Pb3', 'Messing mit Blei: kurze Späne auf dem Automaten'],
   fenster: ['EN AW-6060', 'AlMgSi: gut strangpressbar, witterungsbeständig'],
 };
 const FALSCH: { t: B.Teil; w: string; r: string; f: string[]; besser: string }[] = [
   { t: 'boot', w: 'EN AW-2024', r: 'AlCuMg ist nur bedingt korrosionsbeständig', f: ['AlCuMg ist zu schwer für ein Boot', 'AlCuMg lässt sich nicht zu Blech walzen', 'AlCuMg ist zu weich für einen Rumpf'], besser: 'EN AW-5083' },
   { t: 'kabel', w: 'CuZn37', r: 'Messing leitet viel schlechter als Kupfer', f: ['Messing lässt sich nicht zu Draht ziehen', 'Messing rostet in der Isolation schnell', 'Messing ist für ein Kabel viel zu hart'], besser: 'Cu-ETP' },
-  { t: 'sinterlager', w: 'Sint-F 00', r: 'Klasse F hat fast keine Poren für Öl', f: ['Klasse F ist für ein Lager zu weich', 'Klasse F ist nur für Filter gedacht', 'Klasse F enthält zu viel Kupfer'], besser: 'Sint-A 50' },
+  { t: 'sinterlager', w: 'SINT-F00', r: 'Klasse F hat fast keine Poren für Öl', f: ['Klasse F ist für ein Lager zu weich', 'Klasse F ist nur für Filter gedacht', 'Klasse F enthält zu viel Kupfer'], besser: 'SINT-A50' },
   { t: 'lager', w: 'Cu-ETP', r: 'Reines Kupfer hat schlechte Notlaufeigenschaften', f: ['Reines Kupfer ist für ein Lager zu hart', 'Reines Kupfer ist ein Leichtmetall', 'Reines Kupfer lässt sich nicht spanen'], besser: 'CuSn8P' },
   { t: 'gehaeuse', w: 'CuZn33Pb2-C', r: 'Messing ist rund fünfmal schwerer als Mg', f: ['Messing lässt sich nicht giessen', 'Messing ist nicht korrosionsbeständig', 'Messing entzündet sich beim Fräsen'], besser: 'EN-MCMgAl8Zn1' },
 ];

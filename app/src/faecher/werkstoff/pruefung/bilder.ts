@@ -116,7 +116,7 @@ export function sigmaEps(o: SeOpt) {
   const s = blatt(400, 'Spannungs-Dehnungs-Diagramm');
   const { X, Y } = achsen(s, {
     x0: 96, x1: 610, y0: 330, y1: 60, xMax: o.xMax, yMax: o.yMax, xStep: o.xStep ?? 5, yStep: o.yStep ?? 100, xMinor: o.xMinor, yMinor: o.yMinor,
-    xLab: 'Dehnung ε in %', yLab: 'Spannung σ_z in N/mm²',
+    xLab: 'Dehnung e in %', yLab: 'Spannung R in N/mm²',
   });
   const pts = sigmaEpsKurve(o.k);
   s.append(el('polyline', { points: pfad(pts, X, Y), fill: 'none', stroke: C.R, 'stroke-width': 3 }));
@@ -152,7 +152,7 @@ export function sigmaEps(o: SeOpt) {
 /** Mehrere Kurven im Vergleich (FK S. 399, Bild 2): Name → Kurve. */
 export function vergleich(kurven: { name: string; k: Kurve; frage?: boolean }[], xMax = 40, yMax = 1000) {
   const s = blatt(400, 'Spannungs-Dehnungs-Kurven im Vergleich');
-  const { X, Y } = achsen(s, { x0: 96, x1: 610, y0: 330, y1: 60, xMax, yMax, xStep: 10, yStep: 200, xLab: 'Dehnung ε in %', yLab: 'Spannung σ_z in N/mm²' });
+  const { X, Y } = achsen(s, { x0: 96, x1: 610, y0: 330, y1: 60, xMax, yMax, xStep: 10, yStep: 200, xLab: 'Dehnung e in %', yLab: 'Spannung R in N/mm²' });
   const farben = [C.R, C.F, C.M, C.V];
   kurven.forEach((k, i) => {
     const pts = sigmaEpsKurve(k.k);

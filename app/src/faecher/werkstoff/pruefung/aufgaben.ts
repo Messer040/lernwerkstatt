@@ -1,6 +1,7 @@
 // Aufgaben zum Kapitel «Werkstoffprüfung» (Buchpaket P56, 12.12.2026)
 // nach FK S. 397–408 (Wiederholungsfragen), RB S. 114–119 (Beispiele und Aufgaben), TB S. 203–209, NA S. 328–331 und eigene Aufgaben.
-// Formelzeichen: FK σ_z und ε, TB/RB R und e (bisher σ_z, ε). Im Text σ_z (= R).
+// Formelzeichen (Regel A5, 12.12.): TB/RB R (Spannung) und e (Dehnung) als Hauptzeichen, FK σ_z und ε als bisherige Zeichen daneben.
+// σ_z zul bleibt für die zulässige Spannung eines Bauteils (Festigkeitslehre, TB S. 42).
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
 import { fmt, mischen, pick, rng } from '../../../core/zahl';
@@ -276,7 +277,7 @@ export const AUFGABEN: Task[] = [
       return [wahl('Vorgang', o, why, p.p % 4)];
     },
     tipps: () => ['Gerade = Hooke, elastisch.', 'Waagrecht = Strecken bei gleicher Kraft.', 'Nach dem Höchstwert: Einschnürung.'],
-    loesung: () => ['Gerade: elastisch (σ<sub>z</sub> = E · ε). Waagrecht bei R<sub>e</sub>: Die Probe wird «gestreckt».', 'Bis R<sub>m</sub>: gleichmässige Dehnung mit Verfestigung. Danach Einschnürung und Bruch.'],
+    loesung: () => ['Gerade: elastisch (R = E · e). Waagrecht bei R<sub>e</sub>: Die Probe wird «gestreckt».', 'Bis R<sub>m</sub>: gleichmässige Dehnung mit Verfestigung. Danach Einschnürung und Bruch.'],
   }),
 
   task({
@@ -357,11 +358,11 @@ export const AUFGABEN: Task[] = [
       return { d, L0, F, dL: Math.round(dLelast(F, L0, s0(d), E_MODUL.find((x) => x.w === w)!.E) * 1000) / 1000, w };
     }),
     draw: (p) => B.zugstab({ d: `d = ${p.d} mm`, L0: `L_0 = ${p.L0} mm`, dL: `ΔL = ${fmt(p.dL, 3)} mm`, F: `F = ${fmt(p.F / 1000, 1)} kN` }),
-    text: (p) => `Rundprobe ${l(`d = ${p.d} mm`)}, ${l(`L_0 = ${p.L0} mm`)}. Im elastischen Bereich misst man bei ${f(`F = ${fmt(p.F / 1000, 1)} kN`)} die Verlängerung ${l(`ΔL = ${fmt(p.dL, 3)} mm`)}. Berechne a) die Spannung σ<sub>z</sub> (= R), b) die Dehnung ε in %, c) den E-Modul.`,
-    asks: (p) => { const sg = p.F / s0(p.d), e = p.dL / p.L0; return [{ k: 'a) σ_z', unit: 'N/mm²', v: sg, d: 1 }, { k: 'b) ε', unit: '%', v: e * 100, d: 4 }, { k: 'c) E', unit: 'N/mm²', v: sg / e, tol: 0.02, d: 0 }]; },
-    fehler: (p) => { const sg = p.F / s0(p.d), e = p.dL / p.L0; return [{ ask: 2, v: sg / (e * 100), msg: 'ε als Zahl einsetzen, nicht in %: 0,087 % = 0,00087.' }]; },
-    tipps: () => ['σ_z = F : S_0', 'ε = ΔL : L_0 (als Zahl), · 100 % für Prozent.', 'E = σ_z : ε, ε ohne % einsetzen.'],
-    loesung: (p) => { const sg = p.F / s0(p.d), e = p.dL / p.L0; return [`a) σ<sub>z</sub> = ${fmt(p.F)} N : ${n2(s0(p.d))} mm² = <b>${fmt(sg, 1)} N/mm²</b>`, `b) ε = ${fmt(p.dL, 3)} mm : ${p.L0} mm = ${fmt(e, 6)} = <b>${fmt(e * 100, 4)} %</b>`, eq('E = σ_z : ε') + ` = ${fmt(sg, 1)} N/mm² : ${fmt(e, 6)} = <b>${fmt(sg / e, 0)} N/mm²</b>`, `Tabelle RB S. 117: ${p.w} ≈ ${fmt(E_MODUL.find((x) => x.w === p.w)!.E)} N/mm². Das RB rundet ε im Beispiel auf 0,00086 und erhält 205 628 N/mm².`]; },
+    text: (p) => `Rundprobe ${l(`d = ${p.d} mm`)}, ${l(`L_0 = ${p.L0} mm`)}. Im elastischen Bereich misst man bei ${f(`F = ${fmt(p.F / 1000, 1)} kN`)} die Verlängerung ${l(`ΔL = ${fmt(p.dL, 3)} mm`)}. Berechne a) die Spannung R (FK: σ<sub>z</sub>), b) die Dehnung e in % (FK: ε), c) den E-Modul.`,
+    asks: (p) => { const sg = p.F / s0(p.d), e = p.dL / p.L0; return [{ k: 'a) R', unit: 'N/mm²', v: sg, d: 1 }, { k: 'b) e', unit: '%', v: e * 100, d: 4 }, { k: 'c) E', unit: 'N/mm²', v: sg / e, tol: 0.02, d: 0 }]; },
+    fehler: (p) => { const sg = p.F / s0(p.d), e = p.dL / p.L0; return [{ ask: 2, v: sg / (e * 100), msg: 'e als Zahl einsetzen, nicht in %: 0,087 % = 0,00087.' }]; },
+    tipps: () => ['R = F : S_0', 'e = ΔL : L_0 (als Zahl), · 100 % für Prozent.', 'E = R : e, e ohne % einsetzen.'],
+    loesung: (p) => { const sg = p.F / s0(p.d), e = p.dL / p.L0; return [`a) R = ${fmt(p.F)} N : ${n2(s0(p.d))} mm² = <b>${fmt(sg, 1)} N/mm²</b>`, `b) e = ${fmt(p.dL, 3)} mm : ${p.L0} mm = ${fmt(e, 6)} = <b>${fmt(e * 100, 4)} %</b>`, eq('E = R : e') + ` = ${fmt(sg, 1)} N/mm² : ${fmt(e, 6)} = <b>${fmt(sg / e, 0)} N/mm²</b>`, `Tabelle RB S. 117: ${p.w} ≈ ${fmt(E_MODUL.find((x) => x.w === p.w)!.E)} N/mm². Das RB rundet e im Beispiel auf 0,00086 und erhält 205 628 N/mm².`]; },
   }),
 
   task({
@@ -372,7 +373,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Ein Zugstab aus ${p.w} (E nach Tabelle RB S. 117: ${fmt(E_MODUL.find((x) => x.w === p.w)!.E)} N/mm²) mit ${l(`d = ${p.d} mm`)} und ${l(`L_0 = ${fmt(p.L0)} mm`)} wird mit ${f(`F = ${fmt(p.F)} kN`)} belastet. Berechne a) S<sub>0</sub>, b) die elastische Verlängerung ΔL.`,
     asks: (p) => [{ k: 'a) S_0', unit: 'mm²', v: s0(p.d), d: 2 }, { k: 'b) ΔL', unit: 'mm', v: dLelast(p.F * 1000, p.L0, s0(p.d), E_MODUL.find((x) => x.w === p.w)!.E), d: 3 }],
     fehler: (p) => [{ ask: 1, v: dLelast(p.F, p.L0, s0(p.d), E_MODUL.find((x) => x.w === p.w)!.E), msg: 'F in N einsetzen (kN · 1000).' }],
-    tipps: () => ['Hooke: σ = E · ε mit σ = F : S_0 und ε = ΔL : L_0.', 'Daraus ΔL = F · L_0 : (S_0 · E).', 'Einheiten: N, mm, mm², N/mm² → ΔL in mm.'],
+    tipps: () => ['Hooke: R = E · e mit R = F : S_0 und e = ΔL : L_0 (FK: σ_z = E · ε).', 'Daraus ΔL = F · L_0 : (S_0 · E).', 'Einheiten: N, mm, mm², N/mm² → ΔL in mm.'],
     loesung: (p) => { const E = E_MODUL.find((x) => x.w === p.w)!.E; return [`a) S<sub>0</sub> = π · (${p.d} mm)² : 4 = <b>${n2(s0(p.d))} mm²</b>`, eq('ΔL = F · L_0 : (S_0 · E)') + ` = ${fmt(p.F * 1000)} N · ${fmt(p.L0)} mm : (${n2(s0(p.d))} mm² · ${fmt(E)} N/mm²) = <b>${fmt(dLelast(p.F * 1000, p.L0, s0(p.d), E), 3)} mm</b>`]; },
   }),
 
@@ -381,11 +382,11 @@ export const AUFGABEN: Task[] = [
     title: 'Hubseil: Spannung und Verlängerung',
     gen: buch({ n: 86, dd: 1.2, F: 30, L: 24 }, () => ({ n: pick([42, 86, 114, 144, 222]), dd: pick([0.8, 1, 1.2, 1.5]), F: rng(10, 50, 5), L: rng(8, 40, 2) })),
     draw: (p) => B.zugstab({ L0: `L_0 = ${p.L} m`, dL: 'ΔL = ?', F: `F = ${p.F} kN`, d: `${p.n} Drähte ⌀${fmt(p.dd)} mm`, seil: true }),
-    text: (p) => `Ein Brückenkran trägt ${f(`F = ${p.F} kN`)}. Das Hubseil hat ${p.n} Einzeldrähte mit je ${l(`${fmt(p.dd)} mm`)} Durchmesser, E = 210 000 N/mm². Berechne a) den tragenden Querschnitt S<sub>0</sub>, b) die Zugspannung σ<sub>z</sub>, c) die Verlängerung ΔL bei ${l(`L_0 = ${p.L} m`)}.`,
-    asks: (p) => { const S = p.n * s0(p.dd); return [{ k: 'a) S_0', unit: 'mm²', v: S, d: 2 }, { k: 'b) σ_z', unit: 'N/mm²', v: (p.F * 1000) / S, d: 1 }, { k: 'c) ΔL', unit: 'mm', v: dLelast(p.F * 1000, p.L * 1000, S, 210000), d: 2 }]; },
+    text: (p) => `Ein Brückenkran trägt ${f(`F = ${p.F} kN`)}. Das Hubseil hat ${p.n} Einzeldrähte mit je ${l(`${fmt(p.dd)} mm`)} Durchmesser, E = 210 000 N/mm². Berechne a) den tragenden Querschnitt S<sub>0</sub>, b) die Zugspannung R, c) die Verlängerung ΔL bei ${l(`L_0 = ${p.L} m`)}.`,
+    asks: (p) => { const S = p.n * s0(p.dd); return [{ k: 'a) S_0', unit: 'mm²', v: S, d: 2 }, { k: 'b) R', unit: 'N/mm²', v: (p.F * 1000) / S, d: 1 }, { k: 'c) ΔL', unit: 'mm', v: dLelast(p.F * 1000, p.L * 1000, S, 210000), d: 2 }]; },
     fehler: (p) => { const S = p.n * s0(p.dd); return [{ ask: 0, v: s0(p.dd), msg: 'Das ist nur ein Draht. Mal die Anzahl Drähte.' }, { ask: 2, v: dLelast(p.F * 1000, p.L, S, 210000), msg: 'L_0 in mm einsetzen (m · 1000).' }]; },
-    tipps: () => ['S_0 = Anzahl · π · d² : 4', 'σ_z = F : S_0', 'ΔL = F · L_0 : (S_0 · E), L_0 in mm.'],
-    loesung: (p) => { const S = p.n * s0(p.dd); return [`a) S<sub>0</sub> = ${p.n} · π · (${fmt(p.dd)} mm)² : 4 = <b>${n2(S)} mm²</b>`, `b) σ<sub>z</sub> = ${fmt(p.F * 1000)} N : ${n2(S)} mm² = <b>${fmt(p.F * 1000 / S, 1)} N/mm²</b>`, eq('ΔL = F · L_0 : (S_0 · E)') + ` = ${fmt(p.F * 1000)} N · ${fmt(p.L * 1000)} mm : (${n2(S)} mm² · 210 000 N/mm²) = <b>${fmt(dLelast(p.F * 1000, p.L * 1000, S, 210000), 2)} mm</b>`]; },
+    tipps: () => ['S_0 = Anzahl · π · d² : 4', 'R = F : S_0', 'ΔL = F · L_0 : (S_0 · E), L_0 in mm.'],
+    loesung: (p) => { const S = p.n * s0(p.dd); return [`a) S<sub>0</sub> = ${p.n} · π · (${fmt(p.dd)} mm)² : 4 = <b>${n2(S)} mm²</b>`, `b) R = ${fmt(p.F * 1000)} N : ${n2(S)} mm² = <b>${fmt(p.F * 1000 / S, 1)} N/mm²</b>`, eq('ΔL = F · L_0 : (S_0 · E)') + ` = ${fmt(p.F * 1000)} N · ${fmt(p.L * 1000)} mm : (${n2(S)} mm² · 210 000 N/mm²) = <b>${fmt(dLelast(p.F * 1000, p.L * 1000, S, 210000), 2)} mm</b>`]; },
   }),
 
   task({
@@ -393,22 +394,22 @@ export const AUFGABEN: Task[] = [
     title: 'Dehnungsmessung am Brückenträger',
     gen: buch({ dL: 0.06, L: 9.2 }, () => ({ dL: rng(0.02, 0.07, 0.005), L: rng(4, 15, 0.2) })),
     draw: (p) => B.zugstab({ L0: 'Messlänge L_0 = 100 mm', dL: `ΔL = ${fmt(p.dL, 3)} mm`, F: 'F', name: 'Brückenträger S235JR' }),
-    text: (p) => `An einem Brückenträger aus S235JR (E = 210 000 N/mm²) zeigt das Messgerät für die Messlänge ${l('L_0 = 100 mm')} die elastische Verlängerung ${l(`ΔL = ${fmt(p.dL, 3)} mm`)}. Berechne a) die Dehnung ε (als Zahl), b) die Zugspannung σ<sub>z</sub>, c) die Gesamtverlängerung ΔL<sub>g</sub> des Trägers bei ${l(`L = ${fmt(p.L)} m`)}.`,
-    asks: (p) => { const e = p.dL / 100; return [{ k: 'a) ε', unit: '', v: e, d: 5 }, { k: 'b) σ_z', unit: 'N/mm²', v: 210000 * e, d: 0 }, { k: 'c) ΔL_g', unit: 'mm', v: e * p.L * 1000, d: 2 }]; },
-    fehler: (p) => [{ ask: 1, v: 210000 * p.dL, msg: 'ε = ΔL : L_0, nicht ΔL allein.' }],
-    tipps: () => ['ε = ΔL : L_0', 'σ_z = E · ε (Hooke)', 'Die Dehnung ist im ganzen Träger gleich: ΔL_g = ε · L.'],
-    loesung: (p) => { const e = p.dL / 100; return [`a) ε = ${fmt(p.dL, 3)} mm : 100 mm = <b>${fmt(e, 5)}</b>`, eq('σ_z = E · ε') + ` = 210 000 N/mm² · ${fmt(e, 5)} = <b>${fmt(210000 * e, 0)} N/mm²</b>`, `c) ΔL<sub>g</sub> = ε · L = ${fmt(e, 5)} · ${fmt(p.L * 1000)} mm = <b>${fmt(e * p.L * 1000, 2)} mm</b>`]; },
+    text: (p) => `An einem Brückenträger aus S235JR (E = 210 000 N/mm²) zeigt das Messgerät für die Messlänge ${l('L_0 = 100 mm')} die elastische Verlängerung ${l(`ΔL = ${fmt(p.dL, 3)} mm`)}. Berechne a) die Dehnung e (als Zahl), b) die Zugspannung R, c) die Gesamtverlängerung ΔL<sub>g</sub> des Trägers bei ${l(`L = ${fmt(p.L)} m`)}.`,
+    asks: (p) => { const e = p.dL / 100; return [{ k: 'a) e', unit: '', v: e, d: 5 }, { k: 'b) R', unit: 'N/mm²', v: 210000 * e, d: 0 }, { k: 'c) ΔL_g', unit: 'mm', v: e * p.L * 1000, d: 2 }]; },
+    fehler: (p) => [{ ask: 1, v: 210000 * p.dL, msg: 'e = ΔL : L_0, nicht ΔL allein.' }],
+    tipps: () => ['e = ΔL : L_0', 'R = E · e (Hooke; FK: σ_z = E · ε)', 'Die Dehnung ist im ganzen Träger gleich: ΔL_g = e · L.'],
+    loesung: (p) => { const e = p.dL / 100; return [`a) e = ${fmt(p.dL, 3)} mm : 100 mm = <b>${fmt(e, 5)}</b>`, eq('R = E · e') + ` = 210 000 N/mm² · ${fmt(e, 5)} = <b>${fmt(210000 * e, 0)} N/mm²</b>`, `c) ΔL<sub>g</sub> = e · L = ${fmt(e, 5)} · ${fmt(p.L * 1000)} mm = <b>${fmt(e * p.L * 1000, 2)} mm</b>`]; },
   }),
 
   task({
     id: 'wp24', karte: 'hooke', stufe: 2, familie: 'rechnen', src: `${RB} S. 118, Aufgabe 1`,
     title: 'Gummipuffer: E-Modul im Druckversuch',
     gen: buch({ F: 850, dL: 1.2, L0: 28, d: 30 }, () => ({ F: rng(400, 1500, 50), dL: rng(0.6, 2.5, 0.1), L0: rng(20, 40, 2), d: pick([20, 25, 30, 40]) })),
-    text: (p) => `Ein Gummipuffer ${l(`⌀${p.d} mm`)}, ${l(`L_0 = ${p.L0} mm`)} wird mit ${f(`F = ${p.F} N`)} auf Druck belastet und verkürzt sich um ${l(`ΔL = ${fmt(p.dL)} mm`)}. Berechne a) die elastische Dehnung ε (als Zahl), b) die Spannung σ, c) den E-Modul.`,
+    text: (p) => `Ein Gummipuffer ${l(`⌀${p.d} mm`)}, ${l(`L_0 = ${p.L0} mm`)} wird mit ${f(`F = ${p.F} N`)} auf Druck belastet und verkürzt sich um ${l(`ΔL = ${fmt(p.dL)} mm`)}. Berechne a) die elastische Dehnung e (als Zahl), b) die Spannung σ, c) den E-Modul.`,
     draw: (p) => B.zugstab({ L0: `L_0 = ${p.L0} mm`, dL: `ΔL = ${fmt(p.dL)} mm`, F: `F = ${p.F} N`, d: `⌀${p.d} mm`, name: 'Gummi (Druck)' }),
-    asks: (p) => { const e = p.dL / p.L0, sg = p.F / s0(p.d); return [{ k: 'a) ε', unit: '', v: e, d: 4 }, { k: 'b) σ', unit: 'N/mm²', v: sg, d: 3 }, { k: 'c) E', unit: 'N/mm²', v: sg / e, d: 2 }]; },
-    tipps: () => ['Hooke gilt auch für Druck.', 'ε = ΔL : L_0, σ = F : S', 'E = σ : ε. Gummi hat einen sehr kleinen E-Modul.'],
-    loesung: (p) => { const e = p.dL / p.L0, sg = p.F / s0(p.d); return [`a) ε = ${fmt(p.dL)} : ${p.L0} = <b>${fmt(e, 4)}</b>`, `b) σ = ${p.F} N : ${n2(s0(p.d))} mm² = <b>${fmt(sg, 3)} N/mm²</b>`, eq('E = σ : ε') + ` = <b>${fmt(sg / e, 2)} N/mm²</b>`, 'Rund 10 000-mal weicher als Stahl.']; },
+    asks: (p) => { const e = p.dL / p.L0, sg = p.F / s0(p.d); return [{ k: 'a) e', unit: '', v: e, d: 4 }, { k: 'b) σ', unit: 'N/mm²', v: sg, d: 3 }, { k: 'c) E', unit: 'N/mm²', v: sg / e, d: 2 }]; },
+    tipps: () => ['Hooke gilt auch für Druck.', 'e = ΔL : L_0, σ = F : S', 'E = σ : e. Gummi hat einen sehr kleinen E-Modul.'],
+    loesung: (p) => { const e = p.dL / p.L0, sg = p.F / s0(p.d); return [`a) e = ${fmt(p.dL)} : ${p.L0} = <b>${fmt(e, 4)}</b>`, `b) σ = ${p.F} N : ${n2(s0(p.d))} mm² = <b>${fmt(sg, 3)} N/mm²</b>`, eq('E = σ : e') + ` = <b>${fmt(sg / e, 2)} N/mm²</b>`, 'Rund 10 000-mal weicher als Stahl.']; },
   }),
 
   task({
@@ -433,7 +434,7 @@ export const AUFGABEN: Task[] = [
       : ['eine bleibende Verformung, sie federt nur zum Teil zurück', 'keine bleibende Verformung, es federt ganz zurück', 'eine Verformung, die nach einigen Tagen verschwindet'],
     p.i === 0 ? ['', '0,2 % gilt für die Dehngrenze, nicht unterhalb R_e.', 'Bruchdehnung bleibt nur nach dem Bruch.'] : ['', 'Über R_e beginnt das plastische Fliessen.', 'Stahl kriecht bei Raumtemperatur nicht zurück.'], p.p % 3)],
     tipps: () => ['Bis R_e: gerader Teil, Hooke.', 'Elastisch = geht ganz zurück.', 'Plastisch = bleibt.'],
-    loesung: () => ['Bis R<sub>e</sub> verformt sich der Werkstoff elastisch: σ<sub>z</sub> = E · ε, die Verformung geht zurück.', 'Darüber kommt eine bleibende (plastische) Verformung dazu. Darum rechnet man Bauteile mit σ<sub>zul</sub> = R<sub>e</sub> : ν.'],
+    loesung: () => ['Bis R<sub>e</sub> verformt sich der Werkstoff elastisch: R = E · e, die Verformung geht zurück.', 'Darüber kommt eine bleibende (plastische) Verformung dazu. Darum rechnet man Bauteile mit σ<sub>zul</sub> = R<sub>e</sub> : ν.'],
   }),
 
   task({
@@ -441,11 +442,11 @@ export const AUFGABEN: Task[] = [
     title: 'Pendelstange: Spannung aus der Dehnung',
     gen: buch({ eps: 0.0012, L: 1.8 }, () => ({ eps: rng(0.0004, 0.0014, 0.0001), L: rng(0.8, 3, 0.1) })),
     draw: (p) => B.zugstab({ L0: `L_0 = ${fmt(p.L)} m`, dL: 'ΔL = ?', F: 'F = ?', d: 'Rohr 30 × 4' }),
-    text: (p) => `In einer Pendelstange (Rohr 30 × 4: Aussen-⌀ 30 mm, Wand 4 mm, E = 210 000 N/mm²) misst man die Dehnung ε = ${fmt(p.eps, 4)}. Berechne a) σ<sub>z</sub>, b) die Zugkraft F, c) die Verlängerung ΔL bei ${l(`L_0 = ${fmt(p.L)} m`)}.`,
-    asks: (p) => { const sg = 210000 * p.eps, S = (Math.PI / 4) * (30 ** 2 - 22 ** 2); return [{ k: 'a) σ_z', unit: 'N/mm²', v: sg, d: 0 }, { k: 'b) F', unit: 'kN', v: (sg * S) / 1000, d: 2 }, { k: 'c) ΔL', unit: 'mm', v: p.eps * p.L * 1000, d: 2 }]; },
+    text: (p) => `In einer Pendelstange (Rohr 30 × 4: Aussen-⌀ 30 mm, Wand 4 mm, E = 210 000 N/mm²) misst man die Dehnung e = ${fmt(p.eps, 4)}. Berechne a) R, b) die Zugkraft F, c) die Verlängerung ΔL bei ${l(`L_0 = ${fmt(p.L)} m`)}.`,
+    asks: (p) => { const sg = 210000 * p.eps, S = (Math.PI / 4) * (30 ** 2 - 22 ** 2); return [{ k: 'a) R', unit: 'N/mm²', v: sg, d: 0 }, { k: 'b) F', unit: 'kN', v: (sg * S) / 1000, d: 2 }, { k: 'c) ΔL', unit: 'mm', v: p.eps * p.L * 1000, d: 2 }]; },
     fehler: (p) => [{ ask: 1, v: 210000 * p.eps * s0(30) / 1000, msg: 'Das Rohr ist hohl: S = π : 4 · (D² − d²) mit d = 30 − 2 · 4 = 22 mm.' }],
-    tipps: () => ['σ_z = E · ε', 'Rohrquerschnitt S = π : 4 · (D² − d²), d = D − 2 · s.', 'F = σ_z · S, ΔL = ε · L_0'],
-    loesung: (p) => { const sg = 210000 * p.eps, S = (Math.PI / 4) * (30 ** 2 - 22 ** 2); return [eq('σ_z = E · ε') + ` = 210 000 N/mm² · ${fmt(p.eps, 4)} = <b>${fmt(sg, 0)} N/mm²</b>`, `S = π : 4 · (30² − 22²) mm² = ${n2(S)} mm²; F = ${fmt(sg, 0)} N/mm² · ${n2(S)} mm² = <b>${fmt(sg * S / 1000, 2)} kN</b>`, `c) ΔL = ε · L<sub>0</sub> = ${fmt(p.eps, 4)} · ${fmt(p.L * 1000)} mm = <b>${fmt(p.eps * p.L * 1000, 2)} mm</b>`]; },
+    tipps: () => ['R = E · e', 'Rohrquerschnitt S = π : 4 · (D² − d²), d = D − 2 · s.', 'F = R · S, ΔL = e · L_0'],
+    loesung: (p) => { const sg = 210000 * p.eps, S = (Math.PI / 4) * (30 ** 2 - 22 ** 2); return [eq('R = E · e') + ` = 210 000 N/mm² · ${fmt(p.eps, 4)} = <b>${fmt(sg, 0)} N/mm²</b>`, `S = π : 4 · (30² − 22²) mm² = ${n2(S)} mm²; F = ${fmt(sg, 0)} N/mm² · ${n2(S)} mm² = <b>${fmt(sg * S / 1000, 2)} kN</b>`, `c) ΔL = e · L<sub>0</sub> = ${fmt(p.eps, 4)} · ${fmt(p.L * 1000)} mm = <b>${fmt(p.eps * p.L * 1000, 2)} mm</b>`]; },
   }),
 
   task({
@@ -463,15 +464,15 @@ export const AUFGABEN: Task[] = [
     id: 'wp29', karte: 'hooke', stufe: 2, familie: 'fehler', src: 'eigene Aufgabe',
     title: 'Fehler finden: E-Modul viel zu klein',
     gen: () => ({ sg: rng(100, 200, 10), e: rng(0.05, 0.09, 0.001), p: pos() }),
-    text: (p) => `Leon rechnet: σ<sub>z</sub> = ${p.sg} N/mm², ε = ${fmt(p.e, 3)} %. «E = ${p.sg} : ${fmt(p.e, 3)} = ${fmt(p.sg / p.e, 0)} N/mm².» Für Stahl erwartet er 210 000 N/mm². Was hat er falsch gemacht?`,
+    text: (p) => `Leon rechnet: R = ${p.sg} N/mm², e = ${fmt(p.e, 3)} %. «E = ${p.sg} : ${fmt(p.e, 3)} = ${fmt(p.sg / p.e, 0)} N/mm².» Für Stahl erwartet er 210 000 N/mm². Was hat er falsch gemacht?`,
     asks: (p) => [wahl('Fehler', [
-      'ε in % eingesetzt statt als Zahl (: 100)',
-      'σ in N/m² statt in N/mm² eingesetzt',
-      'E mit σ · ε statt mit σ : ε berechnet',
-      'ε mit L_u statt mit L_0 berechnet',
+      'e in % eingesetzt statt als Zahl (: 100)',
+      'R in N/m² statt in N/mm² eingesetzt',
+      'E mit R · e statt mit R : e berechnet',
+      'e mit L_u statt mit L_0 berechnet',
     ], ['', 'N/mm² ist richtig. Die Abweichung ist genau Faktor 100.', 'Er hat geteilt, das ist richtig.', 'Das würde nur wenig ändern, nicht Faktor 100.'], p.p % 4)],
-    tipps: () => ['Vergleiche sein Resultat mit 210 000: Welcher Faktor fehlt?', 'Faktor 100 → Prozent.', `ε = ${fmt(0.087, 3)} % = 0,00087.`],
-    loesung: (p) => [`ε = ${fmt(p.e, 3)} % = ${fmt(p.e / 100, 5)}`, eq('E = σ_z : ε') + ` = ${p.sg} : ${fmt(p.e / 100, 5)} = <b>${fmt(p.sg / (p.e / 100), 0)} N/mm²</b>`],
+    tipps: () => ['Vergleiche sein Resultat mit 210 000: Welcher Faktor fehlt?', 'Faktor 100 → Prozent.', `e = ${fmt(0.087, 3)} % = 0,00087.`],
+    loesung: (p) => [`e = ${fmt(p.e, 3)} % = ${fmt(p.e / 100, 5)}`, eq('E = R : e') + ` = ${p.sg} : ${fmt(p.e / 100, 5)} = <b>${fmt(p.sg / (p.e / 100), 0)} N/mm²</b>`],
   }),
 
   // ============================================================ Kerbschlag und Dauerfestigkeit

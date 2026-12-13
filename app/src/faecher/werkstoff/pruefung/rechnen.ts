@@ -1,6 +1,6 @@
 // Werkstoffprüfung: Formeln, Tabellenwerte und Kurven (Buchpaket P56, 12.12.2026).
 // Quellen: FK S. 397–408, TB S. 203–209, RB S. 114–119, NA S. 328–331. Eigene Worte, nur Zahlenwerte aus den Tabellen.
-// Formelzeichen: FK schreibt σ_z und ε, TB und RB schreiben R (bisher σ_z) und e (bisher ε). Beides gilt.
+// Formelzeichen (Regel A5): TB und RB R und e als Hauptzeichen; FK schreibt die bisherigen Zeichen σ_z und ε.
 
 /** Erdbeschleunigung für kgf → N (TB S. 207: 9,80665). */
 export const KGF = 9.80665;
@@ -12,7 +12,7 @@ export const s0 = (d0: number) => (Math.PI * d0 * d0) / 4;
 export const spannung = (F: number, S0: number) => F / S0;
 /** Bruchdehnung A = (L_u − L_0) : L_0 · 100 % */
 export const bruchdehnung = (L0: number, Lu: number) => ((Lu - L0) / L0) * 100;
-/** Dehnung ε = ΔL : L_0 · 100 % */
+/** Dehnung e (FK: ε) = ΔL : L_0 · 100 % */
 export const dehnungProzent = (dL: number, L0: number) => (dL / L0) * 100;
 /** Brucheinschnürung Z = (S_0 − S_u) : S_0 · 100 % */
 export const einschnuerung = (S0: number, Su: number) => ((S0 - Su) / S0) * 100;
@@ -46,7 +46,7 @@ export const E_MODUL: { w: string; E: number }[] = [
   { w: 'Glas', E: 56000 },
 ];
 export const eVon = (w: string) => E_MODUL.find((x) => x.w === w)!.E;
-/** Hooke: σ = E · ε (ε als Zahl ohne Einheit) */
+/** Hooke: R = E · e (e als Zahl ohne Einheit; FK σ_z = E · ε) */
 export const hookeSigma = (E: number, eps: number) => E * eps;
 /** Elastische Verlängerung ΔL = F · L_0 : (S_0 · E) (RB S. 117) */
 export const dLelast = (F: number, L0: number, S0: number, E: number) => (F * L0) / (S0 * E);

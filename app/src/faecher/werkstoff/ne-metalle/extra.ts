@@ -42,7 +42,7 @@ export const WISSEN: Wissen[] = [
     'Pulver mischen (mit Gleitmittel), Pressen zum Pressling, Sintern im Ofen etwa 25 % unter der Schmelztemperatur (Sinterstahl 1000–1300 °C), Nachbehandeln: Kalibrieren (genaues Mass), Pressschmieden (dichter, fester), Tränken mit Öl (selbstschmierende Lager). Vorteil: einbaufertige Massenteile. Nachteil: teure Formen und Pressen, begrenzte Grösse und Belastbarkeit.',
     'FK S. 367–368', { bild: 'nm-sinter' }),
   w('nm-sint-name', 'formel', 'Sinterwerkstoffe: Kurzname',
-    'Sint-D 10 (NA: SINT-D10). Klasse = Raumerfüllung R_x: AF unter 73 % (Filter), A 75 %, B 80 % (Gleitlager), C 85 %, D 90 %, E 94 % (Formteile), F über 95,5 % (sintergeschmiedet). 1. Ziffer: 0 Sintereisen, 1 Stahl mit 1–5 % Cu, 2 über 5 % Cu, 3 und 4 legiert, 5 Bronze, 6 Buntmetall, 7 Leichtmetall. Porenraum = 100 % − R_x.',
+    'SINT-D10 (Normen-Auszug, gilt; TB: «Sint-D 10»). Klasse = Raumerfüllung R_x: AF unter 73 % (Filter), A 75 %, B 80 % (Gleitlager), C 85 %, D 90 %, E 94 % (Formteile), F über 95,5 % (sintergeschmiedet). 1. Ziffer: 0 Sintereisen, 1 Stahl mit 1–5 % Cu, 2 über 5 % Cu, 3 und 4 legiert, 5 Bronze, 6 Buntmetall, 7 Leichtmetall. Porenraum = 100 % − R_x.',
     'TB S. 191, NA S. 362–364', { bild: 'nm-sint', formel: 'ρ = R_x · ρ_voll' }),
 ];
 
@@ -55,5 +55,5 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'nm-cu-name': () => B.cuName('CuZn38Mn1Al', { z: 'R420' }),
   'nm-cu-nr': () => B.cuNr('CW617N'),
   'nm-sinter': () => B.sinterAblauf(),
-  'nm-sint': () => B.sint('Sint-D 10'),
+  'nm-sint': () => B.sint('SINT-D10'),
 };

@@ -294,27 +294,27 @@ export const S_ZIFFER: string[] = [
   'Sinterleichtmetall (Sinteraluminium)',
 ];
 export interface Sint { k: string; rm?: number; hb: number; was: string }
-/** Auswahl TB S. 191 (R_m Mindestwert, HB Mindesthärte). */
+/** Auswahl TB S. 191 (R_m Mindestwert, HB Mindesthärte). Kurzname in der Schreibweise des Normen-Auszugs (NA geht vor, A5). */
 export const SINT: Sint[] = [
-  { k: 'Sint-AF 40', hb: 0, was: 'rostfreier Sinterstahl, Filter' },
-  { k: 'Sint-AF 50', hb: 0, was: 'Sinterbronze, Filter' },
-  { k: 'Sint-A 00', rm: 60, hb: 25, was: 'Sintereisen' },
-  { k: 'Sint-A 50', rm: 70, hb: 25, was: 'Sinterbronze' },
-  { k: 'Sint-B 00', rm: 80, hb: 30, was: 'Sintereisen' },
-  { k: 'Sint-B 10', rm: 150, hb: 40, was: 'Sinterstahl mit Cu' },
-  { k: 'Sint-C 00', rm: 120, hb: 40, was: 'Sintereisen' },
-  { k: 'Sint-C 10', rm: 200, hb: 55, was: 'Sinterstahl mit Cu' },
-  { k: 'Sint-C 40', rm: 300, hb: 100, was: 'rostfreier Sinterstahl (Cr, Ni, Mo)' },
-  { k: 'Sint-C 50', rm: 140, hb: 35, was: 'Sinterbronze' },
-  { k: 'Sint-D 10', rm: 250, hb: 60, was: 'Sinterstahl mit Cu' },
-  { k: 'Sint-D 30', rm: 460, hb: 80, was: 'Sinterstahl mit Cu und Ni' },
-  { k: 'Sint-D 40', rm: 400, hb: 130, was: 'rostfreier Sinterstahl (Cr, Ni, Mo)' },
-  { k: 'Sint-E 10', rm: 340, hb: 100, was: 'Sinterstahl mit Cu' },
-  { k: 'Sint-E 73', rm: 200, hb: 55, was: 'Sinteraluminium' },
-  { k: 'Sint-F 00', rm: 600, hb: 140, was: 'Sinterschmiedestahl' },
-  { k: 'Sint-F 31', rm: 770, hb: 180, was: 'Sinterschmiedestahl (Ni, Mn, Mo)' },
+  { k: 'SINT-AF40', hb: 0, was: 'rostfreier Sinterstahl, Filter' },
+  { k: 'SINT-AF50', hb: 0, was: 'Sinterbronze, Filter' },
+  { k: 'SINT-A00', rm: 60, hb: 25, was: 'Sintereisen' },
+  { k: 'SINT-A50', rm: 70, hb: 25, was: 'Sinterbronze' },
+  { k: 'SINT-B00', rm: 80, hb: 30, was: 'Sintereisen' },
+  { k: 'SINT-B10', rm: 150, hb: 40, was: 'Sinterstahl mit Cu' },
+  { k: 'SINT-C00', rm: 120, hb: 40, was: 'Sintereisen' },
+  { k: 'SINT-C10', rm: 200, hb: 55, was: 'Sinterstahl mit Cu' },
+  { k: 'SINT-C40', rm: 300, hb: 100, was: 'rostfreier Sinterstahl (Cr, Ni, Mo)' },
+  { k: 'SINT-C50', rm: 140, hb: 35, was: 'Sinterbronze' },
+  { k: 'SINT-D10', rm: 250, hb: 60, was: 'Sinterstahl mit Cu' },
+  { k: 'SINT-D30', rm: 460, hb: 80, was: 'Sinterstahl mit Cu und Ni' },
+  { k: 'SINT-D40', rm: 400, hb: 130, was: 'rostfreier Sinterstahl (Cr, Ni, Mo)' },
+  { k: 'SINT-E10', rm: 340, hb: 100, was: 'Sinterstahl mit Cu' },
+  { k: 'SINT-E73', rm: 200, hb: 55, was: 'Sinteraluminium' },
+  { k: 'SINT-F00', rm: 600, hb: 140, was: 'Sinterschmiedestahl' },
+  { k: 'SINT-F31', rm: 770, hb: 180, was: 'Sinterschmiedestahl (Ni, Mn, Mo)' },
 ];
-/** Liest «Sint-D 10» (TB) und «SINT-D10», «SINT D 10» (NA). */
+/** Liest «SINT-D10» (NA, Hauptform), «Sint-D 10» (TB) und «SINT D 10». */
 export function liesSint(k: string) {
   const m = k.match(/^SINT[-\s]?(AF|[A-F])\s?(\d)(\d)$/i);
   if (!m) throw new Error(`kein Sinter-Kurzname: ${k}`);

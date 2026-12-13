@@ -248,7 +248,7 @@ export const BEGRIFFE_PHYSIK: Record<string, Begriff[]> = {
       'F = F_G · h : s (ohne Reibung), s = Länge der Rampe. Längere Rampe → kleinere Kraft.',
       { bild: () => ebene({ al: 20 }, { FG: 'F_G', F: 'F', h: 'h', l: 's' }) }),
     q('Welches Maschinenelement ist eine bewegte schiefe Ebene und erzeugt grosse Querkräfte?', 'Keil',
-      'F_2 = F_1 : tan α. Je spitzer der Keil, desto grösser die Kraft, aber desto kleiner der Weg.',
+      'F_2 = F_1 : tan β (β Neigungswinkel, TB S. 36). Je spitzer der Keil, desto grösser die Kraft, aber desto kleiner der Weg.',
       { bsp: 'Spaltkeil, Stellkeil an Führungen.', bild: () => keil({ al: 15, F1: 2000 }, { F1: 'F_1 = 2 kN' }) }),
     q('Welches Element ist eine aufgewickelte schiefe Ebene und wandelt Drehen in Längsbewegung?', 'Schraube (Spindel)',
       'Pro Umdrehung bewegt sie sich um die Steigung P. Ohne Verluste: F_1 · π · d = F_2 · P (d = Durchmesser des Kreises der Hand).',

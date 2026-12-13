@@ -180,11 +180,11 @@ export const AUFGABEN: Task[] = [
     text: () => 'Fragen aus der Fertigung zu einer Teilzeichnung.',
     asks: (p) => [
       wahl('a) Wie viele Ringe hat der Vorschneider?', p.o[0], '1 Ring', [['2 Ringe', '2 Ringe hat der Mittelschneider.'], ['3 Ringe', '3 Ringe (oder keine) hat der Fertigschneider.']]),
-      wahl('b) «RGE 0,8» am Rändel bedeutet', p.o[1], 'Kreuzrändel, Teilung 0,8 mm', [['Gewinde mit Steigung 0,8', 'Rändel sind kein Gewinde.'], ['Rauheit Ra 0,8', 'Rauheit steht im Oberflächensymbol.']]),
+      wahl('b) «Rändel ISO 13444-B p0,8» bedeutet', p.o[1], 'Kreuzrändel, Teilung 0,8 mm', [['Gewinde mit Steigung 0,8', 'Rändel sind kein Gewinde.'], ['Rauheit Ra 0,8', 'Rauheit steht im Oberflächensymbol.']]),
       wahl('c) Zu welcher Hauptgruppe gehört Schrauben?', p.o[2], 'Fügen', [['Trennen', 'Trennen: sägen, drehen, fräsen.'], ['Umformen', 'Umformen: biegen, walzen, schmieden.']]),
     ],
-    tipps: () => ['Satz-Gewindebohrer: Vor-, Mittel-, Fertigschneider.', 'RGE = Kreuzrändel mit erhöhten Spitzen.', 'Fügen = Teile verbinden.'],
-    loesung: () => ['a) Vorschneider 1 Ring. b) Kreuzrändel, Teilung 0,8 mm. c) Fügen.'],
+    tipps: () => ['Satz-Gewindebohrer: Vor-, Mittel-, Fertigschneider.', 'Normen-Auszug (ISO 13444): Typ A achsparallel, Typ B gekreuzt, p = Teilung. Das TB (DIN 82) schreibt z. B. RGE 0,8.', 'Fügen = Teile verbinden.'],
+    loesung: () => ['a) Vorschneider 1 Ring. b) Typ B = Kreuzrändel, p0,8 = Teilung 0,8 mm (TB-Schreibweise: DIN 82-RGE 0,8). c) Fügen.'],
   }),
 
   task({

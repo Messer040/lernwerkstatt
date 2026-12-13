@@ -50,7 +50,7 @@ export const wsGrundlagen: Kapitel = {
     { name: 'Leiterwiderstand', f: eq('R = ρ_20 · l : A'), g: 'ρ_20 in Ω · mm²/m (Cu 0,0179, Al 0,028), l in m, A in mm². FK: Leitfähigkeit Ag 106 %, Cu 100 %, Al 62 %' },
     { name: 'Zugspannung', f: eq('σ_z = F : S_0'), g: 'N/mm². S_0 = Anfangsquerschnitt. FK S. 337' },
     { name: 'Streckgrenze, Zugfestigkeit', f: eq('R_e = F_e : S_0') + ' · ' + eq('R_m = F_m : S_0'), g: 'S235JR: R_e ≈ 235, R_m ≈ 360 N/mm²' },
-    { name: 'Dehnung, Bruchdehnung', f: eq('ε = ΔL : L_0 · 100 %') + ' · ' + eq('A = ΔL_Br : L_0 · 100 %'), g: 'immer auf die Anfangslänge L_0 bezogen' },
+    { name: 'Dehnung, Bruchdehnung', f: eq('e = ΔL : L_0 · 100 %') + ' · ' + eq('A = ΔL_Br : L_0 · 100 %'), g: 'immer auf die Anfangslänge L_0 bezogen. e nach TB S. 205, FK schreibt ε (bisheriges Zeichen)' },
     { name: 'Roheisen → Stahl', f: eq('Roheisen ≈ 4 % C → Stahl < 2 % C'), g: 'Frischen: C senken, Si, Mn, S, P entfernen (FK S. 345–346)' },
     { name: 'Energie beim Recycling', f: eq('Ersparnis = (W_primär − W_Rec) : W_primär · 100 %'), g: 'kWh je t (FK S. 409): Stahl 4300/1670, Al 16 000/2000, Cu 13 500/1730' },
   ],

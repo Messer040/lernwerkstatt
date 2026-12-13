@@ -1,7 +1,7 @@
 // Aufgaben «Werkstückelemente» (P50, 11.12.2026).
 // Quellen: Normen-Auszug SNV 2018 (NA) S. 221–232, Tabellenbuch Metall 2022 (TB) S. 89–93. Werte in tabellen.ts.
 // Schreibweise wie im NA (Schweizer Normen): «Freistich DIN 509-E 0,8 × 0,3», «ISO 6411-A4/8,5», «ISO 13444-A p0,8».
-// Abweichende Schreibweisen im TB (DIN 82, DIN 332-1) werden in eigenen Aufgaben gezeigt.
+// Regel A5 (12.12.): NA geht vor. Abweichende Schreibweisen im TB (DIN 82, DIN 332-1) nur zum Erkennen, in eigenen Aufgaben.
 // Normnummern in Antworten: bei allen Antworten einer Frage oder bei keiner (Regel Elias 24.11.).
 import { task, type Task } from '../../../core/types';
 import { eq, l } from '../../../core/text';
@@ -367,7 +367,7 @@ export const AUFGABEN: Task[] = [
     id: 'we17', karte: 'zentrier', stufe: 1, familie: 'begruenden', title: 'Formen im Tabellenbuch (DIN 332-1)', src: 'TB S. 92, NA S. 224',
     gen: () => ({ f: pick(['R', 'A', 'B', 'C'] as const), o: o() }),
     draw: (p) => zbSchnittBild(p.f === 'C' ? 'B' : p.f, ZB_6411[5]),
-    text: (p) => `Das Tabellenbuch nennt für Zentrierbohrungen nach DIN 332-1 vier Formen: R, A, B, C. Der Normen-Auszug (ISO 6411) nennt nur A, B, R. Was ist Form ${p.f} im TB?${p.f === 'C' ? ' (Das Bild zeigt die ähnliche Form B.)' : ''}`,
+    text: (p) => `Das Tabellenbuch nennt für Zentrierbohrungen nach DIN 332-1 vier Formen: R, A, B, C. Der Normen-Auszug (ISO 6411, gilt) nennt nur A, B, R. Was ist Form ${p.f} im TB?${p.f === 'C' ? ' (Das Bild zeigt die ähnliche Form B.)' : ''}`,
     asks: (p) => [wahl(`Form ${p.f}`, p.o[0], ZB_FORM_TB[p.f], (['R', 'A', 'B', 'C'] as const).filter((x) => x !== p.f).map((x) => [ZB_FORM_TB[x], `Das ist Form ${x}.`] as [string, string]))],
     tipps: () => ['R = Radius: gewölbte Laufflächen.', 'A: einfach, ohne Schutzsenkung. B: zusätzlich kegelförmige Schutzsenkung 120°.', 'C: Schutzsenkung als Kegelstumpf.'],
     loesung: (p) => [`Form ${p.f}: ${ZB_FORM_TB[p.f]} (TB S. 92).`, 'Bezeichnung auf der Zeichnung in beiden Büchern nach ISO 6411, z. B. ISO 6411-A4/8,5.'],
@@ -614,7 +614,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ k: pick(Object.keys(DIN82)), d1: pick([16, 20, 25, 30]), t: pick(DIN82_T), o: o() }),
     draw: (p) => raendelBild('leer', { bez: `DIN 82-${p.k} ${fz(p.t)}`, d1: `⌀${p.d1}` }),
     loesungsbild: (p) => raendelBild(MUSTER82[p.k], { bez: `DIN 82-${p.k} ${fz(p.t)}`, d1: `⌀${p.d1}` }),
-    text: (p) => `Im Tabellenbuch (DIN 82) steht «DIN 82-${p.k} ${fz(p.t)}». Der Normen-Auszug schreibt Rändel nach ISO 13444 (Typ A, B).`,
+    text: (p) => `Im Tabellenbuch (DIN 82) steht «DIN 82-${p.k} ${fz(p.t)}». Auf deinen Zeichnungen gilt der Normen-Auszug: Rändel nach ISO 13444 (Typ A, B). DIN 82 musst du nur erkennen.`,
     asks: (p) => {
       const n = (k: string) => `${DIN82[k].ben}${DIN82[k].spitze !== '–' ? ', Spitzen ' + DIN82[k].spitze : ''}`;
       const f = Object.keys(DIN82).filter((k) => k !== p.k && n(k) !== n(p.k));
