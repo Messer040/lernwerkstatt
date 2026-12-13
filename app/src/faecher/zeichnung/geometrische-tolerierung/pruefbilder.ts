@@ -6,6 +6,25 @@ import { Zeichnung } from '../gps-werkstatt/bilder';
 import { hs } from '../gps-werkstatt/aufgaben';
 
 const E = 4;
+
+/**
+ * Schrift der breiten Prüfbilder (Stativ neben dem Teil) fürs Handy: alles unter 17,5 wird 17,5.
+ * Das Bild ist 640 breit, bei 390 px Bildschirm also mindestens etwa 9 px (13.12., Optik).
+ */
+export function handySchrift(s: SVGSVGElement, min = 17.5): SVGSVGElement {
+  for (const t of Array.from(s.querySelectorAll('text'))) {
+    const fs = Number(t.getAttribute('font-size'));
+    if (!fs || fs >= min) continue;
+    t.setAttribute('font-size', String(min));
+    // Zahlen in Kreisen (Messstelle, Zifferblatt) bleiben mittig: Grundlinie etwas tiefer.
+    if (t.getAttribute('text-anchor') === 'middle') {
+      const dy = t.textContent === '0' && fs === 13 ? 3.5 : (min - fs) * 0.35;
+      t.setAttribute('y', String(Number(t.getAttribute('y')) + dy));
+      if (t.textContent === '0' && fs === 13) t.setAttribute('x', String(Number(t.getAttribute('x')) + 1.5));
+    }
+  }
+  return s;
+}
 /** Grauer Hinweis, gross genug fürs Handy (18). */
 const nz = (d: Zeichnung, x: number, y: number, t: string) => txt(d.s, x * E, y * E, t, { 'font-size': 18, fill: C.GRAU });
 const pfad = (pts: [number, number][]) => 'M' + pts.map(([x, y]) => `${(x * E).toFixed(1)},${(y * E).toFixed(1)}`).join(' L') + ' Z';
@@ -43,7 +62,7 @@ export function prismaRundheit(alpha: 90 | 180, n: 2 | 3, wert: number): SVGSVGE
   nz(d, 100, cy - 6, 'Welle wird');
   nz(d, 100, cy - 1, 'langsam gedreht');
   d.notiz(22, 97, `Uhr im Bild: Anzeige ${hs(wert)} mm`, true);
-  return d.s;
+  return handySchrift(d.s);
 }
 
 /** Ring im Dreibackenfutter wird zum Gleichdick. Rechts: Zweipunktmessung zeigt überall dasselbe. */
@@ -104,7 +123,7 @@ export function rundlaufBild(art: 'spitzen' | 'prismen', sym: 'lauf' | 'koaxiali
   d.bezug(128, y - 7, 'B', 'up', 12);
   [56, 77, 98].forEach((x, i) => d.stelle(x, y + 4, i + 1));
   d.notiz(4, 109, `Uhr im Bild: Messebene 3, Anzeige ${hs(wert)} mm`, true);
-  return d.s;
+  return handySchrift(d.s);
 }
 
 /** Leiste auf zwei Auflagen (eine höher), Messwerte als Punkte im Diagramm. Werte in Hundertstel. */

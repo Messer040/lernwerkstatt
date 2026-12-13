@@ -8,6 +8,7 @@ import { indikator, symbol } from '../../../core/draw/gps';
 import { SYMBOLE, z, type SymId } from '../../../core/gps';
 import { Zeichnung } from '../gps-werkstatt/bilder';
 import { hs } from '../gps-werkstatt/aufgaben';
+import { handySchrift } from './pruefbilder';
 
 const E = 4;
 
@@ -52,7 +53,7 @@ export function winkelPruefen(tol: string, wert: number, teil: number, oben: boo
   d.notiz(94, 54, 'Uhr fährt');
   d.notiz(94, 58, 'nach oben');
   uhrNotiz(d, 22, 96, teil, oben ? 'Stelle 2 (oben)' : 'Stelle 1 (unten)', wert);
-  return d.s;
+  return handySchrift(d.s);
 }
 
 /** Lange Leiste auf zwei gleich hohen Auflagen, Messuhr fährt über die Oberkante. */
@@ -69,7 +70,7 @@ export function leistePruefen(tol: string, wert: number, teil: number): SVGSVGEl
   d.notiz(40, 73.5, 'gleich hohe Auflagen');
   d.messuhr(138, 58, wert / 100, 76, 152);
   uhrNotiz(d, 8, 89, teil, 'Stelle 3', wert);
-  return d.s;
+  return handySchrift(d.s);
 }
 
 /** Z-Profil liegt mit der unteren Fläche A auf dem Tisch, Messuhr tastet die obere Fläche. */
@@ -82,7 +83,7 @@ export function zProfilPruefen(tol: string, wert: number, teil: number): SVGSVGE
   [72, 90, 108].forEach((x, i) => d.stelle(x, 61, i + 1));
   d.messuhr(108, 50, wert / 100, 80, 132);
   uhrNotiz(d, 16, 94, teil, 'Stelle 3', wert);
-  return d.s;
+  return handySchrift(d.s);
 }
 
 /** Eine Messuhr wandert über eine Platte: Start bekannt, Ende «?». */
@@ -97,7 +98,7 @@ export function platteWandern(tol: string, start: number): SVGSVGElement {
   d.messuhr(38, 62, start / 100, 78, 22);
   d.weg(50, 57, 110, 57, 'Messuhr fährt über die Fläche');
   d.notiz(18, 92, `Uhr im Bild: am Start (S), Anzeige ${hs(start)} mm`, true);
-  return d.s;
+  return handySchrift(d.s);
 }
 
 /** Block mit Nut, Wandstärken x und y, Bezug A = Mittelebene des Blocks. */
@@ -142,8 +143,8 @@ export function bohrungSchief(tol: string, t: string, alpha: string): SVGSVGElem
   d.hilf(131, 40, 142, 40); d.hilf(131, 66, 142, 66);
   d.mass(140, 40, 140, 66, t);
   d.bezug(52, 66, 'A', 'down', 10);
-  d.notiz(95, 90, 'Winkel stark überhöht gezeichnet');
-  return d.s;
+  d.notiz(88, 90, 'Winkel stark überhöht gezeichnet');
+  return handySchrift(d.s);
 }
 
 /** Anschlag auf dem Tisch, Vorderfläche um α geneigt (oben steht sie vor), Höhe L. */

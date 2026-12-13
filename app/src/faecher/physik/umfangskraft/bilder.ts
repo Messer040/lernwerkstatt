@@ -208,7 +208,8 @@ export function winde(p: { dT: number; i: number; l1: number; FG?: number }, o: 
   moment(s, cx, cy, Rt * 0.6, false);
   gl(s, cx + Rz + 8, cy - Rz + 16, 'M_2 = ?');
   massV(s, cy - Rt, cy + Rt, cx - Rz - 20, `ø${p.dT}`, cx - 6);
-  txt(s, cx + Rz - 30, cy + Rz + 10, `i = ${fmt(p.i)}`, { 'font-size': 14 });
+  // Rechts neben dem Seil (13.12.: kreuzte sonst das Seil)
+  txt(s, Math.max(cx + Rz - 30, cx + Rt + 8), cy + Rz + 10, `i = ${fmt(p.i)}`, { 'font-size': 14 });
   return s;
 }
 

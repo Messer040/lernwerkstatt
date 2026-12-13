@@ -61,9 +61,11 @@ function unterkante(s: SVGSVGElement): number {
 function stapel(a: SVGSVGElement, b: SVGSVGElement): SVGSVGElement {
   const [, , wa] = (a.getAttribute('viewBox') ?? '0 0 297 210').split(' ').map(Number);
   const [, , wb, hb] = (b.getAttribute('viewBox') ?? '0 0 200 60').split(' ').map(Number);
-  const k = (wa * 0.8) / wb, y0 = unterkante(a) + 10;
+  // data-mm: Zone ist schon in Blatt-Massen (mm) gezeichnet, gleiche Schrift wie die Zeichnung (13.12., Handy).
+  const mm = b.dataset.mm === '1';
+  const k = mm ? 1 : (wa * 0.8) / wb, y0 = unterkante(a) + (mm ? 6 : 10);
   const g = document.createElementNS(NS, 'g');
-  g.setAttribute('transform', `translate(${wa * 0.1} ${y0}) scale(${k})`);
+  g.setAttribute('transform', mm ? `translate(0 ${y0})` : `translate(${wa * 0.1} ${y0}) scale(${k})`);
   g.append(...Array.from(b.childNodes));
   a.append(g);
   a.setAttribute('viewBox', `0 0 ${wa} ${y0 + hb * k + 4}`);
@@ -106,7 +108,7 @@ function uebersetze(t: AltAufgabe, nr: number): Task {
       schriftGross(s);
       if (!t.zone) return s;
       const z0 = t.zone();
-      schriftGross(z0, 1.6);
+      schriftGross(z0, z0.dataset.mm === '1' ? SCHRIFT_K : 1.6);
       return stapel(s, z0);
     },
     text: () => text,

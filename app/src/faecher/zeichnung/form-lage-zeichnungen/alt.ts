@@ -211,26 +211,30 @@ text:'In dieser Zeichnung sind zwei der vier Toleranzrahmen falsch. Klicke die f
 errors:['e1','e2'],
 draw(){
   const {svg,g}=sheet({title:'Getriebewelle',subtitle:'Vorgelege',material:'C45E/1.1191',partno:'LW 105 033',ra:'3,2'});
-  const cy=80;
-  const xs=shaft(g,60,cy,[[20,30,1,0],[30,50,0,0],[40,40,0,0],[30,30,0,1]]);const x=xs[4];
+  // Massstab 0,8 (13.12.): Welle kürzer gezeichnet, damit die Schrift am Handy grösser wird. Masszahlen unverändert.
+  const cy=72,k=0.8;
+  const xs=shaft(g,60,cy,[[20*k,30*k,1,0],[30*k,50*k,0,0],[40*k,40*k,0,0],[30*k,30*k,0,1]]);const x=xs[4];
+  const r1=10*k,r2=15*k,r3=20*k;
   ctr(g,xs[0]-6,cy,x+6,cy);
-  dim(g,xs[0],cy+20,xs[1],cy+20,12,'30');
-  dim(g,xs[1],cy+20,xs[2],cy+20,12,'50');
-  dim(g,xs[2],cy+20,xs[3],cy+20,12,'40');
-  dim(g,xs[3],cy+20,xs[4],cy+20,12,'30');
-  dim(g,xs[0],cy+20,xs[4],cy+20,20,'150');
-  dim(g,xs[0]+1,cy-10,xs[0]+1,cy+10,-11,'⌀20 k6');
-  dim(g,x-1,cy-15,x-1,cy+15,10,'⌀30 k6');
-  dim(g,xs[3],cy-20,xs[3],cy+20,48,'⌀40');
-  note(g,xs[0]+0.5,cy+9.5,'1×45°',xs[0]-4,cy+19);
-  surf(g,xs[0]+10,cy-10,'0,8');surf(g,xs[3]+5,cy-15,'0,8');
-  datum(g,x+9,cy+15,'A','down',8);
+  dim(g,xs[0],cy+r3,xs[1],cy+r3,10,'30');
+  dim(g,xs[1],cy+r3,xs[2],cy+r3,10,'50');
+  dim(g,xs[2],cy+r3,xs[3],cy+r3,10,'40');
+  dim(g,xs[3],cy+r3,xs[4],cy+r3,10,'30');
+  dim(g,xs[0],cy+r3,xs[4],cy+r3,19,'150');
+  dim(g,xs[0]+1,cy-r1,xs[0]+1,cy+r1,-9,'⌀20 k6');
+  dim(g,x-1,cy-r2,x-1,cy+r2,9,'⌀30 k6');
+  dim(g,xs[3],cy-r3,xs[3],cy+r3,x-xs[3]+17,'⌀40');
+  note(g,xs[0]+0.5,cy+r1-0.5,'1×45°',xs[0]+6,cy+r1+6.5);
+  surf(g,xs[0]+6,cy-r1,'0,8');surf(g,xs[3]+4,cy-r2,'0,8');
+  datum(g,x+8,cy+r2,'A','down',6);
   const mk=mkf(g);
-  mk('k1',56,30,'koaxialitaet','⌀0,02',['A'],[[xs[0]-10,33.5],[xs[0]-10,cy-10]]);
-  mk('k2',106,30,'zylindrizitaet','0,01',[],[[100,33.5],[100,cy-15]]);
-  mk('e2',156,30,'rundlauf','0,03',[],[[150,33.5],[150,cy-20]]);
-  L(g,x,cy-15,x,40);
-  mk('e1',236,40,'ebenheit','0,02',['A'],[[x,43.5]]);
+  // Pfeil in Verlängerung der Masslinie ⌀20 (Achse)
+  mk('k1',xs[0]-4,22,'koaxialitaet','⌀0,02',['A'],[[xs[0]-8,25.5],[xs[0]-8,cy-r1]]);
+  mk('k2',xs[1]+14,22,'zylindrizitaet','0,01',[],[[xs[1]+10,25.5],[xs[1]+10,cy-r2]]);
+  mk('e2',xs[2]+16,22,'rundlauf','0,03',[],[[xs[2]+12,25.5],[xs[2]+12,cy-r3]]);
+  // Rahmen 4 unten links an der Massgrenzlinie der Stirnfläche (spart Breite)
+  L(g,x,cy+r3+20,x,cy+r3+27);
+  mk('e1',x-31,cy+r3+23.5,'ebenheit','0,02',['A'],[[x,cy+r3+27]]);
   return svg;
 },
 explainMap:{
@@ -303,22 +307,24 @@ draw(){
   dim(g,x0+len,ty,x0+len,ty+20,8,'20');
   dim(g,x0,ty+20,x0+20,ty+20,10,'20');
   dim(g,x0+20,ty+20,x0+100,ty+20,10,'80');
-  T(g,x0+len+16,ty-3,'2× ⌀6,6');leader(g,[[x0+len+16,ty-2],[x0+100+2.6,ty+10-2]]);
+  T(g,x0+len+11,ty-3,'2× ⌀6,6');leader(g,[[x0+len+11,ty-2],[x0+100+2.6,ty+10-2]]);
   return svg;
 },
 zone(){
-  const W=200,Hh=52,s=E('svg',{viewBox:`0 0 ${W} ${Hh}`});const g=E('g');s.appendChild(g);
+  // In Blatt-Massen gezeichnet (data-mm), drei Spalten unter der Zeichnung (13.12., Handy).
+  const s=E('svg',{viewBox:'0 0 297 50','data-mm':'1'});const g=E('g');s.appendChild(g);
   const profiles=[{n:'Leiste 1',dev:0.06,c:'#1f7a3a'},{n:'Leiste 2',dev:0.12,c:'#b3261e'},{n:'Leiste 3',dev:0.10,c:'#0b5fa5'}];
   profiles.forEach((p,i)=>{
-    const ox=5+i*66,oy=14,w=56;
-    T(g,ox,oy-6,p.n+' – gemessen: '+p.dev.toFixed(2).replace('.',','),{'font-size':'3','font-family':'Barlow'});
+    const ox=60+i*49,oy=19,w=38;
+    T(g,ox,5,p.n,{'font-size':'3.5','font-family':'Barlow','font-weight':'600'});
+    T(g,ox,10.5,'gemessen: '+p.dev.toFixed(2).replace('.',','),{'font-size':'3.5','font-family':'Barlow'});
     L(g,ox,oy,ox+w,oy,'thin',{'stroke-dasharray':'2 1'});L(g,ox,oy+20,ox+w,oy+20,'thin',{'stroke-dasharray':'2 1'});
-    T(g,ox+w+1,oy+11,'0,1',{'font-size':'2.8'});
+    T(g,ox+w+1,oy+11,'0,1',{'font-size':'3.5'});
     const amp=p.dev*200;
     let d='';for(let k=0;k<=w;k++){const t=k/w;const yv=oy+20-amp*(0.5-0.5*Math.cos(t*2*Math.PI));d+=(k?'L':'M')+(ox+k)+','+yv.toFixed(2)+' ';}
     g.appendChild(E('path',{d,stroke:p.c,'stroke-width':'.9',fill:'none'}));
-    T(g,ox,oy+28,'Vergrösserung 200:1',{'font-size':'2.4',fill:'#5f6670','font-family':'Barlow'});
   });
+  T(g,60,48,'Vergrösserung 200:1',{'font-size':'3.5',fill:'#5f6670','font-family':'Barlow'});
   return s;
 },
 questions:[
@@ -548,28 +554,30 @@ text:'Zwei der vier Toleranzrahmen sind falsch. Achte auf die Zonenform und auf 
 errors:['e1','e2'],
 draw(){
   const {svg,g}=sheet({title:'Führungsschiene',subtitle:'Lineareinheit',material:'16MnCr5/1.7131',partno:'LW 113 115',ra:'3,2'});
-  const x0=60,yt=58,yb=70,gt=48;
-  P(g,[[x0,yb],[x0,yt],[x0+30,yt],[x0+30,gt],[x0+130,gt],[x0+130,yt],[x0+160,yt],[x0+160,yb],[x0,yb]]);
-  [x0+15,x0+145].forEach(xx=>{L(g,xx-4.5,yt,xx-4.5,yb,'hidden');L(g,xx+4.5,yt,xx+4.5,yb,'hidden');ctr(g,xx,yt-3,xx,yb+3);});
-  dim(g,x0+160,yt,x0+160,yb,8,'12');
-  dim(g,x0+130,gt,x0+160,yb,46,'22');
-  datum(g,x0+40,yb,'A','down',4);
-  surf(g,x0+70,gt,'0,8');
+  // Massstab 0,75 (13.12.): Schiene kürzer gezeichnet, Rahmen 3 über dem Teil. So wird die Schrift am Handy grösser.
+  const k=0.75,x0=60,yt=58,yb=yt+12*k,gt=yt-10*k,u=(v)=>x0+v*k,ro=4.5*k;
+  P(g,[[x0,yb],[x0,yt],[u(30),yt],[u(30),gt],[u(130),gt],[u(130),yt],[u(160),yt],[u(160),yb],[x0,yb]]);
+  [u(15),u(145)].forEach(xx=>{L(g,xx-ro,yt,xx-ro,yb,'hidden');L(g,xx+ro,yt,xx+ro,yb,'hidden');ctr(g,xx,yt-3,xx,yb+3);});
+  dim(g,u(160),yt,u(160),yb,8,'12');
+  dim(g,u(130),gt,u(160),yb,u(160)-u(130)+15,'22');
+  datum(g,u(40),yb,'A','down',4);
+  surf(g,u(60),gt,'0,8');
   const mk=mkf(g);
-  mk('k1',x0+108,24,'parallelitaet','0,01/100',['A'],[[x0+102,27.5],[x0+102,gt]]);
-  mk('e1',x0+31,24,'ebenheit','⌀0,02',[],[[x0+25,27.5],[x0+25,yt]]);
-  mk('e2',22,60.5,'rechtwinkligkeit','0,05',['C'],[[x0,64]]);
-  mk('k2',x0+106,78,'ebenheit','0,02',[],[[x0+100,81.5],[x0+100,yb]]);
+  mk('k1',u(108),24,'parallelitaet','0,01/100',['A'],[[u(108)-6,27.5],[u(108)-6,gt]]);
+  mk('e1',u(31)+3,24,'ebenheit','⌀0,02',[],[[u(25),27.5],[u(25),yt]]);
+  // Rahmen 3: Pfeil waagrecht auf die linke Stirnfläche, Rahmen darüber
+  mk('e2',x0-9,38,'rechtwinkligkeit','0,05',['C'],[[x0-13,41.5],[x0-13,yt+5],[x0,yt+5]]);
+  mk('k2',u(106),yb+8,'ebenheit','0,02',[],[[u(106)-6,yb+11.5],[u(106)-6,yb]]);
   // Draufsicht
-  const ty=98;
-  g.appendChild(E('rect',{x:x0,y:ty,width:160,height:30,class:'thick'}));
-  L(g,x0+30,ty,x0+30,ty+30,'thick');L(g,x0+130,ty,x0+130,ty+30,'thick');
-  [x0+15,x0+145].forEach(xx=>{C(g,xx,ty+15,4.5);ctr(g,xx,ty+8,xx,ty+22);});
-  ctr(g,x0-4,ty+15,x0+164,ty+15);
-  dim(g,x0,ty,x0+160,ty,-7,'160');
-  dim(g,x0,ty+30,x0+30,ty+30,7,'30');dim(g,x0+30,ty+30,x0+130,ty+30,7,'100');
-  dim(g,x0,ty,x0,ty+30,-8,'30');
-  T(g,x0+170,ty+5,'2× ⌀9');leader(g,[[x0+170,ty+6],[x0+145+3.6,ty+15-2.7]]);
+  const ty=yb+24,th=30*k;
+  g.appendChild(E('rect',{x:x0,y:ty,width:160*k,height:th,class:'thick'}));
+  L(g,u(30),ty,u(30),ty+th,'thick');L(g,u(130),ty,u(130),ty+th,'thick');
+  [u(15),u(145)].forEach(xx=>{C(g,xx,ty+th/2,ro);ctr(g,xx,ty+th/2-6,xx,ty+th/2+6);});
+  ctr(g,x0-4,ty+th/2,u(164),ty+th/2);
+  dim(g,x0,ty,u(160),ty,-7,'160');
+  dim(g,x0,ty+th,u(30),ty+th,7,'30');dim(g,u(30),ty+th,u(130),ty+th,7,'100');
+  dim(g,x0,ty,x0,ty+th,-8,'30');
+  T(g,u(160)+4,ty-2,'2× ⌀9');leader(g,[[u(160)+4,ty-1],[u(145)+ro*0.8,ty+th/2-ro*0.6]]);
   return svg;
 },
 explainMap:{
@@ -584,38 +592,41 @@ tasks.push({id:'t14',type:'Toleranzzone',title:'Stiftplatte – Position prüfen
 text:'Die drei Bohrungen ⌀8 H7 haben die Positionstoleranz ⌀0,1. Die Messmaschine liefert für jede Bohrung die Abweichung Δx und Δy vom idealen Ort. Unten siehst du die Toleranzzone stark vergrössert.',
 draw(){
   const {svg,g}=sheet({title:'Stiftplatte',subtitle:'Vorrichtung',material:'C45E/1.1191',partno:'LW 114 120',ra:'3,2'});
-  const x0=60,yt=50,yb=90;const hx=[x0+20,x0+50,x0+80],hy=yb-20;
-  g.appendChild(E('rect',{x:x0,y:yt,width:100,height:40,class:'thick'}));
-  ctr(g,x0+12,hy,x0+88,hy);hx.forEach(x=>{C(g,x,hy,4);ctr(g,x,hy-7,x,hy+7);});
+  // Massstab 0,85 (13.12.): Platte kleiner gezeichnet, damit die Schrift am Handy grösser wird. Masszahlen unverändert.
+  const k=0.85,x0=60,yt=50,yb=yt+40*k,u=(v)=>x0+v*k;const hx=[u(20),u(50),u(80)],hy=yb-20*k,rb=4*k;
+  g.appendChild(E('rect',{x:x0,y:yt,width:100*k,height:40*k,class:'thick'}));
+  ctr(g,u(12),hy,u(88),hy);hx.forEach(x=>{C(g,x,hy,rb);ctr(g,x,hy-6,x,hy+6);});
   dim(g,x0,yb,hx[0],yb,10,'20',{ted:1});dim(g,hx[0],yb,hx[1],yb,10,'30',{ted:1});dim(g,hx[1],yb,hx[2],yb,10,'30',{ted:1});
   dim(g,x0,hy,x0,yb,-10,'20',{ted:1});
-  dim(g,x0,yb,x0+100,yb,20,'100');
-  dim(g,x0+100,yt,x0+100,yb,9,'40');
-  datum(g,x0+92,yb,'B','down',3);
+  dim(g,x0,yb,u(100),yb,20,'100');
+  dim(g,u(100),yt,u(100),yb,9,'40');
+  datum(g,u(92),yb,'B','down',3);
   datum(g,x0,yt+4,'C','left',5);
-  T(g,124,28.5,'3× ⌀8 H7');
-  tol(g,124,30,'position','⌀0,1',['A','B','C'],[[118,33.5],[hx[1]+0.9,hy-3.9]]);
-  const sx=188;
-  g.appendChild(E('rect',{x:sx,y:yt,width:8,height:40,class:'thick'}));
-  L(g,sx,hy-4,sx+8,hy-4,'hidden');L(g,sx,hy+4,sx+8,hy+4,'hidden');ctr(g,sx-3,hy,sx+11,hy);
-  dim(g,sx,yb,sx+8,yb,10,'8');
-  datum(g,sx+8,yt+8,'A','right',5);
+  T(g,hx[1]+6,28.5,'3× ⌀8 H7');
+  tol(g,hx[1]+6,30,'position','⌀0,1',['A','B','C'],[[hx[1]+0.5,33.5],[hx[1]+rb*0.22,hy-rb*0.97]]);
+  const sx=u(100)+18,sw=8*k;
+  g.appendChild(E('rect',{x:sx,y:yt,width:sw,height:40*k,class:'thick'}));
+  L(g,sx,hy-rb,sx+sw,hy-rb,'hidden');L(g,sx,hy+rb,sx+sw,hy+rb,'hidden');ctr(g,sx-3,hy,sx+sw+3,hy);
+  dim(g,sx,yb,sx+sw,yb,10,'8');
+  datum(g,sx+sw,yt+7,'A','right',3);
   return svg;
 },
 zone(){
-  const s=E('svg',{viewBox:'0 0 200 66'});const g=E('g');s.appendChild(g);
+  // In Blatt-Massen gezeichnet (data-mm), drei Spalten unter der Zeichnung (13.12., Handy).
+  const s=E('svg',{viewBox:'0 0 297 64','data-mm':'1'});const g=E('g');s.appendChild(g);
   const pts=[{n:'Bohrung 1',dx:0.03,dy:0.04},{n:'Bohrung 2',dx:0.04,dy:-0.04},{n:'Bohrung 3',dx:-0.05,dy:0}];
-  const R=20,f=n=>(n>0?'+':'')+n.toFixed(2).replace('.',',').replace('-','−');
+  const R=15,f=n=>(n>0?'+':'')+n.toFixed(2).replace('.',',').replace('-','−');
   pts.forEach((p,i)=>{
-    const cx=34+i*66,cy=36;
-    T(g,cx-28,7,p.n,{'font-size':'3.2','font-family':'Barlow','font-weight':'600'});
-    T(g,cx-28,12,'Δx = '+f(p.dx)+'   Δy = '+f(p.dy),{'font-size':'3','font-family':'Barlow'});
+    const cx=74+i*50,cy=40;
+    T(g,cx-21,5,p.n,{'font-size':'3.5','font-family':'Barlow','font-weight':'600'});
+    T(g,cx-21,10.5,'Δx = '+f(p.dx),{'font-size':'3.4','font-family':'Barlow'});
+    T(g,cx-21,16,'Δy = '+f(p.dy),{'font-size':'3.4','font-family':'Barlow'});
     g.appendChild(E('circle',{cx,cy,r:R,class:'thin','stroke-dasharray':'2 1'}));
-    ctr(g,cx-26,cy,cx+26,cy);ctr(g,cx,cy-22,cx,cy+22);
+    ctr(g,cx-18,cy,cx+18,cy);ctr(g,cx,cy-18,cx,cy+18);
     const px=cx+p.dx/0.05*R,py=cy-p.dy/0.05*R;
     L(g,px,cy,px,py,'thin',{'stroke-dasharray':'1 1'});L(g,cx,py,px,py,'thin',{'stroke-dasharray':'1 1'});
     g.appendChild(E('circle',{cx:px,cy:py,r:1.3,fill:'#0b5fa5'}));
-    T(g,cx-R*0.72-9,cy-R*0.72-1,'⌀0,1',{'font-size':'2.8'});
+    T(g,cx-R*0.72-10,cy-R*0.72-1,'⌀0,1',{'font-size':'3.5'});
   });
   return s;
 },
