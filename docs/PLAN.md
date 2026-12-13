@@ -30,6 +30,7 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | A9 | Machine World Kap. 4.6 bis 4.10: neue Kapitel Kupplungen, Federn, Dämpfungselemente, Dichtungen und Getriebe-Lücken aus 4.6 | `faecher/maschinen/kupplungen`, `federn`, `daempfung`, `dichtungen`, `getriebearten/mw` | erledigt 10.12. |
 | A10 | Machine World Kap. 4.1 bis 4.5: neues Kapitel Riemen und Ketten, Lücken bei Wellen, Lagern, Führungen und Zahnrädern | `faecher/maschinen/riemen-ketten`, `mw-lager`, `zahnrad/mw` | erledigt 10.12. |
 | A11 | Korrekturen aus der Buchklärung 11.12. (K1–K16 in VERBESSERUNGEN): Kegel h_s, Keil h, Sinnbild Methode 3, «A-A», Lücke Masshilfslinie, Linien C/D/K, Übermass-Wörter, Harmonic Drive, Morsekegel-Tabelle, Wälzlager-Stufen u. a. | mehrere: `mathe/pythagoras`, `physik/einfache-maschinen`, `zeichnung/ansichten`, `zeichnung/bemassung`, `zeichnung/grundlagen`, `maschinen/pressverband`, `maschinen/getriebearten`, `maschinen/kegel`, `maschinen/lagerarten` | erledigt 11.12., geprüft (K1–K16; K7 nur Wörter, Vorzeichen-Frage an Elias, siehe VERBESSERUNGEN) |
+| A12 | Probeklausuren im Lehrer-Stil: Zahnräder (MW 4.5) und Getriebe (MW 4.6), Tests bald (Elias 13.12.) | `faecher/maschinen/zahnrad`, `getriebearten` | in Arbeit (13.12. 13:05, Chat «LW A12 Probeklausuren Zahnräder Getriebe») |
 
 ## Spur B: Optik (Handy)
 | Nr. | Punkt | Status |

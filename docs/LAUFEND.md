@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| A12 Probeklausuren Zahnräder + Getriebe | LW A12 Probeklausuren Zahnräder Getriebe | `faecher/maschinen/zahnrad`, `getriebearten` | 13.12. 13:05 | – | Karte «Probeklausur» Zahnräder bauen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
