@@ -37,7 +37,7 @@ const FALSCH: Record<Art, [string, string]> = {
   gummi: ['Auf Zug reisst der Gummi leicht von den Metallplatten ab.', 'So würde der Puffer verdreht. Er ist für Druck gebaut.'],
   ring: ['Auf Zug fallen die Ringe auseinander. Sie sind nur ineinander gesteckt.', 'Quer zur Achse gibt die Ringsäule nicht nach.'],
 };
-const NACHBAR: Record<Art, Art[]> = {
+export const NACHBAR: Record<Art, Art[]> = {
   zug: ['druck', 'dreh', 'spiral'], druck: ['zug', 'dreh', 'ring'], drehstab: ['dreh', 'blatt', 'spiral'], spiral: ['dreh', 'membran', 'drehstab'],
   dreh: ['drehstab', 'zug', 'spiral'], blatt: ['teller', 'drehstab', 'form'], teller: ['membran', 'ring', 'blatt'], form: ['teller', 'spiral', 'membran'],
   membran: ['teller', 'form', 'spiral'], gummi: ['ring', 'druck', 'membran'], ring: ['druck', 'gummi', 'teller'],

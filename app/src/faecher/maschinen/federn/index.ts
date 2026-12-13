@@ -2,6 +2,7 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { KLAUSUR } from './klausur';
 import { federbild, kennArten, kombi, laengen, tellerReihe, vorspannung } from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -49,6 +50,7 @@ export const federn: Kapitel = {
     { id: 'laenge', title: 'Federlängen und Vorspannung', ziel: 'Du rechnest mit Federlängen und erklärst, was Vorspannen bringt.', hilfreich: ['kenn'] },
     { id: 'kombi', title: 'Federn kombinieren', ziel: 'Du rechnest Federn in Reihe und parallel und findest die Ersatzkennlinie.', hilfreich: ['kenn'] },
     { id: 'teller', title: 'Tellerfedern schichten', ziel: 'Du ordnest Tellerpakete den Kennlinien zu und legst ein Paket aus.', hilfreich: ['kombi'] },
+    { id: 'klausur', title: 'Probeklausur Federn (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Grundlagen, Federarten, Verwendung, Werkstoffe, Federkonstante, Kennlinien, Schaltungen, Federlängen und Vorspannung nach Machine World 4.8.' },
   ],
   erkl: {
     lesen: [
@@ -62,5 +64,5 @@ export const federn: Kapitel = {
     test: 'R = F : s. Reihe: gleiche Kraft, Wege addieren, weicher. Parallel: gleicher Weg, Kräfte addieren, härter. Fläche unter der Kennlinie = Arbeit.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };
