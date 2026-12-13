@@ -378,3 +378,22 @@ export function oberflaeche(art: Zusatz) {
   s.append(el('path', { d: `M${xm - 40},${y1} ${top} L${xm + 5},${y2} L${xm - 5},${y2} Z`, fill: NAHT }));
   return s;
 }
+
+/** Schweissstösse nach Machine World S. 93: Stumpfstoss, Überlappstoss, T-Stoss, Mehrfachstoss (Teile im Schnitt, A–D). */
+export type StossArt = 'stumpf' | 'ueberlapp' | 't' | 'mehrfach';
+export const STOSS_NAME: Record<StossArt, string> = { stumpf: 'Stumpfstoss', ueberlapp: 'Überlappstoss', t: 'T-Stoss', mehrfach: 'Mehrfachstoss' };
+export function stoesse(reihe: StossArt[], o: { namen?: boolean } = {}) {
+  const s = blatt(o.namen ? 250 : 220, 'Schweissstösse');
+  const r = (x: number, y: number, w: number, h: number) =>
+    s.append(el('rect', { x, y, width: w, height: h, fill: '#d9dee5', stroke: C.INK, 'stroke-width': K }));
+  reihe.forEach((a, i) => {
+    const cx = 85 + i * 157, cy = 120;
+    txt(s, cx, 40, 'ABCD'[i], { 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 700, fill: C.L });
+    if (a === 'stumpf') { r(cx - 62, cy, 60, 16); r(cx + 2, cy, 60, 16); }
+    else if (a === 'ueberlapp') { r(cx - 62, cy, 80, 16); r(cx - 18, cy + 16, 80, 16); }
+    else if (a === 't') { r(cx - 62, cy + 40, 124, 16); r(cx - 8, cy - 40, 16, 80); }
+    else { r(cx - 62, cy + 40, 124, 16); r(cx - 8, cy - 40, 16, 80); r(cx - 40, cy - 40, 16, 80); r(cx + 24, cy - 40, 16, 80); }
+    if (o.namen) txt(s, cx, 236, STOSS_NAME[a], { 'text-anchor': 'middle', 'font-size': 17, fill: C.GRAU });
+  });
+  return s;
+}

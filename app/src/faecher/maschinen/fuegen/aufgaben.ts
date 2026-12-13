@@ -296,17 +296,18 @@ const naht: Task[] = [
     id: 'fg15', karte: 'naht', stufe: 2, familie: 'rechnen', title: 'V-Naht: Querschnitt und Volumen', src: RB + '257',
     gen: erst({ a: 10, al: 60, s: 2, L: 780 }, () => ({ a: pick([6, 8, 10, 12, 15]), al: pick([50, 60, 70]), s: pick([1, 1.5, 2, 3]), L: pick([500, 650, 780, 900, 1200]) })),
     draw: (p) => B.nahtQuer({ art: 'V', t: p.a, s: p.s, alpha: p.al, lab: { t: `${p.a}`, s: fmt(p.s), alpha: `${p.al}°` } }),
-    text: (p) => `Eine V-Naht hat die Nahtdicke ${l('a = ' + p.a + ' mm')}, den Öffnungswinkel α = ${p.al}° und die Spaltbreite ${l('s = ' + fmt(p.s) + ' mm')}. Nahtlänge ${l('L = ' + p.L + ' mm')}. a) Nahtquerschnitt A? b) Volumen V_S der Naht?`,
+    text: (p) => `Eine V-Naht hat die Nahtdicke ${l('t = ' + p.a + ' mm')} (gleich Blechdicke), den Öffnungswinkel α = ${p.al}° und den Spalt ${l('b = ' + fmt(p.s) + ' mm')}. Nahtlänge ${l('L = ' + p.L + ' mm')}. a) Nahtquerschnitt A? b) Volumen V_S der Naht?`,
     asks: (p) => [{ k: 'a) A', unit: 'mm²', v: R.aV(p.a, p.al, p.s) }, { k: 'b) V_S', unit: 'mm³', v: R.vNaht(R.aV(p.a, p.al, p.s), p.L) }],
     fehler: (p) => [
       { ask: 0, v: p.a * p.a * Math.tan((p.al * Math.PI) / 180) + p.a * p.s, msg: 'Mit tan α statt tan(α/2) gerechnet. Jede Flanke hat nur den halben Öffnungswinkel.' },
-      { ask: 0, v: p.a * p.a * Math.tan((p.al * Math.PI) / 360), msg: 'Der Spalt fehlt: + a · s (Rechteck in der Mitte).' },
+      { ask: 0, v: p.a * p.a * Math.tan((p.al * Math.PI) / 360), msg: 'Der Spalt fehlt: + t · b (Rechteck in der Mitte).' },
     ],
-    tipps: () => ['Teile die Fläche: zwei Dreiecke (Flanken) und ein Rechteck (Spalt).', 'x = a · tan(α/2). Dreiecke zusammen: x · a = a² · tan(α/2). Rechteck: a · s.', 'A = a² · tan(α/2) + a · s, dann V_S = A · L.'],
+    tipps: () => ['Teile die Fläche: zwei Dreiecke (Flanken) und ein Rechteck (Spalt).', 'x = t · tan(α/2). Dreiecke zusammen: x · t = t² · tan(α/2). Rechteck: t · b.', 'A = t² · tan(α/2) + t · b, dann V_S = A · L.'],
     loesung: (p) => {
       const A = R.aV(p.a, p.al, p.s);
       return [
-        eq('A = a² · tan(α/2) + a · s'),
+        eq('A = t² · tan(α/2) + t · b'),
+        'Zeichen nach Tabellenbuch S. 402: Dicke t, Spalt b. Das Rechenbuch S. 257 schreibt Nahtdicke a und Spalt s.',
         eq(`A = (${p.a} mm)² · tan ${fmt(p.al / 2)}° + ${p.a} mm · ${fmt(p.s)} mm = ${mm2(A)}`),
         eq(`V_S = A · L = ${mm2(A)} · ${p.L} mm = ${mm3(R.vNaht(A, p.L))}`),
         'Das Rechenbuch rechnet mit A = 77,7 mm² und erhält 60 606 mm³; ohne Zwischenrundung sind es 60 633 mm³ (S. 257).',
@@ -345,7 +346,7 @@ const naht: Task[] = [
     draw: (p) => B.nahtQuer({ art: 'V', t: p.a, s: vRow(p.a).s, alpha: 60, lab: { t: `${p.a}`, s: fmt(vRow(p.a).s!), alpha: '60°' } }),
     text: (p) => {
       const z = vRow(p.a);
-      return `V-Naht 60°, Nahtdicke ${l('a = ' + p.a + ' mm')}, Nahtlänge ${l('L = ' + fmt(p.L, 2) + ' m')}. Nach Tabelle (RB S. 258) gilt: ${z.lagen.map((g) => `${g.n} ${R.LAGE_NAME[g.art]} mit ${g.d}: z_s = ${fmt(g.zs)} Stück/m`).join('; ')}. Wie viele Elektroden brauchst du pro Lagenart (aufrunden)?`;
+      return `V-Naht 60°, Nahtdicke ${l('t = ' + p.a + ' mm')}, Nahtlänge ${l('L = ' + fmt(p.L, 2) + ' m')}. Nach Tabelle (RB S. 258) gilt: ${z.lagen.map((g) => `${g.n} ${R.LAGE_NAME[g.art]} mit ${g.d}: z_s = ${fmt(g.zs)} Stück/m`).join('; ')}. Wie viele Elektroden brauchst du pro Lagenart (aufrunden)?`;
     },
     asks: (p) => vRow(p.a).lagen.map((g) => ({ k: `Z ${R.LAGE_NAME[g.art]} (${g.d})`, unit: 'Stück', v: R.aufrunden(R.zTab(p.L, g.zs)), exakt: true, d: 0 })),
     fehler: (p) => vRow(p.a).lagen.flatMap((g, i) => {
@@ -360,13 +361,13 @@ const naht: Task[] = [
     id: 'fg18', karte: 'naht', stufe: 1, familie: 'rechnen', title: 'I-Naht: Volumen und Masse', src: RB + '259 Nr. 1',
     gen: erst({ s: 2.5, t: 3, L: 970 }, () => ({ s: pick([1.5, 2, 2.5, 3]), t: pick([2, 3, 4]), L: pick([600, 750, 970, 1200, 1500]) })),
     draw: (p) => B.nahtQuer({ art: 'I', t: p.t, s: p.s, lab: { t: `${p.t}`, s: fmt(p.s) } }),
-    text: (p) => `Eine I-Naht ist ${l(fmt(p.s) + ' mm')} breit und ${l(p.t + ' mm')} hoch (Bild), Nahtlänge ${l('L = ' + p.L + ' mm')}. a) Volumen V_S der Naht? b) Masse des Schweissguts (Stahl, ρ = 7,85 g/cm³)?`,
+    text: (p) => `Eine I-Naht hat den Spalt ${l('b = ' + fmt(p.s) + ' mm')} und die Dicke ${l('t = ' + p.t + ' mm')} (Bild), Nahtlänge ${l('L = ' + p.L + ' mm')}. a) Volumen V_S der Naht? b) Masse des Schweissguts (Stahl, ρ = 7,85 g/cm³)?`,
     asks: (p) => [{ k: 'a) V_S', unit: 'mm³', v: R.vNaht(R.aI(p.s, p.t), p.L) }, { k: 'b) m', unit: 'g', v: R.masse(R.vNaht(R.aI(p.s, p.t), p.L), RHO) }],
     fehler: (p) => [{ ask: 1, v: R.vNaht(R.aI(p.s, p.t), p.L) * RHO, msg: 'mm³ nicht in cm³ umgerechnet: 1 cm³ = 1000 mm³.' }],
-    tipps: () => ['Der Querschnitt ist ein Rechteck.', 'V_S = s · t · L', 'm = V · ρ mit V in cm³ (durch 1000).'],
+    tipps: () => ['Der Querschnitt ist ein Rechteck.', 'V_S = b · t · L', 'm = V · ρ mit V in cm³ (durch 1000).'],
     loesung: (p) => {
       const V = R.vNaht(R.aI(p.s, p.t), p.L);
-      return [eq(`V_S = s · t · L = ${fmt(p.s)} mm · ${p.t} mm · ${p.L} mm = ${mm3(V)}`), eq(`m = V · ρ = ${fmt(V / 1000, 3)} cm³ · 7,85 g/cm³ = ${fmt(R.masse(V, RHO))} g`)];
+      return [eq(`V_S = b · t · L = ${fmt(p.s)} mm · ${p.t} mm · ${p.L} mm = ${mm3(V)}`), eq(`m = V · ρ = ${fmt(V / 1000, 3)} cm³ · 7,85 g/cm³ = ${fmt(R.masse(V, RHO))} g`)];
     },
   }),
 
@@ -420,18 +421,18 @@ const naht: Task[] = [
     id: 'fg21', karte: 'naht', stufe: 3, familie: 'waswaere', knobel: true, title: 'X-Naht statt V-Naht: wie viel Schweissgut gespart?', src: RB + '259 Nr. 8',
     gen: () => ({ t: pick([12, 16, 20, 24, 30]), al: pick([50, 60]), s: 2 }),
     draw: (p) => B.nahtQuer({ art: 'X', t: p.t, s: p.s, alpha: p.al, lab: { t: `${p.t}`, s: '2', alpha: `${p.al}°` } }),
-    text: (p) => `Ein Blech ${l('t = ' + p.t + ' mm')} wird stumpf geschweisst, Spalt ${l('s = 2 mm')}, Öffnungswinkel ${p.al}°. Variante 1: V-Naht über die ganze Dicke. Variante 2: X-Naht (Doppel-V), jede Hälfte ${l(fmt(p.t / 2) + ' mm')} hoch. a) Querschnitt der V-Naht? b) Querschnitt der X-Naht? c) Wie viel Prozent Schweissgut spart die X-Naht?`,
+    text: (p) => `Ein Blech ${l('t = ' + p.t + ' mm')} wird stumpf geschweisst, Spalt ${l('b = 2 mm')}, Öffnungswinkel ${p.al}°. Variante 1: V-Naht über die ganze Dicke. Variante 2: X-Naht (Doppel-V), jede Hälfte ${l(fmt(p.t / 2) + ' mm')} hoch. a) Querschnitt der V-Naht? b) Querschnitt der X-Naht? c) Wie viel Prozent Schweissgut spart die X-Naht?`,
     asks: (p) => {
       const AV = R.aV(p.t, p.al, p.s), AX = R.aX(p.t, p.al, p.s);
       return [{ k: 'a) A_V', unit: 'mm²', v: AV }, { k: 'b) A_X', unit: 'mm²', v: AX }, { k: 'c) Ersparnis', unit: '%', v: (100 * (AV - AX)) / AV }];
     },
     fehler: (p) => [{ ask: 1, v: R.aV(p.t / 2, p.al, p.s), msg: 'Nur eine Hälfte gerechnet. Die X-Naht hat oben und unten je ein V mit Höhe t/2.' }],
-    tipps: () => ['V-Naht: A = t² · tan(α/2) + t · s.', 'X-Naht: zwei Dreieckspaare mit Höhe t/2, also 2 · (t/2)² · tan(α/2), dazu einmal t · s.', 'Ersparnis = (A_V − A_X) : A_V · 100 %.'],
+    tipps: () => ['V-Naht: A = t² · tan(α/2) + t · b.', 'X-Naht: zwei Dreieckspaare mit Höhe t/2, also 2 · (t/2)² · tan(α/2), dazu einmal t · b.', 'Ersparnis = (A_V − A_X) : A_V · 100 %.'],
     loesung: (p) => {
       const AV = R.aV(p.t, p.al, p.s), AX = R.aX(p.t, p.al, p.s), tg = fmt(Math.tan((p.al * Math.PI) / 360), 4);
       return [
-        eq('A_X = 2 · (t/2)² · tan(α/2) + t · s'),
-        eq(`A_V = t² · tan(α/2) + t · s = ${p.t}² · ${tg} + ${p.t} · 2 = ${mm2(AV)}`),
+        eq('A_X = 2 · (t/2)² · tan(α/2) + t · b'),
+        eq(`A_V = t² · tan(α/2) + t · b = ${p.t}² · ${tg} + ${p.t} · 2 = ${mm2(AV)}`),
         eq(`A_X = 2 · ${fmt(p.t / 2)}² · ${tg} + ${p.t} · 2 = ${mm2(AX)}`),
         eq(`Ersparnis = (${fmt(AV)} − ${fmt(AX)}) : ${fmt(AV)} · 100 % = ${fmt((100 * (AV - AX)) / AV)} %`),
         'Die Flankenfläche halbiert sich fast. Dafür muss man von beiden Seiten schweissen. Weniger Schweissgut heisst auch weniger Verzug.',
@@ -447,12 +448,12 @@ const naht: Task[] = [
       const A = R.aV(p.a, p.al, p.s), Af = p.fz === 2 ? p.a * p.a * Math.tan(Math.PI / 3) + p.a * p.s : A;
       const V = R.vNaht(Af, p.L), VE = R.vE(4, 450), z = V / VE;
       const zeilen = [
-        `Zeile 1: A = a² · tan(α/2) + a · s`,
+        `Zeile 1: A = t² · tan(α/2) + t · b`,
         p.fz === 2 ? `Zeile 2: A = ${p.a}² · tan 60° + ${p.a} · 2 = ${fmt(Af)} mm²` : `Zeile 2: A = ${p.a}² · tan 30° + ${p.a} · 2 = ${fmt(A)} mm²`,
         p.fz === 3 ? `Zeile 3: V_E = π · 4² : 4 · 450 = ${fmt(R.vE(4, 480))} mm³` : `Zeile 3: V_E = π · 4² : 4 · 420 = ${fmt(VE)} mm³`,
         p.fz === 4 ? `Zeile 4: Z = ${fmt(V)} : ${fmt(VE)} = ${fmt(z, 2)} → ${Math.floor(z)} Elektroden` : `Zeile 4: Z = ${fmt(V)} : ${p.fz === 3 ? fmt(R.vE(4, 480)) : fmt(VE)} = ${fmt(p.fz === 3 ? V / R.vE(4, 480) : z, 2)} → ${R.aufrunden(p.fz === 3 ? V / R.vE(4, 480) : z)} Elektroden`,
       ];
-      return `Lena rechnet den Elektrodenbedarf für eine V-Naht a = ${p.a} mm, α = 60°, s = 2 mm, L = ${p.L} mm (V_S = A · L = ${fmt(V)} mm³), Elektroden 4 × 450 mm:<br>${zeilen.join('<br>')}<br>In welcher Zeile steckt der Fehler?`;
+      return `Lena rechnet den Elektrodenbedarf für eine V-Naht t = ${p.a} mm, α = 60°, b = 2 mm, L = ${p.L} mm (V_S = A · L = ${fmt(V)} mm³), Elektroden 4 × 450 mm:<br>${zeilen.join('<br>')}<br>In welcher Zeile steckt der Fehler?`;
     },
     asks: (p) => {
       const opts = ['Zeile 1', 'Zeile 2', 'Zeile 3', 'Zeile 4'];

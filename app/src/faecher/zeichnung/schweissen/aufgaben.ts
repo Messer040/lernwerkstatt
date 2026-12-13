@@ -4,7 +4,7 @@ import { task, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 import { FUEGE, fuegeBild, fuegeTafel, type Fuege } from './fuegen';
-import { BEGRIFFE, SYM, gabelBild, grundbegriffe, hvNaht, kehlnaht, oberflaeche, symbolGross, symbolTafel, tstoss, unterbrochen, type Sym } from './bilder';
+import { BEGRIFFE, STOSS_NAME, SYM, gabelBild, grundbegriffe, hvNaht, kehlnaht, oberflaeche, stoesse, symbolGross, symbolTafel, tstoss, unterbrochen, type StossArt, type Sym } from './bilder';
 
 const o5 = (n = 8) => [...Array(n)].map(() => mische(5));
 const W2 = Math.SQRT2;
@@ -403,4 +403,46 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Vergleiche das Symbol mit der Form im Bild «Bedeutung».', 'Zwei Striche = Klebeverbindung (waagrecht: Fläche, schräg: Schrägnaht).', 'Gehakte Bogen = Falz. Offenes Trapez = Druckfügen.'],
     loesung: (p) => [`<b>${FUEGE[p.art as Fuege].name}</b>, Verbindungsart <b>${FUEGE[p.art as Fuege].art}</b>.`, p.art === 'flaeche' ? 'Angabe 5×20: Masse aus dem Bild «Bedeutung» (5 und 20).' : p.art === 'falz' ? 'Angabe 6×7: Höhe 6, Falzbreite 7.' : p.art === 'druck' ? 'Angabe 5×4: Ø5 des Stempelabdrucks, Höhe 4.' : 'Die Schrägnaht hat im Buch nur das Symbol, ohne Masse.'],
   }),
+
+  // ---------------- Machine World 3.5 (P59): Nahtarten und Schweissstösse ----------------
+  task({
+    id: 'sw22', karte: 'symbole', stufe: 2, familie: 'umgekehrt', title: 'Nahtart nach Machine World: welches Sinnbild?', src: 'nach Machine World S. 93, 106 (Aufgabe 3.5.10), Buch S. 127–129',
+    gen: () => ({ i: pick([0, 1, 2, 3, 4, 5, 6]), r: mische(4) }),
+    draw: (p) => symbolTafel(p.r.map((j) => MW_NAHT[p.i].tafel[j])),
+    text: (p) => `Machine World nennt diese Naht <b>${MW_NAHT[p.i].mw}</b>. Welches Sinnbild zeichnest du?`,
+    asks: (p) => {
+      const n = MW_NAHT[p.i];
+      return [{ kind: 'choice' as const, k: 'Sinnbild', opts: ['A', 'B', 'C', 'D'], a: p.r.indexOf(0), why: p.r.map((j, i) => (j === 0 ? undefined : `${'ABCD'[i]} ist die ${tafelName(n.tafel[j])}.`)) }];
+    },
+    tipps: () => ['Zeichne zuerst den Nahtquerschnitt: Wie sind die Kanten vorbereitet?', 'Das Sinnbild zeigt die Form der Fuge. Symbol oben und unten = beidseitige Naht.'],
+    loesung: (p) => [`Richtig ist ${'ABCD'[p.r.indexOf(0)]}: ${tafelName(MW_NAHT[p.i].tafel[0])}.`, MW_NAHT[p.i].hinweis],
+  }),
+
+  task({
+    id: 'sw23', karte: 'begriffe', stufe: 1, familie: 'bild', title: 'Schweissstösse erkennen', src: 'nach Machine World S. 93',
+    gen: () => {
+      const r = mische(4).map((i) => STOSS_ARTEN[i]);
+      return { r, f: pick(STOSS_ARTEN) };
+    },
+    draw: (p) => stoesse(p.r),
+    loesungsbild: (p) => stoesse(p.r, { namen: true }),
+    text: (p) => `Werden Teile durch Schweissen verbunden, entsteht ein Schweissstoss. Welches Bild zeigt den <b>${STOSS_NAME[p.f]}</b>?`,
+    asks: (p) => [{ kind: 'choice' as const, k: STOSS_NAME[p.f], opts: ['A', 'B', 'C', 'D'], a: p.r.indexOf(p.f), why: p.r.map((x, i) => (x === p.f ? undefined : `${'ABCD'[i]} ist der ${STOSS_NAME[x]}.`)) }],
+    tipps: () => ['Stoss = Lage der Teile zueinander (Buch S. 127).', 'Stumpf: Kante an Kante in einer Ebene. Überlapp: übereinander. T: senkrecht auf die Fläche. Mehrfach: mehr als zwei Teile.'],
+    loesung: (p) => [`${STOSS_NAME[p.f]}: Bild ${'ABCD'[p.r.indexOf(p.f)]}.`, 'Stumpfstoss: Teile in einer Ebene, Kante an Kante. Überlappstoss: Teile liegen übereinander. T-Stoss: ein Teil steht senkrecht auf dem anderen. Mehrfachstoss: drei oder mehr Teile treffen zusammen.'],
+  }),
 ];
+
+/** Nahtarten mit Namen nach Machine World S. 93; Sinnbild nach Tabellenbuch S. 127–129. tafel[0] ist richtig. */
+type Taf = { sym: Sym; beide?: boolean };
+const MW_NAHT: { mw: string; tafel: Taf[]; hinweis: string }[] = [
+  { mw: 'V-Naht', tafel: [{ sym: 'V' }, { sym: 'Y' }, { sym: 'U' }, { sym: 'V', beide: true }], hinweis: 'Beide Kanten angeschrägt, ohne Steg. Mehrere Lagen: gleiches Sinnbild.' },
+  { mw: 'X-Naht', tafel: [{ sym: 'V', beide: true }, { sym: 'V' }, { sym: 'U', beide: true }, { sym: 'HV', beide: true }], hinweis: 'Machine World sagt X-Naht. Das Tabellenbuch nennt sie Doppel-V-Naht (DV-Naht): Symbol V oben und unten, ohne Strichlinie.' },
+  { mw: 'U-Naht', tafel: [{ sym: 'U' }, { sym: 'Y' }, { sym: 'V' }, { sym: 'U', beide: true }], hinweis: 'Runder Kelch mit Steg. Beidseitig: Doppel-U-Naht (DU-Naht).' },
+  { mw: 'I-Naht', tafel: [{ sym: 'I' }, { sym: 'V' }, { sym: 'Y' }, { sym: 'stirn' }], hinweis: 'Gerade Kanten, keine Nahtvorbereitung (dünne Bleche).' },
+  { mw: 'Bördelnaht', tafel: [{ sym: 'boerdel' }, { sym: 'auftrag' }, { sym: 'U' }, { sym: 'stirn' }], hinweis: 'Die Blechränder sind hochgebogen und werden oben zusammengeschmolzen.' },
+  { mw: 'Kehlnaht', tafel: [{ sym: 'kehl' }, { sym: 'HV' }, { sym: 'V' }, { sym: 'halbsteil' }], hinweis: 'Eck- und T-Stösse: Dreieck. Nahtdicke a vor das Symbol, z. B. a5.' },
+  { mw: 'Y-Naht', tafel: [{ sym: 'Y' }, { sym: 'V' }, { sym: 'HY' }, { sym: 'U' }], hinweis: 'V mit Steg: Die Kanten sind nur teilweise angeschrägt.' },
+];
+const tafelName = (t: Taf) => (t.beide ? ({ V: 'Doppel-V-Naht (DV-Naht)', U: 'Doppel-U-Naht (DU-Naht)', HV: 'Doppel-HV-Naht (DHV-Naht)' } as Record<string, string>)[t.sym] ?? SYM[t.sym] : SYM[t.sym]);
+const STOSS_ARTEN: StossArt[] = ['stumpf', 'ueberlapp', 't', 'mehrfach'];

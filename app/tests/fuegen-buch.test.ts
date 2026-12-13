@@ -138,3 +138,23 @@ describe('Aufgaben mit Buchwerten beim ersten Aufruf', () => {
     expect(a32[0].v).toBeCloseTo(33.33, 2);
   });
 });
+
+describe('Fügen nach Machine World 3.3–3.5 (P59)', async () => {
+  const { MW_AUFGABEN } = await import('../src/faecher/maschinen/fuegen/mw');
+  const num = (id: string) => {
+    const t = MW_AUFGABEN.find((a) => a.id === id)!;
+    return (t.asks(t.gen()) as { kind?: string; v: number }[]).filter((a) => !a.kind || a.kind === 'num').map((a) => a.v);
+  };
+  it('MW 3.3.8 (eigene Masse 500 × 400 × 8, ρ 2,7): m 4,32 kg, F_G 42,38 N, A 169,5 mm²', () => {
+    const [m, F, A] = num('fg44');
+    expect(m).toBeCloseTo(4.32, 6);
+    expect(F).toBeCloseTo(42.379, 2);
+    expect(A).toBeCloseTo(169.52, 1);
+  });
+  it('MW 3.4.4: B-Cu60Zn(Si)(Mn)-870/890 → 60 % Cu, Solidus 870 °C, Liquidus 890 °C, Bereich 20 K', () => {
+    expect(num('fg48')).toEqual([60, 870, 890, 20]);
+  });
+  it('TB S. 402: V-Naht mit t und b rechnet wie RB S. 257 (t = 10, α = 60°, b = 2 → 77,7 mm²)', () => {
+    expect(R.aV(10, 60, 2)).toBeCloseTo(77.735, 2);
+  });
+});

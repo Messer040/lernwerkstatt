@@ -8,12 +8,13 @@ const rad = (g: number) => (g * Math.PI) / 180;
 // ---------------- Nahtquerschnitt (RB S. 257) ----------------
 /** Kehlnaht (gleichschenklig, Öffnungswinkel α, meist 90°): A = a² · tan(α/2). Bei 90°: A = a². */
 export const aKehl = (a: number, alpha = 90) => a * a * Math.tan(rad(alpha / 2));
-/** V-Naht mit Nahtdicke a (≈ Blechdicke), Öffnungswinkel α und Spalt s: A = a² · tan(α/2) + a · s. */
-export const aV = (a: number, alpha: number, s: number) => a * a * Math.tan(rad(alpha / 2)) + a * s;
-/** I-Naht: Rechteck aus Spalt s und Dicke t. */
-export const aI = (s: number, t: number) => s * t;
+/** V-Naht mit Nahtdicke t (≈ Blechdicke), Öffnungswinkel α und Spalt b (Zeichen nach TB S. 402): A = t² · tan(α/2) + t · b.
+ *  Das Rechenbuch S. 257 schreibt a und s. */
+export const aV = (t: number, alpha: number, b: number) => t * t * Math.tan(rad(alpha / 2)) + t * b;
+/** I-Naht: Rechteck aus Spalt b und Dicke t (TB S. 402). */
+export const aI = (b: number, t: number) => b * t;
 /** X-Naht (Doppel-V-Naht), symmetrisch: zwei V-Hälften mit Höhe t/2, dazu der Spalt über die ganze Dicke. */
-export const aX = (t: number, alpha: number, s: number) => 2 * (t / 2) ** 2 * Math.tan(rad(alpha / 2)) + t * s;
+export const aX = (t: number, alpha: number, b: number) => 2 * (t / 2) ** 2 * Math.tan(rad(alpha / 2)) + t * b;
 /** Volumen der Schweissnaht in mm³ (A in mm², L in mm, n Nähte). */
 export const vNaht = (A: number, L: number, n = 1) => A * L * n;
 /** Masse in g aus Volumen in mm³ und Dichte in g/cm³ (Stahl 7,85). */

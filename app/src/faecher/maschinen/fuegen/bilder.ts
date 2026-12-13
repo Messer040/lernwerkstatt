@@ -90,7 +90,7 @@ export function nahtQuer(o: { art: NahtArt; t?: number; s?: number; alpha?: numb
     schnitt(sv, [[100, y0], [x0 - sl / 2, y0], [x0 - sl / 2, yb], [100, yb]]);
     schnitt(sv, [[x0 + sl / 2, y0], [500, y0], [500, yb], [x0 + sl / 2, yb]]);
     naht(sv, [[x0 - sl / 2, y0], [x0 + sl / 2, y0], [x0 + sl / 2, yb], [x0 - sl / 2, yb]]);
-    massH(sv, x0 - sl / 2, x0 + sl / 2, y0 - 30, lab.s ?? 's', y0, y0, { aussen: sl < 40 });
+    massH(sv, x0 - sl / 2, x0 + sl / 2, y0 - 30, lab.s ?? 'b', y0, y0, { aussen: sl < 40 });
     massV(sv, y0, yb, 540, lab.t ?? 't', 500);
   } else {
     const t = o.t ?? 10, s = o.s ?? 2, al = o.alpha ?? 60;
@@ -110,14 +110,14 @@ export function nahtQuer(o: { art: NahtArt; t?: number; s?: number; alpha?: numb
       ? [[x0 - top, y0], [x0 + top, y0], [x0 + sp, ym], [x0 + top, yb], [x0 - top, yb], [x0 - sp, ym]]
       : [[x0 - top, y0], [x0 + top, y0], [x0 + sp, yb], [x0 - sp, yb]];
     naht(sv, nahtP);
-    // Spalt s
-    if (!X) massH(sv, x0 - sp, x0 + sp, yb + 32, lab.s ?? 's', yb, yb, { aussen: 2 * sp < 40 });
+    // Spalt b (Tabellenbuch S. 402)
+    if (!X) massH(sv, x0 - sp, x0 + sp, yb + 32, lab.s ?? 'b', yb, yb, { aussen: 2 * sp < 40 });
     else {
       line(sv, x0 - sp, ym, x0 - sp, yb + 40); line(sv, x0 + sp, ym, x0 + sp, yb + 40);
-      massH(sv, x0 - sp, x0 + sp, yb + 32, lab.s ?? 's', yb + 32, yb + 32, { aussen: 2 * sp < 40 });
+      massH(sv, x0 - sp, x0 + sp, yb + 32, lab.s ?? 'b', yb + 32, yb + 32, { aussen: 2 * sp < 40 });
     }
     // Dicke
-    massV(sv, y0, yb, x0 + L + 34, lab.t ?? 'a', x0 + L);
+    massV(sv, y0, yb, x0 + L + 34, lab.t ?? 't', x0 + L);
     // Öffnungswinkel: Flanken bis zum Bogen verlängern
     const cyA = (X ? ym : yb) + sp / Math.tan(rad(al / 2));
     const r = cyA - y0 + 30;
@@ -471,3 +471,62 @@ export function kapillar(o: { namen?: boolean } = {}) {
   return s;
 }
 
+
+// ---------------- Machine World 3.3–3.5 (P59) ----------------
+
+/** Glasscheibe mit zwei aufgeklebten Griffen (MW Aufgabe 3.3.8, eigene Masse). Ansicht von vorn und Seitenansicht im Schnitt. */
+export function glasScheibe(o: { a: string; b: string; s: string; F?: string; kleber?: string }) {
+  const s = blatt(330, 'Glasscheibe mit Griffen');
+  const x0 = 60, y0 = 70, w = 330, h = 210;
+  s.append(el('rect', { x: x0, y: y0, width: w, height: h, fill: '#dcefff', stroke: C.INK, 'stroke-width': 2 }));
+  // Griffe (Ansicht)
+  for (const gx of [x0 + 70, x0 + w - 130]) {
+    s.append(el('rect', { x: gx, y: y0 + 18, width: 60, height: 22, rx: 8, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
+    s.append(el('rect', { x: gx + 6, y: y0 + 40, width: 48, height: 8, fill: KLEBER, stroke: C.INK, 'stroke-width': 1 }));
+  }
+  massH(s, x0, x0 + w, y0 + h + 34, o.a, y0 + h, y0 + h);
+  massV(s, y0, y0 + h, x0 - 26, o.b, x0);
+  // Seitenansicht: Scheibe dick s, Griff oben, Kraft am Griff
+  const xs = 500, sd = 16;
+  s.append(el('rect', { x: xs, y: y0, width: sd, height: h, fill: '#dcefff', stroke: C.INK, 'stroke-width': 2 }));
+  s.append(el('rect', { x: xs - 8, y: y0 + 30, width: 8, height: 48, fill: KLEBER, stroke: C.INK, 'stroke-width': 1 }));
+  s.append(el('path', { d: `M${xs - 8},${y0 + 30} h-34 a10,10 0 0 1 0,48 h34`, fill: 'none', stroke: C.INK, 'stroke-width': 6 }));
+  massH(s, xs, xs + sd, y0 + h + 34, o.s, y0 + h, y0 + h, { aussen: true });
+  if (o.F) {
+    line(s, xs - 52, y0 + 54, xs - 52, y0 - 30, { stroke: C.F, 'stroke-width': 3.2, 'marker-end': ref(s, 'F') });
+    txt(s, xs - 64, y0 - 14, o.F, { fill: C.F, 'font-weight': 600, 'font-size': 18, 'text-anchor': 'end' });
+  }
+  if (o.kleber) txt(s, x0 + w / 2, y0 + 80, o.kleber, { 'font-size': 17, fill: C.GRAU, 'text-anchor': 'middle' });
+  return gross(s, 17);
+}
+
+/** Winkelverzug einer V-Naht (MW Aufgabe 3.5.9): links Naht noch glühend, rechts nach dem Abkühlen (A–C Varianten). */
+export function verzug(o: { reihe?: ('innen' | 'aussen' | 'gerade')[]; namen?: boolean } = {}) {
+  const r = o.reihe;
+  const s = blatt(r ? 300 : 220, 'Verzug beim Schweissen');
+  const platte = (cx: number, cy: number, w: number, kipp: number, glut: boolean) => {
+    // zwei Bleche, um die Nahtwurzel (cx, cy + d) gedreht; kipp > 0: Enden nach oben (die Naht schrumpft oben)
+    const d = 16;
+    for (const sg of [-1, 1]) {
+      const g = el('g', { transform: `rotate(${(sg * -kipp).toFixed(1)} ${cx} ${cy + d})` });
+      g.append(el('rect', { x: sg < 0 ? cx - w : cx + 8, y: cy, width: w - 8, height: d, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': 2 }));
+      s.append(g);
+    }
+    poly(s, [[cx - 12, cy], [cx + 12, cy], [cx + 3, cy + d], [cx - 3, cy + d]], { fill: glut ? '#ff8a3d' : NAHT, stroke: NAHTRAND, 'stroke-width': 1.6 });
+  };
+  if (!r) {
+    platte(170, 110, 130, 0, true);
+    txt(s, 170, 170, 'Naht noch glühend', { 'font-size': 18, fill: C.V, 'text-anchor': 'middle' });
+    platte(470, 110, 130, 0, false);
+    txt(s, 470, 170, 'nach dem Abkühlen: ?', { 'font-size': 18, 'text-anchor': 'middle' });
+    return s;
+  }
+  const kw = { innen: 8, aussen: -8, gerade: 0 } as const;
+  r.forEach((v, i) => {
+    const cx = 110 + i * 210;
+    txt(s, cx, 40, 'ABC'[i], { 'font-size': 22, 'font-weight': 700, 'text-anchor': 'middle' });
+    platte(cx, 150, 90, kw[v], false);
+    if (o.namen) txt(s, cx, 270, v === 'innen' ? 'Enden zur Naht hin' : v === 'aussen' ? 'Enden von Naht weg' : 'bleibt gerade', { 'font-size': 17, 'text-anchor': 'middle', fill: C.GRAU });
+  });
+  return s;
+}
