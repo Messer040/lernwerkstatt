@@ -9,11 +9,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| Gestaltungstechnik (Teilprüfung) | LW 4 Agenten Gestaltung P59 A5 Optik | `zeichnung/gestaltungstechnik` (neu) | 13.12. 12:25 | – | Quellen suchen (MW, FK, TopDesign), Kapitel anlegen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| Gestaltungstechnik (Teilprüfung) | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 13:00 | Neues Kapitel `zeichnung/gestaltungstechnik`: 48 Aufgaben gt1–gt48 in 8 Karten (Grundregeln, guss-, umform-, dreh/fräs/bohrgerecht, Kerbwirkung/Kraftfluss, Lager/RWDR/Klemmlänge, schweiss/kleb/lötgerecht, montage/prüfgerecht), 38 Motive gut ↔ schlecht untereinander, σ_GW nach TB S. 49/50, Formschräge TB S. 175, L_k ≥ 5d NA S. 248; 13 Karten, 9 Nachschlagen, Buchtest, bildcheck ohne Funde |
 | P59 MW Niet-, Press-, Klebe-, Löt-, Schweissverbindungen | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 12:53 | 26 neue Aufgaben (pv33–pv45 Niete/Pressverband nach MW 3.1–3.2 und NA Blindniete, fg42–fg52 Kleben/Löten/Schweissen MW 3.3–3.5, sw22–sw23), A5(4) Naht t/b nach TB, Widersprüche in Lösungen, Buchtests, bildcheck ohne Funde; 4 offene Punkte in VERBESSERUNGEN |
 | A5 «TB rechnet, NA geht vor» angleichen | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 12:52 | Schrauben F_V/M_A nach TB S. 232 (alle μ), Flächenpressung p_vorh/p_max/S_P mit p_G TB S. 233, RB-Tabelle nur in Buchaufgaben (Buchwert); Werkstoffprüfung R und e (FK σ_z/ε daneben); Karteikarte Keil β; SINT-D10, Rändel ISO 13444/Zentrier ISO 6411 als Hauptform; Teil (4) Fügen bei P59 |
 | Optik: Form und Lage fz5/fz7/fz13/fz14, Geotol-Prüfbilder, Seilwinde u24 | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 12:45 | Schrift bei 390 px: fz5/7/13/14 6,3–6,6 → 9,3–9,4 px (Teil kleiner gezeichnet, Zonen darunter), Geotol-Prüfbilder 6,9–8,0 → 9,3–10,7 px, u24 «i» neben dem Seil; bildcheck 1–16 ohne Funde; offen: fz2/3/8/9/10 |
@@ -23,4 +23,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Konstruktionsmethodik (TopDesign Kap. 13) | LW Konstruktionsmethodik | 12.12. 17:56 | Neues Kapitel `zeichnung/konstruktionsmethodik`: 44 Aufgaben km1–km44 (4 Phasen, IPERKA, Pflichtenheft M/W, Zeit-/Kostenplan, Brainstorming, 635, Kärtchen, morph. Kasten, Kataloge, Gestaltvariation, Black-Box, Gewichtung, Wertigkeit, S-Diagramm, Doku), 14 Karten, 12 Nachschlagen, Buchtest, bildcheck ohne Funde; offen: Gestaltungstechnik |
 | A1 Normbezeichnungen NA-Schreibweise | LW A1 Normbezeichnungen | 12.12. 17:42 | Normbezeichnungen in 7 Kapiteln auf NA/TopDesign-Form («ISO 4017-M12×80-8.8»), neue Aufgabe nb27 Lang- und Kurzform, Tests grün |
 | A2 Prismenführung wie Schule | LW A2 Prismenführung | 12.12. 17:41 | f15 jetzt wie QN Nr. 5: A = a · l − b · l, p = F : A (Startwerte 8,4 kN, 1,5 m, 60/8 mm → 0,108 N/mm²), neues Bild vorne/oben, Normalkraft nur als Zusatz-Hinweis, bildcheck ohne Funde |
-| Fragen-Runde vorbereiten | LW Fragen-Runde vorbereiten | 12.12. 16:59 | 55 «Elias fragen»-Punkte gesichtet: 47 mit TB/NA/TopDesign/Klausuren geklärt, 5 später, 3 Fragen gestellt und beantwortet (zg13: Massstab im Schriftfeld); neue Aufgaben A1–A7 in VERBESSERUNGEN |

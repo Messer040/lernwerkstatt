@@ -192,3 +192,9 @@
 - `maschinen/fuegen`: 11 Aufgaben fg42–fg52 in `mw.ts` (Kleben, Löten, Schweissen nach MW). Neue Bilder `glasScheibe`, `verzug`. V-/I-/X-Naht jetzt mit t und b (TB S. 402).
 - `zeichnung/schweissen`: sw22 (MW-Nahtnamen → Sinnbild, X-Naht = DV-Naht), sw23 (Schweissstösse, Bild `stoesse`).
 - Buchtests: `pressverband-buch.test.ts` (MW 3.2.1, 3.2.4, 3.2.8, NA Tab. 276/2, TB S. 44), `fuegen-buch.test.ts` (MW 3.3.8, 3.4.4, V-Naht t/b).
+
+## Gestaltungstechnik (13.12.2026, Chat «LW 4 Agenten Gestaltung P59 A5 Optik»)
+- Neues Kapitel `zeichnung/gestaltungstechnik` (neu/#/zeichnung/gestaltungstechnik): 48 Aufgaben gt1–gt48 in 8 Lernkarten (Grundregeln, gussgerecht, umformgerecht, dreh-/fräs-/bohrgerecht, Kerbwirkung und Kraftfluss, Maschinenelemente einbauen, schweiss-/klebe-/lötgerecht, montage- und prüfgerecht), 7 Formeln, 13 Karteikarten, 9 Nachschlagen. Prüfungsblock «Gestaltungstechnik» der Teilprüfung 21./22.06.2027.
+- Bilder: 38 Motive mit ungünstiger und besserer Variante (`bilder.ts`, `MOTIVE`), A oben, B unten (Handy). Lösungsbild: ✗/✓, orange Schwachstelle, grün gute Lösung. Aufgabenarten «besser + warum» (4 Antworten: Variante × Grund), «Regel verletzt», «Folge», «Massnahme».
+- Quellen: FK S. 103 (Gussfehler), 113 (Biegen), 119 (Faserverlauf), 249 (Schweissstelle), 465 (Wellen), 508 (Montage), 538 (Korrosionsschutz), 544 (Kerbwirkung); TB S. 49/50 (β_k, σ_GW), 175 (Formschräge), 277 (r_as), 280 (RWDR); NA S. 224, 226, 238/239, 248, 468; MW S. 77, 85; TopDesign S. 73. Kein Buch hat ein eigenes Kapitel Gestaltungstechnik; allgemeine Regeln als «Gestaltungsregel (eigenes Beispiel)» gekennzeichnet.
+- Buchtest `tests/gestaltungstechnik-buch.test.ts`: TB S. 50 235 · 0,88 · 0,88 : 1,8 = 101,1 N/mm², σ_zul = 67,4 N/mm²; β_k Sicherungsring 2,2 … 3,5; Formschräge H 100 mm Maschine 2,5 mm → 1,43°; L_k ≥ 5d.
