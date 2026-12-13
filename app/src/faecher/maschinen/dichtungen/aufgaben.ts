@@ -21,8 +21,8 @@ const KURZ: Record<string, [string, string]> = {
 };
 
 // ---------- Aufgabe 4.10.2 ----------
-interface Teil { name: string; werk: string; werkF: X[]; wirk: string; wirkF: X[] }
-const STAT: Record<Statisch, Teil> = {
+export interface Teil { name: string; werk: string; werkF: X[]; wirk: string; wirkF: X[] }
+export const STAT: Record<Statisch, Teil> = {
   flach: {
     name: 'Flachdichtung', werk: 'Faserstoff, Grafit, PTFE, Kupfer', werkF: [['Gusseisen, Hartmetall, Glas', 'Viel zu hart. Die Dichtung muss sich den Unebenheiten anpassen.'], ['Filz, Schaumstoff, Baumwolle', 'Zu offen. Diese Stoffe saugen sich voll und lassen das Medium durch.']],
     wirk: 'passt sich auf der ganzen Breite an', wirkF: [['schneidet sich in das Rohr ein', 'Das macht der Schneidring.'], ['füllt als Paste die kleinsten Ritzen', 'Das macht ein Dichtungsmittel. Hier ist ein festes Teil eingelegt.']],
@@ -44,11 +44,11 @@ const STAT: Record<Statisch, Teil> = {
     wirk: 'schneidet sich in das Rohr ein', wirkF: [['gleitet mit wenig Reibung am Rohr', 'Das Rohr ruht. Der Ring sitzt fest und hält das Rohr.'], ['quillt auf und füllt den Spalt', 'Quellen ist bei Dichtungen ein Schaden, keine Wirkung.']],
   },
 };
-const STATISCH = Object.keys(STAT) as Statisch[];
+export const STATISCH = Object.keys(STAT) as Statisch[];
 
 // ---------- Aufgabe 4.10.3 ----------
-type Dyn = 'stopf' | 'manschette' | 'ptfe' | 'oring';
-const DYN: Record<Dyn, Teil & { bild: () => SVGSVGElement }> = {
+export type Dyn = 'stopf' | 'manschette' | 'ptfe' | 'oring';
+export const DYN: Record<Dyn, Teil & { bild: () => SVGSVGElement }> = {
   stopf: {
     bild: () => B.stopfbuchse(), name: 'Stopfbuchse', werk: 'Geflecht aus Grafit, PTFE oder Hanf', werkF: [['Ring aus NBR mit Feder aus Stahl', 'NBR hält heissen Dampf nicht aus. Zudem zeigt das Bild mehrere Packungsringe.'], ['Paste aus Silikon oder Klebstoff', 'Eine Paste hält an einer bewegten Stange nicht.']],
     wirk: 'auch für heissen Dampf geeignet', wirkF: [['arbeitet ganz ohne Reibung', 'Die Packung liegt an der Stange an. Das gibt Reibung.'], ['muss nie nachgestellt werden', 'Packungen setzen sich. Man zieht sie von Zeit zu Zeit nach.']],
@@ -66,7 +66,7 @@ const DYN: Record<Dyn, Teil & { bild: () => SVGSVGElement }> = {
     wirk: 'nur für langsame Bewegungen', wirkF: [['vor allem für hohe Drehzahlen', 'Der O-Ring reibt stark und würde heiss. Für drehende Wellen nimmt man den Radial-Wellendichtring.'], ['dichtet, ohne etwas zu berühren', 'Er ist eine Berührungsdichtung und in der Nut zusammengedrückt.']],
   },
 };
-const DYNS = Object.keys(DYN) as Dyn[];
+export const DYNS = Object.keys(DYN) as Dyn[];
 
 // ---------- Aufgabe 4.10.4 ----------
 type Bew = 'hub' | 'dreh' | 'keine';
@@ -85,13 +85,13 @@ const BEWEGT: { b: Bew; bild: (pf: boolean) => SVGSVGElement; grund: string }[] 
 ];
 
 // ---------- berührungslose Dichtungen ----------
-const LOS: Record<Los, { name: string; merk: string; eins: string; grund: string }> = {
+export const LOS: Record<Los, { name: string; merk: string; eins: string; grund: string }> = {
   spalt: { name: 'einfache Spaltdichtung', merk: 'ein glatter, enger Spalt, gefüllt mit Fett', eins: 'Ventilator bei wenig Schmutz', grund: 'Sie hält nur wenig Schmutz ab.' },
   rille: { name: 'Rillendichtung', merk: 'umlaufende Rillen halten das Fett im Spalt', eins: 'Spindel einer Werkzeugmaschine', grund: 'Die Rillen halten das Fett besser als ein glatter Spalt.' },
   lamellen: { name: 'Dichtungslamellen', merk: 'dünne Blechringe, abwechselnd aussen und innen befestigt', eins: 'Laufrad oder Seilrolle am Kran', grund: 'Man setzt fertige Lamellen direkt neben das Wälzlager.' },
   labyrinth: { name: 'Labyrinthdichtung', merk: 'Stege greifen ineinander, der Weg wird lang und verwinkelt', eins: 'Zementanlage oder Turbine', grund: 'Sie hält auch viel Schmutz ab und erlaubt hohe Drehzahlen.' },
 };
-const LOSE = Object.keys(LOS) as Los[];
+export const LOSE = Object.keys(LOS) as Los[];
 
 // ---------- Aufgabe 4.10.11 ----------
 const ELF: Record<Elf, { name: string; merk: string; nah: Elf[] }> = {
