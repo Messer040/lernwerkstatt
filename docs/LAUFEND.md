@@ -9,6 +9,10 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| Gestaltungstechnik (Teilprüfung) | LW 4 Agenten Gestaltung P59 A5 Optik | `zeichnung/gestaltungstechnik` (neu) | 13.12. 12:25 | – | Quellen suchen (MW, FK, TopDesign), Kapitel anlegen |
+| P59 MW Niet-, Press-, Klebe-, Löt-, Schweissverbindungen | LW 4 Agenten Gestaltung P59 A5 Optik | `maschinen/fuegen`, `maschinen/pressverband`, `zeichnung/schweissen` | 13.12. 12:25 | – | MW S. 60–107 lesen, Lücken listen |
+| A5 «TB rechnet, NA geht vor» angleichen (ohne Teil Fügen, der geht an P59) | LW 4 Agenten Gestaltung P59 A5 Optik | `maschinen/schrauben`, `werkstoff/werkstoffpruefung`, Karteikarte Keil, Rändel | 13.12. 12:25 | – | Teilpunkte (1)–(5) prüfen |
+| Optik: Form und Lage fz5/fz7/fz13/fz14, Geotol-Prüfbilder, Seilwinde u24 | LW 4 Agenten Gestaltung P59 A5 Optik | `zeichnung/form-lage-zeichnungen`, `zeichnung/geometrische-tolerierung`, `physik/umfangskraft` | 13.12. 12:25 | – | Bilder bei 390 px messen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
