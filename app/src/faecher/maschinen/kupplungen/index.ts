@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 import { eq, f, l, m, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { KLAUSUR } from './klausur';
 
 export const kupplungen: Kapitel = {
   id: 'kupplungen',
@@ -28,8 +29,9 @@ export const kupplungen: Kapitel = {
     { id: 'schalt', title: 'Schaltkupplungen', ziel: 'Du erklärst Klauen-, Einscheiben- und Lamellenkupplung und wie sie geschaltet werden.', hilfreich: ['grund'] },
     { id: 'selbst', title: 'Kupplungen, die von selbst schalten', ziel: 'Du erklärst Rutsch-, Brechbolzen-, Fliehkraft-, Freilauf- und Strömungskupplung.', hilfreich: ['grund'] },
     { id: 'rechnen', title: 'Kupplungen rechnen', ziel: 'Du rechnest Reibmoment, Anpresskraft, Brechbolzen, Einschaltdrehzahl und Schlupf.', hilfreich: ['schalt', 'selbst'] },
+    { id: 'klausur', title: 'Probeklausur Kupplungen (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Aufgabe und Einteilung, nicht schaltbare und schaltbare Kupplungen, spezielle Kupplungen und die Buchaufgaben nach Machine World 4.7.' },
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };
