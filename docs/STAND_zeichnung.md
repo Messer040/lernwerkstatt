@@ -186,3 +186,9 @@
 - `maschinen/schrauben`: 10 Aufgaben sv37–sv46 (Kraftverteilung in der Mutter 32/25 %, Aufbau der Schraube und Torx, Schraubenart und Normbezeichnung, Masse ISO 4762, Festigkeitsklassen-Tabelle MW mit Mutter und Beanspruchung, Ringschraube DIN 580, Durchgangsloch/Scheibe/Mutter zur ISO 4014, Innengewinde in Aluguss, Grundsätze richtig/falsch, gerollte Schrauben). 3 Formeln, 2 Karteikarten. Bilder `bilder-mw.ts`.
 - Widersprüche (in den Lösungen gezeigt): Mehrgängig NA/MW «Tr48×16 (P8)», FK «Tr 32 x 18 P6», TB «M 16 x Ph 3 P 1,5»; Linksgewinde NA «M10-LH», TB «M 30 LH»; Steigungswinkel MW/FK α, TB φ, FK-Beispiel Tr20×4 mit d statt d₂ gerechnet (3,64° statt 4,05°); MW R_p0,2 ab 8.8, TB S. 220 nennt alles R_e; Einziehschraube (MW, FK) = Kopfschraube.
 - Buchtests: `gewinde-buch.test.ts` (Formeln TB S. 214 gegen Tabelle, Gangzahl, Zoll-Steigungen, Flankenwinkel), `schrauben-buch.test.ts` (MW 2.2.10, 2.2.11, 2.2.16, Darstellung S. 22).
+
+## Niet-, Press-, Klebe-, Löt- und Schweissverbindungen nach Machine World 3.1–3.5 (13.12.2026, Buchpaket P59)
+- `maschinen/pressverband`: 13 Aufgaben pv33–pv45 in `mw.ts` (Nietsysteme, Kalt-/Warmnietung, Vorlochen und Zugang, Blindniet-Bezeichnung ISO 15973/15974/15977/15978 und Schaftlänge nach NA Tab. 276/2, h = L − x − 1, Abscheren τ_a = F : S nach TB S. 44, Nietverfahren wählen, MW 3.2.1/3.2.4/3.2.8, Kühlmittel −30/−79/−196 °C, Sicherheitszeichen, Längs-/Querpress). Neue Bilder `kaltWarm`, `blindniet`. Daten `BLIND_15977`, `BLIND_LOCH`, `KUEHLMITTEL` in `daten.ts`.
+- `maschinen/fuegen`: 11 Aufgaben fg42–fg52 in `mw.ts` (Kleben, Löten, Schweissen nach MW). Neue Bilder `glasScheibe`, `verzug`. V-/I-/X-Naht jetzt mit t und b (TB S. 402).
+- `zeichnung/schweissen`: sw22 (MW-Nahtnamen → Sinnbild, X-Naht = DV-Naht), sw23 (Schweissstösse, Bild `stoesse`).
+- Buchtests: `pressverband-buch.test.ts` (MW 3.2.1, 3.2.4, 3.2.8, NA Tab. 276/2, TB S. 44), `fuegen-buch.test.ts` (MW 3.3.8, 3.4.4, V-Naht t/b).

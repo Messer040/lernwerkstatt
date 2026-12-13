@@ -10,11 +10,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | Gestaltungstechnik (Teilprüfung) | LW 4 Agenten Gestaltung P59 A5 Optik | `zeichnung/gestaltungstechnik` (neu) | 13.12. 12:25 | – | Quellen suchen (MW, FK, TopDesign), Kapitel anlegen |
-| P59 MW Niet-, Press-, Klebe-, Löt-, Schweissverbindungen | LW 4 Agenten Gestaltung P59 A5 Optik | `maschinen/fuegen`, `maschinen/pressverband`, `zeichnung/schweissen` | 13.12. 12:25 | 13.12. 12:38: Teil 1 fertig (pv33–pv45 Niete und Pressverband nach MW 3.1–3.2, Blindniet NA) | Teil 2: Kleben/Löten nach MW 3.3–3.4, A5(4) TB-Zeichen Naht |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| P59 MW Niet-, Press-, Klebe-, Löt-, Schweissverbindungen | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 12:53 | 26 neue Aufgaben (pv33–pv45 Niete/Pressverband nach MW 3.1–3.2 und NA Blindniete, fg42–fg52 Kleben/Löten/Schweissen MW 3.3–3.5, sw22–sw23), A5(4) Naht t/b nach TB, Widersprüche in Lösungen, Buchtests, bildcheck ohne Funde; 4 offene Punkte in VERBESSERUNGEN |
 | A5 «TB rechnet, NA geht vor» angleichen | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 12:52 | Schrauben F_V/M_A nach TB S. 232 (alle μ), Flächenpressung p_vorh/p_max/S_P mit p_G TB S. 233, RB-Tabelle nur in Buchaufgaben (Buchwert); Werkstoffprüfung R und e (FK σ_z/ε daneben); Karteikarte Keil β; SINT-D10, Rändel ISO 13444/Zentrier ISO 6411 als Hauptform; Teil (4) Fügen bei P59 |
 | Optik: Form und Lage fz5/fz7/fz13/fz14, Geotol-Prüfbilder, Seilwinde u24 | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 12:45 | Schrift bei 390 px: fz5/7/13/14 6,3–6,6 → 9,3–9,4 px (Teil kleiner gezeichnet, Zonen darunter), Geotol-Prüfbilder 6,9–8,0 → 9,3–10,7 px, u24 «i» neben dem Seil; bildcheck 1–16 ohne Funde; offen: fz2/3/8/9/10 |
 | P58 MW Stifte, Welle-Nabe, Kegel | LW 3 Agenten P57 P58 A6/A7 | 12.12. 18:16 | 20 neue Aufgaben (wn31–wn46 Stifte, Bolzen, Welle-Nabe nach MW 2.3–2.4; kg32–kg35 Kraftverhältnisse, HSK, Drehteil), Kegel-Begriffe nach NA/MW (Kegelverhältnis, Kegelerzeugungswinkel), Buchtests, bildcheck ohne Funde; 6 offene Punkte in VERBESSERUNGEN |
@@ -24,4 +24,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | A1 Normbezeichnungen NA-Schreibweise | LW A1 Normbezeichnungen | 12.12. 17:42 | Normbezeichnungen in 7 Kapiteln auf NA/TopDesign-Form («ISO 4017-M12×80-8.8»), neue Aufgabe nb27 Lang- und Kurzform, Tests grün |
 | A2 Prismenführung wie Schule | LW A2 Prismenführung | 12.12. 17:41 | f15 jetzt wie QN Nr. 5: A = a · l − b · l, p = F : A (Startwerte 8,4 kN, 1,5 m, 60/8 mm → 0,108 N/mm²), neues Bild vorne/oben, Normalkraft nur als Zusatz-Hinweis, bildcheck ohne Funde |
 | Fragen-Runde vorbereiten | LW Fragen-Runde vorbereiten | 12.12. 16:59 | 55 «Elias fragen»-Punkte gesichtet: 47 mit TB/NA/TopDesign/Klausuren geklärt, 5 später, 3 Fragen gestellt und beantwortet (zg13: Massstab im Schriftfeld); neue Aufgaben A1–A7 in VERBESSERUNGEN |
-| F72 Netzwerk und Relais RB S. 142 | LW F72 Netzwerk und Relais RB S. 142 | 12.12. 11:27 | gm5 jetzt Buchschaltung Bild 4 (R_ges = 5/8 · R, Buch 32 Ω), neu gm29 Relaisschaltung Bild 5 (R_1 = R_2 = 3 kΩ), Knotenpotenzial-Test, bildcheck ohne neue Funde |
