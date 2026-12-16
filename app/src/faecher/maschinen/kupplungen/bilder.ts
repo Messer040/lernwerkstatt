@@ -105,6 +105,7 @@ function flansch(bolzen: 'schraube' | 'huelse' | 'brech' | 'gebrochen'): S {
   if (bolzen === 'schraube') { ring(s, 262, 384, 79, 91, TEIL); ring(s, 264, 284, 73, 97, TEIL); ring(s, 356, 374, 73, 97, TEIL); }
   if (bolzen === 'huelse') { ring(s, 322, 358, 68, 102, GUMMI); ring(s, 262, 372, 79, 91, TEIL); ring(s, 264, 284, 73, 97, TEIL); ring(s, 358, 370, 70, 100, TEIL); }
   if (bolzen === 'brech') {
+    kasten(s, 296, 318, CY - 98, CY - 72, TEIL); kasten(s, 322, 344, CY - 98, CY - 72, TEIL); // gehärtete Buchsen
     kasten(s, 276, 364, CY - 90, CY - 80, '#f2b8cd'); // nur ein Bolzen
     for (const k of [-1, 1]) poly(s, [[315, CY - 85 + k * 6], [320, CY - 85 + k * 2.5], [325, CY - 85 + k * 6]], '#fff');
   }
@@ -375,7 +376,7 @@ export function rutsch(text = false): S {
   if (text) {
     lab(s, 320, 34, 'Kettenrad', 316, 30, 270, 52);
     lab(s, 440, 90, 'Einstellmutter', 436, 86, 390, 112);
-    lab(s, 350, 320, 'Tellerfedern', 400, 300, 344, 240);
+    lab(s, 350, 320, 'Anpressfeder', 400, 300, 344, 240);
     lab(s, 50, 60, 'Reibbelag', 148, 56, 248, 88);
   }
   return s;
@@ -488,6 +489,15 @@ export function kupplungsbild(a: Art): S {
   }
 }
 export const gebrochen = () => flansch('gebrochen');
+/** Brechbolzenkupplung mit Fachwörtern wie im Buch. */
+export function brechbolzen(): S {
+  const s = flansch('brech');
+  lab(s, 40, 30, 'gehärtete Buchsen', 230, 24, 306, CY - 96);
+  lab(s, 420, 30, 'Brechbolzen', 416, 24, 356, CY - 85);
+  lab(s, 20, 300, 'Antriebswelle', 150, 282, 180, CY + 10);
+  lab(s, 470, 300, 'Abtriebswelle', 520, 282, 500, CY + 10);
+  return s;
+}
 
 /** Einteilung der Kupplungen als Baum. leer = dieses Feld zeigt «?», die Nachbarn der Gruppe zeigen «…». */
 export function baum(leer?: string): S {

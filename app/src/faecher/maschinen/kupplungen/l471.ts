@@ -47,7 +47,7 @@ export const VT_WHY = [
   'Beides haben nur Kupplungen, die federn und ganz aus Metall sind: Metallfeder- und Metallbalgkupplung.',
 ];
 
-/** Fachwörter (Teile) pro Kupplung, wie im Buch beschriftet. */
+/** Fachwörter (Teile) pro Kupplung, wie im Buch beschriftet (4.7.1, ab 16.12. auch spezielle Kupplungen). */
 export const TEILE: { k: string; teile: [string, string][] }[] = [
   { k: 'Scheibenkupplung', teile: [['Zentrierring', 'richtet die zwei Scheiben genau aufeinander aus'], ['Passfedern', 'verbinden Scheibe und Welle formschlüssig']] },
   { k: 'Gummihülsenkupplung', teile: [['Gummihülse', 'sitzt um den Bolzen, federt und dämpft']] },
@@ -57,4 +57,7 @@ export const TEILE: { k: string; teile: [string, string][] }[] = [
   { k: 'Metallbalgkupplung', teile: [['geschlitzte Spannringe', 'werden von den Schrauben angezogen und klemmen']] },
   { k: 'Schalenkupplung mit Kegelhülse', teile: [['Kegelhülse', 'geschlitzte Hülse, die auf die Wellen gepresst wird'], ['Klemmflächen', 'kegelige Flächen, auf denen Ring und Hülse klemmen']] },
   { k: 'Kreuzgelenk an Gelenkwelle', teile: [['Zapfenkreuz', 'Kreuz mit vier Zapfen, verbindet die zwei Gabeln'], ['Gelenkgabel', 'Gabel, die zwei Zapfen des Kreuzes hält'], ['Flansch', 'Scheibe mit Löchern zum Anschrauben'], ['Schiebestück', 'macht die Gelenkwelle länger oder kürzer']] },
+  { k: 'Rutschkupplung', teile: [['Anpressfeder', 'ihre Vorspannung stellt das zulässige Drehmoment ein'], ['Reibbelag', 'auf ihm rutscht die Kupplung bei Überlast durch'], ['Abtrieb über Kettenrad', 'gibt das Moment an eine Kette weiter']] },
+  { k: 'Brechbolzenkupplung', teile: [['Brechbolzen', 'wird bei Überlast abgeschert'], ['gehärtete Buchsen', 'harte Ringe, an deren Kanten der Bolzen sauber abschert']] },
+  { k: 'Lamellenkupplung', teile: [['Aussenlamellen', 'werden vom Kupplungsgehäuse mitgenommen'], ['Innenlamellen', 'werden von der getriebenen Welle mitgenommen']] },
 ];

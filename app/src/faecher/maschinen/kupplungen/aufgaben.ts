@@ -529,7 +529,7 @@ const LISTE: Task[] = [
     loesung: (p) => p.x.map((i, n) => `${'abcd'[n]}) ${ACHT[i].name}: ${code(ACHT[i])}.`),
   }),
   task({
-    id: 'ku32', karte: 'nicht', stufe: 1, familie: 'bild', title: 'Fachwörter: Teil und Kupplung', src: MW + '4.7.1, Beschriftungen der Bilder',
+    id: 'ku32', karte: 'nicht', stufe: 1, familie: 'bild', title: 'Fachwörter: Teil und Kupplung', src: 'nach Machine World 4.7, Beschriftungen der Bilder',
     gen: () => { const k = pick(TEILE.map((_, j) => j)); return { k, t: pick(TEILE[k].teile.map((_, j) => j)), o: ord(4, 3) }; },
     text: (p) => `Im Unterricht kam das Teil <b>«${TEILE[p.k].teile[p.t][0]}»</b> vor.`,
     asks: (p) => {
@@ -611,6 +611,41 @@ const LISTE: Task[] = [
     }),
     tipps: () => ['Von links: Kurbelwelle, Schwungrad, dann die Kupplungsscheibe mit den Kupplungsbelägen.', 'Rechts davon: Kupplungsdruckplatte und Membranfeder.', 'Ganz rechts: Getriebeantriebswelle und Ausrückgabel.'],
     loesung: () => [B.EINSCHEIBEN_TEILE.map((t, i) => `${i + 1} ${t}`).join(', ') + '.', 'Merke die Wörter mit «Kupplungs-»: Kupplungsscheibe, Kupplungsbeläge, Kupplungsdruckplatte.'],
+  }),
+  task({
+    id: 'ku37', karte: 'selbst', stufe: 1, familie: 'begruenden', title: 'Rutsch-, Brechbolzen- und Lamellenkupplung', src: 'nach Machine World S. 167–168, Unterricht 16.12.2026',
+    gen: () => ({ b: pick([0, 1]), o: ord(4, 4, 4) }),
+    draw: (p) => (p.b ? B.rutsch(true) : B.brechbolzen()),
+    text: (p) => (p.b ? 'Das Bild zeigt eine Rutschkupplung.' : 'Das Bild zeigt eine Brechbolzenkupplung.'),
+    asks: (p) => [
+      p.b
+        ? W('a) Womit stellt man das zulässige Drehmoment ein?', p.o[0], 'mit der Vorspannung der Anpressfeder', [
+          ['mit der Härte der gehärteten Buchsen', 'Buchsen hat die Brechbolzenkupplung.'],
+          ['mit der Länge des Kettenrads', 'Über das Kettenrad geht nur der Abtrieb.'],
+          ['mit der Dicke der Antriebswelle', 'Die Welle ändert das Grenzmoment nicht.'],
+        ])
+        : W('a) Was passiert bei Überlast?', p.o[0], 'Der Brechbolzen wird abgeschert', [
+          ['Die Kupplung rutscht auf dem Reibbelag', 'Das macht die Rutschkupplung.'],
+          ['Die gehärteten Buchsen brechen', 'Die Buchsen sind hart, damit nur der Bolzen abschert.'],
+          ['Die Anpressfeder entspannt sich', 'Eine Anpressfeder hat die Rutschkupplung.'],
+        ]),
+      W('b) Sicherheitskupplungen sind …', p.o[1], 'drehmomentbetätigt', [
+        ['drehzahlbetätigt', 'Das ist die Fliehkraftkupplung.'],
+        ['richtungsbetätigt', 'Das ist die Freilaufkupplung.'],
+        ['fremdbetätigt', 'Das sind die Schaltkupplungen.'],
+      ]),
+      W('c) Anwendungen der Lamellenkupplung (Unterricht)', p.o[2], 'Fahrzeugkupplung, Werkzeugmaschinen, Landmaschinen', [
+        ['Verpackungsanlagen, Förderanlagen, Handbohrmaschinen', 'Das sind die Anwendungen der formschlüssigen Schaltkupplung.'],
+        ['Bagger, Lokomotiven, grosse Ventilatoren', 'Das sind Anwendungen der Strömungskupplung.'],
+        ['Velo-Hinterrad, Anlasser, Rücklaufsperre', 'Das sind Anwendungen der Freilaufkupplung.'],
+      ]),
+    ],
+    tipps: () => ['Rutschkupplung: Anpressfeder, Reibbelag, Abtrieb über Kettenrad.', 'Brechbolzenkupplung: Brechbolzen in gehärteten Buchsen.', 'Sicherheitskupplungen reagieren auf ein zu grosses Drehmoment.'],
+    loesung: (p) => [
+      p.b ? 'a) Das zulässige Drehmoment wird mit der Vorspannung der Anpressfeder eingestellt. Bei Überlast rutscht die Kupplung auf dem Reibbelag durch.' : 'a) Abscherstifte oder Brechbolzen werden bei Überschreiten des zulässigen Drehmoments abgeschert. Die gehärteten Buchsen sorgen für eine saubere Scherkante.',
+      'b) Sicherheitskupplungen sind drehmomentbetätigt.',
+      'c) Lamellenkupplung: Fahrzeugkupplung, Werkzeugmaschinen, Landmaschinen.',
+    ],
   }),
 ];
 

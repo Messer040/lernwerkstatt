@@ -233,7 +233,7 @@ export const KLAUSUR: Task[] = [
       'Einscheibenkupplung: Die Federkraft presst die Druckplatte gegen die axial verschiebbare Scheibe auf der getriebenen Welle. Die Scheibe drückt gegen das Gehäuse auf der Antriebswelle.',
       'b) Zum Entkuppeln ziehen die Ausrückhebel die Druckplatte gegen die Federkraft zurück.',
       'c) Lamellenkupplung: Mit der Anzahl Lamellen und der Anpresskraft steigt das übertragbare Drehmoment. Aussen- und Innenlamellen liegen abwechselnd. Das Gehäuse nimmt die Aussenlamellen mit, die getriebene Welle die Innenlamellen.',
-      'Anwendung Lamellenkupplung: Motorrad, Automatikgetriebe, Werkzeugmaschinen, Bootsgetriebe.',
+      'Anwendung Lamellenkupplung (Unterricht): Fahrzeugkupplung, Werkzeugmaschinen, Landmaschinen.',
     ],
   }),
 
