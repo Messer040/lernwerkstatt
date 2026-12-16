@@ -1,4 +1,4 @@
-// Brückenschaltung, Widerstand messen, Spannungsquelle mit Innenwiderstand (mq1 bis mq16).
+// Brückenschaltung, Widerstand messen, Spannungsquelle mit Innenwiderstand (wsq1 bis wsq16).
 // Nach Fachkunde Elektrotechnik S. 54–59, eigene Worte und eigene Werte. Buchbeispiele nachgerechnet in tests/elektro-messen-quelle-buch.test.ts.
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
@@ -21,7 +21,7 @@ const ABGL: [number, number, number, number][] = [[30, 60, 45, 90], [100, 150, 8
 export const AUFGABEN: Task[] = sauber([
   // ---------- Brückenschaltung (S. 54–55) ----------
   task({
-    id: 'mq1', karte: 'bruecke', stufe: 1, familie: 'bild', src: FKE + '54, Bild 1',
+    id: 'wsq1', karte: 'bruecke', stufe: 1, familie: 'bild', src: FKE + '54, Bild 1',
     title: 'Brückenschaltung: Aufbau',
     gen: () => ({ o: ord(3, 3, 3) }),
     draw: () => bruecke(),
@@ -49,7 +49,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq2', karte: 'bruecke', stufe: 1, familie: 'rechnen', src: FKE + '54, Beispiel (eigene Werte)',
+    id: 'wsq2', karte: 'bruecke', stufe: 1, familie: 'rechnen', src: FKE + '54, Beispiel (eigene Werte)',
     title: 'Abgeglichene Brücke: vierter Widerstand',
     gen: () => ({ r: pick(ABGL), x: pick([0, 1, 2, 3]) }),
     draw: (p) => bruecke({ r: p.r.map((v, k) => (k === p.x ? '? Ω' : `${v} Ω`)), uab: 'U_AB = 0 V', teil: false }),
@@ -74,7 +74,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq3', karte: 'bruecke', stufe: 2, familie: 'rechnen', src: FKE + '54, Bild 2 (Messbrücke)',
+    id: 'wsq3', karte: 'bruecke', stufe: 2, familie: 'rechnen', src: FKE + '54, Bild 2 (Messbrücke)',
     title: 'Messbrücke: unbekannten Widerstand bestimmen',
     gen: () => ({ r1: 100, r2: pick([50, 200, 250, 400, 1000]), r3: pick([34, 47.5, 62, 81.5, 118]), o: ord(3, 3) }),
     draw: (p) => bruecke({ r: [`${p.r1} Ω`, `${p.r2} Ω`, 'verstellbar', '? Ω'], namen: ['R_1', 'R_2', 'R_3', 'R_x'], uab: 'U_AB = 0 V', teil: false }),
@@ -96,7 +96,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq4', karte: 'bruecke', stufe: 2, familie: 'kette', src: FKE + '55 (eigene Werte)',
+    id: 'wsq4', karte: 'bruecke', stufe: 2, familie: 'kette', src: FKE + '55 (eigene Werte)',
     title: 'Nicht abgeglichene Brücke: Brückenspannung',
     gen: () => { const [r, U] = pick<[number[], number]>([[[100, 300, 150, 150], 12], [[40, 60, 70, 30], 10], [[80, 120, 90, 60], 24], [[50, 150, 120, 80], 20], [[200, 200, 300, 100], 12]]); return { r, U }; },
     draw: (p) => bruecke({ r: p.r.map((v: number) => `${v} Ω`), U: `${p.U} V` }),
@@ -126,7 +126,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq5', karte: 'bruecke', stufe: 3, familie: 'kette', src: FKE + '55, Beispiel Temperaturmessung (eigene Werte)',
+    id: 'wsq5', karte: 'bruecke', stufe: 3, familie: 'kette', src: FKE + '55, Beispiel Temperaturmessung (eigene Werte)',
     title: 'Temperatur messen mit Heissleiter in der Brücke',
     gen: () => { const [k, w, U] = pick([[2, 0.8, 12], [1.5, 0.5, 10], [2.5, 1, 12], [5, 2, 9]]); return { k, w, U, o: ord(3, 3) }; },
     draw: (p) => bruecke({ r: ['1 kΩ', '1 kΩ', '? kΩ', undefined], U: `${p.U} V`, ntc: true }),
@@ -152,7 +152,7 @@ export const AUFGABEN: Task[] = sauber([
 
   // ---------- Widerstand messen (S. 56) ----------
   task({
-    id: 'mq6', karte: 'messen', stufe: 1, familie: 'bild', src: FKE + '56, Bild 1 und 2',
+    id: 'wsq6', karte: 'messen', stufe: 1, familie: 'bild', src: FKE + '56, Bild 1 und 2',
     title: 'Welche Messschaltung ist das?',
     gen: () => ({ a: pick(['spannung', 'strom'] as const), o: ord(2, 3, 3) }),
     draw: (p) => messen(p.a, { ohneFehler: true }),
@@ -180,7 +180,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq7', karte: 'messen', stufe: 2, familie: 'rechnen', src: FKE + '56, Korrekturformel',
+    id: 'wsq7', karte: 'messen', stufe: 2, familie: 'rechnen', src: FKE + '56, Korrekturformel',
     title: 'Spannungsfehlerschaltung: Wert korrigieren',
     gen: () => { const [R, RiA, I] = pick([[18, 2, 0.5], [45, 5, 0.2], [28, 2, 0.4], [9.5, 0.5, 1.2], [56, 4, 0.15]]); return { R, RiA, I, U: (R + RiA) * I }; },
     draw: (p) => messen('spannung', { U: `${fmt(p.U)} V`, I: `${fmt(p.I)} A`, RiA: `R_iA = ${fmt(p.RiA)} Ω`, R: '? Ω' }),
@@ -197,7 +197,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq8', karte: 'messen', stufe: 2, familie: 'rechnen', src: FKE + '56, Korrekturformel',
+    id: 'wsq8', karte: 'messen', stufe: 2, familie: 'rechnen', src: FKE + '56, Korrekturformel',
     title: 'Stromfehlerschaltung: Wert korrigieren',
     gen: () => { const [U, I, RiV] = pick([[6, 5, 10], [10, 4, 10], [12, 6, 20], [8, 2.4, 20], [5, 3, 5]]); return { U, I, RiV }; },
     draw: (p) => messen('strom', { U: `${p.U} V`, I: `${fmt(p.I)} mA`, RiV: `${p.RiV} kΩ`, R: '? Ω' }),
@@ -217,7 +217,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq9', karte: 'messen', stufe: 3, familie: 'begruenden', src: FKE + '56, Wiederholungsfragen 2 bis 4',
+    id: 'wsq9', karte: 'messen', stufe: 3, familie: 'begruenden', src: FKE + '56, Wiederholungsfragen 2 bis 4',
     title: 'Welche Messschaltung passt?',
     gen: () => ({ R: pick([2, 5, 8, 100000, 220000, 470000]), RiA: 1, RiV: 1000000, o: ord(3) }),
     draw: (p) => messen(p.R < 1000 ? 'strom' : 'spannung', { ohneFehler: true, R: p.R < 1000 ? 'klein' : 'gross' }),
@@ -241,7 +241,7 @@ export const AUFGABEN: Task[] = sauber([
 
   // ---------- Spannungsquelle (S. 57–59) ----------
   task({
-    id: 'mq10', karte: 'quelle', stufe: 1, familie: 'bild', src: FKE + '57, Bild 2',
+    id: 'wsq10', karte: 'quelle', stufe: 1, familie: 'bild', src: FKE + '57, Bild 2',
     title: 'Leerlauf, Belastung, Kurzschluss',
     gen: () => ({ o: ord(3, 3, 3) }),
     draw: () => kennlinie({ punkte: [{ t: 0.4, u: 'U', i: 'I', n: 'A' }], last: true }),
@@ -269,7 +269,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq11', karte: 'quelle', stufe: 1, familie: 'kette', src: FKE + '58, Bild 1',
+    id: 'wsq11', karte: 'quelle', stufe: 1, familie: 'kette', src: FKE + '58, Bild 1',
     title: 'Klemmenspannung unter Last',
     gen: () => { const [U0, Ri, RL] = pick([[12, 0.5, 5.5], [9, 3, 15], [24, 1, 11], [6, 0.8, 4], [4.5, 1.5, 7.5]]); return { U0, Ri, RL }; },
     draw: (p) => ersatzquelle({ U0: `${fmt(p.U0)} V`, Ri: `R_i = ${fmt(p.Ri)} Ω`, RL: `${fmt(p.RL)} Ω`, U: 'U = ?', I: 'I = ?', Ui: 'U_i = ?' }),
@@ -295,7 +295,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq12', karte: 'quelle', stufe: 2, familie: 'kette', src: FKE + '57, Formel Innenwiderstand',
+    id: 'wsq12', karte: 'quelle', stufe: 2, familie: 'kette', src: FKE + '57, Formel Innenwiderstand',
     title: 'Innenwiderstand aus zwei Messungen',
     gen: () => { const [U0, Ri, i1, i2] = pick([[12, 2, 1, 3], [9, 1.5, 1, 2], [24, 3, 2, 5], [6, 0.5, 2, 5], [13.5, 2.5, 1, 2]]); return { U0, Ri, i1, i2, u1: U0 - Ri * i1, u2: U0 - Ri * i2 }; },
     draw: (p) => kennlinie({ U0: 'U_0 = ?', IK: 'I_K = ?', ohneNamen: true, punkte: [{ t: 0.22, u: `${fmt(p.u1)} V`, i: `${fmt(p.i1)} A`, n: '1' }, { t: 0.56, u: `${fmt(p.u2)} V`, i: `${fmt(p.i2)} A`, n: '2' }] }),
@@ -315,7 +315,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq13', karte: 'quelle', stufe: 2, familie: 'umgekehrt', src: FKE + '58, Beispiel 1 (eigene Werte)',
+    id: 'wsq13', karte: 'quelle', stufe: 2, familie: 'umgekehrt', src: FKE + '58, Beispiel 1 (eigene Werte)',
     title: 'Wie viel Strom darf ich der Batterie entnehmen?',
     gen: () => { const [U0, IK, dU] = pick([[9, 3, 0.6], [9.6, 4, 0.9], [6, 5, 0.3], [4.8, 6, 0.4], [12.5, 2.5, 1]]); return { U0, IK, dU }; },
     draw: (p) => kennlinie({ U0: `${fmt(p.U0)} V`, IK: `${fmt(p.IK)} A` }),
@@ -331,7 +331,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq14', karte: 'quelle', stufe: 2, familie: 'waswaere', src: 'eigene Idee zu Fachkunde Elektrotechnik S. 58 · Praxis',
+    id: 'wsq14', karte: 'quelle', stufe: 2, familie: 'waswaere', src: 'eigene Idee zu Fachkunde Elektrotechnik S. 58 · Praxis',
     title: 'Warum wird das Licht beim Anlassen dunkler?',
     gen: () => ({ Ri: pick([10, 15, 20]), I: pick([120, 150, 180]), o: ord(3) }),
     draw: (p) => ersatzquelle({ U0: '12,6 V', Ri: `R_i = ${p.Ri} mΩ`, U: 'U = ?', I: `${p.I} A` }),
@@ -358,7 +358,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq15', karte: 'quelle', stufe: 2, familie: 'rechnen', src: FKE + '59, Beispiel Leistungsanpassung (eigene Werte)',
+    id: 'wsq15', karte: 'quelle', stufe: 2, familie: 'rechnen', src: FKE + '59, Beispiel Leistungsanpassung (eigene Werte)',
     title: 'Leistungsanpassung: grösste Leistung',
     gen: () => { const [U0, Ri] = pick([[12, 8], [20, 50], [6, 3], [24, 16], [9, 4.5]]); return { U0, Ri, o: ord(3) }; },
     draw: (p) => ersatzquelle({ U0: `${p.U0} V`, Ri: `R_i = ${fmt(p.Ri)} Ω`, RL: '? Ω' }),
@@ -384,7 +384,7 @@ export const AUFGABEN: Task[] = sauber([
   }),
 
   task({
-    id: 'mq16', karte: 'quelle', stufe: 1, familie: 'begruenden', src: FKE + '59',
+    id: 'wsq16', karte: 'quelle', stufe: 1, familie: 'begruenden', src: FKE + '59',
     title: 'Drei Anpassungen unterscheiden',
     gen: () => ({ o: ord(3, 3, 3) }),
     draw: () => ersatzquelle(),

@@ -9,16 +9,16 @@ import { AUFGABEN } from './aufgaben';
 import { bruecke, ersatzquelle, kennlinie, messen } from './bilder';
 
 export const BILDER: Record<string, () => SVGSVGElement> = {
-  'mq-bruecke': () => bruecke(),
-  'mq-bruecke-null': () => bruecke({ r: ['20 Ω', '40 Ω', '25 Ω', '50 Ω'], uab: 'U_AB = 0 V', teil: false }),
-  'mq-bruecke-ntc': () => bruecke({ r: ['1 kΩ', '1 kΩ', '1,2 kΩ', undefined], U: '10 V', ntc: true }),
-  'mq-spannungsfehler': () => messen('spannung'),
-  'mq-stromfehler': () => messen('strom'),
-  'mq-quelle': () => ersatzquelle(),
-  'mq-kennlinie': () => kennlinie({ punkte: [{ t: 0.4, u: 'U', i: 'I', n: 'A' }], last: true }),
-  'mq-knoten': () => knoten([{ name: 'I1', rein: true }, { name: 'I3', rein: false }, { name: 'I4', rein: false }, { name: 'I5', rein: false }, { name: 'I2', rein: true }]),
-  'mq-bezug': () => bezug(true),
-  'mq-masche': () => masche({ u01: 'U01', u02: 'U02', gleich: true, r1: '', r2: '', r3: '', strom: 'I' }),
+  'wsq-bruecke': () => bruecke(),
+  'wsq-bruecke-null': () => bruecke({ r: ['20 Ω', '40 Ω', '25 Ω', '50 Ω'], uab: 'U_AB = 0 V', teil: false }),
+  'wsq-bruecke-ntc': () => bruecke({ r: ['1 kΩ', '1 kΩ', '1,2 kΩ', undefined], U: '10 V', ntc: true }),
+  'wsq-spannungsfehler': () => messen('spannung'),
+  'wsq-stromfehler': () => messen('strom'),
+  'wsq-quelle': () => ersatzquelle(),
+  'wsq-kennlinie': () => kennlinie({ punkte: [{ t: 0.4, u: 'U', i: 'I', n: 'A' }], last: true }),
+  'wsq-knoten': () => knoten([{ name: 'I1', rein: true }, { name: 'I3', rein: false }, { name: 'I4', rein: false }, { name: 'I5', rein: false }, { name: 'I2', rein: true }]),
+  'wsq-bezug': () => bezug(true),
+  'wsq-masche': () => masche({ u01: 'U01', u02: 'U02', gleich: true, r1: '', r2: '', r3: '', strom: 'I' }),
 };
 
 export const messenQuelle: Kapitel = {

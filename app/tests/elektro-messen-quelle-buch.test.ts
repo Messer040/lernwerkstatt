@@ -13,13 +13,13 @@ describe('Fachkunde Elektrotechnik S. 54–55 (Brücke)', () => {
   });
   it('S. 55 Beispiel: NTC 1,2 kΩ → 0,5 kΩ an 10 V: U2 = 5 V, U4 = 2,94 V, U_AB = 2,06 V', () => {
     expect(teiler(10, 1.2, 0.5)).toBeCloseTo(2.94, 2);
-    const [r3, , , uab] = werte('mq5', { k: 1.2, w: 0.5, U: 10, o: [[0, 1, 2], [0, 1, 2]] }) as number[];
+    const [r3, , , uab] = werte('wsq5', { k: 1.2, w: 0.5, U: 10, o: [[0, 1, 2], [0, 1, 2]] }) as number[];
     expect(r3).toBe(1.2);
     expect(uab).toBeCloseTo(2.06, 2);
   });
-  it('mq2: alle Brücken sind abgeglichen', () => {
+  it('wsq2: alle Brücken sind abgeglichen', () => {
     for (let n = 0; n < 200; n++) {
-      const p = AUFGABEN.find((x) => x.id === 'mq2')!.gen() as { r: number[] };
+      const p = AUFGABEN.find((x) => x.id === 'wsq2')!.gen() as { r: number[] };
       expect(p.r[0] / p.r[1]).toBeCloseTo(p.r[2] / p.r[3], 10);
     }
   });
@@ -38,12 +38,12 @@ describe('S. 56 (Widerstand messen): Korrektur gegen die simulierte Schaltung', 
 
 describe('S. 57–59 (Spannungsquelle)', () => {
   it('S. 58 Beispiel 1: 9,3 V und 2,9 A → 3,2 Ω, höchstens 0,25 A bei 0,8 V', () => {
-    const [Ri, I] = werte('mq13', { U0: 9.3, IK: 2.9, dU: 0.8 }) as number[];
+    const [Ri, I] = werte('wsq13', { U0: 9.3, IK: 2.9, dU: 0.8 }) as number[];
     expect(Ri).toBeCloseTo(3.2, 1);
     expect(I).toBeCloseTo(0.25, 2);
   });
   it('S. 58 Beispiel 2: 1,5 V → 1,45 V an 3 Ω: Ri = 0,10 Ω', () => expect((1.5 - 1.45) / (1.45 / 3)).toBeCloseTo(0.1, 2));
-  it('S. 59 Beispiel: 10 V, 20 Ω → 20 Ω, 1,25 W', () => expect(werte('mq15', { U0: 10, Ri: 20, o: [[0, 1, 2]] }).slice(0, 3)).toEqual([20, 5, 1.25]));
+  it('S. 59 Beispiel: 10 V, 20 Ω → 20 Ω, 1,25 W', () => expect(werte('wsq15', { U0: 10, Ri: 20, o: [[0, 1, 2]] }).slice(0, 3)).toEqual([20, 5, 1.25]));
   it('S. 57 Messreihe: ΔU : ΔI zwischen 11,0 V / 0,55 A und 8,1 V / 1,35 A ≈ 3,6 Ω', () => expect((11 - 8.1) / (1.35 - 0.55)).toBeCloseTo(3.6, 1));
 });
 
