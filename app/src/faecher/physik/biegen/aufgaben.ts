@@ -4,6 +4,8 @@ import { eq, f, l } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
 import { buch } from '../../werkstoff/daten';
+import { AUFGABEN_FK } from './aufgaben-fk';
+import { V90 } from './rechnen';
 
 const rad = (g: number) => (g * Math.PI) / 180;
 /** Korrekturfaktor k, höchstens 1 */
@@ -16,8 +18,8 @@ const vAus = (r: number, s: number, be = 90) => {
   if (be <= 165) return 2 * (r + s) * Math.tan(rad((180 - be) / 2)) - bogen;
   return 0;
 };
-/** Tabellenwert: v auf 0,1 mm gerundet */
-const vt = (r: number, s: number, be = 90) => Math.round(vAus(r, s, be) * 10) / 10;
+/** Ausgleichswert v bei 90° aus der Tabelle (TB S. 387). Alle Wertepaare der Aufgaben stehen dort. */
+const vt = (r: number, s: number) => V90[r].find(([x]) => x === s)![1];
 
 interface Form {
   name: string;
@@ -46,7 +48,7 @@ export const AUFGABEN: Task[] = [
       return { a: pick([40, 50, 60]), b: pick([25, 30, 40]), s, r, v: vt(r, s) };
     },
     draw: (p) => B.winkel({ a: p.a, b: p.b, be: 90, s: p.s, r: p.r, info: ['L = ?'] }),
-    text: (p) => `Ein Blechwinkel (Blechdicke s = ${p.s} mm) wird auf 90° gebogen. Der Innenradius ist r = ${p.r} mm. Die Schenkel sind aussen gemessen: ${l('a = ' + p.a + ' mm')} und ${l('b = ' + p.b + ' mm')}. Der Ausgleichswert ist v = ${fmt(p.v, 1)} mm (Tabelle DIN 6935). Wie gross ist die gestreckte Länge L?`,
+    text: (p) => `Ein Blechwinkel (Blechdicke s = ${p.s} mm) wird auf 90° gebogen. Der Innenradius ist r = ${p.r} mm. Die Schenkel sind aussen gemessen: ${l('a = ' + p.a + ' mm')} und ${l('b = ' + p.b + ' mm')}. Der Ausgleichswert ist v = ${fmt(p.v, 1)} mm (Tabellenbuch S. 387). Wie gross ist die gestreckte Länge L?`,
     asks: (p) => [{ k: 'L', unit: 'mm', v: p.a + p.b - p.v }],
     fehler: (p) => [
       { ask: 0, v: p.a + p.b, msg: 'Du hast v vergessen. Die Aussenmasse zählen die Ecke doppelt. Darum ziehst du v ab.' },
@@ -109,7 +111,7 @@ export const AUFGABEN: Task[] = [
     title: 'Bild deuten: Wie viele Biegestellen?',
     gen: () => {
       const form = pick(FORMEN);
-      const [s, r] = pick([[2, 2], [2, 4], [3, 3], [3, 6]]);
+      const [s, r] = pick([[1, 4], [2, 4], [3, 4], [3, 6]]);
       const legs = Array.from({ length: form.turns.length + 1 }, () => pick([20, 30, 40, 50]));
       return { form, s, r, legs, v: vt(r, s) };
     },
@@ -408,7 +410,7 @@ export const AUFGABEN: Task[] = [
     id: 'b11', karte: 'profile', stufe: 2, familie: 'fehler', src: 'Kreativ · Fehler finden',
     title: 'Fehler finden: Hutprofil',
     gen: () => {
-      const [s, r] = pick([[2, 2], [2, 4]]);
+      const [s, r] = pick([[2, 6], [2, 4]]);
       const fl = pick([20, 30]);
       const w = pick([25, 35]);
       const t = pick([40, 50, 60]);
@@ -713,7 +715,7 @@ export const AUFGABEN: Task[] = [
     title: 'Bent component: vier Biegestellen, zwei Radien',
     gen: buch(
       { legs: [24, 57, 122, 75, 39], s: 5, rk: 10, rg: 16 },
-      () => ({ legs: [pick([20, 24, 28]), pick([50, 57, 60]), pick([110, 122, 130]), pick([70, 75, 80]), pick([35, 39, 45])], s: pick([4, 5]), rk: pick([8, 10]), rg: pick([15, 16, 20]) }),
+      () => ({ legs: [pick([20, 24, 28]), pick([50, 57, 60]), pick([110, 122, 130]), pick([70, 75, 80]), pick([35, 39, 45])], s: pick([4, 5]), rk: pick([6, 10]), rg: pick([16, 20, 25]) }),
     ),
     draw: (p) => B.profil({ legs: p.legs, turns: ['L', 'L', 'L', 'L'], start: 'W', s: p.s, r: p.rk, rText: `R${p.rk} unten, R${p.rg} oben`, info: ['L = ?'] }),
     text: (p) => `Ein Biegeteil aus Blech S275JR (s = ${p.s} mm) hat vier 90°-Biegungen. Die zwei unteren Biegungen haben den Innenradius ${p.rk} mm, die zwei oberen ${p.rg} mm. Aussenmasse: ${p.legs.map((x: number, i: number) => l(NAMEN[i] + ' = ' + x + ' mm')).join(', ')}. Wie gross sind a) v bei r = ${p.rk} mm, b) v bei r = ${p.rg} mm, c) die gestreckte Länge L? (Englisch: «Calculate the developed length of the bent component.»)`,
@@ -745,11 +747,12 @@ export const AUFGABEN: Task[] = [
       const sum = p.legs.reduce((a: number, b: number) => a + b, 0);
       return [
         `Summe der Aussenmasse: ${eq(p.legs.join(' + ') + ' = ' + sum + ' mm')}`,
-        `a) ${eq('v = ' + fmt(v1, 1) + ' mm')} (s = ${p.s} mm, r = ${p.rk} mm, Tabelle DIN 6935)`,
+        `a) ${eq('v = ' + fmt(v1, 1) + ' mm')} (s = ${p.s} mm, r = ${p.rk} mm, Tabellenbuch S. 387)`,
         `b) ${eq('v = ' + fmt(v2, 1) + ' mm')} (s = ${p.s} mm, r = ${p.rg} mm)`,
         `c) ${eq(l('L') + ' = ' + sum + ' − 2 · ' + fmt(v1, 1) + ' − 2 · ' + fmt(v2, 1) + ' = ' + l(fmt(sum - 2 * v1 - 2 * v2, 1) + ' mm'))}`,
         'Englisch: developed length = gestreckte Länge, bent component = Biegeteil, sheet = Blech.',
       ];
     },
   }),
+  ...AUFGABEN_FK,
 ];

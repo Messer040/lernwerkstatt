@@ -1,5 +1,6 @@
 // Bauteilbilder für das Kapitel Biegen.
 // Längen blau (feste Farbe). Blech wie bei Stäben: blauer Rand, hellblaue Füllung.
+import { fmt } from '../../../core/zahl';
 import { C, blatt, el, line, stab, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
@@ -67,12 +68,12 @@ function schenkel(s: S, px: P[], texte: (string | undefined)[], th: number) {
     }
     const d = th / 2 + 12;
     const an = nx > 0.4 ? 'start' : nx < -0.4 ? 'end' : 'middle';
-    txt(s, mx + nx * d, my + ny * d + 5, t, { fill: C.L, 'font-size': 16, 'text-anchor': an });
+    txt(s, mx + nx * d, my + ny * d + 5, t, { fill: C.L, 'font-size': 19, 'text-anchor': an });
   });
 }
 
 function infos(s: S, zeilen: string[]) {
-  zeilen.forEach((t, i) => txt(s, 466, 70 + i * 26, t, { 'font-size': 16, 'font-weight': t.startsWith('L ') || t.startsWith('L=') ? 600 : 400 }));
+  zeilen.forEach((t, i) => txt(s, 456, 50 + i * 26, t, { 'font-size': 19, 'font-weight': t.startsWith('L ') || t.startsWith('L=') ? 600 : 400 }));
 }
 
 /** Blechwinkel mit Öffnungswinkel be. Schenkel a waagrecht, Schenkel b unter dem Winkel. */
@@ -101,8 +102,8 @@ export function winkel(o: { a: number; b: number; be: number; s: number; r: numb
   const bx = u1[0] + u2[0];
   const by = u1[1] + u2[1];
   const bn = Math.hypot(bx, by) || 1;
-  txt(s, c[0] + (bx / bn) * (th / 2 + 52), c[1] + (by / bn) * (th / 2 + 52) + 5, `β = ${o.be}°`, { 'text-anchor': 'middle', 'font-size': 16 });
-  infos(s, [`s = ${o.s} mm`, `r = ${o.r} mm (innen)`, ...(o.info ?? [])]);
+  txt(s, c[0] + (bx / bn) * (th / 2 + 52), c[1] + (by / bn) * (th / 2 + 52) + 5, `β = ${o.be}°`, { 'text-anchor': 'middle', 'font-size': 19 });
+  infos(s, [`s = ${fmt(o.s)} mm`, `r = ${fmt(o.r)} mm (innen)`, ...(o.info ?? [])]);
   return s;
 }
 
@@ -114,7 +115,7 @@ export function profil(o: { legs: number[]; turns: Dreh[]; start: Start; texte?:
   blech(s, px, th);
   const namen = 'abcdefg';
   schenkel(s, px, o.texte ?? o.legs.map((l, i) => `${namen[i]} = ${l}`), th);
-  infos(s, [`s = ${o.s} mm`, o.rText ?? `r = ${o.r} mm (innen)`, ...(o.info ?? [])]);
+  infos(s, [`s = ${fmt(o.s)} mm`, o.rText ?? `r = ${fmt(o.r)} mm (innen)`, ...(o.info ?? [])]);
   return s;
 }
 
