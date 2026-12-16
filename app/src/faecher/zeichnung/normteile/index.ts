@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_BOLZEN } from './bolzen';
+import { KLAUSUR } from './klausur';
 
 export const normteile: Kapitel = {
   id: 'normteile',
@@ -27,6 +28,7 @@ export const normteile: Kapitel = {
     { id: 'bolzen', title: 'Bolzenverbindung zeichnen', ziel: 'Du zeichnest Bolzen, Scheibe und Splint im Schnitt richtig und bestimmst die Bolzenlänge.' },
     { id: 'ringe', title: 'Sicherungsringe nach Tabelle', ziel: 'Du liest s, d2, m und n aus DIN 471/472, bezeichnest den Ring und bemasst die Nut.' },
     { id: 'dichtungen', title: 'Wellendichtringe und O-Ringe nach Tabelle', ziel: 'Du wählst einen RWDR nach DIN 3760 und einen O-Ring nach ISO 3601 und legst die Nut aus.' },
+    { id: 'klausur', title: 'Probeklausur Sinnbilder und Normbezeichnungen (30 P)', ziel: 'Du löst eine Klausur zu Gewinde, Stückliste, Kanten, Normteilen, Lager, Zahnrad und Schweissangabe.', hilfreich: ['muttern', 'ringe', 'dichtungen', 'bolzen'] },
   ],
   begriffe: [
     { wort: 'Pass-Schulterschraube', erkl: 'Schraube mit geschliffenem Bund. Der Bund dient als Achse für Hebel oder Rollen.', frage: 'Welche Schraube dient mit ihrem glatten Bund als Drehachse für einen Hebel?' },
@@ -37,5 +39,5 @@ export const normteile: Kapitel = {
     { wort: 'Schnurstärke', erkl: 'Dicke d2 eines O-Rings im Querschnitt.', frage: 'Wie heisst der Querschnittsdurchmesser d2 eines O-Rings?' },
   ],
   erkl: ERKL['normteile'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_BOLZEN],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_BOLZEN, ...KLAUSUR],
 };

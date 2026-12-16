@@ -24,7 +24,8 @@ describe('Gestaltungstechnik nach Tabellenbuch und Normen-Auszug', () => {
   it('Kapitel im Fach Zeichnungstechnik', () => {
     const k = FAECHER.find((f) => f.id === 'zeichnung')!.kapitel.find((x) => x.id === 'gestaltungstechnik')!;
     expect(k.aufgaben.length).toBeGreaterThanOrEqual(45);
-    expect(new Set(k.aufgaben.map((t) => t.karte)).size).toBe(8);
-    expect(k.aufgaben.filter((t) => t.draw).length).toBe(k.aufgaben.length);
+    expect(new Set(k.aufgaben.map((t) => t.karte)).size).toBe(9); // 8 Karten und die Probeklausur
+    // gtk10 fragt nach dem Teil zur Funktion: Ein Bild würde die Antwort verraten.
+    expect(k.aufgaben.filter((t) => !t.draw).map((t) => t.id)).toEqual(['gtk10']);
   });
 });

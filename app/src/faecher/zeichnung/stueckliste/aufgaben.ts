@@ -227,7 +227,7 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'sl16', karte: 'regeln', stufe: 2, familie: 'kette', title: 'Ganze Stücklistenzeile ausfüllen', src: 'TB S. 249–250, 272, 279',
+    id: 'sl16', karte: 'regeln', stufe: 2, familie: 'kette', title: 'Ganze Stücklistenzeile ausfüllen', src: 'TB S. 249–250, 275, 279',
     gen: () => ({ i: pick([0, 1, 2, 3, 4, 5]), o: o8() }),
     draw: (p) => stueckliste([[String(ZEILEN[p.i].pos), '?', '?', '?', '?'], ['2', '1', 'Deckel', 'LF7 – 002', 'S235JR'], ['1', '1', 'Gehäuse', 'LF7 – 001', 'EN-GJL-200']], { hervor: 0 }),
     loesungsbild: (p) => { const r = ZEILEN[p.i]; return stueckliste([[String(r.pos), String(r.stk), r.ben[0], r.norm[0], r.bem[0]], ['2', '1', 'Deckel', 'LF7 – 002', 'S235JR'], ['1', '1', 'Gehäuse', 'LF7 – 001', 'EN-GJL-200']], { hervor: 0 }); },

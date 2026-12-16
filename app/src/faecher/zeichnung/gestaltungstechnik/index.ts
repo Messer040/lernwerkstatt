@@ -5,6 +5,7 @@ import { eq } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import * as B from './bilder';
 import { MOTIVE } from './bilder';
+import { KLAUSUR } from './klausur';
 
 const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
 
@@ -59,6 +60,7 @@ export const gestaltungstechnik: Kapitel = {
     { id: 'elemente', title: 'Maschinenelemente einbauen', ziel: 'Du gestaltest Lagersitz, Dichtringsitz und Schraubenverbindungsstelle nach Tabellenbuch und Normen-Auszug.', hilfreich: ['kerb'] },
     { id: 'fuegen', title: 'Schweiss-, Klebe- und Lötgerecht', ziel: 'Du legst Nähte nicht in Kerben, vermeidest Nahtanhäufungen und Spalte und belastest Kleb- und Lötstellen auf Abscherung.', hilfreich: ['kerb'] },
     { id: 'montage', title: 'Montage- und prüfgerecht', ziel: 'Du gestaltest kurze Passwege, Fasen, Schlüsselraum, verwechslungssichere Teile und messbare Masse.', hilfreich: ['regeln'] },
+    { id: 'klausur', title: 'Probeklausur Gestaltungstechnik (30 P)', ziel: 'Du beurteilst Guss-, Dreh-, Blech- und Fügeteile, verbesserst sie und weist eine Achse auf Dauerbruch nach.', hilfreich: ['guss', 'spanend', 'kerb', 'fuegen', 'montage'] },
   ],
   erkl: {
     lesen: [
@@ -70,6 +72,6 @@ export const gestaltungstechnik: Kapitel = {
     falle: 'Nicht «möglichst dünn» oder «möglichst stark» ist gut, sondern passend zum Verfahren: gleich dick, gerundet, mit Auslauf, zugänglich.',
     test: 'Frage immer: Kann man es herstellen? Kann man es montieren und prüfen? Hält es (Kerben, Kraftfluss)? Einfach, eindeutig, sicher.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
   begriffe: BEGRIFFE_GT,
 };

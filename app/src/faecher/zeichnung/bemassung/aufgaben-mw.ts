@@ -9,7 +9,7 @@ import { ansatz, deckel, nutlage, rolle, tiefe, type Ansatz, type Deckel, type R
 
 const reihen = (n: number) => [...Array(n)].map(() => mische(6));
 
-/** Rillenkugellager mit passendem Sicherungsring DIN 472 (TB S. 279) und N7 in µm (TB S. 110). Alle mit fester Nutbreite H13. */
+/** Rillenkugellager mit passendem Sicherungsring DIN 472 (Lager TB S. 275, Ring TB S. 279) und N7 in µm (TB S. 110). Alle mit fester Nutbreite H13. */
 export const ROLLEN: (Rolle & { lager: string; n7: [number, number] })[] = [
   { lager: '6208', D: 80, B: 18, s: 2.5, d2: 83.5, m: 2.65, n7: [-9, -39] },
   { lager: '6207', D: 72, B: 17, s: 2.5, d2: 75, m: 2.65, n7: [-9, -39] },
@@ -27,7 +27,7 @@ const fsText = (form: 'E' | 'F', r: number, t: number) => `DIN 509-${form} ${fmt
 export const AUFGABEN_MW: Task[] = [
   task({
     id: 'bm33', karte: 'arten', stufe: 3, familie: 'bild', title: 'Laufrolle bemassen',
-    src: 'nach Machine World S. 343 (9.3.19); TB S. 110, 279; NA S. 288',
+    src: 'nach Machine World S. 343 (9.3.19); TB S. 110, 275, 279; NA S. 288',
     gen: () => ({ ...pick(ROLLEN), o: reihen(4) }),
     draw: (p) => rolle(p),
     loesungsbild: (p) => rolle(p, true),
