@@ -733,6 +733,8 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     ml1: ['Rest = Mass − gewähltes Endmass', 'zuerst 1,00x, dann 1,0x, dann 1,x, dann Einer und Zehner'],
     mn1: ['Messwert = volle mm + Noniusstrich · Noniuswert'],
     mn2: ['Noniusteil = Noniuslänge : n', 'Now = ganze mm − Noniusteil = 1 mm : n'],
+    mq1: ['Winkel = 180° − Anzeige'],
+    mq2: ['Winkel = 180° − Anzeige'],
     mn3: ['Noniusstrich = (Messwert − volle mm) : Now', 'Lage = Messwert + Noniusstrich · Noniusteil'],
     mn4: ['a = L_max − d', 's = a − d'],
     ms1: ['Messwert = Hülse + Trommelstrich · 0,01 mm'],
