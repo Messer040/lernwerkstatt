@@ -710,6 +710,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     wn31: [],
     wn36: ['s ≈ 0,1 · d (leicht)', 's ≈ 0,2 · d (schwer)'],
     wn39: [],
+    wnk2: [], // Passfeder aus der Tabelle, keine Formel
   },
   'zeichnung/federn-keilwellen': {
     fk9: ['h = (D − d) : 2'],
