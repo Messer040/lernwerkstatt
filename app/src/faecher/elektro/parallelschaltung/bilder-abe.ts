@@ -99,3 +99,26 @@ export function zweiQuellen(plusOben2: boolean, fertig: boolean, t: { i1: string
   txt(s, XM + 64, 212, 'U', { fill: C.L, 'font-weight': 600, 'font-size': F });
   return s;
 }
+
+/** Quelle und zwei Widerstände in Reihe mit den Bezugspfeilen I, U, U1, U2. */
+export function bezugReihe(plusOben: boolean, pf: Pfeile = {}, titel = 'Reihenschaltung mit Bezugspfeilen') {
+  const s = blatt(310, titel);
+  const XQ = 70, YT = 90, YB = 285, XE = 570;
+  const a = (n: string): Art => pf[n] ?? 'ok';
+  line(s, XQ, YT, XE, YT, D);
+  line(s, XE, YT, XE, YB, D);
+  line(s, XQ, YB, XE, YB, D);
+  quelle(s, XQ, YT, YB, plusOben);
+  const waag = (n: string, farbe: 'F' | 'M' | 'L', x1: number, x2: number, y: number) => pfeil(s, a(n), farbe, [plusOben ? x1 : x2, y], [plusOben ? x2 : x1, y]);
+  waag('I', 'M', 110, 190, YT - 16);
+  txt(s, 150, YT - 28, 'I', { 'text-anchor': 'middle', fill: C.M, 'font-weight': 600, 'font-size': F });
+  pfeil(s, a('U'), 'L', [XQ + 46, plusOben ? 125 : 250], [XQ + 46, plusOben ? 250 : 125]);
+  txt(s, XQ + 58, 195, 'U', { fill: C.L, 'font-weight': 600, 'font-size': F });
+  [280, 450].forEach((x, k) => {
+    s.append(el('rect', { x: x - 38, y: YT - 14, width: 76, height: 28, rx: 2, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+    txt(s, x, YT - 26, `R${k + 1}`, { 'text-anchor': 'middle', 'font-size': F, 'font-weight': 600 });
+    waag(`U${k + 1}`, 'L', x - 55, x + 55, YT + 38);
+    txt(s, x, YT + 68, `U${k + 1}`, { 'text-anchor': 'middle', fill: C.L, 'font-weight': 600, 'font-size': F });
+  });
+  return s;
+}

@@ -25,7 +25,7 @@ export function koerper(form: Form, mat: string, m: { a?: string; b?: string; c?
     rect(s, x, y, w, h, f);
     if (m.a) massH(s, x, x + w, y + h + 34, m.a, y + h + 4);
     if (m.c) massV(s, y, y + h, x - 30, m.c, x - 4);
-    if (m.b) txt(s, x + w + dx / 2 + 14, y + dy / 2 + 2, m.b, { fill: C.L, 'font-size': 18 });
+    if (m.b) txt(s, x + w + dx / 2 + 10, y + h + dy / 2 + 18, m.b, { fill: C.L, 'font-size': 18 });
   } else if (form === 'zylinder' || form === 'rohr') {
     const x = 140, y = 70, w = 340, h = 110;
     rect(s, x, y, w, h, f, 4);

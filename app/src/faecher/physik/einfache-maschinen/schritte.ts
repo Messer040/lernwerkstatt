@@ -88,7 +88,7 @@ const rollen = (typ: 'fest' | 'lose' | 'zug', n: number, z: Z): Schritt[] => (ty
     { cap: `Ziehst du ${l('1 m')} Seil, steigt die Last um ${l('1 m')}. Darum ist ${f(`${z.F} = F_G`)}. Die Rolle ändert nur die Richtung.`, bild: () => seilWeg(1, z.s) },
   ]
   : [
-    { cap: `Zähle die ${l('tragenden Stränge')} (blau). Das Zugseil nach unten zählt nicht. Hier sind es n = ${n}.`, bild: () => rolle({ typ, n, F: z.F, FG: 'F_G', hl: true, anzahl: false }) },
+    { cap: `Zähle die ${l('tragenden Stränge')} (blau). ${typ === 'lose' ? 'Das Zugseil zieht hier nach oben und trägt mit, es zählt also auch.' : 'Das Zugseil nach unten zählt nicht.'} Hier sind es n = ${n}.`, bild: () => rolle({ typ, n, F: z.F, FG: 'F_G', hl: true, anzahl: false }) },
     { cap: `Die Last verteilt sich auf ${n} Stränge. Jeder trägt gleich viel, also ist die Zugkraft ohne Reibung ${f(`1/${n}`)} der ganzen Last.`, bild: () => rolle({ typ, n, F: z.F, FG: 'F_G', hl: true, anzahl: false }) },
     { cap: `Steigt die Last um ${l('h')}, wird jeder Strang um ${l('h')} kürzer. Du ziehst also ${l(`${n} · h`)} Seil heraus.`, bild: () => seilWeg(n, z.s) },
     { cap: GOLD(z), bild: kw(n, z, 'F_G', `${n} · h`) },
@@ -131,7 +131,7 @@ for (const id of ['m26', 'm31']) PLAN[id] = () => [...SCHRAUBE, { cap: `Hier zie
 export const MIT_PRINZIP = Object.keys(PLAN);
 
 const UM: [RegExp, Omit<ErklEigen, 'schritte'>][] = [
-  [/^m([1-9]|3[345]|42)$/, { alltag: 'Storen hochziehen: Mit mehr Rollen geht es leichter, aber du ziehst viel mehr Schnur durch die Hand.', falle: 'Das Zugseil mitzählen. Es zählen nur die Stränge, an denen die Last hängt.', test: 'n tragende Stränge: Kraft durch n, Seilweg mal n. Die Arbeit bleibt gleich.' }],
+  [/^m([1-9]|3[345]|42)$/, { alltag: 'Storen hochziehen: Mit mehr Rollen geht es leichter, aber du ziehst viel mehr Schnur durch die Hand.', falle: 'Falsch zählen. Es zählen nur Stränge, an denen die Last hängt. Ein Zugseil nach unten trägt nicht, ein Zugseil nach oben (lose Rolle) trägt mit.', test: 'n tragende Stränge: Kraft durch n, Seilweg mal n. Die Arbeit bleibt gleich.' }],
   [/^m(2[123]|37)$/, { alltag: 'Ein Türkeil: Du schiebst ihn leicht unter die Tür, er drückt sehr stark nach oben.', falle: 'tan β und sin β verwechseln. Beim Keil sind s_1 und h die Katheten, darum tan β.', test: 'Schlanker Keil (kleines β): kleiner Hub, grosse Kraft.' }],
   [/^m(2[4-9]|3[012])$/, { alltag: 'Ein Wagenheber: Du kurbelst lange, das Auto steigt nur wenig. Dafür reicht deine Handkraft.', falle: 'Durchmesser und Radius verwechseln. Mit Hebellänge l: 2 · π · l. Mit Handrad d: π · d.', test: 'Eine Umdrehung: Hand macht einen Kreis, Spindel steigt um P. F_1 · 2 · π · l = F_2 · P.' }],
 ];
