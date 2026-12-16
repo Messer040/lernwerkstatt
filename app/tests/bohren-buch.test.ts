@@ -5,7 +5,7 @@ import { findeKapitel } from '../src/faecher';
 import type { NumAsk } from '../src/core/types';
 import {
   anschnitt, anschnittTb, antrieb, drehzahl, hauptzeit, kcAus, kcTabelle, leistung, naechsteStufe, querschnitt, reibzugabe,
-  schnittkraft, spandicke, vorschubgeschw, weg, zeitspan, zwischen, RB_BOHREN, RB_D, STUFEN,
+  schnittkraft, spandicke, vorschubgeschw, weg, zeitspan, zwischen, GEWINDE, RB_BOHREN, RB_D, STUFEN,
 } from '../src/faecher/fertigung/bohren/rechnen';
 
 const kap = findeKapitel('fertigung', 'bohren')!;
@@ -120,5 +120,15 @@ describe('Bohren: Tabellenbuch, Fachkunde, Prüfung', () => {
   });
   it('QN Mathematik Repetition Nr. 3: d 30, σ 118° → Anschnitt 9 mm', () => {
     expect(werte('bo22')[0]).toBeCloseTo(9.01, 2);
+  });
+});
+
+describe('Bohren: Gewinde (TB S. 214, 344)', () => {
+  it('Kernlochbohrer = d − P (auf 0,05 mm), Vorbohren zum Formen liegt zwischen Kernloch und Nenn-⌀', () => {
+    for (const g of GEWINDE) {
+      expect(Math.abs(g.kern - (g.d - g.P))).toBeLessThanOrEqual(0.0501);
+      expect(g.form).toBeGreaterThan(g.kern); expect(g.form).toBeLessThan(g.d);
+      expect(Math.abs(g.form - (g.d - 0.45 * g.P))).toBeLessThan(0.03); // Tippfehler in der Tabelle würden auffallen
+    }
   });
 });

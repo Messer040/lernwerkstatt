@@ -121,3 +121,17 @@ export const weg = {
   /** Senken: L = l + l_a */
   senken: (l: number, la: number) => l + la,
 };
+
+// ---------- Gewinde (TB S. 214, 344, 348) ----------
+/** Regelgewinde: Nenn-⌀, Steigung, Kernlochbohrer zum Gewindebohren (TB S. 214), Vorbohr-⌀ zum Gewindeformen (TB S. 344). */
+export const GEWINDE: { d: number; P: number; kern: number; form: number }[] = [
+  { d: 5, P: 0.8, kern: 4.2, form: 4.65 }, { d: 6, P: 1, kern: 5, form: 5.55 }, { d: 8, P: 1.25, kern: 6.8, form: 7.45 },
+  { d: 10, P: 1.5, kern: 8.5, form: 9.35 }, { d: 12, P: 1.75, kern: 10.2, form: 11.2 }, { d: 16, P: 2, kern: 14, form: 15.1 },
+];
+/** Anschnittlänge des Gewindebohrers als Vielfaches der Steigung (TB S. 344). */
+export const ANSCHNITT_FORM = { A: 7, B: 4.5, C: 2.5, D: 4.5, E: 1.75 } as const;
+/** v_c beim Gewindebohren, HSSE-PM beschichtet (TB S. 348, Startwerte). */
+export const VC_GEWINDE: { name: string; vc: number }[] = [
+  { name: 'Baustahl, R_m bis 500 N/mm²', vc: 25 }, { name: 'Vergütungsstahl, R_m bis 650 N/mm²', vc: 15 },
+  { name: 'Gusseisen mit Lamellengrafit', vc: 25 }, { name: 'CuZn-Legierung', vc: 30 },
+];

@@ -29,9 +29,9 @@ function rechteckSchnitt(pts: [number, number][], x0: number, x1: number, y0: nu
   return pts;
 }
 
-/** Drehsinn als orange Ellipsenbogen um eine senkrechte Achse bei (x, y). */
+/** Drehsinn rechts (von oben im Uhrzeigersinn, vorne also nach links) als oranger Ellipsenbogen um eine senkrechte Achse bei (x, y). */
 function drehsinn(s: S, x: number, y: number, rx: number, label?: string) {
-  pfad(s, `M ${x - rx} ${y} A ${rx} 12 0 0 0 ${x + rx} ${y}`, { stroke: C.V, 'stroke-width': 2.6, 'marker-end': ref(s, 'V') });
+  pfad(s, `M ${x + rx} ${y} A ${rx} 12 0 0 1 ${x - rx} ${y}`, { stroke: C.V, 'stroke-width': 2.6, 'marker-end': ref(s, 'V') });
   if (label) txt(s, x + rx + 8, y + 8, label, { fill: C.V, 'font-weight': 600 });
 }
 
@@ -88,8 +88,8 @@ export function bohrer(o: BohrerOpt = {}): S {
   if (o.f) geschw(s, cx + R + 60, 120, cx + R + 60, 190, o.f, cx + R + 72, 165);
   if (o.vc) {
     // Schnittgeschwindigkeit am Umfang: Bogen um die Schneidenecken
-    pfad(s, `M ${cx - R - 6} ${yE - 14} A ${R + 6} 12 0 0 0 ${cx + R + 6} ${yE - 14}`, { stroke: C.V, 'stroke-width': 2.6, 'marker-end': ref(s, 'V') });
-    txt(s, cx - R - 14, yE - 8, o.vc, { fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
+    pfad(s, `M ${cx + R + 6} ${yE - 14} A ${R + 6} 12 0 0 1 ${cx - R - 6} ${yE - 14}`, { stroke: C.V, 'stroke-width': 2.6, 'marker-end': ref(s, 'V') });
+    txt(s, cx - R - 22, yE - 8, o.vc, { fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
   }
   // Spitzenwinkel: Verlängerungen der Hauptschneiden unter der Spitze
   if (o.sigmaText) {
@@ -226,19 +226,19 @@ export function schneide(o: { h?: string; b?: string; fz?: string; sigma?: strin
     pfad(s, `M ${ax} ${yS + r} A ${r} ${r} 0 0 1 ${ax - r * Math.sin(a)} ${yS + r * Math.cos(a)}`, { stroke: C.INK, 'stroke-width': 1.6 });
     txt(s, ax + 8, yS + r + 24, o.sigma, { 'font-weight': 600 });
   }
-  // --- rechts: Ansicht von unten, zwei Schneiden, F_c in der Mitte der Schneide ---
+  // --- rechts: Ansicht von unten, zwei Schneiden, F_c in der Mitte der Schneide. Rechtsschneidend: von unten im Gegenuhrzeigersinn ---
   const kx = 500, ky = 170, kr = 110;
   s.append(el('circle', { cx: kx, cy: ky, r: kr, fill: WZ, stroke: WZR, 'stroke-width': 2 }));
   line(s, kx - kr, ky, kx + kr, ky, { stroke: C.INK, 'stroke-width': 3 });
   s.append(el('circle', { cx: kx, cy: ky, r: 4, fill: C.INK }));
   if (o.fc) {
-    kraft(s, kx + kr / 2, ky, kx + kr / 2, ky + 80, undefined);
-    kraft(s, kx - kr / 2, ky, kx - kr / 2, ky - 80, undefined);
-    txt(s, kx + kr / 2 + 10, ky + 60, o.fc, { fill: C.F, 'font-weight': 700 });
-    txt(s, kx - kr / 2 - 10, ky - 50, o.fc, { fill: C.F, 'font-weight': 700, 'text-anchor': 'end' });
+    kraft(s, kx + kr / 2, ky, kx + kr / 2, ky - 80, undefined);
+    kraft(s, kx - kr / 2, ky, kx - kr / 2, ky + 80, undefined);
+    txt(s, kx + kr / 2 + 10, ky - 36, o.fc, { fill: C.F, 'font-weight': 700 });
+    txt(s, kx - kr / 2 - 10, ky + 50, o.fc, { fill: C.F, 'font-weight': 700, 'text-anchor': 'end' });
   }
   if (o.vc) {
-    pfad(s, `M ${kx + kr + 14} ${ky - 50} A ${kr + 14} ${kr + 14} 0 0 1 ${kx + kr + 14} ${ky + 50}`, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
+    pfad(s, `M ${kx + kr + 14} ${ky + 50} A ${kr + 14} ${kr + 14} 0 0 0 ${kx + kr + 14} ${ky - 50}`, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
     txt(s, kx + kr - 6, ky - kr + 4, o.vc, { fill: C.V, 'font-weight': 700 });
   }
   if (o.d) massH(s, kx - kr, kx + kr, ky + kr + 50, o.d, ky + 6, ky + 6);
@@ -340,4 +340,27 @@ export function reibahle(o: { hand?: boolean; drall?: 'gerade' | 'links'; namen?
     klammer(x0, xS, 'Schaft', !!o.hand);
   }
   return gross(s, 22);
+}
+
+/** Gewindebohrer im Schnitt: Kernloch, Gewinde und Anschnitt. sack: Sackloch statt Durchgangsloch. */
+export function gewindebohrer(o: { sack?: boolean; D?: string; kern?: string; la?: string } = {}): S {
+  const s = blatt(o.kern ? 430 : 400, 'Gewindebohren');
+  const cx = 260, R = 62, r = 50, top = 130, unten = 360, boden = o.sack ? 320 : unten, la = 60, yT = 280;
+  s.append(el('rect', { x: 110, y: top, width: 300, height: unten - top, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': 2 }));
+  poly(s, o.sack ? [[cx - r, top], [cx + r, top], [cx + r, boden], [cx, boden + 28], [cx - r, boden]] : [[cx - r, top], [cx + r, top], [cx + r, unten], [cx - r, unten]], 'white', { 'stroke-width': 2 });
+  // fertiges Gewinde oben (Aussendurchmesser)
+  poly(s, [[cx - R, top], [cx + R, top], [cx + R, yT - la], [cx - R, yT - la]], 'white', { 'stroke-width': 1.2 });
+  // Werkzeug: Schaft, Gewindeteil, kegeliger Anschnitt
+  poly(s, [[cx - 34, 60], [cx + 34, 60], [cx + 34, 118], [cx - 34, 118]], '#c8ccd2');
+  const zahn: [number, number][] = [], n = 8, y0 = 118, st = (yT - y0) / n;
+  const rand = (y: number) => (y <= yT - la ? R - 2 : R - 2 - ((y - yT + la) / la) * 17);
+  for (let i = 0; i < n; i++) zahn.push([rand(y0 + i * st) - 11, y0 + i * st], [rand(y0 + (i + 0.5) * st), y0 + (i + 0.5) * st]);
+  zahn.push([rand(yT) - 8, yT]);
+  poly(s, [...zahn.map(([x, y]) => [cx + x, y] as [number, number]), ...[...zahn].reverse().map(([x, y]) => [cx - x, y] as [number, number])], WZ, { stroke: WZR });
+  mittellinie(s, cx, 44, cx, o.kern ? 374 : 384);
+  drehsinn(s, cx, 84, 50);
+  if (o.D) massH(s, cx - R, cx + R, 26, o.D, top, top);
+  if (o.kern) massH(s, cx - r, cx + r, 412, o.kern, unten, unten);
+  if (o.la) { hilf(s, cx + R, 470, yT - la); hilf(s, cx + r, 470, yT); strecke(s, 460, yT - la, yT, o.la); }
+  return gross(s, 18);
 }
