@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { KLAUSUR } from './klausur';
 
 export const parallelschaltung: Kapitel = {
   id: 'parallel',
@@ -24,7 +25,8 @@ export const parallelschaltung: Kapitel = {
     { id: 'gleich', title: 'Gleiche Bauteile und Unterbruch', ziel: 'Du rechnest gleiche Lampen parallel im Kopf und erklärst, was bei einer durchgebrannten Lampe passiert.', hilfreich: ['strom'] },
     { id: 'praxis', title: 'Geräte am Netz, Sicherung, Kurzschluss', ziel: 'Du rechnest den Strom einer Steckdosenleiste, prüfst die Sicherung und erklärst den Kurzschluss.', hilfreich: ['strom'] },
     { id: 'gemischt', title: 'Gemischte Schaltung', ziel: 'Du fasst eine gemischte Schaltung schrittweise zusammen und rechnest Ströme und Teilspannungen.', hilfreich: ['ersatz', 'strom'] },
+    { id: 'klausur', title: 'Probetest Parallelschaltung (30 P)', ziel: 'Du löst einen Test wie das Arbeitsblatt ABE 1/14: Bezugspfeile, Formeln, Anwendungen, Eigenschaften, Knotenpunktregel, Motor an zwei Quellen und Rechnen.', hilfreich: ['ersatz', 'strom', 'gleich', 'praxis'] },
   ],
   erkl: ERKL['parallel'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };

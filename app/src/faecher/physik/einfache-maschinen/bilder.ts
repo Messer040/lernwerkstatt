@@ -6,7 +6,7 @@ export { ebene } from '../reibung/bilder';
 
 type S = SVGSVGElement;
 const rad = (d: number) => (d * Math.PI) / 180;
-const kl = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) => txt(s, x, y, t, { 'font-size': 13, ...o });
+const kl = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) => txt(s, x, y, t, { 'font-size': 17, ...o });
 const HOLZ = { fill: '#f0c987', stroke: '#8a6a3a' };
 const GRUEN = { fill: '#b9d7a8', stroke: '#3b6d11' };
 const STAHL = { fill: C.STAHL, stroke: C.STAHLRAND };
@@ -60,54 +60,54 @@ export function rolle(o: { typ: 'fest' | 'lose' | 'zug'; n?: number; F?: string;
     seil(s, 320, 210, 320, 232);
     kiste(s, 298, 232, 44, 38);
     if (o.FG) kraft(s, 320, 270, 320, 304, o.FG, 328, 302);
-    if (o.anzahl !== false) txt(s, 270, 135, `${n} tragende Seile`, { 'text-anchor': 'end', 'font-size': 14, fill: C.L });
+    if (o.anzahl !== false) txt(s, 270, 135, `${n} tragende Seile`, { 'text-anchor': 'end', 'font-size': 17, fill: C.L });
     kl(s, 465, 60, 'Schema', { fill: C.GRAU, 'font-size': 15 });
   }
-  if (o.h) txt(s, 60, 240, o.h, { 'font-size': 14, fill: C.L });
-  if (o.m) txt(s, 60, 262, o.m, { 'font-size': 14 });
-  if (o.x) txt(s, 60, 284, o.x, { 'font-size': 14 });
+  if (o.h) txt(s, 60, 240, o.h, { 'font-size': 17, fill: C.L });
+  if (o.m) txt(s, 60, 262, o.m, { 'font-size': 17 });
+  if (o.x) txt(s, 60, 284, o.x, { 'font-size': 17 });
   return s;
 }
 
 /** Keilstempel schiebt einen Seitenschieber. */
 export function keil(p: { al: number; F1: number }, o: { F1?: string; F2?: string; note?: string } = {}) {
-  const s = blatt(300, 'Keilstempel'), a = rad(p.al), x0 = 200, yT = 40, H = 200, W = H * Math.tan(a);
+  const s = blatt(315, 'Keilstempel'), a = rad(p.al), x0 = 200, yT = 40, H = 200, W = H * Math.tan(a);
   s.append(el('rect', { x: 120, y: 20, width: 30, height: 260, fill: ref(s, 'hat'), stroke: '#555' }));
   boden(s, 120, 262, 420, 18);
   s.append(el('polygon', { points: `150,${yT} ${x0},${yT} ${x0 + W},${yT + H} 150,${yT + H}`, ...HOLZ }));
-  kl(s, 156, yT + 120, 'Keilstempel', { 'font-size': 13 });
+  kl(s, 156, yT + 188, 'Keilstempel', { 'font-size': 17 });
   s.append(
     el('polygon', {
       points: `${x0 + W + 4},${yT + H} ${x0 + 4 + W * 0.35},${yT + H * 0.35} ${x0 + W + 120},${yT + H * 0.35} ${x0 + W + 120},${yT + H}`,
       ...STAHL,
     }),
   );
-  kl(s, x0 + W + 60, yT + H - 14, 'Schieber', { 'font-size': 13, 'text-anchor': 'middle' });
+  kl(s, x0 + W + 60, yT + H - 14, 'Schieber', { 'font-size': 17, 'text-anchor': 'middle' });
   kraft(s, 175, yT - 30, 175, yT + 30, o.F1 ?? `F_1 = ${fmt(p.F1)} N`, 185, yT - 14);
   kraft(s, x0 + W + 124, yT + H * 0.65, x0 + W + 200, yT + H * 0.65, o.F2 ?? 'F_2 = ?', x0 + W + 150, yT + H * 0.65 - 12);
   s.append(el('path', { d: `M${x0},${yT + 60} A60,60 0 0 0 ${x0 + 60 * Math.sin(a)},${yT + 60 * Math.cos(a)}`, fill: 'none', stroke: C.INK }));
   line(s, x0, yT, x0, yT + 80, { stroke: '#777', 'stroke-dasharray': '4 3' });
-  kl(s, x0 + 6, yT + 80, `β = ${p.al}°`);
-  if (o.note) kl(s, 560, 290, o.note, { 'font-size': 12, 'text-anchor': 'end' });
+  kl(s, x0 + 48 * Math.tan(a) + 14, yT + 52, `β = ${p.al}°`);
+  if (o.note) kl(s, 540, 302, o.note, { 'font-size': 17, 'text-anchor': 'end' });
   return s;
 }
 
 /** Spindelpresse mit Handrad (Durchmesser d) und Steigung P. */
 export function spindelpresse(p: { d: number; P: number | string; F1: number | string }, o: { F1?: string; F2?: string; note?: string } = {}) {
-  const s = blatt(300, 'Spindelpresse'), cx = 320, R = Math.min(170, p.d * 0.25 + 60);
+  const s = blatt(315, 'Spindelpresse'), cx = 320, R = Math.min(170, p.d * 0.25 + 60);
   boden(s, 140, 270, 360, 12);
-  [cx - 120, cx + 120].forEach((x) => s.append(el('rect', { x: x - 10, y: 80, width: 20, height: 190, fill: C.GESTELL, stroke: '#555' })));
-  s.append(el('rect', { x: cx - 140, y: 80, width: 280, height: 24, ...GRUEN }));
+  [cx - 155, cx + 155].forEach((x) => s.append(el('rect', { x: x - 10, y: 80, width: 20, height: 190, fill: C.GESTELL, stroke: '#555' })));
+  s.append(el('rect', { x: cx - 172, y: 80, width: 344, height: 24, ...GRUEN }));
   line(s, cx, 30, cx, 210, { stroke: '#555', 'stroke-width': 14 });
   for (let y = 40; y < 200; y += 8) line(s, cx - 7, y, cx + 7, y + 4, { stroke: '#bbb' });
   s.append(el('ellipse', { cx, cy: 50, rx: R, ry: 12, fill: 'none', stroke: '#c99a3a', 'stroke-width': 6 }));
   s.append(el('rect', { x: cx - 50, y: 210, width: 100, height: 20, ...GRUEN }));
   kiste(s, cx - 30, 240, 60, 30);
-  kraft(s, cx + R - 60, 72, cx + R + 10, 72, o.F1 ?? `F_1 = ${p.F1} N`, cx + R + 18, 77, { 'font-size': 13 });
-  kraft(s, cx + 40, 190, cx + 40, 236, o.F2 ?? 'F_2 = ?', cx + 58, 218, { 'font-size': 13 });
+  kraft(s, cx + R - 60, 72, cx + R + 10, 72, o.F1 ?? `F_1 = ${p.F1} N`, cx + R + 18, 77, { 'font-size': 17 });
+  kraft(s, cx + 40, 190, cx + 40, 236, o.F2 ?? 'F_2 = ?', cx + 50, 204, { 'font-size': 17 });
   massH(s, cx - R, cx + R, 24, `d = ${p.d}`, 50);
-  txt(s, cx - 150, 150, `P = ${typeof p.P === 'number' ? fmt(p.P) : p.P} mm`, { fill: C.L, 'font-size': 14, 'text-anchor': 'end' });
-  if (o.note) kl(s, 30, 290, o.note, { 'font-size': 12 });
+  txt(s, cx - 178, 150, `P = ${typeof p.P === 'number' ? fmt(p.P) : p.P} mm`, { fill: C.L, 'font-size': 17, 'text-anchor': 'end' });
+  if (o.note) kl(s, 140, 302, o.note, { 'font-size': 17 });
   return s;
 }
 
@@ -124,15 +124,15 @@ export function abzieher(p: { F1: number; l: number }, o: { F1?: string } = {}) 
   kraft(s, cx - L, 24, cx - L + 60, 24);
   kraft(s, cx + L, 58, cx + L - 60, 58);
   const t = o.F1 ?? `F_1 = ${p.F1} N`;
-  txt(s, cx - L, 14, t, { fill: C.F, 'font-weight': 600, 'font-size': 13 });
-  txt(s, cx + L, 80, t, { fill: C.F, 'font-weight': 600, 'font-size': 13, 'text-anchor': 'end' });
-  txt(s, cx + 16, 72, `Hebel ${p.l} mm`, { fill: C.L, 'font-size': 13 });
+  txt(s, cx - L + 70, 28, t, { fill: C.F, 'font-weight': 600, 'font-size': 17 });
+  txt(s, cx + L - 70, 66, t, { fill: C.F, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'end' });
+  txt(s, cx + 16, 102, `Hebel ${p.l} mm`, { fill: C.L, 'font-size': 17 });
   return s;
 }
 
 /** Scheren-Wagenheber (Rhombus) mit waagrechter Spindel. */
 export function wagenheber(p: { w: number; h: number; r: number; FG: number; g: string }, o: { FG?: string } = {}) {
-  const s = blatt(330, 'Scheren-Wagenheber'), cx = 300, hw = (p.w / 2) * 0.45, hh = (p.h / 2) * 0.45, cy = 165;
+  const s = blatt(345, 'Scheren-Wagenheber'), cx = 300, hw = (p.w / 2) * 0.45, hh = (p.h / 2) * 0.45, cy = 165;
   boden(s, cx - 160, cy + hh + 30, 320, 10);
   s.append(el('polygon', { points: `${cx - 30},${cy + hh + 30} ${cx + 30},${cy + hh + 30} ${cx},${cy + hh}`, fill: C.GESTELL, stroke: '#555' }));
   const A = [cx, cy - hh], B = [cx - hw, cy], D = [cx + hw, cy], Cc = [cx, cy + hh];
@@ -141,15 +141,15 @@ export function wagenheber(p: { w: number; h: number; r: number; FG: number; g: 
   line(s, B[0] - 20, cy, D[0] + 40, cy, { stroke: '#555', 'stroke-width': 5 });
   s.append(el('circle', { cx: D[0] + 60, cy: cy + 40, r: 20, fill: 'none', stroke: '#777', 'stroke-dasharray': '4 3' }));
   line(s, D[0] + 40, cy, D[0] + 60, cy + 40, { stroke: '#555', 'stroke-width': 3 });
-  txt(s, D[0] + 86, cy + 46, `r = ${p.r}`, { fill: C.L, 'font-size': 13 });
+  txt(s, D[0] + 86, cy + 46, `r = ${p.r}`, { fill: C.L, 'font-size': 17 });
   kraft(s, cx, cy - hh - 50, cx, cy - hh - 8, o.FG ?? `F_G = ${p.FG} kN`, cx + 10, cy - hh - 30);
-  txt(s, A[0] + 10, A[1] + 4, 'A', { 'font-weight': 600 });
+  txt(s, A[0] - 14, A[1], 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, B[0] - 22, B[1] - 8, 'B', { 'font-weight': 600 });
-  txt(s, A[0] - 8 - hw / 2, (A[1] + B[1]) / 2 - 6, 'F_I', { fill: C.F, 'font-weight': 600, 'font-size': 13, 'text-anchor': 'end' });
-  txt(s, D[0] + 12, D[1] - 10, 'F_2', { fill: C.F, 'font-weight': 600, 'font-size': 13 });
-  massH(s, B[0], D[0], cy + hh + 56, `${p.w}`, cy);
+  txt(s, A[0] - 8 - hw / 2, (A[1] + B[1]) / 2 - 6, 'F_I', { fill: C.F, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'end' });
+  txt(s, D[0] + 12, D[1] - 10, 'F_2', { fill: C.F, 'font-weight': 600, 'font-size': 17 });
+  massH(s, B[0], D[0], cy + hh + 68, `${p.w}`, cy);
   massV(s, A[1], Cc[1], B[0] - 50, `${p.h}`, cx);
-  txt(s, 30, 30, `Spindel ${p.g}`, { 'font-size': 13 });
+  txt(s, 30, 30, `Spindel ${p.g}`, { 'font-size': 17 });
   return s;
 }
 
@@ -161,7 +161,7 @@ export function hebelSpindel(p: { FH: number; l: number; P: number; eta: number 
   s.append(el('rect', { x: 306, y: 92, width: 28, height: 120, fill: '#cfe0f3', stroke: C.STAHLRAND }));
   for (let y = 100; y < 210; y += 9) line(s, 306, y + 5, 334, y - 3, { stroke: C.STAHLRAND });
   kiste(s, 275, 48, 90, 44);
-  txt(s, 320, 75, 'Last', { 'text-anchor': 'middle', 'font-size': 13 });
+  txt(s, 320, 75, 'Last', { 'text-anchor': 'middle', 'font-size': 17 });
   kraft(s, 320, 2, 320, 46, 'F_2 = ?', 330, 22);
   balken(s, 320, 535, 150, 12);
   s.append(el('rect', { x: 520, y: 138, width: 28, height: 24, rx: 6, fill: '#444' }));
@@ -169,9 +169,8 @@ export function hebelSpindel(p: { FH: number; l: number; P: number; eta: number 
   massH(s, 320, 534, 118, `l = ${p.l}`, 142);
   line(s, 340, 181, 372, 181);
   line(s, 340, 190, 372, 190);
-  txt(s, 378, 191, `Steigung P = ${p.P}`, { 'font-size': 13, fill: C.L });
-  txt(s, 30, 285, `η = ${fmt(p.eta, 2)}`, { 'font-size': 14 });
-  kl(s, 350, 285, 'F_1 wirkt am Umfang des Hebelkreises', { 'font-size': 12, fill: C.GRAU });
+  txt(s, 378, 191, `Steigung P = ${p.P}`, { 'font-size': 17, fill: C.L });
+  txt(s, 130, 264, `η = ${fmt(p.eta, 2)}`, { 'font-size': 17 });
   return s;
 }
 
@@ -195,13 +194,14 @@ export function stellkeil(o: { F?: string; FG?: string; h?: string; s?: string }
   if (o.h) {
     line(s, 420, 60, 470, 60, { stroke: '#777', 'stroke-dasharray': '4 3' });
     line(s, 420, 40, 470, 40, { stroke: '#777', 'stroke-dasharray': '4 3' });
-    massV(s, 40, 60, 470, o.h, 420);
+    massV(s, 40, 60, 470, '', 420);
+    txt(s, 484, 56, o.h, { fill: C.L, 'font-size': 17 });
   }
   return s;
 }
 
 /** Kraft-Weg-Diagramm (Rechenbuch S. 91, Bild 1): zugeführte und abgegebene Arbeit als zwei flächengleiche Rechtecke. */
-export function kwDiagramm(p: { F1: number; s1: number; F2: number; s2: number }, o: { F1?: string; s1?: string; F2?: string; s2?: string } = {}) {
+export function kwDiagramm(p: { F1: number; s1: number; F2: number; s2: number }, o: { F1?: string; s1?: string; F2?: string; s2?: string; W1?: string; W2?: string } = {}) {
   const s = blatt(330, 'Kraft-Weg-Diagramm'), x0 = 110, y0 = 270, w = 430, hh = 230;
   const sMax = Math.max(p.s1, p.s2) * 1.15, FMax = Math.max(p.F1, p.F2) * 1.15;
   const X = (v: number) => x0 + (v / sMax) * w, Y = (v: number) => y0 - (v / FMax) * hh;
@@ -215,7 +215,8 @@ export function kwDiagramm(p: { F1: number; s1: number; F2: number; s2: number }
   txt(s, x0 - 8, Y(p.F2) + 6, o.F2 ?? `${fmt(p.F2)} N`, { 'text-anchor': 'end', 'font-size': 15 });
   txt(s, X(p.s1), y0 + 22, o.s1 ?? `${fmt(p.s1)} m`, { 'text-anchor': 'middle', 'font-size': 15 });
   txt(s, X(p.s2), y0 + 22, o.s2 ?? `${fmt(p.s2)} m`, { 'text-anchor': 'middle', 'font-size': 15 });
-  txt(s, p.s2 < p.s1 ? (X(p.s2) + X(p.s1)) / 2 : (x0 + X(p.s1)) / 2, (Y(p.F1) + y0) / 2 + 8, 'W_1 = F_1 · s_1', { 'text-anchor': 'middle', fill: C.L, 'font-weight': 600, 'font-size': 15 });
-  txt(s, (x0 + X(p.s2)) / 2, Y(p.F2) + 26, 'W_2 = F_2 · s_2', { 'text-anchor': 'middle', fill: C.F, 'font-weight': 600, 'font-size': 15 });
+  txt(s, p.s2 < p.s1 ? (X(p.s2) + X(p.s1)) / 2 : (x0 + X(p.s1)) / 2, (Y(p.F1) + y0) / 2 + 8, o.W1 ?? 'W_1 = F_1 · s_1', { 'text-anchor': 'middle', fill: C.L, 'font-weight': 600, 'font-size': 15 });
+  const eng = X(p.s2) - x0 < 125; // schmales Rechteck: Beschriftung rechts daneben
+  txt(s, eng ? X(p.s2) + 10 : (x0 + X(p.s2)) / 2, Y(p.F2) + 26, o.W2 ?? 'W_2 = F_2 · s_2', { 'text-anchor': eng ? 'start' : 'middle', fill: C.F, 'font-weight': 600, 'font-size': 15 });
   return s;
 }

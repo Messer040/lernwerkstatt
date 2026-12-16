@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { KLAUSUR } from './klausur';
 
 export const reihenschaltung: Kapitel = {
   id: 'reihe',
@@ -23,7 +24,8 @@ export const reihenschaltung: Kapitel = {
     { id: 'vorwid', title: 'Vorwiderstand', ziel: 'Du bestimmst den Vorwiderstand für Lampe, Lötkolben, Relais und LEDs.', hilfreich: ['teil'] },
     { id: 'gleich', title: 'Gleiche Bauteile, Brücken, Schalter', ziel: 'Du rechnest Lampenketten und Zellen in Reihe und erklärst, was bei Brücke und Unterbruch passiert.', hilfreich: ['teil'] },
     { id: 'fehler', title: 'Einheiten sicher', ziel: 'Du schreibst zu jedem Resultat die richtige Einheit: Ω, V, A.' },
+    { id: 'klausur', title: 'Probetest Reihenschaltung (30 P)', ziel: 'Du löst einen Test im Stil der Arbeitsblätter: Bezugspfeile, Formeln, Messgeräte, Eigenschaften, Maschenregel, Messwerte, Vorwiderstand und Rechnen. Die Punkte stehen im Titel.', hilfreich: ['teil', 'vorwid'] },
   ],
   erkl: ERKL['reihe'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };

@@ -3,6 +3,7 @@
 import type { Kapitel } from '../../../core/types';
 import { eq, l as sp, m as st, r as ev } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { KLAUSUR } from './klausur';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 
 export const gemischt: Kapitel = {
@@ -26,8 +27,9 @@ export const gemischt: Kapitel = {
     { id: 'schalter', title: 'Messschaltung mit Schaltern', ziel: 'Du sagst und rechnest, was passiert, wenn ein Schalter einen Widerstand überbrückt oder ein Zweig unterbrochen wird.', hilfreich: ['ersatz'] },
     { id: 'teiler', title: 'Belasteter Spannungsteiler', ziel: 'Du rechnest den Spannungsteiler mit Last als gemischte Schaltung, mit Querstrom und Querstromverhältnis.', hilfreich: ['zweig'] },
     { id: 'pruefung', title: 'Prüfungsaufgaben (QN-Stil)', ziel: 'Du löst gemischte Schaltungen wie an der Prüfung: geg., ges., Formel, Einsetzen mit Einheiten, Resultat.', hilfreich: ['ersatz', 'zweig'] },
+    { id: 'klausur', title: 'Probetest Gemischte Schaltungen (30 P)', ziel: 'Du löst einen Test im Stil der Arbeitsblätter: Aufbau erkennen, Eigenschaften, Ersatzwiderstand, Ströme und Spannungen, Messwerte und Vorwiderstand. Die Punkte stehen im Titel.', hilfreich: ['ersatz', 'zweig', 'schalter'] },
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };

@@ -9,7 +9,7 @@ export const korrosion: Kapitel = {
   formeln: [
     { name: 'Elektrochemische Korrosion', f: 'Metall + Elektrolyt + Sauerstoff', g: 'Schon ein dünner Feuchtigkeitsfilm genügt als Elektrolyt.' },
     { name: 'Spannung im galvanischen Element', f: 'U = E<sub>edel</sub> − E<sub>unedel</sub>', g: 'U in V, E = Normalpotenzial in V. Beispiel Zn/Cu: 0,34 V − (−0,76 V) = 1,10 V' },
-    { name: 'Anode und Katode', f: 'unedler = Anode (löst sich auf) · edler = Katode', g: 'Spannungsreihe: links unedel (Mg −2,37 · Al −1,66 · Zn −0,76 · Fe −0,44), rechts edel (Cu +0,34 · Ag +0,80 · Au +1,50)' },
+    { name: 'Anode und Katode', f: 'unedler = Anode (löst sich auf) · edler = Katode', g: 'Spannungsreihe: links unedel (Mg −2,34 · Al −1,67 · Zn −0,76 · Fe −0,44), rechts edel (Cu +0,34 · Ag +0,80 · Au +1,42)' },
     { name: 'Passivierung', f: 'Oxidschicht → Metall verhält sich edler', g: 'z. B. Chrom, nichtrostender Stahl, Aluminium' },
     { name: 'Korrosionsarten', f: 'Fläche · Mulde · Lochfrass · Kontakt · Spalt · Belüftung · inter-/transkristallin · Spannungsriss', g: 'Lochfrass typisch bei nichtrostendem Stahl mit Chlorid' },
     { name: 'Katodischer Schutz', f: 'Bauteil = Katode', g: 'Opferanode (unedler, z. B. Mg) oder Fremdstrom (Bauteil am Minuspol)' },

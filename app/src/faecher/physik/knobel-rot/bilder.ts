@@ -25,7 +25,7 @@ export function koerper(form: Form, mat: string, m: { a?: string; b?: string; c?
     rect(s, x, y, w, h, f);
     if (m.a) massH(s, x, x + w, y + h + 34, m.a, y + h + 4);
     if (m.c) massV(s, y, y + h, x - 30, m.c, x - 4);
-    if (m.b) txt(s, x + w + dx / 2 + 14, y + dy / 2 + 2, m.b, { fill: C.L, 'font-size': 18 });
+    if (m.b) txt(s, x + w + dx / 2 + 10, y + h + dy / 2 + 18, m.b, { fill: C.L, 'font-size': 18 });
   } else if (form === 'zylinder' || form === 'rohr') {
     const x = 140, y = 70, w = 340, h = 110;
     rect(s, x, y, w, h, f, 4);
@@ -57,7 +57,7 @@ export function hakenZug(o: { FG?: string; Fh?: string; Fr?: string; mat: string
   seil(s, x, y, x + 60, yb);
   rect(s, x - 100, yb, 200, 50, farbe(o.mat));
   notiz(s, x, yb + 31, o.mat, { 'text-anchor': 'middle', fill: C.INK });
-  kraft(s, x, y, x, y + 110, o.FG ?? 'F_G', x - 12, y + 100, { 'text-anchor': 'end' });
+  kraft(s, x, y, x, y + 110, o.FG ?? 'F_G', x - 54, y + 100, { 'text-anchor': 'end' });
   kraft(s, x, y, x + 170, y, o.Fh ?? 'F_h', x + 90, y - 12);
   line(s, x + 170, y, x + 240, y, { stroke: '#444', 'stroke-width': 2.2, 'stroke-dasharray': '5 4' });
   if (o.Fr) {
@@ -69,7 +69,10 @@ export function hakenZug(o: { FG?: string; Fh?: string; Fr?: string; mat: string
 
 /** Beschriftung in einem fertigen Bild ersetzen (z. B. damit ein gesuchter Wert nicht verraten wird). */
 export function umbenennen(svg: S, alt: RegExp, neu: string): S {
-  svg.querySelectorAll('text').forEach((t) => { if (alt.test(t.textContent ?? '')) t.textContent = neu; });
+  // txt() stellt den Index tief («F_G»), darum den Inhalt von dort übernehmen
+  const n = txt(svg, 0, 0, neu);
+  n.remove();
+  svg.querySelectorAll('text').forEach((t) => { if (alt.test(t.textContent ?? '')) t.innerHTML = n.innerHTML; });
   return svg;
 }
 

@@ -218,7 +218,7 @@ export const AUFGABEN: Task[] = [
     id: 'k11', karte: 'element', stufe: 2, familie: 'begruenden',
     title: 'Passivierung: Chrom auf Stahl',
     gen: () => ({ p: pos() }),
-    text: () => 'Eine verchromte Stahlwelle wird an einer Stelle durchgekratzt. Nach der Spannungsreihe ist Chrom (−0,74 V) unedler als Eisen (−0,44 V). Trotzdem rostet der Stahl an der Kratzstelle, das Chrom bleibt. Warum?',
+    text: () => 'Eine verchromte Stahlwelle wird an einer Stelle durchgekratzt. Nach der Spannungsreihe ist Chrom (−0,71 V) unedler als Eisen (−0,44 V). Trotzdem rostet der Stahl an der Kratzstelle, das Chrom bleibt. Warum?',
     asks: (p) => [wahl('Grund', [
       'Chrom bildet an der Oberfläche eine dichte Oxidschicht. Es verhält sich dadurch edel.',
       'Chrom ist in Wirklichkeit edler als Gold. Die Spannungsreihe gilt für Chrom nicht.',
@@ -465,7 +465,7 @@ export const AUFGABEN: Task[] = [
       '', 'Kupfer ist edler als Eisen. Dann würde der Tank zur Anode und rosten.', 'Nickel (−0,25 V) ist edler als Eisen (−0,44 V).', 'Zinn (−0,14 V) ist edler als Eisen.',
     ], p.p)],
     tipps: () => ['Die Opferanode muss sich statt dem Tank auflösen.', 'Sie muss also unedler als Eisen sein.', 'In der Spannungsreihe links von Fe.'],
-    loesung: () => ['Magnesium (−2,37 V) ist viel unedler als Eisen (−0,44 V).', 'Es wird zur Anode und löst sich auf. Der Tank ist Katode und geschützt.', 'Die Opferanode muss man von Zeit zu Zeit ersetzen.'],
+    loesung: () => ['Magnesium (−2,34 V) ist viel unedler als Eisen (−0,44 V).', 'Es wird zur Anode und löst sich auf. Der Tank ist Katode und geschützt.', 'Die Opferanode muss man von Zeit zu Zeit ersetzen.'],
     loesungsbild: () => B.kathodisch('opfer'),
   }),
 

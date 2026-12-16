@@ -97,7 +97,7 @@ export const ERKL: Record<string, ErklTexte> = {
     lesen: [`${l('Blau')}: Schenkellängen, Radius, Dicke.`, 'Strichpunktlinie: neutrale Faser. Dort bleibt die Länge beim Biegen gleich.'],
     alltag: 'Ein Buch biegen: Aussen werden die Seiten gestreckt, innen gestaucht. In der Mitte bleibt die Länge.',
     falle: 'Mit dem Innenradius statt mit dem Radius der neutralen Faser rechnen.',
-    test: 'Gestreckte Länge = Summe der geraden Teile + Bogenlänge der neutralen Faser (oder Schenkel + Ausgleichswert v).',
+    test: 'Gestreckte Länge = Summe der geraden Teile + Bogenlänge der neutralen Faser (grosser Radius). Kleiner Radius: Summe der Aussenmasse − n · v.',
   },
   knobel: {
     lesen: [KRAFT, LAENGE, MOMENT, ENERGIE],

@@ -6,6 +6,8 @@ import { fmt, pick } from '../../../core/zahl';
 import { knoten, parallel } from './bilder';
 import { AUFGABEN_GEMISCHT } from './aufgaben-gemischt';
 import { AUFGABEN_RB } from './aufgaben-rb';
+import { AUFGABEN_BLATT } from './aufgaben-blatt';
+import { AUFGABEN_BUCH373 } from './aufgaben-buch373';
 import { AUFGABEN_ABE } from './aufgaben-abe';
 
 const sp = l; // Spannung
@@ -735,4 +737,8 @@ export const AUFGABEN: Task[] = [
   ...AUFGABEN_RB,
   // ---------- Arbeitsblatt ABE 1/14a und 1/14b, Unterricht 16.12.2026 (p29 bis p33) ----------
   ...AUFGABEN_ABE,
+  // ---------- Rest des Arbeitsblatts (p34 bis p40) ----------
+  ...AUFGABEN_BLATT,
+  // ---------- Elektro-Rechenbuch 3.7.3 (p41 bis p48) ----------
+  ...AUFGABEN_BUCH373,
 ];

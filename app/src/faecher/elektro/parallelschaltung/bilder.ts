@@ -15,11 +15,11 @@ export interface Zweig {
 const XQ = 60, XA = 150, XB = 400, XM = 280, Y0 = 80, DY = 74;
 const draht = { 'stroke-width': 1.8 };
 
-function bauteil(s: SVGSVGElement, y: number, z: Zweig, fs = 13) {
+function bauteil(s: SVGSVGElement, y: number, z: Zweig, fs = 15) {
   const typ = z.typ ?? 'R';
   if (typ === 'draht') {
     line(s, XA, y, XB, y, { 'stroke-width': 2.6 });
-    txt(s, XM, y - 10, z.name, { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600 });
+    txt(s, XM, y - 10, z.name, { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600 });
     return;
   }
   if (typ === 'lampe' || typ === 'offen') {
@@ -29,9 +29,9 @@ function bauteil(s: SVGSVGElement, y: number, z: Zweig, fs = 13) {
     line(s, XA, y, XM - 16, y, draht);
     line(s, XM + 16, y, XB, y, draht);
     txt(s, XM + 20, y - 9, z.name, { 'font-size': fs, 'font-weight': 600 });
-    if (typ === 'offen') txt(s, XM - 18, y - 7, 'durchgebrannt', { 'text-anchor': 'end', 'font-size': 12, fill: C.GRAU });
+    if (typ === 'offen') txt(s, XM - 18, y - 7, 'durchgebrannt', { 'text-anchor': 'end', 'font-size': 14, fill: C.GRAU });
     // Wert links über der Leitung, damit er nicht am Namen klebt
-    else if (z.wert) txt(s, XM - 18, y - 7, z.wert, { 'text-anchor': 'end', 'font-size': 13 });
+    else if (z.wert) txt(s, XM - 18, y - 7, z.wert, { 'text-anchor': 'end', 'font-size': 15 });
     return;
   }
   const w = Math.max(60, z.name.length * (fs - 5) + 18);
@@ -39,12 +39,12 @@ function bauteil(s: SVGSVGElement, y: number, z: Zweig, fs = 13) {
   line(s, XM + w / 2, y, XB, y, draht);
   s.append(el('rect', { x: XM - w / 2, y: y - 13, width: w, height: 26, rx: 3, fill: typ === 'heiz' ? '#fde3cf' : '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
   txt(s, XM, y + 5, z.name, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': fs + 1 });
-  if (z.wert) txt(s, XM, y - 20, z.wert, { 'text-anchor': 'middle', 'font-size': 13 });
+  if (z.wert) txt(s, XM, y - 20, z.wert, { 'text-anchor': 'middle', 'font-size': 15 });
 }
 
 /** Parallelschaltung: Quelle links, 1 bis 4 Zweige zwischen zwei Sammelleitungen. */
 export function parallel(zweige: Zweig[], o: { U?: string; I?: string; titel?: string; gross?: boolean } = {}) {
-  const fs = o.gross ? 17 : 13;
+  const fs = o.gross ? 17 : 15;
   const n = zweige.length;
   const ys = zweige.map((_, k) => Y0 + k * DY);
   const yb = ys[n - 1] + 56;
@@ -71,7 +71,7 @@ export function parallel(zweige: Zweig[], o: { U?: string; I?: string; titel?: s
     for (const x of [XA, XB]) if (k > 0 || x === XB) s.append(el('circle', { cx: x, cy: y, r: 3.5, fill: C.INK }));
     if (z.i) {
       line(s, XA + 10, y + 13, XA + 62, y + 13, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
-      txt(s, XA + 10, y + 32, z.i, { fill: C.F, 'font-weight': 600, 'font-size': 13 });
+      txt(s, XA + 10, y + 32, z.i, { fill: C.F, 'font-weight': 600, 'font-size': 15 });
     }
   });
   if (n > 1) s.append(el('circle', { cx: XA, cy: Y0, r: 3.5, fill: C.INK }));
@@ -108,7 +108,9 @@ export function knoten(stroeme: { name: string; rein?: boolean }[], titel = 'Kno
     txt(s, lx, ly, st.name, { 'text-anchor': Math.cos(a) > 0.3 ? 'start' : Math.cos(a) < -0.3 ? 'end' : 'middle', fill: C.F, 'font-weight': 600, 'font-size': 14 });
   });
   s.append(el('circle', { cx, cy, r: 6, fill: C.INK }));
-  txt(s, cx + 12, cy + 26, 'Knoten', { 'font-size': 12, fill: C.GRAU });
+  // Beschriftung in die Lücke zwischen letzter und erster Leitung (immer mindestens 100° breit)
+  const am = (180 - 150 / n) * (Math.PI / 180);
+  txt(s, cx + 50 * Math.cos(am) - 4, cy + 50 * Math.sin(am) + 5, 'Knoten', { 'text-anchor': 'end', 'font-size': 14, fill: C.GRAU });
   return s;
 }
 

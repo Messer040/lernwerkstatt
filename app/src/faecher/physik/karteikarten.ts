@@ -16,6 +16,7 @@ import { rolle, keil } from './einfache-maschinen/bilder';
 import { wagen, vt } from './beschleunigung/bilder';
 import { rund, hallenkran } from './bewegungen/bilder';
 import { winkel, rueckfeder } from './biegen/bilder';
+import { neutraleFaser } from './biegen/bilder-fk';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -296,7 +297,7 @@ export const BEGRIFFE_PHYSIK: Record<string, Begriff[]> = {
   biegen: [
     q('Welche Schicht im Blech behält beim Biegen ihre Länge?', 'Neutrale Faser',
       'Aussen wird das Blech gestreckt, innen gestaucht. Dazwischen liegt die neutrale Faser.',
-      { merk: 'Mit ihr rechnet man die Länge des Zuschnitts.' }),
+      { merk: 'Grosser Radius: in der Blechmitte. Kleiner Radius: nach innen verschoben.', bild: () => neutraleFaser() }),
     q('Wie heisst die Länge des Blechs vor dem Biegen?', 'Gestreckte Länge L',
       'L = a + b − v bei einer Biegestelle. a und b sind die Aussenmasse der Schenkel.',
       { bild: () => winkel({ a: 50, b: 30, be: 90, s: 3, r: 4, info: ['L = ?'] }) }),
