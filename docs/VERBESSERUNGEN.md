@@ -374,8 +374,8 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Bildtest automatisch** (M, neu): Playwright-Test, der jedes Bild bei 390 px aufnimmt und überlappende Beschriftungen meldet (Textboxen gegeneinander prüfen).
 
 ## Klein
-- [ ] **Aufgabentyp «Verbindung im Schnitt skizzieren»** (M, Wunsch Elias 16.12., «vlt will ich mal Aufgaben wie diese»): 3D-Bild einer Vorrichtung → Schraubenverbindung (Zylinderschraube, Senkung, Grundloch) im Schnitt. Lösungsbild + Fragen zu typischen Fehlern: Innengewinde vom Aussengewinde verdeckt, Trennfuge bis zur Schraube, Schraube nicht schraffiert, Spalt in der Durchgangsbohrung, Bohrspitze 120°. Vorlage privat: `unterlagen/bilder/2026-12-16-schraubenverbindung-schnitt/NOTIZ.md`. Passt zu `gewinde` (gw15, gw16, gw33).
 
+- [ ] **Aufgabentyp «Verbindung im Schnitt skizzieren»** (M, Wunsch Elias 16.12., «vlt will ich mal Aufgaben wie diese»): 3D-Bild einer Vorrichtung → Schraubenverbindung (Zylinderschraube, Senkung, Grundloch) im Schnitt. Lösungsbild + Fragen zu typischen Fehlern: Innengewinde vom Aussengewinde verdeckt, Trennfuge bis zur Schraube, Schraube nicht schraffiert, Spalt in der Durchgangsbohrung, Bohrspitze 120°. Vorlage privat: `unterlagen/bilder/2026-12-16-schraubenverbindung-schnitt/NOTIZ.md`. Passt zu `gewinde` (gw15, gw16, gw33).
 - [ ] **Kupplungen 4.7.1: Metallbalg und «Schlitze» klären** (S, 16.12.): Unterricht sagt Metallbalgkupplung = E, F, V, T mit Notiz «hat Schlitze». Viele Quellen nennen sie drehstarr und die Spannringe klemmen (eher K). App folgt dem Unterricht. Elias fragen: Was meint der Lehrer mit «hat Schlitze» bei Balg und Kegelhülse?
 - [ ] **Bild Schalenkupplung mit Kegelhülse** (S, 16.12.): eigenes Schnittbild fehlt, darum fehlt sie in ku4/kk4 (Bildaufgaben). Auch Fachwörter-Bild mit Positionsnummern für alle 8 Kupplungen wäre gut (M).
 
