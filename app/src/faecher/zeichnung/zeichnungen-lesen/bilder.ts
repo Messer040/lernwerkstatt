@@ -178,7 +178,7 @@ export function einzelheitX(o: { frage?: 'r' | 't' | null } = {}): S {
   const k = 5 * KW; // 5 : 1 → 15 Bildeinheiten pro mm
   const yW = 210, xS = 360; // Oberfläche Lagersitz (unten = Mantellinie) und Bundfläche
   const t = 0.2 * k;
-  // Werkstück-Ausschnitt: links Lagersitz ⌀30 (Mantel bei yW), rechts Bund ⌀40 (höher). Form E nach TB S. 92: r 1,2, t₁ 0,2, f 2,5, Auslauf 15°
+  // Werkstück-Ausschnitt: links Lagersitz ⌀30 (Mantel bei yW), rechts Bund ⌀40 (höher). Form E nach TB S. 93: r 1,2, t₁ 0,2, f 2,5, Auslauf 15°
   const yB = yW - 5 * k, f = 2.5; // Bund 5 mm höher (Radius 20 statt 15)
   const g = el('g', { transform: `translate(${2 * xS} 0) scale(-1 1)` }); // Pfad ist für Bund links gebaut, hier gespiegelt
   g.append(el('path', { d: freistichPfad('E', xS, yW, k, { r: 1.2, t1: 0.2, f }, 5 * k, 2 * xS - 60), fill: 'none', stroke: C.INK, 'stroke-width': K }));
