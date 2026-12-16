@@ -24,11 +24,12 @@ export const RING_WELLE: Record<number, number> = { 20: 1.2, 25: 1.2, 30: 1.5, 3
 export const RING_BOHRUNG: Record<number, number> = { 47: 1.75, 52: 2, 62: 2, 72: 2.5, 80: 2.5, 90: 3 };
 export const NUT_M: Record<string, number> = { '1.2': 1.3, '1.5': 1.6, '1.75': 1.85, '2': 2.15, '2.5': 2.65, '3': 3.15 };
 
-/** Buchse Form C: d_1, d_2, b_1 aus TB S. 271, Abmasse in µm für Bohrung E6 und Welle g7 (ISO 286). */
+/** Buchse Form C: d_1, d_2, b_1 aus TB S. 271, Abmasse in µm für Bohrung E6 und Welle g7 (TB S. 105–107, ISO 286).
+ *  Nennmassbereiche «über … bis»: ⌀30 gehört noch zu «über 18 bis 30». */
 export const BUCHSEN = [
   { d1: 15, d2: 21, b: [10, 15, 20], E6: [43, 32], g7: [-6, -24] },
   { d1: 20, d2: 26, b: [15, 20, 30], E6: [53, 40], g7: [-7, -28] },
-  { d1: 30, d2: 38, b: [20, 30, 40], E6: [66, 50], g7: [-9, -34] },
+  { d1: 30, d2: 38, b: [20, 30, 40], E6: [53, 40], g7: [-7, -28] },
   { d1: 40, d2: 50, b: [30, 40, 60], E6: [66, 50], g7: [-9, -34] },
 ];
 export const spiele = (E: number[], w: number[]) => ({ max: (E[0] - w[1]) / 1000, min: (E[1] - w[0]) / 1000 });

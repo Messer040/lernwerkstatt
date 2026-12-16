@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { druckMit, hang, hebel, kraftBei, rate, saeule, TELLER_A } from '../src/faecher/maschinen/federn/probetest';
 import { spindelkraft, SPLINT } from '../src/faecher/maschinen/schrauben/probetest';
 import { SPANNSTIFT_F, spannMoment } from '../src/faecher/maschinen/welle-nabe/probetest';
+import { BOHRUNG, WELLE, bereich } from '../src/faecher/maschinen/pressverband/daten';
 import { BUCHSEN, LAGER, NUT_M, RING_BOHRUNG, RING_WELLE, spiele } from '../src/faecher/maschinen/lagerarten/probetest';
 import { lagerkraft } from '../src/faecher/maschinen/riemen-ketten/probetest';
 import { kopfkreis, umfang } from '../src/faecher/maschinen/zahnrad/probetest';
@@ -64,6 +65,22 @@ describe('Tabellen in sich stimmig', () => {
       expect(NUT_M[String(RING_WELLE[z.d])]).toBeGreaterThan(RING_WELLE[z.d]);
       expect(NUT_M[String(RING_BOHRUNG[z.D])]).toBeGreaterThan(RING_BOHRUNG[z.D]);
     }
+  });
+  it('la75: Abmasse E6 und g7 aus Grundabmass und Grundtoleranz (TB S. 105–107), die obere Bereichsgrenze zählt noch dazu', () => {
+    // [bis, Grundabmass E, Grundabmass g, IT6, IT7] in µm
+    const TAB = [[10, 25, 5, 9, 15], [18, 32, 6, 11, 18], [30, 40, 7, 13, 21], [50, 50, 9, 16, 25]];
+    for (const z of BUCHSEN) {
+      const [, E, g, it6, it7] = TAB.find((r) => z.d1 <= r[0])!;
+      expect([z.d1, ...z.E6, ...z.g7]).toEqual([z.d1, E + it6, E, -g, -g - it7]);
+    }
+    const b30 = BUCHSEN.find((z) => z.d1 === 30)!;
+    expect([b30.E6, b30.g7]).toEqual([[53, 40], [-7, -28]]);
+    expect(spiele(b30.E6, b30.g7).max).toBeCloseTo(0.081, 6);
+    expect(spiele(b30.E6, b30.g7).min).toBeCloseTo(0.047, 6);
+  });
+  it('pv46: Nennmasse auf der Grenze gehören zum unteren Bereich, ⌀10 H7/n6 stimmt', () => {
+    expect([10, 18, 30, 50].map(bereich)).toEqual(['6-10', '10-18', '18-30', '30-50']);
+    expect([BOHRUNG[bereich(10)].H7, WELLE[bereich(10)].n6]).toEqual([[0, 15], [10, 19]]);
   });
   it('Buchsen haben immer Spiel, Splint und Spannstift wachsen mit dem Durchmesser', () => {
     for (const z of BUCHSEN) expect(spiele(z.E6, z.g7).min).toBeGreaterThan(0);
