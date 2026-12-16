@@ -40,6 +40,45 @@ export function schraubenDarstellung(raten = false): S {
   return s;
 }
 
+/** Sechskantmutter im Halbschnitt (links Ansicht, rechts Schnitt): A ausführlich, B vereinfacht. marken = Linien 1 bis 3 in Bild A. */
+export function mutterDarstellung(o: { raten?: boolean; marken?: boolean } = {}): S {
+  const s = blatt(250, 'Sechskantmutter im Halbschnitt: ausführlich und vereinfacht');
+  const id = `${s.getAttribute('data-mid')}mu`;
+  s.querySelector('defs')!.append(el('pattern', { id, patternUnits: 'userSpaceOnUse', width: 9, height: 9, patternTransform: 'rotate(45)' },
+    el('rect', { width: 9, height: 9, fill: '#fff' }), el('line', { x1: 0, y1: 0, x2: 0, y2: 9, stroke: C.INK, 'stroke-width': 0.9 })));
+  const yo = 80, yu = 164, E = 96, r1 = 40, r = 48;
+  const weg = (d: string, w: number, fill = 'none') => s.append(el('path', { d, fill, stroke: w ? C.INK : 'none', 'stroke-width': w, 'stroke-linejoin': 'round' }));
+  [165, 475].forEach((cx, i) => {
+    const aus = i === 0, f = aus ? 9 : 0;
+    // rechts Schnitt: Schraffur bis zur Kernlinie (breit), Gewinde-Nenn-⌀ schmal
+    const sk = aus ? r - r1 : 0; // Ansenkung am Gewinde
+    const schnitt = `M${cx + r1 + sk},${yo} L${cx + E - 2 * f},${yo} L${cx + E},${yo + f} L${cx + E},${yu - f} L${cx + E - 2 * f},${yu} L${cx + r1 + sk},${yu} L${cx + r1},${yu - sk} L${cx + r1},${yo + sk} Z`;
+    weg(schnitt, 0, `url(#${id})`); weg(schnitt, 2.4);
+    weg(`M${cx + r},${yo + (aus ? 0 : 1)} L${cx + r},${yu - (aus ? 0 : 1)}`, 1);
+    weg(`M${cx},${yo} L${cx + r1 + sk},${yo} M${cx},${yu} L${cx + r1 + sk},${yu}`, 2.4);
+    if (aus) weg(`M${cx},${yo + sk} L${cx + r1},${yo + sk} M${cx},${yu - sk} L${cx + r1},${yu - sk}`, 2.4);
+    // links Ansicht mit Sechskantkanten
+    if (aus) {
+      weg(`M${cx},${yo} L${cx - E + 2 * f},${yo} L${cx - E},${yo + f} L${cx - E},${yu - f} L${cx - E + 2 * f},${yu} L${cx},${yu}`, 2.4, '#fff');
+      weg(`M${cx - E / 2},${yo + f} L${cx - E / 2},${yu - f}`, 2.4);
+      for (const [y, v] of [[yo, 1], [yu, -1]]) weg(`M${cx - E},${y + v * f} Q${cx - E * 0.75},${y - v * f * 0.8} ${cx - E / 2},${y + v * f} Q${cx - E / 4},${y} ${cx},${y}`, 1.8);
+    } else {
+      weg(`M${cx},${yo} L${cx - E},${yo} L${cx - E},${yu} L${cx},${yu}`, 2.4, '#fff');
+      weg(`M${cx - E / 2},${yo} L${cx - E / 2},${yu}`, 2.4);
+    }
+    mitte(s, cx, yo - 24, cx, yu + 24);
+    txt(s, cx, 34, o.raten ? 'AB'[i] : ['ausführlich', 'vereinfacht'][i], { 'font-size': 20, 'text-anchor': 'middle', 'font-weight': 600, fill: C.L });
+  });
+  if (o.marken) {
+    const m: [number, number, number, number][] = [[30, 215, 117, 135], [222, 222, 205, 140], [300, 215, 213, 125]];
+    m.forEach(([x, y, zx, zy], i) => {
+      s.append(el('line', { x1: x, y1: y, x2: zx, y2: zy, stroke: C.L, 'stroke-width': 1.3 }), el('circle', { cx: zx, cy: zy, r: 3, fill: C.L }), el('circle', { cx: x, cy: y, r: 14, fill: '#fff', stroke: C.L, 'stroke-width': 1.6 }));
+      txt(s, x, y + 6, String(i + 1), { 'font-size': 17.5, 'text-anchor': 'middle', 'font-weight': 700, fill: C.L });
+    });
+  }
+  return s;
+}
+
 /** Sicherungsring für Wellen (Ösen aussen, Ring auf der Welle) oder für Bohrungen (Ösen innen, Ring in der Bohrung). */
 export function sicherungsring(art: 'welle' | 'bohrung', titel?: string): S {
   const s = blatt(300, titel ?? (art === 'welle' ? 'Sicherungsring' : 'Sicherungsring'));

@@ -817,7 +817,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     zg42: ['q = ⁿ√10'],
     zg43: ['q = ⁿ√10'],
   },
-  'zeichnung/zusammen': { zs10: [], zs13: [], zs15: [], zs20: ['Bohrung = Kennzahl · 5'] },
+  'zeichnung/zusammen': { zs10: [], zs13: [], zs15: [], zs20: ['Bohrung = Kennzahl · 5'], zs21: [] },
   'zeichnung/zlesen': {
     zl5: ['l_x = L − (l_1 + l_2 + l_3 + l_4)', 'G_o = N + Grenzabmass', 'G_u = N − Grenzabmass'],
     zl6: [],
