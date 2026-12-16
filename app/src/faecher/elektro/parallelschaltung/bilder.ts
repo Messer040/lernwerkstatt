@@ -91,7 +91,8 @@ export function parallel(zweige: Zweig[], o: { U?: string; I?: string; titel?: s
 }
 
 /** Knotenpunkt: Leitungen sternförmig, Ströme hinein oder hinaus (Knotenregel). */
-export function knoten(stroeme: { name: string; rein: boolean }[], titel = 'Knotenpunkt') {
+/** rein fehlt: Leitung ohne Strompfeil (Richtung gesucht). */
+export function knoten(stroeme: { name: string; rein?: boolean }[], titel = 'Knotenpunkt') {
   const s = blatt(330, titel);
   const cx = 320, cy = 165, R = 120;
   const n = stroeme.length;
@@ -102,7 +103,7 @@ export function knoten(stroeme: { name: string; rein: boolean }[], titel = 'Knot
     // Strompfeil neben der Leitung
     const r1 = st.rein ? 95 : 35, r2 = st.rein ? 35 : 95;
     const ox = -Math.sin(a) * 14, oy = Math.cos(a) * 14;
-    line(s, cx + r1 * Math.cos(a) + ox, cy + r1 * Math.sin(a) + oy, cx + r2 * Math.cos(a) + ox, cy + r2 * Math.sin(a) + oy, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
+    if (st.rein !== undefined) line(s, cx + r1 * Math.cos(a) + ox, cy + r1 * Math.sin(a) + oy, cx + r2 * Math.cos(a) + ox, cy + r2 * Math.sin(a) + oy, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
     const lx = cx + (R + 22) * Math.cos(a), ly = cy + (R + 22) * Math.sin(a) + 5;
     txt(s, lx, ly, st.name, { 'text-anchor': Math.cos(a) > 0.3 ? 'start' : Math.cos(a) < -0.3 ? 'end' : 'middle', fill: C.F, 'font-weight': 600, 'font-size': 14 });
   });

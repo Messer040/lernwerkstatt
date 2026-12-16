@@ -354,6 +354,9 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [x] 04.12.2026: **Bild `parallel`: Lampenwert nahe am Namen** (Wert steht jetzt links über der Leitung) (S, 01.12.): Bei p20 steht «12 V / 0,1 A» knapp über «E1». Wert links oder Name rechts versetzen.
 - [x] **Prüfungssimulation Elektro** (M, 01.12., erledigt 03.12.: über die Prüfungssimulation (Fach Elektrotechnik)): Gemischt aus Reihe, Parallel, Masche, Relais, ohne Tipps, Note pro Thema. Erst nach dem Kapitel Relais.
 
+- [ ] (S) Parallelschaltung: Aufgabe «Bezugspfeile einzeichnen» (ABE 1/14a Aufgabe 1 und 1/14b Aufgabe 9) als Bild-Aufgabe: Spannungspfeile U, U1–U3 und Stromrichtungen wählen lassen. 16.12.
+- [ ] (S) Bild `knoten`: Beschriftung «Knoten» liegt teilweise auf einer Leitung (p30, p32). 16.12.
+
 ## Mittel
 
 - [ ] **Nachschlage-Karten: Vorderseite verständlich** (S, 10.12.): In `core/karteikarten.ts` steht vorne nur der Titel. Ältere Titel wie «Teile» oder «Übersetzung» sind so nicht beantwortbar. Idee: Thema klein über dem Titel zeigen. `mt-schalt-stufen` und `mw-drehzahlen-zaehlen` sagen dasselbe, eines streichen.

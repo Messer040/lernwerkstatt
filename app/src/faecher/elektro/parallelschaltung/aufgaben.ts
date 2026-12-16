@@ -6,6 +6,7 @@ import { fmt, pick } from '../../../core/zahl';
 import { knoten, parallel } from './bilder';
 import { AUFGABEN_GEMISCHT } from './aufgaben-gemischt';
 import { AUFGABEN_RB } from './aufgaben-rb';
+import { AUFGABEN_ABE } from './aufgaben-abe';
 
 const sp = l; // Spannung
 const it = f; // Teilstrom
@@ -732,4 +733,6 @@ export const AUFGABEN: Task[] = [
   ...AUFGABEN_GEMISCHT,
   // ---------- Rechenbuch Metall S. 267, Fachkunde Metall S. 499 (P30) ----------
   ...AUFGABEN_RB,
+  // ---------- Arbeitsblatt ABE 1/14a und 1/14b, Unterricht 16.12.2026 (p29 bis p33) ----------
+  ...AUFGABEN_ABE,
 ];
