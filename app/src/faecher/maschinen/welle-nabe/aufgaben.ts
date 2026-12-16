@@ -120,7 +120,7 @@ const PROFIL_WHY: Record<B.Profil, string> = {
   scheibenfeder: 'Scheibenfeder: halbrunde Scheibe, sitzt tief in der Welle.',
   keilwelle: 'Keilwelle: wenige breite Keile mit geraden, parallelen Flanken.',
   zahnwelle: 'Zahnwelle: viele kleine, spitze Zähne am Umfang.',
-  polygon: 'Polygonwelle: gerundetes Dreieck, ohne Nut und ohne Kanten.',
+  polygon: 'Polygonwelle: gerundetes Dreieck oder Viereck, ohne Nut und ohne scharfe Kanten.',
   klemm: 'Klemmnabe: Nabe geschlitzt, eine Schraube zieht sie zusammen.',
 };
 /** Ähnliche Profile als falsche Antworten. */
@@ -308,13 +308,13 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'wn2', karte: 'arten', stufe: 1, familie: 'bild', src: `${FK442}, ${TB251}`,
     title: 'Welche Verbindung ist das?',
-    gen: () => ({ a: pick(PROFILE), o: [mische(4)] }),
-    draw: (p) => B.profil(p.a),
+    gen: () => ({ a: pick(PROFILE), vier: pick([true, false]), o: [mische(4)] }),
+    draw: (p) => B.profil(p.a, { vier: p.vier }),
     text: () => 'Das Bild zeigt eine Welle-Nabe-Verbindung (Welle blau, Nabe schraffiert, Normteil gelb). Wie heisst sie?',
     asks: (p) => [wahl('Verbindung', p.o[0], PROFIL_KURZ[p.a], PROFIL_NAH[p.a].map((x) => [PROFIL_KURZ[x], `${PROFIL_WHY[x]} Im Bild: ${PROFIL_WHY[p.a]}`] as [string, string]))],
-    tipps: () => ['Zähle die Mitnehmer und schau auf ihre Form.', 'Ein Mitnehmer: Passfeder, Keil oder Scheibenfeder. Viele: Keil- oder Zahnwelle. Keiner: Polygon oder Klemmung.', 'Gerade Flanken = Keilwelle, spitze Zähne = Zahnwelle, gerundetes Dreieck = Polygon.'],
-    loesung: (p) => [PROFIL_WHY[p.a]],
-    loesungsbild: (p) => B.profil(p.a, { name: true }),
+    tipps: () => ['Zähle die Mitnehmer und schau auf ihre Form.', 'Ein Mitnehmer: Passfeder, Keil oder Scheibenfeder. Viele: Keil- oder Zahnwelle. Keiner: Polygon oder Klemmung.', 'Gerade Flanken = Keilwelle, spitze Zähne = Zahnwelle, gerundetes Dreieck oder Viereck = Polygon.'],
+    loesung: (p) => [PROFIL_WHY[p.a], ...(p.a === 'polygon' ? ['Zwei Profile sind üblich: P3G mit drei und P4C mit vier Seiten.'] : [])],
+    loesungsbild: (p) => B.profil(p.a, { name: true, vier: p.vier }),
   }),
 
   task({

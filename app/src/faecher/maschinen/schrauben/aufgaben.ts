@@ -84,6 +84,7 @@ const MUTTERN: { a: B.MutterArt; zweck: string }[] = [
   { a: 'hut', zweck: 'Das Gewindeende soll vor Korrosion geschützt sein, und niemand soll sich daran verletzen.' },
   { a: 'fluegel', zweck: 'Die Verbindung an einer Vorrichtung wird oft ohne Werkzeug gelöst (mit zwei Fingern).' },
   { a: 'nut', zweck: 'Ein Wälzlager soll auf der Welle befestigt und das axiale Spiel eingestellt werden.' },
+  { a: 'klemmteil', zweck: 'Die Verbindung wird stark gerüttelt. Ein Kunststoffring in der Mutter soll das Gewinde festklemmen.' },
   { a: 'ring', zweck: 'Eine Maschine soll mit dem Kran angehoben werden. Es braucht eine Öse.' },
   { a: 'ueberwurf', zweck: 'Zwei Rohre sollen mit einer Rohrverschraubung verbunden werden.' },
   { a: 'raendel', zweck: 'Die Verbindung an einer Vorrichtung wird oft von Hand gelöst. Die Mutter ist rund und gerillt.' },

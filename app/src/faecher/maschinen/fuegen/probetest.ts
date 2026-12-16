@@ -2,7 +2,7 @@
 // Machine World Kap. 5 und 9. Eigene Baugruppen und Bilder. Vorbehandlung: TB S. 411. Schweisseignung: TB S. 138.
 import { task, type Task } from '../../../core/types';
 import { C, blatt, el, line, txt } from '../../../core/draw/svg';
-import { pick } from '../../../core/zahl';
+import { fmt, pick } from '../../../core/zahl';
 import { ord, sauber, W } from '../hilfe';
 import { tabelle } from '../welle-nabe/probetest';
 
@@ -44,6 +44,19 @@ export function rahmen(): S {
   line(s, 140, 60, 360, 60, { stroke: C.V, 'stroke-width': 6 });
   line(s, 340, 58, 420, 40); txt(s, 426, 46, 'Passfläche', { 'font-size': FS, fill: C.V }); txt(s, 426, 72, '(wird gefräst)', { 'font-size': FS, fill: C.V });
   line(s, 338, 262, 420, 190); txt(s, 426, 194, 'Kehlnähte', { 'font-size': FS }); txt(s, 426, 220, '(schwarz)', { 'font-size': FS });
+  return s;
+}
+
+/** Konsole für einen Motor: Rückwand, Platte und zwei Rippen. Schräg von vorne. */
+export function konsole(): S {
+  const s = blatt(330, 'Motorkonsole aus Rückwand, Grundplatte und zwei Rippen');
+  const p = (q: string, fill: string = C.STAHL) => s.append(el('polygon', { points: q, fill, stroke: C.INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+  p('180,40 430,40 430,240 180,240'); p('430,40 450,28 450,228 430,240', '#8fb6de'); p('180,40 200,28 450,28 430,40', '#c9dff5');
+  p('180,240 430,240 360,296 110,296', '#c9dff5'); p('110,296 360,296 360,312 110,312'); p('360,296 430,240 430,256 360,312', '#8fb6de');
+  for (const x of [225, 355]) { p(`${x},90 ${x},240 ${x - 56},285 ${x - 56},270`, '#8fb6de'); p(`${x},90 ${x + 12},90 ${x + 12},240 ${x},240`, '#c9dff5'); }
+  txt(s, 470, 120, 'Rückwand', { 'font-size': FS }); line(s, 464, 114, 410, 130);
+  txt(s, 470, 190, 'Rippe', { 'font-size': FS }); line(s, 464, 184, 362, 190);
+  txt(s, 470, 290, 'Grundplatte', { 'font-size': FS }); line(s, 464, 284, 350, 280);
   return s;
 }
 
@@ -113,5 +126,41 @@ export const PROBETEST: Task[] = sauber([
         'Je höher die Beanspruchung, desto stärker wird aufgeraut. Die Richtlinie VDI 2229 ist zurückgezogen. Im Betrieb gilt das Datenblatt des Klebstoffs.',
       ];
     },
+  }),
+  task({
+    id: 'fg55', karte: 'verfahren', stufe: 2, familie: 'waswaere', src: `${SRC}; nach MW S. 105 (Aufgaben 3.5.6–3.5.8)`,
+    title: 'Motorkonsole: schweissen, giessen oder fräsen?',
+    gen: () => ({ klein: pick([1, 2, 3, 5]), gross: pick([2000, 5000, 10000]), o: ord(4, 4, 4, 4) }),
+    draw: () => konsole(),
+    text: (p) => `Die Konsole für einen Motor besteht aus Rückwand, Grundplatte und zwei Rippen. a) Mit welchen anderen Verfahren als Schweissen kann man sie herstellen? b) Man braucht ${p.klein} Stück: Was spricht für das Schweissen? c) Man braucht ${fmt(p.gross)} Stück: Welches Verfahren lohnt sich? d) Was spricht gegen das Fräsen aus einem vollen Block?`,
+    asks: (p) => [
+      W('a) Andere Verfahren', p.o[0], 'Giessen, aus Platten verschrauben oder aus dem Vollen fräsen', [
+        ['Drehen, aus Platten verschrauben oder aus dem Vollen fräsen', 'Drehen macht runde Teile. Die Konsole ist nicht rund.'],
+        ['Giessen, Sägen oder Schleifen', 'Sägen und Schleifen allein geben diese Form nicht.'],
+        ['Giessen, Drahtziehen oder aus dem Vollen fräsen', 'Drahtziehen gibt lange, gleichmässige Drähte und keine Konsole.'],
+      ]),
+      W('b) Wenige Stück', p.o[1], 'Man braucht kein Modell und keine Form, nur zugeschnittene Platten.', [
+        ['Man braucht kein Modell, und die Teile verziehen sich nicht.', 'Beim Schweissen verziehen sich die Teile durch die Wärme.'],
+        ['Man braucht keine Vorbereitung der Platten und keine Nacharbeit.', 'Platten zuschneiden, entgraten und oft nachrichten gehört dazu.'],
+        ['Man braucht kein Modell, und die Verbindung ist wieder lösbar.', 'Eine Schweissverbindung ist nicht lösbar.'],
+      ]),
+      W('c) Grosse Serie', p.o[2], 'Giessen: Die Kosten für Modell oder Form verteilen sich auf viele Teile.', [
+        ['Schweissen von Hand: Die Kosten pro Stück sinken mit jeder Naht.', 'Jede Konsole braucht gleich viele Nähte. Die Arbeitszeit pro Stück bleibt fast gleich.'],
+        ['Fräsen aus dem Vollen: Der Abfall wird bei vielen Teilen kleiner.', 'Der Abfall ist bei jedem Teil gleich gross.'],
+        ['Verschrauben: Bei vielen Teilen braucht es keine Bohrungen mehr.', 'Jede Schraube braucht ihre Bohrung, auch in der Serie.'],
+      ]),
+      W('d) Gegen das Fräsen', p.o[3], 'Der grösste Teil des Blocks wird zu Spänen, und die Laufzeit ist lang.', [
+        ['Der Block verzieht sich durch die Wärme, und die Nähte werden sichtbar.', 'Beim Fräsen gibt es keine Nähte.'],
+        ['Die Konsole wird weniger genau als beim Schweissen und Giessen.', 'Im Gegenteil: Fräsen ist genauer.'],
+        ['Die Rippen lassen sich mit einem Fräser nicht stehen lassen.', 'Doch, das geht. Es dauert nur lange und gibt viel Abfall.'],
+      ]),
+    ],
+    tipps: () => ['Frage: Was muss man vor dem ersten Stück schon bezahlen?', 'Modell oder Giessform sind teuer, aber nur einmal nötig.', 'Vergleiche den vollen Block mit der fertigen Konsole: Wie viel Werkstoff fällt weg?'],
+    loesung: (p) => [
+      'a) Giessen, verschrauben aus einzelnen Platten oder Winkeln, fräsen aus dem Vollen.',
+      `b) Bei ${p.klein} Stück ist Schweissen günstig: Platten zuschneiden, heften, schweissen, richten. Kein Modell, wenig Abfall.`,
+      `c) Bei ${fmt(p.gross)} Stück lohnt sich das Giessen. Danach bearbeitet man nur noch die Anschraubflächen und Bohrungen.`,
+      'd) Viel Abfall und lange Laufzeit. Fräsen lohnt sich für ein genaues Einzelstück oder für kleine Teile.',
+    ],
   }),
 ]);

@@ -6,7 +6,7 @@ import { C, blatt, boden, el, line, mittellinie, moment, txt } from '../../../co
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, mischen, pick } from '../../../core/zahl';
 import { ord, sauber, W } from '../hilfe';
-import { stiftKraft } from './rechnen';
+import { bolzen, stiftKraft } from './rechnen';
 
 const SRC = 'Probetest «Angewandte Fachkenntnisse» (Stil der Projekte in Machine World)';
 type S = SVGSVGElement;
@@ -105,6 +105,30 @@ export function querstift(d: number, dW: number, zeilen: number[]): S {
   tabelle(s, [350, 430, 620], 52, ['d mm', 'F_min kN'], zeilen.map((z) => [String(z), fmt(SPANNSTIFT_F[z], 2)]));
   txt(s, 350, 52 + 36 * (zeilen.length + 1) + 28, 'F_min: Abscherkraft,', { 'font-size': FS, fill: C.GRAU });
   txt(s, 350, 52 + 36 * (zeilen.length + 1) + 54, 'zweischnittig', { 'font-size': FS, fill: C.GRAU });
+  return s;
+}
+
+type Normteil = 'splint' | 'bolzen' | 'spann';
+/** Drei Normteile A bis C, gezeichnet wie in einer Stückliste. */
+export function normteile(r: Normteil[]): S {
+  const s = blatt(440, 'Drei Normteile A, B und C');
+  r.forEach((t, i) => {
+    const y = 80 + i * 140;
+    txt(s, 24, y + 10, 'ABC'[i], { 'font-size': 28, 'font-weight': 700 });
+    if (t === 'splint') {
+      s.append(el('circle', { cx: 170, cy: y, r: 24, fill: 'none', stroke: C.INK, 'stroke-width': 13 }), el('circle', { cx: 170, cy: y, r: 24, fill: 'none', stroke: '#c9d2dc', 'stroke-width': 9 }));
+      teil(s, 192, y - 10, 300, 10, '#c9d2dc'); teil(s, 192, y, 262, 10, '#c9d2dc');
+    } else if (t === 'bolzen') {
+      teil(s, 130, y - 46, 22, 92); teil(s, 152, y - 30, 330, 60);
+      s.append(el('circle', { cx: 452, cy: y, r: 9, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+      mittellinie(s, 112, y, 504, y); mittellinie(s, 452, y - 40, 452, y + 40);
+    } else {
+      teil(s, 150, y - 22, 330, 44, '#f3d98b'); line(s, 150, y - 5, 480, y - 5, { 'stroke-width': 2 }); line(s, 150, y + 3, 480, y + 3, { 'stroke-width': 2 });
+      line(s, 164, y - 22, 164, y + 22); line(s, 466, y - 22, 466, y + 22);
+      // Ansicht von vorne: geschlitzter Ring
+      s.append(el('path', { d: `M${560 + 21},${y - 6} A22,22 0 1 0 ${560 + 21},${y + 6}`, fill: 'none', stroke: C.INK, 'stroke-width': 10 }), el('path', { d: `M${560 + 21},${y - 6} A22,22 0 1 0 ${560 + 21},${y + 6}`, fill: 'none', stroke: '#f3d98b', 'stroke-width': 6 }));
+    }
+  });
   return s;
 }
 
@@ -219,6 +243,36 @@ export const PROBETEST: Task[] = sauber([
         'b) Vergüten = Härten + Anlassen: hart und zugleich zäh und federnd. HV = Härte nach Vickers.',
         `c) ${eq(`${f('F')} = 2 · ${m('M')} : ${l('d_W')} = 2 · ${fmt(p.M * 1000)} Nmm : ${fmt(p.dW)} mm = ${fmt(F, 0)} N = ${fmt(F / 1000, 2)} kN`)}`,
         `d) ${eq(`ν = ${f('F_min')} : ${f('F')} = ${fmt(SPANNSTIFT_F[p.d], 2)} kN : ${fmt(F / 1000, 2)} kN = ${fmt((SPANNSTIFT_F[p.d] * 1000) / F, 1)}`)}`,
+      ];
+    },
+  }),
+  task({
+    id: 'wn50', karte: 'probetest', stufe: 2, familie: 'bild', src: `${SRC}; Normteile: TB S. 248–250`,
+    title: 'Gabelgelenk: drei Normteile bestellen',
+    gen: () => ({ r: mischen<Normteil>(['splint', 'bolzen', 'spann']), d: pick([12, 16, 20] as const), L: pick([40, 50, 60]), ds: pick([4, 5, 6]), ls: pick([24, 30]), o: ord(3, 3, 3, 4) }),
+    draw: (p) => normteile(p.r),
+    text: () => 'Für ein Gabelgelenk liegen drei Normteile bereit. Welche Bestellbezeichnung gehört zu a) Teil A, b) Teil B und c) Teil C? d) Zwei der Teile gehören zusammen. Welche und wozu?',
+    asks: (p) => {
+      const bez: Record<Normteil, string> = { splint: `Splint ISO 1234-${fmt(bolzen(p.d).d1)}×${{ 12: 25, 16: 32, 20: 36 }[p.d]}-St`, bolzen: `Bolzen ISO 2341-B-${p.d}×${p.L}-St`, spann: `Spannstift ISO 8752-${p.ds}×${p.ls}-St` };
+      const why: Record<Normteil, string> = { splint: 'Der Splint hat eine Öse und zwei Schenkel zum Umbiegen.', bolzen: 'Dieser Bolzen hat einen Kopf und ein Loch für den Splint (Form B).', spann: 'Der Spannstift ist eine federnde Hülse mit einem Längsschlitz.' };
+      const A = (t: Normteil) => `Teil ${'ABC'[p.r.indexOf(t)]}`;
+      return [
+        ...p.r.map((t, i) => W(`${'abc'[i]}) Teil ${'ABC'[i]}`, p.o[i], bez[t], p.r.filter((x) => x !== t).map((x) => [bez[x], why[x]] as [string, string]))),
+        W('d) Zusammen', p.o[3], `${A('splint')} steckt im Loch von ${A('bolzen')} und hält ihn im Gelenk.`, [
+          [`${A('spann')} steckt im Loch von ${A('bolzen')} und hält ihn im Gelenk.`, 'Ins Splintloch gehört der Splint. Der Spannstift sitzt in einer eigenen Bohrung.'],
+          [`${A('splint')} steckt im Schlitz von ${A('spann')} und spreizt ihn auf.`, 'Der Spannstift federt von selbst. Er braucht keinen Splint.'],
+          [`${A('bolzen')} steckt in ${A('spann')} und zentriert ihn im Gelenk.`, 'Der Bolzen ist das Gelenk selbst. Er steckt in der Gabel.'],
+        ]),
+      ];
+    },
+    tipps: () => ['Suche das Merkmal: Öse, Kopf mit Loch oder Längsschlitz.', 'Form B beim Bolzen heisst: mit Splintloch.', 'Der Bolzen darf nicht aus der Gabel wandern. Auf einer Seite hält der Kopf. Und auf der anderen?'],
+    loesung: (p) => {
+      const A = (t: Normteil) => `Teil ${'ABC'[p.r.indexOf(t)]}`;
+      return [
+        `${A('splint')}: Splint ISO 1234-${fmt(bolzen(p.d).d1)}×${{ 12: 25, 16: 32, 20: 36 }[p.d]}-St. Öse und zwei Schenkel.`,
+        `${A('bolzen')}: Bolzen ISO 2341-B-${p.d}×${p.L}-St. Mit Kopf, Form B mit Splintloch.`,
+        `${A('spann')}: Spannstift ISO 8752-${p.ds}×${p.ls}-St. Längs geschlitzte Hülse.`,
+        'd) Der Kopf hält den Bolzen auf der einen Seite, Scheibe und Splint auf der anderen. So bleibt das Gelenk drehbar und fällt nicht auseinander.',
       ];
     },
   }),
