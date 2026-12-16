@@ -126,7 +126,7 @@ export const AUFGABEN: Task[] = [
           a: n - 1,
           why: [0, 1, 2, 3].map((i) => (i === n - 1 ? undefined : 'Zähle die Knicke im Bild. Die Zahl der Biegestellen ist die Zahl der Schenkel minus 1.')),
         },
-        { k: 'b) L', unit: 'mm', v: p.legs.reduce((a: number, x: number) => a + x, 0) - n * p.v },
+        { k: 'b) L', unit: 'mm', v: p.legs.reduce((a: number, x: number) => a + x, 0) - n * p.v, d: 1, tol: 0.005 },
       ];
     },
     fehler: (p) => {

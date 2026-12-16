@@ -15,9 +15,9 @@ T = bis Ende 4. Semester eingeführt, E = irgendwann im 1.–8. Semester.
 | Physik | – | – | Bewegungslehre, Kraft, Drehmoment, Reibung | Kraft, Drehmoment, Reibung, F = m·a, W, P, η | 5.: Druck, Pascal, Wärmelehre · 7.: Freiraum |
 | Werkstofftechnik | Grundlagen, Eisenmetalle | NE-Metalle, Kunststoffe, Verbundwerkstoffe, Gefahrstoffe | Werkstoffbehandlung, Festigkeitslehre | – | 6.: Festigkeitslehre, Werkstoffprüfung |
 | Fertigungstechnik | Spanende Formgebung | Spanlose Formgebung, Q-Sicherung, additive Verfahren | – | CNC-Technik | – |
-| Zeichnungstechnik | Grundlagen, Ansichten, Schnitte, Bemassung | Masstoleranzen, Form- und Lagetoleranzen, Oberflächen, CAD | Sinnbilder, Normbezeichnungen, Zeichnungen lesen | Skizzieren, Freiraum | – |
-| Maschinentechnik | Lösbare Verbindungen | Nichtlösbare Verbindungen | Übertragungselemente | – | 6.: Übertragungselemente · 7./8.: Kraft- und Arbeitsmaschinen |
-| Elektrotechnik | – | – | Stromkreis einfach und erweitert, el. Energie, Sicherheit | – | 6.: Wechsel- und Drehstrom, Elektronik |
+| Zeichnungstechnik | **neu 16.12. nachmittags: Probeklausuren (30 P)** Normteile (ntk), Gestaltungstechnik (gtk), Konstruktionsmethodik (kmk), Bemassung (bmk). Grundlagen, Ansichten, Schnitte, Bemassung | Masstoleranzen, Form- und Lagetoleranzen, Oberflächen, CAD | Sinnbilder, Normbezeichnungen, Zeichnungen lesen | Skizzieren, Freiraum | – |
+| Maschinentechnik | **neu 16.12. nachmittags: Probeklausuren (30 P)** Lager (lak), Führungen (fuk), Wellen (wk), Kegel (kgk), Pressverband (pvk), Fügen (fgk); Fachwörter der 8 Kupplungen (ku38–ku46), Kegelrad und Schnecke (z47–z52). Lösbare Verbindungen | Nichtlösbare Verbindungen | Übertragungselemente | – | 6.: Übertragungselemente · 7./8.: Kraft- und Arbeitsmaschinen |
+| Elektrotechnik | **neu 16.12.: Probetests (30 P)** Reihen- (ptr), Parallel- (pt) und gemischte Schaltung (ptg); Kapitel Brücke, Messen, Quelle (wsq1–wsq19, FK Elektro S. 46–61). – | – | Stromkreis einfach und erweitert, el. Energie, Sicherheit | – | 6.: Wechsel- und Drehstrom, Elektronik |
 | Steuerungstechnik | – | – | – | MSR, Logik, Pneumatik, el. Steuerungen | 5.: Elektropneumatik, SPS |
 | Englisch | Hören | Lesen | Lesen, Sprechen | Fachgespräche | 7./8.: Schreiben |
 | Projekte | – | – | – | Projekte EST | 5.: Projekte · 8.: QV-Vorbereitung |

@@ -10,11 +10,19 @@ Stand: 12.12.2026. Es gab 55 offene «Elias fragen»-Punkte. 47 habe ich selbst 
 - **F3:** Nur was im Buch steht. → Keine Temperaturtabelle, h22 fragt weiter nur die Reihenfolge.
 
 ## Offene Fragen (16.12.)
-Alle drei gehören zu den Projektaufgaben in Machine World. Im Buch steht keine Lösung. Frag am besten den Lehrer.
+F4 bis F6 gehören zu den Projektaufgaben in Machine World. Im Buch steht keine Lösung. Frag am besten den Lehrer.
 
 - **F4 Hubschrauber, Aufgabe 5.2.3:** Kugelbüchse oder Nadellager? Nach Buch ist die Kugelbüchse nur für axiale Bewegung gedacht, nicht für Drehung. Darum passt eher das Nadellager.
 - **F5 Sesselbahn, Aufgaben 9.4.9–9.4.11:** Rechnet man die Seilklemme mit 1 oder 2 Federn und mit 1 oder 2 Reibflächen?
 - **F6 Sesselbahn, Aufgabe 9.6.11:** Welcher Stahl ist gemeint? E335 passt zur Festigkeit, ist aber nach Tabellenbuch nicht schweissbar.
+- **F7 Metallbalgkupplung:** Was hat Schlitze, der Balg oder die Spannringe? Wie heissen die unbeschrifteten Teile (Klemmring, treibende Nabe, getriebener Aussenring)?
+- **F8 Schraubensicherung:** Ist die Zahnscheibe eine gültige Sicherung? TopDesign S. 157 sagt ja, das Tabellenbuch S. 234 sagt unwirksam.
+- **F9 Splintloch, MW 2.3.6:** Der Abstand 6 mm (Tabellenbuch S. 250) passt nicht zum Bolzen 16×70 bei 60 mm Breite. Welcher Wert gilt?
+- **F10 Bewertung im S-Diagramm:** Teilt man durch den Idealwert oder durch die Summe der Gewichte? TopDesign S. 229 zeigt beides. Die App nimmt den Idealwert.
+- **F11 Einschraubtiefe in hochfestem Stahl:** 0,8 · d (TopDesign S. 148) oder 1,0 · d (Tabellenbuch S. 220)?
+- **F12 Arbeitsblatt Parallelschaltung 1/14b, Aufgabe 9, Bild 3:** Ist die zweite Quelle absichtlich umgekehrt gezeichnet?
+- **F13 Einführfase:** 2–3 mm (Unterricht) oder 2–5 mm (Machine World)?
+- **F14 Biegen:** Gilt die Faustregel v ≈ 2 · s (Aufgabe b4)? In den Büchern steht sie nicht.
 
 ## Gestellte Fragen (beantwortet)
 

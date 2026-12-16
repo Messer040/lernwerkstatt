@@ -179,7 +179,7 @@ export const KLAUSUR: Task[] = [
     title: 'Klausur 5: Hülse unter dem Schraubenkopf (3 P)',
     gen: () => { const d = pick([8, 10, 12, 16]); return { d, h: pick([1.5, 2, 2.5]) * d, o: ord(1) }; },
     draw: () => B.einzeln(B.MOTIVE.klemmlaenge, false, false, 'Deckel mit kurzer Schraube'),
-    loesungsbild: () => B.einzeln(B.MOTIVE.klemmlaenge, true, false, 'Längere Schraube mit Hülse'),
+    loesungsbild: () => B.einzeln(B.klemmHuelse, true, false, 'Längere Schraube mit Hülse'),
     text: (p) => `Ein Deckel (${fmt(p.h, 0)} mm dick) wird mit einer Schraube M${p.d} befestigt. Die Verbindung wird stark gerüttelt. Die Klemmlänge soll darum mindestens 5 · d sein. Eine Hülse unter dem Kopf verlängert die Klemmlänge.`,
     asks: (p) => [
       { k: 'a) Verlangte Klemmlänge L_k', unit: 'mm', v: 5 * p.d, d: 0, exakt: true },

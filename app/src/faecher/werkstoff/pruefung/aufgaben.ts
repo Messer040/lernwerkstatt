@@ -465,7 +465,7 @@ export const AUFGABEN: Task[] = [
     gen: buch({ a: 1800, d: 580, x: 35, b: 100, s: 5, E: 80 }, () => ({ a: rng(800, 2400, 50), d: rng(200, 600, 20), x: rng(10, 40, 5), b: pick([40, 50, 63, 80, 100]), s: pick([3, 4, 5]), E: pick([80, 100, 150]) })),
     draw: (p) => B.flachriemen({ a: `a = ${p.a}`, d: `d = ${p.d}`, x: String(p.x) }),
     text: (p) => `Ein Flachriemen läuft über zwei gleich grosse Scheiben (${l(`d = ${p.d} mm`)}). Der Achsabstand ist ${l(`a = ${p.a} mm`)}. Zum Spannen schiebt man eine Scheibe um ${l(`${p.x} mm`)} nach aussen. Riemen ${l(`${p.b} × ${p.s} mm`)}, E = ${p.E} N/mm², ohne Reibung zwischen Riemen und Scheiben. Berechne a) die Verlängerung ΔL der Innenseite, b) die Dehnung e in Prozent, c) die Zugspannung R und d) die Vorspannkraft F im Riemen.`,
-    asks: (p) => { const q = riemenSpannen(p); return [{ k: 'a) ΔL', unit: 'mm', v: q.dL, d: 0 }, { k: 'b) e', unit: '%', v: q.e * 100, d: 2 }, { k: 'c) R', unit: 'N/mm²', v: q.R, d: 3 }, { k: 'd) F', unit: 'N', v: q.F, d: 0 }]; },
+    asks: (p) => { const q = riemenSpannen(p); return [{ k: 'a) ΔL', unit: 'mm', v: q.dL, d: 0 }, { k: 'b) e', unit: '%', v: q.e * 100, d: 3 }, { k: 'c) R', unit: 'N/mm²', v: q.R, d: 3 }, { k: 'd) F', unit: 'N', v: q.F, d: 0 }]; },
     fehler: (p) => {
       const q = riemenSpannen(p);
       return [
@@ -479,7 +479,7 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => { const q = riemenSpannen(p); return [
       `${FOZ} ${eq('F = E · ΔL : L_0 · S')}`,
       `a) ΔL = 2 · ${p.x} mm = <b>${q.dL} mm</b> (oben und unten)`,
-      `b) L<sub>0</sub> = 2 · ${p.a} + π · ${p.d} = ${fmt(q.L0, 0)} mm; e = ${q.dL} : ${fmt(q.L0, 0)} = ${fmt(q.e, 5)} = <b>${fmt(q.e * 100, 2)} %</b>`,
+      `b) L<sub>0</sub> = 2 · ${p.a} + π · ${p.d} = ${fmt(q.L0, 0)} mm; e = ${q.dL} : ${fmt(q.L0, 0)} = ${fmt(q.e, 5)} = <b>${fmt(q.e * 100, 3)} %</b>`,
       `c) R = E · e = ${p.E} N/mm² · ${fmt(q.e, 5)} = <b>${fmt(q.R, 3)} N/mm²</b>`,
       `d) S = ${p.b} · ${p.s} = ${p.b * p.s} mm²; F = ${fmt(q.R, 3)} · ${p.b * p.s} = <b>${fmt(q.F, 0)} N</b>`,
     ]; },

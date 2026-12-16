@@ -385,10 +385,11 @@ const rwdr: Motiv = (z, gut, zeigen) => {
   pf(z, 200, 140, 280, 140, 'L', 2.5);
   if (zeigen) { hinweis(z, 625, 172, gut ? 'Einführschräge 15° bis 30°' : 'scharfe Kante verletzt Lippe', gut, ende); kreis(z, 330, 122, 16, gut); }
 };
-const klemmlaenge: Motiv = (z, gut, zeigen) => {
+/** gewGut = Beginn des Gewindes bei der guten Lösung: 122 = zurückversetzt (NA S. 248, Fall IV), 100 = an der Trennfuge. */
+const klemm = (gewGut: number): Motiv => (z, gut, zeigen) => {
   H(z, 'M150,100 L520,100 L520,178 L150,178 Z');
   H(z, 'M150,70 L520,70 L520,100 L150,100 Z');
-  const kopf = gut ? 12 : 52, gew = gut ? 122 : 100;
+  const kopf = gut ? 12 : 52, gew = gut ? gewGut : 100;
   if (gut) H(z, 'M304,30 L356,30 L356,70 L304,70 Z');
   W(z, `M300,${kopf} L360,${kopf} L360,${kopf + 18} L300,${kopf + 18} Z`);
   W(z, `M321,${kopf + 18} L339,${kopf + 18} L339,172 L321,172 Z`);
@@ -399,6 +400,9 @@ const klemmlaenge: Motiv = (z, gut, zeigen) => {
   if (gut) T(z, 240, 50, 'Hülse', grau(ende));
   if (zeigen) hinweis(z, 625, 198, gut ? 'Lk ≥ 5d: sitzt sicher' : 'Lk < 2d: lockert sich', gut, ende);
 };
+const klemmlaenge = klemm(122);
+/** Klemmlänge = Hülse + Deckel, wie in Klausur gtk5 gerechnet. */
+export const klemmHuelse = klemm(100);
 
 // ================================================================== Fügen
 const nahtUebergang: Motiv = (z, gut, zeigen) => {
