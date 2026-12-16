@@ -990,4 +990,40 @@ export const AUFGABEN: Task[] = [
     },
   }),
 
+  task({
+    id: 'kg36', karte: 'werkzeug', stufe: 3, familie: 'rechnen', src: `${MW('55')}, Aufgabe 2.5.3; Reibungszahlen: Tabellenbuch S. 38`,
+    title: 'Klemmt der Kegel von selbst?',
+    gen: () => { const x = pick([3, 4, 8, 10, 12, 20]); return { x, mu: 0.1, o: [mische(3), mische(3)] }; },
+    draw: () => B.kegelsitz({ reihe: ['steil', 'flach'] }),
+    text: (p) => `Eine Stahlnabe sitzt auf einem Stahlkegel mit C = 1 : ${p.x}. Die Flächen sind leicht geölt, Haftreibungszahl μ = ${fmt(p.mu)}. a) Wie gross ist der halbe Kegelwinkel α/2? b) Wie gross ist der Reibungswinkel ρ (tan ρ = μ)? c) Bleibt die Nabe sitzen, wenn die Axialkraft wegfällt? d) Warum rechnet man mit der kleineren Reibungszahl für geölte Flächen?`,
+    asks: (p) => {
+      const ja = 1 / (2 * p.x) < p.mu;
+      return [
+        { k: 'a) α/2', unit: '°', v: einstellwinkel(1 / p.x), d: 3 }, { k: 'b) ρ', unit: '°', v: Math.atan(p.mu) * GRAD, d: 2 },
+        wahl('c) Selbsthemmung', p.o[0], ja ? 'Ja, α/2 ist kleiner als ρ.' : 'Nein, α/2 ist grösser als ρ.', [
+          [ja ? 'Nein, α/2 ist kleiner als ρ.' : 'Ja, α/2 ist grösser als ρ.', 'Der Vergleich stimmt, die Folgerung nicht. Ein flacher Kegel klemmt, ein steiler löst sich.'],
+          [ja ? 'Nein, α/2 ist grösser als ρ.' : 'Ja, α/2 ist kleiner als ρ.', 'Vergleiche die zwei Winkel aus a) und b) nochmals.'],
+        ]),
+        wahl('d) Geölte Flächen', p.o[1], 'So ist man auf der sicheren Seite: Mit weniger Reibung löst sich der Kegel früher.', [
+          ['So ist man auf der sicheren Seite: Mit weniger Reibung klemmt der Kegel stärker.', 'Es ist umgekehrt: Die Reibung hält den Kegel fest.'],
+          ['So wird das Resultat genauer: Geölte Flächen haben immer genau diesen Wert.', 'Reibungszahlen sind nur Richtwerte und schwanken stark.'],
+        ]),
+      ];
+    },
+    fehler: (p) => [
+      { ask: 0, v: kegelwinkel(1 / p.x), msg: 'Das ist der ganze Kegelwinkel α. Für die Reibung zählt der halbe Winkel.' },
+      { ask: 0, v: Math.atan(1 / p.x) * GRAD, msg: 'tan(α/2) = C : 2, nicht C.' },
+    ],
+    tipps: () => ['tan(α/2) = C : 2.', 'ρ = arctan μ.', 'Selbsthemmung: α/2 kleiner als ρ, also C : 2 kleiner als μ.'],
+    loesung: (p) => {
+      const ja = 1 / (2 * p.x) < p.mu, a = einstellwinkel(1 / p.x), rho = Math.atan(p.mu) * GRAD;
+      return [
+        `a) ${eq(`tan(α/2) = C : 2 = 1 : ${2 * p.x}`)} → ${l(`α/2 = ${fmt(a, 3)}°`)}`,
+        `b) ${eq(`ρ = arctan ${fmt(p.mu)} = ${fmt(rho, 2)}°`)}`,
+        `c) ${fmt(a, 2)}° ${ja ? '<' : '>'} ${fmt(rho, 2)}°: ${ja ? 'Selbsthemmung. Zum Lösen braucht es einen Austreiber oder Abzieher.' : 'Keine Selbsthemmung. Eine Schraube oder Anzugsstange muss die Nabe halten.'}`,
+        `d) Die Grenze liegt bei C : 2 = μ. Mit μ = ${fmt(p.mu)} ist das C = 1 : ${fmt(1 / (2 * p.mu))}. Nahe an der Grenze verlässt man sich nicht auf die Reibung.`,
+      ];
+    },
+  }),
+
 ];

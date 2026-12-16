@@ -178,6 +178,7 @@ export const PROBETEST: Task[] = sauber([
     loesung: (p) => {
       const s1 = p.L0 - p.L1, s2 = s1 - p.ds, F1 = p.R * s1, F2 = p.R * s2;
       return [
+        eq(`R = ${f('F')} : ${l('s')}`), eq(`${l('s')} = ${l('L_0')} − ${l('L')}`),
         `a) ${eq(`${l('s_P')} = ${p.L0} mm − ${p.LP} mm = ${p.L0 - p.LP} mm`)}, ${eq(`R = ${f('F_P')} : ${l('s_P')} = ${p.FP} N : ${p.L0 - p.LP} mm = ${fmt(p.R)} N/mm`)}`,
         `b) ${eq(`${l('s_1')} = ${p.L0} mm − ${p.L1} mm = ${s1} mm`)}, ${eq(`${f('F_1')} = R · ${l('s_1')} = ${fmt(p.R)} N/mm · ${s1} mm = ${fmt(F1)} N`)}`,
         `c) ${eq(`${l('s_2')} = ${s2} mm`)}, ${eq(`${f('F_2')} = ${fmt(F2)} N`)}, ${eq(`(${fmt(F1)} N − ${fmt(F2)} N) : ${fmt(F1)} N · 100 % = ${fmt((p.ds / s1) * 100, 1)} %`)}`,

@@ -100,6 +100,7 @@ export const MW_AUFGABEN: Task[] = [
     loesung: (p) => {
       const b = BOHRUNG[bereich(p.n)][p.B], w = WELLE[bereich(p.n)][p.W], g = w[1] - b[0], k = w[0] - b[1], kl = (x: number) => (x < 0 ? `(${umT(x)})` : String(x));
       return [
+        eq('grösstes Übermass = es − EI'), eq('kleinstes Übermass = ei − ES'),
         `Bohrung ${p.B}: ES = ${umT(b[1])} µm, EI = ${umT(b[0])} µm. Welle ${p.W}: es = ${umT(w[1])} µm, ei = ${umT(w[0])} µm.`,
         `a) ${eq(`es − EI = ${umT(w[1])} − ${kl(b[0])} = ${umT(g)} µm`)}`,
         `b) ${eq(`ei − ES = ${umT(w[0])} − ${kl(b[1])} = ${umT(k)} µm`)}`,
