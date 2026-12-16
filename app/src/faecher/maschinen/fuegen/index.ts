@@ -6,6 +6,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { MW_AUFGABEN } from './mw';
+import { PROBETEST } from './probetest';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 
 export const fuegen: Kapitel = {
@@ -39,5 +40,5 @@ export const fuegen: Kapitel = {
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...MW_AUFGABEN],
+  aufgaben: [...AUFGABEN, ...MW_AUFGABEN, ...PROBETEST],
 };

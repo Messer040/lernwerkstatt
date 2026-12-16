@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_BUCH } from './aufgaben-buch';
 import { AUFGABEN_ABGLEICH } from './aufgaben-abgleich';
+import { PROBETEST } from './probetest';
 import { AUFGABEN_MW_LAGER } from '../mw-lager/aufgaben';
 
 export const lagerarten: Kapitel = {
@@ -44,7 +45,8 @@ export const lagerarten: Kapitel = {
     { id: 'auswahl', title: 'Wälzlager auswählen (S. 280)', ziel: 'Du liest die Eignungstabelle und wählst das passende Wälzlager für eine Anforderung.', hilfreich: ['waelz'] },
     { id: 'lagerung', title: 'Lagerung und Schmierung', ziel: 'Du erkennst Fest- und Loslager, beschreibst die axiale Sicherung und wählst die Schmierart.', hilfreich: ['waelz'] },
     { id: 'spezial', title: 'Spezielle Lager', ziel: 'Du erklärst Mehrflächenlager, Luftlager und Magnetlager und nennst Anwendungen.', hilfreich: ['gleit'] },
+    { id: 'probetest', title: 'Probetest: Angewandte Fachkenntnisse', ziel: 'Du löst mehrteilige Aufgaben an einer Baugruppe: Lagerbezeichnung, Umfangslast, Buchse mit Spiel und Sicherungsringe aus der Tabelle.', hilfreich: ['waelz', 'lagerung'] },
   ],
   erkl: ERKL['lagerarten'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_BUCH, ...AUFGABEN_MW_LAGER, ...AUFGABEN_ABGLEICH],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_BUCH, ...AUFGABEN_MW_LAGER, ...AUFGABEN_ABGLEICH, ...PROBETEST],
 };
