@@ -14,9 +14,9 @@ const poly = (s: S, pts: [number, number][], fill: string, a: Record<string, str
   s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': 1.6, ...a }));
 const pfad = (s: S, d: string, a: Record<string, string | number> = {}) => s.append(el('path', { d, fill: 'none', ...a }));
 
-/** Drehsinn als orange Bogen um die Achse (von der Stirnseite aus gesehen als Ellipse). */
-function drehpfeil(s: S, x: number, y: number, ry: number, label?: string, unten = false) {
-  pfad(s, `M ${x} ${y - ry} A 14 ${ry} 0 1 1 ${x} ${y + ry}`, { stroke: C.V, 'stroke-width': 2.6, 'marker-end': ref(s, 'V') });
+/** Drehsinn als oranger Bogen auf der sichtbaren Vorderseite. Meissel oben mit sichtbarer Spanfläche: vorne nach oben, zur Schneide hin (FK S. 156). abwaerts: Rechtsgewinde mit Vorschub zum Futter. */
+function drehpfeil(s: S, x: number, y: number, ry: number, label?: string, unten = false, abwaerts = false) {
+  pfad(s, abwaerts ? `M ${x} ${y - ry} A 14 ${ry} 0 0 0 ${x} ${y + ry}` : `M ${x} ${y + ry} A 14 ${ry} 0 0 1 ${x} ${y - ry}`, { stroke: C.V, 'stroke-width': 2.6, 'marker-end': ref(s, 'V') });
   if (label && unten) txt(s, x + 30, y + ry + 58, label, { fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
   else if (label) txt(s, x + 22, y + 6, label, { fill: C.V, 'font-weight': 600 });
 }
@@ -177,8 +177,7 @@ export function span(o: SpanOpt): S {
   }
   if (o.fc) {
     const cx = (B1[0] + B2[0] + T1[0] + T2[0]) / 4, cy = y0 - AP / 2;
-    s.append(el('circle', { cx, cy, r: 9, fill: 'white', stroke: C.F, 'stroke-width': 2.4 }));
-    s.append(el('circle', { cx, cy, r: 3, fill: C.F }));
+    insBlatt(s, cx, cy);
     txt(s, cx - 10, cy - 18, o.fc, { fill: C.F, 'font-weight': 600, 'text-anchor': 'end' });
   }
   return gross(s, 17);
@@ -223,7 +222,13 @@ export function rautiefe(o: RauOpt = {}): S {
   return gross(s, 17);
 }
 
-/** Kräfte an der Schneide beim Längsdrehen: Schnittkraft, Vorschubkraft, Passivkraft. */
+/** Kraft senkrecht zum Blatt: Kreis mit Kreuz = vom Betrachter weg. */
+function insBlatt(s: S, x: number, y: number) {
+  s.append(el('circle', { cx: x, cy: y, r: 10, fill: 'white', stroke: C.F, 'stroke-width': 2.4 }));
+  for (const k of [-1, 1]) line(s, x - 6.5, y - 6.5 * k, x + 6.5, y + 6.5 * k, { stroke: C.F, 'stroke-width': 2.4 });
+}
+
+/** Kräfte auf den Meissel beim Längsdrehen: Schnittkraft (tangential, hier ins Blatt hinein), Vorschubkraft, Passivkraft. */
 export function kraefte(): S {
   const s = blatt(300, 'Kräfte beim Drehen');
   const y = 170;
@@ -231,12 +236,15 @@ export function kraefte(): S {
   mittellinie(s, 20, y, 460, y);
   const T: [number, number] = [300, y - 80];
   poly(s, [T, [326, T[1] - 30], [326, T[1] - 80], [362, T[1] - 80], [362, T[1] - 30], [314, T[1] - 6]], WZ);
-  kraft(s, T[0], T[1], T[0], T[1] + 70, 'F_c', T[0] - 46, T[1] + 64);
-  kraft(s, T[0], T[1], T[0] + 90, T[1], 'F_f', T[0] + 96, T[1] + 6);
-  kraft(s, T[0], T[1], T[0] - 6, T[1] - 70, 'F_p', T[0] - 60, T[1] - 40);
+  kraft(s, T[0], T[1], T[0] + 90, T[1], 'F_f', T[0] + 52, T[1] + 26);
+  kraft(s, T[0], T[1], T[0], T[1] - 70, 'F_p', T[0] - 44, T[1] - 40);
+  insBlatt(s, T[0], T[1]);
+  txt(s, T[0] - 44, T[1] + 26, 'F_c', { fill: C.F, 'font-weight': 600 });
   txt(s, 420, 60, 'F_c Schnittkraft', { fill: C.F });
   txt(s, 420, 86, 'F_f Vorschubkraft', { fill: C.F });
   txt(s, 420, 112, 'F_p Passivkraft', { fill: C.F });
+  insBlatt(s, 434, 136);
+  txt(s, 452, 142, 'ins Blatt hinein', { fill: C.F });
   return gross(s, 17);
 }
 
@@ -268,8 +276,8 @@ export function verfahren(art: Verfahren, nr?: string): S {
     if (art === 'einstechen') { rect(s, 330, y - R, 24, 22, { fill: 'white', stroke: C.INK }); rect(s, 330, y + R - 22, 24, 22, { fill: 'white', stroke: C.INK }); }
     if (art === 'abstechen') { rect(s, 380, y - R, 14, 50, { fill: 'white', stroke: C.INK }); rect(s, 380, y + R - 50, 14, 50, { fill: 'white', stroke: C.INK }); }
   }
-  mittellinie(s, x0 - 20, y, x1 + 70, y);
-  drehpfeil(s, x1 + 40, y, 34);
+  mittellinie(s, x0 - 20, y, x1 + 105, y);
+  drehpfeil(s, x1 + 90, y, 34, undefined, false, art === 'gewinde');
   const v = (a: number, b: number, c: number, d: number) => geschw(s, a, b, c, d);
   if (art === 'plan') {
     poly(s, [[x1 + 2, y - 30], [x1 + 22, y - 48], [x1 + 22, y - 120], [x1 + 52, y - 120], [x1 + 52, y - 44]], WZ);

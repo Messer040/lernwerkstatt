@@ -138,7 +138,12 @@ export function span(o: { ap?: string; fz?: string; fc?: string; vf?: string; n?
   txt(s, 347, yW + ap / 2 + 7, 'A', { fill: C.R, 'font-weight': 700, 'text-anchor': 'middle' });
   if (o.ap) massV(s, yW, yW + ap, 630, o.ap, 602);
   if (o.fz) massH(s, 330, 330 + fz, yW - 30, o.fz, yW);
-  if (o.fc) kraft(s, 312, yW + ap / 2 + 4, 250, yW + ap / 2 + 4, o.fc, 180, yW + ap / 2 + 10);
+  if (o.fc) {
+    // F_c ist tangential: bei Rechtslauf kommt die rechte Schneide auf den Betrachter zu (Kreis mit Punkt)
+    s.append(el('circle', { cx: 314, cy: yW + ap / 2, r: 10, fill: 'white', stroke: C.F, 'stroke-width': 2.4 }));
+    s.append(el('circle', { cx: 314, cy: yW + ap / 2, r: 3.5, fill: C.F }));
+    txt(s, 290, yW + ap / 2 + 7, o.fc, { fill: C.F, 'font-weight': 700, 'text-anchor': 'end' });
+  }
   drehsinn(s, 220, 100, 70, true, -90, 80);
   if (o.n) txt(s, 300, 30, o.n, { fill: C.V, 'font-weight': 600 });
   geschw(s, 300, yW + ap + 60, 200, yW + ap + 60, o.vf ?? 'v_f', 310, yW + ap + 66);
@@ -250,7 +255,7 @@ export function verfahren(art: Verfahren | 'scheibe', mitWz = true): S {
     v(350, yT - 135, 280, yT - 135);
   } else if (art === 'nut') {
     rect(s, 284, yT - 110, 62, 160, { fill: WZ });
-    for (let y = yT - 100; y < yT + 40; y += 26) line(s, 286, y, 344, y + 16, { stroke: C.INK, 'stroke-width': 1.2 });
+    for (let y = yT - 100; y < yT + 40; y += 26) line(s, 286, y + 16, 344, y, { stroke: C.INK, 'stroke-width': 1.2 });
     mittellinie(s, 315, yT - 120, 315, yT + 60);
     drehsinn(s, 315, yT - 110, 42, true, -90, 140);
     v(270, yT - 60, 200, yT - 60);
