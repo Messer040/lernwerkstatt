@@ -306,6 +306,55 @@ export const AUFGABEN_ABGLEICH: Task[] = [
     },
     loesungsbild: (p) => N.lagerung({ fest: p.fest, innen: p.innen, aussen: p.aussen, marken: 'namen', loesung: true }),
   }),
+  // ------------------------------------------------------------ K-F40 Loslager als Zylinderrollenlager (Klausur Nr. 12)
+  task({
+    id: 'la78', karte: 'lagerung', stufe: 3, familie: 'bild', src: `${KL}; ${FK('453')}`,
+    title: 'Loslager mit Zylinderrollenlager',
+    gen: () => ({ fest: pick(['rechts', 'links'] as const), ...oo() }),
+    draw: (p) => N.lagerungNU({ fest: p.fest }),
+    text: () => 'Eine Welle sitzt in zwei verschiedenen Wälzlagern A und B (Halbschnitt, unten gleich). a) Welches ist das Loslager? b) Was für ein Lager ist es? c) Wie gleicht es die Wärmedehnung der Welle aus? d) und e) Wie sind seine Ringe axial gehalten? f) Wie ist das Festlager axial gesichert?',
+    asks: (p) => {
+      const lb = p.fest === 'rechts' ? 'A' : 'B', fb = lb === 'A' ? 'B' : 'A';
+      return [
+        wahl('a) Loslager', p.o[0], lb, [[fb, `${fb} ist ein Rillenkugellager. Innen- und Aussenring sind gehalten, die Kugel sitzt in einer Rille: Festlager.`], ['keines von beiden', 'Schau auf die Wälzkörper: Eines der Lager lässt die Verschiebung im Innern zu.']]),
+        wahl('b) Lagerart', p.o[1], 'Zylinderrollenlager, Innenring ohne Borde', [
+          ['Zylinderrollenlager, Aussenring ohne Borde', 'Im Bild hat der Aussenring links und rechts eine Borde. Glatt ist der Innenring (Bauform NU).'],
+          ['Rillenkugellager, beide Ringe mit Laufrille', 'Der Wälzkörper ist im Schnitt ein Rechteck, keine Kugel.'],
+          ['Kegelrollenlager, beide Ringe mit schräger Bahn', 'Die Rolle liegt parallel zur Wellenachse. Beim Kegelrollenlager liegt sie schräg.'],
+        ]),
+        wahl('c) Ausgleich der Wärmedehnung', p.o[2], 'Im Lager selbst: Der glatte Innenring verschiebt sich unter den Rollen.', [
+          ['Im Gehäuse: Der ganze Aussenring verschiebt sich in der Bohrung.', 'Das gilt für ein Rillenkugellager als Loslager. Hier klemmt der Flansch (1) den Aussenring fest.'],
+          ['Auf der Welle: Der ganze Innenring verschiebt sich auf dem Sitz.', 'Der Innenring hat Umfangslast und sitzt fest. Bund und Ring (2) halten ihn auch axial.'],
+        ]),
+        wahl('d) Aussenring des Loslagers', p.o[3], 'verspannt zwischen Gehäuseschulter und Dichtungsflansch (1)', [
+          ['frei verschiebbar, mit Spiel zwischen Schulter und Flansch (1)', 'Der Ansatz des Flansches liegt am Aussenring an. Es hat kein Spiel.'],
+          ['gehalten zwischen Gehäuseschulter und Sicherungsring (2)', 'Der Sicherungsring (2) sitzt auf der Welle. Er berührt den Aussenring nicht.'],
+        ]),
+        wahl('e) Innenring des Loslagers', p.o[4], 'zwischen Wellenbund und Sicherungsring (2)', [
+          ['zwischen Wellenbund und Nutmutter (3)', 'Die Nutmutter (3) sitzt auf der anderen Seite, beim Festlager.'],
+          ['zwischen Wellenbund und Dichtungsflansch (1)', 'Der Flansch gehört zum Gehäuse. Er darf den drehenden Innenring nicht berühren.'],
+        ]),
+        wahl('f) Festlager', p.o[5], 'innen mit Bund und Nutmutter (3), aussen mit Schulter und Deckel (4)', [
+          ['innen mit Bund und Nutmutter (3), aussen mit Spiel zum Deckel (4)', 'Beim Festlager müssen beide Ringe gehalten sein. Der Deckel liegt am Aussenring an.'],
+          ['innen mit Schulter und Deckel (4), aussen mit Bund und Nutmutter (3)', 'Vertauscht: Bund und Nutmutter gehören zur Welle, Schulter und Deckel zum Gehäuse.'],
+        ]),
+      ];
+    },
+    tipps: () => ['Schau zuerst die Wälzkörper an: Kugel oder Rolle?', 'Welcher Ring hat keine Borde? Dort kann sich das Lager in sich verschieben.', 'Axiale Sicherung: Immer beide Ringe beschreiben, innen auf der Welle und aussen im Gehäuse.'],
+    loesung: (p) => {
+      const lb = p.fest === 'rechts' ? 'A' : 'B', fb = lb === 'A' ? 'B' : 'A';
+      return [
+        `a) ${lb} ist das Loslager, ${fb} ist das Festlager (Rillenkugellager).`,
+        'b) Zylinderrollenlager, Bauform NU: Der Aussenring hat zwei Borde, der Innenring ist glatt.',
+        'c) Die Rollen liegen auf dem glatten Innenring. Wird die Welle warm, wandert der Innenring unter den Rollen mit. Die Verschiebung passiert also im Lager selbst (Fachkunde S. 453).',
+        'd) Der Aussenring ist mit dem Dichtungsflansch gegen die Gehäuseschulter verspannt.',
+        'e) Der Innenring liegt am Wellenbund. Aussen hält ihn der Sicherungsring in der Wellennut.',
+        'f) Festlager: Innenring zwischen Wellenbund und Nutmutter mit Sicherungsblech. Aussenring mit dem Deckel gegen die Gehäuseschulter verspannt.',
+        'Merke: Ein Loslager kann also auch zwei fest gehaltene Ringe haben. Dann muss die Verschiebung im Lager möglich sein.',
+      ];
+    },
+    loesungsbild: (p) => N.lagerungNU({ fest: p.fest, loesung: true }),
+  }),
   // ------------------------------------------------------------ 5 Fehler in der Lagerung (kreativ)
   task({
     id: 'la62', karte: 'lagerung', stufe: 3, familie: 'fehler', src: `${K}nach Fachkunde Metall S. 453`,

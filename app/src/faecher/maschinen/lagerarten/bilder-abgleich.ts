@@ -43,6 +43,8 @@ export interface LagerungOpt {
   marken?: 'AB' | 'namen' | 'keine';
   /** Spiel am Loslager und Pfeile «verschiebbar» zeigen */
   loesung?: boolean;
+  /** Loslager als Zylinderrollenlager NU: beide Ringe axial gehalten, aussen mit Dichtungsflansch verspannt */
+  nu?: boolean;
 }
 
 /**
@@ -69,7 +71,7 @@ export function lagerung(o: LagerungOpt): S {
   // Gehäuse mit Bohrung RH und Schultern RS (Kontakt beim Festlager, mit Spiel beim Loslager)
   const bohrung: number[][] = [];
   for (const sd of [seiten[1], seiten[0]]) {
-    const klemmt = sd.fest || fehler === 'zweiFest';
+    const klemmt = sd.fest || o.nu || fehler === 'zweiFest';
     const a = sd.innenX - sd.sg * (klemmt ? 0 : 10);
     const b = a - sd.sg * 18;
     bohrung.push([a, Y(RH)], [a, Y(RS)], [b, Y(RS)], [b, Y(RH)]);
@@ -78,16 +80,23 @@ export function lagerung(o: LagerungOpt): S {
   // Lager: Innenring, Aussenring (gegengleich), Kugel
   for (const sd of seiten) {
     rechteck(s, sd.x1, sd.x2, Y(RW), Y(RI), H2);
+    if (o.nu && !sd.fest) {
+      // NU: Innenring glatt, Aussenring mit zwei Borden, Rolle dazwischen
+      poly(s, [[sd.x1, Y(RH)], [sd.x2, Y(RH)], [sd.x2, Y(84)], [sd.x2 - 12, Y(84)], [sd.x2 - 12, Y(RA)], [sd.x1 + 12, Y(RA)], [sd.x1 + 12, Y(84)], [sd.x1, Y(84)]], H2);
+      rechteck(s, sd.x1 + 13, sd.x2 - 13, Y(RI), Y(RA), KOERPER, { stroke: C.INK, 'stroke-width': 1.8 });
+      continue;
+    }
     rechteck(s, sd.x1, sd.x2, Y(RA), Y(RH), H2);
     s.append(el('circle', { cx: (sd.x1 + sd.x2) / 2, cy: Y(RK), r: 17, fill: KOERPER, stroke: C.INK, 'stroke-width': 1.8 }));
   }
   // Deckel aussen mit Zentrieransatz und Schraube
   for (const sd of seiten) {
     const fa = sd.fest && fehler !== 'aussenFrei' && o.aussen === 'deckel';
-    const klemmt = fa || (!sd.fest && fehler === 'zweiFest');
+    const klemmt = fa || (!sd.fest && (o.nu || fehler === 'zweiFest'));
     const face = sd.sg < 0 ? FL : FR;
     const ansatzEnde = sd.aussenX - sd.sg * (klemmt ? 0 : 10);
     poly(s, [[face, Y(RO + 10)], [face + sd.sg * DK, Y(RO + 10)], [face + sd.sg * DK, Y(RG + 12)], [face, Y(RG + 12)], [face, Y(RS)], [ansatzEnde, Y(RS)], [ansatzEnde, Y(RH)], [face, Y(RH)]], H2);
+    if (o.nu && !sd.fest) rechteck(s, face + sd.sg * 2, face + sd.sg * (DK - 2), Y(RG), Y(RG + 12), '#2f3640', { stroke: C.INK }); // Dichtring im Flansch
     rechteck(s, face + sd.sg * DK, face - sd.sg * 26, Y(RH + 20), Y(RH + 32), DUNKEL, { stroke: C.INK });
     if (sd.fest && o.aussen === 'ring' && fehler !== 'aussenFrei') rechteck(s, sd.aussenX, sd.aussenX + sd.sg * 7, Y(RA + 4), Y(RH + 6), DUNKEL, { stroke: C.INK });
   }
@@ -116,6 +125,43 @@ export function lagerung(o: LagerungOpt): S {
       else t(s, x, 74, 'axial fest', { fill: C.F, 'font-size': 20 });
     }
   }
+  return s;
+}
+
+/**
+ * Loslager als Zylinderrollenlager NU, Festlager als Rillenkugellager. Gleiche Lagerung wie `lagerung`, aber mit kurzer Welle
+ * und darum fast doppelt so gross. Nummern: 1 Dichtungsflansch, 2 Sicherungsring, 3 Nutmutter, 4 Deckel.
+ */
+export function lagerungNU(o: { fest: 'links' | 'rechts'; loesung?: boolean }): S {
+  const s = blatt(405, 'Lagerung einer Welle im Halbschnitt');
+  const g = lagerung({ fest: o.fest, innen: 'mutter', aussen: 'deckel', marken: 'keine', nu: true });
+  const KURZ = 188, K = 1.78, kurz = (x: number) => (x > 320 ? x - KURZ : x);
+  const gr = el('g', { transform: `translate(${320 - 226 * K} ${390 - 262 * K}) scale(${K})` });
+  for (const c of [...g.children]) {
+    if (c.nodeName === 'defs') { s.append(c); continue; }
+    if (c.getAttribute('width') === '640') continue; // Hintergrund des kleinen Bilds
+    for (const a of ['x', 'cx', 'x1', 'x2']) if (c.hasAttribute(a)) c.setAttribute(a, String(kurz(Number(c.getAttribute(a)))));
+    const pts = c.getAttribute('points');
+    if (pts) c.setAttribute('points', pts.split(' ').map((q) => { const [x, y] = q.split(','); return `${kurz(Number(x))},${y}`; }).join(' '));
+    gr.append(c);
+  }
+  s.append(gr);
+  const festI = o.fest === 'links' ? 0 : 1, los = 1 - festI;
+  /** Punkt, angegeben für die rechte Seite (i = 1), links gespiegelt. */
+  const P = (i: number, x: number, y: number): [number, number] => [320 + (i ? 1 : -1) * (x - KURZ - 226) * K, 390 + (y - 262) * K];
+  const nr = (n: number, i: number, y: number, tx: number, ty: number) => {
+    const [a, b] = P(i, tx, ty), x = i ? 612 : 28;
+    line(s, x, y, a, b);
+    s.append(el('circle', { cx: a, cy: b, r: 3, fill: C.INK }), el('circle', { cx: x, cy: y, r: 17, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
+    t(s, x, y + 8, String(n), { 'font-size': 22, 'font-weight': 600 });
+  };
+  nr(1, los, 120, 529, 110); nr(2, los, 215, 493.5, 205);
+  nr(4, festI, 120, 529, 110); nr(3, festI, 215, 500, 205);
+  [0, 1].forEach((i) => {
+    const x = i ? 460 : 180, fest = i === festI;
+    t(s, x, 32, o.loesung ? (fest ? 'Festlager' : 'Loslager') : 'AB'[i], { 'font-size': o.loesung ? 23 : 28, 'font-weight': 700 });
+    if (o.loesung) t(s, x, 60, fest ? 'beide Ringe fest' : '↔ im Lager', { fill: fest ? C.F : C.L, 'font-size': 21 });
+  });
   return s;
 }
 
