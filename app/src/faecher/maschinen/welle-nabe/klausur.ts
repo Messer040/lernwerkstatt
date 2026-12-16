@@ -6,22 +6,11 @@ import { task, type ChoiceAsk, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, mischen, pick } from '../../../core/zahl';
 import { bolzen as scherBild } from '../../werkstoff/festigkeit/bilder';
-import { ord, RF, sauber, W } from '../hilfe';
+import { ord, rfListe, rfLoesung, sauber, vierAus, W, type Aussage } from '../hilfe';
 import * as B from './bilder';
 import { feder, fu, kreis, pvorh } from './rechnen';
 
 const SRC = 'Probeklausur Stifte und Welle-Nabe (Stil Klausur, nach Machine World 2.3 und 2.4)';
-type A3 = [string, boolean, string][];
-
-/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
-const vierAus = (a: A3) => {
-  for (;;) {
-    const idx = mischen([...a.keys()]).slice(0, 4), w = idx.filter((i) => a[i][1]).length;
-    if (w > 0 && w < 4) return idx;
-  }
-};
-const rfListe = (a: A3, idx: number[]) => idx.map((i, n) => RF(`${'abcd'[n]}) ${a[i][0]}`, a[i][1], a[i][2]));
-const rfLoesung = (a: A3, idx: number[]) => idx.map((i) => `${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);
 
 /** Einteilung nach MW S. 44 und Aufgabe 2.4.9: 0 formschlüssig, 1 vorgespannt formschlüssig, 2 kraftschlüssig. */
 const GRUPPE = ['formschlüssig', 'vorgespannt formschlüssig', 'kraftschlüssig'];
@@ -39,7 +28,7 @@ const ART: [string, number, string][] = [
 ];
 
 /** MW S. 46–50. */
-const NABE: A3 = [
+const NABE: Aussage[] = [
   ['Eine Keilwelle überträgt ein grösseres Drehmoment als eine Passfeder.', true, 'Mehrere Keile teilen sich die Kraft gleichmässig am Umfang.'],
   ['Für genauen Rundlauf wählt man bei der Keilwelle die Innenzentrierung.', true, 'Das braucht man zum Beispiel bei Werkzeugmaschinen.'],
   ['Für stossartige Drehmomente wählt man bei der Keilwelle die Innenzentrierung.', false, 'Für Stösse nimmt man die Flankenzentrierung. Innenzentrierung gibt genauen Rundlauf.'],
@@ -52,7 +41,7 @@ const NABE: A3 = [
 ];
 
 /** MW S. 33–39. */
-const STIFT: A3 = [
+const STIFT: Aussage[] = [
   ['Für einen Zylinderstift muss man die Bohrung ausreiben.', true, 'Er braucht eine genaue Bohrung. Das kostet Zeit.'],
   ['Für einen Spannstift muss man die Bohrung ausreiben.', false, 'Er federt. Eine gebohrte Bohrung H12 genügt.'],
   ['Ein Zylinderstift hält auch bei starkem Rütteln sicher.', false, 'Er ist nicht rüttelfest. Rüttelfest sind Kerbstift und Spannstift.'],
