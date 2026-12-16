@@ -9,6 +9,9 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| P60 Machine World 5.1 und 9.1 | LW 3 Agenten P60 Zeichnung Buchbilder | `maschinen/*`, privat `aufgabenbank/machine-world/` | 16.12. 11:30 | – | Buchseiten lesen, Aufgabenbank |
+| Offene Punkte Zeichnungstechnik (Teilprüfung), A4 Rest | LW 3 Agenten P60 Zeichnung Buchbilder | `zeichnung/*` | 16.12. 11:30 | – | Punkte auswählen, TB/NA lesen |
+| A3 Buchbilder RB, Bild-Check cnc/kette, offene Punkte Fertigung | LW 3 Agenten P60 Zeichnung Buchbilder | `fertigung/*`, `physik/*`, `werkstoff/*`, `mathe/*` | 16.12. 11:30 | – | RB-Seiten als Bild ansehen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
