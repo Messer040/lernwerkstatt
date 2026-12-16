@@ -659,6 +659,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     we1: [], we7: [], we12: [], we14: [], we16: [], we18: [], we19: [], we20: [], we22: [], we23: [], we25: [], we28: [], we30: [], we33: [], we34: [],
     we15: ['L_Roh = L + 2 · a'],
     we24: ['Welle: d = d₁ − 2 · t₁', 'Bohrung: d = d₁ + 2 · t₁'],
+    we44: [],
     we27: ['Grösstmass = Nennmass + oberes Abmass', 'Kleinstmass = Nennmass + unteres Abmass'],
     we29: ['Typ A: d = d₁ − 0,5 · p', 'Typ B: d = d₁ − 0,67 · p'],
     we31: ['d₂ = d₁ − k · t'],

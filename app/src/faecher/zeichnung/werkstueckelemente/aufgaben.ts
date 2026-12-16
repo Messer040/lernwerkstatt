@@ -579,6 +579,30 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
+    id: 'we44', karte: 'freistich', stufe: 2, familie: 'begruenden', title: 'Freistich: Form E, F, G oder H?', src: 'TB S. 93',
+    gen: () => ({ q: ziehe([0, 1, 2], 2), o: o() }),
+    draw: () => fsVereinfachtBild('DIN 509-? r × t₁'),
+    text: () => 'Im Tabellenbuch stehen vier Freistich-Formen: E, F, G und H. Entscheide mit der Tabelle.',
+    asks: (p) => {
+      const F: [string, 'E' | 'F' | 'G', string][] = [
+        ['Nur die Zylinderfläche wird geschliffen. Form?', 'E', 'Form E ist für die weiter zu bearbeitende Zylinderfläche.'],
+        ['Plan- und Zylinderfläche werden geschliffen, r 1,2 und t₁ 0,2. Form?', 'F', 'Form F ist für Plan- und Zylinderfläche. Form H gibt es mit r 1,2 nur mit t₁ = 0,3.'],
+        ['Kleiner Übergang, geringe Beanspruchung, ⌀12. Form?', 'G', 'Form G ist für einen kleinen Übergang bei geringer Beanspruchung (r 0,4, ⌀ über 3 bis 18).'],
+      ];
+      return [
+        ...p.q.map((i, n) => wahl(`${'ab'[n]}) ${F[i][0]}`, p.o[n], `Form ${F[i][1]}`, ['E', 'F', 'G', 'H'].filter((x) => x !== F[i][1]).map((x) => [`Form ${x}`, F[i][2]] as [string, string]))),
+        wahl('c) Was haben Form F und Form H gemeinsam?', p.o[2], 'Beide gehen in Plan- und Zylinderfläche', [
+          ['Beide gehen nur in die Zylinderfläche', 'Das ist Form E.'],
+          ['Beide sind nur für Gewinde gedacht', 'Für Gewinde gilt der Gewindefreistich, eine andere Norm.'],
+          ['Beide haben die gleiche Einstichbreite f', 'F 1,2 × 0,2 hat f = 2,5 mm, H 1,2 × 0,3 hat f = 2,4 mm.'],
+        ]),
+      ];
+    },
+    tipps: () => ['Welche Flächen werden nach dem Drehen noch geschliffen?', 'E: nur Zylinderfläche. F und H: Plan- und Zylinderfläche.', 'G: kleiner Übergang, geringe Beanspruchung.'],
+    loesung: () => ['E: Zylinderfläche wird weiterbearbeitet.', 'F: Plan- und Zylinderfläche werden weiterbearbeitet.', 'G: kleiner Übergang bei geringer Beanspruchung, nur r 0,4 × t₁ 0,2.', 'H: Plan- und Zylinderfläche, r 0,8 oder 1,2 mit t₁ 0,3.'],
+  }),
+
+  task({
     id: 'we27', karte: 'freistich', stufe: 2, familie: 'rechnen', title: 'Grenzmasse am Freistich', src: 'NA Tab. 226/1 (Toleranzen)',
     gen: () => ({ x: pick(FS_509) }),
     draw: (p) => fsDetailBild('E', p.x, { werte: true }),
