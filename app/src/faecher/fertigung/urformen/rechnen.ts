@@ -126,3 +126,15 @@ export const maxKavitaeten = (FZmax: number, j: number, pW: number, Ap: number, 
 
 /** Anzahl Schichten für Bauhöhe h (mm) und Schichtdicke s (mm), aufgerundet. */
 export const schichten = (h: number, s: number) => Math.ceil(h / s - 1e-9);
+
+/** Kegelstumpf in cm³, Masse in mm: V = π · h : 12 · (D² + d² + D · d). */
+export const kegelstumpf = (D: number, d: number, h: number) => ((Math.PI * h) / 12) * (D * D + d * d + D * d) / 1000;
+/** Innenmasse eines konischen Bechers, Wand s waagrecht gemessen, Boden s dick (RB S. 256 Bild 1). */
+export function becherInnen(D: number, d: number, h: number, s: number) {
+  return { D: D - 2 * s, d: d + ((D - d) * s) / h - 2 * s, h: h - s };
+}
+/** Formteilvolumen des Bechers in cm³: aussen minus innen. */
+export function becherVolumen(D: number, d: number, h: number, s: number) {
+  const i = becherInnen(D, d, h, s);
+  return kegelstumpf(D, d, h) - kegelstumpf(i.D, i.d, i.h);
+}

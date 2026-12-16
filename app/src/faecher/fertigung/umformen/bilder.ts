@@ -1,7 +1,7 @@
 // Bilder zum Kapitel «Umformen und Schneiden» (Paket P47). Eigene Zeichnungen, keine Buchbilder.
 // Farben: Kräfte magenta (C.F), Längen blau (C.L), Geschwindigkeit/Bewegung orange (C.V), Arbeit/Energie orange.
 // Werkzeuge im Schnitt schraffiert, Werkstück (Blech) stahlblau.
-import { blatt, C, el, gross, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { blatt, C, el, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { BP, bpBlatt, e as bpE, glanz, metall, strahl as bpStrahl, titel as bpTitel } from '../../../core/draw/blueprint';
 
 type S = SVGSVGElement;
@@ -295,6 +295,83 @@ export function napf(o: { D?: string; d?: string; h?: string; rand?: string; fra
   return gross(s);
 }
 
+/** Ziehteil im Schnitt: Halbkugel mit Rand oder Zylinder mit zwei Durchmessern. */
+export function ziehform(o: { art: 'kugel' | 'stufe'; d1: string; d2: string; h1?: string; h2?: string }): S {
+  const s = blatt(o.art === 'kugel' ? 330 : 370, o.art === 'kugel' ? 'Kugelhalbschale mit Rand' : 'Gestufter Zylinder');
+  const cx = 290, y = 90;
+  const d = o.art === 'kugel' ? `M ${cx - 150} ${y} H ${cx - 105} A 105 105 0 0 0 ${cx + 105} ${y} H ${cx + 150}`
+    : `M ${cx - 130} ${y} V ${y + 92} H ${cx - 80} V ${y + 200} H ${cx + 80} V ${y + 92} H ${cx + 130} V ${y}`;
+  pfad(s, d, { stroke: BLECHRAND, 'stroke-width': 11 });
+  pfad(s, d, { stroke: BLECH, 'stroke-width': 7 });
+  mittellinie(s, cx, y - 20, cx, y + (o.art === 'kugel' ? 122 : 214));
+  if (o.art === 'kugel') {
+    massH(s, cx - 150, cx + 150, 44, o.d2, y - 6);
+    massH(s, cx - 105, cx + 105, 250, o.d1, y);
+  } else {
+    massH(s, cx - 130, cx + 130, 44, o.d2, y);
+    massH(s, cx - 80, cx + 80, 338, o.d1, y + 206);
+    massV(s, y, y + 92, cx + 190, o.h2 ?? 'h_2', cx + 136);
+    massV(s, y + 92, y + 200, cx + 190, o.h1 ?? 'h_1', cx + 86);
+  }
+  return gross(s);
+}
+
+/** Kegeleinsatz im Schnitt: Boden d_1, Kegel, zylindrischer Teil d_3, Rand d_4. */
+export function kegeleinsatz(o: { d1: string; d3: string; d4: string; h2: string; H: string }): S {
+  const s = blatt(400, 'Kegeleinsatz');
+  const cx = 250, y = 118, r1 = 70, r3 = 105, r4 = 150, yz = y + 84, yb = y + 200;
+  const d = `M ${cx - r4} ${y} H ${cx - r3} V ${yz} L ${cx - r1} ${yb} H ${cx + r1} L ${cx + r3} ${yz} V ${y} H ${cx + r4}`;
+  pfad(s, d, { stroke: BLECHRAND, 'stroke-width': 11 });
+  pfad(s, d, { stroke: BLECH, 'stroke-width': 7 });
+  mittellinie(s, cx, y - 14, cx, yb + 14);
+  massH(s, cx - r4, cx + r4, 34, o.d4, y - 6);
+  massH(s, cx - r3, cx + r3, 82, o.d3, y - 6);
+  massH(s, cx - r1, cx + r1, 366, o.d1, yb + 6);
+  massV(s, y, yz, 460, o.h2, cx + r3 + 6);
+  massV(s, y, yb, 530, o.H, cx + r4);
+  txt(s, cx - r1 - 34, yz + 74, 'ℓ', { fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
+  return gross(s);
+}
+
+/** Folgeschneidwerkzeug mit D-Loch und Quadrat: Schneidkanten 1 bis 5 nummeriert, Bezugskante links. */
+export function schneidkanten(): S {
+  const s = blatt(330, 'Schneidkanten und Linienschwerpunkte');
+  const x0 = 70, y = 150, w = 180, e1 = 55, r = 68, xq = x0 + w + 10;
+  rect(s, 30, y - 112, 540, 224, { fill: '#e7eaee' });
+  rect(s, xq, y - w / 2, w, w);
+  s.append(el('path', { d: `M ${x0 + e1} ${y - r} A ${r} ${r} 0 0 1 ${x0 + e1} ${y + r} Z`, fill: BLECH, stroke: C.INK, 'stroke-width': 1.6 }));
+  line(s, x0, y - 112, x0, y + 150, { stroke: C.L, 'stroke-dasharray': '8 4', 'stroke-width': 1.8 });
+  txt(s, x0 + 8, y + 146, 'Bezugskante', { fill: C.L });
+  const pkt = (x: number, yy: number, n: string, dx: number, dy: number) => {
+    s.append(el('circle', { cx: x, cy: yy, r: 5, fill: C.R }));
+    txt(s, x + dx, yy + dy, n, { 'font-weight': 700, fill: C.R, 'text-anchor': 'middle' });
+  };
+  pkt(x0 + e1, y, '1', -18, 7);
+  pkt(x0 + e1 + 0.6366 * r, y, '2', 0, -12);
+  pkt(xq, y, '3', 18, 7);
+  pkt(xq + w / 2, y - w / 2, '4', 0, 28); pkt(xq + w / 2, y + w / 2, '4', 0, -14);
+  pkt(xq + w, y, '5', -18, 7);
+  return gross(s);
+}
+
+/** Folgeschneidwerkzeug von oben: Lochstempel links, Ausschneidstempel rechts, Bezugskante rechts aussen. */
+export function zapfen(o: { b: string; d: string; a1: string; a2: string }): S {
+  const s = blatt(340, 'Lage des Einspannzapfens');
+  rect(s, 60, 46, 480, 178, { fill: '#e7eaee' });
+  const xk = 470, w = 170, yM = 135, xl = 190;
+  rect(s, xk - w, yM - w / 2, w, w);
+  s.append(el('circle', { cx: xl, cy: yM, r: 32, fill: BLECH, stroke: C.INK, 'stroke-width': 1.6 }));
+  mittellinie(s, 80, yM, 560, yM);
+  mittellinie(s, xl, 84, xl, 190); mittellinie(s, xk - w / 2, 56, xk - w / 2, 214);
+  name(s, xl, 34, 'Lochen'); name(s, xk - w / 2, 34, 'Ausschneiden');
+  txt(s, xl + 40, 118, o.d, { fill: C.L, 'font-weight': 600 });
+  txt(s, xk - w + 8, 76, o.b, { fill: C.L, 'font-weight': 600 });
+  massH(s, xk - w / 2, xk, 262, o.a1, yM + w / 2 + 4);
+  massH(s, xl, xk, 312, o.a2, yM);
+  txt(s, xk + 10, 250, 'Bezugskante', { fill: C.INK });
+  return gross(s);
+}
+
 /** Ziehstufen: Zuschnitt, 1. Zug, 2. Zug, (3. Zug), Durchmesser beschriftet. */
 export function ziehstufen(o: { D?: string; d: string[] }): S {
   const n = o.d.length;
@@ -434,7 +511,7 @@ export function presse(o: { H?: string; h?: string } = {}): S {
   rect(s, cx - 120, 290, 240, 10); // Blechstreifen
   massV(s, cy - r, cy + r, 420, o.H ?? 'H = 2 · r', cx + r + 16);
   massV(s, 270, 300, 470, o.h ?? 'h', cx + 50);
-  name(s, cx + 70, 30, 'Kurbel', 'start'); name(s, cx + 60, 200, 'Pleuel', 'start'); name(s, cx - 60, 258, 'Stössel', 'end');
+  name(s, cx + 72, 22, 'Kurbel', 'start'); name(s, cx + 60, 200, 'Pleuel', 'start'); name(s, cx - 60, 258, 'Stössel', 'end');
   return gross(s);
 }
 

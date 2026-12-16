@@ -520,3 +520,18 @@ export function datenfluss(o: { luecke?: number } = {}): S {
   });
   return gross(s, 18);
 }
+
+/** Konischer Becher im Schnitt mit Wanddicke s. */
+export function becher(o: { D: string; d: string; h: string; s: string }): S {
+  const s = blatt(350, 'Becher im Schnitt');
+  const cx = 270, y = 90, H = 180, R = 125, r = 95, t = 10;
+  const inn = (yy: number) => R - ((R - r) * yy) / H - t; // Innenradius in der Tiefe yy
+  poly(s, [[cx - R, y], [cx - r, y + H], [cx + r, y + H], [cx + R, y], [cx + R - t, y], [cx + inn(H - t), y + H - t], [cx - inn(H - t), y + H - t], [cx - R + t, y]], '#7fb2e5');
+  line(s, cx, y - 14, cx, y + H + 14, { stroke: C.GRAU, 'stroke-dasharray': '14 4 3 4' });
+  massH(s, cx - R, cx + R, 36, o.D, y - 2);
+  massH(s, cx - r, cx + r, y + H + 46, o.d, y + H + 2);
+  massV(s, y, y + H, 470, o.h, cx + R + 4);
+  line(s, cx + R - t - 4, y + 40, cx + 74, y + 62, { stroke: C.L, 'stroke-width': 1.2 });
+  txt(s, cx + 12, y + 88, o.s, { fill: C.L, 'font-weight': 600 });
+  return gross(s, 18);
+}

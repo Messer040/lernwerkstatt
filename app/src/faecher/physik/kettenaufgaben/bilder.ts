@@ -1,5 +1,5 @@
 // Bauteilbilder für das Kapitel «Kettenaufgaben».
-import { C, balken, blatt, bolzen, boden, el, kiste, kraft as kraft0, line, massH, massV, seil, txt } from '../../../core/draw/svg';
+import { C, balken, blatt, bolzen, boden, el, gross, kiste, kraft as kraft0, line, massH, massV, seil, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 // Pfeil-Beschriftung grösser für das Handy (Schrift 18 statt 15)
@@ -76,8 +76,8 @@ export function schwenkkran(p: { h: number; a: number; F: number; G: number; e: 
 
 /** Zahnradwelle: Motor links, Zahnrad im Abstand a von Lager A, Lager A und B im Abstand l. */
 export function zahnradwelle(p: { M: number; d: number; l: number; a: number }, o: { M?: string; Fn?: string; RA?: string; RB?: string } = {}) {
-  const s = blatt(300, 'Zahnradwelle mit zwei Lagern');
-  const k = 340 / p.l, xA = 190, X = (v: number) => xA + v * k, xB = X(p.l), xZ = X(p.a), y = 140, R = 62, yG = 262;
+  const s = blatt(322, 'Zahnradwelle mit zwei Lagern');
+  const k = 320 / p.l, xA = 190, X = (v: number) => xA + v * k, xB = X(p.l), xZ = X(p.a), y = 148, R = 62, yG = 262;
   boden(s, 60, yG, 520, 10);
   lager(s, xA, y, yG);
   lager(s, xB, y, yG);
@@ -94,14 +94,14 @@ export function zahnradwelle(p: { M: number; d: number; l: number; a: number }, 
   txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600, 'font-size': 17 });
   kraft(s, xA, y + 76, xA, y + 22, o.RA ?? 'F_A = ?', xA - 22, y + 66, { 'font-size': 17, 'text-anchor': 'end' });
   kraft(s, xB, y + 76, xB, y + 22, o.RB ?? 'F_B = ?', xB + 22, y + 66, { 'font-size': 17 });
-  massH(s, xA, xZ, 286, `a = ${p.a}`, y + 90);
-  massH(s, xA, xB, 22, `l = ${p.l}`, y - 20);
-  return s;
+  massH(s, xA, xZ, 304, `a = ${p.a}`, y + 90);
+  massH(s, xA, xB, 32, `l = ${p.l}`, y - 20);
+  return gross(s, 18);
 }
 
 /** Riemenscheibe fliegend: Scheibe im Abstand c rechts von Lager B. Draufsicht, Trume waagrecht. */
 export function riemenscheibe(p: { M: number; d: number; l: number; c: number }, o: { M?: string; F1?: string; F2?: string; RA?: string; RB?: string } = {}) {
-  const s = blatt(310, 'Fliegende Riemenscheibe');
+  const s = blatt(322, 'Fliegende Riemenscheibe');
   const k = 280 / (p.l + p.c), xA = 170, X = (v: number) => xA + v * k, xB = X(p.l), xP = X(p.l + p.c), y = 130, R = 58, yG = 262;
   boden(s, 50, yG, 440, 10);
   lager(s, xA, y, yG);
@@ -121,11 +121,11 @@ export function riemenscheibe(p: { M: number; d: number; l: number; c: number },
   txt(s, xA - 6, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
   txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600, 'font-size': 17 });
   if (o.RA) kraft(s, xA, y + 22, xA, y + 76, o.RA, xA - 22, y + 66, { 'font-size': 17, 'text-anchor': 'end' });
-  if (o.RB) kraft(s, xB, y + 76, xB, y + 22, o.RB, xB + 22, y + 66, { 'font-size': 17 });
-  massH(s, xA, xB, 290, `l = ${p.l}`, y + 90);
-  massH(s, xB, xP, 290, `c = ${p.c}`, y + 90);
+  if (o.RB) kraft(s, xB, y + 76, xB, y + 22, o.RB, xB - 22, y + 66, { 'font-size': 17, 'text-anchor': 'end' });
+  massH(s, xA, xB, 304, `l = ${p.l}`, y + 90);
+  massH(s, xB, xP, 304, `c = ${p.c}`, y + 90);
   txt(s, 30, 26, 'Draufsicht: Riemenkräfte wirken quer zur Welle', { 'font-size': 17, fill: C.GRAU });
-  return s;
+  return gross(s, 18);
 }
 
 /** Kiste auf Rampe, Seil läuft zur Winde. */

@@ -24,6 +24,7 @@ export const drehen: Kapitel = {
     { name: 'Zeitspanungsvolumen', f: fo('Q = a_p · f · v_c'), g: 'Q in cm³/min (mm · mm · m/min ergibt direkt cm³/min)' },
     { name: 'Theoretische Rautiefe', f: `${fo('R_th ≈ [f²|8 · r_ε]')} &nbsp; ${fo('R_th ≈ Rz')}`, g: 'r_ε = Eckenradius in mm (Rechenbuch: r). Ergebnis in mm, mal 1000 = µm' },
     { name: 'Hauptnutzungszeit', f: `${fo('t_h = [L · i|n · f]')} &nbsp; ${fo('L = l + l_a + l_u')}`, g: 't_h in min. Mit Ansatz kein Überlauf: L = l + l_a. Plan (voll): L = d : 2 + l_a; Plan (hohl): L = (d − d_1) : 2 + l_a + l_u' },
+    { name: 'Hauptnutzungszeit bei konstanter Schnittgeschwindigkeit (CNC)', f: fo('t_h = [π · d_m · L · i|v_c · f]'), g: 'v_c in mm/min einsetzen. d_m = (d + d_1) : 2 bzw. (d + d_e) : 2. Mehrere Ansätze: L · i = L_1 · i_1 + L_2 · i_2 + …' },
   ],
   karten: [
     { id: 'schnittdaten', title: 'Drehverfahren und Schnittdaten', ziel: 'Du erkennst die Drehverfahren, liest v_c, f und a_p aus der Tabelle und berechnest die Anzahl der Schnitte.' },

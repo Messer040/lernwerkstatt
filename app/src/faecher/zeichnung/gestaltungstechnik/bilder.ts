@@ -546,7 +546,7 @@ const hinterschnitt: Motiv = (z, gut, zeigen) => {
     ? 'M170,40 L490,40 L500,165 L462,165 L452,78 L208,78 L198,165 L160,165 Z'
     : 'M170,40 L490,40 L500,165 L400,165 L400,130 L456,130 L452,78 L208,78 L204,130 L260,130 L260,165 L160,165 Z');
   pf(z, 330, 158, 330, 98, 'L');
-  T(z, 342, 150, 'Ausheben', { fill: C.L, 'font-size': 19 });
+  T(z, 342, 114, 'Ausheben', { fill: C.L, 'font-size': 19 });
   if (zeigen) {
     if (gut) hinweis(z, 330, 195, 'Form lässt sich ausheben: kein Kern', true, mitte);
     else { kreis(z, 232, 130, 26); kreis(z, 428, 130, 26); hinweis(z, 330, 195, 'Hinterschnitt: braucht einen Kern', false, mitte); }

@@ -1,8 +1,8 @@
 // Werkstoffprüfung: Rechnungen an den Buchbeispielen prüfen (FK S. 397–408, TB S. 203–209, RB S. 114–119, NA S. 328–331).
 import { describe, expect, it } from 'vitest';
 import {
-  HV_KRAFT, UMWERTUNG, ZUGPROBEN, bruchdehnung, brinellGueltig, dLelast, dLp02, dLvonF, dehnungProzent, fAusGrad, fUmlauf, fp02AusPunkten, hbw, hKugel, hrc, hv, hvFK,
-  liesHbw, liesHv, mittel, rmAusHb, s0, sMin, spannung, wBiege, woehlerN, woehlerSigma, zeileHv,
+  HV_KRAFT, UMWERTUNG, ZUGPROBEN, bruchdehnung, brinellGueltig, dLelast, dLp02, dLvonF, dehnungProzent, fAusGrad, fUmlauf, fp02AusPunkten, hbw, hKugel, hm, hrc, hv, hvFK,
+  liesHbw, liesHv, mittel, riemenSpannen, rmAusHb, s0, seilkraft90, sMin, spannung, wBiege, woehlerN, woehlerSigma, zeileHv,
 } from '../src/faecher/werkstoff/pruefung/rechnen';
 
 describe('Zugversuch', () => {
@@ -101,7 +101,22 @@ describe('Härteprüfung', () => {
       if (a && b) expect(b).toBeGreaterThan(a);
     }
   });
+  it('TB S. 209: HM = F : (26,43 · h²); F 0,5 N und HM 5700 gehören zu h = 1,82 µm (gerechnet)', () => expect(Math.abs(hm(0.5, 0.0018218) - 5700)).toBeLessThan(5));
   it('FK S. 403: Rm ≈ 3,5 · HBW', () => expect(rmAusHb(200)).toBe(700));
+});
+
+describe('Hooke: RB S. 119', () => {
+  it('Nr. 6: Rohr 30 × 4, e 0,0012 → 252 N/mm², 82,3 kN, F_s 58,2 kN (gerechnet, Buch ohne Lösung)', () => {
+    const F = 210000 * 0.0012 * (s0(30) - s0(22));
+    expect(F).toBeCloseTo(82335, 0);
+    expect(seilkraft90(F)).toBeCloseTo(Math.SQRT1_2 * F, 6);
+    expect(seilkraft90(F)).toBeCloseTo(58220, 0);
+  });
+  it('Nr. 7: a 1800, d 580, + 35 mm, 100 × 5, E 80 → 70 mm, 1,29 %, 1,033 N/mm², 516 N (gerechnet)', () => {
+    const q = riemenSpannen({ a: 1800, d: 580, x: 35, b: 100, s: 5, E: 80 });
+    expect(q.dL).toBe(70); expect(q.L0).toBeCloseTo(5422.1, 1); expect(q.e).toBeCloseTo(0.01291, 5);
+    expect(q.R).toBeCloseTo(1.033, 3); expect(q.F).toBeCloseTo(516.4, 1);
+  });
 });
 
 describe('Kerbschlag, Dauerfestigkeit', () => {

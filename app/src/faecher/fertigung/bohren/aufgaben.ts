@@ -10,7 +10,7 @@ import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import { stufen as stufenBild } from '../drehen/bilder';
 import * as B from './bilder';
 import {
-  ANSCHNITT_TB, C1, C2, KC, KC_BOHREN, KC_H, RB_BOHREN, RB_D, SENK_D, STUFEN, TB_BOHREN, TB_D, TB_REIBEN, TB_SENKEN,
+  ANSCHNITT_FORM, ANSCHNITT_TB, GEWINDE, VC_GEWINDE, C1, C2, KC, KC_BOHREN, KC_H, RB_BOHREN, RB_D, SENK_D, STUFEN, TB_BOHREN, TB_D, TB_REIBEN, TB_SENKEN,
   anschnitt, anschnittTb, antrieb, drehzahl, hauptzeit, kcAus, kcKlar, kcSpalte, kcTabelle, leistung, naechsteStufe, querschnitt,
   reibzugabe, schnittgeschw, schnittkraft, spanbreite, spandicke, stufeKlar, vorschubgeschw, weg, zeitspan, zwischen,
 } from './rechnen';
@@ -69,6 +69,33 @@ const TYP_WARUM: Record<Typ, string> = {
   H: 'Typ H (kleiner Drall 10° … 19°, σ = 118°) ist für spröde, kurzspanende Werkstoffe wie Messing und Plexiglas.',
   W: 'Typ W (grosser Drall 27° … 47°, σ = 130°) ist für weiche, langspanende Werkstoffe wie Aluminium, PA und PVC.',
 };
+
+/** Probleme beim Bohren nach TB S. 350, eigene Worte. */
+const BO_PROBLEME: { p: string; a: string; w: string; f: [string, string][] }[] = [
+  { p: 'Die Hauptschneiden nützen sich schnell ab', a: 'v_c und f kleiner, Freiwinkel grösser', w: 'Weniger Hitze und weniger Reibung an der Freifläche. Den Bohrer öfter nachschleifen.', f: [['v_c und f grösser, Freiwinkel grösser', 'Mehr v_c und f heisst mehr Hitze und mehr Kraft an der Schneide.'], ['v_c und f kleiner, Freiwinkel kleiner', 'Mit kleinem Freiwinkel reibt die Freifläche am Bohrungsgrund.'], ['v_c grösser, f kleiner, Bohrer länger', 'Mehr v_c gibt mehr Hitze, ein langer Bohrer schwingt.']] },
+  { p: 'Die Bohrung wird zu gross', a: 'Bohrer kürzer spannen, symmetrisch schleifen', w: 'Ungleiche Schneiden drücken den Bohrer zur Seite. Ein kurzer Bohrer biegt sich weniger.', f: [['Bohrer länger spannen, v_c stark erhöhen', 'Ein langer Bohrer biegt sich mehr und verläuft.'], ['Bohrer kürzer spannen, einseitig schleifen', 'Kurz ist gut. Einseitig geschliffen schneidet aber eine Schneide allein, das Loch wird grösser.'], ['Bohrer länger spannen, symmetrisch schleifen', 'Symmetrisch ist gut. Ein lang gespannter Bohrer biegt sich aber zur Seite.']] },
+  { p: 'Späne stauen sich in den Spannuten', a: 'f und Kühlmittel grösser, v_c kleiner', w: 'Mit mehr Vorschub brechen die Späne kürzer, das Kühlmittel spült sie heraus. Breitere Nuten helfen auch.', f: [['f und Kühlmittel kleiner, v_c grösser', 'Kleiner Vorschub gibt lange Bandspäne, ohne Kühlmittel bleiben sie stecken.'], ['f kleiner, v_c grösser, Nut schmaler', 'In einer schmalen Nut haben die Späne noch weniger Platz.'], ['f gleich, v_c grösser, Bohrer länger', 'Schnellere Späne in einer langen Nut stauen sich noch mehr.']] },
+  { p: 'Am Bohrungsausgang entsteht viel Grat', a: 'f kleiner, Bohrer symmetrisch schleifen', w: 'Mit kleinem Vorschub drückt der Bohrer den Restboden nicht heraus, er schneidet ihn.', f: [['f grösser, Bohrer symmetrisch schleifen', 'Mit viel Vorschub drückt der Bohrer den Werkstoff am Ausgang heraus.'], ['f grösser, Schneidkanten mehr verrunden', 'Runde Kanten drücken mehr und schneiden weniger. Das gibt mehr Grat.'], ['f gleich, Schneidkanten mehr verrunden', 'Die Kantenverrundung muss kleiner werden, nicht grösser.']] },
+  { p: 'Der Bohrer vibriert und rattert', a: 'f kleiner, Bohrer kürzer spannen', w: 'Ein kurz gespannter Bohrer ist steifer. Danach die Schnittwerte prüfen.', f: [['f grösser, Bohrer länger spannen', 'Ein langer Bohrer ist weniger steif und schwingt mehr.'], ['f kleiner, Bohrer länger spannen', 'f stimmt, aber die grosse Auskraglänge macht den Bohrer weich.'], ['f grösser, Bohrer kürzer spannen', 'Die Länge stimmt, aber mehr Vorschub gibt mehr Kraft.']] },
+  { p: 'Die Hauptschneiden brechen aus', a: 'f und Freiwinkel kleiner, kürzer spannen', w: 'Ein kleinerer Freiwinkel lässt mehr Werkstoff hinter der Schneide stehen. Sie wird stabiler.', f: [['f und Freiwinkel grösser, kürzer spannen', 'Grosser Freiwinkel macht die Schneide dünn, viel Vorschub belastet sie mehr.'], ['f kleiner, Freiwinkel grösser, länger spannen', 'Die Schneide wird dünner und der Bohrer schwingt mehr.'], ['f grösser, Freiwinkel kleiner, länger spannen', 'Der Freiwinkel stimmt, aber Vorschub und Länge belasten die Schneide.']] },
+];
+
+/** Verschleissformen am HM-Bohrer nach FK S. 147 Tabelle 1, eigene Worte. */
+const BO_VERSCHLEISS: { ort: B.Verschleissort; p: string; a: string; w: string; f: [string, string][] }[] = [
+  { ort: 'schneide', p: 'An den Schneiden klebt Werkstoff fest (Aufbauschneide)', a: 'v_c zu klein, Bohrer ohne Beschichtung', w: 'Auch zu wenig Öl im Kühlschmiermittel fördert Aufbauschneiden.', f: [['v_c zu gross, Bohrer mit Beschichtung', 'Bei hoher v_c klebt weniger. Die Beschichtung hilft gegen das Kleben.'], ['v_c zu gross, Werkstück viel zu hart', 'Das gibt Verschleiss an der Fase. Harte Werkstoffe kleben kaum.'], ['v_c richtig, zu viel Öl im Kühlmittel', 'Mehr Öl schmiert besser und verhindert das Kleben.']] },
+  { ort: 'schneide', p: 'An der Schneide brechen kleine Stücke aus', a: 'Schneidstoff zu spröde, Schnitt unterbrochen', w: 'Schläge und Temperaturwechsel sind Gift für sprödes Hartmetall. Auch schlechte Kühlschmierung zählt dazu.', f: [['Schneidstoff zu zäh, Schnitt ohne Unterbruch', 'Ein zäher Schneidstoff bricht gerade nicht aus.'], ['Schneidstoff zu zäh, Schnitt unterbrochen', 'Der Unterbruch stimmt, aber zäher Schneidstoff erträgt ihn besser.'], ['Schneidstoff beschichtet, gut geschmiert', 'Beides schützt den Bohrer.']] },
+  { ort: 'ecke', p: 'Die Schneidenecke und der Anfang der Fase sind abgenützt', a: 'v_c zu gross, Vorschub zu klein', w: 'Die Ecke ist aussen und hat die grösste Geschwindigkeit, also am meisten Hitze. Kleiner Vorschub heisst viele Umdrehungen pro Loch.', f: [['v_c zu klein, Vorschub zu gross', 'Das nützt eher die Querschneide ab, nicht die Ecke aussen.'], ['v_c zu klein, Vorschub zu klein', 'Der Vorschub stimmt. Bei kleiner v_c bleibt die Ecke aber kühl.'], ['v_c zu gross, Vorschub zu gross', 'v_c stimmt. Bei grossem Vorschub reibt die Ecke aber weniger lang.']] },
+  { ort: 'fase', p: 'Die Führungsfase ist abgenützt', a: 'v_c zu gross, Werkstück zu hart', w: 'Die Fase reibt an der Bohrungswand. Schlechte Kühlschmierung macht es noch schlimmer.', f: [['v_c zu klein, Werkstück zu weich', 'Weiche Werkstoffe und kleine v_c schonen die Fase.'], ['v_c zu klein, Werkstück zu hart', 'Das harte Werkstück stimmt, aber kleine v_c gibt weniger Reibwärme.'], ['v_c zu gross, Werkstück zu weich', 'v_c stimmt, aber ein weicher Werkstoff nützt die Fase wenig ab.']] },
+  { ort: 'quer', p: 'Die Querschneide in der Mitte ist abgenützt', a: 'v_c zu klein, Vorschub zu gross', w: 'Die Querschneide schneidet nicht, sie drückt. Grosser Vorschub drückt stärker. Auch eine zu schmale Querschneide ist eine Ursache.', f: [['v_c zu gross, Vorschub zu klein', 'Das nützt die Schneidenecke aussen ab. In der Mitte ist die Geschwindigkeit fast null.'], ['v_c zu gross, Vorschub zu gross', 'Der Vorschub stimmt. In der Mitte ist die Geschwindigkeit aber eher zu klein.'], ['v_c zu klein, Vorschub zu klein', 'v_c stimmt. Kleiner Vorschub entlastet aber die Querschneide.']] },
+];
+
+/** Wahl der Gewindebohrer-Form nach TB S. 344, eigene Worte. */
+const GB_FAELLE: { fall: string; sack: boolean; a: string; w: string; f: [string, string][] }[] = [
+  { fall: 'Durchgangsloch in langspanendem Baustahl', sack: false, a: 'Form B: Schälanschnitt, 4,5 · P', w: 'Der Schälanschnitt schiebt die langen Späne nach vorne aus dem Loch.', f: [['Form E: kurzer Anschnitt, 1,75 · P', 'Form E ist für Sacklöcher mit kurzem Auslauf.'], ['Form C: kurzer Anschnitt, 2,5 · P', 'Form C ist für kurzspanende Werkstoffe und Sacklöcher.'], ['Form D: Anschnitt 4,5 · P', 'Form D ist für Sacklöcher mit langem Gewindeauslauf. Der Schälanschnitt fehlt.']] },
+  { fall: 'Sackloch, das Gewinde muss fast bis zum Grund gehen', sack: true, a: 'Form E: kurzer Anschnitt, 1,75 · P', w: 'Im Anschnitt ist das Gewinde nicht fertig. Je kürzer er ist, desto näher kommt das Gewinde an den Grund.', f: [['Form A: langer Anschnitt, 7 · P', 'Beim langen Anschnitt fehlt unten viel Gewinde. Form A ist nur für Durchgangslöcher.'], ['Form B: Schälanschnitt, 4,5 · P', 'Form B schiebt die Späne nach vorne. Im Sackloch bleiben sie stecken.'], ['Form D: Anschnitt 4,5 · P', 'Form D braucht einen langen Gewindeauslauf.']] },
+  { fall: 'Sackloch in kurzspanendem Gusseisen', sack: true, a: 'Form C: kurzer Anschnitt, 2,5 · P', w: 'Form C passt für kurzspanende Werkstoffe, im Sackloch und im Durchgangsloch.', f: [['Form A: langer Anschnitt, 7 · P', 'Form A ist nur für Durchgangslöcher.'], ['Form B: Schälanschnitt, 4,5 · P', 'Form B ist für lange Späne in Durchgangslöchern.'], ['Form A oder B: beide gehen im Sackloch', 'A und B sind nur für Durchgangslöcher.']] },
+  { fall: 'Sackloch mit viel Platz unter dem Gewinde (langer Auslauf)', sack: true, a: 'Form D: Anschnitt 4,5 · P', w: 'Mit langem Auslauf darf der Anschnitt lang sein. Dann verteilt sich die Arbeit auf mehr Zähne.', f: [['Form A: Anschnitt 7 · P', 'Form A ist nur für Durchgangslöcher.'], ['Form B: Schälanschnitt 4,5 · P', 'Der Schälanschnitt schiebt die Späne nach vorne ins Sackloch.'], ['Form E: Anschnitt 1,75 · P', 'Form E braucht es nur bei kurzem Auslauf. Hier ist genug Platz.']] },
+];
 
 export const AUFGABEN: Task[] = [
   // ================= Karte bohrer =================
@@ -954,5 +981,69 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => ['Vorbohren = d − Reibzugabe.', 'Zuerst zentrieren (anbohren), damit der Bohrer nicht verläuft.', 'Die Passfläche zuletzt: Reiben ist der letzte Schritt.'],
     loesung: (p) => { const z = reibzugabe(p.d, false); return [eq('d_Vorbohren = d − Reibzugabe'), `a) ${eq(`Vorbohren = ${p.d} − ${fmt(z, 1)} = ${mm(p.d - z, 1)}`)}`, `b) ${r(`Anbohren (NC-Anbohrer 90°), Bohren ⌀${fmt(p.d - z, 1)}, Fase senken, Reiben ⌀${p.d} H7`)}.`, 'Der NC-Anbohrer kann die Fase gleich mitmachen. Gerieben wird zuletzt, damit die Passfläche nicht mehr beschädigt wird.']; },
+  }),
+
+  task({
+    id: 'bo40', karte: 'schnittdaten', stufe: 2, familie: 'begruenden', src: `${TB('350')}, Probleme beim Bohren`,
+    title: 'Problem beim Bohren: Was hilft?',
+    gen: () => ({ q: rng(0, BO_PROBLEME.length - 1, 1), o: mische(4) }),
+    draw: () => B.bohrer({ f: 'f', vc: 'v_c', d: 'd' }),
+    text: (p) => `${r(BO_PROBLEME[p.q].p)}. Welche Massnahme passt?`,
+    asks: (p) => { const q = BO_PROBLEME[p.q]; return [wahl('Massnahme', p.o, q.a, q.f)]; },
+    tipps: () => ['Ist es ein Problem mit Hitze, mit Kraft oder mit einem zu weichen (langen) Bohrer?', 'Verschleiss: weniger v_c. Brüche, Grat, Rattern: weniger f.', 'Späne müssen kurz sein und aus der Nut kommen.'],
+    loesung: (p) => [`Richtig: ${r(BO_PROBLEME[p.q].a)}.`, BO_PROBLEME[p.q].w],
+  }),
+
+  task({
+    id: 'bo41', karte: 'schnittdaten', stufe: 3, familie: 'bild', src: `${FK('147')}, Tabelle 1`,
+    title: 'Verschleiss am Hartmetallbohrer: Was war falsch?',
+    gen: () => ({ q: rng(0, BO_VERSCHLEISS.length - 1, 1), o: mische(4) }),
+    draw: (p) => B.verschleiss(BO_VERSCHLEISS[p.q].ort),
+    text: (p) => `Ein Bohrer aus Hartmetall kommt aus der Maschine. ${r(BO_VERSCHLEISS[p.q].p)}. Welche Ursache passt?`,
+    asks: (p) => { const q = BO_VERSCHLEISS[p.q]; return [wahl('Ursache', p.o, q.a, q.f)]; },
+    tipps: () => ['Wo ist die Geschwindigkeit am Bohrer am grössten, wo fast null?', 'Aussen (Ecke, Fase) schadet zu viel v_c. In der Mitte schadet zu viel Vorschub.', 'Kleben: zu kalt. Ausbrechen: zu spröde.'],
+    loesung: (p) => [`Richtig: ${r(BO_VERSCHLEISS[p.q].a)}.`, BO_VERSCHLEISS[p.q].w],
+  }),
+
+  // ============ Gewinde bohren und formen (TB S. 214, 344, 348), 16.12.2026 ============
+  task({
+    id: 'bo42', karte: 'gewinde', stufe: 2, familie: 'rechnen', src: TB('214, 344'),
+    title: 'Vorbohren: Gewinde bohren oder formen?',
+    gen: () => ({ i: rng(0, GEWINDE.length - 1, 1), o: mische(3), q: mische(3) }),
+    draw: (p) => B.gewindebohrer({ D: `M${GEWINDE[p.i].d}`, kern: 'Kernloch' }),
+    text: (p) => { const g = GEWINDE[p.i]; return `In eine Platte kommt ein Gewinde ${l(`M${g.d}`)} mit der Steigung ${l(`P = ${fmt(g.P)} mm`)}. a) Welcher Kernlochbohrer-⌀ gilt beim Gewindebohren? b) Das gleiche Gewinde wird ohne Späne geformt. Welcher Vorbohr-⌀ passt? c) Warum ist das so?`; },
+    asks: (p) => { const g = GEWINDE[p.i]; return [num('a) Kernloch ⌀', 'mm', g.kern, 1),
+      wahl('b) Vorbohr-⌀ zum Formen', p.o, `${fmt(g.form, 2)} mm`, [[`${fmt(g.kern, 2)} mm`, 'Das ist das Kernloch zum Gewindebohren. Beim Formen wäre kein Platz für den verdrängten Werkstoff.'], [`${fmt(g.d, 2)} mm`, 'Das ist schon der Aussendurchmesser. Es bliebe kein Werkstoff für das Gewinde.']]),
+      wahl('c) Grund', p.q, 'Der Werkstoff fliesst nach innen', [['Der Former ist kleiner als der Bohrer', 'Das fertige Gewinde ist gleich gross, also auch das Werkzeug aussen.'], ['Die Späne brauchen sonst mehr Platz', 'Beim Formen gibt es keine Späne.']])]; },
+    fehler: (p) => { const g = GEWINDE[p.i]; return fehlerOhneGleiche(asksVon('bo42', p), [{ ask: 0, v: g.d - 2 * g.P, msg: 'Nur einmal P abziehen: Kernloch = d − P.' }, { ask: 0, v: g.d, msg: 'Das ist der Nenndurchmesser. Dann bliebe nichts für das Gewinde.' }]); },
+    tipps: () => ['Kernlochbohrer-⌀ = d − P.', 'Beim Formen wird Werkstoff verdrängt, nicht weggeschnitten.', 'Verdrängter Werkstoff fliesst in die Lücken des Werkzeugs. Das Loch wird dabei kleiner.'],
+    loesung: (p) => { const g = GEWINDE[p.i]; return [eq('d_Kernloch = d − P'), `a) ${eq(`d_Kernloch = ${g.d} mm − ${fmt(g.P)} mm = ${mm(g.d - g.P)}`)}, Bohrer im Tabellenbuch: <b>${fmt(g.kern, 1)} mm</b>`, `b) Zum Formen: <b>${fmt(g.form, 2)} mm</b> (Tabelle), also grösser als zum Bohren.`, 'c) Der Werkstoff fliesst nach innen und bildet die Gewindespitzen. Geformte Gewinde sind fester, brauchen aber die 1,5- bis 2-fache Antriebsleistung.']; },
+  }),
+
+  task({
+    id: 'bo43', karte: 'gewinde', stufe: 2, familie: 'begruenden', src: TB('344'),
+    title: 'Welcher Gewindebohrer passt?',
+    gen: () => ({ q: rng(0, GB_FAELLE.length - 1, 1), o: mische(4) }),
+    draw: (p) => B.gewindebohrer({ sack: GB_FAELLE[p.q].sack, la: 'Anschnitt' }),
+    text: (p) => `${GB_FAELLE[p.q].fall}. Welche Form des Maschinengewindebohrers passt am besten?`,
+    asks: (p) => { const q = GB_FAELLE[p.q]; return [wahl('Form', p.o, q.a, q.f)]; },
+    tipps: () => ['Zuerst fragen: Durchgangsloch oder Sackloch?', 'Im Anschnitt ist das Gewinde noch nicht fertig.', 'Durchgangsloch: Späne nach vorne. Sackloch: Späne müssen nach oben heraus.'],
+    loesung: (p) => [`Richtig: ${r(GB_FAELLE[p.q].a)}.`, GB_FAELLE[p.q].w],
+  }),
+
+  task({
+    id: 'bo44', karte: 'gewinde', stufe: 2, familie: 'rechnen', src: TB('344, 348'),
+    title: 'Gewindebohren: Drehzahl, Vorschub, Anschnitt',
+    gen: () => ({ i: rng(0, GEWINDE.length - 1, 1), w: rng(0, VC_GEWINDE.length - 1, 1), F: pick(['C', 'D', 'E'] as const) }),
+    draw: (p) => B.gewindebohrer({ sack: true, D: `M${GEWINDE[p.i].d}`, la: 'Anschnitt' }),
+    text: (p) => { const g = GEWINDE[p.i], W = VC_GEWINDE[p.w]; return `Auf der CNC-Maschine wird ${l(`M${g.d}`)} (${l(`P = ${fmt(g.P)} mm`)}) gebohrt. Werkstoff: ${W.name}, Startwert ${v(`v_c = ${W.vc} m/min`)}. Der Gewindebohrer hat Form ${p.F} mit einem Anschnitt von ${fmt(ANSCHNITT_FORM[p.F])} · P. Berechne a) die Drehzahl n, b) die Vorschubgeschwindigkeit v_f und c) die Länge des Anschnitts.`; },
+    asks: (p) => { const g = GEWINDE[p.i], n = drehzahl(VC_GEWINDE[p.w].vc, g.d); return [num('a) n', '1/min', n, 0), num('b) v_f', 'mm/min', vorschubgeschw(n, g.P), 0), num('c) Anschnitt', 'mm', ANSCHNITT_FORM[p.F] * g.P, 2)]; },
+    fehler: (p) => { const g = GEWINDE[p.i], n = drehzahl(VC_GEWINDE[p.w].vc, g.d); return fehlerOhneGleiche(asksVon('bo44', p), [
+      { ask: 0, v: drehzahl(VC_GEWINDE[p.w].vc, g.kern), msg: 'Rechne mit dem Gewinde-⌀ d, nicht mit dem Kernloch. Aussen ist die Geschwindigkeit am grössten.' },
+      { ask: 1, v: n / g.P, msg: 'Pro Umdrehung geht das Werkzeug eine Steigung vor: mal P, nicht durch P.' },
+      { ask: 2, v: ANSCHNITT_FORM[p.F], msg: 'Das ist die Anzahl Gänge. Noch mal P rechnen.' },
+    ]); },
+    tipps: () => ['n = v_c : (π · d), d in m.', 'Beim Gewindebohren ist der Vorschub je Umdrehung genau die Steigung: f = P.', 'v_f = n · P'],
+    loesung: (p) => { const g = GEWINDE[p.i], vc = VC_GEWINDE[p.w].vc, n = drehzahl(vc, g.d); return [`${eq('n = v_c : (π · d)')} und ${eq('v_f = n · P')}`, `a) ${eq(`n = ${vc} m/min : (π · ${m(g.d)} m) = ${n0(n)} 1/min`)}`, `b) ${eq(`v_f = ${n0(n)} 1/min · ${fmt(g.P)} mm = ${n0(vorschubgeschw(n, g.P))} mm/min`)}`, `c) ${eq(`Anschnitt = ${fmt(ANSCHNITT_FORM[p.F])} · ${fmt(g.P)} mm = ${mm(ANSCHNITT_FORM[p.F] * g.P)}`)}`, 'Stimmen n und v_f nicht genau zusammen, reisst das Gewinde aus oder der Bohrer bricht.']; },
   }),
 ];

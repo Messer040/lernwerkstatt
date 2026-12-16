@@ -138,7 +138,12 @@ export function span(o: { ap?: string; fz?: string; fc?: string; vf?: string; n?
   txt(s, 347, yW + ap / 2 + 7, 'A', { fill: C.R, 'font-weight': 700, 'text-anchor': 'middle' });
   if (o.ap) massV(s, yW, yW + ap, 630, o.ap, 602);
   if (o.fz) massH(s, 330, 330 + fz, yW - 30, o.fz, yW);
-  if (o.fc) kraft(s, 312, yW + ap / 2 + 4, 250, yW + ap / 2 + 4, o.fc, 180, yW + ap / 2 + 10);
+  if (o.fc) {
+    // F_c ist tangential: bei Rechtslauf kommt die rechte Schneide auf den Betrachter zu (Kreis mit Punkt)
+    s.append(el('circle', { cx: 314, cy: yW + ap / 2, r: 10, fill: 'white', stroke: C.F, 'stroke-width': 2.4 }));
+    s.append(el('circle', { cx: 314, cy: yW + ap / 2, r: 3.5, fill: C.F }));
+    txt(s, 290, yW + ap / 2 + 7, o.fc, { fill: C.F, 'font-weight': 700, 'text-anchor': 'end' });
+  }
   drehsinn(s, 220, 100, 70, true, -90, 80);
   if (o.n) txt(s, 300, 30, o.n, { fill: C.V, 'font-weight': 600 });
   geschw(s, 300, yW + ap + 60, 200, yW + ap + 60, o.vf ?? 'v_f', 310, yW + ap + 66);
@@ -250,7 +255,7 @@ export function verfahren(art: Verfahren | 'scheibe', mitWz = true): S {
     v(350, yT - 135, 280, yT - 135);
   } else if (art === 'nut') {
     rect(s, 284, yT - 110, 62, 160, { fill: WZ });
-    for (let y = yT - 100; y < yT + 40; y += 26) line(s, 286, y, 344, y + 16, { stroke: C.INK, 'stroke-width': 1.2 });
+    for (let y = yT - 100; y < yT + 40; y += 26) line(s, 286, y + 16, 344, y, { stroke: C.INK, 'stroke-width': 1.2 });
     mittellinie(s, 315, yT - 120, 315, yT + 60);
     drehsinn(s, 315, yT - 110, 42, true, -90, 140);
     v(270, yT - 60, 200, yT - 60);
@@ -265,5 +270,49 @@ export function verfahren(art: Verfahren | 'scheibe', mitWz = true): S {
     drehsinn(s, 320, yT - 110, 34, true, -90, 140);
     v(290, yT - 60, 220, yT - 60);
   }
+  return gross(s, 17);
+}
+
+// ===================== Teilkopf (TB S. 340, eigene Zeichnung) =====================
+/** Teilscheibe mit n_L Löchern und Raststift oben. Mit schritt sind die Rastlöcher blau. */
+export function teilscheibe(nL: number, o: { schritt?: number; text?: string } = {}): S {
+  const s = blatt(330, 'Teilscheibe');
+  const cx = 250, cy = 178, R = 135, rl = 110;
+  kreis(s, cx, cy, R, { fill: '#cfd6de' });
+  kreis(s, cx, cy, 26, { fill: '#eef1f4' });
+  for (let i = 0; i < nL; i++) {
+    const a = rad(-90 + (360 / nL) * i), an = o.schritt ? i % o.schritt === 0 : false;
+    kreis(s, cx + rl * Math.cos(a), cy + rl * Math.sin(a), nL > 30 ? 5 : 7, { fill: an ? C.L : 'white', 'stroke-width': 1.3 });
+  }
+  pfad(s, `M ${cx - 8} 8 H ${cx + 8} V 40 L ${cx} 60 L ${cx - 8} 40 Z`, { fill: PLATTE, stroke: C.INK, 'stroke-width': 1.5 });
+  txt(s, cx + 20, 24, 'Raststift');
+  txt(s, 410, 170, o.text ?? `n_L = ${nL}`, { fill: C.L, 'font-weight': 600 });
+  txt(s, 410, 198, o.schritt ? 'Lochabstände' : 'Löcher', { fill: C.L });
+  return gross(s, 17);
+}
+
+/** Indirektes Teilen: Kurbel, Lochscheibe, Schnecke und Schneckenrad mit der Teilkopfspindel. */
+export function teilkopf(i: number): S {
+  const s = blatt(330, 'Teilkopf, indirektes Teilen');
+  const cx = 190, cy = 110, R = 82;
+  for (let k = 0; k < 40; k++) { const a = rad(k * 9); line(s, cx + R * Math.cos(a), cy + R * Math.sin(a), cx + (R + 9) * Math.cos(a), cy + (R + 9) * Math.sin(a), { stroke: C.INK, 'stroke-width': 4 }); }
+  kreis(s, cx, cy, R, { fill: '#cfd6de' });
+  kreis(s, cx, cy, 24, { fill: '#eef1f4' });
+  txt(s, cx, cy + 54, 'Schneckenrad', { 'text-anchor': 'middle' });
+  // Schnecke waagrecht unter dem Rad, Welle nach rechts zu Lochscheibe und Kurbel
+  const yw = cy + R + 26;
+  rect(s, 60, yw - 5, 400, 10, { fill: WZ });
+  rect(s, cx - 60, yw - 17, 120, 34, { fill: '#e7eaee' });
+  for (let k = 0; k < 7; k++) line(s, cx - 56 + k * 17, yw + 17, cx - 46 + k * 17, yw - 17, { stroke: C.INK, 'stroke-width': 2.4 });
+  txt(s, cx, yw + 44, 'Schnecke', { 'text-anchor': 'middle' });
+  rect(s, 400, yw - 70, 14, 140, { fill: PLATTE });
+  rect(s, 440, yw - 62, 12, 72, { fill: WZ });
+  rect(s, 452, yw - 60, 54, 12, { fill: '#e7eaee' });
+  rect(s, 412, yw - 58, 28, 8, { fill: C.INK });
+  txt(s, 390, yw + 66, 'Lochscheibe', { 'text-anchor': 'end' });
+  txt(s, 470, yw + 34, 'Teilkurbel');
+  txt(s, 320, 40, `i = ${i}`, { 'font-weight': 600 });
+  txt(s, 320, 68, `${i} Kurbelumdrehungen`);
+  txt(s, 320, 94, '= 1 Spindelumdrehung');
   return gross(s, 17);
 }

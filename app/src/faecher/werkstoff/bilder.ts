@@ -112,7 +112,7 @@ export function fec(o: FecOpt = {}) {
 }
 
 // ---------------------------------------------------------------- Temperaturverlauf
-export type Verlauf = 'haerten' | 'vergueten' | 'direkt' | 'einfach' | 'isotherm';
+export type Verlauf = 'haerten' | 'vergueten' | 'direkt' | 'einfach' | 'doppel' | 'isotherm';
 interface Seg { name: string; d: string; lx: number; ly: number; rot?: number; ende?: boolean }
 
 const VERLAUF: Record<Verlauf, { titel: string; h: number; segs: Seg[] }> = {
@@ -151,6 +151,16 @@ const VERLAUF: Record<Verlauf, { titel: string; h: number; segs: Seg[] }> = {
       { name: 'Erwärmen', d: 'M290,250 L330,110', lx: 318, ly: 100, ende: true },
       { name: 'Abschrecken', d: 'M330,110 L342,250', lx: 348, ly: 160 },
       { name: 'Anlassen', d: 'M342,250 L380,195 L450,195 L470,250 L560,250', lx: 415, ly: 185 },
+    ],
+  },
+  doppel: {
+    titel: 'Doppelhärten', h: 130,
+    segs: [
+      { name: 'Aufkohlen', d: 'M70,250 L95,70 L165,70', lx: 92, ly: 58 },
+      { name: 'Abkühlen', d: 'M165,70 C180,170 195,250 215,250', lx: 100, ly: 225 },
+      { name: 'Kernhärten', d: 'M215,250 L240,95 L280,95 L290,250', lx: 222, ly: 84 },
+      { name: 'Randhärten', d: 'M290,250 L315,130 L355,130 L365,250', lx: 312, ly: 119 },
+      { name: 'Anlassen', d: 'M365,250 L395,200 L470,200 L490,250 L560,250', lx: 400, ly: 190 },
     ],
   },
   isotherm: {

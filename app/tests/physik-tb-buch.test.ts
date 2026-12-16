@@ -44,10 +44,11 @@ describe('Tabellenbuch S. 32–34: Kräfte', () => {
     expect(wert('z24', 0)).toBeCloseTo(163.8, 1);
     expect(wert('z24', 1)).toBeCloseTo(114.7, 1);
   });
-  it('a27 Spannseile 120 N und 170 N, M_k = 10 N/mm, l_r = 25 mm (Buch): F_r = 250 N', () => {
+  it('a27 Spannseile 120 N und 170 N, M_k = 10 N/mm, 50° und 12°, l_r = 25 mm, α_r = 13° (Buch): F_r = 250 N', () => {
     expect(wert('a27', 0)).toBe(12);
     expect(wert('a27', 1)).toBe(17);
     expect(wert('a27', 2)).toBe(250);
+    expect(Math.round(wert('a27', 3))).toBe(13);
   });
   it('l34 Laufkran F_1 = 40 kN, F_2 = 15 kN, l_1 = 6 m, l_2 = 8 m, l = 12 m (gerechnet): F_A = 30 kN', () => {
     expect(wert('l34', 0)).toBeCloseTo(30, 10);

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { findeKapitel } from '../src/faecher';
 import type { NumAsk } from '../src/core/types';
 import {
-  antrieb, dMittel, drehzahl, hauptzeit, kcWerkstoff, leistung, naechsteStufe, querschnitt, radiusMin, rautiefe, schnitte,
+  antrieb, dMittel, drehzahl, hauptzeit, hauptzeitVc, kcWerkstoff, leistung, naechsteStufe, querschnitt, radiusMin, rautiefe, schnitte,
   schnittgeschw, schnittkraft, spandicke, vorschubMax, weg, zeitspan, zustellung,
 } from '../src/faecher/fertigung/drehen/rechnen';
 
@@ -108,6 +108,13 @@ describe('Drehen: Tabellenbuch und Fachkunde', () => {
     const n = drehzahl(130, 42);
     expect(Math.round(n)).toBe(985);
     expect(hauptzeit(weg.laengsMit(50, 2), 2, n, 0.3)).toBeCloseTo(0.352, 3);
+  });
+  it('TB S. 331: t_h bei konstanter v_c = t_h mit n aus d_m = Summe über den Radius', () => {
+    const [d, d1, vc, f] = [200, 80, 140, 0.3], dm = dMittel(d, d1), L = (d - d1) / 2;
+    expect(hauptzeitVc(dm, L, vc, f)).toBeCloseTo(hauptzeit(L, 1, drehzahl(vc, dm), f), 9);
+    let t = 0; const N = 6000; // dr : (n(r) · f) aufsummiert
+    for (let i = 0; i < N; i++) { const dr = L / N, r = d1 / 2 + (i + 0.5) * dr; t += dr / (drehzahl(vc, 2 * r) * f); }
+    expect(hauptzeitVc(dm, L, vc, f)).toBeCloseTo(t, 6);
   });
   it('FK S. 157: f 0,1 mm, r_ε 0,4 mm → R_th ≈ 3,1 µm', () => {
     expect(rautiefe(0.1, 0.4)).toBeCloseTo(3.125, 9);

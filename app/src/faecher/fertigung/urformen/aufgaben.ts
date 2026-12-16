@@ -10,7 +10,7 @@ import { tolVon } from '../../../core/pruefen';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import * as B from './bilder';
 import {
-  FS_H, FS_SPALTEN, KUNSTSTOFFE, SCHWIND_GUSS, auftrieb, dickeAusKuehlzeit, dosiervolumen, dosierweg, einspritzzeit, formschraege,
+  becherInnen, becherVolumen, kegelstumpf, FS_H, FS_SPALTEN, KUNSTSTOFFE, SCHWIND_GUSS, auftrieb, dickeAusKuehlzeit, dosiervolumen, dosierweg, einspritzzeit, formschraege,
   gussToleranz, kreisCm2, kuehlzeit, masse, maxKavitaeten, modelllaenge, nachdruckzeit, projFlaeche, rohgussmass, schichten, spritzvolumen,
   zuhaltekraft, zykluszeit, zylVolumen,
 } from './rechnen';
@@ -940,5 +940,31 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => ['Kleine Stückzahl: kein teures Werkzeug. Grosse Stückzahl: Werkzeug lohnt sich.', 'Kunststoff in Serie: Spritzgiessen. NE-Metall in Serie: Druckgiessen.', 'Metall, kompliziert, wenige Stück: additiv im Pulverbett.'],
     loesung: (p) => [`Richtig: ${r(['Extrusionsverfahren (FLM)', 'Spritzgiessen', 'Selektives Laserschmelzen', 'Druckgiessen'][p.q])}.`, 'Faustregel: Werkzeugkosten verteilen sich auf die Stückzahl.'],
+  }),
+
+  task({
+    id: 'ur48', karte: 'spritzkraft', stufe: 3, familie: 'kette', src: `${RB('256')}, Nr. 3`,
+    title: 'Kunststoffbecher: Volumen und Formmasse',
+    gen: erst({ D: 50, d: 40, h: 40, s: 1, rho: 1.14, w: 'PA', VA: 0.19 }, () => {
+      const [w, rho] = pick([['PA', 1.14], ['PS', 1.05], ['PE', 0.96], ['PP', 0.91]] as [string, number][]), d = rng(40, 70, 5);
+      return { D: d + pick([10, 15, 20]), d, h: rng(40, 90, 10), s: pick([1, 1.5, 2]), rho, w, VA: rng(0.2, 0.6, 0.1) };
+    }),
+    draw: (p) => B.becher({ D: `D = ${p.D}`, d: `d = ${p.d}`, h: `h = ${p.h}`, s: `s = ${fmt(p.s)}` }),
+    text: (p) => `In einem Zyklus werden 2 Becher aus ${p.w} gespritzt (ρ = ${fmt(p.rho)} g/cm³). Aussenmasse: ${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)}, ${l(`h = ${p.h} mm`)}. Wand (waagrecht gemessen) und Boden sind ${l(`s = ${fmt(p.s)} mm`)} dick. Das Angiessvolumen ist V_A = ${fmt(p.VA)} cm³. Berechne a) das äussere Volumen, b) das Volumen eines Bechers V_FT und c) die Formmasse m_S für einen Zyklus.`,
+    asks: (p) => { const V = becherVolumen(p.D, p.d, p.h, p.s); return [num('a) V aussen', 'cm³', kegelstumpf(p.D, p.d, p.h), 2), num('b) V_FT', 'cm³', V, 2, 0.03), num('c) m_S', 'g', masse(p.rho, spritzvolumen(2, V, p.VA)), 1, 0.03)]; },
+    fehler: (p) => { const V = becherVolumen(p.D, p.d, p.h, p.s), i = becherInnen(p.D, p.d, p.h, p.s); return fehlerOhneGleiche(asksVon('ur48', p), [
+      { ask: 1, v: kegelstumpf(i.D, i.d, i.h), msg: 'Das ist der Hohlraum. Der Kunststoff ist aussen minus innen.' },
+      { ask: 1, v: kegelstumpf(p.D, p.d, p.h) - kegelstumpf(i.D, i.d, p.h), msg: 'Der Boden fehlt. Der Hohlraum ist nur h − s hoch.' },
+      { ask: 2, v: masse(p.rho, V + p.VA), msg: 'Es sind 2 Becher pro Zyklus.' },
+      { ask: 2, v: masse(p.rho, 2 * V), msg: 'Auch der Anguss wird mit Kunststoff gefüllt: V_A dazuzählen.' },
+    ]); },
+    tipps: () => ['Kegelstumpf: V = π · h : 12 · (D² + d² + D · d). mm³ durch 1000 gibt cm³.', 'Hohlraum: oben D − 2 · s, Höhe h − s. Unten ist er fast d − 2 · s (etwas breiter, weil der Boden s dick ist).', 'm_S = ρ · (2 · V_FT + V_A)'],
+    loesung: (p) => { const i = becherInnen(p.D, p.d, p.h, p.s), Va = kegelstumpf(p.D, p.d, p.h), Vi = kegelstumpf(i.D, i.d, i.h), V = Va - Vi; return [
+      `${FOZ} ${eq('V = π · h : 12 · (D² + d² + D · d)')} und ${eq('m_S = ρ · (n · V_FT + V_A)')}`,
+      `a) ${eq(`V = π · ${p.h} : 12 · (${p.D}² + ${p.d}² + ${p.D} · ${p.d}) mm³ = ${fmt(Va, 2)} cm³`)}`,
+      `Hohlraum: oben ${mm(i.D)}, unten ${mm(i.d)}, Höhe ${mm(i.h)} → ${eq(`V = ${fmt(Vi, 2)} cm³`)}`,
+      `b) ${eq(`V_FT = ${fmt(Va, 2)} − ${fmt(Vi, 2)} = ${fmt(V, 2)} cm³`)}`,
+      `c) ${eq(`m_S = ${fmt(p.rho)} g/cm³ · (2 · ${fmt(V, 2)} + ${fmt(p.VA)}) cm³ = ${fmt(masse(p.rho, spritzvolumen(2, V, p.VA)), 1)} g`)}`,
+    ]; },
   }),
 ];

@@ -88,6 +88,8 @@ export const radiusMin = (rth: number, f: number) => (f * f) / (8 * (rth / 1000)
 
 /** Hauptnutzungszeit t_h = L · i : (n · f) in min. */
 export const hauptzeit = (L: number, i: number, n: number, f: number) => (L * i) / (n * f);
+/** CNC mit konstanter Schnittgeschwindigkeit (TB S. 331): t_h = π · d_m · (L · i) : (v_c · f). v_c in m/min, Masse in mm → min. */
+export const hauptzeitVc = (dm: number, Li: number, vc: number, f: number) => (Math.PI * dm * Li) / (vc * 1000 * f);
 /** Vorschubweg nach RB S. 210 Tabelle 1. */
 export const weg = {
   /** Längs-Runddrehen ohne Ansatz: L = l + l_a + l_u */

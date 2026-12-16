@@ -727,7 +727,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'p26', karte: 'leistung', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 37, Beispiel Gabelstapler',
     title: 'Gabelstapler: Leistung mit v in m/min',
-    // Buchwerte: F = 15 kN, v = 25 m/min → P = 6250 W. Der Buchtext nennt nur F und v; «Heben» ist eine Annahme für das Bild.
+    // Buchwerte: F = 15 kN, v = 25 m/min → P = 6250 W. Im Buchbild hebt der Stapler die Last senkrecht (angesehen 16.12.2026).
     gen: erst({ F: 15, v: 25 }, () => ({ F: pick([8, 10, 12, 15, 20]), v: pick([15, 18, 20, 25, 30]) })),
     draw: (p) => B.stapler({ F: `F = ${p.F} kN`, v: `v = ${p.v} m/min`, zeilen: ['P = ?'] }),
     text: (p) => `Ein Gabelstapler hebt eine Last gleichmässig an. Die Hubkraft ist ${f('F = ' + p.F + ' kN')}, die Hubgeschwindigkeit ${w('v = ' + p.v + ' m/min')}. Wie gross ist die Leistung P in kW?`,

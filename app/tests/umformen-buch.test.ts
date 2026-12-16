@@ -6,7 +6,7 @@ import type { NumAsk } from '../src/core/types';
 import {
   arbeitDauer, arbeitEinzel, ausnutzung, fZul, kr, minBiegeStahl, niederhalterD, plattenMass, radiusWerkzeug, scherfest, schneidarbeit,
   schneidkraft, schneidspalt, stempelMass, streifenbreite, tiefziehkraft, vorschub, winkelWerkzeug, ziehringRadius, ziehspalt, zuege,
-  zuschnitt, zuschnittRand, K_SPALT, ZIEH,
+  halbbogen, kraefteMitte, zuschnitt, zuschnittKegel, zuschnittKugelRand, zuschnittRand, zuschnittStufe, K_SPALT, ZIEH,
 } from '../src/faecher/fertigung/umformen/rechnen';
 
 const kap = findeKapitel('fertigung', 'umformen')!;
@@ -133,5 +133,33 @@ describe('Streifen', () => {
   it('RB S. 242 Nr. 1: Scheiben ⌀36, e = a = 2,1 → B 40,2, V 38,1', () => {
     const [B, V, eta] = werte('um40');
     expect(B).toBeCloseTo(40.2, 9); expect(V).toBeCloseTo(38.1, 9); expect(eta).toBeCloseTo(66.5, 1);
+  });
+});
+
+describe('Umformen: besondere Zuschnitte und Einspannzapfen', () => {
+  it('TB S. 383 Beispiel: 20 × 20, ⌀10, a 10 und 31 → x ≈ 16 mm', () => expect(Math.round(kraefteMitte([[80, 10], [Math.PI * 10, 31]]))).toBe(16));
+  it('RB S. 249 Nr. 3: ⌀40, Rand ⌀55 → D = 68,0 mm (gerechnet)', () => expect(zuschnittKugelRand(40, 55)).toBeCloseTo(68.0, 1));
+  it('RB S. 249 Nr. 4: 30/50, Höhen 25/10 → D = 86,6 mm (gerechnet)', () => expect(zuschnittStufe(30, 25, 50, 10)).toBeCloseTo(86.6, 1));
+  it('Flächenprobe: Zuschnittfläche = Oberfläche des Ziehteils', () => {
+    const k = (d: number) => (Math.PI / 4) * d * d;
+    expect(k(zuschnittKugelRand(40, 55))).toBeCloseTo(2 * k(40) + (k(55) - k(40)), 6);
+    expect(k(zuschnittStufe(30, 25, 50, 10))).toBeCloseTo(k(50) + Math.PI * 30 * 25 + Math.PI * 50 * 10, 6);
+  });
+});
+
+describe('Umformen: Kegeleinsatz, einstellbarer Hub, Linienschwerpunkt', () => {
+  it('RB S. 249 Nr. 9: 40/60/80, h 70 und 20 → ℓ 51,0, D 139,3 mm (gerechnet), Flächenprobe', () => {
+    const q = zuschnittKegel(40, 60, 50, 20, 80), k = (d: number) => (Math.PI / 4) * d * d;
+    expect(q.l).toBeCloseTo(50.99, 2); expect(q.D).toBeCloseTo(139.28, 2);
+    expect(k(q.D)).toBeCloseTo(k(40) + Math.PI * 50 * q.l + Math.PI * 60 * 20 + k(80) - k(60), 6);
+  });
+  it('TB S. 379: F_zul = F_n beim vollen Hub und Kurbelwinkel 30°', () => {
+    const H = 80, h = (H / 2) * (1 - Math.cos(Math.PI / 6));
+    expect(fZul(250, H, H, h)).toBeCloseTo(250, 6);
+  });
+  it('TB S. 383 Beispiel: ℓ_2 23,6, a_2 9,8, Σℓ 118,6, x 23,5 mm', () => {
+    expect(halbbogen(7.5).l).toBeCloseTo(23.56, 2);
+    const w = werte('um54');
+    expect(w[0]).toBeCloseTo(23.6, 1); expect(w[1]).toBeCloseTo(9.8, 1); expect(w[2]).toBeCloseTo(118.6, 1); expect(w[3]).toBeCloseTo(23.5, 1);
   });
 });

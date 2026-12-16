@@ -24,6 +24,7 @@ export const bohren: Kapitel = {
     { name: 'Vorschubweg', f: `${fo('L = l + l_s + l_a + l_u')}`, g: 'Durchgangsbohrung (Bohren, Reiben). Grundloch: L = l + l_s + l_a. Senken: L = l + l_a. l_a = Anlauf, l_u = Überlauf' },
     { name: 'Hauptnutzungszeit', f: fo('t_h = [L · i|n · f]'), g: 't_h in min, i = Anzahl der Bohrungen' },
     { name: 'Reibzugabe (am Durchmesser)', f: fo('d_Vorbohren = d − Reibzugabe'), g: 'Tabellenbuch: Stahl 0,2 mm (bis 20 mm), 0,3 mm (über 20 mm); NE-Metalle 0,3 bzw. 0,4 mm' },
+    { name: 'Gewindebohren', f: `${fo('d_Kernloch = d − P')} &nbsp; ${fo('v_f = n · P')}`, g: 'P = Steigung. Zum Gewindeformen grösser vorbohren (Tabellenbuch S. 344), z. B. M8: 7,45 statt 6,8 mm' },
   ],
   karten: [
     { id: 'bohrer', title: 'Spiralbohrer und Bohrerwahl', ziel: 'Du benennst die Teile des Spiralbohrers, wählst Typ N, H oder W und den Spitzenwinkel und erkennst Schleiffehler.' },
@@ -32,6 +33,7 @@ export const bohren: Kapitel = {
     { id: 'zeit', title: 'Anschnitt und Hauptnutzungszeit', ziel: 'Du rechnest den Anschnitt l_s, den Vorschubweg L für Durchgang und Grundloch und die Hauptnutzungszeit t_h.', hilfreich: ['schnittdaten'] },
     { id: 'senken', title: 'Senken', ziel: 'Du unterscheidest Planansenken, Planeinsenken und Profilsenken, kennst die Senkwinkel und rechnest t_h beim Senken.' },
     { id: 'reiben', title: 'Reiben', ziel: 'Du kennst Aufbau und Arten der Reibahle, bestimmst Reibzugabe und Vorbohrdurchmesser und planst die Arbeitsfolge einer Passbohrung.' },
+    { id: 'gewinde', title: 'Gewinde bohren und formen', ziel: 'Du bestimmst das Kernloch, wählst die Form des Gewindebohrers und rechnest n und v_f.', hilfreich: ['schnittdaten'] },
   ],
   erkl: {
     lesen: [

@@ -6,7 +6,7 @@ import { fmt, mischen, pick } from '../../../core/zahl';
 import { buch, pos, wahl } from '../daten';
 import * as B from './bilder';
 import {
-  C_E, C_S, FELD, GEFUEGE, GITTER, HAERTE_UEBER, METALL_GITTER, PUNKT, T_PSK, cAufGS, eutektoid, feld, gefuegeRaum, gs, gse, gsk, haertetemp,
+  C_E, C_S, FELD, GEFUEGE, GITTER, HAERTE_UEBER, METALL_GITTER, PUNKT, SCHMIEDE, T_PSK, cAufGS, eutektoid, feld, gefuegeRaum, gs, gse, gsk, haertetemp,
   liquidus, nachbarn, se, sicher, solidus, werkstoff, type Feld, type Gefuege, type Gitter, type PunktName,
 } from './diagramm';
 
@@ -70,6 +70,15 @@ function wegFelder(c: number, von: number, bis: number): Feld[] {
 }
 
 const C_STAHL: [string, number][] = [['C15', 0.15], ['C22', 0.22], ['C35', 0.35], ['C45', 0.45], ['C60', 0.6], ['C70U', 0.7], ['C80U', 0.8], ['C90U', 0.9], ['C105U', 1.05], ['C125U', 1.25]];
+
+/** Einfluss des C-Gehalts auf unlegierten Stahl (TB S. 166), eigene Worte. */
+const C_EINFLUSS: Record<B.Eigenschaft, { n: string; w: string; mehr: string; f: string }> = {
+  hbw: { n: 'Härte (HBW)', w: 'Die Härte steigt über den ganzen Bereich.', mehr: 'Mehr Kohlenstoff gibt mehr harten Zementit im Gefüge.', f: 'Die Härte würde immer weiter steigen.' },
+  rm: { n: 'Zugfestigkeit R_m', w: 'Die Zugfestigkeit steigt bis rund 0,8 % C und bleibt dann etwa gleich.', mehr: 'Bis 0,8 % C wächst der Perlitanteil. Darüber macht der Korngrenzenzementit den Stahl spröde.', f: 'Die Zugfestigkeit würde bis rund 0,8 % C steigen und dann flach bleiben.' },
+  a: { n: 'Bruchdehnung A', w: 'Die Bruchdehnung sinkt, ihre Kurve liegt schon am Anfang tiefer als die der Einschnürung.', mehr: 'Weniger Ferrit heisst weniger Verformung vor dem Bruch.', f: 'Die Bruchdehnung sinkt flacher und beginnt etwa in halber Höhe.' },
+  z: { n: 'Brucheinschnürung Z', w: 'Die Brucheinschnürung beginnt ganz oben und fällt steil.', mehr: 'Weiche Stähle schnüren stark ein, harte brechen fast ohne Einschnürung.', f: 'Die Einschnürung beginnt ganz oben und fällt über den ganzen Bereich.' },
+  s: { n: 'Schweissbarkeit', w: 'Die Schweissbarkeit fällt sehr steil, bei rund 0,3 % C ist sie fast null.', mehr: 'Mit mehr Kohlenstoff härtet der Stahl neben der Naht auf und kann reissen.', f: 'Die Schweissbarkeit würde schon bei rund 0,3 % C fast auf null sein.' },
+};
 
 export const AUFGABEN: Task[] = [
   // ============================================================ Kristallgitter und Gefügeentstehung
@@ -740,5 +749,32 @@ export const AUFGABEN: Task[] = [
     ], ['', 'Der Korngrenzenzementit löst sich erst bis S–E. Bei 763 °C bleibt er.', 'Schmelzen beginnt viel höher, über 1300 °C.', 'Über S–K entsteht Austenit, nicht Ferrit.'], p.p)],
     tipps: () => ['Was liegt zwischen S–K und S–E?', 'Austenit + Korngrenzenzementit. Der Zementit ist hart.', 'Man härtet ihn mit: Martensit + harte Zementitkörner. Zu heiss: grobes Korn.'],
     loesung: () => ['Bei 763 °C: Austenit + Korngrenzenzementit (vorher weichgeglüht: kleine Zementitkörner).', 'Nach dem Abschrecken: feinnadeliger Martensit mit harten Zementitkörnern.', 'Eine Temperatur über S–E würde das Korn vergröbern: sprödes Härtegefüge.'],
+  }),
+
+  task({
+    id: 'fc44', karte: 'gefuege', stufe: 2, familie: 'bild', src: 'nach TB S. 166',
+    title: 'Was macht mehr Kohlenstoff mit dem Stahl?',
+    gen: () => ({ e: pick(['hbw', 'rm', 'a', 'z', 's'] as B.Eigenschaft[]), x: pos(), p: pos() }),
+    draw: (p) => B.cEinfluss(p.e),
+    text: () => 'Das Diagramm zeigt unlegierten Stahl ohne Wärmebehandlung. Welche Eigenschaft gehört zur dicken Kurve?',
+    asks: (p) => {
+      const alle = (['hbw', 'rm', 'a', 'z', 's'] as B.Eigenschaft[]).filter((k) => k !== p.e), drei = alle.filter((_, i) => i !== p.x % 4);
+      return [wahl('Eigenschaft', [C_EINFLUSS[p.e].n, ...drei.map((k) => C_EINFLUSS[k].n)], ['', ...drei.map((k) => C_EINFLUSS[k].f)], p.p)];
+    },
+    tipps: () => ['Steigt oder fällt die Kurve mit mehr Kohlenstoff?', 'Mehr Kohlenstoff: härter und fester, aber spröder und schlechter schweissbar.', 'Schweissen geht gut nur bis rund 0,2 % C. Die Festigkeit steigt nur bis rund 0,8 % C.'],
+    loesung: (p) => [`Richtig: <b>${C_EINFLUSS[p.e].n}</b>. ${C_EINFLUSS[p.e].w}`, C_EINFLUSS[p.e].mehr, 'Darum haben Einsatzstähle wenig, Vergütungsstähle mittel und Werkzeugstähle viel Kohlenstoff.'],
+  }),
+
+  task({
+    id: 'fc45', karte: 'haerte', stufe: 2, familie: 'rechnen', src: 'nach TB S. 166, FK S. 119',
+    title: 'Schmiedebereich ablesen',
+    gen: () => ({ i: pick([1, 2, 3, 4, 5]) }),
+    draw: (p) => B.schmiedebereich(SCHMIEDE[p.i][0]),
+    text: (p) => `Ein unlegierter Stahl mit ${prozent(SCHMIEDE[p.i][0])} wird geschmiedet. Lies aus dem Diagramm a) die höchste Temperatur zu Beginn und b) die tiefste Temperatur am Ende ab. c) Um wie viel Grad darf das Teil beim Schmieden abkühlen?`,
+    asks: (p) => { const z = SCHMIEDE[p.i]; return [{ k: 'a) Anfang', unit: '°C', v: z[1], d: 0, tol: 0.02 }, { k: 'b) Ende', unit: '°C', v: z[2], d: 0, tol: 0.025 }, { k: 'c) Unterschied', unit: '°C', v: z[1] - z[2], d: 0, tol: 0.1 }]; },
+    fehler: (p) => { const z = SCHMIEDE[p.i]; return [{ ask: 0, v: z[2], msg: 'Das ist die untere Kurve. Dort muss man aufhören.' }, { ask: 1, v: z[1], msg: 'Das ist die obere Kurve. Dort fängt man an.' }]; },
+    tipps: () => ['Geh beim C-Gehalt senkrecht nach oben bis zu den zwei roten Kurven.', 'Obere Kurve: Anfang. Untere Kurve: Ende. Ein Kästchen ist 50 °C.', 'Unterschied = Anfang − Ende.'],
+    loesung: (p) => { const z = SCHMIEDE[p.i]; return [`a) Anfang: rund <b>${z[1]} °C</b>. Darüber verbrennt der Stahl.`, `b) Ende: rund <b>${z[2]} °C</b>. Darunter gibt es Risse, das Teil muss zuerst wieder ins Feuer.`, `c) ${eq(`Unterschied = Anfang − Ende = ${z[1]} °C − ${z[2]} °C = ${z[1] - z[2]} °C`)}`, 'Je mehr Kohlenstoff, desto tiefer liegt die Anfangstemperatur und desto kleiner ist der Schmiedebereich.']; },
+    loesungsbild: (p) => B.schmiedebereich(SCHMIEDE[p.i][0], { zeige: true }),
   }),
 ];

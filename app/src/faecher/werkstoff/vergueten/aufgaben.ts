@@ -276,23 +276,24 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'v15', karte: 'rand', stufe: 2, familie: 'bild', src: `${SRC} 8`,
+    id: 'v15', karte: 'rand', stufe: 2, familie: 'bild', src: `${SRC} 8, TB S. 167`,
     title: 'Einsatz-Härteverfahren erkennen',
-    gen: () => ({ a: pick(['direkt', 'einfach', 'isotherm'] as const), p: pos() }),
+    gen: () => ({ a: pick(['direkt', 'einfach', 'doppel', 'isotherm'] as const), p: pos() }),
     draw: (p) => B.verlauf(p.a, { ohneTitel: true }),
     text: () => 'Welches Einsatz-Härteverfahren zeigt der Temperaturverlauf?',
     asks: (p) => {
-      const n = { direkt: 'Direkthärten', einfach: 'Einfachhärten', isotherm: 'Härten nach isothermischer Umwandlung' } as const;
+      const n = { direkt: 'Direkthärten', einfach: 'Einfachhärten', doppel: 'Doppelhärten', isotherm: 'Härten nach isothermischer Umwandlung' } as const;
       const why = {
         direkt: 'Direkthärten: aus der Aufkohlungswärme direkt abschrecken, ohne Zwischenabkühlen.',
         einfach: 'Einfachhärten: nach dem Aufkohlen ganz abkühlen, dann neu erwärmen und härten.',
+        doppel: 'Doppelhärten: nach dem Aufkohlen zweimal härten, zuerst den Kern, dann den Rand.',
         isotherm: 'Isotherm: nach dem Aufkohlen in einem Salzbad halten, dann härten.',
       };
       const andere = (Object.keys(n) as (keyof typeof n)[]).filter((x) => x !== p.a);
-      return [wahl('Verfahren', [n[p.a], ...andere.map((x) => n[x]), 'Vergüten'], ['', ...andere.map((x) => why[x]), 'Beim Vergüten gibt es kein Aufkohlen. Es wird hoch angelassen.'], p.p % 4)];
+      return [wahl('Verfahren', [n[p.a], ...andere.map((x) => n[x])], ['', ...andere.map((x) => why[x])], p.p % 4)];
     },
-    tipps: () => ['Was passiert zwischen Aufkohlen und Abschrecken?', 'Kühlt das Teil ganz ab? Bleibt es auf einer Zwischenstufe?', 'Direkt: kein Umweg. Einfach: ganz abkühlen. Isotherm: waagrechte Stufe im Salzbad.'],
-    loesung: (p) => [{ direkt: 'Direkthärten: aus der Aufkohlungswärme abschrecken.', einfach: 'Einfachhärten: abkühlen, wieder erwärmen, abschrecken.', isotherm: 'Härten nach isothermischer Umwandlung im Warmbad (Salzbad).' }[p.a], 'Danach immer anlassen.'],
+    tipps: () => ['Was passiert zwischen Aufkohlen und Abschrecken?', 'Kühlt das Teil ganz ab? Bleibt es auf einer Zwischenstufe?', 'Direkt: kein Umweg. Einfach: ganz abkühlen, einmal härten. Doppelt: zweimal härten. Isotherm: waagrechte Stufe im Salzbad.'],
+    loesung: (p) => [{ direkt: 'Direkthärten: aus der Aufkohlungswärme abschrecken.', einfach: 'Einfachhärten: abkühlen, wieder erwärmen, abschrecken.', doppel: 'Doppelhärten: abkühlen, Kern härten (höhere Temperatur), dann Rand härten (tiefere Temperatur). Rand und Kern werden feinkörnig.', isotherm: 'Härten nach isothermischer Umwandlung im Warmbad (Salzbad).' }[p.a], 'Danach immer anlassen.'],
   }),
 
   task({

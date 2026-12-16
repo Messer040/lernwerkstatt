@@ -102,3 +102,16 @@ export const KORR_45 = { vc: 1.2, fz: 1.4 } as const;
 
 /** Vorschub je Zahn für h_m = 0,2 mm nach a_e : d, TB S. 332 (Scheiben- und Walzenfräser, Auswahl). */
 export const TB_HM: [number, number][] = [[0.25, 0.23], [0.2, 0.25], [0.15, 0.28], [0.1, 0.33], [0.05, 0.46]];
+
+// ---------- Teilkopf (TB S. 340) ----------
+/** Direktes Teilen: n_l = n_L : T Lochabstände. */
+export const teilDirekt = (nL: number, T: number) => nL / T;
+/** Lochkreise der Lochscheiben, erste Ausführung (TB S. 340). */
+export const LOCHKREISE = [15, 16, 17, 18, 19, 20, 21, 23, 27, 29, 31, 33, 37, 39, 41, 43, 47, 49];
+const ggt = (a: number, b: number): number => (b ? ggt(b, a % b) : a);
+/** Indirektes Teilen: n_k = z : n Umdrehungen, zerlegt in ganze Umdrehungen und Rest auf dem kleinsten passenden Lochkreis. */
+export function teilIndirekt(z: number, n: number) {
+  const voll = Math.floor(z / n), rest = z - voll * n, g = ggt(rest, n), za = rest / g, ne = n / g;
+  const kreis = rest ? LOCHKREISE.find((k) => k % ne === 0) : undefined;
+  return { voll, za, ne, kreis, loecher: kreis ? (kreis / ne) * za : 0, passt: (k: number) => k % ne === 0 };
+}
