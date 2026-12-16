@@ -180,6 +180,47 @@ export function lehrdorn(links: string, rechts: string, titel = 'Grenzlehrdorn')
   return s;
 }
 
+/** Grenzrachenlehre (doppelseitig) mit geprüfter Welle: links Gutseite, rechts Ausschussseite (rot, Backen angeschrägt). */
+export function rachenlehre(links: string, rechts: string): S {
+  const s = blatt(300, 'Grenzrachenlehre, darunter die Welle');
+  // Gutseite: gerade Backen. Ausschussseite: engeres Maul, angeschrägte Backen (Unterschied übertrieben)
+  s.append(el('path', { d: 'M150,40 L80,40 L80,78 L200,78 L200,152 L80,152 L80,190 L490,190 L560,190 L560,172 L530,145 L440,145 L440,85 L530,85 L560,58 L560,40 Z', fill: FUELL, stroke: C.INK, 'stroke-width': KANTE, 'stroke-linejoin': 'round' }));
+  s.append(el('path', { d: 'M470,41.5 L558,41.5 L558,57 L529,83.5 L470,83.5 Z', fill: '#d32f2f', stroke: 'none' }));
+  rechteck(s, 262, 92, 116, 46, '#fff', 1.2);
+  txt(s, 320, 122, 'Lehre', { 'font-size': 20, 'text-anchor': 'middle' });
+  // Öffnungen (Masse)
+  linie(s, 120, 78, 120, 152, DUENN, C.L, pfeile(s)); linie(s, 480, 85, 480, 145, DUENN, C.L, pfeile(s));
+  txt(s, 140, 226, links, { 'font-size': 22, 'text-anchor': 'middle', fill: C.L });
+  txt(s, 490, 226, rechts, { 'font-size': 22, 'text-anchor': 'middle', fill: C.L });
+  notiz(s, 140, 254, 'gerade Prüfbacken', { 'text-anchor': 'middle' });
+  notiz(s, 490, 254, 'rot, Backen angeschrägt', { 'text-anchor': 'middle' });
+  return s;
+}
+
+/** Passungssysteme als Toleranzfelder: oben Bild A, unten Bild B. Das gleichbleibende Teil ist breit gezeichnet. */
+export function passungssysteme(reihe: ('bohrung' | 'welle')[], namen = false): S {
+  const s = blatt(reihe.length * 235, 'Zwei Passungssysteme als Toleranzfelder');
+  // Lage in µm für den Bereich über 18 bis 30 mm (TB S. 108–110)
+  const D = {
+    bohrung: { fest: ['H7', 0, 21], rest: [['f7', -41, -20], ['h6', -13, 0], ['n6', 15, 28], ['r6', 28, 41]] },
+    welle: { fest: ['h6', -13, 0], rest: [['F8', 20, 53], ['G7', 7, 28], ['H7', 0, 21]] },
+  } as const;
+  reihe.forEach((art, i) => {
+    const top = i * 235, y0 = top + (art === 'bohrung' ? 118 : 158), k = 1.75, d = D[art];
+    txt(s, 20, top + 34, `Bild ${'AB'[i]}${namen ? (art === 'bohrung' ? ': Einheitsbohrung' : ': Einheitswelle') : ''}`, { 'font-size': 21, 'font-weight': 700 });
+    const feld = (x: number, w: number, [n, lo, hi]: readonly [string, number, number], farbe: string) => {
+      rechteck(s, x, y0 - hi * k, w, (hi - lo) * k, farbe, 1.6);
+      txt(s, x + w / 2, hi > 0 ? y0 - hi * k - 7 : y0 - lo * k + 21, n, { 'font-size': 20, 'text-anchor': 'middle', 'font-weight': 600 });
+    };
+    linie(s, 60, y0, 620, y0, 2.2); txt(s, 40, y0 + 7, '0', { 'font-size': 20, 'font-weight': 600 });
+    feld(80, 130, d.fest, art === 'bohrung' ? FELD_B : FELD_W);
+    d.rest.forEach((r, j) => feld(260 + j * 92, 62, r, art === 'bohrung' ? FELD_W : FELD_B));
+    rechteck(s, 360, top + 206, 24, 18, FELD_B, 1.2); txt(s, 392, top + 222, 'Bohrung', { 'font-size': 18 });
+    rechteck(s, 500, top + 206, 24, 18, FELD_W, 1.2); txt(s, 532, top + 222, 'Welle', { 'font-size': 18 });
+  });
+  return s;
+}
+
 /** Einfache Tabelle. Erste Zeile = Kopf. Spaltenbreiten in px. */
 export function tabelle(titel: string, zeilen: string[][], breiten: number[], hl?: number): S {
   const zh = 34, x0 = Math.max(10, (640 - breiten.reduce((a, b) => a + b, 0)) / 2);

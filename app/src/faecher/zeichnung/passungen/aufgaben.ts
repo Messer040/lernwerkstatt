@@ -1312,7 +1312,88 @@ const a32 = task<O & { n: number; m: number }>({
   },
 });
 
+const a34 = task<O & { r: ('bohrung' | 'welle')[]; w: number }>({
+  id: 'pa34', karte: 'passung', stufe: 2, familie: 'bild', title: 'Einheitsbohrung oder Einheitswelle im Bild', src: 'TB S. 113, NA S. 110–112',
+  gen: () => ({ o: reihen(), r: pick([['bohrung', 'welle'], ['welle', 'bohrung']] as ('bohrung' | 'welle')[][]), w: pick([0, 1]) }),
+  draw: (p) => B.passungssysteme(p.r),
+  loesungsbild: (p) => B.passungssysteme(p.r, true),
+  text: () => 'Zwei Passungssysteme mit ihren Toleranzfeldern. Das breite Feld links gehört zum Teil, das immer gleich bleibt.',
+  asks: (p) => {
+    const A = p.r[0] === 'bohrung';
+    return [
+      wahl('a) Welches System zeigt Bild A?', p.o[0], A ? 'Einheitsbohrung' : 'Einheitswelle', [
+        [A ? 'Einheitswelle' : 'Einheitsbohrung', A ? 'In Bild A bleibt die Bohrung H7 gleich, die Wellen wechseln.' : 'In Bild A bleibt die Welle h6 gleich, die Bohrungen wechseln.'],
+        ['Einheitslagerung', 'Das ist kein Passungssystem.'],
+      ]),
+      wahl('b) Welches Grundabmass hat das feste Teil in Bild B?', p.o[1], A ? 'h, oberes Abmass 0' : 'H, unteres Abmass 0', [
+        [A ? 'h, unteres Abmass 0' : 'H, oberes Abmass 0', A ? 'Das h-Feld liegt unter der Nulllinie und berührt sie oben.' : 'Das H-Feld liegt über der Nulllinie und berührt sie unten.'],
+        [A ? 'H, unteres Abmass 0' : 'h, oberes Abmass 0', A ? 'Grosse Buchstaben gelten für Bohrungen. In Bild B ist die Welle fest.' : 'Kleine Buchstaben gelten für Wellen. In Bild B ist die Bohrung fest.'],
+        ['js, beide Abmasse gleich', 'js liegt symmetrisch zur Nulllinie. Das feste Feld liegt nur auf einer Seite.'],
+      ]),
+      wahl('c) Welche Paarung gehört zur Einheitswelle?', p.o[2], ['F8/h6', 'G7/h6'][p.w], [
+        ['H7/f7', 'H ist fest, f wechselt: Einheitsbohrung.'],
+        ['H7/n6', 'H ist fest, n wechselt: Einheitsbohrung.'],
+        ['H7/r6', 'H ist fest, r wechselt: Einheitsbohrung.'],
+      ]),
+      wahl('d) Welche Welle gibt mit H7 eine Übergangspassung?', p.o[3], 'n6', [
+        ['f7', 'f7 liegt ganz unter dem H7-Feld: Spielpassung.'],
+        ['h6', 'h6 liegt ganz unter H7, sie berühren sich nur bei null: Spielpassung.'],
+        ['r6', 'r6 liegt ganz über dem H7-Feld: Übermasspassung.'],
+      ]),
+    ];
+  },
+  tipps: () => ['Welches Feld steht nur einmal da? Dieses Teil ist die «Einheit».', 'Grosse Buchstaben = Bohrung, kleine Buchstaben = Welle.', 'Übergangspassung: Die beiden Felder überdecken sich in der Höhe.'],
+  loesung: (p) => [
+    `a) Bild A: ${p.r[0] === 'bohrung' ? 'Einheitsbohrung (H7 bleibt gleich, die Welle wird angepasst)' : 'Einheitswelle (h6 bleibt gleich, die Bohrung wird angepasst)'}.`,
+    'b) H: unteres Abmass EI = 0. h: oberes Abmass es = 0.',
+    `c) ${['F8/h6', 'G7/h6'][p.w]}: Die Welle hat h. H7/h6 passt in beide Systeme.`,
+    'd) n6 überdeckt sich mit H7: je nach Istmass Spiel oder Übermass.',
+    'Normalfall ist die Einheitsbohrung: Man braucht weniger verschiedene Werkzeuge und Messmittel. Einheitswelle lohnt sich, wenn auf einer gezogenen Welle mehrere Teile mit verschiedenen Bohrungen sitzen.',
+  ],
+});
+
+const a35 = task<O & { n: number; kl: string }>({
+  id: 'pa35', karte: 'beurteilen', stufe: 2, familie: 'rechnen', title: 'Grenzrachenlehre: Welle prüfen', src: 'FK S. 24, TB S. 108',
+  gen: () => ({ o: reihen(), n: pick(NENN4), kl: pick(['f7', 'g6', 'k6', 'n6']) }),
+  draw: () => B.rachenlehre('Gutseite', 'Ausschussseite'),
+  text: (p) => { const [u, o] = ISO[band(p.n)][p.kl]; return `Eine Welle ⌀${p.n} ${p.kl} (${su(o)}/${su(u)} µm) wird mit der Grenzrachenlehre geprüft.`; },
+  asks: (p) => {
+    const [u, o] = ISO[band(p.n)][p.kl];
+    return [
+      mm('a) Mass der Gutseite', p.n + o / 1000),
+      mm('b) Mass der Ausschussseite', p.n + u / 1000),
+      wahl('c) Beide Seiten gleiten über die Welle. Urteil?', p.o[2], 'Ausschuss, die Welle ist zu klein', [
+        ['Ausschuss, die Welle ist zu gross', 'Wäre sie zu gross, ginge schon die Gutseite nicht darüber.'],
+        ['Gut, die Welle liegt in der Toleranz', 'Die Ausschussseite darf nur anschnäbeln, nicht darüber gleiten.'],
+        ['Nacharbeit, noch etwas abdrehen', 'Die Welle ist schon zu dünn. Abdrehen macht sie noch dünner.'],
+      ]),
+      wahl('d) Was kann man mit der Lehre nicht bestimmen?', p.o[3], 'das genaue Istmass der Welle', [
+        ['ob die Welle zu gross ist', 'Das zeigt die Gutseite: Sie geht nicht darüber.'],
+        ['ob die Welle zu klein ist', 'Das zeigt die Ausschussseite: Sie gleitet darüber.'],
+        ['ob die Welle in der Toleranz liegt', 'Genau das prüft die Lehre: Gut oder Ausschuss.'],
+      ]),
+    ];
+  },
+  fehler: (p) => {
+    const [u, o] = ISO[band(p.n)][p.kl];
+    return [
+      { ask: 0, v: rd(p.n + u / 1000), msg: 'Das ist das Mindestmass. Bei der Welle ist die Gutseite das Höchstmass.' },
+      { ask: 1, v: rd(p.n + o / 1000), msg: 'Das ist das Höchstmass. Die Ausschussseite hat das Mindestmass.' },
+    ];
+  },
+  tipps: () => ['Die Gutseite muss über jede gute Welle gehen, auch über die dickste.', 'Gutseite = Höchstmass, Ausschussseite = Mindestmass der Welle.', 'Höchstmass = N + es, Mindestmass = N + ei. 1 µm = 0,001 mm.'],
+  loesung: (p) => {
+    const [u, o] = ISO[band(p.n)][p.kl];
+    return [
+      `a) ${p.n} ${o < 0 ? '−' : '+'} ${fx(Math.abs(o) / 1000, 3)} = ${mmT(p.n + o / 1000)} mm (Höchstmass).`,
+      `b) ${p.n} ${u < 0 ? '−' : '+'} ${fx(Math.abs(u) / 1000, 3)} = ${mmT(p.n + u / 1000)} mm (Mindestmass).`,
+      'c) Gleitet auch die Ausschussseite darüber, ist die Welle kleiner als das Mindestmass: Ausschuss.',
+      'd) Lehren ergibt nur Gut oder Ausschuss, keinen Messwert.',
+    ];
+  },
+});
+
 /** Negative Zahlen im Lösungsweg mit echtem Minuszeichen (−5 µm statt -5 µm). */
 const minus = (t: Task): Task => (t.loesung ? { ...t, loesung: (p) => t.loesung!(p).map((z) => z.replace(/(^|[\s(=])-(?=\d)/g, '$1−')) } : t);
 
-export const AUFGABEN: Task[] = [a1, a2, a3, a4, a5, a22, a23, a6, a7, a31, a8, a9, a10, a32, a26, a11, a12, a13, a29, a14, a15, a16, a17, a24, a25, a30, a18, a27, a28, a33, a19, a20, a21].map(minus);
+export const AUFGABEN: Task[] = [a1, a2, a3, a4, a5, a22, a23, a6, a7, a35, a31, a8, a9, a10, a32, a26, a11, a12, a13, a34, a29, a14, a15, a16, a17, a24, a25, a30, a18, a27, a28, a33, a19, a20, a21].map(minus);

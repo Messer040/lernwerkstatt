@@ -799,7 +799,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     pa25: ['T_B = ES − EI', 'T_W = es − ei', 'P_T = T_B + T_W'],
     pa26: ['D = √(D_1 · D_2)', 'i = 0,45 · ∛D + 0,001 · D', 'IT = k · i'],
     pa27: ['G_u = Nennmass − Grenzabmass'],
-    pa33: [],
+    pa33: [], pa34: [], pa35: ['Gutseite = Höchstmass = N + es', 'Ausschussseite = Mindestmass = N + ei'],
     pa30: ['P_SH = G_oB − G_uW', 'P_ÜH = G_uB − G_oW'],
     pa31: ['P_ÜH = G_uB − Istmass', 'P_ÜM = G_oB − Istmass'],
     pa32: ['Grenzabmass js = ± IT / 2', 'h: es = 0, ei = −IT'],
