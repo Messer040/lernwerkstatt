@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { findeKapitel } from '../src/faecher';
 import type { NumAsk } from '../src/core/types';
 import {
-  auftrieb, dickeAusKuehlzeit, dosiervolumen, dosierweg, formschraege, gussToleranz, kreisCm2, kuehlzeit, masse, maxKavitaeten,
+  auftrieb, becherVolumen, dickeAusKuehlzeit, dosiervolumen, dosierweg, formschraege, gussToleranz, kreisCm2, kuehlzeit, masse, maxKavitaeten,
   modelllaenge, nachdruckzeit, projFlaeche, rohgussmass, schichten, schwindmass, spritzvolumen, werkstuecklaenge, zuhaltekraft, zykluszeit, zylVolumen,
 } from '../src/faecher/fertigung/urformen/rechnen';
 
@@ -96,5 +96,15 @@ describe('Urformen: eigene Aufgaben', () => {
   it('Schichten: 45 mm / 0,05 mm = 900, aufgerundet', () => {
     expect(schichten(45, 0.05)).toBe(900); expect(schichten(45.01, 0.05)).toBe(901); expect(schichten(30, 0.1)).toBe(300);
     const [n, t] = werte('ur44'); expect(n).toBe(900); expect(t).toBeCloseTo(5, 9);
+  });
+});
+
+describe('Urformen: Becher RB S. 256 Nr. 3', () => {
+  it('⌀50/⌀40, h 40, s 1, PA → V_FT 6,67 cm³, m_S 15,4 g (gerechnet, Probe mit Summe dünner Scheiben)', () => {
+    let V = 0; const N = 4000, dh = 40 / N;
+    for (let i = 0; i < N; i++) { const h = (i + 0.5) * dh, R = (40 + h / 4) / 2, ri = h < 1 ? 0 : R - 1; V += Math.PI * (R * R - ri * ri) * dh; }
+    expect(becherVolumen(50, 40, 40, 1)).toBeCloseTo(V / 1000, 3);
+    const [, v, m] = werte('ur48');
+    expect(v).toBeCloseTo(6.671, 2); expect(m).toBeCloseTo(15.4, 1);
   });
 });

@@ -14,7 +14,7 @@ import {
   arbeitDauer, ausnutzung, beta, dickeSpalte, hoeheAus, kr, minBiegeStahl, niederhalterD, niederhalterkraft, plattenMass,
   radiusWerkzeug, reihenAbstand, rueckWinkel, scherfest, scherflaeche, schneidarbeit, schneidkraft, schneidspalt, schneidzeit,
   stempelMass, streifenbreite, tiefziehkraft, vorschub, winkelWerkzeug, ziehringD, ziehringRadius, ziehspalt, zuege,
-  zuschnitt, zuschnittRand, K_SPALT,
+  kraefteMitte, zuschnitt, zuschnittKugelRand, zuschnittRand, zuschnittStufe, K_SPALT,
 } from './rechnen';
 
 const RB = (s: string) => `Rechenbuch Metall S. ${s}`;
@@ -1072,5 +1072,52 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => ['Brennschneiden = Stahl verbrennt im Sauerstoff.', 'Plasma: sehr heisser, elektrisch geladener Gasstrahl.', 'Laser-Schmelzschneiden: Gas bläst nur aus.'],
     loesung: (p) => [`Richtig: ${r(['Seine Oxide schmelzen höher als das Metall', 'Sie erhitzt den Stahl auf Zündtemperatur', 'Der Strahl verliert nach unten Energie', 'Ein inertes Gas: Stickstoff oder Argon'][p.q])}.`, 'Plasma: Fachkunde nennt bis ca. 30 000 °C, der Normen-Auszug bis 50 000 °C. Beide Werte sind möglich, je nach Brenner.'],
+  }),
+
+  // ============ Zuschnitt besonderer Formen und Einspannzapfen, 16.12.2026 ============
+  task({
+    id: 'um49', karte: 'tiefziehen', stufe: 2, familie: 'rechnen', src: `${RB('249')}, Nr. 3; ${TB('390')}`,
+    title: 'Zuschnitt für eine Kugelhalbschale',
+    gen: erst({ d1: 40, b: 7.5 }, () => ({ d1: rng(30, 120, 10), b: pick([5, 7.5, 10, 15]) })),
+    draw: (p) => B.ziehform({ art: 'kugel', d1: `d_1 = ${p.d1}`, d2: `d_2 = ${fmt(p.d1 + 2 * p.b)}` }),
+    text: (p) => `Eine Kugelhalbschale mit Rand wird tiefgezogen: ${l(`d_1 = ${p.d1} mm`)} (Kugel), ${l(`d_2 = ${fmt(p.d1 + 2 * p.b)} mm`)} (Rand). Berechne a) den Zuschnittdurchmesser D und b) den Zuschnittdurchmesser, wenn die Schale keinen Rand hätte.`,
+    asks: (p) => [num('a) D', 'mm', zuschnittKugelRand(p.d1, p.d1 + 2 * p.b), 1), num('b) D ohne Rand', 'mm', zuschnittKugelRand(p.d1, p.d1), 1)],
+    fehler: (p) => fehlerOhneGleiche(asksVon('um49', p), [
+      { ask: 0, v: 2 * p.d1 + 2 * p.b, msg: 'Die Quadrate zusammenzählen und dann die Wurzel ziehen, nicht die Durchmesser addieren.' },
+      { ask: 1, v: 2 * p.d1, msg: 'Die Halbkugel hat die doppelte Fläche des Kreises, aber D wächst nur mit √2.' },
+    ]),
+    tipps: () => ['Fläche des Zuschnitts = Fläche des Ziehteils.', 'Halbkugel mit Rand: D = √(d_1² + d_2²).', 'Ohne Rand ist d_2 = d_1: D = √(2 · d_1²) = 1,414 · d_1.'],
+    loesung: (p) => { const d2 = p.d1 + 2 * p.b; return [eq('D = √(d_1² + d_2²)'), `a) ${eq(`D = √(${p.d1}² + ${fmt(d2)}²) mm = ${mm(zuschnittKugelRand(p.d1, d2), 1)}`)}`, `b) ${eq(`D = 1,414 · ${p.d1} mm = ${mm(zuschnittKugelRand(p.d1, p.d1), 1)}`)}`]; },
+  }),
+
+  task({
+    id: 'um50', karte: 'tiefziehen', stufe: 3, familie: 'rechnen', src: `${RB('249')}, Nr. 4; ${TB('390')}`,
+    title: 'Zuschnitt für einen gestuften Zylinder',
+    gen: erst({ d1: 30, d2: 50, h2: 10, H: 35 }, () => { const d1 = rng(20, 80, 5), h2 = rng(10, 30, 5); return { d1, d2: d1 + pick([10, 20, 30]), h2, H: h2 + rng(15, 50, 5) }; }),
+    draw: (p) => B.ziehform({ art: 'stufe', d1: `d_1 = ${p.d1}`, d2: `d_2 = ${p.d2}`, h1: 'h_1', h2: `h_2 = ${p.h2}` }),
+    text: (p) => `Ein Filtereinsatz ohne Rand hat unten ${l(`d_1 = ${p.d1} mm`)} und oben ${l(`d_2 = ${p.d2} mm`)}. Der obere Teil ist ${l(`h_2 = ${p.h2} mm`)} hoch, das ganze Teil ${l(`h = ${p.H} mm`)}. Berechne a) die Höhe h_1 des unteren Teils und b) den Zuschnittdurchmesser D.`,
+    asks: (p) => [num('a) h_1', 'mm', p.H - p.h2, 0), num('b) D', 'mm', zuschnittStufe(p.d1, p.H - p.h2, p.d2, p.h2), 1)],
+    fehler: (p) => fehlerOhneGleiche(asksVon('um50', p), [
+      { ask: 0, v: p.H, msg: 'Das ist die ganze Höhe. Ziehe h_2 ab.' },
+      { ask: 1, v: zuschnittStufe(p.d1, p.H, p.d2, p.h2), msg: 'Du hast die ganze Höhe beim unteren Teil genommen. Dort gilt h_1 = h − h_2.' },
+      { ask: 1, v: Math.sqrt(p.d1 ** 2 + 4 * (p.d1 * (p.H - p.h2) + p.d2 * p.h2)), msg: 'Boden und Stufe zusammen geben den ganzen Kreis mit d_2: vorne steht d_2².' },
+    ]),
+    tipps: () => ['h_1 = h − h_2.', 'Boden und Stufe ergeben zusammen einen Kreis mit d_2.', 'D = √(d_2² + 4 · (d_1 · h_1 + d_2 · h_2))'],
+    loesung: (p) => { const h1 = p.H - p.h2; return [eq('D = √(d_2² + 4 · (d_1 · h_1 + d_2 · h_2))'), `a) ${eq(`h_1 = ${p.H} mm − ${p.h2} mm = ${h1} mm`)}`, `b) ${eq(`D = √(${p.d2}² + 4 · (${p.d1} · ${h1} + ${p.d2} · ${p.h2})) mm = ${mm(zuschnittStufe(p.d1, h1, p.d2, p.h2), 1)}`)}`]; },
+  }),
+
+  task({
+    id: 'um51', karte: 'werkzeug', stufe: 3, familie: 'rechnen', src: `${TB('383')}, Beispiel`,
+    title: 'Wohin gehört der Einspannzapfen?',
+    gen: erst({ b: 20, d: 10, a2: 31 }, () => { const b = rng(20, 50, 5); return { b, d: pick([8, 10, 12, 16]), a2: b * 1.5 + pick([1, 1.5, 2]) }; }),
+    draw: (p) => B.zapfen({ b: `${p.b} × ${p.b}`, d: `⌀${p.d}`, a1: `a_1 = ${fmt(p.b / 2)}`, a2: `a_2 = ${fmt(p.a2)}` }),
+    text: (p) => `Ein Folgeschneidwerkzeug locht ${l(`⌀${p.d} mm`)} und schneidet ein Quadrat ${l(`${p.b} × ${p.b} mm`)} aus. Der Einspannzapfen soll genau im Kräftemittelpunkt sitzen. Abstände ab Bezugskante: ${l(`a_1 = ${fmt(p.b / 2)} mm`)} (Quadrat) und ${l(`a_2 = ${fmt(p.a2)} mm`)} (Loch). Berechne a) den Umfang U_1 des Quadrats, b) den Umfang U_2 des Lochs und c) den Abstand x.`,
+    asks: (p) => [num('a) U_1', 'mm', 4 * p.b, 0), num('b) U_2', 'mm', Math.PI * p.d, 1), num('c) x', 'mm', kraefteMitte([[4 * p.b, p.b / 2], [Math.PI * p.d, p.a2]]), 1)],
+    fehler: (p) => fehlerOhneGleiche(asksVon('um51', p), [
+      { ask: 2, v: (p.b / 2 + p.a2) / 2, msg: 'Die Mitte zwischen beiden Stempeln gilt nur bei gleich grossen Kräften. Der längere Umfang braucht mehr Kraft und zieht den Punkt zu sich.' },
+      { ask: 2, v: kraefteMitte([[p.b * p.b, p.b / 2], [(Math.PI / 4) * p.d * p.d, p.a2]]), msg: 'Die Schneidkraft hängt vom Umfang ab, nicht von der Fläche.' },
+    ]),
+    tipps: () => ['Die Schneidkraft ist proportional zum Umfang (gleiches Blech).', 'U_1 = 4 · b, U_2 = π · d.', 'x = (U_1 · a_1 + U_2 · a_2) : (U_1 + U_2)'],
+    loesung: (p) => { const U1 = 4 * p.b, U2 = Math.PI * p.d, a1 = p.b / 2; return [eq('x = (U_1 · a_1 + U_2 · a_2) : (U_1 + U_2)'), `a) ${eq(`U_1 = 4 · ${p.b} mm = ${U1} mm`)}`, `b) ${eq(`U_2 = π · ${p.d} mm = ${mm(U2, 1)}`)}`, `c) ${eq(`x = (${U1} · ${fmt(a1)} + ${fmt(U2, 1)} · ${fmt(p.a2)}) : (${U1} + ${fmt(U2, 1)}) mm = ${mm(kraefteMitte([[U1, a1], [U2, p.a2]]), 1)}`)}`, 'Sitzt der Zapfen dort, kippt das Werkzeug beim Schneiden nicht.']; },
   }),
 ];

@@ -1,7 +1,7 @@
 // Werkstoffprüfung: Rechnungen an den Buchbeispielen prüfen (FK S. 397–408, TB S. 203–209, RB S. 114–119, NA S. 328–331).
 import { describe, expect, it } from 'vitest';
 import {
-  HV_KRAFT, UMWERTUNG, ZUGPROBEN, bruchdehnung, brinellGueltig, dLelast, dLp02, dLvonF, dehnungProzent, fAusGrad, fUmlauf, fp02AusPunkten, hbw, hKugel, hrc, hv, hvFK,
+  HV_KRAFT, UMWERTUNG, ZUGPROBEN, bruchdehnung, brinellGueltig, dLelast, dLp02, dLvonF, dehnungProzent, fAusGrad, fUmlauf, fp02AusPunkten, hbw, hKugel, hm, hrc, hv, hvFK,
   liesHbw, liesHv, mittel, riemenSpannen, rmAusHb, s0, seilkraft90, sMin, spannung, wBiege, woehlerN, woehlerSigma, zeileHv,
 } from '../src/faecher/werkstoff/pruefung/rechnen';
 
@@ -101,6 +101,7 @@ describe('Härteprüfung', () => {
       if (a && b) expect(b).toBeGreaterThan(a);
     }
   });
+  it('TB S. 209: HM = F : (26,43 · h²); F 0,5 N und HM 5700 gehören zu h = 1,82 µm (gerechnet)', () => expect(Math.abs(hm(0.5, 0.0018218) - 5700)).toBeLessThan(5));
   it('FK S. 403: Rm ≈ 3,5 · HBW', () => expect(rmAusHb(200)).toBe(700));
 });
 

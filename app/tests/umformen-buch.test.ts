@@ -6,7 +6,7 @@ import type { NumAsk } from '../src/core/types';
 import {
   arbeitDauer, arbeitEinzel, ausnutzung, fZul, kr, minBiegeStahl, niederhalterD, plattenMass, radiusWerkzeug, scherfest, schneidarbeit,
   schneidkraft, schneidspalt, stempelMass, streifenbreite, tiefziehkraft, vorschub, winkelWerkzeug, ziehringRadius, ziehspalt, zuege,
-  zuschnitt, zuschnittRand, K_SPALT, ZIEH,
+  kraefteMitte, zuschnitt, zuschnittKugelRand, zuschnittRand, zuschnittStufe, K_SPALT, ZIEH,
 } from '../src/faecher/fertigung/umformen/rechnen';
 
 const kap = findeKapitel('fertigung', 'umformen')!;
@@ -133,5 +133,16 @@ describe('Streifen', () => {
   it('RB S. 242 Nr. 1: Scheiben ⌀36, e = a = 2,1 → B 40,2, V 38,1', () => {
     const [B, V, eta] = werte('um40');
     expect(B).toBeCloseTo(40.2, 9); expect(V).toBeCloseTo(38.1, 9); expect(eta).toBeCloseTo(66.5, 1);
+  });
+});
+
+describe('Umformen: besondere Zuschnitte und Einspannzapfen', () => {
+  it('TB S. 383 Beispiel: 20 × 20, ⌀10, a 10 und 31 → x ≈ 16 mm', () => expect(Math.round(kraefteMitte([[80, 10], [Math.PI * 10, 31]]))).toBe(16));
+  it('RB S. 249 Nr. 3: ⌀40, Rand ⌀55 → D = 68,0 mm (gerechnet)', () => expect(zuschnittKugelRand(40, 55)).toBeCloseTo(68.0, 1));
+  it('RB S. 249 Nr. 4: 30/50, Höhen 25/10 → D = 86,6 mm (gerechnet)', () => expect(zuschnittStufe(30, 25, 50, 10)).toBeCloseTo(86.6, 1));
+  it('Flächenprobe: Zuschnittfläche = Oberfläche des Ziehteils', () => {
+    const k = (d: number) => (Math.PI / 4) * d * d;
+    expect(k(zuschnittKugelRand(40, 55))).toBeCloseTo(2 * k(40) + (k(55) - k(40)), 6);
+    expect(k(zuschnittStufe(30, 25, 50, 10))).toBeCloseTo(k(50) + Math.PI * 30 * 25 + Math.PI * 50 * 10, 6);
   });
 });

@@ -9,6 +9,11 @@ import { erst } from '../../../core/erst';
 const rad = (a: number) => (a * Math.PI) / 180;
 const deg = (x: number) => (x * 180) / Math.PI;
 
+/** Resultierende zweier Seile, α_1 über und α_2 unter der Waagrechten (TB S. 32). */
+const spannR = (p: { F1: number; F2: number; a1: number; a2: number }) => {
+  const x = p.F1 * Math.cos(rad(p.a1)) + p.F2 * Math.cos(rad(p.a2)), y = p.F1 * Math.sin(rad(p.a1)) - p.F2 * Math.sin(rad(p.a2));
+  return { x, y, F: Math.hypot(x, y), a: (Math.atan2(y, x) * 180) / Math.PI };
+};
 export const AUFGABEN: Task[] = [
   task({
     id: 'a1', karte: 'linie', stufe: 1, familie: 'rechnen',
@@ -648,46 +653,42 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'a27', karte: 'plan', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 32, Beispiel Spannseile',
+    id: 'a27', karte: 'plan', stufe: 2, familie: 'rechnen', src: 'Tabellenbuch S. 32, Beispiel Spannseile',
     title: 'Spannseile: Resultierende aus dem Kräfteplan',
-    // Buchwerte: F_1 = 120 N, F_2 = 170 N, M_k = 10 N/mm, gemessen l_r = 25 mm → F_r = 250 N.
-    // Den Winkel zwischen den Seilen nennt der Buchtext nicht. 60° ist eine Annahme: Sie gibt l_r = 25,2 mm, gemessen 25 mm wie im Buch.
-    gen: erst({ F1: 120, F2: 170, g: 60 }, () => ({ F1: rng(80, 200, 10), F2: rng(100, 250, 10), g: pick([40, 50, 60, 70, 80]) })),
+    // Buchwerte (Bild angesehen 16.12.2026): F_1 = 120 N, 50° über der Waagrechten, F_2 = 170 N, 12° darunter, M_k = 10 N/mm, gemessen l_r = 25 mm, α_r = 13° → F_r = 250 N.
+    gen: erst({ F1: 120, F2: 170, a1: 50, a2: 12 }, () => ({ F1: rng(120, 200, 10), F2: rng(100, 180, 10), a1: pick([40, 45, 50, 55, 60]), a2: pick([10, 12, 15, 20]) })),
     draw: (p) => {
       // Titel und Massstab selbst gesetzt (Schrift 17), die Vorgabe im Kräfteplan (13) ist am Handy unter 9 px
-      const s = kraefteplan([{ F: p.F1, a: 0, lab: 'F_1' }, { F: p.F2, a: p.g, lab: 'F_2' }], { R: 'F_r = ?', titel: ' ' });
+      const s = kraefteplan([{ F: p.F1, a: p.a1, lab: 'F_1' }, { F: p.F2, a: -p.a2, lab: 'F_2' }], { R: 'F_r = ?', titel: ' ' });
       s.querySelectorAll('text').forEach((t) => { if (Number(t.getAttribute('font-size') ?? 15) < 16) t.setAttribute('font-size', '16'); });
-      txt(s, 20, 30, `Kräfteplan, M_k = 10 N/mm, Winkel ${p.g}°`, { 'font-size': 17, fill: C.GRAU });
+      txt(s, 20, 30, `Kräfteplan, M_k = 10 N/mm, α_1 = ${p.a1}°, α_2 = ${p.a2}°`, { 'font-size': 17, fill: C.GRAU });
       return s;
     },
-    text: (p) => {
-      const lr = Math.round(Math.sqrt(p.F1 ** 2 + p.F2 ** 2 + 2 * p.F1 * p.F2 * Math.cos(rad(p.g))) / 10);
-      return `Zwei Spannseile ziehen an einem Haken: ${f('F_1 = ' + p.F1 + ' N')} und ${f('F_2 = ' + p.F2 + ' N')}. Der Winkel zwischen den Seilen ist ${p.g}°. Du zeichnest den Kräfteplan mit dem Kräftemassstab M_k = 10 N/mm. a) Wie lang wird der Pfeil l_1 von F_1? b) Wie lang wird l_2? c) Im Plan misst du ${l('l_r = ' + lr + ' mm')}. Wie gross ist die Resultierende F_r?`;
-    },
-    asks: (p) => {
-      const lr = Math.round(Math.sqrt(p.F1 ** 2 + p.F2 ** 2 + 2 * p.F1 * p.F2 * Math.cos(rad(p.g))) / 10);
-      return [
-        { k: 'a) l_1', unit: 'mm', v: p.F1 / 10 },
-        { k: 'b) l_2', unit: 'mm', v: p.F2 / 10 },
-        { k: 'c) F_r', unit: 'N', v: lr * 10 },
-      ];
-    },
+    text: (p) => `Zwei Spannseile ziehen an einem Haken: ${f('F_1 = ' + p.F1 + ' N')} um α_1 = ${p.a1}° nach oben und ${f('F_2 = ' + p.F2 + ' N')} um α_2 = ${p.a2}° nach unten, beide von der Waagrechten aus. Du zeichnest den Kräfteplan mit dem Kräftemassstab M_k = 10 N/mm. a) Wie lang wird der Pfeil l_1 von F_1? b) Wie lang wird l_2? c) Im Plan misst du ${l('l_r = ' + Math.round(spannR(p).F / 10) + ' mm')}. Wie gross ist die Resultierende F_r? d) Um welchen Winkel α_r liegt F_r über der Waagrechten?`,
+    asks: (p) => [
+      { k: 'a) l_1', unit: 'mm', v: p.F1 / 10 },
+      { k: 'b) l_2', unit: 'mm', v: p.F2 / 10 },
+      { k: 'c) F_r', unit: 'N', v: Math.round(spannR(p).F / 10) * 10 },
+      { k: 'd) α_r', unit: '°', v: spannR(p).a, d: 1, tol: 0.06 },
+    ],
     fehler: (p) => [
       { ask: 0, v: p.F1 * 10, msg: 'Verkehrt. Pfeillänge = Kraft : Kräftemassstab.' },
       { ask: 2, v: p.F1 + p.F2, msg: 'Die Seile ziehen schräg zueinander. Darum ist F_r kleiner als F_1 + F_2. Nimm die gemessene Länge.' },
+      ...(Math.abs((p.a1 - p.a2) / 2 - spannR(p).a) > 2 ? [{ ask: 3, v: (p.a1 - p.a2) / 2, msg: 'F_r liegt nur in der Mitte zwischen den Seilen, wenn beide Kräfte gleich gross sind. Sonst liegt sie näher bei der grösseren Kraft.' }] : []),
     ],
     tipps: () => [
       'Kräftemassstab M_k = 10 N/mm: 10 N werden 1 mm lang.',
-      'Pfeillänge l = F : M_k',
-      'Resultierende aus dem Plan: F_r = l_r · M_k',
+      'Pfeillänge l = F : M_k. Resultierende aus dem Plan: F_r = l_r · M_k.',
+      'α_r im Plan messen. Oder rechnen: waagrechte Anteile (cos) zusammenzählen, senkrechte Anteile (sin) abziehen, dann tan α_r = senkrecht : waagrecht.',
     ],
     loesung: (p) => {
-      const lr = Math.round(Math.sqrt(p.F1 ** 2 + p.F2 ** 2 + 2 * p.F1 * p.F2 * Math.cos(rad(p.g))) / 10);
+      const q = spannR(p), lr = Math.round(q.F / 10);
       return [
         `Formel: ${eq(l('l') + ' = ' + f('F') + ' : M_k')} und ${eq(r('F_r') + ' = ' + l('l_r') + ' · M_k')}`,
         `a) ${eq(l('l_1') + ' = ' + p.F1 + ' N : 10 N/mm = ' + l(fmt(p.F1 / 10) + ' mm'))}`,
         `b) ${eq(l('l_2') + ' = ' + p.F2 + ' N : 10 N/mm = ' + l(fmt(p.F2 / 10) + ' mm'))}`,
         `c) ${eq(r('F_r') + ' = ' + lr + ' mm · 10 N/mm = ' + r(lr * 10 + ' N'))}`,
+        `d) Waagrecht: ${eq(`${p.F1} · cos ${p.a1}° + ${p.F2} · cos ${p.a2}° = ${fmt(q.x, 1)} N`)}. Senkrecht: ${eq(`${p.F1} · sin ${p.a1}° − ${p.F2} · sin ${p.a2}° = ${fmt(q.y, 1)} N`)}. ${eq(`tan α_r = ${fmt(q.y, 1)} : ${fmt(q.x, 1)} → α_r = ${fmt(q.a, 1)}°`)}`,
         'Die Pfeile werden winkeltreu aneinandergereiht. F_r geht vom Anfangspunkt A zum Endpunkt E.',
       ];
     },

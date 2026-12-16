@@ -11,7 +11,7 @@ import { meissel } from '../../mathe/allgemein/bilder';
 import * as B from './bilder';
 import {
   C1, C1_NAME, C2, KC, RADIEN, RB_AP, RB_F, RB_VC, STUFEN, antrieb, dMittel, drehzahl, hauptzeit, kcWerkstoff, leistung,
-  naechsteStufe, querschnitt, radiusMin, rautiefe, schnitte, schnittgeschw, schnittkraft, spanbreite, spandicke, stufeKlar,
+  hauptzeitVc, naechsteStufe, querschnitt, radiusMin, rautiefe, schnitte, schnittgeschw, schnittkraft, spanbreite, spandicke, stufeKlar,
   vorschubMax, weg, zeitspan, zustellung, type Schneidstoff,
 } from './rechnen';
 
@@ -803,5 +803,60 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => ['Spröde: Teile werden herausgerissen.', 'Zäh und schnell: der Span fliesst ab.', 'Dazwischen: Lamellen werden abgeschert.'],
     loesung: (p) => [`Richtig: ${['Reissspan', 'Fliessspan', 'Scherspan'][p.q]}.`, 'Lange Fliessspäne sind gefährlich und stören. Spanleitstufen und grösserer Vorschub brechen sie.'],
+  }),
+
+  // ============ Konstante Schnittgeschwindigkeit (CNC), TB S. 331, 16.12.2026 ============
+  task({
+    id: 'dr35', karte: 'zeit', stufe: 2, familie: 'rechnen', src: TB('331'),
+    title: 'CNC-Plandrehen mit konstanter Schnittgeschwindigkeit',
+    gen: () => ({ d: rng(80, 240, 10), d1: rng(20, 60, 5), vc: rng(120, 260, 20), f: pick([0.1, 0.15, 0.2, 0.25]), la: pick([1, 1.5, 2]) }),
+    draw: (p) => B.plan({ d: `⌀${p.d}`, d1: `⌀${p.d1}`, dm: 'd_m', hohl: true, f: 'f', vc: 'v_c' }),
+    text: (p) => `Eine CNC-Drehmaschine plant einen Ring in einem Schnitt: ${l(`d = ${p.d} mm`)}, ${l(`d_1 = ${p.d1} mm`)}, ${l(`f = ${fmt(p.f)} mm`)}, ${l(`l_a = l_u = ${fmt(p.la)} mm`)}. Die Steuerung hält ${v(`v_c = ${p.vc} m/min`)} konstant: Je kleiner der Durchmesser, desto schneller dreht die Spindel. Berechne a) den mittleren Durchmesser d_m, b) den Vorschubweg L und c) t_h.`,
+    asks: (p) => { const dm = dMittel(p.d, p.d1), L = weg.planHohl(p.d, p.d1, p.la, p.la); return [num('a) d_m', 'mm', dm, 1), num('b) L', 'mm', L, 1), num('c) t_h', 'min', hauptzeitVc(dm, L, p.vc, p.f), 3)]; },
+    fehler: (p) => {
+      const dm = dMittel(p.d, p.d1), L = weg.planHohl(p.d, p.d1, p.la, p.la);
+      return fehlerOhneGleiche(AUFGABEN.find((t) => t.id === 'dr35')!.asks(p), [
+        { ask: 0, v: (p.d - p.d1) / 2, msg: 'Das ist die Ringbreite. Für den mittleren Durchmesser rechnest du plus: (d + d_1) : 2.' },
+        { ask: 1, v: p.d - p.d1 + 2 * p.la, msg: 'Der Meissel fährt nur über eine Seite des Rings: (d − d_1) : 2.' },
+        { ask: 2, v: hauptzeitVc(p.d, L, p.vc, p.f), msg: 'Nimm d_m, nicht den Aussendurchmesser. Innen dreht die Spindel schneller.' },
+        { ask: 2, v: hauptzeitVc(dm, L, p.vc, p.f) * 1000, msg: 'v_c ist in m/min, d_m und L sind in mm. Rechne v_c in mm/min um: mal 1000.' },
+      ]);
+    },
+    tipps: () => ['Hohlzylinder: d_m = (d + d_1) : 2.', 'L = (d − d_1) : 2 + l_a + l_u.', 't_h = π · d_m · L · i : (v_c · f), v_c in mm/min.'],
+    loesung: (p) => {
+      const dm = dMittel(p.d, p.d1), L = weg.planHohl(p.d, p.d1, p.la, p.la);
+      return [eq('t_h = π · d_m · (L · i) : (v_c · f)'), `a) ${eq(`d_m = (${p.d} + ${p.d1}) mm : 2 = ${mm(dm, 1)}`)}`, `b) ${eq(`L = (${p.d} − ${p.d1}) mm : 2 + ${fmt(p.la)} mm + ${fmt(p.la)} mm = ${mm(L, 1)}`)}`, `c) ${eq(`t_h = π · ${fmt(dm, 1)} mm · ${fmt(L, 1)} mm : (${fmt(p.vc * 1000)} mm/min · ${fmt(p.f)} mm) = ${fmt(hauptzeitVc(dm, L, p.vc, p.f), 3)} min`)}`, 'Es ist die gleiche Formel wie t_h = L · i : (n · f), wenn man n = v_c : (π · d_m) einsetzt.'];
+    },
+  }),
+
+  task({
+    id: 'dr36', karte: 'zeit', stufe: 3, familie: 'kette', src: TB('331'),
+    title: 'CNC: Welle mit zwei Ansätzen schruppen',
+    gen: () => { const d2 = rng(30, 50, 5), d1 = d2 + pick([15, 20, 25]), d = d1 + pick([15, 20, 25]), l2 = rng(30, 70, 5); return { d, d1, d2, l2, l1: l2 + rng(30, 70, 5), ap: pick([2.5, 3, 4]), a: 0.5, la: 2, vc: rng(140, 240, 20), f: pick([0.3, 0.4, 0.5]) }; },
+    draw: (p) => B.ansaetze({ d: `⌀${p.d}`, d1: `⌀${p.d1}`, d2: `⌀${p.d2}`, L1: 'L_1', L2: 'L_2' }),
+    text: (p) => `Aus Rundmaterial ${l(`⌀${p.d}`)} werden auf der CNC-Drehmaschine zwei Ansätze geschruppt: ${l(`⌀${p.d1}, Länge l_1 = ${p.l1} mm`)} (ab Stirnseite) und ${l(`⌀${p.d2}, l_2 = ${p.l2} mm`)}. Zum Schlichten bleiben überall ${l(`a_p = ${fmt(p.a)} mm`)} stehen. Schruppen: ${l(`a_p ≤ ${fmt(p.ap)} mm`)}, ${l(`f = ${fmt(p.f)} mm`)}, ${v(`v_c = ${p.vc} m/min`)} konstant, ${l(`l_a = ${p.la} mm`)}. Berechne a) i_1, b) i_2, c) den gesamten Weg L · i und d) t_h.`,
+    asks: (p) => {
+      const x1 = p.d1 + 2 * p.a, x2 = p.d2 + 2 * p.a, i1 = schnitte(p.d, x1, p.ap), i2 = schnitte(x1, x2, p.ap), Li = (p.l1 + p.la) * i1 + (p.l2 + p.la) * i2;
+      return [ganz('a) i_1', i1), ganz('b) i_2', i2), num('c) L · i', 'mm', Li, 0), num('d) t_h', 'min', hauptzeitVc(dMittel(p.d, x2), Li, p.vc, p.f), 2)];
+    },
+    fehler: (p) => {
+      const x1 = p.d1 + 2 * p.a, x2 = p.d2 + 2 * p.a, i1 = schnitte(p.d, x1, p.ap), i2 = schnitte(x1, x2, p.ap), Li = (p.l1 + p.la) * i1 + (p.l2 + p.la) * i2;
+      return fehlerOhneGleiche(AUFGABEN.find((t) => t.id === 'dr36')!.asks(p), [
+        { ask: 1, v: schnitte(p.d, x2, p.ap), msg: 'Der zweite Ansatz beginnt beim schon geschruppten Durchmesser d_1′, nicht beim Rohteil.' },
+        { ask: 2, v: p.l1 * i1 + p.l2 * i2, msg: 'Zu jedem Schnitt gehört der Anlauf l_a.' },
+        { ask: 2, v: (p.l1 + p.l2 + 2 * p.la) * (i1 + i2), msg: 'Jeder Ansatz hat seinen eigenen Weg und seine eigene Anzahl Schnitte: L_1 · i_1 + L_2 · i_2.' },
+        { ask: 3, v: hauptzeitVc(p.d, Li, p.vc, p.f), msg: 'Nimm den mittleren Durchmesser über alle Ansätze: d_m = (d + d_e) : 2.' },
+      ]);
+    },
+    tipps: () => ['Durchmesser mit Aufmass: d_1′ = d_1 + 2 · a_p (Schlichten), d_2′ = d_2 + 2 · a_p (Schlichten).', 'i_1 ≥ (d − d_1′) : (2 · a_p), i_2 ≥ (d_1′ − d_2′) : (2 · a_p). Immer aufrunden.', 'L · i = L_1 · i_1 + L_2 · i_2 mit L = l + l_a. Dann d_m = (d + d_2′) : 2 und t_h = π · d_m · (L · i) : (v_c · f).'],
+    loesung: (p) => {
+      const x1 = p.d1 + 2 * p.a, x2 = p.d2 + 2 * p.a, i1 = schnitte(p.d, x1, p.ap), i2 = schnitte(x1, x2, p.ap), L1 = p.l1 + p.la, L2 = p.l2 + p.la, Li = L1 * i1 + L2 * i2, dm = dMittel(p.d, x2);
+      return [eq('t_h = π · d_m · (L · i) : (v_c · f)'),
+        `a) ${eq(`d_1′ = ${p.d1} + 2 · ${fmt(p.a)} = ${mm(x1, 1)}; i_1 ≥ (${p.d} − ${fmt(x1, 1)}) : (2 · ${fmt(p.ap)}) = ${fmt((p.d - x1) / (2 * p.ap), 2)} → ${i1}`)}`,
+        `b) ${eq(`d_2′ = ${p.d2} + 2 · ${fmt(p.a)} = ${mm(x2, 1)}; i_2 ≥ (${fmt(x1, 1)} − ${fmt(x2, 1)}) : (2 · ${fmt(p.ap)}) = ${fmt((x1 - x2) / (2 * p.ap), 2)} → ${i2}`)}`,
+        `c) ${eq(`L · i = ${L1} mm · ${i1} + ${L2} mm · ${i2} = ${mm(Li, 0)}`)}`,
+        `d) ${eq(`d_m = (${p.d} + ${fmt(x2, 1)}) mm : 2 = ${mm(dm, 1)}; t_h = π · ${fmt(dm, 1)} mm · ${Li} mm : (${fmt(p.vc * 1000)} mm/min · ${fmt(p.f)} mm) = ${fmt(hauptzeitVc(dm, Li, p.vc, p.f), 2)} min`)}`,
+        'Das Tabellenbuch rechnet vereinfacht mit einem mittleren Durchmesser für alle Ansätze.'];
+    },
   }),
 ];

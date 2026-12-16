@@ -1,7 +1,7 @@
 // Bilder zum Kapitel «Umformen und Schneiden» (Paket P47). Eigene Zeichnungen, keine Buchbilder.
 // Farben: Kräfte magenta (C.F), Längen blau (C.L), Geschwindigkeit/Bewegung orange (C.V), Arbeit/Energie orange.
 // Werkzeuge im Schnitt schraffiert, Werkstück (Blech) stahlblau.
-import { blatt, C, el, gross, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { blatt, C, el, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { BP, bpBlatt, e as bpE, glanz, metall, strahl as bpStrahl, titel as bpTitel } from '../../../core/draw/blueprint';
 
 type S = SVGSVGElement;
@@ -292,6 +292,45 @@ export function napf(o: { D?: string; d?: string; h?: string; rand?: string; fra
   massV(s, y0, y0 + h - t, x0 + w + (rand ? 64 : 34), o.h ?? 'h', x0 + w);
   if (rand) massH(s, x0 - 40, x0 + w + 40, y0 - 34, o.rand!, y0);
   name(s, x0 + w / 2, 312, o.frage ? 'Ziehteil' : 'Ziehteil (Napf)');
+  return gross(s);
+}
+
+/** Ziehteil im Schnitt: Halbkugel mit Rand oder Zylinder mit zwei Durchmessern. */
+export function ziehform(o: { art: 'kugel' | 'stufe'; d1: string; d2: string; h1?: string; h2?: string }): S {
+  const s = blatt(o.art === 'kugel' ? 330 : 370, o.art === 'kugel' ? 'Kugelhalbschale mit Rand' : 'Gestufter Zylinder');
+  const cx = 290, y = 90;
+  const d = o.art === 'kugel' ? `M ${cx - 150} ${y} H ${cx - 105} A 105 105 0 0 0 ${cx + 105} ${y} H ${cx + 150}`
+    : `M ${cx - 130} ${y} V ${y + 92} H ${cx - 80} V ${y + 200} H ${cx + 80} V ${y + 92} H ${cx + 130} V ${y}`;
+  pfad(s, d, { stroke: BLECHRAND, 'stroke-width': 11 });
+  pfad(s, d, { stroke: BLECH, 'stroke-width': 7 });
+  mittellinie(s, cx, y - 20, cx, y + (o.art === 'kugel' ? 122 : 214));
+  if (o.art === 'kugel') {
+    massH(s, cx - 150, cx + 150, 44, o.d2, y - 6);
+    massH(s, cx - 105, cx + 105, 250, o.d1, y);
+  } else {
+    massH(s, cx - 130, cx + 130, 44, o.d2, y);
+    massH(s, cx - 80, cx + 80, 338, o.d1, y + 206);
+    massV(s, y, y + 92, cx + 190, o.h2 ?? 'h_2', cx + 136);
+    massV(s, y + 92, y + 200, cx + 190, o.h1 ?? 'h_1', cx + 86);
+  }
+  return gross(s);
+}
+
+/** Folgeschneidwerkzeug von oben: Lochstempel links, Ausschneidstempel rechts, Bezugskante rechts aussen. */
+export function zapfen(o: { b: string; d: string; a1: string; a2: string }): S {
+  const s = blatt(340, 'Lage des Einspannzapfens');
+  rect(s, 60, 46, 480, 178, { fill: '#e7eaee' });
+  const xk = 470, w = 170, yM = 135, xl = 190;
+  rect(s, xk - w, yM - w / 2, w, w);
+  s.append(el('circle', { cx: xl, cy: yM, r: 32, fill: BLECH, stroke: C.INK, 'stroke-width': 1.6 }));
+  mittellinie(s, 80, yM, 560, yM);
+  mittellinie(s, xl, 84, xl, 190); mittellinie(s, xk - w / 2, 56, xk - w / 2, 214);
+  name(s, xl, 34, 'Lochen'); name(s, xk - w / 2, 34, 'Ausschneiden');
+  txt(s, xl + 40, 118, o.d, { fill: C.L, 'font-weight': 600 });
+  txt(s, xk - w + 8, 76, o.b, { fill: C.L, 'font-weight': 600 });
+  massH(s, xk - w / 2, xk, 262, o.a1, yM + w / 2 + 4);
+  massH(s, xl, xk, 312, o.a2, yM);
+  txt(s, xk + 10, 250, 'Bezugskante', { fill: C.INK });
   return gross(s);
 }
 

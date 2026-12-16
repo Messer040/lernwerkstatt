@@ -418,3 +418,29 @@ export function legierung(art: Legierung, o: { name?: boolean } = {}) {
 
 /** Kleiner Hinweis für das Härten: Weg von Raumtemperatur auf die Härtetemperatur. */
 export const haerteBild = (c: number, zeige = false) => stahlecke({ haerte: { c, zeige } });
+
+// ---------------------------------------------------------------- Einfluss des C-Gehalts
+export type Eigenschaft = 'hbw' | 'rm' | 'a' | 'z' | 's';
+/** Verlauf der Eigenschaften über dem C-Gehalt, qualitativ nach TB S. 166 (Höhe 0 … 1, ohne Werte). */
+const EIGEN: Record<Eigenschaft, [number, number][]> = {
+  hbw: [[0.05, 0.42], [0.2, 0.55], [0.4, 0.69], [0.6, 0.79], [0.8, 0.87], [1, 0.92], [1.2, 0.96], [1.4, 0.99]],
+  rm: [[0.15, 0.2], [0.3, 0.27], [0.5, 0.39], [0.7, 0.45], [0.9, 0.47], [1.2, 0.46], [1.4, 0.45]],
+  a: [[0.05, 0.47], [0.2, 0.35], [0.4, 0.24], [0.6, 0.16], [0.9, 0.1], [1.2, 0.07]],
+  z: [[0.07, 0.99], [0.2, 0.86], [0.35, 0.66], [0.5, 0.46], [0.7, 0.29], [0.9, 0.19], [1.2, 0.12]],
+  s: [[0.05, 0.65], [0.1, 0.5], [0.15, 0.38], [0.2, 0.22], [0.3, 0.03]],
+};
+/** Diagramm Eigenschaft über C-Gehalt. frage: diese Kurve ist dick und heisst «?», die anderen sind dünn und grau. */
+export function cEinfluss(frage: Eigenschaft) {
+  const s = blatt(340, 'Einfluss des Kohlenstoffgehalts');
+  const X = (c: number) => 80 + c * 350, Y = (h: number) => 270 - h * 220;
+  for (let c = 0; c <= 14; c += 2) { line(s, X(c / 10), 270, X(c / 10), 50, { stroke: '#e3e6ea' }); txt(s, X(c / 10), 294, fmt(c / 10, 1), { 'font-size': 16, 'text-anchor': 'middle' }); }
+  line(s, 80, 270, 605, 270, { stroke: C.INK, 'stroke-width': 1.6, 'marker-end': ref(s, 'D') });
+  line(s, 80, 270, 80, 34, { stroke: C.INK, 'stroke-width': 1.6, 'marker-end': ref(s, 'D') });
+  txt(s, 600, 322, 'C-Gehalt in %', { 'font-size': 17, 'text-anchor': 'end' });
+  txt(s, 60, 160, 'Eigenschaft', { 'font-size': 17, 'text-anchor': 'middle', transform: 'rotate(-90 60 160)' });
+  for (const k of Object.keys(EIGEN) as Eigenschaft[]) if (k !== frage) s.append(el('polyline', { points: pts(EIGEN[k].map(([c, h]) => [X(c), Y(h)])), fill: 'none', stroke: '#b9c0c8', 'stroke-width': 1.8 }));
+  s.append(el('polyline', { points: pts(EIGEN[frage].map(([c, h]) => [X(c), Y(h)])), fill: 'none', stroke: C.R, 'stroke-width': 4.5, 'stroke-linejoin': 'round' }));
+  const [c, h] = EIGEN[frage][2];
+  txt(s, X(c) + 14, Y(h) - 12, '?', { 'font-size': 26, fill: C.R, 'font-weight': 700 });
+  return s;
+}

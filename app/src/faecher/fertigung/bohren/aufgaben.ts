@@ -70,6 +70,16 @@ const TYP_WARUM: Record<Typ, string> = {
   W: 'Typ W (grosser Drall 27° … 47°, σ = 130°) ist für weiche, langspanende Werkstoffe wie Aluminium, PA und PVC.',
 };
 
+/** Probleme beim Bohren nach TB S. 350, eigene Worte. */
+const BO_PROBLEME: { p: string; a: string; w: string; f: [string, string][] }[] = [
+  { p: 'Die Hauptschneiden nützen sich schnell ab', a: 'v_c und f kleiner, Freiwinkel grösser', w: 'Weniger Hitze und weniger Reibung an der Freifläche. Den Bohrer öfter nachschleifen.', f: [['v_c und f grösser, Freiwinkel grösser', 'Mehr v_c und f heisst mehr Hitze und mehr Kraft an der Schneide.'], ['v_c und f kleiner, Freiwinkel kleiner', 'Mit kleinem Freiwinkel reibt die Freifläche am Bohrungsgrund.'], ['v_c grösser, f kleiner, Bohrer länger', 'Mehr v_c gibt mehr Hitze, ein langer Bohrer schwingt.']] },
+  { p: 'Die Bohrung wird zu gross', a: 'Bohrer kürzer spannen, symmetrisch schleifen', w: 'Ungleiche Schneiden drücken den Bohrer zur Seite. Ein kurzer Bohrer biegt sich weniger.', f: [['Bohrer länger spannen, v_c stark erhöhen', 'Ein langer Bohrer biegt sich mehr und verläuft.'], ['Bohrer kürzer spannen, einseitig schleifen', 'Kurz ist gut. Einseitig geschliffen schneidet aber eine Schneide allein, das Loch wird grösser.'], ['Bohrer länger spannen, symmetrisch schleifen', 'Symmetrisch ist gut. Ein lang gespannter Bohrer biegt sich aber zur Seite.']] },
+  { p: 'Späne stauen sich in den Spannuten', a: 'f und Kühlmittel grösser, v_c kleiner', w: 'Mit mehr Vorschub brechen die Späne kürzer, das Kühlmittel spült sie heraus. Breitere Nuten helfen auch.', f: [['f und Kühlmittel kleiner, v_c grösser', 'Kleiner Vorschub gibt lange Bandspäne, ohne Kühlmittel bleiben sie stecken.'], ['f kleiner, v_c grösser, Nut schmaler', 'In einer schmalen Nut haben die Späne noch weniger Platz.'], ['f gleich, v_c grösser, Bohrer länger', 'Schnellere Späne in einer langen Nut stauen sich noch mehr.']] },
+  { p: 'Am Bohrungsausgang entsteht viel Grat', a: 'f kleiner, Bohrer symmetrisch schleifen', w: 'Mit kleinem Vorschub drückt der Bohrer den Restboden nicht heraus, er schneidet ihn.', f: [['f grösser, Bohrer symmetrisch schleifen', 'Mit viel Vorschub drückt der Bohrer den Werkstoff am Ausgang heraus.'], ['f grösser, Schneidkanten mehr verrunden', 'Runde Kanten drücken mehr und schneiden weniger. Das gibt mehr Grat.'], ['f gleich, Schneidkanten mehr verrunden', 'Die Kantenverrundung muss kleiner werden, nicht grösser.']] },
+  { p: 'Der Bohrer vibriert und rattert', a: 'f kleiner, Bohrer kürzer spannen', w: 'Ein kurz gespannter Bohrer ist steifer. Danach die Schnittwerte prüfen.', f: [['f grösser, Bohrer länger spannen', 'Ein langer Bohrer ist weniger steif und schwingt mehr.'], ['f kleiner, Bohrer länger spannen', 'f stimmt, aber die grosse Auskraglänge macht den Bohrer weich.'], ['f grösser, Bohrer kürzer spannen', 'Die Länge stimmt, aber mehr Vorschub gibt mehr Kraft.']] },
+  { p: 'Die Hauptschneiden brechen aus', a: 'f und Freiwinkel kleiner, kürzer spannen', w: 'Ein kleinerer Freiwinkel lässt mehr Werkstoff hinter der Schneide stehen. Sie wird stabiler.', f: [['f und Freiwinkel grösser, kürzer spannen', 'Grosser Freiwinkel macht die Schneide dünn, viel Vorschub belastet sie mehr.'], ['f kleiner, Freiwinkel grösser, länger spannen', 'Die Schneide wird dünner und der Bohrer schwingt mehr.'], ['f grösser, Freiwinkel kleiner, länger spannen', 'Der Freiwinkel stimmt, aber Vorschub und Länge belasten die Schneide.']] },
+];
+
 export const AUFGABEN: Task[] = [
   // ================= Karte bohrer =================
   task({
@@ -954,5 +964,16 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => ['Vorbohren = d − Reibzugabe.', 'Zuerst zentrieren (anbohren), damit der Bohrer nicht verläuft.', 'Die Passfläche zuletzt: Reiben ist der letzte Schritt.'],
     loesung: (p) => { const z = reibzugabe(p.d, false); return [eq('d_Vorbohren = d − Reibzugabe'), `a) ${eq(`Vorbohren = ${p.d} − ${fmt(z, 1)} = ${mm(p.d - z, 1)}`)}`, `b) ${r(`Anbohren (NC-Anbohrer 90°), Bohren ⌀${fmt(p.d - z, 1)}, Fase senken, Reiben ⌀${p.d} H7`)}.`, 'Der NC-Anbohrer kann die Fase gleich mitmachen. Gerieben wird zuletzt, damit die Passfläche nicht mehr beschädigt wird.']; },
+  }),
+
+  task({
+    id: 'bo40', karte: 'schnittdaten', stufe: 2, familie: 'begruenden', src: `${TB('350')}, Probleme beim Bohren`,
+    title: 'Problem beim Bohren: Was hilft?',
+    gen: () => ({ q: rng(0, BO_PROBLEME.length - 1, 1), o: mische(4) }),
+    draw: () => B.bohrer({ f: 'f', vc: 'v_c', d: 'd' }),
+    text: (p) => `${r(BO_PROBLEME[p.q].p)}. Welche Massnahme passt?`,
+    asks: (p) => { const q = BO_PROBLEME[p.q]; return [wahl('Massnahme', p.o, q.a, q.f)]; },
+    tipps: () => ['Ist es ein Problem mit Hitze, mit Kraft oder mit einem zu weichen (langen) Bohrer?', 'Verschleiss: weniger v_c. Brüche, Grat, Rattern: weniger f.', 'Späne müssen kurz sein und aus der Nut kommen.'],
+    loesung: (p) => [`Richtig: ${r(BO_PROBLEME[p.q].a)}.`, BO_PROBLEME[p.q].w],
   }),
 ];

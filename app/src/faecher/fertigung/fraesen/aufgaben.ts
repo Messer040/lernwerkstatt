@@ -10,9 +10,9 @@ import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import { stufen as stufenBild } from '../drehen/bilder';
 import * as B from './bilder';
 import {
-  C1, C1_NAME, C2, FR_STUFEN, KC, KORR_45, LAGE, PHI_TAB, RB_FR, RB_FZ, RB_KC, RB_KC_H, TB_HM, TB_PLAN, anschnitt, antrieb,
+  C1, C1_NAME, C2, FR_STUFEN, KC, KORR_45, LAGE, LOCHKREISE, PHI_TAB, RB_FR, RB_FZ, RB_KC, RB_KC_H, TB_HM, TB_PLAN, anschnitt, antrieb,
   dBereich, drehzahl, eingriffswinkel, hauptzeitFr, imEingriff, kcAus, kcTabelle, leistungFr, naechsteStufe, querschnittFr,
-  schnittgeschw, schnittkraftFr, stufeKlar, vorschubGeschw, vorschubU, vorschubweg, zeitspanFr, type Lage, type Schneidstoff,
+  schnittgeschw, schnittkraftFr, stufeKlar, teilDirekt, teilIndirekt, vorschubGeschw, vorschubU, vorschubweg, zeitspanFr, type Lage, type Schneidstoff,
 } from './rechnen';
 
 const RB = (s: string) => `Rechenbuch Metall S. ${s}`;
@@ -76,6 +76,32 @@ function tabZufall(stufe: boolean): TabP {
 }
 const tabText = (p: TabP, wer: string) =>
   `${wer} aus ${p.w}. Die Schnittdaten werden ${ART_TEXT[p.art]} geplant. Tabelle (Rechenbuch, Fräsen mit Hartmetall), Zeile ${RB_FR[p.g].name}: ${v(`v_c = ${RB_FR[p.g].vc.join(' – ')} m/min`)}, ${l(`f_z = ${fmt(RB_FZ[0])} … ${fmt(RB_FZ[1])} mm`)}. Fräser: ${l(`d = ${p.d} mm`)}, ${l(`z = ${p.z}`)} Schneiden.`;
+
+// ---------- Teilkopf ----------
+/** Drei Lochkreise in der Nähe des richtigen, auf denen der Teilschritt nicht aufgeht. */
+function falscheKreise(z: number, n: number): number[] {
+  const q = teilIndirekt(z, n), nah = LOCHKREISE.filter((k) => !q.passt(k)).sort((a, b) => Math.abs(a - q.kreis!) - Math.abs(b - q.kreis!));
+  return nah.slice(0, 3);
+}
+const kreisFrage = (k: string, z: number, n: number, ab: number[], o: number[]) => {
+  const q = teilIndirekt(z, n);
+  return wahl(k, o, `${q.kreis} Löcher`, ab.map((x) => [`${x} Löcher`, `${x} lässt sich nicht durch ${q.ne} teilen. Der Rest ${q.za}/${q.ne} trifft dort kein Loch.`] as [string, string]));
+};
+function teilLoesung(formel: string, ansatz: string, z: number, n: number): string[] {
+  const q = teilIndirekt(z, n);
+  return [eq(formel), `${eq(`n_k = ${ansatz} = ${q.voll ? `${q.voll} + ` : ''}${q.za}/${q.ne}`)} Umdrehungen`, `a) ganze Umdrehungen: <b>${q.voll}</b>`,
+    `b) Rest ${q.za}/${q.ne} = ${q.loecher}/${q.kreis}: Lochkreis mit <b>${q.kreis}</b> Löchern`, `c) <b>${q.loecher}</b> Lochabstände. Das Loch, in dem der Stift steckt, zählt nicht mit.`];
+}
+/** Probleme beim Fräsen nach TB S. 340, eigene Worte. */
+const FR_PROBLEME: { p: string; a: string; w: string; f: [string, string][] }[] = [
+  { p: 'hoher Verschleiss an Frei- und Spanfläche', a: 'v_c kleiner, f_z grösser', w: 'Weniger Schnittgeschwindigkeit heisst weniger Hitze. Mit grösserem f_z greift jede Schneide für den gleichen Weg weniger oft ein.', f: [['v_c grösser, f_z grösser', 'Mehr v_c gibt mehr Hitze und noch mehr Verschleiss.'], ['v_c grösser, f_z kleiner', 'Beides verkehrt: mehr Hitze, und die Schneiden reiben öfter.'], ['v_c gleich, zähere HM-Sorte', 'Zähere Sorten nützen sich schneller ab. Sie helfen gegen Ausbrüche.']] },
+  { p: 'Aufbauschneiden', a: 'v_c grösser, f_z grösser', w: 'Bei höherer Temperatur klebt der Werkstoff weniger an der Schneide. Auch trocken fräsen hilft.', f: [['v_c kleiner, f_z kleiner', 'Bei tiefer Temperatur klebt der Werkstoff erst recht an.'], ['v_c kleiner, f_z grösser', 'v_c muss hinauf: Aufbauschneiden entstehen bei kleinem v_c.'], ['v_c gleich, mehr Kühlung', 'Kühlen macht die Schneide kälter. Das Tabellenbuch rät zu trockenem Fräsen.']] },
+  { p: 'verformte Schneidkante', a: 'v_c kleiner, verschleissfestere Sorte', w: 'Die Schneidkante wird zu heiss und gibt nach. Weniger v_c und eine härtere Sorte helfen.', f: [['v_c grösser, verschleissfestere Sorte', 'Mehr v_c macht die Kante noch heisser.'], ['v_c grösser, zähere HM-Sorte', 'Zähere Sorten sind weicher und geben noch mehr nach.'], ['v_c gleich, weitere Zahnteilung', 'Die Teilung hilft gegen Vibrationen, nicht gegen Hitze an der Kante.']] },
+  { p: 'Risse senkrecht zur Schneidkante', a: 'v_c kleiner, zähere Sorte, trocken fräsen', w: 'Die Risse kommen vom ständigen Wechsel heiss und kalt. Ohne Kühlschmierstoff ist der Wechsel kleiner.', f: [['v_c grösser, zähere Sorte, stark kühlen', 'Kühlung im unterbrochenen Schnitt macht den Temperaturwechsel grösser.'], ['v_c grösser, härtere Sorte, trocken fräsen', 'Härtere Sorten sind spröder und reissen schneller.'], ['v_c kleiner, härtere Sorte, stark kühlen', 'v_c stimmt, aber Kühlung und spröde Sorte fördern Risse.']] },
+  { p: 'Bruch der Wendeschneidplatte', a: 'f_z kleiner, zähere HM-Sorte', w: 'Kleinerer Vorschub pro Zahn heisst kleinere Kraft auf die Platte. Eine zähe Sorte erträgt Schläge besser.', f: [['f_z grösser, zähere HM-Sorte', 'Grösseres f_z gibt dickere Späne und mehr Kraft.'], ['f_z kleiner, härtere HM-Sorte', 'f_z stimmt, aber harte Sorten sind spröde und brechen eher.'], ['f_z grösser, härtere HM-Sorte', 'Mehr Kraft auf eine sprödere Platte: Sie bricht noch früher.']] },
+  { p: 'schlechte Oberfläche', a: 'f_z kleiner, Fräserposition ändern', w: 'Kleineres f_z macht die Rillen feiner. Auch eine verschleissfestere Sorte hilft.', f: [['f_z grösser, Fräserposition ändern', 'Grösseres f_z gibt tiefere Rillen.'], ['f_z grösser, zähere HM-Sorte', 'Beides hilft nicht: tiefere Rillen und mehr Verschleiss.'], ['f_z gleich, zähere HM-Sorte', 'Für die Oberfläche braucht es eine verschleissfeste Sorte.']] },
+  { p: 'Vibrationen', a: 'f_z grösser, Fräser mit weiter Teilung', w: 'Mit weiter Teilung sind weniger Zähne im Eingriff, die Kräfte sind kleiner. Auch eine andere Fräserposition hilft.', f: [['f_z grösser, Fräser mit enger Teilung', 'Enge Teilung: mehr Zähne im Eingriff, mehr Kraft, mehr Schwingung.'], ['f_z kleiner, Fräser mit enger Teilung', 'Zu dünne Späne und viele Zähne im Eingriff fördern Vibrationen.'], ['f_z kleiner, verschleissfestere Sorte', 'Die Sorte ändert an Schwingungen nichts. f_z muss grösser werden.']] },
+];
 
 export const AUFGABEN: Task[] = [
   // ================= Karte verfahren =================
@@ -1023,5 +1049,56 @@ export const AUFGABEN: Task[] = [
       const n = drehzahl(p.vc, p.b), vf = vorschubGeschw(n, p.fz, p.z), L = p.l + p.b + 2 * p.a;
       return [eq('t_h = L · i : v_f'), `a) ${eq(`n = ${p.vc} : (π · ${dm(p.b)}) = ${fmt(n, 1)} 1/min`)}`, `b) ${eq(`v_f = ${fmt(n, 1)} · ${fmt(p.fz)} · ${p.z} = ${fmt(vf, 1)} mm/min`)}`, `c) ${eq(`L = ${p.l} + ${p.b} + ${p.a} + ${p.a} = ${mm(L, 0)}`)}`, `d) ${eq(`t_h = ${L} : ${fmt(vf, 1)} = ${fmt(L / vf, 3)} min`)}`, 'Mit der Formel «mittig, a_e = d» (l_s = 0) würde der Fräser nur bis zur Mitte über die Kante fahren: L = l + 0,5 · d + l_a + l_u.'];
     },
+  }),
+
+  // ============ Teilkopf und Probleme (TB S. 340), 16.12.2026 ============
+  task({
+    id: 'fr41', karte: 'teilkopf', stufe: 1, familie: 'rechnen', src: `${TB('340')}, Beispiel direktes Teilen`,
+    title: 'Direktes Teilen: wie viele Löcher weiter?',
+    gen: erst({ nL: 24, T: 8 }, () => { const nL = pick([24, 36, 48]); return { nL, T: pick([3, 4, 6, 8, 12].filter((t) => nL % t === 0)) }; }),
+    draw: (p) => B.teilscheibe(p.nL),
+    text: (p) => `Ein Werkstück bekommt ${p.T} gleichmässig verteilte Flächen. Die Teilscheibe des Teilkopfs hat ${p.nL} Löcher, die Schnecke ist ausser Eingriff (direktes Teilen). a) Um wie viele Lochabstände n_l schaltest du nach jeder Fläche weiter? b) Um welchen Winkel α dreht sich das Werkstück dabei?`,
+    asks: (p) => [ganz('a) n_l', teilDirekt(p.nL, p.T)), ganz('b) α', 360 / p.T, '°')],
+    fehler: (p) => ohneGleiche(asksVon('fr41', p), [
+      { ask: 0, v: teilDirekt(p.nL, p.T) + 1, msg: 'Zähle die Abstände, nicht die Löcher. Das Loch, in dem der Stift steckt, zählt nicht mit.' },
+      { ask: 0, v: p.T, msg: 'Das ist die Teilzahl. Teile die Anzahl Löcher durch T.' },
+      { ask: 1, v: 360 / p.nL, msg: 'Das ist der Winkel von einem Loch zum nächsten. Gefragt ist der Winkel von Fläche zu Fläche: 360° : T.' },
+    ]),
+    tipps: () => ['Eine ganze Umdrehung sind alle Löcher der Teilscheibe.', 'n_l = n_L : T', 'α = 360° : T'],
+    loesung: (p) => [eq('n_l = n_L : T'), `a) ${eq(`n_l = ${p.nL} : ${p.T} = ${teilDirekt(p.nL, p.T)}`)} Lochabstände`, `b) ${eq(`α = 360° : ${p.T} = ${360 / p.T}°`)}`, 'Direkt teilen geht nur, wenn die Lochzahl durch T teilbar ist.'],
+    loesungsbild: (p) => B.teilscheibe(p.nL, { schritt: teilDirekt(p.nL, p.T), text: `n_l = ${teilDirekt(p.nL, p.T)}` }),
+  }),
+
+  task({
+    id: 'fr42', karte: 'teilkopf', stufe: 2, familie: 'rechnen', src: `${TB('340')}, Beispiel 1 indirektes Teilen`,
+    title: 'Indirektes Teilen: Umdrehungen und Lochkreis',
+    gen: erst({ T: 68, ab: [15, 18, 19], o: [2, 0, 3, 1] }, () => { const T = pick([9, 11, 12, 14, 17, 18, 22, 23, 27, 29, 34, 35, 36, 38, 44, 46, 54, 58, 68, 72, 76]); return { T, ab: falscheKreise(40, T), o: mische(4) }; }),
+    draw: () => B.teilkopf(40),
+    text: (p) => `Ein Zahnrad mit ${p.T} Zähnen wird gefräst. Der Teilkopf hat die Übersetzung i = 40. a) Wie viele Umdrehungen n_k macht die Teilkurbel pro Zahnlücke (als Kommazahl)? b) Ganze Umdrehungen gehen immer auf. Welcher Lochkreis passt für den Rest? c) Um wie viele Lochabstände geht es auf diesem Lochkreis noch weiter?`,
+    asks: (p) => { const q = teilIndirekt(40, p.T); return [num('a) n_k', '', 40 / p.T, 3), kreisFrage('b) Lochkreis', 40, p.T, p.ab, p.o), ganz('c) Lochabstände', q.loecher)]; },
+    tipps: () => ['n_k = i : T. Als Bruch schreiben und kürzen.', 'Ganze Umdrehungen abspalten. Übrig bleibt ein echter Bruch.', 'Bruch so erweitern, dass unten eine vorhandene Lochzahl steht. Oben stehen dann die Lochabstände.'],
+    loesung: (p) => teilLoesung('n_k = i : T', `40 : ${p.T} = ${fmt(40 / p.T, 3)}`, 40, p.T),
+  }),
+
+  task({
+    id: 'fr43', karte: 'teilkopf', stufe: 3, familie: 'rechnen', src: `${TB('340')}, Beispiel 2 indirektes Teilen`,
+    title: 'Indirektes Teilen nach einem Winkel',
+    gen: erst({ a10: 372, ab: [16, 18, 19], o: [1, 3, 0, 2] }, () => { const a10 = pick([105, 135, 195, 210, 225, 240, 252, 300, 330, 372, 405, 420, 510]); return { a10, ab: falscheKreise(a10, 90), o: mische(4) }; }),
+    draw: () => B.teilkopf(40),
+    text: (p) => `Zwei Nuten einer Welle liegen um ${l(`α = ${fmt(p.a10 / 10)}°`)} auseinander. Der Teilkopf hat i = 40. a) Wie viele ganze Umdrehungen macht die Teilkurbel? b) Welcher Lochkreis passt für den Rest? c) Um wie viele Lochabstände geht es dort noch weiter?`,
+    asks: (p) => { const q = teilIndirekt(p.a10, 90); return [ganz('a) ganze Umdrehungen', q.voll), kreisFrage('b) Lochkreis', p.a10, 90, p.ab, p.o), ganz('c) Lochabstände', q.loecher)]; },
+    tipps: () => ['n_k = i · α : 360°. Mit i = 40 ist das α : 9°.', 'Ganze Umdrehungen abspalten, den Rest als Bruch kürzen.', 'Den Bruch auf eine vorhandene Lochzahl erweitern.'],
+    loesung: (p) => teilLoesung('n_k = i · α : 360°', `40 · ${fmt(p.a10 / 10)}° : 360° = ${fmt(p.a10 / 10)} : 9`, p.a10, 90),
+  }),
+
+  task({
+    id: 'fr44', karte: 'schnittdaten', stufe: 2, familie: 'begruenden', src: `${TB('340')}, Probleme beim Fräsen`,
+    title: 'Problem beim Fräsen: Was hilft?',
+    gen: () => ({ q: rng(0, FR_PROBLEME.length - 1, 1), o: mische(4) }),
+    draw: () => B.span({ ap: 'a_p', fz: 'f_z', vf: 'v_f', n: 'n' }),
+    text: (p) => `Beim Planfräsen mit Wendeschneidplatten gibt es ein Problem: ${r(FR_PROBLEME[p.q].p)}. Welche Massnahme passt?`,
+    asks: (p) => { const q = FR_PROBLEME[p.q]; return [wahl('Massnahme', p.o, q.a, q.f)]; },
+    tipps: () => ['Zuerst fragen: Ist es ein Problem mit Hitze, mit Schlägen oder mit Schwingungen?', 'Hitze und Abrieb: v_c kleiner. Aufbauschneide: v_c grösser.', 'Bruch und Ausbrüche: zähere Sorte. Vibrationen: weniger Zähne im Eingriff.'],
+    loesung: (p) => [`${FR_PROBLEME[p.q].p}: ${r(FR_PROBLEME[p.q].a)}.`, FR_PROBLEME[p.q].w],
   }),
 ];

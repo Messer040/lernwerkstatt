@@ -5,7 +5,7 @@ import { findeKapitel } from '../src/faecher';
 import type { NumAsk } from '../src/core/types';
 import {
   anschnitt, antrieb, drehzahl, eingriffswinkel, FR_STUFEN, hauptzeitFr, imEingriff, kcAus, kcTabelle, leistungFr, naechsteStufe,
-  PHI_TAB, querschnittFr, schnittkraftFr, vorschubGeschw, vorschubweg, zeitspanFr,
+  PHI_TAB, querschnittFr, schnittkraftFr, teilDirekt, teilIndirekt, vorschubGeschw, vorschubweg, zeitspanFr,
 } from '../src/faecher/fertigung/fraesen/rechnen';
 
 const kap = findeKapitel('fertigung', 'fraesen')!;
@@ -114,5 +114,24 @@ describe('Fräsen: Tabellenbuch und Fachkunde', () => {
   it('FK S. 181: φ_s bei a_e 60, d 80 = 97,2°', () => {
     expect(eingriffswinkel(80, 60)).toBeCloseTo(97.18, 1);
     expect(werte('fr28')[0]).toBeCloseTo(97.18, 1);
+  });
+});
+
+describe('Fräsen: Teilkopf (TB S. 340)', () => {
+  it('direkt: n_L 24, T 8 → 3 Lochabstände', () => { expect(teilDirekt(24, 8)).toBe(3); expect(werte('fr41')[0]).toBe(3); });
+  it('indirekt: T 68, i 40 → 10/17 Umdrehungen', () => {
+    expect(teilIndirekt(40, 68)).toMatchObject({ voll: 0, za: 10, ne: 17, kreis: 17, loecher: 10 });
+  });
+  it('indirekt: α 37,2°, i 40 → 4 2/15 Umdrehungen', () => {
+    expect(teilIndirekt(372, 90)).toMatchObject({ voll: 4, za: 2, ne: 15, kreis: 15, loecher: 2 });
+  });
+  it('fr42 und fr43: Umdrehungen mal Teilzahl geben genau den Sollwert, falsche Lochkreise gehen nie auf', () => {
+    for (const id of ['fr42', 'fr43']) for (let i = 0; i < 60; i++) {
+      const p = kap.aufgaben.find((t) => t.id === id)!.gen() as { T?: number; a10?: number; ab: number[] };
+      const [z, n] = p.T ? [40, p.T] : [p.a10!, 90], q = teilIndirekt(z, n);
+      expect((q.voll + q.loecher / q.kreis!) * n).toBeCloseTo(z, 9);
+      expect(new Set(p.ab).size).toBe(3);
+      for (const k of p.ab) expect(q.passt(k)).toBe(false);
+    }
   });
 });

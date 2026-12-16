@@ -308,6 +308,29 @@ export function vickers(o: { unten?: string[]; F?: string } = {}) {
   return gross(s, 18);
 }
 
+// ---------------------------------------------------------------- Martens
+/** Martenshärte: Pyramide dringt um h ein, rechts die Kurve Kraft über Eindringtiefe. */
+export function martens(o: { F: string; h: string }) {
+  const s = blatt(300, 'Martenshärte');
+  const cx = 150, y = 150;
+  s.append(el('path', { d: `M20,${y} H${cx - 62} L${cx},${y + 25} L${cx + 62},${y} H280 V230 H20 Z`, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
+  s.append(el('path', { d: `M${cx - 62},${y} L${cx},${y + 25} L${cx + 62},${y} V${y - 40} H${cx - 62} Z`, fill: '#e7eaee', stroke: C.INK, 'stroke-width': LB.breit }));
+  kraft(s, cx, 24, cx, y - 42, o.F, cx + 14, 56);
+  line(s, cx, y + 25, 262, y + 25, { stroke: C.GRAU });
+  line(s, 250, y - 30, 250, y, { stroke: C.L, 'stroke-width': 1.6, 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
+  line(s, 250, y + 55, 250, y + 25, { stroke: C.L, 'stroke-width': 1.6, 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
+  txt(s, 20, 262, o.h, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+  txt(s, 262, y - 14, 'h', { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+  // Prüfverlauf
+  line(s, 370, 230, 600, 230, { stroke: C.INK, 'stroke-width': 1.6 });
+  line(s, 370, 230, 370, 50, { stroke: C.INK, 'stroke-width': 1.6 });
+  s.append(el('path', { d: 'M370,230 Q500,215 560,80', fill: 'none', stroke: C.F, 'stroke-width': 3 }));
+  s.append(el('path', { d: 'M560,80 Q535,190 500,230', fill: 'none', stroke: C.F, 'stroke-width': 2, 'stroke-dasharray': '7 5' }));
+  txt(s, 384, 64, 'Kraft F', { 'font-size': FS, fill: C.F });
+  txt(s, 600, 258, 'Eindringtiefe h', { 'font-size': FS, fill: C.L, 'text-anchor': 'end' });
+  return gross(s, 18);
+}
+
 // ---------------------------------------------------------------- Rockwell
 /** Ablauf HRC in 3 Schritten (Vorkraft, Prüfkraft, zurück auf Vorkraft) mit bleibender Eindringtiefe h. */
 export function rockwell(o: { h?: string } = {}) {

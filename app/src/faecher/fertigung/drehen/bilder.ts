@@ -87,6 +87,29 @@ export function laengs(o: LaengsOpt = {}): S {
   return gross(s, 17);
 }
 
+/** Welle mit zwei Ansätzen: Rohkontur gestrichelt, Schruppwege L_1 und L_2 (rechts mit Anlauf). */
+export function ansaetze(o: { d: string; d1: string; d2: string; L1: string; L2: string }): S {
+  const s = blatt(400, 'Welle mit zwei Ansätzen schruppen');
+  const y = 150, R = 92, r1 = 66, r2 = 40, x0 = 120, xa = 230, xb = 370, xe = 500;
+  futter(s, x0 - 26, y, R);
+  rect(s, x0, y - R, xa - x0, 2 * R);
+  rect(s, xa, y - r1, xb - xa, 2 * r1);
+  rect(s, xb, y - r2, xe - xb, 2 * r2);
+  for (const sg of [-1, 1]) {
+    line(s, xa, y + sg * R, xe, y + sg * R, { stroke: C.GRAU, 'stroke-dasharray': '7 5', 'stroke-width': 1.4 });
+    line(s, xe, y + sg * R, xe, y + sg * r2, { stroke: C.GRAU, 'stroke-dasharray': '7 5', 'stroke-width': 1.4 });
+  }
+  mittellinie(s, x0 - 50, y, xe + 40, y);
+  massV(s, y - R, y + R, x0 + 62, o.d, x0 + 70);
+  massV(s, y - r1, y + r1, xa + 72, o.d1, xa + 80);
+  massV(s, y - r2, y + r2, xb + 66, o.d2, xb + 74);
+  poly(s, [[xe + 24, y - R + 8], [xe + 50, y - R - 14], [xe + 50, y - R - 50], [xe + 80, y - R - 50], [xe + 80, y - R - 16], [xe + 38, y - R]], WZ);
+  geschw(s, xe + 10, y - R - 20, xe - 70, y - R - 20, 'f', xe - 50, y - R - 30);
+  massH(s, xb, xe + 24, y + R + 46, o.L2, y + r2 + 4, y - R + 12);
+  massH(s, xa, xe + 24, y + R + 100, o.L1, y + r1 + 4, y - R + 12);
+  return gross(s, 17);
+}
+
 export interface PlanOpt { d?: string; d1?: string; dm?: string; f?: string; vc?: string; hohl?: boolean; titel?: string }
 
 /** Quer-Plandrehen: Scheibe (auch mit Bohrung), Drehmeissel an der Stirnseite, Vorschub zur Mitte. */

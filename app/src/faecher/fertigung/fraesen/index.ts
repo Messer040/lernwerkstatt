@@ -21,6 +21,7 @@ export const fraesen: Kapitel = {
     { name: 'Schnittleistung und Antriebsleistung', f: `${fo('P_c = z_e · F_c · v_c')} &nbsp; ${fo('P_1 = [P_c|η]')}`, g: 'v_c in m/s (m/min : 60), dann P in W' },
     { name: 'Zeitspanungsvolumen', f: fo('Q = a_p · a_e · v_f'), g: 'Q in cm³/min (mm³/min : 1000)' },
     { name: 'Hauptnutzungszeit', f: `${fo('t_h = [L · i|v_f] = [L · i|n · f]')}`, g: 'L = Vorschubweg in mm, i = Anzahl Schnitte' },
+    { name: 'Teilkopf: direkt und indirekt', f: `${fo('n_l = [n_L|T]')} &nbsp; ${fo('n_k = [i|T]')} &nbsp; ${fo('n_k = [i · α|360°]')}`, g: 'n_l = Lochabstände, n_L = Löcher der Teilscheibe, T = Teilzahl, n_k = Umdrehungen der Teilkurbel, i = Übersetzung des Teilkopfs (im Tabellenbuch 40)' },
     { name: 'Vorschubweg Stirnfräsen mittig', f: `${fo('L = l + 0,5 · d + l_a + l_u − l_s')} &nbsp; ${fo('l_s = 0,5 · √[d² − a_e²]')}`, g: 'l = Werkstücklänge, l_a = Anlauf, l_u = Überlauf, l_s = Anschnitt' },
     { name: 'Vorschubweg aussermittig und Umfangsfräsen', f: `${fo('a_e > 0,5 · d: L = l + 0,5 · d + l_a + l_u')}<br>${fo('a_e < 0,5 · d und Umfang: L = l + l_a + l_u + l_s')} &nbsp; ${fo('l_s = √[a_e · d − a_e²]')}`, g: 'Rechenbuch S. 218, Tabellenbuch S. 342' },
   ],
@@ -30,6 +31,7 @@ export const fraesen: Kapitel = {
     { id: 'schnittdaten', title: 'Schnittdaten, Drehzahl, Vorschub', ziel: 'Du liest v_c und f_z aus der Tabelle und berechnest n, f, v_f und das Zeitspanungsvolumen Q.' },
     { id: 'kraft', title: 'Schnittkraft und Leistung', ziel: 'Du rechnest A, k_c, F_c, den Eingriffswinkel φ, z_e, P_c und P_1.', hilfreich: ['schnittdaten'] },
     { id: 'zeit', title: 'Vorschubweg und Hauptnutzungszeit', ziel: 'Du wählst die Formel für L nach Fräsverfahren und Lage und rechnest t_h, auch für mehrere Schnitte und Stückzahlen.', hilfreich: ['schnittdaten'] },
+    { id: 'teilkopf', title: 'Teilen mit dem Teilkopf', ziel: 'Du rechnest den Teilschritt beim direkten und indirekten Teilen und wählst den Lochkreis.' },
   ],
   erkl: {
     lesen: [

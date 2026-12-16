@@ -10,7 +10,7 @@ import { kerb, grad as gradC } from '../bezeichnung/daten';
 import * as B from './bilder';
 import {
   E_MODUL, GRAD, HV_KRAFT, UMWERTUNG, ZUGPROBEN, bruchdehnung, brinellGueltig, dLelast, dLp02, dLvonF, einschnuerung, fAusGrad, fUmlauf, fehlerTiefe, hAusHrc, hKugel,
-  hbw, hrbw, hrc, hv, hvZahl, liesHbw, liesHv, mittel, riemenSpannen, rmAusHb, s0, seilkraft90, sMin, spannung, vs, wBiege, woehlerN, type Kurve, type Woehler,
+  hbw, hm, hrbw, hrc, hv, hvZahl, liesHbw, liesHv, mittel, riemenSpannen, rmAusHb, s0, seilkraft90, sMin, spannung, vs, wBiege, woehlerN, type Kurve, type Woehler,
 } from './rechnen';
 
 const FK = 'nach FK';
@@ -38,6 +38,9 @@ function zugversuch() {
   const Lu = Math.round(pr.L0 * (1 + rng(w.a[0], w.a[1], 1) / 100) * 10) / 10;
   return { w: w.name, d0: pr.d0, L0: pr.L0, Fe, Fm, Lu };
 }
+
+/** Eindringtiefe in µm (auf 0,01 gerundet) zu Kraft und gewünschter Martenshärte. */
+const hMartens = (p: { F: number; HM: number }) => Math.round(Math.sqrt(p.F / (26.43 * p.HM)) * 1e5) / 100;
 
 export const AUFGABEN: Task[] = [
   // ============================================================ Zugversuch
@@ -480,6 +483,21 @@ export const AUFGABEN: Task[] = [
       `c) R = E · e = ${p.E} N/mm² · ${fmt(q.e, 5)} = <b>${fmt(q.R, 3)} N/mm²</b>`,
       `d) S = ${p.b} · ${p.s} = ${p.b * p.s} mm²; F = ${fmt(q.R, 3)} · ${p.b * p.s} = <b>${fmt(q.F, 0)} N</b>`,
     ]; },
+  }),
+  task({
+    id: 'wp58', karte: 'angabe', stufe: 2, familie: 'rechnen', src: `${TB} S. 209`,
+    title: 'Martenshärte aus Kraft und Eindringtiefe',
+    gen: () => ({ F: pick([0.5, 1, 2, 5, 10]), HM: pick([1200, 1800, 2400, 3500, 5000]) }),
+    draw: (p) => B.martens({ F: `F = ${fmt(p.F)} N`, h: `h = ${fmt(hMartens(p), 2)} µm` }),
+    text: (p) => `Eine dünne Schicht wird nach Martens geprüft. Bei der Prüfkraft ${f(`F = ${fmt(p.F)} N`)} dringt die Pyramide ${l(`h = ${fmt(hMartens(p), 2)} µm`)} tief ein. Berechne a) h in mm und b) die Martenshärte HM.`,
+    asks: (p) => { const h = hMartens(p) / 1000; return [{ k: 'a) h', unit: 'mm', v: h, d: 5 }, { k: 'b) HM', unit: 'N/mm²', v: hm(p.F, h), d: 0 }]; },
+    fehler: (p) => { const h = hMartens(p) / 1000; return [
+      { ask: 0, v: h * 10, msg: '1 mm = 1000 µm. Teile durch 1000, nicht durch 100.' },
+      { ask: 1, v: p.F / (26.43 * h), msg: 'Die Eindringtiefe steht im Quadrat: h².' },
+      { ask: 1, v: p.F / (h * h), msg: 'Der Faktor 26,43 fehlt. 26,43 · h² ist die Oberfläche des Eindrucks.' },
+    ]; },
+    tipps: () => ['µm in mm: durch 1000.', 'HM = F : (26,43 · h²), h in mm.', 'Zuerst h² rechnen. Das ist eine sehr kleine Zahl.'],
+    loesung: (p) => { const h = hMartens(p) / 1000; return [`${FOZ} ${eq('HM = F : (26,43 · h²)')}`, `a) h = ${fmt(hMartens(p), 2)} µm : 1000 = <b>${fmt(h, 5)} mm</b>`, `b) HM = ${fmt(p.F)} N : (26,43 · (${fmt(h, 5)} mm)²) = <b>${fmt(hm(p.F, h), 0)} N/mm²</b>`, 'Gemessen wird unter Last, während die Kraft wächst. Darum geht es auch bei sehr dünnen Schichten.']; },
   }),
   task({
     id: 'wp28', karte: 'hooke', stufe: 2, familie: 'kette', src: `${RB} S. 118–119, Aufgaben 3 und 5`,
