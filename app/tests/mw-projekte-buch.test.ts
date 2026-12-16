@@ -5,7 +5,7 @@ import { druckMit, hang, hebel, kraftBei, rate, saeule, TELLER_A } from '../src/
 import { spindelkraft, SPLINT } from '../src/faecher/maschinen/schrauben/probetest';
 import { SPANNSTIFT_F, spannMoment } from '../src/faecher/maschinen/welle-nabe/probetest';
 import { BOHRUNG, WELLE, bereich } from '../src/faecher/maschinen/pressverband/daten';
-import { BUCHSEN, LAGER, NUT_M, RING_BOHRUNG, RING_WELLE, spiele } from '../src/faecher/maschinen/lagerarten/probetest';
+import { BUCHSEN, LAGER, NUT_M, RING_BOHRUNG, RING_WELLE, schiebesitz, spiele } from '../src/faecher/maschinen/lagerarten/probetest';
 import { lagerkraft } from '../src/faecher/maschinen/riemen-ketten/probetest';
 import { kopfkreis, umfang } from '../src/faecher/maschinen/zahnrad/probetest';
 
@@ -77,6 +77,13 @@ describe('Tabellen in sich stimmig', () => {
     expect([b30.E6, b30.g7]).toEqual([[53, 40], [-7, -28]]);
     expect(spiele(b30.E6, b30.g7).max).toBeCloseTo(0.081, 6);
     expect(spiele(b30.E6, b30.g7).min).toBeCloseTo(0.047, 6);
+  });
+  it('la77: H7/f7, obere Bereichsgrenze zählt noch dazu (TB S. 105–107)', () => {
+    expect([18, 20, 30, 35, 50].map((d) => { const q = schiebesitz(d); return [...q.H7, ...q.f7]; })).toEqual([
+      [0, 18, -34, -16], [0, 21, -41, -20], [0, 21, -41, -20], [0, 25, -50, -25], [0, 25, -50, -25],
+    ]);
+    expect(schiebesitz(30).max).toBeCloseTo(0.062, 6);
+    expect(schiebesitz(30).min).toBeCloseTo(0.02, 6);
   });
   it('pv46: Nennmasse auf der Grenze gehören zum unteren Bereich, ⌀10 H7/n6 stimmt', () => {
     expect([10, 18, 30, 50].map(bereich)).toEqual(['6-10', '10-18', '18-30', '30-50']);

@@ -2,11 +2,12 @@
 // Machine World Kap. 5 und 9. Eigene Baugruppen, eigene Werte, eigene Bilder.
 // Wälzlager: TB S. 275. Sicherungsringe: TB S. 279 (DIN 471, DIN 472). Buchsen: TB S. 271. Abmasse: ISO 286.
 import { task, type Task } from '../../../core/types';
-import { C, blatt, el, kraft, line, mittellinie, txt } from '../../../core/draw/svg';
+import { C, blatt, drehsinn, el, kraft, line, mittellinie, txt } from '../../../core/draw/svg';
 import { eq, f, l } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { ord, sauber, W } from '../hilfe';
 import { tabelle } from '../welle-nabe/probetest';
+import { BOHRUNG, bereich, type Bereich } from '../pressverband/daten';
 
 const SRC = 'Probetest «Angewandte Fachkenntnisse» (Stil der Projekte in Machine World)';
 type S = SVGSVGElement;
@@ -94,6 +95,36 @@ export function lagerstelle(zeilen: typeof LAGER): S {
   const halb = rs.filter((x) => RING_WELLE[x] || RING_BOHRUNG[x]).slice(0, 6);
   tabelle(s, [400, 510, 610], 290, ['Nenn-⌀', 's'], halb.map((x) => [String(x), fmt(RING_WELLE[x] ?? RING_BOHRUNG[x], 2)]), 34);
   txt(s, 30, 278, 'Wälzlager, mm', { 'font-size': FS, fill: C.GRAU }); txt(s, 400, 278, 'Ringe, mm', { 'font-size': FS, fill: C.GRAU });
+  return s;
+}
+
+/** Grundabmass es von f7 in µm, Nennmassbereiche «über … bis» (TB S. 106). Grundtoleranz IT7 wie H7. */
+const F7: Record<Bereich, number> = { '6-10': -13, '10-18': -16, '18-30': -20, '30-50': -25 };
+/** Bohrung H7 und Welle f7 für das Nennmass d in µm: [unteres, oberes] Abmass. */
+export const schiebesitz = (d: number) => {
+  const H7 = BOHRUNG[bereich(d)].H7, es = F7[bereich(d)];
+  return { H7, f7: [es - H7[1], es] as const, max: (H7[1] - (es - H7[1])) / 1000, min: -es / 1000 };
+};
+
+/** Schaufelverstellung: stehende Gabel drückt über ein Axiallager auf die drehende Stellscheibe. */
+export function verstellung(d: number): S {
+  const s = blatt(430, 'Schaufelverstellung eines Lüfters mit Axial-Rillenkugellager auf der Welle'), y = 160, q = schiebesitz(d);
+  teil(s, 30, y - 30, 560, 60); mittellinie(s, 14, y, 610, y);
+  for (const v of [-1, 1]) {
+    const r = (x: number, w: number, i: number, a: number, fill: string) => teil(s, x, v < 0 ? y - a : y + i, w, a - i, fill);
+    r(190, 34, 46, 112, C.GESTELL); // Gabel steht
+    r(224, 12, 44, 92, '#e3e8ee'); r(264, 12, 34, 92, '#e3e8ee');
+    s.append(el('circle', { cx: 250, cy: y + v * 67, r: 15, fill: '#cfd6de', stroke: C.INK, 'stroke-width': 2 }));
+    r(276, 40, 34, 112, '#bcd3ee'); r(316, 50, 34, 56, '#bcd3ee'); // Stellscheibe mit Nabe
+    line(s, 316, y + v * 96, 452, y + v * 96, { 'stroke-width': 6 }); r(452, 30, 30, 118, '#e0b26a');
+  }
+  kraft(s, 112, y - 80, 186, y - 80, 'F', 120, y - 92, { 'font-size': FS });
+  drehsinn(s, 560, y, 48, true, 0, 110);
+  txt(s, 207, 34, 'Gabel steht', { 'font-size': FS, 'text-anchor': 'end' }); txt(s, 290, 34, 'Stellscheibe dreht', { 'font-size': FS });
+  txt(s, 467, 34, 'Schaufeln', { 'font-size': FS }); txt(s, 44, y - 7, 'Welle dreht', { 'font-size': FS });
+  line(s, 250, y + 82, 214, y + 142); txt(s, 208, y + 148, 'Axiallager', { 'font-size': FS, 'text-anchor': 'end' });
+  const u = (a: number) => (a === 0 ? '0' : `${a > 0 ? '+' : '−'}${(Math.abs(a) / 1000).toFixed(3).replace('.', ',')}`);
+  tabelle(s, [70, 320, 450, 580], 336, [`Scheibe ⌀${d} H7`, u(q.H7[1]), u(q.H7[0])], [[`Welle ⌀${d} f7`, u(q.f7[1]), u(q.f7[0])]], 40);
   return s;
 }
 
@@ -208,6 +239,52 @@ export const PROBETEST: Task[] = sauber([
         `Ring A (Bohrung): Sicherungsring DIN 472-${p.z.D}×${fmt(A, 2)}. Nutbreite m = ${fmt(NUT_M[String(A)], 2)} mm (H13).`,
         `Ring B (Welle): Sicherungsring DIN 471-${p.z.d}×${fmt(B, 2)}. Nutbreite m = ${fmt(NUT_M[String(B)], 2)} mm (H13).`,
         'Beide Ringe und die zwei Schultern halten das Lager in beide Richtungen: Das ist ein Festlager.',
+      ];
+    },
+  }),
+  task({
+    id: 'la77', karte: 'probetest', stufe: 2, familie: 'begruenden', src: 'Aufgabenart wie Machine World Aufgaben 5.1.7 und 5.1.8; Abmasse: TB S. 105–107',
+    title: 'Schaufelverstellung: Welche Passung auf der Welle?',
+    gen: () => ({ d: pick([12, 18, 20, 25, 30, 35, 40, 50]), o: ord(4, 3, 4) }),
+    draw: (p) => verstellung(p.d),
+    text: () => 'Ein Lüfter hat verstellbare Schaufeln. Die Gabel steht still und schiebt die drehende Stellscheibe im Betrieb auf der Welle hin und her. Dazwischen sitzt ein Axial-Rillenkugellager. a) Welche Aufgabe hat das Lager? b) Welche Passungsart brauchen die Lagerscheibe und die Stellscheibe auf der Welle? c) Warum? d) Wie gross ist das Höchstspiel, e) wie gross das Mindestspiel der Stellscheibe?',
+    asks: (p) => {
+      const q = schiebesitz(p.d);
+      return [
+        W('a) Aufgabe', p.o[0], 'Es überträgt die Axialkraft von einem stehenden auf ein drehendes Teil.', [
+          ['Es überträgt das Drehmoment von der Welle auf die stehende Gabel.', 'Die Gabel soll stehen bleiben. Das Lager trennt die Drehung.'],
+          ['Es überträgt die Radialkraft von der Welle auf das Gehäuse.', 'Die Scheiben stehen quer zur Achse. Sie stützen nur längs zur Achse.'],
+          ['Es überträgt die Axialkraft von der Welle auf ein festes Gehäuse.', 'Hier gibt es kein festes Gehäuse. Die Kraft kommt von der Gabel und verschiebt die Stellscheibe.'],
+        ]),
+        W('b) Passungsart', p.o[1], 'Spielpassung', [
+          ['Übergangspassung', 'Je nach Teil gäbe es Übermass. Dann klemmt die Scheibe auf der Welle.'],
+          ['Übermasspassung', 'Damit sässe die Scheibe fest auf der Welle und liesse sich nicht verschieben.'],
+        ]),
+        W('c) Grund', p.o[2], 'Die Teile müssen beim Verstellen auf der Welle gleiten.', [
+          ['Die Teile müssen sich beim Drehen gegenseitig zentrieren.', 'Zum Zentrieren wäre wenig oder kein Spiel besser. Hier zählt das Verschieben.'],
+          ['Die Teile müssen das ganze Drehmoment durch Reibung übertragen.', 'Das wäre der Grund für eine Übermasspassung.'],
+          ['Die Teile müssen sich bei Wärme gleich stark ausdehnen.', 'Das hängt vom Werkstoff ab, nicht von der Passungsart.'],
+        ]),
+        { k: 'd) P_SH', unit: 'mm', v: q.max, d: 3 }, { k: 'e) P_SM', unit: 'mm', v: q.min, d: 3 },
+      ];
+    },
+    fehler: (p) => {
+      const q = schiebesitz(p.d);
+      return [
+        { ask: 3, v: (q.H7[1] - q.f7[1]) / 1000, msg: 'Höchstspiel: grösste Bohrung und kleinste Welle, also ES − ei.' },
+        { ask: 4, v: -q.f7[0] / 1000, msg: 'Mindestspiel: kleinste Bohrung und grösste Welle, also EI − es.' },
+      ];
+    },
+    tipps: () => ['Schau, welche Teile drehen, welche stehen und welche sich verschieben.', 'Was im Betrieb auf der Welle gleitet, braucht immer Spiel.', 'P_SH = ES − ei, P_SM = EI − es. Gross: Bohrung, klein: Welle.'],
+    loesung: (p) => {
+      const q = schiebesitz(p.d), g = (a: number) => (Math.abs(a) / 1000).toFixed(3).replace('.', ',');
+      return [
+        'a) Die Gabel steht, die Stellscheibe dreht. Das Axiallager trennt die zwei und gibt die Kraft F längs der Welle weiter.',
+        'b) Spielpassung: Die Bohrung ist immer grösser als die Welle.',
+        'c) Die Scheibe verschiebt sich im Betrieb. Mit Übermass würde sie auf der Welle klemmen.',
+        `d) ${eq(`P_SH = ES − ei = ${g(q.H7[1])} mm + ${g(q.f7[0])} mm = ${fmt(q.max, 3)} mm`)}`,
+        `e) ${eq(`P_SM = EI − es = 0 + ${g(q.f7[1])} mm = ${fmt(q.min, 3)} mm`)}`,
+        'Das Axiallager führt die Scheibe nicht seitlich. Diese Führung übernimmt die lange Nabe auf der Welle.',
       ];
     },
   }),
