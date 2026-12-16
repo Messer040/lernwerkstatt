@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { mitPrinzip } from './schritte';
 
 // Formelzeichen wie Tabellenbuch Metall S. 36 (Einfache Maschinen): F_1, s_1 aufgewendet, F_2 bzw. F_G abgegeben,
 // α Neigungswinkel der schiefen Ebene, β Neigungswinkel am Keil, P Gewindesteigung, l Hebellänge.
@@ -26,5 +27,5 @@ export const einfacheMaschinen: Kapitel = {
     { id: 'schraube', title: 'Schraube und Spindel', ziel: 'Du rechnest F_1 · 2 · π · l = F_2 · P, setzt Hebellänge, Durchmesser und Hände richtig ein und rechnest mit dem Wirkungsgrad.', hilfreich: ['ebene'] },
   ],
   erkl: ERKL['maschinen'],
-  aufgaben: AUFGABEN,
+  aufgaben: mitPrinzip(AUFGABEN),
 };

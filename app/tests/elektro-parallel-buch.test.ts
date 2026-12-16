@@ -48,7 +48,7 @@ describe('Elektro-Rechenbuch 3.7.3', () => {
   });
   it('Nr. 9: I1 = 2,33 A, nach dem Austausch 8 A', () => {
     const r1 = 100 / (3.5 - 100 / 150 - 100 / 200);
-    const [i1, , neu] = werte('p44', { u: 100, r1, r2: 150, r3: 200, neu: 20, o: [0, 1, 2] }) as number[];
+    const [i1, , neu] = werte('p44', { u: 100, r1, r2: 150, r3: 200, neu: 20, o: [[0, 1, 2]] }) as number[];
     expect(i1).toBeCloseTo(2.333, 3);
     expect(neu).toBeCloseTo(8, 8);
   });
