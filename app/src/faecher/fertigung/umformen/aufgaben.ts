@@ -14,7 +14,7 @@ import {
   arbeitDauer, ausnutzung, beta, dickeSpalte, hoeheAus, kr, minBiegeStahl, niederhalterD, niederhalterkraft, plattenMass,
   radiusWerkzeug, reihenAbstand, rueckWinkel, scherfest, scherflaeche, schneidarbeit, schneidkraft, schneidspalt, schneidzeit,
   stempelMass, streifenbreite, tiefziehkraft, vorschub, winkelWerkzeug, ziehringD, ziehringRadius, ziehspalt, zuege,
-  kraefteMitte, zuschnitt, zuschnittKugelRand, zuschnittRand, zuschnittStufe, K_SPALT,
+  fZul, halbbogen, kraefteMitte, zuschnitt, zuschnittKegel, zuschnittKugelRand, zuschnittRand, zuschnittStufe, K_SPALT,
 } from './rechnen';
 
 const RB = (s: string) => `Rechenbuch Metall S. ${s}`;
@@ -89,6 +89,12 @@ const STRAHL_WARUM: Record<B.StrahlArt, string> = {
   plasma: 'Plasma-Schmelzschneiden: Ein Lichtbogen erhitzt das Gas zu Plasma. Der Strahl schmilzt den Werkstoff.',
   laser: 'Laserstrahlschneiden: Eine Linse bündelt den Lichtstrahl auf einen kleinen Fleck. Schneidgas bläst die Schmelze aus.',
   wasser: 'Wasserstrahl-Schneiden: Wasser mit etwa 4000 bar, meist mit Quarzsand. Kein Wärmeeintrag.',
+};
+
+/** Schneidkanten zu um54 als [Länge, Abstand]: Gerade, Halbkreisbogen, linke, obere und untere, rechte Quadratkante (Steg 1 mm). */
+const kanten = (p: { b: number; r: number; e: number }): [number, number][] => {
+  const q = halbbogen(p.r);
+  return [[2 * p.r, p.e], [q.l, p.e + q.y], [p.b, p.b + 1], [2 * p.b, 1.5 * p.b + 1], [p.b, 2 * p.b + 1]];
 };
 
 export const AUFGABEN: Task[] = [
@@ -1119,5 +1125,74 @@ export const AUFGABEN: Task[] = [
     ]),
     tipps: () => ['Die Schneidkraft ist proportional zum Umfang (gleiches Blech).', 'U_1 = 4 · b, U_2 = π · d.', 'x = (U_1 · a_1 + U_2 · a_2) : (U_1 + U_2)'],
     loesung: (p) => { const U1 = 4 * p.b, U2 = Math.PI * p.d, a1 = p.b / 2; return [eq('x = (U_1 · a_1 + U_2 · a_2) : (U_1 + U_2)'), `a) ${eq(`U_1 = 4 · ${p.b} mm = ${U1} mm`)}`, `b) ${eq(`U_2 = π · ${p.d} mm = ${mm(U2, 1)}`)}`, `c) ${eq(`x = (${U1} · ${fmt(a1)} + ${fmt(U2, 1)} · ${fmt(p.a2)}) : (${U1} + ${fmt(U2, 1)}) mm = ${mm(kraefteMitte([[U1, a1], [U2, p.a2]]), 1)}`)}`, 'Sitzt der Zapfen dort, kippt das Werkzeug beim Schneiden nicht.']; },
+  }),
+
+  task({
+    id: 'um52', karte: 'tiefziehen', stufe: 3, familie: 'kette', knobel: true, src: `${RB('249')}, Nr. 9; ${TB('390')}`,
+    title: 'Zuschnitt für einen Kegeleinsatz',
+    gen: erst({ d1: 40, d3: 60, d4: 80, h2: 20, H: 70 }, () => { const d1 = rng(30, 70, 10), d3 = d1 + pick([20, 30, 40]), h2 = rng(10, 30, 5); return { d1, d3, d4: d3 + pick([10, 20, 30]), h2, H: h2 + rng(30, 70, 10) }; }),
+    draw: (p) => B.kegeleinsatz({ d1: `d_1 = ${p.d1}`, d3: `d_3 = ${p.d3}`, d4: `d_4 = ${p.d4}`, h2: `h_2 = ${p.h2}`, H: `h = ${p.H}` }),
+    text: (p) => `Ein Kegeleinsatz wird tiefgezogen: Boden ${l(`d_1 = ${p.d1} mm`)}, dann ein Kegel bis ${l(`d_3 = ${p.d3} mm`)}, darüber ein Zylinder mit ${l(`h_2 = ${p.h2} mm`)} und ein Rand bis ${l(`d_4 = ${p.d4} mm`)}. Ganze Höhe ${l(`h = ${p.H} mm`)}. Berechne a) die schräge Länge ℓ des Kegels, b) seinen mittleren Durchmesser d_2 und c) den Zuschnittdurchmesser D.`,
+    asks: (p) => { const q = zuschnittKegel(p.d1, p.d3, p.H - p.h2, p.h2, p.d4); return [num('a) ℓ', 'mm', q.l, 1), num('b) d_2', 'mm', q.dm, 0), num('c) D', 'mm', q.D, 1)]; },
+    fehler: (p) => { const hk = p.H - p.h2, q = zuschnittKegel(p.d1, p.d3, hk, p.h2, p.d4); return fehlerOhneGleiche(asksVon('um52', p), [
+      { ask: 0, v: Math.hypot(hk, p.d3 - p.d1), msg: 'Auf einer Seite wird der Kegel nur um (d_3 − d_1) : 2 breiter.' },
+      { ask: 0, v: Math.hypot(p.H, (p.d3 - p.d1) / 2), msg: 'Der Kegel ist nur h − h_2 hoch. Der obere Teil ist ein Zylinder.' },
+      { ask: 2, v: Math.sqrt(p.d1 ** 2 + 4 * q.dm * q.l + (p.d4 ** 2 - p.d3 ** 2)), msg: 'Der zylindrische Teil fehlt: + 4 · d_3 · h_2.' },
+      { ask: 2, v: Math.sqrt(p.d1 ** 2 + 4 * q.dm * q.l + 4 * p.d3 * p.h2), msg: 'Der Rand fehlt: + d_4² − d_3².' },
+    ]); },
+    tipps: () => ['Kegel: Höhe h − h_2, waagrecht (d_3 − d_1) : 2. Mit Pythagoras kommt ℓ.', 'Zerlege das Teil: Boden, Kegel, Zylinder, Rand. Fläche des Zuschnitts = Summe aller Flächen.', 'D = √(d_1² + 4 · d_2 · ℓ + 4 · d_3 · h_2 + d_4² − d_3²) mit d_2 = (d_1 + d_3) : 2'],
+    loesung: (p) => { const hk = p.H - p.h2, q = zuschnittKegel(p.d1, p.d3, hk, p.h2, p.d4); return [eq('D = √(d_1² + 4 · d_2 · ℓ + 4 · d_3 · h_2 + d_4² − d_3²)'),
+      `a) ${eq(`ℓ = √(${hk}² + ${fmt((p.d3 - p.d1) / 2)}²) mm = ${mm(q.l, 1)}`)}`, `b) ${eq(`d_2 = (${p.d1} + ${p.d3}) mm : 2 = ${mm(q.dm, 0)}`)}`,
+      `c) ${eq(`D = √(${p.d1}² + 4 · ${fmt(q.dm)} · ${fmt(q.l, 1)} + 4 · ${p.d3} · ${p.h2} + ${p.d4}² − ${p.d3}²) mm = ${mm(q.D, 1)}`)}`, 'Jeder Teil unter der Wurzel ist eine Fläche mal 4 : π. Darum fällt π weg.']; },
+  }),
+
+  task({
+    id: 'um53', karte: 'schneidkraft', stufe: 3, familie: 'rechnen', src: TB('379'),
+    title: 'Presse mit einstellbarem Hub: zulässige Kraft',
+    gen: () => {
+      for (;;) {
+        const Fn = pick([250, 400, 630]), H = pick([40, 50, 60, 80]), He = pick([0.5, 0.6, 0.75, 0.9]) * H, s = pick([4, 5, 6, 8, 10]);
+        const q = fZul(Fn, H, He, s) / Fn, F = Math.round((Fn * pick([0.45, 0.6, 0.75, 0.9])) / 5) * 5;
+        const W = schneidarbeit(F * 1000, s), WD = arbeitDauer(Fn, H);
+        if (Number.isInteger(He) && q > 0.6 && q < 0.93 && Math.abs(F / Fn / q - 1) > 0.06 && Math.abs(W / WD - 1) > 0.06) return { Fn, H, He, s, F, o: mische(4) };
+      }
+    },
+    draw: () => B.presse({ H: 'H_e', h: 'h' }),
+    text: (p) => `Exzenterpresse mit einstellbarem Hub: ${fk(`F_n = ${p.Fn} kN`)}, grösster Hub ${l(`H = ${p.H} mm`)}, eingestellt ${l(`H_e = ${p.He} mm`)}. Geschnitten wird Blech mit ${l(`h = s = ${p.s} mm`)}, nötig sind ${fk(`F = ${p.F} kN`)}. Berechne a) die zulässige Presskraft F_zul, b) die Schneidarbeit W, c) das Arbeitsvermögen W_D im Dauerhub. d) Geht es im Dauerhub?`,
+    asks: (p) => {
+      const Z = fZul(p.Fn, p.H, p.He, p.s), W = schneidarbeit(p.F * 1000, p.s), WD = arbeitDauer(p.Fn, p.H), i = (p.F > Z ? 1 : 0) + (W > WD ? 2 : 0);
+      const O = ['Ja, Kraft und Arbeit reichen', 'Nein, nur die Kraft ist zu gross', 'Nein, nur die Arbeit ist zu gross', 'Nein, Kraft und Arbeit sind zu gross'];
+      return [num('a) F_zul', 'kN', Z, 0), num('b) W', 'N·m', W, 0), num('c) W_D', 'N·m', WD, 0), wahl('d) Dauerhub?', p.o, O[i], O.filter((_, k) => k !== i).map((t) => [t, 'Vergleiche F mit F_zul und W mit W_D. Beide Bedingungen gelten einzeln.'] as [string, string]))];
+    },
+    fehler: (p) => fehlerOhneGleiche(asksVon('um53', p), [
+      { ask: 0, v: fZul(p.Fn, p.H, p.H, p.s), msg: 'Unter der Wurzel steht der eingestellte Hub H_e, oben der grösste Hub H.' },
+      { ask: 0, v: (p.Fn * p.H) / (4 * Math.sqrt(p.He * p.s)), msg: 'Unter der Wurzel noch h² abziehen: H_e · h − h².' },
+      { ask: 2, v: arbeitDauer(p.Fn, p.He), msg: 'W_D rechnest du mit dem grössten Hub H, nicht mit H_e.' },
+    ]),
+    tipps: () => ['Bei einstellbarem Hub darf die Presse oft weniger als F_n drücken.', 'F_zul = F_n · H : (4 · √(H_e · h − h²))', 'W = 2/3 · F · s, W_D = F_n · H : 15. Bedingungen: F ≤ F_zul und W ≤ W_D.'],
+    loesung: (p) => {
+      const Z = fZul(p.Fn, p.H, p.He, p.s), W = schneidarbeit(p.F * 1000, p.s), WD = arbeitDauer(p.Fn, p.H);
+      return [eq('F_zul = F_n · H : (4 · √(H_e · h − h²))'), `a) ${eq(`F_zul = ${p.Fn} kN · ${p.H} mm : (4 · √(${p.He} · ${p.s} − ${p.s}²) mm) = ${fmt(Z, 0)} kN`)}`, `b) ${eq(`W = 2/3 · ${p.F} kN · ${p.s} mm = ${fmt(W, 0)} N · m`)}`, `c) ${eq(`W_D = ${p.Fn} kN · ${p.H} mm : 15 = ${fmt(WD, 0)} N · m`)}`,
+        `d) F ${p.F <= Z ? '≤' : '>'} F_zul und W ${W <= WD ? '≤' : '>'} W_D: ${r(p.F <= Z && W <= WD ? 'Dauerhub möglich.' : 'Dauerhub nicht möglich.')}`];
+    },
+  }),
+
+  task({
+    id: 'um54', karte: 'werkzeug', stufe: 3, familie: 'kette', knobel: true, src: `${TB('383')}, Beispiel Linienschwerpunkt`,
+    title: 'Einspannzapfen: Linienschwerpunkt der Schneidkanten',
+    gen: erst({ b: 20, r: 7.5, e: 5 }, () => { const b = pick([24, 30, 36, 40]); return { b, r: b * pick([0.25, 0.3, 0.35]), e: pick([5, 6, 8]) }; }),
+    draw: () => B.schneidkanten(),
+    text: (p) => `Ein Folgeschneidwerkzeug locht ein D-Loch (Halbkreis ${l(`r = ${fmt(p.r)} mm`)}) und schneidet danach ein Quadrat ${l(`${p.b} × ${p.b} mm`)} aus. Abstände von der Bezugskante: gerade Kante 1 ${l(`a_1 = ${p.e} mm`)}, Kante 3 ${l(`a_3 = ${p.b + 1} mm`)}, Kanten 4 ${l(`a_4 = ${fmt(p.b * 1.5 + 1)} mm`)}, Kante 5 ${l(`a_5 = ${2 * p.b + 1} mm`)}. Der Schwerpunkt des Halbkreisbogens 2 liegt 2 · r : π rechts von Kante 1. Berechne a) die Bogenlänge ℓ_2, b) a_2, c) die Summe aller Kantenlängen und d) den Abstand x des Einspannzapfens.`,
+    asks: (p) => { const q = kanten(p); return [num('a) ℓ_2', 'mm', q[1][0], 1), num('b) a_2', 'mm', q[1][1], 1), num('c) Σℓ', 'mm', q.reduce((s, [u]) => s + u, 0), 1), num('d) x', 'mm', kraefteMitte(q), 1)]; },
+    fehler: (p) => { const q = kanten(p), ohne = q.map(([u, a], i) => [i === 3 ? u / 2 : u, a] as [number, number]); return fehlerOhneGleiche(asksVon('um54', p), [
+      { ask: 0, v: 2 * Math.PI * p.r, msg: 'Das ist der ganze Kreis. Der Bogen ist die Hälfte: π · r.' },
+      { ask: 1, v: (2 * p.r) / Math.PI, msg: 'Das ist nur der Abstand von Kante 1. Bis zur Bezugskante kommt a_1 dazu.' },
+      { ask: 2, v: ohne.reduce((s, [u]) => s + u, 0), msg: 'Kante 4 gibt es zweimal: oben und unten.' },
+      { ask: 3, v: kraefteMitte(ohne), msg: 'Kante 4 gibt es zweimal: oben und unten.' },
+      { ask: 3, v: q.reduce((s, [, a]) => s + a, 0) / 5, msg: 'Nicht einfach den Durchschnitt der Abstände nehmen. Lange Kanten zählen mehr.' },
+    ]); },
+    tipps: () => ['Bogen: ℓ_2 = π · r. Gerade Kante 1: ℓ_1 = 2 · r.', 'a_2 = a_1 + 2 · r : π. Kante 4 zählt zweimal.', 'x = Σ(ℓ · a) : Σℓ. Am besten mit einer Tabelle rechnen.'],
+    loesung: (p) => { const q = kanten(p), S = q.reduce((s, [u]) => s + u, 0), M = q.reduce((s, [u, a]) => s + u * a, 0); return [eq('x = Σ(ℓ · a) : Σℓ'), `a) ${eq(`ℓ_2 = π · ${fmt(p.r)} mm = ${mm(q[1][0], 1)}`)}`, `b) ${eq(`a_2 = ${p.e} mm + 2 · ${fmt(p.r)} mm : π = ${mm(q[1][1], 1)}`)}`,
+      `c) ${eq(`Σℓ = ${q.map(([u], i) => (i === 3 ? `2 · ${p.b}` : fmt(u, 1))).join(' + ')} = ${mm(S, 1)}`)}`, `Σ(ℓ · a) = ${q.map(([u, a]) => `${fmt(u, 1)} · ${fmt(a, 1)}`).join(' + ')} = ${fmt(M, 0)} mm²`, `d) ${eq(`x = ${fmt(M, 0)} mm² : ${fmt(S, 1)} mm = ${mm(M / S, 1)}`)}`]; },
   }),
 ];

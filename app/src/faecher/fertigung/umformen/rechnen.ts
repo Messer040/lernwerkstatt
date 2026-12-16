@@ -82,6 +82,13 @@ export const zuschnittKugel = (d: number) => Math.SQRT2 * d;
 export const zuschnittKugelRand = (d1: number, d2: number) => Math.hypot(d1, d2);
 /** Gestufter Zylinder ohne Rand: D = √(d_2² + 4 · (d_1 · h_1 + d_2 · h_2)) (TB S. 390). */
 export const zuschnittStufe = (d1: number, h1: number, d2: number, h2: number) => Math.sqrt(d2 * d2 + 4 * (d1 * h1 + d2 * h2));
+/** Kegeleinsatz: Boden d_1, Kegel bis d_3 (Höhe hk), Zylinder d_3 · h_2, Rand d_4 (RB S. 249 Nr. 9; Formeln TB S. 390 zusammengesetzt). */
+export function zuschnittKegel(d1: number, d3: number, hk: number, h2: number, d4: number) {
+  const l = Math.hypot(hk, (d3 - d1) / 2), dm = (d1 + d3) / 2;
+  return { l, dm, D: Math.sqrt(d1 * d1 + 4 * dm * l + 4 * d3 * h2 + (d4 * d4 - d3 * d3)) };
+}
+/** Halbkreisbogen: Länge und Abstand des Linienschwerpunkts von der Sehne (TB S. 28): l = π · r, y = 2 · r : π. */
+export const halbbogen = (r: number) => ({ l: Math.PI * r, y: (2 * r) / Math.PI });
 /** Kräftemittelpunkt (Lage des Einspannzapfens): x = Σ(U · a) : ΣU (TB S. 383). */
 export const kraefteMitte = (t: [number, number][]) => t.reduce((s, [u, a]) => s + u * a, 0) / t.reduce((s, [u]) => s + u, 0);
 /** Grösste Höhe aus D und d: h = (D² − d²) : (4 · d). */

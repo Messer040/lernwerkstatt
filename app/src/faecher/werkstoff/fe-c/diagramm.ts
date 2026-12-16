@@ -171,3 +171,6 @@ export const GEFUEGE: Record<Gefuege, { name: string; gitter: string; eigenschaf
   martensit: { name: 'Martensit', gitter: 'verzerrtes Gitter nach dem Abschrecken', eigenschaft: 'sehr hart, verschleissfest, spröde', magnetisch: true },
   ledeburit: { name: 'Ledeburit', gitter: 'Gefüge bei 4,3 % C aus der Schmelze', eigenschaft: 'hart und spröde, nur im Gusseisen', magnetisch: true },
 };
+
+/** Schmiedebereich unlegierter Stähle, abgelesen aus TB S. 166 (auf 5 °C): [C in %, Anfang, Ende]. */
+export const SCHMIEDE: [number, number, number][] = [[0.05, 1255, 850], [0.2, 1205, 825], [0.4, 1145, 800], [0.6, 1090, 775], [0.8, 1045, 760], [1, 1015, 750], [1.3, 985, 740]];

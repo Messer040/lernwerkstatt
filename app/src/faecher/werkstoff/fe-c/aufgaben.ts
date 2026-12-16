@@ -6,7 +6,7 @@ import { fmt, mischen, pick } from '../../../core/zahl';
 import { buch, pos, wahl } from '../daten';
 import * as B from './bilder';
 import {
-  C_E, C_S, FELD, GEFUEGE, GITTER, HAERTE_UEBER, METALL_GITTER, PUNKT, T_PSK, cAufGS, eutektoid, feld, gefuegeRaum, gs, gse, gsk, haertetemp,
+  C_E, C_S, FELD, GEFUEGE, GITTER, HAERTE_UEBER, METALL_GITTER, PUNKT, SCHMIEDE, T_PSK, cAufGS, eutektoid, feld, gefuegeRaum, gs, gse, gsk, haertetemp,
   liquidus, nachbarn, se, sicher, solidus, werkstoff, type Feld, type Gefuege, type Gitter, type PunktName,
 } from './diagramm';
 
@@ -763,5 +763,18 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => ['Steigt oder fällt die Kurve mit mehr Kohlenstoff?', 'Mehr Kohlenstoff: härter und fester, aber spröder und schlechter schweissbar.', 'Schweissen geht gut nur bis rund 0,2 % C. Die Festigkeit steigt nur bis rund 0,8 % C.'],
     loesung: (p) => [`Richtig: <b>${C_EINFLUSS[p.e].n}</b>. ${C_EINFLUSS[p.e].w}`, C_EINFLUSS[p.e].mehr, 'Darum haben Einsatzstähle wenig, Vergütungsstähle mittel und Werkzeugstähle viel Kohlenstoff.'],
+  }),
+
+  task({
+    id: 'fc45', karte: 'haerte', stufe: 2, familie: 'rechnen', src: 'nach TB S. 166, FK S. 119',
+    title: 'Schmiedebereich ablesen',
+    gen: () => ({ i: pick([1, 2, 3, 4, 5]) }),
+    draw: (p) => B.schmiedebereich(SCHMIEDE[p.i][0]),
+    text: (p) => `Ein unlegierter Stahl mit ${prozent(SCHMIEDE[p.i][0])} wird geschmiedet. Lies aus dem Diagramm a) die höchste Temperatur zu Beginn und b) die tiefste Temperatur am Ende ab. c) Um wie viel Grad darf das Teil beim Schmieden abkühlen?`,
+    asks: (p) => { const z = SCHMIEDE[p.i]; return [{ k: 'a) Anfang', unit: '°C', v: z[1], d: 0, tol: 0.02 }, { k: 'b) Ende', unit: '°C', v: z[2], d: 0, tol: 0.025 }, { k: 'c) Unterschied', unit: '°C', v: z[1] - z[2], d: 0, tol: 0.1 }]; },
+    fehler: (p) => { const z = SCHMIEDE[p.i]; return [{ ask: 0, v: z[2], msg: 'Das ist die untere Kurve. Dort muss man aufhören.' }, { ask: 1, v: z[1], msg: 'Das ist die obere Kurve. Dort fängt man an.' }]; },
+    tipps: () => ['Geh beim C-Gehalt senkrecht nach oben bis zu den zwei roten Kurven.', 'Obere Kurve: Anfang. Untere Kurve: Ende. Ein Kästchen ist 50 °C.', 'Unterschied = Anfang − Ende.'],
+    loesung: (p) => { const z = SCHMIEDE[p.i]; return [`a) Anfang: rund <b>${z[1]} °C</b>. Darüber verbrennt der Stahl.`, `b) Ende: rund <b>${z[2]} °C</b>. Darunter gibt es Risse, das Teil muss zuerst wieder ins Feuer.`, `c) ${eq(`Unterschied = Anfang − Ende = ${z[1]} °C − ${z[2]} °C = ${z[1] - z[2]} °C`)}`, 'Je mehr Kohlenstoff, desto tiefer liegt die Anfangstemperatur und desto kleiner ist der Schmiedebereich.']; },
+    loesungsbild: (p) => B.schmiedebereich(SCHMIEDE[p.i][0], { zeige: true }),
   }),
 ];

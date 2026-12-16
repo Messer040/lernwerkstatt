@@ -2,7 +2,7 @@
 // Wiederverwendbar: stahlecke, fecGanz, gitterBild, schliff, abkuehlkurve, baufehler, legierung.
 import { blatt, C, el, line, ref, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
-import { C_E, C_S, FELD, GS_PTS, LIQ_PTS, PUNKT, SE_PTS, T_ECF, T_PSK, gsk, haertetemp, type Feld, type Gitter, type PunktName } from './diagramm';
+import { C_E, C_S, FELD, GS_PTS, LIQ_PTS, PUNKT, SCHMIEDE, SE_PTS, T_ECF, T_PSK, gsk, haertetemp, type Feld, type Gitter, type PunktName } from './diagramm';
 
 const FILL: Partial<Record<Feld, string>> = {
   S: '#fff7dd', SA: '#fdeec0', SZ: '#fde6c4', A: '#fdf0c4', AF: '#f9dc9a', F: '#f3c98f', AZ: '#f9d3bd', AZL: '#f7c9b8', LZo: '#f3bfb5',
@@ -442,5 +442,29 @@ export function cEinfluss(frage: Eigenschaft) {
   s.append(el('polyline', { points: pts(EIGEN[frage].map(([c, h]) => [X(c), Y(h)])), fill: 'none', stroke: C.R, 'stroke-width': 4.5, 'stroke-linejoin': 'round' }));
   const [c, h] = EIGEN[frage][2];
   txt(s, X(c) + 14, Y(h) - 12, '?', { 'font-size': 26, fill: C.R, 'font-weight': 700 });
+  return s;
+}
+
+/** Schmiedebereich über dem C-Gehalt mit Gitter 50 °C. c: senkrechte Linie beim gefragten C-Gehalt. */
+export function schmiedebereich(c: number, o: { zeige?: boolean } = {}) {
+  const s = blatt(420, 'Schmiedebereich unlegierter Stähle');
+  const X = (x: number) => 90 + x * 360, Y = (t: number) => 350 - ((t - 700) / 600) * 310;
+  s.append(el('polygon', { points: pts([...SCHMIEDE.map(([x, a]) => [X(x), Y(a)] as [number, number]), ...[...SCHMIEDE].reverse().map(([x, , e]) => [X(x), Y(e)] as [number, number])]), fill: '#f9d3bd' }));
+  for (let t = 700; t <= 1300; t += 50) {
+    line(s, 90, Y(t), 576, Y(t), { stroke: t % 100 ? '#d9dde2' : '#b4bac2', 'stroke-width': 1 });
+    if (t % 100 === 0) txt(s, 82, Y(t) + 6, String(t), { 'font-size': 17, 'text-anchor': 'end' });
+  }
+  for (let i = 0; i <= 13; i++) {
+    line(s, X(i / 10), 350, X(i / 10), 40, { stroke: i % 2 ? '#d9dde2' : '#b4bac2', 'stroke-width': 1 });
+    if (i % 2 === 0) txt(s, X(i / 10), 374, fmt(i / 10, 1), { 'font-size': 17, 'text-anchor': 'middle' });
+  }
+  for (const k of [1, 2]) s.append(el('polyline', { points: pts(SCHMIEDE.map((z) => [X(z[0]), Y(z[k])])), fill: 'none', stroke: '#c62f1c', 'stroke-width': 3 }));
+  txt(s, 20, 26, 'Temperatur in °C', { 'font-size': 17 });
+  txt(s, 576, 406, 'C-Gehalt in %', { 'font-size': 17, 'text-anchor': 'end' });
+  line(s, X(c), 350, X(c), 40, { stroke: C.L, 'stroke-width': 2.4, 'stroke-dasharray': '8 5' });
+  const weiss = { stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'font-size': 18, 'font-weight': 600, fill: '#a32414' };
+  txt(s, 350, Y(1185), 'Anfang des Schmiedens', weiss);
+  txt(s, 400, Y(722), 'Ende', weiss);
+  if (o.zeige) { const z = SCHMIEDE.find((x) => x[0] === c)!; for (const t of [z[1], z[2]]) s.append(el('circle', { cx: X(c), cy: Y(t), r: 7, fill: C.L })); }
   return s;
 }

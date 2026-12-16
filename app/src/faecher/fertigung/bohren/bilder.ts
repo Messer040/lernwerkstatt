@@ -117,6 +117,17 @@ export function bohrer(o: BohrerOpt = {}): S {
   return gross(s, 17);
 }
 
+export type Verschleissort = 'schneide' | 'ecke' | 'fase' | 'quer';
+/** Bohrer mit rotem Ring an der verschlissenen Stelle. */
+export function verschleiss(ort: Verschleissort): S {
+  const s = bohrer({ titel: 'Verschleiss am Bohrer' });
+  const [x, y, rx, ry] = ({ schneide: [326, 316, 24, 18], ecke: [350, 296, 24, 24], fase: [350, 235, 16, 46], quer: [300, 330, 18, 18] } as Record<Verschleissort, number[]>)[ort];
+  s.append(el('ellipse', { cx: x, cy: y, rx, ry, fill: 'none', stroke: '#d02020', 'stroke-width': 4.5 }));
+  line(s, 450, y + 30, x + rx + 4, y + 4, { stroke: '#d02020', 'stroke-width': 2 });
+  txt(s, 456, y + 38, 'hier', { fill: '#d02020', 'font-weight': 600, 'font-size': 18 });
+  return s;
+}
+
 /** Die drei Bohrertypen N, H, W nebeneinander: Drallwinkel und Spitzenwinkel. */
 export function typen(o: { namen?: boolean; nur?: 'N' | 'H' | 'W' } = {}): S {
   const s = blatt(420, 'Bohrertypen');

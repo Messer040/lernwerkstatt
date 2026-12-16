@@ -80,6 +80,15 @@ const BO_PROBLEME: { p: string; a: string; w: string; f: [string, string][] }[] 
   { p: 'Die Hauptschneiden brechen aus', a: 'f und Freiwinkel kleiner, kürzer spannen', w: 'Ein kleinerer Freiwinkel lässt mehr Werkstoff hinter der Schneide stehen. Sie wird stabiler.', f: [['f und Freiwinkel grösser, kürzer spannen', 'Grosser Freiwinkel macht die Schneide dünn, viel Vorschub belastet sie mehr.'], ['f kleiner, Freiwinkel grösser, länger spannen', 'Die Schneide wird dünner und der Bohrer schwingt mehr.'], ['f grösser, Freiwinkel kleiner, länger spannen', 'Der Freiwinkel stimmt, aber Vorschub und Länge belasten die Schneide.']] },
 ];
 
+/** Verschleissformen am HM-Bohrer nach FK S. 147 Tabelle 1, eigene Worte. */
+const BO_VERSCHLEISS: { ort: B.Verschleissort; p: string; a: string; w: string; f: [string, string][] }[] = [
+  { ort: 'schneide', p: 'An den Schneiden klebt Werkstoff fest (Aufbauschneide)', a: 'v_c zu klein, Bohrer ohne Beschichtung', w: 'Auch zu wenig Öl im Kühlschmiermittel fördert Aufbauschneiden.', f: [['v_c zu gross, Bohrer mit Beschichtung', 'Bei hoher v_c klebt weniger. Die Beschichtung hilft gegen das Kleben.'], ['v_c zu gross, Werkstück viel zu hart', 'Das gibt Verschleiss an der Fase. Harte Werkstoffe kleben kaum.'], ['v_c richtig, zu viel Öl im Kühlmittel', 'Mehr Öl schmiert besser und verhindert das Kleben.']] },
+  { ort: 'schneide', p: 'An der Schneide brechen kleine Stücke aus', a: 'Schneidstoff zu spröde, Schnitt unterbrochen', w: 'Schläge und Temperaturwechsel sind Gift für sprödes Hartmetall. Auch schlechte Kühlschmierung zählt dazu.', f: [['Schneidstoff zu zäh, Schnitt ohne Unterbruch', 'Ein zäher Schneidstoff bricht gerade nicht aus.'], ['Schneidstoff zu zäh, Schnitt unterbrochen', 'Der Unterbruch stimmt, aber zäher Schneidstoff erträgt ihn besser.'], ['Schneidstoff beschichtet, gut geschmiert', 'Beides schützt den Bohrer.']] },
+  { ort: 'ecke', p: 'Die Schneidenecke und der Anfang der Fase sind abgenützt', a: 'v_c zu gross, Vorschub zu klein', w: 'Die Ecke ist aussen und hat die grösste Geschwindigkeit, also am meisten Hitze. Kleiner Vorschub heisst viele Umdrehungen pro Loch.', f: [['v_c zu klein, Vorschub zu gross', 'Das nützt eher die Querschneide ab, nicht die Ecke aussen.'], ['v_c zu klein, Vorschub zu klein', 'Der Vorschub stimmt. Bei kleiner v_c bleibt die Ecke aber kühl.'], ['v_c zu gross, Vorschub zu gross', 'v_c stimmt. Bei grossem Vorschub reibt die Ecke aber weniger lang.']] },
+  { ort: 'fase', p: 'Die Führungsfase ist abgenützt', a: 'v_c zu gross, Werkstück zu hart', w: 'Die Fase reibt an der Bohrungswand. Schlechte Kühlschmierung macht es noch schlimmer.', f: [['v_c zu klein, Werkstück zu weich', 'Weiche Werkstoffe und kleine v_c schonen die Fase.'], ['v_c zu klein, Werkstück zu hart', 'Das harte Werkstück stimmt, aber kleine v_c gibt weniger Reibwärme.'], ['v_c zu gross, Werkstück zu weich', 'v_c stimmt, aber ein weicher Werkstoff nützt die Fase wenig ab.']] },
+  { ort: 'quer', p: 'Die Querschneide in der Mitte ist abgenützt', a: 'v_c zu klein, Vorschub zu gross', w: 'Die Querschneide schneidet nicht, sie drückt. Grosser Vorschub drückt stärker. Auch eine zu schmale Querschneide ist eine Ursache.', f: [['v_c zu gross, Vorschub zu klein', 'Das nützt die Schneidenecke aussen ab. In der Mitte ist die Geschwindigkeit fast null.'], ['v_c zu gross, Vorschub zu gross', 'Der Vorschub stimmt. In der Mitte ist die Geschwindigkeit aber eher zu klein.'], ['v_c zu klein, Vorschub zu klein', 'v_c stimmt. Kleiner Vorschub entlastet aber die Querschneide.']] },
+];
+
 export const AUFGABEN: Task[] = [
   // ================= Karte bohrer =================
   task({
@@ -975,5 +984,16 @@ export const AUFGABEN: Task[] = [
     asks: (p) => { const q = BO_PROBLEME[p.q]; return [wahl('Massnahme', p.o, q.a, q.f)]; },
     tipps: () => ['Ist es ein Problem mit Hitze, mit Kraft oder mit einem zu weichen (langen) Bohrer?', 'Verschleiss: weniger v_c. Brüche, Grat, Rattern: weniger f.', 'Späne müssen kurz sein und aus der Nut kommen.'],
     loesung: (p) => [`Richtig: ${r(BO_PROBLEME[p.q].a)}.`, BO_PROBLEME[p.q].w],
+  }),
+
+  task({
+    id: 'bo41', karte: 'schnittdaten', stufe: 3, familie: 'bild', src: `${FK('147')}, Tabelle 1`,
+    title: 'Verschleiss am Hartmetallbohrer: Was war falsch?',
+    gen: () => ({ q: rng(0, BO_VERSCHLEISS.length - 1, 1), o: mische(4) }),
+    draw: (p) => B.verschleiss(BO_VERSCHLEISS[p.q].ort),
+    text: (p) => `Ein Bohrer aus Hartmetall kommt aus der Maschine. ${r(BO_VERSCHLEISS[p.q].p)}. Welche Ursache passt?`,
+    asks: (p) => { const q = BO_VERSCHLEISS[p.q]; return [wahl('Ursache', p.o, q.a, q.f)]; },
+    tipps: () => ['Wo ist die Geschwindigkeit am Bohrer am grössten, wo fast null?', 'Aussen (Ecke, Fase) schadet zu viel v_c. In der Mitte schadet zu viel Vorschub.', 'Kleben: zu kalt. Ausbrechen: zu spröde.'],
+    loesung: (p) => [`Richtig: ${r(BO_VERSCHLEISS[p.q].a)}.`, BO_VERSCHLEISS[p.q].w],
   }),
 ];

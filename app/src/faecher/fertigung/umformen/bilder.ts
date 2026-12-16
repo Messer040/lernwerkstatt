@@ -316,6 +316,44 @@ export function ziehform(o: { art: 'kugel' | 'stufe'; d1: string; d2: string; h1
   return gross(s);
 }
 
+/** Kegeleinsatz im Schnitt: Boden d_1, Kegel, zylindrischer Teil d_3, Rand d_4. */
+export function kegeleinsatz(o: { d1: string; d3: string; d4: string; h2: string; H: string }): S {
+  const s = blatt(400, 'Kegeleinsatz');
+  const cx = 250, y = 118, r1 = 70, r3 = 105, r4 = 150, yz = y + 84, yb = y + 200;
+  const d = `M ${cx - r4} ${y} H ${cx - r3} V ${yz} L ${cx - r1} ${yb} H ${cx + r1} L ${cx + r3} ${yz} V ${y} H ${cx + r4}`;
+  pfad(s, d, { stroke: BLECHRAND, 'stroke-width': 11 });
+  pfad(s, d, { stroke: BLECH, 'stroke-width': 7 });
+  mittellinie(s, cx, y - 14, cx, yb + 14);
+  massH(s, cx - r4, cx + r4, 34, o.d4, y - 6);
+  massH(s, cx - r3, cx + r3, 82, o.d3, y - 6);
+  massH(s, cx - r1, cx + r1, 366, o.d1, yb + 6);
+  massV(s, y, yz, 460, o.h2, cx + r3 + 6);
+  massV(s, y, yb, 530, o.H, cx + r4);
+  txt(s, cx - r1 - 34, yz + 74, 'ℓ', { fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
+  return gross(s);
+}
+
+/** Folgeschneidwerkzeug mit D-Loch und Quadrat: Schneidkanten 1 bis 5 nummeriert, Bezugskante links. */
+export function schneidkanten(): S {
+  const s = blatt(330, 'Schneidkanten und Linienschwerpunkte');
+  const x0 = 70, y = 150, w = 180, e1 = 55, r = 68, xq = x0 + w + 10;
+  rect(s, 30, y - 112, 540, 224, { fill: '#e7eaee' });
+  rect(s, xq, y - w / 2, w, w);
+  s.append(el('path', { d: `M ${x0 + e1} ${y - r} A ${r} ${r} 0 0 1 ${x0 + e1} ${y + r} Z`, fill: BLECH, stroke: C.INK, 'stroke-width': 1.6 }));
+  line(s, x0, y - 112, x0, y + 150, { stroke: C.L, 'stroke-dasharray': '8 4', 'stroke-width': 1.8 });
+  txt(s, x0 + 8, y + 146, 'Bezugskante', { fill: C.L });
+  const pkt = (x: number, yy: number, n: string, dx: number, dy: number) => {
+    s.append(el('circle', { cx: x, cy: yy, r: 5, fill: C.R }));
+    txt(s, x + dx, yy + dy, n, { 'font-weight': 700, fill: C.R, 'text-anchor': 'middle' });
+  };
+  pkt(x0 + e1, y, '1', -18, 7);
+  pkt(x0 + e1 + 0.6366 * r, y, '2', 0, -12);
+  pkt(xq, y, '3', 18, 7);
+  pkt(xq + w / 2, y - w / 2, '4', 0, 28); pkt(xq + w / 2, y + w / 2, '4', 0, -14);
+  pkt(xq + w, y, '5', -18, 7);
+  return gross(s);
+}
+
 /** Folgeschneidwerkzeug von oben: Lochstempel links, Ausschneidstempel rechts, Bezugskante rechts aussen. */
 export function zapfen(o: { b: string; d: string; a1: string; a2: string }): S {
   const s = blatt(340, 'Lage des Einspannzapfens');
@@ -473,7 +511,7 @@ export function presse(o: { H?: string; h?: string } = {}): S {
   rect(s, cx - 120, 290, 240, 10); // Blechstreifen
   massV(s, cy - r, cy + r, 420, o.H ?? 'H = 2 · r', cx + r + 16);
   massV(s, 270, 300, 470, o.h ?? 'h', cx + 50);
-  name(s, cx + 70, 30, 'Kurbel', 'start'); name(s, cx + 60, 200, 'Pleuel', 'start'); name(s, cx - 60, 258, 'Stössel', 'end');
+  name(s, cx + 72, 22, 'Kurbel', 'start'); name(s, cx + 60, 200, 'Pleuel', 'start'); name(s, cx - 60, 258, 'Stössel', 'end');
   return gross(s);
 }
 
