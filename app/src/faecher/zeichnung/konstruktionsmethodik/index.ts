@@ -4,6 +4,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import * as B from './bilder';
+import { KLAUSUR } from './klausur';
 
 const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
 
@@ -58,6 +59,7 @@ export const konstruktionsmethodik: Kapitel = {
     { id: 'system', title: 'Systematische Lösungssuche', ziel: 'Du arbeitest mit morphologischem Kasten, Konstruktionskatalogen, Gestaltvariation und Black-Box.', hilfreich: ['intuitiv'] },
     { id: 'bewerten', title: 'Entscheiden und bewerten', ziel: 'Du ordnest Ideen in drei Kategorien, bewertest mit Gewichtung, berechnest die Wertigkeit und liest das S-Diagramm.', hilfreich: ['system', 'planen'] },
     { id: 'ausarbeiten', title: 'Ausarbeiten und Dokumentation', ziel: 'Du gliederst eine Dokumentation und planst ein eigenes Projekt von der Idee bis zur Zeichnung.', hilfreich: ['bewerten'] },
+    { id: 'klausur', title: 'Probeklausur Konstruktionsmethodik (30 P)', ziel: 'Du führst ein Projekt durch alle vier Phasen: Ziele, Zeit, Kosten, Ideen, Black-Box, Bewertung und Dokumentation.', hilfreich: ['planen', 'intuitiv', 'system', 'bewerten'] },
   ],
   erkl: {
     lesen: [
@@ -69,6 +71,6 @@ export const konstruktionsmethodik: Kapitel = {
     falle: 'Beim Sammeln nicht kritisieren. Kriterien positiv formulieren. Die Wertigkeit durch den Idealwert 5 · Σg teilen, nicht nur durch Σg.',
     test: 'P-K-E-A merken. Wertigkeit = Gesamtwert : Idealwert, Grenze 0,7. Morphologischer Kasten: Teillösungen multiplizieren.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
   begriffe: BEGRIFFE_KM,
 };

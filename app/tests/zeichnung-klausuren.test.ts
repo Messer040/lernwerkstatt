@@ -2,9 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import { normteile } from '../src/faecher/zeichnung/normteile';
 import { gestaltungstechnik } from '../src/faecher/zeichnung/gestaltungstechnik';
+import { konstruktionsmethodik } from '../src/faecher/zeichnung/konstruktionsmethodik';
+import { bemassung } from '../src/faecher/zeichnung/bemassung';
 import type { Kapitel } from '../src/core/types';
 
-const KAPITEL: Kapitel[] = [normteile, gestaltungstechnik];
+const KAPITEL: Kapitel[] = [normteile, gestaltungstechnik, konstruktionsmethodik, bemassung];
 const zahl = (a: unknown) => (a as { v: number }).v;
 
 describe('Probeklausuren Zeichnung', () => {
