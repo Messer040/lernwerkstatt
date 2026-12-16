@@ -49,6 +49,25 @@ export function kanteBild(kante: 'aussen' | 'innen', opt: KantenOpt, titel = 'Ka
   return gross(s, 21);
 }
 
+/** Flaches Blechteil in einer Ansicht. 1: Kantenangabe mit Kreis (rund um die Kontur), 2: Angabe nur im Bereich b (breite Strichpunktlinie), NA S. 230. */
+export function kanteBereich(a: string, c: string, b: number): S {
+  const s = blatt(330, 'Kantenangaben an einem flachen Teil');
+  pfad(s, 'M130,130 L420,130 A70,70 0 0 1 420,270 L130,270 Z');
+  mittellinie(s, 110, 200, 510, 200);
+  s.append(el('circle', { cx: 420, cy: 200, r: 26, fill: '#fff', stroke: C.INK, 'stroke-width': 2.6 }));
+  mittellinie(s, 420, 160, 420, 240);
+  // 1 rund um die Kontur
+  kantenSymbol(s, 469, 150, { a1: a, ringsum: true, lang: 46 });
+  marke(s, 600, 70, 1);
+  // 2 begrenzter Bereich: breite Strichpunktlinie neben der Kante, Länge bemasst
+  const x1 = 170, x2 = 290, y = 122;
+  s.append(el('line', { x1, y1: y, x2, y2: y, stroke: C.INK, 'stroke-width': 2.6, 'stroke-dasharray': '20 5 4 5' }));
+  kantenSymbol(s, 250, y - 2, { a1: c, lang: 44 });
+  marke(s, 368, 60, 2);
+  massH(s, x1, x2, 40, String(b), 118);
+  return s;
+}
+
 export type Zustand = 'grat' | 'abtrag' | 'uebergang' | 'scharf';
 /** Kantenzustand im Schnitt (gross), ideal-geometrische Form schmal gestrichelt. */
 export function zustandBild(kante: 'aussen' | 'innen', z: Zustand): S {

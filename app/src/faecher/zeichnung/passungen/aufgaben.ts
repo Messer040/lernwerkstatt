@@ -33,12 +33,17 @@ const mmT = (x: number, d = 3) => fx(x, d);
 
 // ---------- ISO-Toleranzen (µm), Auszug ISO 286-2 ----------
 type Paar = [number, number]; // [unteres, oberes] Abmass
-const ISO: Record<'18-30' | '30-50', Record<string, Paar>> = {
+type Band = '10-18' | '18-30' | '30-50' | '50-65';
+export const ISO: Record<Band, Record<string, Paar>> = { // TB S. 108, p6 aus Grundabmass + IT6 (TB S. 105–106), H8 aus IT8
+  '10-18': { H6: [0, 11], H7: [0, 18], H8: [0, 27], f7: [-34, -16], g6: [-17, -6], h6: [-11, 0], k6: [1, 12], n6: [12, 23], p6: [18, 29], r6: [23, 34] },
   '18-30': { H6: [0, 13], H7: [0, 21], H8: [0, 33], f7: [-41, -20], g6: [-20, -7], h6: [-13, 0], k6: [2, 15], n6: [15, 28], p6: [22, 35], r6: [28, 41] },
   '30-50': { H6: [0, 16], H7: [0, 25], H8: [0, 39], f7: [-50, -25], g6: [-25, -9], h6: [-16, 0], k6: [2, 18], n6: [17, 33], p6: [26, 42], r6: [34, 50] },
+  '50-65': { H6: [0, 19], H7: [0, 30], H8: [0, 46], f7: [-60, -30], g6: [-29, -10], h6: [-19, 0], k6: [2, 21], n6: [20, 39], p6: [32, 51], r6: [41, 60] },
 };
-const band = (n: number) => (n <= 30 ? '18-30' : '30-50') as '18-30' | '30-50';
+const band = (n: number): Band => (n <= 18 ? '10-18' : n <= 30 ? '18-30' : n <= 50 ? '30-50' : '50-65');
 const NENN = [20, 25, 28, 30, 35, 40, 45, 50];
+/** Nennmasse über alle vier Bereiche der Tabelle */
+const NENN4 = [12, 15, 16, 18, 20, 25, 30, 35, 40, 50, 55, 60, 65];
 /** Grundtoleranzen IT6–IT8 in µm */
 const IT: [string, number, number, number][] = [
   ['über 10 bis 18', 11, 18, 27],
@@ -65,7 +70,7 @@ const artVon = (Smin: number, Smax: number): Art => (Smin >= 0 ? 'Spielpassung' 
 const ART_WHY: Record<Art, string> = {
   Spielpassung: 'Spielpassung: Das Toleranzfeld der Bohrung liegt ganz über dem der Welle. Es bleibt immer Spiel.',
   Übergangspassung: 'Übergangspassung: Die Felder überdecken sich. Je nach Teil gibt es Spiel oder Übermass.',
-  Übermasspassung: 'Übermasspassung (Presspassung): Das Wellenfeld liegt ganz über dem Bohrungsfeld. Es gibt immer Übermass.',
+  Übermasspassung: 'Übermasspassung (in der Schule auch «Presspassung»): Das Wellenfeld liegt ganz über dem Bohrungsfeld. Es gibt immer Übermass.',
 };
 const artFrage = (k: string, o: number[], art: Art) =>
   wahl(k, o, art, PASSART.filter((a) => a !== art).map((a) => [a, ART_WHY[art]] as [string, string]));
@@ -403,9 +408,9 @@ const a8 = task<O & { i: number }>({
 const a9 = task<{ n1: number; h: string; n2: number; w: string; n3: number; k: string }>({
   id: 'pa9', karte: 'iso', stufe: 2, familie: 'rechnen', title: 'Grenzmasse aus der ISO-Tabelle', src: 'alt k9k',
   gen: () => ({
-    n1: pick(NENN), h: pick(['H7', 'H8']),
-    n2: pick(NENN), w: pick(['f7', 'g6', 'h6', 'k6', 'n6']),
-    n3: pick(NENN), k: pick(['H6', 'p6', 'r6', 'f7']),
+    n1: pick(NENN4), h: pick(['H7', 'H8']),
+    n2: pick(NENN4), w: pick(['f7', 'g6', 'h6', 'k6', 'n6']),
+    n3: pick(NENN4), k: pick(['H6', 'p6', 'r6', 'f7']),
   }),
   draw: (p) => B.tabelle('Auszug ISO-Tabelle (Abmasse in µm)', [
     ['Mass', 'oberes', 'unteres'],
@@ -499,7 +504,7 @@ const a11 = task<O & { n: number; Bo: number; Wo: number; Wu: number }>({
 
 const a12 = task<O & { n: number }>({
   id: 'pa12', karte: 'passung', stufe: 2, familie: 'rechnen', title: 'Drei Passungen auf einer Einheitsbohrung', src: 'alt k9i',
-  gen: () => ({ o: reihen(), n: pick(NENN) }),
+  gen: () => ({ o: reihen(), n: pick(NENN4) }),
   draw: (p) => { const t = ISO[band(p.n)]; return B.felder([{ n: 'H7', lo: t.H7[0], hi: t.H7[1], art: 'B' }, { n: 'g6', lo: t.g6[0], hi: t.g6[1], art: 'W' }, { n: 'n6', lo: t.n6[0], hi: t.n6[1], art: 'W' }, { n: 'r6', lo: t.r6[0], hi: t.r6[1], art: 'W' }], { titel: `Toleranzfelder bei ⌀${p.n}` }); },
   text: (p) => { const t = ISO[band(p.n)]; return `Einheitsbohrung ⌀${p.n} H7 (0/${su(t.H7[1])} µm). Wellen: g6 (${su(t.g6[1])}/${su(t.g6[0])}), n6 (${su(t.n6[1])}/${su(t.n6[0])}), r6 (${su(t.r6[1])}/${su(t.r6[0])}). Alle Abmasse in µm.`; },
   asks: (p) => {
@@ -621,7 +626,7 @@ const a15 = task<O & { T: number; w: Lage[] }>({
 
 const a16 = task<O & { n: number; bo: string; we: string }>({
   id: 'pa16', karte: 'passung', stufe: 2, familie: 'fehler', title: 'Fehler finden: Spiel falsch gepaart',
-  gen: () => ({ o: reihen(), n: pick(NENN), bo: pick(['H7', 'H8']), we: pick(['f7', 'g6']) }),
+  gen: () => ({ o: reihen(), n: pick(NENN4), bo: pick(['H7', 'H8']), we: pick(['f7', 'g6']) }),
   draw: (p) => { const t = ISO[band(p.n)], b = t[p.bo], w = t[p.we]; return B.felder([{ n: p.bo, lo: b[0], hi: b[1], art: 'B' }, { n: p.we, lo: w[0], hi: w[1], art: 'W' }], { titel: `⌀${p.n} ${p.bo}/${p.we}` }); },
   text: (p) => {
     const t = ISO[band(p.n)], b = t[p.bo], w = t[p.we];
@@ -660,7 +665,7 @@ const a16 = task<O & { n: number; bo: string; we: string }>({
 
 const a17 = task<O & { n: number; we: 'g6' | 'k6' | 'f7' }>({
   id: 'pa17', karte: 'passung', stufe: 3, familie: 'kette', title: 'Kette: von der Tabelle bis zur Passungsart',
-  gen: () => ({ o: reihen(), n: pick(NENN), we: pick(['g6', 'k6', 'f7'] as const) }),
+  gen: () => ({ o: reihen(), n: pick(NENN4), we: pick(['g6', 'k6', 'f7'] as const) }),
   draw: (p) => {
     const t = ISO[band(p.n)];
     const rows = (['H7', 'f7', 'g6', 'h6', 'k6', 'n6'] as const).map((k) => [k, su(t[k][1]), su(t[k][0])]);
@@ -1090,6 +1095,51 @@ const a28 = task<O & { i: number; j: number }>({
   ],
 });
 
+// Allgemeintoleranzen Form und Lage (NA S. 116, TB S. 112)
+type KF = 'H' | 'K' | 'L';
+export const EBEN: Record<KF, number[]> = { H: [0.02, 0.05, 0.1, 0.2, 0.3, 0.4], K: [0.05, 0.1, 0.2, 0.4, 0.6, 0.8], L: [0.1, 0.2, 0.4, 0.8, 1.2, 1.6] };
+export const RECHTW: Record<KF, number[]> = { H: [0.2, 0.3, 0.4, 0.5], K: [0.4, 0.6, 0.8, 1], L: [0.6, 1, 1.5, 2] };
+export const LAUF: Record<KF, number> = { H: 0.1, K: 0.2, L: 0.5 };
+const EB_BER = ['bis 10', 'über 10 bis 30', 'über 30 bis 100', 'über 100 bis 300', 'über 300 bis 1000', 'über 1000 bis 3000'];
+const RW_BER = ['bis 100', 'über 100 bis 300', 'über 300 bis 1000', 'über 1000 bis 3000'];
+const ebI = (x: number) => [10, 30, 100, 300, 1000, 3000].findIndex((g) => x <= g);
+const rwI = (x: number) => [100, 300, 1000, 3000].findIndex((g) => x <= g);
+const a33 = task<O & { k: KF; m: 'f' | 'm' | 'c'; L: number; H: number }>({
+  id: 'pa33', karte: 'ketten', stufe: 2, familie: 'bild', title: 'Allgemeintoleranz für Form und Lage ablesen', src: 'NA S. 115–116, TB S. 112',
+  gen: () => { const [L, H] = pick([[80, 40], [150, 60], [250, 120], [400, 150], [320, 90], [200, 70]]); return { o: reihen(), k: pick(['H', 'K', 'L'] as KF[]), m: pick(['f', 'm', 'c'] as const), L, H }; },
+  draw: (p) => B.winkelstueck(p.L, p.H),
+  text: (p) => `Im Schriftfeld steht «Allgemeintoleranzen ISO 2768-${p.m}${p.k}». Am Winkelstück ist keine Form- oder Lagetoleranz eingetragen. Fläche 1 ist die Auflagefläche (längere Seite ${p.L} mm), Fläche 2 die Anschlagfläche. Nimm die Tabellen im Tabellenbuch oder Normen-Auszug.`,
+  asks: (p) => [
+    mm('a) Ebenheit der Fläche 1', EBEN[p.k][ebI(p.L)], 2),
+    mm('b) Rechtwinkligkeit zwischen den Flächen 1 und 2', RECHTW[p.k][rwI(p.H)], 1),
+    mm('c) Rundlauf an einem Drehteil, gleiche Angabe', LAUF[p.k], 1),
+    wahl('d) Welche Fläche ist bei der Rechtwinkligkeit der Bezug?', p.o[3], 'die Fläche am längeren Schenkel', [
+      ['die Fläche am kürzeren Schenkel', 'Der kürzere Schenkel bestimmt die Spalte der Tabelle. Bezug ist das längere Formelement.'],
+      ['die Fläche mit der feineren Rauheit', 'Die Rauheit spielt hier keine Rolle. Das längere Formelement ist der Bezug.'],
+      ['die Fläche mit dem kleineren Nennmass', 'Umgekehrt: Das längere Formelement ist der Bezug.'],
+    ]),
+  ],
+  fehler: (p) => {
+    const f = [];
+    const e = EBEN[p.k][ebI(p.L)], r = RECHTW[p.k][rwI(p.H)];
+    if (EBEN[p.k][ebI(p.H)] !== e) f.push({ ask: 0, v: EBEN[p.k][ebI(p.H)], msg: 'Bei der Ebenheit zählt die grössere Seitenlänge der Fläche, nicht die kleinere.' });
+    if (RECHTW[p.k][rwI(p.L)] !== r) f.push({ ask: 1, v: RECHTW[p.k][rwI(p.L)], msg: 'Bei der Rechtwinkligkeit zählt der kürzere Winkelschenkel.' });
+    return f;
+  },
+  tipps: (p) => [
+    `Der Grossbuchstabe ${p.k} ist die Klasse für Form und Lage. Der Kleinbuchstabe ${p.m} gilt nur für Längen und Winkel.`,
+    'Ebenheit: grössere Seitenlänge der Fläche. Rechtwinkligkeit: kürzerer Winkelschenkel. Lauf: ein einziger Wert je Klasse.',
+    `Klasse ${p.k}, Rechtwinkligkeit: ${RW_BER.map((b, i) => `${b}: ${fmt(RECHTW[p.k][i], 1)}`).join(' · ')} mm.`,
+  ],
+  loesung: (p) => [
+    `a) Grössere Seite ${p.L} mm (${EB_BER[ebI(p.L)]}), Klasse ${p.k}: ${fmt(EBEN[p.k][ebI(p.L)], 2)} mm.`,
+    `b) Kürzerer Schenkel ${p.H} mm (${RW_BER[rwI(p.H)]}), Klasse ${p.k}: ${fmt(RECHTW[p.k][rwI(p.H)], 1)} mm.`,
+    `c) Lauf, Klasse ${p.k}: ${fmt(LAUF[p.k], 1)} mm. Dieser Wert hängt nicht vom Durchmesser ab.`,
+    'd) Das längere der beiden Formelemente ist der Bezug. Bei gleichen Nennmassen darf jedes Bezug sein.',
+    'Braucht die Funktion eine engere Toleranz, steht sie mit Toleranzrahmen in der Zeichnung.',
+  ],
+});
+
 type Anw = { t: string; k: string };
 const ANW: Anw[] = [
   { t: 'Stellring auf der Welle, mit Schmiermittel gerade noch verschiebbar', k: 'h6' },
@@ -1262,7 +1312,88 @@ const a32 = task<O & { n: number; m: number }>({
   },
 });
 
+const a34 = task<O & { r: ('bohrung' | 'welle')[]; w: number }>({
+  id: 'pa34', karte: 'passung', stufe: 2, familie: 'bild', title: 'Einheitsbohrung oder Einheitswelle im Bild', src: 'TB S. 113, NA S. 110–112',
+  gen: () => ({ o: reihen(), r: pick([['bohrung', 'welle'], ['welle', 'bohrung']] as ('bohrung' | 'welle')[][]), w: pick([0, 1]) }),
+  draw: (p) => B.passungssysteme(p.r),
+  loesungsbild: (p) => B.passungssysteme(p.r, true),
+  text: () => 'Zwei Passungssysteme mit ihren Toleranzfeldern. Das breite Feld links gehört zum Teil, das immer gleich bleibt.',
+  asks: (p) => {
+    const A = p.r[0] === 'bohrung';
+    return [
+      wahl('a) Welches System zeigt Bild A?', p.o[0], A ? 'Einheitsbohrung' : 'Einheitswelle', [
+        [A ? 'Einheitswelle' : 'Einheitsbohrung', A ? 'In Bild A bleibt die Bohrung H7 gleich, die Wellen wechseln.' : 'In Bild A bleibt die Welle h6 gleich, die Bohrungen wechseln.'],
+        ['Einheitslagerung', 'Das ist kein Passungssystem.'],
+      ]),
+      wahl('b) Welches Grundabmass hat das feste Teil in Bild B?', p.o[1], A ? 'h, oberes Abmass 0' : 'H, unteres Abmass 0', [
+        [A ? 'h, unteres Abmass 0' : 'H, oberes Abmass 0', A ? 'Das h-Feld liegt unter der Nulllinie und berührt sie oben.' : 'Das H-Feld liegt über der Nulllinie und berührt sie unten.'],
+        [A ? 'H, unteres Abmass 0' : 'h, oberes Abmass 0', A ? 'Grosse Buchstaben gelten für Bohrungen. In Bild B ist die Welle fest.' : 'Kleine Buchstaben gelten für Wellen. In Bild B ist die Bohrung fest.'],
+        ['js, beide Abmasse gleich', 'js liegt symmetrisch zur Nulllinie. Das feste Feld liegt nur auf einer Seite.'],
+      ]),
+      wahl('c) Welche Paarung gehört zur Einheitswelle?', p.o[2], ['F8/h6', 'G7/h6'][p.w], [
+        ['H7/f7', 'H ist fest, f wechselt: Einheitsbohrung.'],
+        ['H7/n6', 'H ist fest, n wechselt: Einheitsbohrung.'],
+        ['H7/r6', 'H ist fest, r wechselt: Einheitsbohrung.'],
+      ]),
+      wahl('d) Welche Welle gibt mit H7 eine Übergangspassung?', p.o[3], 'n6', [
+        ['f7', 'f7 liegt ganz unter dem H7-Feld: Spielpassung.'],
+        ['h6', 'h6 liegt ganz unter H7, sie berühren sich nur bei null: Spielpassung.'],
+        ['r6', 'r6 liegt ganz über dem H7-Feld: Übermasspassung.'],
+      ]),
+    ];
+  },
+  tipps: () => ['Welches Feld steht nur einmal da? Dieses Teil ist die «Einheit».', 'Grosse Buchstaben = Bohrung, kleine Buchstaben = Welle.', 'Übergangspassung: Die beiden Felder überdecken sich in der Höhe.'],
+  loesung: (p) => [
+    `a) Bild A: ${p.r[0] === 'bohrung' ? 'Einheitsbohrung (H7 bleibt gleich, die Welle wird angepasst)' : 'Einheitswelle (h6 bleibt gleich, die Bohrung wird angepasst)'}.`,
+    'b) H: unteres Abmass EI = 0. h: oberes Abmass es = 0.',
+    `c) ${['F8/h6', 'G7/h6'][p.w]}: Die Welle hat h. H7/h6 passt in beide Systeme.`,
+    'd) n6 überdeckt sich mit H7: je nach Istmass Spiel oder Übermass.',
+    'Normalfall ist die Einheitsbohrung: Man braucht weniger verschiedene Werkzeuge und Messmittel. Einheitswelle lohnt sich, wenn auf einer gezogenen Welle mehrere Teile mit verschiedenen Bohrungen sitzen.',
+  ],
+});
+
+const a35 = task<O & { n: number; kl: string }>({
+  id: 'pa35', karte: 'beurteilen', stufe: 2, familie: 'rechnen', title: 'Grenzrachenlehre: Welle prüfen', src: 'FK S. 24, TB S. 108',
+  gen: () => ({ o: reihen(), n: pick(NENN4), kl: pick(['f7', 'g6', 'k6', 'n6']) }),
+  draw: () => B.rachenlehre('Gutseite', 'Ausschussseite'),
+  text: (p) => { const [u, o] = ISO[band(p.n)][p.kl]; return `Eine Welle ⌀${p.n} ${p.kl} (${su(o)}/${su(u)} µm) wird mit der Grenzrachenlehre geprüft.`; },
+  asks: (p) => {
+    const [u, o] = ISO[band(p.n)][p.kl];
+    return [
+      mm('a) Mass der Gutseite', p.n + o / 1000),
+      mm('b) Mass der Ausschussseite', p.n + u / 1000),
+      wahl('c) Beide Seiten gleiten über die Welle. Urteil?', p.o[2], 'Ausschuss, die Welle ist zu klein', [
+        ['Ausschuss, die Welle ist zu gross', 'Wäre sie zu gross, ginge schon die Gutseite nicht darüber.'],
+        ['Gut, die Welle liegt in der Toleranz', 'Die Ausschussseite darf nur anschnäbeln, nicht darüber gleiten.'],
+        ['Nacharbeit, noch etwas abdrehen', 'Die Welle ist schon zu dünn. Abdrehen macht sie noch dünner.'],
+      ]),
+      wahl('d) Was kann man mit der Lehre nicht bestimmen?', p.o[3], 'das genaue Istmass der Welle', [
+        ['ob die Welle zu gross ist', 'Das zeigt die Gutseite: Sie geht nicht darüber.'],
+        ['ob die Welle zu klein ist', 'Das zeigt die Ausschussseite: Sie gleitet darüber.'],
+        ['ob die Welle in der Toleranz liegt', 'Genau das prüft die Lehre: Gut oder Ausschuss.'],
+      ]),
+    ];
+  },
+  fehler: (p) => {
+    const [u, o] = ISO[band(p.n)][p.kl];
+    return [
+      { ask: 0, v: rd(p.n + u / 1000), msg: 'Das ist das Mindestmass. Bei der Welle ist die Gutseite das Höchstmass.' },
+      { ask: 1, v: rd(p.n + o / 1000), msg: 'Das ist das Höchstmass. Die Ausschussseite hat das Mindestmass.' },
+    ];
+  },
+  tipps: () => ['Die Gutseite muss über jede gute Welle gehen, auch über die dickste.', 'Gutseite = Höchstmass, Ausschussseite = Mindestmass der Welle.', 'Höchstmass = N + es, Mindestmass = N + ei. 1 µm = 0,001 mm.'],
+  loesung: (p) => {
+    const [u, o] = ISO[band(p.n)][p.kl];
+    return [
+      `a) ${p.n} ${o < 0 ? '−' : '+'} ${fx(Math.abs(o) / 1000, 3)} = ${mmT(p.n + o / 1000)} mm (Höchstmass).`,
+      `b) ${p.n} ${u < 0 ? '−' : '+'} ${fx(Math.abs(u) / 1000, 3)} = ${mmT(p.n + u / 1000)} mm (Mindestmass).`,
+      'c) Gleitet auch die Ausschussseite darüber, ist die Welle kleiner als das Mindestmass: Ausschuss.',
+      'd) Lehren ergibt nur Gut oder Ausschuss, keinen Messwert.',
+    ];
+  },
+});
+
 /** Negative Zahlen im Lösungsweg mit echtem Minuszeichen (−5 µm statt -5 µm). */
 const minus = (t: Task): Task => (t.loesung ? { ...t, loesung: (p) => t.loesung!(p).map((z) => z.replace(/(^|[\s(=])-(?=\d)/g, '$1−')) } : t);
 
-export const AUFGABEN: Task[] = [a1, a2, a3, a4, a5, a22, a23, a6, a7, a31, a8, a9, a10, a32, a26, a11, a12, a13, a29, a14, a15, a16, a17, a24, a25, a30, a18, a27, a28, a19, a20, a21].map(minus);
+export const AUFGABEN: Task[] = [a1, a2, a3, a4, a5, a22, a23, a6, a7, a35, a31, a8, a9, a10, a32, a26, a11, a12, a13, a34, a29, a14, a15, a16, a17, a24, a25, a30, a18, a27, a28, a33, a19, a20, a21].map(minus);

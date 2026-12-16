@@ -47,7 +47,7 @@ export function symbol(p: Eltern, sym: SymId, cx: number, cy: number, g = 20, fa
 /** Eingekreister Buchstabe (Modifikator), z. B. M = Maximum-Material-Bedingung. */
 export function kreisBuchstabe(p: Eltern, b: string, cx: number, cy: number, r = 8, farbe: string = C.INK) {
   p.append(el('circle', { cx, cy, r, fill: 'none', stroke: farbe, 'stroke-width': 1.2 }));
-  const t = el('text', { x: cx, y: cy + r * 0.42, 'text-anchor': 'middle', 'font-size': r * 1.25, fill: farbe, 'font-weight': 500 });
+  const t = el('text', { x: cx, y: cy + r * 0.53, 'text-anchor': 'middle', 'font-size': r * 1.5, fill: farbe, 'font-weight': 500 });
   t.textContent = b;
   p.append(t);
 }
@@ -84,18 +84,18 @@ export function indikator(p: Eltern, x: number, y: number, zeilen: GtZeile[], fa
     const tw = breite(r.zone + r.wert);
     const gesamt = tw + r.mod.length * 20;
     let tx = x0 + (ww - gesamt) / 2;
-    const t = el('text', { x: tx, y: y0 + 20.5, 'font-size': 16, fill: farbe });
+    const t = el('text', { x: tx, y: y0 + 20.5, 'font-size': 16.6, fill: farbe });
     t.textContent = r.zone + r.wert;
     p.append(t);
     tx += tw + 11;
     r.mod.forEach((m: Mod) => {
-      kreisBuchstabe(p, m, tx, y0 + ZH / 2, 8, farbe);
+      kreisBuchstabe(p, m, tx, y0 + ZH / 2, 8.6, farbe);
       tx += 20;
     });
     r.bezug.filter(Boolean).forEach((b) => {
       const w = Math.max(ZH, breite(b) + 14);
       const m = zelle(w);
-      const bt = el('text', { x: m, y: y0 + 20.5, 'font-size': 16, 'text-anchor': 'middle', fill: farbe });
+      const bt = el('text', { x: m, y: y0 + 20.5, 'font-size': 16.6, 'text-anchor': 'middle', fill: farbe });
       bt.textContent = b;
       p.append(bt);
     });
@@ -135,7 +135,7 @@ export function bezug(p: Eltern, x: number, y: number, b: string, dir: 'up' | 'd
   p.append(el('polygon', { points: tri.map((q) => q.join(',')).join(' '), fill: farbe }));
   p.append(el('line', { x1: tri[2][0], y1: tri[2][1], x2: lx, y2: ly, stroke: farbe, 'stroke-width': 1.2 }));
   p.append(el('rect', { x: bx, y: by, width: kk, height: kk, fill: '#fff', stroke: farbe, 'stroke-width': 1.3 }));
-  const t = el('text', { x: bx + kk / 2, y: by + kk / 2 + 5.5, 'text-anchor': 'middle', 'font-size': 16, fill: farbe });
+  const t = el('text', { x: bx + kk / 2, y: by + kk / 2 + 5.5, 'text-anchor': 'middle', 'font-size': 16.6, fill: farbe });
   t.textContent = b;
   p.append(t);
 }
@@ -144,7 +144,7 @@ export function bezug(p: Eltern, x: number, y: number, b: string, dir: 'up' | 'd
 export function tedMass(p: Eltern, cx: number, cy: number, t: string, farbe: string = C.INK) {
   const w = breite(t) + 12;
   p.append(el('rect', { x: cx - w / 2, y: cy - 11, width: w, height: 22, fill: '#fff', stroke: farbe, 'stroke-width': 1.1 }));
-  const e = el('text', { x: cx, y: cy + 5.5, 'text-anchor': 'middle', 'font-size': 15, fill: farbe });
+  const e = el('text', { x: cx, y: cy + 5.5, 'text-anchor': 'middle', 'font-size': 16.6, fill: farbe });
   e.textContent = t;
   p.append(e);
 }
@@ -184,7 +184,7 @@ export function stellenFlaeche(p: Eltern, x: number, y: number, w: number, h: nu
  * unten Buchstabe und Nummer (z. B. A1). Die Hinweislinie führt ohne Pfeil zur Bezugsstelle (zx, zy).
  */
 export function stellenRahmen(p: Eltern, cx: number, cy: number, oben: string, unten: string, zx?: number, zy?: number, farbe: string = C.INK) {
-  const r = 24; // gross genug, dass «12×12» am Handy lesbar ist
+  const r = 27; // gross genug, dass «12×12» am Handy lesbar ist
   if (zx !== undefined && zy !== undefined) {
     const a = Math.atan2(zy - cy, zx - cx);
     p.append(el('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: zx, y2: zy, stroke: farbe, 'stroke-width': 1.1 }));
@@ -192,10 +192,10 @@ export function stellenRahmen(p: Eltern, cx: number, cy: number, oben: string, u
   p.append(el('circle', { cx, cy, r, fill: '#fff', stroke: farbe, 'stroke-width': 1.3 }));
   p.append(el('line', { x1: cx - r, y1: cy, x2: cx + r, y2: cy, stroke: farbe, 'stroke-width': 1.1 }));
   const t = (y: number, s: string) => {
-    const e = el('text', { x: cx, y, 'text-anchor': 'middle', 'font-size': s.length > 3 ? 14 : 16, fill: farbe });
+    const e = el('text', { x: cx, y, 'text-anchor': 'middle', 'font-size': 17, fill: farbe });
     e.textContent = s;
     p.append(e);
   };
   if (oben) t(cy - 6, oben);
-  t(cy + 17, unten);
+  t(cy + 18, unten);
 }

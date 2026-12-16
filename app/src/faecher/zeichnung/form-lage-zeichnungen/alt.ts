@@ -64,41 +64,43 @@ tasks.push({id:'t2',type:'Zeichnung lesen',title:'Flanschplatte',
 text:'Die Platte wird mit der Unterseite auf ein Gehäuse geschraubt. Die Bohrung ⌀30 H7 zentriert ein Lager. Der Schnitt C-C liegt nach Methode 1 unter der Vorderansicht.',
 draw(){
   const {svg,g}=sheet({title:'Flanschplatte',subtitle:'Lagergehäuse',material:'S235JR/1.0038',partno:'LW 102 004',ra:'12,5'});
-  const mx=100,my=70,s=40,r=8;
+  // Massstab 0,9 (16.12.): Platte kleiner, Rahmen über dem Teil, Seitenansicht näher. So wird die Schrift am Handy grösser.
+  const k=0.9,mx=92,my=72,s=40*k,r=8*k,l=30*k,rb=4.5*k,R=15*k,f=0.8*k;
   PATH(g,`M${mx-s+r},${my-s} H${mx+s-r} A${r},${r} 0 0 1 ${mx+s},${my-s+r} V${my+s-r} A${r},${r} 0 0 1 ${mx+s-r},${my+s} H${mx-s+r} A${r},${r} 0 0 1 ${mx-s},${my+s-r} V${my-s+r} A${r},${r} 0 0 1 ${mx-s+r},${my-s} Z`);
   ctr(g,mx-s-4,my,mx+s+4,my);ctr(g,mx,my-s-4,mx,my+s+4);
-  C(g,mx,my,15);C(g,mx,my,15.8);
-  [[mx-30,my-30],[mx+30,my-30],[mx-30,my+30],[mx+30,my+30]].forEach(([x,y])=>{C(g,x,y,4.5);ctr(g,x-7,y,x+7,y);ctr(g,x,y-7,x,y+7);});
-  dim(g,mx-s,my-s,mx+s,my-s,-13,'80',{sh:-12});
-  dim(g,mx-30,my-30,mx+30,my-30,-7,'60',{sh:-12});
-  dim(g,mx+30,my-30,mx+30,my+30,31,'60',{sh:-14});
-  dim(g,mx+s,my-s,mx+s,my+s,32,'80',{sh:-14});
+  C(g,mx,my,R);C(g,mx,my,R+f);
+  [[mx-l,my-l],[mx+l,my-l],[mx-l,my+l],[mx+l,my+l]].forEach(([x,y])=>{C(g,x,y,rb);ctr(g,x-6.5,y,x+6.5,y);ctr(g,x,y-6.5,x,y+6.5);});
+  dim(g,mx-s,my-s,mx+s,my-s,-14,'80',{sh:14});
+  dim(g,mx-l,my-l,mx+l,my-l,-6-(s-l),'60',{sh:14});
+  dim(g,mx+l,my-l,mx+l,my+l,s-l+15,'60',{sh:13});
+  dim(g,mx+s,my-s,mx+s,my+s,22,'80',{sh:13});
   note(g,mx-s+r*0.29,my+s-r*0.29,'R8',mx-s-5,my+s+7);
-  T(g,22,42.5,'4× ⌀9');
-  tol(g,22,44,'position','⌀0,2',['A','B'],[[66.4,42.7]]);
+  // Rahmen oben links: Pfeil zur Bohrung, kreuzt keine Masslinie
+  T(g,mx-s-18,my-s-29.5,'4× ⌀9');
+  tol(g,mx-s-18,my-s-28,'position','⌀0,2',['A','B'],[[mx-s-24,my-s-24.5],[mx-s-24,my-l],[mx-l-rb,my-l]]);
   section(g,mx-s-9,my,mx+s+6,my,'C','down');
   // Schnitt C-C
-  const yt=134,yb=146,x0=mx-s,x1=mx+s,cxm=mx;
-  viewLabel(g,mx,119,'C-C');
-  PG(g,[[x0,yt],[cxm-15.8,yt],[cxm-15,yt+0.8],[cxm-15,yb-0.8],[cxm-15.8,yb],[x0,yb]]);
-  PG(g,[[cxm+15.8,yt],[x1,yt],[x1,yb],[cxm+15.8,yb],[cxm+15,yb-0.8],[cxm+15,yt+0.8]]);
+  const yt=136,yb=yt+12*k,x0=mx-s,x1=mx+s,cxm=mx;
+  viewLabel(g,mx,120,'C-C');
+  PG(g,[[x0,yt],[cxm-R-f,yt],[cxm-R,yt+f],[cxm-R,yb-f],[cxm-R-f,yb],[x0,yb]]);
+  PG(g,[[cxm+R+f,yt],[x1,yt],[x1,yb],[cxm+R+f,yb],[cxm+R,yb-f],[cxm+R,yt+f]]);
   // Kanten der Bohrung hinter der Schnittebene
-  L(g,cxm-15.8,yt,cxm+15.8,yt,'thick');L(g,cxm-15.8,yb,cxm+15.8,yb,'thick');
-  L(g,cxm-15,yt+0.8,cxm+15,yt+0.8,'thick');L(g,cxm-15,yb-0.8,cxm+15,yb-0.8,'thick');
+  L(g,cxm-R-f,yt,cxm+R+f,yt,'thick');L(g,cxm-R-f,yb,cxm+R+f,yb,'thick');
+  L(g,cxm-R,yt+f,cxm+R,yt+f,'thick');L(g,cxm-R,yb-f,cxm+R,yb-f,'thick');
   ctr(g,cxm,yt-4,cxm,yb+5);
-  dim(g,cxm-15,yt,cxm+15,yt,-8,'⌀30 H7');
-  tol(g,24,122.5,'rechtwinkligkeit','0,05',['A'],[[cxm-15,126]]);
-  datum(g,cxm+15,126,'B','right',5);
-  surf(g,134,yt,'1,6');
-  dim(g,x1,yt,x1,yb,14,'12');
+  dim(g,cxm-R,yt,cxm+R,yt,-8,'⌀30 H7');
+  tol(g,x0-14,yt-11.5,'rechtwinkligkeit','0,05',['A'],[[cxm-R,yt-8]]);
+  datum(g,cxm+R,yt-8,'B','right',3);
+  surf(g,x1-5,yt,'1,6');
+  dim(g,x1,yt,x1,yb,20,'12');
   datum(g,x0+6,yb,'A','down',2);
-  tol(g,82,150,'ebenheit','0,02',[],[[76,153.5],[76,yb]]);
+  tol(g,mx-16,yb+4,'ebenheit','0,02',[],[[mx-22,yb+7.5],[mx-22,yb]]);
   // Seitenansicht von links
-  const sx=182;
-  g.appendChild(E('rect',{x:sx,y:my-s,width:12,height:80,class:'thick'}));
-  L(g,sx,my-15,sx+12,my-15,'hidden');L(g,sx,my+15,sx+12,my+15,'hidden');
-  [my-30,my+30].forEach(y=>{L(g,sx,y-4.5,sx+12,y-4.5,'hidden');L(g,sx,y+4.5,sx+12,y+4.5,'hidden');ctr(g,sx-3,y,sx+15,y);});
-  ctr(g,sx-4,my,sx+16,my);
+  const sx=mx+s+29,sw=12*k;
+  g.appendChild(E('rect',{x:sx,y:my-s,width:sw,height:2*s,class:'thick'}));
+  L(g,sx,my-R,sx+sw,my-R,'hidden');L(g,sx,my+R,sx+sw,my+R,'hidden');
+  [my-l,my+l].forEach(y=>{L(g,sx,y-rb,sx+sw,y-rb,'hidden');L(g,sx,y+rb,sx+sw,y+rb,'hidden');ctr(g,sx-3,y,sx+sw+3,y);});
+  ctr(g,sx-4,my,sx+sw+4,my);
   return svg;
 },
 questions:[
@@ -148,7 +150,7 @@ draw(){
   note(g,x0+0.5,yt+0.5,'1×45°',x0-5,yt-8);
   surf(g,x0+8,bb,'0,8');
   // Seitenansicht von links
-  const cx=180;
+  const cx=146; // näher am Schnitt (16.12., Handy)
   C(g,cx,cy,30);C(g,cx,cy,29);
   PATH(g,`M${cx-4},${ny} A12.5,12.5 0 1 0 ${cx+4},${ny}`);
   const ny2=cy-Math.sqrt(169-16);PATH(g,`M${cx-4},${ny2} A13,13 0 1 0 ${cx+4},${ny2}`);
@@ -274,7 +276,7 @@ draw(){
   dim(g,x0,ty,x0,ty+30,-8,'30');
   dim(g,x0+25,ty,x0+65,ty,-6,'40');
   const mk=mkf(g);
-  T(g,152,ty+9.5,'2× ⌀9');
+  T(g,158,ty+9.5,'2× ⌀9');
   mk('e1',152,ty+11,'position','0,2',['A'],[[x0+78+4.5,ty+14.6]]);
   mk('e2',146,100,'rechtwinkligkeit','0,05',['A'],[[x0+86,103.5],[x0+86,yb]]);
   mk('k1',36,12,'parallelitaet','0,1',['A'],[[x0+31,15.5],[x0+31,yb-70]]);
@@ -341,7 +343,7 @@ questions:[
 
 /* 8 Toleranzzone: Stufenwelle */
 tasks.push({id:'t8',type:'Toleranzzone',title:'Stufenwelle – Koaxialität',
-text:'Der Zapfen ⌀12 muss koaxial zur Bezugsachse A sein. Eintragung: Koaxialität ⌀0,05 A. Unten siehst du den Querschnitt mit der Toleranzzone. Verschiebe die Ist-Achse mit dem Regler.',
+text:'Der Zapfen ⌀12 muss koaxial zur Bezugsachse A sein. Eintragung: Koaxialität ⌀0,05 A. Unten siehst du den Querschnitt mit der Toleranzzone.',
 draw(){
   const {svg,g}=sheet({title:'Stufenwelle',subtitle:'Antrieb',material:'C45E/1.1191',partno:'LW 108 061',ra:'3,2'});
   const cy=80,xa=70,xb=130,xc=170;
@@ -358,24 +360,19 @@ draw(){
   return svg;
 },
 zone(){
-  const s=E('svg',{viewBox:'0 0 200 70'});const g=E('g');s.appendChild(g);
-  const cx=60,cy=35,R=28;
+  // In Blatt-Massen gezeichnet (data-mm), Kreis links, Legende rechts (16.12., Handy).
+  const s=E('svg',{viewBox:'0 0 297 58','data-mm':'1'});const g=E('g');s.appendChild(g);
+  const cx=84,cy=30,R=22,e=0.015,px=cx+e/0.025*R;
   g.appendChild(E('circle',{cx,cy,r:R,class:'thin','stroke-dasharray':'2 1'}));
-  ctr(g,cx-34,cy,cx+34,cy);ctr(g,cx,cy-34,cx,cy+34);
-  T(g,cx+R+2,cy-2,'Zone ⌀0,05',{'font-size':'3'});
-  T(g,cx-2,cy-3,'A',{'font-size':'3','text-anchor':'end'});
-  const pt=E('circle',{cx,cy,r:1.6,fill:'#b3261e'});g.appendChild(pt);
-  const lab=T(g,cx+3,cy+9,'',{'font-size':'3',fill:'#b3261e'});
-  T(g,120,20,'Bezugsachse A = Mitte',{'font-size':'3','font-family':'Barlow'});
-  T(g,120,26,'Roter Punkt = Ist-Achse des ⌀12',{'font-size':'3','font-family':'Barlow'});
-  T(g,120,32,'Vergrösserung ca. 1000:1',{'font-size':'2.6',fill:'#5f6670','font-family':'Barlow'});
-  const st=T(g,120,44,'',{'font-size':'3.6','font-weight':'600','font-family':'Barlow'});
-  s._set=e=>{pt.setAttribute('cx',cx+e/0.025*R);lab.textContent='e = '+e.toFixed(3).replace('.',',');
-    const ok=e<=0.025+1e-9;st.textContent=ok?'Innerhalb der Zone':'Ausserhalb der Zone';st.setAttribute('fill',ok?'#1f7a3a':'#b3261e');pt.setAttribute('fill',ok?'#1f7a3a':'#b3261e');};
-  s._set(0);
+  ctr(g,cx-26,cy,cx+26,cy);ctr(g,cx,cy-26,cx,cy+26);
+  T(g,cx-2,cy-2,'A',{'font-size':'3.5','text-anchor':'end'});
+  g.appendChild(E('circle',{cx:px,cy,r:1.8,fill:'#b3261e'}));
+  L(g,cx,cy+3,cx,cy+12);L(g,px,cy+3,px,cy+12);
+  L(g,cx,cy+10.5,px,cy+10.5,'thin',{'marker-start':'url(#arr)','marker-end':'url(#arr)'});
+  T(g,(cx+px)/2,cy+9,'e',{'font-size':'3.5','text-anchor':'middle'});
+  [['Kreis = Zone ⌀0,05','#000'],['Mitte = Bezugsachse A','#000'],['Roter Punkt = Ist-Achse','#b3261e'],['des ⌀12, Versatz e','#b3261e'],['vergrössert gezeichnet','#5f6670']].forEach(([z,fill],n)=>T(g,118,16+n*7,z,{'font-size':'3.5',fill,'font-family':'Barlow'}));
   return s;
 },
-slider:true,
 questions:[
  {q:'Wie sieht die Toleranzzone der Koaxialität ⌀0,05 A aus?',opts:[
   'Zwei parallele Ebenen im Abstand 0,05 beidseits der Achse A.',
@@ -403,7 +400,7 @@ draw(){
   dim(g,cx-14,y2,x0,yb,-23,'22');
   section(g,cx,yt-9,cx,yb+9,'B','right');
   // Schnitt B-B (Ansicht von links, rechts angeordnet)
-  const sx=160,sw=15;
+  const sx=131,sw=15; // Schnitt näher an der Vorderansicht (16.12., Handy)
   viewLabel(g,sx+sw/2,yt-8,'B-B');
   PG(g,[[sx,yt],[sx+sw,yt],[sx+sw,y1-6],[sx,y1-6]]);
   PG(g,[[sx,y1+6],[sx+sw,y1+6],[sx+sw,y2-10],[sx,y2-10]]);
@@ -446,24 +443,25 @@ tasks.push({id:'t10',type:'Zeichnung lesen',title:'Lochplatte mit theoretisch ex
 text:'Die sechs Bohrungen nehmen Passstifte auf. Ihre Lage ist mit einer Positionstoleranz festgelegt. Achte auf die Masse im Rahmen.',
 draw(){
   const {svg,g}=sheet({title:'Lochplatte',subtitle:'Vorrichtung',material:'C45E/1.1191',partno:'LW 110 082',ra:'3,2'});
-  const x0=50,yt=42,yb=92;const hx=[x0+20,x0+60,x0+100],hy=[yb-38,yb-12];
-  g.appendChild(E('rect',{x:x0,y:yt,width:120,height:50,class:'thick'}));
-  hy.forEach(y=>{ctr(g,x0+12,y,x0+108,y);hx.forEach(x=>{C(g,x,y,5);});});
-  hx.forEach(x=>ctr(g,x,yt+5,x,yb-5));
+  // Massstab 0,8 (16.12.): Platte kleiner gezeichnet, damit die Schrift am Handy grösser wird. Masszahlen unverändert.
+  const k=0.8,x0=50,yt=42,yb=yt+50*k,xr=x0+120*k,rb=5*k;const hx=[x0+20*k,x0+60*k,x0+100*k],hy=[yb-38*k,yb-12*k];
+  g.appendChild(E('rect',{x:x0,y:yt,width:120*k,height:50*k,class:'thick'}));
+  hy.forEach(y=>{ctr(g,hx[0]-7,y,hx[2]+7,y);hx.forEach(x=>{C(g,x,y,rb);});});
+  hx.forEach(x=>ctr(g,x,yt+3,x,yb-3));
   dim(g,x0,yb,hx[0],yb,10,'20',{ted:1});dim(g,hx[0],yb,hx[1],yb,10,'40',{ted:1});dim(g,hx[1],yb,hx[2],yb,10,'40',{ted:1});
   dim(g,x0,hy[1],x0,yb,-10,'12',{ted:1});dim(g,x0,hy[0],x0,hy[1],-10,'26',{ted:1});
-  dim(g,x0,yb,x0+120,yb,20,'120');
-  dim(g,x0+120,yt,x0+120,yb,9,'50');
-  datum(g,x0+112,yb,'B','down',3);
-  datum(g,x0,yt+4,'C','left',5);
-  T(g,124,20.5,'6× ⌀10 H7');
-  tol(g,124,22,'position','⌀0,1',['A','B','C'],[[118,25.5],[hx[1]+1.45,hy[0]-4.8]]);
+  dim(g,x0,yb,xr,yb,20,'120');
+  dim(g,xr,yt,xr,yb,9,'50');
+  datum(g,xr-7,yb,'B','down',3);
+  datum(g,x0,yt+3,'C','left',5);
+  T(g,hx[1]+14,20.5,'6× ⌀10 H7');
+  tol(g,hx[1]+14,22,'position','⌀0,1',['A','B','C'],[[hx[1]+8,25.5],[hx[1]+rb*0.29,hy[0]-rb*0.96]]);
   // Seitenansicht
-  const sx=196;
-  g.appendChild(E('rect',{x:sx,y:yt,width:10,height:50,class:'thick'}));
-  hy.forEach(y=>{L(g,sx,y-5,sx+10,y-5,'hidden');L(g,sx,y+5,sx+10,y+5,'hidden');ctr(g,sx-3,y,sx+13,y);});
-  dim(g,sx,yb,sx+10,yb,10,'10');
-  datum(g,sx+10,yt+25,'A','right',5);
+  const sx=xr+20,sw=10*k;
+  g.appendChild(E('rect',{x:sx,y:yt,width:sw,height:50*k,class:'thick'}));
+  hy.forEach(y=>{L(g,sx,y-rb,sx+sw,y-rb,'hidden');L(g,sx,y+rb,sx+sw,y+rb,'hidden');ctr(g,sx-3,y,sx+sw+3,y);});
+  dim(g,sx,yb,sx+sw,yb,10,'10');
+  datum(g,sx+sw,yt+25*k,'A','right',3);
   return svg;
 },
 questions:[

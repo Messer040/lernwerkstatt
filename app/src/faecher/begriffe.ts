@@ -363,7 +363,7 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Toleranzklasse', 'Buchstabe und Zahl, z. B. H7: Lage des Toleranzfelds und Toleranzgrad.'),
     b('Spielpassung', 'Immer Spiel: Die Bohrung ist immer grösser als die Welle.'),
     b('Übergangspassung', 'Je nach Teil Spiel oder Übermass.'),
-    b('Übermasspassung', 'Immer Übermass: Die Welle ist immer grösser (Presspassung).'),
+    b('Übermasspassung', 'Immer Übermass: Die Welle ist immer grösser. In der Schule heisst sie auch «Presspassung».'),
     b('Einheitsbohrung', 'Alle Bohrungen H, die Wellen werden angepasst.'),
     b('Einheitswelle', 'Alle Wellen h, die Bohrungen werden angepasst.'),
     b('Grenzlehrdorn', 'Prüft Bohrungen. Gutseite = Mindestmass, Ausschussseite = Höchstmass.'),

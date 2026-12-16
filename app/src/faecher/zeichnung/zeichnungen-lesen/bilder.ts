@@ -6,6 +6,7 @@ import { bezug, hinweislinie, indikator } from '../../../core/draw/gps';
 import { z } from '../../../core/gps';
 import { symbol as oSym } from '../oberflaeche/bilder';
 import { sinnbild } from '../ansichten/bilder';
+import { freistichPfad, kantenEcke, kantenSymbol } from '../../../core/draw/werkstueck';
 import { NUT, WELLE_ABSCHNITTE } from './daten';
 
 type S = SVGSVGElement;
@@ -177,25 +178,27 @@ export function einzelheitX(o: { frage?: 'r' | 't' | null } = {}): S {
   const k = 5 * KW; // 5 : 1 → 15 Bildeinheiten pro mm
   const yW = 210, xS = 360; // Oberfläche Lagersitz (unten = Mantellinie) und Bundfläche
   const t = 0.2 * k;
-  // Werkstück-Ausschnitt: links Lagersitz ⌀30 (Mantel bei yW), rechts Bund ⌀40 (höher)
-  const yB = yW - 5 * k; // Bund 5 mm höher (Radius 20 statt 15)
-  const d = `M60,${yW + 70} L60,${yW} L${xS - 2.2 * k},${yW} Q${xS - 1.2 * k},${yW + t + 6} ${xS},${yW + t} L${xS},${yB} L600,${yB} L600,${yW + 70}`;
-  s.append(el('path', { d, fill: '#fff', stroke: C.INK, 'stroke-width': K }));
+  // Werkstück-Ausschnitt: links Lagersitz ⌀30 (Mantel bei yW), rechts Bund ⌀40 (höher). Form E nach TB S. 93: r 1,2, t₁ 0,2, f 2,5, Auslauf 15°
+  const yB = yW - 5 * k, f = 2.5; // Bund 5 mm höher (Radius 20 statt 15)
+  const g = el('g', { transform: `translate(${2 * xS} 0) scale(-1 1)` }); // Pfad ist für Bund links gebaut, hier gespiegelt
+  g.append(el('path', { d: freistichPfad('E', xS, yW, k, { r: 1.2, t1: 0.2, f }, 5 * k, 2 * xS - 60), fill: 'none', stroke: C.INK, 'stroke-width': K }));
+  s.append(g);
+  line(s, xS, yB, 600, yB, { 'stroke-width': K });
+  line(s, 60, yW, 60, yW + 70, { 'stroke-width': LB.schmal });
   // Bruchlinien (Freihand, schmal)
   s.append(el('path', { d: `M60,${yW + 70} q60,10 120,0 t140,0 t140,0 t140,0`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal }));
   s.append(el('path', { d: `M600,${yB} q8,40 0,${yW + 70 - yB}`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal }));
   // Masse: Radius und Tiefe t1, Breite f
-  line(s, xS - 1.2 * k, yW + t + 2, xS - 50, yW - 18); line(s, xS - 50, yW - 18, xS - 100, yW - 18);
+  line(s, xS - 50, yW - 18, xS - 0.35 * k, yW + t - 0.35 * k, { 'marker-end': ref(s, 'D') }); line(s, xS - 50, yW - 18, xS - 100, yW - 18);
   txt(s, xS - 98, yW - 23, o.frage === 'r' ? 'R?' : 'R1,2', { fill: C.L, 'font-size': 17 });
-  line(s, xS - 2.2 * k, yW, 180, yW, { 'stroke-dasharray': '' });
-  line(s, xS - 1 * k, yW + t, 180, yW + t);
+    line(s, xS - 1 * k, yW + t, 180, yW + t);
   const xm = 200;
   line(s, xm, yW - 30, xm, yW, { 'marker-end': ref(s, 'D') });
   line(s, xm, yW + t + 30, xm, yW + t, { 'marker-end': ref(s, 'D') });
   txt(s, xm - 12, yW + t + 34, o.frage === 't' ? '?' : '0,2', { fill: C.L, 'font-size': 17, 'text-anchor': 'end' });
-  massH(s, xS - 2.2 * k, xS, yW + 52, '2,2', yW + 4, yW + t + 4);
+  massH(s, xS - f * k, xS, yW + 52, '2,5', yW + 4, yW + t + 4);
   // Oberfläche im Freistich
-  line(s, xS - 6, yW + 2, xS - 24, yW - 95); line(s, xS - 24, yW - 95, xS - 170, yW - 95);
+  line(s, xS - 1.4 * k, yW + t, xS - 24, yW - 95); line(s, xS - 24, yW - 95, xS - 170, yW - 95);
   oSym(s, xS - 156, yW - 95, { art: 'spanend', ra: 'Rz1max 25', w: 22 });
   txt(s, 64, 36, 'Freistich DIN 509-E 1,2 × 0,2', { 'font-size': 17, 'font-weight': 600 });
   txt(s, 64, 58, 'gemessen auf dem Papier: 5-mal grösser', { 'font-size': 15, fill: C.GRAU });
@@ -228,17 +231,6 @@ export function nutSchnitt(o: { frage?: boolean } = {}): S {
 
 export type Feld = 'werkstoff' | 'massstab' | 'nummer' | 'aenderung' | 'benennung' | 'projektion' | 'allgemein' | 'kanten' | 'ra' | 'iso8015' | 'iso14405';
 
-/** Kantensymbol ISO 13715 (vereinfacht): Hinweis 45°, Bezugslinie mit Winkel, Werte oben. */
-function kantenSym(s: S, x: number, y: number, art: 'aussen' | 'innen', werte: string[]) {
-  if (art === 'aussen') { line(s, x - 12, y, x + 2, y, { 'stroke-width': 1.6 }); line(s, x, y, x, y + 14, { 'stroke-width': 1.6 }); }
-  else { line(s, x, y, x - 12, y + 12, { 'stroke-width': 1.6 }); line(s, x - 12, y + 12, x - 12, y + 2, { 'stroke-width': 1.6 }); line(s, x - 12, y + 12, x - 2, y + 12, { 'stroke-width': 1.6 }); }
-  line(s, x, y, x + 18, y - 18, { 'stroke-width': 1.3 });
-  line(s, x + 18, y - 18, x + 74, y - 18, { 'stroke-width': 1.3 });
-  line(s, x + 22, y - 18, x + 22, y - 30, { 'stroke-width': 1.3 });
-  line(s, x + 22, y - 18, x + 34, y - 18, { 'stroke-width': 2.2 });
-  werte.forEach((w, i) => txt(s, x + 26, y - 22 - (werte.length - 1 - i) * 19, w, { 'font-size': 15 }));
-}
-
 /** Allgemeine Angaben über dem Schriftfeld und vereinfachtes Schriftfeld der Antriebswelle. */
 export function schriftfeld(o: { hervor?: Feld | null; leer?: Feld | null; massstab?: string; aend?: string[] } = {}): S {
   const s = blatt(390, 'Angaben und Schriftfeld der Antriebswelle');
@@ -251,11 +243,11 @@ export function schriftfeld(o: { hervor?: Feld | null; leer?: Feld | null; masss
   txt(s, 178, 52, ')', { 'font-size': 34, 'font-weight': 300 });
   bx.ra = [16, 18, 186, 56];
   // Kanten
-  kantenSym(s, 330, 64, 'aussen', ['−0,1', '−0,3']);
-  kantenSym(s, 470, 64, 'innen', ['+0,3']);
-  txt(s, 300, 96, 'Aussenkanten', { 'font-size': 15, fill: C.GRAU });
-  txt(s, 440, 96, 'Innenkanten', { 'font-size': 15, fill: C.GRAU });
-  bx.kanten = [290, 4, 312, 104];
+  kantenEcke(s, 350, 82, 'aussen', 13); kantenSymbol(s, 350, 82, { a1: '−0,3', a3: '−0,1', lang: 30 });
+  kantenEcke(s, 490, 82, 'innen', 13); kantenSymbol(s, 490, 82, { a1: '+0,3', lang: 30 });
+  txt(s, 326, 124, 'Aussenkanten', { 'font-size': 15, fill: C.GRAU });
+  txt(s, 476, 124, 'Innenkanten', { 'font-size': 15, fill: C.GRAU });
+  bx.kanten = [318, 2, 290, 130];
   // Allgemeintoleranz und GPS
   const zeilen: [Feld, string][] = [['allgemein', 'Allgemeintoleranzen ISO 2768-mK'], ['iso8015', 'Tolerierung ISO 8015'], ['iso14405', 'Grössenmasse ISO 14405']];
   zeilen.forEach(([f, t], i) => { txt(s, 24, 124 + i * 22, L(f, t), { 'font-size': 16 }); bx[f] = [16, 108 + i * 22, 300, 22]; });

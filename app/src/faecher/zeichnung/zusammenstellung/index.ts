@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN, NORMTEILE } from './aufgaben';
+import { AUFGABEN_RK } from './rutschkupplung';
 
 export const zusammenstellung: Kapitel = {
   id: 'zusammen',
@@ -19,6 +20,7 @@ export const zusammenstellung: Kapitel = {
     { name: 'Passfeder / Keil', f: 'DIN 6885-A 5×5×18 · DIN 6886-A 14×9×50', g: 'b × h × L; A = rundstirnig. Keil mit Anzug 1:100. Keine Abkürzung' },
     { name: 'Radial-Wellendichtring', f: 'DIN 3760-A 30×47×7-NBR', g: 'Welle × Aussendurchmesser × Breite, NBR = Werkstoff; abgekürzt RWDR. Symbol: Rechteck mit Diagonalkreuz, Pfeil = Dichtrichtung' },
     { name: 'O-Ring', f: 'ISO 3601-1-016B-15,60x1,78-N-NBR70', g: 'Innendurchmesser × Schnurstärke; statisch oder dynamisch; Kunststoff-Schraffur; keine Abkürzung' },
+    { name: 'Hauptfunktionen (TopDesign S. 177)', f: 'Energie bereitstellen · Energie übertragen · stützen und tragen · Teile verbinden · Sicherheit · Umweltschutz', g: 'Zeichnungslesen: jedes Teil einer Hauptfunktion zuordnen, dann den Kraftfluss verfolgen' },
     { name: 'Schnittregel', f: 'volle Teile längs nicht schneiden', g: 'Wellen, Bolzen, Schrauben, Stifte, Passfedern, Kugeln, Rollen bleiben ungeschnitten' },
     { name: 'Schraffur', f: 'angrenzende Teile: andere Richtung oder anderer Abstand', g: 'ein Teil hat überall dieselbe Schraffur' },
   ],
@@ -29,5 +31,5 @@ export const zusammenstellung: Kapitel = {
     { id: 'schnitt', title: 'Schnittregeln', ziel: 'Du weisst, was ungeschnitten bleibt und wie angrenzende Teile schraffiert werden.', hilfreich: ['teile'] },
   ],
   erkl: ERKL['zusammen'],
-  aufgaben: [...AUFGABEN, ...NORMTEILE],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_RK, ...NORMTEILE],
 };

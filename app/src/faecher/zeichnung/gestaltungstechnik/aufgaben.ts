@@ -407,6 +407,43 @@ const DEFS: Def[] = [
     tipps: ['Was passiert, wenn zwei scharfe Kanten aufeinandertreffen?', 'Eine Schräge zentriert das Teil beim Einschieben.', 'Montagegerecht: Einführfasen an Bolzen und Bohrung.'],
     loesung: ['Fasen an Bolzen und Bohrung zentrieren beim Einführen. Kein Verkanten, kein Grat, keine Verletzungsgefahr. Teile müssen entgratet sein (Fachkunde S. 508).'],
   },
+  // ----- weitere Motive (16.12.) -----
+  {
+    id: 'gt49', karte: 'guss', stufe: 2, familie: 'bild', src: `nach ${FK('98')} (Kerne)`, title: 'Haube giessen', m: 'hinterschnitt', art: 'besser',
+    richtig: 'weil die Form ohne Kern auskommt',
+    falsch: [['weil der Rand unten stärker versteift ist', 'Der Rand nach innen versteift zwar, ist aber ein Hinterschnitt. Er macht die Form teuer.'],
+      ['weil innen mehr Platz für Werkstoff ist', 'Mehr Werkstoff ist kein Vorteil. Es zählt, ob man das Modell ausheben kann.']],
+    tipps: ['Stell dir vor, du ziehst den Sandballen unten heraus.', 'Was nach innen vorsteht, hält den Ballen fest: ein Hinterschnitt.', 'Hinterschneidungen und Hohlräume brauchen einen Kern (Fachkunde S. 98).'],
+    loesung: ['Ein Hinterschnitt lässt sich nicht ausheben. Er braucht einen Kern, das kostet Zeit und Geld. Öffnet sich der Hohlraum nach unten mit Formschräge, geht es ohne Kern (Fachkunde S. 98).'],
+  },
+  {
+    id: 'gt50', karte: 'elemente', stufe: 2, familie: 'fehler', src: `nach ${TB('279')} (Sicherungsringe, Mass n)`, title: 'Sicherungsring am Wellenende', m: 'ringRand', art: 'massnahme',
+    frage: 'Die Nabe drückt mit einer Axialkraft gegen den Sicherungsring. Wie verbesserst du die Welle?',
+    richtig: 'Nut weiter vom Wellenende wegsetzen',
+    falsch: [['Nut tiefer in die Welle eindrehen', 'Eine tiefere Nut schwächt die Welle. Der schmale Bund bricht trotzdem aus.'],
+      ['Nut breiter als im Tabellenbuch drehen', 'Dann hat der Ring axiales Spiel. Der Bund bleibt zu schmal.'],
+      ['Fase am Wellenende grösser machen', 'Eine grössere Fase nimmt dem schmalen Bund noch mehr Werkstoff weg.']],
+    tipps: ['Wohin geht die Kraft vom Ring weiter?', 'Der Bund neben der Nut muss die Kraft aufnehmen.', 'Tabellenbuch S. 279: Spalte n min, Abstand Nut bis Wellenende.'],
+    loesung: ['Der Ring stützt sich am Bund neben der Nut ab. Ist der Bund schmaler als n min, bricht er aus. Werte für n min stehen im Tabellenbuch S. 279, z. B. Welle 30 mm: n min = 2,1 mm.'],
+  },
+  {
+    id: 'gt51', karte: 'elemente', stufe: 2, familie: 'bild', src: `nach ${TB('280')} (Einbaumasse O-Ringe)`, title: 'O-Ring in der Nut', m: 'oringNut', art: 'besser',
+    richtig: 'weil die Nut den Ring zusammenpresst',
+    falsch: [['weil der Ring in der Nut frei rollen kann', 'Ein O-Ring dichtet nicht, wenn er lose liegt. Er muss gepresst sein.'],
+      ['weil der Ring die Nut nicht berührt', 'Ohne Kontakt gibt es keine Dichtung. Der Ring muss oben und unten anliegen.']],
+    tipps: ['Wodurch dichtet ein O-Ring?', 'Er muss auf beiden Seiten anliegen und verformt sein.', 'Vergleiche im Tabellenbuch S. 280 die Schnurdicke d₂ mit der Nuttiefe h.'],
+    loesung: ['Die Nuttiefe h ist kleiner als die Schnurdicke d₂. So wird der Ring beim Einbau gepresst und dichtet. Tabellenbuch S. 280: d₂ = 3,53 mm braucht h = 2,7 mm.', 'Die Nut ist breiter als die Schnur, damit der gepresste Ring Platz hat (radial dichtend b = 5,0 mm). Der Nutgrund hat Radien, die Kanten sind gebrochen.'],
+  },
+  {
+    id: 'gt52', karte: 'fuegen', stufe: 2, familie: 'begruenden', src: `nach ${FK('537–538')} (Kontaktkorrosion)`, title: 'Stahlschraube im Aluminium', m: 'kontakt', art: 'massnahme',
+    frage: 'Das Teil steht draussen im Regen. Wie verhinderst du hier die Korrosion?',
+    richtig: 'Schraube und Aluminium mit Isolierung trennen',
+    falsch: [['Schraube mit grösserem Drehmoment anziehen', 'Der direkte Kontakt bleibt. Mit Wasser entsteht weiter ein Korrosionselement.'],
+      ['Bohrung genauer passen, damit kein Spiel bleibt', 'Engerer Sitz gibt noch mehr Kontakt zwischen den beiden Metallen.'],
+      ['Schraube aus einem noch edleren Metall wählen', 'Je edler die Schraube, desto stärker löst sich das unedlere Aluminium auf.']],
+    tipps: ['Zwei verschiedene Metalle berühren sich, und Wasser kommt dazu.', 'Das unedlere Metall löst sich auf. Aluminium ist unedler als Stahl.', 'Abhilfe: gleiche Werkstoffe oder eine Zwischenschicht, die nicht leitet.'],
+    loesung: ['Kontaktkorrosion braucht zwei verschiedene Metalle, die sich berühren, und Feuchtigkeit. Das unedlere Metall (Aluminium) wird zerstört (Fachkunde S. 537).', 'Abhilfe: gleiche Werkstoffe verwenden oder mit Hülse und Scheibe aus Kunststoff isolieren (Fachkunde S. 538).'],
+  },
 ];
 
 // ===================================================================== Grundregeln

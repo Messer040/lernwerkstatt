@@ -1,7 +1,8 @@
 // Gewinde (P20): Buchwerte aus Normen-Auszug und Tabellenbuch nachgerechnet.
 import { describe, expect, it } from 'vitest';
 import { AUFGABEN_NA } from '../src/faecher/zeichnung/gewinde/aufgaben-na';
-import { FEIN_NA, FREISTICH_TB, REGEL_TB, freistichAussen, freistichInnen, freistichText, linienAbstand } from '../src/faecher/zeichnung/gewinde/daten';
+import { AUFGABEN_SCHULE } from '../src/faecher/zeichnung/gewinde/aufgaben-schule';
+import { AUSLAUF_TB, FEIN_NA, FREISTICH_TB, REGEL_TB, einschraub, freistichAussen, freistichInnen, freistichText, linienAbstand } from '../src/faecher/zeichnung/gewinde/daten';
 
 describe('Kernloch (NA Tab. 234/1, TB S. 214)', () => {
   it('Feingewinde: D_B = d − P (Fussnote NA)', () => {
@@ -131,5 +132,32 @@ describe('Machine World 2.1: Gewindemasse und Gewindearten', () => {
     const a = t.asks(t.gen()) as { v: number }[];
     expect(a[0].v).toBe(14);
     expect(a[1].v).toBe(2);
+  });
+});
+
+describe('Einschraubtiefe und Auslauf (NA S. 239, TB S. 90)', () => {
+  it('Faktoren 0,8 · d / 1 · d; Leichtmetall 1,6 · d liegt im Bereich 1 … 2 · d', () => {
+    expect(einschraub({ w: 0, d: 10, s: 10, a: 0 }).min).toBeCloseTo(8, 6);
+    expect(einschraub({ w: 1, d: 10, s: 10, a: 0 })).toMatchObject({ min: 10, l: 20, e: 7.3 });
+    expect(einschraub({ w: 2, d: 10, s: 12, a: 0 })).toMatchObject({ min: 16, l: 30 });
+  });
+  it('e₂ ≈ 0,625 · e₁ und e₃ ≈ 1,6 · e₁ (M10: 4,6 und 11,7 mm)', () => {
+    expect(einschraub({ w: 1, d: 10, s: 10, a: 1 }).e).toBe(4.6);
+    expect(einschraub({ w: 1, d: 10, s: 10, a: 2 }).e).toBe(11.7);
+  });
+  it('Auslauf für alle Grössen der Regelgewinde-Tabelle bis M24', () => {
+    expect(AUSLAUF_TB).toEqual({ 6: 5.1, 8: 6.2, 10: 7.3, 12: 8.3, 16: 9.3, 20: 11.2, 24: 13.1 });
+  });
+});
+
+describe('Unterricht 16.12.: Gewinde ankreuzen (gw48, gw49)', () => {
+  it('gw48 hat genau eine richtige Zeichnung, gw49 eine oder zwei', () => {
+    const t = (id: string) => AUFGABEN_SCHULE.find((x) => x.id === id)!;
+    const gut = (r: string[]) => r.filter((x) => x === 'ansicht' || x === 'teilschnitt').length;
+    for (let n = 0; n < 200; n++) {
+      expect(gut((t('gw48').gen() as { reihe: string[] }).reihe)).toBe(1);
+      const g = gut((t('gw49').gen() as { reihe: string[] }).reihe);
+      expect(g === 1 || g === 2).toBe(true);
+    }
   });
 });

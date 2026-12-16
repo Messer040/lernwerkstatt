@@ -47,8 +47,8 @@ export function massmerkmale(): SVGSVGElement {
       const y = y0 + 42 + j * rh;
       box(s, x, y, w, rh - 4);
       const [sym, ...rest] = z.split(' ');
-      txt(s, x + 8, y + 20, sym, { 'font-size': 17, 'font-weight': 700, fill: C.L });
-      txt(s, x + 62, y + 20, rest.join(' '), { 'font-size': 16, fill: C.INK });
+      txt(s, x + 8, y + 20, sym, { 'font-size': 17.5, 'font-weight': 700, fill: C.L });
+      txt(s, x + 62, y + 20, rest.join(' '), { 'font-size': 17.5, fill: C.INK });
     });
   });
   return s;

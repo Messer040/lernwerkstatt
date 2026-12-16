@@ -4,6 +4,7 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_S121 } from './aufgaben-s121';
 import { AUFGABEN_NA } from './aufgaben-na';
 import { AUFGABEN_MW } from './aufgaben-mw';
+import { AUFGABEN_SCHULE } from './aufgaben-schule';
 
 export const gewinde: Kapitel = {
   id: 'gewinde',
@@ -26,9 +27,9 @@ export const gewinde: Kapitel = {
     { name: 'Kernloch', f: 'Kernlochbohrer-Ø = d − P', g: 'P = Steigung, z. B. M10: P = 1,5 → 8,5 mm. Tabelle TB S. 214 rundet auf handelsübliche Bohrer: M8 6,8 · M12 10,2. Feingewinde M10×1,25 → 8,75' },
     { name: 'Gewindefreistich (TB S. 90)', f: 'Form A: d_g = d − x (h13) · Form C: d_g = D + 0,5 (H13)', g: 'Breite g₁ und Radius r aus der Tabelle; Form A/C Regelfall, B/D kurz. M16: ⌀13 h13×4,5×R1 und ⌀16,5 H13×8×R1' },
     { name: 'Bohrlochtiefe', f: 't₁ = b + e', g: 'e = Gewindeauslauf (Tabelle); Bohrspitze nicht mitgemessen' },
-    { name: 'Nutzbare Gewindetiefe (Richtwerte)', f: 'hochfester Stahl ≥ 0,8 · d · normaler Stahl ≥ 1,2 · d · Bunt- und Leichtmetalle ≥ 1,6 · d', g: 'hängt ab von Platz, Schraubenlänge und Festigkeit von Bauteil- und Schraubenwerkstoff; b wählt der Konstrukteur, gern etwas tiefer. NA S. 239 nennt für den Eingriff Le: hochfester Stahl min. 0,8 d, normaler Stahl min. 1 d, Bunt- und Leichtmetalle min. 1…2 d' },
+    { name: 'Nutzbare Gewindetiefe (Richtwerte)', f: 'hochfester Stahl min. 0,8 · d · normaler Stahl min. 1 · d · Bunt- und Leichtmetalle min. 1 … 2 · d', g: 'hängt ab von Platz, Schraubenlänge und Festigkeit von Bauteil- und Schraubenwerkstoff; b wählt der Konstrukteur, gern etwas tiefer. Werte nach NA S. 239 (tragende Gewindegänge Le). Das Buch 9.2.3 nennt 1,2 · d (normaler Stahl) und 1,6 · d (Bunt- und Leichtmetalle)' },
     { name: 'Schraubenlänge', f: 'l ≥ s + Einschraubtiefe', g: 's = Dicke der aufgeschraubten Platte; Normlänge wählen, b ≥ l − s' },
-    { name: 'Gewindeauslauf e (Grundloch)', f: 'M10: e₁ = 7,3 · e₂ = 4,6 · e₃ = 11,6 mm', g: 'e₁ Regel, e₂ kurz, e₃ lang; Werte aus der Tabelle, hängen von Steigung, Platz und Bearbeitungsverfahren ab' },
+    { name: 'Gewindeauslauf e (Grundloch)', f: 'e₁: M8 6,2 · M10 7,3 · M12 8,3 · M16 9,3 mm &nbsp; e₂ ≈ 0,625 · e₁ &nbsp; e₃ ≈ 1,6 · e₁', g: 'e₁ Regel, e₂ kurz, e₃ lang (TB S. 90); Werte hängen von Steigung, Platz und Bearbeitungsverfahren ab' },
     { name: 'Freistich vereinfacht', f: '⌀d<sub>g</sub> Toleranz × Breite × R', g: 'aussen z. B. ⌀13 h13×4,5×R1 (M16), innen z. B. ⌀16,5 H13×8×R1 (M16); ausführlich als Einzelheit X (2:1)' },
     { name: 'Schraube vereinfacht (S. 121)', f: 'h₁ ≈ 0,7 · d · h₂ ≈ 0,8 · d · h₃ ≈ 0,2 · d · e ≈ 2 · d · s ≈ 0,87 · e', g: 'h₁ Schraubenkopfhöhe, h₂ Mutternhöhe, h₃ Scheibenhöhe, e Eckenmass, s Schlüsselweite, d Gewinde-Nenn-ø. Nur Zeichenwerte' },
     { name: 'Gewindefreistich (S. 121)', f: 'DIN 76-A aussen · DIN 76-D innen', g: 'bildlich (Einstich gezeichnet) oder sinnbildlich (nur Hinweis). Gewindeauslauf e₁ nach DIN 76-1, im Regelfall nicht gezeichnet' },
@@ -68,5 +69,5 @@ export const gewinde: Kapitel = {
     { wort: 'Befestigungs- und Bewegungsgewinde', erkl: 'Befestigung: Schrauben, Muttern. Bewegung: z. B. Spindeln an Maschinen.' },
   ],
   erkl: ERKL['gewinde'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA, ...AUFGABEN_MW],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA, ...AUFGABEN_MW, ...AUFGABEN_SCHULE],
 };

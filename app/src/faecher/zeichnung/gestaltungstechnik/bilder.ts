@@ -539,6 +539,64 @@ const fase: Motiv = (z, gut, zeigen) => {
   if (zeigen) { hinweis(z, 360, 150, gut ? 'Fasen führen ein' : 'Kanten: verkanten, Grat', gut); kreis(z, 316, 82, 22, gut); }
 };
 
+// ================================================================== Weitere Motive (16.12.2026)
+/** Hinterschnitt am Gussteil: innen breiter als an der Öffnung. Besser: Hohlraum öffnet sich nach unten. */
+const hinterschnitt: Motiv = (z, gut, zeigen) => {
+  H(z, gut
+    ? 'M170,40 L490,40 L500,165 L462,165 L452,78 L208,78 L198,165 L160,165 Z'
+    : 'M170,40 L490,40 L500,165 L400,165 L400,130 L456,130 L452,78 L208,78 L204,130 L260,130 L260,165 L160,165 Z');
+  pf(z, 330, 158, 330, 98, 'L');
+  T(z, 342, 150, 'Ausheben', { fill: C.L, 'font-size': 19 });
+  if (zeigen) {
+    if (gut) hinweis(z, 330, 195, 'Form lässt sich ausheben: kein Kern', true, mitte);
+    else { kreis(z, 232, 130, 26); kreis(z, 428, 130, 26); hinweis(z, 330, 195, 'Hinterschnitt: braucht einen Kern', false, mitte); }
+  }
+};
+/** Sicherungsringnut am Wellenende: Bund n zu schmal oder breit genug (TB S. 279). */
+const ringRand: Motiv = (z, gut, zeigen) => {
+  const xe = 540, n = gut ? 62 : 14, x = xe - n - 14;
+  ML(z, 105, 105, 605, 105);
+  W(z, `M130,50 L${x},50 L${x},66 L${x + 14},66 L${x + 14},50 L${xe - 5},50 L${xe},55 L${xe},155 L${xe - 5},160 L${x + 14},160 L${x + 14},144 L${x},144 L${x},160 L130,160 Z`);
+  P(z, `M${x},66 L${x},144 M${x + 14},66 L${x + 14},144`, { 'stroke-width': 2 });
+  for (const y of [32, 144]) add(z, el('rect', { x: x + 1, y, width: 12, height: 34, fill: '#d5dbe3', stroke: C.INK, 'stroke-width': 1.6 }));
+  H(z, `M${x - 150},14 L${x},14 L${x},50 L${x - 150},50 Z`);
+  pf(z, x - 120, 33, x - 30, 33, 'F');
+  T(z, x - 160, 36, 'Nabe', grau(ende));
+  L(z, x + 14, 162, x + 14, 196); L(z, xe, 157, xe, 196);
+  if (gut) mass(z, x + 14, 190, xe, 190, 'n', (x + 14 + xe) / 2, 184, mitte);
+  else { L(z, x - 14, 190, x + 14, 190, { 'marker-end': `url(#${mid(z.s)}D)` }); L(z, xe + 28, 190, xe, 190, { 'marker-end': `url(#${mid(z.s)}D)` }); T(z, xe + 34, 196, 'n', { fill: C.L, 'font-weight': 600 }); }
+  if (zeigen) { hinweis(z, 330, 190, gut ? 'n ≥ n min: Bund hält' : 'n zu klein: Bund bricht aus', gut, ende); kreis(z, xe - n / 2, 58, 22, gut); }
+};
+/** O-Ring in der Nut (Einzelheit): Nuttiefe h gleich gross wie d2 oder kleiner (TB S. 280). */
+const oringNut: Motiv = (z, gut, zeigen) => {
+  const yd = 60, h = gut ? 66 : 92, b = 132, x0 = 264; // Schnur ⌀ 88
+  H(z, `M120,16 L600,16 L600,${yd} L120,${yd} Z`);
+  H(z, `M120,${yd + 4} L${x0},${yd + 4} L${x0},${yd + h - 8} Q${x0},${yd + h} ${x0 + 8},${yd + h} L${x0 + b - 8},${yd + h} Q${x0 + b},${yd + h} ${x0 + b},${yd + h - 8} L${x0 + b},${yd + 4} L600,${yd + 4} L600,190 L120,190 Z`);
+  if (gut) add(z, el('rect', { x: x0 + 8, y: yd, width: 112, height: h, rx: 30, fill: '#3c4650', stroke: C.INK, 'stroke-width': 1.5 }));
+  else add(z, el('circle', { cx: x0 + 66, cy: yd + h - 44, r: 44, fill: '#3c4650', stroke: C.INK, 'stroke-width': 1.5 }));
+  add(z, el('rect', { x: 408, y: 100, width: 190, height: 30, fill: '#fff' }));
+  T(z, 592, 122, 'Einzelheit, Nut', grau(ende));
+  if (zeigen) {
+    add(z, el('rect', { x: 124, y: 158, width: 420, height: 30, fill: '#fff' }));
+    hinweis(z, 132, 180, gut ? 'h kleiner als d₂: Ring wird gepresst' : 'h zu gross: Spalt, keine Pressung', gut);
+    if (!gut) kreis(z, x0 + 66, yd + 3, 20);
+  }
+};
+/** Stahlschraube in einem Aluminiumteil: direkter Kontakt oder mit Isolierung (FK S. 537–538). */
+const kontakt: Motiv = (z, gut, zeigen) => {
+  H(z, 'M130,86 L318,86 L318,180 L130,180 Z'); H(z, 'M382,86 L570,86 L570,180 L382,180 Z');
+  const iso = { fill: C.M, stroke: C.INK, 'stroke-width': 1.2 };
+  if (gut) { P(z, 'M286,76 L414,76 L414,86 L382,86 L382,178 L372,178 L372,86 L328,86 L328,178 L318,178 L318,86 L286,86 Z', iso); }
+  const y = gut ? 76 : 86;
+  W(z, `M296,${y} L296,${y - 30} L404,${y - 30} L404,${y} Z`); W(z, `M328,${y} L328,192 L372,192 L372,${y} Z`);
+  ML(z, 350, 24, 350, 202);
+  T(z, 150, 70, 'Aluminium', grau()); T(z, 560, 70, 'Stahlschraube', grau(ende));
+  if (zeigen) {
+    if (gut) hinweis(z, 350, 30, 'Isolierhülse und Scheibe trennen', true, mitte);
+    else { kreis(z, 300, 90, 20); kreis(z, 400, 90, 20); hinweis(z, 350, 36, 'Alu wird aufgelöst', false, mitte); }
+  }
+};
+
 export const MOTIVE = {
   wanddicke, ecken, formschraege, knoten, arbeitsleisten,
   biegeradius, bohrungBiege, walzrichtung, faserverlauf,
@@ -546,6 +604,7 @@ export const MOTIVE = {
   absatzRadius, entlastungskerbe, ringOrt, rippe,
   lagerKehle, rwdr, klemmlaenge,
   nahtUebergang, nahtKreuzung, zugaenglich, kleben, loeten, spalt,
+  hinterschnitt, ringRand, oringNut, kontakt,
   lagerMontage, passstifte, verwechslung, schluessel, pruefmass, fase,
 } satisfies Record<string, Motiv>;
 export type MotivName = keyof typeof MOTIVE;

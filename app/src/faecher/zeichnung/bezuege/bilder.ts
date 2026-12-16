@@ -13,7 +13,7 @@ export function bezugElement(namen: boolean): SVGSVGElement {
   const s = blatt(300, 'Bezugselement und Bezug');
   // Messtisch
   s.append(el('rect', { x: 130, y: 214, width: 380, height: 34, fill: '#d9dde3', stroke: C.INK, 'stroke-width': 1.6 }));
-  txt(s, 320, 238, 'Messtisch', { 'text-anchor': 'middle', 'font-size': 13, fill: C.GRAU });
+  txt(s, 320, 238, 'Messtisch', { 'text-anchor': 'middle', 'font-size': 17, fill: C.GRAU });
   // Teil mit welliger Unterseite (übertrieben gezeichnet); tiefste Punkte berühren den Tisch
   const xs: number[] = [];
   // Teil schmaler (170–470), damit Nummern und Schrift am Handy gross sind
@@ -37,13 +37,13 @@ export function bezugElement(namen: boolean): SVGSVGElement {
   nr(540, 196, '2', 490, 214);
   nr(110, 90, '3', 170, 130);
   if (namen) {
-    txt(s, 124, 214, 'reale Fläche', { 'text-anchor': 'end', 'font-size': 13, fill: C.M });
-    txt(s, 124, 230, '(Bezugselement)', { 'text-anchor': 'end', 'font-size': 13, fill: C.M });
-    txt(s, 515, 240, 'Bezug A', { 'font-size': 13, fill: C.M });
-    txt(s, 515, 256, '(ideale Ebene)', { 'font-size': 13, fill: C.M });
-    txt(s, 132, 96, 'Werkstück', { 'font-size': 13, fill: C.GRAU });
+    txt(s, 14, 268, '1: reale Fläche', { 'font-size': 17, fill: C.M });
+    txt(s, 14, 290, '(Bezugselement)', { 'font-size': 17, fill: C.M });
+    txt(s, 510, 268, '2: Bezug A', { 'font-size': 17, fill: C.M });
+    txt(s, 510, 290, '(ideale Ebene)', { 'font-size': 17, fill: C.M });
+    txt(s, 132, 96, 'Werkstück', { 'font-size': 17, fill: C.GRAU });
   }
-  txt(s, 320, 290, 'Unebenheit stark übertrieben gezeichnet', { 'text-anchor': 'middle', 'font-size': 12, fill: C.GRAU });
+  txt(s, 320, 290, 'Unebenheit stark übertrieben gezeichnet', { 'text-anchor': 'middle', 'font-size': 17, fill: C.GRAU });
   return s;
 }
 
@@ -77,7 +77,7 @@ export function dreiRahmen(reihe: number[]): SVGSVGElement {
   reihe.forEach((r, i) => {
     const y = 30 + i * 62;
     s.append(el('circle', { cx: 60, cy: y + 15, r: 13, fill: '#fff', stroke: C.L, 'stroke-width': 1.4 }));
-    txt(s, 60, y + 20, String(i + 1), { 'text-anchor': 'middle', 'font-size': 14, fill: C.L });
+    txt(s, 60, y + 20, String(i + 1), { 'text-anchor': 'middle', 'font-size': 17, fill: C.L });
     indikator(s, 100, y, DREI_RAHMEN[r]);
   });
   return s;

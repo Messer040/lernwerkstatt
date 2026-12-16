@@ -4,6 +4,7 @@ import { task, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 import { aussengewinde, baugruppe, freistich, innengewinde, vierKreise, type Kreisart } from './bilder';
+import { AUSLAUF_ART, AUSLAUF_TB, einschraub } from './daten';
 
 const reihen = (n = 4) => [...Array(n)].map(() => mische(5));
 /** Regelgewinde: Nenndurchmesser d und Steigung P in mm. */
@@ -160,47 +161,54 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'gw10', karte: 'bemassen', stufe: 2, familie: 'kette', src: 'nach Buch 9.2.3 und Beispiel Lehrer',
+    id: 'gw10', karte: 'bemassen', stufe: 2, familie: 'kette', src: 'nach NA S. 239, TB S. 90, Buch 9.2.3 und Beispiel Lehrer',
     title: 'Einschraubtiefe und Schraubenlänge',
-    gen: () => ({ w: pick([0, 1, 2]), d: 10, s: pick([8, 10, 12, 15, 20]), a: pick([0, 1, 2]), e: [7.3, 4.6, 11.6][0] }),
+    gen: () => {
+      const d = pick([8, 10, 10, 12, 16]);
+      return { w: pick([0, 1, 2]), d, s: pick([8, 10, 12, 15, 20].filter((s) => s >= Math.min(d, 15))), a: pick([0, 1, 2]) };
+    },
     draw: (p) => innengewinde({ m: 'M' + p.d, b: 'b', t: 't₁' }),
     text: (p) => {
       const W = ['hochfestem Stahl', 'normalem Stahl', 'Aluminium (Leichtmetall)'][p.w];
-      return `Eine Platte (Dicke s = ${p.s} mm) wird mit einer Sechskantschraube M${p.d} auf ein Bauteil aus ${W} geschraubt. Richtwerte: hochfester Stahl 0,8 · d, normaler Stahl 1,2 · d, Bunt- und Leichtmetalle 1,6 · d. Normlängen: 16, 20, 25, 30, 35, 40, 45, 50, 55, 60 mm. Gewindeauslauf M10 (Tabelle): Regel e₁ = 7,3 mm, kurz e₂ = 4,6 mm, lang e₃ = 11,6 mm. Hier gilt: ${['Regel', 'kurz (wenig Platz)', 'lang'][p.a]}.`;
+      return `Eine Platte (Dicke s = ${p.s} mm) wird mit einer Sechskantschraube M${p.d} auf ein Bauteil aus ${W} geschraubt. Tragende Gewindegänge L<sub>e</sub> nach Normen-Auszug: hochfester Stahl min. 0,8 · d, normaler Stahl min. 1 · d, Bunt- und Leichtmetalle min. 1 … 2 · d. ${p.w === 2 ? 'Wir wählen hier 1,6 · d wie im Unterricht. ' : ''}Normlängen: 16, 20, 25, 30, 35, 40, 45, 50, 55, 60 mm. Gewindeauslauf e₁ (Regel): M8 6,2 · M10 7,3 · M12 8,3 · M16 9,3 mm. Kurz: e₂ ≈ 0,625 · e₁. Lang: e₃ ≈ 1,6 · e₁. Hier gilt: <b>${AUSLAUF_ART[p.a]}</b>.`;
     },
     asks: (p) => {
-      const f = [0.8, 1.2, 1.6][p.w], min = f * p.d;
-      const l = [16, 20, 25, 30, 35, 40, 45, 50, 55, 60].find((x) => x - p.s >= min)!;
+      const { min, l, e } = einschraub(p);
       return [
-        { k: 'a) Mindest-Einschraubtiefe', unit: 'mm', v: min, d: 1 },
+        { k: 'a) Mindest-Einschraubtiefe L<sub>e</sub>', unit: 'mm', v: min, d: 1 },
         { k: 'b) kürzeste passende Schraubenlänge l', unit: 'mm', v: l },
         { k: 'c) nutzbare Gewindetiefe b mindestens', unit: 'mm', v: l - p.s },
-        { k: 'd) Bohrlochtiefe t₁ (mit diesem b)', unit: 'mm', v: l - p.s + [7.3, 4.6, 11.6][p.a], d: 1 },
+        { k: 'd) Gewindeauslauf e', unit: 'mm', v: e, d: 1 },
+        { k: 'e) Bohrlochtiefe t₁ (mit diesem b)', unit: 'mm', v: l - p.s + e, d: 1 },
       ];
     },
     fehler: (p) => {
-      const f = [0.8, 1.2, 1.6][p.w];
-      const l = [16, 20, 25, 30, 35, 40, 45, 50, 55, 60].find((x) => x - p.s >= f * p.d)!;
-      const out = [{ ask: 3, v: l - p.s, msg: 'Zur Gewindetiefe kommt noch der Auslauf: t₁ = b + e.' }];
-      if (p.a !== 0) out.push({ ask: 3, v: l - p.s + 7.3, msg: 'Das ist der Regelauslauf e₁. Hier ist ein anderer Auslauf verlangt.' });
-      if (Math.abs(f * p.d - p.d) > 0.02 * p.d) out.push({ ask: 0, v: p.d, msg: `Der Faktor hängt vom Werkstoff ab. Hier gilt ${fmt(f)} · d.` });
+      const { f, l, e } = einschraub(p);
+      const out = [{ ask: 4, v: l - p.s, msg: 'Zur Gewindetiefe kommt noch der Auslauf: t₁ = b + e.' }];
+      if (p.a !== 0) {
+        out.push({ ask: 3, v: AUSLAUF_TB[p.d], msg: 'Das ist der Regelauslauf e₁. Hier ist ein anderer Auslauf verlangt.' });
+        out.push({ ask: 4, v: l - p.s + AUSLAUF_TB[p.d], msg: `Hier ist der Auslauf ${fmt(e, 1)} mm, nicht der Regelauslauf e₁.` });
+      }
+      if (p.w === 1) out.push({ ask: 0, v: 1.2 * p.d, msg: '1,2 · d steht im Buch 9.2.3. Der Normen-Auszug verlangt für normalen Stahl mindestens 1 · d.' });
+      if (f !== 1) out.push({ ask: 0, v: p.d, msg: `Der Faktor hängt vom Werkstoff ab. Hier gilt ${fmt(f)} · d.` });
       return out;
     },
     tipps: () => ['Faktor nach Werkstoff wählen und mal d rechnen.', 'Die Schraube muss durch die Platte und dann noch mindestens so tief ins Gewinde: l ≥ s + Einschraubtiefe.', 'Die Schraube darf nicht auf den Grund stossen: b ≥ l − s, dann t₁ = b + e.'],
     loesung: (p) => {
-      const f = [0.8, 1.2, 1.6][p.w], min = f * p.d;
-      const l = [16, 20, 25, 30, 35, 40, 45, 50, 55, 60].find((x) => x - p.s >= min)!;
+      const { f, min, l, e } = einschraub(p);
       return [
-        `a) ${fmt(f)} · ${p.d} = ${fmt(min, 1)} mm`,
+        `a) L<sub>e</sub> = ${fmt(f)} · ${p.d} = ${fmt(min, 1)} mm`,
         `b) l ≥ ${p.s} + ${fmt(min, 1)} = ${fmt(p.s + min, 1)} mm → Normlänge ${l} mm`,
         `c) Die Schraube geht ${l} − ${p.s} = ${l - p.s} mm ins Gewinde. Also b ≥ ${l - p.s} mm. Der Konstrukteur darf etwas tiefer wählen.`,
-        `d) t₁ = b + e = ${l - p.s} + ${fmt([7.3, 4.6, 11.6][p.a], 1)} = ${fmt(l - p.s + [7.3, 4.6, 11.6][p.a], 1)} mm`,
+        p.a === 0 ? `d) Regelfall: e₁ = ${fmt(e, 1)} mm aus der Tabelle` : `d) ${p.a === 1 ? 'e₂ ≈ 0,625' : 'e₃ ≈ 1,6'} · ${fmt(AUSLAUF_TB[p.d], 1)} = ${fmt(e, 1)} mm`,
+        `e) t₁ = b + e = ${l - p.s} + ${fmt(e, 1)} = ${fmt(l - p.s + e, 1)} mm`,
+        'Hinweis: Das Buch 9.2.3 nennt 1,2 · d für normalen Stahl und 1,6 · d für Bunt- und Leichtmetalle. Damit bist du auf der sicheren Seite. Referenz ist der Normen-Auszug.',
       ];
     },
   }),
 
   task({
-    id: 'gw11', karte: 'bemassen', stufe: 1, familie: 'begruenden', src: 'nach Buch 9.2.3',
+    id: 'gw11', karte: 'bemassen', stufe: 1, familie: 'begruenden', src: 'nach NA S. 239 und Buch 9.2.3',
     title: 'Wovon hängen Gewindetiefe und Auslauf ab?',
     gen: () => ({ o: reihen() }),
     draw: () => innengewinde({ m: 'M10', b: 'b', t: 't₁' }),
@@ -213,11 +221,11 @@ export const AUFGABEN: Task[] = [
       ]),
       wahl('b) Welcher Werkstoff braucht die grösste Einschraubtiefe?', p.o[1], 'Aluminium (Leichtmetall)', [
         ['hochfester Stahl', 'Hochfester Stahl trägt schon ab 0,8 · d.'],
-        ['normaler Stahl', 'Normaler Stahl braucht 1,2 · d, Leichtmetall mehr.'],
+        ['normaler Stahl', 'Normaler Stahl braucht mindestens 1 · d, Leichtmetall bis 2 · d.'],
       ]),
     ],
-    tipps: () => ['Je weicher der Werkstoff, desto mehr Gänge müssen tragen.', 'Das Verfahren (Gewindebohren, Gewindeformen …) bestimmt den Auslauf, nicht die tragende Tiefe.', '0,8 · d, 1,2 · d, 1,6 · d'],
-    loesung: () => ['a) Das Bearbeitungsverfahren bestimmt den Gewindeauslauf e, nicht die nutzbare Tiefe. b hängt ab von Platz, Schraubenlänge und Festigkeit.', 'b) Bunt- und Leichtmetalle: mindestens 1,6 · d. Normaler Stahl 1,2 · d, hochfester Stahl 0,8 · d.'],
+    tipps: () => ['Je weicher der Werkstoff, desto mehr Gänge müssen tragen.', 'Das Verfahren (Gewindebohren, Gewindeformen …) bestimmt den Auslauf, nicht die tragende Tiefe.', 'Normen-Auszug: 0,8 · d, 1 · d, 1 … 2 · d'],
+    loesung: () => ['a) Das Bearbeitungsverfahren bestimmt den Gewindeauslauf e, nicht die nutzbare Tiefe. b hängt ab von Platz, Schraubenlänge und Festigkeit.', 'b) Bunt- und Leichtmetalle: mindestens 1 … 2 · d. Normaler Stahl 1 · d, hochfester Stahl 0,8 · d (Normen-Auszug). Das Buch 9.2.3 nennt 1,6 · d und 1,2 · d.'],
   }),
 
   task({

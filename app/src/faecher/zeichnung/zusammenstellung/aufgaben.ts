@@ -3,7 +3,7 @@
 import { task, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
-import { oringBild, passfederBild, rwdrSymbol, schraubenDarstellung, sicherungsring } from './normteile';
+import { mutterDarstellung, oringBild, passfederBild, rwdrSymbol, schraubenDarstellung, sicherungsring } from './normteile';
 import { POS, POS_NAME, WELLE_NAME, welle, winkelgetriebe, type Pos, type WellePos } from './bilder';
 
 const reihen = (n = 6) => [...Array(n)].map(() => mische(5));
@@ -215,6 +215,39 @@ export const NORMTEILE: Task[] = [
     ],
     tipps: () => ['Vergleiche den Kopf oben.', 'Vergleiche das Ende des Gewindes unten.', 'Vereinfacht heisst: nur das Nötigste, die Bezeichnung steht in der Stückliste.'],
     loesung: () => ['a) B ist vereinfacht.', 'b) Ohne Fasen, Kantenbögen und Gewindeauslauf. Die genaue Form sagt die Normbezeichnung in der Stückliste.'],
+  }),
+
+  task({
+    id: 'zs21', karte: 'stueckliste', stufe: 2, familie: 'bild', src: 'Darstellung nach NA S. 82 (eigene Zeichnung)',
+    title: 'Sechskantmutter im Halbschnitt',
+    gen: () => ({ o: reihen() }),
+    draw: () => mutterDarstellung({ raten: true, marken: true }),
+    loesungsbild: () => mutterDarstellung(),
+    text: () => 'Eine Sechskantmutter, zweimal gezeichnet. Links der Achse siehst du die Ansicht, rechts den Schnitt.',
+    asks: (p) => [
+      wahl('a) Linie 1', p.o[0], 'Kante des Sechskants', [
+        ['Kernlinie des Gewindes', 'Links ist die Ansicht. Das Gewinde liegt innen und ist dort nicht sichtbar.'],
+        ['Grenze des Schnitts', 'Zwischen Ansicht und Schnitt liegt die Mittellinie.'],
+        ['Trennfuge zweier Teile', 'Die Mutter ist ein einziges Teil.'],
+      ]),
+      wahl('b) Linie 2 (breit)', p.o[1], 'Kerndurchmesser', [
+        ['Nenndurchmesser', 'Der Nenndurchmesser ist beim Innengewinde die schmale Linie (3).'],
+        ['Flankendurchmesser', 'Den Flankendurchmesser zeichnet man nicht.'],
+        ['Schlüsselweite', 'Die Schlüsselweite misst man aussen über die Flächen.'],
+      ]),
+      wahl('c) Linie 3 (schmal)', p.o[2], 'Nenndurchmesser', [
+        ['Kerndurchmesser', 'Der Kerndurchmesser ist beim Innengewinde die breite Linie (2).'],
+        ['Flankendurchmesser', 'Den Flankendurchmesser zeichnet man nicht.'],
+        ['Schlüsselweite', 'Die Schlüsselweite misst man aussen über die Flächen.'],
+      ]),
+      wahl('d) Was lässt die vereinfachte Mutter B weg?', p.o[3], 'Fasen und Kantenbögen', [
+        ['Gewindelinien im Schnitt', 'Beide Gewindelinien sind auch in B gezeichnet.'],
+        ['Schraffur der Schnittfläche', 'Auch vereinfacht wird die Schnittfläche schraffiert.'],
+        ['Kanten des Sechskants', 'Die senkrechte Kante ist auch in B da.'],
+      ]),
+    ],
+    tipps: () => ['Innengewinde: Was beim Bohren entsteht, ist breit. Das Gewinde dahinter ist schmal.', 'Die Schraffur geht bis zur breiten Linie.', 'Vergleiche die Ecken und Ränder von A und B.'],
+    loesung: () => ['a) Sichtbare Körperkante des Sechskants, breite Volllinie.', 'b) Kerndurchmesser: breite Volllinie, c) Nenndurchmesser: schmale Volllinie. Beim Aussengewinde ist es umgekehrt.', 'Die Schraffur geht über die schmale Linie bis zur breiten Linie.', 'd) Ohne Fasen und Kantenbögen. Die genaue Form sagt die Normbezeichnung, z. B. 6kt-Mu ISO 4032-M10-8.'],
   }),
 
   task({

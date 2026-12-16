@@ -141,7 +141,7 @@ const b4 = task<O & { gp: number; m1: number; m2: number }>({
   id: 'bm4', karte: 'grundregeln', stufe: 2, familie: 'bild', title: 'Kantenzustand: Grat oder Abtrag?',
   gen: () => ({ o: reihen(), gp: pick([0.2, 0.3, 0.5]), m1: pick([0.1, 0.2]), m2: pick([0.4, 0.5]) }),
   draw: (p) => B.kanten(`+${fmt(p.gp)}`, [`−${fmt(p.m1)}`, `−${fmt(p.m2)}`]),
-  text: () => 'An zwei Aussenkanten steht eine Kantenangabe. Das Kantensymbol ist im Bild weggelassen. Plus heisst: Werkstoff darf über die Kante stehen. Minus heisst: Werkstoff wird abgetragen.',
+  text: () => 'An zwei Aussenkanten steht das Symbol für Werkstückkanten. Plus heisst: Werkstoff darf über die Kante stehen. Minus heisst: Werkstoff wird abgetragen.',
   asks: (p) => [
     wahl(`a) Was bedeutet +${fmt(p.gp)} an Kante 1?`, p.o[0], `Grat bis ${fmt(p.gp)} mm erlaubt`, [
       [`Fase von ${fmt(p.gp)} mm verlangt`, 'Eine Fase hätte eine eigene Bemassung. Plus heisst: Grat erlaubt.'],
@@ -1226,4 +1226,48 @@ const b31 = task<O & { a: number; b: number; c: number; T: number }>({
   },
 });
 
-export const AUFGABEN: Task[] = [b1, b2, b22, b23, b24, b3, b4, b29, b30, b5, b26, b6, b7, b8, b27, b9, b10, b25, b11, b12, b28, b13, b14, b17, b18, b19, b21, b15, b16, b31, b20] as Task[];
+const b32 = task<O & B.LochAngaben>({
+  id: 'bm32', karte: 'grundregeln', stufe: 3, familie: 'bild', title: 'Lochangaben vollständig lesen',
+  src: 'Tabellenbuch S. 84',
+  gen: () => {
+    const [m, l, t] = pick([[8, 16, 22], [10, 20, 28], [12, 24, 33], [10, 15, 23], [8, 12, 19]]);
+    const [D, d] = pick([[12, 10], [14, 12], [10, 8], [16, 12], [12, 8]]);
+    return { o: reihen(), m, l, t, D, d, ml: pick([8, 10, 12]), ll: pick([10, 12, 15, 18]) };
+  },
+  draw: (p) => B.lochAngaben(p),
+  loesungsbild: (p) => B.lochAngaben(p, true),
+  text: () => 'Eine Platte von 40 mm Dicke hat drei Löcher. Sie sind vereinfacht dargestellt und vereinfacht bemasst. Lies die Angaben.',
+  asks: (p) => [
+    { k: 'a) Nr. 1: Gewindelänge', unit: 'mm', v: p.l, d: 0, tol: 0.001 },
+    { k: 'b) Nr. 1: Bohrlochtiefe', unit: 'mm', v: p.t, d: 0, tol: 0.001 },
+    { k: 'c) Nr. 2: Wie tief ist die Fase (axial gemessen)?', unit: 'mm', v: (p.D - p.d) / 2, d: 1, tol: 0.001 },
+    wahl('d) Nr. 3: Wie tief ist das Kernloch?', p.o[0], 'durch die ganze Platte', [
+      [`${p.ll} mm, gleich tief wie das Gewinde`, `${p.ll} mm ist nur die Gewindelänge. Ohne zweite Zahl nach dem Schrägstrich wird durchgebohrt.`],
+      [`${p.ll} mm plus Gewindeauslauf`, 'Eine Bohrlochtiefe stünde nach dem Schrägstrich. Ohne sie wird durchgebohrt.'],
+      ['nicht angegeben, nach Wahl der Werkstatt', 'Die Regel ist klar: Löcher ohne Tiefenangabe werden durchgebohrt.'],
+    ]),
+    wahl('e) Nr. 3: Was heisst «LH»?', p.o[1], 'Linksgewinde', [
+      ['Langloch', 'Ein Langloch ist kein Gewinde. LH kommt von «left hand».'],
+      ['Feingewinde', 'Ein Feingewinde erkennt man an der Steigung, z. B. M10×1.'],
+      ['Lochhöhe', 'LH kommt von «left hand»: Linksgewinde.'],
+    ]),
+  ],
+  fehler: (p) => [
+    { ask: 0, v: p.t, msg: 'Zuerst steht die Gewindelänge, nach dem Schrägstrich die Bohrlochtiefe.' },
+    { ask: 1, v: p.l, msg: 'Das ist die Gewindelänge. Die Bohrlochtiefe steht nach dem Schrägstrich.' },
+    { ask: 2, v: p.D - p.d, msg: 'Das ist der Unterschied der Durchmesser. Je Seite ist es die Hälfte.' },
+  ],
+  tipps: () => [
+    'Gewindeloch: Gewinde × Gewindelänge / Bohrlochtiefe.',
+    'Senkung 90°: Jede Seite liegt unter 45°. Tiefe = halber Unterschied der Durchmesser.',
+    'Fehlt die Tiefe des Lochs, dann wird durchgebohrt.',
+  ],
+  loesung: (p) => [
+    `a) M${p.m} × ${p.l}/${p.t}: Gewindelänge ${p.l} mm. b) Bohrlochtiefe ${p.t} mm (ohne Bohrerspitze).`,
+    `c) (${p.D} − ${p.d}) : 2 = ${fmt((p.D - p.d) / 2)} mm. Ausführlich bemasst: Fase ${fmt((p.D - p.d) / 2)} × 45°.`,
+    `d) M${p.ml}-LH × ${p.ll}: Gewindelänge ${p.ll} mm, das Kernloch geht durch die ganze Platte.`,
+    'e) LH = Linksgewinde (left hand).',
+  ],
+});
+
+export const AUFGABEN: Task[] = [b1, b2, b22, b23, b24, b3, b4, b29, b32, b30, b5, b26, b6, b7, b8, b27, b9, b10, b25, b11, b12, b28, b13, b14, b17, b18, b19, b21, b15, b16, b31, b20] as Task[];
