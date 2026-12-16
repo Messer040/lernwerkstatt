@@ -31,6 +31,17 @@ export const FREISTICH_TB: Record<number, { P: number; r: number; xa: number; gA
   24: { P: 3, r: 1.6, xa: 4.4, gA: 6.7, gC: 12 },
 };
 
+/** Gewindeauslauf e₁ im Grundloch, Regelfall (TB S. 90, DIN 76-1). Kurz e₂ ≈ 0,625 · e₁, lang e₃ ≈ 1,6 · e₁. */
+export const AUSLAUF_TB: Record<number, number> = { 6: 5.1, 8: 6.2, 10: 7.3, 12: 8.3, 16: 9.3, 20: 11.2, 24: 13.1 };
+export const AUSLAUF_ART = ['Regel (e₁)', 'kurz, wenig Platz (e₂)', 'lang (e₃)'];
+/** Einschraubtiefe nach Werkstoff (NA S. 239, w: 0 hochfest, 1 normal, 2 Leichtmetall mit gewähltem Faktor 1,6), Schraubenlänge und Auslauf. */
+export function einschraub(p: { w: number; d: number; s: number; a: number }) {
+  const f = [0.8, 1, 1.6][p.w], min = f * p.d;
+  const l = [16, 20, 25, 30, 35, 40, 45, 50, 55, 60].find((x) => x - p.s >= min - 1e-9)!;
+  const e = Math.round(AUSLAUF_TB[p.d] * [1, 0.625, 1.6][p.a] * 10) / 10;
+  return { f, min, l, e };
+}
+
 const r2 = (x: number) => Math.round(x * 100) / 100;
 
 /** Freistich am Aussengewinde, Form A: d_g, Breite g₁, Radius r. */

@@ -65,7 +65,7 @@ const artVon = (Smin: number, Smax: number): Art => (Smin >= 0 ? 'Spielpassung' 
 const ART_WHY: Record<Art, string> = {
   Spielpassung: 'Spielpassung: Das Toleranzfeld der Bohrung liegt ganz über dem der Welle. Es bleibt immer Spiel.',
   Übergangspassung: 'Übergangspassung: Die Felder überdecken sich. Je nach Teil gibt es Spiel oder Übermass.',
-  Übermasspassung: 'Übermasspassung (Presspassung): Das Wellenfeld liegt ganz über dem Bohrungsfeld. Es gibt immer Übermass.',
+  Übermasspassung: 'Übermasspassung (in der Schule auch «Presspassung»): Das Wellenfeld liegt ganz über dem Bohrungsfeld. Es gibt immer Übermass.',
 };
 const artFrage = (k: string, o: number[], art: Art) =>
   wahl(k, o, art, PASSART.filter((a) => a !== art).map((a) => [a, ART_WHY[art]] as [string, string]));

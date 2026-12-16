@@ -12,7 +12,7 @@ export const passungen: Kapitel = {
     { name: 'Einheiten', f: '1 mm = 1000 µm', g: 'ISO-Tabellen zeigen Abmasse in µm, die Zeichnung in mm' },
     { name: 'Höchstspiel', f: 'P<sub>SH</sub> = G<sub>oB</sub> − G<sub>uW</sub> = ES − ei', g: 'grösste Bohrung minus kleinste Welle (früher: Grösstspiel)' },
     { name: 'Mindestspiel', f: 'P<sub>SM</sub> = G<sub>uB</sub> − G<sub>oW</sub> = EI − es', g: 'kleinste Bohrung minus grösste Welle (früher: Kleinstspiel)' },
-    { name: 'Übermass', f: 'P<sub>ÜH</sub> = G<sub>uB</sub> − G<sub>oW</sub> &nbsp;·&nbsp; P<sub>ÜM</sub> = G<sub>oB</sub> − G<sub>uW</sub>', g: 'Höchst- und Mindestübermass. Immer Bohrung − Welle: Übermass ist negativ' },
+    { name: 'Übermass', f: 'P<sub>ÜH</sub> = G<sub>uB</sub> − G<sub>oW</sub> &nbsp;·&nbsp; P<sub>ÜM</sub> = G<sub>oB</sub> − G<sub>uW</sub>', g: 'Höchst- und Mindestübermass bei der Übermasspassung (in der Schule auch «Presspassung»). Immer Bohrung − Welle: Übermass ist negativ' },
     { name: 'Passtoleranz', f: 'P<sub>T</sub> = T<sub>B</sub> + T<sub>W</sub>', g: 'Spielpassung: P_SH − P_SM. Übermasspassung: Betrag P_ÜH − Betrag P_ÜM. Übergangspassung: P_SH + Betrag P_ÜH' },
     { name: 'Toleranzklasse', f: '⌀30 H7', g: '30 = Nennmass, H = Grundabmass (Lage des Toleranzfelds; gross: Bohrung, klein: Welle), 7 = Grundtoleranzgrad IT7' },
     { name: 'Grundtoleranz', f: 'IT = k · i &nbsp;·&nbsp; i = 0,45 · ∛D + 0,001 · D &nbsp;·&nbsp; D = √(D<sub>1</sub> · D<sub>2</sub>)', g: 'i in µm, D in mm (geometrisches Mittel des Nennmassbereichs). k: IT6 = 10, IT7 = 16, IT8 = 25, IT9 = 40. Gilt bis 500 mm' },

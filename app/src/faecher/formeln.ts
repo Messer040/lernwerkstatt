@@ -756,7 +756,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     gw19: ['d = Mass : Faktor'],
     gw4: ['D_Kern ≈ d − P'],
     gw5: ['b ≥ 0,8 · d', 't₁ = b + e'],
-    gw10: ['Einschraubtiefe = 1,2 · d', 'l ≥ s + Einschraubtiefe', 't₁ = b + e'],
+    gw10: ['L_e = Faktor · d', 'l ≥ s + L_e', 'b ≥ l − s', 't₁ = b + e'],
     gw12: [],
     gw25: ['a ≈ d : 10', 'a_min = grösserer Wert von 2 · Linienbreite und 0,7 mm'],
     gw27: ['Kernloch-Bohrer = d − P'],

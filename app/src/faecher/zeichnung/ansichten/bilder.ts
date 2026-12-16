@@ -87,15 +87,15 @@ export function anordnungBild(k: Koerper, methode: 1 | 3, o: { ids?: AnsichtId[]
 // ================================================================= Sinnbild
 /**
  * Sinnbild der Projektionsmethode (Kegelstumpf mit Ansicht von der Seite). h = Schrifthöhe in Bildeinheiten.
- * TB S. 71: H = 2 · h, Linienbreite d = 0,1 · h. Methode 1: schmales Ende des Kegelstumpfs zeigt von den Kreisen weg,
+ * TB S. 71 (Seitenbild verglichen 16.12.): H = 2 · h, Kegelstumpf H lang, Abstand zu den Kreisen 3 · d, Linienbreite d = 0,1 · h. Methode 1: schmales Ende des Kegelstumpfs zeigt von den Kreisen weg,
  * Methode 3: zu den Kreisen hin (Kreise = Ansicht von der schmalen Seite).
  */
 export function sinnbild(s: S, methode: 1 | 3, x: number, cy: number, h: number, o: { masse?: boolean } = {}) {
   // TB S. 71: Methode 1 = Kegelstumpf links, Kreise rechts. Methode 3 = Kreise links, Kegelstumpf rechts.
   // In beiden Fällen ist das schmale Ende des Kegelstumpfs links.
-  const H = 2 * h, d = Math.max(1.4, 0.1 * h), lang = H * 1.1, kl = h / 2, gr = H / 2;
-  const xf = methode === 1 ? x : x + H + 0.6 * H; // linkes Ende Kegelstumpf
-  const xk = methode === 1 ? x + lang + 0.6 * H + gr : x + gr; // Mitte Kreise
+  const H = 2 * h, d = Math.max(1.4, 0.1 * h), lang = H, luecke = 3 * 0.1 * h, kl = h / 2, gr = H / 2;
+  const xf = methode === 1 ? x : x + H + luecke; // linkes Ende Kegelstumpf
+  const xk = methode === 1 ? x + lang + luecke + gr : x + gr; // Mitte Kreise
   const ende = methode === 1 ? xk + gr : xf + lang;
   s.append(el('path', { d: `M${xf},${cy - kl} L${xf + lang},${cy - gr} L${xf + lang},${cy + gr} L${xf},${cy + kl} Z`, fill: 'none', stroke: C.INK, 'stroke-width': d, 'stroke-linejoin': 'round' }));
   s.append(el('circle', { cx: xk, cy, r: gr, fill: 'none', stroke: C.INK, 'stroke-width': d }));
