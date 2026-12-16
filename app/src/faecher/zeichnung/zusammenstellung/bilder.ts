@@ -35,8 +35,8 @@ const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
 function posNr(s: S, n: string, x: number, y: number, zx: number, zy: number) {
   s.append(el('line', { x1: x, y1: y, x2: zx, y2: zy, stroke: C.L, 'stroke-width': 1.2 }));
   s.append(el('circle', { cx: zx, cy: zy, r: 3, fill: C.L }));
-  s.append(el('circle', { cx: x, cy: y, r: 13, fill: '#fff', stroke: C.L, 'stroke-width': 1.6 }));
-  txt(s, x, y + 5, n, { 'font-size': 15, 'text-anchor': 'middle', 'font-weight': 700, fill: C.L });
+  s.append(el('circle', { cx: x, cy: y, r: 14, fill: '#fff', stroke: C.L, 'stroke-width': 1.6 }));
+  txt(s, x, y + 6, n, { 'font-size': 17, 'text-anchor': 'middle', 'font-weight': 700, fill: C.L });
 }
 
 /** Wälzlager im Schnitt: Ringe schraffiert, Wälzkörper nicht geschnitten. kegel = Kegelrollenlager. */

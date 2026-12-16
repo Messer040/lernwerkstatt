@@ -1,6 +1,6 @@
 // Bilder zu zwei Unterrichtsaufgaben (Elias, 16.12.2026): «Gewinde richtig oder falsch?» und «Schraubenverbindung im Schnitt skizzieren».
 // Eigene Motive (Zapfen links, Bund rechts; Klemmleiste auf Platte), keine Buchbilder.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, massH, massV, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.4, N = 1, STRICH = '7 4';
@@ -123,6 +123,59 @@ export function verbindung(o: { fehler?: VerbindungFehler } = {}): S {
     txt(s, x + (x < zx ? -10 : 10), y + 8, n, { 'font-size': 24, 'text-anchor': x < zx ? 'end' : 'start' });
   };
   nr('1', 130, 270, 60, 240); nr('2', 210, 80, 130, 60); nr('3', X + 12, 150, 560, 110);
+  return s;
+}
+
+// ============================================================ Verschraubte Teile von vorne, Stehbolzen
+/** Draufsicht A–D: 'bolzen' = Bolzen steht vor, 'mutter' = Bolzenende liegt tiefer als die Fläche, die anderen sind falsch. */
+export type StirnArt = 'bolzen' | 'mutter' | 'beideBreit' | 'kernStrich';
+/** Oben zwei Schnitte (1: Bolzen steht vor, 2: Bolzen liegt zurück), unten vier Draufsichten A–D (Regel NA S. 83). */
+export function stirnansicht(arten: StirnArt[]): S {
+  const s = blatt(400, 'Bolzen in einem Gewindeloch: zwei Schnitte und vier Draufsichten');
+  const h = schraffur(s, 'sa', 45, 10), ra = 28, rk = 23;
+  const L = (x1: number, y1: number, x2: number, y2: number, w = B) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w }));
+  const achse = (x1: number, y1: number, x2: number, y2: number) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': '18 4 3 4' }));
+  const schnitt = (x: number, vor: boolean, nr: string) => {
+    const yo = 70, yu = 130, ye = vor ? 36 : 94, yb = 196;
+    s.append(el('rect', { x: x - 90, y: yo, width: 180, height: yu - yo, fill: h, stroke: C.INK, 'stroke-width': B }));
+    if (!vor) { // freies Innengewinde über dem Bolzen
+      s.append(el('rect', { x: x - rk, y: yo, width: 2 * rk, height: ye - yo, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
+      for (const v of [-1, 1]) L(x + v * ra, yo, x + v * ra, ye, N);
+    }
+    s.append(el('path', { d: `M${x - ra},${yb} V${ye + 5} L${x - rk},${ye} H${x + rk} L${x + ra},${ye + 5} V${yb} C${x + 10},${yb + 10} ${x - 10},${yb - 10} ${x - ra},${yb} Z`, fill: '#fff', stroke: C.INK, 'stroke-width': B, 'stroke-linejoin': 'round' }));
+    L(x - ra, ye + 5, x + ra, ye + 5);
+    for (const v of [-1, 1]) L(x + v * rk, ye, x + v * rk, yb - 2, N);
+    achse(x, 20, x, yb + 14);
+    txt(s, x - 112, 106, nr, { 'font-size': 24, 'text-anchor': 'middle', 'font-weight': 700, fill: C.L });
+  };
+  schnitt(190, true, '1'); schnitt(470, false, '2');
+  const bogen = (x: number, y: number, r: number) => s.append(el('path', { d: `M${x + r * 0.17},${y - r * 0.985} A${r},${r} 0 1 0 ${x + r * 0.985},${y + r * 0.17}`, fill: 'none', stroke: C.INK, 'stroke-width': N }));
+  const kreis = (x: number, y: number, r: number, w: number, dash?: string) => s.append(el('circle', { cx: x, cy: y, r, fill: 'none', stroke: C.INK, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': dash } : {}) }));
+  arten.forEach((a, i) => {
+    const x = 95 + i * 150, y = 310;
+    s.append(el('rect', { x: x - 62, y: y - 46, width: 124, height: 92, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
+    if (a === 'bolzen') { kreis(x, y, ra, B); bogen(x, y, rk - 1); }
+    if (a === 'mutter') { kreis(x, y, rk, B); bogen(x, y, ra + 1); }
+    if (a === 'beideBreit') { kreis(x, y, ra, B); kreis(x, y, rk - 1, B); }
+    if (a === 'kernStrich') { kreis(x, y, ra, B); kreis(x, y, rk - 1, N, STRICH); }
+    achse(x - ra - 10, y, x + ra + 10, y); achse(x, y - ra - 10, x, y + ra + 10);
+    txt(s, x, 386, 'ABCD'[i], { 'font-size': 24, 'text-anchor': 'middle', 'font-weight': 700, fill: C.L });
+  });
+  return s;
+}
+
+/** Stehbolzen mit Linksgewinde links und Rechtsgewinde rechts, bemasst (Längen in mm). */
+export function stehbolzen(p: { d: number; l1: number; l2: number; L: number }): S {
+  const s = blatt(260, 'Stehbolzen mit zwei Gewinden');
+  const k = 400 / p.L, x0 = 120, x1 = 520, ya = 110, ra = 34, rk = 28, g1 = x0 + p.l1 * k, g2 = x1 - p.l2 * k;
+  const L = (a: number, b: number, c: number, d: number, w = B) => s.append(el('line', { x1: a, y1: b, x2: c, y2: d, stroke: C.INK, 'stroke-width': w }));
+  s.append(el('path', { d: `M${x0},${ya - rk} L${x0 + 6},${ya - ra} H${x1 - 6} L${x1},${ya - rk} V${ya + rk} L${x1 - 6},${ya + ra} H${x0 + 6} L${x0},${ya + rk} Z`, fill: '#eef2f7', stroke: C.INK, 'stroke-width': B, 'stroke-linejoin': 'round' }));
+  for (const x of [x0 + 6, g1, g2, x1 - 6]) L(x, ya - ra, x, ya + ra);
+  for (const v of [-1, 1]) { L(x0, ya + v * rk, g1, ya + v * rk, N); L(g2, ya + v * rk, x1, ya + v * rk, N); }
+  s.append(el('line', { x1: x0 - 14, y1: ya, x2: x1 + 14, y2: ya, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': '18 4 3 4' }));
+  massH(s, x0, g1, ya + ra + 34, String(p.l1), ya + ra); massH(s, g2, x1, ya + ra + 34, String(p.l2), ya + ra);
+  massH(s, x0, x1, ya + ra + 84, String(p.L), ya + ra);
+  massV(s, ya - ra, ya + ra, x0 - 44, `M${p.d}-LH`, x0 + 6); massV(s, ya - ra, ya + ra, x1 + 50, `M${p.d}`, x1 - 6);
   return s;
 }
 

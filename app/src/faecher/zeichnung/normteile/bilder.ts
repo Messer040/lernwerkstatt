@@ -1,6 +1,7 @@
 // @ts-nocheck
 // Bilder «Normteile und Formelemente» aus dem alten Zeichnungstrainer (ME), übernommen 03.12.2026, Schrift grösser.
 import { C, E, L, P, PATH, PG, T, svgS } from '../../../core/draw/alt';
+import { C as F, blatt, el, ref, txt } from '../../../core/draw/svg';
 
 export function scrIcon(g,x,y,k,n){const hd=(pts)=>P(g,pts);const sh=(x1,l,d=4)=>{P(g,[[x1,y-d/2],[x1+l,y-d/2],[x1+l,y+d/2],[x1,y+d/2]]);for(let t=x1+l*0.4;t<x1+l;t+=1.6)L(g,t,y-d/2,t+0.8,y+d/2,'thin');};
   if(k==='zyl'){P(g,[[x,y-4],[x+6,y-4],[x+6,y+4],[x,y+4],[x,y-4]]);L(g,x+1,y-1.5,x+3,y+1.5,'thin');sh(x+6,18);}
@@ -11,7 +12,7 @@ export function scrIcon(g,x,y,k,n){const hd=(pts)=>P(g,pts);const sh=(x1,l,d=4)=
   if(k==='blech'){P(g,[[x,y-3.5],[x+4,y-3.5],[x+4,y+3.5],[x,y+3.5],[x,y-3.5]]);PATH(g,`M${x+4},${y-2} L${x+20},${y-2} L${x+22},${y} L${x+20},${y+2} L${x+4},${y+2}`);for(let t=x+6;t<x+21;t+=2.4)L(g,t,y-3,t+1.2,y+3,'thin');}
   if(k==='schneid'){P(g,[[x,y-4],[x+5,y-4],[x+5,y+4],[x,y+4],[x,y-4]]);sh(x+5,16);L(g,x+15,y-2,x+21,y+1,'thin');L(g,x+17,y-2,x+21,y-0.5,'thin');}
   if(k==='drei'){P(g,[[x,y-4],[x+5,y-4],[x+5,y+4],[x,y+4],[x,y-4]]);sh(x+5,18,3.6);}
-  T(g,x+11,y+9,String(n),{'text-anchor':'middle',style:'font-size:3.6px;font-weight:700'});}
+  T(g,x+11,y+13.5,String(n),{'text-anchor':'middle',style:'font-size:8.2px;font-weight:700'});}
 
 /** Acht Schrauben 1–8 (Zylinder, Gewindestift, Pass-Schulter, Auge, Holz, Blech, Schneid, Dreikant). */
 export function schrauben() {
@@ -20,9 +21,26 @@ export function schrauben() {
   return svg;
 }
 
-/** Formelemente: Durchgangsbohrung, Gewinde-Sackloch, Senkung (Schnitt). */
+/** Formelemente im Schnitt: Durchgangsloch, Gewinde-Sackloch (Kernloch tiefer als das Gewinde), kegelige Senkung 90°. */
 export function formelemente() {
-const {svg,g}=svgS(190,40);svg.setAttribute('viewBox','4 4 186 37');PG(g,[[10,10],[60,10],[60,30],[10,30]]);g.appendChild(E('rect',{x:30,y:10,width:8,height:20,fill:'#fff',stroke:'#000','stroke-width':.5}));T(g,35,37,'Durchgang',{'text-anchor':'middle',style:'font-size:4px'});
- PG(g,[[75,10],[125,10],[125,30],[75,30]]);g.appendChild(E('rect',{x:96,y:10,width:8,height:14,fill:'#fff',stroke:'#000','stroke-width':.5}));P(g,[[96,24],[100,27],[104,24]]);L(g,94.8,10,94.8,24,'thin');L(g,105.2,10,105.2,24,'thin');T(g,100,37,'Gewinde (Sackloch)',{'text-anchor':'middle',style:'font-size:4px'});
- PG(g,[[140,10],[185,10],[185,30],[140,30]]);g.appendChild(E('polygon',{points:'154,10 170,10 166,15 166,30 158,30 158,15',fill:'#fff',stroke:'#000','stroke-width':.5}));T(g,162,37,'Senkung',{'text-anchor':'middle',style:'font-size:4px'});return svg;
+  const s = blatt(196, 'Drei Formelemente im Schnitt: Durchgangsloch, Gewindesackloch, Senkung');
+  const yo = 34, yu = 144, B = 180, breit = 2.4, schmal = 1.1;
+  const weg = (d: string, w = breit, fill = 'none') => s.append(el('path', { d, fill, stroke: w ? F.INK : 'none', 'stroke-width': w, 'stroke-linejoin': 'round' }));
+  const mitte = (x: number, y2: number) => s.append(el('line', { x1: x, y1: yo - 16, x2: x, y2, stroke: F.INK, 'stroke-width': schmal, 'stroke-dasharray': '18 4 3 4' }));
+  const name = (x: number, t: string) => txt(s, x, 182, t, { 'font-size': 18, 'text-anchor': 'middle' });
+  const platte = (x: number) => s.append(el('rect', { x, y: yo, width: B, height: yu - yo, fill: ref(s, 'hat'), stroke: F.INK, 'stroke-width': breit }));
+  // Durchgangsloch
+  platte(20);
+  weg(`M90,${yo} V${yu} M130,${yo} V${yu}`); weg(`M90,${yo} H130 V${yu} H90 Z`, breit, '#fff');
+  mitte(110, yu + 10); name(110, 'Durchgang');
+  // Gewindesackloch: Kernloch breit, Gewinde-Aussendurchmesser schmal, Gewindegrenze breit, Bohrspitze 120°
+  platte(230);
+  weg(`M302,${yo} H338 V118 L320,128 L302,118 Z`, breit, '#fff'); weg('M302,118 H338');
+  weg(`M297,${yo} V100 M343,${yo} V100`, schmal); weg('M297,100 H343');
+  mitte(320, 138); name(320, 'Gewinde');
+  // Kegelige Senkung 90°
+  platte(440);
+  weg(`M496,${yo} H564 L546,${yo + 18} V${yu} H514 V${yo + 18} Z`, breit, '#fff'); weg(`M514,${yo + 18} H546`);
+  mitte(530, yu + 10); name(530, 'Senkung');
+  return s;
 }

@@ -117,6 +117,14 @@ export function gestreckt(a: number, b: number, s: number, r: number, k: number)
   return { gerade, bogen, L: gerade + bogen };
 }
 
+/** Ausgleichswerte v je Biegestelle bei 90° (TB S. 387): je Biegeradius r Paare [Blechdicke s, v] in mm. Auszug. */
+export const V90: Record<number, [number, number][]> = {
+  2.5: [[1.5, 3.2], [2, 4.0], [2.5, 4.8]],
+  4: [[1.5, 3.7], [2, 4.5], [2.5, 5.2], [3, 6.0], [3.5, 6.9]],
+  6: [[3, 6.7], [3.5, 7.5], [4, 8.3], [4.5, 9.1], [5, 9.9]],
+};
+export const ausgleich = (r: number, s: number): number => V90[r].find(([x]) => x === s)![1];
+
 /** Thermischer Schnitt ISO 9013-231 (NA S. 474): Reihenfolge der drei Ziffern. */
 export const SCHNITT_ZIFFERN = [
   'Rechtwinkligkeits- oder Neigungstoleranz (Bereich)',

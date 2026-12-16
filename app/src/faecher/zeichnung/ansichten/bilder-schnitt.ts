@@ -199,16 +199,27 @@ export function kantenBild(nr: [string, string]): S {
 
 // ================================================================= Schnitte
 const SCHNITT_REIHE: DArt[] = ['voll', 'halb', 'teil'];
-/** Drei Drehteile in Vollschnitt, Halbschnitt und Teilschnitt, nummeriert 1–3 in der Reihenfolge ord. */
+/**
+ * Drei Drehteile in Vollschnitt, Halbschnitt und Teilschnitt, nummeriert 1–3 in der Reihenfolge ord.
+ * Der Vollschnitt ist gekennzeichnet (NA S. 50: jeder Schnitt): «A-A», daneben die Seitenansicht mit Schnittverlauf.
+ */
 export function schnittArten(ord: number[], teilNr: number): S {
   const t = DREHTEILE[teilNr % DREHTEILE.length];
-  const s = blatt(250, 'Drei Schnittarten');
-  const m = 1.9;
+  const m = 1.75, D = dMax(t) * m, gap = 34, ya = 128 + D / 2;
+  const s = blatt(Math.round(ya + D / 2 + 66), 'Drei Schnittarten');
+  const teil = (art: number) => (SCHNITT_REIHE[art] === 'teil' ? WELLE_SACKLOCH : t);
+  const breite = (art: number) => laenge(teil(art)) * m + (SCHNITT_REIHE[art] === 'voll' ? gap + D : 0);
+  const luft = (640 - ord.reduce((a, b) => a + breite(b), 0)) / 4;
+  let x = luft;
   ord.forEach((art, i) => {
-    const teil = SCHNITT_REIHE[art] === 'teil' ? WELLE_SACKLOCH : t;
-    const cx = 110 + i * 210, l = laenge(teil) * m;
-    drehteil(s, teil, cx - l / 2, 145, m, SCHNITT_REIHE[art], { ds: 1.1, bis: 30 });
-    nummer(s, i + 1, cx, 34);
+    const l = laenge(teil(art)) * m;
+    drehteil(s, teil(art), x, ya, m, SCHNITT_REIHE[art], { ds: 1.1, bis: 30 });
+    nummer(s, i + 1, x + l / 2, 34);
+    if (SCHNITT_REIHE[art] === 'voll') {
+      kennTxt(s, x + l / 2, ya - D / 2 - 14, 'A-A');
+      seitenansichtSchnitt(s, t, x + l + gap + D / 2, ya, m);
+    }
+    x += breite(art) + luft;
   });
   return s;
 }
@@ -236,14 +247,9 @@ function seitenansichtLinks(s: S, t: Drehteil, cx: number, cy: number, m: number
   for (const [, d] of t.innen ?? []) { if (d <= 0) break; if (d < min) { kreis(s, cx, cy, (d / 2) * m); min = d; } }
 }
 
-/** Vollschnitt A-A mit einem Zeichenfehler (oder richtig). Rechts die Seitenansicht mit Schnittverlauf (NA 2.4.3.2: jeder Schnitt gekennzeichnet). */
-export function vollschnitt(t: Drehteil, f: DFehler | null): S {
-  const m = 2.6, D = dMax(t) * m, l = laenge(t) * m, gap = 80;
-  const xs = 320 - (l + gap + D) / 2, ya = 70 + D / 2, xk = xs + l + gap + D / 2;
-  const s = blatt(D + 150, 'Vollschnitt A-A eines Drehteils mit Seitenansicht');
-  drehteil(s, t, xs, ya, m, 'voll', { ds: 1.2, fehler: f });
-  kennTxt(s, xs + l / 2, ya - D / 2 - 18, 'A-A');
-  // Seitenansicht mit Mittellinien
+/** Seitenansicht von links mit Mittellinien und Schnittverlauf A-A (Schnittebene senkrecht durch die Achse). */
+function seitenansichtSchnitt(s: S, t: Drehteil, xk: number, ya: number, m: number) {
+  const D = dMax(t) * m;
   seitenansichtLinks(s, t, xk, ya, m);
   mitte(s, xk - D / 2 - 10, ya, xk + D / 2 + 10, ya);
   // Schnittlinie senkrecht durch die Achse: schmale Strich-Punktlinie, Enden breit, Pfeile in Blickrichtung (nach hinten = nach links)
@@ -255,6 +261,16 @@ export function vollschnitt(t: Drehteil, f: DFehler | null): S {
   kennPfeil(s, xk, yu, xk - 26, yu);
   kennTxt(s, xk, yo - 12, 'A');
   kennTxt(s, xk, yu + 26, 'A');
+}
+
+/** Vollschnitt A-A mit einem Zeichenfehler (oder richtig). Rechts die Seitenansicht mit Schnittverlauf (NA 2.4.3.2: jeder Schnitt gekennzeichnet). */
+export function vollschnitt(t: Drehteil, f: DFehler | null): S {
+  const m = 2.6, D = dMax(t) * m, l = laenge(t) * m, gap = 80;
+  const xs = 320 - (l + gap + D) / 2, ya = 70 + D / 2, xk = xs + l + gap + D / 2;
+  const s = blatt(D + 150, 'Vollschnitt A-A eines Drehteils mit Seitenansicht');
+  drehteil(s, t, xs, ya, m, 'voll', { ds: 1.2, fehler: f });
+  kennTxt(s, xs + l / 2, ya - D / 2 - 18, 'A-A');
+  seitenansichtSchnitt(s, t, xk, ya, m);
   return s;
 }
 

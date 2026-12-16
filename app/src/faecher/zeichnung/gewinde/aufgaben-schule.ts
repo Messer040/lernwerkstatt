@@ -3,7 +3,7 @@
 import { task, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
-import { einBolzen, verbindung, vierBolzen, vorrichtung, type BolzenArt, type VerbindungFehler } from './bilder-schule';
+import { einBolzen, stehbolzen, stirnansicht, verbindung, vierBolzen, vorrichtung, type BolzenArt, type StirnArt, type VerbindungFehler } from './bilder-schule';
 
 const reihen = (n = 4) => [...Array(n)].map(() => mische(6));
 type Falsch = Exclude<BolzenArt, 'ansicht' | 'teilschnitt'>;
@@ -111,7 +111,73 @@ export const AUFGABEN_SCHULE: Task[] = [
     loesung: (p) => [VERB[p.f as VerbindungFehler][0], `Richtig: ${VERB[p.f as VerbindungFehler][1]}`],
     loesungsbild: () => verbindung(),
   }),
+
+  task({
+    id: 'gw52', karte: 'baugruppe', stufe: 2, familie: 'bild', src: 'NA S. 83',
+    title: 'Verschraubt von oben gesehen',
+    gen: () => ({ reihe: misch<StirnArt>(['bolzen', 'mutter', 'beideBreit', 'kernStrich']), o: reihen() }),
+    draw: (p) => stirnansicht(p.reihe),
+    text: () => 'Ein Gewindebolzen steckt in einer Platte mit Durchgangsgewinde. Bei 1 steht er oben vor. Bei 2 endet er tiefer als die Oberfläche. Welche Draufsicht gehört dazu?',
+    asks: (p) => {
+      const why = (soll: StirnArt) => p.reihe.map((x: StirnArt) => (x === soll ? undefined : STIRN[x]));
+      return [
+        { kind: 'choice' as const, k: 'a) Draufsicht zu 1', opts: ['A', 'B', 'C', 'D'], a: p.reihe.indexOf('bolzen'), why: why('bolzen') },
+        { kind: 'choice' as const, k: 'b) Draufsicht zu 2', opts: ['A', 'B', 'C', 'D'], a: p.reihe.indexOf('mutter'), why: why('mutter') },
+        wahl('c) Welches Gewinde bestimmt die Darstellung von oben?', p.o[0], 'das Gewinde, das man oben zuerst sieht', [
+          ['immer das Innengewinde der Platte', 'Steht der Bolzen vor, dann verdeckt sein Aussengewinde das Innengewinde.'],
+          ['immer das Aussengewinde des Bolzens', 'Liegt das Bolzenende tiefer, dann sieht man oben das freie Innengewinde.'],
+          ['beide Gewinde gleichzeitig übereinander', 'Nur ein Gewinde wird gezeichnet: das sichtbare.'],
+        ]),
+      ];
+    },
+    tipps: () => ['Schau von oben auf den Schnitt: Was siehst du zuerst, den Bolzen oder das Gewindeloch?', 'Aussengewinde von vorne: aussen breiter Vollkreis, innen schmaler Dreiviertelkreis.', 'Innengewinde von vorne: innen breiter Vollkreis, aussen schmaler Dreiviertelkreis.'],
+    loesung: (p) => [
+      `a) ${'ABCD'[p.reihe.indexOf('bolzen')]}: Der Bolzen steht vor. Man sieht sein Aussengewinde: Aussendurchmesser breit, Kern als schmaler Dreiviertelkreis.`,
+      `b) ${'ABCD'[p.reihe.indexOf('mutter')]}: Man sieht zuerst das freie Innengewinde: Kernloch breit, Gewinde-Aussendurchmesser als schmaler Dreiviertelkreis.`,
+      'c) Gezeichnet wird das Gewinde, das oben sichtbar ist.',
+    ],
+  }),
+
+  task({
+    id: 'gw53', karte: 'bemassen', stufe: 1, familie: 'bild', src: 'NA S. 84, S. 234',
+    title: 'Stehbolzen: Masseintragung lesen',
+    gen: () => { const [d, l1, l2, L] = pick([[10, 20, 25, 70], [12, 24, 30, 80], [8, 16, 20, 60], [16, 32, 40, 110], [10, 25, 30, 90]]); return { d, l1, l2, L, o: reihen() }; },
+    draw: (p) => stehbolzen(p),
+    text: () => 'Ein Stehbolzen hat an beiden Enden ein Gewinde. Lies die Zeichnung.',
+    asks: (p) => [
+      { k: 'a) Gewindelänge am linken Ende', unit: 'mm', v: p.l1, d: 0, tol: 0.001 },
+      { k: 'b) Länge des glatten Schafts', unit: 'mm', v: p.L - p.l1 - p.l2, d: 0, tol: 0.001 },
+      wahl('c) Was passiert, wenn man nur den Bolzen dreht und beide Gegenstücke nicht mitdrehen?', p.o[0], 'Beide Teile nähern oder entfernen sich.', [
+        ['Beide Teile wandern in die gleiche Richtung.', 'Das gilt bei zwei gleichen Gewinden. Hier ist eines links- und eines rechtsgängig.'],
+        ['Der Abstand der beiden Teile bleibt gleich.', 'Mit Links- und Rechtsgewinde ändert sich der Abstand bei jeder Umdrehung.'],
+        ['Nur das Teil am Linksgewinde bewegt sich.', 'Beide Gewinde drehen mit. Beide Teile bewegen sich.'],
+      ]),
+      wahl('d) Auf welchen Durchmesser zeigen die Masspfeile beim Aussengewinde?', p.o[1], `auf den Aussendurchmesser ${p.d} mm`, [
+        ['auf den Kerndurchmesser', 'Das Mass M… gehört zum Nenndurchmesser, beim Bolzen also zur breiten Linie aussen.'],
+        ['auf den Flankendurchmesser', 'Der Flankendurchmesser wird nicht gezeichnet.'],
+        ['auf den Kernlochdurchmesser', 'Das Kernloch gehört zum Innengewinde.'],
+      ]),
+    ],
+    fehler: (p) => [
+      { ask: 0, v: p.l2, msg: 'Das ist die Gewindelänge am rechten Ende.' },
+      { ask: 1, v: p.L - p.l1, msg: 'Auch das zweite Gewinde abziehen.' },
+    ],
+    tipps: () => ['Die Gewindelänge geht bis zur breiten Linie, der Gewindegrenze.', 'Glatter Schaft = Gesamtlänge − beide Gewindelängen.', 'LH = Linksgewinde. Denk an ein Spannschloss.'],
+    loesung: (p) => [
+      `a) ${p.l1} mm, bis zur Gewindegrenze.`,
+      `b) ${p.L} − ${p.l1} − ${p.l2} = ${p.L - p.l1 - p.l2} mm.`,
+      'c) Links- und Rechtsgewinde zusammen: Beim Drehen kommen die Teile zueinander oder gehen auseinander (wie beim Spannschloss).',
+      `d) Die Masspfeile zeigen auf die breiten Linien: Nenndurchmesser M${p.d} = Aussendurchmesser.`,
+    ],
+  }),
 ];
+
+const STIRN: Record<StirnArt, string> = {
+  bolzen: 'So sieht man ein Aussengewinde von vorne. Hier liegt das Innengewinde oben frei.',
+  mutter: 'So sieht man ein Innengewinde von vorne. Hier verdeckt der Bolzen das Innengewinde.',
+  beideBreit: 'Zwei breite Kreise sind eine gestufte Bohrung oder ein Absatz, kein Gewinde.',
+  kernStrich: 'Der Kern eines sichtbaren Gewindes ist nie eine Strichlinie. Von vorne ist er ein schmaler Dreiviertelkreis.',
+};
 
 const VERB: Record<VerbindungFehler, [string, string]> = {
   geschnitten: ['Die Schraube ist schraffiert.', 'Schrauben werden längs nicht geschnitten.'],

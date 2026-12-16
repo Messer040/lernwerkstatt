@@ -54,4 +54,12 @@ describe('Zeichnungen lesen: Buchwerte', () => {
     expect(g.bogen).toBeCloseTo(6.27, 2);
     expect(g.L).toBeCloseTo(114.27, 2);
   });
+
+  it('Blech: Ausgleichswerte v (Tabelle) passen zur Formel im Tabellenbuch (90°)', () => {
+    for (const [r, paare] of Object.entries(D.V90)) for (const [s, v] of paare) {
+      const R = +r, k = Math.min(1, 0.65 + 0.5 * Math.log10(R / s));
+      expect(Math.abs(2 * (R + s) - (Math.PI / 2) * (R + (s / 2) * k) - v), `r ${r} s ${s}`).toBeLessThanOrEqual(0.11);
+    }
+    expect(D.ausgleich(4, 2)).toBe(4.5);
+  });
 });

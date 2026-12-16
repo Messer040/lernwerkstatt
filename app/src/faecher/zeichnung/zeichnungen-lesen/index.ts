@@ -16,7 +16,7 @@ export const zeichnungenLesen: Kapitel = {
     { name: 'Fehlendes Kettenmass', f: 'l_x = L − (l_1 + l_2 + …)', g: 'ein Mass der Kette bleibt offen, sonst ist die Kette überbestimmt' },
     { name: 'Massstab', f: 'wirkliche Länge = Länge auf dem Papier : Massstabsfaktor', g: '5 : 1 → Faktor 5, 1 : 2 → Faktor 0,5. Die Masszahl ist immer das wirkliche Mass' },
     { name: 'Allgemeintoleranz', f: 'ISO 2768-mK', g: 'm = mittel für Längen und Winkel ohne Angabe (6–30: ±0,2, 30–120: ±0,3), K = Form und Lage' },
-    { name: 'Gestreckte Länge (90°)', f: 'L = (a − s − r) + (b − s − r) + π/2 · (r + k · s)', g: 'a, b = Aussenmasse, s = Blechdicke, r = Innenradius, k = Lage der neutralen Faser (Annahme k = 0,33)' },
+    { name: 'Gestreckte Länge (90°)', f: 'L = a + b − v', g: 'a, b = Aussenmasse, v = Ausgleichswert je Biegestelle aus der Tabelle (nach Biegeradius r und Blechdicke s)' },
   ],
   karten: [
     { id: 'welle', title: 'Einzelteilzeichnung: Welle', ziel: 'Du liest Durchmesser, Toleranzklassen, Oberflächen, Bezüge, Freistich, Zentrierbohrung und Passfedernut einer Wellenzeichnung.' },

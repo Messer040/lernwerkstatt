@@ -618,10 +618,10 @@ const zh5 = task({
 // ================================================================= Karte «blech»: Blechhebel, Abwicklung
 
 const BLECH = [
-  { a: 80, b: 40, s: 3, r: 3 },
+  { a: 80, b: 40, s: 3, r: 4 },
   { a: 90, b: 50, s: 2, r: 4 },
-  { a: 70, b: 45, s: 4, r: 4 },
-  { a: 100, b: 35, s: 2, r: 2 },
+  { a: 70, b: 45, s: 4, r: 6 },
+  { a: 100, b: 35, s: 2, r: 2.5 },
 ] as const;
 
 const zb1 = task({
@@ -665,22 +665,23 @@ const zb3 = task({
 });
 
 const zb4 = task({
-  id: 'zb4', karte: 'blech', stufe: 3, familie: 'rechnen',
+  id: 'zb4', karte: 'blech', stufe: 3, familie: 'rechnen', src: 'TB S. 387',
   title: 'Länge der Abwicklung rechnen',
   gen: () => pick(BLECH),
   draw: (p) => H.blechHebel({ ...p, frage: true }),
-  text: (p) => `geg.: Blechhebel 90°, Aussenmasse a = ${p.a} mm und b = ${p.b} mm, Blechdicke s = ${p.s} mm, Innenradius r = ${p.r} mm. Annahme: Die neutrale Faser liegt bei k · s von innen, k = 0,33 (Abwicklungsfaktor wie im NA-Beispiel).<br>ges.: a) gerade Längen zusammen, b) Bogenlänge, c) gestreckte Länge L.`,
-  asks: (p) => { const g = D.gestreckt(p.a, p.b, p.s, p.r, 0.33); return [{ k: 'a) gerade Längen', unit: 'mm', v: +g.gerade.toFixed(2), d: 1 }, { k: 'b) Bogen', unit: 'mm', v: +g.bogen.toFixed(2), d: 2 }, { k: 'c) L', unit: 'mm', v: +g.L.toFixed(1), d: 1 }]; },
-  fehler: (p) => { return [
-    { ask: 0, v: p.a + p.b, msg: 'Die Aussenmasse enthalten noch Blechdicke und Radius. Je Schenkel s + r abziehen.' },
-    { ask: 2, v: p.a + p.b, msg: 'Aussenmasse einfach addieren gibt zu viel. Gerade Stücke plus Bogen der neutralen Faser.' },
-    { ask: 0, v: p.a + p.b - p.s - p.r, msg: 'Bei beiden Schenkeln s + r abziehen, nicht nur bei einem.' },
+  text: (p) => `geg.: Blechhebel 90°, Aussenmasse a = ${p.a} mm und b = ${p.b} mm, Blechdicke s = ${p.s} mm, Biegeradius r = ${fmt(p.r)} mm. Auszug aus der Tabelle der Ausgleichswerte v (Biegewinkel 90°), Zeile r = ${fmt(p.r)} mm: ${D.V90[p.r].map(([s, v]) => `s = ${fmt(s)} → ${fmt(v, 1)}`).join(' · ')} (alles in mm).<br>ges.: a) Ausgleichswert v, b) gestreckte Länge L, c) gestreckte Länge bei zwei gleichen Biegestellen, wenn ein dritter Schenkel c = ${p.b} mm dazukommt.`,
+  asks: (p) => { const v = D.ausgleich(p.r, p.s); return [{ k: 'a) v', unit: 'mm', v, d: 1, tol: 0.005 }, { k: 'b) L', unit: 'mm', v: +(p.a + p.b - v).toFixed(1), d: 1, tol: 0.002 }, { k: 'c) L mit zwei Biegestellen', unit: 'mm', v: +(p.a + 2 * p.b - 2 * v).toFixed(1), d: 1, tol: 0.002 }]; },
+  fehler: (p) => { const v = D.ausgleich(p.r, p.s); return [
+    { ask: 1, v: p.a + p.b, msg: 'Aussenmasse einfach addieren gibt zu viel. Je Biegestelle den Ausgleichswert v abziehen.' },
+    { ask: 1, v: p.a + p.b + v, msg: 'v wird abgezogen, nicht dazugezählt: Die Aussenmasse zählen die Ecke doppelt.' },
+    { ask: 2, v: p.a + 2 * p.b - v, msg: 'Zwei Biegestellen: v zweimal abziehen.' },
   ]; },
-  tipps: () => ['Gerade Länge je Schenkel = Aussenmass − s − r.', 'Bogen = π/2 · (r + k · s) für 90°.', 'L = gerade Längen + Bogen.'],
-  loesung: (p) => { const g = D.gestreckt(p.a, p.b, p.s, p.r, 0.33); return [
-    `a) (${p.a} − ${p.s} − ${p.r}) + (${p.b} − ${p.s} − ${p.r}) = ${fmt(g.gerade, 1)} mm`,
-    `b) π/2 · (${p.r} + 0,33 · ${p.s}) = ${fmt(g.bogen, 2)} mm`,
-    `c) L = ${fmt(g.gerade, 1)} + ${fmt(g.bogen, 2)} = ${fmt(g.L, 1)} mm. Andere Verfahren (Ausgleichswert v aus Tabelle) geben leicht andere Werte.`,
+  tipps: () => ['In der Zeile den Wert bei der richtigen Blechdicke s nehmen.', 'L = a + b − v. a und b sind Aussenmasse.', 'Jede Biegestelle braucht einen eigenen Abzug v.'],
+  loesung: (p) => { const v = D.ausgleich(p.r, p.s), g = D.gestreckt(p.a, p.b, p.s, p.r, 0.33); return [
+    `a) r = ${fmt(p.r)} mm, s = ${p.s} mm: v = ${fmt(v, 1)} mm (Tabellenbuch S. 387)`,
+    `b) L = ${p.a} + ${p.b} − ${fmt(v, 1)} = ${fmt(p.a + p.b - v, 1)} mm`,
+    `c) L = ${p.a} + ${p.b} + ${p.b} − 2 · ${fmt(v, 1)} = ${fmt(p.a + 2 * p.b - 2 * v, 1)} mm`,
+    `Andere Verfahren geben leicht andere Werte: Mit der neutralen Faser bei 0,33 · s (wie im Beispiel im Normen-Auszug) gibt b) ${fmt(g.L, 1)} mm. Bei grossem Biegeradius (r : s über 5) liegt die neutrale Faser in der Mitte der Blechdicke.`,
   ]; },
 });
 

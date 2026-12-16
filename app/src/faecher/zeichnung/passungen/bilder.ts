@@ -1,7 +1,7 @@
 // Bauteilbilder für «Masstoleranzen und Passungen» (ISO 286-1, ISO 2768-1, ISO 129-1).
 // Eigene Zeichnungen. Körperkanten breit, Mass- und Masshilfslinien schmal, Masszahlen blau.
 // Toleranzfelder: Bohrung hellviolett, Welle hellblau (in allen Bildern gleich).
-import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, massH, massV, ref, txt } from '../../../core/draw/svg';
 import { massW } from '../bemassung/bilder';
 
 type S = SVGSVGElement;
@@ -218,6 +218,22 @@ export function absatzWelle(teile: number[], gesamt: string | null, titel = 'Abg
     massW(s, xs[i], xs[i + 1], 108, String(t), i === 0 ? tops[0] : ya, i === teile.length - 1 ? tops[i] : yb);
   });
   if (gesamt) massW(s, x0, x0 + L, 56, gesamt, 100, 100);
+  return s;
+}
+
+/** Winkelstück: langer Schenkel L unten, kurzer Schenkel H links. 1 = Auflagefläche, 2 = Anschlagfläche. */
+export function winkelstueck(L: number, H: number): S {
+  const k = Math.min(440 / L, 170 / H), x0 = 110, w = L * k, h = H * k, d = 30;
+  const s = blatt(Math.round(h + 110), 'Winkelstück ohne eingetragene Form- und Lagetoleranzen');
+  const yo = 24, yu = yo + h;
+  s.append(el('polygon', { points: `${x0},${yo} ${x0 + d},${yo} ${x0 + d},${yu - d} ${x0 + w},${yu - d} ${x0 + w},${yu} ${x0},${yu}`, fill: FUELL, stroke: C.INK, 'stroke-width': KANTE, 'stroke-linejoin': 'round' }));
+  massH(s, x0, x0 + w, yu + 52, String(L), yu + 4);
+  massV(s, yo, yu, x0 - 40, String(H), x0 - 4);
+  // Flächennummern: Hinweislinie mit Pfeil auf die Kante
+  linie(s, x0 + w * 0.62, yu, x0 + w * 0.62 + 26, yu + 24, DUENN, C.INK, { 'marker-start': ref(s, 'D') });
+  txt(s, x0 + w * 0.62 + 32, yu + 32, '1', { 'font-size': FS, 'font-weight': 700 });
+  linie(s, x0, yo + h * 0.3, x0 - 22, yo + h * 0.3 - 20, DUENN, C.INK, { 'marker-start': ref(s, 'D') });
+  txt(s, x0 - 36, yo + h * 0.3 - 20, '2', { 'font-size': FS, 'font-weight': 700 });
   return s;
 }
 

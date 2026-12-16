@@ -2,6 +2,7 @@
 // Linien wie in der Norm: Körperkanten breit, Mass- und Masshilfslinien schmal.
 // Masszahlen blau (Farbe für Längen), gross genug fürs Handy (20 px auf 640 px Breite).
 import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { kantenSymbol } from '../../../core/draw/werkstueck';
 
 const FS = 20; // Schriftgrösse der Masszahlen
 const KANTE = 2.6;
@@ -23,7 +24,7 @@ const kreis = (s: S, cx: number, cy: number, r: number, w = KANTE, fill = '#fff'
 const zahl = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
   txt(s, x, y, t, { 'text-anchor': 'middle', 'font-size': FS, fill: C.L, ...o });
 const notiz = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
-  txt(s, x, y, t, { 'font-size': 15, fill: C.GRAU, ...o });
+  txt(s, x, y, t, { 'font-size': 18, fill: C.GRAU, ...o });
 const pfeile = (s: S) => ({ 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
 
 /** Waagrechtes Mass auf Höhe y. Masshilfslinien von y1 (links) bzw. y2 (rechts) aus. */
@@ -131,21 +132,16 @@ export function faseSenkung(fase: string, senk: number): S {
 
 // ---------- Kantenzustand (ISO 13715), vereinfacht gezeichnet ----------
 export function kanten(plus: string, minus: [string, string]): S {
-  const s = blatt(230, 'Kantenzustand');
-  const ecke = (x: number, w1: string, w2?: string) => {
-    poly(s, [[x, 80], [x + 170, 80], [x + 170, 200], [x, 200]]);
-    linie(s, x + 170, 80, x + 210, 44);
-    linie(s, x + 210, 44, x + 240, 44);
-    if (w2) {
-      txt(s, x + 214, 34, w1, { 'font-size': 18, fill: C.L });
-      txt(s, x + 214, 66, w2, { 'font-size': 18, fill: C.L });
-    } else txt(s, x + 214, 38, w1, { 'font-size': 18, fill: C.L });
+  const s = blatt(270, 'Kantenzustand an zwei Aussenkanten');
+  const ecke = (x: number, a1: string, a3?: string) => {
+    poly(s, [[x, 130], [x + 170, 130], [x + 170, 225], [x, 225]]);
+    kantenSymbol(s, x + 170, 130, { a1, a3, lang: 46, farbe: C.L });
   };
-  ecke(40, plus);
-  ecke(340, minus[0], minus[1]);
-  notiz(s, 40, 222, 'Kante 1');
-  notiz(s, 340, 222, 'Kante 2');
-  notiz(s, 400, 222, '(Kantensymbol weggelassen)');
+  ecke(30, plus);
+  // Zwei Grenzwerte: der obere Grenzwert steht oben (NA S. 228 ff.)
+  ecke(340, minus[1], minus[0]);
+  notiz(s, 30, 252, 'Kante 1');
+  notiz(s, 340, 252, 'Kante 2');
   return s;
 }
 
@@ -325,7 +321,7 @@ export function konturEcke(B: number, H: number, ecke: Ecke, punkte: KPunkt[], o
   // Nullpunkt
   s.append(el('circle', { cx: X(0), cy: Y(0), r: 8, fill: '#fff', stroke: C.INK, 'stroke-width': DUENN }));
   linie(s, X(0) - 8, Y(0), X(0) + 8, Y(0)); linie(s, X(0), Y(0) - 8, X(0), Y(0) + 8);
-  txt(s, X(0) + 14, Y(0) - 12, 'Nullpunkt', { 'font-size': 18, fill: C.GRAU });
+  txt(s, X(0) + 14, Y(0) - 12, 'Nullpunkt', { 'font-size': 20, fill: C.GRAU });
   // Aussenmasse
   massW(s, X(0), X(B), y0 + 44, String(B), y0);
   massS(s, Y(H), Y(0), x0 - 44, String(H), x0);
@@ -691,6 +687,38 @@ export function lochVereinfacht(): S {
   s.append(el('rect', { x: 380, y: 130, width: 230, height: 70, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': KANTE }));
   mitte(s, 495, 112, 495, 218);
   nummer(s, 530, 236, 3);
+  return s;
+}
+
+export interface LochAngaben { m: number; l: number; t: number; D: number; d: number; ml: number; ll: number }
+const STEIGUNG: Record<number, number> = { 8: 1.25, 10: 1.5, 12: 1.75 };
+/** Platte (40 dick) mit drei Löchern, vereinfacht bemasst (TB S. 84). voll = Löcher im Schnitt ausführlich gezeichnet. */
+export function lochAngaben(p: LochAngaben, voll = false): S {
+  const s = blatt(voll ? 290 : 270, voll ? 'Platte im Schnitt mit drei Löchern' : 'Platte mit drei vereinfacht dargestellten Löchern');
+  const yo = 120, k = 3.2, yu = yo + 40 * k, xs = [110, 300, 490];
+  s.append(el('rect', { x: 20, y: yo, width: 600, height: yu - yo, fill: voll ? ref(s, 'hat') : FUELL, stroke: C.INK, 'stroke-width': KANTE }));
+  const weg = (d: string, w = KANTE, fill = 'none') => s.append(el('path', { d, fill, stroke: w ? C.INK : 'none', 'stroke-width': w, 'stroke-linejoin': 'round' }));
+  const gewinde = (x: number, m: number, l: number, t: number | null) => {
+    const ra = (m / 2) * k, rk = ((m - STEIGUNG[m]) / 2) * k, yl = yo + l * k, yt = t === null ? yu : yo + t * k;
+    if (t === null) weg(`M${x - rk},${yo} H${x + rk} V${yu} H${x - rk} Z`, KANTE, '#fff');
+    else { weg(`M${x - rk},${yo} H${x + rk} V${yt} L${x},${yt + rk * 0.577} L${x - rk},${yt} Z`, KANTE, '#fff'); weg(`M${x - rk},${yt} H${x + rk}`); }
+    weg(`M${x - ra},${yo} V${yl} M${x + ra},${yo} V${yl}`, DUENN); weg(`M${x - ra},${yl} H${x + ra}`);
+  };
+  if (voll) {
+    gewinde(xs[0], p.m, p.l, p.t);
+    const R = (p.D / 2) * k, r = (p.d / 2) * k, f = R - r, x = xs[1];
+    weg(`M${x - R},${yo} H${x + R} L${x + r},${yo + f} V${yu} H${x - r} V${yo + f} Z`, KANTE, '#fff'); weg(`M${x - r},${yo + f} H${x + r}`);
+    gewinde(xs[2], p.ml, p.ll, null);
+  }
+  const angabe = (x: number, zeilen: string[], nr: number) => {
+    mitte(s, x, yo - 12, x, yu + 12);
+    linie(s, x, yo, x + 22, 74, DUENN, C.INK, { 'marker-start': ref(s, 'D') }); linie(s, x + 22, 74, x + 138, 74);
+    zeilen.forEach((z, i) => txt(s, x + 26, 68 - (zeilen.length - 1 - i) * 24, z, { 'font-size': FS, fill: C.L }));
+    nummer(s, x - 30, 84, nr);
+  };
+  angabe(xs[0], [`M${p.m} × ${p.l}/${p.t}`], 1);
+  angabe(xs[1], [`⌀${p.D} × 90°`, `⌀${p.d}H7`], 2);
+  angabe(xs[2], [`M${p.ml}-LH × ${p.ll}`], 3);
   return s;
 }
 

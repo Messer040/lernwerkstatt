@@ -4,4 +4,5 @@ export const FORMELN: Record<string, string[]> = {
   gw42: ['P = 25,4 mm : Gänge je inch'],
   gw43: ['P = 25,4 mm : Z'],
   gw47: ['Kernlochbohrer = d − P'],
+  gw53: ['Schaft = L − l_1 − l_2'],
 };

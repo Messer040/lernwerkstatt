@@ -749,7 +749,7 @@ const SCHNITTE: Task[] = [
     asks: (p) => bis(3).map((a) => nrWahl(`${'abc'[a]}) ${SCHNITT_N[a]}`, 3, p.ord.indexOf(a), p.ord.map((x) => `Bild ${p.ord.indexOf(x) + 1} ist ein ${SCHNITT_N[x]}.`))),
     tipps: () => ['Vollschnitt: das ganze Teil geschnitten.', 'Halbschnitt: halb Ansicht, halb Schnitt. Teilschnitt: begrenzt durch eine Freihandlinie.'],
     loesung: (p) => [
-      `a) Vollschnitt: Bild ${p.ord.indexOf(0) + 1}. Das ganze Teil ist in der Schnittebene geschnitten.`,
+      `a) Vollschnitt: Bild ${p.ord.indexOf(0) + 1}. Das ganze Teil ist in der Schnittebene geschnitten. Über dem Schnitt steht A-A, der Schnittverlauf steht in der Seitenansicht daneben.`,
       `b) Halbschnitt: Bild ${p.ord.indexOf(1) + 1}. Eine Hälfte Ansicht, eine Hälfte Schnitt, getrennt durch die Mittellinie.`,
       `c) Teilschnitt: Bild ${p.ord.indexOf(2) + 1}. Nur ein Bereich ist geschnitten. Grenze: schmale Freihand- oder Zickzacklinie.`,
     ],

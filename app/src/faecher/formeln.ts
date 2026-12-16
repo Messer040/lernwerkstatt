@@ -601,6 +601,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     v10: ['ΔHRC = HRC_alt − HRC_neu'],
   },
   'zeichnung/bemassung': {
+    bm32: ['Fasentiefe = (D − d) : 2'],
     bm7: ['T_Kette = n · T', 'T_parallel = T'],
     bm22: ['l_Pfeil = h', 'd_Punkt = 0,5 · h', 'd_Ursprung = 0,8 · h', 'Überstand ≈ 8 · d'],
     bm25: ['b = π · R · α : 180°', 's = 2 · R · sin(α : 2)'],
@@ -798,6 +799,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     pa25: ['T_B = ES − EI', 'T_W = es − ei', 'P_T = T_B + T_W'],
     pa26: ['D = √(D_1 · D_2)', 'i = 0,45 · ∛D + 0,001 · D', 'IT = k · i'],
     pa27: ['G_u = Nennmass − Grenzabmass'],
+    pa33: [],
     pa30: ['P_SH = G_oB − G_uW', 'P_ÜH = G_uB − G_oW'],
     pa31: ['P_ÜH = G_uB − Istmass', 'P_ÜM = G_oB − Istmass'],
     pa32: ['Grenzabmass js = ± IT / 2', 'h: es = 0, ei = −IT'],
@@ -825,7 +827,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     zv5: ['G_oB = N + ES', 'G_uB = N + EI', 'T_B = ES − EI'],
     zv7: [],
     zh5: ['Rohmass = Fertigmass + Bearbeitungszugabe', 'Abtrag je Seite = (D − d) : 2'],
-    zb4: ['L = (a − s − r) + (b − s − r) + π/2 · (r + k · s)'],
+    zb4: ['L = a + b − v', 'L = a + b + c − 2 · v'],
   },
   // Mathe: Gleichungen haben keine Formel. Die übrigen Aufgaben schreiben «Formel ohne Zahlen» selbst (mit Bruchstrich).
   'mathe/formeln': Object.fromEntries(Array.from({ length: 31 }, (_, i) => [`fu${i + 1}`, []])),

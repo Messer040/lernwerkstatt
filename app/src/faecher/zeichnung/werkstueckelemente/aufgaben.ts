@@ -8,7 +8,7 @@ import { eq, l } from '../../../core/text';
 import { fmt, mischen, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 import {
-  butzenBild, fsDetailBild, fsVereinfachtBild, kanteBild, neigungBild, raendelBild, sammelBild, sammelZwei,
+  butzenBild, fsDetailBild, fsVereinfachtBild, kanteBereich, kanteBild, neigungBild, raendelBild, sammelBild, sammelZwei,
   welleElemente, zbAngabeBild, zbSchnittBild, zustandBild, type Zustand,
 } from './bilder';
 import {
@@ -259,6 +259,42 @@ export const AUFGABEN: Task[] = [
   }),
 
   // ================================================================ Zentrierbohrungen
+  task({
+    id: 'we43', karte: 'kanten', stufe: 2, familie: 'bild', title: 'Rund um die Kontur oder nur ein Bereich?', src: 'NA S. 230',
+    gen: () => ({ a: pick([0.3, 0.5]), c: pick([0.1, 0.2]), b: pick([20, 25, 30, 40]), o: o() }),
+    draw: (p) => kanteBereich(`−${fz(p.a)}`, `−${fz(p.c)}`, p.b),
+    text: () => 'Ein flaches Teil ist nur in einer Ansicht gezeichnet. Vorder- und Rückseite haben die gleiche Kontur. Lies die zwei Kantenangaben.',
+    asks: (p) => [
+      wahl('a) Was bedeutet der kleine Kreis bei Nr. 1?', p.o[0], 'Die Angabe gilt rund um die Kontur.', [
+        ['Die Angabe gilt nur für die Bohrung.', 'Der Pfeil zeigt auf die Aussenkontur, nicht auf die Bohrung.'],
+        ['Die Angabe gilt nur an dieser Stelle.', 'Ohne Kreis wäre es eine einzelne Kante. Der Kreis heisst: ringsum.'],
+        ['Die Kante wird mit einem Radius gerundet.', 'Der Kreis legt keine Form fest. Er sagt, wo die Angabe gilt.'],
+      ]),
+      wahl('b) Für welche Seiten des Teils gilt Nr. 1?', p.o[1], 'für die Vorder- und die Rückseite', [
+        ['nur für die gezeichnete Vorderseite', 'Bei nur einer Ansicht und gleicher Kontur gilt die Angabe für beide Seiten.'],
+        ['nur für die verdeckte Rückseite', 'Bei nur einer Ansicht und gleicher Kontur gilt die Angabe für beide Seiten.'],
+        ['nur für die gerade linke Seite', 'Der Kreis schliesst die ganze Kontur ein.'],
+      ]),
+      wahl('c) Wo gilt die Angabe Nr. 2?', p.o[2], `nur auf der bemassten Länge von ${p.b} mm`, [
+        ['auf der ganzen oberen Kante', 'Die breite Strichpunktlinie begrenzt den Bereich. Daneben gilt Nr. 2 nicht.'],
+        ['auf der Mittellinie des Teils', 'Die Mittellinie ist schmal. Die breite Strichpunktlinie zeigt einen Bereich an der Kante.'],
+        [`auf ${p.b} mm ab jeder Ecke`, 'Der Bereich liegt genau dort, wo die Strichpunktlinie gezeichnet ist.'],
+      ]),
+      wahl('d) Wo darf man die Angabe mit dem Kreis nicht eintragen?', p.o[3], 'an einer Ecke des Profils', [
+        ['an einer geraden Kante der Kontur', 'Das ist erlaubt und eindeutig.'],
+        ['an einem Bogen der Kontur', 'Das ist erlaubt und eindeutig, so wie hier bei Nr. 1.'],
+        ['an einem Teil mit einer Bohrung', 'Die Bohrung stört nicht. Sie braucht bei Bedarf eine eigene Angabe.'],
+      ]),
+    ],
+    tipps: () => ['Kreis am Knick der Hinweislinie = rund um die Kontur.', 'Nur eine Ansicht: Die Angabe gilt auch für die nicht gezeichnete Seite, wenn die Kontur gleich ist.', 'Eine breite Strichpunktlinie neben der Kante begrenzt einen Bereich. Dazu gehört ein Mass.'],
+    loesung: (p) => [
+      `a) Kreis = rund um die Kontur: Alle Kanten der Aussenkontur haben einen Abtrag bis ${fz(p.a)} mm.`,
+      'b) Vorder- und Rückseite, weil nur eine Ansicht gezeichnet ist und beide Konturen gleich sind.',
+      `c) Nur im Bereich der breiten Strichpunktlinie, ${p.b} mm lang. Dort gilt ein Abtrag bis ${fz(p.c)} mm.`,
+      'd) Nicht an einer Profilecke und nicht in einem Schnitt: Dort ist nicht klar, welche Kontur gemeint ist (Normen-Auszug S. 230).',
+    ],
+  }),
+
   task({
     id: 'we12', karte: 'zentrier', stufe: 1, familie: 'bild', title: 'Zentrierbohrung: Bezeichnung lesen', src: 'NA S. 224 (Tab. 224/1), TB S. 92',
     gen: () => ({ f: pick(['A', 'B', 'R'] as const), z: pick(ZB_6411.slice(1, 7)), o: o() }),

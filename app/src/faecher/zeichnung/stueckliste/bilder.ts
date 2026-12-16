@@ -14,12 +14,12 @@ const nr = (s: S, x: number, y: number, n: string | number, zx?: number, zy?: nu
     s.append(el('circle', { cx: zx, cy: zy, r: 3, fill: C.L }));
   }
   s.append(el('circle', { cx: x, cy: y, r: 15, fill: '#fff', stroke: C.L, 'stroke-width': 1.6 }));
-  txt(s, x, y + 6, String(n), { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 16, fill: C.L });
+  txt(s, x, y + 6, String(n), { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 17.5, fill: C.L });
 };
 
 /** Stückliste: Zeilen von unten nach oben, Kopfzeile zuunterst (über dem Schriftfeld). hervor = Zeile rot umrahmen. */
 export function stueckliste(rows: string[][], o: { hervor?: number; titel?: string } = {}) {
-  const ws = [52, 46, 170, 250, 102], h = 34, n = rows.length + 1;
+  const ws = [52, 52, 160, 238, 118], h = 34, n = rows.length + 1;
   const s = blatt(n * h + 38, o.titel ?? 'Stückliste');
   const kopf = ['Pos.', 'Stk.', 'Benennung', 'Norm-Kurzbezeichnung', 'Bemerkung'];
   const alle = [...rows, kopf];
@@ -28,12 +28,12 @@ export function stueckliste(rows: string[][], o: { hervor?: number; titel?: stri
     const y = 10 + i * h, istKopf = i === alle.length - 1;
     r.forEach((c, j) => {
       s.append(el('rect', { x, y, width: ws[j], height: h, fill: istKopf ? '#e8edf4' : '#fff', stroke: C.INK, 'stroke-width': 1 }));
-      txt(s, x + 7, y + 23, c, { 'font-size': Math.min(17, Math.floor((ws[j] - 12) / (c.length * (istKopf ? 0.62 : 0.56)))), 'font-weight': istKopf ? 700 : 400 });
+      txt(s, x + 6, y + 23, c, { 'font-size': Math.min(17.5, (ws[j] - 12) / (c.length * (istKopf ? 0.56 :  0.5))), 'font-weight': istKopf ? 700 : 400 });
       x += ws[j];
     });
     if (o.hervor === i) s.append(el('rect', { x: 8, y: y - 2, width: 624, height: h + 4, fill: 'none', stroke: C.F, 'stroke-width': 3, rx: 4 }));
   });
-  txt(s, 10, n * h + 26, 'Schriftfeld darunter', { 'font-size': 17, fill: C.GRAU });
+  txt(s, 10, n * h + 26, 'Schriftfeld darunter', { 'font-size': 18, fill: C.GRAU });
   return s;
 }
 
@@ -86,7 +86,7 @@ export function spannvorrichtung() {
   const s = blatt(330, 'Spannvorrichtung mit Spanneisen');
   rect(s, 30, 270, 580, 30, '#dfe3ea'); // Grundplatte
   rect(s, 70, 204, 170, 66, '#fff3cd'); // Werkstück
-  txt(s, 155, 244, 'Werkstück', { 'text-anchor': 'middle', 'font-size': 17 });
+  txt(s, 155, 244, 'Werkstück', { 'text-anchor': 'middle', 'font-size': 18.5 });
   rect(s, 90, 170, 420, 34); // Spanneisen
   rect(s, 300, 70, 22, 200, '#cfd6e0', 1.6); // Gewindebolzen
   s.append(el('rect', { x: 286, y: 150, width: 50, height: 20, rx: 10, fill: '#cfd6e0', stroke: C.INK, 'stroke-width': 1.4 })); // Kugelscheibe
