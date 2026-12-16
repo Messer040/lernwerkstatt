@@ -5,7 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 38 (Reibung). Das Buch schreibt μ für Haft- und Gleitreibungszahl,
-// die App unterscheidet μ₀ (Haften) und μ (Gleiten), siehe VERBESSERUNGEN «Elias fragen».
+// die App schreibt wie im Unterricht (Elias 16.12.2026) μ_H (Haften) und μ_G (Gleiten).
 
 export const reibung: Kapitel = {
   id: 'reibung',
@@ -16,8 +16,8 @@ export const reibung: Kapitel = {
     { name: 'Normalkraft, waagrecht', f: eq(f('F_N') + ' = ' + f('F_G') + ' = m · g'), g: 'm in kg, g = 9,81 m/s²' },
     { name: 'Normalkraft, schiefe Ebene', f: eq(f('F_N') + ' = ' + f('F_G') + ' · cos α'), g: 'α = Neigungswinkel der Ebene' },
     { name: 'Hangabtriebskraft', f: eq(f('F_H') + ' = ' + f('F_G') + ' · sin α'), g: 'zieht den Körper die Schräge hinunter' },
-    { name: 'Haften oder Gleiten', f: eq('μ₀ > μ'), g: 'μ₀ = Haftreibungszahl (Losreissen), μ = Gleitreibungszahl (Bewegung). Im Tabellenbuch heissen beide μ, in den Spalten «Haftreibungszahl» und «Gleitreibungszahl»' },
-    { name: 'Grenzwinkel', f: eq('tan α = μ₀'), g: 'Ab diesem Winkel beginnt der Körper zu rutschen' },
+    { name: 'Haften oder Gleiten', f: eq('μ_H > μ_G'), g: 'μ_H = Haftreibungszahl (Losreissen), μ_G = Gleitreibungszahl (Bewegung). So schreibt es der Unterricht. Fachkunde: μ_0 und μ_G. Im Tabellenbuch und Rechenbuch heissen beide nur μ, in den Spalten «Haftreibungszahl» und «Gleitreibungszahl»' },
+    { name: 'Grenzwinkel', f: eq('tan α = μ_H'), g: 'Ab diesem Winkel beginnt der Körper zu rutschen' },
     { name: 'Reibungskraft bei Rollreibung', f: eq(f('F_R') + ' = f · ' + f('F_N') + ' : ' + l('r')), g: 'f = Rollreibungszahl in mm (Stahl/Stahl 0,5 mm), r = Radius in mm' },
     { name: 'Reibungsmoment', f: eq(m('M_R') + ' = ' + f('F_R') + ' · ' + l('r')), g: 'M_R in N·m, r = d : 2 in m. Bei n Reibflächen: mal n' },
   ],

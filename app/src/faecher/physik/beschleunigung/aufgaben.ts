@@ -607,8 +607,8 @@ export const AUFGABEN: Task[] = [
     id: 'b22', karte: 'kombi', stufe: 3, familie: 'kette', src: 'Kreativ · Themen kombiniert',
     title: 'Rutscht die Ladung beim Bremsen?',
     gen: () => ({ m: pick([500, 800, 1200]), a: pick([5.5, 6, 6.5, 7]), mu: pick([0.3, 0.4, 0.5]) }),
-    draw: (p) => B.ladung({ m: `m = ${p.m} kg`, mu: `Ladung ${p.m} kg, μ_0 = ${fmt(p.mu)}`, a: `a = ${fmt(p.a, 2)} m/s²`, v: 'v' }),
-    text: (p) => `Ein Lkw bremst mit ${w('a = ' + fmt(p.a, 2) + ' m/s²')}. Auf der Ladefläche steht eine Kiste (m = ${p.m} kg), Haftreibungszahl μ_0 = ${fmt(p.mu)}. a) Welche Kraft braucht die Kiste, um mitzubremsen? b) Wie gross ist die grösste Haftreibungskraft? c) Welche Kraft müssen die Spanngurte zusätzlich aufnehmen?`,
+    draw: (p) => B.ladung({ m: `m = ${p.m} kg`, mu: `Ladung ${p.m} kg, μ_H = ${fmt(p.mu)}`, a: `a = ${fmt(p.a, 2)} m/s²`, v: 'v' }),
+    text: (p) => `Ein Lkw bremst mit ${w('a = ' + fmt(p.a, 2) + ' m/s²')}. Auf der Ladefläche steht eine Kiste (m = ${p.m} kg), Haftreibungszahl μ_H = ${fmt(p.mu)}. a) Welche Kraft braucht die Kiste, um mitzubremsen? b) Wie gross ist die grösste Haftreibungskraft? c) Welche Kraft müssen die Spanngurte zusätzlich aufnehmen?`,
     asks: (p) => {
       const Fa = p.m * p.a, FR = p.mu * p.m * g;
       return [
@@ -625,7 +625,7 @@ export const AUFGABEN: Task[] = [
         { ask: 2, v: FR, msg: 'Das ist die Haftreibung. Die Gurte halten den Rest: F_a − F_R,max.' },
       ];
     },
-    tipps: () => ['Die Kiste braucht F_a = m · a, damit sie mitbremst. Die Reibung hilft ihr dabei.', 'F_R,max = μ_0 · m · g. Was die Reibung nicht schafft, halten die Gurte.', 'F_Gurt = F_a − F_R,max'],
+    tipps: () => ['Die Kiste braucht F_a = m · a, damit sie mitbremst. Die Reibung hilft ihr dabei.', 'F_R,max = μ_H · m · g. Was die Reibung nicht schafft, halten die Gurte.', 'F_Gurt = F_a − F_R,max'],
     loesung: (p) => {
       const Fa = p.m * p.a, FR = p.mu * p.m * g;
       return [
@@ -633,7 +633,7 @@ export const AUFGABEN: Task[] = [
         `b) ${eq(f('F_R,max') + ' = ' + fmt(p.mu) + ' · ' + p.m + ' · 9,81 = ' + fmt(FR) + ' N')}`,
         `c) ${eq(f('F_Gurt') + ' = ' + fmt(Fa) + ' − ' + fmt(FR) + ' = ' + f(fmt(Fa - FR) + ' N'))}`,
         'Hier wirken Beschleunigungskraft und Reibung zusammen.',
-        'Warnung: Ohne Gurte rutscht die Kiste nach vorne, sobald a grösser ist als μ_0 · g. Sie kann Personen in der Kabine verletzen.',
+        'Warnung: Ohne Gurte rutscht die Kiste nach vorne, sobald a grösser ist als μ_H · g. Sie kann Personen in der Kabine verletzen.',
       ];
     },
   }),

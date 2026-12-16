@@ -26,25 +26,25 @@ export const AUFGABEN: Task[] = [
     id: 'r1', karte: 'gleiten', stufe: 1, familie: 'rechnen',
     title: 'Kiste auf dem Boden: Reibungskraft',
     gen: () => ({ m: rng(20, 120, 10), mu: pick([0.15, 0.2, 0.25, 0.3, 0.4, 0.5]) }),
-    draw: (p) => B.kisteBoden({ m: `m = ${p.m} kg`, F: 'F', FG: 'F_G', FN: 'F_N', FR: 'F_R = ?', mu: `μ = ${fmt(p.mu, 2)}` }),
-    text: (p) => `Eine Kiste mit m = ${p.m} kg wird über einen waagrechten Boden gezogen. Die Gleitreibungszahl ist ${b('μ = ' + fmt(p.mu, 2))}. Berechne a) die Normalkraft F_N und b) die Reibungskraft F_R. (g = 9,81 m/s²)`,
+    draw: (p) => B.kisteBoden({ m: `m = ${p.m} kg`, F: 'F', FG: 'F_G', FN: 'F_N', FR: 'F_R = ?', mu: `μ_G = ${fmt(p.mu, 2)}` }),
+    text: (p) => `Eine Kiste mit m = ${p.m} kg wird über einen waagrechten Boden gezogen. Die Gleitreibungszahl ist ${b('μ_G = ' + fmt(p.mu, 2))}. Berechne a) die Normalkraft F_N und b) die Reibungskraft F_R. (g = 9,81 m/s²)`,
     asks: (p) => [
       { k: 'a) F_N', unit: 'N', v: p.m * g },
       { k: 'b) F_R', unit: 'N', v: p.mu * p.m * g },
     ],
     fehler: (p) => [
       { ask: 0, v: p.m, msg: 'Du hast die Masse als Kraft genommen. Die Gewichtskraft ist F_G = m · g.' },
-      { ask: 1, v: p.mu * p.m, msg: 'Du hast g vergessen. Erst F_N = m · g rechnen, dann mal μ.' },
-      { ask: 1, v: (p.m * g) / p.mu, msg: 'Du hast durch μ geteilt. Die Reibungskraft ist F_R = μ · F_N.' },
+      { ask: 1, v: p.mu * p.m, msg: 'Du hast g vergessen. Erst F_N = m · g rechnen, dann mal μ_G.' },
+      { ask: 1, v: (p.m * g) / p.mu, msg: 'Du hast durch μ_G geteilt. Die Reibungskraft ist F_R = μ_G · F_N.' },
     ],
     tipps: () => [
       'Auf waagrechtem Boden ist die Normalkraft gleich der Gewichtskraft.',
-      'F_N = F_G = m · g. Danach F_R = μ · F_N.',
-      'Rechne zuerst F_N in Newton. Dann multiplizierst du mit μ.',
+      'F_N = F_G = m · g. Danach F_R = μ_G · F_N.',
+      'Rechne zuerst F_N in Newton. Dann multiplizierst du mit μ_G.',
     ],
     loesung: (p) => [
       `Normalkraft: ${eq(f('F_N') + ' = ' + f('F_G') + ' = m · g = ' + p.m + ' kg · 9,81 m/s² = ' + f(fmt(p.m * g) + ' N'))}`,
-      `Formel: ${eq(f('F_R') + ' = μ · ' + f('F_N'))}`,
+      `Formel: ${eq(f('F_R') + ' = μ_G · ' + f('F_N'))}`,
       `Einsetzen: ${eq(f('F_R') + ' = ' + fmt(p.mu, 2) + ' · ' + fmt(p.m * g) + ' N')}`,
       `Resultat: ${eq(f('F_R = ' + fmt(p.mu * p.m * g) + ' N'))}`,
       'Die Reibungskraft wirkt immer gegen die Bewegung. Die Grösse der Auflagefläche spielt keine Rolle.',
@@ -86,27 +86,27 @@ export const AUFGABEN: Task[] = [
       const m0 = pick([0.3, 0.4, 0.5, 0.6]);
       return { m: rng(50, 200, 10), mu0: m0, mu: r2(m0 - pick([0.1, 0.15, 0.2])) };
     },
-    draw: (p) => B.kisteBoden({ m: `m = ${p.m} kg`, F: 'F = ?', FG: 'F_G', FN: 'F_N', FR: 'F_R', mu: `μ₀ = ${fmt(p.mu0, 2)} · μ = ${fmt(p.mu, 2)}` }),
-    text: (p) => `Eine Maschine mit m = ${p.m} kg steht auf dem Hallenboden. Die Haftreibungszahl ist ${b('μ₀ = ' + fmt(p.mu0, 2))}, die Gleitreibungszahl ${b('μ = ' + fmt(p.mu, 2))}. Berechne a) die Kraft zum Losreissen und b) die Kraft zum Weiterschieben. (g = 9,81 m/s²)`,
+    draw: (p) => B.kisteBoden({ m: `m = ${p.m} kg`, F: 'F = ?', FG: 'F_G', FN: 'F_N', FR: 'F_R', mu: `μ_H = ${fmt(p.mu0, 2)} · μ_G = ${fmt(p.mu, 2)}` }),
+    text: (p) => `Eine Maschine mit m = ${p.m} kg steht auf dem Hallenboden. Die Haftreibungszahl ist ${b('μ_H = ' + fmt(p.mu0, 2))}, die Gleitreibungszahl ${b('μ_G = ' + fmt(p.mu, 2))}. Berechne a) die Kraft zum Losreissen und b) die Kraft zum Weiterschieben. (g = 9,81 m/s²)`,
     asks: (p) => [
       { k: 'a) Losreissen', unit: 'N', v: p.mu0 * p.m * g },
       { k: 'b) Weiterschieben', unit: 'N', v: p.mu * p.m * g },
     ],
     fehler: (p) => [
-      { ask: 0, v: p.mu * p.m * g, msg: 'Du hast die Gleitreibungszahl genommen. Zum Losreissen gilt die Haftreibungszahl μ₀.' },
-      { ask: 1, v: p.mu0 * p.m * g, msg: 'Du hast die Haftreibungszahl genommen. Sobald die Maschine rutscht, gilt die Gleitreibungszahl μ.' },
+      { ask: 0, v: p.mu * p.m * g, msg: 'Du hast die Gleitreibungszahl genommen. Zum Losreissen gilt die Haftreibungszahl μ_H.' },
+      { ask: 1, v: p.mu0 * p.m * g, msg: 'Du hast die Haftreibungszahl genommen. Sobald die Maschine rutscht, gilt die Gleitreibungszahl μ_G.' },
     ],
     tipps: () => [
       'Zuerst die Normalkraft: F_N = m · g.',
-      'Losreissen: Haftreibung überwinden, also mit μ₀ rechnen.',
-      'Weiterschieben: Gleitreibung, also mit μ rechnen.',
+      'Losreissen: Haftreibung überwinden, also mit μ_H rechnen.',
+      'Weiterschieben: Gleitreibung, also mit μ_G rechnen.',
     ],
     loesung: (p) => {
       const FN = p.m * g;
       return [
         `Normalkraft: ${eq(f('F_N') + ' = m · g = ' + p.m + ' kg · 9,81 m/s² = ' + f(fmt(FN) + ' N'))}`,
-        `Losreissen (Haftreibung): ${eq(f('F') + ' = μ₀ · ' + f('F_N') + ' = ' + fmt(p.mu0, 2) + ' · ' + fmt(FN) + ' N = ' + f(fmt(p.mu0 * FN) + ' N'))}`,
-        `Weiterschieben (Gleitreibung): ${eq(f('F') + ' = μ · ' + f('F_N') + ' = ' + fmt(p.mu, 2) + ' · ' + fmt(FN) + ' N = ' + f(fmt(p.mu * FN) + ' N'))}`,
+        `Losreissen (Haftreibung): ${eq(f('F') + ' = μ_H · ' + f('F_N') + ' = ' + fmt(p.mu0, 2) + ' · ' + fmt(FN) + ' N = ' + f(fmt(p.mu0 * FN) + ' N'))}`,
+        `Weiterschieben (Gleitreibung): ${eq(f('F') + ' = μ_G · ' + f('F_N') + ' = ' + fmt(p.mu, 2) + ' · ' + fmt(FN) + ' N = ' + f(fmt(p.mu * FN) + ' N'))}`,
         'Das Anschieben ist am schwersten. Rutscht die Maschine einmal, geht es leichter.',
       ];
     },
@@ -117,19 +117,19 @@ export const AUFGABEN: Task[] = [
     title: 'Werkstück im Schraubstock',
     gen: () => ({ FN: rng(2000, 8000, 500), mu: pick([0.12, 0.15, 0.2, 0.25]) }),
     draw: (p) => B.klemm(p),
-    text: (p) => `Ein Werkstück ist zwischen zwei Backen gespannt. Jede Backe drückt mit ${f('F_N = ' + p.FN + ' N')}. Die Haftreibungszahl ist ${b('μ₀ = ' + fmt(p.mu, 2))}. Welche Kraft F kann man am Werkstück höchstens ziehen, bevor es rutscht?`,
+    text: (p) => `Ein Werkstück ist zwischen zwei Backen gespannt. Jede Backe drückt mit ${f('F_N = ' + p.FN + ' N')}. Die Haftreibungszahl ist ${b('μ_H = ' + fmt(p.mu, 2))}. Welche Kraft F kann man am Werkstück höchstens ziehen, bevor es rutscht?`,
     asks: (p) => [{ k: 'F', unit: 'N', v: 2 * p.mu * p.FN }],
     fehler: (p) => [
       { ask: 0, v: p.mu * p.FN, msg: 'Du hast nur eine Reibfläche gerechnet. Das Werkstück berührt zwei Backen.' },
-      { ask: 0, v: 2 * p.FN, msg: 'Du hast μ₀ vergessen. Die Reibungskraft ist μ₀ · F_N je Fläche.' },
+      { ask: 0, v: 2 * p.FN, msg: 'Du hast μ_H vergessen. Die Reibungskraft ist μ_H · F_N je Fläche.' },
     ],
     tipps: () => [
       'Das Werkstück hat zwei Reibflächen: links und rechts.',
-      'An jeder Fläche wirkt F_R = μ₀ · F_N.',
-      'F = 2 · μ₀ · F_N',
+      'An jeder Fläche wirkt F_R = μ_H · F_N.',
+      'F = 2 · μ_H · F_N',
     ],
     loesung: (p) => [
-      `Reibungskraft an einer Backe: ${eq(f('F_R') + ' = μ₀ · ' + f('F_N') + ' = ' + fmt(p.mu, 2) + ' · ' + p.FN + ' N = ' + f(fmt(p.mu * p.FN) + ' N'))}`,
+      `Reibungskraft an einer Backe: ${eq(f('F_R') + ' = μ_H · ' + f('F_N') + ' = ' + fmt(p.mu, 2) + ' · ' + p.FN + ' N = ' + f(fmt(p.mu * p.FN) + ' N'))}`,
       `Zwei Reibflächen halten das Werkstück: ${eq(f('F') + ' = 2 · ' + f('F_R'))}`,
       `Resultat: ${eq(f('F = ' + fmt(2 * p.mu * p.FN) + ' N'))}`,
       'Zähle immer, wie viele Flächen reiben.',
@@ -140,24 +140,24 @@ export const AUFGABEN: Task[] = [
     id: 'rb1', karte: 'gleiten', stufe: 1, familie: 'rechnen', src: 'Buch Reibung, Nr. 1',
     title: 'Ladestation: Palette anschieben',
     gen: () => ({ FG: pick([2500, 3500, 4200]), mu0: pick([0.12, 0.15, 0.2]), mu: pick([0.06, 0.08, 0.1]) }),
-    draw: (p) => B.palette(p, { mu: `μ₀ = ${fmt(p.mu0)}, μ = ${fmt(p.mu)}` }),
-    text: (p) => `In einer Ladestation werden Werkstücke auf Paletten gespannt. Die Gesamtlast ist ${f('F_G = ' + p.FG + ' N')}. Wie gross ist a) die Kraft zum Anschieben aus der Ruhe bei μ₀ = ${fmt(p.mu0)} und b) die Kraft zum Weiterschieben bei μ = ${fmt(p.mu)}?`,
+    draw: (p) => B.palette(p, { mu: `μ_H = ${fmt(p.mu0)}, μ_G = ${fmt(p.mu)}` }),
+    text: (p) => `In einer Ladestation werden Werkstücke auf Paletten gespannt. Die Gesamtlast ist ${f('F_G = ' + p.FG + ' N')}. Wie gross ist a) die Kraft zum Anschieben aus der Ruhe bei μ_H = ${fmt(p.mu0)} und b) die Kraft zum Weiterschieben bei μ_G = ${fmt(p.mu)}?`,
     asks: (p) => [
       { k: 'a) F anschieben', unit: 'N', v: p.mu0 * p.FG },
       { k: 'b) F weiterschieben', unit: 'N', v: p.mu * p.FG },
     ],
     fehler: (p) => [
-      { ask: 0, v: p.mu * p.FG, msg: 'Du hast die Gleitreibungszahl genommen. Zum Anschieben aus der Ruhe gilt μ₀.' },
-      { ask: 1, v: p.mu0 * p.FG, msg: 'Du hast die Haftreibungszahl genommen. Beim Weiterschieben gilt die kleinere Gleitreibungszahl μ.' },
+      { ask: 0, v: p.mu * p.FG, msg: 'Du hast die Gleitreibungszahl genommen. Zum Anschieben aus der Ruhe gilt μ_H.' },
+      { ask: 1, v: p.mu0 * p.FG, msg: 'Du hast die Haftreibungszahl genommen. Beim Weiterschieben gilt die kleinere Gleitreibungszahl μ_G.' },
     ],
     tipps: () => [
       'Waagrechte Fläche: F_N = F_G.',
-      'Anschieben: Haftreibung μ₀. Weiterschieben: Gleitreibung μ.',
-      'F = μ · F_G, einmal mit μ₀ und einmal mit μ.',
+      'Anschieben: Haftreibung μ_H. Weiterschieben: Gleitreibung μ_G.',
+      'F = μ_G · F_G, einmal mit μ_H und einmal mit μ_G.',
     ],
     loesung: (p) => [
-      `a) ${eq(f('F') + ' = μ₀ · ' + f('F_N') + ' = ' + fmt(p.mu0) + ' · ' + p.FG + ' = ' + f(fmt(p.mu0 * p.FG) + ' N'))}`,
-      `b) ${eq(f('F') + ' = μ · ' + f('F_N') + ' = ' + fmt(p.mu) + ' · ' + p.FG + ' = ' + f(fmt(p.mu * p.FG) + ' N'))}`,
+      `a) ${eq(f('F') + ' = μ_H · ' + f('F_N') + ' = ' + fmt(p.mu0) + ' · ' + p.FG + ' = ' + f(fmt(p.mu0 * p.FG) + ' N'))}`,
+      `b) ${eq(f('F') + ' = μ_G · ' + f('F_N') + ' = ' + fmt(p.mu) + ' · ' + p.FG + ' = ' + f(fmt(p.mu * p.FG) + ' N'))}`,
       'Losreissen braucht mehr Kraft als Weiterschieben.',
     ],
   }),
@@ -193,19 +193,19 @@ export const AUFGABEN: Task[] = [
       const mu0 = pick([0.3, 0.4, 0.5]);
       return { m: pick([20, 40, 50, 80, 100]), mu0, mu: r2(mu0 - pick([0.1, 0.15, 0.2])) };
     },
-    draw: (p) => B.palette({ FG: p.m * 10 }, { FG: `m = ${p.m} kg`, mu: `μ₀ = ${fmt(p.mu0)}, μ = ${fmt(p.mu)}` }),
-    text: (p) => `Ohne Taschenrechner, mit g ≈ 10 m/s²: Eine Kiste mit m = ${p.m} kg steht auf dem Boden. Die Haftreibungszahl ist μ₀ = ${fmt(p.mu0)}, die Gleitreibungszahl μ = ${fmt(p.mu)}. Mit welcher Kraft musst du sie a) losreissen und b) weiterschieben?`,
+    draw: (p) => B.palette({ FG: p.m * 10 }, { FG: `m = ${p.m} kg`, mu: `μ_H = ${fmt(p.mu0)}, μ_G = ${fmt(p.mu)}` }),
+    text: (p) => `Ohne Taschenrechner, mit g ≈ 10 m/s²: Eine Kiste mit m = ${p.m} kg steht auf dem Boden. Die Haftreibungszahl ist μ_H = ${fmt(p.mu0)}, die Gleitreibungszahl μ_G = ${fmt(p.mu)}. Mit welcher Kraft musst du sie a) losreissen und b) weiterschieben?`,
     asks: (p) => [
       { k: 'a) F₀', unit: 'N', v: p.mu0 * p.m * 10, tol: 0.03 },
       { k: 'b) F', unit: 'N', v: p.mu * p.m * 10, tol: 0.03 },
     ],
     fehler: (p) => [
-      { ask: 0, v: p.m * 10, msg: 'Das ist nur die Gewichtskraft. Mal μ₀ fehlt noch.' },
-      { ask: 1, v: p.mu0 * p.m * 10, msg: 'Du hast μ₀ genommen. Beim Weiterschieben gilt μ.' },
+      { ask: 0, v: p.m * 10, msg: 'Das ist nur die Gewichtskraft. Mal μ_H fehlt noch.' },
+      { ask: 1, v: p.mu0 * p.m * 10, msg: 'Du hast μ_H genommen. Beim Weiterschieben gilt μ_G.' },
     ],
     tipps: (p) => [
       `Zuerst die Gewichtskraft schätzen: F_G ≈ m · 10.`,
-      `F_G ≈ ${p.m * 10} N. Dann mal μ₀ bzw. μ.`,
+      `F_G ≈ ${p.m * 10} N. Dann mal μ_H bzw. μ_G.`,
       'Rechne im Kopf: Mal 0,4 heisst mal 4 und durch 10.',
     ],
     loesung: (p) => [
@@ -220,12 +220,12 @@ export const AUFGABEN: Task[] = [
     title: 'Was wäre wenn: Kiste hochkant',
     gen: () => ({ m: pick([30, 40, 60, 80]), mu: pick([0.2, 0.3, 0.4]), k: pick([2, 3]) }),
     draw: (p) => B.kistenPaar({ m: `m = ${p.m} kg` }),
-    text: (p) => `Eine Kiste mit m = ${p.m} kg liegt flach auf dem Boden. Du stellst sie hochkant. Die Auflagefläche wird dadurch ${p.k}-mal kleiner. Die Gleitreibungszahl bleibt ${b('μ = ' + fmt(p.mu))}. a) Was passiert mit der Reibungskraft? b) Wie gross ist sie nach dem Aufstellen? (g = 9,81 m/s²)`,
+    text: (p) => `Eine Kiste mit m = ${p.m} kg liegt flach auf dem Boden. Du stellst sie hochkant. Die Auflagefläche wird dadurch ${p.k}-mal kleiner. Die Gleitreibungszahl bleibt ${b('μ_G = ' + fmt(p.mu))}. a) Was passiert mit der Reibungskraft? b) Wie gross ist sie nach dem Aufstellen? (g = 9,81 m/s²)`,
     asks: (p) => [
       {
         kind: 'choice', k: 'a) Reibungskraft', opts: ['wird kleiner', 'bleibt gleich', 'wird grösser'], a: 1,
         why: [
-          `Die Fläche wird ${p.k}-mal kleiner, aber auch der Druck steigt. Die Reibungskraft hängt nur von F_N und μ ab.`,
+          `Die Fläche wird ${p.k}-mal kleiner, aber auch der Druck steigt. Die Reibungskraft hängt nur von F_N und μ_G ab.`,
           undefined,
           'Die Fläche wird nicht grösser. Und die Reibungskraft hängt nicht von ihr ab.',
         ],
@@ -237,12 +237,12 @@ export const AUFGABEN: Task[] = [
       { ask: 1, v: p.mu * p.m * g * p.k, msg: `Du hast mit ${p.k} multipliziert. Die Auflagefläche spielt für die Reibungskraft keine Rolle.` },
     ],
     tipps: () => [
-      'Welche Grössen stehen in F_R = μ · F_N? Kommt die Fläche vor?',
-      'F_N ist die Gewichtskraft. Sie bleibt gleich, μ auch.',
-      'F_R = μ · m · g, wie vorher.',
+      'Welche Grössen stehen in F_R = μ_G · F_N? Kommt die Fläche vor?',
+      'F_N ist die Gewichtskraft. Sie bleibt gleich, μ_G auch.',
+      'F_R = μ_G · m · g, wie vorher.',
     ],
     loesung: (p) => [
-      `${eq(f('F_R') + ' = μ · m · g = ' + fmt(p.mu) + ' · ' + p.m + ' kg · 9,81 m/s² = ' + f(fmt(p.mu * p.m * g) + ' N'))}`,
+      `${eq(f('F_R') + ' = μ_G · m · g = ' + fmt(p.mu) + ' · ' + p.m + ' kg · 9,81 m/s² = ' + f(fmt(p.mu * p.m * g) + ' N'))}`,
       'Die Auflagefläche kommt in der Formel nicht vor. Flach oder hochkant: Die Reibungskraft ist gleich.',
       'Hochkant kippt die Kiste aber leichter. Das ist ein anderes Thema.',
     ],
@@ -284,8 +284,8 @@ export const AUFGABEN: Task[] = [
     id: 'cr1', karte: 'schraege', stufe: 2, familie: 'rechnen', src: 'Kreativ · Neue Situation',
     title: 'Lieferwagen auf der Rampe',
     gen: () => ({ m: pick([2000, 2500, 3000]), al: pick([10, 12, 15]), mu0: pick([0.5, 0.6, 0.7]) }),
-    draw: (p) => B.ebene({ al: p.al }, { FG: 'F_G', comp: [55, 70], al: `α = ${p.al}°`, m: `m = ${p.m} kg`, mu: `μ₀ = ${fmt(p.mu0)} (Reifen auf Asphalt)` }),
-    text: (p) => `Ein Lieferwagen (m = ${p.m} kg) steht mit angezogener Handbremse auf einer Rampe mit ${p.al}° Neigung. Die blockierten Reifen haften mit μ₀ = ${fmt(p.mu0)}. g = 9,81 m/s². Berechne a) die Hangabtriebskraft F_H, b) die grösste Haftreibungskraft F_R,max und c) die Sicherheit gegen Rutschen S = F_R,max : F_H.`,
+    draw: (p) => B.ebene({ al: p.al }, { FG: 'F_G', comp: [55, 70], al: `α = ${p.al}°`, m: `m = ${p.m} kg`, mu: `μ_H = ${fmt(p.mu0)} (Reifen auf Asphalt)` }),
+    text: (p) => `Ein Lieferwagen (m = ${p.m} kg) steht mit angezogener Handbremse auf einer Rampe mit ${p.al}° Neigung. Die blockierten Reifen haften mit μ_H = ${fmt(p.mu0)}. g = 9,81 m/s². Berechne a) die Hangabtriebskraft F_H, b) die grösste Haftreibungskraft F_R,max und c) die Sicherheit gegen Rutschen S = F_R,max : F_H.`,
     asks: (p) => {
       const G = p.m * g, a = rad(p.al);
       return [
@@ -304,7 +304,7 @@ export const AUFGABEN: Task[] = [
     },
     tipps: () => [
       'F_G = m · g. Dann in Hangabtrieb und Normalkraft zerlegen.',
-      'F_H = F_G · sin α, F_N = F_G · cos α, F_R,max = μ₀ · F_N.',
+      'F_H = F_G · sin α, F_N = F_G · cos α, F_R,max = μ_H · F_N.',
       'S > 1 heisst: Der Wagen bleibt stehen.',
     ],
     loesung: (p) => {
@@ -314,8 +314,8 @@ export const AUFGABEN: Task[] = [
         `a) ${eq(f('F_H') + ' = ' + fmt(G) + ' · sin ' + p.al + '° = ' + f(fmt(FH) + ' N'))}`,
         `b) ${eq(f('F_R,max') + ' = ' + fmt(p.mu0) + ' · ' + fmt(G) + ' · cos ' + p.al + '° = ' + f(fmt(FR) + ' N'))}`,
         `c) ${eq('S = ' + fmt(FR) + ' : ' + fmt(FH) + ' = ' + fmt(FR / FH, 2))}`,
-        'Es gilt S = μ₀ : tan α. Die Masse kürzt sich weg. Ein leerer und ein voller Wagen sind gleich sicher.',
-        'Warnung: Auf Eis sinkt μ₀ auf etwa 0,1. Dann rutscht der Wagen schon bei kleinen Neigungen. Es besteht Unfallgefahr.',
+        'Es gilt S = μ_H : tan α. Die Masse kürzt sich weg. Ein leerer und ein voller Wagen sind gleich sicher.',
+        'Warnung: Auf Eis sinkt μ_H auf etwa 0,1. Dann rutscht der Wagen schon bei kleinen Neigungen. Es besteht Unfallgefahr.',
       ];
     },
   }),
@@ -325,28 +325,28 @@ export const AUFGABEN: Task[] = [
     title: 'Förderband: Wie steil darf es sein?',
     gen: () => ({ mu0: pick([0.4, 0.5, 0.6, 0.7]), FG: pick([80, 120, 200]) }),
     draw: (p) => B.ebene({ al: (Math.atan(p.mu0) * 180) / Math.PI }, { FG: `F_G = ${p.FG} N`, comp: [60, 70], al: 'α = ?' }),
-    text: (p) => `Pakete (${f('F_G = ' + p.FG + ' N')}) sollen auf einem Förderband nicht zurückrutschen. Die Haftreibungszahl ist μ₀ = ${fmt(p.mu0)}. Bei welchem Neigungswinkel α beginnen sie gerade zu rutschen? Wie gross ist dann die Hangabtriebskraft?`,
+    text: (p) => `Pakete (${f('F_G = ' + p.FG + ' N')}) sollen auf einem Förderband nicht zurückrutschen. Die Haftreibungszahl ist μ_H = ${fmt(p.mu0)}. Bei welchem Neigungswinkel α beginnen sie gerade zu rutschen? Wie gross ist dann die Hangabtriebskraft?`,
     asks: (p) => {
       const a = Math.atan(p.mu0);
       return [{ k: 'α', unit: '°', v: (a * 180) / Math.PI }, { k: 'F_H', unit: 'N', v: p.FG * Math.sin(a) }];
     },
     fehler: (p) => [
-      { ask: 0, v: (Math.asin(p.mu0) * 180) / Math.PI, msg: 'Du hast sin α = μ₀ gesetzt. Richtig ist tan α = μ₀.' },
-      { ask: 1, v: p.FG * p.mu0, msg: 'Du hast F_G · μ₀ gerechnet. Die Hangabtriebskraft ist F_G · sin α.' },
+      { ask: 0, v: (Math.asin(p.mu0) * 180) / Math.PI, msg: 'Du hast sin α = μ_H gesetzt. Richtig ist tan α = μ_H.' },
+      { ask: 1, v: p.FG * p.mu0, msg: 'Du hast F_G · μ_H gerechnet. Die Hangabtriebskraft ist F_G · sin α.' },
     ],
     tipps: () => [
       'Grenzfall: Hangabtriebskraft = grösste Haftreibungskraft.',
-      'F_G · sin α = μ₀ · F_G · cos α. F_G kürzt sich weg.',
-      'tan α = μ₀. Mit der Taste tan⁻¹ auf dem Rechner.',
+      'F_G · sin α = μ_H · F_G · cos α. F_G kürzt sich weg.',
+      'tan α = μ_H. Mit der Taste tan⁻¹ auf dem Rechner.',
     ],
     loesung: (p) => {
       const a = Math.atan(p.mu0);
       return [
         `Grenzfall: ${eq('F_H = F_R,max')}`,
-        `${eq('F_G · sin α = μ₀ · F_G · cos α')} ⇒ ${eq('tan α = μ₀ = ' + fmt(p.mu0))}`,
+        `${eq('F_G · sin α = μ_H · F_G · cos α')} ⇒ ${eq('tan α = μ_H = ' + fmt(p.mu0))}`,
         `${eq('α = ' + fmt((a * 180) / Math.PI, 1) + '°')}`,
         `${eq(f('F_H') + ' = ' + p.FG + ' · sin ' + fmt((a * 180) / Math.PI, 1) + '° = ' + f(fmt(p.FG * Math.sin(a)) + ' N'))}`,
-        'Das Gewicht spielt für den Winkel keine Rolle. Nur μ₀ zählt.',
+        'Das Gewicht spielt für den Winkel keine Rolle. Nur μ_H zählt.',
       ];
     },
   }),

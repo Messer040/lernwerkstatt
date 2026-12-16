@@ -820,7 +820,7 @@ export const AUFGABEN: Task[] = [
     title: 'Schraubstock hält das Werkstück',
     gen: () => ({ F1: pick([100, 150]), r: pick([200, 250]), P: 5, v: 70, mu: pick([0.15, 0.2]) }),
     draw: (p) => B.spindelpresse({ d: 2 * p.r, P: p.P, F1: p.F1 }, { F2: 'F_Spann', note: 'Werkstück im Schraubstock, 2 Backen' }),
-    text: (p) => `Am Spannhebel eines Schraubstocks (Radius ${l(p.r + ' mm')}, P = ${p.P} mm, ${p.v} % Reibungsverluste) wirkt ${f('F_1 = ' + p.F1 + ' N')}. Zwischen Backen und Werkstück ist μ₀ = ${fmt(p.mu)}. Berechne a) die Spannkraft und b) die grösste Schnittkraft, die das Werkstück aushält, ohne zu rutschen (zwei Backen).`,
+    text: (p) => `Am Spannhebel eines Schraubstocks (Radius ${l(p.r + ' mm')}, P = ${p.P} mm, ${p.v} % Reibungsverluste) wirkt ${f('F_1 = ' + p.F1 + ' N')}. Zwischen Backen und Werkstück ist μ_H = ${fmt(p.mu)}. Berechne a) die Spannkraft und b) die grösste Schnittkraft, die das Werkstück aushält, ohne zu rutschen (zwei Backen).`,
     asks: (p) => {
       const Fs = ((p.F1 * Math.PI * 2 * p.r) / p.P) * (1 - p.v / 100);
       return [
@@ -835,7 +835,7 @@ export const AUFGABEN: Task[] = [
         { ask: 1, v: p.mu * Fs, msg: 'Du hast nur eine Reibfläche gezählt. Zwei Backen drücken, also zwei Reibflächen.' },
       ];
     },
-    tipps: () => ['a) Spannkraft aus der Schraube: F_Spann = F_1 · π · d : P · η.', 'b) Zwei Reibflächen: F_max = 2 · μ₀ · F_Spann', 'Rechne zuerst a) und setze das Resultat in b) ein.'],
+    tipps: () => ['a) Spannkraft aus der Schraube: F_Spann = F_1 · π · d : P · η.', 'b) Zwei Reibflächen: F_max = 2 · μ_H · F_Spann', 'Rechne zuerst a) und setze das Resultat in b) ein.'],
     loesung: (p) => {
       const Fs = ((p.F1 * Math.PI * 2 * p.r) / p.P) * (1 - p.v / 100);
       return [
