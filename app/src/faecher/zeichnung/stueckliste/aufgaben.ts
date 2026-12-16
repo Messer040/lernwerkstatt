@@ -225,4 +225,70 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Der Stift fixiert die Lage, die Schrauben halten fest.', 'Beim Ausbau zuerst den Stift, beim Einbau zuletzt.', 'Ein weicher Durchtreiber schont die Bohrung.'],
     loesung: () => ['a) Zuerst den Stift austreiben, dann die Schrauben lösen. Beim Einbau umgekehrt: ausrichten, Stift setzen, Schrauben anziehen.', 'b) Durchtreiber (z. B. aus CuZn) und Hammer.'],
   }),
+
+  task({
+    id: 'sl16', karte: 'regeln', stufe: 2, familie: 'kette', title: 'Ganze Stücklistenzeile ausfüllen', src: 'TB S. 249–250, 272, 279',
+    gen: () => ({ i: pick([0, 1, 2, 3, 4, 5]), o: o8() }),
+    draw: (p) => stueckliste([[String(ZEILEN[p.i].pos), '?', '?', '?', '?'], ['2', '1', 'Deckel', 'LF7 – 002', 'S235JR'], ['1', '1', 'Gehäuse', 'LF7 – 001', 'EN-GJL-200']], { hervor: 0 }),
+    loesungsbild: (p) => { const r = ZEILEN[p.i]; return stueckliste([[String(r.pos), String(r.stk), r.ben[0], r.norm[0], r.bem[0]], ['2', '1', 'Deckel', 'LF7 – 002', 'S235JR'], ['1', '1', 'Gehäuse', 'LF7 – 001', 'EN-GJL-200']], { hervor: 0 }); },
+    text: (p) => `In der Stückliste fehlt die oberste Zeile. Setze sie aus der Beschreibung zusammen:<br><b>${ZEILEN[p.i].text}</b>`,
+    asks: (p) => {
+      const r = ZEILEN[p.i];
+      return [
+        { k: 'a) Stk.', unit: 'Stück', v: r.stk, d: 0, exakt: true },
+        wahl('b) Benennung', p.o[0], r.ben[0], r.ben[1]),
+        wahl('c) Norm-Kurzbezeichnung', p.o[1], r.norm[0], r.norm[1]),
+        wahl('d) Bemerkung', p.o[2], r.bem[0], r.bem[1]),
+      ];
+    },
+    tipps: () => ['Stk. = alle gleichen Teile in der ganzen Baugruppe.', 'Benennung in der Einzahl, ohne Masse. Die Masse stehen in der Normbezeichnung.', 'Eigenteile haben eine Zeichnungsnummer statt einer Norm und einen Werkstoff in der Bemerkung.'],
+    loesung: (p) => { const r = ZEILEN[p.i]; return ['Stk. = Anzahl gleicher Teile', `Ganze Zeile: <b>${r.pos} | ${r.stk} | ${r.ben[0]} | ${r.norm[0]} | ${r.bem[0]}</b>`, r.merk]; },
+  }),
+];
+
+type Feld = [string, [string, string][]];
+/** Eine ganze Zeile: Beschreibung und je Feld die richtige und die falschen Antworten. Normen stehen bei allen Antworten eines Felds. */
+const ZEILEN: { pos: number; stk: number; text: string; ben: Feld; norm: Feld; bem: Feld; merk: string }[] = [
+  {
+    pos: 3, stk: 6, text: 'Auf dem Lochkreis des Deckels sitzt alle 60° eine Zylinderschraube mit Innensechskant M8, Länge 25 mm, Festigkeitsklasse 8.8. Die Schrauben sind verzinkt.',
+    ben: ['Zylinderschraube', [['Zylinderschrauben', 'Die Benennung steht in der Einzahl. Die Menge steht in «Stk.».'], ['Zylinderschraube M8', 'Die Masse gehören in die Normbezeichnung.'], ['Sechskantschraube', 'Der Innensechskant sitzt im zylindrischen Kopf: Zylinderschraube.']]],
+    norm: ['ISO 4762-M8×25-8.8', [['ISO 4762-M8-25×8.8', 'Das × steht zwischen Gewinde und Länge. Vor der Festigkeitsklasse steht ein Strich.'], ['ISO 4762-8.8-M8×25', 'Reihenfolge: Gewinde, Länge, dann die Festigkeitsklasse.'], ['ISO 4762-M25×8-8.8', 'M8 ist das Gewinde und 25 die Länge, nicht umgekehrt.']]],
+    bem: ['verzinkt', [['M8×25', 'Die Masse stehen schon in der Normbezeichnung.'], ['6 Stück', 'Die Menge steht schon in «Stk.».'], ['S235JR', 'Schrauben haben eine Festigkeitsklasse. Der Werkstoff S235JR passt nicht zu 8.8.']]],
+    merk: '360° : 60° = 6 Schrauben. Was die Norm nicht sagt, kommt in die Bemerkung.',
+  },
+  {
+    pos: 3, stk: 2, text: 'Zwei gehärtete Zylinderstifte ⌀6 m6, 20 mm lang, aus nichtrostendem Stahl der Sorte C1 halten den Deckel in der Lage. Die Bohrungen im Gehäuse werden auf 6 H7 gerieben.',
+    ben: ['Zylinderstift', [['Zylinderstifte', 'Die Benennung steht in der Einzahl.'], ['Kegelstift', 'Ein Stift mit m6 ist zylindrisch. Kegelstifte haben einen Kegel 1:50.'], ['Passstift 6 m6', 'Die Masse gehören in die Normbezeichnung.']]],
+    norm: ['ISO 8734-6×20-C1', [['ISO 8734-20×6-C1', 'Zuerst der Durchmesser, dann die Länge.'], ['ISO 2338-6m6×20-C1', 'Das ist die Norm für ungehärtete Stifte. Verlangt sind gehärtete.'], ['ISO 4762-M6×20-C1', 'Das ist eine Zylinderschraube. Ein Stift hat kein Gewinde.']]],
+    bem: ['Bohrung H7', [['Bohrung m6', 'm6 ist die Toleranz des Stifts. Die Bohrung hat H7.'], ['2 Stück', 'Die Menge steht schon in «Stk.».'], ['Gewinde M6', 'Ein Zylinderstift hat kein Gewinde.']]],
+    merk: 'Der Hinweis «Bohrung H7» hilft bei der Montage: Der Stift m6 sitzt darin fest.',
+  },
+  {
+    pos: 3, stk: 2, text: 'Auf der Welle ⌀40 sitzt links und rechts vom Lager je ein Sicherungsring, 1,75 mm dick. Er ist aus Federstahl.',
+    ben: ['Sicherungsring', [['Sicherungsringe', 'Die Benennung steht in der Einzahl.'], ['Sprengring ⌀40', 'Die Masse gehören in die Normbezeichnung. Ein Sprengring ist ein anderes Teil.'], ['Distanzring', 'Ein Distanzring hält Abstand. Er sitzt nicht in einer Nut.']]],
+    norm: ['DIN 471-40×1,75', [['DIN 472-40×1,75', 'DIN 472 gilt für Bohrungen. Hier sitzt der Ring auf einer Welle.'], ['DIN 471-1,75×40', 'Zuerst der Wellendurchmesser, dann die Dicke.'], ['DIN 471-M40×1,75', 'M steht für ein Gewinde. Der Ring hat keines.']]],
+    bem: ['Federstahl', [['Welle ⌀40', 'Der Wellendurchmesser steht schon in der Normbezeichnung.'], ['1,75 mm dick', 'Die Dicke steht schon in der Normbezeichnung.'], ['EN-GJL-200', 'Das ist Gusseisen. Ein Sicherungsring muss federn.']]],
+    merk: 'Links und rechts vom Lager je einer: 2 Stück. DIN 471 gilt für Wellen, DIN 472 für Bohrungen.',
+  },
+  {
+    pos: 3, stk: 4, text: 'An jeder der vier Laschen steckt ein Bolzen mit Kopf ⌀16, 70 mm lang, mit Splintloch (Form B), aus Stahl. Die Bolzen werden beim Zusammenbau eingefettet.',
+    ben: ['Bolzen', [['Bolzen mit Splint', 'Der Splint ist ein eigenes Teil mit eigener Zeile.'], ['Schraubenbolzen', 'Dieser Bolzen hat kein Gewinde.'], ['4 Bolzen', 'Die Menge steht in «Stk.».']]],
+    norm: ['ISO 2341-B-16×70-St', [['ISO 2341-A-16×70-St', 'Form A hat kein Splintloch.'], ['ISO 2341-B-70×16-St', 'Zuerst der Durchmesser, dann die Länge.'], ['ISO 2341-B-M16×70-St', 'M steht für ein Gewinde. Der Bolzen hat keines.']]],
+    bem: ['gefettet', [['Form B', 'Die Form steht schon in der Normbezeichnung.'], ['16×70', 'Die Masse stehen schon in der Normbezeichnung.'], ['4 Laschen', 'Wo das Teil sitzt, zeigt die Positionsnummer in der Zeichnung.']]],
+    merk: 'Splint und Scheibe bekommen je eine eigene Zeile.',
+  },
+  {
+    pos: 3, stk: 1, text: 'Zwischen Lager und Zahnrad sitzt ein selbst gedrehter Distanzring aus C45E. Er hat die Zeichnung LF7 – 005.',
+    ben: ['Distanzring', [['Distanzring C45E', 'Der Werkstoff gehört in die Bemerkung.'], ['Distanzringe', 'Die Benennung steht in der Einzahl.'], ['Sicherungsring', 'Ein Sicherungsring sitzt in einer Nut und ist ein Normteil.']]],
+    norm: ['LF7 – 005', [['DIN 471-005', 'Das ist die Norm für Sicherungsringe. Ein Eigenteil hat keine Norm.'], ['C45E – 005', 'C45E ist der Werkstoff. Hier steht die Zeichnungsnummer.'], ['LF7 – 001', 'Diese Nummer hat schon das Gehäuse.']]],
+    bem: ['C45E', [['LF7 – 005', 'Die Zeichnungsnummer steht in der Spalte davor.'], ['selbst gedreht', 'Wichtig ist der Werkstoff. Das Verfahren wählt die Werkstatt.'], ['Normteil', 'Der Ring wird selbst hergestellt. Er ist ein Eigenteil.']]],
+    merk: 'Eigenteile haben statt einer Norm ihre Zeichnungsnummer. Der Werkstoff steht in der Bemerkung.',
+  },
+  {
+    pos: 3, stk: 2, text: 'Die Welle läuft links und rechts in je einem Rillenkugellager mit dem Kurzzeichen 6208. Beide Lager sind auf Lebensdauer gefettet.',
+    ben: ['Rillenkugellager', [['Kugellager links', 'Beide Lager sind gleich. Sie haben eine gemeinsame Zeile.'], ['Rillenkugellager 6208', 'Das Kurzzeichen gehört in die Normbezeichnung.'], ['Zylinderrollenlager', 'Die Reihe 62 gehört zu den Rillenkugellagern.']]],
+    norm: ['DIN 625-6208', [['DIN 625-40×80', 'In der Bezeichnung steht das Kurzzeichen, nicht die Masse.'], ['DIN 471-6208', 'Das ist die Norm für Sicherungsringe.'], ['DIN 625-8062', 'Zuerst die Lagerreihe 62, dann die Bohrungskennzahl 08.']]],
+    bem: ['gefettet', [['Welle ⌀40', 'Die Bohrung folgt schon aus dem Kurzzeichen: 08 · 5 = 40.'], ['links, rechts', 'Wo die Lager sitzen, zeigt die Positionsnummer in der Zeichnung.'], ['S235JR', 'Baustahl ist zu weich für ein Wälzlager.']]],
+    merk: 'Gleiche Teile stehen in einer Zeile. Die Zahl in «Stk.» zählt alle zusammen.',
+  },
 ];

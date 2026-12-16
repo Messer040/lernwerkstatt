@@ -6,7 +6,7 @@ import { bezug, hinweislinie, indikator } from '../../../core/draw/gps';
 import { z } from '../../../core/gps';
 import { symbol as oSym } from '../oberflaeche/bilder';
 import { sinnbild } from '../ansichten/bilder';
-import { freistichPfad, kantenEcke, kantenSymbol } from '../../../core/draw/werkstueck';
+import { freistichPfad, kantenEcke, kantenSymbol, zentrierAngabe, type ZbArt } from '../../../core/draw/werkstueck';
 import { NUT, WELLE_ABSCHNITTE } from './daten';
 
 type S = SVGSVGElement;
@@ -170,6 +170,19 @@ export function welleAnsicht(o: { fehler?: WelleFehler | null; marken?: WelleMar
   };
   (o.marken ?? []).forEach((m, i) => marke(s, ORT[m][0], ORT[m][1], String(i + 1), { zu: [ORT[m][2], ORT[m][3]] }));
   return masszahlenGross(s);
+}
+
+/** Wellenende in der Ansicht mit der vereinfachten Angabe der Zentrierbohrung (NA S. 224). */
+export function wellenende(art: ZbArt): S {
+  const s = blatt(230, 'Wellenende mit Angabe der Zentrierbohrung');
+  const x0 = 50, xb = 150, xf = 330, y = 125, R = 78, r = 52, f = 7;
+  poly(s, [[x0, y - R], [xb, y - R], [xb, y - r], [xf - f, y - r], [xf, y - r + f], [xf, y + r - f], [xf - f, y + r], [xb, y + r], [xb, y + R], [x0, y + R]], '#fff');
+  s.append(el('path', { d: `M${x0},${y - R} L${x0},${y + R}`, stroke: '#fff', 'stroke-width': 5 }));
+  s.append(el('path', { d: `M${x0},${y - R} C${x0 - 9},${y - R / 2} ${x0 + 9},${y - R / 3} ${x0},${y} S${x0 - 9},${y + R / 2} ${x0},${y + R}`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal }));
+  line(s, xb, y - r, xb, y + r, { 'stroke-width': K }); line(s, xf - f, y - r, xf - f, y + r, { 'stroke-width': K });
+  mitte(s, x0 - 16, y, xf, y);
+  zentrierAngabe(s, xf, y, art, 'ISO 6411-A2,5/5,3', { farbe: C.L });
+  return s;
 }
 
 /** Einzelheit X (5 : 1): Freistich am Lagersitz, ausführlich bemasst. */
