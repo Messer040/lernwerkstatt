@@ -39,20 +39,20 @@ export function anlage(o: { fehler?: Fehlerart | null; namen?: boolean; mensch?:
   const s = blatt(h, 'Anlage mit Fehlerstelle');
   const yL = 50, yN = 90, yP = 130, xL = 400, xN = 440, xP = 500;
   // Leiter mit Namen
-  txt(s, 14, yL + 5, 'L', { 'font-weight': 700, 'font-size': 18 });
-  txt(s, 14, yN + 5, 'N', { 'font-weight': 700, 'font-size': 18 });
-  txt(s, 14, yP + 5, 'PE', { 'font-weight': 700, 'font-size': 18, fill: '#2e7d32' });
+  txt(s, 14, yL + 5, 'L', { 'font-weight': 700, 'font-size': 20 });
+  txt(s, 14, yN + 5, 'N', { 'font-weight': 700, 'font-size': 20 });
+  txt(s, 14, yP + 5, 'PE', { 'font-weight': 700, 'font-size': 20, fill: '#2e7d32' });
   line(s, 44, yL, 80, yL, D); line(s, 130, yL, 190, yL, D); line(s, 240, yL, xL, yL, D);
   line(s, 44, yN, xN, yN, D);
   line(s, 44, yP, xP, yP, { 'stroke-width': 2, stroke: '#2e7d32', 'stroke-dasharray': '10 4' });
   // Sicherung F1
   s.append(el('rect', { x: 80, y: yL - 9, width: 50, height: 18, rx: 3, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
   line(s, 80, yL, 130, yL, { 'stroke-width': 1 });
-  txt(s, 105, yL - 16, 'F1', { 'text-anchor': 'middle', 'font-size': 18 });
+  txt(s, 105, yL - 16, 'F1', { 'text-anchor': 'middle', 'font-size': 20 });
   // Schalter S1 (offen gezeichnet)
   line(s, 190, yL, 234, yL - 18, D);
   punkt(s, 190, yL); punkt(s, 240, yL);
-  txt(s, 215, yL - 24, 'S1', { 'text-anchor': 'middle', 'font-size': 18 });
+  txt(s, 215, yL - 24, 'S1', { 'text-anchor': 'middle', 'font-size': 20 });
   // Schutzleiter geerdet (links)
   punkt(s, 70, yP);
   line(s, 70, yP, 70, 288, { 'stroke-width': 2, stroke: '#2e7d32', 'stroke-dasharray': '10 4' });
@@ -62,7 +62,7 @@ export function anlage(o: { fehler?: Fehlerart | null; namen?: boolean; mensch?:
   s.append(el('rect', { x: 496, y: 270, width: 14, height: 18, fill: '#333' }));
   line(s, xL, yL, xL, 228, D); line(s, xN, yN, xN, 228, D);
   s.append(el('circle', { cx: 420, cy: 228, r: 20, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
-  txt(s, 420, 234, 'M', { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 18 });
+  txt(s, 420, 234, 'M', { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 20 });
   // Schutzleiter am Gehäuse
   if (o.pe === false) {
     line(s, xP, yP, xP, 142, { 'stroke-width': 2, stroke: '#2e7d32' });
@@ -74,13 +74,13 @@ export function anlage(o: { fehler?: Fehlerart | null; namen?: boolean; mensch?:
   boden(s, 20, 288, 600, 12);
   // Fehlerstelle
   const name = (x: number, y: number, a: 'start' | 'middle' | 'end' = 'middle') => {
-    if (o.namen && o.fehler) txt(s, x, y, FEHLERNAME[o.fehler], { 'text-anchor': a, fill: ROT, 'font-weight': 600, 'font-size': 18 });
+    if (o.namen && o.fehler) txt(s, x, y, FEHLERNAME[o.fehler], { 'text-anchor': a, fill: ROT, 'font-weight': 600, 'font-size': 20 });
   };
   if (o.fehler === 'kurz') { blitz(s, xL, 150, xN, 150); name(392, 155, 'end'); }
   if (o.fehler === 'leiter') { blitz(s, 192, yL + 4, 238, yL + 4); name(215, yL + 28); }
   if (o.fehler === 'erd') {
     blitz(s, xL, 150, 290, 150); erde(s, 290, 150);
-    txt(s, 268, 176, 'geerdet', { 'text-anchor': 'end', 'font-size': 18, fill: C.GRAU });
+    txt(s, 268, 176, 'geerdet', { 'text-anchor': 'end', 'font-size': 20, fill: C.GRAU });
     name(320, 215, 'end');
   }
   if (o.fehler === 'koerper') { blitz(s, xL, 200, 340, 200); name(330, 160, 'end'); }
@@ -93,14 +93,14 @@ export function anlage(o: { fehler?: Fehlerart | null; namen?: boolean; mensch?:
     line(s, xm, 212, 521, 206, D); line(s, xm, 212, xm + 18, 238, D);
     if (o.IK) {
       line(s, xm + 30, 200, xm + 30, 276, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });
-      txt(s, xm + 36, 240, 'I_K', { fill: C.M, 'font-weight': 600, 'font-size': 18 });
+      txt(s, xm + 30, 190, 'I_K', { fill: C.M, 'font-weight': 600, 'font-size': 20, 'text-anchor': 'middle' });
     }
     if (o.UB) {
       line(s, 545, 222, 545, 284, { stroke: C.L, 'stroke-width': 3, 'marker-end': ref(s, 'L') });
-      txt(s, 512, 258, 'U_B', { fill: C.L, 'font-weight': 600, 'font-size': 18, 'text-anchor': 'end' });
+      txt(s, 512, 258, 'U_B', { fill: C.L, 'font-weight': 600, 'font-size': 20, 'text-anchor': 'end' });
     }
   }
-  if (o.info) txt(s, 320, 332, o.info, { 'text-anchor': 'middle', 'font-size': 18 });
+  if (o.info) txt(s, 320, 332, o.info, { 'text-anchor': 'middle', 'font-size': 20 });
   return s;
 }
 
@@ -269,7 +269,7 @@ function spule(s: SVGSVGElement, x: number, y: number, w: number, h: number, leu
 /** Leitungsschutzschalter (LS-Schalter) geöffnet: Bimetall (Überlast) und Spule (Kurzschluss). hervor hebt einen Teil hervor. */
 export function lsSchalter(o: { hervor?: 'bimetall' | 'spule' } = {}) {
   const s = bpBlatt(420, 'Leitungsschutzschalter');
-  titel(s, 320, 40, 'Leitungsschutzschalter');
+  titel(s, 320, 40, 'Leitungsschutzschalter', { 'font-size': 20 });
   metall(s, 110, 60, 420, 330, 'silber', { opacity: 0.25 });
   s.append(e('rect', { x: 110, y: 60, width: 420, height: 330, rx: 10, fill: 'none', stroke: BP.TEXT2, 'stroke-width': 2 }));
   // Klemmen oben und unten
@@ -277,18 +277,18 @@ export function lsSchalter(o: { hervor?: 'bimetall' | 'spule' } = {}) {
   // Kontakt
   metall(s, 200, 100, 90, 14, 'metall');
   metall(s, 296, 96, 10, 22, 'silber');
-  titel(s, 245, 145, 'Kontakt', { 'font-size': 18, fill: BP.TEXT2 });
+  titel(s, 245, 145, 'Kontakt', { 'font-size': 20, fill: BP.TEXT2 });
   // Spule (Kurzschluss, magnetisch)
   spule(s, 170, 175, 110, 50, o.hervor === 'spule');
-  titel(s, 225, 252, 'Spule', { 'font-size': 18 });
-  titel(s, 225, 274, 'Kurzschluss: sofort', { 'font-size': 18, fill: BP.TEXT2 });
+  titel(s, 245, 252, 'Spule', { 'font-size': 20 });
+  titel(s, 245, 274, 'Kurzschluss: sofort', { 'font-size': 20, fill: BP.TEXT2 });
   // Bimetall (Überlast, thermisch): zwei Schichten, leicht gebogen
   const bx = 400, by = 140;
   s.append(e('path', { d: `M${bx},${by} q12,70 -4,130`, fill: 'none', stroke: '#c46a3a', 'stroke-width': 8 }));
   s.append(e('path', { d: `M${bx + 8},${by} q12,70 -4,130`, fill: 'none', stroke: '#b8bcc4', 'stroke-width': 8 }));
   if (o.hervor === 'bimetall') strahl(s, [[bx + 4, by], [bx + 14, by + 60], [bx + 2, by + 130]], BP.STRAHL_ROT, 2);
-  titel(s, 330, 318, 'Bimetall', { 'font-size': 18 });
-  titel(s, 330, 340, 'Überlast: verzögert', { 'font-size': 18, fill: BP.TEXT2 });
+  titel(s, 330, 318, 'Bimetall', { 'font-size': 20 });
+  titel(s, 330, 340, 'Überlast: verzögert', { 'font-size': 20, fill: BP.TEXT2 });
   // Stromweg (gelb)
   strahl(s, [[320, 82], [320, 100], [290, 107]], BP.STRAHL_GELB, 2);
   strahl(s, [[200, 107], [150, 107], [150, 200], [170, 200]], BP.STRAHL_GELB, 2);
@@ -300,7 +300,7 @@ export function lsSchalter(o: { hervor?: 'bimetall' | 'spule' } = {}) {
 /** FI-Schutzschalter: L und N durch den Ringkern, Spule meldet den Unterschied an den Auslöser. */
 export function fiSchalter(o: { Izu?: string; Irueck?: string; fehler?: boolean } = {}) {
   const s = bpBlatt(400, 'FI-Schutzschalter');
-  titel(s, 320, 36, 'FI-Schutzschalter');
+  titel(s, 320, 36, 'FI-Schutzschalter', { 'font-size': 20 });
   const cx = 250, cy = 200;
   // Ringkern (Summenstromwandler)
   s.append(e('circle', { cx, cy, r: 70, fill: 'none', stroke: url(s, 'metallV'), 'stroke-width': 22 }));
@@ -308,10 +308,10 @@ export function fiSchalter(o: { Izu?: string; Irueck?: string; fehler?: boolean 
   // L und N durch den Kern
   strahl(s, [[cx - 22, 70], [cx - 22, 340]], BP.STRAHL_ROT, 3);
   strahl(s, [[cx + 22, 70], [cx + 22, 340]], BP.STRAHL_BLAU, 3);
-  titel(s, cx - 22, 64, 'L', { 'font-size': 18, roh: 1 });
-  titel(s, cx + 22, 64, 'N', { 'font-size': 18, roh: 1 });
-  if (o.Izu) titel(s, cx - 34, 372, o.Izu, { 'font-size': 18, roh: 1, 'text-anchor': 'end', fill: BP.STRAHL_ROT });
-  if (o.Irueck) titel(s, cx + 34, 372, o.Irueck, { 'font-size': 18, roh: 1, 'text-anchor': 'start', fill: BP.STRAHL_BLAU });
+  titel(s, cx - 22, 64, 'L', { 'font-size': 20, roh: 1 });
+  titel(s, cx + 22, 64, 'N', { 'font-size': 20, roh: 1 });
+  if (o.Izu) titel(s, cx - 34, 372, o.Izu, { 'font-size': 20, roh: 1, 'text-anchor': 'end', fill: BP.STRAHL_ROT });
+  if (o.Irueck) titel(s, cx + 34, 372, o.Irueck, { 'font-size': 20, roh: 1, 'text-anchor': 'start', fill: BP.STRAHL_BLAU });
   // Wicklung auf dem Kern und Leitung zum Auslöser
   for (let i = 0; i < 6; i++) {
     const a = (-20 + i * 8) * (Math.PI / 180);
@@ -320,15 +320,15 @@ export function fiSchalter(o: { Izu?: string; Irueck?: string; fehler?: boolean 
   }
   strahl(s, [[cx + 74, cy + 10], [400, cy + 10], [400, 150]], BP.STRAHL_GRUEN, 2);
   metall(s, 370, 100, 70, 50, 'platte');
-  titel(s, 405, 92, 'Auslöser', { 'font-size': 18 });
-  titel(s, 470, 230, 'Wicklung', { 'font-size': 18, fill: BP.TEXT2 });
+  titel(s, 405, 92, 'Auslöser', { 'font-size': 20 });
+  titel(s, 470, 230, 'Wicklung', { 'font-size': 20, fill: BP.TEXT2 });
   // Prüftaste T
   s.append(e('circle', { cx: 520, cy: 130, r: 22, fill: url(s, 'silberH') }));
-  titel(s, 520, 137, 'T', { 'font-size': 18, fill: '#1d3d66', roh: 1 });
-  titel(s, 520, 176, 'Prüftaste', { 'font-size': 18 });
+  titel(s, 520, 137, 'T', { 'font-size': 20, fill: '#1d3d66', roh: 1 });
+  titel(s, 520, 176, 'Prüftaste', { 'font-size': 20 });
   if (o.fehler) {
-    titel(s, 470, 300, 'Fehlerstrom', { 'font-size': 18, fill: BP.F });
-    titel(s, 470, 320, 'fliesst über Erde', { 'font-size': 18, fill: BP.TEXT2 });
+    titel(s, 470, 300, 'Fehlerstrom', { 'font-size': 20, fill: BP.F });
+    titel(s, 470, 320, 'fliesst über Erde', { 'font-size': 20, fill: BP.TEXT2 });
   }
   return s;
 }

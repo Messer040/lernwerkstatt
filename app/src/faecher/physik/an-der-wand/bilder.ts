@@ -45,7 +45,10 @@ export function konsole(p: { F: number; b: number; h: number }, o: { Z?: string;
   kiste(s, xE - 24, yT - 48, 48, 40);
   kraft(s, xE, yT - 30, xE, yT + 60, `F = ${p.F} N`, xE + 16, yT + 52);
   txt(s, (110 + xE) / 2 - 10, yT - 12, o.Z ?? 'Zugstab: F_Z = ?', { fill: C.F, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 15 });
-  txt(s, xE - 14, (yT + yB) / 2 + 46, o.D ?? 'Druckstrebe: F_D = ?', { fill: C.F, 'font-weight': 600, 'font-size': 15, 'text-anchor': 'end' });
+  // Druckkraft zweizeilig rechts unter der Strebe: links bündig dort, wo die Strebe schon frei liegt
+  const zeilen = (o.D ?? 'Druckstrebe: F_D = ?').split(': ');
+  const y1 = yB - 8 - (zeilen.length - 1) * 20, xD = 122 + ((yB - y1 + 15) / (yB - yT)) * (xE - 110);
+  zeilen.forEach((t, i) => txt(s, xD, y1 + i * 20, t, { fill: C.F, 'font-weight': 600, 'font-size': 17 }));
   massV(s, yT, yB, 48, `h = ${p.h}`, 110);
   massH(s, 110, xE, yB + 34, `b = ${p.b}`, yB + 8, yT + 8);
   return s;

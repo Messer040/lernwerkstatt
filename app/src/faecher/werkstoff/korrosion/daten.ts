@@ -1,5 +1,6 @@
 // Daten zur Korrosion: Normalpotenziale (Spannungsreihe), Korrosionsarten, Beständigkeit.
-// Normalpotenziale: übliche Tabellenwerte gegen Wasserstoff, in V.
+// Normalpotenziale gegen Wasserstoff, in V: Tabellenbuch Metall S. 210.
+// K, Na, Cd, Co, Pb, Hg stehen dort nicht: übliche Tabellenwerte, Lage nach Fachkunde Metall (Spannungsreihe).
 import { pick } from '../../../core/zahl';
 
 export interface Metall { sym: string; name: string; e: number }
@@ -7,11 +8,11 @@ export interface Metall { sym: string; name: string; e: number }
 export const REIHE: Metall[] = [
   { sym: 'K', name: 'Kalium', e: -2.93 },
   { sym: 'Na', name: 'Natrium', e: -2.71 },
-  { sym: 'Mg', name: 'Magnesium', e: -2.37 },
-  { sym: 'Al', name: 'Aluminium', e: -1.66 },
-  { sym: 'Mn', name: 'Mangan', e: -1.18 },
+  { sym: 'Mg', name: 'Magnesium', e: -2.34 },
+  { sym: 'Al', name: 'Aluminium', e: -1.67 },
+  { sym: 'Mn', name: 'Mangan', e: -1.05 },
   { sym: 'Zn', name: 'Zink', e: -0.76 },
-  { sym: 'Cr', name: 'Chrom', e: -0.74 },
+  { sym: 'Cr', name: 'Chrom', e: -0.71 },
   { sym: 'Fe', name: 'Eisen', e: -0.44 },
   { sym: 'Cd', name: 'Cadmium', e: -0.4 },
   { sym: 'Co', name: 'Cobalt', e: -0.28 },
@@ -23,7 +24,7 @@ export const REIHE: Metall[] = [
   { sym: 'Ag', name: 'Silber', e: 0.8 },
   { sym: 'Hg', name: 'Quecksilber', e: 0.85 },
   { sym: 'Pt', name: 'Platin', e: 1.2 },
-  { sym: 'Au', name: 'Gold', e: 1.5 },
+  { sym: 'Au', name: 'Gold', e: 1.42 },
 ];
 
 /** Metalle, die im Maschinenbau als Elektroden vorkommen (ohne K, Na, Hg, H). */
