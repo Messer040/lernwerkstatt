@@ -59,9 +59,9 @@ export const NAHTNAME: Record<NahtArt, string> = { kehl: 'Kehlnaht', kehl2: 'Dop
  * Nahtquerschnitt im Schnitt, Masse blau. Werte in mm, Beschriftungen frei (z. B. «a» oder «10»).
  * V/X: t = Nahtdicke (Blechdicke), s = Spalt, alpha = Öffnungswinkel. I: t, s. Kehlnaht: a.
  */
-export function nahtQuer(o: { art: NahtArt; t?: number; s?: number; alpha?: number; a?: number; lab?: { t?: string; s?: string; alpha?: string; a?: string }; info?: string }) {
+export function nahtQuer(o: { art: NahtArt; t?: number; s?: number; alpha?: number; a?: number; lab?: { t?: string; s?: string; alpha?: string; a?: string }; info?: string; /** Nahtart ist gefragt: Name nicht verraten */ ohneName?: boolean }) {
   const h = (o.info ? 30 : 0) + (o.art === 'V' || o.art === 'X' ? 300 : 270);
-  const sv = blatt(h, NAHTNAME[o.art]);
+  const sv = blatt(h, o.ohneName ? 'Schweissnaht im Querschnitt' : NAHTNAME[o.art]);
   const lab = o.lab ?? {};
   const x0 = 300;
   if (o.art === 'kehl' || o.art === 'kehl2') {
@@ -82,7 +82,7 @@ export function nahtQuer(o: { art: NahtArt; t?: number; s?: number; alpha?: numb
       massLinie(sv, cx2, cy, cx2 + d, cy - d, '', 0, 0);
       blau(sv, cx2 + d + 26, cy - d - 8, lab.a ?? 'a', { 'font-weight': 600 });
     }
-    txt(sv, 320, yb + tb + 30, o.art === 'kehl2' ? 'beidseitig: 2 Kehlnähte' : 'Kehlnaht 90°', { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
+    if (!o.ohneName) txt(sv, 320, yb + tb + 30, o.art === 'kehl2' ? 'beidseitig: 2 Kehlnähte' : 'Kehlnaht 90°', { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
   } else if (o.art === 'I') {
     const t = o.t ?? 3, s = o.s ?? 2.5;
     const k = Math.min(26, 110 / t, 120 / s);
@@ -453,7 +453,7 @@ export function brenner(o: { art: Brenner; namen?: boolean }) {
 
 /** Kapillarwirkung: enger Spalt zieht das Lot hoch, breiter Spalt (Lötfuge) kaum. */
 export function kapillar(o: { namen?: boolean } = {}) {
-  const s = bpBlatt(340, 'Kapillarwirkung im Lötspalt');
+  const s = bpBlatt(365, 'Kapillarwirkung im Lötspalt');
   const yB = 280;
   medium(s, 40, yB - 10, 560, 50, 'oel').setAttribute('fill', '#c9a64a');
   // enger Spalt
@@ -465,8 +465,8 @@ export function kapillar(o: { namen?: boolean } = {}) {
   if (o.namen) {
     titel(s, 183, 45, 'Lötspalt', { 'font-size': 18 });
     titel(s, 455, 45, 'Lötfuge', { 'font-size': 18 });
-    titel(s, 183, 330, '0,05 … 0,2 mm', { 'font-size': 18, roh: 1 });
-    titel(s, 455, 330, 'zu breit', { 'font-size': 18 });
+    titel(s, 183, 346, '0,05 … 0,2 mm', { 'font-size': 18, roh: 1 });
+    titel(s, 455, 346, 'zu breit', { 'font-size': 18 });
   }
   return s;
 }

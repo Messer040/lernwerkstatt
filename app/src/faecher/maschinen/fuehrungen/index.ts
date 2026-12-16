@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW_FUEHRUNGEN } from '../mw-lager/aufgaben';
+import { KLAUSUR } from './klausur';
 
 export const fuehrungen: Kapitel = {
   id: 'fuehrungen',
@@ -20,7 +21,8 @@ export const fuehrungen: Kapitel = {
     { id: 'grund', title: 'Aufgaben und Stick-Slip', ziel: 'Du nennst die Eigenschaften einer Führung, erklärst Stick-Slip und wählst Gleit- oder Wälzführung.' },
     { id: 'gleit', title: 'Gleitführungen', ziel: 'Du erkennst Führungsformen, beschreibst die Schwalbenschwanzführung und erklärst die Schmierung.', hilfreich: ['grund'] },
     { id: 'waelz', title: 'Wälzführungen und Gewindetrieb', ziel: 'Du kennst Kugelbüchse und Kugelgewindetrieb, ihre Vorteile und Anwendungen und rechnest den Vorschub.', hilfreich: ['grund'] },
+    { id: 'klausur', title: 'Probeklausur Führungen (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Führungsformen, Anforderungen, Ruckgleiten, Schwalbenschwanz, Schmierung, Wälzführungen und Kugelgewindetrieb nach Machine World 4.2.' },
   ],
   erkl: ERKL['fuehrungen'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MW_FUEHRUNGEN],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW_FUEHRUNGEN, ...KLAUSUR],
 };

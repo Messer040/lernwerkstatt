@@ -6,6 +6,7 @@ import { eq, l } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import * as B from './bilder';
 import { MORSE } from './rechnen';
+import { KLAUSUR } from './klausur';
 
 export const kegel: Kapitel = {
   id: 'kegel',
@@ -31,6 +32,7 @@ export const kegel: Kapitel = {
     { id: 'winkel', title: 'Kegelerzeugungswinkel und Kegelwinkel', ziel: 'Du berechnest α/2 und α aus C, rechnest in Grad, Minuten und Sekunden um und stellst den Oberschlitten richtig ein.', hilfreich: ['verjuengung'] },
     { id: 'werkzeug', title: 'Werkzeugkegel und Kegelsitz', ziel: 'Du kennst das Kegelverhältnis von Morse-, Steil- und Hohlschaftkegel, rechnest damit und begründest mit den Kraftverhältnissen, warum ein flacher Kegel klemmt.', hilfreich: ['winkel'] },
     { id: 'pruefung', title: 'Kegelprüfung und Zeichnung', ziel: 'Du wählst die richtige Kegellehre, deutest Kreidestrich und Ringmarken und gibst die Verjüngung auf der Zeichnung richtig an.', hilfreich: ['verjuengung'] },
+    { id: 'klausur', title: 'Probeklausur Kegel (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Konizität, Werkzeugkegel, Kegelwinkel, fehlende Masse, Kraftverhältnisse, Prüfung und Herstellung nach Machine World 2.5.' },
   ],
   begriffe: [
     { wort: 'Kegelverhältnis', erkl: 'C = (D − d) : L, geschrieben als 1 : x. Auch Konizität. Das Rechenbuch sagt Kegelverjüngung.', frage: 'Wie heisst das Verhältnis aus Durchmesserdifferenz und Kegellänge, z. B. 1 : 10?', merk: '1 : 10 heisst: auf 10 mm Länge ändert sich der Durchmesser um 1 mm.', bild: () => B.kegel({ D: 'D', d: 'd', L: 'L', C: '1 : x' }) },
@@ -58,5 +60,5 @@ export const kegel: Kapitel = {
     falle: 'α/2 und α verwechseln. Der Oberschlitten wird um α/2 geschwenkt. Und: tan(α/2) = C : 2, nicht C.',
     test: 'C = (D − d) : L = 1 : x. tan(α/2) = C : 2, α = 2 · α/2. Zwischenwerte nicht runden, Winkel in ° ′ ″ angeben.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };

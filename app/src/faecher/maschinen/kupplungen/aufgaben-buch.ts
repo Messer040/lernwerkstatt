@@ -38,7 +38,7 @@ const WAHL: { lage: string; r: string; bild?: Art; v: Versatz; f: X[] }[] = [
     f: [['Gummiwulstkupplung', 'Der Gummi verdreht sich unter Last. Die Lage des Schlittens wäre ungenau.'], ['Bogenzahnkupplung', 'Zwischen den Zähnen gibt es etwas Spiel. Für einen Vorschubantrieb ist das zu ungenau.']] },
   { lage: 'Ein Kolbenverdichter hat ein stark schwankendes Drehmoment. Die Stösse sollen den Motor nicht erreichen.', r: 'elastische Kupplung', bild: 'wulst', v: 'fluchtend',
     f: [['starre Kupplung', 'Eine starre Kupplung gibt jeden Stoss voll weiter.'], ['drehstarre Kupplung', 'Drehstarr heisst: in Drehrichtung fest. Sie dämpft nicht.']] },
-  { lage: 'Zwei genau fluchtende Wellen mit gleichem Durchmesser sollen ohne Passfeder verbunden werden. Die Last ist ruhig, die Kupplung soll günstig sein.', r: 'Schalenkupplung mit Kegelhülse', bild: 'schalen', v: 'fluchtend',
+  { lage: 'Zwei genau fluchtende Wellen mit gleichem Durchmesser sollen ohne Passfeder verbunden werden. Die Last ist ruhig, die Kupplung soll günstig sein.', r: 'Schalenkupplung mit Kegelhülse', bild: 'kegelhuelse', v: 'fluchtend',
     f: [['Scheibenkupplung mit Zentrierring', 'Auch starr, aber die Flansche sitzen meist mit Passfedern auf den Wellen.'], ['Bogenzahnkupplung mit Hülse', 'Teurer und für Versatz gedacht. Hier fluchten die Wellen.']] },
   { lage: 'Ein Antrieb braucht ein grosses Drehmoment bei hoher Drehzahl. Der Platz ist knapp. Die Wellen sind leicht schräg zueinander.', r: 'Bogenzahnkupplung', bild: 'bogenzahn', v: 'winklig',
     f: [['Schalenkupplung', 'Starr: Sie gleicht keinen Winkel aus.'], ['Gummihülsenkupplung', 'Für sehr grosse Momente bei kleiner Baugrösse ist Gummi zu schwach.']] },

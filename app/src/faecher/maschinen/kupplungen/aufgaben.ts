@@ -6,6 +6,7 @@ import { ord, RF, sauber, W } from '../hilfe';
 import * as B from './bilder';
 import type { Art, Schalt, Versatz } from './bilder';
 import { AUFGABEN_BUCH } from './aufgaben-buch';
+import { AUFGABEN_471 } from './aufgaben-471';
 import { ACHT, TEILE, VT_OPTS, VT_WHY, code, vtIndex, type Z471 } from './l471';
 
 const MW = 'nach Machine World, Aufgabe ';
@@ -25,6 +26,9 @@ export const NAME: Record<Art, [string, string]> = {
   oldham: ['Kreuzscheibenkupplung (Oldham)', 'Zwischenscheibe mit zwei Leisten, die sich kreuzen'],
   balg: ['Metallbalgkupplung', 'ein gewellter Metallbalg zwischen zwei Klemmnaben'],
   topfgelenk: ['Topfgelenkkupplung', 'Kugeln in einem Käfig zwischen Kugelstern und Kugelschale'],
+  scheibe: ['Scheibenkupplung mit Zentrierring', 'ein Ring zwischen den verschraubten Scheiben, Passfedern auf den Wellen'],
+  kegelhuelse: ['Schalenkupplung mit Kegelhülse', 'zwei Ringe werden auf eine geschlitzte Kegelhülse gezogen'],
+  gelenkwelle: ['Kreuzgelenk an Gelenkwelle', 'zwei Kreuzgelenke, dazwischen eine Welle mit Schiebestück'],
   metallfeder: ['Metallfederkupplung', 'Schraubenfedern am Umfang zwischen den Anschlägen beider Hälften'],
   kette: ['Kettenkupplung', 'eine Rollenkette liegt um zwei gleiche Kettenräder'],
   stahlband: ['Stahlbandkupplung', 'ein Federband aus Stahl liegt in den Nuten beider Naben'],
@@ -48,8 +52,6 @@ const NACHBAR: Partial<Record<Art, Art[]>> = {
 // Aufgabe 4.7.1: Bauart, Schluss, Eigenschaft (Lösungen aus dem Unterricht in l471.ts)
 const BAU = { S: ST, D, E };
 const ZU2 = ACHT;
-/** Mit eigenem Bild (die Schalenkupplung im Bild ist ohne Kegelhülse). */
-const MIT_BILD = ACHT.filter((z) => z.a !== 'schalen');
 /** Fragen a) Bauart, b) Kraftübertragung, c) besondere Eigenschaft. */
 const fragen471 = (z: Z471, o: number[]) => {
   const k = z.schluss === 'F' ? 0 : 1, j = vtIndex(z);
@@ -142,12 +144,12 @@ const LISTE: Task[] = [
   // ---------- nicht schaltbar ----------
   task({
     id: 'ku4', karte: 'nicht', stufe: 2, familie: 'bild', title: 'Eigenschaften zuordnen', src: MW + '4.7.1 (Lösung aus dem Unterricht)',
-    gen: () => ({ i: pick(MIT_BILD.map((_, j) => j)), o: ord(3) }),
-    draw: (p) => B.kupplungsbild(MIT_BILD[p.i].a),
-    text: (p) => `Das Bild zeigt eine ${MIT_BILD[p.i].name}. Ordne ihr die Eigenschaften zu.`,
-    asks: (p) => fragen471(MIT_BILD[p.i], p.o[0]),
+    gen: () => ({ i: pick(ACHT.map((_, j) => j)), o: ord(3) }),
+    draw: (p) => B.kupplungsbild(ACHT[p.i].a),
+    text: (p) => `Das Bild zeigt eine ${ACHT[p.i].name}. Ordne ihr die Eigenschaften zu.`,
+    asks: (p) => fragen471(ACHT[p.i], p.o[0]),
     tipps: () => ['Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Teile werden aufeinander gepresst.', 'Gibt etwas in Drehrichtung nach (Gummi, Feder, Balg)? Dann elastisch und V.', 'Ganz aus Metall? Dann T. Metallfeder- und Metallbalgkupplung haben V und T.'],
-    loesung: (p) => { const z = MIT_BILD[p.i]; return [`${z.name}: ${code(z)}.`, z.grund]; },
+    loesung: (p) => { const z = ACHT[p.i]; return [`${z.name}: ${code(z)}.`, z.grund]; },
   }),
   task({
     id: 'ku5', karte: 'nicht', stufe: 1, familie: 'begruenden', title: 'Einsatz elastischer Kupplungen', src: MW + '4.7.10',
@@ -683,4 +685,4 @@ const AUSSAGEN: [string, boolean, string][] = [
   ['Bei einer starren Kupplung müssen die Wellen genau fluchten.', true, 'Sonst verbiegen sich die Wellen, und die Lager werden überlastet.'],
 ];
 
-export const AUFGABEN: Task[] = sauber([...LISTE, ...AUFGABEN_BUCH]);
+export const AUFGABEN: Task[] = sauber([...LISTE, ...AUFGABEN_BUCH, ...AUFGABEN_471]);

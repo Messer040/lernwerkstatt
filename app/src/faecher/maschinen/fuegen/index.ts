@@ -8,6 +8,7 @@ import { AUFGABEN } from './aufgaben';
 import { MW_AUFGABEN } from './mw';
 import { PROBETEST } from './probetest';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
+import { KLAUSUR } from './klausur';
 
 export const fuegen: Kapitel = {
   id: 'fuegen',
@@ -37,8 +38,9 @@ export const fuegen: Kapitel = {
     { id: 'gas', title: 'Gasflaschen', ziel: 'Du erkennst Gase an der Schulterfarbe, rechnest Gasvorrat und Restdruck und kennst die Regeln im Umgang.' },
     { id: 'loeten', title: 'Löten', ziel: 'Du unterscheidest Weich-, Hart- und Hochtemperaturlöten, prüfst den Lötspalt, liest Lotbezeichnungen und rechnest die Scherspannung in der Lötnaht.' },
     { id: 'kleben', title: 'Kleben', ziel: 'Du rechnest Bruchkraft und Überlappung einer Klebung, wählst einen Klebstoff und kennst die Regeln für gute Klebeverbindungen.', hilfreich: ['loeten'] },
+    { id: 'klausur', title: 'Probeklausur Kleben, Löten, Schweissen (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Klebeverbindungen, Löttemperatur, Kapillarwirkung, Schweissverfahren, Gasflaschen und Verzug nach Machine World 3.3 bis 3.5.' },
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...MW_AUFGABEN, ...PROBETEST],
+  aufgaben: [...AUFGABEN, ...MW_AUFGABEN, ...PROBETEST, ...KLAUSUR],
 };

@@ -5,7 +5,7 @@
 import { task, type Task } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { fmt, mischen, pick } from '../../../core/zahl';
-import { ord, RF, sauber, W } from '../hilfe';
+import { ord, rfListe, rfLoesung, sauber, vierAus, W, type Aussage } from '../hilfe';
 import * as G from '../../zeichnung/gewinde/bilder-mw';
 import { innengewinde } from '../../zeichnung/gewinde/bilder';
 import { FEIN_MASSE, REGEL_TB, gangzahl, gewindeMasse } from '../../zeichnung/gewinde/daten';
@@ -13,20 +13,9 @@ import * as B from './bilder';
 import { REGEL, mutterKlasse, re, rm, type Klasse } from './rechnen';
 
 const SRC = 'Probeklausur Gewinde und Schrauben (Stil Klausur, nach Machine World 2.1 und 2.2)';
-type A3 = [string, boolean, string][];
-
-/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
-const vierAus = (a: A3) => {
-  for (;;) {
-    const idx = mischen([...a.keys()]).slice(0, 4), w = idx.filter((i) => a[i][1]).length;
-    if (w > 0 && w < 4) return idx;
-  }
-};
-const rfListe = (a: A3, idx: number[]) => idx.map((i, n) => RF(`${'abcd'[n]}) ${a[i][0]}`, a[i][1], a[i][2]));
-const rfLoesung = (a: A3, idx: number[]) => idx.map((i) => `${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);
 
 /** MW S. 13–17. */
-const GEWINDE: A3 = [
+const GEWINDE: Aussage[] = [
   ['Ein Linksgewinde erkennt man in der Bezeichnung am Zusatz LH.', true, 'LH heisst left-hand. Ohne Zusatz ist das Gewinde rechtsgängig.'],
   ['Ein Gewinde ohne Zusatz in der Bezeichnung ist linksgängig.', false, 'Das Standardgewinde ist rechtsgängig. Links steht immer mit LH.'],
   ['Das kegelige Rohrgewinde dichtet selbst.', true, 'Beim Anziehen pressen sich die kegeligen Flanken zusammen.'],
@@ -38,7 +27,7 @@ const GEWINDE: A3 = [
 ];
 
 /** MW S. 21–25. */
-const SCHRAUBE: A3 = [
+const SCHRAUBE: Aussage[] = [
   ['Bei einer angezogenen Schraube trägt der erste Gewindegang der Mutter am meisten.', true, 'Nach Buch sind es 32 % im ersten und 25 % im zweiten Gang.'],
   ['Alle Gewindegänge der Mutter tragen gleich viel.', false, 'Die ersten Gänge an der Auflage tragen am meisten: 32 % und 25 %.'],
   ['Innensechsrund (Torx) eignet sich gut für Montageautomaten.', true, 'Es braucht keine Axialkraft und der Kopf wird nicht beschädigt.'],
