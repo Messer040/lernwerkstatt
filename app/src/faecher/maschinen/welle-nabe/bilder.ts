@@ -142,7 +142,7 @@ const keilR = (N: number, ri: number, ra: number, B: number) => (phi: number) =>
 };
 
 /** Ein Profil im kennzeichnenden Bild: Querschnitt oder Längsschnitt. Mit `name` darunter beschriftet. */
-export function profil(art: Profil, o: { name?: boolean; titel?: string } = {}): S {
+export function profil(art: Profil, o: { name?: boolean; titel?: string; vier?: boolean } = {}): S {
   const s = blatt(400, o.titel ?? 'Welle-Nabe-Verbindung');
   const cx = 320, cy = 190;
   const nabeQuer = (ri: number, ra = 150) => pfad(s, ring(cx, cy, ra, ri), { fill: ref(s, 'hat'), 'fill-rule': 'evenodd', stroke: C.INK, 'stroke-width': LB.breit });
@@ -154,7 +154,8 @@ export function profil(art: Profil, o: { name?: boolean; titel?: string } = {}):
   } else if (art === 'keilwelle' || art === 'zahnwelle' || art === 'polygon') {
     const r = art === 'keilwelle' ? keilR(6, 86, 104, 30)
       : art === 'zahnwelle' ? (a: number) => { const z = 28, t = ((a * z) / (2 * Math.PI)) % 1; return 92 + 14 * (1 - Math.abs(2 * t - 1)); }
-      : (a: number) => 96 + 10 * Math.cos(3 * a);
+      : o.vier ? (a: number) => Math.min(106, 88 / Math.cos(((a + Math.PI / 4) % (Math.PI / 2)) - Math.PI / 4) ** 0.85) // P4C: vier leicht gewölbte Seiten, Ecken rund überdreht
+      : (a: number) => 96 + 10 * Math.cos(3 * a); // P3G: gerundetes Dreieck
     pfad(s, `M${cx - 150},${cy} a150,150 0 1,0 300,0 a150,150 0 1,0 -300,0 Z ${profilPfad(cx, cy, r)}`, { fill: ref(s, 'hat'), 'fill-rule': 'evenodd', stroke: C.INK, 'stroke-width': LB.breit });
     pfad(s, profilPfad(cx, cy, r), STAHL);
   } else if (art === 'klemm') {

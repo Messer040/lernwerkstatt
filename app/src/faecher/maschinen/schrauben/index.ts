@@ -5,6 +5,8 @@ import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW } from './aufgaben-mw';
+import { PROBETEST } from './probetest';
+import { KLAUSUR } from './klausur';
 import * as B from './bilder';
 
 export const schrauben: Kapitel = {
@@ -40,6 +42,8 @@ export const schrauben: Kapitel = {
     { id: 'vorspannung', title: 'Vorspannkraft und Anziehdrehmoment', ziel: 'Du liest F_V und M_A aus der Tabelle (TB S. 232), rechnest M_A = F_H · ℓ, F_V = M_A · 2π : P · η und die Zugspannung im Gewinde.', hilfreich: ['festigkeit'] },
     { id: 'reibschluss', title: 'Querkraft, Kupplung, Flächenpressung', ziel: 'Du rechnest die nötige Vorspannkraft für Reibschluss, das Drehmoment einer Scheibenkupplung und prüfst die Flächenpressung unter dem Kopf mit p_G (TB S. 233).', hilfreich: ['vorspannung'] },
     { id: 'sicherung', title: 'Sicherungen gegen Lösen und Gestaltung', ziel: 'Du unterscheidest Setz-, Losdreh- und Verliersicherungen, erkennst unwirksame Elemente und gestaltest die Schraubenstelle mit genügend Klemmlänge.', hilfreich: ['vorspannung'] },
+    { id: 'probetest', title: 'Probetest: Angewandte Fachkenntnisse', ziel: 'Du löst mehrteilige Aufgaben an einer Baugruppe: Normbezeichnung, Klebstoff, Splint aus der Tabelle und Zugspannung in der Gewindestange.', hilfreich: ['festigkeit', 'sicherung'] },
+    { id: 'klausur', title: 'Probeklausur Gewinde und Schrauben (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Gewindearten, Steigung und Gangzahl, Fein- und Regelgewinde, Schraubenarten, Muttern, Festigkeitsklasse und Setzen nach Machine World 2.1 und 2.2.' },
   ],
   begriffe: [
     { wort: 'Festigkeitsklasse', erkl: 'Zwei Zahlen auf dem Schraubenkopf, z. B. 8.8. Daraus: R_m = Z_1 · 100, R_e = Z_1 · Z_2 · 10.', frage: 'Wie heisst die Angabe «10.9» auf dem Kopf einer Schraube?', merk: '8.8 → R_m = 800 N/mm², R_e = 640 N/mm².', bild: () => B.kopfKlasse('8.8') },
@@ -71,5 +75,5 @@ export const schrauben: Kapitel = {
     falle: 'σ_zul = R_e : ν, nicht R_m. Kräfte durch die Anzahl Schrauben teilen. Bei Reibschluss durch μ teilen: Die Vorspannkraft muss viel grösser sein als die Querkraft.',
     test: 'Ohne Drehmomentkontrolle: F_B → R_e → σ_zul = R_e : 2,5 → S = F_B : σ_zul → Gewinde. Mit Kontrolle: F_V und M_A aus TB S. 232, p_vorh = F_V : A_P, p_max = 1,4 · p_vorh, S_P = p_G : p_max ≥ 1.',
   },
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MW],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...PROBETEST, ...KLAUSUR],
 };

@@ -1,6 +1,8 @@
 // Buchbeispiele «Zahnräder und Übersetzung» (P40): Rechenbuch Metall S. 172–180, 276; Tabellenbuch S. 266–269.
 import { describe, expect, it } from 'vitest';
 import { aSchraeg, fraeserNr, innen, mt, schraeg, AUFGABEN_RB as ZR } from '../src/faecher/maschinen/zahnrad/rb/aufgaben';
+import { GAENGE, schieberad, tischantrieb } from '../src/faecher/maschinen/uebersetzung/rb/antriebe';
+import { dreiKeil } from '../src/faecher/maschinen/riemen-ketten/dreischeiben';
 import { PAARE, zsVf, zsWeg, AUFGABEN_RB as UE } from '../src/faecher/maschinen/uebersetzung/rb/aufgaben';
 import type { NumAsk } from '../src/core/types';
 
@@ -63,6 +65,20 @@ describe('Rechenbuch Metall S. 177–180, 276 und Tabellenbuch S. 269', () => {
   it('RB S. 178 Nr. 4: d 72, n 0,716, s 97,2, α 154,7°', () => {
     const [d, n, s, a] = erst(UE, 'u44');
     expect(d).toBe(72); nah(n, 0.7162); nah(s, 97.2); nah(a, 154.7);
+  });
+  it('RB S. 178 Nr. 3: mit Wirkdurchmessern n_2 = 1159 /min und d_w3 = 57 mm', () => {
+    const r = dreiKeil({ n1: 1800, da1: 42, da2: 63, c: 2, n3: 1200 });
+    expect([r.dw1, r.dw2, r.dw3, r.da3]).toEqual([38, 59, 57, 61]); nah(r.n2, 1159.32, 0.0001);
+  });
+  it('RB S. 178 Nr. 6: 240 /min, 1200 mm/min, 10 s, 80 Kurbelumdrehungen', () => {
+    expect(tischantrieb({ n1: 600, z1: 16, z2: 40, z3: 30, z4: 60, P: 5, s: 200 })).toEqual({ n: 240, vf: 1200, t: 10, us: 40, uk: 80 });
+  });
+  it('RB S. 180 Nr. 2: i 5,2, 1,5 und 2,75, n_max 769 /min, langsamer Gang 420 /min', () => {
+    const r = schieberad({ n1: 6000, z: [10, 52, 24, 36, 16, 44] });
+    expect([r.i1, r.schnell, r.langsam]).toEqual([5.2, 1.5, 2.75]); nah(r.nMax, 769.23, 0.0001); nah(r.nMin, 419.58, 0.0001);
+  });
+  it('u51: alle Gänge haben gleichen Achsabstand und einen langsamen Gang z_5/z_6', () => {
+    for (const z of GAENGE) { expect(z[2] + z[3]).toBe(z[4] + z[5]); expect(z[5] / z[4]).toBeGreaterThan(z[3] / z[2]); }
   });
   it('RB S. 179, 1. Beispiel: i_1 1,5, i_2 3, i 4,5, n_e 140 (Buch: Angabe z_4 = 104, Lösung mit 105)', () => {
     expect(erst(UE, 'u45')).toEqual([1.5, 3, 4.5, 140]);

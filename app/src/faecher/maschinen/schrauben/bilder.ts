@@ -469,10 +469,10 @@ export function kopfKlasse(kl: string, o: { mutter?: string; fragen?: string[] }
 // =====================================================================
 // Muttern in der Ansicht
 // =====================================================================
-export type MutterArt = 'sechskant' | 'kronen' | 'hut' | 'fluegel' | 'raendel' | 'nut' | 'ueberwurf' | 'ring';
+export type MutterArt = 'sechskant' | 'kronen' | 'hut' | 'fluegel' | 'raendel' | 'nut' | 'ueberwurf' | 'ring' | 'klemmteil';
 export const MUTTER_NAME: Record<MutterArt, string> = {
   sechskant: 'Sechskantmutter', kronen: 'Kronenmutter', hut: 'Hutmutter', fluegel: 'Flügelmutter',
-  raendel: 'Rändelmutter', nut: 'Nutmutter', ueberwurf: 'Überwurfmutter', ring: 'Ringmutter',
+  raendel: 'Rändelmutter', nut: 'Nutmutter', ueberwurf: 'Überwurfmutter', ring: 'Ringmutter', klemmteil: 'selbstsichernde Mutter',
 };
 
 function mutterBild(s: S, cx: number, cy: number, a: MutterArt) {
@@ -511,6 +511,11 @@ function mutterBild(s: S, cx: number, cy: number, a: MutterArt) {
       sechskantSeite(s, cx, y, 80, 40);
       rect(s, cx - 26, y + 40, 52, 16, C.STAHL);
       rect(s, cx - 18, y - 14, 36, 14, C.STAHL);
+      break;
+    case 'klemmteil': // Sechskantmutter mit Bund und Kunststoffring oben
+      sechskantSeite(s, cx, y + 8, 80, 32);
+      rect(s, cx - 31, y - 8, 62, 16, C.GESTELL);
+      rect(s, cx - 20, y - 14, 40, 7, '#4f9bd9');
       break;
     case 'ring':
       rect(s, cx - 26, y + 20, 52, 24, C.GESTELL);

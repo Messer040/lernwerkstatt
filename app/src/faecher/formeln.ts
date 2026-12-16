@@ -485,6 +485,8 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     la14: ['d = Kennzahl · 5'],
     la25: [],
     la34: [],
+    la74: ['d = Kennzahl · 5'],
+    la76: [], // Tabellenwerte ablesen, keine Formel
   },
   'maschinen/fuehrungen': {
     fu3: ['F_N = m · g', 'F_H = μ_H · F_N', 'F_G = μ_G · F_N', 'ΔF = F_H − F_G'],
@@ -710,6 +712,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     wn31: [],
     wn36: ['s ≈ 0,1 · d (leicht)', 's ≈ 0,2 · d (schwer)'],
     wn39: [],
+    wnk2: [], // Passfeder aus der Tabelle, keine Formel
   },
   'zeichnung/federn-keilwellen': {
     fk9: ['h = (D − d) : 2'],

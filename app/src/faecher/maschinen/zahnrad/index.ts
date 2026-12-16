@@ -5,6 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW } from './mw/aufgaben';
 import { AUFGABEN_RB } from './rb/aufgaben';
 import { KLAUSUR } from './klausur';
+import { PROBETEST } from './probetest';
 
 // Formeln wie in der Tabelle aus dem Unterricht (Kopfspiel c = 0,25 · m) und wie TB S. 266–267 / RB S. 172–175 (Kopfspiel c = 0,1 … 0,3 · m).
 export const zahnrad: Kapitel = {
@@ -41,5 +42,5 @@ export const zahnrad: Kapitel = {
     { id: 'klausur', title: 'Probeklausur Zahnräder (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Grundformen, Begriffe, Verzahnungsarten, Flanken und Rechnen nach Machine World 4.5.' },
   ],
   erkl: { ...ERKL['zahnrad'], lesen: [...ERKL['zahnrad'].lesen, `${f('Magenta')}: Kräfte am Zahn und der Berührpunkt der Teilkreise.`] },
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...AUFGABEN_RB, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...AUFGABEN_RB, ...KLAUSUR, ...PROBETEST],
 };

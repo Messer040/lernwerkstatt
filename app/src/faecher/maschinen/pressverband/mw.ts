@@ -10,7 +10,7 @@ import { mische, reihen, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import * as B from './bilder';
 import {
   BLIND_15977, BLIND_LOCH, BLIND_NORM, BOHRUNG, WELLE, WERKSTOFF, alphaText, bereich, fuegen, gesetzt, kuehlmittel,
-  scherNiet, schaftlaenge, su, uebermass, type WelleKl, type Werkstoff,
+  scherNiet, schaftlaenge, su, uebermass, type BohrungKl, type WelleKl, type Werkstoff,
 } from './daten';
 
 const MW = 'nach Machine World S. ';
@@ -70,7 +70,44 @@ const FALL: [string, string, string][] = [
 ];
 const FALL_NAMEN = FALL.map((x) => x[1]);
 
+/** Passungen mit den Abmassen aus dem Normen-Auszug: nur Übermass gibt eine Pressverbindung. */
+const PAARE: { n: number; B: BohrungKl; W: WelleKl }[] = [
+  { n: 40, B: 'H7', W: 'p6' }, { n: 40, B: 'P7', W: 'h6' }, { n: 25, B: 'R7', W: 'h6' }, { n: 16, B: 'H7', W: 's6' },
+  { n: 40, B: 'H7', W: 'n6' }, { n: 25, B: 'H7', W: 'k6' }, { n: 10, B: 'H7', W: 'n6' }, { n: 16, B: 'H7', W: 'k6' },
+];
+const umT = (x: number) => (x === 0 ? '0' : `${x > 0 ? '+' : '−'}${Math.abs(x)}`);
+
 export const MW_AUFGABEN: Task[] = [
+  task({
+    id: 'pv46', karte: 'uebermass', stufe: 2, familie: 'bild', src: `${MW}74 (Aufgabe 3.2.9); ${NA}106–107`,
+    title: 'Toleranzfelder lesen: Ist es eine Pressverbindung?',
+    gen: () => ({ ...pick([pick(PAARE.slice(0, 4)), pick(PAARE.slice(4))]), ...reihen() }),
+    draw: (p) => B.uebermassFelder({ B: BOHRUNG[bereich(p.n)][p.B], W: WELLE[bereich(p.n)][p.W], n: p.n, nameB: `Bohrung ${p.B}`, nameW: `Welle ${p.W}`, titel: 'Toleranzfelder von Bohrung und Welle in µm' }),
+    text: (p) => `Das Bild zeigt die Toleranzfelder der Passung ⌀${p.n} ${p.B}/${p.W} in µm. a) Rechnen Sie grösste Welle minus kleinste Bohrung. b) Rechnen Sie kleinste Welle minus grösste Bohrung. c) Ist das eine Pressverbindung? (Minus heisst Spiel.)`,
+    asks: (p) => {
+      const b = BOHRUNG[bereich(p.n)][p.B], w = WELLE[bereich(p.n)][p.W], g = w[1] - b[0], k = w[0] - b[1], fall = k > 0 ? 0 : 1;
+      const A: [string, string][] = [
+        ['Ja, jede Welle ist grösser als jede Bohrung.', 'Dafür muss auch die kleinste Welle noch grösser sein als die grösste Bohrung.'],
+        ['Nein, je nach Teil gibt es Spiel oder Übermass.', 'Das ist eine Übergangspassung. Dafür müssen sich die Felder überlappen.'],
+        ['Nein, es gibt nie Übermass.', 'Das ist eine Spielpassung. Dafür darf das Wellenfeld nirgends über das Bohrungsfeld ragen.'],
+      ];
+      return [
+        { k: 'a) grösste Welle − kleinste Bohrung', unit: 'µm', v: g, d: 0, neg: true, exakt: true }, { k: 'b) kleinste Welle − grösste Bohrung', unit: 'µm', v: k, d: 0, neg: true, exakt: true },
+        wahl('c) Pressverbindung?', p.o[0], A[fall][0], A.filter((_, i) => i !== fall)),
+      ];
+    },
+    tipps: () => ['Die Zahl oben am Feld ist das obere Abmass, die Zahl unten das untere.', 'Minus minus gibt plus: 0 − (−42) = +42.', 'Pressverbindung nur, wenn beide Resultate positiv sind.'],
+    loesung: (p) => {
+      const b = BOHRUNG[bereich(p.n)][p.B], w = WELLE[bereich(p.n)][p.W], g = w[1] - b[0], k = w[0] - b[1], kl = (x: number) => (x < 0 ? `(${umT(x)})` : String(x));
+      return [
+        eq('grösstes Übermass = es − EI'), eq('kleinstes Übermass = ei − ES'),
+        `Bohrung ${p.B}: ES = ${umT(b[1])} µm, EI = ${umT(b[0])} µm. Welle ${p.W}: es = ${umT(w[1])} µm, ei = ${umT(w[0])} µm.`,
+        `a) ${eq(`es − EI = ${umT(w[1])} − ${kl(b[0])} = ${umT(g)} µm`)}`,
+        `b) ${eq(`ei − ES = ${umT(w[0])} − ${kl(b[1])} = ${umT(k)} µm`)}`,
+        k > 0 ? 'c) Beide Werte sind positiv: immer Übermass. Das ist eine Pressverbindung.' : 'c) Einmal plus, einmal minus: Die Felder überlappen sich. Das ist eine Übergangspassung, keine Pressverbindung.',
+      ];
+    },
+  }),
   // =====================================================================
   // Nietverbindungen nach Machine World 3.1
   // =====================================================================

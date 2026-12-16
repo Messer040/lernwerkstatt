@@ -5,6 +5,8 @@
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { PROBETEST } from './probetest';
+import { KLAUSUR } from './klausur';
 import * as B from './bilder';
 
 export const welleNabe: Kapitel = {
@@ -35,6 +37,8 @@ export const welleNabe: Kapitel = {
     { id: 'pressung', title: 'Passfeder: Flächenpressung', ziel: 'Du berechnest F_u und p_vorh, machst den Spannungsnachweis und bestimmst die nötige Länge.', hilfreich: ['passfeder'] },
     { id: 'stifte', title: 'Stifte und Scherung', ziel: 'Du unterscheidest die Stiftarten, liest ihre Bezeichnung, ordnest sie Passstift, Befestigungsstift, Sicherungselement und Bauelement zu und weist Querstifte auf Abscherung nach.' },
     { id: 'bolzen', title: 'Bolzen', ziel: 'Du kennst Eigenschaften und Toleranzen von Bolzen, liest ihre Bezeichnung und die Masse im Tabellenbuch und sicherst sie mit Scheibe und Splint.', hilfreich: ['stifte'] },
+    { id: 'probetest', title: 'Probetest: Angewandte Fachkenntnisse', ziel: 'Du löst mehrteilige Aufgaben an einer Baugruppe: Grundfunktionen, Spannsatz aus dem Katalog und Abscherkraft am Spannstift.', hilfreich: ['arten', 'stifte'] },
+    { id: 'klausur', title: 'Probeklausur Stifte und Welle-Nabe (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Verbindungen einteilen, Passfeder wählen und nachrechnen, Keil, Profilwellen, Stifte, Abscherung und Bolzen nach Machine World 2.3 und 2.4.' },
   ],
   begriffe: [
     { wort: 'Welle-Nabe-Verbindung', erkl: 'Verbindet eine Nabe (Zahnrad, Riemenscheibe, Kupplung) drehfest mit der Welle, damit das Drehmoment übertragen wird.', frage: 'Wie heisst jede Verbindung, die ein Zahnrad drehfest mit seiner Welle verbindet?' },
@@ -66,5 +70,5 @@ export const welleNabe: Kapitel = {
     falle: 'Bei Form A die runden Enden mittragen lassen (richtig: l_tr = l − b) und in der Nabe mit h statt mit h − t_1 rechnen.',
     test: 'F_u = M_t · 2 : d_1, p_vorh = F_u : (h_tr · l_tr), p_zul = R_e : v ≥ p_vorh. Querstift: F = 2 · M : d_W, τ_a = F : (2 · S).',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...PROBETEST, ...KLAUSUR],
 };
