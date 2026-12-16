@@ -277,7 +277,7 @@ export const AUFGABEN_MW: Task[] = [
     text: () => 'In einem Gehäuse aus Aluminiumguss reissen die Innengewinde bei grosser Belastung und häufigem Lösen schnell aus.',
     asks: (p) => [
       wahl('a) Was hilft am besten gegen das Ausreissen?', p.o[0], 'Gewindeeinsatz aus Draht (Drahtgewinde)', [
-        ['Feingewinde mit kleinerer Einschraubtiefe', 'Eine kleinere Einschraubtiefe schwächt. In Leichtmetall braucht es mehr Tiefe (≥ 1,6 · d).'],
+        ['Feingewinde mit kleinerer Einschraubtiefe', 'Eine kleinere Einschraubtiefe schwächt. In Leichtmetall braucht es mehr Tiefe (1 … 2 · d).'],
         ['Federring unter den Schraubenkopf', 'Ein Federring sichert nicht und schützt das Gewinde nicht.'],
         ['Schraube mit höherer Festigkeitsklasse', 'Die Schraube hält schon. Das weiche Innengewinde reisst aus.'],
       ]),
@@ -289,7 +289,7 @@ export const AUFGABEN_MW: Task[] = [
     ],
     tipps: () => ['Was ist härter: Stahl oder Aluguss?', 'Ein Einsatz aus Stahldraht bildet ein hartes Innengewinde.', 'Wer bleibt im Gehäuse, wenn nur die Mutter gelöst wird?'],
     loesung: () => [
-      'a) Gewindeeinsatz aus Draht (Stahldraht-Spirale). Er verteilt die Kraft auf mehr Fläche im weichen Werkstoff. Dazu: grössere Einschraubtiefe (Bunt- und Leichtmetalle ≥ 1,6 · d).',
+      'a) Gewindeeinsatz aus Draht (Stahldraht-Spirale). Er verteilt die Kraft auf mehr Fläche im weichen Werkstoff. Dazu: grössere Einschraubtiefe (Bunt- und Leichtmetalle mindestens 1 … 2 · d, Normen-Auszug S. 239).',
       'b) Stiftschraube: Sie bleibt fest im Gehäuse, gelöst wird nur die Mutter (Beispiel Zylinder und Zylinderkopf).',
     ],
   }),

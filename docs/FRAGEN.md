@@ -9,7 +9,12 @@ Stand: 12.12.2026. Es gab 55 offene «Elias fragen»-Punkte. 47 habe ich selbst 
 - **F2:** Keine Lösungen. → Buchaufgaben selbst rechnen, Bilder im RB-PDF ansehen (Aufgabe A3).
 - **F3:** Nur was im Buch steht. → Keine Temperaturtabelle, h22 fragt weiter nur die Reihenfolge.
 
-Zurzeit keine offenen Fragen.
+## Offene Fragen (16.12.)
+Alle drei gehören zu den Projektaufgaben in Machine World. Im Buch steht keine Lösung. Frag am besten den Lehrer.
+
+- **F4 Hubschrauber, Aufgabe 5.2.3:** Kugelbüchse oder Nadellager? Nach Buch ist die Kugelbüchse nur für axiale Bewegung gedacht, nicht für Drehung. Darum passt eher das Nadellager.
+- **F5 Sesselbahn, Aufgaben 9.4.9–9.4.11:** Rechnet man die Seilklemme mit 1 oder 2 Federn und mit 1 oder 2 Reibflächen?
+- **F6 Sesselbahn, Aufgabe 9.6.11:** Welcher Stahl ist gemeint? E335 passt zur Festigkeit, ist aber nach Tabellenbuch nicht schweissbar.
 
 ## Gestellte Fragen (beantwortet)
 
