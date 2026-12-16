@@ -1,4 +1,4 @@
-// Kapitel «Brücke, Messen, Spannungsquelle» nach Fachkunde Elektrotechnik S. 54–59.
+// Kapitel «Brücke, Messen, Spannungsquelle» nach Fachkunde Elektrotechnik S. 54–59 und S. 61.
 // Bilder für das Nachschlagen (elektro/wissen.ts) stehen hier in BILDER.
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
@@ -6,7 +6,7 @@ import { schaltung as masche } from '../masche/bilder';
 import { knoten } from '../parallelschaltung/bilder';
 import { bezug } from '../parallelschaltung/bilder-abe';
 import { AUFGABEN } from './aufgaben';
-import { bruecke, ersatzquelle, kennlinie, messen } from './bilder';
+import { bruecke, ersatzquelle, kennlinie, messen, zelle } from './bilder';
 
 export const BILDER: Record<string, () => SVGSVGElement> = {
   'wsq-bruecke': () => bruecke(),
@@ -16,6 +16,7 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'wsq-stromfehler': () => messen('strom'),
   'wsq-quelle': () => ersatzquelle(),
   'wsq-kennlinie': () => kennlinie({ punkte: [{ t: 0.4, u: 'U', i: 'I', n: 'A' }], last: true }),
+  'wsq-zelle': () => zelle(),
   'wsq-knoten': () => knoten([{ name: 'I1', rein: true }, { name: 'I3', rein: false }, { name: 'I4', rein: false }, { name: 'I5', rein: false }, { name: 'I2', rein: true }]),
   'wsq-bezug': () => bezug(true),
   'wsq-masche': () => masche({ u01: 'U01', u02: 'U02', gleich: true, r1: '', r2: '', r3: '', strom: 'I' }),
@@ -34,11 +35,13 @@ export const messenQuelle: Kapitel = {
     { name: 'Klemmenspannung', f: eq(`${l('U')} = ${l('U_0')} − ${f('I')} · R_i`), g: 'U_0 = Quellenspannung (Leerlaufspannung)' },
     { name: 'Innenwiderstand', f: eq('R_i = (U_1 − U_2) : (I_2 − I_1)') + ' · ' + eq('I_K = U_0 : R_i'), g: 'zwei Messungen mit verschiedener Last. I_K = Kurzschlussstrom' },
     { name: 'Leistungsanpassung', f: eq('R_L = R_i') + ' · ' + eq('P_max = U_0² : (4 · R_i)'), g: 'Klemmenspannung = U_0 : 2, Wirkungsgrad 50 %' },
+    { name: 'Galvanisches Element', f: eq(`${l('U_0')} = φ_edel − φ_unedel`), g: 'φ = Potenzial gegen Wasserstoff in V. Zellen in Reihe: Spannungen addieren' },
   ],
   karten: [
     { id: 'bruecke', title: 'Brückenschaltung', ziel: 'Du erkennst eine abgeglichene Brücke, rechnest den vierten Widerstand und die Brückenspannung.' },
     { id: 'messen', title: 'Widerstand messen', ziel: 'Du unterscheidest Spannungsfehler- und Stromfehlerschaltung und korrigierst den Messwert.' },
     { id: 'quelle', title: 'Spannungsquelle mit Innenwiderstand', ziel: 'Du rechnest Klemmenspannung, Innenwiderstand und Kurzschlussstrom und kennst die drei Anpassungen.' },
+    { id: 'galvanisch', title: 'Galvanische Elemente', ziel: 'Du findest den Pluspol einer Zelle, rechnest ihre Spannung und schaltest Zellen in Reihe.' },
   ],
   erkl: {
     lesen: ['Blaue Pfeile: Spannungen, immer von plus nach minus.', 'Magenta und grüne Pfeile: Ströme.', 'Kreis mit V: Spannungsmesser. Kreis mit A: Strommesser. Kästchen: Widerstand.'],

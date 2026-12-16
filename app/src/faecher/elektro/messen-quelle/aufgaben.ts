@@ -1,10 +1,10 @@
-// Brückenschaltung, Widerstand messen, Spannungsquelle mit Innenwiderstand (wsq1 bis wsq16).
-// Nach Fachkunde Elektrotechnik S. 54–59, eigene Worte und eigene Werte. Buchbeispiele nachgerechnet in tests/elektro-messen-quelle-buch.test.ts.
+// Brückenschaltung, Widerstand messen, Spannungsquelle mit Innenwiderstand und galvanische Elemente (wsq1 bis wsq19).
+// Nach Fachkunde Elektrotechnik S. 54–59 und S. 61, eigene Worte und eigene Werte. Buchbeispiele nachgerechnet in tests/elektro-messen-quelle-buch.test.ts.
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { ord, sauber, W } from '../../maschinen/hilfe';
-import { bruecke, ersatzquelle, kennlinie, messen } from './bilder';
+import { bruecke, ersatzquelle, kennlinie, messen, zelle, zellenReihe } from './bilder';
 
 const FKE = 'nach Fachkunde Elektrotechnik S. ';
 
@@ -399,6 +399,84 @@ export const AUFGABEN: Task[] = sauber([
       'a) Spannungsanpassung, zum Beispiel im Stromnetz. Der Wirkungsgrad ist hoch.',
       'b) Stromanpassung, zum Beispiel beim Laden von Akkus oder in der Messtechnik.',
       'c) Leistungsanpassung, zum Beispiel bei Antennen. Der Wirkungsgrad ist 50 %.',
+    ],
+  }),
+
+  // ---------- Galvanische Elemente (S. 61) ----------
+  // Potenziale: Cu +0,34 V und Zn −0,76 V aus Fachkunde Elektrotechnik S. 61, Al −1,67 V aus Tabellenbuch Metall S. 210.
+  task({
+    id: 'wsq17', karte: 'galvanisch', stufe: 1, familie: 'bild', src: FKE + '61',
+    title: 'Zelle: Wo ist der Pluspol?',
+    gen: () => ({ un: pick([{ n: 'Zn', e: -0.76 }, { n: 'Al', e: -1.67 }]), cuRechts: pick([true, false]), o: ord(2, 3, 3) }),
+    draw: (p) => zelle({ links: p.cuRechts ? p.un.n : 'Cu', rechts: p.cuRechts ? 'Cu' : p.un.n, pole: false }),
+    loesungsbild: (p) => zelle({ links: p.cuRechts ? p.un.n : 'Cu', rechts: p.cuRechts ? 'Cu' : p.un.n, plusRechts: p.cuRechts }),
+    text: (p) => `Zwei Metalle stehen in einer leitenden Flüssigkeit. Kupfer (Cu) hat das Potenzial +0,34 V, ${p.un.n === 'Zn' ? 'Zink (Zn)' : 'Aluminium (Al)'} hat ${fmt(p.un.e)} V. a) Welches Metall ist der Pluspol? b) Welche Energie wird umgewandelt? c) Was passiert, wenn beide Elektroden aus Kupfer sind?`,
+    asks: (p) => [
+      W('a) Pluspol', p.o[0], 'Cu', [[p.un.n, `${p.un.n} ist unedler und hat das tiefere Potenzial. Es ist der Minuspol.`]]),
+      W('b) Umwandlung', p.o[1], 'chemische in elektrische', [
+        ['elektrische in chemische', 'Das passiert beim Laden eines Akkus, also umgekehrt.'],
+        ['thermische in elektrische', 'Die Zelle braucht keine Wärmequelle. Die Reaktion an den Metallen liefert die Energie.'],
+      ]),
+      W('c) zweimal Kupfer', p.o[2], 'Es entsteht keine Spannung.', [
+        ['Die Spannung wird doppelt.', 'Es zählt die Differenz der Potenziale: 0,34 V − 0,34 V = 0 V.'],
+        ['Es bleiben 0,34 V übrig.', '0,34 V gilt nur gegen Wasserstoff. Zwei gleiche Metalle haben die Differenz 0 V.'],
+      ]),
+    ],
+    tipps: () => ['Das edlere Metall hat das höhere Potenzial.', 'Die Spannung ist immer ein Unterschied zwischen zwei Potenzialen.'],
+    loesung: (p) => [
+      `a) Cu ist edler: +0,34 V ist höher als ${fmt(p.un.e)} V. Cu ist der Pluspol, ${p.un.n} der Minuspol.`,
+      'b) Eine Zelle wandelt chemische Energie in elektrische um.',
+      'c) Gleiche Metalle haben das gleiche Potenzial. Die Differenz ist 0 V. Es braucht zwei verschiedene Metalle.',
+    ],
+  }),
+
+  task({
+    id: 'wsq18', karte: 'galvanisch', stufe: 2, familie: 'kette', src: FKE + '61, Al: Tabellenbuch Metall S. 210',
+    title: 'Batterie aus mehreren Zellen',
+    gen: () => ({ un: pick([{ n: 'Zn', e: -0.76 }, { n: 'Al', e: -1.67 }]), n: pick([3, 4, 5, 6, 8]) }),
+    draw: (p) => zellenReihe({ n: `${p.n} Zellen`, uz: 'U_Z = ?', U: 'U_0 = ?' }),
+    text: (p) => `Eine Zelle besteht aus Kupfer (${l('+0,34 V')}) und ${p.un.n === 'Zn' ? 'Zink' : 'Aluminium'} (${l(fmt(p.un.e) + ' V')}). ${p.n} solche Zellen liegen in Reihe. Rechne mit den Tabellenwerten. a) Wie gross ist die Spannung ${l('U_Z')} einer Zelle? b) Wie gross ist die Quellenspannung ${l('U_0')} der ganzen Batterie?`,
+    asks: (p) => [{ k: 'a) U_Z', unit: 'V', v: 0.34 - p.un.e }, { k: 'b) U_0', unit: 'V', v: p.n * (0.34 - p.un.e) }],
+    fehler: (p) => [
+      { ask: 0, v: Math.abs(0.34 + p.un.e), msg: 'Minus mal minus gibt plus: 0,34 V − (−…) V. Die Beträge addieren sich.' },
+      { ask: 1, v: 0.34 - p.un.e, msg: 'Das ist nur eine Zelle. In Reihe addieren sich die Spannungen.' },
+    ],
+    tipps: () => ['Edles Potenzial minus unedles Potenzial.', 'Achte auf das Minuszeichen: minus (minus) gibt plus.', 'Zellen in Reihe: Spannungen addieren.'],
+    loesung: (p) => {
+      const u = 0.34 - p.un.e;
+      return [
+        `Formel ohne Zahlen: ${eq(`${l('U_Z')} = φ_edel − φ_unedel`)}, ${eq(`${l('U_0')} = n · ${l('U_Z')}`)}`,
+        `a) ${eq(`${l('U_Z')} = 0,34 V − (${fmt(p.un.e)} V) = ${l(fmt(u) + ' V')}`)}`,
+        `b) ${eq(`${l('U_0')} = ${p.n} · ${fmt(u)} V = ${l(fmt(p.n * u) + ' V')}`)}`,
+        'In der Praxis ist die Spannung oft kleiner, zum Beispiel wegen einer Oxidschicht auf dem Metall.',
+      ];
+    },
+  }),
+
+  task({
+    id: 'wsq19', karte: 'galvanisch', stufe: 2, familie: 'umgekehrt', src: FKE + '61',
+    title: 'Brennstoffzellen stapeln',
+    gen: () => ({ uz: pick([0.6, 0.7, 0.8, 0.9]), n: pick([30, 40, 60, 80, 120, 150]), o: ord(3, 3) }),
+    draw: (p) => zellenReihe({ n: 'n = ?', uz: `${fmt(p.uz)} V`, U: `${fmt(p.uz * p.n)} V` }),
+    text: (p) => `Eine Brennstoffzelle liefert unter Last ${l(fmt(p.uz) + ' V')}. Ein Stapel (Stack) soll ${l(fmt(p.uz * p.n) + ' V')} liefern. a) Wie viele Zellen braucht es in Reihe? b) Was entsteht in der Zelle als Abfall? c) Was unterscheidet die Brennstoffzelle von einer Batterie?`,
+    asks: (p) => [
+      { k: 'a) Anzahl Zellen', unit: '', v: p.n },
+      W('b) Abfall', p.o[0], 'Wasser', [
+        ['Sauerstoff', 'Sauerstoff wird zugeführt und verbraucht.'],
+        ['Kohlendioxid', 'Dafür bräuchte es Kohlenstoff. Hier reagieren nur Wasserstoff und Sauerstoff.'],
+      ]),
+      W('c) Unterschied', p.o[1], 'Der Brennstoff wird ständig zugeführt.', [
+        ['Die Elektroden werden ständig verbraucht.', 'Das passiert in einer Batterie. In der Brennstoffzelle verändern sich die Elektroden nicht.'],
+        ['Der Brennstoff wird mit Flamme verbrannt.', 'Es gibt keine Flamme. Die Energie wird direkt elektrisch frei, dazu etwas Wärme.'],
+      ]),
+    ],
+    fehler: (p) => [{ ask: 0, v: p.uz * p.n * p.uz, msg: 'Teilen, nicht malnehmen: n = U : U_Z.' }],
+    tipps: () => ['In Reihe addieren sich die Spannungen der Zellen.', 'Wasserstoff und Sauerstoff verbinden sich. Was entsteht daraus?'],
+    loesung: (p) => [
+      `Formel ohne Zahlen: ${eq(`n = ${l('U')} : ${l('U_Z')}`)}`,
+      `a) ${eq(`n = ${fmt(p.uz * p.n)} V : ${fmt(p.uz)} V = ${p.n}`)}`,
+      'b) Aus Wasserstoff und Sauerstoff entsteht Wasser.',
+      'c) Wasserstoff und Sauerstoff strömen ständig nach. Solange das so ist, liefert die Zelle Strom.',
     ],
   }),
 ]);

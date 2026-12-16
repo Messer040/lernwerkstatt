@@ -157,3 +157,49 @@ export function kennlinie(o: { U0?: string; IK?: string; punkte?: { t: number; u
   }
   return s;
 }
+
+/** Galvanisches Element: zwei Elektroden im Elektrolyt, Spannungsmesser oben. Pfeil U_0 von plus nach minus (nach FK Elektrotechnik S. 61). */
+export function zelle(o: { links?: string; rechts?: string; pole?: boolean; plusRechts?: boolean; u?: string } = {}) {
+  const s = blatt(350, 'Galvanisches Element');
+  const XL = 200, XR = 400, YO = 110, pr = o.plusRechts ?? true;
+  s.append(el('path', { d: 'M 90 175 L 90 320 L 510 320 L 510 175 Z', fill: '#dbeafb', stroke: 'none' }));
+  s.append(el('path', { d: 'M 90 140 L 90 320 L 510 320 L 510 140', fill: 'none', stroke: C.INK, 'stroke-width': 3 }));
+  line(s, XL, YO, XL, 45, D); line(s, XL, 45, XR, 45, D); line(s, XR, 45, XR, YO, D);
+  kreis(s, 300, 45, 26, 'V');
+  ([[XL, o.links ?? 'Zn', !pr], [XR, o.rechts ?? 'Cu', pr]] as const).forEach(([x, n, plus]) => {
+    s.append(el('rect', { x: x - 24, y: YO, width: 48, height: 160, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 }));
+    T(s, x, 216, n, { 'text-anchor': 'middle', 'font-weight': 600 });
+    if (o.pole !== false) T(s, x, YO + 30, plus ? '+' : '−', { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 26 });
+  });
+  if (o.pole !== false) {
+    if (pr) pfeil(s, 'L', XR - 34, 235, XL + 34, 235); else pfeil(s, 'L', XL + 34, 235, XR - 34, 235);
+    name(s, 300, 218, o.u ?? 'U_0', 'L', 'middle');
+  }
+  T(s, 300, 304, 'Elektrolyt', { 'text-anchor': 'middle', fill: C.GRAU });
+  return s;
+}
+
+/** Mehrere gleiche Zellen in Reihe (Schaltzeichen: langer Strich = plus), n als Text daneben. */
+export function zellenReihe(o: { uz?: string; U?: string; n?: string } = {}) {
+  const s = blatt(250, 'Zellen in Reihe');
+  const Y = 90, xs = [130, 230, 400], XE = 530;
+  line(s, 60, Y, xs[0] - 7, Y, D);
+  line(s, xs[0] + 7, Y, xs[1] - 7, Y, D);
+  line(s, xs[1] + 7, Y, 275, Y, D);
+  line(s, 275, Y, 355, Y, { ...D, 'stroke-dasharray': '5 7' });
+  line(s, 355, Y, xs[2] - 7, Y, D);
+  line(s, xs[2] + 7, Y, XE, Y, D);
+  for (const x of xs) {
+    line(s, x - 7, Y - 30, x - 7, Y + 30, { 'stroke-width': 2.5 });
+    line(s, x + 7, Y - 15, x + 7, Y + 15, { 'stroke-width': 6 });
+  }
+  for (const x of [60, XE]) s.append(el('circle', { cx: x, cy: Y, r: 6, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+  T(s, 60, Y - 16, '+', { 'text-anchor': 'middle', 'font-weight': 700 });
+  T(s, XE, Y - 16, '−', { 'text-anchor': 'middle', 'font-weight': 700 });
+  T(s, 315, Y - 48, o.n ?? 'n Zellen', { 'text-anchor': 'middle', 'font-weight': 600 });
+  pfeil(s, 'L', xs[0] - 35, Y + 48, xs[0] + 35, Y + 48);
+  name(s, xs[0], Y + 76, o.uz ?? 'U_Z', 'L', 'middle');
+  pfeil(s, 'L', 70, Y + 100, XE - 10, Y + 100);
+  name(s, 300, Y + 130, o.U ?? 'U_0', 'L', 'middle');
+  return s;
+}

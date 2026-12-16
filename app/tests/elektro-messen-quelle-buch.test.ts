@@ -47,6 +47,11 @@ describe('S. 57–59 (Spannungsquelle)', () => {
   it('S. 57 Messreihe: ΔU : ΔI zwischen 11,0 V / 0,55 A und 8,1 V / 1,35 A ≈ 3,6 Ω', () => expect((11 - 8.1) / (1.35 - 0.55)).toBeCloseTo(3.6, 1));
 });
 
+describe('S. 61 (Galvanische Elemente)', () => {
+  it('Cu und Zn: 1,1 V', () => expect((werte('wsq18', { un: { n: 'Zn', e: -0.76 }, n: 3 })[0])).toBeCloseTo(1.1, 9));
+  it('Tabellenbuch S. 210, Cu und Al: 2,01 V', () => expect((werte('wsq18', { un: { n: 'Al', e: -1.67 }, n: 3 })[0])).toBeCloseTo(2.01, 9));
+});
+
 describe('Pfeile in den Bildern', () => {
   it('alle senkrechten Spannungspfeile zeigen von plus (oben) nach minus (unten)', () => {
     for (const s of [bruecke(), messen('spannung'), messen('strom'), ersatzquelle()]) {
