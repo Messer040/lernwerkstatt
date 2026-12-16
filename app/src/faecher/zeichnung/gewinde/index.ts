@@ -5,6 +5,7 @@ import { AUFGABEN_S121 } from './aufgaben-s121';
 import { AUFGABEN_NA } from './aufgaben-na';
 import { AUFGABEN_MW } from './aufgaben-mw';
 import { AUFGABEN_SCHULE } from './aufgaben-schule';
+import { AUFGABEN_REST } from './aufgaben-rest';
 
 export const gewinde: Kapitel = {
   id: 'gewinde',
@@ -33,6 +34,7 @@ export const gewinde: Kapitel = {
     { name: 'Freistich vereinfacht', f: '⌀d<sub>g</sub> Toleranz × Breite × R', g: 'aussen z. B. ⌀13 h13×4,5×R1 (M16), innen z. B. ⌀16,5 H13×8×R1 (M16); ausführlich als Einzelheit X (2:1)' },
     { name: 'Schraube vereinfacht (S. 121)', f: 'h₁ ≈ 0,7 · d · h₂ ≈ 0,8 · d · h₃ ≈ 0,2 · d · e ≈ 2 · d · s ≈ 0,87 · e', g: 'h₁ Schraubenkopfhöhe, h₂ Mutternhöhe, h₃ Scheibenhöhe, e Eckenmass, s Schlüsselweite, d Gewinde-Nenn-ø. Nur Zeichenwerte' },
     { name: 'Gewindefreistich (S. 121)', f: 'DIN 76-A aussen · DIN 76-D innen', g: 'bildlich (Einstich gezeichnet) oder sinnbildlich (nur Hinweis). Gewindeauslauf e₁ nach DIN 76-1, im Regelfall nicht gezeichnet' },
+    { name: 'Sechskant ausführlich (TB S. 121)', f: 'R₁ = 3/4 · e · R₂ = e : 2 · mittlere Fläche = e : 2', g: 'R₁ Bogen in der Ansicht über die Ecken, R₂ in der Ansicht über die Flächen; Fase 30°' },
     { name: 'Gewinde in der Baugruppe', f: 'Aussengewinde verdeckt Innengewinde', g: 'Schrauben, Muttern, Scheiben längs nicht schneiden; Trennfuge als Kante bis zur Schraube; Gewindeanfasung weglassen' },
   ],
   karten: [
@@ -69,5 +71,5 @@ export const gewinde: Kapitel = {
     { wort: 'Befestigungs- und Bewegungsgewinde', erkl: 'Befestigung: Schrauben, Muttern. Bewegung: z. B. Spindeln an Maschinen.' },
   ],
   erkl: ERKL['gewinde'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA, ...AUFGABEN_MW, ...AUFGABEN_SCHULE],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA, ...AUFGABEN_MW, ...AUFGABEN_SCHULE, ...AUFGABEN_REST],
 };
