@@ -4,6 +4,7 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_S121 } from './aufgaben-s121';
 import { AUFGABEN_NA } from './aufgaben-na';
 import { AUFGABEN_MW } from './aufgaben-mw';
+import { AUFGABEN_SCHULE } from './aufgaben-schule';
 
 export const gewinde: Kapitel = {
   id: 'gewinde',
@@ -68,5 +69,5 @@ export const gewinde: Kapitel = {
     { wort: 'Befestigungs- und Bewegungsgewinde', erkl: 'Befestigung: Schrauben, Muttern. Bewegung: z. B. Spindeln an Maschinen.' },
   ],
   erkl: ERKL['gewinde'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA, ...AUFGABEN_MW],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA, ...AUFGABEN_MW, ...AUFGABEN_SCHULE],
 };

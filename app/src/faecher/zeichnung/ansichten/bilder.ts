@@ -109,10 +109,10 @@ export function sinnbild(s: S, methode: 1 | 3, x: number, cy: number, h: number,
 /** Zwei Sinnbilder A und B nebeneinander. reihe = Methode von A und B. masse: H eintragen. */
 export function sinnbilder(reihe: [1 | 3, 1 | 3], o: { masse?: boolean } = {}): S {
   const s = blatt(o.masse ? 190 : 170, 'Sinnbilder für Projektionsmethoden');
-  const h = 30;
+  const h = 36;
   reihe.forEach((meth, i) => {
     const x = 50 + i * 300;
-    buchstabe(s, x + 95, 34, 'AB'[i]);
+    buchstabe(s, x + 77, 30, 'AB'[i]);
     sinnbild(s, meth, x, 108, h, o);
   });
   return s;
