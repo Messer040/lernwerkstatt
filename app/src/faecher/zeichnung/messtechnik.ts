@@ -179,7 +179,7 @@ export function messschraube(o: { wert?: number; zeigeWert?: boolean; kraft?: bo
     const x = xH + 40 + m * k; // Hülse beginnt rechts vom Bügel
     if (x > xK - 1) break;
     s.append(e('line', { x1: x, y1: y, x2: x, y2: y - (m % 5 ? 9 : 13), stroke: '#16181c', 'stroke-width': 1.4 }));
-    if (m % 5 === 0) titel(s, x, y - 16, String(m), { fill: '#16181c', 'font-size': 17 });
+    if (m % 5 === 0) titel(s, x, y - 16, String(m), { fill: '#16181c', 'font-size': 17.6 });
     if (m < 15 && x + k / 2 < xK - 1) s.append(e('line', { x1: x + k / 2, y1: y, x2: x + k / 2, y2: y + 8, stroke: '#16181c', 'stroke-width': 1.2 }));
   }
   // Trommel: Kante steht bei Hülsenwert plus Bruchteil einer Umdrehung (1 Umdrehung = 0,5 mm)
@@ -190,7 +190,7 @@ export function messschraube(o: { wert?: number; zeigeWert?: boolean; kraft?: bo
   for (let d = -4; d <= 4; d++) {
     const v = (trommel + d + 50) % 50, yy = y + d * 7;
     s.append(e('line', { x1: xK, y1: yy, x2: xK + 14 - Math.abs(d), y2: yy - d * 0.6, stroke: '#16181c', 'stroke-width': 1.2 }));
-    if (v % 5 === 0) titel(s, xK + 24, yy + 6, String(v), { fill: '#16181c', 'font-size': 16 });
+    if (v % 5 === 0) titel(s, xK + 24, yy + 6, String(v), { fill: '#16181c', 'font-size': 17.5 });
   }
   // Messobjekt: Spalt zwischen Amboss und Spindel, Wert
   if (w > 0.5) mass(s, x0, y - 40, xSp, y - 40, '', { farbe: BP.L });
@@ -229,7 +229,7 @@ function zifferblatt(s: S, cx: number, cy: number, r: number, abw: number) {
   for (let i = 0; i < 100; i++) {
     const a = (i / 100) * 2 * Math.PI - Math.PI / 2, l = i % 10 ? (i % 5 ? 5 : 8) : 12;
     s.append(e('line', { x1: cx + r * Math.cos(a), y1: cy + r * Math.sin(a), x2: cx + (r - l) * Math.cos(a), y2: cy + (r - l) * Math.sin(a), stroke: '#16181c', 'stroke-width': i % 10 ? 0.8 : 1.6 }));
-    if (i % 10 === 0) titel(s, cx + (r - 25) * Math.cos(a), cy + (r - 25) * Math.sin(a) + 5.5, String(i), { fill: '#16181c', 'font-size': 16, roh: 1 });
+    if (i % 10 === 0) titel(s, cx + (r - 25) * Math.cos(a), cy + (r - 25) * Math.sin(a) + 5.5, String(i), { fill: '#16181c', 'font-size': 17.4, roh: 1 });
   }
   const a = (abw / 0.01 / 100) * 2 * Math.PI - Math.PI / 2;
   s.append(e('line', { x1: cx, y1: cy, x2: cx + (r - 10) * Math.cos(a), y2: cy + (r - 10) * Math.sin(a), stroke: '#16181c', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
@@ -265,7 +265,7 @@ export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: b
     yy -= hs[i] * ((yP - yO) / tot);
     const hh = hs[i] * ((yP - yO) / tot);
     metall(s, 150, yy, 80, hh - 2, 'silber', { rx: 1 });
-    titel(s, 190, yy + hh / 2 + 6, String(v).replace('.', ','), { fill: '#16181c', 'font-size': 16, roh: 1 });
+    titel(s, 190, yy + hh / 2 + 6, String(v).replace('.', ','), { fill: '#16181c', 'font-size': 17.4, roh: 1 });
   });
   // Werkstück (Zylinder), Oberkante übertrieben höher
   const yW = yO - abw * 300; // Unterschied stark übertrieben, mit Vorzeichen
@@ -274,7 +274,7 @@ export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: b
   hilfslinie(s, 374, yW, 420, yW);
   hilfslinie(s, 374, yO, 420, yO);
   mass(s, 138, yO, 138, yP, '', { farbe: BP.L });
-  titel(s, 190, yO - 12, `${String(soll).replace('.', ',')} mm`, { 'font-size': 17, roh: 1, fill: BP.L });
+  titel(s, 190, yO - 12, `${String(soll).replace('.', ',')} mm`, { 'font-size': 17.4, roh: 1, fill: BP.L });
   titel(s, 426, yW + 10, o.frage ? '?' : `${abw > 0 ? '+' : '−'}${Math.abs(abw).toFixed(2).replace('.', ',')} mm`, { 'text-anchor': 'start', 'font-size': 18, roh: 1 });
   // Lupe links oben: Ausschnitt um die 0, damit kleine Werte ablesbar sind
   if (Math.abs(abw) <= 0.1) {
@@ -283,18 +283,18 @@ export function messuhrVergleich(o: { stapel?: number[]; abw?: number; frage?: b
     for (let i = -10; i <= 10; i++) {
       const x = mx + i * k, lang = i % 5 === 0;
       s.append(e('line', { x1: x, y1: ly - 18, x2: x, y2: ly - 18 + (lang ? 16 : 9), stroke: '#16181c', 'stroke-width': lang ? 1.8 : 1 }));
-      if (lang) titel(s, x, ly + 15, i === 0 ? '0' : `${i > 0 ? '+' : '−'}${Math.abs(i)}`, { fill: '#16181c', 'font-size': 17, roh: 1 });
+      if (lang) titel(s, x, ly + 15, i === 0 ? '0' : `${i > 0 ? '+' : '−'}${Math.abs(i)}`, { fill: '#16181c', 'font-size': 17.4, roh: 1 });
     }
     const xz = mx + Math.max(-10.5, Math.min(10.5, abw * 100)) * k;
     s.append(e('path', { d: `M${xz},${ly - 20} L${xz - 6},${ly + 4} L${xz + 6},${ly + 4} Z`, fill: '#c2185b' }));
-    titel(s, mx, ly + 38, '1 Strich = 0,01 mm', { fill: '#16181c', 'font-size': 17, roh: 1 });
+    titel(s, mx, ly + 38, '1 Strich = 0,01 mm', { fill: '#16181c', 'font-size': 17.4, roh: 1 });
   }
   // Rechts: Zahnstange und Ritzel
   metall(s, 470, 40, 18, 140, 'silber');
   for (let i = 0; i < 9; i++) s.append(e('path', { d: `M488,${52 + i * 14} L498,${57 + i * 14} L498,${61 + i * 14} L488,${66 + i * 14} Z`, fill: url(s, 'silberV') }));
   ritzel(s, 526, 110, 22, 10);
-  titel(s, 506, 160, 'Zahnstange', { 'font-size': 15, 'text-anchor': 'start' });
-  titel(s, 506, 180, '+ Ritzel', { 'font-size': 15, 'text-anchor': 'start' });
+  titel(s, 506, 160, 'Zahnstange', { 'font-size': 17.5, 'text-anchor': 'start' });
+  titel(s, 506, 180, '+ Ritzel', { 'font-size': 17.5, 'text-anchor': 'start' });
   return s;
 }
 

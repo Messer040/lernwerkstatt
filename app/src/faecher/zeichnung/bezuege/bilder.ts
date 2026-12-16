@@ -77,7 +77,7 @@ export function dreiRahmen(reihe: number[]): SVGSVGElement {
   reihe.forEach((r, i) => {
     const y = 30 + i * 62;
     s.append(el('circle', { cx: 60, cy: y + 15, r: 13, fill: '#fff', stroke: C.L, 'stroke-width': 1.4 }));
-    txt(s, 60, y + 20, String(i + 1), { 'text-anchor': 'middle', 'font-size': 14, fill: C.L });
+    txt(s, 60, y + 20, String(i + 1), { 'text-anchor': 'middle', 'font-size': 17, fill: C.L });
     indikator(s, 100, y, DREI_RAHMEN[r]);
   });
   return s;
