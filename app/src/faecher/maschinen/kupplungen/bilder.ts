@@ -10,7 +10,7 @@ const A_HELL = '#bcd7f2', B_HELL = '#cfe6c9', G_HELL = '#f7e0a3';
 
 export type Art =
   | 'flansch' | 'schalen' | 'huelse' | 'wulst' | 'bogenzahn' | 'kreuzgelenk' | 'oldham' | 'balg' | 'kette' | 'stahlband'
-  | 'topfgelenk' | 'metallfeder'
+  | 'topfgelenk' | 'metallfeder' | 'scheibe' | 'kegelhuelse' | 'gelenkwelle'
   | 'klauen' | 'kegel' | 'einscheiben' | 'doppel' | 'lamellen' | 'rutsch' | 'brechbolzen' | 'flieh' | 'freilauf' | 'stroemung';
 
 const muster = (s: S, n: string) => `url(#${s.getAttribute('data-mid')}${n})`;
@@ -186,23 +186,89 @@ function oldham(): S {
   txt(s, 510, 292, 'Mittelteil', { 'font-size': FS, 'text-anchor': 'middle' });
   return s;
 }
+/** Metallbalgkupplung: Schrauben ziehen den Aussenring auf den Kegel des geschlitzten Spannrings. */
 function balg(): S {
   const s = bild('Kupplung im Schnitt');
   wellen(s);
-  ring(s, 190, 262, 22, 74, muster(s, 'A'));
-  ring(s, 378, 450, 22, 74, muster(s, 'B'));
+  for (const [k, f] of [[1, 'A'], [-1, 'B']] as const) {
+    const X = (x: number) => 320 + k * (x - 320);
+    const D = (p: P[], fill: string) => dreh(s, p.map(([x, r]) => [X(x), r] as P), fill);
+    D([[176, 22], [258, 22], [258, 92], [236, 92], [236, 49], [176, 37]], muster(s, f)); // Spannring mit Kegel und Bund
+    D([[176, 37], [228, 47.4], [228, 92], [176, 92]], muster(s, 'G')); // Aussenring
+    D([[160, 59], [176, 59], [176, 81], [160, 81]], TEIL); D([[176, 64], [256, 64], [256, 76], [176, 76]], TEIL);
+  }
   for (const q of [-1, 1]) {
     // Balg: runde Falten, aussen und innen umgelegt
-    let d = `M262,${CY + q * 50} L268,${CY + q * 50}`;
+    let d = `M258,${CY + q * 50} L268,${CY + q * 50}`;
     for (let i = 0; i < 6; i++) {
       const x = 268 + i * 17;
-      d += ` L${x},${CY + q * 74} Q${x},${CY + q * 82} ${x + 5},${CY + q * 82} Q${x + 10},${CY + q * 82} ${x + 10},${CY + q * 74} L${x + 10},${CY + q * (i < 5 ? 44 : 50)}`;
+      d += ` L${x},${CY + q * 84} Q${x},${CY + q * 92} ${x + 5},${CY + q * 92} Q${x + 10},${CY + q * 92} ${x + 10},${CY + q * 84} L${x + 10},${CY + q * (i < 5 ? 44 : 50)}`;
       if (i < 5) d += ` Q${x + 10},${CY + q * 38} ${x + 13.5},${CY + q * 38} Q${x + 17},${CY + q * 38} ${x + 17},${CY + q * 44}`;
     }
-    s.append(el('path', { d: `${d} L378,${CY + q * 50}`, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }));
+    s.append(el('path', { d: `${d} L382,${CY + q * 50}`, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }));
   }
-  ring(s, 214, 232, 62, 88, TEIL); ring(s, 408, 426, 62, 88, TEIL);
   achse(s);
+  return s;
+}
+/** Scheibenkupplung wie in Aufgabe 4.7.1: Zentrierring zwischen den Scheiben, Passfedern auf den Wellen. */
+function scheibe(): S {
+  const s = bild('Kupplung im Schnitt');
+  wellen(s);
+  for (const [k, f] of [[1, 'A'], [-1, 'B']] as const) {
+    const X = (x: number) => 320 + k * (x - 320);
+    dreh(s, ([[180, 22], [314, 22], [314, 62], [306, 62], [306, 126], [262, 126], [262, 54], [180, 54]] as P[]).map(([x, r]) => [X(x), r] as P), muster(s, f));
+    kasten(s, X(180), X(314), CY - 33, CY - 22, '#fff'); // Nabennut
+    kasten(s, X(204), X(290), CY - 30, CY - 10, '#f2b8cd'); // Passfeder
+  }
+  ring(s, 306, 334, 66, 126, muster(s, 'G'));
+  ring(s, 244, 400, 84, 98, TEIL); ring(s, 244, 262, 77, 105, TEIL); ring(s, 378, 394, 77, 105, TEIL);
+  achse(s);
+  return s;
+}
+/** Schalenkupplung mit Kegelhülse: Schrauben ziehen beide Ringe zur Mitte auf die Kegel. */
+function kegelhuelse(): S {
+  const s = bild('Kupplung im Schnitt');
+  wellen(s);
+  dreh(s, [[150, 22], [490, 22], [490, 32], [378, 50], [378, 100], [262, 100], [262, 50], [150, 32]], muster(s, 'G'));
+  const r = (x: number) => 32 + ((x - 150) * 18) / 112; // Kegel: zur Mitte dicker
+  for (const [k, f] of [[1, 'A'], [-1, 'B']] as const) {
+    const D = (p: P[], fill: string) => dreh(s, p.map(([x, y]) => [320 + k * (x - 320), y] as P), fill);
+    D([[132, r(132)], [240, r(240)], [240, 130], [132, 130]], muster(s, f));
+    D([[132, 60], [156, 60], [156, 96], [132, 96]], '#fff'); D([[156, 68], [240, 68], [240, 88], [156, 88]], '#fff'); // Senkung und Durchgangsloch
+    D([[138, 64], [156, 64], [156, 92], [138, 92]], TEIL); D([[156, 71], [306, 71], [306, 85], [156, 85]], TEIL); // Zylinderschraube
+    for (const q of [-1, 1]) for (const y of [73.5, 82.5]) line(s, 320 + k * (200 - 320), CY + q * y, 320 + k * (306 - 320), CY + q * y); // Gewinde
+  }
+  achse(s);
+  return s;
+}
+const GW = { x: 150, y: 120, l: 348, w: 11.5 };
+/** Punkt auf der schrägen Welle, gemessen ab dem linken Zapfenkreuz. */
+const gwP = (x: number, y = 0): P => { const a = (GW.w * Math.PI) / 180; return [GW.x + x * Math.cos(a) - y * Math.sin(a), GW.y + x * Math.sin(a) + y * Math.cos(a)]; };
+/** Gelenkwelle mit zwei Kreuzgelenken und Schiebestück. Die zwei Gabeln auf der Welle stehen in der gleichen Ebene. */
+function gelenkwelle(): S {
+  const s = bild('Gelenkwelle in der Ansicht', 310);
+  const [x2, y2] = gwP(GW.l);
+  const flanschGabel = (cx: number, cy: number, k: number, f: string) => {
+    const X = (x: number) => cx + k * x;
+    kasten(s, X(-84), X(-66), cy - 62, cy + 62, f);
+    poly(s, ([[-66, -48], [20, -48], [20, -30], [-40, -30], [-50, -14], [-50, 14], [-40, 30], [20, 30], [20, 48], [-66, 48]] as P[]).map(([x, y]) => [X(x), cy + y] as P), f);
+    kasten(s, cx - 10, cx + 10, cy - 54, cy + 54, G_HELL);
+  };
+  flanschGabel(GW.x, GW.y, 1, A_HELL); flanschGabel(x2, y2, -1, B_HELL);
+  const g = el('g', { transform: `rotate(${GW.w} ${GW.x} ${GW.y})` }), Y = GW.y, X = (x: number) => GW.x + x;
+  const stahl = '#e6ebf1', hell = '#b9c6d6';
+  kasten(g, X(148), X(186), Y - 13, Y + 13, stahl); // Profilwelle
+  for (const y of [-8, -3, 3, 8]) g.append(el('line', { x1: X(148), y1: Y + y, x2: X(186), y2: Y + y, stroke: C.INK, 'stroke-width': 1 }));
+  kasten(g, X(58), X(148), Y - 25, Y + 25, '#f2b8cd'); // Schiebestück
+  kasten(g, X(186), X(290), Y - 21, Y + 21, stahl); // Welle (Rohr)
+  for (const [a, k, e] of [[0, 1, 58], [GW.l, -1, 58]] as const) {
+    const sw = k > 0 ? 0 : 1;
+    g.append(el('path', { d: `M${X(a + k * e)},${Y - 25} L${X(a + k * 34)},${Y - 20} L${X(a)},${Y - 20} A20,20 0 0 ${sw} ${X(a)},${Y + 20} L${X(a + k * 34)},${Y + 20} L${X(a + k * e)},${Y + 25}z`, fill: hell, stroke: C.INK, 'stroke-width': 1.5 }));
+    g.append(el('circle', { cx: X(a), cy: Y, r: 11, fill: G_HELL, stroke: C.INK, 'stroke-width': 1.5 }));
+  }
+  s.append(g);
+  mittellinie(s, 40, GW.y, GW.x, GW.y); mittellinie(s, x2, y2, x2 + 110, y2);
+  mittellinie(s, ...gwP(-14), ...gwP(GW.l + 14));
   return s;
 }
 function topfgelenk(): S {
@@ -475,6 +541,9 @@ export function kupplungsbild(a: Art): S {
     case 'balg': return balg();
     case 'topfgelenk': return topfgelenk();
     case 'metallfeder': return metallfeder();
+    case 'scheibe': return scheibe();
+    case 'kegelhuelse': return kegelhuelse();
+    case 'gelenkwelle': return gelenkwelle();
     case 'kette': return ketteBand(false);
     case 'stahlband': return ketteBand(true);
     case 'klauen': return klauen(true);
@@ -487,6 +556,24 @@ export function kupplungsbild(a: Art): S {
     case 'freilauf': return freilauf(true);
     case 'stroemung': return stroemung();
   }
+}
+/** Positionsnummern zu Aufgabe 4.7.1: je Teil (x, y) der Nummer und (tx, ty) am Teil. Reihenfolge wie `pos` in l471.ts. */
+const POS471: Partial<Record<Art, [number, number, number, number][]>> = {
+  scheibe: [[320, 20, 320, CY - 112], [130, 60, 240, CY - 24], [500, 60, 388, CY - 91], [190, 290, 284, CY + 112]],
+  huelse: [[420, 22, 346, CY - 98], [190, 40, 290, CY - 85], [190, 300, 300, CY + 110]],
+  bogenzahn: [[320, 24, 320, CY - 96], [150, 60, 280, CY - 76], [150, 290, 220, CY + 36]],
+  topfgelenk: [[250, 24, 316, CY - 58], [410, 24, 336, CY - 56], [200, 290, 300, CY + 36], [470, 60, 412, CY - 60], [430, 300, 376, CY + 64]],
+  metallfeder: [[530, 60, 385, CY - 41], [120, 290, 296, CY + 30], [530, 270, 418, CY + 60]],
+  kegelhuelse: [[320, 20, 320, CY - 90], [320, 310, 220, CY + 43.2], [80, 50, 146, CY - 78], [520, 40, 450, CY - 118]],
+  gelenkwelle: [[220, 40, GW.x + 4, GW.y - 8], [60, 220, 110, GW.y + 40], [40, 24, 74, GW.y - 50], [...off(gwP(100), 30, 110), ...gwP(100, 12)], [...off(gwP(240), 10, -100), ...gwP(240, -8)]],
+  balg: [[320, 24, 325, CY - 89], [140, 300, 248, CY + 84], [110, 40, 166, CY - 70]],
+};
+function off([x, y]: P, dx: number, dy: number): P { return [x + dx, y + dy]; }
+/** Kupplung aus Aufgabe 4.7.1 mit Positionsnummern. */
+export function nummeriert(a: Art): S {
+  const s = kupplungsbild(a);
+  POS471[a]?.forEach(([x, y, tx, ty], i) => nr(s, i + 1, x, y, tx, ty));
+  return s;
 }
 export const gebrochen = () => flansch('gebrochen');
 /** Brechbolzenkupplung mit Fachwörtern wie im Buch. */

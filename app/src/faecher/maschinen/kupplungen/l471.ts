@@ -17,7 +17,7 @@ export interface Z471 {
 }
 
 export const ACHT: Z471[] = [
-  { name: 'Scheibenkupplung', a: 'flansch', text: 'Zwei Scheiben mit Zentrierring sind verschraubt. Passfedern verbinden Scheiben und Wellen.', bau: 'S', schluss: 'F', v: false, t: true,
+  { name: 'Scheibenkupplung', a: 'scheibe', text: 'Zwei Scheiben mit Zentrierring sind verschraubt. Passfedern verbinden Scheiben und Wellen.', bau: 'S', schluss: 'F', v: false, t: true,
     grund: 'Die Scheiben sind fest verschraubt: starr. Passfedern greifen in die Nuten: formschlüssig. Ganz aus Stahl: für höhere Temperaturen. Das ist das Beispiel im Buch.' },
   { name: 'Gummihülsenkupplung', a: 'huelse', text: 'Bolzen der einen Hälfte stecken in Gummihülsen in der anderen Hälfte.', bau: 'E', schluss: 'F', v: true, t: false,
     grund: 'Die Gummihülsen geben nach: elastisch, dämpft Vibrationen. Die Bolzen greifen in die Löcher: formschlüssig. Gummi erträgt wenig Hitze: kein T.' },
@@ -27,9 +27,9 @@ export const ACHT: Z471[] = [
     grund: 'Die Kugeln sitzen in den Laufbahnen und nehmen die Schale mit: formschlüssig. In Drehrichtung fest, im Winkel beweglich: drehstarr. Ganz aus Stahl: T.' },
   { name: 'Metallfederkupplung', a: 'metallfeder', text: 'Am Umfang liegen Schraubenfedern zwischen den Anschlägen beider Hälften.', bau: 'E', schluss: 'F', v: true, t: true,
     grund: 'Die Federn geben in Drehrichtung nach: elastisch, dämpft Vibrationen (V). Sie liegen zwischen Anschlägen: formschlüssig. Kein Gummi, nur Metall: auch T. Sie hat also beides, V und T.' },
-  { name: 'Schalenkupplung mit Kegelhülse', a: 'schalen', text: 'Schrauben ziehen zwei Ringe auf eine geschlitzte Kegelhülse. Die Hülse klemmt beide Wellenenden fest.', bau: 'S', schluss: 'K', v: false, t: true,
+  { name: 'Schalenkupplung mit Kegelhülse', a: 'kegelhuelse', text: 'Schrauben ziehen zwei Ringe auf eine geschlitzte Kegelhülse. Die Hülse klemmt beide Wellenenden fest.', bau: 'S', schluss: 'K', v: false, t: true,
     grund: 'Die Kegelhülse ist geschlitzt und wird an den Klemmflächen auf die Wellen gepresst: Reibung, also kraftschlüssig. Beide Wellen sind fest verbunden: starr. Ganz aus Stahl: T.' },
-  { name: 'Kreuzgelenk an Gelenkwelle', a: 'kreuzgelenk', text: 'Zwei Gelenkgabeln sind über ein Zapfenkreuz verbunden. Ein Schiebestück macht die Welle länger oder kürzer.', bau: 'D', schluss: 'F', v: false, t: true,
+  { name: 'Kreuzgelenk an Gelenkwelle', a: 'gelenkwelle', text: 'Zwei Gelenkgabeln sind über ein Zapfenkreuz verbunden. Ein Schiebestück macht die Welle länger oder kürzer.', bau: 'D', schluss: 'F', v: false, t: true,
     grund: 'Gabeln und Zapfenkreuz greifen ineinander: formschlüssig. In Drehrichtung fest, aber im Winkel und mit dem Schiebestück längs beweglich: drehstarr. Ganz aus Stahl: T.' },
   { name: 'Metallbalgkupplung', a: 'balg', text: 'Ein gewellter Metallbalg verbindet zwei Naben. Geschlitzte Spannringe halten den Balg.', bau: 'E', schluss: 'F', v: true, t: true,
     grund: 'Lösung aus dem Unterricht: E, F, V, T (Notiz: «hat Schlitze»). Der gewellte Balg federt: elastisch, dämpft (V). Nur Metall: auch T. Wie die Metallfederkupplung hat sie beides, V und T.' },
@@ -61,3 +61,15 @@ export const TEILE: { k: string; teile: [string, string][] }[] = [
   { k: 'Brechbolzenkupplung', teile: [['Brechbolzen', 'wird bei Überlast abgeschert'], ['gehärtete Buchsen', 'harte Ringe, an deren Kanten der Bolzen sauber abschert']] },
   { k: 'Lamellenkupplung', teile: [['Aussenlamellen', 'werden vom Kupplungsgehäuse mitgenommen'], ['Innenlamellen', 'werden von der getriebenen Welle mitgenommen']] },
 ];
+
+/** Teile mit Positionsnummer im Bild (`nummeriert` in bilder.ts, gleiche Reihenfolge). Wörter aus TEILE wie im Unterricht, die übrigen Namen sind eigene Bezeichnungen. */
+export const POS: Partial<Record<Art, [string, string][]>> = {
+  scheibe: [['Zentrierring', 'richtet die zwei Scheiben genau aufeinander aus'], ['Passfeder', 'verbindet Welle und Scheibe formschlüssig'], ['Schraube mit Mutter', 'hält die zwei Scheiben fest zusammen'], ['Scheibe', 'sitzt auf dem Wellenende und trägt die Schrauben']],
+  huelse: [['Gummihülse', 'sitzt um den Bolzen, federt und dämpft'], ['Bolzen', 'steckt in der Gummihülse und nimmt die andere Hälfte mit'], ['Kupplungshälfte', 'sitzt auf der Welle und trägt die Bolzen']],
+  bogenzahn: [['Gehäuse', 'umschliesst beide Naben und hat die Innenverzahnung'], ['Bogenzähne', 'sind ballig und dürfen darum schief stehen'], ['Kupplungsnabe', 'sitzt auf der Welle und trägt die Bogenzähne']],
+  topfgelenk: [['Kugel', 'überträgt das Moment vom Stern auf die Schale'], ['Kugelkäfig', 'hält alle Kugeln in einer Ebene'], ['Kugelstern', 'sitzt innen auf der Welle und treibt die Kugeln'], ['Kugelschale', 'umschliesst als Topf das ganze Gelenk'], ['gerade Kugellauffläche', 'lässt die Kugeln längs laufen']],
+  metallfeder: [['Metallfeder', 'gibt in Drehrichtung nach und dämpft'], ['treibende Nabe', 'sitzt auf der Antriebswelle und drückt auf die Federn'], ['getriebener Aussenring', 'wird von den Federn mitgenommen']],
+  kegelhuelse: [['Kegelhülse', 'ist geschlitzt und wird auf beide Wellen gepresst'], ['Klemmfläche', 'ist kegelig, hier presst der Ring auf die Hülse'], ['Schraube', 'zieht den Ring zur Mitte auf den Kegel'], ['Klemmring', 'wird axial verschoben und drückt die Hülse zusammen']],
+  gelenkwelle: [['Zapfenkreuz', 'verbindet mit vier Zapfen zwei Gabeln'], ['Gelenkgabel', 'hält zwei Zapfen des Kreuzes'], ['Flansch', 'ist die Scheibe zum Anschrauben'], ['Schiebestück', 'macht die Gelenkwelle länger oder kürzer'], ['Welle', 'überträgt das Moment zwischen den zwei Gelenken']],
+  balg: [['Metallbalg', 'ist gewellt, federt und gleicht kleine Lagefehler aus'], ['geschlitzter Spannring', 'wird zusammengedrückt und klemmt auf der Welle'], ['Schraube', 'zieht den Aussenring auf den Kegel']],
+};

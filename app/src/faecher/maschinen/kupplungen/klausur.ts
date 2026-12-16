@@ -54,7 +54,7 @@ const SPEZ: A3 = [
 ];
 
 /** Aufgabe 4.7.1: alle Kupplungen mit eigenem Bild (Lösungen aus dem Unterricht, l471.ts). */
-const ZU = ACHT.filter((z) => z.a !== 'schalen');
+const ZU = ACHT;
 const BAU: X[] = [
   ['S = starr', 'Starr: Beide Hälften sind fest verbunden, die Wellen müssen fluchten.'],
   ['D = drehstarr', 'Drehstarr: in Drehrichtung fest, aber längs-, quer- oder winkelbeweglich.'],
