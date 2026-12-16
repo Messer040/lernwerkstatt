@@ -9,6 +9,9 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| Probeklausuren MW (Lager, Führungen, Wellen, Kegel, Pressverband, Fügen), Kupplungen-Bilder, K-F40 | LW 3 Agenten Elektro Klausuren Zeichnung | `maschinen/*` | 16.12. 13:35 | – | Kupplungen zuerst |
+| Parallelschaltung und Grundschaltungen (Test nach den Ferien), K-F25 Biegen | LW 3 Agenten Elektro Klausuren Zeichnung | `elektro/*`, `physik/*` | 16.12. 13:35 | – | Blätter ABE 1/14 und Buch S. 46–61 lesen |
+| Zeichnungstechnik: MW-Bemassung, Gewinde-Reste, Prüfen, Form/Lage Kap. 8; fr22/fr27 | LW 3 Agenten Elektro Klausuren Zeichnung | `zeichnung/*`, `fertigung/fraesen` | 16.12. 13:35 | – | MW-Bemassungsaufgaben lesen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
