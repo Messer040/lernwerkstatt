@@ -4,6 +4,7 @@ import { eq, f, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { PROBETEST } from './probetest';
 import { DREISCHEIBEN } from './dreischeiben';
+import { KLAUSUR } from './klausur';
 import * as B from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Omit<Begriff, 'wort' | 'erkl' | 'frage'> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -36,6 +37,7 @@ export const riemenKetten: Kapitel = {
     { id: 'kette', title: 'Rollenkette und Kettentrieb', ziel: 'Du benennst die Teile der Ketten mit Werkstoff und rechnest Übersetzung und Kettengeschwindigkeit.' },
     { id: 'vergleich', title: 'Riemen und Kette vergleichen', ziel: 'Du vergleichst die vier Hülltriebe und erklärst das PIV-Getriebe.', hilfreich: ['arten', 'kette'] },
     { id: 'probetest', title: 'Probetest: Angewandte Fachkenntnisse', ziel: 'Du löst mehrteilige Aufgaben an einem Antrieb: Drehsinn, Last- und Leertrum, Doppelkeilriemen und Lagerbelastung.', hilfreich: ['kraft'] },
+    { id: 'klausur', title: 'Probeklausur Riemen und Ketten (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Riemenarten, Reibung und Trume, Zahnriemen, Rollenkette, Vergleich der Hülltriebe und Rechnen nach Machine World 4.3 und 4.4.' },
   ],
   erkl: {
     lesen: [
@@ -64,5 +66,5 @@ export const riemenKetten: Kapitel = {
     q('Welches Teil hält die Kette leicht straff, damit sie nicht rasselt?', 'Kettenspanner', 'Er sitzt im Leertrum. Ohne ihn gibt es Spiel, Lärm und Verschleiss.', { bild: () => B.kettentrieb({ spanner: 'oben' }) }),
     q('Welches stufenlose Getriebe arbeitet mit einer Lamellenkette zwischen gerillten Kegelscheiben?', 'PIV-Getriebe', 'Die Lamellen schieben sich in die Rillen. So gibt es Formschluss bei stufenloser Drehzahl.', { merk: 'Scheiben eng: Kette aussen.', bild: () => B.piv(57) }),
   ],
-  aufgaben: [...AUFGABEN, ...PROBETEST, ...DREISCHEIBEN],
+  aufgaben: [...AUFGABEN, ...PROBETEST, ...DREISCHEIBEN, ...KLAUSUR],
 };
