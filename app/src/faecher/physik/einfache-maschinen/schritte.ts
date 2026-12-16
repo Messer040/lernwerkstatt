@@ -126,6 +126,8 @@ for (const id of ['m10', 'm13', 'm14', 'm15', 'm16', 'm18', 'm19', 'm20']) PLAN[
 for (const id of ['m11', 'm12', 'm38', 'm39', 'm40', 'm41']) PLAN[id] = () => ZERLEGT;
 for (const id of ['m21', 'm22', 'm23']) PLAN[id] = () => KEIL;
 for (const id of ['m24', 'm25', 'm26', 'm27', 'm28', 'm29', 'm30', 'm31', 'm32']) PLAN[id] = () => SCHRAUBE;
+// Abzieher: zwei Hände ziehen am Querhebel, jede mit F_1
+for (const id of ['m26', 'm31']) PLAN[id] = () => [...SCHRAUBE, { cap: `Hier ziehen ${f('zwei Hände')}, jede mit F_1. Beide verrichten Arbeit: ${w('2 · F_1 · 2 · π · l = F_2 · P')}.`, bild: handKreis }];
 export const MIT_PRINZIP = Object.keys(PLAN);
 
 const UM: [RegExp, Omit<ErklEigen, 'schritte'>][] = [
