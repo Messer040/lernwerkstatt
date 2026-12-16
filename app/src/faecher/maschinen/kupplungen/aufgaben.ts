@@ -1,11 +1,12 @@
 // Aufgaben zum Kapitel Kupplungen, nach Machine World Kap. 4.7 (Seiten von Elias, 10.12.2026). Eigene Worte und Bilder.
 import { task, type Task } from '../../../core/types';
 import { f, eq, l, m, v } from '../../../core/text';
-import { fmt, pick } from '../../../core/zahl';
+import { fmt, mischen, pick } from '../../../core/zahl';
 import { ord, RF, sauber, W } from '../hilfe';
 import * as B from './bilder';
 import type { Art, Schalt, Versatz } from './bilder';
 import { AUFGABEN_BUCH } from './aufgaben-buch';
+import { ACHT, TEILE, VT_OPTS, VT_WHY, code, vtIndex, type Z471 } from './l471';
 
 const MW = 'nach Machine World, Aufgabe ';
 const PI = Math.PI;
@@ -23,6 +24,8 @@ export const NAME: Record<Art, [string, string]> = {
   kreuzgelenk: ['Kreuzgelenk', 'zwei Gabeln um 90° verdreht, dazwischen ein Zapfenkreuz'],
   oldham: ['Kreuzscheibenkupplung (Oldham)', 'Zwischenscheibe mit zwei Leisten, die sich kreuzen'],
   balg: ['Metallbalgkupplung', 'ein gewellter Metallbalg zwischen zwei Klemmnaben'],
+  topfgelenk: ['Topfgelenkkupplung', 'Kugeln in einem Käfig zwischen Kugelstern und Kugelschale'],
+  metallfeder: ['Metallfederkupplung', 'Schraubenfedern am Umfang zwischen den Anschlägen beider Hälften'],
   kette: ['Kettenkupplung', 'eine Rollenkette liegt um zwei gleiche Kettenräder'],
   stahlband: ['Stahlbandkupplung', 'ein Federband aus Stahl liegt in den Nuten beider Naben'],
   klauen: ['Klauenkupplung', 'Klauen greifen ineinander, eine Hälfte ist verschiebbar'],
@@ -42,22 +45,21 @@ const NACHBAR: Partial<Record<Art, Art[]>> = {
   kegel: ['einscheiben', 'doppel'], wulst: ['huelse', 'balg'], flansch: ['schalen', 'huelse'], doppel: ['lamellen', 'kegel'], oldham: ['kreuzgelenk', 'klauen'],
 };
 
-// Aufgabe 4.7.1: Bauart, Schluss, Eigenschaft
-interface Zuord { a: Art; bau: 'S' | 'D' | 'E'; schluss: 'F' | 'K'; t: boolean; grund: string }
-const ZU: Zuord[] = [
-  { a: 'huelse', bau: 'E', schluss: 'F', t: false, grund: 'Die Bolzen greifen in Löcher: formschlüssig. Die Gummihülsen geben nach und dämpfen, ertragen aber keine grosse Hitze.' },
-  { a: 'bogenzahn', bau: 'D', schluss: 'F', t: true, grund: 'Zähne übertragen formschlüssig. In Drehrichtung gibt nichts nach. Die balligen Zähne lassen eine kleine Schräglage zu. Alles aus Stahl.' },
-  { a: 'balg', bau: 'D', schluss: 'K', t: true, grund: 'Die Naben klemmen auf der Welle: kraftschlüssig. Der Balg ist in Drehrichtung steif, gleicht aber Verlagerungen aus. Alles aus Metall.' },
-  { a: 'kreuzgelenk', bau: 'D', schluss: 'F', t: true, grund: 'Gabeln und Zapfenkreuz greifen ineinander: formschlüssig. Drehstarr, aber winkelbeweglich. Alles aus Stahl.' },
-  { a: 'flansch', bau: 'S', schluss: 'F', t: true, grund: 'Die Scheiben sind fest verschraubt: starr. Passfedern (hier nicht gezeichnet) greifen in die Nuten von Welle und Nabe: formschlüssig. Es gibt keinen Gummi.' },
-];
+// Aufgabe 4.7.1: Bauart, Schluss, Eigenschaft (Lösungen aus dem Unterricht in l471.ts)
 const BAU = { S: ST, D, E };
-/** Die übrigen Kupplungen aus 4.7.1, ohne Bild beschrieben. */
-const ZU2: { name: string; text: string; bau: 'S' | 'D' | 'E'; schluss: 'F' | 'K'; daempft: boolean; grund: string }[] = [
-  { name: 'Topfgelenkkupplung', text: 'Stahlkugeln sitzen in Laufbahnen zwischen einem Kugelstern und einer Kugelschale.', bau: 'D', schluss: 'F', daempft: false, grund: 'Die Kugeln sitzen in den Laufbahnen und nehmen die Schale mit: formschlüssig. In Drehrichtung gibt nichts nach. Im Winkel und längs ist sie beweglich. Sie ist aus Stahl, also auch für höhere Temperaturen.' },
-  { name: 'Metallfederkupplung', text: 'Zwischen den zwei Hälften liegen Schraubendruckfedern am Umfang. Das Moment geht über diese Federn.', bau: 'E', schluss: 'F', daempft: true, grund: 'Die Federn liegen zwischen Anschlägen beider Hälften: formschlüssig. Sie geben in Drehrichtung nach und dämpfen. Ohne Gummi erträgt sie auch mehr Wärme.' },
-  { name: 'Schalenkupplung mit Kegelhülse', text: 'Schrauben ziehen zwei Ringe auf eine kegelige Hülse. Die Hülse klemmt beide Wellenenden fest.', bau: 'S', schluss: 'K', daempft: false, grund: 'Die Hülse klemmt auf den Wellen: Die Reibung überträgt, also kraftschlüssig. Beide Wellen sind fest verbunden. Alles ist aus Stahl, also auch für höhere Temperaturen.' },
-];
+const ZU2 = ACHT;
+/** Mit eigenem Bild (die Schalenkupplung im Bild ist ohne Kegelhülse). */
+const MIT_BILD = ACHT.filter((z) => z.a !== 'schalen');
+/** Fragen a) Bauart, b) Kraftübertragung, c) besondere Eigenschaft. */
+const fragen471 = (z: Z471, o: number[]) => {
+  const k = z.schluss === 'F' ? 0 : 1, j = vtIndex(z);
+  return [
+    W('a) Bauart', o, BAU[z.bau][0], [ST, D, E].filter((x) => x !== BAU[z.bau])),
+    { kind: 'choice' as const, k: 'b) Kraftübertragung', opts: ['formschlüssig', 'kraftschlüssig'], a: k, why: [0, 1].map((x) => (x === k ? undefined : z.grund)) },
+    { kind: 'choice' as const, k: 'c) Besondere Eigenschaft', opts: VT_OPTS, a: j, why: VT_WHY.map((w, x) => (x === j ? undefined : `${w} ${z.name}: ${code(z)}.`)) },
+  ];
+};
+
 /** Bericht über die Lamellenkupplung, in der richtigen Reihenfolge (4.7.12). */
 const BERICHT = [
   'Eine Lamellenkupplung hat zwei Hälften, auf jedem Wellenende eine.',
@@ -139,20 +141,13 @@ const LISTE: Task[] = [
 
   // ---------- nicht schaltbar ----------
   task({
-    id: 'ku4', karte: 'nicht', stufe: 2, familie: 'bild', title: 'Eigenschaften zuordnen', src: MW + '4.7.1',
-    gen: () => ({ i: pick([0, 1, 2, 3, 4]), o: ord(3) }),
-    draw: (p) => B.kupplungsbild(ZU[p.i].a),
-    text: (p) => `Das Bild zeigt eine ${NAME[ZU[p.i].a][0].replace(/^Kreuzgelenk$/, 'Kupplung mit Kreuzgelenk')}. Ordne ihr die Eigenschaften zu.`,
-    asks: (p) => {
-      const z = ZU[p.i];
-      return [
-        W('a) Bauart', p.o[0], BAU[z.bau][0], [ST, D, E].filter((x) => x !== BAU[z.bau])),
-        { kind: 'choice', k: 'b) Kraftübertragung', opts: ['formschlüssig', 'kraftschlüssig'], a: z.schluss === 'F' ? 0 : 1, why: [z.grund, z.grund] },
-        { kind: 'choice', k: 'c) Besonders', opts: ['dämpft Schwingungen', 'für höhere Temperaturen'], a: z.t ? 1 : 0, why: [z.grund, z.grund] },
-      ];
-    },
-    tipps: () => ['Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Teile werden aufeinander gepresst.', 'Suche Gummi im Bild (dunkel). Gummi dämpft, verträgt aber wenig Hitze.', 'Drehstarr: Ganz aus Metall, aber beweglich gebaut.'],
-    loesung: (p) => { const z = ZU[p.i]; return [`a) ${BAU[z.bau][0]}, b) ${z.schluss === 'F' ? 'formschlüssig' : 'kraftschlüssig'}, c) ${z.t ? 'für höhere Temperaturen' : 'schwingungsdämpfend'}.`, z.grund]; },
+    id: 'ku4', karte: 'nicht', stufe: 2, familie: 'bild', title: 'Eigenschaften zuordnen', src: MW + '4.7.1 (Lösung aus dem Unterricht)',
+    gen: () => ({ i: pick(MIT_BILD.map((_, j) => j)), o: ord(3) }),
+    draw: (p) => B.kupplungsbild(MIT_BILD[p.i].a),
+    text: (p) => `Das Bild zeigt eine ${MIT_BILD[p.i].name}. Ordne ihr die Eigenschaften zu.`,
+    asks: (p) => fragen471(MIT_BILD[p.i], p.o[0]),
+    tipps: () => ['Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Teile werden aufeinander gepresst.', 'Gibt etwas in Drehrichtung nach (Gummi, Feder, Balg)? Dann elastisch und V.', 'Ganz aus Metall? Dann T. Metallfeder- und Metallbalgkupplung haben V und T.'],
+    loesung: (p) => { const z = MIT_BILD[p.i]; return [`${z.name}: ${code(z)}.`, z.grund]; },
   }),
   task({
     id: 'ku5', karte: 'nicht', stufe: 1, familie: 'begruenden', title: 'Einsatz elastischer Kupplungen', src: MW + '4.7.10',
@@ -160,7 +155,7 @@ const LISTE: Task[] = [
     draw: () => B.kupplungsbild('wulst'),
     text: () => 'Wo baut man eine elastische Kupplung ein?',
     asks: (p) => [W('Einsatz', p.o[0], 'zwischen Motor und Kolbenpumpe, wegen der Stösse', [
-      ['zwischen Getriebe und Messgerät, wegen der Genauigkeit', 'Eine elastische Kupplung verdreht sich. Für genaue Winkel nimmt man eine drehstarre, z. B. mit Metallbalg.'],
+      ['zwischen Getriebe und Messgerät, wegen der Genauigkeit', 'Gummi verdreht sich spürbar. Für genaue Winkel nimmt man eine spielfreie Kupplung ganz aus Metall, z. B. eine Metallbalgkupplung.'],
       ['zwischen Ofen und Gebläse, wegen der grossen Hitze', 'Gummi wird bei Hitze hart und spröde.'],
       ['zwischen Motor und Schaltgetriebe, wegen der Gangwechsel', 'Zum Schalten braucht es eine schaltbare Kupplung.'],
     ])],
@@ -455,19 +450,12 @@ const LISTE: Task[] = [
   }),
 
   task({
-    id: 'ku27', karte: 'nicht', stufe: 2, familie: 'begruenden', title: 'Eigenschaften aus der Beschreibung', src: MW + '4.7.1',
-    gen: () => ({ i: pick([0, 1, 2]), o: ord(3) }),
+    id: 'ku27', karte: 'nicht', stufe: 2, familie: 'begruenden', title: 'Eigenschaften aus der Beschreibung', src: MW + '4.7.1 (Lösung aus dem Unterricht)',
+    gen: () => ({ i: pick(ZU2.map((_, j) => j)), o: ord(3) }),
     text: (p) => `<b>${ZU2[p.i].name}:</b> ${ZU2[p.i].text} Ordne ihr die Eigenschaften zu.`,
-    asks: (p) => {
-      const z = ZU2[p.i], k = z.schluss === 'F' ? 0 : 1, j = z.daempft ? 0 : 1;
-      return [
-        W('a) Bauart', p.o[0], BAU[z.bau][0], [ST, D, E].filter((x) => x !== BAU[z.bau])),
-        { kind: 'choice', k: 'b) Kraftübertragung', opts: ['formschlüssig', 'kraftschlüssig'], a: k, why: [0, 1].map((x) => (x === k ? undefined : z.grund)) },
-        { kind: 'choice', k: 'c) Dämpft sie Schwingungen?', opts: ['ja', 'nein'], a: j, why: [0, 1].map((x) => (x === j ? undefined : z.grund)) },
-      ];
-    },
-    tipps: () => ['Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Reibung überträgt.', 'Gibt ein Teil in Drehrichtung federnd nach? Dann ist sie elastisch.', 'Dürfen sich die Wellen gegeneinander bewegen? Wenn gar nicht, ist sie starr.'],
-    loesung: (p) => { const z = ZU2[p.i]; return [`a) ${BAU[z.bau][0]}, b) ${z.schluss === 'F' ? 'formschlüssig' : 'kraftschlüssig'}, c) ${z.daempft ? 'ja' : 'nein'}.`, z.grund]; },
+    asks: (p) => fragen471(ZU2[p.i], p.o[0]),
+    tipps: () => ['Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Reibung überträgt.', 'Gibt ein Teil in Drehrichtung federnd nach? Dann ist sie elastisch und dämpft (V).', 'Ganz aus Metall? Dann ist sie für höhere Temperaturen (T).'],
+    loesung: (p) => { const z = ZU2[p.i]; return [`${z.name}: ${code(z)}.`, z.grund]; },
   }),
   task({
     id: 'ku28', karte: 'schalt', stufe: 2, familie: 'kette', title: 'Bericht über die Lamellenkupplung ordnen', src: MW + '4.7.12',
@@ -527,6 +515,56 @@ const LISTE: Task[] = [
     tipps: () => ['Trenne: formschlüssig (greift ineinander) und kraftschlüssig (Reibung).', 'Kupplung ist kein Getriebe: i = 1.', 'Überlege je ein Beispiel.'],
     loesung: (p) => p.x.map((i, n) => `${'abc'[n]}) ${AUSSAGEN[i][1] ? 'Richtig' : 'Falsch'}. ${AUSSAGEN[i][2]}`),
   }),
+  // ---------- Aufgabe 4.7.1 als Ganzes und Fachwörter (Unterricht 16.12.2026) ----------
+  task({
+    id: 'ku31', karte: 'nicht', stufe: 2, familie: 'begruenden', title: 'Kürzel für vier Kupplungen', src: MW + '4.7.1 (Lösung aus dem Unterricht)',
+    gen: () => ({ x: mischen(ACHT.map((_, j) => j)).slice(0, 4), o: ord(4, 4, 4, 4) }),
+    text: () => 'Bauart: S = starr, D = drehstarr, E = elastisch. Kraftübertragung: F = formschlüssig, K = kraftschlüssig. Besonders: V = vibrationsdämpfend, T = für höhere Temperaturen. Welche Kürzel passen?',
+    asks: (p) => p.x.map((i, n) => {
+      const z = ACHT[i], r = code(z);
+      const falsch = KUERZEL.filter((c) => c !== r).sort((a, b) => nah(b, r) - nah(a, r)).slice(0, 3);
+      return W(`${'abcd'[n]}) ${z.name}`, p.o[n], r, falsch.map((c) => [c, z.grund] as [string, string]));
+    }),
+    tipps: () => ['Gummi oder Federn, die in Drehrichtung nachgeben: E. Beweglich, aber in Drehrichtung fest: D. Fest verbunden: S.', 'Klemmt etwas (Kegelhülse)? Dann K. Sonst greifen Teile ineinander: F.', 'Gummi: nur V. Nur Metall und federnd: V und T. Nur Metall, nicht federnd: T.'],
+    loesung: (p) => p.x.map((i, n) => `${'abcd'[n]}) ${ACHT[i].name}: ${code(ACHT[i])}.`),
+  }),
+  task({
+    id: 'ku32', karte: 'nicht', stufe: 1, familie: 'bild', title: 'Fachwörter: Teil und Kupplung', src: MW + '4.7.1, Beschriftungen der Bilder',
+    gen: () => { const k = pick(TEILE.map((_, j) => j)); return { k, t: pick(TEILE[k].teile.map((_, j) => j)), o: ord(4, 3) }; },
+    text: (p) => `Im Unterricht kam das Teil <b>«${TEILE[p.k].teile[p.t][0]}»</b> vor.`,
+    asks: (p) => {
+      const g = TEILE[p.k], [teil, fkt] = g.teile[p.t];
+      const andereK = mischen(TEILE.filter((_, j) => j !== p.k)).slice(0, 3);
+      const andereT = mischen(TEILE.flatMap((x) => x.teile).filter((x) => x[0] !== teil)).slice(0, 2);
+      return [
+        W('a) Zu welcher Kupplung gehört es?', p.o[0], g.k, andereK.map((x) => [x.k, `Dort heissen die Teile: ${x.teile.map((y) => y[0]).join(', ')}.`] as [string, string])),
+        W('b) Was macht es?', p.o[1], fkt, andereT.map((x) => [x[1], `Das macht das Teil «${x[0]}».`] as [string, string])),
+      ];
+    },
+    tipps: () => ['Kugel-Wörter (Kugelstern, Kugelschale, Kugelkäfig) gehören zum Topfgelenk.', 'Zapfenkreuz, Gelenkgabel und Schiebestück gehören zur Gelenkwelle.', 'Klemmen heisst Reibung: Kegelhülse, Spannringe.'],
+    loesung: (p) => { const g = TEILE[p.k]; return [`a) ${g.k}. b) ${g.teile[p.t][0]}: ${g.teile[p.t][1]}.`, `Alle Teile dieser Kupplung: ${g.teile.map((y) => y[0]).join(', ')}.`]; },
+  }),
+  task({
+    id: 'ku33', karte: 'nicht', stufe: 2, familie: 'fehler', title: 'Fehler in der Zuordnung finden', src: MW + '4.7.1 (Lösung aus dem Unterricht)',
+    gen: () => ({ i: pick(FEHLER.map((_, j) => j)), o: ord(4) }),
+    text: (p) => `Lea löst Aufgabe 4.7.1 und schreibt: <b>${FEHLER[p.i].name} = ${FEHLER[p.i].lea}</b>. Was ist falsch?`,
+    asks: (p) => { const f0 = FEHLER[p.i]; return [W('Fehler', p.o[0], f0.r, f0.f)]; },
+    tipps: () => ['Prüfe Bauart, Kraftübertragung und Eigenschaft einzeln.', 'Gummi erträgt keine Hitze. Federn und Balg aus Metall schon.', 'Kegelhülse klemmt: kraftschlüssig.'],
+    loesung: (p) => { const f0 = FEHLER[p.i], z = ACHT.find((x) => x.name === f0.name)!; return [`Richtig ist: ${code(z)}. ${f0.r}.`, z.grund]; },
+  }),
+];
+
+/** Alle Kürzel-Kombinationen, die vorkommen oder nahe liegen. */
+const KUERZEL = ['S, F, T', 'S, K, T', 'E, F, V', 'D, F, T', 'E, F, V, T', 'D, K, T', 'E, K, V', 'D, F, V', 'E, F, T', 'S, F, V'];
+/** Wie viele Buchstaben gleich sind (für nahe Fehlwerte). */
+const nah = (a: string, b: string) => { const x = a.split(', '), y = b.split(', '); return x.filter((c) => y.includes(c)).length - Math.abs(x.length - y.length); };
+const FEHLER: { name: string; lea: string; r: string; f: [string, string][] }[] = [
+  { name: 'Metallfederkupplung', lea: 'E, F, V', r: 'Es fehlt T: Sie ist ganz aus Metall', f: [['E ist falsch, sie ist drehstarr', 'Die Federn geben in Drehrichtung nach: elastisch.'], ['F ist falsch, sie ist kraftschlüssig', 'Die Federn liegen zwischen Anschlägen: formschlüssig.'], ['V ist falsch, sie dämpft nicht', 'Federn dämpfen Vibrationen.']] },
+  { name: 'Gummihülsenkupplung', lea: 'E, F, V, T', r: 'T ist falsch: Gummi erträgt keine Hitze', f: [['V ist falsch, Gummi dämpft nicht', 'Gerade Gummi dämpft.'], ['F ist falsch, sie ist kraftschlüssig', 'Die Bolzen greifen in Löcher: formschlüssig.'], ['E ist falsch, sie ist starr', 'Die Gummihülsen geben nach: elastisch.']] },
+  { name: 'Schalenkupplung mit Kegelhülse', lea: 'S, F, T', r: 'F ist falsch: Die Kegelhülse klemmt, also K', f: [['S ist falsch, sie ist drehstarr', 'Die Wellen sind fest verbunden: starr.'], ['T ist falsch, sie ist nicht hitzefest', 'Sie ist ganz aus Stahl.'], ['Es fehlt V', 'Nichts federt, sie dämpft nicht.']] },
+  { name: 'Bogenzahnkupplung', lea: 'S, F, T', r: 'S ist falsch: Sie ist drehstarr (D)', f: [['F ist falsch, sie ist kraftschlüssig', 'Die Zähne greifen ineinander: formschlüssig.'], ['T ist falsch, es fehlt V', 'Zähne aus Stahl dämpfen nicht.'], ['Es fehlt K', 'Nur F oder K, nie beides.']] },
+  { name: 'Metallbalgkupplung', lea: 'E, F, V', r: 'Es fehlt T: Der Balg ist aus Metall', f: [['V ist falsch, sie dämpft nicht', 'Laut Unterricht: V.'], ['E ist falsch, sie ist starr', 'Laut Unterricht: elastisch.'], ['F ist falsch, sie ist kraftschlüssig', 'Laut Unterricht: F.']] },
+  { name: 'Kreuzgelenk an Gelenkwelle', lea: 'E, F, T', r: 'E ist falsch: Sie ist drehstarr (D)', f: [['F ist falsch, sie ist kraftschlüssig', 'Gabeln und Zapfenkreuz greifen ineinander: formschlüssig.'], ['T ist falsch, es fehlt V', 'Ohne Gummi oder Feder dämpft nichts.'], ['Es fehlt das K', 'Nur F oder K, nie beides.']] },
 ];
 
 const AUSSAGEN: [string, boolean, string][] = [

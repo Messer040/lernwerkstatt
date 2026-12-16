@@ -1,6 +1,7 @@
 // Formeln ohne Zahlen, Einträge für «Nachschlagen», deren Bilder und Karteikarten zum Kapitel Kupplungen. Eigene Worte.
 import type { Begriff, ErklTexte, Wissen } from '../../../core/types';
 import * as B from './bilder';
+import { ACHT, TEILE, code } from './l471';
 
 /** Schlüssel = Aufgaben-ID, Wert = Formeln ohne Zahlen. */
 export const FORMELN: Record<string, string[]> = {
@@ -19,7 +20,7 @@ const w = (id: string, art: Wissen['art'], titel: string, text: string, extra: P
 export const WISSEN: Wissen[] = [
   w('einteilung', 'bild', 'Einteilung der Kupplungen', 'Nicht schaltbare Kupplungen sind immer verbunden: starr, drehstarr oder elastisch. Schaltbare Kupplungen trennen: von aussen betätigt, durch das Drehmoment, durch die Drehzahl oder durch die Drehrichtung.', { bild: 'ku-baum' }),
   w('aufgabe', 'begriff', 'Aufgabe einer Kupplung', 'Sie überträgt das Drehmoment von einer Welle auf die andere. Dazu kann sie Lagefehler ausgleichen, Stösse dämpfen, schalten und bei Überlast trennen. Ohne Schlupf bleiben Drehzahl und Moment gleich. Ändern ist die Aufgabe des Getriebes.'),
-  w('drehstarr', 'begriff', 'Drehstarr', 'In Drehrichtung fest, sonst beweglich: längs (axial), quer (radial) oder im Winkel. Beispiele: Bogenzahnkupplung, Kreuzscheibenkupplung (Oldham), Kreuzgelenk, Metallbalgkupplung.', { bild: 'ku-bogenzahn' }),
+  w('drehstarr', 'begriff', 'Drehstarr', 'In Drehrichtung fest, sonst beweglich: längs (axial), quer (radial) oder im Winkel. Beispiele: Bogenzahnkupplung, Topfgelenkkupplung, Kreuzscheibenkupplung (Oldham), Kreuzgelenk. Die Metallbalgkupplung zählt im Unterricht zu den elastischen (Aufgabe 4.7.1).', { bild: 'ku-bogenzahn' }),
   w('elastisch', 'merksatz', 'Elastische Kupplung', 'Gummi oder Federn dämpfen Stösse und gleichen kleine Lagefehler aus. Trotzdem genau ausrichten: Sonst wird der Gummi dauernd gewalkt, wird warm und verschleisst.', { bild: 'ku-wulst' }),
   w('form-kraft', 'merksatz', 'Formschluss oder Kraftschluss', '<b>Formschluss</b> (Klauen, Zähne, Bolzen): kein Schlupf, schalten nur im Stillstand oder bei gleicher Drehzahl. <b>Kraftschluss</b> (Reibflächen): im Betrieb schaltbar, rutscht bei Überlast.', { bild: 'ku-klauen' }),
   w('einscheiben', 'bild', 'Einscheibenkupplung: Teile', B.EINSCHEIBEN_TEILE.map((t, i) => `${i + 1} ${t}`).join(', ') + '. Ohne Pedal presst die Membranfeder die Scheibe zwischen Schwungrad und Druckplatte. Mit Pedal kippt sie und gibt die Scheibe frei.', { bild: 'ku-einscheiben' }),
@@ -29,6 +30,10 @@ export const WISSEN: Wissen[] = [
   w('flieh', 'begriff', 'Fliehkraftkupplung', 'Fliehgewichte mit Reibbelägen sitzen auf der Motorwelle. Im Leerlauf halten Zugfedern sie innen. Steigt die Drehzahl, presst die Fliehkraft sie an die Glocke. Einsatz: Mofa, Motorsäge.', { bild: 'ku-flieh', formel: 'F_z = m · r · ω²' }),
   w('freilauf', 'begriff', 'Freilaufkupplung (Überholkupplung)', 'Sie überträgt nur in einer Richtung. Dreht das getriebene Teil schneller als das treibende, trennt sie. Beispiel: Velo-Hinterrad beim Rollen.', { bild: 'ku-freilauf' }),
   w('stroemung', 'begriff', 'Strömungskupplung', 'Das Pumpenrad (treibend) schleudert Öl nach aussen. Das Öl treibt das Turbinenrad an. Die Räder berühren sich nicht: weiches Anfahren, kein Verschleiss, aber immer etwas Schlupf. Mit Leitrad wird sie zum Drehmomentwandler. Im Bild: 1 Pumpenrad, 2 Turbinenrad, 3 Gehäuse mit Öl, 4 Leitrad.', { bild: 'ku-stroemung', formel: 's = (n_1 − n_2) : n_1' }),
+  { ...w('471', 'lehrer', 'Aufgabe 4.7.1: Lösungen aus dem Unterricht', '<b>S</b> starr, <b>D</b> drehstarr, <b>E</b> elastisch · <b>F</b> formschlüssig, <b>K</b> kraftschlüssig · <b>V</b> vibrationsdämpfend, <b>T</b> für höhere Temperaturen.<br>' + ACHT.map((z) => `${z.name}: <b>${code(z)}</b>`).join('<br>') + '<br>Merke: Gummi nur V. Metallfeder und Metallbalg: V und T. Nur die Kegelhülse klemmt: K.'), quelle: 'Machine World Aufgabe 4.7.1, Lösungen von Elias aus dem Unterricht, 16.12.2026', datum: '2026-12-16' },
+  { ...w('fachwoerter', 'begriff', 'Fachwörter der nicht schaltbaren Kupplungen', TEILE.map((g) => `<b>${g.k}:</b> ${g.teile.map((t) => `${t[0]} (${t[1]})`).join(', ')}`).join('<br>')), quelle: 'Machine World Aufgabe 4.7.1, Beschriftungen der Bilder, 16.12.2026', datum: '2026-12-16' },
+  { ...w('topfgelenk', 'bild', 'Topfgelenkkupplung', 'Kugeln im Kugelkäfig laufen zwischen Kugelstern (innen, auf der Welle) und Kugelschale (aussen). Drehstarr, formschlüssig, im Winkel beweglich. Kürzel D, F, T.', { bild: 'ku-topfgelenk' }), datum: '2026-12-16' },
+  { ...w('metallfeder', 'bild', 'Metallfederkupplung', 'Schraubenfedern liegen am Umfang zwischen den Anschlägen von Nabe und Aussenring. Sie federn in Drehrichtung. Kürzel E, F, V, T.', { bild: 'ku-metallfeder' }), datum: '2026-12-16' },
 ];
 
 /** Bildname (Feld `bild` im Wissen) → Funktion. */
@@ -36,6 +41,8 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'ku-baum': () => B.baum(),
   'ku-bogenzahn': () => B.kupplungsbild('bogenzahn'),
   'ku-wulst': () => B.kupplungsbild('wulst'),
+  'ku-topfgelenk': () => B.kupplungsbild('topfgelenk'),
+  'ku-metallfeder': () => B.kupplungsbild('metallfeder'),
   'ku-klauen': () => B.klauen(true),
   'ku-einscheiben': () => B.einscheiben({ nummern: true }),
   'ku-lamellen': () => B.lamellen({ text: true }),
@@ -69,4 +76,12 @@ export const BEGRIFFE: Begriff[] = [
   q('Welche Kupplung erlaubt am Velo das Rollen mit stillstehenden Pedalen?', 'Freilauf', 'Sie trennt, wenn das getriebene Teil das treibende überholt.', { bild: () => B.freilauf(false, true) }),
   q('Wie heisst das treibende Schaufelrad einer Strömungskupplung?', 'Pumpenrad', 'Es schleudert das Öl nach aussen. Das getriebene Rad heisst Turbinenrad.', { bsp: 'Im Bild 1 Pumpenrad, 2 Turbinenrad, 3 Gehäuse mit Öl.', bild: () => B.stroemung({ nummern: true }) }),
   q('Wie heisst der Drehzahlunterschied zwischen treibender und getriebener Seite, bezogen auf die treibende?', 'Schlupf', 's = (n_1 − n_2) : n_1, oft in Prozent.', { merk: 'Was als Schlupf verloren geht, wird Wärme.' }),
+  q('Welches Teil richtet die zwei Scheiben einer Scheibenkupplung genau aufeinander aus?', 'Zentrierring', 'Er sitzt zwischen den Scheiben. Die Schrauben pressen sie zusammen.', { bsp: 'Scheibenkupplung = S, F, T.' }),
+  q('Welche ballig geformten Zähne erlauben bei der Bogenzahnkupplung eine kleine Schräglage?', 'Bogenzähne', 'Sie sitzen an der Kupplungsnabe und greifen ins Gehäuse.', { bsp: 'Bogenzahnkupplung = D, F, T.', bild: () => B.kupplungsbild('bogenzahn') }),
+  q('Wie heissen beim Topfgelenk der innere Teil auf der Welle und der äussere Topf?', 'Kugelstern und Kugelschale', 'Dazwischen laufen die Kugeln auf geraden Kugellaufflächen. Der Kugelkäfig hält sie in einer Ebene.', { bsp: 'Topfgelenkkupplung = D, F, T.', bild: () => B.kupplungsbild('topfgelenk') }),
+  q('Welches Teil hält beim Topfgelenk die Kugeln in einer Ebene?', 'Kugelkäfig', 'Ein Ring mit Fenstern, in jedem Fenster sitzt eine Kugel.'),
+  q('Welche geschlitzte Hülse klemmt bei einer Schalenkupplung beide Wellenenden?', 'Kegelhülse', 'Schrauben ziehen die Ringe über die Klemmflächen auf die Hülse. Reibung überträgt das Moment.', { bsp: 'Schalenkupplung mit Kegelhülse = S, K, T.', falle: 'Die einzige der acht Kupplungen aus 4.7.1 mit K.' }),
+  q('Welches Teil verbindet beim Kreuzgelenk die zwei Gelenkgabeln?', 'Zapfenkreuz', 'Ein Kreuz mit vier Zapfen. Zwei Zapfen sitzen in jeder Gabel.', { bsp: 'Kreuzgelenk an Gelenkwelle = D, F, T.', bild: () => B.kupplungsbild('kreuzgelenk') }),
+  q('Welches Teil macht eine Gelenkwelle länger oder kürzer?', 'Schiebestück', 'Es gleicht Längenänderungen aus, wenn sich der Abtrieb bewegt.'),
+  q('Welche zwei nicht schaltbaren Kupplungen aus 4.7.1 sind vibrationsdämpfend und für höhere Temperaturen geeignet?', 'Metallfeder- und Metallbalgkupplung', 'Sie federn (V) und sind ganz aus Metall (T). Beide: E, F, V, T.', { falle: 'Die Gummihülsenkupplung dämpft auch, verträgt aber keine Hitze: E, F, V.' }),
 ];

@@ -375,6 +375,9 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 
 ## Klein
 
+- [ ] **Kupplungen 4.7.1: Metallbalg und «Schlitze» klären** (S, 16.12.): Unterricht sagt Metallbalgkupplung = E, F, V, T mit Notiz «hat Schlitze». Viele Quellen nennen sie drehstarr und die Spannringe klemmen (eher K). App folgt dem Unterricht. Elias fragen: Was meint der Lehrer mit «hat Schlitze» bei Balg und Kegelhülse?
+- [ ] **Bild Schalenkupplung mit Kegelhülse** (S, 16.12.): eigenes Schnittbild fehlt, darum fehlt sie in ku4/kk4 (Bildaufgaben). Auch Fachwörter-Bild mit Positionsnummern für alle 8 Kupplungen wäre gut (M).
+
 - [x] **P19 Form- und Lageprüfung: Elias fragen** (S, 11.12.): (1) ~~FK S. 64 Tabelle «Korrekturwerte k» unlesbar~~ (Prüfer 11.12.: im Text lesbar, Spalten n = 2/3/5: 60° –/3/–, 90° 1/2/2, 108° 1,4/1,4/2,2, 120° 1,6/1/2, 180° 2/–/–; p3 nutzt 90° und 180° richtig; weitere Fälle in p3 wären möglich, keine Frage an Elias nötig). (2) FK S. 67 Tabelle «Zusammengesetzte Toleranzen / ersatzweise prüfbare Komponenten» ist im Text nicht lesbar. p11 stützt sich nur auf den Fliesstext. **Fragen-Runde 12.12. (ohne Elias geklärt): FK S. 67 als Seitenbild selbst ansehen → Aufgabe A4.**
 - [ ] **FK S. 62 und 68–69 noch nicht im Tool** (M, 11.12., beim Abgleich P19 aufgefallen): Universalwinkelmesser mit Nonius ablesen (5′, stumpfer Winkel = 180° − Anzeige), Arbeitsregeln Winkelprüfung, Gewindeprüfung (Flankendurchmesser, Kegel-Kimme, Dreidraht, Gewindelehren, Ausschusslehre rot, «anschnäbeln»). Passt in `zeichnung/messen` oder `zeichnung/gewinde` (Sinuslineal ist schon in `mathe/winkelfunktionen`).
 - [x] **Mathe «Formeln umstellen, Grössen, Einheiten»: Fragen an Elias** **Antworten 12.12.: Nr. 1 (SI-Basiseinheit) unklar, App fragt weiter nur die 7 echten Basiseinheiten; Nr. 2: 13,7 mm; Nr. 3 (Sicherungsblech): weiss er nicht, Annahme bleibt.** (S, 05.12., Paket P1). Elias fragen:

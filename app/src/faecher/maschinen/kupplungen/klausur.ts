@@ -8,6 +8,7 @@ import { ord, RF, W } from '../hilfe';
 import * as B from './bilder';
 import type { Art, Schalt } from './bilder';
 import { NAME } from './aufgaben';
+import { ACHT, VT_OPTS, VT_WHY, code, vtIndex } from './l471';
 
 const SRC = 'Probeklausur Kupplungen (Stil Klausur, nach Machine World 4.7)';
 type A3 = [string, boolean, string][];
@@ -35,7 +36,7 @@ const NICHT: A3 = [
   ['Elastische Kupplungen dämpfen Stösse und gleichen geringe Wellenverlagerungen aus.', true, 'Gummi, Kunststoff oder Federn geben in Drehrichtung etwas nach.'],
   ['Elastische Kupplungen gleichen grosse Lagefehler ohne Folgen aus.', false, 'Nur geringe Verlagerungen. Sonst wird das elastische Teil dauernd gewalkt, wird warm und verschleisst früh. Lager und Wellen werden zusätzlich belastet.'],
   ['Elastische Kupplungen setzt man z. B. zwischen Elektromotor und Pumpe ein.', true, 'Sie halten Stösse und Schwingungen vom Motor fern.'],
-  ['Elastische Kupplungen eignen sich besonders für hohe Temperaturen.', false, 'Gummi wird bei Hitze hart und spröde. Für hohe Temperaturen nimmt man Kupplungen ganz aus Metall.'],
+  ['Elastische Kupplungen eignen sich besonders für hohe Temperaturen.', false, 'Gummi wird bei Hitze hart und spröde. Für hohe Temperaturen nimmt man Kupplungen ganz aus Metall, z. B. die Metallfeder- oder Metallbalgkupplung.'],
 ];
 
 /** Spezielle Kupplungen (MW S. 168–169). */
@@ -52,20 +53,13 @@ const SPEZ: A3 = [
   ['Strömungskupplungen nimmt man vor allem für kleine Massen und kleine Antriebsleistungen.', false, 'Umgekehrt: bei grossen zu bewegenden Massen und hohen Antriebsleistungen.'],
 ];
 
-/** Aufgabe 4.7.1: Bauart, Kraftübertragung, besondere Eigenschaft (wie ku4). */
-const ZU: { a: Art; bau: 0 | 1 | 2; form: boolean; warm: boolean; grund: string }[] = [
-  { a: 'flansch', bau: 0, form: true, warm: true, grund: 'Die Scheiben sind fest verschraubt: starr. Passfedern greifen in die Nuten: formschlüssig. Ganz aus Stahl, also für höhere Temperaturen.' },
-  { a: 'huelse', bau: 2, form: true, warm: false, grund: 'Die Bolzen greifen in Löcher: formschlüssig. Die Gummihülsen geben nach und dämpfen Vibrationen, ertragen aber wenig Hitze.' },
-  { a: 'bogenzahn', bau: 1, form: true, warm: true, grund: 'Zähne übertragen formschlüssig. In Drehrichtung fest, die balligen Zähne lassen etwas Schräglage zu. Alles aus Stahl.' },
-  { a: 'balg', bau: 1, form: false, warm: true, grund: 'Die Naben klemmen auf der Welle: kraftschlüssig. Der Balg ist in Drehrichtung steif, gleicht aber Verlagerungen aus. Alles aus Metall.' },
-  { a: 'kreuzgelenk', bau: 1, form: true, warm: true, grund: 'Gabeln und Zapfenkreuz greifen ineinander: formschlüssig. Drehstarr, aber winkelbeweglich. Alles aus Stahl.' },
-];
+/** Aufgabe 4.7.1: alle Kupplungen mit eigenem Bild (Lösungen aus dem Unterricht, l471.ts). */
+const ZU = ACHT.filter((z) => z.a !== 'schalen');
 const BAU: X[] = [
   ['S = starr', 'Starr: Beide Hälften sind fest verbunden, die Wellen müssen fluchten.'],
   ['D = drehstarr', 'Drehstarr: in Drehrichtung fest, aber längs-, quer- oder winkelbeweglich.'],
   ['E = elastisch', 'Elastisch: Gummi oder Federn geben in Drehrichtung nach und dämpfen.'],
 ];
-const ZNAME = (a: Art) => (a === 'kreuzgelenk' ? 'Kreuzgelenk an der Gelenkwelle' : NAME[a][0]);
 
 /** Schaltmechanismen der Lamellenkupplung (Aufgabe 4.7.9). */
 type SA = Exclude<Schalt, 'keine'>;
@@ -166,23 +160,23 @@ export const KLAUSUR: Task[] = [
   task({
     id: 'kk4', karte: 'klausur', stufe: 2, familie: 'bild', src: SRC,
     title: 'Klausur 4: Eigenschaften zuordnen (3 P)',
-    gen: () => ({ i: pick([0, 1, 2, 3, 4]), o: ord(3, 2, 2) }),
+    gen: () => ({ i: pick(ZU.map((_, j) => j)), o: ord(3, 2, 3) }),
     draw: (p) => B.kupplungsbild(ZU[p.i].a),
-    text: (p) => `Ordnen Sie der abgebildeten ${ZNAME(ZU[p.i].a)} zu: a) Bauart (S, D, E), b) Kraftübertragung (F, K), c) besondere Eigenschaft (V, T).`,
+    text: (p) => `Ordnen Sie der abgebildeten ${ZU[p.i].name} zu: a) Bauart (S, D, E), b) Kraftübertragung (F, K), c) besondere Eigenschaften (V, T).`,
     asks: (p) => {
-      const z = ZU[p.i];
-      const F: X = ['F = formschlüssig', 'Formschlüssig: Teile greifen ineinander (Passfeder, Zähne, Bolzen).'];
+      const z = ZU[p.i], bau = 'SDE'.indexOf(z.bau);
+      const F: X = ['F = formschlüssig', 'Formschlüssig: Teile greifen ineinander (Passfeder, Zähne, Bolzen, Kugeln).'];
       const K: X = ['K = kraftschlüssig', 'Kraftschlüssig: Teile werden aufeinander gepresst oder geklemmt.'];
-      const V: X = ['V = vibrationsdämpfend', 'Dämpfen kann nur ein nachgiebiges Teil wie Gummi.'];
-      const T: X = ['T = für höhere Temperaturen', 'Für Hitze braucht es eine Kupplung ganz aus Metall, ohne Gummi.'];
+      const VTX: X[] = VT_OPTS.map((o, j) => [o.replace('nur V (vibrationsdämpfend)', 'nur V = vibrationsdämpfend').replace('nur T (für höhere Temperaturen)', 'nur T = für höhere Temperaturen'), VT_WHY[j]]);
+      const j = vtIndex(z);
       return [
-        W('a) Bauart', p.o[0], BAU[z.bau][0], BAU.filter((_, j) => j !== z.bau)),
-        W('b) Kraftübertragung', p.o[1], (z.form ? F : K)[0], [z.form ? K : F]),
-        W('c) Besondere Eigenschaft', p.o[2], (z.warm ? T : V)[0], [z.warm ? V : T]),
+        W('a) Bauart', p.o[0], BAU[bau][0], BAU.filter((_, k) => k !== bau)),
+        W('b) Kraftübertragung', p.o[1], (z.schluss === 'F' ? F : K)[0], [z.schluss === 'F' ? K : F]),
+        W('c) Besondere Eigenschaften', p.o[2], VTX[j][0], VTX.filter((_, k) => k !== j)),
       ];
     },
-    tipps: () => ['Suche Gummi im Bild (dunkelgrau). Gummi dämpft, verträgt aber wenig Hitze.', 'Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Teile klemmen.', 'Beispiel im Buch: Scheibenkupplung = S, F, T.'],
-    loesung: (p) => { const z = ZU[p.i]; return [`${ZNAME(z.a)}: ${'SDE'[z.bau]}, ${z.form ? 'F' : 'K'}, ${z.warm ? 'T' : 'V'}.`, z.grund]; },
+    tipps: () => ['Gummi dämpft (V), verträgt aber wenig Hitze. Federn und Balg aus Metall: V und T.', 'Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Teile klemmen.', 'Beispiel im Buch: Scheibenkupplung = S, F, T.'],
+    loesung: (p) => { const z = ZU[p.i]; return [`${z.name}: ${code(z)}.`, z.grund]; },
   }),
 
   // 5) Formschlüssig und kraftschlüssig schalten (2 P), MW S. 166, Wissenswert

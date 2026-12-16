@@ -10,6 +10,7 @@ const A_HELL = '#bcd7f2', B_HELL = '#cfe6c9', G_HELL = '#f7e0a3';
 
 export type Art =
   | 'flansch' | 'schalen' | 'huelse' | 'wulst' | 'bogenzahn' | 'kreuzgelenk' | 'oldham' | 'balg' | 'kette' | 'stahlband'
+  | 'topfgelenk' | 'metallfeder'
   | 'klauen' | 'kegel' | 'einscheiben' | 'doppel' | 'lamellen' | 'rutsch' | 'brechbolzen' | 'flieh' | 'freilauf' | 'stroemung';
 
 const muster = (s: S, n: string) => `url(#${s.getAttribute('data-mid')}${n})`;
@@ -158,6 +159,39 @@ function balg(): S {
   }
   ring(s, 214, 232, 62, 88, TEIL); ring(s, 408, 426, 62, 88, TEIL);
   achse(s);
+  return s;
+}
+function topfgelenk(): S {
+  const s = bild('Topfgelenk im Schnitt');
+  welle(s, 90, 352); welle(s, 440, 550);
+  // Kugelschale (getrieben) mit Zapfen nach rechts
+  dreh(s, [[240, 64], [240, 86], [420, 86], [420, 40], [460, 40], [460, 22], [400, 22], [400, 64]], muster(s, 'B'));
+  // Kugelstern (treibend) auf der Welle
+  ring(s, 280, 352, 22, 48, muster(s, 'A'));
+  // Käfig und Kugeln
+  ring(s, 292, 340, 52, 60, G_HELL);
+  for (const q of [-1, 1]) kreis(s, 316, CY + q * 56, 11, TEIL);
+  achse(s);
+  return s;
+}
+function metallfeder(): S {
+  const s = bild('Metallfederkupplung, Ansicht in Achsrichtung');
+  const cx = 320, cy = CY, P = (w: number, r: number): P => [cx + r * Math.cos((w * Math.PI) / 180), cy + r * Math.sin((w * Math.PI) / 180)];
+  // Aussenring (getrieben) mit Anschlägen nach innen
+  s.append(el('circle', { cx, cy, r: 124, fill: muster(s, 'B'), stroke: C.INK, 'stroke-width': 1.5 }));
+  s.append(el('circle', { cx, cy, r: 104, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
+  // Nabe (treibend) mit Anschlägen nach aussen
+  s.append(el('circle', { cx, cy, r: 46, fill: muster(s, 'A'), stroke: C.INK, 'stroke-width': 1.5 }));
+  const nase = (w: number, r1: number, r2: number, fill: string) => poly(s, [P(w - 9, r1), P(w - 7, r2), P(w + 7, r2), P(w + 9, r1)], fill);
+  for (let i = 0; i < 3; i++) { nase(i * 120, 44, 92, muster(s, 'A')); nase(i * 120 + 60, 106, 58, muster(s, 'B')); }
+  s.append(el('circle', { cx, cy, r: 22, fill: '#e6ebf1', stroke: C.INK, 'stroke-width': 1.5 }));
+  // Schraubenfedern zwischen den Anschlägen, als Zickzack auf dem Kreis r = 76
+  for (let i = 0; i < 6; i++) {
+    const w1 = i * 60 + 10, w2 = i * 60 + 50, n = 10, pt: string[] = [];
+    for (let k = 0; k <= n; k++) { const [x, y] = P(w1 + ((w2 - w1) * k) / n, 76 + (k % 2 ? 9 : -9) * (k > 0 && k < n ? 1 : 0)); pt.push(`${x.toFixed(1)},${y.toFixed(1)}`); }
+    s.append(el('polyline', { points: pt.join(' '), fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  }
+  drehsinn(s, cx, cy, 140, true, -45, 50);
   return s;
 }
 function ketteBand(band: boolean): S {
@@ -394,6 +428,8 @@ export function kupplungsbild(a: Art): S {
     case 'kreuzgelenk': return kreuzgelenk();
     case 'oldham': return oldham();
     case 'balg': return balg();
+    case 'topfgelenk': return topfgelenk();
+    case 'metallfeder': return metallfeder();
     case 'kette': return ketteBand(false);
     case 'stahlband': return ketteBand(true);
     case 'klauen': return klauen(true);
