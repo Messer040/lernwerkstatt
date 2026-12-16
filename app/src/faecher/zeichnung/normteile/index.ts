@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_BOLZEN } from './bolzen';
 
 export const normteile: Kapitel = {
   id: 'normteile',
@@ -16,12 +17,14 @@ export const normteile: Kapitel = {
     { name: 'RWDR', f: 'RWDR DIN 3760-A d1×d2×b-NBR', g: 'Bohrung H8, Tiefe b + 0,3 min · Welle h11, Ra 0,2…0,8 drallfrei' },
     { name: 'O-Ring', f: 'O-Ring ISO 3601-1-121B-26,64×2,62-N', g: 'Grösse, Toleranzklasse, d1 innen × d2 Schnur, Sortenmerkmal' },
     { name: 'O-Ring-Verpressung', f: 'Verpressung = (d2 − h) : d2 · 100 %', g: 'h = Nuttiefe aus der Tabelle' },
+    { name: 'Bolzenlänge', f: 'l ≥ W + h + d<sub>l</sub> : 2 + l<sub>e</sub>', g: 'W = Breite der Teile, h = Scheibe, d<sub>l</sub> = Splintloch, l<sub>e</sub> = Lochmitte bis Bolzenende (TB S. 250); auf Nennlänge aufrunden' },
   ],
   karten: [
     { id: 'schrauben', title: 'Schraubenarten', ziel: 'Du erkennst acht Schraubenarten und weisst, wofür man sie nimmt.' },
     { id: 'muttern', title: 'Muttern und Sicherungen', ziel: 'Du wählst Mutter, Scheibe und Schraubensicherung passend zur Aufgabe und Temperatur.' },
     { id: 'elemente', title: 'Maschinenelemente nach Funktion', ziel: 'Du wählst Kupplung, Gelenk, Dichtung, Führung oder Spannelement nach der Funktion.' },
     { id: 'formelemente', title: 'Formelemente', ziel: 'Du kennst Zentrierbohrung, Freistich, Kernloch, Durchgangsbohrung, Anfräsung und T-Nut und ihre Normen.' },
+    { id: 'bolzen', title: 'Bolzenverbindung zeichnen', ziel: 'Du zeichnest Bolzen, Scheibe und Splint im Schnitt richtig und bestimmst die Bolzenlänge.' },
     { id: 'ringe', title: 'Sicherungsringe nach Tabelle', ziel: 'Du liest s, d2, m und n aus DIN 471/472, bezeichnest den Ring und bemasst die Nut.' },
     { id: 'dichtungen', title: 'Wellendichtringe und O-Ringe nach Tabelle', ziel: 'Du wählst einen RWDR nach DIN 3760 und einen O-Ring nach ISO 3601 und legst die Nut aus.' },
   ],
@@ -34,5 +37,5 @@ export const normteile: Kapitel = {
     { wort: 'Schnurstärke', erkl: 'Dicke d2 eines O-Rings im Querschnitt.', frage: 'Wie heisst der Querschnittsdurchmesser d2 eines O-Rings?' },
   ],
   erkl: ERKL['normteile'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_BOLZEN],
 };

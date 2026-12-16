@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_MW } from './aufgaben-mw';
 
 export const bemassung: Kapitel = {
   id: 'bemassung',
@@ -30,5 +31,5 @@ export const bemassung: Kapitel = {
     { id: 'pruefen', title: 'Fehler finden', ziel: 'Du findest falsch eingetragene Masse, geschlossene Massketten und falsche Zuschnitte.', hilfreich: ['grundregeln', 'rechnen'] },
   ],
   erkl: ERKL['bemassung'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW],
 };
