@@ -14,7 +14,7 @@ export const beschleunigungGewichtskraft: Kapitel = {
     { name: 'Beschleunigung', f: eq(w('a') + ' = Δv : Δt'), g: 'Δv in m/s, Δt in s. Im v-t-Diagramm ist a die Steigung der Linie' },
     { name: 'Gewichtskraft', f: eq(f('F_G') + ' = m · g'), g: 'g = 9,81 m/s² auf der Erde, 1,62 m/s² auf dem Mond. m in kg' },
     { name: 'Seilkraft beim Anheben', f: eq(f('F_S') + ' = m · (g + a)'), g: 'a nach oben: das Seil trägt mehr. a nach unten: F_S = m · (g − a)' },
-    { name: 'Haltekraft der Ladung', f: eq(f('F_Gurt') + ' = m · a − μ_0 · m · g'), g: 'Ladung beim Bremsen. Die Gurte halten, was die Haftreibung nicht schafft' },
+    { name: 'Haltekraft der Ladung', f: eq(f('F_Gurt') + ' = m · a − μ_H · m · g'), g: 'Ladung beim Bremsen. Die Gurte halten, was die Haftreibung nicht schafft' },
     { name: 'Zentripetalkraft, Zentrifugalkraft', f: eq(f('F_z') + ' = m · ' + l('r') + ' · ω²') + ' &nbsp;·&nbsp; ' + eq(f('F_z') + ' = m · ' + w('v') + '² : ' + l('r')), g: 'm in kg, r = Radius in m, ω = Winkelgeschwindigkeit in 1/s (ω = 2 · π · n), v = Umfangsgeschwindigkeit in m/s' },
     { name: 'Umrechnen', f: eq('km/h : 3,6 = m/s'), g: '1 t = 1000 kg, 1 kN = 1000 N, g (Gramm) : 1000 = kg' },
   ],
