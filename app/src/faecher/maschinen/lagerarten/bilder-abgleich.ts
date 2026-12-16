@@ -48,10 +48,11 @@ export interface LagerungOpt {
 }
 
 /**
- * Welle mit zwei Rillenkugellagern im Halbschnitt (nur obere Hälfte, gross fürs Handy).
+ * Grundbild mit langer Welle, noch ohne Beschriftung. Gezeigt wird es vergrössert mit `gross`.
+ * Welle mit zwei Rillenkugellagern im Halbschnitt (nur obere Hälfte).
  * Achse bei y = 262. Lager links x 150–206, rechts x 434–490. Gehäuse x 120–520, Deckel aussen.
  */
-export function lagerung(o: LagerungOpt): S {
+function roh(o: LagerungOpt): S {
   const s = blatt(290, 'Lagerung einer Welle im Halbschnitt');
   const Y0 = 262, Y = (r: number) => Y0 - r;
   const H = ref(s, 'hat'), H2 = hat2(s);
@@ -112,19 +113,37 @@ export function lagerung(o: LagerungOpt): S {
     }
   }
   mittellinie(s, 50, Y0, 590, Y0);
-  const m = o.marken ?? 'AB';
-  for (const [i, sd] of seiten.entries()) {
-    const x = (sd.x1 + sd.x2) / 2;
-    if (m === 'AB') t(s, x, 46, i === 0 ? 'A' : 'B', { 'font-size': 28, 'font-weight': 700 });
-    else if (m === 'namen') t(s, x, 46, sd.fest ? 'Festlager' : 'Loslager', { 'font-size': 22, 'font-weight': 600 });
+  return s;
+}
+
+const KURZ = 188, K = 1.78;
+/** Grundbild mit kurzer Welle, darum fast doppelt so gross (Achse bei y = 390). Oben bleibt Platz für zwei Zeilen Text. */
+function gross(o: LagerungOpt): S {
+  const s = blatt(405, 'Lagerung einer Welle im Halbschnitt');
+  const g = roh(o), kurz = (x: number) => (x > 320 ? x - KURZ : x);
+  const gr = el('g', { transform: `translate(${320 - 226 * K} ${390 - 262 * K}) scale(${K})` });
+  for (const c of [...g.children]) {
+    if (c.nodeName === 'defs') { s.append(c); continue; }
+    if (c.getAttribute('width') === '640') continue; // Hintergrund des Grundbilds
+    for (const a of ['x', 'cx', 'x1', 'x2']) if (c.hasAttribute(a)) c.setAttribute(a, String(kurz(Number(c.getAttribute(a)))));
+    const pts = c.getAttribute('points');
+    if (pts) c.setAttribute('points', pts.split(' ').map((q) => { const [x, y] = q.split(','); return `${kurz(Number(x))},${y}`; }).join(' '));
+    gr.append(c);
   }
-  if (o.loesung) {
-    for (const sd of seiten) {
-      const x = (sd.x1 + sd.x2) / 2;
-      if (!sd.fest && fehler !== 'zweiFest') t(s, x, 74, '↔ verschiebbar', { fill: C.L, 'font-size': 20 });
-      else t(s, x, 74, 'axial fest', { fill: C.F, 'font-size': 20 });
-    }
-  }
+  s.append(gr);
+  return s;
+}
+
+/** Fest- und Loslager (Rillenkugellager) im Halbschnitt, gross fürs Handy. */
+export function lagerung(o: LagerungOpt): S {
+  const s = gross(o), m = o.marken ?? 'AB';
+  [0, 1].forEach((i) => {
+    const x = i ? 460 : 180, fest = (o.fest === 'links') === (i === 0);
+    if (m !== 'keine') t(s, x, 32, m === 'AB' ? 'AB'[i] : fest ? 'Festlager' : 'Loslager', { 'font-size': m === 'AB' ? 28 : 24, 'font-weight': 700 });
+    if (!o.loesung) return;
+    const frei = !fest && o.fehler !== 'zweiFest', offen = fest && (o.fehler === 'ohneMutter' || o.fehler === 'aussenFrei');
+    t(s, x, 60, frei ? '↔ verschiebbar' : offen ? 'nicht gesichert' : 'axial fest', { fill: frei ? C.L : C.F, 'font-size': 21 });
+  });
   return s;
 }
 
@@ -133,19 +152,7 @@ export function lagerung(o: LagerungOpt): S {
  * und darum fast doppelt so gross. Nummern: 1 Dichtungsflansch, 2 Sicherungsring, 3 Nutmutter, 4 Deckel.
  */
 export function lagerungNU(o: { fest: 'links' | 'rechts'; loesung?: boolean }): S {
-  const s = blatt(405, 'Lagerung einer Welle im Halbschnitt');
-  const g = lagerung({ fest: o.fest, innen: 'mutter', aussen: 'deckel', marken: 'keine', nu: true });
-  const KURZ = 188, K = 1.78, kurz = (x: number) => (x > 320 ? x - KURZ : x);
-  const gr = el('g', { transform: `translate(${320 - 226 * K} ${390 - 262 * K}) scale(${K})` });
-  for (const c of [...g.children]) {
-    if (c.nodeName === 'defs') { s.append(c); continue; }
-    if (c.getAttribute('width') === '640') continue; // Hintergrund des kleinen Bilds
-    for (const a of ['x', 'cx', 'x1', 'x2']) if (c.hasAttribute(a)) c.setAttribute(a, String(kurz(Number(c.getAttribute(a)))));
-    const pts = c.getAttribute('points');
-    if (pts) c.setAttribute('points', pts.split(' ').map((q) => { const [x, y] = q.split(','); return `${kurz(Number(x))},${y}`; }).join(' '));
-    gr.append(c);
-  }
-  s.append(gr);
+  const s = gross({ fest: o.fest, innen: 'mutter', aussen: 'deckel', nu: true });
   const festI = o.fest === 'links' ? 0 : 1, los = 1 - festI;
   /** Punkt, angegeben für die rechte Seite (i = 1), links gespiegelt. */
   const P = (i: number, x: number, y: number): [number, number] => [320 + (i ? 1 : -1) * (x - KURZ - 226) * K, 390 + (y - 262) * K];

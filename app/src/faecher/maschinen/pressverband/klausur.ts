@@ -34,7 +34,7 @@ const BLECH: [string, string, X[]][] = [
 const SYSTEM: [string, string, string][] = [
   ['Ein Typenschild wird auf ein geschlossenes Rohr genietet.', 'Blindniet', 'Er lässt sich von einer Seite setzen.'],
   ['Bleche werden ohne Vorlochen mit einem Niet verbunden. Beide Seiten sind zugänglich.', 'Stanzniet', 'Er stanzt sein Loch selbst und braucht Zugang von beiden Seiten.'],
-  ['Zwei dünne Bleche werden punktweise verbunden, ganz ohne zusätzliches Teil.', 'Durchsetzfügen (Clinchen)', 'Stempel und Matrize formen die Bleche ineinander. Es braucht keinen Niet.'],
+  ['Zwei dünne Bleche werden punktweise verbunden, ganz ohne zusätzliches Teil.', 'Clinchen', 'Das heisst auch Durchsetzfügen. Stempel und Matrize formen die Bleche ineinander. Es braucht keinen Niet.'],
   ['In einem dünnen Blech braucht es ein Gewinde, um später etwas anzuschrauben.', 'Nietmutter', 'Sie wird ins Blech genietet und bringt das Gewinde mit.'],
 ];
 

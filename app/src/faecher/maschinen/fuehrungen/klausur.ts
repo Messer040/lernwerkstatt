@@ -45,7 +45,7 @@ const WAELZ: Aussage[] = [
 /** Was ist passiert, welche Leiste hilft? MW S. 128. */
 const LEISTE = [
   { t: 'Beim Fräsen drückt eine Kraft den Schlitten nach oben.', nr: 0, name: 'Umgriffleiste', tun: 'Sie greift unter das Bett und hält den Schlitten unten.' },
-  { t: 'Nach vielen Betriebsstunden wackelt der Schlitten nach links und rechts.', nr: 1, name: 'Nachstellleiste', tun: 'Sie wird mit der Schraube an das Bett geschoben, bis das Spiel weg ist.' },
+  { t: 'Nach vielen Betriebsstunden wackelt der Schlitten nach links und rechts.', nr: 1, name: 'Nachstellleiste', tun: 'Sie wird nachgestellt, bis das Seitenspiel weg ist.' },
 ];
 
 const GEWINDE = [

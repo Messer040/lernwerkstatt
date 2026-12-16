@@ -62,7 +62,8 @@ export const TEILE: { k: string; teile: [string, string][] }[] = [
   { k: 'Lamellenkupplung', teile: [['Aussenlamellen', 'werden vom Kupplungsgehäuse mitgenommen'], ['Innenlamellen', 'werden von der getriebenen Welle mitgenommen']] },
 ];
 
-/** Teile mit Positionsnummer im Bild (`nummeriert` in bilder.ts, gleiche Reihenfolge). Wörter aus TEILE wie im Unterricht, die übrigen Namen sind eigene Bezeichnungen. */
+/** Teile mit Positionsnummer im Bild (`nummeriert` in bilder.ts, gleiche Reihenfolge). Wörter aus TEILE wie in den Originalbildern aus dem Unterricht (16.12.).
+ * Dort ohne Beschriftung, darum eigene Bezeichnungen: Schraube mit Mutter, Scheibe, Bolzen, Kupplungshälfte, treibende Nabe, getriebener Aussenring, Schraube, Klemmring, Metallbalg. */
 export const POS: Partial<Record<Art, [string, string][]>> = {
   scheibe: [['Zentrierring', 'richtet die zwei Scheiben genau aufeinander aus'], ['Passfeder', 'verbindet Welle und Scheibe formschlüssig'], ['Schraube mit Mutter', 'hält die zwei Scheiben fest zusammen'], ['Scheibe', 'sitzt auf dem Wellenende und trägt die Schrauben']],
   huelse: [['Gummihülse', 'sitzt um den Bolzen, federt und dämpft'], ['Bolzen', 'steckt in der Gummihülse und nimmt die andere Hälfte mit'], ['Kupplungshälfte', 'sitzt auf der Welle und trägt die Bolzen']],

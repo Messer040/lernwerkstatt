@@ -181,7 +181,7 @@ export const KLAUSUR: Task[] = sauber([
     id: 'fgk8', karte: 'klausur', stufe: 1, familie: 'bild', src: SRC,
     title: 'Klausur 8: Nahtart und Stoss (2 P)',
     gen: () => ({ i: pick([0, 1, 2, 3]), o: ord(4) }),
-    draw: (p) => B.nahtQuer({ art: NAHT[p.i][0], t: NAHT[p.i][0] === 'I' ? 4 : NAHT[p.i][0] === 'X' ? 16 : 10, s: 2, alpha: 60, a: 5, lab: {} }),
+    draw: (p) => B.nahtQuer({ art: NAHT[p.i][0], t: NAHT[p.i][0] === 'I' ? 4 : NAHT[p.i][0] === 'X' ? 16 : 10, s: 2, alpha: 60, a: 5, lab: {}, ohneName: true }),
     text: () => 'Das Bild zeigt eine Schweissnaht im Querschnitt. a) Wie heisst die Nahtart? b) Welcher Schweissstoss ist es?',
     asks: (p) => {
       const t = NAHT[p.i][0] === 'kehl' ? 2 : 0;
