@@ -26,7 +26,7 @@ const NIETEN: Aussage[] = [
 ];
 
 const BLECH: [string, string, X[]][] = [
-  ['Aluminiumbleche', 'Niete aus einer Al-Legierung', [['Niete aus Kupfer', 'Kupfer und Aluminium bilden mit Feuchtigkeit ein starkes galvanisches Element. Das Aluminium rostet weg.'], ['Niete aus Stahl', 'Verschiedene Metalle und Feuchtigkeit: Das unedlere Aluminium wird zerstört.']]],
+  ['Aluminiumbleche', 'Niete aus Aluminium', [['Niete aus Kupfer', 'Kupfer und Aluminium bilden mit Feuchtigkeit ein starkes galvanisches Element. Das Aluminium wird zerfressen.'], ['Niete aus Stahl', 'Verschiedene Metalle und Feuchtigkeit: Das unedlere Aluminium wird zerstört.']]],
   ['Kupferbleche', 'Niete aus Kupfer', [['Niete aus Stahl', 'Stahl ist unedler als Kupfer. Die Niete rosten bei Feuchtigkeit schnell weg.'], ['Niete aus Aluminium', 'Aluminium ist viel unedler als Kupfer. Die Niete werden zerstört.']]],
   ['Stahlbleche', 'Niete aus Stahl', [['Niete aus Kupfer', 'Kupfer ist edler als Stahl. Der Stahl rostet rund um den Niet.'], ['Niete aus Aluminium', 'Aluminium ist unedler als Stahl. Die Niete werden zerstört.']]],
 ];

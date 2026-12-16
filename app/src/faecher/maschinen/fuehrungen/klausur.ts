@@ -233,7 +233,7 @@ export const KLAUSUR: Task[] = sauber([
         W('b) Begründung', p.o[0], z.g, [
           [a.g, z.kugel ? 'Selbsthemmung hat das Trapezgewinde. Hier ist sie nicht gefragt.' : 'Das kann der Kugelgewindetrieb. Hier ist etwas anderes wichtig: Die Last muss halten.'],
           ['Er ist billiger und braucht gar keinen Schmierstoff.', 'Beide Gewinde brauchen Schmierstoff. Der Preis löst das Problem hier nicht.'],
-        ].map(([x, w]) => [z.kugel ? x : x.replace(/^Er /, 'Sie '), w] as X)),
+        ].map(([x, w]) => [x.replace(/^(Er|Sie) /, z.kugel ? 'Er ' : 'Sie '), w] as X)),
       ];
     },
     tipps: () => ['Was ist hier wichtiger: leicht und genau laufen oder die Last halten?', 'Rollreibung ist klein. Was passiert dann mit einer Last, wenn der Motor aus ist?'],
