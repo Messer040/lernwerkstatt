@@ -215,6 +215,48 @@ export function zugstab(o: { d?: string; L0: string; dL?: string; F?: string; na
   return gross(s, 18);
 }
 
+/** Seil an einer Rolle um 90° umgelenkt, Pendelstange in der Winkelhalbierenden (45°). */
+export function pendelstange(o: { F: string; Fs: string; rohr: string }) {
+  const s = blatt(330, 'Umlenkrolle mit Pendelstange');
+  const cx = 330, cy = 130, r = 50, ax = 210, ay = 250;
+  s.append(el('rect', { x: ax - 34, y: ay + 22, width: 68, height: 14, fill: 'url(#' + s.getAttribute('data-mid') + 'hat)', stroke: '#555' }));
+  s.append(el('path', { d: `M${ax - 22},${ay + 22} L${ax},${ay - 6} L${ax + 22},${ay + 22} Z`, fill: '#cfd4da', stroke: '#555' }));
+  s.append(el('circle', { cx, cy, r, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
+  // Seil: oben links weg, unten rechts weg; dazwischen liegt es auf der Rolle
+  s.append(el('path', { d: `M${cx - r},${cy - 40} V${cy} A${r},${r} 0 0 0 ${cx},${cy + r} H${cx + 60}`, fill: 'none', stroke: '#444', 'stroke-width': 4 }));
+  // Stange (Rohr)
+  line(s, cx, cy, ax, ay, { stroke: C.STAHLRAND, 'stroke-width': 14, 'stroke-linecap': 'round' });
+  line(s, cx, cy, ax, ay, { stroke: '#dbe7f6', 'stroke-width': 9, 'stroke-linecap': 'round' });
+  for (const [x, y] of [[cx, cy], [ax, ay]]) s.append(el('circle', { cx: x, cy: y, r: 6, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+  kraft(s, cx - r, cy - 40, cx - r, 16, o.Fs, cx - r - 12, 44, { 'text-anchor': 'end' });
+  kraft(s, cx + 60, cy + r, cx + 150, cy + r, o.Fs, cx + 76, cy + r - 14);
+  // Zugkraft in der Stange (vom Gelenk weg)
+  kraft(s, 285, 175, 238, 222, o.F, 232, 186, { 'text-anchor': 'end' });
+  line(s, ax + 12, ay, ax + 112, ay, { stroke: C.GRAU, 'stroke-dasharray': '8 4', 'stroke-width': 1.2 });
+  s.append(el('path', { d: `M${ax + 70},${ay} A70,70 0 0 0 ${ax + 49.5},${ay - 49.5}`, fill: 'none', stroke: C.L, 'stroke-width': 1.5 }));
+  txt(s, ax + 78, ay - 12, '45°', { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+  txt(s, ax + 52, ay + 32, o.rohr, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+  return gross(s, 18);
+}
+
+/** Flachriemen über zwei gleiche Scheiben. Rechte Scheibe gestrichelt vor, ausgezogen nach dem Spannen. */
+export function flachriemen(o: { a: string; d: string; x: string }) {
+  const s = blatt(300, 'Flachriementrieb beim Spannen');
+  const y = 130, r = 56, x1 = 150, x2 = 440, v = 48, x3 = x2 + v;
+  s.append(el('circle', { cx: x2, cy: y, r, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '7 5', 'stroke-width': 1.6 }));
+  for (const x of [x1, x3]) s.append(el('circle', { cx: x, cy: y, r, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
+  s.append(el('path', { d: `M${x1},${y - r - 3} H${x3} A${r + 3},${r + 3} 0 0 1 ${x3},${y + r + 3} H${x1} A${r + 3},${r + 3} 0 0 1 ${x1},${y - r - 3} Z`, fill: 'none', stroke: '#444', 'stroke-width': 6 }));
+  for (const x of [x1, x3]) s.append(el('circle', { cx: x, cy: y, r: 6, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+  line(s, x2, y - 10, x2, y + 10, { stroke: C.GRAU, 'stroke-width': 1.5 });
+  txt(s, (x1 + x2) / 2 + 10, y - r - 18, 'Flachriemen', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'middle' });
+  massH(s, x1 - r, x1 + r, 34, o.d, y);
+  massH(s, x1, x2, 250, o.a, y);
+  massH(s, x2, x3, 250, o.x, y);
+  kraft(s, x3 + 72, y, x3 + 122, y);
+  txt(s, x3 + 130, y - 20, 'spannen', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'end' });
+  return gross(s, 18);
+}
+
 // ---------------------------------------------------------------- Brinell
 /** Draufsicht auf den Eindruck mit Diagonalen bzw. Durchmessern d_1, d_2 und Werten darunter. */
 function draufsicht(s: SVGSVGElement, form: 'kreis' | 'raute', unten: string[]) {

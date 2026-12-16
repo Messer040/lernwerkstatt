@@ -581,7 +581,7 @@ export const AUFGABEN: Task[] = [
     fehler: (p) => {
       const FB = (p.F1 * p.a + p.F2 * (p.a + p.b)) / p.l, FA = p.F1 + p.F2 - FB;
       return [
-        { ask: 0, v: FB, msg: 'Du hast A und B vertauscht. F_B liegt näher an den beiden Zahnrädern und trägt mehr.' },
+        { ask: 0, v: FB, msg: 'Du hast A und B vertauscht. Mit Drehpunkt A bekommst du zuerst F_B.' },
         { ask: 2, v: p.mu * FB * 1000, msg: 'Du hast die Lagerkraft von B genommen. In A wirkt F_A.' },
         { ask: 4, v: (p.mu * (FA + FB) * 1000 * p.dA) / 2000, msg: 'Jedes Lager hat seinen eigenen Zapfendurchmesser. Rechne F_RA · r_A + F_RB · r_B.' },
       ];

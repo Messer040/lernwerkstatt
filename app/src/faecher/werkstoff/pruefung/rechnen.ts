@@ -121,6 +121,15 @@ export const bruchPunkt = (k: Kurve) => { const p = sigmaEpsKurve(k); return p[p
 // ---------------------------------------------------------------- Härteprüfung
 /** Eindruckdurchmesser bzw. Diagonale als Mittelwert d = (d_1 + d_2) : 2 */
 export const mittel = (d1: number, d2: number) => (d1 + d2) / 2;
+/** Seilkraft an einer Umlenkrolle (90°), deren Stange in der Winkelhalbierenden steht: F = 2 · F_s · cos 45° (RB S. 119 Nr. 6). */
+export const seilkraft90 = (F: number) => F / (2 * Math.cos(Math.PI / 4));
+/** Offener Flachriemen über zwei gleiche Scheiben: Länge innen L_0 = 2 · a + π · d (RB S. 119 Nr. 7). */
+export const riemenLaenge = (a: number, d: number) => 2 * a + Math.PI * d;
+/** Riemen spannen: Achsabstand + x → Verlängerung 2 · x, Dehnung e, Spannung R = E · e, Kraft F = R · S. */
+export function riemenSpannen(p: { a: number; d: number; x: number; b: number; s: number; E: number }) {
+  const dL = 2 * p.x, L0 = riemenLaenge(p.a, p.d), e = dL / L0, R = p.E * e;
+  return { dL, L0, e, R, F: R * p.b * p.s };
+}
 /** Brinellhärte HBW = 0,204 · F : (π · D · (D − √(D² − d²))) (TB S. 207; = 0,102 · 2F : …) */
 export const hbw = (F: number, D: number, d: number) => (0.204 * F) / (Math.PI * D * (D - Math.sqrt(D * D - d * d)));
 /** Eindrucktiefe der Kugel h = (D − √(D² − d²)) : 2 */

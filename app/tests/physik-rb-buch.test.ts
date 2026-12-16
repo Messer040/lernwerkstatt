@@ -68,10 +68,10 @@ describe('Rechenbuch S. 65–71 und QN: Bewegungen', () => {
     expect(wert('v52', 0)).toBeCloseTo(6.2832, 4);
     expect(wert('v52', 3)).toBeCloseTo(31.416, 3);
   });
-  it('v53 S. 261 Nr. 3 Förderband 0,2 m/s, R100 und R50 (gerechnet): n = 19,1 und 38,2 1/min', () => {
+  it('v53 S. 261 Nr. 3 Förderband 0,2 m/s, R100 und R50 (gerechnet): n = 19,1 und 38,2 1/min, s = √(2210² + 550² − 50²) = 2277 mm', () => {
     expect(wert('v53', 0)).toBeCloseTo(19.099, 3);
     expect(wert('v53', 1)).toBeCloseTo(38.197, 3);
-    expect(wert('v53', 2)).toBeCloseTo(11.05, 6);
+    expect(wert('v53', 2)).toBeCloseTo(Math.sqrt(2210 ** 2 + 550 ** 2 - 50 ** 2) / 200, 2);
   });
   it('b30 S. 71 Nr. 2 Rennwagen 0 → 100 km/h in 2,4 s (gerechnet): a = 11,57 m/s², s = 33,3 m, v(1 s) = 41,7 km/h', () => {
     expect(wert('b30', 0)).toBeCloseTo(11.574, 3);
@@ -124,10 +124,10 @@ describe('Rechenbuch S. 78, 80, 82, 277: Lagerkräfte, Umfangskraft, Reibung', (
     expect(wert('l36', 1)).toBeCloseTo(2.854, 3);
     expect(wert('l36', 2)).toBeCloseTo(2.246, 3);
   });
-  it('l35 S. 277 Nr. 4 Gabelstapler 1,7 t, 2100 / 1200 mm (gerechnet; Radstand 2300 mm = 3500 − 1200 aus Buchbild 4): F′ = 29,2 kN', () => {
+  it('l35 S. 277 Nr. 4 Gabelstapler 1,7 t, 2100 / 1200 mm (gerechnet; Radstand 3500 mm aus Buchbild 4): F′ = 29,2 kN', () => {
     expect(wert('l35', 0)).toBeCloseTo(29.185, 3);
-    expect(wert('l35', 1)).toBeCloseTo(31.307, 3);
-    expect(wert('l35', 2)).toBeCloseTo(4.990, 3);
+    expect(wert('l35', 1)).toBeCloseTo(33.018, 3);
+    expect(wert('l35', 2)).toBeCloseTo(3.279, 3);
   });
   it('u6 S. 80 Beispiel M_1 = 135 N·m, m = 3, z_1 = 17, z_2 = 58 (Buch): F_u = 5294 N, M_2 = 460,6 N·m', () => {
     expect(wert('u6', 0)).toBeCloseTo(5294.1, 1);

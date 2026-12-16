@@ -10,7 +10,7 @@ import { kerb, grad as gradC } from '../bezeichnung/daten';
 import * as B from './bilder';
 import {
   E_MODUL, GRAD, HV_KRAFT, UMWERTUNG, ZUGPROBEN, bruchdehnung, brinellGueltig, dLelast, dLp02, dLvonF, einschnuerung, fAusGrad, fUmlauf, fehlerTiefe, hAusHrc, hKugel,
-  hbw, hrbw, hrc, hv, hvZahl, liesHbw, liesHv, mittel, rmAusHb, s0, sMin, spannung, vs, wBiege, woehlerN, type Kurve, type Woehler,
+  hbw, hrbw, hrc, hv, hvZahl, liesHbw, liesHv, mittel, riemenSpannen, rmAusHb, s0, seilkraft90, sMin, spannung, vs, wBiege, woehlerN, type Kurve, type Woehler,
 } from './rechnen';
 
 const FK = 'nach FK';
@@ -438,17 +438,49 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'wp27', karte: 'hooke', stufe: 2, familie: 'rechnen', src: `${RB} S. 119, Aufgabe 6`,
-    title: 'Pendelstange: Spannung aus der Dehnung',
+    id: 'wp27', karte: 'hooke', stufe: 2, familie: 'kette', src: `${RB} S. 119, Aufgabe 6`,
+    title: 'Pendelstange: von der Dehnung zur Seilkraft',
     gen: buch({ eps: 0.0012, L: 1.8 }, () => ({ eps: rng(0.0004, 0.0014, 0.0001), L: rng(0.8, 3, 0.1) })),
-    draw: (p) => B.zugstab({ L0: `L_0 = ${fmt(p.L)} m`, dL: 'ΔL = ?', F: 'F = ?', d: 'Rohr 30 × 4' }),
-    text: (p) => `In einer Pendelstange (Rohr 30 × 4: Aussen-⌀ 30 mm, Wand 4 mm, E = 210 000 N/mm²) misst man die Dehnung e = ${fmt(p.eps, 4)}. Berechne a) R, b) die Zugkraft F, c) die Verlängerung ΔL bei ${l(`L_0 = ${fmt(p.L)} m`)}.`,
-    asks: (p) => { const sg = 210000 * p.eps, S = (Math.PI / 4) * (30 ** 2 - 22 ** 2); return [{ k: 'a) R', unit: 'N/mm²', v: sg, d: 0 }, { k: 'b) F', unit: 'kN', v: (sg * S) / 1000, d: 2 }, { k: 'c) ΔL', unit: 'mm', v: p.eps * p.L * 1000, d: 2 }]; },
-    fehler: (p) => [{ ask: 1, v: 210000 * p.eps * s0(30) / 1000, msg: 'Das Rohr ist hohl: S = π : 4 · (D² − d²) mit d = 30 − 2 · 4 = 22 mm.' }],
-    tipps: () => ['R = E · e', 'Rohrquerschnitt S = π : 4 · (D² − d²), d = D − 2 · s.', 'F = R · S, ΔL = e · L_0'],
-    loesung: (p) => { const sg = 210000 * p.eps, S = (Math.PI / 4) * (30 ** 2 - 22 ** 2); return [eq('R = E · e') + ` = 210 000 N/mm² · ${fmt(p.eps, 4)} = <b>${fmt(sg, 0)} N/mm²</b>`, `S = π : 4 · (30² − 22²) mm² = ${n2(S)} mm²; F = ${fmt(sg, 0)} N/mm² · ${n2(S)} mm² = <b>${fmt(sg * S / 1000, 2)} kN</b>`, `c) ΔL = e · L<sub>0</sub> = ${fmt(p.eps, 4)} · ${fmt(p.L * 1000)} mm = <b>${fmt(p.eps * p.L * 1000, 2)} mm</b>`]; },
+    draw: () => B.pendelstange({ F: 'F = ?', Fs: 'F_s = ?', rohr: 'Rohr 30 × 4' }),
+    text: (p) => `Ein Zugseil wird an einer Rolle um 90° umgelenkt. Eine Pendelstange hält die Rolle. Sie steht genau in der Mitte zwischen den zwei Seilstücken (45°). Die Stange ist ein Rohr 30 × 4 (Aussen-⌀ 30 mm, Wand 4 mm, E = 210 000 N/mm²). Unter Last misst man die Dehnung e = ${fmt(p.eps, 4)}. Berechne a) die Spannung R in der Stange, b) die Zugkraft F in der Stange, c) die Verlängerung ΔL bei ${l(`L_0 = ${fmt(p.L)} m`)} und d) die Seilkraft F_s.`,
+    asks: (p) => { const sg = 210000 * p.eps, S = (Math.PI / 4) * (30 ** 2 - 22 ** 2); return [{ k: 'a) R', unit: 'N/mm²', v: sg, d: 0 }, { k: 'b) F', unit: 'kN', v: (sg * S) / 1000, d: 2 }, { k: 'c) ΔL', unit: 'mm', v: p.eps * p.L * 1000, d: 2 }, { k: 'd) F_s', unit: 'kN', v: seilkraft90(sg * S) / 1000, d: 2 }]; },
+    fehler: (p) => {
+      const F = (210000 * p.eps * (Math.PI / 4) * (30 ** 2 - 22 ** 2)) / 1000;
+      return [
+        { ask: 1, v: 210000 * p.eps * s0(30) / 1000, msg: 'Das Rohr ist hohl: S = π : 4 · (D² − d²) mit d = 30 − 2 · 4 = 22 mm.' },
+        { ask: 3, v: F / 2, msg: 'F : 2 gilt nur, wenn beide Seilstücke parallel zur Stange ziehen. Hier ziehen sie 45° schräg dazu.' },
+        { ask: 3, v: F * Math.SQRT2, msg: 'Umgekehrt: Die Stange trägt mehr als ein Seilstück. F_s ist kleiner als F.' },
+      ];
+    },
+    tipps: () => ['R = E · e', 'Rohrquerschnitt S = π : 4 · (D² − d²), d = D − 2 · s.', 'F = R · S, ΔL = e · L_0. Beide Seilstücke ziehen mit F_s, jedes 45° zur Stange: F = 2 · F_s · cos 45°.'],
+    loesung: (p) => { const sg = 210000 * p.eps, S = (Math.PI / 4) * (30 ** 2 - 22 ** 2); return [eq('R = E · e') + ` = 210 000 N/mm² · ${fmt(p.eps, 4)} = <b>${fmt(sg, 0)} N/mm²</b>`, `S = π : 4 · (30² − 22²) mm² = ${n2(S)} mm²; F = ${fmt(sg, 0)} N/mm² · ${n2(S)} mm² = <b>${fmt(sg * S / 1000, 2)} kN</b>`, `c) ΔL = e · L<sub>0</sub> = ${fmt(p.eps, 4)} · ${fmt(p.L * 1000)} mm = <b>${fmt(p.eps * p.L * 1000, 2)} mm</b>`, `d) ${eq('F = 2 · F_s · cos 45°')} → ${eq('F_s = F : (2 · cos 45°)')} = ${fmt(sg * S / 1000, 2)} kN : 1,414 = <b>${fmt(seilkraft90(sg * S) / 1000, 2)} kN</b>`]; },
   }),
 
+  task({
+    id: 'wp57', karte: 'hooke', stufe: 3, familie: 'kette', knobel: true, src: `${RB} S. 119, Aufgabe 7`,
+    title: 'Flachriemen spannen: wie gross ist die Vorspannkraft?',
+    gen: buch({ a: 1800, d: 580, x: 35, b: 100, s: 5, E: 80 }, () => ({ a: rng(800, 2400, 50), d: rng(200, 600, 20), x: rng(10, 40, 5), b: pick([40, 50, 63, 80, 100]), s: pick([3, 4, 5]), E: pick([80, 100, 150]) })),
+    draw: (p) => B.flachriemen({ a: `a = ${p.a}`, d: `d = ${p.d}`, x: String(p.x) }),
+    text: (p) => `Ein Flachriemen läuft über zwei gleich grosse Scheiben (${l(`d = ${p.d} mm`)}). Der Achsabstand ist ${l(`a = ${p.a} mm`)}. Zum Spannen schiebt man eine Scheibe um ${l(`${p.x} mm`)} nach aussen. Riemen ${l(`${p.b} × ${p.s} mm`)}, E = ${p.E} N/mm², ohne Reibung zwischen Riemen und Scheiben. Berechne a) die Verlängerung ΔL der Innenseite, b) die Dehnung e in Prozent, c) die Zugspannung R und d) die Vorspannkraft F im Riemen.`,
+    asks: (p) => { const q = riemenSpannen(p); return [{ k: 'a) ΔL', unit: 'mm', v: q.dL, d: 0 }, { k: 'b) e', unit: '%', v: q.e * 100, d: 2 }, { k: 'c) R', unit: 'N/mm²', v: q.R, d: 3 }, { k: 'd) F', unit: 'N', v: q.F, d: 0 }]; },
+    fehler: (p) => {
+      const q = riemenSpannen(p);
+      return [
+        { ask: 0, v: p.x, msg: 'Der Riemen hat oben und unten ein gerades Stück. Beide werden länger: ΔL = 2 · Verschiebung.' },
+        { ask: 1, v: (q.dL / (2 * p.a)) * 100, msg: 'Zur Riemenlänge gehören auch die zwei Halbkreise: L_0 = 2 · a + π · d.' },
+        { ask: 1, v: (q.dL / (2 * p.a + 2 * Math.PI * p.d)) * 100, msg: 'Zwei Halbkreise geben zusammen einen Kreis: nur einmal π · d.' },
+        { ask: 3, v: 2 * q.F, msg: 'Gefragt ist die Kraft im Riemen, also an einer Schnittstelle. 2 · F wirkt auf die Achse.' },
+      ];
+    },
+    tipps: () => ['Wie viele gerade Riemenstücke werden länger, wenn die Achse wegrückt?', 'Riemenlänge innen: L_0 = 2 · a + π · d.', 'e = ΔL : L_0, R = E · e, F = R · S mit S = b · s.'],
+    loesung: (p) => { const q = riemenSpannen(p); return [
+      `${FOZ} ${eq('F = E · ΔL : L_0 · S')}`,
+      `a) ΔL = 2 · ${p.x} mm = <b>${q.dL} mm</b> (oben und unten)`,
+      `b) L<sub>0</sub> = 2 · ${p.a} + π · ${p.d} = ${fmt(q.L0, 0)} mm; e = ${q.dL} : ${fmt(q.L0, 0)} = ${fmt(q.e, 5)} = <b>${fmt(q.e * 100, 2)} %</b>`,
+      `c) R = E · e = ${p.E} N/mm² · ${fmt(q.e, 5)} = <b>${fmt(q.R, 3)} N/mm²</b>`,
+      `d) S = ${p.b} · ${p.s} = ${p.b * p.s} mm²; F = ${fmt(q.R, 3)} · ${p.b * p.s} = <b>${fmt(q.F, 0)} N</b>`,
+    ]; },
+  }),
   task({
     id: 'wp28', karte: 'hooke', stufe: 2, familie: 'kette', src: `${RB} S. 118–119, Aufgaben 3 und 5`,
     title: 'Hooke bei Federn: Niederhalter',

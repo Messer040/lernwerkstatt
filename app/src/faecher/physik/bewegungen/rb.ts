@@ -372,7 +372,8 @@ export const RB: Task[] = [
   task({
     id: 'v53', karte: 'drehzahl', stufe: 2, familie: 'rechnen', src: 'nach Rechenbuch S. 261, Teil B Nr. 3',
     title: 'Förderband über zwei Räder: Drehzahlen',
-    gen: erst({ v: 0.2, d1: 200, d2: 100, s: 2210 }, () => ({ v: pick([0.15, 0.2, 0.25, 0.3]), d1: pick([160, 200, 250]), d2: pick([80, 100, 125]), s: pick([1800, 2210, 2600, 3200]) })),
+    // Buchbild 3: 2210 mm ist nur der waagrechte Achsabstand. Weg auf dem Band: s = √(2210² + 550² − 50²) = 2277 mm.
+    gen: erst({ v: 0.2, d1: 200, d2: 100, s: 2277 }, () => ({ v: pick([0.15, 0.2, 0.25, 0.3]), d1: pick([160, 200, 250]), d2: pick([80, 100, 125]), s: pick([1800, 2210, 2600, 3200]) })),
     draw: (p) => R.bandZweiRaeder({ d1: `d_1 = ${p.d1} mm`, d2: `d_2 = ${p.d2} mm`, v: `v = ${fmt(p.v, 2)} m/s`, s: `s = ${fmt(p.s)} mm` }),
     text: (p) => `Ein Förderband bringt Kisten mit ${w('v = ' + fmt(p.v, 2) + ' m/s')} ans Ende. Es läuft über Rad 1 mit ${l('d_1 = ' + p.d1 + ' mm')} und Rad 2 mit ${l('d_2 = ' + p.d2 + ' mm')}. Der Weg auf dem Band ist ${l('s = ' + fmt(p.s) + ' mm')}. Berechne a) die Drehzahl von Rad 1, b) die Drehzahl von Rad 2 (beide in 1/min) und c) die Zeit für den Weg s.`,
     asks: (p) => [
