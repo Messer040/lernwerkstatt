@@ -5,6 +5,7 @@ import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { MW_AUFGABEN } from './mw';
 import * as B from './bilder';
+import { KLAUSUR } from './klausur';
 
 export const pressverband: Kapitel = {
   id: 'pressverband',
@@ -32,6 +33,7 @@ export const pressverband: Kapitel = {
     { id: 'fuegen', title: 'Fügetemperatur', ziel: 'Du berechnest, wie warm die Nabe oder wie kalt die Welle für das Fügen sein muss.', hilfreich: ['laenge', 'uebermass'] },
     { id: 'pressen', title: 'Pressverbindung herstellen', ziel: 'Du weisst, wie man einpresst, schrumpft und dehnt, und wählst das passende Verfahren.', hilfreich: ['fuegen'] },
     { id: 'nieten', title: 'Nietverbindungen', ziel: 'Du nennst Vor- und Nachteile, teilst Nietsysteme ein (MW), liest Blindniet-Bezeichnungen (NA), wählst die Schaftlänge und rechnest Flächenpressung und Abscheren am Niet.' },
+    { id: 'klausur', title: 'Probeklausur Nieten und Pressen (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Vor- und Nachteile, Warm- und Kaltnieten, Blindnieten, Übermass, Einpressen, Schrumpfen und Fügetemperatur nach Machine World 3.1 und 3.2.' },
   ],
   erkl: {
     lesen: [
@@ -59,5 +61,5 @@ export const pressverband: Kapitel = {
     { wort: 'Durchsetzfügen', erkl: 'Clinchen: Bleche werden ohne Niet mit Stempel und Matrize punktuell umgeformt. Der Hinterschnitt hält sie formschlüssig.', frage: 'Wie heisst das Nieten ohne Hilfsbauteil mit Stempel und Matrize?', bsp: 'Schubladenschienen (MW S. 65).' },
     { wort: 'Stanzniet', erkl: 'Niet, der sein Loch selbst stanzt. Kein Vorlochen, aber Zugang von beiden Seiten.', frage: 'Welcher Niet braucht kein vorgebohrtes Loch, aber Zugang von beiden Seiten?' },
   ],
-  aufgaben: [...AUFGABEN, ...MW_AUFGABEN],
+  aufgaben: [...AUFGABEN, ...MW_AUFGABEN, ...KLAUSUR],
 };

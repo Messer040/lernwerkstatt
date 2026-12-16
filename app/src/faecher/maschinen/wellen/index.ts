@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW_WELLEN } from '../mw-lager/aufgaben';
 import { AUFGABEN_BUCH } from './aufgaben-buch';
+import { KLAUSUR } from './klausur';
 
 export const wellen: Kapitel = {
   id: 'wellen',
@@ -27,7 +28,8 @@ export const wellen: Kapitel = {
     { id: 'belastung', title: 'Belastungsfälle und Kerbwirkung', ziel: 'Du erkennst die Belastungsfälle I–III und ordnest Kerben nach ihrer Gefahr.', hilfreich: ['grund'] },
     { id: 'arten', title: 'Wellenarten', ziel: 'Du wählst die passende Wellenart und rechnest den Vorteil der Hohlwelle.', hilfreich: ['grund'] },
     { id: 'zapfen', title: 'Zapfen und Lagerung', ziel: 'Du benennst Zapfen, wählst die Zapfenform und begründest Fest- und Loslager.', hilfreich: ['grund'] },
+    { id: 'klausur', title: 'Probeklausur Wellen und Achsen (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Welle oder Achse, Belastungsfälle, Kerbwirkung, Zapfen, Wellenarten, Hohlwelle und Kurbelwelle nach Machine World 4.1.' },
   ],
   erkl: ERKL['wellen'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MW_WELLEN, ...AUFGABEN_BUCH],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW_WELLEN, ...AUFGABEN_BUCH, ...KLAUSUR],
 };
