@@ -1,0 +1,58 @@
+// Kapitel «Brücke, Messen, Spannungsquelle» nach Fachkunde Elektrotechnik S. 54–59.
+// Bilder für das Nachschlagen (elektro/wissen.ts) stehen hier in BILDER.
+import type { Kapitel } from '../../../core/types';
+import { eq, f, l } from '../../../core/text';
+import { schaltung as masche } from '../masche/bilder';
+import { knoten } from '../parallelschaltung/bilder';
+import { bezug } from '../parallelschaltung/bilder-abe';
+import { AUFGABEN } from './aufgaben';
+import { bruecke, ersatzquelle, kennlinie, messen } from './bilder';
+
+export const BILDER: Record<string, () => SVGSVGElement> = {
+  'mq-bruecke': () => bruecke(),
+  'mq-bruecke-null': () => bruecke({ r: ['20 Ω', '40 Ω', '25 Ω', '50 Ω'], uab: 'U_AB = 0 V', teil: false }),
+  'mq-bruecke-ntc': () => bruecke({ r: ['1 kΩ', '1 kΩ', '1,2 kΩ', undefined], U: '10 V', ntc: true }),
+  'mq-spannungsfehler': () => messen('spannung'),
+  'mq-stromfehler': () => messen('strom'),
+  'mq-quelle': () => ersatzquelle(),
+  'mq-kennlinie': () => kennlinie({ punkte: [{ t: 0.4, u: 'U', i: 'I', n: 'A' }], last: true }),
+  'mq-knoten': () => knoten([{ name: 'I1', rein: true }, { name: 'I3', rein: false }, { name: 'I4', rein: false }, { name: 'I5', rein: false }, { name: 'I2', rein: true }]),
+  'mq-bezug': () => bezug(true),
+  'mq-masche': () => masche({ u01: 'U01', u02: 'U02', gleich: true, r1: '', r2: '', r3: '', strom: 'I' }),
+};
+
+export const messenQuelle: Kapitel = {
+  id: 'messenquelle',
+  title: 'Brücke, Messen, Spannungsquelle',
+  kurz: 'Brückenschaltung, Widerstand messen mit Strom und Spannung, Innenwiderstand der Quelle',
+  formeln: [
+    { name: 'Abgeglichene Brücke', f: eq('R_1 : R_2 = R_3 : R_4') + ' · ' + eq(`${l('U_AB')} = 0 V`), g: 'R_1 über R_2 links, R_3 über R_4 rechts' },
+    { name: 'Messbrücke', f: eq('R_x = R_3 · R_2 : R_1'), g: 'R_3 verstellen, bis U_AB = 0 V. Hängt nicht von U ab' },
+    { name: 'Brückenspannung', f: eq(`${l('U_AB')} = ${l('U_2')} − ${l('U_4')}`), g: 'U_2 = U · R_2 : (R_1 + R_2), U_4 = U · R_4 : (R_3 + R_4)' },
+    { name: 'Spannungsfehlerschaltung', f: eq(`R = ${l('U')} : ${f('I')} − R_iA`), g: 'stromrichtig, gut für grosse Widerstände. R_iA = Innenwiderstand des Strommessers' },
+    { name: 'Stromfehlerschaltung', f: eq(`R = ${l('U')} : (${f('I')} − ${f('I_iV')})`) + ' · ' + eq(`${f('I_iV')} = ${l('U')} : R_iV`), g: 'spannungsrichtig, gut für kleine Widerstände. R_iV = Innenwiderstand des Spannungsmessers' },
+    { name: 'Klemmenspannung', f: eq(`${l('U')} = ${l('U_0')} − ${f('I')} · R_i`), g: 'U_0 = Quellenspannung (Leerlaufspannung)' },
+    { name: 'Innenwiderstand', f: eq('R_i = (U_1 − U_2) : (I_2 − I_1)') + ' · ' + eq('I_K = U_0 : R_i'), g: 'zwei Messungen mit verschiedener Last. I_K = Kurzschlussstrom' },
+    { name: 'Leistungsanpassung', f: eq('R_L = R_i') + ' · ' + eq('P_max = U_0² : (4 · R_i)'), g: 'Klemmenspannung = U_0 : 2, Wirkungsgrad 50 %' },
+  ],
+  karten: [
+    { id: 'bruecke', title: 'Brückenschaltung', ziel: 'Du erkennst eine abgeglichene Brücke, rechnest den vierten Widerstand und die Brückenspannung.' },
+    { id: 'messen', title: 'Widerstand messen', ziel: 'Du unterscheidest Spannungsfehler- und Stromfehlerschaltung und korrigierst den Messwert.' },
+    { id: 'quelle', title: 'Spannungsquelle mit Innenwiderstand', ziel: 'Du rechnest Klemmenspannung, Innenwiderstand und Kurzschlussstrom und kennst die drei Anpassungen.' },
+  ],
+  erkl: {
+    lesen: ['Blaue Pfeile: Spannungen, immer von plus nach minus.', 'Magenta und grüne Pfeile: Ströme.', 'Kreis mit V: Spannungsmesser. Kreis mit A: Strommesser. Kästchen: Widerstand.'],
+    alltag: 'Eine Brücke ist wie eine Balkenwaage: Sie zeigt null, wenn beide Seiten im gleichen Verhältnis stehen.',
+    falle: 'Den Innenwiderstand vergessen. Messgeräte und Quellen sind nie ideal.',
+    test: 'Abgeglichen: R_1 : R_2 = R_3 : R_4. Quelle unter Last: U = U_0 − I · R_i.',
+  },
+  begriffe: [
+    { wort: 'Brückenschaltung', erkl: 'Zwei Spannungsteiler parallel an derselben Spannung. Zwischen den Mittelpunkten A und B misst man die Brückenspannung.', frage: 'Wie heisst die Schaltung aus zwei parallelen Spannungsteilern mit einem Messgerät dazwischen?', bild: () => bruecke() },
+    { wort: 'Abgeglichene Brücke', erkl: 'Beide Seiten teilen die Spannung im gleichen Verhältnis. Zwischen A und B liegen 0 V.', frage: 'Wie nennt man eine Brücke, deren Spannungsmesser null zeigt?', merk: 'R_1 : R_2 = R_3 : R_4' },
+    { wort: 'Spannungsfehlerschaltung', erkl: 'Der Spannungsmesser liegt vor dem Strommesser. Er misst den Spannungsfall am Strommesser mit, der Strom stimmt.', frage: 'Welche Messschaltung misst den Strom richtig, die Spannung aber etwas zu gross?', merk: 'Gut für grosse Widerstände.', bild: () => messen('spannung') },
+    { wort: 'Stromfehlerschaltung', erkl: 'Der Spannungsmesser liegt direkt am Widerstand. Der Strommesser misst den Strom durch den Spannungsmesser mit.', frage: 'Welche Messschaltung misst die Spannung richtig, den Strom aber etwas zu gross?', merk: 'Gut für kleine Widerstände.', bild: () => messen('strom') },
+    { wort: 'Innenwiderstand R_i', erkl: 'Widerstand in der Quelle selbst. An ihm geht unter Last Spannung verloren.', frage: 'Warum sinkt die Spannung einer Batterie, sobald Strom fliesst? Welche Grösse ist schuld?', bsp: 'Licht wird beim Anlassen des Autos dunkler.', bild: () => ersatzquelle() },
+    { wort: 'Klemmenspannung U', erkl: 'Spannung, die man an den Anschlüssen der Quelle misst. Unter Last ist sie kleiner als die Quellenspannung U_0.', frage: 'Wie heisst die Spannung an den Anschlüssen einer belasteten Quelle?', merk: 'U = U_0 − I · R_i' },
+  ],
+  aufgaben: AUFGABEN,
+};
