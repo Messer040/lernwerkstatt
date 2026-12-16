@@ -1,6 +1,7 @@
 // Buchbeispiele «Zahnräder und Übersetzung» (P40): Rechenbuch Metall S. 172–180, 276; Tabellenbuch S. 266–269.
 import { describe, expect, it } from 'vitest';
 import { aSchraeg, fraeserNr, innen, mt, schraeg, AUFGABEN_RB as ZR } from '../src/faecher/maschinen/zahnrad/rb/aufgaben';
+import { AUFGABEN_TB as TB268 } from '../src/faecher/maschinen/zahnrad/tb/aufgaben';
 import { GAENGE, schieberad, tischantrieb } from '../src/faecher/maschinen/uebersetzung/rb/antriebe';
 import { dreiKeil } from '../src/faecher/maschinen/riemen-ketten/dreischeiben';
 import { PAARE, zsVf, zsWeg, AUFGABEN_RB as UE } from '../src/faecher/maschinen/uebersetzung/rb/aufgaben';
@@ -130,5 +131,37 @@ describe('Zufallswerte unabhängig nachgerechnet', () => {
     lauf(UE, 'u43', (p) => [p.m * p.z, Math.PI * p.m, (Math.PI * p.m * p.z * p.al) / 360, Math.PI * p.m * p.z * p.n]);
     lauf(UE, 'u44', (p) => { const U = Math.PI * p.m * p.z; return [p.m * p.z, p.vf / U, p.vf * p.t, ((p.vf * p.t) / U) * 360]; });
     lauf(UE, 'u47', (p) => [p.n1 / p.ig / p.i1, p.n1 / p.ik / p.i1, p.n1 / p.ig / p.i2, p.n1 / p.ik / p.i2]);
+  });
+});
+
+describe('Tabellenbuch S. 268: Kegelräder und Schneckentrieb', () => {
+  it('Beispiel Kegelrad: d_1 60, δ_1 14,04°, d_a1 63,88, γ_1 14,95°', () => {
+    const [d, de, da] = erst(TB268, 'z47');
+    expect(d).toBe(60); nah(de, 14.04, 0.0005); nah(da, 63.88, 0.0001);
+    const [, ga, de2] = erst(TB268, 'z48');
+    // Buch: 14,95°, gerechnet aus dem gerundeten tan γ_1 = 0,267. Genau: 14,963°.
+    nah(Math.tan((ga * Math.PI) / 180), 0.267, 0.002); nah(ga, 14.95, 0.001); nah(de2, 75.96, 0.0005);
+  });
+  it('Beispiel Schneckentrieb: d_a1 45, d_2 100, d_a2 105, d_A 107,5, r_k 17,5, a 70', () => {
+    expect(erst(TB268, 'z50')).toEqual([100, 105, 107.5, 17.5, 70]);
+    const [px, pz, da1, z] = erst(TB268, 'z49');
+    nah(px, 7.854, 0.0001); nah(pz, 15.708, 0.0001); expect(da1).toBe(45); expect(z).toBe(2);
+  });
+  it('Zufallswerte: Kopfkegel geometrisch nachgerechnet, Schneckentrieb in sich stimmig', () => {
+    const lauf = (id: string, f: (p: any, v: number[]) => void) => {
+      const t = TB268.find((x) => x.id === id)!;
+      for (let k = 0; k < 200; k++) { const p = t.gen(); f(p, (t.asks(p) as { kind?: string; v: number }[]).filter((a) => a.kind !== 'choice').map((a) => a.v)); }
+    };
+    // Zahnkopfpunkt: m senkrecht auf dem Teilkegel. Winkel von der Kegelspitze aus = γ_1.
+    const punkt = (p: any) => {
+      const r = (p.m * p.z1) / 2, x = (p.m * p.z2) / 2, L = Math.hypot(r, x);
+      return { r: r + (p.m * x) / L, x: x - (p.m * r) / L };
+    };
+    lauf('z47', (p, v) => nah(v[2], 2 * punkt(p).r, 1e-9));
+    lauf('z48', (p, v) => { const q = punkt(p); nah(v[1], (Math.atan2(q.r, q.x) * 180) / Math.PI, 1e-9); expect(v[1]).toBeGreaterThan(v[0]); nah(v[0] + v[2], 90, 1e-9); });
+    lauf('z52', (p, v) => { nah(v[0], 2 * punkt(p).r, 1e-9); nah(v[0] + v[1], p.m * (p.z1 + 2), 1e-9); });
+    // Kehle und Schnecke haben die gleiche Achse: a = r_k + d_a2 : 2
+    lauf('z50', (_p, v) => nah(v[4], v[3] + v[1] / 2, 1e-9));
+    lauf('z51', (p, v) => { nah((v[0] + v[1]) / 2, p.a, 1e-9); nah(v[2] - 2 * p.m, v[1], 1e-9); nah(p.a, v[3] + v[0] / 2 + p.m, 1e-9); });
   });
 });
