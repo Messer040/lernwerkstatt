@@ -236,7 +236,7 @@ const LISTE: Task[] = [
     loesung: (p) => [`a) ${p.zu ? 'Eingekuppelt: Die Klauen greifen ineinander.' : 'Ausgekuppelt: Zwischen den Klauen ist Luft.'}`, 'b) Eine Hälfte wird axial verschoben. Das geht nur im Stillstand oder bei Gleichlauf.', 'c) Formschluss überträgt grosse Momente ohne Schlupf.', 'd) Einsatz: Schaltmuffen in Werkzeugmaschinen- und Fahrzeuggetrieben.'],
   }),
   task({
-    id: 'ku10', karte: 'schalt', stufe: 2, familie: 'bild', title: 'Teile der Einscheibenkupplung', src: MW + '4.7.3',
+    id: 'ku10', karte: 'schalt', stufe: 2, familie: 'bild', title: 'Teile der Einscheibenkupplung', src: MW + '4.7.3 (Namen wie im Unterricht)',
     gen: () => ({ a: ord(8)[0].slice(0, 3), o: ord(4, 4, 4) }),
     draw: () => B.einscheiben({ nummern: true }),
     text: () => 'Schnitt durch die Kupplung eines Autos. Links ist der Motor, rechts das Getriebe.',
@@ -244,8 +244,8 @@ const LISTE: Task[] = [
       const falsch = [1, 2, 3].map((d) => (t + d) % 8);
       return W(`${'abc'[i]}) Teil ${t + 1}`, p.o[i], B.EINSCHEIBEN_TEILE[t], falsch.map((x) => [B.EINSCHEIBEN_TEILE[x], `Das ist Teil ${x + 1}.`] as [string, string]));
     }),
-    tipps: () => ['Links ist der Antrieb (Motor), rechts der Abtrieb (Getriebe).', 'Braun = Reibbelag. Er sitzt auf der Kupplungsscheibe.', 'Reihenfolge von links: Kurbelwelle, Schwungrad, Kupplungsscheibe mit Belägen, Druckplatte, Membranfeder.'],
-    loesung: () => [B.EINSCHEIBEN_TEILE.map((t, i) => `${i + 1} ${t}`).join(', ') + '.', 'Kraftfluss: Kurbelwelle, Schwungrad und Druckplatte, Reibbeläge, Kupplungsscheibe, Getriebewelle.'],
+    tipps: () => ['Links ist der Antrieb (Motor), rechts der Abtrieb (Getriebe).', 'Braun = Reibbelag. Er sitzt auf der Kupplungsscheibe.', 'Reihenfolge von links: Kurbelwelle, Schwungrad, Kupplungsscheibe mit Kupplungsbelägen, Kupplungsdruckplatte, Membranfeder.'],
+    loesung: () => [B.EINSCHEIBEN_TEILE.map((t, i) => `${i + 1} ${t}`).join(', ') + '.', 'Kraftfluss: Kurbelwelle, Schwungrad und Kupplungsdruckplatte, Kupplungsbeläge, Kupplungsscheibe, Getriebeantriebswelle.'],
   }),
   task({
     id: 'ku11', karte: 'schalt', stufe: 2, familie: 'waswaere', title: 'Kupplungspedal treten', src: 'Kreativ · Was passiert',
@@ -600,7 +600,22 @@ const LISTE: Task[] = [
     tipps: () => ['Klauen, Zähne oder Bolzen müssen ineinandergefügt werden. Etwas muss sich also bewegen.', 'Treffen die Klauen die Lücken, wenn die Drehzahlen verschieden sind?', 'Anwendungen aus dem Unterricht: drei Anlagen und Maschinen, die oft im Stillstand zugeschaltet werden.'],
     loesung: () => ['a) Eine Kupplungshälfte ist auf der Welle axial verschiebbar. So werden Klauen, Zähne oder Bolzen beim Schalten ineinandergefügt. Die andere Hälfte ist fest mit ihrer Welle verbunden.', 'b) Nur im Stillstand oder bei Synchronlauf (Gleichlauf).', 'c) Verpackungsanlagen, Förderanlagen, Handbohrmaschinen (Unterricht 16.12.2026).'],
   }),
+  task({
+    id: 'ku36', karte: 'schalt', stufe: 2, familie: 'bild', title: 'Aufgabe 4.7.3 ganz: alle 8 Elemente', src: MW + '4.7.3 (Lösung aus dem Unterricht)',
+    gen: () => ({ o: ord(4, 4, 4, 4, 4, 4, 4, 4) }),
+    draw: () => B.einscheiben({ nummern: true }),
+    text: () => 'Benennen Sie die Elemente 1 bis 8 der Einscheibenkupplung (Auto). Links ist der Motor, rechts das Getriebe.',
+    asks: (p) => B.EINSCHEIBEN_TEILE.map((t, i) => {
+      const falsch = NAH_4_7_3[i].map((x) => [B.EINSCHEIBEN_TEILE[x], `Das ist Element ${x + 1}.`] as [string, string]);
+      return W(`Element ${i + 1}`, p.o[i], t, falsch);
+    }),
+    tipps: () => ['Von links: Kurbelwelle, Schwungrad, dann die Kupplungsscheibe mit den Kupplungsbelägen.', 'Rechts davon: Kupplungsdruckplatte und Membranfeder.', 'Ganz rechts: Getriebeantriebswelle und Ausrückgabel.'],
+    loesung: () => [B.EINSCHEIBEN_TEILE.map((t, i) => `${i + 1} ${t}`).join(', ') + '.', 'Merke die Wörter mit «Kupplungs-»: Kupplungsscheibe, Kupplungsbeläge, Kupplungsdruckplatte.'],
+  }),
 ];
+
+/** Nahe Verwechslungen pro Element (Index in EINSCHEIBEN_TEILE). */
+const NAH_4_7_3 = [[6, 1, 3], [0, 4, 3], [3, 4, 5], [2, 4, 1], [5, 3, 1], [4, 7, 2], [0, 7, 3], [5, 6, 4]];
 
 /** Bauarten der kraftschlüssigen Schaltkupplungen (MW S. 166). */
 const REIB: { k: B.Reib; name: string; merk: string }[] = [

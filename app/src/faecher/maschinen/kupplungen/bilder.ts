@@ -301,7 +301,8 @@ export function einscheiben(o: { offen?: boolean; nummern?: boolean } = {}): S {
   }
   return s;
 }
-export const EINSCHEIBEN_TEILE = ['Antriebswelle (Kurbelwelle)', 'Schwungrad', 'Reibbelag', 'Kupplungsscheibe', 'Druckplatte', 'Membranfeder', 'Abtriebswelle (Getriebewelle)', 'Ausrückhebel'];
+/** Namen wie in der Lösung zu Aufgabe 4.7.3 aus dem Unterricht (16.12.2026). */
+export const EINSCHEIBEN_TEILE = ['Kurbelwelle', 'Schwungrad', 'Kupplungsbeläge', 'Kupplungsscheibe', 'Kupplungsdruckplatte', 'Membranfeder', 'Getriebeantriebswelle', 'Ausrückgabel'];
 
 export type Schalt = 'keine' | 'mechanisch' | 'hydraulisch' | 'elektrisch';
 /** Lamellenkupplung. schalt = Antrieb der Anpresskraft, n = Anzahl Innenlamellen. */
