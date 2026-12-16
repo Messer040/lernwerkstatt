@@ -263,7 +263,7 @@ export function lagerKennung(kz: string): S {
   mittellinie(s, cx, cy - 150 + 6, cx, cy + 150 - 6);
   // Kurzzeichen gebogen auf dem Aussenring
   const id = `${s.getAttribute('data-mid')}bahn`;
-  s.querySelector('defs')!.append(el('path', { id, d: `M${cx - 113},${cy} A113,113 0 0 1 ${cx + 113},${cy}` }));
+  s.querySelector('defs')!.append(el('path', { id, d: `M${cx - 104},${cy} A104,104 0 0 1 ${cx + 104},${cy}` }));
   const tx = el('text', { 'font-size': 26, 'font-weight': 700, fill: C.INK, 'letter-spacing': 2 });
   const tp = el('textPath', { href: `#${id}`, startOffset: '50%', 'text-anchor': 'middle' });
   tp.textContent = kz;

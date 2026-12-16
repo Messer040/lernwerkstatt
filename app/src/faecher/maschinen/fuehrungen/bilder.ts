@@ -68,6 +68,18 @@ export function fuehrungQuer(form: Form, o: { kraefte?: boolean; name?: boolean;
   return gross(s);
 }
 
+/** Schwalbenschwanzführung mit Nummern: 1 waagrechte Auflage, 2 schräge Fläche, 3 Nachstellleiste, 4 Bett. */
+export function schwalbeNummern(): S {
+  const s = fuehrungQuer('schwalbe');
+  const nr = (n: string, x: number, y: number, tx: number, ty: number) => {
+    line(s, x, y, tx, ty, { stroke: C.INK, 'stroke-width': 1.4 });
+    s.append(el('circle', { cx: tx, cy: ty, r: 3.5, fill: C.INK }), el('circle', { cx: x, cy: y, r: 16, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
+    txt(s, x, y + 7, n, { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 600 });
+  };
+  nr('1', 260, 40, 245, 140); nr('2', 90, 120, 208, 164); nr('3', 400, 40, 441, 156); nr('4', 90, 235, 180, 226);
+  return s;
+}
+
 /** Kugelbüchse auf einer Rundwelle: Längsschnitt und Stirnansicht. */
 export function kugelbuechse(o: { name?: boolean } = {}): S {
   const s = blatt(250, o.name ? 'Kugelbüchse' : 'Welche Führung ist das?');

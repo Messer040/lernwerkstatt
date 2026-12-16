@@ -1,5 +1,6 @@
 // Kleine Helfer für Aufgaben der Maschinentechnik (Kupplungen, Federn, Getriebe ab g48).
 import type { Task } from '../../core/types';
+import { mischen } from '../../core/zahl';
 import { mische, wahl } from './getriebearten/aufgaben';
 
 /** Erster Aufruf mit Buchwerten, danach Zufallswerte. */
@@ -27,3 +28,16 @@ export const sauber = (ts: Task[]): Task[] => ts.map((t) => (t.fehler ? {
     return 'v' in a ? Math.abs(e.v - a.v) > 2 * (a.tol ?? 0.015) * Math.abs(a.v) : true; // doppelte Toleranz
   }),
 } : t));
+
+// ---------- Probeklausuren ----------
+/** Aussage, richtig?, Begründung. */
+export type Aussage = [string, boolean, string];
+/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
+export const vierAus = (a: Aussage[]): number[] => {
+  for (;;) {
+    const idx = mischen([...a.keys()]).slice(0, 4), w = idx.filter((i) => a[i][1]).length;
+    if (w > 0 && w < 4) return idx;
+  }
+};
+export const rfListe = (a: Aussage[], idx: number[]) => idx.map((i, n) => RF(`${'abcd'[n]}) ${a[i][0]}`, a[i][1], a[i][2]));
+export const rfLoesung = (a: Aussage[], idx: number[]) => idx.map((i, n) => `${'abcd'[n]}) ${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);
