@@ -397,3 +397,47 @@ export function stoesse(reihe: StossArt[], o: { namen?: boolean } = {}) {
   });
   return s;
 }
+
+// ---------- Schweissnähte bemassen (nach Machine World S. 366, eigenes Teil) ----------
+/** Eine Zeichnungsangabe: Kehlnaht mit Mass, Seite, ringsum, Prozessnummer. */
+export interface Angabe { mass: string; seite: 'pfeil' | 'beide' | 'gegen'; ringsum: boolean; nr: string }
+/** Vier Angaben A–D im Raster 2 × 2 (gleicher Anschluss, Pfeil zeigt auf die Naht). */
+export function vierAngaben(a: Angabe[]) {
+  const s = blatt(330, 'Vier Zeichnungsangaben für eine Schweissnaht');
+  a.forEach((q, i) => {
+    const x = (i % 2) * 320, y = Math.floor(i / 2) * 165;
+    txt(s, x + 22, y + 34, 'ABCD'[i], { 'font-size': 24, 'text-anchor': 'middle', 'font-weight': 700, fill: C.L });
+    naht(s, { x: x + 92, y: y + 70, ziel: [x + 52, y + 130], L: 150, sym: 'kehl', seite: q.seite, mass: q.mass, ringsum: q.ringsum, gabel: [q.nr], symX: x + 168 });
+  });
+  return s;
+}
+/** Konsole im Schnitt: Rohr (1) und Steg (2) auf der Grundplatte, HV-Naht (3) an der Verlängerung. */
+export function konsole(o: { a1: number; a2: number; v1: string; v2: string; loesung?: boolean }) {
+  const s = blatt(o.loesung ? 400 : 330, o.loesung ? 'Konsole im Schnitt mit Schweissangaben' : 'Konsole im Schnitt, Nähte 1 bis 3');
+  const dy = o.loesung ? 70 : 0, yb = 240 + dy, t = 34, yo = 110 + dy;
+  const hp = schraffur(s, 'k1', 45), hr = schraffur(s, 'k2', -45);
+  const xm = 520, b = 24;
+  // Grundplatte links, Verlängerung rechts (angeschrägt)
+  rect(s, 40, yb, xm - 3 - 40, t, hp);
+  poly(s, [[xm + b, yb], [610, yb], [610, yb + t], [xm + 3, yb + t]], hr);
+  poly(s, [[xm - 3, yb], [xm + b, yb], [xm + 3, yb + t], [xm - 3, yb + t]], NAHT, 1);
+  // Rohr im Schnitt: zwei Wände, Kante oben und unten innen
+  rect(s, 110, yo, 18, yb - yo, hr); rect(s, 212, yo, 18, yb - yo, hr);
+  s.append(el('line', { x1: 128, y1: yo, x2: 212, y2: yo, stroke: C.INK, 'stroke-width': K }));
+  s.append(el('line', { x1: 170, y1: yo - 14, x2: 170, y2: yb + t + 12, stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': '18 4 3 4' }));
+  const h = 16;
+  poly(s, [[110, yb], [110 - h, yb], [110, yb - h]], NAHT, 1); poly(s, [[230, yb], [230 + h, yb], [230, yb - h]], NAHT, 1);
+  // Steg
+  rect(s, 370, yo, 26, yb - yo, hr);
+  poly(s, [[370, yb], [370 - h, yb], [370, yb - h]], NAHT, 1); poly(s, [[396, yb], [396 + h, yb], [396, yb - h]], NAHT, 1);
+  if (!o.loesung) {
+    ([[280, 190, 238, yb - 6, 1], [450, 190, 404, yb - 6, 2], [590, 190, xm + 10, yb + 2, 3]] as const).forEach(([x, y, zx, zy, n]) => {
+      s.append(el('line', { x1: x, y1: y, x2: zx, y2: zy, stroke: C.L, 'stroke-width': 1.4 })); nummer(s, x, y, n);
+    });
+    return s;
+  }
+  naht(s, { x: 262, y: 60, ziel: [238, yb - 8], L: 112, sym: 'kehl', mass: `a${o.a1}`, ringsum: true, gabel: [o.v1], symX: 322 });
+  naht(s, { x: 438, y: 160, ziel: [404, yb - 8], L: 112, sym: 'kehl', seite: 'beide', mass: `a${o.a2}`, gabel: [o.v2], symX: 498 });
+  naht(s, { x: 606, y: 245, richtung: -1, ziel: [xm + b + 1, yb], L: 80, sym: 'HV', gabel: [o.v1], symX: 560 });
+  return s;
+}

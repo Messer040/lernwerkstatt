@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_KAP8 } from './aufgaben-kap8';
 
 export const gpsWerkstatt: Kapitel = {
   id: 'werkstatt',
@@ -30,5 +31,5 @@ export const gpsWerkstatt: Kapitel = {
     { id: 'mehr', title: 'Gestapelt, Modifikator, drei Bezüge', ziel: 'Du füllst zusammengesetzte Rahmen aus, setzt (M) und ordnest Primär, Sekundär, Tertiär.', hilfreich: ['ort'] },
   ],
   erkl: ERKL['werkstatt'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_KAP8],
 };

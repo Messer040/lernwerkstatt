@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { messschraube, messuhrVergleich, schaltTaster } from '../messtechnik';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_WINKEL } from './winkel';
 import { endmassKombi, fuehlhebel, messschieber, unsicherBand } from './bilder';
 
 // Formelzeichen und Begriffe wie Fachkunde Metall 58. Aufl. S. 13–42 (Abgleich P11, 05.12.2026).
@@ -25,6 +26,7 @@ export const messen: Kapitel = {
     { name: 'Summenmessung', f: 'Anzeige = A + B', g: 'zwei Messtaster gegenüber: Dicke unabhängig von der Lage. Differenzmessung: A − B' },
     { name: 'KMG: Werkstückkoordinaten', f: 'x = X − X_0, y = Y − Y_0', g: 'Abstand zweier Punkte l = √(Δx² + Δy²)' },
     { name: 'Längenänderung', f: 'Δl = α_l · l_1 · Δt', g: 'Δt = Temperatur − 20 °C (Bezugstemperatur). Stahl α_l = 0,0000119 1/K, Aluminium 0,0000238 1/K' },
+    { name: 'Winkelmesser mit Nonius (FK S. 62)', f: 'α = 180° − Anzeige', g: 'nur bei stumpfen Winkeln. Nonius: ein Strich = 5′, Grad und Minuten in der gleichen Richtung lesen' },
   ],
   karten: [
     { id: 'grund', title: 'Grundbegriffe', ziel: 'Du unterscheidest subjektives Prüfen, Messen und Lehren und kennst Messspanne, Skalenteilungswert, Kalibrieren und Justieren.' },
@@ -33,6 +35,8 @@ export const messen: Kapitel = {
     { id: 'schieber', title: 'Messschieber', ziel: 'Du liest den Nonius ab, rechnest den Noniuswert und misst richtig mit dem Messschieber.' },
     { id: 'schraube', title: 'Bügelmessschraube', ziel: 'Du liest die Messschraube auf 0,01 mm ab und erklärst Skalenteilungswert und Ratsche.' },
     { id: 'uhr', title: 'Messuhr, Fühlhebel und Feinzeiger', ziel: 'Du misst mit der Messuhr im Unterschied zu Endmassen, korrigierst den Fühlhebel und entscheidest gut oder Ausschuss.', hilfreich: ['lehren'] },
+    { id: 'winkel', title: 'Winkelmesser', ziel: 'Du liest den Nonius des Universalwinkelmessers auf 5′ ab und rechnest stumpfe Winkel um.', hilfreich: ['schieber'] },
+    { id: 'gewindepruefung', title: 'Gewinde prüfen', ziel: 'Du wählst das Messmittel für Steigung, Flanken-⌀ und Kern-⌀ und urteilst mit Gewindelehren.', hilfreich: ['lehren'] },
     { id: 'weitere', title: 'Pneumatisch, elektronisch, optisch', ziel: 'Du wertest Luftmessung und Summenmessung aus und wählst das passende optische Messgerät.' },
     { id: 'kmg', title: 'Koordinatenmessgerät', ziel: 'Du rechnest Werkstückkoordinaten und Abstände und kennst Tastsysteme und Koordinatensysteme.' },
     { id: 'regeln', title: 'Messregeln', ziel: 'Du wählst das passende Messmittel und beachtest 20 °C, Nullpunkt und Sauberkeit.', hilfreich: ['schraube', 'uhr', 'abweichung'] },
@@ -63,5 +67,5 @@ export const messen: Kapitel = {
     { wort: 'Bezugstemperatur', erkl: 'Alle Masse einer Zeichnung gelten bei 20 °C.', frage: 'Bei welcher Temperatur gelten die Masse auf einer technischen Zeichnung?', merk: '20 °C. Warme Teile erst abkühlen lassen.' },
   ],
   erkl: ERKL['messen'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_WINKEL],
 };

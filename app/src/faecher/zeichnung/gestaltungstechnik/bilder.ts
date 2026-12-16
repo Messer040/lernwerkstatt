@@ -677,3 +677,85 @@ export function grundregeln(frage?: number): S {
   P(z, 'M25,198 L615,198 L615,214 L25,214 Z', { fill: '#e8edf3' });
   return s;
 }
+
+// ================================================================== Bilder zur Probeklausur
+/** Mehrere Motive untereinander (A, B, C …), jedes günstig oder ungünstig. */
+export function serie(ms: [MotivName, boolean][], loes = false, titel = 'Drei Skizzen beurteilen'): S {
+  const s = blatt(ms.length * (PH + 8), titel);
+  ms.forEach(([m, gut], i) => {
+    if (i) s.append(el('line', { x1: 10, y1: i * (PH + 8) - 4, x2: 630, y2: i * (PH + 8) - 4, stroke: C.GRAU, 'stroke-width': 1.5, 'stroke-dasharray': '8 6' }));
+    feld(s, i * (PH + 8), MOTIVE[m], gut, loes, 'ABCD'[i], loes);
+  });
+  return s;
+}
+/** Nummer im blauen Kreis mit Hinweislinie und Punkt. */
+function stelle(z: Z, n: number, x: number, y: number, zx: number, zy: number) {
+  L(z, x, y, zx, zy, { stroke: C.L });
+  add(z, el('circle', { cx: zx, cy: zy, r: 4, fill: C.L }));
+  add(z, el('circle', { cx: x, cy: y, r: 16, fill: '#fff', stroke: C.L, 'stroke-width': 2 }));
+  T(z, x, y + 7, String(n), { ...mitte, fill: C.L, 'font-weight': 700 });
+}
+/** Gegossene Konsole im Schnitt. nr[i] = Nummer der Stelle: dicke Ecke, scharfe Innenecke, Wand ohne Schräge, volle Auflage. */
+export function gussKonsole(nr: number[] | null, gut = false): S {
+  const s = blatt(340, gut ? 'Gegossene Konsole, verbessert' : 'Gegossene Konsole im Schnitt, vier Stellen');
+  const g = el('g'); s.append(g);
+  const z: Z = { s, g };
+  H(z, gut
+    ? 'M120,272 L120,232 Q120,222 130,222 L262,222 Q282,222 283,202 L288,62 Q289,52 299,52 L315,52 Q325,52 326,62 L331,202 Q332,222 352,222 L510,222 Q520,222 520,232 L520,272 L440,272 L440,262 L200,262 L200,272 Z'
+    : 'M120,272 L120,232 Q120,222 130,222 L284,222 L284,62 Q284,52 294,52 L320,52 Q330,52 330,62 L330,202 Q330,222 350,222 L404,222 Q420,222 422,206 L430,140 Q432,130 442,130 L502,130 Q512,130 514,140 L526,272 Z');
+  if (gut) { L(z, 120, 275, 200, 275, { stroke: C.L, 'stroke-width': 5 }); L(z, 440, 275, 520, 275, { stroke: C.L, 'stroke-width': 5 }); }
+  else L(z, 120, 275, 526, 275, { stroke: C.L, 'stroke-width': 5 });
+  T(z, 320, 318, 'blau = gefräste Auflage', { ...mitte, fill: C.L, 'font-size': 19 });
+  pf(z, 180, 170, 180, 92, 'V');
+  T(z, 180, 80, 'Modell ausheben', { ...mitte, fill: C.V, 'font-size': 19 });
+  if (nr) {
+    stelle(z, nr[0], 590, 110, 474, 190); stelle(z, nr[1], 232, 180, 282, 220);
+    stelle(z, nr[2], 400, 60, 331, 100); stelle(z, nr[3], 64, 310, 150, 274);
+  }
+  return s;
+}
+/** Welle mit vier Stellen: Wellenende, Lagersitz am Bund, Passfedernut am Bund, Gewinde am Absatz. */
+export function wellenEntwurf(nr: number[] | null, gut = false): S {
+  const s = blatt(300, gut ? 'Welle, verbessert' : 'Wellenentwurf mit vier Stellen');
+  const g = el('g'); s.append(g);
+  const z: Z = { s, g };
+  const y = 150;
+  // Absätze: Lagersitz r 36, Bund r 66, Nabensitz r 48, Gewinde r 30
+  const oben = (v: number) => gut
+    ? `M90,${y} L90,${y - v * 28} L98,${y - v * 36} L194,${y - v * 36} L197,${y - v * 31} L210,${y - v * 31} L210,${y - v * 66} L250,${y - v * 66} L250,${y - v * 54} Q250,${y - v * 48} 256,${y - v * 48} L430,${y - v * 48} L430,${y - v * 23} L446,${y - v * 23} L450,${y - v * 30} L553,${y - v * 30} L560,${y - v * 23} L560,${y}`
+    : `M90,${y} L90,${y - v * 36} L210,${y - v * 36} L210,${y - v * 66} L250,${y - v * 66} L250,${y - v * 54} Q250,${y - v * 48} 256,${y - v * 48} L430,${y - v * 48} L430,${y - v * 30} L553,${y - v * 30} L560,${y - v * 23} L560,${y}`;
+  P(z, oben(1)); P(z, oben(-1));
+  const kante = (x: number, r: number) => P(z, `M${x},${y - r} L${x},${y + r}`);
+  kante(210, 36); kante(250, 48); kante(430, 30); kante(553, 30);
+  if (gut) { kante(98, 36); kante(194, 36); kante(446, 23); kante(450, 30); }
+  // Gewinde: Kernlinie schmal
+  const xg = gut ? 450 : 430;
+  L(z, xg, y - 24, 559, y - 24); L(z, xg, y + 24, 559, y + 24);
+  // Passfedernut
+  P(z, gut ? `M300,${y - 13} L385,${y - 13} A13,13 0 0 1 385,${y + 13} L300,${y + 13} A13,13 0 0 1 300,${y - 13} Z` : `M263,${y - 13} L385,${y - 13} A13,13 0 0 1 385,${y + 13} L263,${y + 13} A13,13 0 0 1 263,${y - 13} Z`, { fill: '#e8edf3' });
+  ML(z, 66, y, 584, y);
+  L(z, gut ? 100 : 92, y - 41, gut ? 192 : 208, y - 41, { stroke: C.L, 'stroke-width': 4 });
+  T(z, 150, 50, 'Lagersitz geschliffen', { ...mitte, fill: C.L, 'font-size': 19 });
+  if (nr) {
+    stelle(z, nr[0], 50, 250, 90, y + 35); stelle(z, nr[1], 170, 262, 209, y + 37);
+    stelle(z, nr[2], 300, 262, 252, y + 4); stelle(z, nr[3], 470, 250, 431, y + 29);
+  }
+  return s;
+}
+/** Umlaufende Achse mit scharfem Absatz (oder Radius) unter Biegung. d = Beschriftung vom kleinen Durchmesser. */
+export function achseBiegung(d: string, radius = false): S {
+  const s = blatt(230, radius ? 'Achse mit grossem Radius am Absatz' : 'Achse mit Absatz unter Biegung');
+  const g = el('g'); s.append(g);
+  const z: Z = { s, g };
+  const y = 115, r = radius ? 18 : 0;
+  const halb = (v: number) => `M130,${y} L130,${y - v * 70} L300,${y - v * 70} L300,${y - v * (42 + r)}${r ? ` Q300,${y - v * 42} ${300 + r},${y - v * 42}` : ''} L500,${y - v * 42} L500,${y}`;
+  P(z, halb(1)); P(z, halb(-1));
+  if (r) L(z, 300 + r, y - 42, 300 + r, y + 42); else P(z, `M300,${y - 42} L300,${y + 42}`);
+  ML(z, 106, y, 524, y);
+  // Biegemomente an beiden Enden: unten Zug, oben Druck
+  add(z, el('path', { d: `M96,${y + 60} A72,72 0 0 1 96,${y - 60}`, fill: 'none', stroke: C.M, 'stroke-width': 3, 'marker-end': `url(#${mid(s)}M)` }));
+  add(z, el('path', { d: `M534,${y + 60} A72,72 0 0 0 534,${y - 60}`, fill: 'none', stroke: C.M, 'stroke-width': 3, 'marker-end': `url(#${mid(s)}M)` }));
+  T(z, 36, y - 62, 'M', { ...ende, fill: C.M, 'font-weight': 700 }); T(z, 37, y - 57, 'b', { fill: C.M, 'font-size': 18, 'font-weight': 700 });
+  mass(z, 420, y - 42, 420, y + 42, d, 432, y + 26);
+  return s;
+}

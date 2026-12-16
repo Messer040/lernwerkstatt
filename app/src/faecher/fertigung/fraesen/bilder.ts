@@ -119,7 +119,7 @@ export function stirn(o: StirnOpt): S {
 /** Planfräsen von der Seite: Schnitttiefe a_p, Vorschub je Schneide f_z, Span A = a_p · f_z, Schnittkraft F_c. */
 export function span(o: { ap?: string; fz?: string; fc?: string; vf?: string; n?: string } = {}): S {
   const s = blatt(330, 'Span je Schneide');
-  const yW = 200, ap = 46;
+  const yW = 188, ap = 60;
   // Werkstück: links gefräst (tiefer), rechts roh
   rect(s, 40, yW + ap, 560, 80, { fill: FERTIG });
   rect(s, 330, yW, 270, ap, { 'stroke-width': 0 });
@@ -137,7 +137,7 @@ export function span(o: { ap?: string; fz?: string; fc?: string; vf?: string; n?
   s.append(el('rect', { x: 330, y: yW, width: fz, height: ap, fill: SPAN, stroke: C.R, 'stroke-width': 2 }));
   txt(s, 347, yW + ap / 2 + 7, 'A', { fill: C.R, 'font-weight': 700, 'text-anchor': 'middle' });
   if (o.ap) massV(s, yW, yW + ap, 630, o.ap, 602);
-  if (o.fz) massH(s, 330, 330 + fz, yW - 30, o.fz, yW);
+  if (o.fz) { massH(s, 330, 330 + fz, yW - 30, '', yW); txt(s, 330 + fz + 10, yW - 24, o.fz, { fill: C.L }); } // Text neben dem Mass, damit er die Schneide nicht berührt
   if (o.fc) {
     // F_c ist tangential: bei Rechtslauf kommt die rechte Schneide auf den Betrachter zu (Kreis mit Punkt)
     s.append(el('circle', { cx: 314, cy: yW + ap / 2, r: 10, fill: 'white', stroke: C.F, 'stroke-width': 2.4 }));

@@ -1,6 +1,8 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_MW } from './aufgaben-mw';
+import { KLAUSUR } from './klausur';
 
 export const bemassung: Kapitel = {
   id: 'bemassung',
@@ -28,7 +30,8 @@ export const bemassung: Kapitel = {
     { id: 'arten', title: 'Bemassungsarten', ziel: 'Du erkennst Ketten-, Parallel-, laufende und Koordinatenbemassung, Funktions- und Hilfsmasse und besondere Masse und wählst die passende Bemassung.', hilfreich: ['grundregeln'] },
     { id: 'rechnen', title: 'Masse ausrechnen', ziel: 'Du rechnest Teilungen, Lochkreise, Bogen und Sehnen, Abstände aus Koordinaten, Polarkoordinaten, Konturpunkte an Fasen und Radien und gestreckte Längen.', hilfreich: ['arten'] },
     { id: 'pruefen', title: 'Fehler finden', ziel: 'Du findest falsch eingetragene Masse, geschlossene Massketten und falsche Zuschnitte.', hilfreich: ['grundregeln', 'rechnen'] },
+    { id: 'klausur', title: 'Probeklausur Bemassung (30 P)', ziel: 'Du findest Fehler und fehlende Masse, wählst die Bemassungsart und rechnest Abstände, Schrägen und Lochreihen.', hilfreich: ['grundregeln', 'arten', 'rechnen', 'pruefen'] },
   ],
   erkl: ERKL['bemassung'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...KLAUSUR],
 };

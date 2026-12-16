@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_MW } from './aufgaben-mw';
 import { grundbegriffe, kehlnaht, symbolTafel, tstoss } from './bilder';
 
 // Kapitel «Schweissnähte» nach Tabellenbuch S. 127–130 (Heilige Bibliothek, Buchtreue).
@@ -34,5 +35,5 @@ export const schweissen: Kapitel = {
     { wort: 'Kehlnaht', erkl: 'Naht in der Ecke zweier Teile, Symbol Dreieck.', frage: 'Welche Naht hat ein Dreieck als Symbol?', bild: () => symbolTafel([{ sym: 'kehl' }, { sym: 'V' }, { sym: 'HV' }, { sym: 'I' }]) },
   ],
   erkl: ERKL['schweissen'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW],
 };

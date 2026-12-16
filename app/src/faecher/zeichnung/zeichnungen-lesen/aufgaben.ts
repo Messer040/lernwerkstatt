@@ -233,12 +233,19 @@ const zl10 = task({
 });
 const WELLE_FEHLER_TEXT = (f: B.WelleFehler) => B.WELLE_FEHLER[f];
 
+/** Zeichnungsangabe der Zentrierbohrung am fertigen Teil (NA S. 224, Tab. 224/2). */
+const ZB_REST = {
+  muss: ['Die Zentrierbohrung muss bleiben.', 'Das gilt beim offenen Winkel, dessen Spitze die Stirnfläche berührt.'],
+  darf: ['Die Zentrierbohrung darf bleiben.', 'Das gilt, wenn nur eine Hinweislinie ohne Winkel zur Stirnfläche führt.'],
+  darfNicht: ['Die Zentrierbohrung darf nicht bleiben.', 'Das gilt beim Winkel mit einem Querstrich davor.'],
+} as const;
+
 const zl11 = task({
   id: 'zl11', karte: 'welle', stufe: 2, familie: 'begruenden', src: 'NA S. 224',
   title: 'Zentrierbohrung lesen',
-  gen: () => ({ o: reihen() }),
-  draw: () => B.welleAnsicht({ marken: ['zentrier'], ohneLaengen: true }),
-  text: () => 'An der Zentrierbohrung (1) steht «Zentrierbohrung ISO 6411-A2,5/5,3».',
+  gen: () => ({ o: reihen(), z: pick(['muss', 'darf', 'darfNicht'] as const) }),
+  draw: (p) => B.wellenende(p.z),
+  text: () => 'Am Wellenende steht die Angabe für eine Zentrierbohrung. Lies die Bezeichnung und das Zeichen davor.',
   asks: (p) => [
     wahl('a) Was bedeutet 2,5?', p.o[0], 'Führungsdurchmesser d₁', [['Senklochdurchmesser d₂', 'Der äussere Senklochdurchmesser steht hinter dem Schrägstrich.'], ['Bohrtiefe t₁', 'Die Tiefe steht nicht in der Bezeichnung.'], ['Wellendurchmesser', 'Die Welle ist viel grösser.']]),
     wahl('b) Was bedeutet A?', p.o[1], 'Form ohne Schutzsenkung', [['Form mit Schutzsenkung', 'Mit Schutzsenkung ist Form B.'], ['Form mit Radiusform', 'Mit Radius ist Form R.'], ['Form mit Gewindebohrung', 'Mit Gewinde ist Form D (DIN 332-2).']]),
@@ -247,9 +254,10 @@ const zl11 = task({
       ['Aufnahme für die Schraube beim Montieren', 'Für eine Schraube bräuchte es ein Gewinde (Form D).'],
       ['Aufnahme für die Passfeder beim Montieren', 'Die Passfeder liegt in der Nut.'],
     ]),
+    wahl('d) Was gilt für das fertige Teil?', p.o[3], ZB_REST[p.z][0], (Object.keys(ZB_REST) as (keyof typeof ZB_REST)[]).filter((k) => k !== p.z).map((k) => [ZB_REST[k][0], ZB_REST[k][1]] as [string, string])),
   ],
-  tipps: () => ['Bezeichnung nach NA S. 224: Form, d₁/d₂.', 'Form A = ohne Schutzsenkung, B = mit, R = Radiusform.'],
-  loesung: () => ['a) d₁ = 2,5 mm (Führungsdurchmesser), d₂ = 5,3 mm (äusserer Senklochdurchmesser).', 'b) A = ohne Schutzsenkung.', 'c) Die Welle wird zwischen Spitzen gedreht und auch geschliffen. So laufen alle Durchmesser genau rund.'],
+  tipps: () => ['Bezeichnung nach NA S. 224: Form, d₁/d₂.', 'Form A = ohne Schutzsenkung, B = mit, R = Radiusform.', 'Winkel = muss bleiben, nur Hinweislinie = darf bleiben, Winkel mit Querstrich = darf nicht bleiben.'],
+  loesung: (p) => ['a) d₁ = 2,5 mm (Führungsdurchmesser), d₂ = 5,3 mm (äusserer Senklochdurchmesser).', 'b) A = ohne Schutzsenkung.', 'c) Die Welle wird zwischen Spitzen gedreht und auch geschliffen. So laufen alle Durchmesser genau rund.', `d) ${ZB_REST[p.z][0]} ${ZB_REST[p.z][1]}`],
 });
 
 // ================================================================= Karte «angaben»: Schriftfeld und allgemeine Angaben

@@ -24,6 +24,6 @@ describe('Konstruktionsmethodik nach TopDesign', () => {
   it('Kapitel im Fach Zeichnungstechnik', () => {
     const k = FAECHER.find((f) => f.id === 'zeichnung')!.kapitel.find((x) => x.id === 'konstruktionsmethodik')!;
     expect(k.aufgaben.length).toBeGreaterThanOrEqual(40);
-    expect(new Set(k.aufgaben.map((t) => t.karte)).size).toBe(6);
+    expect(new Set(k.aufgaben.map((t) => t.karte)).size).toBe(7); // 6 Karten und die Probeklausur
   });
 });
