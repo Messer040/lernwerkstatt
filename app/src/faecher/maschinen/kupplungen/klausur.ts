@@ -201,7 +201,7 @@ export const KLAUSUR: Task[] = [
     tipps: () => ['Damit Klauen die Lücken treffen, müssen beide Hälften gleich schnell drehen.', 'Kraftschluss = Reibung.', 'Bauarten kraftschlüssig: Kegel-, Backen-, Scheibenkupplung.'],
     loesung: () => [
       'a) Formschlüssige Schaltkupplungen nur im Stillstand oder bei Synchronlauf (Gleichlauf) schalten.',
-      'Eine Kupplungshälfte ist auf der Welle axial verschiebbar. So greifen Klauen, Zähne oder Bolzen beim Schalten ineinander. Beispiele: Gänge im Zahnradgetriebe schalten, Antriebe im Stillstand zuschalten.',
+      'Eine Kupplungshälfte ist auf der Welle axial verschiebbar. So greifen Klauen, Zähne oder Bolzen beim Schalten ineinander. Anwendungen (Unterricht): Verpackungsanlagen, Förderanlagen, Handbohrmaschinen.',
       'b) Wissenswert: Kraftschlüssige Kupplungen übertragen das Drehmoment durch Reibung. Die Reibflächen müssen aufeinandergepresst werden.',
       'Kraftschlüssige Schaltkupplungen lassen sich auch im Betrieb schalten: mechanisch, elektrisch oder hydraulisch. Bauarten: Kegel-, Backen- und Scheibenkupplung.',
     ],

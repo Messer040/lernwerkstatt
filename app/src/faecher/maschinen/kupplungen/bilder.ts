@@ -52,6 +52,49 @@ const feder = (s: S, x1: number, x2: number, y: number, h = 8, n = 6) => {
 };
 const wellen = (s: S) => { welle(s, 90, 314); welle(s, 326, 550); };
 
+// ---------- Schemas der kraftschlüssigen Schaltkupplungen (Strichbild, eigene Darstellung) ----------
+export type Reib = 'kegel' | 'backen' | 'scheibe';
+export function reibschema(k: Reib): S {
+  const s = bild('Schema einer kraftschlüssigen Schaltkupplung', 320);
+  const cy = 160, W = { 'stroke-width': 2.5 };
+  const L = (x1: number, y1: number, x2: number, y2: number) => line(s, x1, y1, x2, y2, W);
+  const schwarz = (p: P[]) => s.append(el('polygon', { points: p.map(([x, y]) => `${x},${y}`).join(' '), fill: '#33404d', stroke: C.INK, 'stroke-width': 1.5 }));
+  const muffe = (x: number) => { for (const q of [-1, 1]) { L(x, cy + q * 22, x + 110, cy + q * 22); L(x + 80, cy + q * 22, x + 80, cy + q * 42); L(x + 110, cy + q * 22, x + 110, cy + q * 42); } };
+  const einAus = (x: number, y: number) => {
+    txt(s, x, y, 'Ein', { 'font-size': FS }); txt(s, x + 110, y, 'Aus', { 'font-size': FS });
+    for (const z of [x, x + 150]) line(s, x + 75, y + 22, z, y + 22, { stroke: C.L, 'stroke-width': 3, 'marker-end': ref(s, 'L') });
+  };
+  L(70, cy, 200, cy); // Antriebswelle
+  if (k === 'kegel') {
+    L(200, 50, 200, 270); L(300, 60, 300, 260);
+    for (const q of [-1, 1]) { schwarz([[200, cy + q * 110], [290, cy + q * 110], [200, cy + q * 94]]); schwarz([[240, cy + q * 98], [330, cy + q * 110], [330, cy + q * 98]]); }
+    L(300, cy - 98, 330, cy - 98); L(300, cy + 98, 330, cy + 98);
+    muffe(300); L(340, cy, 560, cy);
+    einAus(400, 62);
+  } else if (k === 'backen') {
+    L(200, 40, 200, 280); L(200, 40, 330, 40); L(200, 280, 330, 280); // Trommel
+    for (const q of [-1, 1]) {
+      kasten(s, 230, 268, cy + q * 108, cy + q * 46, '#f3e6c8');
+      kreis(s, 249, cy + q * 77, 7, '#fff');
+      L(249, cy + q * 77, 315, cy + q * 32); kreis(s, 315, cy + q * 32, 8, '#fff');
+      line(s, 290, cy + q * 70, 290, cy + q * 112, { stroke: C.L, 'stroke-width': 3, 'marker-end': ref(s, 'L') });
+    }
+    L(220, 60, 220, 260);
+    muffe(330); L(220, cy, 560, cy);
+    einAus(400, 62);
+  } else {
+    L(200, 40, 200, 280); L(200, 40, 340, 40); L(200, 280, 340, 280); // Gehäuse
+    for (const q of [-1, 1]) {
+      kasten(s, 236, 256, cy + q * 120, cy + q * 46, '#33404d');
+      feder(s, 262, 330, cy + q * 105, 7, 5);
+      L(330, cy + q * 120, 330, cy + q * 70); L(330, cy + q * 70, 380, cy + q * 70);
+    }
+    L(256, cy - 30, 256, cy + 30); muffe(256); L(270, cy, 560, cy);
+    einAus(400, 62);
+  }
+  return s;
+}
+
 // ---------- nicht schaltbar ----------
 function flansch(bolzen: 'schraube' | 'huelse' | 'brech' | 'gebrochen'): S {
   const s = bild('Kupplung im Schnitt');

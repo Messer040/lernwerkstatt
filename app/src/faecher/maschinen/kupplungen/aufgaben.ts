@@ -552,6 +552,61 @@ const LISTE: Task[] = [
     tipps: () => ['Prüfe Bauart, Kraftübertragung und Eigenschaft einzeln.', 'Gummi erträgt keine Hitze. Federn und Balg aus Metall schon.', 'Kegelhülse klemmt: kraftschlüssig.'],
     loesung: (p) => { const f0 = FEHLER[p.i], z = ACHT.find((x) => x.name === f0.name)!; return [`Richtig ist: ${code(z)}. ${f0.r}.`, z.grund]; },
   }),
+  // ---------- Schaltkupplungen formschlüssig / kraftschlüssig (Unterricht 16.12.2026) ----------
+  task({
+    id: 'ku34', karte: 'schalt', stufe: 2, familie: 'bild', title: 'Bauarten kraftschlüssiger Schaltkupplungen', src: 'nach Machine World S. 166, Bauarten',
+    gen: () => ({ k: pick([0, 1, 2]), o: ord(4, 3, 3) }),
+    draw: (p) => B.reibschema(REIB[p.k].k),
+    text: () => 'Das Schema zeigt eine kraftschlüssige Schaltkupplung. Links die Antriebswelle, rechts die Schaltmuffe.',
+    asks: (p) => {
+      const r = REIB[p.k];
+      return [
+        W('a) Bauart', p.o[0], r.name, [...REIB.filter((x) => x !== r).map((x) => [x.name, `${x.name}: ${x.merk}`] as [string, string]), ['Klauenkupplung', 'Sie ist formschlüssig: Klauen greifen ineinander. Hier pressen Reibflächen.']]),
+        W('b) Übertragung des Drehmoments', p.o[1], 'durch Reibung: Die Reibflächen werden aufeinandergepresst', [
+          ['durch Klauen, Zähne oder Bolzen, die ineinandergreifen', 'Das ist Formschluss.'],
+          ['durch Öl zwischen Pumpen- und Turbinenrad', 'Das ist die Strömungskupplung.'],
+        ]),
+        W('c) Schalten', p.o[2], 'auch im Betrieb: mechanisch, elektrisch oder hydraulisch', [
+          ['nur im Stillstand oder bei Synchronlauf (Gleichlauf)', 'Das gilt für formschlüssige Schaltkupplungen.'],
+          ['gar nicht: Sie ist immer verbunden', 'Das sind die nicht schaltbaren Kupplungen.'],
+        ]),
+      ];
+    },
+    tipps: () => ['Kegelkupplung: zwei kegelige Reibflächen. Backenkupplung: Backen werden nach aussen an eine Trommel gedrückt.', 'Scheibenkupplung: Federn pressen eine Scheibe an.', 'Kraftschluss = Reibung. Darum geht Schalten auch im Betrieb.'],
+    loesung: (p) => { const r = REIB[p.k]; return [`a) ${r.name}: ${r.merk}`, 'b) Kraftschlüssige Kupplungen übertragen das Drehmoment durch Reibung. Die Reibflächen müssen aufeinandergepresst werden.', 'c) Kraftschlüssige Schaltkupplungen lassen sich auch im Betrieb schalten: mechanisch, elektrisch oder hydraulisch.']; },
+  }),
+  task({
+    id: 'ku35', karte: 'schalt', stufe: 1, familie: 'begruenden', title: 'Formschlüssige Schaltkupplung: Aufbau und Einsatz', src: 'nach Machine World S. 166, Unterricht 16.12.2026',
+    gen: () => ({ o: ord(4, 4, 4) }),
+    draw: () => B.klauen(false),
+    text: () => 'Eine formschlüssige Schaltkupplung (hier eine Klauenkupplung) ist ausgekuppelt.',
+    asks: (p) => [
+      W('a) Damit man schalten kann, …', p.o[0], 'ist eine Hälfte auf der Welle axial verschiebbar', [
+        ['sind beide Hälften fest mit ihren Wellen verbunden', 'Dann könnten die Klauen nie ineinandergefügt werden.'],
+        ['werden Reibflächen aufeinandergepresst', 'Das ist Kraftschluss.'],
+        ['ist eine Hälfte aus Gummi', 'Gummi hat eine elastische, nicht schaltbare Kupplung.'],
+      ]),
+      W('b) Geschaltet wird …', p.o[1], 'nur im Stillstand oder bei Synchronlauf (Gleichlauf)', [
+        ['jederzeit, auch unter voller Last', 'Das geht nur kraftschlüssig. Klauen würden aufeinanderschlagen.'],
+        ['von selbst bei zu grossem Drehmoment', 'Das macht eine Sicherheitskupplung.'],
+        ['von selbst ab einer bestimmten Drehzahl', 'Das macht eine Fliehkraftkupplung.'],
+      ]),
+      W('c) Anwendungen', p.o[2], 'Verpackungsanlagen, Förderanlagen, Handbohrmaschinen', [
+        ['Anfahren eines Autos unter Last', 'Dafür braucht es Reibung: Einscheibenkupplung.'],
+        ['Überlastschutz an Landmaschinen', 'Dafür nimmt man eine Rutschkupplung.'],
+        ['Anfahren grosser Massen wie Bagger', 'Dafür nimmt man eine Strömungskupplung.'],
+      ]),
+    ],
+    tipps: () => ['Klauen, Zähne oder Bolzen müssen ineinandergefügt werden. Etwas muss sich also bewegen.', 'Treffen die Klauen die Lücken, wenn die Drehzahlen verschieden sind?', 'Anwendungen aus dem Unterricht: drei Anlagen und Maschinen, die oft im Stillstand zugeschaltet werden.'],
+    loesung: () => ['a) Eine Kupplungshälfte ist auf der Welle axial verschiebbar. So werden Klauen, Zähne oder Bolzen beim Schalten ineinandergefügt. Die andere Hälfte ist fest mit ihrer Welle verbunden.', 'b) Nur im Stillstand oder bei Synchronlauf (Gleichlauf).', 'c) Verpackungsanlagen, Förderanlagen, Handbohrmaschinen (Unterricht 16.12.2026).'],
+  }),
+];
+
+/** Bauarten der kraftschlüssigen Schaltkupplungen (MW S. 166). */
+const REIB: { k: B.Reib; name: string; merk: string }[] = [
+  { k: 'kegel', name: 'Kegelkupplung', merk: 'Zwei kegelige Reibflächen werden ineinandergeschoben.' },
+  { k: 'backen', name: 'Backenkupplung', merk: 'Hebel drücken Backen nach aussen an eine Trommel.' },
+  { k: 'scheibe', name: 'Scheibenkupplung', merk: 'Federn pressen eine Reibscheibe an die Gegenfläche.' },
 ];
 
 /** Alle Kürzel-Kombinationen, die vorkommen oder nahe liegen. */

@@ -32,6 +32,7 @@ export const WISSEN: Wissen[] = [
   w('stroemung', 'begriff', 'Strömungskupplung', 'Das Pumpenrad (treibend) schleudert Öl nach aussen. Das Öl treibt das Turbinenrad an. Die Räder berühren sich nicht: weiches Anfahren, kein Verschleiss, aber immer etwas Schlupf. Mit Leitrad wird sie zum Drehmomentwandler. Im Bild: 1 Pumpenrad, 2 Turbinenrad, 3 Gehäuse mit Öl, 4 Leitrad.', { bild: 'ku-stroemung', formel: 's = (n_1 − n_2) : n_1' }),
   { ...w('471', 'lehrer', 'Aufgabe 4.7.1: Lösungen aus dem Unterricht', '<b>S</b> starr, <b>D</b> drehstarr, <b>E</b> elastisch · <b>F</b> formschlüssig, <b>K</b> kraftschlüssig · <b>V</b> vibrationsdämpfend, <b>T</b> für höhere Temperaturen.<br>' + ACHT.map((z) => `${z.name}: <b>${code(z)}</b>`).join('<br>') + '<br>Merke: Gummi nur V. Metallfeder und Metallbalg: V und T. Nur die Kegelhülse klemmt: K.'), quelle: 'Machine World Aufgabe 4.7.1, Lösungen von Elias aus dem Unterricht, 16.12.2026', datum: '2026-12-16' },
   { ...w('fachwoerter', 'begriff', 'Fachwörter der nicht schaltbaren Kupplungen', TEILE.map((g) => `<b>${g.k}:</b> ${g.teile.map((t) => `${t[0]} (${t[1]})`).join(', ')}`).join('<br>')), quelle: 'Machine World Aufgabe 4.7.1, Beschriftungen der Bilder, 16.12.2026', datum: '2026-12-16' },
+  { ...w('schalt-form-kraft', 'lehrer', 'Schaltkupplungen: formschlüssig und kraftschlüssig', '<b>Formschlüssig</b> (Klauen, Zähne, Bolzen): nur im Stillstand oder bei Synchronlauf (Gleichlauf) schalten. Eine Hälfte ist auf der Welle axial verschiebbar, die andere fest. Anwendungen: Verpackungsanlagen, Förderanlagen, Handbohrmaschinen.<br><b>Kraftschlüssig</b>: Reibung überträgt, die Reibflächen werden aufeinandergepresst. Auch im Betrieb schaltbar: mechanisch, elektrisch oder hydraulisch. Bauarten: Kegel-, Backen-, Scheibenkupplung.', { bild: 'ku-backen' }), quelle: 'Machine World S. 166, Unterricht 16.12.2026', datum: '2026-12-16' },
   { ...w('topfgelenk', 'bild', 'Topfgelenkkupplung', 'Kugeln im Kugelkäfig laufen zwischen Kugelstern (innen, auf der Welle) und Kugelschale (aussen). Drehstarr, formschlüssig, im Winkel beweglich. Kürzel D, F, T.', { bild: 'ku-topfgelenk' }), datum: '2026-12-16' },
   { ...w('metallfeder', 'bild', 'Metallfederkupplung', 'Schraubenfedern liegen am Umfang zwischen den Anschlägen von Nabe und Aussenring. Sie federn in Drehrichtung. Kürzel E, F, V, T.', { bild: 'ku-metallfeder' }), datum: '2026-12-16' },
 ];
@@ -41,6 +42,7 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'ku-baum': () => B.baum(),
   'ku-bogenzahn': () => B.kupplungsbild('bogenzahn'),
   'ku-wulst': () => B.kupplungsbild('wulst'),
+  'ku-backen': () => B.reibschema('backen'),
   'ku-topfgelenk': () => B.kupplungsbild('topfgelenk'),
   'ku-metallfeder': () => B.kupplungsbild('metallfeder'),
   'ku-klauen': () => B.klauen(true),
@@ -83,5 +85,7 @@ export const BEGRIFFE: Begriff[] = [
   q('Welche geschlitzte Hülse klemmt bei einer Schalenkupplung beide Wellenenden?', 'Kegelhülse', 'Schrauben ziehen die Ringe über die Klemmflächen auf die Hülse. Reibung überträgt das Moment.', { bsp: 'Schalenkupplung mit Kegelhülse = S, K, T.', falle: 'Die einzige der acht Kupplungen aus 4.7.1 mit K.' }),
   q('Welches Teil verbindet beim Kreuzgelenk die zwei Gelenkgabeln?', 'Zapfenkreuz', 'Ein Kreuz mit vier Zapfen. Zwei Zapfen sitzen in jeder Gabel.', { bsp: 'Kreuzgelenk an Gelenkwelle = D, F, T.', bild: () => B.kupplungsbild('kreuzgelenk') }),
   q('Welches Teil macht eine Gelenkwelle länger oder kürzer?', 'Schiebestück', 'Es gleicht Längenänderungen aus, wenn sich der Abtrieb bewegt.'),
+  q('Welche drei Bauarten kraftschlüssiger Schaltkupplungen gibt es?', 'Kegel-, Backen- und Scheibenkupplung', 'Alle übertragen durch Reibung und lassen sich im Betrieb schalten.', { bild: () => B.reibschema('kegel') }),
+  q('Wo setzt man formschlüssige Schaltkupplungen ein (Unterricht)?', 'Verpackungsanlagen, Förderanlagen, Handbohrmaschinen', 'Sie werden im Stillstand oder bei Gleichlauf geschaltet. Eine Hälfte ist axial verschiebbar.', { bild: () => B.klauen(false) }),
   q('Welche zwei nicht schaltbaren Kupplungen aus 4.7.1 sind vibrationsdämpfend und für höhere Temperaturen geeignet?', 'Metallfeder- und Metallbalgkupplung', 'Sie federn (V) und sind ganz aus Metall (T). Beide: E, F, V, T.', { falle: 'Die Gummihülsenkupplung dämpft auch, verträgt aber keine Hitze: E, F, V.' }),
 ];
