@@ -257,7 +257,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Was bedeutet <b>${MIT_KENN[p.i].k}</b>?`,
     asks: (p) => { const o = andere(MIT_KENN.map((_, j) => j), p.i, 3); return [wahl('Bedeutung', [MIT_KENN[p.i].heisst, ...o.map((j) => MIT_KENN[j].heisst)], ['', ...o.map((j) => `Das wäre ${MIT_KENN[j].k}.`)], p.p)]; },
     tipps: () => ['Die Buchstaben nach dem Bindestrich sind Kennbuchstaben für Eigenschaften.', 'U weichmacherfrei, P weichmacherhaltig, H hoch, L niedrig, D Dichte.', 'E verschäumt, I schlagzäh, X vernetzt.'],
-    loesung: (p) => [`${MIT_KENN[p.i].k}: <b>${MIT_KENN[p.i].heisst}</b>.`, `Kennbuchstaben (TB S. 193): ${MIT_KENN[p.i].zusatz.split('').map((c) => `${c} = ${({ U: 'weichmacherfrei', P: 'weichmacherhaltig', H: 'hoch', D: 'Dichte', L: 'niedrig', E: 'verschäumt', I: 'schlagzäh', X: 'vernetzt' } as Record<string, string>)[c]}`).join(', ')}.`],
+    loesung: (p) => [`${MIT_KENN[p.i].k}: <b>${MIT_KENN[p.i].heisst}</b>.`, `Kennbuchstaben (TB S. 193): ${MIT_KENN[p.i].zusatz.split('').map((c) => `${c} = ${({ U: 'weichmacherfrei', P: 'weichmacherhaltig', H: 'hoch', D: 'Dichte', L: 'niedrig', E: 'verschäumt', I: 'schlagzäh', X: 'vernetzt' } as Record<string, string>)[c]}`).join(', ')}.`, ...(MIT_KENN[p.i].zusatz === 'HD' ? [`Schreibweise nach Normen-Auszug S. 367: ${MIT_KENN[p.i].k}. Das Tabellenbuch schreibt auch «${MIT_KENN[p.i].k.replace('-', ' ')}».`] : [])],
     loesungsbild: (p) => B.kurz(MIT_KENN[p.i].k, NAMEN),
   }),
 

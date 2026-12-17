@@ -1,5 +1,6 @@
 // Kapitel «Umformen und Schneiden» (Paket P47, 12.12.2026). Viertes Kapitel im Fach Fertigungstechnik.
 // Quellen: Fachkunde Metall S. 111–130; Tabellenbuch Metall S. 379–391; Rechenbuch Metall S. 239–251; Normen-Auszug S. 199–204.
+// Schnittqualität ISO 9013 / SN 214001 (Karte qualitaet, 17.12.2026): NA S. 199–204, TB S. 405.
 // Verwandt (nicht doppelt): gestreckte Länge und Ausgleichswert in Physik › Biegen; Werkstoffkennwerte R_e, R_m in Werkstofftechnik.
 import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
@@ -11,7 +12,7 @@ const fo = (s: string) => eq(alsHtml(s));
 export const umformen: Kapitel = {
   id: 'umformen',
   title: 'Umformen und Schneiden',
-  kurz: 'Umformbereich, Kalt- und Warmumformen, Biegeverfahren, Mindestbiegeradius, Rückfederung, Tiefziehen (Zuschnitt, Ziehverhältnis, Ziehspalt, Kräfte), Schneidkraft, Pressen, Schneidspalt, Schneidwerkzeuge, Streifenausnutzung, Strahlschneiden',
+  kurz: 'Umformbereich, Kalt- und Warmumformen, Biegeverfahren, Mindestbiegeradius, Rückfederung, Tiefziehen (Zuschnitt, Ziehverhältnis, Ziehspalt, Kräfte), Schneidkraft, Pressen, Schneidspalt, Schneidwerkzeuge, Streifenausnutzung, Strahlschneiden, Schnittqualität (ISO 9013, Wasserstrahl Q1–Q5)',
   formeln: [
     { name: 'Rückfederung', f: `${fo('α_1 = [α_2|k_R]')} &nbsp; ${fo('r_1 = k_R · (r_2 + 0,5 · s) − 0,5 · s')}`, g: 'α_1, r_1 am Werkzeug, α_2, r_2 am Werkstück, k_R = Rückfederungsfaktor aus der Tabelle (r_2 : s). Zuschnitt (gestreckte Länge): Physik › Biegen' },
     { name: 'Zuschnittdurchmesser (Zylinder ohne Rand)', f: fo('D = √(d² + 4 · d · h)'), g: 'Mit Rand: D = √(d_2² + 4 · d_1 · h), d_2 = Randdurchmesser. Fläche des Zuschnitts = Fläche des Ziehteils' },
@@ -34,6 +35,7 @@ export const umformen: Kapitel = {
     { id: 'werkzeug', title: 'Schneidspalt und Schneidwerkzeuge', ziel: 'Du bestimmst den Schneidspalt, rechnest Stempel- und Plattenmasse und wählst Werkzeug und Führung.', hilfreich: ['schneidkraft'] },
     { id: 'streifen', title: 'Streifenmasse und Ausnutzung', ziel: 'Du rechnest Streifenbreite, Vorschub und Ausnutzungsgrad, ein- und zweireihig.' },
     { id: 'strahl', title: 'Strahlschneiden', ziel: 'Du unterscheidest Brenn-, Plasma-, Laser- und Wasserstrahlschneiden, wählst das passende Verfahren und rechnest die Schneidzeit.' },
+    { id: 'qualitaet', title: 'Schnittqualität: ISO 9013 und Wasserstrahl', ziel: 'Du liest die Angabe ISO 9013-231 und «wasserstrahlgeschnitten Q3», rechnest u und Rz5, ordnest einen Messwert einem Bereich zu und liest Grenzabmasse ab.', hilfreich: ['strahl'] },
   ],
   erkl: {
     lesen: [

@@ -32,6 +32,8 @@ export const WISSEN: Wissen[] = [
   w('brenn', T4, 'begriff', 'Autogenes Brennschneiden', 'Heizflamme erwärmt auf Zündtemperatur (ca. 1200 °C, unter dem Schmelzpunkt), Schneidsauerstoff verbrennt den Stahl und bläst die Schlacke aus. Nur un- und niedriglegierte Stähle, 5 … 1000 mm. Markierungen senkrecht: richtig. Schräg: zu schnell. Schlackenbart unten: zu langsam.', `${FK('127')}, ${NA('200')}`, { bild: 'um-brenn' }),
   w('plasma-laser', T4, 'begriff', 'Plasma- und Laserschneiden', 'Plasma: Lichtbogen macht das Gas zu Plasma (Fachkunde bis ca. 30 000 °C, Normen-Auszug bis 50 000 °C), für legierte Stähle und NE-Metalle 1 … 100 mm, Fuge oben breiter. Laser: gebündeltes Licht, sehr glatter Schnitt; Schmelzschneiden mit N₂ oder Ar, Brennschneiden mit O₂; Stahl bis etwa 12 mm.', `${FK('128–129')}, ${NA('200–201')}`, { bild: 'um-laser' }),
   w('wasser', T4, 'begriff', 'Wasserstrahl und Vergleich', 'Wasser mit ca. 4000 bar, Strahl 0,1 … 0,5 mm, meist mit Quarzsand (AWJ). Alle Stoffe, keine Wärme, kein Verzug. Genauigkeit nach Normen-Auszug: Plasma ±0,3 … 3, Brennschneiden ±0,5 … 2, Wasser und Laser ±0,02 … 1, Drahterodieren ±0,001 … 0,1 mm.', `${FK('130')}, ${NA('200–203')}`, { bild: 'um-wasser' }),
+  w('iso9013', T4, 'formel', 'Schnittqualität thermischer Schnitte (ISO 9013)', 'Gilt für Brenn-, Plasma- und Laserschneiden. Angabe an der Kontur oder über dem Schriftfeld, z. B. «ISO 9013-231»: 1. Ziffer = Bereich der Rechtwinkligkeits- oder Neigungstoleranz u, 2. Ziffer = Bereich der gemittelten Rautiefe Rz5, 3. Ziffer = Toleranzklasse der Grenzabmasse. u wird im Bereich A gemessen: Schnittdicke a ohne die angeschmolzenen Streifen Δa oben und unten. u = Grundwert + Faktor · a, Bereiche 1–3: 0,05 + 0,003 · a, 0,15 + 0,007 · a, 0,4 + 0,01 · a (mm). Rz5 nach Tabellenbuch: 10 + 0,6 · a, 40 + 0,8 · a, 70 + 1,2 · a, 110 + 1,8 · a (µm). Hinweis: Der Normen-Auszug hat für u 5 Bereiche (4: 0,8 + 0,02 · a, 5: 1,2 + 0,035 · a), das Tabellenbuch nur 4 (sein Bereich 4 = 1,2 + 0,035 · a). Für Rz5 druckt der Normen-Auszug 10 + 0,06 · a, 40 + 0,08 · a und 100 + 1,8 · a. Gerechnet wird nach Tabellenbuch. Grenzabmasse Toleranzklasse 1: Tabelle nach Dicke und Nennmass, z. B. s = 5 mm, Nennmass 35 … 125 mm: ± 0,4 mm.', `${NA('199–202')}, ${TB('405')}`, { bild: 'um-kante' }),
+  w('wasser-q', T4, 'merksatz', 'Qualitätsstufen beim Wasserstrahlschneiden (SN 214001)', '5 Stufen, Q5 am feinsten, Q1 am gröbsten. Ra höchstens: Q5 3,2, Q4 6,3, Q3 12,5, Q2 25, Q1 50 µm. Winkelfehler u: Q5 < 0,05, Q4 < 0,10, Q3 < 0,20, Q2 < 0,30, Q1 > 0,30 mm. Je dicker das Werkstück, desto weniger feine Stufen sind erreichbar; die Schneidgeschwindigkeit bestimmt die Stufe stark. Angabe mit dem Oberflächensymbol (ISO 1302), z. B. «wasserstrahlgeschnitten Q3» und darunter «Ra 12,5». Drahterodieren: Toleranzen und Schnittqualität werden zwischen Hersteller und Anwender vereinbart.', `${NA('201')}, ${NA('203–204')}`, { bild: 'um-wasser-q' }),
   w('verweis', T1, 'merksatz', 'Mehr dazu in anderen Kapiteln', 'Gestreckte Länge und Ausgleichswert beim Biegen: Physik › Biegen. Streckgrenze und Zugfestigkeit: Werkstofftechnik. Scherspannung τ_a = F : S: Werkstofftechnik › Festigkeit.', 'Lernwerkstatt'),
 ];
 
@@ -50,6 +52,8 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'um-brenn': () => B.strahlschneiden('brenn'),
   'um-laser': () => B.strahlschneiden('laser'),
   'um-wasser': () => B.strahlschneiden('wasser'),
+  'um-kante': () => B.schnittkante(),
+  'um-wasser-q': () => B.schnittAngabe({ oben: 'wasserstrahlgeschnitten Q3', unten: 'Ra 12,5' }),
 };
 
 /** Formel ohne Zahlen für Aufgaben, deren Lösungsweg mit Zahlen beginnt. Leere Liste = Tabellenwert, keine Formel. */
@@ -72,4 +76,7 @@ export const FORMELN: Record<string, string[]> = {
   um42: ['B = b + a_1 + a_2', 'V = ℓ + e', 'η = R · A : (V · B)'],
   um43: ['V = d + e', 'a_R = (d + e) · √3 : 2', 'B = d + a_R + 2 · a', 'η = R · A : (V · B)'],
   um47: ['L = 2 · (a + b) + n · π · d', 't = L : v'],
+  um56: ['u = Grundwert + Faktor · a', 'Rz5 = Grundwert + Faktor · a'],
+  um57: ['u = Grundwert + Faktor · a'],
+  um59: [],
 };

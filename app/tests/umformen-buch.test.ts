@@ -7,6 +7,7 @@ import {
   arbeitDauer, arbeitEinzel, ausnutzung, fZul, kr, minBiegeStahl, niederhalterD, plattenMass, radiusWerkzeug, scherfest, schneidarbeit,
   schneidkraft, schneidspalt, stempelMass, streifenbreite, tiefziehkraft, vorschub, winkelWerkzeug, ziehringRadius, ziehspalt, zuege,
   halbbogen, kraefteMitte, zuschnitt, zuschnittKegel, zuschnittKugelRand, zuschnittRand, zuschnittStufe, K_SPALT, ZIEH,
+  Q_WASSER, grenzTK1, rz5, uBereich, uToleranz,
 } from '../src/faecher/fertigung/umformen/rechnen';
 
 const kap = findeKapitel('fertigung', 'umformen')!;
@@ -161,5 +162,19 @@ describe('Umformen: Kegeleinsatz, einstellbarer Hub, Linienschwerpunkt', () => {
     expect(halbbogen(7.5).l).toBeCloseTo(23.56, 2);
     const w = werte('um54');
     expect(w[0]).toBeCloseTo(23.6, 1); expect(w[1]).toBeCloseTo(9.8, 1); expect(w[2]).toBeCloseTo(118.6, 1); expect(w[3]).toBeCloseTo(23.5, 1);
+  });
+
+  it('Schnittqualität ISO 9013 und Wasserstrahl (TB S. 405, NA S. 201–204)', () => {
+    // TB-Beispiel: s = 12 mm, u = 1,2 + 0,035 · s = 1,62 mm (TB-Bereich 4 = NA-Bereich 5), Rz5 = 110 + 1,8 · s = 131,6 µm
+    expect(uToleranz(5, 12)).toBeCloseTo(1.62, 3);
+    expect(rz5(4, 12)).toBeCloseTo(131.6, 3);
+    expect(uToleranz(3, 12)).toBeCloseTo(0.52, 3);
+    expect(uBereich(0.12, 8)).toBe(2);
+    // Grenzabmasse Toleranzklasse 1, gleiche Werte in NA Tab. 202/4 und TB S. 405
+    expect(grenzTK1(12, 450)).toBe(1.0);
+    expect(grenzTK1(5, 100)).toBe(0.4);
+    expect(grenzTK1(2, 200)).toBe(0.3);
+    // NA Fig. 204/1: wasserstrahlgeschnitten Q3 mit Ra 12,5
+    expect(Q_WASSER[3].ra).toBe(12.5);
   });
 });

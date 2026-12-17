@@ -2,6 +2,7 @@
 // Farben: Kräfte magenta (C.F), Längen blau (C.L), Geschwindigkeit/Bewegung orange (C.V), Arbeit/Energie orange.
 // Werkzeuge im Schnitt schraffiert, Werkstück (Blech) stahlblau.
 import { blatt, C, el, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { symbol as oberSymbol } from '../../zeichnung/oberflaeche/bilder';
 import { BP, bpBlatt, e as bpE, glanz, metall, strahl as bpStrahl, titel as bpTitel } from '../../../core/draw/blueprint';
 
 type S = SVGSVGElement;
@@ -591,5 +592,59 @@ export function brennFehler(fall: 'gut' | 'schnell' | 'langsam'): S {
   bewegung(s, 420, 40, 540, 40);
   txt(s, 410, 48, 'Vorschub', { 'text-anchor': 'end', fill: C.V, 'font-weight': 600 });
   txt(s, 320, 260, 'Oberkante oben, Unterkante unten', { 'text-anchor': 'middle', fill: C.GRAU });
+  return gross(s);
+}
+
+// ======================= Schnittqualität (ISO 9013, SN 214001), 17.12.2026 =======================
+
+export type KantenGroesse = 'u' | 'da' | 'a' | 'A';
+/** Thermisch geschnittene Kante im Schnitt (Senkrechtschnitt, nach NA Fig. 202/1, eigene Zeichnung):
+ *  Schnittdicke a, Schnittdickenverminderung Δa oben und unten, Bereich A, Toleranz u (zwei parallele Linien um die Schnittfläche).
+ *  `frage` ersetzt eine Beschriftung durch «?». Eigene Beschriftungen über `lbl`. */
+export function schnittkante(o: { frage?: KantenGroesse; lbl?: Partial<Record<KantenGroesse, string>> } = {}): S {
+  const s = blatt(340, 'Thermisch geschnittene Kante im Schnitt');
+  const t = (k: KantenGroesse, std: string) => (o.frage === k ? '?' : o.lbl?.[k] ?? std);
+  const yo = 60, yu = 260, da = 18, x1 = 352, x2 = 384;
+  // Werkstück mit Bruchkante links, angeschmolzene Ecken und schräge Schnittfläche rechts
+  pfad(s, `M 120 ${yo} L ${x1 - 6} ${yo} Q ${x1 + 2} ${yo + 2} ${x1 + 2} ${yo + da} L ${x2 - 2} ${yu - da} Q ${x2 - 2} ${yu} ${x2 - 14} ${yu} L 120 ${yu} L 128 ${yu - 50} L 112 ${yu - 100} L 128 ${yu - 150} Z`, { fill: BLECH, stroke: BLECHRAND, 'stroke-width': 1.8 });
+  // Toleranzzone u: zwei Parallelen um die Schnittfläche im Bereich A
+  for (const x of [x1, x2]) line(s, x, yo - 6, x, yu + 46, { stroke: C.GRAU, 'stroke-dasharray': '8 5' });
+  const yU = yu + 36;
+  line(s, x1 - 44, yU, x1, yU, { stroke: C.L, 'stroke-width': 1.4, 'marker-end': ref(s, 'D') });
+  line(s, x2 + 44, yU, x2, yU, { stroke: C.L, 'stroke-width': 1.4, 'marker-end': ref(s, 'D') });
+  line(s, x1, yU, x2, yU, { stroke: C.L, 'stroke-width': 1.4 });
+  txt(s, x2 + 52, yU + 7, t('u', 'u'), { fill: C.L, 'font-weight': 600 });
+  // Schnittdickenverminderung Δa oben und unten (Pfeile von aussen)
+  const xd = 430;
+  for (const [ya, yb] of [[yo, yo + da], [yu - da, yu]]) {
+    line(s, x2 + 6, ya, xd + 12, ya, { stroke: C.L, 'stroke-width': 1 });
+    line(s, x2 + 6, yb, xd + 12, yb, { stroke: C.L, 'stroke-width': 1 });
+    line(s, xd, ya - 30, xd, ya, { stroke: C.L, 'stroke-width': 1.4, 'marker-end': ref(s, 'D') });
+    line(s, xd, yb + 30, xd, yb, { stroke: C.L, 'stroke-width': 1.4, 'marker-end': ref(s, 'D') });
+  }
+  txt(s, xd + 20, yo + da / 2 + 7, t('da', 'Δa'), { fill: C.L, 'font-weight': 600 });
+  txt(s, xd + 20, yu - da / 2 + 7, t('da', 'Δa'), { fill: C.L, 'font-weight': 600 });
+  // Bereich A zwischen den beiden Δa
+  const xa = 540;
+  line(s, xa, yo + da, xa, yu - da, { stroke: C.INK, 'stroke-width': 1.6 });
+  for (const y of [yo + da, yu - da]) line(s, xa - 8, y, xa + 8, y, { stroke: C.INK, 'stroke-width': 1.6 });
+  txt(s, xa + 16, (yo + yu) / 2 + 7, t('A', 'A'), { 'font-weight': 700 });
+  // Schnittdicke a links
+  massV(s, yo, yu, 70, t('a', 'a'), 120);
+  // Schnittfläche benennen
+  line(s, (x1 + x2) / 2 - 2, 150, 250, 26, { stroke: C.GRAU });
+  name(s, 250, 22, 'Schnittfläche', 'end');
+  return gross(s);
+}
+
+/** Werkstück in der Draufsicht mit Oberflächensymbol an der Schnittkante (nach NA Fig. 201 und 204/1, eigene Zeichnung).
+ *  `oben` steht über der Bezugslinie (z. B. «ISO 9013-231» oder «wasserstrahlgeschnitten Q3»), `unten` darunter (z. B. «Ra 12,5»). */
+export function schnittAngabe(o: { oben: string; unten?: string }): S {
+  const s = blatt(300, 'Angabe der Schnittqualität in der Zeichnung');
+  // Platte mit Ausklinkung und Loch, Kontur geschnitten
+  pfad(s, 'M 70 170 L 300 170 L 300 210 L 380 210 L 380 170 L 570 170 L 570 280 L 70 280 Z', { fill: BLECH, stroke: BLECHRAND, 'stroke-width': 1.8 });
+  s.append(el('circle', { cx: 480, cy: 235, r: 22, fill: '#fff', stroke: BLECHRAND, 'stroke-width': 1.8 }));
+  const lang = Math.max(o.oben.length, (o.unten ?? '').length);
+  oberSymbol(s, 150, 170, { verf: o.oben, ra: o.unten, w: Math.min(100, 6 + lang * 3.2), k: 4, fs: 22 });
   return gross(s);
 }

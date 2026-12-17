@@ -187,3 +187,44 @@ export const reihenAbstand = (d: number, e: number) => ((d + e) * Math.sqrt(3)) 
 
 /** Schneidzeit t = Schnittlänge : Schneidgeschwindigkeit in min (L in mm, v in mm/min). */
 export const schneidzeit = (L: number, v: number) => L / v;
+
+// ---------- Schnittqualität (ISO 9013, SN 214001), 17.12.2026 ----------
+// NA S. 199–204 (Normen-Auszug), TB S. 405 (Tabellenbuch). Gerechnet wird nach TB, wo sich die Bücher widersprechen.
+
+/** Rechtwinkligkeits- oder Neigungstoleranz u = c_0 + c_1 · a in mm, Bereiche 1–5 (NA Tab. 202/1). TB S. 405 hat nur 4 Bereiche: 1–3 gleich, TB-Bereich 4 = NA-Bereich 5. */
+export const U_BEREICH: [number, number][] = [[0.05, 0.003], [0.15, 0.007], [0.4, 0.01], [0.8, 0.02], [1.2, 0.035]];
+/** Gemittelte Rautiefe Rz5 = c_0 + c_1 · a in µm (a in mm), Bereiche 1–4 nach TB S. 405 (gerechnet wird damit). */
+export const RZ_TB: [number, number][] = [[10, 0.6], [40, 0.8], [70, 1.2], [110, 1.8]];
+/** Dieselbe Tabelle im Normen-Auszug (NA Tab. 202/2): Bereich 3 gleich, 1, 2 und 4 anders gedruckt. */
+export const RZ_NA: [number, number][] = [[10, 0.06], [40, 0.08], [70, 1.2], [100, 1.8]];
+/** u in mm für Bereich b (1–5) und Schnittdicke a in mm. */
+export const uToleranz = (b: number, a: number) => U_BEREICH[b - 1][0] + U_BEREICH[b - 1][1] * a;
+/** Rz5 in µm für Bereich b (1–4) und Schnittdicke a in mm (TB). */
+export const rz5 = (b: number, a: number) => RZ_TB[b - 1][0] + RZ_TB[b - 1][1] * a;
+/** Bester (kleinster) Bereich 1–5, den ein gemessenes u bei der Dicke a einhält; 6 = keiner. */
+export const uBereich = (u: number, a: number) => { for (let b = 1; b <= 5; b++) if (u <= uToleranz(b, a) + 1e-9) return b; return 6; };
+
+/** Grenzabmasse ± in mm für Nennmasse, Toleranzklasse 1 (NA Tab. 202/4; TB S. 405 gleich, dort nur 35 … 1000 mm). null = kein Wert. */
+export const TK1_DICKE = [1, 3.15, 6.3, 10, 50, 100];
+export const TK1_NENN = [3, 10, 35, 125, 315, 1000, 2000, 4000];
+export const TK1: (number | null)[][] = [
+  [0.04, 0.1, 0.1, 0.2, 0.2, 0.3, 0.3, 0.3],
+  [0.1, 0.2, 0.2, 0.3, 0.3, 0.4, 0.4, 0.4],
+  [0.3, 0.3, 0.4, 0.4, 0.5, 0.5, 0.5, 0.6],
+  [null, 0.5, 0.6, 0.6, 0.7, 0.7, 0.7, 0.8],
+  [null, 0.6, 0.7, 0.7, 0.8, 1.0, 1.6, 2.5],
+  [null, null, 1.3, 1.3, 1.4, 1.7, 2.2, 3.1],
+];
+/** Spaltenindex (Nennmass) bzw. Zeilenindex (Dicke): erstes «bis»-Mass, das ≥ x ist. */
+const bisIndex = (grenzen: number[], x: number) => grenzen.findIndex((g) => x <= g);
+/** Grenzabmass ± für Dicke s und Nennmass L (Toleranzklasse 1). */
+export const grenzTK1 = (s: number, L: number) => TK1[bisIndex(TK1_DICKE, s)][bisIndex(TK1_NENN, L)];
+
+/** Qualitätsstufen beim Wasserstrahlschneiden (NA Tab. 201/1, SN 214001): Q → Ra (oberer Grenzwert, µm), Winkelfehler u, Eckfehler j, An-/Endschnitt t (mm). Q1: Werte «grösser als». */
+export const Q_WASSER: Record<number, { ra: number; u: number; j: number; t: number }> = {
+  5: { ra: 3.2, u: 0.05, j: 0.25, t: 0.1 },
+  4: { ra: 6.3, u: 0.1, j: 0.7, t: 0.25 },
+  3: { ra: 12.5, u: 0.2, j: 1.5, t: 0.5 },
+  2: { ra: 25, u: 0.3, j: 3.0, t: 1.0 },
+  1: { ra: 50, u: 0.3, j: 3.0, t: 1.0 },
+};

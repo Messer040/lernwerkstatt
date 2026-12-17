@@ -9,11 +9,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| V3 Umformen ISO 9013, Kunststoffe Schreibweise | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/fertigung/umformen`, `faecher/werkstoff/kunststoffe` | 17.12. 09:35 | – | NA S. 199–204 lesen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| V3 Umformen ISO 9013, Kunststoffe Schreibweise | LW Verbesserungen 3 Agenten (Agent 3) | 17.12. 11:35 | Karte «Schnittqualität» um55–um59 (u, Rz5, Bereich, Wasserstrahl Q1–Q5, Grenzabmass TK1), NA/TB-Widersprüche als Hinweis; Kunststoffe-Schreibweise geprüft, ks11 mit TB-Hinweis |
 | V2 Optik: Schrift und Überstrich | LW Verbesserungen 3 Agenten (Agent 2) | 17.12. | Bilder nach Schriftladen neu eingepasst; Antwortknöpfe mit HTML (`ChoiceAsk.html`), Überstrich per CSS in Logik und Grafcet |
 | V1 Pendelrollenlager 22312, Bild-Check-Funde 12.12. | LW Verbesserungen 3 Agenten (Agent 1) | 17.12. | 22312: B in keinem Buch (TB, NA, FK, RB, MW), Suche notiert; Bild-Check werkstoffpruefung/fraesen/bohren Startwerte 1–8 ohne Funde |
 | Verbesserungen S-Punkte | LW Verbesserungen S-Punkte | 17.12. | hilfe.ts-Kopien in 6 Klausuren ersetzt, kn-wand2/kn-rei1 F_G im Block, 219 Klausuraufgaben bei 390 px durchgeklickt ohne Funde |
@@ -23,4 +23,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | P60 Machine World Kap. 5 und 9, drei Probeklausuren | LW 3 Agenten P60 Zeichnung Buchbilder | 16.12. | 103 Buchaufgaben privat erfasst, neue Aufgaben in `maschinen/*`, Probeklausuren (30 P) rkk, svk, wnk; ganze Testsuite und Bild-Check grün |
 | Zeichnungstechnik (Teilprüfung), A4 Rest | LW 3 Agenten P60 Zeichnung Buchbilder | 16.12. | gw48–gw53, bm32, pa33–pa35, gt49–gt52, we43–we44, zs17–zs21; Werte nach NA/TB berichtigt; alle Bilder des Fachs ab 9 px; A4 noch teilweise offen |
 | A3 Buchbilder RB, offene Punkte Fertigung | LW 3 Agenten P60 Zeichnung Buchbilder | 16.12. | l35, v53, rb7, wp27, a27 berichtigt; neue Aufgaben Fräsen, Bohren, Drehen, Umformen, Fe-C, Werkstoffprüfung, Urformen; Drehsinn und F_c in Bildern berichtigt |
-| A12 Probeklausuren MW 4.5–4.10 | LW A12 Probeklausuren Zahnräder Getriebe | 13.12. 13:31 | Karte «Probeklausur (30 P)» im Lehrer-Stil (Buchinhalt MW) in 6 Kapiteln: Zahnräder zk1–zk10, Getriebe gk1–gk9, Kupplungen kk1–kk10, Federn fdk1–fdk10, Dämpfung dk1–dk10, Dichtungen dik1–dik10; Tests grün, bildcheck ohne neue Funde |

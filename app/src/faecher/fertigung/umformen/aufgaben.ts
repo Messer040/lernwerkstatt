@@ -15,6 +15,7 @@ import {
   radiusWerkzeug, reihenAbstand, rueckWinkel, scherfest, scherflaeche, schneidarbeit, schneidkraft, schneidspalt, schneidzeit,
   stempelMass, streifenbreite, tiefziehkraft, vorschub, winkelWerkzeug, ziehringD, ziehringRadius, ziehspalt, zuege,
   fZul, halbbogen, kraefteMitte, zuschnitt, zuschnittKegel, zuschnittKugelRand, zuschnittRand, zuschnittStufe, K_SPALT,
+  Q_WASSER, RZ_NA, RZ_TB, U_BEREICH, grenzTK1, rz5, uBereich, uToleranz,
 } from './rechnen';
 
 const RB = (s: string) => `Rechenbuch Metall S. ${s}`;
@@ -83,6 +84,15 @@ const BV_WARUM: Record<B.BiegeVerf, string> = {
   walz: 'Walzbiegen: Drei Walzen biegen das Blech zu einem grossen Radius (Kessel, Behälter).',
 };
 
+const KANTE: B.KantenGroesse[] = ['u', 'da', 'a', 'A'];
+/** Namen ohne Formelzeichen, gleich lang. Index wie KANTE, dazu ein Ablenker. */
+const KANTE_NAME: [string, string][] = [
+  ['Toleranz für den Schnittwinkel', 'Die zwei Parallelen um die Schnittfläche: Rechtwinkligkeits- oder Neigungstoleranz u.'],
+  ['Verminderung der Schnittdicke', 'Der angeschmolzene Streifen oben und unten: Δa.'],
+  ['Schnittdicke des Werkstücks', 'Die ganze Dicke a von oben bis unten.'],
+  ['Messbereich für den Schnittwinkel', 'Der Bereich A zwischen den beiden Δa.'],
+  ['Gemittelte Rautiefe der Fläche', 'Rz5 misst man auf der Fläche. Im Schnittbild ist sie nicht als Mass eingetragen.'],
+];
 const STRAHL: B.StrahlArt[] = ['brenn', 'plasma', 'laser', 'wasser'];
 const STRAHL_WARUM: Record<B.StrahlArt, string> = {
   brenn: 'Brennschneiden: Heizflamme und Schneidsauerstoff. Der Stahl verbrennt, der Sauerstoffstrahl bläst die Schlacke aus.',
@@ -1194,5 +1204,121 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Bogen: ℓ_2 = π · r. Gerade Kante 1: ℓ_1 = 2 · r.', 'a_2 = a_1 + 2 · r : π. Kante 4 zählt zweimal.', 'x = Σ(ℓ · a) : Σℓ. Am besten mit einer Tabelle rechnen.'],
     loesung: (p) => { const q = kanten(p), S = q.reduce((s, [u]) => s + u, 0), M = q.reduce((s, [u, a]) => s + u * a, 0); return [eq('x = Σ(ℓ · a) : Σℓ'), `a) ${eq(`ℓ_2 = π · ${fmt(p.r)} mm = ${mm(q[1][0], 1)}`)}`, `b) ${eq(`a_2 = ${p.e} mm + 2 · ${fmt(p.r)} mm : π = ${mm(q[1][1], 1)}`)}`,
       `c) ${eq(`Σℓ = ${q.map(([u], i) => (i === 3 ? `2 · ${p.b}` : fmt(u, 1))).join(' + ')} = ${mm(S, 1)}`)}`, `Σ(ℓ · a) = ${q.map(([u, a]) => `${fmt(u, 1)} · ${fmt(a, 1)}`).join(' + ')} = ${fmt(M, 0)} mm²`, `d) ${eq(`x = ${fmt(M, 0)} mm² : ${fmt(S, 1)} mm = ${mm(M / S, 1)}`)}`]; },
+  }),
+
+  // ============ Schnittqualität nach ISO 9013 und SN 214001 (NA S. 199–204, TB S. 405), 17.12.2026 ============
+  task({
+    id: 'um55', karte: 'qualitaet', stufe: 1, familie: 'bild', src: NA('202'),
+    title: 'Grössen an der Schnittkante',
+    gen: () => ({ i: rng(0, 3, 1), o: mische(5) }),
+    draw: (p) => B.schnittkante({ frage: KANTE[p.i] }),
+    text: () => 'Das Bild zeigt eine thermisch geschnittene Kante im Schnitt (Senkrechtschnitt). Was bezeichnet die Grösse mit dem Fragezeichen?',
+    asks: (p) => [wahl('Grösse', p.o, KANTE_NAME[p.i][0], KANTE_NAME.filter((_, j) => j !== p.i))],
+    tipps: () => ['Oben und unten schmilzt die Kante etwas an. Diese Streifen zählen nicht zur Messung.', 'Dazwischen liegt der Messbereich. Dort muss die Schnittfläche zwischen zwei Parallelen liegen.', 'Der Abstand der Parallelen ist die Toleranz u.'],
+    loesung: (p) => [`Richtig: ${r(KANTE_NAME[p.i][0])}.`, 'a = Schnittdicke, Δa = Schnittdickenverminderung (angeschmolzene Kante oben und unten), A = Bereich zur Bestimmung von u, u = Rechtwinkligkeits- oder Neigungstoleranz: Abstand der zwei Parallelen, zwischen denen die Schnittfläche liegt (Normen-Auszug S. 202).'],
+  }),
+
+  task({
+    id: 'um56', karte: 'qualitaet', stufe: 2, familie: 'rechnen', src: `${NA('201–202')}, ${TB('405')}`,
+    title: 'ISO 9013: Toleranz u und Rautiefe Rz5 rechnen',
+    gen: erst({ verf: 1, a: 12, bu: 3, brz: 4 }, () => {
+      const verf = rng(0, 2, 1);
+      return { verf, a: pick([[6, 8, 10, 12, 15, 20, 25, 30], [3, 4, 5, 6, 8, 10, 12, 15], [2, 3, 4, 5, 6, 8, 10, 12]][verf]), bu: rng(1, 3, 1), brz: rng(1, 4, 1) };
+    }),
+    draw: (p) => B.schnittAngabe({ oben: `ISO 9013-${p.bu}${p.brz}1` }),
+    text: (p) => `Ein ${['autogen brenngeschnittenes', 'plasmageschnittenes', 'lasergeschnittenes'][p.verf]} Blechteil hat die Schnittdicke ${l(`a = ${p.a} mm`)}. An der Kontur steht die Angabe im Bild. Berechne nach Tabellenbuch a) die Rechtwinkligkeits- oder Neigungstoleranz u und b) die gemittelte Rautiefe Rz5.`,
+    asks: (p) => [num('a) u', 'mm', uToleranz(p.bu, p.a), 3), num('b) Rz5', 'µm', rz5(p.brz, p.a), 1)],
+    fehler: (p) => fehlerOhneGleiche(asksVon('um56', p), [
+      { ask: 0, v: U_BEREICH[p.bu - 1][1] * p.a, msg: `Der Grundwert fehlt: u = ${fmt(U_BEREICH[p.bu - 1][0])} + ${fmt(U_BEREICH[p.bu - 1][1], 3)} · a.` },
+      { ask: 0, v: uToleranz(p.brz, p.a), msg: 'Falsche Ziffer: Die erste Ziffer nach dem Bindestrich gilt für u, die zweite für Rz5.' },
+      { ask: 1, v: rz5(p.bu, p.a), msg: 'Falsche Ziffer: Die zweite Ziffer nach dem Bindestrich gilt für Rz5.' },
+      { ask: 1, v: RZ_TB[p.brz - 1][1] * p.a, msg: `Der Grundwert fehlt: Rz5 = ${fmt(RZ_TB[p.brz - 1][0], 0)} + ${fmt(RZ_TB[p.brz - 1][1], 1)} · a.` },
+    ]),
+    tipps: () => ['Reihenfolge der Ziffern: 1. Bereich für u, 2. Bereich für Rz5, 3. Toleranzklasse der Masse.', 'Formeln aus der Tabelle: u = Grundwert + Faktor · a (in mm), Rz5 = Grundwert + Faktor · a (in µm, a in mm einsetzen).', 'a ohne Einheit einsetzen und die Einheit der Tabelle anhängen.'],
+    loesung: (p) => {
+      const [u0, u1] = U_BEREICH[p.bu - 1], [r0, r1] = RZ_TB[p.brz - 1], [n0, n1] = RZ_NA[p.brz - 1];
+      const zeilen = [
+        `ISO 9013-${p.bu}${p.brz}1: Bereich ${p.bu} für u, Bereich ${p.brz} für Rz5, Toleranzklasse 1.`,
+        `a) ${eq(`u = ${fmt(u0)} + ${fmt(u1, 3)} · ${p.a} = ${mm(uToleranz(p.bu, p.a), 3)}`)}`,
+        `b) ${eq(`Rz5 = ${fmt(r0, 0)} + ${fmt(r1, 1)} · ${p.a} = ${fmt(rz5(p.brz, p.a), 1)} µm`)}`,
+      ];
+      if (n0 !== r0 || n1 !== r1) zeilen.push(`Achtung: Der Normen-Auszug (Tab. 202/2) druckt für Bereich ${p.brz} «${fmt(n0, 0)} + ${fmt(n1, 2)} · a». Gerechnet wird nach Tabellenbuch S. 405.`);
+      return zeilen;
+    },
+  }),
+
+  task({
+    id: 'um57', karte: 'qualitaet', stufe: 2, familie: 'umgekehrt', src: `${NA('202')}, ${TB('405')}`,
+    title: 'Gemessenes u: Welcher Bereich?',
+    gen: () => {
+      for (;;) {
+        const a = pick([3, 5, 6, 8, 10, 12, 15, 20]), k = rng(1, 3, 1);
+        const unten = k === 1 ? 0.01 : uToleranz(k - 1, a), oben = uToleranz(k, a);
+        const u = Math.round((unten + (oben - unten) * (0.3 + Math.random() * 0.6)) * 100) / 100;
+        if (u > unten + 0.004 && u < oben - 0.004 && uBereich(u, a) === k) return { a, k, u, verf: rng(0, 2, 1) };
+      }
+    },
+    draw: (p) => B.schnittkante({ lbl: { u: `u = ${fmt(p.u)} mm`, a: `${p.a}` } }),
+    text: (p) => `An einer ${['brenngeschnittenen', 'plasmageschnittenen', 'lasergeschnittenen'][p.verf]} Kante (Schnittdicke ${l(`a = ${p.a} mm`)}) misst der Prüfer ${l(`u = ${fmt(p.u)} mm`)}. Welchen besten Bereich (kleinste Nummer) nach ISO 9013 hält der Schnitt ein? Rechne die Grenzen der Bereiche aus.`,
+    asks: (p) => [ganz('Bereich', p.k)],
+    fehler: (p) => [
+      { ask: 0, v: p.k + 1, msg: `Bereich ${p.k + 1} wird auch eingehalten, aber Bereich ${p.k} ist besser.` },
+      ...(p.k > 1 ? [{ ask: 0, v: p.k - 1, msg: `Grenze Bereich ${p.k - 1}: ${mm(uToleranz(p.k - 1, p.a), 3)}. Das gemessene u ist grösser.` }] : []),
+    ],
+    tipps: () => ['Kleiner Bereich = enge Toleranz = gute Qualität.', 'Grenze für jeden Bereich rechnen: u = Grundwert + Faktor · a.', 'Der erste Bereich, dessen Grenze grösser oder gleich dem Messwert ist, wird eingehalten.'],
+    loesung: (p) => [
+      ...[1, 2, 3].map((b) => `Bereich ${b}: ${eq(`u = ${fmt(U_BEREICH[b - 1][0])} + ${fmt(U_BEREICH[b - 1][1], 3)} · ${p.a} = ${mm(uToleranz(b, p.a), 3)}`)}`),
+      `Gemessen ${mm(p.u)} → ${r(`Bereich ${p.k}`)} ist der beste, der eingehalten wird.`,
+      'Die Bereiche 1 bis 3 sind im Normen-Auszug und im Tabellenbuch gleich. Der Normen-Auszug hat 5 Bereiche, das Tabellenbuch nur 4 (sein Bereich 4 ist Bereich 5 im Normen-Auszug).',
+    ],
+  }),
+
+  task({
+    id: 'um58', karte: 'qualitaet', stufe: 2, familie: 'bild', src: `${NA('200–201')}, ${NA('204')}`,
+    title: 'Wasserstrahl: Qualitätsstufe in der Zeichnung',
+    gen: () => ({ q: rng(1, 5, 1), o: [mische(5), mische(5), mische(4)] }),
+    draw: (p) => B.schnittAngabe({ oben: `wasserstrahlgeschnitten Q${p.q}`, unten: 'Ra ?' }),
+    text: () => `Eine Aluminiumplatte ${l('10 mm')} dick wird mit Abrasivwasserstrahl geschnitten. Die Zeichnung zeigt die Angabe im Bild. a) Welcher Rauwert gehört an die Stelle «Ra ?»? b) Welcher Winkelfehler u ist in dieser Stufe erreichbar? c) Welche Norm legt die Qualitätsstufen Q1 bis Q5 fest?`,
+    asks: (p) => {
+      const ra = [5, 4, 3, 2, 1].map((q) => [`Ra ${fmt(Q_WASSER[q].ra, 1)}`, `Das ist der Wert von Q${q}.`] as [string, string]);
+      const u = [5, 4, 3, 2].map((q) => [`u < ${fmt(Q_WASSER[q].u, 2)} mm`, `Das gilt für Q${q}.`] as [string, string]).concat([['u > 0,30 mm', 'Das gilt für Q1.']]);
+      const i = 5 - p.q;
+      return [
+        wahl('a) Rauwert', p.o[0], ra[i][0], ra.filter((_, j) => j !== i)),
+        wahl('b) Winkelfehler', p.o[1], u[i][0], u.filter((_, j) => j !== i)),
+        wahl('c) Norm', p.o[2], 'SN 214001', [['ISO 9013', 'Diese Norm gilt für thermische Schnitte: Brenn-, Plasma- und Laserschneiden.'], ['ISO 2768-1', 'Das sind Allgemeintoleranzen, keine Schnittqualität.'], ['ISO 1302', 'Danach zeichnet man nur das Oberflächensymbol.']]),
+      ];
+    },
+    tipps: () => ['Q5 ist die beste Stufe, Q1 die gröbste.', 'Tabelle Qualitätsstufen: Q5 Ra 3,2, dann je eine Stufe gröber (6,3, 12,5, 25, 50).', 'Wasserstrahlschneiden ist kein thermisches Verfahren.'],
+    loesung: (p) => {
+      const w = Q_WASSER[p.q];
+      return [
+        `a) ${r(`Ra ${fmt(w.ra, 1)}`)}: oberer Grenzwert in Stufe Q${p.q}, feiner ist auch gut.`,
+        `b) ${r(p.q === 1 ? 'u > 0,30 mm' : `u < ${fmt(w.u, 2)} mm`)}. Dazu Eckfehler j ${p.q === 1 ? '>' : '<'} ${fmt(w.j, 2)} mm, An- und Endschnitt ${p.q === 1 ? '>' : '<'} ${fmt(w.t, 2)} mm.`,
+        `c) ${r('SN 214001')}: Qualitätsstufen Q1 bis Q5 für das Wasserstrahlschneiden. Das Symbol selbst zeichnet man nach ISO 1302 (Normen-Auszug S. 201 und 204).`,
+      ];
+    },
+  }),
+
+  task({
+    id: 'um59', karte: 'qualitaet', stufe: 2, familie: 'rechnen', src: `${NA('201–202')}, ${TB('405')}`,
+    title: 'ISO 9013: Grenzabmass und Höchstmass',
+    gen: () => {
+      const s = pick([0.8, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30]);
+      const L = pick([30, 45, 60, 80, 100, 120, 150, 200, 250, 300, 400, 500, 600, 800]);
+      return { s, L, B: pick([20, 30, 40, 60, 80].filter((x) => x < L)), bu: rng(1, 3, 1), brz: rng(1, 4, 1) };
+    },
+    draw: (p) => B.schnittteil({ form: 'platte', a: `${p.B}`, b: `${p.L}`, loecher: 0 }),
+    text: (p) => `Ein Blech ${l(`s = ${fmt(p.s)} mm`)} wird lasergeschnitten. Über dem Schriftfeld steht «ISO 9013-${p.bu}${p.brz}1». Für das Mass ${l(`${p.L} mm`)} ist keine Toleranz eingetragen. Bestimme a) das Grenzabmass ± nach der Tabelle und b) das Höchstmass.`,
+    asks: (p) => { const g = grenzTK1(p.s, p.L)!; return [tab('a) Grenzabmass ±', 'mm', g, 2), tab('b) Höchstmass', 'mm', p.L + g, 2)]; },
+    fehler: (p) => {
+      const g = grenzTK1(p.s, p.L)!, gB = grenzTK1(p.s, p.B);
+      return fehlerOhneGleiche(asksVon('um59', p), [
+        ...(gB !== null ? [{ ask: 0, v: gB, msg: `Das ist die Spalte für das Mass ${p.B} mm. Gefragt ist ${p.L} mm.` }] : []),
+        { ask: 1, v: p.L - g, msg: 'Das ist das Mindestmass. Beim Höchstmass wird addiert.' },
+      ]);
+    },
+    tipps: () => ['Die letzte Ziffer (1) ist die Toleranzklasse. Dazu gehört die Tabelle «Grenzmasse für Nennmasse».', 'Zeile: Werkstückdicke. Spalte: Nennmass.', 'Höchstmass = Nennmass + Grenzabmass.'],
+    loesung: (p) => { const g = grenzTK1(p.s, p.L)!; return [`Letzte Ziffer 1 = Toleranzklasse 1. Zeile Dicke ${fmt(p.s)} mm, Spalte Nennmass ${p.L} mm: ${r(`± ${fmt(g, 2)} mm`)}.`, `b) ${eq(`G_o = ${p.L} mm + ${fmt(g, 2)} mm = ${mm(p.L + g)}`)}`, 'Normen-Auszug Tab. 202/4 und Tabellenbuch S. 405 (dort nur Nennmasse 35 … 1000 mm, zusätzlich Toleranzklasse 2) haben die gleichen Werte.']; },
   }),
 ];
