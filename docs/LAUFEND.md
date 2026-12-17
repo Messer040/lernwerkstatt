@@ -9,11 +9,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| X2b Zeichennorm: feste Strichpunkt-Muster in Maschinen, Werkstoff, Pneumatik, Englisch | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/maschinen/*`, `faecher/werkstoff/*`, `faecher/steuerung/pneumatik`, `faecher/englisch/*`, `faecher/fertigung/urformen` (nur Strichpunkt) | 17.12. 13:05 | 17.12. 13:35: 31 Stellen in Maschinen, Werkstoff, Pneumatik, Englisch, Urformen umgestellt, Bild-Check ohne Funde | Tests auf Endstand, abschliessen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| X2b Zeichennorm: feste Strichpunkt-Muster in Maschinen, Werkstoff, Pneumatik, Englisch | LW Verbesserungen 3 Agenten (Agent 2) | 17.12. 13:45 | 31 Stellen in 18 Dateien auf `strichpunkt()` (Mittellinien, Teilkreise, Lager-Kreuze, Wärmebehandlungs-Angabe breit, Rahmen Wartungseinheit); Bild-Check 1682 Bilder ohne Funde; Rest Zeichnung/Physik bleibt im Punkt offen |
 | X1 Optik: Schrift unter 9 px in Physik (B3) | LW Verbesserungen 3 Agenten (Agent 1) | 17.12. 13:15 | Fach Physik (598 Bilder, Startwerte 1–4) ohne Schrift unter 9 px: vorher 88 Bilder (knobel 18, lager 13, bewegungen 10 …; kleinster 7,1 px), nachher 0; Ausnahmeliste jetzt leer |
 | X3c Zeichnungstechnik: Antworten abwechslungsreicher (Form und Lage) | LW Verbesserungen 3 Agenten (Agent 3) | 17.12. 13:11 | 22 Urteilsfragen (geotol 19, gps-werkstatt 3) mit 4. Antwort; Rest hatte schon 4; Punkt «Antworten abwechslungsreicher» ganz abgehakt |
 | X3b Zeichnungstechnik: Antworten abwechslungsreicher (Oberfläche, Schweissen, Stückliste) | LW Verbesserungen 3 Agenten (Agent 3) | 17.12. 13:05 | 43 Auswahlfragen: Oberfläche 11, Schweissen 11, Stückliste 21 (nähere Antworten, meist 4); F15 Kunststoffring-Temperatur in FRAGEN.md; offen Form und Lage |
@@ -23,4 +23,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | W1 Zeichennorm: Masspfeil, Mittellinie | LW Verbesserungen 3 Agenten (Agent 1) | 17.12. 12:04 | Masspfeil passt zu NA Fig. 59/1 (geschwärzt erlaubt); `strichpunkt()` nach TB S. 68 (24 d / 3 d, endet mit Strich) für Mittellinien, Teilkreise, GPS; 17.12. 12:14: auch Zeichnung-Kapitel, Volumen, Längen, Werkstoff, CNC umgestellt; Rest (Pythagoras-Konstante, Flächen, Riemen) als offener Punkt |
 | W3 Form und Lage: fz6, Geotol Hinweislinie, Geradheit | LW Verbesserungen 3 Agenten (Agent 3) | 17.12. 12:02 | fz6 war schon behoben; Hinweislinie mit Hinweispfeil in t3–t7, t10 (NA 2.13.3.1); neue Aufgabe t14 «Endpunkte ausrichten», t4 nennt die Vereinfachung |
 | W2 Optik: Schrift unter 9 px in Zeichnungstechnik (B3) | LW Verbesserungen 3 Agenten (Agent 2) | 17.12. 11:58 | Fach Zeichnung (853 Bilder, Startwerte 1–8) ohne Schrift unter 9 px; vorher 3 Funde (Messuhr mu1/mu2/mu4, 8,9 px), Bild vergrössert; Ausnahmeliste hatte keine Zeichnung-Zeilen mehr |
-| V3 Umformen ISO 9013, Kunststoffe Schreibweise | LW Verbesserungen 3 Agenten (Agent 3) | 17.12. 11:35 | Karte «Schnittqualität» um55–um59 (u, Rz5, Bereich, Wasserstrahl Q1–Q5, Grenzabmass TK1), NA/TB-Widersprüche als Hinweis; Kunststoffe-Schreibweise geprüft, ks11 mit TB-Hinweis |
