@@ -1,7 +1,6 @@
 // Bauteilbilder für das Kapitel Arbeit, Energie.
 import {
-  C, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, mittellinie, moment, seil, txt,
-} from '../../../core/draw/svg';
+  C, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, mittellinie, moment, seil, txt, gross } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 type S = SVGSVGElement;
@@ -103,7 +102,7 @@ export function beton(o: { h: string; V: string }) {
   seil(s, 240, 70, 240, 60);
   massV(s, 60, yG, 580, o.h, 250);
   txt(s, 330, 40, o.V, { 'font-size': 16, 'text-anchor': 'middle' });
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Schlitten mit Reibkraft, Gewichtskraft und Weg. */
@@ -118,7 +117,7 @@ export function schieb2(p: { s: number }, o: { F?: string; FR?: string; FG?: str
   kraft(s, 160, y + 12, 160, y + 56, o.FG ?? 'F_G', 150, y + 38, { 'text-anchor': 'end' });
   massH(s, 200, 200 + p.s * k, y + 78, o.s ?? `s = ${p.s} mm`, y + 12);
   if (o.mu) txt(s, 30, 34, o.mu, { 'font-size': 18 });
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Druckfeder mit Weg s und Kraft-Weg-Diagramm (Dreieck = Federenergie W_p). */
@@ -190,7 +189,7 @@ export function pumpspeicher(p: { L: number; B: number; T: number; h: number }) 
   txt(s, 535, 288, 'Unterbecken', { 'font-size': 17, 'text-anchor': 'middle' });
   massV(s, 64, 260, 610, `h = ${p.h} m`, 300);
   txt(s, 30, 30, `${fmt(p.L)} km × ${p.B} m × ${fmt(p.T)} m`, { 'font-size': 18 });
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Schleifscheibe mit abfliegendem Teilchen. */
@@ -215,7 +214,7 @@ export function wagen(o: { v?: string; m?: string } = {}) {
   [225, 460].forEach((x) => s.append(el('circle', { cx: x, cy: yG - 18, r: 18, fill: '#444' })));
   if (o.v) geschw(s, 520, 110, 600, 110, o.v, 600, 96, { 'text-anchor': 'end' });
   if (o.m) txt(s, 40, 40, o.m, { 'font-size': 18 });
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Pendelschlagwerk: Hammer in Startlage, Probe unten, Steighöhe nach dem Schlag. */
@@ -236,7 +235,7 @@ export function pendel(p: { m: number; h: number; h2: number }) {
   line(s, 140, h2y, 300, h2y, { stroke: '#777', 'stroke-dasharray': '4 3' });
   massV(s, h2y, yb, 110, `s_2 = ${p.h2} mm`, 140);
   txt(s, 30, 30, `m = ${fmt(p.m, 3)} kg`, { 'font-size': 14 });
-  return s;
+  return gross(s, 15); // am Handy sonst unter 9 px
 }
 
 /** Federkennlinie: F über s, Gerade durch 0 mit zwei Messpunkten. */

@@ -1,5 +1,5 @@
 // Bauteilbilder für das Kapitel Reibung.
-import { C, blatt, boden, bolzen, el, geschw as geschw0, kiste, kraft as kraft0, line, massH, massV, mittellinie, moment, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, boden, bolzen, el, geschw as geschw0, kiste, kraft as kraft0, line, massH, massV, mittellinie, moment, ref, txt, gross } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 // Pfeil-Beschriftung grösser für das Handy (Schrift 18 statt 15)
@@ -145,7 +145,7 @@ export function rutschkupplung(p: { FN: number; d: number; mu: number }, o: { FN
   [290, 360].forEach((x) => s.append(el('rect', { x, y: cy + 38, width: 10, height: 57, fill: C.HOLZ, stroke: '#8a6a3a', opacity: 0.6 })));
   kl(s, 330, cy + 120, '2 Reibflächen (Kupplungsbeläge)', { 'text-anchor': 'middle', 'font-size': 16 });
   txt(s, 30, 30, `μ = ${fmt(p.mu)}`, { 'font-size': 18 });
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Laufrad auf einer Schiene. */
@@ -180,9 +180,9 @@ export function luefter(p: { FN: number; d: number; mu: number }) {
   kraft(s, 400, cy - 90, 326, cy - 90, `F_N = ${p.FN} N`, 404, cy - 98, { 'font-size': 17 });
   massV(s, cy - 90, cy + 90, 560, `ø${p.d}`, 330);
   kl(s, 330, cy + 134, 'Kupplungsbelag (1 Reibfläche)', { 'text-anchor': 'middle', 'font-size': 16 });
-  kl(s, 520, cy + 50, 'Lüfterwelle', { 'font-size': 16 });
+  kl(s, 376, cy + 54, 'Lüfterwelle', { 'font-size': 16 }); // nicht über der Masslinie
   txt(s, 30, 30, `μ = ${fmt(p.mu)}`, { 'font-size': 18 });
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Schlitten auf zwei Wälzkörpern. */
@@ -270,7 +270,7 @@ export function getriebewelle(
   massH(s, xA, xB, y + 146, `${p.l}`, y + 40);
   kl(s, xA - 24, y - 60, `ø${p.dA}`, { fill: C.L, 'text-anchor': 'end' });
   kl(s, xB + 24, y - 60, `ø${p.dB}`, { fill: C.L });
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Schiebetor auf zwei Laufrollen. */
@@ -293,7 +293,7 @@ export function tor(p: { L: number; a: number; b: number; xs: number; FG: number
   massH(s, xA, xS, 40, `${fmt(p.xs - p.a)} m`, 110);
   massH(s, xA, xB, yR + 56, `${fmt(p.b - p.a)} m`, yR + 14);
   txt(s, 560, 30, `d = ${p.d} mm, f = ${fmt(p.f)} mm`, { 'font-size': 17, 'text-anchor': 'end' });
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Zwei Flächen mit Reibung: Vergleich Auflagefläche (Kiste hochkant und flach). */

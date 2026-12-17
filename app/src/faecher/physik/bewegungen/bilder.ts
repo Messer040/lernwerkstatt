@@ -1,6 +1,7 @@
 // Bauteilbilder für das Kapitel Bewegungen.
 // Geschwindigkeit orange, Längen blau, Drehzahl grün (feste Farben).
-import { C, blatt, boden, el, geschw, kiste, line, massH, massV, mittellinie, ref, seil, txt, bolzen, zahnrad } from '../../../core/draw/svg';
+import { C, blatt, boden, el, geschw, kiste, line, massH, massV, mittellinie, ref, seil, txt, bolzen, zahnrad, gross } from '../../../core/draw/svg';
+import { fmt } from '../../../core/zahl';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -63,7 +64,7 @@ export function welle(o: { L1: number; L2: number; n: string; f: string; v?: str
   massH(s, xa, x0, yc + 130, `${o.L1} mm`, yc + 42);
   massH(s, xb, x0, yc + 100, `${o.L2} mm`, yc + 32);
   txt(s, 30, 30, o.f, { 'font-size': 14 });
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Kastenprofil mit Nähten (dunkel) und Lücken. */
@@ -77,7 +78,7 @@ export function kasten(o: { L: number; a: number; v1: string; v2: string }) {
   massH(s, x0, x0 + o.L * k, y + 60, `${o.L} mm`, y + 20);
   [0, 1, 2].forEach((i) => massH(s, x0 + i * o.a * k, x0 + (i + 1) * o.a * k, y - 44, `${o.a}`, y - 24));
   kl(s, x0, y + 92, `Dunkel: Schweissnaht (${o.v1}). Hell: Eilgang (${o.v2}).`);
-  return s;
+  return gross(s, 15); // am Handy sonst unter 9 px
 }
 
 /** Walzenfräser von vorn mit z Zähnen. */
@@ -150,8 +151,8 @@ export function hallenkran(o: { vH: number; vW: number; res?: boolean; labH?: st
   kiste(s, xc - 20, hy + 10, 40, 40);
   // Massstab so, dass das Geschwindigkeitsdreieck gross genug ist: sonst decken sich «v» und «α»
   const k = Math.min(9, 150 / o.vH, 290 / o.vW), x0 = xc + 26, y0 = hy + 30, mx = o.vW * k, my = o.vH * k;
-  geschw(s, x0, y0, x0 + mx, y0, o.labW ?? `v_W = ${o.vW} m/min`, x0 + 4, y0 + 18);
-  geschw(s, x0, y0, x0, y0 - my, o.labH ?? `v_H = ${o.vH} m/min`, x0 + 6, y0 - my - 6);
+  geschw(s, x0, y0, x0 + mx, y0, o.labW ?? `v_W = ${fmt(o.vW)} m/min`, x0 + 4, y0 + 18);
+  geschw(s, x0, y0, x0, y0 - my, o.labH ?? `v_H = ${fmt(o.vH)} m/min`, x0 + 6, y0 - my - 6);
   if (o.res) {
     line(s, x0, y0, x0 + mx, y0 - my, { stroke: C.V, 'stroke-width': 4, 'marker-end': ref(s, 'V') });
     line(s, x0 + mx, y0, x0 + mx, y0 - my, { stroke: C.GRAU, 'stroke-dasharray': '4 3' });
@@ -161,7 +162,7 @@ export function hallenkran(o: { vH: number; vW: number; res?: boolean; labH?: st
   const al = Math.atan2(o.vH, o.vW);
   s.append(el('path', { d: `M${x0 + 40},${y0} A40,40 0 0 0 ${x0 + 40 * Math.cos(al)},${y0 - 40 * Math.sin(al)}`, fill: 'none', stroke: C.INK }));
   txt(s, x0 + 46, y0 - 8, 'α', { 'font-size': 14 });
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Förderband mit Paket. */
@@ -186,7 +187,7 @@ export function fluss(o: { vB: string; vS: string; b: string }) {
   geschw(s, 206, 200, 290, 200, o.vS, 296, 204);
   [110, 400, 500].forEach((x) => geschw(s, x, 130, x + 40, 130));
   massV(s, 40, 220, 30, o.b, 60);
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Vorschubantrieb mit Gewindespindel: Motor dreht die Spindel, die Mutter schiebt den Schlitten. */

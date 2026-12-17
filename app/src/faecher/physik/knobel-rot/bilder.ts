@@ -1,8 +1,7 @@
 // Bilder für die Knobelaufgaben mit rotem Punkt (eigene Motive).
 // Feste Farben: Kräfte magenta (kraft), Längen blau (massH/massV), Momente grün, Geschwindigkeit orange.
 import {
-  C, balken, blatt, bolzen, boden, drehbock, el, geschw, kraft, line, massH, massV, mittellinie, scheibe, seil, txt,
-} from '../../../core/draw/svg';
+  C, balken, blatt, bolzen, boden, drehbock, el, geschw, kraft, line, massH, massV, mittellinie, scheibe, seil, txt, gross } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const STAHL = C.STAHL, RAND = C.STAHLRAND;
@@ -155,7 +154,7 @@ export function blockBoden(o: { mat: string; F?: string; Fhoch?: boolean; b?: st
   if (o.h) massV(s, y, y + hh, x + w + 40, o.h, x + w + 4);
   if (o.mu) notiz(s, 50, y + hh + 50, o.mu);
   if (o.v) geschw(s, x, y - 20, x + 110, y - 20, o.v, x + 120, y - 16);
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Mobile: Stab an einer Schnur, links und rechts je eine Kugel. */
@@ -186,9 +185,9 @@ export function pumpe(o: { h: string; V: string; t?: string }): S {
   txt(s, 170, 166, 'P', { 'text-anchor': 'middle', 'font-weight': 600 });
   s.append(el('polyline', { points: '170,140 170,60 420,60', fill: 'none', stroke: '#555', 'stroke-width': 8 }));
   massV(s, 65, 250, 600, o.h, 582);
-  notiz(s, 70, 210, o.V);
+  notiz(s, 70, 268, o.V); // im Becken, links neben dem Rohr
   if (o.t) notiz(s, 420, 125, o.t);
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Drehteil: Rohling und Fertigdurchmesser. */
@@ -248,7 +247,7 @@ export function wagenLast(o: { mat: string; F?: string; v?: string; info?: strin
   if (o.F) kraft(s, 412, y - 40, 540, y - 40, o.F, 450, y - 52);
   if (o.v) geschw(s, 200, y - 140, 320, y - 140, o.v, 330, y - 136);
   if (o.info) notiz(s, 30, 30, o.info);
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Flaschenzug, vereinfacht: obere und untere Flasche mit n tragenden Seilen. */

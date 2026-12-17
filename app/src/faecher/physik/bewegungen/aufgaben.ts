@@ -3,6 +3,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, l, v as w } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
+import { gross } from '../../../core/draw/svg';
 import { fallend, vt } from '../beschleunigung/bilder';
 import { erst } from '../../../core/erst';
 
@@ -148,7 +149,7 @@ export const AUFGABEN: Task[] = [
     id: 'v6', karte: 'gerade', stufe: 1, familie: 'schaetzen', src: 'Kreativ · Abschätzen, ohne Taschenrechner',
     title: 'Bremsweg im Kopf: Wie weit in 5 Sekunden?',
     gen: () => ({ v: pick([36, 72, 108, 144]), t: pick([5, 8, 10]) }),
-    draw: () => B.saeulen('36 km/h sind genau 10 m/s', [{ v: 1, t: '36 km/h = 10 m/s' }, { v: 2, t: '72 km/h = 20 m/s' }, { v: 3, t: '108 km/h = 30 m/s' }]),
+    draw: () => gross(B.saeulen('36 km/h sind genau 10 m/s', [{ v: 1, t: '36 km/h = 10 m/s' }, { v: 2, t: '72 km/h = 20 m/s' }, { v: 3, t: '108 km/h = 30 m/s' }]), 16), // am Handy sonst unter 9 px
     text: (p) => `Ohne Taschenrechner: Ein Auto fährt mit ${w('v = ' + p.v + ' km/h')} gleichmässig. Wie weit kommt es in ${p.t} s? Merke: 36 km/h sind 10 m/s. Eine Abweichung von 5 % ist erlaubt.`,
     asks: (p) => [{ k: 's', unit: 'm', v: (p.v / 3.6) * p.t, tol: 0.05 }],
     fehler: (p) => [

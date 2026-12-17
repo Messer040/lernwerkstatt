@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| X1 Optik: Schrift unter 9 px in Physik (knobel, lager, bewegungen, arbeit, umfang, reibung, zerlegen, addieren …) | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/physik/*`, `bildcheck/ausnahmen.json` (nur Physik-Zeilen) | 17.12. 12:15 | 17.12. 12:55: knobel, lager, umfang ohne Schrift unter 9 px (39 Zeilen gelöscht, 88 → 49 Physik-Funde) | bewegungen, arbeit, reibung, zerlegen |
+| X1 Optik: Schrift unter 9 px in Physik (knobel, lager, bewegungen, arbeit, umfang, reibung, zerlegen, addieren …) | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/physik/*`, `bildcheck/ausnahmen.json` (nur Physik-Zeilen) | 17.12. 12:15 | 17.12. 13:03: knobel, lager, umfang, bewegungen, arbeit, reibung, zerlegen, leistung ohne Schrift unter 9 px (88 → 15 Physik-Funde) | addieren, beschleunigung, wand, dreh; dann ganze Physik prüfen |
 | X3b Zeichnungstechnik: Antworten abwechslungsreicher (Oberfläche, Schweissen, Stückliste/Zeichnungen) | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/zeichnung/*` (nur Auswahlfragen, ohne Form und Lage) | 17.12. 13:00 | – | Oberfläche sichten |
 | X2b Zeichennorm: feste Strichpunkt-Muster in Maschinen, Werkstoff, Pneumatik, Englisch | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/maschinen/*`, `faecher/werkstoff/*`, `faecher/steuerung/pneumatik`, `faecher/englisch/*`, `faecher/fertigung/urformen` (nur Strichpunkt) | 17.12. 13:05 | – | Stellen sichten |
 

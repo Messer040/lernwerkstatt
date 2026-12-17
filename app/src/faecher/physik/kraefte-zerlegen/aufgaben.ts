@@ -2,7 +2,7 @@
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
-import { kraefteplan, saeulen } from '../../../core/draw/svg';
+import { gross, kraefteplan, saeulen } from '../../../core/draw/svg';
 import { buch } from '../../werkstoff/daten';
 import * as B from './bilder';
 import { ebene } from '../reibung/bilder';
@@ -417,9 +417,9 @@ export const AUFGABEN: Task[] = [
       'Je flacher der Kniehebel, desto grösser die Schliesskraft. Bei α → 0 wird sie theoretisch unendlich.',
       'Warnung: Die Maschine darf nie mit offener Schutztür fahren. Die Schliesskraft ist enorm und quetscht Hände.',
     ],
-    loesungsbild: (p) => saeulen('Schliesskraft F_s', [10, 5, 2].map((a) => ({
+    loesungsbild: (p) => gross(saeulen('Schliesskraft F_s', [10, 5, 2].map((a) => ({
       v: 1 / Math.tan(rad(a)) / (1 / Math.tan(rad(2))), t: `α = ${a}°: ${fmt(p.F / (2 * Math.tan(rad(a))), 1)} kN`,
-    }))),
+    }))), 16), // am Handy sonst unter 9 px
   }),
 
   task({

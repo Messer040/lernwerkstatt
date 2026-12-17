@@ -1,7 +1,6 @@
 // Bauteilbilder für das Kapitel Kräfte zerlegen.
 import {
-  C, blatt, boden, bolzen, el, kiste, kraft, kraftWinkel, line, massH, massV, ref, seil, stab, txt,
-} from '../../../core/draw/svg';
+  C, blatt, boden, bolzen, el, kiste, kraft, kraftWinkel, line, massH, massV, ref, seil, stab, txt, gross } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 const rad = (a: number) => (a * Math.PI) / 180;
@@ -217,7 +216,7 @@ export function reck(p: { A: number; B: number; s: number; h: number; F: number 
   txt(s, 500, 120, 'Draufsicht', { 'font-size': 13, fill: C.GRAU });
   txt(s, 500, 146, `Höhe h = ${fmt(p.h)} m`, { 'font-size': 14, fill: C.L });
   txt(s, 500, 170, `F = ${p.F} kN je Seil`, { 'font-size': 14, fill: C.F, 'font-weight': 600 });
-  return s;
+  return gross(s, 15); // am Handy sonst unter 9 px
 }
 
 /** Dieselmotor: Kolben und schräge Pleuelstange. */
@@ -293,7 +292,7 @@ export function keil(p: { FG: number; al: number }) {
   kraft(s, x2 - 40, yb + 60, x2 - 40, yb + 4, 'F_NC', x2 - 30, yb + 56, { 'font-size': 13 });
   kraft(s, x1 + 80, yb - 12, x1 + 20, yb - 12, 'F', x1 + 86, yb - 26, { 'font-size': 13 });
   txt(s, x2 + 8, yb - 8, `α = ${p.al}°`, { 'font-size': 13 });
-  return s;
+  return gross(s, 15); // am Handy sonst unter 9 px
 }
 
 /** Kniehebel einer Schliesseinheit. al = Winkel der Hebel zur Waagrechten. */
@@ -314,7 +313,7 @@ export function kniehebel(p: { F: number; al: number }) {
   line(s, xL - 10, cy, xR + 10, cy, { stroke: '#777', 'stroke-dasharray': '4 3' });
   txt(s, xR - 50, cy + 18, 'α', { 'font-size': 14 });
   kraft(s, xR + 90, cy, xR + 140, cy, 'F_s = ?', xR + 92, cy - 12, { 'font-size': 13 });
-  return s;
+  return gross(s, 14); // am Handy sonst unter 9 px
 }
 
 /** Straff gespannte Leine mit Last in der Mitte. al = Durchhang-Winkel zur Waagrechten. */
@@ -330,5 +329,5 @@ export function leine(p: { al: number; FG?: number }, o: { FG?: string; FS?: str
   line(s, xL, y, xL + 120, y, { stroke: '#777', 'stroke-dasharray': '4 3' });
   txt(s, xL + 60, y - 8, o.alTxt ?? `α = ${p.al}°`, { 'font-size': 13 });
   kraftWinkel(s, xm, ym, 180 - p.al, 70, o.FS ?? 'F_S = ?', { dy: 30, dx: -6, t: { 'text-anchor': 'end' } });
-  return s;
+  return gross(s, 15); // am Handy sonst unter 9 px
 }
