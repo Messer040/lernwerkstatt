@@ -1,6 +1,6 @@
 // Bilder zum Kapitel «Allgemeine Berechnungen» (Paket P9, 11.12.2026). Eigene Motive, alle aus den Werten gerechnet.
 // Beschriftung: Längen und Gegebenes blau, gesucht violett («?» im Text oder «*» am Anfang = Wert in der Lösung).
-import { C, blatt, el, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, mittellinie, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { textBreite } from '../formelsatz';
 
 type S = SVGSVGElement;
@@ -322,7 +322,7 @@ export function vieleck(o: { n: number; art: 'vieleck' | 'flansch'; la: string; 
   } else {
     kr(s, c, 178, '#c9d7e6');
     kr(s, c, 54, '#fff');
-    s.append(el('circle', { cx: c[0], cy: c[1], r: 124, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': '16 4 2 4' }));
+    s.append(el('circle', { cx: c[0], cy: c[1], r: 124, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(2 * Math.PI * 124, { zu: true }) }));
     mittellinie(s, c[0] - 190, c[1], c[0] + 190, c[1]);
     mittellinie(s, c[0], c[1] - 190, c[0], c[1] + 190);
     for (let i = 0; i < o.n; i++) {
@@ -444,7 +444,7 @@ export function lochkreisKoord(o: { xm: number; ym: number; d: number; n: number
   line(s, O[0], O[1], O[0], 24, { 'stroke-width': 1.4, stroke: C.GRAU, 'marker-end': ref(s, 'D') });
   text(s, 612, O[1] + 26, 'x', { fill: C.GRAU, 'font-style': 'italic' });
   text(s, O[0] - 18, 34, 'y', { fill: C.GRAU, 'font-style': 'italic' });
-  s.append(el('circle', { cx: M[0], cy: M[1], r, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': '16 4 2 4' }));
+  s.append(el('circle', { cx: M[0], cy: M[1], r, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(2 * Math.PI * r, { zu: true }) }));
   mittellinie(s, O[0] - 47, M[1], M[0] + r + 16, M[1]);
   mittellinie(s, M[0], M[1] - r - 16, M[0], O[1] + 47);
   const phi = o.phi0 + (o.k - 1) * a, Pk = pol(M, r, phi);

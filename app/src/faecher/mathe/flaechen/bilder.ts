@@ -1,7 +1,7 @@
 // Bilder zum Kapitel Flächen und Verschnitt. Eigene Zeichnungen, immer massstäblich aus den Werten (keine Buchbilder).
 // Kern ist zeichne(): Umriss, Löcher, Mittellinien und Masse stehen in Millimetern (x nach rechts, y nach oben, Ursprung unten links).
 // Blech: hellblau. Geschnittenes Metall: schraffiert. Verschnitt: grau. Masse blau mit Masspfeil nach Norm.
-import { C, LB, MASS, blatt, el, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, LB, MASS, blatt, el, line, mittellinie, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { textBreite } from '../formelsatz';
 
 type S = SVGSVGElement;
@@ -78,6 +78,27 @@ function massLinie(s: S, g: SVGGElement, ax: number, ay: number, bx: number, by:
   g.append(q);
 }
 
+/** Umfang einer Form in mm (für das Strich-Zweipunkt-Muster). Bogen aus Sehne und Radius, Ellipse nach Ramanujan. */
+function umfang(f: Form): number {
+  if (f.kreis) return 2 * PI * f.kreis[2];
+  if (f.ell) {
+    const [a, b] = [f.ell[2], f.ell[3]];
+    return PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b)));
+  }
+  let l = 0, p: P = [0, 0], start: P = [0, 0];
+  for (const c of f.w ?? []) {
+    if (c[0] === 'M') { p = [c[1], c[2]]; start = p; continue; }
+    const q: P = c[0] === 'Z' ? start : c[0] === 'A' ? [c[4], c[5]] : [c[1], c[2]];
+    const sehne = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (c[0] === 'A') {
+      const w = 2 * Math.asin(Math.min(1, sehne / (2 * c[1])));
+      l += c[1] * (c[2] ? 2 * PI - w : w);
+    } else l += sehne;
+    p = q;
+  }
+  return l;
+}
+
 /** Zeichnet ein Teil der Grösse w × h (mm) massstäblich mit allen Massen. */
 function zeichne(titel: string, w: number, h: number, z: Spez): S {
   const st = (f: (m: Mass) => boolean) => Math.max(0, ...(z.masse ?? []).filter(f).map((m) => ('st' in m && m.st ? m.st : 1)));
@@ -90,7 +111,7 @@ function zeichne(titel: string, w: number, h: number, z: Spez): S {
   const X = (x: number) => x0 + x * k, Y = (y: number) => y0 - y * k;
   const weg = (cs: Cmd[]) => cs.map((c) => (c[0] === 'Z' ? 'Z' : c[0] === 'A' ? `A${n1(c[1] * k)},${n1(c[1] * k)} 0 ${c[2]} ${c[3] ? 0 : 1} ${n1(X(c[4]))},${n1(Y(c[5]))}` : `${c[0]}${n1(X(c[1]))},${n1(Y(c[2]))}`)).join(' ');
   for (const f of z.formen) {
-    const a = { fill: farbe(s, f.f), stroke: f.f === 'tafel' ? C.GRAU : C.INK, 'stroke-width': f.duenn ? LB.schmal : LB.breit, 'stroke-linejoin': 'round', ...(f.strich ? { 'stroke-dasharray': '14 4 2 4 2 4' } : {}) };
+    const a = { fill: farbe(s, f.f), stroke: f.f === 'tafel' ? C.GRAU : C.INK, 'stroke-width': f.duenn ? LB.schmal : LB.breit, 'stroke-linejoin': 'round', ...(f.strich ? { 'stroke-dasharray': strichpunkt(umfang(f) * k, { punkte: 2, zu: true, d: f.duenn ? LB.schmal : LB.breit }) } : {}) };
     if (f.kreis) s.append(el('circle', { cx: n1(X(f.kreis[0])), cy: n1(Y(f.kreis[1])), r: n1(f.kreis[2] * k), ...a }));
     else if (f.ell) s.append(el('ellipse', { cx: n1(X(f.ell[0])), cy: n1(Y(f.ell[1])), rx: n1(f.ell[2] * k), ry: n1(f.ell[3] * k), ...a }));
     else s.append(el('path', { d: weg(f.w!), ...a }));

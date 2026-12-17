@@ -232,8 +232,12 @@ export function aufbau(o: { an?: boolean; nummern?: boolean; hervor?: number; ti
   s.append(el('rect', { x: E.x - 10, y: E.y - 6, width: 20, height: 12, fill: '#e2b45a', stroke: C.INK, 'stroke-width': 1.2 }));
   line(s, 459, yNO - 11, 514, yNO - 11, dr);
   line(s, 459, yNC + 11, 514, yNC + 11, dr);
-  txt(s, 520, yNO - 6, an ? 'Schliesser: zu' : 'Schliesser: offen', { 'font-size': 15 });
-  txt(s, 520, yNC + 16, an ? 'Öffner: offen' : 'Öffner: zu', { 'font-size': 15 });
+  // Zweizeilig, damit die Schrift am Handy gross genug bleibt und das Bild nicht breiter wird
+  const kz = { 'font-size': 18 };
+  txt(s, 520, yNO - 26, 'Schliesser:', kz);
+  txt(s, 520, yNO - 6, an ? 'zu' : 'offen', kz);
+  txt(s, 520, yNC + 18, 'Öffner:', kz);
+  txt(s, 520, yNC + 38, an ? 'offen' : 'zu', kz);
   // Teile benennen
   const teile: [number, string, number, number, number, number][] = [
     // nr, name, Punkt am Teil (x, y), Beschriftung (x, y)

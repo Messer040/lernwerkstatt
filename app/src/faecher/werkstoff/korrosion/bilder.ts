@@ -22,14 +22,14 @@ export function spannungsreihe(o: { hervor?: string[]; ohneWerte?: boolean } = {
   const s = blatt(270, 'Spannungsreihe der Metalle');
   const X = (e: number) => 50 + ((e + 3) / 4.5) * 540;
   const ya = 150;
-  txt(s, 320, 26, 'Spannungsreihe der Metalle', { 'font-size': 15, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, 320, 26, 'Spannungsreihe der Metalle', { 'font-size': 16, 'font-weight': 600, 'text-anchor': 'middle' });
   // Achse
   line(s, X(-3), ya, X(1.5), ya, { stroke: C.INK, 'stroke-width': 2 });
   for (let e = -3; e <= 1.5001; e += 0.5) {
     line(s, X(e), ya, X(e), ya + 8, { stroke: C.INK });
-    txt(s, X(e), ya + 24, e === 0 ? '0' : (e > 0 ? '+' : '−') + fmt(Math.abs(e), 1), { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, X(e), ya + 24, e === 0 ? '0' : (e > 0 ? '+' : '−') + fmt(Math.abs(e), 1), { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   }
-  txt(s, 320, ya + 44, 'Normalpotenzial in V', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, ya + 44, 'Normalpotenzial in V', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   // Beschriftungen fächerförmig, gleichmässig verteilt
   const n = REIHE.length;
   const hv = new Set(o.hervor ?? []);
@@ -39,15 +39,15 @@ export function spannungsreihe(o: { hervor?: string[]; ohneWerte?: boolean } = {
     line(s, X(m.e), ya, X(m.e), ya - 18, { stroke: h ? C.F : C.GRAU });
     line(s, X(m.e), ya - 18, lx, ya - 58, { stroke: h ? C.F : C.GRAU });
     line(s, lx, ya - 58, lx, ya - 64, { stroke: h ? C.F : C.GRAU });
-    txt(s, lx, ya - 70, m.sym, { 'font-size': h ? 17 : 15, 'font-weight': h ? 700 : 400, 'text-anchor': 'middle', fill: h ? C.F : C.INK });
-    if (h && !o.ohneWerte) txt(s, lx, ya - 88, `${m.e > 0 ? '+' : m.e < 0 ? '−' : ''}${fmt(Math.abs(m.e), 2)}`, { 'font-size': 15, 'text-anchor': 'middle', fill: C.F });
+    txt(s, lx, ya - 70, m.sym, { 'font-size': h ? 18 : 16, 'font-weight': h ? 700 : 400, 'text-anchor': 'middle', fill: h ? C.F : C.INK });
+    if (h && !o.ohneWerte) txt(s, lx, ya - 88, `${m.e > 0 ? '+' : m.e < 0 ? '−' : ''}${fmt(Math.abs(m.e), 2)}`, { 'font-size': 16, 'text-anchor': 'middle', fill: C.F });
   });
   // Pfeile unedel / edel
   const y2 = 232;
   line(s, X(0) - 10, y2, X(-3), y2, { stroke: ROT, 'stroke-width': 5, 'marker-end': ref(s, 'D') });
   line(s, X(0) + 10, y2, X(1.5), y2, { stroke: C.M, 'stroke-width': 5, 'marker-end': ref(s, 'D') });
-  txt(s, X(-1.5), y2 + 22, 'zunehmend unedel', { 'font-size': 15.5, 'text-anchor': 'middle', fill: ROT });
-  txt(s, X(0.75), y2 + 22, 'zunehmend edel', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.M });
+  txt(s, X(-1.5), y2 + 22, 'zunehmend unedel', { 'font-size': 16, 'text-anchor': 'middle', fill: ROT });
+  txt(s, X(0.75), y2 + 22, 'zunehmend edel', { 'font-size': 16, 'text-anchor': 'middle', fill: C.M });
   return s;
 }
 
@@ -124,7 +124,7 @@ export function tropfen(o: { frage?: boolean } = {}) {
   txt(s, 215, 180, 'OH⁻', { 'font-size': 15, 'text-anchor': 'middle', fill: C.L });
   txt(s, 425, 180, 'OH⁻', { 'font-size': 15, 'text-anchor': 'middle', fill: C.L });
   // Beschriftung unten
-  txt(s, 320, 284, o.frage ? '?' : 'Lokalanode (Mitte)', { 'font-size': o.frage ? 20 : 13, 'font-weight': 700, 'text-anchor': 'middle', fill: o.frage ? C.F : ROT });
+  txt(s, 320, 284, o.frage ? '?' : 'Lokalanode (Mitte)', { 'font-size': o.frage ? 20 : 15.5, 'font-weight': 700, 'text-anchor': 'middle', fill: o.frage ? C.F : ROT });
   txt(s, 140, 284, 'Lokalkatode (Rand)', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.L });
   txt(s, 500, 284, 'Lokalkatode (Rand)', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.L });
   return s;
@@ -231,29 +231,29 @@ export function korrArt(a: Art, o: { frage?: boolean } = {}) {
 /** Erdverlegter Tank mit Opferanode (opfer) oder Fremdstrom (fremd). frage = Anode mit «?». */
 export function kathodisch(art: 'opfer' | 'fremd', o: { frage?: boolean } = {}) {
   const s = blatt(300, art === 'opfer' ? 'Katodischer Schutz mit Opferanode' : 'Katodischer Schutz mit Fremdstrom');
-  txt(s, art === 'opfer' ? 320 : 470, 26, art === 'opfer' ? 'Schutz mit Opferanode' : 'Schutz mit Fremdstrom', { 'font-size': 15, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, art === 'opfer' ? 320 : 470, 26, art === 'opfer' ? 'Schutz mit Opferanode' : 'Schutz mit Fremdstrom', { 'font-size': 16, 'font-weight': 600, 'text-anchor': 'middle' });
   // Erdreich
   s.append(el('rect', { x: 40, y: 90, width: 560, height: 190, fill: '#efe3cf' }));
   line(s, 40, 90, 600, 90, { stroke: '#8a6d3b', 'stroke-width': 2 });
-  txt(s, 590, 272, 'feuchtes Erdreich (Elektrolyt)', { 'font-size': 15, 'text-anchor': 'end', fill: '#7a5a28' });
+  txt(s, 590, 272, 'feuchtes Erdreich (Elektrolyt)', { 'font-size': 16, 'text-anchor': 'end', fill: '#7a5a28' });
   // Tank
   s.append(el('rect', { x: 230, y: 150, width: 300, height: 80, rx: 40, fill: STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
   txt(s, 380, 186, 'Stahltank', { 'font-size': 16.5, 'text-anchor': 'middle' });
-  txt(s, 380, 204, '= Katode, geschützt', { 'font-size': 15.5, 'text-anchor': 'middle', fill: C.M });
+  txt(s, 380, 204, '= Katode, geschützt', { 'font-size': 16, 'text-anchor': 'middle', fill: C.M });
   // Anode
   const ax = 120;
   s.append(el('rect', { x: ax - 18, y: 170, width: 36, height: 70, fill: art === 'opfer' ? '#d9dde2' : '#555b63', stroke: C.INK }));
-  txt(s, ax, 258, o.frage ? '?' : art === 'opfer' ? 'Mg-Opferanode' : 'Grafitanode', { 'font-size': o.frage ? 20 : 12.5, 'font-weight': o.frage ? 700 : 600, 'text-anchor': 'middle', fill: o.frage ? C.F : ROT });
+  txt(s, ax, 258, o.frage ? '?' : art === 'opfer' ? 'Mg-Opferanode' : 'Grafitanode', { 'font-size': o.frage ? 20 : 16, 'font-weight': o.frage ? 700 : 600, 'text-anchor': 'middle', fill: o.frage ? C.F : ROT });
   if (art === 'opfer') {
     s.append(el('path', { d: `M${ax},170 L${ax},60 L380,60 L380,150`, fill: 'none', stroke: C.INK, 'stroke-width': 1.8 }));
-    txt(s, 250, 52, 'leitende Verbindung', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
-    if (!o.frage) txt(s, ax + 24, 210, 'löst sich auf', { 'font-size': 15, fill: ROT });
+    txt(s, 250, 52, 'leitende Verbindung', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+    if (!o.frage) txt(s, ax + 12, 150, 'löst sich auf', { 'font-size': 16, fill: ROT });
   } else {
     // Batterie
     s.append(el('rect', { x: 210, y: 40, width: 80, height: 34, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
     txt(s, 225, 63, '+', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' });
     txt(s, 275, 63, '−', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' });
-    txt(s, 250, 30, 'Gleichstromquelle', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, 250, 30, 'Gleichstromquelle', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
     s.append(el('path', { d: `M210,57 L${ax},57 L${ax},170`, fill: 'none', stroke: C.INK, 'stroke-width': 1.8 }));
     s.append(el('path', { d: 'M290,57 L380,57 L380,150', fill: 'none', stroke: C.INK, 'stroke-width': 1.8 }));
   }
@@ -276,15 +276,15 @@ export function bestaendigkeit(o: { hervor?: [number, number] } = {}) {
   // Spaltenköpfe kurz, zweizeilig, gross (Handy)
   const kopf: [string, string][] = [['trockene', 'Raumluft'], ['Land-', 'luft'], ['Industrie-', 'luft'], ['Meer-', 'luft'], ['Meer-', 'wasser']];
   kopf.forEach(([a, b], j) => {
-    txt(s, x0 + j * w + w / 2, y0 - 30, a, { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
-    txt(s, x0 + j * w + w / 2, y0 - 10, b, { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, x0 + j * w + w / 2, y0 - 30, a, { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
+    txt(s, x0 + j * w + w / 2, y0 - 10, b, { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
   });
   BESTAENDIG.forEach((ws, i) => {
     const y = y0 + i * h;
     s.append(el('rect', { x: 10, y, width: 620, height: h, fill: i % 2 ? '#f6f7f9' : '#fff', stroke: '#d5dae0' }));
     const [z1, ...rest] = ws.kurz.split(' ');
-    txt(s, 18, y + (rest.length ? 24 : 35), z1, { 'font-size': 17 });
-    if (rest.length) txt(s, 18, y + 45, rest.join(' '), { 'font-size': 17 });
+    txt(s, 18, y + (rest.length ? 24 : 35), z1, { 'font-size': 18 });
+    if (rest.length) txt(s, 18, y + 45, rest.join(' '), { 'font-size': 18 });
     ws.s.forEach((st, j) => {
       const mark = o.hervor && o.hervor[0] === i && o.hervor[1] === j;
       const cx = x0 + j * w + w / 2, cy = y + h / 2;
@@ -297,9 +297,9 @@ export function bestaendigkeit(o: { hervor?: [number, number] } = {}) {
   ([3, 2, 1, 0] as Stufe[]).forEach((st, k) => {
     const lx = 40 + (k % 2) * 300, yy = ly + Math.floor(k / 2) * 34;
     symbol(s, lx, yy, st, C.INK, 12);
-    txt(s, lx + 20, yy + 6, STUFE_NAME[st], { 'font-size': 16 });
+    txt(s, lx + 20, yy + 6, STUFE_NAME[st], { 'font-size': 18 });
   });
-  txt(s, 320, ly + 80, 'Al und Cu in Meerwasser: je nach Legierung', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, 320, ly + 100, 'besser, hier der ungünstige Fall.', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, ly + 80, 'Al und Cu in Meerwasser: je nach Legierung', { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, ly + 100, 'besser, hier der ungünstige Fall.', { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
   return s;
 }

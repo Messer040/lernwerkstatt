@@ -55,8 +55,9 @@ function feld(s: SVGSVGElement, x0: number, y0: number, art: Dreh, buchstabe?: s
     vorschub(270, 108, 200, 108);
   }
   if (buchstabe) {
-    g.append(el('circle', { cx: 22, cy: 18, r: 12, fill: 'white', stroke: C.INK }));
-    g.append(Object.assign(el('text', { x: 22, y: 23, 'font-size': 15, 'text-anchor': 'middle', fill: C.INK }), { textContent: buchstabe }));
+    // Schrift 18: die Tafel ist 640 breit, am Handy etwa halb so gross (mind. 9 px)
+    g.append(el('circle', { cx: 22, cy: 20, r: 15, fill: 'white', stroke: C.INK }));
+    g.append(Object.assign(el('text', { x: 22, y: 26, 'font-size': 18, 'font-weight': 600, 'text-anchor': 'middle', fill: C.INK }), { textContent: buchstabe }));
   }
 }
 

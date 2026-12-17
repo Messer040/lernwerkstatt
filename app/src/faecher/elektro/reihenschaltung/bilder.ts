@@ -17,7 +17,7 @@ export interface Teil {
 const XL = 130, XR = 590, YT = 100, YB = 250, X0 = 205, X1 = 580;
 const draht = { 'stroke-width': 1.8 };
 
-function bauteil(s: SVGSVGElement, cx: number, t: Teil, fs = 13) {
+function bauteil(s: SVGSVGElement, cx: number, t: Teil, fs = 15) {
   const typ = t.typ ?? 'R';
   if (typ === 'lampe') {
     s.append(el('circle', { cx, cy: YT, r: 16, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.6 }));
@@ -33,7 +33,7 @@ function bauteil(s: SVGSVGElement, cx: number, t: Teil, fs = 13) {
     s.append(el('polygon', { points: `${cx - 8},${YT - 9} ${cx - 8},${YT + 9} ${cx + 7},${YT}`, fill: C.INK }));
     line(s, cx + 8, YT - 9, cx + 8, YT + 9, { 'stroke-width': 2 });
     line(s, cx + 14, YT - 4, cx + 24, YT - 12, { 'stroke-width': 1.2, 'marker-end': ref(s, 'D') });
-    txt(s, cx, YT - 24, t.name, { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600 });
+    txt(s, cx, YT - 24, t.name, { 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600 });
     return;
   }
   const spule = typ === 'spule';
@@ -46,7 +46,7 @@ function bauteil(s: SVGSVGElement, cx: number, t: Teil, fs = 13) {
 export const PUNKTE = 'ABCDEF';
 
 export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string; zellen?: string; punkte?: boolean; messen?: [number, number]; gross?: boolean } = {}) {
-  const fs = o.gross ? 17 : 13;
+  const fs = o.gross ? 17 : 15;
   const s = blatt(300, o.titel ?? 'Reihenschaltung');
   const n = teile.length, d = (X1 - X0) / n;
   const xs = teile.map((_, i) => X0 + (i + 0.5) * d);
@@ -62,7 +62,7 @@ export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string
   // Quelle
   s.append(el('rect', { x: XL - 26, y: 145, width: 52, height: 60, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
   txt(s, XL, 181, 'G', { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 18 });
-  if (o.zellen) txt(s, XL - 34, 180, o.zellen, { 'text-anchor': 'end', 'font-size': 13 });
+  if (o.zellen) txt(s, XL + 34, 181, o.zellen, { 'font-size': fs });
 
   teile.forEach((t, i) => {
     const x = xs[i];
@@ -74,7 +74,7 @@ export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string
       line(s, x - 12, YT - 40, x + 10, YT - 54, { 'stroke-width': 2 });
       line(s, x + 14, YT - 40, x + 38, YT - 40, draht);
       [x - 38, x + 38].forEach((cx) => s.append(el('circle', { cx, cy: YT, r: 3, fill: C.INK })));
-      txt(s, x, YT - 62, t.schalter, { 'text-anchor': 'middle', 'font-size': 13 });
+      txt(s, x, YT - 62, t.schalter, { 'text-anchor': 'middle', 'font-size': fs });
     } else if (t.wert) {
       txt(s, x, (t.typ ?? 'R') === 'R' || t.typ === 'spule' ? YT - 22 : YT - 44, t.wert, { 'text-anchor': 'middle', 'font-size': fs });
     }

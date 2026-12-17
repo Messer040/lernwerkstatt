@@ -1,5 +1,5 @@
 // Bilder zum Abgleich mit TB S. 264: Keilriemenscheibe im Schnitt (eine oder mehrere Rillen). Eigene Zeichnungen.
-import { C, blatt, el, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, mittellinie, ref, strichpunkt, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const FS = 21;
@@ -43,7 +43,7 @@ export function rillenscheibe(o: { n?: number; masse?: boolean; alpha?: string; 
   if (o.masse) {
     const m = xs(0), yw = yo + c;
     // Wirklinie (Wirkdurchmesser d_w) und Aussenkante (d_a)
-    line(s, x0 - 40, yw, x0 + B + 70, yw, { stroke: C.L, 'stroke-width': 1.4, 'stroke-dasharray': '14 4 2 4' });
+    line(s, x0 - 40, yw, x0 + B + 70, yw, { stroke: C.L, 'stroke-width': 1.4, 'stroke-dasharray': strichpunkt(B + 110) });
     line(s, x0 + B, yo, x0 + B + 70, yo);
     txt(s, x0 + B + 76, yo - 2, 'd_a', { fill: C.L, 'font-size': FS, 'font-weight': 600 });
     txt(s, x0 + B + 76, yw + 22, 'd_w', { fill: C.L, 'font-size': FS, 'font-weight': 600 });

@@ -22,7 +22,11 @@ const HOF = { 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, 'strok
 const text = (s: S, x: number, y: number, t: string, o: O = {}) => txt(s, x, y, t, { 'font-size': FS, 'text-anchor': 'middle', ...o });
 /** Gesucht: Beschriftung endet mit «?» → violett. */
 const farbe = (t: string) => (/\?$/.test(t) ? C.R : C.L);
-const strichpunkt = (s: S, p: P[]) => zug(s, p, { stroke: C.R, 'stroke-width': 1.8, 'stroke-dasharray': '14 4 2 4' });
+/** Neutrale Faser als Strichpunktlinie (TB S. 68), Muster über die ganze Länge des Linienzugs. */
+const strichpunkt = (s: S, p: P[]) => {
+  const len = p.slice(1).reduce((l, q, i) => l + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
+  return zug(s, p, { stroke: C.R, 'stroke-width': 1.8, 'stroke-dasharray': sp(len, { d: 1.8 }) });
+};
 const bogen = (c: P, r: number, w0: number, w1: number): P[] => {
   const n = Math.max(2, Math.ceil(Math.abs(w1 - w0) / 2));
   return Array.from({ length: n + 1 }, (_, i) => pol(c, r, w0 + ((w1 - w0) * i) / n));
@@ -262,7 +266,7 @@ function lochkreisIn(s: S, c: P, r: number, n: number, o: { tb?: string; ts?: st
   const w = 360 / n;
   kr(s, c, r * 1.28, HELL);
   kr(s, c, r * 0.4, '#fff');
-  s.append(el('circle', { cx: c[0], cy: c[1], r, fill: 'none', stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': '12 4 2 4' }));
+  s.append(el('circle', { cx: c[0], cy: c[1], r, fill: 'none', stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': sp(2 * Math.PI * r, { zu: true }) }));
   mittellinie(s, c[0] - r * 1.28 - 12, c[1], c[0] + r * 1.28 + 12, c[1]); mittellinie(s, c[0], c[1] - r * 1.28 - 12, c[0], c[1] + r * 1.28 + 12);
   const rl = Math.min(13, (Math.PI * r) / n * 0.5);
   for (let i = 0; i < n; i++) {

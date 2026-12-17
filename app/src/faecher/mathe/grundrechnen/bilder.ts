@@ -1,6 +1,6 @@
 // Bilder zum Kapitel «Grundrechnen» (Paket P21, 11.12.2026). Eigene Zeichnungen.
 // Farben: Längen und Masse blau, gesuchte Grösse und Resultat violett, Rechenschritte grün → blau → orange.
-import { C, LB, blatt, el, line, massH, massV, txt } from '../../../core/draw/svg';
+import { C, LB, blatt, el, line, massH, massV, strichpunkt, txt } from '../../../core/draw/svg';
 import { formel, formelMass, textBreite } from '../formelsatz';
 
 type S = SVGSVGElement;
@@ -219,7 +219,7 @@ export function paket(o: { d: number[]; l: string[]; ges: string }): S {
     y += hh;
   });
   // Schraube durch das Paket
-  line(s, 290, 26, 290, y + 14, { stroke: C.GRAU, 'stroke-width': LB.schmal, 'stroke-dasharray': '18 4 3 4' });
+  line(s, 290, 26, 290, y + 14, { stroke: C.GRAU, 'stroke-width': LB.schmal, 'stroke-dasharray': strichpunkt(y + 14 - 26) });
   massV(s, 40, y, xb + 40, '', xb);
   wort(s, xb + 56, (40 + y) / 2 + 8, o.ges, { 'text-anchor': 'start' });
   return s;
@@ -275,7 +275,7 @@ export function welle(o: { ll: string; ldl: string; lt: string }): S {
   const xa = 70, xb = 500, y = 70, d = 56;
   s.append(el('rect', { x: xa, y, width: xb - xa, height: d, rx: 4, fill: C.STAHL, stroke: C.INK, 'stroke-width': LB.breit }));
   s.append(el('rect', { x: xb, y, width: 44, height: d, fill: '#fde2c8', stroke: C.V, 'stroke-width': LB.schmal, 'stroke-dasharray': '6 4' }));
-  line(s, xa - 16, y + d / 2, xb + 60, y + d / 2, { stroke: C.GRAU, 'stroke-width': LB.schmal, 'stroke-dasharray': '18 4 3 4' });
+  line(s, xa - 16, y + d / 2, xb + 60, y + d / 2, { stroke: C.GRAU, 'stroke-width': LB.schmal, 'stroke-dasharray': strichpunkt(xb - xa + 76) });
   massH(s, xa, xb, y + d + 40, '', y + d);
   wort(s, (xa + xb) / 2, y + d + 32, o.ll);
   massH(s, xb, xb + 44, y - 26, '', y);

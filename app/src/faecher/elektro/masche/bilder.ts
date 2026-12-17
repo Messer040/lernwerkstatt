@@ -88,7 +88,7 @@ export function schaltung(p: Schalt, titel = 'Masche mit Quellen und Widerständ
     txt(s, XR - 44, YM + 22, g ? '+' : '−', { 'text-anchor': 'middle', 'font-size': 20 });
   }
 
-  txt(s, 330, YM + 5, 'Umlaufrichtung M ↻', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 17 });
+  txt(s, 330, YM + 5, 'Umlaufrichtung M ↻', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 18 });
 
   if (p.strom) {
     line(s, X1, YB + 32, X1 - 80, YB + 32, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });

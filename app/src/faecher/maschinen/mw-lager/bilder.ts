@@ -562,12 +562,19 @@ export function biegsam(): S {
   const s = blatt(240, 'Welle aus mehreren Drahtlagen');
   const cy = 120;
   const stufe = (x1: number, x2: number, r: number, k: 1 | -1, f: string) => {
-    const id = `${s.getAttribute('data-mid')}c${x1}`;
-    s.querySelector('defs')!.append(el('clipPath', { id }, el('rect', { x: x1, y: cy - r, width: x2 - x1, height: 2 * r })));
     s.append(el('rect', { x: x1, y: cy - r, width: x2 - x1, height: 2 * r, fill: f }));
-    const g = el('g', { 'clip-path': `url(#${id})` });
-    for (let x = x1 - 60; x < x2 + 60; x += 12) g.append(el('line', { x1: x - k * r * 0.35, y1: cy + r, x2: x + k * r * 0.35, y2: cy - r, stroke: C.STAHLRAND, 'stroke-width': 2 }));
-    s.append(g, el('rect', { x: x1, y: cy - r, width: x2 - x1, height: 2 * r, fill: 'none', stroke: C.INK, 'stroke-width': 1.8 }));
+    // Schräge Drähte auf die Stufe gekürzt (gerechnet statt clipPath, damit nichts aus dem Blatt ragt)
+    const a = k * r * 0.35;
+    for (let x = x1 - 60; x < x2 + 60; x += 12) {
+      const xa = x - a, xb = x + a, ya = cy + r, yb = cy - r;
+      const t1 = Math.max(0, Math.min((x1 - xa) / (xb - xa), (x2 - xa) / (xb - xa)));
+      const t2 = Math.min(1, Math.max((x1 - xa) / (xb - xa), (x2 - xa) / (xb - xa)));
+      if (t2 - t1 < 0.02) continue;
+      const P = (t: number) => [n1(xa + t * (xb - xa)), n1(ya + t * (yb - ya))];
+      const [ax, ay] = P(t1), [bx, by] = P(t2);
+      s.append(el('line', { x1: ax, y1: ay, x2: bx, y2: by, stroke: C.STAHLRAND, 'stroke-width': 2 }));
+    }
+    s.append(el('rect', { x: x1, y: cy - r, width: x2 - x1, height: 2 * r, fill: 'none', stroke: C.INK, 'stroke-width': 1.8 }));
   };
   stufe(470, 610, 15, 1, '#dbe6f2'); stufe(390, 490, 28, -1, '#c9daec'); stufe(300, 400, 42, 1, '#b8cfe8'); stufe(205, 310, 57, -1, '#a9c4e2');
   s.append(el('rect', { x: 30, y: cy - 78, width: 180, height: 156, rx: 4, fill: '#59636f', stroke: C.INK, 'stroke-width': 1.8 }));

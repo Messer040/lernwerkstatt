@@ -19,7 +19,8 @@ const poly = (s: S, p: P[], fill: string = C.STAHL, o: O = {}) => s.append(el('p
 const kr = (s: S, x: number, y: number, r: number, fill = '#fff', o: O = {}) => s.append(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1), fill, stroke: C.INK, 'stroke-width': LB.breit, ...o }));
 const pf = (s: S, d: string, o: O = {}) => s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': LB.breit, 'stroke-linejoin': 'round', ...o }));
 const kante = (s: S, a: P, b: P, o: O = {}) => line(s, a[0], a[1], b[0], b[1], { 'stroke-width': LB.breit, ...o });
-const strichzwei = { 'stroke-dasharray': '14 4 2 4 2 4', stroke: C.GRAU, 'stroke-width': LB.schmal };
+/** Strich-Zweipunktlinie (Lichtkante, ehemalige Kontur) der Länge len, Muster nach TB S. 68. */
+const strichzwei = (len: number) => ({ 'stroke-dasharray': strichpunkt(len, { punkte: 2 }), stroke: C.GRAU, 'stroke-width': LB.schmal });
 
 /** Beschriftung eines Masses: blau, gesuchte Grösse in der Lösung violett. */
 function wort(s: S, x: number, y: number, t: string, o: O = {}) {
@@ -322,7 +323,7 @@ export function sechskant(o: { ld: string; lsw: string; loes?: [string, string, 
 export function abflachung(o: { d: number; t: number; ld: string; lt: string; lx: string; loes?: [string, string, string] }): S {
   const R = 118, m = (2 * R) / o.d, t = o.t * m, s = blatt(385, 'Welle mit Abflachung'), x = 300, y = 195, yf = y - R + t, hb = Math.sqrt(R * R - (R - t) ** 2);
   pf(s, `M${x - hb},${yf} A${R},${R} 0 ${t < R ? 1 : 0} 0 ${x + hb},${yf} Z`, { fill: C.STAHL });
-  pf(s, `M${x - hb},${yf} A${R},${R} 0 0 1 ${x + hb},${yf}`, strichzwei);
+  pf(s, `M${x - hb},${yf} A${R},${R} 0 0 1 ${x + hb},${yf}`, strichzwei(2 * R * Math.asin(Math.min(1, hb / R))));
   if (o.loes) hilfe(s, [x, yf], [x + hb, yf], [x, y], { ges: 'kat1' });
   pfeilKreuz(s, x, y, R + 13);
   if (o.loes) {
@@ -386,7 +387,7 @@ export function fraeser(o: { d: number; a: number; ld: string; la: string; ls: s
   kr(s, x, y, 20);
   s.append(el('circle', { cx: x, cy: y, r: R, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * Math.PI * R, { punkte: 2, zu: true }) }));
   if (o.loes) hilfe(s, [x, yo], [x - l, yo], [x, y], { ges: 'kat1', r: 16 });
-  line(s, x - l, yo, 520, yo, strichzwei);
+  line(s, x - l, yo, 520, yo, strichzwei(520 - (x - l)));
   pfeilKreuz(s, x, y, R + 12);
   if (o.loes) {
     wort(s, x - l / 2 - 14, (y + yo) / 2 - 4, o.loes[0], { 'text-anchor': 'end' });

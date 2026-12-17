@@ -1,6 +1,6 @@
 // Bilder zu Brückenschaltung, Widerstandsmessung und Spannungsquelle. Eigene Zeichnungen,
 // Aufbau und Pfeilrichtungen nach Fachkunde Elektrotechnik S. 54–59. Spannung blau, Strom magenta bzw. grün (Gesamtstrom).
-import { C, blatt, el, line, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, ref, strichpunkt, txt } from '../../../core/draw/svg';
 
 const D = { 'stroke-width': 2 };
 const F = 22;
@@ -100,7 +100,7 @@ export function messen(art: 'spannung' | 'strom', o: { U?: string; I?: string; R
 export function ersatzquelle(o: { U0?: string; Ri?: string; RL?: string; U?: string; I?: string; Ui?: string } = {}) {
   const s = blatt(350, 'Ersatzschaltbild einer Spannungsquelle');
   const XQ = 80, XK = 350, XR = 500, YT = 110, YB = 290;
-  s.append(el('rect', { x: 30, y: 50, width: 285, height: 280, rx: 4, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.5, 'stroke-dasharray': '14 5 3 5' }));
+  s.append(el('rect', { x: 30, y: 50, width: 285, height: 280, rx: 4, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.5, 'stroke-dasharray': strichpunkt(2 * (285 + 280), { zu: true, d: 1.5 }) }));
   T(s, 172, 318, 'reale Quelle', { 'text-anchor': 'middle', 'font-size': 19, fill: C.GRAU });
   line(s, XQ, YT, XR, YT, D); line(s, XQ, YB, XR, YB, D); line(s, XR, YT, XR, YB, D);
   s.append(el('circle', { cx: XQ, cy: 200, r: 26, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
