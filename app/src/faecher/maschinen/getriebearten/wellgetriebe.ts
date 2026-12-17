@@ -1,7 +1,7 @@
 // Harmonic-Drive-Getriebe: eigene, vereinfachte Zeichnungen.
 // Schnitt mit Nummern 1–6 und Stirnansicht, in der die Zahneingriffe mit dem Wave Generator wandern.
 // Farben: Antrieb grün, Flexspline und Abtrieb rot, Circular Spline blau, Gehäuse grau.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const GRUEN = '#5fbf4a', GRUEN_R = '#2f7d25';
@@ -13,7 +13,7 @@ const LAGER = '#d9d9d9';
 const r = (s: S, x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 1.4) =>
   s.append(el('rect', { x, y, width: w, height: h, fill, stroke, 'stroke-width': sw }));
 const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
-  s.append(el('line', { x1, y1, x2, y2, stroke: C.GRAU, 'stroke-width': 0.9, 'stroke-dasharray': '14 3 2 3' }));
+  s.append(el('line', { x1, y1, x2, y2, stroke: C.GRAU, 'stroke-width': 0.9, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1), { d: 0.9 }) }));
 
 function nummer(s: S, n: string, x: number, y: number, zx: number, zy: number) {
   s.append(el('line', { x1: x, y1: y, x2: zx, y2: zy, stroke: C.INK, 'stroke-width': 1.3 }));

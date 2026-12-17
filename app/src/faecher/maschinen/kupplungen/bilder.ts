@@ -1,6 +1,6 @@
 // Bilder zum Kapitel Kupplungen. Eigene, vereinfachte Zeichnungen (keine Buchbilder).
 // Blau = treibende Hälfte, grün = getriebene Hälfte, gelb = Zwischenteil, braun = Reibbelag, dunkel = Gummi.
-import { C, blatt, drehsinn, el, kraft, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, drehsinn, el, kraft, line, mittellinie, ref, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 type P = [number, number];
@@ -615,7 +615,7 @@ export function versatz(a: Versatz): S {
   mittellinie(s, 50, y, a === 'radial' ? 420 : 330, y);
   const g = el('g', a === 'winklig' ? { transform: `rotate(10 320 ${y})` } : {});
   kasten(g, x2, x2 + 224, y + dy - 26, y + dy + 26, B_HELL);
-  g.append(el('line', { x1: x2 - 24, y1: y + dy, x2: x2 + 250, y2: y + dy, stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3' }));
+  g.append(el('line', { x1: x2 - 24, y1: y + dy, x2: x2 + 250, y2: y + dy, stroke: C.GRAU, 'stroke-dasharray': strichpunkt(274) }));
   s.append(g);
   if (a === 'axial') for (const k of [-1, 1]) weg(s, 480, 200, 480 + k * 50, 200);
   if (a === 'radial') for (const k of [-1, 1]) weg(s, 480, 215 + (k < 0 ? 0 : 4), 480, 215 + k * 26);

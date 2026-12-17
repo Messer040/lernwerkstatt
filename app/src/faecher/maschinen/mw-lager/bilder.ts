@@ -1,7 +1,7 @@
 // Bilder zu Wellen, Lagern und Führungen nach Machine World 4.1 und 4.2 (eigene Zeichnungen, keine Buchbilder).
 // Schnittdarstellung: Ringe gegengleich schraffiert, Wellen und Wälzkörper nicht schraffiert.
 // Obere und untere Hälfte werden einzeln gezeichnet: Dasselbe Teil hat oben und unten dieselbe Schraffurrichtung.
-import { C, blatt, drehsinn, el, geschw, kraft, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, drehsinn, el, geschw, kraft, line, mittellinie, ref, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 /** Zeichenebene: Mittellinie cy, q = 1 obere, −1 untere Hälfte. Punkte sind [x, Radius]. */
@@ -520,7 +520,7 @@ export function axialFest(): S {
   beide(s, cy, (z) => {
     poly(z, [[158, 36], [250, 36], [250, 60], [222, 60], [222, 96], [240, 96], [240, 118], [168, 118], [168, 96], [186, 96], [186, 60], [158, 60]], hat(s, 'rad'));
     R(z, 168, 240, 118, 134, '#fff');
-    line(s, 160, Y(z, 127), 248, Y(z, 127), { stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3' });
+    line(s, 160, Y(z, 127), 248, Y(z, 127), { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(88) });
     R(z, 250, 374, 36, 50, hat(s, 'huelse'));
     lager(z, 'rille', 374, 46, 36, 88);
     R(z, 420, 446, 31, 54, hat(s, 'mutter'));

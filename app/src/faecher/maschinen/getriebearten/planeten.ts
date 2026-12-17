@@ -1,6 +1,6 @@
 // Planetengetriebe (Stirnansicht) und Differentialgetriebe (Schnitt), eigene vereinfachte Zeichnungen.
 // Farben: fest = grau, angetrieben = grün, Drehsinn-Pfeile orange (Geschwindigkeit).
-import { C, blatt, el, txt, zahnrad } from '../../../core/draw/svg';
+import { C, blatt, el, txt, zahnrad, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 export type Teil = 'sonne' | 'hohlrad' | 'steg';
@@ -42,7 +42,7 @@ export function planet(o: { fest?: Teil | null; an?: Teil[]; dreh?: Partial<Reco
     const p = (rr: number, w: number) => `${(cx + rr * Math.cos(a + w)).toFixed(1)},${(cy + rr * Math.sin(a + w)).toFixed(1)}`;
     s.append(el('polygon', { points: `${p(RH + hfH, -0.34 * tH)} ${p(RH - haH, -0.16 * tH)} ${p(RH - haH, 0.16 * tH)} ${p(RH + hfH, 0.34 * tH)}`, fill: fuell('hohlrad', fest, an), stroke: C.STAHLRAND, 'stroke-width': 0.8 }));
   }
-  s.append(el('circle', { cx, cy, r: RH, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 0.6, 'stroke-dasharray': '10 3 2 3' }));
+  s.append(el('circle', { cx, cy, r: RH, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 0.6, 'stroke-dasharray': strichpunkt(2 * Math.PI * RH, { zu: true, d: 0.6 }) }));
   // Steg: Ring hinter den Planeten
   s.append(el('circle', { cx, cy, r: RS + RP, fill: 'none', stroke: fuell('steg', fest, an) === FREI ? '#c9d3df' : fuell('steg', fest, an), 'stroke-width': 26 }));
   s.append(el('circle', { cx, cy, r: RS + RP, fill: 'none', stroke: FEST_R, 'stroke-width': 0.8, 'stroke-dasharray': '6 4' }));

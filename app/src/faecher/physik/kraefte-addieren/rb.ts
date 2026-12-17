@@ -4,7 +4,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l, r } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
-import { C, blatt, el, kraft as kraft0, line, massH, resultierende as res0, txt } from '../../../core/draw/svg';
+import { C, blatt, el, kraft as kraft0, line, massH, resultierende as res0, txt, strichpunkt } from '../../../core/draw/svg';
 import { W, dreh } from '../rb-hilfe';
 
 type S = SVGSVGElement;
@@ -23,8 +23,8 @@ function zerspanen(p: { Fc: number; Ff: number }, res: boolean) {
   const s = blatt(300, 'Kräfte am Stechdrehmeissel');
   const cx = 170, cy = 130, R = 95, tx = cx + R, ty = cy;
   s.append(el('circle', { cx, cy, r: R, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
-  line(s, cx - R - 15, cy, cx + R + 15, cy, { stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3' });
-  line(s, cx, cy - R - 15, cx, cy + R + 15, { stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3' });
+  line(s, cx - R - 15, cy, cx + R + 15, cy, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * R + 30) });
+  line(s, cx, cy - R - 15, cx, cy + R + 15, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * R + 30) });
   // Meissel von rechts
   s.append(el('polygon', { points: `${tx},${ty - 10} ${tx + 190},${ty - 10} ${tx + 190},${ty + 26} ${tx + 26},${ty + 26} ${tx},${ty + 4}`, fill: C.HOLZ, stroke: '#555' }));
   const k = 120 / Math.max(p.Fc, p.Ff);

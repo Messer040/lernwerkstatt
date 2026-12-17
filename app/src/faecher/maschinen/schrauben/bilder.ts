@@ -1,7 +1,7 @@
 // Bauteilbilder «Schraubenverbindungen» (Buchpaket P35). Eigene Zeichnungen, nicht massstäblich.
 // Farben: Kräfte magenta (C.F), Längen und Masse blau (C.L), Momente grün (C.M), Druck orange (C.V).
 // Schnitt: verspannte Teile schraffiert. Schrauben und Muttern in der Ansicht (Normteile werden nicht geschnitten).
-import { C, blatt, el, kraft as kraftKern, line, massH, massV, mittellinie, moment, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, kraft as kraftKern, line, massH, massV, mittellinie, moment, ref, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -185,7 +185,7 @@ export function deckel(o: { n: number; D?: string; pe?: string; titel?: string; 
   const cx = 230, cy = 165, R = 130, rl = 110, ri = 88;
   kreis(s, cx, cy, R, C.STAHL);
   kreis(s, cx, cy, ri, ORANGE_HELL, { 'stroke-dasharray': '8 5', 'stroke-width': 1.4 });
-  s.append(el('circle', { cx, cy, r: rl, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3', 'stroke-width': 1 }));
+  s.append(el('circle', { cx, cy, r: rl, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * Math.PI * rl, { zu: true }), 'stroke-width': 1 }));
   for (let i = 0; i < o.n; i++) {
     const a = (2 * Math.PI * i) / o.n - Math.PI / 2;
     kopfOben(s, cx + rl * Math.cos(a), cy + rl * Math.sin(a));
@@ -206,7 +206,7 @@ export function kupplung(o: { n: number; d?: string; M?: string; F?: string; tit
   kreis(s, cx, cy, 40, '#fff');
   // Passfedernut
   rect(s, cx - 7, cy - 48, 14, 12, '#fff', { 'stroke-width': 1.2 });
-  s.append(el('circle', { cx, cy, r: rl, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3', 'stroke-width': 1 }));
+  s.append(el('circle', { cx, cy, r: rl, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * Math.PI * rl, { zu: true }), 'stroke-width': 1 }));
   for (let i = 0; i < o.n; i++) {
     const a = (2 * Math.PI * i) / o.n - Math.PI / 2;
     kopfOben(s, cx + rl * Math.cos(a), cy + rl * Math.sin(a));

@@ -1,6 +1,6 @@
 // Bilder zum Kapitel Winkelfunktionen (Paket P5, 10.12.2026). Alle massstäblich aus den Werten der Aufgabe gezeichnet.
 // Längen blau, gesuchte Grössen violett (wie im Formelsatz), Kräfte magenta. Rechter Winkel: Viertelkreis mit Punkt.
-import { blatt, bolzen, boden, C, el, kiste, kraft, line, MASS, mittellinie, ref, seil, stab, txt } from '../../../core/draw/svg';
+import { blatt, bolzen, boden, C, el, kiste, kraft, line, MASS, mittellinie, ref, seil, stab, txt, strichpunkt } from '../../../core/draw/svg';
 import { textBreite } from '../formelsatz';
 
 export type P2 = [number, number];
@@ -342,7 +342,7 @@ export function lochkreis(p: { xm: number; ym: number; R: number; phi: number })
   const { P, k } = passe([[0, 0], [B, H]], { x: 120, y: 36, w: 420, h: 310 });
   const O = P([0, 0]), E = P([B, H]), M = P([p.xm, p.ym]), r = p.R * k;
   s.append(el('rect', { x: O[0], y: E[1], width: E[0] - O[0], height: O[1] - E[1], fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
-  s.append(el('circle', { cx: M[0], cy: M[1], r, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3' }));
+  s.append(el('circle', { cx: M[0], cy: M[1], r, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * Math.PI * r, { zu: true }) }));
   mittellinie(s, M[0] - r - 24, M[1], M[0] + r + 24, M[1]);
   mittellinie(s, M[0], M[1] - r - 24, M[0], M[1] + r + 24);
   const pt = (g: number, q = r): P2 => [M[0] + q * Math.cos(rad(g)), M[1] - q * Math.sin(rad(g))];
@@ -488,7 +488,7 @@ export function ausleger(p: { h: number; o: number; u: number }, t: { h: string;
   const U = P([0, 0]), O = P([0, p.h]), S = P(Tp), I = mitte(U, O, S);
   boden(s, U[0] - 44, O[1] - 24, 22, U[1] - O[1] + 48);
   for (const q of [U, O]) form(s, [[q[0] - 22, q[1] - 16], q, [q[0] - 22, q[1] + 16]], { fill: C.GESTELL });
-  line(s, ...U, ...O, { stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3' });
+  line(s, ...U, ...O, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.hypot(O[0] - U[0], O[1] - U[1])) });
   stab(s, ...O, ...S, 9); stab(s, ...U, ...S, 9);
   bolzen(s, ...U); bolzen(s, ...O); bolzen(s, ...S);
   winkel(s, O, U, S, 40, t.o); winkel(s, U, O, S, 40, t.u);

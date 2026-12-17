@@ -1,7 +1,6 @@
 // Bauteilbilder für das Kapitel Umfangskraft.
 import {
-  C, balken, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, mittellinie, moment, radSeite, ref, scheibe, seil, txt, zahnrad,
-} from '../../../core/draw/svg';
+  C, balken, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, mittellinie, moment, radSeite, ref, scheibe, seil, txt, zahnrad, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 const gl = (s: SVGSVGElement, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
@@ -24,7 +23,7 @@ export function rad(
   s.append(el('circle', { cx, cy, r, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
   if (o.typ === 'zahn') {
     s.append(el('circle', { cx, cy, r: r + 7, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 1.2 }));
-    s.append(el('circle', { cx, cy, r, fill: 'none', stroke: '#fff', 'stroke-dasharray': '10 3 2 3' }));
+    s.append(el('circle', { cx, cy, r, fill: 'none', stroke: '#fff', 'stroke-dasharray': strichpunkt(2 * Math.PI * r, { zu: true }) }));
   }
   s.append(el('circle', { cx, cy, r: 14, fill: C.GESTELL, stroke: '#555' }));
   bolzen(s, cx, cy);

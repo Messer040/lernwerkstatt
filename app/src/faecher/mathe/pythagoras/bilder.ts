@@ -1,6 +1,6 @@
 // Bilder zum Kapitel Pythagoras. Eigene Zeichnungen, alle massstäblich aus den Werten gerechnet.
 // Beschriftung: '*x = …' = gesuchte Grösse, violett (nur in Lösungsbildern). Gelb = rechtwinkliges Hilfsdreieck der Lösung.
-import { C, LB, MASS, blatt, el, kraft, geschw, line, massH, massV, mittellinie, ref, resultierende, stab, txt } from '../../../core/draw/svg';
+import { C, LB, MASS, blatt, el, kraft, geschw, line, massH, massV, mittellinie, ref, resultierende, stab, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 export type P = [number, number];
@@ -279,7 +279,7 @@ export function pyramide(o: { a1: number; a2: number; h: number; l1: string; l2:
 export function lochkreis(o: { d: number; loch: number; aussen: number; ld: string; lx: string; loes?: string }): S {
   const m = 250 / o.aussen, R = (o.d * m) / 2, r = Math.max(8, (o.loch * m) / 2), s = blatt(365, 'Flansch mit vier Bohrungen'), x = 290, y = 168;
   kr(s, x, y, 125, C.STAHL);
-  s.append(el('circle', { cx: x, cy: y, r: R, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3' }));
+  s.append(el('circle', { cx: x, cy: y, r: R, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * Math.PI * R, { zu: true }) }));
   const L: P[] = [[x + R, y], [x, y + R], [x - R, y], [x, y - R]];
   for (const p of L) kr(s, p[0], p[1], r);
   if (o.loes) hilfe(s, [x, y], L[0], L[1], { ges: 'hyp' });
@@ -420,7 +420,7 @@ export function zahntrieb(o: { D: number; d: number; h: number; lD: string; ld: 
   const R = (o.D * m) / 2, r = (o.d * m) / 2, h = o.h * m, w = b * m;
   const x1 = 100 + r, x2 = x1 + w, y2 = Math.max(R, r - h) + 62, y1 = y2 + h, yu = Math.max(y1 + r, y2 + R), s = blatt(Math.round(yu + 90), 'Zahntrieb: zwei Teilkreise');
   for (const [x, y, q] of [[x1, y1, r], [x2, y2, R]]) {
-    s.append(el('circle', { cx: x, cy: y, r: q, fill: '#eef4fb', stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3', 'stroke-width': 1.4 }));
+    s.append(el('circle', { cx: x, cy: y, r: q, fill: '#eef4fb', stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * Math.PI * q, { zu: true, d: 1.4 }), 'stroke-width': 1.4 }));
     kr(s, x, y, 13);
   }
   if (o.loes) hilfe(s, [x2, y1], [x1, y1], [x2, y2], { ges: 'kat1', r: 16 });

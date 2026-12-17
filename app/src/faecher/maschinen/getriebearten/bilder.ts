@@ -1,6 +1,6 @@
 // Wiederverwendbare Bilder der vier Zahnradgetriebe (eigene Zeichnungen).
 // Auch für Probeprüfungen gedacht: getriebe('stirn'), getriebeUebersicht().
-import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, ref, txt, strichpunkt } from '../../../core/draw/svg';
 
 export type Art = 'stirn' | 'kegel' | 'schraube' | 'schnecke';
 
@@ -16,7 +16,7 @@ type G = SVGGElement;
 const STAHL = C.STAHL, RAND = C.STAHLRAND;
 const add = (g: G, t: keyof SVGElementTagNameMap, a: Record<string, string | number>) => { const e = el(t, a); g.append(e); return e; };
 const ml = (g: G, x1: number, y1: number, x2: number, y2: number) =>
-  add(g, 'line', { x1, y1, x2, y2, stroke: C.GRAU, 'stroke-width': 0.8, 'stroke-dasharray': '10 3 2 3' });
+  add(g, 'line', { x1, y1, x2, y2, stroke: C.GRAU, 'stroke-width': 0.8, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1), { d: 0.8 }) });
 const rect = (g: G, x: number, y: number, w: number, h: number, fill: string = STAHL) =>
   add(g, 'rect', { x, y, width: w, height: h, fill, stroke: RAND, 'stroke-width': 1.2 });
 
@@ -35,7 +35,7 @@ function lager(s: SVGSVGElement, g: G, x: number, y: number, senk = false) {
 /** Rad in Vorderansicht (Achse zeigt aus dem Blatt). */
 function radVorne(g: G, cx: number, cy: number, r: number) {
   add(g, 'circle', { cx, cy, r, fill: STAHL, stroke: RAND, 'stroke-width': 1.2 });
-  add(g, 'circle', { cx, cy, r: r - 6, fill: 'none', stroke: RAND, 'stroke-width': 0.6, 'stroke-dasharray': '10 3 2 3' });
+  add(g, 'circle', { cx, cy, r: r - 6, fill: 'none', stroke: RAND, 'stroke-width': 0.6, 'stroke-dasharray': strichpunkt(2 * Math.PI * (r - 6), { zu: true, d: 0.6 }) });
   add(g, 'circle', { cx, cy, r: Math.max(10, r * 0.3), fill: '#dfe6ee', stroke: RAND });
   add(g, 'circle', { cx, cy, r: 5, fill: '#fff', stroke: RAND });
   ml(g, cx - r - 8, cy, cx + r + 8, cy); ml(g, cx, cy - r - 8, cx, cy + r + 8);

@@ -1,6 +1,6 @@
 // Bilder zum Kapitel «Fräsen» (Paket P44). Eigene Zeichnungen, keine Buchbilder.
 // Farben: Längen blau (C.L), Kräfte magenta (C.F), Drehsinn, Schnitt- und Vorschubgeschwindigkeit orange (C.V), Resultat violett (C.R).
-import { blatt, C, drehsinn, el, geschw, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { blatt, C, drehsinn, el, geschw, gross, kraft, line, massH, massV, mittellinie, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { anschnitt, type Lage } from './rechnen';
 
 type S = SVGSVGElement;
@@ -171,7 +171,7 @@ export function weg(lage: Lage, o: WegOpt): S {
   const xs = lage === 'mittig' || lage === 'aussenGross' ? X1 + la + R : X1 + la + ls;
   const xe = lage === 'mittig' ? X0 + ls - lu : X0 - lu;
   for (const x of [xs, xe]) {
-    s.append(el('circle', { cx: x, cy, r: R, fill: 'none', stroke: C.INK, 'stroke-width': 1.4, 'stroke-dasharray': '10 3 2 3' }));
+    s.append(el('circle', { cx: x, cy, r: R, fill: 'none', stroke: C.INK, 'stroke-width': 1.4, 'stroke-dasharray': strichpunkt(2 * Math.PI * R, { zu: true, d: 1.4 }) }));
     s.append(el('circle', { cx: x, cy, r: 4, fill: C.INK }));
   }
   mittellinie(s, xe - R - 10, cy, xs + R + 10, cy);
