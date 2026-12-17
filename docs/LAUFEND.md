@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| Verbesserungen S-Punkte (hilfe.ts-Kopien, kn-wand2, Klausuren durchklicken) | LW Verbesserungen S-Punkte | `faecher/maschinen/*`, `faecher/physik/*` | 17.12. 08:20 | – | Kopien vierAus/rfListe/rfLoesung ersetzen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
