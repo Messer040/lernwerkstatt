@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| Verbesserungen S-Punkte 2 (22312 Breite B, Bild-Check-Funde 12.12.) | LW Verbesserungen S-Punkte | `faecher/maschinen/lagerarten`, Bild-Check | 17.12. 09:25 | – | 22312 im TB-PDF suchen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
