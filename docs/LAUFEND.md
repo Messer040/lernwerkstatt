@@ -11,11 +11,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 |---|---|---|---|---|---|
 | X1 Optik: Schrift unter 9 px in Physik (knobel, lager, bewegungen, arbeit, umfang, reibung, zerlegen, addieren …) | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/physik/*`, `bildcheck/ausnahmen.json` (nur Physik-Zeilen) | 17.12. 12:15 | – | knobel und lager messen |
 | X2 Optik: Schrift unter 9 px Elektro/Korrosion, w28 ausserhalb, letzte Strichpunkt-Muster | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/elektro/*`, `faecher/werkstoff/korrosion`, `faecher/fertigung`, `maschinen/wellen`, `maschinen/riemen-ketten`, `faecher/mathe/*` | 17.12. 12:15 | – | reihe messen |
-| X3 Zeichnungstechnik: Antworten abwechslungsreicher (Maschinenelemente, Bemassung) | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/zeichnung/*` (nur Auswahlfragen) | 17.12. 12:15 | – | Fragen der Maschinenelemente sichten |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| X3 Zeichnungstechnik: Antworten abwechslungsreicher (Normteile, Bemassung, Passungen) | LW Verbesserungen 3 Agenten (Agent 3) | 17.12. 12:55 | 58 Auswahlfragen: Normteile 49 (meist 4 nähere Antworten), Bemassung 8, Passungen 1; Mischen macht die App schon; offen Form/Lage, Oberfläche, Zeichnungen, Stückliste, Schweissen |
 | W2b Optik: Schrift unter 9 px in Maschinentechnik (B3) | LW Verbesserungen 3 Agenten (Agent 2) | 17.12. 12:10 | Fach Maschinen (896 Bilder, Startwerte 1–4) ohne Schrift unter 9 px: vorher 21 Bilder (getriebe 19, zahnrad zk1, uebersetzung u11; kleinster 7,5 px), nachher 0; Ausnahmezeilen gelöscht |
 | W1 Zeichennorm: Masspfeil, Mittellinie | LW Verbesserungen 3 Agenten (Agent 1) | 17.12. 12:04 | Masspfeil passt zu NA Fig. 59/1 (geschwärzt erlaubt); `strichpunkt()` nach TB S. 68 (24 d / 3 d, endet mit Strich) für Mittellinien, Teilkreise, GPS; 17.12. 12:14: auch Zeichnung-Kapitel, Volumen, Längen, Werkstoff, CNC umgestellt; Rest (Pythagoras-Konstante, Flächen, Riemen) als offener Punkt |
 | W3 Form und Lage: fz6, Geotol Hinweislinie, Geradheit | LW Verbesserungen 3 Agenten (Agent 3) | 17.12. 12:02 | fz6 war schon behoben; Hinweislinie mit Hinweispfeil in t3–t7, t10 (NA 2.13.3.1); neue Aufgabe t14 «Endpunkte ausrichten», t4 nennt die Vereinfachung |
@@ -25,4 +25,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | V1 Pendelrollenlager 22312, Bild-Check-Funde 12.12. | LW Verbesserungen 3 Agenten (Agent 1) | 17.12. | 22312: B in keinem Buch (TB, NA, FK, RB, MW), Suche notiert; Bild-Check werkstoffpruefung/fraesen/bohren Startwerte 1–8 ohne Funde |
 | Verbesserungen S-Punkte | LW Verbesserungen S-Punkte | 17.12. | hilfe.ts-Kopien in 6 Klausuren ersetzt, kn-wand2/kn-rei1 F_G im Block, 219 Klausuraufgaben bei 390 px durchgeklickt ohne Funde |
 | Probeklausuren MW, Kupplungen, Kegelrad/Schnecke | LW 3 Agenten Elektro Klausuren Zeichnung | 16.12. | 6 Klausuren (lak, fuk, wk, kgk, pvk, fgk), Kupplungen ku38–ku46, la78, z47–z52 |
-| Elektro für den Test nach den Ferien, Biegen | LW 3 Agenten Elektro Klausuren Zeichnung | 16.12. | 3 Probetests (ptr, pt, ptg), p34–p48, Kapitel messen-quelle (wsq1–wsq19), b20–b26, Bild-Erklärung Einfache Maschinen |
