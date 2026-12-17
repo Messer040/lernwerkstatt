@@ -1,6 +1,6 @@
 // Bilder zum Kapitel Längen und Teilung (Paket P17, 10.12.2026). Alle aus den Werten der Aufgabe massstäblich gezeichnet.
 // Längen blau, gesuchte Länge und neutrale Faser violett (neutrale Faser als Strichpunktlinie).
-import { C, blatt, el, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, mittellinie, ref, strichpunkt as sp, txt } from '../../../core/draw/svg';
 import { textBreite } from '../formelsatz';
 
 type S = SVGSVGElement;
@@ -398,7 +398,7 @@ export function behaelter(D: number, t: number, sr: number): S {
     const c: P = [cx, 142], ra = (D / 2) * k, ri = (D / 2 - t) * k;
     if (aussen) { kr(s, c, ra + sr * k, B); kr(s, c, ra, A); kr(s, c, ri); } else { kr(s, c, ra, A); kr(s, c, ri, B); kr(s, c, ri - sr * k); }
     const rm = aussen ? ra + (sr * k) / 2 : ri - (sr * k) / 2;
-    s.append(el('circle', { cx, cy: 142, r: rm, fill: 'none', stroke: C.R, 'stroke-width': 1.8, 'stroke-dasharray': '14 4 2 4' }));
+    s.append(el('circle', { cx, cy: 142, r: rm, fill: 'none', stroke: C.R, 'stroke-width': 1.8, 'stroke-dasharray': sp(2 * Math.PI * rm, { d: 1.8, zu: true }) }));
     mittellinie(s, cx - 124, 142, cx + 124, 142); mittellinie(s, cx, 18, cx, 266);
     text(s, cx, 306, n, { 'font-size': 30 });
   }

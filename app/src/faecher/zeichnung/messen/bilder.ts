@@ -1,7 +1,7 @@
 // Bilder für «Messen und Prüfen» (Paket P11, FK S. 13–42). Eigene Zeichnungen, keine Buchbilder.
 // Geräte im Stil «Blueprint» (docs/STIL_BLUEPRINT.md), Rechenbilder im weissen Stil (Längen blau).
 import { BP, bpBlatt, e, hilfslinie, mass, metall, titel } from '../../../core/draw/blueprint';
-import { C, blatt, el, line, massH, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, massH, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { NONIUS_L } from './rechnen';
 
@@ -182,8 +182,8 @@ export function kmgPlatte(o: { X0: number; Y0: number; b: [number, number][]; l?
   o.b.forEach(([bx, by], i) => {
     const cx = X(o.X0 + bx), cy = Y(o.Y0 + by), r = 9 * k;
     s.append(el('circle', { cx, cy, r, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
-    line(s, cx - r - 6, cy, cx + r + 6, cy, { 'stroke-dasharray': '10 3 2 3' });
-    line(s, cx, cy - r - 6, cx, cy + r + 6, { 'stroke-dasharray': '10 3 2 3' });
+    line(s, cx - r - 6, cy, cx + r + 6, cy, { 'stroke-dasharray': strichpunkt(2 * r + 12) });
+    line(s, cx, cy - r - 6, cx, cy + r + 6, { 'stroke-dasharray': strichpunkt(2 * r + 12) });
     txt(s, cx + r + 4, cy - r + 2, `B${i + 1}`, { 'font-size': 20, 'font-weight': 700 });
   });
   if (o.l && o.b.length > 1) {
@@ -201,8 +201,8 @@ export function bohrungsAbstand(o: { d: number; a: number }): S {
   s.append(el('rect', { x: x1 - r - 50, y: y - r - 30, width: x2 - x1 + 2 * r + 100, height: 2 * r + 60, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 }));
   for (const x of [x1, x2]) {
     s.append(el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
-    line(s, x - r - 8, y, x + r + 8, y, { 'stroke-dasharray': '10 3 2 3' });
-    line(s, x, y - r - 8, x, y + r + 10, { 'stroke-dasharray': '10 3 2 3' });
+    line(s, x - r - 8, y, x + r + 8, y, { 'stroke-dasharray': strichpunkt(2 * r + 16) });
+    line(s, x, y - r - 8, x, y + r + 10, { 'stroke-dasharray': strichpunkt(2 * r + 18) });
   }
   massH(s, x1 - r, x2 + r, y - r - 64, 'L_max', y);
   massH(s, x1 - r, x1 + r, y - r - 26, '⌀d', y);

@@ -1,6 +1,6 @@
 // Eigene Bilder zur Wärmebehandlung (keine Buchbilder). Linien G–S–K und S–E aus fe-c/diagramm.ts (TB S. 166).
 // Wiederverwendbar: fec, verlauf, gefuege, verzug, schaubild, tabelle, flamm.
-import { blatt, C, el, line, ref, txt } from '../../core/draw/svg';
+import { blatt, C, el, line, ref, strichpunkt, txt } from '../../core/draw/svg';
 import { fmt } from '../../core/zahl';
 import { GLUEHEN, gsk, haertetemp, KALT, kurve, SCHAUBILD, VERG, wert, type Gluehen, type Groesse, type Stahl } from './daten';
 import { gp, se } from './fe-c/diagramm';
@@ -479,8 +479,8 @@ export function einhaertung(d: number, tiefe: number, durch: boolean) {
   const rk = durch ? 0 : Math.max(18, R * (1 - (2 * tiefe) / d));
   s.append(el('circle', { cx, cy, r: R, fill: '#6f7f8f', stroke: C.STAHLRAND, 'stroke-width': 2 }));
   if (rk > 0) s.append(el('circle', { cx, cy, r: rk, fill: '#d6e8f7', stroke: '#9cc3e3' }));
-  line(s, cx - R - 10, cy, cx + R + 10, cy, { stroke: C.GRAU, 'stroke-dasharray': '14 4 2 4' });
-  line(s, cx, cy - R - 10, cx, cy + R + 10, { stroke: C.GRAU, 'stroke-dasharray': '14 4 2 4' });
+  line(s, cx - R - 10, cy, cx + R + 10, cy, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * R + 20) });
+  line(s, cx, cy - R - 10, cx, cy + R + 10, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * R + 20) });
   txt(s, cx, cy + R + 26, `⌀ ${fmt(d)} mm`, { 'font-size': 16, 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
   const lbl = (y: number, x0: number, y0: number, t: string) => {
     line(s, x0, y0, 330, y - 5, { stroke: C.GRAU });

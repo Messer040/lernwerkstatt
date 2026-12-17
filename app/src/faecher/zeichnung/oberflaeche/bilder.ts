@@ -1,6 +1,6 @@
 // Bilder für «Oberflächenbeschaffenheit» (umgezogen aus zeichnung/ Kap. 11, 03.12.2026). Eigene Zeichnungen.
 // Symbol nach ISO 1302 / 21920 vereinfacht: Grundsymbol (offen), mit Querstrich (spanend), mit Kreis (spanlos).
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 import { massS, massW } from '../bemassung/bilder';
 
 type S = SVGSVGElement;
@@ -247,7 +247,7 @@ export function halter() {
   poly([[40, 35], [22, 35], [22, 55], [40, 55]]);
   s.append(el('line', { x1: X(12), y1: Y(45), x2: X(150), y2: Y(45), stroke: C.GRAU, 'stroke-dasharray': '18 4 3 4' }));
   s.append(el('circle', { cx: X(105), cy: Y(45), r: 6 * k, fill: '#fff', stroke: C.INK, 'stroke-width': 2.6 }));
-  s.append(el('line', { x1: X(105), y1: Y(36), x2: X(105), y2: Y(54), stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3' }));
+  s.append(el('line', { x1: X(105), y1: Y(36), x2: X(105), y2: Y(54), stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.abs(Y(54) - Y(36))) }));
   massS(s, Y(35), Y(55), X(10), '⌀20 h6', X(22));
   massW(s, X(40), X(140), Y(84), '100', Y(70));
   massS(s, Y(20), Y(70), X(152), '50', X(140));

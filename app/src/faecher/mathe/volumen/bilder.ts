@@ -1,6 +1,6 @@
 // Bilder zum Kapitel Volumen und Masse (Paket P8). Eigene Zeichnungen, massstäblich aus den Werten gerechnet.
 // Ansichten mit Massen nach Norm: Masspfeile 30°, Masshilfslinien ab der Kante, Text von unten oder von rechts lesbar.
-import { C, MASS, blatt, el, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, MASS, blatt, el, line, mittellinie, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { textBreite } from '../formelsatz';
 
@@ -225,7 +225,7 @@ export function hydraulik(p: { D: number; d: number; s: number }): S {
   re(s, k0 + kb, cy - r, x1 + kopf + 62, cy + r, C.STAHL);
   re(s, k0, cy - R, k0 + kb, cy + R, C.STAHL);
   // Endlage ausgefahren: Strich-Zweipunktlinie
-  re(s, k0 + H, cy - R + 1, k0 + H + kb, cy + R - 1, 'none', { 'stroke-width': 1.2, 'stroke-dasharray': '14 3 2 3 2 3' });
+  re(s, k0 + H, cy - R + 1, k0 + H + kb, cy + R - 1, 'none', { 'stroke-width': 1.2, 'stroke-dasharray': strichpunkt(2 * (kb + 2 * R - 2), { d: 1.2, punkte: 2, zu: true }) });
   achse(s, x0 - 30, cy, x1 + kopf + 76, cy);
   mV(s, cy - R, cy + R, x0 - 52, D(p.D), x0);
   mV(s, cy - r, cy + r, x1 + kopf + 100, D(p.d), x1 + kopf + 62);
@@ -317,7 +317,7 @@ export function pyramidenstumpf(p: Stumpf, sym = false): S {
 }
 export function kugelabschnitt(p: { d: number; h: number }, sym = false): S {
   const s = bild('Kugelabschnitt, Ansicht von vorne', 330), R = 100, sc = (2 * R) / p.d, h = p.h * sc, x = 320, cy = 150, y0 = cy - R, y1 = y0 + h, a = Math.sqrt(h * (2 * R - h));
-  kr(s, x, cy, R, 'none', { 'stroke-width': 1.2, 'stroke-dasharray': '14 3 2 3 2 3' });
+  kr(s, x, cy, R, 'none', { 'stroke-width': 1.2, 'stroke-dasharray': strichpunkt(2 * Math.PI * R, { d: 1.2, punkte: 2, zu: true }) });
   pf(s, `M${n1(x - a)},${n1(y1)} A${R},${R} 0 ${h > R ? 1 : 0} 1 ${n1(x + a)},${n1(y1)}z`, C.STAHL);
   kreuz(s, x, cy, R + 12);
   mV(s, y0, y1, x + R + 50, sym ? 'h' : M(p.h), x, x + a);

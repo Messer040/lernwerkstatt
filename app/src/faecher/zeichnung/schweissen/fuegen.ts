@@ -1,6 +1,6 @@
 // Klebe-, Falz- und Druckfügeverbindungen (Tabellenbuch S. 130, DIN EN ISO 15785), neu 04.12.2026.
 // Heilige Bibliothek: Namen, Symbole und Zeichnungsangaben wie im Buch. Eigene Zeichnungen.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, strichpunkt, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 export type Fuege = 'flaeche' | 'schraeg' | 'falz' | 'druck';
@@ -130,13 +130,13 @@ export function fuegeBild(art: Fuege, o: { name?: boolean; masse?: boolean } = {
     // Oberes Blech (mit Napf und Stempelabdruck Ø5), unteres Blech dünner
     poly([[250, 84], [450, 84], [450, 106], [490, 106], [490, 84], [550, 84], [550, 104], [508, 104], [498, 116], [442, 116], [432, 104], [250, 104]], sch1);
     poly([[250, 104], [432, 104], [442, 116], [498, 116], [508, 104], [550, 104], [550, 114], [512, 114], [502, 128], [438, 128], [428, 114], [250, 114]], sch2);
-    for (const x of [300, 470]) linie(s, x, 72, x, 140, { 'stroke-width': 1, 'stroke-dasharray': '14 4 2 4' });
+    for (const x of [300, 470]) linie(s, x, 72, x, 140, { 'stroke-width': 1, 'stroke-dasharray': strichpunkt(68) });
     if (M) { massH(s, 450, 490, 52, 80, 'Ø5', true); massV(s, 590, 84, 114, 556, '4'); }
     rect(s, 250, ys, 300, 90);
-    linie(s, 270, ys + 45, 530, ys + 45, { 'stroke-width': 1, 'stroke-dasharray': '14 4 2 4' });
+    linie(s, 270, ys + 45, 530, ys + 45, { 'stroke-width': 1, 'stroke-dasharray': strichpunkt(260) });
     for (const x of [300, 470]) {
       s.append(el('circle', { cx: x, cy: ys + 45, r: 18, fill: 'none', stroke: C.INK, 'stroke-width': K }));
-      linie(s, x, ys + 20, x, ys + 70, { 'stroke-width': 1, 'stroke-dasharray': '14 4 2 4' });
+      linie(s, x, ys + 20, x, ys + 70, { 'stroke-width': 1, 'stroke-dasharray': strichpunkt(50) });
     }
     angabe(s, art, [495, 205], [474, ys + 28], M ? '5×4' : '', 105);
   }

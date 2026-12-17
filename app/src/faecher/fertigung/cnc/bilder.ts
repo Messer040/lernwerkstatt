@@ -1,7 +1,7 @@
 // Bilder zum Kapitel «CNC-Grundlagen» (Paket P54, 12.12.2026). Eigene Zeichnungen, keine Buchbilder.
 // Farben: Längen und Koordinaten blau (C.L), Vorschub und Verfahrweg orange (C.V), Resultat violett (C.R).
 // Symbole der Null- und Bezugspunkte wie im Tabellenbuch S. 357 (rot mit schwarzen Vierteln).
-import { blatt, C, el, gross, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { blatt, C, el, gross, line, massH, massV, mittellinie, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { bpBlatt, BP, e as bpe, glanz, hilfslinie, metall, titel as bpTitel } from '../../../core/draw/blueprint';
 import { fmt } from '../../../core/zahl';
 import type { Pt } from './rechnen';
@@ -603,7 +603,7 @@ export function polar(o: { R: number; phi: number; Rt?: string; phit?: string; k
   const s = blatt(400, 'Polarkoordinaten');
   const c: Pt = [320, 210], k = 150 / o.R;
   const px = c[0] + o.R * k * Math.cos(o.phi * RAD), py = c[1] - o.R * k * Math.sin(o.phi * RAD);
-  if (o.kreis) s.append(el('circle', { cx: c[0], cy: c[1], r: o.R * k, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': '14 4 2 4' }));
+  if (o.kreis) s.append(el('circle', { cx: c[0], cy: c[1], r: o.R * k, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(2 * Math.PI * o.R * k, { zu: true }) }));
   achse(s, c[0] - 180, c[1], c[0] + 200, c[1], '+X', { dy: 7 });
   achse(s, c[0], c[1] + 180, c[0], c[1] - 190, '+Y', { dx: 8, dy: 8 });
   // Winkelbogen

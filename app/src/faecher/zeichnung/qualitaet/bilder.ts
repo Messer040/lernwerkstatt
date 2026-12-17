@@ -2,7 +2,7 @@
 // Fähigkeit, Normalverteilung, Fehlersammelkarte, Leittabelle, Zehnerregel, Prüfplan).
 // Farben: Messwerte und Längen blau, Eingriffsgrenzen und Toleranzgrenzen magenta, Warngrenzen orange,
 // Mittellinie grün, Resultat violett. Schrift mindestens 17 (am Handy ≥ 9 px).
-import { C, LB, blatt, el, line, txt } from '../../../core/draw/svg';
+import { C, LB, blatt, el, line, txt, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { AQL, EG, LEITTABELLE, LOSE, WG } from './rechnen';
 
@@ -14,7 +14,6 @@ const t = (s: S, x: number, y: number, w: string, o: O = {}) => txt(s, x, y, w, 
 const rect = (s: S, x: number, y: number, w: number, h: number, o: O = {}) =>
   s.append(el('rect', { x: x.toFixed(1), y: y.toFixed(1), width: Math.max(0, w).toFixed(1), height: Math.max(0, h).toFixed(1), fill: '#fff', stroke: C.INK, 'stroke-width': LB.schmal, ...o }));
 const pfad = (s: S, d: string, o: O = {}) => s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': LB.breit, ...o }));
-const STRICHPUNKT = '14 4 2 4';
 const STRICH = '9 5';
 
 /** Waagrechter Massbalken mit Pfeilen an beiden Enden und Text darüber. */
@@ -54,7 +53,7 @@ export function regelkarte(o: RegelOpt): S {
     s.append(el('rect', { x: X0, y: y(1), width: X1 - X0, height: y(-1) - y(1), fill: '#e6f4ea' }));
     for (const v of [1, -1]) { line(s, X0, y(v), X1, y(v), { stroke: C.M, 'stroke-dasharray': '3 4' }); lab(y(v), v > 0 ? '+s' : '−s', false, C.M); }
   }
-  line(s, X0, y(0), X1, y(0), { stroke: C.M, 'stroke-width': 2, 'stroke-dasharray': STRICHPUNKT });
+  line(s, X0, y(0), X1, y(0), { stroke: C.M, 'stroke-width': 2, 'stroke-dasharray': strichpunkt(Math.abs(X1 - X0), { d: 2 }) });
   lab(y(0), buch ? 'B' : 'M', true, C.M);
   if (o.warn !== false) for (const v of [WG, -WG]) {
     line(s, X0, y(v), X1, y(v), { stroke: C.V, 'stroke-width': 2, 'stroke-dasharray': STRICH });
@@ -160,7 +159,7 @@ export function histogramm(o: HistoOpt): S {
   }
   if (o.ugw !== undefined && o.ogw !== undefined) {
     const m = (o.ugw + o.ogw) / 2;
-    line(s, x(m), Y0 - 22, x(m), Y1, { stroke: C.M, 'stroke-width': 1.5, 'stroke-dasharray': STRICHPUNKT });
+    line(s, x(m), Y0 - 22, x(m), Y1, { stroke: C.M, 'stroke-width': 1.5, 'stroke-dasharray': strichpunkt(Math.abs(Y1 - Y0 + 22), { d: 1.5 }) });
     t(s, x(m) + 6, Y0 - 8, 'M', { fill: C.M, 'font-weight': 600 });
   }
   t(s, X1, Y1 + 58, `Messwert in ${o.einheit}`, { 'text-anchor': 'end', fill: C.GRAU });
@@ -223,7 +222,7 @@ export function faehigkeit(o: FaehigOpt): S {
     line(s, x(v), Y0 - 40, x(v), Y1 + 60, { stroke: C.F, 'stroke-width': 3 });
     t(s, x(v), Y0 - 46, w, { 'text-anchor': 'middle', fill: C.F, 'font-weight': 700 });
   }
-  line(s, x(o.x), Y0 - 6, x(o.x), Y1 + 4, { stroke: C.L, 'stroke-width': 1.5, 'stroke-dasharray': STRICHPUNKT });
+  line(s, x(o.x), Y0 - 6, x(o.x), Y1 + 4, { stroke: C.L, 'stroke-width': 1.5, 'stroke-dasharray': strichpunkt(Math.abs(Y1 + 4 - (Y0 - 6)), { d: 1.5 }) });
   if (z.dkrit) line(s, x(o.x), Y1 + 34, x(o.x), Y1 + 60, { stroke: C.L, 'stroke-width': 1.5 });
   t(s, x(o.x) + 6, Y0 + 8, 'x̄', { fill: C.L, 'font-weight': 700, 'font-size': 20 });
   const zahl = (v: number) => `${fmt(v, d)} ${o.einheit}`;
@@ -250,7 +249,7 @@ export function normalverteilung(zahlen = true): S {
     line(s, x(k), Y1, x(k), Y1 + 6, { 'stroke-width': 1.5 });
     t(s, x(k), Y1 + 26, k === 0 ? 'x̄' : `${k > 0 ? '+' : '−'}${Math.abs(k)}s`, { 'text-anchor': 'middle', fill: k === 0 ? C.L : C.GRAU, 'font-weight': k === 0 ? 700 : 400 });
   }
-  line(s, x(0), Y0 - 10, x(0), Y1, { stroke: C.L, 'stroke-dasharray': STRICHPUNKT });
+  line(s, x(0), Y0 - 10, x(0), Y1, { stroke: C.L, 'stroke-dasharray': strichpunkt(Math.abs(Y1 - (Y0 - 10))) });
   spanne(s, x(-1), x(1), Y1 + 64, zahlen ? '68,27 %' : '± 1 s');
   spanne(s, x(-2), x(2), Y1 + 100, zahlen ? '95,45 %' : '± 2 s');
   spanne(s, x(-3), x(3), Y1 + 136, zahlen ? '99,73 %' : '± 3 s');

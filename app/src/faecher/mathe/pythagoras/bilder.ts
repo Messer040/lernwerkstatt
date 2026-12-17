@@ -384,7 +384,7 @@ export function fraeser(o: { d: number; a: number; ld: string; la: string; ls: s
   for (let i = 0; i < 22; i++) { const w = (i * 2 * PI) / 22 + PI / 2; z.push([x + R * Math.cos(w), y + R * Math.sin(w)], [x + (R - 13) * Math.cos(w + 0.05), y + (R - 13) * Math.sin(w + 0.05)]); }
   poly(s, z, '#cfd6de', { 'stroke-width': 1.4 });
   kr(s, x, y, 20);
-  s.append(el('circle', { cx: x, cy: y, r: R, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '14 4 2 4 2 4' }));
+  s.append(el('circle', { cx: x, cy: y, r: R, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * Math.PI * R, { punkte: 2, zu: true }) }));
   if (o.loes) hilfe(s, [x, yo], [x - l, yo], [x, y], { ges: 'kat1', r: 16 });
   line(s, x - l, yo, 520, yo, strichzwei);
   pfeilKreuz(s, x, y, R + 12);
