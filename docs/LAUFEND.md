@@ -11,7 +11,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 |---|---|---|---|---|---|
 | W1 Zeichennorm: Masspfeil gefüllt/offen (NA Fig. 59/1), Mittellinie Strichlängen (TB S. 68) | LW Verbesserungen 3 Agenten (Agent 1) | `core/draw` (Masspfeil, `mittellinie()`), `docs/ZEICHENNORM.md` | 17.12. 10:45 | 11:40: Masspfeil geprüft (passt, Doku) | `mittellinie()` auf 24 d / 3 d anpassen, Screenshots |
 | W2 Optik: Schrift unter 9 px in Zeichnungstechnik-Kapiteln abbauen (B3) | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/zeichnung/*` ausser geometrische-tolerierung und form-lage-zeichnungen, `bildcheck/ausnahmen.json` | 17.12. 10:45 | – | Ausnahmen der Zeichnung-Kapitel messen |
-| W3 Form und Lage: fz6 «2× ⌀9», Geotol Hinweislinie, Geradheit Minimum-Zone | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/zeichnung/geometrische-tolerierung`, `faecher/zeichnung/form-lage-zeichnungen` | 17.12. 10:45 | – | fz6 neu anordnen |
+| W3 Form und Lage: fz6 «2× ⌀9», Geotol Hinweislinie, Geradheit Minimum-Zone | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/zeichnung/geometrische-tolerierung`, `faecher/zeichnung/form-lage-zeichnungen` | 17.12. 10:45 | 11:54: fz6 schon behoben (Bild-Check ohne Funde); Hinweislinien in t3–t6, t10 | Aufgabe «Endpunkte ausrichten», t4-Hinweis |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
