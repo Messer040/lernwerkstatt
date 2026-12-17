@@ -42,7 +42,9 @@ export function winkelRahmen(wert: string): SVGSVGElement {
 /** Winkel auf dem Messtisch, liegende Messuhr an der senkrechten Fläche. */
 export function winkelPruefen(tol: string, wert: number, teil: number, oben: boolean): SVGSVGElement {
   const d = new Zeichnung(98, 'Rechtwinkligkeit prüfen');
-  d.rahmen(4, 26, [z('rechtwinkligkeit', tol, ['A'])]);
+  // Hinweispfeil auf die Verlängerung der tolerierten Fläche (NA 2.13.3.1), über dem Teil
+  d.hilf(48, 23, 48, 7);
+  d.rahmen(60, 6, [z('rechtwinkligkeit', tol, ['A'])], [[[48, 0]]]);
   d.messtisch(22, 138, 80, 'Messtisch = Bezug A');
   d.teil([[40, 24], [48, 24], [48, 72], [100, 72], [100, 80], [40, 80]]);
   d.markiere(48, 24, 48, 72);
@@ -59,7 +61,7 @@ export function winkelPruefen(tol: string, wert: number, teil: number, oben: boo
 /** Lange Leiste auf zwei gleich hohen Auflagen, Messuhr fährt über die Oberkante. */
 export function leistePruefen(tol: string, wert: number, teil: number): SVGSVGElement {
   const d = new Zeichnung(92, 'Geradheit prüfen');
-  d.rahmen(4, 44, [z('geradheit', tol)]);
+  d.rahmen(4, 42, [z('geradheit', tol)], [[[32, 0], [32, 58]]]);
   d.messtisch(8, 152, 76, 'Messtisch');
   d.teil([[24, 68], [32, 68], [32, 76], [24, 76]]);
   d.teil([[128, 68], [136, 68], [136, 76], [128, 76]]);
@@ -76,7 +78,7 @@ export function leistePruefen(tol: string, wert: number, teil: number): SVGSVGEl
 /** Z-Profil liegt mit der unteren Fläche A auf dem Tisch, Messuhr tastet die obere Fläche. */
 export function zProfilPruefen(tol: string, wert: number, teil: number): SVGSVGElement {
   const d = new Zeichnung(98, 'Parallelität prüfen');
-  d.rahmen(4, 30, [z('parallelitaet', tol, ['A'])]);
+  d.rahmen(4, 30, [z('parallelitaet', tol, ['A'])], [[[76, 0], [76, 50]]]);
   d.messtisch(16, 146, 80, 'Messtisch = Bezug A');
   d.teil([[30, 75], [57, 75], [57, 50], [114, 50], [114, 55], [62, 55], [62, 80], [30, 80]]);
   d.markiere(57, 50, 114, 50);
@@ -89,7 +91,7 @@ export function zProfilPruefen(tol: string, wert: number, teil: number): SVGSVGE
 /** Eine Messuhr wandert über eine Platte: Start bekannt, Ende «?». */
 export function platteWandern(tol: string, start: number): SVGSVGElement {
   const d = new Zeichnung(96, 'Eine Messuhr wandert');
-  d.rahmen(122, 40, [z('parallelitaet', tol, ['A'])]);
+  d.rahmen(122, 40, [z('parallelitaet', tol, ['A'])], [[[116, 0], [116, 62]]]);
   d.messtisch(18, 142, 78, 'Messtisch = Bezug A');
   d.teil([[28, 62], [122, 62], [122, 78], [28, 78]]);
   d.markiere(28, 62, 122, 62);
@@ -126,13 +128,16 @@ export function nutSymmetrie(tol: string, x?: string, y?: string): SVGSVGElement
 /** Platte im Schnitt, Bohrung schief gebohrt (stark überhöht). */
 export function bohrungSchief(tol: string, t: string, alpha: string): SVGSVGElement {
   const d = new Zeichnung(92, 'Schiefe Bohrung');
-  d.rahmen(4, 26, [z('rechtwinkligkeit', tol, ['A'], { zone: '⌀' })]);
   d.schnitt([[30, 40], [72, 40], [77, 66], [30, 66]]);
   d.schnitt([[86, 40], [130, 40], [130, 66], [91, 66]]);
   d.linie(72, 40, 86, 40); d.linie(77, 66, 91, 66);
+  // Toleriert ist die Achse: Hinweislinie in Verlängerung der Masslinie ⌀10 (NA 2.13.3.1)
+  d.hilf(72, 39, 72, 26.5); d.hilf(86, 39, 86, 26.5);
+  d.mass(72, 29.75, 86, 29.75, '⌀10');
+  d.rahmen(4, 26, [z('rechtwinkligkeit', tol, ['A'], { zone: '⌀' })], [[[72, 0]]]);
   d.mitte(79, 32, 79, 74);
   d.markiere(79, 36, 84.8, 70, true);
-  d.notiz(81, 34, `Ist-Achse, ${alpha} schief`);
+  d.notiz(92, 36, `Ist-Achse, ${alpha} schief`);
   // Versatz GK unten
   d.hilf(79, 75, 79, 82); d.hilf(84, 69, 84, 82);
   d.s.append(el('line', { x1: 66 * E, y1: 80 * E, x2: 79 * E, y2: 80 * E, stroke: C.INK, 'stroke-width': 1 }));
