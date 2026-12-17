@@ -15,11 +15,12 @@ const spann = (w: number[]) => Math.max(...w) - Math.min(...w);
 /** Gut / Ausschuss. abw und tol in gleicher Einheit, Text schon formatiert. */
 function urteil(k: string, gut: boolean, abwT: string, tolT: string): ChoiceAsk {
   return {
-    kind: 'choice', k, opts: ['Gut: innerhalb der Toleranz', 'Ausschuss: über der Toleranz', 'Nacharbeit: genau an der Grenze'], a: gut ? 0 : 1,
+    kind: 'choice', k, opts: ['Gut: innerhalb der Toleranz', 'Ausschuss: über der Toleranz', 'Nacharbeit: genau an der Grenze', 'Gut: knapp über der Toleranz'], a: gut ? 0 : 1,
     why: [
       gut ? undefined : `${abwT} ist grösser als ${tolT}.`,
       gut ? `${abwT} ist nicht grösser als ${tolT}. Genau an der Grenze ist noch gut.` : undefined,
       'Genau an der Grenze ist das Teil noch gut. Die Toleranz gilt einschliesslich.',
+      'Auch knapp über der Toleranz ist Ausschuss. Die Grenze gilt genau.',
     ],
   };
 }

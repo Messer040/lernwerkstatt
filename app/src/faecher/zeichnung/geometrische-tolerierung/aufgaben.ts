@@ -36,6 +36,7 @@ function urteil(k: string, abw: number, tol: number): ChoiceAsk {
       gut ? undefined : `${tt(abw)} mm ist grösser als ${tt(tol)} mm.`,
       gut ? `${tt(abw)} mm ist nicht grösser als ${tt(tol)} mm.` : undefined,
       abw === tol ? 'Genau an der Grenze ist noch gut. Die Toleranz gilt einschliesslich.' : `Die Abweichung ist ${tt(abw)} mm, nicht genau ${tt(tol)} mm. Und an der Grenze wäre das Teil noch gut.`,
+      'Auch knapp über der Toleranz ist Ausschuss. Die Grenze gilt genau.',
     ],
   };
 }

@@ -764,11 +764,12 @@ function messreihe(n: number, spann: number): number[] {
 }
 export const tabelle = (kopf: (string | number)[], zeilen: (string | number)[][]) =>
   `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
-export const urteilOpts = ['Gut: innerhalb der Toleranz', 'Ausschuss: über der Toleranz', 'Nacharbeit: genau an der Grenze'];
+export const urteilOpts = ['Gut: innerhalb der Toleranz', 'Ausschuss: über der Toleranz', 'Nacharbeit: genau an der Grenze', 'Gut: knapp über der Toleranz'];
 const urteilWhy = (gut: boolean, spann: number, tol: number) => [
   gut ? undefined : `${mmTxt(spann)} mm ist grösser als ${mmTxt(tol)} mm.`,
   gut ? `${mmTxt(spann)} mm ist nicht grösser als ${mmTxt(tol)} mm.` : undefined,
   'Genau an der Grenze ist noch gut. Die Toleranz gilt einschliesslich.',
+  'Auch knapp über der Toleranz ist Ausschuss. Die Grenze gilt genau.',
 ];
 
 interface PParallel { w: number[]; tol: number }
