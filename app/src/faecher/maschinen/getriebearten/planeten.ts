@@ -110,8 +110,8 @@ export function differential(o: { titel?: string; namen?: boolean } = {}): S {
   poly([[cx - 38, cy + 46], [cx + 38, cy + 46], [cx + 22, cy + 14], [cx - 22, cy + 14]], C.STAHL);
   rect(cx - 13, 20, 26, cy - 84 - 20 + 20, '#cfd6de');
   rect(cx - 13, cy + 46, 26, 360 - cy - 46, '#cfd6de');
-  s.append(el('line', { x1: cx, y1: 14, x2: cx, y2: 370, stroke: C.GRAU, 'stroke-width': 0.8, 'stroke-dasharray': '12 3 2 3' }));
-  s.append(el('line', { x1: 40, y1: cy, x2: 480, y2: cy, stroke: C.GRAU, 'stroke-width': 0.8, 'stroke-dasharray': '12 3 2 3' }));
+  s.append(el('line', { x1: cx, y1: 14, x2: cx, y2: 370, stroke: C.GRAU, 'stroke-width': 0.8, 'stroke-dasharray': strichpunkt(356) }));
+  s.append(el('line', { x1: 40, y1: cy, x2: 480, y2: cy, stroke: C.GRAU, 'stroke-width': 0.8, 'stroke-dasharray': strichpunkt(440) }));
   // Drehpfeile
   bogen(s, 120, cy, 26, -140, 1, 120);
   txt(s, 150, cy - 40, 'n₁', { 'font-size': 17.5, 'font-style': 'italic' });

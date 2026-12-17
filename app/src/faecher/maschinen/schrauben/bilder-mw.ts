@@ -1,6 +1,6 @@
 // Bilder zu Machine World 2.2 «Schraubverbindungen» (Buchpaket P57, 12.12.2026). Eigene Motive, nicht massstäblich.
 // Farben: Kräfte magenta, Längen und Masse blau. Normteile in der Ansicht (grau), verspannte Teile schraffiert.
-import { C, blatt, el, kraft, line, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, kraft, line, ref, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -8,7 +8,7 @@ const K = 2.2;
 const rect = (s: S, x: number, y: number, w: number, h: number, fill: string = C.GESTELL, extra: A = {}) =>
   s.append(el('rect', { x, y, width: w, height: h, fill, stroke: C.INK, 'stroke-width': K, ...extra }));
 const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
-  line(s, x1, y1, x2, y2, { 'stroke-width': 0.8, 'stroke-dasharray': '16 3 3 3' });
+  line(s, x1, y1, x2, y2, { 'stroke-width': 0.8, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 const pf = (s: S, x1: number, y1: number, x2: number, y2: number) => line(s, x1, y1, x2, y2, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
 const blau = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { fill: C.L, 'font-size': 19, 'text-anchor': 'middle', 'font-weight': 600, ...o });
 const notiz = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': 17, fill: C.GRAU, ...o });

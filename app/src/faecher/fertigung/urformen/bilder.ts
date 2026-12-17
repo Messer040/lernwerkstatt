@@ -1,7 +1,7 @@
 // Bilder zum Kapitel «Urformen und additive Fertigung» (Paket P46, 12.12.2026). Eigene Zeichnungen, keine Buchbilder.
 // Weiss (blatt): Sandform, Gussfehler, Masse, Diagramme, Kräfte. Blueprint (bpBlatt): Maschinen und Abläufe (Extruder, Spritzgiessmaschine, Druckgiessen, 3D-Druck).
 // Farben: Längen blau (C.L), Kräfte magenta (C.F), Zeit und Bewegung orange (C.V).
-import { blatt, C, el, gross, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { blatt, C, el, gross, kraft, line, massH, massV, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { BP, bpBlatt, e, glanz, hilfslinie, mass, metall, strahl, titel, url } from '../../../core/draw/blueprint';
 
@@ -527,7 +527,7 @@ export function becher(o: { D: string; d: string; h: string; s: string }): S {
   const cx = 270, y = 90, H = 180, R = 125, r = 95, t = 10;
   const inn = (yy: number) => R - ((R - r) * yy) / H - t; // Innenradius in der Tiefe yy
   poly(s, [[cx - R, y], [cx - r, y + H], [cx + r, y + H], [cx + R, y], [cx + R - t, y], [cx + inn(H - t), y + H - t], [cx - inn(H - t), y + H - t], [cx - R + t, y]], '#7fb2e5');
-  line(s, cx, y - 14, cx, y + H + 14, { stroke: C.GRAU, 'stroke-dasharray': '14 4 3 4' });
+  line(s, cx, y - 14, cx, y + H + 14, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(H + 28) });
   massH(s, cx - R, cx + R, 36, o.D, y - 2);
   massH(s, cx - r, cx + r, y + H + 46, o.d, y + H + 2);
   massV(s, y, y + H, 470, o.h, cx + R + 4);

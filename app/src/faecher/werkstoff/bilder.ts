@@ -1,6 +1,6 @@
 // Eigene Bilder zur Wärmebehandlung (keine Buchbilder). Linien G–S–K und S–E aus fe-c/diagramm.ts (TB S. 166).
 // Wiederverwendbar: fec, verlauf, gefuege, verzug, schaubild, tabelle, flamm.
-import { blatt, C, el, line, ref, strichpunkt, txt } from '../../core/draw/svg';
+import { blatt, C, el, LB, line, ref, strichpunkt, txt } from '../../core/draw/svg';
 import { fmt } from '../../core/zahl';
 import { GLUEHEN, gsk, haertetemp, KALT, kurve, SCHAUBILD, VERG, wert, type Gluehen, type Groesse, type Stahl } from './daten';
 import { gp, se } from './fe-c/diagramm';
@@ -186,7 +186,7 @@ export function verlauf(a: Verlauf, o: { frage?: string; ohneTitel?: boolean } =
   line(s, 60, 260, 60, 45, { stroke: C.INK, 'marker-end': ref(s, 'D') });
   txt(s, 590, 282, 'Zeit', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, 48, 150, 'Temperatur', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU, transform: 'rotate(-90 48 150)' });
-  line(s, 60, v.h, 590, v.h, { stroke: C.GRAU, 'stroke-dasharray': '10 4 2 4' });
+  line(s, 60, v.h, 590, v.h, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(530) });
   txt(s, 590, v.h - 6, 'Härtetemperatur', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
   // Fläche unter der Kurve
   const ganz = v.segs.map((x, i) => (i === 0 ? x.d : x.d.replace(/^M[\d.,]+\s*/, ' '))).join(' ');
@@ -520,9 +520,9 @@ export function waermeAngabe(zeilen: string[]) {
   const y = 100;
   // Bolzen: Kopf, Schaft
   s.append(el('path', { d: `M60,${y - 40} h60 v20 h330 v40 h-330 v20 h-60 Z`, fill: '#fff', stroke: C.INK, 'stroke-width': 2.2 }));
-  line(s, 40, y, 470, y, { stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': '18 4 2 4' });
+  line(s, 40, y, 470, y, { stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(430) });
   // Bereich, der wärmebehandelt sein muss: breite Strich-Punkt-Linie (Typ 04.2) ausserhalb der Kontur
-  line(s, 250, y - 30, 390, y - 30, { stroke: C.INK, 'stroke-width': 3.2, 'stroke-dasharray': '16 4 2 4' });
+  line(s, 250, y - 30, 390, y - 30, { stroke: C.INK, 'stroke-width': 3.2, 'stroke-dasharray': strichpunkt(140, { d: LB.breit }) });
   // Masse
   line(s, 250, y - 26, 250, y + 50, { stroke: C.INK, 'stroke-width': 0.8 });
   line(s, 390, y - 26, 390, y + 50, { stroke: C.INK, 'stroke-width': 0.8 });
@@ -532,7 +532,7 @@ export function waermeAngabe(zeilen: string[]) {
   line(s, 390, y + 44, 450, y + 44, { stroke: C.INK, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
   txt(s, 420, y + 38, '15 ±5', { 'font-size': 16, 'text-anchor': 'middle' });
   // Legende und Angaben
-  line(s, 40, 196, 90, 196, { stroke: C.INK, 'stroke-width': 3.2, 'stroke-dasharray': '16 4 2 4' });
+  line(s, 40, 196, 90, 196, { stroke: C.INK, 'stroke-width': 3.2, 'stroke-dasharray': strichpunkt(50, { d: LB.breit }) });
   zeilen.forEach((t, i) => txt(s, 100, 202 + i * 24, t, { 'font-size': 17 }));
   return s;
 }

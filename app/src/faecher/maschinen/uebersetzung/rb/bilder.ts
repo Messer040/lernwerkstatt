@@ -1,5 +1,5 @@
 // Bilder zu P40 (Übersetzungen nach Rechenbuch S. 176–180): Zahnstangentrieb mit Drehwinkel.
-import { C, blatt, drehsinn, el, geschw, line, massH, txt } from '../../../../core/draw/svg';
+import { C, blatt, drehsinn, el, geschw, line, massH, txt, strichpunkt } from '../../../../core/draw/svg';
 import { kranz } from '../../zahnrad/bilder';
 
 type S = SVGSVGElement;
@@ -20,7 +20,7 @@ export function zahnstange(o: { z: number; al?: number; m?: string; n?: string; 
   }
   d += ` L${x1},${yt + 1.25 * mv} L${x1},${yt + 2 * mv + 18} Z`;
   s.append(el('path', { d, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.4 }));
-  line(s, x0, yt, x1, yt, { stroke: C.L, 'stroke-width': 1, 'stroke-dasharray': '12 3 2 3' });
+  line(s, x0, yt, x1, yt, { stroke: C.L, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(Math.abs(x1 - x0)) });
   txt(s, x1, yt + 2 * mv + 44, 'Zahnstange', { 'text-anchor': 'end', 'font-size': 19, fill: C.GRAU });
   // Drehwinkel: Ritzel dreht gegen den Uhrzeigersinn, unten laufen die Zähne nach rechts (Zahnstange nach rechts)
   if (o.al !== undefined) {

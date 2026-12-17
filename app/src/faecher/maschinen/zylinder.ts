@@ -1,6 +1,6 @@
 // Doppeltwirkender Zylinder im Längsschnitt mit O-Ringen als Kolben- und Stangendichtung.
 // Eigene Zeichnung nach zwei Bildern (Luft / Öl), die Elias am 03.12.2026 geschickt hat.
-import { C, blatt, el, ref, txt } from '../../core/draw/svg';
+import { C, blatt, el, ref, txt, strichpunkt } from '../../core/draw/svg';
 import { BP, bpBlatt, e, medium, metall, oring, titel } from '../../core/draw/blueprint';
 
 type S = SVGSVGElement;
@@ -64,7 +64,7 @@ export function zylinderSchnitt(o: { medium?: Medium; nummern?: boolean; frage?:
 
   // Kolbenstange (Ansicht, nicht geschnitten)
   R(xK + kB, yA - rS, 620 - xK - kB, 2 * rS, C.STAHL, { stroke: C.STAHLRAND });
-  s.append(el('line', { x1: xK + kB - 6, y1: yA, x2: 630, y2: yA, stroke: C.INK, 'stroke-width': 0.8, 'stroke-dasharray': '14 3 3 3' }));
+  s.append(el('line', { x1: xK + kB - 6, y1: yA, x2: 630, y2: yA, stroke: C.INK, 'stroke-width': 0.8, 'stroke-dasharray': strichpunkt(630 - (xK + kB - 6)) }));
 
   // Kolben mit zwei Nuten (zum Rohr hin offen) und O-Ringen
   R(xK, yo + wand + 2, kB, yu - yo - 2 * wand - 4, stahl);

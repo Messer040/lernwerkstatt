@@ -4,7 +4,7 @@
 // Schaltpläne von unten nach oben: Versorgung → Signalglieder → Steuerglied → Stellglied → Antrieb (FK S. 569, TB S. 433).
 // Luft unter Druck im Lösungsbild orange (C.V). Schrift mindestens 18 Einheiten (Handy 390 px ≥ 10 px).
 // Der 5/2-Ventilschieber im Schnitt nutzt den Blueprint-Stil (docs/STIL_BLUEPRINT.md).
-import { C, blatt, gross, txt } from '../../../core/draw/svg';
+import { C, blatt, gross, txt, strichpunkt } from '../../../core/draw/svg';
 import { BP, bpBlatt, e, medium, metall, oring, strahl, titel } from '../../../core/draw/blueprint';
 import type { Belegung, Bit } from '../logik/logik';
 import { signalAus, steuerSignal, zylinderNach, type Bet, type Plan, type Signal } from './pneu';
@@ -272,7 +272,7 @@ export function wartungAusfuehrlich(o: { frage?: number; namen?: boolean; titel?
   Y.manometer(s, 345, y - 44, 16); Y.L(s, 345, y - 28, 345, y); punkt(s, 345, y);
   Y.raute(s, 440, y, 'oeler', 24);
   Y.L(s, 478, y, 600, y);
-  s.append(e('rect', { x: 64, y: y - 92, width: 430, height: 166, fill: 'none', stroke: C.INK, 'stroke-width': 1.5, 'stroke-dasharray': '12 4 3 4' }));
+  s.append(e('rect', { x: 64, y: y - 92, width: 430, height: 166, fill: 'none', stroke: C.INK, 'stroke-width': 1.5, 'stroke-dasharray': strichpunkt(2 * (430 + 166), { zu: true, d: 1.5 }) }));
   const pos: [number, number][] = [[110, 216], [240, 216], [345, 216], [440, 216]];
   pos.forEach(([x, yy], i) => {
     const f = o.frage === i ? DR : C.INK;

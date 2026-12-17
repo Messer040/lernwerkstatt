@@ -1,7 +1,7 @@
 // Eigene Bilder zum Kapitel «Nichteisenmetalle und Sinterwerkstoffe» (keine Buchbilder).
 // Bezeichnungen farbig zerlegt (Baustein «zerlegt» aus dem Kapitel Stahlbezeichnungen), Bauteile mit Werkstoffschild,
 // Dichtebalken, Aushärten, Sinterablauf, Masskörper für Massenrechnungen.
-import { blatt, C, el, line, LB, massH, massV, txt } from '../../../core/draw/svg';
+import { blatt, C, el, line, LB, massH, massV, txt, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { FB, zerlegt, type Seg } from '../bezeichnung/bilder';
 import {
@@ -236,7 +236,7 @@ export function koerper(o: { form: 'platte' | 'stange' | 'buchse'; l: number; b?
     const R = 62, r = o.form === 'buchse' ? 62 * (o.d! / o.D!) : 0;
     s.append(el('rect', { x, y: y - R, width: L, height: 2 * R, fill, stroke: C.INK, 'stroke-width': LB.breit }));
     if (r) for (const yy of [y - r, y + r]) line(s, x, yy, x + L, yy, { stroke: C.INK, 'stroke-dasharray': '10 5', 'stroke-width': LB.schmal });
-    line(s, x - 20, y, x + L + 20, y, { stroke: C.GRAU, 'stroke-dasharray': '18 4 3 4' });
+    line(s, x - 20, y, x + L + 20, y, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(L + 40) });
     massH(s, x, x + L, y + R + 44, `${fmt(o.l)}`, y + R);
     massV(s, y - R, y + R, x + L + 44, `⌀${fmt(o.form === 'buchse' ? o.D! : o.d!)}`, x + L);
     if (r) massV(s, y - r, y + r, x - 36, `⌀${fmt(o.d!)}`, x);
@@ -362,7 +362,7 @@ export function teil(art: Teil, o: { werkstoff?: string } = {}) {
       for (const [x, k] of [[90, 0], [270, 1], [450, 2]] as [number, number][]) {
         const y = 125;
         R(x, y - 26, 40, 52, F_MS); R(x + 40, y - 18, 50 + k * 10, 36, F_MS); R(x + 90 + k * 10, y - 12, 30, 24, F_MS);
-        line(s, x - 10, y, x + 135 + k * 10, y, { stroke: C.GRAU, 'stroke-dasharray': '18 4 3 4' });
+        line(s, x - 10, y, x + 135 + k * 10, y, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(145 + k * 10) });
       }
       notiz(140, 205, 'kurze Späne, schnelle Automaten');
       break;

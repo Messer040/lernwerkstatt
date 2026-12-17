@@ -2,7 +2,7 @@
 // Eigene, vereinfachte Zeichnungen (keine Buchbilder).
 // Oben die Antriebswelle mit z1, z3, z5. Unten die Abtriebswelle mit z2, z4, z6 (fest auf der Welle).
 // Kraftfluss magenta wie im Buch. Schaltweg blau. Kupplungen braun.
-import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { flussBand, radSchnitt } from '../../../core/draw/getriebe';
 
 type S = SVGSVGElement;
@@ -29,7 +29,7 @@ function rad(s: S, x: number, y: number, r: number, hell = false) {
 
 function welle(s: S, x1: number, x2: number, y: number) {
   rect(s, x1, y - 9, x2 - x1, 18, '#cfd6de', '#59636e');
-  s.append(el('line', { x1: x1 - 12, y1: y, x2: x2 + 12, y2: y, stroke: C.GRAU, 'stroke-width': 0.8, 'stroke-dasharray': '12 3 2 3' }));
+  s.append(el('line', { x1: x1 - 12, y1: y, x2: x2 + 12, y2: y, stroke: C.GRAU, 'stroke-width': 0.8, 'stroke-dasharray': strichpunkt(x2 - x1 + 24) }));
 }
 
 function rahmen(s: S, titel: string) {

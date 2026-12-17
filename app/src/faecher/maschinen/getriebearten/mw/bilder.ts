@@ -1,6 +1,6 @@
 // Bilder zu den Getriebe-Aufgaben nach Machine World 4.6. Eigene, vereinfachte Zeichnungen (keine Buchbilder).
 // Blau = Längen und Verstellwege, orange = Drehzahl und Geschwindigkeit, magenta = Kräfte, braun = Reibbelag.
-import { C, blatt, drehsinn, el, geschw, kraft, line, massH, mittellinie, ref, scheibe, txt } from '../../../../core/draw/svg';
+import { C, blatt, drehsinn, el, geschw, kraft, line, massH, mittellinie, ref, scheibe, txt, strichpunkt } from '../../../../core/draw/svg';
 import { gehaeuse, lagerX, radSchnitt, welleBalken } from '../../../../core/draw/getriebe';
 import { fmt } from '../../../../core/zahl';
 import { kranz } from '../../zahnrad/bilder';
@@ -192,7 +192,7 @@ export function kurbel(o: { r?: string; s?: string; n?: string } = {}): S {
   const u = cx + L - r, v = cx + L + r;
   for (const k of [-1, 1]) gestell(s, u - 22, k < 0 ? cy - 52 : cy + 36, v - u + 90, 16);
   mittellinie(s, 40, cy, 600, cy); mittellinie(s, cx, cy - 92, cx, cy + 92);
-  s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '12 3 2 3' }));
+  s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * Math.PI * r, { zu: true }) }));
   kasten(s, kx - 22, kx + 54, cy - 36, cy + 36, TEIL);
   const balken = (x1: number, y1: number, x2: number, y2: number, b: number, f: string) => {
     const W = Math.atan2(y2 - y1, x2 - x1), n: P = [-Math.sin(W) * b, Math.cos(W) * b];
@@ -222,7 +222,7 @@ export function nocken(): S {
   const ap = Math.acos((r0 - r1) / e), ex = cx + e * Math.sin(w), ey = cy - e * Math.cos(w);
   const auf = (x: number, y: number, r: number, q: number): string => `${(x + r * Math.sin(w + q)).toFixed(1)},${(y - r * Math.cos(w + q)).toFixed(1)}`;
   pfad(s, `M${auf(ex, ey, r1, -ap)} A${r1},${r1} 0 0 1 ${auf(ex, ey, r1, ap)} L${auf(cx, cy, r0, ap)} A${r0},${r0} 0 1 1 ${auf(cx, cy, r0, -ap)}z`, C.STAHL, { stroke: C.STAHLRAND });
-  s.append(el('circle', { cx, cy, r: r0, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '12 3 2 3' }));
+  s.append(el('circle', { cx, cy, r: r0, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * Math.PI * r0, { zu: true }) }));
   kreis(s, cx, cy, 15, '#fff');
   const yS = cy - Math.max(r0, e * Math.cos(w) + r1); // höchste Stelle des Nockens trägt den Stössel
   kasten(s, cx - 9, cx + 9, 24, yS - 12, TEIL); kasten(s, cx - 56, cx + 56, yS - 12, yS, TEIL);
@@ -483,7 +483,7 @@ export function vorschub(p: Vor): S {
   const cx = 270, cy = 180, rW = 92, r3 = 38, mv = (2 * r3) / p.z3, xp = cx + r3, xW = cx - rW - 24;
   // Schneckenrad vereinfacht: Kopfkreis breit, Teilkreis strichpunktiert
   kreis(s, cx, cy, rW + 5, C.STAHL, { stroke: C.STAHLRAND, 'stroke-width': 2 });
-  kreis(s, cx, cy, rW, 'none', { stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': '12 3 2 3' });
+  kreis(s, cx, cy, rW, 'none', { stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': strichpunkt(2 * Math.PI * rW, { zu: true }) });
   // Schnecke mit senkrechter Achse
   kasten(s, xW - 9, xW + 9, 66, 296, TEIL2); kasten(s, xW - 24, xW + 24, 112, 248, '#f7e0a3');
   for (let y = 122; y <= 244; y += 12) line(s, xW - 24, y + 4, xW + 24, y - 8, { 'stroke-width': 1.4 });

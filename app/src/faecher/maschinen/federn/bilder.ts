@@ -1,6 +1,6 @@
 // Bilder zum Kapitel Federn. Eigene, vereinfachte Zeichnungen (keine Buchbilder).
 // Kräfte magenta, Drehmomente grün, Wege und Längen blau, Federarbeit orange. Schnittflächen schraffiert.
-import { C, blatt, el, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, kraft, line, massH, massV, mittellinie, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 type S = SVGSVGElement;
@@ -24,7 +24,7 @@ const rect = (g: G, x1: number, y1: number, x2: number, y2: number, fill: string
 const kreis = (g: G, x: number, y: number, r: number, fill: string) => g.append(el('circle', { cx: x, cy: y, r, fill, stroke: C.INK, 'stroke-width': LW }));
 const lin = (g: G, x1: number, y1: number, x2: number, y2: number, w = LW, o: Record<string, string | number> = {}) =>
   g.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...o }));
-const mitte = (g: G, x1: number, y1: number, x2: number, y2: number) => lin(g, x1, y1, x2, y2, LW * 0.66, { stroke: C.GRAU, 'stroke-dasharray': '12 3 2 3' });
+const mitte = (g: G, x1: number, y1: number, x2: number, y2: number) => lin(g, x1, y1, x2, y2, LW * 0.66, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 /** Runder Draht oder Blech von der Kante: dunkler Rand, helle Füllung. */
 function draht(g: G, d: string, b: number, fill: string = HELL, cap = 'butt') {
   const o = { fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': cap } as const;

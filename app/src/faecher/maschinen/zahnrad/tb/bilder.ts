@@ -1,12 +1,12 @@
 // Bilder zu TB S. 268: Kegelrad, Schnecke, Schneckenrad im Schnitt (eigene Zeichnungen, Schema, nicht massstäblich).
-import { C, blatt, el, line, massV, mittellinie, ref, txt } from '../../../../core/draw/svg';
+import { C, blatt, el, line, massV, mittellinie, ref, txt, strichpunkt } from '../../../../core/draw/svg';
 
 type S = SVGSVGElement;
 type P = [number, number];
 const G = Math.PI / 180, RAND = C.STAHLRAND, ZAHN = '#eef2f7';
 const pfad = (p: P[]) => p.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' ');
 const poly = (s: S, p: P[], fill: string) => s.append(el('polygon', { points: pfad(p), fill, stroke: RAND, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
-const strich = (s: S, a: P, b: P) => line(s, a[0], a[1], b[0], b[1], { stroke: C.GRAU, 'stroke-dasharray': '14 4 3 4' });
+const strich = (s: S, a: P, b: P) => line(s, a[0], a[1], b[0], b[1], { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.hypot(b[0] - a[0], b[1] - a[1])) });
 const t = (s: S, x: number, y: number, w: string, o: Record<string, string | number> = {}) => txt(s, x, y, w, { 'font-size': 21, 'text-anchor': 'middle', ...o });
 /** Mass senkrecht, Masszahl gedreht bei ym (frei von Mittellinien). xa = Beginn der Hilfslinien. */
 function mv(s: S, y1: number, y2: number, x: number, lab: string, xa: number, ym = (y1 + y2) / 2) {
@@ -121,7 +121,7 @@ export function schneckenrad(o: { info: string; m?: Partial<Record<'d1' | 'a' | 
   for (const x of [X - B, X + B]) line(s, x, Y - 27, x, Y + 27, { stroke: RAND, 'stroke-width': 1.6 });
   // Teilkreise von Rad und Schnecke berühren sich
   for (const y of [Y - r2, Y + r2]) strich(s, [X - B - 8, y], [X + B + 8, y]);
-  s.append(el('circle', { cx: X, cy: Y + a, r: r1, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.2, 'stroke-dasharray': '14 4 3 4' }));
+  s.append(el('circle', { cx: X, cy: Y + a, r: r1, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.2, 'stroke-dasharray': strichpunkt(2 * Math.PI * r1, { zu: true }) }));
   mittellinie(s, X - 80, Y, 572, Y);
   mittellinie(s, X - 108, Y + a, 572, Y + a);
   mittellinie(s, X, 46, X, Y + a + 100);

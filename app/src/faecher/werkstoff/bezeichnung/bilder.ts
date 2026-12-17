@@ -1,7 +1,7 @@
 // Eigene Bilder zum Kapitel «Stahl und Gusseisen: Bezeichnungen» (keine Buchbilder).
 // kurzname/nummer: Bezeichnung farbig zerlegt mit Legende. bauteil: Bauteil mit Werkstoffschild.
 // grafit/grafitTafel: Schliffbild der Grafitformen. einteilung: Baum der Stähle. kerbTafel, faktorTafel.
-import { blatt, C, el, line, LB, ref, txt, zahnrad } from '../../../core/draw/svg';
+import { blatt, C, el, line, LB, ref, txt, zahnrad, strichpunkt } from '../../../core/draw/svg';
 import { ELEMENT, FAKTOR_REIHEN, gussNummer, KERB_ARBEIT, lies, liesGuss, nummer as liesNr, pz, stahlgruppe, GRAFIT, MIKRO, C_ZUSATZ, PLUS, KENN, kerb, grad, type Grafit } from './daten';
 import { fmt } from '../../../core/zahl';
 
@@ -178,7 +178,7 @@ export function bauteil(art: Teil, o: { werkstoff?: string } = {}) {
   const s = blatt(330, TEIL[art]);
   const P = (d: string, a: Record<string, string | number> = stahlF) => s.append(el('path', { d, ...a }));
   const R = (x: number, y: number, w: number, h: number, a: Record<string, string | number> = stahlF) => s.append(el('rect', { x, y, width: w, height: h, ...a }));
-  const mitte = (x1: number, y: number, x2: number) => line(s, x1, y, x2, y, { stroke: C.GRAU, 'stroke-dasharray': '18 4 3 4' });
+  const mitte = (x1: number, y: number, x2: number) => line(s, x1, y, x2, y, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.abs(x2 - x1)) });
   switch (art) {
     case 'welle': {
       const y = 130;
@@ -217,7 +217,7 @@ export function bauteil(art: Teil, o: { werkstoff?: string } = {}) {
       // Gehäuse im Schnitt: Wände, zwei Lagerbohrungen, Fussflansch
       P('M90,40 h280 v170 h30 v20 h-340 v-20 h30 z M115,65 v145 h230 v-145 z', { ...gussF, 'fill-rule': 'evenodd' });
       for (const xr of [90, 370]) { s.append(el('rect', { x: xr - 20, y: 95, width: 40, height: 60, fill: GUSS, stroke: GUSSRAND, 'stroke-width': LB.breit })); s.append(el('circle', { cx: xr, cy: 125, r: 15, fill: '#fff', stroke: GUSSRAND, 'stroke-width': LB.breit })); }
-      line(s, 40, 125, 420, 125, { stroke: C.GRAU, 'stroke-dasharray': '18 4 3 4' });
+      line(s, 40, 125, 420, 125, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(380) });
       // Rippen
       for (const xr of [440, 480, 520, 560]) R(xr, 70, 14, 150, gussF);
       R(430, 210, 150, 14, gussF);

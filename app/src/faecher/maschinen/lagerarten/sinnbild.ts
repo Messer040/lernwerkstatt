@@ -1,6 +1,6 @@
 // Sinnbilder für Wälzlager (Tabellenbuch S. 124, DIN ISO 8826) und Eignungstabelle (S. 280).
 // Heilige Bibliothek: Elemente, Bezeichnungen und Werte genau wie im Buch. Zeichnung eigen.
-import { C, blatt, el, line, mittellinie, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, mittellinie, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 
@@ -188,7 +188,7 @@ export function vorderansicht(): S {
   const cx = 320, cy = 165;
   s.append(el('circle', { cx, cy, r: 140, ...ST, 'stroke-width': 2.4 }));
   s.append(el('circle', { cx, cy, r: 82, ...ST, 'stroke-width': 2.4 }));
-  s.append(el('circle', { cx, cy, r: 111, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.2, 'stroke-dasharray': '12 4 2 4' }));
+  s.append(el('circle', { cx, cy, r: 111, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.2, 'stroke-dasharray': strichpunkt(2 * Math.PI * 111, { zu: true }) }));
   mittellinie(s, cx - 160, cy, cx + 160, cy);
   mittellinie(s, cx, cy - 160, cx, cy + 160);
   const w = (-50 * Math.PI) / 180, x = cx + 111 * Math.cos(w), y = cy + 111 * Math.sin(w);

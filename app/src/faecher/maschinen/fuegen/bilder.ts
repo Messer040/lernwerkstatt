@@ -3,7 +3,7 @@
 // Überlappverbindungen mit Kräften (magenta), Spannscheiben (Reibung), Schnapphaken, Schweisspositionen, Schlussarten.
 // Blueprint-Stil (Erklärbilder von Abläufen): Schweissbrenner (MAG, WIG, Stabelektrode), Kapillarwirkung im Lötspalt.
 // Gasflaschen-Farben genau nach Tabellenbuch S. 400 und 407 (Schulter verbindlich, Mantel nicht genormt).
-import { C, blatt, el, gross, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, gross, line, massH, massV, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { BP, bpBlatt, e, glanz, medium, metall, strahl, titel, url } from '../../../core/draw/blueprint';
 import { GASE, REGEL, type GasId } from './rechnen';
 
@@ -292,7 +292,7 @@ export function spannscheiben(o: { FN?: string } = {}) {
   const s = blatt(290, 'Sägeblatt zwischen Spannscheiben');
   const cy = 150;
   s.append(el('rect', { x: 60, y: cy - 22, width: 520, height: 44, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
-  line(s, 40, cy, 600, cy, { stroke: C.GRAU, 'stroke-dasharray': '12 3 2 3' });
+  line(s, 40, cy, 600, cy, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(560) });
   s.append(el('rect', { x: 230, y: 30, width: 14, height: 240, fill: '#d9dde2', stroke: C.INK, 'stroke-width': 2 }));
   schnitt(s, [[190, 70], [230, 70], [230, 230], [190, 230]]);
   schnitt(s, [[244, 80], [280, 80], [280, 220], [244, 220]]);

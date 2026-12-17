@@ -74,8 +74,8 @@ function lager(z: Z, typ: Typ, x: number, b: number, ri: number, ro: number, o: 
   const kugel = (cx: number, r: number, rk: number) => {
     z.s.append(el('circle', { cx, cy: Y(z, r), r: rk, fill: KOERPER, stroke: C.INK, 'stroke-width': 1.7 }));
     const g = rk + 4;
-    line(z.s, cx - g, Y(z, r), cx + g, Y(z, r), { stroke: C.GRAU, 'stroke-dasharray': '7 2 2 2' });
-    line(z.s, cx, Y(z, r) - g, cx, Y(z, r) + g, { stroke: C.GRAU, 'stroke-dasharray': '7 2 2 2' });
+    line(z.s, cx - g, Y(z, r), cx + g, Y(z, r), { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * g) });
+    line(z.s, cx, Y(z, r) - g, cx, Y(z, r) + g, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(2 * g) });
   };
   if (typ === 'rille' || typ === 'schraegL' || typ === 'schraegR' || typ === 'schulter') {
     const rk = Math.min(0.3 * h, 0.38 * b), hoch = 0.42 * rk, tief = 0.94 * rk;
@@ -93,7 +93,7 @@ function lager(z: Z, typ: Typ, x: number, b: number, ri: number, ro: number, o: 
     R(z, x, x + b, ri, rm - rr, I);
     poly(z, [[x, ro], [x + b, ro], [x + b, rm + 0.5 * rr], [x + b - e, rm + 0.5 * rr], [x + b - e, rm + rr], [x + e, rm + rr], [x + e, rm + 0.5 * rr], [x, rm + 0.5 * rr]], A);
     R(z, x + e, x + b - e, rm - rr, rm + rr, KOERPER);
-    line(z.s, x + e - 5, Y(z, rm), x + b - e + 5, Y(z, rm), { stroke: C.GRAU, 'stroke-dasharray': '9 2 2 2' });
+    line(z.s, x + e - 5, Y(z, rm), x + b - e + 5, Y(z, rm), { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(b - 2 * e + 10) });
   } else {
     // Pendelkugellager und Tonnenlager: Laufbahn im Aussenring kugelig, Mittelpunkt auf der Achse
     const K = ro - 0.15 * h, re = Math.sqrt(K * K - (b * b) / 4), sw = z.q === 1 ? 0 : 1;
@@ -111,7 +111,7 @@ function lager(z: Z, typ: Typ, x: number, b: number, ri: number, ro: number, o: 
       z.s.append(el('path', { d: `M${x},${Y(z, ri)} L${x + b},${Y(z, ri)} L${x + b},${Y(z, bord)} L${x + b - e},${Y(z, bord)} L${x + b - e},${Y(z, rU(rEnd))} A${K},${K} 0 0 ${su} ${x + e},${Y(z, rU(rEnd))} L${x + e},${Y(z, bord)} L${x},${Y(z, bord)} Z`, fill: I, stroke: C.INK, 'stroke-width': 1.7 }));
       z.s.append(el('path', { d: bogen, fill: A, stroke: C.INK, 'stroke-width': 1.7 }));
       z.s.append(el('path', { d: `M${x + b - e},${Y(z, rU(rEnd))} A${K},${K} 0 0 ${su} ${x + e},${Y(z, rU(rEnd))} L${x + e},${Y(z, rEnd)} A${K},${K} 0 0 ${z.q === 1 ? 1 : 0} ${x + b - e},${Y(z, rEnd)} Z`, fill: KOERPER, stroke: C.INK, 'stroke-width': 1.7 }));
-      line(z.s, x + e - 6, Y(z, rA), x + b - e + 6, Y(z, rA), { stroke: C.GRAU, 'stroke-dasharray': '9 2 2 2' });
+      line(z.s, x + e - 6, Y(z, rA), x + b - e + 6, Y(z, rA), { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(b - 2 * e + 12) });
     }
   }
 }

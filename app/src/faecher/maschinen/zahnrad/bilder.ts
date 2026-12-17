@@ -1,5 +1,5 @@
 // Bauteilbilder für das Kapitel Zahnräder: Masse berechnen.
-import { C, blatt, el, gross, line, massH, massV, mittellinie, txt } from '../../../core/draw/svg';
+import { C, blatt, el, gross, line, massH, massV, mittellinie, txt, strichpunkt } from '../../../core/draw/svg';
 
 const blau = (s: SVGSVGElement, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
   txt(s, x, y, t, { fill: C.L, 'font-weight': 600, 'font-size': 14, ...o });
@@ -27,7 +27,7 @@ export function kranz(s: SVGSVGElement, cx: number, cy: number, r: number, z: nu
   }
   s.append(el('polygon', { points: pts.join(' '), fill, stroke: C.STAHLRAND, 'stroke-width': 1.2 }));
   s.append(el('circle', { cx, cy, r: Math.min(16, r * 0.25), fill: C.GESTELL, stroke: '#555' }));
-  s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': '12 3 2 3' }));
+  s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': strichpunkt(2 * Math.PI * r, { zu: true }) }));
   mittellinie(s, cx - ra - 12, cy, cx + ra + 12, cy);
   mittellinie(s, cx, cy - ra - 12, cx, cy + ra + 12);
   return { ra, rf, ap };
@@ -69,7 +69,7 @@ export function zahn(o: { ha?: string; hf?: string; h?: string; p?: string; c?: 
   const b = (y: number) => p / 4 + (y - yT) * Math.tan(ALPHA);
   const pts = [[xl, yF], ...[x1, x2].flatMap((x) => [[x - b(yF), yF], [x - b(yK), yK], [x + b(yK), yK], [x + b(yF), yF]]), [xr, yF], [xr, yF + 40], [xl, yF + 40]];
   s.append(el('polygon', { points: pts.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' '), fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
-  line(s, xl - 8, yT, 634, yT, { stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': '12 3 2 3' });
+  line(s, xl - 8, yT, 634, yT, { stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': strichpunkt(642 - xl) });
   txt(s, 636, yT - 10, 'Teilkreis', { fill: C.L, 'text-anchor': 'end' });
   // Kopf des Gegenrads: reicht bis auf c an den Zahngrund
   const xm = (x1 + x2) / 2, kb = p / 4 - m * Math.tan(ALPHA);

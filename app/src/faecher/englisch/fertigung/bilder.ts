@@ -1,6 +1,6 @@
 // Bilder zum Kapitel «Production engineering» (Englisch). Eigene Zeichnungen, keine Buchbilder.
 // Drehverfahren in der Seitenansicht: Futter links, Werkstück, Drehmeissel, Vorschub orange.
-import { blatt, C, el, ref, txt } from '../../../core/draw/svg';
+import { blatt, C, el, ref, txt, strichpunkt } from '../../../core/draw/svg';
 
 export type Dreh = 'facing' | 'longitudinal' | 'parting' | 'internal';
 export const DREH: Record<Dreh, { en: string; de: string }> = {
@@ -34,7 +34,7 @@ function feld(s: SVGSVGElement, x0: number, y0: number, art: Dreh, buchstabe?: s
     r(wx, wy, ww, wh, { fill: '#d9dde3', stroke: C.INK });
   }
   // Mittellinie
-  g.append(el('line', { x1: 10, y1: 90, x2: 290, y2: 90, stroke: C.INK, 'stroke-width': 0.8, 'stroke-dasharray': '12 3 2 3' }));
+  g.append(el('line', { x1: 10, y1: 90, x2: 290, y2: 90, stroke: C.INK, 'stroke-width': 0.8, 'stroke-dasharray': strichpunkt(280) }));
   // Drehsinn
   pfad('M 250 70 A 12 20 0 1 1 250 110', { fill: 'none', stroke: C.V, 'stroke-width': 1.6, 'marker-end': ref(s, 'V') });
   const vorschub = (x1: number, y1: number, x2: number, y2: number) =>
