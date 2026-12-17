@@ -632,6 +632,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     t2: [],
     t3: ['Abweichung = grösster Wert − kleinster Wert'],
     t4: ['Abweichung = grösster Wert − kleinster Wert'],
+    t14: ['f = grösste Abweichung von der Verbindungsgeraden der Endpunkte'],
     t5: ['Abweichung = grösster Wert − kleinster Wert'],
     t6: ['Abweichung = grösster Wert − kleinster Wert'],
     t7: ['Abweichung = grösster Wert − kleinster Wert'],

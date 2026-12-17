@@ -3,7 +3,7 @@
 // Regeln (aus VERBESSERUNGEN «Messuhr-Zeichnungen überarbeiten»):
 // immer Messtisch, Bezug am Tisch beschriftet, Teile gefüllt, Taster endet auf der Fläche,
 // eine Messuhr pro Bild, ihr Zeiger passt zum Wert, der in der Notiz steht.
-import { C, el, txt } from '../../../core/draw/svg';
+import { C, el, ref, txt } from '../../../core/draw/svg';
 import { indikator, symbol } from '../../../core/draw/gps';
 import { SYMBOLE, z, type SymId } from '../../../core/gps';
 import { Zeichnung } from '../gps-werkstatt/bilder';
@@ -72,6 +72,27 @@ export function leistePruefen(tol: string, wert: number, teil: number): SVGSVGEl
   d.notiz(40, 73.5, 'gleich hohe Auflagen');
   d.messuhr(138, 58, wert / 100, 76, 152);
   uhrNotiz(d, 8, 89, teil, 'Stelle 3', wert);
+  return handySchrift(d.s);
+}
+
+/** Leiste auf fester Auflage (links) und Stellschraube (rechts), Enden ausgerichtet. Uhr an Stelle 3, wert in Hundertstel. */
+export function leisteAusrichten(tol: string, wert: number): SVGSVGElement {
+  const d = new Zeichnung(94, 'Endpunkte ausrichten');
+  d.rahmen(4, 42, [z('geradheit', tol)], [[[36, 0], [36, 58]]]);
+  d.messtisch(8, 156, 76, 'Messtisch');
+  d.teil([[24, 68], [32, 68], [32, 76], [24, 76]]);
+  // Stellschraube: Fuss, Spindel mit Gewinde, Kopf unter der Leiste
+  d.teil([[126, 72], [138, 72], [138, 76], [126, 76]]);
+  d.s.append(el('rect', { x: 130.5 * E, y: 68 * E, width: 3 * E, height: 4 * E, fill: '#c9ced6', stroke: C.INK, 'stroke-width': 1.2 }));
+  for (const y of [69, 70, 71]) d.linie(130.5, y, 133.5, y - 0.6, 1);
+  d.s.append(el('line', { x1: 142 * E, y1: 75 * E, x2: 142 * E, y2: 67 * E, stroke: C.GRAU, 'stroke-width': 1.4, 'marker-start': ref(d.s, 'D'), 'marker-end': ref(d.s, 'D') }));
+  d.teil([[14, 58], [146, 58], [146, 68], [14, 68]]);
+  d.markiere(14, 58, 146, 58);
+  [22, 51, 80, 109, 138].forEach((x, i) => d.stelle(x, 63, i + 1));
+  d.notiz(35, 74, 'feste Auflage');
+  d.notiz(91, 74, 'Stellschraube');
+  d.messuhr(80, 58, wert / 100, 76, 152);
+  d.notiz(8, 91, `Uhr ausgerichtet, Stelle 3: ${hs(wert)} mm`, true);
   return handySchrift(d.s);
 }
 

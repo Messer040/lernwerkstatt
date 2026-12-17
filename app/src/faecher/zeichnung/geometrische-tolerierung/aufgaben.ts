@@ -7,6 +7,8 @@ import { ARTEN, SYMBOLE, type Art, type SymId } from '../../../core/gps';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 import { hs, tabelle, urteilOpts, zufall } from '../gps-werkstatt/aufgaben';
 import * as B from './bilder';
+import { geradheitDiagramm } from './pruefbilder';
+import { minimumZone } from './pruefung';
 
 /** Toleranz in Hundertstel → Text in mm, z. B. 40 → «0,4» */
 const tt = (h: number) => fmt(h / 100);
@@ -226,7 +228,58 @@ const t4 = pruefAufgabe({
     `Leisten mit 2000 mm Länge haben die Geradheitstoleranz ${tt(p.tol)} mm. Jede Leiste liegt auf zwei gleich hohen Auflagen auf dem Messtisch. Eine Messuhr fährt über die Oberkante und misst an Anfang (Stelle 1), Mitte (Stelle 2) und Ende (Stelle 3). Vereinfachung: Die Abweichung ist grösster minus kleinster Zeigerwert.`,
   stellen: ['Stelle 1', 'Stelle 2', 'Stelle 3'],
   was: 'Geradheitsabweichung',
-  zusatz: 'Geradheit ist eine Formtoleranz. Darum gibt es keinen Bezug. Der Tisch ist hier nur die Unterlage. Genau genommen gilt die Zone mit der kleinsten Breite. Mit nur drei Stellen ist die Spannweite eine gute Näherung.',
+  zusatz: 'Geradheit ist eine Formtoleranz. Darum gibt es keinen Bezug. Der Tisch ist hier nur die Unterlage. Vereinfachung: Die Spannweite stimmt nur, wenn beide Enden gleich hoch liegen. Genau zählt die Abweichung von der Verbindungsgeraden der Endpunkte (Aufgabe «Endpunkte ausrichten»). Die Spannweite ist nie kleiner. Ist sie unter der Toleranz, ist die Leiste sicher gut.',
+});
+
+/** Leiste: Bogen b (Hundertstel, nur auf einer Seite, Enden 0), Schieflage s pro Stelle vor dem Ausrichten. */
+interface PAusrichten { tol: number; r: number[]; s: number; o: number[] }
+const vorher = (p: PAusrichten) => p.r.map((v, k) => v + p.s * k);
+const fA = (p: PAusrichten) => Math.max(...p.r.map(Math.abs));
+const t14 = task<PAusrichten>({
+  id: 't14', karte: 'pruefen', stufe: 3, familie: 'rechnen', title: 'Geradheit: Endpunkte ausrichten',
+  gen() {
+    for (;;) {
+      const sg = Math.random() < 0.5 ? 1 : -1;
+      const r = [0, zufall(1, 8), zufall(1, 8), zufall(1, 8), 0].map((v) => sg * v);
+      const p = { tol: pick([3, 4, 5, 6]), r, s: pick([2, 3, 4, 5]), o: mische(4) };
+      const f = fA(p);
+      // Nur Fälle, in denen die Endpunkt-Gerade auch die kleinste Zone ist (Minimumbedingung)
+      if (f < 2 || Math.abs(minimumZone(r) - f) > 1e-9 || Math.abs(f - p.tol) > 3) continue;
+      return p;
+    }
+  },
+  draw: (p) => B.leisteAusrichten(tt(p.tol), p.r[2]),
+  loesungsbild: (p) => geradheitDiagramm(p.r, { a: p.r.some((v) => v < 0) ? -fA(p) : 0, b: 0, f: fA(p) }),
+  text: (p) =>
+    `Eine Leiste (1000 mm) hat die Geradheitstoleranz ${tt(p.tol)} mm. Sie liegt links auf einer festen Auflage, rechts auf einer Stellschraube. Die Uhr wird an Stelle 1 auf 0 gestellt. Vor dem Ausrichten zeigt sie an Stelle 5 ${hs(vorher(p)[4])} mm. Dann senkst du Stelle 5 mit der Stellschraube, bis die Uhr dort auch 0,00 zeigt. Jetzt liegt die Verbindungsgerade der Endpunkte parallel zum Tisch.` +
+    tabelle(['Stelle', '1', '2', '3', '4', '5'], [['vor dem Ausrichten', ...vorher(p).map(hs)], ['nach dem Ausrichten', ...p.r.map(hs)]]) +
+    '<small>Anzeigen in mm. Geradheitsabweichung f = grösste Abweichung von der Verbindungsgeraden der Endpunkte.</small>',
+  asks: (p) => [
+    { k: 'a) Um wie viel senkst du Stelle 5?', unit: 'mm', v: vorher(p)[4] / 100 },
+    { k: 'b) Spannweite vor dem Ausrichten (grösster − kleinster Wert)', unit: 'mm', v: spann(vorher(p)) / 100 },
+    { k: 'c) Geradheitsabweichung f nach dem Ausrichten', unit: 'mm', v: fA(p) / 100 },
+    urteil('d) Ist die Leiste gut?', fA(p), p.tol),
+    wahl('e) Warum ist die Spannweite vor dem Ausrichten grösser?', p.o, 'Die Schieflage der Leiste zählt mit.', [
+      ['Die Uhr war an Stelle 1 nicht genullt.', 'Die Uhr startet bei 0. Der Nullpunkt ändert die Spannweite nicht.'],
+      ['Die Leiste biegt sich beim Ausrichten.', 'Die Stellschraube kippt die Leiste nur. Ihre Form bleibt gleich.'],
+      ['Der Messtisch ist nicht eben genug.', 'Der Tisch ist die Unterlage und gilt als eben. Die Ursache ist die Schieflage.'],
+    ]),
+  ],
+  fehler: (p) => [
+    { ask: 2, v: spann(vorher(p)) / 100, msg: 'Das ist die Spannweite vor dem Ausrichten. Darin steckt die Schieflage. Nimm die Werte nach dem Ausrichten.' },
+  ],
+  tipps: (p) => [
+    'Nach dem Ausrichten zeigen beide Enden 0. Die Anzeigen sind dann direkt die Abweichungen von der Verbindungsgeraden.',
+    `a) Stelle 5 zeigte ${hs(vorher(p)[4])} mm, soll aber 0,00 zeigen. c) Der grösste Betrag in der Zeile «nach dem Ausrichten».`,
+    `c) f = ${tt(fA(p))} mm. Vergleiche mit ${tt(p.tol)} mm.`,
+  ],
+  loesung: (p) => [
+    `a) Stelle 5 um ${tt(vorher(p)[4])} mm senken, dann zeigt die Uhr dort 0,00.`,
+    `b) Vorher: ${hs(Math.max(...vorher(p)))} − (${hs(Math.min(...vorher(p)))}) = ${tt(spann(vorher(p)))} mm. Darin steckt die Schieflage von ${tt(vorher(p)[4])} mm.`,
+    `c) Nachher liegen alle Werte auf einer Seite der Geraden: ${p.r.map(hs).join(' · ')}. f = ${tt(fA(p))} mm. Hier ist das auch die kleinste Zone (Minimumbedingung).`,
+    `d) ${urteilSatz(fA(p), p.tol)}${spann(vorher(p)) > p.tol && fA(p) <= p.tol ? ' Mit der Spannweite hättest du eine gute Leiste weggeworfen.' : ''}`,
+    'e) Die Schieflage auf den Auflagen ist keine Formabweichung. Darum zuerst die Endpunkte ausrichten.',
+  ],
 });
 
 const t5 = pruefAufgabe({
@@ -519,4 +572,4 @@ const t13 = task<{ o: number[][] }>({
   ],
 });
 
-export const AUFGABEN: Task[] = [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13] as Task[];
+export const AUFGABEN: Task[] = [t1, t2, t3, t4, t14, t5, t6, t7, t8, t9, t10, t11, t12, t13] as Task[];
