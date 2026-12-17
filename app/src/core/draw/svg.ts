@@ -74,6 +74,33 @@ export const MASS = {
   zahlAbstand: 6,
 } as const;
 
+/** Linienelemente als Vielfache der Linienbreite d. Tabellenbuch S. 68 (DIN EN ISO 128-20). */
+export const LINIENELEMENT = { langerStrich: 24, strich: 12, luecke: 3, punkt: 0.5 } as const;
+/** Punkt am Bildschirm mindestens 2 Einheiten lang: Norm < 0,5 d wäre am Handy (390 px) unsichtbar. */
+const PUNKT_MIN = 2;
+
+/**
+ * stroke-dasharray einer Strich-Punktlinie (punkte = 1) oder Strich-Zweipunktlinie (punkte = 2) der Länge len.
+ * Werte nach TB S. 68: langer Strich 24 d, Lücke 3 d, Punkt < 0,5 d (am Bildschirm mind. PUNKT_MIN).
+ * Offene Linie: beginnt und endet mit einem langen Strich; die Striche werden gestreckt oder gestaucht,
+ * damit das aufgeht. So hat auch eine kurze Linie mindestens einen Punkt.
+ * zu = geschlossene Linie (Kreis, Rechteck): ganze Anzahl Strich-Punkt-Folgen auf dem Umfang len.
+ */
+export function strichpunkt(len: number, o: { d?: number; punkte?: 1 | 2; zu?: boolean } = {}): string {
+  const d = o.d ?? LB.schmal, k = o.punkte ?? 1;
+  const g = LINIENELEMENT.luecke * d, p = Math.max(LINIENELEMENT.punkt * d, PUNKT_MIN), l = LINIENELEMENT.langerStrich * d;
+  const mitte = k * (p + g) + g;
+  const r = (x: number) => +x.toFixed(2);
+  const muster = (strich: number) => [strich, ...Array(k).fill([g, p]).flat(), g].map(r).join(' ');
+  if (o.zu) {
+    const n = Math.max(2, Math.round(len / (l + mitte)));
+    return muster(Math.max(len / n - mitte, 2));
+  }
+  if (len < mitte + 4) return 'none';
+  const n = Math.max(1, Math.round((len - l) / (l + mitte)));
+  return muster((len - n * mitte) / (n + 1));
+}
+
 export function el<K extends keyof SVGElementTagNameMap>(t: K, a: Attrs = {}, ...k: Node[]): SVGElementTagNameMap[K] {
   const e = document.createElementNS(NS, t);
   for (const i in a) e.setAttribute(i, String(a[i]));
@@ -214,7 +241,7 @@ export function boden(s: SVGSVGElement, x: number, y: number, w: number, h: numb
 
 export function balken(s: SVGSVGElement, x1: number, x2: number, y: number, th = 14) {
   s.append(el('rect', { x: x1, y: y - th / 2, width: x2 - x1, height: th, rx: th / 2, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
-  line(s, x1 + 6, y, x2 - 6, y, { stroke: '#fff', 'stroke-dasharray': '10 3 2 3' });
+  line(s, x1 + 6, y, x2 - 6, y, { stroke: '#fff', 'stroke-dasharray': strichpunkt(Math.abs(x2 - x1) - 12) });
 }
 
 export function bolzen(s: SVGSVGElement, x: number, y: number) {
@@ -303,9 +330,9 @@ export function geschw(s: SVGSVGElement, x1: number, y1: number, x2: number, y2:
   if (label) txt(s, lx, ly, label, { fill: C.V, 'font-weight': 600, ...o });
 }
 
-/** Mittellinie: Strichpunktlinie schmal (Linienart G, Tab. 40/1). Strichlängen: nicht im Normen-Auszug-Text, bisherige Werte. */
+/** Mittellinie: Strichpunktlinie schmal (Linienart G, NA Tab. 40/1), Strichlängen nach TB S. 68 (siehe strichpunkt). */
 export function mittellinie(s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number) {
-  line(s, x1, y1, x2, y2, { stroke: C.GRAU, 'stroke-dasharray': '10 3 2 3', 'stroke-width': LB.schmal });
+  return line(s, x1, y1, x2, y2, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)), 'stroke-width': LB.schmal });
 }
 
 /** Zahnrad mit Teilkreisradius r. Die Zähnezahl z wirkt nur auf die Optik (8 bis 46 Zähne). */
@@ -323,7 +350,7 @@ export function zahnrad(s: SVGSVGElement, cx: number, cy: number, r: number, z: 
   }
   s.append(el('polygon', { points: pts.join(' '), fill: o.fill ?? C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   // Teilkreis (Strichpunktlinie) auf r: zwischen Zahnfuss und Zahnkopf; bei zwei Rädern im Eingriff berühren sich die Teilkreise.
-  s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': LB.schmal, 'stroke-dasharray': '10 3 2 3' }));
+  s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': LB.schmal, 'stroke-dasharray': strichpunkt(2 * Math.PI * r, { zu: true }) }));
   if (o.nabe !== false) {
     s.append(el('circle', { cx, cy, r: Math.min(12, r * 0.3), fill: C.GESTELL, stroke: '#555' }));
     bolzen(s, cx, cy);

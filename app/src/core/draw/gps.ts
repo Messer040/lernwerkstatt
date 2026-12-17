@@ -1,7 +1,7 @@
 // Zeichenbausteine für geometrische Tolerierung: Symbole, Toleranzindikator, Bezugsdreieck, Hinweislinie.
 // Symbole werden gezeichnet, nicht als Schriftzeichen gesetzt. Viele Handys kennen ⏥ ⌭ ⌯ ⌰ nicht.
 import type { GtZeile, Mod, SymId } from '../gps';
-import { C, el } from './svg';
+import { C, el, strichpunkt } from './svg';
 
 type Eltern = SVGElement;
 
@@ -158,7 +158,7 @@ export function stellenKreuz(p: Eltern, x: number, y: number, farbe: string = C.
 
 /** Linienförmige Bezugsstelle, offen: dünne Strich-Zweipunktlinie, an beiden Enden ein Kreuz. */
 export function stellenLinie(p: Eltern, x1: number, y1: number, x2: number, y2: number, farbe: string = C.INK, kreuze = 2) {
-  p.append(el('line', { x1, y1, x2, y2, stroke: farbe, 'stroke-width': 1.2, 'stroke-dasharray': '14 3 2 3 2 3' }));
+  p.append(el('line', { x1, y1, x2, y2, stroke: farbe, 'stroke-width': 1.2, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1), { d: 1.2, punkte: 2 }) }));
   stellenKreuz(p, x1, y1, farbe);
   if (kreuze > 1) stellenKreuz(p, x2, y2, farbe);
 }
@@ -166,7 +166,7 @@ export function stellenLinie(p: Eltern, x1: number, y1: number, x2: number, y2: 
 /** Flächenförmige Bezugsstelle: schraffiertes Rechteck mit Strich-Zweipunkt-Rand. */
 export function stellenFlaeche(p: Eltern, x: number, y: number, w: number, h: number, farbe: string = C.INK) {
   const g = el('g', {});
-  g.append(el('rect', { x, y, width: w, height: h, fill: '#fff', stroke: farbe, 'stroke-width': 1.2, 'stroke-dasharray': '10 3 2 3 2 3' }));
+  g.append(el('rect', { x, y, width: w, height: h, fill: '#fff', stroke: farbe, 'stroke-width': 1.2, 'stroke-dasharray': strichpunkt(2 * (w + h), { d: 1.2, punkte: 2, zu: true }) }));
   // Schraffur 45°, von Hand geschnitten (kein Muster nötig, funktioniert auch in Gruppen)
   const d = 6;
   let pfad = '';

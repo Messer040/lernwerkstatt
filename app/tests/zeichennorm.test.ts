@@ -1,6 +1,6 @@
 // Prüft die Zeichenbausteine gegen die Normwerte (Quellen: docs/ZEICHENNORM.md).
 import { describe, expect, it } from 'vitest';
-import { blatt, LB, MASS, massH, massV, MM, NORM_MM } from '../src/core/draw/svg';
+import { blatt, LB, MASS, massH, massV, MM, NORM_MM, strichpunkt } from '../src/core/draw/svg';
 
 describe('Zeichennorm', () => {
   it('Masspfeil: Länge = h, Pfeilwinkel 30°', () => {
@@ -47,5 +47,21 @@ describe('Zeichennorm', () => {
     const s = blatt(200);
     massV(s, 40, 160, 60, 'h = 120', 100);
     expect(s.querySelector('text')!.getAttribute('transform')).toMatch(/^rotate\(-90 /);
+  });
+
+  it('Strichpunktlinie: langer Strich 24 d, Lücke 3 d (TB S. 68), endet mit Strich', () => {
+    const summe = (a: number[], n: number) => a.reduce((x, y) => x + y, 0) * n;
+    for (const len of [20, 40, 95, 300, 611]) {
+      const a = strichpunkt(len).split(' ').map(Number);
+      expect(a[1]).toBeCloseTo(3 * LB.schmal);
+      // ganze Folgen plus ein Schlussstrich ergeben genau die Länge
+      const n = Math.round((len - a[0]) / summe(a, 1));
+      expect(summe(a, n) + a[0]).toBeCloseTo(len, 1);
+      expect(n).toBeGreaterThanOrEqual(1);
+      if (len > 200) expect(a[0] / LB.schmal).toBeGreaterThan(16);
+    }
+    expect(strichpunkt(6)).toBe('none');
+    expect(strichpunkt(1000).split(' ')[0]).toMatch(/^2[0-9]/);
+    expect(strichpunkt(100, { punkte: 2 }).split(' ')).toHaveLength(6);
   });
 });

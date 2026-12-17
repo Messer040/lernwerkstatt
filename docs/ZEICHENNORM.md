@@ -56,7 +56,6 @@ Regel (Elias 12.12.): **Bei Widerspruch gilt immer der Normen-Auszug.**
 - **Punkt:** NA sagt Ø 0,5 h (1,75 mm). TB sagt 5 × Masslinienbreite (1,25 mm). Umgesetzt: NA.
 
 ## Nicht in den Unterlagen (nicht geraten)
-- ~~Strich- und Lückenlängen der Strichpunktlinie~~: stehen im TB S. 68 (siehe oben, seit 05.12.). `mittellinie()` in `svg.ts` nutzt noch 10 3 2 3. Das Kapitel «Zeichnungsgrundlagen» zeichnet seine Linien mit den Normlängen (`grundlagen/bilder.ts`, `strichmuster`).
 - Lücke zwischen Körperkante und Masshilfslinie: kein Wert in NA und TB. Die Hilfslinie beginnt an der Kante.
 - Zahlenwert für «deutlicher Abstand» der Masszahl über der Masslinie: keiner. Bausteine: 6 Einheiten = 2 mm.
 - Die Normschrift ISO 3098 selbst: Die App nutzt die Schrift Geist. Sie ist keine Normschrift.
@@ -70,6 +69,7 @@ Regel (Elias 12.12.): **Bei Widerspruch gilt immer der Normen-Auszug.**
 - Abstände für neue Bilder: `MASS.abstandKante` = 30, `MASS.abstandMasslinien` = 21.
 - Farben bleiben wie in CLAUDE.md (Längen blau, Kräfte magenta usw.). Auf echten Zeichnungen ist alles schwarz.
 - Kraft-, Momenten- und Bewegungspfeile sind keine Normlinien. Sie bleiben dicker.
+- Strichpunktlinie (seit 17.12.): `strichpunkt(len)` in `svg.ts`, genutzt von `mittellinie()`, Teilkreis in `zahnrad()`, `radSchnitt()` und den GPS-Zweipunktlinien. d = Linienbreite im Bild (schmal 1). Langer Strich 24 d, Lücke 3 d (TB S. 68). Der Punkt ist am Bildschirm 2 Einheiten lang (Norm < 0,5 d wäre am Handy unsichtbar). Die Linie beginnt und endet mit einem Strich; die Striche werden gestreckt oder gestaucht, damit das aufgeht. So hat auch eine kurze Linie mindestens einen Punkt. Unter 12 Einheiten wird sie voll gezeichnet (TB S. 68: kurze Mittellinien als schmale Volllinie). Kreise: ganze Anzahl Folgen auf dem Umfang. NA Fig. 41/1 nennt keine Längen, zeigt aber dieselbe Form (lange Striche, kurze Punkte).
 
 ## Bild-Check
 `cd app && npm run bildcheck` öffnet die Galerie (`#/galerie`) in Chromium mit den Startwerten 1, 2 und 3. Er prüft:

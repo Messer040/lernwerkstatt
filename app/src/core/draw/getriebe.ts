@@ -3,10 +3,9 @@
 // Kämmende Räder: Teilkreise berühren sich, Zahnbereiche überlappen.
 // Nach dem Buch (Getriebeplan, Kupplungs-Getriebe; Fotos privat 2026-12-02-schaltgetriebe), abgeglichen 03.12.:
 // Lager = kurze Striche parallel zur Welle (oben und unten), Gehäuse = Rechteck, Kraftfluss = magenta Linie mit Pfeil.
-import { C, el, line } from './svg';
+import { C, el, line, strichpunkt } from './svg';
 
 type S = SVGSVGElement;
-export const STRICHPUNKT = '12 3 2 3';
 const AKTIV_FILL = '#fde2c4', AKTIV_RAND = '#9a3f0a';
 
 export interface RadOpt {
@@ -29,7 +28,7 @@ export function radSchnitt(s: S, x: number, y: number, r: number, o: RadOpt = {}
   s.append(el('rect', { x: x - b, y: y - ra, width: 2 * b, height: 2 * ra, fill: o.aktiv ? AKTIV_FILL : o.fill ?? C.STAHL, stroke: rand, 'stroke-width': 1.5 }));
   for (const k of [-1, 1]) {
     line(s, x - b, y + k * rf, x + b, y + k * rf, { stroke: rand, 'stroke-width': 0.7 });
-    line(s, x - b - 6, y + k * r, x + b + 6, y + k * r, { stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': STRICHPUNKT });
+    line(s, x - b - 6, y + k * r, x + b + 6, y + k * r, { stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': strichpunkt(2 * b + 12, { d: 0.9 }) });
   }
   if (o.los) s.append(el('rect', { x: x - b, y: y - 8, width: 2 * b, height: 16, fill: '#eef3f8', stroke: rand, 'stroke-width': 0.9 }));
 }
