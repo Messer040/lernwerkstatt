@@ -4,7 +4,7 @@
 import { task, type Task } from '../../../core/types';
 import { eq, l } from '../../../core/text';
 import { fmt, mischen, pick, rng } from '../../../core/zahl';
-import { ord, RF, W } from '../hilfe';
+import { ord, RF, vierAus, W } from '../hilfe';
 import { ART, ARTEN, getriebeUebersicht, type Art } from '../getriebearten/bilder';
 import { FEIN } from './aufgaben';
 import * as B from './mw/bilder';
@@ -55,15 +55,6 @@ const FL_AUSSAGEN: [string, boolean, string][] = [
   ['Die Flanken einer Zykloidenverzahnung bestehen aus Epi- und Hypozykloide.', true, 'Der Zahnkopf ist eine Epizykloide (aussen abgerollt), der Zahnfuss eine Hypozykloide (innen abgerollt).'],
   ['Die Zahnflanke soll beim Abwälzen viel Reibung erzeugen, damit nichts rutscht.', false, 'Umgekehrt. Wenig Reibung gibt wenig Verschleiss, Wärme und Lärm. Rutschen verhindern die Zähne (Formschluss).'],
 ];
-
-/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
-const vierAus = (a: [string, boolean, string][]) => {
-  for (;;) {
-    const idx = mischen([...a.keys()]).slice(0, 4);
-    const w = idx.filter((i) => a[i][1]).length;
-    if (w > 0 && w < 4) return idx;
-  }
-};
 
 export const KLAUSUR: Task[] = [
   // 1) Grundformen (4 P)

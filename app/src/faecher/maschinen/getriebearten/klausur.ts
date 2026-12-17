@@ -3,8 +3,8 @@
 // Punkte im Aufgabentitel, total 30 P.
 import { task, type Task } from '../../../core/types';
 import { eq, m, v } from '../../../core/text';
-import { fmt, mischen, pick } from '../../../core/zahl';
-import { ord, RF, W } from '../hilfe';
+import { fmt, pick } from '../../../core/zahl';
+import { ord, rfListe, rfLoesung, vierAus, W } from '../hilfe';
 import { reihe } from '../uebersetzung/bilder';
 import { getriebe } from './bilder';
 import { differential, planet } from './planeten';
@@ -12,17 +12,6 @@ import * as B from './mw/bilder';
 
 const SRC = 'Probeklausur Getriebe (Stil Klausur, nach Machine World 4.6)';
 type A3 = [string, boolean, string][];
-
-/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
-const vierAus = (a: A3) => {
-  for (;;) {
-    const idx = mischen([...a.keys()]).slice(0, 4);
-    const w = idx.filter((i) => a[i][1]).length;
-    if (w > 0 && w < 4) return idx;
-  }
-};
-const rfListe = (a: A3, idx: number[]) => idx.map((i, n) => RF(`${'abcd'[n]}) ${a[i][0]}`, a[i][1], a[i][2]));
-const rfLoesung = (a: A3, idx: number[]) => idx.map((i) => `${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);
 
 /** Getriebe ohne Schaltung (MW S. 156). */
 const OHNE: A3 = [

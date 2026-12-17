@@ -4,7 +4,7 @@
 import { task, type Task } from '../../../core/types';
 import { mischen, pick } from '../../../core/zahl';
 import { DIN3760 } from '../../zeichnung/normteile/tabellen';
-import { ord, RF, W } from '../hilfe';
+import { ausw, ord, rfListe, rfLoesung, W } from '../hilfe';
 import { DYN, DYNS, LOS, LOSE, STAT, STATISCH, type Dyn } from './aufgaben';
 import * as B from './bilder';
 import type { Los, Statisch } from './bilder';
@@ -12,17 +12,6 @@ import type { Los, Statisch } from './bilder';
 const SRC = 'Probeklausur Dichtungen (Stil Klausur, nach Machine World 4.10)';
 type X = [string, string];
 type A3 = [string, boolean, string][];
-
-/** n zufällige Aussagen, mindestens eine richtige und eine falsche. */
-const ausw = (a: A3, n: number) => {
-  for (;;) {
-    const idx = mischen([...a.keys()]).slice(0, n);
-    const w = idx.filter((i) => a[i][1]).length;
-    if (w > 0 && w < n) return idx;
-  }
-};
-const rfListe = (a: A3, idx: number[], start = 0) => idx.map((i, n) => RF(`${'abcdef'[start + n]}) ${a[i][0]}`, a[i][1], a[i][2]));
-const rfLoesung = (a: A3, idx: number[], start = 0) => idx.map((i, n) => `${'abcdef'[start + n]}) ${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);
 
 /** Einteilung (MW S. 190). */
 const EIN: A3 = [

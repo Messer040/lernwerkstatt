@@ -3,22 +3,12 @@
 // Punkte im Aufgabentitel, total 30 P.
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
-import { fmt, mischen, pick } from '../../../core/zahl';
-import { ord, RF, sauber, W } from '../hilfe';
+import { fmt, pick } from '../../../core/zahl';
+import { ord, rfListe, rfLoesung, sauber, vierAus, W } from '../hilfe';
 import * as B from './bilder';
 
 const SRC = 'Probeklausur Riemen und Ketten (Stil Klausur, nach Machine World 4.3 und 4.4)';
 type A3 = [string, boolean, string][];
-
-/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
-const vierAus = (a: A3) => {
-  for (;;) {
-    const idx = mischen([...a.keys()]).slice(0, 4), w = idx.filter((i) => a[i][1]).length;
-    if (w > 0 && w < 4) return idx;
-  }
-};
-const rfListe = (a: A3, idx: number[]) => idx.map((i, n) => RF(`${'abcd'[n]}) ${a[i][0]}`, a[i][1], a[i][2]));
-const rfLoesung = (a: A3, idx: number[]) => idx.map((i) => `${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);
 
 /** MW S. 134–136: Schlupf, Spannen, Flach- und Keilriemen. */
 const RIEMEN: A3 = [

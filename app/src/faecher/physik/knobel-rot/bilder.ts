@@ -146,7 +146,7 @@ export function blockBoden(o: { mat: string; F?: string; Fhoch?: boolean; b?: st
   boden(s, 40, y + hh, 560, 16);
   rect(s, x, y, w, hh, farbe(o.mat));
   notiz(s, x + w / 2, y + hh / 2, o.mat, { 'text-anchor': 'middle', fill: C.INK });
-  kraft(s, x + w / 2, y + hh / 2 + 14, x + w / 2, y + hh / 2 + 90, o.FG ?? 'F_G', x + w / 2 + 10, y + hh / 2 + 80);
+  kraft(s, x + w / 2, y + hh / 2 + 12, x + w / 2, y + hh - 6, o.FG ?? 'F_G', x + w / 2 + 10, y + hh - 16); // bleibt im Block, nicht auf der Bodenschraffur
   if (o.F) {
     if (o.Fhoch) kraft(s, x - 110, y + 6, x - 4, y + 6, o.F, x - 110, y - 8);
     else kraft(s, x + w + 4, y + hh / 2, x + w + 120, y + hh / 2, o.F, x + w + 30, y + hh / 2 - 12);

@@ -32,12 +32,17 @@ export const sauber = (ts: Task[]): Task[] => ts.map((t) => (t.fehler ? {
 // ---------- Probeklausuren ----------
 /** Aussage, richtig?, Begründung. */
 export type Aussage = [string, boolean, string];
-/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
-export const vierAus = (a: Aussage[]): number[] => {
+/** n zufällige Aussagen, mindestens eine richtige und eine falsche. */
+export const ausw = (a: Aussage[], n: number): number[] => {
   for (;;) {
-    const idx = mischen([...a.keys()]).slice(0, 4), w = idx.filter((i) => a[i][1]).length;
-    if (w > 0 && w < 4) return idx;
+    const idx = mischen([...a.keys()]).slice(0, n), w = idx.filter((i) => a[i][1]).length;
+    if (w > 0 && w < n) return idx;
   }
 };
-export const rfListe = (a: Aussage[], idx: number[]) => idx.map((i, n) => RF(`${'abcd'[n]}) ${a[i][0]}`, a[i][1], a[i][2]));
-export const rfLoesung = (a: Aussage[], idx: number[]) => idx.map((i, n) => `${'abcd'[n]}) ${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);
+/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
+export const vierAus = (a: Aussage[]): number[] => ausw(a, 4);
+/** Richtig/Falsch-Fragen a), b) … ; start verschiebt den ersten Buchstaben. */
+export const rfListe = (a: Aussage[], idx: number[], start = 0) =>
+  idx.map((i, n) => RF(`${'abcdef'[start + n]}) ${a[i][0]}`, a[i][1], a[i][2]));
+export const rfLoesung = (a: Aussage[], idx: number[], start = 0) =>
+  idx.map((i, n) => `${'abcdef'[start + n]}) ${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);

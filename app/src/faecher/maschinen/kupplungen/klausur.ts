@@ -4,7 +4,7 @@
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { mischen, pick } from '../../../core/zahl';
-import { ord, RF, W } from '../hilfe';
+import { ord, rfListe, rfLoesung, vierAus, W } from '../hilfe';
 import * as B from './bilder';
 import type { Art, Schalt } from './bilder';
 import { NAME } from './aufgaben';
@@ -13,17 +13,6 @@ import { ACHT, VT_OPTS, VT_WHY, code, vtIndex } from './l471';
 const SRC = 'Probeklausur Kupplungen (Stil Klausur, nach Machine World 4.7)';
 type A3 = [string, boolean, string][];
 type X = [string, string];
-
-/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
-const vierAus = (a: A3) => {
-  for (;;) {
-    const idx = mischen([...a.keys()]).slice(0, 4);
-    const w = idx.filter((i) => a[i][1]).length;
-    if (w > 0 && w < 4) return idx;
-  }
-};
-const rfListe = (a: A3, idx: number[]) => idx.map((i, n) => RF(`${'abcd'[n]}) ${a[i][0]}`, a[i][1], a[i][2]));
-const rfLoesung = (a: A3, idx: number[]) => idx.map((i) => `${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);
 
 /** Bauarten der nicht schaltbaren Kupplungen (MW S. 164, dazu Aufgaben 4.7.10 und 4.7.11). */
 const NICHT: A3 = [

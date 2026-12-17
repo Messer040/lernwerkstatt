@@ -10,9 +10,9 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [x] **Probeklausuren Zeichnung** (16.12., geprüft): Normteile ntk, Gestaltungstechnik gtk, Konstruktionsmethodik kmk, Bemassung bmk, je 10 Aufgaben und 30 P.
 - [x] **Korrosion: Normalpotenziale** (16.12., geprüft): Mg, Al, Mn, Cr, Au nach TB S. 210. K, Na, Cd, Co, Pb, Hg stehen dort nicht.
 - [x] **Beschriftungen** (16.12., geprüft): Knobelbilder kn-bie2, kn-wand1, kn-add1, Sicherheitsbilder (Anlage, LS, FI), bm34.
-- [ ] **Eigene Kopien von `vierAus`, `rfListe`, `rfLoesung` ersetzen** (S, 16.12.): in federn, getriebearten, kupplungen, riemen-ketten, zahnrad, dichtungen durch `maschinen/hilfe.ts`.
+- [x] **Eigene Kopien von `vierAus`, `rfListe`, `rfLoesung` ersetzen** (17.12., geprüft): alle 6 Klausuren nutzen `maschinen/hilfe.ts` (neu dort `ausw(a, n)` und Startbuchstabe). Lösungen der R/F-Fragen zeigen jetzt überall «a) …».
 - [x] **Seltene Zufallsfehler in b3 und wp57** (16.12., geprüft): Toleranz und Anzeige angepasst, jede Aufgabe mit bis zu 4000 Zufallssätzen geprüft.
-- [ ] **kn-wand2: «F_G» liegt auf der Bodenschraffur** (S, 16.12.).
+- [x] **kn-wand2: «F_G» liegt auf der Bodenschraffur** (17.12., geprüft): Pfeil in `blockBoden` endet im Block (gilt auch für kn-rei1), Screenshots 390 px angesehen.
 - [ ] **Neue Klausuren nicht in der App durchgeklickt** (S, 16.12.): nur Tests, Bild-Check und Bilder bei 390 px.
 
 ## Runde 16.12. (Chat «LW 3 Agenten P60 Zeichnung Buchbilder»)

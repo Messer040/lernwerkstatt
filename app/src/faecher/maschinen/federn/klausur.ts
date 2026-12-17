@@ -4,7 +4,7 @@
 import { task, type ChoiceAsk, type Task } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
 import { fmt, mischen, pick, rng } from '../../../core/zahl';
-import { buch, ord, RF, sauber, W } from '../hilfe';
+import { buch, ord, rfListe, rfLoesung, sauber, vierAus, W } from '../hilfe';
 import { FEDER, NACHBAR } from './aufgaben';
 import * as B from './bilder';
 import type { Art, Ersatz, Form, Laenge } from './bilder';
@@ -12,17 +12,6 @@ import type { Art, Ersatz, Form, Laenge } from './bilder';
 const SRC = 'Probeklausur Federn (Stil Klausur, nach Machine World 4.8)';
 const ABC = 'ABCD';
 type A3 = [string, boolean, string][];
-
-/** Vier zufällige Aussagen, mindestens eine richtige und eine falsche. */
-const vierAus = (a: A3) => {
-  for (;;) {
-    const idx = mischen([...a.keys()]).slice(0, 4);
-    const w = idx.filter((i) => a[i][1]).length;
-    if (w > 0 && w < 4) return idx;
-  }
-};
-const rfListe = (a: A3, idx: number[]) => idx.map((i, n) => RF(`${'abcd'[n]}) ${a[i][0]}`, a[i][1], a[i][2]));
-const rfLoesung = (a: A3, idx: number[]) => idx.map((i) => `${a[i][1] ? 'Richtig' : 'Falsch'}: ${a[i][0]} ${a[i][2]}`);
 
 /** Anwendungsbeispiele aus dem Buch (MW S. 173): [Beispiel, Feder]. */
 const ANWENDUNG: [string, Art][] = [
