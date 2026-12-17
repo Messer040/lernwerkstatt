@@ -9,7 +9,9 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| Verbesserungen S-Punkte 2 (22312 Breite B, Bild-Check-Funde 12.12.) | LW Verbesserungen S-Punkte | `faecher/maschinen/lagerarten`, Bild-Check | 17.12. 09:25 | – | 22312 im TB-PDF suchen |
+| V1 Pendelrollenlager 22312 Breite B, Bild-Check-Funde 12.12. | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/maschinen/lagerarten`, Bild-Check | 17.12. 09:35 | – | 22312 im TB-PDF suchen |
+| V2 Optik: Bilder nach Schriftladen einpassen, Überstrich in Antwortknöpfen | LW Verbesserungen 3 Agenten (Agent 2) | `core/ui`, `faecher/steuerung` (lo-Aufgaben) | 17.12. 09:35 | – | einpassen nach fonts.ready |
+| V3 Umformen ISO 9013, Kunststoffe Schreibweise | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/fertigung/umformen`, `faecher/werkstoff/kunststoffe` | 17.12. 09:35 | – | NA S. 199–204 lesen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
