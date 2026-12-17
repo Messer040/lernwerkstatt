@@ -28,8 +28,8 @@ export function inhaltRahmen(svg: SVGSVGElement): [number, number, number, numbe
  * Schneidet das Bild auf den Inhalt zu. Mit `begrenzen` wird das Bild am grossen Bildschirm
  * höchstens etwas grösser als gezeichnet (sonst wirken kleine Bauteile riesig).
  */
-export function einpassen(svg: SVGSVGElement, o: { rand?: number; begrenzen?: boolean } = {}): boolean {
-  if (svg.dataset.eingepasst) return true;
+export function einpassen(svg: SVGSVGElement, o: { rand?: number; begrenzen?: boolean } = {}, neu = false): boolean {
+  if (svg.dataset.eingepasst && !neu) return true;
   const box = inhaltRahmen(svg);
   if (!box) return false;
   // Alte Zeichnungen in mm (core/draw/alt.ts) tragen data-massstab = Bildschirm-px pro Einheit beim 640er-Blatt.
@@ -40,7 +40,23 @@ export function einpassen(svg: SVGSVGElement, o: { rand?: number; begrenzen?: bo
   svg.setAttribute('viewBox', `${round(box[0] - r)} ${round(box[1] - r)} ${round(w)} ${round(h)}`);
   if (o.begrenzen) svg.style.maxWidth = `${Math.round(w * 1.15 * k)}px`;
   svg.dataset.eingepasst = '1';
+  if (!neu) nachSchrift(svg, o);
   return true;
+}
+
+// Beim ersten Seitenaufruf ist die Schrift «Geist Variable» oft noch nicht geladen. Der Text misst dann
+// anders, und der Ausschnitt kann Text am Rand knapp abschneiden. Darum nach dem Laden einmal neu einpassen.
+const offen = new Map<SVGSVGElement, { rand?: number; begrenzen?: boolean }>();
+function nachSchrift(svg: SVGSVGElement, o: { rand?: number; begrenzen?: boolean }) {
+  const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
+  if (!fonts || fonts.status === 'loaded') return;
+  if (!offen.size) {
+    fonts.ready.then(() => {
+      for (const [s, opt] of offen) if (s.isConnected) einpassen(s, opt, true);
+      offen.clear();
+    });
+  }
+  offen.set(svg, o);
 }
 
 const round = (v: number) => Math.round(v * 10) / 10;

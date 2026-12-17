@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| V2 Optik: Bilder nach Schriftladen einpassen, Überstrich in Antwortknöpfen | LW Verbesserungen 3 Agenten (Agent 2) | `core/ui`, `faecher/steuerung` (lo-Aufgaben) | 17.12. 09:35 | – | einpassen nach fonts.ready |
+| V2 Optik: Bilder nach Schriftladen einpassen, Überstrich in Antwortknöpfen | LW Verbesserungen 3 Agenten (Agent 2) | `core/ui`, `faecher/steuerung` (lo-Aufgaben) | 17.12. 09:35 | 11:27: Bilder nach Schriftladen neu eingepasst (`core/draw/einpassen.ts`) | Überstrich in Antwortknöpfen per HTML |
 | V3 Umformen ISO 9013, Kunststoffe Schreibweise | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/fertigung/umformen`, `faecher/werkstoff/kunststoffe` | 17.12. 09:35 | – | NA S. 199–204 lesen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
