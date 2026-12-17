@@ -1324,7 +1324,7 @@ const a34 = task<O & { r: ('bohrung' | 'welle')[]; w: number }>({
     return [
       wahl('a) Welches System zeigt Bild A?', p.o[0], A ? 'Einheitsbohrung' : 'Einheitswelle', [
         [A ? 'Einheitswelle' : 'Einheitsbohrung', A ? 'In Bild A bleibt die Bohrung H7 gleich, die Wellen wechseln.' : 'In Bild A bleibt die Welle h6 gleich, die Bohrungen wechseln.'],
-        ['Einheitslagerung', 'Das ist kein Passungssystem.'],
+        ['gemischtes System', 'Im gemischten System wechseln Bohrungen und Wellen. In Bild A bleibt ein Teil immer gleich.'],
       ]),
       wahl('b) Welches Grundabmass hat das feste Teil in Bild B?', p.o[1], A ? 'h, oberes Abmass 0' : 'H, unteres Abmass 0', [
         [A ? 'h, unteres Abmass 0' : 'H, oberes Abmass 0', A ? 'Das h-Feld liegt unter der Nulllinie und berührt sie oben.' : 'Das H-Feld liegt über der Nulllinie und berührt sie unten.'],
