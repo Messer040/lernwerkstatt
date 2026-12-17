@@ -6,7 +6,7 @@ Werte nur aus den Quellen unten. Was dort fehlt, steht unter «Nicht in den Unte
 ## Quellen
 - **NA** = Normen-Auszug 2018, SNV/Swissmem, 16. Auflage (Google Drive, Ordner «Schulbücher»). Seitenzahl = gedruckte Seite.
 - **TB** = Tabellenbuch Metall mit Formelsammlung, 48. Auflage 2022, Europa-Lehrmittel. Seite 77 «Masseintragung in Zeichnungen» (nach DIN 406-11).
-- Gelesen am 03.12.2026 über die Textsuche in Google Drive. Die Bilder (Fig.) selbst habe ich nicht gesehen, nur ihre Nummern.
+- Gelesen am 03.12.2026 über die Textsuche in Google Drive. Seit 17.12. Fig. 41/1, 59/1 und TB S. 68, 77 als Seitenbild angesehen.
 
 ## Linienarten und Linienbreiten
 | Regel | Wert | Quelle |
@@ -40,7 +40,8 @@ Werte nur aus den Quellen unten. Was dort fehlt, steht unter «Nicht in den Unte
 | Masshilfslinie über die Masslinie hinaus | ca. 8 × Linienbreite (= 2 mm bei 0,25 mm) | NA S. 58 |
 | Mittel- und Umrisslinien | als Masshilfslinie erlaubt, nie als Masslinie | NA S. 58 |
 | Masspfeil Länge | = Schrifthöhe h | NA S. 59, Fig. 59/1 |
-| Masspfeil Winkel | 30° (TB: Schenkelwinkel 15°, also je Seite 15°) | NA S. 59, TB S. 77 |
+| Masspfeil Winkel | 30° (TB: Schenkelwinkel 15° zwischen Schenkel und Masslinie, also gesamt 30°) | NA S. 59, TB S. 77 |
+| Masspfeil Form | offen, geschlossen oder geschwärzt, alle drei erlaubt (Fig. 59/1). Die Bilder in NA (Fig. 59/2, 59/3) und TB S. 77 zeigen geschwärzte Pfeile. App: geschwärzt. | NA S. 59, Fig. 59/1 (Bild angesehen 17.12.) |
 | Platzmangel | Pfeile aussen, oder Schrägstrich (Länge h) oder Punkt (Ø 0,5 h) | NA S. 59, Fig. 59/2 |
 | Ursprungskreis | Ø 0,8 h | NA S. 59 |
 | Masszahl | deutlich über der Masslinie, möglichst mittig, von unten oder von rechts lesbar | NA S. 60, TB S. 77 |
@@ -55,7 +56,6 @@ Regel (Elias 12.12.): **Bei Widerspruch gilt immer der Normen-Auszug.**
 - **Punkt:** NA sagt Ø 0,5 h (1,75 mm). TB sagt 5 × Masslinienbreite (1,25 mm). Umgesetzt: NA.
 
 ## Nicht in den Unterlagen (nicht geraten)
-- Ob der Masspfeil gefüllt oder offen ist: steht nur in Fig. 59/1, die ich nicht gesehen habe. Die Bausteine zeichnen ihn gefüllt wie bisher.
 - ~~Strich- und Lückenlängen der Strichpunktlinie~~: stehen im TB S. 68 (siehe oben, seit 05.12.). `mittellinie()` in `svg.ts` nutzt noch 10 3 2 3. Das Kapitel «Zeichnungsgrundlagen» zeichnet seine Linien mit den Normlängen (`grundlagen/bilder.ts`, `strichmuster`).
 - Lücke zwischen Körperkante und Masshilfslinie: kein Wert in NA und TB. Die Hilfslinie beginnt an der Kante.
 - Zahlenwert für «deutlicher Abstand» der Masszahl über der Masslinie: keiner. Bausteine: 6 Einheiten = 2 mm.
