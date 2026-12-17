@@ -67,7 +67,7 @@ export const KLAUSUR: Task[] = [
     draw: (p) => innengewinde({ m: `M${p.m}`, titel: 'Innengewinde im Schnitt und in der Seitenansicht' }),
     text: (p) => `Die Platte hat ein Grundloch mit Gewinde M${p.m}. a) Welche Linie stellt den Gewindeaussendurchmesser dar? b) Wie weit geht die Schraffur? c) Was lässt man in der Seitenansicht weg?`,
     asks: (p) => [
-      wahl('a) Aussendurchmesser', p.o[0], 'schmale Volllinie', [['breite Volllinie', 'Breit ist beim Innengewinde der Kerndurchmesser. Er ist die sichtbare Kante.'], ['schmale Strichlinie', 'Strichlinien stehen für verdeckte Kanten. Im Schnitt ist das Gewinde sichtbar.']]),
+      wahl('a) Aussendurchmesser', p.o[0], 'schmale Volllinie', [['breite Volllinie', 'Breit ist beim Innengewinde der Kerndurchmesser. Er ist die sichtbare Kante.'], ['schmale Strichlinie', 'Strichlinien stehen für verdeckte Kanten. Im Schnitt ist das Gewinde sichtbar.'], ['schmale Strich-Punktlinie', 'Die Strich-Punktlinie ist die Mittellinie, nicht der Gewindedurchmesser.']]),
       wahl('b) Schraffur', p.o[1], 'bis zum Kerndurchmesser', [['bis zum Aussendurchmesser', 'Die Schraffur geht über die schmale Linie hinaus bis zur breiten Linie.'], ['bis zum Flankendurchmesser', 'Der Flankendurchmesser wird gar nicht gezeichnet.']]),
       wahl('c) Seitenansicht', p.o[2], 'die Anfasung', [['den ¾-Kreis', 'Der ¾-Kreis zeigt den Aussendurchmesser. Er gehört dazu.'], ['den Vollkreis', 'Der breite Vollkreis zeigt das Kernloch. Er gehört dazu.']]),
     ],
@@ -108,7 +108,7 @@ export const KLAUSUR: Task[] = [
       return [
         { kind: 'choice' as const, k: 'a) Falsche Position', opts: ['1', '2', '3', '4'], a: 3 - p.f, why: [3, 2, 1, 0].map((n) => (n === p.f ? undefined : `${TEILE[p.i[n]].b}: Diese Angabe stimmt.`)) },
         wahl('b) Richtige Angabe', p.o[0], t.r, [[t.f, t.g], t.x]),
-        wahl('c) Abkürzung', p.o[1], '6kt-Schr', [['Skt-Sch', 'Der Sechskant wird mit der Ziffer 6 abgekürzt. Und Sch steht für Scheibe.'], ['6kt-Mu', 'Mu steht für Mutter.']]),
+        wahl('c) Abkürzung', p.o[1], '6kt-Schr', [['Skt-Schr', 'Den Sechskant kürzt man mit der Ziffer 6 ab: 6kt.'], ['6kt-Sch', 'Sch steht für Scheibe. Die Schraube heisst Schr.'], ['6kt-Mu', 'Mu steht für Mutter.']]),
       ];
     },
     tipps: () => ['Vergleiche die Bemerkung mit der Bezeichnung.', 'Achte auf die Reihenfolge der Zahlen: Nennmass zuerst.', 'Schraube: zwei Zahlen für die Festigkeit. Mutter: eine Zahl.'],
@@ -121,7 +121,7 @@ export const KLAUSUR: Task[] = [
     draw: (p) => kantenAngabe(`−${fmt(p.a, 1)}`, `−${fmt(p.b, 1)}`, `+${fmt(p.i, 1)}`),
     text: (p) => `Diese Angaben stehen neben dem Schriftfeld. a) Was bedeutet −${fmt(p.a, 1)} für die Aussenkanten? b) Wofür gilt die Angabe −${fmt(p.b, 1)} in der Klammer?`,
     asks: (p) => [
-      wahl(`a) −${fmt(p.a, 1)}`, p.o[0], `gratfrei, höchstens ${fmt(p.a, 1)} mm gebrochen`, [[`mit Grat, höchstens ${fmt(p.a, 1)} mm hoch`, 'Ein Grat an der Aussenkante hätte ein Pluszeichen.'], [`gratfrei, mindestens ${fmt(p.a, 1)} mm gebrochen`, 'Der Wert ist die obere Grenze, nicht die untere.']]),
+      wahl(`a) −${fmt(p.a, 1)}`, p.o[0], `gratfrei, höchstens ${fmt(p.a, 1)} mm gebrochen`, [[`mit Grat, höchstens ${fmt(p.a, 1)} mm hoch`, 'Ein Grat an der Aussenkante hätte ein Pluszeichen.'], [`gratfrei, mindestens ${fmt(p.a, 1)} mm gebrochen`, 'Der Wert ist die obere Grenze, nicht die untere.'], [`mit Grat, mindestens ${fmt(p.a, 1)} mm hoch`, 'Ein Minuszeichen heisst gratfrei. Ein Grat an der Aussenkante hätte ein Pluszeichen.']]),
       wahl('b) Klammer', p.o[1], 'für Kanten, die am Werkstück so bezeichnet sind', [['für Innenkanten, die sonst keine Angabe haben', 'Die Innenkanten haben rechts eine eigene Sammelangabe.'], ['für alle Aussenkanten, aber nur als Hilfsmass', 'Die Klammer heisst hier Ausnahme, nicht Hilfsmass.']]),
     ],
     tipps: () => ['Minus heisst: Material ist weg. Plus heisst: Material ist noch da.', 'Die Klammer kündigt eine Ausnahme an. Sie steht auch noch einmal direkt am Werkstück.', 'Das kleine Eckzeichen zeigt, ob Aussen- oder Innenkanten gemeint sind.'],
@@ -196,7 +196,7 @@ export const KLAUSUR: Task[] = [
     asks: (p) => [
       wahl('a) Fehler', p.o[0], LF[p.f][0], p.w.map((x): [string, string] => [LF[x][0], 'Das stimmt hier nicht. Schau die Schraffuren der Reihe nach an.'])),
       { k: 'b) Bohrung', unit: 'mm', v: p.l[1], d: 0, exakt: true },
-      wahl('c) Umfangslast', p.o[1], 'der Innenring', [['der Aussenring', 'Er steht still. Die Last trifft immer die gleiche Stelle: Punktlast.'], ['beide Ringe', 'Nur der Ring, der sich gegenüber der Last dreht, hat Umfangslast.']]),
+      wahl('c) Umfangslast', p.o[1], 'der Innenring', [['der Aussenring', 'Er steht still. Die Last trifft immer die gleiche Stelle: Punktlast.'], ['beide Ringe', 'Nur der Ring, der sich gegenüber der Last dreht, hat Umfangslast.'], ['keiner der Ringe', 'Der Innenring dreht sich mit der Welle unter der Last durch. Er hat Umfangslast.']]),
     ],
     fehler: (p) => [{ ask: 1, v: Number(p.l[0].slice(2)), msg: 'Das ist erst die Kennzahl. Nimm sie mal 5.' }],
     tipps: () => ['Was ist geschnitten, was bleibt weiss? Vergleiche dann die Richtungen.', 'Ab Kennzahl 04 gilt: Kennzahl mal 5 gibt die Bohrung.', 'Denke dir einen Punkt auf dem Ring. Wandert die Last über ihn hinweg?'],
