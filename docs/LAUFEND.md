@@ -9,12 +9,12 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| W1 Zeichennorm: Masspfeil gefüllt/offen (NA Fig. 59/1), Mittellinie Strichlängen (TB S. 68) | LW Verbesserungen 3 Agenten (Agent 1) | `core/draw` (Masspfeil, `mittellinie()`), `docs/ZEICHENNORM.md` | 17.12. 10:45 | 11:40: Masspfeil geprüft (passt, Doku) | `mittellinie()` auf 24 d / 3 d anpassen, Screenshots |
 | W2b Optik: Schrift unter 9 px in Maschinentechnik (B3) | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/maschinen/*` (getriebearten, zahnrad, uebersetzung), `bildcheck/ausnahmen.json` | 17.12. 12:10 | – | getriebe: 19 Bilder (g1–g35, gk8) |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| W1 Zeichennorm: Masspfeil, Mittellinie | LW Verbesserungen 3 Agenten (Agent 1) | 17.12. 12:04 | Masspfeil passt zu NA Fig. 59/1 (geschwärzt erlaubt); `strichpunkt()` nach TB S. 68 (24 d / 3 d, endet mit Strich) für Mittellinien, Teilkreise, GPS; Rest in Zeichnung-Kapiteln als offener Punkt |
 | W3 Form und Lage: fz6, Geotol Hinweislinie, Geradheit | LW Verbesserungen 3 Agenten (Agent 3) | 17.12. 12:02 | fz6 war schon behoben; Hinweislinie mit Hinweispfeil in t3–t7, t10 (NA 2.13.3.1); neue Aufgabe t14 «Endpunkte ausrichten», t4 nennt die Vereinfachung |
 | W2 Optik: Schrift unter 9 px in Zeichnungstechnik (B3) | LW Verbesserungen 3 Agenten (Agent 2) | 17.12. 11:58 | Fach Zeichnung (853 Bilder, Startwerte 1–8) ohne Schrift unter 9 px; vorher 3 Funde (Messuhr mu1/mu2/mu4, 8,9 px), Bild vergrössert; Ausnahmeliste hatte keine Zeichnung-Zeilen mehr |
 | V3 Umformen ISO 9013, Kunststoffe Schreibweise | LW Verbesserungen 3 Agenten (Agent 3) | 17.12. 11:35 | Karte «Schnittqualität» um55–um59 (u, Rz5, Bereich, Wasserstrahl Q1–Q5, Grenzabmass TK1), NA/TB-Widersprüche als Hinweis; Kunststoffe-Schreibweise geprüft, ks11 mit TB-Hinweis |
@@ -24,4 +24,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Probeklausuren MW, Kupplungen, Kegelrad/Schnecke | LW 3 Agenten Elektro Klausuren Zeichnung | 16.12. | 6 Klausuren (lak, fuk, wk, kgk, pvk, fgk), Kupplungen ku38–ku46, la78, z47–z52 |
 | Elektro für den Test nach den Ferien, Biegen | LW 3 Agenten Elektro Klausuren Zeichnung | 16.12. | 3 Probetests (ptr, pt, ptg), p34–p48, Kapitel messen-quelle (wsq1–wsq19), b20–b26, Bild-Erklärung Einfache Maschinen |
 | Zeichnungstechnik: Klausuren und offene Punkte | LW 3 Agenten Elektro Klausuren Zeichnung | 16.12. | 4 Klausuren (ntk, gtk, kmk, bmk), bm33–bm35, sw24–sw25, nt18–nt19, gw54–gw59, mq1–mq5, w16–w18, sl16 |
-| P60 Machine World Kap. 5 und 9, drei Probeklausuren | LW 3 Agenten P60 Zeichnung Buchbilder | 16.12. | 103 Buchaufgaben privat erfasst, neue Aufgaben in `maschinen/*`, Probeklausuren (30 P) rkk, svk, wnk; ganze Testsuite und Bild-Check grün |
