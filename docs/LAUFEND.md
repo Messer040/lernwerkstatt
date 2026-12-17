@@ -9,11 +9,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| Verbesserungen S-Punkte (hilfe.ts-Kopien, kn-wand2, Klausuren durchklicken) | LW Verbesserungen S-Punkte | `faecher/maschinen/*`, `faecher/physik/*` | 17.12. 08:20 | 08:55: hilfe.ts-Kopien ersetzt, kn-wand2 F_G berichtigt | Neue Klausuren in der App durchklicken |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| Verbesserungen S-Punkte | LW Verbesserungen S-Punkte | 17.12. | hilfe.ts-Kopien in 6 Klausuren ersetzt, kn-wand2/kn-rei1 F_G im Block, 219 Klausuraufgaben bei 390 px durchgeklickt ohne Funde |
 | Probeklausuren MW, Kupplungen, Kegelrad/Schnecke | LW 3 Agenten Elektro Klausuren Zeichnung | 16.12. | 6 Klausuren (lak, fuk, wk, kgk, pvk, fgk), Kupplungen ku38–ku46, la78, z47–z52 |
 | Elektro für den Test nach den Ferien, Biegen | LW 3 Agenten Elektro Klausuren Zeichnung | 16.12. | 3 Probetests (ptr, pt, ptg), p34–p48, Kapitel messen-quelle (wsq1–wsq19), b20–b26, Bild-Erklärung Einfache Maschinen |
 | Zeichnungstechnik: Klausuren und offene Punkte | LW 3 Agenten Elektro Klausuren Zeichnung | 16.12. | 4 Klausuren (ntk, gtk, kmk, bmk), bm33–bm35, sw24–sw25, nt18–nt19, gw54–gw59, mq1–mq5, w16–w18, sl16 |
@@ -23,4 +23,3 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | A12 Probeklausuren MW 4.5–4.10 | LW A12 Probeklausuren Zahnräder Getriebe | 13.12. 13:31 | Karte «Probeklausur (30 P)» im Lehrer-Stil (Buchinhalt MW) in 6 Kapiteln: Zahnräder zk1–zk10, Getriebe gk1–gk9, Kupplungen kk1–kk10, Federn fdk1–fdk10, Dämpfung dk1–dk10, Dichtungen dik1–dik10; Tests grün, bildcheck ohne neue Funde |
 | Gestaltungstechnik (Teilprüfung) | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 13:00 | Neues Kapitel `zeichnung/gestaltungstechnik`: 48 Aufgaben gt1–gt48 in 8 Karten (Grundregeln, guss-, umform-, dreh/fräs/bohrgerecht, Kerbwirkung/Kraftfluss, Lager/RWDR/Klemmlänge, schweiss/kleb/lötgerecht, montage/prüfgerecht), 38 Motive gut ↔ schlecht untereinander, σ_GW nach TB S. 49/50, Formschräge TB S. 175, L_k ≥ 5d NA S. 248; 13 Karten, 9 Nachschlagen, Buchtest, bildcheck ohne Funde |
 | P59 MW Niet-, Press-, Klebe-, Löt-, Schweissverbindungen | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 12:53 | 26 neue Aufgaben (pv33–pv45 Niete/Pressverband nach MW 3.1–3.2 und NA Blindniete, fg42–fg52 Kleben/Löten/Schweissen MW 3.3–3.5, sw22–sw23), A5(4) Naht t/b nach TB, Widersprüche in Lösungen, Buchtests, bildcheck ohne Funde; 4 offene Punkte in VERBESSERUNGEN |
-| A5 «TB rechnet, NA geht vor» angleichen | LW 4 Agenten Gestaltung P59 A5 Optik | 13.12. 12:52 | Schrauben F_V/M_A nach TB S. 232 (alle μ), Flächenpressung p_vorh/p_max/S_P mit p_G TB S. 233, RB-Tabelle nur in Buchaufgaben (Buchwert); Werkstoffprüfung R und e (FK σ_z/ε daneben); Karteikarte Keil β; SINT-D10, Rändel ISO 13444/Zentrier ISO 6411 als Hauptform; Teil (4) Fügen bei P59 |

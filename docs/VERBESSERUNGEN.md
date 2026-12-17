@@ -13,7 +13,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [x] **Eigene Kopien von `vierAus`, `rfListe`, `rfLoesung` ersetzen** (17.12., geprüft): alle 6 Klausuren nutzen `maschinen/hilfe.ts` (neu dort `ausw(a, n)` und Startbuchstabe). Lösungen der R/F-Fragen zeigen jetzt überall «a) …».
 - [x] **Seltene Zufallsfehler in b3 und wp57** (16.12., geprüft): Toleranz und Anzeige angepasst, jede Aufgabe mit bis zu 4000 Zufallssätzen geprüft.
 - [x] **kn-wand2: «F_G» liegt auf der Bodenschraffur** (17.12., geprüft): Pfeil in `blockBoden` endet im Block (gilt auch für kn-rei1), Screenshots 390 px angesehen.
-- [ ] **Neue Klausuren nicht in der App durchgeklickt** (S, 16.12.): nur Tests, Bild-Check und Bilder bei 390 px.
+- [x] **Neue Klausuren nicht in der App durchgeklickt** (17.12., geprüft): alle 219 Aufgaben der Karten «Probeklausur» bei 390 px mit Playwright durchgeklickt (Antwort wählen, prüfen, Lösung, Erklärung, neue Zahlen). Keine JS-Fehler, kein «undefined»/«NaN», keine Seite breiter als der Bildschirm.
 
 ## Runde 16.12. (Chat «LW 3 Agenten P60 Zeichnung Buchbilder»)
 - [x] **P60 Machine World Kap. 5 und 9** (16.12., geprüft): 103 Aufgaben in der privaten Aufgabenbank, neue App-Aufgaben in `maschinen/*`, Probeklausuren (je 30 P) Riemen/Ketten rkk1–rkk10, Schrauben svk1–svk10, Stifte/Welle-Nabe wnk1–wnk10.
