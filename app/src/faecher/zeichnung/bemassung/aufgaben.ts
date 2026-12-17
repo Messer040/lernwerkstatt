@@ -43,7 +43,7 @@ const b1 = task<O & { a: number; b: number }>({
       ['in die Verlängerung der Mittellinie', 'Eine Mittellinie darf als Masshilfslinie dienen, aber nie als Masslinie.'],
     ]),
     wahl('e) Zwischen zwei Masshilfslinien ist zu wenig Platz für die Pfeile. Was tust du?', p.o[4], 'Pfeile von aussen ansetzen', [
-      ['Mass einfach weglassen', 'Jedes nötige Mass muss eingetragen sein.'],
+      ['Masshilfslinien weiter auseinander', 'Die Masshilfslinien liegen an den Kanten. Ihr Abstand ist das Mass selbst.'],
       ['Pfeile übereinander zeichnen', 'Übereinander liegende Pfeile kann niemand lesen.'],
       ['Masszahl kleiner schreiben', 'Die Schrift hat eine feste Grösse. Das Problem sind die Pfeile.'],
     ]),
@@ -154,7 +154,7 @@ const b4 = task<O & { gp: number; m1: number; m2: number }>({
       [`Masstoleranz ${fmt(p.m1)} bis ${fmt(p.m2)}`, 'Die Angabe gilt für die Kante, nicht für ein Längenmass.'],
     ]),
     wahl('c) Bei welchen Verfahren entsteht oft ein Grat?', p.o[2], 'Fräsen, Bohren, Stanzen', [
-      ['Lackieren, Pulverbeschichten', 'Beschichten trennt keinen Werkstoff. Es entsteht kein Grat.'],
+      ['Gleitschleifen, Bürsten, Entgraten', 'Diese Verfahren entfernen Grate. Sie erzeugen keine.'],
       ['Glühen, Härten, Anlassen', 'Wärmebehandlung verformt höchstens. Grat entsteht beim Trennen.'],
       ['Läppen, Polieren, Honen', 'Diese Feinverfahren tragen Grate eher ab.'],
     ]),
@@ -206,7 +206,7 @@ const b5 = task<O & { art: B.Art; xs: number[] }>({
     ]),
     wahl('d) Für welche Fertigung ist die Koordinatenbemassung besonders praktisch?', p.o[3], 'CNC-Bearbeitung von Lochbildern', [
       ['Handbohren nach Anriss', 'Beim Anreissen misst man meist von Kanten. Koordinaten helfen vor allem der Maschine.'],
-      ['Schweissen von Rahmen', 'Schweissrahmen bemasst man nach Funktion. Koordinatentabellen sind für Lochbilder gedacht.'],
+      ['Drehen von Wellenabsätzen', 'Drehteile bemasst man meist parallel ab einer Stirnfläche. Koordinatentabellen sind für Lochbilder gedacht.'],
       ['Abkanten von Blechteilen', 'Beim Abkanten zählen Biegelinien, keine Lochkoordinaten.'],
     ]),
     wahl('e) Welche Masseintragung ist in der Praxis am häufigsten?', p.o[4], 'kombinierte Masseintragung', [
@@ -267,7 +267,7 @@ const b7 = task<O & { n: number; t: number; a: number }>({
     { k: 'b) Grösste Abweichung bei Parallelbemassung: ±', unit: 'mm', v: p.t, tol: 0.001 },
     wahl('c) Was schliesst du daraus?', p.o[2], 'Ein wichtiges Mass ab der Kante direkt eintragen.', [
       ['Die Allgemeintoleranz einfach halbieren.', 'Das hilft nur wenig und verteuert jedes Mass.'],
-      ['Die Bohrungen grösser machen.', 'Grössere Bohrungen verstecken den Fehler, beheben ihn aber nicht.'],
+      ['Die Kette rechts beginnen lassen.', 'Dann summieren sich die Toleranzen von rechts her. Das wichtige Mass fehlt weiter.'],
       ['Mehr Masse in die Kette setzen.', 'Mehr Masse in der Kette summieren noch mehr Toleranzen.'],
     ]),
   ],

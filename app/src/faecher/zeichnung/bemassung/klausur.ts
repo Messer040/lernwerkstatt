@@ -72,7 +72,7 @@ export const KLAUSUR: Task[] = [
     asks: (p) => [
       { k: 'a) Nennabstand Bohrung 1 bis 3', unit: 'mm', v: p.x[2] - p.x[0], d: 0, exakt: true },
       { k: 'b) Grösste mögliche Abweichung von diesem Abstand (±)', unit: 'mm', v: 2 * p.T, d: 2, tol: 0.001 },
-      wahl('c) Wie bemasst man besser?', p.o[0], 'Abstand 1 bis 3 direkt bemassen', [['Abstände 1 bis 2 und 2 bis 3 bemassen', 'Auch so addieren sich zwei Abweichungen. Das wichtige Mass muss direkt dastehen.'], ['Abstände ab der rechten Kante bemassen', 'Dann fehlt das direkte Mass immer noch. Es ändert sich nur der Ursprung.']]),
+      wahl('c) Wie bemasst man besser?', p.o[0], 'Abstand 1 bis 3 direkt bemassen', [['Abstände 1 bis 2 und 2 bis 3 bemassen', 'Auch so addieren sich zwei Abweichungen. Das wichtige Mass muss direkt dastehen.'], ['Abstände ab der rechten Kante bemassen', 'Dann fehlt das direkte Mass immer noch. Es ändert sich nur der Ursprung.'], ['Abstand 1 bis 3 in Klammern ergänzen', 'Ein Mass in Klammern ist ein Hilfsmass ohne Toleranz. Das Funktionsmass muss verbindlich dastehen.']]),
     ],
     fehler: (p) => [{ ask: 1, v: p.T, msg: 'Der Abstand ergibt sich aus zwei Massen. Beide dürfen abweichen.' }, { ask: 0, v: p.x[2], msg: 'Das ist der Abstand von der linken Kante, nicht von der ersten Bohrung.' }],
     tipps: () => ['Alle Zahlen zählen ab dem Ursprung links.', 'Schlimmster Fall: Eine Bohrung ist zu weit links, die andere zu weit rechts.', 'Ein Funktionsmass trägt man direkt ein.'],
@@ -99,7 +99,7 @@ export const KLAUSUR: Task[] = [
     asks: (p) => [
       wahl('a) Fehlendes Mass', p.o[0], BLECHMASSE[p.f], BLECHMASSE.filter((_, i) => i !== p.f).slice(0, 3).map((x): [string, string] => [x, 'Dieses Mass steht in der Zeichnung. Geh die Masse der Reihe nach durch.'])),
       { k: 'b) Abstand zur Seitenkante', unit: 'mm', v: (p.b.B - p.b.a) / 2, d: 0, exakt: true },
-      wahl('c) Bezugslinie', p.o[1], 'die Mittellinie', [['die linke Kante', 'Das gilt bei unsymmetrischen Teilen. Hier zählt die Symmetrie.'], ['die Unterkante', 'Die Unterkante ist die Bezugskante für die Höhen.']]),
+      wahl('c) Bezugslinie', p.o[1], 'die Mittellinie', [['die linke Kante', 'Das gilt bei unsymmetrischen Teilen. Hier zählt die Symmetrie.'], ['die Unterkante', 'Die Unterkante ist die Bezugskante für die Höhen.'], ['die linke Lochmitte', 'Bei symmetrischen Teilen zählt die Symmetrielinie, nicht ein Loch.']]),
     ],
     fehler: (p) => [{ ask: 1, v: p.b.B - p.b.a, msg: 'Das sind beide Seiten zusammen. Teile durch zwei.' }],
     tipps: () => ['Prüfe: Aussenmasse, Lage der Löcher, Grösse der Löcher, Dicke.', 'Links und rechts bleibt gleich viel übrig.', 'Um welche Linie kann man das Blech spiegeln?'],
@@ -131,7 +131,7 @@ export const KLAUSUR: Task[] = [
     asks: (p) => [
       { k: 'a) Höhe der Anschrägung', unit: 'mm', v: p.l * tan(p.a), d: 1, tol: 0.006 },
       { k: 'b) Höhe der rechten Kante', unit: 'mm', v: p.H - p.l * tan(p.a), d: 1, tol: 0.006 },
-      wahl('c) Darf man Länge, Höhe und Winkel eintragen?', p.o[0], 'Nein, das Teil wäre überbemasst.', [['Ja, das Teil ist dann genauer.', 'Drei Angaben können sich widersprechen. Zwei genügen.'], ['Nein, ein Winkel ist nie erlaubt.', 'Länge und Winkel sind erlaubt. Nur die dritte Angabe ist zu viel.']]),
+      wahl('c) Darf man Länge, Höhe und Winkel eintragen?', p.o[0], 'Nein, das Teil wäre überbemasst.', [['Ja, das Teil ist dann genauer.', 'Drei Angaben können sich widersprechen. Zwei genügen.'], ['Nein, ein Winkel ist nie erlaubt.', 'Länge und Winkel sind erlaubt. Nur die dritte Angabe ist zu viel.'], ['Ja, wenn alle drei toleriert sind.', 'Dann widersprechen sich die Toleranzen. Die dritte Angabe dürfte nur in Klammern stehen.']]),
     ],
     fehler: (p) => [{ ask: 0, v: p.l * Math.sin((p.a * Math.PI) / 180), msg: 'Mit dem Sinus braucht es die schräge Länge. Bekannt ist die waagrechte Länge.' }],
     tipps: () => ['Die Anschrägung ist ein rechtwinkliges Dreieck.', 'Bekannt: Winkel und Ankathete. Gesucht: Gegenkathete.', 'Die rechte Kante ist der Rest von der ganzen Höhe.'],
@@ -143,7 +143,7 @@ export const KLAUSUR: Task[] = [
     gen: () => { const n = rng(4, 7, 1), a = pick([15, 20, 25, 30]), e = pick([10, 12, 15, 18]); return { n, a, e, L: (n - 1) * a + 2 * e, o: ord(1) }; },
     text: (p) => `Eine Leiste ist ${p.L} mm lang. Sie hat ${p.n} Bohrungen ⌀8 mit gleichem Abstand ${p.a} mm. Die Lochreihe sitzt genau in der Mitte der Leiste.`,
     asks: (p) => [
-      wahl('a) Vereinfachte Angabe der Abstände', p.o[0], `${p.n - 1}× ${p.a} = (${(p.n - 1) * p.a})`, [[`${p.n}× ${p.a} = (${p.n * p.a})`, 'Gezählt werden die Abstände, nicht die Bohrungen. Es gibt einen Abstand weniger.'], [`(${p.n - 1}× ${p.a}) = ${(p.n - 1) * p.a}`, 'Das Hilfsmass ist die Summe. Sie steht in Klammern, nicht die Teilung.']]),
+      wahl('a) Vereinfachte Angabe der Abstände', p.o[0], `${p.n - 1}× ${p.a} = (${(p.n - 1) * p.a})`, [[`${p.n}× ${p.a} = (${p.n * p.a})`, 'Gezählt werden die Abstände, nicht die Bohrungen. Es gibt einen Abstand weniger.'], [`(${p.n - 1}× ${p.a}) = ${(p.n - 1) * p.a}`, 'Das Hilfsmass ist die Summe. Sie steht in Klammern, nicht die Teilung.'], [`${p.n - 1}× ${p.a} = ${(p.n - 1) * p.a}`, 'Die Summe ergibt sich aus der Teilung. Sie ist ein Hilfsmass und steht in Klammern.']]),
       { k: 'b) Abstand erste Bohrung bis Leistenende', unit: 'mm', v: p.e, d: 0, exakt: true },
       { k: 'c) Steg zwischen zwei Bohrungen', unit: 'mm', v: p.a - 8, d: 0, exakt: true },
     ],
