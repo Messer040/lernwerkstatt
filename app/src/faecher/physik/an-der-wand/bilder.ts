@@ -1,5 +1,5 @@
 // Bauteilbilder für das Kapitel «An der Wand».
-import { C, blatt, boden, bolzen, el, kiste, kraft, line, massH, massV, ref, seil, stab, txt } from '../../../core/draw/svg';
+import { C, blatt, boden, bolzen, el, kiste, kraft, line, massH, massV, ref, seil, stab, txt, gross } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 const rad = (a: number) => (a * Math.PI) / 180;
@@ -127,7 +127,7 @@ export function leiter(
   txt(s, 30, 74, `Person: F_G = ${p.FG} N`, { fill: C.F, 'font-size': 14, 'font-weight': 600 });
   txt(s, 30, 96, `Leiter: F_L = ${p.FL} N (in der Mitte)`, { fill: C.F, 'font-size': 14, 'font-weight': 600 });
   txt(s, 30, 118, 'Wand glatt (ohne Reibung)', { 'font-size': 13, fill: C.GRAU });
-  return s;
+  return gross(s, 14); // am Handy sonst unter 9 px
 }
 
 /** Waagrechter Ausleger mit Seil, Last und Eigengewicht. */

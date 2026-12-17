@@ -1,7 +1,6 @@
 // Bauteilbilder für das Kapitel Drehmoment und Hebelgesetz.
 import {
-  C, balken, blatt, boden, bolzen, drehbock, el, kiste, kraft, line, massH, massV, mittellinie, moment, ref, scheibe, sechskant, txt, zahnrad,
-} from '../../../core/draw/svg';
+  C, balken, blatt, boden, bolzen, drehbock, el, kiste, kraft, line, massH, massV, mittellinie, moment, ref, scheibe, sechskant, txt, zahnrad, gross } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 export function schluessel(p: { F?: number; l: number; M?: number }, gesucht: 'M' | 'F') {
@@ -248,7 +247,7 @@ export function zaum(p: { l: number; F?: number }) {
   mittellinie(s, cx, cy - r - 50, cx, cy + r + 40);
   massH(s, cx, xW, cy + r + 60, `l = ${p.l} mm`, cy + r + 30, cy + 60);
   moment(s, cx, cy, 30, true);
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Zahnradtrieb: kleines Rad (r1, angetrieben vom Motor) treibt grosses Rad (r2). */
@@ -281,12 +280,12 @@ export function krag(p: { l1: number; l2: number; F1: number; F2: number }) {
   s.append(el('rect', { x: xW, y: y - 12, width: x2 - xW + 10, height: 24, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.3 }));
   kraft(s, x1, y - 70, x1, y - 14, `F₁ = ${fmt(p.F1)} N`, x1 - 8, y - 46, { 'text-anchor': 'end' });
   kraft(s, x2, y - 100, x2, y - 14, `F₂ = ${fmt(p.F2)} N`, x2 - 8, y - 88, { 'text-anchor': 'end' });
-  massH(s, xW, x1, y + 52, `l₁ = ${p.l1} mm`, y + 14, y + 14);
+  massH(s, xW, x1, y + 52, `l₁ = ${p.l1} mm`, y + 14, y + 14, x1 - xW < 110 ? { aussen: true } : {}); // kurz: Masszahl daneben
   massH(s, xW, x2, y + 92, `l₂ = ${p.l2} mm`, y + 14, y + 14);
   moment(s, xW, y, 30, false);
   txt(s, xW + 6, y + 130, 'M_E = ?', { fill: C.M, 'font-weight': 600 });
   txt(s, xW - 20, y - 88, 'Wand', { 'text-anchor': 'middle', 'font-size': 13, fill: C.GRAU });
-  return s;
+  return gross(s, 15); // am Handy sonst unter 9 px
 }
 
 /**

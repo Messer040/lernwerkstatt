@@ -2,7 +2,7 @@
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, r } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
-import { C, kraefteplan, saeulen, txt } from '../../../core/draw/svg';
+import { C, gross, kraefteplan, saeulen, txt } from '../../../core/draw/svg';
 import * as B from './bilder';
 import { erst } from '../../../core/erst';
 
@@ -282,7 +282,7 @@ export const AUFGABEN: Task[] = [
       'Bei 120° trägt das Seil nur noch so viel wie ein einzelner Strang.',
       'Warnung: Bei grossem Lastzugwinkel steigt die Seilkraft stark. Das Seil kann reissen und die Last fallen. Halte α möglichst unter 90°.',
     ],
-    loesungsbild: (p) => saeulen('Zulässige Last F_G (Anteil von 2 · F)', [30, 60, 90, 120].map((a) => ({ v: Math.cos(rad(a / 2)), t: `α = ${a}°: ${fmt(2 * p.F * Math.cos(rad(a / 2)), 2)} kN` }))),
+    loesungsbild: (p) => gross(saeulen('Zulässige Last F_G (Anteil von 2 · F)', [30, 60, 90, 120].map((a) => ({ v: Math.cos(rad(a / 2)), t: `α = ${a}°: ${fmt(2 * p.F * Math.cos(rad(a / 2)), 2)} kN` }))), 16), // am Handy sonst unter 9 px
   }),
 
   task({

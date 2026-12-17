@@ -1,7 +1,6 @@
 // Bauteilbilder für das Kapitel Kräfte addieren.
 import {
-  C, blatt, boden, bolzen, el, kiste, kraft, kraftWinkel, line, resultierende, seil, txt,
-} from '../../../core/draw/svg';
+  C, blatt, boden, bolzen, el, kiste, kraft, kraftWinkel, line, resultierende, seil, txt, gross } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 const rad = (a: number) => (a * Math.PI) / 180;
@@ -49,7 +48,7 @@ export function wagen(fs: WKraft[], o: { plan?: boolean; R?: string; planN?: num
       txt(s, X(0) + 12, y + 5, o.R ?? '', { fill: C.R, 'font-weight': 600 });
     }
   }
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Zwei rechtwinklige Kräfte. show: 0 = nur Kräfte, 1 = mit Rechteck, 2 = mit Resultierender und Winkel. */
@@ -90,7 +89,7 @@ export function spannzylinder(p: { F1: number; F2: number }, o: { Fr?: string } 
   kraft(s, 390, y + 40, 320, y + 40, `F_2 = ${p.F2} N (Feder)`, 360, y + 70, { 'text-anchor': 'middle', 'font-size': 16 });
   resultierende(s, 230, y - 20, 150, y - 20, o.Fr ?? 'F_r = ?', 150, y - 40);
   txt(s, 96, y + 60, 'Werkstück', { 'font-size': 15, 'text-anchor': 'middle' });
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Mast von oben mit zwei rechtwinkligen Drähten. res = Resultierende und Spannseil zeigen. */
@@ -207,7 +206,7 @@ export function tau(A: number[], Bt: number[]) {
   Bt.forEach((F, i) => { const yy = 40 + i * 48; kraft(s, 340, yy, 340 + F * sc, yy, `B${i + 1} = ${F} N`, 340 + F * sc, yy - 10, { 'text-anchor': 'end' }); });
   txt(s, 60, y - 16, 'Team A', { 'font-size': 15, 'font-weight': 600 });
   txt(s, 580, y - 16, 'Team B', { 'font-size': 15, 'font-weight': 600, 'text-anchor': 'end' });
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /**

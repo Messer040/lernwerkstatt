@@ -1,6 +1,6 @@
 // Bauteilbilder für das Kapitel Beschleunigungs- und Gewichtskraft.
 // Kräfte magenta, Geschwindigkeit und Beschleunigung orange (feste Farben).
-import { C, blatt, boden, el, geschw as geschw0, kiste, kraft as kraft0, line, massV, ref, saeulen, seil, txt } from '../../../core/draw/svg';
+import { C, blatt, boden, el, geschw as geschw0, kiste, kraft as kraft0, gross, line, massV, ref, saeulen as saeulen0, seil, txt } from '../../../core/draw/svg';
 
 // Pfeil-Beschriftung grösser für das Handy (Schrift 18 statt 15)
 type Attrs = Record<string, string | number>;
@@ -8,7 +8,8 @@ const kraft = (s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number,
   kraft0(s, x1, y1, x2, y2, label, lx, ly, { 'font-size': 18, ...o });
 const geschw = (s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number, label?: string, lx = 0, ly = 0, o: Attrs = {}) =>
   geschw0(s, x1, y1, x2, y2, label, lx, ly, { 'font-size': 18, ...o });
-export { saeulen };
+/** Säulenbild, Schrift ab 16 (am Handy sonst unter 9 px). */
+export const saeulen = (...a: Parameters<typeof saeulen0>) => gross(saeulen0(...a), 16);
 export { heben } from '../arbeit-energie/bilder';
 
 type S = SVGSVGElement;

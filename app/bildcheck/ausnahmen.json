@@ -1,17 +1,1 @@
-{
-  "addieren/a18|schrift": "«Mitte» nur 7.5 px (min. 9 px)",
-  "addieren/a1:loesung|schrift": "«F1​» nur 6.8 px (min. 9 px)",
-  "addieren/a22|schrift": "«Kräfteplan: Kräfte aneinanderr» nur 7.3 px (min. 9 px)",
-  "addieren/a6|schrift": "«Rückholfeder» nur 6.5 px (min. 9 px)",
-  "addieren/a9:loesung|schrift": "«α = 30°: 19,32 kN» nur 8.3 px (min. 9 px)",
-  "addieren/kn-add2|schrift": "«Stahl» nur 8.4 px (min. 9 px)",
-  "beschleunigung/b13|schrift": "«Erde: g ≈ 10 m/s²» nur 8.1 px (min. 9 px)",
-  "beschleunigung/b8|schrift": "«Erde: 9,81 N» nur 8.7 px (min. 9 px)",
-  "beschleunigung/b9|schrift": "«Erde: FG​ = 981 N» nur 8.4 px (min. 9 px)",
-  "beschleunigung/kn-bes2|schrift": "«Aluminium» nur 8.4 px (min. 9 px)",
-  "dreh/d16|schrift": "«Waage» nur 8.2 px (min. 9 px)",
-  "dreh/d18|schrift": "«Wand» nur 8.1 px (min. 9 px)",
-  "wand/kn-wand2|schrift": "«Beton» nur 8.7 px (min. 9 px)",
-  "wand/w12|schrift": "«FG​» nur 8.9 px (min. 9 px)",
-  "wand/w5|schrift": "«FG​» nur 8.9 px (min. 9 px)"
-}
+{}
