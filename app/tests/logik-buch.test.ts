@@ -118,7 +118,7 @@ describe('Logik: Aufgaben', () => {
     for (const id of ['lo19', 'lo20', 'lo21', 'lo13', 'lo17', 'lo31']) {
       const t = task(id);
       for (let i = 0; i < 200; i++) {
-        const a = t.asks(t.gen())[0] as ChoiceAsk, L = a.opts.map((o) => [...o.replace(/̅/g, '')].length);
+        const a = t.asks(t.gen())[0] as ChoiceAsk, L = a.opts.map((o) => [...o.replace(/<[^>]+>/g, '').replace(/̅/g, '')].length);
         expect(Math.max(...L) - Math.min(...L), `${id}: ${a.opts.join(' | ')}`).toBeLessThanOrEqual(4);
       }
     }

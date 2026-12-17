@@ -21,7 +21,8 @@ const TB = (s: string) => `Tabellenbuch Metall S. ${s}`;
 const ganz = (k: string, val: number, unit = ''): NumAsk => ({ k, unit, v: val, exakt: true, d: 0 });
 const num = (k: string, unit: string, val: number, d = 0): NumAsk => ({ k, unit, v: val, d });
 /** Auswahl aus festen Paaren [Text, Erklärung, richtig?]. */
-function auswahl(k: string, o: number[], richtig: string, falsch: [string, string][]): ChoiceAsk { return wahl(k, o, richtig, falsch); }
+/** Auswahl mit HTML-Optionen (Überstrich für NICHT als CSS, nicht als Unicode-Zeichen). */
+function auswahl(k: string, o: number[], richtig: string, falsch: [string, string][]): ChoiceAsk { return { ...wahl(k, o, richtig, falsch), html: true }; }
 const sw = (): Schreib => pick(['tb', 'rb'] as const);
 const swName = (s: Schreib) => (s === 'tb' ? 'Schreibweise Tabellenbuch: * = UND, + = ODER' : 'Schreibweise Rechenbuch/Fachkunde: ∧ = UND, ∨ = ODER');
 const bel = (b: Belegung, namen: string[]) => namen.map((n) => `${n} = ${b[n]}`).join(', ');
@@ -516,7 +517,7 @@ export const AUFGABEN: Task[] = [
     asks: (p) => {
       const andere = (['UND', 'ODER', 'NAND', 'NOR'] as Gatter[]).filter((g) => g !== p.g);
       const pickN = NAH[p.g].filter((g) => g !== 'XOR' && andere.includes(g)).concat(andere).filter((g, i, a) => a.indexOf(g) === i).slice(0, 3);
-      return [auswahl('Gleichung', p.o, gleichung(GAUSDRUCK[p.g], p.s, 'text'), pickN.map((g) => [gleichung(GAUSDRUCK[g], p.s, 'text'), `Das ist die Gleichung für ${B.NAME[g]}.`] as [string, string]))];
+      return [auswahl('Gleichung', p.o, gleichung(GAUSDRUCK[p.g], p.s, 'html'), pickN.map((g) => [gleichung(GAUSDRUCK[g], p.s, 'html'), `Das ist die Gleichung für ${B.NAME[g]}.`] as [string, string]))];
     },
     tipps: (p) => [p.s === 'tb' ? 'Tabellenbuch: * heisst UND, + heisst ODER.' : 'Rechenbuch: ∧ heisst UND, ∨ heisst ODER.', 'Ein Strich über einem Teil heisst NICHT (umgekehrt).', 'NAND und NOR: Strich über der ganzen Verknüpfung.'],
     loesung: (p) => [`${B.NAME[p.g]}: ${gleichung(GAUSDRUCK[p.g], p.s)}`, `Andere Schreibweise: ${gleichung(GAUSDRUCK[p.g], p.s === 'tb' ? 'rb' : 'tb')}`],
@@ -564,7 +565,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ n: zufallNetz(), s: sw(), o: mische(4) }),
     draw: (p) => B.logikplan(p.n),
     text: (p) => `Wie lautet die Funktionsgleichung zum Logikplan? (${swName(p.s)}, Überstrich = NICHT)`,
-    asks: (p) => [auswahl('Gleichung', p.o, gleichung(B.netzAusdruck(p.n), p.s, 'text'), andereNetze(p.n, 3).map((m) => [gleichung(B.netzAusdruck(m), p.s, 'text'), 'Vergleiche Symbol für Symbol: &, ≥1 und die Kreise an den Eingängen.'] as [string, string]))],
+    asks: (p) => [auswahl('Gleichung', p.o, gleichung(B.netzAusdruck(p.n), p.s, 'html'), andereNetze(p.n, 3).map((m) => [gleichung(B.netzAusdruck(m), p.s, 'html'), 'Vergleiche Symbol für Symbol: &, ≥1 und die Kreise an den Eingängen.'] as [string, string]))],
     tipps: () => ['Schreibe zuerst X für das linke Symbol.', 'Dann setze X in das rechte Symbol ein. Klammern um X!', 'Kreis am Eingang = Strich über diesem Eingang.'],
     loesung: (p) => [`X = ${schreibe(B.netzX(p.n), p.s)}`, gleichung(B.netzAusdruck(p.n), p.s)],
   }),
@@ -577,7 +578,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Welche Funktionsgleichung passt zur Funktionstabelle? (${swName(p.s)}, Überstrich = NICHT)`,
     asks: (p) => {
       const r = spN(p.n);
-      return [auswahl('Gleichung', p.o, gleichung(B.netzAusdruck(p.n), p.s, 'text'), andereNetze(p.n, 3).map((m) => { const z = abweichung(spN(m), r); return [gleichung(B.netzAusdruck(m), p.s, 'text'), `Diese Gleichung passt nicht in Zeile ${z} (${zeileText(z, N3)}).`] as [string, string]; }))];
+      return [auswahl('Gleichung', p.o, gleichung(B.netzAusdruck(p.n), p.s, 'html'), andereNetze(p.n, 3).map((m) => { const z = abweichung(spN(m), r); return [gleichung(B.netzAusdruck(m), p.s, 'html'), `Diese Gleichung passt nicht in Zeile ${z} (${zeileText(z, N3)}).`] as [string, string]; }))];
     },
     tipps: () => ['Prüfe jede Gleichung an einzelnen Zeilen, nicht an allen auf einmal.', 'Nimm Zeilen, in denen sich die Gleichungen unterscheiden, z. B. 000 und 111.', 'Eine falsche Zeile genügt, um eine Gleichung auszuschliessen.'],
     loesung: (p) => [gleichung(B.netzAusdruck(p.n), p.s), `Kontrolle: Spalte A = ${spalteText(spN(p.n))}`],
@@ -619,10 +620,10 @@ export const AUFGABEN: Task[] = [
     draw: () => B.logikplan({ g1: 'ODER', a: { n: 'E1' }, b: { n: 'E2' }, g2: 'UND', c: { n: 'E3' } }),
     text: (p) => `Der Schieber eines Silos öffnet (A = 1), wenn der linke Schalter (E1) oder der rechte Schalter (E2) gedrückt ist und der Behälter genau darunter steht (E3). Wie lautet die Funktionsgleichung (${swName(p.s)}), und in wie vielen der 8 Zeilen ist A = 1?`,
     asks: (p) => [
-      auswahl('Gleichung', p.o, gleichung(ABFUELL, p.s, 'text'), [
-        [gleichung(ODER(E('E1'), UND(E('E2'), E('E3'))), p.s, 'text'), 'So öffnet der linke Schalter auch ohne Behälter. Die Klammer muss um E1 und E2.'],
-        [gleichung(UND(E('E1'), E('E2'), E('E3')), p.s, 'text'), 'So müssten beide Schalter gedrückt sein. Gefordert ist E1 ODER E2.'],
-        [gleichung(ODER(UND(E('E1'), E('E2')), E('E3')), p.s, 'text'), 'So öffnet der Schieber schon, wenn nur der Behälter darunter steht.'],
+      auswahl('Gleichung', p.o, gleichung(ABFUELL, p.s, 'html'), [
+        [gleichung(ODER(E('E1'), UND(E('E2'), E('E3'))), p.s, 'html'), 'So öffnet der linke Schalter auch ohne Behälter. Die Klammer muss um E1 und E2.'],
+        [gleichung(UND(E('E1'), E('E2'), E('E3')), p.s, 'html'), 'So müssten beide Schalter gedrückt sein. Gefordert ist E1 ODER E2.'],
+        [gleichung(ODER(UND(E('E1'), E('E2')), E('E3')), p.s, 'html'), 'So öffnet der Schieber schon, wenn nur der Behälter darunter steht.'],
       ]),
       ganz('Zeilen mit A = 1', einsen(ABFUELL, N3)),
     ],
@@ -644,7 +645,7 @@ export const AUFGABEN: Task[] = [
     asks: (p) => {
       const a = RB110[p.i], aus = a.name === 'Turbine' ? 'A1' : 'A';
       return [
-        auswahl('Gleichung', p.o, gleichung(a.x, p.s, 'text', aus), a.falsch.map((f) => [gleichung(f, p.s, 'text', aus), 'Lies den Auftrag Wort für Wort: «und» = UND, «oder» = ODER. Wo steht die Klammer?'] as [string, string])),
+        auswahl('Gleichung', p.o, gleichung(a.x, p.s, 'html', aus), a.falsch.map((f) => [gleichung(f, p.s, 'html', aus), 'Lies den Auftrag Wort für Wort: «und» = UND, «oder» = ODER. Wo steht die Klammer?'] as [string, string])),
         ganz('Zeilen mit 1', einsen(a.x, a.n)),
       ];
     },
@@ -749,7 +750,7 @@ export const AUFGABEN: Task[] = [
     draw: (p) => B.speicherPlan(p.d),
     text: (p) => `Der Funktionsplan zeigt eine Selbsthaltung (E1 = EIN, E2 = AUS, Rückführung von A_n+1 auf A_n). Welche Funktionsgleichung gehört dazu? (${swName(p.s)})`.replace(/A_n\+1/g, 'A<sub>n+1</sub>').replace(/A_n/g, 'A<sub>n</sub>'),
     asks: (p) => {
-      const g = (x: Ausdruck) => gleichung(x, p.s, 'text', 'An+1').replace(/A_n/g, 'An');
+      const g = (x: Ausdruck) => gleichung(x, p.s, 'html', 'A_n+1').replace(/A_n\+1/g, 'A<sub>n+1</sub>').replace(/A_n/g, 'A<sub>n</sub>');
       const andere = p.d === 'loesch' ? 'setz' : 'loesch';
       return [auswahl('Gleichung', p.o, g(speicherAusdruck(p.d)), [
         [g(speicherAusdruck(andere)), `Das ist die ${andere === 'setz' ? 'setzdominante' : 'löschdominante'} Selbsthaltung. Schau, welches Symbol am Ausgang sitzt.`],

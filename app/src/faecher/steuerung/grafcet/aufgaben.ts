@@ -19,11 +19,11 @@ const FK = (s: string) => `Fachkunde Metall S. ${s}`;
 const TB = (s: string) => `Tabellenbuch Metall S. ${s}`;
 
 const ganz = (k_: string, val: number, unit = ''): NumAsk => ({ k: k_, unit, v: val, exakt: true, d: 0 });
-const auswahl = (k_: string, o: number[], richtig: string, falsch: [string, string][]): ChoiceAsk => wahl(k_, o, richtig, falsch);
+/** Auswahl mit HTML-Optionen (Überstrich für NICHT als CSS, nicht als Unicode-Zeichen). */
+const auswahl = (k_: string, o: number[], richtig: string, falsch: [string, string][]): ChoiceAsk => ({ ...wahl(k_, o, richtig, falsch), html: true });
 function ausListe(k_: string, o: number[], liste: [string, string][], i: number, n = 4): ChoiceAsk {
   return auswahl(k_, o, liste[i][0], liste.filter((_, j) => j !== i).slice(0, n - 1));
 }
-const txtB = (x: Ausdruck) => schreibe(x, 'tb', 'text');
 const htmlB = (x: Ausdruck) => schreibe(x, 'tb', 'html');
 
 // ---------- Abläufe mit 2 und 3 Zylindern ----------
@@ -496,7 +496,7 @@ export const AUFGABEN: Task[] = [
     text: (p) => `Die Transition (2) soll schalten, wenn gilt: «${BED_TEXT[p.i].t}». Welche Bedingung schreibst du an die Transition (Tabellenbuch-Schreibweise)?`,
     asks: (p) => {
       const r = BED_TEXT[p.i];
-      return [auswahl('Bedingung', p.o, txtB(r.x), r.f.map((x) => [txtB(x), 'Diese Bedingung hat eine andere Logik oder ein anderes Signal als der Text.'] as [string, string]))];
+      return [auswahl('Bedingung', p.o, htmlB(r.x), r.f.map((x) => [htmlB(x), 'Diese Bedingung hat eine andere Logik oder ein anderes Signal als der Text.'] as [string, string]))];
     },
     tipps: () => ['UND → *, ODER → +, «nicht» → Überstrich.', 'Klammern setzen, wenn ODER innerhalb eines UND steht.', 'Prüfe Signal für Signal: richtiger Sensor? richtige Verknüpfung?'],
     loesung: (p) => [`${eq(htmlB(BED_TEXT[p.i].x))}`, 'Fachkunde schreibt UND mit Malpunkt «·», Boole’sche Darstellung mit ∧ und ∨.'],
@@ -736,7 +736,7 @@ export const AUFGABEN: Task[] = [
     draw: () => B.grafcetBild([S(2, [k('–MB1')], true), ALT([T(EINS, '?'), S('3A', [k('–MB4')]), T(bx(E('–BG3')))], [T(EINS, '?'), S('3B', [k('–MB3')]), T(bx(E('–BG4')))])], { frageT: ['1', '3'], fehler: 'keinRueck' }),
     text: () => 'Nach Schritt 2 folgt eine alternative Verzweigung. Die beiden Transitionen dürfen nie gleichzeitig erfüllt sein. Welches Paar von Bedingungen (links / rechts) ist sicher?',
     asks: (p) => {
-      const gut = [`–BG2*–BG8 / –BG2*–BG9`, `–SF1 / ${txtB(NICHT(E('–SF1')))}`, `–BG2*–BG8 / –BG2*${txtB(NICHT(E('–BG8')))}`][p.i];
+      const gut = [`–BG2*–BG8 / –BG2*–BG9`, `–SF1 / ${htmlB(NICHT(E('–SF1')))}`, `–BG2*–BG8 / –BG2*${htmlB(NICHT(E('–BG8')))}`][p.i];
       return [auswahl('sicheres Paar', p.o, gut, [
         ['–BG2 / –BG2*–BG9', 'Unsicher: Ist –BG9 = 1, sind beide erfüllt (–BG2 allein ist immer dabei).'],
         ['–SF1 / –SF2', 'Unsicher: Werden beide Taster gedrückt, sind beide Bedingungen erfüllt.'],

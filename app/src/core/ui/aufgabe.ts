@@ -89,7 +89,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         const reihe = mischen(a.opts.map((_, j) => j));
         const knoepfe: HTMLButtonElement[] = [];
         reihe.forEach((j) => {
-          const b = h('button', { type: 'button', class: 'option', 'aria-pressed': 'false' }, a.opts[j]);
+          const b = h('button', { type: 'button', class: 'option', 'aria-pressed': 'false', ...(a.html ? { html: a.opts[j] } : {}) }, a.html ? null : a.opts[j]);
           b.onclick = () => {
             if (fertig) return;
             wahl = j;

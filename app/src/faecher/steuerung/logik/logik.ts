@@ -81,7 +81,7 @@ export function eingaenge(x: Ausdruck, r: string[] = []): string[] {
 // ---------- Gleichung schreiben ----------
 /** Schreibweise: 'tb' = Tabellenbuch (A = E1*E2, +), 'rb' = Rechenbuch/Fachkunde (∧, ∨). */
 export type Schreib = 'tb' | 'rb';
-/** 'html' = Überstrich mit CSS, 'text' = Überstrich als Unicode-Zeichen (für Antwortknöpfe, die nur Text zeigen). */
+/** 'html' = Überstrich mit CSS (auch Antwortknöpfe, `ChoiceAsk.html`), 'text' = Überstrich als Unicode-Zeichen (nur innen bei doppelter Negation). */
 export type Art = 'html' | 'text';
 
 const UEBER = '̅';

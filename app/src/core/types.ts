@@ -54,6 +54,8 @@ export interface ChoiceAsk {
   a: number;
   /** Erklärung pro falscher Option (gleicher Index wie opts) */
   why?: (string | undefined)[];
+  /** Optionen enthalten HTML (z. B. Überstrich für NICHT als <span>), sonst reiner Text. */
+  html?: boolean;
 }
 
 /** Toleranzindikator ausfüllen (Dialog wie in SolidWorks). */
