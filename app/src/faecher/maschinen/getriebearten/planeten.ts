@@ -67,7 +67,7 @@ export function planet(o: { fest?: Teil | null; an?: Teil[]; dreh?: Partial<Reco
       s.append(el('line', { x1: x, y1: y, x2: zx, y2: zy, stroke: C.INK, 'stroke-width': 1.2 }));
       s.append(el('circle', { cx: zx, cy: zy, r: 3, fill: C.INK }));
       s.append(el('circle', { cx: x, cy: y, r: 14, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
-      txt(s, x, y + 6, n, { 'font-size': 16, 'text-anchor': 'middle', 'font-weight': 600 });
+      txt(s, x, y + 6, n, { 'font-size': 18, 'text-anchor': 'middle', 'font-weight': 600 });
     };
     nr('1', 120, 190, cx - 30, cy + 10);
     nr('2', 120, 70, cx - 20, cy - RS - RP - 20);
@@ -77,11 +77,11 @@ export function planet(o: { fest?: Teil | null; an?: Teil[]; dreh?: Partial<Reco
   if (o.legende !== false) {
     const leg = (y: number, f: string, r: string, t: string) => {
       s.append(el('rect', { x: 14, y: y - 12, width: 16, height: 16, fill: f, stroke: r }));
-      txt(s, 36, y + 1, t, { 'font-size': 16, fill: C.GRAU });
+      txt(s, 36, y + 1, t, { 'font-size': 18, fill: C.GRAU });
     };
     leg(330, FEST, FEST_R, 'fest');
     leg(352, AN, AN_R, 'angetrieben');
-    txt(s, 626, 366, 'orange: Drehsinn', { 'font-size': 16, fill: C.V, 'text-anchor': 'end' });
+    txt(s, 626, 366, 'orange: Drehsinn', { 'font-size': 18, fill: C.V, 'text-anchor': 'end' });
   }
   return s;
 }
@@ -114,19 +114,19 @@ export function differential(o: { titel?: string; namen?: boolean } = {}): S {
   s.append(el('line', { x1: 40, y1: cy, x2: 480, y2: cy, stroke: C.GRAU, 'stroke-width': 0.8, 'stroke-dasharray': '12 3 2 3' }));
   // Drehpfeile
   bogen(s, 120, cy, 26, -140, 1, 120);
-  txt(s, 150, cy - 40, 'n₁', { 'font-size': 16, 'font-style': 'italic' });
-  txt(s, cx - 44, 56, 'n₂', { 'font-size': 16, 'font-style': 'italic' });
-  txt(s, cx - 44, 334, 'n₃', { 'font-size': 16, 'font-style': 'italic' });
+  txt(s, 150, cy - 40, 'n₁', { 'font-size': 17.5, 'font-style': 'italic' });
+  txt(s, cx - 44, 56, 'n₂', { 'font-size': 17.5, 'font-style': 'italic' });
+  txt(s, cx - 44, 334, 'n₃', { 'font-size': 17.5, 'font-style': 'italic' });
   if (o.namen !== false) {
     const lab = (x: number, y: number, t: string, zx: number, zy: number, a: 'start' | 'end' = 'start') => {
       s.append(el('line', { x1: a === 'start' ? x - 4 : x + 4, y1: y - 4, x2: zx, y2: zy, stroke: C.INK, 'stroke-width': 1 }));
-      txt(s, x, y, t, { 'font-size': 16, 'text-anchor': a });
+      txt(s, x, y, t, { 'font-size': 17.5, 'text-anchor': a });
     };
     lab(30, 120, 'Antrieb', 120, cy - 14, 'start');
     lab(420, 40, 'Abtrieb 1 (Rad links)', cx + 13, 50);
     lab(420, 350, 'Abtrieb 2 (Rad rechts)', cx + 13, 330);
     lab(492, 120, 'Käfig mit', 452, cy - 60);
-    txt(s, 492, 138, 'Ausgleichsrädern', { 'font-size': 16 });
+    txt(s, 492, 138, 'Ausgleichsrädern', { 'font-size': 17.5 });
     lab(150, 300, 'Tellerrad', 300, cy + 62, 'end');
     lab(150, 250, 'Antriebskegelrad', 216, cy + 40, 'end');
   }

@@ -63,13 +63,13 @@ export function reihe(o: Reihe) {
     const [xt, anker] = i === 0 && g.r < 50 ? [g.cx + 12, 'end'] : letzt && i > 0 && g.r < 50 && g.cx < 540 ? [g.cx - 12, 'start'] : [g.cx, 'middle'];
     // Deckt die obere Beschriftung eine frühere (lange Texte wie «z_Z = 20 → 300»), kommt sie unter das Rad
     const oben = o.oben?.[i] ?? `z_${i + 1} = ${o.zs[i]}`;
-    const w = oben.replace(/_/g, '').length * 7.8;
+    const w = oben.replace(/_/g, '').length * 8.9;
     const x0 = anker === 'end' ? xt - w : anker === 'middle' ? xt - w / 2 : xt;
     let yO = Math.min(g.cy - ra - 16, g.cy - rp - 12);
-    const deckt = (y: number) => belegt.some((b) => x0 < b.x1 + 6 && x0 + w > b.x0 - 6 && Math.abs(b.y - y) < 17);
+    const deckt = (y: number) => belegt.some((b) => x0 < b.x1 + 6 && x0 + w > b.x0 - 6 && Math.abs(b.y - y) < 19);
     let xO = xt;
     if (deckt(yO)) {
-      if (o.unten?.[i]) yO -= 18;
+      if (o.unten?.[i]) yO -= 20;
       else {
         // unter das Rad, und nicht in das nächste Rad hinein
         yO = g.cy + ra + 22;
@@ -77,13 +77,13 @@ export function reihe(o: Reihe) {
         if (n) xO -= Math.max(0, x0 + w - (n.cx - n.r - 8));
       }
     }
-    while (deckt(yO)) yO -= 18;
+    while (deckt(yO)) yO -= 20;
     belegt.push({ x0: x0 + xO - xt, x1: x0 + xO - xt + w, y: yO });
-    txt(s, xO, yO, oben, { 'text-anchor': anker, 'font-size': 14 });
+    txt(s, xO, yO, oben, { 'text-anchor': anker, 'font-size': 16 });
     // Untere Beschriftung tiefer setzen, wenn sie der vorherigen zu nahe kommt
-    const yU = g.cy + ra + 22 + (i > 0 && o.unten?.[i - 1] && g.cx - mitten[i - 1].cx < 110 ? 20 : 0);
-    if (o.unten?.[i]) txt(s, xt, yU, o.unten[i], { 'text-anchor': anker, 'font-size': 14, fill: o.unten[i].startsWith('M') ? C.M : C.V, 'font-weight': 600 });
-    yMin = Math.min(yMin, yO - 14, g.cy - ra);
+    const yU = g.cy + ra + 22 + (i > 0 && o.unten?.[i - 1] && g.cx - mitten[i - 1].cx < 110 ? 22 : 0);
+    if (o.unten?.[i]) txt(s, xt, yU, o.unten[i], { 'text-anchor': anker, 'font-size': 16, fill: o.unten[i].startsWith('M') ? C.M : C.V, 'font-weight': 600 });
+    yMin = Math.min(yMin, yO - 16, g.cy - ra);
     yMax = Math.max(yMax, g.cy + ra, yO + 4, o.unten?.[i] ? yU + 4 : -Infinity);
   });
   // Die Räder wandern je nach Zähnezahl nach oben oder unten: alles senkrecht ins Blatt schieben (Rand 6)

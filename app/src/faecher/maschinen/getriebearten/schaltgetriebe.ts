@@ -155,9 +155,9 @@ export function kombiniert(zu: 1 | 2 | null, o: { z?: KombiZ; fluss?: boolean; z
   rect(s, 80, 416, 70, 12, '#cfd6de', '#59636e');
   rect(s, 150, 392, 230, 60, '#cfe3c8', '#4c7a3f', 1.5);
   for (let x = 158; x < 200; x += 8) s.append(el('line', { x1: x, y1: 396, x2: x, y2: 448, stroke: '#4c7a3f', 'stroke-width': 0.8 }));
-  txt(s, 290, 418, 'Motor,', { 'font-size': 16, 'text-anchor': 'middle', fill: '#2f5a24' });
-  txt(s, 290, 436, 'drehzahlgesteuert', { 'font-size': 16, 'text-anchor': 'middle', fill: '#2f5a24' });
-  txt(s, 14, 470, 'Riemen', { 'font-size': 16, fill: KUPPL_R });
+  txt(s, 290, 418, 'Motor,', { 'font-size': 17, 'text-anchor': 'middle', fill: '#2f5a24' });
+  txt(s, 290, 436, 'drehzahlgesteuert', { 'font-size': 17, 'text-anchor': 'middle', fill: '#2f5a24' });
+  txt(s, 14, 470, 'Riemen', { 'font-size': 17, fill: KUPPL_R });
   // Räder
   rad(s, XC, YS, r56[1]); rad(s, XC, YZ, r56[0]);
   rad(s, XA, YAN, r34[0]); rad(s, XA, YZ, r34[1], zu !== 2);
@@ -167,23 +167,25 @@ export function kombiniert(zu: 1 | 2 | null, o: { z?: KombiZ; fluss?: boolean; z
     const offen = zu !== k, sp = offen ? 9 : 0, x0 = xRad + seite * 11;
     rect(s, seite > 0 ? x0 : x0 - 8, YZ - 26, 8, 52, KUPPL, KUPPL_R);
     rect(s, seite > 0 ? x0 + 8 + sp : x0 - 16 - sp, YZ - 26, 8, 52, KUPPL, KUPPL_R);
-    txt(s, x0 + seite * 14, YZ + 44, 'K' + k, { 'font-size': 14, 'text-anchor': 'middle', 'font-weight': 600, fill: offen ? C.GRAU : KUPPL_R });
+    txt(s, x0 + seite * 14, YZ + 44, 'K' + k, { 'font-size': 17, 'text-anchor': 'middle', 'font-weight': 600, fill: offen ? C.GRAU : KUPPL_R });
   };
   kuppl(XA, 1, 2);
   kuppl(XB, -1, 1);
   // Beschriftung
   const zt = (n: number, x: number, y: number, a: 'start' | 'end') =>
-    txt(s, x, y, 'z' + SUB[n - 1] + (o.zahlen ? ' = ' + (z as unknown as Record<string, number>)['z' + n] : ''), { 'font-size': 14, 'font-style': 'italic', 'text-anchor': a });
+    txt(s, x, y, 'z' + SUB[n - 1] + (o.zahlen ? ' = ' + (z as unknown as Record<string, number>)['z' + n] : ''), { 'font-size': 17, 'font-style': 'italic', 'text-anchor': a });
   zt(6, XC + 22, YS - 14, 'start');
   zt(5, XC - 22, YZ + r56[0] + 20, 'end');
   zt(4, XA - 22, YZ - r34[1] - 10, 'end');
   zt(3, XA - 22, YAN + 28, 'end');
   zt(2, XB + 22, YZ - r12[1] - 10, 'start');
   zt(1, XB + 22, YAN + 28, 'start');
-  txt(s, 600, YS - 44, 'Arbeitsspindel', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 576, YZ - 16, 'Zwischenwelle', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 576, YAN - 16, 'Antriebswelle', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, 14, 26, 'Scheibenbremse', { 'font-size': 16, fill: C.GRAU });
+  txt(s, 600, YS - 44, 'Arbeitsspindel', { 'font-size': 17, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 576, YZ - 16, 'Zwischenwelle', { 'font-size': 17, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 576, YAN - 16, 'Antriebswelle', { 'font-size': 17, 'text-anchor': 'end', fill: C.GRAU });
+  // unter der Bremse, zweizeilig: oben kreuzte der Text Gehäuse und Rad z6
+  txt(s, 16, YS + 72, 'Scheiben-', { 'font-size': 17, fill: C.GRAU });
+  txt(s, 16, YS + 92, 'bremse', { 'font-size': 17, fill: C.GRAU });
   if (zu && o.fluss !== false) {
     const xr = zu === 1 ? XB : XA;
     flussBand(s, [[150, 425], [66, 425], [66, YAN], [xr, YAN], [xr, YZ], [XC, YZ], [XC, YS], [596, YS]]);
