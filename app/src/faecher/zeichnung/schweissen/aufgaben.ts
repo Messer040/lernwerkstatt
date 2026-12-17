@@ -51,7 +51,7 @@ export const AUFGABEN: Task[] = [
     text: () => 'Die blauen Nummern zeigen auf Teile der Schweissangabe. Benenne sie mit den Begriffen aus dem Tabellenbuch.',
     asks: (p) => {
       const nr = (i: number) => p.reihe.indexOf(i) + 1;
-      const gleich: Record<number, [number, number]> = { 0: [2, 5], 1: [4, 0], 2: [3, 0], 3: [2, 4], 4: [1, 3], 5: [0, 2] };
+      const gleich: Record<number, number[]> = { 0: [2, 5, 3], 1: [4, 0, 5], 2: [3, 0, 4], 3: [2, 4, 0], 4: [1, 3, 2], 5: [0, 2, 1] };
       return [0, 1, 2, 3, 4, 5].sort((a, b) => nr(a) - nr(b)).map((i, j) =>
         wahl(`${'abcdef'[j]}) Nummer ${nr(i)}`, p.o[j], BEGRIFFE[i], gleich[i].map((g) => [BEGRIFFE[g], `${BEGRIFFE[g]} ist Nummer ${nr(g)}.`] as [string, string])));
     },
@@ -108,7 +108,7 @@ export const AUFGABEN: Task[] = [
       const b = p.fase === 'links' ? 1 : 2, nb = 3 - b;
       return [
         wahl('a) Die Pfeillinie zeigt auf …', p.o[0], `Blech ${b} (angeschrägt)`, [[`Blech ${nb} (gerade Kante)`, 'Bei unsymmetrischen Nähten zeigt der Pfeil auf das Teil mit der Nahtvorbereitung.'], ['die Mitte der Fuge', 'Die Mitte sagt nicht, welches Blech angeschrägt wird. Darum zeigt der Pfeil auf das angeschrägte.']]),
-        wahl('b) Welche Naht hat auch eine Vorbereitung nur an einem Teil?', p.o[1], 'HY-Naht', [['V-Naht', 'Bei der V-Naht sind beide Bleche angeschrägt.'], ['I-Naht', 'Bei der I-Naht ist kein Blech angeschrägt.']]),
+        wahl('b) Welche Naht hat auch eine Vorbereitung nur an einem Teil?', p.o[1], 'HY-Naht', [['V-Naht', 'Bei der V-Naht sind beide Bleche angeschrägt.'], ['I-Naht', 'Bei der I-Naht ist kein Blech angeschrägt.'], ['U-Naht', 'Bei der U-Naht sind beide Bleche bearbeitet.']]),
       ];
     },
     tipps: () => ['HV = halbe V-Naht: nur ein Blech wird angeschrägt.', 'Das Buch sagt: Bei unsymmetrischen Nähten zeigt die Pfeillinie auf das Teil, an dem die Nahtvorbereitung gemacht wird.', 'Halb-Nähte: HV, HY, HU.'],
@@ -224,7 +224,7 @@ export const AUFGABEN: Task[] = [
     asks: (p) => {
       const R = p.art === 'gegenlage' ? 'Gegenlage' : 'Wurzelüberhöhung';
       return [
-        wahl('a) Zusatzsymbol', p.o[0], R, [[p.art === 'gegenlage' ? 'Wurzelüberhöhung' : 'Gegenlage', p.art === 'gegenlage' ? 'Die Wurzelüberhöhung ist ein gefüllter Halbkreis.' : 'Die Gegenlage ist ein offener Halbkreis (Schale).'], ['konvex (gewölbt)', 'Konvex steht über dem Symbol und betrifft die Oberfläche der Decklage.']]),
+        wahl('a) Zusatzsymbol', p.o[0], R, [[p.art === 'gegenlage' ? 'Wurzelüberhöhung' : 'Gegenlage', p.art === 'gegenlage' ? 'Die Wurzelüberhöhung ist ein gefüllter Halbkreis.' : 'Die Gegenlage ist ein offener Halbkreis (Schale).'], ['konvex (gewölbt)', 'Konvex steht über dem Symbol und betrifft die Oberfläche der Decklage.'], ['ringsum verlaufend', 'Ringsum ist ein kleiner Kreis am Knick der Pfeillinie.']]),
         wahl('b) Wo ist das auf dem Werkstück?', p.o[1], 'auf der Unterseite der Naht', [['auf der Oberseite der Naht', 'Die Oberseite ist die Decklage, die das Grundsymbol zeigt.'], ['neben der Naht im Blech', 'Zusatzsymbole beschreiben die Naht, nicht das Blech daneben.']]),
       ];
     },
@@ -238,10 +238,10 @@ export const AUFGABEN: Task[] = [
     draw: (p) => gabelBild([`${p.proz[0]}/ISO 5817-${p.gr}/`, `ISO 6947-${p.pos}`]),
     text: (p) => `In der Gabel steht: <b>${p.proz[0]}/ISO 5817-${p.gr}/ISO 6947-${p.pos}</b>. Die Kennzahl ${p.proz[0]} bedeutet ${p.proz[1]}.`,
     asks: (p) => [
-      wahl(`a) ${p.proz[0]} ist …`, p.o[0], 'das Schweissverfahren (Prozess)', [['die Bewertungsgruppe', `Die Bewertungsgruppe ist der Buchstabe ${p.gr} nach ISO 5817.`], ['die Arbeitsposition', `Die Arbeitsposition ist ${p.pos} nach ISO 6947.`]]),
+      wahl(`a) ${p.proz[0]} ist …`, p.o[0], 'das Schweissverfahren (Prozess)', [['die Bewertungsgruppe', `Die Bewertungsgruppe ist der Buchstabe ${p.gr} nach ISO 5817.`], ['die Arbeitsposition', `Die Arbeitsposition ist ${p.pos} nach ISO 6947.`], ['der Zusatzwerkstoff', 'Den Zusatzwerkstoff gibt man mit einer eigenen Bezeichnung an.']]),
       wahl(`b) ISO 5817-${p.gr} ist …`, p.o[1], 'die Bewertungsgruppe', [['das Schweissverfahren', `Das Verfahren ist die Kennzahl ${p.proz[0]}.`], ['der Zusatzwerkstoff', 'Den Zusatzwerkstoff gibt man z. B. mit ISO 2560 an.']]),
-      wahl(`c) ISO 6947-${p.pos} ist …`, p.o[2], 'die Arbeitsposition', [['die Bewertungsgruppe', `Die Bewertungsgruppe ist ${p.gr}.`], ['das Schweissverfahren', `Das Verfahren ist ${p.proz[0]}.`]]),
-      wahl('d) Das Halbkreis-Symbol unter dem V bedeutet …', p.o[3], 'Gegenlage', [['Wurzelüberhöhung', 'Die Wurzelüberhöhung ist ein gefüllter Halbkreis.'], ['ringsum verlaufend', 'Ringsum ist ein kleiner Kreis am Knick der Pfeillinie.']]),
+      wahl(`c) ISO 6947-${p.pos} ist …`, p.o[2], 'die Arbeitsposition', [['die Bewertungsgruppe', `Die Bewertungsgruppe ist ${p.gr}.`], ['das Schweissverfahren', `Das Verfahren ist ${p.proz[0]}.`], ['der Zusatzwerkstoff', 'Den Zusatzwerkstoff gibt man mit einer eigenen Bezeichnung an.']]),
+      wahl('d) Das Halbkreis-Symbol unter dem V bedeutet …', p.o[3], 'Gegenlage', [['Wurzelüberhöhung', 'Die Wurzelüberhöhung ist ein gefüllter Halbkreis.'], ['ringsum verlaufend', 'Ringsum ist ein kleiner Kreis am Knick der Pfeillinie.'], ['konvex (gewölbt)', 'Konvex ist ein Bogen über dem Symbol und betrifft die Decklage.']]),
     ],
     tipps: () => ['In der Gabel stehen: Verfahren, Bewertungsgruppe, Arbeitsposition, Zusatzwerkstoff.', 'Zahl vorne = Prozess-Kennzahl (ISO 4063). ISO 5817 = Bewertungsgruppe (B, C, D).', 'ISO 6947 = Arbeitsposition (PA = Wannenposition).'],
     loesung: (p) => [`${p.proz[0]} = ${p.proz[1]} (Kennzahl nach ISO 4063).`, `ISO 5817-${p.gr} = Bewertungsgruppe ${p.gr}. ISO 6947-${p.pos} = Arbeitsposition ${p.pos}${p.pos === 'PA' ? ' (Wannenposition)' : ''}.`, 'Halbkreis unter dem V = Gegenlage.'],
