@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| X1 Optik: Schrift unter 9 px in Physik (knobel, lager, bewegungen, arbeit, umfang, reibung, zerlegen, addieren …) | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/physik/*`, `bildcheck/ausnahmen.json` (nur Physik-Zeilen) | 17.12. 12:15 | – | knobel und lager messen |
+| X1 Optik: Schrift unter 9 px in Physik (knobel, lager, bewegungen, arbeit, umfang, reibung, zerlegen, addieren …) | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/physik/*`, `bildcheck/ausnahmen.json` (nur Physik-Zeilen) | 17.12. 12:15 | 17.12. 12:55: knobel, lager, umfang ohne Schrift unter 9 px (39 Zeilen gelöscht, 88 → 49 Physik-Funde) | bewegungen, arbeit, reibung, zerlegen |
 | X2 Optik: Schrift unter 9 px Elektro/Korrosion, w28 ausserhalb, letzte Strichpunkt-Muster | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/elektro/*`, `faecher/werkstoff/korrosion`, `faecher/fertigung`, `maschinen/wellen`, `maschinen/riemen-ketten`, `faecher/mathe/*` | 17.12. 12:15 | – | reihe messen |
 | X3b Zeichnungstechnik: Antworten abwechslungsreicher (Oberfläche, Schweissen, Stückliste/Zeichnungen) | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/zeichnung/*` (nur Auswahlfragen, ohne Form und Lage) | 17.12. 13:00 | – | Oberfläche sichten |
 

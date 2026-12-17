@@ -1,5 +1,5 @@
 // Bauteilbilder für das Kapitel Knobelaufgaben: Mobile, Gabelstapler, Kugelbahn.
-import { C, balken, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { C, balken, blatt, boden, bolzen, el, geschw, gross, kiste, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 const faden = (s: SVGSVGElement, x1: number, y1: number, x2: number, y2: number) =>
@@ -34,7 +34,7 @@ export function mobile(
   massH(s, x2a, xR, y2 - 20, `a = ${p.a}`, y2 - 8);
   massH(s, xR, x2b, y2 - 20, o.b ?? `b = ${p.b}`, y2 - 8, undefined, p.b < 10 ? { aussen: true } : {});
   txt(s, 20, 306, 'Masse in cm. Stäbe und Fäden sind gewichtslos.', { 'font-size': 12, fill: C.GRAU });
-  return s;
+  return gross(s, 15); // am Handy sonst unter 9 px
 }
 
 /** Gabelstapler mit Last. Kippkante K = Vorderachse. */
@@ -62,7 +62,7 @@ export function stapler(p: { mS: number | string; a: number; b: number }, o: { m
   massH(s, xLoad, xK, yG + 30, `a = ${p.a}`, yG + 2);
   massH(s, xK, xS, yG + 30, o.b ?? `b = ${p.b}`, yG + 2);
   txt(s, 470, 60, `Stapler m_S = ${p.mS} kg`, { 'font-size': 14, 'text-anchor': 'middle' });
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Kugelbahn: Start links, tiefster Punkt in der Mitte, Umkehrpunkt rechts. */
@@ -87,5 +87,5 @@ export function bahn(
   if (o.v !== '') geschw(s, xb + 16, yB - 28, xb + 86, yB - 28, o.v ?? 'v = ?', xb + 20, yB - 40);
   txt(s, xa + 20, y1 - 26, o.m ?? `m = ${p.m} kg`, { 'font-size': 14 });
   txt(s, 400, 40, `Weg nach oben: Verlust ${p.loss} %`, { 'font-size': 13, fill: C.GRAU, 'text-anchor': 'middle' });
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }

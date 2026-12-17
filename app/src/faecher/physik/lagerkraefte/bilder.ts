@@ -1,5 +1,5 @@
 // Bauteilbilder für das Kapitel «Lagerkräfte».
-import { C, balken, blatt, boden, bolzen, drehbock, el, kiste, kraft, line, massH, massV, ref, resultierende, seil, stab, txt } from '../../../core/draw/svg';
+import { C, balken, blatt, boden, bolzen, drehbock, el, gross, kiste, kraft, line, massH, massV, ref, resultierende, seil, stab, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 const HOLZ2 = '#f0c987';
@@ -52,7 +52,7 @@ export function traeger(
   // Mass von B aus (Drehpunkt B, Tabellenbuch S. 34)
   if (o.exB) massH(s, X(o.exB[0]), XB, y - 118, o.exB[1], y - 12);
   if (o.tot) massH(s, XA, XB, y - 142, o.tot, y - 12);
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Spannpratze am Frästisch. */
@@ -114,7 +114,7 @@ export function sprungbrett(p: { L: number; a: number; F: number }, o: { res?: b
   }
   massH(s, xA, xB, y + 182, `a = ${fmt(p.a)} m`, y + 158);
   massH(s, xA, xE, y + 206, `L = ${fmt(p.L)} m`, y);
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Hallenkran: Kranbrücke auf zwei Kranbahnen, Laufkatze mit Last. */
@@ -151,13 +151,13 @@ export function hallenkran(
   massH(s, 60, xc, 330, o.x1lab ?? `${fmt(p.x1)} m`, 314);
   massH(s, 60, xg, 350, `${fmt(p.xg)} m`, 314);
   massH(s, 60, 580, yB - 66, `l = ${p.L} m`, yB - 16);
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Seilwinde: Welle in zwei Lagern, Seiltrommel, Last am Seil. */
 export function winde(p: { l: number; a: number; d: number; m: number }, o: { M?: string; RA?: string; RB?: string } = {}) {
   const s = blatt(320, 'Seilwinde mit Welle in zwei Lagern');
-  const k = 400 / p.l, xA = 120, X = (v: number) => xA + v * k, xB = X(p.l), xT = X(p.a), yG = 300;
+  const k = 380 / p.l, xA = 120, X = (v: number) => xA + v * k, xB = X(p.l), xT = X(p.a), yG = 300;
   const dr = Math.max(26, Math.min(48, p.d * 0.16));
   const y = Math.max(100, dr + 72); // Platz für die Masse über der Trommel
   boden(s, 40, yG, 560, 12);
@@ -170,7 +170,7 @@ export function winde(p: { l: number; a: number; d: number; m: number }, o: { M?
   for (let i = -30; i <= 30; i += 10) line(s, xT + i, y - dr, xT + i, y + dr, { stroke: '#b0923f' });
   s.append(el('rect', { x: xA - 110, y: y - 26, width: 56, height: 52, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND }));
   txt(s, xA - 82, y + 44, 'Motor', { 'font-size': 15, 'text-anchor': 'middle' });
-  txt(s, xA - 110, y - 34, o.M ?? 'M = ?', { fill: C.M, 'font-weight': 600, 'font-size': 16 }); // ab linker Motorkante
+  txt(s, xA - 110, y - 50, o.M ?? 'M = ?', { fill: C.M, 'font-weight': 600, 'font-size': 16 }); // ab linker Motorkante, über «A»
   seil(s, xT + 30, y + dr, xT + 30, y + 130);
   kiste(s, xT + 8, y + 130, 44, 40);
   txt(s, xT + 58, y + 156, `m = ${p.m} kg`, { 'font-size': 16 });
@@ -181,7 +181,7 @@ export function winde(p: { l: number; a: number; d: number; m: number }, o: { M?
   massH(s, xA, xT + 30, y - dr - 24, `a = ${p.a}`, y - dr);
   massH(s, xA, xB, y - dr - 46, `l = ${p.l}`, y - 16);
   txt(s, xT + 50, y + dr + 18, `d = ${p.d} mm`, { fill: C.L, 'font-size': 16 });
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Anhänger an der Kupplung (A) mit Achse (B). */
@@ -213,7 +213,7 @@ export function anhaenger(
   massH(s, xA, xB, yG + 34, `l = ${fmt(p.l)} m`, yG - 2);
   massH(s, xA, X(p.x), 28, o.xlab ?? `x = ${fmt(p.x)} m`, yK - 110);
   massH(s, xA, xL, yG + 52, `${fmt(p.xL)} m`, yG - 2);
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Umlenkrolle, Seil links und oben, Pendelstange schräg zum Boden. */
@@ -263,7 +263,7 @@ export function hebelFeder(
   kraft(s, xA, y + 108, xA, y + 66, o.FA ?? 'F_A = ?', xA + 9, y + 100);
   massH(s, xL, xA, y + 130, `${p.a}`, y + 12);
   massH(s, xA, xR, y + 130, `${p.b}`, y + 12);
-  return s;
+  return gross(s, 15); // am Handy sonst unter 9 px
 }
 
 /** Winkelhebel: Lager A, waagrechte Kraft F am Abstand h, senkrechte Kraft F_1 am Abstand c. */
@@ -313,7 +313,7 @@ export function ersatzbildB(
 ) {
   const st = o.stufe ?? 2;
   const s = blatt(330, 'Ersatzbild mit Drehpunkt in B');
-  const k = 440 / p.l, X = (v: number) => 100 + v * k, y = 110, XA = X(0), XB = X(p.l), X1 = X(p.a), XG = X(p.l / 2);
+  const k = 400 / p.l, X = (v: number) => 120 + v * k, y = 110, XA = X(0), XB = X(p.l), X1 = X(p.a), XG = X(p.l / 2);
   line(s, XA - 10, y, XB + 10, y, { 'stroke-width': 3 });
   kraft(s, XA, y + 70, XA, y + 4, o.FA ?? 'F_A', XA - 12, y + 60, { 'text-anchor': 'end' });
   kraft(s, XB, y + 70, XB, y + 4, o.FB ?? 'F_B', XB + 12, y + 60);
@@ -333,5 +333,5 @@ export function ersatzbildB(
     massH(s, X1, XB, y + 150, `l_1 = ${fmt(p.l - p.a)} m`, y + 6, y + 6);
     massH(s, XA, XB, y + 190, `l_A = ${fmt(p.l)} m`, y + 6, y + 6);
   }
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }

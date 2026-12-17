@@ -1,6 +1,6 @@
 // Bauteilbilder für das Kapitel Umfangskraft.
 import {
-  C, balken, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, mittellinie, moment, radSeite, ref, scheibe, seil, txt, zahnrad, strichpunkt } from '../../../core/draw/svg';
+  C, balken, blatt, boden, bolzen, el, geschw, gross, kiste, kraft, line, massH, massV, mittellinie, moment, radSeite, ref, scheibe, seil, txt, zahnrad, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 const gl = (s: SVGSVGElement, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
@@ -74,7 +74,7 @@ export function velo(p: { F: number; l: number; d1: number; d2: number; D: numbe
   if (!o.nurKette) kraft(s, c2 + 6, cy + R + 7, c2 - 95, cy + R + 7, 'F_A = ?', c2 - 100, cy + R + 30);
   massH(s, c1 - lk, c1, cy + 70, `l = ${p.l}`, cy + 10);
   txt(s, 20, 24, `Kettenblatt d_1 = ${p.d1} · Ritzel d_2 = ${p.d2} · Hinterrad D = ${p.D}`, { 'font-size': 14, fill: C.L });
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Zahnradpaar mit Zähnezahlen und Modul. */
@@ -115,7 +115,7 @@ export function zahnriemen(p: { z1: number; z2: number; M1: number }, o: { M2?: 
   txt(s, c2, cy - r2 - 14, `z_2 = ${p.z2}`, { 'text-anchor': 'middle' });
   gl(s, c1 - r1 - 12, cy + 5, `M_1 = ${p.M1} N·m`, { 'text-anchor': 'end' });
   gl(s, c2 + r2 + 8, cy + 6, o.M2 ?? 'M_2 = ?');
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Schneckengetriebe: Motor, Schnecke, Schneckenrad. */
@@ -183,7 +183,7 @@ export function verdichter(p: { M1: number; d1: number; i: number }) {
   gl(s, 24, 56, 'M_2 = ?');
   txt(s, 24, 80, `i = ${fmt(p.i)}`, { 'font-size': 14 });
   massH(s, c2 - r, c2 + r, 300, `d_w1 = ${p.d1}`, cy);
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Räderwinde: Kurbel, Ritzel, grosses Zahnrad mit Seiltrommel. */
@@ -234,14 +234,14 @@ export function pkw(p: { M: number; n: number; rR: number }, o: { Fu?: string } 
   txt(s, xr + 10, yG + 28, o.Fu ?? 'F_u = ?', { fill: C.F, 'font-weight': 600, 'font-size': 17 });
   massV(s, yG - rR, yG, xr + rR + 70, `r_R = ${p.rR}`, xr + 4);
   gl(s, 90, 40, `M = ${p.M} N·m bei n = ${p.n}/min`, { 'font-size': 17 });
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Hubwerk mit zweistufigem Getriebe (Seitenansicht). */
 export function hubwerk(p: { z1: number; z2: number; z3: number; z4: number; dT: number; n: number; FG: number }) {
   const s = blatt(335, 'Hubwerk mit zweistufigem Getriebe');
   const k = 0.9, r1 = p.z1 * k, r2 = p.z2 * k, r3 = p.z3 * k, r4 = p.z4 * k;
-  const y3 = 80, y2 = y3 + r3 + r4, y1 = y2 + r1 + r2, xg1 = 330, xg2 = 430, rT = Math.min(58, (p.dT / 2) * 0.4);
+  const y3 = 84, y2 = y3 + r3 + r4, y1 = y2 + r1 + r2, xg1 = 330, xg2 = 430, rT = Math.min(58, (p.dT / 2) * 0.4);
   ([[y3, 40, xg1 + 30], [y2, xg1 - 30, xg2 + 30], [y1, xg2 - 30, 520]] as const).forEach(([y, a, b]) =>
     line(s, a, y, b, y, { stroke: '#555', 'stroke-width': 6 }));
   s.append(el('rect', { x: 60, y: y3 - rT, width: 110, height: 2 * rT, rx: 4, fill: C.HOLZ, stroke: '#555' }));
@@ -265,7 +265,7 @@ export function hubwerk(p: { z1: number; z2: number; z3: number; z4: number; dT:
   geschw(s, 100, 240, 100, 200, 'v = ?', 108, 226, { 'font-size': 16 });
   massV(s, y3 - rT, y3 + rT, 34, `ø${p.dT}`, 60);
   gl(s, 200, y3 + rT + 30, 'M_T = ?');
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Welle mit Motor, Zahnrad und zwei Lagern. */
@@ -293,7 +293,7 @@ export function welle(p: { M: number; d: number; l: number; a: number }, o: { Fu
   kraft(s, xB, y + 70, xB, y + 20, tB, bLinks ? xB - 26 : xB + 26, y + 62, { 'font-size': 16, ...(bLinks ? { 'text-anchor': 'end' } : {}) });
   massH(s, xA, xZ, 298, `a = ${p.a}`, y + 16);
   massH(s, xA, xB, 30, `l = ${p.l}`, y - 16);
-  return s;
+  return gross(s, 16); // am Handy sonst unter 9 px
 }
 
 /** Seiltrommel und Zahnrad auf einer Welle (Frontansicht). */
