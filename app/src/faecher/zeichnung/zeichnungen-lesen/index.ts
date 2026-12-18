@@ -2,6 +2,8 @@ import type { Kapitel } from '../../../core/types';
 import { ANGABEN_TASKS, BLECH_TASKS, HEBEL_TASKS, VORRICHTUNG_TASKS, WELLE_TASKS } from './aufgaben';
 import { bohrvorrichtung, einzelheitX, schriftfeld, welleAnsicht } from './bilder';
 import { blechHebel, gehaeuse, schwenkhebel } from './bilder-hebel';
+import { ZUSAMMENBAU_TASKS } from './aufgaben-zusammenbau';
+import { lagerung } from './bilder-zusammenbau';
 
 // Kapitel «Zeichnungen lesen» (Paket P37) nach Normen-Auszug Kap. 8 «Zeichnungsbeispiele» (S. 468–516).
 // Eigene Bauteile: Antriebswelle (wie 8.2.6 Welle), Bohrvorrichtung (8.2.7), Schwenkhebel (8.2.15/8.2.16), Blechhebel (8.2.19).
@@ -23,6 +25,7 @@ export const zeichnungenLesen: Kapitel = {
     { id: 'vorrichtung', title: 'Gruppenzeichnung: Bohrvorrichtung', ziel: 'Du benennst die Teile einer Gruppenzeichnung, kennst Schnittregeln und Stückliste und rechnest die Passungen der Bohrbuchse.' },
     { id: 'schwenkhebel', title: 'Explosionsdarstellung und Rohteil: Schwenkhebel', ziel: 'Du liest eine Explosionsdarstellung, leitest die Montagereihenfolge ab und unterscheidest Rohteil- und Fertigteilzeichnung.' },
     { id: 'blech', title: 'Blechteil: Hebel und Abwicklung', ziel: 'Du liest ein gebogenes Blechteil mit Abwicklung, die Angabe zum thermischen Schnitt und rechnest die gestreckte Länge.' },
+    { id: 'zusammenbau', title: 'Zusammenbau lesen: Lagerung und Kupplung', ziel: 'Du liest Gruppenzeichnungen im Schnitt und Halbschnitt: Teile, Schraffur, ungeschnittene Normteile, geschwärzte Dichtungen und vereinfachte Wälzlager.', hilfreich: ['vorrichtung'] },
     { id: 'angaben', title: 'Schriftfeld und allgemeine Angaben', ziel: 'Du liest Schriftfeld, Massstab, Änderungen, Allgemeintoleranz, allgemeine Oberfläche und Kantenangaben.' },
   ],
   begriffe: [
@@ -33,6 +36,7 @@ export const zeichnungenLesen: Kapitel = {
     { wort: 'Explosionsdarstellung', erkl: 'Alle Teile einer Baugruppe auseinandergezogen auf ihrer Montageachse. Für Montageanleitung und Ersatzteilkatalog (NA S. 474).', frage: 'Wie heisst die Darstellung, die alle Teile auseinandergezogen auf der Montageachse zeigt?', bild: () => schwenkhebel() },
     { wort: 'Rohteilzeichnung', erkl: 'Zeichnung des Teils vor der Bearbeitung, z. B. als Gussteil mit Formschrägen, Gussradien und Bearbeitungszugaben.', frage: 'Wie heisst die Zeichnung eines Gussteils vor der Bearbeitung?', bild: () => gehaeuse('roh') },
     { wort: 'Abwicklung', erkl: 'Blechteil flach ausgebreitet, vor dem Biegen. Biegelinien als schmale Volllinien. Die Gesamtlänge wird oft nicht bemasst.', frage: 'Wie heisst die flach ausgebreitete Darstellung eines Blechteils vor dem Biegen?', bild: () => blechHebel({ a: 80, b: 40, s: 3, r: 3 }) },
+    { wort: 'Schmale Schnittfläche', erkl: 'Sehr dünne geschnittene Fläche, z. B. ein O-Ring oder eine Flachdichtung. Sie darf geschwärzt statt schraffiert werden (NA S. 54).', frage: 'Wie heisst eine sehr dünne geschnittene Fläche, die man schwarz ausfüllen darf?', bild: () => lagerung({ nummern: ['oring'] }) },
     { wort: 'Bohrbuchse', erkl: 'Gehärtete Hülse in der Bohrvorrichtung. Führt den Bohrer genau an die richtige Stelle. Innen z. B. F7, aussen n6.', frage: 'Wie heisst die gehärtete Hülse, die in einer Vorrichtung den Bohrer führt?' },
     { wort: 'Katalogteil', erkl: 'Fertig eingekauftes Teil. Man zeichnet es nicht selbst und verzichtet auf die Herstellbemassung.', frage: 'Wie heisst ein fertig eingekauftes Teil ohne eigene Fertigungszeichnung?' },
     { wort: 'Änderungsindex', erkl: 'Buchstabe A, B, C … im Änderungsfeld. Jede Änderung bekommt den nächsten Buchstaben. Es gilt der neueste Stand.', frage: 'Wie heisst der Buchstabe, der jede Änderung einer Zeichnung kennzeichnet?' },
@@ -47,5 +51,5 @@ export const zeichnungenLesen: Kapitel = {
     falle: 'Eigene Angaben gehen immer vor die Sammelangabe beim Schriftfeld. Und: Die Masszahl ist immer das wirkliche Mass.',
     test: 'Zuerst Schriftfeld lesen (Teil, Werkstoff, Massstab), dann Ansichten, dann Masse und Toleranzen.',
   },
-  aufgaben: [...WELLE_TASKS, ...ANGABEN_TASKS, ...VORRICHTUNG_TASKS, ...HEBEL_TASKS, ...BLECH_TASKS],
+  aufgaben: [...WELLE_TASKS, ...ANGABEN_TASKS, ...VORRICHTUNG_TASKS, ...ZUSAMMENBAU_TASKS, ...HEBEL_TASKS, ...BLECH_TASKS],
 };
