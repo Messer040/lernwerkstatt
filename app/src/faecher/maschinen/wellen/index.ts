@@ -18,10 +18,10 @@ export const wellen: Kapitel = {
     { name: 'Kerbwirkung', f: 'Spannungsspitze an Absätzen, Nuten, Bohrungen, Rissen', g: 'Abhilfe: grosse Radien, feine Oberfläche, Kerben dorthin, wo das Moment klein ist' },
     { name: 'Bauarten (FK S. 465–466)', f: 'Antriebs- und Getriebewellen · Spindeln · Gelenkwellen · Kurbel- und Nockenwellen', g: 'Spindeln der Drehmaschine: Hauptspindel, Leitspindel (Gewinde), Zugspindel (Vorschub). Achsen: feststehend oder umlaufend, kleine feststehende Achse = Gelenkbolzen' },
     { name: 'Torsion (TB S. 43)', f: 'τ_t = M_t : W_p · W_p = π · d³ : 16', g: 'M_t = P : (2 · π · n). τ_t darf τ_t zul nicht überschreiten. Lange Wellen, Kurbel- und Nockenwellen: mehr als zwei Lager' },
-    { name: 'Hohlwelle', f: 'Masse ~ D² − d² · Festigkeit ~ (D⁴ − d⁴) : D', g: 'Viel leichter, fast gleich fest' },
+    { name: 'Hohlwelle (TB S. 46)', f: 'W = π · (D⁴ − d⁴) : (32 · D) · W_p = π · (D⁴ − d⁴) : (16 · D)', g: 'Vollwelle: W = π · D³ : 32, W_p = π · D³ : 16. Die Hohlwelle ist viel leichter und fast gleich fest (MW 4.1.1)' },
     { name: 'Axial sichern', f: 'Wellenschulter · Distanzhülse · Sicherungsring · Nutmutter', g: 'Bolzen: Kopf, Splint, Sicherungsring, Mutter, Achshalter. Ringnuten sind scharfe Kerben, nur am wenig belasteten Wellenende' },
     { name: 'Zapfen', f: 'Stirnzapfen · Halszapfen · Kurbelzapfen', g: 'Tragzapfen radial, Stützzapfen axial. Zylindrisch (Laufzapfen), kegelig (Ruhezapfen), Kugelzapfen' },
-    { name: 'Fest-/Loslager', f: 'Δl = α · l · ΔT', g: 'α Stahl ≈ 0,000012 1/K. Festlager: radial + ganze Axialkraft. Loslager: nur radial, lässt Δl zu' },
+    { name: 'Fest-/Loslager', f: 'Δl = α_l · l₁ · Δt (TB S. 51)', g: 'α_l Stahl, unlegiert = 0,0000119 1/°C (TB S. 125). Festlager: radial + ganze Axialkraft. Loslager: nur radial, lässt Δl zu' },
   ],
   karten: [
     { id: 'grund', title: 'Welle oder Achse', ziel: 'Du unterscheidest Welle, feststehende und umlaufende Achse und nennst ihre Beanspruchung.' },

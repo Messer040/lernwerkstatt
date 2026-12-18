@@ -1,10 +1,16 @@
 // Aufgaben «Wellen und Achsen» (Maschinentechnik, Buch Kap. 4.1). Stil der Prüfungen: Wissensfragen plus wenige Rechnungen.
 import { task, type Task } from '../../../core/types';
-import { fmt, pick, rng } from '../../../core/zahl';
-import { eq } from '../../../core/text';
+import { fmt, mischen, pick, rng } from '../../../core/zahl';
+import { eq, l } from '../../../core/text';
+import { WERKSTOFF, aenderung, alphaText } from '../pressverband/daten';
 import { reihen, wahl, type P } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import * as B from './bilder';
-import { mischen } from '../../../core/zahl';
+
+/** Vollwelle und Hohlwelle nach TB S. 46: W = π · D³ : 32, W = π · (D⁴ − d⁴) : (32 · D). Verluste in %. */
+export const hohl = (D: number, d: number) => {
+  const Wv = (Math.PI * D ** 3) / 32, Wh = (Math.PI * (D ** 4 - d ** 4)) / (32 * D);
+  return { Wv, Wh, mw: (d / D) ** 2 * 100, ww: ((Wv - Wh) / Wv) * 100 };
+};
 
 const SZENE: Record<B.Szene, string> = { welle: 'Welle', fest: 'Feststehende Achse', umlauf: 'Umlaufende Achse' };
 const SZ_WHY: Record<B.Szene, string> = {
@@ -13,6 +19,8 @@ const SZ_WHY: Record<B.Szene, string> = {
   umlauf: 'Die Achse dreht mit den Rädern, leitet aber kein Drehmoment weiter. Sie trägt nur.',
 };
 const SZENEN: B.Szene[] = ['welle', 'fest', 'umlauf'];
+/** α_l Stahl, unlegiert (TB S. 125, gleich wie RB S. 131). */
+const A = WERKSTOFF.stahl.a;
 
 const FALL = ['Belastungsfall I (statisch, ruhend)', 'Belastungsfall II (dynamisch schwellend)', 'Belastungsfall III (dynamisch wechselnd)'];
 const FALL_WHY = [
@@ -239,38 +247,45 @@ export const AUFGABEN: Task[] = [
 
   // ================= Karte arten: Wellenarten =================
   task({
-    id: 'w12', karte: 'arten', stufe: 2, familie: 'rechnen',
+    id: 'w12', karte: 'arten', stufe: 2, familie: 'rechnen', src: 'nach Tabellenbuch Metall S. 46 (Widerstandsmomente) und Machine World 4.1.1',
     title: 'Hohlwelle statt Vollwelle',
     gen: () => {
       const D = pick([40, 50, 60, 80, 100]);
-      const d = Math.round(D * pick([0.5, 0.6, 0.7]));
-      return { D, d };
+      return { D, d: Math.round(D * pick([0.5, 0.6, 0.7])) };
     },
     draw: (p) => B.querschnitte({ D: `D = ${p.D}`, d: `d = ${p.d}` }),
-    text: (p) => `Eine Vollwelle mit D = ${p.D} mm wird durch eine Hohlwelle ersetzt. Aussen bleibt D = ${p.D} mm, die Bohrung hat d = ${p.d} mm. Die Masse ist proportional zur Fläche (D² − d²). Die Festigkeit gegen Biegung ist proportional zu (D⁴ − d⁴) : D. Um wie viel Prozent sinken a) die Masse und b) die Festigkeit?`,
+    text: (p) => `Eine Vollwelle mit ${l(`D = ${p.D} mm`)} wird ausgebohrt: ${l(`d = ${p.d} mm`)}, aussen bleibt D gleich. Die Masse hängt von der Fläche ab, die Biegefestigkeit vom axialen Widerstandsmoment W (Tabellenbuch). a) Wie gross ist W der Vollwelle? b) Wie gross ist W der Hohlwelle? c) Um wie viel Prozent sinkt die Masse? d) Um wie viel Prozent sinkt W?`,
     asks: (p) => {
-      const k = p.d / p.D;
+      const { Wv, Wh, mw, ww } = hohl(p.D, p.d);
       return [
-        { k: 'a) Masse weniger', unit: '%', v: k * k * 100, d: 1, tol: 0.06 / (k * k * 100) },
-        { k: 'b) Festigkeit weniger', unit: '%', v: k ** 4 * 100, d: 1, tol: 0.06 / (k ** 4 * 100) },
+        { k: 'a) W Vollwelle', unit: 'mm³', v: Wv, d: 0 },
+        { k: 'b) W Hohlwelle', unit: 'mm³', v: Wh, d: 0 },
+        { k: 'c) Masse weniger', unit: '%', v: mw, d: 1, tol: 0.06 / mw },
+        { k: 'd) W weniger', unit: '%', v: ww, d: 1, tol: 0.06 / ww },
       ];
     },
     fehler: (p) => {
-      const k = p.d / p.D;
+      const { Wv, Wh, mw, ww } = hohl(p.D, p.d);
+      const W2 = (x: number) => (Math.PI * x ** 3) / 32;
       return [
-        { ask: 0, v: (1 - k * k) * 100, msg: 'Das ist die Masse, die bleibt. Gefragt ist, um wie viel sie sinkt.' },
-        { ask: 1, v: (1 - k ** 4) * 100, msg: 'Das ist die Festigkeit, die bleibt. Gefragt ist, um wie viel sie sinkt.' },
-        { ask: 0, v: k * 100, msg: 'Die Fläche hängt vom Quadrat ab: (d : D)².' },
-      ].filter((f) => Math.abs(f.v - (f.ask === 0 ? k * k * 100 : k ** 4 * 100)) > 1);
+        { ask: 0, v: (Math.PI * p.D ** 3) / 16, msg: 'Das ist W_p für Torsion. Für Biegung gilt W = π · D³ : 32.' },
+        { ask: 1, v: Wv - W2(p.d), msg: 'Nicht W aussen minus W innen. Richtig: W = π · (D⁴ − d⁴) : (32 · D).' },
+        { ask: 1, v: (Math.PI * (p.D ** 4 - p.d ** 4)) / 32, msg: 'Am Schluss noch durch D teilen: W = π · (D⁴ − d⁴) : (32 · D).' },
+        { ask: 2, v: 100 - mw, msg: 'Das ist die Masse, die bleibt. Gefragt ist, um wie viel sie sinkt.' },
+        { ask: 3, v: 100 - ww, msg: 'Das ist das W, das bleibt. Gefragt ist, um wie viel es sinkt.' },
+        { ask: 3, v: mw, msg: 'Das ist der Verlust an Masse. W hängt von d⁴ ab, nicht von d².' },
+      ].filter((f) => Math.abs(f.v - [Wv, Wh, mw, ww][f.ask]) > 0.03 * [Wv, Wh, mw, ww][f.ask]);
     },
-    tipps: (p) => ['Vergleiche Hohlwelle und Vollwelle als Verhältnis.', `Masse: verloren ist der Anteil d² : D² = ${p.d}² : ${p.D}².`, `Festigkeit: verloren ist der Anteil d⁴ : D⁴ = ${p.d}⁴ : ${p.D}⁴.`],
+    tipps: () => ['Tabellenbuch, Widerstandsmomente: Kreis und Kreisring.', 'Vollwelle W = π · D³ : 32. Hohlwelle W = π · (D⁴ − d⁴) : (32 · D).', 'Masse: Die Bohrung nimmt den Anteil d² : D² weg. Für W: (W_voll − W_hohl) : W_voll · 100 %.'],
     loesung: (p) => {
-      const k = p.d / p.D;
+      const { Wv, Wh, mw, ww } = hohl(p.D, p.d);
       return [
-        `Verhältnis k = d : D = ${p.d} : ${p.D} = ${fmt(k, 3)}`,
-        `a) ${eq('Masse weniger = k² · 100 % = ' + fmt(k * k * 100, 1) + ' %')}`,
-        `b) ${eq('Festigkeit weniger = k⁴ · 100 % = ' + fmt(k ** 4 * 100, 1) + ' %')}`,
-        'Fazit: Die Hohlwelle spart viel Masse und verliert nur wenig Festigkeit. Der Werkstoff innen trägt kaum mit.',
+        `a) ${eq(`W = π · D³ : 32 = π · (${p.D} mm)³ : 32 = ${fmt(Wv, 0)} mm³`)}`,
+        `b) ${eq(`W = π · (D⁴ − d⁴) : (32 · D) = π · (${p.D}⁴ − ${p.d}⁴) mm⁴ : (32 · ${p.D} mm) = ${fmt(Wh, 0)} mm³`)}`,
+        `c) ${eq(`Masse weniger = d² : D² · 100 % = ${p.d}² : ${p.D}² · 100 % = ${fmt(mw, 1)} %`)}`,
+        `d) ${eq(`W weniger = (${fmt(Wv, 0)} − ${fmt(Wh, 0)}) : ${fmt(Wv, 0)} · 100 % = ${fmt(ww, 1)} %`)}`,
+        `Fazit: ${fmt(mw, 0)} % leichter, aber nur ${fmt(ww, 0)} % weniger fest. Der Werkstoff innen trägt kaum mit. Genau das sagt Machine World 4.1.1: viel weniger Gewicht, wenig weniger Festigkeit.`,
+        'Für Torsion gilt dasselbe mit 16 statt 32: W_p = π · (D⁴ − d⁴) : (16 · D).',
       ];
     },
   }),
@@ -398,28 +413,30 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => [`${p.L[p.i][1]}.`, p.L[p.i][2]],
   }),
   task({
-    id: 'w20', karte: 'zapfen', stufe: 3, familie: 'kette',
+    id: 'w20', karte: 'zapfen', stufe: 3, familie: 'kette', src: 'nach Tabellenbuch Metall S. 51 (Längenänderung) und S. 125 (α_l Stahl)',
     title: 'Fest- und Loslager: Wärmedehnung',
     gen: () => ({ L: pick([400, 500, 600, 800, 1000, 1200]), dT: pick([30, 40, 50, 60, 70]), ...reihen() }),
-    draw: (p) => B.festLos({ L: `l = ${p.L}`, dl: 'Δl = ?' }),
-    text: (p) => `Eine Stahlwelle hat zwischen den Lagern die Länge l = ${p.L} mm. Im Betrieb wird sie um ΔT = ${p.dT} K wärmer. Längenausdehnungskoeffizient Stahl: α = 0,000012 1/K. a) Wie viel länger wird die Welle? b) Welches Lager muss das zulassen?`,
+    draw: (p) => B.festLos({ L: `l₁ = ${p.L}`, dl: 'Δl = ?' }),
+    text: (p) => `Eine Welle aus unlegiertem Stahl hat zwischen den Lagern die Länge ${l(`l₁ = ${p.L} mm`)}. Im Betrieb wird sie um Δt = ${p.dT} °C wärmer. Längenausdehnungskoeffizient aus dem Tabellenbuch: α_l = ${alphaText(A)} 1/°C. a) Wie viel länger wird die Welle? b) Welches Lager muss das zulassen?`,
     asks: (p) => {
-      const dl = 0.000012 * p.L * p.dT;
+      const dl = aenderung(A, p.L, p.dT);
       return [
         { k: 'a) Δl', unit: 'mm', v: dl, d: 3, tol: 0.0006 / dl },
         wahl('b) Lager', p.o[0], 'Das Loslager', [['Das Festlager', 'Das Festlager hält die Welle axial fest. Es darf nicht verschieben.'], ['Beide Lager je zur Hälfte', 'Dann wäre die Welle axial nicht mehr bestimmt.']]),
       ];
     },
     fehler: (p) => [
-      { ask: 0, v: 0.000012 * (p.L / 1000) * p.dT, msg: 'Die Länge in mm einsetzen, dann kommt Δl in mm heraus.' },
+      { ask: 0, v: aenderung(A, p.L / 1000, p.dT), msg: 'Die Länge in mm einsetzen, dann kommt Δl in mm heraus.' },
+      { ask: 0, v: aenderung(A, p.L, p.dT + 273), msg: 'Δt ist eine Temperaturdifferenz: 1 °C Unterschied = 1 K Unterschied. Nicht 273 dazuzählen.' },
     ],
-    tipps: (p) => ['Formel: Δl = α · l · ΔT.', `Δl = 0,000012 1/K · ${p.L} mm · ${p.dT} K`, 'Ein Lager hält fest, das andere muss die Dehnung zulassen.'],
+    tipps: (p) => ['Tabellenbuch, Längenänderung: Δl = α_l · l₁ · Δt.', `Δl = ${alphaText(A)} 1/°C · ${p.L} mm · ${p.dT} °C`, 'Ein Lager hält fest, das andere muss die Dehnung zulassen.'],
     loesung: (p) => {
-      const dl = 0.000012 * p.L * p.dT;
+      const dl = aenderung(A, p.L, p.dT);
       return [
-        `a) ${eq('Δl = α · l · ΔT = 0,000012 1/K · ' + p.L + ' mm · ' + p.dT + ' K = ' + fmt(dl, 3) + ' mm')}`,
+        `a) ${eq(`Δl = α_l · l₁ · Δt = ${alphaText(A)} 1/°C · ${p.L} mm · ${p.dT} °C = ${fmt(dl, 3)} mm`)}`,
         'b) Das Loslager lässt die Längenänderung zu. Es nimmt nur radiale Kräfte auf.',
         'Das Festlager fixiert die Welle axial. Es nimmt radiale Kräfte und die ganze Axialkraft auf.',
+        `α_l für Stahl, unlegiert: ${alphaText(A)} 1/°C (Tabellenbuch, Stoffwerte). Mehr dazu im Kapitel Pressverband.`,
       ];
     },
   }),

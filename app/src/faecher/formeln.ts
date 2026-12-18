@@ -478,8 +478,8 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     u31: ['z_1 + z_2 = 2 · a : m', 'i = z_2 : z_1', 'n_ab = n_1 : i', 'M_ab = M_1 · i'],
   },
   'maschinen/wellen': {
-    w12: ['k = d : D', 'Masse weniger = k²', 'Festigkeit weniger = k⁴'],
-    w20: ['Δl = α · l · ΔT'],
+    w12: ['W = π · D³ : 32', 'W = π · (D⁴ − d⁴) : (32 · D)', 'Masse weniger = d² : D² · 100 %'],
+    w20: ['Δl = α_l · l₁ · Δt'],
   },
   'maschinen/lagerarten': {
     la14: ['d = Kennzahl · 5'],
