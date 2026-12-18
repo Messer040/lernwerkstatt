@@ -25,6 +25,7 @@ F4 bis F6 gehören zu den Projektaufgaben in Machine World. Im Buch steht keine 
 - **F13 Einführfase:** 2–3 mm (Unterricht) oder 2–5 mm (Machine World)?
 - **F14 Biegen:** Gilt die Faustregel v ≈ 2 · s (Aufgabe b4)? In den Büchern steht sie nicht.
 - **F16 Pfeilrichtung im Lager (Prüfung Nr. 9, la79–la82):** Die App zeichnet die Kraft der Welle auf das Lager, der Pfeil zeigt von aussen auf das Lager, beim Kegelrollenlager zur schmalen Seite der Rolle. Zeichnet der Lehrer das so? In Klausur 2, Machine World und Fachkunde keine eindeutige Regel gefunden.
+- **F17 Drehmoment mit r statt l?** Der Lehrer schreibt M = F · r und r' = r · sin α, das Tabellenbuch M = F · l. Die App rechnet mit l, r und r' stehen nur in der Formelkarte «Schräge Kraft (Tafel)». Alles auf r umstellen (über 30 Aufgaben und Bilder)?
 
 ## Gestellte Fragen (beantwortet)
 
