@@ -9,7 +9,6 @@ import { BEGRIFFE_MATHE } from './mathe/karteikarten';
 import { BEGRIFFE_FERTIGUNG } from './fertigung/karteikarten';
 import { BEGRIFFE_STEUERUNG } from './steuerung/karteikarten';
 import { BEGRIFFE_ZEICHNUNG } from './zeichnung/karteikarten';
-import { vierBezuege } from './zeichnung/bezuege/bilder';
 
 const b = (wort: string, erkl: string): Begriff => ({ wort, erkl });
 
@@ -330,40 +329,7 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Spannungsverhältnis S', 'S = σ_u : σ_o. Ruhend 1, schwellend 0, wechselnd −1 (Tabellenbuch).'),
     b('Grenzspannung σ_grenz', 'Name im Tabellenbuch für σ_lim: R_e, R_m, σ_dF, σ_bF, τ_tF oder τ_aF.'),
   ],
-  // ---------------- Zeichnungstechnik ----------------
-  geotol: [
-    b('Toleranzindikator', 'Rahmen mit Symbol, Toleranzwert und Bezügen (früher Toleranzrahmen).'),
-    b('Toleranzzone', 'Raum, in dem das tolerierte Element liegen muss.'),
-    b('Hinweislinie mit Hinweispfeil', 'Verbindet den Toleranzindikator mit dem tolerierten Element. Fläche: Pfeil auf die Kontur, mind. 4 mm neben dem Masspfeil. Achse oder Mittelebene: in Verlängerung der Masslinie (Normen-Auszug 2.13.3.1).'),
-    b('Formtoleranz', 'Ohne Bezug: Geradheit, Ebenheit, Rundheit, Zylindrizität, Linien- und Flächenprofil.'),
-    b('Richtungstoleranz', 'Mit Bezug: Parallelität, Rechtwinkligkeit, Neigung.'),
-    b('Ortstoleranz', 'Mit Bezug: Position, Koaxialität, Symmetrie.'),
-    b('Lauftoleranz', 'Mit Bezug: Rundlauf, Planlauf, Gesamtlauf.'),
-    b('TED-Mass', 'Theoretisch genaues Mass im Rechteck, ohne Toleranz.'),
-  ],
-  bezuege: [
-    b('Bezug', 'Ideales Element (Ebene, Achse), von dem aus gemessen wird.'),
-    b('Bezugselement', 'Reale Fläche oder Achse am Werkstück, aus der der Bezug entsteht.'),
-    b('Primärbezug', 'Erster Bezug im Indikator. Bestimmt die Lage am stärksten.'),
-    b('Sekundär-, Tertiärbezug', 'Zweiter und dritter Bezug. Sie legen die restlichen Freiheitsgrade fest.'),
-    b('Bezugsstelle', 'Punkt, Linie oder kleine Fläche, an der das Teil für den Bezug aufliegt.'),
-    {
-      wort: 'Bezugsbuchstabe',
-      erkl: 'Grossbuchstabe im Bezugsrahmen, z. B. A. Derselbe Buchstabe steht im Toleranzindikator im Bezugsfeld.',
-      frage: 'Wie heisst der Grossbuchstabe, der ein Bezugselement kennzeichnet und im Toleranzindikator wiederholt wird?',
-      merk: '<b>I, O, Q und X</b> nicht als Bezugsbuchstaben verwenden: Man kann sie falsch lesen, z. B. als 1, 0 oder × (Normen-Auszug S. 137, Fussnote).',
-      falle: 'Beim Weiterzählen aufpassen: Nach H kommt nicht I, sondern J. Nach N kommt nicht O, sondern P.',
-      bild: () => vierBezuege(['A', 'B', 'C', 'X'], 3),
-    },
-    b('Freiheitsgrad', 'Mögliche Bewegung: drei Verschiebungen und drei Drehungen.'),
-  ],
-  werkstatt: [
-    b('Symbolfeld', 'Erstes Feld im Indikator mit dem Symbol der Eigenschaft.'),
-    b('Toleranzfeld', 'Feld mit dem Toleranzwert, evtl. mit ⌀ und Modifikatoren.'),
-    b('Bezugsfeld', 'Felder mit den Bezugsbuchstaben: Primär | Sekundär | Tertiär.'),
-    b('Modifikator Ⓜ', 'Maximum-Material-Bedingung: Bei kleinerem Material wächst die Toleranz.'),
-    b('CZ', 'Kombinierte Zone: Mehrere Elemente teilen eine Toleranzzone.'),
-  ],
+  // Zeichnungstechnik: Karten in zeichnung/karteikarten.ts oder im index.ts des Kapitels
 };
 
 // Neue Prüfungsfragen-Karten (03.12., Physik 04.12., Zeichnung 18.12.) ersetzen die alten Einträge dieser Kapitel.

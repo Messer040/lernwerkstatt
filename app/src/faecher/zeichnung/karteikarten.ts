@@ -10,7 +10,8 @@ import { winkelgetriebe, welle } from './zusammenstellung/bilder';
 import { rwdrSymbol, sicherungsring } from './zusammenstellung/normteile';
 import { hierarchie, massmerkmale } from './gps-grundsaetze/bilder';
 import { welleSpez } from './gps-grundsaetze/bilder14405';
-import { nurRahmen } from './bezuege/bilder';
+import { aufnahme321, bezugElement, freiheitsgrade, nurRahmen, vierBezuege } from './bezuege/bilder';
+import { rundlaufBild } from './geometrische-tolerierung/pruefbilder';
 import { z } from '../../core/gps';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
@@ -147,5 +148,82 @@ export const BEGRIFFE_ZEICHNUNG: Record<string, Begriff[]> = {
     q('Welche Bedingung erlaubt eine grössere geometrische Toleranz, wenn das Teil weniger Material hat als beim Maximum-Material-Mass?', 'Maximum-Material-Bedingung Ⓜ',
       'Das Symbol Ⓜ steht direkt hinter dem Toleranzwert. Weicht das Istmass vom Maximum-Material-Mass ab, darf die Lage um diesen Betrag mehr abweichen. Die Paarung bleibt sicher (NA S. 130).',
       { merk: 'Bohrung: MMVS = MMS − t. Welle: MMVS = MMS + t.', bsp: 'Durchgangsbohrungen für Schrauben: Grössere Bohrung = mehr Lagefehler erlaubt.', bild: () => nurRahmen([z('position', '0,1', ['A'], { zone: '⌀', mod: ['M'] })], 'Position mit Ⓜ') }),
+  ],
+
+  geotol: [
+    q('In welchen rechteckigen Rahmen trägt man von links nach rechts Symbol, Toleranzwert und Bezugsbuchstaben ein?', 'Toleranzindikator',
+      'Er hat zwei oder mehr Felder: Toleranzsymbol, Toleranzwert (mit ⌀ bei zylindrischer Zone), dann die Bezüge, falls nötig (NA S. 127).',
+      { merk: 'Früher hiess er «Toleranzrahmen».', falle: 'Die Reihenfolge ist fest: Symbol | Wert | Bezug.', bild: () => nurRahmen([z('parallelitaet', '0,05', ['A'])], 'Parallelität 0,05 zu A') }),
+    q('Wie heisst der Raum zwischen idealen Linien oder Flächen, in dem das tolerierte Element liegen muss?', 'Toleranzzone',
+      'Ihre Weite ist der Toleranzwert. Sie gilt senkrecht zum Element und über die ganze Länge oder Fläche (NA S. 126, 132).',
+      { merk: 'Mit ⌀ vor dem Wert: Zylinder (Achse). Ohne ⌀: zwei parallele Ebenen oder Linien.' }),
+    q('Welche Toleranzen begrenzen nur die Abweichung von der idealen Form und haben nie einen Bezug?', 'Formtoleranz',
+      'Geradheit, Ebenheit, Rundheit und Zylinderform (Zylindrizität). Linien- und Flächenprofil gibt es mit oder ohne Bezug (NA S. 126–127).',
+      { falle: 'Ein Bezugsbuchstabe bei Ebenheit oder Rundheit ist ein Fehler.', bild: () => nurRahmen([z('ebenheit', '0,02')], 'Ebenheit 0,02') }),
+    q('Zu welcher Gruppe gehören Parallelität, Rechtwinkligkeit und Neigung? Sie brauchen immer einen Bezug.', 'Richtungstoleranz',
+      'Sie begrenzt die Abweichung von der idealen Ausrichtung zu einem Bezug. Dabei begrenzt sie auch die Form, z. B. die Ebenheit (NA S. 126).',
+      { bsp: 'Rechtwinkligkeit einer Anschlagfläche zur Grundfläche A.', bild: () => nurRahmen([z('rechtwinkligkeit', '0,05', ['A'])], 'Rechtwinkligkeit 0,05 zu A') }),
+    q('Zu welcher Gruppe gehören Position, Koaxialität und Symmetrie?', 'Ortstoleranz',
+      'Sie begrenzt die Abweichung vom idealen Ort. Damit begrenzt sie auch Form und Richtung (NA S. 126).',
+      { merk: 'Der ideale Ort steht mit theoretisch genauen Massen (im Rechteck).', bild: () => nurRahmen([z('position', '0,1', ['A', 'B', 'C'], { zone: '⌀' })], 'Position einer Bohrung') }),
+    q('Welche Toleranz prüft man, indem man das Teil um die Bezugsachse dreht und die Messuhr abliest (Rundlauf, Planlauf, Gesamtlauf)?', 'Lauftoleranz',
+      'Sie begrenzt Form und Ort zusammen, z. B. Rundheit und Mittenversatz (NA S. 126). Die Messuhr darf höchstens um den Toleranzwert ausschlagen.',
+      { falle: 'Rund- und Planlauf misst man an einzelnen Stellen, Gesamtlauf über die ganze Fläche (Uhr wird dabei verschoben).', bild: () => rundlaufBild('spitzen', 'lauf', '0,03', 2) }),
+    q('Welches Mass im rechteckigen Rahmen hat keine Toleranz und legt bei Position, Profil oder Neigung den idealen Ort fest?', 'TED-Mass',
+      'TED = theoretisch genaues Mass. Die Abweichung des Istmasses wird nur durch den Toleranzindikator begrenzt (NA S. 138).',
+      { falle: 'Ein TED-Mass bekommt nie ± oder eine Allgemeintoleranz.' }),
+    q('Welcher Zusatz hinter dem Toleranzwert sagt, dass mehrere einzelne Elemente eine gemeinsame Toleranzzone teilen?', 'CZ',
+      'CZ = combined zone, kombinierte Toleranzzone (NA S. 132). Ohne CZ hat jedes Element seine eigene Zone.',
+      { bsp: 'Zwei Auflageflächen sollen in derselben Ebene liegen: Ebenheit 0,05 CZ.', bild: () => nurRahmen([z('ebenheit', '0,05 CZ')], 'Ebenheit mit kombinierter Zone') }),
+  ],
+
+  werkstatt: [
+    q('Die Fläche selbst ist toleriert. Wo endet der Hinweispfeil?', 'Auf der Kontur, deutlich neben dem Masspfeil',
+      'Er zeigt auf die Konturlinie oder ihre Verlängerung, mindestens 4 mm seitlich vom Masspfeil (NA S. 131).',
+      { falle: 'Steht der Pfeil in Verlängerung der Masslinie, ist die Achse toleriert, nicht die Fläche.' }),
+    q('Die Achse oder die Mittelebene ist toleriert. Wo endet der Hinweispfeil?', 'In Verlängerung der Masslinie',
+      'Die Hinweislinie ist die Verlängerung der Masslinie. Bei Platzmangel ersetzt der Hinweispfeil einen Masspfeil (NA S. 131).',
+      { merk: 'Achse oder Mittelebene → Masslinie verlängern. Fläche → neben die Masslinie.' }),
+    q('Was steht vor dem Toleranzwert, wenn die Toleranzzone ein Zylinder ist, z. B. bei der Position einer Bohrungsachse?', 'Durchmesserzeichen ⌀',
+      'Mit ⌀ ist die Zone zylindrisch oder kreisförmig, mit S⌀ kugelförmig (NA S. 132).',
+      { falle: 'Bei einer tolerierten Fläche (Ebenheit, Parallelität einer Fläche) steht kein ⌀.', bild: () => nurRahmen([z('position', '0,2', ['A', 'B'], { zone: '⌀' })], 'Zylindrische Zone') }),
+    q('Ein Element braucht zwei Eigenschaften, z. B. Parallelität und Ebenheit. Wie trägt man sie ein?', 'Zwei Indikatoren untereinander',
+      'Beide Toleranzindikatoren stehen untereinander und sind mit nur einem Hinweispfeil verbunden (NA S. 138).',
+      { merk: 'Die grössere Toleranz oben, die kleinere unten: Ebenheit ist enger als Parallelität.', bild: () => nurRahmen([z('parallelitaet', '0,05', ['A']), z('ebenheit', '0,02')], 'Gestapelt') }),
+    q('Was bedeutet «0,05/100» im Feld des Toleranzwerts?', 'Gilt auf jeder Länge 100 mm',
+      'Die Toleranz 0,05 gilt für jede beliebige Teillänge von 100 mm, nicht nur für das ganze Element (NA S. 138).',
+      { bsp: 'Lange Führungsschiene: Geradheit 0,05 auf jeden Meter Teilstück wäre «0,05/1000».', bild: () => nurRahmen([z('geradheit', '0,05/100')], 'Eingeschränkte Länge') }),
+  ],
+
+  bezuege: [
+    q('Wie heisst das reale, nicht ideale Element am Werkstück, z. B. eine Fläche, aus dem ein Bezug gebildet wird?', 'Bezugselement',
+      'Es kann eine ganze Fläche, ein Teil davon oder ein Grössenmasselement (z. B. ein Zylinder) sein (NA S. 135).',
+      { merk: 'Bezugselement = real, am Teil. Bezug = ideal, daraus gebildet.', bild: () => bezugElement(true) }),
+    q('Wie heisst das ideale Element (Ebene, Achse), das aus der realen Fläche gebildet wird und von dem aus man misst?', 'Bezug',
+      'In der Werkstatt stellt z. B. die Messplatte die ideale Ebene dar, auf der die reale Fläche aufliegt.',
+      { falle: 'Die reale Fläche ist nie ganz eben. Gemessen wird von der idealen Ebene aus, nicht von jedem Punkt der Fläche.' }),
+    q('Mit welchem ausgefüllten oder leeren Zeichen kennzeichnet man das Bezugselement in der Zeichnung?', 'Bezugsdreieck',
+      'Es ist über eine Bezugslinie mit dem Bezugsrahmen (Buchstabe) verbunden (NA S. 136).',
+      { merk: 'Fläche: Dreieck auf der Kontur, deutlich neben der Masslinie. Achse: Dreieck in Verlängerung der Masslinie.', bild: () => vierBezuege(['A', 'B', 'C', 'D']) }),
+    {
+      wort: 'Bezugsbuchstabe',
+      erkl: 'Grossbuchstabe im Bezugsrahmen, z. B. A. Derselbe Buchstabe steht im Toleranzindikator im Bezugsfeld.',
+      frage: 'Wie heisst der Grossbuchstabe, der ein Bezugselement kennzeichnet und im Toleranzindikator wiederholt wird?',
+      merk: '<b>I, O, Q und X</b> nicht als Bezugsbuchstaben verwenden: Man kann sie falsch lesen, z. B. als 1, 0 oder × (Normen-Auszug S. 137, Fussnote).',
+      falle: 'Beim Weiterzählen aufpassen: Nach H kommt nicht I, sondern J. Nach N kommt nicht O, sondern P.',
+      bild: () => vierBezuege(['A', 'B', 'C', 'X'], 3),
+    },
+    q('Welcher Bezug steht im Toleranzindikator zuerst und wird von keinem anderen Bezug beeinflusst?', 'Primärer Bezug',
+      'Danach folgen sekundärer und tertiärer Bezug. Die Reihenfolge von links nach rechts gibt die Rangordnung (NA S. 135, 137).',
+      { merk: '3-2-1: Primär liegt auf 3 Punkten, sekundär an 2, tertiär an 1.', bild: () => aufnahme321({ namen: ['A', 'B', 'C'], punkte: true }) }),
+    q('Wie heisst die Angabe aus zwei oder drei Bezügen in eigenen Feldern, z. B. | A | B | C |?', 'Bezugssystem',
+      'Jeder Buchstabe hat ein eigenes Feld. Das erste Feld ist der primäre Bezug (NA S. 137).',
+      { falle: 'Nicht verwechseln mit dem gemeinsamen Bezug A-B: zwei Buchstaben in einem Feld, mit Strich.', bild: () => nurRahmen([z('position', '0,1', ['A', 'B', 'C'], { zone: '⌀' })], 'Drei Bezüge in Rangordnung') }),
+    q('Zwei Lagersitze bilden zusammen eine Achse. Wie heisst dieser Bezug, der im Indikator als «A-B» in einem Feld steht?', 'Gemeinsamer Bezug',
+      'Zwei Bezugselemente bilden ein gemeinsames Bezugselement. Die Buchstaben stehen in einem Feld, getrennt durch einen waagrechten Strich (NA S. 137).',
+      { bsp: 'Rundlauf des Zahnradsitzes zu den beiden Lagersitzen A-B.', merk: 'Bei Rotationsteilen höchstens zwei Elemente für die gemeinsame Achse (NA S. 136).', bild: () => nurRahmen([z('lauf', '0,03', ['A-B'])], 'Rundlauf zu A-B') }),
+    q('Wie heissen die sechs möglichen Bewegungen eines Teils im Raum: drei Verschiebungen und drei Drehungen?', 'Freiheitsgrade',
+      'Ein Bezugssystem mit drei Bezügen sperrt alle sechs. Der primäre Bezug (Ebene) sperrt schon drei: eine Verschiebung und zwei Drehungen.',
+      { bild: () => freiheitsgrade() }),
   ],
 };
