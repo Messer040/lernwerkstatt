@@ -7,6 +7,7 @@ import { fmt } from '../../../core/zahl';
 import { reihen, wahl, type P } from './aufgaben';
 import * as G from './bilderGrund';
 import * as V from './bilderVertieft';
+import { winkelSpez } from './bilder14405';
 
 /** Abmass in mm aus Hundertsteln: 0, +0,03, −0,02. */
 const abm = (h: number) => (h === 0 ? '0' : `${h > 0 ? '+' : '−'}${pad(Math.abs(h) / 100)}`);
@@ -239,6 +240,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm16', karte: 'modifikatoren', stufe: 1, familie: 'umgekehrt', src: 'nach Swissmem ISO-GPS-Guide, Querschnitt und Längsschnitt (S. 30–34)',
     title: 'ACS, ALS, SCS',
     gen: () => ({ s: rnd(0, 2), o: reihen().o }),
+    draw: (p) => G.welleAngabe({ spez: ['⌀10 ±0,1', ['ACS', 'ALS', 'SCS'][p.s]] }),
     text: (p) => `Was bedeutet der Modifikator ${['ACS', 'ALS', 'SCS'][p.s]}?`,
     asks: (p) => {
       const N = ['Beliebiger Querschnitt', 'Beliebiger Längsschnitt', 'Bestimmter Querschnitt'];
@@ -252,21 +254,22 @@ export const AUFGABEN2: Task[] = [
     'Mit einem globalen Merkmal (GG, GC, GN, GX) oder der Hüllbedingung',
     [['Nur mit dem Zweipunktgrössenmass LP', 'Nein. ACS gehört zu globalen Merkmalen oder zur Hülle.'], ['Nur mit einem Rangordnungsmass wie SX', 'Nein. Rangordnungsmasse ergänzen örtliche Merkmale.'], ['Mit jedem Merkmal ohne Einschränkung', 'Nein. Es gibt die genannte Einschränkung.']],
     ['ACS legt den Querschnitt fest.', 'Es braucht ein Merkmal, das den Querschnitt auswertet.', 'Globale Merkmale GG, GC, GN, GX oder E.'],
-    ['ACS darf nur mit einem globalen Merkmal (GG, GC, GN, GX) oder mit der Hüllbedingung E verwendet werden.']),
+    ['ACS darf nur mit einem globalen Merkmal (GG, GC, GN, GX) oder mit der Hüllbedingung E verwendet werden.'], () => G.welleAngabe({ bohrung: true, spez: ['⌀10 ±0,1', '(?)', 'ACS'] })),
   einfach('m18', 'modifikatoren', 3, 'begruenden', 'Wann braucht es den Schnittebenenindikator?', 'Schnittebenenindikator (S. 30–35)', 'Wann musst du bei ACS oder ALS einen Schnittebenenindikator ergänzen?',
     'Wenn die Schnittachse nicht die Achse des tolerierten Elements ist',
     [['Immer, bei jedem ACS und ALS', 'Nein. Bei der eigenen Achse darf er fehlen.'], ['Nie, er ist nur eine Hilfe', 'Nein. In den genannten Fällen ist er zwingend.'], ['Nur bei Bohrungen, nicht bei Wellen', 'Nein. Es hängt von der Achse ab, nicht von Welle oder Bohrung.']],
     ['Es geht um die Achse, zu der der Schnitt gehört.', 'Ist es die eigene Achse des Elements?', 'Ist es eine andere Achse oder eine Dicke, braucht es den Indikator.'],
-    ['Der Indikator darf fehlen, wenn die Achse die des tolerierten Elements selbst ist.', 'Bei jeder anderen Achse und bei einer Dicke ist er zwingend.']),
+    ['Der Indikator darf fehlen, wenn die Achse die des tolerierten Elements selbst ist.', 'Bei jeder anderen Achse und bei einer Dicke ist er zwingend.'], () => V.zweiAchsen(['⌀12 ±0,1', '(GG)', 'ACS'])),
   einfach('m19', 'modifikatoren', 3, 'begruenden', 'Wann ist SCS zwingend?', 'Bestimmter Querschnitt SCS (S. 33)', 'Ein bestimmter Querschnitt wird mit einem TED-Mass festgelegt. Wann muss SCS trotzdem angegeben werden?',
     'Wenn das TED-Mass nicht eindeutig dem Ort der Spezifikation zugeordnet ist',
     [['Nie, das TED-Mass genügt immer', 'Nein. Bei unklarer Zuordnung wäre die Spezifikation mehrdeutig.'], ['Immer, auch bei klarer Zuordnung', 'Nein. Bei klarer Zuordnung darf SCS wegfallen.'], ['Nur bei Wellen mit Hüllbedingung', 'Nein. Der Grund ist die Zuordnung, nicht die Hülle.']],
     ['Es geht um Mehrdeutigkeit.', 'Ist klar, wo der Schnitt liegt?', 'Ohne klare Zuordnung braucht es SCS.'],
-    ['Bei klarer Zuordnung kann SCS fehlen. Sonst ist es zwingend, damit die Spezifikation eindeutig bleibt.']),
+    ['Bei klarer Zuordnung kann SCS fehlen. Sonst ist es zwingend, damit die Spezifikation eindeutig bleibt.'], () => G.welleAngabe({ spez: ['⌀20 ±0,1', '(GX)', 'SCS'], stufen: true, ted: '30' })),
   task<P>({
     id: 'm20', karte: 'modifikatoren', stufe: 1, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Anzahl nx und Hinweiszeichen (S. 37)',
     title: 'Anzahl und Hinweiszeichen',
     gen: reihen,
+    draw: () => V.lochbild(3, ['3x ⌀28 +0,05/−0,02', '(1)']),
     text: () => 'Zwei Fragen zu Ergänzungen an Grössenmassen.',
     asks: (p) => [
       wahl('3x Ø28 +0,05/−0,02', p.o[0], 'Die Spezifikation gilt für drei Grössenmasselemente', [['Das Mass gilt dreimal hintereinander', 'Nein. Es gilt für drei verschiedene Elemente.'], ['Die Toleranz wird dreimal verengt', 'Nein. 3x gibt die Anzahl der Elemente an.'], ['Es gilt nur für das dritte Element', 'Nein. Es gilt für alle drei.']]),
@@ -279,11 +282,12 @@ export const AUFGABEN2: Task[] = [
     'Die acht Elemente gelten als ein gemeinsam toleriertes Element',
     [['Jedes der acht Elemente wird einzeln geprüft', 'Nein. Genau das macht CT nicht.'], ['Es setzt die Hüllbedingung ausser Kraft', 'Nein. CT wird sogar mit globalen Massen oder E genutzt.'], ['Es wählt das Zweipunktgrössenmass', 'Nein. CT ändert nur die Zusammenfassung der Elemente.']],
     ['CT heisst gemeinsam toleriert.', 'Die Elemente der Anzahl nx werden zusammengefasst.', 'Eine Gruppe wird wie ein Element behandelt.'],
-    ['CT betrachtet die mit nx festgelegten Elemente als ein toleriertes Element. Es geht nur mit globalen Massen (z. B. GX) oder mit E.', 'Hinweis des Guides: UF und CT sind geometrisch nicht eindeutig definiert.']),
+    ['CT betrachtet die mit nx festgelegten Elemente als ein toleriertes Element. Es geht nur mit globalen Massen (z. B. GX) oder mit E.', 'Hinweis des Guides: UF und CT sind geometrisch nicht eindeutig definiert.'], () => V.lochbild(8, ['8x ⌀50 ±0,1', 'CT'])),
   task<P>({
     id: 'm22', karte: 'modifikatoren', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, Freier Zustand und Einspannbedingung (S. 34)',
     title: 'Freier Zustand bei dünnem Teil',
     gen: reihen,
+    draw: () => G.blech(true),
     text: () => 'Ein dünnwandiges, nicht formstabiles Teil hat eine Einspannbedingung auf der Zeichnung (Aufspannung an Bezugsstellen, Anzugsmoment). Zwei Fragen.',
     asks: (p) => [
       wahl('Ohne Modifikator für freien Zustand', p.o[0], 'Die Spezifikation gilt im gespannten Zustand', [['Sie gilt im freien Zustand', 'Nein. Dann stünde der Modifikator für den freien Zustand dabei.'], ['Sie gilt in einem beliebigen Zustand', 'Nein. Der Zustand ist durch die Einspannbedingung festgelegt.'], ['Sie gilt nur, solange das Teil liegt', 'Nein. Es zählt die vereinbarte Einspannung.']]),
@@ -296,28 +300,29 @@ export const AUFGABEN2: Task[] = [
     'Mit Verweis auf die Norm und dem Symbol im oder nahe dem Schriftfeld',
     [['Mit dem Symbol an jedem einzelnen Mass', 'Nein. Das wäre keine Festlegung für die ganze Zeichnung.'], ['Mit einer Fussnote beim Werkstoff', 'Nein. Der Standard gehört in oder nahe das Schriftfeld.'], ['Das lässt sich nicht ändern', 'Nein. Der Standard kann zeichnungsspezifisch geändert werden.']],
     ['Der Standard gilt für die ganze Zeichnung.', 'Der Ort ist beim Schriftfeld.', 'Verweis auf die Norm plus Modifikatorsymbol.'],
-    ['Ein zeichnungsspezifischer Standard steht im oder nahe dem Schriftfeld: Verweis auf ISO 14405-1 und das Symbol des gewünschten Merkmals.', 'Weitere Modifikatoren dürfen zur besseren Lesbarkeit in Klammern dahinter stehen.']),
+    ['Ein zeichnungsspezifischer Standard steht im oder nahe dem Schriftfeld: Verweis auf ISO 14405-1 und das Symbol des gewünschten Merkmals.', 'Weitere Modifikatoren dürfen zur besseren Lesbarkeit in Klammern dahinter stehen.'], () => G.zeichnungsblatt({ teil: 'welle', spez: ['⌀25 ±0,05'], blase: ['Überall GG', 'statt LP!'] })),
   einfach('m24', 'modifikatoren', 2, 'begruenden', 'Teilbereich mit Länge', 'Teilbereich (S. 35)', 'Am Mass steht 20 ±0,1 mit «/5». Was bedeutet das?',
     'Es gilt in jedem beliebigen Teilbereich der Länge 5 mm',
     [['Es gilt nur an einer festen Stelle bei 5 mm', 'Nein. Eine feste Stelle würde mit TED-Massen festgelegt.'], ['Es gilt für das Mass 5 mm statt 20 mm', 'Nein. Die 5 ist die Länge des Teilbereichs.'], ['Es gilt fünfmal am Werkstück', 'Nein. Die Anzahl stünde als nx vor dem Mass.']],
     ['Der Schrägstrich nennt eine Länge.', 'Die Länge ist als TED festgelegt.', 'Der Teilbereich ist beliebig, nur seine Länge ist fest.'],
-    ['«/ Länge» steht für einen beliebigen Teilbereich mit dieser Länge. Länge und Ort eines festen Teilbereichs würden dagegen mit TED-Massen festgelegt.']),
+    ['«/ Länge» steht für einen beliebigen Teilbereich mit dieser Länge. Länge und Ort eines festen Teilbereichs würden dagegen mit TED-Massen festgelegt.'], () => G.welleAngabe({ spez: ['20 ±0,1/5'], titel: 'Leiste mit Mass-Spezifikation', notiz: ['Leiste, 120 mm lang'] })),
   einfach('m25', 'modifikatoren', 3, 'begruenden', 'Richtungselement-Indikator', 'Richtungselement-Indikator (S. 36)', 'Wann musst du einen Richtungselement-Indikator (Messrichtungsanzeiger) angeben?',
     'Wenn das Merkmal eine zusätzliche Nebenbedingung der Richtung erfüllen muss',
     [['Immer, bei jedem Grössenmass', 'Nein. Nur bei der genannten Bedingung.'], ['Nur beim Zweipunktgrössenmass', 'Nein. Er hängt nicht vom Merkmal ab.'], ['Nur bei Winkelgrössenmassen', 'Nein. Er gilt auch bei linearen Grössenmassen.']],
     ['Es geht um die Richtung.', 'Die Nebenbedingung der Richtung gehört zum Merkmal.', 'Auch wenn das Mass die Länge des Elements deutlich überschreitet, braucht es ihn.'],
-    ['Der Indikator ist unabhängig vom Merkmal nötig, sobald eine Nebenbedingung der Richtung gilt. Überschreitet das Mass die Länge des Elements deutlich, muss er stets ergänzt werden.']),
+    ['Der Indikator ist unabhängig vom Merkmal nötig, sobald eine Nebenbedingung der Richtung gilt. Überschreitet das Mass die Länge des Elements deutlich, muss er stets ergänzt werden.'], () => V.richtung()),
 
   // ===== Karte: Winkelgrössenmass (ISO 14405-3) =====
   einfach('m26', 'winkel', 1, 'begruenden', 'Winkelgrössenmasselemente', 'Winkelgrössenmasse (S. 49)', 'Welche Elemente können ein Winkelgrössenmass haben?',
     'Kegel, Keil und zwei sich schneidende Geraden',
     [['Zylinder und parallele Ebenen', 'Nein. Das sind lineare Grössenmasselemente.'], ['Jede beliebige ebene Fläche', 'Nein. Ein Winkelgrössenmass braucht Kegel oder Keil.'], ['Zwei parallele Geraden', 'Nein. Parallele Geraden bilden keinen Winkel.']],
     ['Ein Winkelgrössenmass ist ein intrinsisches Merkmal.', 'Es braucht einen Winkel am Element selbst.', 'Kegel und Keil, auch abgeschnitten.'],
-    ['Winkelgrössenmasselemente: Kegel und Kegelstumpf, Keil und abgeschnittener Keil, zwei gegenüberliegende Mantellinien eines Kegels, zwei gegenüberliegende Linien eines Keils.']),
+    ['Winkelgrössenmasselemente: Kegel und Kegelstumpf, Keil und abgeschnittener Keil, zwei gegenüberliegende Mantellinien eines Kegels, zwei gegenüberliegende Linien eines Keils.'], () => winkelSpez('kegel', 40, ['40° ±1°'])),
   task<P>({
     id: 'm27', karte: 'winkel', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, zeichnungsspezifischer Standard für Winkel (S. 63)',
     title: 'Standard für Winkel ändern',
     gen: reihen,
+    draw: () => G.zeichnungsblatt({ teil: 'kegel', benennung: 'Benennung: Kegel', kopf: [['Winkelgrössenmasse ISO 14405-3', '(GG)']] }),
     text: () => 'In der Nähe des Schriftfeldes steht ein Verweis auf ISO 14405-3 mit dem Symbol für das globale Winkelgrössenmass mit totalen kleinsten Abweichungsquadraten. Was ändert sich?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Der Standard aller Winkelgrössenmasse der Zeichnung wechselt zu diesem globalen Merkmal', [
       ['Nur das nächste Winkelmass ändert sich', 'Nein. Der Verweis gilt für alle Winkelgrössenmasse der Zeichnung.'], ['Es ändert sich nichts, es ist nur ein Hinweis', 'Nein. Der Standard wird geändert.'], ['Auch alle linearen Grössenmasse ändern sich', 'Nein. Für lineare gilt ein eigener Verweis auf ISO 14405-1.']])],
@@ -328,11 +333,12 @@ export const AUFGABEN2: Task[] = [
     'Es gilt in jedem beliebigen Teilbereich mit Winkelabstand 40°',
     [['Der Kegel hat einen Öffnungswinkel von 40°', 'Nein. Der Wert beschreibt die Grösse des Teilbereichs.'], ['Es gilt nur an einer festen Stelle', 'Nein. Der Teilbereich ist beliebig.'], ['Es gilt für den ganzen Kegel', 'Nein. Es gilt nur für den eingeschränkten Teilbereich.']],
     ['Der Teilbereich ist begrenzt.', 'Bei Kegeln gibt man einen Winkelabstand an, bei Keilen einen linearen Abstand.', 'Er gilt an jeder beliebigen Stelle.'],
-    ['Ein Teilbereich-Winkelgrössenmass ist ein örtliches Mass. Bei Kegeln steht ein Winkelabstand, bei Keilen ein linearer Abstand.']),
+    ['Ein Teilbereich-Winkelgrössenmass ist ein örtliches Mass. Bei Kegeln steht ein Winkelabstand, bei Keilen ein linearer Abstand.'], () => winkelSpez('kegel', 30, ['30° ±1°/40°'])),
   task<P>({
     id: 'm29', karte: 'winkel', stufe: 3, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Winkelgrössenmasse Rangordnung (S. 56–60)',
     title: 'Rangordnungsmasse bei Winkeln',
     gen: reihen,
+    draw: () => V.messreihe(['30°04′', '29°58′', '30°01′', '29°55′', '30°06′', '30°00′', '29°57′', '30°03′', '29°59′'], ['30° ±0°10′'], 'Winkel'),
     text: () => 'Du misst ein Winkelgrössenmass an 9 Stellen und bildest SX, SN, SA, SM, SD, SR und SQ. Welche Aussage stimmt?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Die Rechenregeln sind dieselben wie bei linearen Grössenmassen', [
       ['Bei Winkeln gibt es keine Rangordnungsmasse', 'Nein. Sie sind auch für Winkelgrössenmasse definiert.'], ['Bei Winkeln gelten andere Formeln für SA und SM', 'Nein. Mittelwert und Median werden gleich gebildet.'], ['Rangordnungsmasse stehen bei Winkeln allein', 'Nein. Sie ergänzen ein örtliches Winkelgrössenmass.']])],

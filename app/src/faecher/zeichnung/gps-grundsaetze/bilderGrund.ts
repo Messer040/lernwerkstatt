@@ -4,7 +4,7 @@
 // welleAngabe: Welle (oder Bohrung) mit Mass-Spezifikation, Toleranzindikator, Formfehler, Messstellen.
 // parteien: zwei Beteiligte mit Gegenstand dazwischen. hierarchieRegel, datensatz, grenzeTeile, pruefraum, blech.
 import { C, LB, blatt, el, line, massH, mittellinie, ref, txt } from '../../../core/draw/svg';
-import { hinweislinie, indikator, indikatorBreite, stellenKreuz } from '../../../core/draw/gps';
+import { hinweislinie, indikator, indikatorBreite, stellenKreuz, tedMass } from '../../../core/draw/gps';
 import type { GtZeile } from '../../../core/gps';
 import { spez } from './bilder14405';
 
@@ -101,7 +101,7 @@ function teilZeichnen(s: S, teil: Teil, sp: string[]) {
  * zeilen: Angaben links unten (z. B. Allgemeintoleranzen). kopf: Angabe direkt über dem Schriftfeld.
  * blase: Sprechblase einer Person rechts oben.
  */
-export function zeichnungsblatt(o: { teil: Teil; spez?: string[]; zeilen?: string[]; kopf?: string[]; blase?: string[]; benennung?: string; markKopf?: boolean }): S {
+export function zeichnungsblatt(o: { teil: Teil; spez?: string[]; zeilen?: string[]; kopf?: string[][]; blase?: string[]; benennung?: string; markKopf?: boolean }): S {
   const s = blatt(360, 'Zeichnungsblatt mit Schriftfeld');
   s.append(el('rect', { x: 14, y: 14, width: 612, height: 332, fill: 'none', stroke: C.INK, 'stroke-width': 1.4 }));
   teilZeichnen(s, o.teil, o.spez ?? []);
@@ -111,7 +111,7 @@ export function zeichnungsblatt(o: { teil: Teil; spez?: string[]; zeilen?: strin
   line(s, fx, fy + 39, fx + fw, fy + 39);
   txt(s, fx + 10, fy + 27, o.benennung ?? 'Benennung: Welle', { 'font-size': 18, fill: C.INK });
   txt(s, fx + 10, fy + 66, 'Massstab 1 : 1', { 'font-size': 18, fill: C.GRAU });
-  (o.kopf ?? []).forEach((k, i, a) => txt(s, fx + fw - 6, fy - 12 - (a.length - 1 - i) * 24, k, { 'font-size': 17, 'text-anchor': 'end', fill: C.L, 'font-weight': 600 }));
+  (o.kopf ?? []).forEach((k, i, a) => spez(s, 440, fy - 16 - (a.length - 1 - i) * 30, k, { fs: 20 }));
   (o.zeilen ?? []).forEach((z, i) => txt(s, 34, 280 + i * 28, z, { 'font-size': 17, fill: C.L }));
   if (o.blase) {
     person(s, 590, 150);
@@ -127,8 +127,8 @@ export function zeichnungsblatt(o: { teil: Teil; spez?: string[]; zeilen?: strin
  * stufen = Bund in der Mitte, ind = Toleranzindikator unten mit Hinweislinie, krumm = Formfehler übertrieben,
  * lp = Zweipunktmasse an zwei Stellen, notiz = Zeile unten, bohrung = Bohrung im Schnitt statt Welle.
  */
-export function welleAngabe(o: { spez: string[]; ind?: GtZeile[]; stufen?: boolean; krumm?: boolean; lp?: boolean; notiz?: string[]; bohrung?: boolean; titel?: string }): S {
-  const unten = (o.ind ? 70 : 0) + (o.notiz?.length ?? 0) * 28;
+export function welleAngabe(o: { spez: string[]; ind?: GtZeile[]; stufen?: boolean; krumm?: boolean; lp?: boolean; notiz?: string[]; bohrung?: boolean; titel?: string; ted?: string }): S {
+  const unten = (o.ind || o.ted ? 70 : 0) + (o.notiz?.length ?? 0) * 28;
   const s = blatt(200 + unten, o.titel ?? (o.bohrung ? 'Bohrung mit Mass-Spezifikation' : 'Welle mit Mass-Spezifikation'));
   spez(s, 320, 46, o.spez, { fs: 21 });
   const xa = 130, xb = 510, cy = 115, r = 34;
@@ -168,6 +168,15 @@ export function welleAngabe(o: { spez: string[]; ind?: GtZeile[]; stufen?: boole
   line(s, kx, yt, kx, yb, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
   line(s, kx, 56, kx, yt);
   let y = yU + 24;
+  if (o.ted) {
+    // Bestimmter Querschnitt: Schnittlinie bei xs, Lage mit TED-Mass ab der linken Stirnfläche
+    const xs = 250;
+    line(s, xs, cy - r - 12, xs, cy + r + 12, { stroke: C.V, 'stroke-width': 2.2 });
+    line(s, xa, yU + 2, xa, yU + 44); line(s, xs, cy + r + 12, xs, yU + 44);
+    line(s, xa, yU + 38, xs, yU + 38, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+    tedMass(s, (xa + xs) / 2, yU + 22, o.ted);
+    y += 70;
+  }
   if (o.ind) {
     const w = indikatorBreite(o.ind), x = 320 - w / 2;
     const m = indikator(s, x, y + 8, o.ind);

@@ -136,3 +136,69 @@ export function passungProzess(art: 0 | 1): S {
   }
   return s;
 }
+
+/** Welle mit Querbohrung: zwei Achsen. Spezifikation an der Bohrung. */
+export function zweiAchsen(sp: string[]): S {
+  const s = blatt(270, 'Welle mit Querbohrung');
+  const xa = 90, xb = 500, ya = 100, yb = 200, cx = 300, rb = 22;
+  rect(s, xa, ya, xb - xa, yb - ya);
+  for (const x of [cx - rb, cx + rb]) line(s, x, ya, x, yb, { 'stroke-dasharray': '8 4', 'stroke-width': 1.4 });
+  mittellinie(s, xa - 16, 150, xb + 16, 150);
+  mittellinie(s, cx, ya - 16, cx, yb + 16);
+  line(s, cx - rb, 70, cx + rb, 70, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+  line(s, cx - rb, ya, cx - rb, 64); line(s, cx + rb, ya, cx + rb, 64);
+  spez(s, cx, 52, sp, { fs: 20 });
+  txt(s, xb + 20, 140, 'Achse 1', { 'font-size': FS, fill: C.GRAU });
+  txt(s, cx + 10, yb + 40, 'Achse 2', { 'font-size': FS, fill: C.GRAU });
+  return s;
+}
+
+/** Platte mit n Bohrungen: n ≤ 4 in einer Reihe, sonst Flansch mit Lochkreis. Spezifikation an der Hinweislinie. */
+export function lochbild(n: number, sp: string[]): S {
+  const s = blatt(300, n <= 4 ? 'Platte mit Bohrungsreihe' : 'Flansch mit Lochkreis');
+  if (n <= 4) {
+    rect(s, 90, 110, 460, 120);
+    const r = 24, xs = Array.from({ length: n }, (_, i) => 90 + (460 * (i + 1)) / (n + 1));
+    xs.forEach((x) => {
+      s.append(el('circle', { cx: x, cy: 170, r, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
+      mittellinie(s, x - r - 10, 170, x + r + 10, 170); mittellinie(s, x, 170 - r - 10, x, 170 + r + 10);
+    });
+    const hx = xs[0] + r * Math.SQRT1_2, hy = 170 - r * Math.SQRT1_2;
+    s.append(el('polyline', { points: `${hx},${hy} ${hx + 50},70 ${hx + 70},70`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') }));
+    spez(s, 320, 62, sp, { fs: 20 });
+  } else {
+    const cx = 220, cy = 160, R = 125, rk = 88, r = 17;
+    s.append(el('circle', { cx, cy, r: R, fill: '#eef2f7', stroke: C.INK, 'stroke-width': LB.breit }));
+    s.append(el('circle', { cx, cy, r: 40, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
+    s.append(el('circle', { cx, cy, r: rk, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'stroke-dasharray': '24 3 2 3' }));
+    for (let i = 0; i < n; i++) {
+      const a = (i * 2 * Math.PI) / n, x = cx + rk * Math.cos(a), y = cy + rk * Math.sin(a);
+      s.append(el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
+    }
+    const a = -Math.PI / 4, bx = cx + rk * Math.cos(a), by = cy + rk * Math.sin(a);
+    const hx = bx + r * Math.SQRT1_2, hy = by - r * Math.SQRT1_2;
+    s.append(el('polyline', { points: `${hx},${hy} ${hx + 70},50 ${hx + 220},50`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') }));
+    spez(s, hx + 150, 42, sp, { fs: 20 });
+  }
+  return s;
+}
+
+/** Kegel (Achse waagrecht): Zweipunktmass in zwei möglichen Richtungen, 1 quer zur Achse, 2 quer zur Mantellinie. */
+export function richtung(): S {
+  const s = blatt(280, 'Kegel: Messrichtung');
+  const xa = 140, xb = 500, cy = 140, Ra = 100, Rb = 50;
+  poly(s, [[xa, cy - Ra], [xb, cy - Rb], [xb, cy + Rb], [xa, cy + Ra]]);
+  mittellinie(s, xa - 16, cy, xb + 16, cy);
+  const x1 = 260, r1 = Ra - ((Ra - Rb) * (x1 - xa)) / (xb - xa);
+  line(s, x1, cy - r1, x1, cy + r1, { stroke: C.L, 'stroke-width': 1.6, 'marker-start': ref(s, 'L'), 'marker-end': ref(s, 'L') });
+  txt(s, x1 - 22, cy + 30, '1', { 'font-size': 22, fill: C.L, 'font-weight': 700 });
+  // 2: senkrecht zur oberen Mantellinie
+  const k = (Ra - Rb) / (xb - xa), nx = k / Math.hypot(1, k), ny = 1 / Math.hypot(1, k);
+  const x2 = 390, y2 = cy - (Ra - k * (x2 - xa));
+  let t = 0;
+  while (y2 + t * ny < cy + (Ra - k * (x2 - nx * t - xa))) t += 0.5;
+  line(s, x2, y2, x2 - nx * t, y2 + ny * t, { stroke: C.V, 'stroke-width': 1.6, 'marker-start': ref(s, 'V'), 'marker-end': ref(s, 'V') });
+  txt(s, x2 + 26, cy + 30, '2', { 'font-size': 22, fill: C.V, 'font-weight': 700 });
+  txt(s, 320, 268, 'Welche Richtung gilt für das Zweipunktmass?', { 'font-size': FS, 'text-anchor': 'middle', fill: C.GRAU });
+  return s;
+}
