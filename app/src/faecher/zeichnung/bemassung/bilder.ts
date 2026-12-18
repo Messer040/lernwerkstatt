@@ -1,7 +1,7 @@
 // Bauteilbilder für «Bemassung» (ISO 129-1). Eigene Zeichnungen, keine Buchbilder.
 // Linien wie in der Norm: Körperkanten breit, Mass- und Masshilfslinien schmal.
 // Masszahlen blau (Farbe für Längen), gross genug fürs Handy (20 px auf 640 px Breite).
-import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { C, LB, blatt, el, mittellinie, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { kantenSymbol } from '../../../core/draw/werkstueck';
 
 const FS = 20; // Schriftgrösse der Masszahlen
@@ -15,8 +15,7 @@ type S = SVGSVGElement;
 
 const linie = (s: S, x1: number, y1: number, x2: number, y2: number, w = DUENN, farbe: string = C.INK, extra: Record<string, string | number> = {}) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: farbe, 'stroke-width': w, ...extra }));
-const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
-  linie(s, x1, y1, x2, y2, 1, C.GRAU, { 'stroke-dasharray': '18 4 3 4' });
+const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => mittellinie(s, x1, y1, x2, y2);
 const poly = (s: S, p: number[][], fill = FUELL) =>
   s.append(el('polygon', { points: p.map((q) => q.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': KANTE, 'stroke-linejoin': 'round' }));
 const kreis = (s: S, cx: number, cy: number, r: number, w = KANTE, fill = '#fff') =>
@@ -171,7 +170,7 @@ export function lochkreis(n: number, d: number): S {
   const cx = 250, cy = 165, R = 140, rt = 100;
   kreis(s, cx, cy, R, KANTE, FUELL);
   kreis(s, cx, cy, 40);
-  s.append(el('circle', { cx, cy, r: rt, fill: 'none', stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': '18 4 3 4' }));
+  s.append(el('circle', { cx, cy, r: rt, fill: 'none', stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(2 * Math.PI * rt, { zu: true }) }));
   mitte(s, cx - R - 14, cy, cx + R + 14, cy);
   mitte(s, cx, cy - R - 14, cx, cy + R + 14);
   const p = Array.from({ length: n }, (_, i) => {
@@ -728,7 +727,7 @@ export function hinweisBereich(a: number, l: number): S {
   poly(s, [[80, 120], [470, 120], [470, 200], [80, 200]]);
   mitte(s, 64, 160, 486, 160);
   // breite Strichpunktlinie oben
-  linie(s, 260, 110, 400, 110, KANTE, C.INK, { 'stroke-dasharray': '22 5 3 5' });
+  linie(s, 260, 110, 400, 110, KANTE, C.INK, { 'stroke-dasharray': strichpunkt(140, { d: LB.breit }) });
   massW(s, 80, 260, 64, String(a), 120, 110);
   massW(s, 260, 400, 64, String(l), 110, 110);
   nummer(s, 430, 96, 4);

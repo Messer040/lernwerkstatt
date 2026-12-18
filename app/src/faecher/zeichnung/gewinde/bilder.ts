@@ -1,13 +1,13 @@
 // Gewindedarstellung: eigene Zeichnungen (keine Buchbilder).
 // Regeln: Aussengewinde: Aussen-Ø breit, Kern-Ø schmal. Innengewinde im Schnitt: Kern-Ø breit, Aussen-Ø schmal.
 // Nutzbare Gewindelänge/-tiefe: breite Linie. Seitenansicht: Fase nicht gezeichnet, schmale Linie als ¾-Kreis.
-import { C, blatt, el, line, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, ref, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.2, N = 0.9; // breite und schmale Linie
 const L = (s: S, x1: number, y1: number, x2: number, y2: number, w = B, dash?: string) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': dash } : {}) }));
-const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.8, '16 3 3 3');
+const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.8, strichpunkt(Math.hypot(x2 - x1, y2 - y1)));
 
 function schraffur(s: S): string {
   const id = `${s.getAttribute('data-mid')}gw`;

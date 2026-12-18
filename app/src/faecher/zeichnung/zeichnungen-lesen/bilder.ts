@@ -1,7 +1,7 @@
 // Bilder für «Zeichnungen lesen» (Paket P37). Eigene Bauteile im weissen Normstil, nach der Art der
 // Zeichnungsbeispiele im Normen-Auszug Kap. 8 (Welle, Bohrvorrichtung, Schwenkhebel, Hebel). Nichts abgezeichnet.
 // Grosse Zeichnungen sind in Ausschnitte geteilt (Ansicht, Einzelheit, Schriftfeld), damit die Schrift am Handy lesbar bleibt.
-import { C, LB, MASS, blatt, el, gross, line, massH, ref, txt } from '../../../core/draw/svg';
+import { C, LB, MASS, blatt, el, gross, line, massH, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { bezug, hinweislinie, indikator } from '../../../core/draw/gps';
 import { z } from '../../../core/gps';
 import { symbol as oSym } from '../oberflaeche/bilder';
@@ -25,13 +25,15 @@ export function schraffur(s: S, id: string, winkel = 45, abstand = 7): string {
 
 /** Strich-Punkt-Linie schmal (Mittellinie). */
 export const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
-  line(s, x1, y1, x2, y2, { 'stroke-dasharray': '18 3 2 3' });
+  line(s, x1, y1, x2, y2, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 /** Strichlinie schmal (verdeckte Kante). */
 export const verdeckt = (s: S, x1: number, y1: number, x2: number, y2: number) =>
   line(s, x1, y1, x2, y2, { 'stroke-dasharray': '7 3' });
+/** Umfang eines geschlossenen Polygons. */
+const umfang = (pts: number[][]) => pts.reduce((u, p, i) => { const q = pts[(i + 1) % pts.length]; return u + Math.hypot(q[0] - p[0], q[1] - p[1]); }, 0);
 /** Strich-Zweipunkt-Linie schmal (Nachbarteil, Werkstück in der Vorrichtung). */
 export const zweipunkt = (s: S, pts: number[][], fill = 'none') =>
-  s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': LB.schmal, 'stroke-dasharray': '18 3 2 3 2 3' }));
+  s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': LB.schmal, 'stroke-dasharray': strichpunkt(umfang(pts), { punkte: 2, zu: true }) }));
 const poly = (s: S, pts: number[][], fill = '#fff', sw: number = K) =>
   s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': sw, 'stroke-linejoin': 'round' }));
 

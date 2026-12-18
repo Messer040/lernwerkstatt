@@ -2,7 +2,7 @@
 // und eine Welle mit Freistich, Passfedernut und Zentrierbohrung. Keine Buchbilder.
 // Schnittregeln: Wellen, Passfeder, Schrauben und Wälzkörper werden längs nicht geschnitten.
 // Angrenzende Teile haben verschiedene Schraffur (Richtung oder Abstand).
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const K = 2; // breite Volllinie (sichtbare Kanten)
@@ -29,7 +29,7 @@ const R = (s: S, x: number, y: number, w: number, h: number, fill: string, sw = 
 const P = (s: S, pts: number[][], fill: string, sw = K) =>
   s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': sw }));
 const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
-  s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 0.8, 'stroke-dasharray': '16 3 3 3' }));
+  s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 0.8, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) }));
 
 /** Positionsnummer: Hinweislinie mit Punkt auf dem Teil, Zahl am Ende. */
 function posNr(s: S, n: string, x: number, y: number, zx: number, zy: number) {

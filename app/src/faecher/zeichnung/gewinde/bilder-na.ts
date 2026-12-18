@@ -1,13 +1,13 @@
 // Bilder zum Abgleich mit dem Normen-Auszug S. 82–84 (Darstellung von Gewinden) und TB S. 90/121. Eigene Motive.
 // Linien: Kanten breit, Gewindegrund schmal, verdeckt schmale Strichlinie, Mittellinien Strichpunkt. Masse blau.
-import { C, blatt, el, massH, massV, txt } from '../../../core/draw/svg';
+import { C, blatt, el, massH, massV, txt, strichpunkt } from '../../../core/draw/svg';
 import { freistichText } from './daten';
 
 type S = SVGSVGElement;
 const B = 2.2, N = 0.9, STRICH = '8 4';
 const L = (s: S, x1: number, y1: number, x2: number, y2: number, w = B, dash?: string) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': dash } : {}) }));
-const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.8, '16 3 3 3');
+const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.8, strichpunkt(Math.hypot(x2 - x1, y2 - y1)));
 const pfad = (s: S, d: string, fill = 'none', w = B) => s.append(el('path', { d, fill, stroke: fill === 'none' || w > 0 ? C.INK : 'none', 'stroke-width': w }));
 const kreis = (s: S, cx: number, cy: number, r: number, w: number, o: { fill?: string; dash?: string } = {}) =>
   s.append(el('circle', { cx, cy, r, fill: o.fill ?? 'none', stroke: C.INK, 'stroke-width': w, ...(o.dash ? { 'stroke-dasharray': o.dash } : {}) }));

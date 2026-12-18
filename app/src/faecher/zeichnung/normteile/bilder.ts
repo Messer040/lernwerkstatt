@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Bilder «Normteile und Formelemente» aus dem alten Zeichnungstrainer (ME), übernommen 03.12.2026, Schrift grösser.
 import { C, E, L, P, PATH, PG, T, svgS } from '../../../core/draw/alt';
-import { C as F, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { C as F, blatt, el, ref, txt, strichpunkt } from '../../../core/draw/svg';
 
 export function scrIcon(g,x,y,k,n){const hd=(pts)=>P(g,pts);const sh=(x1,l,d=4)=>{P(g,[[x1,y-d/2],[x1+l,y-d/2],[x1+l,y+d/2],[x1,y+d/2]]);for(let t=x1+l*0.4;t<x1+l;t+=1.6)L(g,t,y-d/2,t+0.8,y+d/2,'thin');};
   if(k==='zyl'){P(g,[[x,y-4],[x+6,y-4],[x+6,y+4],[x,y+4],[x,y-4]]);L(g,x+1,y-1.5,x+3,y+1.5,'thin');sh(x+6,18);}
@@ -26,7 +26,7 @@ export function formelemente() {
   const s = blatt(196, 'Drei Formelemente im Schnitt: Durchgangsloch, Gewindesackloch, Senkung');
   const yo = 34, yu = 144, B = 180, breit = 2.4, schmal = 1.1;
   const weg = (d: string, w = breit, fill = 'none') => s.append(el('path', { d, fill, stroke: w ? F.INK : 'none', 'stroke-width': w, 'stroke-linejoin': 'round' }));
-  const mitte = (x: number, y2: number) => s.append(el('line', { x1: x, y1: yo - 16, x2: x, y2, stroke: F.INK, 'stroke-width': schmal, 'stroke-dasharray': '18 4 3 4' }));
+  const mitte = (x: number, y2: number) => s.append(el('line', { x1: x, y1: yo - 16, x2: x, y2, stroke: F.INK, 'stroke-width': schmal, 'stroke-dasharray': strichpunkt(Math.abs(y2 - yo + 16)) }));
   const name = (x: number, t: string) => txt(s, x, 182, t, { 'font-size': 18, 'text-anchor': 'middle' });
   const platte = (x: number) => s.append(el('rect', { x, y: yo, width: B, height: yu - yo, fill: ref(s, 'hat'), stroke: F.INK, 'stroke-width': breit }));
   // Durchgangsloch

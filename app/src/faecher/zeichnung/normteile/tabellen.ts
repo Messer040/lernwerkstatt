@@ -1,6 +1,6 @@
 // Buchtabellen (Tabellenbuch S. 126, 287, 288; Heilige Bibliothek, Werte genau wie im Buch, Auswahl).
 // Sicherungsringe DIN 471/472, Radial-Wellendichtringe DIN 3760, O-Ringe ISO 3601. Dazu eigene Einbaubilder.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 import { tabelle } from '../passungen/bilder';
 
 type S = SVGSVGElement;
@@ -112,7 +112,7 @@ const sch = (s: S, id: string, w = 45) => {
   return `url(#${full})`;
 };
 const poly = (s: S, p: number[][], fill: string, w = 2) => s.append(el('polygon', { points: p.map((q) => q.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': w, 'stroke-linejoin': 'round' }));
-const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': '16 4 3 4' }));
+const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) }));
 const fs = 19;
 /** Mass waagrecht mit Pfeilen, Text blau. */
 function mw(s: S, x1: number, x2: number, y: number, t: string, ya?: number, yb?: number) {

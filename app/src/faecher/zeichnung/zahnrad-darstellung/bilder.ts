@@ -2,16 +2,27 @@
 // Regeln wie im Buch: Kopfkreis breite Volllinie, Teilkreis schmale Strichpunktlinie (ragt über den Umriss hinaus),
 // Fusskreis in der Ansicht nicht gezeichnet, im Schnitt Fusslinie breit, Zähne im Schnitt nicht schraffiert.
 // Eingriff im Schnitt: Kopf des einen Rades verdeckt (Strichlinie). Schrägverzahnung: drei schmale Volllinien.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, strichpunkt, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.4, N = 1; // breite und schmale Linie
-const STRICHP = '16 3 3 3', STRICH = '7 4';
+// STRICHP = Merker: L() und kreis() rechnen daraus die Strichpunktlinie nach Länge bzw. Umfang (strichpunkt(), TB S. 68).
+const STRICHP = 'strichpunkt', STRICH = '7 4';
+const sp = (dash: string | undefined, len: number, zu = false) => (dash === STRICHP ? strichpunkt(len, { zu }) : dash);
+/** Länge einer quadratischen Bézierkurve (für die Strichpunktlinie auf gebogenen Teillinien). */
+const qLaenge = (x0: number, y0: number, xc: number, yc: number, x1: number, y1: number) => {
+  let l = 0, px = x0, py = y0;
+  for (let i = 1; i <= 20; i++) {
+    const t = i / 20, x = (1 - t) ** 2 * x0 + 2 * t * (1 - t) * xc + t * t * x1, y = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * yc + t * t * y1;
+    l += Math.hypot(x - px, y - py); px = x; py = y;
+  }
+  return l;
+};
 const L = (s: S, x1: number, y1: number, x2: number, y2: number, w = B, dash?: string, farbe: string = C.INK) =>
-  s.append(el('line', { x1, y1, x2, y2, stroke: farbe, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': dash } : {}) }));
+  s.append(el('line', { x1, y1, x2, y2, stroke: farbe, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': sp(dash, Math.hypot(x2 - x1, y2 - y1)) } : {}) }));
 const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.9, STRICHP);
 const kreis = (s: S, cx: number, cy: number, r: number, w = B, dash?: string) =>
-  s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.INK, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': dash } : {}) }));
+  s.append(el('circle', { cx, cy, r, fill: 'none', stroke: C.INK, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': sp(dash, 2 * Math.PI * r, true) } : {}) }));
 const rect = (s: S, x: number, y: number, w: number, h: number, fill = '#fff', sw = B) =>
   s.append(el('rect', { x, y, width: w, height: h, fill, stroke: C.INK, 'stroke-width': sw }));
 const blau = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
@@ -214,8 +225,8 @@ function zelle(s: S, art: Art, ox: number, oy: number) {
   if (art === 'schneckenrad') {
     const x1 = ox + 50, x2 = ox + 100, yt = oy + 22, yb = oy + 158, ym = oy + 90;
     s.append(el('path', { d: `M${x1},${yt} Q${(x1 + x2) / 2},${yt + 16} ${x2},${yt} L${x2},${yb} Q${(x1 + x2) / 2},${yb - 16} ${x1},${yb} Z`, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
-    s.append(el('path', { d: `M${x1 - 8},${yt + 14} Q${(x1 + x2) / 2},${yt + 30} ${x2 + 8},${yt + 14}`, fill: 'none', stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': STRICHP }));
-    s.append(el('path', { d: `M${x1 - 8},${yb - 14} Q${(x1 + x2) / 2},${yb - 30} ${x2 + 8},${yb - 14}`, fill: 'none', stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': STRICHP }));
+    s.append(el('path', { d: `M${x1 - 8},${yt + 14} Q${(x1 + x2) / 2},${yt + 30} ${x2 + 8},${yt + 14}`, fill: 'none', stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': strichpunkt(qLaenge(x1 - 8, yt + 14, (x1 + x2) / 2, yt + 30, x2 + 8, yt + 14)) }));
+    s.append(el('path', { d: `M${x1 - 8},${yb - 14} Q${(x1 + x2) / 2},${yb - 30} ${x2 + 8},${yb - 14}`, fill: 'none', stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': strichpunkt(qLaenge(x1 - 8, yb - 14, (x1 + x2) / 2, yb - 30, x2 + 8, yb - 14)) }));
     rect(s, x1 - 20, ym - 24, 20, 48); rect(s, x2, ym - 24, 20, 48);
     mitte(s, x1 - 34, ym, x2 + 34, ym);
   }
@@ -245,7 +256,7 @@ function zelle(s: S, art: Art, ox: number, oy: number) {
     kreis(s, cx, a, 26); kreis(s, cx, a, 10); kreis(s, cx, b, 38); kreis(s, cx, b, 12);
     // Riemen aussen breit, Teillinie schmal
     s.append(el('path', { d: `M${cx - 33},${a} A33,33 0 0 1 ${cx + 33},${a} L${cx + 46},${b} A46,46 0 0 1 ${cx - 46},${b} Z`, fill: 'none', stroke: C.INK, 'stroke-width': B }));
-    s.append(el('path', { d: `M${cx - 29},${a} A29,29 0 0 1 ${cx + 29},${a} L${cx + 42},${b} A42,42 0 0 1 ${cx - 42},${b} Z`, fill: 'none', stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': STRICHP }));
+    s.append(el('path', { d: `M${cx - 29},${a} A29,29 0 0 1 ${cx + 29},${a} L${cx + 42},${b} A42,42 0 0 1 ${cx - 42},${b} Z`, fill: 'none', stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': strichpunkt(Math.PI * (29 + 42) + 2 * Math.hypot(13, b - a), { zu: true }) }));
     for (let i = 0; i < 4; i++) { const t = 0.2 + i * 0.18, x = cx - 33 - 13 * t, y = a + (b - a) * t; L(s, x, y, x + 5, y + 1, B); }
     mitte(s, cx, oy + 5, cx, oy + 178);
   }

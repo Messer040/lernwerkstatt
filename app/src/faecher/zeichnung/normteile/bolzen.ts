@@ -1,7 +1,7 @@
 // Bolzenverbindung zeichnen (nach Machine World S. 41, Aufgabe 2.3.6). Eigenes Teil: Gabel (1), Stange (2), Bolzen (3), Scheibe (4), Splint (5).
 // Masse: Bolzen mit Kopf ISO 2341 Form B TB S. 250, Scheibe ISO 8738 TB S. 247, Splint ISO 1234 NA S. 273 (Darstellung Fig. 273/4).
 import { task, type Task } from '../../../core/types';
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 import { fmt, mischen, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 
@@ -42,7 +42,7 @@ export function bolzenBild(b: Bolzen, o: { leer?: boolean; fehler?: BFehler; num
   if (f === 'gabel') { P(`M${x3},${yo} L${x4},${yo} L${x4},${yu} L${x3},${yu} Z`, h1b, 0); P(`M${x3},${yo} L${x4},${yo} L${x4},${yu}`); L(x3, yi, x3, yo); }
   const ys1 = yo - 48, ys2 = yi - 16, fs = 14;
   P(`M${x2},${ys1 + fs} L${x2 + fs},${ys1} L${x3 - fs},${ys1} L${x3},${ys1 + fs} L${x3},${ys2 - fs} L${x3 - fs},${ys2} L${x2 + fs},${ys2} L${x2},${ys2 - fs} Z`, h2);
-  const achse = () => s.append(el('line', { x1: X(-b.k) - 22, y1: cy, x2: X(l) + 22, y2: cy, stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': '18 4 3 4' }));
+  const achse = () => s.append(el('line', { x1: X(-b.k) - 22, y1: cy, x2: X(l) + 22, y2: cy, stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': strichpunkt(X(l) - X(-b.k) + 44) }));
   if (o.leer) {
     R(x1 + 1.2, cy - r, x4 - x1 - 2.4, 2 * r, '#fff', 0); L(x1, cy - r, x1, cy + r); L(x4, cy - r, x4, cy + r); L(x2, cy - r, x2, cy + r); L(x3, cy - r, x3, cy + r);
     L(x1, cy - r, x4, cy - r); L(x1, cy + r, x4, cy + r);

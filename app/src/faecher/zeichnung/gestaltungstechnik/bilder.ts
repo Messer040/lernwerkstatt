@@ -2,7 +2,7 @@
 // Jedes Motiv hat eine ungünstige und eine bessere Variante. Am Handy stehen A und B untereinander.
 // Breite Linie = Körperkante, Schnittflächen schraffiert, Masse blau, Kräfte magenta, Momente grün.
 // Im Lösungsbild markiert Orange die Schwachstelle, Grün die gute Lösung.
-import { C, blatt, el } from '../../../core/draw/svg';
+import { C, blatt, el, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -34,7 +34,7 @@ const W = (z: Z, d: string, o: A = {}) => P(z, d, { fill: '#fff', ...o });
 const H = (z: Z, d: string, o: A = {}) => P(z, d, { fill: schraffur(z.s), ...o });
 /** Schmale Linie. */
 const L = (z: Z, x1: number, y1: number, x2: number, y2: number, o: A = {}) => add(z, el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 1.2, ...o }));
-const ML = (z: Z, x1: number, y1: number, x2: number, y2: number) => L(z, x1, y1, x2, y2, { stroke: C.GRAU, 'stroke-dasharray': '12 4 2 4' });
+const ML = (z: Z, x1: number, y1: number, x2: number, y2: number) => L(z, x1, y1, x2, y2, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 function T(z: Z, x: number, y: number, t: string, o: A = {}) {
   const e = el('text', { x, y, 'font-size': FS, fill: C.INK, ...o });
   e.textContent = t;

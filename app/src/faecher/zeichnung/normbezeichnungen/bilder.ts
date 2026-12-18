@@ -1,13 +1,13 @@
 // Bilder «Normbezeichnungen»: eigene Zeichnungen im weissen Normstil (keine Buchbilder).
 // Breite Linie = sichtbare Kante, schmale Linie = Mass-, Gewinde-Kern-, Schraffurlinien, Strichlinie = verdeckt.
 // Masse blau (Längen). Buchstaben wie im Tabellenbuch: d, l, k, s, e, d_k, m, h, d_h, t.
-import { C, blatt, el, gross, massH, massV, txt } from '../../../core/draw/svg';
+import { C, blatt, el, gross, massH, massV, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.2, N = 1;
 const L = (s: S, x1: number, y1: number, x2: number, y2: number, w = B, dash?: string) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...(dash ? { 'stroke-dasharray': dash } : {}) }));
-const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.9, '16 3 3 3');
+const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.9, strichpunkt(Math.hypot(x2 - x1, y2 - y1)));
 const pfad = (s: S, d: string, w = B, fill = 'none', dash?: string) =>
   s.append(el('path', { d, fill, stroke: C.INK, 'stroke-width': w, 'stroke-linejoin': 'round', ...(dash ? { 'stroke-dasharray': dash } : {}) }));
 const VERD = '7 4';

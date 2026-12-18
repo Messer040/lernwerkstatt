@@ -1,7 +1,7 @@
 // Bilder «Werkstückelemente» (P50): eigene Zeichnungen im weissen Normstil.
 // Bausteine (Kantensymbol, Zentrierbohrung, Freistich, Butzen, Neigung) in core/draw/werkstueck.ts.
 // Breite Linie = sichtbare Kante, schmale Linie = Mass-, Hinweis- und Hilfslinien. Masse blau.
-import { C, LB, blatt, el, gross, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, LB, blatt, el, gross, line, massH, massV, mittellinie, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import {
   WS, butzenAngabe, freistichDetail, freistichVereinfacht, hinweis, kantenSymbol, neigungSymbol, sammelangabe,
   textBreite, zentrierAngabe, zentrierSchnitt, type KantenOpt, type ZbArt,
@@ -61,7 +61,7 @@ export function kanteBereich(a: string, c: string, b: number): S {
   marke(s, 600, 70, 1);
   // 2 begrenzter Bereich: breite Strichpunktlinie neben der Kante, Länge bemasst
   const x1 = 170, x2 = 290, y = 122;
-  s.append(el('line', { x1, y1: y, x2, y2: y, stroke: C.INK, 'stroke-width': 2.6, 'stroke-dasharray': '20 5 4 5' }));
+  s.append(el('line', { x1, y1: y, x2, y2: y, stroke: C.INK, 'stroke-width': 2.6, 'stroke-dasharray': strichpunkt(x2 - x1, { d: LB.breit }) }));
   kantenSymbol(s, 250, y - 2, { a1: c, lang: 44 });
   marke(s, 368, 60, 2);
   massH(s, x1, x2, 40, String(b), 118);

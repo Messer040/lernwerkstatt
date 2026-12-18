@@ -1,6 +1,6 @@
 // Bilder zu zwei Unterrichtsaufgaben (Elias, 16.12.2026): «Gewinde richtig oder falsch?» und «Schraubenverbindung im Schnitt skizzieren».
 // Eigene Motive (Zapfen links, Bund rechts; Klemmleiste auf Platte), keine Buchbilder.
-import { C, blatt, el, massH, massV, txt } from '../../../core/draw/svg';
+import { C, blatt, el, massH, massV, strichpunkt, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.4, N = 1, STRICH = '7 4';
@@ -59,7 +59,7 @@ function bolzen(s: S, art: BolzenArt, ox: number, oy: number, k: number, hatch: 
     if (art === 'verdecktEnde') { L(xn, -ia, xn, -ik, N); L(xn, ik, xn, ia, N); } else { L(xn, -ia, xn, ia, N, STRICH); L(xl, -ik, xl, ik, N, STRICH); }
     P([['M', xl, -ik], ['L', xt, 0], ['L', xl, ik]], { stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': '5 3' });
   }
-  s.append(el('line', { x1: X(-12), y1: oy, x2: X(xe + 12), y2: oy, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': '18 4 3 4' }));
+  s.append(el('line', { x1: X(-12), y1: oy, x2: X(xe + 12), y2: oy, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': strichpunkt(X(xe + 12) - X(-12)) }));
 }
 
 /** Vier Bolzen A–D im Raster 2 × 2. */
@@ -117,7 +117,7 @@ export function verbindung(o: { fehler?: VerbindungFehler } = {}): S {
   L(X - ra, yEnde - 6, X + ra, yEnde - 6);
   L(X - rk, ySitz, X - rk, yEnde, N); L(X + rk, ySitz, X + rk, yEnde, N);
   if (f === 'innen') { L(X - rk, yf, X - rk, yu); L(X + rk, yf, X + rk, yu); }
-  s.append(el('line', { x1: X, y1: 16, x2: X, y2: 378, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': '18 4 3 4' }));
+  s.append(el('line', { x1: X, y1: 16, x2: X, y2: 378, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': strichpunkt(378 - 16) }));
   const nr = (n: string, zx: number, zy: number, x: number, y: number) => {
     L(zx, zy, x, y, 1); s.append(el('circle', { cx: zx, cy: zy, r: 3.5, fill: C.INK }));
     txt(s, x + (x < zx ? -10 : 10), y + 8, n, { 'font-size': 24, 'text-anchor': x < zx ? 'end' : 'start' });
@@ -134,7 +134,7 @@ export function stirnansicht(arten: StirnArt[]): S {
   const s = blatt(400, 'Bolzen in einem Gewindeloch: zwei Schnitte und vier Draufsichten');
   const h = schraffur(s, 'sa', 45, 10), ra = 28, rk = 23;
   const L = (x1: number, y1: number, x2: number, y2: number, w = B) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w }));
-  const achse = (x1: number, y1: number, x2: number, y2: number) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': '18 4 3 4' }));
+  const achse = (x1: number, y1: number, x2: number, y2: number) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) }));
   const schnitt = (x: number, vor: boolean, nr: string) => {
     const yo = 70, yu = 130, ye = vor ? 36 : 94, yb = 196;
     s.append(el('rect', { x: x - 90, y: yo, width: 180, height: yu - yo, fill: h, stroke: C.INK, 'stroke-width': B }));
@@ -172,7 +172,7 @@ export function stehbolzen(p: { d: number; l1: number; l2: number; L: number }):
   s.append(el('path', { d: `M${x0},${ya - rk} L${x0 + 6},${ya - ra} H${x1 - 6} L${x1},${ya - rk} V${ya + rk} L${x1 - 6},${ya + ra} H${x0 + 6} L${x0},${ya + rk} Z`, fill: '#eef2f7', stroke: C.INK, 'stroke-width': B, 'stroke-linejoin': 'round' }));
   for (const x of [x0 + 6, g1, g2, x1 - 6]) L(x, ya - ra, x, ya + ra);
   for (const v of [-1, 1]) { L(x0, ya + v * rk, g1, ya + v * rk, N); L(g2, ya + v * rk, x1, ya + v * rk, N); }
-  s.append(el('line', { x1: x0 - 14, y1: ya, x2: x1 + 14, y2: ya, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': '18 4 3 4' }));
+  s.append(el('line', { x1: x0 - 14, y1: ya, x2: x1 + 14, y2: ya, stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': strichpunkt(x1 - x0 + 28) }));
   massH(s, x0, g1, ya + ra + 34, String(p.l1), ya + ra); massH(s, g2, x1, ya + ra + 34, String(p.l2), ya + ra);
   massH(s, x0, x1, ya + ra + 84, String(p.L), ya + ra);
   massV(s, ya - ra, ya + ra, x0 - 44, `M${p.d}-LH`, x0 + 6); massV(s, ya - ra, ya + ra, x1 + 50, `M${p.d}`, x1 - 6);

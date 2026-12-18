@@ -1,10 +1,10 @@
 // Normteile: Sechskantschraube und Sechskantmutter ausführlich und vereinfacht, Sicherungsringe. Eigene Zeichnungen.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const L = (s: S, x1: number, y1: number, x2: number, y2: number, w = 2) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w }));
 const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
-  s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 0.8, 'stroke-dasharray': '14 3 3 3' }));
+  s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 0.8, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) }));
 
 /** Sechskantschraube in der Ansicht. ausf = ausführlich (Fasen, Bögen, Gewindeende). */
 function schraube(s: S, cx: number, top: number, ausf: boolean) {

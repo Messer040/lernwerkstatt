@@ -1,5 +1,5 @@
 // Bilder zur Probeklausur Sinnbilder und Normbezeichnungen (Stoff TopDesign Kap. 9). Eigene Zeichnungen, eigene Werte.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 import { kantenSymbol, sammelangabe } from '../../../core/draw/werkstueck';
 import { massW } from '../bemassung/bilder';
 import { naht } from '../schweissen/bilder';
@@ -16,7 +16,7 @@ const pfad = (s: S, d: string, fill = 'none', w = B) => s.append(el('path', { d,
 const lin = (s: S, x1: number, y1: number, x2: number, y2: number, w = B) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w }));
 /** Mittellinie mit Symmetriezeichen (zwei kurze Striche): gezeichnet ist nur die obere Hälfte. */
 const achse = (s: S, x1: number, x2: number, y: number) => {
-  s.append(el('line', { x1, y1: y, x2, y2: y, stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': '18 4 3 4' }));
+  s.append(el('line', { x1, y1: y, x2, y2: y, stroke: C.INK, 'stroke-width': N, 'stroke-dasharray': strichpunkt(Math.abs(x2 - x1)) }));
   for (const x of [x1 + 6, x1 + 12, x2 - 12, x2 - 6]) lin(s, x, y - 9, x, y + 9, N);
 };
 const name = (s: S, x: number, y: number, t: string, zx: number, zy: number) => {

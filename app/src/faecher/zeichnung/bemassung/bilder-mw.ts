@@ -1,6 +1,6 @@
 // Bilder zu den Bemassungsaufgaben nach Machine World 9.3.19, 9.5.18, 9.5.20 (eigene Teile, eigene Masse, nichts abgezeichnet).
 // Schnittflächen weiss mit 45°-Schraffur, Kanten breit, Mass- und Masshilfslinien schmal. 1 mm am Teil = k Bildeinheiten.
-import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { zentrierAngabe } from '../../../core/draw/werkstueck';
 import { symbol as rauheit } from '../oberflaeche/bilder';
 import { massS, massW } from './bilder';
@@ -9,7 +9,7 @@ type S = SVGSVGElement;
 const K = 2.6, D = 1.1, FS = 19;
 const ln = (s: S, x1: number, y1: number, x2: number, y2: number, w = K, o: Record<string, string | number> = {}) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...o }));
-const achse = (s: S, x1: number, y1: number, x2: number, y2: number) => ln(s, x1, y1, x2, y2, 1, { 'stroke-dasharray': '18 4 3 4' });
+const achse = (s: S, x1: number, y1: number, x2: number, y2: number) => ln(s, x1, y1, x2, y2, 1, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 const pfad = (s: S, d: string, o: Record<string, string | number> = {}) =>
   s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': K, 'stroke-linejoin': 'round', ...o }));
 function schraffur(s: S, abstand = 11): string {

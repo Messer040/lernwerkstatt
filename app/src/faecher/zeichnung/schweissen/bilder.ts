@@ -1,7 +1,7 @@
 // Bilder für «Schweissnähte» (Tabellenbuch S. 127–130, DIN EN ISO 2553). Eigene Zeichnungen, Symbole und
 // Begriffe wie im Buch: Pfeillinie, Bezugs-Volllinie, Bezugs-Strichlinie, Gabel, Stoss, Pfeilseite, Gegenseite.
 // Symbol auf der Volllinie = Naht auf der Pfeilseite. Symbol an der Strichlinie = Naht auf der Gegenseite.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const K = 1.8; // Körperkante
@@ -424,7 +424,7 @@ export function konsole(o: { a1: number; a2: number; v1: string; v2: string; loe
   // Rohr im Schnitt: zwei Wände, Kante oben und unten innen
   rect(s, 110, yo, 18, yb - yo, hr); rect(s, 212, yo, 18, yb - yo, hr);
   s.append(el('line', { x1: 128, y1: yo, x2: 212, y2: yo, stroke: C.INK, 'stroke-width': K }));
-  s.append(el('line', { x1: 170, y1: yo - 14, x2: 170, y2: yb + t + 12, stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': '18 4 3 4' }));
+  s.append(el('line', { x1: 170, y1: yo - 14, x2: 170, y2: yb + t + 12, stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(yb + t + 26 - yo) }));
   const h = 16;
   poly(s, [[110, yb], [110 - h, yb], [110, yb - h]], NAHT, 1); poly(s, [[230, yb], [230 + h, yb], [230, yb - h]], NAHT, 1);
   // Steg

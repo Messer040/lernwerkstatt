@@ -1,13 +1,13 @@
 // Bilder zu Machine World 2.1 «Gewinde, Grundlagen» (Buchpaket P57, 12.12.2026). Eigene Motive.
 // Gewindeprofile, Schraubenlinie, Bezeichnungen am Gewinde, Gangzahl, Regel- und Feingewinde, Sägengewinde, Fahrradpedale.
 // Farben: Längen blau, Kräfte magenta, Drehbewegung orange. Werkstoff grau schraffiert.
-import { C, blatt, el, kraft, line, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, kraft, line, ref, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.2, N = 0.9;
 const L = (s: S, x1: number, y1: number, x2: number, y2: number, w = B, o: Record<string, string | number> = {}) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...o }));
-const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.8, { 'stroke-dasharray': '16 3 3 3' });
+const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.8, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 const blau = { fill: C.L, 'font-size': 17, 'text-anchor': 'middle' } as const;
 const mittig = { 'font-size': 17, 'text-anchor': 'middle' } as const;
 
@@ -160,7 +160,7 @@ export function bezeichnungen(o: { zeichen?: Mass[]; titel?: string } = {}): S {
   L(s, x0, y0, x0, yAchse, N); L(s, x1, y0, x1, yAchse, N);
   mitte(s, x0 - 14, yAchse, x1 + 200, yAchse);
   const yF = y0 - f.h / 2; // Flankendurchmesser
-  L(s, x0, yF, x1 + 110, yF, 0.8, { 'stroke-dasharray': '16 3 3 3' });
+  mitte(s, x0, yF, x1 + 110, yF);
   const lab = (m: Mass) => {
     const i = (o.zeichen ?? []).indexOf(m);
     return i >= 0 ? String.fromCharCode(65 + i) : MASS_KURZ[m];

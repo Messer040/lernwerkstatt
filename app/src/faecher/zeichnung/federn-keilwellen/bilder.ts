@@ -1,6 +1,6 @@
 // Bilder «Federn, Keilwellen und Kerbverzahnungen» nach Tabellenbuch S. 126 (DIN ISO 2162-1, DIN EN ISO 6413). Eigene Zeichnungen.
 // Linien: Kanten breit, Fusslinie schmal, Teilkreis Strichpunkt. Masse und Hinweise blau.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.4, N = 1;
@@ -8,7 +8,7 @@ const L = (s: S | SVGGElement, x1: number, y1: number, x2: number, y2: number, w
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, 'stroke-linecap': 'round', ...o }));
 const PL = (s: S | SVGGElement, pts: number[][], w = B, fill = 'none') =>
   s.append(el('polyline', { points: pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': w, 'stroke-linejoin': 'round' }));
-const mitte = (s: S | SVGGElement, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.9, { 'stroke-dasharray': '16 3 3 3', 'stroke-linecap': 'butt' });
+const mitte = (s: S | SVGGElement, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.9, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)), 'stroke-linecap': 'butt' });
 const FEDER = '#9cc8ee';
 
 function schraffur(s: S, id = 'fk', winkel = 45): string {
@@ -184,7 +184,7 @@ export function welleProfil(art: Profil, o: { hinweis?: boolean; seite?: boolean
     const sx = 510;
     s.append(el('circle', { cx: sx, cy, r: ra, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
     s.append(el('circle', { cx: sx, cy, r: rf, fill: 'none', stroke: C.INK, 'stroke-width': N }));
-    if (art === 'zahn') s.append(el('circle', { cx: sx, cy, r: rt, fill: 'none', stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': '14 3 3 3' }));
+    if (art === 'zahn') s.append(el('circle', { cx: sx, cy, r: rt, fill: 'none', stroke: C.INK, 'stroke-width': 0.9, 'stroke-dasharray': strichpunkt(2 * Math.PI * rt, { zu: true }) }));
     mitte(s, sx - ra - 16, cy, sx + ra + 16, cy); mitte(s, sx, cy - ra - 16, sx, cy + ra + 16);
   }
   return s;

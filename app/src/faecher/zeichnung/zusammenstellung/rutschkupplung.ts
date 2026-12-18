@@ -1,6 +1,6 @@
 // Antriebseinheit mit Rutschkupplung: eigene Konstruktion (Riemenscheibe treibt Welle, Stirnrad klemmt zwischen Reibbelägen).
 // Aufgabenstil nach TopDesign Kap. 10.3 «Funktionale Aufteilung». Kein Buchbild.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 import { pick } from '../../../core/zahl';
 import { task, type Task } from '../../../core/types';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
@@ -65,18 +65,18 @@ export function rutschkupplung(zeige: RkPos[] = RK): S {
   // Mitnehmerflansch mit Spannstift quer durch Nabe und Welle
   poly([[344, r], [396, r], [396, 88], [380, 88], [380, 42], [344, 42]], hF);
   s.append(el('rect', { x: 357, y: Y - 42, width: 10, height: 84, fill: '#fff', stroke: C.INK, 'stroke-width': 1.8 }));
-  linie(362, Y - 50, 362, Y + 50, 0.8, '12 3 3 3');
+  linie(362, Y - 50, 362, Y + 50, 0.8, strichpunkt(100));
   // Reibbelag, Stirnrad, Reibbelag, Druckscheibe
   paar(396, 8, 46, 86, '#4a5663', 1.5);
   paar(404, 34, r, 95, hE); paar(404, 34, 95, 112, '#fff'); // Zähne werden nicht schraffiert
-  for (const v of [-1, 1]) { linie(398, Y + v * 104.5, 444, Y + v * 104.5, 0.8, '10 3 3 3'); }
+  for (const v of [-1, 1]) { linie(398, Y + v * 104.5, 444, Y + v * 104.5, 0.8, strichpunkt(46)); }
   paar(438, 8, 46, 86, '#4a5663', 1.5);
   paar(446, 12, r, 84, hD);
   // Tellerfedern (ein Paar, gegensinnig)
   poly([[459, 62], [463, 62], [472, r + 2], [468, r + 2]], '#222', 1); poly([[481, 62], [477, 62], [468, r + 2], [472, r + 2]], '#222', 1);
   // Stellmutter auf dem Gewinde
   paar(482, 34, 24, 58, hF);
-  linie(24, Y, 580, Y, 0.9, '18 4 3 4');
+  linie(24, Y, 580, Y, 0.9, strichpunkt(556));
   const ORT: Record<RkPos, [number, number, number, number]> = {
     gehaeuse: [230, 60, 230, Y - 90], welle: [230, 400, 230, Y + 12], buechse: [310, 400, 250, Y + r + 5], riemenscheibe: [30, 100, 61, Y - 60],
     stirnrad: [420, 60, 420, Y - 70], deckel: [370, 60, 317, Y - 50], lager: [110, 400, 168, Y + r + 19], passfeder: [110, 60, 92, Y - r - 1],

@@ -1,7 +1,7 @@
 // Bauteilbilder für die GPS-Werkstatt. Eigene Zeichnungen.
 // Koordinaten in Rastereinheiten (1 E = 4 px), damit die Teile aus dem alten Trainer gleich bleiben.
 // Orange = toleriertes Element (nur als Lernhilfe, nicht Teil der Norm).
-import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { bezug, hinweislinie, indikator, indikatorBreite, tedMass } from '../../../core/draw/gps';
 import type { GtZeile } from '../../../core/gps';
 
@@ -31,7 +31,7 @@ export class Zeichnung {
     this.s.append(el('circle', { cx: cx * E, cy: cy * E, r: r * E, fill: '#fff', stroke: C.INK, 'stroke-width': 2.4 }));
   }
   mitte(x1: number, y1: number, x2: number, y2: number) {
-    this.s.append(el('line', { x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': '16 4 3 4' }));
+    this.s.append(el('line', { x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(E * Math.hypot(x2 - x1, y2 - y1)) }));
   }
   /** Toleriertes Element hervorheben: Fläche (Linie) oder Achse/Mittelebene (strichpunktiert). */
   markiere(x1: number, y1: number, x2: number, y2: number, achse = false) {
@@ -39,7 +39,7 @@ export class Zeichnung {
     this.s.append(
       el('line', {
         x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: MARK, 'stroke-width': achse ? 2.6 : 6, 'stroke-opacity': achse ? 1 : 0.75,
-        'stroke-linecap': 'round', ...(achse ? { 'stroke-dasharray': '16 4 3 4' } : {}),
+        'stroke-linecap': 'round', ...(achse ? { 'stroke-dasharray': strichpunkt(E * Math.hypot(x2 - x1, y2 - y1), { d: 2 }) } : {}),
       }),
     );
   }

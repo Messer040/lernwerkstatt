@@ -1,5 +1,5 @@
 // Bilder zur gestreckten Länge nach Fachkunde Metall S. 112–113: neutrale Faser, Haken mit grossem Radius.
-import { C, blatt, el, line, massH, massV, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, massH, massV, strichpunkt, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { v90 } from './rechnen';
 
@@ -14,7 +14,7 @@ export function neutraleFaser(o: { frage?: boolean; nur?: 'gross' | 'klein' } = 
     const cy = 250, R = r + t, e = 34;
     const weg = (q: number) => `M${cx - q},${cy + e} L${cx - q},${cy} A${q},${q} 0 0 1 ${cx},${cy - q} L${cx + e},${cy - q}`;
     s.append(el('path', { d: `${weg(R)} L${cx + e},${cy - r} L${cx},${cy - r} A${r},${r} 0 0 0 ${cx - r},${cy} L${cx - r},${cy + e} Z`, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2, 'fill-opacity': 0.6 }));
-    if (!o.frage) s.append(el('path', { d: weg(r + t * lage), fill: 'none', stroke: C.F, 'stroke-width': 2.5, 'stroke-dasharray': '14 4 3 4' }));
+    if (!o.frage) s.append(el('path', { d: weg(r + t * lage), fill: 'none', stroke: C.F, 'stroke-width': 2.5, 'stroke-dasharray': strichpunkt(2 * e + (Math.PI / 2) * (r + t * lage)) }));
     s.append(el('circle', { cx, cy, r: 3, fill: C.INK }));
     const a = rad(225), p = (q: number): [number, number] => [cx + q * Math.cos(a), cy + q * Math.sin(a)];
     line(s, cx, cy, ...p(r), { stroke: C.L, 'stroke-width': 1.5 });
@@ -43,7 +43,7 @@ export function haken(o: { l1: number; l3: number; al: number; r: number; s: num
   const R = Rm * k, d = `M${X(0)},${Y(0)} L${X(o.l1)},${Y(0)} A${R},${R} 0 ${o.al > 180 ? 1 : 0} 0 ${X(E[0])},${Y(E[1])} L${X(Z[0])},${Y(Z[1])}`;
   const th = Math.max(12, o.s * k);
   b.append(el('path', { d, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': th }), el('path', { d, fill: 'none', stroke: '#cbe0f5', 'stroke-width': th - 3 }));
-  b.append(el('path', { d, fill: 'none', stroke: C.F, 'stroke-width': 1.8, 'stroke-dasharray': '14 4 3 4' }));
+  b.append(el('path', { d, fill: 'none', stroke: C.F, 'stroke-width': 1.8, 'stroke-dasharray': strichpunkt((o.l1 + o.l3) * k + R * a) }));
   const mx = X(M[0]), my = Y(M[1]);
   const blau = { stroke: C.L, 'stroke-width': 1.3, 'stroke-dasharray': '5 4' };
   line(b, mx, my, X(o.l1), Y(0), blau);
@@ -96,7 +96,7 @@ export function winkelRadius(o: { a: number; b: number; r: number; s: number; bo
     line(g, mx, my, x, my, blau);
     line(g, mx, my, mx, y, blau);
     const q = r + t / 2;
-    g.append(el('path', { d: `M${mx - q},${y - h} V${my} A${q},${q} 0 0 0 ${mx},${my + q} H${x + w}`, fill: 'none', stroke: C.F, 'stroke-width': 1.8, 'stroke-dasharray': '14 4 3 4' }));
+    g.append(el('path', { d: `M${mx - q},${y - h} V${my} A${q},${q} 0 0 0 ${mx},${my + q} H${x + w}`, fill: 'none', stroke: C.F, 'stroke-width': 1.8, 'stroke-dasharray': strichpunkt(h - R + (Math.PI / 2) * q + w - R) }));
   }
   g.append(el('circle', { cx: mx, cy: my, r: 3.5, fill: C.INK }));
   const c = Math.SQRT1_2 * r;

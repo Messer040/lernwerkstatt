@@ -56,7 +56,7 @@ export function profil(z: number[]) {
     }
   });
   s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
-  s.append(el('line', { x1: x0, y1: y, x2: x0 + 5 * b, y2: y, stroke: C.GRAU, 'stroke-dasharray': '14 4 3 4' }));
+  s.append(el('line', { x1: x0, y1: y, x2: x0 + 5 * b, y2: y, stroke: C.GRAU, 'stroke-dasharray': strichpunkt(5 * b) }));
   for (let i = 0; i <= 5; i++) s.append(el('line', { x1: x0 + i * b, y1: 30, x2: x0 + i * b, y2: 170, stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': '5 4' }));
   z.forEach((zi, i) => txt(s, x0 + i * b + b / 2, 198, `Z${i + 1} = ${zi}`, { 'text-anchor': 'middle', 'font-size': 17, fill: C.L, 'font-weight': 600 }));
   txt(s, x0, 24, 'Einzelrautiefen in µm', { 'font-size': 18, fill: C.GRAU });
@@ -117,7 +117,7 @@ export function zpZv(zp: number[], zv: number[]) {
     txt(s, x0 + i * b + b / 2, 280, `Lr ${i + 1}`, { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
   });
   s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
-  s.append(el('line', { x1: x0, y1: y, x2: x0 + 5 * b, y2: y, stroke: C.GRAU, 'stroke-dasharray': '14 4 3 4' }));
+  s.append(el('line', { x1: x0, y1: y, x2: x0 + 5 * b, y2: y, stroke: C.GRAU, 'stroke-dasharray': strichpunkt(5 * b) }));
   for (let i = 0; i <= 5; i++) s.append(el('line', { x1: x0 + i * b, y1: 48, x2: x0 + i * b, y2: 232, stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': '5 4' }));
   return s;
 }
@@ -131,7 +131,7 @@ export function raRechteck() {
   amp.forEach((a, i) => { d += ` L${x0 + i * st + st / 4},${y - a} L${x0 + i * st + (3 * st) / 4},${y + a * 0.9} L${x0 + (i + 1) * st},${y}`; });
   s.append(el('path', { d: d + ` L${x0},${y} Z`, fill: '#dbe7f5', stroke: 'none' }));
   s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
-  s.append(el('line', { x1: x0 - 20, y1: y, x2: x1 + 20, y2: y, stroke: C.GRAU, 'stroke-dasharray': '14 4 3 4' }));
+  s.append(el('line', { x1: x0 - 20, y1: y, x2: x1 + 20, y2: y, stroke: C.GRAU, 'stroke-dasharray': strichpunkt(x1 - x0 + 40) }));
   txt(s, x1 + 20, y - 44, 'Mittellinie', { 'text-anchor': 'end', 'font-size': 18, fill: C.GRAU });
   // Rechteck Ra × Lr unten
   const yr = 190, ra = 16;
@@ -222,7 +222,7 @@ export function bolzen() {
     s.append(el('line', { x1: a, y1: y + r - 6, x2: b, y2: y + r - 6, stroke: C.INK, 'stroke-width': 1 }));
     txt(s, (a + b) / 2, y - r - 10, 'M12', { 'text-anchor': 'middle', 'font-size': 16 });
   }
-  s.append(el('line', { x1: x1 - 25, y1: y, x2: x2 + 25, y2: y, stroke: C.GRAU, 'stroke-dasharray': '18 4 3 4' }));
+  s.append(el('line', { x1: x1 - 25, y1: y, x2: x2 + 25, y2: y, stroke: C.GRAU, 'stroke-dasharray': strichpunkt(x2 - x1 + 50) }));
   // Stirnfläche: Bezugslinie mit Pfeil auf die Fläche, Symbol steht auf der Linie
   const yB = 56;
   s.append(el('line', { x1: x2 + 3, y1: y - 12, x2: x2 + 50, y2: yB, stroke: C.INK, 'stroke-width': 1.2, 'marker-start': `url(#${s.getAttribute('data-mid')}D)` }));
@@ -245,7 +245,7 @@ export function halter() {
   const poly = (p: number[][]) => s.append(el('polyline', { points: p.map(([a, b]) => `${X(a)},${Y(b)}`).join(' '), fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
   poly([[40, 20], [140, 20], [140, 70], [40, 70], [40, 20]]);
   poly([[40, 35], [22, 35], [22, 55], [40, 55]]);
-  s.append(el('line', { x1: X(12), y1: Y(45), x2: X(150), y2: Y(45), stroke: C.GRAU, 'stroke-dasharray': '18 4 3 4' }));
+  s.append(el('line', { x1: X(12), y1: Y(45), x2: X(150), y2: Y(45), stroke: C.GRAU, 'stroke-dasharray': strichpunkt(X(150) - X(12)) }));
   s.append(el('circle', { cx: X(105), cy: Y(45), r: 6 * k, fill: '#fff', stroke: C.INK, 'stroke-width': 2.6 }));
   s.append(el('line', { x1: X(105), y1: Y(36), x2: X(105), y2: Y(54), stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.abs(Y(54) - Y(36))) }));
   massS(s, Y(35), Y(55), X(10), '⌀20 h6', X(22));

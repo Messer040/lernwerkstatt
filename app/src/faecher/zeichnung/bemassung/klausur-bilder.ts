@@ -1,12 +1,12 @@
 // Bilder zur Probeklausur Bemassung (Stoff TopDesign Kap. 5). Eigene Teile und Masse. Linien nach Normen-Auszug S. 57–59.
-import { C, blatt, el, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { massS, massW } from './bilder';
 
 type S = SVGSVGElement;
 const K = 2.6, D = 1.1, FS = 20;
 const ln = (s: S, x1: number, y1: number, x2: number, y2: number, w = K, o: Record<string, string | number> = {}) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...o }));
-const achse = (s: S, x1: number, y1: number, x2: number, y2: number) => ln(s, x1, y1, x2, y2, 1, { 'stroke-dasharray': '18 4 3 4' });
+const achse = (s: S, x1: number, y1: number, x2: number, y2: number) => ln(s, x1, y1, x2, y2, 1, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 const pfad = (s: S, d: string, fill = 'none', w = K) => s.append(el('path', { d, fill, stroke: w ? C.INK : 'none', 'stroke-width': w, 'stroke-linejoin': 'round' }));
 const kreis = (s: S, x: number, y: number, r: number) => { s.append(el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: C.INK, 'stroke-width': K })); achse(s, x - r - 12, y, x + r + 12, y); achse(s, x, y - r - 12, x, y + r + 12); };
 /** Durchmesser mit Hinweislinie: Pfeil von aussen auf den Kreis, Richtung Mitte. */

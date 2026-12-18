@@ -1,7 +1,7 @@
 // Bauteilbilder für «Masstoleranzen und Passungen» (ISO 286-1, ISO 2768-1, ISO 129-1).
 // Eigene Zeichnungen. Körperkanten breit, Mass- und Masshilfslinien schmal, Masszahlen blau.
 // Toleranzfelder: Bohrung hellviolett, Welle hellblau (in allen Bildern gleich).
-import { C, blatt, el, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, massH, massV, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { massW } from '../bemassung/bilder';
 
 type S = SVGSVGElement;
@@ -17,7 +17,7 @@ export const FELD_W = '#cfe3f6';
 const linie = (s: S, x1: number, y1: number, x2: number, y2: number, w = DUENN, farbe: string = C.INK, extra: A = {}) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: farbe, 'stroke-width': w, ...extra }));
 const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
-  linie(s, x1, y1, x2, y2, 1, C.GRAU, { 'stroke-dasharray': '18 4 3 4' });
+  linie(s, x1, y1, x2, y2, 1, C.GRAU, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 const rechteck = (s: S, x: number, y: number, w: number, h: number, fill: string = FUELL, sw = KANTE) =>
   s.append(el('rect', { x, y, width: w, height: h, fill, stroke: C.INK, 'stroke-width': sw }));
 const notiz = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': 19, fill: C.GRAU, ...o });

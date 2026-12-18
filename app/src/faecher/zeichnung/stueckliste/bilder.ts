@@ -1,13 +1,12 @@
 // Bilder für «Gruppenzeichnung und Stückliste» (umgezogen aus zeichnung/ Kap. 12, 03.12.2026). Eigene Zeichnungen.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, mittellinie, txt } from '../../../core/draw/svg';
 import { massS, massW } from '../bemassung/bilder';
 
 type S = SVGSVGElement;
 const KANTE = 2.6, FUELL = '#eef2f7';
 const rect = (s: S, x: number, y: number, w: number, h: number, fill = FUELL, sw = KANTE) =>
   s.append(el('rect', { x, y, width: w, height: h, fill, stroke: C.INK, 'stroke-width': sw }));
-const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
-  s.append(el('line', { x1, y1, x2, y2, stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': '18 4 3 4' }));
+const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => mittellinie(s, x1, y1, x2, y2);
 const nr = (s: S, x: number, y: number, n: string | number, zx?: number, zy?: number) => {
   if (zx !== undefined && zy !== undefined) {
     s.append(el('line', { x1: x, y1: y, x2: zx, y2: zy, stroke: C.L, 'stroke-width': 1.3 }));

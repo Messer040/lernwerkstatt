@@ -1,13 +1,13 @@
 // Bilder zu den Gewinde-Resten: Rohrverschraubung (TB S. 121 gedruckt, NA Fig. 83/3), Sechskant ausführlich (TB S. 121),
 // Spindel und Rohrgewinde bemasst (NA Fig. 84/5, 84/6), Gewindeeinsatz aus Draht (NA Fig. 84/1–84/3). Eigene Zeichnungen und Masse.
-import { C, blatt, el, massH, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, massH, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { hinweis } from '../../../core/draw/werkstueck';
 
 type S = SVGSVGElement;
 const B = 2.4, N = 1;
 const ln = (s: S, x1: number, y1: number, x2: number, y2: number, w = B, o: Record<string, string | number> = {}) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...o }));
-const achse = (s: S, x1: number, y1: number, x2: number, y2: number) => ln(s, x1, y1, x2, y2, 0.9, { 'stroke-dasharray': '18 4 3 4' });
+const achse = (s: S, x1: number, y1: number, x2: number, y2: number) => ln(s, x1, y1, x2, y2, 0.9, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 const pf = (s: S, d: string, fill = 'none', w = B) => s.append(el('path', { d, fill, stroke: w ? C.INK : 'none', 'stroke-width': w, 'stroke-linejoin': 'round' }));
 const rect = (s: S, x1: number, y1: number, x2: number, y2: number, fill: string, w = B) => pf(s, `M${x1},${y1} L${x2},${y1} L${x2},${y2} L${x1},${y2} Z`, fill, w);
 const kreis = (s: S, x: number, y: number, r: number, w = B, fill = 'none') => s.append(el('circle', { cx: x, cy: y, r, fill, stroke: C.INK, 'stroke-width': w }));

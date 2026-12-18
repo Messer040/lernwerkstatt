@@ -1,12 +1,12 @@
 // Bilder zu Tabellenbuch S. 121 «Darstellung von Schraubenverbindungen» (Heilige Bibliothek). Eigene Zeichnungen.
 // Linien: Kanten breit, Gewinde-Kern schmal, Mittellinien Strichpunkt. Masse blau.
-import { C, blatt, el, txt } from '../../../core/draw/svg';
+import { C, blatt, el, txt, strichpunkt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const B = 2.2, N = 0.9;
 const L = (s: S, x1: number, y1: number, x2: number, y2: number, w = B, o: Record<string, string | number> = {}) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...o }));
-const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.8, { 'stroke-dasharray': '16 3 3 3' });
+const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.8, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 const R = (s: S, x: number, y: number, w: number, h: number, fill = '#fff', sw = B) =>
   s.append(el('rect', { x, y, width: w, height: h, fill, stroke: C.INK, 'stroke-width': sw }));
 const poly = (s: S, pts: number[][], fill = '#fff', sw = B) =>
