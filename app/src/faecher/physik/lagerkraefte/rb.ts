@@ -1,5 +1,5 @@
 // Aufgaben nach Rechenbuch Metall S. 78 (Lagerkräfte, 4 Schritte) und S. 277 (Teil C Nr. 4, Gabelstapler)
-// — Abgleich P27, 11.12.2026. Schreibweise wie an der Tafel: ΣM↻ = ΣM↺ und ↑F = ↓F (RB: ΣM_l = ΣM_r).
+// — Abgleich P27, 11.12.2026. Schreibweise wie an der Tafel: ΣM↻ = ΣM↺ und ↑F = ↓F (RB-Schreibweise nur in der Formelkarte).
 import { task, type Task } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
@@ -137,7 +137,6 @@ export const RB: Task[] = [
         'a) Drehpunkt A: F_A hat keinen Hebelarm. F_B mal l auf die eine Seite, die beiden Lastmomente auf die andere.',
         `b) ${eq(f('F_B') + ' = (' + fmt(p.F1) + ' kN · ' + fmt(p.l1) + ' mm + ' + fmt(p.F2) + ' kN · ' + fmt(p.l2) + ' mm) : ' + fmt(p.l) + ' mm = ' + f(fmt(FB, 3) + ' kN'))}`,
         `c) ↑F = ↓F: ${eq(f('F_A') + ' = ' + fmt(p.F1) + ' kN + ' + fmt(p.F2) + ' kN − ' + fmt(FB, 3) + ' kN = ' + f(fmt(FA, 3) + ' kN'))}`,
-        'Im Rechenbuch heisst die gleiche Gleichung ΣM_l = ΣM_r (links- = rechtsdrehende Momente).',
       ];
     },
   }),

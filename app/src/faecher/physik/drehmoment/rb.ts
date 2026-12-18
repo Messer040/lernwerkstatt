@@ -1,6 +1,6 @@
 // Aufgaben nach Rechenbuch Metall S. 76 (Drehmoment, Hebelgesetz), S. 262 (Teil B, Hebelgesetz) und
 // QN «Kräfte, Drehmoment und Hebelgesetz», Nr. 5 (Ansatz wählen) — Abgleich P27, 11.12.2026. Eigene Texte und Bilder.
-// Schreibweise: RB ΣM_l = ΣM_r, an der Tafel ΣM↺ = ΣM↻ (gleiche Bedeutung).
+// Schreibweise wie an der Tafel: ΣM↻ = ΣM↺ (RB: ΣM_l = ΣM_r, steht nur noch als Hinweis in der Formelkarte).
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
@@ -170,7 +170,7 @@ export const RB: Task[] = [
       { ask: 0, v: p.F1 * p.l1, msg: 'Das sind N·mm. Für N·m den Hebelarm in m einsetzen.' },
       { ask: 1, v: (p.F1 * p.l2) / p.l1, msg: 'Die Hebelarme sind vertauscht. Der lange Arm l_1 gehört zur kleinen Handkraft: F_2 = F_1 · l_1 : l_2.' },
     ],
-    tipps: () => ['Die Zange ist ein zweiseitiger Hebel. Das Gelenk ist der Drehpunkt.', 'ΣM_l = ΣM_r (an der Tafel ΣM↺ = ΣM↻): F_1 · l_1 = F_2 · l_2.', 'F_2 = F_1 · l_1 : l_2. Gleiche Einheiten für l_1 und l_2.'],
+    tipps: () => ['Die Zange ist ein zweiseitiger Hebel. Das Gelenk ist der Drehpunkt.', 'ΣM↻ = ΣM↺: F_2 · l_2 = F_1 · l_1.', 'F_2 = F_1 · l_1 : l_2. Gleiche Einheiten für l_1 und l_2.'],
     loesung: (p) => [
       `geg: ${f('F_1 = ' + p.F1 + ' N')}, ${l('l_1 = ' + fmt(p.l1 / 10) + ' cm')}, ${l('l_2 = ' + fmt(p.l2 / 10) + ' cm')}. ges: M, F_2`,
       `Formel: ${eq(m('M') + ' = ' + f('F_1') + ' · ' + l('l_1'))} und ${eq(f('F_1') + ' · ' + l('l_1') + ' = ' + f('F_2') + ' · ' + l('l_2'))}`,
@@ -231,7 +231,7 @@ export const RB: Task[] = [
     asks: (p) => [{ k: p.typ.replace(/(\d)/, '_$1'), unit: p.typ[0] === 'F' ? 'N' : 'cm', v: wert(p) }],
     fehler: (p) => [{ ask: 0, v: falsch(p), msg: 'Du hast über Kreuz gerechnet. Kraft mal ihr eigener Hebelarm: F_1 · l_1 = F_2 · l_2. Dann umstellen.' }],
     tipps: (p) => [
-      'Im Gleichgewicht: linksdrehendes Moment = rechtsdrehendes Moment.',
+      'Im Gleichgewicht gilt ΣM↻ = ΣM↺: rechtsdrehendes Moment = linksdrehendes Moment.',
       'F_1 · l_1 = F_2 · l_2.',
       p.typ === 'F2' ? 'F_2 = F_1 · l_1 : l_2' : p.typ === 'l2' ? 'l_2 = F_1 · l_1 : F_2' : p.typ === 'F1' ? 'F_1 = F_2 · l_2 : l_1' : 'l_1 = F_2 · l_2 : F_1',
     ],
@@ -240,7 +240,7 @@ export const RB: Task[] = [
       const um = p.typ === 'F2' ? `F_2 = F_1 · l_1 : l_2 = ${fmt(p.F1)} N · ${fmt(p.l1)} cm : ${fmt(p.l2)} cm` : p.typ === 'l2' ? `l_2 = F_1 · l_1 : F_2 = ${fmt(p.F1)} N · ${fmt(p.l1)} cm : ${fmt(p.F2, 2)} N`
         : p.typ === 'F1' ? `F_1 = F_2 · l_2 : l_1 = ${fmt(p.F2, 2)} N · ${fmt(p.l2)} cm : ${fmt(p.l1)} cm` : `l_1 = F_2 · l_2 : F_1 = ${fmt(p.F2, 2)} N · ${fmt(p.l2)} cm : ${fmt(p.F1)} N`;
       return [
-        `Formel: ${eq(f('F_1') + ' · ' + l('l_1') + ' = ' + f('F_2') + ' · ' + l('l_2'))} (ΣM_l = ΣM_r, an der Tafel ΣM↺ = ΣM↻)`,
+        `Formel: ${eq(f('F_1') + ' · ' + l('l_1') + ' = ' + f('F_2') + ' · ' + l('l_2'))} (ΣM↻ = ΣM↺)`,
         `${eq(um + ' = ' + fmt(v, 2) + (p.typ[0] === 'F' ? ' N' : ' cm'))}`,
         'Probe: Beide Momente müssen gleich gross sein.',
       ];
@@ -268,7 +268,7 @@ export const RB: Task[] = [
     tipps: () => [
       'Wirksame Hebellänge = senkrechter Abstand vom Drehpunkt zur Wirkungslinie der Kraft.',
       'Geht die Wirkungslinie durch den Drehpunkt, ist dieser Abstand null.',
-      'Gleichgewicht: ΣM_l = ΣM_r, also F_1 · l_1 = F_2 · l_2.',
+      'Gleichgewicht: ΣM↻ = ΣM↺, also F_1 · l_1 = F_2 · l_2.',
     ],
     loesung: (p) => [
       `Formel: ${eq(m('M') + ' = ' + f('F') + ' · ' + l('l'))} und ${eq(f('F_1') + ' · ' + l('l_1') + ' = ' + f('F_2') + ' · ' + l('l_2'))}`,

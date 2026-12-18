@@ -12,9 +12,9 @@ const stdLoesung = (F: number, a: number, ll: number, u: string) => {
   return [
     `Freimachen: Die Lager werden durch die Kräfte ${f('F_A')} und ${f('F_B')} ersetzt.`,
     `Drehpunkt in A wählen. Dann hat ${f('F_A')} keinen Hebelarm und fällt weg.`,
-    `Momentengleichgewicht um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l('a'))}`,
+    `ΣM↻ = ΣM↺ um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l('a'))}`,
     `${eq(f('F_B') + ' = ' + f(fmt(F) + ' ' + u) + ' · ' + l(a + ' mm') + ' : ' + l(ll + ' mm') + ' = ' + f(fmt(FB) + ' ' + u))}`,
-    `Kräftegleichgewicht: ${eq(f('F_A') + ' = ' + f('F') + ' − ' + f('F_B') + ' = ' + fmt(F) + ' ' + u + ' − ' + fmt(FB) + ' ' + u + ' = ' + f(fmt(F - FB) + ' ' + u))}`,
+    `↑F = ↓F, also ${eq(f('F_A') + ' = ' + f('F') + ' − ' + f('F_B') + ' = ' + fmt(F) + ' ' + u + ' − ' + fmt(FB) + ' ' + u + ' = ' + f(fmt(F - FB) + ' ' + u))}`,
     `Kontrolle um B: ${eq(f('F_A') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l('b'))} ergibt ${fmt((F * (ll - a)) / ll)} ${u}. Das stimmt.`,
   ];
 };
@@ -100,9 +100,9 @@ export const ZWEI: Task[] = [
       return [
         `Ersatzbild: Träger auf zwei Stützen. ${eq(l('l = ' + p.a + ' mm + ' + p.b + ' mm = ' + L + ' mm'))}`,
         'Drehpunkt in A. F_B in B ansetzen.',
-        `Momentengleichgewicht: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l(p.a + ' mm'))}`,
+        `ΣM↻ = ΣM↺: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l(p.a + ' mm'))}`,
         `${eq(f('F_B') + ' = ' + p.F + ' N · ' + p.a + ' mm : ' + L + ' mm = ' + f(fmt(FB) + ' N'))}`,
-        `Kräftegleichgewicht: ${eq(f('F_A') + ' = ' + p.F + ' N − ' + fmt(FB) + ' N = ' + f(fmt(p.F - FB) + ' N'))}`,
+        `↑F = ↓F, also ${eq(f('F_A') + ' = ' + p.F + ' N − ' + fmt(FB) + ' N = ' + f(fmt(p.F - FB) + ' N'))}`,
       ];
     },
   }),
@@ -129,7 +129,7 @@ export const ZWEI: Task[] = [
     tipps: (p) => [
       `Ersatzbild: Der Dorn ist ein Träger auf zwei Stützen. Lagerabstand l = ${p.a + p.b} mm.`,
       `Drehpunkt in A: F_B · l = F · ${p.a} mm`,
-      'F_A = F − F_B',
+      '↑F = ↓F: F_A = F − F_B',
     ],
     loesung: (p) => {
       const L = p.a + p.b, FB = (p.F * p.a) / L;
@@ -163,15 +163,15 @@ export const ZWEI: Task[] = [
     tipps: () => [
       'Drehpunkt in A. Setze F_B in B an.',
       'F_B · l = F_1 · l_1 + F_2 · l_2',
-      'F_A = F_1 + F_2 − F_B',
+      '↑F = ↓F: F_A = F_1 + F_2 − F_B',
     ],
     loesung: (p) => {
       const FB = (p.F1 * p.l1 + p.F2 * p.l2) / p.l;
       return [
         'Drehpunkt in A. F_B in B ansetzen.',
-        `Momentengleichgewicht: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_2') + ' · ' + l('l_2'))}`,
+        `ΣM↻ = ΣM↺: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_2') + ' · ' + l('l_2'))}`,
         `${eq(f('F_B') + ' = (' + fmt(p.F1) + ' kN · ' + p.l1 + ' mm + ' + fmt(p.F2) + ' kN · ' + p.l2 + ' mm) : ' + p.l + ' mm = ' + f(fmt(FB, 3) + ' kN'))}`,
-        `Kräftegleichgewicht: ${eq(f('F_A') + ' = ' + fmt(p.F1) + ' kN + ' + fmt(p.F2) + ' kN − ' + fmt(FB, 3) + ' kN = ' + f(fmt(p.F1 + p.F2 - FB, 3) + ' kN'))}`,
+        `↑F = ↓F, also ${eq(f('F_A') + ' = ' + fmt(p.F1) + ' kN + ' + fmt(p.F2) + ' kN − ' + fmt(FB, 3) + ' kN = ' + f(fmt(p.F1 + p.F2 - FB, 3) + ' kN'))}`,
       ];
     },
   }),
@@ -200,15 +200,15 @@ export const ZWEI: Task[] = [
     tipps: (p) => [
       `Achtung: F_2 ist von B aus bemasst. Ihr Hebelarm um A ist l − ${p.c} mm = ${p.l - p.c} mm.`,
       `Drehpunkt in A: F_B · l = F_1 · ${p.a} mm + F_2 · ${p.l - p.c} mm`,
-      'F_A = F_1 + F_2 − F_B',
+      '↑F = ↓F: F_A = F_1 + F_2 − F_B',
     ],
     loesung: (p) => {
       const x2 = p.l - p.c, FB = (p.F1 * p.a + p.F2 * x2) / p.l;
       return [
         `Hebelarm von F_2 um A: ${eq(l(p.l + ' mm − ' + p.c + ' mm = ' + x2 + ' mm'))}`,
-        `Momentengleichgewicht: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_2') + ' · ' + l('l_2'))}`,
+        `ΣM↻ = ΣM↺: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_2') + ' · ' + l('l_2'))}`,
         `${eq(f('F_B') + ' = (' + p.F1 + ' N · ' + p.a + ' mm + ' + p.F2 + ' N · ' + x2 + ' mm) : ' + p.l + ' mm = ' + f(fmt(FB) + ' N'))}`,
-        `Kräftegleichgewicht: ${eq(f('F_A') + ' = ' + p.F1 + ' N + ' + p.F2 + ' N − ' + fmt(FB) + ' N = ' + f(fmt(p.F1 + p.F2 - FB) + ' N'))}`,
+        `↑F = ↓F, also ${eq(f('F_A') + ' = ' + p.F1 + ' N + ' + p.F2 + ' N − ' + fmt(FB) + ' N = ' + f(fmt(p.F1 + p.F2 - FB) + ' N'))}`,
       ];
     },
   }),
@@ -238,16 +238,16 @@ export const ZWEI: Task[] = [
     tipps: () => [
       'Drehpunkt in A. Beide Lasten drehen rechts herum. F_B dreht links herum.',
       'F_B · l = F_1 · l_1 + F_2 · l_2',
-      'F_A = F_1 + F_2 − F_B',
+      '↑F = ↓F: F_A = F_1 + F_2 − F_B',
     ],
     loesung: (p) => {
       const FB = (p.F1 * p.l1 + p.F2 * p.l2) / p.l;
       return [
         'Drehpunkt in A wählen.',
-        `Momentengleichgewicht um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_2') + ' · ' + l('l_2'))}`,
+        `ΣM↻ = ΣM↺ um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_2') + ' · ' + l('l_2'))}`,
         `Einsetzen: ${eq(f('F_B') + ' = (' + p.F1 + ' kN · ' + p.l1 + ' mm + ' + p.F2 + ' kN · ' + p.l2 + ' mm) : ' + p.l + ' mm')}`,
         `${eq(f('F_B = ' + fmt(FB) + ' kN'))}`,
-        `Kräftegleichgewicht: ${eq(f('F_A') + ' = ' + f('F_1') + ' + ' + f('F_2') + ' − ' + f('F_B') + ' = ' + f(fmt(p.F1 + p.F2 - FB) + ' kN'))}`,
+        `↑F = ↓F, also ${eq(f('F_A') + ' = ' + f('F_1') + ' + ' + f('F_2') + ' − ' + f('F_B') + ' = ' + f(fmt(p.F1 + p.F2 - FB) + ' kN'))}`,
         `Kontrolle: ${eq(f('F_A') + ' + ' + f('F_B') + ' = ' + fmt(p.F1 + p.F2) + ' kN')}. Das ist die Summe der Lasten.`,
       ];
     },
@@ -273,7 +273,7 @@ export const ZWEI: Task[] = [
     tipps: (p) => [
       `Wie bei Aufgabe l6: F_2 ist von B aus bemasst. Ihr Hebelarm um A ist l − ${p.c} mm.`,
       `F_B · l = F_1 · ${p.a} mm + F_2 · ${p.l - p.c} mm`,
-      'F_A = F_1 + F_2 − F_B',
+      '↑F = ↓F: F_A = F_1 + F_2 − F_B',
     ],
     loesung: (p) => {
       const x = p.l - p.c, FB = (p.F1 * p.a + p.F2 * x) / p.l;
@@ -319,7 +319,7 @@ export const ZWEI: Task[] = [
       const FG = p.m * 9.81;
       return [
         `Gewichtskraft: ${eq(f('F_G') + ' = m · g = ' + p.m + ' kg · 9,81 m/s² = ' + f(fmt(FG) + ' N'))}`,
-        `Momentengleichgewicht um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_G') + ' · ' + l('a'))}`,
+        `ΣM↻ = ΣM↺ um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_G') + ' · ' + l('a'))}`,
         `${eq(f('F_B') + ' = ' + fmt(FG) + ' N · ' + p.a + ' mm : ' + p.l + ' mm = ' + f(fmt((FG * p.a) / p.l) + ' N'))}`,
         `${eq(f('F_A') + ' = ' + f('F_G') + ' − ' + f('F_B') + ' = ' + f(fmt((FG * (p.l - p.a)) / p.l) + ' N'))}`,
         'Vorstellung: Fährt die Laufkatze zu A, steigt F_A. Steht sie genau über A, trägt A alles.',
@@ -349,13 +349,13 @@ export const ZWEI: Task[] = [
     tipps: () => [
       'Die Pratze ist ein Träger auf zwei Lagern A und B. Die Schraube ist die Last.',
       'Drehpunkt in B: F_S · (a + b) = F_Sch · b',
-      'F_B = F_Sch − F_S',
+      '↑F = ↓F: F_B = F_Sch − F_S',
     ],
     loesung: (p) => {
       const FS = (p.F * p.b) / (p.a + p.b);
       return [
         `Die Pratze ist ein Träger auf zwei Lagern. Lagerabstand: ${eq(l('a + b = ' + (p.a + p.b) + ' mm'))}`,
-        `Momentengleichgewicht um B: ${eq(f('F_S') + ' · (' + l('a') + ' + ' + l('b') + ') = ' + f('F_Sch') + ' · ' + l('b'))}`,
+        `ΣM↻ = ΣM↺ um B: ${eq(f('F_S') + ' · (' + l('a') + ' + ' + l('b') + ') = ' + f('F_Sch') + ' · ' + l('b'))}`,
         `${eq(f('F_S') + ' = ' + p.F + ' kN · ' + p.b + ' mm : ' + (p.a + p.b) + ' mm = ' + f(fmt(FS) + ' kN'))}`,
         `${eq(f('F_B') + ' = ' + f('F_Sch') + ' − ' + f('F_S') + ' = ' + f(fmt(p.F - FS) + ' kN'))}`,
         'Vorstellung: Die Schraube sitzt nahe am Werkstück. Darum geht der grössere Teil der Kraft auf das Werkstück. Das will man beim Spannen.',
@@ -384,13 +384,13 @@ export const ZWEI: Task[] = [
     tipps: () => [
       'Das Eigengewicht ist eine zusätzliche Kraft in der Mitte, also bei l : 2.',
       'F_B · l = F · a + F_G · l : 2',
-      'F_A = F + F_G − F_B',
+      '↑F = ↓F: F_A = F + F_G − F_B',
     ],
     loesung: (p) => {
       const FB = (p.F * p.a + (p.FG * p.l) / 2) / p.l;
       return [
         `Das Eigengewicht greift im Schwerpunkt an: ${eq(l('l : 2 = ' + p.l / 2 + ' mm'))}`,
-        `Momentengleichgewicht um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l('a') + ' + ' + f('F_G') + ' · ' + l('l : 2'))}`,
+        `ΣM↻ = ΣM↺ um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l('a') + ' + ' + f('F_G') + ' · ' + l('l : 2'))}`,
         `${eq(f('F_B') + ' = (' + p.F + ' kN · ' + p.a + ' mm + ' + fmt(p.FG) + ' kN · ' + p.l / 2 + ' mm) : ' + p.l + ' mm = ' + f(fmt(FB) + ' kN'))}`,
         `${eq(f('F_A') + ' = ' + f('F') + ' + ' + f('F_G') + ' − ' + f('F_B') + ' = ' + f(fmt(p.F + p.FG - FB) + ' kN'))}`,
         `Kontrolle: Das Eigengewicht verteilt sich je zur Hälfte (${fmt(p.FG / 2)} kN) auf beide Lager.`,
@@ -533,12 +533,12 @@ export const ZWEI: Task[] = [
     tipps: () => [
       'Du kennst F_B und suchst F. Stelle die Formel F_B · l = F · a um.',
       'F = F_B · l : a',
-      'F_A = F − F_B',
+      '↑F = ↓F: F_A = F − F_B',
     ],
     loesung: (p) => {
       const F = (p.Fb * p.l) / p.a;
       return [
-        `Momentengleichgewicht um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l('a'))}`,
+        `ΣM↻ = ΣM↺ um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l('a'))}`,
         `Umstellen: ${eq(f('F') + ' = ' + f('F_B') + ' · ' + l('l') + ' : ' + l('a') + ' = ' + p.Fb + ' kN · ' + p.l + ' mm : ' + p.a + ' mm = ' + f(fmt(F) + ' kN'))}`,
         `${eq(f('F_A') + ' = ' + f('F') + ' − ' + f('F_B') + ' = ' + fmt(F) + ' kN − ' + p.Fb + ' kN = ' + f(fmt(F - p.Fb) + ' kN'))}`,
         'Steht die Last näher an A, darf sie schwerer sein, denn B trägt dann weniger davon.',
@@ -650,13 +650,13 @@ export const ZWEI: Task[] = [
     },
     tipps: () => [
       'Drehpunkt B: F_B hat dort keinen Hebelarm und fällt weg. F_A wirkt am einseitigen Hebel mit der Länge l.',
-      'ΣM(B) = 0: F_A · l = F_1 · l_1 + F_2 · l_2',
-      'Dann F_B aus F_A + F_B = F_1 + F_2.',
+      'ΣM↻ = ΣM↺ um B: F_A · l = F_1 · l_1 + F_2 · l_2',
+      'Dann F_B aus ↑F = ↓F: F_A + F_B = F_1 + F_2.',
     ],
     loesung: (p) => {
       const FA = (p.F1 * p.l1 + p.F2 * p.l2) / p.L;
       return [
-        'Gleichgewicht der Momente um B: ΣM(B) = 0. F_B fällt weg.',
+        'ΣM↻ = ΣM↺ um B. F_B fällt weg.',
         `Formel: ${eq(f('F_A') + ' · ' + l('l') + ' = ' + f('F_1') + ' · ' + l('l_1') + ' + ' + f('F_2') + ' · ' + l('l_2'))}`,
         `a) ${eq(f('F_A') + ' = (' + p.F1 + ' kN · ' + p.l1 + ' m + ' + p.F2 + ' kN · ' + p.l2 + ' m) : ' + p.L + ' m = ' + f(fmt(FA) + ' kN'))}`,
         `Lagerkräfte: ${eq(f('F_A') + ' + ' + f('F_B') + ' = ' + f('F_1') + ' + ' + f('F_2'))}`,

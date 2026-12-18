@@ -31,7 +31,7 @@ export const ERKL: Record<string, ErklTexte> = {
     lesen: [KRAFT, LAENGE, MOMENT, 'Grüner Ring: Drehpunkt D.'],
     alltag: 'Eine Wippe: Ein leichtes Kind weit aussen hält ein schweres Kind nahe am Drehpunkt im Gleichgewicht.',
     falle: 'Den Hebelarm schräg messen. Er steht immer senkrecht zur Wirkungslinie der Kraft.',
-    test: 'M = F · l, l senkrecht zur Wirkungslinie. Gleichgewicht: ΣM_l = ΣM_r.',
+    test: 'M = F · l, l senkrecht zur Wirkungslinie. Gleichgewicht: ΣM↻ = ΣM↺.',
   },
   wand: {
     lesen: [KRAFT, RES, LAENGE, GESTELL],
@@ -43,7 +43,7 @@ export const ERKL: Record<string, ErklTexte> = {
     lesen: [KRAFT, LAENGE, MOMENT, 'Grüner Ring: gewählter Drehpunkt. Dreieck: Festlager A, Dreieck mit Rollen: Loslager B.'],
     alltag: 'Zwei Personen tragen ein Brett mit einer Kiste. Wer näher an der Kiste ist, trägt mehr.',
     falle: 'Kraft mal Hebelarm (ein Moment) für die Lagerkraft halten. Man teilt noch durch den Hebelarm der gesuchten Kraft.',
-    test: 'Drehpunkt in ein Lager. Gesuchte Kraft im anderen Lager. ΣM_l = ΣM_r. Dann F_A + F_B = F_1 + F_2 + … .',
+    test: 'Drehpunkt in ein Lager. Gesuchte Kraft im anderen Lager. ΣM↻ = ΣM↺. Dann ↑F = ↓F: F_A + F_B = F_1 + F_2 + … .',
   },
   kette: {
     lesen: [KRAFT, RES, LAENGE, MOMENT],

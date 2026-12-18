@@ -25,9 +25,9 @@ export function istFormel(zeile: string): boolean {
   return segs.length >= 2 && segs.every(symbolisch);
 }
 
-/** Zeile ohne «a)» und ohne Vorspann «Wort:». */
+/** Zeile ohne «a)» und ohne Vorspann «Wort:» (auch Tafel-Vorspann «ΣM↻ = ΣM↺ um A:», «↑F = ↓F, also»). */
 function rumpf(t: string): string {
-  return t.replace(/^\s*(?:[a-h]\)\s*)?(?:[A-Za-zÄÖÜäöüé0-9.,()\- ]{1,40}?:\s+)?/, '').replace(/[.;]\s*$/, '').trim();
+  return t.replace(/^\s*(?:[a-h]\)\s*)?(?:ΣM↻ = ΣM↺(?: um \w+)?:\s+|↑F = ↓F(?:, also|:)\s+|[A-Za-zÄÖÜäöüé0-9.,()\- ]{1,40}?:\s+)?/, '').replace(/[.;]\s*$/, '').trim();
 }
 
 /** Formelteil am Anfang einer Zeile, sonst null. */

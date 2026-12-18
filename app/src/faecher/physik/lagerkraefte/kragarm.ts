@@ -35,15 +35,15 @@ export const KRAGARM: Task[] = [
     tipps: () => [
       'Drehpunkt in A. Der Hebelarm der Last ist l + Überstand.',
       'F_B · l = F · (l + Überstand)',
-      'F_A = F_B − F. Der Betrag ist die Haltekraft. Sie wirkt nach unten.',
+      '↑F = ↓F: F_A = F_B − F. Der Betrag ist die Haltekraft. Sie wirkt nach unten.',
     ],
     loesung: (p) => {
       const FB = (p.F * p.c) / p.l;
       return [
         `Drehpunkt in A. Hebelarm der Last: ${eq(l('l + Überstand = ' + p.c + ' mm'))}`,
-        `Momentengleichgewicht um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l(p.c + ' mm'))}`,
+        `ΣM↻ = ΣM↺ um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F') + ' · ' + l(p.c + ' mm'))}`,
         `${eq(f('F_B') + ' = ' + p.F + ' kN · ' + p.c + ' mm : ' + p.l + ' mm = ' + f(fmt(FB) + ' kN'))}`,
-        `Kräftegleichgewicht: ${eq(f('F_A') + ' = ' + f('F_B') + ' − ' + f('F') + ' = ' + f(fmt(FB - p.F) + ' kN'))}`,
+        `↑F = ↓F, also ${eq(f('F_A') + ' = ' + f('F_B') + ' − ' + f('F') + ' = ' + f(fmt(FB - p.F) + ' kN'))}`,
         `${f('F_A')} wirkt nach unten. Lager A muss den Träger festhalten, sonst hebt er ab.`,
         `Auffällig: ${f('F_B')} ist grösser als die Last. B trägt die Last und zusätzlich die Haltekraft von A.`,
       ];
@@ -73,7 +73,7 @@ export const KRAGARM: Task[] = [
     tipps: () => [
       'Drehpunkt in A: F_B · a = F · L.',
       'Die Person steht ausserhalb der Lager. Das Brett will bei A nach oben kippen.',
-      'F_A = F_B − F. Die Verschraubung muss das Brett nach unten ziehen.',
+      '↑F = ↓F: F_A = F_B − F. Die Verschraubung muss das Brett nach unten ziehen.',
     ],
     loesung: (p) => {
       const FB = (p.F * p.L) / p.a;
@@ -120,7 +120,7 @@ export const KRAGARM: Task[] = [
       const FA = (p.F1 * p.d - p.F2 * p.c) / p.l;
       return [
         'Drehpunkt in B. Ersatzbild: Träger mit überstehendem Ende.',
-        `Momentengleichgewicht: ${eq(f('F_A') + ' · ' + p.l + ' mm + ' + f('F_2') + ' · ' + p.c + ' mm = ' + f('F_1') + ' · ' + p.d + ' mm')}`,
+        `ΣM↻ = ΣM↺: ${eq(f('F_A') + ' · ' + p.l + ' mm + ' + f('F_2') + ' · ' + p.c + ' mm = ' + f('F_1') + ' · ' + p.d + ' mm')}`,
         `${eq(f('F_A') + ' = (' + p.F1 + ' kN · ' + p.d + ' − ' + p.F2 + ' kN · ' + p.c + ') : ' + p.l + ' = ' + f(fmt(FA, 3) + ' kN'))}`,
         `${eq(f('F_B') + ' = ' + p.F1 + ' kN + ' + p.F2 + ' kN − ' + fmt(FA, 3) + ' kN = ' + f(fmt(p.F1 + p.F2 - FA, 3) + ' kN'))}`,
         'Die Vorderräder werden stark entlastet. Wäre der Container schwerer, würde das Fahrzeug vorn abheben.',
@@ -150,7 +150,7 @@ export const KRAGARM: Task[] = [
     tipps: (p) => [
       'Wie beim Containerfahrzeug: Drehpunkt in B (Hinterrad).',
       `F_A · l + F_2 · ${p.c} mm = F_1 · ${p.d} mm`,
-      'F_B = F_1 + F_2 − F_A',
+      '↑F = ↓F: F_B = F_1 + F_2 − F_A',
     ],
     loesung: (p) => {
       const FA = (p.F1 * p.d - p.F2 * p.c) / p.l;
@@ -233,7 +233,7 @@ export const KRAGARM: Task[] = [
     ],
     tipps: (p) => [
       `Drehpunkt in A (Kupplung): F_B · l = F_L · ${fmt(p.xL)} m + F · x`,
-      'F_A = F_L + F − F_B',
+      '↑F = ↓F: F_A = F_L + F − F_B',
       `c) Umgekehrt: F_A ist gegeben. Also kennst du F_B = F_L + F − ${p.S} N. Dann die Momentengleichung nach x umstellen.`,
     ],
     loesung: (p) => {

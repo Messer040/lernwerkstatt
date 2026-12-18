@@ -99,9 +99,9 @@ export const EINE: Task[] = [
       const R = p.F1 - p.F3, F2 = (R * p.b) / p.a;
       return [
         `Kraft rechts: ${eq(f('F_1') + ' − ' + f('F_3') + ' = ' + p.F1 + ' N − ' + p.F3 + ' N = ' + f(R + ' N'))}`,
-        `Momente um A: ${eq(f('F_2') + ' · ' + p.a + ' mm = ' + R + ' N · ' + p.b + ' mm')}`,
+        `ΣM↻ = ΣM↺ um A: ${eq(f('F_2') + ' · ' + p.a + ' mm = ' + R + ' N · ' + p.b + ' mm')}`,
         `${eq(f('F_2 = ' + fmt(F2) + ' N'))}`,
-        `Kräftegleichgewicht: ${eq(f('F_A') + ' = ' + fmt(F2) + ' N + ' + R + ' N = ' + f(fmt(F2 + R) + ' N'))}`,
+        `↑F = ↓F, also ${eq(f('F_A') + ' = ' + fmt(F2) + ' N + ' + R + ' N = ' + f(fmt(F2 + R) + ' N'))}`,
       ];
     },
   }),
@@ -136,7 +136,7 @@ export const EINE: Task[] = [
     loesung: (p) => {
       const F1 = (p.F * p.h) / p.c, FA = Math.hypot(p.F, F1);
       return [
-        `Momente um A: ${eq(f('F') + ' · ' + l(p.h + ' mm') + ' = ' + f('F_1') + ' · ' + l(p.c + ' mm'))}`,
+        `ΣM↻ = ΣM↺ um A: ${eq(f('F') + ' · ' + l(p.h + ' mm') + ' = ' + f('F_1') + ' · ' + l(p.c + ' mm'))}`,
         `${eq(f('F_1') + ' = ' + p.F + ' kN · ' + p.h + ' : ' + p.c + ' = ' + f(fmt(F1, 3) + ' kN'))}`,
         `Teilkräfte im Lager: ${eq(f('F_Ax') + ' = ' + p.F + ' kN')} (hält F) und ${eq(f('F_Ay') + ' = ' + fmt(F1, 3) + ' kN')} (hält F_1)`,
         `Krafteck: ${eq(f('F_A') + ' = √(' + p.F + '² + ' + fmt(F1, 3) + '²) kN = ' + f(fmt(FA, 3) + ' kN'))}`,
@@ -167,7 +167,7 @@ export const EINE: Task[] = [
       ];
     },
     tipps: (p) => [
-      `Momente um A: F · ${p.h} mm = F_1 · ${p.c} mm`,
+      `ΣM↻ = ΣM↺ um A: F · ${p.h} mm = F_1 · ${p.c} mm`,
       'Nur ein Lager: F_Ax = F und F_Ay = F_1.',
       'F_A = √(F_Ax² + F_Ay²), tan α = F_Ay : F_Ax',
     ],

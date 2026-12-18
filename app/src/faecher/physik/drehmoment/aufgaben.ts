@@ -63,7 +63,7 @@ export const AUFGABEN: Task[] = [
     asks: (p) => [{ k: 'F₂', unit: 'N', v: (p.F1 * p.l1) / p.l2 }],
     fehler: (p) => [{ ask: 0, v: (p.F1 * p.l2) / p.l1, msg: 'Die Hebelarme sind vertauscht. Die grosse Kraft gehört zum kurzen Arm.' }],
     tipps: () => [
-      'Im Gleichgewicht gilt: linksdrehendes Moment = rechtsdrehendes Moment.',
+      'Im Gleichgewicht gilt ΣM↻ = ΣM↺: rechtsdrehendes Moment = linksdrehendes Moment.',
       'F₁ · l₁ = F₂ · l₂',
       'F₂ = F₁ · l₁ : l₂. Die Einheit mm kürzt sich weg.',
     ],
@@ -120,17 +120,17 @@ export const AUFGABEN: Task[] = [
       { ask: 0, v: (p.F1 * p.l1) / p.l3, msg: 'Du hast F₂ vergessen. Alle Momente zählen.' },
     ],
     tipps: () => [
-      'Summe aller linksdrehenden Momente = Summe aller rechtsdrehenden Momente.',
-      'F₁ · l₁ = F₂ · l₂ + F₃ · l₃',
+      'ΣM↻ = ΣM↺: Summe aller rechtsdrehenden Momente = Summe aller linksdrehenden Momente.',
+      'F₂ · l₂ + F₃ · l₃ = F₁ · l₁',
       'F₃ = (F₁ · l₁ − F₂ · l₂) : l₃',
     ],
     loesung: (p) => {
       const ML = (p.F1 * p.l1) / 1000, M2 = (p.F2 * p.l2) / 1000, F3 = (p.F1 * p.l1 - p.F2 * p.l2) / p.l3;
       return [
-        `Hebelgesetz: ${eq('Σ ' + m('M links') + ' = Σ ' + m('M rechts'))}`,
-        `Ausgeschrieben: ${eq(f('F₁') + ' · ' + l('l₁') + ' = ' + f('F₂') + ' · ' + l('l₂') + ' + ' + f('F₃') + ' · ' + l('l₃'))}`,
-        `Linksdrehend: ${eq(m('M₁') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 1000, 2) + ' m = ' + m(fmt(ML) + ' N·m'))}`,
-        `Rechtsdrehend von F₂: ${eq(m('M₂') + ' = ' + p.F2 + ' N · ' + fmt(p.l2 / 1000, 2) + ' m = ' + m(fmt(M2) + ' N·m'))}`,
+        `Hebelgesetz: ${eq(m('ΣM↻') + ' = ' + m('ΣM↺'))}`,
+        `Ausgeschrieben: ${eq(f('F₂') + ' · ' + l('l₂') + ' + ' + f('F₃') + ' · ' + l('l₃') + ' = ' + f('F₁') + ' · ' + l('l₁'))}`,
+        `Linksdrehend ↺: ${eq(m('M₁') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 1000, 2) + ' m = ' + m(fmt(ML) + ' N·m'))}`,
+        `Rechtsdrehend ↻ von F₂: ${eq(m('M₂') + ' = ' + p.F2 + ' N · ' + fmt(p.l2 / 1000, 2) + ' m = ' + m(fmt(M2) + ' N·m'))}`,
         `Für F₃ bleibt: ${eq(m('M₃') + ' = ' + fmt(ML) + ' N·m − ' + fmt(M2) + ' N·m = ' + m(fmt(ML - M2) + ' N·m'))}`,
         `Resultat: ${eq(f('F₃') + ' = ' + m(fmt(ML - M2) + ' N·m') + ' : ' + l(fmt(p.l3 / 1000, 2) + ' m') + ' = ' + f(fmt(F3) + ' N'))}`,
       ];
@@ -535,16 +535,16 @@ export const AUFGABEN: Task[] = [
       { ask: 0, v: p.F1 * p.l1 - p.F2 * p.l2 - p.F3 * p.l3, msg: 'Das ist N·mm. Für N·m teilst du durch 1000.' },
     ],
     tipps: () => [
-      'F_1 drückt links vom Drehpunkt nach unten: linksdrehend, also +.',
-      'F_2 und F_3 drücken rechts nach unten: rechtsdrehend, also −.',
+      'F_1 drückt links vom Drehpunkt nach unten: linksdrehend ↺, also +.',
+      'F_2 und F_3 drücken rechts nach unten: rechtsdrehend ↻, also −.',
       'ΣM(D) = F_1 · l_1 − F_2 · l_2 − F_3 · l_3. Längen in m.',
     ],
     loesung: (p) => {
       const M1 = (p.F1 * p.l1) / 1000, M2 = (p.F2 * p.l2) / 1000, M3 = (p.F3 * p.l3) / 1000, S = M1 - M2 - M3;
       return [
-        `Formel: ${eq('ΣM(D) = ' + m('M_l') + ' − ' + m('M_r'))}`,
-        `Linksdrehend: ${eq(m('M_1') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 1000) + ' m = ' + m(fmt(M1) + ' N·m'))}`,
-        `Rechtsdrehend: ${eq(m('M_2') + ' = ' + p.F2 + ' N · ' + fmt(p.l2 / 1000) + ' m = ' + m(fmt(M2) + ' N·m'))}, ${eq(m('M_3') + ' = ' + p.F3 + ' N · ' + fmt(p.l3 / 1000) + ' m = ' + m(fmt(M3) + ' N·m'))}`,
+        `Formel: ${eq('ΣM(D) = ' + m('ΣM↺') + ' − ' + m('ΣM↻'))}`,
+        `Linksdrehend ↺: ${eq(m('M_1') + ' = ' + p.F1 + ' N · ' + fmt(p.l1 / 1000) + ' m = ' + m(fmt(M1) + ' N·m'))}`,
+        `Rechtsdrehend ↻: ${eq(m('M_2') + ' = ' + p.F2 + ' N · ' + fmt(p.l2 / 1000) + ' m = ' + m(fmt(M2) + ' N·m'))}, ${eq(m('M_3') + ' = ' + p.F3 + ' N · ' + fmt(p.l3 / 1000) + ' m = ' + m(fmt(M3) + ' N·m'))}`,
         `a) ${eq('ΣM(D) = ' + fmt(M1) + ' − ' + fmt(M2) + ' − ' + fmt(M3) + ' = ' + m(fmt(S) + ' N·m'))}`,
         `b) ${S > 0 ? 'Die Summe ist positiv: Der Hebel dreht links herum.' : 'Die Summe ist negativ: Der Hebel dreht rechts herum.'} Gleichgewicht hätte er nur bei ΣM(D) = 0.`,
       ];
