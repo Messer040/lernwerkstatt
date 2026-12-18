@@ -9,6 +9,10 @@ import { eq } from '../../../core/text';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import * as B from './bilder';
 import * as N from './bilder-abgleich';
+import { WERKSTOFF, aenderung, alphaText } from '../pressverband/daten';
+
+/** α_l Stahl, unlegiert (TB S. 125). */
+const A_ST = WERKSTOFF.stahl.a;
 
 const KL = 'im Stil der Klausur 2 «Lager», 3. Sem.';
 const FK = (s: string) => `nach Fachkunde Metall S. ${s}`;
@@ -393,24 +397,24 @@ export const AUFGABEN_ABGLEICH: Task[] = [
   }),
   // ------------------------------------------------------------ 6 Was wäre wenn: Wärmedehnung und zwei Festlager
   task({
-    id: 'la63', karte: 'lagerung', stufe: 3, familie: 'waswaere', src: `${K}Wärmedehnung nach Tabellenbuch (α Stahl)`,
+    id: 'la63', karte: 'lagerung', stufe: 3, familie: 'waswaere', src: `${K}Wärmedehnung nach Tabellenbuch S. 51 und S. 125 (α_l Stahl)`,
     title: 'Warum ein Loslager? Wärmedehnung rechnen',
     gen: erst({ l: 1000, dT: 100, ...oo() }, () => ({ l: rng(300, 900, 50), dT: rng(20, 70, 5), ...oo() })),
     draw: () => N.lagerung({ fest: 'rechts', innen: 'mutter', aussen: 'deckel', marken: 'namen', loesung: true }),
-    text: (p) => `Die Lager einer Stahlwelle sitzen ${fmt(p.l)} mm auseinander. Im Betrieb wird die Welle ${p.dT} K wärmer als das Gehäuse (α = 0,000012 1/K). a) Um wie viel wird die Welle zwischen den Lagern länger? b) Was passiert, wenn beide Lager Festlager wären?`,
+    text: (p) => `Die Lager einer Stahlwelle sitzen ${fmt(p.l)} mm auseinander. Im Betrieb wird die Welle um Δt = ${p.dT} °C wärmer als das Gehäuse. Stahl, unlegiert, nach Tabellenbuch: α_l = ${alphaText(A_ST)} 1/°C. a) Um wie viel wird die Welle zwischen den Lagern länger? b) Was passiert, wenn beide Lager Festlager wären?`,
     asks: (p) => [
-      { k: 'a) Δl', unit: 'mm', v: 0.000012 * p.l * p.dT, d: 3 },
+      { k: 'a) Δl', unit: 'mm', v: aenderung(A_ST, p.l, p.dT), d: 3 },
       wahl('b) zwei Festlager', p.o[0], 'Die Welle verspannt die Lager, sie werden heiss', [
         ['Nichts, die Kugeln weichen in der Rille aus', 'Die Kugeln haben kaum Axialluft. Die Dehnung drückt sie fest in die Laufbahn.'],
         ['Die Welle biegt sich und läuft dann leichter', 'Eine verspannte Welle läuft schwerer, nicht leichter.'],
         ['Nichts, das Gehäuse dehnt sich gleich stark mit', 'Das Gehäuse bleibt kälter. Genau der Unterschied macht das Problem.'],
       ]),
     ],
-    fehler: (p) => [{ ask: 0, v: 0.000012 * (p.l / 1000) * p.dT, msg: 'Du hast l in m eingesetzt, das Resultat aber in mm angegeben. Mit l in mm kommt Δl direkt in mm.' }],
-    tipps: () => ['Längenänderung: Δl = α · l · ΔT.', 'l in mm einsetzen, dann ist Δl in mm.', 'Faustregel Stahl: 1 m und 100 K geben etwa 1,2 mm.'],
+    fehler: (p) => [{ ask: 0, v: aenderung(A_ST, p.l / 1000, p.dT), msg: 'Du hast l in m eingesetzt, das Resultat aber in mm angegeben. Mit l in mm kommt Δl direkt in mm.' }],
+    tipps: () => ['Tabellenbuch, Längenänderung: Δl = α_l · l₁ · Δt.', 'l₁ in mm einsetzen, dann ist Δl in mm.', 'Faustregel Stahl: 1 m und 100 °C geben etwa 1,2 mm.'],
     loesung: (p) => [
-      'Formel ohne Zahlen: Δl = α · l · ΔT',
-      eq(`Δl = 0,000012 1/K · ${fmt(p.l)} mm · ${p.dT} K = ${fmt(0.000012 * p.l * p.dT, 3)} mm`),
+      'Formel ohne Zahlen: Δl = α_l · l₁ · Δt',
+      eq(`Δl = ${alphaText(A_ST)} 1/°C · ${fmt(p.l)} mm · ${p.dT} °C = ${fmt(aenderung(A_ST, p.l, p.dT), 3)} mm`),
       'b) Mit zwei Festlagern kann die Welle nicht wachsen. Sie drückt die Lager axial zusammen. Die Lager werden heiss und fallen früh aus. Darum: ein Festlager, ein Loslager (Fachkunde: «Verspannen der Wälzkörper verhindern»).',
     ],
   }),

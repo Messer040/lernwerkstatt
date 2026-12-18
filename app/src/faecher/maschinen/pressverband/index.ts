@@ -15,7 +15,7 @@ export const pressverband: Kapitel = {
     { name: 'Längenänderung', f: 'Δl = α_l · l_1 · Δt', g: 'Δl in mm, α_l Längenausdehnungskoeffizient in 1/K, l_1 Anfangslänge in mm, Δt Temperaturänderung in K. Endlänge l_2 = l_1 + Δl' },
     { name: 'Durchmesseränderung', f: 'Δd = α_l · d_1 · Δt', g: 'd_1 Anfangsdurchmesser in mm. Gilt für Wellen und für Bohrungen: Eine erwärmte Bohrung wird grösser' },
     { name: 'Temperaturänderung', f: 'Δt = t_2 − t_1', g: 't_1 Anfangstemperatur, t_2 Endtemperatur in °C. Eine Differenz von 1 °C ist 1 K' },
-    { name: 'α_l (Rechenbuch Metall)', f: 'Stahl unlegiert 0,0000119 1/K', g: 'Gusseisen 0,0000105 · Aluminium 0,0000238 · CuZn-Legierung 0,0000185. Stahl legiert (Klausur) 0,0000161. Faustregel Stahl: 1,2 mm pro m und 100 K' },
+    { name: 'α_l (Tabellenbuch S. 124–125)', f: 'Stahl unlegiert 0,0000119 1/K', g: 'Gleiche Werte wie Rechenbuch S. 131. Gusseisen 0,0000105 · Aluminium 0,0000238 · CuZn-Legierung 0,0000185. Stahl legiert (Klausur) 0,0000161. Faustregel Stahl: 1,2 mm pro m und 100 K' },
     { name: 'Höchstübermass', f: 'Ü<sub>g</sub> = es − EI', g: 'Grösste Welle in kleinste Bohrung. Bücher (NA, RB, TB): P<sub>ÜH</sub> = EI − es, negativ geschrieben (Bohrung − Welle). Ü<sub>g</sub> positiv wie in der Klausur' },
     { name: 'Mindestübermass', f: 'Ü<sub>k</sub> = ei − ES', g: 'Kleinste Welle in grösste Bohrung. Bücher: P<sub>ÜM</sub> = ES − ei (negativ). Ü<sub>k</sub> positiv wie in der Klausur' },
     { name: 'Passtoleranz', f: 'Passtoleranz = Ü<sub>g</sub> − Ü<sub>k</sub>', g: 'Gleich Toleranz der Bohrung plus Toleranz der Welle' },

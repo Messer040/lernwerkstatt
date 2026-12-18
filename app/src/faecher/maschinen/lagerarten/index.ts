@@ -34,7 +34,7 @@ export const lagerarten: Kapitel = {
     { name: 'Reibungszustände', f: 'Festkörperreibung → Mischreibung → Flüssigkeitsreibung', g: 'Mischreibung beim Anlaufen und bei Schmierstoffmangel. Im Rillenkugellager: Wälzreibung (Rollen + Gleiten)' },
     { name: 'Lagerart im Kurzzeichen', f: '6 Rillenkugel- · 7 Schrägkugel- · 3 Kegelrollen- · 5 Axial-Rillenkugel- · N.. Zylinderrollen- · NA Nadellager', g: '1 Pendelkugel-, 2 Tonnen- und Pendelrollen-, 4 Rillenkugellager zweireihig, 8 Axial-Zylinderrollen-, QJ Vierpunktlager (TB S. 273)' },
     { name: 'Nachsetzzeichen', f: 'Z / 2Z Deckscheibe · RS / 2RS Dichtscheibe · K kegelige Bohrung · P2 höchste Genauigkeit', g: '2RS: beidseitig abgedichtet, Fettfüllung für die Lebensdauer' },
-    { name: 'Wärmedehnung der Welle', f: 'Δl = α · l · ΔT', g: 'Stahl α = 0,000012 1/K: 1 m und 100 K geben 1,2 mm. Darum ein Festlager und ein Loslager' },
+    { name: 'Wärmedehnung der Welle', f: 'Δl = α_l · l₁ · Δt (TB S. 51)', g: 'Stahl, unlegiert: α_l = 0,0000119 1/°C (TB S. 125). 1 m und 100 °C geben etwa 1,2 mm. Darum ein Festlager und ein Loslager' },
     { name: 'Einbau', f: 'Einpresskraft nie über die Wälzkörper', g: 'Hülse am Ring mit der festen Passung. Grosse Lager im Ölbad auf 80–100 °C erwärmen' },
     { name: 'Gehäusebohrung (NA S. 288)', f: 'Punktlast Aussenring: H7 · Umfangslast: M7 → N7 → P7', g: 'Unbestimmte Lastrichtung, grosse und normale Last (Elektromotoren, Pumpen): K7' },
     { name: 'Schmierstoff-Bezeichnung', f: 'Öl: CLP 220 · Fett: K3N −20', g: 'C Umlauföl, L Korrosion/Alterung, P Verschleissschutz, Zahl = ISO VG. K Wälz-/Gleitlager, 3 NLGI-Klasse, N +140 °C, −20 °C unten' },

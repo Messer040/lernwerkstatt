@@ -39,8 +39,8 @@ describe('Lager: Fachkunde Metall', () => {
   it('S. 451 Tabelle 1: zulässige Flächenpressung', () => {
     expect(Object.fromEntries(P_ZUL)).toEqual({ 'SnSb12Cu6Pb': 15, 'PbSb14Sn9CuAs': 12.5, 'G-CuSn12': 25, 'EN-GJL-250': 5, 'PA 66': 7 });
   });
-  it('Wärmedehnung Stahl 1 m, 100 K → 1,2 mm (la63)', () => {
-    expect(zahlen('la63')[0]).toBeCloseTo(1.2, 9);
+  it('Wärmedehnung Stahl 1 m, 100 °C, α_l nach TB 0,0000119 → 1,19 mm (la63)', () => {
+    expect(zahlen('la63')[0]).toBeCloseTo(1.19, 9);
   });
 });
 

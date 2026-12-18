@@ -130,7 +130,7 @@ export const AUFGABEN: Task[] = [
     tipps: (p) => ['1,2 mm pro Meter und pro 100 K.', `Für 100 K: ${p.lm} · 1,2 mm = ${fmt(1.2 * p.lm)} mm.`, `Für ${p.dt} K: mal ${fmt(p.dt / 100)}.`],
     loesung: (p) => [
       eq('Δl = α_l · l_1 · Δt'),
-      'Woher die Faustregel kommt: 1 m = 1000 mm. 0,000012 1/K · 1000 mm · 100 K = 1,2 mm.',
+      `Woher die Faustregel kommt: 1 m = 1000 mm. ${aT(A_ST)} · 1000 mm · 100 K = ${fmt(aenderung(A_ST, 1000, 100), 2)} mm ≈ 1,2 mm.`,
       `Δl ≈ 1,2 mm · ${p.lm} · ${fmt(p.dt / 100)} = ${fmt((1.2 * p.lm * p.dt) / 100)} mm`,
       `Genau gerechnet mit α_l = ${aT(A_ST)}: ${fmt(aenderung(A_ST, p.lm * 1000, p.dt))} mm. Die Schätzung reicht.`,
     ],

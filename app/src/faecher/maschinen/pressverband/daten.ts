@@ -7,17 +7,17 @@
 //   NA  = Normen-Auszug SNV 2018, S. 98–100 (Begriffe), Tab. 106/1 (Wellen), Tab. 107/1 (Bohrungen), S. 108, Tab. 112/1 und 112/2
 //   KL  = Klausur 1 Maschinentechnik «Niet- und Pressverbindung» (2. Sem., 12.05.2026), Nr. 8 und Nr. 12
 
-/** Längenausdehnungskoeffizienten α_l in 1/K. */
+/** Längenausdehnungskoeffizienten α_l in 1/K, Werte nach TB S. 124–125 (Stoffwerte). Gleich wie RB S. 131. */
 export const WERKSTOFF = {
-  /** RB S. 131, Tabelle 1: Stahl, unlegiert 0,000 0119 */
+  /** TB S. 125 (= RB S. 131, Tabelle 1): Stahl, unlegiert 0,000 0119 */
   stahl: { name: 'Stahl, unlegiert', a: 0.0000119 },
-  /** RB S. 131, Tabelle 1: Gusseisen 0,000 0105 */
+  /** TB S. 124 (= RB S. 131, Tabelle 1): Gusseisen 0,000 0105 */
   guss: { name: 'Gusseisen', a: 0.0000105 },
-  /** RB S. 131, Tabelle 1: Aluminium 0,000 0238 */
+  /** TB S. 124 (= RB S. 131, Tabelle 1): Aluminium 0,000 0238 */
   alu: { name: 'Aluminium', a: 0.0000238 },
-  /** RB S. 131, Tabelle 1: CuZn-Legierung 0,000 0185 */
+  /** TB S. 124 (= RB S. 131, Tabelle 1): CuZn-Legierung 0,000 0185 */
   cuzn: { name: 'CuZn-Legierung', a: 0.0000185 },
-  /** KL Nr. 12: Stahl legiert 16,1 · 10⁻⁶ 1/K (Wert aus dem Tabellenbuch, in der Klausur als richtig bewertet) */
+  /** TB S. 125 und KL Nr. 12: Stahl legiert 16,1 · 10⁻⁶ 1/K (in der Klausur als richtig bewertet) */
   legiert: { name: 'Stahl, legiert', a: 0.0000161 },
 } as const;
 export type Werkstoff = keyof typeof WERKSTOFF;
