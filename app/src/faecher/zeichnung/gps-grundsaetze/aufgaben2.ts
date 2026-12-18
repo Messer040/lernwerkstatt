@@ -5,6 +5,16 @@ import { task, type Task, type Fehler } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import { fmt } from '../../../core/zahl';
 import { reihen, wahl, type P } from './aufgaben';
+import * as G from './bilderGrund';
+import * as V from './bilderVertieft';
+
+/** Abmass in mm aus Hundertsteln: 0, +0,03, −0,02. */
+const abm = (h: number) => (h === 0 ? '0' : `${h > 0 ? '+' : '−'}${pad(Math.abs(h) / 100)}`);
+/** Grenzmasse (Hundertstel) als Nennmass mit zwei Abmassen. Welle: Nennmass = aufgerundet, Bohrung: abgerundet. */
+const grenzSpez = (o: number, u: number, welle: boolean) => {
+  const n = welle ? Math.ceil(o / 100) : Math.floor(u / 100);
+  return `⌀${n} ${abm(o - n * 100)}/${abm(u - n * 100)}`;
+};
 
 const pad = (x: number) => x.toFixed(2).replace('.', ',');
 const f2 = (h: number) => pad(h / 100);
@@ -36,11 +46,12 @@ const fe = (ask: number, h: number, msg: string): Fehler => ({ ask, v: h / 100, 
 /** Einfache Auswahlfrage mit einer Teilfrage. */
 const einfach = (
   id: string, karte: string, stufe: 1 | 2 | 3, familie: Task['familie'], title: string, src: string,
-  text: string, richtig: string, falsche: [string, string][], tipps: string[], loesung: string[],
+  text: string, richtig: string, falsche: [string, string][], tipps: string[], loesung: string[], draw?: () => SVGSVGElement,
 ) =>
   task<P>({
     id, karte, stufe, familie, title, src: `nach Swissmem ISO-GPS-Guide, ${src}`,
     gen: reihen,
+    draw,
     text: () => text,
     asks: (p) => [wahl('Antwort', p.o[0], richtig, falsche)],
     tipps: () => tipps,
@@ -53,6 +64,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm1', karte: 'rangordnung', stufe: 1, familie: 'rechnen', src: 'nach Swissmem ISO-GPS-Guide, Rangordnungsgrössenmasse (S. 22–27)',
     title: 'Grösstes, kleinstes, Spanne',
     gen: () => ({ v: reihe(rnd(7, 9)) }),
+    draw: (p) => V.messreihe(p.v.map(f2)),
     text: (p) => `${protokoll(p.v)}. Bestimme SX, SN und SR.`,
     asks: (p) => [num('SX', mx(p.v)), num('SN', mn(p.v)), num('SR', mx(p.v) - mn(p.v))],
     fehler: (p) => [fe(2, mx(p.v), 'Das ist SX. Die Spanne SR ist SX minus SN.')],
@@ -66,6 +78,7 @@ export const AUFGABEN2: Task[] = [
       const n = pick([5, 10]);
       return { v: reihe(n, (v) => gridMean(n)(v) && weit(mean(v) / 100, med(v) / 100) && weit(mean(v) / 100, (mx(v) + mn(v)) / 200)) };
     },
+    draw: (p) => V.messreihe(p.v.map(f2)),
     text: (p) => `${protokoll(p.v)}. Bestimme das mittlere Grössenmass SA (arithmetischer Mittelwert).`,
     asks: (p) => [num('SA', mean(p.v))],
     fehler: (p) => [fe(0, med(p.v), 'Das ist der Median SM. SA ist die Summe aller Werte geteilt durch ihre Anzahl.'), fe(0, (mx(p.v) + mn(p.v)) / 2, 'Das ist SD, der Mittelwert aus grösstem und kleinstem Wert. SA nimmt alle Werte.')],
@@ -76,6 +89,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm3', karte: 'rangordnung', stufe: 2, familie: 'rechnen', src: 'nach Swissmem ISO-GPS-Guide, Mittelwert aus grösstem und kleinstem Grössenmass SD',
     title: 'Mittelwert aus grösstem und kleinstem SD',
     gen: () => ({ v: reihe(rnd(7, 9), (v) => even(mx(v) + mn(v)) && weit(mean(v) / 100, (mx(v) + mn(v)) / 200)) }),
+    draw: (p) => V.messreihe(p.v.map(f2)),
     text: (p) => `${protokoll(p.v)}. Bestimme SD.`,
     asks: (p) => [num('SD', (mx(p.v) + mn(p.v)) / 2)],
     fehler: (p) => [fe(0, mean(p.v), 'Das ist SA, der Mittelwert aller Werte. SD nimmt nur den grössten und den kleinsten Wert.')],
@@ -86,6 +100,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm4', karte: 'rangordnung', stufe: 2, familie: 'rechnen', src: 'nach Swissmem ISO-GPS-Guide, Median-Grössenmass SM, ungerade Anzahl',
     title: 'Median bei ungerader Anzahl',
     gen: () => ({ v: reihe(pick([7, 9]), (v) => v[(v.length - 1) / 2] !== med(v)) }),
+    draw: (p) => V.messreihe(p.v.map(f2)),
     text: (p) => `${protokoll(p.v)}. Bestimme das Median-Grössenmass SM.`,
     asks: (p) => [num('SM', med(p.v))],
     fehler: (p) => [fe(0, p.v[(p.v.length - 1) / 2], 'Das ist der mittlere Wert der unsortierten Reihe. Sortiere zuerst der Grösse nach.')],
@@ -96,6 +111,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm5', karte: 'rangordnung', stufe: 3, familie: 'rechnen', src: 'nach Swissmem ISO-GPS-Guide, Median-Grössenmass SM, gerade Anzahl',
     title: 'Median bei gerader Anzahl',
     gen: () => ({ v: reihe(pick([6, 8]), (v) => { const s = sorted(v), n = s.length; return s[n / 2 - 1] !== s[n / 2] && even(s[n / 2 - 1] + s[n / 2]); }) }),
+    draw: (p) => V.messreihe(p.v.map(f2)),
     text: (p) => `${protokoll(p.v)}. Bestimme das Median-Grössenmass SM.`,
     asks: (p) => [num('SM', med(p.v))],
     fehler: (p) => { const s = sorted(p.v); return [fe(0, s[p.v.length / 2 - 1], 'Das ist nur der untere der beiden mittleren Werte. Bei gerader Anzahl nimmst du den Mittelwert der zwei mittleren.')]; },
@@ -106,6 +122,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm6', karte: 'rangordnung', stufe: 3, familie: 'rechnen', src: 'nach Swissmem ISO-GPS-Guide, Prüfprotokoll mit 9 Messstellen (S. 22–27)',
     title: 'Ganzes Prüfprotokoll',
     gen: () => ({ v: reihe(9, (v) => gridMean(9)(v) && even(mx(v) + mn(v)) && v[4] !== med(v)) }),
+    draw: (p) => V.messreihe(p.v.map(f2)),
     text: (p) => `${protokoll(p.v)}. Bestimme SX, SN, SA, SM und SD.`,
     asks: (p) => [num('SX', mx(p.v)), num('SN', mn(p.v)), num('SA', mean(p.v)), num('SM', med(p.v)), num('SD', (mx(p.v) + mn(p.v)) / 2)],
     tipps: () => ['Sortiere die Werte einmal. Dann liest du SX, SN und SM ab.', 'SA ist die Summe geteilt durch 9.', 'SD ist der Mittelwert von SX und SN.'],
@@ -115,6 +132,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm7', karte: 'rangordnung', stufe: 3, familie: 'umgekehrt', src: 'nach Swissmem ISO-GPS-Guide, Spanne SR',
     title: 'Kleinstes Mass aus der Spanne',
     gen: () => ({ sx: rnd(5, 9) * 100 + rnd(3, 12), sr: rnd(5, 30) }),
+    draw: (p) => V.spanne(f2(p.sx), f2(p.sr)),
     text: (p) => `Bei einer Prüfung gilt: SX = ${f2(p.sx)} mm und SR = ${f2(p.sr)} mm. Wie gross ist das kleinste Grössenmass SN?`,
     asks: (p) => [num('SN', p.sx - p.sr)],
     fehler: (p) => [fe(0, p.sx + p.sr, 'Du hast addiert. Die Spanne ist SX minus SN, also SN = SX minus SR.')],
@@ -130,6 +148,7 @@ export const AUFGABEN2: Task[] = [
         if (new Set(w).size === 5 && w[2] !== sorted(w.map((x) => x * 10))[2] / 10) return { w, o: reihen().o };
       }
     },
+    draw: (p) => V.sortieren(p.w.map((x) => fmt(x, 1))),
     text: (p) => `Ein Kollege hat die Messwerte ${p.w.map((x) => fmt(x, 1)).join(' · ')} und sagt: «Der Median ist ${fmt(p.w[2], 1)}, das ist der Wert in der Mitte.» Was ist falsch?`,
     asks: (p) => [wahl('Fehler', p.o[0], 'Er hat die Werte nicht sortiert', [
       ['Er muss den Mittelwert aller Werte nehmen', 'Nein. Der Mittelwert aller Werte ist SA, nicht der Median SM.'],
@@ -143,6 +162,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm9', karte: 'rangordnung', stufe: 3, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grösstes Grössenmass SX',
     title: 'Gut oder Ausschuss?',
     gen: () => { const ok = Math.random() < 0.5; const d = rnd(5, 9); return { ok, d, sx: d + (ok ? rnd(3, 9) : rnd(11, 16)) / 100, o: reihen().o }; },
+    draw: (p) => G.welleAngabe({ spez: [`⌀${p.d} ±0,1`, '(LP)', '(SX)'], notiz: [`Prüfung: SX = ${pad(p.sx)} mm`] }),
     text: (p) => `Auf der Zeichnung steht Ø${p.d} ±0,1 mit dem Modifikator SX. Die Prüfung ergibt SX = ${pad(p.sx)} mm. Ist die Spezifikation erfüllt?`,
     asks: (p) => {
       const ja = 'Ja, SX liegt innerhalb der Grenzen', nein = 'Nein, SX liegt über der oberen Grenze';
@@ -157,13 +177,14 @@ export const AUFGABEN2: Task[] = [
     'Die Streuung der Werte um ihren Mittelwert',
     [['Den Unterschied zwischen grösstem und kleinstem Wert', 'Nein. Das ist die Spanne SR.'], ['Den Wert in der Mitte der sortierten Reihe', 'Nein. Das ist der Median SM.'], ['Den Mittelwert aller Werte', 'Nein. Das ist SA.']],
     ['Es geht um die Streuung.', 'Wie weit liegen die Werte vom Mittelwert weg?', 'SQ ist die Streuung um den Mittelwert.'],
-    ['SQ = Standardabweichung der örtlichen Grössenmasse.', 'Beispiel im Guide: Bei 9 Messwerten um 20 mm ergibt sich SQ = 0,0766 mm.']),
+    ['SQ = Standardabweichung der örtlichen Grössenmasse.', 'Beispiel im Guide: Bei 9 Messwerten um 20 mm ergibt sich SQ = 0,0766 mm.'], () => V.messreihe(['20,02', '19,94', '20,08', '19,99', '20,11', '19,90', '20,03', '19,97', '20,05'], ['⌀20 ±0,1', '(LP)', '(SQ)'])),
 
   // ===== Karte: Modifikatoren (ISO 14405-1) =====
   task<{ u: number; l: number }>({
     id: 'm11', karte: 'modifikatoren', stufe: 2, familie: 'rechnen', src: 'nach Swissmem ISO-GPS-Guide, Hüllbedingung (S. 29)',
     title: 'Hüllbedingung an der Welle',
     gen: () => { const u = rnd(5, 9) * 100 - rnd(0, 2); return { u, l: u - rnd(2, 6) }; },
+    draw: (p) => G.welleAngabe({ spez: [grenzSpez(p.u, p.l, true), '(E)'] }),
     text: (p) => `Eine Welle hat die Grenzmasse ${f2(p.u)} mm und ${f2(p.l)} mm. Es gilt die Hüllbedingung E. Wie gross darf der Durchmesser des kleinsten umschriebenen Zylinders (Hüllzylinder) höchstens sein? Wie klein darf das Zweipunktgrössenmass mindestens sein?`,
     asks: (p) => [num('Hüllzylinder GN, höchstens', p.u), num('Zweipunktmass LP, mindestens', p.l)],
     fehler: (p) => [fe(0, p.l, 'Das ist die untere Grenze. Der Hüllzylinder darf höchstens das obere Grenzmass haben.')],
@@ -174,6 +195,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm12', karte: 'modifikatoren', stufe: 2, familie: 'rechnen', src: 'nach Swissmem ISO-GPS-Guide, Hüllbedingung (S. 29)',
     title: 'Hüllbedingung an der Bohrung',
     gen: () => { const l = rnd(5, 9) * 100 + rnd(0, 2); return { l, u: l + rnd(2, 6) }; },
+    draw: (p) => G.welleAngabe({ bohrung: true, spez: [grenzSpez(p.u, p.l, false), '(E)'] }),
     text: (p) => `Eine Bohrung hat die Grenzmasse ${f2(p.l)} mm und ${f2(p.u)} mm. Es gilt die Hüllbedingung E. Wie klein darf das grösste einbeschriebene Element (Pferchelement) mindestens sein? Wie gross darf das Zweipunktgrössenmass höchstens sein?`,
     asks: (p) => [num('Pferchelement GX, mindestens', p.l), num('Zweipunktmass LP, höchstens', p.u)],
     fehler: (p) => [fe(0, p.u, 'Das ist die obere Grenze. Beim Innenmass liegt die Maximum-Material-Grenze unten.')],
@@ -184,11 +206,12 @@ export const AUFGABEN2: Task[] = [
     'Die Formabweichung darf die Masstoleranz nicht überschreiten',
     [['Die Form ist völlig frei', 'Nein. Die Hüllbedingung begrenzt die Form durch die Masstoleranz.'], ['Die Form hat eine eigene, engere Toleranz', 'Nein. Dazu brauchst du eine Formtoleranz. Die Hülle nutzt die Masstoleranz.'], ['Nur die Geradheit ist begrenzt', 'Nein. Auch Rundheit und Parallelität der Mantellinien sind begrenzt.']],
     ['Die Hüllbedingung verbindet Mass und Form.', 'Sie hebt die Unabhängigkeit auf.', 'Form und Parallelität bleiben innerhalb der Masstoleranz.'],
-    ['Mit E können Formabweichung und Parallelität gegenüberliegender Mantellinien die Masstoleranz nicht überschreiten.', 'E ist nur bei Grössenmasselementen anwendbar (Kreis, Zylinder, Kugel, parallele Flächen).']),
+    ['Mit E können Formabweichung und Parallelität gegenüberliegender Mantellinien die Masstoleranz nicht überschreiten.', 'E ist nur bei Grössenmasselementen anwendbar (Kreis, Zylinder, Kugel, parallele Flächen).'], () => G.welleAngabe({ spez: ['⌀20 0/−0,02', '(E)'], krumm: true, notiz: ['Formabweichung übertrieben gezeichnet'] })),
   task<{ s: number; o: number[][] }>({
     id: 'm14', karte: 'modifikatoren', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, berechnete Grössenmasse CC, CA, CV (S. 20–21)',
     title: 'Welcher berechnete Durchmesser?',
     gen: () => ({ s: rnd(0, 2), o: reihen().o }),
+    draw: (p) => V.berechnet(p.s as 0 | 1 | 2),
     text: (p) => ['Ein O-Ring ist nicht formstabil. Du willst sein Mass über den Umfang festlegen.', 'Ein durchströmtes Rohr soll einen gleichbleibenden Volumenstrom ermöglichen.', 'Ein zylindrisches Bauteil muss nach dem Befüllen ein festes Volumen fassen.'][p.s],
     asks: (p) => {
       const N = ['Umfangsbezogener Durchmesser (CC)', 'Flächenbezogener Durchmesser (CA)', 'Volumenbezogener Durchmesser (CV)'];
@@ -202,6 +225,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm15', karte: 'modifikatoren', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, globale Grössenmasse GG, GN, GX (S. 17)',
     title: 'Passung oder Prozess?',
     gen: () => ({ s: rnd(0, 1), o: reihen().o }),
+    draw: (p) => V.passungProzess(p.s as 0 | 1),
     text: (p) => ['Eine Welle muss in eine Bohrung passen (Spiel-, Übergangs- oder Übermasspassung). Welches Merkmal sichert die Passungsfunktion?', 'Du überwachst die Fertigung. Das Messergebnis soll gut reproduzierbar sein und Ausreisser sollen wenig stören. Welches Merkmal passt?'][p.s],
     asks: (p) => {
       const A = ['GN bzw. GX (umschrieben bzw. einbeschrieben)', 'GG (totale kleinste Abweichungsquadrate)'];

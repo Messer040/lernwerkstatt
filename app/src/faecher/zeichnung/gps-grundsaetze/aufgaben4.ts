@@ -5,6 +5,7 @@ import { task, type Fehler, type NumAsk, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from './aufgaben';
 import * as B from './bilder14405';
+import * as V from './bilderVertieft';
 
 const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
 const o3 = () => [mische(5), mische(5), mische(5)];
@@ -106,6 +107,7 @@ export const AUFGABEN4: Task[] = [
     id: 'm50', karte: 'rangordnung', stufe: 3, familie: 'rechnen', title: 'Standardabweichung SQ rechnen',
     src: 'nach Swissmem ISO-GPS-Guide S. 28 (Formel SQ); Normen-Auszug Tab. 69/1',
     gen: () => ({ ...sqReihe(), o: o3() }),
+    draw: (p) => V.messreihe(p.v.map((x) => mm(x / 100)), [`⌀${mm(Math.round(saH(p.v) / 100), 0)} ±0,1`, '(LP)', '(SQ)']),
     text: (p) => `Ein Zylinder ⌀${mm(Math.round(saH(p.v) / 100), 0)} ±0,1 mit dem Zusatz SQ im Kreis. Zweipunktgrössenmass an ${p.n} Messstellen, in mm: <b>${p.v.map((x) => mm(x / 100)).join(' · ')}</b><br>Bestimme a) das mittlere Grössenmass SA in mm und b) die Standardabweichung SQ in µm (Nenner n − 1, Taschenrechner σn−1).`,
     asks: (p) => [ex('a) SA', 'mm', saH(p.v) / 100, 2), { k: 'b) SQ', unit: 'µm', v: sqUm(p.v), tol: 0.012, d: 1 }],
     fehler: (p): Fehler[] => [

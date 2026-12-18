@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| R1 Bild-Erklärung: Aufgaben ohne Bild in GPS vertieft (gps2) und GPS-Grundsätze | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/zeichnung/gps-grundsaetze` (gps, gps2) | 18.12. 14:25 | 18.12. 14:33: gezählt 68 ohne Bild (gps 25, gps2 43); gps alle 25 mit Bild (`bilderGrund.ts`) | gps2 m1–m15 (Messreihen, Hülle, berechnete Masse) |
+| R1 Bild-Erklärung: Aufgaben ohne Bild in GPS vertieft (gps2) und GPS-Grundsätze | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/zeichnung/gps-grundsaetze` (gps, gps2) | 18.12. 14:25 | 18.12. 14:40: gezählt 68 ohne Bild (gps 25, gps2 43); gps alle 25 und gps2 m1–m15, m50 mit Bild (`bilderGrund.ts`, `bilderVertieft.ts`) | gps2 m16–m29 (Modifikatoren, Winkel) |
 | R3 Schreibweise des Lehrers (ΣM↻ = ΣM↺, ↑F = ↓F) in Drehmoment/Lagerkräfte; Feder-Kennlinie mit Werten | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/physik/drehmoment`, `lagerkraefte`, `faecher/maschinen/federn` | 18.12. 14:25 | 18.12. 14:26: dreh und lager auf ΣM↻ = ΣM↺, ↑F = ↓F (Lösungen, Tipps, Formelkarten) | Feder-Kennlinie mit Werten (arbeit-energie `feder`) |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)

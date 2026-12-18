@@ -134,10 +134,10 @@ export function welleAngabe(o: { spez: string[]; ind?: GtZeile[]; stufen?: boole
   const xa = 130, xb = 510, cy = 115, r = 34;
   let yU = cy + r;
   if (o.bohrung) {
-    schraffur(s, xa, cy - r - 46, xb - xa, 46);
-    schraffur(s, xa, cy + r, xb - xa, 46);
+    schraffur(s, xa, cy - r - 26, xb - xa, 26);
+    schraffur(s, xa, cy + r, xb - xa, 26);
     mittellinie(s, xa - 14, cy, xb + 14, cy);
-    yU = cy + r + 46;
+    yU = cy + r + 26;
   } else if (o.krumm) {
     const b = 16, n = 40, ob: number[][] = [], un: number[][] = [], cx = (xa + xb) / 2, hl = (xb - xa) / 2;
     for (let i = 0; i <= n; i++) { const u = -1 + (2 * i) / n, d = b * (1 - u * u); ob.push([cx + u * hl, cy - r + d]); un.push([cx + u * hl, cy + r + d]); }
