@@ -8,6 +8,7 @@ import { reihen, wahl, type P } from './aufgaben';
 import * as G from './bilderGrund';
 import * as V from './bilderVertieft';
 import { winkelSpez } from './bilder14405';
+import { z, type Mod } from '../../../core/gps';
 
 /** Abmass in mm aus Hundertsteln: 0, +0,03, −0,02. */
 const abm = (h: number) => (h === 0 ? '0' : `${h > 0 ? '+' : '−'}${pad(Math.abs(h) / 100)}`);
@@ -354,6 +355,7 @@ export const AUFGABEN2: Task[] = [
       const bohrung = Math.random() < 0.5; const n = rnd(5, 9) * 100;
       return { bohrung, mms: n, t: rnd(2, 8), lms: bohrung ? n + rnd(2, 6) : n - rnd(2, 6) };
     },
+    draw: (p) => G.welleAngabe({ bohrung: p.bohrung, spez: [p.bohrung ? grenzSpez(p.lms, p.mms, false) : grenzSpez(p.mms, p.lms, true)], ind: [z('geradheit', f2(p.t) + '\u2009', [], { zone: '⌀', mod: ['M'] })], achse: true }),
     text: (p) => `${p.bohrung ? 'Bohrung' : 'Welle'}: Maximum-Material-Grössenmass MMS = ${f2(p.mms)} mm, Minimum-Material-Grössenmass LMS = ${f2(p.lms)} mm. Die geometrische Toleranz ist t = ${f2(p.t)} mm. Berechne MMVS (wirksames Maximum-Material-Grössenmass) und LMVS (wirksames Minimum-Material-Grössenmass).`,
     asks: (p) => [num('MMVS', p.bohrung ? p.mms - p.t : p.mms + p.t), num('LMVS', p.bohrung ? p.lms + p.t : p.lms - p.t)],
     fehler: (p) => [fe(0, p.bohrung ? p.mms + p.t : p.mms - p.t, `Falsches Vorzeichen. Bei ${p.bohrung ? 'der Bohrung wird t von MMS abgezogen' : 'der Welle wird t zu MMS addiert'}.`)],
@@ -366,23 +368,24 @@ export const AUFGABEN2: Task[] = [
     'Die geometrische Toleranz darf überschritten werden, solange die Gesamtsumme stimmt',
     [['Auch die Masstoleranz darf überschritten werden', 'Nein. Die dimensionellen Toleranzen müssen eingehalten werden.'], ['Die Toleranzen dürfen frei vergrössert werden', 'Nein. Es gilt die Gesamttoleranzsumme.'], ['Die Form darf beliebig sein', 'Nein. Die Gesamtsumme begrenzt alles.']],
     ['MMR heisst Maximum-Material-Bedingung.', 'Es geht um das Zusammenspiel von Mass und Geometrie.', 'Die geometrische Toleranz gewinnt Spielraum, das Mass nicht.'],
-    ['Die MMR erlaubt, eine eingetragene geometrische Toleranz zu überschreiten, solange die Gesamttoleranzsumme eingehalten wird. Die Masstoleranzen bleiben bindend.']),
+    ['Die MMR erlaubt, eine eingetragene geometrische Toleranz zu überschreiten, solange die Gesamttoleranzsumme eingehalten wird. Die Masstoleranzen bleiben bindend.'], () => G.welleAngabe({ spez: ['⌀20 0/−0,1'], ind: [z('geradheit', '0,1\u2009', [], { zone: '⌀', mod: ['M'] })], achse: true })),
   einfach('m32', 'material', 2, 'begruenden', 'Wo gilt die MMR?', 'Maximum-Material-Bedingung (S. 142)', 'Auf welche Elemente kann die Maximum-Material-Bedingung angewendet werden?',
     'Auf abgeleitete Elemente (Achsen, Symmetrieebenen) einfacher Elemente',
     [['Auf jede integrale Fläche', 'Nein. Nur auf abgeleitete Elemente.'], ['Auf alle Freiformflächen', 'Nein. Es braucht einfache Elemente wie Zylinder oder Parallelebenenpaare.'], ['Auf jede Oberflächenangabe', 'Nein. Sie betrifft Mass und Geometrie, nicht die Rauheit.']],
     ['Die MMR wirkt auf Mittelelemente.', 'Achsen und Symmetrieebenen sind abgeleitet.', 'Einfache Elemente: Zylinder, Parallelebenenpaare.'],
-    ['Die MMR gilt für abgeleitete Elemente (Achsen, Symmetrieebenen) von einfachen Elementen (Zylinder, Parallelebenenpaare).']),
+    ['Die MMR gilt für abgeleitete Elemente (Achsen, Symmetrieebenen) von einfachen Elementen (Zylinder, Parallelebenenpaare).'], () => V.elemente()),
   einfach('m33', 'material', 3, 'begruenden', 'Reziprozitätsbedingung', 'Reziprozitätsbedingung (S. 142)', 'Zur MMR kommt die Reziprozitätsbedingung. Was gilt dann?',
     'Mass- und Geometrietoleranz teilen sich die Summe frei, die Minimum-Material-Grenze bleibt',
     [['Beide Toleranzen dürfen beliebig überschritten werden', 'Nein. Die Minimum-Material-Grenze ist immer einzuhalten.'], ['Die Masstoleranz darf zur Minimum-Material-Seite wachsen', 'Nein. Sie darf nur zur Maximum-Material-Seite wachsen.'], ['Die Geometrietoleranz entfällt', 'Nein. Sie bleibt, nur die Aufteilung ist frei.']],
     ['Reziprok heisst wechselseitig.', 'Die Summe beider Toleranzen ist die Grösse.', 'Das Mass wächst nur zur Maximum-Material-Seite.'],
-    ['Mit Reziprozität lässt sich die Summe beider Toleranzen beliebig aufteilen. Die Masstoleranz darf nur zur Maximum-Material-Seite wachsen. Die Reziprozität gibt es nur zusammen mit der Maximum- oder Minimum-Materialbedingung.']),
+    ['Mit Reziprozität lässt sich die Summe beider Toleranzen beliebig aufteilen. Die Masstoleranz darf nur zur Maximum-Material-Seite wachsen. Die Reziprozität gibt es nur zusammen mit der Maximum- oder Minimum-Materialbedingung.'], () => G.welleAngabe({ spez: ['⌀16 0/−0,05'], ind: [z('geradheit', '0,02\u2009', [], { zone: '⌀', mod: ['M', 'R' as Mod] })], achse: true })),
 
   // ===== Karte: Allgemeintoleranz, Oberfläche, Bezüge =====
   task<P>({
     id: 'm34', karte: 'allgemeines', stufe: 2, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Allgemeine Spezifikationen (S. 146–147)',
     title: 'Allgemeintoleranzen',
     gen: reihen,
+    draw: () => G.welleAngabe({ spez: ['⌀20 ±0,1'], ind: [z('zylinderform', '0,02')], notiz: ['Schriftfeld: allgemeine geometrische Spezifikation'] }),
     text: () => 'Zwei Fragen zu den allgemeinen Spezifikationen.',
     asks: (p) => [
       wahl('Welche Norm ersetzt ISO 22081 für Form und Lage?', p.o[0], 'ISO 2768-2', [['ISO 2768-1', 'Nein. Teil 1 regelt lineare Masse und Winkel.'], ['ISO 13920', 'Nein. Das ist die Norm für Schweissen.'], ['ISO 8062', 'Nein. Das ist eine komplementäre Norm für Gussteile.']]),
@@ -395,16 +398,17 @@ export const AUFGABEN2: Task[] = [
     'Nein, sie gilt nur für lineare Grössenmasse und Winkelgrössenmasse',
     [['Ja, sie gilt für jedes Mass auf der Zeichnung', 'Nein. Nicht-Grössenmasse sind ausgenommen.'], ['Ja, aber nur mit Hüllbedingung', 'Nein. Die Hülle ändert daran nichts.'], ['Nein, sie gilt nur für Radien', 'Nein. Sie gilt für lineare Grössenmasse und Winkelgrössenmasse.']],
     ['Unterscheide Grössenmasse und andere Masse.', 'ISO 14405-1 und -3 sind Grössenmasse.', 'ISO 14405-2 behandelt die anderen Masse.'],
-    ['Die dimensionelle Allgemeintoleranz gilt nur für Grössenmasse nach ISO 14405-1 und -3, nicht für Nicht-Grössenmasse (ISO 14405-2).']),
+    ['Die dimensionelle Allgemeintoleranz gilt nur für Grössenmasse nach ISO 14405-1 und -3, nicht für Nicht-Grössenmasse (ISO 14405-2).'], () => V.stufe('25', 'Allgemeintoleranz für lineare Grössenmasse')),
   einfach('m36', 'allgemeines', 2, 'begruenden', 'Plus-Minus bei Nicht-Grössenmassen', 'Nicht-Grössenmasse (S. 40–45)', 'Zwischen zwei Flächen steht 50 ±0,1. Es ist kein Grössenmass. Was ist das Problem?',
     'Die Plus-Minus-Tolerierung ist hier mehrdeutig und lässt sich nicht deuten',
     [['Die Toleranz ist zu klein für die Fertigung', 'Nein. Es geht nicht um die Grösse der Toleranz.'], ['Das Mass braucht zwingend eine Hüllbedingung', 'Nein. Die Hülle gilt nur für Grössenmasselemente.'], ['Es fehlt die Angabe der Rauheit', 'Nein. Die Rauheit hat damit nichts zu tun.']],
     ['Was ist ein Grössenmass?', 'Der Abstand zweier Flächen ist oft keines.', 'Eindeutig wird es mit geometrischer Tolerierung.'],
-    ['Bei Nicht-Grössenmassen ist die Plus-Minus-Tolerierung mehrdeutig. Eindeutig wird die Spezifikation mit geometrischer Tolerierung, z. B. Position oder Profil mit Bezügen.', 'Das ist keine blosse Übersetzung. Die Wahl hängt von der Funktion ab.']),
+    ['Bei Nicht-Grössenmassen ist die Plus-Minus-Tolerierung mehrdeutig. Eindeutig wird die Spezifikation mit geometrischer Tolerierung, z. B. Position oder Profil mit Bezügen.', 'Das ist keine blosse Übersetzung. Die Wahl hängt von der Funktion ab.'], () => V.stufe('50 ±0,1')),
   task<P>({
     id: 'm37', karte: 'allgemeines', stufe: 1, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Oberflächenbeschaffenheit ISO 21920 (S. 126–131)',
     title: 'Mindestangabe Oberfläche',
     gen: reihen,
+    draw: () => V.oberflaeche('Rz 10'),
     text: () => 'Zwei Fragen zur Oberflächenangabe nach der Normreihe ISO 21920.',
     asks: (p) => [
       wahl('Mindestangabe, z. B. Rz 10, besteht aus', p.o[0], 'Grafischem Symbol, Parameter und Grenzwert', [['Nur dem Parameter und dem Grenzwert', 'Nein. Das grafische Symbol gehört dazu.'], ['Symbol, Parameter, Filter und Auswertelänge', 'Nein. Filter und Länge sind bei Defaults nicht nötig.'], ['Nur dem grafischen Symbol', 'Nein. Parameter und Grenzwert fehlen.']]),
@@ -417,6 +421,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm38', karte: 'allgemeines', stufe: 2, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Bezugsstellen ISO 5459 (S. 67–68)',
     title: 'Bezugsstellen zeichnen',
     gen: reihen,
+    draw: () => V.stellen(),
     text: () => 'Wie wird die Bezugsstelle in der Zeichnung gekennzeichnet?',
     asks: (p) => [
       wahl('Punktförmige Bezugsstelle', p.o[0], 'Mit einem Kreuz', [['Mit einem gefüllten Kreis', 'Nein. Der Punkt wird als Kreuz gezeichnet.'], ['Mit einem Dreieck', 'Nein. Das Dreieck gehört zum Bezugselement-Indikator.'], ['Mit einer Strichlinie', 'Nein. Eine Linie ist es bei der Linienform.']]),
@@ -430,6 +435,7 @@ export const AUFGABEN2: Task[] = [
     id: 'm39', karte: 'allgemeines', stufe: 3, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Situationselemente (S. 70)',
     title: 'Situationselemente eines Bezugssystems',
     gen: reihen,
+    draw: () => V.bezugssystem(),
     text: () => 'Ein Bezugssystem A|B|C besteht aus drei zueinander rechtwinkligen Ebenen. Welches Situationselement entsteht jeweils?',
     asks: (p) => {
       const N = ['Ebene [PL]', 'Gerade [SL]', 'Punkt [PT]'];
@@ -443,10 +449,10 @@ export const AUFGABEN2: Task[] = [
     'Nach der Weite der Toleranzzone, die grösste oben',
     [['Nach der Weite der Toleranzzone, die kleinste oben', 'Nein. Die Weiten nehmen von oben nach unten ab.'], ['Alphabetisch nach dem Namen der Toleranz', 'Nein. Massgebend ist die Weite der Zone.'], ['Nach der Reihenfolge der Bezüge', 'Nein. Die Bezüge bestimmen die Reihenfolge nicht.']],
     ['Es geht um die Zonenweite.', 'Absteigend von oben nach unten.', 'Die grösste Toleranz steht zuoberst.'],
-    ['Die Toleranzindikatoren sollen nach den Weiten der Toleranzzonen absteigend von oben nach unten angeordnet werden.']),
+    ['Die Toleranzindikatoren sollen nach den Weiten der Toleranzzonen absteigend von oben nach unten angeordnet werden.'], () => V.zweiIndikatoren()),
   einfach('m41', 'allgemeines', 1, 'begruenden', 'Bezugsdreieck', 'Bezugselement-Indikator (S. 66)', 'Das Bezugsdreieck am Bezugselement kann leer oder ausgefüllt gezeichnet sein. Was bedeutet der Unterschied?',
     'Es gibt keinen Unterschied',
     [['Ausgefüllt ist ein Hauptbezug, leer ein Nebenbezug', 'Nein. Die Reihenfolge steht im Toleranzindikator.'], ['Ausgefüllt gilt für Flächen, leer für Achsen', 'Nein. Die Füllung hat keine Bedeutung.'], ['Ausgefüllt verlangt die Hüllbedingung', 'Nein. Dafür gibt es das Symbol E.']],
     ['Prüfe die Beschreibung des Bezugselement-Indikators.', 'Die Füllung hat keine Bedeutung.', 'Leer und ausgefüllt sind gleichwertig.'],
-    ['Zwischen ausgefülltem und leerem Bezugsdreieck gibt es keinen Unterschied.']),
+    ['Zwischen ausgefülltem und leerem Bezugsdreieck gibt es keinen Unterschied.'], () => V.bezugsdreiecke()),
 ];

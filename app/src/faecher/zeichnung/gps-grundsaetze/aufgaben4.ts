@@ -6,6 +6,7 @@ import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from './aufgaben';
 import * as B from './bilder14405';
 import * as V from './bilderVertieft';
+import * as G from './bilderGrund';
 
 const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
 const o3 = () => [mische(5), mische(5), mische(5)];
@@ -321,6 +322,7 @@ export const AUFGABEN4: Task[] = [
   task<{ o: number[][] }>({
     id: 'm57', karte: 'modifikatoren', stufe: 2, familie: 'begruenden', title: 'Hülle für die ganze Zeichnung', src: 'nach Normen-Auszug 2.5.10.3.10 (Fig. 75/1)',
     gen: () => ({ o: o3() }),
+    draw: () => G.zeichnungsblatt({ teil: 'welle', spez: ['⌀25 ±0,05'], kopf: [['Lineare Grössenmasse ISO 14405', '(E)']] }),
     text: () => 'Über dem Zeichnungskopf steht «Lineare Grössenmasse ISO 14405 Ⓔ». An keinem Mass steht ein Ⓔ.',
     asks: (p) => [
       wahl('Was gilt?', p.o[0], 'Für alle einfachen Masselemente gilt die Hülle', [

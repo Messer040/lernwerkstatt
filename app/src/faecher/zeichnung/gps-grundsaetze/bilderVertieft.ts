@@ -1,9 +1,11 @@
 // Bilder zu GPS vertieft (eigene Zeichnungen, keine Buchbilder). Weisser Stil, die Bilder verraten die Antwort nicht.
 // messreihe: Welle mit n Messstellen und Tabelle. spanne: SX und SR auf der Zahlengeraden. sortieren: Messwerte als Karten.
 // berechnet: O-Ring, durchströmtes Rohr, befüllter Behälter. passungProzess: Welle in Bohrung oder Querschnitt mit Ausreisser.
-import { C, LB, blatt, el, line, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, LB, blatt, el, line, massH, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { bezug, hinweislinie, indikator, indikatorBreite, stellenRahmen } from '../../../core/draw/gps';
+import { z } from '../../../core/gps';
 import { spez } from './bilder14405';
-import { poly, rect, schraffur } from './bilderGrund';
+import { kasten, poly, rect, schraffur } from './bilderGrund';
 
 type S = SVGSVGElement;
 const FS = 18;
@@ -200,5 +202,107 @@ export function richtung(): S {
   line(s, x2, y2, x2 - nx * t, y2 + ny * t, { stroke: C.V, 'stroke-width': 1.6, 'marker-start': ref(s, 'V'), 'marker-end': ref(s, 'V') });
   txt(s, x2 + 26, cy + 30, '2', { 'font-size': 22, fill: C.V, 'font-weight': 700 });
   txt(s, 320, 268, 'Welche Richtung gilt für das Zweipunktmass?', { 'font-size': FS, 'text-anchor': 'middle', fill: C.GRAU });
+  return s;
+}
+
+/** Stufenwelle mit nummerierten Elementen und Legende (ohne Wertung). */
+export function elemente(): S {
+  const s = blatt(300, 'Elemente einer Stufenwelle');
+  rect(s, 120, 90, 200, 100);
+  rect(s, 320, 110, 200, 60);
+  mittellinie(s, 100, 140, 540, 140);
+  const zeiger = (x: number, y: number, tx: number, ty: number, n: string) => {
+    line(s, tx, ty, x, y, { stroke: C.L, 'stroke-width': 1.4 });
+    s.append(el('circle', { cx: x, cy: y, r: 4, fill: C.L }));
+    s.append(el('circle', { cx: tx, cy: ty, r: 14, fill: '#fff', stroke: C.L, 'stroke-width': 1.8 }));
+    txt(s, tx, ty + 6, n, { 'font-size': 17, 'text-anchor': 'middle', fill: C.L, 'font-weight': 700 });
+  };
+  zeiger(220, 90, 190, 44, '1');
+  zeiger(430, 140, 470, 60, '2');
+  zeiger(320, 180, 360, 230, '3');
+  zeiger(520, 110, 580, 60, '4');
+  txt(s, 320, 262, '1 Mantelfläche · 2 Achse · 3 Planfläche', { 'font-size': FS, 'text-anchor': 'middle' });
+  txt(s, 320, 288, '4 Kante', { 'font-size': FS, 'text-anchor': 'middle' });
+  return s;
+}
+
+/** Stufenteil: Abstand zweier Flächen gleicher Richtung (kein Grössenmass). zeile = Angabe unten. */
+export function stufe(mass: string, zeile?: string): S {
+  const s = blatt(zeile ? 300 : 260, 'Abstand zweier Flächen');
+  poly(s, [[120, 150], [290, 150], [290, 90], [520, 90], [520, 230], [120, 230]]);
+  massH(s, 120, 290, 56, mass, 148, 88);
+  if (zeile) txt(s, 120, 280, zeile, { 'font-size': FS, fill: C.L });
+  return s;
+}
+
+/** Werkstück mit Oberflächensymbol (Haken mit Verlängerung) und Angabe an der oberen Fläche. */
+export function oberflaeche(angabe: string): S {
+  const s = blatt(240, 'Oberflächenangabe');
+  rect(s, 120, 110, 400, 100);
+  const x = 300, y = 110;
+  s.append(el('path', { d: `M${x - 14},${y - 24} L${x},${y} L${x + 28},${y - 48} L${x + 110},${y - 48}`, fill: 'none', stroke: C.INK, 'stroke-width': 1.6 }));
+  txt(s, x + 32, y - 56, angabe, { 'font-size': 20, fill: C.L });
+  return s;
+}
+
+/** Gussteil mit drei Bezugsstellen-Rahmen; die Stellen selbst sind offen (?). */
+export function stellen(): S {
+  const s = blatt(300, 'Gussteil mit Bezugsstellen');
+  poly(s, [[90, 200], [560, 200], [540, 120], [110, 120]]);
+  const pos: [number, number][] = [[170, 200], [330, 200], [490, 200]];
+  pos.forEach(([x, y], i) => {
+    stellenRahmen(s, x - 40 + i * 20, 262, '', `A${i + 1}`, x, y);
+    txt(s, x + 12, y - 10, '?', { 'font-size': 20, fill: C.V, 'font-weight': 700 });
+  });
+  txt(s, 320, 80, 'Bezug A aus drei Bezugsstellen', { 'font-size': FS, 'text-anchor': 'middle', fill: C.GRAU });
+  return s;
+}
+
+/** Drei zueinander rechtwinklige Ebenen A (unten), B (hinten), C (seitlich), isometrisch. */
+export function bezugssystem(): S {
+  const s = blatt(330, 'Bezugssystem aus drei Ebenen');
+  const o = [260, 200], ex = [150, 60], ey = [-120, 50], ez = [0, -150];
+  const p = (a: number, b: number, c: number) => [o[0] + a * ex[0] + b * ey[0] + c * ez[0], o[1] + a * ex[1] + b * ey[1] + c * ez[1]];
+  const flaeche = (pts: number[][], fill: string, n: string, at: number[]) => {
+    s.append(el('polygon', { points: pts.map((q) => q.join(',')).join(' '), fill, 'fill-opacity': 0.55, stroke: C.STAHLRAND, 'stroke-width': 1.4 }));
+    kasten(s, at[0] - 16, at[1] - 16, 32, 32, [n], { fill: '#fff', fett: true });
+  };
+  flaeche([p(0, 0, 0), p(1, 0, 0), p(1, 1, 0), p(0, 1, 0)], '#cfe3f7', 'A', p(0.6, 0.6, 0));
+  flaeche([p(0, 0, 0), p(1, 0, 0), p(1, 0, 1), p(0, 0, 1)], '#dfe8d8', 'B', p(0.6, 0, 0.6));
+  flaeche([p(0, 0, 0), p(0, 1, 0), p(0, 1, 1), p(0, 0, 1)], '#f6e3cf', 'C', p(0, 0.6, 0.6));
+  txt(s, 600, 50, 'A primär', { 'font-size': FS, 'text-anchor': 'end' });
+  txt(s, 600, 76, 'B sekundär', { 'font-size': FS, 'text-anchor': 'end' });
+  txt(s, 600, 102, 'C tertiär', { 'font-size': FS, 'text-anchor': 'end' });
+  return s;
+}
+
+/** Welle mit zwei Toleranzindikatoren, die gestapelt werden sollen. */
+export function zweiIndikatoren(): S {
+  const s = blatt(250, 'Welle mit zwei geometrischen Spezifikationen');
+  rect(s, 150, 50, 340, 70);
+  mittellinie(s, 136, 85, 504, 85);
+  const a = [z('rundheit', '0,01')], b = [z('geradheit', '0,05')];
+  const ma = indikator(s, 80, 170, a);
+  hinweislinie(s, [[80 + indikatorBreite(a), ma.ym], [220, ma.ym], [220, 120]]);
+  const xb = 560 - indikatorBreite(b), mb = indikator(s, xb, 170, b);
+  hinweislinie(s, [[xb, mb.ym], [420, mb.ym], [420, 120]]);
+  txt(s, 320, 238, 'beide in einen Stapel?', { 'font-size': FS, 'text-anchor': 'middle', fill: C.GRAU });
+  return s;
+}
+
+/** Zwei Platten: 1 mit ausgefülltem, 2 mit leerem Bezugsdreieck. */
+export function bezugsdreiecke(): S {
+  const s = blatt(240, 'Bezugsdreieck ausgefüllt und leer');
+  for (const [x0, n] of [[60, '1'], [360, '2']] as [number, string][]) {
+    rect(s, x0, 60, 220, 90);
+    txt(s, x0 - 30, 50, n, { 'font-size': 22, fill: C.L, 'font-weight': 700 });
+  }
+  bezug(s, 170, 150, 'A', 'down', 18);
+  // leeres Dreieck von Hand
+  const x = 470, y = 150;
+  s.append(el('polygon', { points: `${x - 7},${y} ${x + 7},${y} ${x},${y + 12}`, fill: '#fff', stroke: C.INK, 'stroke-width': 1.3 }));
+  line(s, x, y + 12, x, y + 30, { 'stroke-width': 1.2 });
+  s.append(el('rect', { x: x - 13, y: y + 30, width: 26, height: 26, fill: '#fff', stroke: C.INK, 'stroke-width': 1.3 }));
+  txt(s, x, y + 48.5, 'A', { 'font-size': 16.6, 'text-anchor': 'middle' });
   return s;
 }

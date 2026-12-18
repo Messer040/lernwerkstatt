@@ -127,7 +127,7 @@ export function zeichnungsblatt(o: { teil: Teil; spez?: string[]; zeilen?: strin
  * stufen = Bund in der Mitte, ind = Toleranzindikator unten mit Hinweislinie, krumm = Formfehler übertrieben,
  * lp = Zweipunktmasse an zwei Stellen, notiz = Zeile unten, bohrung = Bohrung im Schnitt statt Welle.
  */
-export function welleAngabe(o: { spez: string[]; ind?: GtZeile[]; stufen?: boolean; krumm?: boolean; lp?: boolean; notiz?: string[]; bohrung?: boolean; titel?: string; ted?: string }): S {
+export function welleAngabe(o: { spez: string[]; ind?: GtZeile[]; stufen?: boolean; krumm?: boolean; lp?: boolean; notiz?: string[]; bohrung?: boolean; titel?: string; ted?: string; achse?: boolean }): S {
   const unten = (o.ind || o.ted ? 70 : 0) + (o.notiz?.length ?? 0) * 28;
   const s = blatt(200 + unten, o.titel ?? (o.bohrung ? 'Bohrung mit Mass-Spezifikation' : 'Welle mit Mass-Spezifikation'));
   spez(s, 320, 46, o.spez, { fs: 21 });
@@ -178,9 +178,15 @@ export function welleAngabe(o: { spez: string[]; ind?: GtZeile[]; stufen?: boole
     y += 70;
   }
   if (o.ind) {
-    const w = indikatorBreite(o.ind), x = 320 - w / 2;
-    const m = indikator(s, x, y + 8, o.ind);
-    hinweislinie(s, [[x + w, m.ym], [x + w + 30, m.ym], [x + w + 30, yU]]);
+    const w = indikatorBreite(o.ind);
+    if (o.achse) {
+      // Abgeleitetes Element (Achse): Hinweislinie in der Verlängerung der Masslinie
+      const x = 360, m = indikator(s, x, y + 8, o.ind);
+      hinweislinie(s, [[x, m.ym], [320, m.ym], [320, yU + (o.bohrung ? -26 : 0)]]);
+    } else {
+      const x = 320 - w / 2, m = indikator(s, x, y + 8, o.ind);
+      hinweislinie(s, [[x + w, m.ym], [x + w + 30, m.ym], [x + w + 30, yU]]);
+    }
     y += 70;
   }
   (o.notiz ?? []).forEach((t, i) => txt(s, 320, y + 8 + i * 28, t, { 'font-size': FS, 'text-anchor': 'middle', fill: C.INK }));
