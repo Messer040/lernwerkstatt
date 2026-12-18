@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| Z1 Karteikarten Zeichnung als Prüfungsfragen (alte Zeichnungskapitel) | LW Verbesserungen 3 Agenten (Agent 1) | neu `faecher/zeichnung/karteikarten.ts`, `faecher/begriffe.ts` (nur Zeichnung) | 18.12. 09:05 | – | alte Zeichnungskarten sammeln |
+| Z1 Karteikarten Zeichnung als Prüfungsfragen (alte Zeichnungskapitel) | LW Verbesserungen 3 Agenten (Agent 1) | neu `faecher/zeichnung/karteikarten.ts`, `faecher/begriffe.ts` (nur Zeichnung) | 18.12. 09:05 | 18.12. 09:03: Paket 1 fertig (Bemassung 8, Passungen 8, Zusammenstellung 7 Karten in `zeichnung/karteikarten.ts`) | Paket 2: gps, gps2, werkstatt |
 | Z2 Wellen und Achsen: MW 4.1 abgleichen, Buchaufgaben 4.1.1–4.1.8, Hohlwelle, w20 Wärmedehnung | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/maschinen/wellen` | 18.12. 09:05 | – | MW 4.1 lesen |
 | Z3 GPS: mehr Bildaufgaben (Hüllbedingung, Messschieber/Lehrring), w15, b1 | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/zeichnung/gps-grundsaetze`, `gps-werkstatt`, `geometrische-tolerierung`, `bezuege` | 18.12. 09:05 | – | Kapitel sichten |
 

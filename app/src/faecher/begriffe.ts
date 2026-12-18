@@ -8,6 +8,7 @@ import { BEGRIFFE_PHYSIK } from './physik/karteikarten';
 import { BEGRIFFE_MATHE } from './mathe/karteikarten';
 import { BEGRIFFE_FERTIGUNG } from './fertigung/karteikarten';
 import { BEGRIFFE_STEUERUNG } from './steuerung/karteikarten';
+import { BEGRIFFE_ZEICHNUNG } from './zeichnung/karteikarten';
 import { vierBezuege } from './zeichnung/bezuege/bilder';
 
 const b = (wort: string, erkl: string): Begriff => ({ wort, erkl });
@@ -330,45 +331,6 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Grenzspannung σ_grenz', 'Name im Tabellenbuch für σ_lim: R_e, R_m, σ_dF, σ_bF, τ_tF oder τ_aF.'),
   ],
   // ---------------- Zeichnungstechnik ----------------
-  zusammen: [
-    b('Zusammenstellungszeichnung', 'Zeichnung einer ganzen Baugruppe. Jedes Teil hat eine Positionsnummer.'),
-    b('Positionsnummer', 'Nummer an einer Hinweislinie. Sie verweist auf die Zeile in der Stückliste.'),
-    b('Stückliste', 'Tabelle mit Position, Menge, Benennung, Normbezeichnung und Werkstoff jedes Teils.'),
-    b('Normteil', 'Teil nach einer Norm, das man einkauft (Schraube, Mutter, Lager, Sicherungsring).'),
-    b('Vereinfachte Darstellung', 'Normteil ohne Fasen und Kantenbögen gezeichnet. Spart Zeit, die Bezeichnung steht in der Stückliste.'),
-    b('Freistich', 'Rille am Wellenabsatz. Auslauf fürs Werkzeug, damit das Lager plan anliegt.'),
-    b('Zentrierbohrung', 'Kegelige Bohrung in der Stirnfläche. Die Spitze der Maschine greift hinein.'),
-    b('Passfeder', 'Formschlüssige Welle-Nabe-Verbindung. Überträgt das Drehmoment.'),
-  ],
-  bemassung: [
-    b('Masslinie', 'Schmale Volllinie mit Masspfeilen, darüber die Masszahl.'),
-    b('Masshilfslinie', 'Schmale Linie vom Körper zur Masslinie, mit kleinem Abstand zur Kante.'),
-    b('Masszahl', 'Zahl in mm über der Masslinie, ohne Einheit.'),
-    b('Kettenbemassung', 'Masse hintereinander. Die Toleranzen summieren sich.'),
-    b('Parallelbemassung', 'Alle Masse ab einer Bezugskante.'),
-    b('Koordinatenbemassung', 'Lage von Punkten als x/y-Werte ab einem Nullpunkt, oft als Tabelle.'),
-    b('Formsymbol', 'Zeichen vor der Masszahl, z. B. ⌀ Durchmesser, R Radius, □ Quadrat.'),
-    b('Hilfsmass', 'Mass in Klammern, nur zur Information, nicht toleriert.'),
-    b('Laufende Bemassung', 'Vereinfachte Parallelbemassung: eine Masslinie ab dem Ursprung (kleiner Kreis). Im Tabellenbuch «steigende Bemassung».'),
-    b('Funktionsmass', 'Mass, das für die Funktion wichtig ist (F). Immer eintragen, direkt toleriert.'),
-    b('Rohmass', 'Mass vor der Bearbeitung, z. B. Gussteil. In eckigen Klammern [ ].'),
-    b('Prüfmass', 'Mass, das der Besteller besonders prüft. In einem Rahmen mit runden Enden.'),
-  ],
-  passungen: [
-    b('Nennmass', 'Mass ohne Abmasse, auf das sich die Abmasse beziehen.'),
-    b('Abmass', 'Unterschied zum Nennmass, mit Vorzeichen. ES/EI Bohrung, es/ei Welle.'),
-    b('Höchstmass / Mindestmass', 'Grösstes und kleinstes erlaubtes Mass (Grenzmasse).'),
-    b('Masstoleranz', 'Höchstmass − Mindestmass. Immer positiv.'),
-    b('Istmass', 'Am fertigen Teil gemessenes Mass.'),
-    b('Toleranzklasse', 'Buchstabe und Zahl, z. B. H7: Lage des Toleranzfelds und Toleranzgrad.'),
-    b('Spielpassung', 'Immer Spiel: Die Bohrung ist immer grösser als die Welle.'),
-    b('Übergangspassung', 'Je nach Teil Spiel oder Übermass.'),
-    b('Übermasspassung', 'Immer Übermass: Die Welle ist immer grösser. In der Schule heisst sie auch «Presspassung».'),
-    b('Einheitsbohrung', 'Alle Bohrungen H, die Wellen werden angepasst.'),
-    b('Einheitswelle', 'Alle Wellen h, die Bohrungen werden angepasst.'),
-    b('Grenzlehrdorn', 'Prüft Bohrungen. Gutseite = Mindestmass, Ausschussseite = Höchstmass.'),
-    b('Allgemeintoleranz', 'Toleranz für Masse ohne eigene Angabe, z. B. ISO 2768-m.'),
-  ],
   gps: [
     b('Unabhängigkeitsprinzip', 'Mass und Form sind unabhängig voneinander toleriert (Standard).'),
     b('Hüllbedingung Ⓔ', 'Das Teil muss in die Hülle mit Maximum-Material-Mass passen.'),
@@ -419,5 +381,5 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
   ],
 };
 
-// Neue Prüfungsfragen-Karten (03.12., Physik 04.12.) ersetzen die alten Einträge dieser Kapitel.
-Object.assign(BEGRIFFE, BEGRIFFE_PHYSIK, BEGRIFFE_MASCHINEN, BEGRIFFE_ELEKTRO, BEGRIFFE_WERKSTOFF, BEGRIFFE_MATHE, BEGRIFFE_FERTIGUNG, BEGRIFFE_STEUERUNG);
+// Neue Prüfungsfragen-Karten (03.12., Physik 04.12., Zeichnung 18.12.) ersetzen die alten Einträge dieser Kapitel.
+Object.assign(BEGRIFFE, BEGRIFFE_PHYSIK, BEGRIFFE_MASCHINEN, BEGRIFFE_ELEKTRO, BEGRIFFE_WERKSTOFF, BEGRIFFE_MATHE, BEGRIFFE_FERTIGUNG, BEGRIFFE_STEUERUNG, BEGRIFFE_ZEICHNUNG);
