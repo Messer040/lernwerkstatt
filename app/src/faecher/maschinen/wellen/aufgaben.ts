@@ -125,7 +125,8 @@ export const AUFGABEN: Task[] = [
     gen: () => {
       const L: [string, number, string][] = [
         ['Biegung in einer umlaufenden Achse unter gleichbleibender Last', 3, 'Jede Faser kommt bei jeder Umdrehung einmal auf die Zugseite und einmal auf die Druckseite.'],
-        ['Biegung in einer feststehenden Achse unter gleichbleibender Last', 1, 'Die Achse dreht nicht. Die Spannung an einer Stelle bleibt gleich.'],
+        ['Feststehende Achse am Velo-Vorderrad während der Fahrt', 2, 'Die Achse dreht nicht. Bei jeder Unebenheit steigt die Last und fällt wieder, immer nach unten. Machine World nennt sie als Beispiel für Fall II.'],
+        ['Säule, die ein Vordach trägt', 1, 'Das Dach drückt immer gleich stark auf die Säule. Machine World nennt sie als Beispiel für Fall I.'],
         ['Kranhaken, der immer wieder Lasten hebt und absetzt', 2, 'Die Kraft geht von null auf einen Höchstwert, immer in dieselbe Richtung.'],
         ['Pleuelstange, die abwechselnd zieht und drückt', 3, 'Zug und Druck wechseln sich ab: Richtungswechsel.'],
         ['Schraube einer Konsole mit fester Last', 1, 'Die Last ändert sich nicht.'],
@@ -356,12 +357,12 @@ export const AUFGABEN: Task[] = [
     draw: () => B.kurbelwelle(),
     text: () => 'Benenne die Teile 1 bis 3 der Kurbelwelle.',
     asks: (p) => [
-      wahl('1', p.o[0], 'Wellenzapfen (Hauptlagerzapfen)', [['Kurbelzapfen (Hubzapfen)', 'Der Kurbelzapfen liegt ausserhalb der Mittellinie.'], ['Kurbelwange', 'Die Wange ist das Verbindungsstück quer zur Achse.']]),
-      wahl('2', p.o[1], 'Kurbelwange', [['Wellenzapfen (Hauptlagerzapfen)', 'Der Wellenzapfen liegt auf der Mittellinie im Lager.'], ['Kurbelzapfen (Hubzapfen)', 'Der Kurbelzapfen liegt waagrecht, versetzt zur Mitte.']]),
-      wahl('3', p.o[2], 'Kurbelzapfen (Hubzapfen)', [['Kurbelwange', 'Die Wange steht quer.'], ['Wellenzapfen (Hauptlagerzapfen)', 'Dieser liegt auf der Mittellinie.']]),
+      wahl('1', p.o[0], 'Kurbelwellenzapfen', [['Kurbelzapfen', 'Der Kurbelzapfen liegt ausserhalb der Mittellinie.'], ['Wange', 'Die Wange ist das Verbindungsstück quer zur Achse.']]),
+      wahl('2', p.o[1], 'Wange', [['Kurbelwellenzapfen', 'Der Kurbelwellenzapfen liegt auf der Mittellinie im Lager.'], ['Kurbelzapfen', 'Der Kurbelzapfen liegt waagrecht, versetzt zur Mitte.']]),
+      wahl('3', p.o[2], 'Kurbelzapfen', [['Wange', 'Die Wange steht quer.'], ['Kurbelwellenzapfen', 'Dieser liegt auf der Mittellinie.']]),
     ],
     tipps: () => ['Welche Teile liegen auf der Hauptmittellinie?', 'Welches Teil liegt versetzt? Dort greift das Pleuel an.', 'Quer dazwischen: die Verbindung.'],
-    loesung: () => ['1 Wellenzapfen (im Hauptlager, auf der Mittellinie).', '2 Kurbelwange (verbindet Wellenzapfen und Kurbelzapfen).', '3 Kurbelzapfen (versetzt, hier greift das Pleuel an).'],
+    loesung: () => ['1 Kurbelwellenzapfen (läuft im Hauptlager, auf der Mittellinie; auch Hauptlagerzapfen genannt).', '2 Wange (Kurbelwange, verbindet Kurbelwellenzapfen und Kurbelzapfen).', '3 Kurbelzapfen (versetzt, hier greift das Pleuel an; auch Hubzapfen genannt).', 'Namen wie in Machine World 4.1.1.'],
   }),
 
   // ================= Karte zapfen: Zapfen und Lagerung =================

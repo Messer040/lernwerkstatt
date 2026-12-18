@@ -1,6 +1,6 @@
 // Bilder für «Wellen und Achsen» (eigene Motive, vereinfacht).
 // Farben: Kräfte magenta, Längen blau, Drehmoment grün, Geschwindigkeit orange.
-import { C, blatt, gross, boden, el, kraft, line, massH, mittellinie, moment, txt } from '../../../core/draw/svg';
+import { C, blatt, gross, boden, el, kraft, line, massH, massV, mittellinie, moment, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 const STAHL = C.STAHL, RAND = C.STAHLRAND;
@@ -185,7 +185,7 @@ export function festLos(o: { L?: string; dl?: string; Fax?: string; zweiFest?: b
   return gross(s);
 }
 
-/** Kurbelwelle vereinfacht mit Nummern: 1 Wellenzapfen, 2 Wange, 3 Kurbelzapfen. */
+/** Kurbelwelle vereinfacht mit Nummern: 1 Kurbelwellenzapfen, 2 Wange, 3 Kurbelzapfen (MW 4.1.1). */
 export function kurbelwelle(): S {
   const s = blatt(240, 'Kurbelwelle (vereinfacht)');
   const y = 140;
@@ -202,4 +202,103 @@ export function kurbelwelle(): S {
   nummer(s, '2', 171, 30, 171, y - 80);
   nummer(s, '3', 242, 30, 242, y - 80);
   return gross(s);
+}
+
+// ================= Buchaufgaben MW 4.1 (w34–w38) =================
+const FALL_NAME = ['I statisch', 'II schwellend', 'III wechselnd'];
+/** Drei kleine Kraft-Zeit-Diagramme nebeneinander (A, B, C). reihe[i] = Belastungsfall im Feld i. */
+export function dreiLastfaelle(reihe: (1 | 2 | 3)[], o: { namen?: boolean } = {}): S {
+  const s = blatt(250, 'Drei Kraft-Zeit-Diagramme');
+  reihe.forEach((fall, i) => {
+    const x0 = 22 + i * 210, y0 = 110, W = 180, A = 62;
+    line(s, x0, 30, x0, 190, { stroke: C.INK, 'stroke-width': 1.4 });
+    line(s, x0, y0, x0 + W + 6, y0, { stroke: C.INK, 'stroke-width': 1.4 });
+    txt(s, x0 + 8, 42, 'F', { fill: C.F, 'font-weight': 600 });
+    txt(s, x0 + W + 4, y0 + 24, 't', { 'text-anchor': 'end' });
+    const pts: string[] = [];
+    for (let j = 0; j <= 120; j++) {
+      const t = j / 120, x = x0 + t * W;
+      const f = fall === 1 ? (t < 0.12 ? (t / 0.12) * A : A) : fall === 2 ? (A / 2) * (1 - Math.cos(t * Math.PI * 6)) : A * Math.sin(t * Math.PI * 6);
+      pts.push(`${x.toFixed(1)},${(y0 - f).toFixed(1)}`);
+    }
+    s.append(el('polyline', { points: pts.join(' '), fill: 'none', stroke: C.F, 'stroke-width': 3 }));
+    txt(s, x0 + W / 2, 232, o.namen ? `${'ABC'[i]}: ${FALL_NAME[fall - 1]}` : 'ABC'[i], { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': o.namen ? 17 : 22 });
+  });
+  return gross(s, o.namen ? 17 : 21);
+}
+
+/** Vollwelle und Hohlwelle im Querschnitt mit Verlauf der Torsionsspannung (0 in der Mitte, grösste am Rand). */
+export function spannungsVerlauf(): S {
+  const s = blatt(300, 'Torsionsspannung im Querschnitt');
+  const cy = 150, r = 90, ri = 52, sp = 70;
+  ([[110, 0], [430, ri]] as const).forEach(([cx, inn]) => {
+    s.append(el('circle', { cx, cy, r, fill: STAHL, stroke: RAND, 'stroke-width': 1.6 }));
+    if (inn) s.append(el('circle', { cx, cy, r: inn, fill: '#fff', stroke: RAND, 'stroke-width': 1.6 }));
+    mittellinie(s, cx - r - 8, cy, cx + r + 8, cy);
+    mittellinie(s, cx, cy - r - 8, cx, cy + r + 8);
+    // Spannungsverlauf rechts neben dem Kreis, linear über dem Radius
+    const ax = cx + r + 22, tau = (y: number) => ax + (sp * Math.abs(y - cy)) / r;
+    line(s, ax, cy - r, ax, cy + r, { stroke: C.INK, 'stroke-width': 1.4 });
+    const teil = (y1: number, y2: number) => s.append(el('polygon', { points: `${ax},${y1} ${tau(y1)},${y1} ${tau(y2)},${y2} ${ax},${y2}`, fill: 'rgba(194,24,91,.18)', stroke: C.F, 'stroke-width': 2 }));
+    if (inn) { teil(cy - r, cy - inn); teil(cy + inn, cy + r); } else { teil(cy - r, cy); teil(cy, cy + r); }
+    for (const y of [cy - r, cy + r]) line(s, cx, y, ax, y, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
+    txt(s, tau(cy - r), cy - r - 10, 'τ_max', { fill: C.F, 'font-weight': 600, 'font-size': 18, 'text-anchor': 'end' });
+  });
+  notiz(s, 110, 24, 'Vollwelle', { 'text-anchor': 'middle', fill: C.INK });
+  notiz(s, 430, 24, 'Hohlwelle', { 'text-anchor': 'middle', fill: C.INK });
+  notiz(s, 320, 290, 'τ = 0 in der Mitte, grösste Spannung am Rand', { 'text-anchor': 'middle' });
+  return gross(s, 18);
+}
+
+/** Gelenkwelle seitlich: Hinterachse ausgefedert (h₁) und eingefedert (h₂), Abstand a. Nicht massstäblich. */
+export function gelenkwelleHub(o: { a: string; h1: string; h2: string; L1?: string; L2?: string }): S {
+  const s = blatt(300, 'Gelenkwelle beim Einfedern');
+  const g1 = { x: 100, y: 70 }, xa = 470, y1 = 150, y2 = 230;
+  rect(s, 10, g1.y - 22, 76, 44, '#d5dbe3', 6);
+  notiz(s, 48, g1.y + 50, 'Getriebe', { 'text-anchor': 'middle', fill: C.INK });
+  line(s, g1.x, g1.y, xa, g1.y, { stroke: C.GRAU, 'stroke-dasharray': '6 5' });
+  const welle = (y: number, voll: boolean) => {
+    line(s, g1.x, g1.y, xa, y, { stroke: voll ? RAND : C.GRAU, 'stroke-width': voll ? 12 : 8, 'stroke-linecap': 'round', ...(voll ? {} : { 'stroke-dasharray': '10 8' }) });
+    if (voll) line(s, g1.x, g1.y, xa, y, { stroke: STAHL, 'stroke-width': 8, 'stroke-linecap': 'round' });
+    s.append(el('circle', { cx: xa, cy: y, r: 12, fill: '#e6e9ee', stroke: RAND, 'stroke-width': 1.4 }));
+  };
+  welle(y2, false);
+  welle(y1, true);
+  s.append(el('circle', { cx: g1.x, cy: g1.y, r: 12, fill: '#e6e9ee', stroke: RAND, 'stroke-width': 1.4 }));
+  massH(s, g1.x, xa, 30, o.a, g1.y - 14, y1 - 14);
+  massV(s, g1.y, y1, 560, o.h1, xa + 14);
+  massV(s, g1.y, y2, 620, o.h2, xa + 14);
+  if (o.L1) txt(s, 250, 90, o.L1, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
+  if (o.L2) txt(s, 300, 205, o.L2, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
+  notiz(s, 10, 285, 'Gelenk hinten: oben ausgefedert, unten eingefedert', { 'font-size': 18 });
+  return gross(s, 18);
+}
+
+/** Abgesetzte Welle mit Anriss am Übergang zum Zapfen, Detail mit scharfer Kante und Drehriefen. */
+export function zapfenAnriss(): S {
+  const s = blatt(300, 'Welle mit Anriss am Zapfen');
+  const cy = 200, xs = 330;
+  rect(s, 40, cy - 60, xs - 40, 120);
+  rect(s, xs, cy - 34, 260, 68);
+  lager(s, 500, cy, 96);
+  mittellinie(s, 25, cy, 615, cy);
+  // Riefen auf dem Zapfen
+  for (let x = xs + 6; x < 460; x += 12) line(s, x, cy - 34, x + 5, cy - 28, { stroke: C.INK, 'stroke-width': 1 });
+  // Anriss im Übergang
+  const riss = (x: number, y: number, k: number) => s.append(el('path', { d: `M${x},${y} l3,${6 * k} l-3,${5 * k} l4,${7 * k}`, fill: 'none', stroke: C.INK, 'stroke-width': 2.2 }));
+  riss(xs + 1, cy - 34, 1);
+  riss(xs + 1, cy + 34, -1);
+  // Detail oben links
+  const dx = 150, dy = 70, R = 56;
+  s.append(el('circle', { cx: dx, cy: dy, r: R, fill: '#fff', stroke: C.GRAU, 'stroke-width': 1.4 }));
+  line(s, dx + R * 0.8, dy + R * 0.6, xs - 4, cy - 38, { stroke: C.GRAU, 'stroke-width': 1.2 });
+  s.append(el('circle', { cx: xs, cy: cy - 34, r: 10, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.4 }));
+  // Detail: links die dicke Welle, rechts der Zapfen, scharfe Ecke ohne Radius
+  s.append(el('path', { d: `M${dx - 50},${dy - 25} L${dx - 5},${dy - 25} L${dx - 5},${dy + 15} L${dx + 50},${dy + 15} L${dx + 30},${dy + 46} L${dx - 30},${dy + 46} Z`, fill: STAHL, stroke: 'none' }));
+  s.append(el('path', { d: `M${dx - 50},${dy - 25} L${dx - 5},${dy - 25} L${dx - 5},${dy + 15} L${dx + 50},${dy + 15}`, fill: 'none', stroke: RAND, 'stroke-width': 2.4 }));
+  s.append(el('path', { d: `M${dx - 5},${dy + 15} l4,8 l-4,7 l5,9`, fill: 'none', stroke: C.INK, 'stroke-width': 2.6 }));
+  for (let x = dx + 4; x < dx + 46; x += 9) line(s, x, dy + 15, x + 4, dy + 21, { stroke: C.INK, 'stroke-width': 1.2 });
+  notiz(s, dx + R + 10, dy - 30, 'Detail', { fill: C.INK });
+  notiz(s, 470, 290, 'Lager', { 'text-anchor': 'middle', fill: C.INK });
+  return gross(s, 18);
 }
