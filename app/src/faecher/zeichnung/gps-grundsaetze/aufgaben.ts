@@ -3,6 +3,10 @@
 import { task, type ChoiceAsk, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import * as B from './bilder';
+import * as G from './bilderGrund';
+import * as H from './bilderHuelle';
+import { winkelSpez } from './bilder14405';
+import { z } from '../../../core/gps';
 
 export const mische = (n: number) => {
   const r = [...Array(n).keys()];
@@ -63,6 +67,9 @@ const ablenker = (m: M): M[] => {
   return r;
 };
 
+/** Mass-Spezifikation mit Symbol im Kreis. Rangordnung nur als Ergänzung zu LP (NA Tab. 70/1). */
+const symSpez = (sym: string, g: Gruppe) => (g === 'rang' ? ['⌀20 ±0,1', '(LP)', `(${sym})`] : ['⌀20 ±0,1', `(${sym})`]);
+
 const WARUM_GRUPPE = (m: M) => `${m.s} (${m.n}) gehört zur Gruppe «${GRUPPEN[m.g]}».`;
 
 export const AUFGABEN: Task[] = [
@@ -71,6 +78,7 @@ export const AUFGABEN: Task[] = [
     id: 'g1', karte: 'grundsaetze', stufe: 1, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz des Aufrufens',
     title: 'Wann gilt das GPS-Regelwerk?',
     gen: reihen,
+    draw: () => G.zeichnungsblatt({ teil: 'welle', spez: ['⌀20 h7', '(E)'] }),
     text: () => 'Auf einer Zeichnung steht ein GPS-Modifikator, zum Beispiel die Hüllbedingung. Was gilt damit für das GPS-Regelwerk der ISO?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Das gesamte Regelwerk gilt als aufgerufen', [
       ['Nur die Norm dieses einen Modifikators gilt', 'Nein. Wer einen Teilbereich aufruft, ruft das ganze Regelwerk auf.'],
@@ -84,6 +92,7 @@ export const AUFGABEN: Task[] = [
     id: 'g2', karte: 'grundsaetze', stufe: 2, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz des Aufrufens',
     title: 'Eindeutig im Vertrag',
     gen: reihen,
+    draw: () => G.parteien({ links: ['Kunde', 'bestellt'], rechts: ['Lieferant', 'fertigt'], mitte: 'Zeichnung' }),
     text: () => 'Du willst, dass das ISO-GPS-Regelwerk im vertragsrechtlichen Sinn eindeutig gilt. Was machst du zuerst?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Ich vereinbare es mit einem Hinweis', [
       ['Ich zeichne einen Modifikator ein', 'Ein Modifikator ruft das Regelwerk zwar auf. Vertragsrechtlich eindeutig ist es erst mit der Vereinbarung.'],
@@ -114,6 +123,7 @@ export const AUFGABEN: Task[] = [
     id: 'g4', karte: 'grundsaetze', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der GPS-Normenhierarchie',
     title: 'Regel von oben nach unten',
     gen: reihen,
+    draw: () => G.hierarchieRegel(),
     text: () => 'Eine Regel steht in einer fundamentalen GPS-Norm. Eine komplementäre Norm sagt zu dieser Regel nichts. Was gilt?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Die Regel gilt auch in der komplementären Norm', [
       ['Die Regel gilt dort nicht, weil die Norm schweigt', 'Nein. Regeln einer höheren Stufe gelten unten mit, solange dort nichts anderes steht.'],
@@ -127,6 +137,7 @@ export const AUFGABEN: Task[] = [
     id: 'g5', karte: 'grundsaetze', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der bestimmenden Zeichnung',
     title: 'Mündlich abgemacht',
     gen: reihen,
+    draw: () => G.zeichnungsblatt({ teil: 'platte', spez: ['⌀12 H7'], benennung: 'Benennung: Platte', blase: ['Die Bohrung muss', 'rund sein!'] }),
     text: () => 'Der Kunde sagt: «Die Bohrung muss rund sein, das haben wir mündlich abgemacht.» Auf der Zeichnung steht keine Rundheitstoleranz. Kann er sie verlangen?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Nein, was nicht in der Zeichnung steht, gilt nicht', [
       ['Ja, mündliche Abmachungen gehen vor', 'Nein. Die Zeichnung ist bestimmend.'],
@@ -140,6 +151,7 @@ export const AUFGABEN: Task[] = [
     id: 'g6', karte: 'grundsaetze', stufe: 2, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der bestimmenden Zeichnung',
     title: 'Was ist das Original?',
     gen: reihen,
+    draw: () => G.datensatz(),
     text: () => 'Die Produktdefinitionsdaten haben den Klassifizierungscode 3: Datensatz mit Entwurfsmodell oder kommentiertem Modell und vereinfachter Zeichnung. Was ist das Original?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Der Datensatz', [
       ['Die vereinfachte Zeichnung', 'Nein. Die Zeichnung ist hier nur vereinfacht und nicht das Original.'],
@@ -153,6 +165,7 @@ export const AUFGABEN: Task[] = [
     id: 'g7', karte: 'grundsaetze', stufe: 1, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz des Geometrieelementes',
     title: 'Für welchen Bereich gilt eine Spezifikation?',
     gen: reihen,
+    draw: () => G.welleAngabe({ spez: ['⌀30 ±0,05'], stufen: true, ind: [z('zylinderform', '0,02')] }),
     text: () => 'Eine Formtoleranz steht an einer Welle. Wofür gilt sie standardmässig?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Für das ganze Element, nur dieses eine', [
       ['Nur für die Mitte des Geometrieelementes', 'Nein. Standardmässig gilt sie über das gesamte Element.'],
@@ -166,6 +179,7 @@ export const AUFGABEN: Task[] = [
     id: 'g8', karte: 'grundsaetze', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Unabhängigkeit',
     title: 'Mass und Form getrennt',
     gen: () => ({ ...reihen(), d: pick([20, 25, 30, 40]), z: pick(['0,005', '0,01', '0,02']) }),
+    draw: (p) => G.welleAngabe({ spez: [`⌀${p.d} ±0,05`], ind: [z('zylinderform', p.z)] }),
     text: (p) => `Eine Welle hat das Mass Ø${p.d} ±0,05 und eine Zylindrizität von ${p.z}. Es steht keine Hüllbedingung auf der Zeichnung. Wie sind die beiden Anforderungen zu erfüllen?`,
     asks: (p) => [wahl('Antwort', p.o[0], 'Beide unabhängig voneinander', [
       ['Die Zylindrizität muss in der Masstoleranz liegen', 'Nein. Das wäre die Hüllbedingung. Ohne sie bleibt jede Anforderung für sich.'],
@@ -179,6 +193,7 @@ export const AUFGABEN: Task[] = [
     id: 'g9', karte: 'grundsaetze', stufe: 3, familie: 'umgekehrt', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Unabhängigkeit',
     title: 'Was stellt eine Abhängigkeit her?',
     gen: reihen,
+    draw: () => G.welleAngabe({ spez: ['⌀20 ±0,05'], krumm: true, lp: true, notiz: ['Mass und Form: verknüpft?'] }),
     text: () => 'Mass und Form sollen voneinander abhängen. Welche Angabe stellt das her?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Die Hüllbedingung am Grössenmass', [
       ['Eine enge Formtoleranz am selben Element', 'Nein. Eine enge Toleranz bleibt unabhängig vom Mass.'],
@@ -192,6 +207,7 @@ export const AUFGABEN: Task[] = [
     id: 'g10', karte: 'grundsaetze', stufe: 1, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Dezimaldarstellung',
     title: 'Wie wird «50» gelesen?',
     gen: reihen,
+    draw: () => G.zeichnungsblatt({ teil: 'quader', spez: ['50'], benennung: 'Benennung: Platte', blase: ['50 = ?'] }),
     text: () => 'Auf einer Zeichnung steht das Mass 50 ohne Dezimalstellen. Wie ist es zu lesen?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Als 50,000… mit lauter Nullen', [
       ['Als gerundeter Wert mit freier Stelle', 'Nein. Nicht angegebene Dezimalstellen sind Nullen, nicht frei.'],
@@ -207,6 +223,7 @@ export const AUFGABEN: Task[] = [
     id: 'g11', karte: 'grundsaetze2', stufe: 1, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Standardfestlegung',
     title: 'Standard bei Grössenmassen',
     gen: reihen,
+    draw: () => G.welleAngabe({ spez: ['⌀30 ±0,02'], notiz: ['Welcher Operator gilt?'] }),
     text: () => 'Auf der Zeichnung steht das lineare Grössenmass Ø30 ±0,02 ohne weitere Angabe. Welcher Spezifikationsoperator gilt standardmässig?',
     asks: (p) => [wahl('Linear', p.o[0], 'Das Zweipunktgrössenmass', [
       ['Die Hüllbedingung', 'Nein. Die Hüllbedingung ist ein Modifikator, der den Standard ändert.'],
@@ -220,6 +237,7 @@ export const AUFGABEN: Task[] = [
     id: 'g12', karte: 'grundsaetze2', stufe: 2, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Standardfestlegung',
     title: 'Standard bei Winkelmassen',
     gen: reihen,
+    draw: () => winkelSpez('keil', 32, ['32° ±1°']),
     text: () => 'Auf der Zeichnung steht das Winkelgrössenmass 32° ±1° ohne weitere Angabe. Welcher Spezifikationsoperator gilt standardmässig?',
     asks: (p) => [wahl('Winkel', p.o[0], 'Zwei-Linien-Winkelmass mit Minimax-Kriterium', [
       ['Zwei-Linien-Winkelmass mit kleinsten Quadraten', 'Nein. Der Standard nutzt das Minimax-Kriterium.'],
@@ -233,6 +251,7 @@ export const AUFGABEN: Task[] = [
     id: 'g13', karte: 'grundsaetze2', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Standardfestlegung',
     title: 'Modifikator ersetzt den Standard',
     gen: reihen,
+    draw: () => G.welleAngabe({ spez: ['⌀30 ±0,02', '(E)'] }),
     text: () => 'Am Mass Ø30 ±0,02 steht das Symbol E (Hüllbedingung). Gilt zusätzlich noch das Zweipunktgrössenmass als Standard?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Nein, der Standard gilt dann nicht', [
       ['Ja, beide gelten gleichzeitig', 'Nein. Ein Modifikator ersetzt den Standardspezifikationsoperator.'],
@@ -246,6 +265,7 @@ export const AUFGABEN: Task[] = [
     id: 'g14', karte: 'grundsaetze2', stufe: 1, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Referenzbedingungen',
     title: 'Bei welcher Temperatur gilt die Zeichnung?',
     gen: reihen,
+    draw: () => G.pruefraum(),
     text: () => 'Bei welcher Temperatur gelten alle GPS-Spezifikationen standardmässig?',
     asks: (p) => [wahl('Temperatur', p.o[0], '20 °C', [
       ['23 °C', 'Nein. 23 °C gilt z. B. für Kunststoffe, aber nur mit eigener Angabe.'],
@@ -260,6 +280,7 @@ export const AUFGABEN: Task[] = [
     id: 'g15', karte: 'grundsaetze2', stufe: 3, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Referenzbedingungen',
     title: 'Kunststoffteil bei 23 °C',
     gen: reihen,
+    draw: () => G.zeichnungsblatt({ teil: 'platte', spez: ['⌀8 ±0,1'], benennung: 'Benennung: Deckel', blase: ['Prüfen bei 23 °C ±2 K', 'und 50 % ±10 %'] }),
     text: () => 'Ein Kunststoffteil soll bei 23 °C ±2 K und 50 % ±10 % relativer Luftfeuchtigkeit geprüft werden. Was muss die Zeichnung tun?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Die andere Bedingung ausdrücklich festlegen', [
       ['Nichts, 20 °C gilt automatisch auch für Kunststoff', 'Nein. 20 °C gilt nur, solange nichts anderes festgelegt ist.'],
@@ -273,6 +294,7 @@ export const AUFGABEN: Task[] = [
     id: 'g16', karte: 'grundsaetze2', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz des starren Werkstückes',
     title: 'Dünnes Blech',
     gen: reihen,
+    draw: () => G.blech(false),
     text: () => 'Ein dünnes Blech verformt sich schon durch sein Eigengewicht. Auf der Zeichnung steht keine Einspannbedingung. Wie gilt die Spezifikation?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Für das starre Werkstück im freien Zustand', [
       ['Für das Blech so, wie es auf dem Tisch liegt', 'Nein. Die Schwerkraft zählt nicht. Das Werkstück gilt als unendlich steif.'],
@@ -286,6 +308,7 @@ export const AUFGABEN: Task[] = [
     id: 'g17', karte: 'grundsaetze2', stufe: 2, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Dualität',
     title: 'Messgerät nicht vorgeschrieben',
     gen: () => ({ ...reihen() }),
+    draw: () => H.pruefmittel('welle'),
     text: () => 'Die Zeichnung schreibt kein Messgerät vor. Weshalb nicht?',
     asks: (p) => [
       wahl('Grund', p.o[0], 'Die Spezifikation ist unabhängig von jedem Messverfahren', [
@@ -306,6 +329,7 @@ export const AUFGABEN: Task[] = [
     id: 'g18', karte: 'grundsaetze2', stufe: 3, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Verantwortlichkeit',
     title: 'Wer ist wofür verantwortlich?',
     gen: reihen,
+    draw: () => G.parteien({ links: ['Konstruktion', 'Spezifikation'], rechts: ['Prüfende Partei', 'Nachweis'], mitte: 'Zeichnung', rechtsUhr: true }),
     text: () => 'Zwei Fragen zur Verantwortung. Wer trägt sie?',
     asks: (p) => [
       wahl('Mehrdeutigkeit der Spezifikation', p.o[0], 'Die Konstruktion', [
@@ -326,6 +350,7 @@ export const AUFGABEN: Task[] = [
     id: 'g19', karte: 'grundsaetze2', stufe: 3, familie: 'fehler', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der allgemeinen Spezifikation',
     title: 'Zwei Allgemeintoleranzen',
     gen: reihen,
+    draw: () => G.zeichnungsblatt({ teil: 'platte', spez: ['⌀12 ±0,2'], benennung: 'Benennung: Konsole', zeilen: ['Allgemeintoleranzen ISO 2768-m', 'Allgemeintoleranzen ISO 13920-B'] }),
     text: () => 'Auf einer Zeichnung stehen zwei Allgemeintoleranzen. Es steht nirgends, für welches Merkmal welche gilt. Die beiden widersprechen sich. Wie ist das zu behandeln?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Nur die tolerantere von beiden muss gelten', [
       ['Nur die engere von beiden muss gelten', 'Nein. Bei Mehrdeutigkeit muss nur die tolerantere eingehalten werden.'],
@@ -341,6 +366,7 @@ export const AUFGABEN: Task[] = [
     id: 'g20', karte: 'grossenmass', stufe: 1, familie: 'umgekehrt', src: 'nach Swissmem ISO-GPS-Guide, Übersicht ISO 14405-1',
     title: 'Symbol zum Namen',
     gen: () => { const m = pick(MERKMAL); return { m, ab: ablenker(m), o: mische(4) }; },
+    draw: (p) => G.welleAngabe({ spez: symSpez(p.m.s, p.m.g) }),
     text: (p) => `Welches Grössenmassmerkmal gehört zum Symbol ${p.m.s}?`,
     asks: (p) => [{ kind: 'choice', k: `Symbol ${p.m.s}`, ...(() => { const opts = [p.m.n, ...p.ab.map((x) => x.n)]; return { opts: p.o.map((i) => opts[i]), a: p.o.indexOf(0), why: p.o.map((i) => (i === 0 ? undefined : `Nein. ${p.ab[i - 1].n} hat das Symbol ${p.ab[i - 1].s}.`)) }; })() }],
     tipps: (p) => ['Schau in die Übersicht der Grössenmassmerkmale.', `Das Symbol ${p.m.s} gehört zur Gruppe «${GRUPPEN[p.m.g]}».`, `${p.m.s} steht für ${p.m.n}.`],
@@ -350,6 +376,7 @@ export const AUFGABEN: Task[] = [
     id: 'g21', karte: 'grossenmass', stufe: 2, familie: 'rechnen', src: 'nach Swissmem ISO-GPS-Guide, Übersicht ISO 14405-1',
     title: 'Name zum Symbol',
     gen: () => { const m = pick(MERKMAL); return { m, ab: ablenker(m), o: mische(4) }; },
+    draw: (p) => G.welleAngabe({ spez: symSpez('?', p.m.g) }),
     text: (p) => `Du willst ${p.m.n.charAt(0).toLowerCase() + p.m.n.slice(1)} vorschreiben. Welches Symbol gehört dazu?`,
     asks: (p) => [{ kind: 'choice', k: 'Symbol', ...(() => { const opts = [p.m.s, ...p.ab.map((x) => x.s)]; return { opts: p.o.map((i) => opts[i]), a: p.o.indexOf(0), why: p.o.map((i) => (i === 0 ? undefined : `Nein. ${p.ab[i - 1].s} steht für ${p.ab[i - 1].n}.`)) }; })() }],
     tipps: (p) => ['Gleiche Gruppe heisst oft ähnliche Buchstaben.', `Das gesuchte Symbol gehört zur Gruppe «${GRUPPEN[p.m.g]}».`, `Gesucht: ${p.m.s}.`],
@@ -374,6 +401,7 @@ export const AUFGABEN: Task[] = [
     id: 'g23', karte: 'grossenmass', stufe: 3, familie: 'fehler', src: 'nach Swissmem ISO-GPS-Guide, Fussnote 5 der Übersicht ISO 14405-1',
     title: 'Rangordnung allein?',
     gen: reihen,
+    draw: () => G.welleAngabe({ spez: ['⌀16 ±0,1', '(SX)'], notiz: ['Angabe des Kollegen'] }),
     text: () => 'Ein Kollege schreibt an ein Mass nur SX (grösstes Grössenmass). Was ist falsch daran?',
     asks: (p) => [wahl('Fehler', p.o[0], 'Es ist kein eigenes Merkmal, nur eine Ergänzung', [
       ['Das Symbol SX ist nicht gültig', 'Nein. SX ist gültig, aber nur als Ergänzung.'],
@@ -387,6 +415,7 @@ export const AUFGABEN: Task[] = [
     id: 'g24', karte: 'grossenmass', stufe: 3, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Fussnote 1 der Übersicht ISO 14405-1',
     title: 'Platzhalter im Symbol',
     gen: reihen,
+    draw: () => G.welleAngabe({ spez: ['⌀20 ±0,1', '(?)', 'ACS'] }),
     text: () => 'Beim Querschnittsgrössenmass mit diversen Assoziationskriterien (ACS, ALS, SCS) steht im Symbol ein Platzhalter. Wofür steht er?',
     asks: (p) => [wahl('Platzhalter', p.o[0], 'Für GG, GC, GX oder GN', [
       ['Für LP, LS, CC oder CA', 'Nein. Das sind örtliche Merkmale. Der Platzhalter steht für globale Kriterien.'],

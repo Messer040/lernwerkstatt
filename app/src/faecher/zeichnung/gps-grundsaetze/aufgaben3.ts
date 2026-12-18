@@ -4,6 +4,7 @@ import { task, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import { mische, wahl } from './aufgaben';
 import * as B from './bilder';
+import * as G from './bilderGrund';
 
 const reihen = () => ({ o: [0, 1, 2, 3, 4].map(() => mische(5)) });
 type P = ReturnType<typeof reihen>;
@@ -77,6 +78,7 @@ export const AUFGABEN3: Task[] = [
   task<P>({
     id: 'g27', karte: 'system', stufe: 2, familie: 'waswaere', src: 'nach Normen-Auszug S. 33', title: 'Grundannahmen beim Lesen',
     gen: reihen,
+    draw: () => G.grenzeTeile('20,00', '20,001', '19,999'),
     text: () => 'Eine Welle hat das Höchstmass 20,00 mm. Ein Teil misst 20,001 mm, ein anderes 19,999 mm. Die Norm macht für das Lesen von Zeichnungen drei Grundannahmen.',
     asks: (p) => [
       wahl('a) Was nimmt die Norm für das Teil mit 20,001 mm an?', p.o[0], 'Es funktioniert zu 0 %.', [
@@ -106,6 +108,7 @@ export const AUFGABEN3: Task[] = [
   task<P>({
     id: 'g28', karte: 'system', stufe: 3, familie: 'begruenden', src: 'nach Normen-Auszug S. 36–37', title: 'Operatoren: Spezifikation, Funktion, Prüfung',
     gen: reihen,
+    draw: () => G.welleAngabe({ spez: ['⌀20 ±0,1'], notiz: ['ohne Modifikator, ohne Messverfahren'] }),
     text: () => 'Die Norm beschreibt Spezifikationen mit Operatoren. Auf der Zeichnung steht nur ⌀20 ±0,1 an einem Zylinder, ohne weitere Angabe zum Messverfahren.',
     asks: (p) => [
       wahl('a) Was ist ein Spezifikationsoperator?', p.o[0], 'Operationen in vorgegebener Reihenfolge', [
@@ -140,6 +143,7 @@ export const AUFGABEN3: Task[] = [
   task<P>({
     id: 'g29', karte: 'system', stufe: 3, familie: 'begruenden', src: 'nach Normen-Auszug S. 37–38', title: 'Standard ändern: abgewandelte Spezifikation',
     gen: reihen,
+    draw: () => G.zeichnungsblatt({ teil: 'teile', benennung: 'Benennung: Deckel', blase: ['Hülle für alle Zylinder', 'und Parallelebenen!'] }),
     text: () =>
       'Eine Firma will, dass auf ihren Zeichnungen für alle Kreiszylinder und gegenüberliegenden Parallelebenen das Hüllprinzip gilt. Sie legt das als abgewandelte standardmässige GPS-Spezifikation fest.',
     asks: (p) => [
