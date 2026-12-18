@@ -8,6 +8,10 @@ import { begrenzungen, bemassungsart, besondereMasse, hilfsmass } from './bemass
 import { esEi, felder, isoAngabe, passungssysteme } from './passungen/bilder';
 import { winkelgetriebe, welle } from './zusammenstellung/bilder';
 import { rwdrSymbol, sicherungsring } from './zusammenstellung/normteile';
+import { hierarchie, massmerkmale } from './gps-grundsaetze/bilder';
+import { welleSpez } from './gps-grundsaetze/bilder14405';
+import { nurRahmen } from './bezuege/bilder';
+import { z } from '../../core/gps';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -92,5 +96,56 @@ export const BEGRIFFE_ZEICHNUNG: Record<string, Begriff[]> = {
     q('Wie heisst die Rille am Wellenabsatz, in der das Werkzeug ausläuft, damit das Lager plan an der Schulter anliegt?', 'Freistich',
       'Er ist genormt und wird vereinfacht dargestellt und bemasst. Beim Gewinde heisst er Gewindefreistich (NA S. 148).',
       { bsp: 'Klausur Bemassung: Drehteil mit Gewinde und Gewindefreistich nach Norm.', bild: () => welle(['freistich', 'absatz']) }),
+  ],
+
+  gps: [
+    q('Auf einer Zeichnung wird ein Teil des ISO-GPS-Systems verwendet, z. B. ein Toleranzindikator. Welcher Grundsatz sagt, dass damit das ganze GPS-System gilt?', 'Grundsatz des Aufrufens',
+      'Sobald ein Teilbereich aufgerufen ist, gilt das gesamte ISO-GPS-System, wenn nichts anderes vermerkt ist (NA S. 33).',
+      { merk: 'Der Hinweis «Tolerierung ISO 8015» beim Schriftfeld ist möglich, aber nicht zwingend.' }),
+    q('In welche drei Stufen teilt man die GPS-Normen ein: Grundregeln, Regeln für die Zeichnungseintragung, Normen für bestimmte Verfahren und Maschinenelemente?', 'GPS-Normenhierarchie',
+      'Fundamentale Normen (Grundregeln) → allgemeine Normen (Zeichnungseintragung, Prüfverfahren) → komplementäre Normen (Fertigungsverfahren, Maschinenelemente) (NA S. 34).',
+      { bsp: 'Fundamental: ISO 8015. Allgemein: ISO 1101 (geometrische Tolerierung). Komplementär: ISO 8062-3 (Gussteile).', merk: 'Regeln von oben gelten unten mit, wenn unten nichts anderes steht.', bild: () => hierarchie() }),
+    q('Welcher Grundsatz sagt: Verlangt ist nur, was auf der Zeichnung steht?', 'Grundsatz der bestimmenden Zeichnung',
+      'Die Zeichnung ist bestimmend. «Zeichnung» meint dabei alle Dokumente, die das Werkstück festlegen (NA S. 33, 35).',
+      { falle: 'Was nicht spezifiziert ist, darf der Prüfer nicht nachträglich verlangen.' }),
+    q('Welcher Grundsatz sagt, dass Mass, Form, Richtung und Ort jedes für sich allein erfüllt werden müssen?', 'Grundsatz der Unabhängigkeit',
+      'Standardmässig ist jede GPS-Anforderung unabhängig von den anderen zu erfüllen (NA S. 35). Eine Masstoleranz begrenzt also die Form nicht.',
+      { falle: 'Eine Welle ⌀20 ±0,1 darf krumm sein, solange jedes Zweipunktmass stimmt. Abhängigkeit nur mit einer Angabe wie Ⓔ.', bild: () => welleSpez(['⌀20 ±0,1']) }),
+    q('Welcher Grundsatz legt fest, dass alle GPS-Angaben bei 20 °C und an einem sauberen Werkstück gelten?', 'Grundsatz der Referenzbedingungen',
+      'Die Referenztemperatur 20 °C steht in ISO 1. Andere Bedingungen, z. B. Feuchtigkeit, müssen auf der Zeichnung stehen (NA S. 35).',
+      { bsp: 'Ein Stahlteil, das warm aus der Maschine kommt, misst man erst nach dem Abkühlen.' }),
+    q('Welcher Grundsatz sagt: Das Werkstück gilt als unendlich steif, die Angaben gelten im freien Zustand, auch ohne Schwerkraft?', 'Grundsatz des starren Werkstücks',
+      'Äussere Kräfte, auch das Eigengewicht, verformen das Teil nach dieser Annahme nicht (NA S. 35).',
+      { falle: 'Dünne, biegsame Teile (Bleche, Kunststoff) brauchen eine Einspannbedingung auf der Zeichnung.' }),
+    q('Welcher Grundsatz sagt, dass eine Spezifikation unabhängig vom Messverfahren und vom Messgerät festgelegt wird?', 'Grundsatz der Dualität',
+      'Die Spezifikation sagt, was verlangt ist. Die Verifikation (Prüfung) sagt, wie man es misst. Beides wird getrennt betrachtet (NA S. 36).',
+      { merk: 'Spezifikation = was. Verifikation = wie prüfen.' }),
+    q('Welches örtliche Grössenmass zwischen zwei gegenüberliegenden Punkten gilt, wenn hinter dem Mass kein Modifikator steht?', 'Zweipunktgrössenmass (LP)',
+      'Es ist die Standardfestlegung für lineare Grössenmasse (NA S. 69, 72). Gemessen z. B. mit Messschieber oder Bügelmessschraube.',
+      { falle: 'Es kontrolliert die Form nicht: Eine gebogene oder unrunde Welle kann überall das richtige Zweipunktmass haben.', bild: () => massmerkmale() }),
+  ],
+
+  gps2: [
+    q('Welche Angabe hinter dem Mass verlangt zweierlei: alle örtlichen Masse innerhalb der Grenzmasse, und das Teil passt in eine ideale Lehre mit dem Maximum-Material-Mass?', 'Hüllbedingung Ⓔ',
+      'Die Form wird durch eine ideale Hülle begrenzt, die nicht durchbrochen werden darf. Gilt für Innen- und Aussenmasse (NA S. 72).',
+      { merk: 'Früher galt sie automatisch (Taylor-Prinzip). Heute nur, wenn Ⓔ hinter dem Mass steht (NA S. 95).', falle: 'Bei Winkelgrössenmassen gibt es keine Hüllbedingung.', bild: () => welleSpez(['⌀20 h7', '(E)']) }),
+    q('Wie heissen Grössenmasse wie SX, SN oder SA, die aus vielen örtlichen Messwerten einen einzigen Wert machen?', 'Rangordnungsgrössenmass',
+      'SX grösster, SN kleinster, SA Mittelwert, SM Median, SD Mittel aus grösstem und kleinstem, SR Spanne. Sie ergänzen örtliche, globale oder berechnete Grössenmasse (NA S. 69).',
+      { bsp: 'Messwerte 20,02 / 19,98 / 20,00 mm → SX = 20,02, SN = 19,98, SA = 20,00.', falle: 'Nie allein verwenden, nur als Ergänzung.' }),
+    q('Welches Merkmal ist die Differenz zwischen dem grössten und dem kleinsten gemessenen Grössenmass?', 'Spanne SR',
+      'SR = SX − SN. Damit begrenzt man z. B., wie stark ein Durchmesser über die Länge schwanken darf.',
+      { bsp: 'SX = 20,02 mm, SN = 19,98 mm → SR = 0,04 mm.', falle: 'Nicht mit SD verwechseln: SD = (SX + SN) : 2 ist ein Mittelwert.' }),
+    q('Welcher Zusatz sagt: Die Bedingung gilt in jedem beliebigen Querschnitt einzeln?', 'ACS',
+      'ACS = any cross section, beliebiger Querschnitt. ALS = beliebiger Längsschnitt, SCS = bestimmter Querschnitt.',
+      { merk: 'C = cross (quer), L = longitudinal (längs).', bild: () => welleSpez(['⌀20 ±0,05', '(GN)', 'ACS']) }),
+    q('Welches globale Grössenmass ist der Durchmesser eines Ausgleichszylinders nach der Methode der kleinsten Abweichungsquadrate (Gauss)?', 'GG',
+      'Es ergibt einen gemittelten Durchmesser über alle Messpunkte (NA S. 72). Typisch mit dem Koordinatenmessgerät.',
+      { falle: 'GG kontrolliert die Form des Zylinders nicht.' }),
+    q('Welches Kriterium nimmt bei einer Bohrung den grössten idealen Zylinder, der gerade noch hineinpasst (Pferchzylinder)?', 'GX',
+      'GX = grösstes einbeschriebenes Geometrieelement. Gegenstück GN = kleinstes umschriebenes Element (Hüllzylinder), typisch für eine Welle (NA S. 69).',
+      { merk: 'Bohrung: Was passt hinein? → GX. Welle: Worüber passt sie? → GN.' }),
+    q('Welche Bedingung erlaubt eine grössere geometrische Toleranz, wenn das Teil weniger Material hat als beim Maximum-Material-Mass?', 'Maximum-Material-Bedingung Ⓜ',
+      'Das Symbol Ⓜ steht direkt hinter dem Toleranzwert. Weicht das Istmass vom Maximum-Material-Mass ab, darf die Lage um diesen Betrag mehr abweichen. Die Paarung bleibt sicher (NA S. 130).',
+      { merk: 'Bohrung: MMVS = MMS − t. Welle: MMVS = MMS + t.', bsp: 'Durchgangsbohrungen für Schrauben: Grössere Bohrung = mehr Lagefehler erlaubt.', bild: () => nurRahmen([z('position', '0,1', ['A'], { zone: '⌀', mod: ['M'] })], 'Position mit Ⓜ') }),
   ],
 };

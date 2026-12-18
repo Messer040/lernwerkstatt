@@ -331,21 +331,6 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Grenzspannung σ_grenz', 'Name im Tabellenbuch für σ_lim: R_e, R_m, σ_dF, σ_bF, τ_tF oder τ_aF.'),
   ],
   // ---------------- Zeichnungstechnik ----------------
-  gps: [
-    b('Unabhängigkeitsprinzip', 'Mass und Form sind unabhängig voneinander toleriert (Standard).'),
-    b('Hüllbedingung Ⓔ', 'Das Teil muss in die Hülle mit Maximum-Material-Mass passen.'),
-    b('Grössenmasselement', 'Element mit einem Grössenmass, z. B. Zylinder oder zwei parallele Flächen.'),
-    b('Zweipunktmass LP', 'Örtliches Mass zwischen zwei gegenüberliegenden Punkten. Standard beim Grössenmass.'),
-    b('Spezifikation', 'Was die Zeichnung verlangt.'),
-    b('Verifikation', 'Prüfen, ob das Teil die Spezifikation erfüllt.'),
-  ],
-  gps2: [
-    b('ACS', 'Beliebiger Querschnitt: Die Bedingung gilt in jedem Querschnitt einzeln.'),
-    b('ALS', 'Beliebiger Längsschnitt.'),
-    b('GG', 'Globales Mass: Ausgleichselement nach der Methode der kleinsten Quadrate.'),
-    b('GX / GN', 'Grösstes einbeschriebenes / kleinstes umschriebenes Element.'),
-    b('Rangordnungsmass', 'Aus vielen örtlichen Messwerten ein Wert, z. B. SX grösster, SN kleinster, SA Mittelwert.'),
-  ],
   geotol: [
     b('Toleranzindikator', 'Rahmen mit Symbol, Toleranzwert und Bezügen (früher Toleranzrahmen).'),
     b('Toleranzzone', 'Raum, in dem das tolerierte Element liegen muss.'),
