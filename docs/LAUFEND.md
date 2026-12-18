@@ -9,6 +9,9 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| Y1 Letzte feste Strichpunkt-Muster (Zeichnung, Physik biegen) | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/zeichnung/*` (nur Linienmuster), `faecher/physik/biegen` | 18.12. 06:40 | – | Stellen mit grep sammeln |
+| Y2 Lager im Schnitt: Kräfte selbst einzeichnen; Luft-/Magnetlager, Profilschienenführung | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/maschinen/lagerarten`, `mw-lager`, `fuehrungen` | 18.12. 06:40 | – | la58 ansehen |
+| Y3 GPS: ISO 14405-2/-3, SQ rechnen, Allgemeintoleranzen-Beispiel | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/zeichnung/gps-grundsaetze`, `gps-werkstatt`, `passungen` | 18.12. 06:40 | – | NA 2.5.9–2.5.12 lesen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
