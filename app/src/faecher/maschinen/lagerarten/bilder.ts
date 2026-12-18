@@ -132,32 +132,74 @@ function musterTauschen(s: S, g: G) {
   [...g.children].forEach((e) => { const f = e.getAttribute('fill'); if (f === a) e.setAttribute('fill', b); else if (f === b) e.setAttribute('fill', a); });
 }
 
+/** Richtung der Axialkraft auf die Welle, die das Lager aufnehmen kann: r = nach rechts (→), l = nach links (←), b = beide, null = keine. */
+export const RICHTUNG: Record<Typ, 'r' | 'l' | 'b' | null> = {
+  rille: 'b', zylinder: null, nadel: null, kegel: 'l', schraeg: 'l', pendelrolle: 'b', axialrille: 'r', axialpendel: 'l',
+};
+/** Pfeillänge für Grösse 0–3 (kein, klein, mittel, gross). */
+export const PFEIL_LEN = [0, 28, 46, 66];
+
+/** Kraftpfeil in eine Gruppe (für Vorschau beim Pfeile-Setzen). */
+export function pfeilIn(s: S, g: Element, x1: number, y1: number, x2: number, y2: number, o: { label?: string; lx?: number; ly?: number; strich?: boolean } = {}) {
+  g.append(el('line', { x1, y1, x2, y2, stroke: C.F, 'stroke-width': 3.2, 'marker-end': ref(s, 'F'), ...(o.strich ? { 'stroke-dasharray': '6 4' } : {}) }));
+  if (o.label) g.append(txt(s, o.lx ?? 0, o.ly ?? 0, o.label, { fill: C.F, 'font-weight': 600 }));
+}
+
+/**
+ * Radial- und Axialpfeile an einem Lager mit Mitte cx (Bild von lagerSchnitt bzw. zweiLager).
+ * r, a = Grösse 0–3, ri = Richtung der Axialkraft auf die Welle. Ohne Grösse (a = null) gestrichelt in mittlerer Länge.
+ */
+export function lagerPfeile(s: S, g: Element, cx: number, r: number, ri: 'r' | 'l' | 'b' | null, a: number | null, o: { labels?: boolean } = {}) {
+  if (r) {
+    const L = PFEIL_LEN[r];
+    pfeilIn(s, g, cx, CY - 14 - L / 2, cx, CY - 14 + L / 2, o.labels ? { label: 'F_r', lx: cx + 10, ly: CY - 22 } : {});
+  }
+  if (!ri) return;
+  const L = PFEIL_LEN[a ?? 2], strich = a === null;
+  // Pfeil zeigt von aussen auf das Lager: von links = Kraft nach rechts
+  if (ri === 'r' || ri === 'b') pfeilIn(s, g, cx - 65 - L, CY + 24, cx - 65, CY + 24, { strich, ...(o.labels ? { label: 'F_a', lx: cx - 65 - L, ly: CY + 48 } : {}) });
+  if (ri === 'l' || ri === 'b') pfeilIn(s, g, cx + 65 + L, CY + 24, cx + 65, CY + 24, { strich, ...(o.labels ? { label: 'F_a', lx: cx + 45 + L, ly: CY + 48 } : {}) });
+}
+
+/** Ein Lager im Schnitt (beide Hälften) mit Mitte cx. */
+function lagerBild(s: S, typ: Typ, cx: number) {
+  const g = el('g', { transform: `translate(${cx - 320} 0)` });
+  const oben = el('g', {});
+  g.append(oben);
+  s.append(g);
+  haelfte(s, oben, typ);
+  gegengleich(s, oben);
+  const unten = oben.cloneNode(true) as G;
+  musterTauschen(s, unten);
+  unten.setAttribute('transform', `translate(0 ${2 * CY}) scale(1 -1)`);
+  g.append(unten);
+}
+
 /** Lager im Schnitt (beide Hälften), optional mit den Kräften, die es aufnehmen kann. */
 export function lagerSchnitt(typ: Typ, o: { kraefte?: boolean; name?: boolean; pfeile?: { r?: boolean; a?: boolean } } = {}): S {
   const s = blatt(300, o.name ? NAME[typ] : 'Wälzlager im Schnitt');
-  const g = el('g', {});
-  s.append(g);
-  haelfte(s, g, typ);
-  gegengleich(s, g);
-  const unten = g.cloneNode(true) as G;
-  musterTauschen(s, unten);
-  unten.setAttribute('transform', `translate(0 ${2 * CY}) scale(1 -1)`);
-  s.append(unten);
+  lagerBild(s, typ, 320);
   mittellinie(s, 140, CY, 500, CY);
-  const len = [0, 28, 46, 66];
   const k = KRAFT[typ];
-  if (o.kraefte) {
-    if (k.r) kraft(s, 320, CY - 4 - len[k.r] / 2 - 10, 320, CY - 4 + len[k.r] / 2 - 10, 'F_r', 330, CY - 22);
-    // Axialkraft auf die Welle. Diese drei Lager stützen nur gegen Schub nach links (Innenring drückt den Wälzkörper in den Aussenring).
-    const nurLinks = typ === 'kegel' || typ === 'schraeg' || typ === 'axialpendel';
-    if (k.a) {
-      if (!nurLinks) kraft(s, 255 - len[k.a], CY + 24, 255, CY + 24, 'F_a', 255 - len[k.a], CY + 48);
-      if (k.beide || nurLinks) kraft(s, 385 + len[k.a], CY + 24, 385, CY + 24, 'F_a', 375 + len[k.a] - 20, CY + 48);
-    }
-  }
+  if (o.kraefte) lagerPfeile(s, s, 320, k.r, RICHTUNG[typ], k.a, { labels: true });
   if (o.pfeile?.r) kraft(s, 320, CY - 36, 320, CY + 4, 'F_1', 330, CY - 14);
   if (o.pfeile?.a) kraft(s, 190, CY + 24, 258, CY + 24, 'F_2', 196, CY + 48);
   if (o.name) txt(s, 320, 292, NAME[typ], { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600 });
+  return s;
+}
+
+/** Mitten der zwei Lager in zweiLager. */
+export const ZWEI_X = [160, 480];
+/** Zwei Lager nebeneinander wie in der Prüfung (Klausur Lager Nr. 9), je mit eigener Achse. */
+export function zweiLager(t1: Typ, t2: Typ, o: { kraefte?: boolean; name?: boolean } = {}): S {
+  const s = blatt(310, 'Zwei Wälzlager im Schnitt');
+  [t1, t2].forEach((t, i) => {
+    const cx = ZWEI_X[i];
+    lagerBild(s, t, cx);
+    mittellinie(s, cx - 95, CY, cx + 95, CY);
+    txt(s, cx, 300, o.name ? NAME[t] : i ? 'Lager B' : 'Lager A', { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600 });
+    if (o.kraefte) lagerPfeile(s, s, cx, KRAFT[t].r, RICHTUNG[t], KRAFT[t].a);
+  });
   return s;
 }
 
@@ -245,9 +287,10 @@ export function festLosLagerung(o: { frage?: boolean; nummern?: boolean } = {}):
 }
 
 /** Zwei Kegelrollenlager in O- oder X-Anordnung mit Drucklinien und Stützbasis H. */
-export function anordnung(art: 'O' | 'X', o: { frage?: boolean } = {}): S {
-  const s = blatt(250, art === 'O' ? 'O-Anordnung' : 'X-Anordnung');
-  const xs = [190, 450];
+export function anordnung(art: 'O' | 'X', o: { frage?: boolean; nurLager?: boolean; drucklinien?: boolean } = {}): S {
+  const s = blatt(250, o.nurLager ? 'Zwei Kegelrollenlager' : art === 'O' ? 'O-Anordnung' : 'X-Anordnung');
+  // nurLager: Lager näher zusammen, damit das Bild am Handy gross wird (Pfeile setzen)
+  const xs = o.nurLager ? ANORDNUNG_X : [190, 450];
   const treffer: number[] = [];
   xs.forEach((xc, i) => {
     const spiegel = art === 'O' ? i === 0 : i === 1;
@@ -260,14 +303,39 @@ export function anordnung(art: 'O' | 'X', o: { frage?: boolean } = {}): S {
     const cx = spiegel ? xc + 320 - c[0] : c[0] + xc - 320;
     const t = (CY - c[1]) / n[1];
     const ex = cx + sx * n[0] * t;
+    if (o.nurLager && !o.drucklinien) return;
     line(s, cx - sx * n[0] * 40, c[1] - n[1] * 40, ex, CY, { stroke: C.F, 'stroke-width': 2, 'stroke-dasharray': '7 4' });
     treffer.push(ex);
   });
-  mittellinie(s, 20, CY, 620, CY);
+  if (o.nurLager) mittellinie(s, xs[0] - 110, CY, xs[1] + 110, CY);
+  else mittellinie(s, 20, CY, 620, CY);
+  if (o.nurLager) {
+    txt(s, xs[0], CY + 80, 'links', { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600 });
+    txt(s, xs[1], CY + 80, 'rechts', { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600 });
+    if (o.drucklinien) treffer.forEach((x) => s.append(el('circle', { cx: x, cy: CY, r: 4, fill: C.F })));
+    return s;
+  }
   treffer.forEach((x) => s.append(el('circle', { cx: x, cy: CY, r: 4, fill: C.F })));
   const [a, b] = [Math.min(...treffer), Math.max(...treffer)];
   massH(s, a, b, CY + 50, '', CY, CY);
   txt(s, (a + b) / 2, CY + 42, 'H', { 'text-anchor': 'middle', fill: C.L, 'font-size': 20 });
   if (!o.frage) txt(s, 320, 240, art === 'O' ? 'O-Anordnung: Drucklinien laufen nach aussen' : 'X-Anordnung: Drucklinien kreuzen sich innen', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 21 });
   return s;
+}
+
+/** Mitten der Lager in anordnung() und Richtung der Axialkraft auf die Welle, die jedes Lager aufnimmt. */
+export const ANORDNUNG_X = [240, 400];
+export const ANORDNUNG_RI: Record<'O' | 'X', ('r' | 'l')[]> = { O: ['r', 'l'], X: ['l', 'r'] };
+/** Mitten der Lager in festLosLagerung() (Loslager A, Festlager B). */
+export const FESTLOS_X = [130, 350];
+export const FESTLOS_CY = 170;
+
+/**
+ * Pfeile für Bilder mit zwei Lagern auf einer Welle (Fest-/Loslager, angestellte Lagerung).
+ * radial: Pfeil von oben auf das Lager. ri: Axialpfeil unter dem Bild, zeigt von aussen auf das Lager.
+ */
+export function wellenPfeile(s: S, g: Element, cx: number, radial: { y1: number; y2: number } | null, ri: 'r' | 'l' | 'b' | null, yAx: number) {
+  if (radial) pfeilIn(s, g, cx, radial.y1, cx, radial.y2);
+  if (ri === 'r' || ri === 'b') pfeilIn(s, g, cx - 62, yAx, cx - 10, yAx);
+  if (ri === 'l' || ri === 'b') pfeilIn(s, g, cx + 62, yAx, cx + 10, yAx);
 }

@@ -2,9 +2,10 @@
 import type { ChoiceAsk, Erklaerung, NumAsk, Task } from '../types';
 import { pruefeRahmen, pruefeSetzen } from '../gps';
 import { setzenFeld } from './setzen';
+import { pfeileFeld } from './pfeile';
 import { rahmenDialog } from './rahmenDialog';
 import { FAMILIEN, STUFEN } from '../types';
-import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, type Urteil } from '../pruefen';
+import { isChoice, isPfeile, isRahmen, isSetzen, pruefeAuswahl, pruefePfeile, pruefeZahl, type Urteil } from '../pruefen';
 import { h, tiefstellen } from './dom';
 import { erklaerungBox } from './erklaerung';
 import { ohneHtml } from '../formel';
@@ -77,6 +78,18 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         lesen.push(() => {
           const w = f.wert();
           const u = pruefeSetzen(w.pfeil, w.bezuege, a);
+          if (fertig) {
+            if (!u.ok) f.zeigen();
+            f.sperren();
+          }
+          return u;
+        });
+      } else if (isPfeile(a)) {
+        const f = pfeileFeld(a);
+        zeile.classList.add('rahmen');
+        zeile.append(h('div', { class: 'label', html: a.k }), f.el, meldung);
+        lesen.push(() => {
+          const u = pruefePfeile(f.wert(), a);
           if (fertig) {
             if (!u.ok) f.zeigen();
             f.sperren();

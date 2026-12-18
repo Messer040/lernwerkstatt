@@ -724,3 +724,76 @@ export function umlaufwagen(): S {
   nr(s, '1', 60, 120, 285, yO); nr(s, '2', 590, 160, 395, yU);
   return s;
 }
+
+/**
+ * Profilschienenführung im Querschnitt (nach Fachkunde «Montierte Wälzführung», eigene Zeichnung).
+ * Schiene mit vier Laufbahnen, Führungswagen mit vier tragenden Kugelreihen und vier Rücklaufkanälen.
+ * nummern: 1 Schiene, 2 Wagen, 3 tragende Kugel, 4 Rücklauf. kraefte: Kräfte aus allen Richtungen quer zur Bewegung.
+ */
+export function profilschiene(o: { nummern?: boolean; kraefte?: boolean } = {}): S {
+  const s = blatt(340, 'Profilschienenführung im Querschnitt');
+  const st = { stroke: C.INK, 'stroke-width': 1.7, 'stroke-linejoin': 'round' };
+  // Maschinenbett und Schlitten
+  s.append(el('rect', { x: 140, y: 272, width: 360, height: 48, fill: hat(s, 'geh'), ...st }));
+  s.append(el('rect', { x: 176, y: 44, width: 288, height: 46, fill: hat(s, 'deckel'), ...st }));
+  // Führungswagen: U-Form um die Schiene
+  s.append(el('path', { d: 'M196,90 L444,90 L444,238 L400,238 L400,151.7 L388.3,140 L251.7,140 L240,151.7 L240,238 L196,238 Z', fill: hat(s, 'nabe'), ...st }));
+  // Schiene mit Laufbahnen (oben schräg, seitlich Rillen)
+  s.append(el('path', { d: 'M270,150 L370,150 L390,170 L390,204.5 A10.5,10.5 0 0 0 390,225.5 L390,272 L250,272 L250,225.5 A10.5,10.5 0 0 0 250,204.5 L250,170 Z', fill: hat(s, 'ri'), ...st }));
+  // Befestigungsschraube in der Schiene
+  s.append(el('rect', { x: 302, y: 151, width: 36, height: 22, fill: '#fff', stroke: C.INK, 'stroke-width': 1.2 }));
+  s.append(el('rect', { x: 305, y: 156, width: 30, height: 17, fill: '#9aa4b0', stroke: C.INK, 'stroke-width': 1.2 }), el('rect', { x: 312, y: 173, width: 16, height: 127, fill: '#9aa4b0', stroke: C.INK, 'stroke-width': 1.2 }));
+  // Rücklaufkanäle im Wagen
+  const kanal: Pt[] = [[218, 120], [422, 120], [218, 200], [422, 200]];
+  kanal.forEach(([x, y]) => s.append(el('circle', { cx: x, cy: y, r: 11.5, fill: '#fff', stroke: C.INK, 'stroke-width': 1.4 }), el('circle', { cx: x, cy: y, r: 9.5, fill: '#cfd8e2', stroke: C.INK, 'stroke-width': 1.2 })));
+  // tragende Kugeln
+  const kugeln: Pt[] = [[252.9, 152.9], [387.1, 152.9], [250, 215], [390, 215]];
+  kugeln.forEach(([x, y]) => s.append(el('circle', { cx: x, cy: y, r: 10, fill: KOERPER, stroke: C.INK, 'stroke-width': 1.5 })));
+  mittellinie(s, 320, 30, 320, 330);
+  if (o.nummern) {
+    nr(s, '1', 560, 250, 388, 255);
+    nr(s, '2', 560, 160, 444, 175);
+    nr(s, '3', 80, 110, 252.9, 152.9);
+    nr(s, '4', 80, 200, 218, 200);
+    t(s, 74, 300, 'Bett', { fill: C.GRAU });
+    t(s, 110, 70, 'Schlitten', { fill: C.GRAU });
+  }
+  if (o.kraefte) {
+    kraft(s, 520, 20, 520, 70); kraft(s, 600, 70, 600, 20);
+    kraft(s, 120, 165, 186, 165); kraft(s, 580, 205, 520, 205);
+    t(s, 560, 104, 'drücken, abheben', { fill: C.F, 'font-size': 17 });
+    t(s, 150, 190, 'seitlich', { fill: C.F, 'font-size': 17 });
+  }
+  return s;
+}
+
+/** Luftlager im Querschnitt: aerostatisch (Druckluft durch Düsen) oder aerodynamisch (Luftkeil durch Drehung). Spalt stark vergrössert. */
+export function luftlager(art: 'statisch' | 'dynamisch'): S {
+  const s = blatt(320, art === 'statisch' ? 'Luftlager mit Druckluft' : 'Luftlager ohne Druckluft');
+  const cx = 230, cy = 160, R = 108, rw = 84;
+  // Welle: aerodynamisch liegt sie leicht aussermittig, der Spalt wird in Drehrichtung enger
+  const ex = art === 'dynamisch' ? 10 : 0, ey = art === 'dynamisch' ? 9 : 0;
+  s.append(el('circle', { cx, cy, r: 146, fill: hat(s, 'geh'), stroke: C.INK, 'stroke-width': 1.7 }));
+  s.append(el('circle', { cx, cy, r: R, fill: '#d6ecfa', stroke: C.INK, 'stroke-width': 1.7 }));
+  if (art === 'statisch') {
+    for (let i = 0; i < 4; i++) {
+      const a = ((i * 90 - 45) * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
+      // Bohrung mit Düse durch den Lagerring
+      const deg = i * 90 - 45;
+      s.append(el('rect', { x: cx + R - 2, y: cy - 6, width: 146 - R + 2, height: 12, fill: '#d6ecfa', stroke: C.INK, 'stroke-width': 1.3, transform: `rotate(${deg} ${cx} ${cy})` }));
+      geschw(s, cx + 160 * c, cy + 160 * sn, cx + (R + 4) * c, cy + (R + 4) * sn);
+    }
+  }
+  s.append(el('circle', { cx: cx + ex, cy: cy + ey, r: rw, fill: hat(s, 'welle'), stroke: C.INK, 'stroke-width': 1.7 }));
+  mittellinie(s, cx - 60, cy, cx + 60, cy); mittellinie(s, cx, cy - 60, cx, cy + 60);
+  if (art === 'dynamisch') {
+    drehsinn(s, cx + ex, cy + ey, 60, true, -90, 120);
+    t(s, 520, 250, 'Luftkeil'); line(s, 470, 246, cx + 76, cy + 69, { 'stroke-width': 1.2 });
+    t(s, 520, 60, 'keine Zufuhr', { fill: C.GRAU });
+  } else {
+    t(s, 530, 60, 'Druckluft', { fill: C.V, 'font-weight': 600 }); line(s, 470, 66, cx + 116, cy - 116, { 'stroke-width': 1.2 });
+  }
+  t(s, 520, 160, 'Luftspalt'); line(s, 470, 156, cx + R - 6, cy, { 'stroke-width': 1.2 });
+  t(s, 520, 300, 'Spalt stark vergrössert', { fill: C.GRAU, 'font-size': 16 });
+  return s;
+}

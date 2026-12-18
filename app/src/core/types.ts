@@ -95,7 +95,41 @@ export interface SetzenAsk {
   fertig?: (g: SVGGElement) => void;
 }
 
-export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk;
+/** Eine Auswahl an einer Stelle, z. B. «Radialpfeil»: kein, klein, gross. Option 0 heisst immer «kein Pfeil». */
+export interface PfeilGruppe {
+  k: string;
+  opts: string[];
+  /** Index der richtigen Option */
+  richtig: number;
+  /** Rückmeldung pro falscher Option (gleicher Index wie opts) */
+  msg?: (string | undefined)[];
+  /** Index einer anderen Gruppe derselben Stelle: Diese Gruppe gilt nur, wenn dort nicht Option 0 gewählt ist (z. B. Grösse nur bei Axialpfeil). */
+  nurWenn?: number;
+}
+
+/** Stelle im Bild, an der Pfeile gesetzt werden (z. B. ein Lager). */
+export interface PfeilStelle {
+  id: string;
+  /** z. B. «Lager A» */
+  name: string;
+  /** Ort zum Antippen im Bild */
+  x: number;
+  y: number;
+  gruppen: PfeilGruppe[];
+}
+
+/** Kraftpfeile setzen: Stelle im Bild antippen, dann Richtung und Grösse wählen. */
+export interface PfeileAsk {
+  kind: 'pfeile';
+  k: string;
+  /** Bild ohne Pfeile */
+  basis: () => SVGSVGElement;
+  stellen: PfeilStelle[];
+  /** zeichnet die gewählten Pfeile in g; wahl[stelle][gruppe] = Index der Option oder null */
+  vorschau: (g: SVGGElement, wahl: (number | null)[][]) => void;
+}
+
+export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk | PfeileAsk;
 
 /** Typischer Fehlerwert: Wer genau diesen Wert eingibt, bekommt diese Meldung. */
 export interface Fehler {

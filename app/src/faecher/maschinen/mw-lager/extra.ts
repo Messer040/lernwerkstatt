@@ -38,6 +38,10 @@ export const WISSEN: Wissen[] = [
     'P ist die Steigung in m, η der Wirkungsgrad. Richtwerte: Kugelgewinde etwa 0,9, Trapezgewinde etwa 0,3. Beispiel: 4000 N, 5 mm gibt 3,54 Nm mit Kugeln und 10,6 Nm mit Trapezgewinde. Das Bild zeigt die interne Rückführung mit Umlenkstücken in der Mutter.', { formel: 'M = F · P : (2 · π · η)', bild: 'mwl-kgt' }),
   w('4.2', 'fuehrungen', 'formen', 'bild', 'Gleitführungen und ihre Anwendung',
     'Flachführung: schwere Lasten, Pressen und Schleifmaschinen. Im Bild: 1 Umgriffleiste gegen Abheben, 2 Nachstellleiste gegen Spiel. V-Führung: Drehmaschinenbett, zentriert sich selbst. Schwalbenschwanz: Querschlitten und Kreuztische. Rollenführung: leichte, schnelle Wagen mit kleinen Seitenkräften.', { bild: 'mwl-flach' }),
+  w('4.2', 'lagerarten', 'luftlager', 'bild', 'Luftlager im Querschnitt',
+    'Aerostatisch (Bild): Druckluft strömt durch Düsen in den Spalt und trägt die Welle schon im Stillstand. Beispiel: schnelle Werkzeugspindel, Messmaschine. Aerodynamisch: Die drehende Welle zieht Luft in einen engen Keil, der Film trägt erst ab einer gewissen Drehzahl. Beispiel: Festplatte. Vorteile: fast keine Reibung, kein Verschleiss, kein Öl. Nachteil: trägt weniger als ein Öllager.', { bild: 'mwl-luft' }),
+  w('4.2', 'fuehrungen', 'profilschiene', 'bild', 'Profilschienenführung',
+    '1 Führungsschiene (am Bett angeschraubt), 2 Führungswagen (trägt den Schlitten), 3 tragende Kugel, 4 Kugel im Rückführkanal. Schiene und Wagen sind an den Laufbahnen gehärtet und geschliffen. Vier Kugelreihen: geschlossene Führung, sie hält Kräfte von oben, von unten (Abheben) und von der Seite. Wenig Reibung, kein Ruckgleiten, praktisch spielfrei, Weg nur durch die Schiene begrenzt. Dämpft schlechter als eine Gleitführung mit Kunststoffbelag.', { bild: 'mwl-profilschiene', quelle: 'Fachkunde Metall S. 459, Machine World Kap. 4.2.7', datum: '2026-12-18' }),
   w('4.2', 'fuehrungen', 'buechse', 'bild', 'Kugelbüchse',
     '1 gehärteter Aussenring, 2 Käfig aus Kunststoff, 3 tragende Kugel (liegt frei zur Welle), 4 Kugel im Rücklauf (ohne Last). Durch den Umlauf ist der Hub nicht begrenzt.', { bild: 'mwl-buechse' }),
 ];
@@ -53,4 +57,6 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'mwl-kgt': () => B.kgt('intern'),
   'mwl-flach': () => B.flachUmgriff(),
   'mwl-buechse': () => B.kugelbuechse(),
+  'mwl-luft': () => B.luftlager('statisch'),
+  'mwl-profilschiene': () => B.profilschiene({ nummern: true, kraefte: true }),
 };

@@ -1,7 +1,7 @@
 // Prüft jede Aufgabe aller Fächer mit vielen Zufallswerten.
 import { describe, expect, it } from 'vitest';
 import { FAECHER } from '../src/faecher';
-import { isChoice, isRahmen, isSetzen, pruefeAuswahl, pruefeZahl, tolVon } from '../src/core/pruefen';
+import { isChoice, isRahmen, isSetzen, isPfeile, pfeileLoesung, pruefeAuswahl, pruefePfeile, pruefeZahl, tolVon } from '../src/core/pruefen';
 import { leereZeile, pruefeRahmen, pruefeSetzen, z } from '../src/core/gps';
 import { fmt } from '../src/core/zahl';
 import { aufgabenKarte } from '../src/core/ui/aufgabe';
@@ -63,6 +63,29 @@ for (const fach of FAECHER) {
                 expect(a.basis()).toBeTruthy();
                 continue;
               }
+              if (isPfeile(a)) {
+                const los = pfeileLoesung(a);
+                expect(pruefePfeile(los, a).ok, `${t.id}: Lösung gilt als richtig`).toBe(true);
+                expect(pruefePfeile(los.map((w) => w.map(() => null)), a).ok).toBe(false);
+                a.stellen.forEach((s, i) => {
+                  expect(s.gruppen.length).toBeGreaterThan(0);
+                  s.gruppen.forEach((g, j) => {
+                    expect(g.richtig, `${t.id}: ${s.name} ${g.k} richtig im Bereich`).toBeLessThan(g.opts.length);
+                    expect(new Set(g.opts).size, `${t.id}: doppelte Optionen`).toBe(g.opts.length);
+                    if (los[i][j] === null) return;
+                    // jede falsche Option wird als falsch erkannt und hat eine Meldung
+                    g.opts.forEach((_, x) => {
+                      if (x === g.richtig) return;
+                      expect(g.msg?.[x], `${t.id}: Meldung für ${s.name} ${g.k} «${g.opts[x]}»`).toBeTruthy();
+                      const w = los.map((r) => [...r]);
+                      w[i][j] = x;
+                      expect(pruefePfeile(w, a).ok).toBe(false);
+                    });
+                  });
+                });
+                expect(a.basis()).toBeTruthy();
+                continue;
+              }
               if (isChoice(a)) {
                 expect(a.a).toBeGreaterThanOrEqual(0);
                 expect(a.a).toBeLessThan(a.opts.length);
@@ -81,7 +104,7 @@ for (const fach of FAECHER) {
             for (const fe of t.fehler?.(p) ?? []) {
               const a = asks[fe.ask];
               expect(a, `${t.id}: Fehler zeigt auf Teilfrage ${fe.ask}`).toBeDefined();
-              if (!a || isChoice(a) || isRahmen(a) || isSetzen(a)) continue;
+              if (!a || isChoice(a) || isRahmen(a) || isSetzen(a) || isPfeile(a)) continue;
               // Fehlwert darf nicht mit der richtigen Antwort zusammenfallen
               expect(Math.abs(fe.v - a.v) > Math.abs(a.v) * tolVon(a), `${t.id}: Fehlwert ${fe.v} ≈ richtig ${a.v}`).toBe(true);
               const u = pruefeZahl(String(fe.v), a, [fe]);

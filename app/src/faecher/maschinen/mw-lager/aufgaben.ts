@@ -552,6 +552,26 @@ export const AUFGABEN_MW_LAGER: Task[] = sauber([
       `Mit einer Bohrung H7 wäre ${p.t} eine Übergangspassung. Mit dem Wälzlager gibt es immer Übermass, weil die Lagerbohrung unter dem Nennmass liegt. Der Innenring sitzt also sicher fest. Das braucht er bei Umfangslast.`,
     ],
   }),
+  task({
+    id: 'la83', karte: 'spezial', stufe: 1, familie: 'bild', src: `${THEORIE}4.2.5`,
+    title: 'Luftlager im Querschnitt',
+    gen: () => ({ a: pick(['statisch', 'dynamisch'] as const), o: ord(2, 3, 3) }),
+    draw: (p) => B.luftlager(p.a),
+    text: () => 'Ein Luftlager im Querschnitt, der Luftspalt ist stark vergrössert. a) Welches Luftlager ist das? b) Woher kommt der Druck im Spalt? c) Wann trägt der Luftfilm die Welle?',
+    asks: (p) => {
+      const st = p.a === 'statisch';
+      const D = ['Von Druckluft aus einer Leitung', 'Von der Drehung der Welle'], T = ['Schon im Stillstand', 'Erst ab einer gewissen Drehzahl'];
+      return [
+        W('a) Luftlager', p.o[0], st ? 'Aerostatisches Luftlager' : 'Aerodynamisches Luftlager', [[st ? 'Aerodynamisches Luftlager' : 'Aerostatisches Luftlager', st ? 'Aerodynamisch hiesse: Die Bewegung erzeugt den Film. Hier strömt Luft durch Düsen ein.' : 'Aerostatisch hiesse: Druckluft kommt durch Düsen. Hier gibt es keine Zufuhr.']]),
+        W('b) Druck', p.o[1], st ? D[0] : D[1], [[st ? D[1] : D[0], st ? 'Die Welle steht mittig, der Spalt ist rundherum gleich. Der Druck kommt von aussen.' : 'Es gibt keine Bohrung und keine Leitung. Die drehende Welle zieht Luft in den engen Keil.'], ['Von Magneten im Lagerring', 'Das wäre ein Magnetlager mit Sensoren und Regler.']]),
+        W('c) trägt', p.o[2], st ? T[0] : T[1], [[st ? T[1] : T[0], st ? 'Die Druckluft ist auch ohne Drehung da.' : 'Ohne Drehung gibt es keinen Luftkeil. Beim Anlaufen und Auslaufen berührt die Welle das Lager.'], ['Nur wenn Öl im Spalt ist', 'Ein Luftlager arbeitet ohne Öl. Das ist ja sein Vorteil.']]),
+      ];
+    },
+    tipps: () => ['Gibt es Bohrungen mit Zufuhr von aussen?', 'Statisch = Druck von aussen, auch im Stillstand. Dynamisch = Druck durch die Bewegung.', 'Gleich wie bei Öl: hydrostatisch und hydrodynamisch.'],
+    loesung: (p) => p.a === 'statisch'
+      ? ['a) Aerostatisches Luftlager.', 'b) Druckluft strömt durch Düsen in den Spalt und hebt die Welle an.', 'c) Schon im Stillstand, also ohne Verschleiss beim Anlaufen. Beispiel: schnelle Werkzeugspindel, Messmaschine.']
+      : ['a) Aerodynamisches Luftlager.', 'b) Die drehende Welle reisst Luft in den enger werdenden Spalt (Luftkeil). Dort steigt der Druck.', 'c) Erst ab einer gewissen Drehzahl. Beispiel: Schreib-Lesekopf einer Festplatte (Luftfilm nur etwa 3 nm).'],
+  }),
 ]);
 
 // ================================================================= FÜHRUNGEN
@@ -686,6 +706,50 @@ export const AUFGABEN_MW_FUEHRUNGEN: Task[] = sauber([
     tipps: () => ['Welche Kugeln berühren Wagen und Schiene zugleich?', 'Verfolge eine Kugel: Was macht sie am Ende des Wagens?', 'Gesucht ist ein Ort mit genauer, gerader Bewegung.'],
     loesung: () => ['a) Reihe 2 trägt. Reihe 1 ist der Rücklauf.', 'b) An den Endplatten werden die Kugeln umgelenkt. So rollen immer neue Kugeln unter den Wagen, der Weg ist nur durch die Schiene begrenzt.', 'c) Werkzeugmaschinen, Messmaschinen, Roboterachsen, 3D-Drucker, Handhabungsgeräte, medizinische Geräte.', 'Bei einer Kugelkette sitzen die Kugeln auf Abstand in einem Band. Sie reiben nicht aneinander und laufen leiser.'],
   }),
+  task({
+    id: 'fu32', karte: 'waelz', stufe: 2, familie: 'bild', src: 'nach Fachkunde Metall S. 459 und Machine World, Kap. 4.2.7',
+    title: 'Profilschienenführung im Querschnitt',
+    gen: () => ({ o: ord(4, 3, 3) }),
+    draw: () => B.profilschiene({ nummern: true }),
+    text: () => 'Eine Profilschienenführung im Querschnitt: Führungswagen auf der Führungsschiene. a) Welche Nummer zeigt eine tragende Kugel? b) Was läuft bei 4? c) Ist das eine offene oder eine geschlossene Führung?',
+    asks: (p) => [
+      { kind: 'choice' as const, k: 'a) tragende Kugel', opts: ['1', '2', '3', '4'], a: 2, why: ['1 ist die Führungsschiene. Sie ist am Bett angeschraubt.', '2 ist der Führungswagen. Am Wagen ist der Schlitten angeschraubt.', undefined, 'Diese Kugel liegt im Kanal des Wagens. Sie berührt die Schiene nicht.'] },
+      W('b) bei 4', p.o[1], 'Kugeln ohne Last im Rücklauf', [['Schmierfett für die Laufbahn', 'Im Kanal liegt eine Kugel. Geschmiert wird über einen Schmiernippel am Wagen.'], ['Eine Schraube für den Schlitten', 'Der Schlitten wird von oben angeschraubt. Bei 4 ist ein runder Kanal mit Kugel.']]),
+      W('c) Führung', p.o[2], 'Geschlossen, sie hält in allen Richtungen quer', [['Offen, sie hält nur nach unten', 'Die Kugeln oben und an den Seiten stützen auch gegen Abheben und gegen Seitenkräfte.'], ['Offen, der Wagen kann abheben', 'Die seitlichen Kugelreihen greifen unter die Laufbahnen der Schiene. Abheben geht nicht.']]),
+    ],
+    tipps: () => ['Eine tragende Kugel berührt Wagen und Schiene zugleich.', 'Nach der Lastzone müssen die Kugeln wieder an den Anfang.', 'Offene Führung: nur in bestimmten Richtungen belastbar. Geschlossene: in allen Richtungen quer zur Bewegung.'],
+    loesung: () => [
+      'a) 3: Die Kugel liegt zwischen der Laufbahn der Schiene (1) und dem Wagen (2).',
+      'b) 4 ist der Rückführkanal: Die Kugeln laufen ohne Last zurück. Darum ist der Weg nur durch die Länge der Schiene begrenzt.',
+      'c) Geschlossene Führung: Vier Kugelreihen nehmen Kräfte nach unten, nach oben (Abheben) und zur Seite auf.',
+      'Schiene und Wagen sind im Bereich der Laufbahnen gehärtet und geschliffen, wegen der hohen Flächenpressung.',
+    ],
+    loesungsbild: () => B.profilschiene({ nummern: true, kraefte: true }),
+  }),
+  task({
+    id: 'fu33', karte: 'waelz', stufe: 2, familie: 'fehler', src: 'nach Fachkunde Metall S. 459 und Machine World, Kap. 4.2.7',
+    title: 'Profilschienenführung: eine Aussage ist falsch',
+    gen: () => {
+      const R = [
+        'Schiene und Wagen sind an den Laufbahnen gehärtet und geschliffen.',
+        'Die Kugeln laufen nach der Lastzone durch einen Kanal zurück.',
+        'Sie nimmt Kräfte von oben, von unten und von der Seite auf.',
+        'Beim Anfahren gibt es kein Ruckgleiten, weil die Kugeln rollen.',
+        'Statt Kugeln können auch Rollen tragen, dann trägt sie mehr.',
+      ];
+      const F: [string, string][] = [
+        ['Sie dämpft Schwingungen besser als eine Gleitführung mit Kunststoffbelag.', 'Wälzführungen haben dieselben Nachteile wie Wälzlager: Sie dämpfen schlecht. Kunststoffbeschichtete Gleitführungen dämpfen gut.'],
+        ['Sie braucht eine Nachstellleiste, damit das Spiel stimmt.', 'Wälzführungen sind praktisch spielfrei (vorgespannt). Eine Nachstellleiste braucht die Gleitführung, z. B. die Schwalbenschwanzführung.'],
+        ['Die Schiene ist weich, damit sich die Kugeln gut einbetten.', 'Die Flächenpressung an den Kugeln ist sehr hoch. Darum sind die Laufbahnen gehärtet und geschliffen.'],
+      ];
+      return { f: pick(F), r: mische(5).slice(0, 3).map((i) => R[i]), o: ord(4) };
+    },
+    draw: () => B.profilschiene(),
+    text: () => 'Eine Aussage über die Profilschienenführung ist <b>falsch</b>. Welche?',
+    asks: (p) => [W('falsch', p.o[0], p.f[0], p.r.map((x) => [x, 'Das stimmt.'] as [string, string]))],
+    tipps: () => ['Eine Wälzführung hat die Vor- und Nachteile eines Wälzlagers.', 'Kugeln drücken auf eine sehr kleine Fläche.', 'Was braucht es bei einer Gleitführung, das hier wegfällt?'],
+    loesung: (p) => [`Falsch: «${p.f[0]}»`, p.f[1], 'Vorteile: wenig Reibung, kein Ruckgleiten, praktisch spielfrei, genau, lange Wege durch den Kugelumlauf. Einsatz: Werkzeugmaschinen, Messmaschinen, Roboter, 3D-Drucker.'],
+  }),
 ]);
 
 // ================================================================= KARTEIKARTEN
@@ -707,7 +771,7 @@ export const BEGRIFFE_MW_LAGER: Begriff[] = [
   q('Welche Schmierung saugt Öl mit Druckluft durch eine Venturidüse an?', 'Ölnebelschmierung', 'In der Engstelle sinkt der Druck, das Öl steigt und wird zerstäubt. Die Luft kühlt das Lager.', { bsp: 'Sehr schnell laufende Spindeln.', bild: () => B.oelnebel() }),
   q('Welches Gleitlager zentriert die Welle mit mehreren Schmierkeilen?', 'Mehrflächenlager', 'Die Drücke wirken gegeneinander und halten die Welle in der Mitte. Mit Kippsegmenten passt sich der Keil der Drehzahl an.', { bild: () => B.mehrflaechen() }),
   q('Welches Lager hält die Welle mit geregelten Elektromagneten in der Schwebe?', 'Magnetlager', 'Sensoren messen die Lage, ein Regler stellt den Strom. Kein Kontakt, kein Verschleiss, kein Öl.', { bsp: 'Turbo-Vakuumpumpe.', bild: () => B.magnetlager() }),
-  q('Welches Luftlager schwebt dank Druckluft schon im Stillstand?', 'Aerostatisches Luftlager', 'Beim aerodynamischen Lager entsteht der Luftfilm erst durch die Bewegung, z. B. in der Festplatte.', { merk: 'Statisch = Druck von aussen. Dynamisch = Druck durch Bewegung.' }),
+  q('Welches Luftlager schwebt dank Druckluft schon im Stillstand?', 'Aerostatisches Luftlager', 'Beim aerodynamischen Lager entsteht der Luftfilm erst durch die Bewegung, z. B. in der Festplatte.', { merk: 'Statisch = Druck von aussen. Dynamisch = Druck durch Bewegung.', bild: () => B.luftlager('statisch') }),
   q('Welcher Teil des Lagerkurzzeichens legt Aussendurchmesser und Breite zu einer Bohrung fest?', 'Massreihe', 'Sie besteht aus Breitenreihe und Durchmesserreihe. Lager mit gleicher Massreihe und Bohrung haben gleiche Aussenmasse und sind tauschbar.', { bsp: '6310: d = 50 mm, D = 110 mm, B = 27 mm.' }),
 ];
 
@@ -717,4 +781,5 @@ export const BEGRIFFE_MW_FUEHRUNGEN: Begriff[] = [
   q('Wie bleiben beim Kugelgewindetrieb die Kugeln in der Mutter, wenn sie in den Nachbargang zurücklaufen?', 'Interne Kugelrückführung', 'Umlenkstücke in der Mutter heben die Kugeln über den Gewindegang. Die Mutter bleibt schlank.', { merk: 'Extern: Ein Rohr führt die Kugeln aussen über mehrere Gänge zurück.', bild: () => B.kgt('intern') }),
   q('Was haben Führungswagen für lange Wege, damit immer neue Kugeln unter den Wagen kommen?', 'Kugelumlauf', 'Unten tragen die Kugeln, oben laufen sie zurück. Der Weg ist nur durch die Schiene begrenzt.', { bild: () => B.umlaufwagen() }),
   q('Was fehlt dem Kugelgewindetrieb gegenüber der Trapezgewindespindel, sodass eine senkrechte Achse eine Bremse braucht?', 'Selbsthemmung', 'Die Rollreibung ist so klein, dass die Last die Spindel zurückdreht.', { merk: 'Leicht laufen und selber halten geht nicht zusammen.' }),
+  q('Welche Wälzführung besteht aus einer gehärteten Schiene mit Laufbahnen und einem Wagen mit umlaufenden Kugeln?', 'Profilschienenführung', 'Vier Kugelreihen tragen in allen Richtungen quer zur Bewegung (geschlossene Führung). Die Kugeln laufen durch Kanäle im Wagen zurück.', { bsp: 'Achsen von CNC-Fräsmaschinen, Messmaschinen, 3D-Druckern.', bild: () => B.profilschiene({ nummern: true }) }),
 ];

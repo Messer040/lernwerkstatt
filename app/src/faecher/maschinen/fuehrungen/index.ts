@@ -7,7 +7,7 @@ import { KLAUSUR } from './klausur';
 export const fuehrungen: Kapitel = {
   id: 'fuehrungen',
   title: 'Führungen',
-  kurz: 'Eigenschaften, Stick-Slip, Gleitführungen (Flach, Prisma, Schwalbenschwanz), Schmierung, Kugelbüchse, Kugelgewindetrieb',
+  kurz: 'Eigenschaften, Stick-Slip, Gleitführungen (Flach, Prisma, Schwalbenschwanz), Schmierung, Kugelbüchse, Profilschienenführung, Kugelgewindetrieb',
   formeln: [
     { name: 'Eigenschaften', f: 'genau · reibungsarm · verschleissarm · spielfrei oder nachstellbar', g: 'Dazu: steif, gut schmierbar, vor Spänen geschützt' },
     { name: 'Stick-Slip', f: 'F_H = μ_H · F_N > F_G = μ_G · F_N', g: 'Haften > Gleiten: Schlitten bleibt hängen und springt los. Abhilfe: Wälzführung, hydrostatisch, Gleitbelag' },

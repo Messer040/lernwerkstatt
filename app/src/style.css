@@ -418,6 +418,14 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .setzen-bild svg { display: block; width: 100%; height: auto; margin: 0 auto; }
 .setzen-ziel { cursor: pointer; }
 .setzen-ziel:focus-visible circle:last-child { stroke-width: 3.5; }
+/* Kraftpfeile setzen: Stelle wählen, dann Richtung und Grösse */
+.pfeile-stellen { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin-top: 8px; }
+.pfeile-stellen .option { text-align: center; }
+.pfeile-panel { margin-top: 8px; display: grid; gap: 8px; }
+.pfeile-titel { font-weight: 600; }
+.pfeile-k { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.pfeile-opts { grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)); }
+.pfeile-opts .option { min-height: 44px; padding: 8px 2px; text-align: center; white-space: nowrap; font-size: 15px; }
 
 /* ---------- Messwert-Tabelle im Aufgabentext ---------- */
 .tabelle { border-collapse: collapse; margin: 10px 0 2px; font-size: 15px; font-variant-numeric: tabular-nums; display: block; overflow-x: auto; max-width: 100%; }

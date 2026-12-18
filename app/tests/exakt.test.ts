@@ -2,12 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import { FAECHER } from '../src/faecher';
 import { EXAKT } from '../src/faecher/exakt';
-import { exaktGanz, isChoice, isRahmen, isSetzen, pruefeZahl } from '../src/core/pruefen';
+import { exaktGanz, isChoice, isRahmen, isSetzen, isPfeile, pruefeZahl } from '../src/core/pruefen';
 import { fmt } from '../src/core/zahl';
 import type { NumAsk, Task } from '../src/core/types';
 
 const LAEUFE = Number((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.LAEUFE ?? 30);
-const istNum = (a: unknown): a is NumAsk => !isChoice(a as never) && !isRahmen(a as never) && !isSetzen(a as never);
+const istNum = (a: unknown): a is NumAsk => !isChoice(a as never) && !isRahmen(a as never) && !isSetzen(a as never) && !isPfeile(a as never);
 
 describe('exakte Zahlenantworten', () => {
   it('Helfer: 2600 statt 2607 ist falsch, 2607 und 2607,0 richtig', () => {

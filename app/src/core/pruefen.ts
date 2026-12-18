@@ -1,5 +1,5 @@
 // Antworten prüfen und passende Rückmeldung finden.
-import type { Ask, ChoiceAsk, Fehler, NumAsk, RahmenAsk, SetzenAsk, Task } from './types';
+import type { Ask, ChoiceAsk, Fehler, NumAsk, PfeileAsk, RahmenAsk, SetzenAsk, Task } from './types';
 import { parseZahl } from './zahl';
 
 export const TOL = 0.015;
@@ -34,6 +34,32 @@ const nah = (x: number, v: number, tol: number) =>
 export const isChoice = (a: Ask): a is ChoiceAsk => a.kind === 'choice';
 export const isRahmen = (a: Ask): a is RahmenAsk => a.kind === 'rahmen';
 export const isSetzen = (a: Ask): a is SetzenAsk => a.kind === 'setzen';
+export const isPfeile = (a: Ask): a is PfeileAsk => a.kind === 'pfeile';
+
+/** Richtige Wahl aller Stellen (für Lösung und Tests). Gruppen, die nicht gelten, bleiben null. */
+export const pfeileLoesung = (a: PfeileAsk): (number | null)[][] =>
+  a.stellen.map((s) => s.gruppen.map((g) => (g.nurWenn !== undefined && s.gruppen[g.nurWenn].richtig === 0 ? null : g.richtig)));
+
+/** Prüft gesetzte Kraftpfeile. wahl[stelle][gruppe] = Index der Option oder null. */
+export function pruefePfeile(wahl: (number | null)[][], a: PfeileAsk): Urteil {
+  if (wahl.every((w) => w.every((x) => x === null))) return { ok: false, leer: true, msg: 'Tippe zuerst eine Stelle im Bild an und wähle die Pfeile.' };
+  const m: string[] = [];
+  a.stellen.forEach((s, i) => {
+    const w = wahl[i] ?? [];
+    const fehlt: string[] = [];
+    s.gruppen.forEach((g, j) => {
+      if (g.nurWenn !== undefined) {
+        // gilt nur, wenn die übergeordnete Gruppe einen Pfeil hat (richtig und gewählt)
+        if (s.gruppen[g.nurWenn].richtig === 0 || !w[g.nurWenn]) return;
+      }
+      const x = w[j] ?? null;
+      if (x === null) fehlt.push(g.k);
+      else if (x !== g.richtig) m.push(`${s.name}, ${g.k}: ${g.msg?.[x] ?? 'Das passt nicht.'}`);
+    });
+    if (fehlt.length) m.push(`${s.name}: ${fehlt.join(', ')} fehlt noch.`);
+  });
+  return m.length ? { ok: false, msg: m.join('<br>') } : { ok: true };
+}
 
 /** Prüft eine Zahlenantwort. fehler = typische Fehlwerte für genau diese Teilfrage. */
 export function pruefeZahl(eingabe: string, a: NumAsk, fehler: Fehler[] = []): Urteil {
