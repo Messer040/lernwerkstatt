@@ -5,6 +5,7 @@ Stand: 12.12.2026. Es gab 55 offene «Elias fragen»-Punkte. 47 habe ich selbst 
 **So antwortest du:** Schreib einfach «F1: ja, F2: nein …». Kurz reicht.
 
 ## Antworten Elias 12.12.
+- **F15 (18.12.):** Normen-Auszug gilt: Mutter mit Kunststoffring bis 70 °C. → nt3, nt5, nb22 und Formelkarte Normteile angepasst, TB-Wert 120 °C nur noch als Hinweis.
 - **F1:** Der Massstab steht im Schriftfeld (unten bei Titel und Beschreibung), nicht auf der Zeichenfläche. → zg13, Formelkarte, Karte und Wissen angepasst.
 - **F2:** Keine Lösungen. → Buchaufgaben selbst rechnen, Bilder im RB-PDF ansehen (Aufgabe A3).
 - **F3:** Nur was im Buch steht. → Keine Temperaturtabelle, h22 fragt weiter nur die Reihenfolge.
@@ -23,7 +24,6 @@ F4 bis F6 gehören zu den Projektaufgaben in Machine World. Im Buch steht keine 
 - **F12 Arbeitsblatt Parallelschaltung 1/14b, Aufgabe 9, Bild 3:** Ist die zweite Quelle absichtlich umgekehrt gezeichnet?
 - **F13 Einführfase:** 2–3 mm (Unterricht) oder 2–5 mm (Machine World)?
 - **F14 Biegen:** Gilt die Faustregel v ≈ 2 · s (Aufgabe b4)? In den Büchern steht sie nicht.
-- **F15 Mutter mit Kunststoffring, Temperaturgrenze:** Tabellenbuch S. 238 sagt bis 120 °C, das Arbeitsbuch Maschinenelemente 8.1 sagt etwa 80 °C, der Normen-Auszug (4.1.5, PA 66) –20 bis +70 °C. Nach der Regel «Zahlenwerte nach Tabellenbuch» bleibt die App bei 120 °C (nt3, nt5). Welchen Wert will der Lehrer?
 
 ## Gestellte Fragen (beantwortet)
 

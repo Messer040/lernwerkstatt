@@ -11,7 +11,7 @@ export const normteile: Kapitel = {
   formeln: [
     { name: 'Kernloch', f: 'Kernloch-Ø ≈ d − P', g: 'M8: 8 − 1,25 = 6,75 → Bohrer 6,8 mm' },
     { name: 'Durchgangsbohrung M8', f: 'fein 8,4 · mittel 9 · grob 10 mm', g: '' },
-    { name: 'Sicherungen', f: 'Kunststoffring bis 120 °C · anaerober Klebstoff bis ≈ 200 °C', g: 'darüber Ganzmetall-Sicherungsmuttern' },
+    { name: 'Sicherungen', f: 'Kunststoffring bis 70 °C (NA; TB: 120 °C) · anaerober Klebstoff bis ≈ 200 °C', g: 'darüber Ganzmetall-Sicherungsmuttern' },
     { name: 'Dichtungen', f: 'drehend: Radial-Wellendichtring · ruhend: O-Ring in Nut', g: '' },
     { name: 'Sicherungsring', f: 'DIN 471 Welle · DIN 472 Bohrung · Bezeichnung d1×s', g: 'z. B. Sicherungsring DIN 471-40×1,75' },
     { name: 'Nutlage', f: 'a = Wälzlagerbreite + Sicherungsringbreite', g: 'a: oben positiv, unten 0 · d2 Welle: oben 0, unten negativ' },

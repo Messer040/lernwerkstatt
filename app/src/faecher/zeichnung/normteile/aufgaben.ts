@@ -52,14 +52,14 @@ export const AUFGABEN: Task[] = [
     text: () => 'Schraubensicherungen verhindern das selbständige Losdrehen. Bis etwa wie viel °C halten anaerobe Klebstoffe (chemische Sicherung)?',
     asks: (p) => [
       { k: 'a) Grenze Klebstoff', unit: '°C', v: 200, tol: 0.15 },
-      wahl('b) Mutter mit Kunststoffring: Grenze?', p.o[0], 'etwa 120 °C', [['etwa 500 °C', 'Kunststoff wird viel früher weich.'], ['etwa 200 °C', '200 °C gilt für anaerobe Klebstoffe. Kunststoff wird früher weich.']]),
+      wahl('b) Mutter mit Kunststoffring: Grenze?', p.o[0], 'etwa 70 °C', [['etwa 120 °C', 'Das Tabellenbuch (S. 238) nennt 120 °C. Massgebend ist der Normen-Auszug (4.1.5): Klemmteil aus PA 66, −20 … +70 °C.'], ['etwa 500 °C', 'Kunststoff wird viel früher weich.'], ['etwa 200 °C', '200 °C gilt für anaerobe Klebstoffe. Kunststoff wird früher weich.']]),
       wahl('c) «Anaerob» heisst', p.o[1], 'härtet ohne Luft im Spalt', [['härtet an der Luft', 'Gerade umgekehrt.'], ['härtet nur mit Wärme', 'Im engen Gewindespalt ohne Luft reicht.'], ['härtet mit Feuchtigkeit', 'So härten Silikon und Sekundenkleber. Anaerob heisst: ohne Luft.']]),
       wahl('d) Sperrzahnschraube: Bedingung?', p.o[2], 'Werkstück weicher als die Zähne', [['Werkstück gehärtet', 'Dann können sich die Zähne nicht eindrücken.'], ['Werkstück gleich hart', 'Die Zähne müssen sich eindrücken. Das Werkstück muss weicher sein.'], ['Scheibe unter dem Kopf', 'Die Zähne müssen direkt ins Werkstück greifen. Eine Scheibe stört.']]),
       wahl('e) Drahtsicherung wählt man …', p.o[3], 'für nahe Schraubenköpfe', [['für eine einzelne Schraube', 'Der Draht verbindet mehrere Köpfe gegeneinander.'], ['für Gewindestifte ohne Kopf', 'Der Draht läuft durch Löcher in den Köpfen.'], ['für versenkte Schraubenköpfe', 'Der Draht braucht frei zugängliche Köpfe.']]),
     ],
-    fehler: () => [{ ask: 0, v: 120, msg: '120 °C gilt für Muttern mit Kunststoffring. Anaerobe Klebstoffe halten mehr.' }],
+    fehler: () => [{ ask: 0, v: 70, msg: '70 °C gilt für Muttern mit Kunststoffring. Anaerobe Klebstoffe halten mehr.' }],
     tipps: () => ['Kunststoff hält wenig Wärme aus.', 'Klebstoff härtet im Gewindespalt, wo keine Luft ist.', 'Ein Draht verbindet mehrere Köpfe gegeneinander.'],
-    loesung: () => ['a) etwa 200 °C. Achtung: Viele Lacke erweichen durch diese Klebstoffe.', 'b) etwa 120 °C (Tabellenbuch S. 238), darüber Ganzmetallmuttern. c) härtet unter Luftabschluss. d) Werkstück weicher als die Zähne. e) nahe Schrauben, z. B. Fahrzeugbau.'],
+    loesung: () => ['a) etwa 200 °C. Achtung: Viele Lacke erweichen durch diese Klebstoffe.', 'b) etwa 70 °C (Normen-Auszug 4.1.5: Klemmteil PA 66, −20 … +70 °C; das Tabellenbuch S. 238 nennt 120 °C), darüber Ganzmetallmuttern. c) härtet unter Luftabschluss. d) Werkstück weicher als die Zähne. e) nahe Schrauben, z. B. Fahrzeugbau.'],
   }),
 
   task({
@@ -85,11 +85,11 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ o: o() }),
     text: () => 'Ein Kollege konstruiert eine Ofentür (Betriebstemperatur 150 °C). Er sichert die Scharnierschrauben mit Muttern mit Kunststoffring und lackiert sie danach.',
     asks: (p) => [
-      wahl('a) Was ist das Problem?', p.o[0], 'Kunststoffring hält nur bis etwa 120 °C', [['Stahlmuttern dehnen sich bei 150 °C zu stark', 'Die Wärmedehnung bei 150 °C ist klein. Das Problem ist der Kunststoff.'], ['Lack auf Sicherungsmuttern ist nicht erlaubt', 'Lack ist erlaubt, aber nicht das Hauptproblem.']]),
+      wahl('a) Was ist das Problem?', p.o[0], 'Kunststoffring hält nur bis etwa 70 °C', [['Stahlmuttern dehnen sich bei 150 °C zu stark', 'Die Wärmedehnung bei 150 °C ist klein. Das Problem ist der Kunststoff.'], ['Lack auf Sicherungsmuttern ist nicht erlaubt', 'Lack ist erlaubt, aber nicht das Hauptproblem.']]),
       wahl('b) Bessere Lösung?', p.o[1], 'Ganzmetall-Sicherungsmutter', [['Sicherungsmutter mit Polyamidring', 'Polyamid ist auch ein Kunststoff. Er wird bei 150 °C weich.'], ['Hutmutter mit Kunststoffring', 'Auch dieser Ring wird bei 150 °C weich.']]),
     ],
     tipps: () => ['Wie warm wird es an der Tür?', 'Was passiert mit Kunststoff bei 150 °C?', 'Es gibt Sicherungsmuttern ganz aus Stahl.'],
-    loesung: () => ['a) Die Mutter mit nichtmetallischem Einsatz ist bis 120 °C erlaubt (Tabellenbuch S. 238). Bei 150 °C verliert der Kunststoffring seine Klemmwirkung.', 'b) Ganzmetall-Sicherungsmutter (Klemmteil aus Stahl).'],
+    loesung: () => ['a) Die Mutter mit nichtmetallischem Einsatz ist bis 70 °C erlaubt (Normen-Auszug 4.1.5, PA 66; Tabellenbuch S. 238: 120 °C). Bei 150 °C verliert der Kunststoffring seine Klemmwirkung.', 'b) Ganzmetall-Sicherungsmutter (Klemmteil aus Stahl).'],
   }),
 
   task({
