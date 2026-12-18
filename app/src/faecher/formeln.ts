@@ -782,6 +782,9 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     m6: ['SA = Summe : n', 'SD = (SX + SN) : 2'],
     m11: ['GN ≤ Höchstmass', 'LP ≥ Mindestmass'],
     m12: ['GX ≥ Mindestmass', 'LP ≤ Höchstmass'],
+    m50: ['SA = Summe : n', 'SQ = √(Σ(x_i − SA)² : (n − 1))'],
+    m51: ['Höchstmass = Nennmass + Grenzabmass'],
+    m55: ['Höchstwinkel = Nennwinkel + Abmass', 'Mindestwinkel = Nennwinkel − Abmass'],
   },
   'zeichnung/passungen': {
     pa1: ['Höchstmass = N + es', 'Mindestmass = N + ei', 'T = Höchstmass − Mindestmass'],
