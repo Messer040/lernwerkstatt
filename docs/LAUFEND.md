@@ -10,6 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | Z1 Karteikarten Zeichnung als Prüfungsfragen (alte Zeichnungskapitel) | LW Verbesserungen 3 Agenten (Agent 1) | neu `faecher/zeichnung/karteikarten.ts`, `faecher/begriffe.ts` (nur Zeichnung) | 18.12. 09:05 | 18.12. 09:10: Paket 1–3 fertig (Bemassung 8, Passungen 8, Zusammenstellung 7, GPS 8, GPS vertieft 7, Geotol 8, GPS-Werkstatt 5, Bezüge 8 Karten in `zeichnung/karteikarten.ts`) | Paket 4: gewinde, federn-keilwellen (Begriffe im index.ts) |
+| Z2b Wärmedehnung: α_l nach TB in Lager (Formelkarte, la63) und Pressverband | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/maschinen/lagerarten`, `faecher/maschinen/pressverband` | 18.12. 09:17 | – | Stellen mit α = 0,000012 umstellen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
