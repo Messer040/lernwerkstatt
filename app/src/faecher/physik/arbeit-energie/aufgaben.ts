@@ -353,7 +353,7 @@ export const AUFGABEN: Task[] = [
     id: 'abx3', karte: 'feder', stufe: 1, familie: 'rechnen', src: 'Buch Arbeit, Beispiel Feder-Spannarbeit',
     title: 'Feder vorspannen',
     gen: erst({ R: 9.25, s: 25 }, () => ({ R: pick([5, 9.25, 12, 20]), s: pick([15, 20, 25, 30]) })),
-    draw: (p) => B.feder(p, { R: `R = ${fmt(p.R)} N/mm`, F: 'F' }),
+    draw: (p) => B.feder(p, { R: `R = ${fmt(p.R)} N/mm`, F: 'F', Fw: `${fmt(p.R * p.s)}` }),
     text: (p) => `Welche Federarbeit (Federenergie W_p) ist nötig, wenn eine Feder mit der Federrate R = ${fmt(p.R)} N/mm um ${l(p.s + ' mm')} vorgespannt wird?`,
     asks: (p) => [{ k: 'W_p', unit: 'N·m', v: (p.R * p.s * p.s) / 2000 }],
     fehler: (p) => [
@@ -375,7 +375,8 @@ export const AUFGABEN: Task[] = [
     id: 'ab5', karte: 'feder', stufe: 1, familie: 'rechnen', src: 'Buch Arbeit, Nr. 5',
     title: 'Druckfeder',
     gen: erst({ R: 24.5, s: 23 }, () => ({ R: pick([10, 24.5, 30]), s: pick([15, 23, 30]) })),
-    draw: (p) => B.feder(p, { R: `R = ${fmt(p.R)} N/mm`, F: 'F = ?' }),
+    draw: (p) => B.feder(p, { R: `R = ${fmt(p.R)} N/mm`, F: 'F = ?', Fw: 'F = ?' }),
+    loesungsbild: (p) => B.feder(p, { R: `R = ${fmt(p.R)} N/mm`, F: 'F', Fw: `${fmt(p.R * p.s)}`, W: `W_p = ${fmt((p.R * p.s * p.s) / 2000)} N·m` }),
     text: (p) => `Eine Druckfeder mit R = ${fmt(p.R)} N/mm wird ohne Vorspannung eingebaut. Wie gross sind a) die Federkraft bei ${l('s = ' + p.s + ' mm')} und b) die Federenergie W_p?`,
     asks: (p) => [
       { k: 'a) F', unit: 'N', v: p.R * p.s },
@@ -401,7 +402,7 @@ export const AUFGABEN: Task[] = [
     id: 'a6', karte: 'feder', stufe: 2, familie: 'waswaere', src: 'Kreativ · Was wäre wenn',
     title: 'Was wäre wenn: Feder doppelt so weit spannen',
     gen: () => ({ R: pick([5, 8, 10, 12]), s: pick([10, 15, 20]), k: pick([2, 3]) }),
-    draw: (p) => B.feder({ s: p.s }, { R: `R = ${fmt(p.R)} N/mm`, F: 'F', W: `W_p bei s = ${p.s} mm` }),
+    draw: (p) => B.feder({ s: p.s }, { R: `R = ${fmt(p.R)} N/mm`, F: 'F', Fw: `${fmt(p.R * p.s)}`, W: `W_p bei s = ${p.s} mm` }),
     text: (p) => `Eine Feder mit R = ${fmt(p.R)} N/mm wird um ${l(p.s + ' mm')} gespannt. Dann spannst du sie um ${l('s = ' + p.k * p.s + ' mm')}, also ${p.k}-mal so weit. a) Wie ändert sich die Federenergie W_p? b) Wie gross ist sie bei ${p.k * p.s} mm?`,
     asks: (p) => [
       {
@@ -438,7 +439,8 @@ export const AUFGABEN: Task[] = [
     id: 'af1', karte: 'feder', stufe: 1, familie: 'rechnen', src: 'Tabellenbuch S. 34, Beispiel Druckfeder',
     title: 'Druckfeder: Federkraft und Kraftänderung',
     gen: erst({ R: 8, s: 12, ds: 5 }, () => ({ R: pick([4, 6, 8, 12.5, 15]), s: pick([10, 12, 15, 20]), ds: pick([4, 5, 8, 10]) })),
-    draw: (p) => B.feder({ s: p.s }, { R: `R = ${fmt(p.R)} N/mm`, F: 'F = ?', W: 'F = R · s', linie: true }),
+    draw: (p) => B.feder({ s: p.s }, { R: `R = ${fmt(p.R)} N/mm`, F: 'F = ?', Fw: 'F = ?', W: 'F = R · s', linie: true }),
+    loesungsbild: (p) => B.feder({ s: p.s + p.ds }, { R: `R = ${fmt(p.R)} N/mm`, F: 'F', sLab: `s = ${p.s + p.ds} mm`, s1: p.s, F1w: `${fmt(p.R * p.s)}`, Fw: `${fmt(p.R * (p.s + p.ds))}`, W: 'F = R · s', linie: true }),
     text: (p) => `Eine Druckfeder hat die Federrate R = ${fmt(p.R)} N/mm. Sie wird um den Federweg ${l('s = ' + p.s + ' mm')} zusammengedrückt. a) Wie gross ist die Federkraft F? b) Danach drückt man sie um ${l('Δs = ' + p.ds + ' mm')} weiter zusammen. Wie gross ist die Federkraftänderung ΔF? c) Wie gross ist die Federkraft am Schluss?`,
     asks: (p) => [
       { k: 'a) F', unit: 'N', v: p.R * p.s },
@@ -496,7 +498,7 @@ export const AUFGABEN: Task[] = [
     id: 'af3', karte: 'feder', stufe: 2, familie: 'fehler', src: 'Kreativ · Fehler finden',
     title: 'Ventilfeder: Wo steckt der Fehler?',
     gen: () => ({ R: pick([20, 25, 30, 40]), s1: pick([6, 8, 10]), ds: pick([4, 5, 6]) }),
-    draw: (p) => B.feder({ s: p.s1 + p.ds }, { R: `R = ${p.R} N/mm`, F: 'F_2', sLab: `s_2 = ${p.s1 + p.ds} mm`, W: 'F = R · s', linie: true }),
+    draw: (p) => B.feder({ s: p.s1 + p.ds }, { R: `R = ${p.R} N/mm`, F: 'F_2', sLab: `s_2 = ${p.s1 + p.ds} mm`, s1: p.s1, F1w: 'F_1', Fw: 'F_2', W: 'F = R · s', linie: true }),
     text: (p) => `Eine Ventilfeder (R = ${p.R} N/mm) ist im geschlossenen Ventil um ${l('s_1 = ' + p.s1 + ' mm')} vorgespannt. Beim Öffnen wird sie um weitere ${l('Δs = ' + p.ds + ' mm')} auf ${l('s_2 = ' + (p.s1 + p.ds) + ' mm')} zusammengedrückt. Mia will wissen, um wie viel die Kraft beim Öffnen zunimmt. Sie rechnet: «ΔF = R · s_2 = ${p.R} · ${p.s1 + p.ds} = ${p.R * (p.s1 + p.ds)} N». a) Was ist falsch? b) Wie gross ist ΔF richtig?`,
     asks: (p) => [
       {
@@ -915,7 +917,7 @@ export const AUFGABEN: Task[] = [
     id: 'ca2', karte: 'erhaltung', stufe: 3, familie: 'umgekehrt', src: 'Kreativ · Umgekehrt gefragt, kombiniert',
     title: 'Puffer für einen Rollwagen auslegen',
     gen: () => ({ m: pick([200, 400, 500]), v: pick([0.5, 1, 1.5]), s: pick([40, 50, 80]) }),
-    draw: (p) => B.feder({ s: p.s }, { R: `Wagen m = ${p.m} kg, v = ${fmt(p.v)} m/s`, F: 'F_max = ?' }),
+    draw: (p) => B.feder({ s: p.s }, { R: `Wagen m = ${p.m} kg, v = ${fmt(p.v)} m/s`, F: 'F_max = ?', Fw: 'F_max = ?', W: 'W_p = W_k' }),
     text: (p) => `Ein Rollwagen (m = ${p.m} kg) fährt mit ${w('v = ' + fmt(p.v) + ' m/s')} gegen einen Federpuffer. Der Puffer darf höchstens ${l(p.s + ' mm')} einfedern. Berechne a) die Bewegungsenergie, b) die nötige Federrate R und c) die grösste Federkraft.`,
     asks: (p) => {
       const W = (p.m * p.v * p.v) / 2;

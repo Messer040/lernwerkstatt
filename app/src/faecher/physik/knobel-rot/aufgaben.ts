@@ -332,14 +332,14 @@ const arbeit: Task[] = [
   T(task({
     id: 'kn-arb2', karte: 'feder', stufe: 3, familie: 'kette', title: 'Stahlkugel gegen den Federpuffer',
     gen: () => ({ d: pick([100, 150, 200]), v: pick([1, 1.5, 2]), R: pick([20, 50, 100]) }),
-    draw: (p) => feder({ s: 30 }, { R: `R = ${p.R} N/mm`, F: 'F' }),
+    draw: (p) => feder({ s: 30 }, { R: `R = ${p.R} N/mm`, F: 'F', sLab: 's = ?', sw: 's = ?', Fw: 'F_max', W: 'W_p = W_k' }),
     text: (p) => `Eine Stahlkugel ${l('⌀' + p.d + ' mm')} (${rho('Stahl')}) rollt mit ${ve('v = ' + fmt(p.v) + ' m/s')} gegen einen Federpuffer mit ${l('R = ' + p.R + ' N/mm')}. Ohne Verluste. a) Masse, b) Bewegungsenergie, c) grösster Federweg.`,
     asks: (p) => { const m = kg(vK(p.d), 'Stahl'), W = (m * p.v ** 2) / 2; return [{ k: 'a) m', unit: 'kg', v: m }, { k: 'b) W_k', unit: 'J', v: W }, { k: 'c) s', unit: 'mm', v: Math.sqrt((2 * W) / (p.R * 1000)) * 1000 }]; },
     fehler: (p) => { const m = kg(vK(p.d), 'Stahl'), W = (m * p.v ** 2) / 2; return [{ ask: 1, v: m * p.v ** 2, msg: 'W_k = m · v² : 2. Das «: 2» fehlt.' }, { ask: 2, v: Math.sqrt((2 * W) / p.R), msg: 'R in N/m einsetzen (N/mm · 1000), sonst stimmen die Einheiten nicht.' }]; },
     tipps: () => ['Kugel: V = π · d³ : 6.', 'W_k = m · v² : 2.', 'W_k = Federarbeit = R · s² : 2, also s = √(2 · W : R), R in N/m.'],
     loesung: (p) => { const V = vK(p.d), m = kg(V, 'Stahl'), W = (m * p.v ** 2) / 2, s = Math.sqrt((2 * W) / (p.R * 1000)); return [masseSchritt(`π · ${fmt(p.d / 100)}³ : 6 dm³`, V, 'Stahl'),
       `${eq(ve('W_k') + ' = ' + fmt(m) + ' · ' + fmt(p.v) + '² : 2 = ' + ve(fmt(W) + ' J'))}`, `${eq(l('s') + ' = √(2 · ' + fmt(W) + ' J : ' + p.R * 1000 + ' N/m) = ' + fmt(s, 4) + ' m = ' + l(fmt(s * 1000) + ' mm'))}`]; },
-    erklaerung: (p) => ke(() => K.koerper('kugel', 'Stahl', { d: `⌀${p.d}` }, 'Kugel'), () => feder({ s: 30 }, { R: `R = ${p.R} N/mm`, F: 'F' }), 'Die Bewegungsenergie wird ganz in Federarbeit umgewandelt.', T_loes(p), 'W_k = W_Feder: m · v² : 2 = R · s² : 2. Einheiten: R in N/m, s in m.'),
+    erklaerung: (p) => ke(() => K.koerper('kugel', 'Stahl', { d: `⌀${p.d}` }, 'Kugel'), () => feder({ s: 30 }, { R: `R = ${p.R} N/mm`, F: 'F', sLab: 's = ?', sw: 's = ?', Fw: 'F_max', W: 'W_p = W_k' }), 'Die Bewegungsenergie wird ganz in Federarbeit umgewandelt.', T_loes(p), 'W_k = W_Feder: m · v² : 2 = R · s² : 2. Einheiten: R in N/m, s in m.'),
   })),
 ];
 

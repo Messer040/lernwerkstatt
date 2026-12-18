@@ -120,9 +120,17 @@ export function schieb2(p: { s: number }, o: { F?: string; FR?: string; FG?: str
   return gross(s, 16); // am Handy sonst unter 9 px
 }
 
-/** Druckfeder mit Weg s und Kraft-Weg-Diagramm (Dreieck = Federenergie W_p). */
-export function feder(p: { s: number }, o: { F?: string; R?: string; W?: string; sLab?: string; linie?: boolean } = {}) {
-  const s = blatt(280, 'Druckfeder'), y = 110, L0 = 200, k = (L0 * 0.6) / Math.max(p.s, 1), Ls = Math.max(60, L0 - p.s * Math.min(k, 4));
+/**
+ * Druckfeder mit Weg s und Kraft-Weg-Diagramm mit den Werten der Aufgabe.
+ * Die Gerade geht durch (s | F) mit F = R · s. Achsen: s in mm (blau), F in N (magenta).
+ * Fw = Beschriftung der Kraft an der F-Achse (Wert oder «F = ?»), sw = Beschriftung an der s-Achse.
+ * s1 = Vorspannweg: zweiter Punkt auf der Geraden (Beschriftung s1w, F1w).
+ */
+export function feder(p: { s: number }, o: {
+  F?: string; R?: string; W?: string; sLab?: string; linie?: boolean;
+  Fw?: string; sw?: string; s1?: number; s1w?: string; F1w?: string;
+} = {}) {
+  const s = blatt(470, 'Druckfeder mit Kraft-Weg-Diagramm'), y = 110, L0 = 200, k = (L0 * 0.6) / Math.max(p.s, 1), Ls = Math.max(60, L0 - p.s * Math.min(k, 4));
   boden(s, 40, y - 40, 20, 80);
   let d = `M60,${y}`;
   for (let i = 1; i <= 10; i++) d += ` L${60 + (Ls * i) / 10},${y + (i % 2 ? -22 : 22)}`;
@@ -133,16 +141,31 @@ export function feder(p: { s: number }, o: { F?: string; R?: string; W?: string;
   // Masszahl selbst gesetzt (Schrift 17), damit sie am Handy nicht unter 9 px fällt
   massH(s, 60 + Ls, 60 + L0, y + 56, '', y + 30, undefined, { aussen: true });
   txt(s, 60 + Math.max(Ls, L0) + 8, y + 62, o.sLab ?? `s = ${p.s} mm`, { fill: C.L, 'font-size': 17 });
-  const gx = 380, gy = 250, W = 210, Hh = 170;
-  line(s, gx, gy, gx + W + 10, gy, { 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
-  line(s, gx, gy, gx, gy - Hh - 10, { 'marker-end': `url(#${s.getAttribute('data-mid')}D)` });
-  s.append(el('polygon', { points: `${gx},${gy} ${gx + W * 0.85},${gy} ${gx + W * 0.85},${gy - Hh * 0.85}`, fill: C.V, opacity: 0.5, stroke: C.F }));
-  // linie: Beschriftung gehört zur Kennlinie (F = R · s), sonst zur Fläche (Federenergie)
-  if (o.linie) txt(s, gx + W * 0.85 - 8, gy - Hh * 0.85 - 14, o.W ?? 'F = R · s', { 'font-size': 17, 'text-anchor': 'end' });
-  else txt(s, gx + W * 0.6, gy - 20, o.W ?? 'W_p = F · s : 2', { 'font-size': 17, 'text-anchor': 'middle' });
-  txt(s, gx + W + 10, gy + 18, 's', { fill: C.L, 'font-weight': 600, 'font-size': 17 });
-  txt(s, gx - 8, gy - Hh, 'F', { fill: C.F, 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
   if (o.R) txt(s, 30, 34, o.R, { 'font-size': 18 });
+  // Diagramm unter der Feder: Endpunkt (s | F) bei 80 % der Achsen, F = R · s ist eine Ursprungsgerade
+  const gx = 150, gy = 420, W = 400, H = 190, pfeil = `url(#${s.getAttribute('data-mid')}D)`;
+  const px = (x: number) => gx + (W * 0.8 * x) / p.s, py = (x: number) => gy - (H * 0.8 * x) / p.s;
+  const X = px(p.s), Y = py(p.s);
+  if (!o.linie) s.append(el('polygon', { points: `${gx},${gy} ${X},${gy} ${X},${Y}`, fill: C.V, opacity: 0.35 }));
+  line(s, gx, gy, gx + W + 14, gy, { 'marker-end': pfeil });
+  line(s, gx, gy, gx, gy - H - 14, { 'marker-end': pfeil });
+  txt(s, gx + W + 14, gy + 24, 's in mm', { fill: C.L, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'end' });
+  txt(s, gx + 10, gy - H - 4, 'F in N', { fill: C.F, 'font-weight': 600, 'font-size': 17 });
+  txt(s, gx - 8, gy + 22, '0', { 'font-size': 16, 'text-anchor': 'end' });
+  const punkt = (x: number, sw: string, Fw: string) => {
+    const a = px(x), b = py(x);
+    line(s, a, b, a, gy, { stroke: '#777', 'stroke-dasharray': '5 4' });
+    line(s, gx, b, a, b, { stroke: '#777', 'stroke-dasharray': '5 4' });
+    s.append(el('circle', { cx: a, cy: b, r: 4.5, fill: C.F }));
+    txt(s, a, gy + 24, sw, { fill: C.L, 'font-size': 17, 'text-anchor': 'middle' });
+    txt(s, gx - 8, b + 6, Fw, { fill: C.F, 'font-size': 17, 'text-anchor': 'end' });
+  };
+  line(s, gx, gy, X, Y, { stroke: C.F, 'stroke-width': 3 });
+  if (o.s1 && o.s1 < p.s) punkt(o.s1, o.s1w ?? `${o.s1}`, o.F1w ?? 'F_1');
+  punkt(p.s, o.sw ?? `${p.s}`, o.Fw ?? 'F');
+  // linie: Beschriftung gehört zur Kennlinie (F = R · s), sonst zur Fläche (Federenergie)
+  if (o.linie) txt(s, X + 12, Y - 8, o.W ?? 'F = R · s', { 'font-size': 17 });
+  else txt(s, gx + (X - gx) * 0.68, gy - 18, o.W ?? 'W_p = F · s : 2', { 'font-size': 17, 'text-anchor': 'middle' });
   return s;
 }
 
