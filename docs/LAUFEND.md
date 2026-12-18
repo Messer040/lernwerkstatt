@@ -9,6 +9,9 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| R1 Bild-Erklärung: Aufgaben ohne Bild in GPS vertieft (gps2) und GPS-Grundsätze | LW Verbesserungen 3 Agenten (Agent 1) | `faecher/zeichnung/gps-grundsaetze` (gps, gps2) | 18.12. 14:25 | – | Aufgaben ohne draw zählen |
+| R2 Zeichnungslesen mit den Vorlagen Dichtungen (Schnitt, Halbschnitt, Normteile) | LW Verbesserungen 3 Agenten (Agent 2) | `faecher/zeichnung/zeichnungen-lesen` | 18.12. 14:25 | – | Vorlagen ansehen |
+| R3 Schreibweise des Lehrers (ΣM↻ = ΣM↺, ↑F = ↓F) in Drehmoment/Lagerkräfte; Feder-Kennlinie mit Werten | LW Verbesserungen 3 Agenten (Agent 3) | `faecher/physik/drehmoment`, `lagerkraefte`, `faecher/maschinen/federn` | 18.12. 14:25 | – | alte Lösungen in dreh sammeln |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
