@@ -4,6 +4,7 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN2 } from './aufgaben2';
 import { AUFGABEN3 } from './aufgaben3';
 import { AUFGABEN4 } from './aufgaben4';
+import { AUFGABEN5 } from './aufgaben5';
 
 export const gpsGrundsaetze: Kapitel = {
   id: 'gps',
@@ -26,16 +27,19 @@ export const gpsGrundsaetze: Kapitel = {
     { name: 'Grundannahmen', f: 'Toleranzgrenzen = Funktionsgrenzen', g: 'Funktionsgrenzen ohne Unsicherheit bekannt. Innerhalb der Toleranz 100 % Funktion, ausserhalb 0 %.' },
     { name: 'Operator', f: 'Spezifikationsoperator = Operationen in vorgegebener Reihenfolge', g: 'vollständig = keine Mehrdeutigkeit. Funktion → Funktionsoperator (Grundsatz der Funktionsbeherrschung).' },
     { name: 'Abgewandelter Standard (AD)', f: 'in oder nahe dem Zeichnungskopf', g: '«Tolerierung ISO 8015» + Symbol + massgebliches Dokument. Sonst gilt die ISO-Ausgabe, die bei der Zeichnungserstellung die letzte war.' },
+    { name: 'Hüllbedingung Ⓔ prüfen', f: 'Welle: Lehrring ⌀ Höchstmass + Zweipunktmass ≥ Mindestmass', g: 'Bohrung: Lehrdorn-Gutseite ⌀ Mindestmass + Zweipunktmass ≤ Höchstmass' },
+    { name: 'Taylorscher Grundsatz', f: 'Gutlehre: Mass und Form (Paarung) · Ausschusslehre: nur ein Mass', g: 'Grenzrachenlehre: Gutseite prüft nur zwei Punkte, erfüllt Taylor nicht' },
     { name: 'Grössenmassmerkmale', f: '4 Gruppen: örtlich · global · Kombination (E) · Rangordnung', g: 'Rangordnung (SX, SN …) nur als Ergänzung zu örtlichen Merkmalen' },
   ],
   karten: [
     { id: 'grundsaetze', title: 'Grundsätze I', ziel: 'Du erklärst Aufrufen, Normenhierarchie, bestimmende Zeichnung, Geometrieelement, Unabhängigkeit und Dezimaldarstellung.' },
     { id: 'grundsaetze2', title: 'Grundsätze II', ziel: 'Du erklärst Standardfestlegung, Referenzbedingungen, starres Werkstück, Dualität, allgemeine Spezifikation und Verantwortlichkeit.', hilfreich: ['grundsaetze'] },
+    { id: 'huelle', title: 'Hüllbedingung prüfen', ziel: 'Du deutest Ⓔ in der Zeichnung, wählst Lehre oder Zweipunktmessung und entscheidest Gut oder Ausschuss.', hilfreich: ['grundsaetze2'] },
     { id: 'system', title: 'GPS-System und Operatoren', ziel: 'Du kennst die GPS-Matrix, die Grundannahmen beim Lesen, Operatoren und den abgewandelten Standard.', hilfreich: ['grundsaetze2'] },
     { id: 'grossenmass', title: 'Grössenmassmerkmale', ziel: 'Du ordnest Symbole und Namen der Grössenmassmerkmale zu und nennst ihre vier Gruppen.', hilfreich: ['grundsaetze2'] },
   ],
   erkl: ERKL['gps'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN3],
+  aufgaben: [...AUFGABEN, ...AUFGABEN3, ...AUFGABEN5],
 };
 
 export const gpsVertieft: Kapitel = {
