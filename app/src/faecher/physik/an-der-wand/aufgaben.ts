@@ -106,7 +106,7 @@ export const AUFGABEN: Task[] = [
       const S = (p.F * p.a) / p.h;
       return [
         'Drehpunkt in der Kippkante K. Die Anpresskraft geht durch K und fällt weg.',
-        `Momentengleichgewicht: ${eq(f('F_S') + ' · ' + l('h') + ' = ' + f('F') + ' · ' + l('a'))}`,
+        `ΣM↻ = ΣM↺: ${eq(f('F_S') + ' · ' + l('h') + ' = ' + f('F') + ' · ' + l('a'))}`,
         `${eq(f('F_S') + ' = ' + p.F + ' N · ' + p.a + ' mm : ' + p.h + ' mm = ' + f(fmt(S) + ' N'))}`,
         `Zwei Schrauben: ${eq(fmt(S) + ' N : 2 = ' + f(fmt(S / 2) + ' N'))} je Schraube`,
         `Waagrecht: ${eq(f('F_K') + ' = ' + f('F_S') + ' = ' + f(fmt(S) + ' N'))}`,
@@ -141,7 +141,7 @@ export const AUFGABEN: Task[] = [
       const O = (p.FG * p.b) / 2 / p.h;
       return [
         'Drehpunkt im unteren Scharnier. F_U und F_V gehen durch diesen Punkt.',
-        `Momentengleichgewicht: ${eq(f('F_O') + ' · ' + l('h') + ' = ' + f('F_G') + ' · ' + l('b : 2'))}`,
+        `ΣM↻ = ΣM↺: ${eq(f('F_O') + ' · ' + l('h') + ' = ' + f('F_G') + ' · ' + l('b : 2'))}`,
         `${eq(f('F_O') + ' = ' + p.FG + ' N · ' + p.b / 2 + ' mm : ' + p.h + ' mm = ' + f(fmt(O) + ' N'))}`,
         `Waagrecht: ${eq(f('F_U') + ' = ' + f('F_O') + ' = ' + f(fmt(O) + ' N'))}. Oben zieht das Scharnier die Tür zur Wand, unten drückt es sie weg.`,
         `Senkrecht: ${eq(f('F_V') + ' = ' + f('F_G') + ' = ' + f(p.FG + ' N'))}`,
@@ -330,7 +330,7 @@ export const AUFGABEN: Task[] = [
       'h = F_G · b : (2 · F_O)',
     ],
     loesung: (p) => [
-      `Momentengleichgewicht: ${eq(f('F_O') + ' · ' + l('h') + ' = ' + f('F_G') + ' · ' + l('b : 2'))}`,
+      `ΣM↻ = ΣM↺: ${eq(f('F_O') + ' · ' + l('h') + ' = ' + f('F_G') + ' · ' + l('b : 2'))}`,
       `Umstellen: ${eq(l('h') + ' = ' + f('F_G') + ' · ' + l('b : 2') + ' : ' + f('F_O'))}`,
       `Einsetzen: ${eq(l('h') + ' = ' + p.FG + ' N · ' + p.b / 2 + ' mm : ' + p.Fz + ' N = ' + l(fmt(p.h) + ' mm'))}`,
       'Merke: Kleine zulässige Kraft heisst grosser Abstand. Darum liegen Türscharniere weit auseinander.',
@@ -357,7 +357,7 @@ export const AUFGABEN: Task[] = [
       'F_S,neu = F · a : h_neu',
     ],
     loesung: (p) => [
-      `Momentengleichgewicht: ${eq(f('F_S') + ' · ' + l('h') + ' = ' + f('F') + ' · ' + l('a'))}`,
+      `ΣM↻ = ΣM↺: ${eq(f('F_S') + ' · ' + l('h') + ' = ' + f('F') + ' · ' + l('a'))}`,
       `Neu: ${eq(f('F_S') + ' = ' + p.F + ' N · ' + p.a + ' mm : ' + p.hn + ' mm = ' + f(fmt((p.F * p.a) / p.hn) + ' N'))}`,
       `Vorher waren es ${fmt((p.F * p.a) / p.h)} N. Doppelter Hebelarm heisst halbe Kraft.`,
     ],

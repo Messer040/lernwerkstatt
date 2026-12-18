@@ -8,7 +8,7 @@ export const anDerWand: Kapitel = {
   title: 'An der Wand',
   kurz: 'Haken, Konsolen, Türen, Leitern: Kräfte an der Wand',
   formeln: [
-    { name: 'Momentengleichgewicht', f: eq('Σ ' + m('M') + ' = 0'), g: 'Drehpunkt in Gelenk, Kippkante oder Fusspunkt legen' },
+    { name: 'Momentengleichgewicht', f: eq('Σ ' + m('M') + ' = 0') + ' &nbsp;·&nbsp; ' + eq(m('ΣM↻') + ' = ' + m('ΣM↺')), g: 'Drehpunkt in Gelenk, Kippkante oder Fusspunkt legen. An der Tafel: Summe der rechtsdrehenden = Summe der linksdrehenden Momente' },
     { name: 'Kräftegleichgewicht', f: eq('Σ ' + f('F_waagrecht') + ' = 0,  Σ ' + f('F_senkrecht') + ' = 0'), g: 'F in N, jede Richtung einzeln' },
     { name: 'Schräger Zug an der Wand', f: eq(f('F_A') + ' = F · sin α,  ' + f('F_Q') + ' = F · cos α'), g: 'α = Winkel zwischen Seil und Wand' },
     { name: 'Kippen um eine Kante', f: eq(f('F_S') + ' = ' + f('F') + ' · ' + l('a') + ' : ' + l('h')), g: 'a = Hebelarm der Last, h = Hebelarm der Schrauben' },

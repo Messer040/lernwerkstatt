@@ -199,11 +199,11 @@ export const AUFGABEN: Task[] = [
     tipps: () => [
       'Diesmal läuft die Rechnung rückwärts. Beginne mit dem Kräftegleichgewicht.',
       'F_B = F_G − F_A',
-      'Momentengleichgewicht um A: F_B · l = F_G · x. Stelle nach x um.',
+      'ΣM↻ = ΣM↺ um A: F_B · l = F_G · x. Stelle nach x um.',
     ],
     loesung: (p) => [
-      `Kräftegleichgewicht: ${eq(f('F_B') + ' = ' + f('F_G') + ' − ' + f('F_A') + ' = ' + p.FG + ' kN − ' + fmt(p.FA) + ' kN = ' + f(fmt(p.FG - p.FA) + ' kN'))}`,
-      `Momentengleichgewicht um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_G') + ' · ' + l('x'))}`,
+      `↑F = ↓F, also ${eq(f('F_B') + ' = ' + f('F_G') + ' − ' + f('F_A') + ' = ' + p.FG + ' kN − ' + fmt(p.FA) + ' kN = ' + f(fmt(p.FG - p.FA) + ' kN'))}`,
+      `ΣM↻ = ΣM↺ um A: ${eq(f('F_B') + ' · ' + l('l') + ' = ' + f('F_G') + ' · ' + l('x'))}`,
       `Umstellen: ${eq(l('x') + ' = ' + f('F_B') + ' · ' + l('l') + ' : ' + f('F_G') + ' = ' + fmt(p.FG - p.FA) + ' kN · ' + p.l + ' m : ' + p.FG + ' kN')}`,
       `Resultat: ${eq(l('x = ' + fmt(p.x) + ' m'))}`,
       `Kontrolle: A trägt ${fmt((p.FA / p.FG) * 100, 0)} % der Last. Also steht der Lastwagen näher bei A. Das passt: x ist kleiner als l : 2 = ${fmt(p.l / 2)} m.`,
@@ -227,7 +227,7 @@ export const AUFGABEN: Task[] = [
       'F_B = F_G · x : l = F_G : 4. Dann F_A = F_G − F_B.',
     ],
     loesung: (p) => [
-      `Momentengleichgewicht um A: ${eq(f('F_B') + ' = ' + f('F_G') + ' · ' + l('x') + ' : ' + l('l') + ' = ' + p.FG + ' kN : 4 = ' + f(fmt(p.FG / 4) + ' kN'))}`,
+      `ΣM↻ = ΣM↺ um A: ${eq(f('F_B') + ' = ' + f('F_G') + ' · ' + l('x') + ' : ' + l('l') + ' = ' + p.FG + ' kN : 4 = ' + f(fmt(p.FG / 4) + ' kN'))}`,
       `${eq(f('F_A') + ' = ' + f('F_G') + ' − ' + f('F_B') + ' = ' + f(fmt(p.FG * 0.75) + ' kN'))}`,
       'Faustregel: Der Anteil eines Lagers ist der Abstand zum anderen Lager, geteilt durch die ganze Länge.',
     ],
@@ -255,12 +255,12 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: () => [
       'Fährt der Lastwagen von A weg, übernimmt B einen grösseren Anteil.',
-      'Momentengleichgewicht um B: F_A · l = F_G · (l − x₂)',
+      'ΣM↻ = ΣM↺ um B: F_A · l = F_G · (l − x₂)',
       'F_A = F_G · (l − x₂) : l',
     ],
     loesung: (p) => [
       'Der Lastwagen kommt B näher. Darum trägt B mehr und A weniger.',
-      `Momentengleichgewicht um B: ${eq(f('F_A') + ' · ' + l('l') + ' = ' + f('F_G') + ' · (' + l('l') + ' − ' + l('x₂') + ')')}`,
+      `ΣM↻ = ΣM↺ um B: ${eq(f('F_A') + ' · ' + l('l') + ' = ' + f('F_G') + ' · (' + l('l') + ' − ' + l('x₂') + ')')}`,
       `${eq(f('F_A') + ' = ' + p.FG + ' kN · (' + p.l + ' m − ' + fmt(p.x2) + ' m) : ' + p.l + ' m = ' + f(fmt((p.FG * (p.l - p.x2)) / p.l) + ' kN'))}`,
       `Vorher waren es ${fmt((p.FG * (p.l - p.x1)) / p.l)} kN.`,
     ],
@@ -283,7 +283,7 @@ export const AUFGABEN: Task[] = [
     tipps: () => [
       'Prüfe das Resultat mit dem Gefühl: Wer trägt mehr, wenn die Last nahe bei A steht?',
       'Mias Resultat für F_A ist kleiner als die Hälfte von F_G. Das passt nicht zur Lage der Last.',
-      'Momentengleichgewicht um B: F_A · l = F_G · (l − x)',
+      'ΣM↻ = ΣM↺ um B: F_A · l = F_G · (l − x)',
     ],
     loesung: (p) => [
       `Mias Formel liefert die Kraft F_B: ${eq(f('F_B') + ' = ' + f('F_G') + ' · ' + l('x') + ' : ' + l('l') + ' = ' + f(fmt((p.FG * p.x) / p.l) + ' kN'))}`,

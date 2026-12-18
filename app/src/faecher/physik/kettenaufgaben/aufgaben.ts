@@ -372,7 +372,7 @@ export const AUFGABEN: Task[] = [
       'Prüfe die Grössenordnung: Ist a grösser als h, muss F_O grösser sein als F.',
     ],
     loesung: (p) => [
-      `Momentengleichgewicht um U: ${eq(f('F_O') + ' · ' + l('h') + ' = ' + f('F') + ' · ' + l('a'))}`,
+      `ΣM↻ = ΣM↺ um U: ${eq(f('F_O') + ' · ' + l('h') + ' = ' + f('F') + ' · ' + l('a'))}`,
       `${eq(f('F_O') + ' = ' + p.F + ' kN · ' + p.a + ' : ' + p.h + ' = ' + f(fmt(p.v) + ' kN'))}`,
       `Die Ausladung ist ${fmt(p.a / p.h)}-mal so gross wie der Lagerabstand. Darum ist F_O ${fmt(p.a / p.h)}-mal so gross wie F.`,
     ],
