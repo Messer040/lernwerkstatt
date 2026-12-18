@@ -1,9 +1,9 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
-import { federGross, symbolBild, welleProfil } from './bilder';
 
 // Kapitel «Federn und Keilwellen darstellen» nach Tabellenbuch S. 126 (Heilige Bibliothek, Buchtreue). Neu 04.12.2026.
+// Karteikarten (Prüfungsfragen) in zeichnung/karteikarten.ts.
 export const federnKeilwellen: Kapitel = {
   id: 'federn-keilwellen',
   title: 'Federn und Keilwellen darstellen',
@@ -19,13 +19,6 @@ export const federnKeilwellen: Kapitel = {
   karten: [
     { id: 'federn', title: 'Federn darstellen', ziel: 'Du liest und zeichnest Federn in Ansicht, Schnitt und Sinnbild wie im Tabellenbuch.' },
     { id: 'keilwellen', title: 'Keilwellen und Kerbverzahnungen', ziel: 'Du erkennst das Profil am Symbol und an den Linien und liest die Bezeichnung.' },
-  ],
-  begriffe: [
-    { wort: 'Sinnbild (Feder)', erkl: 'Vereinfachte Darstellung einer Feder mit Linien, z. B. Zickzack für die Schraubenfeder.', bild: () => federGross('druckRund') },
-    { wort: 'Tellerfederpaket', erkl: 'Mehrere Tellerfedern zusammen: gleichsinnig (mehr Kraft) oder wechselsinnig (mehr Weg) geschichtet.', bild: () => federGross('paketWechsel') },
-    { wort: 'Keilwelle', erkl: 'Welle mit mehreren Keilen mit geraden Flanken. Überträgt grosse Drehmomente, Nabe axial verschiebbar.', bild: () => welleProfil('keil') },
-    { wort: 'Kerbverzahnung', erkl: 'Profil mit vielen kleinen Zähnen mit schrägen Flanken. Symbol: Trapez.', bild: () => symbolBild('zahn') },
-    { wort: 'Teilkreis (Zahnwelle)', erkl: 'Schmale Strichpunktlinie bei Evolventen- und Kerbverzahnung. Die Keilwelle hat keinen.' },
   ],
   erkl: ERKL['federnKeilwellen'],
   aufgaben: AUFGABEN,

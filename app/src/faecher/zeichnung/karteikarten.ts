@@ -13,6 +13,9 @@ import { welleSpez } from './gps-grundsaetze/bilder14405';
 import { aufnahme321, bezugElement, freiheitsgrade, nurRahmen, vierBezuege } from './bezuege/bilder';
 import { rundlaufBild } from './geometrische-tolerierung/pruefbilder';
 import { z } from '../../core/gps';
+import { aussengewinde, baugruppe, freistich, innengewinde } from './gewinde/bilder';
+import { gaenge, regelFein, saege } from './gewinde/bilder-mw';
+import { federGross, symbolBild, welleProfil } from './federn-keilwellen/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -225,5 +228,56 @@ export const BEGRIFFE_ZEICHNUNG: Record<string, Begriff[]> = {
     q('Wie heissen die sechs möglichen Bewegungen eines Teils im Raum: drei Verschiebungen und drei Drehungen?', 'Freiheitsgrade',
       'Ein Bezugssystem mit drei Bezügen sperrt alle sechs. Der primäre Bezug (Ebene) sperrt schon drei: eine Verschiebung und zwei Drehungen.',
       { bild: () => freiheitsgrade() }),
+  ],
+
+  gewinde: [
+    q('Bei welchem Gewinde zeichnet man den Aussendurchmesser mit breiter und den Kerndurchmesser mit schmaler Volllinie?', 'Aussengewinde (Bolzengewinde)',
+      'In der Stirnansicht ist der Kerndurchmesser ein schmaler ¾-Kreis. Die Schraffur im Schnitt geht bis zum Aussendurchmesser (NA S. 82).',
+      { merk: 'Aussen: aussen breit. Das Material ist dort, wo die breite Linie ist.', falle: 'Die Kante der Fase zeichnet man in der Stirnansicht nicht.', bild: () => aussengewinde({ m: 'M10', b: '20' }) }),
+    q('Bei welchem Gewinde zeichnet man den Kerndurchmesser breit, den Aussendurchmesser schmal und in der Stirnansicht als ¾-Kreis?', 'Innengewinde',
+      'Die Schraffur im Schnitt geht bis zum Kerndurchmesser, also bis zur breiten Linie (NA S. 82). Das Kernloch hat die Bohrspitze 120°.',
+      { merk: 'Innen: innen breit.', falle: 'Nicht die Schraffur nur bis zur schmalen Linie ziehen.', bild: () => innengewinde({ m: 'M10', b: '15', t: '20' }) }),
+    q('Welche Länge des Gewindes schliesst man mit einer breiten Volllinie ab, die bis zum Aussendurchmesser geht?', 'Nutzbare Gewindelänge',
+      'Das ist der Teil, der voll trägt. Den Gewindeauslauf zeichnet man nur, wenn er für die Funktion nötig ist (NA S. 82–83).',
+      { falle: 'Bei verdeckten Gewinden ist auch diese Abschlusslinie eine schmale Strichlinie.' }),
+    q('Bolzen und Innengewinde sind im Schnitt verschraubt gezeichnet. Welche Regel gilt?', 'Aussengewinde verdeckt Innengewinde',
+      'Das eingeschraubte Aussengewinde wird ganz gezeichnet, das Innengewinde nur dort, wo es nicht verdeckt ist. Fase und Auslauf werden weggelassen (NA S. 83).',
+      { merk: 'Volle Teile (Schraube, Bolzen) bleiben auch im Schnitt ungeschnitten.', bild: () => baugruppe() }),
+    q('Wie heisst die Rille am Ende eines Aussengewindes, in der der Gewindestahl ausläuft, damit die Mutter bis an die Schulter geht?', 'Gewindefreistich',
+      'Er ist genormt (Tabellenbuch S. 121: DIN 76, Form A am Aussengewinde, Form D am Innengewinde) und wird vereinfacht bemasst (NA S. 148).',
+      { bsp: 'Klausur Bemassung: Drehteil mit Gewinde und Gewindefreistich nach Norm.', bild: () => freistich('aussen') }),
+    q('Welches metrische Gewinde hat eine kleinere Steigung als das Regelgewinde und nennt die Steigung in der Bezeichnung, z. B. M8×1?', 'Feingewinde',
+      'Beim Regelgewinde steht keine Steigung: M8 hat P = 1,25 mm. Das Feingewinde braucht die Angabe, weil es mehrere gibt.',
+      { merk: 'Linksgewinde bekommt den Zusatz LH, z. B. M10-LH.', bsp: 'Feingewinde für dünnwandige Teile und feine Einstellungen.', bild: () => regelFein({ regel: 'M8', fein: 'M8×1' }) }),
+    q('Tr40×14 (P7): Wie heisst ein Gewinde, dessen Steigung doppelt so gross ist wie die Teilung?', 'Zweigängiges Gewinde',
+      'Zwei Gewindegänge laufen nebeneinander. Steigung Ph = Anzahl Gänge · Teilung P = 2 · 7 = 14 mm.',
+      { merk: 'Ph = n · P. Mehrgängig = schnell verstellen.', falle: 'Bei eingängigen Gewinden sind Steigung und Teilung gleich.', bild: () => gaenge(2, { P: 'P = 7', Ph: 'Ph = 14' }) }),
+    q('Welches unsymmetrische Bewegungsgewinde nimmt in einer Richtung sehr grosse Axialkräfte auf, z. B. bei Pressen?', 'Sägengewinde',
+      'Kurzzeichen S. Eine Flanke ist steil (3°), die andere flach (30°). Die Kraft muss auf die steile Flanke drücken.',
+      { falle: 'Falsch herum eingebaut trägt es viel weniger.', bild: () => saege() }),
+  ],
+
+  'federn-keilwellen': [
+    q('Wie heisst die vereinfachte Darstellung einer Feder nur mit Linien, z. B. als Zickzack?', 'Sinnbild',
+      'Im Tabellenbuch S. 126 gibt es für jede Feder drei Darstellungen: Ansicht, Schnitt und Sinnbild.',
+      { merk: 'Sinnbild = schnell zeichnen, z. B. in Schemas und Zusammenstellungen.', bild: () => federGross('druckRund') }),
+    q('Welche Feder hat im Sinnbild ein enges Zickzack mit Ösen an beiden Enden?', 'Schrauben-Zugfeder',
+      'Sie wird auseinandergezogen. Die Ösen hängen in den Teilen ein.',
+      { bild: () => federGross('zug') }),
+    q('Welche Feder hat im Sinnbild am Ende einen Kreis mit Schenkel? Sie wird verdreht.', 'Schrauben-Drehfeder',
+      'Die Schenkel stützen sich ab. Die Feder erzeugt ein Drehmoment.',
+      { bsp: 'Wäscheklammer, Rückstellfeder an einem Hebel.', bild: () => federGross('dreh') }),
+    q('Mehrere Tellerfedern liegen abwechselnd gegeneinander (> < > <). Wie heisst diese Schichtung?', 'Wechselsinnig geschichtet',
+      'Die Federwege addieren sich: mehr Weg bei gleicher Kraft.',
+      { merk: 'Wechselsinnig = mehr Weg. Gleichsinnig = mehr Kraft.', bild: () => federGross('paketWechsel') }),
+    q('Mehrere Tellerfedern liegen gleich herum ineinander gestapelt. Wie heisst diese Schichtung?', 'Gleichsinnig geschichtet',
+      'Die Kräfte addieren sich: mehr Kraft bei gleichem Weg.',
+      { falle: 'Nicht verwechseln: Gegeneinander gelegt gibt mehr Weg, nicht mehr Kraft.', bild: () => federGross('paketGleich') }),
+    q('Welche Welle hat mehrere Mitnehmer mit geraden Flanken? Ihr Symbol sieht aus wie ein Rechteck.', 'Keilwelle',
+      'Sie überträgt grosse Drehmomente. Die Nabe kann axial verschoben werden, z. B. im Schieberad-Getriebe.',
+      { falle: 'Die Keilwelle hat keinen Teilkreis (keine Strichpunktlinie).', bild: () => welleProfil('keil') }),
+    q('Welches Wellenprofil mit Evolventenflanken oder Kerbverzahnung hat ein Trapez als Symbol und einen Teilkreis als schmale Strichpunktlinie?', 'Zahnwelle',
+      'Viele kleine Zähne mit schrägen Flanken. Im Tabellenbuch S. 126: «Zahnwelle oder Zahnnabe mit Evolventenflanken oder Kerbverzahnung».',
+      { merk: 'Rechteck = gerade Flanken (Keilwelle). Trapez = schräge Flanken (Zahnwelle).', bild: () => symbolBild('zahn') }),
   ],
 };
