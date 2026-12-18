@@ -29,8 +29,8 @@ const K_WARUM: Record<Z.KPos, string> = {
   oring: 'Der kleine schwarze Kreis in der Nut der Muffe: der O-Ring.',
 };
 
-const zk1 = task({
-  id: 'zk1', karte: 'zusammenbau', stufe: 1, familie: 'bild', src: 'nach Machine World 4.10.12 (eigene Zeichnung)',
+const zsb1 = task({
+  id: 'zsb1', karte: 'zusammenbau', stufe: 1, familie: 'bild', src: 'nach Machine World 4.10.12 (eigene Zeichnung)',
   title: 'Teile der Lagerung benennen',
   gen: () => ({ n: ziehe(Z.LPOS, 4), o: reihen() }),
   draw: (p) => Z.lagerung({ nummern: p.n }),
@@ -48,8 +48,8 @@ const PAARE: Paar[] = [
   { f: 'D', gleich: false, warum: 'D hat einen viel engeren Abstand. Das ist die Distanzhülse.' },
 ];
 
-const zk2 = task({
-  id: 'zk2', karte: 'zusammenbau', stufe: 2, familie: 'bild', src: 'NA S. 53 (Schraffuren)',
+const zsb2 = task({
+  id: 'zsb2', karte: 'zusammenbau', stufe: 2, familie: 'bild', src: 'NA S. 53 (Schraffuren)',
   title: 'Gleiche Schraffur, gleiches Teil?',
   gen: () => ({ q: pick(PAARE), o: reihen() }),
   draw: (p) => Z.lagerung({ flaechen: ['A', (p.q as Paar).f] }),
@@ -82,8 +82,8 @@ const ART_WARUM: Record<Art, string> = {
   geschwärzt: 'Schmale Schnittflächen dürfen geschwärzt werden (NA S. 54).',
 };
 
-const zk3 = task({
-  id: 'zk3', karte: 'zusammenbau', stufe: 1, familie: 'bild', src: 'NA S. 51 und 54',
+const zsb3 = task({
+  id: 'zsb3', karte: 'zusammenbau', stufe: 1, familie: 'bild', src: 'NA S. 51 und 54',
   title: 'Geschnitten, ungeschnitten oder geschwärzt?',
   gen: () => ({ n: ziehe(Object.keys(L_ART) as Z.LPos[], 3), o: reihen() }),
   draw: (p) => Z.lagerung({ nummern: p.n }),
@@ -96,8 +96,8 @@ const zk3 = task({
   loesung: (p) => (p.n as Z.LPos[]).map((v, i) => `${i + 1} ${Z.LPOS_NAME[v]}: ${ART_TEXT[L_ART[v]!]}. ${ART_WARUM[L_ART[v]!]}`),
 });
 
-const zk4 = task({
-  id: 'zk4', karte: 'zusammenbau', stufe: 2, familie: 'bild', src: 'NA S. 151 (Fig. 151/1 und 151/4), TB S. 86',
+const zsb4 = task({
+  id: 'zsb4', karte: 'zusammenbau', stufe: 2, familie: 'bild', src: 'NA S. 151 (Fig. 151/1 und 151/4), TB S. 86',
   title: 'Wälzlager und Dichtung vereinfacht',
   gen: () => ({ o: reihen() }),
   draw: () => Z.lagerung({ vereinfacht: true }),
@@ -112,8 +112,8 @@ const zk4 = task({
   loesungsbild: () => Z.lagerung({ nummern: ['lager', 'rwdr'] }),
 });
 
-const zk5 = task({
-  id: 'zk5', karte: 'zusammenbau', stufe: 1, familie: 'bild', src: 'NA S. 50–51 (Halbschnitt)',
+const zsb5 = task({
+  id: 'zsb5', karte: 'zusammenbau', stufe: 1, familie: 'bild', src: 'NA S. 50–51 (Halbschnitt)',
   title: 'Halbschnitt erkennen',
   gen: () => ({ o: reihen() }),
   draw: () => Z.kupplungHalb(),
@@ -136,8 +136,8 @@ const K_STELLEN: KSt[] = [
   { s: 'muffe2', r: 'Teil der Kupplungsmuffe', f: [['Teil der Schiebehülse', 'Die Hülse ist enger und in die andere Richtung schraffiert.'], ['Teil des Steckers', 'Der Stecker ist in die andere Richtung schraffiert.']] },
 ];
 
-const zk6 = task({
-  id: 'zk6', karte: 'zusammenbau', stufe: 2, familie: 'bild', src: 'NA S. 51–54',
+const zsb6 = task({
+  id: 'zsb6', karte: 'zusammenbau', stufe: 2, familie: 'bild', src: 'NA S. 51–54',
   title: 'Stellen in der Kupplung lesen',
   gen: () => ({ st: ziehe(K_STELLEN, 3), o: reihen() }),
   draw: (p) => Z.kupplungHalb({ stellen: (p.st as KSt[]).map((x) => x.s) }),
@@ -156,8 +156,8 @@ const zk6 = task({
   loesungsbild: () => Z.kupplungHalb({ stellen: ['raendel', 'oring', 'kugel', 'muffe2'] }),
 });
 
-const zk7 = task({
-  id: 'zk7', karte: 'zusammenbau', stufe: 2, familie: 'bild', src: 'nach Machine World 4.10.13 (eigene Zeichnung)',
+const zsb7 = task({
+  id: 'zsb7', karte: 'zusammenbau', stufe: 2, familie: 'bild', src: 'nach Machine World 4.10.13 (eigene Zeichnung)',
   title: 'Teile der Kupplung benennen',
   gen: () => ({ n: ziehe(Z.KPOS, 4), o: reihen() }),
   draw: (p) => Z.kupplungHalb({ nummern: p.n }),
@@ -175,8 +175,8 @@ const L_FEHLER: Record<Z.LFehler, string> = {
   schraube: 'Die Zylinderschraube ist geschnitten.',
 };
 
-const zk8 = task({
-  id: 'zk8', karte: 'zusammenbau', stufe: 3, familie: 'fehler', src: 'NA S. 51 und 53',
+const zsb8 = task({
+  id: 'zsb8', karte: 'zusammenbau', stufe: 3, familie: 'fehler', src: 'NA S. 51 und 53',
   title: 'Fehler in der Lagerung finden',
   gen: () => ({ f: pick(Object.keys(L_FEHLER) as Z.LFehler[]), o: reihen() }),
   draw: (p) => Z.lagerung({ fehler: p.f }),
@@ -194,4 +194,4 @@ const zk8 = task({
   loesungsbild: () => Z.lagerung(),
 });
 
-export const ZUSAMMENBAU_TASKS: Task[] = [zk1, zk2, zk3, zk4, zk5, zk6, zk7, zk8];
+export const ZUSAMMENBAU_TASKS: Task[] = [zsb1, zsb2, zsb3, zsb4, zsb5, zsb6, zsb7, zsb8];
