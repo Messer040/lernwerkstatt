@@ -7,6 +7,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Niveau-Check gegen Arbeitsbuch Physik (21.12.2026, Chat «LW N1 Niveau-Check Physik»)
 Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUECHER.md`). Prio-1-Punkte N1–N14 dort in der Tabelle «Wichtigste Vorschläge».
+- [ ] (S) Test gr1 «Punkt vor Strich» (mathe/grundrechnen) schlug am 21.12. einmal im Volllauf fehl, danach 1250 Läufe ohne Fehler. Seltener Zufallsfall: Generator mit vielen Startwerten prüfen.
 - [ ] (S) el16: c in kJ/(kg·K) statt kJ/(kg·°C) (TB).
 - [ ] (S) Aufgaben mit g: «g = 9,81 m/s²» in den Text oder Rückmeldung, wenn mit g = 10 gerechnet wurde (2 % daneben, Toleranz 1,5 %).
 - [ ] (M) Abwechslung allgemein: pro Kapitel mindestens 2 Aufgaben nur mit Text (Skizze selbst), 1 Tabelle oder Kennlinie, 1 «Wert aus dem Tabellenbuch holen». Zuerst Elektro, Wärme, Energie.

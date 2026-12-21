@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
+import { AUFGABEN_ANHALTEWEG } from './anhalteweg';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 30 (Bewegungen) und S. 31 (Geschwindigkeiten an Maschinen).
 export const bewegungen: Kapitel = {
@@ -12,6 +13,8 @@ export const bewegungen: Kapitel = {
   formeln: [
     { name: 'Konstante geradlinige Bewegung', f: eq(w('v') + ' = ' + l('s') + ' : t'), g: 's in m, t in s, v in m/s. Umgestellt: s = v · t und t = s : v' },
     { name: 'Beschleunigte Bewegung (aus dem Stand oder bis zum Stand)', f: eq(w('v') + ' = ' + w('a') + ' · t') + ' &nbsp;·&nbsp; ' + eq(l('s') + ' = ' + w('v') + ' · t : 2 = ' + w('a') + ' · t² : 2'), g: 'v = End- oder Anfangsgeschwindigkeit in m/s, a = Beschleunigung oder Verzögerung in m/s²' },
+    { name: 'Bremsen von v₀ auf v₁ (Trapezfläche)', f: eq('t = (v₀ − v₁) : ' + w('a')) + ' &nbsp;·&nbsp; ' + eq(l('s') + ' = (v₀ + v₁) : 2 · t'), g: 'Weg = Fläche unter der Linie im v-t-Diagramm (Tabellenbuch S. 30). Ohne t: v₁² = v₀² − 2 · a · s' },
+    { name: 'Anhalteweg', f: eq('s_A = ' + w('v') + ' · t_R + ' + w('v') + '² : (2 · ' + w('a') + ')'), g: 'Reaktionsweg (ungebremst) plus Bremsweg. t_R = Reaktionszeit' },
     { name: 'End- oder Anfangsgeschwindigkeit', f: eq(w('v') + ' = √(2 · ' + w('a') + ' · ' + l('s') + ')'), g: 'umgestellt: s = v² : (2 · a). Freier Fall: a = g = 9,81 m/s²' },
     { name: 'Umfangsgeschwindigkeit, Schnittgeschwindigkeit', f: eq(w('v') + ' = π · ' + l('d') + ' · n') + ' &nbsp;·&nbsp; ' + eq(w('v_c') + ' = π · ' + l('d') + ' · n'), g: 'd in m, n in 1/min gibt m/min. Umgestellt: n = v : (π · d) und d = v : (π · n)' },
     { name: 'Winkelgeschwindigkeit', f: eq('ω = 2 · π · n') + ' &nbsp;·&nbsp; ' + eq(w('v') + ' = ω · ' + l('r')), g: 'n in 1/s, ω in 1/s, r = Radius in m' },
@@ -25,7 +28,7 @@ export const bewegungen: Kapitel = {
   ],
   karten: [
     { id: 'gerade', title: 'Geradlinige Bewegung v = s : t', ziel: 'Du rechnest Weg, Zeit und Geschwindigkeit und gleichst m/s, m/min und km/h richtig an.' },
-    { id: 'beschleunigt', title: 'Beschleunigte und verzögerte Bewegung', ziel: 'Du rechnest v = a · t, s = v · t : 2 und v = √(2 · a · s) für Anfahren, Bremsen und freien Fall.', hilfreich: ['gerade'] },
+    { id: 'beschleunigt', title: 'Beschleunigte und verzögerte Bewegung', ziel: 'Du rechnest v = a · t, s = v · t : 2 und v = √(2 · a · s) für Anfahren, Bremsen und freien Fall, bremst von v₀ auf v₁, rechnest den Anhalteweg und liest Fahrten im v-t-Diagramm.', hilfreich: ['gerade'] },
     { id: 'vorschub', title: 'Vorschub beim Drehen, Bohren und Fräsen', ziel: 'Du rechnest v_f = n · f und v_f = n · f_z · z und bestimmst daraus Zeiten und Drehzahlen.', hilfreich: ['gerade'] },
     { id: 'umfang', title: 'Umfangsgeschwindigkeit v = π · d · n', ziel: 'Du rechnest die Geschwindigkeit am Umfang einer drehenden Scheibe, eines Rads oder Werkzeugs und die Winkelgeschwindigkeit ω = 2 · π · n.', hilfreich: ['gerade'] },
     { id: 'drehzahl', title: 'Drehzahl und Durchmesser bestimmen', ziel: 'Du stellst die Formel nach n oder d um und kennst die Höchstdrehzahl einer Schleifscheibe.', hilfreich: ['umfang'] },
@@ -33,5 +36,5 @@ export const bewegungen: Kapitel = {
     { id: 'zusammen', title: 'Zwei Bewegungen zusammen', ziel: 'Du setzt zwei Geschwindigkeiten im rechten Winkel zusammen: Kran und Boot im Fluss.', hilfreich: ['gerade'] },
   ],
   erkl: ERKL['bewegungen'],
-  aufgaben: [...AUFGABEN, ...RB],
+  aufgaben: [...AUFGABEN, ...RB, ...AUFGABEN_ANHALTEWEG],
 };
