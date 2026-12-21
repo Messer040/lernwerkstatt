@@ -11,6 +11,13 @@ Stand: 12.12.2026. Es gab 55 offene «Elias fragen»-Punkte. 47 habe ich selbst 
 - **F2:** Keine Lösungen. → Buchaufgaben selbst rechnen, Bilder im RB-PDF ansehen (Aufgabe A3).
 - **F3:** Nur was im Buch steht. → Keine Temperaturtabelle, h22 fragt weiter nur die Reihenfolge.
 
+## Fragenliste 21.12. (Ja/Nein, mit Bildern)
+Als Seite mit Bildern geschickt (privat: `fragen/fragen-2026-12-21.html` im Repo lernwerkstatt-unterlagen). Q5–Q11 = alte Fragen F16, F10, F12, F7, F4, F5, F6.
+- **Q1** Manometer «Kl. 1,6» = 1,6 % vom Skalenendwert? (mp3, mp5)
+- **Q2** Fahrwiderstandszahl μ_F in jeder Aufgabe angegeben, F_R = μ_F · m · g? (bf1, bf2, bf7)
+- **Q3** Formelzeichen R_m, I_m, U_m, R_p (Arbeitsbuch) und R_V (FKE S. 48)? (mb1–mb7)
+- **Q4** Biegemoment als Betrag ohne Vorzeichen (wie TB)? (bm1–bm4)
+
 ## Offene Fragen (16.12.)
 F4 bis F6 gehören zu den Projektaufgaben in Machine World. Im Buch steht keine Lösung. Frag am besten den Lehrer.
 
@@ -53,7 +60,7 @@ Das kommt erst im 4. Semester oder du weisst es noch nicht. Ich frage wieder, we
 - Qualitätsmanagement: Kommt es an eine Prüfung?
 
 ## Das habe ich selbst entschieden
-Regel (CLAUDE.md): Gerechnet wird nach dem **Tabellenbuch**. Bei Zeichnungsnormen geht der **Normen-Auszug** vor. Verlangt der **Lehrer** in einer Klausur etwas anderes, gilt der Lehrer.
+Regel (CLAUDE.md, Elias 21.12. bestätigt: «wenn Fragen wegen Zahlen gelten Normen-Auszug und Tabellenbuch»): Gerechnet wird nach dem **Tabellenbuch**. Bei Zeichnungsnormen geht der **Normen-Auszug** vor. Verlangt der **Lehrer** in einer Klausur etwas anderes, gilt der Lehrer.
 
 **Sag es mir nur, wenn der Lehrer etwas anderes verlangt:**
 
@@ -72,5 +79,10 @@ Regel (CLAUDE.md): Gerechnet wird nach dem **Tabellenbuch**. Bei Zeichnungsnorme
 | Drehzahlstufe | nächstliegende oder kleinere | Tabellenbuch |
 | Anlassen, Vergüten | 100 … 300 °C, 400 … 650 °C | Tabellenbuch |
 | α legierter Stahl | 0,000 016 1 1/K | Tabellenbuch (passt zur Klausur) |
+| F8 Zahnscheibe (21.12.) | ab 8.8 unwirksam, TopDesign nur Hinweis | Tabellenbuch S. 234 |
+| F9 Splintloch (21.12.) | Abstand nach Tabelle | Tabellenbuch S. 250 |
+| F11 Einschraubtiefe hochfester Stahl (21.12.) | 1,0 · d | Tabellenbuch S. 220 |
+| F13 Einführfase (21.12.) | 2–3 mm, Machine World 2–5 mm nur Hinweis | Unterricht geht vor |
+| F14 Biegen v ≈ 2 · s (21.12.) | nur Schätzhilfe, gerechnet mit Ausgleichswert TB | steht in keinem Buch |
 
 Alle Einzelheiten stehen in `docs/VERBESSERUNGEN.md` bei den abgehakten Punkten («Fragen-Runde 12.12.»). Die Arbeit, die daraus folgt, steht dort als Aufgaben A1–A7.
