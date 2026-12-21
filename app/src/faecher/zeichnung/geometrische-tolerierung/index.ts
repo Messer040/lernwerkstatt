@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { PRUEFUNG } from './pruefung';
+import { EINGESCHLOSSEN } from './eingeschlossen';
 
 export const geometrischeTolerierung: Kapitel = {
   id: 'geotol',
@@ -21,6 +22,7 @@ export const geometrischeTolerierung: Kapitel = {
     { name: 'Rundlauf', f: 'f<sub>L</sub> = A<sub>max</sub> − A<sub>min</sub>', g: 'während einer ganzen Umdrehung; bei mehreren Messebenen zählt die grösste' },
     { name: 'Koaxialität ersatzweise', f: 'Achsenversatz ≈ f<sub>L</sub> : 2 ≤ t<sub>KO</sub> : 2', g: 'gilt ohne grosse Rundheitsfehler; bei Überschreitung genauer messen (Formmessgerät)' },
     { name: 'Planglas', f: '1 Streifen ≈ 0,3 µm', g: 'Abstandsänderung zwischen Messfläche und Glas von einem Interferenzstreifen zum nächsten' },
+    { name: 'Eingeschlossene Merkmale', f: 'Ort ⊃ Richtung ⊃ Form', g: 'Eine Toleranz begrenzt die eingeschlossenen Merkmale mit (Guide S. 100, NA 2.13.1). Eine zusätzliche Zeile dafür nur mit kleinerem Wert. Einfacher Lauf axial schliesst nichts ein, Gesamtlauf axial Ebenheit und Rechtwinkligkeit.' },
     { name: 'Richtwaage', f: 'h = Neigung · L', g: 'Neigung in mm/m (kleinste Anzeige 0,01 mm/m), L in m, h in mm' },
   ],
   karten: [
@@ -30,7 +32,8 @@ export const geometrischeTolerierung: Kapitel = {
     { id: 'verfahren', title: 'Prüfverfahren: Kurzzeichen, Gerade, Ebene', ziel: 'Du kennst t und f mit Index, wertest Geradheit nach der Minimumbedingung aus und nutzt Planglas und Richtwaage.', hilfreich: ['pruefen'] },
     { id: 'rund', title: 'Rundheit, Rundlauf, Koaxialität prüfen', ziel: 'Du rechnest Rundheit im Prisma und Rundlauf, prüfst Koaxialität ersatzweise und spannst funktionsgerecht.', hilfreich: ['verfahren'] },
     { id: 'werkstatt', title: 'Prüfmittel und Anforderungen', ziel: 'Du wählst das passende Prüfmittel und übersetzt Anforderungen in Rahmen.', hilfreich: ['arten'] },
+    { id: 'eingeschlossen', title: 'Eingeschlossene Merkmale', ziel: 'Du weisst, was Ebenheit, Parallelität, Position, Lauf und Ⓔ automatisch mit begrenzen, und erkennst überflüssige Zusatztoleranzen.', hilfreich: ['arten'] },
   ],
   erkl: ERKL['geotol'],
-  aufgaben: [...AUFGABEN, ...PRUEFUNG],
+  aufgaben: [...AUFGABEN, ...PRUEFUNG, ...EINGESCHLOSSEN],
 };
