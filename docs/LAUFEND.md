@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| N5 Anhalteweg, Bremsen von v₀ auf v₁ (NIVEAU_CHECK Block 3) | LW N1 Niveau-Check Physik | `app/src/faecher/physik/bewegungen` | 21.12. 12:10 | – | TB lesen, Aufgaben bauen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
