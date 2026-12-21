@@ -15,8 +15,8 @@ Regeln: Basis bleibt Normen-Auszug und Tabellenbuch (Werte, Formelzeichen). AP =
 ## Wichtigste Vorschläge (Prio 1, Reihenfolge = Vorrang)
 | Nr. | Kapitel | Vorschlag | AP | Bild | Aufwand |
 |---|---|---|---|---|---|
-| N1 | zeichnung/messen | Messabweichung absolut/relativ/% (± 2 % vom Messwert, Klasse 1,6), Drehmomentschlüssel ± 4 % | 12.1 | – | M |
-| N2 | zeichnung/messen | Fehlerfortpflanzung ohne Ableitung (relative Abweichungen addieren, Grenzwerte) | 207/3, 208/1 | – | M |
+| N1 ✅ 21.12. | zeichnung/messen | Messabweichung absolut/relativ/% (± 2 % vom Messwert, Klasse 1,6), Drehmomentschlüssel ± 4 % | 12.1 | – | M |
+| N2 ✅ 21.12. | zeichnung/messen | Fehlerfortpflanzung ohne Ableitung (relative Abweichungen addieren, Grenzwerte) | 207/3, 208/1 | – | M |
 | N3 | elektro/reihenschaltung, parallelschaltung | Messbereich erweitern: Vorwiderstand (3 Aufg.), Shunt (2 Aufg.) | 134–137 | K0669, K0700 | M |
 | N4 | physik/beschleunigung | Karte «Fahrwiderstand»: F_A − F_R = m · a, umgekehrt, Gegenwind | 86–89 | K0594 | M |
 | N5 | physik/bewegungen | Anhalteweg (Reaktion + Bremsen), Bremsen von v₀ auf v₁ | 82, 84/13–14, 85/29 | K0586 | M |

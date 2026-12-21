@@ -9,11 +9,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| N1/N2 Messabweichung in % und Fehlerfortpflanzung (NIVEAU_CHECK Block 4) | LW N1 Niveau-Check Physik | `app/src/faecher/zeichnung/messen` | 21.12. 11:40 | – | Kapitel lesen, Aufgaben bauen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| N1/N2 Messabweichung in % und Fehlerfortpflanzung | LW N1 Niveau-Check Physik | 21.12. 12:40 | Neue Karte `zeichnung/messen` «Abweichung in Prozent und Fehlerfortpflanzung»: mp1–mp9 (A und A_rel, ± % Drehmomentschlüssel, Manometer-Klasse, G aus TB S. 284 holen, Fehler finden, Kettenmass, M = F · r, Würfel-Dichte mit a³, Kopfrechnen), 5 Formeln, 4 Begriffe, Bilder Manometer (Blueprint) und Absatzwelle; Tests grün, Bild-Check ohne Funde |
 | N1 Niveau-Check Physik/Elektro/Festigkeit/Wärme/Messen gegen Arbeitsbuch Physik | LW N1 Niveau-Check Physik | 21.12. 11:35 | `docs/NIVEAU_CHECK.md`: Stufe 1–2 passen, ~40 Stichproben ohne Fehler; obere Stufe, Abwechslung (Text ohne Bild, Tabellen, Kennlinien) und Lücken (Messbereich, Fahrwiderstand, Messabweichung %, Wärmeübertragung, Gasgesetz) fehlen; 14 Prio-1-Vorschläge N1–N14, Listen pro Paket P61–P65 |
 | A13 Fall-Aufgaben: Baugruppe durch mehrere Kapitel | LW A13 Fall-Aufgaben | 21.12. 10:15 | Neues Kapitel Maschinentechnik «Fall-Aufgaben» fa1 Förderband-Antrieb, fa2 Seilwinde, fa3 Getriebewelle (Lagerkräfte, M_b), fa4 Scheibenkupplung (F_V, Gewinde, M_A); eigene Bilder nach Referenzen aus dem Bildkatalog; Tests grün (je 2000 Läufe), Bild-Check ohne Funde |
 | R1 Bild-Erklärung: Aufgaben ohne Bild in GPS-Grundsätze (gps) und GPS vertieft (gps2) | LW Verbesserungen 3 Agenten (Agent 1) | 18.12. 14:51 | 68 Aufgaben bekamen ein eigenes Bild (gps 25 → 0, gps2 43 → 0 ohne Bild): Zeichnungsblatt mit Schriftfeld, Welle/Bohrung mit Mass-Spezifikation und Indikator, Messreihe, Spanne, Lochbild, Bezugssystem u. a. in `bilderGrund.ts`/`bilderVertieft.ts`; Bild-Check (1–4) ohne Funde; Rest anderer Kapitel bleibt im Punkt offen |

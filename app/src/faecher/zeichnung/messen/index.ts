@@ -3,19 +3,25 @@ import type { Kapitel } from '../../../core/types';
 import { messschraube, messuhrVergleich, schaltTaster } from '../messtechnik';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_WINKEL } from './winkel';
+import { AUFGABEN_PROZENT } from './prozent';
 import { endmassKombi, fuehlhebel, messschieber, unsicherBand } from './bilder';
 
 // Formelzeichen und Begriffe wie Fachkunde Metall 58. Aufl. S. 13–42 (Abgleich P11, 05.12.2026).
 export const messen: Kapitel = {
   id: 'messen',
   title: 'Messen und Prüfen',
-  kurz: 'Grundbegriffe, Messabweichungen und Messunsicherheit, Endmasse und Lehren, Messschieber, Messschraube, Messuhr und Fühlhebel, pneumatisch und optisch messen, Koordinatenmessgerät',
+  kurz: 'Grundbegriffe, Messabweichungen und Messunsicherheit, Abweichung in Prozent und Fehlerfortpflanzung, Endmasse und Lehren, Messschieber, Messschraube, Messuhr und Fühlhebel, pneumatisch und optisch messen, Koordinatenmessgerät',
   formeln: [
     { name: 'Messspanne', f: 'Messspanne = Endwert − Anfangswert', g: 'des Messbereichs. Kleinster Schritt: Skalenteilungswert Skw (Strichskale), Ziffernschrittwert Zw (digital), Noniuswert Now' },
     { name: 'Systematische Messabweichung', f: 'A_s = x_a − x_r', g: 'x_a = angezeigter Wert, x_r = richtiger Wert (z. B. Endmass)' },
     { name: 'Korrektionswert', f: 'K = −A_s', g: 'berichtigtes Messergebnis y = x + K (x = Messwert oder Mittelwert x̄)' },
     { name: 'Messunsicherheit', f: 'u_c = √(u_1² + u_2² + … + u_n²)', g: 'erweiterte Messunsicherheit U = 2 · u_c (Vertrauensniveau 95 %)' },
     { name: 'Vollständiges Messergebnis', f: 'Y = y ± U', g: 'der wahre Wert liegt mit 95 % zwischen y − U und y + U' },
+    { name: 'Relative Messabweichung', f: 'A_rel = A : x_r · 100 %', g: 'A = x_a − x_r (absolut, mit Einheit). In % macht man Geräte mit verschiedenem Messbereich vergleichbar (Arbeitsbuch Physik 12.1).' },
+    { name: 'Fehlergrenze G (TB S. 284)', f: 'x_a − G ≤ wahrer Wert ≤ x_a + G', g: 'Höchstwert der Messabweichung eines Geräts, symmetrisch, ohne Vorzeichen. Messschieber digital G = 20 µm, Bügelmessschraube G = 4 µm' },
+    { name: 'Klasse (Zeigergerät)', f: 'G = Klasse % · Skalenendwert', g: 'z. B. Manometer Kl. 1,6, 0–16 bar: G = 0,256 bar überall auf der Skala. Darum im oberen Teil der Skala messen.' },
+    { name: 'Fehlerfortpflanzung: + und −', f: 'G_Resultat = G_1 + G_2', g: 'bei Summe und Differenz die absoluten Fehlergrenzen addieren (ungünstigster Fall), auch bei der Differenz' },
+    { name: 'Fehlerfortpflanzung: · und :', f: 'ΔM/M = ΔF/F + Δr/r', g: 'bei Produkt und Quotient die relativen Abweichungen (in %) addieren. Potenz a³: 3 · Δa/a' },
     { name: 'Messmittelfähigkeit', f: 'U ≤ U_zul = 0,1 · T', g: 'Werkstatt: U ≈ 1 Skw (mechanische), U ≈ 3 Zw (elektronische Handmessgeräte)' },
     { name: 'Noniuswert', f: 'Now = 1 mm : n', g: '1/20-Nonius: 39 mm in 20 Teile → 0,05 mm; 1/50-Nonius: 49 mm in 50 Teile → 0,02 mm' },
     { name: 'Skalenteilungswert Messschraube', f: 'Skw = P : n', g: 'P = Steigung der Messspindel (meist 0,5 mm), n = Teilstriche der Skalentrommel (meist 50) → 0,01 mm' },
@@ -31,6 +37,7 @@ export const messen: Kapitel = {
   karten: [
     { id: 'grund', title: 'Grundbegriffe', ziel: 'Du unterscheidest subjektives Prüfen, Messen und Lehren und kennst Messspanne, Skalenteilungswert, Kalibrieren und Justieren.' },
     { id: 'abweichung', title: 'Messabweichungen und Messunsicherheit', ziel: 'Du rechnest A_s, K, y und U und entscheidest, ob ein Messmittel fähig ist.', hilfreich: ['grund'] },
+    { id: 'prozent', title: 'Abweichung in Prozent und Fehlerfortpflanzung', ziel: 'Du rechnest Abweichungen in Prozent, nutzt Fehlergrenze und Klasse und bestimmst, wie genau ein gerechnetes Resultat ist.', hilfreich: ['abweichung'] },
     { id: 'lehren', title: 'Endmasse und Lehren', ziel: 'Du stellst Endmasskombinationen zusammen und erklärst Grenzlehren nach Taylor.' },
     { id: 'schieber', title: 'Messschieber', ziel: 'Du liest den Nonius ab, rechnest den Noniuswert und misst richtig mit dem Messschieber.' },
     { id: 'schraube', title: 'Bügelmessschraube', ziel: 'Du liest die Messschraube auf 0,01 mm ab und erklärst Skalenteilungswert und Ratsche.' },
@@ -52,6 +59,10 @@ export const messen: Kapitel = {
     { wort: 'zufällige Messabweichung', erkl: 'Unbekannt schwankende Abweichung, z. B. schwankende Messkraft. Macht den Messwert unsicher, lässt sich nicht ausgleichen.', frage: 'Welche Art Messabweichung macht den Messwert unsicher und lässt sich nicht ausgleichen?' },
     { wort: 'Korrektionswert', erkl: 'K = −A_s. Man zählt ihn zum Messwert, um die systematische Abweichung auszugleichen: y = x + K.', frage: 'Wie heisst der Wert K, den man zum Messwert addiert, um eine bekannte Abweichung auszugleichen?' },
     { wort: 'Messunsicherheit', erkl: 'Bereich um das Messergebnis, in dem der wahre Wert liegt. Erweitert: U = 2 · u_c (95 %).', frage: 'Wie heisst der Kennwert U, der angibt, wie weit der wahre Wert vom Messergebnis entfernt sein kann?', bild: () => unsicherBand({ gu: 20, go: 20.03, U: 0.003 }) },
+    { wort: 'relative Messabweichung', erkl: 'Messabweichung geteilt durch den richtigen Wert, meist in Prozent: A_rel = A : x_r · 100 %. Gleiche Abweichung in mm ist bei kleinen Teilen relativ grösser.', frage: 'Wie heisst die Messabweichung, die man durch den richtigen Wert teilt und in Prozent angibt?' },
+    { wort: 'Fehlergrenze', erkl: 'Kurz G. Höchstwert der Messabweichung eines Messgeräts, symmetrisch und ohne Vorzeichen (TB S. 284). Digitaler Messschieber: G = 20 µm.', frage: 'Wie heisst der Höchstwert der Messabweichung, den ein Messgerät an keiner Stelle überschreiten darf (Kurzzeichen G)?' },
+    { wort: 'Klasse', erkl: 'Bei Zeigergeräten (Manometer, Messinstrumente) steht «Kl. 1,6» auf dem Zifferblatt: Die Fehlergrenze ist 1,6 % vom Skalenendwert, auf der ganzen Skala.', frage: 'Welche Angabe auf dem Zifferblatt eines Manometers nennt die Fehlergrenze in Prozent vom Skalenendwert?', falle: 'Nicht Prozent vom Messwert! Bei kleiner Anzeige ist der Anteil viel grösser.' },
+    { wort: 'Fehlerfortpflanzung', erkl: 'Wie die Abweichungen gemessener Werte ein gerechnetes Resultat ungenau machen. Plus/minus: absolute Abweichungen addieren. Mal/geteilt: relative Abweichungen addieren.', frage: 'Wie heisst es, wenn sich die Messabweichungen auf ein daraus berechnetes Resultat übertragen?' },
     { wort: 'Messmittelfähigkeit', erkl: 'Ein Messmittel ist fähig, wenn seine Messunsicherheit höchstens 10 % der Toleranz ist: U ≤ 0,1 · T.', frage: 'Wie heisst die Eigenschaft eines Messmittels, wenn U höchstens 10 % der Toleranz ist?' },
     { wort: 'Kalibrieren', erkl: 'Die Abweichung eines Messgeräts vom richtigen Wert ermitteln und festhalten. Am Gerät wird nichts verändert.', frage: 'Wie heisst es, wenn man die Abweichungen eines Messgeräts nur feststellt und festhält, ohne es zu verändern?', falle: 'Nicht verwechseln mit Justieren: Dort wird das Gerät verstellt.' },
     { wort: 'Justieren', erkl: 'Ein Messgerät so verstellen, dass seine Abweichungen möglichst klein werden.', frage: 'Wie heisst es, wenn man ein Messgerät verstellt, damit seine Abweichungen möglichst klein werden?' },
@@ -67,5 +78,5 @@ export const messen: Kapitel = {
     { wort: 'Bezugstemperatur', erkl: 'Alle Masse einer Zeichnung gelten bei 20 °C.', frage: 'Bei welcher Temperatur gelten die Masse auf einer technischen Zeichnung?', merk: '20 °C. Warme Teile erst abkühlen lassen.' },
   ],
   erkl: ERKL['messen'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_WINKEL],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_WINKEL, ...AUFGABEN_PROZENT],
 };

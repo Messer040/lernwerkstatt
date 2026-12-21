@@ -1,7 +1,7 @@
 // Bilder für «Messen und Prüfen» (Paket P11, FK S. 13–42). Eigene Zeichnungen, keine Buchbilder.
 // Geräte im Stil «Blueprint» (docs/STIL_BLUEPRINT.md), Rechenbilder im weissen Stil (Längen blau).
 import { BP, bpBlatt, e, hilfslinie, mass, metall, titel } from '../../../core/draw/blueprint';
-import { C, blatt, el, line, massH, ref, txt, strichpunkt } from '../../../core/draw/svg';
+import { C, blatt, el, line, massH, mittellinie, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { NONIUS_L } from './rechnen';
 
@@ -234,5 +234,61 @@ export function summenTaster(o: { A: string; B: string }): S {
   titel(s, cx + 40, 294, o.B, { 'font-size': 22, 'text-anchor': 'start', roh: 1, fill: BP.L });
   titel(s, 450, 166, '+ = Bolzen', { 'font-size': 19, 'text-anchor': 'start', roh: 1, fill: BP.TEXT2 });
   titel(s, 450, 192, 'geht hinein', { 'font-size': 19, 'text-anchor': 'start', roh: 1, fill: BP.TEXT2 });
+  return s;
+}
+
+/**
+ * Manometer mit Bogenskala (270°), Klassenzeichen und Zeiger. Eigenes Motiv im Stil Blueprint.
+ * Referenz für Skala und Klassenzeichen: K0687 (Mehrbereichs-Messgerät), K0539 (Plattenfeder-Manometer).
+ */
+export function manometer(o: { ende: number; klasse: string; wert?: number; einheit?: string; titelText?: string }): S {
+  const s = bpBlatt(360, o.titelText ?? 'Manometer');
+  const cx = 320, cy = 192, R = 132;
+  titel(s, cx, 34, o.titelText ?? 'Manometer', { 'font-size': 20 });
+  s.append(e('circle', { cx, cy, r: R + 14, fill: 'none', stroke: '#c9ccd2', 'stroke-width': 12 }));
+  s.append(e('circle', { cx, cy, r: R + 4, fill: '#f6f7f9', stroke: '#7d8088', 'stroke-width': 2 }));
+  const E = o.ende;
+  const gross = E <= 6 ? 1 : E <= 10 ? 1 : E <= 16 ? 2 : E <= 40 ? 5 : 10;
+  const klein = gross / (gross === 1 || gross === 10 ? 5 : gross === 2 ? 4 : 5);
+  const ang = (v: number) => ((225 - (270 * v) / E) * Math.PI) / 180;
+  const P = (v: number, r: number) => [cx + r * Math.cos(ang(v)), cy - r * Math.sin(ang(v))];
+  for (let i = 0; i <= Math.round(E / klein); i++) {
+    const v = i * klein;
+    const g = Math.abs(v / gross - Math.round(v / gross)) < 1e-9;
+    const [x1, y1] = P(v, R - (g ? 20 : 11));
+    const [x2, y2] = P(v, R - 2);
+    s.append(e('line', { x1, y1, x2, y2, stroke: DUNKEL, 'stroke-width': g ? 2.4 : 1.2 }));
+    if (g) {
+      const [tx, ty] = P(v, R - 38);
+      const t = e('text', { x: tx, y: ty + 7, 'text-anchor': 'middle', 'font-size': 20, fill: DUNKEL, 'font-family': 'sans-serif', 'font-weight': 600 });
+      t.textContent = fmt(v, 0);
+      s.append(t);
+    }
+  }
+  const t1 = e('text', { x: cx, y: cy + 52, 'text-anchor': 'middle', 'font-size': 22, fill: DUNKEL, 'font-family': 'sans-serif', 'font-weight': 700 });
+  t1.textContent = o.einheit ?? 'bar';
+  const t2 = e('text', { x: cx, y: cy + 84, 'text-anchor': 'middle', 'font-size': 19, fill: '#1d5a9e', 'font-family': 'sans-serif', 'font-weight': 700 });
+  t2.textContent = `Kl. ${o.klasse}`;
+  s.append(t1, t2);
+  if (o.wert !== undefined) {
+    const [px, py] = P(o.wert, R - 16);
+    s.append(e('line', { x1: cx, y1: cy, x2: px, y2: py, stroke: '#c2185b', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  }
+  s.append(e('circle', { cx, cy, r: 9, fill: '#3a3d44' }));
+  return s;
+}
+
+/**
+ * Absatzwelle mit zwei Teillängen und Gesamtlänge (Kettenmass). Rechenbild im weissen Stil (Längen blau).
+ */
+export function absatzKette(o: { a: string; b: string; L: string }): S {
+  const s = blatt(300, 'Absatzwelle: Teillängen und Gesamtlänge');
+  const x0 = 110, xa = 330, xe = 530, yM = 150;
+  s.append(el('rect', { x: x0, y: yM - 55, width: xa - x0, height: 110, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
+  s.append(el('rect', { x: xa, y: yM - 35, width: xe - xa, height: 70, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
+  mittellinie(s, x0 - 25, yM, xe + 25, yM);
+  massH(s, x0, xa, 245, o.a, yM + 55);
+  massH(s, xa, xe, 245, o.b, yM + 35);
+  massH(s, x0, xe, 55, o.L, yM - 55, yM - 35);
   return s;
 }
