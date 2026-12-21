@@ -70,6 +70,7 @@ import { kegel } from './maschinen/kegel';
 import { pressverband } from './maschinen/pressverband';
 import { schrauben } from './maschinen/schrauben';
 import { welleNabe } from './maschinen/welle-nabe';
+import { fallAufgaben } from './maschinen/fall-aufgaben';
 import { fuegen } from './maschinen/fuegen';
 import { WISSEN as W_FG } from './maschinen/fuegen/extra';
 import { gpsGrundsaetze, gpsVertieft } from './zeichnung/gps-grundsaetze';
@@ -162,8 +163,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'maschinen',
     title: 'Maschinentechnik',
-    kurz: 'Zahnräder, Getriebearten, Übersetzung, Riemen und Ketten, Kupplungen, Wellen, Lager, Führungen, Federn, Dämpfung, Dichtungen, Kegel, Pressverband und Nieten, Schraubenverbindungen, Welle-Nabe-Verbindungen und Stifte, Fügen (Schweissen, Löten, Kleben)',
-    kapitel: [getriebearten, zahnrad, uebersetzung, riemenKetten, kupplungen, wellen, lagerarten, fuehrungen, federn, daempfung, dichtungen, kegel, pressverband, schrauben, welleNabe, fuegen],
+    kurz: 'Zahnräder, Getriebearten, Übersetzung, Riemen und Ketten, Kupplungen, Wellen, Lager, Führungen, Federn, Dämpfung, Dichtungen, Kegel, Pressverband und Nieten, Schraubenverbindungen, Welle-Nabe-Verbindungen und Stifte, Fügen (Schweissen, Löten, Kleben), Fall-Aufgaben (Baugruppen durchrechnen)',
+    kapitel: [getriebearten, zahnrad, uebersetzung, riemenKetten, kupplungen, wellen, lagerarten, fuehrungen, federn, daempfung, dichtungen, kegel, pressverband, schrauben, welleNabe, fuegen, fallAufgaben],
     wissen: [...WISSEN_MASCHINEN, ...W_FG],
   },
   {

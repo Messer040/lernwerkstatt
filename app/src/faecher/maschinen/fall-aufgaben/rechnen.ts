@@ -1,0 +1,47 @@
+// Rechenkerne der Fall-Aufgaben (A13, 21.12.2026). Alle Resultate der Aufgaben kommen von hier.
+// Tabellenwerte aus den Einzelkapiteln übernommen (gleiche Quelle, gleiche Werte):
+//   Passfeder DIN 6885-1: welle-nabe/rechnen.ts (Tabellenbuch S. 253)
+//   Drehmoment und Übersetzung: M = 9550 · P : n (P in kW, n in 1/min), M_2 = M_1 · i · η (Kapitel «Übersetzung»)
+import { feder, nennlaenge, type Feder } from '../welle-nabe/rechnen';
+
+export const G9 = 9.81;
+
+/** Drehmoment M in N·m aus P in kW und n in 1/min. */
+export const moment = (P: number, n: number) => (9550 * P) / n;
+/** Umfangskraft F_u = 2 · M : d (M in N·m, d in mm, Ergebnis in N). */
+export const umfangskraft = (M: number, d: number) => (2 * M * 1000) / d;
+/** Rillenkugellager Reihe 62 zur Bohrung d (ab 20 mm: Kennzahl = d : 5). */
+export const lager62 = (d: number) => `62${String(d / 5).padStart(2, '0')}`;
+
+// ---------- Fall 1: Antriebswelle mit Kettenrad ----------
+export interface Antrieb { P: number; n: number; d: number; Re: number; v: number }
+
+export function antriebK(p: Antrieb) {
+  const f: Feder = feder(p.d);
+  const M = moment(p.P, p.n);
+  const Fu = umfangskraft(M, p.d);
+  const pz = p.Re / p.v;
+  const htr = f.h - f.t1;
+  const ltr = Fu / (pz * htr);
+  const lMin = ltr + f.b; // Form A: l = l_tr + b
+  const l = nennlaenge(lMin, f);
+  return { f, M, Fu, pz, htr, ltr, lMin, l, lager: lager62(p.d) };
+}
+
+// ---------- Fall 2: Seilwinde ----------
+export interface Winde { m: number; dT: number; v: number; z1: number; z2: number; eta: number }
+/** Normleistungen von Drehstrommotoren in kW (Auswahl). */
+export const MOTOREN = [0.37, 0.55, 0.75, 1.1, 1.5, 2.2, 3, 4, 5.5, 7.5, 11];
+
+export function windeK(p: Winde) {
+  const FG = p.m * G9; // N
+  const MT = (FG * p.dT) / 2000; // N·m, d_T in mm
+  const i = p.z2 / p.z1;
+  const MM = MT / (i * p.eta);
+  const nT = p.v / (Math.PI * (p.dT / 1000)); // v in m/min → 1/min
+  const nM = nT * i;
+  const PM = (MM * 2 * Math.PI * nM) / 60 / 1000; // kW
+  const P2 = (FG * p.v) / 60 / 1000; // Hubleistung in kW
+  const motor = MOTOREN.find((x) => x >= PM - 1e-9)!;
+  return { FG, MT, i, MM, nT, nM, PM, P2, motor };
+}

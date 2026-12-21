@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| A13 Fall-Aufgaben | LW A13 Fall-Aufgaben | `faecher/maschinen/fall-aufgaben` | 21.12. 09:05 | – | Kapitel anlegen, Fall 1 Förderband-Antrieb |
+| A13 Fall-Aufgaben | LW A13 Fall-Aufgaben | `faecher/maschinen/fall-aufgaben` | 21.12. 09:05 | 21.12. 09:26: Kapitel angelegt, fa1 Förderband-Antrieb, fa2 Seilwinde (eigene Bilder nach Referenzen K0213/K0062/K0292), Tests grün | Fall 3 Getriebewelle mit Lagerkräften, Fall 4 Flanschkupplung mit Schrauben; Elias-Rückmeldung abwarten |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
