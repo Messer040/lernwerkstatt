@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| N1 Niveau-Check Physik/Elektro/Festigkeit gegen Arbeitsbuch Physik 2018 (nur Analyse, Bericht `docs/NIVEAU_CHECK.md`) | LW N1 Niveau-Check Physik | `docs/` (kein App-Code) | 21.12. 11:00 | – | 5 Agenten vergleichen Kapitel mit AP, dann Bericht |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
