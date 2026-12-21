@@ -115,7 +115,7 @@ export function draht(o: {
 }
 
 /** Verlängerungskabel: Hin- und Rückleiter, Last rechts. stufe 1: beide Leiter orange (2 · l). */
-export function leitung(o: { l: string; A: string; I?: string; stufe?: number; ergebnis?: string; last?: string }) {
+export function leitung(o: { l: string; A: string; I?: string; stufe?: number; ergebnis?: string; last?: string; quelle?: string }) {
   const h = o.ergebnis ? 300 : 260;
   const s = blatt(h, 'Verlängerungskabel');
   const YT = 80, YB = 170, XL = 110, XR = 480;
@@ -123,7 +123,7 @@ export function leitung(o: { l: string; A: string; I?: string; stufe?: number; e
   const st: Record<string, string | number> = hin ? { stroke: C.V, 'stroke-width': 4 } : { stroke: C.INK, 'stroke-width': 3 };
   // Steckdose
   s.append(el('rect', { x: XL - 70, y: YT - 10, width: 60, height: YB - YT + 20, rx: 8, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
-  txt(s, XL - 40, (YT + YB) / 2 + 5, '230 V', { ...mitte, 'font-size': 16, ...fett });
+  txt(s, XL - 40, (YT + YB) / 2 + 5, o.quelle ?? '230 V', { ...mitte, 'font-size': 16, ...fett });
   line(s, XL - 10, YT, XR, YT, st);
   line(s, XL - 10, YB, XR, YB, st);
   if (hin) {

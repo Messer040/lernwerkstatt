@@ -2,6 +2,7 @@
 import type { Kapitel } from '../../../core/types';
 import { eq, l as sp, m as st, v as le } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_HERLEITEN } from './herleiten';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 
 export const elektroLeistung: Kapitel = {
@@ -10,7 +11,7 @@ export const elektroLeistung: Kapitel = {
   kurz: 'P = U · I, Arbeit in kW·h, Stromkosten, Wechsel- und Drehstrom, Motor und Wirkungsgrad, Transformator',
   formeln: [
     { name: 'Leistung bei Gleich- oder Wechselstrom', f: eq(`${le('P')} = ${sp('U')} · ${st('I')}`), g: 'P in W, U in V, I in A. Gleichstrom: immer. Wechselstrom: nur bei ohmscher Belastung (Wärmegeräte). 1 W = 1 V · 1 A' },
-    { name: 'Leistung mit Widerstand', f: eq(`${le('P')} = ${st('I')}² · R`) + ' · ' + eq(`${le('P')} = ${sp('U')}² : R`), g: 'R in Ω. In Reihe ist I gleich, parallel ist U gleich' },
+    { name: 'Leistung mit Widerstand', f: eq(`${le('P')} = ${st('I')}² · R`) + ' · ' + eq(`${le('P')} = ${sp('U')}² : R`), g: 'R in Ω. In Reihe ist I gleich, parallel ist U gleich. Herleitung: in P = U · I für I = U : R oder für U = I · R einsetzen' },
     { name: 'Leistung bei Drehstrom', f: eq(`${le('P')} = √3 · ${sp('U')} · ${st('I')}`), g: 'ohmsche Belastung. U = Leiterspannung (400 V)' },
     { name: 'Wirkleistung bei Wechselstrom', f: eq(`${le('P')} = ${sp('U')} · ${st('I')} · cos φ`), g: 'cos φ = Leistungsfaktor (Phasenverschiebung φ durch Spulen), zum Beispiel bei Motoren' },
     { name: 'Wirkleistung bei Drehstrom', f: eq(`${le('P')} = √3 · ${sp('U')} · ${st('I')} · cos φ`), g: 'Drehstrommotor am Netz 400 V. √3 = Verkettungsfaktor' },
@@ -31,5 +32,5 @@ export const elektroLeistung: Kapitel = {
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_HERLEITEN],
 };
