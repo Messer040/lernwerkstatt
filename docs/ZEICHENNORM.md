@@ -71,11 +71,20 @@ Regel (Elias 12.12.): **Bei Widerspruch gilt immer der Normen-Auszug.**
 - Kraft-, Momenten- und Bewegungspfeile sind keine Normlinien. Sie bleiben dicker.
 - Strichpunktlinie (seit 17.12.): `strichpunkt(len)` in `svg.ts`, genutzt von `mittellinie()`, Teilkreis in `zahnrad()`, `radSchnitt()` und den GPS-Zweipunktlinien. d = Linienbreite im Bild (schmal 1). Langer Strich 24 d, Lücke 3 d (TB S. 68). Der Punkt ist am Bildschirm 2 Einheiten lang (Norm < 0,5 d wäre am Handy unsichtbar). Die Linie beginnt und endet mit einem Strich; die Striche werden gestreckt oder gestaucht, damit das aufgeht. So hat auch eine kurze Linie mindestens einen Punkt. Unter 12 Einheiten wird sie voll gezeichnet (TB S. 68: kurze Mittellinien als schmale Volllinie). Kreise: ganze Anzahl Folgen auf dem Umfang. NA Fig. 41/1 nennt keine Längen, zeigt aber dieselbe Form (lange Striche, kurze Punkte).
 
+## Drehteile in der Ansicht: Kante an jedem Absatz (Elias 21.12., Fehler kam mehrmals vor)
+- Eine abgesetzte Welle (Bolzen, Zapfen, Werkzeugschaft) hat an jedem Absatz eine ebene Ringfläche, die Schulter.
+- In der Ansicht ist die Schulter eine **sichtbare Körperkante: breite Volllinie über den ganzen grösseren Durchmesser**, von Mantellinie zu Mantellinie, quer durch das Teil.
+- Falsch: nur den Umriss als ein Polygon zeichnen. Dann fehlen die Kanten innen.
+- Umsetzung: Wellen in der Zeichnungstechnik mit `d.welle(punkte)` zeichnen (`zeichnung/gps-werkstatt/bilder.ts`). Die Methode ergänzt die Kanten selbst. In anderen Bildern nach dem Umriss eine `line()` pro Absatz setzen.
+- Gilt nicht für prismatische Teile (Platten, Nuten, Stufen in einem Block): Dort ist der Umriss allein richtig.
+- Der Bild-Check (Punkt 4) findet fehlende Absatzkanten automatisch.
+
 ## Bild-Check
 `cd app && npm run bildcheck` öffnet die Galerie (`#/galerie`) in Chromium mit den Startwerten 1, 2 und 3. Er prüft:
 1. **Überlappung:** Zwei Texte überlappen, wenn ihre Rahmen sich mehr als 12 % der kleineren Fläche decken. Gemessen wird ohne den Leerraum über und unter der Schrift (je 15 % der Zeilenhöhe, bei gedrehtem Text links und rechts). So gelten zweizeilige Texte nicht als Fehler.
 2. **Schrift am Handy:** Bei 390 px Breite muss jeder Text mindestens 9 px Schriftgrad haben (≈ 6,4 px Versalhöhe). Grund: Der Fliesstext hat 15–16 px. Unter 9 px liest man am Handy nur mit der Lupe.
 3. **Ausserhalb:** Kein Element ragt über das Blatt 640 × h (Toleranz 1 Einheit).
+4. **Absatzkante (seit 21.12.):** Ein Umriss-Polygon, das symmetrisch zu einer Mittellinie liegt und in einem Bild mit ⌀ steht, gilt als Drehteil. An jedem Absatz muss eine Volllinie über den ganzen grösseren Durchmesser stehen. Sonst meldet der Check «absatzkante».
 
 Bekannte Funde stehen in `app/bildcheck/ausnahmen.json`. Nur neue Funde lassen den Check scheitern. Wer ein Bild repariert, löscht die Zeile. Der Check meldet behobene Zeilen selbst.
 Der Check läuft nicht in `npm test` und nicht in GitHub, weil er einen Browser braucht. `tests/zeichennorm.test.ts` prüft die Normwerte ohne Browser und läuft in `npm test` mit.

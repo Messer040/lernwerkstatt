@@ -210,8 +210,15 @@ export const bruch = (z: string, n: string) => {
   const kz = summe(z), kn = summe(n);
   return `<span class="bruch" style="${BR}"><span style="border-bottom:1.5px solid currentColor;padding:0 .2em">${still(kz ? '(' : '')}${z}${still(kz ? ')' : '')}</span>${still(' : ')}<span style="padding:0 .2em">${still(kn ? '(' : '')}${n}${still(kn ? ')' : '')}</span></span>`;
 };
-/** Wurzel im Text (HTML). Ohne HTML gelesen: «√(…)». */
-export const wurzel = (k: string) => `√${still('(')}<span style="display:inline-block;vertical-align:middle;border-top:1.5px solid currentColor;padding:0 .15em">${k}</span>${still(')')}`;
+/**
+ * Wurzel im Text (HTML). Ohne HTML gelesen: «√(…)».
+ * Wurzelzeichen wie von Hand (Elias 21.12.): Haken unten, Schrägstrich bis ganz oben, dort geht er in den
+ * Strich über den ganzen Radikanden über. Das Zeichen ist ein SVG, das mit der Höhe des Inhalts wächst
+ * (Bruch unter der Wurzel), die Strichdicke bleibt dabei gleich (non-scaling-stroke).
+ */
+const WZ_HAKEN = `<svg aria-hidden="true" viewBox="0 0 10 20" preserveAspectRatio="none" style="flex:none;width:.62em;align-self:stretch;height:auto;overflow:visible"><path d="M0.3 11.6 L2.6 10.2 L5.4 19.4 L10 0.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+export const wurzel = (k: string) =>
+  `<span class="wurzel" style="display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em">${still('√(')}${WZ_HAKEN}<span style="display:inline-block;border-top:1.5px solid currentColor;padding:.12em .15em 0 .1em">${k}</span>${still(')')}</span>`;
 
 /** Bild-Schreibweise → HTML (Brüche und Wurzeln wie im Bild). */
 export function alsHtml(ausdruck: string): string {

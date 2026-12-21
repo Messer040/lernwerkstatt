@@ -198,7 +198,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
     element: 'Achse des Zapfens', soll: [z('koaxialitaet', '0,02', ['A'], { zone: '⌀' })], hoehe: 82,
     warum: 'Koaxialität ist eine Ortstoleranz. Toleriert ist eine Achse, die Zone ist ein Zylinder: ⌀ vor dem Wert. Der Pfeil steht in Verlängerung der Masslinie ⌀20, so gilt er für die Achse und nicht für die Mantelfläche.',
     bild(d, l) {
-      d.teil([[30, 30], [80, 30], [80, 38], [120, 38], [120, 52], [80, 52], [80, 60], [30, 60]]);
+      d.welle([[30, 30], [80, 30], [80, 38], [120, 38], [120, 52], [80, 52], [80, 60], [30, 60]]);
       d.mitte(24, 45, 128, 45);
       d.markiere(80, 45, 124, 45, true);
       d.mass(45, 30, 45, 60, '⌀40');
@@ -215,7 +215,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
     soll: [z('koaxialitaet', '0,02', ['A'], { zone: '⌀' })], hoehe: 82,
     warum: 'Zwei Fehler: Koaxialität braucht immer einen Bezug (A). Und die Zone um eine Achse ist ein Zylinder, also ⌀ vor dem Wert.',
     bild(d, l) {
-      d.teil([[30, 30], [80, 30], [80, 38], [120, 38], [120, 52], [80, 52], [80, 60], [30, 60]]);
+      d.welle([[30, 30], [80, 30], [80, 38], [120, 38], [120, 52], [80, 52], [80, 60], [30, 60]]);
       d.mitte(24, 45, 128, 45);
       d.markiere(80, 45, 124, 45, true);
       d.mass(45, 30, 45, 60, '⌀40');
@@ -248,7 +248,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
     hilfe: { sym: '«Beim Drehen» heisst: Man misst mit der Messuhr am drehenden Teil. Das ist eine Lauftoleranz. Hier wird an einer Stelle gemessen, nicht über die ganze Länge.' },
     warum: 'Rundlauf ist eine Lauftoleranz mit Bezugsachse. Die Zone liegt in jedem Querschnitt zwischen zwei Kreisen, darum kein ⌀. Der Pfeil zeigt auf die Mantelfläche, nicht auf die Masslinie.',
     bild(d, l) {
-      d.teil([[25, 28], [75, 28], [75, 34], [125, 34], [125, 52], [75, 52], [75, 58], [25, 58]]);
+      d.welle([[25, 28], [75, 28], [75, 34], [125, 34], [125, 52], [75, 52], [75, 58], [25, 58]]);
       d.mitte(19, 43, 131, 43);
       d.mass(38, 28, 38, 58, '⌀30');
       d.bezug(38, 58, 'A', 'down', 6);
@@ -265,7 +265,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
     hilfe: { sym: 'Die Messuhr fährt die ganze Länge ab, nicht nur einen Querschnitt. Das ist der «grosse Bruder» des Rundlaufs.' },
     warum: 'Gesamtlauf ist eine Lauftoleranz. Die zwei Lagersitze bilden zusammen einen gemeinsamen Bezug. Er steht als «A-B» in einem einzigen Feld (Primär), nicht A und B getrennt.',
     bild(d, l) {
-      d.teil([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
+      d.welle([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
       d.mitte(20, 44, 128, 44);
       d.mass(34, 36, 34, 52, '⌀20');
       d.bezug(34, 52, 'A', 'down', 6);
@@ -325,13 +325,13 @@ const TEILE = {
   platte: (d: Zeichnung) => platte(d),
   platte4: (d: Zeichnung) => d.teil([[40, 40], [110, 40], [110, 58], [40, 58]]),
   koax: (d: Zeichnung) => {
-    d.teil([[30, 30], [80, 30], [80, 38], [120, 38], [120, 52], [80, 52], [80, 60], [30, 60]]);
+    d.welle([[30, 30], [80, 30], [80, 38], [120, 38], [120, 52], [80, 52], [80, 60], [30, 60]]);
     d.mitte(24, 45, 128, 45);
     d.mass(45, 30, 45, 60, '⌀40');
     d.mass(105, 38, 105, 52, '⌀20');
   },
   rundlauf: (d: Zeichnung) => {
-    d.teil([[25, 28], [75, 28], [75, 34], [125, 34], [125, 52], [75, 52], [75, 58], [25, 58]]);
+    d.welle([[25, 28], [75, 28], [75, 34], [125, 34], [125, 52], [75, 52], [75, 58], [25, 58]]);
     d.mitte(19, 43, 131, 43);
     d.mass(38, 28, 38, 58, '⌀30');
     d.mass(115, 34, 115, 52, '⌀18');
@@ -349,7 +349,7 @@ const TEILE = {
     d.mass(45, 28, 45, 58, '⌀30');
   },
   gesamtlauf: (d: Zeichnung) => {
-    d.teil([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
+    d.welle([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
     d.mitte(20, 44, 128, 44);
     d.mass(34, 36, 34, 52, '⌀20');
     d.mass(114, 36, 114, 52, '⌀20');

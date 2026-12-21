@@ -10,7 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | GPS-Guide katalogisieren (privates Repo, Wunsch Elias 21.12.) | LW GPS-Guide Katalog | privat: `unterlagen/buecher/iso-gps-guide/`, `katalog/` | 21.12. 15:59 | 16:19: alle 5 Bereiche katalogisiert (278 Einträge, Ausschnitte verlustfrei) und gepusht; Gegenprüfung A–E läuft | Gegenprüfung abwarten, dann `katalog/werkzeug/gps_zusammen.py` (IDs ab K0778), Symbol-/Begriffs-/Fehlerlisten |
-| Absatzkanten Wellen + Lernkarte Bezugsbuchstaben I, O, Q, X (Wunsch Elias 21.12.) | LW Absatzkanten + Bezugsbuchstaben | `app/src/faecher/zeichnung/` (bezuege, gps-werkstatt, geometrische-tolerierung) | 21.12. 16:13 | – | Kanten an Wellenabsätzen in 10 Bildern, dann Aufgaben Bezugsbuchstaben |
+| Absatzkanten Wellen + Lernkarte Bezugsbuchstaben I, O, Q, X (Wunsch Elias 21.12.) | LW Absatzkanten + Bezugsbuchstaben | `app/src/faecher/zeichnung/` (bezuege, gps-werkstatt, geometrische-tolerierung) | 21.12. 16:13 | 16:25: Absatzkanten (d.welle, 12 Bilder), Regel + Bild-Check «absatzkante», echtes Wurzelzeichen gepusht | Lernkarte Bezugsbuchstaben I, O, Q, X (neue Aufgaben: Weiterzählen, Fehler im Indikator, Verwechslung zuordnen) |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |

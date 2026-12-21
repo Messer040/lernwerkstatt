@@ -20,6 +20,21 @@ export class Zeichnung {
   teil(p: number[][]) {
     this.s.append(el('polygon', { points: pt(p), fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
   }
+  /**
+   * Drehteil (Welle) in der Ansicht: Umriss plus Körperkante an jedem Absatz.
+   * Die Schulter ist eine ebene Ringfläche. In der Ansicht ist sie eine breite Volllinie
+   * über den ganzen grösseren Durchmesser, nicht nur ein Stück am Umriss.
+   */
+  welle(p: number[][]) {
+    this.teil(p);
+    const xs = p.map(([x]) => x);
+    const xMin = Math.min(...xs), xMax = Math.max(...xs);
+    for (const x of new Set(xs)) {
+      if (x === xMin || x === xMax) continue;
+      const ys = p.filter(([px]) => px === x).map(([, y]) => y);
+      this.linie(x, Math.min(...ys), x, Math.max(...ys));
+    }
+  }
   /** Schnittfläche (schraffiert) */
   schnitt(p: number[][]) {
     this.s.append(el('polygon', { points: pt(p), fill: ref(this.s, 'hat'), stroke: C.INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));

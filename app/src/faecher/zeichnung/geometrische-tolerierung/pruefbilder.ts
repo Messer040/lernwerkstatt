@@ -112,7 +112,7 @@ export function rundlaufBild(art: 'spitzen' | 'prismen', sym: 'lauf' | 'koaxiali
   // Messuhr zuerst: die Säule steht hinter der Welle
   d.messuhr(98, y - 12, wert / 100, tisch, 116);
   // Welle: Zapfen A, Mittelteil (toleriert), Zapfen B
-  d.teil([[16, y - 7], [44, y - 7], [44, y - 12], [110, y - 12], [110, y - 7], [144, y - 7], [144, y + 7], [110, y + 7], [110, y + 12], [44, y + 12], [44, y + 7], [16, y + 7]]);
+  d.welle([[16, y - 7], [44, y - 7], [44, y - 12], [110, y - 12], [110, y - 7], [144, y - 7], [144, y + 7], [110, y + 7], [110, y + 12], [44, y + 12], [44, y + 7], [16, y + 7]]);
   d.mitte(12, y, 148, y);
   d.markiere(46, y - 12, 108, y - 12);
   if (art === 'prismen') {

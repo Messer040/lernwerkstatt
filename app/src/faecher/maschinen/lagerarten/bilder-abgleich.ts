@@ -221,6 +221,7 @@ export function zapfen(o: { d: string; l: string; f: string; n?: string; flaeche
   rechteck(s, x1, x2, cy + r, cy + r + 14, hat2(s));
   // Zapfen (Ansicht)
   poly(s, [[90, cy - r - 16], [200, cy - r - 16], [200, cy - r], [x2 + 20, cy - r], [x2 + 20, cy + r], [200, cy + r], [200, cy + r + 16], [90, cy + r + 16]], C.STAHL, { 'stroke-width': 2 });
+  line(s, 200, cy - r - 16, 200, cy + r + 16, { stroke: RAND, 'stroke-width': 2 }); // Absatzkante (Schulter) über den ganzen grösseren ⌀
   if (o.flaeche) s.append(el('rect', { x: x1, y: cy - r, width: x2 - x1, height: 2 * r, fill: C.L, 'fill-opacity': 0.16, stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': '6 4' }));
   mittellinie(s, 70, cy, x2 + 60, cy);
   if (o.l) massH(s, x1, x2, 40, o.l, cy - r - 46);

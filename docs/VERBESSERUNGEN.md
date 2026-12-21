@@ -5,6 +5,12 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+## Absatzkanten an Wellen und Bezugsbuchstaben (21.12.2026, Chat «LW Absatzkanten + Bezugsbuchstaben»)
+- [x] (S) **Wellen ohne Absatzkante** (Elias 21.12., Fehler kam mehrmals vor): Abgesetzte Wellen waren nur als Umriss gezeichnet. An den Absätzen fehlte die Körperkante über den grösseren ⌀. Erledigt 21.12.: neue Methode `d.welle()` in `zeichnung/gps-werkstatt/bilder.ts`, 10 Bilder umgestellt (bezuege b21 + 2 Karteikarten + Welle mit Lagersitzen, gps-werkstatt 7×, geometrische-tolerierung Prüfbild Messuhr). In anderen Fächern 2 weitere Bilder repariert: Gleitlager-Zapfen la66/la68 (`maschinen/lagerarten/bilder-abgleich.ts`) und Zapfensenker bo31/bo33/bo37 (`fertigung/bohren/bilder.ts`).
+- [x] (S) **Damit es nicht wiederkommt:** Regel in `CLAUDE.md` und `docs/ZEICHENNORM.md` («Drehteile in der Ansicht»), Bild-Check Punkt 4 «absatzkante» meldet Wellen ohne Kante automatisch (gegengeprüft: alter Fehler wird erkannt). Ganzer Bild-Check 21.12. (3989 Bilder): danach keine Funde.
+- [x] (S) **Wurzelzeichen im Text** (Elias 21.12.: «schöner / richtig mit dem Wurzelzeichen»): `wurzel()` in `faecher/mathe/formelsatz.ts` zeichnet jetzt ein echtes Wurzelzeichen (Haken, Schrägstrich, Strich über den ganzen Radikanden), wächst mit Brüchen mit. Erledigt 21.12. Wurzeln in Bildern (SVG) und linear geschriebene «√(…)» in Tipps unverändert.
+- [ ] (S) Bild-Check erkennt nur Wellen, die als ein Polygon mit Mittellinie und ⌀-Text gezeichnet sind. Wellen aus `path`-Elementen oder ohne Mittellinie findet er nicht. Bei neuen Wellenbildern trotzdem selbst hinschauen.
+
 ## Niveau-Check gegen Arbeitsbuch Physik (21.12.2026, Chat «LW N1 Niveau-Check Physik»)
 Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUECHER.md`). Prio-1-Punkte N1–N14 dort in der Tabelle «Wichtigste Vorschläge».
 - [ ] (S) Test gr1 «Punkt vor Strich» (mathe/grundrechnen) schlug am 21.12. einmal im Volllauf fehl, danach 1250 Läufe ohne Fehler. Seltener Zufallsfall: Generator mit vielen Startwerten prüfen.

@@ -2,6 +2,8 @@
 //   1. Überlappende Beschriftungen (zwei Texte decken sich)
 //   2. Schrift am Handy (390 px breit) zu klein
 //   3. Inhalt ausserhalb des Blatts (ausserhalb 640 × h)
+//   4. Abgesetzte Welle ohne Absatzkante (Umriss-Polygon symmetrisch zur Mittellinie, ⌀ im Bild,
+//      aber an einem Absatz keine durchgehende Volllinie). Wellen mit d.welle() zeichnen.
 // Aufruf: cd app && npm run bildcheck            (Startwerte 1,2,3)
 //         npm run bildcheck -- --seeds 1,2,3,4,5 --screens <ordner>   (zusätzlich Screenshots 390/1440 px)
 //         npm run bildcheck -- --kapitel fraesen,bohren   (nur diese Kapitel, schneller; «Behoben» nur für diese Kapitel)
@@ -118,6 +120,49 @@ function messen(g) {
       if (raus.length) funde.push({ bild, typ: 'ausserhalb', text: `Blatt ${bw}×${bh}: ${raus.slice(0, 3).join('; ')}${raus.length > 3 ? ` (+${raus.length - 3})` : ''}` });
     }
   }
+  // 4. Abgesetzte Welle ohne Absatzkante (Fehler kam mehrmals vor, Elias 21.12.)
+  //    Ein Drehteil in der Ansicht braucht an jedem Absatz eine Körperkante über den ganzen grösseren ⌀.
+  for (const fig of document.querySelectorAll('figure.galerie-bild')) {
+    const svg = fig.querySelector('svg');
+    if (!svg || !/[⌀Øø]/.test(svg.textContent)) continue;
+    const inRoot = (e, x, y) => {
+      const m = e.getCTM(), r = svg.getCTM();
+      const q = new DOMPoint(x, y).matrixTransform(m ?? new DOMMatrix());
+      return r ? q.matrixTransform(r.inverse()) : q;
+    };
+    const linien = [...svg.querySelectorAll('line')].filter((l) => !l.closest('defs,marker,pattern')).map((l) => {
+      const a = inRoot(l, +l.getAttribute('x1'), +l.getAttribute('y1')), b = inRoot(l, +l.getAttribute('x2'), +l.getAttribute('y2'));
+      const da = l.getAttribute('stroke-dasharray');
+      return { x1: a.x, y1: a.y, x2: b.x, y2: b.y, strich: !!da && da !== 'none' };
+    });
+    for (const poly of svg.querySelectorAll('polygon')) {
+      if (poly.closest('defs,marker,pattern')) continue;
+      const roh = (poly.getAttribute('points') ?? '').trim().split(/[\s,]+/).map(Number);
+      if (roh.length < 16 || roh.some(isNaN)) continue;
+      const pts = [];
+      for (let i = 0; i < roh.length; i += 2) { const q = inRoot(poly, roh[i], roh[i + 1]); pts.push([q.x, q.y]); }
+      const tol = 1.5;
+      if (!pts.every((a, i) => { const b = pts[(i + 1) % pts.length]; return Math.abs(a[0] - b[0]) < tol || Math.abs(a[1] - b[1]) < tol; })) continue;
+      for (const quer of [false, true]) {
+        // quer = Achse senkrecht: Koordinaten tauschen
+        const P = quer ? pts.map(([x, y]) => [y, x]) : pts;
+        const L = quer ? linien.map((l) => ({ ...l, x1: l.y1, y1: l.x1, x2: l.y2, y2: l.x2 })) : linien;
+        const ys = P.map((q) => q[1]), xs = P.map((q) => q[0]);
+        const c = (Math.min(...ys) + Math.max(...ys)) / 2;
+        if (!P.every(([x, y]) => P.some(([u, v]) => Math.abs(u - x) < tol && Math.abs(v - (2 * c - y)) < tol))) continue;
+        const xMin = Math.min(...xs), xMax = Math.max(...xs);
+        const mittellinie = L.some((l) => l.strich && Math.abs(l.y1 - c) < 3 && Math.abs(l.y2 - c) < 3 && Math.min(l.x1, l.x2) <= xMin + 4 && Math.max(l.x1, l.x2) >= xMax - 4);
+        if (!mittellinie) continue;
+        const stufen = [...new Set(xs.map((x) => Math.round(x)))].filter((x) => x > xMin + tol && x < xMax - tol);
+        const fehlt = stufen.filter((x) => {
+          const yy = P.filter(([u]) => Math.abs(u - x) < tol).map(([, v]) => v);
+          const lo = Math.min(...yy), hi = Math.max(...yy);
+          return !L.some((l) => !l.strich && Math.abs(l.x1 - x) < tol && Math.abs(l.x2 - x) < tol && Math.min(l.y1, l.y2) <= lo + 3 && Math.max(l.y1, l.y2) >= hi - 3);
+        });
+        if (fehlt.length) funde.push({ bild: fig.dataset.bild, typ: 'absatzkante', text: `Welle: ${fehlt.length} Absatz ohne Kante (bei ${quer ? 'y' : 'x'} = ${fehlt.join(', ')}); mit d.welle() zeichnen` });
+      }
+    }
+  }
   for (const p of document.querySelectorAll('.galerie-fehler')) funde.push({ bild: p.dataset.bild, typ: 'fehler', text: p.textContent });
   return { funde, bilder: document.querySelectorAll('figure.galerie-bild').length };
 }
@@ -208,7 +253,7 @@ const geprueft = (k) => (!gefiltert ? true : nurKapitel.some((kap) => k.startsWi
 const erledigt = Object.keys(ausnahmen).filter((k) => geprueft(k) && !alle.has(k));
 const zaehle = (typ) => [...alle.values()].filter((f) => f.typ === typ).length;
 console.log(`Bild-Check: ${anzahlBilder} Bilder, Startwerte ${seeds.join(',')}${gefiltert ? ` (nur ${[nurFach, ...nurKapitel].filter(Boolean).join(', ')})` : ''}`);
-console.log(`  Überlappung ${zaehle('ueberlappung')} · Schrift ${zaehle('schrift')} · ausserhalb ${zaehle('ausserhalb')} · Fehler ${zaehle('fehler') + zaehle('js-fehler')}`);
+console.log(`  Überlappung ${zaehle('ueberlappung')} · Schrift ${zaehle('schrift')} · ausserhalb ${zaehle('ausserhalb')} · Absatzkante ${zaehle('absatzkante')} · Fehler ${zaehle('fehler') + zaehle('js-fehler')}`);
 console.log(`  davon bekannt (ausnahmen.json): ${alle.size - neu.length}, neu: ${neu.length}`);
 if (erledigt.length) console.log(`  Behoben, bitte aus ausnahmen.json löschen: ${erledigt.length}\n    ${erledigt.join('\n    ')}`);
 if (process.argv.includes('--alle')) for (const [k, f] of alle) if (k in ausnahmen) console.log(`  bekannt ${f.typ.padEnd(12)} ${f.bild}  ${f.text}  (Startwert ${f.seed}, ${f.breite} px)`);

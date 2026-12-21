@@ -297,7 +297,7 @@ export function nurRahmen(zeilen: GtZeile[], titel: string): SVGSVGElement {
  */
 export function vierBezuege(b: string[], rot?: number): SVGSVGElement {
   const d = new Zeichnung(80, 'Welle mit vier Bezügen');
-  d.teil([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
+  d.welle([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
   d.mitte(20, 44, 128, 44);
   d.mass(34, 36, 34, 52, '⌀20');
   d.mass(114, 36, 114, 52, '⌀20');

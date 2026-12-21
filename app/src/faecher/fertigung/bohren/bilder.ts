@@ -278,6 +278,9 @@ export function senken(art: Senkart, o: { winkel?: string; l?: string; la?: stri
     } else {
       const yu = yW;
       poly(s, [[cx - 30, 20], [cx + 30, 20], [cx + 30, yu - 70], [cx + rs - 2, yu - 70], [cx + rs - 2, yu], [cx + rb - 3, yu], [cx + rb - 3, yu + 46], [cx - rb + 3, yu + 46], [cx - rb + 3, yu], [cx - rs + 2, yu], [cx - rs + 2, yu - 70], [cx - 30, yu - 70]], WZ, { stroke: WZR });
+      // Absatzkanten des Drehteils: Schaft → Senkerkörper und Körper → Führungszapfen, über den ganzen grösseren ⌀
+      line(s, cx - rs + 2, yu - 70, cx + rs - 2, yu - 70, { stroke: WZR, 'stroke-width': 1.6 });
+      line(s, cx - rs + 2, yu, cx + rs - 2, yu, { stroke: WZR, 'stroke-width': 1.6 });
       line(s, cx + 6, yu + 30, cx + rs + 40, yu - 30, { stroke: C.GRAU });
       txt(s, cx + rs + 44, yu - 34, 'Führungszapfen', { fill: C.GRAU, 'font-size': 15 });
     }
