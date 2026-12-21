@@ -14,6 +14,8 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | A14 GPS G2 Eingeschlossene Merkmale | LW A14+A15+N9 (3 Agenten), Agent 1 | `app/src/faecher/zeichnung/geometrische-tolerierung` | 21.12. 16:40 | – | Quellen s100-1…6, s029-1 ansehen, Aufgaben bauen |
 | A15 GPS G3 Lochbilder und Position | LW A14+A15+N9 (3 Agenten), Agent 2 | `app/src/faecher/zeichnung/gps-position` (neu) | 21.12. 16:40 | – | Quellen s087-2 … s124-1 ansehen, Kapitel anlegen |
 | N9 Bremsanlage als Kette, Gasgesetz (NIVEAU_CHECK) | LW A14+A15+N9 (3 Agenten), Agent 3 | `app/src/faecher/physik/druck` | 21.12. 16:40 | – | Arbeitsbuch 61, 6.1 lesen, Aufgaben bauen |
+| N10 Wärme übertragen, Temperatur-Messgeräte (NIVEAU_CHECK) | LW N10+N13 Physik/Elektro (2 Agenten), Agent 1 | `app/src/faecher/physik/waerme` | 21.12. 16:39 | – | AP 5.1, 5.3 lesen, Karte «Wärme übertragen» bauen |
+| N13 Elektro ohne Bild, Leitungsquerschnitt, P = U² : R herleiten (NIVEAU_CHECK) | LW N10+N13 Physik/Elektro (2 Agenten), Agent 2 | `app/src/faecher/elektro/` (nur Aufgabendateien) | 21.12. 16:39 | – | AP 130, 133, 139–140 lesen, Aufgaben bauen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |

@@ -24,10 +24,10 @@ Regeln: Basis bleibt Normen-Auszug und Tabellenbuch (Werte, Formelzeichen). AP =
 | N7 in Arbeit (21.12. 16:36, Chat «LW N7+N8 Physik (2 Agenten)») | physik/leistung-wirkungsgrad | Prüfstand-Tabelle (η pro Zeile, bestes η), η-Kennlinie lesen | 48/7–8, 49/15–16 | K0498 | M |
 | N8 in Arbeit (21.12. 16:36, Chat «LW N7+N8 Physik (2 Agenten)») | physik/reibung | Rad dreht durch (rot); Fehler finden Lamellenkupplung | 41/7, 41/8 | K0486 | M |
 | N9 in Arbeit (21.12. 16:40, Chat «LW A14+A15+N9 (3 Agenten)») | physik/druck | Bremsanlage als Kette; Gasgesetz p · V : T (isobar, kombiniert, Fehler °C statt K) | 61, 6.1 | K0523 | M |
-| N10 | physik/waerme | Karte «Wärme übertragen» (Leitung, Konvektion, Strahlung); Temperatur-Messgeräte (Bimetall, Thermoelement) | 5.3, 5.1 | K0630 | M |
+| N10 in Arbeit (21.12. 16:39, Chat «LW N10+N13 Physik/Elektro (2 Agenten)») | physik/waerme | Karte «Wärme übertragen» (Leitung, Konvektion, Strahlung); Temperatur-Messgeräte (Bimetall, Thermoelement) | 5.3, 5.1 | K0630 | M |
 | N11 | physik/einfache-maschinen, arbeit-energie | Schiefe Ebene abwärts mit Bremskraft; Arbeit mit schräger Kraft; Energiesatz mit Reibverlust | 42/4, 52–53, 94/17–18 | K0488, K0504, K0606 | M |
 | N12 | physik/drehmoment, bewegungen | Hebel hintereinander (Bolzenschneider); Weg-Zeit-Diagramm mit Begegnung | 27/7–8, 34–35 | K0455, K0473 | M |
-| N13 | alle Elektro | 3–4 Aufgaben ohne Bild (Skizze selbst), Leitung: Querschnitt aus Spannungsfall mit ρ aus dem TB, Formel herleiten P = U² : R | 130, 133, 139–140 | – | S–M |
+| N13 in Arbeit (21.12. 16:39, Chat «LW N10+N13 Physik/Elektro (2 Agenten)») | alle Elektro | 3–4 Aufgaben ohne Bild (Skizze selbst), Leitung: Querschnitt aus Spannungsfall mit ρ aus dem TB, Formel herleiten P = U² : R | 130, 133, 139–140 | – | S–M |
 | N14 | physik/einheiten | Ausbau auf rund 20 Aufgaben (Dichte, v_c, Einheit herleiten, Auswahl) | 1.1 | – | M |
 
 Alle weiteren Vorschläge (Prio 2–3) stehen unten in den Blockberichten.
