@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| N1/N2 Messabweichung in % und Fehlerfortpflanzung (NIVEAU_CHECK Block 4) | LW N1 Niveau-Check Physik | `app/src/faecher/zeichnung/messen` | 21.12. 11:40 | – | Kapitel lesen, Aufgaben bauen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
