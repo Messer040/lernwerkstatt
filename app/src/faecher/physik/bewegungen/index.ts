@@ -4,6 +4,7 @@ import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
 import { AUFGABEN_ANHALTEWEG } from './anhalteweg';
+import { ST_DIAGRAMM } from './st-diagramm';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 30 (Bewegungen) und S. 31 (Geschwindigkeiten an Maschinen).
 export const bewegungen: Kapitel = {
@@ -16,6 +17,8 @@ export const bewegungen: Kapitel = {
     { name: 'Bremsen von v₀ auf v₁ (Trapezfläche)', f: eq('t = (v₀ − v₁) : ' + w('a')) + ' &nbsp;·&nbsp; ' + eq(l('s') + ' = (v₀ + v₁) : 2 · t'), g: 'Weg = Fläche unter der Linie im v-t-Diagramm (Tabellenbuch S. 30). Ohne t: v₁² = v₀² − 2 · a · s' },
     { name: 'Anhalteweg', f: eq('s_A = ' + w('v') + ' · t_R + ' + w('v') + '² : (2 · ' + w('a') + ')'), g: 'Reaktionsweg (ungebremst) plus Bremsweg. t_R = Reaktionszeit' },
     { name: 'End- oder Anfangsgeschwindigkeit', f: eq(w('v') + ' = √(2 · ' + w('a') + ' · ' + l('s') + ')'), g: 'umgestellt: s = v² : (2 · a). Freier Fall: a = g = 9,81 m/s²' },
+    { name: 'Weg-Zeit-Diagramm (s-t-Diagramm)', f: eq(w('v') + ' = Δ' + l('s') + ' : Δt'), g: 'Steigung des Graphen = Geschwindigkeit. Geneigte Gerade = gleichförmig, waagrecht = Stillstand, gekrümmt = ungleichförmig. Mittlere Geschwindigkeit v_m = ganzer Weg : ganze Zeit (Pausen zählen mit)' },
+    { name: 'Begegnung zweier Bewegungen', f: eq(l('s_1') + ' = ' + l('s_2')), g: 'Schnittpunkt der Graphen im s-t-Diagramm = Begegnungszeit und Begegnungsort. Gegenverkehr: s_1 = v_1 · t und s_2 = d − v_2 · (t − t_0)' },
     { name: 'Umfangsgeschwindigkeit, Schnittgeschwindigkeit', f: eq(w('v') + ' = π · ' + l('d') + ' · n') + ' &nbsp;·&nbsp; ' + eq(w('v_c') + ' = π · ' + l('d') + ' · n'), g: 'd in m, n in 1/min gibt m/min. Umgestellt: n = v : (π · d) und d = v : (π · n)' },
     { name: 'Winkelgeschwindigkeit', f: eq('ω = 2 · π · n') + ' &nbsp;·&nbsp; ' + eq(w('v') + ' = ω · ' + l('r')), g: 'n in 1/s, ω in 1/s, r = Radius in m' },
     { name: 'Vorschubgeschwindigkeit beim Bohren, Drehen', f: eq(w('v_f') + ' = n · f'), g: 'f = Vorschub je Umdrehung in mm, n in 1/min, v_f in mm/min' },
@@ -29,6 +32,7 @@ export const bewegungen: Kapitel = {
   karten: [
     { id: 'gerade', title: 'Geradlinige Bewegung v = s : t', ziel: 'Du rechnest Weg, Zeit und Geschwindigkeit und gleichst m/s, m/min und km/h richtig an.' },
     { id: 'beschleunigt', title: 'Beschleunigte und verzögerte Bewegung', ziel: 'Du rechnest v = a · t, s = v · t : 2 und v = √(2 · a · s) für Anfahren, Bremsen und freien Fall, bremst von v₀ auf v₁, rechnest den Anhalteweg und liest Fahrten im v-t-Diagramm.', hilfreich: ['gerade'] },
+    { id: 'diagramm', title: 'Weg-Zeit-Diagramm und Begegnung', ziel: 'Du liest Geschwindigkeiten aus dem s-t-Diagramm (Steigung), erkennst Stillstand und ungleichförmige Bewegung und bestimmst Zeit und Ort einer Begegnung: ablesen und nachrechnen.', hilfreich: ['gerade'] },
     { id: 'vorschub', title: 'Vorschub beim Drehen, Bohren und Fräsen', ziel: 'Du rechnest v_f = n · f und v_f = n · f_z · z und bestimmst daraus Zeiten und Drehzahlen.', hilfreich: ['gerade'] },
     { id: 'umfang', title: 'Umfangsgeschwindigkeit v = π · d · n', ziel: 'Du rechnest die Geschwindigkeit am Umfang einer drehenden Scheibe, eines Rads oder Werkzeugs und die Winkelgeschwindigkeit ω = 2 · π · n.', hilfreich: ['gerade'] },
     { id: 'drehzahl', title: 'Drehzahl und Durchmesser bestimmen', ziel: 'Du stellst die Formel nach n oder d um und kennst die Höchstdrehzahl einer Schleifscheibe.', hilfreich: ['umfang'] },
@@ -36,5 +40,5 @@ export const bewegungen: Kapitel = {
     { id: 'zusammen', title: 'Zwei Bewegungen zusammen', ziel: 'Du setzt zwei Geschwindigkeiten im rechten Winkel zusammen: Kran und Boot im Fluss.', hilfreich: ['gerade'] },
   ],
   erkl: ERKL['bewegungen'],
-  aufgaben: [...AUFGABEN, ...RB, ...AUFGABEN_ANHALTEWEG],
+  aufgaben: [...AUFGABEN, ...RB, ...AUFGABEN_ANHALTEWEG, ...ST_DIAGRAMM],
 };
