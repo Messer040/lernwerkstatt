@@ -42,12 +42,13 @@ Elias arbeitet manchmal mit mehreren Chats parallel und muss Chats manchmal vorz
 **Die Tafel `docs/LAUFEND.md` zeigt, wer wo arbeitet.** Zeit immer Schweizer Zeit: `TZ=Europe/Zurich date "+%d.%m. %H:%M"`.
 1. **Start:** `git pull --rebase origin main`, dann `docs/LAUFEND.md` lesen, dann `docs/PLAN.md` (oder `docs/BUECHER.md` bei Buchpaketen).
 2. **Verwaistes zuerst:** Steht in LAUFEND.md eine Zeile, deren Zwischenstand älter als **2 Stunden** ist, übernimmt der Chat diesen Punkt zuerst. Er schreibt «übernommen <Zeit> von <alter Titel>» in die Zeile und macht bei «Nächster Schritt» weiter. Vorher kurz prüfen, was im Ordner schon committet ist (`git log -- <Ordner>`).
-3. **Sonst neu reservieren:** den nächsten offenen Punkt nehmen (Punkte «in Arbeit» nicht anfassen). Dann sofort:
-   - eigenen Chat-Titel setzen mit `set_session_title`: «LW <Nr> <Kurzname>», z. B. «LW P35 Schrauben». So sieht Elias in der Chatliste, welcher Chat was macht.
-   - Zeile in LAUFEND.md eintragen (Punkt, Chat-Titel, Ordner, Start, Zwischenstand «–», Nächster Schritt).
-   - Status in PLAN.md bzw. BUECHER.md: «in Arbeit (Datum Zeit, Chat «Titel»)».
-   - committen und **auf `main` pushen** (`git push origin HEAD:main`).
-4. **Gleichzeitig gestartet:** Schlägt der Push fehl, `git pull --rebase origin main`. Hat ein anderer Chat denselben Punkt schon, die eigene Reservation verwerfen und den nächsten nehmen.
+3. **Sonst neu reservieren (Elias 21.12.: «das darf nicht nochmals passieren»):** Die Reservation ist das Allererste. Vorher nichts lesen, nichts planen, keinen Titel setzen.
+   1. **Direkt davor** `git pull --rebase origin main` und `docs/LAUFEND.md` nochmals lesen (nicht eine ältere Fassung vom Start verwenden).
+   2. Den nächsten offenen Punkt nehmen, der dort **nicht** steht (Punkte «in Arbeit» nicht anfassen, auch nicht ihren Ordner).
+   3. Zeile in LAUFEND.md eintragen (Punkt, Chat-Titel, Ordner, Start, Zwischenstand «–», Nächster Schritt) und Status in PLAN.md bzw. BUECHER.md/NIVEAU_CHECK.md: «in Arbeit (Datum Zeit, Chat «Titel»)».
+   4. Sofort committen und **auf `main` pushen** (`git push origin HEAD:main`). Zwischen Pull und Push höchstens 1 Minute.
+   5. **Erst wenn der Push geklappt hat**, gehört der Punkt diesem Chat. Dann Chat-Titel setzen mit `set_session_title`: «LW <Nr> <Kurzname>», z. B. «LW P35 Schrauben». Erst dann Agenten starten oder mit der Arbeit beginnen.
+4. **Push abgelehnt = jemand war schneller:** `git rebase --abort` (falls nötig), `git reset --hard origin/main` nach `git fetch origin main`, LAUFEND.md neu lesen und bei Schritt 3.2 mit einem **anderen** Punkt neu beginnen. Nie den Konflikt auflösen, indem beide Zeilen stehen bleiben. Nie zwei Chats am selben Punkt.
 5. **In kleinen Schritten arbeiten und sichern:** Jeden Punkt in Teilschritte (je etwa 20–45 Minuten) teilen. Nach jedem Teilschritt: Tests grün, `npm run build`, committen, **auf `main` pushen**, in LAUFEND.md «Zwischenstand» (Zeit: was fertig ist) und «Nächster Schritt» nachführen. So kann jeder Chat jederzeit beendet werden, und ein anderer macht nahtlos weiter. Nie lange ungesicherte Arbeit liegen lassen.
 6. Jeder Chat bleibt in seinem Ordner (Spalte «Ordner»). Spur A hat Vorrang; sind dort schon 2 Punkte in Arbeit, nimmt ein dritter Chat Spur B (Optik). Spur-B-Punkte ändern nur die Dateien, die der Punkt nennt.
 7. Gemeinsame Dateien (`core/`, `faecher/index.ts`, `formeln.ts`, `begriffe.ts`, `wissen.ts`, Docs) nur kurz ändern. Vor jedem Push `git pull --rebase origin main`. Bei Konflikt in `neu/`: nach dem Rebase neu bauen (`npm run build`) und den Build committen.
