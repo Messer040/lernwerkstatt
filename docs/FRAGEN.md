@@ -5,6 +5,7 @@ Stand: 12.12.2026. Es gab 55 offene «Elias fragen»-Punkte. 47 habe ich selbst 
 **So antwortest du:** Schreib einfach «F1: ja, F2: nein …». Kurz reicht.
 
 ## Antworten Elias 12.12.
+- **F17 (21.12.):** Beim Drehmoment vorerst bei l bleiben (M = F · l wie Tabellenbuch). r und r' stehen nur in der Formelkarte «Schräge Kraft (Tafel)». Nicht umstellen.
 - **F15 (18.12.):** Normen-Auszug gilt: Mutter mit Kunststoffring bis 70 °C. → nt3, nt5, nb22 und Formelkarte Normteile angepasst, TB-Wert 120 °C nur noch als Hinweis.
 - **F1:** Der Massstab steht im Schriftfeld (unten bei Titel und Beschreibung), nicht auf der Zeichenfläche. → zg13, Formelkarte, Karte und Wissen angepasst.
 - **F2:** Keine Lösungen. → Buchaufgaben selbst rechnen, Bilder im RB-PDF ansehen (Aufgabe A3).
@@ -25,7 +26,6 @@ F4 bis F6 gehören zu den Projektaufgaben in Machine World. Im Buch steht keine 
 - **F13 Einführfase:** 2–3 mm (Unterricht) oder 2–5 mm (Machine World)?
 - **F14 Biegen:** Gilt die Faustregel v ≈ 2 · s (Aufgabe b4)? In den Büchern steht sie nicht.
 - **F16 Pfeilrichtung im Lager (Prüfung Nr. 9, la79–la82):** Die App zeichnet die Kraft der Welle auf das Lager, der Pfeil zeigt von aussen auf das Lager, beim Kegelrollenlager zur schmalen Seite der Rolle. Zeichnet der Lehrer das so? In Klausur 2, Machine World und Fachkunde keine eindeutige Regel gefunden.
-- **F17 Drehmoment mit r statt l?** Der Lehrer schreibt M = F · r und r' = r · sin α, das Tabellenbuch M = F · l. Die App rechnet mit l, r und r' stehen nur in der Formelkarte «Schräge Kraft (Tafel)». Alles auf r umstellen (über 30 Aufgaben und Bilder)?
 
 ## Gestellte Fragen (beantwortet)
 
