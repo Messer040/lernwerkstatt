@@ -3,8 +3,10 @@
 //   antrieb(): K0213 (Antrieb Ketten-Trogförderer: Welle mit Kettenrad, zwei Lager, Kupplung, Motor),
 //              K0062 (Wellenende mit Rillenkugellager und Nabe mit Passfeder, Nabe geschnitten und schraffiert)
 //   winde():   K0292, K0291 (Getriebeschema mit Motor, Ritzel z_1, Rad z_2 und Seiltrommel)
+//   getriebeWelle(): K0384 (Getriebewelle mit Rad zwischen Fest- und Loslager, Masse von Lagermitte zu Radmitte, Zahnkraft am Teilkreis)
+//   scheibenkupplung(): K0131, K0224 (Scheibenkupplung im Halbschnitt, Schraube auf dem Lochkreis, F_V als Zug in der Schraube)
 // Farben wie überall: Kräfte magenta, Längen blau, Momente grün, Drehzahl und Geschwindigkeit orange.
-import { C, blatt, el, gross, kiste, line, massV, mittellinie, moment, ref, seil, strichpunkt, txt, geschw } from '../../../core/draw/svg';
+import { C, blatt, el, gross, kiste, kraft, line, massH, massV, mittellinie, moment, ref, seil, strichpunkt, txt, geschw } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 type G = SVGGElement;
@@ -24,6 +26,13 @@ function lagerHalb(s: S, g: G, cy: number, x: number, ri: number, ra: number) {
   hRect(g, cy, x, x + b, ri, ri + t, ref(s, 'hat'));
   hRect(g, cy, x, x + b, ra - t, ra, ref(s, 'hat'));
   g.append(el('circle', { cx: x + b / 2, cy: cy - (ri + ra) / 2, r: (ra - ri) * 0.25, fill: KUGEL, stroke: C.INK, 'stroke-width': 1.4 }));
+}
+
+/** Senkrechtes Durchmessermass, Masszahl im freien Bereich über der Welle (bei Höhe yZahl), nicht auf der Welle. */
+function durchmesser(s: S, y1: number, y2: number, x: number, label: string, xa: number, yZahl: number) {
+  massV(s, y1, y2, x, '', xa);
+  const tx = x - 8;
+  txt(s, tx, yZahl, label, { 'text-anchor': 'middle', fill: C.L, 'font-size': 20, transform: `rotate(-90 ${tx} ${yZahl})` });
 }
 
 /** Spiegelt die obere Hälfte an der Mittellinie. */
@@ -71,7 +80,7 @@ export function antrieb(o: { P?: string; n?: string; d?: string; F?: boolean } =
   T(237, 30, 'A', { 'font-weight': 700, 'font-size': 24 });
   T(503, 30, 'B', { 'font-weight': 700, 'font-size': 24 });
   T(358, 24, 'Kettenrad', { 'font-size': 18 });
-  T(161, cy - 52, 'Kupplung', { 'font-size': 16 });
+  T(150, cy - 52, 'Kupplung', { 'font-size': 18 });
   txt(s, 404, cy - 30, 'Passfeder', { 'font-size': 16, fill: C.INK });
   // Durchmesser der Welle
   massV(s, cy - rW, cy + rW, 440, o.d ?? '⌀d', 440);
@@ -80,7 +89,7 @@ export function antrieb(o: { P?: string; n?: string; d?: string; F?: boolean } =
   if (o.n) txt(s, 20, 30, o.n, { fill: C.V, 'font-weight': 600, 'font-size': 18 });
   moment(s, 600, cy, 34, true);
   txt(s, 590, cy - 44, 'M', { fill: C.M, 'font-weight': 700, 'font-size': 20 });
-  return gross(s, 16);
+  return gross(s, 18);
 }
 
 /** Lagerstelle im Getriebeschema: Kasten mit Kreuz oben und unten an der Welle. */
@@ -128,5 +137,76 @@ export function winde(o: { z1?: string; z2?: string; dT?: string; m?: string; v?
   // Trommeldurchmesser
   massV(s, yT - 52, yT + 52, 520, o.dT ?? 'd_T', 340);
   if (o.eta) txt(s, 470, 340, o.eta, { 'font-size': 18 });
-  return gross(s, 16);
+  return gross(s, 18);
+}
+
+/**
+ * Fall 3: Getriebewelle mit Stirnrad zwischen Festlager A und Loslager B. Rad im Schnitt, Welle ungeschnitten.
+ * Zahnnormalkraft F_n oben am Teilkreis, Masse a und l unten (von Lagermitte zu Radmitte).
+ */
+export function getriebeWelle(o: { a: number; l: number; aT?: string; lT?: string; d?: string; F?: string; frage?: boolean }): S {
+  const s = blatt(372, 'Getriebewelle mit Stirnrad zwischen Lager A und B');
+  const cy = 196, xA = 110, xB = 530, xg = xA + ((xB - xA) * o.a) / o.l, rW = 18, rT = 84;
+  const g = el('g', {});
+  s.append(g);
+  hRect(g, cy, 30, 610, 0, rW, C.STAHL);
+  lagerHalb(s, g, cy, xA - 15, rW, 46);
+  lagerHalb(s, g, cy, xB - 15, rW, 46);
+  hRect(g, cy, xg - 26, xg + 26, rW, 34, ref(s, 'hat'));
+  hRect(g, cy, xg - 18, xg + 18, 34, rT + 6, ref(s, 'hat'));
+  line(s, xg - 28, cy - rT, xg + 28, cy - rT, { 'stroke-dasharray': strichpunkt(56), stroke: C.INK });
+  line(s, xg - 28, cy + rT, xg + 28, cy + rT, { 'stroke-dasharray': strichpunkt(56), stroke: C.INK });
+  spiegeln(s, g, cy);
+  mittellinie(s, 20, cy, 622, cy);
+  for (const x of [xA, xB]) mittellinie(s, x, cy - 62, x, cy + 104);
+  mittellinie(s, xg, cy - 104, xg, cy + 104);
+  const T = (x: number, y: number, t: string, a: Record<string, string | number> = {}) => txt(s, x, y, t, { ...mitte, 'font-size': 18, ...a });
+  T(xA, 104, o.frage ? 'Lager A' : 'Festlager A');
+  T(xB, 104, o.frage ? 'Lager B' : 'Loslager B');
+  // Zahnkraft am Teilkreis (oben, Eingriff mit dem Gegenrad)
+  kraft(s, xg, cy - rT - 82, xg, cy - rT - 2, o.F ?? 'F_n', xg + 12, cy - rT - 50);
+  // Teilkreisdurchmesser
+  durchmesser(s, cy - rT, cy + rT, xg + 58, o.d ?? '⌀d', xg + 28, cy - 52);
+  // Masse unten
+  massH(s, xA, xg, cy + 128, o.aT ?? 'a', cy + 50, cy + 104);
+  massH(s, xA, xB, cy + 160, o.lT ?? 'l', cy + 50, cy + 50);
+  return gross(s, 18);
+}
+
+/**
+ * Fall 4: Scheibenkupplung im Halbschnitt. Zwei Kupplungshälften auf zwei Wellenenden, verschraubt auf dem Lochkreis D_L.
+ * Das Drehmoment geht durch Reibung in der Trennfuge (Reibschluss). Die Schraube ist nur auf Zug belastet (F_V).
+ */
+export function scheibenkupplung(o: { DL?: string; zS?: number; FV?: boolean } = {}): S {
+  const s = blatt(356, 'Scheibenkupplung mit Schrauben auf dem Lochkreis');
+  const cy = 196, rW = 24, rL = 88, xT = 320;
+  const g = el('g', {});
+  s.append(g);
+  // Wellen
+  hRect(g, cy, 24, xT - 2, 0, rW, C.STAHL);
+  hRect(g, cy, xT + 2, 616, 0, rW, C.STAHL);
+  // Naben und Flansche (geschnitten)
+  hRect(g, cy, 170, xT, rW, 46, ref(s, 'hat'));
+  hRect(g, cy, xT - 48, xT, 46, 118, ref(s, 'hat'));
+  hRect(g, cy, xT, 470, rW, 46, ref(s, 'hat'));
+  hRect(g, cy, xT, xT + 48, 46, 118, ref(s, 'hat'));
+  // Schraube (ungeschnitten) mit Kopf und Mutter
+  hRect(g, cy, xT - 58, xT + 58, rL - 9, rL + 9, '#ffffff', C.INK, 1.6);
+  hRect(g, cy, xT - 82, xT - 58, rL - 16, rL + 16, '#ffffff', C.INK, 1.6);
+  hRect(g, cy, xT + 58, xT + 80, rL - 16, rL + 16, '#ffffff', C.INK, 1.6);
+  spiegeln(s, g, cy);
+  mittellinie(s, 14, cy, 626, cy);
+  for (const y of [cy - rL, cy + rL]) mittellinie(s, xT - 96, y, xT + 96, y);
+  // Trennfuge = Reibfläche
+  line(s, xT, cy - 118, xT, cy + 118, { stroke: C.V, 'stroke-width': 3 });
+  txt(s, xT, cy + 142, 'Reibfläche', { ...mitte, fill: C.V, 'font-size': 17, 'font-weight': 600 });
+  if (o.FV ?? true) {
+    kraft(s, xT - 84, cy - rL - 30, xT - 134, cy - rL - 30, 'F_V', xT - 160, cy - rL - 40);
+    kraft(s, xT + 82, cy - rL - 30, xT + 132, cy - rL - 30, 'F_V', xT + 128, cy - rL - 40);
+  }
+  durchmesser(s, cy - rL, cy + rL, 560, o.DL ?? '⌀D_L', xT + 96, cy - 56);
+  moment(s, 50, cy, 40, true);
+  txt(s, 40, cy - 50, 'M', { fill: C.M, 'font-weight': 700, 'font-size': 20 });
+  if (o.zS) txt(s, 470, 318, `${o.zS} Schrauben`, { 'font-size': 17 });
+  return gross(s, 18);
 }

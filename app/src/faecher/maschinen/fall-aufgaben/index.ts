@@ -18,10 +18,16 @@ export const fallAufgaben: Kapitel = {
     { name: 'Lagersitz', f: 'Umfangslast → fester Sitz (z. B. k6) · Punktlast → loser Sitz (z. B. H7)', g: 'Dreht die Welle und steht die Last, hat der Innenring Umfangslast' },
     { name: 'Übersetzung und Drehmoment', f: eq(`i = z_2 : z_1 · ${m('M_2')} = ${m('M_1')} · i · η`), g: 'n_1 = n_2 · i' },
     { name: 'Trommel', f: eq(`${m('M_T')} = ${f('F_G')} · d_T : 2 · ${v('n_T')} = ${v('v')} : (π · d_T)`), g: 'v in m/min, d_T in m' },
+    { name: 'Zahnnormalkraft', f: eq(`${f('F_n')} = ${f('F_u')} : cos 20°`), g: 'Eingriffswinkel 20°. F_n belastet die Welle quer' },
+    { name: 'Lagerkräfte', f: `${eq('ΣM↻ = ΣM↺')} · ${eq('↑F = ↓F')}`, g: 'Drehpunkt in einem Lager, z. B. A: F_B · l = F_n · a, dann F_A = F_n − F_B' },
+    { name: 'Biegemoment unter dem Rad', f: eq(`${m('M_b')} = ${f('F_A')} · ${l('a')}`), g: 'Kontrolle: F_B · (l − a)' },
+    { name: 'Reibschluss (Kupplung)', f: eq(`${f('F_V erf')} = ν · ${f('F_Q')} : μ`), g: 'F_Q = 2 · M : D_L am Lochkreis. Dann durch die Anzahl Schrauben teilen (Tabellenbuch S. 230)' },
     { name: 'Leistung', f: eq(`P = ${m('M')} · 2 · π · ${v('n')} : 60 = ${f('F')} · ${v('v')}`), g: 'P in W, M in N·m, n in 1/min, v in m/s' },
   ],
   karten: [
     { id: 'antrieb', title: 'Antriebswelle: Motor, Passfeder, Lager, Passung', ziel: 'Du rechnest eine Antriebswelle vom Motor bis zum Lagersitz durch und wählst Passfeder, Lager und Toleranz aus dem Tabellenbuch.' },
+    { id: 'getriebe', title: 'Getriebewelle: Zahnkraft, Lagerkräfte, Biegemoment', ziel: 'Du rechnest vom Drehmoment über die Zahnkraft zu den Lagerkräften und zum grössten Biegemoment.', hilfreich: ['antrieb'] },
+    { id: 'kupplung', title: 'Scheibenkupplung: Reibung und Schrauben', ziel: 'Du bestimmst aus dem Drehmoment die nötige Vorspannkraft und wählst Schraube und Anziehdrehmoment aus dem Tabellenbuch.', hilfreich: ['antrieb'] },
     { id: 'winde', title: 'Hubwerk: Last, Trommel, Getriebe, Motor', ziel: 'Du gehst von der Last über Trommel und Zahnradstufe bis zur Motorleistung und wählst den Normmotor.' },
   ],
   begriffe: [

@@ -6,7 +6,8 @@ import { eq, f, l, m, v } from '../../../core/text';
 import { fmt, mischen, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { PASSFEDERN } from '../welle-nabe/rechnen';
-import { antriebK, lager62, windeK, MOTOREN, type Antrieb, type Winde } from './rechnen';
+import { antriebK, getriebeK, kupplungK, lager62, windeK, MOTOREN, type Antrieb, type Getriebe, type Kupplung, type Winde } from './rechnen';
+import { TAB, type TabGewinde } from '../schrauben/rechnen';
 import * as B from './bilder';
 
 const TB = 'Tabellenbuch';
@@ -193,4 +194,158 @@ const fall2: Task<P2> = task({
   },
 });
 
-export const AUFGABEN: Task[] = [fall1, fall2];
+
+
+// ---------- Fall 3: Getriebewelle ----------
+type P3 = Getriebe & { o: number[] };
+
+function genGetriebe(): P3 {
+  const l = pick([200, 240, 280, 320]);
+  const a = Math.round((l * pick([0.3, 0.35, 0.65, 0.7])) / 5) * 5;
+  return { P: pick([2.2, 3, 4, 5.5]), n: pick([150, 200, 300, 400]), mod: pick([2, 2.5, 3]), z: pick([40, 48, 56, 64]), l, a, o: ordnung(3) };
+}
+
+const fall3: Task<P3> = task({
+  id: 'fa3', karte: 'getriebe', stufe: 3, familie: 'kette',
+  title: 'Getriebewelle: vom Drehmoment zu Lagerkraft und Biegemoment',
+  src: 'eigene Aufgabe (Idee: Projektaufgabe Roloff/Matek)',
+  gen: erst({ P: 4, n: 200, mod: 2.5, z: 48, l: 240, a: 85, o: [2, 0, 1] }, genGetriebe),
+  draw: (p) => B.getriebeWelle({ a: p.a, l: p.l, aT: `${p.a}`, lT: `${p.l}`, d: '⌀d', frage: true }),
+  text: (p) =>
+    `Auf einer Getriebewelle sitzt ein Stirnrad (Modul ${l('m = ' + fmt(p.mod) + ' mm')}, ${'z = ' + p.z} Zähne) zwischen den Lagern A und B. ` +
+    `Die Welle überträgt ${v('P = ' + fmt(p.P) + ' kW')} bei ${v('n = ' + p.n + ' 1/min')}. Lagerabstand ${l('l = ' + p.l + ' mm')}, Abstand Lager A bis Radmitte ${l('a = ' + p.a + ' mm')}. ` +
+    `Eingriffswinkel 20°. Die Zahnnormalkraft F_n wirkt quer zur Welle. Das Eigengewicht zählt nicht.<br>` +
+    `Berechnen Sie der Reihe nach: a) das Drehmoment ${m('M')}, b) den Teilkreisdurchmesser ${l('d')}, c) die Umfangskraft ${f('F_u')}, ` +
+    `d) die Zahnnormalkraft ${f('F_n')}, e) die Lagerkraft ${f('F_B')}, f) die Lagerkraft ${f('F_A')}, ` +
+    `g) das grösste Biegemoment ${m('M_b')} (unter dem Rad) und h) welches Lager stärker belastet ist.`,
+  asks: (p) => {
+    const k = getriebeK(p), naeherA = p.a < p.l / 2;
+    return [
+      { k: 'a) M', unit: 'N·m', v: k.M },
+      { k: 'b) d', unit: 'mm', v: k.d, exakt: true },
+      { k: 'c) F_u', unit: 'N', v: k.Fu },
+      { k: 'd) F_n', unit: 'N', v: k.Fn },
+      { k: 'e) F_B', unit: 'N', v: k.FB },
+      { k: 'f) F_A', unit: 'N', v: k.FA },
+      { k: 'g) M_b', unit: 'N·m', v: k.Mb },
+      wahl('h) stärker belastet', p.o, [
+        [naeherA ? 'Lager A' : 'Lager B'],
+        [naeherA ? 'Lager B' : 'Lager A', 'Das Lager näher beim Rad trägt mehr. Vergleiche F_A und F_B.'],
+        ['beide gleich', `Gleich wären sie nur, wenn das Rad genau in der Mitte sitzt (a = ${p.l / 2} mm).`],
+      ]),
+    ];
+  },
+  fehler: (p) => {
+    const k = getriebeK(p);
+    return [
+      { ask: 2, v: (2 * k.M) / k.d, msg: 'M in N·m und d in mm passen nicht zusammen. Rechne M in N·mm (· 1000).' },
+      { ask: 3, v: k.Fu * Math.cos((20 * Math.PI) / 180), msg: 'F_n ist grösser als F_u: F_n = F_u : cos 20°, nicht mal cos 20°.' },
+      { ask: 4, v: (k.Fn * (p.l - p.a)) / p.l, msg: 'Hebelarm verwechselt. Momente um A: F_B · l = F_n · a. Der Hebelarm von F_n um A ist a.' },
+      { ask: 5, v: k.Fn, msg: 'Lager B trägt einen Teil. Gleichgewicht: F_A = F_n − F_B.' },
+      { ask: 6, v: (k.FA * p.l) / 1000, msg: 'Das Biegemoment unter dem Rad hat den Hebelarm a, nicht l: M_b = F_A · a.' },
+      { ask: 6, v: k.FA * p.a, msg: 'Das ist N·mm. Für N·m durch 1000 teilen.' },
+    ];
+  },
+  tipps: () => [
+    'Reihenfolge: Leistung → Moment → Kraft am Zahn → Lagerkräfte → Biegemoment. Jede Antwort brauchst du im nächsten Schritt.',
+    'M = 9550 · P : n. d = m · z. F_u = 2 · M : d. F_n = F_u : cos 20°.',
+    'Drehpunkt A: ΣM↻ = ΣM↺ → F_B · l = F_n · a. Dann ↑F = ↓F → F_A = F_n − F_B. Unter dem Rad: M_b = F_A · a (Kontrolle: = F_B · (l − a)).',
+  ],
+  loesung: (p) => {
+    const k = getriebeK(p);
+    return [
+      `a) ${eq(m('M') + ' = 9550 · P : n = 9550 · ' + fmt(p.P) + ' : ' + p.n + ' = ' + m(fmt(k.M, 1) + ' N·m'))}`,
+      `b) ${eq(l('d') + ' = m · z = ' + fmt(p.mod) + ' · ' + p.z + ' = ' + l(fmt(k.d) + ' mm'))}`,
+      `c) ${eq(f('F_u') + ' = 2 · M : d = 2 · ' + fmt(k.M * 1000, 0) + ' N·mm : ' + fmt(k.d) + ' mm = ' + f(fmt(k.Fu, 0) + ' N'))}`,
+      `d) ${eq(f('F_n') + ' = F_u : cos 20° = ' + fmt(k.Fu, 0) + ' : ' + fmt(Math.cos((20 * Math.PI) / 180), 3) + ' = ' + f(fmt(k.Fn, 0) + ' N'))}`,
+      `e) Drehpunkt A, ${eq('ΣM↻ = ΣM↺')}: ${eq(f('F_B') + ' · ' + p.l + ' = ' + fmt(k.Fn, 0) + ' · ' + p.a)} → ${eq(f('F_B') + ' = ' + f(fmt(k.FB, 0) + ' N'))}`,
+      `f) ${eq('↑F = ↓F')}: ${eq(f('F_A') + ' = F_n − F_B = ' + fmt(k.Fn, 0) + ' − ' + fmt(k.FB, 0) + ' = ' + f(fmt(k.FA, 0) + ' N'))}`,
+      `g) ${eq(m('M_b') + ' = F_A · a = ' + fmt(k.FA, 0) + ' N · ' + fmt(p.a / 1000, 3) + ' m = ' + m(fmt(k.Mb, 1) + ' N·m'))}. Kontrolle: F_B · (l − a) = ${fmt(k.FB, 0)} · ${fmt((p.l - p.a) / 1000, 3)} = ${fmt((k.FB * (p.l - p.a)) / 1000, 1)} N·m ✓`,
+      `h) ${p.a < p.l / 2 ? 'Lager A' : 'Lager B'}: Es liegt näher beim Rad (${fmt(Math.max(k.FA, k.FB), 0)} N gegen ${fmt(Math.min(k.FA, k.FB), 0)} N).`,
+      'Weiter geht es im Kapitel «Wellen» (Durchmesser aus M_b) und «Lagerarten» (Lager auswählen).',
+    ];
+  },
+});
+
+// ---------- Fall 4: Scheibenkupplung ----------
+type P4 = Kupplung & { o: number[][] };
+const KUPPL_G: TabGewinde[] = [8, 10, 12, 16];
+
+function genKupplung(): P4 {
+  for (;;) {
+    const p = { P: pick([3, 4, 5.5, 7.5]), n: pick([100, 150, 200, 300]), DL: pick([100, 120, 140, 160]), zS: pick([4, 6]), mu: pick([0.15, 0.2]), nu: pick([1.5, 2]) };
+    const k = kupplungK(p);
+    if (k.g && KUPPL_G.includes(k.g)) return { ...p, o: [ordnung(4), ordnung(4)] };
+  }
+}
+
+function gewindeOpts(p: P4): [string, string?][] {
+  const k = kupplungK(p), g = k.g!;
+  return [[`M${g}`], ...KUPPL_G.filter((x) => x !== g).map((x): [string, string] => [
+    `M${x}`,
+    TAB[x]['8.8'].FV < k.FVje
+      ? `M${x} – 8.8 hält nur F_V = ${fmt(TAB[x]['8.8'].FV, 0)} N. Nötig sind ${fmt(k.FVje, 0)} N je Schraube.`
+      : `M${x} reicht auch, ist aber grösser als nötig. Man nimmt das kleinste Gewinde, das reicht.`,
+  ])];
+}
+
+const fall4: Task<P4> = task({
+  id: 'fa4', karte: 'kupplung', stufe: 3, familie: 'kette',
+  title: 'Scheibenkupplung: vom Drehmoment zur Schraube',
+  src: 'eigene Aufgabe (Idee: Projektaufgabe Roloff/Matek)',
+  gen: erst({ P: 5.5, n: 150, DL: 140, zS: 4, mu: 0.2, nu: 1.5, o: [[1, 0, 2, 3], [2, 1, 0, 3]] }, genKupplung),
+  draw: (p) => B.scheibenkupplung({ DL: `⌀${p.DL}`, zS: p.zS }),
+  text: (p) =>
+    `Eine Scheibenkupplung verbindet zwei Wellen. Sie überträgt ${v('P = ' + fmt(p.P) + ' kW')} bei ${v('n = ' + p.n + ' 1/min')}. ` +
+    `${p.zS} Sechskantschrauben (Festigkeitsklasse 8.8) sitzen mit Spiel in den Bohrungen auf dem Lochkreis ${l('D_L = ' + p.DL + ' mm')}. ` +
+    `Das Drehmoment wird nur durch Reibung in der Trennfuge übertragen: Reibungszahl μ = ${fmt(p.mu)}, Sicherheit gegen Durchrutschen ν = ${fmt(p.nu)}. ` +
+    `Die Schrauben werden kontrolliert angezogen (leicht geölt, μ_G = 0,12).<br>` +
+    `Bestimmen Sie der Reihe nach: a) das Drehmoment ${m('M')}, b) die Querkraft ${f('F_Q')} am Lochkreis (alle Schrauben zusammen), ` +
+    `c) die erforderliche Vorspannkraft aller Schrauben ${f('F_V erf')}, d) die Vorspannkraft je Schraube, e) das kleinste Gewinde (${TB} S. 232), ` +
+    `f) das Anziehdrehmoment ${m('M_A')} und g) wie das Drehmoment übertragen wird.`,
+  asks: (p) => {
+    const k = kupplungK(p);
+    return [
+      { k: 'a) M', unit: 'N·m', v: k.M },
+      { k: 'b) F_Q', unit: 'N', v: k.FQ },
+      { k: 'c) F_V erf', unit: 'N', v: k.FVges },
+      { k: 'd) F_V je Schraube', unit: 'N', v: k.FVje },
+      wahl('e) Gewinde (8.8)', p.o[0], gewindeOpts(p)),
+      { k: 'f) M_A', unit: 'N·m', v: k.MA, tol: 0.005 },
+      wahl('g) Übertragung', p.o[1], [
+        ['Reibung in der Trennfuge, Schrauben nur auf Zug'],
+        ['Abscherung der Schrauben in der Trennfuge', 'Die Schrauben sitzen mit Spiel. Auf Abscherung rechnet man nur bei Passschrauben.'],
+        ['Formschluss der Schraubenköpfe am Flansch', 'Die Köpfe drücken nur axial. Sie nehmen kein Drehmoment mit.'],
+        ['Flächenpressung der Schrauben in den Bohrungen', 'Das gilt für Passschrauben ohne Spiel. Hier haben die Bohrungen Spiel.'],
+      ]),
+    ];
+  },
+  fehler: (p) => {
+    const k = kupplungK(p);
+    return [
+      { ask: 1, v: (k.M * 1000) / p.DL, msg: 'Die Schrauben sitzen auf dem Radius D_L : 2. F_Q = M : (D_L : 2) = 2 · M : D_L.' },
+      { ask: 2, v: k.FQ / p.mu, msg: 'Die Sicherheit ν fehlt: F_V erf = ν · F_Q : μ.' },
+      { ask: 2, v: k.FQ * p.mu * p.nu, msg: 'Durch μ teilen, nicht mal μ: Nur ein Teil (μ) der Normalkraft wird zur Reibkraft.' },
+      { ask: 3, v: k.FVges, msg: 'Das ist für alle Schrauben zusammen. Teile durch die Anzahl der Schrauben.' },
+    ];
+  },
+  tipps: () => [
+    'Reihenfolge: Moment → Kraft am Lochkreis → nötige Klemmkraft → Kraft je Schraube → Tabelle.',
+    'M = 9550 · P : n. F_Q = 2 · M : D_L. Reibung: F_R = μ · F_N. Mit Sicherheit: F_V erf = ν · F_Q : μ.',
+    `F_V je Schraube = F_V erf : Anzahl. Im ${TB} (S. 232, μ_G = 0,12) das kleinste Gewinde mit F_V ≥ diesem Wert suchen und M_A ablesen.`,
+  ],
+  loesung: (p) => {
+    const k = kupplungK(p);
+    return [
+      `a) ${eq(m('M') + ' = 9550 · P : n = 9550 · ' + fmt(p.P) + ' : ' + p.n + ' = ' + m(fmt(k.M, 1) + ' N·m'))}`,
+      `b) ${eq(f('F_Q') + ' = 2 · M : D_L = 2 · ' + fmt(k.M * 1000, 0) + ' N·mm : ' + p.DL + ' mm = ' + f(fmt(k.FQ, 0) + ' N'))}`,
+      `c) ${eq(f('F_V erf') + ' = ν · F_Q : μ = ' + fmt(p.nu) + ' · ' + fmt(k.FQ, 0) + ' : ' + fmt(p.mu) + ' = ' + f(fmt(k.FVges, 0) + ' N'))}`,
+      `d) ${eq('F_V je Schraube = ' + fmt(k.FVges, 0) + ' : ' + p.zS + ' = ' + f(fmt(k.FVje, 0) + ' N'))}`,
+      `e) ${TB} S. 232, 8.8, μ_G = 0,12: M${k.g} hat F_V = ${fmt(k.FV, 0)} N ≥ ${fmt(k.FVje, 0)} N. Das nächstkleinere Gewinde reicht nicht.`,
+      `f) Aus derselben Zeile: ${eq(m('M_A') + ' = ' + m(fmt(k.MA) + ' N·m'))}`,
+      'g) Die Schrauben pressen die Flansche zusammen. Die Reibung in der Trennfuge nimmt das Drehmoment mit. Die Schrauben selbst sind nur auf Zug belastet.',
+    ];
+  },
+});
+
+export const AUFGABEN: Task[] = [fall1, fall2, fall3, fall4];

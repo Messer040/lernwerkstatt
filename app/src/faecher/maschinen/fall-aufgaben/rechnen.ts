@@ -3,6 +3,7 @@
 //   Passfeder DIN 6885-1: welle-nabe/rechnen.ts (Tabellenbuch S. 253)
 //   Drehmoment und Übersetzung: M = 9550 · P : n (P in kW, n in 1/min), M_2 = M_1 · i · η (Kapitel «Übersetzung»)
 import { feder, nennlaenge, type Feder } from '../welle-nabe/rechnen';
+import { fvErf, gewindeFuerFV, TAB, type TabGewinde } from '../schrauben/rechnen';
 
 export const G9 = 9.81;
 
@@ -44,4 +45,34 @@ export function windeK(p: Winde) {
   const P2 = (FG * p.v) / 60 / 1000; // Hubleistung in kW
   const motor = MOTOREN.find((x) => x >= PM - 1e-9)!;
   return { FG, MT, i, MM, nT, nM, PM, P2, motor };
+}
+
+// ---------- Fall 3: Getriebewelle mit Stirnrad zwischen zwei Lagern ----------
+// Zahnnormalkraft F_n = F_u : cos 20° wie im Kapitel «Kettenaufgaben» (Eingriffswinkel 20°).
+// Lagerkräfte mit ΣM↻ = ΣM↺ (Schreibweise des Lehrers, Kapitel «Lagerkräfte»).
+export interface Getriebe { P: number; n: number; mod: number; z: number; l: number; a: number }
+
+export function getriebeK(p: Getriebe) {
+  const M = moment(p.P, p.n);
+  const d = p.mod * p.z;
+  const Fu = umfangskraft(M, d);
+  const Fn = Fu / Math.cos((20 * Math.PI) / 180);
+  const FB = (Fn * p.a) / p.l;
+  const FA = Fn - FB;
+  const Mb = (FA * p.a) / 1000; // N·m
+  return { M, d, Fu, Fn, FB, FA, Mb };
+}
+
+// ---------- Fall 4: Scheibenkupplung mit Schrauben (Reibschluss) ----------
+// Wie Kapitel «Schrauben» (schrauben/rechnen.ts): F_V erf = ν · F_Q : μ (TB S. 230), F_V und M_A aus TB S. 232 (μ_G = 0,12).
+export interface Kupplung { P: number; n: number; DL: number; zS: number; mu: number; nu: number }
+
+export function kupplungK(p: Kupplung) {
+  const M = moment(p.P, p.n);
+  const FQ = umfangskraft(M, p.DL); // Querkraft am Lochkreis, alle Schrauben zusammen
+  const FVges = fvErf(FQ, p.nu, p.mu);
+  const FVje = FVges / p.zS;
+  const g = gewindeFuerFV(FVje, '8.8') as TabGewinde | null;
+  const t = g ? TAB[g]['8.8'] : null;
+  return { M, FQ, FVges, FVje, g, FV: t?.FV ?? 0, MA: t?.MA ?? 0 };
 }
