@@ -388,7 +388,7 @@ export const AUFGABEN2: Task[] = [
     draw: () => G.welleAngabe({ spez: ['⌀20 ±0,1'], ind: [z('zylinderform', '0,02')], notiz: ['Schriftfeld: allgemeine geometrische Spezifikation'] }),
     text: () => 'Zwei Fragen zu den allgemeinen Spezifikationen.',
     asks: (p) => [
-      wahl('Welche Norm ersetzt ISO 22081 für Form und Lage?', p.o[0], 'ISO 2768-2', [['ISO 2768-1', 'Nein. Teil 1 regelt lineare Masse und Winkel.'], ['ISO 13920', 'Nein. Das ist die Norm für Schweissen.'], ['ISO 8062', 'Nein. Das ist eine komplementäre Norm für Gussteile.']]),
+      wahl('Welche Norm für Form und Lage wird durch ISO 22081 ersetzt?', p.o[0], 'ISO 2768-2', [['ISO 2768-1', 'Nein. Teil 1 regelt lineare Masse und Winkel.'], ['ISO 13920', 'Nein. Das ist die Norm für Schweissen.'], ['ISO 8062', 'Nein. Das ist eine komplementäre Norm für Gussteile.']]),
       wahl('Die allgemeine geometrische Spezifikation gilt', p.o[1], 'Nur für integrale Flächen ohne individuelle Spezifikation', [['Für alle Elemente, auch Bezugselemente', 'Nein. Bezugselemente im Bezugsfeld sind ausgenommen.'], ['Nur für Achsen und Mittelebenen', 'Nein. Sie gilt für integrale Flächen.'], ['Auch für Elemente mit eigener Toleranz', 'Nein. Individuelle Angaben gehen vor.']]),
     ],
     tipps: () => ['ISO 22081 ersetzt eine ältere Norm.', 'Die geometrische Allgemeintoleranz ist ein Flächenprofil.', 'Individuelle Angaben und Bezugselemente sind ausgenommen.'],
