@@ -26,7 +26,7 @@ Regeln: Basis bleibt Normen-Auszug und Tabellenbuch (Werte, Formelzeichen). AP =
 | N9 in Arbeit (21.12. 16:40, Chat «LW A14+A15+N9 (3 Agenten)») | physik/druck | Bremsanlage als Kette; Gasgesetz p · V : T (isobar, kombiniert, Fehler °C statt K) | 61, 6.1 | K0523 | M |
 | N10 in Arbeit (21.12. 16:39, Chat «LW N10+N13 Physik/Elektro (2 Agenten)») | physik/waerme | Karte «Wärme übertragen» (Leitung, Konvektion, Strahlung); Temperatur-Messgeräte (Bimetall, Thermoelement) | 5.3, 5.1 | K0630 | M |
 | N11 in Arbeit (21.12. 16:44, Chat «LW N11+N12+N14 Physik (3 Agenten)») | physik/einfache-maschinen, arbeit-energie | Schiefe Ebene abwärts mit Bremskraft; Arbeit mit schräger Kraft; Energiesatz mit Reibverlust | 42/4, 52–53, 94/17–18 | K0488, K0504, K0606 | M |
-| N12 in Arbeit (21.12. 16:44, Chat «LW N11+N12+N14 Physik (3 Agenten)») | physik/drehmoment, bewegungen | Hebel hintereinander (Bolzenschneider); Weg-Zeit-Diagramm mit Begegnung | 27/7–8, 34–35 | K0455, K0473 | M |
+| N12 ✅ 21.12. | physik/drehmoment, bewegungen | Hebel hintereinander (Bolzenschneider); Weg-Zeit-Diagramm mit Begegnung | 27/7–8, 34–35 | K0455, K0473 | M |
 | N13 in Arbeit (21.12. 16:39, Chat «LW N10+N13 Physik/Elektro (2 Agenten)») | alle Elektro | 3–4 Aufgaben ohne Bild (Skizze selbst), Leitung: Querschnitt aus Spannungsfall mit ρ aus dem TB, Formel herleiten P = U² : R | 130, 133, 139–140 | – | S–M |
 | N14 ✅ 21.12. | physik/einheiten | Ausbau auf rund 20 Aufgaben (Dichte, v_c, Einheit herleiten, Auswahl) | 1.1 | – | M |
 
