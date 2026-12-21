@@ -375,3 +375,6 @@ export function brenner(o: { stoff: string; Q1: string; Q2: string; ver: string 
   mitte(s, 260, 250, o.Q1, { fill: C.V, ...FETT });
   return s;
 }
+
+// Bausteine für bilder-uebertragen.ts (Karten «Wärme übertragen» und «Temperatur messen»)
+export { bild, re, kr, pf, text, mitte, pfeil, wellen, flamme, mH, mV, mu, pkt, FETT, FS, KALT, WARM, HEISS, TEMP };

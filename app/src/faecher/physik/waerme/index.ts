@@ -2,14 +2,16 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { UEBERTRAGEN } from './aufgaben-uebertragen';
 import * as B from './bilder';
+import * as U from './bilder-uebertragen';
 
 const q = (frage: string, wort: string, erkl: string, o: Omit<Begriff, 'wort' | 'erkl' | 'frage'> = {}): Begriff => ({ frage, wort, erkl, ...o });
 
 export const waerme: Kapitel = {
   id: 'waerme',
   title: 'Wärme',
-  kurz: 'Celsius und Kelvin, Längen- und Volumenänderung, Schwindung, Wärmemenge, Schmelzen und Verdampfen, Wärmestrom, Verbrennungswärme',
+  kurz: 'Celsius und Kelvin, Längen- und Volumenänderung, Schwindung, Wärmemenge, Schmelzen und Verdampfen, Wärmestrom, Verbrennungswärme, Wärme übertragen (Leitung, Konvektion, Strahlung), Temperatur messen',
   formeln: [
     { name: 'Temperatur in Kelvin', f: eq('T = t + 273'), g: 'T in K, t in °C. Genau: 273,15. Bei Unterschieden gilt 1 °C = 1 K' },
     { name: 'Längenänderung', f: eq(`${l('Δl')} = α_l · ${l('l_1')} · Δt`), g: 'α_l = Längenausdehnungskoeffizient in 1/°C, Δt = t_2 − t_1. Endlänge: l_2 = l_1 + Δl' },
@@ -21,6 +23,8 @@ export const waerme: Kapitel = {
     { name: 'Schmelzwärme', f: eq(`${v('Q')} = q · m`), g: 'q = spezifische Schmelzwärme in kJ/kg. Die Temperatur bleibt gleich' },
     { name: 'Verdampfungswärme', f: eq(`${v('Q')} = r · m`), g: 'r = spezifische Verdampfungswärme in kJ/kg, Wasser: 2256 kJ/kg' },
     { name: 'Wärmestrom bei Wärmeleitung', f: eq(`${v('Φ')} = λ · A · Δt : ${l('s')}`), g: 'Φ in W, λ = Wärmeleitfähigkeit in W/(m · °C), A in m², s = Bauteildicke in m' },
+    { name: 'Wärmeleitfähigkeit aus einer Messung', f: eq(`λ = ${v('Φ')} · ${l('s')} : (A · Δt)`), g: 'λ in W/(m · K). Werte: Tabellenbuch, Stoffwerte (Kupfer 384, Aluminium 204, Gusseisen 58, Stahl legiert 14, Kork 0,04 … 0,06)' },
+    { name: 'Wärme aus dem Wärmestrom', f: eq(`${v('Q')} = ${v('Φ')} · t`), g: 'Q in J, Φ in W, t in s. 1 W · s = 1 J' },
     { name: 'Wärmestrom bei Wärmedurchgang', f: eq(`${v('Φ')} = k · A · Δt`), g: 'k = Wärmedurchgangskoeffizient in W/(m² · °C)' },
     { name: 'Verbrennungswärme', f: eq(`${v('Q')} = H_i · m`) + ' &nbsp; ' + eq(`${v('Q')} = H_i · V`), g: 'H_i = spezifischer Heizwert. Feste und flüssige Stoffe in MJ/kg, Gase in MJ/m³' },
   ],
@@ -32,6 +36,8 @@ export const waerme: Kapitel = {
     { id: 'umwandlung', title: 'Schmelzen und Verdampfen', ziel: 'Du liest das Temperatur-Wärme-Diagramm und rechnest Schmelz- und Verdampfungswärme.', hilfreich: ['menge'] },
     { id: 'strom', title: 'Wärmestrom durch eine Wand', ziel: 'Du rechnest, wie viel Wärme durch eine Wand fliesst, und planst eine Dämmung.' },
     { id: 'heizwert', title: 'Verbrennungswärme', ziel: 'Du rechnest mit dem Heizwert und mit Wärmeverlusten.', hilfreich: ['menge'] },
+    { id: 'uebertragen', title: 'Wärme übertragen', ziel: 'Du unterscheidest Leitung, Konvektion und Strahlung, holst λ aus dem Tabellenbuch und rechnest den Wärmestrom durch Platten.', hilfreich: ['strom'] },
+    { id: 'messen', title: 'Temperatur messen', ziel: 'Du kennst Flüssigkeitsthermometer, Bimetall, Thermoelement und Widerstandsthermometer und liest eine Kennlinie.', hilfreich: ['dehnung'] },
   ],
   erkl: {
     lesen: [
@@ -57,7 +63,13 @@ export const waerme: Kapitel = {
     q('Welche Wärme braucht Wasser bei 100 °C, um zu Dampf zu werden?', 'Verdampfungswärme', 'Q = r · m. Für Wasser ist r = 2256 kJ/kg.', { merk: 'Verdampfen braucht etwa 7-mal so viel wie Erwärmen von 20 °C auf 100 °C.', bild: () => B.kurve() }),
     q('Wie heisst die Wärme, die pro Sekunde durch eine Wand fliesst?', 'Wärmestrom', 'Formelzeichen Φ, Einheit W. Er fliesst immer von der höheren zur tieferen Temperatur.', { bild: () => B.wand({ th: 't_1', tn: 't_2', s: 's', phi: 'Φ' }) }),
     q('Welcher Wert k fasst die Leitung in der Wand und die Übergänge an beiden Seiten zusammen?', 'Wärmedurchgangskoeffizient', 'Einheit W/(m² · °C). Kleines k heisst gute Dämmung.', { bsp: 'Stahlblech lackiert 5,5, Polyester 3,5.' }),
+    q('Wie heisst die Übertragung, bei der Wärme in einem festen Stoff von Teilchen zu Teilchen wandert?', 'Wärmeleitung', 'Der Stoff bleibt am Ort. Metalle leiten gut, Luft und Kork schlecht.', { bsp: 'Tabellenbuch λ: Kupfer 384, Stahl legiert 14, Luft 0,026 W/(m · K).', bild: () => U.wege() }),
+    q('Wie heisst die Übertragung, bei der warme Luft oder warmes Wasser die Wärme mitnimmt?', 'Konvektion', 'Auch Wärmeströmung. Warme Luft steigt auf. Ein Lüfter verstärkt sie.', { bsp: 'Heizkörper, Lüfter im Schaltschrank, Kühlrippen senkrecht.', bild: () => U.wege() }),
+    q('Wie heisst die Übertragung, die auch durch den luftleeren Raum geht?', 'Wärmestrahlung', 'Heisse Körper strahlen Wärme ab. Schwarze Flächen strahlen und schlucken viel, blanke werfen sie zurück.', { bsp: 'Sonne, glühendes Schmiedestück, Hitzeschild aus blankem Blech.', bild: () => U.wege() }),
+    q('Welches Messgerät erzeugt aus Wärme selbst eine kleine Spannung?', 'Thermoelement', 'Zwei Drähte aus verschiedenen Metallen sind an der Messstelle verbunden. Es misst den Unterschied zur Vergleichsstelle.', { bsp: 'Härteofen, Glühofen, Abgas.', bild: () => U.messgeraete({ namen: true }) }),
+    q('Wie heisst ein Streifen aus zwei fest verbundenen Metallen, der sich bei Wärme biegt?', 'Bimetall', 'Er biegt sich zur Seite mit der kleineren Wärmeausdehnung.', { bsp: 'Zeigerthermometer, Temperaturregler, Leitungsschutzschalter.', bild: () => U.bimetall({ oben: 'CuZn', unten: 'Stahl', zeige: 'beide' }) }),
+    q('Welches Messgerät misst die Temperatur über den Widerstand eines feinen Drahts?', 'Widerstandsthermometer', 'Der Widerstand von Metallen steigt mit der Temperatur. Das Gerät braucht einen Messstrom.', { bsp: 'Motorwicklung, Kühlwasser, Labor.', bild: () => U.messgeraete({ namen: true }) }),
     q('Welcher Wert sagt, wie viel Wärme beim Verbrennen von 1 kg oder 1 m³ frei wird?', 'spezifischer Heizwert', 'Formelzeichen H_i. Einheit MJ/kg oder bei Gasen MJ/m³.', { bsp: 'Heizöl EL 40 MJ/kg, Erdgas 36 MJ/m³, Holz 16 MJ/kg.' }),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...UEBERTRAGEN],
 };

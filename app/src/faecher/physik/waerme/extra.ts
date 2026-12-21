@@ -1,6 +1,7 @@
 // Formeln ohne Zahlen, Einträge für «Nachschlagen» und deren Bilder zum Kapitel Wärme.
 import type { Wissen } from '../../../core/types';
 import * as B from './bilder';
+import * as U from './bilder-uebertragen';
 
 const MODELL = 'l_1 = l · 100 % : (100 % − S)';
 export const FORMELN: Record<string, string[]> = {
@@ -30,6 +31,14 @@ export const FORMELN: Record<string, string[]> = {
   wa26: ['Φ = λ · A · Δt : s'],
   wa27: ['Q = H_i · m', 'Q = H_i · V'],
   wa28: ['Q = c · m · Δt', 'V = Q_1 : H_i'],
+  wa30: ['Φ = λ · A · Δt : s', 'Q = Φ · t'],
+  wa31: ['λ = Φ · s : (A · Δt)'],
+  wa32: ['Φ = λ · A · Δt : s'],
+  wa34: ['Φ = λ · A · Δt : s'],
+  wa35: ['P = U · I', 'Δt = Φ · s : (λ · A)', 'Q = Φ · t'],
+  wa37: ['Δl = α_l · l_1 · Δt'],
+  wa38: ['t = t_V + Δt'],
+  wa39: ['ΔV = α_V · V_1 · Δt', 'Δh = ΔV : A'],
 };
 
 const w = (id: string, quelle: string, art: Wissen['art'], titel: string, text: string, o: Partial<Wissen> = {}): Wissen => ({
@@ -49,6 +58,8 @@ export const WISSEN: Wissen[] = [
   w('umwandlung', RB + '133–134', 'bild', 'Schmelz- und Verdampfungswärme', 'Beim Schmelzen und Verdampfen bleibt die Temperatur gleich. Schmelzen: Q = q · m, mit q in kJ/kg: Stahl 205, Gusseisen 125, Aluminium 356, CuZn 167, Kupfer 213, Eis 332. Verdampfen: Q = r · m, Wasser r = 2256 kJ/kg. Beim Erstarren und Kondensieren wird die Wärme wieder frei.', { formel: 'Q = q · m, Q = r · m', bild: 'wa-kurve' }),
   w('strom', TB + '52', 'formel', 'Wärmestrom durch eine Wand', 'Φ in W, immer von warm nach kalt. <b>Wärmeleitung</b> im Innern: Φ = λ · A · Δt : s, mit s in m. <b>Wärmedurchgang</b> mit den Übergängen an beiden Seiten: Φ = k · A · Δt. k in W/(m² · °C): Stahlblech lackiert 5,5, rostfrei 4,5, Aluminiumblech 12, Aluminium doppelwandig 4,5, Polyester 3,5.', { formel: 'Φ = k · A · Δt', bild: 'wa-wand' }),
   w('heizwert', RB + '134', 'formel', 'Verbrennungswärme', 'Spezifischer Heizwert H_i: Holz 16 MJ/kg, Heizöl EL 40 MJ/kg, Diesel 43 MJ/kg, Erdgas 36 MJ/m³. Feste und flüssige Stoffe rechnet man mit der Masse m, Gase mit dem Volumen V.', { formel: 'Q = H_i · m, Q = H_i · V', bild: 'wa-brenner' }),
+  w('uebertragen', 'Tabellenbuch Metall, S. 52 und 124–125', 'bild', 'Wärme übertragen: Leitung, Konvektion, Strahlung', '<b>Wärmeleitung</b>: Wärme wandert im Stoff von Teilchen zu Teilchen (Metalle gut, Luft und Kork schlecht). <b>Konvektion</b> (Wärmeströmung): Luft oder Wasser strömt und nimmt die Wärme mit. <b>Wärmestrahlung</b>: geht auch durch das Vakuum; schwarze Flächen strahlen und schlucken viel, blanke werfen zurück. λ in W/(m · K): Kupfer 384, Aluminium 204, CuZn 105, Gusseisen 58, Stahl unlegiert 48 … 58, Stahl legiert 14, Glas 0,8 … 1,0, Kork 0,04 … 0,06, Wasser 0,60, Luft 0,026. Wärmeschutz bremst alle drei Wege (Thermoskanne: Vakuum, Spiegel, Stopfen).', { formel: 'Φ = λ · A · Δt : s', bild: 'wa-wege', datum: '2026-12-21' }),
+  w('thermometer', 'Fachkunde Metall, S. 396 und 582, Tabellenbuch Metall, S. 125', 'bild', 'Temperatur messen', '<b>Flüssigkeitsthermometer</b>: Flüssigkeit dehnt sich aus und steigt in der Kapillare (Quecksilber −39 … 357 °C, Spiritus ab −114 °C). <b>Bimetall</b>: zwei verbundene Metalle dehnen sich verschieden, der Streifen biegt sich zur Seite mit der kleineren Ausdehnung (Zeigerthermometer, Regler). <b>Thermoelement</b>: zwei verschiedene Drähte erzeugen an der Messstelle eine Spannung in mV; es misst den Unterschied zur Vergleichsstelle, braucht keine Hilfsenergie, gut für hohe Temperaturen. <b>Widerstandsthermometer</b>: Widerstand eines Metalldrahts steigt mit der Temperatur, braucht einen Messstrom.', { bild: 'wa-messgeraete', datum: '2026-12-21' }),
 ];
 
 export const BILDER: Record<string, () => SVGSVGElement> = {
@@ -62,5 +73,7 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'wa-misch': () => B.misch({ a: ['c_1, m_1', 't_1'], b: ['c_2, m_2', 't_2'], m: 't_M' }),
   'wa-kurve': () => B.kurve(),
   'wa-wand': () => B.wand({ th: 't_1', tn: 't_2', s: 's', phi: 'Φ' }),
+  'wa-wege': () => U.wege(),
+  'wa-messgeraete': () => U.messgeraete({ namen: true }),
   'wa-brenner': () => B.brenner({ stoff: 'm oder V', Q1: 'Q_1 = 100 %', Q2: 'Q_2', ver: 'Verlust' }),
 };
