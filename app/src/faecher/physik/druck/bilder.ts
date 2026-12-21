@@ -463,3 +463,118 @@ export function flaschen(o: { p1: number; p2: number; a: [string, string]; b: [s
   });
   return s;
 }
+
+// ---------- Niveau-Check N9 (21.12.2026): Bremsanlage als Kette, Gasgesetz ----------
+// Referenz: K0523 (Flüssigkeitsbremsanlage), K0522 (Kupplung mit Druckwandler). Eigenes Motiv:
+// hängender Pedalhebel (zweiseitig) und Scheibenbremse statt Trommelbremse.
+
+/** Bremsleitung: dunkler Rand, Öl innen */
+function leitung(s: S, d: string) {
+  s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': 13, 'stroke-linejoin': 'round' }));
+  s.append(el('path', { d, fill: 'none', stroke: OEL, 'stroke-width': 8, 'stroke-linejoin': 'round' }));
+}
+
+export interface BremseO {
+  /** Hebelarme in mm (Pedal l_1, Druckstange l_2), Durchmesser Hauptzylinder dK und Radzylinder dB in mm */
+  l1: number; l2: number; dK: number; dB?: number;
+  /** Texte: Masse, Kräfte, Druck. Fehlt ein Text, fehlt das Element. */
+  ml1?: string; ml2?: string; mdK?: string; mdB?: string;
+  F?: string; FK?: string; FB?: string; p?: string;
+  /** false: ohne Radbremse (Leitung führt weg) */
+  rad?: boolean;
+}
+/** Bremsanlage: Pedalhebel, Hauptzylinder, Leitung, Bremssattel mit Kolben. Hebelarme und Durchmesser im richtigen Verhältnis. */
+export function bremse(o: BremseO): S {
+  const rad = o.rad !== false, s = bild(rad ? 'Bremsanlage: Pedal, Hauptzylinder, Leitung und Bremssattel' : 'Bremspedal und Hauptzylinder', 372);
+  const xL = 400, yP = 170, L1 = 160, L2 = Math.max(24, (L1 * o.l2) / o.l1), yJ = yP - L2, yF = yP + L1;
+  // Hauptzylinder: Gehäuse, Bohrung, Kolben, Öl
+  const rK = 0.6 * o.dK, xH = 470, xE = 600, xK = 505;
+  R(s, xH, yJ - rK - 12, xE - xH, 2 * rK + 24, mu(s, 'A'));
+  R(s, xH, yJ - rK, xE - 12 - xH, 2 * rK, '#fff', { stroke: 'none' });
+  R(s, xK + 30, yJ - rK, xE - 12 - xK - 30, 2 * rK, OEL, { stroke: 'none' });
+  line(s, xH, yJ - rK, xE - 12, yJ - rK, { 'stroke-width': 2 }); line(s, xH, yJ + rK, xE - 12, yJ + rK, { 'stroke-width': 2 }); line(s, xE - 12, yJ - rK, xE - 12, yJ + rK, { 'stroke-width': 2 });
+  R(s, xK, yJ - rK + 1, 30, 2 * rK - 2, mu(s, 'B'));
+  R(s, xL, yJ - 5, xK - xL, 10, C.STAHL, { stroke: C.STAHLRAND });
+  // Anschluss oben und Leitung
+  const xA = 582, yo = yJ - rK - 12;
+  s.append(el('rect', { x: xA - 4, y: yo - 1, width: 8, height: 14, fill: OEL }));
+  line(s, xA - 4, yo, xA - 4, yJ - rK); line(s, xA + 4, yo, xA + 4, yJ - rK);
+  const xR = 100, yC = 262, rB = 0.6 * (o.dB ?? 35);
+  if (rad) leitung(s, `M${xA},${yo} V40 H${xR} V${yC - rB - 16}`);
+  else { leitung(s, `M${xA},${yo} V40 H190`); vPfeil(s, 186, 40, 130, 40, 3); T(s, 30, 70, 'zu den Radbremsen', { fill: C.GRAU }); }
+  // Pedalhebel, Lagerbock an der Stirnwand
+  pf(s, `M${xL + 8},${yP - 7} L600,190 L600,236 L${xL + 6},${yP + 8} Z`, C.GESTELL);
+  R(s, 600, 170, 18, 96, mu(s, 'A'));
+  line(s, xL, yJ, xL, yF, { stroke: C.STAHLRAND, 'stroke-width': 11, 'stroke-linecap': 'round' });
+  line(s, xL, yJ, xL, yF, { stroke: C.STAHL, 'stroke-width': 7, 'stroke-linecap': 'round' });
+  R(s, xL + 6, yF - 24, 12, 48, '#59606a', { rx: 3 });
+  bolzen(s, xL, yP); bolzen(s, xL, yJ);
+  // Masse links vom Hebel
+  if (o.ml2 || o.ml1) {
+    line(s, xL - 10, yJ, 322, yJ); line(s, xL - 10, yP, 322, yP); line(s, xL - 26, yF, 322, yF);
+    if (o.ml2) { line(s, 360, yJ, 360, yP, D2(s)); TM(s, 352, yJ - 9, o.ml2, LT); }
+    if (o.ml1) mV(s, 330, yP, yF, o.ml1);
+  }
+  // Kräfte
+  if (o.F) { kraft(s, 494, yF, xL + 22, yF); T(s, 500, yF + 7, o.F, FT); }
+  if (o.FK) { kraft(s, 418, yJ - 16, 466, yJ - 16); TM(s, 440, yJ - 26, o.FK, FT); }
+  if (o.mdK) { line(s, 558, yJ - rK + 1, 558, yJ + rK - 1, D2(s)); line(s, 558, yJ - rK, 558, yo - 22); T(s, 552, yo - 26, o.mdK, { ...LT, 'text-anchor': 'end' }); }
+  if (o.p) T(s, 300, 28, o.p, VT);
+  if (rad) {
+    // Bremsscheibe und Sattel (Schnitt)
+    const yo2 = yC - rB - 16, yu = yC + rB + 16;
+    R(s, 190, 175, 16, 185, C.STAHL, { stroke: C.STAHLRAND });
+    R(s, 60, yo2, 115, yu - yo2, mu(s, 'A'));
+    R(s, 175, yo2, 65, 16, mu(s, 'A')); R(s, 224, yo2 + 16, 16, yu - yo2 - 16, mu(s, 'A'));
+    R(s, 88, yC - rB, 87, 2 * rB, OEL, { stroke: 'none' });
+    line(s, 88, yC - rB, 175, yC - rB, { 'stroke-width': 2 }); line(s, 88, yC + rB, 175, yC + rB, { 'stroke-width': 2 }); line(s, 88, yC - rB, 88, yC + rB, { 'stroke-width': 2 });
+    R(s, 128, yC - rB + 1, 32, 2 * rB - 2, mu(s, 'B'));
+    R(s, 160, yC - rB + 3, 29, 2 * rB - 6, '#59606a'); R(s, 207, yC - rB + 3, 16, 2 * rB - 6, '#59606a');
+    s.append(el('rect', { x: xR - 4, y: yo2 - 1, width: 8, height: 18, fill: OEL }));
+    line(s, xR - 4, yo2, xR - 4, yC - rB); line(s, xR + 4, yo2, xR + 4, yC - rB);
+    if (o.mdB) { line(s, 116, yC - rB + 1, 116, yC + rB - 1, D2(s)); line(s, 116, yC - rB, 116, yo2 - 22); T(s, 122, yo2 - 12, o.mdB, LT); }
+    if (o.FB) { kraft(s, 122, yu + 24, 182, yu + 24); T(s, 114, yu + 31, o.FB, { ...FT, 'text-anchor': 'end' }); }
+    T(s, 214, 356, 'Bremsscheibe', { fill: C.GRAU, 'font-size': 17 });
+  }
+  return s;
+}
+
+/** Gasblase steigt im See auf. Die Kugeln stehen im Verhältnis der Volumen (Radius ~ ∛V). */
+export function blase(o: { V1: number; V2: number; h: string; a: [string, string]; b: [string, string]; pamb?: string }): S {
+  const s = bild('Gasblase steigt im See vom Grund an die Oberfläche', 340);
+  const x1 = 40, x2 = 470, yw = 70, yB = 300;
+  R(s, x1, yw, x2 - x1, yB - yw, WASSER, { stroke: 'none' });
+  R(s, x1, yB, x2 - x1, 22, '#cdb89a', { stroke: 'none' });
+  line(s, x1, yB, x2, yB, { 'stroke-width': 2 });
+  line(s, x1, yw, x2, yw, { stroke: C.L, 'stroke-width': 2 });
+  pf(s, `M420,${yw - 2} l-9,-15 l18,0 Z`, '#fff', { stroke: C.L, 'stroke-width': 1.6 });
+  const k = 9 / Math.cbrt(o.V1), r1 = 9, r2 = Math.min(30, k * Math.cbrt(o.V2)), xb = 330;
+  const y1 = yB - 14 - r1, y2 = yw + 10 + r2;
+  for (let i = 1; i <= 3; i++) { const q = i / 4, r = r1 + (r2 - r1) * q * 0.8; s.append(el('circle', { cx: xb, cy: y1 + (y2 - y1) * q, r, fill: 'none', stroke: '#fff', 'stroke-width': 1.6, 'stroke-dasharray': '4 4' })); }
+  for (const [y, r] of [[y1, r1], [y2, r2]] as const) {
+    s.append(el('circle', { cx: xb, cy: y, r, fill: '#ffffff', stroke: C.INK, 'stroke-width': 2 }));
+    s.append(el('circle', { cx: xb - r * 0.35, cy: y - r * 0.35, r: r * 0.22, fill: LUFT }));
+  }
+  vPfeil(s, xb + 46, y1 - 10, xb + 46, y2 + 20, 3);
+  T(s, xb - 22, y1 - 22, o.a[0], { ...LT, 'text-anchor': 'end' }); T(s, xb - 22, y1 + 6, o.a[1], { 'text-anchor': 'end' });
+  T(s, xb - r2 - 16, y2 + 2, o.b[0], { ...LT, 'text-anchor': 'end' }); T(s, xb - r2 - 16, y2 + 30, o.b[1], { 'text-anchor': 'end' });
+  line(s, x2, yw, 540, yw); line(s, xb + r1 + 4, y1, 540, y1);
+  mV(s, 530, yw, y1, o.h, '#fff');
+  T(s, x1, 40, o.pamb ?? 'p_amb = 1 bar', VT);
+  return s;
+}
+
+/** Zwei Zustände eines Gases als Tabelle (Kopf links). Zellen mit «?» sind hervorgehoben. */
+export function gastabelle(zeilen: [string, string, string][], titel = 'Gas in zwei Zuständen'): S {
+  const RH = 46, kw = 230, w = 170, x0 = (640 - kw - 2 * w) / 2, s = bild(titel, 24 + (zeilen.length + 1) * RH);
+  const zelle = (x: number, y: number, b: number, t: string, grau: boolean) => {
+    const fr = t.includes('?');
+    R(s, x, y, b, RH, grau ? '#eef1f5' : fr ? '#fdeef4' : '#fff', { stroke: C.GRAU, 'stroke-width': 1 });
+    TM(s, x + b / 2, y + 30, t, fr ? FT : grau ? { 'font-weight': 600 } : {});
+  };
+  [['Grösse', 'Zustand 1', 'Zustand 2'] as [string, string, string], ...zeilen].forEach((z, r) => {
+    const y = 12 + r * RH;
+    z.forEach((t, c) => zelle(c === 0 ? x0 : x0 + kw + (c - 1) * w, y, c === 0 ? kw : w, t, r === 0 || c === 0));
+  });
+  return s;
+}

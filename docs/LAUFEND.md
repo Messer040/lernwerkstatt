@@ -9,8 +9,8 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| N9 Bremsanlage als Kette, Gasgesetz (NIVEAU_CHECK) | LW A14+A15+N9 (3 Agenten), Agent 3 | `app/src/faecher/physik/druck` | 21.12. 16:40 | 21.12. 17:00: Karte «bremse» + dr29–dr37 (Bremse, Kupplung, Gasgesetz), Bilder, Formeln, Buchtest; Tests grün, Bild-Check ohne Funde | Abschluss: NIVEAU_CHECK, VERBESSERUNGEN, LAUFEND |
 | A15 GPS G3 Lochbilder und Position | LW A14+A15+N9 (3 Agenten), Agent 2 | `app/src/faecher/zeichnung/gps-position` (neu) | 21.12. 16:40 | 21.12. 17:00: Kapitel «GPS: Lochbilder und Position» mit po1–po10, Formelkarte, Begriffe, Bilder; Tests grün, Bild-Check ohne Funde | Abschluss: Wissen, LEHRPLAN, STAND, PLAN |
-| N9 Bremsanlage als Kette, Gasgesetz (NIVEAU_CHECK) | LW A14+A15+N9 (3 Agenten), Agent 3 | `app/src/faecher/physik/druck` | 21.12. 16:40 | – | Arbeitsbuch 61, 6.1 lesen, Aufgaben bauen |
 | N10 Wärme übertragen, Temperatur-Messgeräte (NIVEAU_CHECK) | LW N10+N13 Physik/Elektro (2 Agenten), Agent 1 | `app/src/faecher/physik/waerme` | 21.12. 16:39 | – | AP 5.1, 5.3 lesen, Karte «Wärme übertragen» bauen |
 | N13 Elektro ohne Bild, Leitungsquerschnitt, P = U² : R herleiten (NIVEAU_CHECK) | LW N10+N13 Physik/Elektro (2 Agenten), Agent 2 | `app/src/faecher/elektro/` (nur Aufgabendateien) | 21.12. 16:39 | – | AP 130, 133, 139–140 lesen, Aufgaben bauen |
 | N11 Schiefe Ebene mit Bremskraft, schräge Kraft, Energiesatz mit Reibung (NIVEAU_CHECK) | LW N11+N12+N14 Physik (3 Agenten), Agent 1 | `app/src/faecher/physik/einfache-maschinen`, `physik/arbeit-energie` | 21.12. 16:44 | – | AP 42/4, 52–53, 94/17–18 lesen, Aufgaben bauen |
