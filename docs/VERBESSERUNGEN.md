@@ -34,6 +34,7 @@ Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUE
 - [ ] (M) Abwechslung allgemein: pro Kapitel mindestens 2 Aufgaben nur mit Text (Skizze selbst), 1 Tabelle oder Kennlinie, 1 «Wert aus dem Tabellenbuch holen». Zuerst Elektro, Wärme, Energie.
 - [x] (M) N1/N2 Messabweichung in % und Fehlerfortpflanzung (`zeichnung/messen`) – erledigt 21.12.: Karte «prozent», mp1–mp9 (Manometer-Bild, Absatzwelle, TB-Werte G holen, Fehler finden, Kopfrechnen).
 - [x] (M) N7 Prüfstand-Tabelle und η-Kennlinie (`physik/leistung-wirkungsgrad`) – erledigt 21.12.: Karte «pruefstand», pw1–pw7 (Tabelle η pro Zeile, Protokoll-Fehler, Kennlinie lesen, mittleres η (rot), ohne Bild, Leerlauf, Motorprüfstand (rot)).
+- [ ] (S) Einheiten eh11, eh12, eh16, eh21: Buchwert-Test ergänzen (erster Aufruf = AP-Werte 6/3, 6/4, 7/7, 9/1, 7/17–19), wie in den anderen Kapiteln.
 - [ ] (S) Leistung, Wirkungsgrad: noch offen aus NIVEAU_CHECK Prio 2–3: p-Aufgaben-Block mit 5 Antworten (AP 43/p1–p4, 49/p1–p5) und Pumpspeicher-Zyklus Speichern–Entladen (AP 48/13–14, rot).
 
 ## Runde 16.12. nachmittags (Chat «LW 3 Agenten Elektro Klausuren Zeichnung»)
