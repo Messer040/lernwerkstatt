@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_PRUEFSTAND } from './pruefstand';
 
 // Formelzeichen und Namen wie im Tabellenbuch Metall S. 37 (Leistung und Wirkungsgrad):
 // P_1 zugeführte Leistung, P_2 abgegebene Leistung, η Gesamtwirkungsgrad, η_1, η_2 Teilwirkungsgrade.
@@ -17,6 +18,8 @@ export const leistungWirkungsgrad: Kapitel = {
     { name: 'Wirkungsgrad', f: eq('η = ' + w('P_2') + ' : ' + w('P_1') + ' = ' + w('W_2') + ' : ' + w('W_1')), g: 'P_1 zugeführte, P_2 abgegebene Leistung (W_1, W_2: Arbeit). η ist immer kleiner als 1' },
     { name: 'Gesamtwirkungsgrad', f: eq('η = η_1 · η_2 · η_3 · …'), g: 'η_1, η_2 … = Teilwirkungsgrade. Multiplizieren, nie addieren. η ist kleiner als der kleinste Teilwirkungsgrad. Rückwärts rechnen: P_1 = P_2 : η. Richtwerte im Tabellenbuch, z. B. Zahnradgetriebe 0,97, Drehstrom-Motor 0,85' },
     { name: 'Verlustleistung', f: eq(w('P_V') + ' = ' + w('P_1') + ' − ' + w('P_2')), g: 'geht als Wärme verloren' },
+    { name: 'Wirkungsgrad aus Messwerten', f: eq('η = ' + w('P_2') + ' : (' + w('P_2') + ' + ' + w('P_V') + ')') + ' &nbsp;·&nbsp; ' + eq('η = (' + w('P_1') + ' − ' + w('P_V') + ') : ' + w('P_1')), g: 'wenn nur P_2 und P_V (oder P_1 und P_V) gemessen werden. Prüfstand-Tabelle: Zeile für Zeile rechnen, dann vergleichen. Im Leerlauf (P_2 = 0) ist η = 0' },
+    { name: 'Mittlerer Wirkungsgrad (Arbeitswirkungsgrad)', f: eq('η = ' + w('W_2') + ' : ' + w('W_1')) + ' &nbsp;·&nbsp; ' + eq(w('W_1') + ' = ' + w('P_2a') + ' · t_a : η_a + ' + w('P_2b') + ' · t_b : η_b'), g: 'η je Last aus der Kennlinie ablesen. Nie die η-Werte einfach mitteln' },
     { name: 'Energie aus Leistung', f: eq(w('W') + ' = P · t'), g: 'P in kW, t in h gibt kWh. 1 kWh = 3,6 MJ' },
     { name: 'Hubleistung', f: eq(w('P') + ' = m · g · ' + l('h') + ' : t'), g: 'm in kg, g = 9,81 m/s², h in m, t in s. Auch Pumpe und Turbine: 1 l Wasser = 1 kg, also m : t aus l/s' },
   ],
@@ -26,7 +29,8 @@ export const leistungWirkungsgrad: Kapitel = {
     { id: 'wirkungsgrad', title: 'Wirkungsgrad und Verlust', ziel: 'Du rechnest η = P_2 : P_1, stellst nach P_1 um und erkennst, dass die zugeführte Leistung P_1 immer grösser ist als die abgegebene P_2.', hilfreich: ['leistung'] },
     { id: 'kette', title: 'Gesamtwirkungsgrad', ziel: 'Du multiplizierst die Teilwirkungsgrade einer Kette und rechnest vom Ausgang zurück zur Motorleistung.', hilfreich: ['wirkungsgrad'] },
     { id: 'kosten', title: 'Energie und Stromkosten', ziel: 'Du rechnest W = P · t in kWh und berechnest Stromkosten mit der zugeführten Leistung P_1.', hilfreich: ['wirkungsgrad'] },
+    { id: 'pruefstand', title: 'Prüfstand: Messwerte und Kennlinie', ziel: 'Du wertest eine Messwert-Tabelle Zeile für Zeile aus (P_1, η, bestes η), findest Fehler in einem Protokoll, liest η aus einer Kennlinie und rechnest den mittleren Wirkungsgrad über einen Tag.', hilfreich: ['wirkungsgrad', 'kreis', 'kosten'] },
   ],
   erkl: ERKL['leistung'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_PRUEFSTAND],
 };

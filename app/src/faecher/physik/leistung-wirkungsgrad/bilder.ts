@@ -1,6 +1,7 @@
 // Bauteilbilder für das Kapitel Leistung, Wirkungsgrad.
 // Hubbild und Auto kommen aus dem Kapitel Arbeit, Energie.
 import { C, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massV, moment, ref, scheibe, txt } from '../../../core/draw/svg';
+import { fmt } from '../../../core/zahl';
 export { heben, auto } from '../arbeit-energie/bilder';
 export { ebene } from '../reibung/bilder';
 
@@ -156,5 +157,83 @@ export function wasser(o: { titel: string; masch: string; h: string; hoch: boole
   boden(s, 40, yM + 24, 340, 12);
   massV(s, yB + 26, yM, 30, o.h, xB);
   (o.zeilen ?? []).forEach((z, i) => txt(s, 410, 70 + i * 28, z, { 'font-size': 16, fill: i === 0 ? C.V : C.INK, 'font-weight': i === 0 ? 600 : 400 }));
+  return s;
+}
+
+// ---------- Prüfstand und Kennlinie (Niveau-Check N7, 21.12.2026) ----------
+// Referenz: K0498 (Kennlinie η über P_ab, Arbeitsbuch Physik Bild 49/3), K0492 (Motorbremse). Eigene Motive und eigener Stil.
+
+/** Kennlinie η über P_2: glatte Kurve durch die Messpunkte, Gitter alle dx und alle 0,1.
+ *  ablesen: x-Werte mit gestrichelter Ablese-Linie und abgelesenem η (für Lösungsbilder). */
+export function kennlinie(o: { titel: string; pts: [number, number][]; xmax: number; dx: number; ablesen?: number[]; punkte?: boolean; marken?: { x: number; t: string }[] }) {
+  const s = blatt(330, o.titel), x0 = 92, y0 = 268, Wd = 430, H = 230;
+  const X = (p: number) => x0 + (p / o.xmax) * Wd, Y = (e: number) => y0 - e * H;
+  for (let i = 0; i <= 10; i++) {
+    const e = i / 10;
+    line(s, x0, Y(e), x0 + Wd, Y(e), { stroke: i % 2 ? '#e4e7eb' : '#c9ced5' });
+    txt(s, x0 - 9, Y(e) + 6, fmt(e, 1), { 'text-anchor': 'end', 'font-size': 17 });
+  }
+  for (let p = 0; p <= o.xmax + 1e-9; p += o.dx) {
+    line(s, X(p), y0, X(p), Y(1), { stroke: '#c9ced5' });
+    txt(s, X(p), y0 + 24, fmt(p, 1), { 'text-anchor': 'middle', 'font-size': 17 });
+  }
+  line(s, x0, y0, x0 + Wd + 26, y0, { 'marker-end': ref(s, 'D') });
+  line(s, x0, y0, x0, Y(1) - 24, { 'marker-end': ref(s, 'D') });
+  txt(s, x0 + Wd + 26, y0 + 50, 'P_2 in kW', { 'font-size': 18, 'text-anchor': 'end', fill: C.V, 'font-weight': 600 });
+  txt(s, x0 - 40, Y(1) - 8, 'η', { 'font-size': 22, 'font-weight': 600 });
+  // Catmull-Rom → Bézier: Kurve geht genau durch die Messpunkte
+  const q = o.pts.map(([p, e]) => [X(p), Y(e)] as [number, number]);
+  let d = `M${q[0][0]},${q[0][1]}`;
+  for (let i = 0; i < q.length - 1; i++) {
+    const a = q[Math.max(0, i - 1)], b = q[i], c = q[i + 1], e = q[Math.min(q.length - 1, i + 2)];
+    d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)},${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)},${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
+  }
+  s.append(el('path', { d, fill: 'none', stroke: C.V, 'stroke-width': 4 }));
+  if (o.punkte !== false) q.slice(1).forEach(([x, y]) => s.append(el('circle', { cx: x, cy: y, r: 5, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 })));
+  (o.ablesen ?? []).forEach((p) => {
+    const e = o.pts.find((z) => Math.abs(z[0] - p) < 1e-9)?.[1];
+    if (e === undefined) return;
+    line(s, X(p), y0, X(p), Y(e), { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+    line(s, X(p), Y(e), x0, Y(e), { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+    txt(s, x0 + 8, Y(e) - 7, `η = ${fmt(e, 2)}`, { 'font-size': 17, fill: C.L, 'font-weight': 600 });
+  });
+  (o.marken ?? []).forEach((m) => {
+    const e = o.pts.find((z) => Math.abs(z[0] - m.x) < 1e-9)?.[1] ?? 0;
+    txt(s, X(m.x), Y(e) - 14, m.t, { 'font-size': 20, 'font-weight': 700, 'text-anchor': 'middle', fill: C.R });
+  });
+  return s;
+}
+
+/** Motorprüfstand: Netz → Leistungsmesser → Motor → Messwelle (M, n) → Bremse. */
+export function pruefstand(o: { P1?: string; M?: string; n?: string } = {}) {
+  const s = blatt(270, 'Motorprüfstand mit Bremse'), yA = 150;
+  // Leistungsmesser
+  s.append(el('rect', { x: 20, y: 40, width: 120, height: 56, rx: 6, fill: '#f4f5f7', stroke: '#555', 'stroke-width': 1.4 }));
+  txt(s, 80, 64, 'Leistungs-', { 'text-anchor': 'middle', 'font-size': 17 });
+  txt(s, 80, 86, 'messer', { 'text-anchor': 'middle', 'font-size': 17 });
+  line(s, 80, 96, 80, 124, { stroke: '#444', 'stroke-width': 3 });
+  line(s, 80, 124, 120, 124, { stroke: '#444', 'stroke-width': 3 });
+  if (o.P1) txt(s, 20, 30, o.P1, { fill: C.V, 'font-weight': 600, 'font-size': 18 });
+  // Motor
+  s.append(el('rect', { x: 120, y: 100, width: 150, height: 100, rx: 10, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
+  for (let i = 0; i < 6; i++) line(s, 140 + i * 22, 108, 140 + i * 22, 192, { stroke: C.STAHLRAND, 'stroke-width': 1 });
+  txt(s, 195, 225, 'Motor', { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600 });
+  boden(s, 110, 212, 470, 12);
+  s.append(el('rect', { x: 130, y: 200, width: 130, height: 12, fill: C.GESTELL, stroke: '#555' }));
+  // Welle mit Messwelle
+  s.append(el('rect', { x: 270, y: yA - 9, width: 200, height: 18, fill: '#cfd3d8', stroke: '#444', 'stroke-width': 1.4 }));
+  s.append(el('rect', { x: 330, y: yA - 18, width: 50, height: 36, rx: 4, fill: '#e9edf3', stroke: '#444', 'stroke-width': 1.4 }));
+  txt(s, 355, yA + 46, 'Messwelle', { 'text-anchor': 'middle', 'font-size': 17 });
+  // Bremse: Scheibe mit Bremszange
+  s.append(el('rect', { x: 470, y: 70, width: 26, height: 160, rx: 4, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
+  s.append(el('rect', { x: 456, y: 62, width: 54, height: 30, rx: 4, fill: C.GESTELL, stroke: '#555', 'stroke-width': 1.4 }));
+  line(s, 483, 230, 483, 212, { stroke: '#555', 'stroke-width': 3 });
+  txt(s, 540, 165, 'Bremse', { 'font-size': 17, 'font-weight': 600 });
+  // Messwerte
+  if (o.M) {
+    moment(s, 355, yA, 36, true);
+    txt(s, 355, 80, o.M, { fill: C.M, 'font-weight': 600, 'font-size': 18, 'text-anchor': 'middle' });
+  }
+  if (o.n) txt(s, 540, 130, o.n, { fill: C.V, 'font-weight': 600, 'font-size': 18 });
   return s;
 }
