@@ -6,6 +6,7 @@ import { schaltung as masche } from '../masche/bilder';
 import { knoten } from '../parallelschaltung/bilder';
 import { bezug } from '../parallelschaltung/bilder-abe';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_MESSBEREICH } from './messbereich';
 import { bruecke, ersatzquelle, kennlinie, messen, zelle } from './bilder';
 
 export const BILDER: Record<string, () => SVGSVGElement> = {
@@ -25,13 +26,16 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
 export const messenQuelle: Kapitel = {
   id: 'messenquelle',
   title: 'Brücke, Messen, Spannungsquelle',
-  kurz: 'Brückenschaltung, Widerstand messen mit Strom und Spannung, Innenwiderstand der Quelle',
+  kurz: 'Brückenschaltung, Widerstand messen mit Strom und Spannung, Messbereich erweitern (Vorwiderstand, Shunt), Innenwiderstand der Quelle',
   formeln: [
     { name: 'Abgeglichene Brücke', f: eq('R_1 : R_2 = R_3 : R_4') + ' · ' + eq(`${l('U_AB')} = 0 V`), g: 'R_1 über R_2 links, R_3 über R_4 rechts' },
     { name: 'Messbrücke', f: eq('R_x = R_3 · R_2 : R_1'), g: 'R_3 verstellen, bis U_AB = 0 V. Hängt nicht von U ab' },
     { name: 'Brückenspannung', f: eq(`${l('U_AB')} = ${l('U_2')} − ${l('U_4')}`), g: 'U_2 = U · R_2 : (R_1 + R_2), U_4 = U · R_4 : (R_3 + R_4)' },
     { name: 'Spannungsfehlerschaltung', f: eq(`R = ${l('U')} : ${f('I')} − R_iA`), g: 'stromrichtig, gut für grosse Widerstände. R_iA = Innenwiderstand des Strommessers' },
     { name: 'Stromfehlerschaltung', f: eq(`R = ${l('U')} : (${f('I')} − ${f('I_iV')})`) + ' · ' + eq(`${f('I_iV')} = ${l('U')} : R_iV`), g: 'spannungsrichtig, gut für kleine Widerstände. R_iV = Innenwiderstand des Spannungsmessers' },
+    { name: 'Vorwiderstand (Spannungsmesser)', f: eq('R_V = (U − U_m) : I_m') + ' · ' + eq('I_m = U_m : R_m'), g: 'R_V in Reihe zum Messwerk (Fachkunde Elektrotechnik S. 48). R_m, U_m, I_m = Messwerk bei Vollausschlag' },
+    { name: 'Nebenwiderstand (Shunt)', f: eq('R_p = U_m : (I − I_m)') + ' · ' + eq('U_m = I_m · R_m'), g: 'R_p parallel zum Messwerk. Er führt den Strom über I_m vorbei' },
+    { name: 'Skalenkonstante', f: eq('c = M_E : S_E') + ' · ' + eq('M_g = c · a'), g: 'M_E = eingestellter Messbereich, S_E = Skalen-Endwert, a = Anzeige (Mehrbereichs-Messgerät)' },
     { name: 'Klemmenspannung', f: eq(`${l('U')} = ${l('U_0')} − ${f('I')} · R_i`), g: 'U_0 = Quellenspannung (Leerlaufspannung)' },
     { name: 'Innenwiderstand', f: eq('R_i = (U_1 − U_2) : (I_2 − I_1)') + ' · ' + eq('I_K = U_0 : R_i'), g: 'zwei Messungen mit verschiedener Last. I_K = Kurzschlussstrom' },
     { name: 'Leistungsanpassung', f: eq('R_L = R_i') + ' · ' + eq('P_max = U_0² : (4 · R_i)'), g: 'Klemmenspannung = U_0 : 2, Wirkungsgrad 50 %' },
@@ -40,6 +44,7 @@ export const messenQuelle: Kapitel = {
   karten: [
     { id: 'bruecke', title: 'Brückenschaltung', ziel: 'Du erkennst eine abgeglichene Brücke, rechnest den vierten Widerstand und die Brückenspannung.' },
     { id: 'messen', title: 'Widerstand messen', ziel: 'Du unterscheidest Spannungsfehler- und Stromfehlerschaltung und korrigierst den Messwert.' },
+    { id: 'messbereich', title: 'Messbereich erweitern', ziel: 'Du rechnest Vorwiderstand und Shunt, liest ein Mehrbereichs-Messgerät ab und erklärst, warum ein Spannungsmesser einen grossen und ein Strommesser einen kleinen Innenwiderstand braucht.', hilfreich: ['messen'] },
     { id: 'quelle', title: 'Spannungsquelle mit Innenwiderstand', ziel: 'Du rechnest Klemmenspannung, Innenwiderstand und Kurzschlussstrom und kennst die drei Anpassungen.' },
     { id: 'galvanisch', title: 'Galvanische Elemente', ziel: 'Du findest den Pluspol einer Zelle, rechnest ihre Spannung und schaltest Zellen in Reihe.' },
   ],
@@ -57,5 +62,5 @@ export const messenQuelle: Kapitel = {
     { wort: 'Innenwiderstand R_i', erkl: 'Widerstand in der Quelle selbst. An ihm geht unter Last Spannung verloren.', frage: 'Warum sinkt die Spannung einer Batterie, sobald Strom fliesst? Welche Grösse ist schuld?', bsp: 'Licht wird beim Anlassen des Autos dunkler.', bild: () => ersatzquelle() },
     { wort: 'Klemmenspannung U', erkl: 'Spannung, die man an den Anschlüssen der Quelle misst. Unter Last ist sie kleiner als die Quellenspannung U_0.', frage: 'Wie heisst die Spannung an den Anschlüssen einer belasteten Quelle?', merk: 'U = U_0 − I · R_i' },
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MESSBEREICH],
 };

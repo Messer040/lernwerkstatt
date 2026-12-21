@@ -203,3 +203,72 @@ export function zellenReihe(o: { uz?: string; U?: string; n?: string } = {}) {
   name(s, 300, Y + 130, o.U ?? 'U_0', 'L', 'middle');
   return s;
 }
+
+/**
+ * Messbereich erweitern (Fachkunde Elektrotechnik S. 48; Aufbau nach Arbeitsbuch Physik 7.2, eigene Zeichnung).
+ * 'spannung': Vorwiderstand R_V in Reihe zum Messwerk. 'strom': Nebenwiderstand R_p (Shunt) parallel zum Messwerk.
+ * Messwerk im gestrichelten Rahmen. Spannung blau, Teilspannung und Teilströme magenta, Gesamtstrom grün.
+ */
+export function messbereich(art: 'spannung' | 'strom', o: { Rm?: string; Im?: string; Rv?: string; Rp?: string; U?: string; Uv?: string; Um?: string; I?: string; Ip?: string } = {}) {
+  const s = blatt(330, art === 'spannung' ? 'Spannungsmesser mit Vorwiderstand' : 'Strommesser mit Nebenwiderstand (Shunt)');
+  const klemme = (x: number, y: number) => s.append(el('circle', { cx: x, cy: y, r: 7, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+  const rahmen = (x: number, y: number, w: number, h: number) =>
+    s.append(el('rect', { x, y, width: w, height: h, rx: 8, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.5, 'stroke-dasharray': '7 5' }));
+  if (art === 'spannung') {
+    const y = 130;
+    line(s, 60, y, 160, y, D); line(s, 280, y, 395, y, D); line(s, 455, y, 580, y, D);
+    klemme(60, y); klemme(580, y);
+    s.append(el('rect', { x: 160, y: y - 16, width: 120, height: 32, rx: 3, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+    T(s, 220, y + 8, 'R_V', { 'text-anchor': 'middle', 'font-weight': 600 });
+    if (o.Rv) T(s, 220, y - 28, o.Rv, { 'text-anchor': 'middle' });
+    rahmen(360, 60, 130, 120);
+    kreis(s, 425, y, 30, 'V');
+    T(s, 425, 82, 'Messwerk', { 'text-anchor': 'middle', 'font-size': 17, fill: C.GRAU });
+    if (o.Rm) T(s, 500, 92, o.Rm, { 'font-size': 19 });
+    if (o.Im) { pfeil(s, 'F', 470, y - 14, 540, y - 14); name(s, 505, y - 26, o.Im, 'F', 'middle'); }
+    pfeil(s, 'F', 165, y + 40, 275, y + 40); name(s, 220, y + 70, o.Uv ?? 'U_V', 'F', 'middle');
+    pfeil(s, 'F', 380, y + 62, 470, y + 62); name(s, 425, y + 92, o.Um ?? 'U_m', 'F', 'middle');
+    pfeil(s, 'L', 60, 290, 580, 290); name(s, 320, 280, o.U ?? 'U (neuer Messbereich)', 'L', 'middle');
+    return s;
+  }
+  const yo = 95, yu = 220, xa = 170, xb = 470;
+  line(s, 50, 158, xa, 158, D); line(s, xb, 158, 590, 158, D);
+  line(s, xa, yo, xa, yu, D); line(s, xb, yo, xb, yu, D);
+  line(s, xa, yo, 290, yo, D); line(s, 350, yo, xb, yo, D);
+  line(s, xa, yu, 260, yu, D); line(s, 380, yu, xb, yu, D);
+  punkt(s, xa, 158); punkt(s, xb, 158); klemme(50, 158); klemme(590, 158);
+  rahmen(250, 40, 140, 110);
+  kreis(s, 320, yo, 30, 'A');
+  T(s, 320, 62, 'Messwerk', { 'text-anchor': 'middle', 'font-size': 17, fill: C.GRAU });
+  if (o.Rm) T(s, 320, 176, o.Rm, { 'font-size': 19, 'text-anchor': 'middle' });
+  s.append(el('rect', { x: 260, y: yu - 16, width: 120, height: 32, rx: 3, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+  T(s, 320, yu + 8, 'R_p', { 'text-anchor': 'middle', 'font-weight': 600 });
+  if (o.Rp) T(s, 320, yu + 48, o.Rp, { 'text-anchor': 'middle' });
+  pfeil(s, 'M', 70, 140, 140, 140); name(s, 105, 128, o.I ?? 'I', 'M', 'middle');
+  pfeil(s, 'F', 400, yo - 14, 460, yo - 14); name(s, 398, yo - 24, o.Im ?? 'I_m', 'F', 'start');
+  pfeil(s, 'F', 395, yu - 14, 455, yu - 14); name(s, 425, yu - 24, o.Ip ?? 'I_p', 'F', 'middle');
+  if (o.Um) { pfeil(s, 'L', 200, 280, 440, 280); name(s, 320, 270, o.Um, 'L', 'middle'); }
+  return s;
+}
+
+/** Mehrbereich-Spannungsmesser: Messwerk und drei Vorwiderstände in Reihe, Anschlüsse für drei Messbereiche (AP 135/10, eigene Zeichnung). */
+export function mehrbereich(o: { bereiche: string[]; r?: string[]; Rm?: string; aktiv?: number }) {
+  const s = blatt(300, 'Spannungsmesser mit drei Messbereichen');
+  const y = 190, xs = [250, 370, 490];
+  line(s, 50, y, 100, y, D); line(s, 160, y, xs[0] - 45, y, D);
+  xs.forEach((x, i) => { line(s, x + 45, y, i < 2 ? xs[i + 1] - 45 : x + 75, y, D); });
+  s.append(el('circle', { cx: 50, cy: y, r: 7, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+  T(s, 50, y + 40, 'COM', { 'text-anchor': 'middle', 'font-size': 17 });
+  kreis(s, 130, y, 30, 'V');
+  if (o.Rm) T(s, 130, y + 58, o.Rm, { 'text-anchor': 'middle', 'font-size': 18 });
+  xs.forEach((x, i) => {
+    s.append(el('rect', { x: x - 45, y: y - 16, width: 90, height: 32, rx: 3, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+    T(s, x, y + 8, `R_${i + 1}`, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 20 });
+    if (o.r?.[i]) T(s, x, y + 50, o.r[i], { 'text-anchor': 'middle', 'font-size': 18 });
+    const xk = i < 2 ? (x + xs[i + 1]) / 2 : x + 75;
+    line(s, xk, y, xk, 80, D); punkt(s, xk, y);
+    s.append(el('circle', { cx: xk, cy: 72, r: 8, fill: o.aktiv === i ? C.F : '#fff', stroke: C.INK, 'stroke-width': 2 }));
+    T(s, xk, 50, o.bereiche[i], { 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 600, fill: C.L });
+  });
+  return s;
+}
