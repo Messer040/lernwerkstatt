@@ -409,6 +409,36 @@ export function achse(o: Extra & { F: string; l: string; d?: string; zeigeMb?: b
   return fertig(s, 280, o);
 }
 
+/**
+ * Achse oder Welle auf zwei Lagern mit zwei Kräften (Zahnräder, Hände an der Reckstange, Radlasten).
+ * pos1/pos2 = Lage der Kräfte als Anteil von l. Masskette a, b, c unten, l darunter. Eigenes Motiv (Niveau-Check N6).
+ */
+export function achse2(o: Extra & { F1: string; F2: string; pos1: number; pos2: number; a: string; b: string; c: string; l: string; zeigeMb?: 1 | 2 | 'zwischen' }) {
+  const h = hoehe(300, o);
+  const s = blatt(h, o.titel ?? 'Achse mit zwei Kräften');
+  const y = 130, XA = 96, XB = 500, X1 = XA + o.pos1 * (XB - XA), X2 = XA + o.pos2 * (XB - XA);
+  boden(s, XA - 30, XA + 30, y + 52);
+  drehbock(s, XA, y + 14, 38);
+  boden(s, XB - 30, XB + 30, y + 52);
+  drehbock(s, XB, y + 14, 28);
+  [-11, 0, 11].forEach((d) => s.append(el('circle', { cx: XB + d, cy: y + 47, r: 4.5, fill: '#fff', stroke: '#555' })));
+  s.append(el('rect', { x: XA - 30, y: y - 12, width: XB - XA + 60, height: 24, rx: 4, ...STAHL }));
+  mittellinie(s, XA - 40, y, XB + 40, y);
+  txt(s, XA - 46, y + 46, 'A', { ...fett, 'font-size': 17 });
+  txt(s, XB + 34, y + 46, 'B', { ...fett, 'font-size': 17 });
+  kraft(s, X1, 30, X1, y - 16, o.F1, X1 + 10, 52, { 'font-size': 18 });
+  kraft(s, X2, 30, X2, y - 16, o.F2, X2 + 10, 52, { 'font-size': 18 });
+  if (o.zeigeMb) {
+    const xs = o.zeigeMb === 'zwischen' ? [X1, (X1 + X2) / 2, X2] : [o.zeigeMb === 1 ? X1 : X2];
+    xs.forEach((x) => s.append(el('circle', { cx: x, cy: y, r: 6, fill: C.M })));
+  }
+  massH(s, XA, X1, y + 104, o.a, y + 74, y + 14);
+  massH(s, X1, X2, y + 104, o.b, y + 14);
+  massH(s, X2, XB, y + 104, o.c, y + 14, y + 74);
+  massH(s, XA, XB, y + 140, o.l, y + 74);
+  return fertig(s, 300, o);
+}
+
 // ---------------- Torsion ----------------
 
 /** Welle auf Torsion: Torsionsmoment an beiden Enden (grün), Querschnitt voll oder als Rohr. */

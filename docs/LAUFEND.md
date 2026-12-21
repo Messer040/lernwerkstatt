@@ -9,11 +9,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| N6 Biegemoment mit zwei Lasten, Fehler finden Reckstange (NIVEAU_CHECK Block 3) | LW N1 Niveau-Check Physik | `app/src/faecher/werkstoff/festigkeit` | 21.12. 12:30 | – | TB lesen, Aufgaben bauen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| N6 Biegemoment mit zwei Lasten | LW N1 Niveau-Check Physik | 21.12. 13:24 | Karte «biegung» in `werkstoff/festigkeit` + bm1–bm4 (Welle mit zwei Zahnrädern: F_A, F_B, M_b1, M_b2, d_erf (rot); Fehler finden Reckstange F · l : 4 → AP 80/4 = 380 N·m; M_b an der Stelle x ohne Bild; Begründen Momentenverlauf), Formel, Bild `achse2` (kompakt, Schrift ≥ 9 px); Tests grün, Bild-Check ohne Funde |
 | N5 Anhalteweg, Bremsen von v₀ auf v₁ | LW N1 Niveau-Check Physik | 21.12. 12:27 | Karte «beschleunigt» in `physik/bewegungen` + va1–va6 (v₀ → v₁ mit Trapezfläche, Verzögerung umgekehrt ohne Bild, Anhalteweg AP 85/29a, Hindernis zu spät erkannt AP 85/29b (rot), Faustregel (Tacho : 10)², Strassenbahn im v-t-Diagramm), 2 Formeln; Werte mit Lösungsbuch geprüft; Tests grün (gr1 einmal zufällig rot, notiert), Bild-Check ohne Funde |
 | N4 Fahrwiderstand und Reibgrenze | LW N1 Niveau-Check Physik | 21.12. 12:04 | Neue Karte «Fahrwiderstand und Reibgrenze» in `physik/beschleunigung`: bf1–bf7 (F_A − F_R = m · a mit Gegenwind, AP 88/20 nachgerechnet; Antriebskraft umgekehrt ohne Bild; a_max = μ_H · g mit überflüssiger Masse; Bremsweg-Verhältnisse; mittlere Kraft aus Bremsweg; Schlitten mit Gegengewicht; Antriebsachse), 4 Formeln, Bilder `fahrt` und `gegengewicht`; Tests grün, Bild-Check ohne Funde |
 | N3 Messbereich erweitern | LW N1 Niveau-Check Physik | 21.12. 11:53 | Neue Karte «Messbereich erweitern» in `elektro/messen-quelle`: mb1–mb7 (Vorwiderstand nach FKE S. 48 mit AP-Buchwerten 2485 kΩ, umgekehrt ohne Bild, Shunt 137/15 = 1,26 Ω, Mehrbereich R_1–R_3 Stufe 3, Begründen, Fehler finden, Skalenkonstante), 3 Formeln, neue Schaltbilder `messbereich`, `mehrbereich`; Tests grün, Bild-Check ohne Funde |
