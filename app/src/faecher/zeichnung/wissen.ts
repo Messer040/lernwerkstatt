@@ -224,6 +224,6 @@ WISSEN.push(
 // Bezugsbuchstaben: Normen-Auszug 2.13.4.3, Fussnote (A6, 12.12.)
 WISSEN.push({
   id: 'bz-buchstaben', thema: 'Bezüge und Bezugssysteme', art: 'merksatz', titel: 'Bezugsbuchstaben: nicht I, O, Q, X',
-  text: 'Ein Bezugselement wird mit einem Grossbuchstaben gekennzeichnet. Derselbe Buchstabe steht im Toleranzindikator. Die Buchstaben I, O, Q und X sollen nicht verwendet werden, weil man sie falsch lesen kann (z. B. als 1, 0 oder ×).',
+  text: 'Ein Bezugselement wird mit einem Grossbuchstaben gekennzeichnet. Derselbe Buchstabe steht im Toleranzindikator. Die Buchstaben I, O, Q und X sollen nicht verwendet werden, weil man sie falsch lesen kann: I wie die Ziffer 1, O wie die Ziffer 0, Q wie der Buchstabe O, X wie das Malzeichen ×. Merksatz: «Eins, Null, Oh, Mal». Beim Weiterzählen überspringen: nach H kommt J, nach N kommt P, nach P kommt R, nach W kommt Y. Der Normen-Auszug nennt nur den Grund «falsch interpretiert», die Verwechslungen sind die Erklärung dazu.',
   kapitel: 'bezuege', quelle: 'Normen-Auszug 2.13.4.3 (S. 137, Fussnote)', datum: '2026-12-12',
 });

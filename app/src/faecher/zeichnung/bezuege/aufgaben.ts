@@ -106,6 +106,89 @@ const b21 = task<{ b: string[]; f: number; o: number[][] }>({
   loesungsbild: (p) => B.vierBezuege(p.b, p.f),
 });
 
+// ---------- b22–b24: Bezugsbuchstaben üben (Wunsch Elias 21.12.: «welche verboten und wieso») ----------
+// Der Normen-Auszug sagt nur: «könnten falsch interpretiert werden». Womit man sie verwechselt, ist unsere Erklärung.
+const WEITER: Record<string, { bis: string; neu: string; falle: string; weiter: string }> = {
+  I: { bis: 'H', neu: 'J', falle: 'I', weiter: 'K' },
+  O: { bis: 'N', neu: 'P', falle: 'O', weiter: 'Q' },
+  Q: { bis: 'P', neu: 'R', falle: 'Q', weiter: 'S' },
+  X: { bis: 'W', neu: 'Y', falle: 'X', weiter: 'Z' },
+};
+const b22 = task<{ g: string; o: number[] }>({
+  id: 'b22', karte: 'begriffe', stufe: 2, familie: 'bild', title: 'Bezugsbuchstaben weiterzählen', src: 'Normen-Auszug S. 137 (2.13.4.3, Fussnote 1)',
+  gen: () => ({ g: pick(VERBOTEN), o: mische(4) }),
+  draw: (p) => B.alphabet(WEITER[p.g].bis),
+  text: (p) => `Eine grosse Schweisskonstruktion hat schon die Bezüge A bis ${WEITER[p.g].bis} (grau). Du brauchst einen weiteren Bezug und zählst im Alphabet weiter.`,
+  asks: (p) => {
+    const w = WEITER[p.g];
+    // Bei «weiter» = Q (nach O) wäre die Falle doppelt gesperrt: dann S statt Q anbieten.
+    const zwei = VERBOTEN.includes(w.weiter) ? String.fromCharCode(w.weiter.charCodeAt(0) + 1) : w.weiter;
+    return [
+      wahl('Welchen Buchstaben nimmst du für den neuen Bezug?', p.o, w.neu, [
+        [w.falle, `Nein. ${w.falle} ist gesperrt: ${VERWECHSLUNG[w.falle]} Man überspringt ihn.`],
+        [zwei, `Nein. ${zwei} ist zwar erlaubt, aber du überspringst ${w.neu} ohne Grund. Nur ${w.falle} wird ausgelassen.`],
+        [`${w.bis}2`, `Nein. ${w.bis}2 ist eine Bezugsstelle (Buchstabe mit Nummer), kein neuer Bezug.`],
+      ]),
+    ];
+  },
+  tipps: (p) => ['Welcher Buchstabe käme im Alphabet direkt danach?', `Ist ${WEITER[p.g].falle} als Bezugsbuchstabe erlaubt?`, 'I, O, Q und X überspringt man.'],
+  loesung: (p) => {
+    const w = WEITER[p.g];
+    return [
+      `Neuer Bezug: <b>${w.neu}</b>. Nach ${w.bis} käme ${w.falle}, aber ${w.falle} ist gesperrt. ${VERWECHSLUNG[w.falle]}`,
+      'Merke beim Weiterzählen: nach H → J, nach N → P, nach P → R, nach W → Y.',
+    ];
+  },
+  loesungsbild: (p) => B.alphabet(WEITER[p.g].bis, WEITER[p.g].neu, true),
+});
+
+const ZEICHEN: Record<string, string> = { I: 'der Ziffer 1', O: 'der Ziffer 0', Q: 'dem Buchstaben O', X: 'dem Malzeichen ×' };
+const b23 = task<{ g: string; o: number[] }>({
+  id: 'b23', karte: 'begriffe', stufe: 1, familie: 'bild', title: 'Warum ist dieser Buchstabe gesperrt?', src: 'Normen-Auszug S. 137 (2.13.4.3, Fussnote 1)',
+  gen: () => ({ g: pick(VERBOTEN), o: mische(4) }),
+  draw: (p) => B.verwechslung({ nur: p.g }),
+  text: (p) => `Der Buchstabe ${p.g} soll nicht als Bezugsbuchstabe stehen. Der Grund: Man kann ihn in einer Zeichnung falsch lesen.`,
+  asks: (p) => {
+    // O und Q gehören zusammen (beide rund): bei O nicht «Buchstabe O», bei Q nicht «Ziffer 0» als falsche Antwort.
+    const tabu: Record<string, string[]> = { I: [], O: ['Q'], Q: ['O'], X: [] };
+    const falsch = VERBOTEN.filter((g) => g !== p.g && !tabu[p.g].includes(g))
+      .map((g) => [`mit ${ZEICHEN[g]}`, `Nein. Mit ${ZEICHEN[g]} verwechselt man ${g}, nicht ${p.g}.`] as Opt);
+    return [wahl(`Womit kann man ${p.g} leicht verwechseln?`, p.o, `mit ${ZEICHEN[p.g]}`, falsch)];
+  },
+  tipps: (p) => [`Schreib ${p.g} von Hand ganz schnell. Wie sieht es aus?`, 'In einem Toleranzindikator stehen auch Zahlen und Zeichen.', 'I wie 1, O wie 0, Q wie O, X wie ×.'],
+  loesung: (p) => [
+    `<b>${p.g}</b> kann man mit ${ZEICHEN[p.g]} verwechseln. ${VERWECHSLUNG[p.g]}`,
+    'Der Normen-Auszug sagt dazu nur: Die Buchstaben I, O, Q und X «sollten nicht verwendet werden, da sie falsch interpretiert werden könnten». Die Verwechslungen im Bild sind die Erklärung dafür.',
+    'Merksatz: <b>I – O – Q – X: Eins, Null, Oh, Mal.</b>',
+  ],
+  loesungsbild: (p) => B.verwechslung({ hervor: p.g }),
+});
+
+const b24 = task<{ g: string; o: number[][] }>({
+  id: 'b24', karte: 'begriffe', stufe: 2, familie: 'fehler', title: 'Fehler im Toleranzindikator finden', src: 'Normen-Auszug S. 137 (2.13.4.3, Fussnote 1)',
+  gen: () => ({ g: pick(VERBOTEN), o: [mische(4), mische(4)] }),
+  draw: (p) => B.nurRahmen([z('position', '0,1', ['A', 'B', p.g], { zone: '⌀' })], 'Positionstoleranz mit Bezugssystem'),
+  text: (p) => `Ein Lernender hat eine Bohrung mit einer Positionstoleranz versehen. Das Bezugssystem hat drei Bezüge. Den dritten Bezug hat er «${p.g}» genannt. Ein Fehler steckt im Toleranzindikator.`,
+  asks: (p) => {
+    const andere = VERBOTEN.filter((g) => g !== p.g);
+    return [
+      wahl('a) Was ist falsch?', p.o[0], `Der Bezugsbuchstabe ${p.g} ist nicht erlaubt`, [
+        ['Die Bezüge müssen A, B und C heissen', 'Nein. Die Buchstaben müssen nicht aufeinander folgen. Nur I, O, Q und X sind gesperrt.'],
+        ['Ein Bezugssystem hat höchstens zwei Bezüge', 'Nein. Ein Bezugssystem hat bis zu drei Bezüge: primär, sekundär, tertiär.'],
+        ['Die Positionstoleranz braucht keinen Bezug', 'Nein. Die Position einer Bohrung gibt man zu Bezügen an.'],
+      ]),
+      wahl('b) Welcher Buchstabe wäre ein guter Ersatz?', p.o[1], 'C', andere.map((g) => [g, `Nein. ${g} ist ebenfalls gesperrt. ${VERWECHSLUNG[g]}`] as Opt)),
+    ];
+  },
+  tipps: () => ['Lies jeden Buchstaben im Rahmen einzeln.', 'Vier Buchstaben sind als Bezug gesperrt.', 'I, O, Q, X: Eins, Null, Oh, Mal.'],
+  loesung: (p) => [
+    `a) <b>${p.g}</b> ist als Bezugsbuchstabe gesperrt. ${VERWECHSLUNG[p.g]}`,
+    'b) Ein freier, erlaubter Buchstabe, z. B. <b>C</b>. Die anderen Antworten sind ebenfalls gesperrt.',
+    'Gesperrt sind nur I, O, Q und X. Die Bezüge müssen nicht A, B, C heissen und nicht aufeinander folgen.',
+  ],
+  loesungsbild: () => B.nurRahmen([z('position', '0,1', ['A', 'B', 'C'], { zone: '⌀' })], 'Richtig: dritter Bezug C'),
+});
+
 const TEILE5: Opt[] = [
   ['Bezugsrahmen', 'Nein. Der Bezugsrahmen ist das Kästchen mit dem Buchstaben.'],
   ['Bezugsbuchstabe', 'Nein. Der Bezugsbuchstabe steht im Kästchen.'],
@@ -623,7 +706,7 @@ const b18 = task<{ f: 'kreuz' | 'toleranz'; o: number[] }>({
 });
 
 export const AUFGABEN: Task[] = [
-  b1, b2, b21, ...SETZEN.slice(0, 2).map(setzenAufgabe),
+  b1, b2, b21, b22, b23, b24, ...SETZEN.slice(0, 2).map(setzenAufgabe),
   b5, ...RAHMEN.slice(0, 2).map(rahmenAufgabe),
   b8, b9, rahmenAufgabe(RAHMEN[2]), b11, setzenAufgabe(SETZEN[2]), b20,
   b12, b13, b14,

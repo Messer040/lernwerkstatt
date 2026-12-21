@@ -306,3 +306,60 @@ export function vierBezuege(b: string[], rot?: number): SVGSVGElement {
   ort.forEach(([x, y, dir], i) => bezug(d.s, x * E, y * E, b[i], dir, 8, i === rot ? '#c4242a' : C.INK));
   return d.s;
 }
+
+// ---------- 10. Bezugsbuchstaben: Alphabet und Verwechslungen (Wunsch Elias 21.12.) ----------
+const ROT = '#c4242a';
+const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const GESPERRT = ['I', 'O', 'Q', 'X'];
+
+/**
+ * Alphabet als Reihe von Bezugsrahmen. Buchstaben bis «bis» sind schon vergeben (grau gefüllt).
+ * loesung: gesperrte Buchstaben rot durchgestrichen, «neu» grün umrandet.
+ */
+export function alphabet(bis: string, neu?: string, loesung = false): SVGSVGElement {
+  const s = blatt(loesung && neu ? 222 : 196, loesung ? 'Alphabet: I, O, Q, X auslassen' : 'Schon vergebene Bezugsbuchstaben');
+  const b = 40, g = 7, x0 = (640 - 13 * b - 12 * g) / 2;
+  const iBis = ALPHA.indexOf(bis);
+  ALPHA.forEach((c, i) => {
+    const x = x0 + (i % 13) * (b + g), y = 24 + Math.floor(i / 13) * (b + 34);
+    const vergeben = i <= iBis, gesperrt = loesung && GESPERRT.includes(c), gut = loesung && c === neu;
+    s.append(el('rect', { x, y, width: b, height: b, fill: vergeben ? '#dfe4ea' : '#fff', stroke: gut ? C.M : C.INK, 'stroke-width': gut ? 4 : 1.6 }));
+    txt(s, x + b / 2, y + b / 2 + 8, c, { 'text-anchor': 'middle', 'font-size': 23, fill: gesperrt ? ROT : vergeben ? C.GRAU : C.INK, 'font-weight': gut ? 700 : 400 });
+    if (gesperrt) s.append(el('line', { x1: x + 4, y1: y + b - 4, x2: x + b - 4, y2: y + 4, stroke: ROT, 'stroke-width': 3 }));
+  });
+  const L = { 'text-anchor': 'middle', 'font-size': 19, fill: C.GRAU };
+  if (loesung) {
+    txt(s, 320, 186, 'grau = schon vergeben · rot = nie verwenden', L);
+    if (neu) txt(s, 320, 212, `grün = nächster Buchstabe ${neu}`, { ...L, fill: C.M, 'font-weight': 600 });
+  } else txt(s, 320, 186, 'grau = schon vergeben', L);
+  return s;
+}
+
+/** Womit man I, O, Q, X verwechseln kann. nur = nur diese Zeile mit «?» (Frage); hervor = diese Zeile betonen (Lösung). */
+export const VERWECHSELT: Record<string, [string, string]> = {
+  I: ['1', 'Ziffer 1'],
+  O: ['0', 'Ziffer 0'],
+  Q: ['O', 'Buchstabe O'],
+  X: ['×', 'Malzeichen ×'],
+};
+export function verwechslung(o: { nur?: string; hervor?: string } = {}): SVGSVGElement {
+  const zeilen = o.nur ? [o.nur] : GESPERRT;
+  const zh = 62, h = 30 + zeilen.length * zh + (o.nur ? 6 : 28);
+  const s = blatt(h, o.nur ? 'Gesperrter Bezugsbuchstabe' : 'Warum I, O, Q und X gesperrt sind');
+  zeilen.forEach((c, i) => {
+    const y = 22 + i * zh, farbe = o.hervor && o.hervor !== c ? C.GRAU : C.INK;
+    // Bezugsrahmen mit Buchstabe
+    s.append(el('rect', { x: 150, y, width: 46, height: 46, fill: '#fff', stroke: farbe, 'stroke-width': 2 }));
+    txt(s, 173, y + 32, c, { 'text-anchor': 'middle', 'font-size': 28, fill: o.hervor === c ? ROT : farbe, 'font-weight': o.hervor === c ? 700 : 400 });
+    txt(s, 266, y + 32, 'sieht aus wie', { 'text-anchor': 'middle', 'font-size': 17, fill: C.GRAU });
+    if (o.nur) {
+      txt(s, 366, y + 33, '?', { 'text-anchor': 'middle', 'font-size': 30, fill: C.L, 'font-weight': 700 });
+      return;
+    }
+    const [zeichen, name] = VERWECHSELT[c];
+    txt(s, 356, y + 33, zeichen, { 'text-anchor': 'middle', 'font-size': 30, fill: farbe });
+    txt(s, 392, y + 30, name, { 'font-size': 18, fill: farbe });
+  });
+  if (!o.nur) txt(s, 320, h - 12, 'Darum: diese vier Buchstaben nie als Bezug verwenden.', { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
+  return s;
+}
