@@ -1,6 +1,6 @@
 // Bauteilbilder für das Kapitel Einfache Maschinen, Flaschenzüge.
 // Die schiefe Ebene kommt aus dem Kapitel Reibung.
-import { C, balken, blatt, bolzen, boden, el, kiste, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { C, balken, blatt, bolzen, boden, el, geschw, gross, kiste, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 export { ebene } from '../reibung/bilder';
 
@@ -219,4 +219,57 @@ export function kwDiagramm(p: { F1: number; s1: number; F2: number; s2: number }
   const eng = X(p.s2) - x0 < 125; // schmales Rechteck: Beschriftung rechts daneben
   txt(s, eng ? X(p.s2) + 10 : (x0 + X(p.s2)) / 2, Y(p.F2) + 26, o.W2 ?? 'W_2 = F_2 · s_2', { 'text-anchor': eng ? 'start' : 'middle', fill: C.F, 'font-weight': 600, 'font-size': 15 });
   return s;
+}
+
+/**
+ * Abwärtsbewegung auf der schiefen Ebene mit v = konst. (Niveau-Check N11, 21.12.).
+ * Eigene Darstellung nach Referenz K0504 (Arbeitsbuch Physik Bild 53/2): Ebene steigt nach rechts,
+ * die Kiste gleitet nach links unten. F_R zeigt hangaufwärts (gegen v), F_Z zieht am Seil hangabwärts,
+ * F_B (Bremskraft) hält am Seil hangaufwärts zurück. Kräfte magenta, v orange, Längen blau.
+ * Sehr flache Ebenen werden mit mindestens 12° gezeichnet, damit die Kräfte Platz haben.
+ */
+export function abwaerts(p: { al: number }, o: { FG?: string; FZ?: string; FB?: string; FR?: string; FH?: string; v?: string; al?: string; m?: string; mu?: string; h?: string; l?: string } = {}) {
+  const s = blatt(330, 'Kiste gleitet die schiefe Ebene hinab'), av = rad(Math.max(12, Math.min(30, p.al)));
+  const A = [60, 282], LE = Math.min(520, 215 / Math.sin(av)), bw = LE * Math.cos(av), bh = LE * Math.sin(av);
+  const B = [A[0] + bw, A[1]], T = [A[0] + bw, A[1] - bh];
+  const d = [Math.cos(av), -Math.sin(av)], n = [-Math.sin(av), -Math.cos(av)];
+  const P = (k: number, q: number, M = Mp) => [M[0] + d[0] * k + n[0] * q, M[1] + d[1] * k + n[1] * q];
+  s.append(el('polygon', { points: `${A} ${B} ${T}`, fill: ref(s, 'hat'), stroke: '#555' }));
+  const Mp = [A[0] + bw * 0.52, A[1] - bh * 0.52], deg = -(av * 180) / Math.PI;
+  s.append(el('rect', { x: Mp[0] - 36, y: Mp[1] - 44, width: 72, height: 44, rx: 3, fill: C.HOLZ, stroke: '#555', 'stroke-width': 1.5, transform: `rotate(${deg} ${Mp[0]} ${Mp[1]})` }));
+  const c = P(0, 22), halo = { stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' };
+  kraft(s, c[0], c[1], c[0], c[1] + 82, o.FG ?? 'F_G', c[0] + 8, c[1] + 104, { ...halo });
+  if (o.FZ) {
+    const a = P(-37, 26), b = P(-128, 26);
+    kraft(s, a[0], a[1], b[0], b[1], o.FZ, b[0] + n[0] * 22, b[1] + n[1] * 22, { 'text-anchor': 'start', ...halo });
+  }
+  if (o.FH && !o.FZ) {
+    const b = P(-100, 22);
+    kraft(s, c[0], c[1], b[0], b[1], o.FH, b[0] + n[0] * 22, b[1] + n[1] * 22, { 'text-anchor': 'start', ...halo });
+  }
+  if (o.FB) {
+    const a = P(37, 30), b = P(132, 30), sl = P(170, 30);
+    line(s, b[0], b[1], sl[0], sl[1], { stroke: '#444', 'stroke-width': 2.2 });
+    kraft(s, a[0], a[1], b[0], b[1], o.FB, b[0] + n[0] * 24 - 10, b[1] + n[1] * 24, { 'text-anchor': 'middle', ...halo });
+  }
+  if (o.FR) {
+    const a = P(6, 3), b = P(84, 3), t = o.FB ? P(96, -24) : P(92, 18);
+    kraft(s, a[0], a[1], b[0], b[1], o.FR, t[0], t[1], { 'text-anchor': 'start', ...halo });
+  }
+  if (o.v) {
+    const a = P(30, 78), b = P(-46, 78);
+    geschw(s, a[0], a[1], b[0], b[1], o.v, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 14, { 'text-anchor': 'middle', ...halo });
+  }
+  if (o.h) massV(s, T[1], A[1], B[0] + 30, o.h, B[0]);
+  if (o.l) {
+    const q = P(0, -18, [A[0] + bw * 0.86, A[1] - bh * 0.86]);
+    txt(s, q[0], q[1], o.l, { fill: C.L, 'text-anchor': 'middle', 'font-size': 18, ...halo, transform: `rotate(${deg} ${q[0]} ${q[1]})` });
+  }
+  if (o.al) {
+    s.append(el('path', { d: `M${A[0] + 74},${A[1]} A74,74 0 0 0 ${A[0] + 74 * d[0]},${A[1] + 74 * d[1]}`, fill: 'none', stroke: C.INK }));
+    txt(s, A[0] + 82, A[1] - 6, o.al, { 'font-size': 18 });
+  }
+  if (o.m) txt(s, 24, 34, o.m, { 'font-size': 18 });
+  if (o.mu) txt(s, 24, 58, o.mu, { 'font-size': 18 });
+  return gross(s, 17); // am Handy sonst unter 9 px
 }

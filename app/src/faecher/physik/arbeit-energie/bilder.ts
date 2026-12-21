@@ -1,6 +1,6 @@
 // Bauteilbilder für das Kapitel Arbeit, Energie.
 import {
-  C, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, mittellinie, moment, seil, txt, gross } from '../../../core/draw/svg';
+  C, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, mittellinie, moment, ref, seil, txt, gross } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 type S = SVGSVGElement;
@@ -279,4 +279,70 @@ export function kennlinie(p: { R: number; s1: number; s2: number; smax: number }
   txt(s, x0 + W + 30, y0 + 22, 's in mm', { fill: C.L, 'font-size': 14, 'text-anchor': 'end' });
   txt(s, x0 + 10, y0 - H - 12, 'F in N', { fill: C.F, 'font-size': 14 });
   return s;
+}
+
+const rad = (d: number) => (d * Math.PI) / 180;
+const halo = { stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' };
+
+/**
+ * Rollwagen mit schräger Deichsel (Niveau-Check N11, 21.12.): nur die Teilkraft in Wegrichtung F_s = F · cos α
+ * verrichtet Arbeit. Eigene Darstellung nach Referenz K0488 (Arbeitsbuch Physik Bild 42/2, Schlepplift):
+ * Zugkraft entlang der Deichsel, Teilkraft F_s waagrecht, dünne Hilfslinie, Winkel α dazwischen.
+ */
+export function deichsel(p: { al: number }, o: { F?: string; Fs?: string; s?: string; al?: string } = {}) {
+  const s = blatt(300, 'Rollwagen mit schräger Deichsel'), yB = 232, a = rad(p.al);
+  boden(s, 40, yB, 560, 14);
+  s.append(el('rect', { x: 110, y: yB - 46, width: 200, height: 16, rx: 3, ...GRAU }));
+  [140, 280].forEach((x) => s.append(el('circle', { cx: x, cy: yB - 15, r: 15, fill: '#555', stroke: '#222' })));
+  kiste(s, 140, yB - 116, 140, 70);
+  const P = [310, yB - 38], L = 175, Lk = 140;
+  const E = [P[0] + L * Math.cos(a), P[1] - L * Math.sin(a)];
+  line(s, P[0], P[1], E[0], E[1], { stroke: '#7a7f88', 'stroke-width': 7, 'stroke-linecap': 'round' });
+  s.append(el('circle', { cx: E[0], cy: E[1], r: 9, fill: '#7a7f88' }));
+  const F = [P[0] + Lk * Math.cos(a), P[1] - Lk * Math.sin(a)], Fs = [P[0] + Lk * Math.cos(a), P[1]];
+  line(s, F[0], F[1], Fs[0], Fs[1], { stroke: '#777', 'stroke-dasharray': '5 4' });
+  kraft(s, P[0], P[1], F[0], F[1], o.F ?? 'F', F[0] - 14, F[1] - 12, { 'text-anchor': 'end', ...halo });
+  kraft(s, P[0], P[1] + 1, Fs[0], Fs[1] + 1, o.Fs ?? 'F_s', Fs[0] + 10, Fs[1] + 6, { ...halo });
+  s.append(el('path', { d: `M${P[0] + 58},${P[1]} A58,58 0 0 0 ${P[0] + 58 * Math.cos(a)},${P[1] - 58 * Math.sin(a)}`, fill: 'none', stroke: C.INK }));
+  txt(s, P[0] + 64 * Math.cos(a / 2) + 4, P[1] - 64 * Math.sin(a / 2) + 6, o.al ?? 'α', { 'font-size': 18 });
+  if (o.s) massH(s, 110, 560, yB + 46, o.s, yB + 14);
+  return gross(s, 17); // am Handy sonst unter 9 px
+}
+
+/**
+ * Kiste rutscht aus der Ruhe eine Rutsche hinab (Niveau-Check N11, 21.12.). Oben B (gestrichelt, v = 0),
+ * unten A mit gemessener Geschwindigkeit. Eigene Darstellung nach Referenz K0606 (Arbeitsbuch Physik Bild 94/2):
+ * Höhe h senkrecht rechts, Länge l entlang der Rutsche, Winkel α unten.
+ */
+export function rutsche(p: { al: number }, o: { h?: string; l?: string; m?: string; v?: string; al?: string; v0?: string } = {}) {
+  const s = blatt(320, 'Kiste auf der Rutsche'), a = rad(Math.max(15, Math.min(40, p.al)));
+  const A = [70, 262], LE = Math.min(470, 205 / Math.sin(a)), bw = LE * Math.cos(a), bh = LE * Math.sin(a);
+  const B = [A[0] + bw, A[1]], T = [A[0] + bw, A[1] - bh], d = [Math.cos(a), -Math.sin(a)], n = [-Math.sin(a), -Math.cos(a)];
+  const deg = -(a * 180) / Math.PI;
+  s.append(el('polygon', { points: `${A} ${B} ${T}`, fill: ref(s, 'hat'), stroke: '#555' }));
+  line(s, 30, A[1], A[0], A[1], { stroke: '#555' });
+  const box = (k: number, extra: Record<string, string | number>) => {
+    const M = [A[0] + d[0] * k, A[1] + d[1] * k];
+    s.append(el('rect', { x: M[0] - 26, y: M[1] - 34, width: 52, height: 34, rx: 3, transform: `rotate(${deg} ${M[0]} ${M[1]})`, ...extra }));
+    return M;
+  };
+  const Mo = box(LE - 40, { fill: 'none', stroke: '#777', 'stroke-dasharray': '5 4' });
+  const Mu = box(48, { fill: C.HOLZ, stroke: '#555', 'stroke-width': 1.5 });
+  txt(s, Mo[0] + n[0] * 52 - 20, Mo[1] + n[1] * 52, o.v0 ?? 'B: v = 0', { 'font-size': 17, 'text-anchor': 'end', ...halo });
+  if (o.v) {
+    const st = [Mu[0] + n[0] * 50 + 30, Mu[1] + n[1] * 50];
+    geschw(s, st[0], st[1], st[0] - 70 * d[0], st[1] - 70 * d[1], '', 0, 0);
+    txt(s, st[0] + 8, st[1] - 6, 'A: ' + o.v, { fill: C.V, 'font-weight': 600, 'font-size': 17, ...halo });
+  }
+  if (o.h) massV(s, T[1], A[1], B[0] + 30, o.h, B[0]);
+  if (o.l) {
+    const q = [A[0] + d[0] * LE * 0.55 - n[0] * 22, A[1] + d[1] * LE * 0.55 - n[1] * 22];
+    txt(s, q[0], q[1], o.l, { fill: C.L, 'text-anchor': 'middle', 'font-size': 18, ...halo, transform: `rotate(${deg} ${q[0]} ${q[1]})` });
+  }
+  if (o.al) {
+    s.append(el('path', { d: `M${A[0] + 70},${A[1]} A70,70 0 0 0 ${A[0] + 70 * d[0]},${A[1] + 70 * d[1]}`, fill: 'none', stroke: C.INK }));
+    txt(s, A[0] + 78, A[1] - 6, o.al, { 'font-size': 18 });
+  }
+  if (o.m) txt(s, 24, 34, o.m, { 'font-size': 18 });
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
