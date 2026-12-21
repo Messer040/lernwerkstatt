@@ -9,11 +9,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| N1 Niveau-Check Physik/Elektro/Festigkeit gegen Arbeitsbuch Physik 2018 (nur Analyse, Bericht `docs/NIVEAU_CHECK.md`) | LW N1 Niveau-Check Physik | `docs/` (kein App-Code) | 21.12. 11:00 | – | 5 Agenten vergleichen Kapitel mit AP, dann Bericht |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
 |---|---|---|---|
+| N1 Niveau-Check Physik/Elektro/Festigkeit/Wärme/Messen gegen Arbeitsbuch Physik | LW N1 Niveau-Check Physik | 21.12. 11:35 | `docs/NIVEAU_CHECK.md`: Stufe 1–2 passen, ~40 Stichproben ohne Fehler; obere Stufe, Abwechslung (Text ohne Bild, Tabellen, Kennlinien) und Lücken (Messbereich, Fahrwiderstand, Messabweichung %, Wärmeübertragung, Gasgesetz) fehlen; 14 Prio-1-Vorschläge N1–N14, Listen pro Paket P61–P65 |
 | A13 Fall-Aufgaben: Baugruppe durch mehrere Kapitel | LW A13 Fall-Aufgaben | 21.12. 10:15 | Neues Kapitel Maschinentechnik «Fall-Aufgaben» fa1 Förderband-Antrieb, fa2 Seilwinde, fa3 Getriebewelle (Lagerkräfte, M_b), fa4 Scheibenkupplung (F_V, Gewinde, M_A); eigene Bilder nach Referenzen aus dem Bildkatalog; Tests grün (je 2000 Läufe), Bild-Check ohne Funde |
 | R1 Bild-Erklärung: Aufgaben ohne Bild in GPS-Grundsätze (gps) und GPS vertieft (gps2) | LW Verbesserungen 3 Agenten (Agent 1) | 18.12. 14:51 | 68 Aufgaben bekamen ein eigenes Bild (gps 25 → 0, gps2 43 → 0 ohne Bild): Zeichnungsblatt mit Schriftfeld, Welle/Bohrung mit Mass-Spezifikation und Indikator, Messreihe, Spanne, Lochbild, Bezugssystem u. a. in `bilderGrund.ts`/`bilderVertieft.ts`; Bild-Check (1–4) ohne Funde; Rest anderer Kapitel bleibt im Punkt offen |
 | R3 Schreibweise des Lehrers (ΣM↻ = ΣM↺, ↑F = ↓F); Feder-Kennlinie mit Werten | LW Verbesserungen 3 Agenten (Agent 3) | 18.12. 14:39 | dreh, lager (auch wand, kette, knobel) mit ΣM↻ = ΣM↺ und ↑F = ↓F in Lösungen/Tipps/Formelkarten, RB-Schreibweise nur als Hinweis in der Formelkarte; Feder-Diagramm (arbeit) mit s, F, Vorspannung und Achsen; Tests grün, Bild-Check ohne Funde; offen: l oder r beim Drehmoment (Frage Elias) |

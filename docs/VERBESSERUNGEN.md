@@ -5,6 +5,13 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+## Niveau-Check gegen Arbeitsbuch Physik (21.12.2026, Chat «LW N1 Niveau-Check Physik»)
+Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUECHER.md`). Prio-1-Punkte N1–N14 dort in der Tabelle «Wichtigste Vorschläge».
+- [ ] (S) el16: c in kJ/(kg·K) statt kJ/(kg·°C) (TB).
+- [ ] (S) Aufgaben mit g: «g = 9,81 m/s²» in den Text oder Rückmeldung, wenn mit g = 10 gerechnet wurde (2 % daneben, Toleranz 1,5 %).
+- [ ] (M) Abwechslung allgemein: pro Kapitel mindestens 2 Aufgaben nur mit Text (Skizze selbst), 1 Tabelle oder Kennlinie, 1 «Wert aus dem Tabellenbuch holen». Zuerst Elektro, Wärme, Energie.
+- [ ] (M) N1/N2 Messabweichung in % und Fehlerfortpflanzung (`zeichnung/messen`) vor der Teilprüfung (09.04.2027).
+
 ## Runde 16.12. nachmittags (Chat «LW 3 Agenten Elektro Klausuren Zeichnung»)
 - [x] **Probetests Elektro** (16.12., geprüft): Reihenschaltung ptr1–ptr10, Parallelschaltung pt1–pt10, Gemischt ptg1–ptg10, je 30 P.
 - [x] **Probeklausuren Zeichnung** (16.12., geprüft): Normteile ntk, Gestaltungstechnik gtk, Konstruktionsmethodik kmk, Bemassung bmk, je 10 Aufgaben und 30 P.
