@@ -33,6 +33,8 @@ Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUE
 - [ ] (S) Aufgaben mit g: «g = 9,81 m/s²» in den Text oder Rückmeldung, wenn mit g = 10 gerechnet wurde (2 % daneben, Toleranz 1,5 %).
 - [ ] (M) Abwechslung allgemein: pro Kapitel mindestens 2 Aufgaben nur mit Text (Skizze selbst), 1 Tabelle oder Kennlinie, 1 «Wert aus dem Tabellenbuch holen». Zuerst Elektro, Wärme, Energie.
 - [x] (M) N1/N2 Messabweichung in % und Fehlerfortpflanzung (`zeichnung/messen`) – erledigt 21.12.: Karte «prozent», mp1–mp9 (Manometer-Bild, Absatzwelle, TB-Werte G holen, Fehler finden, Kopfrechnen).
+- [x] (M) N7 Prüfstand-Tabelle und η-Kennlinie (`physik/leistung-wirkungsgrad`) – erledigt 21.12.: Karte «pruefstand», pw1–pw7 (Tabelle η pro Zeile, Protokoll-Fehler, Kennlinie lesen, mittleres η (rot), ohne Bild, Leerlauf, Motorprüfstand (rot)).
+- [ ] (S) Leistung, Wirkungsgrad: noch offen aus NIVEAU_CHECK Prio 2–3: p-Aufgaben-Block mit 5 Antworten (AP 43/p1–p4, 49/p1–p5) und Pumpspeicher-Zyklus Speichern–Entladen (AP 48/13–14, rot).
 
 ## Runde 16.12. nachmittags (Chat «LW 3 Agenten Elektro Klausuren Zeichnung»)
 - [x] **Probetests Elektro** (16.12., geprüft): Reihenschaltung ptr1–ptr10, Parallelschaltung pt1–pt10, Gemischt ptg1–ptg10, je 30 P.

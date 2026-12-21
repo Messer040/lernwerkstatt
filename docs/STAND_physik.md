@@ -170,3 +170,8 @@ Bsp: 2000 N·1,5 m; m 300 kg μ 0,08 s 1,5 m; Feder 150 N/60 mm; R 9,25 s 25; St
 - Buchresultate (gerechnet): Bohreinheit t = 0,991 s; Hobeltisch 4,1 s; Tabelle a 3 m/s², 486 m · b 34,64 m/s, 6,93 s · c 0,4 s, 120 mm · d 0,072 m/s, 0,144 m/s²; Rennwagen 11,57 m/s², 33,3 m, 41,7 km/h; Kranausleger 2419 N / 2100 N (Buch 2422/2104 mit α gerundet); Tragkette 24,5 / 14,16 kN; Getriebewelle 2,854 / 2,246 kN; Seilwinde n_K 40,4 1/min, M_T 185,4 N·m, F 222,5 N.
 - Nicht übernommen: RB S. 77 Nr. 2–10 (Masse nur im Bild), S. 279 (Deckenschwenkkran, Greifbacke). Siehe VERBESSERUNGEN.
 
+## N7 Prüfstand und Kennlinie (21.12.2026, neu/#/physik/leistung)
+- Karte «Prüfstand: Messwerte und Kennlinie» (`app/src/faecher/physik/leistung-wirkungsgrad/pruefstand.ts`): pw1 Getriebe-Tabelle (P_1 = P_2 + P_V, η pro Zeile, bestes η; AP 48/7), pw2 Prüfprotokoll mit Rechenfehler (AP 48/8), pw3 Motor-Kennlinie lesen (eigene Kurve, max. 0,9 bei 8 kW), pw4 Turbine zwei Lasten pro Tag, mittleres η = W_2 : W_1 (rot, AP 49/15–16), pw5 nur P_2 und P_V gemessen (ohne Bild, Formel aufstellen AP 47/5–6, P_V,max umgekehrt), pw6 Leerlauf/Teillast (AP 49/p5), pw7 Motorprüfstand mit Bremse M · 2 · π · n (rot).
+- Buchresultate (Test `app/tests/leistung-pruefstand-buch.test.ts`): 48/7 η 0,682 / 0,744 / 0,846 / 0,952 / 0,909 (bestes 2000 1/min); 48/8 bei 1500 1/min η 0,810; 49/15 W_2 380 kWh, W_1 510,7 kWh (Buch 510,5, gerundet), η 0,744; 49/16 420 / 800 kWh, η 0,525.
+- Formeln neu: Wirkungsgrad aus Messwerten, mittlerer Wirkungsgrad. Bilder `kennlinie()` (Catmull-Rom durch Messpunkte, Ablese-Linien im Lösungsbild) und `pruefstand()`.
+
