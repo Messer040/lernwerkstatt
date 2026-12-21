@@ -237,3 +237,51 @@ export function kreisbahn(o: { m?: string; r?: string; v?: string; F?: string; n
   geschw(s, mx, my - 20, mx, my - 110, o.v ?? 'v', mx + 12, my - 80);
   return s;
 }
+
+/**
+ * Fahrzeug mit Antriebskraft F_A (vorwärts), Fahrwiderstand F_R und optional Windkraft F_W (rückwärts).
+ * Kräfte magenta, Beschleunigung orange. Eigenes Motiv (Niveau-Check N4, AP 3.2.2).
+ */
+export function fahrt(o: { m?: string; FA?: string; FR?: string; FW?: string; a?: string; titel?: string }) {
+  const s = blatt(270, o.titel ?? 'Fahrzeug fährt an');
+  boden(s, 40, 225, 560, 14);
+  // Lieferwagen: Kasten hinten, Kabine vorne rechts
+  s.append(el('rect', { x: 200, y: 120, width: 170, height: 78, rx: 4, fill: C.STAHL, stroke: C.STAHLRAND }));
+  s.append(el('rect', { x: 372, y: 146, width: 70, height: 52, rx: 8, fill: '#cfe0f3', stroke: C.STAHLRAND }));
+  s.append(el('rect', { x: 400, y: 152, width: 34, height: 20, rx: 3, fill: '#fff', stroke: C.STAHLRAND }));
+  [240, 400].forEach((x) => {
+    s.append(el('circle', { cx: x, cy: 210, r: 15, fill: '#444' }));
+    s.append(el('circle', { cx: x, cy: 210, r: 5, fill: '#ccc' }));
+  });
+  if (o.m) txt(s, 285, 164, o.m, { 'text-anchor': 'middle', 'font-size': 18 });
+  if (o.FA) kraft(s, 445, 180, 545, 180, o.FA, 450, 168);
+  if (o.FR) kraft(s, 198, 186, 108, 186, o.FR, 196, 210, { 'text-anchor': 'end' });
+  if (o.FW) kraft(s, 198, 140, 108, 140, o.FW, 196, 128, { 'text-anchor': 'end' });
+  if (o.a) geschw(s, 445, 120, 525, 120, o.a, 450, 108);
+  return s;
+}
+
+/**
+ * Schlitten auf waagrechter Führung, Seil über eine Umlenkrolle an der Kante, Gegengewicht hängt.
+ * Eigenes Motiv; Aufbau wie Fahrbahnversuch (Referenz: K0594).
+ */
+export function gegengewicht(o: { mW?: string; mH?: string; mu?: string; a?: string }) {
+  const s = blatt(320, 'Schlitten mit Gegengewicht');
+  const yT = 150, xK = 470;
+  s.append(el('rect', { x: 40, y: yT, width: xK - 40, height: 22, ...GRAU }));
+  s.append(el('rect', { x: xK - 30, y: yT + 22, width: 26, height: 130, ...GRAU }));
+  s.append(el('rect', { x: 150, y: yT - 50, width: 140, height: 50, rx: 4, fill: C.STAHL, stroke: C.STAHLRAND }));
+  if (o.mW) txt(s, 220, yT - 19, o.mW, { 'text-anchor': 'middle', 'font-size': 17 });
+  // Rolle an der Kante
+  const rx = xK + 16, ry = yT - 16, r = 16;
+  s.append(el('circle', { cx: rx, cy: ry, r, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+  s.append(el('circle', { cx: rx, cy: ry, r: 3, fill: C.INK }));
+  line(s, xK - 4, yT, rx, ry, { 'stroke-width': 3 });
+  seil(s, 290, ry - r, rx, ry - r);
+  seil(s, rx + r, ry, rx + r, 222);
+  kiste(s, rx + r - 26, 222, 52, 46);
+  if (o.mH) txt(s, rx + r + 34, 250, o.mH, { 'font-size': 17 });
+  if (o.mu) txt(s, 60, yT + 52, o.mu, { 'font-size': 17 });
+  if (o.a) geschw(s, 300, 70, 380, 70, o.a, 300, 58);
+  return s;
+}
