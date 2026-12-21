@@ -332,3 +332,118 @@ export function gleitlager(p: { d?: number }, o: { FN: string; FR?: string; M?: 
   if (o.paar) kl(s, 24, 30, o.paar, { 'font-size': 15, fill: C.GRAU });
   return s;
 }
+
+// ---------- Karte «Rad dreht durch, Lamellenkupplung» (N8, 21.12.2026) ----------
+
+/**
+ * Lamellenkupplung im Halbschnitt (schematisch): Aussenlamellen am Korb, Innenlamellen (mit Belag) auf der Nabe,
+ * Druckplatte mit Federkraft F_N. Eigenes Motiv. Referenz: K0486 (Mehrscheibenkupplung), K0190 (Lamellenpaket im Halbschnitt).
+ * Halbschnitt-Bemassung des mittleren Reibdurchmessers: Masslinie über die Mittellinie hinaus, nur ein Pfeil.
+ */
+export function lamellen(o: { n?: number; FN?: string; d?: string; mu?: string; M?: string; zaehl?: boolean } = {}) {
+  const s = blatt(330, 'Lamellenkupplung im Halbschnitt');
+  const n = o.n ?? 4, ax = 280, x0 = 225, dx = 32;
+  const xEnd = x0 + (2 * n + 1) * dx - 18;
+  // Welle (Hälfte) und Nabe
+  s.append(el('rect', { x: 70, y: ax - 34, width: 540, height: 34, fill: C.STAHL, stroke: C.STAHLRAND }));
+  mittellinie(s, 60, ax, 620, ax);
+  s.append(el('rect', { x: 170, y: ax - 72, width: xEnd - 150, height: 38, fill: ref(s, 'hat'), stroke: '#555' }));
+  // Korb aussen (Deckel oben und Wand rechts)
+  s.append(el('rect', { x: 180, y: 52, width: xEnd - 150, height: 22, fill: ref(s, 'hat'), stroke: '#555' }));
+  s.append(el('rect', { x: xEnd + 8, y: 52, width: 22, height: 160, fill: ref(s, 'hat'), stroke: '#555' }));
+  // Druckplatte
+  s.append(el('rect', { x: x0 - 26, y: 80, width: 16, height: 124, ...GRAU }));
+  // Lamellen: Aussen (Stahl, am Korb) und Innen (Belag, auf der Nabe) abwechselnd
+  for (let i = 0; i < 2 * n + 1; i++) {
+    const x = x0 + i * dx - 8;
+    if (i % 2 === 0) s.append(el('rect', { x, y: 74, width: 12, height: 104, fill: C.STAHL, stroke: C.STAHLRAND }));
+    else s.append(el('rect', { x, y: 104, width: 12, height: 104, fill: '#e3a35a', stroke: '#8a4b1a' }));
+  }
+  if (o.zaehl !== false) {
+    kl(s, 20, 62, 'Aussenlamelle', { 'font-size': 17 });
+    line(s, 132, 58, x0 - 2, 90, { stroke: C.GRAU });
+    kl(s, 20, 226, 'Innenlamelle', { 'font-size': 17 });
+    line(s, 124, 222, x0 + dx - 4, 196, { stroke: C.GRAU });
+  }
+  // Federkraft auf die Druckplatte
+  kraft(s, 100, 142, x0 - 28, 142, o.FN ?? 'F_N', 30, 128);
+  // mittlerer Reibdurchmesser (Halbschnitt: ein Pfeil, Linie über die Mittellinie)
+  const ym = 141, xm = 150;
+  line(s, xm - 8, ym, x0 - 28, ym, { stroke: C.INK, 'stroke-dasharray': '2 3' });
+  line(s, xm, ax + 26, xm, ym, { 'marker-end': ref(s, 'D') });
+  const ty = (ym + ax) / 2 + 16;
+  txt(s, xm - 7, ty, o.d ?? 'd_m', { 'text-anchor': 'middle', fill: C.L, 'font-size': 18, transform: `rotate(-90 ${xm - 7} ${ty})` });
+  if (o.mu) txt(s, 630, 30, o.mu, { 'font-size': 18, 'text-anchor': 'end' });
+  if (o.M) { moment(s, 600, ax - 14, 22, true); gl(s, 590, ax - 46, o.M, { 'text-anchor': 'end' }); }
+  return gross(s, 16);
+}
+
+/**
+ * Antriebsrad: links das Auto (klein), rechts das Rad gross mit Normalkraft, Haftreibkraft am Boden,
+ * Antriebsmoment und Durchmesser. Eigenes Motiv, Kraftrichtungen wie Arbeitsbuch Physik 41/8.
+ */
+export function antriebsrad(o: { m?: string; FN?: string; FR?: string; M?: string; d?: string; mu?: string; achse?: string }) {
+  const s = blatt(300, 'Antriebsrad');
+  boden(s, 20, 236, 600, 14);
+  // Auto (klein, Seitenansicht), Antriebsachse vorne markiert
+  s.append(el('path', { d: 'M40,214 L40,176 L80,170 L110,140 L190,140 L222,172 L262,178 L262,214 Z', fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 }));
+  s.append(el('path', { d: 'M118,146 L184,146 L208,170 L98,170 Z', fill: '#fff', stroke: C.STAHLRAND }));
+  [80, 222].forEach((x) => {
+    s.append(el('circle', { cx: x, cy: 218, r: 18, fill: '#444' }));
+    s.append(el('circle', { cx: x, cy: 218, r: 6, fill: '#ccc' }));
+  });
+  s.append(el('circle', { cx: 222, cy: 218, r: 25, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '4 3' }));
+  if (o.m) txt(s, 150, 128, o.m, { 'text-anchor': 'middle', 'font-size': 18 });
+  if (o.achse) kl(s, 40, 104, o.achse, { 'font-size': 17 });
+  line(s, 247, 210, 360, 150, { stroke: C.GRAU, 'stroke-dasharray': '4 3' });
+  // Rad gross
+  const cx = 470, cy = 148, r = 86;
+  s.append(el('circle', { cx, cy, r, fill: '#444', stroke: '#222', 'stroke-width': 2 }));
+  s.append(el('circle', { cx, cy, r: 48, fill: '#ccc', stroke: '#555' }));
+  bolzen(s, cx, cy);
+  if (o.M) { moment(s, cx, cy, 32, false); line(s, cx - 30, cy - 22, cx - r - 6, cy - 56, { stroke: C.M }); gl(s, cx - r - 10, cy - 58, o.M, { 'text-anchor': 'end', fill: C.M }); }
+  // Normalkraft vom Boden auf das Rad, Haftreibkraft am Boden nach vorne (treibt das Auto)
+  if (o.FN) kraft(s, cx, 296, cx, cy + r + 4, o.FN, cx + 10, 292, { 'font-size': 18 });
+  if (o.FR) kraft(s, cx - 4, cy + r + 2, cx - 104, cy + r + 2, o.FR, cx - 108, cy + r - 6, { 'text-anchor': 'end' });
+  if (o.d) {
+    line(s, cx + r + 22, cy - r, cx + r + 22, cy + r, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+    line(s, cx, cy - r, cx + r + 28, cy - r);
+    line(s, cx, cy + r, cx + r + 28, cy + r);
+    const tx = cx + r + 14;
+    txt(s, tx, cy, o.d, { fill: C.L, 'font-size': 18, 'text-anchor': 'middle', transform: `rotate(-90 ${tx} ${cy})` });
+  }
+  if (o.mu) txt(s, 30, 30, o.mu, { 'font-size': 18 });
+  return gross(s, 16);
+}
+
+/**
+ * Reibradgetriebe: kleines Reibrad mit Gummibelag wird an eine Gusseisenscheibe gedrückt.
+ * Eigenes Motiv. Referenz: K0485 (Friktionspresse, Reibrad-Antrieb).
+ */
+export function reibrad(o: { FN?: string; d1?: string; d2?: string; FR?: string; M?: string; paar?: string }) {
+  const s = blatt(320, 'Reibradgetriebe');
+  const c1 = { x: 204, y: 170, r: 62 }, c2 = { x: 406, y: 170, r: 140 };
+  s.append(el('circle', { cx: c2.x, cy: c2.y, r: c2.r, fill: C.GESTELL, stroke: '#555', 'stroke-width': 2 }));
+  s.append(el('circle', { cx: c2.x, cy: c2.y, r: 40, fill: '#d7dbe2', stroke: '#555' }));
+  bolzen(s, c2.x, c2.y);
+  s.append(el('circle', { cx: c1.x, cy: c1.y, r: c1.r, fill: '#3b3b3b', stroke: '#222', 'stroke-width': 2 }));
+  s.append(el('circle', { cx: c1.x, cy: c1.y, r: c1.r - 12, fill: C.STAHL, stroke: C.STAHLRAND }));
+  bolzen(s, c1.x, c1.y);
+  kl(s, 150, 40, 'Gummibelag', { 'text-anchor': 'middle', 'font-size': 17 });
+  line(s, 150, 46, 160, c1.y - c1.r + 6, { stroke: C.GRAU });
+  kl(s, 630, 24, 'Scheibe aus Gusseisen', { 'text-anchor': 'end', 'font-size': 17 });
+  // Anpresskraft auf die Achse des Reibrads
+  if (o.FN) kraft(s, 20, c1.y, c1.x - 8, c1.y, o.FN, 16, c1.y - 14);
+  if (o.FR) kraft(s, c1.x + c1.r + 1, c1.y + 4, c1.x + c1.r + 1, c1.y + 78, o.FR, c1.x + c1.r + 8, c1.y + 96);
+  if (o.M) { moment(s, c1.x, c1.y, 30, false); gl(s, c1.x, c1.y - 38, o.M, { 'text-anchor': 'middle', fill: '#fff', 'font-size': 18 }); }
+  if (o.d1) {
+    line(s, c1.x, c1.y - c1.r, c1.x, c1.y + c1.r, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D'), stroke: '#fff' });
+    txt(s, c1.x - 8, c1.y + 34, o.d1, { fill: '#fff', 'font-size': 18, 'text-anchor': 'end' });
+  }
+  if (o.d2) {
+    line(s, c2.x, c2.y - c2.r, c2.x, c2.y + c2.r, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+    txt(s, c2.x + 8, c2.y + 90, o.d2, { fill: C.L, 'font-size': 18 });
+  }
+  if (o.paar) txt(s, 16, 306, o.paar, { 'font-size': 17 });
+  return gross(s, 16);
+}

@@ -144,6 +144,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     'kn-umf2': ['d = m · z', 'V = π · d² : 4 · b', 'F_u = 2 · M : d'],
   },
   'physik/reibung': {
+    rd1: ['F_R1 = μ · F_N', 'z = 2 · Innenlamellen', 'M_R = z · F_R1 · d_m : 2'],
+    rd2: ['M_R = F_R · d_m : 2'],
+    rd3: ['M_R1 = μ · F_N · d_m : 2', 'z = M : M_R1'],
+    rd4: ['F_R = μ_H · F_N', 'M = F_R · d : 2'],
+    rd5: ['F_N = Achslast : 2', 'F_R0 = μ_H · F_N', 'M = F_R0 · d : 2', 'a = 2 · F_R0 : m'],
+    rd6: ['F_max = μ_H · m_Lok · g', 'a = F_max : (m_Lok + m_Wagen)'],
+    rd7: [],
     r3: ['F_N = m · g', 'F = μ_H · F_N', 'F = μ_G · F_N'],
     rb1: ['F = μ_H · F_N', 'F = μ_G · F_N'],
     rb5: ['F_R = μ · F_N', 'F_N = F : μ', 'F_N,Schraube = F_N : n'],
