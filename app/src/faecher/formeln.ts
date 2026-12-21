@@ -635,6 +635,16 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     b12: ['frei = 6 − gesperrt'],
     b17: [],
   },
+  'zeichnung/position': {
+    po1: ['x = a + (k − 1) · p'],
+    po2: ['s = 2 · a', 'e = a · √2', 'D = 2 · a · √2'],
+    po3: ['r = t : 2', 'e = t : (2 · √2)'],
+    po4: ['f = 2 · √(Δx² + Δy²)'],
+    po5: ['e = t : 2', 'e_max = √((t₁/2)² + (t₂/2)²)'],
+    po6: ['s = D_LK · sin(180° : n)'],
+    po7: ['e = √(x² + y²)'],
+    po10: ['L_max = L + t', 'L_min = L − t'],
+  },
   'zeichnung/geotol': {
     t2: [],
     t3: ['Abweichung = grösster Wert − kleinster Wert'],
