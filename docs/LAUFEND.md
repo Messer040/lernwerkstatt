@@ -9,6 +9,8 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| N7 Prüfstand-Tabelle, η-Kennlinie (NIVEAU_CHECK) | LW N7+N8 Physik (2 Agenten), Agent 1 | `app/src/faecher/physik/leistung-wirkungsgrad` | 21.12. 16:36 | – | Aufgaben bauen (Tabelle η pro Zeile, Kennlinie lesen) |
+| N8 Rad dreht durch, Fehler finden Lamellenkupplung (NIVEAU_CHECK) | LW N7+N8 Physik (2 Agenten), Agent 2 | `app/src/faecher/physik/reibung` | 21.12. 16:36 | – | Aufgaben bauen (rote Kombi-Aufgabe, Fehler finden) |
 | GPS-Guide katalogisieren (privates Repo, Wunsch Elias 21.12.) | LW GPS-Guide Katalog | privat: `unterlagen/buecher/iso-gps-guide/`, `katalog/` | 21.12. 15:59 | 16:19: alle 5 Bereiche katalogisiert (278 Einträge, Ausschnitte verlustfrei) und gepusht; Gegenprüfung A–E läuft | Gegenprüfung abwarten, dann `katalog/werkzeug/gps_zusammen.py` (IDs ab K0778), Symbol-/Begriffs-/Fehlerlisten |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)

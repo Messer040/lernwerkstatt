@@ -21,8 +21,8 @@ Regeln: Basis bleibt Normen-Auszug und Tabellenbuch (Werte, Formelzeichen). AP =
 | N4 ✅ 21.12. | physik/beschleunigung | Karte «Fahrwiderstand»: F_A − F_R = m · a, umgekehrt, Gegenwind | 86–89 | K0594 | M |
 | N5 ✅ 21.12. | physik/bewegungen | Anhalteweg (Reaktion + Bremsen), Bremsen von v₀ auf v₁ | 82, 84/13–14, 85/29 | K0586 | M |
 | N6 ✅ 21.12. | werkstoff/festigkeit | Biegemoment mit 2 Lasten an Stelle x; Fehler finden Reckstange (F · l : 4 falsch) | 79–81 | K0576, K0577 | M |
-| N7 | physik/leistung-wirkungsgrad | Prüfstand-Tabelle (η pro Zeile, bestes η), η-Kennlinie lesen | 48/7–8, 49/15–16 | K0498 | M |
-| N8 | physik/reibung | Rad dreht durch (rot); Fehler finden Lamellenkupplung | 41/7, 41/8 | K0486 | M |
+| N7 in Arbeit (21.12. 16:36, Chat «LW N7+N8 Physik (2 Agenten)») | physik/leistung-wirkungsgrad | Prüfstand-Tabelle (η pro Zeile, bestes η), η-Kennlinie lesen | 48/7–8, 49/15–16 | K0498 | M |
+| N8 in Arbeit (21.12. 16:36, Chat «LW N7+N8 Physik (2 Agenten)») | physik/reibung | Rad dreht durch (rot); Fehler finden Lamellenkupplung | 41/7, 41/8 | K0486 | M |
 | N9 | physik/druck | Bremsanlage als Kette; Gasgesetz p · V : T (isobar, kombiniert, Fehler °C statt K) | 61, 6.1 | K0523 | M |
 | N10 | physik/waerme | Karte «Wärme übertragen» (Leitung, Konvektion, Strahlung); Temperatur-Messgeräte (Bimetall, Thermoelement) | 5.3, 5.1 | K0630 | M |
 | N11 | physik/einfache-maschinen, arbeit-energie | Schiefe Ebene abwärts mit Bremskraft; Arbeit mit schräger Kraft; Energiesatz mit Reibverlust | 42/4, 52–53, 94/17–18 | K0488, K0504, K0606 | M |
