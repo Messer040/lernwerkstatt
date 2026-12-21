@@ -11,6 +11,9 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 |---|---|---|---|---|---|
 | N7 Prüfstand-Tabelle, η-Kennlinie (NIVEAU_CHECK) | LW N7+N8 Physik (2 Agenten), Agent 1 | `app/src/faecher/physik/leistung-wirkungsgrad` | 21.12. 16:36 | – | Aufgaben bauen (Tabelle η pro Zeile, Kennlinie lesen) |
 | N8 Rad dreht durch, Fehler finden Lamellenkupplung (NIVEAU_CHECK) | LW N7+N8 Physik (2 Agenten), Agent 2 | `app/src/faecher/physik/reibung` | 21.12. 16:36 | – | Aufgaben bauen (rote Kombi-Aufgabe, Fehler finden) |
+| A14 GPS G2 Eingeschlossene Merkmale | LW A14+A15+N9 (3 Agenten), Agent 1 | `app/src/faecher/zeichnung/geometrische-tolerierung` | 21.12. 16:40 | – | Quellen s100-1…6, s029-1 ansehen, Aufgaben bauen |
+| A15 GPS G3 Lochbilder und Position | LW A14+A15+N9 (3 Agenten), Agent 2 | `app/src/faecher/zeichnung/gps-position` (neu) | 21.12. 16:40 | – | Quellen s087-2 … s124-1 ansehen, Kapitel anlegen |
+| N9 Bremsanlage als Kette, Gasgesetz (NIVEAU_CHECK) | LW A14+A15+N9 (3 Agenten), Agent 3 | `app/src/faecher/physik/druck` | 21.12. 16:40 | – | Arbeitsbuch 61, 6.1 lesen, Aufgaben bauen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
