@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| GPS-Guide katalogisieren (privates Repo, Wunsch Elias 21.12.) | LW GPS-Guide Katalog | privat: `unterlagen/buecher/iso-gps-guide/`, `katalog/` | 21.12. 15:59 | 15:59: Farbscan, Seitenbilder 600 ppi, Text, Werkzeug, Anleitung gepusht | 5 Agenten (Bereiche A–E, je ~30 Seiten) katalogisieren jede Tabellenzeile; dann zusammenführen (IDs ab K0778, Serien pro Kapitel) |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
