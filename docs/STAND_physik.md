@@ -175,3 +175,8 @@ Bsp: 2000 N·1,5 m; m 300 kg μ 0,08 s 1,5 m; Feder 150 N/60 mm; R 9,25 s 25; St
 - Buchresultate (Test `app/tests/leistung-pruefstand-buch.test.ts`): 48/7 η 0,682 / 0,744 / 0,846 / 0,952 / 0,909 (bestes 2000 1/min); 48/8 bei 1500 1/min η 0,810; 49/15 W_2 380 kWh, W_1 510,7 kWh (Buch 510,5, gerundet), η 0,744; 49/16 420 / 800 kWh, η 0,525.
 - Formeln neu: Wirkungsgrad aus Messwerten, mittlerer Wirkungsgrad. Bilder `kennlinie()` (Catmull-Rom durch Messpunkte, Ablese-Linien im Lösungsbild) und `pruefstand()`.
 
+## N8 Rad dreht durch, Lamellenkupplung (21.12.2026, neu/#/physik/reibung)
+- Karte «Rad dreht durch, Lamellenkupplung» (`app/src/faecher/physik/reibung/durchdrehen.ts`): rd1 Lamellenkupplung im Öl, Bild mit Werten (Reibflächen zählen, AP 41/7), rd2 Fehler finden: Musterlösung mit Durchmesser als Hebelarm (wie Lösungsbuch 41/7c), ohne Bild, rd3 umgekehrt: wie viele Innenlamellen (aufrunden), ohne Bild, rd4 Reibradgetriebe Gummi/Gusseisen, μ_H = 0,50 aus TB S. 38, rd5 rot: Antriebsrad dreht durch (Reibung + Moment + F = m · a, AP 41/8), rd6 Rangierlok Stahl/Stahl μ aus TB (0,25 trocken, 0,10 geschmiert), Text ohne Bild, rd7 Was wäre wenn (Raddurchmesser, nasse Strasse, Last auf Antriebsachse).
+- Buchresultate (Test `app/tests/reibung-durchdrehen-buch.test.ts`): 41/7 F_R1 48 N, 8 Flächen, 384 N, **M_R 24 N·m** (Lösungsbuch 48 N·m falsch, Durchmesser statt Radius); 41/8 F_N 4,25 kN, F_R0 1,70 kN, M 459 N·m, a 2,27 m/s².
+- μ Reifen/Strasse und Lamellen im Öl stehen nicht im TB: als Wert aus der Aufgabe gekennzeichnet. Formeln neu: Lamellenkupplung, Antriebsrad (Grenze Durchdrehen). Bilder `lamellen()` (Halbschnitt, Referenz K0486, K0190), `antriebsrad()`, `reibrad()` (Referenz K0485).
+
