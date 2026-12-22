@@ -5,6 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
 import { AUFGABEN_DURCHDREHEN } from './durchdrehen';
 import { ABWECHSLUNG } from './abwechslung';
+import { AP_REIBUNG } from './ap';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 38 (Reibung). Das Buch schreibt μ für Haft- und Gleitreibungszahl,
 // die App schreibt wie im Unterricht (Elias 16.12.2026) μ_H (Haften) und μ_G (Gleiten).
@@ -33,5 +34,5 @@ export const reibung: Kapitel = {
     { id: 'rollen', title: 'Rollreibung und Wälzführungen', ziel: 'Du rechnest F_R = f · F_N : r und vergleichst Rollen mit Gleiten.', hilfreich: ['gleiten'] },
   ],
   erkl: ERKL['reibung'],
-  aufgaben: [...AUFGABEN, ...RB, ...AUFGABEN_DURCHDREHEN, ...ABWECHSLUNG],
+  aufgaben: [...AUFGABEN, ...RB, ...AUFGABEN_DURCHDREHEN, ...ABWECHSLUNG, ...AP_REIBUNG],
 };

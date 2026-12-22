@@ -5,6 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
 import { VERKETTET } from './verkettet';
 import { ABWECHSLUNG } from './abwechslung';
+import { AP_HEBEL } from './ap';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 35 (Drehmoment und Hebel) und S. 33 (Vorzeichen der Momente).
 export const drehmoment: Kapitel = {
@@ -20,7 +21,7 @@ export const drehmoment: Kapitel = {
     { name: 'Hebelarten', f: 'einseitig · zweiseitig · Winkelhebel', g: 'Einseitig: beide Kräfte auf der gleichen Seite des Drehpunkts (Nussknacker, Schubkarre). Zweiseitig: Drehpunkt zwischen den Kräften (Zange, Wippe). Winkelhebel: Arme bilden einen Winkel' },
     { name: 'Schräge Kraft', f: eq(l('l') + ' = L · sin α'), g: 'l = senkrechter Abstand zur Wirkungslinie' },
     { name: 'Schräge Kraft (Tafel)', f: eq(m('M') + ' = ' + f('F') + ' · r · sin α = ' + f('F_y') + ' · r = ' + f('F') + " · r'"), g: "r = Abstand Drehpunkt–Angriffspunkt, F_y = F · sin α, r' = r · sin α (wirksamer Hebelarm)" },
-    { name: 'Flächenschwerpunkt', f: eq(r('x_s') + ' = (A_1 · x_1 + A_2 · x_2 + …) : (A_1 + A_2 + …)') + ' &nbsp;·&nbsp; ' + eq(r('y_s') + ' = (A_1 · y_1 + A_2 · y_2 + …) : (A_1 + A_2 + …)'), g: 'x = waagrechter Abstand von der y-Achse, y = senkrechter Abstand von der x-Achse. Rechteck: Schwerpunkt in der Mitte. Löcher und Durchbrüche mit Minus einsetzen (Tabellenbuch S. 28)' },
+    { name: 'Flächenschwerpunkt', f: eq(r('x_s') + ' = (A_1 · x_1 + A_2 · x_2 + …) : (A_1 + A_2 + …)') + ' &nbsp;·&nbsp; ' + eq(r('y_s') + ' = (A_1 · y_1 + A_2 · y_2 + …) : (A_1 + A_2 + …)'), g: 'x = waagrechter Abstand von der y-Achse, y = senkrechter Abstand von der x-Achse. Rechteck: Schwerpunkt in der Mitte. Löcher und Durchbrüche mit Minus einsetzen (Tabellenbuch S. 28). Bei Körpern gleich, aber mit Volumen V statt Fläche A' },
   ],
   karten: [
     { id: 'moment', title: 'Drehmoment berechnen', ziel: 'Du berechnest M = F · l und stellst die Formel um.' },
@@ -31,5 +32,5 @@ export const drehmoment: Kapitel = {
     { id: 'kombi', title: 'Kombiniert', ziel: 'Du verbindest Hebelgesetz mit Druck, Fläche oder Gewicht.', hilfreich: ['einseitig'] },
   ],
   erkl: ERKL['dreh'],
-  aufgaben: [...AUFGABEN, ...RB, ...VERKETTET, ...ABWECHSLUNG],
+  aufgaben: [...AUFGABEN, ...RB, ...VERKETTET, ...ABWECHSLUNG, ...AP_HEBEL],
 };
