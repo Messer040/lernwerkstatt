@@ -10,6 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | S1 Probeklausuren Passungen und Ansichten/Schnitte | LW S1 Klausuren Passungen+Ansichten | `zeichnung/passungen`, `zeichnung/ansichten` | 22.12. 12:10 | – | Teil a: `passungen/klausur.ts` pak1–pak10 |
+| S2 Probeklausuren Normbezeichnungen und Zeichnungslesen | LW S2 Klausuren Normbez+Zeichnungslesen (2 Agenten) | `zeichnung/normbezeichnungen`, `zeichnung/zeichnungen-lesen` | 22.12. 12:11 | – | Agent 1: `normbezeichnungen/klausur.ts` nbk1–nbk10; Agent 2: `zeichnungen-lesen/klausur.ts` zlk1–zlk10 |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
