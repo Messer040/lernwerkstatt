@@ -21,6 +21,21 @@ import { SCHRITTE as S_ELEKTRO_GEMISCHT } from './elektro/gemischt/erklaerung';
 import { SCHRITTE as S_ELEKTRO_GRUNDGROESSEN } from './elektro/grundgroessen/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_PASSUNGEN } from './zeichnung/passungen/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_BEMASSUNG } from './zeichnung/bemassung/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_GPS } from './zeichnung/gps-grundsaetze/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_GPS2 } from './zeichnung/gps-grundsaetze/erklaerung2';
+import { SCHRITTE as S_ZEICHNUNG_EBENEN } from './zeichnung/gps-ebenen/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_GPSMATERIAL } from './zeichnung/gps-material/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_POSITION } from './zeichnung/gps-position/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_RICHTUNGORT } from './zeichnung/gps-richtung-ort/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_WERKSTATT } from './zeichnung/gps-werkstatt/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_GPSLESEN } from './zeichnung/gps-zeichnung-lesen/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_GEOTOL } from './zeichnung/geometrische-tolerierung/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_FLZEICHNUNG } from './zeichnung/form-lage-zeichnungen/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_BEZUEGE } from './zeichnung/bezuege/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_GEWINDE } from './zeichnung/gewinde/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_OBERFLAECHE } from './zeichnung/oberflaeche/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_KONSTRUKTIONSMETHODIK } from './zeichnung/konstruktionsmethodik/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_GESTALTUNGSTECHNIK } from './zeichnung/gestaltungstechnik/erklaerung';
 
 export const SCHRITTE: Record<string, SchrittMap> = {
   'physik/dreh': S_PHYSIK_DREH,
@@ -43,4 +58,19 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'elektro/grundgroessen': S_ELEKTRO_GRUNDGROESSEN,
   'zeichnung/passungen': S_ZEICHNUNG_PASSUNGEN,
   'zeichnung/bemassung': S_ZEICHNUNG_BEMASSUNG,
+  'zeichnung/gps': S_ZEICHNUNG_GPS,
+  'zeichnung/gps2': S_ZEICHNUNG_GPS2,
+  'zeichnung/ebenen': S_ZEICHNUNG_EBENEN,
+  'zeichnung/gpsmaterial': S_ZEICHNUNG_GPSMATERIAL,
+  'zeichnung/position': S_ZEICHNUNG_POSITION,
+  'zeichnung/richtungort': S_ZEICHNUNG_RICHTUNGORT,
+  'zeichnung/werkstatt': S_ZEICHNUNG_WERKSTATT,
+  'zeichnung/gpslesen': S_ZEICHNUNG_GPSLESEN,
+  'zeichnung/geotol': S_ZEICHNUNG_GEOTOL,
+  'zeichnung/flzeichnung': S_ZEICHNUNG_FLZEICHNUNG,
+  'zeichnung/bezuege': S_ZEICHNUNG_BEZUEGE,
+  'zeichnung/gewinde': S_ZEICHNUNG_GEWINDE,
+  'zeichnung/oberflaeche': S_ZEICHNUNG_OBERFLAECHE,
+  'zeichnung/konstruktionsmethodik': S_ZEICHNUNG_KONSTRUKTIONSMETHODIK,
+  'zeichnung/gestaltungstechnik': S_ZEICHNUNG_GESTALTUNGSTECHNIK,
 };
