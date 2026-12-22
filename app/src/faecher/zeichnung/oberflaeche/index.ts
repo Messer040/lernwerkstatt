@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { grundsymbole } from './bilder';
+import { KLAUSUR } from './klausur';
 
 export const oberflaeche: Kapitel = {
   id: 'oberflaeche',
@@ -25,6 +26,7 @@ export const oberflaeche: Kapitel = {
     { id: 'regeln', title: 'Eintragen und Regeln', ziel: 'Du weisst, wo Symbole hingehören, welche Flächen keines bekommen, und findest Fehler.', hilfreich: ['symbole'] },
     { id: 'messen', title: 'Messen und prüfen', ziel: 'Du kennst Profile, Messstrecken und die 16%-Regel und beurteilst eine gemessene Fläche.', hilfreich: ['kenngroessen'] },
     { id: 'altneu', title: 'Alt und neu: ISO 1302 und ISO 21920', ziel: 'Zusatz aus dem GPS-Guide: Du erkennst eine Angabe nach der neuen Norm und kennst die drei wichtigsten Unterschiede. Geprüft wird ISO 1302.', hilfreich: ['symbole', 'messen'] },
+    { id: 'klausur', title: 'Probeklausur Oberflächenbeschaffenheit (30 P)', ziel: 'Du findest falsche Symbole, trägst Wortangaben ein, rechnest Ra und Rz und wählst Verfahren und Rauheit nach der Funktion.', hilfreich: ['symbole', 'kenngroessen', 'regeln'] },
   ],
   begriffe: [
     { wort: 'Ra (Mittenrauwert)', erkl: 'Mittlere Abweichung des Profils von der Mittellinie, in µm.', frage: 'Welcher Kennwert gibt die mittlere Abweichung des Profils von der Mittellinie an?' },
@@ -40,5 +42,5 @@ export const oberflaeche: Kapitel = {
     { wort: 'Spanlos (Kreis-Symbol)', erkl: 'Spanende Bearbeitung verboten. Fläche bleibt im Anlieferungszustand oder wird gewalzt, gezogen, gepresst.', frage: 'Was bedeutet der Kreis im Oberflächensymbol?', bild: () => grundsymbole() },
   ],
   erkl: ERKL['oberflaeche'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };
