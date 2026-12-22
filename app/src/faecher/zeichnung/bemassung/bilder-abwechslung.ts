@@ -91,7 +91,9 @@ export function lochreihe(o: { a: number; t: number; n: number; a1: string; tt: 
     mittellinie(s, x(i), y0 + h / 2 - r - 10, x(i), y0 + h / 2 + r + 10);
   }
   mittellinie(s, x0 - 12, y0 + h / 2, x0 + 512, y0 + h / 2);
-  massW(s, x0, x(0), 190, o.a1, y0 + h, y0 + h / 2 + r + 10);
+  const eng = x(0) - x0 < 44; // wenig Platz: Masszahl links neben die Masslinie
+  massW(s, x0, x(0), 190, eng ? '' : o.a1, y0 + h, y0 + h / 2 + r + 10);
+  if (eng) txt(s, x0 - 8, 197, o.a1, { 'text-anchor': 'end', 'font-size': 20, fill: C.L });
   massW(s, x(0), x(o.n - 1), 228, o.tt, y0 + h / 2 + r + 10);
   massW(s, x0, x0 + 500, 266, o.L, y0 + h);
   return s;
