@@ -40,7 +40,8 @@ export function kappe(o: { d: string; l: string; F: string; p: string; unten: st
     q(xR, xE, r, R, ref(s, 'hat'));
     q(xK, xE, R, R + kl, '#f2d33a', { 'stroke-width': 1 });
   }
-  poly(s, [[xK, cy - RK], [xB, cy - RK], [xB, cy + RK], [xK, cy + RK], [xK, cy + R + kl], [xE, cy + R + kl], [xE, cy - R - kl], [xK, cy - R - kl]], { fill: h2 });
+  // Kappe als Pfad: ein geschnittenes Teil mit Boden, keine abgesetzte Welle
+  s.append(el('path', { d: `M${xK},${cy - RK} H${xB} V${cy + RK} H${xK} V${cy + R + kl} H${xE} V${cy - R - kl} H${xK} Z`, fill: h2, ...B, 'stroke-linejoin': 'round' }));
   for (const x of [xR, xE]) line(s, x, cy - r, x, cy + r, B);
   mittellinie(s, xR - 16, cy, xB + 16, cy);
   massV(s, cy - R, cy + R, xR - 24, '', xR);
