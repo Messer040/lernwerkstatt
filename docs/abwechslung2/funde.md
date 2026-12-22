@@ -1,0 +1,8 @@
+- riemen-ketten/buch.ts SYNCHRON: T5 fehlt Wirklänge 305 mm (61 Zähne), TB S. 265
+- masche/bilder.ts: Beschriftung rechts «U02 = 12 V» ragt aus dem Blatt bei zweistelligen Werten
+- core/formel: «Formel ohne Zahlen» doppelt, wenn eigene Formel «…» enthält oder Schritt «R1 = R2 = …»
+- elektro/messen-quelle: Strom ist magenta statt grün gezeichnet (Farbregel der anderen Elektro-Kapitel)
+- TB S. 465 Verlegeart A1, Zeile 25 A: 6/4 mm² sieht nach Druckfehler aus, nicht verwendet
+- Elektro spannungsteiler st17: Heissleiter im Lösungsbild als normaler Widerstand, NTC-Symbol fehlt im Baustein
+- core/draw/svg.ts kraefteplan: «A» und «E» weichen Pfeilen nicht aus (addieren/a35 Lösungsbild, Seed 19: «A» deckt «F_3»)
+- Ideenliste Physik: 54/9–10 erledigt (z32); 22/8–9 (as12), 41/5 (r16), 53/18 (m54), 72/11 schon gebaut; 72/8 offen (Lagerkräfte)
