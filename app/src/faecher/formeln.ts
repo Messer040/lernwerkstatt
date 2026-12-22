@@ -947,6 +947,7 @@ FORMELN['zeichnung/gewinde'] = { ...FORMELN['zeichnung/gewinde'], ...GW.FORMELN 
 FORMELN['fertigung/urformen'] = { ur9: [] }; // Tabellenwert ablesen, keine Formel
 FORMELN['maschinen/pressverband'] = { pv36: [] }; // Normbezeichnung ablesen, keine Formel
 FORMELN['fertigung/umformen'] = UMF.FORMELN;
+FORMELN['fertigung/drehen'] = { ...FORMELN['fertigung/drehen'], dr59: [] }; // Tabellenwerte ablesen, keine Formel
 FORMELN['steuerung/pneumatik'] = PN.FORMELN;
 FORMELN['steuerung/grafcet'] = GC.FORMELN;
 FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;

@@ -1,6 +1,7 @@
 // Einträge für «Nachschlagen» und deren Bilder zum Kapitel «Drehen» (Paket P42). Eigene Worte, nur Zahlenwerte aus den Büchern.
 import type { Wissen } from '../../../core/types';
 import * as B from './bilder';
+import { PLATTEN_WISSEN, PLATTEN_WISSEN_BILDER } from './platten';
 
 const w = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, quelle: string, o: Partial<Wissen> = {}): Wissen => ({
   id: `dr-${id}`, thema, art, titel, text, kapitel: 'drehen', quelle: `${quelle}, 11.12.2026`, datum: '2026-12-11', ...o,
@@ -26,6 +27,7 @@ export const WISSEN: Wissen[] = [
   w('geometrie', T3, 'merksatz', 'Schneide am Drehmeissel', 'Freiwinkel α + Keilwinkel β + Spanwinkel γ = 90°. Eckenwinkel ε: gross (80°) zum Schruppen, klein (55°, 35°) zum Konturdrehen. Eckenradius r_ε: Schruppen 0,8 … 1,6 mm, Schlichten klein, bei CNC kleiner als der Innenradius am Werkstück. Einstellwinkel κ nahe 90°: kleine Passivkraft.', `${FK('157–160')}, ${TB('320, 325')}`),
   w('verschleiss', T3, 'merksatz', 'Verschleiss und Spanarten', 'Aufbauschneide bei kleinem v_c: v_c erhöhen, beschichtete Platten. Freiflächenverschleiss (Verschleissmarkenbreite VB) verschlechtert Mass und Oberfläche. Kolkverschleiss: Mulde auf der Spanfläche. Spanarten: Reissspan (spröde, Guss), Scherspan (mittlere Festigkeit, kleines v_c), Fliessspan (zäh, hohes v_c).', FK('162–165')),
   w('verweis', T1, 'merksatz', 'Mehr zum Drehen in anderen Fächern', 'v = π · d · n und v_f = n · f rechnen: Physik › Bewegungen. Winkel am Drehmeissel: Mathematik › Allgemeine Berechnungen. Kegel drehen: Maschinentechnik › Kegel. Konturpunkte: Zeichnungstechnik › Bemassung. Begriffe auf Englisch: Englisch › Production engineering.', 'Lernwerkstatt'),
+  ...PLATTEN_WISSEN,
 ];
 
 export const BILDER: Record<string, () => SVGSVGElement> = {
@@ -35,4 +37,5 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'dr-rautiefe': () => B.rautiefe({ f: 'f', r: 'r_ε', rth: 'R_th' }),
   'dr-schneidstoffe': () => B.schneidstoffe(),
   'dr-pmk': () => B.hauptgruppen(),
+  ...PLATTEN_WISSEN_BILDER,
 };

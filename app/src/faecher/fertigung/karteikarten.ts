@@ -3,6 +3,7 @@
 // Schlüssel = Kapitel-ID. Spätere Kapitel (bohren, fraesen, urformen, umformen, cnc) ergänzen hier ihren Schlüssel.
 import type { Begriff } from '../../core/types';
 import * as D from './drehen/bilder';
+import { PLATTEN_BEGRIFFE } from './drehen/platten';
 import * as BO from './bohren/bilder';
 import * as FR from './fraesen/bilder';
 import * as UR from './urformen/bilder';
@@ -216,5 +217,6 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Gute Kühlwirkung, mittlere Schmierwirkung. Enthält immer Zusätze (Emulgatoren, Korrosionsschutz, Konservierung).', { falle: 'Schneidöl schmiert besser, kühlt aber weniger.' }),
     q('Wie heisst das Verfahren, bei dem nur wenige Milliliter Öl pro Stunde als Öl-Luft-Gemisch an die Schneide kommen?', 'Minimalmengenschmierung',
       'Abkürzung MMS (Tabellenbuch: MMKS). Werkstück, Späne und Maschine bleiben trocken, keine Entsorgung von Emulsion.'),
+    ...PLATTEN_BEGRIFFE,
   ],
 };
