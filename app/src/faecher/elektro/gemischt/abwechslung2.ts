@@ -56,7 +56,7 @@ const T33: Task = task<G33>({
     return [
       `Formel ohne Zahlen: ${eq(`${sp('U_1')} = ${sp('U')} · R_1 : (R_1 + R_23)`)}`,
       `a) ${eq(`${ev('R_23')} = ${om(p.b)} · ${om(p.c)} : (${om(p.b)} + ${om(p.c)}) = ${ev(om(r))}`)}, ${eq(`${sp('U_1')} = ${V(p.U)} · ${om(p.a)} : ${om(p.a + r)} = ${sp(V(g.U1))}`)}`,
-      'Für jeden Fehler gerechnet:' + tab(['Fehler', 'Gruppe', 'U_1', 'I'], FEHLER33.map((t, j) => { const m = m33(p, j); return [t, ['R_3 bleibt', 'R_2 bleibt', '0 Ω', 'egal'][j], V(m.U1), mA(m.I)]; })),
+      'Bei Fehler R_2 unterbrochen bleibt in der Gruppe nur R_3, bei R_3 unterbrochen nur R_2, beim Kurzschluss 0 Ω. Damit gerechnet:' + tab(['Fehler', 'U_1', 'I'], FEHLER33.map((t, j) => { const m = m33(p, j); return [t.replace(' ist', ''), V(m.U1), mA(m.I)]; })),
       ...p.f.map((f, i) => `${'bcd'[i]}) Platte ${'ABC'[i]}: <b>${FEHLER33[f]}</b>`),
       'Achtung: Bei «R_1 unterbrochen» und bei «R_2 kurzgeschlossen» ist U_1 = U. Erst der Strom zeigt den Unterschied: 0 mA oder viel Strom.',
     ];

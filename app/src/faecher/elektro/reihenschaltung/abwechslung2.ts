@@ -64,7 +64,7 @@ const T29: Task = task<R29>({
   loesung: (p) => {
     const w = w29(p), I = fmt(1000 * w.I);
     return [
-      `Formel ohne Zahlen: ${eq(m('I') + ' = ' + f('U1') + ' : R1 = ' + f('U2') + ' : R2 = …')}`,
+      `Formel ohne Zahlen: ${eq(m('I') + ' = ' + f('U1') + ' : R1 = ' + f('U2') + ' : R2')}`,
       tab(['', 'U : R', 'I'], p.nenn.map((r, i) => [`R${i + 1}`, `${V(w.u[i])} : ${om(r)}`, i === p.k ? `<b>${fmt((1000 * w.u[i]) / r)} mA</b>` : `${fmt((1000 * w.u[i]) / r)} mA`])),
       `a) In Reihe ist der Strom überall gleich. Nur <b>R${p.k + 1}</b> passt nicht. Sein Aufdruck stimmt nicht mehr.`,
       `b) Aus den drei guten Zeilen: ${eq(m(`I = ${I} mA`))}`,

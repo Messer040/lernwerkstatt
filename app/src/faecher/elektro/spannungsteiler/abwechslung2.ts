@@ -61,7 +61,7 @@ const T15: Task = task<S15>({
     return [
       `Formel ohne Zahlen: ${eq('R2L = R2 · RL : (R2 + RL)')} und ${eq(`${f('U2L')} = ${l('U')} · R2L : (R1 + R2L)`)}`,
       `a) ${eq(`${f('U1')} = ${V(p.U)} − ${V(w.u20)} = ${V(p.U - w.u20)}`)}, ${eq(`R2 = R1 · ${f('U2')} : ${f('U1')} = ${kO(p.r1)} · ${V(w.u20)} : ${V(p.U - w.u20)} = <b>${kO(p.r2)}</b>`)}`,
-      tab(['RL', 'R2L', 'gerechnet', 'abgelesen'], p.rl.map((x, i) => [kO(x), kO(par(p.r2, x)), V(w.u[i]), i === p.z ? `<b>${V(w.zeigt[i])}</b>` : V(w.zeigt[i])])),
+      tab(['RL', 'R2L', 'soll', 'abgelesen'], p.rl.map((x, i) => [kO(x), kO(par(p.r2, x)), V(w.u[i]), i === p.z ? `<b>${V(w.zeigt[i])}</b>` : V(w.zeigt[i])])),
       `b) Falsch ist die Zeile mit <b>RL = ${kO(p.rl[p.z])}</b>.`,
       `c) ${eq(`${f('U2L')} = ${V(p.U)} · ${kO(g)} : (${kO(p.r1)} + ${kO(g)}) = ${f(V(w.u[p.z]))}`)}`,
       'Merke: Je kleiner RL, desto tiefer sinkt die Spannung am Abgriff.',
@@ -128,7 +128,7 @@ const T16: Task = task<S16>({
       `Formel ohne Zahlen: ${eq(`R2L = R1 · ${f('U2L')} : (${l('U')} − ${f('U2L')})`)} und ${eq('1 : RL = 1 : R2L − 1 : R2')}`,
       `a) Die gekrümmte Kurve ist mit Last: <b>Kurve ${mit}</b>.`,
       `b) Bei 50 % abgelesen: ${eq(f(`U2L = ${V(u)}`))}, ohne Last wären es ${V(p.U / 2)}.`,
-      `c) ${eq(`R1 = R2 = ${kO(p.R)} : 2 = ${kO(h)}`)}, ${eq(`R2L = ${kO(h)} · ${V(u)} : ${V(p.U - u)} = <b>${fmt(g, 3)} kΩ</b>`)}`,
+      `c) In der Mitte sind R1 und R2 gleich: ${eq(`${kO(p.R)} : 2 = ${kO(h)}`)}. ${eq(`R2L = ${kO(h)} · ${V(u)} : ${V(p.U - u)} = <b>${fmt(g, 3)} kΩ</b>`)}`,
       `d) ${eq(`1 : RL = 1 : ${fmt(g, 3)} kΩ − 1 : ${fmt(h)} kΩ`)} → ${eq(`RL = <b>${fmt(rl)} kΩ</b>`)}`,
       'e) Bei <b>0 % und 100 %</b>. Ganz unten ist die Last kurzgeschlossen (0 V). Ganz oben liegt sie direkt an U.',
     ];

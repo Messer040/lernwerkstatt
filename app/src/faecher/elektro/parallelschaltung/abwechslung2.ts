@@ -30,7 +30,7 @@ const T57: Task = task<P57>({
   text: (p) => {
     const w = w57(p);
     return `Ein Härteofen hat drei Heizstäbe. Sie sind parallel geschaltet, jeder hat einen eigenen Schalter. Die Spannung ist ${l('U = 230 V')}. Der Ofen wird nicht mehr richtig heiss. Die Elektrofachkraft kann nur den Gesamtstrom in der Zuleitung messen. Sie schaltet immer zwei Stäbe zusammen ein.` +
-      tab(['', 'Stab 1', 'Stab 2', 'Stab 3'], [['R laut Typenschild', ...w.nenn.map((x) => om(x))]]) +
+      tab(['', 'Stab 1', 'Stab 2', 'Stab 3'], [['R (Schild)', ...w.nenn.map((x) => om(x))]]) +
       tab(['Eingeschaltet', 'Gesamtstrom'], [['Stab 1 und 2', A(w.i12)], ['Stab 1 und 3', A(w.i13)], ['Stab 2 und 3', A(w.i23)]]) +
       `a) Wie gross sind die Teilströme ${f('I1')}, ${f('I2')} und ${f('I3')}? b) Welcher Stab ist defekt? c) Welchen Widerstand hat dieser Stab jetzt?`;
   },
@@ -241,7 +241,7 @@ const T60: Task = task<P60>({
       `Formel ohne Zahlen: ${eq(f('I1') + ' = ' + l('U') + ' : R1')} und ${eq(m('I') + ' = ' + f('I1') + ' + ' + f('I2') + ' + ' + f('I3'))}`,
       `a) ${eq(`${m('I')} = ${w.i.map((x, k) => `24 V : ${om(p.r[k])}`).join(' + ')} = ${w.i.map((x) => A(x, 3)).join(' + ')} = ${m(A(w.vor, 3))}`)}`,
       `b) Vor dem Bruch ${an.length === 1 ? 'hängt' : 'hängen'} ${an.map((k) => `L${k + 1}`).join(' und ')}. Nur dort ist der Stromkreis noch geschlossen: <b>${an.length === 1 ? 'Nur L1 leuchtet' : 'L1 und L2 leuchten'}</b>, gleich hell wie vorher.`,
-      `c) ${eq(`${m('I')} = ${an.map((k) => A(w.i[k], 3)).join(' + ')} = ${m(A(w.nach, 3))}`)}`,
+      `c) ${eq(`${m('I')} = ${an.map((k) => `24 V : ${om(p.r[k])}`).join(' + ')} = ${m(A(w.nach, 3))}`)}`,
       'd) L3 hat nur noch mit einem Pol Verbindung. Man misst <b>0 V</b>.',
       'Praxis: Alle Lampen hinter einer Stelle sind dunkel, alle davor leuchten. Dann liegt der Fehler genau dazwischen.',
     ];
