@@ -16,7 +16,7 @@ const ra = (v: number) => `Ra\u00a0${fmt(v, 3)}`;
 /** Vier Fehler an der Flanschbuchse, Reihenfolge wie im Bild. */
 const FEHLER: { f: string; g: string; v: string }[] = [
   { f: 'Es steht auf der Mittellinie.', g: 'Die Spitze trifft die Strichpunktlinie, keine Fläche.', v: 'Das Symbol gehört an die Fläche oder auf ihre Masshilfslinie.' },
-  { f: 'Das Loch ist nur gebohrt.', g: 'Die Spitze zeigt in ein Durchgangsloch für Schrauben.', v: 'Nur gebohrte Löcher bekommen kein Symbol. Es fällt weg.' },
+  { f: 'Das Loch ist nur gebohrt.', g: 'Der Pfeil zeigt in ein Durchgangsloch für Schrauben.', v: 'Nur gebohrte Löcher bekommen kein Symbol. Es fällt weg.' },
   { f: 'Es steht zweimal am Teil.', g: 'Oben an der Nabe steht schon Ra 1,6 für dieselbe Mantelfläche.', v: 'Jede Fläche bekommt nur ein Symbol. Das zweite fällt weg.' },
   { f: 'Es ist falsch herum lesbar.', g: 'Die Schrift steht auf dem Kopf.', v: 'Mit einer Hinweislinie ist es von unten lesbar.' },
 ];
@@ -34,7 +34,27 @@ const PROFILE: Profil[] = ['L', 'T', 'U'];
 /** Alte Rauheitsklassen (TopDesign S. 116, Normen-Auszug Tab. 94/1). */
 export const RA_VON_N: Record<number, number> = { 3: 0.1, 4: 0.2, 5: 0.4, 6: 0.8, 7: 1.6, 8: 3.2 };
 
-export const KLAUSUR: Task[] = [
+/** Erster Satz der Bild-Erklärung. Der automatische Aufbau nach Farben (Bauteil, Masse, Energie) passt zu diesen Bildern nicht. */
+const START: Record<string, string> = {
+  obk1: 'Suche die Stelle «?». Dort läuft die Dichtlippe auf der Welle.',
+  obk2: 'Vergleiche die beiden Nummern: 1 zeigt auf die lange gestrichelte Welle, 2 auf die feinen Zacken.',
+  obk3: 'Schau bei A, B und C zuerst auf das Dreieck. Lies danach, was über und unter dem Strich steht.',
+  obk4: 'Die waagrechte Linie ist die Mittellinie. Orange Dreiecke sind Spitzen, blaue sind Täler.',
+  obk5: 'Folge bei jeder Nummer der Spitze oder dem Pfeil. Lies danach die Schrift.',
+  obk6: 'Die orangen Linien sind die Rillen auf der Vorderseite. In der Seitenansicht siehst du diese Fläche nur als Kante rechts.',
+  obk7: 'Fahre der Kontur in der Vorderansicht nach. Der Pfeil zeigt auf die Unterseite.',
+  obk8: 'Oben stehen die Ra-Werte, links grob und rechts fein. Dunkle Balken gelten für die normale Werkstattpraxis.',
+  obk10: 'Suche die vier Nummern. Überlege bei jeder Fläche, ob sie ein anderes Teil berührt.',
+};
+const mitStart = (t: Task): Task => (START[t.id] ? {
+  ...t,
+  erklaerung: (p: unknown) => {
+    const bild = () => t.draw!(p), L = t.loesung(p);
+    return { schritte: [{ cap: START[t.id], bild }, ...L.map((cap, i) => ({ cap, bild: i === L.length - 1 && t.loesungsbild ? () => t.loesungsbild!(p) : bild }))] };
+  },
+} : t);
+
+const AUFGABEN: Task[] = [
   task({
     id: 'obk1', karte: 'klausur', stufe: 2, familie: 'begruenden', src: `${SRC} (S. 112–113)`,
     title: 'Klausur 1: Undichte Welle (3 P)',
@@ -59,11 +79,11 @@ export const KLAUSUR: Task[] = [
     text: () => 'Das Bild zeigt eine gefräste Fläche, stark vergrössert. Die Nummern zeigen zwei verschiedene Abweichungen von der idealen Form.',
     asks: (p) => {
       const andere = 3 - p.w;
-      const ANG = ['eine Form- und Lagetoleranz', 'eine Angabe zur Oberflächenbeschaffenheit'], URS = ['Die Maschine schwingt beim Fräsen', 'Der Vorschub lässt Rillen stehen'];
+      const ANG = ['mit einer Form- und Lagetoleranz', 'mit einer Angabe zur Oberflächenbeschaffenheit'], URS = ['Die Maschine schwingt beim Fräsen', 'Der Vorschub lässt Rillen stehen'];
       return [
         wahl(`a) Womit begrenzt man Abweichung ${p.w} auf der Zeichnung?`, p.o[0], ANG[p.w - 1], [
           [ANG[andere - 1], p.w === 1 ? 'Abweichung 1 ist die Welligkeit. Der Ra-Wert erfasst nur die feinen Zacken.' : 'Abweichung 2 ist die Rauheit. Eine Formtoleranz begrenzt die grossen Wellen.'],
-          ['eine Masstoleranz an der Höhe', 'Die Höhe kann stimmen, und die Fläche ist trotzdem wellig oder rau.'],
+          ['mit einer Masstoleranz an der Höhe', 'Die Höhe kann stimmen, und die Fläche ist trotzdem wellig oder rau.'],
         ]),
         wahl(`b) Wie entsteht Abweichung ${andere}?`, p.o[1], URS[andere - 1], [
           [URS[p.w - 1], andere === 1 ? 'Vorschubrillen sind fein. Sie gehören zu Abweichung 2.' : 'Schwingungen machen lange Wellen. Sie gehören zu Abweichung 1.'],
@@ -165,7 +185,7 @@ export const KLAUSUR: Task[] = [
         wahl('c) Symbol für die Stirnfläche', p.o[2], `offenes Symbol mit ${ra(p.s)}`, [[`Symbol mit Querstrich und ${ra(p.s)}`, 'Der Querstrich verlangt Materialabtrag. Die Art ist aber freigestellt.'], [`Symbol mit Kreis und ${ra(p.s)}`, 'Der Kreis verbietet Materialabtrag. Die Art ist aber freigestellt.']]),
       ];
     },
-    tipps: () => ['Stell dich links neben die Platte. Laufen die Rillen quer durch dein Bild oder auf dich zu?', 'Bei zwei Werten steht der grössere oben.', 'Freigestellt heisst: Das Dreieck bleibt offen und leer.'],
+    tipps: () => ['Stell dich links neben die Platte. Laufen die Rillen von oben nach unten oder auf dich zu?', 'Bei zwei Werten steht der grössere oben.', 'Freigestellt heisst: Das Dreieck bleibt offen und leer.'],
     loesung: (p) => [`a) Das Langloch liegt ${p.w ? 'waagrecht. Von links gesehen laufen die Rillen auf dich zu, also rechtwinklig zur Ansicht: <b>⊥</b>' : 'senkrecht. Auch von links gesehen laufen die Rillen von oben nach unten, also parallel zur Ansicht: <b>=</b>'}.`, `b) Oben der Höchstwert <b>${ra(p.r[0])}</b>, darunter der Mindestwert <b>${ra(p.r[1])}</b>.`, `c) Freigestellt: <b>offenes Grundsymbol</b> mit ${ra(p.s)}.`],
   }),
 
@@ -213,7 +233,7 @@ export const KLAUSUR: Task[] = [
     text: (p) => `Auf einer Zeichnung von 1975 steht N${p.n[0]} an einer Führungsbahn. Auf der neuen Zeichnung soll ${ra(RA_VON_N[p.n[1]])} stehen. Merkhilfe: N${p.n[0] === 6 ? 7 : 6} ist ${ra(p.n[0] === 6 ? 1.6 : 0.8)}.`,
     asks: (p) => [
       { k: `a) Welcher Ra-Wert gehört zu N${p.n[0]}?`, unit: 'µm', v: RA_VON_N[p.n[0]], d: 1, exakt: true },
-      { k: 'b) Wievielmal kleiner ist der neue Ra-Wert?', unit: '', v: RA_VON_N[p.n[0]] / RA_VON_N[p.n[1]], d: 0, exakt: true },
+      { k: 'b) Um welchen Faktor ist der neue Ra-Wert kleiner?', unit: '', v: RA_VON_N[p.n[0]] / RA_VON_N[p.n[1]], d: 0, exakt: true },
     ],
     fehler: (p) => [{ ask: 1, v: p.n[0] - p.n[1], msg: 'Das ist die Zahl der Klassen. Jede Klasse halbiert den Ra-Wert.' }],
     tipps: () => ['Eine Klasse höher heisst: Ra verdoppelt sich.', 'Eine Klasse tiefer heisst: Ra halbiert sich.', 'Teile den alten Ra-Wert durch den neuen.'],
@@ -221,7 +241,7 @@ export const KLAUSUR: Task[] = [
   }),
 
   task({
-    id: 'obk10', karte: 'klausur', stufe: 2, familie: 'bild', src: `${SRC} (S. 120); Normen-Auszug S. 91, 93, 294`,
+    id: 'obk10', karte: 'klausur', stufe: 2, familie: 'bild', src: `${SRC} (S. 120); Normen-Auszug S. 91, 93, 294; Tabellenbuch S. 102`,
     title: 'Klausur 10: Flächen an der Lagerstelle (3 P)',
     gen: () => ({ i: mischen([0, 1, 2, 3]).slice(0, 3).sort((a, b) => a - b), o: ord(3) }),
     draw: () => lagerstelle(),
@@ -231,6 +251,8 @@ export const KLAUSUR: Task[] = [
     loesung: (p) => p.i.map((x, n) => `${'abc'[n]}) Fläche ${x + 1}: <b>${ANGABE[FLAECHE[x].r]}</b>. ${FLAECHE[x].g}`),
   }),
 ];
+
+export const KLAUSUR: Task[] = AUFGABEN.map(mitStart);
 
 /** Rz, Gesamtfläche und Ra vom Dreieckprofil. Grundlinie 625 µm, Lr = 2500 µm. */
 export function rechne(h: number[], v: number[]) {

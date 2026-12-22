@@ -114,7 +114,7 @@ export function dreieckProfil(h: [number, number], v: [number, number], lr: stri
 
 /** Flanschbuchse im Schnitt mit vier falschen Angaben. nr[i] = Nummer beim Fehler i (Mittellinie, Bohrloch, doppelt, kopfstehend). null = richtig. */
 export function flanschbuchse(nr: number[] | null): S {
-  const s = blatt(430, nr ? 'Flanschbuchse mit vier falschen Oberflächenangaben' : 'Flanschbuchse mit richtigen Oberflächenangaben');
+  const s = blatt(456, nr ? 'Flanschbuchse mit vier falschen Oberflächenangaben' : 'Flanschbuchse mit richtigen Oberflächenangaben');
   const cy = 205, xa = 170, xb = 226, xc = 440, R = 120, N = 62, B = 34, rl = 9, L = 92;
   const h = schraffur(s, 1);
   for (const v of [-1, 1]) {
@@ -126,22 +126,22 @@ export function flanschbuchse(nr: number[] | null): S {
   }
   for (const x of [xa, xc]) ln(s, x, cy - B, x, cy + B);
   achse(s, nr ? 24 : xa - 20, cy, xc + 20, cy);
-  // richtig: Nabe oben, Bohrung auf der Masshilfslinie, Flansch
   sym(s, 330, cy - N, { ra: 'Ra 1,6' });
-  ln(s, xc + 4, cy + B, xc + 150, cy + B, 1.1);
-  sym(s, xc + 50, cy + B, { ra: 'Ra 0,8' });
   if (nr) {
     sym(s, 62, cy, { ra: 'Ra 0,8' }); nummer(s, 24, cy - 28, nr[0]);
     hinweislinie(s, [[26, 82], [120, 82], [xa + 16, cy - L + rl]]);
-    sym(s, 40, 82, { ra: 'Ra 3,2' }); nummer(s, 158, 50, nr[1]);
+    sym(s, 40, 82, { ra: 'Ra 12,5' }); nummer(s, 168, 50, nr[1]);
     hinweislinie(s, [[480, 330], [390, 330], [360, cy + N]]);
     sym(s, 406, 330, { ra: 'Ra 1,6' }); nummer(s, 510, 316, nr[2]);
-    sym(s, 208, cy + R, { ra: 'Ra 6,3', dreh: 180 }); nummer(s, 236, 346, nr[3]);
+    sym(s, 208, cy + R, { ra: 'Ra 6,3', dreh: 180 }); nummer(s, 242, 348, nr[3]);
   } else {
+    // Bohrung auf der Masshilfslinie. In der Aufgabe fehlt sie, sonst stünde Ra 0,8 zweimal im Bild und der Fehler wäre nicht eindeutig.
+    ln(s, xc + 4, cy + B, xc + 150, cy + B, 1.1);
+    sym(s, xc + 50, cy + B, { ra: 'Ra 0,8' });
     hinweislinie(s, [[330, 366], [236, 366], [206, cy + R]]);
     sym(s, 252, 366, { ra: 'Ra 6,3' });
   }
-  sammel(s, 40, 416, 'Ra 3,2', true);
+  sammel(s, 40, 444, 'Ra 3,2', true);
   return s;
 }
 
@@ -258,7 +258,10 @@ export function lagerstelle(): S {
   // Rillenkugellager
   form(s, [[210, 170], [300, 170], [300, 202], [210, 202]], hl); form(s, [[210, 248], [300, 248], [300, 280], [210, 280]], hl);
   kreis(s, 255, 225, 28); achse(s, 219, 225, 291, 225); achse(s, 255, 189, 255, 261);
-  for (const x of [210, 300]) ln(s, x, 170, x, 280, 1.6);
+  for (const x of [210, 300]) ln(s, x, 170, x, 280);
+  // sichtbare Kanten hinter der Schnittebene: Gehäusebohrung links, Deckelbohrung rechts
+  ln(s, 150, 196, 150, 262);
+  for (const x of [340, 370]) ln(s, x, 278, x, 290);
   achse(s, 56, ya, 544, ya); symmetrie(s, 66, ya); symmetrie(s, 534, ya);
   // Flachdichtung: schmaler Schnitt, voll schwarz
   for (const [a, b] of [[60, 92], [120, 170]]) ln(s, 330, a, 330, b, 6);
@@ -266,8 +269,8 @@ export function lagerstelle(): S {
   const zeig = (n: number, x: number, y: number, px: number, py: number) => { hinweislinie(s, [[x, y], [px, py]], C.L); nummer(s, x, y, n); };
   zeig(1, 200, 24, 184, 60);
   zeig(2, 255, 330, 255, 280);
-  zeig(3, 440, 190, 331, 146);
+  zeig(3, 246, 144, 327, 144);
   zeig(4, 440, 118, 351, 92);
-  notiz(s, 90, 130, 'Guss'); notiz(s, 384, 36, 'Deckel'); notiz(s, 96, 320, 'Welle');
+  notiz(s, 140, 134, 'Gehäuse (Guss)', { 'text-anchor': 'end' }); notiz(s, 382, 78, 'Deckel'); notiz(s, 96, 320, 'Welle');
   return s;
 }

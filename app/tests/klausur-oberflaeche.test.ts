@@ -32,6 +32,16 @@ describe('Probeklausur Oberflächenbeschaffenheit', () => {
   });
 });
 
+describe('Bilder', () => {
+  it('obk5: jeder Fehler ist eindeutig, nur Ra 1,6 steht zweimal im Bild', () => {
+    const t = T.find((x) => x.id === 'obk5')!, werte = [...t.draw!({ nr: [1, 2, 3, 4], o: O } as never).querySelectorAll('text')].map((e) => e.textContent!.replace(/\s+/g, ' ')).filter((x) => x.startsWith('Ra '));
+    expect(werte.sort()).toEqual(['Ra 0,8', 'Ra 1,6', 'Ra 1,6', 'Ra 12,5', 'Ra 3,2', 'Ra 6,3']);
+  });
+  it('Bild-Erklärung beginnt mit einem eigenen Satz, nicht mit dem Aufbau nach Farben', () => {
+    for (const t of T.filter((x) => x.draw)) expect(t.erklaerung!(t.gen()).schritte.map((s) => s.cap).join(' '), t.id).not.toMatch(/gelagert oder befestigt|Geschwindigkeit, Arbeit|Welche Grössen sind gegeben/);
+  });
+});
+
 describe('Werte gegen das Buch', () => {
   it('obk4: Ra ist die Höhe des flächengleichen Rechtecks über Lr (TopDesign S. 116), numerisch nachgerechnet', () => {
     const t = T.find((x) => x.id === 'obk4')!;
