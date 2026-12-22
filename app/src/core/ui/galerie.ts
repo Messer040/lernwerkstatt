@@ -1,5 +1,6 @@
 // Galerie: alle Bauteilbilder untereinander. Zum Durchsehen und für den Bild-Check (tests-bilder/).
 // Route: #/galerie  ·  #/galerie?fach=physik  ·  #/galerie?kapitel=reibung  ·  #/galerie?seed=7
+// Schrittbilder der Bild-Erklärung (nur eigene Schritte): &schritte=1, einzelne Aufgaben: &ids=d1,d2
 // Die Zufallswerte kommen aus einem festen Startwert (seed). So sieht jedes Bild bei gleichem Startwert gleich aus.
 import type { Fach, Task } from '../types';
 import { h } from './dom';
@@ -51,19 +52,47 @@ function bilderEinerAufgabe(kapId: string, t: Task, seed: number): HTMLElement[]
   return out;
 }
 
+/** Alle verschiedenen Schrittbilder einer eigenen Bild-Erklärung, mit Schritttext. */
+function schritteEinerAufgabe(kapId: string, t: Task, seed: number): HTMLElement[] {
+  if (!t.erklEigen) return [];
+  const id = `${kapId}/${t.id}`;
+  const out: HTMLElement[] = [];
+  try {
+    mitStartwert(seed, () => {
+      const p = t.gen();
+      let vorher = '';
+      t.erklaerung!(p).schritte.forEach((s, i) => {
+        const svg = s.bild?.();
+        const roh = svg?.innerHTML.replace(/s\d+(?=[A-Za-z])/g, '') ?? '';
+        const neu = !!svg && roh !== vorher;
+        if (svg) vorher = roh;
+        const cap = h('p', { class: 'cap' });
+        cap.innerHTML = `<b>${i + 1}</b> ${s.cap}`;
+        if (!neu) return void out.push(cap);
+        out.push(h('figure', { class: 'blatt galerie-bild', 'data-bild': `${id}:s${i + 1}` }, h('figcaption', { class: 'galerie-titel' }, h('span', { class: 'id' }, id), ` ${t.title} · Schritt ${i + 1}`), h('div', { class: 'bild' }, svg), cap));
+      });
+    });
+  } catch (e) {
+    out.push(h('p', { class: 'galerie-fehler', 'data-bild': id }, `${id}: Fehler in der Bild-Erklärung: ${String(e)}`));
+  }
+  return out;
+}
+
 export function galerieSeite(faecher: Fach[], q: URLSearchParams): HTMLElement {
   const seed = Number(q.get('seed') ?? 1) || 1;
   const nurFach = q.get('fach');
   const nurKap = q.get('kapitel');
+  const schritte = q.get('schritte') === '1';
+  const ids = q.get('ids')?.split(',');
   const abschnitte: HTMLElement[] = [];
   let anzahl = 0;
   for (const f of faecher) {
     if (nurFach && f.id !== nurFach) continue;
     for (const k of f.kapitel) {
       if (nurKap && k.id !== nurKap) continue;
-      const bilder = k.aufgaben.flatMap((t) => bilderEinerAufgabe(k.id, t, seed));
+      const bilder = k.aufgaben.filter((t) => !ids || ids.includes(t.id)).flatMap((t) => (schritte ? schritteEinerAufgabe : bilderEinerAufgabe)(k.id, t, seed));
       if (!bilder.length) continue;
-      anzahl += bilder.length;
+      anzahl += bilder.filter((b) => b.matches('figure')).length;
       abschnitte.push(h('section', { class: 'galerie-kapitel' }, h('h2', {}, `${f.title} › ${k.title}`), ...bilder));
     }
   }

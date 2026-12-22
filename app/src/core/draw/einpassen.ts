@@ -5,11 +5,25 @@
 /** Rand um den Inhalt in Bildeinheiten. Deckt auch Pfeilspitzen (Marker) ab, die nicht im Rahmen zählen. */
 const RAND = 14;
 
+/** Rechenzeilen der Bild-Erklärung (core/schritte.ts, mitZeilen) mittig direkt unter den übrigen Inhalt rücken. */
+export function zeilenRuecken(svg: SVGSVGElement) {
+  const g = svg.querySelector<SVGGElement>('g[data-zeilen]');
+  if (!g || g.dataset.gerueckt) return;
+  g.dataset.gerueckt = '1';
+  g.remove();
+  const r = inhaltRahmen(svg);
+  svg.append(g);
+  if (!r) return;
+  const [x, , w] = svg.dataset.blatt ? [0, 0, Number(svg.dataset.blatt.split(' ')[0])] : (svg.getAttribute('viewBox') ?? '0 0 640 0').split(/\s+/).map(Number);
+  g.setAttribute('transform', `translate(${round((r[0] + r[2]) / 2 - (x + w / 2))} ${round(r[3] + 6 - Number(g.dataset.zeilen))})`);
+}
+
 /** Rahmen des Inhalts in Bildeinheiten [x0, y0, x1, y1] oder null, wenn nichts messbar ist. */
 export function inhaltRahmen(svg: SVGSVGElement): [number, number, number, number] | null {
   const ctm = svg.getScreenCTM?.();
   if (!ctm) return null;
   const inv = ctm.inverse();
+  zeilenRuecken(svg);
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const c of Array.from(svg.children)) {
     if (!(c instanceof SVGGraphicsElement) || c.tagName === 'defs') continue;

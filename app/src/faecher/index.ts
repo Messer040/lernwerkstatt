@@ -1,6 +1,7 @@
 // Alle Fächer. Ein neues Fach = ein neuer Ordner + ein Eintrag hier.
 import type { Fach } from '../core/types';
 import { mitErklaerung } from '../core/erklaerung';
+import { SCHRITTE } from './schritte';
 import { exaktBei } from '../core/pruefen';
 import { EXAKT } from './exakt';
 import { FORMELN } from './formeln';
@@ -220,7 +221,7 @@ FAECHER.forEach((f) => f.kapitel.forEach((k) => {
   const wo = EXAKT[`${f.id}/${k.id}`];
   if (wo) k.aufgaben = k.aufgaben.map((t) => (wo[t.id] ? exaktBei(t, wo[t.id]) : t));
 }));
-FAECHER.forEach((f) => f.kapitel.forEach((k) => mitErklaerung(k, FORMELN[`${f.id}/${k.id}`])));
+FAECHER.forEach((f) => f.kapitel.forEach((k) => mitErklaerung(k, FORMELN[`${f.id}/${k.id}`], SCHRITTE[`${f.id}/${k.id}`])));
 // Fachwörter für die Karteikarten
 FAECHER.forEach((f) => f.kapitel.forEach((k) => { k.begriffe ??= BEGRIFFE[k.id]; }));
 

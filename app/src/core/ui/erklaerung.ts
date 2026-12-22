@@ -2,7 +2,7 @@
 // dann «So liest du das Bild», «Ein Bild aus dem Alltag», «Typische Falle», «Für den Test».
 import type { Erklaerung } from '../types';
 import { h, tiefstellen } from './dom';
-import { inhaltRahmen } from '../draw/einpassen';
+import { inhaltRahmen, zeilenRuecken } from '../draw/einpassen';
 
 export function stepper(e: Erklaerung): HTMLElement {
   const s = e.schritte;
@@ -13,7 +13,7 @@ export function stepper(e: Erklaerung): HTMLElement {
   const bWeiter = h('button', { type: 'button', class: 'knopf' }, 'Weiter →');
   const bVorn = h('button', { type: 'button', class: 'knopf text' }, 'Von vorn');
   let i = 0;
-  let tm: ReturnType<typeof setInterval> | null = null;
+  let tm: ReturnType<typeof setTimeout> | null = null;
   // Gleiches Bild wie im Schritt davor: nicht neu zeichnen (Zufallsbilder bleiben ruhig)
   let letztesBild: (() => SVGSVGElement) | undefined;
   // Ein gemeinsamer Ausschnitt für alle Schritte: Rahmen aller Schrittbilder zusammen.
@@ -35,6 +35,7 @@ export function stepper(e: Erklaerung): HTMLElement {
   const anwenden = () => {
     const svg = halter.querySelector('svg');
     if (!svg || !rahmen) return;
+    zeilenRuecken(svg);
     const r = (v: number) => Math.round(v * 10) / 10;
     svg.setAttribute('viewBox', `${r(rahmen[0])} ${r(rahmen[1])} ${r(rahmen[2] - rahmen[0])} ${r(rahmen[3] - rahmen[1])}`);
     svg.dataset.eingepasst = '1';
@@ -54,7 +55,7 @@ export function stepper(e: Erklaerung): HTMLElement {
     bZurueck.toggleAttribute('disabled', i <= 0);
   };
   const stop = () => {
-    if (tm) clearInterval(tm);
+    if (tm) clearTimeout(tm);
     tm = null;
     bPlay.textContent = '▶ Abspielen';
   };
@@ -63,12 +64,16 @@ export function stepper(e: Erklaerung): HTMLElement {
     if (i >= s.length - 1) i = 0;
     zeige();
     bPlay.textContent = '❚❚ Pause';
-    tm = setInterval(() => {
-      if (i >= s.length - 1) return stop();
-      i++;
-      zeige();
-      if (i >= s.length - 1) stop();
-    }, 2200);
+    // Lesezeit nach Textlänge: lange Schritte bleiben länger stehen
+    const naechster = () => {
+      tm = setTimeout(() => {
+        i++;
+        zeige();
+        if (i >= s.length - 1) stop();
+        else naechster();
+      }, Math.min(9000, 1600 + (cap.textContent ?? '').length * 45));
+    };
+    naechster();
   };
   bWeiter.onclick = () => {
     stop();

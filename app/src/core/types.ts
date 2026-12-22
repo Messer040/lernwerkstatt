@@ -162,6 +162,8 @@ export interface Task<P = any> {
   loesungsbild?(p: P): SVGSVGElement;
   /** Bild-Erklärung in Schritten. Fehlt sie, baut erklaerung.ts eine aus Bild, Lösungsweg und Kapiteltexten. */
   erklaerung?(p: P): ErklEigen;
+  /** Setzt mitErklaerung(): true = eigene Schritte, false = Standard-Erklärung. */
+  erklEigen?: boolean;
 }
 
 /** Ein Schritt der Bild-Erklärung: Bild (optional) und ein kurzer Satz dazu. */

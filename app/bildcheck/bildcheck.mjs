@@ -10,6 +10,7 @@
 //         npm run bildcheck -- --fach fertigung          (nur dieses Fach)
 //         npm run bildcheck -- --alle                     (bekannte Funde auch zeigen)
 //         npm run bildcheck -- --ausnahmen-neu   (schreibt alle heutigen Funde als Ausnahmen, nur bewusst benutzen)
+//         npm run bildcheck -- --schritte --kapitel dreh [--ids d1,d2]   (Schrittbilder der Bild-Erklärung statt Aufgabenbilder)
 // Screenshots: je Bild ein PNG (<ordner>/<breite>/<kapitel>_<id>.png), nur für den ersten Startwert.
 //   Ohne --kapitel/--fach sind das über 2000 Bilder je Breite; besser mit Filter.
 // Bekannte Funde stehen in bildcheck/ausnahmen.json. Nur neue Funde lassen den Check scheitern.
@@ -42,6 +43,8 @@ const arg = (n, d) => {
 };
 const seeds = String(arg('--seeds', '1,2,3')).split(',').map(Number);
 const screens = arg('--screens', '');
+const schritte = process.argv.includes('--schritte');
+const nurIds = String(arg('--ids', '')).trim();
 const neuSchreiben = process.argv.includes('--ausnahmen-neu');
 const nurKapitel = String(arg('--kapitel', '')).split(',').map((s) => s.trim()).filter(Boolean);
 const nurFach = String(arg('--fach', '')).trim();
@@ -196,7 +199,7 @@ try {
     }
     for (const seed of seeds) {
       for (const { fach, kap } of teile) {
-        const filter = `${fach ? `&fach=${encodeURIComponent(fach)}` : ''}${kap ? `&kapitel=${encodeURIComponent(kap)}` : ''}`;
+        const filter = `${schritte ? '&schritte=1' : ''}${nurIds ? `&ids=${encodeURIComponent(nurIds)}` : ''}${fach ? `&fach=${encodeURIComponent(fach)}` : ''}${kap ? `&kapitel=${encodeURIComponent(kap)}` : ''}`;
         await page.goto(`${url}#/galerie?seed=${seed}${filter}`);
         await page.waitForSelector('section.galerie', { timeout: WARTEN });
         const leer = await page.evaluate(() => !document.querySelector('figure.galerie-bild svg'));
@@ -249,7 +252,7 @@ if (neuSchreiben) {
 const neu = [...alle].filter(([k]) => !(k in ausnahmen));
 // Mit Filter nur Ausnahmen der geprüften Kapitel als «behoben» melden (Schlüssel: <kapitel>/<id>|typ).
 // Mit --fach allein ist die Kapitelliste unbekannt: dann keine «Behoben»-Meldung.
-const geprueft = (k) => (!gefiltert ? true : nurKapitel.some((kap) => k.startsWith(`${kap}/`)));
+const geprueft = (k) => (schritte || nurIds ? false : !gefiltert ? true : nurKapitel.some((kap) => k.startsWith(`${kap}/`)));
 const erledigt = Object.keys(ausnahmen).filter((k) => geprueft(k) && !alle.has(k));
 const zaehle = (typ) => [...alle.values()].filter((f) => f.typ === typ).length;
 console.log(`Bild-Check: ${anzahlBilder} Bilder, Startwerte ${seeds.join(',')}${gefiltert ? ` (nur ${[nurFach, ...nurKapitel].filter(Boolean).join(', ')})` : ''}`);

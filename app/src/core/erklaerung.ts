@@ -34,11 +34,17 @@ export function standardErklaerung(t: Task, k: ErklTexte, p: unknown): Erklaerun
   return { schritte, ...k };
 }
 
+/** Eigene Schritte je Aufgaben-ID (Dateien `<kapitel>/erklaerung.ts`, gesammelt in `faecher/schritte.ts`). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type SchrittMap = Record<string, (p: any) => ErklEigen>;
+
 /** Gibt jeder Aufgabe des Kapitels eine Erklärung. Eigene Texte fehlen? Dann die des Kapitels.
  *  Rechenaufgaben bekommen zuerst die Formel ohne Zahlen (aus `formeln`, sonst aus dem Lösungsweg gezogen). */
-export function mitErklaerung(k: Kapitel, formeln: Record<string, string[]> = {}): Kapitel {
+export function mitErklaerung(k: Kapitel, formeln: Record<string, string[]> = {}, schritte: SchrittMap = {}): Kapitel {
+  const fremd = Object.keys(schritte).filter((id) => !k.aufgaben.some((t) => t.id === id));
+  if (fremd.length) throw new Error(`Bild-Erklärung ${k.id}: Aufgabe gibt es nicht: ${fremd.join(', ')}`);
   k.aufgaben = k.aufgaben.map((t0) => {
-    const eigene = t0.erklaerung;
+    const eigene = schritte[t0.id] ?? t0.erklaerung;
     const vorgabe = formeln[t0.id];
     const fs = (p: unknown, loes: string[]) => {
       const asks = t0.asks(p) as { kind?: string }[];
@@ -47,6 +53,7 @@ export function mitErklaerung(k: Kapitel, formeln: Record<string, string[]> = {}
     };
     const t: Task = {
       ...t0,
+      erklEigen: !!eigene,
       loesung: (p: unknown) => {
         const L = t0.loesung(p);
         const x = fs(p, L);
