@@ -123,6 +123,16 @@ export function verbindung(o: { leer?: boolean; art?: VerbArt; FV?: string; FB?:
       if (!block) sechskantSeite(s, cx, yC, 80, 30);
     }
   }
+  // Bohrungskanten (TB S. 74): Leere Bohrung = breite Volllinie quer über die Öffnung an jeder Stirnseite und an der Trennfuge.
+  // Mit Schraube nur im Spalt neben dem Schaft; oben und unten decken Kopf und Mutter die Kante.
+  const kante = (x1: number, x2: number, y: number) => line(s, x1, y, x2, y, { stroke: C.INK, 'stroke-width': KANTE });
+  if (o.leer) {
+    for (const y of block ? [yA, yB] : [yA, yB, yC]) kante(cx - loch, cx + loch, y);
+  } else if (!block && spalt > 0) {
+    const ws = art === 'dehn' ? 10 : w / 2;
+    kante(cx - loch, cx - ws, yB);
+    kante(cx + ws, cx + loch, yB);
+  }
   mittellinie(s, cx, yKopf - 26, cx, yUnten + 12);
   // Kräfte
   if (o.FV) {

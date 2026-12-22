@@ -13,12 +13,12 @@ Gefunden 22.12.2026 beim Paket S1. `zeichnung/ansichten` und `passungen` sind ko
 Pfade ab `app/src/faecher/`.
 
 ## Sicher
-- [ ] `maschinen/kegel/bilder.ts`: `huelse` (kg15, kg24, kgk8), `morseRing` rechts (kg31)
-- [ ] `maschinen/pressverband/bilder.ts`: `welleNabe` (pv14–17, pv20, pv45), `dreiZustaende` (pv23, pv24), `einpressen` (pv22), Hohlniet `nietForm` (pv28, pv29, pv33)
-- [ ] `maschinen/lagerarten/bilder.ts`: `lagerSchnitt` (la1, la2, la11–13, la30, lak5), `zweiLager` (la80). Vorbild: la48
-- [ ] `maschinen/schrauben/bilder.ts`: `verbindung` (sv1 leer; Trennfuge im Spalt bei sv2, sv4, sv11, sv16, sv32, sv36)
-- [ ] `maschinen/dichtungen/bilder.ts`: `schnell` (di26, Wissen mw-dicht-kupplung), `nutInnen` (di24)
-- [ ] `maschinen/kupplungen/bilder.ts`: `lamellen` (ku12–15), `topfgelenk` (ku41)
+- [x] `maschinen/kegel/bilder.ts`: `huelse` (kg15, kg24, kgk8), `morseRing` rechts (kg31)
+- [x] `maschinen/pressverband/bilder.ts`: `welleNabe` (pv14–17, pv20, pv45), `dreiZustaende` (pv23, pv24), `einpressen` (pv22), Hohlniet `nietForm` (pv28, pv29, pv33)
+- [x] `maschinen/lagerarten/bilder.ts`: `lagerSchnitt` (la1, la2, la11–13, la30, lak5), `zweiLager` (la80). Vorbild: la48
+- [x] `maschinen/schrauben/bilder.ts`: `verbindung` (sv1 leer; Trennfuge im Spalt bei sv2, sv4, sv11, sv16, sv32, sv36)
+- [x] `maschinen/dichtungen/bilder.ts`: `schnell` (di26, Wissen mw-dicht-kupplung), `nutInnen` (di24)
+- [x] `maschinen/kupplungen/bilder.ts`: `lamellen` (ku12–15), `topfgelenk` (ku41)
 - [ ] `fertigung/bohren/bilder.ts`: `senken` (bo29, bo31, bo32, Wissen bo-senken)
 - [ ] `zeichnung/bemassung/bilder.ts`: `faseSenkung` (bm3)
 - [ ] `zeichnung/gps-grundsaetze`: `welleAngabe` mit Bohrung (gps2 m12), `berechnet` (gps2 m14), `pruefmittel('bohrung')` rechts (gps g34)
