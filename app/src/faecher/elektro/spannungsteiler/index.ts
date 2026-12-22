@@ -4,6 +4,7 @@ import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_OHNE_BILD } from './ohne-bild';
 import { AUFGABEN_ABWECHSLUNG } from './abwechslung';
+import { ABWECHSLUNG2 } from './abwechslung2';
 
 export const spannungsteiler: Kapitel = {
   id: 'teiler',
@@ -28,5 +29,5 @@ export const spannungsteiler: Kapitel = {
     { wort: 'Querstrom', erkl: 'Strom durch R2 (am Abgriff vorbei nach unten). Faustregel: etwa 10-mal der Laststrom.', frage: 'Wie heisst der Strom, der beim belasteten Teiler durch R2 fliesst?' },
   ],
   erkl: ERKL['teiler'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...ABWECHSLUNG2],
 };

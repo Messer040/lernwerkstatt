@@ -5,6 +5,7 @@ import { eq, l as sp, m as st, r as ev } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_OHNE_BILD } from './ohne-bild';
 import { AUFGABEN_ABWECHSLUNG } from './abwechslung';
+import { ABWECHSLUNG2 } from './abwechslung2';
 import { KLAUSUR } from './klausur';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 
@@ -33,5 +34,5 @@ export const gemischt: Kapitel = {
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...ABWECHSLUNG2, ...KLAUSUR],
 };

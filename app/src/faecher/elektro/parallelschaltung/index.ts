@@ -5,6 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { KLAUSUR } from './klausur';
 import { AUFGABEN_OHNE_BILD } from './ohne-bild';
 import { AUFGABEN_ABWECHSLUNG } from './abwechslung';
+import { ABWECHSLUNG2 } from './abwechslung2';
 
 export const parallelschaltung: Kapitel = {
   id: 'parallel',
@@ -30,5 +31,5 @@ export const parallelschaltung: Kapitel = {
     { id: 'klausur', title: 'Probetest Parallelschaltung (30 P)', ziel: 'Du löst einen Test wie das Arbeitsblatt ABE 1/14: Bezugspfeile, Formeln, Anwendungen, Eigenschaften, Knotenpunktregel, Motor an zwei Quellen und Rechnen.', hilfreich: ['ersatz', 'strom', 'gleich', 'praxis'] },
   ],
   erkl: ERKL['parallel'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...ABWECHSLUNG2, ...KLAUSUR],
 };
