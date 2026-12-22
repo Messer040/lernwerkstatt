@@ -12,7 +12,7 @@ import { bild, feld, kante, kreis, linie, massW, nr, ring, strich, tolFeld, wort
 
 const X = (x: number) => 90 + 4 * x;
 /** Flachstab mit n Löchern: Kette (jedes Mass ab dem vorherigen) oder ein Mass direkt ab der Kante. */
-const kettenBild = (n: number, t: number, art: 'kette' | 'direkt', zeigt = n): Bild => bild(200, art === 'kette' ? 'Kette mit Toleranzen' : 'Mass direkt ab der Kante', (s) => {
+export const kettenBild = (n: number, t: number, art: 'kette' | 'direkt', zeigt = n): Bild => bild(200, art === 'kette' ? 'Kette mit Toleranzen' : 'Mass direkt ab der Kante', (s) => {
   const st = 560 / (n + 0.5), x = (i: number) => 30 + i * st;
   kante(s, 'M30,110 H590 V170 H30 Z');
   for (let i = 1; i <= n; i++) kreis(s, x(i), 140, 12);

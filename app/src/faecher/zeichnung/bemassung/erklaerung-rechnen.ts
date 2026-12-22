@@ -94,7 +94,7 @@ export const RECHNEN: SchrittMap = {
     const halb: Bild = bild(260, 'Halbes Dreieck am Teilkreis', (s) => {
       const h = (w / 2) * GRAD, l0 = 190, x = l0 * Math.sin(h), y = l0 * Math.cos(h);
       kante(s, `M300,226 L${300 - x},${226 - y} H${300 + x} Z`, '#f4f6f9'); kante(s, `M300,226 V${226 - y} H${300 + x} Z`, '#fff3bf');
-      zahl(s, 300 + x / 2 + 16, 232 - y / 2 + 4, `${fmt(p.d / 2)}`, { 'text-anchor': 'start' }); zahl(s, 300, 226 - y - 12, 's'); zahl(s, 330, 246, `Winkel oben ab der Mitte: ${fmt(w / 2)}°`, { 'text-anchor': 'start', 'font-size': 18, fill: C.INK });
+      zahl(s, 300 + x / 2 + 16, 232 - y / 2 + 4, `${fmt(p.d / 2)}`, { 'text-anchor': 'start' }); zahl(s, 300, 226 - y - 12, 's'); zahl(s, 330, 246, `halber Winkel: ${fmt(w / 2)}°`, { 'text-anchor': 'start', 'font-size': 18, fill: C.INK });
     });
     return E([
       [gegGes(`n = ${p.n} Bohrungen, Teilkreis ⌀${p.d} mm`, 'Teilungswinkel und Sehne s'), b],
@@ -139,9 +139,9 @@ export const RECHNEN: SchrittMap = {
       [`a) Das Mass a geht bis zur äusseren Ecke. Darin stecken noch Blechdicke und Radius. Zieh beides ab: ${eq(`${p.a} − ${p.t} − ${p.R} = ${l(`${a1} mm`)}`)}`, mitZeilen(blech(q, ['a']), [`a′ = ${p.a} − ${p.t} − ${p.R} = ${a1} mm`], R1)],
       [`b) Beim anderen Schenkel ist es gleich: ${eq(`${p.b} − ${p.t} − ${p.R} = ${l(`${b1} mm`)}`)}`, mitZeilen(blech(q, ['b']), [`b′ = ${p.b} − ${p.t} − ${p.R} = ${b1} mm`], R1)],
       [`Beim Biegen wird das Blech innen gestaucht und aussen gestreckt. Nur die Mitte bleibt gleich lang. Das ist die neutrale Faser. Ihr Radius: ${eq(`${p.R} + ${p.t} : 2 = ${l(`${fmt(r)} mm`)}`)}`, faser(q)],
-      [`c) 90° sind ein Viertel vom Kreis: 2 · r · π : 4 = r · π : 2. ${eq(`${fmt(r)} · π : 2 = ${l(`${fmt(bog)} mm`)}`)}`, mitZeilen(blech(q, ['bogen']), [`Bogen = ${fmt(r)} · π : 2 = ${fmt(bog)} mm`], R1)],
-      [`d) Jetzt alle drei Stücke zusammen: ${eq(`${a1} + ${b1} + ${fmt(bog)} = ${l(`${fmt(L)} mm`)}`)}`, mitZeilen(blech(q, ['a', 'b', 'bogen']), [`L = ${a1} + ${b1} + ${fmt(bog)} = ${fmt(L)} mm`], R1)],
-      [`Kontrolle: a + b = ${p.a + p.b} mm geht aussen um die scharfe Ecke. Der Bogen kürzt ab. L muss also kleiner sein. ${fmt(L)} &lt; ${p.a + p.b}. Stimmt.`, blech(q, ['ecke'])],
+      [`c) 90° sind ein Viertel vom Kreis: 2 · r · π : 4 = r · π : 2. ${eq(`${fmt(r)} · π : 2 = ${l(`${f2(bog)} mm`)}`)}`, mitZeilen(blech(q, ['bogen']), [`Bogen = ${fmt(r)} · π : 2 = ${f2(bog)} mm`], R1)],
+      [`d) Jetzt alle drei Stücke zusammen: ${eq(`${a1} + ${b1} + ${f2(bog)} = ${l(`${f2(L)} mm`)}`)}`, mitZeilen(blech(q, ['a', 'b', 'bogen']), [`L = ${a1} + ${b1} + ${f2(bog)} = ${f2(L)} mm`], R1)],
+      [`Kontrolle: a + b = ${p.a + p.b} mm geht aussen um die scharfe Ecke. Der Bogen kürzt ab. L muss also kleiner sein. ${f2(L)} &lt; ${p.a + p.b}. Stimmt.`, blech(q, ['ecke'])],
     ]);
   },
   bm16: (p) => {
@@ -151,10 +151,10 @@ export const RECHNEN: SchrittMap = {
       ['a) Fahr mit dem Finger das Mass a und dann das Mass b nach. Beide gehen bis zur äusseren Ecke. Das Eckstück ist in beiden drin: <b>Ecke doppelt gezählt, Bogen vergessen</b>.', blech(q, ['ecke'])],
       ['Richtig ist: zwei gerade Stücke und dazwischen der Bogen. Kein Stück kommt doppelt vor.', blech(q, ['a', 'b', 'bogen'])],
       [`Die geraden Stücke: Aussenmass minus t minus R. ${eq(`${p.a} − ${p.t} − ${p.R} = ${l(`${a1} mm`)}`)} und ${eq(`${p.b} − ${p.t} − ${p.R} = ${l(`${b1} mm`)}`)}`, mitZeilen(blech(q, ['a', 'b']), [`a′ = ${a1} mm`, `b′ = ${b1} mm`])],
-      [`Der Bogen liegt in der Blechmitte: r = ${p.R} + ${fmt(p.t / 2)} = ${fmt(r)} mm. Ein Viertelkreis: ${eq(`${fmt(r)} · π : 2 = ${l(`${fmt(bog)} mm`)}`)}`, mitZeilen(faser(q), [`Bogen = ${fmt(r)} · π : 2 = ${fmt(bog)} mm`])],
-      [`b) Zusammen: ${eq(`${a1} + ${b1} + ${fmt(bog)} = ${l(`${fmt(L)} mm`)}`)}`, mitZeilen(blech(q, ['a', 'b', 'bogen']), [`L = ${a1} + ${b1} + ${fmt(bog)} = ${fmt(L)} mm`], R1)],
-      [`c) Falsche Länge minus richtige Länge: ${eq(`${S0} − ${fmt(L)} = ${l(`${fmt(S0 - L)} mm`)}`)}`, mitZeilen(blech(q, ['ecke']), [`${S0} − ${fmt(L)} = ${fmt(S0 - L)} mm zu lang`], R1)],
-      [`Kontrolle: Das Eckstück hat die Seite t + R = ${p.t + p.R} mm. Zwei Seiten sind ${2 * (p.t + p.R)} mm, der Bogen nur ${fmt(bog)} mm. Unterschied: ${fmt(2 * (p.t + p.R) - bog)} mm. Stimmt.`, blech(q, ['bogen', 'ecke'])],
+      [`Der Bogen liegt in der Blechmitte: r = ${p.R} + ${fmt(p.t / 2)} = ${fmt(r)} mm. Ein Viertelkreis: ${eq(`${fmt(r)} · π : 2 = ${l(`${f2(bog)} mm`)}`)}`, mitZeilen(faser(q), [`Bogen = ${fmt(r)} · π : 2 = ${f2(bog)} mm`])],
+      [`b) Zusammen: ${eq(`${a1} + ${b1} + ${f2(bog)} = ${l(`${f2(L)} mm`)}`)}`, mitZeilen(blech(q, ['a', 'b', 'bogen']), [`L = ${a1} + ${b1} + ${f2(bog)} = ${f2(L)} mm`], R1)],
+      [`c) Falsche Länge minus richtige Länge: ${eq(`${S0} − ${f2(L)} = ${l(`${f2(S0 - L)} mm`)}`)}`, mitZeilen(blech(q, ['ecke']), [`${S0} − ${f2(L)} = ${f2(S0 - L)} mm zu lang`], R1)],
+      [`Kontrolle: Das Eckstück hat die Seite t + R = ${p.t + p.R} mm. Zwei Seiten sind ${2 * (p.t + p.R)} mm, der Bogen nur ${f2(bog)} mm. Unterschied: ${f2(2 * (p.t + p.R) - bog)} mm. Stimmt.`, blech(q, ['bogen', 'ecke'])],
     ]);
   },
   bm17: (p) => {
@@ -201,7 +201,7 @@ export const RECHNEN: SchrittMap = {
     const fx: Tab = [f2(p.B - d), f2(p.H - d)], M: Tab = [String(xm), String(ym)], g: Tab = [f2(xm + d), f2(ym + d)];
     return E([
       [gegGes(`B = ${p.B}, H = ${p.H}, R${p.R}, P3 unter 45° auf dem Bogen`, 'der Fehler und die richtigen Koordinaten von P3'), c(undefined, fx)],
-      ['a) Der Lernende startet bei der scharfen Ecke (rotes Kreuz). Die Zahl R · 0,707 gilt aber nur ab der Kreismitte. Fehler: <b>von der Ecke statt von M gerechnet</b>.', dazu(c(M, fx), (s) => {
+      ['a) Der Lernende startet bei der scharfen Ecke und landet beim roten Kreuz. Die Zahl R · 0,707 gilt aber nur ab der Kreismitte. Fehler: <b>von der Ecke statt von M gerechnet</b>.', dazu(c(M, fx), (s) => {
         const e = (x: number, y: number) => pf(s, `M${X(x) - 7},${Y(y) - 7} l14,14 m0,-14 l-14,14`, { stroke: '#d32f2f', 'stroke-width': 3.5, opacity: 1 }); e(p.B - d, p.H - d);
         linie(s, X(p.B), Y(p.H), X(p.B - d), Y(p.H - d), 2, { stroke: '#d32f2f', 'stroke-dasharray': '6 4' });
       })],
@@ -209,7 +209,7 @@ export const RECHNEN: SchrittMap = {
       [`Von M geht der Radius schräg zu P3. Unter 45° ist der Weg nach rechts gleich gross wie nach oben: ${eq(`${p.R} · cos 45° = ${l(`${f2(d)} mm`)}`)}`, mitZeilen(dazu(c(M, F), (s) => { linie(s, X(xm), Y(ym), X(xm + d), Y(ym), 3, blau); linie(s, X(xm + d), Y(ym), X(xm + d), Y(ym + d), 3, blau); pf(s, `M${X(xm)},${Y(ym)} L${X(xm + d)},${Y(ym + d)}`, { 'stroke-width': 5 }); }), [`${p.R} · 0,7071 = ${f2(d)} mm`])],
       [`b) Von M nach rechts: ${eq(`${xm} + ${f2(d)} = ${l(`${f2(xm + d)} mm`)}`)}`, mitZeilen(c(M, [g[0], '?']), [`X_3 = ${xm} + ${f2(d)} = ${g[0]} mm`], R1)],
       [`c) Von M nach oben: ${eq(`${ym} + ${f2(d)} = ${l(`${f2(ym + d)} mm`)}`)}`, mitZeilen(c(M, g), [`Y_3 = ${ym} + ${f2(d)} = ${g[1]} mm`], R1)],
-      [`Kontrolle: P3 muss nahe bei der Ecke ${p.B} / ${p.H} liegen. Es fehlen nur je ${f2(p.R - d)} mm. Der falsche Punkt wäre ${f2(d)} mm weg, mitten im Teil. Stimmt.`, dazu(c(M, g), (s) => pf(s, `M${X(xm + d)},${Y(p.H)} H${X(p.B)} V${Y(ym + d)}`, { 'stroke-width': 4 }))],
+      [`Kontrolle: P3 muss nahe bei der Ecke ${p.B} / ${p.H} liegen. Es fehlen nur je ${f2(p.R - d)} mm. Der falsche Punkt wäre ${f2(d)} mm weg, mitten im Teil. Stimmt.`, c(M, g)],
     ]);
   },
   bm21: (p) => {
@@ -236,7 +236,7 @@ export const RECHNEN: SchrittMap = {
     const bo = (Math.PI * p.R * p.a) / 180, s0 = 2 * p.R * Math.sin((p.a / 2) * GRAD), ob = f2(bo), os = f2(s0), h = p.a / 2, klein = p.a <= 90;
     const b = (x: string, y: string): Bild => () => B.bogenSehne(p.R, p.a, x, y), P = (r: number, w: number) => [320 + r * Math.sin(w * GRAD), 244 - r * Math.cos(w * GRAD)];
     const kante2 = (bl0: Bild): Bild => dazu(bl0, (s) => pf(s, `M${P(150, -h)} A150 150 0 0 1 ${P(150, h)}`));
-    const halb = (bl0: Bild): Bild => dazu(bl0, (s) => { const [x, y] = P(150, h); pf(s, `M320,244 V${y} H${x} Z`, { 'stroke-width': 4, 'stroke-linejoin': 'round', opacity: 1 }); });
+    const halb = (bl0: Bild): Bild => dazu(tausche(bl0, [`${p.a}°`, '']), (s) => { const [x, y] = P(150, h); pf(s, `M320,244 V${y} H${x} Z`, { 'stroke-width': 4, 'stroke-linejoin': 'round', opacity: 1 }); });
     const voll: Bild = bild(270, 'Anteil am ganzen Kreis', (s) => {
       s.append(el('circle', { cx: 320, cy: 138, r: 105, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6, 'stroke-dasharray': '8 5' }));
       const Q = (w: number) => [320 + 105 * Math.sin(w * GRAD), 138 - 105 * Math.cos(w * GRAD)];
@@ -288,8 +288,8 @@ export const RECHNEN: SchrittMap = {
       [`b) Warum ist das schlimm? Jedes der drei Teilmasse darf um ±${T} abweichen. Im schlimmsten Fall alle gleich: ${eq(`3 · ${T} = ${m(`±${fmt(3 * p.T)} mm`)}`)}`, mitZeilen(hebe(b(c0), String(p.a), String(p.b), c0), [`3 · ${T} = ±${fmt(3 * p.T)} mm`], R1)],
       [`Oben steht aber ±${T} für dieselbe Länge. Zwei Vorschriften widersprechen sich. Die Werkstatt weiss nicht, welche gilt.`, mitZeilen(b(c0), [`unten: ±${fmt(3 * p.T)} mm`, `oben: ±${T} mm`])],
       [`c) Ein Mass muss offen bleiben. Wichtig sind ${L}, ${p.a} und ${p.b}. Übrig bleibt <b>${p.c}</b>. Es kommt in Klammern.`, hebe(v, `(${c0})`)],
-      [`d) Jetzt ist ${p.c} einfach der Rest. Am grössten wird er, wenn das Teil lang ist und die anderen zwei Stücke kurz sind.`, tausche(b('?', fmt(L + p.T)), [String(p.a), fmt(p.a - p.T)], [String(p.b), fmt(p.b - p.T)])],
-      [eq(`${fmt(L + p.T)} − ${fmt(p.a - p.T)} − ${fmt(p.b - p.T)} = ${l(`${mx} mm`)}`), mitZeilen(tausche(b(mx, fmt(L + p.T)), [String(p.a), fmt(p.a - p.T)], [String(p.b), fmt(p.b - p.T)]), [`${fmt(L + p.T)} − ${fmt(p.a - p.T)} − ${fmt(p.b - p.T)} = ${mx} mm`], R1)],
+      [`d) Jetzt ist ${p.c} einfach der Rest. Am grössten wird er, wenn das Teil lang ist und die anderen zwei Stücke kurz sind.`, tausche(b('?', f2(L + p.T)), [String(p.a), f2(p.a - p.T)], [String(p.b), f2(p.b - p.T)])],
+      [`Setz ein: ${eq(`${f2(L + p.T)} − ${f2(p.a - p.T)} − ${f2(p.b - p.T)} = ${l(`${mx} mm`)}`)}`, mitZeilen(tausche(b(mx, f2(L + p.T)), [String(p.a), f2(p.a - p.T)], [String(p.b), f2(p.b - p.T)]), [`${f2(L + p.T)} − ${f2(p.a - p.T)} − ${f2(p.b - p.T)} = ${mx} mm`], R1)],
       [`Kontrolle: ${mx} − ${p.c} = ${fmt(3 * p.T)} mm. Das sind wieder 3 · ${T}. Das offene Mass sammelt alle Abweichungen. Darum lässt man das unwichtigste offen.`, v],
     ]);
   },

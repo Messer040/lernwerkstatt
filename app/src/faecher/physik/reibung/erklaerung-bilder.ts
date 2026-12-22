@@ -106,7 +106,7 @@ export const rollen = (o: { FN?: string; FR?: string; F?: string; r?: string; f?
 /** Lamellenpaket mit nummerierten Reibflächen. bis = so viele Nummern zeigen. */
 export const lamellenZahl = (n: number, o: { bis?: number; FN?: string; d?: string; M?: string } = {}): Bild => () => {
   const s = B.lamellen({ n, FN: o.FN ?? 'F_N', d: o.d, M: o.M, zaehl: false });
-  for (let i = 0; i < Math.min(2 * n, o.bis ?? 99); i++) txt(s, 225 + i * 32 + 14, 98, `${i + 1}`, { 'font-size': 16, 'font-weight': 600, 'text-anchor': 'middle', fill: '#8a4b1a', ...HALO });
+  for (let i = 0; i < Math.min(2 * n, o.bis ?? 99); i++) txt(s, 225 + i * 32 + 14, 98, `${i + 1}`, { 'font-size': 17, 'font-weight': 600, 'text-anchor': 'middle', fill: '#8a4b1a', ...HALO });
   return s;
 };
 

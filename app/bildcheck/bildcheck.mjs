@@ -16,7 +16,8 @@
 // Bekannte Funde stehen in bildcheck/ausnahmen.json. Nur neue Funde lassen den Check scheitern.
 // Braucht Playwright mit Chromium (in der Cloud-Umgebung vorhanden, lokal: npm i -D playwright && npx playwright install chromium).
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createServer } from 'vite';
@@ -171,7 +172,10 @@ function messen(g) {
   return { funde, bilder: document.querySelectorAll('figure.galerie-bild').length };
 }
 
-const server = await createServer({ root: APP, logLevel: 'error', server: { port: 0, strictPort: false } });
+// Eigener Zwischenspeicher und kein Neuladen: So stören sich parallele Läufe und Agenten, die gerade speichern, nicht.
+const CACHE = mkdtempSync(join(tmpdir(), 'bildcheck-'));
+process.on('exit', () => rmSync(CACHE, { recursive: true, force: true }));
+const server = await createServer({ root: APP, logLevel: 'error', cacheDir: CACHE, server: { port: 0, strictPort: false, hmr: false, watch: null } });
 await server.listen();
 const url = server.resolvedUrls.local[0];
 const browser = await chromium.launch();
