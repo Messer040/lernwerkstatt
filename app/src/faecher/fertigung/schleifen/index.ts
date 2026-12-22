@@ -4,6 +4,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../../mathe/formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 
 const fo = (s: string) => eq(alsHtml(s));
 
@@ -42,5 +43,5 @@ export const schleifen: Kapitel = {
     falle: 'v_c steht in m/s, v_w in m/min. Zuerst v_c mal 60 rechnen, sonst ist q sechzigmal zu klein. Und: Beim Rundschleifen durch 2 · a_p teilen, beim Planschleifen nur durch a_p.',
     test: 'Zuerst: rund oder eben, mit oder ohne Ansatz? Dann L (und B), i aufrunden und + 2 zum Ausfeuern, n oder n_H, zuletzt t_h.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

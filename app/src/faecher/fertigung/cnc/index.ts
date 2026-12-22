@@ -6,6 +6,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../../mathe/formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 
 const fo = (s: string) => eq(alsHtml(s));
 
@@ -46,5 +47,5 @@ export const cnc: Kapitel = {
     falle: 'Beim Drehen X als Radius statt als Durchmesser schreiben, I und J ab dem Mittelpunkt statt ab dem Kreisanfang, G02 und G03 vertauschen, bei G91 das Vorzeichen vergessen, G96 S… als Drehzahl lesen.',
     test: 'Zuerst klären: Fräsen oder Drehen, G90 oder G91, wo liegt W. Dann Punkt für Punkt rechnen und jeden Wert mit Vorzeichen hinschreiben.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

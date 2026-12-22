@@ -8,6 +8,7 @@ import { eq } from '../../../core/text';
 import { alsHtml } from '../../mathe/formelsatz';
 import { AUFGABEN } from './aufgaben';
 import { VERTIEFEN } from './vertiefen';
+import { ABWECHSLUNG } from './abwechslung';
 
 const fo = (s: string) => eq(alsHtml(s));
 
@@ -54,5 +55,5 @@ export const umformen: Kapitel = {
     falle: 'Beim Schneidspalt das Sollmass auf das falsche Werkzeug legen, R_m statt τ_aB max einsetzen, β falsch herum (d : D), Rückfederung falsch herum (α_2 · k_R statt α_2 : k_R), N · mm mit N · m verwechseln.',
     test: 'Zuerst klären: Biegen, Tiefziehen oder Schneiden? Dann Formel ohne Zahlen, Tabellenwert sauber ablesen, einsetzen, Einheit prüfen.',
   },
-  aufgaben: [...AUFGABEN, ...VERTIEFEN],
+  aufgaben: [...AUFGABEN, ...VERTIEFEN, ...ABWECHSLUNG],
 };
