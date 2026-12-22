@@ -7,6 +7,7 @@ import * as BO from './bohren/bilder';
 import * as FR from './fraesen/bilder';
 import * as UR from './urformen/bilder';
 import * as UM from './umformen/bilder';
+import * as UMV from './umformen/vertiefen-bilder';
 import * as CN from './cnc/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
@@ -176,6 +177,18 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Nur für un- und niedriglegierte Stähle. Schräge Markierungen: zu schnell.', { bild: () => UM.strahlschneiden('brenn', { namen: false }) }),
     q('Wie heisst das Trennverfahren mit ca. 4000 bar und Quarzsand, das keine Wärme ins Werkstück bringt?', 'Wasserstrahl-Schneiden',
       'Schneidet fast alle Stoffe ohne Verzug, auch Gummi und Verbundwerkstoffe.', { bild: () => UM.strahlschneiden('wasser', { namen: false }) }),
+    q('Wie heisst die Ausrichtung des Gefüges, die beim Schmieden der Form folgt und beim Fräsen durchgeschnitten wird?', 'Faserverlauf',
+      'Ganze Fasern verbessern die Festigkeit bei wechselnder Last. Ein Grund für geschmiedete Kurbelwellen.', { bild: () => UMV.fasern({ art: ['gefraest', 'geschmiedet', 'gegossen'] }) }),
+    q('Wie heisst die untere Temperaturgrenze, ab der man ein glühendes Teil nicht mehr schlagen darf?', 'Endschmiedetemperatur',
+      'Darunter entstehen Risse: neu erwärmen. Mehr Kohlenstoff macht den Bereich schmaler.', { bild: () => UMV.schmiedeDiagramm(), falle: 'Nicht mit der oberen Grenze verwechseln. Dort verbrennt der Stahl.' }),
+    q('Wie heisst der überschüssige Werkstoff, der beim Gesenkformen zwischen Ober- und Untergesenk austritt?', 'Grat',
+      'Er wird danach abgetrennt. Beim Rohteil rechnest du ihn dazu: V_a = V_e · (1 + q).', { bild: () => UM.verfahren('gesenk', { namen: false }) }),
+    q('Wie heisst der Winkel, um den das Blech aus der geraden Lage gedreht wird?', 'Biegewinkel α',
+      'α = 180° − Öffnungswinkel β. Damit rechnest du Bogenlänge und Rückfederung.', { falle: 'In Zeichnungen steht oft der Winkel zwischen den Schenkeln.' }),
+    q('Wie heisst das Verhältnis vom Zuschnittdurchmesser zum Durchmesser des letzten Ziehstempels?', 'Gesamtziehverhältnis β_ges',
+      'β_ges = D : d_n = β_1 · β_2 · β_3 (malnehmen, nicht addieren).', { bild: () => UM.ziehstufen({ D: 'D', d: ['d_1', 'd_2', 'd_3'] }) }),
+    q('Wie nennt man das Biegen, wenn die Biegelinie rechtwinklig zur Walzrichtung liegt?', 'Querbiegen (quer zur Walzrichtung)',
+      'So darf man bei dickeren Blechen enger biegen. Längs braucht es den grösseren Radius (Tabellenbuch S. 386).', { bild: () => UMV.walzTafel({ waagrecht: true }) }),
   ],
   drehen: [
     q('Wie heisst das Drehverfahren, bei dem eine ebene Fläche senkrecht zur Drehachse entsteht?', 'Quer-Plandrehen',
