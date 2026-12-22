@@ -238,7 +238,7 @@ export const PLANEN: SchrittMap = {
       [gegGes(`Planen ${p.d[0]}, Konzipieren ${p.d[1]}, Entwerfen ${p.d[2]}, Ausarbeiten ${tage(p.d[3])}; Frist 3 Wochen zu 5 Arbeitstagen`, 'Ende vom Ausarbeiten, Reserve'), plan11(p, 0)],
       ['«Nacheinander» heisst: Ein Balken beginnt erst, wenn der vorige fertig ist. Darum darfst du die Tage zusammenzählen.', plan11(p, 2)],
       [`a) ${eq(`${p.d.join(' + ')} = ${v(String(s))}`)}. Das Ausarbeiten ist am Ende von Tag ${s} fertig.`, mitZeilen(e, [`${p.d.join(' + ')} = ${s}  →  Tag ${s}`], { resultat: true })],
-      [`Die Frist in Arbeitstagen: ${eq(`3 · 5 = 15 Tage`)}. Samstag und Sonntag zählen nicht mit. Mit 7 Tagen pro Woche kämst du auf falsche 21 Tage.`, tagEnde(e, TG, 4, TG, ROT, 'Frist', true)],
+      [`Die Frist in Arbeitstagen: ${eq(`3 · 5 = 15 Tage`)}. Samstag und Sonntag zählen nicht mit. Mit 7 Tagen pro Woche kämst du auf falsche 21 Tage.`, tagEnde(tagEnde(bild, TG, 4, s, C_V, '', true), TG, 4, TG, ROT, 'Frist', true)],
       [`b) Die Reserve ist die Lücke bis zur Frist: ${eq(`${TG} − ${s} = ${m(tage(r))}`)}`, mitZeilen(spanne(bild, TG, 3, s, TG, ''), [`Reserve = ${TG} − ${s} = ${tage(r)}`], { resultat: true })],
       [`Kontrolle: Zähle im Bild die Enden mit: ${a}, ${b}, ${c}, ${s}. Dazu ${tage(r)} Reserve gibt wieder ${s} + ${r} = ${TG}.`, mitZeilen(spanne(bild, TG, 3, s, TG, ''), [`${s} + ${r} = ${TG} Tage`])],
     ]);

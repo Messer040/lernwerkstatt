@@ -352,6 +352,15 @@ export function sDia(pkt: B.Punkt[], o: { flaeche?: number[]; rechts?: boolean; 
   // Richtung der Verbesserung: weg = [Technik nach rechts, Kosten nach oben]
   if (o.weg?.[0]) pfeil(s, SX(pkt[0].x) + 12, SY(pkt[0].y), SX(0.8), SY(pkt[0].y), C.M, 5);
   if (o.weg?.[1]) pfeil(s, SX(pkt[0].x), SY(pkt[0].y) - 12, SX(pkt[0].x), SY(0.8), C.M, 5);
+  // Feldnummer in eine freie Ecke des Feldes schieben, wenn dort ein Punkt mit Namen liegt
+  if (o.felder ?? true) [...s.querySelectorAll(':scope > circle[r="15"]')].forEach((k, i) => {
+    const [x1, y1, x2, y2] = F[i], alt: [number, number] = [+k.getAttribute('cx')!, +k.getAttribute('cy')!];
+    const orte: [number, number][] = [alt, ...([[x1, y1], [x2, y1], [x1, y2], [x2, y2]] as const).map(([x, y]): [number, number] => [SX(x) + (x === x1 ? 24 : -24), SY(y) + (y === y1 ? -24 : 24)])];
+    const frei = ([x, y]: [number, number]) => pkt.every((q) => { const px = SX(q.x), py = SY(q.y); return x + 18 < px - 10 || x - 18 > px + 20 + q.name.length * 11 || y + 18 < py - 30 || y - 18 > py + 12; });
+    const neu = orte.find(frei) ?? alt; if (neu === alt) return;
+    k.setAttribute('cx', String(neu[0])); k.setAttribute('cy', String(neu[1]));
+    const t = k.nextElementSibling!; t.setAttribute('x', String(neu[0])); t.setAttribute('y', String(neu[1] + 6));
+  });
   if (o.ideal) { K(s, SX(1), SY(1), 7, { fill: C.M, stroke: '#fff' }); T(s, SX(1) + 14, SY(1) + 6, 'ideal (1;1)', { ...fett, fill: C.M }); pkt.forEach((p) => L(s, SX(p.x), SY(p.y), SX(1), SY(1), { stroke: C.M, 'stroke-width': 2 })); }
   return s;
 }

@@ -96,7 +96,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
     return E([
       [gegGes(`Fräsen: CHF ${F.fix}.– einmalig und CHF ${F.stk}.– pro Stück. Giessen: CHF ${G.fix}.– einmalig und CHF ${G.stk}.– pro Stück. Geplant: ${p.N} Stück`, 'Grenzstückzahl, Kosten Fräsen, Entscheid'), () => kostenLinien(F, G, p.n, p.N, { linien: 0 })],
       ['Fräsen beginnt tief, steigt aber steil: Jedes Stück ist teuer. Giessen beginnt hoch wegen dem Modell, steigt aber flach. Irgendwo kreuzen sich die Linien.', () => kostenLinien(F, G, p.n, p.N)],
-      [`Beim Start ist Giessen teurer um ${eq(`${G.fix} − ${F.fix} = CHF ${p.n * p.dk}`)}. Bei jedem Stück spart es ${eq(`${F.stk} − ${G.stk} = CHF ${p.dk}`)}.`, () => kostenLinien(F, G, p.n, p.N)],
+      [`Beim Start ist Giessen teurer um ${eq(`${G.fix} − ${F.fix} = CHF ${p.n * p.dk}`)}. Bei jedem Stück spart es ${eq(`${F.stk} − ${G.stk} = CHF ${p.dk}`)}.`, () => karten('Giessen verglichen mit Fräsen', [{ k: 'einmalig', t: `CHF ${p.n * p.dk} teurer`, farbe: '#fbe3e1' }, { k: 'pro Stück', t: `CHF ${p.dk} günstiger`, farbe: '#e3f1e6' }])],
       [`a) Wie oft muss man CHF ${p.dk} sparen, bis das Modell bezahlt ist? ${eq(`${p.n * p.dk} : ${p.dk} = ${m(`${p.n} Stück`)}`)}. Dort kreuzen sich die Linien.`, () => kostenLinien(F, G, p.n, p.N, { schnitt: true })],
       [`b) Fräsen für ${p.N} Stück: ${eq(`${F.fix} + ${p.N} · ${F.stk} = ${F.fix} + ${p.N * F.stk} = ${v(`CHF ${kF}`)}`)}. Vergiss die Vorrichtung nicht.`, () => kostenLinien(F, G, p.n, p.N, { schnitt: true, plan: true })],
       [`c) ${p.N} liegt ${gi ? 'über' : 'unter'} der Grenze ${p.n}. Rechts davon ist Giessen günstiger, links davon Fräsen. Also: <b>${antwort('kmk4', p, 2)}</b>.`, () => kostenLinien(F, G, p.n, p.N, { schnitt: true, plan: true })],
@@ -162,7 +162,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
       [`Die Ideallösung hätte überall 5 Punkte: ${eq(`5 · (5 + 3 + 4 + 2) = 5 · ${b.sg} = ${l(String(id))}`)}`, () => tabelle(ti, b.z, { bis: 9, sg: true, sgn: true, ideal: true })],
       [`b) Technische Wertigkeit: ${eq(`x = ${b.sgn} : ${id} = ${m(zz(b.x))}`)}`, () => anteil(b.sgn, id, { wert: `x = ${b.sgn} : ${id} = ${zz(b.x)}`, grenze: true })],
       [`c) Für y fehlt nur der Idealwert: ${eq(`5 · ${p.gy} = ${5 * p.gy}`)}. Dann ${eq(`y = ${p.sy} : ${5 * p.gy} = ${m(zz(y))}`)}`, () => anteil(p.sy, 5 * p.gy, { wert: `y = ${p.sy} : ${5 * p.gy} = ${zz(y)}`, grenze: true })],
-      [`d) Trage den Punkt ein. x ${b.x >= 0.7 ? 'liegt über' : 'liegt unter'} 0,7, y ${y >= 0.7 ? 'liegt über' : 'liegt unter'} 0,7. Das ist Feld ${f + 1}: <b>${antwort('kmk9', p, 3)}</b>.`, () => sDia(P, { flaeche: [f], lotX: 0, lotY: 0 })],
+      [`d) Trage den Punkt ein. x ist ${b.x >= 0.7 ? 'mindestens' : 'kleiner als'} 0,7, y ist ${y >= 0.7 ? 'mindestens' : 'kleiner als'} 0,7. Das ist Feld ${f + 1}: <b>${antwort('kmk9', p, 3)}</b>.`, () => sDia(P, { flaeche: [f], lotX: 0, lotY: 0 })],
       [`e) ${NAECHST[f]} Nächster Schritt: <b>${antwort('kmk9', p, 4)}</b>.`, () => sDia(P, { flaeche: [0], weg: [b.x < 0.7, y < 0.7] })],
       [`Kontrolle: Beide Werte liegen zwischen 0,2 und 1. ${eq(`${zz(b.x)} · ${id} = ${fmt(+zz(b.x).replace(',', '.') * id, 1)}`)}, also rund ${b.sgn}. ${f === 1 || f === 2 ? `Verwechsle die Felder nicht: «${FELDNAME[3 - f]}» wäre es, wenn x und y vertauscht wären.` : 'Beide Werte liegen auf der gleichen Seite der Grenze.'}`, () => sDia(P, { flaeche: [f] })],
     ]);
