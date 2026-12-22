@@ -3,6 +3,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_N9 } from './kette-gas';
+import { AUFGABEN_S6_SCHWER } from './schwer-auftrieb';
 import * as B from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Omit<Begriff, 'wort' | 'erkl' | 'frage'> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -67,5 +68,5 @@ export const druckHydraulik: Kapitel = {
     q('Wie nennt man eine Zustandsänderung eines Gases bei gleicher Temperatur?', 'Isotherm', 'Druck und Volumen ändern sich umgekehrt: p_abs1 · V_1 = p_abs2 · V_2 (Boyle-Mariotte).', { bsp: 'Luft langsam zusammendrücken, so dass sie nicht warm wird.' }),
     q('Welche Temperatur braucht man im Gasgesetz, und was zählt man zu °C dazu?', 'Absolute Temperatur', 'Formelzeichen T, in Kelvin. T = t + 273.', { falle: 'Mit °C rechnen. 20 °C ist nicht doppelt so warm wie 10 °C.' }),
   ],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_N9],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_N9, ...AUFGABEN_S6_SCHWER],
 };
