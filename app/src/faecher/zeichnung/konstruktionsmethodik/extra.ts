@@ -34,4 +34,4 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
 };
 
 /** Formel ohne Zahlen (faecher/formeln.ts). Leer = Auswahlaufgabe ohne Formel. */
-export const FORMELN: Record<string, string[]> = {};
+export const FORMELN: Record<string, string[]> = { km5: [], km6: [] }; // «P = Planen» ist keine Formel und würde die Antwort verraten
