@@ -3,6 +3,7 @@
 // Gewindefreistiche DIN 76: Kapitel zeichnung/gewinde. Kegel: Maschinentechnik › Kegel.
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import { butzenBild, fsDetailBild, kanteBild, neigungBild, raendelBild, sammelBild, zbAngabeBild, zbSchnittBild, zustandBild } from './bilder';
 import { FS_509, ZB_6411 } from './tabellen';
 
@@ -52,5 +53,5 @@ export const werkstueckelemente: Kapitel = {
     falle: 'Grat und Übergang verwechseln (aussen/innen). Bei Zentrierbohrung und Freistich die Werte verwechseln (d₁/d₂, r/t₁). Den Ausgangs-Ø beim Rändel grösser statt kleiner rechnen.',
     test: 'Kante: + Grat/Übergang, − Abtragung, Mass = Grösstmass. Zentrierbohrung: Form – d₁/d₂, < muss, Hinweislinie darf, < mit Strich darf nicht. Freistich: Form – r × t₁. Rändel: d = d₁ − 0,5 p (A) oder 0,67 p (B). Neigung S = (H − h) : L.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };
