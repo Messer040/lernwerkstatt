@@ -286,14 +286,14 @@ export function tor(p: { L: number; a: number; b: number; xs: number; FG: number
     s.append(el('circle', { cx: x, cy: yR - 2, r: 14, fill: C.STAHL, stroke: C.STAHLRAND }));
     bolzen(s, x, yR - 2);
   });
-  txt(s, xA - 20, yR - 24, 'A', { 'font-weight': 600 });
-  txt(s, xB + 8, yR - 24, 'B', { 'font-weight': 600 });
+  txt(s, xA - 20, yR - 24, 'A', { 'font-size': 17, 'font-weight': 600 });
+  txt(s, xB + 8, yR - 24, 'B', { 'font-size': 17, 'font-weight': 600 });
   kraft(s, xS, 110, xS, 170, `F_G = ${p.FG} N`, xS + 8, 130, { 'font-size': 17 });
-  kraft(s, x0 - 10, 150, x0 - 70, 150, 'F = ?', x0 - 40, 138, { 'font-size': 17, 'text-anchor': 'middle' });
+  kraft(s, x0 - 10, 150, x0 - 70, 150, 'F = ?', x0 - 43, 138, { 'font-size': 17, 'text-anchor': 'middle' });
   massH(s, xA, xS, 40, `${fmt(p.xs - p.a)} m`, 110);
   massH(s, xA, xB, yR + 56, `${fmt(p.b - p.a)} m`, yR + 14);
   txt(s, 560, 30, `d = ${p.d} mm, f = ${fmt(p.f)} mm`, { 'font-size': 17, 'text-anchor': 'end' });
-  return gross(s, 16); // am Handy sonst unter 9 px
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Zwei Flächen mit Reibung: Vergleich Auflagefläche (Kiste hochkant und flach). */

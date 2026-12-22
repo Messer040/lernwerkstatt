@@ -138,7 +138,7 @@ export const S_KETTE: SchrittMap = {
     const e1 = (X: string, Y: string): Bild => () => eck({ links: true, x: k.Dx, y: k.F1y, X, Y, R: F1, al: `β = ${p.be}°`, punkt: '' });
     const eD = (R: string): Bild => rechts(() => eck({ hoch: true, punkt: 'D', x: k.Dx, y: k.Dy, X: `F_Dx = ${n(k.Dx)}`, Y: `F_Dy = ${n(k.Dy)}`, R }), 24), e1z = (x: number) => fmt(x, 1);
     return E([
-      [gegGes(`${f(F1)} unter β = ${p.be}°, ${l(`l_1 = ${p.l1} mm`)}, ${l(`l_2 = ${p.l2} mm`)}`, `a) ${l('r_1')}, b) ${m('M_1')}, c) ${f('F_2')}, d) ${f('F_Dx')}, ${f('F_Dy')}, ${f('F_D')}`), teil(b)],
+      [gegGes(`${f(F1)} unter β = ${p.be}°, ${l(`l_1 = ${p.l1} mm`)}, ${l(`l_2 = ${p.l2} mm`)}`, `a) ${l('r_1')}, b) ${m('M_1')}, c) ${f('F_2')}, d) ${f('F_Dx')}, ${f('F_Dy')}, ${f('F_D')}`), nurBis(b, 'kraft')],
       [`${f('F_1')} zieht schräg. Dann ist ${l('l_1')} nicht der Hebelarm. Verlängere zuerst den Kraftpfeil zu einer Linie. Das ist die Wirkungslinie.`, kette(b, g, 0)],
       [`a) Der wirksame Hebelarm geht von D <b>rechtwinklig</b> auf diese Linie. Im Dreieck liegt ${l('r_1')} dem Winkel β gegenüber: ${eq(`${l('r_1')} = ${p.l1} mm · sin ${p.be}° = ${l(`${fmt(k.r1)} mm`)}`)}`, kette(() => wirksam({ be: p.be, F: F1, l: L, r: `r_1 = ${fmt(k.r1)}` }), g, 1, [`r_1 = ${p.l1} mm · sin ${p.be}°`])],
       [`b) Moment = Kraft mal wirksamer Hebelarm, in m: ${eq(`${m('M_1')} = ${p.F1} N · ${fmt(k.r1 / 1000, 4)} m = ${m(`${fmt(k.M1)} N·m`)}`)}`, kette(() => wirksam({ be: p.be, F: F1, l: L, r: `r_1 = ${fmt(k.r1)}`, sinn: true }), g, 2, [`M_1 = ${p.F1} N · ${fmt(k.r1 / 1000, 4)} m`])],

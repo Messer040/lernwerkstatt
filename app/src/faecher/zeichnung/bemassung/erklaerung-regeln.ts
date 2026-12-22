@@ -8,15 +8,15 @@ import * as B from './bilder';
 import { GRAD, achse, bild, bogen, faseGross, feld, kante, kreis, linie, massAussen, massS, massW, nr, paar, pfeil, ring, schraffur, strich, wort, zahl, type S } from './erklaerung-bilder';
 
 // ---------- kleine Formen ----------
-const vierkant = (s: S, t: string, x = 110, y = 40) => {
+export const vierkant = (s: S, t: string, x = 110, y = 40) => {
   kante(s, `M${x},${y} H${x + 100} V${y + 100} H${x} Z`); linie(s, x, y, x + 100, y + 100); linie(s, x + 100, y, x, y + 100);
   massS(s, y, y + 100, x - 36, t, x);
 };
-const sechskant = (s: S, sw: string) => {
+export const sechskant = (s: S, sw: string) => {
   const p = [0, 1, 2, 3, 4, 5].map((i) => [170 + 58 * Math.cos(i * 60 * GRAD), 82 + 58 * Math.sin(i * 60 * GRAD)].map((v) => v.toFixed(1)).join(','));
   kante(s, `M${p.join(' L')} Z`); const h = 58 * Math.sin(60 * GRAD); massS(s, 82 - h, 82 + h, 76, sw, 141);
 };
-const kugel = (s: S, t: string, radius = false) => {
+export const kugel = (s: S, t: string, radius = false) => {
   kreis(s, 130, 90, 52, '#eef2f7'); s.append(el('ellipse', { cx: 130, cy: 90, rx: 52, ry: 16, fill: 'none', stroke: C.INK, 'stroke-width': 1.1 }));
   const c = 52 * Math.SQRT1_2;
   if (radius) pfeil(s, 130, 90, 130 + c, 90 - c); else linie(s, 130 - c, 90 + c, 130 + c, 90 - c, 1.1, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });

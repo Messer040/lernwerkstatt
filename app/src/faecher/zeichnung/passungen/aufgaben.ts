@@ -417,7 +417,7 @@ const a9 = task<{ n1: number; h: string; n2: number; w: string; n3: number; k: s
     ['Mass', 'oberes', 'unteres'],
     ...([[p.n1, p.h], [p.n2, p.w], [p.n3, p.k]] as [number, string][]).map(([n, k]) => { const [u, o] = ISO[band(n)][k]; return [`⌀${n} ${k}`, su(o), su(u)]; }),
   ], [170, 130, 130]),
-  text: () => 'Lesen Sie die Abmasse aus dem Tabellenauszug. Nennmassbereiche: über 18 bis 30 mm und über 30 bis 50 mm.',
+  text: () => 'Lesen Sie die Abmasse aus dem Tabellenauszug. Der Auszug zeigt sie schon für das jeweilige Nennmass.',
   asks: (p) => {
     const h = ISO[band(p.n1)][p.h], w = ISO[band(p.n2)][p.w], k = ISO[band(p.n3)][p.k];
     return [mm(`a) Höchstmass von ⌀${p.n1} ${p.h}`, p.n1 + h[1] / 1000), mm(`b) Mindestmass von ⌀${p.n2} ${p.w}`, p.n2 + w[0] / 1000), um(`c) Masstoleranz von ⌀${p.n3} ${p.k}`, k[1] - k[0])];

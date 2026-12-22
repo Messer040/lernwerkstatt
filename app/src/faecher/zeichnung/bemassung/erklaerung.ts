@@ -2,6 +2,7 @@
 // Texte nach Karten geteilt: -regeln, -arten, -rechnen, -klausur. Bilder: -bilder.
 import type { SchrittMap } from '../../../core/erklaerung';
 import { ARTEN } from './erklaerung-arten';
+import { KLAUSUR_SCHRITTE } from './erklaerung-klausur';
 import { RECHNEN } from './erklaerung-rechnen';
 import { REGELN } from './erklaerung-regeln';
 
@@ -11,4 +12,4 @@ const punkt = (map: SchrittMap): SchrittMap => Object.fromEntries(Object.entries
   return { ...r, schritte: r.schritte.map((s) => ({ ...s, cap: s.cap.replace(/<\/span><\/span> (?=[A-ZÄÖÜ]|[a-e]\) )/g, '</span></span>. ') })) };
 }]));
 
-export const SCHRITTE: SchrittMap = punkt({ ...REGELN, ...ARTEN, ...RECHNEN });
+export const SCHRITTE: SchrittMap = punkt({ ...REGELN, ...ARTEN, ...RECHNEN, ...KLAUSUR_SCHRITTE });

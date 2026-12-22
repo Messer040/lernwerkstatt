@@ -16,8 +16,11 @@ const g = 9.81, rad = (a: number) => (a * Math.PI) / 180;
 const FN = f('F_N'), FR = f('F_R'), FG = f('F_G'), FH = f('F_H');
 const boden = (o: Parameters<typeof B.kisteBoden>[0]): Bild => () => B.kisteBoden(o);
 /** Krafteck Schräge: F_N und F_H geben zusammen F_G. */
-const eck = (al: number, n: string, h: string, G: string) =>
-  plan([{ F: Math.cos(rad(al)), a: al - 90, lab: n }, { F: Math.sin(rad(al)), a: 180 + al, lab: h }], { R: G, titel: 'F_G zerlegt', winkel: [[0, 'α']] });
+const eck = (al: number, n: string, h: string, G: string): Bild => () => {
+  const s = plan([{ F: Math.cos(rad(al)), a: al - 90, lab: n }, { F: Math.sin(rad(al)), a: 180 + al, lab: h }], { R: G, titel: 'F_G zerlegt', winkel: [[0, 'α']] })();
+  [...s.querySelectorAll('text')].filter((t) => t.textContent === 'E').forEach((t) => t.remove()); // läge auf dem Namen von F_H
+  return s;
+};
 // Tabellenbuch S. 38: [Haften trocken, Haften geschmiert, Gleiten trocken, Gleiten geschmiert], gleiche Reihenfolge wie in aufgaben.ts
 const PAAR = [
   { paar: 'Stahl/Holz', w: [0.55, 0.1, 0.35, 0.05] },

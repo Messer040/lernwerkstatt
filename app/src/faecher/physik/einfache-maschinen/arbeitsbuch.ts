@@ -234,7 +234,7 @@ const M57: Task = task<P57>({
   asks: (p) => {
     const x = w57(p);
     return [
-      { k: 'a) F_1', unit: 'N', v: x.F1, d: 0 },
+      { k: 'a) F_1', unit: 'N', v: x.F1, d: x.F1 < 100 ? 1 : 0 },
       { k: 'b) s_1', unit: 'm', v: x.s1, d: 1 },
       W('c) Absinken verhindert', p.o[0], 'der Schneckentrieb', [
         ['die lose Rolle', 'Die lose Rolle halbiert nur die Kettenkraft. Sie dreht in beide Richtungen frei.'],

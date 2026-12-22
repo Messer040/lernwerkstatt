@@ -4,20 +4,23 @@ import {
   abstandStelle, isFehlerbild, isMasse, maxPunkte, masseLoesung, pruefeFehlerbild, pruefeKanten, pruefeMasse, punkteVon, sollStrich, stuecke, tippPunkt, trefferStelle,
 } from '../src/core/baukasten';
 import { baukastenKontrollbild, baukastenLoesungsbild } from '../src/core/ui/baukasten';
-import type { FehlerbildAsk, KantenAsk, MasseAsk } from '../src/core/types';
+import type { FehlerbildAsk, KantenAsk, MasseAsk, SchaltplanAsk } from '../src/core/types';
+import { fuehre, isSchaltplan, pruefeSchaltplan, sollNetze } from '../src/core/schaltplan';
+import { loesungsWahl } from '../src/core/ui/schaltplan';
 
 /** Kleinster Abstand zweier Tippziele in Bildeinheiten. Bei 640 Breite und 390 px Handy sind 34 Einheiten rund 19 px. */
 const ABSTAND = 30;
 const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const eindeutig = (x: string[], was: string) => expect(new Set(x).size, was).toBe(x.length);
 
-export function pruefeBaukastenAufgabe(id: string, a: MasseAsk | FehlerbildAsk | KantenAsk) {
+export function pruefeBaukastenAufgabe(id: string, a: MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk) {
   for (const s of [a.basis(), baukastenLoesungsbild(a), baukastenKontrollbild(a)]) {
     expect(s.tagName).toBe('svg');
     expect(s.outerHTML, `${id}: Zahl fehlt im Bild`).not.toMatch(/NaN|undefined|Infinity/);
   }
   expect(maxPunkte(a)).toBeGreaterThan(0);
-  if (isMasse(a)) masse(id, a);
+  if (isSchaltplan(a)) schaltplan(id, a);
+  else if (isMasse(a)) masse(id, a);
   else if (isFehlerbild(a)) fehlerbild(id, a);
   else kanten(id, a);
 }
@@ -91,4 +94,36 @@ function kanten(id: string, a: KantenAsk) {
     expect(w.ok).toBe(false);
     expect(punkteVon(w, a)).toBeLessThan(maxPunkte(a));
   }
+}
+
+/** Schaltplan: Musterlösung funktioniert im Probelauf, jede einzelne fehlende Leitung und jedes falsche Bauteil fällt auf. */
+function schaltplan(id: string, a: SchaltplanAsk) {
+  eindeutig(a.klemmen.map((k) => k.id), `${id}: Anschluss-ids`);
+  const wahl = loesungsWahl(a.plaetze), fest = a.fest ?? [];
+  const u = pruefeSchaltplan(a.soll, wahl, a);
+  expect(u.ok, `${id}: Lösung gilt als richtig: ${u.msg}`).toBe(true);
+  expect(u.msg, `${id}: Musterlösung entspricht nicht dem Soll`).toBeUndefined();
+  expect(punkteVon(u, a)).toBe(maxPunkte(a));
+  expect(sollNetze(a).reduce((s, g) => s + g.max, 0), `${id}: überflüssige Leitung in soll`).toBe(a.soll.length);
+  expect(fuehre(a, [...fest, ...a.soll]).schlecht, `${id}: Leitung ohne freien Weg (Bauteile weiter auseinander)`).toEqual([]);
+  a.soll.forEach((l, i) => {
+    expect(a.warum?.[i], `${id}: warum bei ${l.join(' > ')}`).toBeTruthy();
+    const w = pruefeSchaltplan(a.soll.filter((_, j) => j !== i), wahl, a);
+    expect(w.ok, `${id}: ohne ${l.join(' > ')} darf es nicht richtig sein`).toBe(false);
+    if (a.soll.length > 1 || a.plaetze) expect(w.msg, `${id}: Meldung ohne ${l.join(' > ')}`).toBeTruthy();
+    expect(punkteVon(w, a)).toBeLessThan(maxPunkte(a));
+  });
+  for (const p of a.plaetze ?? []) {
+    eindeutig(p.optionen.map((o) => o.label), `${id}: Optionen ${p.name}`);
+    for (const o of p.optionen.filter((x) => !p.richtig.includes(x.id))) {
+      expect(o.msg, `${id}: Meldung für ${p.name} «${o.label}»`).toBeTruthy();
+      const w = { ...wahl, [p.id]: o.id };
+      expect(pruefeSchaltplan(a.soll, w, a).ok).toBe(false);
+      // Falsches Bauteil muss auch im Probelauf auffallen, sonst wäre die Frage nicht eindeutig
+      expect(a.probe?.([...fest, ...a.soll], w).ok ?? false, `${id}: ${p.name} «${o.label}» funktioniert im Probelauf auch`).toBe(false);
+    }
+  }
+  // Tippziele nicht zu nahe
+  const pk = a.klemmen.filter((k) => k.x2 === undefined);
+  pk.forEach((k, i) => pk.slice(i + 1).forEach((q) => expect(dist([k.x, k.y], [q.x, q.y]), `${id}: ${k.name} und ${q.name} zu nahe`).toBeGreaterThanOrEqual(28)));
 }

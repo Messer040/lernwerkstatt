@@ -468,8 +468,8 @@ const b13 = task<{ a: number; b: number; t: number; R: number }>({
     const a1 = p.a - p.t - p.R, b1 = p.b - p.t - p.R, r = p.R + p.t / 2, bog = (r * Math.PI) / 2;
     return [
       `a′ = ${p.a} − ${p.t} − ${p.R} = ${a1} mm. b′ = ${p.b} − ${p.t} − ${p.R} = ${b1} mm.`,
-      `Bogen = (${p.R} + ${fmt(p.t / 2)}) · π : 2 = ${fmt(r)} · 1,5708 = ${fmt(bog)} mm.`,
-      `L = ${a1} + ${b1} + ${fmt(bog)} = ${fmt(a1 + b1 + bog)} mm.`,
+      `Bogen = (${p.R} + ${fmt(p.t / 2)}) · π : 2 = ${fmt(r)} · 1,5708 = ${fmt(bog, 2)} mm.`,
+      `L = ${a1} + ${b1} + ${fmt(bog, 2)} = ${fmt(a1 + b1 + bog, 2)} mm.`,
       'Bohrungen im Blech bemasst man nicht ab der Biegekante. Sie entstehen im flachen Zuschnitt, bevor es die Biegekante gibt.',
     ];
   },
@@ -573,8 +573,8 @@ const b16 = task<O & { a: number; b: number; t: number; R: number }>({
     const a1 = p.a - p.t - p.R, b1 = p.b - p.t - p.R, bog = ((p.R + p.t / 2) * Math.PI) / 2, L = a1 + b1 + bog;
     return [
       'a) Die Aussenmasse a und b messen beide bis zur äusseren Ecke. In a + b steckt die Ecke doppelt.',
-      `b) L = ${a1} + ${b1} + ${fmt(bog)} = ${fmt(L)} mm.`,
-      `c) ${p.a + p.b} − ${fmt(L)} = ${fmt(p.a + p.b - L)} mm zu lang.`,
+      `b) L = ${a1} + ${b1} + ${fmt(bog, 2)} = ${fmt(L, 2)} mm.`,
+      `c) ${p.a + p.b} − ${fmt(L, 2)} = ${fmt(p.a + p.b - L, 2)} mm zu lang.`,
     ];
   },
 });
@@ -1221,7 +1221,7 @@ const b31 = task<O & { a: number; b: number; c: number; T: number }>({
       `a) Geschlossene Masskette: ${p.a} + ${p.b} + ${p.c} = ${L}. Ein Mass ist zu viel.`,
       `b) Die Kette summiert 3 · ±${fmt(p.T)} = ±${fmt(3 * p.T)} mm. Das widerspricht ±${fmt(p.T)} am Gesamtmass.`,
       `c) Das unwichtigste Mass ${p.c} kommt als Hilfsmass in Klammern: (${p.c}).`,
-      `d) c<sub>max</sub> = ${fmt(L + p.T)} − ${fmt(p.a - p.T)} − ${fmt(p.b - p.T)} = ${fmt(p.c + 3 * p.T, 2)} mm.`,
+      `d) c<sub>max</sub> = ${fmt(L + p.T, 2)} − ${fmt(p.a - p.T, 2)} − ${fmt(p.b - p.T, 2)} = ${fmt(p.c + 3 * p.T, 2)} mm.`,
     ];
   },
 });

@@ -1,6 +1,8 @@
 // Zeichnungs-Baukasten: Felder zum Antippen (Masse setzen, Fehler antippen, Kanten ergänzen) und Punkteliste.
 // Das Bild steht in der Antwort (ohne Lupe), damit Antippen nicht die Vergrösserung öffnet.
-import type { FehlerbildAsk, KantenArt, KantenAsk, MasseAsk, MassLage } from '../types';
+import type { FehlerbildAsk, KantenArt, KantenAsk, MasseAsk, MassLage, SchaltplanAsk } from '../types';
+import { isSchaltplan } from '../schaltplan';
+import { schaltplanFeld, schaltplanKontrolle, schaltplanLoesung } from './schaltplan';
 import type { Teil, Urteil } from '../pruefen';
 import {
   bewerteStriche, isFehlerbild, isMasse, masseLoesung, pruefeFehlerbild, pruefeKanten, pruefeMasse, sollStrich, tippPunkt, trefferStelle, type Strich,
@@ -309,12 +311,13 @@ export function kantenFeld(a: KantenAsk): BaukastenFeld {
   };
 }
 
-export type BaukastenAsk = MasseAsk | FehlerbildAsk | KantenAsk;
-export const baukastenFeld = (a: BaukastenAsk): BaukastenFeld => (isMasse(a) ? masseFeld(a) : isFehlerbild(a) ? fehlerbildFeld(a) : kantenFeld(a));
+export type BaukastenAsk = MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk;
+export const baukastenFeld = (a: BaukastenAsk): BaukastenFeld => (isSchaltplan(a) ? schaltplanFeld(a) : isMasse(a) ? masseFeld(a) : isFehlerbild(a) ? fehlerbildFeld(a) : kantenFeld(a));
 
 // ---------- Bilder für Lösung und Galerie ----------
 /** Lösungsbild einer Teilfrage: fertige Zeichnung. Neues in Grün (Kanten), Masse wie in der Zeichnung. */
 export function baukastenLoesungsbild(a: BaukastenAsk): SVGSVGElement {
+  if (isSchaltplan(a)) return schaltplanLoesung(a);
   if (isFehlerbild(a)) {
     if (a.korrigiert) return a.korrigiert();
     return fehlerMarkiert(a);
@@ -335,6 +338,7 @@ function fehlerMarkiert(a: FehlerbildAsk): SVGSVGElement {
 }
 /** Kontrollbild für die Galerie: alle Orte, Stellen oder Punkte sichtbar. */
 export function baukastenKontrollbild(a: BaukastenAsk): SVGSVGElement {
+  if (isSchaltplan(a)) return schaltplanKontrolle(a);
   const svg = a.basis();
   if (isMasse(a)) {
     const g = ebene(svg, { opacity: 0.4 });

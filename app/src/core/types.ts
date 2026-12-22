@@ -240,7 +240,62 @@ export interface KantenAsk {
   punkteTotal?: number;
 }
 
-export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk | PfeileAsk | MasseAsk | FehlerbildAsk | KantenAsk;
+// ---------- Schaltplan verbinden (22.12.2026): Anschlüsse antippen, Leitungen entstehen ----------
+
+/** Anschluss zum Antippen. Mit x2 ist es eine waagrechte Schiene (24 V, 0 V, Druckluft) von x bis x2. */
+export interface Klemme {
+  id: string;
+  /** für Hinweis und Vorlesen, z. B. «–QM1 Anschluss 14» */
+  name: string;
+  x: number;
+  y: number;
+  x2?: number;
+  /** Richtung, in der die Leitung den Anschluss verlässt: oben, unten, links, rechts */
+  ri: 'o' | 'u' | 'l' | 'r';
+  /** steuer = Leitung wird gestrichelt, druck = Versorgung (Leitung bleibt Volllinie) */
+  art?: 'steuer' | 'druck';
+}
+
+/** Leitung zwischen zwei Anschlüssen (ids). */
+export type Leitung = [string, string];
+
+/** Leerer Platz im Plan: Das Bauteil wird aus einer Liste gewählt. */
+export interface Platz {
+  id: string;
+  /** z. B. «Verknüpfung –KH1» */
+  name: string;
+  optionen: { id: string; label: string; msg?: string }[];
+  richtig: string[];
+  warum: string;
+}
+
+/** Ergebnis der Simulation: jede Zeile ist ein durchgespielter Fall. */
+export interface Probelauf { ok: boolean; zeilen: { text: string; ok: boolean }[] }
+
+/** Schaltplan selbst verbinden: zwei Anschlüsse antippen, die Leitung entsteht. */
+export interface SchaltplanAsk {
+  kind: 'schaltplan';
+  k: string;
+  /** Bauteile (mit gewählten Plätzen) und feste Leitungen. Ohne wahl: leere Plätze. */
+  basis: (wahl?: Record<string, string>) => SVGSVGElement;
+  klemmen: Klemme[];
+  plaetze?: Platz[];
+  /** schon gezeichnete Leitungen */
+  fest?: Leitung[];
+  /** Musterlösung. warum[i] gehört zu soll[i]. */
+  soll: Leitung[];
+  warum?: string[];
+  /** Bauteilflächen [x, y, b, h], durch die keine Leitung gehen darf */
+  sperr: [number, number, number, number][];
+  /** Beschriftungen, die Leitungen wenn möglich meiden */
+  weich?: [number, number, number, number][];
+  /** Spielt den Plan durch. Damit gilt jede Lösung, die richtig funktioniert. Ohne: Vergleich mit soll. */
+  probe?: (leitungen: Leitung[], wahl: Record<string, string>) => Probelauf;
+  /** Punkte der Teilfrage, Standard: 1 P pro Leitung und Platz */
+  punkte?: number;
+}
+
+export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk | PfeileAsk | MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk;
 
 /** Typischer Fehlerwert: Wer genau diesen Wert eingibt, bekommt diese Meldung. */
 export interface Fehler {

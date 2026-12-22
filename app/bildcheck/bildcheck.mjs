@@ -11,12 +11,14 @@
 //         npm run bildcheck -- --alle                     (bekannte Funde auch zeigen)
 //         npm run bildcheck -- --ausnahmen-neu   (schreibt alle heutigen Funde als Ausnahmen, nur bewusst benutzen)
 //         npm run bildcheck -- --schritte --kapitel dreh [--ids d1,d2]   (Schrittbilder der Bild-Erklärung statt Aufgabenbilder)
+//         npm run bildcheck -- --zufall --seeds 1,2,3,4,5   (ohne Buchwerte: erst() liefert sofort Zufallswerte)
 // Screenshots: je Bild ein PNG (<ordner>/<breite>/<kapitel>_<id>.png), nur für den ersten Startwert.
 //   Ohne --kapitel/--fach sind das über 2000 Bilder je Breite; besser mit Filter.
 // Bekannte Funde stehen in bildcheck/ausnahmen.json. Nur neue Funde lassen den Check scheitern.
 // Braucht Playwright mit Chromium (in der Cloud-Umgebung vorhanden, lokal: npm i -D playwright && npx playwright install chromium).
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createServer } from 'vite';
@@ -44,6 +46,7 @@ const arg = (n, d) => {
 const seeds = String(arg('--seeds', '1,2,3')).split(',').map(Number);
 const screens = arg('--screens', '');
 const schritte = process.argv.includes('--schritte');
+const zufall = process.argv.includes('--zufall');
 const nurIds = String(arg('--ids', '')).trim();
 const neuSchreiben = process.argv.includes('--ausnahmen-neu');
 const nurKapitel = String(arg('--kapitel', '')).split(',').map((s) => s.trim()).filter(Boolean);
@@ -51,6 +54,10 @@ const nurFach = String(arg('--fach', '')).trim();
 const gefiltert = nurKapitel.length > 0 || !!nurFach;
 if (gefiltert && neuSchreiben) {
   console.error('--ausnahmen-neu geht nur ohne --kapitel/--fach (sonst würden fremde Ausnahmen gelöscht).');
+  process.exit(2);
+}
+if (zufall && neuSchreiben) {
+  console.error('--ausnahmen-neu geht nicht mit --zufall (sonst würden Ausnahmen der Buchwerte gelöscht).');
   process.exit(2);
 }
 /** Wartezeit für das Aufbauen der Galerie. Ganze Galerie unter Last (parallele Chats) braucht über 30 s. */
@@ -171,7 +178,10 @@ function messen(g) {
   return { funde, bilder: document.querySelectorAll('figure.galerie-bild').length };
 }
 
-const server = await createServer({ root: APP, logLevel: 'error', server: { port: 0, strictPort: false } });
+// Eigener Zwischenspeicher und kein Neuladen: So stören sich parallele Läufe und Agenten, die gerade speichern, nicht.
+const CACHE = mkdtempSync(join(tmpdir(), 'bildcheck-'));
+process.on('exit', () => rmSync(CACHE, { recursive: true, force: true }));
+const server = await createServer({ root: APP, logLevel: 'error', cacheDir: CACHE, server: { port: 0, strictPort: false, hmr: false, watch: null } });
 await server.listen();
 const url = server.resolvedUrls.local[0];
 const browser = await chromium.launch();
@@ -200,7 +210,7 @@ try {
     }
     for (const seed of seeds) {
       for (const { fach, kap } of teile) {
-        const filter = `${schritte ? '&schritte=1' : ''}${nurIds ? `&ids=${encodeURIComponent(nurIds)}` : ''}${fach ? `&fach=${encodeURIComponent(fach)}` : ''}${kap ? `&kapitel=${encodeURIComponent(kap)}` : ''}`;
+        const filter = `${schritte ? '&schritte=1' : ''}${zufall ? '&zufall=1' : ''}${nurIds ? `&ids=${encodeURIComponent(nurIds)}` : ''}${fach ? `&fach=${encodeURIComponent(fach)}` : ''}${kap ? `&kapitel=${encodeURIComponent(kap)}` : ''}`;
         await page.goto(`${url}#/galerie?seed=${seed}${filter}`);
         await page.waitForSelector('section.galerie', { timeout: WARTEN });
         const leer = await page.evaluate(() => !document.querySelector('figure.galerie-bild svg'));
@@ -253,10 +263,10 @@ if (neuSchreiben) {
 const neu = [...alle].filter(([k]) => !(k in ausnahmen));
 // Mit Filter nur Ausnahmen der geprüften Kapitel als «behoben» melden (Schlüssel: <kapitel>/<id>|typ).
 // Mit --fach allein ist die Kapitelliste unbekannt: dann keine «Behoben»-Meldung.
-const geprueft = (k) => (schritte || nurIds ? false : !gefiltert ? true : nurKapitel.some((kap) => k.startsWith(`${kap}/`)));
+const geprueft = (k) => (schritte || nurIds || zufall ? false : !gefiltert ? true : nurKapitel.some((kap) => k.startsWith(`${kap}/`)));
 const erledigt = Object.keys(ausnahmen).filter((k) => geprueft(k) && !alle.has(k));
 const zaehle = (typ) => [...alle.values()].filter((f) => f.typ === typ).length;
-console.log(`Bild-Check: ${anzahlBilder} Bilder, Startwerte ${seeds.join(',')}${gefiltert ? ` (nur ${[nurFach, ...nurKapitel].filter(Boolean).join(', ')})` : ''}`);
+console.log(`Bild-Check: ${anzahlBilder} Bilder, Startwerte ${seeds.join(',')}${zufall ? ' ohne Buchwerte' : ''}${gefiltert ? ` (nur ${[nurFach, ...nurKapitel].filter(Boolean).join(', ')})` : ''}`);
 console.log(`  Überlappung ${zaehle('ueberlappung')} · Schrift ${zaehle('schrift')} · ausserhalb ${zaehle('ausserhalb')} · Absatzkante ${zaehle('absatzkante')} · Fehler ${zaehle('fehler') + zaehle('js-fehler')}`);
 console.log(`  davon bekannt (ausnahmen.json): ${alle.size - neu.length}, neu: ${neu.length}`);
 if (erledigt.length) console.log(`  Behoben, bitte aus ausnahmen.json löschen: ${erledigt.length}\n    ${erledigt.join('\n    ')}`);
