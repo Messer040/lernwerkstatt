@@ -9,6 +9,11 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| A16 G4 Ganze Zeichnung lesen, Allgemeintoleranzen | LW A16 GPS G1+G4–G7 (5 Agenten), Agent 1 | `faecher/zeichnung/gps-zeichnung-lesen` (neu) | 22.12. 08:17 | – | Quellen ansehen, Aufgaben bauen |
+| A16 G5 Materialbedingungen rechnen (mit G3 Rest) | LW A16 GPS G1+G4–G7 (5 Agenten), Agent 2 | `faecher/zeichnung/gps-material` (neu) | 22.12. 08:17 | – | Quellen ansehen, Aufgaben bauen |
+| A16 G1 Oberfläche: ISO 1302 festigen, ISO 21920 als «neu» | LW A16 GPS G1+G4–G7 (5 Agenten), Agent 3 | `faecher/zeichnung/oberflaeche` | 22.12. 08:17 | – | Quellen ansehen, Aufgaben bauen |
+| A16 G6 Richtung und Ort mit Bezugssystem | LW A16 GPS G1+G4–G7 (5 Agenten), Agent 4 | `faecher/zeichnung/gps-richtung-ort` (neu) | 22.12. 08:17 | – | Quellen ansehen, Aufgaben bauen |
+| A16 G7 Rundum/Rundherum, Ebenen-Indikatoren | LW A16 GPS G1+G4–G7 (5 Agenten), Agent 5 | `faecher/zeichnung/gps-ebenen` (neu) | 22.12. 08:17 | – | Quellen ansehen, Aufgaben bauen |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
