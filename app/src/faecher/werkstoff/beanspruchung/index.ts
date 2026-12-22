@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const beanspruchung: Kapitel = {
   id: 'beanspruchung',
@@ -24,5 +25,5 @@ export const beanspruchung: Kapitel = {
     { id: 'zul', title: 'Zulässige Spannung', ziel: 'Du wählst die Grenzspannung und die Sicherheitszahl und rechnest σ_zul, ν und die zulässige Kraft.', hilfreich: ['belastung'] },
   ],
   erkl: ERKL['beanspruchung'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };
