@@ -74,9 +74,9 @@ const F51: Task = task<P51>({
 });
 
 // ---------- f52: Kennlinien τ_t über M_t, kleinste genügende Welle wählen ----------
-const D52 = [20, 25, 30, 35];
+export const D52 = [20, 25, 30, 35];
 const wp = (d: number) => (Math.PI * d ** 3) / 16;
-const tau = (M: number, d: number) => (M * 1000) / wp(d);
+export const tau = (M: number, d: number) => (M * 1000) / wp(d);
 type P52 = { d: number; M: number; tz: number };
 const FARBE52 = [C.F, C.L, C.M, C.V];
 const bild52 = (p: P52, loes: boolean) => {
