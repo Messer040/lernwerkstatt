@@ -76,9 +76,10 @@ function teilZeichnen(s: S, teil: Teil, sp: string[]) {
     s.append(el('circle', { cx: 185, cy: 150, r: 30, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
     mittellinie(s, 145, 150, 225, 150); mittellinie(s, 185, 110, 185, 190);
     if (sp.length) {
-      const a = -Math.PI / 4, hx = 185 + 30 * Math.cos(a), hy = 150 + 30 * Math.sin(a);
-      s.append(el('polyline', { points: `${hx},${hy} ${hx + 50},62 ${hx + 70},62`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') }));
-      spez(s, 175, 56, sp, { fs: 20 });
+      // Hinweislinie radial, Masszahl direkt über dem Absatz
+      const a = (-3 * Math.PI) / 4, hx = 185 + 30 * Math.cos(a), hy = 150 + 30 * Math.sin(a), x0 = hx - (hy - 62), w = sp.join(' ').length * 12 + 16;
+      s.append(el('polyline', { points: `${hx},${hy} ${x0},62 ${x0 + w},62`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') }));
+      spez(s, x0 + w / 2 + 4, 54, sp, { fs: 20 });
     }
   } else if (teil === 'quader') {
     rect(s, 80, 90, 200, 90);
