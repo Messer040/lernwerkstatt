@@ -3,6 +3,7 @@ import { AUFGABEN } from './aufgaben';
 import { anordnungBild, sinnbilder } from './bilder';
 import { einzelheit, halbschnitte, kantenBild, oertlich, schnittverlauf } from './bilder-schnitt';
 import { DREHTEILE } from './drehteil';
+import { KLAUSUR } from './klausur';
 import { KOERPER } from './koerper';
 
 // Kapitel «Ansichten und Schnitte» nach Tabellenbuch S. 70–76 und Normen-Auszug S. 45–54 (Heilige Bibliothek, Buchtreue).
@@ -29,6 +30,7 @@ export const ansichten: Kapitel = {
     { id: 'besondere', title: 'Besondere Darstellungen', ziel: 'Du kennst halbe, örtliche und unterbrochene Ansichten, Einzelheiten, angrenzende Teile und Lichtkanten.' },
     { id: 'schnitt', title: 'Schnitte', ziel: 'Du erkennst Voll-, Halb- und Teilschnitt, liest den Schnittverlauf und weisst, was nicht geschnitten wird.', hilfreich: ['lesen'] },
     { id: 'schraffur', title: 'Schraffuren', ziel: 'Du schraffierst Einzelteile und Baugruppen richtig und kennst Randzone und geschwärzte Flächen.', hilfreich: ['schnitt'] },
+    { id: 'klausur', title: 'Probeklausur Ansichten und Schnitte (30 P)', ziel: 'Du ordnest Ansichten zu, wählst die Schnittart, findest Fehler im Schnitt und deutest besondere Darstellungen.', hilfreich: ['lesen', 'besondere', 'schnitt', 'schraffur'] },
   ],
   begriffe: [
     { wort: 'Projektionsmethode 1', erkl: 'Draufsicht unter V, Seitenansicht von links rechts von V. Die Ansicht steht gegenüber der Blickrichtung. Bisher E.', frage: 'Bei welcher Methode steht die Draufsicht unter der Vorderansicht?', bild: () => anordnungBild(KOERPER[0], 1) },
@@ -55,5 +57,5 @@ export const ansichten: Kapitel = {
     falle: 'Methode 1 und 3 verwechseln. Bei Methode 1 steht, was du von links siehst, rechts. Und: Im Schnitt keine verdeckten Kanten, aber alle Umlaufkanten.',
     test: 'Methode 1: D unter V, SL rechts. Sinnbild H = 2 · h. Halbschnitt unten bzw. rechts. Schraffur schmal, 45°, angrenzende Teile anders.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };

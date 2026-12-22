@@ -10,9 +10,12 @@ import { ISO } from '../src/faecher/zeichnung/passungen/aufgaben';
 import { zeichnungenLesen } from '../src/faecher/zeichnung/zeichnungen-lesen';
 import { normbezeichnungen } from '../src/faecher/zeichnung/normbezeichnungen';
 import { KLEMM_H, PF, SISCH } from '../src/faecher/zeichnung/normbezeichnungen/klausur';
+import { ansichten } from '../src/faecher/zeichnung/ansichten';
+import { ansicht, kennung } from '../src/faecher/zeichnung/ansichten/koerper';
+import { plattenBlock } from '../src/faecher/zeichnung/ansichten/klausur-bilder';
 import type { Kapitel } from '../src/core/types';
 
-const KAPITEL: Kapitel[] = [normteile, normbezeichnungen, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen, zeichnungenLesen];
+const KAPITEL: Kapitel[] = [normteile, normbezeichnungen, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen, ansichten, zeichnungenLesen];
 const zahl = (a: unknown) => (a as { v: number }).v;
 
 describe('Probeklausuren Zeichnung', () => {
@@ -121,5 +124,15 @@ describe('Klausur Normbezeichnungen (nbk): Werte', () => {
   it('nbk9: M12, 2 × 12 mm, Scheibe 2,5 mm: Klemmlänge 29 mm, 2 Scheiben pro Schraube (NA Tab. 257/1)', () => {
     const x = a('nbk9', { d: 12, t: 12, n: 6, f: 'sch', o }); expect(zahl(x[1])).toBe(12); expect(zahl(x[2])).toBe(29);
     expect(zahl(a('nbk9', { d: 12, t: 12, n: 6, f: 'mu', o })[1])).toBe(6);
+  });
+});
+
+describe('Klausur Ansichten', () => {
+  it('ank2: drei Blöcke geben die gleiche Vorderansicht, der bündige eine andere', () => {
+    const v = (a: number, b: number) => kennung(ansicht(plattenBlock(a, b), 'V'));
+    expect(v(12, 28)).toBe(v(10, 40)); expect(v(22, 40)).toBe(v(10, 40));
+    for (const b of [20, 28]) expect(v(0, b)).not.toBe(v(10, 40));
+    // bündig: zwischen Block und Platte ist nur noch eine verdeckte Kante
+    expect(ansicht(plattenBlock(0, 20), 'V').linien.some((l) => l.art === 'verdeckt' && l.v1 === 15 && l.v2 === 15)).toBe(true);
   });
 });

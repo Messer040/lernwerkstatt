@@ -18,11 +18,11 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 | Nr. | Paket | Warum | Status |
 |---|---|---|---|
 | S1 | Probeklausuren Passungen und Ansichten/Schnitte | Teilprüfung Zeichnungstechnik | in Arbeit (22.12. 12:10, Chat «LW S1 Klausuren Passungen+Ansichten») |
-| S2 | Probeklausuren Normbezeichnungen und Zeichnungslesen | Teilprüfung, Klasse ist bei TopDesign Kap. 9 | in Arbeit (22.12. 12:11, Chat «LW S2 Klausuren Normbez+Zeichnungslesen (2 Agenten)») |
+| S2 | Probeklausuren Normbezeichnungen und Zeichnungslesen | Teilprüfung, Klasse ist bei TopDesign Kap. 9 | erledigt 22.12. (geprüft) |
 | S3 | Lager im Schnitt erkennen und beurteilen | schwächste Note bisher | in Arbeit (22.12. 12:12, Chat «LW S3 Lager im Schnitt (2 Agenten)») |
-| S4 | Elektro: Schaltung selbst skizzieren, ρ Kupfer nach Tabellenbuch | Test Parallelschaltung nach den Ferien | in Arbeit (22.12. 12:13, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (5 Agenten)») |
-| S5 | Darstellende Geometrie (TopDesign Kap. 14–15) | evtl. Stoff bis zur Teilprüfung | in Arbeit (22.12. 12:26, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (5 Agenten)») |
-| S6 | Physik-Reste Druck und Leistung | Lücken aus dem Niveau-Check | in Arbeit (22.12. 12:26, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (5 Agenten)») |
+| S4 | Elektro: Schaltung selbst skizzieren, ρ Kupfer nach Tabellenbuch | Test Parallelschaltung nach den Ferien | in Arbeit (22.12. 12:13, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (10 Agenten)») |
+| S5 | Darstellende Geometrie (TopDesign Kap. 14–15) | evtl. Stoff bis zur Teilprüfung | in Arbeit (22.12. 12:26, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (10 Agenten)») |
+| S6 | Physik-Reste Druck und Leistung | Lücken aus dem Niveau-Check | in Arbeit (22.12. 12:26, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (10 Agenten)») |
 | S7 | GPS-Probeklausur (30 P) | Teilprüfung, neue GPS-Kapitel üben | offen |
 
 Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
