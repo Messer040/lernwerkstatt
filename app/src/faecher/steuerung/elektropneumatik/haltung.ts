@@ -1,5 +1,5 @@
-// Karte «Selbsthaltung verdrahten», ep21–ep28 (ep1 steht in einstieg.ts). Anleitung: docs/SCHALTPLAN.md.
-// Referenz: RB S. 111–113 (Tabellen Lösch- und Setzdominanz, Spannvorrichtung, Aufgaben 2 und 5), FK S. 590 Bild 2 und Tabelle 1, TB S. 446–447.
+// Karte «Selbsthaltung verdrahten», ep21–ep28 und ep45 (ep1 steht in einstieg.ts). Anleitung: docs/SCHALTPLAN.md.
+// Referenz: RB S. 111–113 (Tabellen Lösch- und Setzdominanz, Spannvorrichtung, Aufgaben 2, 4 und 5), FK S. 590 Bild 2 und Tabelle 1, TB S. 446–447.
 // Nicht doppelt zu Logik lo29–lo33: Dort wird die Selbsthaltung nur gelesen, hier verdrahtet, umgebaut und durchgespielt.
 import { task, type ChoiceAsk, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
@@ -160,7 +160,7 @@ export const spannvorrichtung = (d: Dominanz): PlanDef => {
     ],
   };
 };
-const S1 = E('–SF1'), S2 = E('–SF2'), S3 = E('–SF3'), K = E('–KF1'), G = E('–BG1');
+const S1 = E('–SF1'), S2 = E('–SF2'), S3 = E('–SF3'), S4 = E('–SF4'), K = E('–KF1'), G = E('–BG1');
 const SPANN: Record<Dominanz | 'und' | 'schliesser', Ausdruck> = {
   loesch: UND(ODER(S1, S2, K), NICHT(S3)),
   setz: ODER(S1, S2, UND(K, NICHT(S3))),
@@ -282,6 +282,52 @@ export const gleichungsplan = (f: Form): PlanDef => {
 const UMBAU = ['–SF2 nur in den Haltepfad legen', '–SF2 in den gemeinsamen Pfad legen', '–BG1 nur in den Startpfad legen', '–BG1 in den gemeinsamen Pfad legen'];
 /** [vorher, nachher, richtiger Umbau] */
 const WECHSEL: [Form, Form, number][] = [['start', 'setz', 0], ['setz', 'start', 1], ['immer', 'start', 2], ['start', 'immer', 3]];
+
+// ---------- ep45: Gitterabsperrung (ep20 löst sie mit Impulsventil) ----------
+export const gitterFeder: PlanDef = {
+  hoehe: 805,
+  teile: [
+    { t: 'zyl', n: '–MM1', x: 170, y: 50, bg: ['–BG1', '–BG2'] },
+    { t: 'ventil', n: '–QM1', x: 170, y: 160, art: '5/2', links: 'magnet', rechts: 'feder', mb: ['–MB1'] },
+    { t: 'quelle', x: 170, x2: 300, y: 250 },
+    { t: 'netz', x: 80, x2: 570, yo: 305, yu: 775, pfade: [150, 260, 370, 480] },
+    { t: 'kontakt', n: '–SF1', x: 150, y: 330, art: 's' },
+    { t: 'kontakt', n: '–SF2', x: 260, y: 330, art: 's' },
+    { t: 'kontakt', n: '–BG1', x: 150, y: 420, art: 's', bet: 'sensor', betaetigt: true },
+    { t: 'kontakt', n: '–SF3', x: 150, y: 510, art: 'o' },
+    { t: 'kontakt', n: '–SF4', x: 150, y: 600, art: 'o' },
+    { t: 'last', n: '–KF1', x: 150, y: 690, art: 'relais' },
+    { t: 'kontakt', n: '–KF1', id: 'KF1a', x: 370, y: 330, art: 's', bet: 'relais', nr: ['13', '14'] },
+    { t: 'kontakt', n: '–KF1', id: 'KF1b', x: 480, y: 330, art: 's', bet: 'relais', nr: ['23', '24'] },
+    { t: 'last', n: '–MB1', x: 480, y: 690, art: 'magnet' },
+  ],
+  fest: [...LUFT, '–SF1.o > +', '–SF2.o > +', 'KF1b.o > +', '–SF4.u > –KF1.o', '–KF1.u > -', '–MB1.u > -'],
+  soll: [
+    ['–SF1.u > –BG1.o', 'Der Start geht durch –BG1. Er wirkt nur, wenn das Gitter ganz oben ist.'],
+    ['–SF2.u > –SF1.u', '–SF2 liegt parallel zu –SF1 (ODER). Auch er muss durch –BG1.'],
+    ['–BG1.u > –SF3.o', 'Hinter –BG1 kommen die beiden AUS-Taster.'],
+    ['KF1a.o > +', 'Der Haltekontakt braucht 24 V.'],
+    ['KF1a.u > –BG1.u', 'Der Haltekontakt überbrückt auch –BG1. Dieser öffnet, sobald das Gitter losfährt.'],
+    ['–SF3.u > –SF4.o', 'Beide Öffner in Reihe: Jeder allein unterbricht den Strom.'],
+    ['KF1b.u > –MB1.o', 'Der zweite Schliesser schaltet den Magneten –MB1.'],
+  ],
+  faelle: [
+    { schritte: [{ tippe: ['–SF1'], weg: { '–MM1': [0, 1] } }, { tippe: ['–SF3'], weg: { '–MM1': [1, 0] } }] },
+    { schritte: [{ tippe: ['–SF2'], weg: { '–MM1': [0, 1] } }, { tippe: ['–SF4'], weg: { '–MM1': [1, 0] } }] },
+    { schritte: [{ druecke: ['–SF1', '–SF3'], dann: { '–MM1': 0 } }] },
+    { schritte: [{ druecke: ['–SF2', '–SF4'], dann: { '–MM1': 0 } }] },
+    // Start gehalten: Unterwegs ist –BG1 offen, der Start wirkt erst wieder ganz oben
+    { name: 'Start bleibt gedrückt', schritte: [{ druecke: ['–SF1'], dann: { '–MM1': 1 } }, { tippe: ['–SF3'], weg: { '–MM1': [1, 0, 1] } }] },
+    { name: 'Start bleibt gedrückt', schritte: [{ druecke: ['–SF2'], dann: { '–MM1': 1 } }, { tippe: ['–SF4'], weg: { '–MM1': [1, 0, 1] } }] },
+  ],
+};
+const EIN12 = ODER(S1, S2), AUS34 = [NICHT(S3), NICHT(S4)] as const;
+const GITTER = {
+  richtig: UND(ODER(UND(EIN12, G), K), ...AUS34),
+  gemeinsam: UND(ODER(S1, S2, K), G, ...AUS34),
+  parallel: UND(ODER(S1, S2, G, K), ...AUS34),
+  beideAus: UND(ODER(UND(EIN12, G), K), ODER(...AUS34)),
+};
 
 // ---------- ep28: Federventil und Impulsventil ----------
 export const stellglieder: PlanDef = {
@@ -451,5 +497,22 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Was drückt das Ventil zurück, wenn der Magnet keinen Strom mehr hat?', '–QM1 hat nur eine stabile Stellung (monostabil). –QM2 hat zwei stabile Stellungen (bistabil).', 'Eine Selbsthaltung lebt vom Strom. Ist er einmal weg, ist das Signal gelöscht.'],
     loesung: (p) => ['a) Nur –QM1: Die Feder schaltet es zurück, sobald der Magnet stromlos ist. Das Relais muss den Strom halten. –QM2 speichert das Signal mechanisch.', `b) ${FAELLE28[p.f].impuls ? '–QM2' : '–QM1'}. ${FAELLE28[p.f].warum}`, 'c) Das Relais fällt ab, die Feder schaltet –QM1 zurück, der Zylinder fährt ein. Kommt der Strom wieder, ist der Haltekontakt offen. Erst ein neuer Druck auf EIN startet wieder.', 'Das ist ein Vorteil: Die Maschine läuft nach einem Stromausfall nicht von selbst an.'],
     loesungsbild: () => zustandsbild(stellglieder, [], { start: { '–QM2': 1, '–MM2': 1 }, titel: 'Vorher beide ausgefahren, jetzt Stromausfall: orange = unter Druck' }),
+  }),
+  task<{ o: number[] }>({
+    id: 'ep45', karte: 'haltung', stufe: 3, familie: 'kette', knobel: true, src: `${RB('113')} Nr. 4`,
+    title: 'Gitterabsperrung mit Federventil',
+    gen: () => ({ o: mische(4) }),
+    text: () => 'Ein Gitter sperrt den Weg zu einer Anlage. Zylinder ausgefahren = Gitter unten. Bei Stromausfall soll es von selbst nach oben fahren. Darum hat –QM1 eine Rückstellfeder. <b>Ab</b> geht es mit –SF1 oder –SF2, aber der Start wirkt nur, wenn das Gitter ganz oben ist (–BG1). Kurz tippen genügt, das Gitter bleibt unten. <b>Auf</b> geht es mit –SF3 oder –SF4. «Auf» hat Vorrang. –BG2 brauchst du hier nicht. a) Welche Funktionsgleichung gilt für –KF1? Der Strich bedeutet «nicht gedrückt». b) Verdrahte den Plan.',
+    asks: (p) => [
+      wahlHtml('a) –KF1 =', p.o, gl(GITTER.richtig), [
+        [gl(GITTER.gemeinsam), 'So wirkt –BG1 auch auf das Halten. Sobald das Gitter losfährt, öffnet –BG1 und das Relais fällt ab.'],
+        [gl(GITTER.parallel), 'So startet das Gitter ohne Taster, sobald es oben ist. –BG1 muss mit UND zu den EIN-Tastern.'],
+        [gl(GITTER.beideAus), 'So müsste man –SF3 und –SF4 zusammen drücken. Einer allein soll genügen.'],
+      ]),
+      { ...schaltplan(gitterFeder), k: 'b) Leitungen verbinden' },
+    ],
+    tipps: () => ['Welche Bedingung gilt nur beim Start, welche immer? Was passiert mit –BG1, wenn das Gitter losfährt?', '–SF1 und –SF2 parallel, danach –BG1 in Reihe. Das ist der Startpfad.', 'Der Haltekontakt 13–14 endet hinter –BG1. –SF3 und –SF4 liegen danach in Reihe vor der Spule.'],
+    loesung: () => [`a) –KF1 = ${gl(GITTER.richtig)}`, 'b) Startpfad: –SF1 und –SF2 parallel, dann –BG1 in Reihe. In Grundstellung ist –BG1 betätigt, also geschlossen (Doppelpfeil).', 'Der Schliesser 13–14 überbrückt den ganzen Startpfad. Beim Losfahren öffnet –BG1, das Relais hält sich trotzdem.', '–SF3 und –SF4 sind Öffner in Reihe vor der Spule. Jeder allein löscht, und «Auf» gewinnt: löschdominant.', 'Fällt der Strom aus, fällt –KF1 ab. Die Feder schaltet –QM1 zurück, das Gitter fährt nach oben, solange Druckluft da ist.'],
+    loesungsbild: () => zustandsbild(gitterFeder, [{ tippe: ['–SF2'] }], { titel: '–SF2 kurz gedrückt: Das Gitter bleibt unten' }),
   }),
 ];
