@@ -82,6 +82,10 @@ export function gehaeuse(zustand: 'roh' | 'fertig', o: { zugabe?: number; frage?
   s.append(el('rect', { x: x0 - 2, y: yb - rb, width: w + 4, height: 2 * rb, fill: '#fff', stroke: 'none' }));
   line(s, x0 + (sch * (h - (yb - rb - y0))) / h, yb - rb, x0 + w - (sch * (h - (yb - rb - y0))) / h, yb - rb, { 'stroke-width': K });
   line(s, x0 + (sch * (h - (yb + rb - y0))) / h, yb + rb, x0 + w - (sch * (h - (yb + rb - y0))) / h, yb + rb, { 'stroke-width': K });
+  // Bohrungskante an beiden Seitenflächen, hinter der Schnittebene (TB S. 74)
+  const ein = (y: number) => (sch * (h - (y - y0))) / h;
+  line(s, x0 + ein(yb - rb), yb - rb, x0 + ein(yb + rb), yb + rb, { 'stroke-width': K });
+  line(s, x0 + w - ein(yb - rb), yb - rb, x0 + w - ein(yb + rb), yb + rb, { 'stroke-width': K });
   mitte(s, x0 - 30, yb, x0 + w + 30, yb); mitte(s, cx, y0 - 20, cx, y0 + h + 20);
   if (zustand === 'roh') {
     txt(s, 450, 96, 'Formschräge', { 'font-size': 15, fill: C.GRAU });

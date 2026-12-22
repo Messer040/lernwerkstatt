@@ -24,9 +24,9 @@ Pfade ab `app/src/faecher/`.
 - [ ] `zeichnung/gps-grundsaetze`: `welleAngabe` mit Bohrung (gps2 m12), `berechnet` (gps2 m14), `pruefmittel('bohrung')` rechts (gps g34)
 - [ ] `zeichnung/bezuege`: `nurRichtung` (b14), `lagerbock` (b4), `bohrPlatte` (b19)
 - [ ] `zeichnung/gps-werkstatt/aufgaben.ts`: Bohrung ⌀10 (w7, l3, s5)
-- [ ] `zeichnung/zahnrad-darstellung/bilder.ts`: `stirnrad` (zd1, zd3), `radpaar` (zd6–8), `bemassung` (zd17)
+- [x] `zeichnung/zahnrad-darstellung/bilder.ts`: `stirnrad` (zd1, zd3), `radpaar` (zd6–8), `bemassung` (zd17) – erledigt 22.12.
 - [ ] `zeichnung/gewinde`: `freistich('innen')` (gw12), `freistichDIN76` (gw22), `stutzen` (gw24, gw32)
-- [ ] `zeichnung/zeichnungen-lesen`: `gehaeuse` (zh4), `bohrvorrichtung` (zv1, zv4, zv5), `kupplungHalb` (zsb5, zsb6)
+- [x] `zeichnung/zeichnungen-lesen`: `gehaeuse` (zh4), `bohrvorrichtung` (zv1, zv4, zv5), `kupplungHalb` (zsb5, zsb6) – erledigt 22.12. (in kupplungHalb nur wo der Ventilstössel die Bohrung nicht füllt)
 - [ ] `zeichnung/normbezeichnungen/bilder.ts`: `senkungZyl` (nb11, nb16–18)
 - [ ] `zeichnung/gestaltungstechnik/bilder.ts`: `loeten` (gt31), `fase` (gt38, gtk7)
 

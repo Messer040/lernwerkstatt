@@ -322,6 +322,8 @@ export function bohrvorrichtung(o: { nummern?: VPos[]; fehler?: 'schraube' | 'we
   s.append(el('rect', { x: bx - bi, y: 114, width: 2 * bi, height: 38, fill: '#fff' }));
   R(bx - ba, 110, ba - bi, 46, h3, 1.6); R(bx + bi, 110, ba - bi, 46, h3, 1.6);
   line(s, bx - bi, 110, bx - bi, 156, { 'stroke-width': K }); line(s, bx + bi, 110, bx + bi, 156, { 'stroke-width': K });
+  // Leere Bohrung der Buchse: Bohrungskante an beiden Stirnseiten (TB S. 74)
+  line(s, bx - bi, 110, bx + bi, 110, { 'stroke-width': K }); line(s, bx - bi, 156, bx + bi, 156, { 'stroke-width': K });
   // 4 Zylinderschraube von unten (Kopf in der Senkung), ungeschnitten
   const sx = 462;
   R(sx - 14, yB + 56, 28, 0.1, '#fff', 0);

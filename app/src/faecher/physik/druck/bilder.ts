@@ -539,6 +539,47 @@ export function bremse(o: BremseO): S {
   return s;
 }
 
+/** Schwimmerventil im offenen Behälter (S6, 22.12.2026). Referenz: K0533. Eigenes Motiv: einseitiger Hebel, Zufluss von oben.
+ *  Hebelarme im richtigen Verhältnis, die Höhen sind schematisch. */
+export function schwimmerventil(o: { l1: number; lS: number; l2: number; m1: string; mS: string; m2: string; h: string; p?: string; F1?: string; FG?: string; FA?: string }): S {
+  const s = bild('Schwimmerventil: Hebel mit Drehpunkt links, Ventil und Schwimmer im Wasserbehälter', 470);
+  const xi = 60, xa = 600, w = 14, yo = 150, yB = 440, yw = 304, yH = 222, xD = 130, k = 370 / o.l2;
+  const x1 = xD + k * o.l1, xS = xD + k * o.lS, x2 = xD + k * o.l2, yF0 = 266, yF1 = 376, rF = 44;
+  // Behälter im Schnitt
+  R(s, xi, yw, xa - xi, yB - yw, WASSER, { stroke: 'none' });
+  pf(s, `M${xi - w},${yo} L${xi},${yo} L${xi},${yB} L${xa},${yB} L${xa},${yo} L${xa + w},${yo} L${xa + w},${yB + w} L${xi - w},${yB + w} Z`, mu(s, 'A'));
+  line(s, xi, yw, xa, yw, { stroke: C.L, 'stroke-width': 2 });
+  pf(s, `M400,${yw - 2} l-9,-15 l18,0 Z`, '#fff', { stroke: C.L, 'stroke-width': 1.6 });
+  // Zuflussrohr mit Bruchlinie oben, unten der Ventilsitz
+  const yR = 112, yV = yH - 19, a = 21, i = 13;
+  R(s, x1 - i, yR, 2 * i, yV - yR, WASSER, { stroke: 'none' });
+  for (const g of [-1, 1]) R(s, g < 0 ? x1 - a : x1 + i, yR, a - i, yV - yR, mu(s, 'B'));
+  s.append(el('path', { d: `M${x1 - a - 4},${yR} q${a / 2 + 2},-9 ${a + 4},0 q${a / 2 + 2},9 ${a + 4},0 L${x1 + a + 4},${yR - 12} L${x1 - a - 4},${yR - 12} Z`, fill: '#fff' }));
+  s.append(el('path', { d: `M${x1 - a - 4},${yR} q${a / 2 + 2},-9 ${a + 4},0 q${a / 2 + 2},9 ${a + 4},0`, fill: 'none', stroke: C.INK, 'stroke-width': 1 }));
+  // Schwimmer mit Stange, Hebel, Dichtplatte, Lagerbock an der Wand
+  R(s, x2 - 5, yH, 10, yF0 - yH, C.STAHL, { stroke: C.STAHLRAND });
+  R(s, x2 - rF, yF0, 2 * rF, yF1 - yF0, '#f3c6a8', { rx: 5 });
+  pf(s, `M${xi},${yH - 22} L${xi + 14},${yH - 22} L${xD + 10},${yH - 9} L${xD + 10},${yH + 9} L${xi + 14},${yH + 22} L${xi},${yH + 22} Z`, C.GESTELL);
+  R(s, xD - 12, yH - 7, x2 - xD + 24, 14, C.STAHL, { stroke: C.STAHLRAND, rx: 6 });
+  R(s, x1 - a - 5, yV, 2 * a + 10, 12, '#39424d');
+  bolzen(s, xD, yH);
+  // Masse vom Drehpunkt aus
+  mH(s, xD, x1, 92, o.m1, yH - 12, false, yR - 10);
+  mH(s, xD, xS, 60, o.mS, yH - 12, false, yH - 9);
+  mH(s, xD, x2, 28, o.m2, yH - 12, false, yH - 9);
+  line(s, x2 + rF, yF1, 590, yF1);
+  mV(s, 583, yw, yF1, o.h, WASSER);
+  // Kräfte und Druck
+  if (o.p) T(s, x1 - a - 8, 142, o.p, { ...VT, 'text-anchor': 'end' });
+  if (o.F1) { kraft(s, x1, 128, x1, yV - 2); T(s, x1 - a - 10, 186, o.F1, { ...FT, 'text-anchor': 'end' }); }
+  s.append(el('circle', { cx: xS, cy: yH, r: 5, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+  T(s, xS + 9, yH - 14, 'S', { 'font-weight': 600 });
+  if (o.FG) { kraft(s, xS, yH + 8, xS, yH + 64); T(s, xS + 12, yH + 50, o.FG, FT); }
+  if (o.FA) { kraft(s, x2, yB - 8, x2, yF1 + 3); T(s, x2 - 14, yF1 + 40, o.FA, { ...FT, 'text-anchor': 'end' }); }
+  T(s, xD - 6, yH + 38, 'D', { 'font-weight': 600 });
+  return s;
+}
+
 /** Gasblase steigt im See auf. Die Kugeln stehen im Verhältnis der Volumen (Radius ~ ∛V). */
 export function blase(o: { V1: number; V2: number; h: string; a: [string, string]; b: [string, string]; pamb?: string }): S {
   const s = bild('Gasblase steigt im See vom Grund an die Oberfläche', 340);
