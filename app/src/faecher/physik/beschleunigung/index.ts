@@ -4,6 +4,7 @@ import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
 import { AUFGABEN_FAHRWIDERSTAND } from './fahrwiderstand';
+import { ABWECHSLUNG } from './abwechslung';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 34 (Kräftearten).
 export const beschleunigungGewichtskraft: Kapitel = {
@@ -16,6 +17,7 @@ export const beschleunigungGewichtskraft: Kapitel = {
     { name: 'Reibgrenze', f: eq(w('a_max') + ' = μ_H · g'), g: 'grösste Verzögerung, ohne dass Ladung rutscht oder Räder blockieren. Die Masse kürzt sich' },
     { name: 'Weg aus Geschwindigkeit', f: eq('s = ' + w('v') + '² : (2 · ' + w('a') + ')'), g: 'Bremsweg bis zum Stillstand. Doppelte Geschwindigkeit → vierfacher Weg' },
     { name: 'Zwei Massen am Seil', f: eq(w('a') + ' = (m_H · g − μ · m_W · g) : (m_W + m_H)'), g: 'm_H hängt, m_W gleitet. Seilkraft F_S = m_H · (g − a)' },
+    { name: 'Zwei Massen über einer Rolle', f: eq(w('a') + ' = (m_1 − m_2) · g : m_ges'), g: 'm_1 schwerer, m_2 leichter. m_ges = alles, was sich mitbewegt (auch Seil und Rolle). Auf der Rampe zieht statt m_2 · g die Hangabtriebskraft F_H = m · g · sin α' },
     { name: 'Beschleunigung', f: eq(w('a') + ' = Δv : Δt'), g: 'Δv in m/s, Δt in s. Im v-t-Diagramm ist a die Steigung der Linie' },
     { name: 'Gewichtskraft', f: eq(f('F_G') + ' = m · g'), g: 'g = 9,81 m/s² auf der Erde, 1,62 m/s² auf dem Mond. m in kg' },
     { name: 'Seilkraft beim Anheben', f: eq(f('F_S') + ' = m · (g + a)'), g: 'a nach oben: das Seil trägt mehr. a nach unten: F_S = m · (g − a)' },
@@ -32,5 +34,5 @@ export const beschleunigungGewichtskraft: Kapitel = {
     { id: 'kombi', title: 'Gewichtskraft und Beschleunigung zusammen', ziel: 'Du setzt F_G und F_a zusammen: Seilkraft beim Aufzug und Haltekraft der Ladung beim Bremsen.', hilfreich: ['kraftgesetz', 'gewicht'] },
   ],
   erkl: ERKL['beschleunigung'],
-  aufgaben: [...AUFGABEN, ...RB, ...AUFGABEN_FAHRWIDERSTAND],
+  aufgaben: [...AUFGABEN, ...RB, ...AUFGABEN_FAHRWIDERSTAND, ...ABWECHSLUNG],
 };

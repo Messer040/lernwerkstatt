@@ -16,11 +16,7 @@ import { plattenBlock } from '../src/faecher/zeichnung/ansichten/klausur-bilder'
 import { gpsZeichnungLesen } from '../src/faecher/zeichnung/gps-zeichnung-lesen';
 import type { Kapitel } from '../src/core/types';
 
-<<<<<<< HEAD
-const KAPITEL: Kapitel[] = [normteile, normbezeichnungen, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen, ansichten, zeichnungenLesen];
-=======
-const KAPITEL: Kapitel[] = [normteile, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen, ansichten, gpsZeichnungLesen];
->>>>>>> 53a526b (GPS: Probeklausur 30 P (gpk1–gpk10))
+const KAPITEL: Kapitel[] = [normteile, normbezeichnungen, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen, ansichten, zeichnungenLesen, gpsZeichnungLesen];
 const zahl = (a: unknown) => (a as { v: number }).v;
 
 describe('Probeklausuren Zeichnung', () => {

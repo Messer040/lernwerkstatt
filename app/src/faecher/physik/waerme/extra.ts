@@ -39,6 +39,11 @@ export const FORMELN: Record<string, string[]> = {
   wa37: ['Δl = α_l · l_1 · Δt'],
   wa38: ['t = t_V + Δt'],
   wa39: ['ΔV = α_V · V_1 · Δt', 'Δh = ΔV : A'],
+  wa40: ['α_l = Δl : (l_1 · Δt)'],
+  wa41: ['Q = c · m · Δt', 't_1 = t_M + Q : (c · m)'],
+  wa42: ['m = π · d² : 4 · l · ρ', 'Q = c · m · Δt', 'n = Q_Öl : (η · c · m · Δt)'],
+  wa43: ['Q = c · m · Δt', 'Q = q · m', 't = Q : P'],
+  wa44: ['Q = P · t', 'V = Q : (η · H_i)'],
 };
 
 const w = (id: string, quelle: string, art: Wissen['art'], titel: string, text: string, o: Partial<Wissen> = {}): Wissen => ({
