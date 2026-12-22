@@ -675,7 +675,14 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     ro10: ['e_x = (Wert 0° − Wert 180°) : 2', 'e = √(e_x² + e_y²)', 'f = 2 · e'],
   },
   'zeichnung/ebenen': {
-    // GPS: Rundum und Ebenen-Indikatoren
+    // GPS: Ringsum und Ebenen-Indikatoren
+    eb1: [],
+    eb3: ['R_max = R + t : 2', 'R_min = R − t : 2'],
+    eb6: ['Abweichung = grösster Wert − kleinster Wert'],
+    eb8: ['Δ_max = t'],
+    eb9: ['l = l_1 + l_2 + … + π · R : 2 (je Viertelkreis)'],
+    eb10: ['Abweichung = grösster Wert − kleinster Wert', 'Anstieg = t_Teil · L : l_Teil'],
+    eb11: ['x_Ende = a + b', 'Abweichung = grösster Wert − kleinster Wert'],
   },
   'zeichnung/geotol': {
     t2: [],
