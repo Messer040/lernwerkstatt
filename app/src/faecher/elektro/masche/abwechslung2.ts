@@ -207,7 +207,7 @@ const T16: Task = task<E16>({
   loesung: (p) => {
     const w = w16(p), s = p.a + p.b, d = p.a - p.b;
     return [
-      `Formel ohne Zahlen: ${eq(`${l('U01')} + ${l('U02')} = R · ${m('I_gleich')}`)} und ${eq(`${l('U01')} − ${l('U02')} = R · ${m('I_entgegen')}`)}`,
+      `Formel ohne Zahlen: ${eq(`${l('U01')} + ${l('U02')} = R · ${m('I1')}`)} und ${eq(`${l('U01')} − ${l('U02')} = R · ${m('I2')}`)} (I1 = erste, I2 = zweite Messung)`,
       `a) ${eq(`R = ${p.r.join(' + ')} = ${om(w.R)}`)}, ${eq(`${l('ΣU0')} = ${om(w.R)} · ${fmt(w.plus / 1000, 3)} A = ${l(V(s))}`)}`,
       `b) ${eq(`${l('ΣU0')} = ${om(w.R)} · ${fmt(w.minus / 1000, 3)} A = ${l(V(d))}`)}`,
       `c) Beide addieren: ${eq(`2 · ${l('U01')} = ${V(s)} + ${V(d)} = ${V(s + d)}`)}, also ${eq(l(`U01 = ${V(p.a)}`))}`,

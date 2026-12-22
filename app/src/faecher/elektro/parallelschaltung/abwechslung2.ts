@@ -30,7 +30,7 @@ const T57: Task = task<P57>({
   text: (p) => {
     const w = w57(p);
     return `Ein Härteofen hat drei Heizstäbe. Sie sind parallel geschaltet, jeder hat einen eigenen Schalter. Die Spannung ist ${l('U = 230 V')}. Der Ofen wird nicht mehr richtig heiss. Die Elektrofachkraft kann nur den Gesamtstrom in der Zuleitung messen. Sie schaltet immer zwei Stäbe zusammen ein.` +
-      tab(['', 'Stab 1', 'Stab 2', 'Stab 3'], [['R laut Typenschild', ...w.nenn.map((x) => om(x))]]) +
+      tab(['', 'Stab 1', 'Stab 2', 'Stab 3'], [['R (Schild)', ...w.nenn.map((x) => om(x))]]) +
       tab(['Eingeschaltet', 'Gesamtstrom'], [['Stab 1 und 2', A(w.i12)], ['Stab 1 und 3', A(w.i13)], ['Stab 2 und 3', A(w.i23)]]) +
       `a) Wie gross sind die Teilströme ${f('I1')}, ${f('I2')} und ${f('I3')}? b) Welcher Stab ist defekt? c) Welchen Widerstand hat dieser Stab jetzt?`;
   },
@@ -143,8 +143,11 @@ const RHO_K = 0.49;
 type P59 = { d: number; l1: number; l2: number; o: number[][] };
 export const heizdraht = (d: number, len: number) => (RHO_K * len) / ((Math.PI * d * d) / 4);
 const T59: Task = task<P59>({
-  id: 'p59', karte: 'ersatz', stufe: 3, familie: 'kette', title: 'Heizmatte mit zwei Drähten', src: 'Kreativ · Schaltplan selbst zeichnen · ρ nach Tabellenbuch Metall S. 124',
-  gen: erst<P59>({ d: 0.5, l1: 4, l2: 6, o: [[0, 2, 1]] }, () => ({ d: pick([0.4, 0.5, 0.6]), l1: pick([3, 4, 5]), l2: pick([6, 8]), o: ord(3) })),
+  id: 'p59', karte: 'ersatz', stufe: 2, familie: 'kette', title: 'Heizmatte mit zwei Drähten', src: 'Kreativ · Schaltplan selbst zeichnen · ρ nach Tabellenbuch Metall 2022, S. 124',
+  gen: erst<P59>({ d: 0.5, l1: 4, l2: 6, o: [[0, 2, 1]] }, () => {
+    const [d, l1] = pick([[0.4, 3], [0.4, 4], [0.4, 5], [0.5, 4], [0.5, 5], [0.6, 5]]); // höchstens etwa 16 W pro m, sonst glüht die Matte
+    return { d, l1, l2: pick([6, 8]), o: ord(3) };
+  }),
   text: (p) => `Du baust eine Heizmatte. Darin liegen zwei Drähte aus Konstantan, beide mit ${l(`d = ${fmt(p.d)} mm`)}. Draht 1 ist ${l(p.l1 + ' m')} lang, Draht 2 ist ${l(p.l2 * 100 + ' cm')} lang. Sie berühren sich nicht. Beide Anfänge sind am Pluspol angeschlossen, beide Enden am Minuspol. Die Spannung ist ${l('U = 24 V')}. Mach zuerst eine Skizze. Der spezifische Widerstand fehlt: Hol ihn im Tabellenbuch (Stoffwerte von festen Stoffen, bei 20 °C). a) ρ von Konstantan? b) R1? c) R2? d) Ersatzwiderstand R? e) Gesamtstrom ${m('I')}? f) Welcher Draht gibt mehr Wärme ab?`,
   asks: (p) => {
     const R1 = heizdraht(p.d, p.l1), R2 = heizdraht(p.d, p.l2), R = parallelR(R1, R2);
@@ -241,7 +244,7 @@ const T60: Task = task<P60>({
       `Formel ohne Zahlen: ${eq(f('I1') + ' = ' + l('U') + ' : R1')} und ${eq(m('I') + ' = ' + f('I1') + ' + ' + f('I2') + ' + ' + f('I3'))}`,
       `a) ${eq(`${m('I')} = ${w.i.map((x, k) => `24 V : ${om(p.r[k])}`).join(' + ')} = ${w.i.map((x) => A(x, 3)).join(' + ')} = ${m(A(w.vor, 3))}`)}`,
       `b) Vor dem Bruch ${an.length === 1 ? 'hängt' : 'hängen'} ${an.map((k) => `L${k + 1}`).join(' und ')}. Nur dort ist der Stromkreis noch geschlossen: <b>${an.length === 1 ? 'Nur L1 leuchtet' : 'L1 und L2 leuchten'}</b>, gleich hell wie vorher.`,
-      `c) ${eq(`${m('I')} = ${an.map((k) => A(w.i[k], 3)).join(' + ')} = ${m(A(w.nach, 3))}`)}`,
+      `c) ${eq(`${m('I')} = ${an.map((k) => `24 V : ${om(p.r[k])}`).join(' + ')} = ${m(A(w.nach, 3))}`)}`,
       'd) L3 hat nur noch mit einem Pol Verbindung. Man misst <b>0 V</b>.',
       'Praxis: Alle Lampen hinter einer Stelle sind dunkel, alle davor leuchten. Dann liegt der Fehler genau dazwischen.',
     ];

@@ -61,7 +61,7 @@ const T15: Task = task<S15>({
     return [
       `Formel ohne Zahlen: ${eq('R2L = R2 · RL : (R2 + RL)')} und ${eq(`${f('U2L')} = ${l('U')} · R2L : (R1 + R2L)`)}`,
       `a) ${eq(`${f('U1')} = ${V(p.U)} − ${V(w.u20)} = ${V(p.U - w.u20)}`)}, ${eq(`R2 = R1 · ${f('U2')} : ${f('U1')} = ${kO(p.r1)} · ${V(w.u20)} : ${V(p.U - w.u20)} = <b>${kO(p.r2)}</b>`)}`,
-      tab(['RL', 'R2L', 'gerechnet', 'abgelesen'], p.rl.map((x, i) => [kO(x), kO(par(p.r2, x)), V(w.u[i]), i === p.z ? `<b>${V(w.zeigt[i])}</b>` : V(w.zeigt[i])])),
+      tab(['RL', 'R2L', 'soll', 'abgelesen'], p.rl.map((x, i) => [kO(x), kO(par(p.r2, x)), V(w.u[i]), i === p.z ? `<b>${V(w.zeigt[i])}</b>` : V(w.zeigt[i])])),
       `b) Falsch ist die Zeile mit <b>RL = ${kO(p.rl[p.z])}</b>.`,
       `c) ${eq(`${f('U2L')} = ${V(p.U)} · ${kO(g)} : (${kO(p.r1)} + ${kO(g)}) = ${f(V(w.u[p.z]))}`)}`,
       'Merke: Je kleiner RL, desto tiefer sinkt die Spannung am Abgriff.',
@@ -128,7 +128,7 @@ const T16: Task = task<S16>({
       `Formel ohne Zahlen: ${eq(`R2L = R1 · ${f('U2L')} : (${l('U')} − ${f('U2L')})`)} und ${eq('1 : RL = 1 : R2L − 1 : R2')}`,
       `a) Die gekrümmte Kurve ist mit Last: <b>Kurve ${mit}</b>.`,
       `b) Bei 50 % abgelesen: ${eq(f(`U2L = ${V(u)}`))}, ohne Last wären es ${V(p.U / 2)}.`,
-      `c) ${eq(`R1 = R2 = ${kO(p.R)} : 2 = ${kO(h)}`)}, ${eq(`R2L = ${kO(h)} · ${V(u)} : ${V(p.U - u)} = <b>${fmt(g, 3)} kΩ</b>`)}`,
+      `c) In der Mitte sind R1 und R2 gleich: ${eq(`${kO(p.R)} : 2 = ${kO(h)}`)}. ${eq(`R2L = ${kO(h)} · ${V(u)} : ${V(p.U - u)} = <b>${fmt(g, 3)} kΩ</b>`)}`,
       `d) ${eq(`1 : RL = 1 : ${fmt(g, 3)} kΩ − 1 : ${fmt(h)} kΩ`)} → ${eq(`RL = <b>${fmt(rl)} kΩ</b>`)}`,
       'e) Bei <b>0 % und 100 %</b>. Ganz unten ist die Last kurzgeschlossen (0 V). Ganz oben liegt sie direkt an U.',
     ];
@@ -187,10 +187,11 @@ const RHO_K = 0.49;
 type S18 = { U: number; U2: number; d: number; o: number[][] };
 export const messdraht = (d: number, len = 1) => (RHO_K * len) / ((Math.PI * d * d) / 4);
 const T18: Task = task<S18>({
-  id: 'st18', karte: 'poti', stufe: 2, familie: 'umgekehrt', title: 'Potentiometer aus einem Draht', src: 'Kreativ · Skizze selbst machen · ρ nach Tabellenbuch Metall S. 124',
+  id: 'st18', karte: 'poti', stufe: 2, familie: 'umgekehrt', title: 'Potentiometer aus einem Draht', src: 'Kreativ · Skizze selbst machen · ρ nach Tabellenbuch Metall 2022, S. 124',
   gen: erst<S18>({ U: 4.5, U2: 1.8, d: 0.3, o: [[1, 2, 0]] }, () => {
-    const [U, U2] = pick([[4.5, 1.8], [3, 0.9], [4.5, 2.7], [3, 1.2], [6, 1.5], [6, 4.2]]);
-    return { U, U2, d: pick([0.3, 0.4]), o: ord(3) };
+    // Dünner Draht, kleine Spannung: Er bleibt handwarm, man fasst ihn mit der Messleitung an.
+    const [U, U2] = pick([[4.5, 1.8], [3, 0.9], [4.5, 2.7], [3, 1.2], [3, 0.75], [4.5, 0.9]]);
+    return { U, U2, d: pick([0.2, 0.3]), o: ord(3) };
   }),
   text: (p) => `Du spannst einen blanken Draht aus Konstantan der Länge nach auf ein Lineal, von 0 cm bis 100 cm. Der Draht hat ${l(`d = ${fmt(p.d)} mm`)}. Bei 0 cm ist der Minuspol angeschlossen, bei 100 cm der Pluspol. Die Spannung ist ${l('U = ' + V(p.U))}. Ein Voltmeter hängt mit einer Leitung am Minuspol. Mit der zweiten Leitung fährst du dem Draht entlang. Das Voltmeter braucht fast keinen Strom. Mach zuerst eine Skizze. a) Bei welcher Marke auf dem Lineal zeigt es ${f(V(p.U2))}? b) Hol den spezifischen Widerstand ρ von Konstantan im Tabellenbuch (Stoffwerte von festen Stoffen, bei 20 °C). c) Wie gross ist der Widerstand R des ganzen Drahts? d) Welcher Strom ${m('I')} fliesst im Draht? e) Du nimmst einen dickeren Draht. Was passiert mit der Marke aus a)?`,
   asks: (p) => {
