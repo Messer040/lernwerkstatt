@@ -36,7 +36,11 @@ export function lager(o: { fehler?: LFehler; masse?: [string, string, string] } 
   pfad(s, `M${xE},${cy} L${xE},${yW + 8} L${xE + 8},${yW} L${xn},${yW} L${xn},${yW + 9} L${x1},${yW + 9} L${x1},${yW} L${x2},${yW} L${x2},${yW - 32} L500,${yW - 32} C488,${yW} 512,${yW + 50} 500,${cy}`, f === 'welle' ? hf : '#fff', B);
   lin(s, xE + 8, yW, xE + 8, cy); lin(s, xn, yW + 9, xn, cy); lin(s, x1, yW + 9, x1, cy); lin(s, x2, yW, x2, cy);
   // Gehäuse: Sitz für den Aussenring, Schulter rechts
-  if (!o.masse) pfad(s, `M200,${yL - 62} L470,${yL - 62} L470,${yL + 18} L${x2},${yL + 18} L${x2},${yL} L200,${yL} Z`, f === 'gehaeuse' ? hl : hr);
+  if (!o.masse) {
+    pfad(s, `M200,${yL - 62} L470,${yL - 62} L470,${yL + 18} L${x2},${yL + 18} L${x2},${yL} L200,${yL} Z`, f === 'gehaeuse' ? hl : hr);
+    // Bohrungskante an beiden Stirnseiten bis zur Welle (TB S. 74)
+    lin(s, 200, yL, 200, yW); lin(s, 470, yL + 18, 470, yW - 32);
+  }
   // Lager: Innen- und Aussenring gleich schraffiert, Kugel weiss
   const rk = 31, ym = (yL + yW) / 2, ring = 35, xm = (x1 + x2) / 2;
   pfad(s, `M${x1},${yL} L${x2},${yL} L${x2},${yL + ring} L${x1},${yL + ring} Z`, hl);
@@ -64,6 +68,7 @@ export function rwdrSinnbild(oel: 'links' | 'rechts'): S {
   pfad(s, `M240,30 L400,30 L400,${yB} L240,${yB} Z`, h);
   pfad(s, `M70,${cy} L70,${yW} L570,${yW} L570,${cy}`, '#fff', 0);
   lin(s, 70, yW, 570, yW);
+  for (const x of [240, 400]) lin(s, x, yB, x, yW); // Bohrungskante an beiden Stirnseiten des Gehäuses (TB S. 74)
   pfad(s, `M70,${yW} C58,${yW + 25} 82,${yW + 50} 70,${cy}`, 'none', N); pfad(s, `M570,${yW} C558,${yW + 25} 582,${yW + 50} 570,${cy}`, 'none', N);
   // Sinnbild: Rechteck breit, Diagonalkreuz schmal
   pfad(s, `M${xa},${yB} L${xb},${yB} L${xb},${yW} L${xa},${yW} Z`, '#fff');
