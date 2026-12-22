@@ -23,8 +23,8 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 | S4 | Elektro: Schaltung selbst skizzieren, ρ Kupfer nach Tabellenbuch | Test Parallelschaltung nach den Ferien | in Arbeit (22.12. 12:13, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (10 Agenten)») |
 | S5 | Darstellende Geometrie (TopDesign Kap. 14–15) | evtl. Stoff bis zur Teilprüfung | in Arbeit (22.12. 12:26, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (10 Agenten)») |
 | S6 | Physik-Reste Druck und Leistung | Lücken aus dem Niveau-Check | in Arbeit (22.12. 12:26, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (10 Agenten)») |
-| S7 | GPS-Probeklausur (30 P) | Teilprüfung, neue GPS-Kapitel üben | gebaut 22.12., siehe Chat «LW GPS-Probeklausur» in LAUFEND.md |
-| S8 | Fehlende Kanten in offenen Bohrungen (rund 17 Kapitel) | Bilder zeigen den Schnitt falsch, Teilprüfung | offen |
+| S7 | GPS-Probeklausur (30 P) | Teilprüfung, neue GPS-Kapitel üben | erledigt 22.12. (geprüft) |
+| S8 | Fehlende Kanten in offenen Bohrungen (rund 17 Kapitel) | Bilder zeigen den Schnitt falsch, Teilprüfung | in Arbeit (22.12. 12:48, Chat «LW S8 Stirnkanten (3 Agenten)») |
 
 Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
 
