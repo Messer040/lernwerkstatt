@@ -79,7 +79,7 @@ const WSQ24: Task = task<P24>({
   fehler: (p) => { const w = w24(p); return [
     { ask: 0, v: (p.RN * (1000 - p.a)) / p.a, msg: 'Verhältnis verkehrt. R_x liegt oben, also gehört dazu das obere Drahtstück a.' },
     { ask: 0, v: (p.RN * p.a) / 1000, msg: 'Nicht durch die ganze Länge teilen. R_N gehört zum unteren Stück: 1000 mm − a.' },
-    { ask: 1, v: 0.0178, msg: '0,0178 steht im Rechenbuch. Gerechnet wird mit dem Tabellenbuch.' },
+    { ask: 1, v: 0.0178 /* Rechenbuch */, msg: '0,0178 steht im Rechenbuch. Gerechnet wird mit dem Tabellenbuch.' },
     { ask: 2, v: w.L / 2, msg: 'Hier gibt es keinen Hin- und Rückleiter. Der Draht liegt nur einmal im Kreis.' },
   ]; },
   tipps: () => ['0 V heisst: Beide Zweige teilen die Spannung im gleichen Verhältnis.', 'Beim Messdraht ist der Widerstand proportional zur Länge: R_x : R_N = a : (1000 mm − a).', 'Länge aus R = ρ · l : A umstellen: l = R · A : ρ. Die Spannung U brauchst du nicht.'],

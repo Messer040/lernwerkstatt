@@ -152,7 +152,7 @@ type P24 = { r: R4[]; P: number; g: string };
 const RE24: Task = task<P24>({
   id: 're24', karte: 'strom', stufe: 2, familie: 'umgekehrt', title: 'Datenblatt: Welches Relais passt?', src: `${EIGEN}, eigenes Datenblatt`,
   gen: erst<P24>({ r: ['kontakt', 'strom', 'gut', 'spannung'], P: 1.6, g: 'Heizstab' }, () => ({ r: mischen(['gut', 'kontakt', 'strom', 'spannung'] as R4[]), P: pick([1.4, 1.6, 1.8, 2]), g: pick(['Heizstab', 'Heizlüfter', 'Trockenofen']) })),
-  text: (p) => `Eine Maschinensteuerung soll über ein Relais einen ${p.g} mit ${fmt(p.P)} kW an 230 V schalten. Der Ausgang der Steuerung liefert normal 24 V, im schlechtesten Fall nur ${l('20 V')}. Er darf höchstens mit ${m('40 mA')} belastet werden. Im Lager gibt es vier Relais mit einer Spule für 24 V. U_an = ab hier zieht es sicher an. I_Kontakt = so viel darf höchstens durch den Kontakt fliessen.${tab(['Typ', 'R<sub>Sp</sub>', 'U<sub>an</sub>', 'I<sub>Kontakt</sub>'], p.r.map((r, i) => ['ABCD'[i], `${DB[r][0]} Ω`, `${fmt(DB[r][1])} V`, `${DB[r][2]} A`]))}a) Welcher Strom fliesst durch den Kontakt? b) Welchen Strom braucht die Spule von Typ ${'ABCD'[p.r.indexOf('strom')]} bei 24 V? c) Welches Relais passt? d) Welche Leistung nimmt die Spule dieses Relais bei 24 V auf?`,
+  text: (p) => `Eine Maschinensteuerung soll über ein Relais einen ${p.g} mit ${fmt(p.P)} kW an 230 V schalten. Der Ausgang der Steuerung liefert normal 24 V, im schlechtesten Fall nur ${l('20 V')}. Er darf höchstens mit ${m('40 mA')} belastet werden. Im Lager gibt es vier Relais mit einer Spule für 24 V. U_an = ab hier zieht es sicher an. I_max = so viel darf höchstens durch den Kontakt fliessen.${tab(['Typ', 'R<sub>Sp</sub>', 'U<sub>an</sub>', 'I<sub>max</sub>'], p.r.map((r, i) => ['ABCD'[i], `${DB[r][0]} Ω`, `${fmt(DB[r][1])} V`, `${DB[r][2]} A`]))}a) Welcher Strom fliesst durch den Kontakt? b) Welchen Strom braucht die Spule von Typ ${'ABCD'[p.r.indexOf('strom')]} bei 24 V? c) Welches Relais passt? d) Welche Leistung nimmt die Spule dieses Relais bei 24 V auf?`,
   asks: (p) => [
     { k: 'a) I Kontakt', unit: 'A', v: (p.P * 1000) / 230 },
     { k: `b) I Spule Typ ${'ABCD'[p.r.indexOf('strom')]}`, unit: 'mA', v: 24000 / DB.strom[0], d: 1 },
@@ -171,7 +171,7 @@ const RE24: Task = task<P24>({
   ],
   tipps: () => ['Trenne zwei Stromkreise: Spule (24 V, kleiner Strom) und Kontakt (230 V, grosser Strom).', 'Drei Prüfungen: Kontaktstrom, Spulenstrom bei 24 V, Anzugspannung bei 20 V.', 'Streiche jeden Typ, der bei einer Prüfung durchfällt.'],
   loesung: (p) => { const t = (r: R4) => 'ABCD'[p.r.indexOf(r)], I = (p.P * 1000) / 230; return [
-    `Formel ohne Zahlen: ${eq(`${m('I_Kontakt')} = P : U`)} und ${eq(`${m('I_Spule')} = ${l('U')} : R_Sp`)}`,
+    `Formel ohne Zahlen: ${eq(`${m('I')} = P : U`)} und ${eq(`${m('I_Sp')} = ${l('U')} : R_Sp`)}`,
     `a) ${eq(`I = ${fmt(p.P * 1000, 0)} W : 230 V = <b>${fmt(I)} A</b>`)}`,
     `b) ${eq(`I = 24 V : 370 Ω = 0,0649 A = <b>64,9 mA</b>`)}, zu viel für den Ausgang`,
     `c) Typ ${t('kontakt')} fällt weg (Kontakt 5 A), Typ ${t('strom')} fällt weg (Spulenstrom), Typ ${t('spannung')} fällt weg (braucht 21,5 V). Es bleibt <b>Typ ${t('gut')}</b>: 10 A, ${eq('24 V : 960 Ω = 25 mA')}, zieht ab 18 V an.`,
