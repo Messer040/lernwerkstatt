@@ -112,7 +112,7 @@ const KE17: Task = task<P17>({
       `Aus ${fmt(p.F1 - p.F2)} N am Riemen werden ${fmt(w.F, 0)} N an der Passfeder. Der kleine Hebelarm macht die Kraft gross.`,
     ];
   },
-  loesungsbild: (p) => { const w = w17(p); return verbindung({ form: 'A', l: `l = ${p.l}`, ltr: `l − b = ${p.l - w.b}`, h: `h = ${w.h}`, t1: `t_1 = ${fmt(w.t1)}`, Fu: 'F_u' }); },
+  loesungsbild: (p) => { const w = w17(p); return verbindung({ form: 'A', l: `l = ${p.l}`, ltr: `l − b = ${p.l - w.b}`, h: `h = ${w.h}`, Fu: 'F_u' }); },
 });
 
 // ---------- ke18: Prüfprotokoll einer Handwinde ----------

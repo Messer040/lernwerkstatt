@@ -138,9 +138,9 @@ const w38 = (p: P38) => {
 const vz = (v: number) => (v < 0 ? '−' : '+') + fmt(Math.abs(v), 0);
 const A38: Task = task<P38>({
   id: 'a38', karte: 'komponenten', stufe: 3, familie: 'fehler', title: 'Komponenten-Tabelle prüfen: Eine Zeile ist falsch', src: 'Kreativ · Fehler finden (Tabellenbuch S. 33, Kraftkomponenten)',
-  gen: erst<P38>({ F: [500, 300, 400, 250], w: [20, 80, 140, 300], z: 2 }, () => {
+  gen: erst<P38>({ F: [500, 300, 400, 250], w: [20, 80, 140, 260], z: 2 }, () => {
     for (;;) {
-      const p = { F: [pick([400, 500, 600]), pick([200, 300, 350]), pick([300, 400, 450]), pick([200, 250, 300])], w: [pick([10, 20, 35]), pick([70, 80]), pick([140, 150, 160, 210, 220]), pick([290, 300, 310])], z: pick([0, 2, 3]) };
+      const p = { F: [pick([400, 500, 600]), pick([200, 300, 350]), pick([300, 400, 450]), pick([200, 250, 300])], w: [pick([10, 20, 35]), pick([70, 80]), pick([140, 150, 160, 210, 220]), pick([250, 255, 260])], z: pick([0, 2, 3]) };
       const w = w38(p);
       if (Math.abs(w.X) > 120 && Math.abs(w.Y) > 120 && Math.abs(w.Xf) > 30) return p;
     }

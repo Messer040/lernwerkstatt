@@ -1,5 +1,5 @@
 // Bilder zu «Abwechslung Runde 2», Kapitel Kräfte zerlegen (z32–z35). Eigene Motive.
-// Referenzen Bildkatalog: K0505/K0506 (Keil und Krafteck), K0427 ff. (Kranausleger), TB S. 228 (Ringschraube, zweisträngig).
+// Referenzen Bildkatalog: K0505/K0506 (Keil und Krafteck), K0435 (Kranausleger), TB S. 228 (Ringschraube, zweisträngig).
 import { C, LB, blatt, boden, bolzen, el, kraft, kraftWinkel, line, mittellinie, seil, stab, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;

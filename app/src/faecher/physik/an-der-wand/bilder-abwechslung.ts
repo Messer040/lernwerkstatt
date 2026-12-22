@@ -1,5 +1,5 @@
 // Bilder zu «Abwechslung Runde 2», Kapitel An der Wand (w14–w17). Eigene Motive.
-// Referenzen Bildkatalog: K0774 ff. (Kräfteskizzen Arbeitsbuch S. 216), K0506 (Krafteck als Pfeildreieck).
+// Referenzen Bildkatalog: K0776, K0777 (Kräfteskizzen Arbeitsbuch), K0506 (Krafteck als Pfeildreieck).
 import { C, LB, blatt, boden, el, kraft, line, massH, massV, resultierende, stab, txt } from '../../../core/draw/svg';
 import * as D from '../../mathe/diagramme/bilder';
 
@@ -16,7 +16,7 @@ export function dreiKraefte(p: { al: number; t: number }) {
   const x = xF + (xW - xF) * p.t, y = yG + (yT - yG) * p.t, gr = { stroke: C.GRAU, 'stroke-dasharray': '6 5' };
   line(s, 60, yT, xW, yT, gr); line(s, x, yT - 24, x, y, gr); line(s, xF, yG, x, yT, gr);
   s.append(el('circle', { cx: x, cy: yT, r: 5, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
-  txt(s, x - 10, yT - 12, 'P', { ...T, 'font-weight': 700, 'text-anchor': 'end' });
+  txt(s, x - 14, yT + 24, 'P', { ...HALO, 'font-weight': 700, 'text-anchor': 'end' });
   const len = Math.min(64, yG - y - 6);
   kraft(s, x, y, x, y + len, '', 0, 0);
   txt(s, x + 10, y + len, 'F_G', { ...HALO, fill: C.F, 'font-weight': 600 });
@@ -64,7 +64,7 @@ export function wandkraft(p: { F0: number; F5: number; max: number }, loes = fal
     y: { max: p.F5 > 300 ? 400 : 300, schritt: 50, zeichen: 'F_W', einheit: 'N', teil: 5 },
     h: 460,
     kurven: [{ f: F, farbe: C.F }],
-    punkte: loes ? [{ x: 0, y: p.F0, t: 'nur Leiter', lage: 'or' }, { x: 3, y: F(3), ablesen: true, t: 's = 3 m', lage: 'ol' }, { x, y: p.max, ablesen: true, t: 'Grenze', lage: 'ol' }] : [],
+    punkte: loes ? [{ x: 0, y: p.F0, t: 'nur Leiter', lage: 'ur' }, { x: 3, y: F(3), ablesen: true, t: 's = 3 m', lage: x > 3 ? 'ur' : 'ol' }, { x, y: p.max, ablesen: true, t: 'Grenze', lage: x > 3 ? 'ol' : 'ur' }] : [],
     titel: 'Wandkraft über der Stelle der Person',
   });
 }

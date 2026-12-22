@@ -59,7 +59,7 @@ const W14: Task = task<P14>({
       `c) ${eq(f('F_B') + ` ≈ ${fmt(w.FB / 10, 0)} mm · 10 N/mm = ` + f(`<b>${fmt(w.FB, 0)} N</b>`))}`,
       'd) Tabellenbuch, Holz/Holz, Haftreibung trocken: <b>μ = 0,50</b>',
       `e) Nötig ist ${eq(`μ = ${f('F_W')} : ${f('F_G')} = ${fmt(w.t, 2)}`)}. Das ist ${w.t < MUE ? 'kleiner' : 'grösser'} als 0,50: Die Leiter <b>${w.t < MUE ? 'bleibt stehen' : 'rutscht weg'}</b>.`,
-      'Warnung: Reibungszahlen sind nur Richtwerte. In der Praxis immer etwa 70° anstellen und die Leiter sichern.',
+      'Warnung: Reibungszahlen sind nur Richtwerte. In der Praxis die Leiter steil genug anstellen und immer sichern.',
     ];
   },
   loesungsbild: (p) => A.dreiKraefte({ al: p.al, t: p.s / LL }),
