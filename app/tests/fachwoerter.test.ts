@@ -1,19 +1,15 @@
 // Fachwörter-Trainer: Qualität der Wortlisten (docs/FACHWOERTER.md).
 import { describe, expect, it } from 'vitest';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import type { Gruppe } from '../src/faecher/fachwoerter/bau';
 
-const dir = path.join(__dirname, '../src/faecher/fachwoerter');
-const dateien = fs.readdirSync(dir).filter((d) => d.endsWith('.ts') && !['bau.ts', 'index.ts'].includes(d));
+const MODULE = import.meta.glob<{ GRUPPEN: Gruppe[] }>(['../src/faecher/fachwoerter/*.ts', '!**/bau.ts', '!**/index.ts'], { eager: true });
 const norm = (t: string) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/ß/g, 'ss');
 /** Wortstamm: erstes Wort ohne Klammer, ohne Endungen -en/-e/-n/-s/-ung. */
 const stamm = (w: string) => norm(w).replace(/\(.*?\)/g, '').trim().split(/[\s,/]+/)[0].replace(/(ung|en|e|n|s)$/, '');
 
 describe('Fachwörter', () => {
-  for (const d of dateien) {
-    describe(d, async () => {
-      const { GRUPPEN } = (await import(path.join(dir, d))) as { GRUPPEN: Gruppe[] };
+  for (const [d, { GRUPPEN }] of Object.entries(MODULE)) {
+    describe(d.split('/').pop()!, () => {
       it('Gruppen-IDs eindeutig, je mindestens 6 Wörter', () => {
         const ids = GRUPPEN.map((g) => g.id);
         expect(new Set(ids).size).toBe(ids.length);
