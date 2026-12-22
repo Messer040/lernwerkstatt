@@ -11,6 +11,7 @@
 //         npm run bildcheck -- --alle                     (bekannte Funde auch zeigen)
 //         npm run bildcheck -- --ausnahmen-neu   (schreibt alle heutigen Funde als Ausnahmen, nur bewusst benutzen)
 //         npm run bildcheck -- --schritte --kapitel dreh [--ids d1,d2]   (Schrittbilder der Bild-Erklärung statt Aufgabenbilder)
+//         npm run bildcheck -- --zufall --seeds 1,2,3,4,5   (ohne Buchwerte: erst() liefert sofort Zufallswerte)
 // Screenshots: je Bild ein PNG (<ordner>/<breite>/<kapitel>_<id>.png), nur für den ersten Startwert.
 //   Ohne --kapitel/--fach sind das über 2000 Bilder je Breite; besser mit Filter.
 // Bekannte Funde stehen in bildcheck/ausnahmen.json. Nur neue Funde lassen den Check scheitern.
@@ -45,6 +46,7 @@ const arg = (n, d) => {
 const seeds = String(arg('--seeds', '1,2,3')).split(',').map(Number);
 const screens = arg('--screens', '');
 const schritte = process.argv.includes('--schritte');
+const zufall = process.argv.includes('--zufall');
 const nurIds = String(arg('--ids', '')).trim();
 const neuSchreiben = process.argv.includes('--ausnahmen-neu');
 const nurKapitel = String(arg('--kapitel', '')).split(',').map((s) => s.trim()).filter(Boolean);
@@ -52,6 +54,10 @@ const nurFach = String(arg('--fach', '')).trim();
 const gefiltert = nurKapitel.length > 0 || !!nurFach;
 if (gefiltert && neuSchreiben) {
   console.error('--ausnahmen-neu geht nur ohne --kapitel/--fach (sonst würden fremde Ausnahmen gelöscht).');
+  process.exit(2);
+}
+if (zufall && neuSchreiben) {
+  console.error('--ausnahmen-neu geht nicht mit --zufall (sonst würden Ausnahmen der Buchwerte gelöscht).');
   process.exit(2);
 }
 /** Wartezeit für das Aufbauen der Galerie. Ganze Galerie unter Last (parallele Chats) braucht über 30 s. */
@@ -204,7 +210,7 @@ try {
     }
     for (const seed of seeds) {
       for (const { fach, kap } of teile) {
-        const filter = `${schritte ? '&schritte=1' : ''}${nurIds ? `&ids=${encodeURIComponent(nurIds)}` : ''}${fach ? `&fach=${encodeURIComponent(fach)}` : ''}${kap ? `&kapitel=${encodeURIComponent(kap)}` : ''}`;
+        const filter = `${schritte ? '&schritte=1' : ''}${zufall ? '&zufall=1' : ''}${nurIds ? `&ids=${encodeURIComponent(nurIds)}` : ''}${fach ? `&fach=${encodeURIComponent(fach)}` : ''}${kap ? `&kapitel=${encodeURIComponent(kap)}` : ''}`;
         await page.goto(`${url}#/galerie?seed=${seed}${filter}`);
         await page.waitForSelector('section.galerie', { timeout: WARTEN });
         const leer = await page.evaluate(() => !document.querySelector('figure.galerie-bild svg'));
@@ -257,10 +263,10 @@ if (neuSchreiben) {
 const neu = [...alle].filter(([k]) => !(k in ausnahmen));
 // Mit Filter nur Ausnahmen der geprüften Kapitel als «behoben» melden (Schlüssel: <kapitel>/<id>|typ).
 // Mit --fach allein ist die Kapitelliste unbekannt: dann keine «Behoben»-Meldung.
-const geprueft = (k) => (schritte || nurIds ? false : !gefiltert ? true : nurKapitel.some((kap) => k.startsWith(`${kap}/`)));
+const geprueft = (k) => (schritte || nurIds || zufall ? false : !gefiltert ? true : nurKapitel.some((kap) => k.startsWith(`${kap}/`)));
 const erledigt = Object.keys(ausnahmen).filter((k) => geprueft(k) && !alle.has(k));
 const zaehle = (typ) => [...alle.values()].filter((f) => f.typ === typ).length;
-console.log(`Bild-Check: ${anzahlBilder} Bilder, Startwerte ${seeds.join(',')}${gefiltert ? ` (nur ${[nurFach, ...nurKapitel].filter(Boolean).join(', ')})` : ''}`);
+console.log(`Bild-Check: ${anzahlBilder} Bilder, Startwerte ${seeds.join(',')}${zufall ? ' ohne Buchwerte' : ''}${gefiltert ? ` (nur ${[nurFach, ...nurKapitel].filter(Boolean).join(', ')})` : ''}`);
 console.log(`  Überlappung ${zaehle('ueberlappung')} · Schrift ${zaehle('schrift')} · ausserhalb ${zaehle('ausserhalb')} · Absatzkante ${zaehle('absatzkante')} · Fehler ${zaehle('fehler') + zaehle('js-fehler')}`);
 console.log(`  davon bekannt (ausnahmen.json): ${alle.size - neu.length}, neu: ${neu.length}`);
 if (erledigt.length) console.log(`  Behoben, bitte aus ausnahmen.json löschen: ${erledigt.length}\n    ${erledigt.join('\n    ')}`);

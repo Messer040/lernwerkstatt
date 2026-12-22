@@ -27,7 +27,7 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 | S8 | Fehlende Kanten in offenen Bohrungen (rund 17 Kapitel) | Bilder zeigen den Schnitt falsch, Teilprüfung | erledigt 22.12. (geprüft) |
 | S9 | Probe-Teilprüfung: 4 Blöcke zu 2 h, auf Papier, mit Musterlösung und Punkteraster | TP-Probelauf 09.04.2027, Teilprüfung 21./22.06.2027 | erledigt 22.12. (geprüft) |
 | S10 | Zeichnungs-Baukasten: selbst bemassen, Fehler antippen, Kanten ergänzen, Teilpunkte | Teilprüfung Zeichnungstechnik, mehr selber zeichnen | offen |
-| S11 | Bildkontrolle mit Zufallswerten und Schrift in alten Bildern (alle Kapitel) | Bild-Check sieht bei `erst()` nur feste Werte (52 Kapitel), Schrift am Handy oft 7–9 px | Schalter (Teil a, Schritt 1) in Arbeit (22.12. 15:13, Chat «LW S11 Prüf-Schalter»); Rest offen, erst wenn «Abwechslung Runde 2» und «Bild-Erklärungen Etappe 1» fertig sind |
+| S11 | Bildkontrolle mit Zufallswerten und Schrift in alten Bildern (alle Kapitel) | Bild-Check sieht bei `erst()` nur feste Werte (52 Kapitel), Schrift am Handy oft 7–9 px | Schalter fertig 22.12. 15:28 (geprüft); Rest offen, erst wenn «Abwechslung Runde 2» fertig ist; die Zeichnungskapitel erst nach «Bild-Erklärungen Etappe 2» |
 | S12 | TopDesign-Lücken: Probeklausuren Oberfläche und Darstellende Geometrie, neues Kapitel CAD/CAP | Teilprüfung, evtl. Stoff bis Kap. 15 | in Arbeit (22.12. 15:23, Chat «LW S12 TopDesign-Lücken») |
 
 Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
@@ -91,6 +91,6 @@ Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
 
 ### S11 Bildkontrolle und Schrift
 - **Vorher:** LAUFEND.md prüfen. Laufen «Abwechslung Runde 2» oder «Bild-Erklärungen» noch, nicht beginnen.
-- **Teil a:** Schalter im Bild-Check, der `erst()` ausschaltet, damit Zufallswerte geprüft werden. Danach alle Kapitel mit mehreren Startwerten, in Gruppen gleichzeitig. Funde beheben.
+- **Teil a:** Schalter ist fertig: `npm run bildcheck -- --zufall --seeds 1,2,3` (alle Kapitel in etwa 1 Minute, bis 4 Läufe gleichzeitig). Fundliste mit 14 Aufgaben: `grep -n "S11 Teil a" docs/VERBESSERUNGEN.md`. Nach «Abwechslung Runde 2» neu laufen lassen, Funde beheben.
 - **Teil b:** Schrift in alten Bildern bei 390 px messen, Liste der Bilder unter 9 px, von der kleinsten an anheben (Ziel 15–21 px im Bild). Agenten nach Fach aufteilen, nie zwei im gleichen Kapitel.
 - **Einzelheiten:** `grep -n "erst()\|Schrift in alten Bildern" docs/VERBESSERUNGEN.md`.
