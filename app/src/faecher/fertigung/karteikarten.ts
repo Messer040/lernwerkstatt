@@ -12,6 +12,7 @@ import * as UR from './urformen/bilder';
 import * as UM from './umformen/bilder';
 import * as UMV from './umformen/vertiefen-bilder';
 import * as CN from './cnc/bilder';
+import * as SL from './schleifen/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -250,5 +251,27 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Abkürzung MMS (Tabellenbuch: MMKS). Werkstück, Späne und Maschine bleiben trocken, keine Entsorgung von Emulsion.'),
     ...BEGRIFFE_GEWINDEDREHEN,
     ...PLATTEN_BEGRIFFE,
+  ],
+  schleifen: [
+    q('Wie heisst der Teil der Schleifscheibe, der die Körner festhält, bis sie stumpf sind?', 'Bindung',
+      'V Keramik, B Kunstharz, R Gummi, M Metall. Sie bestimmt die Härte der Scheibe.', { bild: () => SL.gefuege({ nummern: true }) }),
+    q('Wie heisst der Widerstand der Bindung gegen das Ausbrechen der Schleifkörner?', 'Härte der Schleifscheibe',
+      'Buchstaben A (am weichsten) bis Z (am härtesten).', { falle: 'Gemeint ist nicht die Härte des Korns.', merk: 'Harter Werkstoff → weiche Scheibe. Weicher Werkstoff → harte Scheibe.' }),
+    q('Wie heisst es, wenn stumpfe Körner splittern oder ausbrechen und neue scharfe nachkommen?', 'Selbstschärfung',
+      'Sie klappt nur, wenn die Härte der Scheibe zum Werkstoff passt.'),
+    q('Wie heisst die Kennzahl für die Korngrösse, z. B. F 60?', 'Körnung',
+      'Anzahl Maschen des Siebs auf 1 inch.', { falle: 'Grosse Zahl = feines Korn.' }),
+    q('Wie heisst das Verhältnis von Schnittgeschwindigkeit zu Werkstückgeschwindigkeit beim Schleifen?', 'Geschwindigkeitsverhältnis q',
+      'q = v_c : v_w, meist 30 bis 130.', { falle: 'v_c ist in m/s, v_w in m/min. Zuerst v_c mal 60.', bild: () => SL.paar({ vc: 'v_c in m/s', vw: 'v_w in m/min' }) }),
+    q('Wie heissen die letzten Schnitte beim Schleifen ohne Zustellung?', 'Ausfeuern',
+      'Auch «Ausfunken». Üblich sind 2 Schnitte. Sie verbessern Genauigkeit und Oberfläche.', { merk: 'i = Schnitte mit Zustellung + 2' }),
+    q('Wie heisst das Verfahren, bei dem das Werkstück ohne Einspannen zwischen Schleifscheibe und Regelscheibe läuft?', 'Spitzenlosschleifen',
+      'Für zylindrische Teile ohne Ansatz in grosser Zahl, z. B. Zylinderstifte.', { bild: () => SL.verfahren('spitzenlos') }),
+    q('Wie heisst die Prüfung, bei der man eine keramische Schleifscheibe leicht anklopft?', 'Klangprobe',
+      'Klarer Klang: keine Risse. Vor jedem Aufspannen.', { falle: 'Warnung: Eine gerissene Scheibe zerspringt beim Anlaufen und kann töten.' }),
+    q('Wie heisst das Bearbeiten der Schleifscheibe, damit sie wieder rund, formgenau und scharf ist?', 'Abrichten',
+      'Besteht aus Profilieren (Form) und Schärfen (Bindung zurücksetzen).', { bild: () => SL.abrichten() }),
+    q('Wie heisst die Feinbearbeitung mit gebundenem Korn, die gekreuzte Riefen erzeugt?', 'Honen',
+      'Drehung und Hub zusammen. Die Riefen halten Öl, z. B. im Motorzylinder.', { bild: () => SL.spuren('honen'), falle: 'Läppen arbeitet mit losem Korn und gibt ungerichtete Spuren.' }),
   ],
 };

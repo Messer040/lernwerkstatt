@@ -958,3 +958,4 @@ FORMELN['fertigung/drehen'] = { ...FORMELN['fertigung/drehen'], dr59: [] }; // T
 FORMELN['steuerung/pneumatik'] = PN.FORMELN;
 FORMELN['steuerung/grafcet'] = GC.FORMELN;
 FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;
+FORMELN['fertigung/schleifen'] = { sf2: [], sf5: [], sf26: ['t_h = i : n_H · (B : f + 1)'], sf29: ['d_f = D : 3', 'd_f = D : 2'] }; // sf2, sf5: Bezeichnung und Tabelle ablesen, keine Formel
