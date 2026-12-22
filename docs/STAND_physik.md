@@ -200,3 +200,4 @@ Bsp: 2000 N·1,5 m; m 300 kg μ 0,08 s 1,5 m; Feder 150 N/60 mm; R 9,25 s 25; St
 - Je Kapitel `abwechslung.ts` und `bilder-abwechslung.ts`: waerme wa40–wa45, bewegungen v58–v63, arbeit as6–as11, beschleunigung b32–b37, dreh d31–d38 (neue Karte «Schwerpunkt», Formel Flächenschwerpunkt nach TB S. 28), lager l37–l42, reibung r10–r15, maschinen m47–m52.
 - Formen: nur Text mit eigener Skizze (Lösungsbild erst in der Lösung), HTML-Tabelle, Wert aus dem Tabellenbuch (z. B. M_A S. 232, IPE m′ S. 160), umgekehrt, Fehler finden, Auswahl der richtigen Skizze.
 - Buchresultate in `app/tests/abwechslung-*-buch.test.ts`; Abweichungen (g = 9,81 statt 10, TB-Werte) stehen dort als Kommentar.
+- S6 (22.12.): `druck/flasche-schwimmer.ts` dr38–dr40, `druck/schwer-auftrieb.ts` dr41–dr42, `leistung-wirkungsgrad/auswahl.ts` p47–p52 (neue Karte «Auswahlfragen»), `pumpspeicher.ts` p53–p54. Buchtests `druck-s6`, `druck-schwer`, `leistung-s6`, `pumpspeicher`.

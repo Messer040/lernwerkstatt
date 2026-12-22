@@ -5,6 +5,13 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+## Funde aus S4–S6 (22.12.2026)
+- [ ] (M) **Bild-Check sieht bei `erst()` nur die festen Startwerte**, nie die Zufallswerte (bei jedem Startwert dasselbe Bild). Mit kurz ausgeschaltetem `erst` fanden sich 3 Bildfehler in dg-Aufgaben (behoben). Schalter für den Bild-Check bauen und alle Kapitel einmal prüfen.
+- [ ] (S) Bild-Check bricht in einem git-Worktree mit verlinktem `node_modules` ab (Vite gibt die Schrift nicht frei). Lösung: `server.fs.strict: false` nur für den Check.
+- [ ] (S) Geometrie, noch ohne Aufgabe: Umklappen (TopDesign S. 245), Körper mit abgeschnittener Ecke (Aufgabe 10, S. 251–252), Dreiecksverfahren (nur Begriff).
+- [ ] (S) Arbeitsbuch Physik 48/13b: Der Text des Lösungsbuchs hat 77,67 MW, gerechnet sind es 77,76 MW. Am Seitenbild prüfen, ob Druck- oder Lesefehler.
+- [ ] (S) Arbeitsbuch Physik 43/p1–p4 und 49/p1–p5: Antworten fehlen im erkannten Lösungstext. p47–p52 sind hergeleitet, am Seitenbild vergleichen.
+
 ## Funde aus S1 (22.12.2026)
 - [ ] (M) **Fehlende Kanten in offenen Bohrungen** in rund 17 Kapiteln, dazu ein verkehrter Schnittpfeil in `gewinde`: Paket S8 in START.md, Liste in `docs/STIRNKANTEN.md`.
 - [x] (S) av27/av28 nannten die durchgehende Stirnkante im Schnitt einen Fehler. Richtig nach TB S. 74 und TopDesign S. 49, korrigiert 22.12.
@@ -56,11 +63,11 @@ Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUE
 - [ ] (S) Arbeitsbuch Physik, Lösungsbuch: 72/4 (Aufgabe 0,6 m, Lösung rechnet mit 0,8 m; App: 452 N / 548 N) und 112/31 (Buch 0,583 m³, nachgerechnet 0,538 m³) in `INHALT.md` unter «Fehler im Lösungsbuch» nachtragen (privat).
 - [x] (M) N9 Bremsanlage als Kette, Gasgesetz (`physik/druck`) – erledigt 21.12.: Karte «bremse» mit dr29 (rot, Pedal → Hauptzylinder → Bremssattel, AP 61/11), dr30 (umgekehrt, Fusskraft aus Druck, AP 61/7–8), dr31 (rot, Kupplung mit Druckwandler ohne Bild, AP 61/9), dr37 (Begründen); Karte «gas» mit dr32 (isobar ohne Bild), dr33 (isochor umgekehrt), dr34 (kombiniert, Tabelle), dr35 (rot, Gasblase mit Schweredruck), dr36 (Fehler finden °C statt K); Bilder `bremse`, `blase`, `gastabelle`; Buchtest `druck-ap-buch.test.ts`.
 - [ ] (S) Arbeitsbuch Physik, Lösungsbuch 117/6 (Gasblase): rechnet mit V_1 = 5,0 cm³ (Resultat 12,94 cm³), die Aufgabe nennt 2,0 cm³ (richtig 5,18 cm³ mit g = 10). In `INHALT.md` unter «Bekannte Fehler» nachtragen (privat). dr35 rechnet mit g = 9,81: 5,12 cm³.
-- [ ] (S) Druck, Prio 2 aus NIVEAU_CHECK noch offen: Boyle-Mariotte Gasverbrauch aus dem Flaschendruck (AP 69/11), Auswahl Velopumpe (70/p1), Schwimmerventil mit Hebel (K0533); Schweredruck und Auftrieb haben weiter keine Stufe 3.
+- [x] (S, erledigt 22.12. mit S6: dr38–dr42) Druck, Prio 2 aus NIVEAU_CHECK noch offen: Boyle-Mariotte Gasverbrauch aus dem Flaschendruck (AP 69/11), Auswahl Velopumpe (70/p1), Schwimmerventil mit Hebel (K0533); Schweredruck und Auftrieb haben weiter keine Stufe 3.
 - [x] (M) N1/N2 Messabweichung in % und Fehlerfortpflanzung (`zeichnung/messen`) – erledigt 21.12.: Karte «prozent», mp1–mp9 (Manometer-Bild, Absatzwelle, TB-Werte G holen, Fehler finden, Kopfrechnen).
 - [x] (M) N7 Prüfstand-Tabelle und η-Kennlinie (`physik/leistung-wirkungsgrad`) – erledigt 21.12.: Karte «pruefstand», pw1–pw7 (Tabelle η pro Zeile, Protokoll-Fehler, Kennlinie lesen, mittleres η (rot), ohne Bild, Leerlauf, Motorprüfstand (rot)).
 - [ ] (S) Einheiten eh11, eh12, eh16, eh21: Buchwert-Test ergänzen (erster Aufruf = AP-Werte 6/3, 6/4, 7/7, 9/1, 7/17–19), wie in den anderen Kapiteln.
-- [ ] (S) Leistung, Wirkungsgrad: noch offen aus NIVEAU_CHECK Prio 2–3: p-Aufgaben-Block mit 5 Antworten (AP 43/p1–p4, 49/p1–p5) und Pumpspeicher-Zyklus Speichern–Entladen (AP 48/13–14, rot).
+- [x] (S, erledigt 22.12. mit S6: p47–p54) Leistung, Wirkungsgrad: noch offen aus NIVEAU_CHECK Prio 2–3: p-Aufgaben-Block mit 5 Antworten (AP 43/p1–p4, 49/p1–p5) und Pumpspeicher-Zyklus Speichern–Entladen (AP 48/13–14, rot).
 
 ## Runde 16.12. nachmittags (Chat «LW 3 Agenten Elektro Klausuren Zeichnung»)
 - [x] **Probetests Elektro** (16.12., geprüft): Reihenschaltung ptr1–ptr10, Parallelschaltung pt1–pt10, Gemischt ptg1–ptg10, je 30 P.
