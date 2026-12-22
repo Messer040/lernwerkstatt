@@ -2,6 +2,7 @@
 import type { Wissen } from '../../../core/types';
 import * as B from './bilder';
 import { BILDER_GEWINDEDREHEN, WISSEN_GEWINDEDREHEN } from './gewindedrehen';
+import { PLATTEN_WISSEN, PLATTEN_WISSEN_BILDER } from './platten';
 
 const w = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, quelle: string, o: Partial<Wissen> = {}): Wissen => ({
   id: `dr-${id}`, thema, art, titel, text, kapitel: 'drehen', quelle: `${quelle}, 11.12.2026`, datum: '2026-12-11', ...o,
@@ -28,6 +29,7 @@ export const WISSEN: Wissen[] = [
   w('verschleiss', T3, 'merksatz', 'Verschleiss und Spanarten', 'Aufbauschneide bei kleinem v_c: v_c erhöhen, beschichtete Platten. Freiflächenverschleiss (Verschleissmarkenbreite VB) verschlechtert Mass und Oberfläche. Kolkverschleiss: Mulde auf der Spanfläche. Spanarten: Reissspan (spröde, Guss), Scherspan (mittlere Festigkeit, kleines v_c), Fliessspan (zäh, hohes v_c).', FK('162–165')),
   w('verweis', T1, 'merksatz', 'Mehr zum Drehen in anderen Fächern', 'v = π · d · n und v_f = n · f rechnen: Physik › Bewegungen. Winkel am Drehmeissel: Mathematik › Allgemeine Berechnungen. Kegel drehen: Maschinentechnik › Kegel. Konturpunkte: Zeichnungstechnik › Bemassung. Begriffe auf Englisch: Englisch › Production engineering.', 'Lernwerkstatt'),
   ...WISSEN_GEWINDEDREHEN,
+  ...PLATTEN_WISSEN,
 ];
 
 export const BILDER: Record<string, () => SVGSVGElement> = {
@@ -38,4 +40,5 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'dr-schneidstoffe': () => B.schneidstoffe(),
   'dr-pmk': () => B.hauptgruppen(),
   ...BILDER_GEWINDEDREHEN,
+  ...PLATTEN_WISSEN_BILDER,
 };

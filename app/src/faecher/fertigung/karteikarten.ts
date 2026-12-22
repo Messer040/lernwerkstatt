@@ -4,6 +4,7 @@
 import type { Begriff } from '../../core/types';
 import * as D from './drehen/bilder';
 import { BEGRIFFE_GEWINDEDREHEN } from './drehen/gewindedrehen';
+import { PLATTEN_BEGRIFFE } from './drehen/platten';
 import * as BO from './bohren/bilder';
 import * as BG from './bohren/gewinde-bilder';
 import * as FR from './fraesen/bilder';
@@ -248,5 +249,6 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
     q('Wie heisst das Verfahren, bei dem nur wenige Milliliter Öl pro Stunde als Öl-Luft-Gemisch an die Schneide kommen?', 'Minimalmengenschmierung',
       'Abkürzung MMS (Tabellenbuch: MMKS). Werkstück, Späne und Maschine bleiben trocken, keine Entsorgung von Emulsion.'),
     ...BEGRIFFE_GEWINDEDREHEN,
+    ...PLATTEN_BEGRIFFE,
   ],
 };
