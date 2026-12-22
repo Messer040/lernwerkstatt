@@ -90,7 +90,7 @@ const dg12 = mitBild(task<P12>({
 // ================================================================= dg13 Trichter abwickeln
 const dg13 = mitBild(task<Stumpf>({
   id: 'dg13', karte: 'kegelabwicklung', stufe: 2, familie: 'rechnen', src: 'nach TopDesign S. 262–263 (eigene Aufgabe)',
-  title: 'Zuschnitt für einen Trichter',
+  title: 'Zuschnitt für eine Abzugshaube',
   gen: erst({ D: 300, d: 120, h: 120 }, () => pick<Stumpf>([
     { D: 300, d: 120, h: 120 }, { D: 200, d: 50, h: 180 }, { D: 160, d: 48, h: 105 }, { D: 140, d: 35, h: 180 }, { D: 240, d: 80, h: 200 }, { D: 180, d: 60, h: 80 },
   ])),
