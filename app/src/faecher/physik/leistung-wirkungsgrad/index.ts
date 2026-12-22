@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_PRUEFSTAND } from './pruefstand';
+import { AUFGABEN_PUMPSPEICHER } from './pumpspeicher';
 
 // Formelzeichen und Namen wie im Tabellenbuch Metall S. 37 (Leistung und Wirkungsgrad):
 // P_1 zugeführte Leistung, P_2 abgegebene Leistung, η Gesamtwirkungsgrad, η_1, η_2 Teilwirkungsgrade.
@@ -32,5 +33,5 @@ export const leistungWirkungsgrad: Kapitel = {
     { id: 'pruefstand', title: 'Prüfstand: Messwerte und Kennlinie', ziel: 'Du wertest eine Messwert-Tabelle Zeile für Zeile aus (P_1, η, bestes η), findest Fehler in einem Protokoll, liest η aus einer Kennlinie und rechnest den mittleren Wirkungsgrad über einen Tag.', hilfreich: ['wirkungsgrad', 'kreis', 'kosten'] },
   ],
   erkl: ERKL['leistung'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_PRUEFSTAND],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_PRUEFSTAND, ...AUFGABEN_PUMPSPEICHER],
 };
