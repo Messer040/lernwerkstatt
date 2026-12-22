@@ -38,8 +38,8 @@ export function spannstift(o: { d: number; max: number; s: number }): S {
     mittellinie(s, cx - r - 14, cy, cx + r + 14, cy); mittellinie(s, cx, cy - r - 14, cx, cy + r + 14);
     txt(s, cx, 272, t, { 'text-anchor': 'middle', 'font-size': 20 });
   };
-  // Aufnahmebohrung rechts
-  s.append(el('rect', { x: 380, y: 50, width: 200, height: 200, fill: hatch(s, 'p', 45, 11), stroke: C.INK, 'stroke-width': 2.4 }));
+  // Aufnahmebohrung rechts, Blick auf die Stirnseite (kein Schnitt)
+  s.append(el('rect', { x: 380, y: 50, width: 200, height: 200, fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.4 }));
   s.append(el('circle', { cx: 480, cy, r: 65, fill: '#fff', stroke: C.INK, 'stroke-width': 2.4 }));
   ring(190, 65 * (1 + ((o.max - o.d) / o.d) * 1.6), 13, 'frei');
   ring(480, 64, 5, 'eingebaut');

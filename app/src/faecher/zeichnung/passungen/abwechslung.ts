@@ -25,7 +25,7 @@ const a36 = task<P36>({
   id: 'pa36', karte: 'passung', stufe: 2, familie: 'waswaere', title: 'Toleranzfelder selbst zeichnen und verschieben',
   gen: erst<P36>({ N: 40, ES: 25, es: -25, ei: -50, x: 40, o: [[1, 0, 2, 3, 4], [2, 1, 0, 3, 4]] }, () => {
     const [N, ES, es, ei] = pick(F36);
-    return { N, ES, es, ei, x: pick([10, 40, 95]), o: o5(2) };
+    return { N, ES, es, ei, x: pick([10, N === 20 ? 32 : 40, 95]), o: o5(2) };
   }),
   text: (p) => `Eine Leiste gleitet in einer Nut. Beide haben das Nennmass ${p.N} mm.<br>Nut (Innenmass, wie eine Bohrung): ES = +${p.ES} µm, EI = 0.<br>Leiste (Aussenmass, wie eine Welle): es = ${vz(p.es)} µm, ei = ${vz(p.ei)} µm.<br><b>Zeichne die Nulllinie und beide Toleranzfelder massstäblich auf Papier: 1 mm = 1 µm.</b> Miss dann in deiner Skizze.`,
   asks: (p) => [

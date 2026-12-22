@@ -128,7 +128,7 @@ const a22 = task<P22>({
     { ask: 1, v: rd(w.r.d2 - w.T / 2), msg: 'Bei h liegt die ganze Toleranz unter dem Nennmass, nicht nur die Hälfte.' },
     { ask: 2, v: rd(w.r.m - 0.14), msg: 'Bei H liegt die Toleranz über dem Nennmass: unteres Abmass 0.' },
     { ask: 2, v: rd(w.r.s + 0.14), msg: 'Das ist die Ringdicke s mit der Toleranz. Die Nutbreite heisst m.' },
-    { ask: 3, v: w.gut - 1, msg: 'Genau auf der Grenze ist noch gut.' },
+    { ask: 3, v: w.gut - 2, msg: 'Genau auf der Grenze ist noch gut.' },
     { ask: 3, v: w.z.filter(([a]) => w.ok2(a)).length, msg: 'Du hast nur d₂ geprüft. Auch m muss stimmen.' },
   ]; },
   tipps: (p) => { const w = w22(p); return ['h bei einer Welle: oberes Abmass 0, unteres Abmass minus IT. H bei einer Nut: unteres Abmass 0, oberes plus IT.', `IT12 suchst du in der Zeile mit ${fmt(w.r.d2)} mm, IT13 in der Zeile mit ${fmt(w.r.m)} mm.`, 'Prüfe zuerst alle d₂, dann alle m. Gut ist nur, wo beide stimmen.']; },
