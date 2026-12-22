@@ -6,6 +6,7 @@ import { MW_UEBERSETZUNG } from '../getriebearten/mw/aufgaben';
 import { AUFGABEN_RB } from './rb/aufgaben';
 import { ANTRIEBE } from './rb/antriebe';
 import { ARBEITSBUCH } from './arbeitsbuch';
+import { ABWECHSLUNG } from './abwechslung';
 
 // Stirnräder: Übersetzung, Drehsinn, mehrstufige Getriebe, Drehmoment.
 export const uebersetzung: Kapitel = {
@@ -36,5 +37,5 @@ export const uebersetzung: Kapitel = {
     { id: 'moment', title: 'Drehmoment und Wirkungsgrad', ziel: 'Du rechnest M_2 = M_1 · i · η, auch rückwärts, und weisst, dass ein Getriebe keine Leistung gewinnt.', hilfreich: ['mehrstufig'] },
   ],
   erkl: ERKL['uebersetzung'],
-  aufgaben: [...AUFGABEN, ...MW_UEBERSETZUNG, ...AUFGABEN_RB, ...ANTRIEBE, ...ARBEITSBUCH],
+  aufgaben: [...AUFGABEN, ...MW_UEBERSETZUNG, ...AUFGABEN_RB, ...ANTRIEBE, ...ARBEITSBUCH, ...ABWECHSLUNG],
 };

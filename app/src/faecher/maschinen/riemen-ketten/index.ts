@@ -5,6 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { PROBETEST } from './probetest';
 import { DREISCHEIBEN } from './dreischeiben';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Omit<Begriff, 'wort' | 'erkl' | 'frage'> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -66,5 +67,5 @@ export const riemenKetten: Kapitel = {
     q('Welches Teil hält die Kette leicht straff, damit sie nicht rasselt?', 'Kettenspanner', 'Er sitzt im Leertrum. Ohne ihn gibt es Spiel, Lärm und Verschleiss.', { bild: () => B.kettentrieb({ spanner: 'oben' }) }),
     q('Welches stufenlose Getriebe arbeitet mit einer Lamellenkette zwischen gerillten Kegelscheiben?', 'PIV-Getriebe', 'Die Lamellen schieben sich in die Rillen. So gibt es Formschluss bei stufenloser Drehzahl.', { merk: 'Scheiben eng: Kette aussen.', bild: () => B.piv(57) }),
   ],
-  aufgaben: [...AUFGABEN, ...PROBETEST, ...DREISCHEIBEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...PROBETEST, ...DREISCHEIBEN, ...KLAUSUR, ...ABWECHSLUNG],
 };

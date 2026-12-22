@@ -4,6 +4,7 @@ import { AUFGABEN, DARST, DIFF, KOMBI, PLANET, SCHALT } from './aufgaben';
 import { HAUPT, SCHALT2, STUFENLOS, WAHL2 } from './aufgaben-stufenlos';
 import { MW_GETRIEBE } from './mw/aufgaben';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const getriebearten: Kapitel = {
   id: 'getriebe',
@@ -57,5 +58,5 @@ export const getriebearten: Kapitel = {
     { id: 'klausur', title: 'Probeklausur Getriebe (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Aufgaben, Systematik und Einteilung der Getriebe, Getriebe mit und ohne Schaltung, Planeten und Rechnen nach Machine World 4.6.' },
   ],
   erkl: ERKL['getriebe'],
-  aufgaben: [...AUFGABEN, ...SCHALT, ...SCHALT2, ...KOMBI, ...HAUPT, ...STUFENLOS, ...DARST, ...PLANET, ...DIFF, ...WAHL2, ...MW_GETRIEBE, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...SCHALT, ...SCHALT2, ...KOMBI, ...HAUPT, ...STUFENLOS, ...DARST, ...PLANET, ...DIFF, ...WAHL2, ...MW_GETRIEBE, ...KLAUSUR, ...ABWECHSLUNG],
 };
