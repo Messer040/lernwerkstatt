@@ -76,7 +76,7 @@ function phasenIcon(s: S, i: number, x: number, y: number) { // Mitte x, Oberkan
   }
 }
 /** Vier Phasen nebeneinander. bis = nur die ersten n zeigen, zettel = Angabe unten, an = Phase, zu der sie gehört (sonst «?»). */
-export function kette(o: { bis?: number; mark?: number; frage?: number; zettel?: string; an?: number; nein?: number; leit?: boolean } = {}): S {
+export function kette(o: { bis?: number; mark?: number; frage?: number; zettel?: string; an?: number; nein?: number; leit?: boolean; fest?: boolean } = {}): S {
   const z = o.zettel ? um(o.zettel, 34) : [], h = 206 + (z.length ? 34 + z.length * 22 + 20 : 0);
   const s = blatt(h, 'Phasen des Konstruktionsprozesses');
   for (let i = 0; i < 4; i++) {
@@ -94,7 +94,7 @@ export function kette(o: { bis?: number; mark?: number; frage?: number; zettel?:
     if (o.an !== undefined) pfeil(s, 83 + o.an * 156, y, 83 + o.an * 156, 188, C.V, 4);
     R(s, cx - bw / 2, y, bw, bh, { fill: '#fff6a8', rx: 3 });
     z.forEach((t, k) => T(s, cx, y + 25 + k * 22, t, mitte));
-    if (o.an === undefined) T(s, cx + bw / 2 + 16, y + bh / 2 + 8, '?', { ...mitte, ...fett, 'font-size': 26, fill: C.V });
+    if (o.an === undefined && !o.fest) T(s, cx + bw / 2 + 16, y + bh / 2 + 8, '?', { ...mitte, ...fett, 'font-size': 26, fill: C.V });
   }
   return s;
 }
@@ -237,7 +237,7 @@ export function methode(i: number): S {
     ['Klemme', 'Magnet', 'Stift', 'Klett', 'Gewinde', 'Keil'].forEach((t, k) => { const x = 314 + (k % 3) * 100, y = 76 + Math.floor(k / 3) * 74; R(s, x, y, 92, 58, { fill: ['#fff6a8', '#cfe8ff', '#ffd6e0'][k % 3], rx: 0, 'stroke-width': 1 }); T(s, x + 46, y + 36, t, mitte); });
     T(s, 320, 276, 'zuerst jeder für sich, dann alle zusammen', { ...mitte, ...fett, fill: C.V });
   } else {
-    [['Objekt', 'Was ist es?'], ['Operation', 'Wie geht es?'], ['Lösung', 'Welche Prinzipien?']].forEach(([a, b], k) => { const x = 20 + k * 204; R(s, x, 40, 190, 170, { fill: PF[k], 'stroke-width': 2.5, rx: 4 }); L(s, x + 20, 40, x + 20, 210); T(s, x + 105, 100, a, { ...mitte, ...fett, 'font-size': 20 }); T(s, x + 105, 126, 'katalog', { ...mitte, ...fett, 'font-size': 20 }); T(s, x + 105, 176, b, { ...mitte, fill: C.GRAU }); });
+    [['Objekt-', 'Was ist es?'], ['Operations-', 'Wie geht es?'], ['Lösungs-', 'Welche Prinzipien?']].forEach(([a, b], k) => { const x = 20 + k * 204; R(s, x, 40, 190, 170, { fill: PF[k], 'stroke-width': 2.5, rx: 4 }); L(s, x + 20, 40, x + 20, 210); T(s, x + 105, 100, a, { ...mitte, ...fett, 'font-size': 20 }); T(s, x + 105, 126, 'katalog', { ...mitte, ...fett, 'font-size': 20 }); T(s, x + 105, 176, b, { ...mitte, fill: C.GRAU }); });
     T(s, 320, 262, 'geordnete Sammlungen zum Nachschlagen', { ...mitte, ...fett, fill: C.V });
   }
   return s;
@@ -247,7 +247,7 @@ export function gruppen(name?: string, wo?: number): S {
   const s = blatt(300, 'Intuitiv und systematisch');
   [['intuitiv', 'freie Eingebung', ['Brainstorming', 'Kärtchentechnik', 'Methode 635']], ['systematisch', 'festes Schema', ['Morphologischer Kasten', 'Konstruktionskatalog', 'Black-Box']]].forEach(([t, u, l], g) => {
     const x = 8 + g * 318, m = wo === g;
-    R(s, x, 10, 306, 276, { fill: PF[g + 1], stroke: m ? C.V : C.GRAU, 'stroke-width': m ? 4 : 1.5 });
+    R(s, x, 10, 306, 276, { fill: PF[1 - g], stroke: m ? C.V : C.GRAU, 'stroke-width': m ? 4 : 1.5 });
     T(s, x + 153, 42, t as string, { ...mitte, ...fett, 'font-size': 22 }); T(s, x + 153, 70, u as string, { ...mitte, fill: C.GRAU });
     (l as string[]).forEach((q, k) => { const z = wo !== undefined || !name, h = q === name; R(s, x + 20, 90 + k * 62, 266, 46, { fill: h && z ? '#fdebd8' : '#fff', stroke: h && z ? C.V : C.GRAU, 'stroke-width': h && z ? 3 : 1 }); T(s, x + 153, 119 + k * 62, h && !z ? '…' : q, { ...mitte, ...(h ? fett : {}) }); });
   });
@@ -338,7 +338,7 @@ export function skala(o: { bis?: number; mark?: number; texte?: string[] } = {})
 const SX = (v: number) => 110 + v * 380, SY = (v: number) => 440 - v * 380;
 export const FF = ['#bfe0c5', '#fff0b8', '#fff0b8', '#f6c9c5'];
 /** S-Diagramm: flaeche = Feld einfärben (0–3), lotX / lotY = Hilfslinien der Lösung, ideal = Punkt (1;1). */
-export function sDia(pkt: B.Punkt[], o: { flaeche?: number[]; rechts?: boolean; oben?: boolean; lotX?: number; lotY?: number; felder?: boolean; ideal?: boolean } = {}): S {
+export function sDia(pkt: B.Punkt[], o: { flaeche?: number[]; rechts?: boolean; oben?: boolean; lotX?: number; lotY?: number; felder?: boolean; ideal?: boolean; weg?: [boolean, boolean] } = {}): S {
   const s = B.sDiagramm(pkt, { felder: o.felder ?? true });
   const erst = s.querySelectorAll('line')[0] ?? null;
   const davor = (x1: number, y1: number, x2: number, y2: number, fill: string) => s.insertBefore(el('rect', { x: SX(x1), y: SY(y2), width: SX(x2) - SX(x1), height: SY(y1) - SY(y2), fill }), s.querySelector(':scope > line') ?? erst);
@@ -346,8 +346,12 @@ export function sDia(pkt: B.Punkt[], o: { flaeche?: number[]; rechts?: boolean; 
   if (o.rechts) davor(0.7, 0, 1, 1, '#fff0b8'); if (o.oben) davor(0, 0.7, 1, 1, '#fff0b8');
   for (const f of o.flaeche ?? []) davor(...F[f], FF[f]);
   const lot = { stroke: C.V, 'stroke-width': 3, 'stroke-dasharray': '7 5' };
-  if (o.lotX !== undefined) L(s, SX(pkt[o.lotX].x), SY(pkt[o.lotX].y) + 9, SX(pkt[o.lotX].x), SY(0), lot);
-  if (o.lotY !== undefined) L(s, SX(pkt[o.lotY].x) - 9, SY(pkt[o.lotY].y), SX(0), SY(pkt[o.lotY].y), lot);
+  const kreis = s.querySelector(':scope > circle'), lotLinie = (x1: number, y1: number, x2: number, y2: number) => s.insertBefore(el('line', { x1, y1, x2, y2, ...lot }), kreis);
+  if (o.lotX !== undefined) lotLinie(SX(pkt[o.lotX].x), SY(pkt[o.lotX].y) + 9, SX(pkt[o.lotX].x), SY(0));
+  if (o.lotY !== undefined) lotLinie(SX(pkt[o.lotY].x) - 9, SY(pkt[o.lotY].y), SX(0), SY(pkt[o.lotY].y));
+  // Richtung der Verbesserung: weg = [Technik nach rechts, Kosten nach oben]
+  if (o.weg?.[0]) pfeil(s, SX(pkt[0].x) + 12, SY(pkt[0].y), SX(0.8), SY(pkt[0].y), C.M, 5);
+  if (o.weg?.[1]) pfeil(s, SX(pkt[0].x), SY(pkt[0].y) - 12, SX(pkt[0].x), SY(0.8), C.M, 5);
   if (o.ideal) { K(s, SX(1), SY(1), 7, { fill: C.M, stroke: '#fff' }); T(s, SX(1) + 14, SY(1) + 6, 'ideal (1;1)', { ...fett, fill: C.M }); pkt.forEach((p) => L(s, SX(p.x), SY(p.y), SX(1), SY(1), { stroke: C.M, 'stroke-width': 2 })); }
   return s;
 }
@@ -375,5 +379,23 @@ export function pruefliste(titel: string, z: [string, string, boolean | null][],
     if (i >= bis) return; T(s, 330, y + 26, b, fett);
     if (ok === true) haken(s, 608, y + 19); else if (ok === false) kreuz(s, 608, y + 19); else T(s, 608, y + 27, '?', { ...mitte, ...fett, 'font-size': 24, fill: C.V });
   });
+  return s;
+}
+
+// ---------- Kostenvergleich: zwei Geraden ----------
+export interface Gerade { fix: number; stk: number; name: string }
+/** Gesamtkosten über der Stückzahl. n = Schnittpunkt, N = geplante Stückzahl, zeigen einzeln zuschaltbar. */
+export function kostenLinien(a: Gerade, b: Gerade, n: number, N: number, o: { linien?: number; schnitt?: boolean; plan?: boolean } = {}): S {
+  const s = blatt(350, 'Gesamtkosten über der Stückzahl'), xm = Math.max(n, N) * 1.35, k = (g: Gerade, x: number) => g.fix + g.stk * x, ym = Math.max(k(a, xm), k(b, xm)) * 1.05;
+  const X = (x: number) => 60 + (x / xm) * 530, Y = (y: number) => 290 - (y / ym) * 236;
+  pfeil(s, 60, 290, 620, 290, C.INK, 2); pfeil(s, 60, 290, 60, 36, C.INK, 2);
+  T(s, 70, 24, 'Kosten in CHF', { ...fett, fill: C.L }); T(s, 620, 340, 'Stückzahl', { ...fett, fill: C.L, 'text-anchor': 'end' });
+  ([[a, C.L], [b, C.V]] as const).forEach(([g, f], i) => {
+    R(s, 260 + i * 170, 10, 26, 18, { fill: f, rx: 2, stroke: f }); T(s, 294 + i * 170, 25, g.name, { ...fett, fill: f });
+    if (i < (o.linien ?? 2)) L(s, X(0), Y(k(g, 0)), X(xm), Y(k(g, xm)), { stroke: f, 'stroke-width': 4 });
+  });
+  const lot = (x: number, f: string, t: string, y: number, yy: number) => { L(s, X(x), Y(y), X(x), 290, { stroke: f, 'stroke-width': 3, 'stroke-dasharray': '6 5' }); T(s, X(x), yy, t, { ...mitte, ...fett, fill: f }); };
+  if (o.schnitt) { lot(n, C.M, String(n), k(a, n), 312); K(s, X(n), Y(k(a, n)), 8, { fill: C.M, stroke: '#fff' }); }
+  if (o.plan) { lot(N, C.INK, `geplant ${N}`, Math.max(k(a, N), k(b, N)), 336); K(s, X(N), Y(k(a, N)), 7, { fill: C.L, stroke: '#fff' }); K(s, X(N), Y(k(b, N)), 7, { fill: C.V, stroke: '#fff' }); }
   return s;
 }
