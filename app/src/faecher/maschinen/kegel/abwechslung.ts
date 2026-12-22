@@ -133,7 +133,7 @@ const K40: Task = task<P40>({
         ['die Stirnfläche der Nabe', 'Dann wird die Nabe kürzer, und der Spalt wird sogar grösser. Der Sitz auf dem Kegel bleibt gleich.'],
         ['den Aussen-⌀ der Nabe', 'Der Aussen-⌀ der Nabe hat keinen Einfluss auf den Sitz am Kegel.'],
       ]),
-      { k: 'c) Δd', unit: 'mm', v: w.dd }, { k: 'd) Schnitttiefe pro Seite', unit: 'mm', v: w.ap }, { k: 'e) zu weit', unit: 'mm', v: 0.1 * p.x },
+      { k: 'c) Δd', unit: 'mm', v: w.dd, d: 3 }, { k: 'd) Schnitttiefe pro Seite', unit: 'mm', v: w.ap, d: 4 }, { k: 'e) zu weit', unit: 'mm', v: 0.1 * p.x },
     ];
   },
   fehler: (p) => {
@@ -154,7 +154,7 @@ const K40: Task = task<P40>({
       `a) ${eq(`${l('Δl')} = ${fmt(p.ist)} mm − ${fmt(p.soll)} mm = <b>${fmt(w.ds)} mm</b>`)}`,
       'b) <b>Den Aussenkegel der Welle</b>. Wird er dünner, rutscht die Nabe weiter zum Bund. (Den Innenkegel der Nabe ausdrehen ginge auch.)',
       `c) ${eq(`${l('Δd')} = ${fmt(w.ds)} mm : ${p.x} = <b>${fmt(w.dd, 3)} mm</b>`)}`,
-      `d) ${eq(`${fmt(w.dd, 3)} mm : 2 = <b>${fmt(w.ap, 3)} mm</b>`)}`,
+      `d) ${eq(`${fmt(w.dd, 3)} mm : 2 = <b>${fmt(w.ap, 4)} mm</b>`)}`,
       `e) ${eq(`${l('Δl')} = 0,1 mm · ${p.x} = <b>${fmt(0.1 * p.x)} mm</b>`)}. Darum am Kegel in kleinen Schritten drehen und oft probieren.`,
       'Warnung: Zum Probieren die Drehmaschine ausschalten und warten, bis sie steht.',
     ];

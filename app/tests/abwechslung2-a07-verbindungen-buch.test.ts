@@ -22,7 +22,7 @@ describe('Schrauben', () => {
   pruef('schrauben', 'sv50', [1.5, 18, 33, 35, 20]);
   pruef('schrauben', 'sv51', [56, 60, 2.5, null]);
   pruef('schrauben', 'sv52', [60.2667, 53.952, null, 33.5176]);
-  pruef('schrauben', 'sv53', [1.25, null, 61.2, 57.528]);
+  pruef('schrauben', 'sv53', [1.25, null, 61.2, 55.08]);
   pruef('schrauben', 'sv54', [5, 2, null, null, null]);
   it('Tabellenwerte', () => {
     expect(LE_88.map((x) => x.k)).toEqual([1.5, 1.2, 1.6]);

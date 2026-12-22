@@ -289,7 +289,8 @@ const S54: Task = task<{ o: number[][] }>({
     'Zwei Teile, die sich berühren, unterscheidet man an der Schraffur.',
   ],
   loesung: () => [
-    'a) 2 Platten + Schraube + Scheibe + Mutter = <b>5 Teile</b>',
+    'Formel ohne Zahlen: Anzahl Teile = Platten + Schraube + Scheibe + Mutter',
+    'a) 2 + 1 + 1 + 1 = <b>5 Teile</b>',
     'b) Nur die <b>2 Platten</b>. Die Schraube, die Scheibe und die Mutter bleiben in der Ansicht.',
     'c) Die Platten berühren sich. Darum schraffiert man sie <b>in verschiedener Richtung</b> (oder mit anderem Abstand).',
     'd) Bolzengewinde: Nenn-⌀ breit, Kern-⌀ <b>mit schmaler Volllinie</b>.',
