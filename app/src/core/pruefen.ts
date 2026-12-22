@@ -24,9 +24,20 @@ export const exaktGanz = <P>(t: Task<P>, nur?: number[]): Task<P> => ({
   asks: (p) => t.asks(p).map((a, i) => (istNum(a) && a.tol === undefined && Number.isInteger(a.v) && (!nur || nur.includes(i)) ? exaktNum(a) : a)),
 });
 
+/** Ein bewertetes Element für die Punkteliste. p kann negativ sein (Abzug). */
+export interface Teil {
+  /** HTML */
+  name: string;
+  p: number;
+  max: number;
+  /** Erklärung, erst nach dem Abschluss sichtbar (verrät die Lösung) */
+  warum?: string;
+}
+
+/** teile = Punkteliste der Teilfrage (Teilpunkte wie an der Prüfung). Ohne teile gilt: richtig = 1 P, sonst 0. */
 export type Urteil =
-  | { ok: true; msg?: string }
-  | { ok: false; leer?: boolean; msg?: string };
+  | { ok: true; msg?: string; teile?: Teil[] }
+  | { ok: false; leer?: boolean; msg?: string; teile?: Teil[] };
 
 const nah = (x: number, v: number, tol: number) =>
   v === 0 ? Math.abs(x) < 1e-6 : Math.abs(x - v) <= Math.abs(v) * tol;
@@ -58,7 +69,11 @@ export function pruefePfeile(wahl: (number | null)[][], a: PfeileAsk): Urteil {
     });
     if (fehlt.length) m.push(`${s.name}: ${fehlt.join(', ')} fehlt noch.`);
   });
-  return m.length ? { ok: false, msg: m.join('<br>') } : { ok: true };
+  const teile: Teil[] = a.stellen.flatMap((s, i) => s.gruppen.flatMap((g, j) => {
+    if (g.nurWenn !== undefined && s.gruppen[g.nurWenn].richtig === 0) return [];
+    return [{ name: `${s.name}, ${g.k}`, p: wahl[i]?.[j] === g.richtig ? 1 : 0, max: 1 }];
+  }));
+  return m.length ? { ok: false, msg: m.join('<br>'), teile } : { ok: true, teile };
 }
 
 /** Prüft eine Zahlenantwort. fehler = typische Fehlwerte für genau diese Teilfrage. */

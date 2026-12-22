@@ -2,6 +2,7 @@
 // Route: #/<fach>/pruefung?k=kap1,kap2 (ohne k: alle Kapitel).
 import type { Fach, Kapitel, Task } from '../types';
 import { probeWerte } from '../erst';
+import { maxAlle } from '../baukasten';
 import { aufgabenKarte } from './aufgabe';
 import { h } from './dom';
 import { mischen, note, waehleTest } from './seiten';
@@ -74,7 +75,7 @@ export function pruefungSeite(f: Fach, kIds: string[]): HTMLElement {
     let P = 0, M = 0;
     for (const { t, k } of auswahl) {
       const s = stand.get(t.id + '@' + k.id);
-      const max = s?.max ?? t.asks(probeWerte(t)).length, p = s?.p ?? 0;
+      const max = s?.max ?? maxAlle(t.asks(probeWerte(t))), p = s?.p ?? 0;
       P += p; M += max;
       const e = proKap.get(k) ?? { p: 0, max: 0, n: 0 };
       e.p += p; e.max += max; e.n++;

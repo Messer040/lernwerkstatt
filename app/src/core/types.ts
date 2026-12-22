@@ -129,7 +129,118 @@ export interface PfeileAsk {
   vorschau: (g: SVGGElement, wahl: (number | null)[][]) => void;
 }
 
-export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk | PfeileAsk;
+// ---------- Zeichnungs-Baukasten (22.12.2026): Masse setzen, Fehler antippen, Kanten ergänzen ----------
+
+/** Lage einer Masslinie. h = waagrecht, v = senkrecht (wie massH/massV in svg.ts), frei = eigene Zeichnung (Radius, ⌀ mit Hinweislinie, Winkel). */
+export type MassLage =
+  | { art: 'h'; x1: number; x2: number; y: number; ya: number; yb?: number; aussen?: boolean }
+  | { art: 'v'; y1: number; y2: number; x: number; xa: number }
+  | { art: 'frei'; x: number; y: number; zeichne: (s: SVGSVGElement, label: string) => void };
+
+/** Möglicher Ort für ein Mass. Die leere Masslinie ist blass sichtbar, der Kreis zum Antippen sitzt darauf. */
+export interface MassOrt {
+  id: string;
+  lage: MassLage;
+  /** Kreis zum Antippen, Standard: Mitte der Masslinie */
+  tipp?: [number, number];
+  /** Rückmeldung, wenn hier ein falsches Mass sitzt (warum der Ort nicht passt) */
+  msg?: string;
+}
+
+/** Ein Mass, das gesetzt werden muss. */
+export interface MassDef {
+  id: string;
+  /** Text auf dem Knopf und an der Masslinie, z. B. «⌀30h6» */
+  label: string;
+  /** Zusatz auf dem Knopf, z. B. «Tiefe der Bohrung» (nur wenn der Text allein nicht eindeutig ist) */
+  name?: string;
+  /** ids aller Orte, die richtig sind. Leer = Mass gehört nicht in die Zeichnung (doppelt, Hilfsmass). */
+  richtig: string[];
+  /** Eigene Rückmeldung pro falschem Ort (geht vor MassOrt.msg) */
+  msg?: Record<string, string>;
+  /** Warum das Mass dort sitzt oder warum es überflüssig ist (steht in der Punkteliste) */
+  warum: string;
+}
+
+/** Masse setzen: Mass wählen, dann den Ort im Bild antippen. */
+export interface MasseAsk {
+  kind: 'masse';
+  k: string;
+  basis: () => SVGSVGElement;
+  masse: MassDef[];
+  orte: MassOrt[];
+  /** Punkte der Teilfrage, Standard: 1 P pro Mass */
+  punkte?: number;
+}
+
+/** Stelle in der Zeichnung, die man antippen kann. Punkt (x, y) oder Strecke bis (x2, y2). */
+export interface TippStelle {
+  id: string;
+  /** neutral, verrät nichts: «Mass 40», «Mittellinie der Bohrung» */
+  name: string;
+  x: number;
+  y: number;
+  x2?: number;
+  y2?: number;
+  /** Fangradius in Bildeinheiten, Standard 26 */
+  r?: number;
+  /** true: hier steckt ein Fehler */
+  fehler?: boolean;
+  /** Index in `gruende` (nur bei Fehlern) */
+  grund?: number;
+  /** Fehler: was falsch ist und wie es richtig heisst. Sonst: warum die Stelle stimmt. */
+  msg: string;
+}
+
+/** Fehler in der Zeichnung antippen. */
+export interface FehlerbildAsk {
+  kind: 'fehlerbild';
+  k: string;
+  /** fehlerhafte Zeichnung */
+  basis: () => SVGSVGElement;
+  stellen: TippStelle[];
+  /** Gründe zur Auswahl (gleiche Liste für jede markierte Stelle). Ohne: nur antippen. */
+  gruende?: string[];
+  /** Zeichnung ohne Fehler, erscheint in der Lösung */
+  korrigiert?: () => SVGSVGElement;
+  /** Punkte der Teilfrage, Standard: 1 P pro Fehler und 1 P pro Grund */
+  punkte?: number;
+}
+
+/** breit = sichtbare Kante, strich = verdeckte Kante, mitte = Mittellinie */
+export type KantenArt = 'breit' | 'strich' | 'mitte';
+
+/** Kante, die ergänzt werden muss: Strecke von–bis. kreis: von = Mittelpunkt, bis = Punkt auf dem Kreis. */
+export interface Kante {
+  /** z. B. «Absatzkante bei ⌀40» */
+  name: string;
+  von: [number, number];
+  bis: [number, number];
+  art?: KantenArt;
+  kreis?: boolean;
+  /** Warum die Kante nötig ist */
+  warum: string;
+}
+
+/** Fehlende Kanten ergänzen: zwei Punkte antippen, die Linie entsteht. */
+export interface KantenAsk {
+  kind: 'kanten';
+  k: string;
+  basis: () => SVGSVGElement;
+  /** Punkte zum Antippen. Müssen alle Endpunkte von `soll` enthalten und dazu falsche Punkte. */
+  punkte: [number, number][];
+  soll: Kante[];
+  /** Linienarten zur Auswahl, Standard nur ['breit'] */
+  arten?: KantenArt[];
+  /** true: Werkzeug «Kreis» anbieten (Mittelpunkt, dann Punkt auf dem Kreis) */
+  kreis?: boolean;
+  /** Strecken, die schon gezeichnet sind: Nachziehen ist kein Fehler */
+  vorhanden?: [number, number, number, number][];
+  /** Punkte der Teilfrage, Standard: 1 P pro Kante */
+  punkteTotal?: number;
+}
+
+export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk | PfeileAsk | MasseAsk | FehlerbildAsk | KantenAsk;
 
 /** Typischer Fehlerwert: Wer genau diesen Wert eingibt, bekommt diese Meldung. */
 export interface Fehler {

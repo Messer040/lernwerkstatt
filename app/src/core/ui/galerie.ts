@@ -3,6 +3,8 @@
 // Schrittbilder der Bild-Erklärung (nur eigene Schritte): &schritte=1, einzelne Aufgaben: &ids=d1,d2
 // Die Zufallswerte kommen aus einem festen Startwert (seed). So sieht jedes Bild bei gleichem Startwert gleich aus.
 import type { Fach, Task } from '../types';
+import { isBaukasten } from '../baukasten';
+import { baukastenKontrollbild, baukastenLoesungsbild } from './baukasten';
 import { h } from './dom';
 
 /** Einfacher Zufallsgenerator mit Startwert (mulberry32). */
@@ -37,6 +39,12 @@ function bildKarte(id: string, art: 'Aufgabe' | 'Lösung', titel: string, svg: S
   );
 }
 
+/** Kennzeichen für den Bild-Check: fehlende Kanten sind hier Absicht. */
+function absicht(svg: SVGSVGElement) {
+  svg.dataset.absicht = '1';
+  return svg;
+}
+
 function bilderEinerAufgabe(kapId: string, t: Task, seed: number): HTMLElement[] {
   const out: HTMLElement[] = [];
   const id = `${kapId}/${t.id}`;
@@ -45,6 +53,10 @@ function bilderEinerAufgabe(kapId: string, t: Task, seed: number): HTMLElement[]
       const p = t.gen();
       if (t.draw) out.push(bildKarte(id, 'Aufgabe', t.title, t.draw(p)));
       if (t.loesungsbild) out.push(bildKarte(id, 'Lösung', t.title, t.loesungsbild(p)));
+      // Zeichnungs-Baukasten: Das Bild steckt in der Antwort. Ausgangsbild, alle Orte zum Antippen und Lösung zeigen.
+      t.asks(p).filter(isBaukasten).forEach((a, i) => {
+        out.push(bildKarte(`${id}:${i + 1}`, 'Aufgabe', t.title, absicht(a.basis())), bildKarte(`${id}:${i + 1}-orte`, 'Aufgabe', `${t.title} · Kontrolle`, absicht(baukastenKontrollbild(a))), bildKarte(`${id}:${i + 1}`, 'Lösung', t.title, baukastenLoesungsbild(a)));
+      });
     });
   } catch (e) {
     out.push(h('p', { class: 'galerie-fehler', 'data-bild': id }, `${id}: Fehler beim Zeichnen: ${String(e)}`));

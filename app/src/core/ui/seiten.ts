@@ -2,6 +2,7 @@
 import type { Fach, Kapitel, Stufe, Task } from '../types';
 import { einpassen } from '../draw/einpassen';
 import { probeWerte } from '../erst';
+import { maxAlle } from '../baukasten';
 import { WISSEN_BILDER } from '../../faecher/wissen-bilder';
 import { FAMILIEN, STUFEN } from '../types';
 import { aufgabenKarte, stufenMarke } from './aufgabe';
@@ -390,7 +391,7 @@ export function testSeite(f: Fach, k: Kapitel): HTMLElement {
     auswahl.forEach((t) => {
       const s = stand.get(t.id);
       p += s?.p ?? 0;
-      max += s?.max ?? t.asks(probeWerte(t)).length;
+      max += s?.max ?? maxAlle(t.asks(probeWerte(t)));
     });
     const offen = auswahl.length - stand.size;
     const pt = (x: number) => String(x).replace('.', ',');

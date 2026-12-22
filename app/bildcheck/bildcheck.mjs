@@ -127,7 +127,8 @@ function messen(g) {
   //    Ein Drehteil in der Ansicht braucht an jedem Absatz eine Körperkante über den ganzen grösseren ⌀.
   for (const fig of document.querySelectorAll('figure.galerie-bild')) {
     const svg = fig.querySelector('svg');
-    if (!svg || !/[⌀Øø]/.test(svg.textContent)) continue;
+    // Zeichnungs-Baukasten: In Fehlerbildern und beim Kantenergänzen fehlt die Kante absichtlich (nicht im Lösungsbild)
+    if (!svg || svg.dataset.absicht || !/[⌀Øø]/.test(svg.textContent)) continue;
     const inRoot = (e, x, y) => {
       const m = e.getCTM(), r = svg.getCTM();
       const q = new DOMPoint(x, y).matrixTransform(m ?? new DOMMatrix());
