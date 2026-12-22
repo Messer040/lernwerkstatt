@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG2 } from './abwechslung2';
 
 export const masche: Kapitel = {
   id: 'masche',
@@ -22,5 +23,5 @@ export const masche: Kapitel = {
     { id: 'kombi', title: 'Was wäre wenn', ziel: 'Du sagst voraus, wie sich Strom und Teilspannungen bei einer Änderung verhalten.', hilfreich: ['teil'] },
   ],
   erkl: ERKL['masche'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG2],
 };
