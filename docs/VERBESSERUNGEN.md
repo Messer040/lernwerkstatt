@@ -24,7 +24,7 @@ Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 - [ ] (S) Arbeitsbuch Physik 43/p1–p4 und 49/p1–p5: Antworten fehlen im erkannten Lösungstext. p47–p52 sind hergeleitet, am Seitenbild vergleichen.
 
 ## Funde aus S1 (22.12.2026)
-- [ ] (M) **Fehlende Kanten in offenen Bohrungen** in rund 17 Kapiteln, dazu ein verkehrter Schnittpfeil in `gewinde`: Paket S8 in START.md, Liste in `docs/STIRNKANTEN.md`.
+- [x] (M) erledigt 22.12. (geprüft, S8) **Fehlende Kanten in offenen Bohrungen** in rund 17 Kapiteln, dazu ein verkehrter Schnittpfeil in `gewinde`: Paket S8 in START.md, Liste in `docs/STIRNKANTEN.md`.
 - [x] (S) av27/av28 nannten die durchgehende Stirnkante im Schnitt einen Fehler. Richtig nach TB S. 74 und TopDesign S. 49, korrigiert 22.12.
 - [ ] (S) `passungen/bilder.ts` `felder`: Die «0» am Toleranzfeld liegt auf der Nulllinie und wird durchgestrichen.
 - [ ] (S) pak6: «Übermasspassung» ist nie die Lösung. Welle r6 (TB S. 108) aufnehmen.
