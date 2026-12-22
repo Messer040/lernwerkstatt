@@ -79,8 +79,8 @@ const m48 = (q: (typeof KAT)[number]) => (q.P * 60000) / (2 * PI * q.n);
 const KU48: Task = task<P48>({
   id: 'ku48', karte: 'rechnen', stufe: 3, familie: 'kette', title: 'Kupplung aus dem Katalog wählen', src: 'Kreativ · erfundene Katalogtabelle',
   gen: erst<P48>({ i: 0, r: [1, 2, 0, 3] }, () => ({ i: pick([0, 1]), r: ord(4)[0] })),
-  text: (p) => { const q = KAT[p.i]; return `Ein Elektromotor treibt eine Kolbenpumpe. Er gibt ${v(`P = ${fmt(q.P)} kW`)} bei ${v(`n = ${rpm(q.n)}`)} ab. Die Pumpe läuft ruckartig, die Kupplung soll diese Stösse dämpfen. Wegen der Stösse rechnet man mit dem Betriebsfaktor K = ${fmt(q.K)}. Beim Ausrichten bleibt ein radialer Versatz von ${l(`${fmt(q.v)} mm`)}. Im Katalog findest du vier Kupplungen.` +
-    tab(['Typ', 'Bauart', 'M max in Nm', 'n max in 1/min', 'radial max in mm', 'dämpft'], p.r.map((j, k) => { const c = q.k[j]; return [`K${k + 1}`, c[0], fmt(c[1]), fmt(c[2]), fmt(c[3]), c[4]]; })) +
+  text: (p) => { const q = KAT[p.i]; return `Ein Elektromotor treibt eine Kolbenpumpe. Er gibt ${v(`P = ${fmt(q.P)} kW`)} bei ${v(`n = ${rpm(q.n)}`)} ab. Die Pumpe läuft ruckartig, die Kupplung soll diese Stösse dämpfen. Wegen der Stösse rechnet man mit dem Betriebsfaktor K = ${fmt(q.K)}. Beim Ausrichten bleibt ein radialer Versatz von ${l(`${fmt(q.v)} mm`)}. Im Katalog findest du vier Kupplungen. M, n und der radiale Versatz sind Höchstwerte.` +
+    tab(['Typ', 'Bauart', 'M<br>Nm', 'n<br>1/min', 'radial<br>mm'], p.r.map((j, k) => { const c = q.k[j]; return [`K${k + 1}`, c[0], fmt(c[1]), fmt(c[2]), fmt(c[3])]; })) +
     'a) Welches Drehmoment gibt der Motor ab? b) Für welches Drehmoment muss die Kupplung reichen? c) Welcher Typ passt? d) Die Pumpe wird später stärker angetrieben, n und K bleiben. Welche Motorleistung erträgt dieser Typ höchstens?'; },
   asks: (p) => {
     const q = KAT[p.i], M = m48(q), c = q.k;
@@ -102,7 +102,7 @@ const KU48: Task = task<P48>({
   },
   tipps: () => [
     'M = P : (2 · π · n), mit P in W und n in 1/s.',
-    'M_K = K · M. Dann jede Bedingung einzeln prüfen: Moment, Drehzahl, Versatz, Dämpfung.',
+    'M_K = K · M. Dann jede Bedingung einzeln prüfen: Moment, Drehzahl, Versatz, Dämpfung. Elastische Kupplungen dämpfen, drehstarre nicht.',
     'Rückwärts: M = M max : K, dann P = M · 2 · π · n.',
   ],
   loesung: (p) => {
@@ -182,7 +182,7 @@ const r50 = (p: P50) => { const tau = 0.8 * RM[p.w][1], F = (p.M * 1000) / p.r, 
 const KU50: Task = task<P50>({
   id: 'ku50', karte: 'rechnen', stufe: 3, familie: 'umgekehrt', title: 'Brechbolzen: Wie dick an der Kerbe?', src: 'Tabellenbuch Metall S. 143 und S. 379 · eigene Werte',
   gen: erst<P50>({ w: '11SMn30', M: 400, r: 60 }, () => ({ w: pick(['11SMn30', '10S20', '15SMn13']), M: pick([300, 400, 500, 600]), r: pick([50, 60, 80]) })),
-  text: (p) => `Eine Brechbolzenkupplung schützt einen Holzhäcksler. Spätestens bei ${m(`M = ${p.M} Nm`)} soll sie trennen. Sie hat <b>einen</b> Bolzen. Er sitzt ${l(`r = ${p.r} mm`)} von der Wellenachse weg und wird in einer Ebene abgeschert. An dieser Stelle hat er eine Kerbe. Er ist aus dem Automatenstahl ${p.w} gedreht (warmgewalzt, unbehandelt, Rundstab 16 mm). Mach zuerst eine Skizze. Die Festigkeit steht hier nicht. Such im Tabellenbuch bei den Automatenstählen die Zugfestigkeit R_m. Damit der Bolzen sicher bricht, nimmst du den grössten Wert. a) R_m max? b) Wie gross ist die maximale Scherfestigkeit? Die Formel findest du im Tabellenbuch bei der Schneidkraft. c) Welche Kraft wirkt auf den Bolzen? d) Wie dick darf er an der Kerbe höchstens sein? e) Jemand setzt einen gleich dicken Bolzen aus 44SMn28 ein (auch unbehandelt). Bei welchem Drehmoment bricht dieser spätestens?`,
+  text: (p) => `Eine Brechbolzenkupplung schützt einen Holzhäcksler. Spätestens bei ${m(`M = ${p.M} Nm`)} soll sie trennen. Sie hat <b>einen</b> Bolzen. Er sitzt ${l(`r = ${p.r} mm`)} von der Wellenachse weg und wird in einer Ebene abgeschert. An dieser Stelle hat er eine Kerbe. Er ist aus dem Automatenstahl ${p.w} gedreht (warmgewalzt, unbehandelt, Rundstab 16 mm). Mach zuerst eine Skizze. Die Festigkeit steht hier nicht. Such im Tabellenbuch bei den Automatenstählen die Zugfestigkeit R_m. Damit der Bolzen sicher bricht, nimmst du den grössten Wert. a) R_m max? b) Wie gross ist die maximale Scherfestigkeit? Annahme: Der Bolzen trennt wie ein Blech beim Schneiden. Nimm darum die Formel aus dem Tabellenbuch bei der Schneidkraft. Die Wirkung der Kerbe auf die Festigkeit lassen wir weg. c) Welche Kraft wirkt auf den Bolzen? d) Wie dick darf er an der Kerbe höchstens sein? e) Jemand setzt einen gleich dicken Bolzen aus 44SMn28 ein (auch unbehandelt). Bei welchem Drehmoment bricht dieser spätestens?`,
   asks: (p) => {
     const r = r50(p);
     return [
@@ -213,8 +213,8 @@ const KU50: Task = task<P50>({
     return [
       `Formel ohne Zahlen: ${eq('τ_aB = 0,8 · R_m')}, ${eq(f('F') + ' = ' + m('M') + ' : ' + l('r'))}, ${eq('S = ' + f('F') + ' : τ_aB')} und ${eq(l('d') + ' = √(4 · S : π)')}`,
       `a) TB S. 143, ${p.w}, +U: R_m = ${RM[p.w][0]} … ${R} N/mm². Also <b>R_m max = ${R} N/mm²</b>.`,
-      `b) TB S. 379: ${eq(`τ_aB max ≈ 0,8 · ${R} N/mm² = <b>${fmt(r.tau)} N/mm²</b>`)}`,
-      `c) ${eq(`F = ${p.M * 1000} Nmm : ${p.r} mm = ${f(`<b>${fmt(r.F, 0)} N</b>`)}`)}`,
+      `b) TB S. 379, Schneidkraft (Annahme: Trennen wie beim Schneiden): ${eq(`τ_aB max ≈ 0,8 · ${R} N/mm² = <b>${fmt(r.tau)} N/mm²</b>`)}`,
+      `c) ${eq(`F = ${fmt(p.M * 1000)} Nmm : ${p.r} mm = ${f(`<b>${fmt(r.F, 0)} N</b>`)}`)}`,
       `d) ${eq(`S = ${fmt(r.F, 0)} N : ${fmt(r.tau)} N/mm² = ${fmt(r.S, 2)} mm²`)}, ${eq(`d = √(4 · ${fmt(r.S, 2)} mm² : π) = ${l(`<b>${fmt(r.d, 2)} mm</b>`)}`)}. Zum Drehen abrunden, nicht aufrunden.`,
       `e) Gleiche Fläche, gleicher Radius: M wächst wie R_m. ${eq(`M = ${p.M} Nm · ${R2} : ${R} = ${m(`<b>${fmt((p.M * R2) / R, 0)} Nm</b>`)}`)}`,
       'Warnung: Ein Ersatzbolzen aus stärkerem Stahl schützt die Maschine nicht mehr. Bau nur den vorgeschriebenen Bolzen ein.',

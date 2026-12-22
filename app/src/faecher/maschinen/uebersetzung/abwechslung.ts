@@ -73,7 +73,7 @@ const U56: Task = task<P56>({
     return { i, n: i === 4 ? [1448, 1440, 1420, 1400] : [1450, 1440, 1420, 1400], x: pick([0, 1, 2, 3]) };
   }),
   text: (p) => 'Ein Zahnradgetriebe läuft auf dem Prüfstand. Du bremst den Abtrieb immer stärker. Am Antrieb (1) und am Abtrieb (2) misst du Drehzahl und Drehmoment.' +
-    tab(['Messung', 'n_1 in 1/min', 'M_1 in Nm', 'n_2 in 1/min', 'M_2 in Nm'], zeilen56(p).map((z, j) => [String(j + 1), fmt(z.n1), fmt(z.M1), fmt(z.n2, 1), fmt(z.M2, 1)])) +
+    tab(['Nr.', 'n_1<br>in 1/min', 'M_1<br>in Nm', 'n_2<br>in 1/min', 'M_2<br>in Nm'], zeilen56(p).map((z, j) => [String(j + 1), fmt(z.n1), fmt(z.M1), fmt(z.n2, 1), fmt(z.M2, 1)])) +
     'a) Wie gross ist die Übersetzung i? b) In einer Zeile hat sich jemand verschrieben: M_2 kann dort nicht stimmen. Welche Messung ist es? c) Lass diese Zeile weg. Wie gross ist der höchste Wirkungsgrad? d) Wie viel Leistung geht bei dieser besten Messung im Getriebe verloren?',
   asks: (p) => {
     const z = zeilen56(p);
@@ -107,7 +107,7 @@ const U56: Task = task<P56>({
     return [
       `Formel ohne Zahlen: ${eq('η = ' + m('M_2') + ' : (' + m('M_1') + ' · i)')} und ${eq(v('P_V') + ' = ' + v('P_1') + ' − ' + v('P_2'))}`,
       `a) ${eq(`i = n_1 : n_2 = ${rpm(Z[0].n1)} : ${rpm(Z[0].n2, 1)} = <b>${fmt(p.i)}</b>`)}`,
-      tab(['Messung', 'M_1 · i in Nm', 'M_2 in Nm', 'η'], Z.map((q, j) => [String(j + 1), fmt(q.M1 * p.i), fmt(q.M2, 1), j === p.x ? `<b>${fmt(q.eta, 2)} (unmöglich)</b>` : fmt(q.eta, 2)])),
+      tab(['Nr.', 'M_1 · i<br>in Nm', 'M_2<br>in Nm', 'η'], Z.map((q, j) => [String(j + 1), fmt(q.M1 * p.i), fmt(q.M2, 1), j === p.x ? `<b>${fmt(q.eta, 2)} geht nicht</b>` : fmt(q.eta, 2)])),
       `b) <b>Messung ${p.x + 1}</b>: M_2 ist grösser als M_1 · i. Der Wirkungsgrad wäre über 1. Ein Getriebe macht aber keine Leistung.`,
       `c) Höchster Wert: ${eq(`η = ${fmt(z.M2, 1)} Nm : (${z.M1} Nm · ${fmt(p.i)}) = <b>${fmt(z.eta, 2)}</b>`)} (Messung ${best(p) + 1})`,
       `d) ${eq(`P_1 = M_1 · 2 · π · n_1 = ${z.M1} Nm · 2 · π · ${z.n1} : 60 s = ${fmt(P1, 0)} W`)}`,

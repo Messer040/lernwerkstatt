@@ -103,11 +103,11 @@ const Z54: Task = task<P54>({
     return [
       `Formel ohne Zahlen: ${eq('m = ' + l('d_a') + ' : (z + 2)')} und ${eq(l('a') + ' = m · (z_1 + z_2) : 2')}`,
       `a) ${eq(`m = ${mm(daMess(k.m, k.z1), 1)} : (${k.z1} + 2) = ${mm(daMess(k.m, k.z1) / (k.z1 + 2))}`)}, genormt: <b>m = ${fmt(k.m)} mm</b>`,
-      tab(['Rad', 'm gerechnet', 'genormt', 'a mit Ritzel'], p.r.map((j, n) => {
-        const [m, z] = k.r[j], t = ['ABCD'[n], mm(daMess(m, z) / (z + 2)), mm(m), m === k.m ? mm((m * (k.z1 + z)) / 2) : 'kämmt nicht'];
+      tab(['Rad', 'm in mm<br>gerechnet', 'm in mm<br>genormt', 'a in mm'], p.r.map((j, n) => {
+        const [m, z] = k.r[j], t = ['ABCD'[n], fmt(daMess(m, z) / (z + 2), 2), fmt(m), m === k.m ? fmt((m * (k.z1 + z)) / 2) : '–'];
         return j === 0 ? t.map((x) => `<b>${x}</b>`) : t;
       })),
-      `b) Nur <b>Rad ${'ABCD'[p.r.indexOf(0)]}</b> hat den gleichen Modul und den richtigen Achsabstand.`,
+      `b) Nur <b>Rad ${'ABCD'[p.r.indexOf(0)]}</b> hat den gleichen Modul und den richtigen Achsabstand. Der Strich heisst: Das Rad kämmt nicht mit dem Ritzel.`,
       `c) ${eq(`i = z_2 : z_1 = ${k.r[0][1]} : ${k.z1} = <b>${fmt(k.r[0][1] / k.z1)}</b>`)}`,
       `Falle: Rad ${'ABCD'[p.r.indexOf(1)]} hat den gleichen Teilkreis (${mm(k.m * k.r[0][1])}). Der Achsabstand würde passen. Aber die Zähne sind anders gross und gehen nicht ineinander.`,
     ];

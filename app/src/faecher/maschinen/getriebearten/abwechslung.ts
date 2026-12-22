@@ -18,8 +18,8 @@ type P60 = { zs: [number, number][]; n1: number };
 const G60: Task = task<P60>({
   id: 'g60', karte: 'schalt', stufe: 3, familie: 'umgekehrt', title: 'Getriebetabelle mit Lücken', src: 'Kreativ · Tabelle ergänzen',
   gen: erst<P60>({ zs: [[18, 72], [36, 54], [54, 36]], n1: 1440 }, () => ({ zs: pick([[[18, 72], [36, 54], [54, 36]], [[20, 80], [40, 60], [60, 40]], [[16, 64], [32, 48], [48, 32]]]), n1: pick([960, 1440, 1200]) })),
-  text: ({ zs, n1 }) => `Bei einem Schieberad-Getriebe ist die Tabelle vom Datenblatt voller Öl. Drei Radpaare sitzen zwischen denselben zwei parallelen Wellen. Alle Räder haben gerade Zähne und den gleichen Modul. Die Antriebswelle dreht mit ${v(`n_1 = ${rpm(n1)}`)}. Mit «?» sind die unlesbaren Stellen gemeint.` +
-    tab(['Stufe', 'z treibend', 'z getrieben', 'i', 'n Abtrieb in 1/min'], [
+  text: ({ zs, n1 }) => `Bei einem Schieberad-Getriebe ist die Tabelle vom Datenblatt voller Öl. Drei Radpaare sitzen zwischen denselben zwei parallelen Wellen. Alle Räder haben gerade Zähne und den gleichen Modul. Die Antriebswelle dreht mit ${v(`n_1 = ${rpm(n1)}`)}. Mit «?» sind die unlesbaren Stellen gemeint. «Nr.» ist die Stufe, «n ab» ist die Drehzahl am Abtrieb.` +
+    tab(['Nr.', 'z<br>treibend', 'z<br>getrieben', 'i', 'n ab in<br>1/min'], [
       ['1', String(zs[0][0]), String(zs[0][1]), '?', '?'],
       ['2', String(zs[1][0]), '?', '?', '?'],
       ['3', '?', '?', '?', fmt((n1 * zs[2][0]) / zs[2][1])],
@@ -52,7 +52,7 @@ const G60: Task = task<P60>({
       `c) ${eq(`n = ${rpm(n1)} · ${zs[1][0]} : ${zs[1][1]} = ${v(`<b>${rpm(n[1])}</b>`)}`)}`,
       `d) ${eq(`i = ${rpm(n1)} : ${rpm(n[2])} = <b>${fmt(i[2], 2)}</b>`)} (ins Schnelle)`,
       `e) ${eq(`z_5 = Summe : (1 + i) = ${S} : (1 + ${fmt(i[2], 3)}) = <b>${zs[2][0]}</b>`)}, dazu ${eq(`z_6 = ${S} − ${zs[2][0]} = ${zs[2][1]}`)}`,
-      tab(['Stufe', 'z treibend', 'z getrieben', 'i', 'n in 1/min'], zs.map(([a, b], j) => [String(j + 1), String(a), String(b), fmt(i[j], 2), fmt(n[j])])),
+      tab(['Nr.', 'z<br>treibt', 'z<br>getrieben', 'i', 'n ab in<br>1/min'], zs.map(([a, b], j) => [String(j + 1), String(a), String(b), fmt(i[j], 2), fmt(n[j])])),
     ];
   },
   loesungsbild: ({ zs }) => schieberad(1, { zs, zahlen: true }),
@@ -204,7 +204,7 @@ const G64: Task = task<P64>({
   id: 'g64', karte: 'wahl', stufe: 3, familie: 'kette', title: 'Getriebemotor aus der Liste wählen', src: 'Kreativ · erfundene Angebotsliste',
   gen: erst<P64>({ i: 0, r: [1, 2, 0, 3] }, () => ({ i: pick([0, 1]), r: ord(4)[0] })),
   text: (p) => { const q = LISTE[p.i]; return `Eine Trommel zieht ein Förderband. Sie hat ${l(`D = ${q.D} mm`)} Durchmesser. Das Band soll mit ungefähr ${v(`v = ${q.v} m/min`)} laufen und braucht dafür die Zugkraft ${f(`F = ${fmt(q.F)} N`)}. Das Band ist 6 m lang. Neben der Trommel ist wenig Platz. Darum muss die Motorwelle im rechten Winkel zur Trommelwelle stehen. Zur Auswahl stehen vier Getriebemotoren. P_2 und n_2 gelten am Abtrieb.` +
-    tab(['Angebot', 'Getriebe', 'P_2 in kW', 'n_2 in 1/min'], p.r.map((j, k) => ['ABCD'[k], q.o[j][0], fmt(q.o[j][1]), fmt(q.o[j][2])])) +
+    tab(['Angebot', 'Getriebe', 'P_2<br>in kW', 'n_2<br>in 1/min'], p.r.map((j, k) => ['ABCD'[k], q.o[j][0], fmt(q.o[j][1]), fmt(q.o[j][2])])) +
     'a) Welche Drehzahl braucht die Trommel? b) Welches Drehmoment braucht sie? c) Welches Angebot passt? d) Welches Drehmoment liefert dieses Angebot?'; },
   asks: (p) => {
     const q = LISTE[p.i], M = (q.F * q.D) / 2000;
@@ -236,7 +236,7 @@ const G64: Task = task<P64>({
       `Formel ohne Zahlen: ${eq(v('n') + ' = ' + v('v') + ' : (π · ' + l('D') + ')')}, ${eq(m('M') + ' = ' + f('F') + ' · ' + l('D') + ' : 2')} und ${eq(m('M_2') + ' = ' + v('P_2') + ' : (2 · π · ' + v('n_2') + ')')}`,
       `a) ${eq(`n = ${q.v} m/min : (π · ${fmt(q.D / 1000)} m) = ${v(`<b>${rpm((q.v * 1000) / (PI * q.D))}</b>`)}`)}`,
       `b) ${eq(`M = ${fmt(q.F)} N · ${fmt(q.D / 2000)} m = ${m(`<b>${fmt((q.F * q.D) / 2000)} Nm</b>`)}`)}`,
-      tab(['Angebot', 'Wellen', 'n_2', 'M_2'], p.r.map((j, k) => { const o = q.o[j], z = ['ABCD'[k], o[0] === 'Stirnrad' ? 'parallel' : 'rechter Winkel', rpm(o[2]), `${fmt(mAn(o), 0)} Nm`]; return j === 0 ? z.map((x) => `<b>${x}</b>`) : z; })),
+      tab(['Nr.', 'Wellen', 'n_2<br>in 1/min', 'M_2<br>in Nm'], p.r.map((j, k) => { const o = q.o[j], z = ['ABCD'[k], o[0] === 'Stirnrad' ? 'parallel' : '90°', fmt(o[2]), fmt(mAn(o), 0)]; return j === 0 ? z.map((x) => `<b>${x}</b>`) : z; })),
       `c) Nur <b>Angebot ${w}</b> (${a[0]}) erfüllt alle drei Bedingungen.`,
       `d) ${eq(`M_2 = ${fmt(a[1] * 1000)} W : (2 · π · ${a[2]} : 60 s) = ${m(`<b>${fmt(mAn(a))} Nm</b>`)}`)}`,
     ];
