@@ -72,7 +72,7 @@ export const AUSSAGEN: { kap: 14 | 15; t: string; w: boolean; g: string }[] = [
   { kap: 14, t: 'Ein Zylinderschnitt unter 45° hat in Wahrheit die Form eines Kreises.', w: false, g: 'Nur in der Draufsicht erscheint ein Kreis. In wahrer Grösse ist es eine Ellipse.' },
   { kap: 14, t: 'Die Abwicklung vom Rohr konstruiert man mit Mantellinien.', w: true, g: 'Die Mantellinien überträgt man aus der Vorderansicht in das flache Blech.' },
   { kap: 14, t: 'Zwei Punkte genügen für eine genaue Durchdringungslinie.', w: false, g: 'Es braucht genug Punkte. Je mehr Hilfsebenen, desto genauer wird die Kurve.' },
-  { kap: 15, t: 'Zwei Zylinder mit gleichem ⌀: Die Durchdringungskurve erscheint als Gerade.', w: true, g: 'Das gilt, wenn sich die Achsen rechtwinklig schneiden. Bei ungleichem ⌀ erscheint eine Kurve.' },
+  { kap: 15, t: 'Zwei Zylinder mit gleichem ⌀ schneiden sich rechtwinklig. Die Durchdringungskurve erscheint in V als Gerade.', w: true, g: 'Bei gleichem ⌀ erscheinen gerade Linien. Bei ungleichem ⌀ erscheint eine Kurve.' },
   { kap: 15, t: 'Ein Schnitt rechtwinklig zur Kegelachse gibt eine Ellipse.', w: false, g: 'Rechtwinklig zur Achse gibt es einen Kreis. Die Ellipse entsteht beim schrägen Schnitt.' },
   { kap: 15, t: 'Das Mantellinien-Verfahren braucht einen gemeinsamen Punkt S.', w: true, g: 'Alle Mantellinien müssen sich im Scheitelpunkt S schneiden.' },
   { kap: 15, t: 'Eine Fläche, die zu keiner Bildebene parallel liegt, erscheint überall verkleinert.', w: true, g: 'Darum muss man ihre wahre Grösse zuerst ermitteln, z. B. durch Paralleldrehen.' },
