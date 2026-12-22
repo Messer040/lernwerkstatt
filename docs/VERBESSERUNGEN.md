@@ -6,6 +6,7 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Funde aus P61–P65 (22.12.2026, Abgleich Arbeitsbuch Physik)
+- [ ] **Fachwörter-Trainer: alle Fachwörter aus den Büchern abfragen** (L, 22.12., Wunsch Elias, pausiert): Gerüst steht und ist auf `main` (Fach «Fachwörter», `app/src/faecher/fachwoerter/`, Anleitung `docs/FACHWOERTER.md`, Test `tests/fachwoerter.test.ts`). Pro Gruppe 3 Aufgaben (Bedeutung, Wort, Satz ergänzen) plus Karteikarten. Erst 1 Gruppe (Wärmebehandlung, 8 Wörter). **Nächster Schritt:** 14 Agenten füllen je eine Gebiets-Datei (120–220 Wörter aus FK, TB, NA, RB, MW, TD, AP, GPS-Guide), danach Kontrolle über Kreuz (Synonyme als Ablenker, Schreibweise nach NA/TB), Bildschirmfoto 390 px.
 - [ ] (S) **S9 Elias fragen:** Gibt es eine alte Teilprüfung oder ein Beispiel vom Lehrer? Aufbau, Punkte und erlaubte Hilfsmittel der Probe-Teilprüfung sind eigene Annahmen.
 - [ ] (S) S9 im gedruckten Buch vergleichen: Gewindefreistich M20×1,5 (NA S. 238) und Grundloch-Auslauf e1 für M8 = 6,2 mm (NA S. 239). Beide Tabellen fehlen im PDF, Werte stammen aus TB S. 90.
 - [ ] (S) S9 `baukasten.py`: Schraffur als echte Linien statt Muster (Vorlage `_schraffur` in `block2.py`), Masszahl ausserhalb der Masslinie, gestapelte Abmasse, Farbe für Schraffur und Mittellinie.

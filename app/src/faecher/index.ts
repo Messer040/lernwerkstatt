@@ -131,6 +131,7 @@ import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
 import { WISSEN as WISSEN_PHYSIK } from './physik/wissen';
 import { WISSEN as WISSEN_MASCHINEN } from './maschinen/wissen';
 import { fertigungEn } from './englisch/fertigung';
+import { FACHWORT_KAPITEL } from './fachwoerter';
 import { WISSEN as WISSEN_ENGLISCH } from './englisch/wissen';
 import { formeln as matheFormeln } from './mathe/formeln';
 import { WISSEN as WISSEN_MATHE } from './mathe/wissen';
@@ -206,6 +207,12 @@ export const FAECHER: Fach[] = [
     kurz: 'Steuern und Regeln, Signalarten, Logik UND/ODER/NICHT, Funktionstabelle und -gleichung, Selbsthaltung, Regelkreis, Pneumatik: Zylinder, Wegeventile, Schaltplan, Kolbenkraft, Luftverbrauch, Grafcet: Schritte, Transitionen, Aktionen, Verzweigungen, Weg-Schritt-Diagramm',
     kapitel: [logik, pneumatik, pneumatikBaukasten, elektropneumatik, grafcet],
     wissen: WISSEN_STEUERUNG,
+  },
+  {
+    id: 'fachwoerter',
+    title: 'Fachwörter',
+    kurz: 'Alle Fachwörter aus den Büchern abfragen: Bedeutung, Wort, Satz ergänzen',
+    kapitel: FACHWORT_KAPITEL,
   },
   {
     id: 'englisch',
