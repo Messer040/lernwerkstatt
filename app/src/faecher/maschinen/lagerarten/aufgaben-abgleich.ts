@@ -197,7 +197,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
         wahl('a) Lager', p.o[0], B.NAME[p.t], NAH[p.t].map((x) => [B.NAME[x], nahWhy(x)] as [string, string])),
         wahl('b) Radialpfeil (quer zur Achse)', p.o[1], GROESSE[k.r], GROESSE.filter((_, i) => i !== k.r).map((g) => [g, `${B.NAME[p.t]}: ${B.MERKMAL[p.t]}. Darum ${GROESSE[k.r]} quer zur Achse.`] as [string, string])),
         wahl('c) Axialpfeil (längs zur Achse)', p.o[2], axialText(k.a, k.beide), ax.map((x) => [x, k.a === 0
-          ? 'Ein Ring hat keine Borde oder Rillen. Er verschiebt sich axial. Axial kein Pfeil, sonst gibt es wie in der Prüfung Abzug.'
+          ? 'Ein Ring hat keine Borde oder Rillen. Er verschiebt sich axial. Axial kein Pfeil.'
           : k.beide ? 'Rillen oder Borde an beiden Ringen stützen von beiden Seiten.' : 'Die Laufbahn stützt nur von einer Seite. Darum paarweise einbauen.'] as [string, string])),
       ];
     },
@@ -207,7 +207,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
       return [
         `a) ${B.NAME[p.t]} (${B.MERKMAL[p.t]}).`,
         `b) Radial: ${GROESSE[k.r]}. c) Axial: ${axialText(k.a, k.beide)}.`,
-        'Aus der Prüfung: beim Zylinderrollenlager keinen Axialpfeil; das Axial-Pendelrollenlager trägt vor allem axial (grosser Pfeil), radial nur wenig.',
+        'Merke: beim Zylinderrollenlager keinen Axialpfeil; das Axial-Pendelrollenlager trägt vor allem axial (grosser Pfeil), radial nur wenig.',
       ];
     },
     loesungsbild: (p) => B.lagerSchnitt(p.t, { name: true, kraefte: true }),
@@ -239,7 +239,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
     loesung: (p) => [
       `a) ${B.NAME[p.t]}: ${B.MERKMAL[p.t]}.`,
       'Kegelrollenlager: Rolle leicht schräg, Innen- und Aussenring liegen um die Achse. Axial-Pendelrollenlager: Rolle etwa 45°, eine Scheibe auf der Welle, die Gehäusescheibe ist kugelig. Hauptlast axial.',
-      'In der Prüfung wurde das Axial-Pendelrollenlager als Kegelrollenlager benannt. Achte auf die Scheiben quer zur Achse.',
+      'Das Axial-Pendelrollenlager verwechselt man leicht mit dem Kegelrollenlager. Achte auf die Scheiben quer zur Achse.',
     ],
     loesungsbild: (p) => B.lagerSchnitt(p.t, { name: true, kraefte: true }),
   }),
@@ -263,7 +263,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
     tipps: () => ['Gleitlager: Die Welle gleitet in der Buchse. Beim Anlaufen Mischreibung.', 'Wälzlager: Kugeln rollen. Wenig Reibung, Normteil, oft abgedichtet und lebensdauergeschmiert.', 'Das Bronze-Gleitlager hat von den fünf Prüfungszeilen nur «hoher Anlaufwiderstand».'],
     loesung: (p) => [
       ...p.zeilen.map((z: [string, GR, string], i: number) => `${String.fromCharCode(97 + i)}) ${z[0]}: ${GR_NAME[z[1]]}. ${z[2]}`),
-      'Aus der Prüfung: «unempfindlich gegen Drehzahländerung» und «wartungsfrei» gehören zum Rillenkugellager, nicht zum Bronze-Gleitlager.',
+      'Merke: «unempfindlich gegen Drehzahländerung» und «wartungsfrei» gehören zum Rillenkugellager, nicht zum Bronze-Gleitlager.',
     ],
   }),
   // ------------------------------------------------------------ 4 Fest-/Loslager, axiale Sicherung beider Ringe (Klausur Nr. 12)
@@ -304,7 +304,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
         `b) Innenring: innen am Wellenbund, aussen ${p.innen === 'mutter' ? 'mit der Nutmutter und dem Sicherungsblech' : 'mit dem Sicherungsring in der Wellennut'}.`,
         `c) Aussenring: innen an der Gehäuseschulter, aussen ${p.aussen === 'deckel' ? 'mit dem Deckel verspannt (Zentrieransatz)' : 'mit dem Sicherungsring in der Gehäusebohrung'}.`,
         'd) Loslager: Innenring am Wellenbund und mit Sicherungsring. Der Aussenring hat Spiel und kann bei Wärmedehnung verschieben. Es nimmt nur radiale Kräfte auf.',
-        'Aus der Prüfung: Es fehlte, wie der Aussenring gehalten ist (Deckel bzw. Dichtungsflansch verspannt). Immer beide Ringe beschreiben.',
+        'Merke: Schreibe auch, wie der Aussenring gehalten ist (Deckel bzw. Dichtungsflansch verspannt). Immer beide Ringe beschreiben.',
         'Achtung: Ein Zylinderrollenlager ohne Borde an einem Ring (z. B. NU) oder ein Nadellager gleicht die Verschiebung im Lager selbst aus (Fachkunde S. 453). Dann sind als Loslager beide Ringe axial gehalten, wie links in der Prüfung (Aussenring mit dem Dichtungsflansch verspannt).',
       ];
     },

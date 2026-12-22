@@ -301,7 +301,7 @@ export const AUFGABEN: Task[] = [
     loesung: (p) =>
       p.t === 'axialrille'
         ? ['F_1 ist falsch. Das Axial-Rillenkugellager nimmt nur axiale Kräfte auf.', 'Für eine radiale Kraft braucht es zusätzlich ein Radiallager.']
-        : [`F_2 ist falsch. Das ${B.NAME[p.t]} nimmt nur radiale Kräfte auf.`, 'Ein Ring hat keine Borde. Er kann axial verschieben. Darum dient es oft als Loslager.', 'Aus der Prüfung: Beim Zylinderrollenlager keine Axialkraft einzeichnen.'],
+        : [`F_2 ist falsch. Das ${B.NAME[p.t]} nimmt nur radiale Kräfte auf.`, 'Ein Ring hat keine Borde. Er kann axial verschieben. Darum dient es oft als Loslager.', 'Merke: Beim Zylinderrollenlager keine Axialkraft einzeichnen.'],
   }),
   task({
     id: 'la14', karte: 'waelz', stufe: 1, familie: 'rechnen',
@@ -391,7 +391,7 @@ export const AUFGABEN: Task[] = [
     loesung: () => [
       'Festlager (rechts): Innenring zwischen Wellenabsatz und Nutmutter mit Sicherungsblech (4). Aussenring zwischen Gehäuseschulter und Deckel (3), mit dem Deckel verspannt.',
       'Loslager (links): Innenring mit Wellenabsatz und Sicherungsring (1). Der Aussenring sitzt mit Spiel neben dem Dichtungsflansch (2) und kann verschieben.',
-      'Aus der Prüfung: Immer beide Ringe beschreiben, den Innenring und den Aussenring.',
+      'Merke: Immer beide Ringe beschreiben, den Innenring und den Aussenring.',
     ],
   }),
   task<P>({
