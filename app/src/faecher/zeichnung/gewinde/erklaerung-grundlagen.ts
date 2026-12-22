@@ -43,7 +43,7 @@ const pedale = (o: { loesung?: boolean } = {}): Bild => dazu(() => B.pedale(o), 
   s.append(el('rect', { x: 418, y: 125, width: 26, height: 10, fill: C.STAHL, stroke: C.INK, 'stroke-width': 1.4 }), el('rect', { x: 440, y: 126, width: 8, height: 8, fill: C.STAHL }));
 });
 /** Schrauben mit Rechts- und Linksgewinde: Gänge steigen verschieden an. */
-const drehsinnBild = (nur?: 'links'): Bild => bild(230, 'Rechtsgewinde und Linksgewinde', (s) => {
+export const drehsinnBild = (nur?: 'links'): Bild => bild(230, 'Rechtsgewinde und Linksgewinde', (s) => {
   for (const [x, r] of [[170, true], [470, false]] as const) {
     if (nur && r) continue;
     const id = `${s.getAttribute('data-mid')}dg${x}`;
@@ -74,6 +74,20 @@ const eingriff = (zeig: 'flanke' | 'spiel'): Bild => bild(250, 'Schraube und Mut
   if (zeig === 'flanke') s.append(el('path', { d: fl, stroke: '#ffd84d', 'stroke-width': 11, fill: 'none', style: 'mix-blend-mode:multiply' }));
   else for (let i = 0; i < 3; i++) for (const [x, y] of [[x0 + p * (i + 0.5) + 15, 88], ...(i < 2 ? [[x0 + p * (i + 1) + 15, 179]] : [])]) s.append(el('ellipse', { cx: x, cy: y, rx: 32, ry: 14, fill: 'none', stroke: '#e0b400', 'stroke-width': 4 }));
   wort(s, 550, 60, 'Mutter', { fill: C.INK }); wort(s, 550, 212, 'Schraube', { fill: C.INK });
+});
+
+/** Aussen- und Innengewinde an einem Rohr, Kegel übertrieben, auch für gw58. */
+export const paarung = (kegel: boolean): Bild => bild(230, kegel ? 'R in Rp' : 'G in G mit Dichtung', (s) => {
+  const h1 = schraffur(s), h2 = schraffur(s, -45), k = kegel ? 4 : 0, spiel = kegel ? 0 : 5;
+  for (const v of [-1, 1]) {
+    const y = (r: number) => 115 + v * r;
+    s.append(el('path', { d: `M330,${y(90)} H560 V${y(48 + spiel)} H330 Z`, fill: h1, stroke: C.INK, 'stroke-width': 2.2 }));
+    s.append(el('path', { d: kegel ? `M90,${y(52)} H330 L470,${y(48 - k)} V${y(26)} H90 Z` : `M90,${y(48)} H470 V${y(26)} H90 Z`, fill: h2, stroke: C.INK, 'stroke-width': 2.2 }));
+    if (kegel) s.append(el('rect', { x: 326, y: Math.min(y(62), y(38)), width: 66, height: 24, fill: '#ffe98a', style: 'mix-blend-mode:multiply' }));
+    else { s.append(el('rect', { x: 300, y: Math.min(y(48), y(90)), width: 30, height: 42, fill: C.M, stroke: C.INK, 'stroke-width': 1.6 })); s.append(el('path', { d: `M276,${y(48)} H300 V${y(90)} H276 Z`, fill: h2, stroke: C.INK, 'stroke-width': 2.2 })); }
+  }
+  wort(s, 180, 122, kegel ? 'R (kegelig)' : 'G', { ...mitte, 'font-weight': 700 }); wort(s, 585, 122, kegel ? 'Rp' : 'G', { ...mitte, 'font-weight': 700 });
+  if (!kegel) wort(s, 180, 30, 'grün: Flachdichtung', { ...mitte, fill: C.M });
 });
 
 export const GRUNDLAGEN: SchrittMap = {
@@ -176,19 +190,6 @@ export const GRUNDLAGEN: SchrittMap = {
   },
   gw43: (p) => {
     const g = ROHR_G[p.g], P = fmt(steigungAusZoll(g.Z), 3), b: Bild = () => B.profile(['G', 'M'], { namen: ['G (Rohr)', 'M (metrisch)'] });
-    /** Aussen- und Innengewinde an einem Rohr, Kegel übertrieben. */
-    const paarung = (kegel: boolean): Bild => bild(230, kegel ? 'R in Rp' : 'G in G mit Dichtung', (s) => {
-      const h1 = schraffur(s), h2 = schraffur(s, -45), k = kegel ? 4 : 0, spiel = kegel ? 0 : 5;
-      for (const v of [-1, 1]) {
-        const y = (r: number) => 115 + v * r;
-        s.append(el('path', { d: `M330,${y(90)} H560 V${y(48 + spiel)} H330 Z`, fill: h1, stroke: C.INK, 'stroke-width': 2.2 }));
-        s.append(el('path', { d: kegel ? `M90,${y(52)} H330 L470,${y(48 - k)} V${y(26)} H90 Z` : `M90,${y(48)} H470 V${y(26)} H90 Z`, fill: h2, stroke: C.INK, 'stroke-width': 2.2 }));
-        if (kegel) s.append(el('rect', { x: 326, y: Math.min(y(62), y(38)), width: 66, height: 24, fill: '#ffe98a', style: 'mix-blend-mode:multiply' }));
-        else { s.append(el('rect', { x: 300, y: Math.min(y(48), y(90)), width: 30, height: 42, fill: C.M, stroke: C.INK, 'stroke-width': 1.6 })); s.append(el('path', { d: `M276,${y(48)} H300 V${y(90)} H276 Z`, fill: h2, stroke: C.INK, 'stroke-width': 2.2 })); }
-      }
-      wort(s, 180, 122, kegel ? 'R (kegelig)' : 'G', { ...mitte, 'font-weight': 700 }); wort(s, 585, 122, kegel ? 'Rp' : 'G', { ...mitte, 'font-weight': 700 });
-      if (!kegel) wort(s, 180, 30, 'grün: Flachdichtung', { ...mitte, fill: C.M });
-    });
     return E([
       [gegGes(`G ${p.g}, ${g.Z} Gänge auf 25,4 mm, d = ${fmt(g.d, 3)} mm`, 'Steigung, Flankenwinkel, Dichtheit'), b],
       [`Rohrgewinde kommen aus dem Zoll-System. Man zählt, wie viele Gänge auf einen Zoll gehen: hier ${g.Z}. Die Steigung ist die Länge von einem Gang.`, weg(g.Z, 'P', `${g.Z} Gänge = 1 Zoll = 25,4 mm`)],

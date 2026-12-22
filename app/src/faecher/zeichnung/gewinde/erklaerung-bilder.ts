@@ -95,7 +95,7 @@ export const stirnPaar = (verdeckt = false): Bild => bild(210, 'Stirnansichten',
 
 // ------------------------------------------------------------------ Kernloch
 /** Blick ins Loch: weiss der Bohrer, gelb das Material, das der Gewindebohrer wegschneidet (richtiges Verhältnis). */
-export const kernloch = (d: number, P: number, o: { m?: string; k?: string; schnitt?: boolean; hoehe?: number } = {}): Bild => bild(290, 'Kernloch und Gewinde von vorne', (s) => {
+export const kernloch = (d: number, P: number, o: { m?: string; k?: string; schnitt?: boolean } = {}): Bild => bild(290, 'Kernloch und Gewinde von vorne', (s) => {
   const cx = 320, cy = 125, R = 100, r = (R * (d - P)) / d;
   s.append(el('rect', { x: 180, y: 8, width: 280, height: 234, fill: '#e9edf2', stroke: C.INK, 'stroke-width': B }));
   if (o.schnitt !== false) s.append(el('circle', { cx, cy, r: R, fill: '#ffe98a' }));
@@ -127,7 +127,7 @@ type Loch = { d: number; b?: number; t?: number; s?: number; l?: number; le?: nu
 export const grundloch = (q: Loch, zeig: Partial<Record<'s' | 'l' | 'le' | 'b' | 't' | 'e' | 'ein', string>> = {}): Bild => bild(390, 'Schraube, Platte und Grundloch im Schnitt', (s) => {
   const pl = q.s ?? 0, tief = Math.max(q.t ?? 0, (q.b ?? 0) + 2, q.le ? q.le + 6 : 0), kopf = q.l ? 0.7 * q.d : 0;
   const k = Math.min(330 / (pl + tief + kopf + 0.35 * q.d + 3), 76 / q.d), cx = 320, yo = 12 + kopf * k, yf = yo + pl * k, Y = (x: number) => yf + x * k;
-  const ra = (q.d * k) / 2, rk = ra * 0.83, hw = 118, h1 = schraffur(s), h2 = schraffur(s, -45), yu = 372;
+  const ra = (q.d * k) / 2, rk = ra * 0.83, hw = 118, h1 = schraffur(s), h2 = schraffur(s, -45), yu = Math.min(372, Y(tief) + rk + 40);
   pf(s, `M${cx - hw},${yf} H${cx + hw} V${yu} H${cx - hw} Z`, h1);
   if (pl) for (const v of [-1, 1]) pf(s, `M${cx + v * hw},${yo} H${cx + v * (ra + 5)} V${yf} H${cx + v * hw} Z`, h2);
   if (q.t) {
@@ -142,7 +142,7 @@ export const grundloch = (q: Loch, zeig: Partial<Record<'s' | 'l' | 'le' | 'b' |
     linie(s, cx - ra, yo + 6, cx + ra, yo + 6, B);
     pf(s, `M${cx - e},${yo - kopf * k} H${cx + e} V${yo} H${cx - e} Z`, '#fff'); for (const v of [-1, 1]) linie(s, cx + v * e / 2, yo - kopf * k, cx + v * e / 2, yo, B);
   }
-  mittellinie(s, cx, 4, cx, 384);
+  mittellinie(s, cx, 4, cx, yu + 12);
   // Masse: links von aussen nach innen, rechts
   const m = (y1: number, y2: number, x: number, xa: number, t: string) => {
     const li = x < cx; linie(s, xa, y1, x + (li ? -6 : 6), y1); linie(s, xa, y2, x + (li ? -6 : 6), y2);
@@ -174,8 +174,7 @@ export const auslauf = (art: 'aussen' | 'innen', mit: boolean): Bild => bild(220
   const v = art === 'aussen' ? 1 : -1, Y = (y: number) => (v > 0 ? y : 220 - y), f = schraffur(s);
   const ys = 80, yg = 112, yf = 128, xw = mit ? 420 : 392;
   let d = `M40,${Y(205)} V${Y(yg)}`;
-  const n = mit ? 7 : 7;
-  for (let i = 0; i < n; i++) { const x = 40 + i * 42; d += ` L${x + 3},${Y(yg)} L${x + 18},${Y(ys)} L${x + 24},${Y(ys)} L${x + 39},${Y(yg)}`; }
+  for (let i = 0; i < 7; i++) { const x = 40 + i * 42; d += ` L${x + 3},${Y(yg)} L${x + 18},${Y(ys)} L${x + 24},${Y(ys)} L${x + 39},${Y(yg)}`; }
   d += mit ? ` L${345},${Y(yf)} H${xw - 8} Q${xw},${Y(yf)} ${xw},${Y(yf - 8)} V${Y(30)} H600 V${Y(205)} Z` : ` L${334},${Y(yg)} L${352},${Y(ys)} H${xw} V${Y(30)} H600 V${Y(205)} Z`;
   pf(s, d, f);
   if (mit) s.append(el('rect', { x: 341, y: Math.min(Y(yf), Y(ys)), width: xw - 341, height: yf - ys, fill: '#ffe98a', opacity: 0.7 }));
@@ -187,7 +186,7 @@ export const auslauf = (art: 'aussen' | 'innen', mit: boolean): Bild => bild(220
   if (!mit) s.append(el('ellipse', { cx: xw - 4, cy: Y(66), rx: 24, ry: 34, fill: 'none', stroke: '#d32f2f', 'stroke-width': 3.5 }));
 });
 /** Einzelheit X: links klein mit Kreis, rechts doppelt so gross. */
-export const einzelheit = (masse = false): Bild => bild(260, 'Freistich als Einzelheit X (2:1)', (s) => {
+export const einzelheit = (masse = false): Bild => bild(296, 'Freistich als Einzelheit X (2:1)', (s) => {
   const f = (k: number, x: number, y: number, x1: number, x2: number) => pf(s, `M${x + x1 * k},${y} H${x} L${x + 7 * k},${y + 12 * k} H${x + 22 * k} Q${x + 26 * k},${y + 12 * k} ${x + 26 * k},${y + 8 * k} V${y - 26 * k} H${x + x2 * k}`);
   // klein: ganzer Bolzen
   const cy = 150, ra = 34;
@@ -197,11 +196,11 @@ export const einzelheit = (masse = false): Bild => bild(260, 'Freistich als Einz
   mittellinie(s, 14, cy, 236, cy);
   kreis(s, 124, cy - 26, 21, N); wort(s, 92, 92, 'X', { ...mitte, 'font-size': 22, 'font-weight': 700 });
   wort(s, 440, 30, 'X (2:1)', { ...mitte, 'font-size': 22, 'font-weight': 700 });
-  s.append(el('g', {})); f(5, 370, 110, -12, 42);
+  f(5, 370, 160, -12, 42);
   if (masse) {
-    massW(s, 370, 500, 226, '4,5', 114, 174);
-    zahl(s, 576, 160, 'R1'); linie(s, 556, 166, 497, 166); pfeil(s, 540, 166, 496, 165);
-    zahl(s, 440, 160, '⌀13 h13');
+    massW(s, 370, 500, 276, '4,5', 164, 224);
+    zahl(s, 580, 224, 'R1'); linie(s, 600, 230, 540, 230); pfeil(s, 540, 230, 495, 215);
+    zahl(s, 440, 176, '⌀13 h13'); pfeil(s, 440, 184, 440, 219);
   }
 });
 
@@ -217,7 +216,9 @@ export const schief = (g: number, was: ('H' | 'R' | 'N')[] = []): Bild => bild(2
   if (was.includes('H')) kr(-46, 26, -46 - fh, 26, 'F_H', -60 - fh / 2 - 10, 38);
   if (was.includes('R')) kr(46, 6, 46 + fr, 6, 'F_R', 46 + fr / 2 - 10, 18);
   if (was.includes('N')) kr(0, 50, 0, 120, 'F_N', 10, 95);
-  zahl(s, x0 + 96, y0 - 8, 'α', { fill: C.INK });
+  // Winkel: Bogen mit Buchstabe, bei flachen Rampen steht α über der Fläche
+  s.append(el('path', { d: `M${x0 + 90},${y0} A90,90 0 0 0 ${x0 + 90 * c},${y0 - 90 * si}`, fill: 'none', stroke: C.INK, 'stroke-width': 1.4 }));
+  zahl(s, x0 + (g < 12 ? 84 : 66), g < 12 ? y0 - 90 * si - 8 : y0 - 7, 'α', { fill: C.INK });
 });
 /** Kraft auf eine Flanke des Sägengewindes: A steil, B schräg. Zerlegt in axial und radial. */
 export const flanke = (w: 'A' | 'B'): Bild => bild(230, `Kraft auf Flanke ${w}`, (s) => {
@@ -248,3 +249,54 @@ export const pruefgang = (o: { start: [string, Bild]; punkte: Pruefung[]; fehler
   if (!q) throw new Error(`pruefgang: Fehler ${o.fehler} fehlt`);
   return [o.start, ...o.punkte.slice(0, i).map((x): [string, Bild] => [x.ok, x.zeig(o.bild)]), [q.falsch, q.zeig(o.bild)], [o.schluss, q.zeig(o.richtig)]];
 };
+
+// ------------------------------------------------------------------ Bezeichnung in Teile zerlegen
+/** Gross geschriebene Bezeichnung, jedes Teil mit seiner Bedeutung darunter. an: diese Teile sind gelb. */
+export const teile = (t: [string, string][], ...an: number[]): Bild => bild(130, 'Bezeichnung in Teilen', (s) => {
+  const w = 600 / t.length;
+  t.forEach(([a, b], i) => {
+    const x = 20 + i * w, g = an.includes(i);
+    s.append(el('rect', { x: x + 4, y: 12, width: w - 8, height: 56, rx: 6, fill: g ? '#fff3bf' : '#eef2f7', stroke: g ? RAND : C.INK, 'stroke-width': g ? 3 : 1.2 }));
+    zahl(s, x + w / 2, 50, a, { fill: C.L, 'font-size': 30, 'font-weight': 700 });
+    wort(s, x + w / 2, 98, b, { ...mitte, 'font-weight': g ? 700 : 400 });
+  });
+});
+
+// ------------------------------------------------------------------ Skizzen Schritt für Schritt
+/** Zylinderschraube im Schnitt aufbauen (gw50): 1 Platten und Achse, 2 Bohrung mit Senkung, 3 Schraube, 4 Innengewinde, 5 Schraffur. Masse wie bilder-schule verbindung(). */
+export const verbAufbau = (n: number): Bild => bild(390, 'Schnitt Schritt für Schritt', (s) => {
+  const X = 320, yo = 36, yf = 190, yu = 356, ra = 32, rk = 26, rd = 41, rs = 64, ys = 106, ye = 326, h1 = n > 4 ? schraffur(s, -45) : '#fff', h2 = n > 4 ? schraffur(s) : '#fff';
+  pf(s, `M180,${yo} H500 V${yf} H180 Z`, h2, 0); pf(s, `M90,${yf} H500 V${yu} H90 Z`, h1, 0);
+  if (n > 1) pf(s, `M${X - rs},${yo} H${X + rs} V${ys} H${X + rd} V${yf} H${X - rd} V${ys} H${X - rs} Z`, '#fff', 0);
+  if (n > 3) pf(s, `M${X - rk},${yf} H${X + rk} V${yu} H${X - rk} Z`, '#fff', 0);
+  linie(s, 180, yo, 500, yo, B); linie(s, 180, yo, 180, yf, B); linie(s, 90, yf, 500, yf, B); linie(s, 90, yf, 90, yu, B); linie(s, 90, yu, 500, yu, B);
+  pf(s, `M500,${yo} C491,120 509,120 500,196 C491,280 509,280 500,${yu}`, 'none', N);
+  const g = (a: Z4[]) => a.forEach(([x1, y1, x2, y2]) => s.append(el('line', { x1, y1, x2, y2, ...weich })));
+  for (const v of [-1, 1]) {
+    if (n === 2) g([[X + v * rd, ys, X + v * rd, yf], [X + v * rs, yo, X + v * rs, ys]]);
+    if (n > 1) { linie(s, X + v * rs, yo, X + v * rs, ys, B); linie(s, X + v * rs, ys, X + v * rd, ys, B); linie(s, X + v * rd, ys, X + v * rd, yf, B); }
+    if (n === 4) g([[X + v * rk, ye, X + v * rk, yu], [X + v * ra, ye, X + v * ra, yu]]);
+    if (n > 3) { linie(s, X + v * rk, ye, X + v * rk, yu, B); linie(s, X + v * ra, ye, X + v * ra, yu, N); }
+  }
+  if (n > 2) {
+    pf(s, `M${X - 52},${ys} V43 H${X + 52} V${ys} Z`, '#fff'); pf(s, `M${X - ra},${ys} V${ye - 6} L${X - rk},${ye} H${X + rk} L${X + ra},${ye - 6} V${ys}`, '#fff');
+    linie(s, X - ra, ye - 6, X + ra, ye - 6, B); for (const v of [-1, 1]) linie(s, X + v * rk, ys, X + v * rk, ye, N);
+  }
+  mittellinie(s, X, 14, X, 378);
+});
+/** Rohr in Muffe aufbauen (gw54): 1 Rohr, 2 Muffe dazu, 3 Schraffur, 4 Schnitt A–A. */
+export const rohrAufbau = (n: number): Bild => bild(300, 'Rohr und Muffe Schritt für Schritt', (s) => {
+  const cy = 150, xa = 170, xr = 370, x0 = 60, x1 = 290, xg = 118, ri = 42, rk = 56, ra = 64, rm = 100, hr = n > 2 ? schraffur(s) : '#fff', hm = n > 2 ? schraffur(s, -45) : '#fff';
+  for (const v of [-1, 1]) {
+    const y = (r: number) => cy + v * r;
+    if (n > 1) { pf(s, `M${x0},${y(rm)} H${x1} V${y(ra)} H${xa} V${y(rk)} H${x0} Z`, hm); linie(s, xg, y(ra), xa, y(ra), N); }
+    pf(s, `M${xa},${y(ra)} H${xr} V${y(ri)} H${xa} Z`, hr, 0);
+    if (n === 1) s.append(el('line', { x1: xa, x2: xr, y1: y(ra), y2: y(ra), ...weich }));
+    if (n === 3) s.append(el('line', { x1: xa, x2: x1, y1: y(ra), y2: y(ra), ...weich }));
+    linie(s, xa, y(ra), xr, y(ra), B); linie(s, xa, y(ri), xr, y(ri), B); linie(s, xa, y(rk), xr, y(rk), N);
+  }
+  linie(s, xa, cy - ra, xa, cy + ra, B); pf(s, `M${xr},${cy - ra} C${xr - 9},${cy - 30} ${xr + 9},${cy - 15} ${xr},${cy} S${xr - 8},${cy + 30} ${xr},${cy + ra}`, 'none', N);
+  if (n > 1) { linie(s, x0, cy - rk, x0, cy + rk, B); linie(s, xg, cy - ra, xg, cy + ra, B); }
+  mittellinie(s, n > 1 ? x0 - 16 : xa - 16, cy, xr + 16, cy);
+  if (n > 3) { kreis(s, 520, cy, rm, B, hm); kreis(s, 520, cy, ra, B, hr); kreis(s, 520, cy, ri, B, '#fff'); offen(s, 520, cy, rk); kreuz(s, 520, cy, rm + 12); wort(s, 520, 30, 'A–A', { ...mitte, 'font-weight': 600 }); }
+});
