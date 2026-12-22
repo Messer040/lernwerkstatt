@@ -88,3 +88,7 @@ Regel (Elias 12.12.): **Bei Widerspruch gilt immer der Normen-Auszug.**
 
 Bekannte Funde stehen in `app/bildcheck/ausnahmen.json`. Nur neue Funde lassen den Check scheitern. Wer ein Bild repariert, löscht die Zeile. Der Check meldet behobene Zeilen selbst.
 Der Check läuft nicht in `npm test` und nicht in GitHub, weil er einen Browser braucht. `tests/zeichennorm.test.ts` prüft die Normwerte ohne Browser und läuft in `npm test` mit.
+
+## Hohle Teile im Schnitt (22.12.)
+- An jeder Stirnseite und an jedem Absatz der Bohrung läuft eine breite Volllinie über die offene Bohrung (TB S. 74, TopDesign S. 49). Im Halbschnitt bis zur Mittellinie. Eine eingesteckte Welle verdeckt die Kante.
+- Schnittpfeil: Die Spitze berührt die Schnittlinie, der Schaft liegt auf der Seite des Betrachters (NA Fig. 50/1).

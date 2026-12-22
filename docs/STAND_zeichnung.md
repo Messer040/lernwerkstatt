@@ -218,3 +218,4 @@
 - **G7 Ringsum und Ebenen-Indikatoren:** Neues Kapitel `zeichnung/gps-ebenen` (ID `ebenen`), eb1–eb11: ringsum/rundherum, SZ/CZ/UF, vier Indikatoren, Linienelemente, UF K ↔ L, Strichpunktlinie, 0,08 über 0,04/200.
 - Quellen: GPS-Guide K0794–K0803, K0829, K0884–K0936, K0956–K1005, K1020–K1031; NA S. 73–74, 87–94, 101, 113–121, 126–142; NA 2022 S. 186, 202, 204, 209, 210; TB S. 99–102, 111, 112, 116–119.
 - Buchfehler beachtet: Guide s143-1 (LMVS Aussenmass = LMS − t), s143-2 (Bezug ohne Toleranz). Buchtests: `g1-buch`, `g4-buch`, `gps-material-buch`, `g6-buch`, `ebenen-buch`.
+- Probeklausuren (22.12., S1): Passungen pak1–pak10 (30 P, TopDesign Kap. 6), Ansichten und Schnitte ank1–ank10 (30 P, Kap. 2–4). Stirnkanten und Schnittpfeile in `ansichten` nach TB S. 74 korrigiert.

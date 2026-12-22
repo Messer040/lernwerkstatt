@@ -5,6 +5,13 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+## Funde aus S1 (22.12.2026)
+- [ ] (M) **Fehlende Kanten in offenen Bohrungen** in rund 17 Kapiteln, dazu ein verkehrter Schnittpfeil in `gewinde`: Paket S8 in START.md, Liste in `docs/STIRNKANTEN.md`.
+- [x] (S) av27/av28 nannten die durchgehende Stirnkante im Schnitt einen Fehler. Richtig nach TB S. 74 und TopDesign S. 49, korrigiert 22.12.
+- [ ] (S) `passungen/bilder.ts` `felder`: Die «0» am Toleranzfeld liegt auf der Nulllinie und wird durchgestrichen.
+- [ ] (S) pak6: «Übermasspassung» ist nie die Lösung. Welle r6 (TB S. 108) aufnehmen.
+- [ ] (S) ank1: Pfeil V im räumlichen Bild ergänzen. ank5: Schnitt heisst A-A und ein Antwortbild heisst A, besser E-E.
+
 ## ISO-GPS-Guide katalogisiert und mit der App abgeglichen (21.12.2026, Chat «LW GPS-Guide Katalog»)
 Quelle privat: `unterlagen/buecher/iso-gps-guide/` (Repo lernwerkstatt-unterlagen): `KATALOG.json` (276 Einträge, K0778–K1053, Bildausschnitte 600 ppi), `LEXIKON.md/.json` (125 Zeichen), `ABGLEICH-APP.md` (Eintrag für Eintrag: abgedeckt 40 %, teilweise 30 %, fehlt 30 %), `BUCHFEHLER.md`, `VERGLEICH-BUECHER.md`. Vor jeder GPS-Aufgabe dort die Quelle (sNNN-K) nehmen und das Bild ansehen.
 - [x] (S) m34 Frage verkehrt («Welche Norm ersetzt ISO 22081?»): jetzt «Welche Norm für Form und Lage wird durch ISO 22081 ersetzt?» (erledigt 21.12.).
