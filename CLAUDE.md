@@ -61,6 +61,15 @@ Elias arbeitet manchmal mit mehreren Chats parallel und muss Chats manchmal vorz
    - «erledigt (geprüft)» heisst: Kein Chat fängt diesen Punkt wieder an.
 9. Elias nie nach den anderen Chats fragen. Fragt Elias «wer arbeitet wo?», die Tafel LAUFEND.md kurz zusammenfassen.
 
+## Agenten und Nutzungslimit (Elias 22.12.: «Die Token sind zum Brauchen da»)
+Ziel: Die Arbeit wird effizient, zügig, sauber und gut erledigt.
+- **Nie wegen des Nutzungslimits bremsen.** Nicht weniger Agenten starten, nicht in Wellen staffeln, nichts weglassen, Elias nicht deswegen fragen oder warnen.
+- **Immer so viele Agenten gleichzeitig, wie gut verträglich ist.** Das gilt als Erlaubnis für Agenten, Elias muss sie nicht jedes Mal verlangen. Wird ein Platz frei, sofort die nächste Arbeit oder eine Kontrolle starten.
+- **Grenzen sind nur sachlich:** teilbare Arbeit (nie zwei Agenten in denselben Dateien), Rechenleistung und Speicher, Qualität. Richtwert (22.12., 4 Kerne, 15 GB): 13 Agenten gehen, Tests werden dann langsam. Darum pro Agent nur 1 schwerer Prozess (vitest, tsc, bildcheck) aufs Mal.
+- **Keine Token verbrennen:** kein Agent ohne klaren Nutzen, keine doppelte Arbeit, keine grossen Dateien mehrmals ganz lesen. Kleine Arbeiten macht der Chat selbst.
+- **Sauber trennen:** pro Agent ein eigener `git worktree`, gemeinsamer schriftlicher Auftrag, nach jedem fertigen Teil committen. Fertige Pakete prüft ein anderer Agent, bevor sie auf `main` kommen.
+- **Limit erreicht:** Stand sichern. Sobald Anfragen wieder durchgehen, dieselben Agenten fortsetzen (`SendMessage`), nicht neu anfangen.
+
 ## Verbesserungsliste
 - **Reihenfolge (Elias 03.12.):** 1. prüfungsnah (Prüfungen, aktueller Schulstoff, schwache Themen), 2. **Optik** (Bilder am Handy, Schrift, Layout: Elias legt viel Wert darauf, nie vernachlässigen; bei jeder Runde 1–2 Optik-Punkte mitnehmen), 3. Komfort (Offline, Drucken). Keine Labore mit Schiebereglern.
 - **Erst selbst klären, dann fragen (Elias 13.12.: «kläre das ab bevor du mich fragst»):** Vor jeder Frage an Elias im privaten Repo suchen: `unterlagen/INDEX.md` (Schulblätter, Arbeitsbuch, Fotos), `unterlagen/pdf/`, `unterlagen/bilder/`, `unterlagen/pruefungen/`, `unterlagen/buecher/*/text/`. Nur fragen, was dort sicher nicht steht, und dann sagen, wo schon gesucht wurde.

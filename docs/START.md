@@ -11,7 +11,7 @@ Schreibt Elias nur «LW nächstes», nimmt der Chat das oberste offene Paket.
 5. Beim Arbeiten nur gezielt testen (`npx vitest run tests/aufgaben.test.ts -t <id>`, `npm run bildcheck -- --kapitel <id>`). Den vollen Testlauf einmal vor dem Abschluss.
 6. Abschluss mit Kontrolle nach CLAUDE.md, Status hier «erledigt <Datum> (geprüft)».
 
-Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten, wenn Elias Agenten will.
+Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten. Agenten sind immer erlaubt, so viele wie gut verträglich (CLAUDE.md «Agenten und Nutzungslimit»).
 
 ## Pakete (oberstes offenes zuerst)
 
