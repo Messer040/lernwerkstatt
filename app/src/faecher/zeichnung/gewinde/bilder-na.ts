@@ -47,6 +47,9 @@ export function stutzen(o: { fehler?: StutzenFehler; titel?: string } = {}): S {
   // Ansicht unten
   pfad(s, `M${x0},${cy} L${x0},${cy + rf} L${x0 + f},${cy + ra} L${xs},${cy + ra} L${xs},${cy + rb} L${xe},${cy + rb} L${xe},${cy}`);
   L(s, x0 + f, cy, x0 + f, cy + ra);
+  L(s, xs, cy, xs, cy + ra); // Absatzkante am Bund (Ansicht) bis zur Mittellinie
+  // Halbschnitt: Kanten der offenen Bohrung an beiden Stirnseiten bis zur Mittellinie (TB S. 74)
+  L(s, x0, cy - ri, x0, cy); L(s, xe, cy - ri, xe, cy);
   // Gewindegrund schmal
   L(s, x0 + 2, cy - rk, xb, cy - rk, N); L(s, x0 + 2, cy + rk, xb, cy + rk, N);
   // Gewindeende (nutzbare Gewindelänge) bis zum Aussendurchmesser
@@ -92,8 +95,9 @@ export function durchgang(o: { m?: string; titel?: string } = {}): S {
   // (Länge ≈ Buchstabenhöhe), der Buchstabe in der Verlängerung der Schnittlinie.
   for (const [ya, yb, yp, yt] of [[cy - h - 24, cy - h - 4, cy - h - 16, cy - h - 30], [cy + h + 4, cy + h + 24, cy + h + 16, cy + h + 44]]) {
     L(s, xa, ya, xa, yb, 2.6);
-    L(s, xa, yp, xa - 8, yp, B);
-    s.append(el('polygon', { points: `${xa - 16},${yp} ${xa - 7},${yp - 3.5} ${xa - 7},${yp + 3.5}`, fill: C.INK }));
+    // Pfeil: Spitze berührt die Schnittlinie, Schaft auf der Seite des Betrachters (NA Fig. 50/1, wie kennPfeil)
+    L(s, xa + 24, yp, xa + 11, yp, B);
+    s.append(el('polygon', { points: `${xa + 1.3},${yp} ${xa + 12},${yp - 3.5} ${xa + 12},${yp + 3.5}`, fill: C.INK }));
     txt(s, xa, yt, 'A', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' });
   }
   if (o.m) { massV(s, cy - ra, cy + ra, 40, o.m, x0); gross(s); }

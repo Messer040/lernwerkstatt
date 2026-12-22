@@ -93,6 +93,9 @@ export function berechnet(art: 0 | 1 | 2): S {
   } else if (art === 1) {
     schraffur(s, 80, 80, 480, 28);
     schraffur(s, 80, 192, 480, 28);
+    // Kanten des offenen Rohrs an beiden Stirnseiten (TB S. 74)
+    line(s, 80, 108, 80, 192, { 'stroke-width': LB.breit });
+    line(s, 560, 108, 560, 192, { 'stroke-width': LB.breit });
     mittellinie(s, 66, 150, 574, 150);
     for (const y of [124, 150, 176]) line(s, 130, y, 260 + (y === 150 ? 60 : 30), y, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
     txt(s, 420, 140, 'Volumenstrom', { 'font-size': FS, fill: C.V, 'text-anchor': 'middle' });
@@ -105,6 +108,8 @@ export function berechnet(art: 0 | 1 | 2): S {
     schraffur(s, xa, ya, d, yb - ya);
     schraffur(s, xb - d, ya, d, yb - ya);
     schraffur(s, xa + d, yb - d, xb - xa - 2 * d, d);
+    // Kante der offenen Oberseite hinter der Schnittebene (TB S. 74)
+    line(s, xa + d, ya, xb - d, ya, { 'stroke-width': LB.breit });
     mittellinie(s, 320, ya - 14, 320, yb + 14);
     txt(s, 470, 150, 'Füllung', { 'font-size': FS, fill: C.L });
     txt(s, 470, 176, 'festes Volumen', { 'font-size': FS, fill: C.L });

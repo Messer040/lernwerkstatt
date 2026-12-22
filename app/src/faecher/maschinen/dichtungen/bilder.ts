@@ -485,7 +485,8 @@ export function sinnTafel(r: Sinn[]): S {
 export function nutInnen(o: { d: string; D?: string; b?: string; r?: string; f?: string; ring?: boolean }): S {
   const s = bild('Nut im Gehäuse über einer Achse im halben Schnitt', 350);
   const y1 = 92, y2 = 196, xa = 250, xb = 400, ya = 318;
-  if (o.ring) { ka(s, 70, 590, y2 + 4, ya, WELLE); } else for (const x of [xa, xb]) line(s, x, y2, x, ya);
+  // Ohne Achse ist die Bohrung offen: Kante an jeder Stirnseite und an jeder Nutflanke als breite Volllinie bis zur Mittellinie (TB S. 74)
+  if (o.ring) { ka(s, 70, 590, y2 + 4, ya, WELLE); } else for (const x of [70, xa, xb, 590]) line(s, x, y2, x, ya, { 'stroke-width': 2 });
   pfad(s, `M70,24 H590 V${y2} H${xb + 5} L${xb},${y2 - 5} V${y1 + 18} q0,-18 -18,-18 H${xa + 18} q-18,0 -18,18 V${y2 - 5} L${xa - 5},${y2} H70z`, mu(s, 'A'), { 'stroke-width': 2 });
   if (o.ring) oval(s, (xa + xb) / 2, (y1 + y2 + 4) / 2, 62, (y2 + 4 - y1) / 2);
   mittellinie(s, 50, ya, 612, ya);
@@ -625,6 +626,11 @@ export function schnell(zu: boolean, o: { nummern?: boolean; fluss?: boolean } =
     oval(s, 296 + dl, cy + q * (zu ? 72 : 70), 11.5, 10.5);
   }
   both([[zu ? 206 : 160, 92], [zu ? 322 : 276, 92], [zu ? 322 : 276, 112], [zu ? 206 : 160, 112]], dl, mu(s, 'E'));
+  // Bohrungskanten (TB S. 74): An jeder Stirnseite und jedem Absatz der Bohrung eine Volllinie quer über die Öffnung.
+  // Vor den Ventilen zeichnen: Ventilkegel und Zapfen decken sie ab, wo sie in der Bohrung stecken.
+  const kanten = (k: P[], dx: number) => { for (const [x, r] of k) line(s, x + dx, cy - r, x + dx, cy + r, { 'stroke-width': 1.6 }); };
+  kanten([[30, 24], [60, 44], [190, 44], [212, 26], [240, 26]], dl);
+  kanten([[242, 26], [272, 26], [294, 44], [424, 44], [454, 24]], dr);
   // Ventile: Kegel mit Zapfen, dahinter die Feder
   const ventil = (dx: number, sp: number, ve: number) => {
     const X = (x: number) => (sp > 0 ? x : 484 - x) + dx - sp * ve;

@@ -217,6 +217,9 @@ export function senkungZyl(lab: { d1?: string; t?: string; dh?: string; scheibe?
   L(s, cx - 15, yK - k, cx - 15, yK - k + 26, N, VERD); L(s, cx + 15, yK - k, cx + 15, yK - k + 26, N, VERD);
   s.append(el('rect', { x: cx - rs, y: y0 + T, width: 2 * rs, height: y1 - y0 - T + 30, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
   pfad(s, `M${cx - rs},${y1 + 30} Q${cx},${y1 + 22} ${cx + rs},${y1 + 30}`, N);
+  // Kanten der Bohrung (TB S. 74): oben über die ganze Senkung (Kopf liegt tiefer), unten im Spalt neben dem Schaft
+  L(s, cx - R1, y0, cx + R1, y0);
+  L(s, cx - rh, y1, cx - rs, y1); L(s, cx + rs, y1, cx + rh, y1);
   mitte(s, cx, y0 - 30, cx, y1 + 44);
   if (lab.d1) massH(s, cx - R1, cx + R1, y0 - 26, lab.d1, y0);
   if (lab.t) massV(s, y0, y0 + T, cx + 250, lab.t, cx + 190);
@@ -236,6 +239,7 @@ export function senkungKegel(lab: { d1?: string; d2?: string; titel?: string } =
   pfad(s, `M${cx - R2 + 4},${y0 + 2} L${cx + R2 - 4},${y0 + 2} L${cx + rs},${y0 + R2 - rs - 2} L${cx + rs},${y1 + 30} L${cx - rs},${y1 + 30} L${cx - rs},${y0 + R2 - rs - 2} Z`, B, '#fff');
   L(s, cx - 15, y0 + 2, cx - 15, y0 + 24, N, VERD); L(s, cx + 15, y0 + 2, cx + 15, y0 + 24, N, VERD);
   pfad(s, `M${cx - rs},${y1 + 30} Q${cx},${y1 + 22} ${cx + rs},${y1 + 30}`, N);
+  L(s, cx - rh, y1, cx - rs, y1); L(s, cx + rs, y1, cx + rh, y1); // Kante unten im Spalt neben dem Schaft (TB S. 74)
   mitte(s, cx, y0 - 34, cx, y1 + 44);
   // Winkel 90°
   pfad(s, `M${cx + R2 + 30},${y0 - 30} L${cx + R2},${y0}`, N);
@@ -330,6 +334,8 @@ export function blindniet(o: { s1: number; s2: number; L: number; lab?: { x?: st
   const yE = y1 + (o.L - o.s1 - o.s2) * k;
   pfad(s, `M${cx - 52},${y0} Q${cx - 50},${y0 - 18} ${cx - 30},${y0 - 18} L${cx + 30},${y0 - 18} Q${cx + 50},${y0 - 18} ${cx + 52},${y0} Z`, B, '#fff');
   s.append(el('rect', { x: cx - rs, y: y0, width: 2 * rs, height: yE - y0, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
+  // Kanten im schmalen Spalt neben der Hülse: Trennfuge und Unterseite (TB S. 74)
+  for (const y of [yM, y1]) { L(s, cx - rs - 3, y, cx - rs, y); L(s, cx + rs, y, cx + rs + 3, y); }
   // Dorn
   L(s, cx - rd, y0 - 50, cx - rd, yE - 4, N, VERD); L(s, cx + rd, y0 - 50, cx + rd, yE - 4, N, VERD);
   pfad(s, `M${cx - rd},${y0 - 50} L${cx - rd},${y0 - 18} M${cx + rd},${y0 - 50} L${cx + rd},${y0 - 18} M${cx - rd},${y0 - 50} L${cx},${y0 - 62} L${cx + rd},${y0 - 50}`);

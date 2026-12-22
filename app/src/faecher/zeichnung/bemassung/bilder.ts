@@ -111,7 +111,7 @@ export function faseSenkung(fase: string, senk: number): S {
   const f = 14;
   poly(s, [[40, 90], [230 - f, 90], [230, 90 + f], [230, 200 - f], [230 - f, 200], [40, 200]]);
   mitte(s, 30, 145, 245, 145);
-  linie(s, 230 - f, 90, 230 - f, 200, DUENN);
+  linie(s, 230 - f, 90, 230 - f, 200, KANTE); // Fasenkante = Körperkante, breit
   // Hinweislinie zur Fase
   linie(s, 230 - f / 2, 90 + f / 2, 262, 52);
   linie(s, 262, 52, 300, 52);
@@ -120,6 +120,10 @@ export function faseSenkung(fase: string, senk: number): S {
   const cx = 480, top = 110, bot = 210, rs = 46, rb = 20;
   s.append(el('path', { d: `M370,${top} L${cx - rs},${top} L${cx - rb},${top + (rs - rb)} L${cx - rb},${bot} L370,${bot} Z`, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': KANTE }));
   s.append(el('path', { d: `M610,${top} L${cx + rs},${top} L${cx + rb},${top + (rs - rb)} L${cx + rb},${bot} L610,${bot} Z`, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': KANTE }));
+  // Kanten hinter der Schnittebene quer über die offene Bohrung (TB S. 74): Oberseite, Ende der Senkung, Unterseite
+  linie(s, cx - rs, top, cx + rs, top, KANTE);
+  linie(s, cx - rb, top + (rs - rb), cx + rb, top + (rs - rb), KANTE);
+  linie(s, cx - rb, bot, cx + rb, bot, KANTE);
   mitte(s, cx, top - 20, cx, bot + 14);
   linie(s, cx - rs, top - LUECKE, cx - rs, 64); linie(s, cx + rs, top - LUECKE, cx + rs, 64);
   linie(s, cx - rs, 70, cx + rs, 70, DUENN, C.INK, pfeile(s));

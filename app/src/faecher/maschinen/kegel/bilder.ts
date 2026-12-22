@@ -113,6 +113,9 @@ function huelse(o: KegelOpt): S {
   const H = ref(s, 'hat');
   poly(s, [[x0, y0 - RO], [x1, y0 - RO], [x1, y0 - R], [x0, y0 - r]], { fill: H, stroke: C.INK });
   poly(s, [[x0, y0 + RO], [x1, y0 + RO], [x1, y0 + R], [x0, y0 + r]], { fill: H, stroke: C.INK });
+  // Offene Bohrung: Kante an jeder Stirnseite als breite Volllinie quer über die Öffnung (TB S. 74)
+  line(s, x0, y0 - r, x0, y0 + r, { stroke: C.INK, 'stroke-width': LB.breit });
+  line(s, x1, y0 - R, x1, y0 + R, { stroke: C.INK, 'stroke-width': LB.breit });
   mittellinie(s, x0 - 16, y0, x1 + 16, y0);
   if (o.d) massV(s, y0 - r, y0 + r, x0 - 46, o.d, x0);
   if (o.D) massV(s, y0 - R, y0 + R, x1 + 46, o.D, x1);
@@ -230,6 +233,8 @@ export function morseRing(o: { D?: string } = {}): S {
   const RO = 104, xe = 560;
   poly(s, [[xr, y0 - RO], [xe, y0 - RO], [xe, y0 - rp(xe)], [xr, y0 - rp(xr)]], { fill: H, stroke: C.INK });
   poly(s, [[xr, y0 + RO], [xe, y0 + RO], [xe, y0 + rp(xe)], [xr, y0 + rp(xr)]], { fill: H, stroke: C.INK });
+  // Rechts ist die Bohrung leer (Kegel endet bei x1): Stirnkante quer über die Öffnung
+  line(s, xe, y0 - rp(xe), xe, y0 + rp(xe), { stroke: C.INK, 'stroke-width': LB.breit });
   mittellinie(s, x0 - 16, y0, xe + 16, y0);
   massV(s, y0 - R, y0 + R, x0 - 46, o.D ?? 'D', x0);
   massH(s, x0, xr, y0 + RO + 34, '109', y0 + R, y0 + RO);
