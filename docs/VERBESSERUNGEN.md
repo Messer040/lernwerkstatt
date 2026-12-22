@@ -6,6 +6,10 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Funde aus P61–P65 (22.12.2026, Abgleich Arbeitsbuch Physik)
+- [ ] (S) **S9 Elias fragen:** Gibt es eine alte Teilprüfung oder ein Beispiel vom Lehrer? Aufbau, Punkte und erlaubte Hilfsmittel der Probe-Teilprüfung sind eigene Annahmen.
+- [ ] (S) S9 im gedruckten Buch vergleichen: Gewindefreistich M20×1,5 (NA S. 238) und Grundloch-Auslauf e1 für M8 = 6,2 mm (NA S. 239). Beide Tabellen fehlen im PDF, Werte stammen aus TB S. 90.
+- [ ] (S) S9 `baukasten.py`: Schraffur als echte Linien statt Muster (Vorlage `_schraffur` in `block2.py`), Masszahl ausserhalb der Masslinie, gestapelte Abmasse, Farbe für Schraffur und Mittellinie.
+- [ ] (M) S9 Serie 2 der Probe-Teilprüfung mit neuen Leitteilen, nachdem Elias Serie 1 gelöst hat. Zeiten von Serie 1 mit seinen echten Zeiten abgleichen.
 - [ ] (M) **Dichten in `mathe/volumen/koerper.ts`** (RHO) stammen aus dem Rechenbuch: Gusseisen 7,3 statt 7,25, Kupfer 8,9 statt 8,96 (TB). Betrifft alte Aufgaben (vo12, vo21 u. a.). Auf TB umstellen oder als Buchwert kennzeichnen, Buchtests nachführen. vo35 nimmt schon TB-Werte.
 - [ ] (S–M) Beschleunigung: Bremsen und Anfahren am Hang (AP 89/33–36) fehlt.
 - [ ] (S) Bewegungen: Überholen (83/7, 84/8), Lichtschranke (85/25), 84/12, 85/27–28 fehlen.
