@@ -81,8 +81,8 @@ const t1 = task<PArten>({
       ['Ortstoleranzen', 'Ortstoleranzen legen den Ort zu einem Bezug fest.'],
       ['Lauftoleranzen', 'Lauftoleranzen brauchen eine Bezugsachse, um die das Teil dreht.'],
     ]),
-    gruppeFrage(`b) Zu welcher Gruppe gehört die ${SYMBOLE[p.s1].n}?`, p.o[1], p.s1),
-    gruppeFrage(`c) Zu welcher Gruppe gehört die ${SYMBOLE[p.s2].n}?`, p.o[2], p.s2),
+    gruppeFrage(`b) Zu welcher Gruppe gehört «${SYMBOLE[p.s1].n}»?`, p.o[1], p.s1),
+    gruppeFrage(`c) Zu welcher Gruppe gehört «${SYMBOLE[p.s2].n}»?`, p.o[2], p.s2),
     wahl('d) Welche dieser Toleranzen hat nie einen Bezug?', p.o[3], SYMBOLE[p.f].n, p.fx.map((s) => [SYMBOLE[s].n, `${SYMBOLE[s].n} ist eine ${ARTEN[SYMBOLE[s].art]}. Sie braucht immer einen Bezug.`] as [string, string])),
     wahl('e) Ein Stab hält alle Masstoleranzen ein, ist aber gebogen. Was fehlt in der Zeichnung?', p.o[4], 'eine Geradheitstoleranz', [
       ['eine engere Masstoleranz', 'Ein gleichmässig dicker, aber gebogener Stab hält auch eine enge Masstoleranz ein. Das Zweipunktmass merkt die Krümmung nicht.'],
@@ -91,8 +91,8 @@ const t1 = task<PArten>({
     ]),
   ],
   tipps: () => [
-    'Form: Geradheit, Ebenheit, Rundheit, Zylindrizität. Richtung: Parallelität, Rechtwinkligkeit, Neigung.',
-    'Ort: Position, Koaxialität, Symmetrie. Lauf: Rund- oder Planlauf, Gesamtlauf.',
+    'Form: Geradheit, Ebenheit, Rundheit, Zylindrizität. Richtung: Parallelität, Rechtwinkligkeit, Neigungswinkel (auch Neigung).',
+    'Ort: Position, Koaxialität, Symmetrie. Lauf: Einfacher Lauf (auch Rund- oder Planlauf), Gesamtlauf.',
     'Formtoleranzen haben nie einen Bezug. Richtung, Ort (ausser Position) und Lauf haben immer einen Bezug.',
   ],
   loesung: (p) => [
@@ -112,7 +112,7 @@ const t2 = task<PLesen>({
   asks: (p) => [
     wahl('a) Welche Eigenschaft ist toleriert?', p.o[0], 'Rechtwinkligkeit', [
       ['Parallelität', 'Parallelität hat zwei schräge Striche (∥). Hier steht ⊥.'],
-      ['Neigung', 'Neigung hat einen schrägen Strich auf einer Linie. Hier steht ⊥.'],
+      ['Neigungswinkel', 'Neigungswinkel hat einen schrägen Strich auf einer Linie. Hier steht ⊥.'],
       ['Ebenheit', 'Ebenheit ist ein schiefes Viereck und hätte keinen Bezug.'],
     ]),
     { k: 'b) Breite der Toleranzzone', unit: 'mm', v: p.w / 100 },
@@ -551,7 +551,7 @@ const t13 = task<{ o: number[][] }>({
     ]),
     wahl('c) Die Planfläche D steht rechtwinklig zur Achse B, Zone 0,02.', p.o[2], 'Rechtwinkligkeit 0,02 B', [
       ['Parallelität 0,02 B', 'Eine Fläche kann nicht parallel zu einer Achse sein, die durch sie hindurchgeht.'],
-      ['Neigung 0,02 B', 'Neigung braucht einen Winkel im Kästchen. Hier ist 90° gemeint: Rechtwinkligkeit.'],
+      ['Neigungswinkel 0,02 B', 'Neigungswinkel braucht einen Winkel im Kästchen. Hier ist 90° gemeint: Rechtwinkligkeit.'],
       ['Ebenheit 0,02', 'Ebenheit hat keinen Bezug. Gefordert ist die Richtung zu B.'],
     ]),
     wahl('d) Das Stiftloch ⌀4 ist auf D (Primär) und B (Sekundär) bezogen, Zone Zylinder ⌀0,1.', p.o[3], 'Position ⌀0,1 D B', [

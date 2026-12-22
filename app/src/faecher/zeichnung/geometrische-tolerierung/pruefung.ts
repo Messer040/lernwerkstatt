@@ -27,7 +27,7 @@ function urteil(k: string, gut: boolean, abwT: string, tolT: string): ChoiceAsk 
 
 // ---------- Karte «verfahren»: Kurzzeichen, Ursachen, ebene Flächen ----------
 const KZ: [string, string][] = [
-  ['P', 'Parallelität'], ['R', 'Rechtwinkligkeit'], ['N', 'Neigung'], ['PS', 'Position'], ['KO', 'Koaxialität'],
+  ['P', 'Parallelität'], ['R', 'Rechtwinkligkeit'], ['N', 'Neigungswinkel'], ['PS', 'Position'], ['KO', 'Koaxialität'],
   ['S', 'Symmetrie'], ['G', 'Geradheit'], ['E', 'Ebenheit'], ['K', 'Rundheit'], ['Z', 'Zylindrizität'],
 ];
 
@@ -46,7 +46,7 @@ const p1 = task<{ o: number[][]; k: number; f: number[] }>({
       ['die gemessene Koaxialitätsabweichung', 'Koaxialität hat den Index KO: f<sub>KO</sub>. K steht für Kreisform = Rundheit.'],
       ['die gemessene Zylindrizitätsabweichung', 'Zylindrizität (Fachkunde auch: Zylinderform) hat den Index Z: f<sub>Z</sub>.'],
     ]),
-    wahl(`b) Wofür steht t<sub>${KZ[p.k][0]}</sub>?`, p.o[1], `Toleranz der ${KZ[p.k][1]}`, p.f.map((i) => [`Toleranz der ${KZ[i][1]}`, `${KZ[i][1]} hat den Index ${KZ[i][0]}.`] as [string, string])),
+    wahl(`b) Wofür steht t<sub>${KZ[p.k][0]}</sub>?`, p.o[1], `Toleranz für ${KZ[p.k][1]}`, p.f.map((i) => [`Toleranz für ${KZ[i][1]}`, `${KZ[i][1]} hat den Index ${KZ[i][0]}.`] as [string, string])),
     wahl('c) Zu welcher Gruppe gehören Geradheit und Ebenheit?', p.o[2], 'Flachformtoleranzen', [
       ['Rundformtoleranzen', 'Rundform sind Rundheit und Zylindrizität.'],
       ['Profiltoleranzen', 'Profil sind Linienprofil und Flächenprofil.'],
