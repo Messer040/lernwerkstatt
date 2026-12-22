@@ -65,11 +65,11 @@ function plan(p: { i: number; q: number; b: number }) {
   return {
     g, t, falschKern, falschF,
     zeilen: [
-      ['1', 'Kernloch bohren, Durchmesser', `⌀${fmt(p.q === 0 ? falschKern : g.kern, 1)} mm`],
-      ['2', 'Kernloch bohren, Tiefe ohne Spitze', `${fmt(p.q === 1 ? p.b : t, 1)} mm`],
-      ['3', 'Ansenken', 'Kegelsenker 90°'],
-      ['4', 'Gewinde bohren, Vorschub je Umdrehung', `${fmt(p.q === 2 ? falschF : g.P)} mm`],
-      ['5', 'Schmieren', 'Schneidöl'],
+      ['1', 'Kernloch-⌀', `⌀${fmt(p.q === 0 ? falschKern : g.kern, 1)} mm`],
+      ['2', 'Bohrtiefe', `${fmt(p.q === 1 ? p.b : t, 1)} mm`],
+      ['3', 'Senkung', 'Kegel 90°'],
+      ['4', 'Vorschub f', `${fmt(p.q === 2 ? falschF : g.P)} mm`],
+      ['5', 'Schmierung', 'Schneidöl'],
     ],
     soll: [g.kern, t, g.P][p.q],
   };
@@ -118,7 +118,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     draw: (p) => G.grundloch({ m: `M${GEWINDE[p.i].d}`, b: 'b = ?', e: 'e₁', sp: '0,3 · d_k', rest: `${p.rest} mm`, s: `s = ${p.s}` }),
     text: (p) => {
       const g = GEWINDE[p.i];
-      return `In eine Stahlplatte mit ${l(`s = ${p.s} mm`)} kommt ein Grundloch mit ${l(`M${g.d}`)} (Kernloch ${l(`d_k = ${fmt(g.kern, 1)} mm`)}). Unter der Bohrspitze müssen ${l(`${p.rest} mm`)} stehen bleiben. Die Bohrspitze ist 0,3 · d_k lang. Gewindeauslauf im Regelfall:${tabelle(['', ...GEWINDE.map((x) => `M${x.d}`)], [['e₁ in mm', ...GEWINDE.map((x) => fmt(E1[x.d]))]])}a) Wie lang darf das nutzbare Gewinde b höchstens sein? b) Wie lang bei kurzem Auslauf (e₂ ≈ 0,625 · e₁)? c) In normalem Stahl soll b mindestens 1 · d sein. Geht das?`;
+      return `In eine Stahlplatte mit ${l(`s = ${p.s} mm`)} kommt ein Grundloch mit ${l(`M${g.d}`)} (Kernloch ${l(`d_k = ${fmt(g.kern, 1)} mm`)}). Unter der Bohrspitze müssen ${l(`${p.rest} mm`)} stehen bleiben. Die Bohrspitze ist 0,3 · d_k lang. Gewindeauslauf e₁ im Regelfall in mm:${tabelle(['', ...GEWINDE.map((x) => `M${x.d}`)], [['e₁', ...GEWINDE.map((x) => fmt(E1[x.d]))]])}a) Wie lang darf das nutzbare Gewinde b höchstens sein? b) Wie lang bei kurzem Auslauf (e₂ ≈ 0,625 · e₁)? c) In normalem Stahl soll b mindestens 1 · d sein. Geht das?`;
     },
     asks: (p) => {
       const g = GEWINDE[p.i], e = E1[g.d];
@@ -157,7 +157,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     gen: () => ({ i: rng(1, GEWINDE.length - 1, 1), q: rng(0, 2, 1), b: 2 * rng(8, 14, 1), o: mische(4), f: mische(3) }),
     text: (p) => {
       const P = plan(p), g = P.g;
-      return `Grundloch mit Gewinde ${l(`M${g.d}`)} (${l(`P = ${fmt(g.P)} mm`)}) in S235JR, nutzbare Gewindelänge ${l(`b = ${p.b} mm`)}, Gewindeauslauf ${l(`e₁ = ${fmt(E1[g.d])} mm`)}. Im Arbeitsplan steckt ein Fehler.${tabelle(['Nr.', 'Arbeit', 'Angabe'], P.zeilen)}a) In welcher Zeile? b) Welcher Wert ist richtig? c) Was passiert, wenn es niemand merkt?`;
+      return `Grundloch mit Gewinde ${l(`M${g.d}`)} (${l(`P = ${fmt(g.P)} mm`)}) in S235JR, nutzbare Gewindelänge ${l(`b = ${p.b} mm`)}, Gewindeauslauf ${l(`e₁ = ${fmt(E1[g.d])} mm`)}. Im Arbeitsplan steckt ein Fehler (Bohrtiefe ohne Spitze, f je Umdrehung des Gewindebohrers).${tabelle(['Nr.', 'Arbeit', 'Angabe'], P.zeilen)}a) In welcher Zeile? b) Welcher Wert ist richtig? c) Was passiert, wenn es niemand merkt?`;
     },
     asks: (p) => [
       wahl('a) Fehler in', p.o, PLAN_ZEILE[p.q], [0, 1, 2, 3].filter((x) => x !== p.q).map((x) => [PLAN_ZEILE[x], PLAN_GUT[x]] as [string, string])),
@@ -267,7 +267,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
       return { links: pick([true, false]), g, sch, zeilen: mische(3).map((i) => alle[i]), o: mische(2), q: mische(3), P: pick([0.4, 0.6, 0.8, 1, 1.2]) };
     },
     draw: (p) => G.fasern(p.links),
-    text: (p) => `Zwei Innengewinde im Schnitt, die Fasern sind sichtbar gemacht. a) Welches Gewinde ist geformt? b) Nur einer dieser Werkstoffe eignet sich zum Gewindeformen. Welcher?${tabelle(['Werkstoff', 'R_m in N/mm²', 'A in %'], p.zeilen.map((x: (typeof FORM_STOFFE)[number]) => [x.name, x.Rm, x.A]))}c) Das Gewindebohren braucht ${v(`${fmt(p.P)} kW`)} Antriebsleistung. Mit wie viel musst du beim Formen höchstens rechnen?`,
+    text: (p) => `Zwei Innengewinde im Schnitt, die Fasern sind sichtbar gemacht. a) Welches Gewinde ist geformt? b) Nur einer dieser Werkstoffe eignet sich zum Gewindeformen (R_m in N/mm²). Welcher?${tabelle(['Werkstoff', 'R_m', 'A in %'], p.zeilen.map((x: (typeof FORM_STOFFE)[number]) => [x.name, x.Rm, x.A]))}c) Das Gewindebohren braucht ${v(`${fmt(p.P)} kW`)} Antriebsleistung. Mit wie viel musst du beim Formen höchstens rechnen?`,
     asks: (p) => [
       wahl('a) Geformt', p.o, `Bild ${p.links ? 'A' : 'B'}`, [[`Bild ${p.links ? 'B' : 'A'}`, 'Hier enden die Fasern an der Flanke. Sie sind zerschnitten, also ist das Gewinde geschnitten.']]),
       wahl('b) Werkstoff', p.q, p.g.name, p.sch.map((x: (typeof FORM_STOFFE)[number]) => [x.name, `Bruchdehnung nur ${x.A} %. Zum Formen braucht es mindestens 8 %.`] as [string, string])),
@@ -392,7 +392,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     draw: (p) => G.pilot({ D: `⌀${TIEF_D[p.i]}`, tp: 't_P', L: `L = ${TIEF_D[p.i] * p.x} mm` }),
     text: (p) => {
       const D = TIEF_D[p.i], W = TIEF[p.w];
-      return `In ${W.name} wird ein ${l(`${D * p.x} mm`)} tiefes Loch ${l(`⌀${D} mm`)} gebohrt. Werkzeug: Einlippenbohrer aus Hartmetall, ${v(`v_c = ${W.vc} m/min`)}, ${v(`f = ${fmt(W.f[p.i], 3)} mm`)}. Tiefe der Pilotbohrung:${tabelle(['Bohrtiefe', '⌀4 … 6,99', '⌀7 … 12', 'über ⌀12'], [['bis 20 · D', '2 · D', '2,5 · D', '30 mm'], ['bis 30 · D', '3 · D', '3,5 · D', '35 mm'], ['bis 40 · D', '4 · D', '4 · D', '40 mm']])}a) Wie viel mal D ist das Loch tief? b) Wie tief wird die Pilotbohrung t_P? c) Wie gross ist v_f? d) Wie lange bohrt der Einlippenbohrer vom Grund der Pilotbohrung bis L?`;
+      return `In ${W.name} wird ein ${l(`${D * p.x} mm`)} tiefes Loch ${l(`⌀${D} mm`)} gebohrt. Werkzeug: Einlippenbohrer aus Hartmetall, ${v(`v_c = ${W.vc} m/min`)}, ${v(`f = ${fmt(W.f[p.i], 3)} mm`)}. Tiefe der Pilotbohrung:${tabelle(['Bohrtiefe', '⌀4 … 6,99', '⌀7 … 12', '> ⌀12'], [['bis 20 · D', '2 · D', '2,5 · D', '30 mm'], ['bis 30 · D', '3 · D', '3,5 · D', '35 mm'], ['bis 40 · D', '4 · D', '4 · D', '40 mm']])}a) Wie viel mal D ist das Loch tief? b) Wie tief wird die Pilotbohrung t_P? c) Wie gross ist v_f? d) Wie lange bohrt der Einlippenbohrer vom Grund der Pilotbohrung bis L?`;
     },
     asks: (p) => {
       const D = TIEF_D[p.i], W = TIEF[p.w], vf = vorschubgeschw(drehzahl(W.vc, D), W.f[p.i]), tp = pilotTiefe(D, p.x);

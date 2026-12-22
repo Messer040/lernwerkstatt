@@ -29,12 +29,12 @@ export const formbar = (Rm: number, A: number) => Rm <= 1200 && A >= 8;
 export const FORM_STOFFE: { name: string; Rm: string; rm: number; A: number }[] = [
   { name: 'S235JR', Rm: '360 … 510', rm: 510, A: 26 },
   { name: 'E295', Rm: '470 … 610', rm: 610, A: 20 },
-  { name: 'EN AW-5754 (AlMg3), weich (O)', Rm: '180 … 250', rm: 250, A: 16 },
-  { name: 'EN AW-6082, Zustand T6', Rm: 'min. 310', rm: 310, A: 10 },
+  { name: 'AlMg3 (O, weich)', Rm: '180 … 250', rm: 250, A: 16 },
+  { name: 'AlSi1MgMn (T6)', Rm: 'min. 310', rm: 310, A: 10 },
   { name: 'EN-GJS-500-7', Rm: 'min. 500', rm: 500, A: 7 },
   { name: 'EN-GJS-600-3', Rm: 'min. 600', rm: 600, A: 3 },
   { name: 'EN-GJS-700-2', Rm: 'min. 700', rm: 700, A: 2 },
-  { name: 'EN AW-5754 (AlMg3), hart (H14)', Rm: '240 … 290', rm: 290, A: 4 },
+  { name: 'AlMg3 (H14, hart)', Rm: '240 … 290', rm: 290, A: 4 },
 ];
 
 /** Gewindefräsen, HM beschichtet, TB S. 348: v_c Startwert, f_z für Fräser-⌀ 5, 8, 12, 16 mm. Leichtmetall fehlt absichtlich: Der Wert bei ⌀8 (0,010) ist im Buch wohl ein Druckfehler. */

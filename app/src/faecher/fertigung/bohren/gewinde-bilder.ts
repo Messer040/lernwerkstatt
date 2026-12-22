@@ -169,11 +169,15 @@ export function tiefbohren(art: Tief): S {
   } else {
     // Bohrkopf mit Schneiden, dahinter das Bohrrohr
     const aussen = art === 'bta' ? 46 : 50, wand = art === 'bta' ? 12 : 9;
-    for (const k of [-1, 1]) poly(s, [[xG + 2, cy + k * (H - 2)], [xG + 80, cy + k * (H - 2)], [xG + 80, cy + k * 24], [xG - 12, cy + k * 24]], WZ, { stroke: WZR });
-    rohr(aussen, wand, xG + 80);
+    for (const k of [-1, 1]) poly(s, [[xG + 4, cy + k * (H - 9)], [xG + 80, cy + k * (H - 9)], [xG + 80, cy + k * 24], [xG - 12, cy + k * 24]], WZ, { stroke: WZR });
+    const xr = art === 'bta' ? xG + 80 : xG + 98; // Zweirohr: Austritt zwischen Rohr und Kopf
+    rohr(aussen, wand, xr);
     if (art === 'zweirohr') rohr(30, 7, xG + 80);
     const yk = art === 'bta' ? 54 : 35.5;
-    for (const k of [-1, 1]) pfeil(s, xE - 8, cy + k * yk, xG + 92, cy + k * yk, KSS);
+    for (const k of [-1, 1]) {
+      pfeil(s, xE - 8, cy + k * yk, xG + 102, cy + k * yk, KSS);
+      pfad(s, `M ${xG + 104} ${cy + k * yk} L ${xG + 88} ${cy + k * (H - 5)} L ${xG - 2} ${cy + k * (H - 5)}`, { stroke: KSS, 'stroke-width': 4 });
+    }
     pfeil(s, xG + 4, cy, xE - 8, cy, SPAN);
   }
   mittellinie(s, 10, cy, xE + 12, cy);
