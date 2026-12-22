@@ -2,7 +2,7 @@
 // Tabellenbuch Metall (Ausgabe 2022): Temperaturkoeffizient S. 53, Anschlussbezeichnungen und Stromlaufpläne S. 447.
 // Nachgerechnet in tests/abwechslung2-a02-leistung-buch.test.ts.
 import { task, type Task } from '../../../core/types';
-import { eq, f, l, m } from '../../../core/text';
+import { eq, l, m } from '../../../core/text';
 import { fmt, mischen, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { ord, sauber, W } from '../../maschinen/hilfe';
@@ -110,9 +110,9 @@ const ALPHA_CU = 0.0039;
 type P23 = { R: number; t: number; ia: number; o: number[][] };
 const w23 = (p: P23) => { const Rt = p.R * (1 + ALPHA_CU * (p.t - 20)), I = 24 / Rt; return { Rt, I, ok: I * 1000 > p.ia, Umin: (p.ia / 1000) * Rt, kalt: 24 / p.R }; };
 const RE23: Task = task<P23>({
-  id: 're23', karte: 'strom', stufe: 3, familie: 'waswaere', title: 'Am Morgen zieht es an, am Nachmittag nicht', src: `${EIGEN}, α nach Tabellenbuch Metall, S. 53`,
+  id: 're23', karte: 'strom', stufe: 3, familie: 'waswaere', title: 'Heisse Spule: Zieht das Relais noch an?', src: `${EIGEN}, α nach Tabellenbuch Metall, S. 53`,
   gen: erst<P23>({ R: 480, t: 75, ia: 44, o: ord(3) }, () => { for (;;) { const p = { R: pick([400, 480, 600, 750]), t: pick([65, 75, 85, 95]), ia: 0, o: ord(3) }, w = w23(p); const ia = Math.round(w.I * 1000 * pick([0.88, 1.07])); if (ia < w.kalt * 1000 * 0.95 && Math.abs(w.I * 1000 / ia - 1) > 0.03) return { ...p, ia }; } }),
-  text: (p) => `Ein Relais an ${l('U = 24 V')} steuert einen Härteofen. Seine Spule aus Kupferdraht hat bei 20 °C den Widerstand R_20 = ${p.R} Ω. Es zieht ab ${m('I_an = ' + p.ia + ' mA')} sicher an. Am Morgen klappt das immer. Am Nachmittag ist es im Schaltschrank heiss, die Spule hat dann ${p.t} °C. Ein Bild gibt es nicht. Den Temperaturkoeffizienten α von Kupfer holst du aus dem Tabellenbuch (Widerstand und Temperatur). a) Welchen Wert hat α? b) Wie gross ist der Widerstand der heissen Spule? c) Welcher Strom fliesst durch die heisse Spule? d) Was bedeutet das? e) Welche Spannung braucht es mindestens, damit das heisse Relais anzieht?`,
+  text: (p) => `Ein Relais an ${l('U = 24 V')} steuert einen Härteofen. Seine Spule aus Kupferdraht hat bei 20 °C den Widerstand R_20 = ${p.R} Ω. Es zieht ab ${m('I_an = ' + p.ia + ' mA')} sicher an. Am Morgen klappt das immer. Am Nachmittag ist es im Schaltschrank heiss, die Spule hat dann ${p.t} °C. Den Temperaturkoeffizienten α von Kupfer holst du aus dem Tabellenbuch (Widerstand und Temperatur). a) Welchen Wert hat α? b) Wie gross ist der Widerstand der heissen Spule? c) Welcher Strom fliesst durch die heisse Spule? d) Was bedeutet das? e) Welche Spannung braucht es mindestens, damit das heisse Relais anzieht?`,
   asks: (p) => { const w = w23(p); return [
     { k: 'a) α', unit: '1/K', v: ALPHA_CU, exakt: true, d: 4 },
     { k: 'b) R_t', unit: 'Ω', v: w.Rt },
@@ -152,7 +152,7 @@ type P24 = { r: R4[]; P: number; g: string };
 const RE24: Task = task<P24>({
   id: 're24', karte: 'strom', stufe: 2, familie: 'umgekehrt', title: 'Datenblatt: Welches Relais passt?', src: `${EIGEN}, eigenes Datenblatt`,
   gen: erst<P24>({ r: ['kontakt', 'strom', 'gut', 'spannung'], P: 1.6, g: 'Heizstab' }, () => ({ r: mischen(['gut', 'kontakt', 'strom', 'spannung'] as R4[]), P: pick([1.4, 1.6, 1.8, 2]), g: pick(['Heizstab', 'Heizlüfter', 'Trockenofen']) })),
-  text: (p) => `Eine Maschinensteuerung soll über ein Relais einen ${p.g} mit ${fmt(p.P)} kW an 230 V schalten. Der Ausgang der Steuerung liefert normal 24 V, im schlechtesten Fall nur ${l('20 V')}. Er darf höchstens mit ${m('40 mA')} belastet werden. Im Lager gibt es vier Relais mit einer Spule für 24 V. U_an = ab hier zieht es sicher an. I_Kontakt = so viel darf höchstens durch den Kontakt fliessen.${tab(['Typ', 'R<sub>Sp</sub>', 'U<sub>an</sub>', 'I<sub>Kontakt</sub>'], p.r.map((r, i) => ['ABCD'[i], `${DB[r][0]} Ω`, `${fmt(DB[r][1])} V`, `${DB[r][2]} A`]))}a) Welcher Strom fliesst durch den Kontakt? b) Welchen Strom braucht die Spule von Typ ${'ABCD'[p.r.indexOf('strom')]} bei 24 V? c) Welches Relais passt? d) Welche Leistung nimmt die Spule dieses Relais bei 24 V auf?`,
+  text: (p) => `Eine Maschinensteuerung soll über ein Relais einen ${p.g} mit ${fmt(p.P)} kW an 230 V schalten. Der Ausgang der Steuerung liefert normal 24 V, im schlechtesten Fall nur ${l('20 V')}. Er darf höchstens mit ${m('40 mA')} belastet werden. Im Lager gibt es vier Relais mit einer Spule für 24 V. U_an = ab hier zieht es sicher an. I_max = so viel darf höchstens durch den Kontakt fliessen.${tab(['Typ', 'R<sub>Sp</sub>', 'U<sub>an</sub>', 'I<sub>max</sub>'], p.r.map((r, i) => ['ABCD'[i], `${DB[r][0]} Ω`, `${fmt(DB[r][1])} V`, `${DB[r][2]} A`]))}a) Welcher Strom fliesst durch den Kontakt? b) Welchen Strom braucht die Spule von Typ ${'ABCD'[p.r.indexOf('strom')]} bei 24 V? c) Welches Relais passt? d) Welche Leistung nimmt die Spule dieses Relais bei 24 V auf?`,
   asks: (p) => [
     { k: 'a) I Kontakt', unit: 'A', v: (p.P * 1000) / 230 },
     { k: `b) I Spule Typ ${'ABCD'[p.r.indexOf('strom')]}`, unit: 'mA', v: 24000 / DB.strom[0], d: 1 },
@@ -171,7 +171,7 @@ const RE24: Task = task<P24>({
   ],
   tipps: () => ['Trenne zwei Stromkreise: Spule (24 V, kleiner Strom) und Kontakt (230 V, grosser Strom).', 'Drei Prüfungen: Kontaktstrom, Spulenstrom bei 24 V, Anzugspannung bei 20 V.', 'Streiche jeden Typ, der bei einer Prüfung durchfällt.'],
   loesung: (p) => { const t = (r: R4) => 'ABCD'[p.r.indexOf(r)], I = (p.P * 1000) / 230; return [
-    `Formel ohne Zahlen: ${eq(`${m('I_Kontakt')} = P : U`)} und ${eq(`${m('I_Spule')} = ${l('U')} : R_Sp`)}`,
+    `Formel ohne Zahlen: ${eq(`${m('I')} = P : U`)} und ${eq(`${m('I_Sp')} = ${l('U')} : R_Sp`)}`,
     `a) ${eq(`I = ${fmt(p.P * 1000, 0)} W : 230 V = <b>${fmt(I)} A</b>`)}`,
     `b) ${eq(`I = 24 V : 370 Ω = 0,0649 A = <b>64,9 mA</b>`)}, zu viel für den Ausgang`,
     `c) Typ ${t('kontakt')} fällt weg (Kontakt 5 A), Typ ${t('strom')} fällt weg (Spulenstrom), Typ ${t('spannung')} fällt weg (braucht 21,5 V). Es bleibt <b>Typ ${t('gut')}</b>: 10 A, ${eq('24 V : 960 Ω = 25 mA')}, zieht ab 18 V an.`,
@@ -213,7 +213,7 @@ const RE25: Task = task<P25>({
     `c) ${eq(`I_h = ${p.h} V : ${p.R} Ω = <b>${mA(w.Ih)} mA</b>`)}`,
     `d) ${eq(`R_ges = 24 V : ${fmt(w.Ih, 5)} A = ${fmt(w.Rv + p.R, 0)} Ω`)}, ${eq(`Rv = ${fmt(w.Rv + p.R, 0)} Ω − ${p.R} Ω = <b>${fmt(w.Rv, 0)} Ω</b>`)}. In der Praxis nimmt man etwas weniger, damit es sicher hält.`,
     `e) Ist das Relais angezogen, <b>liegt der Anker am Kern an</b>. Ohne Luftspalt ist die Magnetkraft viel grösser. Darum reicht weniger Strom.`,
-    `Kontrolle: Beim Halten liegen an der Spule genau ${f(p.h + ' V')}, an Rv die restlichen ${24 - p.h} V.`,
+    `Kontrolle: Beim Halten liegen an der Spule genau ${l(p.h + ' V')}, an Rv die restlichen ${24 - p.h} V.`,
   ]; },
   loesungsbild: (p) => { const w = w25(p); return selbsthaltung({ k1: true, U: '24 V', Rv: `${fmt(w.Rv, 0)} Ω`, Usp: `U_Sp = ${p.h} V`, I: `${mA(w.Ih)} mA`, zustand: 'S2 losgelassen, K1 hält' }); },
 });

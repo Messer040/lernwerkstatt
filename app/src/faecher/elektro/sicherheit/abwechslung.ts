@@ -146,7 +146,7 @@ const ZEILE = (R: number): [string, string, string, string, boolean, string][] =
   ['Schleifbock', 'I', `${fmt(R)} Ω`, 'gut', true, 'R<sub>PE</sub> zu gross'],
   ['Kompressor', 'I', '0,15 Ω', 'Kabel geflickt', true, 'Flicken ist verboten'],
   ['Handlampe 24 V', 'III', 'keiner', 'gut', false, 'SK III: Kleinspannung'],
-  ['Winkelschleifer', 'II', 'keiner', 'Gehäuse gerissen', true, 'Isolierung beschädigt'],
+  ['Winkelschleifer', 'II', 'keiner', 'Gehäuseriss', true, 'Isolierung beschädigt'],
   ['Säulenpresse', 'I', '0,2 Ω', 'gut', false, 'alles gut'],
 ];
 const SI34: Task = task<P34>({
@@ -176,7 +176,7 @@ const SI34: Task = task<P34>({
     `Formel ohne Zahlen: ${eq(`${sp('U_B')} = ${st('I_F')} · R_PE`)}`,
     `a) <b>${zs.filter((z) => z[4]).length}</b> Maschine${zs.filter((z) => z[4]).length === 1 ? ' muss' : 'n müssen'} weg.${tab(['Maschine', 'Urteil', 'Grund'], zs.map((z) => [z[0], z[4] ? '<b>weg</b>' : 'gut', z[5]]))}`,
     'b) Schutzklasse II: Das Gehäuse und alle Metallteile sind <b>zusätzlich isoliert</b>. Bei einem Fehler kommt keine Spannung nach aussen.',
-    `c) ${eq(`U_B = ${p.IF} A · ${fmt(p.R)} Ω = <b>${fmt(U)} V</b>`)}. ${U > 50 ? 'Das ist mehr als 50 V, also lebensgefährlich.' : 'Das ist nahe an der Grenze von 50 V.'} Mit 0,12 Ω wären es nur ${fmt(p.IF * 0.12)} V.`,
+    `c) ${eq(`U_B = ${p.IF} A · ${fmt(p.R)} Ω = <b>${fmt(U)} V</b>`)}. ${U > 50 ? 'Das ist mehr als 50 V, also lebensgefährlich.' : 'Das ist unter 50 V, aber viel zu hoch für ein Gehäuse.'} Mit 0,12 Ω wären es nur ${fmt(p.IF * 0.12)} V.`,
     'd) <b>Ausschalten, gegen Einschalten sichern, melden.</b> Warnung: Reparieren darf nur die Elektrofachkraft.',
   ]; },
 });
