@@ -20,10 +20,10 @@ const TB = (s: string) => `Tabellenbuch Metall S. ${s}`;
 const FK = (s: string) => `Fachkunde Metall S. ${s}`;
 
 // ---------- Helfer ----------
-const num = (k: string, unit: string, val: number, d?: number, tol?: number): NumAsk => ({ k, unit, v: val, ...(d !== undefined ? { d } : {}), ...(tol ? { tol } : {}) });
-const ganz = (k: string, val: number, unit = ''): NumAsk => ({ k, unit, v: val, exakt: true, d: 0 });
+export const num = (k: string, unit: string, val: number, d?: number, tol?: number): NumAsk => ({ k, unit, v: val, ...(d !== undefined ? { d } : {}), ...(tol ? { tol } : {}) });
+export const ganz = (k: string, val: number, unit = ''): NumAsk => ({ k, unit, v: val, exakt: true, d: 0 });
 /** Fehlwerte ohne solche, die zu nahe am richtigen Wert liegen oder doppelt sind. */
-function fehlerOhneGleiche(asks: Ask[], liste: Fehler[]): Fehler[] {
+export function fehlerOhneGleiche(asks: Ask[], liste: Fehler[]): Fehler[] {
   const raus: Fehler[] = [];
   for (const fe of liste) {
     const a = asks[fe.ask] as NumAsk;

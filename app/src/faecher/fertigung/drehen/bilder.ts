@@ -8,11 +8,11 @@ const WS = '#dfe4ea'; // Werkstück
 const WZ = '#7d8794'; // Werkzeug
 const NEU = '#f4d9b0'; // Span / abgetragener Werkstoff
 
-const rect = (s: S, x: number, y: number, w: number, h: number, a: Record<string, string | number> = {}) =>
+export const rect = (s: S, x: number, y: number, w: number, h: number, a: Record<string, string | number> = {}) =>
   s.append(el('rect', { x, y, width: w, height: h, fill: WS, stroke: C.INK, 'stroke-width': 2, ...a }));
-const poly = (s: S, pts: [number, number][], fill: string, a: Record<string, string | number> = {}) =>
+export const poly = (s: S, pts: [number, number][], fill: string, a: Record<string, string | number> = {}) =>
   s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': 1.6, ...a }));
-const pfad = (s: S, d: string, a: Record<string, string | number> = {}) => s.append(el('path', { d, fill: 'none', ...a }));
+export const pfad = (s: S, d: string, a: Record<string, string | number> = {}) => s.append(el('path', { d, fill: 'none', ...a }));
 
 /** Drehsinn als oranger Bogen auf der sichtbaren Vorderseite. Meissel oben mit sichtbarer Spanfläche: vorne nach oben, zur Schneide hin (FK S. 156). abwaerts: Rechtsgewinde mit Vorschub zum Futter. */
 function drehpfeil(s: S, x: number, y: number, ry: number, label?: string, unten = false, abwaerts = false) {
@@ -22,7 +22,7 @@ function drehpfeil(s: S, x: number, y: number, ry: number, label?: string, unten
 }
 
 /** Spannfutter mit zwei Backen links. */
-function futter(s: S, x: number, y: number, r: number) {
+export function futter(s: S, x: number, y: number, r: number) {
   rect(s, x - 34, y - r - 40, 34, r * 2 + 80, { fill: '#b8c0ca' });
   rect(s, x, y - r - 22, 26, 22, { fill: C.INK });
   rect(s, x, y + r, 26, 22, { fill: C.INK });
