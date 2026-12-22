@@ -8,6 +8,7 @@ import { bezug } from '../parallelschaltung/bilder-abe';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MESSBEREICH } from './messbereich';
 import { AUFGABEN_AP, AUFGABEN_AP_MESSEN } from './arbeitsbuch';
+import { ABWECHSLUNG } from './abwechslung';
 import { bruecke, ersatzquelle, kennlinie, messen, zelle } from './bilder';
 
 export const BILDER: Record<string, () => SVGSVGElement> = {
@@ -65,5 +66,5 @@ export const messenQuelle: Kapitel = {
     { wort: 'Innenwiderstand R_i', erkl: 'Widerstand in der Quelle selbst. An ihm geht unter Last Spannung verloren.', frage: 'Warum sinkt die Spannung einer Batterie, sobald Strom fliesst? Welche Grösse ist schuld?', bsp: 'Licht wird beim Anlassen des Autos dunkler.', bild: () => ersatzquelle() },
     { wort: 'Klemmenspannung U', erkl: 'Spannung, die man an den Anschlüssen der Quelle misst. Unter Last ist sie kleiner als die Quellenspannung U_0.', frage: 'Wie heisst die Spannung an den Anschlüssen einer belasteten Quelle?', merk: 'U = U_0 − I · R_i' },
   ],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MESSBEREICH, ...AUFGABEN_AP_MESSEN, ...AUFGABEN_AP],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MESSBEREICH, ...AUFGABEN_AP_MESSEN, ...AUFGABEN_AP, ...ABWECHSLUNG],
 };
