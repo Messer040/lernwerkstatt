@@ -34,9 +34,11 @@ Pfade ab `app/src/faecher/`.
 - [x] `zeichnung/gewinde/bilder-na.ts`, Schnittverlauf A-A: Der Pfeil geht von der Schnittlinie weg. Die Spitze muss die Schnittlinie berühren, der Schaft liegt auf der Seite des Betrachters. Muster: `kennPfeil` in `ansichten/bilder-schnitt.ts`.
 
 ## Zuerst prüfen (Kante nur im schmalen Restspalt oder Schemabild)
-- lagerarten la16, la17, la19, la42–44, la51–53, la56, la61, la62, la71, la78, la81, la82, Wissen w26
-- kupplungen ku7, ku10, ku11, ku40, kk10 · dichtungen di5, di7, di12, di14, di16, di17, di21
-- federn fe13 · daempfung dk3, dm5 · schrauben sv7, sv33, sv39 · ~~gewinde gw17–19~~ (22.12.: Trennfuge im Spalt neben der Schraube ergänzt)
+- [x] lagerarten (22.12.): ergänzt la16, la61, la62, la78 (`lagerung`, dabei Deckelansatz beim Loslager auf die richtige Seite), la17, la81 (`festLosLagerung`), la43 (`zweiStellen`), la44 (`schwimmend`), la51 (`saegewelle`), la52 (`schneckenwelle`), la53 (`radwelle`), la56 (`kugelbrunnen`), la71 (`montage`), w26 (`axialFest`). Geprüft, ok: la19, la42, la82 (Schemabild, nur Lagerhälften)
+- [x] kupplungen (22.12.): ergänzt ku10, ku11 (`einscheiben`), ku40 (`bogenzahn`), kk10 (`kegel`). Geprüft, ok: ku7 (Schemabild ohne Bohrung)
+- [x] dichtungen (22.12.): ergänzt di12, di14, di17 (`rwdr`, `montage`), di16 (`lagerstelle`), di21 (`spritzkante`, `gewinderille`), di5 Variante Schneidring (`verschraubung`). Geprüft, ok: di5 Faltenbalg (Spalt 4 Einheiten) und Flansch (Rohre laufen weiter), di7 (Behälter unten abgeschnitten)
+- [x] federn fe13 (22.12.): ergänzt beim offenen Ventil (`ventil`) · daempfung dk3, dm5: geprüft, ok (keine Bohrung) · schrauben sv33 (22.12.): Trennfuge im Spalt ergänzt (`fallBild`); sv7, sv39: geprüft, ok
+- ~~gewinde gw17–19~~ (22.12.: Trennfuge im Spalt neben der Schraube ergänzt)
 - normteile nt13, ntk7, ntk8 · ~~normbezeichnungen nb19, nb26~~ (22.12.: Kanten unten im Spalt ergänzt, nb26 auch Trennfuge) · gestaltungstechnik gt1, gt26, gt46, gt49, gt52, gtk5
 - umformen um16–18, um21–25, um27, um34, um35, um49, um50, um52 · urformen ur48 · volumen vo11
 - Linie da, aber schmal statt breit: gestaltungstechnik gt12–15, gtk8 (`bohrung`); physik/bewegungen v10

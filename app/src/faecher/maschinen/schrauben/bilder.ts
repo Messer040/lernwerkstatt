@@ -339,6 +339,10 @@ function fallBild(s: S, x0: number, fall: number, label: string) {
     rect(s, cx - 9, yG + tiefe, 18, yEnde - yG - tiefe, C.STAHL);
   } else rect(s, cx - 9, yK - 2, 18, yEnde - yK + 2, C.STAHL);
   sechskantSeite(s, cx, yK - 24, 46, 22);
+  // Trennfuge im Spalt neben dem Schaft: Bohrungskante als breite Volllinie (TB S. 74)
+  const ws = fall === 2 || fall === 3 ? 6 : 9;
+  line(s, cx - 13, yG, cx - ws, yG, { stroke: C.INK, 'stroke-width': KANTE });
+  line(s, cx + ws, yG, cx + 13, yG, { stroke: C.INK, 'stroke-width': KANTE });
   // Klemmlänge
   line(s, x0 + 130, yK, x0 + 140, yK);
   line(s, x0 + 130, yG + tiefe, x0 + 140, yG + tiefe);

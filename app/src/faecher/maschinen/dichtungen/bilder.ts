@@ -28,6 +28,8 @@ const pfad = (s: S, d: string, fill: string, o: Record<string, string | number> 
 const ka = (s: S, x1: number, x2: number, y1: number, y2: number, fill: string) => poly(s, [[x1, y1], [x2, y1], [x2, y2], [x1, y2]], fill);
 /** Fläche ohne Rand (Öl, Fett). */
 const fl = (s: S, x1: number, x2: number, y1: number, y2: number, fill: string) => s.append(el('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, fill }));
+/** Bohrungskante im Restspalt oder in offener Bohrung (TB S. 74): senkrechte Volllinie bei x von y1 bis y2 (bis zur Welle bzw. Achse). */
+const kante = (s: S, x: number, y1: number, y2: number, w = 1.6) => line(s, x, y1, x, y2, { 'stroke-width': w });
 const kr = (s: S, x: number, y: number, r: number, fill: string, w = 1.6) => s.append(el('circle', { cx: x, cy: y, r, fill, stroke: C.INK, 'stroke-width': w }));
 const oval = (s: S, x: number, y: number, rx: number, ry: number) => s.append(el('rect', { x: x - rx, y: y - ry, width: 2 * rx, height: 2 * ry, rx: Math.min(rx, ry) * 0.8, fill: mu(s, 'K'), stroke: C.INK, 'stroke-width': 1.6 }));
 const text = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) => txt(s, x, y, t, { 'font-size': FS, ...o });
@@ -106,6 +108,7 @@ export function rwdr(o: { as?: boolean; links?: boolean; nummern?: boolean; spur
   welle(s);
   poly(s, [[180, 28], [590, 28], [590, 80], [250, 80], [250, 186], [180, 186]], mu(s, 'A'));
   if (d) ka(s, 250, 274, 80, 186, mu(s, 'E'));
+  for (const xk of d ? [180, 250, 274] : [180, 250]) kante(s, xk, 186, WY); // Restspalt unter dem Gehäuse, der Ring deckt seinen Teil ab
   rwdrQ(s, x, 80, 1, { as: o.as, links: o.links });
   if (o.spur) line(s, 330, WY, 330, AX, { stroke: '#b3261e', 'stroke-width': 4 });
   if (o.n) dreh(s, 490);
@@ -132,6 +135,9 @@ export function montage(huelse = false): S {
   if (huelse) poly(s, [[204, yk - 2], [356, yk - 2], [356, AX], [378, AX], [378, 230], [364, yk - 14], [204, yk - 14]], mu(s, 'B'));
   // Ring mit Deckel
   ka(s, 440, 570, 22, 62, mu(s, 'A'));
+  // Ring und Deckel noch ohne Welle: offene Bohrung, Kanten bis zur Achse (Deckel aussen, Ring an Stirnseite, Dichtkante und Rücken)
+  const RX = (u: number) => 450 + (110 - u) * 0.97, RY = (v: number) => 62 + (v - 80) * 0.97;
+  for (const [xk, yk] of [[440, 62], [570, 62], [RX(110), RY(106)], [RX(80), RY(221)], [RX(0), RY(194)]]) kante(s, xk, yk, AX);
   rwdrQ(s, 450, 62, 0.97, { links: true });
   line(s, 420, 130, 380, 130, { stroke: C.V, 'stroke-width': 3.5, 'marker-end': ref(s, 'V') });
   return s;
@@ -182,6 +188,7 @@ export function verschraubung(art: 'schneid' | 'klemm'): S {
   line(s, 222, ax - 125, 360, ax - 125);
   // Rohr
   ka(s, 228, 600, ax - 80, ax - 60, mu(s, art === 'schneid' ? 'D' : 'Q'));
+  for (const xk of [226, 228]) kante(s, xk, ax - 60, ax); // Bohrungsende im Stutzen und Rohrende: Kante bis zur Achse
   if (art === 'klemm') ka(s, 228, 420, ax - 60, ax - 52, TEIL);
   // Ring
   if (art === 'schneid') poly(s, Y([[296, 74], [302, 80], [404, 80], [404, 88], [378, 114], [366, 109], [300, 87.5]]), mu(s, 'E'));
@@ -348,6 +355,7 @@ export function spritzkante(tropfen = false): S {
   for (const x of [204, 270, 326, 382]) line(s, x, WY, x, AX, { 'stroke-width': 1.4 });
   mittellinie(s, 90, AX, 580, AX);
   pfad(s, `M340,30 H430 V212 H382 V166 Q382,140 356,140 H296 Q270,140 270,166 V212 H226 V130 Q228,108 262,100 Q338,92 340,60z`, mu(s, 'A'));
+  for (const xk of [226, 270, 382, 430]) kante(s, xk, 212, WY); // Restspalt zwischen Gehäuse und Welle
   mitteText(s, 510, 150, 'innen', { 'font-weight': 600 }); mitteText(s, 130, 150, 'aussen', { 'font-weight': 600 });
   dreh(s, 490);
   if (tropfen) {
@@ -365,6 +373,7 @@ export function gewinderille(foerdern = false): S {
   pfad(s, `M330,20 H420 V${yo - 6} ` + [...xs].reverse().map((x) => `H${x + R} a${R},${R} 0 0 0 ${-2 * R},0`).join(' ') + ` H196 V72 Q200,52 250,50 Q328,48 330,20z`, mu(s, 'A'));
   pfad(s, `M330,340 H420 V${yu + 6} ` + [...xs].reverse().map((x) => `H${x + 23 + R} a${R},${R} 0 0 1 ${-2 * R},0`).join(' ') + ` H196 V288 Q200,308 250,310 Q328,312 330,340z`, mu(s, 'A'));
   for (const x of xs) for (const k of [-R, R]) line(s, x + k, yo, x + k + 23, yu, { 'stroke-dasharray': '12 6' });
+  for (const xk of [196, 420]) { kante(s, xk, yo - 6, yo); kante(s, xk, yu, yu + 6); } // Restspalt an den Stirnseiten
   mittellinie(s, 130, cy, 570, cy);
   s.append(el('path', { d: `M500,${yu + 2} C478,${yu + 18} 452,${yu - 10} 456,${cy + 18}`, fill: 'none', stroke: C.V, 'stroke-width': 3.5, 'marker-end': ref(s, 'V') }));
   mitteText(s, 510, 70, 'innen', { 'font-weight': 600 }); mitteText(s, 100, 70, 'aussen', { 'font-weight': 600 });
@@ -410,6 +419,7 @@ export function lagerstelle(o: { vring?: boolean; nummer?: boolean; text?: boole
   ka(s, 290, 590, 30, 112, mu(s, 'A'));
   ka(s, 318, 366, 88, 112, '#fff'); oval(s, 342, 100.5, 19, 12.5);
   poly(s, [[224, 30], [290, 30], [290, 112], [412, 112], [412, 142], [306, 142], [306, 219], [224, 219]], mu(s, 'D'));
+  for (const xk of [224, 306]) kante(s, xk, 219, w); // Restspalt zwischen Deckel und Welle
   rwdrQ(s, 306, 142, 0.6);
   lager(s, 412, 488, 112, w);
   fl(s, 489, 590, 113, 201, OEL); bund(s, 488, 590, 202, w);

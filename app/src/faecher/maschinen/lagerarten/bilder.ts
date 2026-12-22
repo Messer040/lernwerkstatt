@@ -274,6 +274,10 @@ export function festLosLagerung(o: { frage?: boolean; nummern?: boolean } = {}):
   R(470 - D, 500 - D, 46, 70, GEH);
   R(500 - D, 512 - D, 46, 108, GEH);
   R(470 - D, 488 - D, 30, 44, '#7d8794');
+  // Bohrungskanten im Restspalt zwischen Gehäuse/Deckel und Welle (TB S. 74): bis zur Welle, nicht über sie.
+  // An den Lagerseiten fällt die Kante mit der Lagerstirnseite zusammen.
+  for (const [x, rw] of [[70, 30], [94, 30], [166, 38], [190, 38], [400 - D, 38], [512 - D, 30]])
+    g.append(el('line', { x1: x, y1: Yl(46), x2: x, y2: Yl(rw), stroke: RAND, 'stroke-width': 1.3 }));
   const unten = g.cloneNode(true) as G;
   unten.setAttribute('transform', `translate(0 ${2 * cy}) scale(1 -1)`);
   s.append(unten);
