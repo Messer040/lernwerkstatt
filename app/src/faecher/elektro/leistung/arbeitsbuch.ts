@@ -322,6 +322,7 @@ const el46 = task({
   loesung: (p) => {
     const P = p.U * p.I, n = p.f * 60, w = p.W / n, b = w / P;
     return [
+      `Formel ohne Zahlen: ${eq('P = U · I')}, ${eq('W_1 = W : (f · t)')}, ${eq('t_ein = W_1 : P')}, ${eq('T = 1 : f')} (W_1 = Energie pro Puls, t = 1 min)`,
       `a) ${eq(`${le('P')} = ${p.U} V · ${fmt(p.I)} A = ${le(fmt(P) + ' W')}`)}`,
       `b) ${eq(`n = ${p.f} 1/s · 60 s = ${n}`)} Pulse, ${eq(`${le('W')} = ${fmt(p.W)} J : ${n} = ${le(fmt(w, 3) + ' J')}`)}`,
       `c) ${eq(`t = ${fmt(w, 3)} J : ${fmt(P)} W = ${fmt(b, 4)} s = ${fmt(b * 1000, 1)} ms`)}`,

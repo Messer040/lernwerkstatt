@@ -196,6 +196,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     'kn-arb2': ['V = π · d³ : 6', 'm = V · ρ', 'W_k = m · v² : 2', 's = √(2 · W : R)'],
   },
   'physik/leistung': {
+    p55: ['P = M · ω', 'ω = 2 · π · n : 60'],
+    p56: ['M = P : (2 · π · n)'],
+    p57: ['η = P_2 : P_1', 'P_V = P_1 − P_2'],
+    p58: ['P_2 ~ v³'],
+    p59: ['P_1 = P_2 : η', 'P_1 = ρ · A · v³ : 2', 'd = √(4 · A : π)'],
+    p60: ['η = P_2 : (E · A)', 'I = P : U'],
+    p61: ['P_1 = P_2 : η', 'P_1 = m · g · h : t'],
     p2: ['W = m · g · h', 'P = W : t'],
     p8: ['W = m · g · h', 'P = W : t'],
     p14: ['η = P_2 : P_1'],

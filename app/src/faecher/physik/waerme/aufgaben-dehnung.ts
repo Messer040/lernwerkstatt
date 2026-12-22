@@ -161,7 +161,7 @@ const WA48 = task<P48>({
       if (dt48(p) > 18 && dt48(p) < 120 && kl48(p) < 100) return p;
     }
   }),
-  draw: (p) => D.ring({ D: `Ø${fmt(p.d + p.s0, 2)}`, d: `Ø${p.d}`, ring: NAME[PAAR[p.w][0]]!, zyl: NAME[PAAR[p.w][1]]! }),
+  draw: (p) => D.ring({ D: `⌀${fmt(p.d + p.s0, 2)}`, d: `⌀${p.d}`, ring: NAME[PAAR[p.w][0]]!, zyl: NAME[PAAR[p.w][1]]! }),
   text: (p) => `Ein Ring aus ${TNAME[PAAR[p.w][0]]} sitzt bei ${C(p.t1)} lose auf einem Zylinder aus ${TNAME[PAAR[p.w][1]]}. Das Spiel (Unterschied der Durchmesser) ist ${l(u(p.s0, 'mm'))}. Beide Teile werden zusammen wärmer und haben immer die gleiche Temperatur. Hol die Werte α_l aus dem Tabellenbuch. a) Wie ändert sich das Spiel beim Erwärmen? b) Um wie viel K muss man erwärmen, bis das Spiel ${l(u(p.s, 'mm'))} ist? c) Umgekehrt: Um wie viel K darf man ab ${C(p.t1)} abkühlen, bis der Ring klemmt?`,
   asks: (p) => [
     W('a) Das Spiel wird beim Erwärmen', p.o[0], 'grösser', [['kleiner', 'Der Ring hat das grössere α_l. Sein Loch wächst mehr als der Zylinder.'], ['nicht anders', 'Das gilt nur, wenn beide Teile das gleiche α_l haben.']]),

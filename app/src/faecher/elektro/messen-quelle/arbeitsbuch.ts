@@ -52,6 +52,7 @@ const WSQ20: Task = task({
   ]; },
   tipps: () => ['Leerlauf: I = 0. Kurzschluss: U = 0. Das sind die Schnittpunkte mit den Achsen.', 'R_i = U_0 : I_K. Kontrolle: ΔU : ΔI zwischen den zwei Punkten.', 'd) Beim Strom senkrecht hinauf bis zur Geraden, dann waagrecht zur U-Achse. e) P = U · I.'],
   loesung: (p) => { const q = q20(p), u = q.U0 - q.Ri * p.i3; return [
+    `Formel ohne Zahlen: ${eq('R_i = U_0 : I_K')}, ${eq('U = U_0 − I · R_i')}, ${eq('P = U · I')}`,
     `Punkte: 1) ${f(p.i1 + ' A')} / ${l(p.u1 + ' V')}, 2) ${f(p.i2 + ' A')} / ${l(p.u2 + ' V')}. Gerade bis zu den Achsen ziehen (Bild).`,
     `a) Schnittpunkt mit der U-Achse: ${eq(`${l('U_0')} = ${l(fmt(q.U0) + ' V')}`)}`,
     `b) Schnittpunkt mit der I-Achse: ${eq(`${f('I_K')} = ${f(fmt(q.Ik) + ' A')}`)}`,
@@ -107,6 +108,7 @@ const WSQ22: Task = task({
   ]; },
   tipps: () => ['Suche zuerst die richtige Kennlinie. Vom Kreis senkrecht hinunter: U. Waagrecht nach links: I.', 'P = U · I und R_L = U : I.', 'Zugeführt ist die Leistung der Sonne: Bestrahlungsstärke mal Fläche. η = abgegeben : zugeführt.'],
   loesung: (p) => { const k = KS[p.i], r = mpp(k, p.A); return [
+    `Formel ohne Zahlen: ${eq('P_MPP = U_MPP · I_MPP')}, ${eq('R_L = U_MPP : I_MPP')}, ${eq('P_St = S · A')}, ${eq('η = P_MPP : P_St')} (S = Bestrahlungsstärke)`,
     `a) und b) Abgelesen bei ${fmt(k.S)} W/m²: ${l('U_MPP = ' + k.U + ' V')}, ${f('I_MPP = ' + k.I + ' A')}`,
     `c) ${eq(`P_MPP = ${k.U} V · ${k.I} A = ${fmt(r.P)} W`)}`,
     `d) ${eq(`R_L = ${k.U} V : ${k.I} A = ${fmt(r.R)} Ω`)}`,
@@ -139,6 +141,7 @@ const MB8: Task = task({
   ]; },
   tipps: (p) => ['Nimm die Skala, deren Endwert zum Bereich passt (gleiche erste Ziffer).', `Skalen-Endwert ${se(p.ME)} entspricht ${p.ME} ${p.gr}. Wie viel ist ein Teil wert?`, 'G = Klasse : 100 · Endwert des Bereichs. Kleinster Wert = Anzeige − G.'],
   loesung: (p) => { const S = se(p.ME), c = p.ME / S, M = c * p.a, G = grenze(p.K, p.ME); return [
+    `Formel ohne Zahlen: ${eq('c = M_E : S_E')}, ${eq('M_g = c · a')}, ${eq('G = Klasse : 100 · M_E')} (M_E = Bereich, S_E = Endwert der Skala, a = Anzeige)`,
     `a) Skala 0 bis ${S}, denn ${S} Teile sind ${p.ME} ${p.gr}: ${eq(`c = ${p.ME} ${p.gr} : ${S} = ${fmt(c, 3)} ${p.gr}`)} pro Teil`,
     `b) Zeiger auf ${p.a}: ${eq(`${p.a} · ${fmt(c, 3)} ${p.gr} = ${fmt(M, 2)} ${p.gr}`)}`,
     `c) ${eq(`G = ${fmt(p.K)} : 100 · ${p.ME} ${p.gr} = ${fmt(G, 3)} ${p.gr}`)}`,
@@ -172,6 +175,7 @@ const MB9: Task = task({
   ],
   tipps: () => ['Der Zeiger soll weit ausschlagen (letztes Drittel der Skala), aber nicht anschlagen.', 'Fehlergrenze: G = Klasse : 100 · Endwert. Danach G : Messwert · 100 %.'],
   loesung: (p) => { const z = (b: number) => eq(`G = ${fmt(p.K)} : 100 · ${b} ${p.gr} = ${fmt(grenze(p.K, b), 3)} ${p.gr}`) + ', ' + eq(`${fmt(grenze(p.K, b), 3)} : ${fmt(p.M)} · 100 % = ${fmt(prozent(p.K, b, p.M), 2)} %`); return [
+    `Formel ohne Zahlen: ${eq('G = Klasse : 100 · M_E')}, ${eq('Abweichung = G : M_g · 100 %')} (M_E = Bereich, M_g = Messwert)`,
     `a) <b>${p.b[p.i]} ${p.gr}</b>: der kleinste Bereich, der grösser ist als der Messwert.`,
     `b) ${z(p.b[p.i])}`,
     `c) ${z(p.b[p.i + 1])}. G gilt auf der ganzen Skala. Bei kleinem Ausschlag macht sie im Verhältnis mehr aus.`,
