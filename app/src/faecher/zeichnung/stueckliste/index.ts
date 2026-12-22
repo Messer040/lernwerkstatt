@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const stueckliste: Kapitel = {
   id: 'stueckliste',
@@ -28,5 +29,5 @@ export const stueckliste: Kapitel = {
     { wort: 'Strich-Zweipunkt-Linie', erkl: 'Schmale Linie für angrenzende Teile und Endlagen beweglicher Teile.', frage: 'Mit welcher Linie zeichnet man angrenzende Teile, die nicht zur Baugruppe gehören?' },
   ],
   erkl: ERKL['stueckliste'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };
