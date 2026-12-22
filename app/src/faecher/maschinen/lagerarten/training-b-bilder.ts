@@ -40,6 +40,8 @@ class Halb {
   }
   rect(x1: number, x2: number, r1: number, r2: number, fill: string, o: A = {}) { this.poly([[x1, r1], [x2, r1], [x2, r2], [x1, r2]], fill, o); }
   linie(x1: number, r1: number, x2: number, r2: number, o: A = {}) { line(this.s, this.X(x1), this.Y(r1), this.X(x2), this.Y(r2), { 'stroke-width': 2, ...o }); }
+  /** Bohrungskante (TB S. 74): bei x vom Bohrungsradius rb bis zur Welle rw (0 = Achse). Vor den Teilen zeichnen, die sie abdecken. */
+  kante(x: number, rb: number, rw: number) { this.linie(x, rw, x, rb); }
   kugel(x: number, r: number, rad: number) { this.s.append(el('circle', { cx: this.X(x), cy: this.Y(r), r: rad, fill: KOERPER, ...KANTE })); }
 
   /** Welle in der Ansicht aus Abschnitten [x1, x2, r]. An jedem Absatz eine breite Volllinie bis zur Achse. */
@@ -151,6 +153,14 @@ export function lagerstelle(o: StelleOpt): S {
   const li: P2[] = o.bund === 'schulter' ? [[XL, rs], [X1, rs], [X1, R.bohr]] : o.bund === 'ring' ? [[XL, R.bohr], [X1 - 12, R.bohr], [X1 - 12, R.bohr + 12], [X1, R.bohr + 12], [X1, R.bohr]] : [[XL, R.bohr]];
   const re: P2[] = o.gegen === 'schulter' ? [[X2, R.bohr], [X2, rs], [XR, rs]] : o.gegen === 'ring' ? [[X2, R.bohr], [X2, R.bohr + 12], [X2 + 12, R.bohr + 12], [X2 + 12, R.bohr], [XR, R.bohr]] : [[XR, R.bohr]];
   gehaeuse(h, XL, XR, [...li, ...re]);
+  // Bohrungskanten bis zur Welle (rechts endet die Welle vor dem Gehäuse: bis zur Achse)
+  const wl = (x: number) => (f === 'bundHoch' && x >= 225 ? 203 : f === 'bundHoch' ? R.bund : rb);
+  const wr = (x: number) => (x > ende ? 0 : o.innen === 'mutter' && x > X2 - 6 ? R.gew : R.sitz);
+  if (o.bund === 'schulter') h.kante(XL, rs, wl(XL));
+  if (o.bund === 'ring') { h.kante(XL, R.bohr, wl(XL)); h.kante(X1 - 12, R.bohr, wl(X1 - 12)); }
+  if (o.gegen === 'schulter') h.kante(XR, rs, wr(XR));
+  if (o.gegen === 'ring') { h.kante(X2 + 12, R.bohr, wr(X2 + 12)); h.kante(XR, R.bohr, wr(XR)); }
+  if (o.gegen === 'flansch') { h.kante(XR, R.sitz + 24, wr(XR)); h.kante(XR + 28, R.sitz + 24, wr(XR + 28)); }
   rillenlager(h, X1, X2);
   // Aussenring halten
   if (o.bund === 'ring') bohrungsring(h, X1, -1);
@@ -205,6 +215,9 @@ export function achtStellen(o: AchtOpt): S {
   if (gew) h.linie(82, R.kern, a1 + 5, R.kern, { 'stroke-width': 1 });
   const nut: P2[] = o.aussen === 'ring' ? [[a1 - 12, R.bohr], [a1 - 12, R.bohr + 12], [a1, R.bohr + 12], [a1, R.bohr]] : [];
   gehaeuse(h, fl, fr, [[fl, R.bohr], ...nut, [a2, R.bohr], [a2, R.schulter], [a2 + 24, R.schulter], [a2 + 24, R.bohr], [b1 - sp - 24, R.bohr], [b1 - sp - 24, R.schulter], [b1 - sp, R.schulter], [b1 - sp, R.bohr], [fr, R.bohr]]);
+  // Bohrungskanten an den Schultern bis zum Bund, links ohne Deckel bis zur Achse
+  for (const x of [a2 + 24, b1 - sp - 24, ...(sp ? [b1 - sp] : [])]) h.kante(x, R.schulter, R.bund);
+  if (o.aussen === 'ring') { h.kante(fl, R.bohr, 0); h.kante(a1 - 12, R.bohr, gew ? R.gew : R.sitz); }
   rillenlager(h, a1, a2);
   if (o.los === 'nu') nuLager(h, b1, b2); else rillenlager(h, b1, b2);
   if (o.aussen === 'deckel') deckel(h, fl, a1, -1, { dicke: 20 }); else bohrungsring(h, a1, -1);
@@ -254,6 +267,7 @@ export function kegelLagerung(o: { flip: boolean; tausch: boolean }): S {
   h.linie(xi - 6, R.kern, 556, R.kern, { 'stroke-width': 1 });
   const il = cl + 48, ir = cr - 48;
   gehaeuse(h, 118, 492, [[118, R.bohr], [il, R.bohr], [il, R.schulter], [ir, R.schulter], [ir, R.bohr], [492, R.bohr]]);
+  h.kante(118, R.bohr, 146); h.kante(492, R.bohr, R.gew); // offene Gehäusebohrung an beiden Stirnseiten
   kegellager(h, cl, -1); kegellager(h, cr, 1);
   nutmutter(h, xi, 1, true, 34);
   h.mitte(10, 630);

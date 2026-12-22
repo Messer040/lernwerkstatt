@@ -43,6 +43,10 @@ function bau(s: S, transform: string, halb = false) {
     q(x1: number, x2: number, r1: number, r2: number, fill: string, o: A = {}) { b.p([[x1, r1], [x2, r1], [x2, r2], [x1, r2]], fill, o); },
     /** Teil, das über die Achse geht (nur obere Umrisspunkte angeben) */
     voll(pts: P[], fill: string, o: A = {}) { roh([...pts.map(([x, r]) => [x, -r]), ...[...pts].reverse().map(([x, r]) => [x, r])], fill, o); },
+    /** Bohrungskante (TB S. 74): bei x vom Bohrungsradius rb bis zur Welle rw (0 = Achse). Vor den Teilen zeichnen, die sie abdecken. */
+    kante(x: number, rb: number, rw: number) {
+      for (const v of halb ? [-1] : [-1, 1]) g.append(el('line', { x1: x, x2: x, y1: v * rb, y2: v * rw, stroke: RAND, 'stroke-width': 2.2 }));
+    },
     kugel(x: number, r: number, rad: number) {
       for (const v of halb ? [-1] : [-1, 1]) g.append(el('circle', { cx: x, cy: v * r, r: rad, fill: KOERPER, stroke: C.INK, 'stroke-width': 1.8 }));
     },
@@ -154,6 +158,7 @@ export function spindel(o: SpindelOpt): S {
   b.q(12, 27, 52, 132, b.H.deckel); // Spalt zum Aussenring: Dieses Lager stützt axial nur an der Gehäuseschulter
   b.p([[278, 110], [278, rb], [290 + B3, rb], [290 + B3, rb - 11], [xe, rb - 11], [xe, 132], [xe - 14, 132], [xe - 14, 110]], b.H.deckel);
   b.welle(0, [[36, 26], [92, 30], [196, 40], [262, 44], [288, 72], [290 + B3 + 2, 46], [end, 40]]);
+  b.kante(12, 52, 26); b.kante(27, 52, 26); b.kante(278, rb, 72); b.kante(xe, rb - 11, 40); // Deckel hinten, Flansch innen und vorne
   b.lager(o.typen[0], 36, 92, 30, 88, 'r');
   b.lager(o.typen[1], 200, 262, 44, 110, 'l');
   b.lager(o.typen[2], 290, 290 + B3, 46, rb);
@@ -192,6 +197,7 @@ export function fusslager(typen: [LTyp, LTyp], frGross: boolean, namen?: [string
       fill: b.H.geh, stroke: RAND, 'stroke-width': 1.6,
     }));
     b.welle(0, [[xs, 60], [xb + 14, 40]]);
+    b.kante(62, 116, 60); // offener Topfrand über der Welle
     b.lager(typ, xs, xb, 40, 116, 'r');
     mittellinie(s, cx, y0 - 6, cx, y0 + xb + 66);
     pfeil(s, cx, 4, cx, y0 - 2, 'F_a', cx + 30, 36);
@@ -231,6 +237,12 @@ export function radwelle(o: RadwelleOpt): S {
     b.p([[wa, 150], [wa + d.sg * 13, 150], [wa + d.sg * 13, 42], [wa, 42], [wa, lip], ...(klemmA ? [[d.aussen, lip], [d.aussen, d.ra]] as P[] : []), [wa, klemmA ? d.ra : lip]], b.H.deckel);
   }
   b.welle(st[0].aussen - 46, [[st[0].aussen, 30], [184, ri], [456, 48], [st[1].aussen, ri], [st[1].aussen + 46, 30]]);
+  for (const d of st) {
+    const auswaerts = d.dir === (d.sg < 0 ? 'l' : 'r'), einseitig = d.typ === 'kegel' || d.typ === 'axialrille';
+    const lip = d.ra - 0.17 * (d.ra - ri) - (d.typ === 'kegel' ? 4 : 0), wa = d.aussen + d.sg * 16;
+    b.kante(wa, 42, 30); b.kante(wa + d.sg * 13, 42, 30); // Deckelbohrung
+    b.kante(d.innen - d.sg * 14, !einseitig || !auswaerts ? lip : d.ra, 48); // Gehäuse innen
+  }
   for (const d of st) {
     b.lager(d.typ, Math.min(d.innen, d.aussen), Math.max(d.innen, d.aussen), ri, d.ra, d.dir);
     if (d.typ !== 'axialrille') b.q(Math.min(d.aussen, d.aussen + d.sg * 11), Math.max(d.aussen, d.aussen + d.sg * 11), 30, d.typ === 'nadel' ? 45 : 51, DUNKEL, { stroke: C.INK });
@@ -272,6 +284,7 @@ export function kraftUndSchnitte(k: { r: 0 | 1 | 2 | 3; a: 0 | 1 | 2 | 3; ri: Di
     // Die Schulter beidseits heisst: links Absatz, rechts Sicherungsring
     const stufen: P[] = einseitig ? (schL ? [[x1, hoch], [286, ri]] : [[x2, ri], [286, hoch]]) : [[x1, hoch], [286, ri]];
     b.welle(54, stufen);
+    b.kante(60, schR ? lip : ra, stufen[0][1]); b.kante(280, schL ? lip : ra, stufen[stufen.length - 1][1]);
     b.lager(f.typ, x1, x2, ri, ra, f.dir);
     if (!einseitig) b.q(x2, x2 + 9, ri - 4, hoch, DUNKEL, { stroke: C.INK });
     mittellinie(s, x0 + 42, ya, x0 + 298, ya);
@@ -292,6 +305,7 @@ export function buchseOderKugel(): S {
     else b.q(84, 220, ra, 134, b.H.geh);
     b.welle(20, i ? [[x1, 56], [280, 42]] : [[84, 56], [280, 42]]);
     if (i) {
+      b.kante(84, ra, 56); b.kante(220, 94, 42); // Gehäuse: offene Bohrung an beiden Stirnseiten
       b.lager('rille', x1, x2, 42, ra);
       for (const x of [x1 + 2, x2 - 7]) b.q(x, x + 5, 62.5, 87.5, '#2f3640', { stroke: C.INK, 'stroke-width': 1 }); // Dichtscheiben (2RS)
       b.q(x2, x2 + 8, 38, 54, DUNKEL, { stroke: C.INK });

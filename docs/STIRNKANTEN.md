@@ -42,7 +42,7 @@ Pfade ab `app/src/faecher/`.
 - normteile nt13, ntk7, ntk8 · ~~normbezeichnungen nb19, nb26~~ (22.12.: Kanten unten im Spalt ergänzt, nb26 auch Trennfuge) · gestaltungstechnik gt1, gt26, gt46, gt49, gt52, gtk5
 - umformen um16–18, um21–25, um27, um34, um35, um49, um50, um52 · urformen ur48 · volumen vo11
 - Linie da, aber schmal statt breit: gestaltungstechnik gt12–15, gtk8 (`bohrung`); physik/bewegungen v10
-- Nicht angesehen: Bilder ohne Schraffur in kupplungen, lagerarten, federn, daempfung, dichtungen, pressverband, welle-nabe
+- [x] Nicht angesehen: Bilder ohne Schraffur in kupplungen, lagerarten, federn, daempfung, dichtungen, pressverband, welle-nabe – 22.12. alle angesehen (Seed 1). Ergänzt: ku21/ku22/kk7 (`stroemung`, offene Nabenbohrung zwischen den Wellen); dabei auch la84–la92 (`training-a-bilder`, `training-b-bilder`: Restspalt an Gehäuse, Deckel, Flansch, Topfrand). Rest ok: Ansichten, Querschnitte, Schemas, Tellerfedern (Kanten schon da), Bohrungen mit Stift/Bolzen gefüllt
 
 ## Ergebnis «Zuerst prüfen» (22.12., Teil zahnrad, zeichnungen-lesen, gestaltungstechnik, normteile, volumen)
 - [x] normteile nt13 (`rwdrEinbau`): Kanten im Spalt fehlten (Fasenkanten, Absatz, Stirnseite rechts) – ergänzt, Beschriftung «Gehäuse» etwas nach links.

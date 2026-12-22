@@ -527,6 +527,7 @@ export function stroemung(o: { nummern?: boolean; leitrad?: boolean } = {}): S {
     s.append(el('path', { d: `M288,${i} A26,26 0 0 ${sw} 288,${a}`, fill: 'none', stroke: C.V, 'stroke-width': 3.5 }));
   }
   ring(s, 220, 262, 22, 36, A_HELL, cy); ring(s, 378, 470, 22, 33, B_HELL, cy);
+  bohrKante(s, 262, 22, cy); // Nabe des Pumpenrads: rechts ragt keine Welle hinein, die Bohrung ist offen
   achse(s, 44, 604, cy);
   if (o.nummern) {
     nr(s, 1, 120, 50, 276, cy - 110); nr(s, 2, 530, 50, 366, cy - 112); nr(s, 3, 100, 300, 228, cy + 142);
