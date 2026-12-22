@@ -12,6 +12,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | GPS-Probeklausur (30 P) über gpslesen, gpsmaterial, richtungort, position, bezuege, geotol | LW GPS-Probeklausur | `app/src/faecher/zeichnung/gps-zeichnung-lesen/klausur.ts` (neu) | 22.12. 12:11 | – | Kapitel lesen, gpk1–gpk10 bauen |
 | S1 Probeklausuren Passungen und Ansichten/Schnitte | LW S1 Klausuren Passungen+Ansichten | `zeichnung/passungen`, `zeichnung/ansichten` | 22.12. 12:10 | – | Teil a: `passungen/klausur.ts` pak1–pak10 |
 | S2 Probeklausuren Normbezeichnungen und Zeichnungslesen | LW S2 Klausuren Normbez+Zeichnungslesen (2 Agenten) | `zeichnung/normbezeichnungen`, `zeichnung/zeichnungen-lesen` | 22.12. 12:11 | – | Agent 1: `normbezeichnungen/klausur.ts` nbk1–nbk10; Agent 2: `zeichnungen-lesen/klausur.ts` zlk1–zlk10 |
+| S3 Lager im Schnitt erkennen und beurteilen | LW S3 Lager im Schnitt (2 Agenten) | `maschinen/lagerarten` | 22.12. 12:12 | – | Agent 1: Lagertyp im Schnitt erkennen, Kräfte, Lager vergleichen; Agent 2: axiale Sicherung, Spiel einstellen, Lagerwerkstoff |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |

@@ -19,7 +19,7 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 |---|---|---|---|
 | S1 | Probeklausuren Passungen und Ansichten/Schnitte | Teilprüfung Zeichnungstechnik | in Arbeit (22.12. 12:10, Chat «LW S1 Klausuren Passungen+Ansichten») |
 | S2 | Probeklausuren Normbezeichnungen und Zeichnungslesen | Teilprüfung, Klasse ist bei TopDesign Kap. 9 | in Arbeit (22.12. 12:11, Chat «LW S2 Klausuren Normbez+Zeichnungslesen (2 Agenten)») |
-| S3 | Lager im Schnitt erkennen und beurteilen | schwächste Note bisher | offen |
+| S3 | Lager im Schnitt erkennen und beurteilen | schwächste Note bisher | in Arbeit (22.12. 12:12, Chat «LW S3 Lager im Schnitt (2 Agenten)») |
 | S4 | Elektro: Schaltung selbst skizzieren, ρ Kupfer nach Tabellenbuch | Test Parallelschaltung nach den Ferien | offen |
 | S5 | Darstellende Geometrie (TopDesign Kap. 14–15) | evtl. Stoff bis zur Teilprüfung | offen |
 | S6 | Physik-Reste Druck und Leistung | Lücken aus dem Niveau-Check | offen |
