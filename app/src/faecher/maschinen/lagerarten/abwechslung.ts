@@ -6,7 +6,6 @@ import { eq, f, l } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { ord, sauber, W } from '../hilfe';
-import * as B from './bilder';
 import * as AB from './bilder-abgleich';
 import * as A from './bilder-abwechslung';
 
@@ -140,7 +139,7 @@ const zufall96 = (): P96 => {
 const LA96: Task = task<P96>({
   id: 'la96', karte: 'auswahl', stufe: 3, familie: 'umgekehrt', title: 'Drei Lager im Vergleich: Welches hält lange genug?', src: 'Tabellenbuch, Rillenkugellager, Tragfähigkeit und Lebensdauer',
   gen: erst<P96>({ d: 40, P: 3.5, n: 1000, soll: 8000, o: ord(3, 4) }, zufall96),
-  text: (p) => `Die Welle eines Förderbands hat am Lagersitz ⌀${p.d} mm. Drei Rillenkugellager passen darauf. C ist die dynamische Tragzahl aus dem Tabellenbuch.${tab(['Lager', 'D in mm', 'B in mm', 'C in kN'], [0, 1, 2].map((i) => [kz96(p.d, i), String(TB_DB[p.d][i][0]), String(TB_DB[p.d][i][1]), fmt(TB_C[p.d][i], 1)]))}Auf das Lager wirkt nur eine Radialkraft: P = F_r = ${fmt(p.P, 1)} kN. Drehzahl n = ${p.n} 1/min. Verlangt sind mindestens ${fmt(p.soll, 0)} Betriebsstunden.<br>Formel aus dem Tabellenbuch: L<sub>10h</sub> = (C : P)³ · 10⁶ : (60 · n), mit n in 1/min. a) Lebensdauer ${kz96(p.d, 0)}? b) Lebensdauer ${kz96(p.d, 1)}? c) Welches ist das kleinste Lager, das reicht? d) Die Kraft wird doppelt so gross. Was passiert mit der Lebensdauer?`,
+  text: (p) => `Eine Getriebewelle mit geradverzahnten Rädern hat am Lagersitz ⌀${p.d} mm. Drei Rillenkugellager passen darauf. C ist die dynamische Tragzahl aus dem Tabellenbuch.${tab(['Lager', 'D in mm', 'B in mm', 'C in kN'], [0, 1, 2].map((i) => [kz96(p.d, i), String(TB_DB[p.d][i][0]), String(TB_DB[p.d][i][1]), fmt(TB_C[p.d][i], 1)]))}Auf das Lager wirkt nur eine Radialkraft: P = F_r = ${fmt(p.P, 1)} kN. Drehzahl n = ${p.n} 1/min. Verlangt sind mindestens ${fmt(p.soll, 0)} Betriebsstunden.<br>Formel aus dem Tabellenbuch: L<sub>10h</sub> = (C : P)³ · 10⁶ : (60 · n), mit n in 1/min. a) Lebensdauer ${kz96(p.d, 0)}? b) Lebensdauer ${kz96(p.d, 1)}? c) Welches ist das kleinste Lager, das reicht? d) Die Kraft wird doppelt so gross. Was passiert mit der Lebensdauer?`,
   asks: (p) => {
     const w = wahl96(p), C3 = TB_C[p.d];
     const namen = [0, 1, 2].map((i) => kz96(p.d, i)), rest = [0, 1, 2].filter((i) => i !== w);
@@ -220,7 +219,7 @@ const LA97: Task = task<P97>({
       'Gleicher Platz, gleiche Lager: Nur durch Umdrehen ändert sich die Kippsteifigkeit.',
     ];
   },
-  loesungsbild: (p) => B.anordnung(p.O ? 'O' : 'X'),
+  loesungsbild: (p) => A.stuetzbasis(p.O ? 'O' : 'X', { L: `L = ${p.L}`, a: `a = ${p.a}`, H: `H = ${p.O ? p.L + 2 * p.a : p.L - 2 * p.a}` }),
 });
 
 export const ABWECHSLUNG: Task[] = sauber([LA94, LA95, LA96, LA97]);

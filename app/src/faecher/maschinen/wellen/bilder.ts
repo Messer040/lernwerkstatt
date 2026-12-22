@@ -210,11 +210,11 @@ const FALL_NAME = ['I statisch', 'II schwellend', 'III wechselnd'];
 export function dreiLastfaelle(reihe: (1 | 2 | 3)[], o: { namen?: boolean } = {}): S {
   const s = blatt(250, 'Drei Kraft-Zeit-Diagramme');
   reihe.forEach((fall, i) => {
-    const x0 = 22 + i * 210, y0 = 110, W = 180, A = 62;
+    const x0 = 22 + i * 210, y0 = 110, W = 168, A = 62;
     line(s, x0, 30, x0, 190, { stroke: C.INK, 'stroke-width': 1.4 });
     line(s, x0, y0, x0 + W + 6, y0, { stroke: C.INK, 'stroke-width': 1.4 });
     txt(s, x0 + 8, 42, 'F', { fill: C.F, 'font-weight': 600 });
-    txt(s, x0 + W + 4, y0 + 24, 't', { 'text-anchor': 'end' });
+    txt(s, x0 + W + 11, y0 + 7, 't'); // rechts neben der Achse, damit keine Kurve hineinläuft
     const pts: string[] = [];
     for (let j = 0; j <= 120; j++) {
       const t = j / 120, x = x0 + t * W;
