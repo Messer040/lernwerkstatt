@@ -7,6 +7,7 @@ import { task, type ErklEigen, type Task } from '../../../core/types';
 import { eq, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import * as B from './bilder';
+import { RHO_CU, RHO_TB } from './stoffwerte';
 import { erst } from '../../../core/erst';
 import { AUFGABEN_TB } from './aufgaben-tb';
 import { AUFGABEN_RB } from './aufgaben-rb';
@@ -26,7 +27,8 @@ function wahl(k: string, opts: string[], why: string[], pos: number) {
 const pos = () => pick([0, 1, 2, 3]);
 
 
-const RHO = { Cu: 0.0178, Al: 0.028, Ko: 0.49 };
+/** Kupfer und Aluminium: gemeinsame Quelle stoffwerte.ts (Tabellenbuch). Konstantan 0,49 steht dort auch so. */
+const RHO = { ...RHO_TB, Ko: 0.49 };
 const flaeche = (d: number) => (Math.PI * d * d) / 4;
 const ohm = (x: number) => (x >= 1e6 ? `${fmt(x / 1e6)} MΩ` : x >= 1000 ? `${fmt(x / 1000)} kΩ` : `${fmt(x)} Ω`);
 const d3 = (x: number) => fmt(x, 3);
@@ -345,7 +347,7 @@ export const AUFGABEN: Task[] = [
     title: 'Widerstand eines Kupferdrahts',
     gen: () => ({ l: pick([20, 50, 100, 150]), d: pick([0.5, 0.8, 1, 1.5]) }),
     draw: (p) => B.draht({ mat: 'Cu', l: `l = ${p.l} m`, d: `d = ${fmt(p.d)} mm` }),
-    text: (p) => `Ein Kupferdraht ist ${l('l = ' + p.l + ' m')} lang und hat ${l('d = ' + fmt(p.d) + ' mm')}. ρ = 0,0178 Ω · mm²/m. Berechne a) den Querschnitt A und b) den Widerstand R.`,
+    text: (p) => `Ein Kupferdraht ist ${l('l = ' + p.l + ' m')} lang und hat ${l('d = ' + fmt(p.d) + ' mm')}. ρ = ${RHO_CU} Ω · mm²/m. Berechne a) den Querschnitt A und b) den Widerstand R.`,
     asks: (p) => {
       const A = flaeche(p.d), R = (RHO.Cu * p.l) / A;
       return [{ k: 'a) A', unit: 'mm²', v: A, d: 3 }, { k: 'b) R', unit: 'Ω', v: R, d: R < 1 ? 3 : 2 }];
@@ -359,17 +361,17 @@ export const AUFGABEN: Task[] = [
       const A = flaeche(p.d), R = (RHO.Cu * p.l) / A;
       return [
         `a) ${eq('A = π · ' + l('d') + '² : 4 = π · (' + fmt(p.d) + ' mm)² : 4 = ' + d3(A) + ' mm²')}`,
-        `b) ${eq('R = ρ · ' + l('l') + ' : A = 0,0178 Ω · mm²/m · ' + p.l + ' m : ' + d3(A) + ' mm² = ' + d3(R) + ' Ω')}`,
+        `b) ${eq('R = ρ · ' + l('l') + ' : A = ' + RHO_CU + ' Ω · mm²/m · ' + p.l + ' m : ' + d3(A) + ' mm² = ' + d3(R) + ' Ω')}`,
       ];
     },
     erklaerung: (p) => {
       const A = flaeche(p.d), R = (RHO.Cu * p.l) / A;
       const b = (o: Partial<Parameters<typeof B.draht>[0]> = {}) => () => B.draht({ mat: 'Cu', l: `l = ${p.l} m`, d: `d = ${fmt(p.d)} mm`, ...o });
       return E(
-        [gg(`l = ${p.l} m, d = ${fmt(p.d)} mm, ρ = 0,0178 Ω · mm²/m`, 'A in mm², R in Ω'), b()],
+        [gg(`l = ${p.l} m, d = ${fmt(p.d)} mm, ρ = ${RHO_CU} Ω · mm²/m`, 'A in mm², R in Ω'), b()],
         ['Drei Dinge bestimmen R: der Werkstoff (ρ), die Länge (länger = mehr R) und der Querschnitt (dicker = weniger R).', b({ hervor: 'l' })],
         [`Schritt 1: A = π · d² : 4 = π · (${fmt(p.d)} mm)² : 4 = ${d3(A)} mm²`, b({ zeigeA: `A = ${d3(A)} mm²` })],
-        [`Schritt 2 einsetzen: R = 0,0178 Ω · mm²/m · ${p.l} m : ${d3(A)} mm² = ${d3(R)} Ω`, b({ zeigeA: `A = ${d3(A)} mm²`, ergebnis: `R = ${d3(R)} Ω` })],
+        [`Schritt 2 einsetzen: R = ${RHO_CU} Ω · mm²/m · ${p.l} m : ${d3(A)} mm² = ${d3(R)} Ω`, b({ zeigeA: `A = ${d3(A)} mm²`, ergebnis: `R = ${d3(R)} Ω` })],
         ['Kontrolle der Einheiten: Ω · mm²/m · m : mm². Die m kürzen sich, die mm² auch. Es bleibt Ω.', b({ zeigeA: `A = ${d3(A)} mm²`, ergebnis: `R = ${d3(R)} Ω` })],
       );
     },
@@ -380,19 +382,19 @@ export const AUFGABEN: Task[] = [
     title: 'Wie lang ist der Draht auf der Rolle?',
     gen: () => ({ r: pick([0.6, 0.9, 1.2, 1.8]), a: pick([1.5, 2.5]) }),
     draw: (p) => B.draht({ mat: 'Cu', l: 'l = ?', d: `A = ${fmt(p.a)} mm²`, titel: 'Drahtrolle, abgewickelt' }),
-    text: (p) => `Im Lager liegt eine angebrochene Rolle Kupferdraht mit ${'A = ' + fmt(p.a) + ' mm²'}. Statt abzuwickeln, misst du den Widerstand: R = ${fmt(p.r)} Ω. ρ = 0,0178 Ω · mm²/m. Wie lang ist der Draht noch?`,
+    text: (p) => `Im Lager liegt eine angebrochene Rolle Kupferdraht mit ${'A = ' + fmt(p.a) + ' mm²'}. Statt abzuwickeln, misst du den Widerstand: R = ${fmt(p.r)} Ω. ρ = ${RHO_CU} Ω · mm²/m. Wie lang ist der Draht noch?`,
     asks: (p) => [{ k: 'l', unit: 'm', v: (p.r * p.a) / RHO.Cu }],
     fehler: (p) => [{ ask: 0, v: (p.r * RHO.Cu) / p.a, msg: 'Falsch umgestellt. Aus R = ρ · l : A folgt l = R · A : ρ.' }],
     tipps: () => ['R = ρ · l : A. Gesucht ist l.', 'Mal A rechnen, dann durch ρ teilen.', 'l = R · A : ρ'],
-    loesung: (p) => [`${eq(l('l') + ' = R · A : ρ = ' + fmt(p.r) + ' Ω · ' + fmt(p.a) + ' mm² : 0,0178 Ω · mm²/m = ' + l(fmt((p.r * p.a) / RHO.Cu) + ' m'))}`],
+    loesung: (p) => [`${eq(l('l') + ' = R · A : ρ = ' + fmt(p.r) + ' Ω · ' + fmt(p.a) + ' mm² : ' + RHO_CU + ' Ω · mm²/m = ' + l(fmt((p.r * p.a) / RHO.Cu) + ' m'))}`],
     erklaerung: (p) => {
       const L = (p.r * p.a) / RHO.Cu;
       const b = (e?: string, ll = 'l = ?') => () => B.draht({ mat: 'Cu', l: ll, d: `A = ${fmt(p.a)} mm²`, titel: 'Drahtrolle, abgewickelt', ergebnis: e });
       return E(
-        [gg(`R = ${fmt(p.r)} Ω, A = ${fmt(p.a)} mm², ρ = 0,0178 Ω · mm²/m`, 'Länge l in m'), b()],
+        [gg(`R = ${fmt(p.r)} Ω, A = ${fmt(p.a)} mm², ρ = ${RHO_CU} Ω · mm²/m`, 'Länge l in m'), b()],
         ['Idee: Ein längerer Draht hat mehr Widerstand. Aus dem gemessenen R kannst du also auf die Länge schliessen.', b()],
         ['Umstellen: R = ρ · l : A. Beide Seiten mal A: R · A = ρ · l. Beide Seiten durch ρ: <b>l = R · A : ρ</b>.', b()],
-        [`Einsetzen: l = ${fmt(p.r)} Ω · ${fmt(p.a)} mm² : 0,0178 Ω · mm²/m = ${fmt(L)} m`, b(`l = ${fmt(L)} m`, `l = ${fmt(L)} m`)],
+        [`Einsetzen: l = ${fmt(p.r)} Ω · ${fmt(p.a)} mm² : ${RHO_CU} Ω · mm²/m = ${fmt(L)} m`, b(`l = ${fmt(L)} m`, `l = ${fmt(L)} m`)],
         ['Kontrolle der Einheit: Ω · mm² : (Ω · mm²/m) = m. Stimmt.', b(`l = ${fmt(L)} m`, `l = ${fmt(L)} m`)],
       );
     },
@@ -456,10 +458,10 @@ export const AUFGABEN: Task[] = [
     title: 'Fehler finden: Lena rechnet den Widerstand',
     gen: () => ({ l: pick([25, 40, 60, 80]), d: pick([1, 1.5, 2]), p1: pos() }),
     draw: (p) => B.draht({ mat: 'Cu', l: `l = ${p.l} m`, d: `d = ${fmt(p.d)} mm` }),
-    text: (p) => `Lena rechnet den Widerstand von ${l(p.l + ' m')} Kupferdraht mit ${l('d = ' + fmt(p.d) + ' mm')}: «R = 0,0178 · ${p.l} : ${fmt(p.d)} = ${d3((RHO.Cu * p.l) / p.d)} Ω». a) Was ist falsch? b) Wie gross ist R richtig?`,
+    text: (p) => `Lena rechnet den Widerstand von ${l(p.l + ' m')} Kupferdraht mit ${l('d = ' + fmt(p.d) + ' mm')}: «R = ${RHO_CU} · ${p.l} : ${fmt(p.d)} = ${d3((RHO.Cu * p.l) / p.d)} Ω». a) Was ist falsch? b) Wie gross ist R richtig?`,
     asks: (p) => [
       wahl('a) Fehler', ['Sie setzt den Durchmesser statt der Querschnittsfläche ein', 'Der Wert ρ von Kupfer ist falsch', 'Sie hätte die Länge in mm einsetzen müssen', 'Sie hätte mit A multiplizieren statt teilen müssen'], [
-        '', 'ρ = 0,0178 Ω · mm²/m stimmt für Kupfer.', 'Mit ρ in Ω · mm²/m kommt die Länge in m hinein. Das ist richtig.', 'Dicker Draht hat weniger Widerstand. Darum wird durch A geteilt.',
+        '', `ρ = ${RHO_CU} Ω · mm²/m stimmt für Kupfer (Tabellenbuch).`, 'Mit ρ in Ω · mm²/m kommt die Länge in m hinein. Das ist richtig.', 'Dicker Draht hat weniger Widerstand. Darum wird durch A geteilt.',
       ], p.p1),
       { k: 'b) R', unit: 'Ω', v: (RHO.Cu * p.l) / flaeche(p.d), d: 3 },
     ],
@@ -469,7 +471,7 @@ export const AUFGABEN: Task[] = [
       const A = flaeche(p.d);
       return [
         'a) Lena teilt durch den Durchmesser. In die Formel gehört die Querschnittsfläche.',
-        `b) ${eq('A = π · (' + fmt(p.d) + ' mm)² : 4 = ' + d3(A) + ' mm²')}, ${eq('R = 0,0178 Ω · mm²/m · ' + p.l + ' m : ' + d3(A) + ' mm² = ' + d3((RHO.Cu * p.l) / A) + ' Ω')}`,
+        `b) ${eq('A = π · (' + fmt(p.d) + ' mm)² : 4 = ' + d3(A) + ' mm²')}, ${eq('R = ' + RHO_CU + ' Ω · mm²/m · ' + p.l + ' m : ' + d3(A) + ' mm² = ' + d3((RHO.Cu * p.l) / A) + ' Ω')}`,
       ];
     },
     erklaerung: (p) => {
@@ -477,10 +479,10 @@ export const AUFGABEN: Task[] = [
       const b = (o: Partial<Parameters<typeof B.draht>[0]> = {}) => () => B.draht({ mat: 'Cu', l: `l = ${p.l} m`, d: `d = ${fmt(p.d)} mm`, ...o });
       return E(
         [gg(`Lenas Rechnung, l = ${p.l} m, d = ${fmt(p.d)} mm`, 'den Fehler und das richtige R'), b()],
-        ['Prüfe jede Grösse in R = ρ · l : A. ρ stimmt (0,0178). l = ' + p.l + ' m stimmt.', b({ hervor: 'l' })],
+        ['Prüfe jede Grösse in R = ρ · l : A. ρ stimmt (' + RHO_CU + '). l = ' + p.l + ' m stimmt.', b({ hervor: 'l' })],
         [`Unten im Bruch steht bei Lena ${fmt(p.d)}. Das ist der Durchmesser d, eine Länge in mm. Gefragt ist aber die Fläche A in mm².`, b({ hervor: 'd' })],
         [`Richtig: A = π · (${fmt(p.d)} mm)² : 4 = ${d3(A)} mm²`, b({ zeigeA: `A = ${d3(A)} mm²` })],
-        [`R = 0,0178 Ω · mm²/m · ${p.l} m : ${d3(A)} mm² = ${d3(R)} Ω`, b({ zeigeA: `A = ${d3(A)} mm²`, ergebnis: `R = ${d3(R)} Ω (nicht ${d3((RHO.Cu * p.l) / p.d)} Ω)` })],
+        [`R = ${RHO_CU} Ω · mm²/m · ${p.l} m : ${d3(A)} mm² = ${d3(R)} Ω`, b({ zeigeA: `A = ${d3(A)} mm²`, ergebnis: `R = ${d3(R)} Ω (nicht ${d3((RHO.Cu * p.l) / p.d)} Ω)` })],
         ['Kontrolle mit der Einheit: Bei Lena gibt es Ω · mm²/m · m : mm = Ω · mm. Das ist keine Widerstandseinheit. So findest du den Fehler auch.', b({ zeigeA: `A = ${d3(A)} mm²` })],
       );
     },
@@ -491,7 +493,7 @@ export const AUFGABEN: Task[] = [
     title: 'Verlängerungskabel: Widerstand und Spannungsabfall',
     gen: () => ({ l: pick([10, 25, 40, 50]), a: pick([1.5, 2.5]), i: pick([8, 10, 13, 16]) }),
     draw: (p) => B.leitung({ l: `${p.l} m`, A: `${fmt(p.a)} mm²`, I: `I = ${p.i} A`, last: 'Heizlüfter' }),
-    text: (p) => `Ein Heizlüfter hängt an einem Kupfer-Verlängerungskabel: ${l('l = ' + p.l + ' m')} lang, ${'A = ' + fmt(p.a) + ' mm²'} pro Leiter. Es fliessen ${m('I = ' + p.i + ' A')}. ρ = 0,0178 Ω · mm²/m. Berechne a) den Widerstand des Kabels (Hin- und Rückleiter) und b) den Spannungsabfall ΔU im Kabel.`,
+    text: (p) => `Ein Heizlüfter hängt an einem Kupfer-Verlängerungskabel: ${l('l = ' + p.l + ' m')} lang, ${'A = ' + fmt(p.a) + ' mm²'} pro Leiter. Es fliessen ${m('I = ' + p.i + ' A')}. ρ = ${RHO_CU} Ω · mm²/m. Berechne a) den Widerstand des Kabels (Hin- und Rückleiter) und b) den Spannungsabfall ΔU im Kabel.`,
     asks: (p) => {
       const R = (RHO.Cu * 2 * p.l) / p.a;
       return [{ k: 'a) R', unit: 'Ω', v: R, d: 3 }, { k: 'b) ΔU', unit: 'V', v: p.i * R }];
@@ -504,7 +506,7 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => {
       const R = (RHO.Cu * 2 * p.l) / p.a;
       return [
-        `a) ${eq('R = ρ · 2 · ' + l('l') + ' : A = 0,0178 Ω · mm²/m · ' + 2 * p.l + ' m : ' + fmt(p.a) + ' mm² = ' + d3(R) + ' Ω')}`,
+        `a) ${eq('R = ρ · 2 · ' + l('l') + ' : A = ' + RHO_CU + ' Ω · mm²/m · ' + 2 * p.l + ' m : ' + fmt(p.a) + ' mm² = ' + d3(R) + ' Ω')}`,
         `b) ${eq('ΔU = ' + m('I') + ' · R = ' + p.i + ' A · ' + d3(R) + ' Ω = ' + fmt(p.i * R) + ' V')}`,
       ];
     },
@@ -512,10 +514,10 @@ export const AUFGABEN: Task[] = [
       const R = (RHO.Cu * 2 * p.l) / p.a, dU = p.i * R;
       const b = (st: number, e?: string) => () => B.leitung({ l: `${p.l} m`, A: `${fmt(p.a)} mm²`, I: `I = ${p.i} A`, last: 'Heizlüfter', stufe: st, ergebnis: e });
       return E(
-        [gg(`l = ${p.l} m, A = ${fmt(p.a)} mm², I = ${p.i} A, ρ = 0,0178 Ω · mm²/m`, 'R des Kabels, Spannungsabfall ΔU'), b(0)],
+        [gg(`l = ${p.l} m, A = ${fmt(p.a)} mm², I = ${p.i} A, ρ = ${RHO_CU} Ω · mm²/m`, 'R des Kabels, Spannungsabfall ΔU'), b(0)],
         ['Folge dem grünen Strom: Er geht im oberen Leiter zum Gerät und im unteren zurück.', b(0)],
         [`Darum ist der Strom-Weg doppelt so lang wie das Kabel: 2 · ${p.l} m = ${2 * p.l} m. Das ist die Falle!`, b(1)],
-        [`a) R = 0,0178 Ω · mm²/m · ${2 * p.l} m : ${fmt(p.a)} mm² = ${d3(R)} Ω`, b(1, `R = ${d3(R)} Ω`)],
+        [`a) R = ${RHO_CU} Ω · mm²/m · ${2 * p.l} m : ${fmt(p.a)} mm² = ${d3(R)} Ω`, b(1, `R = ${d3(R)} Ω`)],
         [`b) Am Kabelwiderstand fällt Spannung ab: ΔU = I · R = ${p.i} A · ${d3(R)} Ω = ${fmt(dU)} V`, b(1, `ΔU = ${fmt(dU)} V`)],
         [`Kontrolle: ${fmt(dU)} V von 230 V sind ${fmt((dU / 230) * 100, 1)} %. Diese Spannung fehlt dem Gerät und wird im Kabel zu Wärme. Langes, dünnes Kabel: mehr Verlust.`, b(1, `R = ${d3(R)} Ω, ΔU = ${fmt(dU)} V`)],
       );
@@ -527,20 +529,20 @@ export const AUFGABEN: Task[] = [
     title: 'Aluminium statt Kupfer',
     gen: () => ({ a: pick([2.5, 4, 6, 10]) }),
     draw: (p) => B.zweiQuerschnitte({ r: 40, name: 'Kupfer', unter: `A_Cu = ${fmt(p.a)} mm²`, mat: 'Cu' }, { r: 50, name: 'Aluminium', unter: 'A_Al = ?', mat: 'Al' }),
-    text: (p) => `Eine Kupferleitung mit ${'A_Cu = ' + fmt(p.a) + ' mm²'} soll durch Aluminium ersetzt werden. Länge und Widerstand bleiben gleich. ρ_Cu = 0,0178, ρ_Al = 0,028 Ω · mm²/m. Welchen Querschnitt braucht die Aluleitung?`,
+    text: (p) => `Eine Kupferleitung mit ${'A_Cu = ' + fmt(p.a) + ' mm²'} soll durch Aluminium ersetzt werden. Länge und Widerstand bleiben gleich. ρ_Cu = ${RHO_CU}, ρ_Al = 0,028 Ω · mm²/m. Welchen Querschnitt braucht die Aluleitung?`,
     asks: (p) => [{ k: 'A_Al', unit: 'mm²', v: (p.a * RHO.Al) / RHO.Cu }],
     fehler: (p) => [{ ask: 0, v: (p.a * RHO.Cu) / RHO.Al, msg: 'Der Querschnitt wird kleiner? Alu leitet schlechter. Es braucht mehr Fläche: A_Al = A_Cu · ρ_Al : ρ_Cu.' }],
     tipps: () => ['Gleicher Widerstand: ρ_Cu · l : A_Cu = ρ_Al · l : A_Al.', 'Die Länge kürzt sich weg.', 'A_Al = A_Cu · ρ_Al : ρ_Cu'],
-    loesung: (p) => [`${eq('A_Al = A_Cu · ρ_Al : ρ_Cu = ' + fmt(p.a) + ' mm² · 0,028 : 0,0178 = ' + fmt((p.a * RHO.Al) / RHO.Cu) + ' mm²')}`],
+    loesung: (p) => [`${eq('A_Al = A_Cu · ρ_Al : ρ_Cu = ' + fmt(p.a) + ' mm² · 0,028 : ' + RHO_CU + ' = ' + fmt((p.a * RHO.Al) / RHO.Cu) + ' mm²')}`],
     erklaerung: (p) => {
       const AA = (p.a * RHO.Al) / RHO.Cu;
       const b = (u = 'A_Al = ?', e?: string) => () => B.zweiQuerschnitte({ r: 40, name: 'Kupfer', unter: `A_Cu = ${fmt(p.a)} mm²`, mat: 'Cu' }, { r: 50, name: 'Aluminium', unter: u, mat: 'Al' }, { ergebnis: e });
       return E(
-        [gg(`A_Cu = ${fmt(p.a)} mm², ρ_Cu = 0,0178, ρ_Al = 0,028 Ω · mm²/m`, 'A_Al für gleichen Widerstand'), b()],
+        [gg(`A_Cu = ${fmt(p.a)} mm², ρ_Cu = ${RHO_CU}, ρ_Al = 0,028 Ω · mm²/m`, 'A_Al für gleichen Widerstand'), b()],
         ['Gleicher Widerstand heisst: R_Cu = R_Al, also ρ_Cu · l : A_Cu = ρ_Al · l : A_Al.', b()],
         ['Die Länge l ist auf beiden Seiten gleich. Sie kürzt sich weg.', b()],
         ['Umstellen nach A_Al: <b>A_Al = A_Cu · ρ_Al : ρ_Cu</b>.', b()],
-        [`Einsetzen: A_Al = ${fmt(p.a)} mm² · 0,028 : 0,0178 = ${fmt(AA)} mm²`, b(`A_Al = ${fmt(AA)} mm²`, `A_Al = ${fmt(AA)} mm²`)],
+        [`Einsetzen: A_Al = ${fmt(p.a)} mm² · 0,028 : ${RHO_CU} = ${fmt(AA)} mm²`, b(`A_Al = ${fmt(AA)} mm²`, `A_Al = ${fmt(AA)} mm²`)],
         ['Kontrolle: Alu leitet etwa 1,6-mal schlechter. Darum braucht es etwa 1,6-mal mehr Fläche. Dafür ist Alu viel leichter.', b(`A_Al = ${fmt(AA)} mm²`, `A_Al = ${fmt(AA)} mm²`)],
       );
     },
@@ -551,17 +553,17 @@ export const AUFGABEN: Task[] = [
     title: 'Querschnitt und Widerstand im Kopf',
     gen: () => ({ p1: pos(), p2: pos() }),
     draw: () => B.zweiQuerschnitte({ r: 60, name: 'grosser Querschnitt' }, { r: 25, name: 'kleiner Querschnitt' }, { titel: 'Gleich lange Kupferleiter' }),
-    text: () => 'a) Zwei gleich lange Kupferleiter: Was gilt für den Leiter mit dem grossen Querschnitt? b) Schätze ohne Taschenrechner: Wie gross ist der Widerstand von 100 m Kupferdraht mit 1 mm² (ρ = 0,0178 Ω · mm²/m)?',
+    text: () => 'a) Zwei gleich lange Kupferleiter: Was gilt für den Leiter mit dem grossen Querschnitt? b) Schätze ohne Taschenrechner: Wie gross ist der Widerstand von 100 m Kupferdraht mit 1 mm² (ρ = ' + RHO_CU + ' Ω · mm²/m)?',
     asks: (p) => [
       wahl('a) grosser Querschnitt', ['kleiner Widerstand, grosser Leitwert', 'grosser Widerstand, kleiner Leitwert', 'kleiner Widerstand, kleiner Leitwert', 'Widerstand und Leitwert ändern nicht'], [
         '', 'Umgekehrt. Mehr Fläche ist wie eine breitere Strasse: Der Strom kommt leichter durch.', 'G = 1 : R. Ist R klein, ist G gross.', 'A steht in R = ρ · l : A. Eine grössere Fläche ändert R.',
       ], p.p1),
       wahl('b) R von 100 m, 1 mm²', ['etwa 1,8 Ω', 'etwa 0,18 Ω', 'etwa 18 Ω', 'etwa 0,018 Ω'], [
-        '', 'Eine Kommastelle zu weit links. 0,0178 · 100 = 1,78.', 'Eine Kommastelle zu weit rechts. 0,0178 · 100 = 1,78.', 'Das ist nur ρ. Du musst noch mit 100 m multiplizieren.',
+        '', 'Eine Kommastelle zu weit links. 0,0179 · 100 = 1,79.', 'Eine Kommastelle zu weit rechts. 0,0179 · 100 = 1,79.', 'Das ist nur ρ. Du musst noch mit 100 m multiplizieren.',
       ], p.p2),
     ],
-    tipps: () => ['R = ρ · l : A. A steht unten.', 'G = 1 : R.', 'b) 0,0178 · 100 : 1: Komma zwei Stellen nach rechts.'],
-    loesung: () => ['a) Grosser Querschnitt: kleiner Widerstand, grosser Leitwert.', `b) ${eq('R = 0,0178 Ω · mm²/m · 100 m : 1 mm² = 1,78 Ω ≈ 1,8 Ω')}`],
+    tipps: () => ['R = ρ · l : A. A steht unten.', 'G = 1 : R.', 'b) ' + RHO_CU + ' · 100 : 1: Komma zwei Stellen nach rechts.'],
+    loesung: () => ['a) Grosser Querschnitt: kleiner Widerstand, grosser Leitwert.', `b) ${eq('R = ' + RHO_CU + ' Ω · mm²/m · 100 m : 1 mm² = 1,79 Ω ≈ 1,8 Ω')}`],
     erklaerung: () => {
       const q = (e?: string) => () => B.zweiQuerschnitte({ r: 60, name: 'grosser Querschnitt', unter: 'R klein, G gross' }, { r: 25, name: 'kleiner Querschnitt', unter: 'R gross, G klein' }, { punkte: 24, ergebnis: e });
       const d = (e?: string) => () => B.draht({ mat: 'Cu', l: 'l = 100 m', d: 'A = 1 mm²', ergebnis: e });
@@ -570,7 +572,7 @@ export const AUFGABEN: Task[] = [
         ['a) Mehr Fläche ist wie eine breitere Strasse. Der gleiche Strom hat mehr Platz. Darum ist der Widerstand kleiner.', q()],
         ['Der Leitwert ist der Kehrwert: G = 1 : R. Kleiner Widerstand heisst grosser Leitwert.', q('grosser Querschnitt: R klein, G gross')],
         ['b) Formel: R = ρ · l : A. Bei A = 1 mm² fällt das Teilen weg.', d()],
-        ['Im Kopf: 0,0178 · 100. Mal 100 heisst: Komma zwei Stellen nach rechts. Das gibt 1,78.', d('R = 0,0178 · 100 : 1 = 1,78 Ω ≈ 1,8 Ω')],
+        ['Im Kopf: ' + RHO_CU + ' · 100. Mal 100 heisst: Komma zwei Stellen nach rechts. Das gibt 1,79.', d('R = 0,0179 · 100 : 1 = 1,79 Ω ≈ 1,8 Ω')],
         ['Merkwert für Prüfungen: 100 m Kupfer mit 1 mm² haben knapp 2 Ω. Damit kannst du jedes Resultat prüfen.', d('100 m Cu, 1 mm² ≈ 1,8 Ω')],
       );
     },
@@ -738,7 +740,7 @@ export const AUFGABEN: Task[] = [
         [`Glied 2: R = 0,49 Ω · mm²/m · ${p.l} m : ${fmt(A, 4)} mm² = ${fmt(R)} Ω`, b({ zeigeA: `A = ${fmt(A, 4)} mm²`, ergebnis: `R = ${fmt(R)} Ω` })],
         [`Glied 3, ohmsches Gesetz: I = U : R = ${p.u} V : ${fmt(R)} Ω = ${d3(I)} A`, b({ zeigeA: `A = ${fmt(A, 4)} mm²`, I: `I = ${d3(I)} A`, ergebnis: `I = ${d3(I)} A` })],
         [`Glied 4: J = I : A = ${d3(I)} A : ${fmt(A, 4)} mm² = ${fmt(J)} A/mm²`, b({ zeigeA: `A = ${fmt(A, 4)} mm²`, I: `I = ${d3(I)} A`, ergebnis: `J = ${fmt(J)} A/mm²` })],
-        ['Kontrolle: Konstantan hat ein viel grösseres ρ als Kupfer (0,49 statt 0,0178). Darum hat schon ein kurzer Draht viel Widerstand und wird heiss. Genau das will man beim Heizdraht.', b({ zeigeA: `A = ${fmt(A, 4)} mm²`, I: `I = ${d3(I)} A`, ergebnis: `R = ${fmt(R)} Ω, I = ${d3(I)} A, J = ${fmt(J)} A/mm²` })],
+        ['Kontrolle: Konstantan hat ein viel grösseres ρ als Kupfer (0,49 statt ' + RHO_CU + '). Darum hat schon ein kurzer Draht viel Widerstand und wird heiss. Genau das will man beim Heizdraht.', b({ zeigeA: `A = ${fmt(A, 4)} mm²`, I: `I = ${d3(I)} A`, ergebnis: `R = ${fmt(R)} Ω, I = ${d3(I)} A, J = ${fmt(J)} A/mm²` })],
       );
     },
   }),

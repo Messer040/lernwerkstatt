@@ -158,7 +158,7 @@ export const BEGRIFFE: Record<string, Begriff[]> = {
     b('Technische Stromrichtung', 'Von Plus nach Minus. Die Elektronen fliessen umgekehrt.'),
     b('AC / DC', 'AC = Alternating Current = Wechselstrom. DC = Direct Current = Gleichstrom.'),
     b('Stromdichte J', 'Strom pro mm² Querschnitt: J = I : A. Je grösser, desto wärmer der Leiter.'),
-    b('Spezifischer Widerstand ρ', 'Werkstoffwert in Ω · mm²/m. Kupfer 0,0178, Aluminium 0,028.'),
+    b('Spezifischer Widerstand ρ', 'Werkstoffwert in Ω · mm²/m. Kupfer 0,0179, Aluminium 0,028 (Tabellenbuch).'),
     b('Leitwert G', 'Kehrwert des Widerstands: G = 1 : R, Einheit Siemens (S).'),
     b('Farbcode', 'Ringe 1 und 2: Ziffern, Ring 3: Multiplikator, Ring 4: Toleranz.'),
     b('Stromwirkungen', 'Wärme, Licht, magnetisch, chemisch, auf Lebewesen.'),

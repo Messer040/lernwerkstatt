@@ -12,10 +12,11 @@ import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { ord, sauber, W } from '../../maschinen/hilfe';
 import { leitung } from './bilder';
+import { RHO_TB } from './stoffwerte';
+
+export { RHO_TB };
 
 const AP = 'nach Arbeitsbuch Physik ';
-/** ρ_20 in Ω · mm²/m nach Tabellenbuch Metall, Stoffwerte von festen Stoffen. */
-export const RHO_TB = { Cu: 0.0179, Al: 0.028 } as const;
 type Mat = keyof typeof RHO_TB;
 const NAME: Record<Mat, string> = { Cu: 'Kupfer', Al: 'Aluminium' };
 /** Normquerschnitte in mm² (TB, Leitungsschutzsicherungen und Leitungsquerschnitte). */

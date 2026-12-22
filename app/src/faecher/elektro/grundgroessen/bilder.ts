@@ -2,6 +2,7 @@
 // Farben: Strom grün (C.M), Längen und Masse blau (C.L), Ergebnis violett (C.R), Hervorhebung orange (C.V).
 // Jedes Bild kann sich in Stufen aufbauen (für die Bild-Erklärung).
 import { C, blatt, el, line, massH, ref, txt } from '../../../core/draw/svg';
+import { RHO_TB } from './stoffwerte';
 
 export const FARBEN: Record<string, string> = {
   Schwarz: '#151515', Braun: '#7b4a1e', Rot: '#d32f2f', Orange: '#f57c00', Gelb: '#fbc02d',
@@ -71,8 +72,8 @@ export function ringe(farben: string[], o: { stufe?: number; deute?: string[]; e
 // ------------------------------------------------------------------
 
 export const MAT: Record<string, { name: string; rho: number; farbe: string; rand: string }> = {
-  Cu: { name: 'Kupfer', rho: 0.0178, farbe: '#e0915a', rand: '#9a5426' },
-  Al: { name: 'Aluminium', rho: 0.028, farbe: '#d3d7dc', rand: '#7d858e' },
+  Cu: { name: 'Kupfer', rho: RHO_TB.Cu, farbe: '#e0915a', rand: '#9a5426' },
+  Al: { name: 'Aluminium', rho: RHO_TB.Al, farbe: '#d3d7dc', rand: '#7d858e' },
   Ko: { name: 'Konstantan', rho: 0.49, farbe: '#c9b48a', rand: '#7a6740' },
 };
 
