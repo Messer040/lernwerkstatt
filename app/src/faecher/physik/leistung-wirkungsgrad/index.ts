@@ -4,6 +4,7 @@ import { eq, f, l, m, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_PRUEFSTAND } from './pruefstand';
 import { AUFGABEN_AUSWAHL } from './auswahl';
+import { AUFGABEN_PUMPSPEICHER } from './pumpspeicher';
 
 // Formelzeichen und Namen wie im Tabellenbuch Metall S. 37 (Leistung und Wirkungsgrad):
 // P_1 zugeführte Leistung, P_2 abgegebene Leistung, η Gesamtwirkungsgrad, η_1, η_2 Teilwirkungsgrade.
@@ -34,5 +35,5 @@ export const leistungWirkungsgrad: Kapitel = {
     { id: 'auswahl', title: 'Auswahlfragen: Begriffe und Einheiten', ziel: 'Du unterscheidest Arbeit, Leistung, Verlustleistung und Wirkungsgrad, prüfst Formeln mit den Einheiten und begründest ohne lange Rechnung.', hilfreich: ['leistung', 'wirkungsgrad'] },
   ],
   erkl: ERKL['leistung'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_PRUEFSTAND, ...AUFGABEN_AUSWAHL],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_PRUEFSTAND, ...AUFGABEN_AUSWAHL, ...AUFGABEN_PUMPSPEICHER],
 };

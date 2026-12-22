@@ -20,17 +20,16 @@ export const FORMELN: Kapitel['formeln'] = [
   { name: 'Länge der Abwicklung', f: 'L = π · d', g: 'Mantel eines Rohrs flach ausgelegt · d = Durchmesser · dünnes Blech, Blechdicke weggelassen' },
   { name: 'Abstand der Mantellinien', f: `b = ${bruch('π · d', '12')}`, g: 'bei 12 Teilen · b = Bogenlänge aus der Draufsicht, nicht der Abstand aus der Vorderansicht' },
   { name: 'Mantellinie am schrägen Schnitt', f: `h_n = h_0 + ${bruch('r · (1 − cos φ)', 'tan α')}`, g: 'h_0 = kürzeste Linie (Naht) · r = d : 2 · φ = n · 30° ab der Naht · α = Winkel zwischen Schnitt und Achse' },
-  { name: 'Durchdringungskante: grösster Einzug', f: `e = R − ${wurzel('R² − r²')}`, g: 'Achsen kreuzen sich rechtwinklig · R = grosser, r = kleiner Radius · bei r = R wird e = R' },
+  { name: 'Durchdringungskurve: grösster Einzug', f: `e = R − ${wurzel('R² − r²')}`, g: 'Achsen kreuzen sich rechtwinklig · R = grosser, r = kleiner Radius · bei r = R wird e = R' },
 ];
 
 export const KARTEN: Kapitel['karten'] = [
-  { id: KARTE, title: 'Zylinder: Durchdringung und Abwicklung', ziel: 'Du findest die Durchdringungskante mit Hilfsebenen und zeichnest die Abwicklung eines Rohrs mit Mantellinien.' },
+  { id: KARTE, title: 'Zylinder: Durchdringung und Abwicklung', ziel: 'Du findest die Durchdringungskurve mit Hilfsebenen und zeichnest die Abwicklung eines Rohrs mit Mantellinien.' },
 ];
 
 export const BEGRIFFE: NonNullable<Kapitel['begriffe']> = [
-  { wort: 'Durchdringungskante', erkl: 'Die Linie, in der sich die Oberflächen von zwei Körpern treffen, z. B. Querzapfen und Bolzen.', frage: 'Wie heisst die Linie, in der sich die Oberflächen von zwei Körpern treffen?', merk: 'Kleiner Zylinder in grossem Zylinder: Die Kurve wölbt sich zur Achse des grossen.', bild: () => zapfen(80, 50, { loesung: true }) },
-  { wort: 'Hilfsebene', erkl: 'Gedachte Ebene, die beide Körper schneidet. Sie liefert Punkte, die auf beiden Körpern liegen.', frage: 'Welche gedachte Fläche legt man durch zwei Körper, um gemeinsame Punkte zu finden?' },
-  { wort: 'Mantellinie', erkl: 'Gerade Linie auf dem Zylindermantel, parallel zur Achse. In der Abwicklung behält sie ihre wahre Länge.', frage: 'Wie heisst eine gerade Linie auf dem Zylinder, die parallel zur Achse liegt?', falle: 'In der Vorderansicht liegen die Linien am Rand eng. In der Abwicklung haben alle den gleichen Abstand b.' },
+  { wort: 'Durchdringungskurve', erkl: 'Die Linie, in der sich die Oberflächen von zwei Körpern treffen, z. B. Querzapfen und Bolzen. Sie heisst auch Durchdringungskante oder Durchdringungslinie.', frage: 'Wie heisst die Linie, in der sich die Oberflächen von zwei Körpern treffen?', merk: 'Kleiner Zylinder in grossem Zylinder: Die Kurve wölbt sich zur Achse des grossen.', bild: () => zapfen(80, 50, { loesung: true }) },
+  { wort: 'Mantellinie', erkl: 'Gerade Linie auf dem Zylindermantel, parallel zur Achse. In der Abwicklung behält sie ihre wahre Länge. Beim Kegel läuft sie vom Rand der Grundfläche bis zur Spitze S.', frage: 'Wie heisst eine gerade Linie auf dem Zylinder, die parallel zur Achse liegt?', falle: 'In der Vorderansicht liegen die Linien am Rand eng. In der Abwicklung haben alle den gleichen Abstand b.' },
   { wort: 'Abwicklung', erkl: 'Der Mantel eines Körpers, flach in eine Ebene ausgelegt. Beim Rohr ist sie π · d lang.', frage: 'Wie heisst die flach ausgelegte Mantelfläche eines Körpers?', bsp: 'Blech für ein Rohr: zuerst flach zuschneiden, dann walzen und schweissen.', bild: () => stutzen({ d: 100, h0: 50, alpha: 45 }, { n: 2 }) },
 ];
 
@@ -51,7 +50,7 @@ const dg5 = task<P5>({
     return { D, d: pick([D, Math.round(D * 0.07) * 10, Math.round(D * 0.08) * 10]), o: mischen(KANTEN) };
   }),
   draw: (p) => zapfen(p.D, p.d, { auswahl: p.o }),
-  text: (p) => `Ein stehender Bolzen hat links einen runden Querzapfen. Beide sind aus Vollmaterial, die Achsen kreuzen sich rechtwinklig. In der Vorderansicht fehlt beim «?» die Durchdringungskante.<br>${gg(`D = ${mm(p.D)}, d = ${mm(p.d)}`, 'a) richtige Kante (A–D), b) Einzug e in mm')}<br>e = grösster Abstand der Kante von der linken Mantellinie des Bolzens, waagrecht gemessen.`,
+  text: (p) => `Ein stehender Bolzen hat links einen runden Querzapfen. Beide sind aus Vollmaterial, die Achsen kreuzen sich rechtwinklig. In der Vorderansicht fehlt beim «?» die Durchdringungskurve.<br>${gg(`D = ${mm(p.D)}, d = ${mm(p.d)}`, 'a) richtige Kante (A–D), b) Einzug e in mm')}<br>e = grösster Abstand der Kante von der linken Mantellinie des Bolzens, waagrecht gemessen.`,
   asks: (p) => [
     { kind: 'choice', k: 'a) Welche Vorderansicht stimmt?', opts: ['A', 'B', 'C', 'D'], a: p.o.indexOf(recht5(p)), why: p.o.map((k) => (k === recht5(p) ? undefined : WARUM[k])) },
     { k: 'b) e', unit: 'mm', v: e5(p), d: 1 },

@@ -24,7 +24,6 @@ export const BEGRIFFE: NonNullable<Kapitel['begriffe']> = [
   { wort: 'Paralleldrehen', erkl: 'Man dreht eine Strecke oder Fläche, bis sie parallel zu einer Bildebene liegt. In der anderen Ansicht erscheint dann die wahre Grösse.', frage: 'Wie heisst das Verfahren, bei dem man eine Strecke mit dem Zirkel gleichlaufend zu einer Achse legt?', merk: 'In der einen Ansicht drehen, in der anderen ablesen.' },
   { wort: 'Umklappen', erkl: 'Man trägt an beiden Enden der verkürzten Strecke die Abstände zur Bildebene rechtwinklig ab. Die neue Verbindung ist die wahre Länge.', frage: 'Bei welchem Verfahren trägt man an den Enden der Strecke die Abstände rechtwinklig ab?' },
   { wort: 'Hilfsebene', erkl: 'Eine gedachte Ebene durch die Gerade. Sie schneidet aus dem Körper eine einfache Figur. Wo die Gerade diese Figur trifft, sind die Durchstosspunkte.', frage: 'Was legt man gedanklich durch eine Gerade, um ihren Eintritt in einen Körper zu finden?' },
-  { wort: 'Durchdringungslinie', erkl: 'Neue Kante, die entsteht, wenn sich zwei Körper durchstossen.', frage: 'Wie heisst die neue Kante, wenn ein Rohr durch ein anderes Teil hindurchgeht?' },
 ];
 
 interface P8 { p: Xyz; o: number[]; q: number[] }

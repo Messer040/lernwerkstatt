@@ -35,6 +35,8 @@ export const FORMELN: Record<string, string[]> = {
   dr34: ['p_1 · V_1 : T_1 = p_2 · V_2 : T_2', 'V_2 = V_1 · p_1 : p_2 · T_2 : T_1'],
   dr35: ['p_e = g · ρ · h', 'p_abs = p_e + p_amb', 'V_2 = V_1 · p_abs1 : p_abs2 · T_2 : T_1'],
   dr36: ['p_abs1 · V_1 : T_1 = p_abs2 · V_2 : T_2', 'p_abs = p_e + p_amb', 'T = t + 273'],
+  dr41: ['p_e = g · ρ_1 · h_1 + g · ρ_2 · h_2', 'p_abs = p_e + p_amb', 'F = p_e · A'],
+  dr42: ['F_A = F_1 − F_2', 'V = F_A : (g · ρ)', 'V_H = V − m : ρ_M'],
 };
 
 const TB = 'Tabellenbuch Metall, S. ', RB = 'Rechenbuch Metall, S. ';
