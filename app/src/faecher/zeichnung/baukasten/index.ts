@@ -36,5 +36,10 @@ export const zeichnungsBaukasten: Kapitel = {
     alltag: 'Eine Zeichnung ist wie ein Bauplan für ein Regal: Fehlt ein Mass oder eine Kante, baut jemand das Falsche.',
     test: 'Zuerst die Form prüfen (alle Kanten da?), dann jedes Mass einmal, dann Linienarten und Zeichen.',
   },
+  begriffe: [
+    { wort: 'Umlaufkante', erkl: 'Kante an einem Absatz oder an der Stirnseite eines Drehteils. Sie läuft rund um das Teil und erscheint von der Seite als gerade Linie.', frage: 'Wie heisst die Kante, die an einem Absatz rund um ein Drehteil läuft?', merk: 'Ansicht: über den ganzen grösseren ⌀. Halbschnitt: im Schnitt nur bis zur Mittellinie.', falle: 'Nur den Umriss zeichnen. Dann fehlen die Kanten innen.' },
+    { wort: 'Bezugskante', erkl: 'Kante, von der aus mehrere Masse gemessen werden.', frage: 'Wie heisst die Kante, von der aus man mehrere Masse eines Teils misst?', merk: 'Lochmitten und Absätze ab derselben Kante bemassen.', falle: 'Masse hintereinander reihen: Die Abweichungen zählen sich zusammen.' },
+    { wort: 'Doppelbemassung', erkl: 'Ein Mass steht zweimal da oder ergibt sich schon aus anderen Massen.', frage: 'Welcher Fehler liegt vor, wenn sich ein Mass schon aus zwei anderen ergibt?', merk: 'Jedes Mass nur einmal. In der Kette bleibt ein Mass offen.', bsp: 'Gesamtlänge 65 und Bund 20 genügen. Der Schaft (45) wird nicht bemasst.' },
+  ],
   aufgaben,
 };

@@ -26,7 +26,7 @@ export const EINSTIEG = [
   task<Record<string, never>>({
     id: 'be1', karte: 'einstieg', stufe: 1, familie: 'bild', title: 'Bolzen bemassen',
     gen: () => ({}),
-    text: () => 'Ein Bolzen mit Bund. Setze jedes Mass an den richtigen Ort. <b>Ein Mass ist überflüssig.</b> Lass es weg.',
+    text: () => 'Ein Bolzen mit Bund. Alle Längen misst man ab der linken Stirnfläche. Setze jedes Mass an den richtigen Ort. <b>Ein Mass ist überflüssig.</b> Lass es weg.',
     asks: () => [{
       kind: 'masse' as const, k: 'Masse setzen', basis: () => bolzenBild(), orte,
       masse: [

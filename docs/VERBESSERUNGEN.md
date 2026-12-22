@@ -486,7 +486,13 @@ Grundlage: Buch 3.7.1 (Seiten im privaten Repo `unterlagen/bilder/2026-11-24-rei
 - [ ] **Offline-App** (M, neu): Service Worker, damit `neu/` ohne Netz läuft. `manifest.webmanifest` auf `neu/` zeigen lassen, sobald neu der Hauptweg ist.
 - [ ] **Lernkarten-Hinweis «hilfreich» anzeigen** (S, neu): Das Feld `hilfreich` ist in den Daten, wird aber noch nicht angezeigt. Als Links unter dem Ziel zeigen.
 - [ ] **Neue Aufgabentypen Physik** (L, neu): Pfeil setzen, Freikörperbild, Kräfteplan, im Bild tippen (Plan, Abschnitt «Aufgabentypen pro Fach»).
-- [ ] **Zeichnungs-Baukasten** (L, in Arbeit 22.12. 15:10, Chat «LW Zeichnungs-Baukasten»): Bemassen, Toleranzrahmen bauen, Bezüge setzen, Fehler in Zeichnung antippen, Teilpunkte pro Element.
+- [ ] **Baukasten: Koordinatenbemassung mit Tabelle** (S, 22.12.): Zweite Hälfte von Aufgabe 3 der Klausur Bemassung (Mai 2026). Mit Zahlenfragen lösbar, in `zeichnung/baukasten`.
+- [ ] **`massH` mit `aussen`** (S, 22.12.): Masszahl steht auf Höhe der Masslinie. NA S. 60: oberhalb der Verlängerung. Betrifft viele Bilder, darum mit Bild-Check prüfen. Dazu Bausteine für gestapelte Abmasse und Pfeile von aussen (lokal in `baukasten/masse-drehteile.ts`: `zahl`, `hAussen`, `vAussen`).
+- [ ] **Bild-Check: flache Teile kennzeichnen** (S, 22.12.): Ein symmetrisches Blech gilt fälschlich als Welle. Umgangen in bp2 (Umriss als `path`). Besser `data-flach`.
+- [ ] **Bild-Check: Screenshots aller Startwerte** (S, 22.12.): Speichert nur den ersten. Bei Zufallsfehlern wären alle nützlich.
+- [x] **Zeichnungs-Baukasten** (L, erledigt 22.12., geprüft): Masse setzen, Fehler antippen, Kanten ergänzen, Teilpunkte pro Element. Neues Kapitel `zeichnung/baukasten` mit 59 Aufgaben, Anleitung `docs/BAUKASTEN.md`. Toleranzrahmen und Bezüge gab es schon (GPS-Werkstatt), sie geben jetzt auch ½ P.
+- [ ] **Baukasten: enge Tippziele** (S, 22.12.): In bz6 und bk1 liegen Punkte am Handy nur 17 px auseinander, in bk7, bd3, bd6 18 px. Der nächste Punkt gewinnt. Falls Elias oft danebentippt: Bild vergrössern oder Punkte auseinanderziehen.
+- [ ] **Baukasten: Punkteschema** (S, 22.12., Elias fragen): Abzug −0,5 P für falsche Markierungen ist eine Annahme. Wie zieht der Lehrer ab?
 - [ ] **Papier-Modus / Drucken** (M, neu): Test als druckbare Seite mit Lösungen hinten.
 - [x] **Suche über alle Aufgaben** (M, neu, erledigt 03.12.: Suchfeld auf der Startseite, Seite #/suche?q=…, Aufgaben und Nachschlagen, Umlaute gefaltet; `core/ui/suche.ts`, Test `tests/suche.test.ts`): nach Stichwort, z. B. «Zahnrad» oder «Passung».
 - [ ] **Bild-Beschreibungen** (S, neu): `blatt(h, titel)` bekommt heute meist einen allgemeinen Titel. Pro Aufgabe einen genaueren Titel für Screenreader setzen.
