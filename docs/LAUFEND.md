@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| S9 Probe-Teilprüfung (4 Blöcke zu 2 h) | LW S9 Probe-Teilprüfung | privat `unterlagen/pruefungen/probetests/teilpruefung/` | 22.12. 14:10 | – | Vorlagen ansehen, Bauplan schreiben, 4 Blöcke an Agenten |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
