@@ -429,8 +429,8 @@ const po10 = task<P10>({
   text: (p) =>
     `Die Anschlagleiste hat eine Stufe. Die zwei senkrechten Flächen haben die Positionstoleranz ${h(p.t)} CZ, ohne Bezug. Ihr Abstand ${p.L} ist theoretisch genau. Jede Fläche liegt in einer eigenen Zone (zwei parallele Ebenen, Abstand ${h(p.t)}), CZ hält die zwei Zonen im Abstand ${p.L} zueinander.`,
   asks: (p) => [
-    { k: 'a) grösster erlaubter Abstand der Flächen an einer Stelle', unit: 'mm', v: p.L + p.t / 100, d: 2 },
-    { k: 'b) kleinster erlaubter Abstand an einer Stelle', unit: 'mm', v: p.L - p.t / 100, d: 2 },
+    { k: 'a) grösster erlaubter Abstand der Flächen an einer Stelle', unit: 'mm', v: p.L + p.t / 100, d: 2, exakt: true },
+    { k: 'b) kleinster erlaubter Abstand an einer Stelle', unit: 'mm', v: p.L - p.t / 100, d: 2, exakt: true },
     wahl('c) Welches ±-Mass gibt dieselben Grenzen für den Abstand?', p.o[0], `${p.L} ±${h(p.t)}`, [
       [`${p.L} ±${h(p.t / 2)}`, `Jede Fläche darf ±${h(p.t / 2)} wandern. Beide zusammen geben ±${h(p.t)}.`],
       [`${p.L} ±${h(2 * p.t)}`, 'Zu gross: Jede Fläche darf nur die halbe Zonenbreite wandern.'],

@@ -30,8 +30,8 @@ const BF1: Task = task({
     return [
       { k: 'a) F_R', unit: 'N', v: FR },
       { k: 'b) F_res', unit: 'N', v: Fres },
-      { k: 'c) a', unit: 'm/s²', v: Fres / q.m, d: 2 },
-      { k: 'd) a mit Wind', unit: 'm/s²', v: (Fres - q.FW) / q.m, d: 2 },
+      { k: 'c) a', unit: 'm/s²', v: Fres / q.m, d: 2, tol: 0.03 },
+      { k: 'd) a mit Wind', unit: 'm/s²', v: (Fres - q.FW) / q.m, d: 2, tol: 0.03 },
     ];
   },
   fehler: (p) => {
