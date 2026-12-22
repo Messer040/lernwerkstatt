@@ -32,7 +32,7 @@ export function dreiKraefte(p: { al: number; t: number }) {
   kraft(s, X, Y + q, X - v * q + 3, Y + q, 'F_W', X - (v * q) / 2, Y + q + 28, { ...T, 'text-anchor': 'middle' });
   resultierende(s, X - v * q, Y + q, X - 2, Y + 4);
   txt(s, X - (v * q) / 2 - 14, Y + q / 2, 'F_B', { ...T, fill: C.R, 'font-weight': 600, 'text-anchor': 'end' });
-  txt(s, X - 4, Y - 14, 'δ oben zwischen F_G und F_B', { ...T, 'text-anchor': 'middle' });
+  txt(s, 492, Y - 14, 'δ oben zwischen F_G und F_B', { ...T, 'text-anchor': 'middle' });
   txt(s, 470, 412, 'Krafteck', { ...T, 'text-anchor': 'middle', fill: C.GRAU });
   return s;
 }
