@@ -22,9 +22,9 @@ export const nennlaenge = (x: number) => NENN.find((n) => n >= x - 1e-9)!;
 // ---------- sv50: Grundlochgewinde, Einschraubtiefe aus dem TB, nur Text ----------
 /** Mindesteinschraubtiefe l_e : d für 8.8 und Regelgewinde (TB S. 220). */
 export const LE_88 = [
-  { w: 'Gusseisen', dat: 'im Gehäuse aus Gusseisen', zeile: 'Gusseisenwerkstoffe', k: 1.5 },
-  { w: 'Baustahl', dat: 'in der Grundplatte aus Baustahl mit R_m = 500 N/mm²', zeile: 'Baustahl, R_m = 400 … 600 N/mm²', k: 1.2 },
-  { w: 'Al-Legierung', dat: 'im Gehäuse aus einer ausgehärteten Al-Legierung', zeile: 'Al-Legierungen, ausgehärtet', k: 1.6 },
+  { w: 'Gusseisen', dat: 'im Gehäuse aus Gusseisen', zeile: 'Gusseisenwerkstoffe', k: 1.5, k36: 1.3 },
+  { w: 'Baustahl', dat: 'in der Grundplatte aus Baustahl mit R_m = 500 N/mm²', zeile: 'Baustahl, R_m = 400 … 600 N/mm²', k: 1.2, k36: 0.8 },
+  { w: 'Al-Legierung', dat: 'im Gehäuse aus einer ausgehärteten Al-Legierung', zeile: 'Al-Legierungen, ausgehärtet', k: 1.6, k36: 0.8 },
 ];
 type P50 = { d: number; t: number; i: number };
 const g50 = (p: P50) => {
@@ -47,7 +47,7 @@ const S50: Task = task<P50>({
   fehler: (p) => {
     const w = g50(p);
     return [
-      { ask: 0, v: 0.8, msg: '0,8 · d steht in der Spalte 3.6, 4.6. Du brauchst die Spalte 8.8.' },
+      { ask: 0, v: LE_88[p.i].k36, msg: `${fmt(LE_88[p.i].k36)} · d steht in der Spalte 3.6, 4.6. Du brauchst die Spalte 8.8.` },
       ...LE_88.filter((_, i) => i !== p.i).map((x) => ({ ask: 0, v: x.k, msg: `${fmt(x.k)} · d gehört zur Zeile «${x.zeile}». Lies die Zeile «${LE_88[p.i].zeile}».` })),
       { ask: 2, v: w.le, msg: 'Die Schraube geht zuerst durch den Deckel. Die Deckeldicke kommt noch dazu.' },
       { ask: 3, v: nennlaenge(w.lmin) === 16 ? 12 : NENN[NENN.indexOf(w.n) - 1], msg: 'Diese Nennlänge ist zu kurz. Immer auf die nächste grössere Nennlänge gehen.' },

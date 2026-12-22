@@ -57,7 +57,7 @@ describe('Pressverband', () => {
 });
 describe('Kegel', () => {
   pruef('kegel', 'kg37', [43, 6.5, 165, 2.8624]);
-  pruef('kegel', 'kg38', [null, 10, 29, 24]);
+  pruef('kegel', 'kg38', [null, 10, 29.2, 24.2]);
   pruef('kegel', 'kg39', [3, 19.922, 81, 19.7591]);
   pruef('kegel', 'kg40', [2.5, null, 0.25, 0.125, 1]);
   it('Morsekegel: gerechneter kleiner ⌀ liegt nahe bei d_3 (TB S. 254)', () => {

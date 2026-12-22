@@ -14,7 +14,8 @@ const ex = (k: string, unit: string, x: number, d?: number): NumAsk => ({ k, uni
 const tab = (kopf: string[], zeilen: string[][]) =>
   `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const minus = (x: number) => fmt(x, 1).replace('-', '−');
-const mm3 = (N: number, um: number) => fmt(N + um / 1000, 3);
+/** Messwert immer mit drei Stellen, auch 30,050. */
+const mm3 = (N: number, um: number) => (N + um / 1000).toFixed(3).replace('.', ',');
 
 // ---------- pv47: H8/u8, Abmasse aus dem TB, nur Text ----------
 /** TB S. 109, Abmasse in µm: H8 (unteres 0) und u8. */
@@ -36,7 +37,6 @@ const P47: Task = task<{ N: number }>({
       { ask: 2, v: n.ei, msg: `Falsche Zeile. ⌀${p.N} liegt im Bereich über ${z.von} bis ${z.bis} mm.` },
       { ask: 3, v: z.es - z.ES, msg: 'Höchstübermass: grösste Welle und kleinste Bohrung. Das untere Abmass von H8 ist 0.' },
       { ask: 4, v: z.ei, msg: 'Mindestübermass: kleinste Welle und grösste Bohrung. ES noch abziehen.' },
-      { ask: 4, v: z.es - z.ES, msg: 'Hier hast du die grösste Welle genommen. Für das kleinste Übermass zählt die kleinste Welle.' },
     ];
   },
   tipps: () => [
