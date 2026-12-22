@@ -249,7 +249,7 @@ export function staebeBild(st: Strecke[], loes = false): S {
         punkt(s, q, an ? C.L : C.INK, 3.6);
         // SL: Namen über und unter den Enden, sonst links und rechts daneben
         const tief = q[1] > (v > 0 ? b : a)[1] + 1;
-        const dx = quer ? (k === 'SL' ? 17 : -17) : k === 'SL' ? (tief ? -20 * v * Math.sign(u[0]) : 0) : v * Math.sign(u[0]) * 19, dy = quer ? v * u[1] * 4 + 7 : k === 'SL' ? (tief ? 14 : -9) : k === 'V' ? 2 : 9;
+        const dx = quer ? (k === 'SL' ? 21 : -17) : k === 'SL' ? (tief ? -20 * v * Math.sign(u[0]) : 0) : v * Math.sign(u[0]) * 19, dy = quer ? v * u[1] * 4 + 7 : k === 'SL' ? (tief ? 14 : -9) : k === 'V' ? 2 : 9;
         name(s, q, P + z, dx, dy, an ? { fill: C.L } : {});
       }
     }
@@ -367,29 +367,29 @@ export function durchstoss(p: Pfosten): { G: P3; H: P3; aus: Aus; tG: number; tH
 }
 export function pfostenBild(p: Pfosten, loes = false): S {
   const m = 2.15, ox = 356, oy = 28 + 106 * m, R = risse(ox, oy, m), { G, H, tH } = durchstoss(p), g = { stroke: C.V, 'stroke-width': 2.6 };
-  const s = blatt(oy + 106 * m + 26, 'Seil AB durch einen Holzpfosten');
-  achsen(s, ox, oy, 150 * m, loes ? 106 * m + 14 : 60, 106 * m, 106 * m);
+  const s = blatt(oy + 106 * m + (loes ? 26 : 96), 'Seil AB durch einen Holzpfosten');
+  achsen(s, ox, oy, 150 * m, loes ? 106 * m + 14 : 92, 106 * m, 106 * m + (loes ? 0 : 70));
   const [xr, xl] = p.x, [yh, yv] = p.y;
   kasten(s, R.V([xl, 0, PH]), R.V([xr, 0, 0]), { fill: '#fdf3d6' }); kasten(s, R.D([xl, yh, 0]), R.D([xr, yv, 0]), { fill: '#fdf3d6' });
   if (loes) kasten(s, R.SL([0, yh, PH]), R.SL([0, yv, 0]), { fill: '#fdf3d6' });
   wort(s, 62, 24, 'V', { fill: C.GRAU }); wort(s, 62, oy + 106 * m, 'D', { fill: C.GRAU }); if (loes) wort(s, 612, 24, 'SL', { fill: C.GRAU });
   for (const x of [xl, xr]) { const q = R.D([x, 0, 0]); if (!loes) strich(s, q, R.D([x, yh, 0]), { stroke: C.GRAU }); }
   if (!loes) {
-    mH(s, R.V([xl, 0, 0])[0], ox, oy + 106 * m - 4, String(xl), R.D([0, yv, 0])[1], oy);
-    mH(s, R.V([xr, 0, 0])[0], ox, oy + 106 * m - 34, String(xr), R.D([0, yv, 0])[1], oy);
+    mH(s, R.V([xl, 0, 0])[0], ox, oy + 106 * m + 54, String(xl), R.D([0, yv, 0])[1], oy);
+    mH(s, R.V([xr, 0, 0])[0], ox, oy + 106 * m + 22, String(xr), R.D([0, yv, 0])[1], oy);
     mV(s, oy, R.D([0, yh, 0])[1], ox + 30, String(yh), ox); mV(s, oy, R.D([0, yv, 0])[1], ox + 62, String(yv), R.D([xr, 0, 0])[0]);
     strich(s, R.D([xr, yh, 0]), [ox + 38, R.D([0, yh, 0])[1]]);
     for (const f of [R.V, R.D]) strich(s, f(p.A), f(p.B), g);
   } else {
     const ans: [(q: P3) => Pt, (q: P3) => boolean, string][] = [
-      [R.V, (q) => q[0] < xr || q[0] > xl || q[1] >= yv, 'V'], [R.D, () => true, 'D'], [R.SL, (q) => q[1] < yh || q[1] > yv || q[0] >= xl, 'SL']];
+      [R.V, (q) => q[0] < xr + 1e-6 || q[0] > xl || q[1] > yv - 1e-6, 'V'], [R.D, () => true, 'D'], [R.SL, (q) => q[1] < yh + 1e-6 || q[1] > yv - 1e-6 || q[0] > xl - 1e-6, 'SL']];
     // Hilfsebene senkrecht zur Draufsicht schneidet aus dem Pfosten ein Rechteck
     kasten(s, R.V([G[0], 0, PH]), R.V([H[0], 0, 0]), { fill: C.L, 'fill-opacity': 0.14, stroke: C.L, 'stroke-width': 1.3 });
     for (const q of [G, H]) { strich(s, R.V(q), R.D(q), { ...BL, 'stroke-dasharray': '4 3' }); strich(s, R.V(q), R.SL(q), { ...BL, 'stroke-dasharray': '4 3' }); }
     for (const [f, frei, k] of ans) {
       strich(s, f(p.A), f(G), g);
       const pts = reihe(200, (t) => seil(p, tH + (1 - tH) * t)), i = pts.findIndex(frei);
-      if (i > 0) strich(s, f(H), f(pts[i]), { ...g, 'stroke-dasharray': '7 5', 'data-verdeckt': k });
+      if (i) strich(s, f(H), i > 0 ? f(pts[i]) : f(p.B), { ...g, 'stroke-dasharray': '7 5', 'data-verdeckt': k });
       if (i >= 0) strich(s, f(pts[i]), f(p.B), g);
       const z = { V: '″', D: '′', SL: '‴' }[k]!;
       for (const [q, n] of [[G, 'G'], [H, 'H']] as [P3, string][]) { punkt(s, f(q)); name(s, f(q), n + z, 0, k === 'D' ? 26 : -12, { fill: C.L }); }
