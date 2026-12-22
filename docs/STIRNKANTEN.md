@@ -19,7 +19,7 @@ Pfade ab `app/src/faecher/`.
 - [x] `maschinen/schrauben/bilder.ts`: `verbindung` (sv1 leer; Trennfuge im Spalt bei sv2, sv4, sv11, sv16, sv32, sv36)
 - [x] `maschinen/dichtungen/bilder.ts`: `schnell` (di26, Wissen mw-dicht-kupplung), `nutInnen` (di24)
 - [x] `maschinen/kupplungen/bilder.ts`: `lamellen` (ku12–15), `topfgelenk` (ku41)
-- [ ] `fertigung/bohren/bilder.ts`: `senken` (bo29, bo31, bo32, Wissen bo-senken)
+- [x] `fertigung/bohren/bilder.ts`: `senken` (bo29, bo31, bo32, Wissen bo-senken) – 22.12.: Kanten an Öffnung, Absatz bzw. Kegelübergang und Austritt (alle drei Senkarten)
 - [x] `zeichnung/bemassung/bilder.ts`: `faseSenkung` (bm3)
 - [x] `zeichnung/gps-grundsaetze`: `welleAngabe` mit Bohrung (gps2 m12), `berechnet` (gps2 m14), `pruefmittel('bohrung')` rechts (gps g34)
 - [x] `zeichnung/bezuege`: `nurRichtung` (b14), `lagerbock` (b4), `bohrPlatte` (b19)
@@ -40,7 +40,7 @@ Pfade ab `app/src/faecher/`.
 - [x] federn fe13 (22.12.): ergänzt beim offenen Ventil (`ventil`) · daempfung dk3, dm5: geprüft, ok (keine Bohrung) · schrauben sv33 (22.12.): Trennfuge im Spalt ergänzt (`fallBild`); sv7, sv39: geprüft, ok
 - ~~gewinde gw17–19~~ (22.12.: Trennfuge im Spalt neben der Schraube ergänzt)
 - normteile nt13, ntk7, ntk8 · ~~normbezeichnungen nb19, nb26~~ (22.12.: Kanten unten im Spalt ergänzt, nb26 auch Trennfuge) · gestaltungstechnik gt1, gt26, gt46, gt49, gt52, gtk5
-- umformen um16–18, um21–25, um27, um34, um35, um49, um50, um52 · urformen ur48 · volumen vo11
+- [x] umformen um16–18, um21–25, um27, um34, um35, um49, um50, um52 · urformen ur48 (22.12.): Kante an der Öffnung ergänzt bei `napf` (um16, um17), `ziehstufen` (um18), `ziehform` (um49 Öffnung, um50 Öffnung und Absatz), `kegeleinsatz` (um52 Öffnung und Übergang Zylinder–Kegel), `becher` (ur48). `ziehwerkzeug` (um21–25): Kanten im Spalt Stempel–Niederhalter und Unterseite Ziehring (Bohrung unter dem Napf offen). `schneidwerkzeug` (um27, um34, um35): Kanten im Schneidspalt und Unterseite der offenen Schneidplattenbohrung. · volumen vo11 siehe unten
 - Linie da, aber schmal statt breit: gestaltungstechnik gt12–15, gtk8 (`bohrung`); physik/bewegungen v10
 - [x] Nicht angesehen: Bilder ohne Schraffur in kupplungen, lagerarten, federn, daempfung, dichtungen, pressverband, welle-nabe – 22.12. alle angesehen (Seed 1). Ergänzt: ku21/ku22/kk7 (`stroemung`, offene Nabenbohrung zwischen den Wellen); dabei auch la84–la92 (`training-a-bilder`, `training-b-bilder`: Restspalt an Gehäuse, Deckel, Flansch, Topfrand). Rest ok: Ansichten, Querschnitte, Schemas, Tellerfedern (Kanten schon da), Bohrungen mit Stift/Bolzen gefüllt
 

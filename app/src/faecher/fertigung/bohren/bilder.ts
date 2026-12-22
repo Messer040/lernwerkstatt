@@ -266,6 +266,16 @@ export function senken(art: Senkart, o: { winkel?: string; l?: string; la?: stri
     ? `M ${x1} ${top} L ${cx + rb + kegel} ${top} L ${cx + rb} ${top + kegel} L ${cx + rb} ${yb} L ${x1} ${yb} Z`
     : `M ${x1} ${art === 'planansenken' ? top - 12 : top} ${art === 'planansenken' ? `Q 420 ${top - 30} ${cx + rs} ${top - 20}` : `L ${cx + rs} ${top}`} L ${cx + rs} ${kopf} L ${cx + rb} ${kopf} L ${cx + rb} ${yb} L ${x1} ${yb} Z`;
   for (const d of [L, Rr]) s.append(el('path', { d, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': 2 }));
+  // Kanten hinter der Schnittebene (Werkzeug steht noch oben, Bohrung offen): Öffnung, Absatz bzw. Kegelübergang, Austritt
+  const kanteW = { stroke: C.INK, 'stroke-width': 2 };
+  if (art === 'profilsenken') {
+    line(s, cx - rb - kegel, top, cx + rb + kegel, top, kanteW);
+    line(s, cx - rb, top + kegel, cx + rb, top + kegel, kanteW);
+  } else {
+    line(s, cx - rs, art === 'planansenken' ? top - 16 : top, cx + rs, art === 'planansenken' ? top - 20 : top, kanteW);
+    line(s, cx - rs, kopf, cx + rs, kopf, kanteW);
+  }
+  line(s, cx - rb, yb, cx + rb, yb, kanteW);
   mittellinie(s, cx, 20, cx, yb + 20);
   // Werkzeug in Startlage
   const yW = art === 'profilsenken' ? top - 60 : (art === 'planansenken' ? top - 20 : top) - 44;

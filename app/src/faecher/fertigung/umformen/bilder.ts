@@ -289,6 +289,7 @@ export function napf(o: { D?: string; d?: string; h?: string; rand?: string; fra
   blechPfad(s, rand
     ? `M ${x0 - 40} ${y0} L ${x0 + t} ${y0} L ${x0 + t} ${y0 + h - t} L ${x0 + w - t} ${y0 + h - t} L ${x0 + w - t} ${y0} L ${x0 + w + 40} ${y0} L ${x0 + w + 40} ${y0 + t} L ${x0 + w} ${y0 + t} L ${x0 + w} ${y0 + h} L ${x0} ${y0 + h} L ${x0} ${y0 + t} L ${x0 - 40} ${y0 + t} Z`
     : `M ${x0} ${y0} L ${x0 + t} ${y0} L ${x0 + t} ${y0 + h - t} L ${x0 + w - t} ${y0 + h - t} L ${x0 + w - t} ${y0} L ${x0 + w} ${y0} L ${x0 + w} ${y0 + h} L ${x0} ${y0 + h} Z`);
+  line(s, x0 + t, y0, x0 + w - t, y0, { stroke: BLECHRAND, 'stroke-width': 2 }); // Kante der Öffnung hinter der Schnittebene
   massH(s, x0 + t, x0 + w - t, y0 + h + 34, o.d ?? 'd', y0 + h - t);
   massV(s, y0, y0 + h - t, x0 + w + (rand ? 64 : 34), o.h ?? 'h', x0 + w);
   if (rand) massH(s, x0 - 40, x0 + w + 40, y0 - 34, o.rand!, y0);
@@ -304,6 +305,9 @@ export function ziehform(o: { art: 'kugel' | 'stufe'; d1: string; d2: string; h1
     : `M ${cx - 130} ${y} V ${y + 92} H ${cx - 80} V ${y + 200} H ${cx + 80} V ${y + 92} H ${cx + 130} V ${y}`;
   pfad(s, d, { stroke: BLECHRAND, 'stroke-width': 11 });
   pfad(s, d, { stroke: BLECH, 'stroke-width': 7 });
+  // Kanten hinter der Schnittebene: Öffnung (Übergang zum Rand) und Absatz
+  if (o.art === 'kugel') line(s, cx - 105, y, cx + 105, y, { stroke: BLECHRAND, 'stroke-width': 2 });
+  else { line(s, cx - 130, y, cx + 130, y, { stroke: BLECHRAND, 'stroke-width': 2 }); line(s, cx - 80, y + 92, cx + 80, y + 92, { stroke: BLECHRAND, 'stroke-width': 2 }); }
   mittellinie(s, cx, y - 20, cx, y + (o.art === 'kugel' ? 122 : 214));
   if (o.art === 'kugel') {
     massH(s, cx - 150, cx + 150, 44, o.d2, y - 6);
@@ -324,6 +328,7 @@ export function kegeleinsatz(o: { d1: string; d3: string; d4: string; h2: string
   const d = `M ${cx - r4} ${y} H ${cx - r3} V ${yz} L ${cx - r1} ${yb} H ${cx + r1} L ${cx + r3} ${yz} V ${y} H ${cx + r4}`;
   pfad(s, d, { stroke: BLECHRAND, 'stroke-width': 11 });
   pfad(s, d, { stroke: BLECH, 'stroke-width': 7 });
+  for (const yy of [y, yz]) line(s, cx - r3, yy, cx + r3, yy, { stroke: BLECHRAND, 'stroke-width': 2 }); // Kanten: Öffnung, Übergang Zylinder–Kegel
   mittellinie(s, cx, y - 14, cx, yb + 14);
   massH(s, cx - r4, cx + r4, 34, o.d4, y - 6);
   massH(s, cx - r3, cx + r3, 82, o.d3, y - 6);
@@ -385,6 +390,7 @@ export function ziehstufen(o: { D?: string; d: string[] }): S {
   o.d.forEach((lab, i) => {
     const w = ws[i], h = hs[i], x = 170 + dx * i + (dx - w) / 2, y = 270 - h, t = 7;
     blechPfad(s, `M ${x} ${y} L ${x + t} ${y} L ${x + t} ${y + h - t} L ${x + w - t} ${y + h - t} L ${x + w - t} ${y} L ${x + w} ${y} L ${x + w} ${y + h} L ${x} ${y + h} Z`);
+    line(s, x + t, y, x + w - t, y, { stroke: BLECHRAND, 'stroke-width': 2 }); // Kante der Öffnung
     txt(s, x + w / 2, y - 10, lab, { 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
     name(s, x + w / 2, 300, `${i + 1}. Zug`);
   });
@@ -399,6 +405,9 @@ export function ziehwerkzeug(o: { nummern?: boolean; w?: string; rr?: string; kr
   wz(s, cx - 230, 150, 140, 36); wz(s, cx + 90, 150, 140, 36); // Niederhalter
   wzPfad(s, `M ${cx - 230} 196 L ${cx - 106} 196 Q ${cx - 84} 196 ${cx - 84} 218 L ${cx - 84} 320 L ${cx - 230} 320 Z`);
   wzPfad(s, `M ${cx + 230} 196 L ${cx + 106} 196 Q ${cx + 84} 196 ${cx + 84} 218 L ${cx + 84} 320 L ${cx + 230} 320 Z`);
+  // Kanten hinter der Schnittebene: im Spalt zwischen Stempel und Niederhalter, Unterseite Ziehring (Bohrung unter dem Napf offen)
+  for (const q of [-1, 1]) for (const yy of [150, 186]) line(s, cx + q * 70, yy, cx + q * 90, yy, { stroke: C.INK, 'stroke-width': 2 });
+  line(s, cx - 84, 320, cx + 84, 320, { stroke: C.INK, 'stroke-width': 2 });
   blechPfad(s, `M ${cx - 210} 186 L ${cx - 106} 186 Q ${cx - 78} 186 ${cx - 78} 214 L ${cx - 78} 238 L ${cx + 78} 238 L ${cx + 78} 214 Q ${cx + 78} 186 ${cx + 106} 186 L ${cx + 210} 186 L ${cx + 210} 196 L ${cx + 106} 196 Q ${cx + 70} 196 ${cx + 70} 222 L ${cx + 70} 230 L ${cx - 70} 230 L ${cx - 70} 222 Q ${cx - 70} 196 ${cx - 106} 196 L ${cx - 210} 196 Z`);
   if (o.w) {
     line(s, cx + 70, 290, cx + 84, 290, { stroke: C.L, 'stroke-width': 1.4 });
@@ -437,6 +446,9 @@ export function schneidwerkzeug(o: { art?: 'lochen' | 'ausschneiden'; u?: string
   wz(s, cx - 70, 50, 140, 140); // Stempel
   wz(s, cx - 240, 220, 170 - sp, 90); wz(s, cx + 70 + sp, 220, 170 - sp, 90); // Schneidplatte
   rect(s, cx - 240, 190, 170 - sp, 30); rect(s, cx + 70 + sp, 190, 170 - sp, 30); // Streifen
+  // Kanten hinter der Schnittebene: im Schneidspalt (Streifen, Plattenoberseite) und Unterseite der offenen Schneidplattenbohrung
+  for (const q of [-1, 1]) for (const yy of [190, 220]) line(s, cx + q * 70, yy, cx + q * (70 + sp), yy, { stroke: C.INK, 'stroke-width': 2 });
+  line(s, cx - 70 - sp, 310, cx + 70 + sp, 310, { stroke: C.INK, 'stroke-width': 2 });
   rect(s, cx - 70, 196, 140, 30, { opacity: 0.75 }); // Butzen / Werkstück, wird ausgeschnitten
   if (!(o.zeigeSoll && o.art !== 'ausschneiden')) kraft(s, cx, 10, cx, 46, o.F ?? 'F', cx + 14, 34);
   if (o.u) {

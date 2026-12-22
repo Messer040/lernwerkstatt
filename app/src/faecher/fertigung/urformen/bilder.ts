@@ -527,6 +527,7 @@ export function becher(o: { D: string; d: string; h: string; s: string }): S {
   const cx = 270, y = 90, H = 180, R = 125, r = 95, t = 10;
   const inn = (yy: number) => R - ((R - r) * yy) / H - t; // Innenradius in der Tiefe yy
   poly(s, [[cx - R, y], [cx - r, y + H], [cx + r, y + H], [cx + R, y], [cx + R - t, y], [cx + inn(H - t), y + H - t], [cx - inn(H - t), y + H - t], [cx - R + t, y]], '#7fb2e5');
+  line(s, cx - R + t, y, cx + R - t, y, { stroke: C.INK, 'stroke-width': 2 }); // Kante der Öffnung hinter der Schnittebene
   line(s, cx, y - 14, cx, y + H + 14, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(H + 28) });
   massH(s, cx - R, cx + R, 36, o.D, y - 2);
   massH(s, cx - r, cx + r, y + H + 46, o.d, y + H + 2);
