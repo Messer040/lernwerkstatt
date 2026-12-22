@@ -7,7 +7,7 @@ import { fmt } from '../../../core/zahl';
 import { reihen, wahl, type P } from './aufgaben';
 import * as G from './bilderGrund';
 import * as V from './bilderVertieft';
-import { winkelSpez } from './bilder14405';
+import { welleSpez, winkelSpez } from './bilder14405';
 import { z, type Mod } from '../../../core/gps';
 
 /** Abmass in mm aus Hundertsteln: 0, +0,03, −0,02. */
@@ -279,11 +279,11 @@ export const AUFGABEN2: Task[] = [
     tipps: () => ['nx steht vor der Spezifikation.', 'Das Hinweiszeichen verweist auf einen Text.', 'Der Text steht nahe dem Schriftfeld oder in einem anderen Dokument.'],
     loesung: () => ['nx als erstes Element nennt die Anzahl der Geometrieelemente.', 'Ein nummeriertes Hinweiszeichen (z. B. «vor dem Verchromen») verweist auf eine ergänzende Anforderung. Die Bedeutung steht nahe dem Schriftfeld oder in einem ergänzenden Dokument.'],
   }),
-  einfach('m21', 'modifikatoren', 3, 'begruenden', 'Modifikator CT', 'Gemeinsam toleriertes Element CT (S. 34)', 'Du schreibst 8x Ø50 mit dem Modifikator CT. Was bewirkt CT?',
-    'Die acht Elemente gelten als ein gemeinsam toleriertes Element',
-    [['Jedes der acht Elemente wird einzeln geprüft', 'Nein. Genau das macht CT nicht.'], ['Es setzt die Hüllbedingung ausser Kraft', 'Nein. CT wird sogar mit globalen Massen oder E genutzt.'], ['Es wählt das Zweipunktgrössenmass', 'Nein. CT ändert nur die Zusammenfassung der Elemente.']],
+  einfach('m21', 'modifikatoren', 3, 'begruenden', 'Modifikator CT', 'Gemeinsam toleriertes Element CT (S. 34)', 'Eine Welle hat drei gleiche Bunde auf derselben Achse. Du schreibst 3x ⌀50 ±0,1 mit Ⓔ und dem Modifikator CT. Was bewirkt CT?',
+    'Die drei Elemente gelten als ein gemeinsam toleriertes Element',
+    [['Jedes der drei Elemente wird einzeln geprüft', 'Nein. Genau das macht CT nicht.'], ['Es setzt die Hüllbedingung ausser Kraft', 'Nein. CT wird sogar mit globalen Massen oder E genutzt.'], ['Es wählt das Zweipunktgrössenmass', 'Nein. CT ändert nur die Zusammenfassung der Elemente.']],
     ['CT heisst gemeinsam toleriert.', 'Die Elemente der Anzahl nx werden zusammengefasst.', 'Eine Gruppe wird wie ein Element behandelt.'],
-    ['CT betrachtet die mit nx festgelegten Elemente als ein toleriertes Element. Es geht nur mit globalen Massen (z. B. GX) oder mit E.', 'Hinweis des Guides: UF und CT sind geometrisch nicht eindeutig definiert.'], () => V.lochbild(8, ['8x ⌀50 ±0,1', 'CT'])),
+    ['CT betrachtet die mit nx festgelegten Elemente als ein toleriertes Element. Es geht nur mit globalen Massen (z. B. GX) oder mit E.', 'Hinweis des Guides: UF und CT sind geometrisch nicht eindeutig definiert.'], () => welleSpez(['3x ⌀50 ±0,1', '(E)', 'CT'], { bunde: 3 })),
   task<P>({
     id: 'm22', karte: 'modifikatoren', stufe: 2, familie: 'waswaere', src: 'nach Swissmem ISO-GPS-Guide, Freier Zustand und Einspannbedingung (S. 34)',
     title: 'Freier Zustand bei dünnem Teil',
@@ -334,7 +334,7 @@ export const AUFGABEN2: Task[] = [
     'Es gilt in jedem beliebigen Teilbereich mit Winkelabstand 40°',
     [['Der Kegel hat einen Öffnungswinkel von 40°', 'Nein. Der Wert beschreibt die Grösse des Teilbereichs.'], ['Es gilt nur an einer festen Stelle', 'Nein. Der Teilbereich ist beliebig.'], ['Es gilt für den ganzen Kegel', 'Nein. Es gilt nur für den eingeschränkten Teilbereich.']],
     ['Der Teilbereich ist begrenzt.', 'Bei Kegeln gibt man einen Winkelabstand an, bei Keilen einen linearen Abstand.', 'Er gilt an jeder beliebigen Stelle.'],
-    ['Ein Teilbereich-Winkelgrössenmass ist ein örtliches Mass. Bei Kegeln steht ein Winkelabstand, bei Keilen ein linearer Abstand.'], () => winkelSpez('kegel', 30, ['30° ±1°/40°'])),
+    ['Ein Teilbereich-Winkelgrössenmass ist ein örtliches Mass. Bei Kegeln steht ein Winkelabstand, bei Keilen ein linearer Abstand.'], () => winkelSpez('kegel', 30, ['30° ±1°', '(GG)', '/40°'])),
   task<P>({
     id: 'm29', karte: 'winkel', stufe: 3, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Winkelgrössenmasse Rangordnung (S. 56–60)',
     title: 'Rangordnungsmasse bei Winkeln',

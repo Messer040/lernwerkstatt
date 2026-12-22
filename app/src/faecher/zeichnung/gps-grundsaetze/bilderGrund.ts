@@ -112,7 +112,7 @@ export function zeichnungsblatt(o: { teil: Teil; spez?: string[]; zeilen?: strin
   line(s, fx, fy + 39, fx + fw, fy + 39);
   txt(s, fx + 10, fy + 27, o.benennung ?? 'Benennung: Welle', { 'font-size': 18, fill: C.INK });
   txt(s, fx + 10, fy + 66, 'Massstab 1 : 1', { 'font-size': 18, fill: C.GRAU });
-  (o.kopf ?? []).forEach((k, i, a) => spez(s, 440, fy - 16 - (a.length - 1 - i) * 30, k, { fs: 20 }));
+  (o.kopf ?? []).forEach((k, i, a) => spez(s, 410, fy - 16 - (a.length - 1 - i) * 30, k, { fs: 20 }));
   (o.zeilen ?? []).forEach((z, i) => txt(s, 34, 280 + i * 28, z, { 'font-size': 17, fill: C.L }));
   if (o.blase) {
     person(s, 590, 150);
