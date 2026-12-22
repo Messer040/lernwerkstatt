@@ -47,6 +47,8 @@ export function sechskantVereinfacht(o: { hi?: Gr; alle?: boolean } = {}): S {
   R(s, cx - 125, yP2, 125 - hb, 60, hat2); R(s, cx + hb, yP2, 125 - hb, 60, hat2);
   // Schraube (nicht geschnitten)
   R(s, cx - d / 2, yT, d, yK - yT);
+  // Trennfuge der Platten: Kante im schmalen Spalt neben der Schraube sichtbar (TB S. 74)
+  L(s, cx - hb, yP2, cx - d / 2, yP2, B); L(s, cx + d / 2, yP2, cx + hb, yP2, B);
   L(s, cx - d / 2 + 6, yT, cx - d / 2 + 6, yM, N); L(s, cx + d / 2 - 6, yT, cx + d / 2 - 6, yM, N);
   // Scheibe
   R(s, cx - e / 2 - 8, yS, e + 16, h3);
@@ -163,6 +165,7 @@ export function freistichDIN76(art: 'bildlich' | 'sinnbildlich', o: { frage?: 'a
   };
   halb(-1); halb(1);
   L(s, x0, cy - ra, x0, cy + ra, B); L(s, xf, cy - ra, xf, cy + ra, B);
+  L(s, xb, cy - rb, xb, cy + rb, B); // Absatzkante am Bund über den ganzen grösseren ⌀
   mitte(s, x0 - 14, cy, xe + 14, cy);
   // ---- Hülse mit Innengewinde: Kernloch r 30, Gewinde aussen r 36, Freistich r 42, Bohrung hinten r 22
   const xi = 330, xg = 440, xh = 470, xr = 600, rk = 30, rg = 36, rfi = 42, rh = 22, rA = 86;
@@ -176,6 +179,9 @@ export function freistichDIN76(art: 'bildlich' | 'sinnbildlich', o: { frage?: 'a
   };
   hulse(-1); hulse(1);
   L(s, bild ? xg : xh, cy - rk, bild ? xg : xh, cy + rk, B);
+  // Kanten der offenen Bohrung: Stirnseiten und Absatz zur kleinen Bohrung (TB S. 74)
+  L(s, xi, cy - rk, xi, cy + rk, B); L(s, xr, cy - rh, xr, cy + rh, B);
+  if (bild) L(s, xh, cy - rh, xh, cy + rh, B);
   mitte(s, xi - 14, cy, xr + 14, cy);
   const fa = o.frage === 'aussen' ? 'DIN 76-?' : 'DIN 76-A', fi = o.frage === 'innen' ? 'DIN 76-?' : 'DIN 76-D';
   const blau = { 'font-size': 22, fill: C.L, 'font-weight': 600 };

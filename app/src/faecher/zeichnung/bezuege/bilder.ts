@@ -239,6 +239,8 @@ export function nurRichtung(): SVGSVGElement {
   d.schnitt([[36, 20], [50, 20], [50, 36], [36, 36]]);
   d.schnitt([[36, 46], [50, 46], [50, 64], [36, 64]]);
   d.schnitt([[50, 54], [118, 54], [118, 64], [50, 64]]);
+  // Kanten der leeren Bohrung an beiden Stirnseiten (TB S. 74)
+  d.linie(36, 36, 36, 46); d.linie(50, 36, 50, 46);
   d.mitte(30, 41, 60, 41);
   d.hilf(50, 36, 62, 36); d.hilf(50, 46, 62, 46);
   d.mass(60, 36, 60, 46, '⌀20');

@@ -220,6 +220,7 @@ const winkelTeil = (d: Zeichnung) => d.teil([[40, 30], [52, 30], [52, 58], [120,
 const lagerbock = (d: Zeichnung) => {
   d.schnitt([[30, 30], [130, 30], [130, 40], [30, 40]]);
   d.schnitt([[30, 50], [130, 50], [130, 70], [30, 70]]);
+  d.linie(30, 40, 30, 50); d.linie(130, 40, 130, 50); // Kanten der leeren Bohrung (TB S. 74)
   d.mitte(24, 45, 136, 45);
   d.hilf(131, 40, 141, 40); d.hilf(131, 50, 141, 50);
   d.mass(138, 40, 138, 50, '⌀10');
@@ -227,6 +228,7 @@ const lagerbock = (d: Zeichnung) => {
 const bohrPlatte = (d: Zeichnung) => {
   d.schnitt([[30, 38], [70, 38], [70, 64], [30, 64]]);
   d.schnitt([[90, 38], [130, 38], [130, 64], [90, 64]]);
+  d.linie(70, 38, 90, 38); d.linie(70, 64, 90, 64); // Kanten der leeren Bohrung (TB S. 74)
   d.mitte(80, 33, 80, 69);
   d.hilf(70, 26, 70, 37); d.hilf(90, 26, 90, 37);
   d.mass(70, 28, 90, 28, '⌀10');

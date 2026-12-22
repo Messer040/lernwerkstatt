@@ -168,6 +168,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
     bild(d, l) {
       d.schnitt([[30, 38], [70, 38], [70, 64], [30, 64]]);
       d.schnitt([[90, 38], [130, 38], [130, 64], [90, 64]]);
+      d.linie(70, 38, 90, 38); d.linie(70, 64, 90, 64); // Kanten der leeren Bohrung (TB S. 74)
       d.mitte(80, 33, 80, 69);
       d.markiere(80, 36, 80, 66, true);
       d.hilf(70, 26, 70, 37); d.hilf(90, 26, 90, 37);
@@ -339,6 +340,7 @@ const TEILE = {
   bohrung: (d: Zeichnung) => {
     d.schnitt([[30, 38], [70, 38], [70, 64], [30, 64]]);
     d.schnitt([[90, 38], [130, 38], [130, 64], [90, 64]]);
+    d.linie(70, 38, 90, 38); d.linie(70, 64, 90, 64); // Kanten der leeren Bohrung (TB S. 74)
     d.mitte(80, 33, 80, 69);
     d.hilf(70, 26, 70, 37); d.hilf(90, 26, 90, 37);
     d.mass(70, 28, 90, 28, '⌀10');
