@@ -1,6 +1,6 @@
 // Bilder zu «Abwechslung Runde 2», Kapitel Kupplungen (ku47, ku49). Eigene Motive.
 // Keine passende Referenz zum Wellenversatz im Bildkatalog; Darstellung wie bilder.ts (versatz).
-import { C, blatt, el, line, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, gross, line, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
 import * as D from '../../mathe/diagramme/bilder';
 
 /** Zwei Wellenenden über einer Grundplatte, Achshöhen bemasst. Der Versatz ist stark übertrieben gezeichnet. */
@@ -18,7 +18,7 @@ export function achshoehen(p: { d1: number; d2: number; tief: 1 | 2 }, o: { h1: 
   txt(s, 320, b + 58, o.v, { 'font-size': 20, 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
   txt(s, 215, 56, 'Motor', { 'font-size': 20, 'text-anchor': 'middle' }); txt(s, 425, 56, 'Pumpe', { 'font-size': 20, 'text-anchor': 'middle' });
   txt(s, 320, 24, 'Versatz stark vergrössert', { 'font-size': 20, 'text-anchor': 'middle', fill: C.GRAU });
-  return s;
+  return gross(s, 20);
 }
 
 /** Übertragbares Moment einer Fliehkraftkupplung über der Drehzahl, dazu das Lastmoment. */
