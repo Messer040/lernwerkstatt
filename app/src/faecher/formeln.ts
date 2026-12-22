@@ -758,6 +758,10 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     ob10: ['mm = µm : 1000'],
     ob12: ['Rzi = Zp + Zv', 'Rz = (Rz1 + Rz2 + Rz3 + Rz4 + Rz5) : 5', 'Rmax = grösstes Rzi'],
     ob15: ['Anteil = Anzahl darüber : Anzahl Messwerte × 100 %', 'Grenze erster Wert = 0,7 × Ra'],
+    ob27: ['Anteil = Anzahl darüber : Anzahl Messwerte × 100 %', 'erlaubte Anzahl = 0,16 × Anzahl Messwerte (abrunden)'],
+    ob28: ['Rz = (Rz1 + Rz2 + Rz3 + Rz4 + Rz5) : 5', 'Rz5 = 5 · Rz − (Rz1 + Rz2 + Rz3 + Rz4)'],
+    ob31: [],
+    ob34: ['Anteil = Anzahl darüber : Anzahl Messwerte × 100 %'],
   },
   'maschinen/welle-nabe': {
     wn6: ['Δh = l : 100'],
