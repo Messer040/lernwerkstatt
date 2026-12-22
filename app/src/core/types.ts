@@ -182,6 +182,8 @@ export interface TippStelle {
   y: number;
   x2?: number;
   y2?: number;
+  /** weitere Orte für dieselbe Stelle, [x, y] oder [x1, y1, x2, y2] (z. B. beide Lochränder, ganze Welle) */
+  auch?: ([number, number] | [number, number, number, number])[];
   /** Fangradius in Bildeinheiten, Standard 26 */
   r?: number;
   /** true: hier steckt ein Fehler */

@@ -13,7 +13,7 @@ Typen: `core/types.ts`. Prüfen und Punkte: `core/baukasten.ts`. Bedienung: `cor
 
 ## 2. `kind: 'fehlerbild'` – Fehler antippen
 - `basis()` = fehlerhafte Zeichnung, `korrigiert()` = gleiche Zeichnung ohne Fehler (am besten eine Funktion mit Schalter).
-- `stellen` = alles Antippbare, auch das Richtige (mindestens doppelt so viele richtige wie falsche). `name` ist neutral und verrät nichts. `x2/y2` für Linien.
+- `stellen` = alles Antippbare, auch das Richtige (mindestens doppelt so viele richtige wie falsche). `name` ist neutral und verrät nichts. `x2/y2` für Linien. `auch: [[x, y], [x1, y1, x2, y2]]` = weitere Orte für dieselbe Stelle (z. B. beide Lochränder).
 - `gruende` = eine gemeinsame Liste mit 4–6 kurzen Gründen, gleich lang, mindestens 2 davon nicht zutreffend.
 - Die Anzahl Fehler steht im Text und automatisch unter dem Titel.
 - Nur echte Fehler nach Norm. Nichts Strittiges. Keine unbeabsichtigten weiteren Fehler im Bild.

@@ -81,7 +81,8 @@ export function pruefeMasse(wahl: Record<string, string | null>, a: MasseAsk): U
 // ---------- Fehler antippen ----------
 
 /** Abstand des Punkts (x, y) von der Stelle (Punkt oder Strecke). */
-export function abstandStelle(s: { x: number; y: number; x2?: number; y2?: number }, x: number, y: number): number {
+export function abstandStelle(s: { x: number; y: number; x2?: number; y2?: number; auch?: TippStelle['auch'] }, x: number, y: number): number {
+  if (s.auch?.length) return Math.min(abstandStelle({ ...s, auch: undefined }, x, y), ...s.auch.map(([a, b, c, d]) => abstandStelle({ x: a, y: b, x2: c, y2: d }, x, y)));
   const dx = (s.x2 ?? s.x) - s.x, dy = (s.y2 ?? s.y) - s.y, l = dx * dx + dy * dy;
   const t = l ? Math.max(0, Math.min(1, ((x - s.x) * dx + (y - s.y) * dy) / l)) : 0;
   return Math.hypot(x - s.x - t * dx, y - s.y - t * dy);
