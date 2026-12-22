@@ -24,7 +24,7 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 | S5 | Darstellende Geometrie (TopDesign Kap. 14–15) | evtl. Stoff bis zur Teilprüfung | erledigt 22.12. (geprüft) |
 | S6 | Physik-Reste Druck und Leistung | Lücken aus dem Niveau-Check | erledigt 22.12. (geprüft) |
 | S7 | GPS-Probeklausur (30 P) | Teilprüfung, neue GPS-Kapitel üben | erledigt 22.12. (geprüft) |
-| S8 | Fehlende Kanten in offenen Bohrungen (rund 17 Kapitel) | Bilder zeigen den Schnitt falsch, Teilprüfung | in Arbeit (22.12. 12:48, Chat «LW S8 Stirnkanten (3 Agenten)») |
+| S8 | Fehlende Kanten in offenen Bohrungen (rund 17 Kapitel) | Bilder zeigen den Schnitt falsch, Teilprüfung | erledigt 22.12. (geprüft) |
 
 Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
 
