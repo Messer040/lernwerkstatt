@@ -141,7 +141,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     tipps: () => ['Die vier Strecken rechts im Bild geben zusammen die Plattendicke s.', 'b = s − Restboden − 0,3 · d_k − e', 'Bei b) nur e austauschen: e₂ = 0,625 · e₁.'],
     loesung: (p) => {
       const g = GEWINDE[p.i], e = E1[g.d], sp = spitze(g.kern), b1 = bMax(p.s, p.rest, g.kern, e), b2 = bMax(p.s, p.rest, g.kern, e2(e));
-      return [
+      return [eq('b = s − Rest − Spitze − e'), eq('e_2 = 0,625 · e_1'),
         `Bohrspitze: ${eq(`0,3 · ${fmt(g.kern, 1)} mm = ${fmt(sp, 2)} mm`)}`,
         `a) ${eq(`b = s − Rest − Spitze − e₁ = ${p.s} − ${p.rest} − ${fmt(sp, 2)} − ${fmt(e)} = ${fmt(b1, 2)} mm`)}`,
         `b) ${eq(`e₂ = 0,625 · ${fmt(e)} mm = ${fmt(e2(e), 2)} mm`)}, also ${eq(`b = ${fmt(b2, 2)} mm`)}`,
@@ -171,7 +171,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     tipps: () => ['Prüfe jede Zeile: d − P, b + e₁, Kegelsenker 90°, f = P.', 'Kernloch: d − P, auf den nächsten Bohrer der Tabelle.', 'Pro Umdrehung geht der Gewindebohrer genau eine Steigung vor.'],
     loesung: (p) => {
       const P = plan(p), g = P.g;
-      return [
+      return [[eq('d_k = d − P'), eq('t = b + e_1'), eq('f = P')][p.q],
         `a) ${r(PLAN_ZEILE[p.q])}`,
         `b) ${[eq(`d − P = ${g.d} − ${fmt(g.P)} = ${fmt(g.d - g.P, 2)} mm`) + `, Bohrer ⌀${fmt(g.kern, 1)} mm`, eq(`t = b + e₁ = ${p.b} + ${fmt(E1[g.d])} = ${fmt(P.t, 1)} mm`), eq(`f = P = ${fmt(g.P)} mm`)][p.q]}`,
         `c) ${PLAN_FOLGE[p.q]} ${['Darum das Kernloch nie kleiner als d − P bohren.', 'Er kann dabei brechen. Bis auf den Grund kann man kein Gewinde schneiden.', 'Vorschub und Drehung müssen zusammenpassen.'][p.q]}`,
@@ -215,7 +215,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     tipps: () => ['Der Vorschub je Umdrehung ist die Steigung: v_f = n · P.', 'L = Plattendicke + Anschnitt + Anlauf', 'Hin und zurück: t = 2 · L · i : (n · P)'],
     loesung: (p) => {
       const g = GEWINDE[p.i], vc = VC_GEWINDE[p.w].vc, n = drehzahl(vc, g.d), L = p.s + ANSCHNITT_FORM.B * g.P + p.la, t = zeitHinRueck(L, p.z, n, g.P);
-      return [
+      return [eq('n = v_c : (π · d)'), eq('t = 2 · L · i : (n · P)'),
         `a) ${eq(`n = v_c : (π · d) = ${vc} m/min : (π · ${m(g.d)} m) = ${n0(n)} 1/min`)}`,
         `b) ${eq(`L = ${p.s} mm + 4,5 · ${fmt(g.P)} mm + ${p.la} mm = ${fmt(L, 2)} mm`)}`,
         `c) ${eq(`t = 2 · L · i : (n · P) = 2 · ${fmt(L, 2)} mm · ${p.z} : (${n0(n)} 1/min · ${fmt(g.P)} mm) = ${fz(t)} min`)}`,
@@ -249,7 +249,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     tipps: () => ['v_f = n · P', 'Die Zahl nach dem × ist die Steigung des Feingewindes.', 'Fehler pro Umdrehung = P_alt − P_neu. Dann mal Anzahl Umdrehungen.'],
     loesung: (p) => {
       const g = FEIN[p.i];
-      return [
+      return [eq('v_f = n · P'),
         `a) ${eq(`v_f = n · P = ${p.n} · ${fmt(g.regel)} = ${n0(p.n * g.regel)} mm/min`)}`, `b) ${eq(`v_f = ${p.n} · ${fmt(g.P)} = ${n0(p.n * g.P)} mm/min`)}`,
         `c) ${eq(`${p.u} · (${fmt(g.regel)} − ${fmt(g.P)}) mm = ${fmt(p.u * (g.regel - g.P), 2)} mm`)}`, 'd) Die Achse drückt den Gewindebohrer zu schnell vor. Die Gänge reissen aus, oder der Bohrer bricht.',
         'Warnung: Beim starr eingespannten Gewindebohrer müssen Drehung und Vorschub genau zusammenpassen (synchronisiert).',
@@ -275,7 +275,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     ],
     fehler: (p) => fehlerOhneGleiche(asksVon('bo51', p), [{ ask: 2, v: 1.5 * p.P, msg: 'Das ist der kleinste Wert. Höchstens ist es das 2-Fache.' }, { ask: 2, v: p.P / 2, msg: 'Formen braucht mehr Leistung als Bohren, nicht weniger.' }]),
     tipps: () => ['Folge einer Faser bis zur Flanke. Hört sie auf, oder biegt sie mit?', 'Zum Formen muss der Werkstoff dehnbar sein: Bruchdehnung mindestens 8 %, R_m höchstens 1200 N/mm².', 'Formen braucht die 1,5- bis 2-fache Antriebsleistung.'],
-    loesung: (p) => [`a) ${r(`Bild ${p.links ? 'A' : 'B'}`)}: Die Fasern biegen um die Gänge herum und bleiben ganz. Darum ist das Gewinde fester. Die kleine Kerbe an den Spitzen ist typisch (Zipfelbildung).`, `b) ${r(p.g.name)}: A = ${p.g.A} % ist mindestens 8 %, und R_m liegt unter 1200 N/mm².`, `c) ${eq(`P = 2 · ${fmt(p.P)} kW = ${fmt(2 * p.P)} kW`)}`],
+    loesung: (p) => [eq('P_Formen = 2 · P_Bohren'), `a) ${r(`Bild ${p.links ? 'A' : 'B'}`)}: Die Fasern biegen um die Gänge herum und bleiben ganz. Darum ist das Gewinde fester. Die kleine Kerbe an den Spitzen ist typisch (Zipfelbildung).`, `b) ${r(p.g.name)}: A = ${p.g.A} % ist mindestens 8 %, und R_m liegt unter 1200 N/mm².`, `c) ${eq(`P = 2 · ${fmt(p.P)} kW = ${fmt(2 * p.P)} kW`)}`],
     loesungsbild: (p) => G.fasern(p.links, true),
   }),
 
@@ -303,7 +303,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     tipps: () => ['Kernloch = d − P. Stelle nach P um.', 'Gänge = Länge : Steigung', 'Gewindetiefe innen: H₁ = 0,5413 · P. Kleines P heisst wenig tief.'],
     loesung: (p) => {
       const g = FEIN[p.i], b = [0, 12, 18, 24][p.k];
-      return [`a) ${eq(`P = d − d_k = ${g.d} − ${fmt(g.d - g.P, 1)} = ${fmt(g.P)} mm`)}, also M${g.d}×${fmt(g.P)}`, `b) ${eq(`${b} mm : ${fmt(g.P)} mm = ${fmt(b / g.P, 1)}`)} Gänge`, `c) ${eq(`${b} mm : ${fmt(g.regel)} mm = ${fmt(b / g.regel, 1)}`)} Gänge`,
+      return [eq('P = d − d_k'), eq('Gänge = b : P'), `a) ${eq(`P = d − d_k = ${g.d} − ${fmt(g.d - g.P, 1)} = ${fmt(g.P)} mm`)}, also M${g.d}×${fmt(g.P)}`, `b) ${eq(`${b} mm : ${fmt(g.P)} mm = ${fmt(b / g.P, 1)}`)} Gänge`, `c) ${eq(`${b} mm : ${fmt(g.regel)} mm = ${fmt(b / g.regel, 1)}`)} Gänge`,
         `d) Gewindetiefe ${eq(`H₁ = 0,5413 · P`)}: fein ${fmt(H1(g.P), 2)} mm, Regel ${fmt(H1(g.regel), 2)} mm. Es ist weniger Werkstoff wegzunehmen.`];
     },
   }),
@@ -327,7 +327,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     tipps: () => ['Zuerst ist der Fräser in der Mitte. Dann muss er an die Wand.', 'Ein- und Ausfahren gehen im Halbkreis (180°), dazwischen liegt der volle Umlauf.', 'Ein Umlauf auf der Helix gibt einen Gang.'],
     loesung: (p) => {
       const b = PHASEN.map((x) => 'ABCD'[p.reihe.indexOf(x)]);
-      return [`a) ${r(b.join(' → '))}: eintauchen, 180°-Einfahrschleife, Helix, 180°-Ausfahrschleife. Danach fährt der Fräser auf Sicherheitsabstand.`, 'b) Helix: Kreis in X und Y, gleichzeitig Vorschub in Z.', `c) Ein Umlauf = eine Steigung = ${eq(`P = ${fmt(GEWINDE[p.g].P)} mm`)}`, 'Vorher muss das Kernloch gebohrt und mit 90° angesenkt sein.'];
+      return [`a) ${r(b.join(' → '))}: eintauchen, 180°-Einfahrschleife, Helix, 180°-Ausfahrschleife. Danach fährt der Fräser auf Sicherheitsabstand.`, eq('Weg je Umlauf = P'), 'b) Helix: Kreis in X und Y, gleichzeitig Vorschub in Z.', `c) Ein Umlauf = eine Steigung = ${eq(`P = ${fmt(GEWINDE[p.g].P)} mm`)}`, 'Vorher muss das Kernloch gebohrt und mit 90° angesenkt sein.'];
     },
   }),
 
@@ -353,7 +353,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     tipps: () => ['n = v_c : (π · d) mit dem Fräser-⌀ in m.', 'v_f = n · f_z · z', 'Platz = Kernloch-⌀ − Fräser-⌀'],
     loesung: (p) => {
       const D = FRAES_D[p.i], g = FRAES_GEWINDE[p.i], W = GEW_FRAESEN[p.w], n = drehzahl(W.vc, D), f = W.fz[p.i];
-      return [`a) ${eq(`n = ${W.vc} m/min : (π · ${m(D)} m) = ${n0(n)} 1/min`)}`, `b) ${eq(`v_f = n · f_z · z = ${n0(n)} · ${fmt(f, 3)} · ${p.z} = ${n0(n * f * p.z)} mm/min`)}`, `c) ${eq(`${fmt(g.kern, 1)} − ${D} = ${fmt(g.kern - D, 1)} mm`)}. Der Fräser ist kleiner als das Loch. Darum lässt sich das Gewindemass über den Weg einstellen.`];
+      return [eq('n = v_c : (π · d)'), eq('v_f = n · f_z · z'), `a) ${eq(`n = ${W.vc} m/min : (π · ${m(D)} m) = ${n0(n)} 1/min`)}`, `b) ${eq(`v_f = n · f_z · z = ${n0(n)} · ${fmt(f, 3)} · ${p.z} = ${n0(n * f * p.z)} mm/min`)}`, `c) ${eq(`${fmt(g.kern, 1)} − ${D} = ${fmt(g.kern - D, 1)} mm`)}. Der Fräser ist kleiner als das Loch. Darum lässt sich das Gewindemass über den Weg einstellen.`];
     },
   }),
 
@@ -409,7 +409,7 @@ export const GEWINDE_AUFGABEN: Task[] = [
     tipps: () => ['Zuerst L : D rechnen. Dann die Zeile und die Spalte suchen.', 'n = v_c : (π · D), v_f = n · f', 'Weg des Einlippenbohrers = L − t_P, Zeit = Weg : v_f'],
     loesung: (p) => {
       const D = TIEF_D[p.i], W = TIEF[p.w], n = drehzahl(W.vc, D), vf = n * W.f[p.i], tp = pilotTiefe(D, p.x), L = D * p.x;
-      return [`a) ${eq(`L : D = ${L} : ${D} = ${p.x}`)}`, `b) Zeile «bis ${p.x <= 20 ? 20 : p.x <= 30 ? 30 : 40} · D»: ${eq(`t_P = ${fmt(tp)} mm`)}`, `c) ${eq(`n = ${W.vc} m/min : (π · ${m(D)} m) = ${n0(n)} 1/min`)}, ${eq(`v_f = n · f = ${fmt(vf, 1)} mm/min`)}`, `d) ${eq(`t = (${L} − ${fmt(tp)}) mm : ${fmt(vf, 1)} mm/min = ${fz((L - tp) / vf)} min`)}`, 'Die Pilotbohrung ist einige Hundertstel grösser als der Tieflochbohrer. Sie führt ihn am Anfang.'];
+      return [eq('v_f = n · f'), eq('t = (L − t_P) : v_f'), `a) ${eq(`L : D = ${L} : ${D} = ${p.x}`)}`, `b) Zeile «bis ${p.x <= 20 ? 20 : p.x <= 30 ? 30 : 40} · D»: ${eq(`t_P = ${fmt(tp)} mm`)}`, `c) ${eq(`n = ${W.vc} m/min : (π · ${m(D)} m) = ${n0(n)} 1/min`)}, ${eq(`v_f = n · f = ${fmt(vf, 1)} mm/min`)}`, `d) ${eq(`t = (${L} − ${fmt(tp)}) mm : ${fmt(vf, 1)} mm/min = ${fz((L - tp) / vf)} min`)}`, 'Die Pilotbohrung ist 1 bis 4 Hundertstel grösser als der Tieflochbohrer. Sie führt ihn am Anfang.'];
     },
   }),
 
@@ -426,6 +426,6 @@ export const GEWINDE_AUFGABEN: Task[] = [
       { ask: 1, v: 0.7 * p.v2, msg: 'Der Aufbohrer ist grösser als das Loch: durch 0,7.' }, { ask: 1, v: 1.3 * p.v2, msg: '70 % beziehen sich auf den Aufbohrer, nicht auf das Loch. Rechne durch 0,7.' },
     ]),
     tipps: () => ['10 % ist ein Zehntel. 70 % sind sieben davon.', 'a) 0,7 · D', 'b) Umgekehrt: Loch : 7 · 10'],
-    loesung: (p) => [`a) ${eq(`0,7 · ${p.D} mm = ${fmt(vorMin(p.D))} mm`)}`, `b) ${eq(`${p.v2} mm : 7 · 10 = ${fmt(aufMax(p.v2))} mm`)}`, 'c) Aufbohren verbessert Mass, Form, Lage und Oberfläche der Bohrung. Den Vorschub und v_c wählst du wie beim Bohren mit HSS.'],
+    loesung: (p) => [`Formel ohne Zahlen: ${eq('d_vor = 0,7 · D')}, umgestellt ${eq('D = d_vor : 0,7')}`, `a) ${eq(`0,7 · ${p.D} mm = ${fmt(vorMin(p.D))} mm`)}`, `b) ${eq(`${p.v2} mm : 7 · 10 = ${fmt(aufMax(p.v2))} mm`)}`, 'c) Aufbohren verbessert Mass, Form, Lage und Oberfläche der Bohrung. Den Vorschub und v_c wählst du wie beim Bohren mit HSS.'],
   }),
 ];
