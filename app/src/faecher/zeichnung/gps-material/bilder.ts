@@ -37,10 +37,13 @@ function pfeilBlau(s: SVGSVGElement, x1: number, y1: number, x2: number, y2: num
   hinweislinie(s, [[x1, y1], [x2, y2]], C.L);
 }
 
+/** Schmaler Abstand zwischen Wert und Modifikator im Kreis. */
+const luft = (r: GtZeile): GtZeile => (r.mod.length ? { ...r, wert: `${r.wert}\u2009` } : r);
+
 /** Mass über dem Indikator, Hinweislinie waagrecht oder mit Knick zum Pfeil der Masslinie. */
 function massIndikator(s: SVGSVGElement, x: number, y: number, mass: string, zeile: GtZeile, weg: Pt[]) {
   t17(s, x, y - 8, mass);
-  const m = indikator(s, x, y, [zeile]);
+  const m = indikator(s, x, y, [luft(zeile)]);
   hinweislinie(s, weg);
   return m;
 }
@@ -51,12 +54,12 @@ export interface BolzenBild { d: string; zeile: GtZeile }
 function platteMitBolzen(s: SVGSVGElement, o: BolzenBild, y0: number, yp: number, ym: number) {
   const cx = 240, w = 36, xl = 80, xr = 400, h = 56;
   flaeche(s, [[xl, yp], [cx - w, yp], [cx - w, y0], [cx + w, y0], [cx + w, yp], [xr, yp], [xr, yp + h], [xl, yp + h]]);
-  kante(s, cx - w, yp, cx + w, yp);
+  kante(s, xl, yp, xr, yp); // Absatzkante über die ganze Platte
   mitte(s, cx, y0 - 14, cx, yp + h + 14);
   hilf(s, cx - w, y0 - 3, cx - w, ym - 7);
   hilf(s, cx + w, y0 - 3, cx + w, ym - 7);
   masslinie(s, cx - w, ym, cx + w, ym);
-  massIndikator(s, 360, ym - 15, o.d, o.zeile, [[360, ym], [cx + w, ym]]);
+  massIndikator(s, 336, ym - 15, o.d, o.zeile, [[336, ym], [cx + w, ym]]);
   bezug(s, 125, yp, 'A', 'up', 10);
 }
 export function grundplatte(o: BolzenBild): SVGSVGElement {
@@ -77,9 +80,9 @@ export function deckelUndBolzen(o: { bohrung: BolzenBild; bolzen: BolzenBild }):
   hilf(s, cx - w, yo - 3, cx - w, ym - 7);
   hilf(s, cx + w, yo - 3, cx + w, ym - 7);
   masslinie(s, cx - w, ym, cx + w, ym);
-  massIndikator(s, 360, ym - 15, o.bohrung.d, o.bohrung.zeile, [[360, ym], [cx + w, ym]]);
+  massIndikator(s, 336, ym - 15, o.bohrung.d, o.bohrung.zeile, [[336, ym], [cx + w, ym]]);
   bezug(s, 125, yu, 'A', 'down', 10);
-  t17(s, 420, 154, 'Deckel (Schnitt)', { fill: C.GRAU });
+  t17(s, 420, 154, 'Deckel', { fill: C.GRAU });
   platteMitBolzen(s, o.bolzen, 360, 470, 310);
   t17(s, 420, 504, 'Grundplatte', { fill: C.GRAU });
   return s;
@@ -96,7 +99,9 @@ export function grenzenVergleich(o: { mmsB: string; mmvsB: string; mmsW: string;
   s.append(el('rect', { x: cx + hb, y: 60, width: 210 - hb, height: 95, fill: FUELL, stroke: C.GRAU, 'stroke-width': 1.2 }));
   grenze(s, cx - hb, 50, cx - hb, 275);
   grenze(s, cx + hb, 50, cx + hb, 275);
-  mitte(s, cx, 45, cx, 280);
+  mitte(s, cx, 40, cx, 80);
+  mitte(s, cx, 134, cx, 186);
+  mitte(s, cx, 239, cx, 282);
   t17(s, cx, 100, 'freier Raum', { 'text-anchor': 'middle', fill: C.R });
   t17(s, cx, 124, `⌀${o.mmvsB}`, { 'text-anchor': 'middle', fill: C.R, 'font-weight': 700 });
   t17(s, cx, 205, 'Bolzen + t', { 'text-anchor': 'middle', fill: C.V });
@@ -124,9 +129,9 @@ export function versatzSkizze(o: { d: string; dw: string; mmvs: string; mitSpiel
   const x = 420;
   t17(s, x, 90, `Bohrung ⌀${o.d}`);
   t17(s, x, 113, 'ganz nach rechts');
-  t17(s, x, 170, `Bolzen ⌀${o.dw}`, { fill: C.V });
+  t17(s, x, 170, `Schraube ⌀${o.dw}`, { fill: C.V });
   t17(s, x, 193, 'ganz nach links', { fill: C.V });
-  t17(s, x, 250, 'frei für den Bolzen', { fill: C.R });
+  t17(s, x, 250, 'immer frei', { fill: C.R });
   t17(s, x, 273, `MMVS ⌀${o.mmvs}`, { fill: C.R });
   t17(s, 20, 28, 'Draufsicht, Versatz stark vergrössert', { fill: C.GRAU });
   t17(s, 20, 385, 'Kreuz der Mittellinien = Sollage', { fill: C.GRAU });
@@ -165,10 +170,16 @@ export function toleranzDiagramm(o: { innen: boolean; mms: number; lms: number; 
   t17(s, 80, Y(o.t + T) + 6, f(o.t + T), { 'text-anchor': 'end', fill: C.V });
   const xt = o.innen ? x0 + 14 : x1 - 14, anker = o.innen ? 'start' : 'end';
   t17(s, xt, yo + 6, 'Zusatztoleranz', { fill: C.V, 'text-anchor': anker });
-  if (o.innen) kreisBuchstabe(s, 'M', xt + 132, yo, 9, C.V);
+  if (o.innen) kreisBuchstabe(s, 'M', xt + 136, yo, 11, C.V);
+  // Punkte, Nummer jeweils an der ersten freien Stelle daneben
+  const belegt: Pt[] = (o.punkte ?? []).map((p) => [X(p.d), Y(p.f)]);
   (o.punkte ?? []).forEach((p) => {
-    s.append(el('circle', { cx: X(p.d), cy: Y(p.f), r: 6, fill: p.ok ? C.M : C.F }));
-    t17(s, X(p.d) + 10, Y(p.f) - 8, p.lab, { fill: p.ok ? C.M : C.F, 'font-weight': 700 });
+    const x = X(p.d), y = Y(p.f), farbe = p.ok ? C.M : C.F;
+    s.append(el('circle', { cx: x, cy: y, r: 6, fill: farbe }));
+    const orte: Pt[] = [[15, -14], [15, 14], [-15, -14], [-15, 14], [0, -21], [0, 21]];
+    const [dx, dy] = orte.find(([a, b]) => belegt.every(([u, v]) => (u === x && v === y) || Math.abs(u - x - a) > 15 || Math.abs(v - y - b) > 17)) ?? orte[0];
+    belegt.push([x + dx, y + dy]);
+    t17(s, x + dx, y + dy + 6, p.lab, { fill: farbe, 'font-weight': 700, 'text-anchor': 'middle' });
   });
   return s;
 }
@@ -195,7 +206,7 @@ export function halteplatte(o: { d: string; t: string; x: number; y: number }): 
   t17(s, 400, 385, 'A = Rückseite', { fill: C.GRAU });
   const ix = 330, iy = 60;
   t17(s, ix, iy - 8, o.d);
-  indikator(s, ix, iy, [z('position', o.t, ['A', 'B', 'C'], { zone: '⌀', mod: ['M'] })]);
+  indikator(s, ix, iy, [luft(z('position', o.t, ['A', 'B', 'C'], { zone: '⌀', mod: ['M'] }))]);
   // Durchmesser-Masslinie durch die Bohrung, Hinweislinie vom Indikator
   const kx = cx + 60, ky = iy + 15, dl = Math.hypot(cx - kx, cy - ky);
   hinweislinie(s, [[ix, ky], [kx, ky], [cx + ((cx - kx) / dl) * r, cy + ((cy - ky) / dl) * r]]);
@@ -219,9 +230,9 @@ export function funktionslehre(o: { d: string; t: string; p: number; stift: stri
   hilf(s, xb - r, yo - 3, xb - r, ym - 7);
   hilf(s, xb + r, yo - 3, xb + r, ym - 7);
   masslinie(s, xb - r, ym, xb + r, ym);
-  massIndikator(s, 396, ym - 15, `2× ${o.d}`, z('position', `${o.t} CZ`, ['A'], { zone: '⌀', mod: ['M'] }), [[396, ym], [xb + r, ym]]);
+  massIndikator(s, 374, ym - 15, `2× ${o.d}`, z('position', `${o.t} CZ`, ['A'], { zone: '⌀', mod: ['M'] }), [[374, ym], [xb + r, ym]]);
   bezug(s, 240, yu, 'A', 'down', 8);
-  t17(s, 416, 184, 'Werkstück (Schnitt)', { fill: C.GRAU });
+  t17(s, 416, 184, 'Werkstück', { fill: C.GRAU });
   // Lehre in der Ansicht
   const ys = 290, yp = 365, ye = 415;
   flaeche(s, [[xl, yp], [xa - rs, yp], [xa - rs, ys], [xa + rs, ys], [xa + rs, yp], [xb - rs, yp], [xb - rs, ys], [xb + rs, ys], [xb + rs, yp], [xr, yp], [xr, ye], [xl, ye]]);
@@ -258,7 +269,8 @@ export function rollenbock(o: { d: string; h: number }): SVGSVGElement {
   hilf(s, b[1] + 22, ya, xr + 8, ya);
   hilf(s, 443, y5, xr + 8, y5);
   masslinie(s, xr, ya, xr, y5);
-  tedMass(s, xr, (ya + y5) / 2, `2× ${o.h}`);
+  tedMass(s, xr, (ya + y5) / 2, String(o.h));
+  t17(s, xr - 20, (ya + y5) / 2 + 6, '2×', { 'text-anchor': 'end' });
   bezug(s, 140, y5, 'A', 'down', 10);
   t17(s, 240, 452, 'B = Rückseite des Bocks', { fill: C.GRAU });
   return s;
@@ -281,12 +293,12 @@ export function achsversatz(o: { mmvs: string; ist: string; versatz: string }): 
   grenze(s, 60, y0, 440, y0);
   grenze(s, 60, y1, 440, y1);
   mitte(s, 70, ml, 470, ml, C.L);
-  mitte(s, 300, mr, 470, mr, C.L);
+  mitte(s, 318, mr, 470, mr, C.L);
   pfeilBlau(s, 456, ml - 34, 456, ml);
   pfeilBlau(s, 456, mr + 34, 456, mr);
   t17(s, 480, (ml + mr) / 2 - 4, 'Achsversatz', { fill: C.L });
   t17(s, 480, (ml + mr) / 2 + 20, o.versatz, { fill: C.L, 'font-weight': 700 });
-  t17(s, 250, 202, `MMVS ⌀${o.mmvs}`, { fill: C.R, 'text-anchor': 'middle' });
+  t17(s, 246, 203, `MMVS ⌀${o.mmvs}`, { fill: C.R, 'text-anchor': 'middle' });
   t17(s, 20, 34, 'Schematisch, Versatz stark vergrössert', { fill: C.GRAU });
   t17(s, 20, 62, `Beide Bohrungen ⌀${o.ist}`, {});
   t17(s, 20, 345, 'Der gerade Bolzen (violett) passt gerade noch durch beide Bohrungen.', { fill: C.R, 'font-size': 16 });
@@ -325,7 +337,7 @@ export function leistenZustaende(o: { mmvs: string; z: { d: string; f: string }[
   });
   t17(s, 20, 34, `Grenzen: MMVS ${o.mmvs} (violett)`, { fill: C.R });
   t17(s, 20, 62, 'Krümmung stark vergrössert', { fill: C.GRAU });
-  t17(s, 320, 314, 'Dicke + Ebenheit = MMVS: überall genau an der Grenze.', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 16 });
+  t17(s, 320, 314, 'Überall: Dicke + Ebenheit = MMVS', { 'text-anchor': 'middle', fill: C.GRAU });
   return s;
 }
 
@@ -421,13 +433,16 @@ export function flaechenNabe(o: { n: 4 | 6; e: number; t: string; bohrung: strin
   hilf(s, cx, ym - 20, cx, ym + 8);
   hilf(s, cx + a, yf + 3, cx + a, ym + 8);
   masslinie(s, cx, ym, cx + a, ym);
-  tedMass(s, cx + a / 2 + 8, ym, `${o.n}× ${o.e}`);
+  tedMass(s, cx + a / 2, ym, String(o.e));
+  t17(s, cx - 8, ym + 6, `${o.n}×`, { 'text-anchor': 'end' });
   if (o.n === 6) {
     // Innenwinkel an der Ecke rechts unten, theoretisch genau
     const [ex, ey] = ecke(a, 5), rr = 46;
     const c30 = Math.cos(Math.PI / 6) * rr, s30 = Math.sin(Math.PI / 6) * rr;
     s.append(el('path', { d: `M${ex},${ey - rr} A${rr} ${rr} 0 0 0 ${ex - c30},${ey + s30}`, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }));
-    tedMass(s, ex - 66, ey - 8, '6× 120°');
+    hilf(s, ex - c30, ey - s30, ex + 42, ey - s30);
+    t17(s, ex + 48, ey - s30 + 6, '6×');
+    tedMass(s, ex + 98, ey - s30, '120°');
   }
   // Indikator an der rechten Fläche
   const ix = 440, iy = 120;

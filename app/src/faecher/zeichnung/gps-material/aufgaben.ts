@@ -267,7 +267,9 @@ const mx5 = task<P4>({
   gen() {
     const T = pick([20, 30]), t = pick([10, 20]);
     const arten: Art[] = ['A', 'B', 'C', 'D', pick(['A', 'B'] as const)];
-    const teile = mische(5).map((i) => teil(arten[i], T, t));
+    let teile: Teil[];
+    do teile = mische(5).map((i) => teil(arten[i], T, t));
+    while (teile.some((x, i) => teile.some((y, j) => j < i && Math.abs(x.k - y.k) < 2 && Math.abs(x.f - y.f) < 3))); // Punkte im Diagramm getrennt
     const frage = pick(['B', 'C'] as const);
     return { D: pick([9, 11, 12]), T, t, teile, falsch: pick(['B', 'C', 'D'] as const), nr: teile.findIndex((x) => x.art === frage), o: reihen(1) };
   },
