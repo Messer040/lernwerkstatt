@@ -57,7 +57,7 @@ const EL51: Task = task<P51>({
     `d) ${eq(`K = (${fmt(w.P1a, 3)} − ${fmt(w.P1b, 3)}) kW · ${p.h} h · ${fmt(p.k)} Fr./(kW·h) = <b>${fmt(w.K, 0)} Fr.</b>`)} pro Jahr`,
     `Ein teureres Getriebe kann sich also lohnen. Die Bandgeschwindigkeit war nicht nötig.`,
   ]; },
-  loesungsbild: (p) => { const w = w51(p); return kette([{ name: 'Motor', eta: 'η = 0,85' }, { name: w.a.k, eta: `η = ${fmt(w.a.eta)}` }], ['P_1 = ?', 'P_2', `${fmt(p.P)} kW`]); },
+  loesungsbild: (p) => { const w = w51(p); return kette([{ name: 'Motor', eta: 'η = 0,85' }, { name: w.a.k, eta: `η = ${fmt(w.a.eta)}` }], [`P_1 = ${fmt(w.P1a)} kW`, 'P_2', `${fmt(p.P)} kW`]); },
 });
 
 // ---------- el52: Betriebszustände einer Maschine, Tabelle ----------
