@@ -154,7 +154,8 @@ export function tiefbohren(art: Tief): S {
   // Werkstück mit Bohrung
   s.append(el('rect', { x: 20, y: 60, width: xW - 20, height: 220, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': 2.2 }));
   poly(s, [[xW, cy - H], [xG, cy - H], [xG - 22, cy], [xG, cy + H], [xW, cy + H]], 'white', { 'stroke-width': 2.2 });
-  line(s, xW, cy - H + 1, xW, cy + H - 1, { stroke: 'white', 'stroke-width': 4 });
+  // Kanten hinter der Schnittebene: Stirnseite, Übergang zur Bohrspitze, beide Seiten der Bohrbuchse
+  for (const x of [xG, xW, xW + 4, xB]) line(s, x, cy - H, x, cy + H, { stroke: C.INK, 'stroke-width': x === xW + 4 ? 1.8 : 2.2 });
   // Bohrbuchse
   for (const y of [cy - H - 40, cy + H]) s.append(el('rect', { x: xW + 4, y, width: xB - xW - 4, height: 40, fill: '#8f98a3', stroke: C.INK, 'stroke-width': 1.8 }));
   const rohr = (h: number, d: number, x0: number) => { for (const y of [cy - h, cy + h - d]) s.append(el('rect', { x: x0, y, width: xE - x0, height: d, fill: STAHL, stroke: C.INK, 'stroke-width': 1.4 })); };
@@ -169,8 +170,9 @@ export function tiefbohren(art: Tief): S {
   } else {
     // Bohrkopf mit Schneiden, dahinter das Bohrrohr
     const aussen = art === 'bta' ? 46 : 50, wand = art === 'bta' ? 12 : 9;
-    for (const k of [-1, 1]) poly(s, [[xG + 4, cy + k * (H - 9)], [xG + 80, cy + k * (H - 9)], [xG + 80, cy + k * 24], [xG - 12, cy + k * 24]], WZ, { stroke: WZR });
     const xr = art === 'bta' ? xG + 80 : xG + 98; // Zweirohr: Austritt zwischen Rohr und Kopf
+    s.append(el('rect', { x: xG + 4, y: cy - aussen, width: xE - xG - 4, height: 2 * aussen, fill: '#fff' })); // Rohr verdeckt die Kanten dahinter
+    for (const k of [-1, 1]) poly(s, [[xG + 4, cy + k * (H - 9)], [xG + 80, cy + k * (H - 9)], [xG + 80, cy + k * 24], [xG - 12, cy + k * 24]], WZ, { stroke: WZR });
     rohr(aussen, wand, xr);
     if (art === 'zweirohr') rohr(30, 7, xG + 80);
     const yk = art === 'bta' ? 54 : 35.5;
@@ -198,7 +200,7 @@ export function pilot(o: { D?: string; tp?: string; L?: string } = {}): S {
   for (const k of [-1, 1]) line(s, xT, cy + k * r, xP, cy + k * r, { stroke: C.INK, 'stroke-width': 1.4, 'stroke-dasharray': '8 5' });
   line(s, xT, cy - r, xT, cy + r, { stroke: C.INK, 'stroke-width': 1.4, 'stroke-dasharray': '8 5' });
   poly(s, [[xV, cy - r - 3], [xP, cy - r - 3], [xP - 13, cy], [xP, cy + r + 3], [xV, cy + r + 3]], 'white', { 'stroke-width': 2.2 });
-  line(s, xV, cy - r - 2, xV, cy + r + 2, { stroke: 'white', 'stroke-width': 4 });
+  line(s, xV, cy - r - 3, xV, cy + r + 3, { stroke: C.INK, 'stroke-width': 2.2 }); // Kante an der Stirnseite
   // Einlippenbohrer
   poly(s, [[xP + 6, cy - r + 1], [xP + 74, cy - r + 1], [xP + 74, cy + r - 1], [xP + 10, cy + r - 1], [xP - 4, cy - 4]], WZ, { stroke: WZR });
   line(s, xP + 2, cy + 4, xP + 74, cy + 4, { stroke: WZR, 'stroke-width': 1.6 });

@@ -306,6 +306,7 @@ export function niederhalterFedern(): S {
     const fx = cx + v * 170, y0 = 208, y1 = 346, n = 8;
     pfad(s, `M ${fx} ${y0} ` + Array.from({ length: n }, (_, i) => `L ${fx + (i % 2 ? -20 : 20)} ${(y0 + ((i + 0.5) * (y1 - y0)) / n).toFixed(1)}`).join(' ') + ` L ${fx} ${y1}`, { stroke: C.INK, 'stroke-width': 2.4 });
   }
+  line(s, cx - ri, 70, cx + ri, 70, { stroke: C.INK, 'stroke-width': 2 }); // Kante der offenen Bohrung im Ziehring
   wz(s, cx - rs, 168, 2 * rs, 178); // Ziehstempel
   wz(s, cx - 240, 346, 480, 44); // Grundplatte
   rect(s, cx - 200, 158, 400, 10); // Ronde
