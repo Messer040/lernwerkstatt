@@ -52,6 +52,7 @@ export function drehteil(o: Drehteil): { s: S; X: number[]; cy: number; k: numbe
   // ⌀-Masse
   if (!o.ohneD) o.stufen.forEach((q, i) => {
     const t = o.dTexte?.[i] ?? `⌀${q.d}`;
+    if (!t) return;
     if (i === 0) massS(s, cy - r[0], cy + r[0], x0 - 40, t, x0);
     else if (i === n - 1) massS(s, cy - r[i], cy + r[i], xe + 52, t, xe);
     else {

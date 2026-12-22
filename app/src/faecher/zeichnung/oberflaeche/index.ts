@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import { grundsymbole } from './bilder';
 
 export const oberflaeche: Kapitel = {
@@ -40,5 +41,5 @@ export const oberflaeche: Kapitel = {
     { wort: 'Spanlos (Kreis-Symbol)', erkl: 'Spanende Bearbeitung verboten. Fläche bleibt im Anlieferungszustand oder wird gewalzt, gezogen, gepresst.', frage: 'Was bedeutet der Kreis im Oberflächensymbol?', bild: () => grundsymbole() },
   ],
   erkl: ERKL['oberflaeche'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };
