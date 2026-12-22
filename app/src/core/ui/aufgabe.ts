@@ -6,6 +6,8 @@ import { pfeileFeld } from './pfeile';
 import { rahmenDialog } from './rahmenDialog';
 import { FAMILIEN, STUFEN } from '../types';
 import { isChoice, isPfeile, isRahmen, isSetzen, pruefeAuswahl, pruefePfeile, pruefeZahl, type Urteil } from '../pruefen';
+import { isBaukasten, maxAlle, maxPunkte, punkteVon } from '../baukasten';
+import { baukastenFeld, baukastenLoesungsbild, punkteliste } from './baukasten';
 import { h, tiefstellen } from './dom';
 import { erklaerungBox } from './erklaerung';
 import { ohneHtml } from '../formel';
@@ -62,7 +64,16 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     const zeilen = asks.map((a, i) => {
       const meldung = h('div', { class: 'meldung', 'aria-live': 'polite' });
       const zeile = h('div', { class: 'antwort' });
-      if (isRahmen(a)) {
+      if (isBaukasten(a)) {
+        const f = baukastenFeld(a);
+        zeile.classList.add('rahmen');
+        zeile.append(h('div', { class: 'label', html: a.k }), f.el, meldung);
+        lesen.push(() => {
+          const u = f.pruefen();
+          if (fertig) f.abschliessen();
+          return u;
+        });
+      } else if (isRahmen(a)) {
         const d = rahmenDialog(a.start);
         zeile.classList.add('rahmen');
         zeile.append(h('div', { class: 'label', html: a.k }), d.el, meldung);
@@ -182,6 +193,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       loesung.hidden = false;
       loesung.append(h('h3', {}, 'Lösungsweg'), h('ol', {}, ...t.loesung(p).map((s) => h('li', { html: s }))));
       if (t.loesungsbild) loesung.append(h('figure', { class: 'bild' }, t.loesungsbild(p)));
+      else for (const a of asks) if (isBaukasten(a)) loesung.append(h('figure', { class: 'bild' }, baukastenLoesungsbild(a)));
       tiefstellen(loesung);
       bLoesung.setAttribute('disabled', '');
     }
@@ -202,6 +214,17 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       });
       const richtig = urteile.filter((u) => u.ok).length;
       const alle = richtig === asks.length;
+      // Teilpunkte: Baukasten immer, andere Antwortarten nur, wenn sie teilweise richtig sind
+      const max = maxAlle(asks);
+      const proAsk = urteile.map((u, i) => punkteVon(u, asks[i]));
+      const summe = proAsk.reduce((x, y) => x + y, 0);
+      const teilweise = asks.some((a) => maxPunkte(a) > 1) || proAsk.some((x) => x % 1 !== 0);
+      urteile.forEach((u, i) => {
+        const a = asks[i], abschluss = !!opt.test || alle;
+        if (!u.teile || (!isBaukasten(a) && (u.ok || !proAsk[i]))) return;
+        // vor dem Abschluss verrät die Liste nichts: nur die Summe
+        zeilen[i].meldung.append(abschluss ? punkteliste(u.teile, proAsk[i], maxPunkte(a), true) : h('div', { class: 'pl-summe' }, `Teilpunkte: ${zahl(proAsk[i])} von ${zahl(maxPunkte(a))} P`));
+      });
       if (opt.test || alle) {
         fertig = true;
         lesen.forEach((f) => f()); // markiert die richtige Option
@@ -211,10 +234,11 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         zeigeLoesung();
         if (bErkl) bErkl.hidden = false;
       }
-      const punkte = Math.max(0, richtig - (opt.test ? tippNr * TIPP_ABZUG : 0));
+      const punkte = Math.max(0, summe - (opt.test ? tippNr * TIPP_ABZUG : 0));
       ergebnis.textContent = alle ? 'Alles richtig.' : `${richtig} von ${asks.length} Teilfragen richtig.`;
-      if (opt.test) ergebnis.textContent += ` Punkte: ${punkte} von ${asks.length}.`;
-      opt.geprueft?.(punkte, asks.length);
+      if (opt.test) ergebnis.textContent += ` Punkte: ${zahl(punkte)} von ${zahl(max)}.`;
+      else if (teilweise) ergebnis.textContent += ` An der Prüfung: ${zahl(summe)} von ${zahl(max)} P.`;
+      opt.geprueft?.(punkte, max);
       // Formel-Check: die nötige Formel ohne Zahlen, auch wenn noch etwas falsch ist (verrät keine Zahlen)
       const fz = t.loesung(p).find((z) => ohneHtml(z).startsWith('Formel ohne Zahlen:'));
       if (fz && formelCheck.hidden) {
@@ -239,6 +263,8 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
     tiefstellen(karte);
   }
 }
+
+const zahl = (x: number) => String(x).replace('.', ',');
 
 /** Drei kleine Felder, gefüllt bis zur Stufe. */
 export function stufenMarke(s: number): HTMLElement {

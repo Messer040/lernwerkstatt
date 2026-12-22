@@ -11,7 +11,7 @@ Schreibt Elias nur «LW nächstes», nimmt der Chat das oberste offene Paket.
 5. Beim Arbeiten nur gezielt testen (`npx vitest run tests/aufgaben.test.ts -t <id>`, `npm run bildcheck -- --kapitel <id>`). Den vollen Testlauf einmal vor dem Abschluss.
 6. Abschluss mit Kontrolle nach CLAUDE.md, Status hier «erledigt <Datum> (geprüft)».
 
-Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten, wenn Elias Agenten will.
+Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten. Agenten sind immer erlaubt, so viele wie gut verträglich (CLAUDE.md «Agenten und Nutzungslimit»).
 
 ## Pakete (oberstes offenes zuerst)
 
@@ -26,6 +26,9 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 | S7 | GPS-Probeklausur (30 P) | Teilprüfung, neue GPS-Kapitel üben | erledigt 22.12. (geprüft) |
 | S8 | Fehlende Kanten in offenen Bohrungen (rund 17 Kapitel) | Bilder zeigen den Schnitt falsch, Teilprüfung | erledigt 22.12. (geprüft) |
 | S9 | Probe-Teilprüfung: 4 Blöcke zu 2 h, auf Papier, mit Musterlösung und Punkteraster | TP-Probelauf 09.04.2027, Teilprüfung 21./22.06.2027 | erledigt 22.12. (geprüft) |
+| S10 | Zeichnungs-Baukasten: selbst bemassen, Fehler antippen, Kanten ergänzen, Teilpunkte | Teilprüfung Zeichnungstechnik, mehr selber zeichnen | offen |
+| S11 | Bildkontrolle mit Zufallswerten und Schrift in alten Bildern (alle Kapitel) | Bild-Check sieht bei `erst()` nur feste Werte (52 Kapitel), Schrift am Handy oft 7–9 px | Schalter fertig 22.12. 15:28 (geprüft); Rest offen, erst wenn «Abwechslung Runde 2» fertig ist; die Zeichnungskapitel erst nach «Bild-Erklärungen Etappe 2» |
+| S12 | TopDesign-Lücken: Probeklausuren Oberfläche und Darstellende Geometrie, neues Kapitel CAD/CAP | Teilprüfung, evtl. Stoff bis Kap. 15 | in Arbeit (22.12. 15:23, Chat «LW S12 TopDesign-Lücken») |
 
 Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
 
@@ -78,3 +81,16 @@ Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
 ### S9 Probe-Teilprüfung
 - **Ordner (privat):** `unterlagen/pruefungen/probetests/teilpruefung/`, Bauplan `BAUPLAN.md`, Übersicht `LIESMICH.md`. Nicht in der App.
 - **Weitere Serie bauen:** gleiche Regeln, neue Leitteile. Erst, wenn Elias die erste Serie gelöst hat.
+
+### S10 Zeichnungs-Baukasten
+- **Ordner:** neu `faecher/zeichnung/baukasten`, ID `baukasten`; neue Antwortarten in `core/` (Typen, Prüfen, `core/ui/`). Fremde Kapitel nicht ändern.
+- **Schon da, wiederverwenden:** `setzen` (Pfeil und Bezug antippen, `core/ui/setzen.ts`), `pfeile` (`core/ui/pfeile.ts`), Rahmen-Dialog (`core/ui/rahmenDialog.ts`), Kapitel `gps-werkstatt`. Beschrieben in `docs/ARCHITEKTUR.md` (grep `Antwortart`).
+- **Neue Antwortarten:** 1. Mass setzen (zwei Kanten antippen, Lage und Eintrag wählen). 2. Fehler antippen (Stelle in der Zeichnung, danach Grund). 3. Kante ergänzen (Linie und Linienart: breit, gestrichelt, Mittellinie). Alle mit Teilpunkten pro Element und Rückmeldung, was fehlt, zu viel oder doppelt ist.
+- **Ablauf:** Zuerst allein die Bausteine mit Tests und je 1 Musteraufgabe bauen, am Handy (390 px) prüfen und pushen. Trefferflächen gross genug für den Finger. Erst danach Agenten: je einer für Bemassen Drehteil, Bemassen Platte/Frästeil, Fehler finden, Kanten in Ansichten, Kanten in Schnitten; je 6–8 Aufgaben. Dann 2 Kontroll-Agenten.
+- **Quellen:** TopDesign Kap. 2–5, Normen-Auszug (Bemassung, Schnitte), `docs/ZEICHENNORM.md`, `docs/STIRNKANTEN.md`. Stil der Lehrer-Klausur Bemassung: privat `unterlagen/pruefungen/`. Keine Aufgabe aus der Probe-Teilprüfung (S9) verraten.
+
+### S11 Bildkontrolle und Schrift
+- **Vorher:** LAUFEND.md prüfen. Laufen «Abwechslung Runde 2» oder «Bild-Erklärungen» noch, nicht beginnen.
+- **Teil a:** Schalter ist fertig: `npm run bildcheck -- --zufall --seeds 1,2,3` (alle Kapitel in etwa 1 Minute, bis 4 Läufe gleichzeitig). Fundliste mit 14 Aufgaben: `grep -n "S11 Teil a" docs/VERBESSERUNGEN.md`. Nach «Abwechslung Runde 2» neu laufen lassen, Funde beheben.
+- **Teil b:** Schrift in alten Bildern bei 390 px messen, Liste der Bilder unter 9 px, von der kleinsten an anheben (Ziel 15–21 px im Bild). Agenten nach Fach aufteilen, nie zwei im gleichen Kapitel.
+- **Einzelheiten:** `grep -n "erst()\|Schrift in alten Bildern" docs/VERBESSERUNGEN.md`.

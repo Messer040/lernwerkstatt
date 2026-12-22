@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { FAECHER } from '../src/faecher';
 import { isChoice, isRahmen, isSetzen, isPfeile, pfeileLoesung, pruefeAuswahl, pruefePfeile, pruefeZahl, tolVon } from '../src/core/pruefen';
 import { leereZeile, pruefeRahmen, pruefeSetzen, z } from '../src/core/gps';
+import { isBaukasten } from '../src/core/baukasten';
+import { pruefeBaukastenAufgabe } from './baukasten-pruefung';
 import { fmt } from '../src/core/zahl';
 import { aufgabenKarte } from '../src/core/ui/aufgabe';
 import { note, waehleTest } from '../src/core/ui/seiten';
@@ -33,6 +35,10 @@ for (const fach of FAECHER) {
             const worte = [t.text(p), ...(t.tipps?.(p) ?? []), ...(t.loesung?.(p) ?? [])].join(' ');
             expect(worte, `${t.id}: Platzhalter im Text`).not.toMatch(/undefined|NaN|Infinity|\[object/);
             for (const a of asks) {
+              if (isBaukasten(a)) {
+                pruefeBaukastenAufgabe(t.id, a);
+                continue;
+              }
               if (isRahmen(a)) {
                 expect(a.soll.length).toBeGreaterThan(0);
                 expect(pruefeRahmen(a.soll, a.soll, a.hilfe).ok, `${t.id}: Lösung gilt als richtig`).toBe(true);
@@ -104,7 +110,7 @@ for (const fach of FAECHER) {
             for (const fe of t.fehler?.(p) ?? []) {
               const a = asks[fe.ask];
               expect(a, `${t.id}: Fehler zeigt auf Teilfrage ${fe.ask}`).toBeDefined();
-              if (!a || isChoice(a) || isRahmen(a) || isSetzen(a) || isPfeile(a)) continue;
+              if (!a || isBaukasten(a) || isChoice(a) || isRahmen(a) || isSetzen(a) || isPfeile(a)) continue;
               // Fehlwert darf nicht mit der richtigen Antwort zusammenfallen
               expect(Math.abs(fe.v - a.v) > Math.abs(a.v) * tolVon(a), `${t.id}: Fehlwert ${fe.v} ≈ richtig ${a.v}`).toBe(true);
               const u = pruefeZahl(String(fe.v), a, [fe]);

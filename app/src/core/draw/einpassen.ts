@@ -15,7 +15,10 @@ export function zeilenRuecken(svg: SVGSVGElement) {
   svg.append(g);
   if (!r) return;
   const [x, , w] = svg.dataset.blatt ? [0, 0, Number(svg.dataset.blatt.split(' ')[0])] : (svg.getAttribute('viewBox') ?? '0 0 640 0').split(/\s+/).map(Number);
-  g.setAttribute('transform', `translate(${round((r[0] + r[2]) / 2 - (x + w / 2))} ${round(r[3] + 6 - Number(g.dataset.zeilen))})`);
+  // Mittig unter dem Inhalt, aber nie über den Blattrand hinaus
+  const b = g.getBBox();
+  const dx = Math.max(x + 4 - b.x, Math.min(x + w - 4 - b.x - b.width, (r[0] + r[2]) / 2 - (x + w / 2)));
+  g.setAttribute('transform', `translate(${round(b.width > w - 8 ? 0 : dx)} ${round(r[3] + 6 - Number(g.dataset.zeilen))})`);
 }
 
 /** Rahmen des Inhalts in Bildeinheiten [x0, y0, x1, y1] oder null, wenn nichts messbar ist. */

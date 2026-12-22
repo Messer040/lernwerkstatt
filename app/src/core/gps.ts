@@ -1,5 +1,5 @@
 // Geometrische Tolerierung (ISO 1101): Symbole, Toleranzindikator als Daten, Prüfen einer Eingabe.
-import type { Urteil } from './pruefen';
+import type { Teil, Urteil } from './pruefen';
 import { parseZahl } from './zahl';
 
 export type Art = 'form' | 'profil' | 'richtung' | 'ort' | 'lauf';
@@ -121,7 +121,25 @@ export function pruefeRahmen(ist: GtZeile[], soll: GtZeile[], hilfe: GtHilfe = {
     const vertauscht = soll.every((s, i) => zeileFehler(benutzt[soll.length - 1 - i], s, {}).length === 0);
     if (vertauscht) return { ok: false, msg: 'Die Zeilen sind vertauscht. Oben steht die grössere Toleranz, unten die kleinere.' };
   }
-  return msgs.length ? { ok: false, msg: msgs.join('<br>') } : { ok: true };
+  const teile = rahmenTeile(benutzt, soll);
+  return msgs.length ? { ok: false, msg: msgs.join('<br>'), teile } : { ok: true, teile };
+}
+
+/** Teilpunkte im Rahmen: Symbol, Zone und Wert, Modifikatoren (falls gefragt), Bezüge. */
+function rahmenTeile(ist: GtZeile[], soll: GtZeile[]): Teil[] {
+  const p = (x: boolean | undefined) => (x ? 1 : 0);
+  const zeilen = soll.flatMap((s, i) => {
+    const r: GtZeile | undefined = ist[i], vor = soll.length > 1 ? `Zeile ${i + 1}: ` : '';
+    const t: Teil[] = [
+      { name: vor + 'Symbol', p: p(r?.sym === s.sym), max: 1 },
+      { name: vor + 'Toleranzwert mit Zone', p: p(r && r.zone === s.zone && Math.abs(parseZahl(r.wert) - parseZahl(s.wert)) < 1e-9), max: 1 },
+      { name: vor + 'Bezug', p: p(r && r.bezug.map(normBezug).join('|') === s.bezug.map(normBezug).join('|')), max: 1 },
+    ];
+    if (s.mod.length || r?.mod.length) t.push({ name: vor + 'Modifikator', p: p(r && r.mod.length === s.mod.length && s.mod.every((x) => r.mod.includes(x))), max: 1 });
+    return t;
+  });
+  if (ist.length > soll.length) zeilen.push({ name: 'Zeile zu viel', p: -1, max: 0 });
+  return zeilen;
 }
 
 function zeileFehler(r: GtZeile, s: GtZeile, hilfe: GtHilfe): string[] {
@@ -197,5 +215,9 @@ export function pruefeSetzen(
     if (!w) m.push(`Das Bezugsdreieck ${b.name} fehlt noch.`);
     else if (w !== b.richtig) m.push(`Bezug ${b.name}: ` + (b.orte.find((o) => o.id === w)?.msg ?? 'Dieser Ort passt nicht.'));
   });
-  return m.length ? { ok: false, msg: m.join('<br>') } : { ok: true };
+  const teile: Teil[] = [
+    { name: 'Hinweispfeil', p: pfeil === a.pfeil ? 1 : 0, max: 1 },
+    ...a.bezuege.map((b, i) => ({ name: `Bezugsdreieck ${b.name}`, p: bezuege[i] === b.richtig ? 1 : 0, max: 1 })),
+  ];
+  return m.length ? { ok: false, msg: m.join('<br>'), teile } : { ok: true, teile };
 }

@@ -1,8 +1,12 @@
 // Galerie: alle Bauteilbilder untereinander. Zum Durchsehen und für den Bild-Check (tests-bilder/).
 // Route: #/galerie  ·  #/galerie?fach=physik  ·  #/galerie?kapitel=reibung  ·  #/galerie?seed=7
 // Schrittbilder der Bild-Erklärung (nur eigene Schritte): &schritte=1, einzelne Aufgaben: &ids=d1,d2
+// Ohne Buchwerte (erst() ausgeschaltet, jeder Startwert gibt andere Zahlen): &zufall=1
 // Die Zufallswerte kommen aus einem festen Startwert (seed). So sieht jedes Bild bei gleichem Startwert gleich aus.
 import type { Fach, Task } from '../types';
+import { isBaukasten } from '../baukasten';
+import { baukastenKontrollbild, baukastenLoesungsbild } from './baukasten';
+import { ohneErst } from '../erst';
 import { h } from './dom';
 
 /** Einfacher Zufallsgenerator mit Startwert (mulberry32). */
@@ -37,6 +41,12 @@ function bildKarte(id: string, art: 'Aufgabe' | 'Lösung', titel: string, svg: S
   );
 }
 
+/** Kennzeichen für den Bild-Check: fehlende Kanten sind hier Absicht. */
+function absicht(svg: SVGSVGElement) {
+  svg.dataset.absicht = '1';
+  return svg;
+}
+
 function bilderEinerAufgabe(kapId: string, t: Task, seed: number): HTMLElement[] {
   const out: HTMLElement[] = [];
   const id = `${kapId}/${t.id}`;
@@ -45,6 +55,10 @@ function bilderEinerAufgabe(kapId: string, t: Task, seed: number): HTMLElement[]
       const p = t.gen();
       if (t.draw) out.push(bildKarte(id, 'Aufgabe', t.title, t.draw(p)));
       if (t.loesungsbild) out.push(bildKarte(id, 'Lösung', t.title, t.loesungsbild(p)));
+      // Zeichnungs-Baukasten: Das Bild steckt in der Antwort. Ausgangsbild, alle Orte zum Antippen und Lösung zeigen.
+      t.asks(p).filter(isBaukasten).forEach((a, i) => {
+        out.push(bildKarte(`${id}:${i + 1}`, 'Aufgabe', t.title, absicht(a.basis())), bildKarte(`${id}:${i + 1}-orte`, 'Aufgabe', `${t.title} · Kontrolle`, absicht(baukastenKontrollbild(a))), bildKarte(`${id}:${i + 1}`, 'Lösung', t.title, baukastenLoesungsbild(a)));
+      });
     });
   } catch (e) {
     out.push(h('p', { class: 'galerie-fehler', 'data-bild': id }, `${id}: Fehler beim Zeichnen: ${String(e)}`));
@@ -84,13 +98,15 @@ export function galerieSeite(faecher: Fach[], q: URLSearchParams): HTMLElement {
   const nurKap = q.get('kapitel');
   const schritte = q.get('schritte') === '1';
   const ids = q.get('ids')?.split(',');
+  const zufallswerte = q.get('zufall') === '1';
+  const mitWerten = <T>(f: () => T): T => (zufallswerte ? ohneErst(f) : f());
   const abschnitte: HTMLElement[] = [];
   let anzahl = 0;
   for (const f of faecher) {
     if (nurFach && f.id !== nurFach) continue;
     for (const k of f.kapitel) {
       if (nurKap && k.id !== nurKap) continue;
-      const bilder = k.aufgaben.filter((t) => !ids || ids.includes(t.id)).flatMap((t) => (schritte ? schritteEinerAufgabe : bilderEinerAufgabe)(k.id, t, seed));
+      const bilder = k.aufgaben.filter((t) => !ids || ids.includes(t.id)).flatMap((t) => mitWerten(() => (schritte ? schritteEinerAufgabe : bilderEinerAufgabe)(k.id, t, seed)));
       if (!bilder.length) continue;
       anzahl += bilder.filter((b) => b.matches('figure')).length;
       abschnitte.push(h('section', { class: 'galerie-kapitel' }, h('h2', {}, `${f.title} › ${k.title}`), ...bilder));
@@ -100,7 +116,7 @@ export function galerieSeite(faecher: Fach[], q: URLSearchParams): HTMLElement {
     'section',
     { class: 'galerie' },
     h('h1', {}, 'Galerie'),
-    h('p', { class: 'unter' }, `${anzahl} Bilder · Startwert ${seed}. Andere Zahlen: `, h('a', { href: `#/galerie?seed=${seed + 1}` }, 'nächster Startwert'), '.'),
+    h('p', { class: 'unter' }, `${anzahl} Bilder · Startwert ${seed}${zufallswerte ? ' · ohne Buchwerte' : ''}. Andere Zahlen: `, h('a', { href: `#/galerie?seed=${seed + 1}${zufallswerte ? '&zufall=1' : ''}` }, 'nächster Startwert'), '.'),
     ...abschnitte,
   );
 }

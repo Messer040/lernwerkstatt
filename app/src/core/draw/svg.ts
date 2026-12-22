@@ -403,6 +403,7 @@ export function kraefteplan(
     const n = Math.hypot(dx, dy);
     if (n < 1) { dx = -1; dy = 1; } else { dx /= n; dy /= n; }
     if (Math.abs(dy) < 0.3) dy = 1;
+    if (t === 'A' && fs.length && Math.sin((fs[0].a * Math.PI) / 180) < -0.9 && dy > 0) { dx = 0; dy = -1; } // erster Pfeil nach unten: A darüber, sonst liegt es auf dem Namen
     txt(s, px + dx * 18, py + dy * 18 + 5, t, { 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 17 });
   };
   const seitlich = (x0: number, y0: number, x1: number, y1: number, t: string, oben: boolean) => {
@@ -423,7 +424,8 @@ export function kraefteplan(
   });
   const [ex, ey] = pts[pts.length - 1];
   if (nZeig < fs.length) return s;
-  aussen(X(ex), Y(ey), 'E');
+  const zu = Math.hypot(X(ex) - X(0), Y(ey) - Y(0)) < 8; // geschlossen: E liegt auf A, ein Name genügt
+  if (!zu) aussen(X(ex), Y(ey), 'E');
   if (o.R !== false) {
     const [lx, ly] = seitlich(X(0), Y(0), X(ex), Y(ey), o.R ?? 'F_r', false);
     resultierende(s, X(0), Y(0), X(ex), Y(ey), o.R ?? 'F_r', lx, ly);
