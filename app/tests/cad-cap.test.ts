@@ -15,6 +15,9 @@ describe('Kapitel cadcap', () => {
     expect(FAECHER.find((f) => f.id === 'zeichnung')!.kapitel).toContain(cadCap);
     expect(cadCap.aufgaben.length - klausur.length).toBe(16);
   });
+  it('Bild-Erklärung beginnt überall mit einem eigenen Satz', () => {
+    for (const t of cadCap.aufgaben) expect(t.erklaerung!(t.gen()).schritte.map((x) => x.cap).join(' '), t.id).not.toMatch(/gelagert oder befestigt|Welche Grössen sind gegeben/);
+  });
   it('IDs kommen im Tool nur einmal vor', () => {
     const alle = FAECHER.flatMap((f) => f.kapitel.flatMap((k) => k.aufgaben.map((t) => t.id)));
     for (const t of cadCap.aufgaben) expect(alle.filter((x) => x === t.id).length, t.id).toBe(1);

@@ -5,6 +5,7 @@ import { eq } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import * as B from './bilder';
 import { KLAUSUR } from './klausur';
+import { mitStart } from './start';
 
 const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
 
@@ -80,6 +81,6 @@ export const cadCap: Kapitel = {
     falle: 'CAP und CAM verwechseln: CAP plant, CAM fertigt. Beim Flächenmodell an volles Material denken. Eine alte STEP- oder PDF-Datei weitergeben, obwohl das Modell geändert wurde. Beim Auftrag die Rüstzeit für jedes Stück rechnen statt nur einmal.',
     test: 'D-P-M: Design, Planning, Manufacturing. Vier Modelle: 2D-Kanten, 3D-Kanten, Flächen, Volumen. Fünf Ebenen: Kanten, Mittellinie, Bemassung, Schraffur, Rahmen. Formate: STEP für 3D, DXF für 2D, STL für den Druck, PDF zum Ansehen.',
   },
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...KLAUSUR].map(mitStart),
   begriffe: BEGRIFFE_CC,
 };
