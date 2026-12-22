@@ -6,14 +6,15 @@ import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { ord, sauber, W } from '../../maschinen/hilfe';
 import * as B from './bilder';
+import { RHO_CU, RHO_TB } from './stoffwerte';
 
 const QN = 'nach QN Stromstärke, Stromdichte, Leitwert, Widerstand';
 const RB = 'nach Rechenbuch Metall, S. ';
 const TB = 'nach Tabellenbuch Metall, S. ';
 const d3 = (x: number) => fmt(x, 3);
 
-/** Spezifischer Widerstand in Ω · mm²/m, Rechenbuch Metall S. 137. */
-const RHO: [string, number][] = [['Silber', 0.015], ['Kupfer', 0.0178], ['Gold', 0.022], ['Aluminium', 0.028]];
+/** Spezifischer Widerstand in Ω · mm²/m, Tabellenbuch Metall (Ausgabe 2022: S. 124). */
+const RHO: [string, number][] = [['Silber', 0.015], ['Kupfer', RHO_TB.Cu], ['Gold', 0.022], ['Aluminium', RHO_TB.Al]];
 /** Temperaturkoeffizient α in 1/K, Tabellenbuch Metall S. 53. */
 const ALPHA: [string, number][] = [['Gold', 0.0037], ['Kupfer', 0.0039], ['Aluminium', 0.004], ['Wolfram', 0.0044]];
 const vier = (x: number) => x.toFixed(4).replace('.', ',');
@@ -135,7 +136,7 @@ export const AUFGABEN_TB: Task[] = sauber([
   }),
 
   task({
-    id: 'g27', karte: 'widerstand', stufe: 1, familie: 'begruenden', src: QN + '; Tabelle: Rechenbuch Metall, S. 137',
+    id: 'g27', karte: 'widerstand', stufe: 1, familie: 'begruenden', src: QN + '; Werte: Tabellenbuch Metall, Stoffwerte',
     title: 'Wovon hängt der Widerstand ab?',
     gen: () => ({ best: pick([true, false]), o: ord(4, 4) }),
     draw: () => B.tabelle(['Werkstoff', 'ρ in Ω · mm²/m'], RHO.map(([n, r]) => [n, String(r).replace('.', ',')])),
@@ -188,10 +189,10 @@ export const AUFGABEN_TB: Task[] = sauber([
     title: 'Wie viel Spannung kommt am Verbraucher an?',
     gen: erst({ L: 35, A: 1.5, I: 9, U: 230 }, () => pick([{ L: 60, A: 2.5, I: 12, U: 230 }, { L: 45, A: 1.5, I: 8, U: 230 }, { L: 10, A: 1.5, I: 4, U: 24 }, { L: 15, A: 2.5, I: 5, U: 24 }])),
     draw: (p) => B.zuleitung({ U: `U = ${p.U} V`, I: `I = ${p.I} A`, Uv: 'U_v = ?', last: p.U === 24 ? 'Ventil' : 'Heizung' }),
-    text: (p) => `Eine Kupferleitung (ρ = 0,0178 Ω · mm²/m) mit A = ${fmt(p.A)} mm² ist ${l(p.L + ' m')} lang. Die Klemmenspannung ist ${l('U = ' + p.U + ' V')}, es fliessen ${m('I = ' + p.I + ' A')}. Berechne a) den Widerstand R_Ltg der Hinleitung, b) den Spannungsabfall U_a in Hin- und Rückleitung und c) die Spannung U_v am Verbraucher.`,
-    asks: (p) => { const R = (0.0178 * p.L) / p.A, Ua = 2 * p.I * R; return [{ k: 'a) R_Ltg', unit: 'Ω', v: R, d: 3 }, { k: 'b) U_a', unit: 'V', v: Ua }, { k: 'c) U_v', unit: 'V', v: p.U - Ua, d: 1, tol: 0.003 }]; },
+    text: (p) => `Eine Kupferleitung (ρ = ${RHO_CU} Ω · mm²/m) mit A = ${fmt(p.A)} mm² ist ${l(p.L + ' m')} lang. Die Klemmenspannung ist ${l('U = ' + p.U + ' V')}, es fliessen ${m('I = ' + p.I + ' A')}. Berechne a) den Widerstand R_Ltg der Hinleitung, b) den Spannungsabfall U_a in Hin- und Rückleitung und c) die Spannung U_v am Verbraucher.`,
+    asks: (p) => { const R = (RHO_TB.Cu * p.L) / p.A, Ua = 2 * p.I * R; return [{ k: 'a) R_Ltg', unit: 'Ω', v: R, d: 3 }, { k: 'b) U_a', unit: 'V', v: Ua }, { k: 'c) U_v', unit: 'V', v: p.U - Ua, d: 1, tol: 0.003 }]; },
     fehler: (p) => {
-      const R = (0.0178 * p.L) / p.A;
+      const R = (RHO_TB.Cu * p.L) / p.A;
       return [
         { ask: 0, v: 2 * R, msg: 'Gefragt ist nur ein Leiter. Der Faktor 2 kommt erst bei U_a.' },
         { ask: 1, v: p.I * R, msg: 'Der Strom fliesst auch zurück: U_a = 2 · I · R_Ltg.' },
@@ -200,9 +201,9 @@ export const AUFGABEN_TB: Task[] = sauber([
     },
     tipps: () => ['Hin- und Rückleitung liegen in Reihe mit dem Verbraucher.', 'R_Ltg = ρ · l : A und U_a = 2 · I · R_Ltg', 'U_v = U − U_a'],
     loesung: (p) => {
-      const R = (0.0178 * p.L) / p.A, Ua = 2 * p.I * R;
+      const R = (RHO_TB.Cu * p.L) / p.A, Ua = 2 * p.I * R;
       return [
-        `a) ${eq(`R_Ltg = ρ · ${l('l')} : A = 0,0178 Ω · mm²/m · ${p.L} m : ${fmt(p.A)} mm² = ${d3(R)} Ω`)}`,
+        `a) ${eq(`R_Ltg = ρ · ${l('l')} : A = ${RHO_CU} Ω · mm²/m · ${p.L} m : ${fmt(p.A)} mm² = ${d3(R)} Ω`)}`,
         `b) ${eq(`${te('U_a')} = 2 · ${m('I')} · R_Ltg = 2 · ${p.I} A · ${d3(R)} Ω = ${te(fmt(Ua) + ' V')}`)}`,
         `c) ${eq(`${te('U_v')} = ${l('U')} − ${te('U_a')} = ${p.U} V − ${fmt(Ua)} V = ${te(fmt(p.U - Ua, 1) + ' V')}`)}`,
         `Das sind ${fmt((Ua / p.U) * 100, 1)} % Verlust. Abhilfe: grösserer Querschnitt oder kürzere Leitung.`,
