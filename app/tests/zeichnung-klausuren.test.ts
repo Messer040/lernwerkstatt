@@ -60,6 +60,11 @@ describe('Klausur Passungen: Werte aus dem Tabellenbuch', () => {
     const a = t('pak5').asks({ d: 10, r: [[0, 1, 2], [0, 1, 2]] } as never);
     expect(zahl(a[2])).toBe(29); expect(zahl(a[3])).toBe(4);
   });
+  it('pak7: ⌀25 R7/h6 ist eine Übermasspassung (TB S. 110)', () => {
+    const a = t('pak7').asks({ n: 25, p: 'R7/h6', r: [[0, 1, 2]] } as never);
+    expect((a[0] as { v: number }).v).toBe(-7);
+    expect((a[1] as { v: number }).v).toBe(-41);
+  });
   it('pak7: ⌀55 P9/h9 ist eine Übergangspassung (TopDesign S. 104)', () => {
     const a = t('pak7').asks({ n: 55, p: 'P9/h9', r: [[0, 1, 2]] } as never);
     expect(zahl(a[0])).toBe(42); expect(zahl(a[1])).toBe(-106);

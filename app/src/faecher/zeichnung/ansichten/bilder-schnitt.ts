@@ -25,6 +25,7 @@ const kreis = (s: S, cx: number, cy: number, r: number, id: LinieId = '01.2', fi
 /** Mittellinienkreuz einer Bohrung (Überstand ü). */
 const kreuz = (s: S, cx: number, cy: number, r: number, ue = 8) => { mitte(s, cx - r - ue, cy, cx + r + ue, cy); mitte(s, cx, cy - r - ue, cx, cy + r + ue); };
 /** Pfeil zur Kennzeichnung (breite Volllinie, Pfeilwinkel 30°), Spitze bei (x2, y2). */
+/** Bezugspfeil am Schnitt: Die Spitze (x2, y2) berührt die Schnittlinie, der Schaft liegt auf der Seite des Betrachters (NA Fig. 50/1, TB S. 74). */
 export function kennPfeil(s: S, x1: number, y1: number, x2: number, y2: number, spitze = 14) {
   const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len, b = spitze * Math.tan(Math.PI / 12);
   line(s, x1, y1, x2 - ux * spitze, y2 - uy * spitze, { 'stroke-width': 2 * DS });
@@ -257,8 +258,8 @@ function seitenansichtSchnitt(s: S, t: Drehteil, xk: number, ya: number, m: numb
   mitte(s, xk, yo + 10, xk, yu - 10);
   L(s, '04.2', xk, yo - 4, xk, yo + 12);
   L(s, '04.2', xk, yu - 12, xk, yu + 4);
-  kennPfeil(s, xk, yo, xk - 26, yo);
-  kennPfeil(s, xk, yu, xk - 26, yu);
+  kennPfeil(s, xk + 27, yo, xk + 1, yo);
+  kennPfeil(s, xk + 27, yu, xk + 1, yu);
   kennTxt(s, xk, yo - 12, 'A');
   kennTxt(s, xk, yu + 26, 'A');
 }
@@ -313,8 +314,8 @@ export function schnittverlauf(o: { frage?: boolean } = {}): S {
   zug(s, [[X(44), Y(15)], [X(50), Y(15)], [X(50), Y(21)]]);
   zug(s, [[X(50), Y(29)], [X(50), Y(35)], [X(56), Y(35)]]);
   // Pfeile in Blickrichtung (nach hinten = nach oben in D), Buchstaben in der Verlängerung der Schnittlinie
-  kennPfeil(s, X(-10), Y(15), X(-10), Y(15) - 28);
-  kennPfeil(s, X(110), Y(35), X(110), Y(35) - 28);
+  kennPfeil(s, X(-10), Y(15) + 29, X(-10), Y(15) + 1);
+  kennPfeil(s, X(110), Y(35) + 29, X(110), Y(35) + 1);
   kennTxt(s, X(-22), Y(15) + 8, 'A');
   kennTxt(s, X(122), Y(35) + 8, 'A');
   return s;
@@ -396,7 +397,7 @@ export function flansch(): S {
   for (const h of [-1, 1]) {
     const ye = cy + h * (50 * m + 26), yi = cy + h * (50 * m - 8);
     L(s, '04.2', cx, ye, cx, yi);
-    kennPfeil(s, cx, ye - h * 4, cx + 30, ye - h * 4);
+    kennPfeil(s, cx - 31, ye - h * 4, cx - 1, ye - h * 4);
     kennTxt(s, cx, ye + (h > 0 ? 26 : -10), 'A');
   }
   // Schnitt A-A rechts (Methode 1: Blick von links, rechts angeordnet). Flansch links (0–12), Nabe rechts (12–42)

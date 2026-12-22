@@ -6,6 +6,8 @@ import { AUFGABEN_ABGLEICH } from './aufgaben-abgleich';
 import { AUFGABEN_PFEILE } from './aufgaben-pfeile';
 import { PROBETEST } from './probetest';
 import { KLAUSUR } from './klausur';
+import { TRAINING_A } from './training-a';
+import { TRAINING_B } from './training-b';
 import { AUFGABEN_MW_LAGER } from '../mw-lager/aufgaben';
 
 export const lagerarten: Kapitel = {
@@ -47,9 +49,10 @@ export const lagerarten: Kapitel = {
     { id: 'auswahl', title: 'Wälzlager auswählen (S. 280)', ziel: 'Du liest die Eignungstabelle und wählst das passende Wälzlager für eine Anforderung.', hilfreich: ['waelz'] },
     { id: 'lagerung', title: 'Lagerung und Schmierung', ziel: 'Du erkennst Fest- und Loslager, beschreibst die axiale Sicherung und wählst die Schmierart.', hilfreich: ['waelz'] },
     { id: 'spezial', title: 'Spezielle Lager', ziel: 'Du erklärst Mehrflächenlager, Luftlager und Magnetlager und nennst Anwendungen.', hilfreich: ['gleit'] },
+    { id: 'schnitt', title: 'Lager im Schnitt: Training', ziel: 'Du erkennst Lager in ganzen Baugruppen, beurteilst ihre Kräfte und beschreibst vollständig, wie sie axial gehalten und eingestellt sind.', hilfreich: ['waelz', 'lagerung'] },
     { id: 'probetest', title: 'Probetest: Angewandte Fachkenntnisse', ziel: 'Du löst mehrteilige Aufgaben an einer Baugruppe: Lagerbezeichnung, Umfangslast, Buchse mit Spiel und Sicherungsringe aus der Tabelle.', hilfreich: ['waelz', 'lagerung'] },
     { id: 'klausur', title: 'Probeklausur Lager (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Belastungsrichtung, Gleitlager, Wälzlager im Schnitt, Lagerung, Umfangslast, Schmierung und Kurzzeichen nach Machine World 4.2.' },
   ],
   erkl: ERKL['lagerarten'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_BUCH, ...AUFGABEN_MW_LAGER, ...AUFGABEN_ABGLEICH, ...AUFGABEN_PFEILE, ...PROBETEST, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_BUCH, ...AUFGABEN_MW_LAGER, ...AUFGABEN_ABGLEICH, ...AUFGABEN_PFEILE, ...TRAINING_A, ...TRAINING_B, ...PROBETEST, ...KLAUSUR],
 };

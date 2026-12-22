@@ -22,7 +22,7 @@ function lagerGruppen(t: B.Typ): PfeilGruppe[] {
   const name = B.NAME[t];
   const gross = (soll: number, x: number, quer: boolean) =>
     soll === 0
-      ? quer ? 'Die Scheiben stehen quer zur Achse. Quer dazu stützen sie nicht: kein Radialpfeil.' : 'Ein Ring hat keine Borde oder Rillen. Er verschiebt sich axial: kein Axialpfeil (in der Prüfung gab es dafür Abzug).'
+      ? quer ? 'Die Scheiben stehen quer zur Achse. Quer dazu stützen sie nicht: kein Radialpfeil.' : 'Ein Ring hat keine Borde oder Rillen. Er verschiebt sich axial: kein Axialpfeil.'
       : x === 0
         ? `Das ${name} nimmt ${quer ? 'radial' : 'axial'} Kraft auf. Hier gehört ein Pfeil hin.`
         : x > soll
@@ -105,7 +105,7 @@ export const AUFGABEN_PFEILE: Task[] = [
     loesung: (p) => [
       `a) A: ${textLoesung(p.t[0])}`,
       `b) B: ${textLoesung(p.t[1])}`,
-      'Aus der Prüfung: Beim Zylinderrollenlager wurde ein Axialpfeil gezeichnet (Abzug). Das rechte Lager war ein Axial-Pendelrollenlager, nicht ein Kegelrollenlager: Scheiben quer zur Achse, Rollen etwa 45°, Hauptlast axial.',
+      'Merke: Beim Zylinderrollenlager mit glattem Ring kein Axialpfeil. Axial-Pendelrollenlager und Kegelrollenlager nicht verwechseln. Axial-Pendelrollenlager: Scheiben quer zur Achse, Rollen etwa 45°, Hauptlast axial.',
     ],
     loesungsbild: (p) => B.zweiLager(p.t[0], p.t[1], { name: true, kraefte: true }),
   }),
@@ -138,7 +138,7 @@ export const AUFGABEN_PFEILE: Task[] = [
     loesung: () => [
       'A ist das Loslager: radial ja, axial kein Pfeil. Der Aussenring kann im Gehäuse verschieben, wenn sich die Welle bei Wärme dehnt.',
       'B ist das Festlager: radial ja, axial in beide Richtungen. Gehäuseschulter und Deckel klemmen den Aussenring, Wellenabsatz und Nutmutter den Innenring.',
-      'Aus der Prüfung (Nr. 12): Bei der axialen Sicherung auch sagen, womit der Aussenring gehalten ist (Deckel, Dichtungsflansch).',
+      'Merke: Bei der axialen Sicherung auch sagen, womit der Aussenring gehalten ist (Deckel, Dichtungsflansch).',
     ],
     loesungsbild: () => {
       const s = B.festLosLagerung();
