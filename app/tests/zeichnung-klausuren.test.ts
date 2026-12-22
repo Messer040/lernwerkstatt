@@ -4,9 +4,12 @@ import { normteile } from '../src/faecher/zeichnung/normteile';
 import { gestaltungstechnik } from '../src/faecher/zeichnung/gestaltungstechnik';
 import { konstruktionsmethodik } from '../src/faecher/zeichnung/konstruktionsmethodik';
 import { bemassung } from '../src/faecher/zeichnung/bemassung';
+import { passungen } from '../src/faecher/zeichnung/passungen';
+import { tb } from '../src/faecher/zeichnung/passungen/klausur';
+import { ISO } from '../src/faecher/zeichnung/passungen/aufgaben';
 import type { Kapitel } from '../src/core/types';
 
-const KAPITEL: Kapitel[] = [normteile, gestaltungstechnik, konstruktionsmethodik, bemassung];
+const KAPITEL: Kapitel[] = [normteile, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen];
 const zahl = (a: unknown) => (a as { v: number }).v;
 
 describe('Probeklausuren Zeichnung', () => {
@@ -32,5 +35,28 @@ describe('Klausur Normbezeichnungen: Werte', () => {
   it('ntk6: Stift ⌀8 wäre 9 µm Spiel und 15 µm Übermass, gleiche Stufe wie ⌀10 (TB S. 108)', () => {
     const a = t('ntk6').asks({ s: [10, 15, 6, 15], o: [[0, 1, 2]] } as never);
     expect(zahl(a[0])).toBe(9); expect(zahl(a[1])).toBe(15);
+  });
+});
+
+describe('Klausur Passungen: Werte aus dem Tabellenbuch', () => {
+  const t = (id: string) => passungen.aufgaben.find((x) => x.id === id)!;
+  it('Tabelle stimmt mit der Tabelle des Kapitels überein', () => {
+    const N: [number, keyof typeof ISO][] = [[16, '10-18'], [25, '18-30'], [40, '30-50'], [60, '50-65'], [70, '65-80']];
+    for (const [n, b] of N) for (const k of ['H7', 'f7', 'g6', 'h6', 'k6', 'n6']) expect(tb(n, k), `${n} ${k}`).toEqual(ISO[b][k]);
+  });
+  it('Breite der Toleranzfelder = Grundtoleranz (IT6 bis IT9)', () => {
+    const IT: Record<number, number[]> = { 10: [9, 15, 22, 36], 18: [11, 18, 27, 43], 30: [13, 21, 33, 52], 50: [16, 25, 39, 62], 80: [19, 30, 46, 74] };
+    for (const n of [10, 18, 30, 50, 80]) for (const k of ['H7', 'F8', 'G7', 'K7', 'R7', 'N9', 'P9', 'f7', 'g6', 'k6', 'n6', 'h6', 'h9']) {
+      const w = tb(n, k); if (w) expect(w[1] - w[0], `${n} ${k}`).toBe(IT[n][Number(k[1]) - 6]);
+    }
+  });
+  it('pak5: ⌀10, G7/h6 und R7/h6 (TopDesign S. 107–108, TB S. 110)', () => {
+    const a = t('pak5').asks({ d: 10, r: [[0, 1, 2], [0, 1, 2]] } as never);
+    expect(zahl(a[2])).toBe(29); expect(zahl(a[3])).toBe(4);
+  });
+  it('pak7: ⌀55 P9/h9 ist eine Übergangspassung (TopDesign S. 104)', () => {
+    const a = t('pak7').asks({ n: 55, p: 'P9/h9', r: [[0, 1, 2]] } as never);
+    expect(zahl(a[0])).toBe(42); expect(zahl(a[1])).toBe(-106);
+    expect((a[2] as { opts: string[]; a: number }).opts[0]).toBe('Übergangspassung');
   });
 });

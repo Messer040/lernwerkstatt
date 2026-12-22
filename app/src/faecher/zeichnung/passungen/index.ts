@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { KLAUSUR } from './klausur';
 
 export const passungen: Kapitel = {
   id: 'passungen',
@@ -24,7 +25,8 @@ export const passungen: Kapitel = {
     { id: 'iso', title: 'ISO-Toleranzsystem', ziel: 'Du liest Toleranzklassen wie H7 oder g6 und findest die Abmasse in der Tabelle.', hilfreich: ['begriffe'] },
     { id: 'passung', title: 'Passungen', ziel: 'Du rechnest Spiel und Übermass, erkennst die Passungsart und wählst eine Passung für die Funktion.', hilfreich: ['iso'] },
     { id: 'ketten', title: 'Allgemeintoleranz und Massketten', ziel: 'Du liest Allgemeintoleranzen ab und rechnest Toleranzen in Massketten.', hilfreich: ['begriffe'] },
+    { id: 'klausur', title: 'Probeklausur Passungen (30 P)', ziel: 'Du schlägst Abmasse nach, beurteilst Istmasse, rechnest Spiel und Übermass und wählst die Passung für die Funktion.', hilfreich: ['begriffe', 'iso', 'passung'] },
   ],
   erkl: ERKL['passungen'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };
