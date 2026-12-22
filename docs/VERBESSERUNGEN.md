@@ -5,6 +5,17 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+## Funde aus P61–P65 (22.12.2026, Abgleich Arbeitsbuch Physik)
+- [ ] (M) **Dichten in `mathe/volumen/koerper.ts`** (RHO) stammen aus dem Rechenbuch: Gusseisen 7,3 statt 7,25, Kupfer 8,9 statt 8,96 (TB). Betrifft alte Aufgaben (vo12, vo21 u. a.). Auf TB umstellen oder als Buchwert kennzeichnen, Buchtests nachführen. vo35 nimmt schon TB-Werte.
+- [ ] (S–M) Beschleunigung: Bremsen und Anfahren am Hang (AP 89/33–36) fehlt.
+- [ ] (S) Bewegungen: Überholen (83/7, 84/8), Lichtschranke (85/25), 84/12, 85/27–28 fehlen.
+- [ ] (S) Messen: Fehlerfortpflanzung bei Q = c · m · Δt mit ΔT ± 0,5 K (207/2), nur die Regel ist da (mp6–mp8).
+- [ ] (S) Druck: Gasflasche kühlt ab (123/1–2) nur teilweise abgedeckt.
+- [ ] (S) Karteikarten, Nachschlagen und `begriffe.ts` ergänzen: Bogenmass (rad), Umlaufzeit T, Knoten, Wärmewiderstand, Leitungsverlust, Akku-Wirkungsgrad, Genauigkeitsklasse, MPP, F = B · I · l. Heute nur in den Formelkarten der Kapitel.
+- [ ] (S) `kraefteplan()` in `core/draw/svg.ts`: Option «geschlossen», weil bei geschlossenem Krafteck A und E aufeinander liegen (im Kapitel gelöst mit `geschlossen()`).
+- [ ] (S) Bild-Check und Galerie zeigen Bilder in Pfeile-Antworten nicht (z29). Dort von Hand ansehen.
+- [ ] (S) Eigene Annahmen ohne Buchwert: Kennlinien g42, g43 und wa55 (vereinfacht), ρ der Kohlebürste in g49. Aufgaben ohne Buchlösung (nur selbst gerechnet): l46, l45 Kipplast, x19, x20, ke13, ke15, wa57, v72.
+
 ## Funde aus S4–S6 (22.12.2026)
 - [ ] (M) **Bild-Check sieht bei `erst()` nur die festen Startwerte**, nie die Zufallswerte (bei jedem Startwert dasselbe Bild). Mit kurz ausgeschaltetem `erst` fanden sich 3 Bildfehler in dg-Aufgaben (behoben). Schalter für den Bild-Check bauen und alle Kapitel einmal prüfen.
 - [ ] (S) Bild-Check bricht in einem git-Worktree mit verlinktem `node_modules` ab (Vite gibt die Schrift nicht frei). Lösung: `server.fs.strict: false` nur für den Check.

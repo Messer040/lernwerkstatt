@@ -33,6 +33,24 @@ Regeln: Basis bleibt Normen-Auszug und Tabellenbuch (Werte, Formelzeichen). AP =
 Alle weiteren Vorschläge (Prio 2–3) stehen unten in den Blockberichten.
 
 
+## Stand 22.12.2026: alle Vorschläge abgeglichen (P61–P65 erledigt)
+Jeder Vorschlag aus den Blöcken 1–5 wurde mit dem Code verglichen. Die Blockberichte unten sind der Stand vom 21.12. und bleiben als Quelle stehen. **Hier nichts mehr neu bauen, ohne diese Tabelle zu lesen.**
+
+| Kapitel | War schon da | Neu 22.12. | Bewusst nicht gebaut oder offen |
+|---|---|---|---|
+| physik/bewegungen, umfangskraft | v54–v63, va1–va5 | v64–v74, Karte Bogenmass | offen: Überholen 83/7, 84/8; Lichtschranke 85/25; 84/12, 85/27–28 |
+| physik/arbeit-energie, drehmoment, reibung | as1–as11, d27–d38, r10–r15, rd1–rd7 | as12–as17, d39–d42, r16 | weggelassen: Rotationsenergie, Tonarm 26/5, Federrate aus Masse 22/7 |
+| physik/kraefte-addieren, kraefte-zerlegen, an-der-wand, einheiten, mathe/volumen | eh11–eh22 u. a. | a31–a35, z28–z31, w13, eh23, vo31–vo35 | – |
+| physik/beschleunigung, lagerkraefte | bf1–bf7, b32–b37, l37–l42 | b38–b44, l43–l46 | offen: Bremsen und Anfahren am Hang 89/33–36 |
+| physik/einfache-maschinen, maschinen/uebersetzung | m44–m51 | m53–m57, u52–u54 | weggelassen: Näherungsformel 53/16 |
+| physik/druck, leistung-wirkungsgrad | dr38–dr42, p47–p54 | dr43–dr51, p55–p61 | offen: Flasche kühlt ab 123/1–2 (nur teilweise) |
+| werkstoff/festigkeit, pruefung, beanspruchung | bm1–bm4, wp20–wp23 | f41–f50, wp59–wp60 | – |
+| physik/waerme | wa29–wa45 | wa46–wa57, wa60–wa71 | weggelassen: Kalorimeter 111/15–16, 115/14 |
+| elektro/grundgroessen, Schaltungen, spannungsteiler | lq1–lq4, gm30, r25–r27, p49–p51, st9–st11 | g40–g50, p52–p56, r28, st12–st14, gm31–gm32 | – |
+| elektro/leistung, messen-quelle, relais | el38–el39, mb1–mb7 | el40–el50, wsq20–wsq22, mb8–mb9, re19–re20 | weggelassen: Elektrokarren 153/25–28, Zählerkonstante |
+| zeichnung/messen, qualitaet, knobel, ketten | mp1–mp9 | ml4–ml5, mp10–mp14, qm29–qm30, x19–x20, ke13–ke15 | offen: Fehlerfortpflanzung bei Q = c · m · Δt (207/2) |
+
+
 ---
 
 ## Block 1: Grössen, Messen, Kräfte, Feder, Gewichtskraft, Hebel, Schwerpunkt, Bewegung, Reibung (AP Kap. 1 und 2.1–2.4)
