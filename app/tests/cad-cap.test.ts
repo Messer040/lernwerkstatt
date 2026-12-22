@@ -52,6 +52,15 @@ describe('Kapitel cadcap: Werte', () => {
     expect([[60, 0, -0.1], [20, 0.1, 0], [40, 0.05, -0.05], [80, -0.02, -0.06], [25, 0.05, 0.01]].map(mitteTol)).toEqual([59.95, 20.05, 40, 79.96, 25.03]);
     expect(tolText([40, 0.05, -0.05])).toBe('40 ±0,05'); expect(tolText([80, -0.02, -0.06])).toBe('80 −0,02/−0,06');
   });
+  it('Lösungsweg zeigt Werte ungerundet (cc10, cc14, cck9)', () => {
+    const l = (id: string, von: object) => { const t = cadCap.aufgaben.find((x) => x.id === id)!; return t.loesung({ ...(t.gen() as object), ...von } as never).join(' '); };
+    for (let i = 0; i < 40; i++) {
+      expect(l('cc14', {})).toMatch(/0,012 m|0,02 m/);
+      expect(l('cck9', { d: 25 })).toContain('0,025 m');
+    }
+    const alle = [0, 1, 2, 3].map((i) => l('cc10', { i })).join(' ');
+    expect(alle).toContain('(25,05 + 25,01) : 2 = <b>25,03 mm</b>'); expect(alle).toContain('(40,05 + 39,95) : 2');
+  });
   it('cc13: Beim vertauschten Plan stimmt die Nummer zu früh/zu spät', () => {
     expect(planTausch(2)).toEqual([0, 1, 2, 3, 6, 5, 4, 7]);
     const x = a('cc13', { i: 2, o }); expect([x[0].opts![x[0].a!], x[1].opts![x[1].a!]]).toEqual(['Nr. 5', 'Nr. 7']);

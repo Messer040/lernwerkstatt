@@ -238,8 +238,8 @@ export const AUFGABEN: Task[] = [
       wahl('d) Warum die Mitte?', p.o[0], 'Abweichungen sind nach beiden Seiten erlaubt.', [['Die Maschine kann nur die Mitte anfahren.', 'Sie fährt jedes Mass an, das programmiert ist.'], ['Der Fräser wird dadurch weniger abgenützt.', 'Der Verschleiss hängt nicht von der Lage der Kontur ab.'], ['Auf der Zeichnung stehen dann kürzere Zahlen.', 'Die Zahlen werden sogar länger, zum Beispiel 59,95.']])]; },
     fehler: (p) => { const t = TOL[p.i]; return [{ ask: 0, v: t.B[0], msg: 'Das Nennmass liegt am Rand oder ausserhalb der Toleranz. Nimm die Mitte.' }, { ask: 1, v: t.N[0], msg: 'Das Nennmass liegt am Rand oder ausserhalb der Toleranz. Nimm die Mitte.' }]; },
     tipps: () => ['Rechne Höchstmass und Mindestmass aus. Die Mitte liegt genau dazwischen.', 'Kürzer: die beiden Abmasse zusammenzählen, halbieren und zum Nennmass zählen.', 'Bei ± liegt die Mitte genau auf dem Nennmass.'],
-    loesung: (p) => { const t = TOL[p.i], z = (n: string, a: number[]) => `${n}) ${tolText(a)}: Mitte = (${fmt(a[0] + a[1])} + ${fmt(a[0] + a[2])}) : 2 = <b>${fmt(mitteTol(a), Math.max(1, (String(mitteTol(a)).split('.')[1] ?? '').length))} mm</b>`; return ['M = (G_o + G_u) : 2', z('a', t.B), z('b', t.N), z('c', t.H), 'd) Die Maschine arbeitet nie ganz genau. Von der Mitte aus ist auf beiden Seiten gleich viel Platz.']; },
-    loesungsbild: (p) => { const t = TOL[p.i], z = (a: number[]) => fmt(mitteTol(a)); return B.kontur({ B: z(t.B), N: z(t.N), H: z(t.H) }); },
+    loesung: (p) => { const t = TOL[p.i], z = (n: string, a: number[]) => `${n}) ${tolText(a)}: Mitte = (${fmt(a[0] + a[1], 2)} + ${fmt(a[0] + a[2], 2)}) : 2 = <b>${fmt(mitteTol(a), 2)} mm</b>`; return ['M = (G_o + G_u) : 2', z('a', t.B), z('b', t.N), z('c', t.H), 'd) Die Maschine arbeitet nie ganz genau. Von der Mitte aus ist auf beiden Seiten gleich viel Platz.']; },
+    loesungsbild: (p) => { const t = TOL[p.i], z = (a: number[]) => fmt(mitteTol(a), 2); return B.kontur({ B: z(t.B), N: z(t.N), H: z(t.H) }); },
   }),
   task({
     id: 'cc11', karte: 'modelle', stufe: 2, familie: 'fehler', src: `${TD('196, 202')}, eigene Aufgabe`,
@@ -295,7 +295,7 @@ export const AUFGABEN: Task[] = [
       fest('c) Drehzahl', ['zu klein', 'passt', 'zu gross'], p.u, `v_c = ${fmt(vc(f.d, n), 0)} m/min. Vergleiche mit 70 … 80 m/min.`)]; },
     fehler: (p) => { const f = FRAES[p.w], n = f.n[p.u]; return [{ ask: 0, v: +(Math.PI * f.d * n).toFixed(0), msg: 'Der Durchmesser ist in mm. Teile durch 1000, damit es Meter werden.' }, { ask: 1, v: +(Math.round(n * 4 * f.fz) / n).toFixed(4), msg: 'Das ist der Vorschub je Umdrehung. Der Fräser hat 4 Schneiden.' }]; },
     tipps: () => ['Es sind die gleichen Formeln wie sonst, nur rückwärts.', 'v_c = π · d · n. Achte auf mm und m.', 'v_f = n · z · f_z. Stelle nach f_z um.'],
-    loesung: (p) => { const f = FRAES[p.w], n = f.n[p.u], vf = Math.round(n * 4 * f.fz); return ['v_c = π · d · n', `a) v_c = π · ${fmt(f.d / 1000)} m · ${n} 1/min = <b>${fmt(vc(f.d, n), 1)} m/min</b>`, 'f_z = v_f : (n · z)', `b) f_z = ${vf} : (${n} · 4) = <b>${fmt(vf / (n * 4), 3)} mm</b>`, `c) Der Richtwert ist 70 … 80 m/min. Die Drehzahl ${['ist <b>zu klein</b>. Der Fräser arbeitet zu langsam.', '<b>passt</b>.', 'ist <b>zu gross</b>. Der Fräser nützt sich schnell ab.'][p.u]}`]; },
+    loesung: (p) => { const f = FRAES[p.w], n = f.n[p.u], vf = Math.round(n * 4 * f.fz); return ['v_c = π · d · n', `a) v_c = π · ${fmt(f.d / 1000, 3)} m · ${n} 1/min = <b>${fmt(vc(f.d, n), 1)} m/min</b>`, 'f_z = v_f : (n · z)', `b) f_z = ${vf} : (${n} · 4) = <b>${fmt(vf / (n * 4), 3)} mm</b>`, `c) Der Richtwert ist 70 … 80 m/min. Die Drehzahl ${['ist <b>zu klein</b>. Der Fräser arbeitet zu langsam.', '<b>passt</b>.', 'ist <b>zu gross</b>. Der Fräser nützt sich schnell ab.'][p.u]}`]; },
   }),
   task({
     id: 'cc15', karte: 'cap', stufe: 3, familie: 'rechnen', src: 'Tabellenbuch Metall S. 302, eigene Werte; Arbeitsplan TopDesign S. 207',

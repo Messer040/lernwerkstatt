@@ -290,7 +290,7 @@ export function modelle3(ms: Modell[]): S {
 // ---------- Subtraktionsmethode: Quader − Zylinder − Quader = Körper ----------
 export interface Stufe { L: number; T: number; H: number; a: number; c: number; d: number } // a = Länge der Stufe, c = Tiefe des Absatzes
 export function subtraktion(p: Stufe): S {
-  const s = blatt(330, 'Volumenkörper mit der Subtraktionsmethode'), k = 1.5, bl: A = { fill: C.L, 'font-weight': 600 }, h = p.H - p.c;
+  const s = blatt(346, 'Volumenkörper mit der Subtraktionsmethode'), k = 1.5, bl: A = { fill: C.L, 'font-weight': 600 }, h = p.H - p.c;
   const ox = 56, oy = 170, q = iso(k, ox + 8, oy);
   const mitteVon = (a: P2, b: P2): P2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const dreiMasse = (i: Iso, l: number, t: number, hh: number) => {
@@ -306,8 +306,8 @@ export function subtraktion(p: Stufe): S {
   const q3 = iso(k, 432, 160);
   quader(s, q3, [0, 0, 0], [p.a, p.T, p.c], ['#f8d9c4', '#fdeee2', '#efc3a5']); dreiMasse(q3, p.a, p.T, p.c);
   // Ergebnis unten
-  T(s, 210, 270, '=', { ...mitte, 'font-size': 34, 'font-weight': 700 });
-  stufe(s, iso(k, 320, 318), p);
+  T(s, 210, 286, '=', { ...mitte, 'font-size': 34, 'font-weight': 700 });
+  stufe(s, iso(k, 320, 334), p);
   return s;
 }
 function stufe(s: S, q: Iso, p: Stufe) {

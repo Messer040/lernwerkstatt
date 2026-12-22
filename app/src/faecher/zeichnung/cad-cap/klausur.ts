@@ -178,7 +178,7 @@ export const KLAUSUR: Task[] = [
     ],
     fehler: (p) => [{ ask: 1, v: +((VC_SCHLICHTEN * 1000) / (Math.PI * p.D)).toFixed(1), msg: 'Geschlichtet wird der Zapfen, nicht der Bund. Nimm den kleinen Durchmesser.' }, { ask: 1, v: +(VC_SCHLICHTEN / (Math.PI * p.d)).toFixed(3), msg: 'v_c ist in Metern, d in Millimetern. Rechne in die gleiche Einheit um.' }],
     tipps: () => ['Schau, welches Werkzeug in Schritt 4 steht.', 'n = v_c : (π · d). Setze d in Metern ein.', 'g6 ist eine Passung an einer Welle. Wie prüft man «gut» oder «Ausschuss» schnell?'],
-    loesung: (p) => [`a) Nach dem Schruppen kommt das Schlichten auf ⌀${p.d} g6.`, 'n = v_c : (π · d)', `b) n = ${VC_SCHLICHTEN} m/min : (π · ${fmt(p.d / 1000)} m) = <b>${fmt((VC_SCHLICHTEN * 1000) / (Math.PI * p.d), 0)} 1/min</b>`, 'c) Eine Welle mit Passmass prüft man mit der Grenzrachenlehre. Auch eine Bügelmessschraube wäre möglich.'],
+    loesung: (p) => [`a) Nach dem Schruppen kommt das Schlichten auf ⌀${p.d} g6.`, 'n = v_c : (π · d)', `b) n = ${VC_SCHLICHTEN} m/min : (π · ${fmt(p.d / 1000, 3)} m) = <b>${fmt((VC_SCHLICHTEN * 1000) / (Math.PI * p.d), 0)} 1/min</b>`, 'c) Eine Welle mit Passmass prüft man mit der Grenzrachenlehre. Auch eine Bügelmessschraube wäre möglich.'],
   }),
   task({
     id: 'cck10', karte: 'klausur', stufe: 3, familie: 'fehler', src: `${SRC} S. 209–210`,
