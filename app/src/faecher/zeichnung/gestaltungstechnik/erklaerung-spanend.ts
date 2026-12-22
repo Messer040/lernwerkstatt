@@ -76,7 +76,7 @@ const welle = (ok: Record<B.Fehler, boolean>, n: number, hier = -1): Bild => daz
   STELLEN.forEach((q, i) => {
     const [x, y] = ORT[q.k];
     if (i < n) ring(s, x, y, 16, ok[q.k] ? 'gut' : 'weg'); else if (i === hier || hier === 9) ring(s, x, y, 16);
-    if (hier === 9) wort(s, x, i === 0 || i === 1 ? 192 : 40, String(i + 1), 'ink', { ...M, 'font-weight': 700 });
+    if (hier === 9) wort(s, i === 1 ? x - 8 : x, i === 0 || i === 1 ? 192 : 40, String(i + 1), 'ink', { ...M, 'font-weight': 700 });
   });
   if (n) wort(s, 24, 236, `Fehler bisher: ${STELLEN.slice(0, n).filter((q) => !ok[q.k]).length}`, 'weg', { 'font-size': 21 });
 });
