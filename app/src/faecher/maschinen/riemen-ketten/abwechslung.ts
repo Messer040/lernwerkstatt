@@ -23,7 +23,7 @@ const R39: P39[] = [
   { t: 'T5', p: 5, z: 20, a0: 185, vor: 455, L: 480 },
   { t: 'T5', p: 5, z: 32, a0: 165, vor: 480, L: 500 },
   { t: 'T10', p: 10, z: 20, a0: 240, vor: 660, L: 700 },
-  { t: 'T10', p: 10, z: 18, a0: 260, vor: 660, L: 700 },
+  { t: 'T10', p: 10, z: 18, a0: 255, vor: 660, L: 700 },
 ];
 const RK39: Task = task<P39>({
   id: 'rk39', karte: 'arten', stufe: 2, familie: 'kette', title: 'Zahnriemen für zwei gleiche Scheiben', src: 'Tabellenbuch Metall S. 265, Synchronriemen · eigene Werte',
@@ -106,7 +106,7 @@ const RK40: Task = task<P40>({
       `Formel ohne Zahlen: ${eq(v('n_2') + ' = ' + v('n_1') + ' · ' + l('d_1') + ' : ' + l('d_2'))} und ${eq(v('P_2') + ' = ' + m('M_2') + ' · 2 · π · ' + v('n_2'))}`,
       `a) ${eq(`n_2 = ${rpm(p.n1)} · ${p.d1} mm : ${p.d2} mm = ${v(`<b>${rpm(n)}</b>`)}`)}`,
       `b) ${eq(`(${fmt(n)} − ${fmt(N[1])}) : ${fmt(n)} · 100 % = <b>${fmt(S[1], 2)} %</b>`)}`,
-      tab(['Messung', 'fehlende Drehzahl', 'Schlupf'], N.map((x, k) => [String(k + 1), rpm(n - x), k === j ? `<b>${fmt(S[k], 1)} %</b>` : `${fmt(S[k], 1)} %`])),
+      tab(['Messung', 'fehlende<br>Drehzahl', 'Schlupf'], N.map((x, k) => [String(k + 1), rpm(n - x), k === j ? `<b>${fmt(S[k], 1)} %</b>` : `${fmt(S[k], 1)} %`])),
       `c) <b>Messung ${j + 1}</b>. Danach steigt der Schlupf stark an: Der Riemen beginnt zu rutschen.`,
       `d) ${eq(`P_2 = ${fmt(p.M[j])} Nm · 2 · π · ${fmt(N[j])} : 60 s = ${fmt((p.M[j] * 2 * PI * N[j]) / 60, 0)} W = ${v(`<b>${fmt((p.M[j] * 2 * PI * N[j]) / 60000, 2)} kW</b>`)}`)}`,
       'Ein wenig Schlupf ist normal. Der Riemen dehnt sich im Zugtrum mehr als im Leertrum.',
@@ -198,7 +198,7 @@ const RK42: Task = task<P42>({
 // Punkte liegen im Diagramm TB S. 264 deutlich in der Mitte eines Feldes (am Seitenbild geprüft).
 const FAELLE: { was: string; P: number; cB: number; n: number; prof: SP; d: number }[] = [
   { was: 'eine Kreissäge', P: 5.5, cB: 1.3, n: 1450, prof: 'SPZ', d: 140 },
-  { was: 'einen Ventilator', P: 11, cB: 1.1, n: 400, prof: 'SPA', d: 160 },
+  { was: 'einen Ventilator', P: 30, cB: 1.1, n: 1450, prof: 'SPA', d: 200 },
   { was: 'eine Presse', P: 37, cB: 1.3, n: 500, prof: 'SPB', d: 250 },
   { was: 'ein Mahlwerk', P: 132, cB: 1.3, n: 500, prof: 'SPC', d: 400 },
 ];
