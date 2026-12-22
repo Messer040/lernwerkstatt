@@ -1,13 +1,18 @@
 // Kapitel «CAD-Systemtechnik und Arbeitsplanung (CAP)» (22.12.2026). Quelle: TopDesign (Swissmem, 5. Aufl. 2021) Kap. 11 und 12, S. 189–211.
+// Heutiger Stand (Wunsch Elias 22.12.): Wo das Buch veraltet ist, wird der heutige Stand gelehrt und gefragt, der Buchbegriff steht dabei («im Buch»).
+// Belege: Fachkunde Metall S. 261 (STL), 305 (CAD-Kopplung, Postprozessor), 644 (Volumenmodell, abgeleitete Zeichnungen); Tabellenbuch S. 297–298 (ERP, PLM).
 // Eigene Worte, eigene Teile und Werte. Schnittwerte aus dem Tabellenbuch Metall S. 326, 337; Auftragszeit S. 302.
 import { task, type ChoiceAsk, type NumAsk, type Task } from '../../../core/types';
-import { l, v } from '../../../core/text';
+import { l } from '../../../core/text';
 import { fmt, mischen, pick, rng } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 import * as B from './bilder';
 
 const TD = (s: string) => `TopDesign S. ${s}`;
 export const ganz = (k: string, val: number, unit = 'mm'): NumAsk => ({ k, unit, v: val, exakt: true, d: 0 });
+/** Antwort als Satzanfang: gross, ohne Punkt am Schluss. */
+const gross = (s: string) => s[0].toUpperCase() + s.slice(1).replace(/\.$/, '');
+const HEUTE = (s: string) => `heutiger Stand, ergänzt zu TopDesign S. ${s}`;
 const ord = (n: number) => [...Array(n)].map(() => mische(6));
 /** Auswahl mit fester Reihenfolge der Antworten (z. B. Namen im Bild). */
 export const fest = (k: string, opts: readonly string[], a: number, why: string | ((i: number) => string)): ChoiceAsk => ({
@@ -17,31 +22,31 @@ export const fest = (k: string, opts: readonly string[], a: number, why: string 
 // ===================== CAD-System =====================
 /** Beispiel, Zweig (Index in B.ZWEIGE), Grund */
 const BEISPIEL: [string, number, string][] = [
-  ['Prozessor', 0, 'Er rechnet und steckt im Computer selbst.'], ['Grafikkarte', 0, 'Sie steckt im Computer und berechnet das Bild.'], ['Festplatte', 0, 'Sie steckt im Computer und speichert die Daten.'],
+  ['Prozessor', 0, 'Er rechnet und steckt im Computer selbst.'], ['Grafikkarte', 0, 'Sie steckt im Computer und berechnet das Bild.'], ['SSD', 0, 'Sie steckt im Computer und speichert die Daten.'],
   ['Drucker', 1, 'Er ist ein Gerät, das man an den Computer anschliesst.'], ['3D-Maus', 1, 'Sie ist ein Eingabegerät, das man anschliesst.'], ['Tastatur', 1, 'Sie ist ein Eingabegerät, das man anschliesst.'],
   ['Linux', 2, 'Es verwaltet den Rechner und startet die Programme.'], ['macOS', 2, 'Es verwaltet den Rechner und startet die Programme.'],
   ['SolidWorks', 3, 'Damit arbeitet die Fachperson: Es ist ein CAD-Programm.'], ['AutoCAD', 3, 'Damit arbeitet die Fachperson: Es ist ein CAD-Programm.'],
 ];
 export const SYSTEME = ['CAD', 'CAP', 'CAM', 'CAQ', 'PPS'] as const;
 const SYS_TUT = [
-  'CAD: konstruieren, berechnen, Zeichnungen und Modelle erstellen.', 'CAP: Arbeit vorbereiten, Arbeitspläne und NC-Programme erstellen.',
+  'CAD: konstruieren, berechnen, Zeichnungen und Modelle erstellen.', 'CAP: Arbeit vorbereiten, Arbeitspläne und Prüfpläne erstellen.',
   'CAM: fertigen mit NC-Maschinen und Robotern.', 'CAQ: Qualität planen, prüfen und auswerten.', 'PPS: Aufträge, Mengen und Termine planen und steuern.',
 ];
 const ARBEIT: [string, number][] = [
   ['Lea ändert im Modell den Durchmesser eines Zapfens.', 0], ['Noah berechnet am Modell die Festigkeit eines Hebels.', 0],
-  ['Mia legt fest, welche Maschine welchen Schritt ausführt.', 1], ['Jan schreibt den Arbeitsplan und das NC-Programm.', 1],
+  ['Mia legt fest, welche Maschine welchen Schritt ausführt.', 1], ['Jan schreibt den Arbeitsplan und wählt die Spannmittel.', 1],
   ['Die Fräsmaschine fräst eine Tasche mit dem geladenen Programm.', 2], ['Ein Roboter setzt Rohteile in die Drehmaschine.', 2],
   ['Die Messwerte einer Serie werden gesammelt und ausgewertet.', 3], ['Ein System meldet: Der Durchmesser läuft aus der Toleranz.', 3],
   ['Ein Auftrag über 200 Stück bekommt Termin und Nummer.', 4], ['Aus der Stückliste wird der Bedarf an Schrauben berechnet.', 4],
 ];
 const EB_WAS = [
-  'Körperkanten: alle sichtbaren Kanten und Umrisse des Teils.', 'Mittellinie: die Achse des Drehteils.', 'Bemassung: Masslinien, Masshilfslinien und Masszahlen.',
+  'Körperkanten: alle sichtbaren Kanten und Umrisse des Teils.', 'Mittellinie: die Achse der Buchse.', 'Bemassung: Masslinien, Masshilfslinien und Masszahlen.',
   'Schraffur: die geschnittene Fläche.', 'Zeichnungsrahmen: Rand und Schriftfeld.',
 ];
 const EB_FRAGE: [string, string, [string, string][]][] = [
-  ['Du brauchst die Kontur für die Fräsmaschine. Was machst du?', 'nur die Ebene «Körperkanten» übergeben', [['nur die Ebene «Bemassung» übergeben', 'Masslinien und Zahlen sind keine Kontur. Die Maschine braucht die Kanten.'], ['alle fünf Ebenen zusammen übergeben', 'Dann gelten auch Masslinien und Rahmen als Kontur.'], ['nur die Ebene «Zeichnungsrahmen» übergeben', 'Der Rahmen gehört zum Blatt, nicht zum Teil.']]],
-  ['Die Schnittfläche ist auf dem Bildschirm unruhig. Was blendest du aus?', 'die Ebene mit der Schraffur', [['die Ebene mit den Körperkanten', 'Dann ist das ganze Teil weg.'], ['die Ebene mit der Mittellinie', 'Die Mittellinie ist nur ein Strich auf der Achse.'], ['die Ebene mit dem Rahmen', 'Der Rahmen liegt aussen herum, nicht in der Schnittfläche.']]],
-  ['Du setzt drei Einzelteile zu einer Gesamtzeichnung zusammen. Was lässt du bei den Einzelteilen weg?', 'Bemassung und Zeichnungsrahmen', [['Körperkanten und Mittellinien', 'Ohne Kanten sieht man die Teile nicht mehr.'], ['Körperkanten und Zeichnungsrahmen', 'Ohne Kanten sieht man die Teile nicht mehr.'], ['Mittellinien und Körperkanten', 'Beides braucht man auch in der Gesamtzeichnung.']]],
+  ['Die Achse liegt aus Versehen auf der Ebene «Körperkanten». Du gibst diese Ebene dem Laser. Was passiert?', 'Der Laser schneidet die Achse mit.', [['Der Laser lässt die Achse aus.', 'Der Laser erkennt keine Achse. Er fährt alles ab, was auf der Ebene liegt.'], ['Der Laser schneidet nur die Achse.', 'Auf der Ebene liegen auch die Kanten. Er schneidet beides.'], ['Der Laser zeichnet die Achse gestrichelt.', 'Der Laser fährt die Linie ab und schneidet. Die Linienart zählt nicht.']]],
+  ['Die Schnittfläche ist auf dem Bildschirm unruhig. Was blendest du aus?', 'die Ebene mit der Schraffur', [['die Ebene mit den Kanten', 'Dann ist das ganze Teil weg.'], ['die Ebene mit der Mittellinie', 'Die Mittellinie ist nur ein Strich auf der Achse.'], ['die Ebene mit dem Rahmen', 'Der Rahmen liegt aussen herum, nicht in der Schnittfläche.']]],
+  ['Du brauchst das Bild ohne Masse für eine Bedienungsanleitung. Was blendest du aus?', 'die Ebene mit der Bemassung', [['die Ebene mit der Schraffur', 'Die Schraffur zeigt die Schnittfläche. Masse stehen dort keine.'], ['die Ebene mit der Mittellinie', 'Die Mittellinie zeigt die Achse. Masse stehen dort keine.'], ['die Ebene mit den Kanten', 'Dann ist das ganze Teil weg.']]],
 ];
 
 // ===================== Modelle =====================
@@ -52,18 +57,35 @@ export const MO_WARUM = [
   '3D-Flächenmodell: Flächen verdecken die hinteren Kanten, innen ist das Modell leer.', '3D-Volumenmodell: Das System weiss, wo Material ist. Der Schnitt ist gefüllt.',
 ];
 const MO_EIG = [
-  'Eine Änderung muss in jeder Ansicht einzeln gemacht werden.', 'Es dient als Grundgeflecht und für die Bewegungsanalyse.',
-  'Ein Schnitt ist möglich, aber ohne Schraffur.', 'Es enthält die vollständige Geometrie des Bauteils.',
+  'Eine Änderung muss in jeder Ansicht einzeln gemacht werden.', 'Es ist ein Gerüst aus Kanten, ohne Flächen und Material.',
+  'Es ist eine dünne Haut. Im Schnitt gibt es keine Schraffur.', 'Es enthält die vollständige Geometrie, auch das Material.',
 ];
-/** Situation, Modell (Index in MO), Grund */
+/** Situation, Modell (Index in MO), Grund. Drahtmodell und Flächenmodell mit heutigen Anwendungen. */
 const LAGE: [string, number, string][] = [
   ['Jan ändert die Länge in der Vorderansicht. Die Draufsicht zeigt noch die alte Länge.', 0, 'Beim 2D-Kantenmodell hängen die Ansichten nicht zusammen.'],
-  ['Das Programm zeigt den Würfel mit allen 12 Kanten, auch mit den hinteren.', 1, 'Beim Drahtmodell bleiben die verdeckten Kanten sichtbar.'],
-  ['Mia will nur prüfen, wie sich ein Hebel bewegt. Ein Gerüst aus Linien reicht ihr.', 1, 'Das 3D-Kantenmodell nimmt man für die Bewegungsanalyse.'],
-  ['Der Rumpf aus dünnem Blech wird abgewickelt. Material im Innern gibt es im Modell nicht.', 2, 'Flächenabwicklungen und Durchdringungskurven kann das 3D-Flächenmodell.'],
+  ['Das Programm zeigt den Würfel mit allen 12 Kanten. Eine Fläche zum Anklicken gibt es nicht.', 1, 'Beim Drahtmodell gibt es nur Kanten. Auch die hinteren bleiben sichtbar.'],
+  ['Mia legt für ein Rohrgestell zuerst nur die Linien im Raum fest. Die Rohre kommen später.', 1, 'Ein räumliches Gerüst aus Linien ist ein 3D-Kantenmodell.'],
+  ['Die geschwungene Haube ist als dünne Haut gebaut. Material hat sie im Modell noch keines.', 2, 'Freie Formen baut man oft zuerst als 3D-Flächenmodell.'],
   ['Der Schnitt durch das Gehäuse zeigt nur die Umrisse. Schraffieren geht nicht.', 2, 'Das Flächenmodell kennt kein Material. Darum gibt es keine Schraffur.'],
-  ['Aus 14 Einzelteilen entsteht eine Explosionszeichnung für die Montageanleitung.', 3, 'Zusammenstellungen und Explosionszeichnungen macht man aus Volumenmodellen.'],
+  ['Das CAD rechnet aus dem Modell und der Dichte die Masse des Hebels.', 3, 'Für die Masse braucht es das Volumen. Das kennt nur das Volumenmodell.'],
   ['Der Schnitt durch das Gehäuse zeigt sofort, wo Material ist und wo Luft.', 3, 'Nur das Volumenmodell weiss, wo Material vorhanden ist.'],
+];
+/** Austauschformate: Reihenfolge wie B.Inhalt. IGES und 3MF nur im Text. */
+export const FORMAT: { i: B.Inhalt; n: string; was: string; lage: string[] }[] = [
+  { i: 'koerper', n: 'STEP', was: 'STEP: neutrales Format für exakte 3D-Körper. Fast jedes 3D-CAD und CAM liest es.', lage: ['Der Lieferant hat ein anderes 3D-CAD. Er braucht den exakten Körper.', 'Der Fräsbetrieb liest dein CAD-Format nicht. Sein CAM braucht den exakten Körper.'] },
+  { i: 'kontur', n: 'DXF', was: 'DXF: Linien, Kreise und Bögen, vor allem für 2D. Üblich für den Zuschnitt mit dem Laser.', lage: ['Ein flaches Blech wird mit dem Laser geschnitten. Die Maschine braucht nur die 2D-Kontur.', 'Ein Betrieb mit 2D-CAD will die Linien deiner Zeichnung weiter bearbeiten.'] },
+  { i: 'netz', n: 'STL / 3MF', was: 'STL und 3MF: Oberfläche als Netz aus Dreiecken. Üblich für den 3D-Druck.', lage: ['Ein Muster entsteht Schicht für Schicht auf dem 3D-Drucker.', 'Die Software vom 3D-Drucker soll das Modell in Schichten zerlegen.'] },
+  { i: 'blatt', n: 'PDF', was: 'PDF: fertiges Blatt zum Ansehen und Drucken.', lage: ['Der Kunde hat kein CAD. Er will die Zeichnung nur ansehen und drucken.', 'In der Werkstatt soll jemand das fertige Blatt am Tablet lesen.'] },
+];
+const FO_FRAGE: { q: string; k: string; r: string; f: [string, string][] }[] = [
+  { q: 'Warum schickst du dem Fräsbetrieb keine STL-Datei?', k: 'Grund', r: 'STL nähert Rundungen nur mit Dreiecken an.', f: [['STL speichert nur die drei Ansichten vom Teil.', 'STL ist räumlich. Es speichert die Oberfläche als Dreiecke.'], ['STL lässt sich nur im eigenen CAD öffnen.', 'Sehr viele Programme lesen STL.'], ['STL enthält nur die Masse und keine Form.', 'Umgekehrt: STL enthält die Form, aber keine Masseintragungen.']] },
+  { q: 'Ein STL-Teil kommt im Druckprogramm viel zu klein an. Was fehlt in der STL-Datei?', k: 'Es fehlt', r: 'die Angabe der Einheit', f: [['die Angabe der Löcher', 'Löcher sind im Dreiecksnetz enthalten.'], ['die Angabe der Höhe', 'Die Höhe steckt in den Koordinaten. Es fehlt nur, ob mm oder Zoll.'], ['die Angabe der Rundungen', 'Rundungen sind da, angenähert mit Dreiecken. Das ändert die Grösse nicht.']] },
+  { q: 'Du findest ein altes 3D-Teil als IGES-Datei. Welches Format nimmt man heute dafür?', k: 'Heute', r: 'STEP', f: [['DXF', 'DXF nimmt man vor allem für 2D.'], ['PDF', 'PDF ist zum Ansehen und Drucken.'], ['STL', 'STL hat nur Dreiecke, keinen exakten Körper.']] },
+];
+/** Änderung im 3D-Modell: zwei Folgeprobleme. */
+const FOLGE: { q: (a: number, n: number) => string; k: string; r: string; f: [string, string][]; g: string }[] = [
+  { q: (a, n) => `Die Ansicht zeigt den dickeren Zapfen, daneben steht aber noch ⌀${a} statt ⌀${n}. Was ist die Ursache?`, k: 'Ursache', r: 'Die Masszahl ist von Hand überschrieben.', f: [['Die Ansicht ist im falschen Massstab.', 'Der Massstab ändert die Bildgrösse, nie die Masszahl.'], ['Das Modell ist noch nicht freigegeben.', 'Die Freigabe ändert keine Masszahl.'], ['Die Ansicht ist als Schnitt dargestellt.', 'Im Schnitt stehen die gleichen Masse.']], g: 'Eine überschriebene Masszahl ist nicht mehr mit dem Modell verbunden. Darum Masse nie von Hand überschreiben.' },
+  { q: (a, n) => `Die Baugruppe meldet: Der Zapfen ⌀${n} überschneidet die Nabe mit Bohrung ⌀${a}. Was machst du?`, k: 'Lösung', r: 'die Bohrung im Teil «Nabe» anpassen', f: [['den Zapfen in der Baugruppe ausblenden', 'Dann siehst du den Fehler nicht mehr. Er ist aber noch da.'], ['die Masszahl der Bohrung überschreiben', 'Damit ändert sich nur die Zahl, nicht das Teil.'], ['die Warnung im CAD-Programm löschen', 'Die Teile passen in der Werkstatt trotzdem nicht.']], g: 'Die Teile müssen im Modell zusammenpassen. Also auch die Nabe ändern.' },
 ];
 const TOL: { B: [number, number, number]; N: [number, number, number]; H: [number, number, number] }[] = [
   { B: [60, 0, -0.1], N: [20, 0.1, 0], H: [40, 0.05, -0.05] }, { B: [80, -0.02, -0.06], N: [24, 0.2, 0], H: [45, 0.1, -0.1] },
@@ -128,22 +150,22 @@ export const AUFGABEN: Task[] = [
     loesungsbild: () => B.verbund(),
   }),
   task({
-    id: 'cc3', karte: 'system', stufe: 1, familie: 'bild', src: `${TD('196')}, eigenes Teil`,
+    id: 'cc3', karte: 'system', stufe: 1, familie: 'bild', src: `${TD('196')}, eigenes Teil; Teilfrage b) Fachwissen`,
     title: 'Nur eine Ebene ist eingeschaltet',
     gen: () => ({ e: rng(0, 4, 1), teil: pick([0, 1]) as 0 | 1, q: rng(0, EB_FRAGE.length - 1, 1), o: ord(1) }),
     draw: (p) => B.ebenen([p.e], p.teil),
     text: () => 'Die Zeichnung einer Buchse liegt auf fünf Ebenen (Layern). Im Bild ist nur <b>eine</b> Ebene eingeschaltet.',
     asks: (p) => [fest('a) Welche Ebene siehst du?', B.EBENEN, p.e, (i) => `Hier nicht zu sehen. ${EB_WAS[i]}`), wahl(`b) ${EB_FRAGE[p.q][0]}`, p.o[0], EB_FRAGE[p.q][1], EB_FRAGE[p.q][2])],
     tipps: () => ['Stell dir fünf durchsichtige Folien vor, die übereinander liegen.', 'Auf jeder Folie liegt nur eine Sorte: Kanten, Mittellinie, Masse, Schraffur oder Rahmen.', 'Für b) überlege: Was braucht der nächste Arbeitsschritt wirklich?'],
-    loesung: (p) => [`a) ${EB_WAS[p.e]}`, `b) ${EB_FRAGE[p.q][1]}.`, 'Zusammen geben die fünf Ebenen die ganze Zeichnung.'],
+    loesung: (p) => [`a) ${EB_WAS[p.e]}`, `b) ${gross(EB_FRAGE[p.q][1])}.`, 'Zusammen geben die fünf Ebenen die ganze Zeichnung. Heute braucht man Ebenen vor allem für 2D-Zeichnungen und DXF-Dateien. Im 3D-CAD blendet man Teile und Features aus.'],
     loesungsbild: (p) => B.ebenen([0, 1, 2, 3, 4], p.teil),
   }),
   task({
-    id: 'cc4', karte: 'system', stufe: 2, familie: 'rechnen', src: `${TD('197')}, eigene Werte`,
-    title: 'Variante aus der Grundform',
+    id: 'cc4', karte: 'system', stufe: 2, familie: 'rechnen', src: `${TD('197')}, eigene Werte; «parametrisch»: heutiger Stand`,
+    title: 'Parametrisches Modell: Variante eintippen',
     gen: () => { const L1 = rng(20, 50, 5), L2 = rng(20, 40, 5), L3 = rng(15, 30, 5), D3 = rng(12, 20, 2), D2 = D3 + rng(8, 14, 2), D1 = D2 + rng(8, 16, 2), F = pick([1, 1.5, 2]); return { D1, D2, D3, L1, L2, L3, F }; },
     draw: () => B.bolzen(),
-    text: (p) => `Im Katalog liegt die Grundform eines Bolzens. Du gibst nur die Masse ein, das System zeichnet die Variante.<br>geg.: D1 = ${p.D1}, D2 = ${p.D2}, D3 = ${p.D3}, L1 = ${p.L1}, L2 = ${p.L2}, F = ${fmt(p.F)} × 45° (alles in mm). Die Variante soll total ${l(`L = ${p.L1 + p.L2 + p.L3} mm`)} lang werden.<br>ges.: a) Eingabe für L3, b) ⌀ der Stirnfläche ganz rechts nach der Fase, c) Höhe des Absatzes zwischen D1 und D2`,
+    text: (p) => `Der Bolzen ist ein <b>parametrisches 3D-Modell</b>: Du tippst nur die Masse ein, das Modell baut sich neu auf. Im Buch heisst das Variantentechnik.<br>geg.: D1 = ${p.D1}, D2 = ${p.D2}, D3 = ${p.D3}, L1 = ${p.L1}, L2 = ${p.L2}, F = ${fmt(p.F)} × 45° (alles in mm). Die Variante soll total ${l(`L = ${p.L1 + p.L2 + p.L3} mm`)} lang werden.<br>ges.: a) Eingabe für L3, b) ⌀ der Stirnfläche ganz rechts nach der Fase, c) Höhe des Absatzes zwischen D1 und D2`,
     asks: (p) => [ganz('a) L3', p.L3), { k: 'b) ⌀ der Stirnfläche', unit: 'mm', v: p.D3 - 2 * p.F, exakt: true }, ganz('c) Absatzhöhe', (p.D1 - p.D2) / 2)],
     fehler: (p) => [{ ask: 1, v: p.D3 - p.F, msg: 'Die Fase nimmt auf beiden Seiten etwas weg. Zieh 2 · F ab.' }, { ask: 2, v: p.D1 - p.D2, msg: 'Das ist der Unterschied der Durchmesser. Der Absatz ist halb so hoch.' }],
     tipps: () => ['L1, L2 und L3 liegen hintereinander. Zusammen geben sie die ganze Länge.', 'Bei 45° ist die Fase gleich breit wie hoch. Sie ist oben und unten.', 'Durchmesser zählen immer beide Seiten. Eine Seite ist die Hälfte.'],
@@ -151,80 +173,83 @@ export const AUFGABEN: Task[] = [
     loesungsbild: (p) => B.bolzen(p, { gesamt: `${p.L1 + p.L2 + p.L3}` }),
   }),
   task({
-    id: 'cc5', karte: 'system', stufe: 3, familie: 'rechnen', src: `${TD('197')}, eigene Aufgabe`,
-    title: 'Makro einfügen: Wo endet die Schraube?',
-    gen: () => ({ x: rng(20, 30, 5), y: rng(20, 30, 5), w: pick([30, 45, 60]), l: rng(30, 45, 5), o: ord(1) }),
-    draw: (p) => B.makro(p),
-    text: (p) => `Du holst eine Schraube M10 × ${p.l} als Makro aus der Bibliothek. Das System legt den <b>Basispunkt</b> des Makros auf den <b>Einfügepunkt</b> E (${p.x} | ${p.y}) und dreht die Schraube um ${v(`${p.w}°`)}.<br>ges.: a) und b) Koordinaten vom Schraubenende, c) Was passiert, wenn der Basispunkt am Schraubenende statt unter dem Kopf liegt?`,
-    asks: (p) => { const a = (p.w * Math.PI) / 180; return [
-      { k: 'a) X', unit: 'mm', v: p.x + p.l * Math.cos(a), d: 1 }, { k: 'b) Y', unit: 'mm', v: p.y + p.l * Math.sin(a), d: 1 },
-      wahl('c) Falscher Basispunkt', p.o[0], 'Das Schraubenende liegt auf E, der Kopf liegt zu weit unten links.', [
-        ['Die Schraube liegt genau gleich, nur die Drehung ist umgekehrt.', 'Der Winkel bleibt gleich. Verschoben ist die ganze Schraube.'],
-        ['Der Kopf liegt auf E, das Schraubenende liegt zu weit oben rechts.', 'So liegt die Schraube mit dem richtigen Basispunkt.'],
-        ['Die Schraube wird kürzer, weil der Kopf nicht mehr mitzählt.', 'Der Basispunkt ändert nur die Lage, nie die Grösse.']]),
+    id: 'cc5', karte: 'system', stufe: 3, familie: 'kette', src: HEUTE('197 (Makro)'),
+    title: 'Baugruppe: Schraube richtig verknüpfen',
+    gen: () => ({ l: pick([45, 50, 60]), t: pick([15, 20, 25]), n: mischen(['A', 'B', 'C', 'D']), o: ord(3) }),
+    draw: (p) => B.einbau({ l: p.l, t: p.t, namen: p.n }),
+    text: (p) => `Du holst eine Schraube M10 × ${p.l} aus der Normteil-Bibliothek und baust sie in die Baugruppe ein. Sie schwebt noch neben der Platte (im Schnitt). Zwei <b>Verknüpfungen</b> legen sie fest.<br>«Konzentrisch» heisst: gleiche Achse. «Deckungsgleich» heisst hier: Die Flächen liegen aufeinander.`,
+    asks: (p) => { const paar = (a: number, b: number) => [p.n[a], p.n[b]].sort().join(' und '); return [
+      wahl('a) konzentrisch', p.o[0], paar(0, 2), [[paar(1, 3), 'Das sind zwei ebene Flächen. Konzentrisch braucht zwei Achsen.'], [paar(0, 3), 'Eine Achse und eine Fläche können nicht konzentrisch sein.'], [paar(1, 2), 'Eine Fläche und eine Achse können nicht konzentrisch sein.']]),
+      wahl('b) deckungsgleich', p.o[1], paar(1, 3), [[paar(0, 2), 'Das sind die zwei Achsen. Sie gehören zu a).'], [paar(0, 3), 'Die Achse steht senkrecht auf der Platte. Sie kann nicht darauf liegen.'], [paar(1, 2), 'Die Auflage soll auf die Platte, nicht auf die Lochachse.']]),
+      wahl('c) Was bleibt frei?', p.o[2], 'Drehen um die eigene Achse', [['Schieben längs der Achse', 'Das sperrt «deckungsgleich»: Der Kopf liegt auf.'], ['Schieben quer zur Achse', 'Das sperrt «konzentrisch»: Die Achsen liegen aufeinander.'], ['Kippen gegen die Platte', 'Das sperrt «konzentrisch»: Die Achsen haben die gleiche Richtung.']]),
+      ganz('d) So weit steht die Schraube unten vor', p.l - p.t),
     ]; },
-    fehler: (p) => { const a = (p.w * Math.PI) / 180, X = p.x + p.l * Math.cos(a), Y = p.y + p.l * Math.sin(a); return [
-      ...(p.w === 45 ? [] : [{ ask: 0, v: p.x + p.l * Math.sin(a), msg: 'Der waagrechte Teil liegt am Winkel an: Nimm den Kosinus.' }, { ask: 1, v: p.y + p.l * Math.cos(a), msg: 'Der senkrechte Teil liegt dem Winkel gegenüber: Nimm den Sinus.' }].filter((f, i) => Math.abs(f.v - (i ? Y : X)) > 1.5)),
-      { ask: 0, v: +(p.l * Math.cos(a)).toFixed(3), msg: 'Das ist nur der Weg ab E. Zähle die X-Koordinate von E dazu.' }]; },
-    tipps: () => ['Die Länge der Schraube zählt ab der Auflage unter dem Kopf. Dort liegt auch der Basispunkt.', 'Zeichne ein rechtwinkliges Dreieck: Die Schraube ist die Hypotenuse.', 'Zum Schluss die Koordinaten von E dazuzählen.'],
-    loesung: (p) => { const a = (p.w * Math.PI) / 180; return ['X = x_E + l · cos α', `a) X = ${p.x} + ${p.l} · cos ${p.w}° = <b>${fmt(p.x + p.l * Math.cos(a), 1)} mm</b>`, 'Y = y_E + l · sin α', `b) Y = ${p.y} + ${p.l} · sin ${p.w}° = <b>${fmt(p.y + p.l * Math.sin(a), 1)} mm</b>`, 'c) Das System legt immer den Basispunkt auf E. Liegt er am Schraubenende, kommt das Ende auf E.']; },
-    loesungsbild: (p) => B.makro(p, true),
+    fehler: (p) => [{ ask: 3, v: p.l, msg: 'Das ist die ganze Länge ab dem Kopf. Ein Teil steckt in der Platte.' }],
+    tipps: () => ['Suche zuerst die zwei Achsen. Es sind die Strichpunktlinien.', 'Womit liegt die Schraube auf? Und worauf?', 'Kannst du die Schraube im Loch noch drehen, wenn der Kopf aufliegt?'],
+    loesung: (p) => { const paar = (a: number, b: number) => [p.n[a], p.n[b]].sort().join(' und '); return [`a) <b>${paar(0, 2)}</b>: Schraubenachse und Lochachse`, `b) <b>${paar(1, 3)}</b>: Auflage unter dem Kopf und Oberseite der Platte`, 'c) Nur das Drehen bleibt frei. Bei einer Schraube stört das nicht.', 'x = l − t', `d) x = ${p.l} − ${p.t} = <b>${p.l - p.t} mm</b>`, 'Im Buch heisst ein fertiges Element aus der Bibliothek «Makro». In 2D setzt man es mit einem Basispunkt ein.']; },
+    loesungsbild: (p) => B.einbau({ l: p.l, t: p.t, namen: p.n }, true),
   }),
 
   // ---------- Modelle und Datentransfer ----------
   task({
-    id: 'cc6', karte: 'modelle', stufe: 1, familie: 'bild', src: `${TD('199–200')}, eigener Körper`,
+    id: 'cc6', karte: 'modelle', stufe: 1, familie: 'bild', src: `${TD('199–200')}, eigener Körper; Fachkunde Metall S. 644`,
     title: 'Welches Rechnermodell ist das?',
-    gen: () => ({ m: rng(0, 3, 1), o: ord(1) }),
+    gen: () => { const m = rng(0, 3, 1); return { m, s: pick(LAGE.map((_, j) => j).filter((j) => LAGE[j][1] !== m)), o: ord(1) }; },
     draw: (p) => B.modell(MO[p.m]),
-    text: (p) => `Ein Klotz mit Stufe und Bohrung ist im Computer gespeichert.${p.m > 1 ? ' Das linke Ende ist weggeschnitten, damit du hineinsiehst.' : ''}`,
+    text: (p) => `Ein Klotz mit Stufe und Bohrung ist im Computer gespeichert.${p.m > 1 ? ' Das linke Ende ist weggeschnitten, damit du hineinsiehst.' : ''}<br>c) Ein anderes Modell: ${LAGE[p.s][0]} Welche Modellart ist das?`,
     asks: (p) => [
-      fest('a) Modellart', MO_NAME, p.m, (i) => `So sieht es hier nicht aus. ${MO_WARUM[i]}`),
+      fest('a) Modellart im Bild', MO_NAME, p.m, (i) => `So sieht es hier nicht aus. ${MO_WARUM[i]}`),
       wahl('b) Was gilt für dieses Modell?', p.o[0], MO_EIG[p.m], MO_EIG.map((e, i): [string, string] => [e, `Das gilt für das ${MO_NAME[i]}.`]).filter((_, i) => i !== p.m)),
+      fest('c) Modellart im Text', MO_NAME, LAGE[p.s][1], (i) => `Passt nicht. ${MO_WARUM[i]}`),
     ],
-    tipps: () => ['Flach oder räumlich?', 'Siehst du die hinteren Kanten? Dann ist nichts da, was sie verdeckt.', 'Schau die Schnittfläche an: Ist sie leer oder gefüllt?'],
-    loesung: (p) => [`a) ${MO_WARUM[p.m]}`, `b) ${MO_EIG[p.m]}`],
+    tipps: () => ['Flach oder räumlich?', 'Siehst du die hinteren Kanten? Dann ist nichts da, was sie verdeckt.', 'Nur Linien: Kantenmodell. Dünne Haut: Flächenmodell. Volles Material: Volumenmodell.'],
+    loesung: (p) => [`a) ${MO_WARUM[p.m]}`, `b) ${MO_EIG[p.m]}`, `c) ${MO_NAME[LAGE[p.s][1]]}. ${LAGE[p.s][2]}`, 'Heute konstruiert man neue Teile meistens als 3D-Volumenmodell. Zeichnung und Stückliste leitet man daraus ab.'],
   }),
   task({
-    id: 'cc7', karte: 'modelle', stufe: 2, familie: 'waswaere', src: `${TD('199–200')}, eigene Beispiele`,
-    title: 'Aus der Situation auf das Modell schliessen',
-    gen: () => ({ s: mischen([0, 1, 2, 3]).slice(0, 3).map((i) => pick(LAGE.map((_, j) => j).filter((j) => LAGE[j][1] === i))) }),
-    draw: () => B.modelle3(['draht', 'flaeche', 'volumen']),
-    text: (p) => `Drei Lernende erzählen von ihrem CAD-Modell. Das Bild zeigt drei räumliche Modellarten. Welche Modellart passt zu jeder Situation? (Auch 2D ist möglich.)${p.s.map((x, n) => `<br><b>${'abc'[n]})</b> ${LAGE[x][0]}`).join('')}`,
-    asks: (p) => p.s.map((x, n) => fest(`${'abc'[n]}) Modellart`, MO_NAME, LAGE[x][1], (i) => `Passt nicht. ${MO_WARUM[i]}`)),
-    tipps: () => ['Hängen die Ansichten zusammen? Sonst ist es 2D.', 'Nur Linien: Kantenmodell. Dünne Haut: Flächenmodell. Volles Material: Volumenmodell.', 'Der Schnitt verrät es: ohne Schraffur kein Material.'],
-    loesung: (p) => p.s.map((x, n) => `${'abc'[n]}) ${MO_NAME[LAGE[x][1]]}. ${LAGE[x][2]}`),
+    id: 'cc7', karte: 'modelle', stufe: 2, familie: 'waswaere', src: `${HEUTE('199')}; Fachkunde Metall S. 644; Tabellenbuch Metall S. 298`,
+    title: 'Zapfen geändert: Was zieht nach?',
+    gen: () => { const a = pick([16, 20, 25]); return { a, n: a + pick([2, 4]), q: rng(0, 1, 1), o: ord(3) }; },
+    draw: (p) => B.verknuepft(p.a, p.n),
+    text: (p) => `Du änderst den Zapfen im 3D-Modell von ${l(`⌀${p.a}`)} auf ${l(`⌀${p.n}`)} und speicherst. Zeichnung und Baugruppe sind im CAD mit dem Modell verknüpft. STEP und PDF hast du letzte Woche exportiert.<br>b) Die Zeichnung war im PDM schon freigegeben (Version A). PDM ist die Datenverwaltung mit Versionen und Freigabe.<br>c) ${FOLGE[p.q].q(p.a, p.n)}`,
+    asks: (p) => [
+      wahl('a) Was passt sich nach dem Aktualisieren an?', p.o[0], 'Zeichnung und Baugruppe', [['PDF und STEP-Datei', 'Exportierte Dateien sind Kopien. Man muss sie neu exportieren.'], ['Zeichnung und PDF', 'Die Zeichnung stimmt. Das PDF ist aber eine alte Kopie.'], ['Baugruppe und STEP-Datei', 'Die Baugruppe stimmt. Die STEP-Datei ist aber eine alte Kopie.']]),
+      wahl('b) Wie gehst du vor?', p.o[1], 'neue Version anlegen, prüfen, freigeben', [['Version A ändern, ohne neue Freigabe', 'Dann gibt es zwei verschiedene Zeichnungen mit dem gleichen Namen.'], ['Kopie auf dem Desktop ändern, verschicken', 'Dann weiss niemand mehr, welche Zeichnung gilt.'], ['Version A löschen, Zeichnung neu anlegen', 'Alte Versionen behält man. Vielleicht hat man damit schon Teile gefertigt.']]),
+      wahl(`c) ${FOLGE[p.q].k}`, p.o[2], FOLGE[p.q].r, FOLGE[p.q].f),
+    ],
+    tipps: () => ['Verknüpft heisst: Die Datei holt sich die Form immer aus dem Modell.', 'Exportiert heisst: Es ist eine Kopie vom alten Stand.', 'Alle müssen sehen, welche Version gilt.'],
+    loesung: (p) => ['a) Zeichnung und Baugruppe ziehen nach. STEP und PDF bleiben alt, bis du sie neu exportierst.', 'b) Neue Version anlegen, ändern, prüfen und freigeben. Version A bleibt gespeichert.', `c) ${gross(FOLGE[p.q].r)}. ${FOLGE[p.q].g}`, 'Beim 2D-Kantenmodell zieht nichts nach: Dort ändert man jede Ansicht einzeln.'],
+    loesungsbild: (p) => B.verknuepft(p.a, p.n, true),
   }),
   task({
     id: 'cc8', karte: 'modelle', stufe: 2, familie: 'kette', src: `${TD('200')}, eigener Körper`,
     title: 'Volumen mit der Subtraktionsmethode',
     gen: () => ({ L: pick([60, 70, 80]), T: pick([30, 40]), H: pick([40, 50]), a: pick([30, 40]), c: pick([10, 20]), d: pick([16, 20]) }),
     draw: (p) => B.subtraktion(p),
-    text: (p) => `Das System nimmt einen Quader und zieht zwei Körper ab: zuerst einen Zylinder ⌀${p.d}, dann einen kleinen Quader. Alle Masse in mm.<br>ges.: a) Volumen vom grossen Quader, b) Volumen vom fertigen Körper, c) Du baust denselben Körper mit der <b>Additionsmethode</b>: links ein Quader mit ${p.a} mm Länge, rechts ein zweiter. Wie lang wird der zweite?`,
+    text: (p) => `Im 3D-Volumenmodell entsteht das Teil aus einem Quader. Davon werden zwei Körper abgezogen: zuerst ein Zylinder ⌀${p.d}, dann ein kleiner Quader. Alle Masse in mm.<br>ges.: a) Volumen vom grossen Quader, b) Volumen vom fertigen Körper, c) Du baust den Körper zuerst aus zwei Quadern auf (<b>Additionsmethode</b>). Der linke ist ${p.a} mm lang. Wie lang wird der rechte?`,
     asks: (p) => { const V1 = (p.L * p.T * p.H) / 1000, V = V1 - (Math.PI * p.d ** 2 * (p.H - p.c)) / 4000 - (p.a * p.T * p.c) / 1000; return [{ k: 'a) V_1', unit: 'cm³', v: V1, exakt: true }, { k: 'b) V', unit: 'cm³', v: V, d: 1 }, ganz('c) Länge', p.L - p.a)]; },
     fehler: (p) => [{ ask: 1, v: (p.L * p.T * p.H - p.a * p.T * p.c) / 1000, msg: 'Die Bohrung fehlt noch. Zieh auch den Zylinder ab.' }],
     tipps: () => ['Rechne in cm³: 1 cm³ = 1000 mm³. Im Kopf geht es mit Zentimetern leichter.', 'Der Zylinder ist nur so hoch wie der Klotz an der tiefen Stelle.', 'Zusammen müssen die zwei Quader wieder die ganze Länge geben.'],
     loesung: (p) => { const V1 = (p.L * p.T * p.H) / 1000, V2 = (Math.PI * p.d ** 2 * (p.H - p.c)) / 4000, V3 = (p.a * p.T * p.c) / 1000; return ['V = V_1 − V_2 − V_3', `a) V_1 = ${p.L / 10} · ${p.T / 10} · ${p.H / 10} = <b>${fmt(V1)} cm³</b>`, `Zylinder: V_2 = π · ${fmt(p.d / 10)}² : 4 · ${(p.H - p.c) / 10} = ${fmt(V2, 2)} cm³`, `Kleiner Quader: V_3 = ${p.a / 10} · ${p.T / 10} · ${p.c / 10} = ${fmt(V3)} cm³`, `b) V = ${fmt(V1)} − ${fmt(V2, 2)} − ${fmt(V3)} = <b>${fmt(V1 - V2 - V3, 1)} cm³</b>`, `c) ${p.L} − ${p.a} = <b>${p.L - p.a} mm</b>. Beide Wege geben denselben Körper.`]; },
   }),
   task({
-    id: 'cc9', karte: 'modelle', stufe: 3, familie: 'fehler', src: `${TD('200–201')}, eigene Aufgabe`,
+    id: 'cc9', karte: 'modelle', stufe: 3, familie: 'fehler', src: `${TD('200–201')}, eigene Aufgabe; «Feature»: heutiger Stand`,
     title: 'Die Bohrung geht nicht durch',
     gen: () => ({ f: rng(0, 1, 1), l: pick([50, 60]), t: pick([12, 15]), D: pick([30, 34]), h: pick([18, 25]), d: pick([12, 16]), o: ord(2) }),
     draw: (p) => B.zapfenplatte(p),
-    text: (p) => `So soll das Teil aussehen: eine Platte (${l(`${p.t} mm`)} dick) mit einem Zapfen (${l(`${p.h} mm`)} hoch) und einer Bohrung ⌀${p.d} durch <b>beides</b>. Eine Lernende baut es so auf:<br>${p.f
+    text: (p) => `So soll das Teil aussehen: eine Platte (${l(`${p.t} mm`)} dick) mit einem Zapfen (${l(`${p.h} mm`)} hoch) und einer Bohrung ⌀${p.d} durch <b>beides</b>. Im 3D-CAD ist jeder Bauschritt ein <b>Feature</b>. Eine Lernende hat diese Reihenfolge:<br>${p.f
       ? `1. Platte (+)<br>2. Zapfen auf die Platte (+)<br>3. Bohrung von oben, ${p.h} mm tief (−)`
       : '1. Platte (+)<br>2. Bohrung durch die Platte (−)<br>3. Zapfen als voller Zylinder auf die Platte (+)'}<br>Die Bohrung geht nicht durch das ganze Teil.`,
     asks: (p) => {
-      const F: [string, string][] = [['Die Bohrung endet auf der Platte.', 'Dafür müsste sie von oben kommen und nur so tief sein wie der Zapfen.'], ['Die Bohrung endet unter dem Zapfen.', 'Dafür müsste der volle Zapfen erst nach der Bohrung dazukommen.']];
+      const F: [string, string][] = [['Die Bohrung endet mitten in der Platte.', 'Schritt 2 bohrt ganz durch die Platte.'], ['Die Bohrung endet unter dem Zapfen.', 'Dafür müsste der volle Zapfen erst nach der Bohrung dazukommen.']];
       const N: [string, string][] = [['Den Zapfen vor der Bohrung aufsetzen', 'Das ist hier schon so. Die Tiefe stimmt nicht.'], ['Die Bohrung bis unten durch führen', 'Die Bohrung geht schon ganz durch die Platte. Der volle Zapfen kommt aber erst danach.']];
       return [
         wahl('a) Was ist passiert?', p.o[0], F[p.f ? 0 : 1][0], [F[p.f ? 1 : 0], ['Die Bohrung fehlt im ganzen Teil.', 'Ein Stück der Bohrung ist da. Überlege, in welchem Teil.'], ['Die Bohrung hat zu viel Durchmesser.', 'Der Durchmesser stimmt. Es geht um Tiefe und Reihenfolge.']]),
-        wahl('b) Was änderst du?', p.o[1], N[p.f ? 1 : 0][0], [N[p.f ? 0 : 1], ['Die Platte als letztes Teil anfügen', 'Dann wäre die Bohrung in der Platte wieder gefüllt.'], ['Den Zapfen mit Minus verknüpfen', 'Minus nimmt Material weg. Der Zapfen soll aber stehen.']]),
+        wahl('b) Was änderst du?', p.o[1], N[p.f ? 1 : 0][0], [N[p.f ? 0 : 1], ['Die Platte erst am Schluss anfügen', 'Dann wäre die Bohrung in der Platte wieder gefüllt.'], ['Den Zapfen mit Minus verknüpfen', 'Minus nimmt Material weg. Der Zapfen soll aber stehen.']]),
         ganz('c) Tiefe der Bohrung von oben', p.t + p.h),
       ];
     },
     fehler: (p) => [{ ask: 2, v: p.h, msg: 'So tief ist nur der Zapfen. Die Bohrung muss auch durch die Platte.' }],
-    tipps: () => ['Das System arbeitet die Liste von oben nach unten ab.', 'Plus füllt Material auf, auch dort, wo vorher ein Loch war.', 'Eine Durchgangsbohrung muss durch Zapfen und Platte.'],
+    tipps: () => ['Das CAD arbeitet die Features von oben nach unten ab.', 'Plus füllt Material auf, auch dort, wo vorher ein Loch war.', 'Eine Durchgangsbohrung muss durch Zapfen und Platte.'],
     loesung: (p) => [p.f ? `a) Die Bohrung ist nur ${p.h} mm tief. Sie endet auf der Platte.` : 'a) Der volle Zapfen kommt nach der Bohrung. Er deckt das Loch oben zu.', p.f ? 'b) Die Bohrung muss bis unten durch gehen.' : 'b) Zuerst Platte und Zapfen (+), dann die Bohrung (−).', 't = h_Zapfen + h_Platte', `c) t = ${p.h} + ${p.t} = <b>${p.h + p.t} mm</b>`],
     loesungsbild: (p) => B.zapfenSchnitt(p, p.f),
   }),
@@ -238,24 +263,38 @@ export const AUFGABEN: Task[] = [
       wahl('d) Warum die Mitte?', p.o[0], 'Abweichungen sind nach beiden Seiten erlaubt.', [['Die Maschine kann nur die Mitte anfahren.', 'Sie fährt jedes Mass an, das programmiert ist.'], ['Der Fräser wird dadurch weniger abgenützt.', 'Der Verschleiss hängt nicht von der Lage der Kontur ab.'], ['Auf der Zeichnung stehen dann kürzere Zahlen.', 'Die Zahlen werden sogar länger, zum Beispiel 59,95.']])]; },
     fehler: (p) => { const t = TOL[p.i]; return [{ ask: 0, v: t.B[0], msg: 'Das Nennmass liegt am Rand oder ausserhalb der Toleranz. Nimm die Mitte.' }, { ask: 1, v: t.N[0], msg: 'Das Nennmass liegt am Rand oder ausserhalb der Toleranz. Nimm die Mitte.' }]; },
     tipps: () => ['Rechne Höchstmass und Mindestmass aus. Die Mitte liegt genau dazwischen.', 'Kürzer: die beiden Abmasse zusammenzählen, halbieren und zum Nennmass zählen.', 'Bei ± liegt die Mitte genau auf dem Nennmass.'],
-    loesung: (p) => { const t = TOL[p.i], z = (n: string, a: number[]) => `${n}) ${tolText(a)}: Mitte = (${fmt(a[0] + a[1], 2)} + ${fmt(a[0] + a[2], 2)}) : 2 = <b>${fmt(mitteTol(a), 2)} mm</b>`; return ['M = (G_o + G_u) : 2', z('a', t.B), z('b', t.N), z('c', t.H), 'd) Die Maschine arbeitet nie ganz genau. Von der Mitte aus ist auf beiden Seiten gleich viel Platz.']; },
+    loesung: (p) => { const t = TOL[p.i], z = (n: string, a: number[]) => `${n}) ${tolText(a)}: Mitte = (${fmt(a[0] + a[1], 2)} + ${fmt(a[0] + a[2], 2)}) : 2 = <b>${fmt(mitteTol(a), 2)} mm</b>`; return ['M = (G_o + G_u) : 2', z('a', t.B), z('b', t.N), z('c', t.H), 'd) Die Maschine arbeitet nie ganz genau. Von der Mitte aus ist auf beiden Seiten gleich viel Platz.', 'In der Praxis: Mit der Fertigung absprechen, ob das Modell in der Mitte oder auf dem Nennmass liegt.']; },
     loesungsbild: (p) => { const t = TOL[p.i], z = (a: number[]) => fmt(mitteTol(a), 2); return B.kontur({ B: z(t.B), N: z(t.N), H: z(t.H) }); },
   }),
   task({
-    id: 'cc11', karte: 'modelle', stufe: 2, familie: 'fehler', src: `${TD('196, 202')}, eigene Aufgabe`,
+    id: 'cc11', karte: 'modelle', stufe: 2, familie: 'fehler', src: `${TD('196, 202')}, eigene Aufgabe; DXF für Laser: heutiger Stand`,
     title: 'Der Laser schneidet die Masslinien mit',
     gen: () => ({ k: rng(6, 14, 1), m: rng(8, 20, 1), u: rng(2, 6, 1), r: pick([4, 9]), o: ord(2) }),
     draw: (p) => B.tabelle('Übergebene Datei «Deckblech»', [{ t: 'Ebene', w: 110 }, { t: 'Inhalt', w: 300, l: true }, { t: 'Elemente', w: 120 }], [['1', 'Kontur', `${p.k}`], ['2', 'Masslinien, Masshilfslinien', `${p.m}`], ['3', 'Mittellinien, Gewinde', `${p.u}`], ['4', 'Rahmen, Schriftfeld', `${p.r}`]]),
-    text: () => 'Ein Deckblech wird mit dem Laser geschnitten. Die Maschine schneidet auch entlang der Masslinien und des Rahmens. Die Tabelle zeigt, was in der übergebenen Datei steckt.<br>ges.: a) Wie viele Elemente braucht der Laser? b) Wie viele sind zu viel? c) Was war der Fehler? d) Was ist beim Zeichnen die Voraussetzung, damit die Übergabe klappt?',
+    text: () => 'Ein Deckblech wird mit dem Laser geschnitten. Du hast die Zeichnung als DXF-Datei geschickt. Die Maschine schneidet auch entlang der Masslinien und des Rahmens. Die Tabelle zeigt, was in der übergebenen Datei steckt.<br>ges.: a) Wie viele Elemente braucht der Laser? b) Wie viele sind zu viel? c) Was war der Fehler? d) Was ist beim Zeichnen die Voraussetzung, damit die Übergabe klappt?',
     asks: (p) => [
       ganz('a) nötig', p.k, 'Elemente'), ganz('b) zu viel', p.m + p.u + p.r, 'Elemente'),
-      wahl('c) Fehler', p.o[0], 'Es wurden alle Ebenen übergeben statt nur die Kontur.', [['Es wurde ein 3D-Modell übergeben statt einer Zeichnung.', 'In der Tabelle stehen die Ebenen einer Zeichnung.'], ['Es wurde die Kontur auf eine eigene Ebene gelegt.', 'Genau das ist richtig. Es hilft beim Übergeben.'], ['Es wurde die Kontur in der Toleranzmitte gezeichnet.', 'Das ist richtig und hat mit den Masslinien nichts zu tun.']]),
+      wahl('c) Fehler', p.o[0], 'Es wurden alle Ebenen übergeben statt nur die Kontur.', [['Es wurde ein 3D-Modell statt der Zeichnung übergeben.', 'In der Tabelle stehen die Ebenen einer Zeichnung.'], ['Es wurde die Kontur auf eine eigene Ebene gelegt.', 'Genau das ist richtig. Es hilft beim Übergeben.'], ['Es wurde die Kontur in der Toleranzmitte gezeichnet.', 'Das ist richtig und hat mit den Masslinien nichts zu tun.']]),
       wahl('d) Voraussetzung', p.o[1], 'Die Kontur hat eine eigene Ebene.', [['Die Bemassung liegt über der Kontur.', 'Dann bekommt man die beiden nicht getrennt.'], ['Alle Linien haben die gleiche Farbe.', 'Die Farbe allein trennt nichts. Es braucht Ebenen.'], ['Der Rahmen gehört zur Kontur.', 'Der Rahmen gehört zum Blatt und auf eine andere Ebene.']]),
     ],
     fehler: (p) => [{ ask: 0, v: p.k + p.m + p.u + p.r, msg: 'Das sind alle Elemente. Der Laser soll aber nur die Kontur fahren.' }],
     tipps: () => ['Welche Linien gibt es am echten Blech, welche nur auf der Zeichnung?', 'Der Laser weiss nicht, was eine Masslinie ist. Er fährt alles ab.', 'Zähle alle Ebenen zusammen, die nicht zum Blech gehören.'],
     loesung: (p) => ['n_zuviel = n_2 + n_3 + n_4', `a) Nur Ebene 1: <b>${p.k} Elemente</b>`, `b) ${p.m} + ${p.u} + ${p.r} = <b>${p.m + p.u + p.r} Elemente</b> zu viel`, 'c) Alle Ebenen wurden übergeben. Richtig ist nur die Kontur.', 'd) Kontur auf eine eigene Ebene, alles andere auf andere Ebenen. Dazu müssen die Daten exakt und vollständig sein.'],
     loesungsbild: (p) => B.tabelle('Richtige Übergabe', [{ t: 'Ebene', w: 110 }, { t: 'Inhalt', w: 300, l: true }, { t: 'Elemente', w: 120 }], [['1', 'Kontur', `${p.k}`]], { hl: [0] }),
+  }),
+  task({
+    id: 'cc16', karte: 'modelle', stufe: 2, familie: 'waswaere', src: `${HEUTE('203')}; STL: Fachkunde Metall S. 261`,
+    title: 'Welches Format für welchen Zweck?',
+    gen: () => ({ k: mischen([0, 1, 2, 3]), v: rng(0, 1, 1), q: rng(0, FO_FRAGE.length - 1, 1), o: ord(1) }),
+    draw: (p) => B.formate(p.k.map((i) => FORMAT[i].i)),
+    text: (p) => `Das Bild zeigt den Inhalt von vier Dateien (A bis D). Welches Format nimmst du für welchen Zweck?${p.k.slice(0, 3).map((i, n) => `<br><b>${'abc'[n]})</b> Bild ${'ABCD'[n]}: ${FORMAT[i].lage[p.v]}`).join('')}<br><b>d)</b> ${FO_FRAGE[p.q].q}`,
+    asks: (p) => [
+      ...p.k.slice(0, 3).map((i, n) => fest(`${'abc'[n]}) Format`, FORMAT.map((f) => f.n), i, (j) => `Passt hier nicht. ${FORMAT[j].was}`)),
+      wahl(`d) ${FO_FRAGE[p.q].k}`, p.o[0], FO_FRAGE[p.q].r, FO_FRAGE[p.q].f),
+    ],
+    tipps: () => ['Schau, was in der Datei steckt: Körper, flache Linien, Dreiecke oder ein fertiges Blatt.', 'Exakter 3D-Körper für andere Systeme: STEP. Flache Kontur: DXF.', '3D-Druck: Netz aus Dreiecken. Nur ansehen: PDF.'],
+    loesung: (p) => [...p.k.slice(0, 3).map((i, n) => `${'abc'[n]}) <b>${FORMAT[i].n}</b>: ${FORMAT[i].was.replace(/^[^:]+: /, '')}`), `d) ${gross(FO_FRAGE[p.q].r)}.`, 'Das Buch nennt als Beispiel nur DXF. Für 3D-Modelle nimmt man heute STEP. IGES ist älter und wird kaum mehr neu verwendet.'],
+    loesungsbild: (p) => B.formate(p.k.map((i) => FORMAT[i].i), Object.fromEntries(FORMAT.map((f) => [f.i, f.n])) as Record<B.Inhalt, string>),
   }),
 
   // ---------- Arbeitsplanung ----------

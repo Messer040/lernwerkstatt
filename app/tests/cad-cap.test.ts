@@ -11,9 +11,9 @@ const klausur = cadCap.aufgaben.filter((t) => t.karte === 'klausur');
 const punkte = (t: string) => Number(/\((\d+) P\)$/.exec(t)?.[1] ?? NaN);
 
 describe('Kapitel cadcap', () => {
-  it('steht im Fach Zeichnungstechnik, 15 Aufgaben und Klausur', () => {
+  it('steht im Fach Zeichnungstechnik, 16 Aufgaben und Klausur', () => {
     expect(FAECHER.find((f) => f.id === 'zeichnung')!.kapitel).toContain(cadCap);
-    expect(cadCap.aufgaben.length - klausur.length).toBe(15);
+    expect(cadCap.aufgaben.length - klausur.length).toBe(16);
   });
   it('IDs kommen im Tool nur einmal vor', () => {
     const alle = FAECHER.flatMap((f) => f.kapitel.flatMap((k) => k.aufgaben.map((t) => t.id)));
@@ -38,9 +38,20 @@ describe('Kapitel cadcap: Werte', () => {
     const x = a('cc4', { D1: 40, D2: 30, D3: 10, L1: 20, L2: 25, L3: 30, F: 2 });
     expect(x.map((y) => y.v)).toEqual([30, 6, 5]);
   });
-  it('cc5: E (20 | 30), 30°, l = 40: X = 54,6, Y = 50', () => {
-    const x = a('cc5', { x: 20, y: 30, w: 30, l: 40, o });
-    expect(x[0].v).toBeCloseTo(54.641, 2); expect(x[1].v).toBeCloseTo(50, 6);
+  it('cc5: Verknüpfungen: Achse zu Achse, Fläche zu Fläche, Überstand l − t', () => {
+    const p = { l: 50, t: 20, n: ['C', 'A', 'B', 'D'], o }, x = a('cc5', p);
+    expect([0, 1, 2].map((i) => x[i].opts![x[i].a!])).toEqual(['B und C', 'A und D', 'Drehen um die eigene Achse']); expect(x[3].v).toBe(30);
+    expect(new Set(x[0].opts).size).toBe(4); expect(new Set(x[1].opts).size).toBe(4);
+  });
+  it('cc7: Verknüpftes zieht nach, Exportiertes nicht', () => {
+    const x = a('cc7', { a: 20, n: 22, q: 0, o }); expect(x[0].opts![x[0].a!]).toBe('Zeichnung und Baugruppe');
+  });
+  it('cc16: Jeder Zweck hat das heute übliche Format', () => {
+    const x = a('cc16', { k: [0, 1, 2, 3], v: 0, q: 2, o }); expect(x.map((y) => y.opts![y.a!])).toEqual(['STEP', 'DXF', 'STL / 3MF', 'STEP']);
+    expect(a('cc16', { k: [3, 0, 1, 2], v: 1, q: 1, o })[0].opts![3]).toBe('PDF');
+  });
+  it('Klausur 8: 3D geht über STEP, der Laser bekommt DXF', () => {
+    const x = a('cck8', { q: [1, 2], v: 1, o }); expect(x.map((y) => y.opts![y.a!])).toEqual(['Umwandlung', 'Einlesen', 'DXF']);
   });
   it('cc8: 80 × 40 × 50 minus ⌀20 × 30 minus 40 × 40 × 20', () => {
     const x = a('cc8', { L: 80, T: 40, H: 50, a: 40, c: 20, d: 20 });

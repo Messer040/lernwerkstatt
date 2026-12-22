@@ -75,7 +75,7 @@ export function verbund(o: { marken?: Partial<Record<Pfad, string>>; leer?: stri
     const m = o.marken?.[k];
     pfeil(s, x1, y1, x2, y2, m ? C.V : C.GRAU, m ? 4 : 2.5);
     if (m) {
-      const cx = (x1 + x2) / 2, cy = (y1 + y2) / 2 - (y1 === y2 ? 0 : 4);
+      const cx = (x1 + x2) / 2 + (y1 === y2 ? (y1 === 178 || y1 === 318 ? -20 : 20) : 0), cy = (y1 + y2) / 2 - (y1 === y2 ? 0 : 4); // übereinander liegende Pfeile: Kreise versetzt
       s.append(el('circle', { cx, cy, r: 16, fill: '#fff', stroke: C.V, 'stroke-width': 2.5 }));
       T(s, cx, cy + 7, m, { ...mitte, 'font-weight': 700, 'font-size': 20, fill: C.V });
     }
@@ -354,12 +354,13 @@ export function kontur(m: { B: string; N: string; H: string }): S {
   return gross(s, FS);
 }
 
-// ---------- Datenkonvertierung ----------
-export const KONVERT = ['Zeichnungsdatei', 'Umwandlung', 'Einlesen', 'Zeichnung auf neuem System'] as const;
+// ---------- Modell über eine neutrale Datei in ein anderes CAD bringen ----------
+/** Schritte wie TopDesign S. 203 (dort mit DXF für die 2D-Zeichnung), hier heutiger Stand: STEP für das 3D-Modell. */
+export const KONVERT = ['Datei aus System A', 'Umwandlung', 'Einlesen', 'Modell in System B'] as const;
 /** frage = Nummern der leeren Felder. */
 export function konvert(frage: readonly number[]): S {
   const s = blatt(210, 'Weg der Daten von System A zu System B'), w = 134;
-  const zeilen = [['Zeichnungs-', 'datei'], ['Umwandlung'], ['Einlesen'], ['Zeichnung auf', 'neuem System']];
+  const zeilen = [['Datei aus', 'System A'], ['Umwandlung'], ['Einlesen'], ['Modell in', 'System B']];
   T(s, 77, 26, 'CAD-System A', { ...mitte, fill: C.L, 'font-weight': 600 }); T(s, 563, 26, 'CAD-System B', { ...mitte, fill: C.L, 'font-weight': 600 });
   zeilen.forEach((z, i) => {
     const x = 10 + i * 162, q = frage.includes(i);
@@ -368,8 +369,89 @@ export function konvert(frage: readonly number[]): S {
     else z.forEach((t, j) => T(s, x + w / 2, 87 + (j - (z.length - 1) / 2) * 24, t, mitte));
     if (i < 3) pfeil(s, x + w + 2, 81, x + 160, 81, C.L);
   });
-  for (const [x, a] of [[239, 'z. B. in eine'], [401, 'der']] as const) { pfeil(s, x, 152, x, 122, C.INK, 2); T(s, x, 172, a, mitte); T(s, x, 196, 'DXF-Datei', mitte); }
+  for (const [x, a] of [[239, 'in eine'], [401, 'der']] as const) { pfeil(s, x, 152, x, 122, C.INK, 2); T(s, x, 172, a, mitte); T(s, x, 196, 'STEP-Datei', mitte); }
   return s;
+}
+
+// ---------- Austauschformate: Was steckt in der Datei? ----------
+export type Inhalt = 'koerper' | 'kontur' | 'netz' | 'blatt';
+/** Vier Karten nebeneinander mit Buchstaben. namen: Format unter der Karte (Lösungsbild). */
+export function formate(ks: readonly Inhalt[], namen?: Record<Inhalt, string>): S {
+  const s = blatt(namen ? 232 : 200, 'Inhalt von vier Austauschdateien'), w = 148, pr: P2[] = [[0, 0], [84, 0], [84, 50], [40, 50], [40, 27], [0, 27]];
+  ks.forEach((k, i) => {
+    const x = 8 + i * 158.7, mx = x + w / 2, t: A = { 'stroke-width': 2 };
+    R(s, x, 8, w, 150, { fill: '#fff', stroke: '#9fb2c8', 'stroke-width': 1.5 });
+    if (k === 'koerper' || k === 'netz') {
+      const q = iso(1.04, mx - 20, 143), f = (p: number[][], c: string) => poly(s, p.map((a) => q(a[0], a[1], a[2])), { fill: c, ...t });
+      const T3 = 40, vo = pr.map(([a, z]) => [a, 0, z]);
+      f(vo, VORN); f([[0, 0, 27], [40, 0, 27], [40, T3, 27], [0, T3, 27]], OBEN); f([[40, 0, 50], [84, 0, 50], [84, T3, 50], [40, T3, 50]], OBEN);
+      f([[40, 0, 27], [40, T3, 27], [40, T3, 50], [40, 0, 50]], LINKS); f([[0, 0, 0], [0, T3, 0], [0, T3, 27], [0, 0, 27]], LINKS);
+      // Bohrung: im Körper ein echter Kreis, im Netz ein Vieleck mit Dreiecken
+      const n = k === 'netz' ? 8 : 48, ring = Array.from({ length: n }, (_, j) => [62 + 11 * Math.cos((j * 2 * Math.PI) / n), 0, 25 + 11 * Math.sin((j * 2 * Math.PI) / n)]);
+      f(ring, '#6f8197');
+      if (k === 'netz') {
+        const l3 = (a: number[], b: number[]) => { const [p1, p2] = [q(a[0], a[1], a[2]), q(b[0], b[1], b[2])]; line(s, p1[0], p1[1], p2[0], p2[1], { 'stroke-width': 1 }); };
+        const e = [[84, 0, 25], [84, 0, 50], [62, 0, 50], [40, 0, 50], [40, 0, 27], [40, 0, 0], [62, 0, 0], [84, 0, 0]];
+        ring.forEach((a, j) => { l3(a, e[j]); l3(a, e[(j + 1) % 8]); });
+        l3([40, 0, 27], [40, 0, 0]); l3([0, 0, 0], [40, 0, 27]); l3([0, 0, 27], [40, T3, 27]); l3([40, 0, 50], [84, T3, 50]); l3([40, 0, 27], [40, T3, 50]); l3([0, 0, 0], [0, T3, 27]);
+      }
+    } else if (k === 'kontur') {
+      const X = (a: number) => mx - 57 + a * 1.36, Y = (z: number) => 116 - z * 1.36;
+      poly(s, pr.map(([a, z]) => [X(a), Y(z)]), { fill: 'none', ...t }); s.append(el('circle', { cx: X(62), cy: Y(25), r: 15, fill: 'none', stroke: C.INK, 'stroke-width': 2 }));
+    } else {
+      s.append(el('rect', { x: mx - 62, y: 38, width: 124, height: 90, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
+      s.append(el('rect', { x: mx + 2, y: 110, width: 60, height: 18, fill: '#e7edf5', stroke: C.INK, 'stroke-width': 1.5 }));
+      const X = (a: number) => mx - 40 + a * 0.8, Y = (z: number) => 92 - z * 0.8;
+      poly(s, pr.map(([a, z]) => [X(a), Y(z)]), { fill: 'none', 'stroke-width': 1.8 }); s.append(el('circle', { cx: X(62), cy: Y(25), r: 8.8, fill: 'none', stroke: C.INK, 'stroke-width': 1.8 }));
+      line(s, X(0), Y(0) + 2, X(0), 104, { stroke: C.L }); line(s, X(84), Y(0) + 2, X(84), 104, { stroke: C.L }); line(s, X(0), 101, X(84), 101, { stroke: C.L, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+    }
+    T(s, mx, 188, 'ABCD'[i], { ...mitte, 'font-weight': 700, 'font-size': 24 });
+    if (namen) T(s, mx, 218, namen[k], { ...mitte, 'font-weight': 700, fill: C.M });
+  });
+  return s;
+}
+
+// ---------- Änderung im 3D-Modell: Was hängt daran? ----------
+/** stand: im Lösungsbild. Verknüpfte Dateien ziehen nach (grün), exportierte bleiben alt (orange). */
+export function verknuepft(alt: number, neu: number, loesung = false): S {
+  const s = blatt(300, 'Dateien rund um das 3D-Modell');
+  const box = (x: number, y: number, w: number, a: string, b: string, art: 'modell' | 'link' | 'export') => {
+    const f: A = art === 'modell' ? { fill: '#d6e2f3' } : !loesung ? { fill: '#fff' } : art === 'link' ? { fill: '#e2f1e6', stroke: C.M, 'stroke-width': 3 } : { fill: '#fdebd8', stroke: C.V, 'stroke-width': 3 };
+    R(s, x, y, w, 68, f); T(s, x + w / 2, y + 29, a, { ...mitte, 'font-weight': 700 }); T(s, x + w / 2, y + 54, b, mitte);
+  };
+  const ds = `⌀${loesung ? neu : alt}`, w = 148, xs = [8, 166, 324, 482];
+  for (const [i, x] of xs.entries()) {
+    const link = i < 2, f = !loesung ? C.GRAU : link ? C.M : C.V, m = x + w / 2, st = loesung ? (link ? 300 : 340) : 320;
+    s.append(el('polyline', { points: `${st},78 ${st},118 ${m},118 ${m},162`, fill: 'none', stroke: f, 'stroke-width': 2.5, ...(loesung && !link ? { 'stroke-dasharray': '9 5' } : {}) }));
+    pfeil(s, m, 160, m, 186, f, 2.5);
+  }
+  box(210, 10, 220, '3D-Modell «Zapfen»', `⌀${alt} → ⌀${neu}`, 'modell');
+  box(xs[0], 188, w, 'Zeichnung', ds, 'link'); box(xs[1], 188, w, 'Baugruppe', ds, 'link'); box(xs[2], 188, w, 'STEP-Datei', `⌀${alt}`, 'export'); box(xs[3], 188, w, 'PDF', `⌀${alt}`, 'export');
+  if (loesung) { T(s, 161, 286, 'verknüpft: zieht nach', { ...mitte, fill: C.M, 'font-weight': 600 }); T(s, 477, 286, 'exportiert: bleibt alt', { ...mitte, fill: C.V, 'font-weight': 600 }); }
+  return s;
+}
+
+// ---------- Baugruppe: Schraube mit Verknüpfungen einbauen ----------
+/** Schnitt durch die Platte (Durchgangsloch), Schraube M10 × l schwebt daneben. namen: Buchstaben für Schraubenachse, Auflage, Lochachse, Plattenoberseite. Durchgangsloch ⌀11 für M10: Tabellenbuch Metall S. 220. Referenz: K0135 (Schraube ungeschnitten, Bauteile schraffiert, Spalt im Durchgangsloch). */
+export function einbau(p: { l: number; t: number; namen: string[] }, fertig = false): S {
+  const s = blatt(344, 'Schraube in eine Platte einbauen'), k = 3.2, yo = 128, yu = yo + p.t * k, xl = 440, r = 5.5 * k, x0 = 250, x1 = 600;
+  for (const [a, b] of [[x0, xl - r], [xl + r, x1]]) { const q: P2[] = [[a, yo], [b, yo], [b, yu], [a, yu]]; poly(s, q, { fill: '#fff' }); schraffur(s, q, { dicht: 11 }); poly(s, q, { fill: 'none' }); }
+  K(s, xl - r, yo, xl + r, yo); K(s, xl - r, yu, xl + r, yu); // Lochkanten; die Schraube verdeckt sie, im Spalt bleiben sie sichtbar
+  const sx = fertig ? xl : 110, sy = fertig ? yo : 76;
+  schraube(s, sx, sy, -90, p.l, k);
+  mittellinie(s, sx, sy - 6.4 * k - 14, sx, sy + p.l * k + 14);
+  if (!fertig) mittellinie(s, xl, yo - 22, xl, yu + 22);
+  const marke = (n: string, x: number, y: number, tx: number, ty: number) => {
+    line(s, x, y, tx, ty, { stroke: C.V, 'stroke-width': 1.8 }); s.append(el('circle', { cx: x, cy: y, r: 4, fill: C.V }));
+    s.append(el('circle', { cx: tx, cy: ty, r: 17, fill: '#fff', stroke: C.V, 'stroke-width': 2.5 })); T(s, tx, ty + 7, n, { ...mitte, 'font-weight': 700, 'font-size': 20, fill: C.V });
+  };
+  if (!fertig) {
+    marke(p.namen[0], sx, sy + p.l * k * 0.62, 36, sy + p.l * k * 0.62); marke(p.namen[1], sx + 7 * k, sy, 202, 104);
+    marke(p.namen[2], xl, yu + 16, 510, yu + 44); marke(p.namen[3], 540, yo, 580, yo - 48);
+  }
+  massV(s, yo, yu, x0 - 24, `${p.t}`, x0);
+  if (fertig) massV(s, yu, yo + p.l * k, xl + 84, `${p.l - p.t}`, xl + 5 * k); else massV(s, sy, sy + p.l * k, 168, `${p.l}`, sx + 5 * k);
+  return gross(s, FS);
 }
 
 // ---------- Arbeitsplanungsablauf ----------
@@ -411,7 +493,7 @@ export function winkel(p: Winkel): S {
   const m = (a: P2, b: P2): P2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const a = m(q(0, 0, 0), q(p.L, 0, 0)), b = m(q(0, 0, 0), q(0, p.T, 0)), c = q(p.L, 0, p.t / 2), e = q(p.L, p.T - p.w, p.t + p.H * 0.55), f = q(0, p.T - p.w / 2, p.t + p.H);
   T(s, a[0] + 8, a[1] + 24, `${p.L}`, bl); T(s, b[0] - 8, b[1] + 24, `${p.T}`, { ...bl, 'text-anchor': 'end' });
-  T(s, c[0] + 8, c[1] + 6, `${p.t}`, bl); T(s, e[0] + 8, e[1] + 6, `${p.H}`, bl); T(s, f[0] - 14, f[1] - 6, `${p.w}`, { ...bl, 'text-anchor': 'end' });
+  T(s, c[0] + 8, c[1] + 6, `${p.t}`, bl); T(s, e[0] + 8, e[1] + 6, `${p.H}`, bl); T(s, f[0] - 20, f[1] - 8, `${p.w}`, { ...bl, 'text-anchor': 'end' });
   return s;
 }
 
@@ -442,6 +524,7 @@ export function spannstelle(): S {
   K(s, x - r + 3, 368, x + r - 3, 368); K(s, x - r, 358, x + r, 358);
   for (const v of [-1, 1]) line(s, x + v * r, 340, x + v * r, 358, { 'stroke-width': 1.2 });
   platte(190, 450, 170, 212, r + 3, true);
+  for (const v of [170, 212]) K(s, x - r - 3, v, x + r + 3, v); // Lochkanten im Spalt
   // Stiftschraube, ungeschnitten
   poly(s, [[x - r + 3, 76], [x + r - 3, 76], [x + r, 79], [x + r, 341], [x + r - 3, 344], [x - r + 3, 344], [x - r, 341], [x - r, 79]], { fill: '#d5e3f3' });
   K(s, x - r, 79, x + r, 79); K(s, x - r, 300, x + r, 300); K(s, x - r, 182, x + r, 182);
