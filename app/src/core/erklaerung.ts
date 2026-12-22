@@ -2,7 +2,7 @@
 import type { ErklEigen, ErklTexte, Erklaerung, Kapitel, Schritt, Task } from './types';
 import { bisSchicht, vorhandeneSchichten, type Schicht } from './draw/schichten';
 import { f, l, m, r, v } from './text';
-import { fehlendeFormeln, formelAus, formelZeile, istFormel } from './formel';
+import { fehlendeFormeln, formelAus, formelZeile, istFormel, ohneHtml } from './formel';
 
 const SCHICHT_TEXT: Record<Schicht, string> = {
   bauteil: 'Zuerst das Bauteil allein. Was ist es? Wo ist es gelagert oder befestigt?',
@@ -49,6 +49,7 @@ export function mitErklaerung(k: Kapitel, formeln: Record<string, string[]> = {}
     const fs = (p: unknown, loes: string[]) => {
       const asks = t0.asks(p) as { kind?: string }[];
       if (!asks.some((a) => !a.kind || a.kind === 'num')) return vorgabe ?? [];
+      if (!vorgabe && loes.some((z) => ohneHtml(z).startsWith('Formel ohne Zahlen:'))) return []; // steht schon da
       return vorgabe ?? fehlendeFormeln(loes);
     };
     const t: Task = {
@@ -66,8 +67,12 @@ export function mitErklaerung(k: Kapitel, formeln: Record<string, string[]> = {}
       const L0 = t0.loesung(p);
       const x0 = fs(p, L0);
       const x = x0.length || vorgabe ? x0 : L0.filter(istFormel).map((z) => formelAus(z) ?? '').filter(Boolean);
-      const schritte = x.length && e.schritte.length
-        ? [e.schritte[0], { cap: formelZeile(x), bild: e.schritte[0].bild }, ...e.schritte.slice(1)]
+      // Schreibt der Lösungsweg die Formelzeile selbst («Formel ohne Zahlen: …»), gilt sie wörtlich
+      const fertig = x0.length || vorgabe ? undefined : L0.find((z) => ohneHtml(z).startsWith('Formel ohne Zahlen:'));
+      const zeile = fertig ?? (x.length ? formelZeile([...new Set(x)]) : '');
+      const schon = e.schritte.some((q) => ohneHtml(q.cap).startsWith('Formel ohne Zahlen:'));
+      const schritte = zeile && !schon && e.schritte.length
+        ? [e.schritte[0], { cap: zeile, bild: e.schritte[0].bild }, ...e.schritte.slice(1)]
         : e.schritte;
       return { ...k.erkl, ...e, schritte, lesen: e.lesen?.length ? e.lesen : k.erkl.lesen } as Erklaerung;
     };

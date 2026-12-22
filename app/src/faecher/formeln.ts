@@ -966,3 +966,15 @@ FORMELN['steuerung/pneumatik'] = PN.FORMELN;
 FORMELN['steuerung/grafcet'] = GC.FORMELN;
 FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;
 FORMELN['fertigung/schleifen'] = { sf2: [], sf5: [], sf26: ['t_h = i : n_H · (B : f + 1)'], sf29: ['d_f = D : 3', 'd_f = D : 2'] }; // sf2, sf5: Bezeichnung und Tabelle ablesen, keine Formel
+
+// Korrekturen (22.12.): Hier zog die Automatik eine verstümmelte oder unvollständige Formel aus dem Lösungsweg.
+const korrigiert: Record<string, Record<string, string[]>> = {
+  'physik/leistung': { p20: ['P = 2 · π · n · M'], p32: ['P = 2 · π · n · M'], p33: ['P = m · g · h : t'], p43: ['M = P : (2 · π · n)'], p44: ['P = 2 · π · n · M'], p48: ['W = m · g · h', 'P = W : t'], p49: ['W = F · s', 'P = F · v'], p50: ['P_C = P_A · η_1 · η_2', 'P_A = P_C : (η_1 · η_2)'] },
+  'physik/reibung': { cr1: ['F_H = F_G · sin α', 'F_R,max = μ_H · F_G · cos α', 'S = F_R,max : F_H'], cr3: ['M = 2 · F_R · d : 2'], cr4: ['F_R = f · F_N : r', 'F = F_R,A + F_R,B'] },
+  'physik/lager': { l12: ['F_B · l = F · x'], l13: ['b = l − a', 'F_A · l = F · b'] },
+  'physik/knobel': { x5: ['F_B · l = F_G · x'] },
+  'elektro/reihe': { ptr2: ['R = R1 + R2', 'I = U : (R1 + R2)', 'U1 : U2 = R1 : R2'], ptr5: ['I = U : (R1 + R2)', 'U1 = R1 · I', 'U2 = U − U1'] },
+  'elektro/parallel': { p37: ['I = I1 + I2 + I3', 'I1 : I2 = R2 : R1'], pt2: ['I = I1 + I2', 'I1 : I2 = R2 : R1', 'R = R1 · R2 : (R1 + R2)'] },
+  'elektro/gemischt': { ptg5: ['U_1 = R_1 · I', 'U_2 = U − U_1'] },
+};
+for (const [k, m] of Object.entries(korrigiert)) FORMELN[k] = { ...FORMELN[k], ...m };
