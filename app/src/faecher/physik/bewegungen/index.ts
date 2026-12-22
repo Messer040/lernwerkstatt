@@ -5,6 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
 import { AUFGABEN_ANHALTEWEG } from './anhalteweg';
 import { ST_DIAGRAMM } from './st-diagramm';
+import { ABWECHSLUNG } from './abwechslung';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 30 (Bewegungen) und S. 31 (Geschwindigkeiten an Maschinen).
 export const bewegungen: Kapitel = {
@@ -21,12 +22,14 @@ export const bewegungen: Kapitel = {
     { name: 'Begegnung zweier Bewegungen', f: eq(l('s_1') + ' = ' + l('s_2')), g: 'Schnittpunkt der Graphen im s-t-Diagramm = Begegnungszeit und Begegnungsort. Gegenverkehr: s_1 = v_1 · t und s_2 = d − v_2 · (t − t_0)' },
     { name: 'Umfangsgeschwindigkeit, Schnittgeschwindigkeit', f: eq(w('v') + ' = π · ' + l('d') + ' · n') + ' &nbsp;·&nbsp; ' + eq(w('v_c') + ' = π · ' + l('d') + ' · n'), g: 'd in m, n in 1/min gibt m/min. Umgestellt: n = v : (π · d) und d = v : (π · n)' },
     { name: 'Winkelgeschwindigkeit', f: eq('ω = 2 · π · n') + ' &nbsp;·&nbsp; ' + eq(w('v') + ' = ω · ' + l('r')), g: 'n in 1/s, ω in 1/s, r = Radius in m' },
+    { name: 'Umlaufzeit', f: eq('T = 1 : n'), g: 'n in 1/s, T in s. Dauer einer Umdrehung. Aus ω: T = 2 · π : ω' },
     { name: 'Vorschubgeschwindigkeit beim Bohren, Drehen', f: eq(w('v_f') + ' = n · f'), g: 'f = Vorschub je Umdrehung in mm, n in 1/min, v_f in mm/min' },
     { name: 'Vorschubgeschwindigkeit beim Fräsen', f: eq(w('v_f') + ' = n · f_z · z'), g: 'f_z = Vorschub je Schneide in mm, z = Anzahl der Schneiden' },
     { name: 'Vorschubgeschwindigkeit beim Gewindetrieb', f: eq(w('v_f') + ' = n · ' + l('P')), g: 'P = Gewindesteigung in mm' },
     { name: 'Vorschubgeschwindigkeit beim Zahnstangentrieb', f: eq(w('v_f') + ' = n · z · ' + l('p') + ' = π · ' + l('d') + ' · n'), g: 'z = Zähnezahl des Ritzels, p = Teilung der Zahnstange, d = Teilkreisdurchmesser des Ritzels' },
     { name: 'Mittlere Geschwindigkeit bei Kurbeltrieben', f: eq(w('v_m') + ' = 2 · ' + l('s') + ' · n'), g: 's = Hublänge, n = Anzahl der Doppelhübe pro min' },
     { name: 'Zwei Bewegungen im rechten Winkel', f: eq(w('v') + ' = √(v_1² + v_2²)'), g: 'Winkel: tan α = v_H : v_W. Wie beim Zusammensetzen von Kräften' },
+    { name: 'Anzeigefehler (Tacho)', f: eq('Fehler = (' + w('v_Anzeige') + ' − ' + w('v') + ') : ' + w('v') + ' · 100 %'), g: 'v = tatsächliche Geschwindigkeit aus s : t, sie ist 100 %. Plus = zeigt zu viel, Minus = zeigt zu wenig' },
     { name: 'Umrechnen', f: eq('m/min : 60 = m/s'), g: 'mm : 1000 = m, s : 60 = min, km/h : 3,6 = m/s. ' + f('Warnung:') + ' Einheiten zuerst angleichen, sonst ist das Resultat 60- oder 1000-mal falsch' },
   ],
   karten: [
@@ -40,5 +43,5 @@ export const bewegungen: Kapitel = {
     { id: 'zusammen', title: 'Zwei Bewegungen zusammen', ziel: 'Du setzt zwei Geschwindigkeiten im rechten Winkel zusammen: Kran und Boot im Fluss.', hilfreich: ['gerade'] },
   ],
   erkl: ERKL['bewegungen'],
-  aufgaben: [...AUFGABEN, ...RB, ...AUFGABEN_ANHALTEWEG, ...ST_DIAGRAMM],
+  aufgaben: [...AUFGABEN, ...RB, ...AUFGABEN_ANHALTEWEG, ...ST_DIAGRAMM, ...ABWECHSLUNG],
 };

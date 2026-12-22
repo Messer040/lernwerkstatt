@@ -69,6 +69,8 @@ function roh(o: LagerungOpt): S {
   // Nur die obere Hälfte: an der Achse keine Körperkante, dort liegt die Mittellinie
   poly(s, welle, C.STAHL, { stroke: 'none' });
   s.append(el('polyline', { points: welle.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '), fill: 'none', stroke: RAND, 'stroke-width': 2 }));
+  // Absatzkanten: Volllinie über den ganzen grösseren ⌀ (hier bis zur Achse)
+  for (const [x, ra] of [[134, RW], [206, RB], [434, RB], [506, RW]]) line(s, x, Y(ra), x, Y(0), { stroke: RAND, 'stroke-width': 2 });
   // Gehäuse mit Bohrung RH und Schultern RS (Kontakt beim Festlager, mit Spiel beim Loslager)
   const bohrung: number[][] = [];
   for (const sd of [seiten[1], seiten[0]]) {

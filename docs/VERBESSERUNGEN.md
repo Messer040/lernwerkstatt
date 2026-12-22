@@ -16,7 +16,7 @@ Quelle privat: `unterlagen/buecher/iso-gps-guide/` (Repo lernwerkstatt-unterlage
 - [ ] (S) Rahmen-Dialog (`core/gps.ts`): «0,2 CZ» und Ⓡ lassen sich nicht eingeben, darum CZ in gz4 als Auswahl und Ⓡ nur im Bild.
 - [ ] (S) GPS-Reste aus A16 (tiefe Priorität): Koaxialität mit Ⓐ (s091-2), Linienprofil als eigene Aufgabe, Oberfläche neu (Profilrichtung, n×, Strichpunktlinie, Positionen ①–⑯). Zusatzstoff aus dem GPS-Guide.
 - [ ] (S) Toleranzindikator (`core/draw/gps.ts`): Werte wie «0,04» sitzen knapp am rechten Rand des Felds.
-- [ ] (M) in Arbeit (22.12. 12:11, Chat «LW GPS-Probeklausur») **GPS-Probeklausur (30 P)** über die GPS-Kapitel (gpslesen, gpsmaterial, richtungort, position, bezuege, geotol), Stil Teilprüfung.
+- [x] (M) **GPS-Probeklausur (30 P)** über die GPS-Kapitel (gpslesen, gpsmaterial, richtungort, position, bezuege, geotol), Stil Teilprüfung. – erledigt 22.12. (geprüft): gpk1–gpk10 in `gps-zeichnung-lesen/klausur.ts`.
 - [x] (M) **G3 Lochbilder und Position** – erledigt 21.12. (A15): neues Kapitel `zeichnung/gps-position`, po1–po10.
 - [x] (S) G3 Rest: Position ebener Flächen zu einer Bezugsachse (Guide s124-2) und Null-Positionstoleranz ⌀0 CZ Ⓜ (S. 144, K1024) haben noch keine Aufgabe. Bei G5 (Materialbedingungen) mitnehmen. **Erledigt 22.12. (geprüft): mx6 und mx9.**
 - [ ] (S) **Lehrerfrage 5 ergänzt:** SIM und der Orientierungsebenen-Indikator ‹∥|A› stehen nur im GPS-Guide, nicht im Normen-Auszug. In `gps-position` po5 und po7 als «GPS-Guide» gekennzeichnet. Kommt das in der Teilprüfung?
@@ -53,6 +53,8 @@ Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUE
 
 ## Runde 16.12. nachmittags (Chat «LW 3 Agenten Elektro Klausuren Zeichnung»)
 - [x] **Probetests Elektro** (16.12., geprüft): Reihenschaltung ptr1–ptr10, Parallelschaltung pt1–pt10, Gemischt ptg1–ptg10, je 30 P.
+- [x] **Probeklausuren Normbezeichnungen (nbk1–nbk10) und Zeichnungslesen (zlk1–zlk10)** (22.12., S2, geprüft): je 30 P. Dabei korrigiert: nb21 (Leerzeichen in der Bezeichnung), zsb2 (Welle ist kein Normteil).
+- [ ] (S) ntk2: Mindest-Einschraubtiefe 1,2 · d stammt aus TopDesign S. 148 und TB S. 220. Der Normen-Auszug S. 239 nennt mindestens 1 · d. Beide Werte im Lösungsweg zeigen.
 - [x] **Probeklausuren Zeichnung** (16.12., geprüft): Normteile ntk, Gestaltungstechnik gtk, Konstruktionsmethodik kmk, Bemassung bmk, je 10 Aufgaben und 30 P.
 - [x] **Korrosion: Normalpotenziale** (16.12., geprüft): Mg, Al, Mn, Cr, Au nach TB S. 210. K, Na, Cd, Co, Pb, Hg stehen dort nicht.
 - [x] **Beschriftungen** (16.12., geprüft): Knobelbilder kn-bie2, kn-wand1, kn-add1, Sicherheitsbilder (Anlage, LS, FI), bm34.

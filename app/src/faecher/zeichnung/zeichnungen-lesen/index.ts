@@ -4,6 +4,7 @@ import { bohrvorrichtung, einzelheitX, schriftfeld, welleAnsicht } from './bilde
 import { blechHebel, gehaeuse, schwenkhebel } from './bilder-hebel';
 import { ZUSAMMENBAU_TASKS } from './aufgaben-zusammenbau';
 import { lagerung } from './bilder-zusammenbau';
+import { KLAUSUR } from './klausur';
 
 // Kapitel «Zeichnungen lesen» (Paket P37) nach Normen-Auszug Kap. 8 «Zeichnungsbeispiele» (S. 468–516).
 // Eigene Bauteile: Antriebswelle (wie 8.2.6 Welle), Bohrvorrichtung (8.2.7), Schwenkhebel (8.2.15/8.2.16), Blechhebel (8.2.19).
@@ -27,6 +28,7 @@ export const zeichnungenLesen: Kapitel = {
     { id: 'blech', title: 'Blechteil: Hebel und Abwicklung', ziel: 'Du liest ein gebogenes Blechteil mit Abwicklung, die Angabe zum thermischen Schnitt und rechnest die gestreckte Länge.' },
     { id: 'zusammenbau', title: 'Zusammenbau lesen: Lagerung und Kupplung', ziel: 'Du liest Gruppenzeichnungen im Schnitt und Halbschnitt: Teile, Schraffur, ungeschnittene Normteile, geschwärzte Dichtungen und vereinfachte Wälzlager.', hilfreich: ['vorrichtung'] },
     { id: 'angaben', title: 'Schriftfeld und allgemeine Angaben', ziel: 'Du liest Schriftfeld, Massstab, Änderungen, Allgemeintoleranz, allgemeine Oberfläche und Kantenangaben.' },
+    { id: 'klausur', title: 'Probeklausur Zeichnungslesen (30 P)', ziel: 'Du liest eine unbekannte Baugruppe im Schnitt: Teile und Aufgaben, Kraftfluss, Bewegung, Montage, Stückliste, Masse und Passung.', hilfreich: ['vorrichtung', 'schwenkhebel', 'zusammenbau'] },
   ],
   begriffe: [
     { wort: 'Einzelteilzeichnung', erkl: 'Zeichnung eines einzigen Teils mit allen Angaben für die Fertigung: Masse, Toleranzen, Oberflächen, Werkstoff.', frage: 'Wie heisst die Zeichnung eines einzigen Teils mit allen Fertigungsangaben?', bild: () => welleAnsicht() },
@@ -51,5 +53,5 @@ export const zeichnungenLesen: Kapitel = {
     falle: 'Eigene Angaben gehen immer vor die Sammelangabe beim Schriftfeld. Und: Die Masszahl ist immer das wirkliche Mass.',
     test: 'Zuerst Schriftfeld lesen (Teil, Werkstoff, Massstab), dann Ansichten, dann Masse und Toleranzen.',
   },
-  aufgaben: [...WELLE_TASKS, ...ANGABEN_TASKS, ...VORRICHTUNG_TASKS, ...ZUSAMMENBAU_TASKS, ...HEBEL_TASKS, ...BLECH_TASKS],
+  aufgaben: [...WELLE_TASKS, ...ANGABEN_TASKS, ...VORRICHTUNG_TASKS, ...ZUSAMMENBAU_TASKS, ...HEBEL_TASKS, ...BLECH_TASKS, ...KLAUSUR],
 };

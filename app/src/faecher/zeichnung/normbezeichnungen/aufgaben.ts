@@ -434,7 +434,7 @@ export const AUFGABEN: Task[] = [
     id: 'nb21', karte: 'mutter', stufe: 2, familie: 'fehler', title: 'Fehler finden: Scheibe bestellt', src: 'TB S. 245–246, NA S. 257',
     gen: () => ({ d: pick([6, 8, 10, 12, 16, 20] as Gew[]), o: o() }),
     draw: (p) => scheibe({ d1: 'd₁', d2: 'd₂', h: 'h', titel: 'Flache Scheibe ISO 7089' }),
-    text: (p) => `Für eine Sechskantschraube M${p.d} (8.8) bestellt Timo: <b>Scheibe ISO 7089-${z(SCHEIBE_N[p.d as Gew].d1)} -200 HV</b>. Er hat den Lochdurchmesser der Scheibe hingeschrieben.`,
+    text: (p) => `Für eine Sechskantschraube M${p.d} (8.8) bestellt Timo: <b>Scheibe ISO 7089-${z(SCHEIBE_N[p.d as Gew].d1)}-200 HV</b>. Er hat den Lochdurchmesser der Scheibe hingeschrieben.`,
     asks: (p) => [
       wahl('a) Was ist falsch?', p.o[0], 'Nenngrösse = Gewinde-Nenn-Ø', [['Härteklasse muss 300 HV sein', '200 HV reicht bis 8.8 (TB S. 246).'], ['Norm muss ISO 7092 sein', 'ISO 7092 ist die kleine Reihe für Zylinderschrauben. Für Sechskant passt ISO 7089.'], ['nichts, die Angabe stimmt', `Die Nenngrösse ist ${p.d}, nicht der Loch-Ø ${z(SCHEIBE_N[p.d as Gew].d1)}.`]]),
       { k: 'b) richtige Nenngrösse', unit: '', v: p.d, exakt: true },

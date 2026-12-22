@@ -2,6 +2,7 @@
 // Begriffe und Werte nach Normen-Auszug (NA 2.12 und 2.13). ISO 22081 nur als Zusatz aus dem ISO-GPS-Guide.
 import type { Begriff, Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { KLAUSUR } from './klausur';
 
 const q = (frage: string, wort: string, erkl: string, o: Omit<Begriff, 'wort' | 'erkl' | 'frage'> = {}): Begriff => ({ frage, wort, erkl, ...o });
 
@@ -22,6 +23,7 @@ export const gpsZeichnungLesen: Kapitel = {
     { id: 'lesen', title: 'Angaben lesen', ziel: 'Du sagst zu jeder Angabe, welches Element sie toleriert, was Bezug ist und wie die Zone aussieht.' },
     { id: 'allgemein', title: 'Was gilt ohne Angabe?', ziel: 'Du findest zu jedem Mass die Toleranz, in der Zeichnung oder über ISO 2768-mK, und beurteilst ein Messprotokoll.', hilfreich: ['lesen'] },
     { id: 'funktion', title: 'Funktion und Fehler', ziel: 'Du wählst die Angabe nach der Funktion, findest Fehler und skizzierst ein Teil mit allen Angaben selbst.', hilfreich: ['lesen'] },
+    { id: 'klausur', title: 'Probeklausur GPS (30 P)', ziel: 'Du löst eine Klausur über alle GPS-Kapitel: Symbole, Zeichnung lesen, Position, Ⓜ, Neigung, Bezugssystem und Lauf.', hilfreich: ['lesen', 'allgemein'] },
   ],
   erkl: {
     lesen: ['Zahl im orangen Kreis: Nummer der Angabe für die Fragen.', 'Schwarzes Dreieck mit Buchstabe: Bezug.', 'Zahl im Rechteck: theoretisch genau. Zahl in Klammern: Hilfsmass.', 'Beim Schriftfeld: Allgemeintoleranzen für alles ohne eigene Angabe.'],
@@ -42,5 +44,5 @@ export const gpsZeichnungLesen: Kapitel = {
     q('Welche Fläche bestimmt bei der Allgemeintoleranz für Rechtwinkligkeit die Spalte der Tabelle?', 'Kürzerer Winkelschenkel',
       'Die Spalte richtet sich nach dem kürzeren Schenkel. Bezug ist das längere Formelement (NA S. 116).'),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };
