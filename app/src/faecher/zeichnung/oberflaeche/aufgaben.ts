@@ -3,6 +3,7 @@
 import { task, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
+import { ergaenzung } from './vertieft';
 import { bolzen, cutoff, grundsymbole, gussteil, halter, nKlassen, profil, raRechteck, rillen, ringsum, symbolLesen, vierSymbole, zpZv } from './bilder';
 
 const o5 = (n = 8) => [...Array(n)].map(() => mische(5));
@@ -13,6 +14,9 @@ const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
  *  FK S. 46: Ra 1,5 µm gehört zu λc 0,8 mm (Bereich 0,1 bis 2 µm). */
 export const lrVonRa = (ra: number) => (ra <= 0.1 ? 0.25 : ra <= 2 ? 0.8 : ra <= 10 ? 2.5 : 8);
 const LR_TXT = (lr: number) => fmt(lr, 2);
+
+/** Hinweis zu Rmax (Abgleich Nr. 13): alter Name, im NA und TB nicht mehr enthalten. */
+const RMAX_NEU = 'Rmax ist ein alter Name. Normen-Auszug und Tabellenbuch nennen ihn nicht mehr. Nicht verwechseln: «Rzmax 10» heisst Rz höchstens 10 µm nach der max-Regel. Neu nach ISO 21920 (GPS-Guide): Die Reihe ersetzt auch die alte Norm für Kenngrössen (ISO 4287).';
 
 export const AUFGABEN: Task[] = [
   task({
@@ -50,7 +54,7 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Rz = Mittelwert der fünf Einzelrautiefen.', 'Rmax = grösste Einzelrautiefe.', 'Ra = mittlere Abweichung von der Mittellinie, ruhiger als Rmax.'],
     loesung: (p) => {
       const s = p.z.reduce((a, b) => a + b, 0);
-      return [`a) Rz = (${p.z.join(' + ')}) : 5 = ${s} : 5 = <b>${fmt(s / 5, 1)} µm</b>`, `b) Rmax = grösstes Z = <b>${Math.max(...p.z)} µm</b>`, 'c) Ein Ausreisser bestimmt Rmax. d) Ra ist der arithmetische Mittelwert der Profilabweichungen.'];
+      return [`a) Rz = (${p.z.join(' + ')}) : 5 = ${s} : 5 = <b>${fmt(s / 5, 1)} µm</b>`, `b) Rmax = grösstes Z = <b>${Math.max(...p.z)} µm</b>`, 'c) Ein Ausreisser bestimmt Rmax. d) Ra ist der arithmetische Mittelwert der Profilabweichungen.', RMAX_NEU];
     },
   }),
 
@@ -82,14 +86,14 @@ export const AUFGABEN: Task[] = [
       wahl('e) Die Zahl 0,25 an Position e ist …', p.o[3], 'die Bearbeitungszugabe in mm', [['der Ra-Wert in Mikrometer', 'Der Ra-Wert steht an Position a, unter der waagrechten Linie.'], ['die Rillentiefe in mm', 'Eine Rillentiefe gibt man nicht so an.'], ['die Bearbeitungszugabe in µm', 'Die Position stimmt. Die Zugabe ist aber ein Mass und steht in mm.']]),
     ],
     tipps: () => ['a: erste Kenngrösse mit Zahlenwert, b: zweite Kenngrösse (darunter).', 'c: über der Linie (Verfahren, Behandlung, Beschichtung). d: unten rechts (Rillen).', 'e: links (Bearbeitungszugabe in mm).'],
-    loesung: () => ['a: Ra 3,2 µm. b: zweite Kenngrösse Rz 16 µm. c: Verfahren «gefräst». d: Rillenrichtung ⊥. e: Bearbeitungszugabe 0,25 mm.', 'Zwischen Kurzzeichen und Zahl steht ein Leerzeichen: Ra 3,2.'],
+    loesung: () => ['a: Ra 3,2 µm. b: zweite Kenngrösse Rz 16 µm. c: Verfahren «gefräst». d: Rillenrichtung ⊥. e: Bearbeitungszugabe 0,25 mm.', 'Kurzzeichen und Zahl trennt man in der Zeichnung mit zwei Leerzeichen: Ra\u00a0\u00a03,2. So gibt es keine Verwechslung (z. B. mit Ra3 = drei Einzelmessstrecken).', 'Neu nach ISO 21920 (GPS-Guide): Die Rillenrichtung steht nicht mehr unten rechts, sondern über dem waagrechten Strich.'],
   }),
 
   task({
     id: 'ob5', karte: 'symbole', stufe: 2, familie: 'bild', title: 'Rillenrichtung: =, ⊥, X, M, C, R', src: 'alt k11e',
     gen: () => ({ o: o5() }),
     draw: () => rillen(),
-    text: () => 'Die Rillenrichtung sagt, wie die Bearbeitungsspuren zur Projektionsebene liegen.',
+    text: () => 'Das Zeichen sagt, wie die Rillen liegen. = und ⊥ beziehen sich auf die Projektionsebene der Ansicht, in der das Symbol steht.',
     asks: (p) => [
       wahl('a) = bedeutet', p.o[0], 'parallel zur Projektionsebene', [['rechtwinklig zur Projektionsebene', 'Das ist ⊥.'], ['gekreuzt in zwei schrägen Richtungen', 'Das ist X.'], ['annähernd zentrisch zur Mitte', 'Das ist C.']]),
       wahl('b) X bedeutet', p.o[1], 'gekreuzt in zwei schrägen Richtungen', [['annähernd radial zur Mitte', 'Das ist R.'], ['mehrfache Richtungen', 'Das ist M.'], ['rechtwinklig zur Projektionsebene', 'Das ist ⊥.']]),
@@ -97,7 +101,7 @@ export const AUFGABEN: Task[] = [
       wahl('d) M bedeutet', p.o[3], 'mehrfache Richtungen', [['Mitte der Fläche', 'M steht für mehrfache Richtungen (multidirektional).'], ['Messfläche', 'M steht für mehrfache Richtungen.'], ['annähernd radial zur Mitte', 'Das ist R.']]),
     ],
     tipps: () => ['= und ⊥ beziehen sich auf die Projektionsebene.', 'X sieht man beim Honen, C beim Plandrehen.', 'M: Läppen, ohne Richtung.'],
-    loesung: () => ['= parallel, ⊥ rechtwinklig zur Projektionsebene, X gekreuzt in zwei schrägen Richtungen (Honen), M mehrfache Richtungen (Läppen), C annähernd zentrisch zur Mitte (Plandrehen, Dichtflächen), R annähernd radial zur Mitte.'],
+    loesung: () => ['= parallel, ⊥ rechtwinklig zur Projektionsebene, X gekreuzt in zwei schrägen Richtungen (Honen), M mehrfache Richtungen (Läppen), C annähernd zentrisch zur Mitte (Plandrehen, Dichtflächen), R annähernd radial zur Mitte.', 'Das Tabellenbuch zeigt noch ein siebtes Zeichen: P für Flächen ohne Rillen (ungerichtet oder muldig).', 'Neu nach ISO 21920 (GPS-Guide): Das Zeichen steht über dem waagrechten Strich. =, ⊥ und X gelten zur Richtung, die der Schnittebenen-Indikator angibt (z. B. ◁|//|A), nicht mehr zur Projektionsebene.'],
   }),
 
   task({
@@ -138,13 +142,13 @@ export const AUFGABEN: Task[] = [
       void p;
       return [
         wf('a) Bei den Gewinden muss Ra 12,5 eingetragen werden.', 1, 'Gewinde bekommen kein Symbol. Es gilt die Sammelangabe.'),
-        wf('b) Die Fasen bekommen kein eigenes Symbol.', 0, 'Fasen bekommen kein Symbol.'),
+        wf('b) Die Fasen bekommen kein eigenes Symbol.', 0, 'Fasen bekommen ohne besondere Anforderung kein Symbol.'),
         wf('c) Alle Flächen ohne eigenes Symbol haben höchstens Ra 12,5.', 0, 'Die Sammelangabe gilt für alle Flächen ohne eigenes Symbol.'),
         wf('d) Die Stirnfläche darf auch Ra 3,2 haben.', 0, 'Ra 6,3 ist ein Höchstwert. Feiner ist erlaubt.'),
       ];
     },
     tipps: () => ['Die Sammelangabe steht beim Schriftfeld.', 'In der Klammer stehen die Abweichungen, die in der Zeichnung vorkommen.', 'Ein einzelner Ra-Wert ist ein Höchstwert.'],
-    loesung: () => ['a) falsch: Gewinde ohne Symbol. b) wahr. c) wahr. d) wahr: Ra 6,3 ist der Höchstwert, feiner geht immer.'],
+    loesung: () => ['a) falsch: Gewinde ohne Symbol. b) wahr, solange die Fase keine besondere Anforderung hat (Schulunterlage). c) wahr. d) wahr: Ra 6,3 ist der Höchstwert, feiner geht immer.'],
   }),
 
   task({
@@ -186,7 +190,7 @@ export const AUFGABEN: Task[] = [
         q('2 (Spitze auf der Mittellinie)', 1, 'Symbole gehören an Flächen oder Masshilfslinien, nie an Mittellinien.'),
         q('3 (Ra 1,6 an der Bohrung)', 4, 'Die Bohrung wird nur gebohrt. Gebohrte Löcher bekommen kein Symbol.'),
         q('4 (Kreis auf der Oberseite)', 0, 'Nummer 4 ist richtig: Die Oberseite bleibt im Anlieferungszustand.'),
-        q('5 (unten, auf dem Kopf)', 2, 'Die Schrift steht auf dem Kopf. An Unterseiten mit einer Bezugslinie eintragen.'),
+        q('5 (unten, auf dem Kopf)', 2, 'Die Schrift steht auf dem Kopf. An Unterseiten mit einer Hinweislinie eintragen.'),
         q('6 (spanend an der Unterseite)', 5, 'Die Unterseite bleibt im Anlieferungszustand. Ein Querstrich verlangt aber spanende Bearbeitung.'),
         q('7 (Sammelangabe)', 6, 'In der Klammer fehlt das Kreis-Symbol, das in der Zeichnung vorkommt.'),
       ];
@@ -231,6 +235,7 @@ export const AUFGABEN: Task[] = [
         `Rz2 … Rz5 = ${rz.slice(1).join(', ')} µm`,
         `Rz = (${rz.join(' + ')}) : 5 = ${sum(rz)} : 5 = <b>${fmt(sum(rz) / 5, 1)} µm</b>`,
         `Rmax = grösstes Rzi = <b>${Math.max(...rz)} µm</b>`,
+        RMAX_NEU,
       ];
     },
   }),
@@ -316,6 +321,7 @@ export const AUFGABEN: Task[] = [
         `b) ${ant <= 16 + 1e-9 ? `${fmt(ant, 1)} % ≤ 16 % → <b>gut</b>` : `${fmt(ant, 1)} % > 16 % → <b>Ausschuss</b>`}`,
         'c) max-Regel: Schon ein Wert darüber ist zu viel → <b>Ausschuss</b>.',
         `d) 0,7 × ${fmt(p.ra)} µm = <b>${fmt(0.7 * p.ra, 2)} µm</b>`,
+        'Neu nach ISO 21920 (GPS-Guide): Ohne Zusatz gilt die Höchstwert-Regel. Die 16%-Regel gilt nur noch, wenn «T16%» dabei steht.',
       ];
     },
   }),
@@ -332,7 +338,7 @@ export const AUFGABEN: Task[] = [
     ],
     fehler: () => [{ ask: 1, v: 1, msg: 'Ohne Kreis wäre es nur die Fläche beim Pfeil. Der Kreis gilt für alle Flächen der Kontur.' }, { ask: 1, v: 8, msg: 'Vorder- und Rückseite zählen nicht. Nur die 6 Flächen der Kontur.' }],
     tipps: () => ['Kreis im Dreieck = Materialabtrag unzulässig. Kreis an der Ecke = rundum.', 'Zähle die Linien der Kontur: jede Linie ist eine Fläche.', 'Die Fläche vorne (Zeichenebene) und hinten gehört nicht zur Kontur.'],
-    loesung: () => ['Formel ohne Zahlen: Anzahl Flächen = Anzahl Linien der Kontur', 'a) Gleiche Oberfläche für alle Flächen rund um die gezeichnete Kontur.', 'b) Die Kontur hat 6 Linien → <b>6 Flächen</b> (1 bis 6).', 'c) Vorder- und Rückseite sind nicht betroffen.'],
+    loesung: () => ['Formel ohne Zahlen: Anzahl Flächen = Anzahl Linien der Kontur', 'a) Gleiche Oberfläche für alle Flächen rund um die gezeichnete Kontur.', 'b) Die Kontur hat 6 Linien → <b>6 Flächen</b> (1 bis 6).', 'c) Vorder- und Rückseite sind nicht betroffen.', 'Neu nach ISO 21920 (GPS-Guide): Das Rundum-Symbol gibt es dort nicht mehr, weil es mehrdeutig war. Jede Fläche bekommt ihr eigenes Symbol.'],
   }),
 
   task({
@@ -364,7 +370,7 @@ export const AUFGABEN: Task[] = [
       wahl('d) Die Fläche wird verchromt. Wann gilt die Angabe Ra 0,8?', p.o[3], 'nach dem Beschichten', [['vor dem Beschichten', 'Wenn nicht anders festgelegt, gilt die Angabe nach Materialabtrag oder Beschichtung.'], ['vor und nach dem Beschichten', 'Beides geht nur mit einer besonderen Angabe für vorher und nachher.']]),
       wahl('e) Wo steht die Sammelangabe für die übrigen Flächen?', p.o[4], 'beim Schriftfeld oder bei der Positionsnummer', [['in der Stückliste bei der Benennung', 'Sie steht in der Zeichnung beim Schriftfeld oder neben der Positionsnummer.'], ['an der grössten Fläche des Teils', 'Sie steht beim Schriftfeld oder neben der Positionsnummer.']]),
     ],
-    tipps: () => ['Symbole wie Masse: jede Fläche einmal, von unten oder rechts lesbar.', 'Erlaubt sind: Fläche, Verlängerung, Bezugslinie mit Pfeil, Masslinie, Toleranzrahmen.', 'Kenngrösse nie ohne Symbol. Angaben gelten nach der Bearbeitung oder Beschichtung.'],
+    tipps: () => ['Symbole wie Masse: jede Fläche einmal, von unten oder rechts lesbar.', 'Erlaubt sind: Fläche, Verlängerung, Hinweislinie mit Pfeil, Masslinie, Toleranzrahmen.', 'Kenngrösse nie ohne Symbol. Angaben gelten nach der Bearbeitung oder Beschichtung.'],
     loesung: () => ['a) Masslinie oder Toleranzrahmen sind erlaubt, Mittellinien nie.', 'b) Einmal, möglichst in der Ansicht, in der die Fläche bemasst ist.', 'c) Abgekürzte Angabe mit Kleinbuchstaben, Bedeutung an anderer Stelle erklärt.', 'd) Nach der Beschichtung.', 'e) Beim Schriftfeld oder neben der Positionsnummer.'],
   }),
 
@@ -418,4 +424,6 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['P-Profil = alles, was die Spitze ertastet.', 'R-Profil: Hochpass (langwellig weg). W-Profil: Tiefpass (kurzwellig weg).', 'Rauheit: Rillen, Riefen. Welligkeit: Wellen. Form: Unebenheit, Unrundheit.'],
     loesung: () => ['a) Primärprofil. b) Langwellige Anteile weg → Rauheitsprofil.', 'c) Vorschub → Rillen. d) Schwingungen → Wellen.'],
   }),
+
+  ...ergaenzung,
 ];
