@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| Abwechslung Runde 2 (Elektro und übrige Rechenkapitel) | LW Abwechslung Runde 2 | `elektro/`, `mathe/`, `physik/`, `maschinen/`, `werkstoff/`, `fertigung/`, `steuerung/`, `zeichnung/` (ohne GPS): je nur `abwechslung.ts` + Einbindung | 22.12. 14:13 | – | 13 Agenten bauen je 5–7 Kapitel, danach Kontroll-Agenten |
+| Abwechslung Runde 2 (Elektro und übrige Rechenkapitel) | LW Abwechslung Runde 2 | `elektro/`, `mathe/`, `physik/`, `maschinen/`, `werkstoff/`, `fertigung/`, `steuerung/`, `zeichnung/` (ohne GPS): je nur `abwechslung.ts` + Einbindung | 22.12. 14:13 | 15:07: Rohfassung für die meisten Kapitel, ungeprüft auf Zweig `claude/charming-cannon-qjaicv` (Unterbruch wegen Limit) | Agenten machen fertig, dann Kontrolle, dann `main` |
 | Bild-Erklärungen Schritt für Schritt, Etappe 1 (VERBESSERUNGEN «eigene Schritte für alle Kapitel» / «im Prüfungsstil») | LW Bild-Erklärungen Etappe 1 | alle Fächer: nur `<kapitel>/erklaerung*.ts` und `faecher/schritte.ts` (nicht `abwechslung.ts`, nicht `index.ts`) | 22.12. 14:14 | 14:44: Bausteine und Anleitung; reihe, teiler, masche fertig (64 Aufgaben) | 8 Agenten arbeiten noch: Physik (12 Kapitel), Elektro parallel/gemischt/grundgroessen, Zeichnung passungen/bemassung |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
