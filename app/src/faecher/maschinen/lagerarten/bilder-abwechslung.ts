@@ -3,6 +3,7 @@
 import { C, blatt, el, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import * as D from '../../mathe/diagramme/bilder';
+import { anordnung } from './bilder';
 
 type S = SVGSVGElement;
 const RAND = C.STAHLRAND;
@@ -42,6 +43,24 @@ export function lebensdauerSaeulen(namen: string[], L: number[], soll: number): 
   const s = D.saeulen({ s: namen.map((t, i) => ({ t, v: L[i] / 1000, w: L[i] >= soll ? 'reicht' : 'zu wenig', farbe: L[i] >= soll ? '#cfe8d6' : '#f9d3e0' })), y: { max, schritt, zeichen: 'Lebensdauer', einheit: '1000 h' }, titel: 'Lebensdauer im Vergleich', h: 380 });
   const y = 284 - (soll / 1000 / max) * (284 - 58);
   line(s, 96, y, 620, y, { stroke: C.R, 'stroke-width': 3, 'stroke-dasharray': '10 6' });
+  // Beschriftung der Säulen über die Linie legen, mit hellem Rand
+  s.querySelectorAll('text').forEach((t) => { if (/^(reicht|zu wenig)$/.test(t.textContent ?? '')) { for (const [k, v] of [['stroke', '#fff'], ['stroke-width', '6'], ['paint-order', 'stroke']]) t.setAttribute(k, v); s.append(t); } });
   txt(s, 620, 28, `verlangt: ${fmt(soll, 0)} h (Linie)`, { 'text-anchor': 'end', 'font-size': 19, fill: C.R });
+  return s;
+}
+
+/** O- oder X-Anordnung mit Lagerabstand L, Versatz a und Stützbasis H. Innere Masskette unten, Gesamtmass darunter. */
+export function stuetzbasis(art: 'O' | 'X', o: { L: string; a: string; H: string }): S {
+  const s = anordnung(art, { frage: true }), CY = 150, m = [190, 450], p = [...s.querySelectorAll('circle')].slice(-2);
+  while (p[1].nextSibling) p[1].nextSibling.remove(); // Mass H neu setzen, zusammen mit L und a
+  s.setAttribute('viewBox', '0 0 640 340'); s.setAttribute('data-blatt', '640 340');
+  const t = p.map((c) => +c.getAttribute('cx')!).sort((a, b) => a - b), O = art === 'O', T = { 'font-size': 20, fill: C.L } as const, M = { ...T, 'text-anchor': 'middle' } as const;
+  const innen = O ? m : t, aussen = O ? t : m;
+  for (const x of m) mittellinie(s, x, 22, x, CY + 8);
+  massH(s, aussen[0], innen[0], 206, '', CY, CY); massH(s, innen[0], innen[1], 206, '', CY, CY); massH(s, innen[1], aussen[1], 206, '', CY, CY);
+  massH(s, aussen[0], aussen[1], 260, '', CY, CY);
+  txt(s, aussen[0] - 10, 212, o.a, { ...T, 'text-anchor': 'end' }); txt(s, aussen[1] + 10, 212, o.a, T);
+  txt(s, 320, 196, O ? o.L : o.H, M); txt(s, 320, 250, O ? o.H : o.L, M);
+  txt(s, 320, 312, `${art}-Anordnung: H = L ${O ? '+' : '−'} 2 · a`, { 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 600 });
   return s;
 }

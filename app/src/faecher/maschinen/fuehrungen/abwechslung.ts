@@ -12,8 +12,8 @@ const tab = (kopf: string[], zeilen: string[][]) =>
   `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
 // ---------- fu34: Führung wählen mit gewichteten Punkten ----------
-const NAMEN = ['Gleitführung, geschmiert', 'Hydrostatische Führung', 'Profilschienenführung'], KURZ = ['Gleit', 'Hydrostat.', 'Profil'];
-const KRIT: [string, number[]][] = [['wenig Reibung', [1, 5, 4]], ['dämpft Schwingungen', [4, 5, 2]], ['tiefe Kosten', [5, 1, 3]], ['wenig Aufwand im Betrieb', [3, 1, 5]]];
+const NAMEN = ['Gleitführung, geschmiert', 'Hydrostatische Führung', 'Profilschienenführung'], KURZ = ['Gleit', 'Hydro', 'Profil'];
+const KRIT: [string, number[]][] = [['wenig<br>Reibung', [1, 5, 4]], ['dämpft<br>Schwingungen', [4, 5, 2]], ['tiefe<br>Kosten', [5, 1, 3]], ['wenig Aufwand<br>im Betrieb', [3, 1, 5]]];
 const FALL34 = [
   { t: 'Die Z-Achse eines Bestückungsroboters fährt schnell hin und her und muss genau anhalten.', g: [5, 1, 2, 3] },
   { t: 'Eine schwere Schleifmaschine braucht Bahnen, die nicht schwingen und nie ruckeln. Der Preis ist fast egal.', g: [4, 5, 1, 1] },
@@ -24,7 +24,7 @@ type P34 = { i: number; o: number[][] };
 const FU34: Task = task<P34>({
   id: 'fu34', karte: 'grund', stufe: 2, familie: 'umgekehrt', title: 'Führung auswählen mit Punktetabelle', src: EIGEN,
   gen: erst<P34>({ i: 0, o: ord(3, 3) }, () => ({ i: rng(0, 2, 1), o: ord(3, 3) })),
-  text: (p) => { const F = FALL34[p.i]; return `${F.t} Die Abteilung hat drei Führungen bewertet: 5 Punkte = sehr gut, 1 Punkt = schlecht. Das Gewicht sagt, wie wichtig ein Punkt für diese Maschine ist. Punkte und Gewichte gelten nur für diese Aufgabe.${tab(['Kriterium', 'Gewicht', ...KURZ], KRIT.map(([n, q], j) => [n, String(F.g[j]), ...q.map(String)]))}Gleit = ${NAMEN[0]}. Hydrostat. = ${NAMEN[1]}. Profil = ${NAMEN[2]}.<br>Rechne Gewicht mal Punkte und zähle pro Führung zusammen. a) bis c) Wie viele Punkte gibt es? d) Welche Führung wählst du? e) Warum hat die hydrostatische Führung bei «wenig Aufwand im Betrieb» nur 1 Punkt?`; },
+  text: (p) => { const F = FALL34[p.i]; return `${F.t} Die Abteilung hat drei Führungen bewertet: 5 Punkte = sehr gut, 1 Punkt = schlecht. Das Gewicht sagt, wie wichtig ein Punkt für diese Maschine ist. Punkte und Gewichte gelten nur für diese Aufgabe.${tab(['Kriterium', 'Gewicht', ...KURZ], KRIT.map(([n, q], j) => [n, String(F.g[j]), ...q.map(String)]))}Gleit = ${NAMEN[0]}. Hydro = ${NAMEN[1]}. Profil = ${NAMEN[2]}.<br>Rechne Gewicht mal Punkte und zähle pro Führung zusammen. a) bis c) Wie viele Punkte gibt es? d) Welche Führung wählst du? e) Warum hat die hydrostatische Führung bei «wenig Aufwand im Betrieb» nur 1 Punkt?`; },
   asks: (p) => {
     const s = [0, 1, 2].map((k) => summe(p.i, k)), b = s.indexOf(Math.max(...s));
     return [
@@ -54,7 +54,7 @@ export const TB_MU = { haftTrocken: 0.2, haftOel: 0.1, gleitTrocken: 0.18, waelz
 const FU35: Task = task<{ m: number }>({
   id: 'fu35', karte: 'gleit', stufe: 2, familie: 'kette', title: 'Tisch von Hand verschieben: Was bringt Öl, was bringen Kugeln?', src: 'Tabellenbuch, Reibungszahlen',
   gen: erst({ m: 80 }, () => ({ m: rng(40, 200, 10) })),
-  text: (p) => `Ein Maschinentisch aus Stahl wiegt mit Werkstück ${p.m} kg. Er liegt waagrecht auf einer Führungsbahn aus Gusseisen. Du schiebst ihn von Hand. g = 9,81 m/s².<br>Mach zuerst eine Skizze mit Gewichtskraft, Normalkraft, Schiebekraft und Reibkraft. Hole die Reibungszahlen aus dem Tabellenbuch, Tabelle «Reibungszahlen», Zeile Stahl / Gusseisen (Anwendung: Maschinenführung). a) Haftreibungszahl trocken? b) Haftreibungszahl geschmiert? c) Kraft zum Losschieben, trocken? d) Kraft zum Losschieben, geschmiert? e) Neu bekommt der Tisch eine Wälzführung. Rechne mit dem grössten Wert der Rollreibungszahl für Wälzkörper / Stahl. Welche Kraft bleibt?`,
+  text: (p) => `Ein Maschinentisch aus Stahl wiegt mit Werkstück ${p.m} kg. Er liegt waagrecht auf einer Führungsbahn aus Gusseisen. Du schiebst ihn von Hand. g = 9,81 m/s².<br>Mach zuerst eine Skizze mit Gewichtskraft, Normalkraft, Schiebekraft und Reibkraft. Hole die Reibungszahlen aus dem Tabellenbuch, Tabelle «Reibungszahlen», Zeile Stahl / Gusseisen (Anwendung: Maschinenführung). a) Haftreibungszahl trocken? b) Haftreibungszahl geschmiert? c) Kraft zum Losschieben, trocken? d) Kraft zum Losschieben, geschmiert? e) Neu bekommt der Tisch eine Wälzführung. Nimm in der gleichen Tabelle die Zeile Wälzkörper / Stahl und rechne mit dem grössten Wert für μ. Welche Kraft bleibt?`,
   asks: (p) => [
     { k: 'a) μ_0 trocken', unit: '', v: TB_MU.haftTrocken, exakt: true, d: 2 }, { k: 'b) μ_0 geschmiert', unit: '', v: TB_MU.haftOel, exakt: true, d: 2 },
     { k: 'c) F trocken', unit: 'N', v: p.m * g * TB_MU.haftTrocken }, { k: 'd) F geschmiert', unit: 'N', v: p.m * g * TB_MU.haftOel }, { k: 'e) F Wälzführung', unit: 'N', v: p.m * g * TB_MU.waelz, d: 2 },
@@ -63,7 +63,7 @@ const FU35: Task = task<{ m: number }>({
     { ask: 0, v: TB_MU.gleitTrocken, msg: 'Das ist die Gleitreibungszahl. Zum Losschieben zählt die Haftreibung.' }, { ask: 2, v: p.m * TB_MU.haftTrocken, msg: 'kg ist keine Kraft. Zuerst F_N = m · g.' },
     { ask: 2, v: p.m * g * TB_MU.gleitTrocken, msg: 'Mit dieser Kraft gleitet er weiter, wenn er schon fährt. Zum Losschieben gilt die Haftreibung.' }, { ask: 4, v: p.m * g * 0.001, msg: 'Das ist der kleinste Wert. Rechne mit dem grössten, dann bist du auf der sicheren Seite.' },
   ],
-  tipps: () => ['Die Tabelle hat Spalten für Haftreibung und Gleitreibung, je trocken und geschmiert. Der Tisch steht noch still.', 'Waagrecht gilt F_N = m · g. Dann F = μ · F_N.', 'Die Wälzführung steht mit eigenem, sehr kleinem Wertebereich in der Tabelle.'],
+  tipps: () => ['Die Tabelle hat Spalten für Haftreibung und Gleitreibung, je trocken und geschmiert. Der Tisch steht noch still.', 'Waagrecht gilt F_N = m · g. Dann F = μ · F_N.', 'Die Wälzführung steht in der untersten Zeile, in der Spalte Gleitreibung geschmiert. Die Tabelle «Rollreibungszahlen» (f in mm) brauchst du hier nicht.'],
   loesung: (p) => {
     const N = p.m * g;
     return [

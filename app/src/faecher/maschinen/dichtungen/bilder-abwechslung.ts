@@ -30,8 +30,8 @@ export function rwdrEinbau(o: { d2: string; t: string; d1: string; d3: string })
   mittellinie(s, 40, ax, 300, ax); massH(s, 60, 180, 42, '', 60, 120); txt(s, 120, 32, o.t, { ...T, ...M, fill: C.L });
   halbMass(s, 90, 120, ax, 90, o.d2); 
   const y1 = 150, y3 = 172, xf = 414;
-  poly(s, [[xf, y3], [xf + 60, y1], [560, y1], [560, ax], [xf, ax]], WELLE); line(s, xf + 60, y1, xf + 60, ax, { 'stroke-width': 1.8 });
-  mittellinie(s, 340, ax, 580, ax); halbMass(s, 360, y3, ax, xf, o.d3, -8); halbMass(s, 500, y1, ax, 500, o.d1);
+  poly(s, [[xf, y3], [xf + 60, y1], [616, y1], [616, ax], [xf, ax]], WELLE); line(s, xf + 60, y1, xf + 60, ax, { 'stroke-width': 1.8 });
+  mittellinie(s, 340, ax, 630, ax); halbMass(s, 360, y3, ax, xf, o.d3, -8); halbMass(s, 500, y1, ax, 500, o.d1);
   s.querySelectorAll('text').forEach((t) => { if (t.textContent === o.d3) { t.setAttribute('x', '338'); t.setAttribute('y', '154'); } });
   line(s, xf, y1 - 2, xf + 60, y1 - 2, { stroke: C.GRAU, 'stroke-dasharray': '4 4' }); txt(s, xf + 40, 116, 'Fase', { ...T, ...M });
   return s;
@@ -70,7 +70,7 @@ function ring(s: S, K: string, x: number, yo: number, k: number, links: boolean,
 export function zweiRinge(oelRechts: boolean): S {
   const { s, K, H } = bild('Zwei Wellendichtringe zwischen Öl und Wasser', 350), w = 220, yb = 88, ax = 300;
   fl(s, 40, yb, 280, w - yb, oelRechts ? WASSER : OEL); fl(s, 320, yb, 280, w - yb, oelRechts ? OEL : WASSER);
-  fl(s, 284, 116, 72, w - 116, FETT);
+  fl(s, 300, yb, 40, w - yb, FETT); fl(s, 284, 150, 72, w - 150, FETT);
   s.append(el('rect', { x: 40, y: w, width: 560, height: ax - w, fill: WELLE })); line(s, 40, w, 600, w, { 'stroke-width': 2 });
   mittellinie(s, 24, ax, 616, ax);
   poly(s, [[130, 34], [510, 34], [510, yb], [130, yb]], H);

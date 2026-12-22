@@ -27,7 +27,7 @@ export function siebrahmen(o: { FG: string; FE: string; R: string }): S {
   txt(s, 110, 125, 'Siebrahmen', T);
   kraft(s, 320, 112, 320, 214, o.FG, 332, 204, T);
   txt(s, 320, 40, 'hinten stehen nochmals zwei gleiche Ecken', { ...T, 'text-anchor': 'middle' });
-  txt(s, 320, 270, 'in jeder Ecke: Reihe', { ...T, 'text-anchor': 'middle' }); txt(s, 320, 298, '4 Ecken: parallel', { ...T, 'text-anchor': 'middle' });
+  txt(s, 320, 240, 'in jeder Ecke: Reihe', { ...T, 'text-anchor': 'middle' }); txt(s, 320, 268, '4 Ecken: parallel', { ...T, 'text-anchor': 'middle' });
   return s;
 }
 

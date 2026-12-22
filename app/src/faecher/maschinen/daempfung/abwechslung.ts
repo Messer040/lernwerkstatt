@@ -149,7 +149,7 @@ type P26 = { i: number; T: number; o: number[][] };
 const DM26: Task = task<P26>({
   id: 'dm26', karte: 'gummi', stufe: 2, familie: 'begruenden', title: 'Welcher Gummi hält das aus?', src: 'Tabellenbuch, Elastomere (Kautschuke)',
   gen: erst<P26>({ i: 0, T: 115, o: ord(4) }, () => { const i = rng(0, 2, 1); return { i, T: pick(FALL26[i].T), o: ord(4) }; }),
-  text: (p) => { const F = FALL26[p.i], w = F.kalt ? 'tiefste' : 'höchste'; return `${F.t} Die Temperatur geht im Betrieb bis ${grad(p.T)} °C.<br>Suche im Tabellenbuch die Tabelle «Elastomere (Kautschuke)». Schau auf die Spalte Anwendungstemperatur und auf die Eigenschaften. a) ${w} Anwendungstemperatur von NR? b) ${w} Anwendungstemperatur von NBR? c) Welcher Werkstoff passt?`; },
+  text: (p) => { const F = FALL26[p.i], w = F.kalt ? 'tiefste' : 'höchste'; return `${F.t} Die Temperatur geht im Betrieb bis ${grad(p.T)} °C.<br>Suche im Tabellenbuch die Tabelle «Elastomere (Kautschuke)». Schau auf die Spalte Anwendungstemperatur und auf die Eigenschaften. a) ${w} Anwendungstemperatur von NR? b) ${w} Anwendungstemperatur von NBR? c) Welcher Werkstoff aus der Auswahl unten passt?`; },
   asks: (p) => {
     const F = FALL26[p.i], wert = (k: string) => (F.kalt ? TB_GUMMI[k].von : TB_GUMMI[k].bis);
     return [

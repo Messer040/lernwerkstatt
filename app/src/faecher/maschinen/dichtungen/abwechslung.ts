@@ -100,7 +100,7 @@ const zufall30 = (): P30 => {
 const DI30: Task = task<P30>({
   id: 'di30', karte: 'rwdr', stufe: 2, familie: 'fehler', title: 'Dichtstellen prüfen: Welcher Ring läuft zu schnell?', src: EIGEN,
   gen: erst<P30>({ r: [{ d: 30, n: 2800 }, { d: 80, n: 950 }, { d: 50, n: 4000 }], grenz: 8, o: ord(3) }, zufall30),
-  text: (p) => { const u = p.r.findIndex((x) => vu(x) > p.grenz); return `An einer Anlage gibt es drei Dichtstellen mit Radial-Wellendichtringen aus NBR. In dieser Aufgabe sind höchstens v = ${p.grenz} m/s an der Lippe erlaubt.${tab(['Stelle', 'Welle d in mm', 'n in 1/min', 'Bohrung in mm'], p.r.map((x, i) => [String(i + 1), String(x.d), String(x.n), String(x.d + (x.d < 40 ? 12 : x.d < 70 ? 18 : 25))]))}a) bis c) Berechne die Geschwindigkeit an jeder Stelle. d) Welche Stelle ist nicht in Ordnung? e) Mit welcher Drehzahl dürfte die Stelle ${u + 1} höchstens laufen?`; },
+  text: (p) => { return `An einer Anlage gibt es drei Dichtstellen mit Radial-Wellendichtringen aus NBR. In dieser Aufgabe sind höchstens v = ${p.grenz} m/s an der Lippe erlaubt.${tab(['Stelle', 'Welle d<br>in mm', 'n<br>in 1/min', 'Bohrung<br>in mm'], p.r.map((x, i) => [String(i + 1), String(x.d), String(x.n), String(x.d + (x.d < 40 ? 12 : x.d < 70 ? 18 : 25))]))}a) bis c) Berechne die Geschwindigkeit an jeder Stelle. d) Welche Stelle ist nicht in Ordnung? e) Mit welcher Drehzahl dürfte die Welle an dieser Stelle höchstens laufen?`; },
   asks: (p) => {
     const u = p.r.findIndex((x) => vu(x) > p.grenz), gr = p.r.reduce((b, x, i) => (x.d > p.r[b].d ? i : b), 0);
     return [
