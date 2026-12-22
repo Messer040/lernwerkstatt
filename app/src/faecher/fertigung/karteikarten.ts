@@ -4,6 +4,7 @@
 import type { Begriff } from '../../core/types';
 import * as D from './drehen/bilder';
 import * as BO from './bohren/bilder';
+import * as BG from './bohren/gewinde-bilder';
 import * as FR from './fraesen/bilder';
 import * as UR from './urformen/bilder';
 import * as UM from './umformen/bilder';
@@ -114,6 +115,22 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Stahl 0,2 mm (bis 20 mm), 0,3 mm (darüber), am Durchmesser. NE-Metalle 0,1 mm mehr.', { merk: 'Vorbohren = d − Reibzugabe' }),
     q('Wie heisst der Teil der Reibahle, der die Zerspanung macht?', 'Anschnitt (Reibahle)',
       'Die Führung dahinter sorgt für Mass, Form und Oberfläche. Handreibahle: langer Anschnitt.', { bild: () => BO.reibahle({ hand: true }) }),
+    q('Wie heisst der letzte Bohrer im Handgewindebohrer-Satz, der das Gewinde voll ausschneidet?', 'Fertigschneider',
+      'Reihenfolge: Vorschneider, Mittelschneider, Fertigschneider. Für Feingewinde reichen Vor- und Fertigschneider.', { bild: () => BG.satz(['vor', 'mittel', 'fertig'], true) }),
+    q('Wie heisst die Strecke zwischen dem nutzbaren Gewinde und dem Ende der Kernlochbohrung im Grundloch?', 'Gewindeauslauf e₁',
+      'Tabellenbuch S. 90, z. B. M10: 7,3 mm. Lochtiefe ohne Spitze: t = b + e₁.', { bild: () => BG.grundloch({ m: 'M', b: 'b', e: 'e₁', sp: 'Spitze' }), falle: 'Die Bohrspitze kommt noch dazu.' }),
+    q('Wie heisst die spanlose Herstellung von Innengewinden, bei der die Fasern ganz bleiben?', 'Gewindeformen (Gewindefurchen)',
+      'Bruchdehnung mindestens 8 %, R_m bis 1200 N/mm². Braucht 1,5- bis 2-mal so viel Leistung wie Gewindebohren.', { bild: () => BG.fasern(false, true), falle: 'Zum Formen grösser vorbohren als zum Bohren.' }),
+    q('Wie heisst das Gewindeverfahren, bei dem ein kleineres Werkzeug auf einer Helix im Loch umläuft?', 'Gewindefräsen',
+      'Ein Umlauf = eine Steigung P in Achsrichtung. Bricht das Werkzeug, ist das Teil nicht gleich Ausschuss.', { bild: () => BG.fraesweg(['ein', 'schleife', 'helix', 'aus']) }),
+    q('Wie heisst der Tiefbohrer mit nur einer Schneide, der die Späne aussen in einer Nut am Schaft zurückspült?', 'Einlippenbohrer',
+      'Kühlschmierstoff kommt innen durch den Schaft. Führungsleisten zentrieren den Kopf.', { bild: () => BG.tiefbohren('einlippen') }),
+    q('Wie heisst das Tiefbohrverfahren mit einem Rohr, bei dem die Späne innen im Rohr zurückkommen?', 'BTA-Tiefbohren',
+      'Der Kühlschmierstoff fliesst aussen am Rohr nach vorne. Für ⌀6 … 1500 mm.', { bild: () => BG.tiefbohren('bta'), falle: 'Beim Zweirohrsystem fliesst er zwischen zwei Rohren nach vorne.' }),
+    q('Wie heisst die kurze, genaue Bohrung, die den Tieflochbohrer am Anfang führt?', 'Pilotbohrung',
+      'Je nach Durchmesser und Bohrtiefe 2 · D bis 4 · D tief. Statt der Pilotbohrung geht auch eine Bohrbuchse.', { bild: () => BG.pilot({ D: 'D', tp: 't_P', L: 'L' }) }),
+    q('Wie heisst das Vergrössern eines vorgebohrten oder gegossenen Lochs mit dem Spiralsenker?', 'Aufbohren',
+      'Verbessert Mass, Form und Lage. Das Loch muss mindestens 70 % des Aufbohrer-⌀ haben.', { bild: () => BG.aufbohren({ D: 'D', vor: 'd_vor' }) }),
   ],
   fraesen: [
     q('Wie heisst das Fräsverfahren, bei dem die Fräserachse parallel zur gefrästen Fläche liegt?', 'Umfangsfräsen',
