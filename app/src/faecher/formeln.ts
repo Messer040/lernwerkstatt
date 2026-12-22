@@ -656,6 +656,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   },
   'zeichnung/ebenen': {
     // GPS: Ringsum und Ebenen-Indikatoren
+    eb1: [],
     eb3: ['R_max = R + t : 2', 'R_min = R − t : 2'],
     eb6: ['Abweichung = grösster Wert − kleinster Wert'],
     eb8: ['Δ_max = t'],
