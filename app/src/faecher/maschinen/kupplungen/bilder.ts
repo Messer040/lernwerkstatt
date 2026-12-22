@@ -26,6 +26,8 @@ const poly = (s: S | SVGGElement, p: P[], fill: string) =>
 /** Drehteil im Schnitt: Punkte [x, Radius], oben und unten gezeichnet. */
 const dreh = (s: S, p: P[], fill: string, cy = CY) => [-1, 1].forEach((q) => poly(s, p.map(([x, r]) => [x, cy + q * r] as P), fill));
 const ring = (s: S, x1: number, x2: number, r1: number, r2: number, fill: string, cy = CY) => dreh(s, [[x1, r1], [x2, r1], [x2, r2], [x1, r2]], fill, cy);
+/** Bohrungskante bei x mit Radius r quer über die Öffnung (TB S. 74). Vor Welle und Teilen zeichnen: Was in der Bohrung steckt, deckt sie ab. */
+const bohrKante = (s: S, x: number, r: number, cy = CY) => line(s, x, cy - r, x, cy + r, { 'stroke-width': 1.5 });
 const kasten = (s: S | SVGGElement, x1: number, x2: number, y1: number, y2: number, fill: string) => poly(s, [[x1, y1], [x2, y1], [x2, y2], [x1, y2]], fill);
 const welle = (s: S, x1: number, x2: number, cy = CY, r = 22) => kasten(s, x1, x2, cy - r, cy + r, '#e6ebf1');
 const achse = (s: S, x1 = 70, x2 = 570, cy = CY) => mittellinie(s, x1, cy, x2, cy);
@@ -149,6 +151,7 @@ function bogenzahn(): S {
   dreh(s, [[180, 22], [312, 22], [312, 70], [300, 78], [280, 81], [260, 78], [248, 70], [240, 46], [180, 46]], muster(s, 'A'));
   dreh(s, [[460, 22], [328, 22], [328, 70], [340, 78], [360, 81], [380, 78], [392, 70], [400, 46], [460, 46]], muster(s, 'B'));
   dreh(s, [[222, 52], [236, 52], [236, 82], [404, 82], [404, 52], [418, 52], [418, 108], [222, 108]], muster(s, 'G'));
+  for (const x of [222, 236, 404, 418]) for (const q of [-1, 1]) line(s, x, CY + q * 52, x, CY + q * 46, { 'stroke-width': 1.5 }); // Kanten im Restspalt über der Nabe
   achse(s);
   return s;
 }
@@ -273,6 +276,7 @@ function gelenkwelle(): S {
 }
 function topfgelenk(): S {
   const s = bild('Topfgelenk im Schnitt');
+  bohrKante(s, 240, 64); bohrKante(s, 400, 64); // offene Kugelschale links, Bohrung im Zapfen vor der rechten Welle
   welle(s, 90, 352); welle(s, 440, 550);
   // Kugelschale (getrieben) mit Zapfen nach rechts
   dreh(s, [[240, 64], [240, 86], [420, 86], [420, 40], [460, 40], [460, 22], [400, 22], [400, 64]], muster(s, 'B'));
@@ -340,6 +344,7 @@ function kegel(): S {
   dreh(s, [[190, 22], [264, 22], [264, 100], [364, 128], [364, 144], [244, 112], [244, 48], [190, 48]], muster(s, 'A'));
   dreh(s, [[270, 80], [362, 106], [362, 127], [270, 101]], BELAG);
   dreh(s, [[304, 22], [470, 22], [470, 60], [452, 60], [452, 44], [432, 44], [432, 60], [414, 60], [414, 48], [362, 48], [362, 106], [276, 82], [276, 64], [340, 78], [340, 48], [304, 48]], muster(s, 'B'));
+  for (const q of [-1, 1]) line(s, 276, CY + q * 64, 276, CY + q * 22, { 'stroke-width': 1.5 }); // Kante am Innenkegel bis zur Welle
   for (const k of [-1, 1]) weg(s, 442, 300, 442 + k * 46, 300);
   achse(s, 70, 580);
   return s;
@@ -355,6 +360,8 @@ export function einscheiben(o: { offen?: boolean; nummern?: boolean } = {}): S {
   R(232 + d, 240 + d, 78, 126, BELAG); R(246 + d, 254 + d, 78, 126, BELAG);
   R(254 + 2 * d, 280 + 2 * d, 74, 128, muster(s, 'G'));
   dreh(s, [[232, 132], [320, 132], [320, 96], [330, 96], [330, 142], [232, 142]], '#eef1f5', cy);
+  // Bohrungskanten bis zur Welle: Rand der Aussparung im Schwungrad, Deckelöffnung (Feder und Lager decken sie teilweise ab)
+  for (const [x, r] of [[232, 60], [320, 96], [330, 96]]) for (const q of [-1, 1]) line(s, x, cy + q * r, x, cy + q * 18, { 'stroke-width': 1.5 });
   // Membranfeder: schräger Kegel, kippt am Deckel
   const xi = o.offen ? 330 : 360, xa = o.offen ? 295 : 282;
   dreh(s, [[xa, 122], [xa + 6, 122], [xi + 6, 34], [xi, 34]], '#e8a33d', cy);
@@ -376,6 +383,7 @@ export type Schalt = 'keine' | 'mechanisch' | 'hydraulisch' | 'elektrisch';
 export function lamellen(o: { schalt?: Schalt; n?: number; text?: boolean } = {}): S {
   const s = bild('Kupplung im Schnitt', 360), cy = 185, n = o.n ?? 3, a = o.schalt ?? 'keine';
   const R = (x1: number, x2: number, r1: number, r2: number, f: string) => ring(s, x1, x2, r1, r2, f, cy);
+  bohrKante(s, 430, 124, cy); bohrKante(s, 230, 22, cy); // offenes Gehäuse rechts, Nabenbohrung zwischen den Wellen
   welle(s, 50, 206, cy); welle(s, 240, 590, cy);
   dreh(s, [[150, 22], [206, 22], [206, 124], [430, 124], [430, 140], [186, 140], [186, 48], [150, 48]], muster(s, 'A'), cy);
   R(230, 450, 22, 46, muster(s, 'B'));

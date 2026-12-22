@@ -24,10 +24,10 @@ const FK = (s: string) => `Fachkunde Metall S. ${s}`;
 const NA = (s: string) => `Normen-Auszug S. ${s}`;
 
 // ---------- Helfer ----------
-const num = (k: string, unit: string, val: number, d?: number, tol?: number): NumAsk => ({ k, unit, v: val, ...(d !== undefined ? { d } : {}), ...(tol ? { tol } : {}) });
-const ganz = (k: string, val: number, unit = ''): NumAsk => ({ k, unit, v: val, exakt: true, d: 0 });
-const tab = (k: string, unit: string, val: number, d: number): NumAsk => ({ k, unit, v: val, exakt: true, d });
-function fehlerOhneGleiche(asks: Ask[], liste: Fehler[]): Fehler[] {
+export const num = (k: string, unit: string, val: number, d?: number, tol?: number): NumAsk => ({ k, unit, v: val, ...(d !== undefined ? { d } : {}), ...(tol ? { tol } : {}) });
+export const ganz = (k: string, val: number, unit = ''): NumAsk => ({ k, unit, v: val, exakt: true, d: 0 });
+export const tab = (k: string, unit: string, val: number, d: number): NumAsk => ({ k, unit, v: val, exakt: true, d });
+export function fehlerOhneGleiche(asks: Ask[], liste: Fehler[]): Fehler[] {
   const raus: Fehler[] = [];
   for (const fe of liste) {
     const a = asks[fe.ask] as NumAsk;

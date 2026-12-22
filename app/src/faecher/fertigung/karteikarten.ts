@@ -3,11 +3,16 @@
 // Schlüssel = Kapitel-ID. Spätere Kapitel (bohren, fraesen, urformen, umformen, cnc) ergänzen hier ihren Schlüssel.
 import type { Begriff } from '../../core/types';
 import * as D from './drehen/bilder';
+import { BEGRIFFE_GEWINDEDREHEN } from './drehen/gewindedrehen';
+import { PLATTEN_BEGRIFFE } from './drehen/platten';
 import * as BO from './bohren/bilder';
+import * as BG from './bohren/gewinde-bilder';
 import * as FR from './fraesen/bilder';
 import * as UR from './urformen/bilder';
 import * as UM from './umformen/bilder';
+import * as UMV from './umformen/vertiefen-bilder';
 import * as CN from './cnc/bilder';
+import * as SL from './schleifen/bilder';
 
 type Opt = Omit<Begriff, 'wort' | 'erkl' | 'frage'>;
 const q = (frage: string, wort: string, erkl: string, o: Opt = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -114,6 +119,22 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Stahl 0,2 mm (bis 20 mm), 0,3 mm (darüber), am Durchmesser. NE-Metalle 0,1 mm mehr.', { merk: 'Vorbohren = d − Reibzugabe' }),
     q('Wie heisst der Teil der Reibahle, der die Zerspanung macht?', 'Anschnitt (Reibahle)',
       'Die Führung dahinter sorgt für Mass, Form und Oberfläche. Handreibahle: langer Anschnitt.', { bild: () => BO.reibahle({ hand: true }) }),
+    q('Wie heisst der letzte Bohrer im Handgewindebohrer-Satz, der das Gewinde voll ausschneidet?', 'Fertigschneider',
+      'Reihenfolge: Vorschneider, Mittelschneider, Fertigschneider. Für Feingewinde reichen Vor- und Fertigschneider.', { bild: () => BG.satz(['vor', 'mittel', 'fertig'], true) }),
+    q('Wie heisst die Strecke zwischen dem nutzbaren Gewinde und dem Ende der Kernlochbohrung im Grundloch?', 'Gewindeauslauf e₁',
+      'Tabellenbuch S. 90, z. B. M10: 7,3 mm. Lochtiefe ohne Spitze: t = b + e₁.', { bild: () => BG.grundloch({ m: 'M', b: 'b', e: 'e₁', sp: 'Spitze' }), falle: 'Die Bohrspitze kommt noch dazu.' }),
+    q('Wie heisst die spanlose Herstellung von Innengewinden, bei der die Fasern ganz bleiben?', 'Gewindeformen (Gewindefurchen)',
+      'Bruchdehnung mindestens 8 %, R_m bis 1200 N/mm². Braucht 1,5- bis 2-mal so viel Leistung wie Gewindebohren.', { bild: () => BG.fasern(false, true), falle: 'Zum Formen grösser vorbohren als zum Bohren.' }),
+    q('Wie heisst das Gewindeverfahren, bei dem ein kleineres Werkzeug auf einer Helix im Loch umläuft?', 'Gewindefräsen',
+      'Ein Umlauf = eine Steigung P in Achsrichtung. Bricht das Werkzeug, ist das Teil nicht gleich Ausschuss. Bild: A eintauchen, B Einfahrschleife, C Helix, D Ausfahrschleife.', { bild: () => BG.fraesweg(['ein', 'schleife', 'helix', 'aus']) }),
+    q('Wie heisst der Tiefbohrer mit nur einer Schneide, der die Späne aussen in einer Nut am Schaft zurückspült?', 'Einlippenbohrer',
+      'Kühlschmierstoff kommt innen durch den Schaft. Führungsleisten zentrieren den Kopf.', { bild: () => BG.tiefbohren('einlippen') }),
+    q('Wie heisst das Tiefbohrverfahren mit einem Rohr, bei dem die Späne innen im Rohr zurückkommen?', 'BTA-Tiefbohren',
+      'Der Kühlschmierstoff fliesst aussen am Rohr nach vorne. Für ⌀6 … 1500 mm.', { bild: () => BG.tiefbohren('bta'), falle: 'Beim Zweirohrsystem fliesst er zwischen zwei Rohren nach vorne.' }),
+    q('Wie heisst die kurze, genaue Bohrung, die den Tieflochbohrer am Anfang führt?', 'Pilotbohrung',
+      'Je nach Durchmesser und Bohrtiefe 2 · D bis 4 · D tief. Statt der Pilotbohrung geht auch eine Bohrbuchse.', { bild: () => BG.pilot({ D: 'D', tp: 't_P', L: 'L' }) }),
+    q('Wie heisst das Vergrössern eines vorgebohrten oder gegossenen Lochs mit dem Spiralsenker?', 'Aufbohren',
+      'Verbessert Mass, Form und Lage. Das Loch muss mindestens 70 % des Aufbohrer-⌀ haben.', { bild: () => BG.aufbohren({ D: 'D', vor: 'd_vor' }) }),
   ],
   fraesen: [
     q('Wie heisst das Fräsverfahren, bei dem die Fräserachse parallel zur gefrästen Fläche liegt?', 'Umfangsfräsen',
@@ -176,6 +197,18 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Nur für un- und niedriglegierte Stähle. Schräge Markierungen: zu schnell.', { bild: () => UM.strahlschneiden('brenn', { namen: false }) }),
     q('Wie heisst das Trennverfahren mit ca. 4000 bar und Quarzsand, das keine Wärme ins Werkstück bringt?', 'Wasserstrahl-Schneiden',
       'Schneidet fast alle Stoffe ohne Verzug, auch Gummi und Verbundwerkstoffe.', { bild: () => UM.strahlschneiden('wasser', { namen: false }) }),
+    q('Wie heisst die Ausrichtung des Gefüges, die beim Schmieden der Form folgt und beim Fräsen durchgeschnitten wird?', 'Faserverlauf',
+      'Ganze Fasern verbessern die Festigkeit bei wechselnder Last. Ein Grund für geschmiedete Kurbelwellen. Bild: A gefräst, B geschmiedet, C gegossen.', { bild: () => UMV.fasern({ art: ['gefraest', 'geschmiedet', 'gegossen'] }) }),
+    q('Wie heisst die untere Temperaturgrenze, ab der man ein glühendes Teil nicht mehr schlagen darf?', 'Endschmiedetemperatur',
+      'Darunter entstehen Risse: neu erwärmen. Mehr Kohlenstoff macht den Bereich schmaler.', { bild: () => UMV.schmiedeDiagramm(), falle: 'Nicht mit der oberen Grenze verwechseln. Dort verbrennt der Stahl.' }),
+    q('Wie heisst der überschüssige Werkstoff, der beim Gesenkformen zwischen Ober- und Untergesenk austritt?', 'Grat',
+      'Er wird danach abgetrennt. Beim Rohteil rechnest du ihn dazu: V_a = V_e · (1 + q).', { bild: () => UM.verfahren('gesenk', { namen: false }) }),
+    q('Wie heisst der Winkel, um den das Blech aus der geraden Lage gedreht wird?', 'Biegewinkel α',
+      'α = 180° − Öffnungswinkel β. Damit rechnest du Bogenlänge und Rückfederung.', { falle: 'In Zeichnungen steht oft der Winkel zwischen den Schenkeln.' }),
+    q('Wie heisst das Verhältnis vom Zuschnittdurchmesser zum Durchmesser des letzten Ziehstempels?', 'Gesamtziehverhältnis β_ges',
+      'β_ges = D : d_n = β_1 · β_2 · β_3 (malnehmen, nicht addieren).', { bild: () => UM.ziehstufen({ D: 'D', d: ['d_1', 'd_2', 'd_3'] }) }),
+    q('Wie nennt man das Biegen, wenn die Biegelinie rechtwinklig zur Walzrichtung liegt?', 'Querbiegen (quer zur Walzrichtung)',
+      'So darf man bei dickeren Blechen enger biegen. Längs braucht es den grösseren Radius (Tabellenbuch S. 386).', { bild: () => UMV.walzTafel({ waagrecht: true }) }),
   ],
   drehen: [
     q('Wie heisst das Drehverfahren, bei dem eine ebene Fläche senkrecht zur Drehachse entsteht?', 'Quer-Plandrehen',
@@ -216,5 +249,29 @@ export const BEGRIFFE_FERTIGUNG: Record<string, Begriff[]> = {
       'Gute Kühlwirkung, mittlere Schmierwirkung. Enthält immer Zusätze (Emulgatoren, Korrosionsschutz, Konservierung).', { falle: 'Schneidöl schmiert besser, kühlt aber weniger.' }),
     q('Wie heisst das Verfahren, bei dem nur wenige Milliliter Öl pro Stunde als Öl-Luft-Gemisch an die Schneide kommen?', 'Minimalmengenschmierung',
       'Abkürzung MMS (Tabellenbuch: MMKS). Werkstück, Späne und Maschine bleiben trocken, keine Entsorgung von Emulsion.'),
+    ...BEGRIFFE_GEWINDEDREHEN,
+    ...PLATTEN_BEGRIFFE,
+  ],
+  schleifen: [
+    q('Wie heisst der Teil der Schleifscheibe, der die Körner festhält, bis sie stumpf sind?', 'Bindung',
+      'V Keramik, B Kunstharz, R Gummi, M Metall. Sie bestimmt die Härte der Scheibe. Bild: 1 Schleifkorn, 2 Bindung, 3 Pore, 4 Span.', { bild: () => SL.gefuege({ nummern: true }) }),
+    q('Wie heisst der Widerstand der Bindung gegen das Ausbrechen der Schleifkörner?', 'Härte der Schleifscheibe',
+      'Buchstaben A (am weichsten) bis Z (am härtesten).', { falle: 'Gemeint ist nicht die Härte des Korns.', merk: 'Harter Werkstoff → weiche Scheibe. Weicher Werkstoff → harte Scheibe.' }),
+    q('Wie heisst es, wenn stumpfe Körner splittern oder ausbrechen und neue scharfe nachkommen?', 'Selbstschärfung',
+      'Sie klappt nur, wenn die Härte der Scheibe zum Werkstoff passt.'),
+    q('Wie heisst die Kennzahl für die Korngrösse, z. B. F 60?', 'Körnung',
+      'Anzahl Maschen des Siebs auf 1 inch.', { falle: 'Grosse Zahl = feines Korn.' }),
+    q('Wie heisst das Verhältnis von Schnittgeschwindigkeit zu Werkstückgeschwindigkeit beim Schleifen?', 'Geschwindigkeitsverhältnis q',
+      'q = v_c : v_w, meist 30 bis 130.', { falle: 'v_c ist in m/s, v_w in m/min. Zuerst v_c mal 60.', bild: () => SL.paar({ vc: 'v_c in m/s', vw: 'v_w in m/min' }) }),
+    q('Wie heissen die letzten Schnitte beim Schleifen ohne Zustellung?', 'Ausfeuern',
+      'Auch «Ausfunken». Üblich sind 2 Schnitte. Sie verbessern Genauigkeit und Oberfläche.', { merk: 'i = Schnitte mit Zustellung + 2' }),
+    q('Wie heisst das Verfahren, bei dem das Werkstück ohne Einspannen zwischen Schleifscheibe und Regelscheibe läuft?', 'Spitzenlosschleifen',
+      'Für zylindrische Teile ohne Ansatz in grosser Zahl, z. B. Zylinderstifte.', { bild: () => SL.verfahren('spitzenlos') }),
+    q('Wie heisst die Prüfung, bei der man eine keramische Schleifscheibe leicht anklopft?', 'Klangprobe',
+      'Klarer Klang: keine Risse. Vor jedem Aufspannen.', { falle: 'Warnung: Eine gerissene Scheibe zerspringt beim Anlaufen und kann töten.' }),
+    q('Wie heisst das Bearbeiten der Schleifscheibe, damit sie wieder rund, formgenau und scharf ist?', 'Abrichten',
+      'Besteht aus Profilieren (Form) und Schärfen (Bindung zurücksetzen).', { bild: () => SL.abrichten() }),
+    q('Wie heisst die Feinbearbeitung mit gebundenem Korn, die gekreuzte Riefen erzeugt?', 'Honen',
+      'Drehung und Hub zusammen. Die Riefen halten Öl, z. B. im Motorzylinder.', { bild: () => SL.spuren('honen'), falle: 'Läppen arbeitet mit losem Korn und gibt ungerichtete Spuren.' }),
   ],
 };

@@ -1,6 +1,7 @@
 // Nachschlagen, Bilder und «Formel ohne Zahlen» zum Kapitel «Umformen und Schneiden» (Paket P47). Eigene Worte, nur Zahlenwerte aus den Büchern.
 import type { Wissen } from '../../../core/types';
 import * as B from './bilder';
+import * as VB from './vertiefen-bilder';
 
 const w = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, quelle: string, o: Partial<Wissen> = {}): Wissen => ({
   id: `um-${id}`, thema, art, titel, text, kapitel: 'umformen', quelle: `${quelle}, 12.12.2026`, datum: '2026-12-12', ...o,
@@ -34,6 +35,13 @@ export const WISSEN: Wissen[] = [
   w('wasser', T4, 'begriff', 'Wasserstrahl und Vergleich', 'Wasser mit ca. 4000 bar, Strahl 0,1 … 0,5 mm, meist mit Quarzsand (AWJ). Alle Stoffe, keine Wärme, kein Verzug. Genauigkeit nach Normen-Auszug: Plasma ±0,3 … 3, Brennschneiden ±0,5 … 2, Wasser und Laser ±0,02 … 1, Drahterodieren ±0,001 … 0,1 mm.', `${FK('130')}, ${NA('200–203')}`, { bild: 'um-wasser' }),
   w('iso9013', T4, 'formel', 'Schnittqualität thermischer Schnitte (ISO 9013)', 'Gilt für Brenn-, Plasma- und Laserschneiden. Angabe an der Kontur oder über dem Schriftfeld, z. B. «ISO 9013-231»: 1. Ziffer = Bereich der Rechtwinkligkeits- oder Neigungstoleranz u, 2. Ziffer = Bereich der gemittelten Rautiefe Rz5, 3. Ziffer = Toleranzklasse der Grenzabmasse. u wird im Bereich A gemessen: Schnittdicke a ohne die angeschmolzenen Streifen Δa oben und unten. u = Grundwert + Faktor · a, Bereiche 1–3: 0,05 + 0,003 · a, 0,15 + 0,007 · a, 0,4 + 0,01 · a (mm). Rz5 nach Tabellenbuch: 10 + 0,6 · a, 40 + 0,8 · a, 70 + 1,2 · a, 110 + 1,8 · a (µm). Hinweis: Der Normen-Auszug hat für u 5 Bereiche (4: 0,8 + 0,02 · a, 5: 1,2 + 0,035 · a), das Tabellenbuch nur 4 (sein Bereich 4 = 1,2 + 0,035 · a). Für Rz5 druckt der Normen-Auszug 10 + 0,06 · a, 40 + 0,08 · a und 100 + 1,8 · a. Gerechnet wird nach Tabellenbuch. Grenzabmasse Toleranzklasse 1: Tabelle nach Dicke und Nennmass, z. B. s = 5 mm, Nennmass 35 … 125 mm: ± 0,4 mm.', `${NA('199–202')}, ${TB('405')}`, { bild: 'um-kante' }),
   w('wasser-q', T4, 'merksatz', 'Qualitätsstufen beim Wasserstrahlschneiden (SN 214001)', '5 Stufen, Q5 am feinsten, Q1 am gröbsten. Ra höchstens: Q5 3,2, Q4 6,3, Q3 12,5, Q2 25, Q1 50 µm. Winkelfehler u: Q5 < 0,05, Q4 < 0,10, Q3 < 0,20, Q2 < 0,30, Q1 > 0,30 mm. Je dicker das Werkstück, desto weniger feine Stufen sind erreichbar; die Schneidgeschwindigkeit bestimmt die Stufe stark. Angabe mit dem Oberflächensymbol (ISO 1302), z. B. «wasserstrahlgeschnitten Q3» und darunter «Ra 12,5». Drahterodieren: Toleranzen und Schnittqualität werden zwischen Hersteller und Anwender vereinbart.', `${NA('201')}, ${NA('203–204')}`, { bild: 'um-wasser-q' }),
+  // Vertiefung um60 bis um74 (22.12.2026)
+  w('biegeplan', T1, 'merksatz', 'Biegeteil planen: Reihenfolge', '1. Für jede Biegung r : s rechnen und v ablesen (Tabellenbuch S. 387). 2. L = Summe der Aussenmasse − alle v, auf ganze mm aufrunden. 3. Zuschnitt so auf die Tafel legen, dass die Biegelinien quer zur Walzrichtung liegen. Geht das nicht für alle, gilt für die anderen der Radius «längs». 4. Winkel und Radius am Werkzeug mit k_R rechnen. 5. Von aussen nach innen biegen: zuerst kurze Umschläge, sonst stösst der Stempel an der stehenden Seite an.', `${TB('386–387')}, ${FK('112–113')}, eigene Überlegung zur Reihenfolge`, { bild: 'um-cprofil' }),
+  w('oeffnung', T1, 'merksatz', 'Öffnungswinkel und Biegewinkel', 'Der Öffnungswinkel β liegt zwischen den Schenkeln. Der Biegewinkel α sagt, wie weit das Blech aus der geraden Lage gebogen wird: α = 180° − β. Ein Haken mit β = 30° ist um 150° gebogen. Für Bogenlänge und Rückfederung zählt der Biegewinkel.', TB('387'), { bild: 'um-haken' }),
+  w('faser', T1, 'begriff', 'Faserverlauf: umformen oder zerspanen', 'Gewalzter Stahl hat Fasern in Walzrichtung. Beim Schmieden folgen sie der Form und bleiben ganz. Beim Fräsen und Drehen werden sie an der Kontur durchgeschnitten. Darum hält ein Schmiedeteil wechselnde Lasten besser aus. Gleich beim Gewindewalzen: Fasern ganz, Gewinde kaltverfestigt, aber teurere Werkzeuge und längeres Rüsten als beim Gewindedrehen. Bild: A gefräst, B geschmiedet, C gegossen.', FK('111, 119, 171'), { bild: 'um-fasern' }),
+  w('schmiedebereich', T1, 'merksatz', 'Schmiedebereich', 'Geschmiedet wird zwischen Anfangs- und Endschmiedetemperatur. Etwa abgelesen: 0,2 % C: 1200 … 830 °C, 0,6 % C: 1090 … 775 °C, 1,0 % C: 1010 … 750 °C. Mehr Kohlenstoff: tiefer und schmaler. Zu kalt: Risse. Zu heiss: Der Stahl verbrennt. Warnung: Verbindlich sind die Angaben des Stahlherstellers.', FK('119'), { bild: 'um-schmiede' }),
+  w('fliesshoehe', T1, 'formel', 'Fliesspressen: Höhe und Grenzen', 'Volumen der Platine = Boden + Wand. h_i = D² · (h_0 − b) : (D² − d²). Grenzen: Wand 0,1 … 1,5 mm, Höhe bis 250 mm in einem Arbeitsgang, Länge bis 6 × Durchmesser (zylindrisch, sehr dehnbarer Werkstoff).', `${FK('120')}, ${RB('59–60')}`, { formel: 'h_i = D² · (h_0 − b) : (D² − d²)', bild: 'um-huelse' }),
+  w('federn-nh', T2, 'formel', 'Gesamtziehverhältnis und Federn im Niederhalter', 'β_ges = β_1 · β_2 · β_3 = D : d_n. Jeden Zug einzeln mit seinem Höchstwert vergleichen. Drücken n Federn den Niederhalter: R = F_N : (n · s) je Feder. F_N aus dem Tabellenbuch: Stahl p = 2,5 N/mm². Warnung: Das Rechenbuch (S. 314) rechnet p_N mit einer eigenen Formel und kommt bei dünnem Blech auf viel kleinere Werte. Gerechnet wird nach Tabellenbuch, ausser die Aufgabe nennt die Formel.', `${TB('391')}, ${RB('313–314')}`, { formel: 'β_ges = D : d_n', bild: 'um-federn' }),
   w('verweis', T1, 'merksatz', 'Mehr dazu in anderen Kapiteln', 'Gestreckte Länge und Ausgleichswert beim Biegen: Physik › Biegen. Streckgrenze und Zugfestigkeit: Werkstofftechnik. Scherspannung τ_a = F : S: Werkstofftechnik › Festigkeit.', 'Lernwerkstatt'),
 ];
 
@@ -54,6 +62,12 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'um-wasser': () => B.strahlschneiden('wasser'),
   'um-kante': () => B.schnittkante(),
   'um-wasser-q': () => B.schnittAngabe({ oben: 'wasserstrahlgeschnitten Q3', unten: 'Ra 12,5' }),
+  'um-cprofil': () => VB.cProfil({ B: 60, H: 40, c: 15, r: 2.5, s: 1.5 }),
+  'um-haken': () => VB.garderobe({ s: 1.6, ro: 20, ru: 10, ao: 35, oeff: 30, l1: 30, l2: 55, l3: 20 }),
+  'um-fasern': () => VB.fasern({ art: ['gefraest', 'geschmiedet', 'gegossen'] }),
+  'um-schmiede': () => VB.schmiedeDiagramm(),
+  'um-huelse': () => VB.fliessHuelse({ D: '⌀D', h0: 'h_0', w: 'w', b: 'b' }),
+  'um-federn': () => VB.niederhalterFedern(),
 };
 
 /** Formel ohne Zahlen für Aufgaben, deren Lösungsweg mit Zahlen beginnt. Leere Liste = Tabellenwert, keine Formel. */
@@ -79,4 +93,6 @@ export const FORMELN: Record<string, string[]> = {
   um56: ['u = Grundwert + Faktor · a', 'Rz5 = Grundwert + Faktor · a'],
   um57: ['u = Grundwert + Faktor · a'],
   um59: [],
+  um62: [],
+  um68: [],
 };

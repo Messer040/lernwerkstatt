@@ -123,6 +123,16 @@ export function verbindung(o: { leer?: boolean; art?: VerbArt; FV?: string; FB?:
       if (!block) sechskantSeite(s, cx, yC, 80, 30);
     }
   }
+  // Bohrungskanten (TB S. 74): Leere Bohrung = breite Volllinie quer über die Öffnung an jeder Stirnseite und an der Trennfuge.
+  // Mit Schraube nur im Spalt neben dem Schaft; oben und unten decken Kopf und Mutter die Kante.
+  const kante = (x1: number, x2: number, y: number) => line(s, x1, y, x2, y, { stroke: C.INK, 'stroke-width': KANTE });
+  if (o.leer) {
+    for (const y of block ? [yA, yB] : [yA, yB, yC]) kante(cx - loch, cx + loch, y);
+  } else if (!block && spalt > 0) {
+    const ws = art === 'dehn' ? 10 : w / 2;
+    kante(cx - loch, cx - ws, yB);
+    kante(cx + ws, cx + loch, yB);
+  }
   mittellinie(s, cx, yKopf - 26, cx, yUnten + 12);
   // Kräfte
   if (o.FV) {
@@ -329,6 +339,10 @@ function fallBild(s: S, x0: number, fall: number, label: string) {
     rect(s, cx - 9, yG + tiefe, 18, yEnde - yG - tiefe, C.STAHL);
   } else rect(s, cx - 9, yK - 2, 18, yEnde - yK + 2, C.STAHL);
   sechskantSeite(s, cx, yK - 24, 46, 22);
+  // Trennfuge im Spalt neben dem Schaft: Bohrungskante als breite Volllinie (TB S. 74)
+  const ws = fall === 2 || fall === 3 ? 6 : 9;
+  line(s, cx - 13, yG, cx - ws, yG, { stroke: C.INK, 'stroke-width': KANTE });
+  line(s, cx + ws, yG, cx + 13, yG, { stroke: C.INK, 'stroke-width': KANTE });
   // Klemmlänge
   line(s, x0 + 130, yK, x0 + 140, yK);
   line(s, x0 + 130, yG + tiefe, x0 + 140, yG + tiefe);

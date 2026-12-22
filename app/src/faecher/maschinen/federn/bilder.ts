@@ -428,6 +428,8 @@ export function ventil(): S {
     poly(s, [[cx - 7, yt - 26], [cx + 7, yt - 26], [cx + 7, yk + 36 + hub], [cx + 34, yk + 46 + hub], [cx + 49, yk + 61 + hub], [cx + 49, yk + 67 + hub], [cx - 49, yk + 67 + hub], [cx - 49, yk + 61 + hub], [cx - 34, yk + 46 + hub], [cx - 7, yk + 36 + hub]], BLECH);
     wendel(s, { a0: yt, a1: yk, R: 42, d: 11, n: 7, senk: true, c: cx, plan: true, teil: 'vorne' });
     rect(s, cx - 54, yt - 12, cx + 54, yt, '#f7e0a3'); // Federteller
+    // Offenes Ventil: Kanten der Bohrung am Absatz und an der Unterseite bis zum Schaft (TB S. 74); geschlossen deckt der Teller sie ab
+    if (hub) for (const [y, r] of [[yk + 48, 36], [yk + 62, 50]]) for (const q of [-1, 1]) line(s, cx + q * r, y, cx + q * 7, y, { stroke: C.INK, 'stroke-width': 2 });
     mittellinie(s, cx, yt - 36, cx, yk + 80 + hub);
     massVgross(s, yt, yk, cx + 88, lab, cx + 54);
     txt(s, cx - 64, yt - 26, t, { 'font-size': FS, 'text-anchor': 'end' });

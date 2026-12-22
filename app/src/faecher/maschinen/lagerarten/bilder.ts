@@ -161,9 +161,24 @@ export function lagerPfeile(s: S, g: Element, cx: number, r: number, ri: 'r' | '
   if (ri === 'l' || ri === 'b') pfeilIn(s, g, cx + 65 + L, CY + 24, cx + 65, CY + 24, { strich, ...(o.labels ? { label: 'F_a', lx: cx + 45 + L, ly: CY + 48 } : {}) });
 }
 
+/** Kanten der offenen Bohrung (x, Radius) je Lagerart: An jeder Stirnseite der Ringbohrung eine breite Volllinie quer über die Öffnung (TB S. 74, NA Fig. 50/1). */
+function bohrKanten(typ: Typ): [number, number][] {
+  if (typ === 'nadel') return [[265, 48], [375, 48]];
+  if (typ === 'axialrille') return [[280, 40], [306, 40], [334, 52], [360, 52]];
+  if (typ === 'axialpendel') {
+    const w = Math.PI / 4, c = [320, Y(80)];
+    const a1 = [c[0] - 30 * Math.cos(w) - 12 * Math.sin(w), c[1] + 30 * Math.sin(w) - 12 * Math.cos(w)];
+    const b1x = c[0] - 30 * Math.cos(w) + 12 * Math.sin(w), ra = CY - a1[1];
+    return [[268, ra], [a1[0], ra], [b1x, 40], [372, 40]];
+  }
+  return [[270, 40], [370, 40]];
+}
+
 /** Ein Lager im Schnitt (beide Hälften) mit Mitte cx. */
 function lagerBild(s: S, typ: Typ, cx: number) {
   const g = el('g', { transform: `translate(${cx - 320} 0)` });
+  // Zuerst die Bohrungskanten: Die Ringe decken sie dort ab, wo sie im Schnitt liegen.
+  for (const [x, r] of bohrKanten(typ)) g.append(el('line', { x1: x, y1: Y(r), x2: x, y2: Y(-r), stroke: RAND, 'stroke-width': 1.4 }));
   const oben = el('g', {});
   g.append(oben);
   s.append(g);
@@ -259,6 +274,10 @@ export function festLosLagerung(o: { frage?: boolean; nummern?: boolean } = {}):
   R(470 - D, 500 - D, 46, 70, GEH);
   R(500 - D, 512 - D, 46, 108, GEH);
   R(470 - D, 488 - D, 30, 44, '#7d8794');
+  // Bohrungskanten im Restspalt zwischen Gehäuse/Deckel und Welle (TB S. 74): bis zur Welle, nicht über sie.
+  // An den Lagerseiten fällt die Kante mit der Lagerstirnseite zusammen.
+  for (const [x, rw] of [[70, 30], [94, 30], [166, 38], [190, 38], [400 - D, 38], [512 - D, 30]])
+    g.append(el('line', { x1: x, y1: Yl(46), x2: x, y2: Yl(rw), stroke: RAND, 'stroke-width': 1.3 }));
   const unten = g.cloneNode(true) as G;
   unten.setAttribute('transform', `translate(0 ${2 * cy}) scale(1 -1)`);
   s.append(unten);

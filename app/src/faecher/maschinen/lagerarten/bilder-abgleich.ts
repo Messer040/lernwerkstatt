@@ -73,12 +73,25 @@ function roh(o: LagerungOpt): S {
   for (const [x, ra] of [[134, RW], [206, RB], [434, RB], [506, RW]]) line(s, x, Y(ra), x, Y(0), { stroke: RAND, 'stroke-width': 2 });
   // Gehäuse mit Bohrung RH und Schultern RS (Kontakt beim Festlager, mit Spiel beim Loslager)
   const bohrung: number[][] = [];
+  /** Bohrungskanten im Restspalt (TB S. 74): x und Bohrungsradius. Linie bis zur Welle, nicht über sie. */
+  const kanten: number[][] = [];
   for (const sd of [seiten[1], seiten[0]]) {
     const klemmt = sd.fest || o.nu || fehler === 'zweiFest';
     const a = sd.innenX - sd.sg * (klemmt ? 0 : 10);
     const b = a - sd.sg * 18;
     bohrung.push([a, Y(RH)], [a, Y(RS)], [b, Y(RS)], [b, Y(RH)]);
+    if (!klemmt) kanten.push([a, RS]); // sonst fällt die Kante mit der Lagerstirnseite zusammen
+    kanten.push([b, RS]);
   }
+  // Deckel: Bohrung RG + 12 an beiden Stirnseiten; Zentrieransatz RS mit Spiel vor dem Lager
+  for (const sd of seiten) {
+    const face = sd.sg < 0 ? FL : FR;
+    kanten.push([face, RG + 12], [face + sd.sg * DK, RG + 12]);
+    const fa = sd.fest && fehler !== 'aussenFrei' && o.aussen === 'deckel';
+    if (!(fa || (!sd.fest && (o.nu || fehler === 'zweiFest')))) kanten.push([sd.aussenX + sd.sg * 10, RS]);
+  }
+  const wellenR = (x: number) => (x < 134 || x > 506 ? RG : x < 206 || x > 434 ? RW : RB);
+  for (const [x, rb] of kanten) line(s, x, Y(rb), x, Y(wellenR(x)), { stroke: RAND, 'stroke-width': 2 });
   poly(s, [[FL, Y(RO)], [FR, Y(RO)], [FR, Y(RH)], ...bohrung, [FL, Y(RH)]], H);
   // Lager: Innenring, Aussenring (gegengleich), Kugel
   for (const sd of seiten) {
@@ -97,7 +110,7 @@ function roh(o: LagerungOpt): S {
     const fa = sd.fest && fehler !== 'aussenFrei' && o.aussen === 'deckel';
     const klemmt = fa || (!sd.fest && (o.nu || fehler === 'zweiFest'));
     const face = sd.sg < 0 ? FL : FR;
-    const ansatzEnde = sd.aussenX - sd.sg * (klemmt ? 0 : 10);
+    const ansatzEnde = sd.aussenX + sd.sg * (klemmt ? 0 : 10); // Spiel ausserhalb des Lagers
     poly(s, [[face, Y(RO + 10)], [face + sd.sg * DK, Y(RO + 10)], [face + sd.sg * DK, Y(RG + 12)], [face, Y(RG + 12)], [face, Y(RS)], [ansatzEnde, Y(RS)], [ansatzEnde, Y(RH)], [face, Y(RH)]], H2);
     if (o.nu && !sd.fest) rechteck(s, face + sd.sg * 2, face + sd.sg * (DK - 2), Y(RG), Y(RG + 12), '#2f3640', { stroke: C.INK }); // Dichtring im Flansch
     rechteck(s, face + sd.sg * DK, face - sd.sg * 26, Y(RH + 20), Y(RH + 32), DUNKEL, { stroke: C.INK });
@@ -196,6 +209,8 @@ export function montage(oben: 'innen' | 'aussen'): S {
     const [ra, rb] = art === 'innen' ? [52, 70] : [94, 112];
     rechteck(s, 72, x1, Y(ra), Y(rb), H, { 'stroke-width': 0.9 });
     rechteck(s, 56, 72, Y(52), Y(126), H, { 'stroke-width': 0.9 });
+    // Offene Bohrungen (Druckplatte, Hülse, Lager vor der Welle): Kante bis zur Achse (TB S. 74)
+    for (const [x, r] of [[56, 52], [72, 52], [x1, 50]]) line(s, x, Y(r), x, Y(0), { stroke: RAND, 'stroke-width': 1 });
     kraft(s, 8, Y(88), 52, Y(88));
     mittellinie(s, 40, Y0, 316, Y0);
     const g = el('g', { transform: `translate(${18 - 6 * K} ${20 + i * 272 - 130 * K}) scale(${K})` });

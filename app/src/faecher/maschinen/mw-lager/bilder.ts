@@ -121,6 +121,8 @@ const dicht = (z: Z, x1: number, x2: number, r1: number, r2: number) => {
   line(z.s, x1, Y(z, r1), x2, Y(z, r2)); line(z.s, x2, Y(z, r1), x1, Y(z, r2));
 };
 const ringNut = (z: Z, x1: number, x2: number, r1: number, r2: number) => R(z, x1, x2, r1, r2, '#4b5563');
+/** Bohrungskante im Restspalt (TB S. 74): bei x vom Bohrungsradius rb bis zur Welle rw (0 = Achse), nicht über die Welle. */
+const kante = (z: Z, x: number, rb: number, rw: number) => line(z.s, x, Y(z, rb), x, Y(z, rw), { 'stroke-width': 1.7 });
 
 /** Lager mit Kraftpfeilen in vier Varianten A–D. Kräfte wirken auf den Innenring (axial) und radial von oben. */
 export type Pfeil = { r: number; links: number; rechts: number };
@@ -172,6 +174,7 @@ export function zweiStellen(): S {
     R(z, x - 34, x, 50, 88, hat(s, 'mutter'));
     poly(z, [[x - 24, 142], [x + 80, 142], [x + 80, 128], [x + 130, 128], [x + 130, 190], [x - 24, 190]], hat(s, 'geh'));
     poly(z, [[x, 142], [x, 128], [x - 66, 128], [x - 66, 190], [x - 24, 190], [x - 24, 142]], hat(s, 'deckel'));
+    kante(z, x - 66, 128, 44); kante(z, x + 130, 128, 74);
     mittellinie(s, x - 80, z.cy, x + 145, z.cy);
     buch(s, x + 32, 40, n);
   });
@@ -190,6 +193,7 @@ export function schwimmend(): S {
     offen(z, [[68, 0], [68, 120], [100, 120], [100, 76], [112, 76], [112, 62], [84, 62], [84, 0]], hat(s, 'deckel'));
     offen(z, [[572, 0], [572, 120], [540, 120], [540, 76], [528, 76], [528, 62], [556, 62], [556, 0]], hat(s, 'deckel'));
     R(z, 280, 360, 34, 104, hat(s, 'rad'));
+    kante(z, 190, 76, 34); kante(z, 450, 76, 34); kante(z, 112, 62, 24); kante(z, 528, 62, 24);
   });
   mittellinie(s, 50, cy, 590, cy);
   [116, 524].forEach((x, i) => { line(s, x, cy - 69, x + (i ? 70 : -70), 24, { stroke: C.L, 'stroke-width': 1.4 }); });
@@ -341,6 +345,8 @@ export function kugelbrunnen(d: string, df: string): S {
   s.append(el('path', { d: `M150,${cy + h} L${cx - w},${cy + h} A${r + 5},${r + 5} 0 0 0 ${cx - 12},${cy + r + 4} L${cx - 12},300 L150,300 Z`, fill: hat(s, 'geh'), stroke: C.INK, 'stroke-width': 1.7 }));
   s.append(el('path', { d: `M450,${cy + h} L${cx + w},${cy + h} A${r + 5},${r + 5} 0 0 1 ${cx + 12},${cy + r + 4} L${cx + 12},300 L450,300 Z`, fill: hat(s, 'geh'), stroke: C.INK, 'stroke-width': 1.7 }));
   s.append(el('path', { d: `M${cx - w},${cy + h} A${r + 5},${r + 5} 0 0 0 ${cx + w},${cy + h} L${cx + w - 3},${cy + h - 6} A${r},${r} 0 0 1 ${cx - w + 3},${cy + h - 6} Z`, fill: '#7cc3ee' }), el('rect', { x: cx - 11, y: cy + r + 2, width: 22, height: 58, fill: '#7cc3ee' }));
+  // Zulaufbohrung: Kanten oben (Übergang zur Schale) und unten (Stirnseite) quer über die Bohrung (TB S. 74)
+  for (const y of [cy + r + 4, 300]) line(s, cx - 12, y, cx + 12, y, { 'stroke-width': 1.7 });
   s.append(el('circle', { cx, cy, r, fill: '#c9a9a2', stroke: C.INK, 'stroke-width': 1.7 }));
   mittellinie(s, cx - 122, cy, cx + 122, cy); mittellinie(s, cx, 14, cx, cy + 122);
   kraft(s, cx, cy, cx, cy + 70);
@@ -375,6 +381,7 @@ export function saegewelle(o: { druck?: boolean } = {}): S {
     R(z, 512, 553, 28, 40, hat(s, 'huelse'));
     R(z, 553, 580, 25, 48, hat(s, 'mutter'));
     poly(z, [[512, 66], [512, 56], [530, 56], [530, 43], [547, 43], [547, 118], [530, 118], [530, 66]], hat(s, 'deckel'));
+    kante(z, 88, 54, 40); kante(z, 440, 66, 34);
   });
   mittellinie(s, 4, cy, 636, cy);
   buch(s, 172, 34, 'A'); buch(s, 491, 34, 'B');
@@ -398,6 +405,7 @@ export function schneckenwelle(o: { druck?: boolean; nummern?: boolean } = {}): 
     poly(z, [[444, 63], [462, 63], [462, 74], [524, 74], [524, 118], [444, 118]], hat(s, 'geh'));
     poly(z, [[506, 74], [506, 63], [526, 63], [526, 44], [544, 44], [544, 118], [524, 118], [524, 74]], hat(s, 'deckel'));
     dicht(z, 528, 543, 27, 44);
+    kante(z, 58, 63, 0); kante(z, 192, 63, 38); kante(z, 444, 63, 38);
   });
   mittellinie(s, 14, cy, 636, cy);
   buch(s, 130, 36, 'A'); buch(s, 484, 36, 'B');
@@ -422,6 +430,7 @@ export function radwelle(): S {
     R(z, 508, 532, 30, 50, hat(s, 'mutter'));
     poly(z, [[426, 68], [466, 68], [466, 78], [522, 78], [522, 120], [426, 120]], hat(s, 'geh'));
     offen(z, [[568, 0], [568, 50], [544, 74], [544, 120], [522, 120], [522, 78], [508, 78], [508, 67], [536, 67], [556, 46], [556, 0]], hat(s, 'deckel'));
+    kante(z, 194, 68, 47); kante(z, 426, 68, 47); kante(z, 536, 67, 30);
   });
   // Passfeder: nur oben, im Längsschnitt nicht schraffiert
   s.append(el('rect', { x: 262, y: cy - 41, width: 96, height: 15, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
@@ -525,6 +534,7 @@ export function axialFest(): S {
     lager(z, 'rille', 374, 46, 36, 88);
     R(z, 420, 446, 31, 54, hat(s, 'mutter'));
     poly(z, [[340, 76], [374, 76], [374, 88], [452, 88], [452, 136], [340, 136]], hat(s, 'geh'));
+    kante(z, 340, 76, 50); kante(z, 452, 88, 31);
   });
   s.append(el('rect', { x: 172, y: cy - 44, width: 66, height: 17, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
   mittellinie(s, 24, cy, 480, cy);

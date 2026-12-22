@@ -117,6 +117,8 @@ export function pruefmittel(art: 'welle' | 'bohrung'): S {
     schraffur(s, xp, y1, xq - xp, 270 - y1);
     rect(s, 340, 158, 58, 34, GRIFF, 1.4);
     rect(s, 398, y0 + 1, 170, y1 - y0 - 2);
+    // Rechts ist die Bohrung leer: Kante an der Stirnseite (TB S. 74)
+    line(s, xq, y0, xq, y1, { 'stroke-width': LB.breit });
     mittellinie(s, 332, (y0 + y1) / 2, 625, (y0 + y1) / 2);
     txt(s, 480, 302, 'Gutseite, ganze Länge', { 'font-size': FS, 'text-anchor': 'middle', fill: C.V });
   }

@@ -141,6 +141,8 @@ export function freistich(art: 'aussen' | 'innen', o: { text?: string; titel?: s
     s.append(el('path', { d: `M${x0},${cy + 100} L${xe},${cy + 100} L${xe},${cy + rb} L${xf},${cy + rb} L${xf},${cy + rf - 6} Q${xf},${cy + rf} ${xf - 6},${cy + rf} L${xg + 10},${cy + rf} L${xg},${cy + rk} L${x0},${cy + rk} Z`, fill: hat, stroke: C.INK, 'stroke-width': B }));
     L(s, x0, cy - ra, xg, cy - ra, N); L(s, x0, cy + ra, xg, cy + ra, N);
     L(s, xg, cy - rk, xg, cy + rk, B); L(s, xf, cy - rb, xf, cy + rb, B);
+    // Kanten der offenen Bohrung an beiden Stirnseiten (TB S. 74)
+    L(s, x0, cy - rk, x0, cy + rk, B); L(s, xe, cy - rb, xe, cy + rb, B);
     mitte(s, x0 - 20, cy, xe + 20, cy);
     L(s, xe + 30, cy - ra, xe + 30, cy + ra, 1); L(s, xe, cy - ra, xe + 36, cy - ra, 0.6); L(s, xe, cy + ra, xe + 36, cy + ra, 0.6);
     txt(s, xe + 50, cy + 18, 'M16', { ...blau, transform: `rotate(-90 ${xe + 50} ${cy + 18})` });

@@ -136,6 +136,9 @@ export function welleAngabe(o: { spez: string[]; ind?: GtZeile[]; stufen?: boole
   if (o.bohrung) {
     schraffur(s, xa, cy - r - 26, xb - xa, 26);
     schraffur(s, xa, cy + r, xb - xa, 26);
+    // Kanten der leeren Bohrung an beiden Stirnseiten (TB S. 74)
+    line(s, xa, cy - r, xa, cy + r, { 'stroke-width': LB.breit });
+    line(s, xb, cy - r, xb, cy + r, { 'stroke-width': LB.breit });
     mittellinie(s, xa - 14, cy, xb + 14, cy);
     yU = cy + r + 26;
   } else if (o.krumm) {

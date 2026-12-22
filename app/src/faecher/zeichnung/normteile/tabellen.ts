@@ -164,6 +164,9 @@ export function rwdrEinbau(o: { d1?: string; d2?: string; b?: string; tiefe?: st
   const gh = sch(s, 'gh');
   // Gehäuse oben (Schnitt): Bohrung mit Fase links
   poly(s, [[xg, 40], [560, 40], [560, yB - 36], [xg + bb + 26, yB - 36], [xg + bb + 26, yB], [xg + 12, yB], [xg, yB - 12]], gh);
+  // Bohrungskanten im Spalt zwischen Gehäuse und Welle (TB S. 74): Fasenkanten links, Absatz und Stirnseite rechts
+  for (const [x, y] of [[xg, yB - 12], [xg + 12, yB], [xg + bb + 26, yB], [560, yB - 36]])
+    s.append(el('line', { x1: x, y1: y, x2: x, y2: yW, stroke: C.INK, 'stroke-width': 2 }));
   // Welle
   poly(s, [[90, yW + 10], [110, yW], [600, yW], [600, cy + 20], [90, cy + 20]], '#e9eef5');
   mitte(s, 70, cy + 10, 620, cy + 10);
@@ -174,7 +177,7 @@ export function rwdrEinbau(o: { d1?: string; d2?: string; b?: string; tiefe?: st
   if (o.tiefe) mw(s, xg, xg + bb + 26, 26, o.tiefe, 38, yB - 38);
   if (o.d2) ms(s, yB, cy + 10, 200, o.d2);
   if (o.d1) ms(s, yW, cy + 10, 150, o.d1);
-  txt(s, 590, yB - 12, 'Gehäuse', { 'text-anchor': 'end', 'font-size': 17, fill: C.GRAU });
+  txt(s, 552, yB + 20, 'Gehäuse', { 'text-anchor': 'end', 'font-size': 17, fill: C.GRAU });
   txt(s, 590, yW + 28, 'Welle', { 'text-anchor': 'end', 'font-size': 17, fill: C.GRAU });
   return s;
 }

@@ -27,6 +27,9 @@ const gestrichelt = (s: S, x1: number, y1: number, x2: number, y2: number, farbe
   line(s, x1, y1, x2, y2, { stroke: farbe, 'stroke-dasharray': '6 4', 'stroke-width': 1.2 });
 const fett = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': 22, 'font-weight': 700, 'text-anchor': 'middle', ...o });
 
+/** Kante einer offenen Bohrung (Achse waagrecht): breite Volllinie bei x quer über die Öffnung ±h (TB S. 74). */
+const bohrKante = (s: S, x: number, cy: number, h: number, sw = KANTE) => line(s, x, cy - h, x, cy + h, { stroke: C.INK, 'stroke-width': sw });
+
 /** Masszahl 18 statt 15: Die Bilder werden am Handy auf etwa 0,55 verkleinert, 15 gäbe nur 8 px. */
 const MS = 18;
 /** Waagrechtes Mass (Linien aus core, Masszahl grösser). */
@@ -176,6 +179,8 @@ export function welleNabe(o: { zustand: Zustand; dW?: string; dB?: string; tW?: 
   rect(s, xn, cy - ha, xm - xn, ha - hb, ref(s, 'hat'));
   rect(s, xn, cy + hb, xm - xn, ha - hb, ref(s, 'hat'));
   if (warm) for (const yy of [cy - ha, cy + hb]) rect(s, xn, yy, xm - xn, ha - hb, WARM, 0, { 'fill-opacity': 0.55 });
+  bohrKante(s, xn, cy, hb);
+  bohrKante(s, xm, cy, hb);
   // Welle mit Einführfase
   poly(s, [[xa, cy - hw], [xe - 12, cy - hw], [xe, cy - hw + 10], [xe, cy + hw - 10], [xe - 12, cy + hw], [xa, cy + hw]], kalt ? KALT : C.STAHL);
   mittellinie(s, 20, cy, 620, cy);
@@ -206,6 +211,8 @@ export function dreiZustaende(reihe: Panel[], o: { namen?: boolean } = {}): S {
     rect(s, x, cy - 80, 70, 80 - hb, ref(s, 'hat'), 2);
     rect(s, x, cy + hb, 70, 80 - hb, ref(s, 'hat'), 2);
     if (warm) for (const yy of [cy - 80, cy + hb]) rect(s, x, yy, 70, 80 - hb, WARM, 0, { 'fill-opacity': 0.55 });
+    bohrKante(s, x, cy, hb, 2);
+    bohrKante(s, x + 70, cy, hb, 2);
   };
   reihe.forEach((p, i) => {
     const x0 = 20 + i * 210;
@@ -295,6 +302,9 @@ export function einpressen(o: { frage?: boolean } = {}): S {
   const cy = 160, hw = 56, hb = 52, ha = 110;
   rect(s, 340, cy - ha, 200, ha - hb, ref(s, 'hat'));
   rect(s, 340, cy + hb, 200, ha - hb, ref(s, 'hat'));
+  // Bohrungskanten vor der Welle: Die Welle deckt die linke Kante ab
+  bohrKante(s, 340, cy, hb);
+  bohrKante(s, 540, cy, hb);
   poly(s, [[96, cy - hw], [334, cy - hw], [348, cy - hw + 12], [348, cy + hw - 12], [334, cy + hw], [96, cy + hw]]);
   mittellinie(s, 76, cy, 600, cy);
   kraft(s, 20, cy, 92, cy, 'F', 34, cy - 14, { 'font-size': 20 });
@@ -348,6 +358,8 @@ function nietForm(s: S, art: NietArt, cx: number, cy: number, t: number, r: numb
       rect(s, cx - 1.7 * r, yy, 1.1 * r, 0.6 * r, C.STAHL, 2);
       rect(s, cx + 0.6 * r, yy, 1.1 * r, 0.6 * r, C.STAHL, 2);
     }
+    // Offene Bohrung des Hohlniets: Kante an beiden Enden quer über die Öffnung
+    for (const yy of [cy - t - 0.6 * r, cy + t + 0.6 * r]) line(s, cx - 0.6 * r, yy, cx + 0.6 * r, yy, { stroke: C.INK, 'stroke-width': 2 });
   }
   mittellinie(s, cx, cy - t - (art === 'blind' ? 3.8 : 2) * r, cx, cy + t + 2 * r);
 }
