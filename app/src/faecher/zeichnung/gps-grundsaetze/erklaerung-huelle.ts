@@ -84,7 +84,7 @@ export const HUELLE: SchrittMap = {
       ['Das E verlangt zwei Dinge: jedes Zweipunktmass gross genug und die ganze Welle in der Hülle. Ordne jedem Prüfmittel eines davon zu.', () => H.huelleDeutung({ form: 'krumm', huelle: `Hülle ⌀${H1}`, lp: `jedes LP ≥ ${T1}` })],
       [`a) Der Messschieber berührt nur zwei Punkte. Er sieht die Dicke an einer Stelle: ${R('g32', p, 0)}, also ≥ ${T1} mm.`, ring(ring(hebe(b, 'berührt an 2 Punkten'), 190, 120, 16), 190, 230, 16)],
       [`b) Der Lehrring umfasst die Welle und muss über die ganze Länge gleiten. Eine Krümmung bremst ihn. Er prüft: ${R('g32', p, 1)}.`, strich(hebe(b, 'über die ganze Länge'), [350, 150, 620, 150], [350, 210, 620, 210])],
-      [`c) Der Ring spielt die Hülle nach. Er muss auch über die dickste gute Welle gehen: ${eq(`${p.d} + ${f2(p.t)} = ${l(`${H1} mm`)}`)}`, mitZeilen(b, [`Lehrring = ${p.d} + ${f2(p.t)} = ${H1} mm`], { resultat: true })],
+      [`c) Der Ring spielt die Hülle nach. Er muss auch über die dickste gute Welle gehen: ${eq(`${p.d} + ${f2(p.t)} = ${l(`${H1} mm`)}`)}.`, mitZeilen(b, [`Lehrring = ${p.d} + ${f2(p.t)} = ${H1} mm`], { resultat: true })],
       [`Kontrolle: Ein Ring mit ${T1} mm würde eine gute Welle von ${f2(p.d * 100)} mm abweisen. ${T1} mm kann also nicht stimmen.`, mitZeilen(kreuz(b, 490, 122, 40, 34), [`${T1} < ${f2(p.d * 100)}: Ring klemmt`])],
       [`d) Beide Geräte sind nur Werkzeuge. ${R('g32', p, 3)}. Das ist der Grundsatz der Dualität.`, () => welleSpez([angabe(p), '(E)'])],
       ['«Mit dem E muss man immer einen Lehrring nehmen» stimmt nicht. Auch eine Koordinatenmessmaschine kann die Hülle bestimmen: Sie tastet Punkte ab und rechnet den Zylinder.', (() => dazu(() => H.huelleDeutung({ form: 'krumm', huelle: 'Hülle, gerechnet aus Punkten', lp: 'angetastete Punkte' }), (s) => { for (let i = 0; i <= 8; i++) { const u = -1 + i / 4, d = 18 * (1 - u * u); for (const y of [95 + d, 195 + d]) s.append(el('circle', { cx: 320 + u * 186, cy: y, r: 5, fill: C.V })); } }))()],
@@ -109,10 +109,10 @@ export const HUELLE: SchrittMap = {
   g34: (p: Mass) => {
     const b = bildVon('g34', p), H1 = f2(hoch(p)), T1 = f2(tief(p));
     return E([
-      [gegGes(`Bohrung ${l(`${angabe(p)} Ⓔ`)}`, 'Gutseite des Dorns, grösstes erlaubtes Zweipunktmass, Entscheid'), b],
+      [gegGes(`Bohrung ${l(`${angabe(p)} Ⓔ`)}.`, 'Gutseite des Dorns, grösstes erlaubtes Zweipunktmass, Entscheid'), b],
       ['Bei der Bohrung ist alles umgekehrt als bei der Welle. Kleine Bohrung = viel Material. Die Hülle liegt innen: der dickste Zylinder, der noch hineinpasst.', bohrung({ b: 0, huelle: 'Hülle', unten: 'Bohrung im Schnitt' })],
-      [`a) Der Dorn spielt den Bolzen nach. Er muss in jede gute Bohrung passen, auch in die engste: ${eq(`${p.d} − ${f2(p.t)} = ${l(`${T1} mm`)}`)}`, mitZeilen(bohrung({ b: 0, dorn: 'davor', d: `⌀${T1}` }), [`Gutseite = ${p.d} − ${f2(p.t)} = ${T1} mm`], { resultat: true })],
-      [`b) Nach oben begrenzt das Zweipunktmass. Keine Stelle darf weiter sein als das Höchstmass: ${eq(`${p.d} + ${f2(p.t)} = ${l(`${H1} mm`)}`)}`, mitZeilen(bohrung({ b: 0, lp: 'LP' }), [`LP ≤ ${p.d} + ${f2(p.t)} = ${H1} mm`], { resultat: true })],
+      [`a) Der Dorn spielt den Bolzen nach. Er muss in jede gute Bohrung passen, auch in die engste: ${eq(`${p.d} − ${f2(p.t)} = ${l(`${T1} mm`)}`)}.`, mitZeilen(bohrung({ b: 0, dorn: 'davor', d: `⌀${T1}` }), [`Gutseite = ${p.d} − ${f2(p.t)} = ${T1} mm`], { resultat: true })],
+      [`b) Nach oben begrenzt das Zweipunktmass. Keine Stelle darf weiter sein als das Höchstmass: ${eq(`${p.d} + ${f2(p.t)} = ${l(`${H1} mm`)}`)}.`, mitZeilen(bohrung({ b: 0, lp: 'LP' }), [`LP ≤ ${p.d} + ${f2(p.t)} = ${H1} mm`], { resultat: true })],
       ['c) Jetzt das Rätsel: Alle Zweipunktmasse stimmen, der Dorn geht aber nicht hinein. Zeichne eine krumme Bohrung. Sie ist überall gleich weit.', bohrung({ b: 24, lp: 'LP' })],
       [`Der gerade Dorn stösst an der Krümmung an. Darum: ${R('g34', p, 2)}.`, merk(bohrung({ b: 24, dorn: 'klemmt', unten: 'Der Dorn stösst oben an' }), 'Mass gut, Form schlecht: Ausschuss')],
       ['«Gut: Alle Zweipunktmasse liegen in der Toleranz» gälte ohne E. Mit E muss der gerade Bolzen garantiert hineinpassen.', bohrung({ b: 0, dorn: 'geht', unten: 'So muss es sein: Dorn geht ganz hinein' })],
@@ -146,10 +146,10 @@ export const HUELLE: SchrittMap = {
   g36: (p: Mass & { x: number }) => {
     const b = bildVon('g36', p), H1 = f2(hoch(p)), T1 = f2(tief(p)), F = f2(hoch(p) - p.x), X = f2(p.x);
     return E([
-      [gegGes(`Welle ${l(`${angabe(p)} Ⓔ`)}, überall gleiches Zweipunktmass ${l(`${X} mm`)}`, 'grösste Krümmung f'), b],
+      [gegGes(`Welle ${l(`${angabe(p)} Ⓔ`)}, überall gleiches Zweipunktmass ${l(`${X} mm`)}.`, 'grösste Krümmung f'), b],
       ['Denke dir ein gerades Rohr, durch das die Welle muss. Je krummer sie ist, desto weiter muss das Rohr sein. Platzbedarf = Dicke + Krümmung f.', inHuelle({ r: 46, b: 28, oben: 'nötige Hülle = Dicke + f', lp: 'Dicke', frei: true })],
-      [`Das Rohr darf höchstens das Höchstmass haben: ${eq(`${p.d} + ${f2(p.t)} = ${l(`${H1} mm`)}`)}`, mitZeilen(hebe(b, 'Hülle = Höchstmass'), [`Hülle = ${p.d} + ${f2(p.t)} = ${H1} mm`])],
-      [`a) Von der Hülle ziehst du die Dicke ab. Der Rest gehört der Krümmung: ${eq(`f = ${H1} − ${X} = ${l(`${F} mm`)}`)}`, mitZeilen(hebe(b, 'f'), [`f = ${H1} − ${X} = ${F} mm`], { resultat: true })],
+      [`Das Rohr darf höchstens das Höchstmass haben: ${eq(`${p.d} + ${f2(p.t)} = ${l(`${H1} mm`)}`)}.`, mitZeilen(hebe(b, 'Hülle = Höchstmass'), [`Hülle = ${p.d} + ${f2(p.t)} = ${H1} mm`])],
+      [`a) Von der Hülle ziehst du die Dicke ab. Der Rest gehört der Krümmung: ${eq(`f = ${H1} − ${X} = ${l(`${F} mm`)}`)}.`, mitZeilen(hebe(b, 'f'), [`f = ${H1} − ${X} = ${F} mm`], { resultat: true })],
       [`Kontrolle: ${X} + ${F} = ${H1} mm. Die Welle füllt die Hülle genau aus. ${p.x === tief(p) ? 'Sie ist so dünn wie erlaubt, darum ist f so gross wie die ganze Masstoleranz.' : `Mehr als die Masstoleranz ${f2(2 * p.t)} mm kann f nie werden.`}`, mitZeilen(b, [`${X} + ${F} = ${H1} mm`])],
       [`b) Jetzt ist die Welle überall ${H1} mm dick. Dann gilt f = ${H1} − ${H1} = 0. Es bleibt kein Platz: ${R('g36', p, 1)}.`, inHuelle({ r: 60, b: 0, oben: `Hülle ⌀${H1}`, lp: H1, unten: 'kein Platz für eine Krümmung' })],
       [`«So krumm wie die ganze Masstoleranz» gilt am anderen Ende: wenn die Welle überall nur ${T1} mm hat.`, inHuelle({ r: 40, b: 40, oben: `Hülle ⌀${H1}`, lp: T1, frei: true, unten: `f = ${f2(2 * p.t)} mm` })],
