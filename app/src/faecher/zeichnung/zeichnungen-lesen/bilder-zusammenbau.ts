@@ -203,6 +203,10 @@ export function kupplungHalb(o: { nummern?: KPos[]; stellen?: KStelle[]; vollsch
     polyg(s, pts([[78, 5.5], [78, 9], [84, 9], [84, 8.4], [89, 8.4], [89, 9], [100, 9], [100, 12], [130, 12], [130, 15.5], [148, 15.5], [148, 10.5], [170, 10.5], [170, 5], [122, 5], [122, 8], [92, 8], [90, 5.5]], unten), hS);
     // Gewinde im Schnitt: Kernlinie schmal
     line(s, X(0), Y(9.3, unten), X(15), Y(9.3, unten)); line(s, X(151), Y(9.3, unten), X(170), Y(9.3, unten));
+    // Bohrungskanten hinter der Schnittebene an Stirnseiten und Absätzen (TB S. 74), nur wo die Bohrung frei ist
+    // [x, von r, bis r]: unter r = 2,5 verdeckt der Stössel des Ventilkegels die Kante.
+    for (const [x, r0, r1] of [[0, 0, 5], [40, 0, 5], [72, 2.5, 8], [74, 2.5, 5.5], [77, 2.5, 5.5], [78, 2.5, 5.5], [90, 2.5, 5.5], [92, 2.5, 8], [122, 0, 5], [170, 0, 5]])
+      line(s, X(x), Y(r0, unten), X(x), Y(r1, unten), { 'stroke-width': K });
     // Ventilkegel (ungeschnitten)
     anAchse(s, pts([[52, 0], [52, 7], [66, 7], [70, 2.5], [78, 2.5], [78, 0]], unten), '#fff');
     anAchse(s, pts([[78, 0], [78, 2.5], [93, 2.5], [97, 7], [110, 7], [110, 0]], unten), '#fff');

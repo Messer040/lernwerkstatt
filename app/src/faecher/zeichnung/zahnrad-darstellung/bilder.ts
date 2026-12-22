@@ -91,8 +91,9 @@ export function stirnrad(o: { nr?: boolean; fehler?: StirnFehler | null; titel?:
   rect(s, xK1, un(rf), xK2 - xK1, ra - rf, sch ? h1 : '#fff');
   L(s, xK1, un(rf), xK2, un(rf), B); // Fusslinie breit
   if (o.fehler === 'kopf') { rect(s, xK1 - 1, un(ra) - 2, xK2 - xK1 + 2, 4, '#fff', 0); L(s, xK1, un(ra), xK2, un(ra), wK, dK); }
-  // Bohrung: Kanten im Schnitt
+  // Bohrung: Kanten im Schnitt, an beiden Stirnseiten die Bohrungskante bis zur Mittellinie (TB S. 74)
   L(s, xN1, un(rb), xN2, un(rb), B);
+  for (const x of [xN1, xN2]) L(s, x, cy, x, un(rb), B);
   // Teilkreis als Strichpunktlinie, ragt hinaus
   const tw = o.fehler === 'teilkreis' ? B : N, td = o.fehler === 'teilkreis' ? undefined : STRICHP;
   L(s, xK1 - 14, ob(rt), xK2 + 14, ob(rt), tw, td);
@@ -141,6 +142,8 @@ export function radpaar(o: { nr?: boolean; fehler?: PaarFehler | null; titel?: s
   const verdeckt = o.fehler !== 'beideVoll';
   teil(c1, r1, -1, h[0], false, true); teil(c1, r1, 1, h[0], verdeckt, true);
   teil(c2, r2, -1, h[1], false, true); teil(c2, r2, 1, h[1], false, true);
+  // Leere Bohrungen: Bohrungskante an beiden Stirnseiten (TB S. 74)
+  for (const [c, r] of [[c1, r1], [c2, r2]] as const) for (const x of [xn1, xn2]) L(s, x, c - r.rb, x, c + r.rb, B);
   mitte(s, xn1 - 22, c1, xn2 + 22, c1); mitte(s, xn1 - 22, c2, xn2 + 22, c2);
   // Vorderansicht
   const cx = 450;
@@ -311,6 +314,7 @@ export function bemassung(o: { hervor?: number; titel?: string } = {}): S {
     rect(s, x1, Math.min(y(rf), y(ra)), x2 - x1, ra - rf);
     L(s, x1 - 12, y(ra - 8), x2 + 12, y(ra - 8), N, STRICHP);
   }
+  for (const x of [x1, xn2]) L(s, x, cy - rb, x, cy + rb, B); // Bohrungskante an den Stirnseiten (TB S. 74)
   mitte(s, x1 - 30, cy, xn2 + 30, cy);
   const f = (n: number) => (o.hervor === n ? C.V : C.L);
   const pfeil = (x: number, y: number, rot: number, farbe: string) =>
