@@ -1,6 +1,6 @@
 // Lösungsbild zu «Abwechslung Runde 2» (22.12.2026): Randschicht eines einsatzgehärteten Bolzens im Längsschnitt, stark vergrössert.
 // Eigene Zeichnung. Tiefenmasse blau, abgeschliffene Schicht gestrichelt.
-import { blatt, C, el, line, massV, ref, txt } from '../../../core/draw/svg';
+import { blatt, C, el, gross, line, massV, ref, txt } from '../../../core/draw/svg';
 
 /** e = Härtetiefe am fertigen Teil, a = Schleifaufmass pro Seite (mm). */
 export function randschicht(e: number, a: number, tE: string, tA: string, tG: string): SVGSVGElement {
@@ -22,5 +22,5 @@ export function randschicht(e: number, a: number, tE: string, tA: string, tG: st
   lbl((y0 + yF) / 2, `Aufmass ${tA}`, 'wird abgeschliffen', C.V);
   lbl((yF + yH) / 2 + 14, 'hart', 'bleibt am Teil', C.INK);
   lbl(Math.min((yH + yU) / 2, yU - 30) + 6, 'zäher Kern', 'nicht gehärtet', C.GRAU);
-  return s;
+  return gross(s, 18);
 }
