@@ -3,6 +3,7 @@
 import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../formelsatz';
+import { ABWECHSLUNG } from './abwechslung';
 import { EINHEITEN } from './einheiten';
 import { GLEICHUNGEN } from './gleichungen';
 import { RECHNEN } from './rechnen';
@@ -41,5 +42,5 @@ export const formeln: Kapitel = {
     falle: 'Nur eine Seite verändern, Minus vor der Klammer übersehen, den Kehrwert erwischen oder die Wurzel nur über einen Teil ziehen.',
     test: 'Gegenrechnung auf beiden Seiten. Vor dem Einsetzen alle Grössen in passende Einheiten umrechnen. Am Schluss Probe machen.',
   },
-  aufgaben: [...GLEICHUNGEN, ...UMSTELLEN, ...EINHEITEN, ...RECHNEN],
+  aufgaben: [...GLEICHUNGEN, ...UMSTELLEN, ...EINHEITEN, ...RECHNEN, ...ABWECHSLUNG],
 };
