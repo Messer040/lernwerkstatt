@@ -653,6 +653,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   },
   'zeichnung/richtungort': {
     // GPS: Richtung und Ort mit Bezugssystem
+    ro1: ['f = Δh · L : L_M'],
+    ro2: ['f = b · tan α'],
+    ro3: ['f = L · tan Δα', 'tan Δα = t : L'],
+    ro6: ['f = (d_Mitte − d_Ende) : 2'],
+    ro7: ['e = t : 2'],
+    ro9: ['Ausschlag = grösster Wert − kleinster Wert'],
+    ro10: ['e_x = (Wert 0° − Wert 180°) : 2', 'e = √(e_x² + e_y²)', 'f = 2 · e'],
   },
   'zeichnung/ebenen': {
     // GPS: Rundum und Ebenen-Indikatoren

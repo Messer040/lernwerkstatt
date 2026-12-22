@@ -229,3 +229,14 @@ WISSEN.push({
   text: 'Ein Bezugselement wird mit einem Grossbuchstaben gekennzeichnet. Derselbe Buchstabe steht im Toleranzindikator. Die Buchstaben I, O, Q und X sollen nicht verwendet werden, weil man sie falsch lesen kann: I wie die Ziffer 1, O wie die Ziffer 0, Q wie der Buchstabe O, X wie das Malzeichen ×. Merksatz: «Eins, Null, Oh, Mal». Beim Weiterzählen überspringen: nach H kommt J, nach N kommt P, nach P kommt R, nach W kommt Y. Der Normen-Auszug nennt nur den Grund «falsch interpretiert», die Verwechslungen sind die Erklärung dazu.',
   kapitel: 'bezuege', quelle: 'Normen-Auszug 2.13.4.3 (S. 137, Fussnote)', datum: '2026-12-12',
 });
+
+// Richtung, Ort und Lauf mit Bezugssystem (A16, GPS-Paket G6, 22.12.)
+WISSEN.push({
+  id: 'ro-zweiter-bezug', thema: 'Geometrische Tolerierung', art: 'merksatz', titel: 'Richtung: Wann braucht es einen zweiten Bezug?',
+  text: 'Steht eine Fläche rechtwinklig zu A, darf sich ihre Zone noch um die Senkrechte zu A drehen. Ein zweiter Bezug B hält sie fest (A | B). Bei einer Bohrung senkrecht zu A bringt B nichts: Der Zylinder sieht nach dem Drehen gleich aus. Bei einer schrägen Bohrung braucht es B, sonst ist nur der Winkel zu A fest, nicht die Richtung von oben gesehen.',
+  kapitel: 'richtungort', quelle: 'Swissmem ISO-GPS-Guide S. 82, 85; Normen-Auszug S. 137', datum: '2026-12-22',
+}, {
+  id: 'ro-lauf-koax', thema: 'Geometrische Tolerierung', art: 'formel', titel: 'Koaxialität, Einfacher Lauf, Gesamtlauf',
+  text: 'Ist der Querschnitt rund, zeigt die Messuhr bei einer Umdrehung den doppelten Achsversatz. Das ist auch die Koaxialitätsabweichung. Einfacher Lauf: jede Stelle für sich, die grösste Spannweite zählt. Gesamtlauf: alle Werte der Fläche zusammen. Namen nach Normen-Auszug: Einfacher Lauf (auch Rundlauf, Planlauf), Gesamtlauf, Neigungswinkel (auch Neigung).',
+  formel: 'f = 2 · e', kapitel: 'richtungort', quelle: 'Normen-Auszug S. 127, 141–142; Fachkunde Metall S. 66–67', datum: '2026-12-22',
+});
