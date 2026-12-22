@@ -28,7 +28,7 @@ Pfade ab `app/src/faecher/`.
 - [x] `zeichnung/gewinde`: `freistich('innen')` (gw12), `freistichDIN76` (gw22), `stutzen` (gw24, gw32) – 22.12. (dazu Absatzkante am Bund in `freistichDIN76` und `stutzen`)
 - [x] `zeichnung/zeichnungen-lesen`: `gehaeuse` (zh4), `bohrvorrichtung` (zv1, zv4, zv5), `kupplungHalb` (zsb5, zsb6) – erledigt 22.12. (in kupplungHalb nur wo der Ventilstössel die Bohrung nicht füllt)
 - [x] `zeichnung/normbezeichnungen/bilder.ts`: `senkungZyl` (nb11, nb16–18)
-- [ ] `zeichnung/gestaltungstechnik/bilder.ts`: `loeten` (gt31), `fase` (gt38, gtk7)
+- [x] `zeichnung/gestaltungstechnik/bilder.ts`: `loeten` (gt31), `fase` (gt38, gtk7) – erledigt 22.12. (bei `fase` auch Fasenkante am Bolzen)
 
 ## Schnittpfeil verkehrt
 - [x] `zeichnung/gewinde/bilder-na.ts`, Schnittverlauf A-A: Der Pfeil geht von der Schnittlinie weg. Die Spitze muss die Schnittlinie berühren, der Schaft liegt auf der Seite des Betrachters. Muster: `kennPfeil` in `ansichten/bilder-schnitt.ts`.
@@ -41,3 +41,13 @@ Pfade ab `app/src/faecher/`.
 - umformen um16–18, um21–25, um27, um34, um35, um49, um50, um52 · urformen ur48 · volumen vo11
 - Linie da, aber schmal statt breit: gestaltungstechnik gt12–15, gtk8 (`bohrung`); physik/bewegungen v10
 - Nicht angesehen: Bilder ohne Schraffur in kupplungen, lagerarten, federn, daempfung, dichtungen, pressverband, welle-nabe
+
+## Ergebnis «Zuerst prüfen» (22.12., Teil zahnrad, zeichnungen-lesen, gestaltungstechnik, normteile, volumen)
+- [x] normteile nt13 (`rwdrEinbau`): Kanten im Spalt fehlten (Fasenkanten, Absatz, Stirnseite rechts) – ergänzt, Beschriftung «Gehäuse» etwas nach links.
+- [x] normteile ntk7 (`rwdrSinnbild`): Kanten an beiden Gehäuse-Stirnseiten fehlten – ergänzt.
+- [x] normteile ntk8 (`lager`): Kanten an beiden Gehäuse-Stirnseiten bis zur Welle fehlten – ergänzt.
+- [x] gestaltungstechnik gt52 (`kontakt`): Kante unten im Restspalt neben dem Schaft fehlte – ergänzt.
+- [x] gestaltungstechnik gt1 (`wanddicke`), gt49 (`hinterschnitt`): geprüft, ok (Gussprofil im Schnitt, keine Bohrung).
+- [x] gestaltungstechnik gt26, gt46, gtk5 (`klemm`): geprüft, ok (Schraube füllt die Bohrungen).
+- [x] volumen vo11 (`trichter`): geprüft, ok (Rechenbild, Innenraum mit Granulat gefüllt, keine Normzeichnung).
+- [x] gestaltungstechnik gt12–15, gtk8 (`bohrung`, `bohraustritt`, `sackgewinde`): Linie an der Öffnung (und am Austritt) jetzt breit; dazu Kante am Übergang zur Bohrspitze.

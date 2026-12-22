@@ -232,6 +232,9 @@ function bohrung(z: Z, x: number, yoL: number, yoR: number, yg: number, spitze =
   const t = spitze ? 8.7 : 0;
   P(z, `M${x - 15},${yoL} L${x - 15},${yg} L${x},${yg + t} L${x + 15},${yg} L${x + 15},${yoR} Z`, { fill: '#fff', stroke: 'none' });
   P(z, `M${x - 15},${yoL} L${x - 15},${yg} L${x},${yg + t} L${x + 15},${yg} L${x + 15},${yoR}`);
+  // Bohrungskante an der Öffnung (sonst deckt die weisse Fläche die halbe Umrisslinie: schmal) und am Übergang zur Spitze (TB S. 74)
+  P(z, `M${x - 15},${yoL} L${x + 15},${yoR}`);
+  if (spitze) P(z, `M${x - 15},${yg} L${x + 15},${yg}`);
 }
 const bohreransatz: Motiv = (z, gut, zeigen) => {
   const yS = (x: number) => 130 - ((x - 140) * 70) / 420;
@@ -244,8 +247,8 @@ const bohreransatz: Motiv = (z, gut, zeigen) => {
 };
 const bohraustritt: Motiv = (z, gut, zeigen) => {
   const yU = (x: number) => 110 + ((x - 140) * 65) / 420;
-  if (!gut) { H(z, 'M140,40 L560,40 L560,175 L140,110 Z'); P(z, `M315,40 L315,${yU(315)} L345,${yU(345)} L345,40 Z`, { fill: '#fff', stroke: 'none' }); P(z, `M315,40 L315,${yU(315)} M345,40 L345,${yU(345)}`); }
-  else { H(z, `M140,40 L560,40 L560,175 L360,${yU(360)} L360,128 L300,128 L300,${yU(300)} L140,110 Z`); P(z, 'M315,40 L315,128 L345,128 L345,40 Z', { fill: '#fff', stroke: 'none' }); P(z, 'M315,40 L315,128 M345,40 L345,128'); }
+  if (!gut) { H(z, 'M140,40 L560,40 L560,175 L140,110 Z'); P(z, `M315,40 L315,${yU(315)} L345,${yU(345)} L345,40 Z`, { fill: '#fff', stroke: 'none' }); P(z, `M315,40 L315,${yU(315)} M345,40 L345,${yU(345)} M315,40 L345,40 M315,${yU(315)} L345,${yU(345)}`); }
+  else { H(z, `M140,40 L560,40 L560,175 L360,${yU(360)} L360,128 L300,128 L300,${yU(300)} L140,110 Z`); P(z, 'M315,40 L315,128 L345,128 L345,40 Z', { fill: '#fff', stroke: 'none' }); P(z, 'M315,40 L315,128 M345,40 L345,128 M315,40 L345,40 M315,128 L345,128'); }
   ML(z, 330, 18, 330, 190);
   T(z, 150, 30, 'Bohrung', grau());
   if (zeigen) hinweis(z, 600, 28, gut ? 'Austritt eben' : 'Austritt schräg', gut, ende);
@@ -267,6 +270,7 @@ const sackgewinde: Motiv = (z, gut, zeigen) => {
   P(z, `M305,40 L305,${yb} L325,${yb + 11.5} L345,${yb} L345,40`);
   L(z, 298, 40, 298, yt); L(z, 352, 40, 352, yt);
   P(z, `M298,${yt} L352,${yt}`);
+  P(z, `M305,40 L345,40 M305,${yb} L345,${yb}`); // Bohrungskante an der Öffnung und am Übergang zur Spitze (TB S. 74)
   ML(z, 325, 25, 325, 175);
   T(z, 150, 30, 'Innengewinde im Sackloch', grau());
   if (zeigen) { hinweis(z, 625, 30, gut ? 'Bohrung tiefer' : 'Gewinde bis Grund', gut, ende); if (!gut) kreis(z, 325, 140, 22); }
@@ -456,10 +460,13 @@ const loeten: Motiv = (z, gut, zeigen) => {
   const lot = { fill: '#3c4650', stroke: 'none' };
   if (!gut) {
     for (const [y1, y2] of [[70, 80], [120, 130]]) { H(z, `M140,${y1} L326,${y1} L326,${y2} L140,${y2} Z`); H(z, `M334,${y1} L540,${y1} L540,${y2} L334,${y2} Z`); P(z, `M326,${y1} L334,${y1} L334,${y2} L326,${y2} Z`, lot); }
+    // Leere Rohre: Bohrungskante an jeder Stirnseite, hinter der Schnittebene (TB S. 74)
+    P(z, 'M140,80 L140,120 M326,80 L326,120 M334,80 L334,120 M540,80 L540,120');
   } else {
     for (const [y1, y2] of [[75, 85], [115, 125]]) H(z, `M140,${y1} L400,${y1} L400,${y2} L140,${y2} Z`);
     H(z, 'M340,61 L540,61 L540,71 L400,71 L400,73 L340,73 Z'); H(z, 'M340,127 L400,127 L400,129 L540,129 L540,139 L340,139 Z');
     P(z, 'M340,73 L400,73 L400,75 L340,75 Z', lot); P(z, 'M340,125 L400,125 L400,127 L340,127 Z', lot);
+    P(z, 'M140,85 L140,115 M400,85 L400,115 M540,71 L540,129'); // Bohrungskanten an den Stirnseiten (TB S. 74)
   }
   ML(z, 120, 100, 560, 100);
   pf(z, 138, 100, 100, 100, 'F'); pf(z, 542, 100, 590, 100, 'F');
@@ -537,8 +544,11 @@ const fase: Motiv = (z, gut, zeigen) => {
   ML(z, 105, 182, 605, 182);
   H(z, gut ? 'M330,20 L600,20 L600,80 L342,80 L330,68 Z' : 'M330,20 L600,20 L600,80 L330,80 Z');
   W(z, gut ? 'M110,182 L110,84 L290,84 L302,96 L302,182' : 'M110,182 L110,84 L302,84 L302,182');
+  // Leere Bohrung: Kante an der Eintrittsseite (bei Fase an beiden Fasenkanten) und am Ende, bis zur Mittellinie (TB S. 74).
+  // Bolzen in der Ansicht: Kante am Fasenbeginn.
+  P(z, gut ? 'M330,68 L330,182 M342,80 L342,182 M600,80 L600,182 M290,84 L290,182' : 'M330,80 L330,182 M600,80 L600,182');
   pf(z, 160, 135, 250, 135, 'L', 2.5);
-  T(z, 600, 110, 'Bohrung', grau(ende));
+  T(z, 590, 110, 'Bohrung', grau(ende));
   T(z, 130, 160, 'Bolzen', grau());
   if (zeigen) { hinweis(z, 360, 150, gut ? 'Fasen führen ein' : 'Kanten: verkanten, Grat', gut); kreis(z, 316, 82, 22, gut); }
 };
@@ -592,6 +602,7 @@ const kontakt: Motiv = (z, gut, zeigen) => {
   const iso = { fill: C.M, stroke: C.INK, 'stroke-width': 1.2 };
   if (gut) { P(z, 'M286,76 L414,76 L414,86 L382,86 L382,178 L372,178 L372,86 L328,86 L328,178 L318,178 L318,86 L286,86 Z', iso); }
   const y = gut ? 76 : 86;
+  P(z, 'M318,180 L328,180 M372,180 L382,180'); // Bohrungskante unten im Restspalt neben dem Schaft (TB S. 74)
   W(z, `M296,${y} L296,${y - 30} L404,${y - 30} L404,${y} Z`); W(z, `M328,${y} L328,192 L372,192 L372,${y} Z`);
   ML(z, 350, 24, 350, 202);
   T(z, 150, 70, 'Aluminium', grau()); T(z, 560, 70, 'Stahlschraube', grau(ende));
