@@ -33,10 +33,10 @@ export function symbol(s: S | SVGGElement, x: number, y: number, o: SymOpt = {})
   if (o.art === 'spanlos') g.append(el('circle', { cx: x, cy: y - 3.2 * K, r: 1.75 * K, fill: 'none', stroke: f, 'stroke-width': 1.6 }));
   // Ringsum-Kreis: am Knick zwischen langem Schenkel und waagrechter Linie
   if (o.rund) g.append(el('circle', { cx: x + 6.35 * K, cy: y - 11 * K, r: 1.1 * K, fill: '#fff', stroke: f, 'stroke-width': 1.6 }));
-  if (o.ra) T(7, -6.4, abstand(o.ra));
+  if (o.ra) T(o.rund ? 7.9 : 7, -6.4, abstand(o.ra));
   if (o.ra2) T(7, -2.4, abstand(o.ra2));
   if (o.verf) T(7, -12.2, o.verf);
-  if (o.rille && !o.neu) T(3.6, -0.2, o.rille);
+  if (o.rille && !o.neu) T(3.6, -0.9, o.rille);
   if (o.neu) {
     P([[-2.5, -7.8], [1.7, -7.8]]);
     const xr = 7 + (o.verf ? (o.verf.length * FS * 0.56 + FS * 0.6) / K : 0);
@@ -113,10 +113,10 @@ export function symbolLesen(a: Angaben = { ra: 'Ra 3,2', ra2: 'Rz 16', verf: 'ge
     txt(s, cx, cy + 6, t, { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 18, fill: C.L });
   };
   B(560, 150, 'a', 400, 160);
-  B(560, 215, 'b', 380, 194);
+  B(560, 215, 'b', 388, 194);
   B(560, 70, 'c', 406, 112);
   B(330, 276, 'd', 290, 224);
-  B(80, 120, 'e', 180, 192);
+  B(80, 120, 'e', 156, 194);
   return s;
 }
 
@@ -278,8 +278,8 @@ export function halter() {
     s.append(el('circle', { cx: X(x), cy: Y(y), r: 13, fill: '#fff', stroke: C.L, 'stroke-width': 1.6 }));
     txt(s, X(x), Y(y) + 6, String(n), { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 16, fill: C.L });
   };
-  symbol(s, X(30), Y(35), { ...so, art: 'spanend', ra: 'Ra 0,8' }); nr(14, 22, 1);
-  symbol(s, X(117), Y(45), { ...so, art: 'spanend', ra: 'Ra 3,2', w: 12 }); nr(129, 57, 2);
+  symbol(s, X(13.5), Y(35), { ...so, art: 'spanend', ra: 'Ra 0,8' }); nr(5.5, 28, 1);
+  symbol(s, X(62), Y(45), { ...so, art: 'spanend', ra: 'Ra 3,2' }); nr(52, 52, 2);
   symbol(s, X(105), Y(39), { ...so, art: 'spanend', ra: 'Ra 1,6' }); nr(94, 32, 3);
   symbol(s, X(66), Y(20), { ...so, art: 'spanlos' }); nr(57, 10, 4);
   symbol(s, X(58), Y(70), { ...so, art: 'spanend', ra: 'Ra 3,2', dreh: 180 }); nr(66, 82, 5);
@@ -379,22 +379,22 @@ export function stufenbolzen(ra: [string, string, string], loes = false) {
 
 /** Führungsleiste (Vorderansicht) mit abgekürzten Angaben x, y und z; z ist nicht erklärt. */
 export function abgekuerzt(rx: string, ry: string, rs: string) {
-  const s = blatt(400, 'Führungsleiste mit abgekürzten Oberflächenangaben');
+  const s = blatt(470, 'Führungsleiste mit abgekürzten Oberflächenangaben');
   const y = 90, h = 110;
   flaeche(s, [[70, y], [230, y], [230, y + 44], [370, y + 44], [370, y], [530, y], [530, y + h], [70, y + h]]);
   const kurz = (x: number, yy: number, t: string) => symbol(s, x, yy, { art: 'spanend', ra: t, k: 4.4, fs: 21, w: 6 });
   kurz(130, y, 'x'); kurz(285, y + 44, 'y'); kurz(430, y, 'x');
   hinweis(s, 300, y + h, 330, y + h + 62, 396);
   kurz(352, y + h + 62, 'z');
-  const yl = 366;
+  const yl = 356;
   txt(s, 40, 296, 'Erklärung beim Schriftfeld:', { 'font-size': 17, fill: C.GRAU });
   const gl = (x: number, t: string, ra: string) => {
     symbol(s, x, yl, { art: 'spanend', ra: t, k: 4, fs: 19, w: 5 });
     txt(s, x + 58, yl - 10, '=', { 'font-size': 20 });
     sym(s, x + 92, yl, ra);
   };
-  gl(40, 'x', rx); gl(238, 'y', ry);
-  sammel(s, 440, yl, rs);
+  gl(60, 'x', rx); gl(330, 'y', ry);
+  sammel(s, 60, yl + 86, rs);
   return s;
 }
 
@@ -409,13 +409,13 @@ export function zapfenFehler() {
   kante(s, X[2], y - 76, X[2], y + 76);
   mittellinie(s, X[0] - 20, y, X[3] + 20, y);
   massS(s, y - 40, y + 40, 100, '⌀25 h6', X[0]);
-  sym(s, 210, y - 40, 'Ra 0,8'); nummer(s, 178, y - 62, 1);
-  hinweis(s, 230, y + 40, 200, y + 118, 120);
+  sym(s, 192, y - 40, 'Ra 0,8'); nummer(s, 160, y - 62, 1);
+  hinweis(s, 290, y + 40, 256, y + 118, 120);
   sym(s, 140, y + 118, 'Ra 0,8'); nummer(s, 106, y + 100, 2);
-  txt(s, 332, y - 88, abstand('Ra 6,3'), { 'font-size': 18 }); nummer(s, 312, y - 95, 3);
-  symbol(s, 500, y + 26, { art: 'spanend', ra: 'Ra 3,2', k: 3.4, fs: 16, w: 16, dreh: -90 }); nummer(s, 478, y + 40, 4);
+  txt(s, 332, y - 88, abstand('Ra 6,3'), { 'font-size': 18 }); nummer(s, 412, y - 95, 3);
+  symbol(s, 500, y + 26, { art: 'spanend', ra: 'Ra 3,2', k: 3.4, fs: 16, w: 16, dreh: -90 }); nummer(s, 428, y + 28, 4);
   hinweis(s, 445, y + 54, 475, y + 124, 540);
-  sym(s, 496, y + 124, 'Ra 1,6'); nummer(s, 458, y + 134, 5);
+  sym(s, 496, y + 124, 'Ra 1,6'); nummer(s, 616, y + 94, 5);
   txt(s, 150, 384, 'Beim Schriftfeld:', { 'font-size': 17, fill: C.GRAU });
   sammel(s, 330, 392, 'Ra 12,5');
   return s;
@@ -489,7 +489,7 @@ export function verfahrenRa(marke?: number) {
   txt(s, 14, 26, 'Ra in µm, übliche Fertigung', { 'font-size': 18, 'font-weight': 600 });
   RA_STUFEN.forEach((r, i) => {
     kante(s, x0 + i * dx, y0 - 6, x0 + i * dx, y0 + 6 * h, 1, '#c9ced6');
-    txt(s, x0 + i * dx, y0 - (i % 2 ? 32 : 12), String(r).replace('.', ','), { 'text-anchor': 'middle', 'font-size': 16 });
+    txt(s, x0 + i * dx, y0 - (i % 2 ? 32 : 12), String(r).replace('.', ','), { 'text-anchor': 'middle', 'font-size': 17.5 });
   });
   VERFAHREN.forEach((v, i) => {
     const y = y0 + i * h;
@@ -509,7 +509,7 @@ const UMRISS: Record<Umriss, number[][]> = {
 };
 /** Profil mit Rundum-Symbol nach ISO 1302. loes: neue Angabe nach ISO 21920, jede Fläche einzeln nummeriert. */
 export function rundumAltNeu(n: Umriss, ra: string, rs: string, loes = false) {
-  const s = blatt(360, loes ? 'Neu: jede Fläche bekommt ihr eigenes Symbol' : 'Rundum-Symbol nach ISO 1302');
+  const s = blatt(390, loes ? 'Neu: jede Fläche bekommt ihr eigenes Symbol' : 'Rundum-Symbol nach ISO 1302');
   const P = UMRISS[n];
   flaeche(s, P);
   const xs = 460, ho = 110, hu = 240;
@@ -525,15 +525,16 @@ export function rundumAltNeu(n: Umriss, ra: string, rs: string, loes = false) {
     P.forEach((a, i) => {
       const b = P[(i + 1) % P.length], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, l = Math.hypot(b[0] - a[0], b[1] - a[1]);
       const nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l; // nach innen (Umlauf im Uhrzeigersinn)
-      nummer(s, mx + nx * 20, my + ny * 20, i + 1);
+      const r = i === 0 ? 20 : -20; // oben innen (dort steht das Symbol), sonst aussen
+      nummer(s, mx + nx * r, my + ny * r, i + 1);
     });
-    txt(s, 80, 274, `${n} Flächen: je ein Symbol ${abstand(ra)}`, { 'font-size': 18, fill: C.L });
+    txt(s, 80, 292, `${n} Flächen: je ein Symbol ${abstand(ra)}`, { 'font-size': 18, fill: C.L });
   }
-  txt(s, 80, 324, 'Beim Schriftfeld:', o);
-  sym(s, 250, 338, rs, { neu: loes });
-  klammer(s, 378, 344, 58, true);
-  symbol(s, 394, 338, { k: 4, neu: loes, art: loes ? 'spanend' : undefined });
-  klammer(s, 430, 344, 58, false);
+  txt(s, 80, 356, 'Beim Schriftfeld:', o);
+  sym(s, 250, 370, rs, { neu: loes });
+  klammer(s, 378, 376, 58, true);
+  symbol(s, 394, 370, { k: 4, neu: loes, art: loes ? 'spanend' : undefined });
+  klammer(s, 430, 376, 58, false);
   return s;
 }
 
