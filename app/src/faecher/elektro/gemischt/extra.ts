@@ -9,7 +9,7 @@ export const FORMELN: Record<string, string[]> = {
   gm2: ['R_34 = R_3 + R_4', 'R_234 = R_2 · R_34 : (R_2 + R_34)', 'R = R_1 + R_234', 'G = 1 : R'],
   gm3: ['R_12 = R_1 · R_2 : (R_1 + R_2)', 'R_123 = R_3 + R_12', 'R = R_123 · R_4 : (R_123 + R_4)'],
   gm4: ['R_34 = R_3 + R_4', 'R_4 = R_34 − R_3', 'R_234 = R_2 · R_34 : (R_2 + R_34)'],
-  gm5: ['R_ges = U : I', 'R_ges = 8/3 · R', 'U_1 = I · R_1', 'U_4 = I · R_234'],
+  gm5: ['R_ges = U : I', 'R_ges = 5/8 · R', 'I_1 = U : R_1234', 'U_1 = I_1 · R_1', 'U_4 = I_1 · R_234'],
   gm6: ['R_Reihe = 2 · R', 'R_parallel = R : 2'],
   gm7: ['R = R_1 + R_2 · R_34 : (R_2 + R_34)'],
   gm8: ['R_2x = R − R_1', 'R_x = R_2 · R_2x : (R_2 − R_2x)'],
