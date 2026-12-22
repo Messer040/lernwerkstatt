@@ -110,7 +110,9 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
       } else if (isChoice(a)) {
         let wahl: number | null = null;
         // Reihenfolge mischen, damit die richtige Antwort nicht immer am selben Platz steht.
-        const reihe = mischen(a.opts.map((_, j) => j));
+        // Ausnahme: reine Kennbuchstaben oder Nummern aus dem Bild (A, B, C …) bleiben in Lesereihenfolge.
+        const marken = a.opts.every((o) => /^((Zeichen|Bild|Plan|Pfad|Strompfad|Kontakt) )?([A-H]|\d)$/.test(o));
+        const reihe = marken ? a.opts.map((_, j) => j).sort((x, y) => a.opts[x].localeCompare(a.opts[y])) : mischen(a.opts.map((_, j) => j));
         const knoepfe: HTMLButtonElement[] = [];
         reihe.forEach((j) => {
           const b = h('button', { type: 'button', class: 'option', 'aria-pressed': 'false', ...(a.html ? { html: a.opts[j] } : {}) }, a.html ? null : a.opts[j]);

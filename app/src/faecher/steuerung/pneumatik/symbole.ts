@@ -259,16 +259,17 @@ export function drossel(s: S, cx: number, cy: number, l = 70, waag = false) {
   }
 }
 /** Drosselrückschlagventil (TB S. 428), Leitung senkrecht durch die rechte Seite. Gibt oberen und unteren Anschluss. */
-export function drosselRueckschlag(s: S, cx: number, cy: number, w = 64, h = 64): [Pt, Pt] {
-  const x0 = cx - w / 2, y0 = cy - h / 2, xl = x0 + w * 0.7;
+export function drosselRueckschlag(s: S, cx: number, cy: number, w = 64, h = 64, um = false): [Pt, Pt] {
+  // um: Rückschlag lässt nach unten durch (Zeichen gespiegelt, Verstellpfeil bleibt)
+  const x0 = cx - w / 2, y0 = cy - h / 2, xl = x0 + w * 0.7, v = um ? -1 : 1;
   rect(s, x0, y0, w, h);
   L(s, xl, y0 - 14, xl, y0 + h + 14);
   const yo = y0 + h * 0.18, yu = y0 + h * 0.82, xb = x0 + w * 0.3;
   pfad(s, `M${xl},${yo} L${xb},${yo} L${xb},${yu} L${xl},${yu}`);
   for (const yy of [yo, yu]) s.append(el('circle', { cx: xl, cy: yy, r: 3.5, fill: C.INK }));
   // Rückschlag im Bypass: lässt nach oben durch (Kugel unten am Sitz)
-  s.append(el('rect', { x: xb - 3, y: cy - 4, width: 6, height: 14, fill: '#fff' }));
-  L(s, xb - 9, cy - 4, xb, cy + 4); L(s, xb, cy + 4, xb + 9, cy - 4); kreis(s, xb, cy - 3, 5);
+  s.append(el('rect', { x: xb - 3, y: um ? cy - 10 : cy - 4, width: 6, height: 14, fill: '#fff' }));
+  L(s, xb - 9, cy - 4 * v, xb, cy + 4 * v); L(s, xb, cy + 4 * v, xb + 9, cy - 4 * v); kreis(s, xb, cy - 3 * v, 5);
   pfad(s, `M${xl - 9},${cy - 12} Q${xl - 3},${cy} ${xl - 9},${cy + 12}`); pfad(s, `M${xl + 9},${cy - 12} Q${xl + 3},${cy} ${xl + 9},${cy + 12}`);
   verstell(s, xl - 16, cy + 10, xl + 12, cy - 12);
   return [[xl, y0 - 14], [xl, y0 + h + 14]];

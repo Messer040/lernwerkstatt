@@ -43,7 +43,9 @@ const VB = 50, VH = 40, ZW = 160, ZH = 40;
 const is3 = (a: VentilArt) => a.startsWith('3') || a.startsWith('2');
 const ventilB = (t: TVentil) => t.b ?? (is3(t.art) ? VB : 60);
 
-export function klemmenVon(t: Teil): Klemme[] {
+/** Anschlüsse, auf 0,1 gerundet: Sonst zeichnet der Router bei fast gleichen x-Werten kleine Schlaufen. */
+export const klemmenVon = (t: Teil): Klemme[] => klemmenRoh(t).map((k) => ({ ...k, x: Math.round(k.x * 10) / 10, y: Math.round(k.y * 10) / 10 }));
+function klemmenRoh(t: Teil): Klemme[] {
   const id = ID(t);
   switch (t.t) {
     case 'zyl': {
@@ -83,7 +85,7 @@ export function flaechen(t: Teil): { sperr: R4[]; weich: R4[] } {
     case 'ventil': {
       const n = Y.AUFBAU[t.art].boxen.length, w = n * ventilB(t), l = seitenBreite(t.links), r = seitenBreite(t.rechts);
       const pl = t.links === 'pneu' ? 12 : l, pr = t.rechts === 'pneu' ? 12 : r;
-      return { sperr: [[t.x - pl, t.y - 6, w + pl + pr, VH + 12]], weich: [[t.x - 6 - breite(t.n), t.y - 32, breite(t.n) + 4, 26], ...klemmenVon(t).filter((k) => k.ri === 'o' || k.ri === 'u').map((k): R4 => [k.x + 3, k.ri === 'o' ? k.y - 9 : k.y + 7, 14, 18])] };
+      return { sperr: [[t.x - pl, t.y - 6, w + pl + pr, VH + 12]], weich: [[t.x - 14 - breite(t.n), t.y - 32, breite(t.n) + 14, 26], ...klemmenVon(t).filter((k) => k.ri === 'o' || k.ri === 'u').map((k): R4 => [k.x + 3, k.ri === 'o' ? k.y - 9 : k.y + 7, 14, 18])] };
     }
     case 'kh': return { sperr: [[t.x - 44, t.y - 19, 88, 38]], weich: [[t.x - 50 - breite(t.n), t.y - 42, breite(t.n) + 6, 24]] };
     case 'drossel': return { sperr: [[t.x - 34, t.y - 34, 70, 68]], weich: [[t.x + 36, t.y - 12, breite(t.n), 24]] };
@@ -100,10 +102,12 @@ const kreis = (s: S, cx: number, cy: number, r: number, fill = '#fff') => s.appe
 const pfad = (s: S, d: string) => s.append(el('path', { d, fill: 'none', ...D }));
 
 function kontakt(s: S, t: TKontakt, an: boolean) {
+  // In Grundstellung betätigt: Schliesser geschlossen mit Haken, Öffner offen, dazu der Doppelpfeil (TB S. 446, 450)
+  const pfeil = !!t.betaetigt && an, haken = pfeil ? t.art === 's' : t.art === 'o';
   const { x, y } = t, zu = t.art === 's' ? an : !an;
   L(s, x, y, x, y + 16); L(s, x, y + 44, x, y + 60);
   let ex: number, ey: number;
-  if (t.art === 's') { ex = zu ? x + 1 : x - 13; ey = zu ? y + 14 : y + 18; } else { L(s, x, y + 16, x + 13, y + 16); ex = zu ? x + 15 : x + 22; ey = zu ? y + 12 : y + 20; }
+  if (!haken) { ex = zu ? x + 1 : x - 13; ey = zu ? y + 14 : y + 18; } else { L(s, x, y + 16, x + 13, y + 16); ex = zu ? x + 15 : x + 22; ey = zu ? y + 12 : y + 20; }
   L(s, x, y + 44, ex, ey);
   const my = y + 32, mx = x + (ex - x) * 0.42, bx = x - 34;
   const strich = (xx = bx) => L(s, xx, my, mx, my, { 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
@@ -120,9 +124,9 @@ function kontakt(s: S, t: TKontakt, an: boolean) {
     }
     case 'relais': break;
   }
-  if (t.betaetigt && an) { const px = bx - 20; pfad(s, `M${px - 7},${my - 5} L${px},${my - 14} L${px + 7},${my - 5} M${px - 3},${my - 10} L${px - 3},${my + 12} M${px + 3},${my - 10} L${px + 3},${my + 12}`); }
+  if (pfeil) { const px = bx - 20; pfad(s, `M${px - 7},${my - 5} L${px},${my - 14} L${px + 7},${my - 5} M${px - 3},${my - 10} L${px - 3},${my + 12} M${px + 3},${my - 10} L${px + 3},${my + 12}`); }
   name(s, x - 20, t.bet === 'relais' ? y + 38 : y + 14, t.n, { 'text-anchor': 'end' });
-  if (t.nr) { name(s, x + 8, y + 10, t.nr[0], { 'font-weight': 400 }); name(s, x + 8, y + 60, t.nr[1], { 'font-weight': 400 }); }
+  if (t.nr) { name(s, x + 8, haken ? y + 7 : y + 10, t.nr[0], { 'font-weight': 400 }); name(s, x + 8, y + 60, t.nr[1], { 'font-weight': 400 }); }
 }
 function verbraucher(s: S, t: TLast, an: boolean) {
   const { x, y } = t, m = y + 30, f = an ? '#fdf1e8' : '#fff';
@@ -179,10 +183,7 @@ export function zeichneTeil(s: S, t: Teil, z: Bildzustand = {}) {
     }
     case 'kh': (t.art === 'und' ? Y.zweidruckventil : Y.wechselventil)(s, t.x, t.y, 80, 34); name(s, t.x - 46, t.y - 24, t.n, { 'text-anchor': 'end' }); break;
     case 'drossel': {
-      if (t.um) {
-        const g = el('g', { transform: `translate(0 ${2 * t.y}) scale(1 -1)`, 'data-mid': s.getAttribute('data-mid') ?? '' });
-        Y.drosselRueckschlag(g as unknown as S, t.x, t.y); s.append(g);
-      } else Y.drosselRueckschlag(s, t.x, t.y);
+      Y.drosselRueckschlag(s, t.x, t.y, 64, 64, t.um);
       name(s, t.x + 38, t.y + 6, t.n); break;
     }
     case 'quelle': Y.druckquelle(s, t.x, t.y, 20); L(s, t.x + 34, t.y, t.x2, t.y); break;
