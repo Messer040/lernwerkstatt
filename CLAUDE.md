@@ -31,6 +31,7 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 - Die Tabellenbuch-Auszüge in `unterlagen/bilder/2026-12-04-tabellenbuch/` (privates Repo, mit `INHALT.md` und `ausschnitte/`) sind die Unterlagen, mit denen Elias benotet und kontrolliert wird. Gilt auch für spätere Auszüge, die er so bezeichnet.
 - Für diese Themen gilt **Buchtreue**: Begriffe, Symbole, Darstellung und Bezeichnungen genau wie dort (Ausnahme zur Regel «Buchtreue ist unwichtig» oben). Vor jeder Aufgabe zu Schweissen, Gewinde, Schrauben, Zahnrädern, Wälzlagern, Sicherungsringen, Federn, Keilwellen, Dichtungen, Kleben/Falzen die passende Seite ansehen.
 - **Normen-Auszug geht vor (Elias 12.12.):** Widersprechen sich Tabellenbuch und Normen-Auszug (SNV/Swissmem), gilt **immer der Normen-Auszug**. Beispiel: Masspfeil-Länge = Schrifthöhe h (Normen-Auszug), nicht 10 × Linienbreite (Tabellenbuch). Liste der Regeln: `docs/ZEICHENNORM.md`.
+- **Ausnahmen vom Normen-Auszug bei Namen (Elias 22.12.):** ⌭ heisst im Tool **«Zylindrizität»** (NA: Zylinderform, nur als «auch»). «Toleranzrahmen» bleibt stehen, wo es steht, nicht in «Toleranzindikator» umbenennen. Nicht mehr ändern, nicht mehr fragen.
 - **Nächste Prüfungen (Elias 12.12.): TP-Probelauf 09.04.2027, Teilprüfung 21./22.06.2027** (Zeichnungstechnik 1+2, Gestaltungstechnik, Konstruktionsmethodik; Stoff TopDesign und Machine World Kap. 1–4). Prüfungsnahe Punkte dafür haben Vorrang.
 
 ## Buchpakete (Elias 04.12.)

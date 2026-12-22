@@ -161,7 +161,7 @@ export const BEGRIFFE_ZEICHNUNG: Record<string, Begriff[]> = {
       'Ihre Weite ist der Toleranzwert. Sie gilt senkrecht zum Element und über die ganze Länge oder Fläche (NA S. 126, 132).',
       { merk: 'Mit ⌀ vor dem Wert: Zylinder (Achse). Ohne ⌀: zwei parallele Ebenen oder Linien.' }),
     q('Welche Toleranzen begrenzen nur die Abweichung von der idealen Form und haben nie einen Bezug?', 'Formtoleranz',
-      'Geradheit, Ebenheit, Rundheit und Zylinderform (Zylindrizität). Linien- und Flächenprofil gibt es mit oder ohne Bezug (NA S. 126–127).',
+      'Geradheit, Ebenheit, Rundheit und Zylindrizität (auch: Zylinderform). Linien- und Flächenprofil gibt es mit oder ohne Bezug (NA S. 126–127).',
       { falle: 'Ein Bezugsbuchstabe bei Ebenheit oder Rundheit ist ein Fehler.', bild: () => nurRahmen([z('ebenheit', '0,02')], 'Ebenheit 0,02') }),
     q('Zu welcher Gruppe gehören Parallelität, Rechtwinkligkeit und Neigung? Sie brauchen immer einen Bezug.', 'Richtungstoleranz',
       'Sie begrenzt die Abweichung von der idealen Ausrichtung zu einem Bezug. Dabei begrenzt sie auch die Form, z. B. die Ebenheit (NA S. 126).',

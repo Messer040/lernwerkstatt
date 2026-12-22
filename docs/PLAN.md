@@ -13,7 +13,7 @@ Buchpakete P1–P56 sind alle erledigt (P53 Grafcet 12.12.). Reihenfolge für di
 3. ~~**Fragen-Runde vorbereiten**~~ erledigt 12.12. (geprüft): `docs/FRAGEN.md` (3 Fragen), Folgeaufgaben A1–A7 oben in `VERBESSERUNGEN.md` (A1 Normbezeichnungen prüfungsnah). Alt: In `VERBESSERUNGEN.md` stehen rund 100 Punkte «Elias fragen» (viele: welche Schreibweise/welcher Wert gilt an der Prüfung, vermutete Druckfehler im gedruckten Buch prüfen). Gruppieren nach Buch und Thema in `docs/FRAGEN.md` (privat nicht nötig, keine Buchtexte), damit Elias sie gesammelt beantworten kann. Erst auf «Fragen-Runde» hin stellen.
 4. ~~**Buchpakete P57–P60**~~ erledigt 16.12. (geprüft). Weiter mit den offenen Probeklausuren (Runde 16.12. in `VERBESSERUNGEN.md`).
 5. Optik-Punkte aus Spur B und `VERBESSERUNGEN.md` (1–2 pro Runde).
-6. **Neu 21.12.: GPS-Pakete A14 (G2) und A15 (G3)** aus dem katalogisierten ISO-GPS-Guide (Teilprüfung). Danach A16. Vorher die 5 Lehrerfragen GPS (VERBESSERUNGEN) bei Elias nachfragen.
+6. **Neu 21.12.: GPS-Pakete A14 (G2) und A15 (G3)** aus dem katalogisierten ISO-GPS-Guide (Teilprüfung). Danach A16. Die 5 GPS-Fragen sind aus den Büchern beantwortet (22.12., VERBESSERUNGEN).
 
 ## Spur A: Inhalt (Heilige Bibliothek, Buchtreue)
 Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.md, ausschnitte/).
@@ -35,7 +35,7 @@ Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.m
 | A13 | Fall-Aufgaben: eine Baugruppe durch mehrere Kapitel (Drehmoment → Passfeder → Lager → Toleranz → Schrauben), Teilfragen bauen aufeinander auf; Idee aus der Roloff/Matek-Aufgabensammlung (Projektaufgabe), eigene Motive (Elias 21.12.) | `faecher/maschinen/fall-aufgaben` | erledigt 21.12. (geprüft): fa1–fa4 |
 | A14 | **GPS-Paket G2 «Eingeschlossene Merkmale»** (6–8 Aufgaben, prüfungsnah, Teilprüfung): Was begrenzt Ebenheit/Parallelität/Position/Gesamtlauf mit? Tabelle, Fehler finden (unnötige Zusatztoleranz), umgekehrt gefragt. Quellen privat: `unterlagen/buecher/iso-gps-guide/` KATALOG.json, Einträge s100-1…6, s029-1 (Bilder ansehen). Begriffe nach Normen-Auszug (VERGLEICH-BUECHER.md). | `faecher/zeichnung/geometrische-tolerierung` | erledigt 21.12. (geprüft): Karte «Eingeschlossene Merkmale» ei1–ei8 in `geotol` |
 | A15 | **GPS-Paket G3 «Lochbilder und Position»** (8–10 Aufgaben, prüfungsnah): n× mit TED, CZ vs SZ (Lochkreis zu Bezugsachse), SIM, Position ohne ⌀ (rechteckige Zone), Lochabstand ± vs Position. Quellen: s087-2, s088-1, s101-1, s102-1, s102-3, s120-2, s122-1…3, s123-1…2, s124-1. | `faecher/zeichnung/gps-position` | erledigt 21.12. (geprüft): neues Kapitel `zeichnung/gps-position` «GPS: Lochbilder und Position», po1–po10, Formelkarte, 4 Begriffe, 2 Wissen-Einträge, eigene Bilder (Lochplatte, Flansch, Deckel, Lagerwand, Anschlagleiste); Tests grün, Bild-Check ohne Funde |
-| A16 | Weitere GPS-Pakete G4–G8 (VERBESSERUNGEN, Abschnitt «ISO-GPS-Guide katalogisiert»). **G1 Oberfläche erst nach Antwort des Lehrers** (ISO 1302 oder ISO 21920?). | siehe VERBESSERUNGEN | offen |
+| A16 | Weitere GPS-Pakete G4–G8 (VERBESSERUNGEN, Abschnitt «ISO-GPS-Guide katalogisiert»). **G1 Oberfläche ist frei (22.12.):** abgefragt wird ISO 1302 (NA, TB), ISO 21920 nur als Hinweis «neu». | siehe VERBESSERUNGEN | offen |
 
 ## Spur B: Optik (Handy)
 | Nr. | Punkt | Status |

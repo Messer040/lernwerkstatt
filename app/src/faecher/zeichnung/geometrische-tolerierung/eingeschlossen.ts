@@ -1,7 +1,7 @@
 // Karte «Eingeschlossene Merkmale» (GPS-Paket G2, A14, 21.12.2026).
 // Quelle: Guide S. 100 (Zusammenfassung der eingeschlossenen geometrischen Merkmale, K0929–K0934), S. 29 (Ⓔ, K0821),
 // NA 2.13.1.4–2.13.1.6 (Anmerkungen: Richtung begrenzt auch Form, Ort auch Form und Richtung, Lauf z. B. Rundheit und Konzentrizität).
-// Namen nach NA S. 127: Zylinderform, Einfacher Lauf, Gesamtlauf (Guide: Zylindrizität, Rundlauf, Gesamtrundlauf).
+// Namen: Einfacher Lauf, Gesamtlauf nach NA S. 127 (Guide: Rundlauf, Gesamtrundlauf). Zylindrizität: Entscheid Elias 22.12. (NA: Zylinderform).
 import { task, type ChoiceAsk, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { z, type GtZeile, type SymId } from '../../../core/gps';
@@ -33,14 +33,14 @@ const ei1 = task<P1>({
     { k: 'b) Wie gross darf die Geradheitsabweichung einer Linie auf der Oberseite höchstens sein?', unit: 'mm', v: p.t / 100 },
     wahl('c) Welche Formtoleranz schliesst kein anderes Merkmal ein?', p.o[2], 'Geradheit', [
       ['Ebenheit', 'Die Ebenheit schliesst die Geradheit ein, wie in a).'],
-      ['Zylinderform', 'Die Zylinderform schliesst Rundheit, Geradheit und Parallelität der Mantellinien ein.'],
-      ['Flächenprofil', 'Das Flächenprofil ohne Bezug schliesst das Linienprofil und je nach Fläche Ebenheit oder Zylinderform ein.'],
+      ['Zylindrizität', 'Die Zylindrizität schliesst Rundheit, Geradheit und Parallelität der Mantellinien ein.'],
+      ['Flächenprofil', 'Das Flächenprofil ohne Bezug schliesst das Linienprofil und je nach Fläche Ebenheit oder Zylindrizität ein.'],
     ]),
   ],
   fehler: (p) => [{ ask: 1, v: p.t / 200, msg: 'Nicht halbieren. Jede Linie liegt in der Zone der Fläche. Die Zone ist ganz so breit wie der Wert im Indikator.' }],
   tipps: () => [
     'Eine Fläche besteht aus vielen Linien. Liegt die ganze Fläche zwischen zwei Ebenen, liegt auch jede Linie dazwischen.',
-    'Rundheit und Geradheit schliessen nichts ein. Ebenheit und Zylinderform schon.',
+    'Rundheit und Geradheit schliessen nichts ein. Ebenheit und Zylindrizität schon.',
     'Was mit drin ist, darf höchstens so gross sein wie der Wert im Indikator.',
   ],
   loesung: (p) => [
@@ -55,11 +55,11 @@ const ei1 = task<P1>({
 type Offen = 'zylinderform' | 'parallelitaet' | 'position' | 'koaxialitaet' | 'laufAxial' | 'gesamtAxial';
 const OFFEN: Record<Offen, { sym: SymId; name: string; r: string; f: [string, string][] }> = {
   zylinderform: {
-    sym: 'zylinderform', name: 'Zylinderform', r: 'Rundheit, Geradheit, Parallelität der Mantellinien',
+    sym: 'zylinderform', name: 'Zylindrizität', r: 'Rundheit, Geradheit, Parallelität der Mantellinien',
     f: [
-      ['Rundheit, Koaxialität, Rechtwinkligkeit zur Achse', 'Koaxialität und Rechtwinkligkeit brauchen einen Bezug. Die Zylinderform hat keinen.'],
+      ['Rundheit, Koaxialität, Rechtwinkligkeit zur Achse', 'Koaxialität und Rechtwinkligkeit brauchen einen Bezug. Die Zylindrizität hat keinen.'],
       ['Rundheit, Geradheit, Position der Mantellinien', 'Position ist eine Ortstoleranz mit Bezug. Eine Formtoleranz legt keinen Ort fest.'],
-      ['keine, jede Formtoleranz steht ganz für sich', 'Doch: Die Zylinderform schliesst Rundheit, Geradheit und Parallelität der Mantellinien ein.'],
+      ['keine, jede Formtoleranz steht ganz für sich', 'Doch: Die Zylindrizität schliesst Rundheit, Geradheit und Parallelität der Mantellinien ein.'],
     ],
   },
   parallelitaet: {
@@ -81,7 +81,7 @@ const OFFEN: Record<Offen, { sym: SymId; name: string; r: string; f: [string, st
   koaxialitaet: {
     sym: 'koaxialitaet', name: 'Koaxialität', r: 'Geradheit und Parallelität der Achse',
     f: [
-      ['Rundheit und Zylinderform der Fläche', 'Die Koaxialität toleriert die Achse, nicht die Mantelfläche. Rundheit der Fläche ist nicht dabei.'],
+      ['Rundheit und Zylindrizität der Fläche', 'Die Koaxialität toleriert die Achse, nicht die Mantelfläche. Rundheit der Fläche ist nicht dabei.'],
       ['Rechtwinkligkeit und Ebenheit der Fläche', 'Die Koaxialität betrifft eine Achse. Ebenheit und Rechtwinkligkeit einer Fläche sind nicht dabei.'],
       ['keine, sie legt nur den Ort der Achse fest', 'Eine Ortstoleranz begrenzt auch Form und Richtung: Die Achse muss gerade und parallel zum Bezug sein.'],
     ],
@@ -99,7 +99,7 @@ const OFFEN: Record<Offen, { sym: SymId; name: string; r: string; f: [string, st
     f: [
       ['Rundheit und Koaxialität zur Achse', 'Das gehört zum Lauf radial am Mantel. Axial betrifft die Stirnfläche.'],
       ['keine, es werden nur einzelne Kreise geprüft', 'Das gilt für den einfachen Lauf axial. Der Gesamtlauf prüft die ganze Fläche.'],
-      ['Zylinderform und Parallelität zur Achse', 'Das schliesst der Gesamtlauf radial ein (Mantelfläche), nicht der axiale.'],
+      ['Zylindrizität und Parallelität zur Achse', 'Das schliesst der Gesamtlauf radial ein (Mantelfläche), nicht der axiale.'],
     ],
   },
 };
@@ -125,7 +125,7 @@ const ei2 = task<P2>({
   ],
   loesung: (p) => [
     ...p.offen.map((k, i) => `${String.fromCharCode(97 + i)}) ${OFFEN[k].name}: ${OFFEN[k].r}.`),
-    'Ganze Tabelle: Guide S. 100. Der Guide sagt «Zylindrizität», «Rundlauf», «Gesamtrundlauf». Nach Normen-Auszug: Zylinderform, Einfacher Lauf, Gesamtlauf.',
+    'Ganze Tabelle: Guide S. 100. Der Guide sagt «Rundlauf», «Gesamtrundlauf». Der Normen-Auszug sagt «Zylinderform» für Zylindrizität, dazu «Einfacher Lauf» und «Gesamtlauf».',
   ],
 });
 
@@ -183,7 +183,7 @@ const LAEUFE = ['Einfacher Lauf radial', 'Einfacher Lauf axial', 'Gesamtlauf rad
 const LAUF_WHY: Record<(typeof LAEUFE)[number], string> = {
   'Einfacher Lauf radial': 'Einfacher Lauf radial prüft einzelne Kreise am Mantel: Rundheit und Koaxialität.',
   'Einfacher Lauf axial': 'Einfacher Lauf axial prüft nur einzelne Kreise auf der Stirnfläche. Er schliesst nichts ein.',
-  'Gesamtlauf radial': 'Gesamtlauf radial prüft den ganzen Mantel: Rundheit, Zylinderform, Koaxialität, Parallelität der Mantellinien.',
+  'Gesamtlauf radial': 'Gesamtlauf radial prüft den ganzen Mantel: Rundheit, Zylindrizität, Koaxialität, Parallelität der Mantellinien.',
   'Gesamtlauf axial': 'Gesamtlauf axial prüft die ganze Stirnfläche: Geradheit, Ebenheit, Rechtwinkligkeit zur Achse.',
 };
 function laufFrage(k: string, o: number[], richtig: (typeof LAEUFE)[number], extra: [string, string]): ChoiceAsk {
@@ -202,8 +202,8 @@ const ei4 = task<P4>({
       ['Koaxialität', 'Koaxialität begrenzt nur die Achse. Die Rundheit des Mantels schliesst sie nicht ein.']),
     laufFrage('b) Stelle 2, Bundfläche: Ebenheit und Rechtwinkligkeit zu A', p.o[1], 'Gesamtlauf axial',
       ['Rechtwinkligkeit', 'Rechtwinkligkeit schliesst die Ebenheit ein, wird aber nicht beim Drehen geprüft. Gesucht ist eine Lauftoleranz.']),
-    laufFrage('c) Stelle 3, Zapfen über die ganze Länge: Zylinderform, Rundheit und Koaxialität zu A', p.o[2], 'Gesamtlauf radial',
-      ['Zylinderform', 'Die Zylinderform hat keinen Bezug. Die Koaxialität zu A schliesst sie nicht ein.']),
+    laufFrage('c) Stelle 3, Zapfen über die ganze Länge: Zylindrizität, Rundheit und Koaxialität zu A', p.o[2], 'Gesamtlauf radial',
+      ['Zylindrizität', 'Die Zylindrizität hat keinen Bezug. Die Koaxialität zu A schliesst sie nicht ein.']),
   ],
   tipps: () => [
     'Radial = am Mantel (Messuhr senkrecht zur Achse). Axial = an der Stirnfläche (Messuhr parallel zur Achse).',
@@ -213,7 +213,7 @@ const ei4 = task<P4>({
   loesung: () => [
     'a) Einfacher Lauf radial (Guide: Rundlauf radial) schliesst Rundheit und Koaxialität ein.',
     'b) Gesamtlauf axial (Guide: Gesamtrundlauf axial) schliesst Geradheit, Ebenheit und Rechtwinkligkeit ein.',
-    'c) Gesamtlauf radial schliesst Rundheit, Zylinderform, Koaxialität und Parallelität der Mantellinien ein.',
+    'c) Gesamtlauf radial schliesst Rundheit, Zylindrizität, Koaxialität und Parallelität der Mantellinien ein.',
     'Das Lösungsbild zeigt die drei Indikatoren mit Beispielwerten.',
   ],
 });
@@ -233,7 +233,7 @@ const ei5 = task<P5>({
     wahl('a) Was begrenzt die Position der Bohrungsachse automatisch mit?', p.o[0], 'die Rechtwinkligkeit zu A und die Geradheit', [
       ['nur die Geradheit, die Richtung bleibt frei', 'Die Zone ist ein Zylinder senkrecht zu A. Eine schiefe Achse passt nur bis ⌀t hinein. Die Richtung ist also auch begrenzt.'],
       ['nur die Rechtwinkligkeit, die Form bleibt frei', 'Eine krumme Achse muss auch ganz im Zylinder liegen. Die Form ist also auch begrenzt.'],
-      ['die Rundheit und Zylinderform der Bohrung', 'Die Position toleriert die Achse, nicht die Bohrungswand.'],
+      ['die Rundheit und Zylindrizität der Bohrung', 'Die Position toleriert die Achse, nicht die Bohrungswand.'],
     ]),
     { k: 'b) Wie gross darf die Rechtwinkligkeitsabweichung der Achse zu A höchstens sein (Zone ⌀)?', unit: 'mm', v: p.tp / 100 },
     wahl(`c) Die Achse soll genauer senkrecht stehen: höchstens ⌀${tt(p.tr)} mm. Was trägst du ein?`, p.o[2], `zweite Zeile: Rechtwinkligkeit ⌀${tt(p.tr)} zu A`, [
@@ -275,18 +275,18 @@ const ei6 = task<P6>({
     wahl('c) Der Zapfen soll auch koaxial zum Bund sein. Was ist nötig?', p.o[2], 'eine Koaxialität mit dem Bund als Bezug', [
       ['nichts, Ⓔ begrenzt das schon mit', 'Ⓔ begrenzt nur Form innerhalb des Zapfens. Zum Bund sagt es nichts.'],
       ['eine engere Toleranz h6 statt h7', 'Eine engere Masstoleranz begrenzt die Form enger, aber nicht die Lage zum Bund.'],
-      ['eine Zylinderform ohne Bezug', 'Die Zylinderform hat keinen Bezug. Sie sagt nichts über die Lage zum Bund.'],
+      ['eine Zylindrizität ohne Bezug', 'Die Zylindrizität hat keinen Bezug. Sie sagt nichts über die Lage zum Bund.'],
     ]),
   ],
   fehler: () => [{ ask: 1, v: 0.021, msg: 'Nicht die ganze Masstoleranz. Die Hülle hat das Höchstmass 20,000 mm. Der Zapfen ist schon 20,000 − Zweipunktmass dünner, nur diese Lücke darf die Krümmung füllen.' }],
   tipps: () => [
     'Ⓔ heisst: Der Zapfen muss ganz in einen idealen Zylinder mit dem Höchstmass passen (Hülle).',
-    'Ⓔ begrenzt Rundheit, Geradheit, Parallelität der Mantellinien und Zylinderform (Guide S. 100). Kein Bezug, also keine Lage zu anderen Flächen.',
+    'Ⓔ begrenzt Rundheit, Geradheit, Parallelität der Mantellinien und Zylindrizität (Guide S. 100). Kein Bezug, also keine Lage zu anderen Flächen.',
     'Krümmung höchstens = Höchstmass − Zweipunktmass. h7: Höchstmass 20,000 mm.',
   ],
   loesung: (p) => [
     'Formel ohne Zahlen: f<sub>G</sub> = Höchstmass − Zweipunktmass',
-    'a) Ⓔ schliesst die Geradheit (Mantellinien, Achse) ein, dazu Rundheit, Parallelität der Mantellinien und Zylinderform.',
+    'a) Ⓔ schliesst die Geradheit (Mantellinien, Achse) ein, dazu Rundheit, Parallelität der Mantellinien und Zylindrizität.',
     `b) f = 20,000 − ${fmt(p.dm / 1000, 3)} = ${fmt((20000 - p.dm) / 1000, 3)} mm.`,
     'c) Für die Lage zum Bund braucht es eine Orts- oder Lauftoleranz mit Bezug, z. B. Koaxialität ⌀… zum Bund.',
   ],
@@ -369,7 +369,7 @@ const ei8 = task<P8>({
     ];
   },
   tipps: () => [
-    'Eine Toleranz schliesst Merkmale ein: Richtung ⊃ Form, Ort ⊃ Richtung und Form, Gesamtlauf radial ⊃ Zylinderform.',
+    'Eine Toleranz schliesst Merkmale ein: Richtung ⊃ Form, Ort ⊃ Richtung und Form, Gesamtlauf radial ⊃ Zylindrizität.',
     'Vergleiche in jedem Indikator den unteren Wert mit dem oberen.',
     'Unten grösser als oben: Die untere Zeile ist überflüssig.',
   ],
