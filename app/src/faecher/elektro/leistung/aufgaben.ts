@@ -440,7 +440,7 @@ export const AUFGABEN: Task[] = sauber([
     title: 'Schnellkocher: Wie lange bis es kocht?',
     gen: erst({ m: 1.2, a: 16, P: 2 }, () => ({ m: pick([0.5, 0.8, 1, 1.5]), a: pick([12, 15, 18, 20]), P: pick([1.8, 2, 2.2, 2.4]) })),
     draw: (p) => B.kocher({ m: `${fmt(p.m)} kg`, von: `${p.a} °C`, bis: '100 °C', P: `${fmt(p.P)} kW` }),
-    text: (p) => `Ein Schnellkocher mit ${le('P = ' + fmt(p.P) + ' kW')} soll ${fmt(p.m)} kg Wasser von ${p.a} °C auf 100 °C erwärmen. 20 % der Energie gehen als Wärme verloren. Für Wasser ist c = 4,18 kJ/(kg · °C). Berechne a) die Wärmemenge Q im Wasser, b) die elektrische Arbeit W in kW·h und c) die Zeit t in min.`,
+    text: (p) => `Ein Schnellkocher mit ${le('P = ' + fmt(p.P) + ' kW')} soll ${fmt(p.m)} kg Wasser von ${p.a} °C auf 100 °C erwärmen. 20 % der Energie gehen als Wärme verloren. Für Wasser ist c = 4,18 kJ/(kg · K). Berechne a) die Wärmemenge Q im Wasser, b) die elektrische Arbeit W in kW·h und c) die Zeit t in min.`,
     asks: (p) => { const Q = 4.18 * p.m * (100 - p.a), w = Q / 0.8; return [{ k: 'a) Q', unit: 'kJ', v: Q }, { k: 'b) W', unit: 'kW·h', v: w / 3600, d: 4 }, { k: 'c) t', unit: 'min', v: w / p.P / 60 }]; },
     fehler: (p) => {
       const Q = 4.18 * p.m * (100 - p.a);
@@ -455,7 +455,7 @@ export const AUFGABEN: Task[] = sauber([
     loesung: (p) => {
       const D = 100 - p.a, Q = 4.18 * p.m * D, w = Q / 0.8, s = w / p.P;
       return [
-        `a) ${eq(`Q = c · m · Δt = 4,18 kJ/(kg · °C) · ${fmt(p.m)} kg · ${D} °C = ${fmt(Q)} kJ`)}`,
+        `a) ${eq(`Q = c · m · Δt = 4,18 kJ/(kg · K) · ${fmt(p.m)} kg · ${D} K = ${fmt(Q)} kJ`)}`,
         `b) ${eq(`${le('W')} = Q : η = ${fmt(Q)} kJ : 0,8 = ${fmt(w)} kJ`)}, ${eq(`${fmt(w)} kJ : 3600 kJ/(kW·h) = ${le(fmt(w / 3600, 4) + ' kW·h')}`)}`,
         `c) ${eq(`t = ${le('W')} : ${le('P')} = ${fmt(w)} kJ : ${fmt(p.P)} kW = ${fmt(s)} s = ${fmt(s / 60)} min`)}`,
       ];

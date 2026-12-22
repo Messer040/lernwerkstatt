@@ -5,6 +5,8 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_PRUEFSTAND } from './pruefstand';
 import { AUFGABEN_AUSWAHL } from './auswahl';
 import { AUFGABEN_PUMPSPEICHER } from './pumpspeicher';
+import { AUFGABEN_HERLEITEN } from './herleiten';
+import { AUFGABEN_ERNEUERBAR } from './erneuerbar';
 
 // Formelzeichen und Namen wie im Tabellenbuch Metall S. 37 (Leistung und Wirkungsgrad):
 // P_1 zugeführte Leistung, P_2 abgegebene Leistung, η Gesamtwirkungsgrad, η_1, η_2 Teilwirkungsgrade.
@@ -24,6 +26,8 @@ export const leistungWirkungsgrad: Kapitel = {
     { name: 'Mittlerer Wirkungsgrad (Arbeitswirkungsgrad)', f: eq('η = ' + w('W_2') + ' : ' + w('W_1')) + ' &nbsp;·&nbsp; ' + eq(w('W_1') + ' = ' + w('P_2a') + ' · t_a : η_a + ' + w('P_2b') + ' · t_b : η_b'), g: 'η je Last aus der Kennlinie ablesen. Nie die η-Werte einfach mitteln' },
     { name: 'Energie aus Leistung', f: eq(w('W') + ' = P · t'), g: 'P in kW, t in h gibt kWh. 1 kWh = 3,6 MJ' },
     { name: 'Hubleistung', f: eq(w('P') + ' = m · g · ' + l('h') + ' : t'), g: 'm in kg, g = 9,81 m/s², h in m, t in s. Auch Pumpe und Turbine: 1 l Wasser = 1 kg, also m : t aus l/s' },
+    { name: 'Leistung im Wind', f: eq(w('P_1') + ' = ρ · A · v³ : 2'), g: 'ρ = Dichte der Luft in kg/m³, A = Kreisfläche des Rotors in m², v in m/s. Doppelter Wind: achtfache Leistung. Turbine: P_2 = η · P_1' },
+    { name: 'Leistung der Sonne auf ein Modul', f: eq(w('P_1') + ' = E · A'), g: 'E = Bestrahlungsstärke in W/m² (volle Sonne: 1000 W/m²), A = Modulfläche in m². Modul: P_2 = η · E · A' },
   ],
   karten: [
     { id: 'leistung', title: 'Leistung = Arbeit pro Zeit', ziel: 'Du rechnest P = W : t und P = F · v und rechnest kW, W und km/h richtig um.' },
@@ -35,5 +39,5 @@ export const leistungWirkungsgrad: Kapitel = {
     { id: 'auswahl', title: 'Auswahlfragen: Begriffe und Einheiten', ziel: 'Du unterscheidest Arbeit, Leistung, Verlustleistung und Wirkungsgrad, prüfst Formeln mit den Einheiten und begründest ohne lange Rechnung.', hilfreich: ['leistung', 'wirkungsgrad'] },
   ],
   erkl: ERKL['leistung'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_PRUEFSTAND, ...AUFGABEN_AUSWAHL, ...AUFGABEN_PUMPSPEICHER],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_PRUEFSTAND, ...AUFGABEN_AUSWAHL, ...AUFGABEN_PUMPSPEICHER, ...AUFGABEN_HERLEITEN, ...AUFGABEN_ERNEUERBAR],
 };

@@ -4,6 +4,7 @@ import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
 import { ABWECHSLUNG } from './abwechslung';
+import { AP_ABGLEICH } from './ap';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 34 (Lagerkräfte, Gleichgewicht der Momente um B).
 
@@ -28,5 +29,5 @@ export const lagerkraefte: Kapitel = {
     { id: 'kran', title: 'Wandernde Last und Kombiniertes', ziel: 'Du verbindest Lagerkräfte mit Gewichtskraft und Drehmoment und rechnest rückwärts.', hilfreich: ['zwei', 'kragarm'] },
   ],
   erkl: ERKL['lager'],
-  aufgaben: [...AUFGABEN, ...RB, ...ABWECHSLUNG],
+  aufgaben: [...AUFGABEN, ...RB, ...ABWECHSLUNG, ...AP_ABGLEICH],
 };

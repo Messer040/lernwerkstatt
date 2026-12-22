@@ -4,6 +4,8 @@ import { eq, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { UEBERTRAGEN } from './aufgaben-uebertragen';
 import { ABWECHSLUNG } from './abwechslung';
+import { MENGE } from './aufgaben-menge';
+import { DEHNUNG } from './aufgaben-dehnung';
 import * as B from './bilder';
 import * as U from './bilder-uebertragen';
 
@@ -21,6 +23,7 @@ export const waerme: Kapitel = {
     { name: 'Volumenänderung', f: eq('ΔV = α_V · V_1 · Δt'), g: 'feste Stoffe: α_V = 3 · α_l. Endvolumen: V_2 = V_1 + ΔV' },
     { name: 'Modelllänge (Schwindung)', f: eq(`${l('l_1')} = ${l('l')} · 100 % : (100 % − S)`), g: 'l = Werkstücklänge, S = Schwindmass in %. Das Modell ist 100 %' },
     { name: 'Wärmemenge bei Temperaturänderung', f: eq(`${v('Q')} = c · m · Δt`), g: 'Q in kJ, c = spezifische Wärmekapazität in kJ/(kg · °C), m in kg' },
+    { name: 'Wärmekapazität eines Körpers', f: eq('C = c · m') + ' &nbsp; ' + eq(`${v('Q')} = C · Δt`), g: 'C in J/K oder kJ/K, gilt für den ganzen Körper. c gilt für 1 kg' },
     { name: 'Mischungstemperatur', f: eq('t_M = (c_1 · m_1 · t_1 + c_2 · m_2 · t_2) : (c_1 · m_1 + c_2 · m_2)'), g: 'ohne Verlust: abgegebene Wärme = aufgenommene Wärme' },
     { name: 'Temperatur vor dem Abschrecken', f: eq(`t_1 = t_M + ${v('Q')} : (c · m)`), g: 'Q = Wärme, die das Bad aufnimmt, t_M = gemeinsame Temperatur am Schluss' },
     { name: 'Schmelzwärme', f: eq(`${v('Q')} = q · m`), g: 'q = spezifische Schmelzwärme in kJ/kg. Die Temperatur bleibt gleich. Erstarrungswärme beim Gefrieren: gleich gross, wird frei' },
@@ -29,6 +32,8 @@ export const waerme: Kapitel = {
     { name: 'Wärmeleitfähigkeit aus einer Messung', f: eq(`λ = ${v('Φ')} · ${l('s')} : (A · Δt)`), g: 'λ in W/(m · K). Werte: Tabellenbuch, Stoffwerte (Kupfer 384, Aluminium 204, Gusseisen 58, Stahl legiert 14, Kork 0,04 … 0,06)' },
     { name: 'Wärme aus dem Wärmestrom', f: eq(`${v('Q')} = ${v('Φ')} · t`), g: 'Q in J, Φ in W, t in s. 1 W · s = 1 J' },
     { name: 'Wärmestrom bei Wärmedurchgang', f: eq(`${v('Φ')} = k · A · Δt`), g: 'k = Wärmedurchgangskoeffizient in W/(m² · °C)' },
+    { name: 'Wärmewiderstand einer Schicht (1 m²)', f: eq(`R = ${l('s')} : λ`) + ' &nbsp; ' + eq(`${v('Φ')} = A · Δt : R`), g: 'R in m² · K/W, s in m. Mehrere Schichten: R zusammenzählen. Ohne Luftschichten gilt k = 1 : R' },
+    { name: 'Wärmewiderstand eines Bauteils', f: eq(`Δt = ${v('P')} · R_th`), g: 'R_th in K/W, P = Verlustleistung in W. Hintereinander: R_th = R_thG + R_thK, wie Widerstände in Reihe' },
     { name: 'Verbrennungswärme', f: eq(`${v('Q')} = H_i · m`) + ' &nbsp; ' + eq(`${v('Q')} = H_i · V`), g: 'H_i = spezifischer Heizwert. Feste und flüssige Stoffe in MJ/kg, Gase in MJ/m³' },
   ],
   karten: [
@@ -74,5 +79,5 @@ export const waerme: Kapitel = {
     q('Welches Messgerät misst die Temperatur über den Widerstand eines feinen Drahts?', 'Widerstandsthermometer', 'Der Widerstand von Metallen steigt mit der Temperatur. Das Gerät braucht einen Messstrom.', { bsp: 'Motorwicklung, Kühlwasser, Labor.', bild: () => U.messgeraete({ namen: true }) }),
     q('Welcher Wert sagt, wie viel Wärme beim Verbrennen von 1 kg oder 1 m³ frei wird?', 'spezifischer Heizwert', 'Formelzeichen H_i. Einheit MJ/kg oder bei Gasen MJ/m³.', { bsp: 'Heizöl EL 40 MJ/kg, Erdgas 36 MJ/m³, Holz 16 MJ/kg.' }),
   ],
-  aufgaben: [...AUFGABEN, ...UEBERTRAGEN, ...ABWECHSLUNG],
+  aufgaben: [...AUFGABEN, ...UEBERTRAGEN, ...ABWECHSLUNG, ...MENGE, ...DEHNUNG],
 };

@@ -619,3 +619,6 @@ export function gastabelle(zeilen: [string, string, string][], titel = 'Gas in z
   });
   return s;
 }
+
+// Bausteine für bilder-wasser.ts
+export { bild, mu, mV, mH, pf, vPfeil, R, T, TM, VT, LT, FT, WASSER, OEL, LUFT, LUFT0 };

@@ -237,3 +237,44 @@ export function pruefstand(o: { P1?: string; M?: string; n?: string } = {}) {
   if (o.n) txt(s, 540, 130, o.n, { fill: C.V, 'font-weight': 600, 'font-size': 18 });
   return s;
 }
+
+// ---------- Erneuerbare Energien und Herleitung (Abgleich Arbeitsbuch, 22.12.2026) ----------
+/** Leistung einer Windturbine über der Windgeschwindigkeit (P ~ v³). marke: Ablesepunkt gestrichelt. */
+export function windkurve(o: { va: number; Pa: number; marke?: boolean }) {
+  const s = blatt(330, 'Leistung einer Windturbine über der Windgeschwindigkeit'), x0 = 100, y0 = 262, Wd = 460, H = 210;
+  const xm = o.va + 1, ym = 2 * o.Pa, X = (v: number) => x0 + (v / xm) * Wd, Y = (P: number) => y0 - (P / ym) * H;
+  for (let i = 0; i <= 4; i++) { const P = (i * ym) / 4; line(s, x0, Y(P), x0 + Wd, Y(P), { stroke: '#c9ced5' }); txt(s, x0 - 9, Y(P) + 7, fmt(P), { 'text-anchor': 'end', 'font-size': 20 }); }
+  for (let v = 0; v <= xm; v++) { line(s, X(v), y0, X(v), Y(ym), { stroke: '#c9ced5' }); txt(s, X(v), y0 + 25, String(v), { 'text-anchor': 'middle', 'font-size': 20 }); }
+  line(s, x0, y0, x0 + Wd + 26, y0, { 'marker-end': ref(s, 'D') });
+  line(s, x0, y0, x0, Y(ym) - 24, { 'marker-end': ref(s, 'D') });
+  txt(s, x0 + 12, Y(ym) - 12, 'P_2 in kW', { 'font-size': 20, fill: C.V, 'font-weight': 600 });
+  txt(s, x0 + Wd + 26, y0 + 54, 'Windgeschwindigkeit v in m/s', { 'font-size': 20, 'text-anchor': 'end' });
+  let d = '';
+  for (let i = 0; i <= 60; i++) { const v = (i / 60) * xm; d += `${i ? 'L' : 'M'}${X(v).toFixed(1)},${Y(o.Pa * (v / o.va) ** 3).toFixed(1)}`; }
+  s.append(el('path', { d, fill: 'none', stroke: C.V, 'stroke-width': 3.5 }));
+  if (o.marke) {
+    line(s, X(o.va), y0, X(o.va), Y(o.Pa), { stroke: C.F, 'stroke-width': 2.5, 'stroke-dasharray': '7 5' });
+    line(s, X(o.va), Y(o.Pa), x0, Y(o.Pa), { stroke: C.F, 'stroke-width': 2.5, 'stroke-dasharray': '7 5' });
+    s.append(el('circle', { cx: X(o.va), cy: Y(o.Pa), r: 6, fill: C.F }));
+  }
+  return s;
+}
+
+/** Bergbach treibt eine kleine Turbine bei einer Hütte an. */
+export function bachturbine(o: { h: string; m: string; P: string }) {
+  const s = blatt(330, 'Bach mit Fassung, Druckrohr und Turbine bei der Hütte'), G = { 'font-size': 20 };
+  s.append(el('path', { d: 'M20,84 L150,84 L330,270 L620,270 L620,320 L20,320 Z', fill: '#d9cdb8', stroke: C.INK, 'stroke-width': 2 }));
+  s.append(el('path', { d: 'M20,70 L118,70 L118,84 L20,84 Z', fill: '#7db8e6', stroke: 'none' }));
+  s.append(el('rect', { x: 118, y: 60, width: 10, height: 24, fill: C.STAHL, stroke: C.STAHLRAND }));
+  for (const [w, c] of [[13, C.INK], [9, '#7db8e6']] as const) s.append(el('path', { d: 'M123,77 L156,77 L334,250 L366,250', fill: 'none', stroke: c, 'stroke-width': w }));
+  s.append(el('circle', { cx: 386, cy: 248, r: 21, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 }));
+  txt(s, 386, 255, 'T', { ...G, 'text-anchor': 'middle', 'font-weight': 600 });
+  s.append(el('rect', { x: 480, y: 210, width: 100, height: 60, fill: '#e2c79a', stroke: C.INK, 'stroke-width': 2 }), el('path', { d: 'M468,212 L530,168 L592,212 Z', fill: '#a9735a', stroke: C.INK, 'stroke-width': 2 }));
+  line(s, 402, 262, 480, 262, { stroke: C.V, 'stroke-width': 3 });
+  txt(s, 20, 46, o.m, { ...G, fill: C.INK });
+  txt(s, 464, 150, o.P, { ...G, fill: C.V, 'font-weight': 600 });
+  line(s, 156, 77, 450, 77); line(s, 407, 248, 450, 248);
+  line(s, 440, 77, 440, 248, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+  txt(s, 428, 130, o.h, { ...G, fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
+  return s;
+}

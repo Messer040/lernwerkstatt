@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq, l as sp, m as st, v as le } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_HERLEITEN } from './herleiten';
+import { AUFGABEN_AP } from './arbeitsbuch';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 
 export const elektroLeistung: Kapitel = {
@@ -18,6 +19,8 @@ export const elektroLeistung: Kapitel = {
     { name: 'Wirkungsgrad', f: eq(`η = ${le('P_2')} : ${le('P_1')}`) + ' · ' + eq(`${le('P_2')} = η · ${le('P_1')}`), g: 'P_1 zugeführt (aus dem Netz), P_2 abgegeben (an der Welle, steht auf dem Schild)' },
     { name: 'Elektrische Arbeit', f: eq(`${le('W')} = ${le('P')} · t`), g: 'W in kW·h, P in kW, t in h. 1 kW·h = 3,6 MJ = 3 600 000 W·s' },
     { name: 'Kosten', f: eq(`K = ${le('W')} · K_p`), g: 'K_p = Verbrauchspreis in Fr. pro kW·h' },
+    { name: 'Verlust in der Leitung', f: eq(`${le('P_v')} = ${st('I')}² · R_L`) + ' · ' + eq(`${sp('U_a')} = ${st('I')} · R_L`) + ' · ' + eq('R_L = ρ · 2 · l : A'), g: 'R_L = Hin- und Rückleiter zusammen. Doppelte Spannung bei gleicher Leistung: halber Strom, ein Viertel des Verlusts' },
+    { name: 'Ladung und Akku', f: eq(`Q = ${st('I')} · t`) + ' · ' + eq(`η = ${le('W_2')} : ${le('W_1')}`), g: 'Q = Fläche im I-t-Diagramm, 1 Ah = 3600 As. W_1 = Laden, W_2 = Entladen. Batterien parallel: Q addieren. In Reihe: U addieren' },
     { name: 'Wechselspannung', f: eq('f = 1 : T') + ' · ' + eq('ω = 2 · π · f') + ' · ' + eq(`${sp('U_max')} = √2 · ${sp('U_eff')}`), g: 'f in Hz, T in s, ω = Kreisfrequenz in 1/s. Gleich für den Strom: I_max = √2 · I_eff' },
     { name: 'Momentanwert', f: eq(`${sp('u')} = ${sp('U_max')} · sin(ω · t)`) + ' · ' + eq(`${st('i')} = ${st('I_max')} · sin(ω · t)`), g: 'Rechner auf RAD. Rückwärts: t_1 = sin⁻¹(u : U_max) : ω, zweiter Zeitpunkt t_2 = T : 2 − t_1' },
     { name: 'Transformator', f: eq(`ü = ${sp('U_1')} : ${sp('U_2')} = N_1 : N_2 = ${st('I_2')} : ${st('I_1')}`), g: 'N = Windungszahl. Seite 1 = Eingang (primär), Seite 2 = Ausgang (sekundär). Ohne Verluste' },
@@ -26,11 +29,13 @@ export const elektroLeistung: Kapitel = {
     { id: 'leist', title: 'Elektrische Leistung', ziel: 'Du rechnest P = U · I, P = I² · R und P = U² : R vorwärts und rückwärts, liest die Leistungshyperbel und rechnest mit dem Wirkungsgrad.' },
     { id: 'schalt', title: 'Leistung in Reihe und parallel', ziel: 'Du rechnest Einzel- und Gesamtleistung und erklärst, welcher Widerstand wärmer wird.', hilfreich: ['leist'] },
     { id: 'arbeit', title: 'Elektrische Arbeit und Stromkosten', ziel: 'Du rechnest W = P · t in kW·h und MJ, die Kosten K und die Laufzeit.', hilfreich: ['leist'] },
+    { id: 'verlust', title: 'Verluste in der Leitung', ziel: 'Du rechnest Verlustleistung und Energieverlust einer Leitung und begründest, warum man mit hoher Spannung überträgt.', hilfreich: ['leist', 'arbeit'] },
+    { id: 'akku', title: 'Akku und Ladung', ziel: 'Du liest die Ladung als Fläche im Diagramm ab, rechnest den Wirkungsgrad eines Akkus und schaltest Batterien parallel und in Reihe.', hilfreich: ['arbeit'] },
     { id: 'wechsel', title: 'Wechselspannung', ziel: 'Du rechnest T, f, ω, Effektivwert, Maximalwert und Momentanwert (auch rückwärts) und liest ein Oszillogramm.' },
     { id: 'motor', title: 'Motoren und Absicherung', ziel: 'Du liest ein Leistungsschild, rechnest mit √3, cos φ und η und wählst die passende Sicherung.', hilfreich: ['leist', 'wechsel'] },
     { id: 'trafo', title: 'Transformator', ziel: 'Du rechnest Spannungen, Windungszahlen und Ströme und erklärst, warum er Wechselspannung braucht.', hilfreich: ['wechsel'] },
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...AUFGABEN_HERLEITEN],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_HERLEITEN, ...AUFGABEN_AP],
 };

@@ -5,6 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_N9 } from './kette-gas';
 import { AUFGABEN_S6 } from './flasche-schwimmer';
 import { AUFGABEN_S6_SCHWER } from './schwer-auftrieb';
+import { AUFGABEN_FUELLEN } from './fuellen-schwimmen';
 import * as B from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Omit<Begriff, 'wort' | 'erkl' | 'frage'> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -17,7 +18,7 @@ export const druckHydraulik: Kapitel = {
     { name: 'Druck', f: eq(`${v('p')} = ${f('F')} : A`), g: '1 bar = 10 N/cm² = 0,1 N/mm² = 10⁵ Pa. 1 Pa = 1 N/m²' },
     { name: 'Überdruck', f: eq(`${v('p_e')} = ${v('p_abs')} − ${v('p_amb')}`), g: 'p_abs = absoluter Druck, p_amb = Luftdruck, rund 1 bar. p_e negativ = Unterdruck' },
     { name: 'Schweredruck', f: eq(`${v('p_e')} = g · ρ · ${l('h')}`), g: 'ρ in kg/m³, h = Flüssigkeitstiefe in m, g = 9,81 m/s². Ergebnis in Pa' },
-    { name: 'Auftriebskraft', f: eq(`${f('F_A')} = g · ρ · V`), g: 'ρ = Dichte der Flüssigkeit, V = Eintauchvolumen' },
+    { name: 'Auftriebskraft', f: eq(`${f('F_A')} = g · ρ · V`), g: 'ρ = Dichte der Flüssigkeit, V = Eintauchvolumen. Schwimmt der Körper, ist F_A = F_G, also V = m : ρ' },
     { name: 'Wirksame Kolbenkraft', f: eq(`${f('F')} = ${v('p_e')} · A · η`), g: 'Ausfahren: A = π · D² : 4. Einfahren: A = π · (D² − d²) : 4. p_e in N/mm², A in mm²' },
     { name: 'Hydraulische Presse: Kräfte', f: eq(`${f('F_1')} : ${f('F_2')} = A_1 : A_2`), g: 'gleicher Druck p_e unter beiden Kolben. Mit Durchmessern: d_1² : d_2². Übersetzungsverhältnis i = F_1 : F_2 = A_1 : A_2 = s_2 : s_1' },
     { name: 'Hydraulische Presse: Wege', f: eq(`A_1 · ${l('s_1')} = A_2 · ${l('s_2')}`), g: 'gleiches Ölvolumen. Arbeit: F_1 · s_1 = F_2 · s_2' },
@@ -25,6 +26,7 @@ export const druckHydraulik: Kapitel = {
     { name: 'Kette Pedal bis Radzylinder', f: eq(`${f('F')} · ${l('l_1')} = ${f('F_K')} · ${l('l_2')}`) + ' &nbsp;·&nbsp; ' + eq(`${v('p_e')} = ${f('F_K')} : A_K`) + ' &nbsp;·&nbsp; ' + eq(`${f('F_B')} = ${v('p_e')} · A_B`), g: 'Hebel, dann Hauptzylinder, dann Radzylinder. Der Druck ist im ganzen Öl gleich. Rückwärts: F = F_K · l_2 : l_1' },
     { name: 'Volumenstrom', f: eq(`${v('Q')} = A · ${v('v')}`), g: '1 l/min = 1 dm³/min. Pumpe: Q = n · V' },
     { name: 'Kontinuitätsgleichung', f: eq(`A_1 · ${v('v_1')} = A_2 · ${v('v_2')}`), g: 'Q_1 = Q_2: enges Rohr, grosse Geschwindigkeit' },
+    { name: 'Massenstrom', f: eq(`ṁ = ρ · ${v('Q')}`), g: 'ṁ in kg/h, ρ in kg/dm³, Q in l/h (1 l = 1 dm³)' },
     { name: 'Hydraulische Leistung', f: eq(`${v('P')} = ${v('Q')} · ${v('p_e')} : 600`), g: 'P in kW, Q in l/min, p_e in bar. Zugeführt: P_1 = P_2 : η' },
     { name: 'Allgemeine Gasgleichung', f: eq(`${v('p_abs1')} · V_1 : T_1 = ${v('p_abs2')} · V_2 : T_2`), g: 'immer absoluter Druck und T in K, T = t + 273' },
     { name: 'Sonderfälle der Gasgleichung', f: eq(`${v('p_abs1')} · V_1 = ${v('p_abs2')} · V_2`) + ' &nbsp;·&nbsp; ' + eq('V_1 : T_1 = V_2 : T_2') + ' &nbsp;·&nbsp; ' + eq(`${v('p_abs1')} : T_1 = ${v('p_abs2')} : T_2`), g: 'gleiche Temperatur (isotherm), gleicher Druck (isobar), gleiches Volumen (isochor). Immer p_abs = p_e + p_amb und T = t + 273' },
@@ -69,5 +71,5 @@ export const druckHydraulik: Kapitel = {
     q('Wie nennt man eine Zustandsänderung eines Gases bei gleicher Temperatur?', 'Isotherm', 'Druck und Volumen ändern sich umgekehrt: p_abs1 · V_1 = p_abs2 · V_2 (Boyle-Mariotte).', { bsp: 'Luft langsam zusammendrücken, so dass sie nicht warm wird.' }),
     q('Welche Temperatur braucht man im Gasgesetz, und was zählt man zu °C dazu?', 'Absolute Temperatur', 'Formelzeichen T, in Kelvin. T = t + 273.', { falle: 'Mit °C rechnen. 20 °C ist nicht doppelt so warm wie 10 °C.' }),
   ],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_N9, ...AUFGABEN_S6, ...AUFGABEN_S6_SCHWER],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_N9, ...AUFGABEN_S6, ...AUFGABEN_S6_SCHWER, ...AUFGABEN_FUELLEN],
 };

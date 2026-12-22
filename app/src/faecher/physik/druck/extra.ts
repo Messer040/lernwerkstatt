@@ -37,6 +37,15 @@ export const FORMELN: Record<string, string[]> = {
   dr36: ['p_abs1 · V_1 : T_1 = p_abs2 · V_2 : T_2', 'p_abs = p_e + p_amb', 'T = t + 273'],
   dr41: ['p_e = g · ρ_1 · h_1 + g · ρ_2 · h_2', 'p_abs = p_e + p_amb', 'F = p_e · A'],
   dr42: ['F_A = F_1 − F_2', 'V = F_A : (g · ρ)', 'V_H = V − m : ρ_M'],
+  dr43: ['F_A = F_G', 'V = m : ρ', 'h = V : (l · b)'],
+  dr44: ['F_A = F_G', 'm = ρ · l · b · h'],
+  dr45: ['p_e = g · ρ · h', 'h = p_e : (g · ρ)', 'F = p_e · A'],
+  dr46: ['p_e = p_abs − p_amb', 'h = p_e : (g · ρ)', 'p_abs1 · V_1 = p_abs2 · V_2'],
+  dr47: ['ṁ = ρ · Q', 't = V : Q'],
+  dr48: ['Q = A_1 · v_1', 'v_2 = Q : A_2', 't = h : v_2'],
+  dr49: ['p_abs = p_amb + p_e', 'p_abs1 · l_1 = p_abs2 · l_2'],
+  dr50: ['V_1 : T_1 = V_2 : T_2', 'T = t + 273'],
+  dr51: ['A_1 · s_1 = A_2 · s_2'],
 };
 
 const TB = 'Tabellenbuch Metall, S. ', RB = 'Rechenbuch Metall, S. ';
