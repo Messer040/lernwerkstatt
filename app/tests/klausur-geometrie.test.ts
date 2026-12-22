@@ -214,3 +214,19 @@ describe('dgk9 Übergang', () => {
 it('Strecken im Bild bleiben im positiven Bereich', () => {
   for (const st of [...SEILE, ...Object.values(STAEBE).flat()] as Strecke[]) for (const P of st) for (const v of P) expect(v).toBeGreaterThan(0);
 });
+
+describe('Bild-Erklärung und Seil im Pfosten', () => {
+  it('eigener Einstieg statt Bausteine nach Farben, Lösungsbild am Schluss', () => {
+    const k = FAECHER.flatMap((f) => f.kapitel).find((x) => x.id === 'geometrie')!;
+    for (const t of k.aufgaben.filter((x) => x.karte === 'klausur' && x.draw)) for (let i = 0; i < 5; i++) {
+      const p = t.gen(), s = t.erklaerung!(p).schritte, caps = s.map((x) => x.cap).join(' | ');
+      expect(caps, t.id).not.toMatch(/Resultierende|Kräfte|Energie|gelagert/);
+      expect(caps.split('Formel ohne Zahlen').length, t.id).toBeLessThanOrEqual(2);
+      const roh = (e: Element) => e.outerHTML.replace(/s\d+(?=[A-Za-z"])/g, ''); // ohne laufende Bildnummer
+      expect(roh((s.at(-1)!.bild as () => SVGSVGElement)()) === roh(t.loesungsbild!(p)!), t.id).toBe(true);
+    }
+  });
+  it('dgk7: Seil im Holz ist in allen drei Ansichten gestrichelt (TopDesign S. 250)', () => {
+    for (const p of PFOSTEN) expect([...pfostenBild(p, true).querySelectorAll('[data-innen]')].map((e) => e.getAttribute('data-innen'))).toEqual(['V', 'D', 'SL']);
+  });
+});

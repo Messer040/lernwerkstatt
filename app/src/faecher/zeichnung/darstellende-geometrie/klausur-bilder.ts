@@ -377,7 +377,10 @@ export function pfostenBild(p: Pfosten, loes = false): S {
   if (!loes) {
     mH(s, R.V([xl, 0, 0])[0], ox, oy + 106 * m + 54, String(xl), R.D([0, yv, 0])[1], oy);
     mH(s, R.V([xr, 0, 0])[0], ox, oy + 106 * m + 22, String(xr), R.D([0, yv, 0])[1], oy);
-    mV(s, oy, R.D([0, yh, 0])[1], ox + 30, String(yh), ox); mV(s, oy, R.D([0, yv, 0])[1], ox + 62, String(yv), R.D([xr, 0, 0])[0]);
+    // Kleines Mass: Zahl über der x-Achse, sonst liegt sie auf den Hilfslinien
+    const eng = yh < 14, yz = oy - 20; mV(s, oy, R.D([0, yh, 0])[1], ox + 30, eng ? '' : String(yh), ox);
+    if (eng) { strich(s, [ox + 30, oy], [ox + 30, yz - 14]); txt(s, ox + 22, yz, String(yh), { 'text-anchor': 'middle', fill: C.L, 'font-size': FS, transform: `rotate(-90 ${ox + 22} ${yz})` }); }
+    mV(s, oy, R.D([0, yv, 0])[1], ox + 62, String(yv), R.D([xr, 0, 0])[0]);
     strich(s, R.D([xr, yh, 0]), [ox + 38, R.D([0, yh, 0])[1]]);
     for (const f of [R.V, R.D]) strich(s, f(p.A), f(p.B), g);
   } else {
@@ -387,7 +390,7 @@ export function pfostenBild(p: Pfosten, loes = false): S {
     kasten(s, R.V([G[0], 0, PH]), R.V([H[0], 0, 0]), { fill: C.L, 'fill-opacity': 0.14, stroke: C.L, 'stroke-width': 1.3 });
     for (const q of [G, H]) { strich(s, R.V(q), R.D(q), { ...BL, 'stroke-dasharray': '4 3' }); strich(s, R.V(q), R.SL(q), { ...BL, 'stroke-dasharray': '4 3' }); }
     for (const [f, frei, k] of ans) {
-      strich(s, f(p.A), f(G), g);
+      strich(s, f(p.A), f(G), g); strich(s, f(G), f(H), { ...g, 'stroke-dasharray': '7 5', 'data-innen': k });
       const pts = reihe(200, (t) => seil(p, tH + (1 - tH) * t)), i = pts.findIndex(frei);
       if (i) strich(s, f(H), i > 0 ? f(pts[i]) : f(p.B), { ...g, 'stroke-dasharray': '7 5', 'data-verdeckt': k });
       if (i >= 0) strich(s, f(pts[i]), f(p.B), g);

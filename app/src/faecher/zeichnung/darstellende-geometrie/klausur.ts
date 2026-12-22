@@ -1,4 +1,5 @@
 // Probeklausur «Darstellende Geometrie» (30 P). Stoff: TopDesign Kap. 14 (S. 231–239) und Kap. 15 (S. 241–266). Eigene Worte, eigene Teile und Werte.
+import { formelZeile, istFormel } from '../../../core/formel';
 import { task, type Task } from '../../../core/types';
 import { fmt, mischen, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
@@ -52,7 +53,7 @@ const WO_WHY: Record<Wo, string> = {
   SL: 'Für die Seitenansicht müssen A″B″ und A′B′ beide senkrecht stehen.',
   keine: 'Doch, eine Ansicht zeigt die wahre Länge. Eine Koordinate ist an beiden Enden gleich.',
 };
-const KLAPP: Record<KlappFehler, string> = { y: 'Er trägt y statt z ab.', seiten: 'Er klappt nach zwei Seiten.', schief: 'Er trägt z schräg ab.' };
+const KLAPP: Record<KlappFehler, string> = { y: 'Er trägt den Abstand y statt der Höhe z ab.', seiten: 'Er trägt die Höhen nach zwei Seiten ab.', schief: 'Er trägt die Höhen nicht rechtwinklig ab.' };
 const KLAPP_GRUND: Record<KlappFehler, string> = {
   y: 'Seine Zahlen sind y_A und y_B. In der Draufsicht braucht es die Höhen z_A und z_B.',
   seiten: 'Seine zwei Linien liegen auf verschiedenen Seiten von A′B′. Beide gehören auf die gleiche Seite.',
@@ -71,16 +72,33 @@ export const AUSSAGEN: { kap: 14 | 15; t: string; w: boolean; g: string }[] = [
   { kap: 14, t: 'Der Schnitt parallel zur Zylinderachse gibt ein Rechteck.', w: true, g: 'Zwei Seiten sind Mantellinien, zwei Seiten liegen in den Stirnflächen.' },
   { kap: 14, t: 'Ein Zylinderschnitt unter 45° hat in Wahrheit die Form eines Kreises.', w: false, g: 'Nur in der Draufsicht erscheint ein Kreis. In wahrer Grösse ist es eine Ellipse.' },
   { kap: 14, t: 'Die Abwicklung vom Rohr konstruiert man mit Mantellinien.', w: true, g: 'Die Mantellinien überträgt man aus der Vorderansicht in das flache Blech.' },
-  { kap: 14, t: 'Zwei Punkte genügen für eine genaue Durchdringungslinie.', w: false, g: 'Es braucht genug Punkte. Je mehr Hilfsebenen, desto genauer wird die Kurve.' },
-  { kap: 15, t: 'Zwei Zylinder mit gleichem ⌀ schneiden sich rechtwinklig. Die Durchdringungskurve erscheint in V als Gerade.', w: true, g: 'Bei gleichem ⌀ erscheinen gerade Linien. Bei ungleichem ⌀ erscheint eine Kurve.' },
+  { kap: 14, t: 'Zwei Punkte genügen für eine genaue Durchdringungskurve.', w: false, g: 'Es braucht genug Punkte. Je mehr Hilfsebenen, desto genauer wird die Kurve.' },
+  { kap: 15, t: 'Zwei Zylinder mit gleichem ⌀ schneiden sich rechtwinklig. Du schaust rechtwinklig auf beide Achsen. Dann erscheint die Durchdringungskurve als Gerade.', w: true, g: 'Bei gleichem ⌀ erscheinen gerade Linien. Bei ungleichem ⌀ erscheint eine Kurve.' },
   { kap: 15, t: 'Ein Schnitt rechtwinklig zur Kegelachse gibt eine Ellipse.', w: false, g: 'Rechtwinklig zur Achse gibt es einen Kreis. Die Ellipse entsteht beim schrägen Schnitt.' },
-  { kap: 15, t: 'Das Mantellinien-Verfahren braucht einen gemeinsamen Punkt S.', w: true, g: 'Alle Mantellinien müssen sich im Scheitelpunkt S schneiden.' },
-  { kap: 15, t: 'Eine Fläche, die zu keiner Bildebene parallel liegt, erscheint überall verkleinert.', w: true, g: 'Darum muss man ihre wahre Grösse zuerst ermitteln, z. B. durch Paralleldrehen.' },
+  { kap: 15, t: 'Einen Übergang ohne gemeinsamen Scheitelpunkt S wickelt man mit dem Dreiecksverfahren ab.', w: true, g: 'Beim Übergang geht das Mantellinien-Verfahren nur, wenn sich alle Mantellinien im Punkt S schneiden.' },
+  { kap: 15, t: 'Eine Fläche, die zu keiner Bildebene parallel liegt, erscheint in allen Ansichten verkleinert.', w: true, g: 'Darum muss man ihre wahre Grösse zuerst ermitteln, z. B. durch Paralleldrehen.' },
   { kap: 15, t: 'Ein waagrechter Schnitt durch einen liegenden Zylinder gibt einen Kreis.', w: false, g: 'Der Schnitt liegt parallel zur Zylinderachse. Das gibt ein Rechteck.' },
   { kap: 15, t: 'Beim Dreiecksverfahren nimmt man die Dreiecke direkt aus der Draufsicht.', w: false, g: 'Dort sind sie verkürzt. Jedes Dreieck zeichnet man in wahrer Grösse.' },
 ];
 
-export const KLAUSUR: Task[] = [
+/** Bild-Erklärung: erster Satz und ab welchem Lösungsschritt das Lösungsbild steht. Der automatische Aufbau nach Farben (Masse, Resultierende, Energie) passt zu diesen Bildern nicht. */
+const START: Record<string, [string, number]> = {
+  dgk1: ['Oben ist die Vorderansicht, darunter die Draufsicht. Die Schräge in V ist die Schnittfläche, von der Kante her gesehen.', 0],
+  dgk2: ['Schau zuerst in die Draufsicht: Eine Ecke vom Zapfen zeigt nach vorn. In der Seitenansicht siehst du, wie tief diese Ecke auf den Zylinder trifft.', 1],
+  dgk3: ['Fahre in V dem Bogen von links nach rechts nach. Links ist der Rand am tiefsten, rechts am höchsten.', 1],
+  dgk4: ['Bei jedem Stab steht oben die Vorderansicht, unten die Draufsicht. Suche die Linien, die waagrecht oder senkrecht liegen.', 0],
+  dgk5: ['Violett ist die Konstruktion von Nils. Prüfe die Zahlen, den Winkel zu A′B′ und die Seite.', 1],
+  dgk6: ['In der Vorderansicht siehst du das Blech als Trapez. In der Seitenansicht ist es nur eine schräge Linie.', 1],
+  dgk7: ['Folge dem Seil in der Draufsicht von A′ nach B′. Wo trifft es den Umriss vom Pfosten zum ersten und wo zum zweiten Mal?', 0],
+  dgk8: ['In V ist die Schnittfläche eine senkrechte Linie. In der Seitenansicht schaust du genau darauf und siehst ihre wahre Form.', 0],
+  dgk9: ['Blau ist die Kante EP. Sie geht von der Ecke oben zum Kreis unten und liegt in beiden Ansichten schräg.', 1],
+};
+const mitStart = (t: Task): Task => {
+  const st = START[t.id];
+  return st ? { ...t, erklaerung: (p: unknown) => ({ schritte: [{ cap: st[0], bild: () => t.draw!(p) }, ...t.loesung(p).map((cap, i) => ({ cap: istFormel(cap) ? formelZeile([cap]) : cap, bild: () => (i < st[1] ? t.draw!(p) : t.loesungsbild!(p)) }))] }) } : t;
+};
+
+const AUFGABEN: Task[] = [
   task<{ p: Bolzen; o: number[][] }>({
     id: 'dgk1', karte: 'klausur', stufe: 2, familie: 'umgekehrt', src: `${SRC} Kap. 14.2 (S. 232–233)`,
     title: 'Klausur 1: Schnittwinkel am Bolzen gesucht (4 P)',
@@ -118,14 +136,14 @@ export const KLAUSUR: Task[] = [
     gen: () => { const D = pick([50, 60, 80, 100, 120]); return { D, e: Math.round(0.8 * D), w: mischen(ECK_ARTEN), o: ord(1) }; },
     draw: (p) => eckBild(p, { wahl: p.w }),
     loesungsbild: (p) => eckBild(p, { loes: true }),
-    text: (p) => `Auf einem liegenden Zylinder ⌀${p.D} steht ein Vierkantzapfen über Eck. Das Eckmass ist ${p.e} mm. In der Vorderansicht fehlt beim «?» die Durchdringungskante. Unten stehen vier Vorschläge (nur die obere Hälfte vom Zylinder).`,
+    text: (p) => `Auf einem liegenden Zylinder ⌀${p.D} steht ein Vierkantzapfen über Eck. Eine Ecke zeigt also nach vorn. Das Eckmass ist ${p.e} mm. In der Vorderansicht fehlt beim «?» die Durchdringungskante. Unten stehen vier Vorschläge (nur die obere Hälfte vom Zylinder).`,
     asks: (p) => [
       bildwahl('a) Welche Vorderansicht stimmt?', p.w, 'spitz', {
         rund: 'Dieser Bogen gehört zu einem runden Zapfen. Der Vierkant hat vorn eine Ecke. Darum hat die Kante dort eine Spitze.',
         gerade: 'Gerade Linien gäbe es an einer ebenen Fläche. Der Zylinder ist aber rund: Die Kante ist aussen fast flach und wird nach innen steiler.',
         flach: 'Waagrecht wäre die Kante nur auf der obersten Mantellinie. Die vordere Ecke vom Zapfen trifft den Zylinder tiefer.',
       }),
-      { k: 'b) Tiefe t vom tiefsten Punkt der Kante unter der obersten Mantellinie', unit: 'mm', v: eckTiefe(p), d: 1 },
+      { k: 'b) Tiefe t: Abstand vom tiefsten Punkt der Kante bis zur obersten Mantellinie vom Zylinder', unit: 'mm', v: eckTiefe(p), d: 1 },
       wahl('c) Eine Hilfsebene liegt parallel zur Vorderansicht. Welche Fläche schneidet sie aus dem Zylinder?', p.o[0], 'Rechteck', [
         ['Kreis', 'Ein Kreis entsteht nur, wenn die Ebene rechtwinklig zur Zylinderachse liegt.'],
         ['Ellipse', 'Eine Ellipse entsteht nur, wenn die Ebene schräg zur Zylinderachse liegt.'],
@@ -168,7 +186,7 @@ export const KLAUSUR: Task[] = [
     ], [0, Math.PI * p.d, randPunkt(p, Math.PI / 2)[2]]),
     tipps: () => ['Folge dem Rand in V von links nach rechts. Wo steigt er stark, wo kaum noch?', 'Linie 3 liegt vorn in der Mitte. In V siehst du sie auf der Achse.', 'Dreieck in V: Mittelpunkt vom Bogen, Achse, Punkt auf dem Bogen. Die Hypotenuse ist R.'],
     loesung: (p) => { const r = p.d / 2, k = Math.sqrt(p.d ** 2 - r ** 2); return [
-      `a) Richtig ist ${b(ABCD[p.w.indexOf('bogen')])}. Links und rechts ist das Blech kurz (Naht). Der Rand steigt zuerst steil und wird bei Linie 6 flach.`,
+      `a) Richtig ist ${b(ABCD[p.w.indexOf('bogen')])}. Links und rechts ist das Blech kurz (Naht). Der Rand steigt zuerst steil und wird in der Mitte (Linie 6) flach.`,
       'L = π · d', `b) L = π · ${mm(p.d)} = ${b(mm(Math.PI * p.d))}`,
       `c) Linie 3 liegt in V auf der Achse, also ${mm(r)} neben dem Mittelpunkt vom Bogen.`,
       `h_3 = h_0 + √(R² − r²) = ${mm(p.h0)} + √((${mm(p.d)})² − (${mm(r)})²) = ${mm(p.h0)} + ${mm(k)} = ${b(mm(p.h0 + k))}`,
@@ -195,7 +213,7 @@ export const KLAUSUR: Task[] = [
     asks: (p) => [
       wahl('a) Was macht Nils falsch?', p.o[0], KLAPP[p.f], [
         ...KLAPP_FEHLER.filter((x) => x !== p.f).map((x) => [KLAPP[x], KLAPP_GUT[x]] as [string, string]),
-        ['Er vertauscht A und B.', 'Bei A′ steht die Zahl von A, bei B′ die Zahl von B. Das ist richtig.'],
+        ['Er vertauscht die Höhen von A und B.', 'Bei A′ steht die Zahl von A, bei B′ die Zahl von B. Das ist richtig.'],
       ]),
       { k: 'b) Wahre Länge w_L', unit: 'mm', v: klappLaenge(p.st, null), d: 1 },
     ],
@@ -217,7 +235,7 @@ export const KLAUSUR: Task[] = [
     gen: () => ({ p: pick(BLECHE), w: mischen(BLECH_ARTEN) }),
     draw: ({ p, w }) => blechBild(p, { wahl: w }),
     loesungsbild: ({ p }) => blechBild(p),
-    text: () => 'Ein schräges Deckblech ist in der Vorderansicht und in der Seitenansicht von links gezeichnet. Unten stehen vier Zuschnitte, alle im gleichen Massstab. Die Blechdicke lässt du weg.',
+    text: () => 'Ein schräges Deckblech ist in der Vorderansicht und in der Seitenansicht von links gezeichnet. Unten stehen vier Zuschnitte im gleichen Massstab. Sie sind alle gleich breit, nur die Höhe ist verschieden. Die Blechdicke lässt du weg.',
     asks: ({ p, w }) => [
       bildwahl('a) Welcher Zuschnitt zeigt die wahre Fläche?', w, 'wahr', {
         V: 'So sieht das Blech in der Vorderansicht aus. Dort ist es verkürzt.',
@@ -251,7 +269,7 @@ export const KLAUSUR: Task[] = [
     },
     draw: ({ p }) => pfostenBild(p),
     loesungsbild: ({ p }) => pfostenBild(p, true),
-    text: ({ p }) => `Ein gerades Seil geht von A (${p.A.join('/')}) nach B (${p.B.join('/')}) durch einen Holzpfosten. Masse x/y/z in mm. Der Pfosten ist ${PH} mm hoch. Links tritt das Seil in den Pfosten ein. (Das Seil ist noch durchgehend gezeichnet.)`,
+    text: ({ p }) => `Ein gerades Seil geht von A (${p.A.join('/')}) nach B (${p.B.join('/')}) durch einen Holzpfosten. Masse x/y/z in mm. Der Pfosten ist ${PH} mm hoch. Links tritt das Seil in den Pfosten ein. Im Bild ist das Seil als durchgehende Linie gezeichnet, auch dort, wo es im Holz steckt oder verdeckt ist.`,
     asks: ({ p, o }) => { const q = durchstoss(p); return [
       wahl('a) Durch welche Fläche tritt das Seil wieder aus?', o[0], AUS[q.aus], [
         ...(['vorn', 'rechts', 'hinten'] as Aus[]).filter((x) => x !== q.aus).map((x) => [AUS[x], 'Folge A′B′ in der Draufsicht von links nach rechts. Das Seil verlässt den Pfosten vorher durch eine andere Fläche.'] as [string, string]),
@@ -273,7 +291,7 @@ export const KLAUSUR: Task[] = [
       `b) Bis x = ${p.x[1]} mm ist der Anteil k = (${p.A[0]} − ${p.x[1]}) : (${p.A[0]} − ${p.B[0]}) = ${fmt(q.tG, 3)}. z_G = ${p.A[2]} ${vz} ${fmt(q.tG, 3)} · ${Math.abs(dz)} = ${b(mm(q.G[2]))}`,
       q.aus === 'rechts' ? `c) Bis x = ${p.x[0]} mm ist k = (${p.A[0]} − ${p.x[0]}) : (${p.A[0]} − ${p.B[0]}) = ${fmt(q.tH, 3)}. z_H = ${p.A[2]} ${vz} ${fmt(q.tH, 3)} · ${Math.abs(dz)} = ${b(mm(q.H[2]))}`
         : `c) Bis y = ${yw} mm ist k = ${Math.abs(yw - p.A[1])} : ${Math.abs(p.B[1] - p.A[1])} = ${fmt(q.tH, 3)}. z_H = ${p.A[2]} ${vz} ${fmt(q.tH, 3)} · ${Math.abs(dz)} = ${b(mm(q.H[2]))}`,
-      'Die Hilfsebene steht senkrecht zur Draufsicht und geht durch das Seil. Sie schneidet aus dem Pfosten ein Rechteck (blau). An seinen senkrechten Kanten liegen G″ und H″.',
+      'Die Hilfsebene steht senkrecht zur Draufsicht und geht durch das Seil. Sie schneidet aus dem Pfosten ein Rechteck (blau). An seinen senkrechten Kanten liegen G″ und H″. Im Holz ist das Seil verdeckt, darum gestrichelt.',
     ]; },
   }),
   task<{ p: Kegel; o: number[][] }>({
@@ -284,7 +302,7 @@ export const KLAUSUR: Task[] = [
     loesungsbild: ({ p }) => kegelBild(p, true),
     text: ({ p }) => `Ein Kegel ⌀${p.D}, ${p.h} mm hoch, ist links parallel zur Achse abgefräst. Die Fläche liegt ${p.e} mm neben der Achse. In der Seitenansicht von links fehlt die Schnittfläche. Ein waagrechter Hilfsschnitt (blau) liegt ${p.z} mm über dem Boden.`,
     asks: ({ p, o }) => [
-      { k: 'a) Höhe vom höchsten Punkt der Schnittfläche', unit: 'mm', v: scheitel(p), d: 1 },
+      { k: 'a) Höhe vom höchsten Punkt der Schnittfläche über dem Boden', unit: 'mm', v: scheitel(p), d: 1 },
       { k: 'b) Breite der Schnittfläche auf dem Hilfsschnitt', unit: 'mm', v: 2 * halbeBreite(p, p.z), d: 1 },
       wahl('c) Die Schnittebene wird gekippt, bis sie parallel zu einer Mantellinie liegt. Welche Kurve entsteht?', o[0], 'Parabel', [
         ['Hyperbel', 'Die Hyperbel gehört zum Schnitt parallel zur Achse. Hier liegt die Ebene parallel zur Mantellinie.'],
@@ -346,3 +364,4 @@ export const KLAUSUR: Task[] = [
     loesung: (p) => p.i.map((x, n) => `${'abcd'[n]}) ${b(AUSSAGEN[x].w ? 'Richtig' : 'Falsch')}. ${AUSSAGEN[x].g}`),
   }),
 ];
+export const KLAUSUR: Task[] = AUFGABEN.map(mitStart);
