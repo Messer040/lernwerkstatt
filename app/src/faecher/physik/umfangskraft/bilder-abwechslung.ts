@@ -1,5 +1,5 @@
 // Bilder zu «Abwechslung Runde 2», Kapitel Umfangskraft (u26–u29). Eigene Motive.
-// Referenzen Bildkatalog: K0505 ff. (Arbeitsbuch Antriebe), TB S. 266 (Stirnräder, Teilkreis als Strichpunktlinie).
+// Referenzen Bildkatalog: K0484 (Scheibenbremse), K0281 (Riemenantrieb Bohrmaschine), TB S. 266 (Stirnräder, Teilkreis als Strichpunktlinie).
 import { C, LB, blatt, boden, bolzen, el, geschw, kraft, line, massV, mittellinie, moment, strichpunkt, txt, zahnrad } from '../../../core/draw/svg';
 import * as D from '../../mathe/diagramme/bilder';
 
@@ -17,8 +17,8 @@ export function ritzelRad(p: { z1: number; z2: number }, o: { da: string; d: str
     bolzen(s, x, cy);
   });
   mittellinie(s, x1 - r1 - 18, cy, x2 + r2 + 18, cy);
-  massV(s, cy - r1 - m, cy + r1 + m, 84, o.da, x1);
-  massV(s, cy - r1, cy + r1, 36, o.d, x1);
+  massV(s, cy - r1 - m, cy + r1 + m, 36, o.da, x1);
+  massV(s, cy - r1, cy + r1, 84, o.d, x1);
   moment(s, x1, cy, Math.min(26, r1 * 0.55), true); moment(s, x2, cy, 40, false);
   const g = { ...T, fill: C.M, 'font-weight': 600, 'text-anchor': 'middle' };
   txt(s, x1, cy - r1 - 36, o.M1, g); txt(s, x2, cy + 74, o.M2, g);
@@ -65,9 +65,9 @@ export function motorKennlinie(k: number, grenze?: number) {
     y: { max: 50 * k, schritt: 10 * k, zeichen: 'M', einheit: 'N·m', teil: 2 },
     kurven: [
       { pts: Array.from({ length: 301 }, (_, i) => [i * 5, M(i * 5)]), farbe: C.M },
-      ...(grenze ? [{ pts: [[0, grenze], [1600, grenze]] as [number, number][], farbe: C.F, strich: true, name: 'Riemen rutscht darüber' }] : []),
+      ...(grenze ? [{ pts: [[0, grenze], [1600, grenze]] as [number, number][], farbe: C.F, strich: true, name: 'Rutschgrenze' }] : []),
     ],
-    punkte: grenze ? [{ x: 0, y: 30 * k, t: 'Anlauf', lage: 'ur' }, { x: KENN.nK, y: 45 * k, t: 'Kippmoment', lage: 'o' }, { x: KENN.nN, y: 15 * k, t: 'Betrieb', lage: 'ol' }] : [],
+    punkte: grenze ? [{ x: 0, y: 30 * k, t: 'Anlauf', lage: 'or' }, { x: KENN.nK, y: 45 * k, t: 'Kippmoment', lage: 'o' }, { x: KENN.nN, y: 15 * k, t: 'Betrieb', lage: 'ol' }] : [],
     titel: 'Drehmoment-Kennlinie des Motors',
   });
 }

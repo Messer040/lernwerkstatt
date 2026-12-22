@@ -36,7 +36,7 @@ export function keilSpanner(al: number, o: { F: string; FS: string; FN: string }
   const px = 448, py = y(448), n = [-Math.sin(rad(al)), Math.cos(rad(al))];
   kraft(s, px - n[0] * 2, py - n[1] * 2, px + n[0] * 62, py + n[1] * 62, '', 0, 0);
   txt(s, px + 14, py + 48, o.FN, { ...HALO, fill: C.F, 'font-weight': 600 });
-  txt(s, 582, yB - 38, `α = ${al}°`, { ...T, 'text-anchor': 'middle' });
+  txt(s, 582, yB - 62, `α = ${al}°`, { ...T, 'text-anchor': 'middle' });
   txt(s, 440, 384, 'Auflage unter dem Keil', { ...T, 'text-anchor': 'middle' });
   return s;
 }

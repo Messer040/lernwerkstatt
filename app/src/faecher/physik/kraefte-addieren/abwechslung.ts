@@ -136,13 +136,21 @@ const w38 = (p: P38) => {
   return { x, y, X, Y, Fr: Math.hypot(X, Y), al: deg(Math.atan(Math.abs(Y / X))), Xf: X - 2 * x[p.z] };
 };
 const vz = (v: number) => (v < 0 ? '−' : '+') + fmt(Math.abs(v), 0);
+/** Der Buchstabe E (weg vom Schwerpunkt des Plans) soll im Kräfteplan neben den Pfeilen F_4 und F_r stehen, nicht darauf. */
+const platzE = (p: P38) => {
+  const P = [[0, 0]];
+  p.F.forEach((F, i) => { const [x, y] = P[i]; P.push([x + F * Math.cos(rad(p.w[i])), y + F * Math.sin(rad(p.w[i]))]); });
+  const E = P[4], dx = E[0] - P.reduce((a, q) => a + q[0], 0) / 5, dy0 = E[1] - P.reduce((a, q) => a + q[1], 0) / 5;
+  const dy = Math.abs(dy0) < 0.3 * Math.hypot(dx, dy0) ? -Math.hypot(dx, dy0) : dy0;
+  return [[-E[0], -E[1]], [P[3][0] - E[0], P[3][1] - E[1]]].every(([u, v]) => (dx * u + dy * v) / (Math.hypot(dx, dy) * Math.hypot(u, v)) < Math.cos(rad(50)));
+};
 const A38: Task = task<P38>({
   id: 'a38', karte: 'komponenten', stufe: 3, familie: 'fehler', title: 'Komponenten-Tabelle prüfen: Eine Zeile ist falsch', src: 'Kreativ · Fehler finden (Tabellenbuch S. 33, Kraftkomponenten)',
-  gen: erst<P38>({ F: [500, 300, 400, 250], w: [20, 80, 140, 300], z: 2 }, () => {
+  gen: erst<P38>({ F: [500, 300, 400, 250], w: [20, 80, 140, 260], z: 2 }, () => {
     for (;;) {
-      const p = { F: [pick([400, 500, 600]), pick([200, 300, 350]), pick([300, 400, 450]), pick([200, 250, 300])], w: [pick([10, 20, 35]), pick([70, 80]), pick([140, 150, 160, 210, 220]), pick([290, 300, 310])], z: pick([0, 2, 3]) };
+      const p = { F: [pick([400, 500, 600]), pick([200, 300, 350]), pick([300, 400, 450]), pick([200, 250, 300])], w: [pick([10, 20, 35]), pick([70, 80]), pick([140, 150, 160]), pick([250, 255, 260])], z: pick([0, 2, 3]) };
       const w = w38(p);
-      if (Math.abs(w.X) > 120 && Math.abs(w.Y) > 120 && Math.abs(w.Xf) > 30) return p;
+      if (Math.abs(w.X) > 120 && Math.abs(w.Y) > 120 && Math.abs(w.Xf) > 30 && platzE(p)) return p;
     }
   }),
   text: (p) => {

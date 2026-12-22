@@ -34,7 +34,7 @@ export function winkelKurve(p: { F1: number; F2: number }, loes = false) {
     kurven: [{ f: F, farbe: C.R }],
     punkte: loes ? [
       { x: 0, y: p.F1 + p.F2, t: 'F_1 + F_2', lage: 'or', farbe: C.R },
-      { x: 180, y: p.F1 - p.F2, t: 'F_1 − F_2', lage: 'ol', farbe: C.R },
+      { x: 180, y: p.F1 - p.F2, t: 'F_1 − F_2', lage: 'ul', farbe: C.R },
       { x: 90, y: F(90), t: '90°', lage: 'or', ablesen: true, farbe: C.R },
     ] : [],
     titel: 'Resultierende über dem Winkel γ',
