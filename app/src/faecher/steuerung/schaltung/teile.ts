@@ -8,10 +8,10 @@ import type { Antrieb, VentilArt } from '../pneumatik/symbole';
 type S = SVGSVGElement;
 type R4 = [number, number, number, number];
 
-/** Zylinder, linke obere Ecke (x, y), Rohr 160 × 40. Anschlüsse A (Kolbenseite) und B (Stangenseite) unten. bg = Endlagen [eingefahren, ausgefahren]. */
-export interface TZyl { t: 'zyl'; n: string; x: number; y: number; ew?: boolean; bg?: [string, string]; id?: undefined; b?: number }
-/** Wegeventil, linke obere Ecke (x, y). Anschlüsse: Zahlen, dazu L (Signal links: 14, bei 3/2: 12) und R (Signal rechts: 12, bei 3/2: 10). mb = Namen der Magnete [links, rechts]. */
-export interface TVentil { t: 'ventil'; n: string; id?: string; x: number; y: number; art: VentilArt; links: Antrieb; rechts: Antrieb | null; mb?: [string, string?]; b?: number }
+/** Zylinder, linke obere Ecke (x, y), Rohr 160 × 40. Anschlüsse A (Kolbenseite) und B (Stangenseite) unten. bg = Endlagen [eingefahren, ausgefahren], die zweite darf fehlen. */
+export interface TZyl { t: 'zyl'; n: string; x: number; y: number; ew?: boolean; bg?: [string, string?]; id?: undefined; b?: number }
+/** Wegeventil, linke obere Ecke (x, y). Anschlüsse: Zahlen, dazu L (Signal links: 14, bei 3/2: 12) und R (Signal rechts: 12, bei 3/2: 10). mb = Namen der Magnete [links, rechts]. betaetigt: in Grundstellung betätigt gezeichnet (Endlage –BG1), Anschlüsse am linken Rechteck, Doppelpfeil am Namen (FK S. 574). */
+export interface TVentil { t: 'ventil'; n: string; id?: string; x: number; y: number; art: VentilArt; links: Antrieb; rechts: Antrieb | null; mb?: [string, string?]; b?: number; betaetigt?: boolean }
 /** Wechselventil (oder) oder Zweidruckventil (und), Mitte (x, y). Anschlüsse l, r, a (Ausgang oben). */
 export interface TKh { t: 'kh'; n: string; id?: string; x: number; y: number; art: 'oder' | 'und' }
 /** Drosselrückschlagventil, senkrecht, Mitte (x, y). Anschlüsse o, u. Standard: nach oben frei, nach unten gedrosselt (= Abluft, wenn der Zylinder oben ist). um: umgekehrt. */
@@ -41,6 +41,8 @@ const FS = 18;
 const breite = (t: string) => t.length * FS * 0.58;
 const VB = 50, VH = 40, ZW = 160, ZH = 40;
 const is3 = (a: VentilArt) => a.startsWith('3') || a.startsWith('2');
+/** Rechteck mit den Anschlüssen */
+const ruheBox = (t: TVentil) => (t.betaetigt ? 0 : Y.AUFBAU[t.art].ruhe);
 const ventilB = (t: TVentil) => t.b ?? (is3(t.art) ? VB : 60);
 
 /** Anschlüsse, auf 0,1 gerundet: Sonst zeichnet der Router bei fast gleichen x-Werten kleine Schlaufen. */
@@ -53,7 +55,7 @@ function klemmenRoh(t: Teil): Klemme[] {
       return t.ew ? [{ ...a, name: `${t.n} Anschluss` }] : [a, { id: `${id}.B`, name: `${t.n} Stangenseite`, x: t.x + w * 0.94, y: t.y + ZH + 10, ri: 'u' }];
     }
     case 'ventil': {
-      const a = Y.AUFBAU[t.art], bw = ventilB(t), n = a.boxen.length, rx = t.x + a.ruhe * bw, k: Klemme[] = [];
+      const a = Y.AUFBAU[t.art], bw = ventilB(t), n = a.boxen.length, rx = t.x + ruheBox(t) * bw, k: Klemme[] = [];
       for (const [p, f] of Object.entries(a.oben)) k.push({ id: `${id}.${p}`, name: `${t.n} Anschluss ${p}`, x: rx + bw * f, y: t.y - 12, ri: 'o' });
       k.push({ id: `${id}.1`, name: `${t.n} Anschluss 1`, x: rx + bw * a.unten[1], y: t.y + VH + 12, ri: 'u' });
       if (t.links === 'pneu') k.push({ id: `${id}.L`, name: `${t.n} Steueranschluss ${is3(t.art) ? 12 : 14}`, x: t.x - 30, y: t.y + VH / 2, ri: 'l', art: 'steuer' });
@@ -81,11 +83,11 @@ const seitenBreite = (a: Antrieb | null) => (!a ? 0 : a === 'pneu' || a === 'rol
 /** Flächen, durch die keine Leitung gehen darf, und Beschriftungen (weich). */
 export function flaechen(t: Teil): { sperr: R4[]; weich: R4[] } {
   switch (t.t) {
-    case 'zyl': { const w = t.b ?? ZW; return { sperr: [[t.x - 4, t.y - 4, w * 1.58, ZH + 8], ...(t.bg ? [[t.x + w * 1.12 - 24, t.y - 34, w * 0.42 + 48, 34] as R4] : [])], weich: [[t.x - 60, t.y, 56, ZH]] }; }
+    case 'zyl': { const w = t.b ?? ZW; return { sperr: [[t.x - 4, t.y - 4, w * 1.58, ZH + 8], ...(t.bg ? [[t.x + w * 1.12 - 24, t.y - 34, (t.bg[1] ? w * 0.42 : 0) + 48, 34] as R4] : [])], weich: [[t.x - 60, t.y, 56, ZH]] }; }
     case 'ventil': {
       const n = Y.AUFBAU[t.art].boxen.length, w = n * ventilB(t), l = seitenBreite(t.links), r = seitenBreite(t.rechts);
       const pl = t.links === 'pneu' ? 12 : l, pr = t.rechts === 'pneu' ? 12 : r;
-      return { sperr: [[t.x - pl, t.y - 6, w + pl + pr, VH + 12]], weich: [[t.x - 14 - breite(t.n), t.y - 32, breite(t.n) + 14, 26], ...klemmenVon(t).filter((k) => k.ri === 'o' || k.ri === 'u').map((k): R4 => [k.x + 3, k.ri === 'o' ? k.y - 9 : k.y + 7, 14, 18])] };
+      return { sperr: [[t.x - pl, t.y - 6, w + pl + pr, VH + 12]], weich: [[t.x - (t.betaetigt ? 32 : 14) - breite(t.n), t.y - 32, breite(t.n) + (t.betaetigt ? 32 : 14), 26], ...Object.entries(Y.AUFBAU[t.art].unten).filter(([p]) => p !== '1').map(([, f]): R4 => [t.x + (ruheBox(t) + f) * ventilB(t) - 8, t.y + VH, 16, 24]), ...klemmenVon(t).filter((k) => k.ri === 'o' || k.ri === 'u').map((k): R4 => [k.x + 3, k.ri === 'o' ? k.y - 9 : k.y + 7, 14, 18])] };
     }
     case 'kh': return { sperr: [[t.x - 44, t.y - 19, 88, 38]], weich: [[t.x - 50 - breite(t.n), t.y - 42, breite(t.n) + 6, 24]] };
     case 'drossel': return { sperr: [[t.x - 34, t.y - 34, 70, 68]], weich: [[t.x + 36, t.y - 12, breite(t.n), 24]] };
@@ -100,6 +102,9 @@ const L = (s: S, x1: number, y1: number, x2: number, y2: number, o: Record<strin
 const name = (s: S, x: number, y: number, t: string, o: Record<string, string | number> = {}) => txt(s, x, y, t, { 'font-size': FS, 'font-weight': 600, ...o });
 const kreis = (s: S, cx: number, cy: number, r: number, fill = '#fff') => s.append(el('circle', { cx, cy, r, fill, ...D }));
 const pfad = (s: S, d: string) => s.append(el('path', { d, fill: 'none', ...D }));
+
+/** Kennzeichen «betätigt dargestellt» (TB S. 446) */
+const doppelpfeil = (s: S, x: number, y: number) => pfad(s, `M${x - 7},${y - 5} L${x},${y - 14} L${x + 7},${y - 5} M${x - 3},${y - 10} L${x - 3},${y + 12} M${x + 3},${y - 10} L${x + 3},${y + 12}`);
 
 function kontakt(s: S, t: TKontakt, an: boolean) {
   // In Grundstellung betätigt: Schliesser geschlossen mit Haken, Öffner offen, dazu der Doppelpfeil (TB S. 446, 450)
@@ -124,7 +129,7 @@ function kontakt(s: S, t: TKontakt, an: boolean) {
     }
     case 'relais': break;
   }
-  if (pfeil) { const px = bx - 20; pfad(s, `M${px - 7},${my - 5} L${px},${my - 14} L${px + 7},${my - 5} M${px - 3},${my - 10} L${px - 3},${my + 12} M${px + 3},${my - 10} L${px + 3},${my + 12}`); }
+  if (pfeil) { const px = bx - 20; doppelpfeil(s, px, my); }
   name(s, x - 20, t.bet === 'relais' ? y + 38 : y + 14, t.n, { 'text-anchor': 'end' });
   if (t.nr) { name(s, x + 8, haken ? y + 7 : y + 10, t.nr[0], { 'font-weight': 400 }); name(s, x + 8, y + 60, t.nr[1], { 'font-weight': 400 }); }
 }
@@ -166,14 +171,16 @@ export function zeichneTeil(s: S, t: Teil, z: Bildzustand = {}) {
       const w = t.b ?? ZW;
       Y.zylinder(s, t.x, t.y, w, ZH, { ew: t.ew, aus: z.zyl?.[t.n] ?? 0 });
       name(s, t.x - 8, t.y + 26, t.n, { 'text-anchor': 'end' });
-      t.bg?.forEach((b, i) => { const X = t.x + w * (1.12 + i * 0.42); L(s, X, t.y - 10, X, t.y + 6); name(s, X, t.y - 15, b, { 'text-anchor': 'middle' }); });
+      t.bg?.forEach((b, i) => { if (!b) return; const X = t.x + w * (1.12 + i * 0.42); L(s, X, t.y - 10, X, t.y + 6); name(s, X, t.y - 15, b, { 'text-anchor': 'middle' }); });
       break;
     }
     case 'ventil': {
       const id = t.id ?? t.n, bw = ventilB(t), st = z.ventil?.[id];
       const a = Y.AUFBAU[t.art], n = a.boxen.length;
-      const v = Y.ventil(s, t.x, t.y, { art: t.art, bw, h: VH, links: t.links, rechts: t.rechts, entlueft: true, stummel: 12, aktiv: st === undefined ? undefined : st ? 0 : a.ruhe });
-      name(s, t.x - 6, t.y - 12, t.n, { 'text-anchor': 'end' });
+      const v = Y.ventil(s, t.x, t.y, { art: t.art, bw, h: VH, links: t.links, rechts: t.rechts, entlueft: true, stummel: 12, anschlussBox: ruheBox(t), aktiv: st === undefined ? undefined : st ? 0 : a.ruhe });
+      const pf = !!t.betaetigt && st !== 0;
+      name(s, t.x - (pf ? 24 : 6), t.y - 12, t.n, { 'text-anchor': 'end' });
+      if (pf) doppelpfeil(s, t.x - 12, t.y - 18);
       for (const [k, [X, yy]] of Object.entries(v.p)) if (!is3(t.art) || k === '1' || k === '2') if (k !== '3' && k !== '5') name(s, X + 5, Number(k) % 2 ? yy + 22 : yy + 6, k, { 'font-weight': 400 });
       if (t.links === 'pneu') name(s, t.x - 34, t.y + VH + 2, is3(t.art) ? '12' : '14', { 'font-weight': 400 });
       if (t.rechts === 'pneu') name(s, t.x + n * bw + 14, t.y + VH + 2, is3(t.art) ? '10' : '12', { 'font-weight': 400 });

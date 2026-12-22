@@ -123,6 +123,8 @@ export interface VentilO {
   farbeL?: string; farbeR?: string;
   /** Rechteck mit diesem Index orange umranden (Frage) */
   frageBox?: number;
+  /** Rechteck mit den Anschlüssen, Standard: Ruhestellung. In Grundstellung betätigte Ventile: 0 (FK S. 574) */
+  anschlussBox?: number;
 }
 export interface VentilPunkte { p: Record<number, Pt>; links: Pt | null; rechts: Pt | null; x0: number; x1: number; y0: number; y1: number }
 
@@ -148,7 +150,7 @@ export function ventil(s: S, x: number, y: number, o: VentilO): VentilPunkte {
   });
   if (o.frageBox !== undefined) rect(s, x + o.frageBox * bw - 4, y - 4, bw + 8, h + 8, { fill: 'none', stroke: C.V, 'stroke-width': 3, 'stroke-dasharray': '6 4' });
   // Anschlüsse am Rechteck der Ruhestellung
-  const rx = x + a.ruhe * bw, p: Record<number, Pt> = {};
+  const rx = x + (o.anschlussBox ?? a.ruhe) * bw, p: Record<number, Pt> = {};
   for (const [k, fx] of Object.entries(a.oben)) { const X = rx + bw * fx; L(s, X, y, X, y - st); p[Number(k)] = [X, y - st]; }
   for (const [k, fx] of Object.entries(a.unten)) {
     const X = rx + bw * fx, kk = Number(k);

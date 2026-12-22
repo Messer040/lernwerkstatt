@@ -28,3 +28,10 @@ npx vitest run tests/aufgaben.test.ts tests/schaltplan-sim.test.ts -t "<Kapitelt
 npm run bildcheck -- --kapitel elektropneumatik --ids ep21,ep22 --seeds 1,7 --screens <ordner>   (1 und 7: beide Varianten bei «Math.random() < 0.5»)
 ```
 Der Test prüft: Musterlösung läuft, ohne jede einzelne Leitung läuft sie nicht, falsche Bauteile fallen auf, jede Leitung hat einen freien Weg.
+
+## In Grundstellung betätigt
+Der Zylinder steht am Anfang hinten, darum ist –BG1 schon betätigt. So zeichnet es auch die Fachkunde (S. 574) und das Tabellenbuch (S. 446, 450):
+- Elektrik: `betaetigt: true` am Kontakt. Der Schliesser erscheint geschlossen mit Haken und Doppelpfeil.
+- Pneumatik: `betaetigt: true` am Rollenventil –BG1. Die Anschlüsse sitzen dann am **linken** Rechteck, also um eine Ventilbreite (50) weiter links. Meist passt `x` + 50.
+
+Steuerleitungen (gestrichelt) erkennt `plan.ts` selbst, auch bei Signalventilen in Reihe.

@@ -2,7 +2,7 @@
 import type { Fach, Kapitel, Stufe, Task } from '../types';
 import { einpassen } from '../draw/einpassen';
 import { probeWerte } from '../erst';
-import { maxAlle } from '../baukasten';
+import { isBaukasten, maxAlle } from '../baukasten';
 import { WISSEN_BILDER } from '../../faecher/wissen-bilder';
 import { FAMILIEN, STUFEN } from '../types';
 import { aufgabenKarte, stufenMarke } from './aufgabe';
@@ -290,7 +290,8 @@ export function aufgabeSeite(f: Fach, k: Kapitel, id: string, fi: Filter): HTMLE
 function vorschau(basis: string, liste: Task[], aktiv: string, q: string): HTMLElement {
   const i = liste.findIndex((t) => t.id === aktiv);
   const eintraege = liste.map((t, n) => {
-    const bild = t.draw ? t.draw(probeWerte(t)) : null;
+    const p = probeWerte(t), erste = t.draw ? undefined : t.asks(p).find(isBaukasten);
+    const bild = t.draw ? t.draw(p) : (erste?.basis() ?? null);
     bild?.removeAttribute('aria-label');
     bild?.setAttribute('aria-hidden', 'true');
     const a = h(

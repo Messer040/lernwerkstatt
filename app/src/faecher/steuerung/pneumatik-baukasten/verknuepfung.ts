@@ -202,7 +202,7 @@ const gitter: PlanDef = {
   k: 'b) Bauteile wählen und verbinden', hoehe: 850,
   teile: [
     // Nur die Endlage «oben» wird abgefragt, darum hat der Zylinder hier nur einen Namen in der Liste
-    { t: 'zyl', n: '–MM1', x: 370.8, y: 50, b: 130, bg: ['–BG1'] as unknown as [string, string] },
+    { t: 'zyl', n: '–MM1', x: 370.8, y: 50, b: 130, bg: ['–BG1'] },
     { t: 'ventil', n: '–QM1', x: 385, y: 160, art: '5/2', links: 'pneu', rechts: 'feder' },
     { t: 'ventil', n: '–SJ4', x: 196, y: 250, art: '3/2o', links: 'druckknopf', rechts: 'feder' },
     { t: 'ventil', n: '–SJ3', x: 196, y: 360, art: '3/2o', links: 'druckknopf', rechts: 'feder' },
