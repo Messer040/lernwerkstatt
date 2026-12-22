@@ -172,6 +172,7 @@ export const GEWINDEDREHEN: Task[] = [
     ]),
     tipps: () => ['h_3 ist die Tiefe auf einer Seite (im Radius).', 'd_3 ist um zwei Gewindetiefen kleiner als d.', 'Mittlere Zustellung = h_3 : i_Z.'],
     loesung: (p) => { const h = h3(p.g.P), i = zustellungen(p.g.P); return [
+      `Formel ohne Zahlen: ${eq('h_3 = 0,6134 · P')} und ${eq('d_3 = d − 2 · h_3')}`,
       `a) ${eq(`h_3 = 0,6134 · P = 0,6134 · ${mm(p.g.P)} = ${mm(h, 3)}`)}`,
       `b) ${eq(`d_3 = d − 1,2269 · P = ${p.g.d} mm − 1,2269 · ${mm(p.g.P)} = ${mm(d3(p.g.d, p.g.P))}`)}`,
       `c) ${eq(`h_3 : i_Z = ${mm(h, 3)} : ${i} = ${mm(h / i, 3)}`)}`,
@@ -229,6 +230,7 @@ export const GEWINDEDREHEN: Task[] = [
     ]); },
     tipps: (p) => ['Prüfe Zeile für Zeile: Profil, Drehzahl, Vorschub.', 'Flankenwinkel: metrisch 60°, Whitworth 55°, Trapez 30°. Drehzahl: n = v_c : (π · d).', p.art === 'gang' ? 'Tr 32 × 18 P6: Die erste Zahl nach × ist die Steigung, P6 ist die Teilung (Abstand der Gänge).' : 'Pro Umdrehung muss der Meissel genau eine Steigung weiter sein.'],
     loesung: (p) => { const a = plan(p); return [
+      `Formel ohne Zahlen: ${eq('n = v_c : (π · d)')} und ${eq('f = P')}`,
       `Falsch ist: <b>${{ eps: 'Eckenwinkel', n: 'Drehzahl', f: 'Vorschub', gang: 'Vorschub' }[p.art]}</b>.`,
       p.art === 'eps' ? 'Metrisches Gewinde: Flankenwinkel 60°, also ε = 60°. 55° gehört zum Whitworth-Gewinde.'
         : p.art === 'n' ? `${eq(`n = ${a.vc} m/min : (π · ${fmt(a.d / 1000, 3)} m) = ${n0(a.soll)} 1/min`)} Im Plan fehlt π.`
@@ -251,6 +253,7 @@ export const GEWINDEDREHEN: Task[] = [
     ]); },
     tipps: () => ['n = v_c : (π · d). Kleiner Durchmesser, grosse Drehzahl.', 'Vergleiche mit n_max: Der kleinere Wert gilt.', 'v_c wirklich = π · d · n, mit d in m.'],
     loesung: (p) => { const n = drehzahl(p.vc, p.d), g = n > p.nmax, e = Math.min(n, p.nmax); return [
+      `Formel ohne Zahlen: ${eq('n = v_c : (π · d)')} und ${eq('v_c = π · d · n')}`,
       `a) ${eq(`n = ${p.vc} m/min : (π · ${fmt(p.d / 1000, 3)} m) = ${n0(n)} 1/min`)}`,
       `b) ${n0(n)} ist ${g ? 'grösser' : 'kleiner'} als n_max = ${p.nmax}. ${eq(`n = ${n0(e)} 1/min`)}`,
       `c) ${eq(`v_c = π · ${fmt(p.d / 1000, 3)} m · ${n0(e)} 1/min = ${vcM(schnittgeschw(p.d, e), 1)}`)}`,
@@ -324,6 +327,7 @@ export const GEWINDEDREHEN: Task[] = [
     ]); },
     tipps: () => ['Suche die erste Zeile, deren Grenze die Härte noch einschliesst.', 'n = v_c : (π · d). Längsrunddrehen, also mit d.', 'Härter heisst: kleinere Schnittgeschwindigkeit. Schneidkeramik bis etwa 64 HRC, CBN bis etwa 70 HRC.'],
     loesung: (p) => { const z = VC_HART.find(([h]) => p.hrc <= h)!, vc = hartWert(p); return [
+      `Formel ohne Zahlen: ${eq('n = v_c : (π · d)')}`,
       `a) ${p.hrc} HRC gehört in die Zeile «bis ${z[0]} HRC», Spalte ${p.art}: ${eq(`v_c = ${vc} m/min`)}`,
       `b) ${eq(`n = ${vc} m/min : (π · ${fmt(p.d / 1000, 3)} m) = ${n0(drehzahl(vc, p.d))} 1/min`)}`,
       `c) ${['Hartdrehen kann das Schleifen teilweise ersetzen: Maschine und Werkzeuge sind günstiger, und trocken fällt die Entsorgung des Kühlschmierstoffs weg.', 'Der grösste Teil der Wärme geht mit den glühenden Spänen weg. Das Werkstück wird nur wenig warm.', 'CBN geht bis etwa 70 HRC, Schneidkeramik bis etwa 64 HRC. Unter 50 HRC verschleisst CBN schneller.'][p.q]}`]; },
