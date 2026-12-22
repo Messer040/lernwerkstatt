@@ -4,7 +4,7 @@ import { task, type ChoiceAsk, type NumAsk, type Task } from '../../../core/type
 import { eq } from '../../../core/text';
 import { pick, rng } from '../../../core/zahl';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
-import { belegungen, E, NICHT, ODER, schreibe, UND, wert, type Ausdruck, type Belegung } from '../logik/logik';
+import { belegungen, E, gleichung, NICHT, ODER, schreibe, UND, wert, type Ausdruck, type Belegung, type Schreib } from '../logik/logik';
 import type { Antrieb } from '../pneumatik/symbole';
 import { planBild, schaltplan, zustandsbild, type PlanDef, type PlatzDef } from '../schaltung/plan';
 import type { Fall } from '../schaltung/sim';
@@ -14,7 +14,10 @@ const FK = (s: string) => `nach Fachkunde Metall S. ${s}`;
 const RB = (s: string) => `nach Rechenbuch Metall S. ${s}`;
 const html = (a: ChoiceAsk): ChoiceAsk => ({ ...a, html: true });
 const schrift = (x: Ausdruck) => schreibe(x, 'rb');
-const ZEICHEN = '∧ = UND, ∨ = ODER, Überstrich = NICHT. Das Tabellenbuch schreibt * und +.';
+/** Schreibweise der Gleichung: Tabellenbuch (*, +) oder Rechenbuch (∧, ∨). Beide kommen dran. */
+const buch = (): Schreib => pick(['tb', 'rb'] as const);
+const zeichen = (s: Schreib) => (s === 'tb' ? '* = UND, + = ODER' : '∧ = UND, ∨ = ODER') + ', Überstrich = NICHT';
+const ZEICHEN = 'UND: ∧ (Rechenbuch) oder * (Tabellenbuch). ODER: ∨ oder +. Überstrich = NICHT.';
 
 const AN: [string, string][] = [
   ['–QM1.4 > –MM1.A', 'Mit Signal 14 ist 1 mit 4 verbunden. Der Zylinder fährt aus: 4 auf die Kolbenseite.'],
@@ -110,16 +113,17 @@ const glPlan = (g: Gl): PlanDef => {
   return {
     ...d,
     plaetze: [
-      khPlatz('–KH1', g.u1, g.u1 ? `${a} ∧ ${b} heisst UND: Zweidruckventil.` : `${a} ∨ ${b} heisst ODER: Wechselventil.`, `Schau das Zeichen zwischen ${a} und ${b} an.`),
-      khPlatz('–KH2', g.u2, g.u2 ? `∧ ${c} heisst UND: Zweidruckventil.` : `∨ ${c} heisst ODER: Wechselventil.`, `Schau das Zeichen vor ${c} an.`),
+      khPlatz('–KH1', g.u1, `In der Klammer steht ${g.u1 ? 'UND: Zweidruckventil' : 'ODER: Wechselventil'}.`, `Schau das Zeichen zwischen ${a} und ${b} an.`),
+      khPlatz('–KH2', g.u2, `Vor ${c} steht ${g.u2 ? 'UND: Zweidruckventil' : 'ODER: Wechselventil'}.`, `Schau das Zeichen vor ${c} an.`),
     ],
     faelle: alleFaelle(glAusdruck(g), g.s.map((q) => q.n)),
   };
 };
 /** Gleichung mit Klammer um den ersten Teil, auch wenn beide Zeichen gleich sind. */
-const glText = (g: Gl) => {
-  const e = g.s.map((q) => schrift(q.art === '3/2o' ? NICHT(E(q.n)) : E(q.n))), z = (u: boolean) => (u ? '∧' : '∨');
-  return `(${e[0]} ${z(g.u1)} ${e[1]}) ${z(g.u2)} ${e[2]}`;
+const glText = (g: Gl, s: Schreib) => {
+  const e = g.s.map((q) => schrift(q.art === '3/2o' ? NICHT(E(q.n)) : E(q.n)));
+  const z = (u: boolean) => (s === 'tb' ? (u ? ' * ' : ' + ') : u ? ' ∧ ' : ' ∨ '), x = `(${e[0]}${z(g.u1)}${e[1]})${z(g.u2)}${e[2]}`;
+  return s === 'tb' ? `A = ${x}` : `${x} = A`;
 };
 
 /** pb13: zwei Startstellen und ein Schutzgitter. */
@@ -185,7 +189,7 @@ const nicht: PlanDef = {
 };
 
 /** pb15: zufälliger Plan aus drei Signalen, höchstens ein Ventil in Durchfluss-Ruhestellung. */
-interface P15 { u1: boolean; u2: boolean; nein: number; o: number[] }
+interface P15 { u1: boolean; u2: boolean; nein: number; s: Schreib; o: number[] }
 const lese = (p: P15): Gl => ({
   s: [1, 2, 3].map((i) => ({ n: `–SJ${i}`, bet: 'druckknopf' as Antrieb, art: p.nein === i ? ('3/2o' as const) : ('3/2' as const) })) as [Sig, Sig, Sig],
   u1: p.u1, u2: p.u2, sit: '',
@@ -234,7 +238,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb10', karte: 'verknuepfung', stufe: 1, familie: 'bild', src: RB('108'),
     title: 'UND ohne Zweidruckventil',
     gen: () => ({ pedal: Math.random() < 0.5, o: mische(4) }),
-    text: (p) => `Eine Schweissvorrichtung für Folien schliesst nur, wenn du das Pedal –SJ1 drückst <b>und</b> die Schutzhaube zu ist. Die geschlossene Haube drückt auf die Rolle von –BG1. Lässt du das Pedal los oder öffnest du die Haube, fährt der Zylinder ein. Im Lager gibt es kein Zweidruckventil. Baue die UND-Verknüpfung nur mit den zwei 3/2-Wegeventilen.<br>a) <b>Verbinde den Plan.</b> b) ${p.pedal ? 'Du drückst nur das Pedal –SJ1, die Haube ist offen' : 'Die Haube ist zu, aber niemand drückt das Pedal –SJ1'}. Bis wohin kommt die Druckluft auf dem Signalweg?`,
+    text: (p) => `Eine Schweissvorrichtung für Folien schliesst nur, wenn du das Pedal –SJ1 drückst <b>und</b> die Schutzhaube zu ist. Die geschlossene Haube drückt auf die Rolle von –BG1. Lässt du das Pedal los oder öffnest du die Haube, fährt der Zylinder ein. Im Lager gibt es kein Zweidruckventil. Baue die UND-Verknüpfung nur mit den zwei 3/2-Wegeventilen.<br>a) <b>Verbinde den Plan.</b><br>b) ${p.pedal ? 'Du drückst nur das Pedal –SJ1, die Haube ist offen' : 'Die Haube ist zu, aber niemand drückt das Pedal –SJ1'}. Bis wohin kommt die Druckluft auf dem Signalweg?`,
     asks: (p) => {
       const A = 'bis Anschluss 1 von –BG1', B = 'bis Anschluss 1 von –SJ1';
       return [
@@ -255,7 +259,7 @@ export const AUFGABEN: Task[] = [
     title: 'ODER ohne Wechselventil?',
     gen: () => ({ i: pick([1, 2]), o: mische(4), q: mische(4) }),
     draw: () => planBild(ohneKh),
-    text: (p) => `Ein Rolltor soll sich von innen (–SJ1) <b>oder</b> von aussen (–SJ2) öffnen lassen. Ein Kollege hat die Anschlüsse 2 von –SJ1 und –SJ2 einfach zusammengeschlossen. Jetzt drückt jemand nur <b>–SJ${p.i}</b>. Es zischt, und das Tor öffnet nicht richtig.<br>a) Wo geht die Druckluft verloren? b) Welches Bauteil löst das Problem?`,
+    text: (p) => `Ein Rolltor soll sich von innen (–SJ1) <b>oder</b> von aussen (–SJ2) öffnen lassen. Ein Kollege hat die Anschlüsse 2 von –SJ1 und –SJ2 einfach zusammengeschlossen. Jetzt drückt jemand nur <b>–SJ${p.i}</b>. Es zischt, und das Tor öffnet nicht richtig.<br>a) Wo geht die Druckluft verloren?<br>b) Welches Bauteil löst das Problem?`,
     asks: (p) => {
       const a = 3 - p.i;
       return [
@@ -278,13 +282,13 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'pb12', karte: 'verknuepfung', stufe: 2, familie: 'umgekehrt', src: RB('108–109'),
     title: 'Von der Gleichung zum Plan',
-    gen: () => ({ i: rng(0, 2, 1) }),
-    text: (p) => `${GL[p.i].sit} Die Funktionsgleichung ist schon fertig (betätigt = 1, ausfahren = 1):<br>${eq(`${glText(GL[p.i])} = A`)}<br>–KH1 verknüpft den Teil in der Klammer, –KH2 kommt danach. <b>Wähle beide Bauteile und verbinde den Plan.</b>`,
+    gen: () => ({ i: rng(0, 2, 1), s: buch() }),
+    text: (p) => `${GL[p.i].sit} Die Funktionsgleichung ist schon fertig (betätigt = 1, ausfahren = 1):<br>${eq(glText(GL[p.i], p.s))}<br>–KH1 verknüpft den Teil in der Klammer, –KH2 kommt danach. <b>Wähle beide Bauteile und verbinde den Plan.</b>`,
     asks: (p) => [schaltplan(glPlan(GL[p.i]))],
     tipps: (p) => ['Rechne wie in der Mathematik: zuerst die Klammer.', ZEICHEN, 'UND = Zweidruckventil, ODER = Wechselventil.', `${GL[p.i].s[2].n} steht nicht in der Klammer. Es geht direkt auf –KH2.`],
     loesung: (p) => {
-      const g = GL[p.i], [a, b, c] = g.s.map((q) => q.n), t = (u: boolean) => (u ? 'UND = Zweidruckventil' : 'ODER = Wechselventil');
-      return [`Klammer: ${a} ${g.u1 ? '∧' : '∨'} ${b} → ${t(g.u1)} am Platz –KH1.`, `Danach ${g.u2 ? '∧' : '∨'} ${c} → ${t(g.u2)} am Platz –KH2.`, 'Der Ausgang von –KH1 ist ein Zwischenresultat. Er geht auf einen Eingang von –KH2.', 'Der Ausgang von –KH2 ist das Signal 14. Bei 1 fährt der Zylinder aus.', ZEICHEN];
+      const g = GL[p.i], [a, b, c] = g.s.map((q) => q.n), t = (u: boolean) => (u ? 'UND = Zweidruckventil' : 'ODER = Wechselventil'), z = (u: boolean) => (p.s === 'tb' ? (u ? '*' : '+') : u ? '∧' : '∨');
+      return [`Klammer: ${a} ${z(g.u1)} ${b} → ${t(g.u1)} am Platz –KH1.`, `Danach ${z(g.u2)} ${c} → ${t(g.u2)} am Platz –KH2.`, 'Der Ausgang von –KH1 ist ein Zwischenresultat. Er geht auf einen Eingang von –KH2.', 'Der Ausgang von –KH2 ist das Signal 14. Bei 1 fährt der Zylinder aus.', ZEICHEN];
     },
     loesungsbild: (p) => zustandsbild(glPlan(GL[p.i]), [{ druecke: GL[p.i].u2 ? GL[p.i].s.map((q) => q.n) : GL[p.i].u1 ? ['–BG1', '–BG2'] : ['–SJ1'] }], { titel: 'Ein Fall mit A = 1: orange = unter Druck' }),
   }),
@@ -292,7 +296,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb13', karte: 'verknuepfung', stufe: 3, familie: 'kette', src: `${RB('109')}, ${FK('566')}`,
     title: 'Zwei Startstellen, ein Schutzgitter',
     gen: () => ({ o: mische(4) }),
-    text: () => 'Eine Einpressvorrichtung kann man von links (–SJ1) <b>oder</b> von rechts (–SJ2) starten. Der Zylinder darf aber nur ausfahren, <b>wenn das Schutzgitter zu ist</b>. Das geschlossene Gitter drückt auf die Rolle von –BG1. Lässt du den Taster los, fährt der Zylinder ein.<br>a) <b>Wähle beide Bauteile und verbinde den Plan.</b> b) Der Zylinder fährt aus. Da öffnet jemand das Gitter. Was passiert?',
+    text: () => 'Eine Einpressvorrichtung kann man von links (–SJ1) <b>oder</b> von rechts (–SJ2) starten. Der Zylinder darf aber nur ausfahren, <b>wenn das Schutzgitter zu ist</b>. Das geschlossene Gitter drückt auf die Rolle von –BG1. Lässt du den Taster los, fährt der Zylinder ein.<br>a) <b>Wähle beide Bauteile und verbinde den Plan.</b><br>b) Der Zylinder fährt aus. Da öffnet jemand das Gitter. Was passiert?',
     asks: (p) => [
       schaltplan(presse),
       wahl('b) Gitter wird geöffnet', p.o, 'Signal 14 fällt weg, der Zylinder fährt ein.', [
@@ -302,37 +306,37 @@ export const AUFGABEN: Task[] = [
       ]),
     ],
     tipps: () => ['Schreibe den Auftrag als Satz mit UND und ODER. Was gehört in eine Klammer?', '(–SJ1 ODER –SJ2) UND –BG1. Die Klammer kommt zuerst.', '–KH1 = Wechselventil für die zwei Taster. –KH2 = Zweidruckventil für Start und Gitter.'],
-    loesung: () => [`Gleichung: ${eq(`${schrift(presseX)} = A`)}`, '–KH1 fasst die zwei Startstellen zusammen: ODER = Wechselventil.', '–KH2 verknüpft Start und Gitter: UND = Zweidruckventil. Der Ausgang geht an 14.', 'b) Ist das Gitter offen, gibt –BG1 keine Luft mehr. –KH2 sperrt, die Feder schaltet –QM1 zurück, der Zylinder fährt ein.', 'Warnung: Ein Schutzgitter an einer echten Presse braucht geprüfte Sicherheitsbauteile. Dieser Plan zeigt nur die Logik.'],
+    loesung: () => [`Gleichung: ${eq(gleichung(presseX, 'rb'))}<br>${ZEICHEN}`, '–KH1 fasst die zwei Startstellen zusammen: ODER = Wechselventil.', '–KH2 verknüpft Start und Gitter: UND = Zweidruckventil. Der Ausgang geht an 14.', 'b) Ist das Gitter offen, gibt –BG1 keine Luft mehr. –KH2 sperrt, die Feder schaltet –QM1 zurück, der Zylinder fährt ein.', 'Warnung: Ein Schutzgitter an einer echten Presse braucht geprüfte Sicherheitsbauteile. Dieser Plan zeigt nur die Logik.'],
     loesungsbild: () => zustandsbild(presse, [{ druecke: ['–SJ2', '–BG1'] }], { titel: '–SJ2 gedrückt und Gitter zu: orange = unter Druck' }),
   }),
   task({
     id: 'pb14', karte: 'verknuepfung', stufe: 2, familie: 'bild', src: `${FK('558')}, ${RB('107')}`,
     title: 'Nur wenn die Kiste nicht voll ist',
-    gen: () => ({ o: mische(4) }),
-    text: () => 'Ein Zylinder schiebt Drehteile in eine Kiste, solange du –SJ1 drückst. Ist die Kiste voll, drücken die Teile auf die Rolle von –BG1. Dann darf der Zylinder <b>nicht mehr ausfahren</b>, auch wenn du –SJ1 drückst. Lässt du –SJ1 los, fährt er ein.<br>a) <b>Wähle das Rollenventil –BG1 und verbinde den Plan.</b> b) Welche Gleichung gehört zu diesem Plan? (betätigt = 1, A = 1: ausfahren)',
+    gen: () => ({ s: buch(), o: mische(4) }),
+    text: (p) => `Ein Zylinder schiebt Drehteile in eine Kiste, solange du –SJ1 drückst. Ist die Kiste voll, drücken die Teile auf die Rolle von –BG1. Dann darf der Zylinder <b>nicht mehr ausfahren</b>, auch wenn du –SJ1 drückst. Lässt du –SJ1 los, fährt er ein.<br>a) <b>Wähle das Rollenventil –BG1 und verbinde den Plan.</b><br>b) Welche Gleichung gehört zu diesem Plan? (betätigt = 1, A = 1: ausfahren; ${zeichen(p.s)})`,
     asks: (p) => {
-      const S = E('–SJ1'), G = E('–BG1');
+      const S = E('–SJ1'), G = E('–BG1'), t = (x: Ausdruck) => gleichung(x, p.s).replace('*', ' * ');
       return [
         schaltplan(nicht),
-        html(wahl('b) Gleichung', p.o, `${schrift(UND(S, NICHT(G)))} = A`, [
-          [`${schrift(UND(NICHT(S), G))} = A`, 'Hier steht der Strich über –SJ1. Dann würde der Zylinder ohne Druck auf den Taster ausfahren.'],
-          [`${schrift(ODER(S, NICHT(G)))} = A`, 'ODER: Dann würde der Zylinder schon ausfahren, wenn nur die Kiste nicht voll ist.'],
-          [`${schrift(UND(S, G))} = A`, 'Ohne Strich müsste die Kiste voll sein, damit der Zylinder ausfährt.'],
+        html(wahl('b) Gleichung', p.o, t(UND(S, NICHT(G))), [
+          [t(UND(NICHT(S), G)), 'Hier steht der Strich über –SJ1. Dann würde der Zylinder ohne Druck auf den Taster ausfahren.'],
+          [t(ODER(S, NICHT(G))), 'ODER: Dann würde der Zylinder schon ausfahren, wenn nur die Kiste nicht voll ist.'],
+          [t(UND(S, G)), 'Ohne Strich müsste die Kiste voll sein, damit der Zylinder ausfährt.'],
         ])),
       ];
     },
     tipps: () => ['Wann soll –BG1 Luft geben: bei freier oder bei gedrückter Rolle?', 'Das Signal muss umgekehrt sein: NICHT voll = Luft. Das macht ein Ventil mit Durchfluss-Ruhestellung.', 'Auf –KH1 (Zweidruckventil) kommen «Start» und «nicht voll». Ein Strich über dem Namen heisst NICHT.'],
-    loesung: () => ['–BG1 ist in Ruhe offen (Durchfluss-Ruhestellung). Rolle frei = Luft, Rolle gedrückt = keine Luft. Das ist NICHT.', '–KH1 verknüpft –SJ1 und das umgekehrte Signal von –BG1 mit UND.', 'Der Ausgang geht an 14. 4 an die Kolbenseite, 2 an die Stangenseite.', `b) ${eq(`${schrift(nichtX)} = A`)} ${ZEICHEN}`, 'Das ist auch sicherer: Fällt der Schlauch bei –BG1 ab, fehlt das Signal. Der Zylinder bleibt eingefahren.'],
+    loesung: (p) => ['–BG1 ist in Ruhe offen (Durchfluss-Ruhestellung). Rolle frei = Luft, Rolle gedrückt = keine Luft. Das ist NICHT.', '–KH1 verknüpft –SJ1 und das umgekehrte Signal von –BG1 mit UND.', 'Der Ausgang geht an 14. 4 an die Kolbenseite, 2 an die Stangenseite.', `b) ${eq(gleichung(nichtX, p.s).replace('*', ' * '))}<br>${ZEICHEN}`, 'Das ist auch sicher: Fällt der Schlauch bei –BG1 ab, fehlt das Signal. Der Zylinder bleibt eingefahren.'],
     loesungsbild: () => zustandsbild(nicht, [{ druecke: ['–SJ1'] }], { titel: '–SJ1 gedrückt, Kiste nicht voll: orange = unter Druck' }),
   }),
   task<P15>({
     id: 'pb15', karte: 'verknuepfung', stufe: 3, familie: 'umgekehrt', src: RB('108–109'),
     title: 'Vom Plan zur Gleichung',
-    gen: () => { const u1 = Math.random() < 0.5; return { u1, u2: !u1, nein: rng(0, 3, 1), o: mische(4) }; },
+    gen: () => { const u1 = Math.random() < 0.5; return { u1, u2: !u1, nein: rng(0, 3, 1), s: buch(), o: mische(4) }; },
     draw: (p) => planBild(dreiSignale(lese(p).s, p.u1, p.u2)),
-    text: () => `Ein Zylinder verriegelt eine Drehvorrichtung. Du findest nur noch den Schaltplan (betätigt = 1, A = 1: Zylinder fährt aus).<br>a) Welche Funktionsgleichung gehört dazu? b) Drei Taster ergeben 8 Kombinationen. Bei wie vielen ist der Zylinder ausgefahren?`,
+    text: (p) => `Ein Zylinder verriegelt eine Drehvorrichtung. Du findest nur noch den Schaltplan (betätigt = 1, A = 1: Zylinder fährt aus).<br>a) Welche Funktionsgleichung gehört dazu? (${zeichen(p.s)})<br>b) Drei Taster ergeben 8 Kombinationen. Bei wie vielen ist der Zylinder ausgefahren?`,
     asks: (p) => {
-      const g = lese(p), t = (x: Partial<P15>) => `${glText(lese({ ...p, ...x }))} = A`;
+      const g = lese(p), t = (x: Partial<P15>) => glText(lese({ ...p, ...x }), p.s);
       const anders = p.nein ? 0 : 3, n2 = p.nein ? (p.nein % 3) + 1 : 1;
       const zahl: NumAsk = { k: 'b) Anzahl', unit: '', v: belegungen(NAMEN3).filter((b) => wert(glAusdruck(g), b)).length, exakt: true, d: 0 };
       return [
@@ -347,7 +351,7 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Fange unten an: Welche zwei Signale treffen sich zuerst? Das gibt die Klammer.', 'Kugel = Wechselventil = ODER. Doppelkolben = Zweidruckventil = UND.', 'Schau bei jedem Taster das rechte Rechteck an: Geht der Pfeil von 1 nach 2, ist er in Ruhe offen = NICHT.', 'Für b) schreibe alle 8 Zeilen von 000 bis 111 auf und rechne jede aus.'],
     loesung: (p) => {
       const g = lese(p), x = glAusdruck(g), an = belegungen(NAMEN3).filter((b) => wert(x, b));
-      return [`–KH1 ist ein ${p.u1 ? 'Zweidruckventil (UND)' : 'Wechselventil (ODER)'}, –KH2 ein ${p.u2 ? 'Zweidruckventil (UND)' : 'Wechselventil (ODER)'}.`, p.nein ? `–SJ${p.nein} ist in Ruhe offen: NICHT, also ein Strich über dem Namen.` : 'Alle Taster sind in Ruhe gesperrt: kein NICHT.', `a) ${eq(`${glText(g)} = A`)} ${ZEICHEN}`, `b) A = 1 bei –SJ1 –SJ2 –SJ3 = ${an.map((b) => NAMEN3.map((n) => b[n]).join('')).join(', ')}. Das sind ${an.length} Kombinationen.`];
+      return [`–KH1 ist ein ${p.u1 ? 'Zweidruckventil (UND)' : 'Wechselventil (ODER)'}, –KH2 ein ${p.u2 ? 'Zweidruckventil (UND)' : 'Wechselventil (ODER)'}.`, p.nein ? `–SJ${p.nein} ist in Ruhe offen: NICHT, also ein Strich über dem Namen.` : 'Alle Taster sind in Ruhe gesperrt: kein NICHT.', `a) ${eq(glText(g, p.s))}<br>${ZEICHEN}`, `b) A = 1 bei –SJ1 –SJ2 –SJ3 = ${an.map((b) => NAMEN3.map((n) => b[n]).join('')).join(', ')}. Das sind ${an.length} Kombinationen.`];
     },
     loesungsbild: (p) => { const b = erste(p), an = NAMEN3.filter((n) => b[n]); return zustandsbild(dreiSignale(lese(p).s, p.u1, p.u2), an.length ? [{ druecke: an }] : [], { titel: `Ein Fall mit A = 1: ${an.length ? `${an.join(' und ')} gedrückt` : 'kein Taster gedrückt'}` }); },
   }),
@@ -355,7 +359,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb16', karte: 'verknuepfung', stufe: 3, familie: 'kette', knobel: true, src: RB('113, Nr. 4'),
     title: 'Gitterabsperrung von zwei Stellen',
     gen: () => ({ o: mische(4) }),
-    text: () => 'Ein Zylinder senkt ein Absperrgitter: ausgefahren = Gitter unten. Du tippst <b>kurz</b> auf –SJ1 <b>oder</b> –SJ2, dann senkt sich das Gitter ganz und bleibt unten. Der Start geht nur, wenn das Gitter ganz oben ist (Rolle –BG1 gedrückt). Tippst du kurz auf –SJ3 <b>oder</b> –SJ4, geht das Gitter wieder hoch. Heben hat Vorrang. –QM1 hat eine Feder: Fällt die Steuerluft aus, geht das Gitter von selbst hoch. Im Plan sind alle Ventile unbetätigt gezeichnet.<br>a) –SJ3 und –SJ4 sollen beide das Signal 14 unterbrechen können. Wie baut man sie ein? b) <b>Wähle die Bauteile und verbinde den Plan.</b>',
+    text: () => 'Ein Zylinder senkt ein Absperrgitter: ausgefahren = Gitter unten. Du tippst <b>kurz</b> auf –SJ1 <b>oder</b> –SJ2, dann senkt sich das Gitter ganz und bleibt unten. Der Start geht nur, wenn das Gitter ganz oben ist (Rolle –BG1 gedrückt). Tippst du kurz auf –SJ3 <b>oder</b> –SJ4, geht das Gitter wieder hoch. Heben hat Vorrang. –QM1 hat eine Feder: Fällt die Steuerluft aus, geht das Gitter von selbst hoch. Im Plan sind alle Ventile unbetätigt gezeichnet.<br>a) –SJ3 und –SJ4 sollen beide das Signal 14 unterbrechen können. Wie baut man sie ein?<br>b) <b>Wähle die Bauteile und verbinde den Plan.</b>',
     asks: (p) => [
       wahl('a) –SJ3 und –SJ4', p.o, 'in Reihe, beide in Ruhe offen', [
         ['in Reihe, beide in Ruhe gesperrt', 'Dann käme das Signal nur durch, solange man beide drückt.'],
@@ -365,7 +369,7 @@ export const AUFGABEN: Task[] = [
       schaltplan(gitter),
     ],
     tipps: () => ['Du lässt –SJ1 los. Woher kommt danach die Luft für 14? Suche eine Leitung, die Luft hat, solange das Gitter unten ist.', 'Selbsthaltung: Zweige bei Anschluss 4 von –QM1 ab und führe die Luft auf –KH2 zurück.', 'Weg des Startsignals: –KH1 → –BG1 → –KH2 → –SJ3 → –SJ4 → 14.', '–KH1: eine Startstelle genügt. –KH2: Start oder Haltung genügt.'],
-    loesung: () => ['a) In Reihe und in Ruhe offen: Jeder Druck auf –SJ3 oder –SJ4 unterbricht das Signal.', '–KH1 (Wechselventil) fasst –SJ1 und –SJ2 zusammen. –BG1 liegt in Reihe dahinter: Start nur, wenn das Gitter oben ist.', '–KH2 (Wechselventil) lässt das Startsignal oder die Haltung durch. Die Haltung kommt von Anschluss 4.', 'Danach geht das Signal durch –SJ3 und –SJ4 an 14.', `Gleichung, H = Haltung von Anschluss 4: ${eq(`(((–SJ1 ∨ –SJ2) ∧ –BG1) ∨ H) ∧ ${schrift(NICHT(E('–SJ3')))} ∧ ${schrift(NICHT(E('–SJ4')))} = A`)}`, 'Warnung: Ein Gitter, das sich senkt, kann Personen einklemmen. In echt braucht es dazu Schutzeinrichtungen.'],
+    loesung: () => ['a) In Reihe und in Ruhe offen: Jeder Druck auf –SJ3 oder –SJ4 unterbricht das Signal.', '–KH1 (Wechselventil) fasst –SJ1 und –SJ2 zusammen. –BG1 liegt in Reihe dahinter: Start nur, wenn das Gitter oben ist.', '–KH2 (Wechselventil) lässt das Startsignal oder die Haltung durch. Die Haltung kommt von Anschluss 4.', 'Danach geht das Signal durch –SJ3 und –SJ4 an 14.', `Gleichung (H = Haltung von Anschluss 4):<br>${eq(`(((–SJ1 ∨ –SJ2) ∧ –BG1) ∨ H) ∧ ${schrift(NICHT(E('–SJ3')))} ∧ ${schrift(NICHT(E('–SJ4')))} = A`)}`, 'Warnung: Ein Gitter, das sich senkt, kann Personen einklemmen. In echt braucht es dazu Schutzeinrichtungen.'],
     loesungsbild: () => zustandsbild(gitter, [{ tippe: ['–SJ1'] }], { titel: 'Nach kurzem Druck auf –SJ1: Die Haltung hält das Gitter unten' }),
   }),
 ];

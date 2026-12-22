@@ -186,7 +186,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb3', karte: 'grund', stufe: 1, familie: 'bild', src: FK('565'),
     title: 'Doppeltwirkend direkt steuern',
     gen: () => ({ bet: pick(['hebel', 'pedal'] as Antrieb[]), o: mische(4) }),
-    text: (p) => `Eine Bohrvorrichtung spannt das Werkstück mit einem doppeltwirkenden Zylinder. Das 5/2-Wegeventil –SJ1 hat ${p.bet === 'hebel' ? 'einen Handhebel' : 'ein Pedal'}. Solange du ${p.bet === 'hebel' ? 'den Hebel' : 'das Pedal'} betätigst, ist der Zylinder ausgefahren und spannt. Lässt du los, fährt er ein.<br>a) <b>Verbinde den Plan.</b> b) Niemand betätigt –SJ1. Welche Seite des Zylinders steht unter Druck?`,
+    text: (p) => `Eine Bohrvorrichtung spannt das Werkstück mit einem doppeltwirkenden Zylinder. Das 5/2-Wegeventil –SJ1 hat ${p.bet === 'hebel' ? 'einen Handhebel' : 'ein Pedal'}. Solange du ${p.bet === 'hebel' ? 'den Hebel' : 'das Pedal'} betätigst, ist der Zylinder ausgefahren und spannt. Lässt du los, fährt er ein.<br>a) <b>Verbinde den Plan.</b><br>b) Niemand betätigt –SJ1. Welche Seite des Zylinders steht unter Druck?`,
     asks: (p) => [
       schaltplan(direktDw(p.bet)),
       wahl('b) Unter Druck in Ruhe', p.o, 'die Stangenseite', [
@@ -203,7 +203,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb4', karte: 'grund', stufe: 2, familie: 'bild', src: FK('565'),
     title: 'Taster, Stellglied, Zylinder',
     gen: () => ({ dw: Math.random() < 0.5, o: mische(4) }),
-    text: (p) => `${p.dw ? 'Ein doppeltwirkender Zylinder schiebt Bretter aus einem Magazin.' : 'Ein einfachwirkender Zylinder wirft fertige Teile aus einer Form.'} Der Taster –SJ1 sitzt am Bedienpult, 6 m entfernt. Darum schaltet er nur das Stellglied –QM1. Solange du –SJ1 drückst, ist der Zylinder ausgefahren. Lässt du los, fährt er ein.<br>a) <b>Verbinde den Plan.</b> b) Warum steuert –SJ1 den Zylinder nicht direkt?`,
+    text: (p) => `${p.dw ? 'Ein doppeltwirkender Zylinder schiebt Bretter aus einem Magazin.' : 'Ein einfachwirkender Zylinder wirft fertige Teile aus einer Form.'} Der Taster –SJ1 sitzt am Bedienpult, 6 m entfernt. Darum schaltet er nur das Stellglied –QM1. Solange du –SJ1 drückst, ist der Zylinder ausgefahren. Lässt du los, fährt er ein.<br>a) <b>Verbinde den Plan.</b><br>b) Warum steuert –SJ1 den Zylinder nicht direkt?`,
     asks: (p) => [
       schaltplan(indirekt(p.dw)),
       wahl('b) Grund', p.o, 'Zum Pult genügt eine dünne Steuerleitung.', [
@@ -217,12 +217,12 @@ export const AUFGABEN: Task[] = [
     loesungsbild: (p) => zustandsbild(indirekt(p.dw), [{ druecke: ['–SJ1'] }], { titel: '–SJ1 gedrückt: orange = unter Druck' }),
   }),
   task({
-    id: 'pb5', karte: 'grund', stufe: 2, familie: 'bild', src: FK('573–574'),
+    id: 'pb5', karte: 'grund', stufe: 2, familie: 'bild', src: FK('574, 576'),
     title: 'Kurz drücken genügt',
     gen: () => ({ auf: Math.random() < 0.5, o: mische(4) }),
     text: (p) => `${p.auf
       ? 'Ein Zylinder drückt eine Dachluke auf: ausgefahren = Luke offen. –SJ1 öffnet die Luke, –SJ2 schliesst sie.'
-      : 'Ein Zylinder schiebt die Tür einer Fräsmaschine zu: ausgefahren = Tür geschlossen. –SJ1 schliesst die Tür, –SJ2 öffnet sie.'} Du drückst nur <b>kurz</b>. ${p.auf ? 'Die Luke' : 'Die Tür'} fährt trotzdem ganz in die Endlage und bleibt dort, bis der andere Taster gedrückt wird.<br>a) <b>Verbinde den Plan.</b> b) –SJ1 ist gedrückt, der Zylinder ist ausgefahren. Jetzt drückt jemand <b>zusätzlich –SJ2</b>. Was passiert?`,
+      : 'Ein Zylinder schiebt die Tür einer Fräsmaschine zu: ausgefahren = Tür geschlossen. –SJ1 schliesst die Tür, –SJ2 öffnet sie.'} Du drückst nur <b>kurz</b>. ${p.auf ? 'Die Luke' : 'Die Tür'} fährt trotzdem ganz in die Endlage und bleibt dort, bis der andere Taster gedrückt wird.<br>a) <b>Verbinde den Plan.</b><br>b) –SJ1 ist gedrückt, der Zylinder ist ausgefahren. Jetzt drückt jemand <b>zusätzlich –SJ2</b>. Was passiert?`,
     asks: (p) => [
       schaltplan(impuls),
       wahl('b) –SJ2 zusätzlich', p.o, '–QM1 bleibt, wie es ist.', [
@@ -240,7 +240,7 @@ export const AUFGABEN: Task[] = [
     title: 'Feder oder Impuls: der Vergleich',
     gen: () => ({ i: pick([0, 0, 1, 2]), mono: Math.random() < 0.5, o: mische(4), q: mische(4) }),
     draw: () => planBild(vergleich),
-    text: (p) => `Zwei Spannstellen hängen am gleichen Taster –SJ1. Links schaltet –QM1, rechts –QM2. Am Anfang sind beide Zylinder eingefahren. ${ABLAUF[p.i].text}<br>a) Wie stehen die Zylinder am Schluss? b) Welches Ventil ist <b>${p.mono ? 'monostabil' : 'bistabil'}</b>, und warum?`,
+    text: (p) => `Zwei Spannstellen hängen am gleichen Taster –SJ1. Links schaltet –QM1, rechts –QM2. Am Anfang sind beide Zylinder eingefahren. ${ABLAUF[p.i].text}<br>a) Wie stehen die Zylinder am Schluss?<br>b) Welches Ventil ist <b>${p.mono ? 'monostabil' : 'bistabil'}</b>, und warum?`,
     asks: (p) => {
       const z = ende(vergleich, ABLAUF[p.i].schritte), a = z.get('–MM1')!, b = z.get('–MM2')!;
       const andere = ([[0, 0], [0, 1], [1, 0], [1, 1]] as const).filter(([x, y]) => x !== a || y !== b);
@@ -265,7 +265,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb7', karte: 'grund', stufe: 2, familie: 'umgekehrt', src: FK('565'),
     title: 'In Ruhe ausgefahren',
     gen: () => ({ i: pick([0, 1]), o: mische(4) }),
-    text: (p) => `${RUHE[p.i].sit} Lässt du los, fährt er wieder aus.<br>a) <b>Verbinde den Plan.</b> b) Die Steuerleitung zwischen –SJ1 und –QM1 ist abgerissen. Du drückst –SJ1. Was passiert?`,
+    text: (p) => `${RUHE[p.i].sit} Lässt du los, fährt er wieder aus.<br>a) <b>Verbinde den Plan.</b><br>b) Die Steuerleitung zwischen –SJ1 und –QM1 ist abgerissen. Du drückst –SJ1. Was passiert?`,
     asks: (p) => [
       schaltplan(ruheAus),
       wahl('b) Steuerleitung ab', p.o, RUHE[p.i].gut, [
@@ -283,7 +283,7 @@ export const AUFGABEN: Task[] = [
     title: 'Welches Stellglied fehlt?',
     gen: () => ({ i: pick([0, 1, 2, 3]), o: mische(4), q: mische(4) }),
     draw: (p) => ohneStellglied(wahlPlan(STELL[p.i].dw, STELL[p.i].imp)),
-    text: (p) => `${STELL[p.i].sit} Im Plan fehlt das Stellglied –QM1.<br>a) Welches Ventil gehört an den Platz? b) Woran siehst du, ob es ein 3/2- oder ein 5/2-Wegeventil sein muss?`,
+    text: (p) => `${STELL[p.i].sit} Im Plan fehlt das Stellglied –QM1.<br>a) Welches Ventil gehört an den Platz?<br>b) Woran siehst du, ob es ein 3/2- oder ein 5/2-Wegeventil sein muss?`,
     asks: (p) => {
       const { dw, imp } = STELL[p.i];
       const w1 = dw ? 'Der Zylinder hat zwei Anschlüsse. Ein 3/2-Wegeventil hat nur einen Arbeitsanschluss.' : 'Der Zylinder hat nur einen Anschluss. Ein 5/2-Wegeventil hat zwei Arbeitsanschlüsse.';
