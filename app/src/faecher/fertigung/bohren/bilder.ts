@@ -3,15 +3,15 @@
 import { blatt, C, el, geschw, gross, kraft, line, massH, mittellinie, ref, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
-const WZ = '#c9a227'; // Bohrer (HSS, goldene TiN-Schicht)
-const WZR = '#7a5c00'; // Kontur des Bohrers
-const NUT = '#8f7316'; // Spannut (dunkler)
+export const WZ = '#c9a227'; // Bohrer (HSS, goldene TiN-Schicht)
+export const WZR = '#7a5c00'; // Kontur des Bohrers
+export const NUT = '#8f7316'; // Spannut (dunkler)
 const NEU = '#f4d9b0'; // Span
 const RAD = Math.PI / 180;
 
-const poly = (s: S, pts: [number, number][], fill: string, a: Record<string, string | number> = {}) =>
+export const poly = (s: S, pts: [number, number][], fill: string, a: Record<string, string | number> = {}) =>
   s.append(el('polygon', { points: pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': 1.6, ...a }));
-const pfad = (s: S, d: string, a: Record<string, string | number> = {}) => s.append(el('path', { d, fill: 'none', ...a }));
+export const pfad = (s: S, d: string, a: Record<string, string | number> = {}) => s.append(el('path', { d, fill: 'none', ...a }));
 /** Konvexes Vieleck auf ein Rechteck zuschneiden (Sutherland-Hodgman). */
 function rechteckSchnitt(pts: [number, number][], x0: number, x1: number, y0: number, y1: number): [number, number][] {
   const kante = (inn: (p: [number, number]) => boolean, schnitt: (a: [number, number], b: [number, number]) => [number, number]) => {
@@ -30,18 +30,18 @@ function rechteckSchnitt(pts: [number, number][], x0: number, x1: number, y0: nu
 }
 
 /** Drehsinn rechts (von oben im Uhrzeigersinn, vorne also nach links) als oranger Ellipsenbogen um eine senkrechte Achse bei (x, y). */
-function drehsinn(s: S, x: number, y: number, rx: number, label?: string) {
+export function drehsinn(s: S, x: number, y: number, rx: number, label?: string) {
   pfad(s, `M ${x + rx} ${y} A ${rx} 12 0 0 1 ${x - rx} ${y}`, { stroke: C.V, 'stroke-width': 2.6, 'marker-end': ref(s, 'V') });
   if (label) txt(s, x + rx + 8, y + 8, label, { fill: C.V, 'font-weight': 600 });
 }
 
 /** Senkrechte Massketten-Strecke mit Pfeilen und waagrechter Beschriftung daneben. */
-function strecke(s: S, x: number, y1: number, y2: number, label: string, links = false, farbe: string = C.L) {
+export function strecke(s: S, x: number, y1: number, y2: number, label: string, links = false, farbe: string = C.L) {
   line(s, x, y1, x, y2, { stroke: farbe, 'stroke-width': 1.6, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
   txt(s, links ? x - 8 : x + 8, (y1 + y2) / 2 + 6, label, { fill: farbe, 'font-weight': 600, 'text-anchor': links ? 'end' : 'start' });
 }
 /** Waagrechte Hilfslinie (schmal, grau). */
-const hilf = (s: S, x1: number, x2: number, y: number) => line(s, x1, y, x2, y, { stroke: C.GRAU, 'stroke-width': 1 });
+export const hilf = (s: S, x1: number, x2: number, y: number) => line(s, x1, y, x2, y, { stroke: C.GRAU, 'stroke-width': 1 });
 
 export interface BohrerZeichnung { cx: number; top: number; R: number; len: number; sigma: number; drall: number; schaft?: number }
 

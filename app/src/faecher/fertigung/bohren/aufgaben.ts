@@ -21,12 +21,12 @@ const FK = (s: string) => `Fachkunde Metall S. ${s}`;
 
 // ---------- Helfer ----------
 /** Zahlenantwort. Kleine Werte unter 1 zeigen mindestens 3 Stellen (z. B. t_h = 0,315 min). */
-const num = (k: string, unit: string, val: number, d?: number, tol?: number): NumAsk => ({ k, unit, v: val, ...(d !== undefined ? { d: Math.abs(val) < 1 && d < 3 ? 3 : d } : {}), ...(tol ? { tol } : {}) });
+export const num = (k: string, unit: string, val: number, d?: number, tol?: number): NumAsk => ({ k, unit, v: val, ...(d !== undefined ? { d: Math.abs(val) < 1 && d < 3 ? 3 : d } : {}), ...(tol ? { tol } : {}) });
 /** fmt mit mindestens 3 Stellen bei Werten unter 1 (passend zu num). */
-const fz = (x: number, d = 2) => fmt(x, Math.abs(x) < 1 && d < 3 ? 3 : d);
+export const fz = (x: number, d = 2) => fmt(x, Math.abs(x) < 1 && d < 3 ? 3 : d);
 const ganz = (k: string, val: number, unit = ''): NumAsk => ({ k, unit, v: val, exakt: true, d: 0 });
 /** Fehlwerte ohne solche, die zu nahe am richtigen Wert liegen oder doppelt sind. */
-function fehlerOhneGleiche(asks: Ask[], liste: Fehler[]): Fehler[] {
+export function fehlerOhneGleiche(asks: Ask[], liste: Fehler[]): Fehler[] {
   const raus: Fehler[] = [];
   for (const fe of liste) {
     const a = asks[fe.ask] as NumAsk;

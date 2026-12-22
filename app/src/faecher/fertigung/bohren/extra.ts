@@ -1,6 +1,7 @@
 // Einträge für «Nachschlagen» und deren Bilder zum Kapitel «Bohren, Senken, Reiben» (Paket P43). Eigene Worte, nur Zahlenwerte aus den Büchern.
 import type { Wissen } from '../../../core/types';
 import * as B from './bilder';
+import * as G from './gewinde-bilder';
 
 const w = (id: string, thema: string, art: Wissen['art'], titel: string, text: string, quelle: string, o: Partial<Wissen> = {}): Wissen => ({
   id: `bo-${id}`, thema, art, titel, text, kapitel: 'bohren', quelle: `${quelle}, 11.12.2026`, datum: '2026-12-11', ...o,
@@ -8,7 +9,8 @@ const w = (id: string, thema: string, art: Wissen['art'], titel: string, text: s
 const RB = (s: string) => `Rechenbuch Metall S. ${s}`;
 const TB = (s: string) => `Tabellenbuch Metall S. ${s}`;
 const FK = (s: string) => `Fachkunde Metall S. ${s}`;
-const T1 = 'Bohren: Werkzeug', T2 = 'Bohren: Rechnen', T3 = 'Senken und Reiben';
+const T1 = 'Bohren: Werkzeug', T2 = 'Bohren: Rechnen', T3 = 'Senken und Reiben', T4 = 'Gewinde und Tiefbohren';
+const D22 = '2026-12-22';
 
 export const WISSEN: Wissen[] = [
   w('teile', T1, 'begriff', 'Spiralbohrer: Teile', 'Schaft (wird gespannt), Spannuten (führen die Späne ab), Führungsfasen (führen in der Bohrung), zwei Hauptschneiden an der Spitze, Querschneide in der Mitte (quetscht nur). Der Bohrer wird zum Schaft hin leicht dünner (0,02 … 0,08 mm auf 100 mm), damit die Fasen weniger reiben.', FK('145'), { bild: 'bo-bohrer' }),
@@ -23,6 +25,13 @@ export const WISSEN: Wissen[] = [
   w('reiben', T3, 'begriff', 'Reiben', 'Aufbohren mit dünnem Span für Passbohrungen (bis IT6, Fachkunde bis IT5). Reibahle: Anschnitt (spant), Führung (Mass und Oberfläche), Hals, Schaft. Gerade Zähnezahl zum Messen, ungleiche Teilung gegen Rattern. Gerade Nuten für Grundlöcher und harte Werkstoffe, Linksdrall für Durchgangsbohrungen und unterbrochene Bohrungen. Handreibahle: langer Anschnitt. Maschinenreibahle: kurzer Anschnitt.', `${FK('154–155')}, ${TB('343')}`, { bild: 'bo-reibahle' }),
   w('reibzugabe', T3, 'merksatz', 'Reibzugabe und Schnittdaten', 'Reibzugabe am Durchmesser: Stahl 0,2 mm (bis 20 mm), 0,3 mm (darüber); NE-Metalle 0,3 bzw. 0,4 mm. v_c etwa halb so gross wie beim Bohren (Baustahl HSS 10 … 12 m/min). Arbeitsfolge: anbohren, vorbohren, Fase senken, reiben.', `${TB('347')}, ${FK('154')}`),
   w('verweis', T1, 'merksatz', 'Mehr zum Bohren in anderen Fächern', 'Gewindekernloch und Gewindefreistich: Zeichnungstechnik › Gewinde. Zentrierbohrungen: Zeichnungstechnik › Werkstückelemente. Lochkreis berechnen: Mathematik. Gemeinsame Formeln (n, v_c, k_c, t_h): Fertigungstechnik › Drehen.', 'Lernwerkstatt'),
+  w('gewindebohren', T4, 'merksatz', 'Gewinde bohren: Ablauf', '1. Kernloch bohren (d − P, nie kleiner). 2. Mit 90° ansenken: Der Gewindebohrer schneidet besser an, die äusseren Gänge werden nicht herausgedrückt. 3. Gewinde bohren, Vorschub je Umdrehung = P. Von Hand bei langen Spänen immer wieder kurz zurückdrehen. Starr eingespannt auf der Maschine: Drehung und Vorschub synchronisieren.', `${FK('151')}, ${TB('344')}`, { formel: 'd_k = d − P', quelle: `${FK('151')}, ${TB('344')}, 22.12.2026`, datum: D22 }),
+  w('gewindesatz', T4, 'begriff', 'Handgewindebohrer-Satz', 'Regelgewinde: Vorschneider, Mittelschneider, Fertigschneider. Erst der Fertigschneider schneidet das Gewinde ganz aus. Feingewinde und Whitworth-Rohrgewinde: nur Vor- und Fertigschneider, weil die Gewindetiefe kleiner ist. Maschinengewindebohrer: ein Schnitt.', FK('152'), { bild: 'bo-satz', quelle: `${FK('152')}, 22.12.2026`, datum: D22 }),
+  w('grundloch', T4, 'formel', 'Grundloch mit Gewinde', 'Lochtiefe ohne Spitze t = b + e_1. Gewindeauslauf e_1: M5 4,2 · M6 5,1 · M8 6,2 · M10 7,3 · M12 8,3 · M16 9,3 mm. Kurzer Auslauf e_2 ≈ 0,625 · e_1, langer e_3 ≈ 1,6 · e_1. Die Bohrspitze (0,3 · d_k) kommt dazu.', TB('90'), { formel: 't = b + e_1', bild: 'bo-grundloch', quelle: `${TB('90')}, 22.12.2026`, datum: D22 }),
+  w('gewindeformen', T4, 'merksatz', 'Gewindeformen', 'Spanlos: Der Werkstoff wird verdrängt und fliesst in die Zahnlücken. Die Fasern bleiben ganz, das Gewinde wird fester. Bedingungen: R_m bis 1200 N/mm², Bruchdehnung mindestens 8 %, Steigung bis 6 mm, grösser vorbohren, 1,5- bis 2-fache Antriebsleistung.', `${TB('344')}, ${FK('152')}`, { bild: 'bo-fasern', quelle: `${TB('344')}, ${FK('152')}, 22.12.2026`, datum: D22 }),
+  w('gewindefraesen', T4, 'merksatz', 'Gewindefräsen', 'Kernloch bohren, 90° ansenken, eintauchen, 180°-Einfahrschleife, Helix (ein Umlauf = P), 180°-Ausfahrschleife, ausfahren. Vorteile: Mass einstellbar, Werkzeugbruch gibt nicht gleich Ausschuss, kleine Antriebsleistung, Rechts- und Linksgewinde mit einem Werkzeug, kurze Späne.', TB('344'), { bild: 'bo-fraesweg', quelle: `${TB('344')}, 22.12.2026`, datum: D22 }),
+  w('tiefbohren', T4, 'begriff', 'Tiefbohrverfahren', 'Einlippenbohrer: eine Schneide, Kühlschmierstoff innen hin, Späne aussen in der Nut zurück. BTA: Kühlschmierstoff aussen am Rohr hin, Späne im Rohr zurück (⌀6 … 1500 mm). Zweirohrsystem: hin zwischen den Rohren, zurück im inneren Rohr. Anbohren mit Bohrbuchse oder Pilotbohrung. Bohrtiefe bis 100 · D mit wenig Verlauf.', `${FK('150')}, ${TB('343')}`, { bild: 'bo-tiefbohren', quelle: `${FK('150')}, ${TB('343')}, 22.12.2026`, datum: D22 }),
+  w('aufbohren', T4, 'begriff', 'Aufbohren', 'Vorgebohrte, gegossene oder gestanzte Löcher vergrössern. Verbessert Mass, Form, Lage und Oberfläche. Für den Aufbohrer (Spiralsenker) muss das Loch mindestens 70 % seines Durchmessers haben. v_c und f wie beim Bohren mit HSS.', FK('149'), { formel: 'd_vor ≥ 0,7 · D', bild: 'bo-aufbohren', quelle: `${FK('149')}, 22.12.2026`, datum: D22 }),
 ];
 
 export const BILDER: Record<string, () => SVGSVGElement> = {
@@ -32,4 +41,10 @@ export const BILDER: Record<string, () => SVGSVGElement> = {
   'bo-bohrung': () => B.bohrung({ ls: 'l_s', la: 'l_a', l: 'l', lu: 'l_u', L: 'L', f: 'f', n: 'n' }),
   'bo-senken': () => B.senken('planeinsenken', { l: 'l', la: 'l_a' }),
   'bo-reibahle': () => B.reibahle({ hand: true }),
+  'bo-satz': () => G.satz(['vor', 'mittel', 'fertig'], true),
+  'bo-grundloch': () => G.grundloch({ m: 'M', b: 'b', e: 'e₁', sp: '0,3 · d_k' }),
+  'bo-fasern': () => G.fasern(false, true),
+  'bo-fraesweg': () => G.fraesweg(['ein', 'schleife', 'helix', 'aus']),
+  'bo-tiefbohren': () => G.tiefbohren('einlippen'),
+  'bo-aufbohren': () => G.aufbohren({ D: 'D', vor: 'd_vor' }),
 };
