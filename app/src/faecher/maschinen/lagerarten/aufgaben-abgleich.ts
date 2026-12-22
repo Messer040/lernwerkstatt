@@ -1,5 +1,5 @@
 // Abgleich P29 (11.12.2026): Lager mit Fachkunde Metall S. 446–457, Tabellenbuch S. 270–282 (Fotos S. 124 und 280)
-// und Normen-Auszug S. 283–290. Schwerpunkt Klausur 2 «Lager» (Note 5,0): Lager im Schnitt mit Kräften,
+// und Normen-Auszug S. 283–290. Schwerpunkt Klausur 2 «Lager»: Lager im Schnitt mit Kräften,
 // Tabelle Bronze-Gleitlager / Rillenkugellager, Fest- und Loslager mit axialer Sicherung beider Ringe.
 // Eigene Formulierungen, Buchbeispiele als Startwerte (Test: tests/lager-buch.test.ts).
 import { task, type Begriff, type Task } from '../../../core/types';

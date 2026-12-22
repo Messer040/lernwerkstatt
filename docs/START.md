@@ -17,13 +17,14 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 
 | Nr. | Paket | Warum | Status |
 |---|---|---|---|
-| S1 | Probeklausuren Passungen und Ansichten/Schnitte | Teilprüfung Zeichnungstechnik | in Arbeit (22.12. 12:10, Chat «LW S1 Klausuren Passungen+Ansichten») |
+| S1 | Probeklausuren Passungen und Ansichten/Schnitte | Teilprüfung Zeichnungstechnik | erledigt 22.12. (geprüft) |
 | S2 | Probeklausuren Normbezeichnungen und Zeichnungslesen | Teilprüfung, Klasse ist bei TopDesign Kap. 9 | erledigt 22.12. (geprüft) |
-| S3 | Lager im Schnitt erkennen und beurteilen | schwächste Note bisher | in Arbeit (22.12. 12:12, Chat «LW S3 Lager im Schnitt (2 Agenten)») |
+| S3 | Lager im Schnitt erkennen und beurteilen | schwächste Note bisher | erledigt 22.12. (geprüft) |
 | S4 | Elektro: Schaltung selbst skizzieren, ρ Kupfer nach Tabellenbuch | Test Parallelschaltung nach den Ferien | in Arbeit (22.12. 12:13, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (10 Agenten)») |
 | S5 | Darstellende Geometrie (TopDesign Kap. 14–15) | evtl. Stoff bis zur Teilprüfung | in Arbeit (22.12. 12:26, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (10 Agenten)») |
 | S6 | Physik-Reste Druck und Leistung | Lücken aus dem Niveau-Check | in Arbeit (22.12. 12:26, Chat «LW S4+S5+S6 Elektro, Geometrie, Physik (10 Agenten)») |
-| S7 | GPS-Probeklausur (30 P) | Teilprüfung, neue GPS-Kapitel üben | offen |
+| S7 | GPS-Probeklausur (30 P) | Teilprüfung, neue GPS-Kapitel üben | erledigt 22.12. (geprüft) |
+| S8 | Fehlende Kanten in offenen Bohrungen (rund 17 Kapitel) | Bilder zeigen den Schnitt falsch, Teilprüfung | in Arbeit (22.12. 12:48, Chat «LW S8 Stirnkanten (3 Agenten)») |
 
 Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
 
@@ -67,3 +68,8 @@ Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
 - **Ordner:** `faecher/zeichnung/gps-zeichnung-lesen/klausur.ts`, Karte `klausur`, IDs `gpk1`–`gpk10`, 30 P.
 - **Inhalt:** gemischt aus `geotol`, `bezuege`, `position`, `gpslesen`, `gpsmaterial` (nur Ⓜ), `richtungort`: Symbole und Namen, Fläche oder Achse, Rahmen ausfüllen, Fehler finden, Positionsabweichung und Ⓜ rechnen, ISO 2768-mK. Nur Stoff, der im Normen-Auszug oder in TopDesign Kap. 8 (S. 121–144) steht, kein reiner Guide-Stoff.
 - **Muster und Test:** wie S1. Neue Teile zeichnen, keine Aufgabe doppeln.
+
+### S8 Fehlende Kanten in offenen Bohrungen
+- **Arbeitsliste:** `docs/STIRNKANTEN.md` (Regel, Funktionen, Aufgaben-IDs). Nur Bilder ändern, keine neuen Aufgaben.
+- **Ordner:** mehrere. Belegte Ordner laut LAUFEND.md auslassen und später nachholen. Gut teilbar auf 3 Agenten: Maschinen, Fertigung + GPS, übrige Zeichnung.
+- **Fertig, wenn** alle Punkte unter «Sicher» und «Schnittpfeil» abgehakt sind und jedes geänderte Bild per Screenshot geprüft ist.

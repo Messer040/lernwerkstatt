@@ -1,0 +1,43 @@
+# Arbeitsliste: fehlende Kanten in offenen Bohrungen (Paket S8)
+
+Gefunden 22.12.2026 beim Paket S1. `zeichnung/ansichten` und `passungen` sind korrigiert.
+
+**Regel (TB S. 74, TopDesign S. 49, NA Fig. 50/1):** Schneidet man ein hohles Teil längs, sieht man hinter der Schnittebene die halbe Bohrungskante. An jeder Stirnseite und an jedem Absatz der Bohrung läuft darum eine **breite Volllinie quer über die offene Bohrung**. Im Halbschnitt läuft sie bis zur Mittellinie.
+
+**Vorsicht:**
+- Steckt eine Welle in der Bohrung, verdeckt sie die Kante. Linie vor der Welle zeichnen oder nur bei leerer Bohrung.
+- Viele Funktionen bedienen mehrere Aufgaben: alle Varianten ansehen.
+- `gewinde` gw48/gw49 nicht anfassen: Dort fehlen die Kanten absichtlich (Fehlerbild).
+- Zeilennummern können sich verschieben. Vorher LAUFEND.md lesen: belegte Ordner auslassen.
+
+Pfade ab `app/src/faecher/`.
+
+## Sicher
+- [ ] `maschinen/kegel/bilder.ts`: `huelse` (kg15, kg24, kgk8), `morseRing` rechts (kg31)
+- [ ] `maschinen/pressverband/bilder.ts`: `welleNabe` (pv14–17, pv20, pv45), `dreiZustaende` (pv23, pv24), `einpressen` (pv22), Hohlniet `nietForm` (pv28, pv29, pv33)
+- [ ] `maschinen/lagerarten/bilder.ts`: `lagerSchnitt` (la1, la2, la11–13, la30, lak5), `zweiLager` (la80). Vorbild: la48
+- [ ] `maschinen/schrauben/bilder.ts`: `verbindung` (sv1 leer; Trennfuge im Spalt bei sv2, sv4, sv11, sv16, sv32, sv36)
+- [ ] `maschinen/dichtungen/bilder.ts`: `schnell` (di26, Wissen mw-dicht-kupplung), `nutInnen` (di24)
+- [ ] `maschinen/kupplungen/bilder.ts`: `lamellen` (ku12–15), `topfgelenk` (ku41)
+- [ ] `fertigung/bohren/bilder.ts`: `senken` (bo29, bo31, bo32, Wissen bo-senken)
+- [ ] `zeichnung/bemassung/bilder.ts`: `faseSenkung` (bm3)
+- [ ] `zeichnung/gps-grundsaetze`: `welleAngabe` mit Bohrung (gps2 m12), `berechnet` (gps2 m14), `pruefmittel('bohrung')` rechts (gps g34)
+- [ ] `zeichnung/bezuege`: `nurRichtung` (b14), `lagerbock` (b4), `bohrPlatte` (b19)
+- [ ] `zeichnung/gps-werkstatt/aufgaben.ts`: Bohrung ⌀10 (w7, l3, s5)
+- [ ] `zeichnung/zahnrad-darstellung/bilder.ts`: `stirnrad` (zd1, zd3), `radpaar` (zd6–8), `bemassung` (zd17)
+- [ ] `zeichnung/gewinde`: `freistich('innen')` (gw12), `freistichDIN76` (gw22), `stutzen` (gw24, gw32)
+- [ ] `zeichnung/zeichnungen-lesen`: `gehaeuse` (zh4), `bohrvorrichtung` (zv1, zv4, zv5), `kupplungHalb` (zsb5, zsb6)
+- [ ] `zeichnung/normbezeichnungen/bilder.ts`: `senkungZyl` (nb11, nb16–18)
+- [ ] `zeichnung/gestaltungstechnik/bilder.ts`: `loeten` (gt31), `fase` (gt38, gtk7)
+
+## Schnittpfeil verkehrt
+- [ ] `zeichnung/gewinde/bilder-na.ts`, Schnittverlauf A-A: Der Pfeil geht von der Schnittlinie weg. Die Spitze muss die Schnittlinie berühren, der Schaft liegt auf der Seite des Betrachters. Muster: `kennPfeil` in `ansichten/bilder-schnitt.ts`.
+
+## Zuerst prüfen (Kante nur im schmalen Restspalt oder Schemabild)
+- lagerarten la16, la17, la19, la42–44, la51–53, la56, la61, la62, la71, la78, la81, la82, Wissen w26
+- kupplungen ku7, ku10, ku11, ku40, kk10 · dichtungen di5, di7, di12, di14, di16, di17, di21
+- federn fe13 · daempfung dk3, dm5 · schrauben sv7, sv33, sv39 · gewinde gw17–19
+- normteile nt13, ntk7, ntk8 · normbezeichnungen nb19, nb26 · gestaltungstechnik gt1, gt26, gt46, gt49, gt52, gtk5
+- umformen um16–18, um21–25, um27, um34, um35, um49, um50, um52 · urformen ur48 · volumen vo11
+- Linie da, aber schmal statt breit: gestaltungstechnik gt12–15, gtk8 (`bohrung`); physik/bewegungen v10
+- Nicht angesehen: Bilder ohne Schraffur in kupplungen, lagerarten, federn, daempfung, dichtungen, pressverband, welle-nabe

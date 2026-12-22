@@ -62,6 +62,8 @@ export function bohrungWelle(b: Tol | null, w: Tol | null, titel = 'Bohrung und 
     rechteck(s, x0, cy + d / 2, L, H / 2 - d / 2, ref(s, 'hat'));
     linie(s, x0, cy - d / 2, x0 + L, cy - d / 2, KANTE);
     linie(s, x0, cy + d / 2, x0 + L, cy + d / 2, KANTE);
+    // Stirnseiten: Bohrungskante hinter der Schnittebene (TB S. 74)
+    for (const x of [x0, x0 + L]) linie(s, x, cy - d / 2, x, cy + d / 2, KANTE);
     mitte(s, x0 - 14, cy, x0 + L + 14, cy);
     if (b) dmSenk(s, x0 + L / 2 + 40, cy - d / 2, cy + d / 2, { ...b, n: '⌀' + b.n });
     notiz(s, x0, bot + 24, noten[0]);
