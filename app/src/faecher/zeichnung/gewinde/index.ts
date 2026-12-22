@@ -6,6 +6,7 @@ import { AUFGABEN_NA } from './aufgaben-na';
 import { AUFGABEN_MW } from './aufgaben-mw';
 import { AUFGABEN_SCHULE } from './aufgaben-schule';
 import { AUFGABEN_REST } from './aufgaben-rest';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const gewinde: Kapitel = {
   id: 'gewinde',
@@ -48,5 +49,5 @@ export const gewinde: Kapitel = {
     { id: 'bemassen', title: 'Bemassen und berechnen', ziel: 'Du bemasst Gewinde und rechnest Kernloch, Gewindetiefe und Bohrlochtiefe.', hilfreich: ['innen'] },
   ],
   erkl: ERKL['gewinde'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA, ...AUFGABEN_MW, ...AUFGABEN_SCHULE, ...AUFGABEN_REST],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_S121, ...AUFGABEN_NA, ...AUFGABEN_MW, ...AUFGABEN_SCHULE, ...AUFGABEN_REST, ...ABWECHSLUNG],
 };

@@ -8,6 +8,7 @@ import { eq } from '../../../core/text';
 import { alsHtml } from '../../mathe/formelsatz';
 import { AUFGABEN } from './aufgaben';
 import { GEWINDE_AUFGABEN } from './gewinde';
+import { ABWECHSLUNG } from './abwechslung';
 
 const fo = (s: string) => eq(alsHtml(s));
 
@@ -52,5 +53,5 @@ export const bohren: Kapitel = {
     falle: 'd in mm in n = v_c : (π · d) einsetzen, den Anschnitt l_s vergessen, beim Grundloch einen Überlauf dazuzählen, A = d · f : 2 statt : 4, bei P_c das «: 2» vergessen.',
     test: 'Zuerst Werkzeug und Bohrungsart klären (Durchgang, Grundloch, Senken). Dann Formel ohne Zahlen, einsetzen, Resultat mit Einheit.',
   },
-  aufgaben: [...AUFGABEN, ...GEWINDE_AUFGABEN],
+  aufgaben: [...AUFGABEN, ...GEWINDE_AUFGABEN, ...ABWECHSLUNG],
 };

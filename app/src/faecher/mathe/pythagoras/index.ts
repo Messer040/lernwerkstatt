@@ -2,6 +2,7 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../formelsatz';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN, flach } from './aufgaben';
 import * as B from './bilder';
 
@@ -54,5 +55,5 @@ export const pythagoras: Kapitel = {
     q('Wie heisst die gerade Verbindung zweier Punkte auf einem Kreis?', 'Sehne', 'Sie entsteht zum Beispiel, wenn man eine Welle abflacht. Die Linie von der Kreismitte senkrecht darauf halbiert sie.', { merk: 'Hilfsdreieck: Radius, Abstand von der Mitte, halbe Breite.', bild: () => B.abflachung({ d: 100, t: 18, ld: '⌀d', lt: 't', lx: 'x' }) }),
     q('Wie heisst der Weg, den ein Fräser vom ersten Berühren bis zur vollen Frästiefe zurücklegt?', 'Anschnitt', 'Formelzeichen l_s. Beim Scheibenfräser gilt l_s = √(d · a − a²).', { bild: () => B.fraeser({ d: 100, a: 14, ld: '⌀d', la: 'a', ls: 'l_s' }) }),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

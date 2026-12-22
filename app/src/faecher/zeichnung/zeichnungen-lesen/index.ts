@@ -5,6 +5,7 @@ import { blechHebel, gehaeuse, schwenkhebel } from './bilder-hebel';
 import { ZUSAMMENBAU_TASKS } from './aufgaben-zusammenbau';
 import { lagerung } from './bilder-zusammenbau';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 // Kapitel «Zeichnungen lesen» (Paket P37) nach Normen-Auszug Kap. 8 «Zeichnungsbeispiele» (S. 468–516).
 // Eigene Bauteile: Antriebswelle (wie 8.2.6 Welle), Bohrvorrichtung (8.2.7), Schwenkhebel (8.2.15/8.2.16), Blechhebel (8.2.19).
@@ -53,5 +54,5 @@ export const zeichnungenLesen: Kapitel = {
     falle: 'Eigene Angaben gehen immer vor die Sammelangabe beim Schriftfeld. Und: Die Masszahl ist immer das wirkliche Mass.',
     test: 'Zuerst Schriftfeld lesen (Teil, Werkstoff, Massstab), dann Ansichten, dann Masse und Toleranzen.',
   },
-  aufgaben: [...WELLE_TASKS, ...ANGABEN_TASKS, ...VORRICHTUNG_TASKS, ...ZUSAMMENBAU_TASKS, ...HEBEL_TASKS, ...BLECH_TASKS, ...KLAUSUR],
+  aufgaben: [...WELLE_TASKS, ...ANGABEN_TASKS, ...VORRICHTUNG_TASKS, ...ZUSAMMENBAU_TASKS, ...HEBEL_TASKS, ...BLECH_TASKS, ...ABWECHSLUNG, ...KLAUSUR],
 };

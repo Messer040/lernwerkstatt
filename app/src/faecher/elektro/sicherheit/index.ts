@@ -2,6 +2,7 @@
 import type { Kapitel } from '../../../core/types';
 import { eq, l as sp, m as st } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 
 export const sicherheit: Kapitel = {
@@ -27,5 +28,5 @@ export const sicherheit: Kapitel = {
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

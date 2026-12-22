@@ -3,6 +3,7 @@
 // Verwandt (nicht doppelt): UND/ODER/NICHT und Funktionstabelle in Steuerung › Logik; Zylinder, Wegeventile, Schaltplan in Steuerung › Pneumatik.
 import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 
 export const grafcet: Kapitel = {
@@ -41,5 +42,5 @@ export const grafcet: Kapitel = {
     falle: 'Meldungen, deren Transition nicht freigegeben ist, bewirken nichts. Kontinuierliche und gespeicherte Aktionen verwechseln. Im Weg-Schritt-Diagramm ist das erste Feld der Grafcet-Schritt 2.',
     test: 'Immer zuerst den aktiven Schritt suchen, dann nur die Transition darunter prüfen: freigegeben UND Bedingung erfüllt → nächster Schritt.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

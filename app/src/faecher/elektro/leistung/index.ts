@@ -4,6 +4,7 @@ import { eq, l as sp, m as st, v as le } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_HERLEITEN } from './herleiten';
 import { AUFGABEN_AP } from './arbeitsbuch';
+import { ABWECHSLUNG } from './abwechslung';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 
 export const elektroLeistung: Kapitel = {
@@ -37,5 +38,5 @@ export const elektroLeistung: Kapitel = {
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...AUFGABEN_HERLEITEN, ...AUFGABEN_AP],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_HERLEITEN, ...AUFGABEN_AP, ...ABWECHSLUNG],
 };

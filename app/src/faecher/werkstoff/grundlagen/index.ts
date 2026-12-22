@@ -5,6 +5,7 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 import { SCHUTZ } from './daten';
 
@@ -75,5 +76,5 @@ export const wsGrundlagen: Kapitel = {
     test: 'ρ = m : V. Δl = α · l_1 · Δt. R_e = F_e : S_0, R_m = F_m : S_0. Hochofen = Reduktion, Konverter = Frischen. GHS: neun Piktogramme, Signalwort Gefahr oder Achtung.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

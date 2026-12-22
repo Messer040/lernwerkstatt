@@ -3,6 +3,7 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -75,5 +76,5 @@ export const neMetalle: Kapitel = {
     test: 'm = ρ · V. Leichtmetall unter 5 kg/dm³. EN AW = Al-Knet, EN AC = Al-Guss, Serie 2/6/7 aushärtbar. CuZn = Messing, CuSn = Bronze. SINT-Klasse = Raumerfüllung.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };
