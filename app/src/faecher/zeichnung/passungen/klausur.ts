@@ -73,7 +73,7 @@ const FUEGEN: { p: string; r: string; g: string }[] = [
 const AUSSAGEN: Aussage[] = [
   ['Ein Teil stellt man so genau wie möglich her.', false, 'Man stellt es nur so genau wie nötig her. Genauer kostet mehr.'],
   ['«Über 18 bis 30» gilt auch für das Nennmass 30.', true, 'Es gilt: bis und mit 30 mm.'],
-  ['Je kleiner die Zahl in H7 oder H8, desto kleiner die Masstoleranz.', true, 'Die Zahl ist der Grundtoleranzgrad. H7 ist enger als H8.'],
+  ['Beim gleichen Nennmass gilt: Je kleiner die Zahl in H7 oder H8, desto kleiner die Masstoleranz.', true, 'Die Zahl ist der Grundtoleranzgrad. H7 ist enger als H8.'],
   ['Das ISO-Toleranzsystem gilt nur für runde Teile.', false, 'Es gilt auch für andere Formen, z. B. für die Breite einer Nut.'],
   ['Bei der Einheitsbohrung ist die Bohrung nie kleiner als das Nennmass.', true, 'H hat das untere Abmass 0.'],
   ['Eine h-Welle ist nie kleiner als das Nennmass.', false, 'Umgekehrt: h hat das obere Abmass 0. Die Welle ist nie grösser als das Nennmass.'],
@@ -94,7 +94,7 @@ export const KLAUSUR: Task[] = [
     asks: (p) => [
       mm('a) Unteres Abmass (mit Vorzeichen)', p.o - p.T, 2), mm('b) Oberes Abmass (mit Vorzeichen)', p.u + p.T2, 2),
       wahl('c) Eintrag auf der Zeichnung (oben / unten)', p.r[0], `50 ${vz(-p.h, 1)} / ${vz(-p.h - 0.1, 1)}`, [
-        [`50 ${vz(-p.h - 0.1, 1)} / ${vz(-p.h, 1)}`, 'Oben steht das Abmass für das Höchstmass. Bei zwei Minuswerten ist das die kleinere Zahl.'],
+        [`50 ${vz(-p.h - 0.1, 1)} / ${vz(-p.h, 1)}`, `Oben steht das Abmass für das Höchstmass. ${vz(-p.h, 1)} ist grösser als ${vz(-p.h - 0.1, 1)}, also steht ${vz(-p.h, 1)} oben.`],
         [`50 ${vz(p.h, 1)} / ${vz(-p.h - 0.1, 1)}`, `Damit wäre das Höchstmass ${fmt(50 + p.h)} mm. Beide Grenzmasse liegen aber unter 50.`],
         [`50 ${vz(p.h + 0.1, 1)} / ${vz(p.h, 1)}`, 'Damit wäre die Leiste breiter als 50 mm.'],
       ]),
@@ -119,15 +119,15 @@ export const KLAUSUR: Task[] = [
     loesung: (p) => p.m.map((x, n) => { const t = TEILE[x.i], [lo, hi] = tb(t[1], t[3]); return `${'abcd'[n]}) ${massText(t)} (${abm(t[1], t[3])}): ${mm3(t[1] + lo / 1000)} bis ${mm3(t[1] + hi / 1000)} mm. Istmass ${mm3(x.ist)} mm: ${x.u}.`; }),
   }),
   task({
-    id: 'pak3', karte: 'klausur', stufe: 2, familie: 'begruenden', src: `${SRC} (S. 92–93)`,
+    id: 'pak3', karte: 'klausur', stufe: 2, familie: 'begruenden', src: `${SRC} (S. 92–93); Tabellenbuch S. 112`,
     title: 'Klausur 3: Der Schieber passt nicht (3 P)',
     gen: () => { const [b, T] = pick([[20, 0.2], [25, 0.2], [30, 0.2], [40, 0.3], [50, 0.3]]); return { b, T, s: rd(b + T * pick([0.4, 0.5, 0.7])), f: rd(b - T * pick([0.3, 0.6, 0.7])), r: ord(3, 4) }; },
     draw: (p) => schieberFuehrung(p.b),
     text: (p) => `Beide Zeichnungen haben nur das Mass ${p.b} und den Hinweis «ISO 2768-m». Gemessen: Schieber ${fmt(p.s, 2)} mm, Führung ${fmt(p.f, 2)} mm.`,
     asks: (p) => [
-      wahl('a) Wer hat falsch gefertigt?', p.r[0], 'Niemand', [['Wer den Schieber gemacht hat', `Erlaubt sind ${fmt(p.b - p.T, 1)} bis ${fmt(p.b + p.T, 1)} mm. Der Schieber ist gut.`], ['Wer die Führung gemacht hat', `Erlaubt sind ${fmt(p.b - p.T, 1)} bis ${fmt(p.b + p.T, 1)} mm. Die Führung ist gut.`]]),
+      wahl('a) Welches Teil ist falsch gefertigt?', p.r[0], 'Keines von beiden', [['Nur der Schieber', `Erlaubt sind ${fmt(p.b - p.T, 1)} bis ${fmt(p.b + p.T, 1)} mm. Der Schieber ist gut.`], ['Nur die Führung', `Erlaubt sind ${fmt(p.b - p.T, 1)} bis ${fmt(p.b + p.T, 1)} mm. Die Führung ist gut.`]]),
       mm('b) Um wie viel ist der Schieber zu breit für die Führung?', p.s - p.f, 2),
-      wahl('c) Wie löst man das Problem richtig?', p.r[1], `Das Mass ${p.b} an beiden Teilen mit einer Passung tolerieren`, [
+      wahl('c) Wie löst man das Problem richtig?', p.r[1], `Das Mass ${p.b} an beiden Teilen als Passung tolerieren`, [
         ['Auf beiden Zeichnungen Klasse c statt m vorschreiben', 'c ist gröber als m. Dann passen die Teile noch schlechter.'],
         ['Alle Masse von beiden Teilen sehr eng tolerieren', 'So genau wie nötig, nicht so genau wie möglich. Nur das Mass für die Funktion braucht eine enge Toleranz.'],
         [`Den Schieber mit dem Nennmass ${p.b - 2} mm zeichnen`, 'Dann klemmt er nicht mehr, aber er hat viel zu viel Spiel.'],
@@ -188,12 +188,13 @@ export const KLAUSUR: Task[] = [
   task({
     id: 'pak7', karte: 'klausur', stufe: 3, familie: 'rechnen', src: `${SRC} (S. 103–104); Tabellenbuch S. 110–111`,
     title: 'Klausur 7: Passung mit Einheitswelle (3 P)',
-    gen: () => ({ n: pick([16, 25, 40, 55, 70]), p: pick(['P9/h9', 'P9/h9', 'N9/h9', 'F8/h9', 'K7/h6']), r: ord(3) }),
+    // R7 nur bis ⌀50: Darüber trennt das Tabellenbuch den Bereich bei 65
+    gen: () => { const q = pick(['P9/h9', 'N9/h9', 'F8/h9', 'K7/h6', 'R7/h6', 'R7/h6']); return { n: pick(q === 'R7/h6' ? [16, 25, 40] : [16, 25, 40, 55, 70]), p: q, r: ord(3) }; },
     text: (p) => `Welche Passungsart ist ⌀${p.n} ${p.p}? Schlag die Abmasse nach und beweise es mit den zwei Grenzfällen.`,
     asks: (p) => {
       const [B, W] = p.p.split('/').map((k) => tb(p.n, k)), A = art(B[1] - W[0], B[0] - W[1]);
       return [
-        um('a) Grösste Bohrung minus kleinste Welle', B[1] - W[0]), um('b) Kleinste Bohrung minus grösste Welle (mit Vorzeichen)', B[0] - W[1]),
+        um('a) Grösste Bohrung minus kleinste Welle (mit Vorzeichen)', B[1] - W[0]), um('b) Kleinste Bohrung minus grösste Welle (mit Vorzeichen)', B[0] - W[1]),
         wahl('c) Passungsart', p.r[0], A, ARTEN.filter((k) => k !== A).map((k): [string, string] => [k, `${ART_IST[A]} Schau auf die Vorzeichen von a) und b).`])),
       ];
     },
@@ -216,7 +217,7 @@ export const KLAUSUR: Task[] = [
     title: 'Klausur 9: Anschlagreiter auf der Leiste (2 P)',
     gen: () => ({ b: pick([16, 20, 25, 35, 40, 60]), r: ord(4) }),
     draw: (p) => reiter(p.b),
-    text: (p) => `Der Reiter soll sich von Hand unter leichtem Druck auf der Leiste (Breite ${p.b} mm) verschieben lassen. Er soll möglichst wenig Spiel haben.`,
+    text: (p) => `Der Reiter soll sich von Hand unter leichtem Druck auf der Leiste (Breite ${p.b} mm) verschieben lassen, ohne Presse. Er soll möglichst wenig Spiel haben.`,
     asks: (p) => [
       wahl('a) Welche Passung passt?', p.r[0], 'H7/h6', [['H7/f7', 'Lässt sich verschieben, hat aber deutlich mehr Spiel.'], ['H7/n6', 'Zum Verschieben braucht es eine Presskraft.'], ['H7/r6', 'Das ist eine Übermasspassung. Der Reiter sitzt fest.']]),
       um('b) Höchstspiel bei dieser Passung', tb(p.b, 'H7')[1] - tb(p.b, 'h6')[0]),
