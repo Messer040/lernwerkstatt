@@ -6,6 +6,7 @@ import { AUFGABEN } from './aufgaben';
 import { MW_AUFGABEN } from './mw';
 import * as B from './bilder';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const pressverband: Kapitel = {
   id: 'pressverband',
@@ -61,5 +62,5 @@ export const pressverband: Kapitel = {
     { wort: 'Durchsetzfügen', erkl: 'Clinchen: Bleche werden ohne Niet mit Stempel und Matrize punktuell umgeformt. Der Hinterschnitt hält sie formschlüssig.', frage: 'Wie heisst das Nieten ohne Hilfsbauteil mit Stempel und Matrize?', bsp: 'Schubladenschienen (MW S. 65).' },
     { wort: 'Stanzniet', erkl: 'Niet, der sein Loch selbst stanzt. Kein Vorlochen, aber Zugang von beiden Seiten.', frage: 'Welcher Niet braucht kein vorgebohrtes Loch, aber Zugang von beiden Seiten?' },
   ],
-  aufgaben: [...AUFGABEN, ...MW_AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...MW_AUFGABEN, ...KLAUSUR, ...ABWECHSLUNG],
 };
