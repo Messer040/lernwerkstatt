@@ -219,7 +219,7 @@ const T36: Task = task<G36>({
   loesung: (p) => {
     const kl = p.i1 < p.i2 ? 1 : 2, gr = 3 - kl, a = Math.max(p.i1, p.i2), b = Math.min(p.i1, p.i2), I = a - b;
     return [
-      `Formel ohne Zahlen: ${eq(`${st('I_P')} = ${st('I_' + gr)} − ${st('I_' + kl)}`)} · ${eq(`R_P = ${sp('U_P')} : ${st('I_P')}`)} · ${eq(`P = ${sp('U_P')} · ${st('I_P')}`)}`,
+      `Formel ohne Zahlen: ${eq(`${st('I_P')} = ${st('I_' + gr)} − ${st('I_' + kl)}`)}, ${eq(`R_P = ${sp('U_P')} : ${st('I_P')}`)} und ${eq(`P = ${sp('U_P')} · ${st('I_P')}`)}`,
       `a) L_${gr} braucht ${fmt(a)} A. Dieser Strom fliesst in der ganzen Zuleitung. L_${kl} verträgt nur ${fmt(b)} A. Der Rest muss an ihr vorbei: R_P parallel zu <b>Lampe L_${kl}</b>.`,
       `b) ${eq(`${st('I_P')} = ${fmt(a)} A − ${fmt(b)} A = ${st(fmt(I) + ' A')}`)}`,
       `c) ${eq(`R_P = ${sp('6 V')} : ${fmt(I)} A = <b>${om(6 / I)}</b>`)}`,

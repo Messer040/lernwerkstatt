@@ -187,10 +187,11 @@ const RHO_K = 0.49;
 type S18 = { U: number; U2: number; d: number; o: number[][] };
 export const messdraht = (d: number, len = 1) => (RHO_K * len) / ((Math.PI * d * d) / 4);
 const T18: Task = task<S18>({
-  id: 'st18', karte: 'poti', stufe: 2, familie: 'umgekehrt', title: 'Potentiometer aus einem Draht', src: 'Kreativ · Skizze selbst machen · ρ nach Tabellenbuch Metall S. 124',
+  id: 'st18', karte: 'poti', stufe: 2, familie: 'umgekehrt', title: 'Potentiometer aus einem Draht', src: 'Kreativ · Skizze selbst machen · ρ nach Tabellenbuch Metall 2022, S. 124',
   gen: erst<S18>({ U: 4.5, U2: 1.8, d: 0.3, o: [[1, 2, 0]] }, () => {
-    const [U, U2] = pick([[4.5, 1.8], [3, 0.9], [4.5, 2.7], [3, 1.2], [6, 1.5], [6, 4.2]]);
-    return { U, U2, d: pick([0.3, 0.4]), o: ord(3) };
+    // Dünner Draht, kleine Spannung: Er bleibt handwarm, man fasst ihn mit der Messleitung an.
+    const [U, U2] = pick([[4.5, 1.8], [3, 0.9], [4.5, 2.7], [3, 1.2], [3, 0.75], [4.5, 0.9]]);
+    return { U, U2, d: pick([0.2, 0.3]), o: ord(3) };
   }),
   text: (p) => `Du spannst einen blanken Draht aus Konstantan der Länge nach auf ein Lineal, von 0 cm bis 100 cm. Der Draht hat ${l(`d = ${fmt(p.d)} mm`)}. Bei 0 cm ist der Minuspol angeschlossen, bei 100 cm der Pluspol. Die Spannung ist ${l('U = ' + V(p.U))}. Ein Voltmeter hängt mit einer Leitung am Minuspol. Mit der zweiten Leitung fährst du dem Draht entlang. Das Voltmeter braucht fast keinen Strom. Mach zuerst eine Skizze. a) Bei welcher Marke auf dem Lineal zeigt es ${f(V(p.U2))}? b) Hol den spezifischen Widerstand ρ von Konstantan im Tabellenbuch (Stoffwerte von festen Stoffen, bei 20 °C). c) Wie gross ist der Widerstand R des ganzen Drahts? d) Welcher Strom ${m('I')} fliesst im Draht? e) Du nimmst einen dickeren Draht. Was passiert mit der Marke aus a)?`,
   asks: (p) => {

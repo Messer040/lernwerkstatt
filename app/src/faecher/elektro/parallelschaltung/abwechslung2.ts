@@ -143,8 +143,11 @@ const RHO_K = 0.49;
 type P59 = { d: number; l1: number; l2: number; o: number[][] };
 export const heizdraht = (d: number, len: number) => (RHO_K * len) / ((Math.PI * d * d) / 4);
 const T59: Task = task<P59>({
-  id: 'p59', karte: 'ersatz', stufe: 3, familie: 'kette', title: 'Heizmatte mit zwei Drähten', src: 'Kreativ · Schaltplan selbst zeichnen · ρ nach Tabellenbuch Metall S. 124',
-  gen: erst<P59>({ d: 0.5, l1: 4, l2: 6, o: [[0, 2, 1]] }, () => ({ d: pick([0.4, 0.5, 0.6]), l1: pick([3, 4, 5]), l2: pick([6, 8]), o: ord(3) })),
+  id: 'p59', karte: 'ersatz', stufe: 2, familie: 'kette', title: 'Heizmatte mit zwei Drähten', src: 'Kreativ · Schaltplan selbst zeichnen · ρ nach Tabellenbuch Metall 2022, S. 124',
+  gen: erst<P59>({ d: 0.5, l1: 4, l2: 6, o: [[0, 2, 1]] }, () => {
+    const [d, l1] = pick([[0.4, 3], [0.4, 4], [0.4, 5], [0.5, 4], [0.5, 5], [0.6, 5]]); // höchstens etwa 16 W pro m, sonst glüht die Matte
+    return { d, l1, l2: pick([6, 8]), o: ord(3) };
+  }),
   text: (p) => `Du baust eine Heizmatte. Darin liegen zwei Drähte aus Konstantan, beide mit ${l(`d = ${fmt(p.d)} mm`)}. Draht 1 ist ${l(p.l1 + ' m')} lang, Draht 2 ist ${l(p.l2 * 100 + ' cm')} lang. Sie berühren sich nicht. Beide Anfänge sind am Pluspol angeschlossen, beide Enden am Minuspol. Die Spannung ist ${l('U = 24 V')}. Mach zuerst eine Skizze. Der spezifische Widerstand fehlt: Hol ihn im Tabellenbuch (Stoffwerte von festen Stoffen, bei 20 °C). a) ρ von Konstantan? b) R1? c) R2? d) Ersatzwiderstand R? e) Gesamtstrom ${m('I')}? f) Welcher Draht gibt mehr Wärme ab?`,
   asks: (p) => {
     const R1 = heizdraht(p.d, p.l1), R2 = heizdraht(p.d, p.l2), R = parallelR(R1, R2);

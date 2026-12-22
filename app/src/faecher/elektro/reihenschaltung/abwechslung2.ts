@@ -156,7 +156,7 @@ export const kabel = (len: number, A: number, RS: number, U = 24) => {
   return { RL, I, US: RS * I };
 };
 const T31: Task = task<R31>({
-  id: 'r31', karte: 'teil', stufe: 3, familie: 'kette', title: 'Magnetventil am langen Kabel', src: 'Kreativ · Schaltplan selbst zeichnen · ρ nach Tabellenbuch Metall S. 124',
+  id: 'r31', karte: 'teil', stufe: 2, familie: 'kette', title: 'Magnetventil am langen Kabel', src: 'Kreativ · Schaltplan selbst zeichnen · ρ nach Tabellenbuch Metall 2022, S. 124',
   gen: erst<R31>({ l: 60, A: 0.5, RS: 24, o: [[1, 0, 2]] }, () => {
     for (;;) {
       const p = { l: pick([20, 30, 40, 60, 80]), A: pick([0.5, 0.75, 1]), RS: pick([24, 36, 48]), o: ord(3) }, w = kabel(p.l, p.A, p.RS);
@@ -199,7 +199,7 @@ const T31: Task = task<R31>({
   loesung: (p) => {
     const w = kabel(p.l, p.A, p.RS), ja = w.US > 21.6;
     return [
-      `Formel ohne Zahlen: ${eq('R_L = ρ · 2 · l : A')} · ${eq(m('I') + ' = ' + l('U') + ' : (R_L + R_S)')} · ${eq(f('U_S') + ' = R_S · ' + m('I'))}`,
+      `Formel ohne Zahlen: ${eq('R_L = ρ · 2 · l : A')}, ${eq(m('I') + ' = ' + l('U') + ' : (R_L + R_S)')} und ${eq(f('U_S') + ' = R_S · ' + m('I'))}`,
       `a) Tabellenbuch, Stoffwerte von festen Stoffen, Zeile Kupfer: <b>ρ = ${RHO_CU} Ω · mm²/m</b>`,
       `b) ${eq(`R_L = ${RHO_CU} Ω · mm²/m · 2 · ${p.l} m : ${fmt(p.A)} mm² = <b>${om(w.RL)}</b>`)}`,
       `c) ${eq(`${m('I')} = 24 V : (${om(w.RL)} + ${om(p.RS)}) = ${m(fmt(w.I, 3) + ' A')}`)}`,
