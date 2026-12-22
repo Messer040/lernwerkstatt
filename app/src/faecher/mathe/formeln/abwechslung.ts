@@ -20,7 +20,7 @@ const FU32: Task = task<P32>({
   gen: erst<P32>({ i: 0, d: 62, dd: 0.08, o: ord(4) }, () => {
     for (;;) { const p = { i: pick([0, 1, 2]), d: pick([52, 62, 72, 80, 90, 100]), dd: pick([0.05, 0.06, 0.08, 0.1]), o: ord(4) }, { dt } = w32(p); if (dt >= 30 && dt <= 110) return p; }
   }),
-  text: (p) => `Ein Wälzlager soll in ein Gehäuse aus ${STOFF[p.i][0]}. Damit es ohne Kraft hineingeht, muss die Bohrung ⌀${p.d} mm um ${fmt(p.dd, 2)} mm grösser werden. Man wärmt das Gehäuse, das Lager bleibt bei 20 °C. Such im Tabellenbuch die Formel für die «Durchmesseränderung» und den Längenausdehnungskoeffizienten α_l. <b>Warnung:</b> heisses Gehäuse nur mit Handschuhen anfassen. a) Wie heisst die Formel, umgestellt nach Δt? b) α_l in 10⁻⁶ pro K? c) Um wie viele K muss das Gehäuse wärmer werden? d) Welche Temperatur hat es dann, wenn es vorher auch 20 °C hatte?`,
+  text: (p) => `Ein Wälzlager soll in ein Gehäuse aus ${STOFF[p.i][0]}. Damit es ohne Kraft hineingeht, muss die Bohrung ⌀${p.d} mm um ${fmt(p.dd, 2)} mm grösser werden. Man wärmt das Gehäuse, das Lager bleibt bei 20 °C. Such im Tabellenbuch die Formel für die «Durchmesseränderung» und den Längenausdehnungskoeffizienten α_l. <b>Warnung:</b> Heisses Gehäuse nur mit Handschuhen anfassen. a) Wie heisst die Formel, umgestellt nach Δt? b) α_l in 10⁻⁶ pro K? c) Um wie viele K muss das Gehäuse wärmer werden? d) Welche Temperatur hat es dann, wenn es vorher auch 20 °C hatte?`,
   asks: (p) => {
     const w = w32(p);
     return [

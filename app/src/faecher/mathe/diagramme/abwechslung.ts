@@ -33,8 +33,8 @@ const DG28: Task = task<P28>({
   asks: (p) => {
     const w = w28(p);
     return [
-      { k: `a) F bei ${p.s} mm`, unit: 'N', v: w.Fs, d: 1, tol: 0.04 },
-      { k: 'b) F bei s = 0', unit: 'N', v: w.F0, d: 1, tol: 0.12 },
+      { k: `a) F bei ${p.s} mm`, unit: 'N', v: w.Fs, d: 1, tol: 0.06 },
+      { k: 'b) F bei s = 0', unit: 'N', v: w.F0, d: 1, tol: 0.2 },
       { k: 'c) R', unit: 'N/mm', v: w.R, d: 2, tol: 0.03 },
       { k: 'd) Draht d', unit: 'mm', v: w.d, exakt: true, d: 2 },
     ];

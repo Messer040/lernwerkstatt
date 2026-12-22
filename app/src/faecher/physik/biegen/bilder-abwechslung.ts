@@ -1,4 +1,4 @@
-// Bilder zu «Abwechslung Runde 2», Kapitel Biegen (b27, b30). Echte Blechkontur mit Innenradius und Blechdicke, Seitenansicht.
+// Bilder zu «Abwechslung Runde 2», Kapitel Biegen (b27, b28, b30, b31). Echte Blechkontur mit Innenradius und Blechdicke, Seitenansicht.
 // Referenz: Tabellenbuch Metall S. 386 (Zuschnitt, Lage der Aussenmasse) und S. 387. Im Bildkatalog gibt es keine Biegeteile.
 import { C, LB, blatt, el, gross, line, massH, massV, ref, strichpunkt, txt } from '../../../core/draw/svg';
 
@@ -72,5 +72,53 @@ export function versatz(o: { l1: number; l2: number; l3: number; al: number; r: 
   const b1 = T(mitte[13]), b2 = T(mitte[38]);
   txt(s, b1[0] + 14, b1[1] + ab + 28, o.tb, { fill: C.R, 'text-anchor': 'start' });
   txt(s, b2[0] - 8, b2[1] - ab - 16, o.tb, { fill: C.R, 'text-anchor': 'end' });
+  return gross(s, 20);
+}
+
+/** Blechwinkel 90° mit echtem Innenradius r und den Aussenmassen a (unten) und b (links). Lösung b28. */
+export function winkel(o: { a: number; b: number; s: number; r: number; info: string[] }): S {
+  const e = o.r + o.s, k = Math.min(360 / o.a, 210 / o.b), x0 = 130, y0 = 46 + o.b * k, s = blatt(Math.round(y0 + 66), 'Haltewinkel von der Seite');
+  const { aussen } = kontur([{ l: o.a - e }, { w: 90, r: o.r }, { l: o.b - e }], o.s);
+  const T = (p: P): P => [x0 + (o.a - p[0]) * k, y0 - p[1] * k];
+  s.append(el('path', { d: pfad(aussen.map(T), true), fill: C.STAHL, stroke: C.INK, 'stroke-width': LB.breit, 'stroke-linejoin': 'round' }));
+  massH(s, x0, x0 + o.a * k, y0 + 44, `${o.a}`, y0);
+  massV(s, y0 - o.b * k, y0, x0 - 44, `${o.b}`, x0);
+  // Innenradius: Masspfeil aus dem Mittelpunkt auf den inneren Bogen, Hinweislinie waagrecht nach rechts
+  const c: P = [x0 + e * k, y0 - e * k], q: P = [c[0] - o.r * k * Math.SQRT1_2, c[1] + o.r * k * Math.SQRT1_2], w: P = [Math.max(c[0], q[0] + 40), Math.min(c[1], q[1] - 40)];
+  line(s, w[0], w[1], q[0], q[1], { 'marker-end': ref(s, 'D') });
+  line(s, w[0], w[1], w[0] + 22, w[1]);
+  txt(s, w[0] + 27, w[1] + 7, `R${o.r}`, { fill: C.L });
+  [`s = ${o.s} mm`, ...o.info].forEach((t, i) => txt(s, 440, 44 + i * 30, t));
+  return gross(s, 20);
+}
+
+/**
+ * Rückfederung mit echtem Biegeradius (Lösung b31), Aufbau wie Tabellenbuch S. 387: Der Biegewinkel α zählt ab der flachen Lage.
+ * Voll = Werkstück bei α_2, Strich-Zweipunktlinie = Lage am Werkzeug bei α_1 (stärker gebogen) und flaches Blech vor dem Biegen.
+ */
+export function rueckfederung(o: { a2: number; a1: number; vh: number; k: number; t1: string; t2: string; stoff: string }): S {
+  const r2 = 80, d = r2 / o.vh, r1 = o.k * (r2 + d / 2) - d / 2, lg = 140, cx = 220;
+  const form = (w: number, r: number) => kontur([{ l: lg }, { w, r }, { l: 120 }], d).aussen;
+  const werk = form(o.a2, r2), wz = form(o.a1, r1), hoch = Math.max(...[...werk, ...wz].map((p) => p[1])), y0 = 30 + Math.max(hoch, 175);
+  const T = (p: P): P => [cx + lg - p[0], y0 - p[1]], s = blatt(Math.round(y0 + 26), 'Rückfederung beim Biegen');
+  const fein = (p: P[], zu: boolean) => {
+    const len = p.reduce((a, q, i) => a + (i ? Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
+    s.append(el('path', { d: pfad(p.map(T), zu), fill: 'none', stroke: C.R, 'stroke-width': 1.4, 'stroke-dasharray': strichpunkt(len, { punkte: 2 }) }));
+  };
+  const xl = lg + 170;
+  fein([[lg, 0], [xl, 0], [xl, d], [lg, d]], false);
+  fein(wz, true);
+  s.append(el('path', { d: pfad(werk.map(T), true), fill: C.STAHL, stroke: C.INK, 'stroke-width': LB.breit, 'stroke-linejoin': 'round' }));
+  // Biegewinkel als Winkel zwischen den Radien am Anfang und am Ende des Bogens
+  const winkel = (w: number, r: number, rb: number, f: string) => {
+    const c: P = [cx, y0 - d - r], z = (g: number, q: number): P => [c[0] - q * Math.sin(rad(g)), c[1] + q * Math.cos(rad(g))], a = z(0, rb), b = z(w, rb), e = z(w, r);
+    line(s, c[0], c[1], cx, y0 - d, { stroke: f }); line(s, c[0], c[1], e[0], e[1], { stroke: f });
+    s.append(el('path', { d: `M${a[0].toFixed(1)},${a[1].toFixed(1)} A${rb},${rb} 0 0 1 ${b[0].toFixed(1)},${b[1].toFixed(1)}`, fill: 'none', stroke: f, 'stroke-width': LB.schmal }));
+  };
+  winkel(o.a1, r1, 50, C.R);
+  winkel(o.a2, r2, 32, C.INK);
+  const zeilen: [string, string][] = [[o.stoff, C.INK], ['am Werkzeug:', C.R], [o.t1, C.R], ['fertiges Teil:', C.INK], [o.t2, C.INK]];
+  zeilen.forEach(([t, f], i) => txt(s, 420, 40 + i * 29, t, { fill: f }));
+  txt(s, 40, y0 - d - 10, 'flach', { fill: C.R });
   return gross(s, 20);
 }

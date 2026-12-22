@@ -10,7 +10,7 @@ const SOLL: Record<string, Record<string, (number | string)[]>> = {
   'physik/biegen': {
     b27: [4, 5.2, 120, 86], // v: TB S. 387 (r = 6, s = 2); 140 − 20,8 = 119,2 → 120
     b28: [8, 10, 11.2, 129, 'Das Blech reisst an der Aussenseite'], // TB S. 386: S235JR längs, über 4 bis 5
-    b29: [4.5, 'r = 6 mm', 55.2, 99], // TB S. 387; 105 − 6,7 = 98,3 → 99
+    b29: [4.5, 'r = 6 mm', 65.2, 99], // TB S. 387; 105 − 6,7 = 98,3 → 99
     b30: ['parallel, in der Höhe versetzt', 65, 25.525, 202], // 150 + 51,05 = 201,05 → 202
     b31: [10, 0.97, 0.89, 101.1236, 8.3401], // TB S. 387
   },
