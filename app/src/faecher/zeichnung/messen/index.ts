@@ -5,6 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_WINKEL } from './winkel';
 import { AUFGABEN_PROZENT } from './prozent';
 import { AUFGABEN_AP } from './arbeitsbuch';
+import { ABWECHSLUNG } from './abwechslung';
 import { endmassKombi, fuehlhebel, messschieber, unsicherBand } from './bilder';
 
 // Formelzeichen und Begriffe wie Fachkunde Metall 58. Aufl. S. 13–42 (Abgleich P11, 05.12.2026).
@@ -79,5 +80,5 @@ export const messen: Kapitel = {
     { wort: 'Bezugstemperatur', erkl: 'Alle Masse einer Zeichnung gelten bei 20 °C.', frage: 'Bei welcher Temperatur gelten die Masse auf einer technischen Zeichnung?', merk: '20 °C. Warme Teile erst abkühlen lassen.' },
   ],
   erkl: ERKL['messen'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_WINKEL, ...AUFGABEN_PROZENT, ...AUFGABEN_AP],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_WINKEL, ...AUFGABEN_PROZENT, ...AUFGABEN_AP, ...ABWECHSLUNG],
 };

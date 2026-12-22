@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_BOLZEN } from './bolzen';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const normteile: Kapitel = {
   id: 'normteile',
@@ -39,5 +40,5 @@ export const normteile: Kapitel = {
     { wort: 'Schnurstärke', erkl: 'Dicke d2 eines O-Rings im Querschnitt.', frage: 'Wie heisst der Querschnittsdurchmesser d2 eines O-Rings?' },
   ],
   erkl: ERKL['normteile'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_BOLZEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_BOLZEN, ...KLAUSUR, ...ABWECHSLUNG],
 };
