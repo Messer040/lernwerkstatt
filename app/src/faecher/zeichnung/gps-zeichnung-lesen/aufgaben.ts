@@ -226,7 +226,7 @@ const gz7 = task<M>({
   draw: (p) => B.konsole({ ...p, tP: h(p.tP), tB: h(p.tB) }),
   text: (p) =>
     'Die Konsole ist gefertigt und gemessen. Suche zu jedem Merkmal zuerst die Toleranz: in der Zeichnung oder in den Tabellen zu ISO 2768-mK. <b>Genau ein</b> Merkmal ist nicht in Ordnung.' +
-    tabelle(['Merkmal', 'Ist (mm)'], [[`Länge ${p.L}`, p.ist[0]], [`Höhe der Bohrungsachse über A`, p.ist[1]], ['Rechtwinkligkeit linke Fläche zu A', p.ist[2]], ['Rechtwinkligkeit rechte Stirnfläche zu A', p.ist[3]], ['Wanddicke 18', p.ist[4]]]),
+    tabelle(['Merkmal', 'Ist (mm)'], [[`Länge ${p.L}`, p.ist[0]], [`Höhe Bohrungsachse`, p.ist[1]], ['⊥ linke Fläche zu A', p.ist[2]], ['⊥ rechte Stirnfläche zu A', p.ist[3]], ['Wanddicke 18', p.ist[4]]]),
   asks: (p) => {
     const ord = p.o[0].filter((i) => i < 5);
     const why = [
