@@ -10,7 +10,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
 | Abwechslung Runde 2 (Elektro und übrige Rechenkapitel) | LW Abwechslung Runde 2 | `elektro/`, `mathe/`, `physik/`, `maschinen/`, `werkstoff/`, `fertigung/`, `steuerung/`, `zeichnung/` (ohne GPS): je nur `abwechslung.ts` + Einbindung | 22.12. 14:13 | – | 13 Agenten bauen je 5–7 Kapitel, danach Kontroll-Agenten |
-| S9 Probe-Teilprüfung (4 Blöcke zu 2 h) | LW S9 Probe-Teilprüfung | privat `unterlagen/pruefungen/probetests/teilpruefung/` | 22.12. 14:10 | 14:12: Bauplan und Baukasten fertig (privat, `BAUPLAN.md`) | `block1.py`–`block4.py` bauen (4 Agenten), dann 2 Kontroll-Agenten |
+| S9 Probe-Teilprüfung (4 Blöcke zu 2 h) | LW S9 Probe-Teilprüfung | privat `unterlagen/pruefungen/probetests/teilpruefung/` | 22.12. 14:10 | 14:24: alle 4 Blöcke gebaut und gepusht (ungeprüft) | Kontrolle Block 1–4 (4 Agenten), dann Abschluss |
 | Bild-Erklärungen Schritt für Schritt, Etappe 1 (VERBESSERUNGEN «eigene Schritte für alle Kapitel» / «im Prüfungsstil») | LW Bild-Erklärungen Etappe 1 | alle Fächer: nur `<kapitel>/erklaerung*.ts` und `faecher/schritte.ts` (nicht `abwechslung.ts`, nicht `index.ts`) | 22.12. 14:14 | 14:20: Bausteine `core/schritte.ts`, Anleitung `docs/BILD_ERKLAERUNG.md`, Test und Bild-Check für Schrittbilder | 9 Agenten: Physik (12 Kapitel), Elektro (6), Zeichnung (Passungen, Bemassung) |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
