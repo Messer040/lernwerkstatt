@@ -6,5 +6,6 @@ export const gpsRichtungOrt: Kapitel = {
   kurz: '',
   formeln: [],
   karten: [],
+  erkl: { lesen: [], alltag: '', falle: '', test: '' },
   aufgaben: [],
 };
