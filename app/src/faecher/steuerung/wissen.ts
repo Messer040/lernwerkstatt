@@ -4,5 +4,7 @@ import type { Wissen } from '../../core/types';
 import { WISSEN as W_LOGIK } from './logik/extra';
 import { WISSEN as W_PNEU } from './pneumatik/extra';
 import { WISSEN as W_GRAF } from './grafcet/extra';
+import { WISSEN as W_PB } from './pneumatik-baukasten/extra';
+import { WISSEN as W_EP } from './elektropneumatik/extra';
 
-export const WISSEN: Wissen[] = [...W_LOGIK, ...W_PNEU, ...W_GRAF];
+export const WISSEN: Wissen[] = [...W_LOGIK, ...W_PNEU, ...W_GRAF, ...W_PB, ...W_EP];
