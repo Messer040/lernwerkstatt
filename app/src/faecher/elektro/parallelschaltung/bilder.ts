@@ -153,3 +153,38 @@ export function gemischt(o: { oben: RW[]; links: RW[]; rechts: RW[]; U?: string;
   });
   return s;
 }
+
+/**
+ * Drei Verbraucher nacheinander an derselben Zweidrahtleitung, davor je ein Strommesser A1 bis A3 in der oberen Leitung.
+ * `a` = Anzeige der Strommesser, `i` = Teilströme.
+ */
+export function leitungEntlang(o: { r: string[]; i: string[]; a: string[]; U: string }) {
+  const s = blatt(330, 'Verbraucher entlang einer Leitung');
+  const FS = 17, XQ = 70, YT = 92, YB = 300, YM = 196, xs = [206, 362, 518], xa = [138, 284, 440];
+  line(s, XQ, YT, xs[2], YT, draht);
+  line(s, XQ, YB, xs[2], YB, draht);
+  line(s, XQ, YT, XQ, YM - 30, draht);
+  line(s, XQ, YM + 30, XQ, YB, draht);
+  s.append(el('rect', { x: XQ - 24, y: YM - 30, width: 48, height: 60, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
+  txt(s, XQ, YM + 6, 'G', { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 18 });
+  txt(s, XQ + 10, YM - 38, '+', { 'font-size': FS, 'font-weight': 600 });
+  txt(s, XQ + 10, YM + 50, '−', { 'font-size': FS, 'font-weight': 600 });
+  line(s, 34, YT + 14, 34, YB - 14, { stroke: C.L, 'stroke-width': 3, 'marker-end': ref(s, 'L') });
+  txt(s, 24, YM, o.U, { fill: C.L, 'font-weight': 600, 'font-size': FS, 'text-anchor': 'middle', transform: `rotate(-90 24 ${YM})` });
+  xs.forEach((x, k) => {
+    line(s, x, YT, x, 172, draht);
+    line(s, x, 236, x, YB, draht);
+    s.append(el('rect', { x: x - 15, y: 172, width: 30, height: 64, rx: 3, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
+    txt(s, x + 22, 202, `R${k + 1}`, { 'font-weight': 600, 'font-size': FS });
+    txt(s, x + 22, 224, o.r[k], { 'font-size': FS });
+    line(s, x + 14, YT + 14, x + 14, YT + 62, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
+    txt(s, x + 24, YT + 34, `I${k + 1} =`, { fill: C.F, 'font-weight': 600, 'font-size': FS });
+    txt(s, x + 24, YT + 56, o.i[k], { fill: C.F, 'font-weight': 600, 'font-size': FS });
+    if (k < 2) for (const y of [YT, YB]) s.append(el('circle', { cx: x, cy: y, r: 4, fill: C.INK }));
+    s.append(el('circle', { cx: xa[k], cy: YT, r: 18, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
+    txt(s, xa[k], YT + 6, `A${k + 1}`, { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': FS });
+    line(s, xa[k] - 26, YT - 28, xa[k] + 26, YT - 28, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });
+    txt(s, xa[k], YT - 40, o.a[k], { 'text-anchor': 'middle', fill: C.M, 'font-weight': 600, 'font-size': FS });
+  });
+  return s;
+}
