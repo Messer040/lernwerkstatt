@@ -14,7 +14,7 @@ export interface Teil {
   schalter?: string;
 }
 
-const XL = 130, XR = 590, YT = 100, YB = 250, X0 = 205, X1 = 580;
+const XL = 130, XR = 590, YT = 100, YB0 = 250, X0 = 205, X1 = 580;
 const draht = { 'stroke-width': 1.8 };
 
 function bauteil(s: SVGSVGElement, cx: number, t: Teil, fs = 15) {
@@ -45,9 +45,11 @@ function bauteil(s: SVGSVGElement, cx: number, t: Teil, fs = 15) {
 /** Messpunkte A, B, C … auf der oberen Leitung: vor dem ersten Bauteil, zwischen den Bauteilen, nach dem letzten. */
 export const PUNKTE = 'ABCDEF';
 
-export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string; zellen?: string; punkte?: boolean; messen?: [number, number]; gross?: boolean } = {}) {
+export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string; zellen?: string; punkte?: boolean; messen?: [number, number]; gross?: boolean; pol?: boolean; spannen?: { von: number; bis: number; text: string }[] } = {}) {
   const fs = o.gross ? 17 : 15;
-  const s = blatt(300, o.titel ?? 'Reihenschaltung');
+  // spannen: gemessene Spannung über mehreren Bauteilen (Nummern ab 0), je eine Zeile unter den Teilspannungen
+  const zeilen = o.spannen?.length ?? 0, YB = YB0 + zeilen * 44, q = zeilen * 22;
+  const s = blatt(50 + YB, o.titel ?? 'Reihenschaltung');
   const n = teile.length, d = (X1 - X0) / n;
   const xs = teile.map((_, i) => X0 + (i + 0.5) * d);
 
@@ -56,12 +58,16 @@ export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string
   xs.forEach((x, i) => line(s, x + 30, YT, i < n - 1 ? xs[i + 1] - 30 : XR, YT, draht));
   line(s, XR, YT, XR, YB, draht);
   line(s, XL, YB, XR, YB, draht);
-  line(s, XL, YT, XL, 145, draht);
-  line(s, XL, 205, XL, YB, draht);
+  line(s, XL, YT, XL, 145 + q, draht);
+  line(s, XL, 205 + q, XL, YB, draht);
 
   // Quelle
-  s.append(el('rect', { x: XL - 26, y: 145, width: 52, height: 60, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
-  txt(s, XL, 181, 'G', { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 18 });
+  s.append(el('rect', { x: XL - 26, y: 145 + q, width: 52, height: 60, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
+  txt(s, XL, 181 + q, 'G', { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 18 });
+  if (o.pol) {
+    txt(s, XL - 12, 137 + q, '+', { 'text-anchor': 'end', 'font-size': fs, 'font-weight': 600 });
+    txt(s, XL - 12, 223 + q, '−', { 'text-anchor': 'end', 'font-size': fs, 'font-weight': 600 });
+  }
   if (o.zellen) txt(s, XL + 34, 181, o.zellen, { 'font-size': fs });
 
   teile.forEach((t, i) => {
@@ -82,6 +88,12 @@ export function reihe(teile: Teil[], o: { U?: string; I?: string; titel?: string
       line(s, x - 28, YT + 28, x + 28, YT + 28, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
       txt(s, x, YT + 50 + (fs - 13), t.u, { 'text-anchor': 'middle', fill: C.F, 'font-weight': 600, 'font-size': fs });
     }
+  });
+
+  o.spannen?.forEach((m, i) => {
+    const y = YT + 84 + i * 44, xa = xs[m.von] - 34, xb = xs[m.bis] + 34;
+    line(s, xa, y, xb, y, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
+    txt(s, (xa + xb) / 2, y + 22, m.text, { 'text-anchor': 'middle', fill: C.F, 'font-weight': 600, 'font-size': fs });
   });
 
   // Messpunkte A, B, C … (unter der Leitung) und optional ein Voltmeter zwischen zwei Punkten
