@@ -17,7 +17,7 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 
 | Nr. | Paket | Warum | Status |
 |---|---|---|---|
-| S1 | Probeklausuren Passungen und Ansichten/Schnitte | Teilprüfung Zeichnungstechnik | offen |
+| S1 | Probeklausuren Passungen und Ansichten/Schnitte | Teilprüfung Zeichnungstechnik | in Arbeit (22.12. 12:10, Chat «LW S1 Klausuren Passungen+Ansichten») |
 | S2 | Probeklausuren Normbezeichnungen und Zeichnungslesen | Teilprüfung, Klasse ist bei TopDesign Kap. 9 | offen |
 | S3 | Lager im Schnitt erkennen und beurteilen | schwächste Note bisher | offen |
 | S4 | Elektro: Schaltung selbst skizzieren, ρ Kupfer nach Tabellenbuch | Test Parallelschaltung nach den Ferien | offen |
