@@ -54,7 +54,7 @@ const C1: Task = task<P45>({
     `c) ${eq(`X = ${w.b[0]} − ${w.a[0]} = <b>${vz(w.kx)}</b>`)}`,
     `d) ${eq(`Y = ${w.b[1]} − ${w.a[1]} = <b>${vz(w.ky)}</b>`)}. Satz: <code>G91 G01 X${w.kx} Y${w.ky}</code>`,
   ]; },
-  loesungsbild: (p) => B.kontur(w45(p).P.map((q, i) => ({ p: q, name: `P${i + 1}` })), { h: 420, masse: true }),
+  loesungsbild: (p) => B.kontur(w45(p).P.map((q, i) => ({ p: q, name: `P${i + 1}` })), { h: 420, notiz: `Schräge Kante: ${fmt(w45(p).s)} mm` }),
 });
 
 // ---------- cn46: Fräsprogramm lesen, letzter Satz fehlt ----------

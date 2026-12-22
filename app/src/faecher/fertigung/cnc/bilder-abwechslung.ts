@@ -16,19 +16,17 @@ export function drehteil(o: { pts: [number, number][]; winkel: string }) {
     if (o.pts[i + 1][0] === z) continue; // Schulter: die Kante gehört zum grösseren Durchmesser
     line(s, X(z), y - R(d), X(z), y + R(d), { 'stroke-width': 2.4 });
   }
-  mittellinie(s, X(zmin) - 24, y, X(0) + 70, y);
-  symbol(s, X(0), y, 'W');
-  // Durchmesser neben der Mittellinie
+  mittellinie(s, X(zmin) - 24, y, X(0) + 34, y);
+  symbol(s, X(0), y, 'W', 11, false);
+  // Durchmesser: Zahl neben der Mittellinie
   const [, p2, , p4, p5] = o.pts, dm = (z: number, d: number) => {
     const x = X(z);
     line(s, x, y - R(d), x, y + R(d), { stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-    const my = y + Math.max(R(d) * 0.5, 34);
-    txt(s, x - 6, my, `⌀${d}`, { 'text-anchor': 'middle', fill: C.L, transform: `rotate(-90 ${x - 6} ${my})` });
+    txt(s, x + 8, y + R(d) * 0.55 + 7, `⌀${d}`, { fill: C.L });
   };
   dm((p2[0] + p4[0]) / 2, p2[1]);
   dm((p5[0] + zmin) / 2, p5[1]);
-  line(s, X(p4[0]), y - R(p4[1]), X(p4[0]) - 14, y - R(p4[1]) - 30, { stroke: C.GRAU, 'stroke-width': 1 });
-  txt(s, X(p4[0]) + 6, y - R(p5[1]) - 20, `⌀${p4[1]}`, { fill: C.L });
+  massV(s, y - R(p4[1]), y + R(p4[1]), 596, `⌀${p4[1]}`, X(p4[0]));
   // Längen ab W
   [p4[0], p5[0], zmin].forEach((z, i) => massH(s, X(z), X(0), y + R(dmax) + 44 + i * 38, `${-z}`, y + R(z === p4[0] ? p4[1] : p5[1]), y + R(o.pts[0][1])));
   txt(s, (X(p4[0]) + X(p5[0])) / 2, 34, `Kegel ${o.winkel}`, { 'text-anchor': 'middle', fill: C.M });
