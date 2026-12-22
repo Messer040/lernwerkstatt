@@ -91,7 +91,7 @@ const BM2: Task = task({
     ];
   },
   fehler: (p) => weg([0, ((p.FG / 2) * (p.L - p.e)) / 2], [{ ask: 1, v: (p.FG * p.L) / 4, msg: 'Das ist Jans Fehler: F · l : 4 nur bei einer Kraft in der Mitte.' }]),
-  tipps: () => ['Bei zwei Kräften: Schneide unter der ersten Hand und nimm die linke Seite.', 'M_b = F_A · x, x = Abstand Lager bis Hand = (l − Handabstand) : 2.', 'Zwischen den Händen: F_A · x − F_A · (x − x) … das Moment bleibt gleich.'],
+  tipps: () => ['Bei zwei Kräften: Schneide unter der ersten Hand und nimm die linke Seite.', 'M_b = F_A · x, x = Abstand Lager bis Hand = (l − Handabstand) : 2.', 'Zwischen den Händen kommt links die Kraft der ersten Hand dazu. Sie ist gleich gross wie F_A und wirkt entgegengesetzt. Darum bleibt M_b dort gleich.'],
   loesung: (p) => {
     const x = (p.L - p.e) / 2;
     return [

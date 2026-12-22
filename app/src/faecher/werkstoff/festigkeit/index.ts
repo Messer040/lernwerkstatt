@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_ZWEILASTEN } from './zweilasten';
+import { AUFGABEN_AP } from './ap';
 
 // Formelzeichen und Namen wie im Tabellenbuch Metall S. 42–46 (σ_z, σ_d, τ_a, σ_b, τ_t, S_erf, W, W_p, ν).
 export const festigkeit: Kapitel = {
@@ -17,9 +18,10 @@ export const festigkeit: Kapitel = {
     { name: 'Sicherheitszahl ν', f: eq('ν = R_e : σ_z'), g: 'zäh: 1,5 (Spannungsnachweis), 1,7 (Vordimensionierung). Spröde gegen Bruch: 2,0 und 2,1' },
     { name: 'Flächenpressung', f: eq('p = ' + f('F') + ' : A') + ' · ' + eq('A_erf = ' + f('F') + ' : p_zul'), g: 'Zapfen, Bolzen: projizierte Fläche A = d · l. Richtwert p_zul = R_e : 1,2. 1 N/mm² = 100 N/cm²' },
     { name: 'Abscherung', f: eq('τ_a = ' + f('F') + ' : S') + ' · ' + eq('τ_a zul = τ_aF : ν'), g: 'S = alle Scherflächen (zweischnittig: 2 · π · d² : 4). Stahl: τ_aF ≈ 0,6 · R_e' },
+    { name: 'Lochen und Stanzen', f: eq('S = U · s') + ' · ' + eq(f('F') + ' = S · τ_aB'), g: 'U = Länge der Schnittlinie, s = Blechdicke. Rundes Loch: S = π · d · s (Mantel), nicht die Kreisfläche' },
     { name: 'Biegung', f: eq('σ_b = ' + m('M_b') + ' : W') + ' · ' + eq('σ_b zul = σ_bF : ν'), g: 'M_b = F · l (eingespannt), F · l : 4 (zwei Stützen, F in der Mitte), F · a · b : l (F ausserhalb der Mitte). Stahl: σ_bF ≈ 1,2 · R_e' },
     { name: 'Biegemoment bei zwei Kräften', f: eq(f('F_A') + ' = (F₁ · (b + c) + F₂ · c) : l') + ' · ' + eq(m('M_b1') + ' = ' + f('F_A') + ' · a') + ' · ' + eq(m('M_b(x)') + ' = ' + f('F_A') + ' · x − F₁ · (x − a)'), g: 'Grösstes M_b immer unter einer Kraft. F · l : 4 nur für eine Kraft in der Mitte' },
-    { name: 'Axiales Widerstandsmoment W', f: eq('W = b · h² : 6') + ' · ' + eq('W = π · ' + l('d') + '³ : 32'), g: 'Rechteck: h liegt in Kraftrichtung. Hochkant hält mehr als flach.' },
+    { name: 'Axiales Widerstandsmoment W', f: eq('W = b · h² : 6') + ' · ' + eq('W = π · ' + l('d') + '³ : 32'), g: 'Rechteck: h liegt in Kraftrichtung. Hochkant hält mehr als flach. Rohr: W = π · (D⁴ − d⁴) : (32 · D)' },
     { name: 'Torsion', f: eq('τ_t = ' + m('M_t') + ' : W_p') + ' · ' + eq('W_p = π · ' + l('d') + '³ : 16'), g: 'τ_t zul = τ_tF : ν, Stahl: τ_tF ≈ 0,7 · R_e. M_t = F · r = 9550 · P : n (N·m, kW, 1/min)' },
   ],
   karten: [
@@ -31,5 +33,5 @@ export const festigkeit: Kapitel = {
     { id: 'torsion', title: 'Torsion', ziel: 'Du rechnest Torsionsmoment, polares Widerstandsmoment, Torsionsspannung und den nötigen Wellendurchmesser.', hilfreich: ['biegung'] },
   ],
   erkl: ERKL['festigkeit'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_ZWEILASTEN],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_ZWEILASTEN, ...AUFGABEN_AP],
 };
