@@ -645,6 +645,18 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     po7: ['e = √(x² + y²)'],
     po10: ['L_max = L + t', 'L_min = L − t'],
   },
+  'zeichnung/gpslesen': {
+    // GPS: Ganze Zeichnung lesen
+  },
+  'zeichnung/gpsmaterial': {
+    // GPS: Materialbedingungen
+  },
+  'zeichnung/richtungort': {
+    // GPS: Richtung und Ort mit Bezugssystem
+  },
+  'zeichnung/ebenen': {
+    // GPS: Rundum und Ebenen-Indikatoren
+  },
   'zeichnung/geotol': {
     t2: [],
     t3: ['Abweichung = grösster Wert − kleinster Wert'],
