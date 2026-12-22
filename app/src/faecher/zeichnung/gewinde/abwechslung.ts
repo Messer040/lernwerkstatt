@@ -5,7 +5,6 @@ import { eq } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
-import { mm } from '../passungen/aufgaben';
 import { AUSLAUF_TB, REGEL_MASSE, REGEL_TB } from './daten';
 import { freistichFein, grundloch, zapfen } from './bilder-abwechslung';
 

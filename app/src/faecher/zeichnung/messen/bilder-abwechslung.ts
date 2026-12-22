@@ -45,8 +45,7 @@ export function zweiBohrungen(o: { w: number; d1: number; s: number; d2: number 
   massW(s, a, d, 38, f2(o.s + o.d1 + o.d2), cy);
   massW(s, x0, c1, y0 + h + 40, f2(o.w + o.d1 / 2), y0 + h, cy + (o.d1 * k) / 2 + 10);
   massW(s, c1, c2, y0 + h + 40, f2(o.s + (o.d1 + o.d2) / 2), cy + (o.d1 * k) / 2 + 10, cy + (o.d2 * k) / 2 + 10);
-  txt(s, 600, 34, 'oben: gemessen', { 'text-anchor': 'end', 'font-size': 18, fill: C.GRAU });
-  txt(s, 600, y0 + h + 72, 'unten: gerechnet', { 'text-anchor': 'end', 'font-size': 18, fill: C.GRAU });
+  txt(s, 320, y0 + h + 76, 'oben: von Rand zu Rand · unten: bis zur Mitte', { 'text-anchor': 'middle', 'font-size': 18, fill: C.GRAU });
   return s;
 }
 

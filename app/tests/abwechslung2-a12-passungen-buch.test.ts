@@ -12,7 +12,7 @@ const aufgabe = (id: string) => zeichnung.kapitel.flatMap((k) => k.aufgaben).fin
 /** Antworten beim ersten Aufruf: Zahl oder Text der richtigen Auswahl. */
 const antworten = (id: string) => {
   const t = aufgabe(id), p = probeWerte(t);
-  return t.asks(p).map((a) => ('opts' in a ? a.opts[a.a] : a.v));
+  return t.asks(p).map((a) => ('opts' in a ? a.opts[a.a] : (a as { v: number }).v));
 };
 
 /** Handrechnung zu den ersten Werten */
@@ -54,8 +54,8 @@ const HAND: Record<string, (number | string)[]> = {
   // TB S. 249: Nenn-⌀ 8, d₁ max. 8,8, s 1,5
   nt20: [8.8, 8, 0.8, 1.5, 'Er federt und spannt sich im Loch fest', 'Er darf nicht ganz geschlossen sein'],
   nt21: [38, 35, 20, 'Zylinderstift ISO 2338 – 10 m6 × 35 – St'],
-  // TB S. 279: ⌀40 → d₂ 37,5 h12, m 1,85 H13; IT12 = 0,25, IT13 = 0,14
-  nt22: [37.5, 37.25, 1.99, 2, 'Die Nut ist zu schmal, Nacharbeit ist möglich'],
+  // TB S. 279: ⌀40 → d₂ 37,5 h12, m 1,85 H13; IT12 = 0,25, IT13 = 0,14; gut: 37,40/1,90 · 37,25/1,99 · 37,50/1,95
+  nt22: [37.5, 37.25, 1.99, 3, 'Die Nut ist zu schmal, Nacharbeit ist möglich'],
 };
 
 describe('Abwechslung Runde 2: Zeichnungstechnik (a12)', () => {

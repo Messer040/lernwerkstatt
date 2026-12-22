@@ -21,7 +21,8 @@ export function grundloch(o: { H: number; d: number; db: number; b: number; t: n
   massS(s, y0, yb, 160, `b = ${de(o.b)}`, 200, cx - ra);
   massS(s, y0, yt, 112, `t₁ = ${de(o.t)}`, 200, cx - rk);
   massS(s, y0, yU, 64, `${de(o.H)}`, 200);
-  massS(s, ys, yU, 500, 'Rest', cx, 440);
+  massS(s, ys, yU, 480, '', cx, 440);
+  txt(s, 492, (ys + yU) / 2 + 7, 'Rest', { 'font-size': 20, fill: C.L });
   txt(s, cx + ra + 8, y0 - 12, `M${o.d}`, { 'font-size': 20, fill: C.L });
   return s;
 }
