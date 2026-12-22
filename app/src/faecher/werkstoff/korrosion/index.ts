@@ -1,5 +1,6 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 
 export const korrosion: Kapitel = {
@@ -23,5 +24,5 @@ export const korrosion: Kapitel = {
     { id: 'schaden', title: 'Schadensanalyse', ziel: 'Du ordnest einem Schadensbild die Ursache und eine Massnahme zu.' },
   ],
   erkl: ERKL['korrosion'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };
