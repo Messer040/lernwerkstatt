@@ -14,7 +14,7 @@ export function bereiche(titel: string, z: { n: string; von: number; bis: number
     const y = y1 + 12 + i * 62, ok = a.von >= grenze;
     s.append(el('rect', { x: X(a.von), y, width: X(a.bis) - X(a.von), height: 32, fill: ok ? '#bfe0cb' : '#d9dee5', stroke: ok ? C.M : C.GRAU, 'stroke-width': 2 }));
     txt(s, 118, y + 22, a.n, { 'font-size': 18, 'font-weight': 600, 'text-anchor': 'end' });
-    txt(s, (X(a.von) + X(a.bis)) / 2, y + 22, `${a.von} … ${a.bis}`, { 'font-size': 18, 'text-anchor': 'middle' });
+    txt(s, X(a.bis) + 8, y + 22, `${a.von} … ${a.bis}`, { 'font-size': 18 });
   });
   line(s, X(grenze), y1 - 8, X(grenze), y2, { stroke: C.V, 'stroke-width': 2.5, 'stroke-dasharray': '8 5' });
   txt(s, X(grenze), y1 - 14, `verlangt ${grenze}`, { 'font-size': 18, 'text-anchor': 'middle', fill: C.V, 'font-weight': 600 });

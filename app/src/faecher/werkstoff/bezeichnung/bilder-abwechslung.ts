@@ -1,5 +1,5 @@
 // Lösungsbilder zu «Abwechslung Runde 2» (22.12.2026). Eigene Zeichnung.
-import { blatt, C, el, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { blatt, C, el, gross, massH, massV, ref, txt } from '../../../core/draw/svg';
 
 /** Zwei Flachstahl-Querschnitte (Schnittfläche schraffiert) nebeneinander: alt und neu, gleiche Breite. */
 export function flachVergleich(b: number, t1: number, t2: number, n1: string, n2: string): SVGSVGElement {
@@ -12,5 +12,5 @@ export function flachVergleich(b: number, t1: number, t2: number, n1: string, n2
     massV(s, y, y + h, x - 32, String(t), x);
     txt(s, x + (b * k) / 2, 200, n, { 'font-size': 18, 'font-weight': 600, 'text-anchor': 'middle' });
   });
-  return s;
+  return gross(s, 18);
 }

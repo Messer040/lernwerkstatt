@@ -1,6 +1,6 @@
 // Lösungsbild zu «Abwechslung Runde 2» (22.12.2026): isolierte Schraubenverbindung Aluminium auf Stahl im Schnitt.
 // Eigenes Motiv. Darstellung (Schraube und Mutter nicht geschnitten, Schraffur gegengleich) nach Referenz: K0157.
-import { blatt, C, el, line, massV, ref, strichpunkt, txt } from '../../../core/draw/svg';
+import { blatt, C, el, gross, line, massV, ref, strichpunkt, txt } from '../../../core/draw/svg';
 
 let nr = 0;
 
@@ -49,5 +49,5 @@ export function isoliert(t: number, h: number, u: number): SVGSVGElement {
   lbl((yA + yF) / 2, (yA + yF) / 2 + 26, x2 - 12, 'Isolierung', C.V);
   lbl((yF + yT) / 2 + 20, (yF + yT) / 2 + 34, x2 - 20, 'Stahl');
   txt(s, 14, 26, 'l = Klemmlänge', { 'font-size': 18, fill: C.L });
-  return s;
+  return gross(s, 18);
 }
