@@ -209,3 +209,11 @@
 - Quellen: Guide S. 42 (K0840), 87 (K0910), 88 (K0911), 101–102 (K0935, K0937, K0939), 120 (K0970), 122–124 (K0972–K0977). Begriffe nach NA S. 127, 132, 134, 138 («theoretisch genaues Mass»). SIM und Orientierungsebenen-Indikator nur im Guide.
 - Bilder `gps-position/bilder.ts`: `lochplatte`, `zonenVergleich`, `flansch`, `deckel`, `lagerwand`, `rechteckZone`, `anschlag`, `indikatorTafel`. Bild-Check (5 Startwerte) ohne Funde, Screenshots 390 px angesehen.
 
+## GPS-Pakete G1, G4–G7 (22.12.2026, Chat «LW A16 GPS G1+G4–G7 (5 Agenten)»)
+- **G4 Ganze Zeichnung lesen:** Neues Kapitel `zeichnung/gps-zeichnung-lesen` (ID `gpslesen`), gz1–gz8: Lagerflansch, Welle, Konsole (Fläche oder Achse, Art des Masses, ISO 2768-mK, Funktion → Angabe, Fehler finden, Messprotokoll rot, Skizze selbst).
+- **G5 Materialbedingungen:** Neues Kapitel `zeichnung/gps-material` (ID `gpsmaterial`), mx1–mx9: Ⓜ mit MMS/MMVS, Zusatztoleranz, Funktionslehre, Messprotokoll; Zusatz ⌀0 CZ Ⓜ, Ⓡ, Ⓛ, Position ebener Flächen (G3 Rest).
+- **G1 Oberfläche:** `zeichnung/oberflaeche` ob22–ob34 (Positionen a–e, Rillenrichtung, Sammelangabe, x/y, 16%-Regel, Verfahren–Ra) und Karte «Alt und neu: ISO 1302 und ISO 21920»; Hinweise «neu» in ob2/4/5/12/15/16, zwei Leerzeichen «Ra  3,2» nach NA S. 88.
+- **G6 Richtung und Ort:** Neues Kapitel `zeichnung/gps-richtung-ort` (ID `richtungort`), ro1–ro10: Parallelität, ⊥ zu A/A|B, Neigungswinkel, Profile, Einfacher Lauf/Gesamtlauf, Koaxialität; Namen «Neigungswinkel», «Einfacher Lauf» in der App nach NA.
+- **G7 Ringsum und Ebenen-Indikatoren:** Neues Kapitel `zeichnung/gps-ebenen` (ID `ebenen`), eb1–eb11: ringsum/rundherum, SZ/CZ/UF, vier Indikatoren, Linienelemente, UF K ↔ L, Strichpunktlinie, 0,08 über 0,04/200.
+- Quellen: GPS-Guide K0794–K0803, K0829, K0884–K0936, K0956–K1005, K1020–K1031; NA S. 73–74, 87–94, 101, 113–121, 126–142; NA 2022 S. 186, 202, 204, 209, 210; TB S. 99–102, 111, 112, 116–119.
+- Buchfehler beachtet: Guide s143-1 (LMVS Aussenmass = LMS − t), s143-2 (Bezug ohne Toleranz). Buchtests: `g1-buch`, `g4-buch`, `gps-material-buch`, `g6-buch`, `ebenen-buch`.

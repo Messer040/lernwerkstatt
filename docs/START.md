@@ -23,8 +23,9 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 | S4 | Elektro: Schaltung selbst skizzieren, ρ Kupfer nach Tabellenbuch | Test Parallelschaltung nach den Ferien | offen |
 | S5 | Darstellende Geometrie (TopDesign Kap. 14–15) | evtl. Stoff bis zur Teilprüfung | offen |
 | S6 | Physik-Reste Druck und Leistung | Lücken aus dem Niveau-Check | offen |
+| S7 | GPS-Probeklausur (30 P) | Teilprüfung, neue GPS-Kapitel üben | offen |
 
-Gesperrt, solange A16 läuft (siehe LAUFEND.md): `zeichnung/oberflaeche`, `gps-zeichnung-lesen`, `gps-material`, `gps-richtung-ort`, `gps-ebenen`, `core/gps.ts`.
+Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
 
 ### S1 Probeklausuren Passungen und Ansichten/Schnitte
 - **Teil a:** `faecher/zeichnung/passungen/klausur.ts`, IDs `pak1`–`pak10`, 30 P. Quelle: TopDesign Kap. 6 (S. 91–110).
@@ -61,3 +62,8 @@ Gesperrt, solange A16 läuft (siehe LAUFEND.md): `zeichnung/oberflaeche`, `gps-z
 - **Teil a:** `physik/druck`: Gasverbrauch aus dem Flaschendruck (Arbeitsbuch Physik 69/11), Auswahl Velopumpe (70/p1), Schwimmerventil mit Hebel (K0533), je 1 schwierige Aufgabe zu Schweredruck und Auftrieb.
 - **Teil b:** `physik/leistung-wirkungsgrad`: Auswahlfragen-Block (43/p1–p4, 49/p1–p5), Pumpspeicher-Zyklus (48/13–14, rot).
 - **Quellen:** privat `unterlagen/buecher/arbeitsbuch-physik/` (`INHALT.md`, `STIL.md`). Buchtest ergänzen.
+
+### S7 GPS-Probeklausur
+- **Ordner:** `faecher/zeichnung/gps-zeichnung-lesen/klausur.ts`, Karte `klausur`, IDs `gpk1`–`gpk10`, 30 P.
+- **Inhalt:** gemischt aus `geotol`, `bezuege`, `position`, `gpslesen`, `gpsmaterial` (nur Ⓜ), `richtungort`: Symbole und Namen, Fläche oder Achse, Rahmen ausfüllen, Fehler finden, Positionsabweichung und Ⓜ rechnen, ISO 2768-mK. Nur Stoff, der im Normen-Auszug oder in TopDesign Kap. 8 (S. 121–144) steht, kein reiner Guide-Stoff.
+- **Muster und Test:** wie S1. Neue Teile zeichnen, keine Aufgabe doppeln.
