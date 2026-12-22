@@ -2,6 +2,7 @@
 import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../formelsatz';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 import { BILDER } from './extra';
 
@@ -30,7 +31,7 @@ export const winkelfunktionen: Kapitel = {
     { id: 'technik', title: 'Winkel in der Technik', ziel: 'Du findest das rechtwinklige Dreieck im Bauteil: Lochkreis, Sinuslineal, Schwalbenschwanz, Kegel, Zahnrad.', hilfreich: ['seite', 'winkel'] },
     { id: 'schief', title: 'Sinussatz und Kosinussatz', ziel: 'Du wählst im schiefwinkligen Dreieck den richtigen Satz und kennst die Falle mit dem zweiten Winkel.', hilfreich: ['seite', 'winkel'] },
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
   erkl: {
     lesen: ['Viertelkreis mit Punkt: rechter Winkel (90°)', 'Bogen mit zwei Pfeilen: der Winkel, um den es geht', 'Blau: gegebene Längen', 'Violett: die gesuchte Grösse', 'Magenta: Kräfte'],
     alltag: 'Eine Leiter lehnt an der Wand. Die Leiter ist die Hypotenuse, die Höhe an der Wand die Gegenkathete des Winkels am Boden, der Abstand am Boden die Ankathete.',
