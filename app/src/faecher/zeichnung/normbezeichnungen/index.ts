@@ -2,6 +2,7 @@
 // Nach Tabellenbuch S. 218–249 und Normen-Auszug S. 244–276. Rechnen mit Schraubenkräften: Kapitel maschinen/schrauben.
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { KLAUSUR } from './klausur';
 import { kopfStempel, senkungZyl, stifte } from './bilder';
 
 export const normbezeichnungen: Kapitel = {
@@ -27,6 +28,7 @@ export const normbezeichnungen: Kapitel = {
     { id: 'loecher', title: 'Durchgangslöcher und Senkungen', ziel: 'Du liest Durchgangslöcher und Senkungen aus dem Tabellenbuch und rechnest die Senktiefe.', hilfreich: ['kopf'] },
     { id: 'mutter', title: 'Muttern und Scheiben', ziel: 'Du liest Mutter- und Scheibenbezeichnungen und wählst die passende Mutter.', hilfreich: ['festigkeit'] },
     { id: 'stifte', title: 'Stifte und Blindniete', ziel: 'Du erkennst und bezeichnest Stifte, rechnest den Kegelstift und wählst den Blindniet nach der Klemmlänge.' },
+    { id: 'klausur', title: 'Probeklausur Normbezeichnungen (30 P)', ziel: 'Du bestimmst Normteile aus Bild und Messwerten, schreibst Bezeichnungen, prüfst eine Stückliste und rechnest mit Tabellenwerten.', hilfreich: ['lesen', 'mutter', 'stifte'] },
   ],
   begriffe: [
     { wort: 'Festigkeitsklasse', erkl: 'Zwei Zahlen mit Punkt, z. B. 8.8. Erste Zahl · 100 = R_m, erste · zweite · 10 = R_e.', frage: 'Wie heisst die Angabe «10.9» auf einem Schraubenkopf?', merk: '8.8 → 800 und 640 N/mm².', bild: () => kopfStempel('10.9') },
@@ -44,5 +46,5 @@ export const normbezeichnungen: Kapitel = {
     falle: 'Bei der Scheibe den Loch-Ø statt der Gewindegrösse schreiben. R_e mit · 100 statt · 10 rechnen. Die Mutter zu schwach wählen.',
     test: 'Benennung Norm-M d×l-Klasse, z. B. ISO 4017-M12×80-8.8. R_m = a · 100, R_e = a · b · 10. Mutter = erste Zahl. Durchgangsloch mittel H13. Senktiefe t = k + h + Z.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...KLAUSUR],
 };

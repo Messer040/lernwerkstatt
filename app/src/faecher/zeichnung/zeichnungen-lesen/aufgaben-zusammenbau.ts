@@ -59,7 +59,7 @@ const zsb2 = task({
     return [
       wahl(`a) A und ${q.f} gehören zu`, p.o[0], q.gleich ? 'demselben Teil' : 'zwei verschiedenen Teilen', [
         [q.gleich ? 'zwei verschiedenen Teilen' : 'demselben Teil', q.warum],
-        ['einem Normteil aus dem Katalog', 'Schraffierte Teile werden hier selbst hergestellt. Normteile wie Welle und Schraube sind weiss.'],
+        ['einem Normteil aus dem Katalog', 'Schraffierte Teile werden hier selbst hergestellt. Volle Teile wie Welle und Schraube sind weiss.'],
       ]),
       wahl('b) Woran erkennst du Flächen desselben Teils?', p.o[1], 'gleiche Richtung und gleicher Abstand', [
         ['gleiche Richtung, Abstand beliebig', 'Ein anderer Abstand zeigt ein anderes Teil an.'],

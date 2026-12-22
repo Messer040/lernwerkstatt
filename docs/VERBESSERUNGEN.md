@@ -53,6 +53,8 @@ Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUE
 
 ## Runde 16.12. nachmittags (Chat «LW 3 Agenten Elektro Klausuren Zeichnung»)
 - [x] **Probetests Elektro** (16.12., geprüft): Reihenschaltung ptr1–ptr10, Parallelschaltung pt1–pt10, Gemischt ptg1–ptg10, je 30 P.
+- [x] **Probeklausuren Normbezeichnungen (nbk1–nbk10) und Zeichnungslesen (zlk1–zlk10)** (22.12., S2, geprüft): je 30 P. Dabei korrigiert: nb21 (Leerzeichen in der Bezeichnung), zsb2 (Welle ist kein Normteil).
+- [ ] (S) ntk2: Mindest-Einschraubtiefe 1,2 · d stammt aus TopDesign S. 148 und TB S. 220. Der Normen-Auszug S. 239 nennt mindestens 1 · d. Beide Werte im Lösungsweg zeigen.
 - [x] **Probeklausuren Zeichnung** (16.12., geprüft): Normteile ntk, Gestaltungstechnik gtk, Konstruktionsmethodik kmk, Bemassung bmk, je 10 Aufgaben und 30 P.
 - [x] **Korrosion: Normalpotenziale** (16.12., geprüft): Mg, Al, Mn, Cr, Au nach TB S. 210. K, Na, Cd, Co, Pb, Hg stehen dort nicht.
 - [x] **Beschriftungen** (16.12., geprüft): Knobelbilder kn-bie2, kn-wand1, kn-add1, Sicherheitsbilder (Anlage, LS, FI), bm34.

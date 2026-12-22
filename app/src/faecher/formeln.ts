@@ -898,6 +898,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   },
   'zeichnung/zusammen': { zs10: [], zs13: [], zs15: [], zs20: ['Bohrung = Kennzahl · 5'], zs21: [] },
   'zeichnung/zlesen': {
+    zlk1: [], // Positionsnummern ablesen, keine Formel
     zl5: ['l_x = L − (l_1 + l_2 + l_3 + l_4)', 'G_o = N + Grenzabmass', 'G_u = N − Grenzabmass'],
     zl6: [],
     zl7: ['wirkliche Länge = Länge auf dem Papier : Massstabsfaktor'],
