@@ -105,6 +105,7 @@ import { zahnradDarstellung } from './zeichnung/zahnrad-darstellung';
 import { zeichnungenLesen } from './zeichnung/zeichnungen-lesen';
 import { werkstueckelemente } from './zeichnung/werkstueckelemente';
 import { konstruktionsmethodik } from './zeichnung/konstruktionsmethodik';
+import { cadCap } from './zeichnung/cad-cap';
 import { WISSEN as W_KM } from './zeichnung/konstruktionsmethodik/extra';
 import { gestaltungstechnik } from './zeichnung/gestaltungstechnik';
 import { WISSEN as W_GT } from './zeichnung/gestaltungstechnik/extra';
@@ -186,8 +187,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
-    kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen, Konstruktionsmethodik',
-    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, gestaltungstechnik],
+    kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen, Konstruktionsmethodik, CAD und Arbeitsplanung',
+    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, cadCap, gestaltungstechnik],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
     wissen: [...WISSEN_ZEICHNUNG, ...W_QM, ...W_KM, ...W_GT],
   },
