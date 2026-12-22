@@ -211,6 +211,7 @@
 
 ## GPS-Pakete G1, G4–G7 (22.12.2026, Chat «LW A16 GPS G1+G4–G7 (5 Agenten)»)
 - **G4 Ganze Zeichnung lesen:** Neues Kapitel `zeichnung/gps-zeichnung-lesen` (ID `gpslesen`), gz1–gz8: Lagerflansch, Welle, Konsole (Fläche oder Achse, Art des Masses, ISO 2768-mK, Funktion → Angabe, Fehler finden, Messprotokoll rot, Skizze selbst).
+- **Probeklausur GPS (30 P)** (22.12.): Karte `klausur` in `gpslesen`, gpk1–gpk10 über alle GPS-Kapitel (Symbol und Art, Lagerflansch, Massarten, Position ohne ⌀, Ⓜ mit MMVS, Neigungswinkel, Bezugssystem 3-2-1, Lauf aus Messprotokoll, Position einer Bohrung, Richtig/Falsch). Bilder aus den GPS-Kapiteln wiederverwendet.
 - **G5 Materialbedingungen:** Neues Kapitel `zeichnung/gps-material` (ID `gpsmaterial`), mx1–mx9: Ⓜ mit MMS/MMVS, Zusatztoleranz, Funktionslehre, Messprotokoll; Zusatz ⌀0 CZ Ⓜ, Ⓡ, Ⓛ, Position ebener Flächen (G3 Rest).
 - **G1 Oberfläche:** `zeichnung/oberflaeche` ob22–ob34 (Positionen a–e, Rillenrichtung, Sammelangabe, x/y, 16%-Regel, Verfahren–Ra) und Karte «Alt und neu: ISO 1302 und ISO 21920»; Hinweise «neu» in ob2/4/5/12/15/16, zwei Leerzeichen «Ra  3,2» nach NA S. 88.
 - **G6 Richtung und Ort:** Neues Kapitel `zeichnung/gps-richtung-ort` (ID `richtungort`), ro1–ro10: Parallelität, ⊥ zu A/A|B, Neigungswinkel, Profile, Einfacher Lauf/Gesamtlauf, Koaxialität; Namen «Neigungswinkel», «Einfacher Lauf» in der App nach NA.

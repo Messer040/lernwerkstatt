@@ -16,7 +16,7 @@ Quelle privat: `unterlagen/buecher/iso-gps-guide/` (Repo lernwerkstatt-unterlage
 - [ ] (S) Rahmen-Dialog (`core/gps.ts`): «0,2 CZ» und Ⓡ lassen sich nicht eingeben, darum CZ in gz4 als Auswahl und Ⓡ nur im Bild.
 - [ ] (S) GPS-Reste aus A16 (tiefe Priorität): Koaxialität mit Ⓐ (s091-2), Linienprofil als eigene Aufgabe, Oberfläche neu (Profilrichtung, n×, Strichpunktlinie, Positionen ①–⑯). Zusatzstoff aus dem GPS-Guide.
 - [ ] (S) Toleranzindikator (`core/draw/gps.ts`): Werte wie «0,04» sitzen knapp am rechten Rand des Felds.
-- [ ] (M) in Arbeit (22.12. 12:11, Chat «LW GPS-Probeklausur») **GPS-Probeklausur (30 P)** über die GPS-Kapitel (gpslesen, gpsmaterial, richtungort, position, bezuege, geotol), Stil Teilprüfung.
+- [x] (M) **GPS-Probeklausur (30 P)** über die GPS-Kapitel (gpslesen, gpsmaterial, richtungort, position, bezuege, geotol), Stil Teilprüfung. – erledigt 22.12. (geprüft): gpk1–gpk10 in `gps-zeichnung-lesen/klausur.ts`.
 - [x] (M) **G3 Lochbilder und Position** – erledigt 21.12. (A15): neues Kapitel `zeichnung/gps-position`, po1–po10.
 - [x] (S) G3 Rest: Position ebener Flächen zu einer Bezugsachse (Guide s124-2) und Null-Positionstoleranz ⌀0 CZ Ⓜ (S. 144, K1024) haben noch keine Aufgabe. Bei G5 (Materialbedingungen) mitnehmen. **Erledigt 22.12. (geprüft): mx6 und mx9.**
 - [ ] (S) **Lehrerfrage 5 ergänzt:** SIM und der Orientierungsebenen-Indikator ‹∥|A› stehen nur im GPS-Guide, nicht im Normen-Auszug. In `gps-position` po5 und po7 als «GPS-Guide» gekennzeichnet. Kommt das in der Teilprüfung?

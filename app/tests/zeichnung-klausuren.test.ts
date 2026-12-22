@@ -13,9 +13,14 @@ import { KLEMM_H, PF, SISCH } from '../src/faecher/zeichnung/normbezeichnungen/k
 import { ansichten } from '../src/faecher/zeichnung/ansichten';
 import { ansicht, kennung } from '../src/faecher/zeichnung/ansichten/koerper';
 import { plattenBlock } from '../src/faecher/zeichnung/ansichten/klausur-bilder';
+import { gpsZeichnungLesen } from '../src/faecher/zeichnung/gps-zeichnung-lesen';
 import type { Kapitel } from '../src/core/types';
 
+<<<<<<< HEAD
 const KAPITEL: Kapitel[] = [normteile, normbezeichnungen, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen, ansichten, zeichnungenLesen];
+=======
+const KAPITEL: Kapitel[] = [normteile, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen, ansichten, gpsZeichnungLesen];
+>>>>>>> 53a526b (GPS: Probeklausur 30 P (gpk1–gpk10))
 const zahl = (a: unknown) => (a as { v: number }).v;
 
 describe('Probeklausuren Zeichnung', () => {
@@ -139,5 +144,30 @@ describe('Klausur Ansichten', () => {
     for (const b of [20, 28]) expect(v(0, b)).not.toBe(v(10, 40));
     // bündig: zwischen Block und Platte ist nur noch eine verdeckte Kante
     expect(ansicht(plattenBlock(0, 20), 'V').linien.some((l) => l.art === 'verdeckt' && l.v1 === 15 && l.v2 === 15)).toBe(true);
+  });
+});
+
+describe('Klausur GPS: Werte', () => {
+  const t = (id: string) => gpsZeichnungLesen.aufgaben.find((x) => x.id === id)!;
+  it('gpk4: Höhe 40, Position 0,2 ohne ⌀: 39,9 bis 40,1 mm', () => {
+    const a = t('gpk4').asks({ L: 90, h: 40, tP: 20, tR: '0,05', tB: 10, o: [[0, 1, 2, 3]] } as never);
+    expect(zahl(a[1])).toBeCloseTo(39.9); expect(zahl(a[2])).toBeCloseTo(40.1);
+  });
+  it('gpk5: Bolzen ⌀12 0/−0,1, ⌀0,05 Ⓜ: MMVS 12,05, bei 11,96 → 0,09, max 0,15', () => {
+    const a = t('gpk5').asks({ d: 12, T: 10, t: 5, k: 4, o: [[0, 1, 2, 3]] } as never);
+    expect(zahl(a[0])).toBeCloseTo(12.05); expect(zahl(a[1])).toBeCloseTo(0.09); expect(zahl(a[2])).toBeCloseTo(0.15);
+  });
+  it('gpk6: L = 60, 5′: f = 60 · tan(5/60°) = 0,0873 mm', () => {
+    const a = t('gpk6').asks({ w: 20, L: 60, m: 5, t: 8 } as never);
+    expect(zahl(a[0])).toBeCloseTo(0.08727, 4);
+    expect(zahl(a[2])).toBeCloseTo(4.584, 2); // arctan(0,08 : 60) = 4,58′
+  });
+  it('gpk9: Δx 0,03, Δy 0,04 → f = 0,1 mm, an der Grenze gut', () => {
+    const a = t('gpk9').asks({ i: 1, d: [30, -40], t: 100, o: [[0, 1, 2, 3]] } as never);
+    expect(zahl(a[0])).toBeCloseTo(0.1); expect((a[1] as { a: number }).a).toBe(0);
+  });
+  it('gpk8: Einfacher Lauf und Gesamtlauf', () => {
+    const a = t('gpk8').asks({ w: [[0, 1, 0, -1], [1, 2, 1, 1], [3, 2, 3, 4]], tg: 4 } as never);
+    expect(zahl(a[0])).toBeCloseTo(0.02); expect(zahl(a[1])).toBeCloseTo(0.05); expect((a[2] as { a: number }).a).toBe(1);
   });
 });
