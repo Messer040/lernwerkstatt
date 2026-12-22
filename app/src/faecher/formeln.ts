@@ -650,6 +650,15 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   },
   'zeichnung/gpsmaterial': {
     // GPS: Materialbedingungen
+    mx1: ['MMVS = MMS + t', 't_zul = MMVS − d_ist'],
+    mx2: ['MMVS_B = MMS_B − t_B', 'MMVS_W = MMS_W + t_W', 'S_min = MMVS_B − MMVS_W'],
+    mx3: ['2 · t = D_min − d_max − s', 'MMVS = D_min − t'],
+    mx4: ['MMVS = MMS − t'],
+    mx5: ['t_zul = t + (D_ist − MMS)'],
+    mx6: ['MMVS = MMS − t', 'v = D_ist − MMVS'],
+    mx7: ['MMVS = MMS + t', 'd_max = MMVS − f'],
+    mx8: ['LMVS = LMS + t', 's_min = (D_a − LMVS) : 2'],
+    mx9: ['e_max = e + t : 2', 'SW_max = 2 · e + t'],
   },
   'zeichnung/richtungort': {
     // GPS: Richtung und Ort mit Bezugssystem
