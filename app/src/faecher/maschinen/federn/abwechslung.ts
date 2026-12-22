@@ -107,7 +107,7 @@ const FE31: Task = task<{ i: number }>({
     ];
   },
   fehler: (p) => {
-    const [d, De, , L0, sn, R, , L1] = TB_FEDER[p.i];
+    const [d, De, , , sn, R, , L1] = TB_FEDER[p.i];
     return [
       { ask: 3, v: R * L1, msg: 'R gehört zum Federweg, nicht zur Länge. s₁ = L₀ − L₁.' },
       { ask: 4, v: sn, msg: 'Ein Teil des Wegs ist im Einbau schon verbraucht. Zieh s₁ ab.' },

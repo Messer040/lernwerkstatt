@@ -92,8 +92,8 @@ export function fallgewicht(o: { h: string; s: string; m: string }): S {
   s.append(el('rect', { x: c - 60, y: 18, width: 120, height: 62, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 })); txt(s, c, 42, o.m, { ...T, ...M });
   s.append(el('rect', { x: c - 60, y: 190, width: 120, height: 62, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 1.6, 'stroke-dasharray': '7 5' }));
   kraft(s, c, 52, c, 132, 'F_G', c + 12, 124, T);
-  massV(s, 80, 194, 450, o.h, c + 62); massV(s, 194, 252, 450, o.s, c + 62);
+  massV(s, 80, 194, 450, '', c + 62); massV(s, 194, 252, 450, '', c + 62);
   s.querySelectorAll('text').forEach((t) => t.setAttribute('font-size', '20'));
-  txt(s, 474, 140, 'freier Fall', T); txt(s, 474, 230, 'Bremsen', T);
+  txt(s, 474, 128, o.h, { ...T, fill: C.L }); txt(s, 474, 156, 'freier Fall', T); txt(s, 474, 218, o.s, { ...T, fill: C.L }); txt(s, 474, 246, 'Bremsen', T);
   return s;
 }
