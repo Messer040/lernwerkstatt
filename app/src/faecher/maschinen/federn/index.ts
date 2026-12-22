@@ -3,6 +3,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 import { PROBETEST } from './probetest';
 import { federbild, kennArten, kombi, laengen, tellerReihe, vorspannung } from './bilder';
 
@@ -66,5 +67,5 @@ export const federn: Kapitel = {
     test: 'R = F : s. Reihe: gleiche Kraft, Wege addieren, weicher. Parallel: gleicher Weg, Kräfte addieren, härter. Fläche unter der Kennlinie = Arbeit.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...KLAUSUR, ...PROBETEST],
+  aufgaben: [...AUFGABEN, ...KLAUSUR, ...PROBETEST, ...ABWECHSLUNG],
 };

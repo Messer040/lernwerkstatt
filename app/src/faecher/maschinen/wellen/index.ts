@@ -4,6 +4,7 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW_WELLEN } from '../mw-lager/aufgaben';
 import { AUFGABEN_BUCH } from './aufgaben-buch';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN_MW41 } from './aufgaben-mw41';
 
 export const wellen: Kapitel = {
@@ -32,5 +33,5 @@ export const wellen: Kapitel = {
     { id: 'klausur', title: 'Probeklausur Wellen und Achsen (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Welle oder Achse, Belastungsfälle, Kerbwirkung, Zapfen, Wellenarten, Hohlwelle und Kurbelwelle nach Machine World 4.1.' },
   ],
   erkl: ERKL['wellen'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MW_WELLEN, ...AUFGABEN_MW41, ...AUFGABEN_BUCH, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW_WELLEN, ...AUFGABEN_MW41, ...AUFGABEN_BUCH, ...KLAUSUR, ...ABWECHSLUNG],
 };

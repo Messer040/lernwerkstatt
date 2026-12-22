@@ -6,6 +6,7 @@ import { AUFGABEN_ABGLEICH } from './aufgaben-abgleich';
 import { AUFGABEN_PFEILE } from './aufgaben-pfeile';
 import { PROBETEST } from './probetest';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 import { TRAINING_A } from './training-a';
 import { TRAINING_B } from './training-b';
 import { AUFGABEN_MW_LAGER } from '../mw-lager/aufgaben';
@@ -54,5 +55,5 @@ export const lagerarten: Kapitel = {
     { id: 'klausur', title: 'Probeklausur Lager (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Belastungsrichtung, Gleitlager, Wälzlager im Schnitt, Lagerung, Umfangslast, Schmierung und Kurzzeichen nach Machine World 4.2.' },
   ],
   erkl: ERKL['lagerarten'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_BUCH, ...AUFGABEN_MW_LAGER, ...AUFGABEN_ABGLEICH, ...AUFGABEN_PFEILE, ...TRAINING_A, ...TRAINING_B, ...PROBETEST, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_BUCH, ...AUFGABEN_MW_LAGER, ...AUFGABEN_ABGLEICH, ...AUFGABEN_PFEILE, ...TRAINING_A, ...TRAINING_B, ...PROBETEST, ...KLAUSUR, ...ABWECHSLUNG],
 };
