@@ -39,23 +39,24 @@ const K37: Task = task<P37>({
     const w = g37(p);
     return [
       `Formel ohne Zahlen: ${eq(`${l('d')} = ${l('D')} − C · ${l('L')}`)} und ${eq('tan(α/2) = C : 2')}`,
-      `a) ${eq(`${l('d')} = ${p.D} mm − ${p.L} mm : ${p.x} = <b>${fmt(w.d)} mm</b>`)}`,
-      `b) ${eq(`(${fmt(w.d)} mm − ${p.M} mm) : 2 = <b>${fmt(w.abs)} mm</b>`)}`,
+      `a) ${eq(`${l('d')} = ${p.D} mm − ${p.L} mm : ${p.x} = <b>${fmt(w.d, 2)} mm</b>`)}`,
+      `b) ${eq(`(${fmt(w.d, 2)} mm − ${p.M} mm) : 2 = <b>${fmt(w.abs)} mm</b>`)}`,
       `c) ${eq(`${p.l1} mm + ${p.L} mm + ${p.l3} mm = <b>${w.ges} mm</b>`)}`,
       `d) ${eq(`tan(α/2) = 1 : (2 · ${p.x}) = ${fmt(1 / (2 * p.x), 4)}`)} → <b>α/2 = ${fmt(w.w, 2)}°</b>`,
     ];
   },
-  loesungsbild: (p) => { const w = g37(p); return A.wellenende({ D: `⌀${p.D}`, d: `⌀${fmt(w.d)}`, M: `M${p.M}`, C: `1 : ${p.x}`, l1: `${p.l1}`, L: `${p.L}`, l3: `${p.l3}`, ges: `${w.ges}` }); },
+  loesungsbild: (p) => { const w = g37(p); return A.wellenende({ D: `⌀${p.D}`, d: `⌀${fmt(w.d, 2)}`, M: `M${p.M}`, C: `1 : ${p.x}`, l1: `${p.l1}`, L: `${p.L}`, l3: `${p.l3}`, ges: `${w.ges}` }); },
 });
 
 // ---------- kg38: Messreihe mit Ausreisser ----------
+/** d0 ist nie ganzzahlig, sonst fällt der falsche Messwert schon an der Kommastelle auf. */
 type P38 = { d0: number; x: number; i: number; e: number; o: number[][] };
 const XM = [10, 30, 50, 70];
 const g38 = (p: P38) => { const soll = XM.map((x) => rd(p.d0 + x / p.x)), ist = soll.map((v, i) => rd(i === p.i ? v + p.e : v)); return { soll, ist }; };
 const K38: Task = task<P38>({
   id: 'kg38', karte: 'verjuengung', stufe: 3, familie: 'fehler', title: 'Messreihe am Kegel: Eine Messung ist falsch', src: EIG,
-  gen: erst<P38>({ d0: 24, x: 10, i: 2, e: 0.6, o: [[1, 3, 0, 2]] }, () => ({ d0: pick([18, 20, 24, 30, 32]), x: pick([4, 5, 8, 10, 20]), i: pick([0, 1, 2, 3]), e: pick([-0.6, -0.4, 0.4, 0.6]), o: ord(4) })),
-  text: (p) => { const w = g38(p); return `Ein Kegel hat kein Mass mehr auf der Zeichnung. Du misst den Durchmesser an vier Stellen. x ist der Abstand von der kleinen Stirnfläche: ${tab(['Messung', '1', '2', '3', '4'], [['x in mm', ...XM.map(String)], ['⌀ in mm', ...w.ist.map((v) => fmt(v, 2))]])}Der Kegel ist gerade, seine Verjüngung ist überall gleich. Eine der vier Messungen ist falsch. a) Welche? b) Wie gross ist x in C = 1 : x? c) Welcher Durchmesser wäre an der falschen Stelle richtig? d) Welchen Durchmesser hat die kleine Stirnfläche?`; },
+  gen: erst<P38>({ d0: 24.2, x: 10, i: 2, e: 0.6, o: [[1, 3, 0, 2]] }, () => ({ d0: pick([18.3, 20.7, 24.2, 30.4, 32.6]), x: pick([4, 5, 8, 10, 20]), i: pick([0, 1, 2, 3]), e: pick([-0.6, -0.4, 0.4, 0.6]), o: ord(4) })),
+  text: (p) => { const w = g38(p); return `Ein Kegel hat kein Mass mehr auf der Zeichnung. Du misst den Durchmesser an vier Stellen. x ist der Abstand von der kleinen Stirnfläche: ${tab(['Messung', '1', '2', '3', '4'], [['x in mm', ...XM.map(String)], ['⌀ in mm', ...w.ist.map((v) => v.toFixed(2).replace('.', ','))]])}Der Kegel ist gerade, seine Verjüngung ist überall gleich. Eine der vier Messungen ist falsch. a) Welche? b) Wie gross ist x in C = 1 : x? c) Welcher Durchmesser wäre an der falschen Stelle richtig? d) Welchen Durchmesser hat die kleine Stirnfläche?`; },
   asks: (p) => {
     const w = g38(p);
     return [
@@ -90,9 +91,9 @@ const K38: Task = task<P38>({
 export const MORSE_L1 = [50, 53.5, 64, 81, 102.5, 129.5, 182];
 const g39 = (n: number) => ({ d1: MORSE_D1[n], x: morseX(n), l1: MORSE_L1[n], dk: MORSE_D1[n] - MORSE_L1[n] / morseX(n) });
 const K39: Task = task<{ n: number }>({
-  id: 'kg39', karte: 'werkzeug', stufe: 2, familie: 'umgekehrt', title: 'Bohrer ohne Schild: Welcher Morsekegel ist das?', src: `${EIG}, Tabelle TB S. 254`,
+  id: 'kg39', karte: 'werkzeug', stufe: 2, familie: 'umgekehrt', title: 'Fräser ohne Schild: Welcher Morsekegel ist das?', src: `${EIG}, Tabelle TB S. 254`,
   gen: erst({ n: 3 }, () => ({ n: pick([1, 2, 3, 4, 5]) })),
-  text: (p) => `Auf einem alten Werkzeug mit Kegelschaft (Form A, mit Anzuggewinde) ist die Grösse nicht mehr lesbar. Mit dem Messschieber misst du am dicken Ende des Kegels etwa ${fmt(MORSE_D1[p.n], 1)} mm. Es ist ein Morsekegel. Mach zuerst eine Skizze mit d_1, l_1 und dem kleinen Durchmesser. Die Masse fehlen: Tabellenbuch, Tabelle «Metrische Kegel, Morse-, Steilkegel». a) Welche Grösse hat der Morsekegel (MK …)? b) Wie gross ist x in der Verjüngung 1 : x? c) Wie lang ist der Kegel (l_1)? d) Berechne den Durchmesser am dünnen Ende im Abstand l_1 von d_1.`,
+  text: (p) => `Auf einem alten Fräser mit Kegelschaft (Form A, mit Anzuggewinde) ist die Grösse nicht mehr lesbar. Mit dem Messschieber misst du am dicken Ende des Kegels (bei d_1) etwa ${fmt(MORSE_D1[p.n], 1)} mm. Es ist ein Morsekegel. Mach zuerst eine Skizze mit d_1, l_1 und dem kleinen Durchmesser. Die Masse fehlen: Tabellenbuch, Tabelle «Metrische Kegel, Morse-, Steilkegel». a) Welche Grösse hat der Morsekegel (MK …)? b) Wie gross ist x in der Verjüngung 1 : x? c) Wie lang ist der Kegel (l_1)? d) Berechne den Durchmesser am dünnen Ende im Abstand l_1 von d_1.`,
   asks: (p) => { const w = g39(p.n); return [ex('a) MK', '', p.n), ex('b) x', '', w.x, 3), ex('c) l_1', 'mm', w.l1, 1), { k: 'd) kleiner ⌀', unit: 'mm', v: w.dk, tol: 0.004 }]; },
   fehler: (p) => {
     const w = g39(p.n);
@@ -111,11 +112,11 @@ const K39: Task = task<{ n: number }>({
       `Formel ohne Zahlen: ${eq(`${l('d')} = ${l('d_1')} − C · ${l('l_1')}`)}`,
       `a) Am nächsten liegt ${eq(`${l('d_1')} = ${fmt(w.d1, 3)} mm`)}. Es ist <b>MK ${p.n}</b>.`,
       `b) Verjüngung <b>1 : ${MORSE[p.n]}</b>`,
-      `c) ${eq(`${l('l_1')} = <b>${fmt(w.l1)} mm</b>`)}`,
-      `d) ${eq(`${l('d')} = ${fmt(w.d1, 3)} mm − ${fmt(w.l1)} mm : ${MORSE[p.n]} = <b>${fmt(w.dk, 2)} mm</b>`)}. Kontrolle: In der Tabelle steht d_3, fast der gleiche Wert.`,
+      `c) ${eq(`${l('l_1')} = <b>${fmt(w.l1, 1)} mm</b>`)}`,
+      `d) ${eq(`${l('d')} = ${fmt(w.d1, 3)} mm − ${fmt(w.l1, 1)} mm : ${MORSE[p.n]} = <b>${fmt(w.dk, 2)} mm</b>`)}. Kontrolle: In der Tabelle steht d_3, fast der gleiche Wert.`,
     ];
   },
-  loesungsbild: (p) => { const w = g39(p.n); return B.kegel({ D: `d_1 = ${fmt(w.d1, 3)}`, d: `⌀${fmt(w.dk, 2)}`, L: `l_1 = ${fmt(w.l1)}`, C: `1 : ${MORSE[p.n]}`, titel: `Morsekegel MK ${p.n}` }); },
+  loesungsbild: (p) => { const w = g39(p.n); return B.kegel({ D: `d_1 = ${fmt(w.d1, 3)}`, d: `⌀${fmt(w.dk, 2)}`, L: `l_1 = ${fmt(w.l1, 1)}`, C: `1 : ${MORSE[p.n]}`, titel: `Morsekegel MK ${p.n}` }); },
 });
 
 // ---------- kg40: Nabe steht zu weit aussen ----------

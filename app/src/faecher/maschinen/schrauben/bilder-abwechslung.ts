@@ -94,6 +94,7 @@ export function durchsteck(o: { masse?: { t1: string; t2: string; h: string; m: 
     mV(s, y1, y2, 140, q.t2, L);
     mV(s, y3, y4, 220, q.m, cx - 42);
     mV(s, y4, yE, 220, q.u, cx - a + 5);
+    line(s, cx + a - 3, yE, R + 2, yE); // Masshilfslinie bis zum Schraubenende
     mV(s, y0, yE, 480, q.l, R);
     hinweis(s, 392, 252, cx + 46, (y2 + y3) / 2, q.h);
     txt(s, 300, 372, 'Mutter ganz auf dem Gewinde, das Ende steht vor', { 'font-size': 18, fill: C.GRAU, 'text-anchor': 'middle' });

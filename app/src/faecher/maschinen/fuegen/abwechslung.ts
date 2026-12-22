@@ -106,7 +106,7 @@ const g58 = (p: P58) => { const q = VERSUCH[p.i], F = p.k * q.F[1]; return { ...
 const F58: Task = task<P58>({
   id: 'fg58', karte: 'kleben', stufe: 3, familie: 'kette', title: 'Klebversuch auswerten: länger oder breiter kleben?', src: EIG,
   gen: erst<P58>({ i: 0, k: 2, o: [[1, 0, 2]] }, () => ({ i: pick([0, 1, 2]), k: pick([1.5, 2, 2.5, 3]), o: ord(3) })),
-  text: (p) => { const w = g58(p); return `Zwei Bleche wurden überlappt geklebt und bis zum Bruch gezogen. Alle Proben waren b = ${w.b} mm breit und gleich geklebt. Nur die Überlappungslänge l_ü war verschieden: ${tab(['l_ü in mm', ...LU.map(String)], [['Bruchkraft F in kN', ...w.F.map((x) => fmt(x, 1))]])}a) Wie gross war die mittlere Scherspannung beim Bruch bei l_ü = 10 mm? b) Und bei l_ü = 40 mm? c) Was zeigt der Vergleich? d) Eine Verbindung muss ${fmt(w.Fz)} kN bis zum Bruch halten. Die Überlappung bleibt 20 mm. Annahme: Die Bruchkraft wächst im gleichen Verhältnis wie die Breite. Wie breit müssen die Bleche sein?`; },
+  text: (p) => { const w = g58(p); return `Zwei Bleche wurden überlappt geklebt und bis zum Bruch gezogen. Alle Proben waren b = ${w.b} mm breit und gleich geklebt. Nur die Überlappungslänge l_ü war verschieden: ${tab(['l_ü in mm', ...LU.map(String)], [['Bruchkraft F in kN', ...w.F.map((x) => fmt(x, 1))]])}a) Wie gross war die mittlere Scherspannung beim Bruch bei l_ü = 10 mm? b) Und bei l_ü = 40 mm? c) Was zeigt der Vergleich? d) Eine Verbindung muss ${fmt(w.Fz, 2)} kN bis zum Bruch halten. Die Überlappung bleibt 20 mm. Annahme: Die Bruchkraft wächst im gleichen Verhältnis wie die Breite. Wie breit müssen die Bleche sein?`; },
   asks: (p) => {
     const w = g58(p);
     return [
@@ -135,7 +135,7 @@ const F58: Task = task<P58>({
       `a) ${eq(`τ = ${fmt(w.F[0] * 1000)} N : (${w.b} · 10) mm² = <b>${fmt(w.t1, 1)} N/mm²</b>`)}`,
       `b) ${eq(`τ = ${fmt(w.F[3] * 1000)} N : (${w.b} · 40) mm² = <b>${fmt(w.t4, 1)} N/mm²</b>`)}`,
       'c) Die lange Überlappung <b>trägt pro mm² schlechter</b>. Die Spannung ist an den Enden der Klebfläche am grössten. Die Mitte hilft nur wenig mit.',
-      `d) ${eq(`${l('b')} = ${w.b} mm · ${fmt(w.Fz)} kN : ${fmt(w.F[1], 1)} kN = <b>${fmt(w.bn)} mm</b>`)}`,
+      `d) ${eq(`${l('b')} = ${w.b} mm · ${fmt(w.Fz, 2)} kN : ${fmt(w.F[1], 1)} kN = <b>${fmt(w.bn)} mm</b>`)}`,
       'Merke: Breiter kleben hilft voll. Länger kleben hilft immer weniger.',
     ];
   },
@@ -148,7 +148,7 @@ const g59 = (p: P59) => { const F = (p.p / 10) * ((Math.PI * p.d * p.d) / 4), A1
 const F59: Task = task<P59>({
   id: 'fg59', karte: 'kleben', stufe: 3, familie: 'kette', title: 'Geklebte Kappe unter Druck: Hält die Klebung?', src: `${EIG}, τ_B aus TB S. 411`,
   gen: erst<P59>({ d: 30, lk: 20, p: 60 }, () => { for (;;) { const p = { d: pick([20, 25, 30, 40, 50]), lk: pick([15, 20, 25, 30, 40]), p: pick([16, 25, 40, 60]) }; const v = g59(p).v; if (v > 1.8 && v < 9) return p; } }),
-  text: (p) => `Ein Rohr mit dem Aussendurchmesser ${p.d} mm wird am Ende mit einer Kappe verschlossen. Die Kappe steckt ${p.lk} mm weit über dem Rohr und ist dort ringsum mit Epoxidharz aufgeklebt. Im Rohr herrscht ein Überdruck von ${p.p} bar. Mach zuerst eine Skizze im Längsschnitt und markiere die Klebfläche. Annahme: Das Öl kommt bis zum Klebspalt, der Druck wirkt also auf die Kreisfläche mit ⌀${p.d} mm. Die Zugscherfestigkeit fehlt: Tabellenbuch, Tabelle «Klebstoffe», Spalte τ_B. Rechne mit dem kleinsten Wert für Epoxidharz. a) Mit welcher Kraft drückt das Öl die Kappe weg? b) Wie gross ist die Klebfläche? c) Wie gross ist die Scherspannung in der Klebschicht? d) Welchen Wert τ_B nimmst du? e) Wie gross ist die Sicherheit gegen Bruch?`,
+  text: (p) => `Ein Rohr mit dem Aussendurchmesser ${p.d} mm wird am Ende mit einer Kappe verschlossen. Die Kappe steckt ${p.lk} mm weit über dem Rohr und ist dort ringsum mit Epoxidharz aufgeklebt. Im Rohr ist Öl mit einem Überdruck von ${p.p} bar. Mach zuerst eine Skizze im Längsschnitt und markiere die Klebfläche. Annahme: Das Öl kommt bis zum Klebspalt, der Druck wirkt also auf die Kreisfläche mit ⌀${p.d} mm. Die Zugscherfestigkeit fehlt: Tabellenbuch, Tabelle «Klebstoffe», Spalte τ_B. Rechne mit dem kleinsten Wert für Epoxidharz. a) Mit welcher Kraft drückt das Öl die Kappe weg? b) Wie gross ist die Klebfläche? c) Wie gross ist die Scherspannung in der Klebschicht? d) Welchen Wert τ_B nimmst du? e) Wie gross ist die Sicherheit gegen Bruch?`,
   asks: (p) => { const w = g59(p); return [{ k: 'a) F', unit: 'N', v: w.F }, { k: 'b) Klebfläche', unit: 'mm²', v: w.A1 }, { k: 'c) τ', unit: 'N/mm²', v: w.t }, ex('d) τ_B', 'N/mm²', 10), { k: 'e) Sicherheit ν', unit: '', v: w.v }]; },
   fehler: (p) => {
     const w = g59(p);
