@@ -645,6 +645,22 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     po7: ['e = √(x² + y²)'],
     po10: ['L_max = L + t', 'L_min = L − t'],
   },
+  'zeichnung/gpslesen': {
+    // GPS: Ganze Zeichnung lesen
+    gz3: ['Höchstmass = Nennmass + Grenzabmass', 'Mindestmass = Nennmass − Grenzabmass'],
+    gz6: ['h_min = h − t : 2', 'h_max = h + t : 2'],
+    gz7: ['f = 2 · |h_ist − h|'],
+    gz8: ['Mindestmass = Nennmass − Grenzabmass'],
+  },
+  'zeichnung/gpsmaterial': {
+    // GPS: Materialbedingungen
+  },
+  'zeichnung/richtungort': {
+    // GPS: Richtung und Ort mit Bezugssystem
+  },
+  'zeichnung/ebenen': {
+    // GPS: Rundum und Ebenen-Indikatoren
+  },
   'zeichnung/geotol': {
     t2: [],
     t3: ['Abweichung = grösster Wert − kleinster Wert'],
