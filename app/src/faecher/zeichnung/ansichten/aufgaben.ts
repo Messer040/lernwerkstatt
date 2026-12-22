@@ -728,15 +728,15 @@ const BESONDERE_A: Task[] = [
 
 // ================================================================= Schnitte
 const SCHNITT_N = ['Vollschnitt', 'Halbschnitt', 'Teilschnitt'];
-const FEHLER_HALB: DFehler[] = ['verdeckt', 'umlaufFehlt', 'stirnDurch', 'bohrungSchraffiert'];
+const FEHLER_HALB: DFehler[] = ['verdeckt', 'umlaufFehlt', 'stirnFehlt', 'bohrungSchraffiert'];
 const FEHLER_TEXT: Record<DFehler, { kurz: string; why: string }> = {
   verdeckt: { kurz: 'Verdeckte Kanten in der Ansichtshälfte', why: 'Im Halbschnitt zeichnet man keine verdeckten Kanten.' },
   umlaufFehlt: { kurz: 'Die Kante am Absatz der Bohrung fehlt', why: 'Umlaufkanten, die durch das Schneiden sichtbar werden, muss man zeichnen.' },
-  stirnDurch: { kurz: 'Die Stirnkante geht durch die Bohrung', why: 'Im Schnitt ist die Bohrung offen: Die Stirnkante endet an der Bohrung.' },
+  stirnFehlt: { kurz: 'Die Stirnkante über der Bohrung fehlt', why: 'Hinter der Schnittebene sieht man den Rand der Bohrung. Die Stirnkante geht als breite Volllinie durch.' },
   bohrungSchraffiert: { kurz: 'Die Bohrung ist mitschraffiert', why: 'Schraffiert wird nur, wo Material geschnitten ist. Die Bohrung ist leer.' },
   richtung: { kurz: 'Oben und unten verschieden schraffiert', why: 'Schnittflächen desselben Teils schraffiert man gleich.' },
 };
-const FEHLER_VOLL: DFehler[] = ['umlaufFehlt', 'stirnDurch', 'bohrungSchraffiert', 'richtung'];
+const FEHLER_VOLL: DFehler[] = ['umlaufFehlt', 'stirnFehlt', 'bohrungSchraffiert', 'richtung'];
 const RIPPE: RippeArt[] = ['richtig', 'schraffiert', 'ohne'];
 
 const SCHNITTE: Task[] = [
@@ -758,7 +758,7 @@ const SCHNITTE: Task[] = [
   task({
     id: 'av27', karte: 'schnitt', stufe: 2, familie: 'bild', src: 'nach TB S. 74–75 und NA S. 51',
     title: 'Den richtigen Halbschnitt finden',
-    gen: erst({ t: 0, f: ['umlaufFehlt', null, 'verdeckt', 'stirnDurch'] as (DFehler | null)[], o: reihen(1) }, () => {
+    gen: erst({ t: 0, f: ['umlaufFehlt', null, 'verdeckt', 'stirnFehlt'] as (DFehler | null)[], o: reihen(1) }, () => {
       const f: (DFehler | null)[] = [null, ...mische(4).slice(0, 3).map((i) => FEHLER_HALB[i])];
       return { t: pick(bis(DREHTEILE.length)), f: mische(4).map((i) => f[i]), o: reihen(1) };
     }),

@@ -33,7 +33,7 @@ const radius = (ab: [number, number, number][], x: number) => ab.find((a) => x >
 
 export type DArt = 'ansicht' | 'voll' | 'halb' | 'teil';
 /** Zeichenfehler für «Fehler finden». */
-export type DFehler = 'verdeckt' | 'bohrungSchraffiert' | 'umlaufFehlt' | 'stirnDurch' | 'richtung';
+export type DFehler = 'verdeckt' | 'bohrungSchraffiert' | 'umlaufFehlt' | 'stirnFehlt' | 'richtung';
 
 export interface DOpt {
   /** Ansicht: verdeckte Bohrung zeigen */
@@ -105,8 +105,9 @@ export function drehteil(s: S, t: Drehteil, x0: number, ya: number, m: number, a
     const Rg = Math.max(links, rechts), Rk = Math.min(links, rechts);
     for (const h of [1, -1]) {
       if (!imSchnitt(h, x)) { sicht(x, 0, x, h * Rg); continue; }
-      if (f === 'stirnDurch' && (x === 0 || x === L)) { sicht(x, 0, x, h * Rg); continue; }
-      // Schnitt: Linie nur über den Absatz bzw. die Schnittfläche, nicht durch die Bohrung
+      // Stirnflächen: Die hintere Hälfte der Bohrungskante ist sichtbar, die Linie geht über die Bohrung durch (TB S. 74, TopDesign S. 49)
+      if (f !== 'stirnFehlt' && (x === 0 || x === L)) { sicht(x, 0, x, h * Rg); continue; }
+      // Absatz aussen: Linie nur über den Absatz, nicht durch die Schnittfläche (Fehler «Stirnkante fehlt»: nur die Schnittfläche)
       const r = x === 0 ? ri(1e-6) : x === L ? ri(L - 1e-6) : Math.max(ri(x - 1e-6), ri(x + 1e-6));
       const von = Rk > 0 ? Rk : r;
       if (Rg > von) sicht(x, h * von, x, h * Rg);

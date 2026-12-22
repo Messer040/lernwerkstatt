@@ -856,6 +856,12 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     m55: ['Höchstwinkel = Nennwinkel + Abmass', 'Mindestwinkel = Nennwinkel − Abmass'],
   },
   'zeichnung/passungen': {
+    // Probeklausur
+    pak3: ['Übermass = Schieberbreite − Führungsbreite'],
+    pak5: ['Höchstspiel = ES − ei', 'Mindestübermass = ei − ES'],
+    pak6: ['Höchstspiel = ES − ei'],
+    pak7: ['Höchstspiel = ES − ei', 'Mindestspiel = EI − es'],
+    pak9: ['Höchstspiel = ES − ei'],
     pa1: ['Höchstmass = N + es', 'Mindestmass = N + ei', 'T = Höchstmass − Mindestmass'],
     pa3: ['Höchstmass = N + ES', 'Höchstspiel = ES − ei', 'Mindestspiel = EI − es'],
     pa4: ['es = Höchstmass − N', 'ei = Mindestmass − N'],
@@ -910,7 +916,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   },
   // Mathe: Gleichungen haben keine Formel. Die übrigen Aufgaben schreiben «Formel ohne Zahlen» selbst (mit Bruchstrich).
   'mathe/formeln': Object.fromEntries(Array.from({ length: 31 }, (_, i) => [`fu${i + 1}`, []])),
-  'zeichnung/ansichten': { av35: [] },
+  'zeichnung/ansichten': { av35: [], ank5: ['Restdicke = Plattendicke − Tiefe'], ank8: ['s = (D − d) : 2'] },
 };
 
 // Kapitel mit eigener Datei `extra.ts` (Machine World 4.6 bis 4.10)

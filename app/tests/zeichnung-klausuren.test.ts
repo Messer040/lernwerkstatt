@@ -7,9 +7,12 @@ import { bemassung } from '../src/faecher/zeichnung/bemassung';
 import { passungen } from '../src/faecher/zeichnung/passungen';
 import { tb } from '../src/faecher/zeichnung/passungen/klausur';
 import { ISO } from '../src/faecher/zeichnung/passungen/aufgaben';
+import { ansichten } from '../src/faecher/zeichnung/ansichten';
+import { ansicht, kennung } from '../src/faecher/zeichnung/ansichten/koerper';
+import { plattenBlock } from '../src/faecher/zeichnung/ansichten/klausur-bilder';
 import type { Kapitel } from '../src/core/types';
 
-const KAPITEL: Kapitel[] = [normteile, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen];
+const KAPITEL: Kapitel[] = [normteile, gestaltungstechnik, konstruktionsmethodik, bemassung, passungen, ansichten];
 const zahl = (a: unknown) => (a as { v: number }).v;
 
 describe('Probeklausuren Zeichnung', () => {
@@ -58,5 +61,15 @@ describe('Klausur Passungen: Werte aus dem Tabellenbuch', () => {
     const a = t('pak7').asks({ n: 55, p: 'P9/h9', r: [[0, 1, 2]] } as never);
     expect(zahl(a[0])).toBe(42); expect(zahl(a[1])).toBe(-106);
     expect((a[2] as { opts: string[]; a: number }).opts[0]).toBe('Übergangspassung');
+  });
+});
+
+describe('Klausur Ansichten', () => {
+  it('ank2: drei Blöcke geben die gleiche Vorderansicht, der bündige eine andere', () => {
+    const v = (a: number, b: number) => kennung(ansicht(plattenBlock(a, b), 'V'));
+    expect(v(12, 28)).toBe(v(10, 40)); expect(v(22, 40)).toBe(v(10, 40));
+    for (const b of [20, 28]) expect(v(0, b)).not.toBe(v(10, 40));
+    // bündig: zwischen Block und Platte ist nur noch eine verdeckte Kante
+    expect(ansicht(plattenBlock(0, 20), 'V').linien.some((l) => l.art === 'verdeckt' && l.v1 === 15 && l.v2 === 15)).toBe(true);
   });
 });
