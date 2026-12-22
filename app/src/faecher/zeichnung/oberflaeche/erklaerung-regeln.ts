@@ -82,7 +82,7 @@ export const REGELN: SchrittMap = {
   ob8: () => {
     const b: Bild = () => B.bolzen();
     return E([
-      ['Es gibt zwei Orte mit Angaben: am Teil und bei der Sammelangabe. Eine Fläche hat entweder ihr eigenes Symbol, oder es gilt die Sammelangabe.', ring(ring(b, 542, 32, 66, 30), 446, 228, 134, 36)],
+      ['Es gibt zwei Orte mit Angaben: am Teil und bei der Sammelangabe. Eine Fläche hat entweder ihr eigenes Symbol, oder es gilt die Sammelangabe.', ring(ring(b, 536, 32, 60, 30), 440, 228, 124, 36)],
       ['a) Such die Gewinde M12. Dort steht kein Symbol, und das ist richtig so. Gewinde bekommen ohne besondere Anforderung keines. Die Aussage ist <b>falsch</b>.', hebe(feld(b, [50, 96, 90, 68], [340, 96, 90, 68]), 'M12')],
       ['b) Eine Fase bricht nur die scharfe Kante. Auf ihr sitzt nichts. Ohne besondere Anforderung braucht sie kein Symbol. Die Aussage ist <b>wahr</b>.', bild(200, 'Bolzenende mit Fase', (s) => {
         kante(s, 'M120,50 H420 L450,80 V140 L420,170 H120 Z'); linie(s, 420, 50, 420, 170, 2.6); linie(s, 240, 66, 436, 66); linie(s, 240, 154, 436, 154); linie(s, 240, 50, 240, 170, 2.6);
