@@ -157,14 +157,16 @@ export function quader3d(o: { nr: Record<Seite, number>; b?: 'A' | 'B' | 'C'; we
   hinten([195, 200], [80, 125], o.nr.links, 'links', 'end', -18, 6);
   hinten([265, 300], [190, 420], o.nr.unten, 'unten', 'end', -18, 6);
   // Bezüge
-  const bz = (von: P, ecke: P, b: string, dir: 'left' | 'right', zu = false) => {
+  // Punkt auf der Fläche, Hinweislinie mit waagrechtem Stück, darauf steht das Bezugsdreieck
+  const bz = (von: P, ecke: P, b: string, dir: 'up' | 'down', dx: number, zu = false) => {
     ln(s, ...von, ...ecke, { 'stroke-width': 1.2, ...(zu ? { 'stroke-dasharray': '6 4' } : {}) });
+    ln(s, ...ecke, ecke[0] + dx, ecke[1], { 'stroke-width': 1.2 });
     s.append(el('circle', { cx: von[0], cy: von[1], r: zu ? 4 : 3.5, fill: zu ? '#fff' : C.INK, stroke: C.INK, 'stroke-width': 1.2 }));
-    bezug(s, ...ecke, b, dir, 8);
+    bezug(s, ecke[0] + dx * 0.6, ecke[1], b, dir, 6);
   };
-  bz([165, 260], [95, 330], 'A', 'left');
-  bz([410, 270], [480, 270], 'C', 'right');
-  bz([345, 318], [430, 410], 'B', 'right', true);
+  bz([165, 235], [95, 315], 'A', 'down', -42);
+  bz([410, 270], [470, 270], 'C', 'down', 42);
+  bz([345, 318], [430, 415], 'B', 'up', 42, true);
   if (o.b) {
     const z: GtZeile = { sym: 'flaechenprofil', zone: '', wert: `${o.wert} CZ`, mod: [], bezug: ['', '', ''] };
     hinweis(s, [300, 45], [255, 45], [255, 150], 'ringsum', true);
@@ -194,7 +196,7 @@ export function abdeckplatte(o: { R: number; wert: string; mod: ZonMod; zone?: b
     } else band(`M${x0} ${yo}H${xr - r}A${r} ${r} 0 0 1 ${xr} ${yo + r}V${yb}H${x0}Z`);
     s.append(el('path', { d: `M${x0} ${yo}H${xr - r}A${r} ${r} 0 0 1 ${xr} ${yo + r}V${yb}H${x0}Z`, fill: 'none', stroke: C.INK, 'stroke-width': 1.2 }));
     txt(s, x0, 40, o.mod === 'SZ' ? 'SZ: 5 getrennte Zonen, jede liegt für sich' : `${o.mod}: eine durchgehende Zone um die Kontur`, { 'font-size': 18, fill: C.V });
-    txt(s, x0, 66, `Zonenbreite ${o.wert}, stark vergrössert`, { 'font-size': 16.6, fill: C.GRAU });
+    txt(s, x0, 66, `Zonenbreite ${o.wert}, stark vergrössert${o.mod === 'SZ' ? ' und verschoben' : ''}`, { 'font-size': 16.6, fill: C.GRAU });
     return s;
   }
   s.append(el('path', { d: `M${x0} ${yo}H${xr - r}A${r} ${r} 0 0 1 ${xr} ${yo + r}V${yb}H${x0}Z`, fill: FUELL, stroke: C.INK, 'stroke-width': BREIT }));
@@ -227,7 +229,7 @@ export function indikatorTafel(inds: Ind[], worte?: string[]): S {
   const s = blatt(40 + inds.length * 62, 'Vier Indikatoren');
   inds.forEach((d, i) => {
     const y = 26 + i * 62;
-    nummer(s, 60, y + 15, i + 1);
+    if (inds.length > 1) nummer(s, 60, y + 15, i + 1);
     s.append(el('rect', { x: 110, y, width: 110, height: 30, fill: '#fff', stroke: C.GRAU, 'stroke-width': 1.3 }));
     ln(s, 140, y, 140, y + 30, { stroke: C.GRAU, 'stroke-width': 1.3 });
     txt(s, 180, y + 19, '…', { 'text-anchor': 'middle', 'font-size': 18, fill: C.GRAU });
@@ -343,7 +345,7 @@ export function zapfenZone(o: { tx: number; ty: number; dx: number; dy: number; 
   const ex = x0 + o.dx * k, ey = y0 - o.dy * k;
   ln(s, x0, y0, ex, ey, { stroke: C.R, 'stroke-width': 2.4 });
   s.append(el('circle', { cx: x0, cy: y0, r: 5, fill: C.R }), el('circle', { cx: ex, cy: ey, r: 5, fill: C.R }));
-  txt(s, ex + 12, ey + 6, 'Achse oben', { 'font-size': 17, fill: C.R });
+  txt(s, ex, Math.min(ey, y0 - h) - 14, 'Achse oben', { 'font-size': 17, fill: C.R, 'text-anchor': 'middle' });
   txt(s, 20, 30, 'Zone von oben gesehen, stark vergrössert', { 'font-size': 17, fill: C.GRAU });
   txt(s, 20, 54, 'Fuss der Achse in der Ecke: ungünstigste Lage', { 'font-size': 17, fill: C.GRAU });
   return s;
@@ -385,9 +387,9 @@ export function kufe(o: Kufe & { wert: string; loesung?: boolean }): S {
   else { hinweislinie(s, [[xv + 34, y2 + 28], [xv, y2]]); txt(s, xv + 38, y2 + 38, 'L', { 'font-size': 18 }); }
   // Angabe: «UF K ↔ L» über dem Indikator
   const ix = 430, iy = 55, z: GtZeile = { sym: 'flaechenprofil', zone: '', wert: o.wert, mod: [], bezug: ['', '', ''] };
-  txt(s, ix, iy - 9, 'UF  K', { 'font-size': 17, 'xml:space': 'preserve' });
-  mass(s, ix + 52, iy - 15, ix + 86, iy - 15);
-  txt(s, ix + 91, iy - 9, 'L', { 'font-size': 17 });
+  txt(s, ix, iy - 9, 'UF K', { 'font-size': 17 });
+  mass(s, ix + 42, iy - 15, ix + 76, iy - 15);
+  txt(s, ix + 82, iy - 9, 'L', { 'font-size': 17 });
   hinweislinie(s, [[ix, iy + 15], [ix - 40, iy + 15], [xc + r1 * Math.cos(Math.PI / 3), y1 - r1 * Math.sin(Math.PI / 3)]]);
   indikator(s, ix, iy, [z]);
   return s;
@@ -430,7 +432,7 @@ export function messverlauf(o: { werte: number[]; fenster: number; oben: string;
 export function leisteBereich(o: { a: number; b: number; wert: string; loesung?: boolean }): S {
   const s = blatt(345, 'Führungsleiste mit eingeschränktem Bereich');
   const x0 = 70, k = 4.4, L = 100, yo = 160, yb = 245, X = (x: number) => x0 + x * k;
-  if (o.loesung) s.append(el('rect', { x: X(o.a), y: yo - 10, width: o.b * k, height: 10, fill: ZONE, stroke: C.V, 'stroke-width': 1 }));
+  if (o.loesung) s.append(el('rect', { x: X(o.a), y: yo - 10, width: o.b * k, height: 10, fill: ZONE }));
   poly(s, [[X(0), yb], [X(L), yb], [X(L), yo + 12], [X(L) - 12, yo], [X(0) + 12, yo], [X(0), yo + 12]]);
   // breite Strichpunktlinie ausserhalb der Kante (NA Fig. 138/4)
   ln(s, X(o.a), yo - 8, X(o.a + o.b), yo - 8, { stroke: o.loesung ? C.V : C.INK, 'stroke-width': BREIT, 'stroke-dasharray': strichpunkt(o.b * k, { d: 1.2 }) });
