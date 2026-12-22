@@ -142,9 +142,9 @@ export const material = (o: { bohrung?: boolean; mms: string; lms: string; wo?: 
 };
 
 /** Krumme Welle oder Bohrung (übertrieben) mit geradem Zylinder: aussen (umschrieben) oder innen (einbeschrieben). */
-export const krumm = (o: { bohrung?: boolean; zyl?: 'aussen' | 'innen'; oben?: string; unten?: string; lp?: boolean; f?: string; farbe?: string; form?: 'krumm' | 'gerade' }): Bild => () => {
+export const krumm = (o: { bohrung?: boolean; zyl?: 'aussen' | 'innen'; oben?: string; unten?: string; lp?: boolean; f?: string; farbe?: string; form?: 'krumm' | 'gerade' | 'duenn' }): Bild => () => {
   const s = blatt(292, o.bohrung ? 'Krumme Bohrung' : 'Krumme Welle');
-  const cy = 145, r = 48, b = o.form === 'gerade' ? 0 : 20, xa = 110, xb = 530, cx = 320, hl = 210, n = 40;
+  const dn = o.form === 'duenn', cy = dn ? 135 : 145, r = dn ? 38 : 48, b = o.form === 'gerade' ? 0 : dn ? 40 : 20, xa = 110, xb = 530, cx = 320, hl = 210, n = 40;
   const d = (u: number) => b * (1 - u * u);
   const ob: number[][] = [], un: number[][] = [];
   for (let i = 0; i <= n; i++) { const u = -1 + (2 * i) / n; ob.push([cx + u * hl, cy - r + d(u)]); un.push([cx + u * hl, cy + r + d(u)]); }
@@ -521,8 +521,7 @@ export const stufeZone = (N: string, st: 1 | 2 | 3, unten: string): Bild => () =
 
 /** Platte mit schiefer Kante: Abstand der Bohrung an zwei Stellen gemessen, oder exakte Lage mit Zone. */
 export const lochReal = (art: 'schief' | 'zone', unten: string): Bild => () => {
-  const s = blatt(310, 'Reale Platte, übertrieben');
-  const zone = art === 'zone';
+  const zone = art === 'zone', s = blatt(zone ? 330 : 310, 'Reale Platte, übertrieben');
   poly(s, zone ? [[170, 40], [520, 40], [520, 240], [170, 240]] : [[200, 40], [520, 40], [520, 240], [160, 240]]);
   const cx = 350, cy = 140;
   s.append(el('circle', { cx, cy, r: 34, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
@@ -534,9 +533,9 @@ export const lochReal = (art: 'schief' | 'zone', unten: string): Bild => () => {
   } else {
     mittellinie(s, cx - 50, cy, cx + 50, cy); mittellinie(s, cx, cy - 116, cx, cy + 116);
     const xK = (y: number) => 200 - (40 * (y - 40)) / 200;
-    for (const [y, n] of [[62, 'a'], [222, 'b']] as [number, string][]) { doppel(s, xK(y), y, cx, y, C.V); mitte(s, 262, y - 8, n, hof({ fill: C.V, 'font-weight': 700, 'font-size': 22 })); }
+    for (const [y, n] of [[76, 'a'], [222, 'b']] as [number, string][]) { doppel(s, xK(y), y, cx, y, C.V); mitte(s, 262, y - 8, n, hof({ fill: C.V, 'font-weight': 700, 'font-size': 22 })); }
   }
-  mitte(s, 320, 298, unten, { fill: zone ? C.INK : C.V, 'font-weight': 600 });
+  mitte(s, 320, zone ? 318 : 298, unten, { fill: zone ? C.INK : C.V, 'font-weight': 600 });
   return s;
 };
 

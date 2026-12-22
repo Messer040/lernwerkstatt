@@ -57,9 +57,9 @@ const flaechenPfeile = (b: Bild): Bild => dazu(b, (s) => {
 const stellenBild = (b: Bild, kreuze: boolean, ted: boolean): Bild => dazu(tausche(b, ['?', ''], ['?', ''], ['?', '']), (s) => {
   if (kreuze) for (const x of [170, 330, 490]) stellenKreuz(s, x, 200, C.V, 10);
   if (ted) {
-    line(s, 110, 118, 110, 28); for (const x of [170, 330]) line(s, x, 188, x, 28, { 'stroke-dasharray': '5 4', stroke: C.GRAU });
+    line(s, 110, 118, 110, 28); for (const x of [170, 330, 490]) line(s, x, 188, x, 28, { 'stroke-dasharray': '5 4', stroke: C.GRAU });
     s.querySelectorAll('text').forEach((e) => { if ((e.textContent ?? '').startsWith('Bezug A aus')) e.remove(); });
-    doppel(s, 110, 40, 170, 40); doppel(s, 170, 40, 330, 40); tedMass(s, 140, 60, '15'); tedMass(s, 250, 60, '40');
+    doppel(s, 110, 40, 170, 40); doppel(s, 170, 40, 330, 40); doppel(s, 330, 40, 490, 40); tedMass(s, 140, 60, '15'); tedMass(s, 250, 60, '40'); tedMass(s, 410, 60, '40');
   }
 });
 /** Draufsicht mit linienförmiger Bezugsstelle, offen oder geschlossen. */
@@ -135,12 +135,12 @@ export const REST: SchrittMap = {
   },
 
   m31: () => {
-    const b = roh('m31', {}), zeile = (d: number, an = false) => ({ l: `⌀${fmt(20 - d, 2).padEnd(5, '0')}`.replace('⌀20', d ? '⌀20' : '⌀20,00').replace('19,9 ', '19,90').replace(/^⌀19,90?$/, '⌀19,90'), seg: [{ w: d, t: d ? fmt(d, 2) : '', f: GRAUF }, { w: 0.1, t: '0,1', f: GRUEN }], r: `= ${(0.1 + d).toFixed(2).replace('.', ',')}`, an });
+    const b = roh('m31', {}), zeile = (d: number, an = false) => ({ l: `⌀${(20 - d).toFixed(2).replace('.', ',')}`, seg: [{ w: d, t: d ? fmt(d, 2) : '', f: GRAUF }, { w: 0.1, t: '0,1', f: GRUEN }], r: `= ${(0.1 + d).toFixed(2).replace('.', ',')}`, an });
     const o = { max: 0.22, kopf: 'erlaubte Krümmung in mm', fuss: 'grau: freier Platz · grün: t = 0,1' };
     return E([
       ['Die Welle ist ⌀20 0/−0,1. Die Achse darf 0,1 mm krumm sein. Im Toleranzrahmen steht Ⓜ. Frage dich: Was ändert sich, wenn die Welle dünner ausfällt?', hebe(b, 'M')],
       ['Bei ⌀20,00 hat die Welle am meisten Material. Mit 0,1 mm Krümmung braucht sie einen geraden Raum von 20,1 mm. Dieser Raum ist die Grenze.', krumm({ zyl: 'aussen', oben: 'Grenze: 20 + 0,1 = 20,1 mm', unten: 'Welle ⌀20,00', f: 't = 0,1' })],
-      ['Ist die Welle nur 19,90 mm dick, bleibt im gleichen Raum mehr Platz. Sie darf krummer sein und passt trotzdem.', krumm({ zyl: 'aussen', oben: 'gleiche Grenze: 20,1 mm', unten: 'Welle ⌀19,90', f: '0,2' })],
+      ['Ist die Welle nur 19,90 mm dick, bleibt im gleichen Raum mehr Platz. Sie darf krummer sein und passt trotzdem.', krumm({ form: 'duenn', zyl: 'aussen', oben: 'gleiche Grenze: 20,1 mm', unten: 'Welle ⌀19,90', f: '0,2' })],
       [`Was die Welle dünner ist, bekommt die Geradheit dazu. Bei ⌀19,90 sind das 0,1 + 0,1 = ${m('0,2 mm')}. Die eingetragene Toleranz wird also überschritten, und das ist erlaubt.`, balken([zeile(0), zeile(0.05), zeile(0.1, true)], o)],
       [`Also: ${PL('Die geometrische Toleranz darf überschritten werden, solange die Gesamtsumme stimmt.')} Nie mehr als 20,1 mm für Mass und Krümmung zusammen.`, mitZeilen(balken([zeile(0), zeile(0.05), zeile(0.1)], o), ['19,90 + 0,20 = 20,10 mm'], { resultat: true })],
       ['Die Masstoleranz selbst wächst nicht. Dünner als 19,90 mm oder dicker als 20,00 mm bleibt Ausschuss, auch wenn die Welle ganz gerade ist.', grenzen({ u: { v: 19.9, t: '19,90' }, o: { v: 20, t: '20,00' }, feld: 'Mass bleibt fest', p: [{ v: 19.87, t: 'zu dünn', farbe: ROT }, { v: 20.03, t: 'zu dick', farbe: ROT }] })],
@@ -148,13 +148,13 @@ export const REST: SchrittMap = {
   },
 
   m32: () => {
-    const b = roh('m32', {}), ring = (x: number, y: number, ok: boolean): Bild => dazu(b, (s) => { s.append(el('circle', { cx: x, cy: y, r: 20, fill: 'none', stroke: ok ? C.M : ROT, 'stroke-width': 4 })); });
+    const b = roh('m32', {}), ring = (x: number, y: number, ok: boolean): Bild => dazu(b, (s) => { s.append(el('circle', { cx: x, cy: y, r: 16, fill: 'none', stroke: ok ? C.M : ROT, 'stroke-width': 4 })); });
     return E([
       ['Im Bild sind vier Elemente nummeriert. Frage dich bei jedem: Kannst du es anfassen, oder denkst du es dir nur dazu?', b],
       ['Mantelfläche, Planfläche und Kante kannst du anfassen. Eine Fläche des realen Teils heisst <b>integrales</b> Element.', dazu(b, (s) => { line(s, 122, 90, 318, 90, { stroke: C.V, 'stroke-width': 6 }); line(s, 122, 190, 318, 190, { stroke: C.V, 'stroke-width': 6 }); line(s, 320, 92, 320, 188, { stroke: C.V, 'stroke-width': 6 }); })],
       ['Die Achse siehst du am Teil nicht. Du leitest sie aus der Mantelfläche ab. Darum heisst sie <b>abgeleitetes</b> Element.', dazu(ring(470, 60, true), (s) => line(s, 100, 140, 540, 140, { stroke: C.M, 'stroke-width': 7, opacity: 0.35 }))],
       ['Bei zwei parallelen Ebenen ist es die Symmetrieebene in der Mitte. Auch sie ist abgeleitet.', mittelebene],
-      [`Die MMR tauscht Mass gegen Lage oder Krümmung der Mitte. Also: ${PL('Auf abgeleitete Elemente (Achsen, Symmetrieebenen) einfacher Elemente.')}`, krumm({ zyl: 'aussen', oben: 'dünner: die Achse darf krummer sein', f: 'mehr Platz' })],
+      [`Die MMR tauscht Mass gegen Lage oder Krümmung der Mitte. Also: ${PL('Auf abgeleitete Elemente (Achsen, Symmetrieebenen) einfacher Elemente.')}`, krumm({ form: 'duenn', zyl: 'aussen', oben: 'dünner: die Achse darf krummer sein', f: 'mehr Platz' })],
       ['«Jede integrale Fläche» ist falsch. Eine einzelne Fläche hat keinen Durchmesser. Es gibt dort kein Mass, das Platz abgeben könnte.', dazu(ring(360, 230, false), (s) => line(s, 320, 92, 320, 188, { stroke: ROT, 'stroke-width': 6 }))],
     ]);
   },
@@ -165,7 +165,7 @@ export const REST: SchrittMap = {
     return E([
       ['Lies den Toleranzrahmen: Geradheit der Achse 0,02, dann Ⓜ und zusätzlich Ⓡ. Das Mass ist ⌀16 0/−0,05. Was könnte «wechselseitig» heissen?', hebe(b, 'R')],
       [`Zähle beide Toleranzen zusammen: 0,05 + 0,02 = ${m('0,07 mm')}. Grösster Raum: 16 + 0,02 = 16,02 mm. Dünnste Welle: 16 − 0,05 = 15,95 mm.`, balken([row(0.05, 0.02, 'Zeichnung')], o)],
-      ['Mit Ⓜ allein geht es nur in eine Richtung: Eine dünnere Welle darf krummer sein.', krumm({ zyl: 'aussen', oben: 'Grenze: 16,02 mm', unten: 'dünner, dafür krummer', f: 'mehr' })],
+      ['Mit Ⓜ allein geht es nur in eine Richtung: Eine dünnere Welle darf krummer sein.', krumm({ form: 'duenn', zyl: 'aussen', oben: 'Grenze: 16,02 mm', unten: 'dünner, dafür krummer', f: 'mehr' })],
       ['Mit Ⓡ geht es auch zurück. Ist die Welle fast gerade, darf sie dicker sein. Sogar 16,01 mm ist gut, wenn sie höchstens 0,01 mm krumm ist.', balken([row(0.05, 0.02, 'Zeichnung'), row(0.06, 0.01, 'gerader', true), row(0.03, 0.04, 'krummer')], o)],
       [`Nach unten bleibt die Grenze fest: 15,95 mm. Also: ${PL('Mass- und Geometrietoleranz teilen sich die Summe frei, die Minimum-Material-Grenze bleibt.')}`, grenzen({ u: { v: 15.95, t: '15,95|fest' }, o: { v: 16.02, t: '16,02|nur wenn gerade' }, p: [{ v: 16, t: '16,00', farbe: C.L }], feld: '' })],
       ['«Zur Minimum-Material-Seite wachsen» ist genau verkehrt. Eine Welle mit 15,94 mm bleibt Ausschuss, auch wenn sie ganz gerade ist.', grenzen({ u: { v: 15.95, t: '15,95' }, o: { v: 16.02, t: '16,02' }, p: [{ v: 15.94, t: '15,94|zu dünn', farbe: ROT }] })],
@@ -193,7 +193,7 @@ export const REST: SchrittMap = {
       ['Im Schriftfeld steht eine allgemeine geometrische Spezifikation. An der Welle steht zusätzlich eine eigene Toleranz. Welche Fläche gehört zu welcher Angabe?', b],
       ['Zuerst die Normen. ISO 2768 hat zwei Teile. Teil 1 regelt Längen und Winkel. Teil 2 regelt Form und Lage.', zeit(false)],
       [`Die Frage nennt Form und Lage. Also ersetzt ISO 22081 hier ${PL('ISO 2768-2')}. Teil 1 passt nicht, denn dort geht es um Masse.`, zeit(true)],
-      ['Jetzt die Flächen. Fläche A steht im Toleranzrahmen als Bezug. Bezugselemente sind ausgenommen.', allgemeinTeil(1, 'Bezug A ist ausgenommen')],
+      ['Jetzt die Flächen. Die untere Fläche ist das Bezugselement A. Steht ein Bezug in einem Toleranzrahmen, ist seine Fläche ausgenommen.', allgemeinTeil(1, 'Bezug A ist ausgenommen')],
       ['Die obere Fläche hat eine eigene Ebenheitstoleranz. Eine einzelne Angabe geht immer vor der allgemeinen.', allgemeinTeil(2, 'eigene Angabe geht vor')],
       [`Übrig bleiben die blauen Flächen. Also gilt sie ${PL('nur für integrale Flächen ohne individuelle Spezifikation')}. Integral heisst: eine Fläche am Teil, keine Achse und keine Mittelebene.`, allgemeinTeil(3, 'nur die blauen Flächen')],
     ]);
@@ -218,7 +218,7 @@ export const REST: SchrittMap = {
       poly(s, [[150, 150], [330, 150], [336, 86], [540, 86], [540, 226], [116, 226]]);
       doppel(s, 144, 164, 329, 164, C.V); doppel(s, 121, 214, 329, 214, C.R);
       line(s, 329, 150, 329, 222, { stroke: C.GRAU, 'stroke-dasharray': '5 4' });
-      mitte(s, 236, 188, zahl ? 'oben gemessen: 49,9' : 'oben gemessen', { fill: C.V, 'font-weight': 700 }); mitte(s, 236, 250, zahl ? 'unten gemessen: 50,2' : 'unten gemessen', { fill: C.R, 'font-weight': 700 });
+      mitte(s, 236, 188, zahl ? 'oben: 49,9' : 'oben gemessen', { fill: C.V, 'font-weight': 700 }); mitte(s, 236, 250, zahl ? 'unten: 50,2' : 'unten gemessen', { fill: C.R, 'font-weight': 700 });
       return s;
     };
     return E([
@@ -234,7 +234,7 @@ export const REST: SchrittMap = {
   m37: (p: unknown) => {
     const b = roh('m37', p);
     const teil = (n: number): Bild => dazu(b, (s) => {
-      const T: [number, number, string, string, number, number, number, number][] = [[210, 84, '1', C.V, 282, 92, 226, 84], [330, 24, '2', C.M, 344, 36, 336, 30], [420, 24, '3', C.R, 376, 38, 406, 28]];
+      const T: [number, number, string, string, number, number, number, number][] = [[210, 84, '1', C.V, 282, 92, 226, 84], [284, 26, '2', C.M, 328, 32, 300, 28], [420, 24, '3', C.R, 376, 38, 406, 28]];
       T.slice(0, n).forEach(([x, y, k, f, tx, ty, ax, ay]) => { line(s, ax, ay, tx, ty, { stroke: f, 'stroke-width': 1.6 }); s.append(el('circle', { cx: x, cy: y, r: 15, fill: '#fff', stroke: f, 'stroke-width': 2.4 })); mitte(s, x, y + 7, k, { fill: f, 'font-weight': 700 }); });
       ['1 Symbol', '2 Parameter', '3 Grenzwert'].slice(0, n).forEach((x, i) => mitte(s, 200 + i * 120, 150, x, { fill: [C.V, C.M, C.R][i], 'font-weight': 600, 'font-size': 19 }));
     });
@@ -316,7 +316,7 @@ export const REST: SchrittMap = {
       [`Suche im Tabellenbuch zuerst die Zeile. ${f(a)} mm liegt im Bereich bis 30 mm. Die Tabelle zeigt nur die zwei Zeilen, die du hier brauchst.`, tabelle([[1, 0]])],
       [`a) Spalte ISO 2768-m, mittel: ${eq(`Grenzabmass = ${l(`±${f(m1)} mm`)}`)}`, tabelle([[1, 0], [1, 1]])],
       [`b) Spalte ISO 13920-B, Schweissen: ${eq(`Grenzabmass = ${l(`±${w1} mm`)}`)} Das ist fünfmal so viel. Schweissen verzieht das Teil stärker als Fräsen.`, tabelle([[1, 0], [1, 2]])],
-      ['c) Beide Angaben stehen da, ohne Zuordnung. Sie widersprechen sich. Trage beide Bereiche am Mass auf: Der grüne Bereich ist viel weiter.', grenzen({ u: { v: a - w1, t: `B: ${f(a - w1)}` }, o: { v: a + w1, t: `B: ${f(a + w1)}` }, p: [{ v: a - m1, t: 'm', farbe: C.V }, { v: a + m1, t: 'm', farbe: C.V }] })],
+      ['c) Beide Angaben stehen da, ohne Zuordnung. Sie widersprechen sich. Trage beide Bereiche am Mass auf: Der grüne Bereich ist viel weiter.', grenzen({ u: { v: a - w1, t: `B: ${f(a - w1)}` }, o: { v: a + w1, t: `B: ${f(a + w1)}` }, p: [{ v: a - m1, t: `${f(a - m1)}|m`, farbe: C.V }, { v: a + m1, t: `${f(a + m1)}|m`, farbe: C.V }] })],
       [`Grundsatz der allgemeinen Spezifikation: Bei zwei Angaben ohne Zuordnung gilt ${PL('nur die tolerantere, also die Schweisstoleranz B')}. Wer es genauer braucht, muss es am Mass angeben.`, hebe(b, 'Allgemeintoleranzen ISO 13920-B')],
       [`d) Für ${f(c)} mm brauchst du die untere Zeile, über 30 bis 120 mm. In der Spalte B steht ${l(`±${wc} mm`)}.`, tabelle([[2, 0], [2, 2]])],
       [`Das Höchstmass ist Nennmass plus oberes Abmass: ${eq(`${c} + ${wc} = ${v(`${H} mm`)}`)}`, mitZeilen(grenzen({ u: { v: c - wc, t: `${c - wc}` }, o: { v: H, t: `${H}` }, feld: 'erlaubt nach B', p: [{ v: c, t: `N = ${c}`, farbe: C.L }] }), [`${c} + ${wc} = ${H} mm`], { resultat: true })],

@@ -221,7 +221,7 @@ export const MODI: SchrittMap = {
     });
     return E([
       ['Lies die Angabe von links nach rechts. Vorne steht 3x, dann das Mass, am Schluss eine 1 im Kreis. Beide Zusätze ändern die Toleranz selbst nicht.', hebe(b, '1')],
-      ['3x steht <b>vor</b> dem Mass. So viele gleiche Elemente sind gemeint. Zähle in der Platte: Es sind drei Bohrungen.', dazu(b, (s) => [205, 320, 435].forEach((x, i) => mitte(s, x, 216, `${i + 1}.`, { fill: C.L, 'font-weight': 700 })))],
+      ['3x steht <b>vor</b> dem Mass. So viele gleiche Elemente sind gemeint. Zähle in der Platte: Es sind drei Bohrungen.', dazu(b, (s) => [205, 320, 435].forEach((x, i) => mitte(s, x - 48, 160, `${i + 1}.`, { fill: C.L, 'font-weight': 700 })))],
       ['Die erste Antwort: <b>Die Spezifikation gilt für drei Grössenmasselemente.</b> Jede Bohrung muss für sich zwischen 27,98 und 28,05 mm liegen.', mitZeilen(alle, ['28 − 0,02 = 27,98 und 28 + 0,05 = 28,05'])],
       ['Die Toleranz wird nicht verengt. 3x zählt nur. Es bleibt bei +0,05 und −0,02 für alle drei Bohrungen.', alle],
       ['Die 1 im Kreis ist ein Hinweiszeichen. Suche die gleiche Nummer nahe beim Schriftfeld. Dort steht der Text dazu, hier zum Beispiel «vor dem Verchromen».', legende(false)],
