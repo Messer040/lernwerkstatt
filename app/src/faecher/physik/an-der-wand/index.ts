@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 import { ABGLEICH_AP } from './abgleich-ap';
 
@@ -23,5 +24,5 @@ export const anDerWand: Kapitel = {
     { id: 'leiter', title: 'Leiter an glatter Wand', ziel: 'Du berechnest Wandkraft, Bodenkraft und die nötige Reibungszahl.', hilfreich: ['kippen'] },
   ],
   erkl: ERKL['wand'],
-  aufgaben: [...AUFGABEN, ...ABGLEICH_AP],
+  aufgaben: [...AUFGABEN, ...ABGLEICH_AP, ...ABWECHSLUNG],
 };
