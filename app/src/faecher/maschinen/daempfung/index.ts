@@ -3,6 +3,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -53,5 +54,5 @@ export const daempfung: Kapitel = {
     test: 'Gummi auf Druck oder Schub beanspruchen und Platz lassen. Luft: Kraft steigt am Ende. Öl: Kraft gross am Anfang. Industrie-Stossdämpfer: Kraft fast konstant.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...KLAUSUR, ...ABWECHSLUNG],
 };
