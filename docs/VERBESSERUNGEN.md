@@ -69,6 +69,9 @@ Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUE
 - [ ] (S) Einheiten eh11, eh12, eh16, eh21: Buchwert-Test ergänzen (erster Aufruf = AP-Werte 6/3, 6/4, 7/7, 9/1, 7/17–19), wie in den anderen Kapiteln.
 - [x] (S, erledigt 22.12. mit S6: p47–p54) Leistung, Wirkungsgrad: noch offen aus NIVEAU_CHECK Prio 2–3: p-Aufgaben-Block mit 5 Antworten (AP 43/p1–p4, 49/p1–p5) und Pumpspeicher-Zyklus Speichern–Entladen (AP 48/13–14, rot).
 
+- [ ] (S) GPS-Probeklausur gpk7 (Bezugssystem 3-2-1) stützt sich auf den ISO-GPS-Guide. START.md S7 wollte nur Stoff aus NA und TopDesign Kap. 8: prüfen, ob NA/TopDesign das 3-2-1 enthält, sonst gpk7 durch «Toleranzindikator ausfüllen» (Rahmen-Dialog) ersetzen. Diese Aufgabe fehlt der Klausur ohnehin (22.12.).
+- [ ] (S) S8 Rest: `physik/bewegungen` v10, Linie da, aber schmal statt breit (22.12. ausgelassen, Ordner war belegt).
+- [ ] (S) S8 Elias fragen: gt49 «Haube» (Gestaltungstechnik) als Gussprofil behandelt, ohne Bohrungskanten. Ist die Haube rund, fehlen Kanten an Öffnung und Absatz. di5 Flansch und di7 (Dichtungen): Rohr- und Behälterenden ohne Bruchlinie, als «läuft weiter» bewertet.
 ## Runde 16.12. nachmittags (Chat «LW 3 Agenten Elektro Klausuren Zeichnung»)
 - [x] **Probetests Elektro** (16.12., geprüft): Reihenschaltung ptr1–ptr10, Parallelschaltung pt1–pt10, Gemischt ptg1–ptg10, je 30 P.
 - [x] **Probeklausuren Normbezeichnungen (nbk1–nbk10) und Zeichnungslesen (zlk1–zlk10)** (22.12., S2, geprüft): je 30 P. Dabei korrigiert: nb21 (Leerzeichen in der Bezeichnung), zsb2 (Welle ist kein Normteil).
