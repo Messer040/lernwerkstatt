@@ -61,7 +61,7 @@ export function schnittFehler(nr: number[] | null): S {
     nummer(s, nr![0], 490, 110, 470, cy - 12); nummer(s, nr![1], 84, 70, 186, 108);
     nummer(s, nr![2], 460, 320, 366, 250); nummer(s, nr![3], 460, 372, 328, 330);
   }
-  txt(s, 520, 50, 'Gehäuse', { 'font-size': 20 }); L(s, '01.1', 514, 44, 366, 66);
+  txt(s, 520, 50, 'Gehäuse', { 'font-size': 20 }); L(s, '01.1', 514, 44, 366, 66); s.append(el('circle', { cx: 366, cy: 66, r: 4 }));
   return s;
 }
 
@@ -88,7 +88,7 @@ export function schnittWahl(p: PlatteP, ord: SchnittBild[]): S {
   zug(s, [[X(38 - e), Y(13)], [X(38), Y(13)], [X(38), Y(13 + e)]]); zug(s, [[X(38), Y(37 - e)], [X(38), Y(37)], [X(38 + e), Y(37)]]);
   zug(s, [[X(72 - e), Y(37)], [X(72), Y(37)], [X(72), Y(37 - 4)]]); zug(s, [[X(72), Y(25 + 4)], [X(72), Y(25)], [X(72 + e), Y(25)]]);
   L(s, '04.2', X(-14), Y(13), X(3), Y(13)); L(s, '04.2', X(107), Y(25), X(124), Y(25));
-  for (const [x, y, xt] of [[-11, 13, -21], [121, 25, 131]]) { kennPfeil(s, X(x), Y(y), X(x), Y(y) - 30); txt(s, X(xt), Y(y) + 8, 'A', { 'font-size': 22, 'font-weight': 600, 'text-anchor': 'middle' }); }
+  for (const [x, y, xt] of [[-11, 13, -21], [121, 25, 131]]) { kennPfeil(s, X(x), Y(y) + 31, X(x), Y(y) + 1); txt(s, X(xt), Y(y) + 8, 'A', { 'font-size': 22, 'font-weight': 600, 'text-anchor': 'middle' }); }
   const hat = schraffurMuster(s, 'sw', { abstand: 8, ds: DS });
   ord.forEach((o, i) => {
     const kk = o === 'durch' ? schnittPlatte({ t: p.t, tief: p.t }) : k;
@@ -136,6 +136,7 @@ export function angefraest(p: Flaeche, loes?: string): S {
   // SL
   kreis(s, cx, cy, R); L(s, '01.2', cx - b, cy - k, cx + b, cy - k);
   L(s, '04.1', cx - R - 12, cy, cx + R + 12, cy); L(s, '04.1', cx, cy - R - 12, cx, cy + R + 12);
+  L(s, '01.1', cx, cy + R, cx + b, cy + R);
   mV(s, cy - k, cy + R, 586, String(p.r + p.k), cx + b);
   // D: ebene Fläche mit schmalen Diagonalen
   zug(s, [[x0, yd - R], [x1, yd - R], [x1, yd + R], [x0, yd + R], [x0, yd - R]]);

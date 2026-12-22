@@ -33,7 +33,7 @@ const ART: { t: string; r: string; g: string }[] = [
 // ---------- Fehler in der Baugruppe ----------
 const FEHLER: { f: string; g: string; v: string }[] = [
   { f: 'Dieses Teil schneidet man längs nicht.', g: 'Die Welle ist längs geschnitten und schraffiert.', v: 'Wellen, Bolzen und Schrauben zeichnet man in Längsrichtung ungeschnitten.' },
-  { f: 'Zwei Nachbarteile sind gleich schraffiert.', g: 'Deckel und Gehäuse haben die gleiche Schraffur.', v: 'Angrenzende Teile schraffiert man in Gegenrichtung oder mit anderem Abstand.' },
+  { f: 'Zwei Nachbarteile: Richtung und Abstand gleich.', g: 'Deckel und Gehäuse haben die gleiche Schraffur.', v: 'Angrenzende Teile schraffiert man in Gegenrichtung oder mit anderem Abstand.' },
   { f: 'Ein Teil hat zwei Schraffurrichtungen.', g: 'Die Buchse ist oben und unten verschieden schraffiert.', v: 'Alle Schnittflächen vom gleichen Teil haben die gleiche Richtung.' },
   { f: 'Hier sind verdeckte Kanten gezeichnet.', g: 'Im Schnitt stehen zwei Strichlinien.', v: 'Im Schnitt lässt man verdeckte Kanten weg.' },
 ];
@@ -60,7 +60,8 @@ const AUSSAGEN: Aussage[] = [
   ['Bei einem halb gezeichneten symmetrischen Teil stehen je zwei kurze Striche an den Enden der Mittellinie.', true, 'Sie sind schmal, parallel und stehen rechtwinklig zur Mittellinie.'],
   ['Eine Teilansicht verbindet man mit einer breiten Volllinie mit der Hauptansicht.', false, 'Man nimmt eine schmale Strich-Punktlinie. Die Teilansicht selbst hat breite Volllinien.'],
 ];
-const FLAECHEN: Flaeche[] = [{ r: 25, k: 15 }, { r: 20, k: 12 }, { r: 15, k: 9 }, { r: 17, k: 8 }, { r: 10, k: 6 }, { r: 30, k: 18 }];
+/** Breite und Restmass r + k müssen verschieden sein (nicht k = 0,6 · r). */
+const FLAECHEN: Flaeche[] = [{ r: 25, k: 20 }, { r: 20, k: 16 }, { r: 15, k: 12 }, { r: 17, k: 8 }, { r: 10, k: 8 }, { r: 30, k: 24 }];
 const breite = (p: Flaeche) => 2 * Math.sqrt(p.r ** 2 - p.k ** 2);
 
 export const KLAUSUR: Task[] = [
@@ -75,7 +76,7 @@ export const KLAUSUR: Task[] = [
       return [
         bildwahl('a) Draufsicht vom Fertigteil', p.b.indexOf(p.l), p.b.map(why)),
         bildwahl('b) Draufsicht nach der ersten Operation', p.b.indexOf(-1), p.b.map(() => 'Hier ist schon ein Schenkel gekürzt. Nach der ersten Operation gibt es nur die Nut.')),
-        wahl('c) Welche Ansicht zeigt den Querschnitt der Nut?', p.r[0], 'Seitenansicht von links', [['Vorderansicht', 'Von vorn sieht man auf den Schenkel. Die Nut liegt dahinter.'], ['Draufsicht', 'Von oben sieht man Länge und Breite der Nut, aber nicht die Tiefe.']]),
+        wahl('c) Welche Ansicht zeigt den Querschnitt der Nut?', p.r[0], 'Seitenansicht', [['Vorderansicht', 'Von vorn sieht man auf den Schenkel. Die Nut liegt dahinter.'], ['Draufsicht', 'Von oben sieht man Länge und Breite der Nut, aber nicht die Tiefe.']]),
       ];
     },
     tipps: () => ['In der Draufsicht (Methode 1) liegt vorn am Teil unten im Bild.', 'Jede Operation erzeugt neue Kanten.', 'Schau in Längsrichtung der Nut.'],
@@ -89,7 +90,7 @@ export const KLAUSUR: Task[] = [
     text: () => 'Drei Draufsichten passen zur Vorderansicht V, eine nicht.',
     asks: (p) => [
       bildwahl('a) Welche Draufsicht passt nicht?', p.b.findIndex((x) => x[0] === 0), p.b.map(() => 'Diese passt. Der Block steht hinter der Vorderkante der Platte. In V ist die Oberkante der Platte sichtbar.')),
-      wahl('b) Was wäre in V anders, wenn sie stimmen würde?', p.r[0], 'Unter dem Block wäre keine sichtbare Kante', [['Der Block wäre in V weniger breit', 'Die Breite ist in allen Draufsichten gleich.'], ['Der Block wäre in V weniger hoch', 'Die Höhe sieht man in der Draufsicht nicht. Sie ändert sich nicht.'], ['Die Platte hätte eine schräge Kante', 'Alle Flächen sind rechtwinklig.']]),
+      wahl('b) Was wäre in V anders, wenn sie stimmen würde?', p.r[0], 'Unter dem Block fehlt die Volllinie', [['Der Block wäre in V weniger breit', 'Die Breite ist in allen Draufsichten gleich.'], ['Der Block wäre in V weniger hoch', 'Die Höhe sieht man in der Draufsicht nicht. Sie ändert sich nicht.'], ['Die Platte hätte eine schräge Kante', 'Alle Flächen sind rechtwinklig.']]),
     ],
     tipps: () => ['Vorn am Teil liegt in der Draufsicht unten.', 'V zeigt eine breite Volllinie zwischen Block und Platte. Wann sieht man sie?', 'Liegen zwei Flächen vorn bündig, gibt es dazwischen keine Kante.'],
     loesung: (p) => [`a) Bild ${'ABCD'[p.b.findIndex((x) => x[0] === 0)]}: Der Block ist vorn bündig mit der Platte.`, 'b) Bei bündigen Flächen ist keine Kante sichtbar. In V wäre dort nur eine Strichlinie für die Kante dahinter.', 'Merke: V allein ist hier nicht eindeutig. Es braucht eine zweite Ansicht.'],
@@ -110,7 +111,7 @@ export const KLAUSUR: Task[] = [
     gen: () => ({ nr: mischen([1, 2, 3, 4]), r: ord(4, 4, 4, 4) }),
     draw: (p) => schnittFehler(p.nr),
     loesungsbild: () => schnittFehler(null),
-    text: () => 'Eine Welle läuft in einer Buchse. Buchse und Deckel sitzen am Gehäuse. An den vier nummerierten Stellen ist der Schnitt falsch gezeichnet. Was ist falsch?',
+    text: () => 'Eine Welle läuft in einer Buchse. Buchse und Deckel sitzen am Gehäuse. An den vier nummerierten Stellen ist der Schnitt falsch gezeichnet. Bei Nachbarteilen genügt ein anderer Abstand der Schraffur. Was ist falsch?',
     asks: (p) => [1, 2, 3, 4].map((q) => { const y = p.nr.indexOf(q); return wahl(`Stelle ${q}`, p.r[q - 1], FEHLER[y].f, FEHLER.filter((_, i) => i !== y).map((x): [string, string] => [x.f, `Das trifft an einer anderen Stelle zu. Hier gilt: ${FEHLER[y].g}`])); }),
     tipps: () => ['Vergleiche die Richtung der Schraffur links und rechts von jeder Kante.', 'Welche Teile zeichnet man im Schnitt trotzdem ganz?', 'Welche Linienart gehört nicht in einen Schnitt?'],
     loesung: (p) => [1, 2, 3, 4].map((q) => { const x = FEHLER[p.nr.indexOf(q)]; return `Stelle ${q}: ${x.g} ${x.v}`; }),
@@ -137,7 +138,7 @@ export const KLAUSUR: Task[] = [
     draw: (p) => zweipunkt(p.nr as [number, number]),
     text: () => 'Oben ein Pneumatikzylinder, unten ein gebogenes Blech. Was zeigen die schmalen Strich-Zweipunktlinien?',
     asks: (p) => {
-      const S = ['Andere Stellung vom gleichen Teil', 'Umriss vor dem Umformen', 'Angrenzendes Teil', 'Teil vor der Schnittebene'];
+      const S = ['Andere Stellung des Teils', 'Umriss vor dem Umformen', 'Angrenzendes Teil', 'Teil vor der Schnittebene'];
       const G = ['Die Kolbenstange fährt aus. Gezeigt ist ihre Endstellung.', 'Das Blech war zuerst flach. Gezeigt ist die gestreckte Form.'];
       const f = (x: number) => wahl(`${'ab'[p.nr[x] - 1]}) Linie bei ${p.nr[x]}`, p.r[x], S[x], S.filter((_, i) => i !== x).map((y): [string, string] => [y, G[x]]));
       const ab = p.nr[0] === 1 ? [f(0), f(1)] : [f(1), f(0)];
