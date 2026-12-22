@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { ABGLEICH_AP } from './abgleich-ap';
 import { AUSBAU } from './ausbau';
 
 export const einheiten: Kapitel = {
@@ -35,5 +36,5 @@ export const einheiten: Kapitel = {
     { wort: 'Kilowattstunde (kWh)', erkl: 'Energie: 1 kW während 1 h.', frage: 'Welche Einheit steht auf der Stromrechnung für die Energie?' },
   ],
   erkl: ERKL['einheiten'],
-  aufgaben: [...AUFGABEN, ...AUSBAU],
+  aufgaben: [...AUFGABEN, ...AUSBAU, ...ABGLEICH_AP],
 };

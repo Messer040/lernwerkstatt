@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_GRENZEN } from './grenzen';
 
 export const kettenaufgaben: Kapitel = {
   id: 'kette',
@@ -22,7 +23,8 @@ export const kettenaufgaben: Kapitel = {
     { id: 'wand', title: 'Konsole und Kran an der Wand', ziel: 'Du findest zuerst die Grösse, die du sofort rechnen kannst, und gehst daraus Schritt für Schritt weiter.', hilfreich: ['last'] },
     { id: 'welle', title: 'Zahnrad und Riemen auf der Welle', ziel: 'Du rechnest vom Drehmoment über die Umfangskraft zu den Lagerkräften.', hilfreich: ['last'] },
     { id: 'pruefen', title: 'Fehler in der Kette finden', ziel: 'Du erkennst, in welchem Schritt eine Kette kippt, und prüfst Zwischenwerte.', hilfreich: ['wand', 'welle'] },
+    { id: 'grenzen', title: 'Über Kapitelgrenzen', ziel: 'Du verbindest mehrere Kapitel in einer Aufgabe: Druck mit Hebel und Festigkeit, Reibung mit Energie und Feder, Verlust mit Wärme und Ausdehnung.', hilfreich: ['last'] },
   ],
   erkl: ERKL['kette'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_GRENZEN],
 };

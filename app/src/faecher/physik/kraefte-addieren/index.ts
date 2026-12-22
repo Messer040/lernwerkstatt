@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq, f, l, r } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
+import { ABGLEICH_AP } from './abgleich-ap';
 
 // Formelzeichen und Namen wie Tabellenbuch Metall S. 32–33 (Kräfte: Resultierende, Kräftemassstab, Gleichgewicht).
 import { ERKL_ADDIEREN } from './erklaerung';
@@ -30,5 +31,5 @@ export const kraefteAddieren: Kapitel = {
     { id: 'komponenten', title: 'Zentrales Kräftesystem: Komponenten', ziel: 'Du zerlegst jede Kraft in F_x und F_y, addierst die Komponenten mit Vorzeichen und rechnest F_r und den Winkel zur x-Achse.', hilfreich: ['winkel'] },
   ],
   erkl: ERKL['addieren'],
-  aufgaben: mitSchritten([...AUFGABEN, ...RB], ERKL_ADDIEREN),
+  aufgaben: mitSchritten([...AUFGABEN, ...RB, ...ABGLEICH_AP], ERKL_ADDIEREN),
 };

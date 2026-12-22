@@ -13,6 +13,8 @@ export const FORMELN: Record<string, string[]> = {
   qm13: ['Anteil = F : ΣF · 100 %'],
   qm15: ['k = √n', 'w = R : k'],
   qm17: ['x̄ = Σx : n', 'R = x_max − x_min', 's = √(Σ(x − x̄)² : (n − 1))'],
+  qm29: ['x̄ = Σx : n', 's = √(Σ(x − x̄)² : (n − 1))'],
+  qm30: ['x̄ = Σx : n', 's = √(Σ(x − x̄)² : (n − 1))'],
   qm18: ['ausserhalb = N · (100 % − 99,73 %)'],
   qm19: ['C_m = T : (6 · s)', 'C_mk = Δkrit : (3 · s)'],
   qm20: ['C_p = T : (6 · σ̂)', 'C_pk = Δkrit : (3 · σ̂)'],

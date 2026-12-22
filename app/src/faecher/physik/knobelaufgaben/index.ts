@@ -2,11 +2,12 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, v as w } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_OPTIMUM } from './optimum';
 
 export const knobelaufgaben: Kapitel = {
   id: 'knobel',
   title: 'Knobelaufgaben',
-  kurz: 'Mobile, Brücke, Gabelstapler, Kugelbahn: anders denken',
+  kurz: 'Mobile, Brücke, Gabelstapler, Kugelbahn, Optimum suchen: anders denken',
   formeln: [
     { name: 'Mobile: oberer Stab', f: eq('m_1 · ' + l('c') + ' = (m_2 + m_3) · ' + l('d')), g: 'Der untere Stab zählt am oberen Stab als ein Gewicht. Masse in g, Abstand in cm' },
     { name: 'Mobile: unterer Stab', f: eq('m_2 · ' + l('a') + ' = m_3 · ' + l('b')), g: 'Kurzer Arm, grosse Masse. g kürzt sich weg' },
@@ -21,7 +22,8 @@ export const knobelaufgaben: Kapitel = {
     { id: 'bruecke', title: 'Brücke: rückwärts rechnen', ziel: 'Du bestimmst aus einer gemessenen Lagerkraft die Position der Last.' },
     { id: 'kippen', title: 'Kippen: Standmoment gegen Kippmoment', ziel: 'Du findest die Kippgrenze und rechnest mit Kippsicherheit.', hilfreich: ['mobile'] },
     { id: 'bahn', title: 'Kugelbahn: Energie mit Verlust', ziel: 'Du verfolgst die Energie vom Start über den tiefsten Punkt bis zum Umkehrpunkt.' },
+    { id: 'optimum', title: 'Wertetabelle und Optimum', ziel: 'Du rechnest eine Wertetabelle, schachtelst den besten Wert ein und begründest, warum es ein Optimum gibt.' },
   ],
   erkl: ERKL['knobel'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_OPTIMUM],
 };

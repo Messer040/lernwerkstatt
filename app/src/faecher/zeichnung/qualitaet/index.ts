@@ -2,6 +2,7 @@
 // Tabellenbuch Metall 48. Aufl. S. 286–294. Eigene Worte, Begriffe und Formelzeichen wie dort.
 import type { Begriff, Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { AUFGABEN_MESSREIHE } from './messreihe';
 import * as B from './bilder';
 import { verlauf } from './rechnen';
 
@@ -67,5 +68,5 @@ export const qualitaet: Kapitel = {
     q('Wie heisst eine systematische und unabhängige Untersuchung, die Schwachstellen aufdeckt (lat. «hören»)?', 'Audit', 'Produkt-, Prozess- oder Systemaudit. Intern oder extern (Lieferanten-, Zertifizierungsaudit).'),
     q('Wie heisst das ständige Verbessern in kleinen Schritten mit allen Mitarbeitern (japanisch Kaizen)?', 'KVP', 'Kontinuierlicher Verbesserungsprozess. Gegenteil: Innovation mit grossen Sprüngen.'),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MESSREIHE],
 };

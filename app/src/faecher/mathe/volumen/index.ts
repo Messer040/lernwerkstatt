@@ -4,6 +4,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABGLEICH_AP } from './abgleich-ap';
 import * as B from './bilder';
 
 const fo = (s: string) => eq(alsHtml(s));
@@ -65,5 +66,5 @@ export const volumen: Kapitel = {
     q('Wie heisst der dünne Rand, der beim Gesenkschmieden seitlich aus der Form quillt?', 'Grat', 'Er wird danach abgetrennt. Sein Volumen muss im Rohteil schon enthalten sein.', { bild: () => B.nockenwelle({ d: 45, l: 540 }) }),
     q('Wie heisst die Zahl q, mit der man Grat und Abbrand einrechnet?', 'Zuschlagsfaktor', 'q = Verlust geteilt durch Endvolumen V_e. 6 % heisst q = 0,06, also mal 1,06.', { falle: 'Mit 1,6 statt 1,06 rechnen.', bild: () => B.zugabe() }),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABGLEICH_AP],
 };
