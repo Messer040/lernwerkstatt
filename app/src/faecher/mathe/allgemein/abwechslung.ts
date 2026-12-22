@@ -62,7 +62,7 @@ const AG31: Task = task<P31>({
 type P32 = { n: number; r: number[]; s: number[] };
 /** r = Rüstzeit in min, s = Zeit pro Stück in s */
 const w32 = (p: P32) => { const t = p.r.map((x, i) => x + (p.n * p.s[i]) / 60); return { t, sum: t[0] + t[1] + t[2] }; };
-const ms = (s: number) => `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`;
+const ms = (s: number) => s < 60 ? `${s} s` : `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ''}`;
 const hm = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
 const AG32: Task = task<P32>({
   id: 'ag32', karte: 'zeit', stufe: 3, familie: 'umgekehrt', title: 'Arbeitsplan: Rüsten und Stückzeit', src: 'Eigene Aufgabe',

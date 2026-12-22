@@ -5,7 +5,6 @@ import { eq, l } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { ord, sauber, W } from '../../maschinen/hilfe';
-import * as B from './bilder';
 import * as A from './bilder-abwechslung';
 import { auf, bogen, v90, V90 } from './rechnen';
 
@@ -119,10 +118,11 @@ const B28: Task = task<P28>({
       'Längs zur Walzrichtung braucht es bei dickerem Blech einen grösseren Radius als quer dazu.',
     ];
   },
-  loesungsbild: (p) => { const w = w28(p); return B.winkel({ a: p.a, b: p.b, be: 90, s: p.s, r: w.r, info: [`v = ${fmt(w.v, 1)} mm`, `L = ${w.L} mm`] }); },
+  loesungsbild: (p) => { const w = w28(p); return A.winkel({ a: p.a, b: p.b, s: p.s, r: w.r, info: [`v = ${fmt(w.v, 1)} mm`, `L = ${w.L} mm`] }); },
 });
 
 // ---------- b29: Probestreifen biegen, v aus Messwerten, Messfehler finden ----------
+/** a nie 50: Sonst gibt auch der falsche Weg b − a den richtigen Wert v. */
 type P29 = { s: number; r: number[]; a: number; z: number; q: number; d: number; A: number; B: number; o: number };
 const w29 = (p: P29) => {
   const v = p.r.map((r) => v90(r, p.s));
@@ -131,9 +131,9 @@ const w29 = (p: P29) => {
 };
 const B29: Task = task<P29>({
   id: 'b29', karte: 'grund', stufe: 2, familie: 'fehler', title: 'Probestreifen biegen und messen', src: 'Eigene Aufgabe, Vergleich mit Tabellenbuch S. 387',
-  gen: erst<P29>({ s: 2, r: [2.5, 4, 6, 10], a: 50, z: 2, q: 1, d: 2, A: 60, B: 45, o: 3 }, () => {
+  gen: erst<P29>({ s: 2, r: [2.5, 4, 6, 10], a: 40, z: 2, q: 1, d: 2, A: 60, B: 45, o: 3 }, () => {
     const s = pick([1, 1.5, 2, 3]), z = pick([0, 1, 2, 3]), rest = [0, 1, 2, 3].filter((i) => i !== z), q = pick(rest);
-    return { s, r: s === 3 ? [4, 6, 10, 16] : [2.5, 4, 6, 10], a: pick([40, 50, 60]), z, q, d: pick([-2, 2]), A: pick([60, 70, 80]), B: pick([35, 45, 55]), o: pick(rest.filter((i) => i !== q)) };
+    return { s, r: s === 3 ? [4, 6, 10, 16] : [2.5, 4, 6, 10], a: pick([40, 45, 60]), z, q, d: pick([-2, 2]), A: pick([60, 70, 80]), B: pick([35, 45, 55]), o: pick(rest.filter((i) => i !== q)) };
   }),
   text: (p) => {
     const w = w29(p);
@@ -286,7 +286,7 @@ const B31: Task = task<P31>({
       'Wird der Werkstoff geändert, muss man die Biegemaschine neu einstellen. Sonst stimmt der Winkel nicht.',
     ];
   },
-  loesungsbild: (p) => B.rueckfeder({ a2: p.a2, a1: w31(p).a1N, t1: `α_1 = ${fmt(w31(p).a1N, 1)}°`, t2: `α_2 = ${p.a2}°`, info: [p.neu, `k_R = ${fmt(w31(p).kN, 2)}`] }),
+  loesungsbild: (p) => { const w = w31(p); return A.rueckfederung({ a2: p.a2, a1: w.a1N, vh: w.vh, k: w.kN, t1: `α_1 = ${fmt(w.a1N, 1)}°`, t2: `α_2 = ${p.a2}°`, stoff: p.neu }); },
 });
 
 export const ABWECHSLUNG: Task[] = sauber([B27, B28, B29, B30, B31]);

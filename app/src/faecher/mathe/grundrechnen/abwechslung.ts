@@ -28,8 +28,8 @@ const GR31: Task = task<P31>({
   }),
   text: (p) => {
     const w = w31(p);
-    return 'Auf einer Bestellliste sind zwei Zahlen nicht mehr lesbar.' +
-      tab(['Teil', 'Menge', 'CHF pro Stück', 'Betrag CHF'], p.z.map(([i, n], r) => [TEILE[i][0], r === p.m ? 'a) ?' : String(n), r === p.q ? 'b) ?' : fr(TEILE[i][1]), fr(w.b[r])])) +
+    return 'Auf einer Bestellliste sind zwei Zahlen nicht mehr lesbar. «Preis» gilt pro Stück, alles in CHF.' +
+      tab(['Teil', 'Menge', 'Preis', 'Betrag'], p.z.map(([i, n], r) => [TEILE[i][0], r === p.m ? 'a) ?' : String(n), r === p.q ? 'b) ?' : fr(TEILE[i][1]), fr(w.b[r])])) +
       `Dazu kommen ${fr(p.v)} CHF für den Versand. a) Welche Menge fehlt? b) Welcher Preis pro Stück fehlt? c) Was kostet die ganze Bestellung mit Versand?`;
   },
   asks: (p) => [

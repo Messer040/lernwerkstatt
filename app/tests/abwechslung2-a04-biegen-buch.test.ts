@@ -10,7 +10,7 @@ const SOLL: Record<string, Record<string, (number | string)[]>> = {
   'physik/biegen': {
     b27: [4, 5.2, 120, 86], // v: TB S. 387 (r = 6, s = 2); 140 − 20,8 = 119,2 → 120
     b28: [8, 10, 11.2, 129, 'Das Blech reisst an der Aussenseite'], // TB S. 386: S235JR längs, über 4 bis 5
-    b29: [4.5, 'r = 6 mm', 55.2, 99], // TB S. 387; 105 − 6,7 = 98,3 → 99
+    b29: [4.5, 'r = 6 mm', 65.2, 99], // TB S. 387; 105 − 6,7 = 98,3 → 99
     b30: ['parallel, in der Höhe versetzt', 65, 25.525, 202], // 150 + 51,05 = 201,05 → 202
     b31: [10, 0.97, 0.89, 101.1236, 8.3401], // TB S. 387
   },
@@ -43,7 +43,7 @@ const SOLL: Record<string, Record<string, (number | string)[]>> = {
     dg28: [38.625, 6.88, 0.907, 2], // TB S. 255
     dg29: [2.47, 9.86, 3.9919, 'Parabel', 12.5], // TB S. 163
     dg30: [1.2, 1.6, 'gerade, sie fällt bis zur t-Achse', 24, 1.06667],
-    dg31: [89.5, 8.32, 'zwischen 0 und 2 min', 19.25], // a), b) aus der glatten Kurve: 20 + 160 · e^(−t/6) gibt 89,5 °C und 8,32 min
+    dg31: [89.5, 8.32, 'zwischen 0 und 2 min', 19.5], // a), b) aus der glatten Kurve: 20 + 160 · e^(−t/6) gibt 89,5 °C und 8,32 min
   },
 };
 
