@@ -25,6 +25,6 @@ Kapitel: `app/src/faecher/steuerung/pneumatik-baukasten/`, `elektropneumatik/`. 
 ## Prüfen
 ```
 npx vitest run tests/aufgaben.test.ts tests/schaltplan-sim.test.ts -t "<Kapiteltitel>"
-npm run bildcheck -- --kapitel elektropneumatik --ids ep21,ep22 --seeds 1,2 --screens <ordner>
+npm run bildcheck -- --kapitel elektropneumatik --ids ep21,ep22 --seeds 1,7 --screens <ordner>   (1 und 7: beide Varianten bei «Math.random() < 0.5»)
 ```
 Der Test prüft: Musterlösung läuft, ohne jede einzelne Leitung läuft sie nicht, falsche Bauteile fallen auf, jede Leitung hat einen freien Weg.

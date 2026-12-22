@@ -198,7 +198,11 @@ export class Anlage {
 
 const liste = (x: string[]) => (x.length < 2 ? x.join('') : `${x.slice(0, -1).join(', ')} und ${x[x.length - 1]}`);
 const wegText = (w: number[] | 'dauernd') => (w === 'dauernd' ? 'pendelt dauernd hin und her' : w.length < 2 ? `bleibt ${w[0] === 1 ? 'ausgefahren' : w[0] === 0 ? 'eingefahren' : 'in der Mitte stehen'}` : `fährt ${w.slice(1).map((x) => (x ? 'aus' : 'ein')).join(', dann ')}`);
-const tun = (s: Schritt) => [s.druecke?.length ? `${liste(s.druecke)} gedrückt` : '', s.tippe?.length ? `${liste(s.tippe)} kurz gedrückt` : '', s.los?.length ? `${liste(s.los)} losgelassen` : ''].filter(Boolean).join(', ') || 'Grundstellung';
+const gruppe = (x: string[] | undefined, taste: string, sensor: string) => {
+  const b = (x ?? []).filter((n) => /^–B/.test(n)), t = (x ?? []).filter((n) => !/^–B/.test(n));
+  return [t.length ? `${liste(t)} ${taste}` : '', b.length ? `${liste(b)} ${sensor}` : ''];
+};
+const tun = (s: Schritt) => [...gruppe(s.druecke, 'gedrückt', 'betätigt'), ...gruppe(s.tippe, 'kurz gedrückt', 'kurz betätigt'), ...gruppe(s.los, 'losgelassen', 'nicht mehr betätigt')].filter(Boolean).join(', ') || 'Grundstellung';
 
 /** Spielt alle Fälle durch und beschreibt jeden Schritt in einem Satz. */
 export function probelauf(teile: Teil[], leitungen: Leitung[], faelle: Fall[]): Probelauf {

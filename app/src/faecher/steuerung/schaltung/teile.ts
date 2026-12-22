@@ -87,7 +87,7 @@ export function flaechen(t: Teil): { sperr: R4[]; weich: R4[] } {
     }
     case 'kh': return { sperr: [[t.x - 44, t.y - 19, 88, 38]], weich: [[t.x - 50 - breite(t.n), t.y - 42, breite(t.n) + 6, 24]] };
     case 'drossel': return { sperr: [[t.x - 34, t.y - 34, 70, 68]], weich: [[t.x + 36, t.y - 12, breite(t.n), 24]] };
-    case 'kontakt': return { sperr: [[t.x - 15, t.y + 12, 34, 34]], weich: [[t.x - 22 - breite(t.n), t.y, breite(t.n) + 8, 48], [t.x + 3, t.y + 2, t.nr ? 26 : 4, 56]] };
+    case 'kontakt': return { sperr: [[t.x - 15, t.y + 12, 34, 34]], weich: [[t.x - 22 - breite(t.n), t.y, breite(t.n) + 8, 48], [t.x + 3, t.y + 2, t.nr ? 29 : 4, 56]] };
     case 'last': return { sperr: [[t.x - 20, t.y + 16, t.art === 'magnet' ? 68 : 40, 28]], weich: [[t.x - 26 - breite(t.n), t.y + 16, breite(t.n) + 8, 28]] };
     default: return { sperr: [], weich: [] };
   }
@@ -120,9 +120,9 @@ function kontakt(s: S, t: TKontakt, an: boolean) {
     }
     case 'relais': break;
   }
-  if (t.betaetigt) { const px = bx - 20; pfad(s, `M${px - 7},${my - 5} L${px},${my - 14} L${px + 7},${my - 5} M${px - 3},${my - 10} L${px - 3},${my + 12} M${px + 3},${my - 10} L${px + 3},${my + 12}`); }
+  if (t.betaetigt && an) { const px = bx - 20; pfad(s, `M${px - 7},${my - 5} L${px},${my - 14} L${px + 7},${my - 5} M${px - 3},${my - 10} L${px - 3},${my + 12} M${px + 3},${my - 10} L${px + 3},${my + 12}`); }
   name(s, x - 20, t.bet === 'relais' ? y + 38 : y + 14, t.n, { 'text-anchor': 'end' });
-  if (t.nr) { name(s, x + 5, y + 10, t.nr[0], { 'font-weight': 400 }); name(s, x + 5, y + 60, t.nr[1], { 'font-weight': 400 }); }
+  if (t.nr) { name(s, x + 8, y + 10, t.nr[0], { 'font-weight': 400 }); name(s, x + 8, y + 60, t.nr[1], { 'font-weight': 400 }); }
 }
 function verbraucher(s: S, t: TLast, an: boolean) {
   const { x, y } = t, m = y + 30, f = an ? '#fdf1e8' : '#fff';
