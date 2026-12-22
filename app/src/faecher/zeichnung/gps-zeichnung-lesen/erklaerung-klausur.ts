@@ -138,13 +138,15 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
   },
   gpk6: (p) => {
     const L = p.L as number, m = p.m as number, t = p.t as number, f = neigungsAbweichung(L, m / 60), g = fmt(m / 60, 5), F = fmt(f, 3), gut = f <= t / 100, zG = zulWinkelfehler(t / 100, L), zM = fmt(zG * 60, 2);
+    // so viele Stellen, dass die Rechnung mit der angezeigten Zahl aufgeht
+    const vier = Math.round(zG * 1e4) / 1e4, zT = fmt(zG, fmt(vier * 60, 2) === zM ? 4 : 5);
     return E([
       [gegGes(`Sollwinkel ${p.w}°; gemessen ${p.w}° ${m}′; L = ${L} mm; Neigungstoleranz ${h(t)} zu A`, 'a) Abweichung f in mm, b) Urteil, c) grösster Winkelfehler in ′'), grund('gpk6')(p)],
       [`Der Rahmen verlangt Millimeter, gemessen ist ein Winkel. Falsch ist nur der Teil über ${p.w}°, also Δα = ${m}′. Je länger die Fläche, desto mehr macht er aus.`, winkelFehler(`L = ${L}`, `${m}′`, 'f = ?')],
       [`Rechne in Grad um. 1° hat 60 Minuten: ${m} : 60 = ${g}°.`, winkelFehler(`L = ${L}`, `${g}°`, 'f = ?')],
       [`a) f liegt gegenüber dem Winkel, L daneben. Das ist der Tangens: f = ${L} · tan ${g}° = <b>${F} mm</b>.`, mitZeilen(winkelFehler(`L = ${L}`, `${g}°`, F), [`f = ${L} · tan ${g}° = ${F} mm`], { resultat: true })],
       [`b) Vergleiche mit dem Rahmen: ${F} ist ${gut ? 'kleiner' : 'grösser'} als ${h(t)}. Urteil: <b>${gut ? 'Gut' : 'Ausschuss'}</b>.`, vergleich(`f = ${F}`, f, `t = ${h(t)}`, t / 100)],
-      [`c) Jetzt rückwärts. Die Abweichung darf ${h(t)} sein: tan Δα = ${h(t)} : ${L}. Das gibt ${fmt(zG, 5)}°. Mal 60 sind das <b>${zM}′</b>.`, mitZeilen(winkelFehler(`L = ${L}`, 'Δα = ?', h(t)), [`Δα = arctan (${h(t)} : ${L}) = ${fmt(zG, 5)}°`, `${fmt(zG, 5)} · 60 = ${zM}′`], { resultat: true })],
+      [`c) Jetzt rückwärts. Die Abweichung darf ${h(t)} sein: tan Δα = ${h(t)} : ${L}. Das gibt ${zT}°. Mal 60 sind das <b>${zM}′</b>.`, mitZeilen(winkelFehler(`L = ${L}`, 'Δα = ?', h(t)), [`Δα = arctan (${h(t)} : ${L}) = ${zT}°`, `${zT} · 60 = ${zM}′`], { resultat: true })],
       [`Kontrolle: Vergleiche die Winkel. Gemessen ${m}′, erlaubt ${zM}′. Das ist ${gut ? 'weniger' : 'mehr'} als erlaubt. Gleiches Urteil wie in b).`, vergleich(`${m}′`, m, `${zM}′`, zG * 60)],
     ]);
   },
