@@ -50,7 +50,7 @@ questions:[
   'Die linke Stirnfläche.',
   'Die Achse des Durchmessers 10.'],a:1,
   why:'Regel: Steht das Bezugsdreieck in der Verlängerung einer Masslinie, dann ist der Bezug die Achse oder die Mittelebene. Steht es direkt auf der Kontur, dann ist der Bezug die Fläche.'},
- {q:'Was bedeutet Rundlauf 0,05 A am Durchmesser 10?',opts:[
+ {q:'Was bedeutet Einfacher Lauf (auch Rundlauf) 0,05 A am Durchmesser 10?',opts:[
   'Der Durchmesser 10 darf höchstens 0,05 vom Nennmass abweichen.',
   'Die Achse des ⌀10 darf höchstens 0,05 von der Achse A versetzt sein.',
   'Beim Drehen um die Achse A schlägt die Messuhr am ⌀10 höchstens 0,05 aus.',

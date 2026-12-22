@@ -28,8 +28,8 @@ const SYM: Record<string, SymId> = { zylindrizitaet: 'zylinderform', rundlauf: '
 const symId = (s: string) => (SYM[s] ?? s) as SymId;
 const NAME: Record<string, string> = {
   geradheit: 'Geradheit', ebenheit: 'Ebenheit', rundheit: 'Rundheit', zylindrizitaet: 'Zylindrizität', parallelitaet: 'Parallelität',
-  rechtwinkligkeit: 'Rechtwinkligkeit', neigung: 'Neigung', position: 'Position', koaxialitaet: 'Koaxialität', symmetrie: 'Symmetrie',
-  rundlauf: 'Rundlauf', gesamtlauf: 'Gesamtlauf',
+  rechtwinkligkeit: 'Rechtwinkligkeit', neigung: 'Neigungswinkel', position: 'Position', koaxialitaet: 'Koaxialität', symmetrie: 'Symmetrie',
+  rundlauf: 'Einfacher Lauf', gesamtlauf: 'Gesamtlauf',
 };
 const komma = (x: number) => String(x).replace('.', ',');
 

@@ -150,7 +150,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
     text: 'Die schräge Fläche muss zwischen zwei parallelen Ebenen im Abstand 0,05 mm liegen. Die Ebenen sind um 45° zur Unterseite A geneigt. Der Winkel 45° ist theoretisch exakt (im Kästchen).',
     element: 'schräge Fläche', soll: [z('neigung', '0,05', ['A'])], hoehe: 80,
     hilfe: { sym: 'Die Fläche steht weder parallel noch senkrecht zu A, sondern schräg. Dafür gibt es ein eigenes Richtungssymbol.' },
-    warum: 'Neigung ist eine Richtungstoleranz. Der Winkel steht als theoretisch exaktes Mass im Kästchen, nicht im Rahmen.',
+    warum: 'Neigungswinkel (auch Neigung) ist eine Richtungstoleranz. Der Winkel steht als theoretisch exaktes Mass im Kästchen, nicht im Rahmen.',
     bild(d, l) {
       d.teil([[40, 64], [124, 64], [124, 34], [70, 34]]);
       d.bezug(104, 64, 'A', 'down', 10);
@@ -242,11 +242,11 @@ const AUFGABEN_DEF: RahmenDef[] = [
     },
   },
   {
-    id: 'w12', karte: 'ort', stufe: 2, familie: 'bild', title: 'Rundlauf am Zapfen', src: 'alter Trainer k10s',
+    id: 'w12', karte: 'ort', stufe: 2, familie: 'bild', title: 'Einfacher Lauf am Zapfen', src: 'alter Trainer k10s',
     text: 'Die Mantelfläche des dünnen Zapfens darf beim Drehen um die Achse A höchstens 0,03 mm schlagen. Die Achse A ist die Achse des dicken Wellenteils.',
     element: 'Mantelfläche des Zapfens', soll: [z('lauf', '0,03', ['A'])], hoehe: 82,
     hilfe: { sym: '«Beim Drehen» heisst: Man misst mit der Messuhr am drehenden Teil. Das ist eine Lauftoleranz. Hier wird an einer Stelle gemessen, nicht über die ganze Länge.' },
-    warum: 'Rundlauf ist eine Lauftoleranz mit Bezugsachse. Die Zone liegt in jedem Querschnitt zwischen zwei Kreisen, darum kein ⌀. Der Pfeil zeigt auf die Mantelfläche, nicht auf die Masslinie.',
+    warum: 'Einfacher Lauf (hier radial, auch Rundlauf) ist eine Lauftoleranz mit Bezugsachse. Die Zone liegt in jedem Querschnitt zwischen zwei Kreisen, darum kein ⌀. Der Pfeil zeigt auf die Mantelfläche, nicht auf die Masslinie.',
     bild(d, l) {
       d.welle([[25, 28], [75, 28], [75, 34], [125, 34], [125, 52], [75, 52], [75, 58], [25, 58]]);
       d.mitte(19, 43, 131, 43);
@@ -262,7 +262,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
     id: 'w13', karte: 'ort', stufe: 3, familie: 'bild', title: 'Gesamtlauf zwischen zwei Lagersitzen',
     text: 'Die Mantelfläche des Mittelteils darf beim Drehen um die gemeinsame Achse der beiden Lagersitze A und B höchstens 0,05 mm abweichen. Die Messuhr fährt dabei die ganze Länge ab.',
     element: 'Mantelfläche des Mittelteils', soll: [z('gesamtlauf', '0,05', ['A-B'])], hoehe: 84,
-    hilfe: { sym: 'Die Messuhr fährt die ganze Länge ab, nicht nur einen Querschnitt. Das ist der «grosse Bruder» des Rundlaufs.' },
+    hilfe: { sym: 'Die Messuhr fährt die ganze Länge ab, nicht nur einen Querschnitt. Das ist der «grosse Bruder» des Einfachen Laufs.' },
     warum: 'Gesamtlauf ist eine Lauftoleranz. Die zwei Lagersitze bilden zusammen einen gemeinsamen Bezug. Er steht als «A-B» in einem einzigen Feld (Primär), nicht A und B getrennt.',
     bild(d, l) {
       d.welle([[26, 36], [50, 36], [50, 28], [98, 28], [98, 36], [122, 36], [122, 52], [98, 52], [98, 60], [50, 60], [50, 52], [26, 52]]);
@@ -498,7 +498,7 @@ const SETZEN_DEF: SetzenDef[] = [
     warum: 'Toleriert ist eine Achse: Der Pfeil steht in Verlängerung der Masslinie ⌀20. Der Bezug ist auch eine Achse: Das Dreieck sitzt am Ende der Masslinie ⌀40.',
   },
   {
-    id: 's4', stufe: 2, title: 'Setzen: Rundlauf', hoehe: 82, teil: 'rundlauf', rahmen: [48, 6],
+    id: 's4', stufe: 2, title: 'Setzen: Einfacher Lauf', hoehe: 82, teil: 'rundlauf', rahmen: [48, 6],
     text: 'Die Mantelfläche des Zapfens darf beim Drehen um die Achse A des dicken Teils höchstens 0,03 mm schlagen.',
     zeile: [z('lauf', '0,03', ['A'])], markiere: (d) => { d.markiere(75, 34, 125, 34); d.markiere(75, 52, 125, 52); },
     pfeilOrte: [['mass', 115, 34, 'up', 'In Verlängerung der Masslinie gilt der Pfeil für die Achse. Rundlauf misst die Messuhr aber auf der Mantelfläche.'], ['flaeche', 96, 34, 'up'], ['stirn', 125, 43, 'right', 'Das wäre die Stirnfläche. Dort misst man Planlauf, nicht Rundlauf.']],
@@ -596,7 +596,7 @@ const LESEN_DEF: LesenDef[] = [
     ],
   },
   {
-    id: 'l5', basis: 'w12', stufe: 2, title: 'Lesen: Rundlauf',
+    id: 'l5', basis: 'w12', stufe: 2, title: 'Lesen: Einfacher Lauf',
     fragen: [
       { k: 'Was ist toleriert?', opts: ['die Achse des Zapfens', 'die Mantelfläche des Zapfens', 'die Stirnfläche des Zapfens'], a: 1,
         why: ['Der Pfeil steht deutlich neben der Masslinie ⌀18. Gemeint ist die Fläche.', undefined, 'Der Pfeil zeigt von oben auf den Mantel, nicht auf die Stirn.'] },
@@ -650,7 +650,7 @@ interface FehlerRahmenDef { id: string; basis: string; stufe: Stufe; title: stri
 const FEHLER_RAHMEN: FehlerRahmenDef[] = [
   { id: 'f1', basis: 'w4', stufe: 1, title: 'Fehler: Parallelität ohne Bezug', falsch: [z('parallelitaet', '0,04')],
     warum: 'Parallel wozu? Richtungstoleranzen brauchen immer einen Bezug. Hier ist es die Unterseite A.' },
-  { id: 'f2', basis: 'w12', stufe: 2, title: 'Fehler: Rundlauf mit ⌀', falsch: [z('lauf', '0,03', ['A'], { zone: '⌀' })],
+  { id: 'f2', basis: 'w12', stufe: 2, title: 'Fehler: Einfacher Lauf mit ⌀', falsch: [z('lauf', '0,03', ['A'], { zone: '⌀' })],
     warum: 'Beim Rundlauf liegt die Zone in jedem Querschnitt zwischen zwei Kreisen. Der Wert ist der erlaubte Ausschlag der Messuhr, kein Durchmesser: kein ⌀.' },
   { id: 'f3', basis: 'w7', stufe: 2, title: 'Fehler: Achse ohne ⌀', falsch: [z('rechtwinkligkeit', '0,05', ['A'])],
     warum: 'Der Pfeil steht in Verlängerung der Masslinie ⌀10, toleriert ist also die Achse. Eine Achse liegt in einem Zylinder: ⌀ vor den Wert.' },
@@ -702,7 +702,7 @@ const FEHLER_ORT: FehlerOrtDef[] = [
     k: 'Was ist an dieser Zeichnung falsch?',
     opts: ['Das Bezugsdreieck A gehört auf die Mantelfläche', 'Der Pfeil zeigt auf die Mantelfläche statt auf die Achse', 'Vor dem Wert 0,02 darf kein ⌀ stehen'], a: 1,
     why: ['Der Bezug ist die Achse des dicken Teils. Dafür sitzt das Dreieck richtig an der Masslinie ⌀40.', undefined, 'Koaxialität toleriert eine Achse. Die Zone ist ein Zylinder: ⌀ ist richtig.'] },
-  { id: 'f7', basis: 's4', stufe: 2, title: 'Fehler: Rundlauf an der Masslinie', pfeil: 'mass', bezuege: ['mass'],
+  { id: 'f7', basis: 's4', stufe: 2, title: 'Fehler: Einfacher Lauf an der Masslinie', pfeil: 'mass', bezuege: ['mass'],
     k: 'Was ist an dieser Zeichnung falsch?',
     opts: ['Der Pfeil steht in Verlängerung der Masslinie, gemeint ist aber die Fläche', 'Das Bezugsdreieck A gehört auf die Stirnfläche', 'Im Rahmen fehlt ⌀ vor dem Wert 0,03'], a: 0,
     why: [undefined, 'Die Drehachse ist der Bezug. Dafür sitzt das Dreieck richtig an der Masslinie ⌀30.', 'Beim Rundlauf steht nie ⌀. Der Wert ist der Ausschlag der Messuhr.'] },

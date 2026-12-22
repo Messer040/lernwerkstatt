@@ -20,6 +20,7 @@ export type SymId =
   | 'lauf' | 'gesamtlauf';
 
 /** bezug: nie = Formtoleranz ohne Bezug, immer = braucht Bezug, frei = mit oder ohne. */
+// Namen nach Normen-Auszug S. 127 (Tabellenbuch und GPS-Guide: Neigung, Rundlauf/Planlauf). Ausnahme: Zylindrizität (Elias 22.12.).
 export const SYMBOLE: Record<SymId, { n: string; art: Art; bezug: 'nie' | 'immer' | 'frei' }> = {
   geradheit: { n: 'Geradheit', art: 'form', bezug: 'nie' },
   ebenheit: { n: 'Ebenheit', art: 'form', bezug: 'nie' },
@@ -29,11 +30,11 @@ export const SYMBOLE: Record<SymId, { n: string; art: Art; bezug: 'nie' | 'immer
   flaechenprofil: { n: 'Flächenprofil', art: 'profil', bezug: 'frei' },
   parallelitaet: { n: 'Parallelität', art: 'richtung', bezug: 'immer' },
   rechtwinkligkeit: { n: 'Rechtwinkligkeit', art: 'richtung', bezug: 'immer' },
-  neigung: { n: 'Neigung', art: 'richtung', bezug: 'immer' },
+  neigung: { n: 'Neigungswinkel', art: 'richtung', bezug: 'immer' },
   position: { n: 'Position', art: 'ort', bezug: 'frei' },
   koaxialitaet: { n: 'Koaxialität', art: 'ort', bezug: 'immer' },
   symmetrie: { n: 'Symmetrie', art: 'ort', bezug: 'immer' },
-  lauf: { n: 'Rund- oder Planlauf', art: 'lauf', bezug: 'immer' },
+  lauf: { n: 'Einfacher Lauf', art: 'lauf', bezug: 'immer' },
   gesamtlauf: { n: 'Gesamtlauf', art: 'lauf', bezug: 'immer' },
 };
 

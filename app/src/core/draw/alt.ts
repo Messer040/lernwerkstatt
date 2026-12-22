@@ -128,9 +128,9 @@ export function note(g,x,y,txt,tx,ty){L(g,tx,ty,x,y,'thin',{'marker-end':'url(#a
 export const SYM={
   geradheit:{ch:'⏤',n:'Geradheit',k:'Form'},ebenheit:{ch:'⏥',n:'Ebenheit',k:'Form'},rundheit:{ch:'○',n:'Rundheit',k:'Form'},zylindrizitaet:{ch:'⌭',n:'Zylindrizität',k:'Form'},
   linienprofil:{ch:'⌒',n:'Linienprofil',k:'Form/Lage'},flaechenprofil:{ch:'⌓',n:'Flächenprofil',k:'Form/Lage'},
-  parallelitaet:{ch:'//',n:'Parallelität',k:'Richtung'},rechtwinkligkeit:{ch:'⊥',n:'Rechtwinkligkeit',k:'Richtung'},neigung:{ch:'∠',n:'Neigung',k:'Richtung'},
+  parallelitaet:{ch:'//',n:'Parallelität',k:'Richtung'},rechtwinkligkeit:{ch:'⊥',n:'Rechtwinkligkeit',k:'Richtung'},neigung:{ch:'∠',n:'Neigungswinkel',k:'Richtung'},
   position:{ch:'⌖',n:'Position',k:'Ort'},koaxialitaet:{ch:'◎',n:'Koaxialität / Konzentrizität',k:'Ort'},symmetrie:{ch:'⌯',n:'Symmetrie',k:'Ort'},
-  rundlauf:{ch:'↗',n:'Rundlauf / Planlauf',k:'Lauf'},gesamtlauf:{ch:'⌰',n:'Gesamtlauf',k:'Lauf'}
+  rundlauf:{ch:'↗',n:'Einfacher Lauf',k:'Lauf'},gesamtlauf:{ch:'⌰',n:'Gesamtlauf',k:'Lauf'}
 };
 export function frame(g,x,y,sym,val,datums=[],opts={}){
   const grp=E('g',{class:'frame'+(opts.cls?' '+opts.cls:'')});const h=7;

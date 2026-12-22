@@ -150,7 +150,7 @@ const zl6 = task({
   draw: () => B.welleAnsicht({ marken: ['rundlauf'], ohneLaengen: true }),
   text: () => 'Lies den Toleranzindikator (1) am Kupplungssitz ⌀25 k6.',
   asks: (p) => [
-    wahl('a) Eigenschaft', p.o[0], 'Rundlauf', [['Rundheit', 'Rundheit hat keinen Bezug und das Symbol ○.'], ['Koaxialität', 'Koaxialität hat zwei Kreise ineinander.'], ['Gesamtlauf', 'Gesamtlauf hat einen Doppelpfeil.']]),
+    wahl('a) Eigenschaft', p.o[0], 'Einfacher Lauf', [['Rundheit', 'Rundheit hat keinen Bezug und das Symbol ○.'], ['Koaxialität', 'Koaxialität hat zwei Kreise ineinander.'], ['Gesamtlauf', 'Gesamtlauf hat einen Doppelpfeil.']]),
     wahl('b) Bezug A-B', p.o[1], 'gemeinsame Achse der beiden Lagersitze', [
       ['Achse des linken Lagersitzes, dann B', 'A-B mit Bindestrich in einem Feld: ein gemeinsamer Bezug, keine Reihenfolge.'],
       ['gemeinsame Achse von Bund und Wellenende', 'Die Dreiecke A und B sitzen an den Lagersitzen.'],
@@ -159,7 +159,7 @@ const zl6 = task({
     { k: 'c) Toleranzwert', unit: 'mm', v: 0.02, d: 2, exakt: true },
   ],
   tipps: () => ['Der Pfeil ↗ steht für Lauf.', 'Ein Feld «A-B» = gemeinsamer Bezug aus zwei Elementen.', 'Der Wert steht im zweiten Feld.'],
-  loesung: () => ['a) Rundlauf (Pfeil).', 'b) A-B: gemeinsame Achse der beiden Lagersitze. Die Welle dreht so wie später in den Lagern.', 'c) 0,02 mm.'],
+  loesung: () => ['a) Einfacher Lauf (Pfeil ↗), auch Rundlauf genannt.', 'b) A-B: gemeinsame Achse der beiden Lagersitze. Die Welle dreht so wie später in den Lagern.', 'c) 0,02 mm.'],
 });
 
 const zl7 = task({
