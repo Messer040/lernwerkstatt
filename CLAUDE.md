@@ -3,6 +3,7 @@
 Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, kurze Sätze, Schweizer ss, Warnungen mit «Warnung:». Er arbeitet oft am Handy.
 
 ## Zuerst lesen
+- **Schnellstart (Elias 22.12.):** Schreibt Elias «LW S1» (S2, S3 …) oder «LW nächstes», sofort `docs/START.md` befolgen. Nicht nachfragen, nicht neu planen.
 - **`docs/LAUFEND.md`** = wer gerade wo arbeitet (zuerst lesen, siehe «Mehrere Chats»).
 - **`docs/PLAN.md`** = aktuelle Reihenfolge (was kommt als Nächstes). Fragt Elias «was kommt dran?» oder «weiter», dort den nächsten offenen Punkt nehmen. Nach jedem Punkt Status nachführen.
 

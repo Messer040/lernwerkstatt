@@ -15,6 +15,8 @@ Buchpakete P1–P56 sind alle erledigt (P53 Grafcet 12.12.). Reihenfolge für di
 5. Optik-Punkte aus Spur B und `VERBESSERUNGEN.md` (1–2 pro Runde).
 6. **Neu 21.12.: GPS-Pakete A14 (G2) und A15 (G3)** aus dem katalogisierten ISO-GPS-Guide (Teilprüfung). Danach A16. Die 5 GPS-Fragen sind aus den Büchern beantwortet (22.12., VERBESSERUNGEN).
 
+7. **Neu 22.12.: Startklare Pakete S1–S6** stehen in `docs/START.md` (für neue Chats, «LW S1»).
+
 ## Spur A: Inhalt (Heilige Bibliothek, Buchtreue)
 Buchseiten: privates Repo `unterlagen/bilder/2026-12-04-tabellenbuch/` (INHALT.md, ausschnitte/).
 

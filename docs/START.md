@@ -1,0 +1,63 @@
+# Schnellstart: fertig geplante Aufgabenpakete
+
+Elias schreibt im neuen Chat nur **«LW S1»** (oder S2, S3 …). Der Chat fängt sofort an, ohne Rückfragen und ohne eigene Planung.
+Schreibt Elias nur «LW nächstes», nimmt der Chat das oberste offene Paket.
+
+## Ablauf für den Chat (nur das, sonst nichts vorher lesen)
+1. `git pull --rebase origin main`, `docs/LAUFEND.md` und die Paketzeile hier lesen.
+2. Reservieren nach CLAUDE.md «Mehrere Chats», Schritt 3: Zeile in LAUFEND.md, Status hier auf «in Arbeit (Datum Zeit, Chat «Titel»)», sofort auf `main` pushen. Ist das Paket schon vergeben: das nächste offene nehmen und Elias das in einem Satz sagen.
+3. Titel setzen: «LW S1 <Kurzname>».
+4. Nur die Quellen und das Muster aus dem Paket ansehen, dann bauen. Nicht `docs/STAND_*`, `VERBESSERUNGEN.md` oder `ARCHITEKTUR.md` ganz lesen, nur gezielt mit `grep`.
+5. Beim Arbeiten nur gezielt testen (`npx vitest run tests/aufgaben.test.ts -t <id>`, `npm run bildcheck -- --kapitel <id>`). Den vollen Testlauf einmal vor dem Abschluss.
+6. Abschluss mit Kontrolle nach CLAUDE.md, Status hier «erledigt <Datum> (geprüft)».
+
+Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten, wenn Elias Agenten will.
+
+## Pakete (oberstes offenes zuerst)
+
+| Nr. | Paket | Warum | Status |
+|---|---|---|---|
+| S1 | Probeklausuren Passungen und Ansichten/Schnitte | Teilprüfung Zeichnungstechnik | offen |
+| S2 | Probeklausuren Normbezeichnungen und Zeichnungslesen | Teilprüfung, Klasse ist bei TopDesign Kap. 9 | offen |
+| S3 | Lager im Schnitt erkennen und beurteilen | schwächste Note bisher | offen |
+| S4 | Elektro: Schaltung selbst skizzieren, ρ Kupfer nach Tabellenbuch | Test Parallelschaltung nach den Ferien | offen |
+| S5 | Darstellende Geometrie (TopDesign Kap. 14–15) | evtl. Stoff bis zur Teilprüfung | offen |
+| S6 | Physik-Reste Druck und Leistung | Lücken aus dem Niveau-Check | offen |
+
+Gesperrt, solange A16 läuft (siehe LAUFEND.md): `zeichnung/oberflaeche`, `gps-zeichnung-lesen`, `gps-material`, `gps-richtung-ort`, `gps-ebenen`, `core/gps.ts`.
+
+### S1 Probeklausuren Passungen und Ansichten/Schnitte
+- **Teil a:** `faecher/zeichnung/passungen/klausur.ts`, IDs `pak1`–`pak10`, 30 P. Quelle: TopDesign Kap. 6 (S. 91–110).
+- **Teil b:** `faecher/zeichnung/ansichten/klausur.ts`, IDs `ank1`–`ank10`, 30 P. Quelle: TopDesign Kap. 2–4 (S. 27–70).
+- **Muster:** `faecher/zeichnung/bemassung/klausur.ts` (Karte `klausur`, Hilfen aus `maschinen/hilfe.ts`). Test: `klausur-punkte`, `zeichnung-klausuren`.
+- **Inhalt:** Buchinhalt abfragen (Definitionen, Aufzählungen, Buchaufgaben), Passung rechnen (Abmasse aus dem Tabellenbuch), Schnittart erkennen, fehlende Ansicht wählen, Fehler im Schnitt finden.
+- **Fertig, wenn:** beide Klausuren genau 30 P haben und nichts aus den bestehenden Aufgaben gedoppelt ist.
+
+### S2 Probeklausuren Normbezeichnungen und Zeichnungslesen
+- **Teil a:** `faecher/zeichnung/normbezeichnungen/klausur.ts`, IDs `nbk1`–`nbk10`, 30 P. Quelle: TopDesign Kap. 9 (S. 145–174). Schreibweise nach Normen-Auszug.
+- **Teil b:** `faecher/zeichnung/zeichnungen-lesen/klausur.ts`, IDs `zlk1`–`zlk10`, 30 P. Quelle: TopDesign Kap. 10 (S. 175–188), z. B. Rutschkupplung S. 178.
+- **Muster und Test:** wie S1.
+- **Inhalt a:** Bezeichnung lesen, Bezeichnung schreiben, Fehler finden, Sinnbild zuordnen. **Inhalt b:** eine eigene Baugruppe im Schnitt, Teile benennen, Funktion, Kraftfluss, Montagereihenfolge.
+
+### S3 Lager im Schnitt erkennen und beurteilen
+- **Ordner:** `faecher/maschinen/lagerarten`, neue Karte «Lager im Schnitt: Training», 8–10 Aufgaben, neue IDs anschliessend an die bestehenden.
+- **Quellen:** Schwächen Nr. 6–10 in `unterlagen/pruefungen/UEBERSICHT.md` (privat; Noten und Lehrertext nie ins öffentliche Repo), Machine World 4.2, Tabellenbuch S. 270–282, Bildkatalog `suche.py lager schnitt`.
+- **Inhalt:** Lagertyp am Schnitt erkennen (Axialpendelrollenlager gegen Kegelrollenlager), welche Kräfte nimmt es auf, Bronze-Gleitlager gegen Rillenkugellager als Tabelle, wie ist der Aussenring axial gehalten, Spiel einstellen mit Nutmutter und Sicherungsblech, Eigenschaften Lagerwerkstoff.
+- **Vorher prüfen:** la1–la82 und lak1–lak10, nur neue Situationen bauen. Offene Frage F16 (Pfeilrichtung) beachten.
+
+### S4 Elektro: Schaltung selbst skizzieren, ρ Kupfer nach Tabellenbuch
+- **Teil a:** je 3 Aufgaben ohne Bild in `elektro/reihenschaltung`, `parallelschaltung`, `spannungsteiler`: Text lesen, Schaltplan selbst zeichnen, rechnen, Lösungsbild zeigt den Plan.
+- **Teil b:** ρ Kupfer in älteren Aufgaben von 0,0178 auf 0,0179 (Tabellenbuch) umstellen oder als Buchwert kennzeichnen, siehe `grep -n "ρ Kupfer" docs/VERBESSERUNGEN.md`. Buchtests nachführen.
+- **Quellen:** Arbeitsbuch Physik S. 133–140 (`STIL.md`), Fachkunde Elektro 3.7 (`unterlagen/pdf/fachkunde-elektro-s46…s61`).
+- **Muster:** `elektro/gemischt` gm30 (Schaltplan selbst zeichnen).
+
+### S5 Darstellende Geometrie
+- **Ordner:** neu `faecher/zeichnung/darstellende-geometrie`, ID `geometrie`, 12–15 Aufgaben. Quelle: TopDesign Kap. 14–15 (S. 231–256, Seitenbilder ansehen).
+- **Inhalt:** Punkt und Gerade in drei Ansichten, wahre Länge, Zylinderschnitt, Schnitte am Kegel, Durchdringung, Abwicklung (rechnen mit U = π · d).
+- **Muster:** `faecher/zeichnung/ansichten`. Vorher mit `grep` prüfen, was zu Abwicklung und wahrer Länge schon da ist.
+- **Hinweis:** Grosses Paket. In zwei Teilen sichern: zuerst Kap. 14, dann Kap. 15.
+
+### S6 Physik-Reste Druck und Leistung
+- **Teil a:** `physik/druck`: Gasverbrauch aus dem Flaschendruck (Arbeitsbuch Physik 69/11), Auswahl Velopumpe (70/p1), Schwimmerventil mit Hebel (K0533), je 1 schwierige Aufgabe zu Schweredruck und Auftrieb.
+- **Teil b:** `physik/leistung-wirkungsgrad`: Auswahlfragen-Block (43/p1–p4, 49/p1–p5), Pumpspeicher-Zyklus (48/13–14, rot).
+- **Quellen:** privat `unterlagen/buecher/arbeitsbuch-physik/` (`INHALT.md`, `STIL.md`). Buchtest ergänzen.
