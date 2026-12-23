@@ -1,6 +1,6 @@
 // Bausteine und Bilder für die Bild-Erklärungen «Fügen». Eigene Motive.
 // Weisser Stil: Tabellen, Kennzahlen in Feldern, Skalen und einfache Schnittbilder. Stelle gelb = davon spricht der Satz.
-import { C, blatt, el, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, blatt, el, line, gross, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { dazu, type Bild } from '../../../core/schritte';
 import type { ChoiceAsk, Task } from '../../../core/types';
 import { feld, gelbForm, paar, ring, strich, type Teil } from '../../zeichnung/bemassung/erklaerung-bilder';
@@ -257,7 +257,7 @@ export const loetWaerme = (w: Waerme, gelb = false): Bild => bild(230, 'Wärmequ
 /** Schmelzbereich eines Lots zwischen Solidus und Liquidus. */
 export const schmelz = (sol: string, liq: string, gelb: number[] = [], breite = ''): Bild => bild(170, 'Schmelzbereich zwischen Solidus und Liquidus', (s) => {
   [['fest', '#dbe8f6'], ['teigig', '#fbdcc4'], ['flüssig', '#f7a48c']].forEach(([n, c], i) => { box(s, 30 + i * 194, 60, 194, 54, gelb.includes(i) ? '#ffe98a' : c, { 'stroke-width': 1.4 }); tm(s, 127 + i * 194, 94, n, { 'font-weight': 600 }); });
-  tm(s, 224, 142, sol); tm(s, 418, 142, liq); if (breite) massH(s, 224, 418, 40, breite, 60, 60);
+  tm(s, 224, 142, sol); tm(s, 418, 142, liq); if (breite) { massH(s, 224, 418, 40, breite, 60, 60); gross(s, 18); }
 });
 
 // ---------- Kleben ----------

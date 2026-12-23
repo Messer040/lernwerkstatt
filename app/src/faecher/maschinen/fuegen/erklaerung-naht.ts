@@ -10,7 +10,7 @@ import * as R from './rechnen';
 import { GOLD, R1, bild, box, dreieckA, feld, lagen, richtig, ring, strich, t, tm, vTeile, zettel } from './erklaerung-bilder';
 
 const RHO = 7.85;
-const tan2 = (al: number) => fmt(Math.tan((al * Math.PI) / 360), 4);
+const tan2 = (al: number) => fmt(Math.tan((al * Math.PI) / 360), 5);
 const mm = (x: number, d?: number) => l(`${fmt(x, d)} mm`);
 
 /** Langes Schweissgut als Stab: Querschnitt A mal Länge L. */
@@ -62,7 +62,7 @@ export const NAHT_SCHRITTE: SchrittMap = {
     ]);
   },
   fg16: (p) => {
-    const L = R.lE(p.l), VE = R.vE(p.d, p.l), z = p.VS / VE, Z = R.aufrunden(z), b: Bild = () => B.elektrode({ d: fmt(p.d), l: `${p.l}` });
+    const L = R.lE(p.l), VE = R.vE(p.d, p.l), z = p.VS / Math.round(VE), Z = R.aufrunden(p.VS / VE), b: Bild = () => B.elektrode({ d: fmt(p.d), l: `${p.l}` });
     return E([
       [gegGes(`V_S = ${fmt(p.VS)} mm³; ${l(`d = ${fmt(p.d)} mm`)}; ${l(`ℓ = ${p.l} mm`)}`, 'ℓ<sub>E</sub> in mm, V_E in mm³ und Anzahl Z'), b],
       ['Frag dich: Wie oft steckt eine Elektrode in der Naht? Dafür brauchst du zuerst, was eine einzige Elektrode wirklich liefert.', b],
@@ -98,14 +98,14 @@ export const NAHT_SCHRITTE: SchrittMap = {
     ]);
   },
   fg19: (p) => {
-    const L = Math.PI * (p.D + p.d), LM = fmt(L / 1000, 3), z = R.KEHL.find((q) => q.a === p.a)!, m = (L / 1000) * z.mGes, b: Bild = () => B.kreisring({ D: `${p.D}`, d: `${p.d}`, a: `${p.a}` });
+    const L = Math.PI * (p.D + p.d), LM = fmt(L / 1000, 4), z = R.KEHL.find((q) => q.a === p.a)!, m = (L / 1000) * z.mGes, b: Bild = () => B.kreisring({ D: `${p.D}`, d: `${p.d}`, a: `${p.a}` });
     return E([
       [gegGes(`${l(`D = ${p.D} mm`)}; ${l(`d = ${p.d} mm`)}; ${l(`a = ${p.a} mm`)}; ${z.mGes} g/m; ${z.lagen.map((g) => `z_s = ${fmt(g.zs)} Stück/m`).join(' und ')}`, 'L in mm, m in g und Elektroden Z'), b],
       ['Fahr die Naht mit dem Finger nach. Sie läuft einmal aussen um den Ring und einmal innen im Loch. Zwei Kreise, zwei Umfänge.', kreise(b, 129, 66)],
       [`Aussen: ${eq(`π · ${p.D} mm = ${fmt(Math.PI * p.D, 1)} mm`)}<br>Innen: ${eq(`π · ${p.d} mm = ${fmt(Math.PI * p.d, 1)} mm`)}`, kreise(b, 129)],
       [`a) Zusammen: ${eq(`L = π · (${p.D} mm + ${p.d} mm) = ${fmt(L)} mm`)}. In Metern sind das ${LM} m.`, mitZeilen(kreise(b, 129, 66), [`L = ${fmt(L)} mm = ${LM} m`], R1)],
       [`b) Die Tabelle gibt Gramm pro Meter. Also mal Länge in Metern: ${eq(`m = ${LM} m · ${z.mGes} g/m = ${fmt(m)} g`)}`, mitZeilen(b, [`m = ${LM} · ${z.mGes} = ${fmt(m)} g`], R1)],
-      ...z.lagen.map((g, i): [string, Bild] => { const q = (L / 1000) * g.zs, Z = R.aufrunden(q); return [`c) ${z.lagen.length > 1 ? `${LN[g.art]}${g.n > 1 ? 'n' : ''}, ` : ''}Elektrode ${g.d}: ${eq(`Z = ${LM} m · ${fmt(g.zs)} Stück/m = ${fmt(q, 2)}`)}. Aufrunden: <b>${Z} Stück</b>.`, mitZeilen(b, [`Z${i + 1} = ${LM} · ${fmt(g.zs)} = ${fmt(q, 2)}`, `Z${i + 1} = ${Z} Stück`], R1)]; }),
+      ...z.lagen.map((g, i): [string, Bild] => { const q = (Math.round(L * 10) / 10000) * g.zs, Z = R.aufrunden((L / 1000) * g.zs); return [`c) ${z.lagen.length > 1 ? `${LN[g.art]}${g.n > 1 ? 'n' : ''}, ` : ''}Elektrode ${g.d}: ${eq(`Z = ${LM} m · ${fmt(g.zs)} Stück/m = ${fmt(q, 2)}`)}. Aufrunden: <b>${Z} Stück</b>.`, mitZeilen(b, [`Z${i + 1} = ${LM} · ${fmt(g.zs)} = ${fmt(q, 2)}`, `Z${i + 1} = ${Z} Stück`], R1)]; }),
       [`Kontrolle: Der mittlere Durchmesser ist ${fmt((p.D + p.d) / 2)} mm. Zwei solche Kreise geben etwa 2 · 3 · ${fmt((p.D + p.d) / 2)} mm = ${fmt(3 * (p.D + p.d))} mm. L muss etwas grösser sein. Passt.`, dazu(b, (s) => s.append(el('circle', { cx: 320, cy: 165, r: 96, fill: 'none', stroke: GOLD, 'stroke-width': 3, 'stroke-dasharray': '8 6' })))],
     ]);
   },
@@ -128,12 +128,12 @@ export const NAHT_SCHRITTE: SchrittMap = {
     const e = (100 * (AV - AX)) / AV;
     return E([
       [gegGes(`${l(`t = ${p.t} mm`)}; ${l('b = 2 mm')}; α = ${p.al}°; Hälfte ${l(`${fmt(h)} mm`)}`, 'A_V und A_X in mm², Ersparnis in %'), X],
-      [`a) V-Naht: zwei Flankendreiecke und der Spalt. ${eq(`${p.t}² · ${tan2(p.al)} = ${fmt(D, 1)} mm²`)} und ${eq(`${p.t} · 2 = ${r} mm²`)}`, V],
-      [`${eq(`A_V = ${fmt(D, 1)} mm² + ${r} mm² = ${fmt(AV, 1)} mm²`)}`, mitZeilen(V, [`A_V = ${fmt(AV, 1)} mm²`], R1)],
+      [`a) V-Naht: zwei Flankendreiecke und der Spalt. ${eq(`${p.t}² · ${fmt(T, 5)} = ${fmt(D, 2)} mm²`)} und ${eq(`${p.t} · 2 = ${r} mm²`)}`, V],
+      [`${eq(`A_V = ${fmt(D, 2)} mm² + ${r} mm² = ${fmt(AV, 2)} mm²`)}`, mitZeilen(V, [`A_V = ${fmt(AV, 2)} mm²`], R1)],
       [`b) Bei der X-Naht ist jedes V nur halb so hoch. Dann ist es oben auch nur halb so breit. Halbe Höhe mal halbe Breite: ein Viertel der Fläche.`, strich(X, [150, 80 + 0.5 * p.t * xk(p), 450, 80 + 0.5 * p.t * xk(p)])],
-      [`Es gibt zwei solche Hälften. Zwei Viertel sind die halbe Flankenfläche: ${eq(`2 · ${fmt(h)}² · ${tan2(p.al)} = ${fmt(D / 2, 1)} mm²`)}. Der Spalt geht durch die ganze Dicke und bleibt ${r} mm².`, X],
-      [`${eq(`A_X = ${fmt(D / 2, 1)} mm² + ${r} mm² = ${fmt(AX, 1)} mm²`)}`, mitZeilen(X, [`A_X = ${fmt(AX, 1)} mm²`], R1)],
-      [`c) Vergleich mit der V-Naht: ${eq(`(${fmt(AV, 1)} − ${fmt(AX, 1)}) : ${fmt(AV, 1)} · 100 % = ${fmt(e, 1)} %`)}`, mitZeilen(X, [`gespart: ${fmt(AV - AX, 1)} mm² = ${fmt(e, 1)} %`], R1)],
+      [`Es gibt zwei solche Hälften. Zwei Viertel sind die halbe Flankenfläche: ${eq(`2 · ${fmt(h)}² · ${fmt(T, 5)} = ${fmt(D / 2, 2)} mm²`)}. Der Spalt geht durch die ganze Dicke und bleibt ${r} mm².`, X],
+      [`${eq(`A_X = ${fmt(D / 2, 2)} mm² + ${r} mm² = ${fmt(AX, 2)} mm²`)}`, mitZeilen(X, [`A_X = ${fmt(AX, 2)} mm²`], R1)],
+      [`c) Vergleich mit der V-Naht: ${eq(`(${fmt(AV, 2)} − ${fmt(AX, 2)}) : ${fmt(AV, 2)} · 100 % = ${fmt(e, 1)} %`)}`, mitZeilen(X, [`gespart: ${fmt(AV - AX, 2)} mm² = ${fmt(e, 1)} %`], R1)],
       ['Kontrolle: Ohne Spalt wären es genau 50 %. Mit Spalt muss es weniger sein, denn der Spalt wird nicht kleiner. Das stimmt.', V],
     ]);
   },

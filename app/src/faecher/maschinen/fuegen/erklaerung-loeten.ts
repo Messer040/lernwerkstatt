@@ -19,7 +19,7 @@ const bereiche = (gelb?: 'f' | 'l' | 'a'): Bild => bild(230, 'Wirkbereich des Fl
 /** Lot auf oxidierter und auf sauberer Fläche. */
 const oxid = (sauber: boolean): Bild => bild(170, sauber ? 'Lot benetzt die saubere Fläche' : 'Lot perlt auf der Oxidschicht ab', (s) => {
   box(s, 80, 100, 480, 40); if (!sauber) s.append(el('rect', { x: 80, y: 90, width: 480, height: 10, fill: '#6b4a2a' }));
-  s.append(el('path', { d: sauber ? 'M200,100 Q320,56 440,100 Z' : 'M296,90 A36 32 0 1 1 344,90 Z', fill: '#d84a3a', stroke: C.INK, 'stroke-width': 1.6 }));
+  s.append(el('path', { d: sauber ? 'M200,100 Q320,56 440,100 Z' : 'M436,90 A36 32 0 1 1 484,90 Z', fill: '#d84a3a', stroke: C.INK, 'stroke-width': 1.6 }));
   t(s, 80, 34, sauber ? 'sauber: Lot breitet sich aus' : 'Oxid (braun): Lot perlt ab');
 });
 const paarSpalt = (gelb: 'eng' | 'breit'): Bild => ring(() => B.kapillar({ namen: true }), gelb === 'eng' ? 183 : 455, 175, 44, 118);
@@ -80,8 +80,8 @@ export const LOETEN: SchrittMap = {
     return E([
       [gegGes(`${f(`F = ${fmt(p.F)} N`)}; ${l(`b = ${p.b} mm`)}; ${l(`s = ${fmt(p.s)} mm`)}; τ_zul = ${p.tz} N/mm²`, 'Überlappung l<sub>ü</sub> in mm und Beurteilung'), b()],
       ['Die Lötfläche muss gross genug sein. Die Breite ist fest. Du kannst nur noch die Überlappung wählen.', hebe(b(), 'l_ü = ?')],
-      [`Zuerst die nötige Fläche. Jeder mm² darf ${p.tz} N tragen: ${eq(`A = ${fmt(p.F)} N : ${p.tz} N/mm² = ${fmt(p.F / p.tz)} mm²`)}`, mitZeilen(b(), [`A = ${fmt(p.F)} : ${p.tz} = ${fmt(p.F / p.tz)} mm²`])],
-      [`a) Fläche = Breite mal Überlappung. Also durch die Breite teilen: ${eq(`l<sub>ü</sub> = ${fmt(p.F / p.tz)} mm² : ${p.b} mm = ${fmt(lu)} mm`)}`, mitZeilen(b(`${fmt(lu)}`), [`Überlappung = ${fmt(lu)} mm`], R1)],
+      [`Zuerst die nötige Fläche. Jeder mm² darf ${p.tz} N tragen: ${eq(`A = ${fmt(p.F)} N : ${p.tz} N/mm² = ${fmt(p.F / p.tz, 1)} mm²`)}`, mitZeilen(b(), [`A = ${fmt(p.F)} : ${p.tz} = ${fmt(p.F / p.tz, 1)} mm²`])],
+      [`a) Fläche = Breite mal Überlappung. Also durch die Breite teilen: ${eq(`l<sub>ü</sub> = ${fmt(p.F / p.tz, 1)} mm² : ${p.b} mm = ${fmt(lu)} mm`)}`, mitZeilen(b(`${fmt(lu)}`), [`Überlappung = ${fmt(lu)} mm`], R1)],
       [`b) Im langen Spalt füllt das Lot nicht mehr alles. Darum gilt höchstens 5 mal die Blechdicke: ${eq(`5 · ${fmt(p.s)} mm = ${fmt(mx)} mm`)}`, hebe(b(`${fmt(lu)}`), fmt(p.s))],
       [`Vergleiche: nötig ${fmt(lu)} mm, möglich ${fmt(mx)} mm. Antwort: <b>${richtig('fg33', p, 1)}</b>. ${ok ? 'Der Spalt füllt sich sicher.' : 'Besser breiter löten oder einen Falz machen.'}`, vgl],
       [`Kontrolle: ${p.b} mm · ${fmt(lu)} mm · ${p.tz} N/mm² gibt rund ${fmt(p.F)} N. Das ist die verlangte Kraft.`, b(`${fmt(lu)}`)],
@@ -122,7 +122,7 @@ export const LOETEN: SchrittMap = {
   fg47: () => E([
     ['Überleg, was die Spitze tun muss. Der Kolben ist heiss, die Lötstelle ist kalt. Die Wärme muss schnell hinüber.', loetWaerme('kolben')],
     ['a) Kupfer <b>leitet die Wärme sehr gut</b>. Hart ist Kupfer nicht, im Gegenteil: Es ist weich und nutzt sich ab.', loetWaerme('kolben', true)],
-    ['b) Hartlöten beginnt über 450 °C. Der Kolben bringt nicht so viel Wärme. <b>Er erreicht die nötigen > 450 °C nicht</b>.'.replace('>', '&gt;'), tempSkala(undefined, 1)],
+    ['b) Hartlöten beginnt über 450 °C. Der Kolben bringt nicht so viel Wärme. <b>Er erreicht die nötigen &gt; 450 °C nicht</b>.', tempSkala(undefined, 1)],
     ['Am Flussmittel liegt es nicht. Auch Hartlöten braucht Flussmittel oder Schutzgas. Man nimmt dafür eine Flamme, eine Spule oder einen Ofen.', loetWaerme('flamme', true)],
     ['c) Die Arbeitstemperatur ist erreicht, wenn das Lot wirklich arbeitet. Darum stimmt: <b>Bei der Arbeitstemperatur benetzt, fliesst und legiert das Lot</b>.', loetvorgang()],
     ['0,4 mm Spalt ist zu breit für die Kapillarwirkung. Gut sind 0,05 bis 0,2 mm. Und belastet wird eine Lötung auf Abscheren, nicht auf Zug.', spaltSkala(0.4, '0,4 mm')],

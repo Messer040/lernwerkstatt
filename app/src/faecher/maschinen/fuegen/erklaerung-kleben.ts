@@ -146,14 +146,14 @@ export const KLEBEN: SchrittMap = {
     ]);
   },
   fg44: (p) => {
-    const V = (p.a * p.b * p.s) / 1e6, m = V * p.rho, F = m * 9.81, A = F / p.sz, g = (x = 'F_G'): Bild => () => B.glasScheibe({ a: `${p.a}`, b: `${p.b}`, s: `${p.s}`, F: x, kleber: 'Kleber gelb' });
+    const V = (p.a * p.b * p.s) / 1e6, m = V * p.rho, F = m * 9.81, A = F / p.sz, g = (x = 'F'): Bild => () => B.glasScheibe({ a: `${p.a}`, b: `${p.b}`, s: `${p.s}`, F: x, kleber: 'Kleber gelb' });
     return E([
       [gegGes(`Scheibe ${l(`${p.a} × ${p.b} × ${p.s} mm`)}; ρ = ${fmt(p.rho)} kg/dm³; σ_zul = ${fmt(p.sz, 2)} N/mm²; g = 9,81 m/s²`, `m in kg, ${f('F_G')} in N, Fläche A in mm²`), g()],
-      ['Ungünstig heisst: Einer hebt an, der andere hat losgelassen. Dann hängt die ganze Scheibe an einem einzigen Griff. Teile also nichts durch zwei.', hebe(g(), 'F_G')],
+      ['Ungünstig heisst: Einer hebt an, der andere hat losgelassen. Dann hängt die ganze Scheibe an einem einzigen Griff. Teile also nichts durch zwei.', hebe(g(), 'F')],
       [`Die Dichte gilt pro dm³. 1 dm³ sind 1 000 000 mm³: ${eq(`V = ${p.a} · ${p.b} · ${p.s} mm³ : 1 000 000 = ${fmt(V, 3)} dm³`)}`, hebe(g(), `${p.a}`, `${p.b}`, `${p.s}`)],
-      [`a) ${eq(`m = V · ρ = ${fmt(V, 3)} dm³ · ${fmt(p.rho)} kg/dm³ = ${fmt(m, 2)} kg`)}`, mitZeilen(g(), [`m = ${fmt(V, 3)} · ${fmt(p.rho)} = ${fmt(m, 2)} kg`], R1)],
-      [`b) Am Kleber zieht nicht die Masse, sondern das Gewicht: ${eq(`${f('F_G')} = ${fmt(m, 2)} kg · 9,81 m/s² = ${f(`${fmt(F, 1)} N`)}`)}`, mitZeilen(g(`${fmt(F, 1)} N`), [`F_G = ${fmt(m, 2)} · 9,81 = ${fmt(F, 1)} N`], R1)],
-      [`c) Jeder mm² darf ${fmt(p.sz, 2)} N tragen. Wie viele mm² braucht es für ${fmt(F, 1)} N? ${eq(`A = ${fmt(F, 1)} N : ${fmt(p.sz, 2)} N/mm² = ${fmt(A, 0)} mm²`)}`, mitZeilen(ring(g(`${fmt(F, 1)} N`), 496, 124, 24, 40), [`A = ${fmt(F, 1)} : ${fmt(p.sz, 2)} = ${fmt(A, 0)} mm²`], R1)],
+      [`a) ${eq(`m = V · ρ = ${fmt(V, 3)} dm³ · ${fmt(p.rho)} kg/dm³ = ${fmt(m, 3)} kg`)}`, mitZeilen(g(), [`m = ${fmt(V, 3)} · ${fmt(p.rho)} = ${fmt(m, 3)} kg`], R1)],
+      [`b) Beim Heben muss F gleich gross sein wie das Gewicht. Masse mal g: ${eq(`${f('F_G')} = ${fmt(m, 3)} kg · 9,81 m/s² = ${f(`${fmt(F, 2)} N`)}`)}`, mitZeilen(g(`F = ${fmt(F, 2)} N`), [`F_G = ${fmt(m, 3)} · 9,81 = ${fmt(F, 2)} N`], R1)],
+      [`c) Jeder mm² darf ${fmt(p.sz, 2)} N tragen. Wie viele mm² braucht es für ${fmt(F, 2)} N? ${eq(`A = ${fmt(F, 2)} N : ${fmt(p.sz, 2)} N/mm² = ${fmt(A, 0)} mm²`)}`, mitZeilen(ring(g(`F = ${fmt(F, 2)} N`), 496, 124, 24, 40), [`A = ${fmt(F, 2)} : ${fmt(p.sz, 2)} = ${fmt(A, 0)} mm²`], R1)],
       [`Kontrolle: Ein Quadrat mit ${fmt(Math.ceil(Math.sqrt(A)))} mm Seite hat ${fmt(Math.ceil(Math.sqrt(A)) ** 2)} mm². Ein normaler Griff hat so viel Platz. Das Resultat ist also vernünftig.`, ring(g(), 160, 114, 40, 20)],
     ]);
   },
