@@ -18,7 +18,7 @@ interface Kern { sym: Schritt; zone: Schritt; bezug: Schritt; pfeil: Schritt }
 export const KERN: Record<string, (c: Ctx) => Kern> = {
   w1: (c) => ({
     sym: ['Die Fläche wird nur mit sich selbst verglichen. Das ist eine Formtoleranz. Für eine ebene Fläche ist es die <b>Ebenheit</b>, das schiefe Viereck.', B.rahmen(c.roh, 'w1', c.z, 1, [0], 'offen')],
-    zone: [`Die wirkliche Fläche ist nie ganz glatt. Sie muss zwischen ${m('zwei Ebenen')} bleiben, ${m(`${c.t} mm`)} auseinander. Zwei Ebenen sind kein Zylinder, also kein ⌀.`, B.zEbenen(c.t, 'frei')],
+    zone: [`Die wirkliche Fläche ist nie ganz eben. Sie muss zwischen ${m('zwei Ebenen')} bleiben, ${m(`${c.t} mm`)} auseinander. Zwei Ebenen sind kein Zylinder, also kein ⌀.`, B.zEbenen(c.t, 'frei')],
     bezug: [`Trage nur die Zahl ein: <b>${c.t}</b>. Die Lage zu anderen Flächen spielt keine Rolle. Darum gibt es <b>keinen Bezug</b>, alle Bezugsfelder bleiben leer.`, B.rahmen(c.roh, 'w1', c.z, 2, [1], 'weg')],
     pfeil: ['Der Hinweispfeil steht senkrecht auf der orangen Fläche. So ist klar, welche Fläche eben sein muss.', c.fertig],
   }),
@@ -35,7 +35,7 @@ export const KERN: Record<string, (c: Ctx) => Kern> = {
     pfeil: ['Der Pfeil zeigt auf die Fläche, die toleriert ist. Das Dreieck sitzt auf der Fläche, mit der verglichen wird.', c.fertig],
   }),
   w5: (c) => ({
-    sym: ['«Senkrecht zum Boden» heisst im Rahmen <b>Rechtwinkligkeit</b>: ein Strich, der auf einem anderen steht. Auch das ist eine Richtungstoleranz.', B.rahmen(c.roh, 'w5', c.z, 1, [0])],
+    sym: ['«Senkrecht zum Boden» heisst im Rahmen <b>Rechtwinkligkeit</b>: ein Strich, der auf einem anderen steht. Das ist eine Richtungstoleranz: Es geht um die Richtung der Seiten.', B.rahmen(c.roh, 'w5', c.z, 1, [0])],
     zone: [`Hier eine Seite vergrössert. Zwei Ebenen stehen genau 90° auf ${c.b}, ${m(`${c.t} mm`)} auseinander. Die Fläche muss dazwischen Platz haben. Fläche, also kein ⌀.`, B.zEbenen(c.t, 'senkrecht', c.b)],
     bezug: [`Ein rechter Winkel hat zwei Schenkel. Der zweite ist der Boden. Darum kommt <b>${c.b}</b> ins Feld «Primär».`, B.bezugGelb(B.rahmen(c.roh, 'w5', c.z, 3, [1, 2]))],
     pfeil: ['Beide Seiten haben die gleiche Anforderung. Ein Rahmen mit zwei Hinweislinien genügt. Jede Fläche hat trotzdem ihre eigene Zone.', c.fertig],
@@ -81,6 +81,15 @@ export const KERN: Record<string, (c: Ctx) => Kern> = {
 const ctx = (id: string): Ctx => { const z = soll(id); return { roh: B.roh(id), fertig: B.fest(B.fertig(id), id), z, t: z[0].wert, b: z[0].bezug[0] || 'A' }; };
 const kern = (id: string) => ({ c: ctx(id), k: KERN[id](ctx(id)) });
 const mitFehler = (z: GtZeile, x: Partial<GtZeile>): GtZeile[] => [{ ...z, ...x }];
+
+/** z2: Was der Text verlangt, in einem Satz (Begründung für das Symbol). */
+const GRUND: Record<string, (b: string) => string> = {
+  w1: () => 'Die Fläche soll eben sein, ohne Vergleich mit einer anderen.', w2: () => 'Die ganze Mantelfläche soll ein guter Zylinder sein.',
+  w4: (b) => `Die Fläche soll parallel zu ${b} liegen.`, w5: (b) => `Die Seiten sollen senkrecht auf ${b} stehen.`,
+  w6: (b) => `Die Fläche soll unter 45° zu ${b} liegen.`, w7: (b) => `Die Achse soll senkrecht auf ${b} stehen.`,
+  w8: (b) => `Die Stirnfläche soll senkrecht zur Achse ${b} stehen.`, w9: () => 'Eine Achse soll auf einer anderen Achse liegen.',
+  w11: () => 'Eine Mitte soll auf der anderen Mitte liegen.', w12: () => 'Die Fläche wird beim Drehen geprüft, an einer Stelle.',
+};
 
 export const RAHMEN: SchrittMap = {
   w1: () => { const { c, k } = kern('w1'); return E([
@@ -168,10 +177,10 @@ export const RAHMEN: SchrittMap = {
     [`Kontrolle: Wäre die Ebenheit auch ${z1.wert}, wäre die zweite Zeile nutzlos. Eine Fläche in der Zone von ${z1.wert} mm ist schon in ${z1.wert} mm eben.`, B.nicht(B.rahmen(c.roh, 'w14', [z1, { ...z2, wert: z1.wert }], 5, [4]), 'bringt nichts Neues')],
   ]); },
   w15: () => { const c = ctx('w15'); return E([
-    [`Sammle die Angaben: ${v('Achse der Bohrung')}, Zylinder, zwei Masse im Kästchen, ein Bolzen und drei Bezüge. Jede Angabe gehört in ein bestimmtes Feld.`, B.fest(c.roh, 'w15')],
-    ['Die Kästchen 40 und 25 zeigen den genauen Ort. Wie weit die Achse davon abweichen darf, sagt eine Ortstoleranz: <b>Position</b>, das Fadenkreuz.', B.rahmen(B.kreis(B.kreis(c.roh, 50, 78), 24, 57.5), 'w15', c.z, 1, [0])],
+    [`Sammle die Angaben: ${v('Achse der Bohrung')}, Zylinder, zwei Masse im Kästchen, ein Bolzen und drei Bezüge. Frage bei jeder: Gehört sie in den Rahmen, und in welches Feld? Oder bleibt sie am Teil?`, B.fest(c.roh, 'w15')],
+    ['Die Kästchen 40 und 25 bleiben am Teil. Sie zeigen den genauen Ort. Wie weit die Achse davon abweichen darf, sagt eine Ortstoleranz: <b>Position</b>, das Fadenkreuz.', B.rahmen(B.kreis(B.kreis(c.roh, 50, 78), 24, 57.5), 'w15', c.z, 1, [0])],
     [`Die Zone ist ein Zylinder um diesen Ort. Von oben siehst du einen Kreis. Darum ⌀ vor dem Wert: ${m(`⌀${c.t}`)}.`, B.zPosition(c.t)],
-    ['Durch das Loch muss ein Bolzen. Ist die Bohrung grösser als ihr kleinstes Mass, hat er mehr Platz. Dann darf auch die Lage mehr abweichen. Das erlaubt <b>(M)</b>.', B.bolzenSpiel],
+    [`Durch das Loch muss ein Bolzen. Ist die Bohrung grösser als ihr kleinstes Mass, hat er mehr Platz. Dann darf auch die Lage mehr als ⌀${c.t} abweichen. Das erlaubt <b>(M)</b>.`, B.bolzenSpiel],
     ['(M) heisst Maximum-Material-Bedingung. Es steht im gleichen Feld, direkt hinter dem Wert. So gehört es zur Zone, nicht zu einem Bezug.', B.rahmen(c.roh, 'w15', c.z, 2, [1])],
     ['Die Bezüge folgen dem Auflegen: zuerst auf die Unterseite <b>A</b>, dann an <b>B</b>, dann an <b>C</b>. Also Primär A, Sekundär B, Tertiär C.', B.bezugGelb(B.rahmen(c.roh, 'w15', c.z, 5, [2, 3, 4]))],
     ['Der Rahmen steht direkt unter der Masszahl ⌀12. So gilt er für die Achse der Bohrung. Ein eigener Pfeil ist nicht nötig.', c.fertig],
@@ -179,7 +188,7 @@ export const RAHMEN: SchrittMap = {
   w16: () => { const c = ctx('w16'), h = halb(c.t); return E([
     [`Die ${v('orange Fläche')} ist gewölbt. Achte auf zwei Wörter: «ganze» Fläche und «R60 im Kästchen».`, B.fest(c.roh, 'w16')],
     ['Ebenheit und Zylindrizität passen nicht zu einer beliebigen Wölbung. Dafür gibt es das <b>Flächenprofil</b>: ein Bogen, unten geschlossen.', B.rahmen(c.roh, 'w16', c.z, 1, [0], 'offen')],
-    [`R60 im Kästchen ist die ideale Form. Darauf rollen gedachte Kugeln mit ⌀${c.t}. Ihre Aussenseiten begrenzen die Zone.`, B.zProfil(c.t, true)],
+    [`R60 im Kästchen ist die ideale Form. Genau darauf liegen die Mitten von gedachten Kugeln ⌀${c.t}. Ihre Aussenseiten begrenzen die Zone.`, B.zProfil(c.t, true)],
     [`Die Zone liegt je zur Hälfte auf beiden Seiten: ${h} + ${h} = ${m(`${c.t} mm`)}. Der Kugeldurchmesser beschreibt nur den Abstand. Vor dem Wert steht kein ⌀.`, B.zProfil(c.t, false, h)],
     ['Die Lage zu anderen Flächen ist nicht verlangt. Also <b>kein Bezug</b>. Das Profil begrenzt dann nur die Form. Mit einem Bezug würde es auch die Lage begrenzen.', B.rahmen(c.roh, 'w16', c.z, 2, [1], 'weg')],
     ['Der Pfeil steht senkrecht auf der Wölbung. Verwechsle das Symbol nicht mit dem Linienprofil. Dessen Bogen ist unten offen und gilt nur für einzelne Schnittlinien.', c.fertig],
@@ -203,9 +212,9 @@ export const RAHMEN: SchrittMap = {
     const letzte = x.bezug[0] ? B.feld(falsch, 2) : falsch;
     return E([
       ['Lies den Text zuerst ohne den roten Rahmen. Merke dir vier Angaben: Symbol, Zone, Wert, Bezug. Genau eine davon ist im Rahmen falsch.', B.fest(leer, id)],
-      [symOk ? `Symbol: Der Rahmen zeigt ${n}. Das passt zum Text. Der Fehler steckt weiter rechts.` : `Symbol: Der Rahmen zeigt ${xn}. Der Text verlangt etwas anderes. <b>Hier ist der Fehler, richtig ist ${n}.</b>`, B.feld(falsch, 0)],
+      [symOk ? `Symbol: Der Text sagt: ${GRUND[id](p.b)} Das ist «${n}», gleich wie im Rahmen. Der Fehler steckt weiter rechts.` : `Symbol: Der Rahmen zeigt «${xn}». Der Text sagt aber: ${GRUND[id](p.b)} <b>Hier ist der Fehler, richtig ist «${n}».</b>`, B.feld(falsch, 0)],
       [zoneOk ? `Zone: Toleriert ist ${el}. ${achse ? 'Das ⌀ steht richtig vor dem Wert.' : 'Es steht richtig kein ⌀ da.'}` : `Zone: Toleriert ist ${el}. ${achse ? 'Eine Achse liegt in einem Zylinder. <b>Das ⌀ fehlt.</b>' : 'Die Zone ist kein Zylinder. <b>Das ⌀ ist zu viel.</b>'}`, B.feld(falsch, 1)],
-      [wertOk ? `Wert: Im Text steht ${r.wert} mm, im Rahmen auch. Der Wert ist die ganze Breite der Zone.` : `Wert: Im Text steht ${r.wert} mm, im Rahmen nur ${x.wert}. Das ist die Hälfte. <b>Richtig ist die ganze Breite: ${r.wert}.</b>`, k.zone[1]],
+      [wertOk ? `Wert: Im Text steht ${r.wert} mm, im Rahmen auch. Der Wert ist ${achse ? 'der ganze Durchmesser' : 'die ganze Breite'} der Zone.` : `Wert: Im Text steht ${r.wert} mm, im Rahmen nur ${x.wert}. Das ist die Hälfte. <b>Richtig ist ${achse ? 'der ganze Durchmesser' : 'die ganze Breite'}: ${r.wert}.</b>`, k.zone[1]],
       [bezOk ? (r.bezug[0] ? `Bezug: ${n} braucht einen Bezug, und ${p.b} steht am richtigen Ort.` : `Bezug: ${n} ist eine Formtoleranz. Es steht richtig kein Buchstabe da.`) : r.bezug[0] ? `Bezug: ${n} gilt immer zu etwas. Im roten Rahmen steht kein Buchstabe. <b>${p.b} fehlt.</b>` : `Bezug: ${n} ist eine Formtoleranz. Sie vergleicht mit nichts anderem. <b>${p.b} ist zu viel.</b>`, B.bezugGelb(letzte)],
       [`Verbessert: ${n}, ${r.zone}${r.wert}${r.bezug[0] ? `, ${p.b}` : ', kein Bezug'}. Das geänderte Feld ist gelb. Alle anderen Felder bleiben gleich.`, p.art === 'bezug' && !r.bezug[0] ? c.fertig : B.feld(c.fertig, p.art === 'symbol' ? 0 : p.art === 'bezug' ? 2 : 1)],
     ]);

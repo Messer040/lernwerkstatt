@@ -179,7 +179,7 @@ export const MESSEN: SchrittMap = {
       [`Suche den höchsten und den tiefsten Punkt. Höchster Wert: ${hs(mx)} mm an Stelle ${i1}. Tiefster Wert: ${hs(mn)} mm an Stelle ${i2}.`, verlauf([w], n, 1)],
       [`Die Abweichung ist der Abstand dazwischen: ${eq(`${diff(w)} = ${mmTxt(sp)} mm`)}.${mn < 0 ? ' Minus und Minus ergibt Plus.' : ''}`, mitZeilen(verlauf([w], n, 2), [`${diff(w)} = ${mmTxt(sp)} mm`], { resultat: true })],
       [`Vergleiche mit der Zone: ${urteil(sp, p.tol)} ${sp <= p.tol ? 'Alle' : '<b>Nicht alle</b>'} Punkte liegen im grünen Band. Urteil: ${wahlText('m1', p, 1)}.`, verlauf([w], n, 3, { tol: p.tol })],
-      [mn < 0 && mx > 0 ? `Falle: nur die grösste Anzeige ${hs(mx)} nehmen. Die Null an Stelle 1 ist aber nur der Startpunkt. Die Fläche geht auch noch ${mmTxt(-mn)} mm tiefer.` : `Hier ist ${mn === 0 ? 'der tiefste' : 'der höchste'} Punkt gerade 0. Das ist Zufall. Stelle 1 ist nur der Startpunkt der Uhr, meistens gibt es Werte darüber und darunter.`, verlauf([w], n, 1)],
+      [mn < 0 && mx > 0 ? `Falle: nur die grösste Anzeige ${hs(mx)} nehmen. Die Null an Stelle 1 ist aber nur der Startpunkt. Die Fläche geht auch noch ${mmTxt(-mn)} mm tiefer.` : mn === 0 ? `Hier liegt der tiefste Punkt gerade auf 0. Nur darum ist die Abweichung gleich gross wie die grösste Anzeige ${hs(mx)}. Gibt es auch Minuswerte, reicht die grösste Anzeige nicht.` : `Falle: nur die grösste Anzeige nehmen. Sie ist hier 0. Die Platte wäre dann perfekt. Die Fläche geht aber ${mmTxt(-mn)} mm tiefer als Stelle 1.`, verlauf([w], n, 1)],
       [`Kontrolle: Nulle die Uhr in Gedanken am tiefsten Punkt, also bei Stelle ${w.indexOf(mn) + 1}. Dann zeigt sie am höchsten Punkt genau ${hs(sp)} mm. Das Resultat hängt also nicht vom Startpunkt ab.`, verlauf([w.map((x) => x - mn)], n, 2)],
     ]);
   },
@@ -218,7 +218,7 @@ export const MESSEN: SchrittMap = {
     ]);
   },
   w17: (p: P17) => {
-    const l = mmTxt, d2 = p.b1 - p.b0, gut = p.b1 <= p.t, t = B.roh('w17', p);
+    const l = mmTxt, d2 = p.b1 - p.b0, t = B.roh('w17', p);
     return E([
       [gegGes(`Fläche 1: 0 bis +${l(p.a1)} mm. Fläche 2: +${l(p.b0)} bis +${l(p.b1)} mm. Rahmen: Ebenheit ${m(`${l(p.t)} CZ`)}`, 'Abweichung je Fläche, zusammen, Urteil und Bedeutung von CZ'), t],
       [`a) Fläche 1 allein: grösste minus kleinste Anzeige. ${eq(`${l(p.a1)} − 0 = ${l(p.a1)} mm`)}`, mitZeilen(balken(p, 1), [`a) ${l(p.a1)} − 0 = ${l(p.a1)} mm`], { resultat: true })],
@@ -227,7 +227,7 @@ export const MESSEN: SchrittMap = {
       [`d) CZ heisst kombinierte Zone: Beide Flächen müssen in dasselbe Band. ${urteil(p.b1, p.t)} Also ${wahlText('w17', p, 3)}.`, balken(p, 4)],
       [`e) Ohne CZ misst du jede Fläche für sich: ${wahlText('w17', p, 4)} ${l(p.a1)} und ${l(d2)} mm wären beide gut, auch bei verschiedener Höhe.`, balken(p, 4, true)],
       [`f) CZ brauchst du, wenn gilt: ${wahlText('w17', p, 5)} Sind die Flächen verschieden hoch, wackelt es. Liegen zwei getrennte Teile auf, ist CZ nicht nötig.`, auflage],
-      [`Kontrolle zu c): Fläche 1 (${l(p.a1)}) plus Sprung ${p.b0 >= p.a1 ? `nach oben (${l(p.b0)} − ${l(p.a1)} = ${l(p.b0 - p.a1)})` : `zurück (${l(p.b0)} − ${l(p.a1)} = −${l(p.a1 - p.b0)})`} plus Fläche 2 (${l(d2)}) ergibt ${l(p.b1)} mm. ${gut ? 'Passt.' : 'Passt, und es ist zu viel für die Zone.'}`, balken(p, 3)],
+      [`Kontrolle zu c): Fläche 1 (${l(p.a1)}) plus Sprung ${p.b0 >= p.a1 ? `nach oben (${l(p.b0)} − ${l(p.a1)} = ${l(p.b0 - p.a1)})` : `zurück (${l(p.b0)} − ${l(p.a1)} = −${l(p.a1 - p.b0)})`} plus Fläche 2 (${l(d2)}) ergibt ${l(p.b1)} mm. Das ist gleich wie c).`, balken(p, 3)],
     ]);
   },
   w18: (p: { f: { i: number; j: number }[] }) => E([

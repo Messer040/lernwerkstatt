@@ -33,7 +33,7 @@ const SETZEN: SchrittMap = {
     ['Kontrolle: Pfeil und Dreieck stehen beide in einer Masslinie. Also Achse zu Achse. Dazu passt das ⌀ im Rahmen, denn die Zone ist ein Zylinder.', B.feld(B.gelb(S('mass', 'mass'), [105, 38, 105, 52], [45, 30, 45, 60]), 1)],
   ]); },
   s4: () => { const S = (p: string | null, b: string | null) => B.setz('s4', p, [b]); return E([
-    ['Hier haben Pfeil und Dreieck verschiedene Aufgaben. Unterstreiche im Text: «Mantelfläche des Zapfens» und «Achse A des dicken Teils».', B.fest(B.orte(S(null, null), 's4', 'pfeil'), 'w12')],
+    ['Hier haben Pfeil und Dreieck verschiedene Aufgaben. Suche im Text: «Mantelfläche des Zapfens» und «Achse A des dicken Teils».', B.fest(B.orte(S(null, null), 's4', 'pfeil'), 'w12')],
     ['Die Messuhr tastet eine Fläche ab. Darum zeigt der Pfeil auf die Mantelfläche, <b>deutlich neben der Masslinie ⌀18</b>. Mindestens 4 mm Abstand sind nötig.', B.kreis(S('flaeche', null), 96, 34, 'gut')],
     ['In Verlängerung der Masslinie wäre die Achse gemeint. Auf einer Achse kann keine Messuhr stehen. Dieser Ort ist also falsch.', B.nicht(B.kreis(S('mass', null), 115, 34, 'falsch'), 'meint die Achse')],
     ['Auf der Stirnfläche wäre es ein Planlauf: Die Uhr würde längs zur Achse messen. Verlangt ist der Mantel.', B.nicht(B.kreis(S('stirn', null), 125, 43, 'falsch'), 'Planlauf statt Rundlauf')],
@@ -52,7 +52,7 @@ const SETZEN: SchrittMap = {
     ['Die Nut ist 20 breit. Ihre Mitte ist toleriert. Der Pfeil steht darum <b>in Verlängerung der Masslinie 20</b>.', B.kreis(S('mass', null), 90, 28, 'gut')],
     ['Der Pfeil im Nutgrund wäre falsch. Dort liegt eine Fläche. Wie tief die Nut ist, hat mit links und rechts nichts zu tun.', B.nicht(B.kreis(S('grund', null), 86, 48, 'falsch'), 'meint den Nutgrund')],
     ['Die Platte ist 80 breit. Ihre Mitte ist der Bezug A. Das Dreieck sitzt <b>am Ende der Masslinie 80</b>.', B.kreis(S('mass', 'mass'), 120, 81, 'gut')],
-    ['Auf der Unterseite wäre A die Fläche unten. Symmetrisch zu einer Fläche unten geht nicht: Links und rechts haben dort keine Mitte.', B.nicht(B.kreis(S('mass', 'unten'), 60, 65, 'falsch'), 'meint die Unterseite')],
+    ['Auf der Unterseite wäre A die Fläche unten. Sie legt nur oben und unten fest. Die Nut soll aber links und rechts gleich weit vom Rand sein. Dafür braucht es die Mittelebene.', B.nicht(B.kreis(S('mass', 'unten'), 60, 65, 'falsch'), 'meint die Unterseite')],
     [`Kontrolle: Zone ${m('0,1 mm')} um die Mitte der Platte, darin die Mitte der Nut. Beide Zeichen stehen an einer Masslinie. Das passt.`, B.zEbenen('0,1', 'mitte')],
   ]); },
   s7: () => { const S = (p: string | null, a: string | null, b: string | null) => B.setz('s7', p, [a, b]); return E([
@@ -123,8 +123,8 @@ const LESEN: SchrittMap = {
   ]),
   l6: () => E([
     ['Dieser Rahmen hat fünf Felder. Gehe sie einzeln durch: Symbol, Wert mit (M), dann drei Bezüge. Jede Teilfrage gehört zu einem davon.', B.feld(l('l6', 'w15'), 0, 1, 2, 3, 4)],
-    ['Zuerst das (M). Stell dir den Bolzen in der Bohrung vor. Ist die Bohrung gerade noch gross genug, muss sie genau am richtigen Ort sein.', B.bolzenSpiel],
-    [`Wird sie grösser, hat der Bolzen Luft. Darum heisst (M): ${antwort('l6')}. Umgekehrt wäre es unlogisch.`, B.feld(l('l6', 'w15'), 1)],
+    ['Zuerst das (M). Stell dir den Bolzen in der Bohrung vor. Ist die Bohrung so klein wie erlaubt, hat er am wenigsten Platz. Dann gilt für die Lage genau ⌀0,1, nicht mehr.', B.bolzenSpiel],
+    [`Wird sie grösser, hat der Bolzen Luft. Darum heisst (M): ${antwort('l6')}. Umgekehrt stimmt es nicht: Mehr Luft verlangt keine genauere Lage.`, B.feld(l('l6', 'w15'), 1)],
     [`Die Bezüge liest du von links nach rechts: Primär, Sekundär, Tertiär. Beim Prüfen liegt das Teil <b>${(B.hilfeAsk('l6')[1] as ChoiceAsk).opts[1]}</b>.`, B.bezugGelb(B.feld(l('l6', 'w15'), 2, 3, 4))],
     [`Das Fadenkreuz heisst Position. Die genaue Lage geben 40 und 25 im Kästchen. Zusammen mit dem ⌀ ist die Zone ${antwort('l6', 2)}.`, B.zPosition('0,1')],
     ['Ein Quadrat gäbe es bei Massen mit ±. In den Ecken wäre die Abweichung dann grösser. Der Kreis ist nach allen Seiten gleich.', B.quadrat('0,1')],
@@ -169,7 +169,7 @@ const FEHLER: SchrittMap = {
     ['Merkhilfe: Rundheit = ein Kreis, vergleicht nur mit sich selbst. <b>Koaxialität</b> = zwei Kreise mit gleicher Mitte, vergleicht zwei Achsen.', B.feld(B.fest(B.fertig('f5'), 'w9'), 0)],
   ]); },
   f6: () => { const F = B.roh('f6'); return E([
-    ['Der Rahmen stimmt. Prüfe also nur die zwei Zeichen am Teil: zuerst den Pfeil, dann das Dreieck. Achse oder Fläche?', B.fest(F, 'w9')],
+    ['Der Rahmen stimmt. Prüfe also nur die zwei Zeichen am Teil: zuerst das Dreieck, dann den Pfeil. Achse oder Fläche?', B.fest(F, 'w9')],
     ['Dreieck: Es sitzt am Ende der Masslinie ⌀40. Also ist die Achse des dicken Teils gemeint. Das verlangt der Text. Richtig.', B.fest(B.gelb(B.kreis(F, 45, 61, 'gut'), [45, 30, 45, 60]), 'w9')],
     ['Pfeil: Er steht neben der Masslinie ⌀20 und berührt den Mantel. Verlangt ist die Achse des Zapfens.', B.fest(B.gelb(B.kreis(F, 94, 38, 'falsch'), [105, 38, 105, 52]), 'w9')],
     [`Der Fehler heisst: ${antwort('f6')}.`, B.fest(B.nicht(B.kreis(F, 94, 38, 'falsch'), 'Pfeil am falschen Ort'), 'w9')],
