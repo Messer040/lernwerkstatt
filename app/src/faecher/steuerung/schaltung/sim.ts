@@ -19,6 +19,8 @@ export interface Schritt {
   dann?: Record<string, 0 | 1>;
   /** wie dann, aber unmittelbar bevor in diesem Schritt das erste Zeitrelais abläuft (Zylinder sind fertig gefahren) */
   vorZeit?: Record<string, 0 | 1>;
+  /** true: Schritt endet, solange die Zeitrelais noch laufen. So kann der nächste Schritt die Zeit abbrechen (z. B. vorzeitiges AUS). */
+  zeitLaeuft?: boolean;
   /** Weg des Zylinders über die Endlagen, z. B. [0, 1, 0] = aus und selbständig zurück. 'dauernd' = pendelt */
   weg?: Record<string, number[] | 'dauernd'>;
   /** Der Zylinder fährt gedrosselt: '+' ausfahren, '-' einfahren. ab = Abluft, zu = Zuluft */
@@ -279,7 +281,7 @@ export function probelauf(teile: Teil[], leitungen: Leitung[], faelle: Fall[], r
       continue;
     }
     for (const s of f.schritte) {
-      const l = a.schritt(s), soll: string[] = [];
+      const l = a.schritt(s, s.zeitLaeuft), soll: string[] = [];
       if (l.stoerung) { zeilen.push({ text: `${kopf}${tun(s, teile)}. ${l.stoerung}`, ok: false }); break; }
       let ok = true;
       // Pendelt dieser Zylinder zwischen beiden Endlagen? (Ein anderer kann gleichzeitig stehen.)
@@ -301,7 +303,7 @@ export function probelauf(teile: Teil[], leitungen: Leitung[], faelle: Fall[], r
         const ist = l.drossel.get(n)?.[r];
         pruefe(ist === g[r], `${n} ${r === '+' ? 'fährt langsam aus' : 'fährt langsam ein'} (${g[r] === 'ab' ? 'Abluft' : 'Zuluft'} gedrosselt)`, ist ? `die ${ist === 'ab' ? 'Abluft' : 'Zuluft'} ist gedrosselt` : 'er fährt ungedrosselt');
       }
-      zeilen.push({ text: `${kopf}${tun(s, teile)} → ${soll.join('; ')}.`, ok });
+      zeilen.push({ text: `${kopf}${tun(s, teile)}${s.zeitLaeuft ? ' (Zeit noch nicht abgelaufen)' : ''} → ${soll.join('; ')}.`, ok });
       if (!ok) break; // Folgeschritte wären auch falsch
     }
   }

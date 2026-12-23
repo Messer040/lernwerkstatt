@@ -60,7 +60,7 @@ export const WORTE: Record<Kombi, string> = { a: '(–SF1 und –SF2) oder –SF
 /** Alle Drückfälle mit 3 Tastern, aus der Gleichung gerechnet. */
 const alleFaelle = (f: (s: [boolean, boolean, boolean]) => boolean): Fall[] => [1, 2, 3, 4, 5, 6, 7].map((i) => {
   const d = [1, 2, 4].map((b) => !!(i & b)) as [boolean, boolean, boolean];
-  return { schritte: [{ druecke: ['–SF1', '–SF2', '–SF3'].filter((_, j) => d[j]), dann: { '–PF1': f(d) ? 1 : 0 } }] };
+  return { schritte: [{ druecke: ['–SF1', '–SF2', '–SF3'].filter((_, j) => d[j]), dann: { '–KF1': f(d) ? 1 : 0, '–PF1': f(d) ? 1 : 0 } }] };
 });
 export const kombi = (k: Kombi): PlanDef => {
   const X = [180, 310, 460], rest: Teil[] = [rk('KF1a', '–KF1', X[2], 75, 's', ['13', '14']), la('–PF1', X[2], 265, 'leuchte'), la('–KF1', X[0], 265, 'relais')];
@@ -151,7 +151,7 @@ export const frei: PlanDef = {
     ['KF1b.o > +', 'Der Leuchtenpfad beginnt an 24 V.'], ['KF1b.u > KF2b.o', 'Beide Öffner in Reihe: nur wenn keines der Relais angezogen hat.'], ['KF2b.u > –PF1.o', 'Hinter beiden Öffnern kommt die Leuchte.'],
   ],
   faelle: [
-    { name: 'Platz 1', schritte: [{ tippe: ['–SF1'], dann: { '–KF1': 1, '–KF2': 0, '–PF1': 0 } }, { tippe: ['–SF3'], dann: { '–KF1': 0, '–PF1': 1 } }] },
+    { name: 'Platz 1', schritte: [{ tippe: ['–SF1'], dann: { '–KF1': 1, '–KF2': 0, '–PF1': 0 } }, { druecke: ['–SF3'], dann: { '–KF1': 0, '–PF1': 1 } }] },
     { name: 'Platz 2', schritte: [{ tippe: ['–SF2'], dann: { '–KF1': 0, '–KF2': 1, '–PF1': 0 } }, { tippe: ['–SF3'], dann: { '–KF2': 0, '–PF1': 1 } }] },
     { name: 'Beide Plätze', schritte: [{ tippe: ['–SF1'], dann: { '–PF1': 0 } }, { tippe: ['–SF2'], dann: { '–KF1': 1, '–KF2': 1, '–PF1': 0 } }, { tippe: ['–SF3'], dann: { '–KF1': 0, '–KF2': 0, '–PF1': 1 } }] },
   ],
@@ -285,6 +285,7 @@ export const zeitlicht: PlanDef = {
   faelle: [
     { schritte: [{ tippe: ['–SF1'], vorZeit: { '–PF1': 1 }, dann: { '–PF1': 0 } }] },
     { name: 'Taster festgehalten', schritte: [{ druecke: ['–SF1'], vorZeit: { '–PF1': 1 }, dann: { '–PF1': 0 } }, { los: ['–SF1'], dann: { '–PF1': 0 } }] },
+    { name: 'Früher löschen', schritte: [{ tippe: ['–SF1'], zeitLaeuft: true, dann: { '–PF1': 1 } }, { tippe: ['–SF2'], zeitLaeuft: true, dann: { '–PF1': 0 } }] },
     { name: 'AUS gedrückt', schritte: [{ druecke: ['–SF1', '–SF2'], dann: { '–PF1': 0, '–KF2': 0 } }] },
   ],
 };

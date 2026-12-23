@@ -1,6 +1,7 @@
 // Kapitel «Relais- und Schützsteuerungen»: Buchbeispiele (Automatiker-Lehrgang S. 84–96) mit der Simulation nachgerechnet, Aussagen in den Lösungen geprüft.
 import { describe, expect, it } from 'vitest';
-import { leitung, type PlanDef } from '../src/faecher/steuerung/schaltung/plan';
+import { pruefeSchaltplan } from '../src/core/schaltplan';
+import { leitung, richtigeWahl, schaltplan, type PlanDef } from '../src/faecher/steuerung/schaltung/plan';
 import { Anlage, type Schritt } from '../src/faecher/steuerung/schaltung/sim';
 import * as PL from '../src/faecher/steuerung/relaissteuerung/plaene';
 import { nEin } from '../src/faecher/steuerung/relaissteuerung/grund';
@@ -41,6 +42,25 @@ describe('Relaissteuerung: Buch', () => {
   it('S. 96: 3 kW bleibt unter 60 A Anlaufstrom, 5,5 kW nicht', () => {
     expect(nennstrom(MOTOREN[0])).toBeCloseTo(5.93, 1);
     expect(MOTOREN.map((m) => anlaufstrom(m) <= 60)).toEqual([true, true, true, false, false]);
+  });
+  it('Schaltplan-Prüfung: gleichwertige Pläne gelten, gefährliche nicht', () => {
+    // tausch: bei Leitungen mit diesem Anschluss die Gegenseite ersetzen; weg: Leitung weglassen
+    const u = (d: PlanDef, o: { weg?: string[]; dazu?: string[]; wahl?: Record<string, string> }) =>
+      pruefeSchaltplan([...schaltplan(d).soll.filter((l) => !o.weg?.includes(l.join(' > '))), ...(o.dazu ?? []).map(leitung)], o.wahl ?? richtigeWahl(d), schaltplan(d));
+    // rs18: Haltekontakt direkt an 24 V, AUS könnte das Licht nicht früher löschen
+    const frueher = u(PL.zeitlicht, { weg: ['KF1a.o > –SF1.o'], dazu: ['KF1a.o > +'] });
+    expect(frueher.ok).toBe(false); expect(frueher.msg).toContain('Früher löschen');
+    // rs21: Leuchte parallel zur Spule, Hilfskontakt 23–24 kurzgeschlossen
+    const kurz = u(PL.direktanlauf(), { weg: ['QA1b.o > +', 'QA1b.u > –PF1.o'], dazu: ['–PF1.o > –QA1.o', 'QA1b.o > QA1b.u'] });
+    expect(kurz.ok).toBe(false); expect(kurz.msg).toContain('überbrückt');
+    // rs21: Haltekontakt vor dem AUS-Taster oder am Motorschutz vorbei
+    for (const k of ['–FC2.u', '+']) expect(u(PL.direktanlauf(), { weg: ['QA1a.o > –SF2.o'], dazu: [`QA1a.o > ${k}`] }).ok).toBe(false);
+    // rs21: AUS hinter EIN und Haltekontakt ist gleichwertig
+    expect(u(PL.direktanlauf(), { weg: ['–FC2.u > –SF1.o', '–SF1.u > –SF2.o', '–SF2.u > –QA1.o'], dazu: ['–FC2.u > –SF2.o', '–SF2.u > –SF1.o', '–SF1.u > –QA1.o'] }).ok).toBe(true);
+    // rs9: Platz 2 nicht hinter –SF3; rs10: Schliesser statt Öffner; rs12: Verriegelung statt Umschalten
+    expect(u(PL.frei, { weg: ['–SF2.o > –SF3.u'], dazu: ['–SF2.o > +'] }).ok).toBe(false);
+    expect(u(PL.tor, { wahl: { QA2b: 's', QA1b: 'o' } }).ok).toBe(false);
+    expect(u(PL.umschalten, { weg: ['–SF2.u > –KF1.o'], dazu: ['–SF2.u > KF2b.o'] }).ok).toBe(false);
   });
   it('Aussagen in den Lösungen: AUS parallel, Rattern, Treppenlicht', () => {
     expect(nach(PL.ausParallel, { tippe: ['–SF2'] }, { druecke: ['–SF1'] }).an).toBe('–KF1 –PF1');

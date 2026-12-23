@@ -6,7 +6,7 @@ import { fmt } from '../../../core/zahl';
 import { planBild, zustandsbild, type PlanDef } from '../schaltung/plan';
 import type { Schritt } from '../schaltung/sim';
 import { belegungen, wert } from '../logik/logik';
-import { bedienstellen, funktionsdiagramm, hauptkreis, REIHE, wende } from './bilder';
+import { bedienstellen, funktionsdiagramm, hauptkreis, leistungsschild, REIHE, wende } from './bilder';
 import * as PL from './plaene';
 import { ARTEN, GRUND, RS2, betaetigung, gl, nEin, type Art } from './grund';
 import { FOLGEN, REAKTION, grund } from './verriegeln';
@@ -193,7 +193,7 @@ export const SCHRITTE: SchrittMap = {
   rs22: (p: { m: (typeof MOTOREN)[number] }) => {
     const P1 = (p.m.P * 1000) / p.m.e, I = nennstrom(p.m), A = anlaufstrom(p.m), M = (x?: Teilname): Bild => () => hauptkreis({ zeige: x }), ok = A <= I_MAX;
     return E([
-      [gegGes(`P_2 = ${fmt(p.m.P)} kW, U = 400 V, η = ${fmt(p.m.e)}, cos φ = ${fmt(p.m.c)}, I_A = 6 · I_N`, 'I_N, I_A und die Art des Anlaufs'), M()],
+      [gegGes(`P_2 = ${fmt(p.m.P)} kW, U = 400 V, η = ${fmt(p.m.e)}, cos φ = ${fmt(p.m.c)}, I_A = 6 · I_N`, 'I_N, I_A und die Art des Anlaufs'), () => leistungsschild(fmt(p.m.P), fmt(p.m.e), fmt(p.m.c))],
       ['P_2 gilt an der Welle. Aus dem Netz kommt mehr, darum zuerst durch η teilen.', M('MA1')],
       [`P_1 = ${fmt(p.m.P * 1000)} W : ${fmt(p.m.e)} = ${fmt(P1, 0)} W`, mitZeilen(M('MA1'), [`P_1 = ${fmt(P1, 0)} W`])],
       [`Drehstrom, darum √3: I_N = ${fmt(P1, 0)} W : (√3 · 400 V · ${fmt(p.m.c)}) = <b>${fmt(I)} A</b>`, mitZeilen(() => hauptkreis({ ein: true }), [`I_N = ${fmt(I)} A`], { resultat: true })],

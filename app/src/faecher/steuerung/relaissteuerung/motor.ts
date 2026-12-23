@@ -5,7 +5,7 @@ import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import { planBild, schaltplan, zustandsbild } from '../schaltung/plan';
-import { hauptkreis, REIHE, wende, type Teilname } from './bilder';
+import { hauptkreis, leistungsschild, REIHE, wende, type Teilname } from './bilder';
 import * as PL from './plaene';
 import { AL } from './grund';
 
@@ -66,7 +66,8 @@ export const AUFGABEN: Task[] = [
     id: 'rs22', karte: 'motor', stufe: 2, familie: 'rechnen', src: `${AL('96')} und Fachkunde Metall S. 481`,
     title: 'Darf der Motor direkt starten?',
     gen: erst({ m: MOTOREN[0], o: [1, 0, 2] }, () => ({ m: pick(MOTOREN), o: mische(3) })),
-    text: (p) => `Ein Drehstrommotor am Netz 400 V hat auf dem Schild: P_2 = ${fmt(p.m.P)} kW, η = ${fmt(p.m.e)}, cos φ = ${fmt(p.m.c)}. Beim Direktanlauf fliesst kurz etwa der <b>6-fache</b> Bemessungsstrom. Nach der Fachkunde dürfen Motoren mit mehr als ${I_MAX} A Anlaufstrom nicht direkt eingeschaltet werden.<br>a) Bemessungsstrom I_N?<br>b) Anlaufstrom I_A?<br>c) Wie startest du ihn?`,
+    draw: (p) => leistungsschild(fmt(p.m.P), fmt(p.m.e), fmt(p.m.c)),
+    text: (p) => `Ein Drehstrommotor am Netz 400 V hat auf dem Leistungsschild: P_2 = ${fmt(p.m.P)} kW, η = ${fmt(p.m.e)}, cos φ = ${fmt(p.m.c)}. Beim Direktanlauf fliesst kurz etwa der <b>6-fache</b> Bemessungsstrom. Nach der Fachkunde dürfen Motoren mit mehr als ${I_MAX} A Anlaufstrom nicht direkt eingeschaltet werden.<br>a) Bemessungsstrom I_N?<br>b) Anlaufstrom I_A?<br>c) Wie startest du ihn?`,
     asks: (p) => {
       const ok = anlaufstrom(p.m) <= I_MAX;
       return [{ k: 'a) I_N', unit: 'A', v: nennstrom(p.m) }, { k: 'b) I_A', unit: 'A', v: anlaufstrom(p.m), tol: 0.03 }, wahl('c) Anlauf', p.o, ok ? 'direkt mit einem Schütz' : 'mit Stern-Dreieck oder Sanftanlauf', [

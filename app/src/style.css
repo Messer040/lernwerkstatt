@@ -432,6 +432,8 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 /* ---------- Zeichnungs-Baukasten ---------- */
 .baukasten .setzen-bild, .baukasten .setzen-bild svg, .baukasten .setzen-ziel { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .bk-tippbar svg { cursor: pointer; }
+/* Schaltplan am Handy fast so breit wie die Karte: Schrift mindestens 9 px bei 6 Strompfaden, Anschlüsse besser zu treffen */
+@media (max-width: 600px) { .setzen-bild.sp-breit { margin-left: -24px; margin-right: -24px; padding: 6px 2px; } }
 .bk-masse { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
 .bk-masse .option { min-height: 44px; padding: 8px 6px; text-align: center; }
 .bk-werkzeug { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }

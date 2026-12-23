@@ -75,13 +75,13 @@ export function hauptkreis(o: HauptO = {}): S {
     if (o.fehlt === i) { L(s, x, y0 + i * 26, x, 128); L(s, x, 142, x, 152); L(s, x - 9, 126, x + 9, 144, { stroke: C.F, 'stroke-width': 3 }); L(s, x + 9, 126, x - 9, 144, { stroke: C.F, 'stroke-width': 3 }); }
     else L(s, x, y0 + i * 26, x, 152, { stroke: f(i) });
     // Leitungsschutzschalter: thermischer und magnetischer Auslöser am Schaltarm
-    pol(s, x, 152, !!o.ein, f(i)); P(s, `M${x - 36},${186} h7 v-7 h7 v7 h7`, { 'stroke-width': 1.5 }); P(s, `M${x - 30},${198} h14 m-14,0 l5,-4 m-5,4 l5,4`, { 'stroke-width': 1.5 });
+    pol(s, x, 152, !!o.ein, f(i)); const xa = o.ein ? x : x - 9; P(s, `M${x - 34},178 h7 v-8 h8 v8 H${xa}`, { 'stroke-width': 1.5 }); P(s, `M${o.ein ? x : x - 5},187 H${x - 34} m6,-4 l-6,4 l6,4`, { 'stroke-width': 1.5 });
     nr(s, x, 152, String(2 * i + 1), String(2 * i + 2));
     L(s, x, 212, x, 236, { stroke: f(i) }); pol(s, x, 236, !!o.ein, f(i)); nr(s, x, 236, String(2 * i + 1), String(2 * i + 2));
     L(s, x, 296, x, 324, { stroke: f(i) });
   });
   L(s, 256, 268, 396, 268, { 'stroke-width': 1.5, 'stroke-dasharray': '7 5' });
-  L(s, 256, 176, 396, 176, { 'stroke-width': 1.5, 'stroke-dasharray': '7 5' });
+  L(s, 269, 194, 409, 194, { 'stroke-width': 1.5, 'stroke-dasharray': '7 5' });
   R(s, 240, 324, 190, 44);
   X.forEach((x, i) => { thermoPol(s, x, 324, 44, f(i)); const mx = 340 + (i - 1) * 30, my = i === 1 ? 432 : 444; P(s, `M${x},368 V400 L${mx},${my - 18} V${my}`, { stroke: f(i) }); T(s, x + (i === 0 ? -8 : 8), 396, ['U1', 'V1', 'W1'][i], i === 0 ? ENDE : {}); });
   motor(s, 340, 476, o.nummern ? '' : '–MA1');
@@ -112,6 +112,18 @@ export function wende(an: [number, number, number], ein?: 'QA1' | 'QA2' | 'beide
   });
   motor(s, m, 428, '–MA1');
   T(s, 330, 410, 'Sicherung, Motorschutz und', { fill: C.GRAU }); T(s, 330, 432, 'PE nicht gezeichnet', { fill: C.GRAU });
+  return s;
+}
+
+/** Leistungsschild eines Drehstrommotors (vereinfacht). Der Strom fehlt, er ist gesucht. */
+export function leistungsschild(P2: string, eta: string, cos: string): S {
+  const s = blatt(236, 'Leistungsschild des Motors'), X = 90, W = 460;
+  R(s, X, 14, W, 208, { rx: 10, fill: '#eef2f7' });
+  for (const [x, y] of [[X + 16, 30], [X + W - 16, 30], [X + 16, 206], [X + W - 16, 206]]) K(s, x, y, 5, '#cfd6de', { 'stroke-width': 1.5 });
+  T(s, X + W / 2, 44, 'Drehstrommotor  3 ~', { ...MITTE, ...FETT });
+  const feld = (x: number, y: number, w: number, a: string, b: string, o: A = {}) => { R(s, x, y, w, 64, { 'stroke-width': 1.5 }); T(s, x + 10, y + 22, a, { fill: C.GRAU }); T(s, x + w - 12, y + 51, b, { ...ENDE, ...FETT, 'font-size': 22, ...o }); };
+  feld(X + 34, 60, 190, 'Leistung P₂', `${P2} kW`); feld(X + 236, 60, 190, 'Spannung U', '400 V');
+  feld(X + 34, 132, 123, 'η', eta); feld(X + 169, 132, 123, 'cos φ', cos); feld(X + 304, 132, 122, 'Strom I', '? A', { fill: C.V });
   return s;
 }
 

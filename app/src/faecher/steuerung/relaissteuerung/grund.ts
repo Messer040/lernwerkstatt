@@ -112,7 +112,7 @@ export const AUFGABEN: Task[] = [
     title: 'Tippen, rasten oder halten?',
     gen: erst({ a: 'rast' as Art, o: [1, 0, 2], o2: [0, 1, 2] }, () => ({ a: pick<Art>(['tast', 'rast', 'halt']), o: mische(3), o2: mische(3) })),
     draw: (p) => funktionsdiagramm(betaetigung(p.a)),
-    text: (p) => `Das Diagramm zeigt, wann eine Hand auf den EIN-Knopf drückt${p.a === 'halt' ? ', wann jemand AUS drückt' : ''} und wann die Leuchte –PF1 brennt. Ein gefülltes Band heisst «gedrückt» oder «leuchtet».<br>a) Welche Betätigungsart ist das?<br>b) Die Leuchte brennt gerade. Der Strom fällt aus und kommt wieder. Niemand berührt etwas. Was macht –PF1?`,
+    text: (p) => `Das Diagramm zeigt, wann eine Hand auf den EIN-Knopf drückt${p.a === 'halt' ? ', wann jemand AUS drückt' : ''} und wann die Leuchte –PF1 brennt. Ein gefülltes Band heisst «gedrückt» oder «leuchtet».<br>a) Welche Betätigungsart ist das?<br>b) Die Leuchte brennt gerade. Der Strom fällt aus${p.a === 'tast' ? ' und die Hand lässt los. Danach kommt der Strom wieder.' : ' und kommt wieder. Niemand berührt etwas.'} Was macht –PF1?`,
     asks: (p) => {
       const andere = (Object.keys(ARTEN) as Art[]).filter((x) => x !== p.a);
       const netz: [string, string][] = p.a === 'rast'
