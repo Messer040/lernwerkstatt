@@ -158,7 +158,7 @@ export const PLANEN: SchrittMap = {
     ['Jetzt ist das Ziel klar. Du suchst Ideen, wie man es erreicht: <b>Konzipieren</b>.', () => kette({ bis: 2, mark: 1 })],
     ['Aus Ideen werden massstäbliche Varianten. Die beste wählst du aus: <b>Entwerfen</b>.', () => kette({ bis: 3, mark: 2 })],
     ['Nur die gewählte Variante bekommt Detailzeichnungen: <b>Ausarbeiten</b>. Die Reihenfolge ist: Planen → Konzipieren → Entwerfen → Ausarbeiten.', () => kette({ bis: 4, mark: 3 })],
-    ['Oft vertauscht: Entwerfen vor Konzipieren. Das geht nicht. Ohne Idee hast du nichts, was du massstäblich zeichnen kannst.', statt('Idee, dann Entwurf', 'Konzipieren liefert die Idee, Entwerfen zeichnet sie.', 'Entwurf ohne Idee', 'Es gibt noch nichts zu zeichnen.')],
+    ['Oft vertauscht: Entwerfen vor Konzipieren. Das geht nicht. Ohne Idee hast du nichts, was du massstäblich zeichnen kannst. Merkhilfe: zuerst denken (Planen, Konzipieren), dann zeichnen (Entwerfen, Ausarbeiten).', statt('Idee, dann Entwurf', 'Konzipieren liefert die Idee, Entwerfen zeichnet sie.', 'Entwurf ohne Idee', 'Es gibt noch nichts zu zeichnen.')],
   ]),
   km4: (p: { i: number }) => {
     const [wort, grund, fa, nicht] = QUELLE[p.i], a = antwort('km4', p), t = angabe('km4', p);
@@ -267,7 +267,7 @@ export const PLANEN: SchrittMap = {
       [`Erst die zwei gekauften Posten: ${eq(`${z(p.k[0])} + ${z(p.k[1])} = ${z(halb)}`)}. Dann die eigene Arbeit: ${eq(`${z(p.k[2])} + ${z(p.k[3])} = ${z(p.k[2] + p.k[3])}`)}.`, mitZeilen(() => kostenBalken(t, 5), [`${z(halb)} + ${z(p.k[2] + p.k[3])} = ${z(s)}`])],
       [`a) Herstellkosten: ${eq(`${z(halb)} + ${z(p.k[2] + p.k[3])} = ${v(`CHF ${z(s)}`)}`)}`, () => kostenBalken(t, 5, { summe: voll })],
       [`b) «Darf nicht übersteigen» ist eine harte Grenze. ${z(s)} ist ${ok ? 'nicht grösser als' : 'grösser als'} 5,00. Das Mussziel ist also: <b>${antwort('km13', p, 1)}</b>.`, () => kostenBalken(t, 5, { summe: voll, zeigGrenze: true })],
-      [`Kontrolle rückwärts ab der Grenze: ${ok ? `Bis CHF 5.– bleiben noch CHF ${chf(d)}.` : `Es fehlen CHF ${chf(d)}. So viel müsste man einsparen.`} ${ok ? `${z(s)} + ${z(d)} = 5,00.` : `${z(s)} − ${z(d)} = 5,00.`}`, mitZeilen(() => kostenBalken(t, 5, { zeigGrenze: true }), [ok ? `5,00 − ${z(s)} = ${z(d)} Luft` : `${z(s)} − 5,00 = ${z(d)} zu viel`])],
+      [`Kontrolle rückwärts ab der Grenze: ${ok ? `Bis CHF 5.– bleiben noch CHF ${chf(d)}.` : `Es sind CHF ${chf(d)} zu viel. So viel müsste man pro Stück einsparen.`} ${ok ? `${z(s)} + ${z(d)} = 5,00.` : `${z(s)} − ${z(d)} = 5,00.`}`, mitZeilen(() => kostenBalken(t, 5, { zeigGrenze: true }), [ok ? `5,00 − ${z(s)} = ${z(d)} Luft` : `${z(s)} − 5,00 = ${z(d)} zu viel`])],
       ['«Nur als Wunschziel erfüllt» gibt es nicht. Ein Mussziel ist erfüllt oder verletzt, dazwischen liegt nichts.', () => ziel(true, 'Herstellkosten höchstens CHF 5.–', 'bis CHF 5.–', 'über CHF 5.–')],
     ]);
   },

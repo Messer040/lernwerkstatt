@@ -146,7 +146,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
     const b = BOX[p.k], x = b.aus[p.f], sig = antwort('kmk8', p, 1), bild = roh('kmk8', p), gut: Bild = () => B.blackBox(b);
     return E([
       ['Frage bei jeder Angabe: Ist sie schon da, bevor die Maschine läuft? Dann ist sie Input. Entsteht sie erst durch die Maschine? Dann ist sie Output.', bild],
-      [`Gehe die linke Seite durch. ${b.ein.map((t) => `«${t}» ${EIN_WARUM[t]}`).join(', ')}. Das alles braucht die Maschine von aussen.`, rahmen(bild, 4, 44, 236, 178)],
+      [`Gehe die linke Seite durch. ${b.ein.map((t) => `«${t}» ${EIN_WARUM[t]}`).join(', ')}. Das alles braucht die Maschine von aussen.`, rahmen(bild, 4, 41, 244, 181)],
       [`a) Übrig bleibt links <b>${x}</b>. ${AUS_WARUM[x]} Diese Angabe gehört nach rechts zum Output.`, hebe(bild, x)],
       ['So ist die Black-Box richtig: links nur, was hineingeht, rechts nur, was herauskommt.', hebe(gut, x)],
       [`b) Ein Signal ist eine Information. «${sig}» ${EIN_WARUM[sig]}. Das Signal ist also <b>${sig}</b>. Strom ist keines, denn er liefert die Energie.`, hebe(gut, sig)],

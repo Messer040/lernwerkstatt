@@ -146,9 +146,9 @@ export const BEWERTEN: SchrittMap = {
     return E([
       ['Mache bei jedem Kriterium die Probe: Verdient eine Lösung 5 Punkte, wenn es voll zutrifft?', () => karten('Vier Kriterien prüfen', q.opts.map((k) => ({ k })))],
       ['Bei diesen drei Kriterien passt es. Je stärker sie zutreffen, desto besser ist die Lösung.', () => karten('Voll erfüllt = gut', rest.map((k) => ({ k, ok: true })), 1)],
-      [`Bei «${a}» geht es schief. 5 Punkte bekäme die Lösung, die «${schlecht}» ist. Das wäre unsinnig.`, () => skala({ texte: [best, '', '', '', schlecht] })],
-      [`Falsch formuliert ist also: <b>«${a}»</b>. Der Satz ist negativ.`, () => karten('', [{ k: a, t: '5 Punkte für das Schlechteste', ok: false, mark: true }], 1)],
-      [`Drehe den Satz um: «${gut}». Jetzt bekommt die beste Lösung am meisten Punkte.`, () => skala({ texte: [schlecht, '', '', '', best], mark: 5 })],
+      [`Bei «${a}» geht es schief. «${schlecht[0].toUpperCase() + schlecht.slice(1)}» bekäme 5 Punkte, «${best}» nur 1 Punkt. Das wäre unsinnig.`, () => skala({ texte: [best, '', '', '', schlecht] })],
+      [`Falsch formuliert ist also: <b>«${a}»</b>. Das Kriterium ist negativ formuliert.`, () => karten('', [{ k: a, t: '5 Punkte für das Schlechteste', ok: false, mark: true }], 1)],
+      [`Drehe das Kriterium um: «${gut}». Jetzt bekommt die beste Lösung am meisten Punkte.`, () => skala({ texte: [schlecht, '', '', '', best], mark: 5 })],
     ]);
   },
   km34: (p: { t: number; k: number; r: number[] }) => {
@@ -189,14 +189,15 @@ export const BEWERTEN: SchrittMap = {
   },
   km38: (p: PB & { j: number }) => {
     const b = bw(p), r = b.z[p.j], id = 5 * b.sg, d = r.g / id, ti = 'Lösungsvariante B: technische Kriterien', neu = b.z.map((q, i) => (i === p.j ? { ...q, n: (q.n ?? 0) + 1 } : q)), n1 = (r.n ?? 0) + 1;
-    const gr = b.z.reduce((x, y) => (y.g > x.g ? y : x));
+    // stärkste Zeile, die noch Platz nach oben hat; bei Gleichstand die Zeile der Aufgabe
+    const gr = b.z.filter((q) => (q.n ?? 5) < 5).reduce((x, y) => (y.g > x.g ? y : x), r);
     return E([
       [gegGes(`«${r.krit}» mit g = ${r.g}, n steigt von ${r.n} auf ${n1}`, 'Zunahme Δx der Wertigkeit'), () => tabelle(ti, b.z, { mark: p.j })],
       [`Nur eine Zeile ändert sich. Vorher ${eq(`${r.g} · ${r.n} = ${r.g * (r.n ?? 0)}`)}, nachher ${eq(`${r.g} · ${n1} = ${r.g * n1}`)}. Der Gesamtwert steigt also genau um g, um ${v(String(r.g))}.`, () => tabelle(ti, neu, { bis: 9, mark: p.j })],
       [`Der Idealwert bleibt gleich. Er hängt nur von den Gewichtungen ab: ${eq(`5 · ${b.sg} = ${l(String(id))}`)}`, () => tabelle(ti, neu, { bis: 9, mark: p.j, sg: true, ideal: true })],
       [`Teile nur die Zunahme durch den Idealwert: ${eq(`Δx = ${r.g} : ${id} = ${m(fmt(d, 3))}`)}`, mitZeilen(() => anteil(b.sgn, id, { plus: r.g, plusText: `+ ${r.g} Punkte` }), [`Δx = ${r.g} : ${id} = ${fmt(d, 3)}`], { resultat: true })],
       [`Kontrolle mit der ganzen Rechnung: vorher ${b.sgn} : ${id}, nachher ${b.sgn + r.g} : ${id}. Der Unterschied ist ${b.sgn + r.g} − ${b.sgn} = ${r.g}, geteilt durch ${id}. Das passt.`, () => anteil(b.sgn + r.g, id, { wert: `nachher ${b.sgn + r.g} : ${id} = ${fmt((b.sgn + r.g) / id, 3)}`, grenze: true })],
-      [r.g === gr.g ? `Diese Zeile hat hier die grösste Gewichtung (g = ${r.g}). Mehr bringt ein einzelner Punkt nirgends.` : `Ein Punkt mehr bei «${gr.krit}» (g = ${gr.g}) brächte ${fmt(gr.g / id, 3)}. Verbessere zuerst, was stark gewichtet ist.`, () => tabelle(ti, b.z, { mark: b.z.indexOf(gr) })],
+      [r.g === gr.g ? `Von allen Zeilen unter 5 Punkten hat keine eine grössere Gewichtung (g = ${r.g}). Mehr bringt ein einzelner Punkt nirgends.` : `Ein Punkt mehr bei «${gr.krit}» (g = ${gr.g}) brächte ${fmt(gr.g / id, 3)}. Verbessere zuerst, was stark gewichtet ist.`, () => tabelle(ti, b.z, { mark: b.z.indexOf(gr) })],
     ]);
   },
   km39: (p: PB) => {

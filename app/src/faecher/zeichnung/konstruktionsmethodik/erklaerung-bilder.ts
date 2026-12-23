@@ -147,7 +147,7 @@ export function ziel(muss: boolean, titel: string, gut: string, schlecht: string
   const y = 78;
   if (o.frage) {
     R(s, 20, y, 600, 52, { fill: '#f4f6f8', rx: 0 }); T(s, 320, y + 34, '?', { ...mitte, ...fett, 'font-size': 28, fill: C.V });
-    T(s, 20, y + 84, 'erfüllt'); T(s, 620, y + 84, 'nicht erfüllt', { 'text-anchor': 'end' });
+    T(s, 20, y + 84, muss ? 'erfüllt' : 'nicht erfüllt'); T(s, 620, y + 84, muss ? 'nicht erfüllt' : 'erfüllt', { 'text-anchor': 'end' });
     return s;
   }
   if (muss) {

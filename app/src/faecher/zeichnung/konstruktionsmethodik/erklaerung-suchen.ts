@@ -9,7 +9,7 @@ import { angabe, antwort, baum, dauer, frage, gruppen, karten, kreis635, L, meth
 const NAMEN = ['Brainstorming', 'Kärtchentechnik', 'Methode 635', 'Morphologischer Kasten', 'Konstruktionskatalog', 'Black-Box'];
 /** Methode: Schlüsselwort, was typisch ist, naheliegende falsche Methode, Grund. */
 const METH: [string, string, number, string][] = [
-  ['«rufen spontan» und «Kritik ist verboten»', 'Alle reden laut durcheinander, und jede Idee wird sofort notiert.', 1, 'Dort schreibt zuerst jeder still für sich. Hier wird gerufen.'],
+  ['«rufen spontan» und «Kritik ist verboten»', 'Die Ideen kommen laut und ungeplant. Jede wird sofort notiert, damit alle darauf aufbauen können.', 1, 'Dort schreibt zuerst jeder still für sich. Hier wird gerufen.'],
   ['«zuerst still» und «danach hängt man sie auf»', 'Es gibt zwei Teile: erst allein notieren, dann gemeinsam anschauen.', 0, 'Dort nennen alle ihre Ideen sofort laut. Hier beginnt es still auf Karten.'],
   ['«sechs Personen», «drei Ideen», «geben es weiter»', 'Die Zahlen im Namen sagen es: 6 Personen, 3 Ideen, 5-mal weitergeben.', 1, 'Auch dort schreibt man still. Karten hängt man aber auf, ein Formular wandert von Hand zu Hand.'],
   ['«Teilfunktionen» und «Tabelle»', 'Die Aufgabe wird zerlegt. Jede Zeile der Tabelle ist eine Teilfunktion.', 4, 'Ein Katalog ist eine fertige Sammlung. Den Kasten füllst du selbst für deine Aufgabe.'],
@@ -102,6 +102,14 @@ const kringel = (bild: Bild, a: string, n: number): Bild => dazu(bild, (s: S) =>
   else for (const x of [150, 490]) s.append(el('rect', { x: x - 78, y: 116, width: 156, height: 36, fill: 'none', stroke: G, 'stroke-width': 4, rx: 6 }));
 });
 
+/** Gewähltes Feld gelb hervorheben, nur in Zeile z (gleiche Wörter stehen auch in anderen Zeilen: «Hand», «Feder», «Bügel»). */
+const hebeFeld = (bild: Bild, z: number, wort: string): Bild => dazu(bild, (s) => {
+  for (const t of Array.from(s.querySelectorAll('text'))) {
+    const y = Number(t.getAttribute('y')) - 50 - z * 56, x = Number(t.getAttribute('x')), w = t.textContent ?? '';
+    if (y > 0 && y < 56 && x > 175 && w && (w === wort || wort.split(' ').some((q) => q === w) || (wort.includes(' ') && wort.includes(w)))) for (const [k, w2] of [['stroke', '#ffd84d'], ['stroke-width', '7'], ['stroke-linejoin', 'round'], ['paint-order', 'stroke']]) t.setAttribute(k, w2);
+  }
+});
+
 type BB = { titel: string; ein: string[]; aus: string[]; rand: string[] };
 /** Gleiche Beispiele in gleicher Reihenfolge wie BBOX in aufgaben.ts (dort nicht exportiert). */
 const BOX: BB[] = [
@@ -129,7 +137,7 @@ const TYP_NICHT: Record<string, [string, string]> = {
 };
 const rolleBild = (b: BB, r?: number, fr?: string): Bild => dazu(() => B.blackBox(b, fr), (s) => {
   if (r === undefined) return;
-  const q = [[4, 44, 236, 178], [396, 44, 238, 178], [60, 230, 520, 142]][r];
+  const q = [[4, 41, 244, 181], [392, 41, 244, 181], [60, 230, 520, 142]][r];
   s.append(el('rect', { x: q[0], y: q[1], width: q[2], height: q[3], fill: 'none', stroke: '#e0b400', 'stroke-width': 5, rx: 8 }));
 });
 
@@ -232,7 +240,7 @@ export const SUCHEN: SchrittMap = {
       [`Suche links in der Spalte die Teilfunktion «${k.fkt[p.z]}». Jede Zeile gehört zu genau einer Teilfunktion.`, spalteLinks(() => B.morphKasten(k.fkt, k.loes), 4)],
       ['Bleib in dieser Zeile und fahre nach rechts. Hier stehen alle Lösungen, die zur Wahl stehen.', zeile(() => B.morphKasten(k.fkt, k.loes), p.z)],
       ['Jetzt kommt die gestrichelte Linie dazu. In jeder Zeile geht sie durch ein orange umrandetes Feld.', zeile(bild, p.z)],
-      [`In der Zeile «${k.fkt[p.z]}» ist es <b>${a}</b>.`, hebe(zeile(bild, p.z), new RegExp(`^${a.split(' ')[0]}`))],
+      [`In der Zeile «${k.fkt[p.z]}» ist es <b>${a}</b>.`, hebeFeld(zeile(bild, p.z), p.z, a)],
       [`«${fa}» steht in der gleichen Zeile, aber ohne Rahmen. Diese Variante benutzt es nicht. Eine andere Variante dürfte es wählen.`, () => karten('Ganze Variante', k.loes.map((z, i) => ({ k: z[p.weg[i]], t: k.fkt[i], mark: i === p.z })))],
     ]);
   },
