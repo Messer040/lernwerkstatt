@@ -132,7 +132,7 @@ export const GUSS: SchrittMap = {
         sand(g, BALLEN.s(0), 1); g.append(el('path', { d: BALLEN.s(0), fill: '#f2b56b', opacity: 0.6, stroke: C.V, 'stroke-width': 3 })); wort(g, 266, 114, 'Kern', 'weg', M);
       })],
       [`In ${v.G} wird der Hohlraum nach unten weiter. Modell und Ballen lösen sich sofort. Rundherum entsteht ein Spalt.`, v.gut((g) => {
-        g.append(el('path', { d: BALLEN.g(0), fill: '#fff' })); sand(g, BALLEN.g(32), 0.9); pf(g, 330, 160, 330, 88, 'gut'); wort(g, 346, 135, 'löst sich', 'gut');
+        g.append(el('path', { d: BALLEN.g(0), fill: '#fff' })); sand(g, BALLEN.g(32), 0.9); pf(g, 330, 160, 330, 88, 'gut'); wort(g, 346, 176, 'löst sich', 'gut');
       })],
       [`Besser ist <b>${v.G}, weil die Form ohne Kern auskommt</b>. Der Rand in ${v.S} versteift die Haube zwar etwas. Dafür braucht jedes Stück einen neuen Kern.`, v.ende],
     ]);

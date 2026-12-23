@@ -401,16 +401,16 @@ const rwdr: Motiv = (z, gut, zeigen) => {
  * gewGut = Beginn des Gewindes bei der guten Lösung: 126 = zurückversetzt (Fall IV), 102 = an der Trennfuge. */
 const klemm = (gewGut: number): Motiv => (z, gut, zeigen) => {
   const ku = gut ? 22 : 72, gew = gut ? gewGut : 102; // Kopfunterkante, erster tragender Gewindegang
-  H(z, 'M150,102 L520,102 L520,180 L150,180 Z');
+  H(z, 'M150,102 L520,102 L520,174 L150,174 Z');
   H(z, 'M150,72 L520,72 L520,102 L150,102 Z');
   if (gut) H(z, 'M302,22 L358,22 L358,72 L302,72 Z');
   // Durchgangsloch mit Spiel bis zum Gewinde, darunter Gewindeloch mit Bohrspitze
   P(z, `M319,${ku} L341,${ku} L341,${gew} L319,${gew} Z`, { fill: '#fff' });
-  P(z, 'M323.5,150 L323.5,168 L330,172 L336.5,168 L336.5,150 Z', { fill: '#fff', 'stroke-width': 1.8 });
-  L(z, 322, gew, 322, 165); L(z, 338, gew, 338, 165);
-  W(z, `M322,${ku} L338,${ku} L338,157 L335.5,160 L324.5,160 L322,157 Z`); // Schraube M mit d = 16
-  P(z, `M322,${ku + 7} L338,${ku + 7} M322,157 L338,157`, { 'stroke-width': 1.8 });
-  L(z, 324.6, ku + 7, 324.6, 159); L(z, 335.4, ku + 7, 335.4, 159);
+  P(z, 'M323.5,150 L323.5,162 L330,166 L336.5,162 L336.5,150 Z', { fill: '#fff', 'stroke-width': 1.8 });
+  L(z, 322, gew, 322, 159); L(z, 338, gew, 338, 159);
+  W(z, `M322,${ku} L338,${ku} L338,152 L335.5,155 L324.5,155 L322,152 Z`); // Schraube M mit d = 16
+  P(z, `M322,${ku + 7} L338,${ku + 7} M322,152 L338,152`, { 'stroke-width': 1.8 });
+  L(z, 324.6, ku + 7, 324.6, 154); L(z, 335.4, ku + 7, 335.4, 154);
   W(z, `M316,${ku - 16} L344,${ku - 16} L344,${ku} L316,${ku} Z`);
   if (gew > 102) P(z, 'M319,102 L322,102 M338,102 L341,102', { 'stroke-width': 1.6 });
   mass(z, 548, ku, 548, gew, 'L_k', 560, (ku + gew) / 2 + 7, { 'font-size': 20 });

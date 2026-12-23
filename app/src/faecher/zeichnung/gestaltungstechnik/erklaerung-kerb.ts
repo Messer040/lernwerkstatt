@@ -134,7 +134,7 @@ export const KERB: SchrittMap = {
     ], { falle: 'Prozent immer vom alten Wert rechnen. Wer mit 1 − β<sub>k,neu</sub> : β<sub>k,alt</sub> rechnet, nimmt den neuen Wert als 100 %. Das gibt eine zu kleine Zahl.' });
   },
   gt48: () => E([
-    ['β<sub>k</sub> sagt, wie stark eine Kerbe die Festigkeit senkt. Grosse Zahl heisst: gefährliche Kerbe. Schau die vier Formen an. Welche ist am schmalsten und hat scharfe Ecken?', vier()],
+    ['β<sub>k</sub> sagt, wie stark eine Kerbe die Festigkeit senkt. Grosse Zahl heisst: gefährliche Kerbe. Schau die vier Formen an. Wo müssen die Kraftlinien am schärfsten um die Ecke?', vier()],
     ['Die Rundkerbe lenkt die Kraftlinien im Bogen um. Der Einstich ist schmal und unten eckig. Die Linien drängen sich an zwei scharfen Ecken.', bild(200, 'Kraftlinien an Rundkerbe und Einstich', (s) => {
       kerbe(0)(s, 60, 0); kerbe(1)(s, 380, 0);
       linien(s, [0, 1, 2].map((i) => `M64,${44 + i * 22} C110,${44 + i * 22} 120,${58 + i * 19} 160,${58 + i * 19} C200,${58 + i * 19} 210,${44 + i * 22} 256,${44 + i * 22}`));
