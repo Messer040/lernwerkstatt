@@ -70,11 +70,11 @@ const AUSSAGE: { t: string; b: Bild; u: string; ub: Bild }[] = [
   { t: 'Ein Buchstabe im Bezugskästchen muss klar lesbar sein. Schau, womit man I, O, Q und X verwechseln kann.', b: verwechsel, u: 'Diese vier lässt man darum weg. A, B, C und so weiter sind eindeutig.', ub: abc },
   { t: 'Das ganze Element muss zwischen den zwei Ebenen liegen. Ist es krumm, stösst es an. Die Zone begrenzt also Richtung und Form.', b: flaechenZone('parallel', '0,1'), u: 'Eine Fläche mit Parallelität 0,1 kann höchstens 0,1 uneben sein. Eine zusätzliche Ebenheit braucht es nur, wenn sie feiner sein soll.', ub: rahmenGross(z('parallelitaet', '0,1', ['A']), ['Richtung', 'und Form', 'Bezug']) },
   { t: 'Die Hülle ist ein perfekter Zylinder oder ein perfekter Spalt. Den gibt es nur, wo du ein Mass von beiden Seiten fassen kannst.', b: maulweite, u: 'Bei einer Stufe schauen beide Flächen auf die gleiche Seite. Dort gibt es keine Hülle, also auch kein Ⓔ.', ub: groesseOderStufe },
-  { t: 'Das ⌀ vor dem Wert beschreibt die Form der Zone, nicht die Bohrung. Rund heisst hier Zylinder.', b: zonen, u: 'Fehlt das ⌀, wird aus dem Zylinder eine flache Zone. Ein kleines Zeichen ändert also viel.', ub: rahmenPaar(z('koaxialitaet', '0,03', ['A']), z('koaxialitaet', '0,03', ['A'], { zone: '⌀' })) },
+  { t: 'Das ⌀ vor dem Wert beschreibt die Form der Zone, nicht die Bohrung. Rund heisst hier Zylinder.', b: zonen, u: 'Fehlt das ⌀, wird aus dem Zylinder eine flache Zone. Bei der Koaxialität darf das ⌀ darum nie fehlen.', ub: rahmenPaar(z('koaxialitaet', '0,03', ['A']), z('koaxialitaet', '0,03', ['A'], { zone: '⌀' })) },
   { t: 'Ein Mass ohne ± bekommt die Allgemeintoleranz. Das Rechteck sagt aber: Dieses Mass ist perfekt genau gemeint.', b: ted, u: 'Ein perfektes Mass hat kein ±. Wie weit das Teil abweichen darf, steht im Toleranzrahmen daneben.', ub: rahmenGross(z('position', '0,1', ['A', 'B'], { zone: '⌀' }), ['', 'das gilt', '', '']) },
   { t: 'Ⓜ gibt einen Bonus: Ist der Bolzen dünner, darf er schiefer stehen. Dünner als das Mindestmass darf er trotzdem nie sein.', b: bolzenHuelle('dünn', 'fest', true), u: 'Der Bonus geht nur an die Geometrie. «Auch die Masstoleranz» stimmt also nicht.', ub: stapel([[10, 't im Rahmen'], [8, 'Bonus vom Mass']], 'erlaubte Abweichung der Achse') },
   { t: 'Prüfst du eine Platte auf Ebenheit, brauchst du nur diese eine Fläche. Es gibt keinen Partner zum Vergleichen.', b: symReihe(['geradheit', 'ebenheit', 'rundheit', 'zylinderform'], ['Geradheit', 'Ebenheit', 'Rundheit', 'Zylindrizität'], 'ebenheit', 'Formtoleranzen'), u: 'Das Wort «immer» ist falsch. Bei Form gilt: nie ein Bezug.', ub: rahmenPaar(z('ebenheit', '0,05', ['A']), z('ebenheit', '0,05')) },
-  { t: 'Der Einfache Lauf nimmt jede Messstelle allein. Der Gesamtlauf nimmt alle Werte zusammen, vom kleinsten bis zum grössten.', b: strahl(laufVergleich, 'Gesamtlauf: alle Stellen'), u: 'Mit mehr Werten kann der Abstand nur gleich bleiben oder wachsen. Die Aussage ist genau umgekehrt.', ub: strahl(laufVergleich.slice(0, 3), 'Einfacher Lauf: eine Stelle') },
+  { t: 'Der Einfache Lauf nimmt jede Messstelle allein. Der Gesamtlauf nimmt alle Werte zusammen, vom kleinsten bis zum grössten.', b: strahl(laufVergleich, 'Gesamtlauf: alle Stellen'), u: 'Mit mehr Werten kann der Abstand nur gleich bleiben oder wachsen. Es ist also genau umgekehrt.', ub: strahl(laufVergleich.slice(0, 3), 'Einfacher Lauf: eine Stelle') },
 ];
 
 const SPERRT: FG[][] = [['tz', 'rx', 'ry'], ['ty', 'rz'], ['tx']];
@@ -82,7 +82,7 @@ const SPERRT: FG[][] = [['tz', 'rx', 'ry'], ['ty', 'rz'], ['tx']];
 export const KLAUSUR_SCHRITTE: SchrittMap = {
   gpk1: (p) => {
     const s = p.s as SymId, S0 = SYMBOLE[s], a = antworten('gpk1', p), [satz, nah, diff] = ZEICHEN[s], reihe = (Object.keys(SYMBOLE) as SymId[]).filter((x) => SYMBOLE[x].art === S0.art), kurz = (x: SymId) => KURZ[x] ?? SYMBOLE[x].n;
-    const bz = S0.bezug, r = z(s, '0,1', bz === 'nie' ? [] : ['A']);
+    const bz = S0.bezug, r = z(s, '0,1', bz === 'nie' ? [] : ['A'], s === 'koaxialitaet' ? { zone: '⌀' } : {});
     return E([
       ['Die Zeichen sind kleine Bilder. Frag dich: Sehe ich eine Linie, eine Fläche, einen Kreis, einen Winkel oder einen Pfeil?', grund('gpk1')(p)],
       [`a) ${satz}: ${a[0]}. Das ähnliche Zeichen ${SYMBOLE[nah].n} ${diff}.`, symPaar(s, kurz(s), nah, kurz(nah))],

@@ -121,7 +121,7 @@ export const hoehenZone = (h: number, t: string, o: { halb?: string; min?: strin
 /** Fläche in einer Zone aus zwei Ebenen: senkrecht (90° zu A) oder parallel zu A, Fläche stark krumm gezeichnet. */
 export const flaechenZone = (art: 'senkrecht' | 'parallel', t: string): Bild => bild(230, 'Fläche in der Toleranzzone', (s) => {
   if (art === 'senkrecht') {
-    s.append(el('path', { d: 'M296,30 Q322,70 298,110 T304,196 H440 V30 Z', fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.2 }));
+    s.append(el('path', { d: 'M296,30 Q322,70 304,110 T304,196 H440 V30 Z', fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.2 }));
     s.append(el('rect', { x: 292, y: 20, width: 26, height: 176, fill: C.V, 'fill-opacity': 0.25, stroke: C.V, 'stroke-width': 1.6 }));
     linie(s, 180, 196, 500, 196, 2.6); wort(s, 510, 202, 'A', { fill: C.INK, 'font-weight': 700 });
     wort(s, 280, 50, `Zone ${t}`, { 'text-anchor': 'end', fill: C.V }); wort(s, 280, 186, '90°', { 'text-anchor': 'end' });

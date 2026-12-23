@@ -127,7 +127,7 @@ export const SYMBOLE: SchrittMap = {
   },
   ob23: (p) => {
     const r = p.r as R3, a = antworten('ob23', p), z = a.map((t) => t.replace(/<\/?b>/g, '')), w = r === 'waagrecht';
-    const start: [string, Bild] = ['Das Zeichen hängt davon ab, von wo du auf die Platte schaust. Die Draufsicht zeigt die Rillen. Merk dir für beide Symbole zuerst die Blickrichtung.', () => B.rillenAnsichten(r)];
+    const start: [string, Bild] = ['Das Zeichen kann davon abhängen, von wo du auf die Platte schaust. Die Draufsicht zeigt die Rillen. Merk dir für beide Symbole zuerst die Blickrichtung.', () => B.rillenAnsichten(r)];
     if (r === 'kreuz') return E([
       start,
       [`a) Von vorn: Die Rillen laufen weder parallel zur gelben Kante noch rechtwinklig dazu. Sie liegen schräg und kreuzen sich. Das Zeichen ist ${a[0]}.`, blick(r, 'vorn', [z[0], '?'])],

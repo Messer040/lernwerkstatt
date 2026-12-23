@@ -76,14 +76,14 @@ export const MESSEN: SchrittMap = {
     const siebzig: Bild = bild(150, 'Erster Messwert und 70 % des Grenzwerts', (s) => {
       s.append(el('rect', { x: 60, y: 60, width: 420, height: 30, fill: '#f4f6f9', stroke: '#c9ced6' }), el('rect', { x: 60, y: 60, width: 294, height: 30, fill: C.M, 'fill-opacity': 0.35 }));
       linie(s, 354, 46, 354, 102, 3, { stroke: C.M }); linie(s, X(p.ra), 46, X(p.ra), 102, 3);
-      mittig(s, 354, 36, `70 % = ${d}`, { fill: C.M, 'font-weight': 600 }); mittig(s, 480, 128, `100 % = ${ra}`, { fill: C.INK, 'font-weight': 600 }); mittig(s, 206, 82, 'gleich gut', { fill: C.INK }); wort(s, 500, 82, 'µm');
+      mittig(s, 354, 36, `70 % = ${d}`, { fill: C.M, 'font-weight': 600 }); mittig(s, 480, 128, `100 % = ${ra}`, { fill: C.INK, 'font-weight': 600 }); mittig(s, 206, 82, 'sofort gut', { fill: C.INK }); wort(s, 500, 82, 'µm');
     });
     return E([
       [gegGes(`Grenzwert ${g} µm; ${n} Messwerte; ${k} darüber`, 'a) Anteil, b) 16%-Regel, c) max-Regel, d) Grenze für den ersten Wert'), punkte(n, k, g)],
       ['Jeder Punkt ist ein Messwert. Nur die Punkte über der Linie zählen. Wie weit sie darüber liegen, ist bei dieser Regel egal.', punkte(n, k, g, { max: true })],
       [`a) Anteil = ${k} : ${n} · 100 % = <b>${fmt(q, 1)} %</b>. Mit «mal 100» wird aus ${fmt(k / n, 3)} eine Prozentzahl.`, mitZeilen(punkte(n, k, g), [`${k} : ${n} · 100 % = ${fmt(q, 1)} %`], { resultat: true })],
       [`b) Vergleiche mit 16 %. ${fmt(q, 1)} % ist ${gut ? (Math.abs(q - 16) < 1e-9 ? 'genau 16 %, das ist noch erlaubt' : 'weniger') : 'mehr'}. Die Fläche ist ${a[1]}.`, anteil(q)],
-      [`Kontrolle mit Stück statt Prozent: 0,16 · ${n} = ${fmt(0.16 * n, 2)}. Höchstens ${e} Werte dürfen darüber liegen. Hier sind es ${k}. Also ${k <= e ? 'gut' : 'Ausschuss'}, gleiches Urteil.`, mitZeilen(punkte(n, k, g), [`0,16 · ${n} = ${fmt(0.16 * n, 2)} → höchstens ${e}`])],
+      [`Kontrolle mit Stück statt Prozent: 0,16 · ${n} = ${fmt(0.16 * n, 2)}. Höchstens ${e} ${e === 1 ? 'Wert darf' : 'Werte dürfen'} darüber liegen. Hier ${k === 1 ? 'ist es 1' : `sind es ${k}`}. Also ${k <= e ? 'gut' : 'Ausschuss'}, gleiches Urteil.`, mitZeilen(punkte(n, k, g), [`0,16 · ${n} = ${fmt(0.16 * n, 2)} → höchstens ${e}`])],
       [`c) «max» ist strenger. Es zählt jeder einzelne Wert. Schon ein roter Ring ist zu viel: ${a[2]}. Der Mittelwert hilft hier nicht.`, punkte(n, k, `max ${ra}`, { max: true })],
       [`d) Liegt schon der erste Wert weit unter der Grenze, darfst du aufhören. «Weit» heisst 70 %: 0,7 · ${ra} = <b>${d} µm</b>.`, mitZeilen(siebzig, [`0,7 · ${ra} µm = ${d} µm`], { resultat: true })],
     ]);
@@ -106,7 +106,7 @@ export const MESSEN: SchrittMap = {
       ['Schau die Kurve an. Du siehst zwei Dinge zugleich: kleine enge Zacken und grosse weite Wellen. Das Gerät trennt sie nachher mit Filtern.', profile(1)],
       [`a) Am Anfang steht immer das, was die Spitze ertastet hat. Alles andere rechnet das Gerät daraus. Die Basis ist ${a[0]}. W und R sind schon gefiltert.`, ring(profile(1), 66, 50, 58, 24)],
       [`b) Für die Rauheit willst du nur die engen Zacken. Also muss der Filter die weiten Wellen wegnehmen: ${a[1]}. Nimmt er die engen Zacken weg, bleibt das Welligkeitsprofil.`, profile(3)],
-      [`c) Der Drehmeissel rückt pro Umdrehung ein Stück weiter. Jede Umdrehung gibt eine neue Rille. Der Abstand der Rillen ist genau ${a[2]}.`, drehRillen],
+      [`c) Der Drehmeissel rückt pro Umdrehung ein Stück weiter. Jede Umdrehung gibt eine neue Rille. Die Rillen entstehen also durch ${a[2]}. Ihr Abstand ist so gross wie der Vorschub f.`, drehRillen],
       [`d) Schwingt die Maschine, hebt und senkt sich das Werkzeug über viele Rillen hinweg. Das gibt lange Wellen, keine engen Rillen. Die Ursache sind ${a[3]}.`, wellen],
       ['Kontrolle: Zähle Welle und Zacken in Gedanken wieder zusammen. W-Profil + R-Profil gibt das P-Profil. Beim Filtern geht nichts verloren.', mitZeilen(profile(3), ['P = W + R'])],
     ]);

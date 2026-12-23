@@ -45,9 +45,9 @@ export const LESEN: SchrittMap = {
       ['Eine einzige Frage löst fast alles: Wo endet der Pfeil? Neben der Masslinie oder auf einer Hilfslinie meint er die Fläche. Genau in der Masslinie meint er die Achse.', achseOderFlaeche],
       [`a) Angabe 1: Der Pfeil endet auf der dünnen Hilfslinie. Folge ihr nach unten. Sie läuft zur rechten Flanschseite: ${a[0]}. Dort liegt der Flansch am Gehäuse an.`, nr(strich(b, ...FL.planflaeche, [284.8, 66, 284.8, 127]), 1)],
       [`b) Angabe 2: Der Pfeil läuft genau in die Masslinie von ⌀70 g6. Also nicht die Mantelfläche, sondern ${a[1]}.`, nr(strich(b, ...FL.achse, [458, 87, 458, 178]), 2)],
-      [`c) Such das Dreieck mit B, unten rechts. Es steht auch in der Masslinie von ⌀70. Die gleiche Regel gilt für Bezüge: ${a[2]}.`, strich(ring(b, 458, 440, 24, 44), ...FL.achse)],
-      [`d) Angabe 3: Lies das letzte Feld. Dort steht nur B. B kennst du jetzt schon: ${a[3]}. Die Planfläche wäre A.`, nr(ring(b, 144, 184, 18, 20), 3)],
-      [`e) Angabe 4: Darüber steht «4× ⌀9». Der Pfeil endet in der Masslinie von ⌀9, also Achsen. Zusammen: ${a[4]}. Im Schnitt siehst du nur zwei davon.`, nr(hebe(strich(b, ...FL.bohrungen), '4× ⌀9'), 4)],
+      [`c) Such das Dreieck mit B, unten rechts. Es steht auch in der Masslinie von ⌀70. Die gleiche Regel gilt auch für Bezüge. B ist also ${a[2]}.`, strich(ring(b, 458, 440, 24, 44), ...FL.achse)],
+      [`d) Angabe 3: Lies das letzte Feld. Dort steht nur B. B kennst du schon aus c). Toleriert ist die Lagerbohrung also ${a[3]}. Die Planfläche wäre A.`, nr(ring(b, 144, 184, 18, 20), 3)],
+      [`e) Angabe 4: Darüber steht «4× ⌀9». Der Pfeil endet in der Masslinie von ⌀9, also Achsen. Die Angabe gilt ${a[4]}. Im Schnitt siehst du nur zwei davon.`, nr(hebe(strich(b, ...FL.bohrungen), '4× ⌀9'), 4)],
       ['Kontrolle: Hat jede Angabe genau ein Ziel? 1 Fläche, 2 Achse, 3 Achse, 4 vier Achsen. Und sind A und B in der Zeichnung zu finden? Ja.', () => aufgabe('gz1').loesungsbild!(p as never)],
     ]);
   },

@@ -67,7 +67,7 @@ export const KENNGROESSEN: SchrittMap = {
     });
     return E([
       [gegGes(`Text im Arbeitsplan: «schleifen auf Ra ${ra} mm»`, `a) der Fehler, b) Ra ${ra} µm in mm`), zapfen(`«Ra ${ra} mm»`, false)],
-      [`a) Stell dir ${ra} mm Rauheit am Zapfen ⌀20 vor. Solche Rillen siehst du von weitem. Nach dem Schleifen glänzt die Fläche. Die Zahl passt, die Einheit nicht: ${a[0]}.`, zapfen(`so sähen Rillen von etwa ${ra} mm aus`, true)],
+      [`a) Stell dir ${ra} mm Rauheit am Zapfen ⌀20 vor. Solche Rillen siehst du von weitem. Nach dem Schleifen glänzt die Fläche. Die Zahl passt, die Einheit nicht: ${a[0]}.`, zapfen(`Ra ${ra} mm: grobe Rillen (Skizze)`, true)],
       [`«Rz statt Ra» wäre der falsche Schluss. Ra ist eine übliche Angabe. Schleifen erreicht üblich Ra 0,2 bis 0,8 µm. ${p.ra > 0.8 ? `Ra ${ra} µm ist gröber, das schafft Schleifen leicht.` : `Ra ${ra} µm liegt in diesem Bereich.`}`, () => B.verfahrenRa(p.ra)],
       ['b) Jetzt umrechnen. 1 mm hat 1000 µm. Ein µm ist also viel kleiner. In mm wird die Zahl kleiner, darum teilst du.', bild(170, '1 mm hat 1000 µm', (s) => { linie(s, 60, 90, 560, 90, 3); for (let i = 0; i <= 10; i++) linie(s, 60 + i * 50, i % 10 ? 82 : 70, 60 + i * 50, i % 10 ? 98 : 110, 1.6); mittig(s, 60, 60, '0'); mittig(s, 560, 60, '1 mm', { fill: C.L, 'font-weight': 600 }); mittig(s, 560, 134, '1000 µm', { fill: C.L, 'font-weight': 600 }); mittig(s, 110, 134, '100 µm'); })],
       [`b) Einsetzen: ${ra} µm : 1000. Das Komma rückt drei Stellen nach links. Resultat: <b>${mm} mm</b>.`, mitZeilen(zapfen(`richtig: «Ra ${ra} µm»`, false), [`${ra} µm : 1000 = ${mm} mm`], { resultat: true })],
@@ -103,8 +103,8 @@ export const KENNGROESSEN: SchrittMap = {
     const z = [5, 6, 5, 16, 6], ohne = [5, 6, 5, 6, 6], b: Bild = () => B.profil(z), n = (i: number) => `Z${i + 1}`, a = antworten('ob19', p);
     return E([
       ['Der Anriss beginnt am Absatz. Dort ist die Spannung am grössten. Eine Riefe an dieser Stelle wirkt wie eine kleine Kerbe. Gesucht ist die Kenngrösse, die so eine Riefe verrät.', bild(200, 'Welle mit Anriss am Übergangsradius', (s) => { absatzRadius(s, 14, true, 90, 330, 520, 100, 40, 76); wort(s, 210, 46, 'Anriss', { fill: '#d32f2f' }); })],
-      [`a) Vergleiche Strecke 4 mit und ohne Kratzer. Mit Kratzer ist der Mittelwert ${sum(z)} : 5 = ${fmt(sum(z) / 5, 1)} µm, ohne nur ${sum(ohne)} : 5 = ${fmt(sum(ohne) / 5, 1)} µm. Rz schlägt deutlich aus. Darum empfiehlt der Normen-Auszug hier ${a[0]}.`, balken(z, n, { hervor: [3], mittel: sum(z) / 5, mt: `Rz = ${fmt(sum(z) / 5, 1)}` })],
-      [`b) Rz misst in jeder Strecke bis zum tiefsten Tal. Ra zählt alle Abstände zusammen, da geht ein einzelnes Tal unter. Also: ${a[1]}.`, spalte(b, 3)],
+      [`a) Nimm an, Strecke 4 hätte ohne Kratzer nur 6 µm. Mit Kratzer ist der Mittelwert ${sum(z)} : 5 = ${fmt(sum(z) / 5, 1)} µm, ohne nur ${sum(ohne)} : 5 = ${fmt(sum(ohne) / 5, 1)} µm. Rz schlägt deutlich aus. Darum empfiehlt der Normen-Auszug hier ${a[0]}.`, balken(z, n, { hervor: [3], mittel: sum(z) / 5, mt: `Rz = ${fmt(sum(z) / 5, 1)}` })],
+      [`b) Rz misst in jeder Strecke bis zum tiefsten Tal. Ra ist der Mittelwert aller Abstände zur Mittellinie, da geht ein einzelnes Tal unter. Also: ${a[1]}.`, spalte(b, 3)],
       [`c) Beide Profile sind gleich hoch. Ra und Rz messen nur Höhen. Darum kann gleiches Ra und Rz ganz verschieden tragen: ${a[2]}. Falsch gemessen ist deshalb keines.`, paar({ t: 'spitz', z: kuppen(false) }, { t: 'rund', z: kuppen(true) }, 160)],
       [`d) Weniger Kerbe heisst: weniger Riefen und eine weiche Rundung. Also ${a[3]}. Ein kleiner Radius macht die Ecke schärfer und die Spannung höher.`, paar({ t: 'kleiner Radius', gut: false, z: (s) => absatzRadius(s, 4, true) }, { t: 'grosser Radius', gut: true, z: (s) => absatzRadius(s, 24, false) }, 160)],
     ]);

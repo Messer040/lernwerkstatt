@@ -76,7 +76,7 @@ export const REGELN: SchrittMap = {
       [`a) Die Rauheit im Gewinde kommt vom Gewindebohrer. Man bestimmt sie nicht einzeln. Darum: ${a[0]}. Gewinde stehen im Normen-Auszug auf der Liste «ohne Symbol».`, bild(180, 'Gewinde M8 im Schnitt', (s) => gruppe(s, 160, 5, gewinde))],
       [`b) In der Senkung liegt nur der Schraubenkopf auf. Dafür genügt die normale Rauheit. Also auch hier: ${a[1]}.`, bild(180, 'Senkung für eine Zylinderschraube', (s) => gruppe(s, 160, 5, senkung))],
       [`c) Auf ⌀30 k6 sitzt ein Lager fest. Raue Spitzen werden beim Fügen flach gedrückt, dann sitzt es lose. Diese Fläche hat eine Funktion: ${a[2]}.`, bild(180, 'Lagersitz mit Oberflächensymbol', (s) => gruppe(s, 160, 5, lagersitz(true)))],
-      [`d) Symbole liest man wie Masszahlen: ${a[3]}. Du darfst den Kopf nach rechts neigen, aber nie das Blatt auf den Kopf stellen.`, paar({ t: 'unten, rechts', gut: true, z: lesbar(true) }, { t: 'oben, links', gut: false, z: lesbar(false) }, 180)],
+      [`d) Symbole liest man wie Masszahlen: ${a[3]}. Du schaust von vorn auf das Blatt oder von seiner rechten Seite her. Von oben oder von links musst du nie lesen.`, paar({ t: 'unten, rechts', gut: true, z: lesbar(true) }, { t: 'oben, links', gut: false, z: lesbar(false) }, 180)],
     ]);
   },
   ob8: () => {
@@ -170,7 +170,7 @@ export const REGELN: SchrittMap = {
       [`b) An der linken Seite steht gar nichts. Ohne eigenes Symbol gilt die Sammelangabe ganz unten: ${a[1]}.`, hebe(strich(b, [70, 90, 70, 200]), wert(w[2]))],
       [`c) Mach eine Kontrolle wie mit einer Checkliste: x ist erklärt, y ist erklärt. Für z an der Unterseite fehlt die Zeile. Der Fehler: ${a[2]}.`, hebe(ring(b, 360, 244, 40, 34), 'z')],
       ['Dass x zweimal vorkommt, ist kein Fehler. Genau dafür ist die Abkürzung da: einmal erklären, mehrmals benutzen.', hebe(b, 'x')],
-      [`d) Vergleiche den Platz. Links steht alles, rechts nur ein Buchstabe. Die Abkürzung lohnt sich bei: ${a[3]}. Für viele einfache Flächen gibt es schon die Sammelangabe.`, paar({ t: 'lang', z: (s) => { kante(s, 'M20,120 H284 V150 H20 Z'); B.symbol(s, 70, 120, { art: 'spanend', verf: 'geschliffen', ra: w[0], rille: '=', k: 6, fs: 20, w: 19 }); } }, { t: 'kurz', z: (s) => { kante(s, 'M20,120 H284 V150 H20 Z'); B.symbol(s, 130, 120, { art: 'spanend', ra: 'x', k: 6, fs: 22, w: 6 }); } }, 160)],
+      [`d) Vergleiche den Platz. Links steht alles, rechts nur ein Buchstabe. Wann lohnt sich die Abkürzung? Antwort: ${a[3]}. Für viele einfache Flächen gibt es schon die Sammelangabe.`, paar({ t: 'lang', z: (s) => { kante(s, 'M20,120 H284 V150 H20 Z'); B.symbol(s, 70, 120, { art: 'spanend', verf: 'geschliffen', ra: w[0], rille: '=', k: 6, fs: 20, w: 19 }); } }, { t: 'kurz', z: (s) => { kante(s, 'M20,120 H284 V150 H20 Z'); B.symbol(s, 130, 120, { art: 'spanend', ra: 'x', k: 6, fs: 22, w: 6 }); } }, 160)],
     ]);
   },
   ob26: () => {
