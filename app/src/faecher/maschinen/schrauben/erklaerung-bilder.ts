@@ -293,3 +293,15 @@ export const reibOrte = (b: Bild, gewinde: boolean, kopf: boolean): Bild => dazu
   if (gewinde) { f(280, 225, 40, 30); T(s, 350, 278, 'Reibung im Gewinde', { 'font-weight': 700 }); }
   if (kopf) { f(258, 104, 84, 10); T(s, 350, 100, 'Reibung am Kopf', { 'font-weight': 700 }); }
 });
+/** Reibfläche in der Trennfuge der Flachstäbe (gelb) und Reibkraft gegen F_Q. */
+export const trennfuge = (b: Bild): Bild => dazu(b, (s) => s.append(el('rect', { x: 220, y: 164, width: 200, height: 12, fill: '#ffd84d', stroke: RAND, 'stroke-width': 2, style: 'mix-blend-mode:multiply' })));
+/** Kraft auf eine kleine oder grosse Ringfläche: Pressung. */
+export const kraftArm = (d: number, richtig: boolean): Bild => neu(270, 'Hebelarm am Lochkreis', (s) => {
+  const cx = 230, cy = 135, r = 95;
+  s.append(el('circle', { cx, cy, r: 122, fill: C.STAHL, stroke: C.INK, 'stroke-width': K }), el('circle', { cx, cy, r, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '16 4 3 4' }));
+  mittellinie(s, cx, 4, cx, 266); mittellinie(s, cx - 131, cy, cx + 131, cy);
+  kraft(s, cx, cy - r, cx + 88, cy - r, 'F', cx + 46, cy - r - 10, { 'font-size': 20 });
+  const y2 = richtig ? cy : cy + r;
+  line(s, cx - 26, cy - r, cx - 26, y2, { stroke: richtig ? C.L : ROT, 'stroke-width': 3.4 }); for (const y of [cy - r, y2]) line(s, cx - 36, y, cx - 16, y, { stroke: richtig ? C.L : ROT, 'stroke-width': 3.4 });
+  T(s, 380, 80, richtig ? 'Hebelarm = Radius' : 'das ist der Durchmesser', { 'font-weight': 700, 'font-size': 19 }); T(s, 380, 112, richtig ? `r = ${fmt(d / 2000, 3)} m` : `d = ${fmt(d / 1000, 3)} m`, { fill: C.L, 'font-weight': 700 });
+});
