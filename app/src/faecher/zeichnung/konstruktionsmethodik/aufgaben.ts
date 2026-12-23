@@ -100,14 +100,14 @@ const PH_WARUM: string[] = [
 ];
 const PH_ANGABE: { t: string; i: number; buch?: boolean }[] = [
   { t: 'Die Herstellkosten betragen höchstens CHF 5.– pro Stück.', i: 0, buch: true },
-  { t: 'Das Entwicklungsbudget beträgt CHF 12 000.–.', i: 0 },
+  { t: 'Das Entwicklungsbudget beträgt CHF 12\'000.–.', i: 0 },
   { t: 'Die Serienfertigung beginnt ab der 5. Woche.', i: 1, buch: true },
   { t: 'Der Prototyp ist in der 4. Woche fertig.', i: 1, buch: true },
   { t: 'Das Gelenk lässt sich um 360° drehen.', i: 2, buch: true },
   { t: 'Die Halterung trägt ein Velo bis 25 kg.', i: 2 },
   { t: 'Die Lebensdauer beträgt mindestens 5 Jahre.', i: 3, buch: true },
   { t: 'Das Gelenk übersteht einen Sturz aus 1,5 m.', i: 3, buch: true },
-  { t: 'Pro Jahr werden rund 10 000 Stück verkauft.', i: 4, buch: true },
+  { t: 'Pro Jahr werden rund 10\'000 Stück verkauft.', i: 4, buch: true },
   { t: 'Das Produkt ist für Velofahrer in Städten gedacht.', i: 4 },
   { t: 'Alle Drehteile laufen auf dem eigenen Drehautomaten.', i: 5 },
   { t: 'Es werden möglichst viele Normteile verwendet.', i: 5 },
@@ -484,7 +484,7 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Alle Kosten pro Stück zusammenzählen.', 'Vergleichen mit der Grenze CHF 5.–.', 'Mussziel verletzt → Lösung ist nicht brauchbar.'],
     loesung: (p) => {
       const s = p.k.reduce((a, b) => a + b);
-      return [F0('K = K_Material + K_Normteile + K_Fertigung + K_Montage'), `K = ${p.k.map((c) => chf(c)).join(' + ')} = CHF ${v(chf(s))}`, s <= 5 ? 'CHF ' + chf(s) + ' ≤ CHF 5.– → Mussziel erfüllt.' : 'CHF ' + chf(s) + ' > CHF 5.– → Mussziel nicht erfüllt, Lösung überarbeiten.'];
+      return [F0('K = K_Material + K_Normteile + K_Fertigung + K_Montage'), `K = ${p.k.map((c) => chf(c)).join(' + ')} = CHF ${v(chf(s))}`, s <= 5 + 1e-9 ? 'CHF ' + chf(s) + ' ≤ CHF 5.– → Mussziel erfüllt.' : 'CHF ' + chf(s) + ' > CHF 5.– → Mussziel nicht erfüllt, Lösung überarbeiten.'];
     },
   }),
   task({
@@ -763,7 +763,12 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'km35', karte: 'bewerten', stufe: 2, familie: 'rechnen', src: `${TD('228–229')}, Gewichtung Buchwerte`,
     title: 'Technische Wertigkeit x berechnen',
-    gen: () => ({ k: rng(4, 6, 1), r: mische(6), n: zufallN(6), t: 0 }),
+    gen: () => {
+      for (;;) { // nicht knapp unter der Grenze: 0,697 würde als 0,7 angezeigt
+        const p = { k: rng(4, 6, 1), r: mische(6), n: zufallN(6), t: 0 }, x = bw(p).x;
+        if (x >= 0.7 || x < 0.695) return p;
+      }
+    },
     draw: (p) => B.bewertung('Lösungsvariante A: technische Kriterien', bw(p).z, { produkt: false }),
     text: () => 'Berechne die technische Wertigkeit x der Lösungsvariante A. g = Gewichtungsfaktor, n = Zielerfüllungsgrad (1 bis 5 Punkte). Runde auf 2 Stellen.',
     asks: (p) => [{ k: 'x', unit: '', v: bw(p).x, d: 2, tol: 0.03 }],

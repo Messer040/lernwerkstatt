@@ -30,6 +30,7 @@ import * as UMF from './fertigung/umformen/extra';
 import * as PN from './steuerung/pneumatik/extra';
 import * as GC from './steuerung/grafcet/extra';
 import * as GT from './zeichnung/gestaltungstechnik/extra';
+import * as KM from './zeichnung/konstruktionsmethodik/extra';
 
 export const FORMELN: Record<string, Record<string, string[]>> = {
   'physik/addieren': {
@@ -969,6 +970,7 @@ FORMELN['fertigung/drehen'] = { ...FORMELN['fertigung/drehen'], dr59: [] }; // T
 FORMELN['steuerung/pneumatik'] = PN.FORMELN;
 FORMELN['steuerung/grafcet'] = GC.FORMELN;
 FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;
+FORMELN['zeichnung/konstruktionsmethodik'] = KM.FORMELN;
 FORMELN['fertigung/schleifen'] = { sf2: [], sf5: [], sf26: ['t_h = i : n_H · (B : f + 1)'], sf29: ['d_f = D : 3', 'd_f = D : 2'] }; // sf2, sf5: Bezeichnung und Tabelle ablesen, keine Formel
 
 FORMELN['steuerung/elektropneumatik'] = { ep5: [], ep15: [] }; // Klemmen ablesen, Fälle zählen: keine Formel

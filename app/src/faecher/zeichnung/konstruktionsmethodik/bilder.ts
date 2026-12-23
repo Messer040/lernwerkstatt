@@ -111,7 +111,7 @@ export function zeitplan(rows: Balken[], tage: number, o: { titel?: string; frag
       const [c, e] = r.ist;
       s.append(el('rect', { x: x0 + (c - 1) * dx, y: y + 24, width: (e - c + 1) * dx, height: 16, fill: '#f6b88f', stroke: C.V, 'stroke-width': 1.5 }));
     }
-    if (o.frage === i) T(s, x0 + b * dx + 8, y + 28, '?', { 'font-size': 22, 'font-weight': 700, fill: C.V });
+    if (o.frage === i) T(s, x0 + Math.max(b, r.ist?.[1] ?? 0) * dx + 8, y + 32, '?', { 'font-size': 22, 'font-weight': 700, fill: C.V });
   });
   const yl = 60 + rows.length * rh + 30;
   s.append(el('rect', { x: 20, y: yl - 15, width: 30, height: 18, fill: '#a9c4e8', stroke: C.L }));
