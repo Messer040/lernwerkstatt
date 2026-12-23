@@ -6,7 +6,7 @@ import { urteile } from '../kupplungen/erklaerung-grund';
 import { DYN, LOS, STAT, type Dyn } from './aufgaben';
 import * as B from './bilder';
 import type { Los, Statisch } from './bilder';
-import { ABSTREIFER, ENG, HUELSE, KAMMER, LS, NUTRING, R, beidseits, dyn, fettWeg, frage, gleitflaeche, gruppe, los, marke, mitZeilen, nut, pfeil, presst, rahmen, ring, rw, spreizt, stat, stelle, strom } from './erklaerung-bilder';
+import { ABSTREIFER, ENG, HUELSE, KAMMER, LS, NUTRING, R, beidseits, dyn, einbau, fettWeg, frage, gleitflaeche, gruppe, los, marke, mitZeilen, nut, pfeil, presst, rahmen, ring, rw, spreizt, stat, stelle, strom } from './erklaerung-bilder';
 import { DY, TEIL5 } from './erklaerung-bewegt';
 import { LZ, engBild, kammerBild } from './erklaerung-los';
 import { GR, KZ, ST_SEH, beutel, stWirkt } from './erklaerung-ruhend';
@@ -29,8 +29,8 @@ const DA: [string, string, Bild][] = [
   ['dient der O-Ring vor allem', 'Der runde Ring ist zusammengedrückt. Er federt und schiebt den äusseren Ring an die Wand.', presst.ptfe],
   ['ist der äussere Dichtring aus Gummi', 'Aussen wird geglitten. Gummi würde haften und reiben. Darum ist er aus Kunststoff, zum Beispiel PTFE.', dyn('ptfe')],
   ['eignet sich gut für schnelle', 'Er liegt breit an und reibt stark. Bei hoher Geschwindigkeit wird er heiss.', presst.oring],
-  ['eine Fase von 20°', 'Eine flache Schräge drückt den Ring sanft zusammen. Fehlt sie, deckt eine Hülse die Kante zu.', dyn('oring')],
-  ['eine Fase von 45°', '45° ist zu steil, der Ring bleibt hängen. Im Buch stehen 20°.', dyn('oring')],
+  ['eine Fase von 20°', 'Eine flache Schräge drückt den Ring sanft zusammen. Fehlt sie, deckt eine Hülse die Kante zu.', einbau('welle')],
+  ['eine Fase von 45°', '45° ist zu steil, der Ring bleibt hängen. Im Buch stehen 20° wie im Bild.', einbau('welle')],
 ];
 /** Merkmal in dik4 b): warum es passt. */
 const WAHL_D: Bild = pfeil(() => B.pressung('b_1', 'b_2'), 'F', ...[110, 143, 177, 210].map((x): [number, number, number, number] => [x, 118, x, 144]), ...[474, 486].map((x): [number, number, number, number] => [x, 104, x, 144]));
@@ -106,7 +106,7 @@ export const KLAUSUR_S: SchrittMap = {
   dik9: (p) => E([
     ['Folge dem Gas von links nach rechts. Schreib zu jeder Stelle: eng oder weit? Schnell oder langsam?', () => B.stroemung({ nummern: true })],
     [`a) In der Drosselstelle (3) ist es eng. Das Gas wird schnell. Bewegungsenergie heisst kinetische Energie. ${R('dik9', p, 0)}.`, engBild],
-    [`b) In der Kammer (4) hat das Gas Platz. Es wird gebremst und wirbelt (5). ${R('dik9', p, 1)}.`, kammerBild],
+    [`b) In der Kammer (4) hat das Gas Platz. Es wird gebremst und wirbelt (5): ${R('dik9', p, 1)}.`, kammerBild],
     ['Viele Stufen hintereinander: Jede nimmt dem Gas etwas Druck. Am Schluss strömt nur noch wenig durch.', strom({ nummern: true }, ...ENG, KAMMER[0], KAMMER[1], KAMMER[2])],
     [`c) Was ändert den Weg des Gases? ${R('dik9', p, 2)}. h und s stehen im Bild.`, () => B.stroemung({ masse: true })],
     ['Kolbengewicht und Wandstärke zählen nicht. Das Gas strömt nur durch den Spalt, nicht durch die Wand.', marke(strom({ masse: true }, [320, 62, 120, 24]), 24, 26, false)],

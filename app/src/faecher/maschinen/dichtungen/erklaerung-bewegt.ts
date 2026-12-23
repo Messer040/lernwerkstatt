@@ -6,6 +6,7 @@ import { fmt } from '../../../core/zahl';
 import { DYN, type Dyn } from './aufgaben';
 import * as B from './bilder';
 import { ABSTREIFER, HUELSE, KANTE, LS, NUTRING, R, RT, abheben, anpressen, dyn, frage, gleit, gleitflaeche, marke, mitZeilen, nut, pfeil, presst, ring, rw, rwLinks, spreizt, stat, stelle } from './erklaerung-bilder';
+import { stWirkt } from './erklaerung-ruhend';
 
 const PI = Math.PI;
 export const DY: Record<Dyn, { sieh: string; werk: string; wirk: string; nah: Dyn; nahT: string }> = {
@@ -21,20 +22,20 @@ const BW: { sieh: string; an: Bild; mit: Bild; nein: string }[] = [
   { sieh: 'Du siehst eine Stange mit Nutring und Abstreifer.', an: ring(() => B.nutring(true, false, false), NUTRING, ABSTREIFER), mit: () => B.nutring(true, false, true), nein: 'Nicht Drehung: Ein Abstreifer putzt die Stange beim Einfahren. Das gibt nur bei Hub Sinn.' },
   { sieh: 'Du siehst einen Ring mit kleiner Feder auf einer Welle.', an: rw({ text: false }, 2, 4), mit: () => B.rwdr({ n: true, text: false }), nein: 'Nicht Hub: Eine Stange würde die dünne Lippe mitziehen und umklappen.' },
   { sieh: 'Du siehst zwei Ringe, die an einer ebenen Fläche aufeinander liegen.', an: ring(() => B.gleitring(false, false), [352, 195, 14, 30]), mit: () => B.gleitring(false, true), nein: 'Nicht Hub: Fährt die Welle längs, gehen die zwei Ringe auseinander.' },
-  { sieh: 'Du siehst eine Schraube durch beide Teile und eine Scheibe dazwischen.', an: stat('flach'), mit: stat('flach'), nein: 'Hub und Drehung sind unmöglich. Die Schrauben halten beide Flansche fest.' },
+  { sieh: 'Du siehst eine Schraube durch beide Teile und eine Scheibe dazwischen.', an: stat('flach'), mit: stWirkt.flach, nein: 'Hub und Drehung sind unmöglich. Die Schrauben pressen beide Flansche fest zusammen (Pfeile).' },
 ];
 /** Teile des Radial-Wellendichtrings, Reihenfolge wie RWDR_TEILE. */
-export const TEIL5 = ['ist ein harter Ring aus Blech im Gummi. Er macht den Ring steif und hält ihn im Gehäuse', 'ist ein kleiner Kreis, also eine Feder im Schnitt. Sie zieht die Lippe rundherum an die Welle', 'ist das ganze biegsame Stück unter der Feder', 'ist nur die schmale Spitze, die auf der Welle läuft', 'zeigt nach aussen und hat keine Feder. Sie schützt vor Schmutz'];
+export const TEIL5 = ['ist ein harter Ring aus Blech im Gummi. Er macht den Ring steif und hält ihn im Gehäuse', 'ist ein kleiner Kreis, also eine Feder im Schnitt. Sie zieht die Lippe rundherum an die Welle', 'ist das ganze biegsame Stück unter der Feder', 'ist nur die schmale Spitze, die auf der Welle läuft', 'zeigt nach aussen und hat keine Feder. Es hält Schmutz ab'];
 const LAST5 = 'Kante oder Lippe? Die <b>Kante</b> ist die schmale Berührlinie. Die <b>Lippe</b> ist das ganze biegsame Stück darüber.';
 
 export const BEWEGT_S: SchrittMap = {
   di8: (p) => { const a = p.a as Dyn, z = DY[a]; return E([
     ['Blau und Grün sind Metall. Suche die Teile, die den Spalt am bewegten Teil schliessen, und zähle sie.', DYN[a].bild],
     [z.sieh, dyn(a)],
-    [`a) Name: ${R('di8', p, 0)}. Nicht verwechseln: ${DYN[z.nah].name}. ${z.nahT}`, mitZeilen(dyn(a), [frage('di8', p, 0).opts[frage('di8', p, 0).a]], { resultat: true })],
+    [`a) Name: ${R('di8', p, 0)}.`, mitZeilen(dyn(a), [frage('di8', p, 0).opts[frage('di8', p, 0).a]], { resultat: true })],
+    [`Nicht verwechseln: ${DYN[z.nah].name}. ${z.nahT}`, dyn(z.nah)],
     [`b) ${z.werk} Geeignet: ${R('di8', p, 1)}.`, mitZeilen(dyn(a), [DYN[a].werk])],
     [`c) ${z.wirk} Merkmal: ${R('di8', p, 2)}.`, presst[a]],
-    [`Vergleiche: ${DYN[z.nah].name}. ${z.nahT}`, dyn(z.nah)],
   ]); },
   di9: (p) => { const z = BW[p.i]; return E([
     ['Der Pfeil fehlt. Frage dich: Ist es ein Kolben, eine Stange, eine Welle oder etwas Verschraubtes?', p.i === 5 ? () => B.statisch('flach') : [() => B.manschette(), () => B.kolben('ptfe'), () => B.nutring(true, false, false), () => B.rwdr({ text: false }), () => B.gleitring(false, false)][p.i]],
@@ -56,7 +57,7 @@ export const BEWEGT_S: SchrittMap = {
     [`a) Teil 3 wird von der Feder geschoben und dreht mit der Welle. Er gleitet: ${R('di11', p, 0)}.`, gleit(true, 3)],
     [`b) Teil 4 steckt im Gehäuse (blau) und steht still. Er hält dagegen: ${R('di11', p, 1)}.`, gleit(true, 4)],
     [`c) Teil 3 dreht, Teil 4 steht. Sie berühren sich an der dicken senkrechten Linie. Gedichtet wird ${R('di11', p, 2)}.`, gleitflaeche],
-    ['Nicht «an der Oberfläche der Welle»: Dort liegt nur der O-Ring (5). Er dreht mit und ruht darum gegenüber der Welle.', gleit(true, 5)],
+    ['Nicht «an der Oberfläche der Welle»: Dort liegt nur ein O-Ring. Er dreht mit und ruht darum gegenüber der Welle.', gleit(true, 5)],
   ]),
   di12: (p) => E([
     ['Kreuzschraffur ist Gummi. Darin stecken zwei Teile aus Metall. Folge jeder Linie bis zum Punkt.', () => B.rwdr({ as: true, nummern: true })],
@@ -87,7 +88,7 @@ export const BEWEGT_S: SchrittMap = {
   di15: (p) => E([
     ['Im Bild dreht die Welle. Stell dir jetzt vor, sie fährt nach links und rechts. Was macht die dünne Lippe?', () => B.rwdr({ n: true })],
     ['Beim Drehen bleibt die Kante immer am selben Ort. Dafür ist sie gebaut.', rw({ n: true }, 4)],
-    ['Bei Hub zieht die Stange die Lippe mit (Pfeile). Sie kippt. Am Öl klebt die Stange auch einen Film nach aussen.', pfeil(rw({}, 3), 'V', [470, 256, 540, 256], [470, 256, 400, 256])],
+    ['Bei Hub zieht die Stange die Lippe mit (Pfeile). Sie kippt. Dabei nimmt die Stange auch einen Ölfilm nach aussen mit.', pfeil(rw({}, 3), 'V', [470, 256, 540, 256], [470, 256, 400, 256])],
     [`a) Es geht nicht, weil ${R('di15', p, 0)}. Die Feder ist nicht schuld. Sie spannt rundherum immer gleich.`, marke(rw({}, 3), 612, 20, false)],
     [`b) Für Kolbenstangen: ${R('di15', p, 1)}. Der Nutring hält den Druck, der Abstreifer den Schmutz.`, nut(false, NUTRING, ABSTREIFER)],
   ]),

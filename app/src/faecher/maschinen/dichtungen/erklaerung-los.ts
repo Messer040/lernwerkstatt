@@ -4,7 +4,7 @@ import { E, type Bild } from '../../../core/schritte';
 import { LOS } from './aufgaben';
 import * as B from './bilder';
 import type { Los } from './bilder';
-import { ENG, KAMMER, R, ST, fettWeg, frage, los, marke, mitZeilen, pfeil, ring, strom } from './erklaerung-bilder';
+import { ENG, KAMMER, R, ST, fettWeg, frage, los, marke, mitZeilen, pfeil, ring, rueckwaerts, strom } from './erklaerung-bilder';
 
 /** Was man sieht, warum der Einsatz passt, nächste Verwechslung. */
 export const LZ: Record<Los, { sieh: string; eins: string; nah: Los; nahT: string }> = {
@@ -64,6 +64,6 @@ export const OHNE: SchrittMap = {
     ['Sie läuft schräg, wie ein Gewinde in einer Mutter. Das ist eine Förderschnecke.', ring(() => B.gewinderille(), [290, 180, 84, 88])],
     [`a) Die Welle schleppt das Öl mit. Die schräge Rille führt es nach innen. ${R('di21', p, 0)}.`, () => B.gewinderille(true)],
     ['Weggeschleudert wird es nicht: Es fehlen die Spitze auf der Welle und die Kammer darüber.', ring(() => B.gewinderille(), [290, 104, 84, 22])],
-    [`b) Eine Schraube, die du andersherum drehst, kommt heraus. Rückwärts ${R('di21', p, 1)}. Sie taugt nur für eine Drehrichtung.`, pfeil(() => B.gewinderille(), 'V', [380, 156, 222, 156])],
+    [`b) Eine Schraube, die du andersherum drehst, kommt heraus. Rückwärts ${R('di21', p, 1)}. Sie taugt nur für eine Drehrichtung.`, rueckwaerts],
   ])),
 };

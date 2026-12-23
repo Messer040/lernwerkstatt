@@ -6,7 +6,7 @@ import { fmt } from '../../../core/zahl';
 import { ISO3601, ONUT } from '../../zeichnung/normteile/tabellen';
 import * as B from './bilder';
 import type { Elf, Sinn } from './bilder';
-import { R, elf, frage, mitZeilen, rahmen, ring, wort, type Ort } from './erklaerung-bilder';
+import { R, einbau, elf, frage, mitZeilen, rahmen, ring, type Ort } from './erklaerung-bilder';
 
 const kz = (x: number) => String(x).replace('.', ',');
 /** Sinnbild (unten) und Dichtung (oben) umrahmen. */
@@ -78,7 +78,7 @@ export const NORM: SchrittMap = {
     [`b) Die Schnur ist ${kz(p.r.d2)} mm dick, hat aber nur ${h} mm Platz. Sie verliert ${eq(`${kz(p.r.d2)} − ${h} = ${fmt(p.r.d2 - p.h, 2)} mm`)}.`, ring(b1, [330, 125, 62, 50])],
     [`Prozent heisst: Verlust durch ursprüngliche Dicke. ${eq(`${fmt(p.r.d2 - p.h, 2)} : ${kz(p.r.d2)} · 100 % = <b>${fmt(ver)} %</b>`)}`, mitZeilen(b1, [`${fmt(p.r.d2 - p.h, 2)} : ${kz(p.r.d2)} · 100 %`, `Verpressung = ${fmt(ver)} %`], { resultat: true })],
     [`c) Innen war der Ring ${kz(p.r.d1)} mm. Auf dem Nutgrund misst er ${fmt(d3, 1)} mm: ${eq(`(${fmt(d3, 1)} − ${kz(p.r.d1)}) : ${kz(p.r.d1)} · 100 % = <b>${fmt(de)} %</b>`)}`, mitZeilen(ring(b1, [330, 166, 62, 13]), [`(${fmt(d3, 1)} − ${kz(p.r.d1)}) : ${kz(p.r.d1)} · 100 %`, `Dehnung = ${fmt(de)} %`], { resultat: true })],
-    [`d) Beim Einschieben trifft der Ring auf die Kante der Bohrung. Sie soll ihn sanft zusammendrücken: ${R('di27', p, 3)}. 60° wäre zu steil.`, wort(b1, 500, 60, 'Kante mit Fase', '#1a1a1a')],
+    [`d) Beim Einschieben trifft der Ring auf die Kante der Bohrung. Sie soll ihn sanft zusammendrücken: ${R('di27', p, 3)}. 60° wäre zu steil.`, einbau('kolben')],
     [`Kontrolle: ${fmt(d3, 1)} mm + 2 · ${h} mm = ${p.D} mm. Und beide Prozentwerte sind positiv. Der Ring sitzt also straff und wird gepresst.`, mitZeilen(b1, [`${fmt(d3, 1)} + 2 · ${h} = ${p.D}`])],
   ], { falle: 'Durch h statt durch d_2 teilen. Prozent rechnet man immer vom Anfangswert.' }); },
 };

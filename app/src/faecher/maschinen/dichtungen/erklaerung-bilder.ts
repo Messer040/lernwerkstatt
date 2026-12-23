@@ -1,7 +1,8 @@
 // Bilder nur für die Bild-Erklärung: Stellen auf den Dichtungsbildern aus bilder.ts, die gelb markiert werden.
 // Gelb = hierhin schauen, magenta = Druck oder Kraft, orange = Bewegung, Strömung.
+import { C, blatt, el, line, mittellinie, ref } from '../../../core/draw/svg';
 import type { ChoiceAsk } from '../../../core/types';
-import { mitZeilen, type Bild } from '../../../core/schritte';
+import { dazu, mitZeilen, type Bild } from '../../../core/schritte';
 import { marke, pfeil, rahmen, ring, wort, type Ort } from '../kupplungen/erklaerung-bilder';
 import { AUFGABEN, type Dyn } from './aufgaben';
 import { KLAUSUR } from './klausur';
@@ -69,7 +70,7 @@ export const HUELSE: Bild = ring(() => B.montage(true), [290, 192, 96, 22]);
 const OL: Record<Los, Ort[]> = { spalt: [[244, 213, 84, 15]], rille: [[246, 206, 84, 24]], lamellen: [[258, 158, 94, 74]], labyrinth: [[262, 148, 102, 86]] };
 export const los = (a: Los): Bild => ring(() => B.los(a), ...OL[a]);
 /** Einseitiger Druck schiebt das Fett hinaus. */
-export const fettWeg = (a: Los): Bild => mitZeilen(pfeil(() => B.los(a), 'F', [332, 178, 332, 208], [236, 213, 130, 213]), ['Druck schiebt das Fett hinaus']);
+export const fettWeg = (a: Los): Bild => mitZeilen(pfeil(() => B.los(a), 'F', [332, 178, 332, 208], a === 'labyrinth' ? [172, 106, 96, 106] : a === 'lamellen' ? [170, 158, 96, 158] : [166, 213, 92, 213]), ['Druck schiebt das Fett hinaus']);
 
 export const ENG: Ort[] = [[232, 99, 26, 18], [388, 99, 26, 18]], KAMMER: Ort[] = [[153, 158, 64, 56], [310, 158, 64, 56], [467, 158, 64, 56]];
 export const ST: Ort[][] = [[[250, 262, 90, 34]], [[320, 62, 120, 24]], ENG, [KAMMER[1]], [[467, 168, 40, 30]]];
@@ -78,5 +79,33 @@ export const strom = (o: Parameters<typeof B.stroemung>[0], ...orte: Ort[]): Bil
 // ---------- weitere ----------
 const OE: Record<Elf, Ort[]> = { filz: [[395, 175, 58, 56]], membrane: [[180, 168, 60, 34], [460, 168, 60, 34]], flach: OS.flach, klemm: [[346, 194, 68, 32]], x: [[330, 99, 42, 40]], balg: OS.balg, nutring: [NUTRING] };
 export const elf = (a: Elf): Bild => ring(() => B.elf(a), ...OE[a]);
+
+/** Gewinderille, Welle dreht andersherum. */
+export const rueckwaerts: Bild = dazu(pfeil(() => B.gewinderille(), 'V', [380, 156, 222, 156]), (s) => {
+  s.querySelector('path[d^="M500,"]')!.setAttribute('d', 'M456,196 C452,240 478,270 502,250');
+});
+/** O-Ring vor dem Einbau im halben Schnitt. kolben: Fase an der Bohrung, welle: Fase am Wellenende (je 20°). */
+export const einbau = (art: 'kolben' | 'welle'): Bild => wort(() => {
+  const s = blatt(300, 'O-Ring vor dem Einbau'), id = s.getAttribute('data-mid'), st = { 'stroke-width': 1.6 };
+  const muster = (n: string, f: string, w: number, d: string) => el('pattern', { id: `${id}e${n}`, patternUnits: 'userSpaceOnUse', width: 10, height: 10, patternTransform: `rotate(${w})` },
+    el('rect', { width: 10, height: 10, fill: f }), el('path', { d, stroke: '#3d4b5c', 'stroke-width': 1 }));
+  s.querySelector('defs')!.append(muster('A', '#bcd3ee', 45, 'M5,0V10'), muster('B', '#d3e6cd', -45, 'M5,0V10'), muster('K', '#aab4bf', 45, 'M5,0V10M0,5H10'));
+  const fl = (points: string, fill: string) => s.append(el('polygon', { points, fill, stroke: C.INK, 'stroke-width': 1.8, 'stroke-linejoin': 'round' })), m = (n: string) => `url(#${id}e${n})`;
+  const k = art === 'kolben', x = k ? 190 : 450, y = k ? 116 : 84;
+  if (k) {
+    fl('300,30 590,30 590,130 400,130 300,94', m('A'));
+    line(s, 300, 94, 300, 270, st); line(s, 400, 130, 400, 270, st); line(s, 590, 130, 590, 270, st);
+    fl('70,136 180,136 180,196 262,196 262,136 350,136 350,270 70,270', m('B'));
+  } else {
+    fl('370,30 590,30 590,144 522,144 522,84 440,84 440,144 370,144', m('A'));
+    for (const q of [370, 440, 522, 590]) line(s, q, 144, q, 270, st);
+    fl('60,150 250,150 330,179 330,270 60,270', '#e6ebf1');
+    line(s, 250, 150, 250, 270, { 'stroke-width': 1.8 });
+  }
+  s.append(el('rect', { x, y, width: 62, height: 80, rx: 28, fill: m('K'), stroke: C.INK, 'stroke-width': 1.8 }));
+  mittellinie(s, 46, 270, 610, 270);
+  s.append(el('line', { x1: 100, y1: 232, x2: 190, y2: 232, stroke: C.V, 'stroke-width': 4, 'marker-end': ref(s, 'V') }));
+  return ring(() => s, k ? [350, 112, 66, 34] : [290, 165, 56, 30])();
+}, art === 'kolben' ? 445 : 250, art === 'kolben' ? 86 : 122, 'Fase 20°');
 
 export { marke, mitZeilen, pfeil, rahmen, ring, wort, type Ort };
