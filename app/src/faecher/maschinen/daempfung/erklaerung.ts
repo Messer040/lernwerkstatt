@@ -1,4 +1,8 @@
 // Bild-Erklärung im Prüfungsstil, Schritt für Schritt. Anleitung: docs/BILD_ERKLAERUNG.md
+// Texte: -grund (Dämpfungsarten, Gummi, Luft und Öl), -stoss (Stossdämpfer, Rechnen), -klausur. Bilder: -bilder.
 import type { SchrittMap } from '../../../core/erklaerung';
+import { GRUND } from './erklaerung-grund';
+import { STOSS } from './erklaerung-stoss';
+import { KLAUSUR_S } from './erklaerung-klausur';
 
-export const SCHRITTE: SchrittMap = {};
+export const SCHRITTE: SchrittMap = { ...GRUND, ...STOSS, ...KLAUSUR_S };
