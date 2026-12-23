@@ -88,10 +88,10 @@ const LISTE: Task[] = [
         `Gegeben: z = ${p.z}, ${l('m_n = ' + mm(p.mn))}, β = ${p.beta}°, ${cTxt(p.cf)}. Gesucht: m_t, p_t, d, d_a, d_f.`,
         `Formel: ${F.mt}`,
         `a) ${eq(l('m_t') + ' = ' + fmt(p.mn) + ' mm : cos ' + p.beta + '° = ' + mm(r.mt, 3))}`,
-        `b) ${eq(l('p_t') + ' = π · ' + fmt(r.mt, 3) + ' mm = ' + mm(r.pt))}`,
-        `c) ${eq(l('d') + ' = ' + fmt(r.mt, 3) + ' mm · ' + p.z + ' = ' + mm(r.d))}`,
-        `d) ${eq(l('d_a') + ' = ' + fmt(r.d, 2) + ' mm + 2 · ' + fmt(p.mn) + ' mm = ' + mm(r.da))}`,
-        `e) ${eq(l('d_f') + ' = ' + fmt(r.d, 2) + ' mm − 2 · (' + fmt(p.mn) + ' + ' + fmt(p.cf * p.mn, 3) + ') mm = ' + mm(r.df))}`,
+        `b) ${eq(l('p_t') + ' = π · m_t = π · ' + fmt(p.mn) + ' mm : cos ' + p.beta + '° = ' + mm(r.pt))}`,
+        `c) ${eq(l('d') + ' = m_t · z = ' + fmt(p.mn) + ' mm : cos ' + p.beta + '° · ' + p.z + ' = ' + mm(r.d, 3))} (m_t nicht runden)`,
+        `d) ${eq(l('d_a') + ' = ' + mm(r.d, 3) + ' + 2 · ' + fmt(p.mn) + ' mm = ' + mm(r.da, 3))}`,
+        `e) ${eq(l('d_f') + ' = ' + mm(r.d, 3) + ' − 2 · (' + fmt(p.mn) + ' + ' + fmt(p.cf * p.mn, 5) + ') mm = ' + mm(r.df, 3))}`,
         'Merke: Zahnhöhen (h_a, h_f, c) rechnen mit m_n, Durchmesser d und Achsabstand mit m_t.',
       ];
     },
@@ -126,8 +126,8 @@ const LISTE: Task[] = [
       return [
         `Formel: ${F.mt}`,
         `a) ${eq(l('m_t') + ' = ' + fmt(p.mn) + ' mm : cos ' + fmt(p.beta) + '° = ' + mm(r.mt, 3))}`,
-        `b) ${eq(l('d') + ' = ' + fmt(r.mt, 3) + ' mm · ' + p.z + ' = ' + mm(r.d))}`,
-        `c) ${eq(l('d_a') + ' = ' + fmt(r.d, 2) + ' mm + 2 · ' + fmt(p.mn) + ' mm = ' + mm(r.da))}`,
+        `b) ${eq(l('d') + ' = m_t · z = ' + fmt(p.mn) + ' mm : cos ' + fmt(p.beta) + '° · ' + p.z + ' = ' + mm(r.d, 3))} (m_t nicht runden)`,
+        `c) ${eq(l('d_a') + ' = ' + mm(r.d, 3) + ' + 2 · ' + fmt(p.mn) + ' mm = ' + mm(r.da, 3))}`,
         `d) ${eq(l('h') + ' = 2 · ' + fmt(p.mn) + ' mm + ' + fmt(p.cf, 3) + ' · ' + fmt(p.mn) + ' mm = ' + mm(r.h))}`,
         'Die Zahnhöhe ist gleich wie beim geradverzahnten Rad mit m = m_n. Nur der Durchmesser wird grösser.',
       ];
@@ -157,9 +157,9 @@ const LISTE: Task[] = [
       return [
         `Formel: ${F.a} mit ${F.mt}`,
         `Stufe 1: ${eq(l('m_t1') + ' = ' + fmt(p.mn1) + ' mm : cos ' + p.beta + '° = ' + mm(t1, 3))}`,
-        `a) ${eq(l('a_1') + ' = ' + fmt(t1, 3) + ' mm · (' + p.z1 + ' + ' + p.z2 + ') : 2 = ' + mm(aSchraeg(p.mn1, p.beta, p.z1, p.z2)))}`,
+        `a) ${eq(l('a_1') + ' = ' + fmt(p.mn1) + ' mm : cos ' + p.beta + '° · (' + p.z1 + ' + ' + p.z2 + ') : 2 = ' + mm(aSchraeg(p.mn1, p.beta, p.z1, p.z2)))}`,
         `Stufe 2: ${eq(l('m_t2') + ' = ' + fmt(p.mn2) + ' mm : cos ' + p.beta + '° = ' + mm(t2, 3))}`,
-        `b) ${eq(l('a_2') + ' = ' + fmt(t2, 3) + ' mm · (' + p.z3 + ' + ' + p.z4 + ') : 2 = ' + mm(aSchraeg(p.mn2, p.beta, p.z3, p.z4)))}`,
+        `b) ${eq(l('a_2') + ' = ' + fmt(p.mn2) + ' mm : cos ' + p.beta + '° · (' + p.z3 + ' + ' + p.z4 + ') : 2 = ' + mm(aSchraeg(p.mn2, p.beta, p.z3, p.z4)))}`,
       ];
     },
   }),
@@ -190,10 +190,10 @@ const LISTE: Task[] = [
       return [
         `Formel: ${F.mt}, ${F.d}, ${F.da}`,
         `${eq(l('m_t') + ' = ' + fmt(p.mn) + ' mm : cos ' + p.beta + '° = ' + mm(r1.mt, 3))}`,
-        `a) ${eq(l('d_1') + ' = ' + fmt(r1.mt, 3) + ' · ' + p.z1 + ' = ' + mm(r1.d))}, ${eq(l('d_a1') + ' = ' + mm(r1.d) + ' + 2 · ' + fmt(p.mn) + ' mm = ' + mm(r1.da))}`,
-        `b) ${eq(l('d_2') + ' = ' + fmt(r1.mt, 3) + ' · ' + p.z2 + ' = ' + mm(r2.d))}, ${eq(l('d_a2') + ' = ' + mm(r2.da))}`,
-        `c) ${eq(l('p_t') + ' = π · ' + fmt(r1.mt, 3) + ' mm = ' + mm(r1.pt))}`,
-        `d) ${eq(l('h') + ' = 2 · ' + fmt(p.mn) + ' mm + ' + fmt(p.cf * p.mn, 3) + ' mm = ' + mm(r1.h))}`,
+        `a) ${eq(l('d_1') + ' = ' + fmt(p.mn) + ' mm : cos ' + p.beta + '° · ' + p.z1 + ' = ' + mm(r1.d, 3))}, ${eq(l('d_a1') + ' = ' + mm(r1.d, 3) + ' + 2 · ' + fmt(p.mn) + ' mm = ' + mm(r1.da, 3))}`,
+        `b) ${eq(l('d_2') + ' = ' + fmt(p.mn) + ' mm : cos ' + p.beta + '° · ' + p.z2 + ' = ' + mm(r2.d, 3))}, ${eq(l('d_a2') + ' = ' + mm(r2.d, 3) + ' + 2 · ' + fmt(p.mn) + ' mm = ' + mm(r2.da, 3))}`,
+        `c) ${eq(l('p_t') + ' = π · m_t = π · ' + fmt(p.mn) + ' mm : cos ' + p.beta + '° = ' + mm(r1.pt))}`,
+        `d) ${eq(l('h') + ' = 2 · ' + fmt(p.mn) + ' mm + ' + fmt(p.cf * p.mn, 5) + ' mm = ' + mm(r1.h))}`,
       ];
     },
   }),
@@ -228,9 +228,9 @@ const LISTE: Task[] = [
       const t = mt(p.mn, p.beta), d1 = t * p.z1;
       const r = [
         `Zeile 1: richtig ist ${eq(l('m_t') + ' = ' + l('m_n') + ' : cos β = ' + fmt(p.mn) + ' : cos ' + p.beta + '° = ' + mm(t, 3))}.`,
-        `Zeile 2: richtig ist ${eq(l('d_1') + ' = ' + l('m_t') + ' · z_1 = ' + fmt(t, 3) + ' · ' + p.z1 + ' = ' + mm(d1))}.`,
+        `Zeile 2: richtig ist ${eq(l('d_1') + ' = ' + l('m_t') + ' · z_1 = ' + fmt(p.mn) + ' mm : cos ' + p.beta + '° · ' + p.z1 + ' = ' + mm(d1))}.`,
         `Zeile 3: richtig ist ${eq(l('d_a1') + ' = d_1 + 2 · ' + l('m_n') + ' = ' + mm(d1) + ' + ' + mm(2 * p.mn) + ' = ' + mm(d1 + 2 * p.mn))}.`,
-        `Zeile 4: richtig ist ${eq(l('a') + ' = ' + l('m_t') + ' · (z_1 + z_2) : 2 = ' + fmt(t, 3) + ' · ' + (p.z1 + p.z2) + ' : 2 = ' + mm(aSchraeg(p.mn, p.beta, p.z1, p.z2)))}.`,
+        `Zeile 4: richtig ist ${eq(l('a') + ' = ' + l('m_t') + ' · (z_1 + z_2) : 2 = ' + fmt(p.mn) + ' mm : cos ' + p.beta + '° · ' + (p.z1 + p.z2) + ' : 2 = ' + mm(aSchraeg(p.mn, p.beta, p.z1, p.z2)))}.`,
       ];
       return [`a) Falsch ist Zeile ${p.f + 1}.`, `b) ${r[p.f]}`, 'Regel: Zahnhöhen mit m_n, Durchmesser und Achsabstand mit m_t.'];
     },
@@ -267,7 +267,7 @@ const LISTE: Task[] = [
       return [
         `Formel: ${F.a}, umgestellt ${eq(l('m_t') + ' = 2 · a : (z_1 + z_2)')}`,
         `a) ${eq(l('m_t') + ' = 2 · ' + p.a + ' mm : ' + (p.z1 + p.z2) + ' = ' + mm(t, 3))}`,
-        `b) ${eq('cos β = ' + l('m_n') + ' : ' + l('m_t') + ' = ' + fmt(p.mn) + ' : ' + fmt(t, 3) + ' = ' + fmt(p.mn / t, 4))}, ${eq('β = ' + fmt(be, 2) + '°')}`,
+        `b) ${eq('cos β = ' + l('m_n') + ' : ' + l('m_t') + ' = ' + l('m_n') + ' · (z_1 + z_2) : (2 · a) = ' + fmt(p.mn) + ' · ' + (p.z1 + p.z2) + ' : ' + 2 * p.a)}, ${eq('β = ' + fmt(be, 2) + '°')} (mit dem Bruch rechnen, m_t nicht runden)`,
         `Kontrolle: Gerade Zähne gäben ${eq(l('a') + ' = ' + mm((p.mn * (p.z1 + p.z2)) / 2))}. Mit schrägen Zähnen wird der Abstand grösser.`,
       ];
     },
@@ -275,7 +275,7 @@ const LISTE: Task[] = [
 
   task({
     id: 'z41', karte: 'schraeg', stufe: 2, familie: 'waswaere', src: 'Kreativ · Was wäre wenn',
-    title: 'Was wäre, wenn β grösser wird?',
+    title: 'Was wäre, wenn β sich ändert?',
     gen: () => ({ gr: Math.random() < 0.5, beta: pick([10, 15, 20]) }),
     draw: (p) => B.abwicklung({ beta: p.beta, info: [p.gr ? `β wird grösser als ${p.beta}°` : `β wird kleiner als ${p.beta}°`] }),
     text: (p) => `Bei einem schrägverzahnten Stirnrad bleiben z und m_n gleich. Der Schrägungswinkel wird ${p.gr ? 'grösser' : 'kleiner'} als ${p.beta}°. Was stimmt?`,
@@ -327,7 +327,7 @@ const LISTE: Task[] = [
         `Formel (Innenverzahnung): ${eq(l('d_a') + ' = d − 2 · m')}, ${eq(l('d_f') + ' = d + 2 · (m + c)')}`,
         `a) ${eq(l('d') + ' = ' + fmt(p.m) + ' mm · ' + p.z + ' = ' + mm(r.d))}`,
         `b) ${eq(l('d_a') + ' = ' + mm(r.d) + ' − 2 · ' + fmt(p.m) + ' mm = ' + mm(r.da))}`,
-        `c) ${eq(l('d_f') + ' = ' + mm(r.d) + ' + 2 · (' + fmt(p.m) + ' + ' + fmt(p.cf * p.m, 3) + ') mm = ' + mm(r.df))}`,
+        `c) ${eq(l('d_f') + ' = ' + mm(r.d) + ' + 2 · (' + fmt(p.m) + ' + ' + fmt(p.cf * p.m, 5) + ') mm = ' + mm(r.df))}`,
         'Kontrolle: Beim Hohlrad ist d_a < d < d_f, beim Aussenrad umgekehrt.',
       ];
     },
@@ -337,7 +337,7 @@ const LISTE: Task[] = [
     id: 'z43', karte: 'kreise', stufe: 2, familie: 'rechnen', src: RB('173, 1. Beispiel'),
     title: 'Kopfspiel nach Buch: c = 0,167 · m',
     gen: buch({ z: 15, m: 1.5, cf: 0.167 }, () => ({ z: rng(14, 60, 1), m: pick([1, 1.25, 1.5, 2, 2.5, 3]), cf: pick([0.1, 0.167, 0.2, 0.3]) })),
-    draw: (p) => Z.zahn({ m: `m = ${fmt(p.m)} mm,  c = ${fmt(p.cf, 3)} · m`, c: 'c', h: 'h = ?', hf: 'h_f = ?' }),
+    draw: (p) => Z.zahn({ m: `c = ${fmt(p.cf, 3)} · m`, c: 'c', h: 'h = ?', hf: 'h_f = ?' }),
     text: (p) => `Ein aussenverzahntes Zahnrad hat z = ${p.z} Zähne und den Modul ${l('m = ' + mm(p.m))}. Das Kopfspiel ist hier c = ${fmt(p.cf, 3)} · m (nicht 0,25 · m). Berechne a) die Zahnfusshöhe h_f, b) die Zahnhöhe h, c) den Kopfkreisdurchmesser d_a, d) den Fusskreisdurchmesser d_f.`,
     asks: (p) => {
       const c = p.cf * p.m, d = p.m * p.z;
@@ -358,11 +358,11 @@ const LISTE: Task[] = [
       const c = p.cf * p.m, d = p.m * p.z;
       return [
         `Formel: ${eq(l('h_f') + ' = m + c')}, ${eq(l('h') + ' = 2 · m + c')}, ${eq(l('d_f') + ' = d − 2 · (m + c)')}`,
-        `${eq(l('c') + ' = ' + fmt(p.cf, 3) + ' · ' + fmt(p.m) + ' mm = ' + mm(c, 3))}`,
-        `a) ${eq(l('h_f') + ' = ' + fmt(p.m) + ' mm + ' + mm(c, 3) + ' = ' + mm(p.m + c, 3))}`,
-        `b) ${eq(l('h') + ' = 2 · ' + fmt(p.m) + ' mm + ' + mm(c, 3) + ' = ' + mm(2 * p.m + c, 3))}`,
+        `${eq(l('c') + ' = ' + fmt(p.cf, 3) + ' · ' + fmt(p.m) + ' mm = ' + mm(c, 5))}`,
+        `a) ${eq(l('h_f') + ' = ' + fmt(p.m) + ' mm + ' + mm(c, 5) + ' = ' + mm(p.m + c, 5))}`,
+        `b) ${eq(l('h') + ' = 2 · ' + fmt(p.m) + ' mm + ' + mm(c, 5) + ' = ' + mm(2 * p.m + c, 5))}`,
         `c) ${eq(l('d_a') + ' = ' + mm(d) + ' + 2 · ' + fmt(p.m) + ' mm = ' + mm(d + 2 * p.m))}`,
-        `d) ${eq(l('d_f') + ' = ' + mm(d) + ' − 2 · ' + mm(p.m + c, 3) + ' = ' + mm(d - 2 * (p.m + c)))}`,
+        `d) ${eq(l('d_f') + ' = ' + mm(d) + ' − 2 · ' + mm(p.m + c, 5) + ' = ' + mm(d - 2 * (p.m + c)))}`,
         'Buch: c = 0,1 · m bis 0,3 · m, häufig 0,167 · m (Fachkunde: h = 13/6 · m). Im Unterricht rechnen wir meist mit 0,25 · m.',
       ];
     },

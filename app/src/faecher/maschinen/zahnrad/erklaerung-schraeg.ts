@@ -10,7 +10,7 @@ import { hohlrad } from './mw/bilder';
 import { kopfkreis, umfang, ventilator, PROBETEST } from './probetest';
 import { AUFGABEN_RB, FRAESER, aSchraeg, innen, mt, schraeg } from './rb/aufgaben';
 import { abwicklung } from './rb/bilder';
-import { X, antwort, aussenInnen, dreieck, eingriffswinkel, liste, mm2, mm3, mmr, mmx, rz, schnitt, teilkreise, zl } from './erklaerung-bilder';
+import { X, antwort, aussenInnen, dreieck, eingriffswinkel, liste, mm2, mm3, modulVergleich, mmr, mmx, rz, schnitt, teilkreise, zl } from './erklaerung-bilder';
 
 const PI = Math.PI, G = PI / 180;
 const R = (id: string, p: unknown, i = 0) => antwort(AUFGABEN_RB, id)(p, i);
@@ -29,7 +29,7 @@ export const SCHRAEG: SchrittMap = {
       [gegGes(`z = ${p.z}, ${l('m_n = ' + mmx(p.mn))}, β = ${bt}, c = ${fmt(p.cf, 3)} · m_n`, `${l('m_t')}, ${l('p_t')}, ${l('d')}, ${l('d_a')}, ${l('d_f')}`), b],
       ['Es gibt zwei Schnitte. Senkrecht zum Zahn misst du p_n und m_n. Danach richtet sich der Fräser. In Umfangsrichtung schneidest du den Zahn schräg an, dort misst du mehr: p_t und m_t.', hebe(b, 'p_n', 'p_t = ?')],
       [`a) Im Dreieck ist ${l('m_t')} die lange Seite, ${l('m_n')} liegt am Winkel β an. Darum teilen: ${eq(l('m_t') + ` = m_n : cos β = ${mmx(p.mn)} : cos ${bt} = ${mm3(q.mt)}`)}`, rz(modulDreieck(p.beta, 'm_n', 'm_t', ['hyp']), `m_t = ${mmx(p.mn)} : cos ${bt} = ${mm3(q.mt)}`)],
-      [`b) Teilung im gleichen Schnitt: ${eq(l('p_t') + ` = π · m_t = π · ${mm3(q.mt)} = ${mm2(PI * r3(q.mt))}`)}`, rz(hebe(tausche(b, ['p_t = ?', 'p_t']), 'p_t'), `p_t = π · ${mm3(q.mt)} = ${mm2(PI * r3(q.mt))}`)],
+      [`b) Teilung im gleichen Schnitt: ${eq(l('p_t') + ` = π · m_t = π · ${mmx(p.mn)} : cos ${bt} = ${mm2(q.pt)}`)}`, rz(hebe(tausche(b, ['p_t = ?', 'p_t']), 'p_t'), `p_t = π · ${mmx(p.mn)} : cos ${bt} = ${mm2(q.pt)}`)],
       [`c) Der Teilkreis läuft um das Rad, also gilt ${l('m_t')}. Rechne mit dem ungerundeten Wert: ${eq(l('d') + ` = m_t · z = ${mmx(p.mn)} : cos ${bt} · ${p.z} = ${mm3(d)}`)}`, rz(wo(0), `d = ${mmx(p.mn)} : cos ${bt} · ${p.z}`, `d = ${mm3(d)}`)],
       [`d) Die Zahnhöhe macht der Fräser, also gilt ${l('m_n')}: ${eq(l('d_a') + ` = d + 2 · m_n = ${mm3(d)} + ${mmx(2 * p.mn)} = ${mm3(da)}`)}`, rz(schnitt({ da: mm3(da), d: mm3(d), ha: 'h_a = m_n', hi: 'a' }), `d_a = ${mm3(d)} + ${mmx(2 * p.mn)} = ${mm3(da)}`)],
       [`e) Kopfspiel ${eq(l('c') + ` = ${fmt(p.cf, 3)} · ${mmx(p.mn)} = ${mmx(c)}`)}. ${eq(l('d_f') + ` = d − 2 · (m_n + c) = ${mm3(d)} − 2 · ${mmx(p.mn + c)} = ${mm3(df)}`)}`, rz(schnitt({ df: mm3(df), d: mm3(d), hf: 'h_f = m_n + c', hi: 'f' }), `d_f = ${mm3(d)} − ${mmx(2 * (p.mn + c))} = ${mm3(df)}`)],
@@ -55,9 +55,9 @@ export const SCHRAEG: SchrittMap = {
       [gegGes(`β = ${bt}. Stufe 1: z_1 = ${p.z1}, z_2 = ${p.z2}, ${l('m_n1 = ' + mmx(p.mn1))}. Stufe 2: z_3 = ${p.z3}, z_4 = ${p.z4}, ${l('m_n2 = ' + mmx(p.mn2))}`, `${l('a_1')} und ${l('a_2')}`), b],
       ['Jede Stufe ist ein eigenes Radpaar mit eigenem Modul. Rechne sie getrennt. Der Achsabstand ist jeweils die halbe Summe der zwei Teilkreise.', teilkreise(p.z1, p.z2, { r1: 'd_1 : 2', r2: 'd_2 : 2', a: 'a_1', hi: true })],
       [`Teilkreise liegen im Stirnschnitt, also gilt ${l('m_t')}. ${eq(l('m_t1') + ` = m_n1 : cos β = ${mmx(p.mn1)} : cos ${bt} = ${mm3(t1)}`)}`, zl(modulDreieck(p.beta, 'm_n1', 'm_t1', ['hyp']), `m_t1 = ${mmx(p.mn1)} : cos ${bt} = ${mm3(t1)}`)],
-      [`a) ${eq(l('a_1') + ` = m_t1 · (z_1 + z_2) : 2 = ${mm3(t1)} · ${p.z1 + p.z2} : 2 ≈ ${mm2(a1)}`)}. Lass m_t1 im Rechner stehen und runde erst hier.`, rz(hebe(b, `z_1 = ${p.z1}`, `z_2 = ${p.z2}`), `${mmx(p.mn1)} : cos ${bt} · ${p.z1 + p.z2} : 2`, `a_1 = ${mm2(a1)}`)],
+      [`a) ${eq(l('a_1') + ` = m_t1 · (z_1 + z_2) : 2 = ${mmx(p.mn1)} : cos ${bt} · ${p.z1 + p.z2} : 2 = ${mm2(a1)}`)}. Lass m_t1 im Rechner stehen und runde erst hier.`, rz(hebe(b, `z_1 = ${p.z1}`, `z_2 = ${p.z2}`), `${mmx(p.mn1)} : cos ${bt} · ${p.z1 + p.z2} : 2`, `a_1 = ${mm2(a1)}`)],
       [`Stufe 2 hat einen anderen Modul: ${eq(l('m_t2') + ` = ${mmx(p.mn2)} : cos ${bt} = ${mm3(t2)}`)}`, zl(modulDreieck(p.beta, 'm_n2', 'm_t2', ['hyp']), `m_t2 = ${mmx(p.mn2)} : cos ${bt} = ${mm3(t2)}`)],
-      [`b) ${eq(l('a_2') + ` = m_t2 · (z_3 + z_4) : 2 = ${mm3(t2)} · ${p.z3 + p.z4} : 2 ≈ ${mm2(a2)}`)}`, rz(hebe(b, `z_3 = ${p.z3}`, `z_4 = ${p.z4}`), `${mmx(p.mn2)} : cos ${bt} · ${p.z3 + p.z4} : 2`, `a_2 = ${mm2(a2)}`)],
+      [`b) ${eq(l('a_2') + ` = m_t2 · (z_3 + z_4) : 2 = ${mmx(p.mn2)} : cos ${bt} · ${p.z3 + p.z4} : 2 = ${mm2(a2)}`)}`, rz(hebe(b, `z_3 = ${p.z3}`, `z_4 = ${p.z4}`), `${mmx(p.mn2)} : cos ${bt} · ${p.z3 + p.z4} : 2`, `a_2 = ${mm2(a2)}`)],
       [`Kontrolle: Mit geraden Zähnen wären es ${mmx((p.mn1 * (p.z1 + p.z2)) / 2)} und ${mmx((p.mn2 * (p.z3 + p.z4)) / 2)}. Schräge Zähne brauchen bei ${bt} nur ${fmt((1 / Math.cos(p.beta * G) - 1) * 100, 1)} % mehr. Beide Werte passen.`, liste('Achsabstand in mm', [['Stufe 1', `gerade ${X((p.mn1 * (p.z1 + p.z2)) / 2)}, schräg ${fmt(a1, 2)}`], ['Stufe 2', `gerade ${X((p.mn2 * (p.z3 + p.z4)) / 2)}, schräg ${fmt(a2, 2)}`]], -1, 150)],
     ]);
   },
@@ -69,15 +69,15 @@ export const SCHRAEG: SchrittMap = {
       [`Stirnmodul: ${eq(l('m_t') + ` = m_n : cos β = ${mmx(p.mn)} : cos ${bt} = ${mm3(q.mt)}`)}`, zl(modulDreieck(p.beta, 'm_n', 'm_t', ['hyp']), `m_t = ${mmx(p.mn)} : cos ${bt} = ${mm3(q.mt)}`)],
       [`a) Ritzel: ${eq(l('d_1') + ` = m_t · z_1 = ${mmx(p.mn)} : cos ${bt} · ${p.z1} = ${mm3(d1)}`)}. Zwei Köpfe dazu: ${eq(l('d_a1') + ` = ${mm3(d1)} + ${mmx(2 * p.mn)} = ${mm3(d1 + 2 * p.mn)}`)}`, rz(schnitt({ da: 'd_a1', d: `d_1 = ${mm3(d1)}`, ha: 'h_a = m_n', hi: 'a' }), `d_a1 = ${mm3(d1)} + ${mmx(2 * p.mn)}`, `d_a1 = ${mm3(d1 + 2 * p.mn)}`)],
       [`b) Rad: ${eq(l('d_2') + ` = ${mmx(p.mn)} : cos ${bt} · ${p.z2} = ${mm3(d2)}`)}, ${eq(l('d_a2') + ` = ${mm3(d2)} + ${mmx(2 * p.mn)} = ${mm3(d2 + 2 * p.mn)}`)}`, rz(schnitt({ da: 'd_a2', d: `d_2 = ${mm3(d2)}`, ha: 'h_a = m_n', hi: 'a' }), `d_a2 = ${mm3(d2)} + ${mmx(2 * p.mn)}`, `d_a2 = ${mm3(d2 + 2 * p.mn)}`)],
-      [`c) Die Stirnteilung misst man rund ums Rad: ${eq(l('p_t') + ` = π · m_t = π · ${mm3(q.mt)} = ${mm2(PI * r3(q.mt))}`)}`, rz(hebe(() => abwicklung({ beta: p.beta }), 'p_t'), `p_t = π · ${mm3(q.mt)} = ${mm2(PI * r3(q.mt))}`)],
+      [`c) Die Stirnteilung misst man rund ums Rad: ${eq(l('p_t') + ` = π · m_t = π · ${mmx(p.mn)} : cos ${bt} = ${mm2(q.pt)}`)}`, rz(hebe(() => abwicklung({ beta: p.beta }), 'p_t'), `p_t = π · ${mmx(p.mn)} : cos ${bt} = ${mm2(q.pt)}`)],
       [`d) Die Zahnhöhe gehört zum Zahn: ${eq(l('h') + ` = 2 · m_n + c = ${mmx(2 * p.mn)} + ${mmx(c)} = ${mmr(2 * p.mn + c)}`)}. Sie ist bei beiden Rädern gleich.`, rz(schnitt({ d: 'd', ha: 'h_a = m_n', hf: 'h_f = m_n + c', hi: 'af' }), `h = ${mmx(2 * p.mn)} + ${mmx(c)} = ${mmx(2 * p.mn + c)}`)],
       [`Kontrolle: Die Teilkreise müssen sich wie die Zähnezahlen verhalten. ${eq(`${fmt(d2, 3)} : ${fmt(d1, 3)} = ${fmt(d2 / d1, 3)}`)} und ${eq(`${p.z2} : ${p.z1} = ${fmt(p.z2 / p.z1, 3)}`)}. Stimmt.`, zl(teilkreise(p.z1, p.z2, { r1: 'd_1 : 2', r2: 'd_2 : 2' }), `d_2 : d_1 = z_2 : z_1 = ${fmt(p.z2 / p.z1, 3)}`)],
     ]);
   },
   z39: (p) => {
     const t = mt(p.mn, p.beta), d1 = t * p.z1, S = p.z1 + p.z2, a = aSchraeg(p.mn, p.beta, p.z1, p.z2), bt = `${p.beta}°`, F = p.f as number;
-    const u = (i: number) => (i === F ? 'Diese Zeile ist <b>falsch</b>.' : 'Diese Zeile stimmt.'), z = (i: number) => (i === F ? 'falsch' : 'stimmt');
-    const T = (n: number): Bild => liste('Prüfen: m_n oder m_t?', (['m_t = m_n : cos β', 'd_1 = m_t · z_1', 'd_a1 = d_1 + 2 · m_n', 'a = m_t · (z_1 + z_2) : 2'].map((x, i) => [`Zeile ${i + 1}`, i < n ? `${x}   ${z(i)}` : '?']) as [string, string][]), n < 5 ? n - 1 : F, 120);
+    const u = (i: number) => (i === F ? 'Diese Zeile ist <b>falsch</b>.' : 'Diese Zeile stimmt.'), z = (i: number) => (i === F ? 'falsch, richtig' : 'stimmt');
+    const T = (n: number): Bild => liste('Prüfen: m_n oder m_t?', (['m_t = m_n : cos β', 'd_1 = m_t · z_1', 'd_a1 = d_1 + 2 · m_n', 'a = m_t · (z_1 + z_2) : 2'].map((x, i) => [`Zeile ${i + 1}`, i < n ? (i === F ? `falsch, richtig: ${x}` : `${x}   stimmt`) : '?']) as [string, string][]), n < 5 ? n - 1 : F, 120);
     const wert = [`${eq(l('m_t') + ` = ${mmx(p.mn)} : cos ${bt} = ${mm3(t)}`)}. Er muss grösser sein als m_n.`, `${eq(l('d_1') + ` = ${mmx(p.mn)} : cos ${bt} · ${p.z1} = ${mm2(d1)}`)}`, `${eq(l('d_a1') + ` = ${mm2(d1)} + ${mmx(2 * p.mn)} = ${mm2(d1 + 2 * p.mn)}`)}`, `${eq(l('a') + ` = ${mmx(p.mn)} : cos ${bt} · ${S} : 2 = ${mm2(a)}`)}`];
     const res = [mm3(t), mm2(d1), mm2(d1 + 2 * p.mn), mm2(a)][F];
     return E([
@@ -98,15 +98,15 @@ export const SCHRAEG: SchrittMap = {
       [`a) ${eq(l('m_t') + ` = 2 · ${p.a} mm : ${S} = ${mm3(t)}`)}. Er ist grösser als m_n, so muss es sein.`, rz(b, `m_t = ${2 * p.a} mm : ${S}`, `m_t = ${mm3(t)}`)],
       [`Jetzt sind zwei Seiten im Dreieck bekannt: ${l('m_n')} liegt am Winkel an, ${l('m_t')} ist die lange Seite. Also ${eq('cos β = ' + l('m_n') + ' : ' + l('m_t'))}`, zl(modulDreieck(be, `m_n = ${mmx(p.mn)}`, 'm_t', ['an', 'hyp']), 'cos β = m_n : m_t')],
       [`b) Setz m_t als Bruch ein, dann geht beim Runden nichts verloren: ${eq(`cos β = ${fmt(p.mn)} · ${S} : ${2 * p.a}`)}. Mit cos⁻¹: ${eq(`β = ${fmt(be, 2)}°`)}`, rz(modulDreieck(be, 'm_n', 'm_t'), `β = cos⁻¹(${fmt(p.mn * S, 2)} : ${2 * p.a})`, `β = ${fmt(be, 2)}°`)],
-      [`Kontrolle rückwärts: ${eq(l('a') + ` = ${mmx(p.mn)} : cos ${fmt(be, 2)}° · ${S} : 2 = ${fmt((p.mn / Math.cos(+be.toFixed(2) * G)) * S / 2, 1)} mm`)}. Das Mass passt. Üblich sind 8° bis 25°, auch das stimmt.`, zl(tausche(b, [/β = \?/, `m_n = ${fmt(p.mn)} mm, β = ${fmt(be, 2)}°`]), `${mmx(g)} : cos ${fmt(be, 2)}° ≈ ${p.a} mm`)],
+      [`Kontrolle rückwärts: ${eq(l('a') + ` = ${mmx(p.mn)} : cos ${fmt(be, 2)}° · ${S} : 2 = ${fmt((p.mn / Math.cos(+be.toFixed(2) * G)) * S / 2, 1)} mm`)}. Das Mass passt.`, zl(tausche(b, [/β = \?/, `m_n = ${fmt(p.mn)} mm, β = ${fmt(be, 2)}°`]), `${mmx(g)} : cos ${fmt(be, 2)}° ≈ ${p.a} mm`)],
     ], { falle: 'Mit gerundetem m_t weiterrechnen. Der Cosinus reagiert bei kleinen Winkeln stark, β wird ungenau.' });
   },
   z41: (p) => {
-    const k = p.gr ? 'grösser' : 'kleiner', g = p.gr ? 'kleiner' : 'grösser', b2 = p.gr ? p.beta + 10 : Math.max(8, p.beta - 7), z = (b: number, t: string): Bild => () => abwicklung({ beta: b, info: [t] });
+    const k = p.gr ? 'grösser' : 'kleiner', g = p.gr ? 'kleiner' : 'grösser', z = (b: number, t: string): Bild => () => abwicklung({ beta: b, info: [t] });
     return E([
       ['Teile die Grössen in zwei Gruppen. Was hängt am Fräser, was am Umfang des Rads? Nur eine Gruppe spürt den Winkel β.', z(p.beta, `β = ${p.beta}°`)],
       ['Gruppe Fräser: m_n, p_n, h_a, h_f, h und c. Der Fräser bleibt derselbe. Also ändert sich hier nichts.', hebe(z(p.beta, 'senkrecht zum Zahn: bleibt gleich'), 'p_n')],
-      [`Gruppe Umfang: ${eq(l('m_t') + ' = m_n : cos β')}. Wird β ${k}, wird cos β ${g}. Durch eine ${p.gr ? 'kleinere' : 'grössere'} Zahl geteilt gibt es ${p.gr ? 'mehr' : 'weniger'}: m_t wird ${k}.`, hebe(z(b2, `Beispiel: β = ${b2}°`), 'p_t', 'β')],
+      [`Gruppe Umfang: ${eq(l('m_t') + ' = m_n : cos β')}. Wird β ${k}, wird cos β ${g}. Durch eine ${p.gr ? 'kleinere' : 'grössere'} Zahl geteilt gibt es ${p.gr ? 'mehr' : 'weniger'}: m_t wird ${k}.`, modulVergleich(p.gr ? 'gross' : 'klein')],
       [`${eq(l('d') + ' = m_t · z')}: z bleibt gleich, m_t wird ${k}. Darum stimmt: ${R('z41', p)}`, liste(`β wird ${k}`, [['m_t, p_t, d, d_a, a', `werden ${k}`], ['m_n, p_n, h, c', 'bleiben gleich']], 0)],
       [`Die Zahnhöhe täuscht. Das ganze Rad wird zwar ${k}, der Zahn aber nicht: ${eq(l('h') + ' = 2 · m_n + c')} enthält kein β.`, schnitt({ d: `d wird ${k}`, ha: 'h_a = m_n', hf: 'h_f = m_n + c', hi: 'af' })],
     ]);
@@ -123,7 +123,7 @@ export const SCHRAEG: SchrittMap = {
     ], { falle: 'Mit den Formeln vom Aussenrad rechnen. Beim Hohlrad kehren sich Plus und Minus um.' });
   },
   z43: (p) => {
-    const m = p.m, c = p.cf * m, d = m * p.z, hf = m + c, da = d + 2 * m, df = d - 2 * hf, k = `m = ${fmt(m)} mm,  c = ${fmt(p.cf, 3)} · m`;
+    const m = p.m, c = p.cf * m, d = m * p.z, hf = m + c, da = d + 2 * m, df = d - 2 * hf, k = `c = ${fmt(p.cf, 3)} · m`;
     const b = (o: object = {}): Bild => () => Z.zahn({ m: k, c: 'c', h: 'h = ?', hf: 'h_f = ?', ...o });
     return E([
       [gegGes(`z = ${p.z}, ${l('m = ' + mmx(m))}, c = ${fmt(p.cf, 3)} · m`, `${l('h_f')}, ${l('h')}, ${l('d_a')}, ${l('d_f')}`), hebe(b(), k)],
@@ -139,7 +139,7 @@ export const SCHRAEG: SchrittMap = {
     const Q = FRAESER.map(([n, a, b]): [string, string] => [`Nr. ${n}`, b === Infinity ? `ab ${a} bis Zahnstange` : `${a} bis ${b} Zähne`]), w = PI * p.m, [, lo, hi] = FRAESER[p.nr - 1];
     return E([
       [gegGes(`z = ${p.z}, ${l('m = ' + mmx(p.m))}, Satz mit 8 Fräsern`, `Fräser-Nr. und Teilung ${l('p')}`), hebe(() => Z.rad({ z: p.z }, { z: `z = ${p.z}`, m: `m = ${fmt(p.m)} mm` }), `z = ${p.z}`)],
-      ['Der Scheibenfräser hat genau die Form der Zahnlücke. Bei wenig Zähnen ist die Flanke stark gekrümmt, bei vielen fast gerade. Darum gibt es pro Modul mehrere Nummern.', liste('Fräser und Zähnezahl', Q, -1, 130)],
+      ['Der Scheibenfräser hat die Form der Zahnlücke. Bei wenig Zähnen ist die Flanke stark gekrümmt, bei vielen fast gerade. Darum gibt es pro Modul mehrere Nummern.', liste('Fräser und Zähnezahl', Q, -1, 130)],
       [`a) Suche die Zeile, in der ${p.z} liegt: ${lo} bis ${hi} Zähne. Das ist ${R('z44', p, 0)}. Die Nummer hat nichts mit dem Modul zu tun, den wählst du mit dem Satz.`, liste('Fräser und Zähnezahl', Q, p.nr - 1, 130)],
       [`b) Die Teilung hängt nur vom Modul ab: ${eq(l('p') + ` = π · m = π · ${mmx(p.m)} = ${mm3(w)}`)}`, rz(() => Z.zahn({ p: `p = ${mm3(w)}`, m: `m = ${fmt(p.m)} mm` }), `p = π · ${mmx(p.m)}`, `p = ${mm3(w)}`)],
       [`Kontrolle: Zahn und Lücke sind auf dem Teilkreis gleich breit, also je ${eq(`${mm3(w)} : 2 = ${mm3(w / 2)}`)}. Das ist gut das Anderthalbfache von m = ${mmx(p.m)}. Das passt zum Bild.`, zl(() => Z.zahn({ p: `p = ${mm3(w)}`, m: `m = ${fmt(p.m)} mm` }), `Zahn + Lücke = 2 · ${mm3(w / 2)}`)],

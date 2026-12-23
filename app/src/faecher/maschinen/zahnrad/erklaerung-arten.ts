@@ -48,7 +48,7 @@ const NAHE: Record<Verz, [Verz, string]> = {
   pfeil: ['doppel', 'So sähe ein doppelschrägverzahntes Rad aus. Der Unterschied ist die Rille in der Mitte. Sie fehlt bei der Pfeilverzahnung.'],
   doppel: ['pfeil', 'So sähe ein pfeilverzahntes Rad aus. Dort stossen die Hälften direkt zusammen. Die Rille fehlt.'],
 };
-const kr = (a: Verz, o: Parameters<typeof B.verzahnung>[1] = {}): Bild => () => B.verzahnung(a, { kraefte: true, ...o });
+const kr = (a: Verz, o: Parameters<typeof B.verzahnung>[1] = {}): Bild => () => B.verzahnung(a, { kraefte: true, fu: 'F_u', fa: 'F_a', ...o });
 
 // ---------- Kegelräder ----------
 const KG: Record<Kegel, string> = {
@@ -130,11 +130,11 @@ export const ARTEN_SCHRITTE: SchrittMap = {
     const i = p.r.indexOf('schraeg'), b = () => B.zweiRaeder(p.r);
     return E([
       ['Zähnezahl und Drehzahl sind gleich. Der einzige Unterschied ist die Richtung der Zahnlinien. Suche das Rad mit den schrägen Zähnen.', b],
-      ['Gerade Zähne: Die ganze Zahnbreite trifft auf einmal auf. In der Eingriffszone trägt nur ein Zahn. Die Last springt von Zahn zu Zahn.', eingriffsfeld('gerade', 'gerade')],
+      ['Gerade Zähne: Die ganze Zahnbreite trifft auf einmal auf. In der Eingriffszone trägt zeitweise nur ein Zahn. Die Last springt von Zahn zu Zahn.', eingriffsfeld('gerade', 'gerade')],
       ['Schräge Zähne: Jeder Zahn gleitet von einer Seite her in die Zone. Bevor einer austritt, tragen schon die nächsten.', eingriffsfeld('schraeg', 'schräg')],
       [`a) Ruhiger läuft das schräg verzahnte Rad, also Rad ${'AB'[i]}. b) Der Grund: ${R('z25', p, 1)}`, hebe(b, 'AB'[i])],
       [`c) Umsonst ist das nicht. Die schräge Flanke drückt auch längs der Welle: ${R('z25', p, 2)}`, kr('schraeg')],
-      ['Ein Schlupf ist nicht der Preis. Auch schräge Zähne greifen formschlüssig, die Drehzahl bleibt genau. Mehr Last bekommt nur das Lager.', zl(kr('schraeg'), 'waagrechter Pfeil: Axialkraft auf das Lager')],
+      ['Ein Schlupf ist nicht der Preis. Auch schräge Zähne greifen formschlüssig, die Drehzahl bleibt genau. Mehr Last bekommt nur das Lager.', zl(kr('schraeg'), 'F_a: Axialkraft auf das Lager')],
     ]);
   },
   z26: (p) => {
@@ -183,8 +183,8 @@ export const ARTEN_SCHRITTE: SchrittMap = {
     return E([
       [gegGes(`Mindestmodul ${l(mm2(p.min))}, z = ${p.z}, Tabelle mit den Sprüngen`, `genormter Modul ${l('m')} und ${l('d')}`), b],
       [`Suche die Spalte, in der ${mm2(p.min)} liegt. Das ist der Bereich ${fmt(p.a)} bis ${fmt(p.b)} mm. Der Sprung ist hier ${fmt(p.sp)} mm.`, hebe(b, h, String(B.REIHE[i][2]).replace('.', ','))],
-      [`Zähle von ${fmt(p.a)} aus in Sprüngen von ${fmt(p.sp)}. So kommst du auf ${fmt(u, 2)} und dann auf ${fmt(p.m, 2)}. Der verlangte Wert liegt dazwischen.`, modulStrahl({ min: p.min, m: p.m, sp: p.sp })],
-      [`a) «Mindestens» heisst: nach oben gehen. Also ${eq(l(`m = ${mm2(p.m)}`))}. ${fmt(u, 2)} mm wäre zu schwach. Für ${fmt(p.min, 2)} mm gibt es keinen Fräser.`, modulStrahl({ min: p.min, m: p.m, sp: p.sp, wahl: true })],
+      [`Zähle von ${fmt(p.a)} aus in Sprüngen von ${fmt(p.sp)}. ${u - p.a < 1e-9 ? `Schon der erste Sprung führt auf ${fmt(p.m, 2)}.` : `So kommst du auf ${fmt(u, 2)} und dann auf ${fmt(p.m, 2)}.`} Der verlangte Wert liegt zwischen ${fmt(u, 2)} und ${fmt(p.m, 2)}.`, modulStrahl({ min: p.min, m: p.m, sp: p.sp, von: p.a, bis: p.b })],
+      [`a) «Mindestens» heisst: nach oben gehen. Also ${eq(l(`m = ${mm2(p.m)}`))}. ${fmt(u, 2)} mm wäre zu schwach. Für ${fmt(p.min, 2)} mm gibt es keinen Fräser.`, modulStrahl({ min: p.min, m: p.m, sp: p.sp, von: p.a, bis: p.b, wahl: true })],
       [`b) Rechne mit dem gewählten Modul weiter: ${eq(l('d') + ` = m · z = ${mmx(p.m)} · ${p.z} = ${mmx(d)}`)}`, rz(stuecke({ n: p.z, d: 'd = ?', m: `m = ${mmx(p.m)}`, unten: `${p.z} Stücke` }), `d = ${mmx(p.m)} · ${p.z}`, `d = ${mmx(d)}`)],
       [`Kontrolle: Mit dem Mindestmodul wären es ${eq(`${mmx(p.min)} · ${p.z} = ${mmx(p.min * p.z)}`)}. Das Rad wird etwas grösser als nötig, also auch stärker. So soll es sein.`, stuecke({ n: p.z, d: `d = ${mmx(d)}`, m: `m = ${mmx(p.m)}`, unten: `nötig: ${mmx(p.min * p.z)}` })],
     ]);
