@@ -27,9 +27,9 @@ export const einbau = (R: number) => KR.e + KR.l + R;
 export const rippeInnen = (A: number) => A - 2 * 3 - 2 * 0.5;
 export const nahtEnde = (h: { v: number; n: number; l: number; e: number }) => h.v + h.n * h.l + (h.n - 1) * h.e;
 
-export const PROZ: Record<string, string> = { 11: 'Lichtbogenschweissen ohne Gasschutz', 12: 'Unterpulverschweissen', 13: 'Metall-Schutzgasschweissen', 14: 'Wolfram-Schutzgasschweissen' };
+export const PROZ: Record<string, string> = { 11: 'Metall-Lichtbogenschweissen ohne Gasschutz', 12: 'Unterpulverschweissen', 13: 'Metall-Schutzgasschweissen', 14: 'Wolfram-Schutzgasschweissen' };
 export const angaben = (proz: string, druck: number) => ['Schweisssymbole ISO 2553', `Schweissverfahren ISO 4063-${proz}`, 'Schweiss-Allgemeintoleranzen ISO 13920-BF', 'Tolerierung ISO 8015', `Betriebsdruck ${druck} bar`];
-export const TEILNAME: Record<TeilId, string> = { rohr: 'Rohrbogen', flansch: 'Flansch', rippe: 'Rippe', muffe: 'Muffe mit Innengewinde', stuetze: 'Stütze', fuss: 'Fussplatte' };
+export const TEILNAME: Record<TeilId, string> = { rohr: 'Rohrbogen', flansch: 'Flansch', rippe: 'Rippe', muffe: 'Muffe', stuetze: 'Stütze', fuss: 'Fussplatte' };
 const HINWEIS: Record<TeilId, string> = {
   rohr: 'Der Rohrbogen ist das gebogene Teil mit zwei dünnen Wänden.', flansch: 'Der Flansch ist der Ring mit den Schraubenlöchern.', rippe: 'Rippen sind die Bleche mit den Schrägen zwischen Rohr und Flansch.',
   muffe: 'Die Muffe sitzt links in der Rohrwand und hat ein Gewinde.', stuetze: 'Die Stütze ist das senkrechte Blech unter dem Rohr.', fuss: 'Die Fussplatte liegt ganz unten.',
@@ -171,7 +171,7 @@ export const SCHWEISSEN_TASKS: Task[] = [
   }),
 
   task({
-    id: 'mzs5', karte: 'schweissen', stufe: 2, familie: 'bild', title: 'Muffe: HV-Naht und Rechtwinkligkeit', src: src('544'),
+    id: 'mzs5', karte: 'schweissen', stufe: 2, familie: 'bild', title: 'Muffe: Schweissangabe und Toleranzrahmen', src: src('544'),
     gen: () => ({ d: pick([40, 44]), tol: pick(['0,3', '0,5', '0,8']), o: os(5) }),
     draw: (p) => muffe({ d: p.d, l: fmt(umfang(p.d), 0), tol: p.tol }),
     text: () => 'Die Muffe sitzt in einer Öffnung der Rohrwand. Lies die Schweissangabe unten und den Toleranzrahmen links.',
@@ -384,7 +384,7 @@ export const SCHWEISSEN_TASKS: Task[] = [
   task({
     id: 'mzs12', karte: 'schweissen', stufe: 2, familie: 'bild', title: 'Flansch und Rohr: Kanten ergänzen', src: src('544'),
     gen: () => ({}),
-    text: () => 'Flansch und Rohr im Schnitt, noch ohne Nähte. Über der offenen Bohrung <b>fehlen zwei Kanten</b>. Tippe je zwei Punkte an.',
+    text: () => 'Flansch und Rohr im Schnitt, noch ohne Nähte. Die Schweissfuge ist weggelassen. Über der offenen Bohrung <b>fehlen zwei Kanten</b>. Tippe je zwei Punkte an.',
     asks: () => {
       const { xb, xi, xa, yt, y0, yu, yb } = KANTE, L = (d: number) => 320 - d, R = (d: number) => 320 + d;
       return [{
@@ -444,7 +444,7 @@ export const SCHWEISSEN_TASKS: Task[] = [
     id: 'mzs14', karte: 'schweissen', stufe: 3, familie: 'begruenden', title: 'In welcher Reihenfolge wird geschweisst?', src: `${src('544')}, eigene Überlegung zur Fertigung`,
     gen: () => ({ D: pick([90, 100, 110]), o: os(4) }),
     draw: (p) => flansch({ D: p.D, rippen: true, nummern: true }),
-    text: () => 'Die Rohrnähte zwischen Rohr (1) und Flansch (2) laufen ringsum. Die Rippen (3) sitzen darüber. <b>Annahme:</b> Die Dichtflächen haben eine Zugabe und werden noch gefräst oder gedreht.',
+    text: () => 'Die Rohrnähte zwischen Rohr (1) und Flansch (2) laufen ringsum. Die Rippen (3) sitzen in der Ecke darunter. <b>Annahme:</b> Die Dichtflächen haben eine Zugabe und werden noch gefräst oder gedreht.',
     asks: (p) => [
       wahl('a) Was machst du zuerst?', p.o[0], 'Teile ausrichten und heften', [
         ['Rippen fertig anschweissen', 'Dann ist die Rohrnaht verdeckt, und die Lage ist noch nicht gesichert.'],
@@ -455,10 +455,10 @@ export const SCHWEISSEN_TASKS: Task[] = [
         ['heften, Dichtflächen, Rohrnähte, Rippen', 'Beim Schweissen verzieht sich der Flansch. Die fertige Dichtfläche wäre wieder krumm.'],
         ['Dichtflächen, heften, Rippen, Rohrnähte', 'Die Dichtfläche verzieht sich, und die Rippen verdecken die Rohrnaht.'],
       ]),
-      wahl('c) Woran siehst du auf der Zeichnung, dass die Rohrnaht vor den Rippen kommt?', p.o[2], 'an der Schräge in der inneren Ecke der Rippe', [
-        ['an der Nummer der Rippe in der Stückliste', 'Die Positionsnummer sagt nichts über die Reihenfolge.'],
-        ['an der fehlenden Schraffur in der Rippe', 'Die Schraffur fehlt, weil die Rippe längs getroffen ist.'],
-        ['an der schwarzen Füllung der Nähte', 'Alle Nähte sind im Schnitt schwarz, egal wann sie entstehen.'],
+      wahl('c) Welches Merkmal der Zeichnung zeigt dir einen Teil der Reihenfolge?', p.o[2], 'die Schräge in der inneren Ecke der Rippe', [
+        ['die Nummer der Rippe in der Stückliste', 'Die Positionsnummer sagt nichts über die Reihenfolge.'],
+        ['die fehlende Schraffur in der Rippe', 'Die Schraffur fehlt, weil die Rippe längs getroffen ist.'],
+        ['die schwarze Füllung der Nähte', 'Alle Nähte sind im Schnitt schwarz, egal wann sie entstehen.'],
       ]),
       wahl('d) Wie schweisst du die Rippen, damit wenig Verzug entsteht?', p.o[3], 'abwechselnd auf gegenüberliegenden Seiten', [
         ['der Reihe nach rund um das Rohr herum', 'So zieht die Wärme immer auf die gleiche Seite. Der Flansch wird schief.'],

@@ -29,7 +29,7 @@ export const SCHWEISSEN_SCHRITTE: SchrittMap = {
     return E([
       [gegGes('Schnitt mit Positionsnummern, Anzahl in Klammern', 'Name und Menge der Teile'), b()],
       [`Folge der Hinweislinie von Position ${p.nr[p.ziel]} bis zum Punkt. Der Punkt liegt in der Fläche des Teils. Es ist: ${TEILNAME[p.ziel as TeilId]}.`, b(p.ziel)],
-      [`Rippen: oben 3, rechts ${p.n2}. ${eq(`n = 3 + ${p.n2} = ${3 + p.n2}`)} In der Stückliste steht nur eine Zeile mit der Summe.`, mitZeilen(b('rippe'), [`n = 3 + ${p.n2} = ${3 + p.n2}`], { resultat: true })],
+      [`Rippen: oben 3, rechts ${p.n2}. ${eq(`n = 3 + ${p.n2} = ${3 + p.n2}`)}. In der Stückliste steht nur eine Zeile mit der Summe.`, mitZeilen(b('rippe'), [`n = 3 + ${p.n2} = ${3 + p.n2}`], { resultat: true })],
       ['Flansche: oben einer, rechts einer. Beide sind gleich. Position 2 hat die Menge 2.', b('flansch')],
       [`Alle Teile: 1 Rohrbogen, 2 Flansche, ${3 + p.n2} Rippen, dazu Muffe, Stütze und Fussplatte. ${eq(`1 + 2 + ${3 + p.n2} + 3 = ${9 + p.n2}`)}`, () => liste({ nr: p.nr, n2: p.n2 })],
       ['Gleiche Form, gleiche Masse und gleicher Werkstoff geben die gleiche Nummer. Der Einbauort spielt keine Rolle.', () => liste({ nr: p.nr, n2: p.n2, hervorTeil: 'rippe' })],
@@ -77,7 +77,7 @@ export const SCHWEISSEN_SCHRITTE: SchrittMap = {
       [H ? 'Die linke Kante ist gerade, nur die rechte ist schräg. Das Symbol hat einen senkrechten Strich. Es ist eine Halb-Naht.' : 'Beide Kanten sind schräg. Das Symbol hat zwei schräge Striche.', dazu(b, H ? strich(318, 60, 318, 160 - (Y ? (p.c / p.t) * 100 : 0)) : kreis(320, 90, 48))],
       [Y ? 'Unten bleibt ein gerades Stück ohne Naht. Das ist der Steg. Auch das Symbol hat unten einen Steg.' : 'Die Naht geht bis zur Unterseite. Einen Steg gibt es nicht. Auch das Symbol läuft bis zur Linie.', dazu(b, kreis(320, 145, 24))],
       [`Das passende Symbol gehört zur ${p.art === 'V' ? 'V' : p.art === 'HV' ? 'HV' : p.art === 'Y' ? 'Y' : 'HY'}-Naht.`, f({ richtig: p.art })],
-      [Y ? `Nahtdicke von der Oberfläche bis zum Steg: ${eq(`s = ${p.t} mm − ${p.c} mm = ${s} mm`)} Auf der Zeichnung steht diese Zahl links vom Symbol.` : `Die Naht ist so dick wie das Blech: ${eq(`s = t = ${s} mm`)}`, f({ richtig: p.art, zeigeS: `s = ${s}` })],
+      [Y ? `Nahtdicke von der Oberfläche bis zum Steg: ${eq(`s = ${p.t} mm − ${p.c} mm = ${s} mm`)}. Auf der Zeichnung steht diese Zahl links vom Symbol.` : `Die Naht ist so dick wie das Blech: ${eq(`s = t = ${s} mm`)}`, f({ richtig: p.art, zeigeS: `s = ${s}` })],
       ['Fehlt die Zahl links, gilt bei Stumpfnähten: ganz durchschweissen.', mitZeilen(f({ richtig: p.art, zeigeS: `s = ${s}` }), ['keine Zahl links: durchschweissen'])],
     ]);
   },
@@ -101,7 +101,7 @@ export const SCHWEISSEN_SCHRITTE: SchrittMap = {
       [`Der Bogen ist ein Teil des ganzen Kreises, nämlich ${p.alpha}° von 360°.`, hebe(b, `${p.alpha}°`)],
       [`a) Einsetzen: ${eq(`${L_('L_B')} = 2 · π · ${p.R} mm · ${p.alpha}° : 360° = ${fmt(B, 1)} mm`)}`, mitZeilen(v('bogen'), [`L_B = ${fmt(B, 1)} mm`], { resultat: true })],
       [`b) Gerade Stücke dazu: ${eq(`${L_('L')} = ${p.l1} + ${fmt(B, 1)} + ${p.l2} = ${fmt(L, 1)} mm`)}`, mitZeilen(v('bogen'), [`L = ${p.l1} + ${fmt(B, 1)} + ${p.l2} = ${fmt(L, 1)} mm`], { resultat: true })],
-      [`c) Mit Sägeschnitt braucht ein Stück ${fmt(L + 10, 1)} mm. ${eq(`6000 : ${fmt(L + 10, 1)} = ${fmt(6000 / (L + 10), 2)}`)} Abrunden: ${n} Stück.`, mitZeilen(v(), [`6000 : ${fmt(L + 10, 1)} = ${fmt(6000 / (L + 10), 2)}`, `${n} Stück`], { resultat: true })],
+      [`c) Mit Sägeschnitt braucht ein Stück ${fmt(L + 10, 1)} mm. ${eq(`6000 : ${fmt(L + 10, 1)} = ${fmt(6000 / (L + 10), 2)}`)}. Abrunden: ${n} Stück.`, mitZeilen(v(), [`6000 : ${fmt(L + 10, 1)} = ${fmt(6000 / (L + 10), 2)}`, `${n} Stück`], { resultat: true })],
       ['d) R und Winkel legen den Bogen schon fest. Die Bogenlänge ist darum ein Hilfsmass und steht in Klammern.', hebe(v(), `(${fmt(B, 1)})`)],
     ]);
   },
@@ -157,7 +157,7 @@ export const SCHWEISSEN_SCHRITTE: SchrittMap = {
       [`a) Von aussen nach innen: zwei Bleche und zwei Spalte abziehen. ${eq(`${p.A} − 2 · 3 − 2 · 0,5 = ${Lr} mm`)}`, mitZeilen(hebe(b, `(${p.A})`), [`${p.A} − 6 − 1 = ${Lr} mm`], { resultat: true })],
       [`Lies ${a}: ${p.n} Nähte, jede ${p.l} mm lang. In der Klammer steht der Abstand ${p.e} mm.`, hebe(b, a)],
       [`b) Zwischen ${p.n} Nähten ${p.n === 2 ? 'liegt 1 Abstand' : `liegen ${p.n - 1} Abstände`}. ${eq(`${L_('E')} = ${p.v} + ${p.n} · ${p.l} + ${p.n - 1} · ${p.e} = ${En} mm`)}`, mitZeilen(v, [`E = ${p.v} + ${p.n * p.l} + ${(p.n - 1) * p.e} = ${En} mm`], { resultat: true })],
-      [`c) Bis zum Rippenende bleiben ${eq(`${Lr} − ${En} = ${Lr - En} mm`)} Die Naht hat also Platz.`, mitZeilen(v, [`${Lr} − ${En} = ${Lr - En} mm`], { resultat: true })],
+      [`c) Bis zum Rippenende bleiben ${eq(`${Lr} − ${En} = ${Lr - En} mm`)}. Die Naht hat also Platz.`, mitZeilen(v, [`${Lr} − ${En} = ${Lr - En} mm`], { resultat: true })],
       [`d) Geschweisst sind nur die orangen Stücke: ${eq(`${p.n} · ${p.l} mm = ${p.n * p.l} mm`)}`, mitZeilen(v, [`${p.n} · ${p.l} = ${p.n * p.l} mm`], { resultat: true })],
       ['e) und f) Kurze Nähte bringen wenig Wärme ins dünne Blech. Es verzieht sich weniger. Der Spalt (0,5) ergibt sich aus den Teilen und ist ein Hilfsmass.', hebe(b, '(0,5)')],
     ]);

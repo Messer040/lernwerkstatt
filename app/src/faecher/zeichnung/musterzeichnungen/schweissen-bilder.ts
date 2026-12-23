@@ -28,6 +28,12 @@ const bruch = (s: S, x1: number, x2: number, y: number) => {
   const q = (x2 - x1) / 4;
   s.append(el('path', { d: `M${x1},${y} q${q / 2},6 ${q},0 t${q},0 t${q},0 t${q},0`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal }));
 };
+/** Zweite Pfeillinie an derselben Schweissangabe, gleich dick wie in naht(). */
+function pfeilarm(s: S, x1: number, y1: number, x2: number, y2: number) {
+  const a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), n = Math.sin(a), bx = x2 - 15 * c, by = y2 - 15 * n;
+  line(s, x1, y1, x2, y2, { 'stroke-width': 1.7 });
+  s.append(el('polygon', { points: `${x2},${y2} ${bx - 5 * n},${by + 5 * c} ${bx + 5 * n},${by - 5 * c}`, fill: C.INK }));
+}
 const N = (s: S, o: NahtOpt) => naht(s, { fs: 19, u: 2.7, L: 130, ...o });
 
 // ---------- Rohrkrümmer: ganze Gruppe im Schnitt ----------
@@ -96,12 +102,13 @@ export function kruemmer(o: Gruppe): S {
   for (const q of [-1, 1]) gut(s, [[X(-r), Y(my + q * rm)], [X(-r), Y(my + q * (rm + 6))], [X(-r + sw), Y(my + q * rm)]]);
   mitte(s, X(xa) - 12, Y(my), X(-r + sw) + 10, Y(my));
   // Stütze und Fussplatte (quer geschnitten: schraffiert)
-  const yu = yc + R + r, yf = yu + KR.fuss;
-  poly(s, [[X(R - 5), Y(yu)], [X(R + 5), Y(yu)], [X(R + 5), Y(yf - 10)], [X(R - 5), Y(yf - 10)]], F('stuetze', h1));
-  poly(s, [[X(R - 45), Y(yf - 10)], [X(R + 45), Y(yf - 10)], [X(R + 45), Y(yf)], [X(R - 45), Y(yf)]], F('fuss', h2));
+  // Die Stütze sitzt 8 mm vor dem Bogenende. So bleibt Platz bis zur Naht der unteren Rippe.
+  const xs = R - 8, yu = yc + R + r, yf = yu + KR.fuss;
+  poly(s, [[X(xs - 5), Y(yu)], [X(xs + 5), Y(yu)], [X(xs + 5), Y(yf - 10)], [X(xs - 5), Y(yf - 10)]], F('stuetze', h1));
+  poly(s, [[X(xs - 45), Y(yf - 10)], [X(xs + 45), Y(yf - 10)], [X(xs + 45), Y(yf)], [X(xs - 45), Y(yf)]], F('fuss', h2));
   for (const q of [-1, 1]) {
-    gut(s, [[X(R + q * 5), Y(yu)], [X(R + q * 12), Y(yu)], [X(R + q * 5), Y(yu + 7)]]);
-    gut(s, [[X(R + q * 5), Y(yf - 10)], [X(R + q * 12), Y(yf - 10)], [X(R + q * 5), Y(yf - 17)]]);
+    gut(s, [[X(xs + q * 5), Y(yu)], [X(xs + q * 12), Y(yu)], [X(xs + q * 5), Y(yu + 7)]]);
+    gut(s, [[X(xs + q * 5), Y(yf - 10)], [X(xs + q * 12), Y(yf - 10)], [X(xs + q * 5), Y(yf - 17)]]);
   }
   // Achse
   mitte(s, ax, yt - 14, ax, Y(yc));
@@ -114,11 +121,14 @@ export function kruemmer(o: Gruppe): S {
     pos(s, X(165), Y(62), `${n.rippe} (3×)`, [X(r + 22), Y(t + 20)], -30);
     pos(s, X(E - 60), Y(yc + R - 135), `${n.rippe} (${o.n2 ?? 4}×)`, [X(E - t - 20), Y(yc + R - r - 22)]);
     pos(s, X(-105), Y(my + 72), String(n.muffe), [X(-r - 22), Y(my + 15)]);
-    pos(s, X(R - 75), Y(yf - 28), String(n.stuetze), [X(R), Y(yu + 28)], 8);
-    pos(s, X(R + 88), Y(yf + 14), String(n.fuss), [X(R + 32), Y(yf - 5)], -14);
+    pos(s, X(xs - 75), Y(yf - 28), String(n.stuetze), [X(xs), Y(yu + 28)], 8);
+    pos(s, X(R + 88), Y(yf + 14), String(n.fuss), [X(xs + 32), Y(yf - 5)], -14);
   }
   if (m) {
-    if (m.senkrecht) massV(s, Y(0), Y(yc + R), X(E) + 84, m.senkrecht, X(110));
+    if (m.senkrecht) { // unten schliesst die Hilfslinie an die Mittellinie an, oben am Flansch
+      massV(s, Y(0), Y(yc + R), X(E) + 84, m.senkrecht, X(E) + 14);
+      line(s, X(110), Y(0), X(E) + 14, Y(0));
+    }
     if (m.waagrecht) massH(s, X(0), X(E), Y(yf) + 34, m.waagrecht, Y(yc), Y(yc + R + 110));
     if (m.muffe) massV(s, Y(0), Y(my), X(-110) - 32, m.muffe, X(xa));
     if (m.gerade) massV(s, Y(e), Y(yc), X(150), m.gerade, X(r));
@@ -148,8 +158,6 @@ export interface FlanschOpt {
   /** Text der Angabe innen (Kehlnaht) und aussen (HV) */
   innen?: { mass: string; l: string };
   aussen?: { l: string };
-  /** Angaben an der Rippe rechts */
-  ripp?: { l: string; ende?: string };
   /** eingebaute Fehler */
   falsch?: { schraffur?: boolean; leer?: boolean; tausch?: boolean };
   /** Kanten über die Bohrung zeichnen */
@@ -182,6 +190,9 @@ export function flansch(o: FlanschOpt): S {
     if (o.naehte !== false) {
       gut(s, [[X(r + 0.5), y0], [X(r + 0.5), y0 - 11], [X(r - 5), y0]]);
       gut(s, [[X(r), yu], [X(r + 9), yu], [X(r), yu - 18]], f.leer && q > 0);
+    } else { // offene Fuge vor dem Schweissen
+      s.append(el('polygon', { points: `${X(r + 0.5)},${yu - 18} ${X(r + 9)},${yu} ${X(r + 9)},${yu + 2} ${X(r + 0.5)},${yu + 2}`, fill: '#fff' }));
+      kante(s, X(r + 0.5), yu - 18, X(r + 9), yu); kante(s, X(r), y0, X(r), yb);
     }
   }
   if (o.kanten !== false) { kante(s, x(-r - 0.5), yt, x(r + 0.5), yt); kante(s, x(-r + 5), y0, x(r - 5), y0); }
@@ -194,11 +205,6 @@ export function flansch(o: FlanschOpt): S {
     else N(s, { x: 190, y: 66, richtung: -1, ziel: zu, L: 150, sym: 'kehl', mass: o.innen.mass, rechts: o.innen.l, ringsum: true, symX: 92, fs: FS });
   }
   if (o.aussen) N(s, { x: 70, y: 340, ziel: [x(-r) - 8, yu], L: 128, sym: 'HV', zusatz: 'konvex', rechts: o.aussen.l, ringsum: true, symX: 116, fs: FS });
-  if (o.ripp) {
-    N(s, { x: 500, y: 330, ziel: [x(r) + 1, yu + 62], L: 120, sym: 'kehl', seite: 'beide', mass: 'a5', rechts: o.ripp.l, symX: 538, fs: FS });
-    line(s, 500, 330, x(r + 28), yu);
-    hinweislinie(s, [[500, 330], [x(r + 28), yu]]);
-  }
   if (o.dBohrung) massH(s, x(-r - 0.5), x(r + 0.5), 100, o.dBohrung, yt);
   if (o.nummern) { pos(s, 590, 90, '2', [x(r + 55), yt + 20]); pos(s, x(-r) + 70, yb - 14, '1', [x(-r) + 5, yb - 50], -8); if (o.rippen) pos(s, x(r) + 130, yb + 6, '3', [x(r + 18), yu + 45], -10); }
   return gross(s, 18);
@@ -313,7 +319,7 @@ export function rippe(o: { b: number; c: number; l?: string; ende?: string; herv
   massV(s, y0, y0 + c, 168, String(o.c), x0 - 22);
   txt(s, x0 + 48, y0 + 62, `${o.c}×45°`, { fill: C.L }); line(s, x0 + 46, y0 + 50, x0 + c / 2 + 1, y0 + c / 2 + 1, { 'marker-end': ref(s, 'D') });
   N(s, { x: 470, y: 270, ziel: [x0 + 1, y0 + 115], L: 150, sym: 'kehl', seite: 'beide', mass: 'a5', rechts: o.l ?? '?', symX: 520, fs: 21, u: 3 });
-  hinweislinie(s, [[470, 270], [x0 + 122, y0 + 1]]);
+  pfeilarm(s, 470, 270, x0 + 122, y0 + 1);
   N(s, { x: 470, y: 180, ziel: [x0 + B + 13, y0 + 13], L: 150, sym: 'kehl', mass: 'a5', rechts: o.ende ?? '10', symX: 520, fs: 21, u: 3 });
   N(s, { x: 330, y: 380, ziel: [x0 + 13, y0 + B + 13], L: 150, sym: 'kehl', mass: 'a5', rechts: o.ende ?? '10', symX: 380, fs: 21, u: 3 });
   return gross(s, 19);
@@ -348,12 +354,12 @@ export function rohrbogen(o: { D: number; R: number; alpha: number; l1: number; 
   const bt = an(a * 0.56, Ra + 14);
   txt(s, bt[0] + 2, bt[1] + 14, o.bogen.replace('(', '(\u2003'), { fill: C.L });
   s.append(el('path', { d: `M${bt[0] + 10},${bt[1] + 7} q7,-9 14,0`, fill: 'none', stroke: C.L, 'stroke-width': 1.6 }));
-  // steil genug: Mass R entlang der Linie zwischen Winkelbogen und Wand. Bei 30° ist dort kein Platz, darum im Rohr.
-  const wand = (o.R - r) * k, eng = o.alpha < 45, rw = eng ? Math.min(62, wand * 0.75) : Math.min(62, wand * 0.42);
-  const w1 = an(0, rw), w2 = an(a, rw), wt = an(a * (eng ? 0.36 : 0.27), rw + (eng ? 16 : o.alpha > 45 ? 18 : 24));
+  // steil genug: Mass R entlang der Linie zwischen Winkelbogen und Wand. Bei 30° (und 45° mit kleinem R) ist dort kein Platz, darum im Rohr.
+  const wand = (o.R - r) * k, eng = o.alpha < 45 || (o.alpha < 60 && o.R < 180), rw = eng ? Math.min(105, wand * 0.68) : Math.min(62, wand * 0.42);
+  const w1 = an(0, rw), w2 = an(a, rw), wt = an(a * (eng ? 0.4 : 0.27), rw + (eng ? 16 : o.alpha > 45 ? 18 : 24));
   s.append(el('path', { d: `M${w1} A${rw},${rw} 0 0 0 ${w2}`, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }));
   txt(s, wt[0], wt[1] + 6, `${o.alpha}°`, { fill: C.L, 'text-anchor': 'middle' });
-  const gr = a * (eng ? 0.8 : 0.58), ri = an(gr, o.R * k), rm = an(gr, eng ? (o.R - r * 0.3) * k : (rw + wand) / 2 + (o.alpha > 45 ? 0 : 5));
+  const gr = a * (eng ? 0.8 : 0.64), ri = an(gr, o.R * k), rm = an(gr, eng ? (o.R - r * (o.alpha < 45 ? 0.28 : 0.36)) * k : (rw + wand) / 2 + (o.alpha > 45 ? 0 : 5));
   line(s, M[0], M[1], ri[0], ri[1], { 'marker-end': ref(s, 'D') });
   if (eng) txt(s, rm[0] - 7, rm[1] + 9, `R${o.R}`, { fill: C.L, 'text-anchor': 'end' });
   else {
