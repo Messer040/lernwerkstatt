@@ -18,8 +18,8 @@ const SPN: Record<SpF, [string, string]> = { offen: ['Die Wicklung ist unterbroc
 
 const SEN: Record<B.SensorFall, { w: string[]; n: string; warum: string; tun: string }> = {
   speisung: { w: ['0 V', '0 V', 'nein'], n: 'Der Sensor hat keine Speisung', warum: 'Zwischen BN und BU fehlen die 24 V. Der Sensor kann gar nicht arbeiten.', tun: 'Leitung BN und BU bis zur Klemme verfolgen' },
-  sensor: { w: ['24 V', '0 V', 'nein'], n: 'Der Sensor selbst schaltet nicht', warum: 'Die Speisung ist da, das Teil auch. Trotzdem kommt am Ausgang BK keine Spannung.', tun: 'Abstand und Werkstoff prüfen, dann Sensor tauschen' },
-  spule: { w: ['24 V', '24 V', 'nein'], n: 'Die Relaisspule bekommt Spannung, zieht aber nicht an', warum: 'Der Sensor schaltet richtig. 24 V kommen an, das Relais bleibt aber still.', tun: 'Spule –KF1 mit dem Ohmmeter prüfen' },
+  sensor: { w: ['24 V', '0 V', 'nein'], n: 'Der Sensor selbst schaltet nicht', warum: 'Die Speisung ist da, das Teil auch. Trotzdem kommt am Ausgang BK keine Spannung.', tun: 'Einen anderen Sensor zur Probe einstecken' },
+  spule: { w: ['24 V', '24 V', 'nein'], n: 'Der Fehler liegt im Pfad der Relaisspule', warum: 'Der Sensor schaltet richtig, am Ausgang liegen 24 V. Das Relais bleibt aber still: Leitung oder Spule ist offen.', tun: 'Leitung BK und Spule –KF1 prüfen' },
   lampe: { w: ['24 V', '24 V', 'ja'], n: 'Der Fehler liegt im Pfad der Leuchte', warum: 'Sensor und Relais arbeiten. Nur die Leuchte bleibt dunkel.', tun: 'Kontakt –KF1 und Leuchte –PF1 prüfen' },
 };
 export const SENSOR = SEN;

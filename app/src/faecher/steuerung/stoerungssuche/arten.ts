@@ -47,19 +47,20 @@ interface P3 { nur: B.Stelle5[]; o: number[][] }
 export const ARTEN: Task[] = [
   task<{ art: Art1; o: number[][] }>({
     id: 'sb1', karte: 'arten', stufe: 1, familie: 'bild', src: AL('115–118'), title: 'Welcher Fehler ist eingezeichnet?',
-    gen: erst({ art: 'kurz', o: [[1, 0, 2, 3, 4], [2, 1, 0, 3, 4], [1, 0, 2, 3, 4]] }, () => ({ art: pick(ALLE1), o: folgen(3) })),
+    gen: erst({ art: 'kurz', o: [[1, 0, 2, 3, 4], [2, 1, 0, 3, 4], [1, 0, 2, 3, 4]] }, () => ({ art: pick(ALLE1), o: folgen(4) })),
     draw: (p) => B.fehlerSchema(p.art),
-    text: (p) => (p.art === 'windung' ? 'Das Bild zeigt die Spule eines Relais. Sie liegt mit einer Sicherung an 24 V.' : 'Zwei Taster schalten zwei Relais. Die 0-V-Leitung ist geerdet.') + ' Rot ist die Fehlerstelle.<br><small>Im Lehrgang heissen die Teile –S1, –K1, –F1. Hier gelten die heutigen Kennzeichen –SF1, –KF1, –FC1.</small>',
+    text: (p) => (p.art === 'windung' ? 'Das Bild zeigt die Spule eines Relais. Sie liegt mit einer Sicherung an 24 V.' : 'Zwei Taster schalten zwei Relais. Die 0-V-Leitung ist geerdet (Erdzeichen).') + ' Rot ist die Fehlerstelle.<br><small>Im Lehrgang heissen die Teile –S1, –K1, –F1. Hier gelten die heutigen Kennzeichen –SF1, –KF1, –FC1.</small>',
     asks: (p) => {
       const i = INFO[p.art], andere = ALLE1.filter((a) => a !== p.art), f = andere.filter((a) => FOLGE1[a] !== i.folge && !(a === 'erd' && i.folge !== FOLGE1.erd));
       return [
         W('a) Fehlerart', p.o[0], N[p.art], andere.slice(0, 3).map((a): [string, string] => [N[a], WHY1[a]])),
         W('b) Sicherung', p.o[1], i.sicherung ? 'löst aus' : 'löst nicht aus', [[i.sicherung ? 'löst nicht aus' : 'löst aus', i.grund]]),
         W('c) Was beobachtest du?', p.o[2], i.folge, f.slice(0, 3).map((a): [string, string] => [FOLGE1[a], `Das passt zu: ${N[a]}.`])),
+        ...(p.art === 'erd' ? [W('d) Und wenn 0 V hier nicht geerdet wäre?', p.o[3] ?? p.o[2], 'Beim ersten Erdschluss löst nichts aus', [['Die Sicherung löst trotzdem sofort aus', 'Ohne geerdete 0 V führt über die Erde kein Weg zurück zur Quelle. Der Kreis ist nicht geschlossen.'], ['–KF1 zieht beim Drücken nicht mehr an', 'Die Spule liegt weiter zwischen 24 V und 0 V. Sie arbeitet normal.']])] : []),
       ];
     },
     tipps: () => ['Verfolge den Strom von +24 V durch die Fehlerstelle bis 0 V.', 'Liegt noch ein Verbraucher (Spule, Leuchte) auf diesem Weg?', 'Kein Verbraucher: Kurzschluss, Sicherung löst aus. Verbraucher im Weg: Leiterschluss. Leitung offen: Unterbruch.'],
-    loesung: (p) => [`a) ${N[p.art]}. ${INFO[p.art].merkmal}`, `b) Die Sicherung ${INFO[p.art].sicherung ? 'löst aus' : 'löst nicht aus'}. ${INFO[p.art].grund}`, `c) ${INFO[p.art].folge}.`],
+    loesung: (p) => [`a) ${N[p.art]}. ${INFO[p.art].merkmal}`, `b) Die Sicherung ${INFO[p.art].sicherung ? 'löst aus' : 'löst nicht aus'}. ${INFO[p.art].grund}`, `c) ${INFO[p.art].folge}.`, ...(p.art === 'erd' ? ['d) Nichts löst aus, der Fehler bleibt verborgen. Erst ein zweiter Erdschluss an 0 V schliesst den Kreis. Darum meldet man den ersten und behebt ihn sofort.'] : [])],
     loesungsbild: (p) => B.fehlerSchema(p.art, { weg: true }),
   }),
 
@@ -118,7 +119,7 @@ export const ARTEN: Task[] = [
     tipps: (p) => ['Suche zuerst: –SF0 ist AUS, –SF1 und –SF2 starten, die parallelen Kontakte halten.', p.v === 'verriegelung' ? 'Wozu dient der Öffner von –QA1 im Pfad von –QA2?' : 'Denk dir den Taster –SF2 als dauernd gedrückt.', p.v === 'verriegelung' ? 'Die Verriegelung verhindert, dass beide Schütze gleichzeitig angezogen sind.' : 'Verfolge den Strom: +24 V, –SF0, Blitz, Öffner –QA1, Spule –QA2, 0 V.'],
     loesung: (p) => p.v === 'verriegelung' ? [
       'a) Mit –SF2 allein ist kein Unterschied zu sehen: –QA2 zieht an, das Tor schliesst. So ein Fehler bleibt oft lange unbemerkt.',
-      'b) Normal sperrt der Öffner –QA1 den Pfad von –QA2. Er ist überbrückt. –QA2 zieht an, während –QA1 noch geschlossen ist.',
+      'b) Normal sperrt der Öffner –QA1 den Pfad von –QA2. Er ist überbrückt. –QA2 zieht an, während –QA1 noch geschlossen ist. Der Öffner –QA2 trennt zwar den Pfad von –QA1. –QA1 fällt aber erst kurz danach ab, also zu spät.',
       'c) –QA2 vertauscht zwei Aussenleiter. Sind beide Schütze zu, sind diese zwei Leiter direkt verbunden: Kurzschluss im Hauptstromkreis.',
       '<b>Warnung:</b> Am Hauptstromkreis liegen 400 V. Lebensgefahr. Hier arbeitet nur die Elektrofachperson, spannungsfrei nach den fünf Sicherheitsregeln (Elektro › Sicherheit).',
     ] : [

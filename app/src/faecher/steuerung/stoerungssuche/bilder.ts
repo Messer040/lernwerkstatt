@@ -5,7 +5,7 @@ import type { Klemme, SchaltplanAsk } from '../../../core/types';
 import { netze } from '../../../core/schaltplan';
 import { schaltung } from '../../elektro/gemischt/bilder';
 import { flaechen, zeichneTeil, type Teil, type TKontakt } from '../schaltung/teile';
-import { blitz, kreuz, lesePlan, messplan, nummer, ROT, sicherungStehend, tabelle, type Blitz, type MessOpt } from './messplan';
+import { blitz, kreuz, lesePlan, messplan, nummer, ROT, sicherungStehend, stromweg, tabelle, type Blitz, type MessOpt } from './messplan';
 
 type S = SVGSVGElement;
 const FETT = { 'font-size': 18, 'font-weight': 600 }, NORM = { 'font-size': 18 };
@@ -28,17 +28,18 @@ const artPlan = lesePlan(400, [
 export function fehlerSchema(art: Art | null, o: { weg?: boolean; titel?: string } = {}): S {
   if (art === 'windung') return wicklung({ mark: true, titel: o.titel });
   if (art === 'kontakt') return klemme({ titel: o.titel });
-  const heiss: Record<string, string[]> = { kurz: ['–SF1.o > +', '–SF1.u > –KF1.o'], leiter: ['–SF1.o > +', '–SF1.u > –KF1.o', '–KF1.u > -', '–SF2.u > –KF2.o', '–KF2.u > -'], erd: ['–SF1.o > +', '–SF1.u > –KF1.o'], bruch: ['–SF1.o > +'] };
+  const heiss: Record<string, string[]> = { kurz: ['–SF1.o > +', '–SF1.u > –KF1.o'], leiter: ['–SF1.o > +', '–SF1.u > –KF1.o', '–KF1.u > -', '–SF2.u > –KF2.o', '–KF2.u > -'], erd: ['–SF1.o > +', '–SF1.u > –KF1.o'], bruch: ['–SF1.o > +', '–SF1.u > –KF1.o'] };
   const w = o.weg && art ? heiss[art] : [];
   const s = messplan(artPlan, {
     titel: o.titel ?? 'Stromlaufplan mit zwei Tastern und zwei Relais', sicherung: [{ x: 200, y: 90 }, { x: 380, y: 90, n: '–FC2' }],
     farbe: (l) => (w.includes(`${l[0]} > ${l[1]}`) ? C.V : undefined),
     z: { betaetigt: new Set(o.weg ? ['–SF1'] : []), last: new Set(o.weg && art === 'leiter' ? ['–KF1', '–KF2'] : []) },
-    blitz: art === 'kurz' ? [{ x1: 204, y1: 228, x2: 262, y2: 357 }] : art === 'leiter' ? [{ x1: 204, y1: 228, x2: 376, y2: 228 }] : art === 'erd' ? [{ x1: 204, y1: 228, x2: 286, y2: 285 }] : [],
-    bruch: art === 'bruch' ? [[200, 228]] : [],
+    blitz: art === 'kurz' ? [{ x1: 204, y1: 228, x2: 262, y2: 357 }] : art === 'leiter' ? [{ x1: 204, y1: 228, x2: 376, y2: 228 }] : art === 'erd' ? [{ x1: 204, y1: 228, x2: 268, y2: 287 }] : [],
+    bruch: art === 'bruch' ? [[200, 228]] : [], kalt: art === 'bruch' ? ['–KF1.o'] : [],
   });
-  if (art === 'bruch' && o.weg) { line(s, 200, 190, 200, 217, { stroke: C.V, 'stroke-width': 2.4 }); }
-  if (art === 'erd') erde(s, 290, 290);
+  if (art === 'bruch' && o.weg) line(s, 200, 238, 200, 266, { 'stroke-width': 2.6 }); // hinter dem Unterbruch kein Strom
+  erde(s, 470, 360); // 0 V ist geerdet
+  if (art === 'erd') erde(s, 272, 292);
   return s;
 }
 /** Erdzeichen, Anschluss oben (x, y). */
@@ -89,8 +90,10 @@ export function umkehr(fehler: Umkehr | null, o: { an?: ('–QA1' | '–QA2')[];
   const s = messplan(umPlan, {
     titel: o.titel ?? 'Steuerstromkreis einer Umkehrsteuerung mit zwei Schützen',
     z: { betaetigt: new Set([...(o.druck ?? []), ...(o.an ?? [])]), last: new Set(o.an ?? []) },
-    blitz: fehler === 'verriegelung' ? [{ x1: 440, y1: 270, x2: 440, y2: 362 }] : fehler === 'taster' ? [{ x1: 440, y1: 170, x2: 440, y2: 262 }] : [],
+    blitz: fehler === 'verriegelung' ? [{ x1: 460, y1: 274, x2: 460, y2: 362 }] : fehler === 'taster' ? [{ x1: 440, y1: 170, x2: 440, y2: 262 }] : [],
   });
+  // Der Öffner ragt rechts vor: Blitz daneben, mit kurzen Stichen zur Leitung
+  if (fehler === 'verriegelung') for (const y of [274, 362]) line(s, 420, y, 460, y, { stroke: ROT, 'stroke-width': 2.6 });
   txt(s, 170, 494, 'Tor auf', { ...NORM, ...mitte }); txt(s, 420, 494, 'Tor zu', { ...NORM, ...mitte });
   return s;
 }
@@ -120,7 +123,7 @@ export function diodeSchema(richtig: boolean, o: { gedrueckt?: boolean; strom?: 
 export function wicklung(o: { mark?: boolean; teil?: number; ohneFehler?: boolean; oben?: string; unten?: string; RU?: string; titel?: string; I?: string } = {}): S {
   const s = blatt(330, o.titel ?? 'Spule mit Fehler zwischen zwei Windungen');
   s.append(el('rect', { x: 230, y: 24, width: 60, height: 282, fill: '#e6e8ee', stroke: C.INK, 'stroke-width': 2 }));
-  txt(s, 260, 170, 'Kern', { ...NORM, ...mitte });
+  txt(s, 260, 45, 'Kern', { ...NORM, ...mitte });
   const n = 6, y0 = 58, d = 38, teil = o.teil ?? 2, yk = (i: number) => y0 + i * d;
   line(s, 120, y0, 230, y0, { 'stroke-width': 3 }); line(s, 120, yk(n), 290, yk(n), { 'stroke-width': 3 });
   for (let i = 0; i < n; i++) {
@@ -196,12 +199,15 @@ export function pfad(o: PfadOpt = {}): S {
   const w = (i: number) => (o.loesung && u[i] ? C.V : undefined);
   const s = messplan({ ...pfadPlan, hoehe: o.hoehe ?? 520 }, {
     titel: 'Strompfad des Relais –KF1 mit Messpunkten', sicherung: [{ x: PX, y: 88 }],
-    farbe: (l) => (l[0] === '–SF0.o' ? w(0) : l[0] === '–SF0.u' ? w(1) : l[0] === '–SF1.u' ? w(2) : l[0] === '–BG1.u' ? w(3) : l[0] === '–KF1.u' ? w(4) : o.loesung && b === null && l[0] === 'KF1a.u' ? C.V : undefined),
+    farbe: (l) => (l[0] === '–SF0.o' ? w(0) : l[0] === '–SF0.u' ? w(1) : l[0] === '–SF1.u' ? w(2) : l[0] === '–BG1.u' ? w(3) : l[0] === '–KF1.u' ? w(4) : o.loesung && b === null && l[0].startsWith('KF1a') ? C.V : undefined),
     z: { betaetigt: new Set([...(zu ? ['–SF1', '–BG1'] : []), ...(zu && b === null && !o.aus ? ['–KF1'] : [])]), last: new Set(o.loesung && b === null ? ['–KF1', '–PF1'] : []) },
     bruch: (o.loesung || o.zeigeBruch) && b !== null ? [ORTXY[b]] : [],
     punkte: o.ohnePunkte ? [] : PUNKTE, meter: o.meter,
     tabelle: o.werte ? { x: 60, y: 528, b0: 130, bw: 70, zeilen: [['Punkt', ...BUCHST], [o.zeile ?? 'gegen 0 V', ...o.werte]], farbe: (z, j) => (z && j && o.loesung && o.werte![j - 1].startsWith('24') ? C.V : z === 0 && j ? C.L : undefined) } : undefined,
   });
+  // Unterbruch auf einer Leitung: davor 24 V, dahinter nicht
+  if (o.loesung && b === 0) { line(s, PX, 50, PX, 78, { stroke: C.V, 'stroke-width': 2.4 }); }
+  if (o.loesung && b === 5) { line(s, PX, 491, PX, 496, { 'stroke-width': 2.8 }); punkt(s, PX, 496); }
   return s;
 }
 export const VOLT = (i: number, wert?: string): NonNullable<MessOpt['meter']> => ({ art: 'V', x: 380, y: 270, rot: [PX, PY[i]], schwarz: [380, 496], wert });
@@ -224,7 +230,7 @@ export function meterAnschliessen(k: string, von: number, nach: number, warum: [
       const s = pfad({ b: null });
       s.append(el('rect', { x: mx - 40, y: my - 58, width: 96, height: 116, rx: 8, fill: '#f4f6f9', stroke: C.INK, 'stroke-width': 2.4 }));
       txt(s, mx + 14, my + 9, 'V', { 'font-size': 28, 'font-weight': 700, ...mitte });
-      for (const [t, y, f] of [['rot', my - 22, C.L], ['COM', my + 22, '#3a3f45']] as const) {
+      for (const [t, y, f] of [['rot', my - 22, ROT], ['COM', my + 22, '#3a3f45']] as const) {
         line(s, mx - 60, y, mx - 40, y, { 'stroke-width': 2.4 });
         s.append(el('circle', { cx: mx - 28, cy: y, r: 6, fill: f })); txt(s, mx - 34, y + (t === 'COM' ? 28 : -16), t, { 'font-size': 17 });
       }
@@ -290,7 +296,8 @@ export function parallelMess(o: { R1: string; R2: string; wert?: string; ab?: bo
     titel: 'Spule und Leuchte parallel, Ohmmeter an der Spule', meter: { art: 'Ω', x: 70, y: 230, rot: [230, 232], schwarz: [230, 310], wert: o.wert }, bruch: o.bruch ? [[230, 270]] : [],
   });
   txt(s, 256, 262, o.R1, NORM); txt(s, 464, 276, o.R2, NORM);
-  if (o.ab) { line(s, 230, 183, 230, 201, { stroke: '#fff', 'stroke-width': 7 }); s.append(el('circle', { cx: 230, cy: 182, r: 4, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }), el('circle', { cx: 230, cy: 203, r: 4, fill: '#fff', stroke: C.INK, 'stroke-width': 2 })); txt(s, 246, 198, 'abgeklemmt', { ...FETT, fill: C.L }); }
+  // Trennstelle zwischen Spule und 0 V: Dort läuft nur der Strom der Spule. Über der Verzweigung bliebe die Leuchte parallel.
+  if (o.ab) { line(s, 230, 326, 230, 344, { stroke: '#fff', 'stroke-width': 7 }); s.append(el('circle', { cx: 230, cy: 325, r: 4, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }), el('circle', { cx: 230, cy: 346, r: 4, fill: '#fff', stroke: C.INK, 'stroke-width': 2 })); txt(s, 246, 341, 'abgeklemmt', { ...FETT, fill: C.L }); }
   return s;
 }
 
@@ -308,8 +315,8 @@ export function spuleMessen(o: { schild: string; wert?: string }): S {
   txt(s, 495, 83, o.wert ?? '?', { 'font-size': 23, 'font-weight': 700, ...mitte });
   s.append(el('circle', { cx: 495, cy: 142, r: 22, fill: '#18212b', stroke: '#8fa3b8', 'stroke-width': 2 })); line(s, 495, 142, 508, 126, { stroke: '#fff', 'stroke-width': 4 });
   txt(s, 530, 126, 'Ω', { ...FETT, fill: '#fff' }); txt(s, 446, 126, 'V', { ...FETT, fill: '#fff' });
-  s.append(el('circle', { cx: 462, cy: 196, r: 6, fill: C.L }), el('circle', { cx: 528, cy: 196, r: 6, fill: '#000' }));
-  s.append(el('path', { d: 'M260,112 C330,112 340,196 462,196', fill: 'none', stroke: C.L, 'stroke-width': 3 }), el('path', { d: 'M90,112 C20,150 20,236 180,236 L470,236 C520,236 528,226 528,196', fill: 'none', stroke: '#3a3f45', 'stroke-width': 3 }));
+  s.append(el('circle', { cx: 462, cy: 196, r: 6, fill: ROT }), el('circle', { cx: 528, cy: 196, r: 6, fill: '#000' }));
+  s.append(el('path', { d: 'M260,112 C330,112 340,196 462,196', fill: 'none', stroke: ROT, 'stroke-width': 3 }), el('path', { d: 'M90,112 C20,150 20,236 180,236 L470,236 C520,236 528,226 528,196', fill: 'none', stroke: '#3a3f45', 'stroke-width': 3 }));
   return s;
 }
 
@@ -325,9 +332,11 @@ export function sensorBild(o: { fall?: SensorFall; werte?: string[]; loesung?: b
   txt(s, 128, 190, '–BG1', { ...FETT, 'text-anchor': 'end' });
   const sig = f === 'spule' || f === 'lampe' ? C.V : C.INK;
   line(s, 260, 185, 380, 185, { 'stroke-width': 2.4, stroke: sig }); line(s, 380, 185, 380, 215, { 'stroke-width': 2.4, stroke: sig });
-  zeichneTeil(s, last('–KF1', 380, 215), { last: new Set(f === 'lampe' ? ['–KF1'] : []) }); line(s, 380, 275, 380, yu, { 'stroke-width': 2.4 });
-  line(s, 520, yo, 520, 85, { 'stroke-width': 2.4 }); zeichneTeil(s, kontakt('–KF1', 'k', 520, 85), { betaetigt: new Set(f === 'lampe' ? ['–KF1'] : []) }); line(s, 520, 145, 520, 215, { 'stroke-width': 2.4, stroke: f === 'lampe' ? C.V : C.INK });
-  zeichneTeil(s, last('–PF1', 520, 215, 'leuchte')); line(s, 520, 275, 520, yu, { 'stroke-width': 2.4 });
+  const kf = last('–KF1', 380, 215), ko = kontakt('–KF1', 'k', 520, 85), pf = last('–PF1', 520, 215, 'leuchte'), z = { betaetigt: new Set(f === 'lampe' ? ['–KF1'] : []) };
+  zeichneTeil(s, kf, { last: new Set(f === 'lampe' ? ['–KF1'] : []) }); line(s, 380, 275, 380, yu, { 'stroke-width': 2.4 });
+  line(s, 520, yo, 520, 85, { 'stroke-width': 2.4, stroke: f === 'lampe' ? C.V : C.INK }); zeichneTeil(s, ko, z); line(s, 520, 145, 520, 215, { 'stroke-width': 2.4, stroke: f === 'lampe' ? C.V : C.INK });
+  zeichneTeil(s, pf); line(s, 520, 275, 520, yu, { 'stroke-width': 2.4 });
+  stromweg(s, [kf, ko, pf], (k) => ((k === '–KF1.o' && (f === 'spule' || f === 'lampe')) || (f === 'lampe' && ['k.o', 'k.u', '–PF1.o'].includes(k)) ? C.V : undefined), z);
   for (const [x, y] of [[200, yo], [200, yu], [380, yu], [520, yo], [520, yu]]) punkt(s, x, y);
   txt(s, 210, 112, 'BN', FETT); txt(s, 210, 266, 'BU', FETT); txt(s, 274, 176, 'BK', FETT);
   if (f === 'speisung') kreuz(s, 200, 80); if (f === 'sensor') { blitz(s, { x1: 300, y1: 100, x2: 262, y2: 140 }); } if (f === 'spule') kreuz(s, 380, 245); if (f === 'lampe') kreuz(s, 520, 245);

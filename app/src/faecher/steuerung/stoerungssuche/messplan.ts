@@ -38,6 +38,8 @@ export interface MessOpt {
   bruch?: [number, number][];
   blitz?: Blitz[];
   tabelle?: Tabelle;
+  /** Anschlüsse, die trotz eingefärbter Leitung schwarz bleiben */
+  kalt?: string[];
 }
 /** Fehlerstelle: gezackter roter Pfeil von (x1, y1) nach (x2, y2). nr = Nummer im Kreis. */
 export interface Blitz { x1: number; y1: number; x2: number; y2: number; nr?: string; nx?: number; ny?: number; farbe?: string }
@@ -70,11 +72,11 @@ export function sicherungStehend(s: S, x: number, y: number, n = '–FC1') {
 export function messgeraet(s: S, m: Meter) {
   const SW = '#3a3f45', leitung = (d: string, f: string) => s.append(el('path', { d, fill: 'none', stroke: f, 'stroke-width': 2.4 }));
   const [rx, ry] = m.rot, [sx, sy] = m.schwarz, li = rx < m.x, k = li ? 1 : -1;
-  leitung(`M${rx},${ry} C${rx + 60 * k},${ry} ${m.x - 76 * k},${m.y} ${m.x - 28 * k},${m.y}`, C.L);
+  leitung(`M${rx},${ry} C${rx + 60 * k},${ry} ${m.x - 76 * k},${m.y} ${m.x - 28 * k},${m.y}`, ROT);
   const hoch = sy < m.y - 60 && Math.abs(sx - m.x) < 40; // schwarze Spitze oben: gerade Leitung
   if (hoch) leitung(`M${sx},${sy} L${m.x},${m.y - 28}`, SW);
   else leitung(`M${sx},${sy} C${sx + (Math.abs(sx - m.x) < 40 ? 0 : 60 * (sx < m.x ? 1 : -1))},${sy - (Math.abs(sx - m.x) < 40 ? 40 : 0)} ${m.x},${m.y + 80} ${m.x},${m.y + 28}`, SW);
-  s.append(el('circle', { cx: rx, cy: ry, r: 5, fill: C.L }), el('circle', { cx: sx, cy: sy, r: 5, fill: SW }));
+  s.append(el('circle', { cx: rx, cy: ry, r: 5, fill: ROT }), el('circle', { cx: sx, cy: sy, r: 5, fill: SW }));
   s.append(el('circle', { cx: m.x, cy: m.y, r: 28, fill: '#fff', stroke: C.INK, 'stroke-width': 2.4 }));
   txt(s, m.x, m.y + 8, m.art, { 'font-size': 24, 'font-weight': 700, 'text-anchor': 'middle' });
   if (m.wert) {
@@ -92,6 +94,18 @@ export function tabelle(s: S, t: Tabelle) {
   t.zeilen.forEach((z, i) => z.forEach((w, j) => txt(s, j ? x + t.b0 + (j - 0.5) * t.bw : x + 8, t.y + i * h + h / 2 + 6, w, { 'font-size': FS, 'font-weight': i ? 500 : 700, 'text-anchor': j ? 'middle' : 'start', fill: t.farbe?.(i, j) ?? C.INK })));
 }
 
+/** Färbt die Anschlussstücke der Bauteile wie ihre Leitungen, dazu geschlossene Kontakte. So ist der Stromweg durchgehend sichtbar. */
+export function stromweg(s: S, teile: Teil[], farbe: (klemme: string) => string | undefined, z?: Bildzustand) {
+  for (const t of teile) if (t.t === 'kontakt' || t.t === 'last') {
+    const id = t.id ?? t.n, a = farbe(`${id}.o`), b = farbe(`${id}.u`), { x, y } = t, w = { 'stroke-width': 2.4 };
+    if (t.t === 'last') { const h = t.art === 'leuchte' ? 16 : 19; if (a) line(s, x, y, x, y + h - 1, { ...w, stroke: a }); if (b) line(s, x, y + 61 - h, x, y + 60, { ...w, stroke: b }); continue; }
+    const an = !!z?.betaetigt?.has(t.n), zu = (t.art === 's') === an, o = t.art === 'o';
+    if (a) { line(s, x, y, x, y + 16, { ...w, stroke: a }); if (o) line(s, x, y + 16, x + 13, y + 16, { ...w, stroke: a }); }
+    if (b) line(s, x, y + 44, x, y + 60, { ...w, stroke: b });
+    if (a && b && zu) line(s, x, y + 44, x + (o ? 15 : 1), y + (o ? 12 : 14), { ...w, stroke: b });
+  }
+}
+
 /** Stromlaufplan mit Messgerät, Messpunkten, Fehlerstelle und Messwerttabelle. */
 export function messplan(d: PlanDef, o: MessOpt = {}): S {
   const a = schaltplan(d), alle = [...(a.fest ?? []), ...a.soll];
@@ -99,6 +113,7 @@ export function messplan(d: PlanDef, o: MessOpt = {}): S {
   const s = blatt(Math.max(d.hoehe, unten), o.titel ?? 'Stromlaufplan mit Messpunkten');
   zeichneLeitungen(s, a, alle, 0, (i) => o.farbe?.(alle[i]) ?? C.INK, 2.4);
   d.teile.forEach((t) => zeichneTeil(s, t, o.z));
+  if (o.farbe) stromweg(s, d.teile, (k) => (o.kalt?.includes(k) ? undefined : alle.filter((l) => l.includes(k)).map((l) => o.farbe!(l)).find(Boolean)), o.z);
   o.sicherung?.forEach((q) => sicherungStehend(s, q.x, q.y, q.n));
   o.bruch?.forEach(([x, y]) => kreuz(s, x, y));
   o.blitz?.forEach((b) => blitz(s, b));

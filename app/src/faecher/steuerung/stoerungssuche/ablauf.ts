@@ -8,7 +8,7 @@ import { AL, N, W, folgen, fmt } from './hilfe';
 
 const SCHRITT = ['Schema und Beschreibung holen, Bediener fragen', 'Liste machen: Was kann bei dieser Störung defekt sein?', 'Ohne Spannung schauen: lose Adern, Schmutz, Brandspuren', 'Maschine sicher einschalten und jede Funktion testen', 'Aus Fehlerbild und Schema eine Vermutung aufschreiben', 'Vermutung mit Messungen bestätigen oder korrigieren', 'Spannungsfrei machen, Teil ersetzen, Funktion nochmals prüfen'];
 export const TUN = SCHRITT;
-const LUECKEN: [number, number][] = [[2, 3], [4, 5], [0, 2], [3, 4], [5, 6], [1, 4]];
+const LUECKEN: [number, number][] = [[2, 3], [4, 5], [0, 2], [3, 4], [5, 6], [1, 3]];
 const PH = [
   { n: 'Frühausfälle', w: 'Fertigungsmängel zeigen sich in den ersten Betriebsstunden.', t: 'Neue Geräte vor der Auslieferung einige Zeit laufen lassen' },
   { n: 'Zufallsausfälle', w: 'Die Ausfallrate ist klein und etwa gleich hoch.', t: 'Ersatzteile an Lager halten, keinen Tausch auf Vorrat' },
@@ -56,7 +56,7 @@ export const ABL: Task[] = [
     gen: () => ({ i: pick([0, 1, 2]), o: folgen(2) }),
     draw: (p) => B.protokoll(PROT[p.i].z),
     text: () => 'Eine Kollegin legt dir dieses Reparaturprotokoll zur Kontrolle vor. a) Was ist daran nicht in Ordnung? b) Im Ordner liegen noch drei Protokolle derselben Maschine aus dem letzten halben Jahr. Jedes Mal wurde das gleiche Relais wegen verbrannter Kontakte ersetzt. Was schliesst du daraus?',
-    asks: (p) => [W('a) Mangel im Protokoll', p.o[0], PROT[p.i].a, PROT[p.i].falsch), W('b) Folgerung', p.o[1], 'Ursache suchen, z. B. zu grosser Strom am Kontakt', [['Weiter ersetzen, Relais sind Verschleissteile', 'Vier gleiche Ausfälle in kurzer Zeit sind kein normaler Verschleiss.'], ['Stärkere Sicherung einbauen, dann hält das Relais', '<b>Warnung:</b> Nie. Der Kontakt würde noch stärker belastet.'], ['Protokolle weglassen, der Fehler ist ja bekannt', 'Nur dank der Protokolle hast du die Wiederholung bemerkt.']])],
+    asks: (p) => [W('a) Mangel im Protokoll', p.o[0], PROT[p.i].a, PROT[p.i].falsch), W('b) Folgerung', p.o[1], 'Ursache suchen, z. B. zu grosser Strom am Kontakt', [['Weiter ersetzen, Relais sind Verschleissteile', 'Drei gleiche Ausfälle in einem halben Jahr sind kein normaler Verschleiss.'], ['Stärkere Sicherung einbauen, dann hält das Relais', '<b>Warnung:</b> Nie. Der Kontakt würde noch stärker belastet.'], ['Protokolle weglassen, der Fehler ist ja bekannt', 'Nur dank der Protokolle hast du die Wiederholung bemerkt.']])],
     tipps: () => ['Frag dich: Kann jemand in zwei Jahren damit etwas anfangen?', 'Nötig sind: Gerät, Meldung (Beobachtung), Befund, ersetzte Teile, Schlussprüfung, Zeit, Name, Datum.', 'Meldung = was man sieht. Befund = was man gemessen hat.'],
     loesung: (p) => [`a) ${PROT[p.i].a}. ${PROT[p.i].warum}`, 'b) Der gleiche Fehler kommt immer wieder: Die Ursache ist noch da. Laststrom messen, Schutzbeschaltung prüfen, wenn nötig ein Schütz einsetzen.', 'Darum lohnt sich das Protokoll: Es zeigt Fehler, die sich wiederholen.'],
     loesungsbild: (p) => B.protokoll(protGut(p.i), { rot: PROT[p.i].rot }),

@@ -42,7 +42,7 @@ export const SCHRITTE: SchrittMap = {
     ['Links öffnet –QA1 das Tor, rechts schliesst es –QA2. Die zwei parallelen Schliesser halten das jeweilige Schütz.', () => B.umkehr(null)],
     ['–QA1 hat angezogen. Sein Öffner im rechten Pfad ist offen. So kann –QA2 nicht dazukommen: Das ist die <b>Verriegelung</b>.', () => B.umkehr(null, { an: ['–QA1'] })],
     ['Der Leiterschluss überbrückt genau diesen Öffner. Solange nur eine Richtung läuft, merkt es niemand.', () => B.umkehr(p.v, { an: ['–QA2'] })],
-    ['Drückt jemand –SF2, während das Tor auffährt, geht der Strom über den Blitz. –QA2 zieht an, –QA1 ist noch geschlossen.', () => B.umkehr(p.v, { an: ['–QA1', '–QA2'], druck: ['–SF2'] })],
+    ['Drückt jemand –SF2, während das Tor auffährt, geht der Strom über den Blitz. –QA2 zieht an. Sein Öffner trennt zwar den Pfad von –QA1, doch –QA1 fällt erst einen Moment später ab.', () => B.umkehr(p.v, { an: ['–QA1', '–QA2'], druck: ['–SF2'] })],
     ['–QA2 vertauscht zwei Aussenleiter. Sind beide Schütze zu, liegen diese Leiter direkt aneinander: Kurzschluss im Hauptstromkreis mit Lichtbogen.', mitZeilen(() => B.umkehr(p.v, { an: ['–QA1', '–QA2'], druck: ['–SF2'] }), ['beide Schütze zu: Kurzschluss 400 V'], { resultat: true })],
   ], { alltag: 'Eine Schleuse mit zwei Türen: Ist die eine offen, muss die andere gesperrt sein. Klemmst du die Sperre fest, stehen beide offen.', test: 'Leiterschluss über der Verriegelung: Im Alltag unsichtbar, beim Umschalten gefährlich.' }) : E([
     ['Links öffnet –QA1 das Tor, rechts schliesst es –QA2. –SF0 ist der AUS-Taster für beide.', () => B.umkehr(null)],
