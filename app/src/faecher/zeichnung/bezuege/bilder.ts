@@ -324,7 +324,7 @@ export function alphabet(bis: string, neu?: string, loesung = false): SVGSVGElem
   const iBis = ALPHA.indexOf(bis);
   ALPHA.forEach((c, i) => {
     const x = x0 + (i % 13) * (b + g), y = 24 + Math.floor(i / 13) * (b + 34);
-    const vergeben = i <= iBis, gesperrt = loesung && GESPERRT.includes(c), gut = loesung && c === neu;
+    const vergeben = i <= iBis && !GESPERRT.includes(c), gesperrt = loesung && GESPERRT.includes(c), gut = loesung && c === neu;
     s.append(el('rect', { x, y, width: b, height: b, fill: vergeben ? '#dfe4ea' : '#fff', stroke: gut ? C.M : C.INK, 'stroke-width': gut ? 4 : 1.6 }));
     txt(s, x + b / 2, y + b / 2 + 8, c, { 'text-anchor': 'middle', 'font-size': 23, fill: gesperrt ? ROT : vergeben ? C.GRAU : C.INK, 'font-weight': gut ? 700 : 400 });
     if (gesperrt) s.append(el('line', { x1: x + 4, y1: y + b - 4, x2: x + b - 4, y2: y + 4, stroke: ROT, 'stroke-width': 3 }));
