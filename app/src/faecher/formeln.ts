@@ -1,6 +1,7 @@
 // Formeln ohne Zahlen pro Aufgabe (Elias 02.12.2026: «die komplette Formel ohne eingesetzte Zahlen»).
 // Schlüssel «fach/kapitel», dann Aufgaben-ID. Leere Liste = keine Formel passt. Fehlt eine Aufgabe hier,
 // zieht core/formel.ts die Formel aus dem Lösungsweg. Die Zeile steht zuoberst im Lösungsweg und in der Bild-Erklärung.
+import { FORMELN as F_NIVEAU } from './steuerung/niveausteuerung/extra';
 import * as K from './maschinen/kupplungen/extra';
 import * as F from './maschinen/federn/extra';
 import * as DA from './maschinen/daempfung/extra';
@@ -974,6 +975,7 @@ FORMELN['zeichnung/konstruktionsmethodik'] = KM.FORMELN;
 FORMELN['fertigung/schleifen'] = { sf2: [], sf5: [], sf26: ['t_h = i : n_H · (B : f + 1)'], sf29: ['d_f = D : 3', 'd_f = D : 2'] }; // sf2, sf5: Bezeichnung und Tabelle ablesen, keine Formel
 
 FORMELN['steuerung/elektropneumatik'] = { ep5: [], ep15: [] }; // Klemmen ablesen, Fälle zählen: keine Formel
+FORMELN['steuerung/niveausteuerung'] = F_NIVEAU;
 FORMELN['steuerung/pneumatik-baukasten'] = { pb32: [] }; // Fälle zählen
 
 // Korrekturen (22.12.): Hier zog die Automatik eine verstümmelte oder unvollständige Formel aus dem Lösungsweg.

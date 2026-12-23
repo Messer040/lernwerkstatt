@@ -36,6 +36,7 @@ import { SCHRITTE as S_ZEICHNUNG_GEWINDE } from './zeichnung/gewinde/erklaerung'
 import { SCHRITTE as S_ZEICHNUNG_OBERFLAECHE } from './zeichnung/oberflaeche/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_KONSTRUKTIONSMETHODIK } from './zeichnung/konstruktionsmethodik/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_GESTALTUNGSTECHNIK } from './zeichnung/gestaltungstechnik/erklaerung';
+import { SCHRITTE as S_STEUERUNG_NIVEAU } from './steuerung/niveausteuerung/erklaerung';
 
 export const SCHRITTE: Record<string, SchrittMap> = {
   'physik/dreh': S_PHYSIK_DREH,
@@ -56,6 +57,7 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'elektro/parallel': S_ELEKTRO_PARALLEL,
   'elektro/gemischt': S_ELEKTRO_GEMISCHT,
   'elektro/grundgroessen': S_ELEKTRO_GRUNDGROESSEN,
+  'steuerung/niveausteuerung': S_STEUERUNG_NIVEAU,
   'zeichnung/passungen': S_ZEICHNUNG_PASSUNGEN,
   'zeichnung/bemassung': S_ZEICHNUNG_BEMASSUNG,
   'zeichnung/gps': S_ZEICHNUNG_GPS,
