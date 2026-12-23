@@ -103,8 +103,8 @@ export const ZAHLEN: Task[] = [
       { bo: 40, bu: 90, h: 60, y1: 15, y2: 40, nb: 50, nt: 10, lc: 30, ly: 30, a: 70, ay: 10 },
       { bo: 60, bu: 100, h: 55, y1: 30, y2: 30, nb: 40, nt: 15, lc: 30, ly: 40, a: 80, ay: 10 },
     ],
-    text: () => 'Zeichne die Vorderansicht des Blechs. Das Teil ist links und rechts gleich, alle Breiten liegen mittig. Die rote Marke ist die Mitte der Unterkante. Die zwei Ecken ganz oben sind gerundet. Zeichne auch die Mittellinien.',
-    tipps: ({ bu, lc }) => ['Schalte «Spiegeln» ein. Dann zeichnest du nur eine Seite.', `Halbiere jede Breite: ${bu} breit heisst ${bu / 2} nach links und ${bu / 2} nach rechts.`, `Das Langloch ist ${lc} + 10 = ${lc + 10} mm lang. Zeichne zuerst ein Rechteck.`, 'Zum Schluss die Ecken: Werkzeug «Runden», Radius wählen, Ecke antippen.'],
+    text: () => 'Zeichne die Vorderansicht des Blechs. Das Teil ist links und rechts gleich, alle Breiten liegen mittig. Die rote Marke ist die Mitte der Unterkante. Die zwei Ecken ganz oben sind gerundet. Das Langloch zeichnest du als Rechteck und rundest die Ecken. Zeichne auch die Mittellinien.',
+    tipps: ({ bu, lc }) => ['Schalte «Spiegeln» ein. Dann zeichnest du nur eine Seite.', `Halbiere jede Breite: ${bu} breit heisst ${bu / 2} nach links und ${bu / 2} nach rechts.`, `Das Langloch ist ${lc} + 10 = ${lc + 10} mm lang. Seine Enden sind halbe Kreise. Welcher Radius passt?`, 'Zum Schluss die Ecken: Werkzeug «Runden», Radius wählen, Ecke antippen.'],
     blatt({ bo, bu, h, y1, y2, nb, nt, lc, ly, a, ay }) {
       const o = bo / 2, u = bu / 2, n = nb / 2, le = lc / 2 + 5, y = h - ly, ya = h - ay, absatz = y1 === y2;
       return {
@@ -117,7 +117,7 @@ export const ZAHLEN: Task[] = [
         info: (x, v) => `von Mitte ${mm(Math.abs(x))} · von unten ${mm(h - v)}`,
         geg: [],
         sol: [
-          { n: 'Symmetrielinie', w: 'Sie zeigt: links und rechts sind gleich. Sie steht oben und unten über das Teil hinaus.', s: [L('m', 0, -5, 0, h + 5)] },
+          { n: 'Symmetrielinie', w: 'Sie zeigt: links und rechts sind gleich. Sie steht oben und unten etwas über die Kante hinaus. Unten darf sie im Ausschnitt enden oder durchlaufen.', s: [L('m', 0, -5, 0, h - nt + 5)] },
           { n: 'Umriss oben', w: `Breite ${bo}, also ${o} mm auf jede Seite. ${absatz ? 'Danach springt der Umriss waagrecht nach aussen.' : 'Danach läuft der Umriss schräg nach aussen.'}`, s: [L('b', -o, 0, o, 0), ...sx(L('b', o, 0, o, y1)), ...sx(L('b', o, y1, u, y2))] },
           { n: 'Umriss unten', w: `Breite ${bu}, also ${u} mm auf jede Seite.`, s: [...sx(L('b', u, y2, u, h)), ...sx(L('b', u, h, n, h))] },
           { n: 'Ausschnitt unten', w: 'Der Ausschnitt ist unten offen. Dort ist keine Linie.', s: [...sx(L('b', n, h, n, h - nt)), L('b', -n, h - nt, n, h - nt)] },
@@ -128,7 +128,7 @@ export const ZAHLEN: Task[] = [
           { n: 'Zwei Bohrungen ⌀10', w: `Die Mitten liegen ${a / 2} mm links und rechts der Symmetrielinie.`, s: [K(a / 2, ya, 5), K(-a / 2, ya, 5)] },
           { n: 'Mittelkreuze der Bohrungen', w: 'Jedes runde Loch bekommt ein Mittelkreuz.', s: [...sx(L('m', a / 2 - 10, ya, a / 2 + 10, ya)), ...sx(L('m', a / 2, ya - 10, a / 2, ya + 10))] },
         ],
-        auch: [L('m', -a / 2 - 10, ya, a / 2 + 10, ya)],
+        auch: [L('m', -a / 2 - 10, ya, a / 2 + 10, ya), L('m', 0, -5, 0, h + 5)],
         leerT: 'Das ist eine Ansicht, kein Schnitt. Also keine Schraffur.',
         beleg: { art: 'lehrer', text: 'Kap. 7 Bemassung: symmetrische Bleche, Rundung und Langloch auf dem Raster. Dort sind die Masse gesucht, hier das Teil. Das Blech ist ein eigenes.' },
       };
