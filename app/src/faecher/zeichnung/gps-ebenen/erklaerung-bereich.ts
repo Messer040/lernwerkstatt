@@ -16,7 +16,7 @@ const spann = (w: number[]) => Math.max(...w) - Math.min(...w);
 /** Stücke der Kufe von K bis L nachfahren (Koordinaten wie kufe() in bilder.ts). */
 const stuecke = (b: Bild, k: B.Kufe, welche: 'gerade' | 'rund' | 'alle', nummern = false): Bild => dazu(b, (s) => {
   const e = 4, xK = 100, yo = 120, r1 = k.R1 * e, r2 = k.R2 * e, xc = xK + k.l1 * e, xv = xc + r1, y1 = yo + r1, y2 = y1 + k.l2 * e, ys = y2 + r2, q = Math.SQRT1_2;
-  const t: [boolean, string, number, number][] = [[false, `M${xK} ${yo}H${xc}`, (xK + xc) / 2, yo + 24], [true, `M${xc} ${yo}A${r1} ${r1} 0 0 1 ${xv} ${y1}`, xc + r1 * q + 18, y1 - r1 * q - 8], [false, `M${xv} ${y1}V${y2}`, xv - 20, (y1 + y2) / 2]];
+  const t: [boolean, string, number, number][] = [[false, `M${xK} ${yo}H${xc}`, xK + 14, yo + 24], [true, `M${xc} ${yo}A${r1} ${r1} 0 0 1 ${xv} ${y1}`, xc + r1 * q + 18, y1 - r1 * q - 8], [false, `M${xv} ${y1}V${y2}`, xv - 20, (y1 + y2) / 2]];
   if (k.R2) t.push([true, `M${xv} ${y2}A${r2} ${r2} 0 0 0 ${xv + r2} ${ys}`, xv + r2 * (1 - q) + 15, ys - r2 * (1 - q) - 13], [false, `M${xv + r2} ${ys}H${xv + r2 + k.l3 * e}`, xv + r2 + k.l3 * 2, ys + 24]);
   t.forEach(([rund, d]) => { if (welche === 'alle' || (welche === 'rund') === rund) s.append(el('path', { d, fill: 'none', stroke: rund ? C.R : C.V, 'stroke-width': 7, 'stroke-opacity': 0.8 })); });
   if (nummern) t.forEach(([, , x, y], i) => { s.append(el('circle', { cx: x, cy: y, r: 12, fill: C.V })); wo(s, x, y + 6, String(i + 1), '#fff', 'middle'); });
@@ -52,10 +52,10 @@ export const BEREICH: SchrittMap = {
     const k = p as B.Kufe & { t: number }, b: Bild = () => B.kufe({ ...k, wert: h(k.t) }), lang = k.R2 > 0, ger = [k.l1, k.l2, k.l3].filter(Boolean), G = ger.reduce((a, c) => a + c, 0), bo = [k.R1, k.R2].filter(Boolean), z = (r: number) => fmt((Math.PI * r) / 2, 2);
     const BO = Math.round(bo.reduce((a, r) => a + Math.round(Math.PI * r * 50) / 100, 0) * 100) / 100, L = fmt(kufenLaenge(k), 1);
     return E([
-      [gegGes(`${ger.map((x) => `${x} mm`).join(', ')} gerade; ${bo.map((r) => `R${r}`).join(' und ')} als Viertelkreis`, 'Zahl der Stücke und Länge der Kontur von K bis L'), b],
+      [gegGes(`${ger.map((x) => `${x} mm`).join(', ')} gerade; ${k.R1 === k.R2 ? `2× R${k.R1}` : bo.map((r) => `R${r}`).join(' und ')} als Viertelkreis`, 'Zahl der Stücke und Länge der Kontur von K bis L'), b],
       [`a) Leg den Finger auf K und fahr bis L. Jedes Mal, wenn gerade und rund wechseln, beginnt ein neues Stück. Es sind <b>${lang ? 5 : 3}</b> Stücke.`, stuecke(b, k, 'alle', true)],
       [`b) Zähl zuerst nur die geraden Stücke zusammen: ${eq(`${ger.join(' + ')} = ${G} mm`)}`, mitZeilen(stuecke(b, k, 'gerade'), [`${ger.join(' + ')} = ${G} mm`])],
-      [`Jetzt die Rundungen. Ein ganzer Kreis ist 2 · π · R lang, ein Viertel davon also π · R : 2. ${bo.map((r) => `Bei R${r}: ${z(r)} mm.`).join(' ')} Der Radius selber ist nicht die Länge des Bogens.`, mitZeilen(stuecke(b, k, 'rund'), bo.map((r) => `π · ${r} : 2 = ${z(r)} mm`))],
+      [`Jetzt die Rundungen. Ein ganzer Kreis ist 2 · π · R lang, ein Viertel davon also π · R : 2. ${k.R1 === k.R2 ? `Bei R${k.R1}: ${z(k.R1)} mm, und das zweimal.` : bo.map((r) => `Bei R${r}: ${z(r)} mm.`).join(' ')} Der Radius selber ist nicht die Länge des Bogens.`, mitZeilen(stuecke(b, k, 'rund'), bo.map((r) => `π · ${r} : 2 = ${z(r)} mm`))],
       [`Zähl beides zusammen: ${eq(`${G} + ${bo.map(z).join(' + ')} = <b>${L} mm</b>`)}. So lang muss das Dichtband sein.`, mitZeilen(stuecke(b, k, 'alle'), [`${G} + ${fmt(BO, 2)} = ${L} mm`], { resultat: true })],
       [`Kontrolle: Mit den Ecken statt der Rundungen wäre der Weg ${G + 2 * (k.R1 + k.R2)} mm lang. Der Bogen kürzt jede Ecke ab. ${L} ist etwas kleiner, das passt.`, dazu(stuecke(b, k, 'alle'), (s) => { const e = 4, xc = 100 + k.l1 * e, xv = xc + k.R1 * e, y1 = 120 + k.R1 * e, y2 = y1 + k.l2 * e; const w = `M${xc} 120H${xv}V${y1}${k.R2 ? `M${xv} ${y2}V${y2 + k.R2 * e}H${xv + k.R2 * e}` : ''}`; s.append(el('path', { d: w, fill: 'none', stroke: '#d32f2f', 'stroke-width': 3, 'stroke-dasharray': '8 5' })); })],
       [`c) UF macht aus den ${lang ? 'fünf' : 'drei'} Stücken eine einzige Fläche: <b>${antwort('eb9', p, 2)}</b> Mit getrennten Zonen (SZ) dürfte an jedem Übergang ein Absatz sein. Das Band läge nicht sauber.`, kasten(b, [426, 26, 104, 27])],
@@ -91,7 +91,7 @@ export const BEREICH: SchrittMap = {
       [`c) Vergleiche mit dem Rahmen: ${zwei(inn)} ${gut ? '≤' : '>'} ${zwei(t)}. Urteil: <b>${antwort('eb11', p, 2)}</b>.`, mitZeilen(b, [`${zwei(inn)} mm ${gut ? '≤' : '>'} ${zwei(t)} mm`], { resultat: true })],
       [`Kontrolle: Mit allen Werten kämen ${zwei(ganz)} mm heraus. Das ist mehr, weil die Ränder nicht so genau sind. Dort läuft der Schlitten nie, also zählt es nicht.`, dazu(b, (s) => { linie(s, X(3), 160, X(a), 160, 7, { stroke: C.GRAU, 'stroke-opacity': 0.8 }); linie(s, X(e), 160, X(97), 160, 7, { stroke: C.GRAU, 'stroke-opacity': 0.8 }); })],
       [`d) Schau die ${a} und die ${br} an: Beide stehen im Kästchen, ohne ±. Der Bereich ist nur ein Ort zum Messen, darum ist er genau festgelegt: <b>${antwort('eb11', p, 3)}</b>.`, ring(ring(b, X(a / 2), 285, 24, 18), X(a + br / 2), 285, 24, 18)],
-      [`e) «${h(t)}/${br}» nennt eine Länge, aber keinen Anfang. Das Stück darf überall liegen: <b>${antwort('eb11', p, 4)}</b>. Du schiebst es über die ganze Leiste, und es muss immer stimmen.`, bild(190, 'Teillänge verschieben', (s) => { kante(s, 'M70,110 H510 V170 H70 Z'); for (const [x, y] of [[74, 98], [160, 74], [506 - 4.4 * br, 50]]) { linie(s, x, y, x + 4.4 * br, y, 6, { stroke: C.V }); wo(s, x + 2.2 * br, y - 7, `${br} mm`, C.V, 'middle'); } })],
+      [`e) «${h(t)}/${br}» nennt eine Länge, aber keinen Anfang. Das Stück darf überall liegen: <b>${antwort('eb11', p, 4)}</b>. Du schiebst es über die ganze Leiste, und es muss immer stimmen.`, bild(190, 'Teillänge verschieben', (s) => { kante(s, 'M70,110 H510 V170 H70 Z'); for (const [x, y] of [[74, 98], [160, 66], [506 - 4.4 * br, 34]]) { linie(s, x, y, x + 4.4 * br, y, 6, { stroke: C.V }); wo(s, x + 2.2 * br, y - 7, `${br} mm`, C.V, 'middle'); } })],
     ]);
   },
 };

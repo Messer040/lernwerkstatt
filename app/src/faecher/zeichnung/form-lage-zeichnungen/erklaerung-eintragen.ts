@@ -43,7 +43,7 @@ export const EINTRAGEN: SchrittMap = {
     return E([
       ['Stell dir das Teil auf dem Tisch vor. Welche Fläche liegt auf, welche soll zu ihr passen? Schreib für beide auf: Fläche oder Achse?', lm(lm(b, C.M, [50, 84, 120, 84]), C.V, [65, 25, 65, 69])],
       ['Die Anschlagfläche steht senkrecht, die Unterseite liegt waagrecht. Der Winkel ist 90°. Also <b>Rechtwinkligkeit</b>. Neigung nimmt man bei anderen Winkeln.', t(1, 0)],
-      ['Die Fläche muss zwischen zwei Ebenen Platz haben, die senkrecht zu A stehen. Kippt sie zu viel, stösst sie an.', senkrecht('flaeche', '0,1')],
+      ['Die Fläche muss zwischen zwei Ebenen Platz haben, die senkrecht zu A stehen. Kippt sie zu viel, ragt sie aus der Zone.', senkrecht('flaeche', '0,1')],
       ['Der Wert ist <b>0,1</b>. Kein ⌀, denn toleriert ist eine Fläche. ⌀ gibt es nur bei einer Achse.', t(2, 1)],
       ['Rechtwinklig wozu? Zur Unterseite <b>A</b>. Im Rahmen steht darum A im letzten Feld.', rm(t(3, 2), 58, 90, 6, 9)],
       ['Jetzt zum Dreieck. Der Bezug ist eine Fläche, also gehört es: <b>Auf der Kontur der Unterseite oder auf ihrer Verlängerung.</b> Am Masspfeil wäre eine Mitte gemeint, nicht die Fläche.', lageRegel()],
@@ -59,7 +59,7 @@ export const EINTRAGEN: SchrittMap = {
       ['Ein Zylinder bekommt das Zeichen ⌀ vor dem Wert: <b>⌀0,01</b>. Ohne ⌀ dürfte der Zapfen in einer Richtung beliebig kippen.', t(2, 1)],
       ['Bezug ist die Auflagefläche <b>A</b>. Das Dreieck sitzt direkt auf der Kante unten.', rm(t(3, 2), 70, 88, 6, 9)],
       ['Woran sieht man, dass die Achse gemeint ist? <b>Der Pfeil steht in der Verlängerung der Masslinie ⌀16 h6.</b> Neben dem Mass, direkt auf der Kante, wäre nur der Mantel gemeint.', lageRegel(true)],
-      ['Warum nicht wegen dem A? A ist hier eine Fläche und nur der Bezug. Das tolerierte Element zeigt immer der Pfeil. Er trifft hier das Mass ⌀16 h6.', rm(t(3), 98, 30, 6, 5)],
+      ['Sagt das A im Rahmen, dass eine Achse gemeint ist? Nein. A ist hier eine Fläche und nur der Bezug. Das tolerierte Element zeigt immer der Pfeil. Er trifft hier das Mass ⌀16 h6.', rm(t(3), 98, 30, 6, 5)],
     ]);
   },
   fz12: () => {

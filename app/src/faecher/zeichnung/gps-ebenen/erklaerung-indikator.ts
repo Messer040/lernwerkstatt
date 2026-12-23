@@ -67,7 +67,7 @@ export const INDIKATOR: SchrittMap = {
       [q.ok, q.okB],
       [q.fehl, q.fB],
       [`a) Falsch ist also: <b>${antwort('eb5', p, 0)}</b>. Die anderen drei Punkte der Checkliste sind in Ordnung.`, q.fB],
-      [`b) ${q.gut} Richtig ist: <b>${antwort('eb5', p, 1)}</b>`, q.gB],
+      [`b) ${q.gut} ${f === 'kreis' ? 'Solange er fehlt, gilt:' : 'Richtig ist:'} <b>${antwort('eb5', p, 1).replace(/\.$/, '')}</b>.`, q.gB],
       [`c) Auf einer Fläche kann man Linien in jede Richtung ziehen. Das Linienprofil muss sagen, welche es meint. Der Schnitt zeigt es: <b>${antwort('eb5', p, 2)}</b>`, dazu(vg(0), (s) => { for (const x of [446, 465, 484]) linie(s, x, 148, x, 302, 2.6, { stroke: C.R, 'stroke-dasharray': '9 5' }); })],
       ['Kontrolle: Lies die richtige Angabe laut. Linienprofil ringsum, geschnitten rechtwinklig zu B, Umriss parallel zu A. Nichts fehlt.', ring(vg(0, 1), 235, 65, 14)],
     ]);
@@ -117,7 +117,7 @@ export const INDIKATOR: SchrittMap = {
       [`b) Nach rechts begrenzen die Platten rechtwinklig zu B. Das ist die ${par1 ? 'untere' : 'obere'} Zeile: <b>${h(tx)} mm</b>. Nicht halbieren: Nur die Richtung ist fest, die Zone darf mit dem Zapfen mitwandern.`, mitZeilen(draufsicht('beide', h(ty), h(tx)), [`nach rechts höchstens ${h(tx)} mm`], { resultat: true })],
       [`c) Prüfe jede Richtung einzeln. Rechts: ${h(p.dx)} ${xs ? '>' : '≤'} ${h(tx)}. Hinten: ${h(p.dy)} ${ys ? '>' : '≤'} ${h(ty)}. Urteil: <b>${antwort('eb8', p, 2)}</b>.`, zone],
       [`d) Leg einen Kreis in das Rechteck. Er stösst zuerst in der schmalen Richtung an. Die kleinere Breite entscheidet: <b>⌀${h(d)} mm</b>.`, mitZeilen(dazu(zone, (s) => s.append(el('circle', { cx: x0 + (tx * kx) / 2, cy: y0 - (ty * kx) / 2, r: (d * kx) / 2, fill: C.M, 'fill-opacity': 0.25, stroke: C.M, 'stroke-width': 3 }))), [`grösstes ⌀ = ${h(d)} mm`], { resultat: true })],
-      [`Kontrolle: Mit ⌀${h(Math.max(tx, ty))} würde der Kreis auf zwei Seiten aus dem Rechteck ragen. Dort wäre die Achse noch im Kreis, aber nach der Zeichnung schon Ausschuss.`, dazu(zone, (s) => s.append(el('circle', { cx: x0 + (tx * kx) / 2, cy: y0 - (ty * kx) / 2, r: (Math.max(tx, ty) * kx) / 2, fill: 'none', stroke: '#d32f2f', 'stroke-width': 3, 'stroke-dasharray': '9 6' })))],
+      [`Kontrolle: Mit ⌀${h(Math.max(tx, ty))} würde der Kreis auf zwei Seiten aus dem Rechteck ragen. Dort wäre die Achse noch im Kreis, aber nach der Zeichnung schon Ausschuss.`, dazu(zone, (s) => { s.querySelectorAll(`text, [stroke="${C.L}"]`).forEach((x) => x.remove()); wo(s, x0 + (tx * kx) / 2 + (Math.max(tx, ty) * kx) / 2 + 14, y0 - (ty * kx) / 2 + 6, `⌀${h(Math.max(tx, ty))}`, '#d32f2f'); s.append(el('circle', { cx: x0 + (tx * kx) / 2, cy: y0 - (ty * kx) / 2, r: (Math.max(tx, ty) * kx) / 2, fill: 'none', stroke: '#d32f2f', 'stroke-width': 3, 'stroke-dasharray': '9 6' })); })],
     ]);
   },
 };

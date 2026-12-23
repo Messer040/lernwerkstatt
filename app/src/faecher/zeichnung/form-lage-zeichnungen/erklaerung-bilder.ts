@@ -37,15 +37,15 @@ export const eintrag = (b: Bild, fx: number, fy: number, sym: string, wert: stri
 
 // ---------- eigene Zonenbilder (640 breit) ----------
 /** Welle an Prüfachse A mit Messuhr. Pfeil = Drehen. ohne = Bezugsachse fehlt. */
-export const messuhr = (o: { plan?: boolean; ohne?: boolean } = {}): Bild => bild(250, 'Messuhr am drehenden Teil', (s) => {
+export const messuhr = (o: { plan?: boolean; ohne?: boolean; gross?: boolean } = {}): Bild => bild(250, 'Messuhr am drehenden Teil', (s) => {
   if (o.plan) { kante(s, 'M130,135 H380 V175 H130 Z'); kante(s, 'M380,80 H430 V230 H380 Z'); }
   else { kante(s, 'M130,115 H330 V195 H130 Z'); kante(s, 'M330,130 H480 V180 H330 Z'); }
   mittellinie(s, 90, 155, 540, 155);
   if (!o.ohne) { linie(s, 90, 155, 540, 155, 4, { stroke: C.M, 'stroke-opacity': 0.7 }); wo(s, 66, 162, 'A', C.M); } else wo(s, 62, 162, '?', ROT);
   dreh(s, 560, 155, 26);
-  const [x, y] = o.plan ? [500, 60] : [410, 60];
+  const [x, y] = o.plan ? [500, 60] : o.gross ? [230, 46] : [410, 60];
   s.append(el('circle', { cx: x, cy: y, r: 30, fill: '#fff', stroke: C.INK, 'stroke-width': 2.4 })); linie(s, x, y, x + 13, y - 18, 2.4, { stroke: C.V });
-  if (o.plan) { linie(s, x - 30, y + 6, 446, 98, 3); linie(s, 446, 98, 432, 98, 3); } else linie(s, x, y + 30, x, 129, 4);
+  if (o.plan) { linie(s, x - 30, y + 6, 446, 98, 3); linie(s, 446, 98, 432, 98, 3); } else linie(s, x, y + 30, x, o.gross ? 114 : 129, 4);
 });
 /** Rundes Teil: Mantel zwischen zwei Zylindern (von der Seite) und zwei Kreisen (von vorn). */
 export const mantel = (t: string, nurKreis = false): Bild => bild(250, 'Zone zwischen zwei Zylindern', (s) => {

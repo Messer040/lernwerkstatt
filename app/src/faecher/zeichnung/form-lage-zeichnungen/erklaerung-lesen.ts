@@ -54,7 +54,7 @@ export const LESEN: SchrittMap = {
     return E([
       ['Such zuerst die zwei Partner: Welches Element ist toleriert (Pfeil) und welches ist der Bezug (Dreieck A)? Schau, ob beide am Mass stehen.', rm(rm(b, 159, 46, 5, 7), 159, 107, 6, 9)],
       ['Frage 1: Der Pfeil trifft die verlängerte Masslinie ⌀12 H7. Am Mass gilt immer die Mitte: <b>Die Achse der Bohrung ⌀12.</b>', lm(rm(b, 159, 46, 5, 7), C.R, [129, 54, 148, 54])],
-      ['Stünde der Pfeil neben dem Mass auf der Kante, wäre die Wandfläche gemeint. Das ist die häufigste Verwechslung.', lageRegel(true)],
+      ['Stünde der Pfeil neben dem Mass auf der Kante, wäre die Wandfläche gemeint. Hier geht es aber um die Mitte der Bohrung, denn dort läuft die Welle.', lageRegel(true)],
       ['Frage 2: Vor 0,03 steht ⌀, die Zone ist also ein Zylinder. Parallelität gibt ihm nur die Richtung: <b>Ein Zylinder mit ⌀0,03, der parallel zur Bezugsachse A liegt.</b>', bohrungen()],
       ['Liegt der Zylinder auf der Achse A? Nein. Das wäre Koaxialität. Hier sind es zwei verschiedene Bohrungen, 36 mm auseinander.', rm(lm(b, C.M, [129, 90, 148, 90]), 43, 72, 5, 11)],
       ['Frage 3: Den Zylinder darfst du nach oben und unten schieben, er bleibt parallel. Den Abstand begrenzt er also nicht.', bohrungen({ schieb: true })],
