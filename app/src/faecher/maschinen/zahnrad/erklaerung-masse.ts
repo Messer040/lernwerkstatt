@@ -126,7 +126,7 @@ export const MASSE: SchrittMap = {
   },
   z11: (p) => {
     const m = p.m, c = 0.25 * m, b = () => Z.zahn({ c: 'c = ?', h: 'h = ?', m: `m = ${fmt(m)} mm` });
-    const A: [string, string] = ['c = ?', `c = ${mmx(c)}`], H: [string, string] = ['h = ?', `h = ${mmx(2.25 * m)}`];
+    const A: [string, string] = ['c = ?', X(c)], H: [string, string] = ['h = ?', `h = ${mmx(2.25 * m)}`];
     return E([
       [gegGes(`Modul ${l('m = ' + mmx(m))}`, `Kopfspiel ${l('c')} und Zahnhöhe ${l('h')}`), nurBis(b, 'bauteil')],
       ['Die gestrichelte Linie ist der Kopf des Gegenrads. Bis zum Zahngrund bleibt ein Spalt. Dieser Spalt ist das Kopfspiel c.', hebe(b, 'c = ?')],

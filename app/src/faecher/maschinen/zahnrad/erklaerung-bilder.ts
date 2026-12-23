@@ -34,6 +34,20 @@ const blau = (s: S, x: number, y: number, t: string, o: Record<string, string | 
 const M = { 'text-anchor': 'middle' };
 const poly = (s: S, p: P[], fill: string, o: Record<string, string | number> = {}) =>
   s.append(el('polygon', { points: p.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' '), fill, stroke: C.STAHLRAND, 'stroke-width': 1.8, ...o }));
+/** Polygon auf ein Rechteck zuschneiden (Sutherland-Hodgman), damit nichts ausserhalb des Blatts liegt. */
+function zuschnitt(p: P[], x1: number, y1: number, x2: number, y2: number): P[] {
+  let q = p;
+  for (const [i, g, v] of [[0, x1, 1], [0, x2, -1], [1, y1, 1], [1, y2, -1]] as [0 | 1, number, number][]) {
+    const o: P[] = [], in_ = (a: P) => v * (a[i] - g) >= 0;
+    q.forEach((b, k) => {
+      const a = q[(k + q.length - 1) % q.length];
+      if (in_(a) !== in_(b)) { const t = (g - a[i]) / (b[i] - a[i]); o.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); }
+      if (in_(b)) o.push(b);
+    });
+    q = o;
+  }
+  return q;
+}
 const pfeile = (s: S) => ({ 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
 const strichP = (s: S, x1: number, y1: number, x2: number, y2: number, farbe: string = C.L) =>
   line(s, x1, y1, x2, y2, { stroke: farbe, 'stroke-width': 1.4, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
@@ -93,7 +107,7 @@ export const teilkreise = (z1: number, z2: number, o: KreiseT = {}): Bild => () 
   rad(c1, xb, o.r1); rad(xb, c2, o.r2);
   for (const c of [c1, c2]) s.append(el('circle', { cx: c, cy, r: 5, fill: C.INK }));
   s.append(el('circle', { cx: xb, cy, r: 6, fill: C.F }));
-  if (o.a !== undefined) { massH(s, c1, c2, 306, '', cy); blau(s, xb, 298, o.a, M); }
+  if (o.a !== undefined) { massH(s, c1, c2, 306, '', cy); blau(s, (c1 + c2) / 2, 298, o.a, M); }
   return s;
 };
 /** Hohlrad und Ritzel als Teilkreise: a = r_2 − r_1. */
@@ -135,13 +149,12 @@ export const abgerollt = (o: { u: string; p: string; unten?: string }): Bild => 
 };
 /** Zwei Zahnreihen gegeneinander. Verschiedener Modul: Zahn trifft auf Zahn. */
 export const zahnreihen = (m1: number, m2: number, t1: string, t2: string): Bild => () => {
-  const s = blatt(330, 'Zwei Zahnreihen im Eingriff'), k = 100 / PI / Math.max(m1, m2), a = m1 * k, b = m2 * k, P1 = PI * a, P2 = PI * b, x0 = 70, y = 160, cl = `${s.getAttribute('data-mid')}zr`;
-  s.querySelector('defs')!.append(el('clipPath', { id: cl }, el('rect', { x: 30, y: 0, width: 580, height: 330 })));
+  const s = blatt(330, 'Zwei Zahnreihen im Eingriff'), k = 100 / PI / Math.max(m1, m2), a = m1 * k, b = m2 * k, P1 = PI * a, P2 = PI * b, x0 = 70, y = 160;
   const reihe = (m: number, p0: number, p: number, v: number, fill: string) => {
     const q: P[] = [[-100, y + v * 1.25 * m]], c: number[] = [];
     for (let x = p0 - p; x < 720; x += p) { c.push(x); const h = p / 4; q.push([x - h - 1.25 * m * TAN, y + v * 1.25 * m], [x - h + m * TAN, y - v * m], [x + h - m * TAN, y - v * m], [x + h + 1.25 * m * TAN, y + v * 1.25 * m]); }
     q.push([760, y + v * 1.25 * m], [760, y + v * 78], [-100, y + v * 78]);
-    poly(s, q, fill, { 'clip-path': `url(#${cl})`, opacity: 0.8 });
+    poly(s, zuschnitt(q, 30, 0, 610, 330), fill, { opacity: 0.8 });
     return c;
   };
   const c1 = reihe(a, x0, P1, 1, C.STAHL), c2 = reihe(b, x0 + P2 / 2, P2, -1, '#f3d98b');
@@ -183,18 +196,23 @@ export const aussenInnen = (o: { nur?: 'innen'; hi?: Kreis } = {}): Bild => () =
 // ---------- Eingriff gerade / schräg ----------
 /** Zahnkranz abgewickelt mit Eingriffszone. Wo Zähne die Zone kreuzen, tragen sie (magenta). */
 export const eingriffsfeld = (art: Verz, namen = ''): Bild => () => {
-  const s = blatt(290, 'Zahnkranz abgewickelt mit Eingriffszone'), xl = 60, xr = 440, yo = 34, yu = 234, za = 104, ze = 164, T = 62, cl = `${s.getAttribute('data-mid')}ef`, cz = `${s.getAttribute('data-mid')}ez`;
-  s.querySelector('defs')!.append(el('clipPath', { id: cl }, el('rect', { x: xl, y: yo, width: xr - xl, height: yu - yo })), el('clipPath', { id: cz }, el('rect', { x: xl, y: za, width: xr - xl, height: ze - za })));
+  const s = blatt(290, 'Zahnkranz abgewickelt mit Eingriffszone'), xl = 60, xr = 440, yo = 34, yu = 234, za = 104, ze = 164, T = 62;
   s.append(el('rect', { x: xl, y: yo, width: xr - xl, height: yu - yo, fill: '#6f94c2', stroke: C.STAHLRAND, 'stroke-width': 1.8 }));
   const xm = (xl + xr) / 2, st = art === 'gerade' ? 0 : art === 'schraeg' ? 0.42 : 0.7;
   const f = (x: number) => (art === 'pfeil' || art === 'doppel' ? -Math.abs(x - xm) * st + 60 : (x - xm) * st);
-  const xs = [xl, xm, xr];
+  const xs = [xl, xm, xr], spaeter: [number, number, number, number][] = [];
   s.append(el('rect', { x: xl, y: za, width: xr - xl, height: ze - za, fill: '#fff3bf', opacity: 0.75 }));
-  for (let i = -4; i <= 6; i++) {
+  for (let i = -5; i <= 6; i++) {
     const y0 = 134 + i * T, o: P[] = xs.map((x) => [x, y0 + f(x) - 12]), u: P[] = xs.map((x): P => [x, y0 + f(x) + 12]).reverse();
-    poly(s, [...o, ...u], '#d3e4f6', { 'clip-path': `url(#${cl})`, 'stroke-width': 1 });
-    s.append(el('polyline', { points: xs.map((x) => `${x},${(y0 + f(x)).toFixed(1)}`).join(' '), fill: 'none', stroke: C.F, 'stroke-width': 6, 'clip-path': `url(#${cz})` }));
+    const z = zuschnitt([...o, ...u], xl, yo, xr, yu);
+    if (z.length > 2) poly(s, z, '#d3e4f6', { 'stroke-width': 1 });
+    // Zahnmitte innerhalb der Eingriffszone: dort trägt der Zahn
+    for (const [a, b] of [[xl, xm], [xm, xr]]) {
+      const drin = Array.from({ length: 96 }, (_, k) => a + ((b - a) * k) / 95).filter((x) => y0 + f(x) >= za && y0 + f(x) <= ze);
+      if (drin.length > 2) spaeter.push([drin[0], y0 + f(drin[0]), drin[drin.length - 1], y0 + f(drin[drin.length - 1])]);
+    }
   }
+  for (const q of spaeter) line(s, ...q, { stroke: C.F, 'stroke-width': 6 });
   s.append(el('rect', { x: xl, y: za, width: xr - xl, height: ze - za, fill: 'none', stroke: '#e0a800', 'stroke-width': 2.5 }));
   t21(s, 456, 128, 'Eingriffszone'); t21(s, 456, 154, 'Zahn trägt', { fill: C.F, 'font-weight': 600 });
   t21(s, xl, 268, 'Achsrichtung →', { 'font-size': 19, fill: C.GRAU });
@@ -219,6 +237,35 @@ export const dreieck = (grad: number, o: { w: string; an: string; geg: string; h
   if (o.hyp) blau(s, x0 + L / 2 - 14, y0 - H / 2 - 18, o.hyp, { 'text-anchor': 'end' });
   return s;
 };
+
+// ---------- Kegelrad und Zahnstange ----------
+/** Zahnkopf am Kegelrad: steht senkrecht auf dem Teilkegel, also schräg. Nur m · cos δ zählt für den Durchmesser. */
+export const kopfSchraeg = (grad: number, o: { cos?: string; sin?: string; w?: string } = {}): Bild => () => {
+  const s = blatt(310, 'Zahnkopf am Kegelrad, schräg zur Achse'), w = Math.max(18, Math.min(44, grad)) * G, S0: P = [40, 276], L = Math.min(420, 150 / Math.sin(w)), H = 112;
+  const T: P = [S0[0] + L * Math.cos(w), S0[1] - L * Math.sin(w)], K: P = [T[0] - H * Math.sin(w), T[1] - H * Math.cos(w)];
+  mittellinie(s, 20, S0[1], 620, S0[1]); t21(s, 620, S0[1] - 10, 'Radachse', { 'font-size': 19, fill: C.GRAU, 'text-anchor': 'end' });
+  strichP(s, S0[0], S0[1], T[0], T[1]);
+  t21(s, S0[0] + 0.52 * L * Math.cos(w) + 14, S0[1] - 0.52 * L * Math.sin(w) + 24, 'Teilkegel', { fill: C.L });
+  const q = (r: number, a: number): string => `${(S0[0] + r * Math.cos(a)).toFixed(1)},${(S0[1] - r * Math.sin(a)).toFixed(1)}`;
+  s.append(el('path', { d: `M${q(90, 0)} A90,90 0 0 0 ${q(90, w)}`, fill: 'none', stroke: C.INK, 'stroke-width': 1.6 }));
+  t21(s, S0[0] + 100, S0[1] - 12, 'δ', { 'font-weight': 700 });
+  line(s, T[0], T[1], T[0], K[1], { stroke: '#e0a800', 'stroke-width': 6 });
+  line(s, K[0], K[1], T[0], K[1], { stroke: o.sin ? '#e0a800' : C.GRAU, 'stroke-width': o.sin ? 6 : 1.4, 'stroke-dasharray': o.sin ? 'none' : '6 5' });
+  line(s, T[0], T[1], K[0], K[1], { stroke: C.L, 'stroke-width': 4 });
+  s.append(el('circle', { cx: T[0], cy: T[1], r: 5, fill: C.INK }), el('circle', { cx: K[0], cy: K[1], r: 5, fill: C.INK }));
+  blau(s, (T[0] + K[0]) / 2 - 12, (T[1] + K[1]) / 2 + 2, 'm', { 'text-anchor': 'end' });
+  blau(s, T[0] + 14, (T[1] + K[1]) / 2 + 7, o.cos ?? 'm · cos δ');
+  if (o.sin) blau(s, (T[0] + K[0]) / 2, K[1] - 12, o.sin, M);
+  return s;
+};
+/** Zahnstangenprofil mit Eingriffswinkel 20° an der Flanke. */
+export const eingriffswinkel = (): Bild => dazu(() => Z.zahn({ ha: '', hf: '', h: '', c: '', p: 'p' }), (s) => {
+  const x = 235 + (PI * 80) / 4, y = 152, r = 74;
+  line(s, x, 60, x, 250, { stroke: C.F, 'stroke-width': 2, 'stroke-dasharray': '8 5' });
+  line(s, x - 92 * TAN, y - 92, x + 98 * TAN, y + 98, { stroke: C.F, 'stroke-width': 4 });
+  s.append(el('path', { d: `M${x},${y - r} A${r},${r} 0 0 0 ${(x - r * Math.sin(20 * G)).toFixed(1)},${(y - r * Math.cos(20 * G)).toFixed(1)}`, fill: 'none', stroke: C.F, 'stroke-width': 2.5 }));
+  t21(s, x + 8, 100, '20°', { fill: C.F, 'font-weight': 700 });
+});
 
 // ---------- Tabelle ----------
 /** Zweispaltige Liste, Zeile hi gelb. */

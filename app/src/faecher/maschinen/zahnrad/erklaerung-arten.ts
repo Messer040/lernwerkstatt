@@ -17,7 +17,7 @@ const N = (x: number) => `${fmt(x, 0)} N`;
 
 // ---------- Vor- und Nachteile ----------
 export const VOR_ZEILEN: [string, string][] = [['kein Schlupf', 'Zähne greifen formschlüssig'], ['grosse Drehmomente', 'Kraft geht von Zahn zu Zahn'], ['wenig Platz', 'Wellen liegen nahe beieinander'], ['hoher Wirkungsgrad', 'Flanken wälzen, wenig Reibung']];
-export const NACH_ZEILEN: [string, string][] = [['laut', 'jeder Eingriff ist ein kleiner Stoss'], ['braucht Schmierung', 'Metall läuft auf Metall'], ['Stösse gehen hart durch', 'Stahl federt fast nicht'], ['teure Fertigung', 'Form und Teilung müssen genau sein']];
+export const NACH_ZEILEN: [string, string][] = [['laut', 'jeder Eingriff ist ein kleiner Stoss'], ['braucht Schmierung', 'Metall läuft auf Metall'], ['Stösse gehen hart durch', 'Stahl federt fast nicht'], ['teure Fertigung', 'Form und Teilung genau']];
 const VG = ['Ein Riemen kann etwas rutschen, ein Zahn nicht. Darum bleibt die Übersetzung genau.', 'Beim Riemen begrenzt die Reibung die Kraft. Beim Zahnrad drückt Zahn auf Zahn, das trägt viel mehr.', 'Ein Riemen braucht Abstand, damit er die Scheiben genug umschlingt. Zahnräder liegen direkt aneinander.', 'Die Flanken wälzen sich ab und gleiten nur wenig. Mit Öl geht fast keine Energie verloren.'];
 const NG = ['Jeder neue Zahn schlägt leicht an. Der Riemen aus Gummi läuft dagegen fast lautlos.', 'Auf den Flanken läuft Stahl auf Stahl. Ohne Öl fressen sie. Der Riemen läuft trocken.', 'Der Riemen federt einen Stoss ab. Stahlzähne geben ihn direkt an die Welle weiter.', 'Flanken, Teilung und Achsabstand müssen genau stimmen. Eine Riemenscheibe ist viel einfacher.'];
 const stelle = (t: string, k: string[]) => k.findIndex((x) => t.includes(x));
