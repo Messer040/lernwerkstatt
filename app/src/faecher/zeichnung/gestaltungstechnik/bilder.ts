@@ -640,13 +640,13 @@ export const MOTIVE = {
 export type MotivName = keyof typeof MOTIVE;
 
 // ================================================================== Weitere Bilder
-/** Freistich Form E oder F: blau = weiterbearbeitete Flächen (NA S. 226). */
+/** Freistich Form E oder F: blau = weiterbearbeitete Flächen (NA 2022 S. 68). */
 export function freistichForm(form: 'E' | 'F', frage = true): S {
   const s = blatt(PH, 'Freistich wählen');
   const g = el('g'); s.append(g);
   const z: Z = { s, g };
   // Einzelheit im Schnitt, links und unten abgebrochen. E: Einstich nur in den Zylinder (Auslauf 15°).
-  // F: zusätzlich in die Planfläche (Neigung 8°). Die Tiefen sind übertrieben gezeichnet (NA Fig. 226/1 und 226/2).
+  // F: zusätzlich in die Planfläche (Neigung 8°). Die Tiefen sind übertrieben gezeichnet (NA 2022 Fig. 68/1 und 68/2).
   const kontur = form === 'E' ? 'M230,20 L230,116 Q230,134 248,134 L282,134 L334,120 L590,120' : 'M230,20 L230,62 L222,117 Q220,134 238,134 L282,134 L334,120 L590,120';
   P(z, `${kontur} L590,158 Q540,164 480,158 T360,160 T240,158 T120,160 Q114,120 120,90 T120,20 Z`, { fill: schraffur(s), stroke: 'none' });
   L(z, 120, 20, 230, 20, { stroke: '#fff' });
@@ -656,7 +656,7 @@ export function freistichForm(form: 'E' | 'F', frage = true): S {
   if (form === 'F') L(z, 230, 22, 230, 60, { stroke: C.L, 'stroke-width': 6 });
   T(z, 600, 40, 'blau = weiterbearbeitet', { ...ende, fill: C.L, 'font-size': 19 });
   T(z, 600, 66, 'Einzelheit im Schnitt', grau(ende));
-  T(z, 355, 192, frage ? 'Freistich DIN 509 – ?' : `Freistich DIN 509 – Form ${form}`, { ...mitte, 'font-weight': 600 });
+  T(z, 355, 192, `Freistich ISO 18388, Form ${frage ? '?' : form}`, { ...mitte, 'font-weight': 600 });
   return s;
 }
 

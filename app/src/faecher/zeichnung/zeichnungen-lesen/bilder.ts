@@ -215,7 +215,7 @@ export function einzelheitX(o: { frage?: 'r' | 't' | null } = {}): S {
   // Oberfläche im Freistich
   line(s, xS - 1.4 * k, yW + t, xS - 24, yW - 95); line(s, xS - 24, yW - 95, xS - 170, yW - 95);
   oSym(s, xS - 156, yW - 95, { art: 'spanend', ra: 'Rz1max 25', w: 22 });
-  txt(s, 64, 36, 'Freistich DIN 509-E 1,2 × 0,2', { 'font-size': 17, 'font-weight': 600 });
+  txt(s, 64, 36, 'Freistich ISO 18388-E 1,2 × 0,2', { 'font-size': 17, 'font-weight': 600 });
   txt(s, 64, 58, 'gemessen auf dem Papier: 5-mal grösser', { 'font-size': 15, fill: C.GRAU });
   return masszahlenGross(s);
 }

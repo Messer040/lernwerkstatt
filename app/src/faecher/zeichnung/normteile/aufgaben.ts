@@ -277,23 +277,23 @@ export const AUFGABEN: Task[] = [
 
   // ---------------- Arbeitsbuch Maschinenelemente 8.1.13 «Richtlinien zur Formgestaltung» (Schule, 13.12.2026) ----------------
   task({
-    id: 'nt17', karte: 'formelemente', stufe: 2, familie: 'umgekehrt', title: 'Formelemente: Welche Norm gilt?', src: 'Arbeitsbuch 8.1.13, NA S. 216–245, TB S. 220–241',
+    id: 'nt17', karte: 'formelemente', stufe: 2, familie: 'umgekehrt', title: 'Formelemente: Welche Norm gilt?', src: 'Arbeitsbuch 8.1.13, NA S. 216–245, NA 2022 S. 68, TB S. 220–241',
     gen: () => ({ o: o() }),
     draw: () => formelemente(),
     text: () => 'Arbeitsbuch Maschinenelemente 8.1.13 «Richtlinien zur Formgestaltung»: Formelemente sind genormt. Welche Norm gilt jeweils? (Nach Normen-Auszug und Tabellenbuch.)',
     asks: (p) => [
-      wahl('a) Zentrierbohrung (am Fertigteil, ohne Gewinde)', p.o[0], 'ISO 6411', [['DIN 509', 'DIN 509 ist der Freistich.'], ['DIN 76-1', 'DIN 76-1 sind Gewindeausläufe und -freistiche.'], ['ISO 15065', 'ISO 15065 sind Senkungen für Senkschrauben.']]),
+      wahl('a) Zentrierbohrung (am Fertigteil, ohne Gewinde)', p.o[0], 'ISO 6411', [['ISO 18388', 'ISO 18388 ist der Freistich.'], ['DIN 76-1', 'DIN 76-1 sind Gewindeausläufe und -freistiche.'], ['ISO 15065', 'ISO 15065 sind Senkungen für Senkschrauben.']]),
       wahl('b) Zentrierbohrung 60° mit Gewinde', p.o[1], 'DIN 332-2', [['ISO 6411', 'ISO 6411 ist die Zentrierbohrung ohne Gewinde.'], ['DIN 76-1', 'DIN 76-1 sind Gewindeausläufe.'], ['ISO 273', 'ISO 273 sind Durchgangslöcher.']]),
-      wahl('c) Freistich am Wellenabsatz', p.o[2], 'DIN 509', [['DIN 76-1', 'DIN 76-1 ist der Gewindefreistich.'], ['ISO 6411', 'ISO 6411 ist die Zentrierbohrung.'], ['DIN 650', 'DIN 650 sind T-Nuten.']]),
-      wahl('d) Gewindeauslauf und Gewindefreistich', p.o[3], 'DIN 76-1', [['DIN 509', 'DIN 509 ist der Freistich ohne Gewinde.'], ['DIN 332-2', 'DIN 332-2 ist die Zentrierbohrung mit Gewinde.'], ['ISO 15065', 'ISO 15065 sind Senkungen.']]),
-      wahl('e) Durchgangsloch für Schrauben', p.o[4], 'ISO 273', [['ISO 15065', 'ISO 15065 sind Senkungen.'], ['DIN 509', 'DIN 509 ist der Freistich.'], ['DIN 650', 'DIN 650 sind T-Nuten.']]),
+      wahl('c) Freistich am Wellenabsatz', p.o[2], 'ISO 18388', [['DIN 76-1', 'DIN 76-1 ist der Gewindefreistich.'], ['ISO 6411', 'ISO 6411 ist die Zentrierbohrung.'], ['DIN 650', 'DIN 650 sind T-Nuten.']]),
+      wahl('d) Gewindeauslauf und Gewindefreistich', p.o[3], 'DIN 76-1', [['ISO 18388', 'ISO 18388 ist der Freistich ohne Gewinde.'], ['DIN 332-2', 'DIN 332-2 ist die Zentrierbohrung mit Gewinde.'], ['ISO 15065', 'ISO 15065 sind Senkungen.']]),
+      wahl('e) Durchgangsloch für Schrauben', p.o[4], 'ISO 273', [['ISO 15065', 'ISO 15065 sind Senkungen.'], ['ISO 18388', 'ISO 18388 ist der Freistich.'], ['DIN 650', 'DIN 650 sind T-Nuten.']]),
       wahl('f) Senkung für Senkschrauben', p.o[5], 'ISO 15065', [['ISO 273', 'ISO 273 sind Durchgangslöcher.'], ['ISO 6411', 'ISO 6411 ist die Zentrierbohrung.'], ['DIN 76-1', 'DIN 76-1 sind Gewindeausläufe.']]),
-      wahl('g) T-Nut im Maschinentisch', p.o[6], 'DIN 650', [['DIN 509', 'DIN 509 ist der Freistich.'], ['ISO 273', 'ISO 273 sind Durchgangslöcher.'], ['DIN 332-2', 'DIN 332-2 ist die Zentrierbohrung mit Gewinde.']]),
+      wahl('g) T-Nut im Maschinentisch', p.o[6], 'DIN 650', [['ISO 18388', 'ISO 18388 ist der Freistich.'], ['ISO 273', 'ISO 273 sind Durchgangslöcher.'], ['DIN 332-2', 'DIN 332-2 ist die Zentrierbohrung mit Gewinde.']]),
     ],
-    tipps: () => ['Zentrierbohrung: ISO 6411 (ohne Gewinde), DIN 332-2 (mit Gewinde).', 'Freistich DIN 509, Gewindefreistich DIN 76-1.', 'Durchgangsloch ISO 273, Senkung ISO 15065, T-Nut DIN 650.'],
+    tipps: () => ['Zentrierbohrung: ISO 6411 (ohne Gewinde), DIN 332-2 (mit Gewinde).', 'Freistich ISO 18388, Gewindefreistich DIN 76-1.', 'Durchgangsloch ISO 273, Senkung ISO 15065, T-Nut DIN 650.'],
     loesung: () => [
       'a) <b>ISO 6411</b>, z. B. «Zentrierbohrung ISO 6411-A4/8,5» (NA 3.10.1). b) <b>DIN 332-2</b>, z. B. «Zentrierbohrung DIN 332-D M8» (NA 3.10.2, bleibt am Teil).',
-      'c) <b>DIN 509</b>, z. B. «Freistich DIN 509-E 0,8 × 0,3» (NA 3.11). d) <b>DIN 76-1</b> (NA 3.14).',
+      'c) <b>ISO 18388</b>, z. B. «Freistich ISO 18388-E 0,8 × 0,3» (NA 2022, Kap. 1.15; im Tabellenbuch noch die frühere Norm DIN 509). d) <b>DIN 76-1</b> (NA 3.14).',
       'e) <b>ISO 273</b> (NA; Tabellenbuch: DIN EN 20273, Reihen fein, mittel, grob). f) <b>ISO 15065</b>, z. B. «Senkung ISO 15065-8» (TB; ältere Senkungen: DIN 74, DIN 974). g) <b>DIN 650</b> (TB, T-Nuten; Muttern DIN 508).',
       'Wellenende zylindrisch und Anfräsung: Dafür nennen Normen-Auszug und Tabellenbuch keine Norm. Im Arbeitsbuch steht «Norm bzw. Betriebsnorm»: Hier gilt die Betriebsnorm oder die Angabe des Lieferanten.',
     ],

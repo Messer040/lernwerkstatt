@@ -147,31 +147,35 @@ export function zbSchnittBild(form: 'A' | 'B' | 'R', z: Zb, o: { mitWerten?: boo
 /** Ausführlicher Freistich (Einzelheit) mit Buchstaben r, t₁, f (und t₂ bei Form F). Beschriftung im freien Raum. */
 export function fsDetailBild(form: 'E' | 'F', x: Fs, o: { werte?: boolean; zeigeForm?: boolean } = {}): S {
   const s = blatt(300, `Freistich Form ${form}`);
-  const k = Math.min(75, 300 / (x.f + x.t2 + 1), 95 / x.r);
   const ox = 210, oy = 200, H = 130;
-  const p = freistichDetail(s, form, ox, oy, k, { r: x.r, t1: x.t1, f: x.f, t2: x.t2, g: Math.min(x.g, (H * 0.7) / k) }, { H, xl: ox - 120, xe: Math.max(p0(ox, x, k) + 150, 560), tief: 80 });
+  // Form F: ganze Höhe g muss Platz haben, sonst stimmt die Neigung 8° in der Planfläche nicht
+  const k = Math.min(75, 300 / (x.f + x.t2 + 1), 95 / x.r, form === 'F' ? (H - 14) / x.g : 75);
+  const p = freistichDetail(s, form, ox, oy, k, { r: x.r, t1: x.t1, f: x.f, t2: x.t2, g: x.g }, { H, xl: ox - 120, xe: Math.max(p0(ox, x, k) + 150, 560), tief: 80 });
   const w = (n: number) => (o.werte ? ' = ' + String(n).replace('.', ',') : '');
   massH(s, ox, p.xRampe, 40, '', oy - H, oy);
   txt(s, (ox + p.xRampe) / 2, 32, `f${w(x.f)}`, { ...blau, 'text-anchor': 'middle' });
-  const xm = p.xRampe - ((x.t1 * k) / Math.tan(Math.PI / 12)) / 2;
-  hinweis(s, Math.max(xm, p.xBund + x.r * k + 4), p.yGrund, p.xRampe + 40, oy - 45, `t₁${w(x.t1)}`, { farbe: C.L });
+  // Pfeil auf die Mitte des flachen Grunds (zwischen Radius und 15°-Auslauf)
+  const xm = (p.xBund + x.r * k + p.xRampe - (x.t1 * k) / Math.tan(Math.PI / 12)) / 2;
+  hinweis(s, xm, p.yGrund, p.xRampe + 40, oy - 45, `t₁${w(x.t1)}`, { farbe: C.L });
   const a = Math.PI / 4, cx = p.xBund + x.r * k, cy = p.yGrund - x.r * k;
   hinweis(s, cx - x.r * k * Math.cos(a), cy + x.r * k * Math.sin(a), ox + 36, oy - 95, `r${w(x.r)}`, { farbe: C.L });
   txt(s, Math.max(p.xRampe + 70, 520), oy - 8, '15°', grau);
-  if (form === 'F') hinweis(s, p.xBund + 1, oy - Math.min(x.g * k, H * 0.7) * 0.5, ox - 40, 30, `t₂${w(x.t2)}`, { links: true, farbe: C.L });
+  if (form === 'F') hinweis(s, p.xBund + 1, oy - (x.r - x.t1) * k, ox - 40, 30, `t₂${w(x.t2)}`, { links: true, farbe: C.L });
   if (o.zeigeForm) txt(s, 620, 290, `Form ${form}`, { 'font-size': WS, fill: C.INK, 'font-weight': 600, 'text-anchor': 'end' });
   return gross(s, 21);
 }
 const p0 = (ox: number, x: Fs, k: number) => ox + x.f * k;
 
-/** Welle oder Bohrung mit vereinfacht angegebenem Freistich (NA Fig. 227/3–4). */
+/** Welle oder Bohrung mit vereinfacht angegebenem Freistich (NA 2022 Fig. 69/3–4): Volllinie am Ende des Freistichs, der Pfeil zeigt darauf. */
 export function fsVereinfachtBild(text: string, o: { bohrung?: boolean } = {}): S {
   const s = blatt(230, o.bohrung ? 'Bohrung mit Freistich' : 'Welle mit Freistich');
   if (!o.bohrung) {
     pfad(s, 'M130,70 L270,70 L270,95 L380,95 L380,185 L270,185 L270,210 L130,210');
     pfad(s, 'M130,70 C120,105 140,125 130,140 S140,180 130,210', { 'stroke-width': LB.schmal });
     mittellinie(s, 110, 140, 400, 140);
-    freistichVereinfacht(s, 270, 95, text, { dx: 46, dy: 50 });
+    line(s, 270, 95, 270, 185, { 'stroke-width': B });
+    line(s, 286, 95, 286, 185, { 'stroke-width': B });
+    freistichVereinfacht(s, 286, 116, text, { dx: 30, dy: 71 });
   } else {
     const h = schraffur(s);
     // Buchse im Schnitt: Bohrung mit Absatz (gross links, klein rechts)
@@ -181,7 +185,8 @@ export function fsVereinfachtBild(text: string, o: { bohrung?: boolean } = {}): 
     pfad(s, 'M150,70 L290,70 L290,80 L400,80'); pfad(s, 'M150,180 L290,180 L290,170 L400,170');
     line(s, 290, 70, 290, 180, { 'stroke-width': B }); line(s, 150, 70, 150, 180, { 'stroke-width': B });
     mittellinie(s, 130, 125, 420, 125);
-    freistichVereinfacht(s, 290, 70, text, { dx: 46, dy: 40 });
+    line(s, 274, 70, 274, 180, { 'stroke-width': B });
+    freistichVereinfacht(s, 274, 92, text, { dx: 30, dy: 62 });
   }
   return gross(s, 21);
 }
@@ -279,7 +284,9 @@ export function welleElemente(nr: Record<'zb' | 'fs' | 'rd' | 'ka', number>, o: 
   s.append(g);
   mittellinie(s, x0 - 20, ya, x3 + (o.zbArt === 'darf' ? 10 : 0), ya);
   zentrierAngabe(s, x3, ya, o.zbArt ?? 'muss', '');
-  freistichVereinfacht(s, x2, ya - 50, '', { dx: 50, dy: 60 });
+  line(s, x1, ya - 40, x1, ya + 40, { 'stroke-width': B }); line(s, x2, ya - 50, x2, ya + 50, { 'stroke-width': B });
+  line(s, x2 + 14, ya - 50, x2 + 14, ya + 50, { 'stroke-width': B });
+  freistichVereinfacht(s, x2 + 14, ya - 30, '', { dx: 36, dy: 80 });
   hinweis(s, x1 + 40, ya - 70, x1 - 10, ya - 125, '', { links: true });
   kantenSymbol(s, x0, ya - 40, { links: true, lang: 46 });
   marke(s, x3 + 46, ya, nr.zb);

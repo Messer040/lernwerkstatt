@@ -68,8 +68,11 @@ export const ZB_FORM_TB = {
   C: 'gerade Laufflächen, kegelstumpfförmige Schutzsenkung',
 } as const;
 
-// ---------------------------------------------------------------- Freistiche DIN 509
-/** Zeile aus NA Tab. 226/1 (= TB S. 93, Form E und F). a_F null = «–» im NA. */
+// ---------------------------------------------------------------- Freistiche ISO 18388 (früher DIN 509)
+/**
+ * Zeile aus TB S. 93, Form E und F (= NA 2018 Tab. 226/1, dort DIN 509). a_F null = keine Senkung nötig (TB: 0, NA 2018: «–»).
+ * NA 2022 (ISO 18388) bestätigt 0,4 × 0,2 (S. 525), 0,8 × 0,3 (S. 525) und 1,2 × 0,2 (S. 69). Die ganze Tabelle 2022 lag nicht vor.
+ */
 export interface Fs {
   r: number; reihe: 1 | 2; t1: number; f: number; g: number; t2: number;
   /** Mindestmass a der Senkung am Gegenstück */
@@ -79,7 +82,7 @@ export interface Fs {
   /** … bei erhöhter Wechselbeanspruchung */
   wechsel: [number, number] | null;
 }
-export const FS_509: Fs[] = [
+export const FS_TAB: Fs[] = [
   { r: 0.2, reihe: 2, t1: 0.1, f: 1, g: 0.9, t2: 0.1, aE: 0.2, aF: null, ueblich: [1.6, 3], wechsel: null },
   { r: 0.4, reihe: 1, t1: 0.2, f: 2, g: 1.1, t2: 0.1, aE: 0.3, aF: null, ueblich: [3, 18], wechsel: null },
   { r: 0.6, reihe: 2, t1: 0.2, f: 2, g: 1.4, t2: 0.1, aE: 0.5, aF: 0.15, ueblich: [10, 18], wechsel: null },
@@ -95,12 +98,12 @@ export const FS_509: Fs[] = [
 ];
 /** «0,8 × 0,3» */
 export const fsMass = (x: Fs) => `${fz(x.r)} × ${fz(x.t1)}`;
-/** NA: «Freistich DIN 509-E 0,8 × 0,3» */
-export const fsBez = (form: 'E' | 'F', x: Fs) => `Freistich DIN 509-${form} ${fsMass(x)}`;
+/** NA 2022 S. 68: «Freistich ISO 18388-E 0,8 × 0,3» */
+export const fsBez = (form: 'E' | 'F', x: Fs) => `Freistich ISO 18388-${form} ${fsMass(x)}`;
 const drin = (d: number, b: [number, number] | null) => !!b && d > b[0] && (b[1] === 0 || d <= b[1]);
 /** Empfohlene Freistiche für d₁ (Reihe 1 zuerst). */
 export function fsZu(d: number, wechsel: boolean): Fs[] {
-  return FS_509.filter((x) => drin(d, wechsel ? x.wechsel : x.ueblich)).sort((a, b) => a.reihe - b.reihe);
+  return FS_TAB.filter((x) => drin(d, wechsel ? x.wechsel : x.ueblich)).sort((a, b) => a.reihe - b.reihe);
 }
 export const fsBereich = (b: [number, number]) => (b[1] === 0 ? `über ${fz(b[0])} mm` : `über ${fz(b[0])} bis ${fz(b[1])} mm`);
 
