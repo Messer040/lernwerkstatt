@@ -21,6 +21,7 @@ import { SCHRITTE as S_ELEKTRO_GEMISCHT } from './elektro/gemischt/erklaerung';
 import { SCHRITTE as S_ELEKTRO_MESSGERAETE } from './elektro/messgeraete/erklaerung';
 import { SCHRITTE as S_ELEKTRO_GLEICHRICHTER } from './elektro/gleichrichter/erklaerung';
 import { SCHRITTE as S_ELEKTRO_GRUNDGROESSEN } from './elektro/grundgroessen/erklaerung';
+import { SCHRITTE as S_ELEKTRO_MESSPROTOKOLL } from './elektro/messprotokoll/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_PASSUNGEN } from './zeichnung/passungen/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_BEMASSUNG } from './zeichnung/bemassung/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_GPS } from './zeichnung/gps-grundsaetze/erklaerung';
@@ -60,6 +61,7 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'elektro/messgeraete': S_ELEKTRO_MESSGERAETE,
   'elektro/grundgroessen': S_ELEKTRO_GRUNDGROESSEN,
   'elektro/gleichrichter': S_ELEKTRO_GLEICHRICHTER,
+  'elektro/messprotokoll': S_ELEKTRO_MESSPROTOKOLL,
   'zeichnung/passungen': S_ZEICHNUNG_PASSUNGEN,
   'zeichnung/bemassung': S_ZEICHNUNG_BEMASSUNG,
   'zeichnung/gps': S_ZEICHNUNG_GPS,
