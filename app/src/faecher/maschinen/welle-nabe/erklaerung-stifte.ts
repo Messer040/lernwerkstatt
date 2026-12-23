@@ -22,6 +22,8 @@ export const STIFT: Record<B.Stift, { form: string; halt: string; nicht: string 
   kerb: { form: 'Zwei lange Linien laufen über den Stift. Das sind die Kerben.', halt: 'Die Wulste neben den Kerben werden beim Einschlagen plattgedrückt. Sie klemmen in der nur gebohrten Bohrung.', nicht: 'Der Spannstift hat einen offenen Schlitz und ist innen hohl. Der Kerbstift ist voll.' },
   spann: { form: 'Ein heller Streifen läuft über den Stift. Das ist ein offener Schlitz. Der Stift ist eine hohle Hülse.', halt: 'Er ist vorher etwas grösser als die Bohrung. Beim Eintreiben federt er zusammen und drückt nach aussen.', nicht: 'Der Kerbstift hat nur Rillen. Er ist aus vollem Material und federt nicht.' },
 };
+/** Mit diesem Stift verwechselt man ihn. */
+const PAAR: Record<B.Stift, B.Stift> = { zylinder: 'kegel', kegel: 'zylinder', kerb: 'spann', spann: 'kerb' };
 const tauTab = (fall: Fall): Bild => X.tab(['Fall', 'Belastung', 'τ_a zul'], [['I', 'ruhend', '80 N/mm²'], ['II', 'schwellend', '60 N/mm²'], ['III', 'wechselnd', '40 N/mm²']], [[{ I: 1, II: 2, III: 3 }[fall]]], [1, 2, 2]);
 const FALL_BILD: Record<Fall, string> = { I: 'Die Kraft bleibt gleich.', II: 'Die Kraft kommt und geht, immer in eine Richtung.', III: 'Die Kraft wechselt die Richtung. Das ist am härtesten.' };
 /** Drei Normdurchmesser: zu dünn, gewählt, dicker als nötig. */
@@ -42,7 +44,7 @@ export const STIFTE: SchrittMap = {
       [`Darum hat er diese Form: ${STIFT[S].halt}`, X.bohrung(S)],
       [`b) Der ${NAME[T]}: ${STIFT[T].form} Das ist <b>${A[p.b]}</b>.`, X.stifte(p.r, [p.b], false)],
       [`So hält er: ${STIFT[T].halt}`, X.bohrung(T)],
-      [`Nicht verwechseln: ${STIFT[S].nicht}`, X.stifte(p.r, [], true)],
+      [`Nicht verwechseln: ${STIFT[S].nicht}`, X.stifte(p.r, [p.a, p.r.indexOf(PAAR[S])], true)],
     ]);
   },
   wn23: (p: { i: number; z: number }) => {
@@ -56,20 +58,20 @@ export const STIFTE: SchrittMap = {
     return E([
       ['Zwei verschiedene Fragen: a) fragt nach der <b>Form</b> des Stifts, b) nach seiner <b>Aufgabe</b>. Suche in jedem Satz ein Stichwort.', X.roh('wn23', p)],
       [`a) Stichwort ${s[0]}. ${s[1]} Also: <b>${X.richtig('wn23', p, 0)}</b>.`, X.stifte(X.REIHE, [X.REIHE.indexOf(art)])],
-      [`Verwechslung: ${STIFT[art].nicht}`, X.bohrung(art)],
+      [`Verwechslung: ${STIFT[art].nicht}`, X.stifte(X.REIHE, [X.REIHE.indexOf(art), X.REIHE.indexOf(PAAR[art])])],
       [`b) Stichwort ${z[0]}. ${z[1]} Also: <b>${X.richtig('wn23', p, 1)}</b>.`, X.zweck(z[3])],
       [z[2], X.tab(['Zweck', 'Aufgabe'], [['Passstift', 'Lage sichern'], ['Befestigungsstift', 'Kraft übertragen'], ['Abscherstift', 'bei Überlast brechen']], [[p.z + 1]], [1, 1.3])],
     ]);
   },
   wn24: (p: { d: number; w: 'm6' | 'h8' }) => {
-    const k = bereich(p.d), W = (p.w === 'm6' ? M6 : H8W)[k], q = H7[k], r = stiftPassung(p.d, p.w), g = (x: number) => fmt(x, 3), m6 = p.w === 'm6';
+    const k = bereich(p.d), W = (p.w === 'm6' ? M6 : H8W)[k], q = H7[k], r = stiftPassung(p.d, p.w), g = (x: number) => fmt(x, 3).replace('-', '−'), m6 = p.w === 'm6';
     const pas = passung({ N: `${p.d} mm`, bn: 'H7', B: q, wn: p.w, W });
     return E([
       [gegGes(`Bohrung ${l(`${p.d} H7`)} (0 / +${q[1]} µm), Stift ${l(`${p.d} ${p.w}`)} (${W[0] > 0 ? '+' : '−'}${Math.abs(W[0])} / ${W[1] ? `+${W[1]}` : 0} µm)`, `a) Höchstspiel, b) ${m6 ? 'Höchstübermass' : 'Mindestspiel'}, c) Passungsart`), X.roh('wn24', p)],
       ['Zeichne die Toleranzfelder. Die Nulllinie ist das Nennmass. Zuerst die Bohrung: H7 beginnt an der Nulllinie und geht nach oben.', pas({ sicht: 1 })],
       [m6 ? 'Dann der Stift: m6 liegt über der Nulllinie. Er ist immer etwas dicker als das Nennmass. Die Felder überlappen sich.' : 'Dann der Stift: h8 liegt unter der Nulllinie. Er ist höchstens so dick wie das Nennmass. Die Felder berühren sich nur.', pas({ sicht: 2 })],
       [`a) Am meisten Luft gibt es bei der grössten Bohrung und dem kleinsten Stift: ${eq(`P_SH = ${g(r.GoB)} − ${g(r.GuW)} = <b>${g(r.PSH)} mm</b>`)}.`, erg(pas({ g: 2 }), `P_SH = G_oB − G_uW = ${g(r.PSH)} mm`)],
-      [m6 ? `b) Am engsten ist es bei der kleinsten Bohrung und dem dicksten Stift: ${eq(`P_ÜH = ${g(r.GuB)} − ${g(r.GoW)} = <b>${g(r.PUH)} mm</b>`)}. Das Minus heisst Übermass.` : `b) Am engsten ist es bei der kleinsten Bohrung und dem dicksten Stift: ${eq(`P_SM = ${g(r.GuB)} − ${g(r.GoW)}`)} = <b>0 µm</b>. Beide sind dann genau gleich gross.`, erg(pas({ g: 2, k: 2 }), m6 ? `P_ÜH = G_uB − G_oW = ${g(r.PUH)} mm` : 'P_SM = G_uB − G_oW = 0 mm')],
+      [m6 ? `b) Am engsten ist es bei der kleinsten Bohrung und dem dicksten Stift: ${eq(`P<sub>ÜH</sub> = ${g(r.GuB)} − ${g(r.GoW)} = <b>${g(r.PUH)} mm</b>`)}. Das Minus heisst Übermass.` : `b) Am engsten ist es bei der kleinsten Bohrung und dem dicksten Stift: ${eq(`P_SM = ${g(r.GuB)} − ${g(r.GoW)}`)} = <b>0 µm</b>. Beide sind dann genau gleich gross.`, erg(pas({ g: 2, k: 2 }), m6 ? `Übermass = G_uB − G_oW = ${g(r.PUH)} mm` : 'P_SM = G_uB − G_oW = 0 mm')],
       [m6 ? 'c) Je nach Stück gibt es Spiel oder Übermass. Beides ist möglich, also <b>Übergangspassung</b>.' : 'c) Der Stift ist nie dicker als die Bohrung. Immer Spiel oder 0, also <b>Spielpassung</b>.', pas({ g: 1, k: 1 })],
       [m6 ? `Kontrolle: Spiel und Übermass zusammen sind ${fmt(r.PSH * 1000, 0)} + ${fmt(-r.PUH * 1000, 0)} = ${q[1] + W[1] - W[0]} µm. Beide Toleranzen zusammen: ${q[1]} + ${W[1] - W[0]} = ${q[1] + W[1] - W[0]} µm. Stimmt.` : `Kontrolle: Das Höchstspiel muss so gross sein wie beide Toleranzen zusammen: ${q[1]} + ${-W[0]} = ${q[1] - W[0]} µm. Stimmt mit ${g(r.PSH)} mm überein.`, X.balken('Toleranzen in µm', [{ t: 'Bohrung H7', v: q[1], w: `${q[1]} µm`, f: 'L' }, { t: `Stift ${p.w}`, v: W[1] - W[0], w: `${W[1] - W[0]} µm`, f: 'M' }, { t: 'zusammen', v: q[1] + W[1] - W[0], w: `${q[1] + W[1] - W[0]} µm` }])],
     ]);
@@ -201,10 +203,10 @@ export const STIFTE: SchrittMap = {
   },
   wn34: () => E([
     ['Stell dir vor, du schlägst den Stift von oben hinein. Was ist unter ihm? Und wie bekommst du ihn später wieder heraus?', X.roh('wn34', {})],
-    ['a) Der Stift passt genau und dichtet ab. Die Luft darunter wird zusammengepresst. «Die Luft kann nicht entweichen. Der Stift lässt sich nicht austreiben.»', X.ring(X.roh('wn34', {}), [320, 238, 50, 34])],
+    ['a) Der Stift passt genau und dichtet ab. Die Luft darunter wird zusammengepresst. «Die Luft kann nicht entweichen. Der Stift lässt sich nicht austreiben.»', X.ring(X.roh('wn34', {}), [320, 238, 29, 34])],
     ['b) Lösung eins: das Loch ganz durchbohren. Die Luft entweicht, und du schlägst den Stift von unten heraus.', () => B.sackloch({ art: 'durch' })],
     ['Lösung zwei: ein Stift mit Innengewinde. Du drehst eine Schraube ein und ziehst ihn nach oben. Also: «Durchgangsloch oder Zylinderstift mit Innengewinde».', () => B.sackloch({ art: 'innen' })],
-    ['Tiefer bohren hilft nicht. Es bleibt unten zu. Die Luft ist weiter gefangen, und von unten kommst du immer noch nicht an den Stift.', X.ring(X.roh('wn34', {}), [320, 260, 60, 40])],
+    ['Tiefer bohren hilft nicht. Es bleibt unten zu. Die Luft ist weiter gefangen, und von unten kommst du immer noch nicht an den Stift.', X.ring(X.roh('wn34', {}), [320, 272, 29, 24])],
     ['c) In jedem Teil genügt eine Länge von «etwa d». Kürzer kippt der Stift. Länger musst du unnötig viel reiben.', X.einstecken],
   ]),
   wn35: (p: { d: number; l: number; n: 1 | 2 }) => {

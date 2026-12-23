@@ -24,7 +24,7 @@ const pfad = (s: S, d: string, o: A) => s.append(el('path', { d, ...o }));
 const kreis = (s: S, cx: number, cy: number, r: number, o: A) => s.append(el('circle', { cx, cy, r, ...o }));
 export const wort = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': 20, ...HOF, ...o });
 const orange = (s: S, x1: number, y1: number, x2: number, y2: number, w = 7) => line(s, x1, y1, x2, y2, { stroke: C.V, 'stroke-width': w });
-const pfeil = (s: S, x1: number, y1: number, x2: number, y2: number, farbe: 'F' | 'V' | 'M' = 'F') => line(s, x1, y1, x2, y2, { stroke: C[farbe], 'stroke-width': 3.2, 'marker-end': ref(s, farbe) });
+const pfeil = (s: S, x1: number, y1: number, x2: number, y2: number, farbe: 'F' | 'V' | 'M' | 'L' = 'F') => line(s, x1, y1, x2, y2, { stroke: C[farbe], 'stroke-width': 3.2, 'marker-end': ref(s, farbe) });
 
 /** Senkrechtes Mass. Masszahl links der Masslinie, von rechts lesbar, mit weissem Hof (liegt oft über Schraffur). */
 function mass(s: S, y1: number, y2: number, x: number, t: string, xa: number) {
@@ -438,7 +438,7 @@ export const wand = (d: string, sT: string, q: number): Bild => bild(296, 'Spann
   pfad(s, `M${cx + R * c(a)},${cy - R * n(a)} A${R},${R} 0 1 0 ${cx + R * c(a)},${cy + R * n(a)} L${cx + r * c(b)},${cy + r * n(b)} A${r},${r} 0 1 1 ${cx + r * c(b)},${cy - r * n(b)} Z`, TEIL);
   massH(s, cx - R, cx + R, 40, d, cy);
   const k = -0.75, x = (v: number) => cx + v * c(k), y = (v: number) => cy + v * n(k);
-  pfeil(s, x(R + 52), y(R + 52), x(R + 2), y(R + 2)); pfeil(s, x(r - 46), y(r - 46), x(r - 2), y(r - 2));
+  pfeil(s, x(R + 52), y(R + 52), x(R + 2), y(R + 2), 'L'); pfeil(s, x(r - 46), y(r - 46), x(r - 2), y(r - 2), 'L');
   wort(s, x(R + 56) + 6, y(R + 56) + 2, sT, { fill: C.L, 'font-weight': 600 });
   wort(s, 400, 214, 'Schlitz'); line(s, 396, 206, cx + R + 4, cy + 4, {});
 });
