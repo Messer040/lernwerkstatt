@@ -29,6 +29,6 @@ Ziel (Elias 23.12.): Der Lehrer verweist bei Fragen zu Zeichnungen auf diese Sei
 - Jeden Screenshot selbst ansehen und mit der Vorlage vergleichen.
 
 ## Prüfen und abgeben
-- `cd app`, dann (immer nur ein schwerer Prozess): `npx tsc --noEmit -p .`, `KAP=muster npx vitest run tests/erklaerung-eigen.test.ts tests/muster-<paket>-buch.test.ts`, `npx vitest run tests/aufgaben.test.ts -t muster` (Name prüfen), `tests/fachwoerter.test.ts`, `npm run -s bildcheck -- --kapitel muster --ids … --seeds 1,2,3 --screens <ordner>` und dasselbe mit `--schritte`.
+- `cd app`, dann (immer nur ein schwerer Prozess): `npx tsc --noEmit -p .`, `KAP=muster npx vitest run tests/erklaerung-eigen.test.ts tests/muster-<paket>-buch.test.ts`, `npx vitest run tests/aufgaben.test.ts -t "Musterzeichnungen"` (Name prüfen), `tests/fachwoerter.test.ts`, `tests/formeln.test.ts`, `npm run -s bildcheck -- --kapitel muster --ids … --seeds 1,2,3 --screens <ordner>` und dasselbe mit `--schritte`.
 - **Nicht** `neu/` bauen, nicht pushen, nicht auf `main`. Nach jedem fertigen Teil im eigenen Worktree committen (deutsche Nachricht, Endzeilen wie im letzten Commit).
 - Bericht (höchstens 15 Zeilen): was gebaut, Testergebnis, Fehler in Vorlagen, Offenes. Ehrlich, was nicht geprüft ist.
