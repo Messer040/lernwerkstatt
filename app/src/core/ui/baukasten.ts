@@ -2,6 +2,9 @@
 // Das Bild steht in der Antwort (ohne Lupe), damit Antippen nicht die Vergrösserung öffnet.
 import type { FehlerbildAsk, KantenArt, KantenAsk, MasseAsk, MassLage, SchaltplanAsk } from '../types';
 import { isSchaltplan } from '../schaltplan';
+import { isZeichnen, type ZeichnenAsk } from '../zeichnen';
+import { zeichnenKontrolle, zeichnenLoesung } from '../draw/zeichenblatt';
+import { zeichnenFeld } from './zeichnen';
 import { schaltplanFeld, schaltplanKontrolle, schaltplanLoesung } from './schaltplan';
 import type { Teil, Urteil } from '../pruefen';
 import {
@@ -319,12 +322,13 @@ export function kantenFeld(a: KantenAsk): BaukastenFeld {
   };
 }
 
-export type BaukastenAsk = MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk;
-export const baukastenFeld = (a: BaukastenAsk): BaukastenFeld => (isSchaltplan(a) ? schaltplanFeld(a) : isMasse(a) ? masseFeld(a) : isFehlerbild(a) ? fehlerbildFeld(a) : kantenFeld(a));
+export type BaukastenAsk = MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk | ZeichnenAsk;
+export const baukastenFeld = (a: BaukastenAsk): BaukastenFeld => (isZeichnen(a) ? zeichnenFeld(a) : isSchaltplan(a) ? schaltplanFeld(a) : isMasse(a) ? masseFeld(a) : isFehlerbild(a) ? fehlerbildFeld(a) : kantenFeld(a));
 
 // ---------- Bilder für Lösung und Galerie ----------
 /** Lösungsbild einer Teilfrage: fertige Zeichnung. Neues in Grün (Kanten), Masse wie in der Zeichnung. */
 export function baukastenLoesungsbild(a: BaukastenAsk): SVGSVGElement {
+  if (isZeichnen(a)) return zeichnenLoesung(a);
   if (isSchaltplan(a)) return schaltplanLoesung(a);
   if (isFehlerbild(a)) {
     if (a.korrigiert) return a.korrigiert();
@@ -346,6 +350,7 @@ function fehlerMarkiert(a: FehlerbildAsk): SVGSVGElement {
 }
 /** Kontrollbild für die Galerie: alle Orte, Stellen oder Punkte sichtbar. */
 export function baukastenKontrollbild(a: BaukastenAsk): SVGSVGElement {
+  if (isZeichnen(a)) return zeichnenKontrolle(a);
   if (isSchaltplan(a)) return schaltplanKontrolle(a);
   const svg = a.basis();
   if (isMasse(a)) {

@@ -1,5 +1,6 @@
 // Gemeinsames Datenmodell für alle Fächer.
 import type { GtHilfe, GtZeile, Ort } from './gps';
+import type { ZeichnenAsk } from './zeichnen';
 // Ein Fach hat Kapitel, ein Kapitel hat Lernkarten, eine Lernkarte hat Aufgaben.
 
 /** 1 = Verstehen, 2 = Anwenden, 3 = Meistern */
@@ -297,7 +298,7 @@ export interface SchaltplanAsk {
   punkte?: number;
 }
 
-export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk | PfeileAsk | MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk;
+export type Ask = NumAsk | ChoiceAsk | RahmenAsk | SetzenAsk | PfeileAsk | MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk | ZeichnenAsk;
 
 /** Typischer Fehlerwert: Wer genau diesen Wert eingibt, bekommt diese Meldung. */
 export interface Fehler {

@@ -4,5 +4,6 @@ import type { SchrittMap } from '../../../core/erklaerung';
 import { TEIL1 } from './erklaerung-1';
 import { TEIL2 } from './erklaerung-2';
 import { TEIL3 } from './erklaerung-3';
+import { LEHRGANG } from './erklaerung-lehrgang';
 
-export const SCHRITTE: SchrittMap = { ...TEIL1, ...TEIL2, ...TEIL3 };
+export const SCHRITTE: SchrittMap = { ...TEIL1, ...TEIL2, ...TEIL3, ...LEHRGANG };

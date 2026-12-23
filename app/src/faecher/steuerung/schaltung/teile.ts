@@ -23,7 +23,8 @@ export interface TNetz { t: 'netz'; x: number; x2: number; yo: number; yu: numbe
 /** Kontakt senkrecht, oberer Anschluss (x, y), Höhe 60. art s = Schliesser, o = Öffner. n = Name des Tasters, Sensors oder Relais. */
 export interface TKontakt {
   t: 'kontakt'; n: string; id?: string; x: number; y: number; art: 's' | 'o';
-  bet?: 'taster' | 'schalter' | 'rolle' | 'sensor' | 'relais' | 'notaus' | 'zeit' | 'zeitrueck';
+  /** thermo = Hilfskontakt des Motorschutzrelais (löst bei Überlast aus, Klemmen 95–96) */
+  bet?: 'taster' | 'schalter' | 'rolle' | 'sensor' | 'relais' | 'notaus' | 'zeit' | 'zeitrueck' | 'thermo';
   /** Anschlusszahlen oben und unten, z. B. ['13', '14'] */
   nr?: [string, string];
   /** in Grundstellung betätigt gezeichnet (Doppelpfeil, TB S. 446) */
@@ -128,6 +129,8 @@ function kontakt(s: S, t: TKontakt, an: boolean) {
       L(s, x - 26, my - 2, mx, my - 2, { 'stroke-width': 1.5 }); L(s, x - 26, my + 2, mx, my + 2, { 'stroke-width': 1.5 });
       pfad(s, t.bet === 'zeit' ? `M${x - 22},${my - 9} A10,10 0 0 0 ${x - 22},${my + 9}` : `M${x - 32},${my - 9} A10,10 0 0 1 ${x - 32},${my + 9}`); break;
     }
+    // Überlastauslöser (Motorschutzrelais): eckiges Zeichen wie der Auslöser im Hauptstromkreis
+    case 'thermo': strich(x - 24); pfad(s, `M${x - 36},${my - 9} v6 h12 v6 h-12 v6`); break;
     case 'relais': break;
   }
   if (pfeil) { const px = bx - 20; doppelpfeil(s, px, my); }

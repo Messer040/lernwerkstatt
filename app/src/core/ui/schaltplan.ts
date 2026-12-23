@@ -25,7 +25,7 @@ export function schaltplanFeld(a: SchaltplanAsk): BaukastenFeld {
   let start: string | null = null, fertig = false, blick = '', breite = '';
   const name = (id: string) => a.klemmen.find((k) => k.id === id)!.name;
   const hinweis = h('div', { class: 'setzen-hinweis', 'aria-live': 'polite' });
-  const bild = h('div', { class: 'setzen-bild bk-tippbar' });
+  const bild = h('div', { class: 'setzen-bild bk-tippbar sp-breit' });
   const knopf = (t: string, f: () => void) => { const b = h('button', { type: 'button', class: 'option' }, t); b.onclick = f; return b; };
   const wahlen = plaetze.map((p) => ({ p, b: p.optionen.map((o) => ({ o, b: knopf(o.label, () => { if (fertig) return; wahl[p.id] = o.id; neu(); }) })) }));
   const zurueck = knopf('Letzte Leitung löschen', () => { if (start) start = null; else leitungen.pop(); neu(); });
@@ -62,9 +62,10 @@ export function schaltplanFeld(a: SchaltplanAsk): BaukastenFeld {
       : `Tippe einen Anschluss an (blauer Kreis). Leitungen: ${leitungen.length}. Gleiches Paar nochmals antippen löscht die Leitung.`;
     const fokus = document.activeElement?.getAttribute?.('data-klemme');
     const svg = a.basis(wahl), alle = [...fest, ...leitungen];
-    // nach dem Abschluss: Leitungen im falschen Netz rot
+    // nach dem Abschluss: Leitungen im falschen Netz rot, ausser der andere Plan funktioniert auch
+    const gut = fertig && pruefeSchaltplan(leitungen, wahl, a).ok;
     const soll = netze(a.klemmen.map((k) => k.id), [...fest, ...a.soll]);
-    zeichneLeitungen(svg, a, alle, fest.length, (i) => (!fertig ? ZIEL : soll.get(alle[i][0]) === soll.get(alle[i][1]) ? GUT : SCHLECHT), 2.6);
+    zeichneLeitungen(svg, a, alle, fest.length, (i) => (!fertig ? ZIEL : gut || soll.get(alle[i][0]) === soll.get(alle[i][1]) ? GUT : SCHLECHT), 2.6);
     if (!fertig) for (const k of a.klemmen) {
       const an = start === k.id, x = k.x2 === undefined ? k.x : (k.x + k.x2) / 2;
       const g = el('g', { class: 'setzen-ziel bk-punkt', role: 'button', tabindex: '0', 'aria-label': k.name, 'aria-pressed': String(an), 'data-klemme': k.id });

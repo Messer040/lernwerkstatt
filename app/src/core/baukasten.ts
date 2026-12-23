@@ -2,6 +2,7 @@
 // Punkte: Jedes Element zählt. Zu viel Gesetztes gibt einen halben Punkt Abzug, aber nie weniger als 0.
 import type { Ask, FehlerbildAsk, Kante, KantenArt, KantenAsk, MasseAsk, MassOrt, SchaltplanAsk, TippStelle } from './types';
 import { isSchaltplan, schaltplanPunkte } from './schaltplan';
+import { isZeichnen, type ZeichnenAsk } from './zeichnen';
 import type { Teil, Urteil } from './pruefen';
 
 export const ABZUG = 0.5;
@@ -9,7 +10,7 @@ export const ABZUG = 0.5;
 export const isMasse = (a: Ask): a is MasseAsk => a.kind === 'masse';
 export const isFehlerbild = (a: Ask): a is FehlerbildAsk => a.kind === 'fehlerbild';
 export const isKanten = (a: Ask): a is KantenAsk => a.kind === 'kanten';
-export const isBaukasten = (a: Ask): a is MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk => isMasse(a) || isFehlerbild(a) || isKanten(a) || isSchaltplan(a);
+export const isBaukasten = (a: Ask): a is MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk | ZeichnenAsk => isMasse(a) || isFehlerbild(a) || isKanten(a) || isSchaltplan(a) || isZeichnen(a);
 
 /** Volle Punktzahl einer Teilfrage. Ausser im Baukasten immer 1 P. */
 export function maxPunkte(a: Ask): number {
@@ -17,6 +18,7 @@ export function maxPunkte(a: Ask): number {
   if (isFehlerbild(a)) return a.punkte ?? a.stellen.filter((s) => s.fehler).length * (a.gruende ? 2 : 1);
   if (isKanten(a)) return a.punkteTotal ?? a.soll.length;
   if (isSchaltplan(a)) return schaltplanPunkte(a);
+  if (isZeichnen(a)) return a.punkte ?? a.sol.length;
   return 1;
 }
 export const maxAlle = (asks: Ask[]) => asks.reduce((s, a) => s + maxPunkte(a), 0);

@@ -5,6 +5,7 @@ import type { Begriff } from '../../core/types';
 import * as L from './logik/bilder';
 import * as P from './pneumatik/bilder';
 import * as G from './grafcet/bilder';
+import { BEGRIFFE as B_RS } from './relaissteuerung/extra';
 import { E, UND } from './logik/logik';
 import { ALT, PAR, S, T, bx, grafcetAus, k, setze } from './grafcet/grafcet';
 
@@ -152,6 +153,7 @@ export const BEGRIFFE_STEUERUNG: Record<string, Begriff[]> = {
     q('Welche Luft drosselt man bei einem doppeltwirkenden Zylinder normalerweise?', 'die Abluft',
       'Der Kolben ist dann beidseitig unter Druck und fährt ruckfrei. Zum Drosseln dient ein Drosselrückschlagventil.'),
   ],
+  relaissteuerung: B_RS,
   elektropneumatik: [
     q('Wie heisst ein Kontakt, der nur Strom durchlässt, solange er betätigt ist?', 'Schliesser',
       'In Ruhe offen, betätigt geschlossen. Funktionsziffern 3 und 4, englisch NO (normally open).', { merk: '3–4 schliesst' }),

@@ -432,6 +432,8 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 /* ---------- Zeichnungs-Baukasten ---------- */
 .baukasten .setzen-bild, .baukasten .setzen-bild svg, .baukasten .setzen-ziel { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .bk-tippbar svg { cursor: pointer; }
+/* Schaltplan am Handy fast so breit wie die Karte: Schrift mindestens 9 px bei 6 Strompfaden, Anschlüsse besser zu treffen */
+@media (max-width: 600px) { .setzen-bild.sp-breit { margin-left: -24px; margin-right: -24px; padding: 6px 2px; } }
 .bk-masse { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
 .bk-masse .option { min-height: 44px; padding: 8px 6px; text-align: center; }
 .bk-werkzeug { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
@@ -578,3 +580,42 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .fw-bedeutung, .fw-satz { margin: .6em 0; padding: .6em .8em; border-left: 4px solid var(--cL, #2563eb); background: color-mix(in srgb, var(--cL, #2563eb) 8%, transparent); border-radius: 6px; }
 .fw-luecke { display: inline-block; min-width: 4em; border-bottom: 2px solid currentColor; color: transparent; }
 .fw-quelle { opacity: .7; font-size: .9em; }
+
+/* ---------- Zeichen-Trainer: selbst zeichnen ---------- */
+.zeichnen { display: grid; gap: 6px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.zeichnen [hidden] { display: none; }
+.zt-daten { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; padding: 0; list-style: none; font-size: 15px; color: var(--muted); }
+.zt-daten b { color: var(--text); font-weight: 600; }
+.zt-papier { position: relative; background: #fff; border: 1px solid var(--control); border-radius: var(--radius-control); overflow: hidden; }
+.zt-blatt { display: block; width: 100%; height: auto; max-height: 82vh; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.zt-blatt text { font-family: var(--font); }
+.zt-lupe { position: absolute; top: 8px; width: 128px; height: 128px; border-radius: 50%; background: #fff; border: 2px solid #26292f; pointer-events: none; display: none; }
+.zt-kopf { display: flex; align-items: center; gap: 6px; }
+.zt-mass { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.zt-kopf .option { min-height: 40px; min-width: 42px; padding: 4px 10px; text-align: center; width: auto; }
+.zt-reihe { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.zt-reihe .option { min-height: 44px; padding: 4px 0; text-align: center; font-size: 13.5px; line-height: 1.15; }
+.zt-arten { display: flex; }
+.zt-arten .option { flex: 1 1 auto; width: auto; min-width: 0; padding-inline: 4px; }
+.zt-reihe .option svg { display: block; margin: 3px auto 0; width: 42px; max-width: 90%; height: 6px; }
+.zeichnen .option:disabled { opacity: 0.45; cursor: default; }
+.zt-meld { margin: 0; min-height: 21px; font-size: 14px; }
+.zt-beleg { margin: 0; font-size: 13px; color: var(--muted); }
+.antwort:has(> .zeichnen) { padding: 10px 8px; margin-inline: -10px; }
+.antwort.ok .zeichnen, .antwort.nok .zeichnen { color: var(--text); }
+.zt-pruefen { display: none; }
+.zt-gross .zt-pruefen { display: block; background: var(--primary); color: var(--primary-ink); }
+.zt-gross { grid-auto-rows: max-content; position: fixed; inset: 0; z-index: 60; background: var(--surface); padding: 8px; overflow: auto; align-content: start; }
+.zt-gross .zt-blatt { max-height: max(240px, calc(100dvh - 350px)); }
+.zt-sperre { overflow: hidden; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .zt-gross { grid-template-columns: minmax(0, 1fr) 250px; column-gap: 8px; }
+  .zt-gross > * { grid-column: 2; }
+  .zt-gross > .zt-papier { grid-column: 1; grid-row: 1 / span 9; align-self: start; }
+  .zt-gross .zt-blatt { max-height: calc(100dvh - 18px); }
+  .zt-gross .zt-arten { flex-wrap: wrap; }
+  .zt-gross .zt-reihe { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .zt-gross .zt-reihe .option, .zt-gross .zt-kopf .option { min-height: 38px; font-size: 13px; }
+  .zt-gross .zt-daten, .zt-gross .zt-beleg { font-size: 12px; }
+  .zt-gross { grid-template-columns: minmax(0, 1fr) 290px; }
+}

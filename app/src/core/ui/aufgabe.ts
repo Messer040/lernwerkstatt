@@ -211,7 +211,7 @@ export function aufgabenKarte(t: Task, opt: KartenOptionen = {}): HTMLElement {
         const { meldung, zeile } = zeilen[i];
         zeile.classList.toggle('ok', u.ok);
         zeile.classList.toggle('nok', !u.ok);
-        meldung.innerHTML = u.ok ? 'Richtig.' : (u.msg ?? 'Noch nicht richtig. Versuch es nochmals oder nimm einen Tipp.');
+        meldung.innerHTML = u.ok ? (u.msg ?? 'Richtig.') : (u.msg ?? 'Noch nicht richtig. Versuch es nochmals oder nimm einen Tipp.');
         tiefstellen(meldung);
       });
       const richtig = urteile.filter((u) => u.ok).length;
