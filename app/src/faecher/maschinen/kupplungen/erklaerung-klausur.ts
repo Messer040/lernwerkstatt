@@ -70,8 +70,8 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
     [`a) Die Sicherheitskupplung trennt bei zu grossem Moment. Es braucht eine Maschine, die plötzlich blockiert: ${R('kk8', p, 0)}.`, gebrochen],
     [`b) Die Fliehkraftkupplung greift erst bei hoher Drehzahl. Im Leerlauf ist sie offen. Das braucht die ${R('kk8', p, 1)}.`, fliehInnen],
     [`c) Öl gibt nach. So läuft eine schwere Masse weich an: ${R('kk8', p, 2)}.`, ring(st, PUMPE, TURBINE)],
-    ['d) Beim Treten zieht das Ritzel die Rollen in den engen Teil. Sie klemmen und nehmen das Hinterrad mit.', wort(rollen(true), 230, 344, 'treten: klemmt', C.M)],
-    ['Beim Rollen ist das Hinterrad schneller. Die Rollen gehen in den weiten Teil. Er trennt, die Pedale stehen still.', wort(rollen(false), 230, 344, 'rollen: trennt', ROT)],
+    ['d) Beim Treten zieht das Ritzel die Rollen in den engen Teil. Sie klemmen und nehmen das Hinterrad mit.', mitZeilen(rollen(true), ['treten: klemmt'])],
+    ['Beim Rollen ist das Hinterrad schneller. Die Rollen gehen in den weiten Teil. Er trennt, die Pedale stehen still.', mitZeilen(rollen(false), ['rollen: trennt'])],
     [`Zusammen: ${R('kk8', p, 3)} «Bei hoher Drehzahl kuppelt er ein» wäre die Fliehkraftkupplung.`, mitZeilen(rollen(p.zu), [p.zu ? 'Aufgabenbild: treten' : 'Aufgabenbild: rollen'])],
   ]),
   kk10: (p) => { const a = p.a as Art, f = p.f as Art[], nah: Partial<Record<Art, Art[]>> = { schalen: ['flansch'], flansch: ['schalen'], kette: ['stahlband'], stahlband: ['kette'], kegel: ['doppel', 'einscheiben'], doppel: ['kegel', 'einscheiben'], einscheiben: ['kegel', 'doppel'], wulst: ['stahlband', 'kette'], oldham: ['flansch', 'schalen'] };

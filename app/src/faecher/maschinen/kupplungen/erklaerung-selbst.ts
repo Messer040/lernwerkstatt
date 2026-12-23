@@ -1,6 +1,6 @@
 // Bild-Erklärung: Kupplungen, die von selbst schalten (Rutsch-, Brechbolzen-, Fliehkraft-, Freilauf-, Strömungs-, Durchrastkupplung).
 import type { SchrittMap } from '../../../core/erklaerung';
-import { C, line } from '../../../core/draw/svg';
+import { line } from '../../../core/draw/svg';
 import { E, dazu, mitZeilen, tausche, type Bild } from '../../../core/schritte';
 import * as B from './bilder';
 import { durchrast } from './aufgaben-buch';
@@ -12,7 +12,7 @@ const rt: Bild = () => B.rutsch(true);
 const BELAG: Ort[] = [[249, 100, 11, 34], [283, 100, 11, 34]], FEDER: Ort = [338, 112, 38, 32], MUTTER: Ort = [385, 117, 22, 28];
 export const rutschDruck = pfeil(ring(rt, FEDER), 'F', [350, 112, 294, 112]);
 export const rutschWeg = fluss(rt, [[90, 175], [232, 175], [232, 98], [266, 90], [266, 46]]);
-export const rutscht = wort(ring(rt, ...BELAG), 540, 200, 'rutscht hier', ROT);
+export const rutscht = wort(ring(rt, ...BELAG), 540, 245, 'rutscht hier', ROT);
 
 // ---------- Brechbolzen ----------
 const bb: Bild = () => B.brechbolzen();
@@ -60,17 +60,17 @@ export const SELBST: SchrittMap = {
     ['Schau auf den Rand der Glocke. Berühren die braunen Beläge sie, oder ist dort ein Spalt?', fl(an)],
     an ? ['Kein Spalt: Die Beläge liegen an. Das geht nur, wenn die Fliehkraft (Pfeile) grösser ist als die Kraft der Federn. Dafür muss es schnell drehen.', fliehAussen]
       : ['Links und rechts ist ein Spalt. Die Zugfedern sind stärker als die Fliehkraft und halten die Gewichte innen. Die Nabe dreht also langsam.', ring(fl(false), ...SPALT)],
-    [`a) ${an ? 'Die Beläge nehmen die Glocke durch Reibung mit' : 'Ohne Berührung gibt es keine Reibung'}. Zustand: ${R('ku18', p, 0)}.`, an ? bogen(fliehAussen, 230, 175, 148, -150, -60, 'V') : wort(ring(fl(false), ...SPALT), 230, 340, 'keine Reibung', ROT)],
+    [`a) ${an ? 'Die Beläge nehmen die Glocke durch Reibung mit' : 'Ohne Berührung gibt es keine Reibung'}. Zustand: ${R('ku18', p, 0)}.`, an ? bogen(fliehAussen, 230, 175, 148, -150, -60, 'V') : mitZeilen(ring(fl(false), ...SPALT), ['keine Reibung'])],
     [`b) Fliehkraft drückt nach aussen und kuppelt ein. Zum Trennen braucht es etwas, das nach innen zieht: ${R('ku18', p, 1)}.`, fliehInnen],
     [`c) Es passen Maschinen, bei denen der Motor im Leerlauf frei drehen soll: ${R('ku18', p, 2)}. Mit mehr Gas fährt es von selbst an.`, fl(!an)],
-    ['Die Seilwinde passt nicht. Sie muss im Stand halten. Im Stand gibt es keine Fliehkraft, die Kupplung wäre offen.', marke(ring(fl(false), ...SPALT), 420, 340, false)],
+    ['Die Seilwinde passt nicht. Sie muss im Stand halten. Im Stand gibt es keine Fliehkraft, die Kupplung wäre offen.', marke(ring(fl(false), ...SPALT), 600, 24, false)],
   ]); },
   ku20: (p) => { const z = p.zu as boolean; return E([
     ['Die Taschen im Stern sind auf einer Seite tief, auf der anderen flach. Wo liegen die Rollen?', fr(z)],
     z ? ['Die Rollen stecken im engen Teil, zwischen Stern und Ring. Sie klemmen wie ein Keil. Ring und Stern drehen zusammen.', rollen(true)]
       : ['Die Rollen liegen im tiefen Teil. Dort haben sie Luft. Der Stern dreht, ohne den Ring mitzunehmen.', rollen(false)],
-    [z ? `a) Das Ritzel treibt also das Hinterrad an. Am Velo: ${R('ku20', p, 0)}.` : `a) Das Hinterrad dreht, das Ritzel nicht. Am Velo: ${R('ku20', p, 0)}.`, wort(rollen(z), 230, 344, z ? 'klemmt: nimmt mit' : 'locker: trennt', z ? C.M : ROT)],
-    [`b) Beim Rollen ist das Hinterrad schneller als das Ritzel. Es überholt und schiebt die Rollen ins Weite. Er trennt, wenn ${R('ku20', p, 1)}.`, wort(rollen(false), 230, 344, 'Hinterrad überholt', C.V)],
+    [z ? `a) Das Ritzel treibt also das Hinterrad an. Am Velo: ${R('ku20', p, 0)}.` : `a) Das Hinterrad dreht, das Ritzel nicht. Am Velo: ${R('ku20', p, 0)}.`, mitZeilen(rollen(z), [z ? 'klemmt: nimmt mit' : 'locker: trennt'])],
+    [`b) Beim Rollen ist das Hinterrad schneller als das Ritzel. Es überholt und schiebt die Rollen ins Weite. Er trennt, wenn ${R('ku20', p, 1)}.`, mitZeilen(rollen(false), ['Hinterrad überholt'])],
     ['Dreht das <b>treibende</b> Teil schneller, passiert das Gegenteil: Es zieht die Rollen ins Enge, und sie klemmen. Darum heisst er auch Überholkupplung.', rollen(true)],
   ]); },
   ku21: (p) => { const L = p.leit as boolean; return E([
@@ -79,8 +79,8 @@ export const SELBST: SchrittMap = {
     ['Rechts trifft das Öl auf die Schaufeln und dreht sie, wie bei einer Turbine. Das ist das Turbinenrad (2). Aussen hält das Gehäuse (3) das Öl.', ring(st(L), TURBINE)],
     L ? [`a) Zwischen den zwei Rädern steht noch ein drittes Teil. Es leitet das Öl um. Teil 4: ${R('ku21', p, 0)}. Mit ihm wird die Kupplung zum Drehmomentwandler.`, ring(st(true), ...LEIT)]
       : [`a) Teil 1 sitzt auf der Motorseite und treibt das Öl an: ${R('ku21', p, 0)}. Ein Leitrad stünde zwischen den zwei Rädern. Hier fehlt es.`, ring(st(false), PUMPE)],
-    [`b) Öl gibt nach. Darum läuft eine grosse Masse langsam und weich an: ${R('ku21', p, 1)}.`, wort(st(L), 320, 26, 'weich, ohne Verschleiss', C.M)],
-    ['Zum genauen Positionieren taugt sie nicht. Das Turbinenrad dreht immer etwas langsamer (Schlupf). Der Weg stimmt dann nicht.', wort(wort(st(L), 236, 26, 'n_1', C.V), 410, 26, 'n_2 kleiner', C.V)],
+    [`b) Öl gibt nach. Darum läuft eine grosse Masse langsam und weich an: ${R('ku21', p, 1)}.`, mitZeilen(st(L), ['weich, ohne Verschleiss'])],
+    ['Zum genauen Positionieren taugt sie nicht. Das Turbinenrad dreht immer etwas langsamer (Schlupf). Der Weg stimmt dann nicht.', mitZeilen(ring(st(L), TURBINE), ['n_2 kleiner als n_1'])],
   ]); },
   ku25: (p) => E([
     ['Frage bei jeder Maschine: Was muss die Kupplung hier können? Wenn sie das nicht kann, ist die Wahl falsch.', () => B.baum()],

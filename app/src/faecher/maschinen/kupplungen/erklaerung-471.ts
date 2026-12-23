@@ -80,7 +80,7 @@ export const GRUND: Record<A8, Grund> = {
     bau: 'Zwischen den Nasen liegen Schraubenfedern. Dreht die blaue Nabe, drückt sie die Federn zusammen. Sie geben in Drehrichtung nach.',
     schluss: 'Folge dem Drehmoment (grün). Die blaue Nase drückt auf die Feder. Die Feder drückt auf die grüne Nase. Die Teile liegen an Anschlägen, nichts klemmt.',
     vt: 'Die Federn dämpfen Vibrationen, also V. Sie sind aus Metall und ertragen Hitze, also auch T. Diese Kupplung hat <b>beides</b>.',
-    falle: 'Falle: T vergessen, weil die Gummihülsenkupplung auch nur V hat. Der Unterschied ist der Werkstoff. Gummi leidet bei Hitze, eine Metallfeder nicht.',
+    falle: 'Falle: T vergessen, weil die Gummihülsenkupplung nur V hat. Der Unterschied ist der Werkstoff. Gummi leidet bei Hitze, eine Metallfeder nicht.',
     kurz: 'Federn geben nach: E. Sie liegen zwischen Anschlägen: F. Sie dämpfen und sind aus Metall: V und T.',
     bauB: wort(ring(kb('metallfeder'), FEDER), 320, 322, 'Feder gibt nach'),
     schlussB: ring(weg('metallfeder'), [390, 165, 36, 20], [361, 236, 26, 28]),
@@ -112,8 +112,8 @@ export const GRUND: Record<A8, Grund> = {
     falleB: wort(bogen(kb('gelenkwelle'), 491, 189, 122, -14, 14, 'L', true), 440, 80, 'nur der Winkel', '#1d5a9e'),
   },
   balg: {
-    w: ['«gewellter Metallbalg»: Die Wellen federn.', '«Geschlitzte Spannringe»: Im Unterricht gilt sie als formschlüssig (Notiz: «hat Schlitze»).', '«Metallbalg»: Er federt und ist aus Metall.'],
-    bau: 'Zwischen den Naben sitzt ein gewellter Balg aus dünnem Blech. Die Wellen wirken wie eine Feder. Der Balg gibt nach.',
+    w: ['«gewellter Metallbalg»: Die Falten im Blech federn.', '«Geschlitzte Spannringe»: Im Unterricht gilt sie als formschlüssig (Notiz: «hat Schlitze»).', '«Metallbalg»: Er federt und ist aus Metall.'],
+    bau: 'Zwischen den Naben sitzt ein gewellter Balg aus dünnem Blech. Die Falten wirken wie eine Feder. Der Balg gibt nach.',
     schluss: 'Hier gilt die Lösung aus dem Unterricht. Die Notiz dazu heisst «hat Schlitze»: Gemeint sind die geschlitzten Spannringe auf beiden Wellen.',
     vt: 'Der Balg federt und dämpft Vibrationen, also V. Er ist aus Metall und erträgt Hitze, also auch T. Diese Kupplung hat <b>beides</b>.',
     falle: 'Falle: Die Spannringe klemmen auf den Wellen. Das sieht nach K aus. In der Lösung aus dem Unterricht hat aber nur die Schalenkupplung mit Kegelhülse ein K. Schreib hier F.',
@@ -262,9 +262,9 @@ export const S471: SchrittMap = {
     ['Gehe bei jeder Kupplung gleich vor. 1. Gibt sie nach? 2. Greift sie ein oder klemmt sie? 3. Was ist mit Gummi, Federn, Metall?', tafel()],
     ...(p.x as number[]).map((i, n): [string, Bild] => {
       const z = ACHT[i], a = frage('ku31', p, n), f = a.opts.find((o, j) => j !== a.a && o.split(', ').length === code(z).split(', ').length) ?? a.opts[a.a ? 0 : 1];
-      const x = code(z).split(', '), y = f.split(', '), ab = y.filter((c) => !x.includes(c)).join(', ');
-      const warum: Record<string, string> = { S: 'Fest verschraubt oder geklemmt ist hier nichts.', D: z.bau === 'E' ? 'In Drehrichtung federt sie.' : 'Nichts darf kippen.', E: 'In Drehrichtung federt nichts.', F: 'Hier hält nur Reibung.', K: 'Hier hält nicht die Reibung allein.', V: 'Hier dämpft nichts.', T: 'Gummi erträgt keine Hitze.' };
-      return [`${'abcd'[n]}) <b>${z.name}:</b> ${g(z).kurz} Also ${R('ku31', p, n)}. Nicht ${f}${ab ? `, denn ${ab} stimmt nicht: ${warum[ab.split(', ')[0]]}` : '.'}`, mitZeilen(merk(z.a), [code(z)], { resultat: true })];
+      const x = code(z).split(', '), y = f.split(', '), ab = y.find((c) => !x.includes(c)), fehlt = x.find((c) => !y.includes(c));
+      const warum: Record<string, string> = { S: z.bau === 'E' ? 'Zwischen den Wellen federt etwas.' : 'Die Wellen dürfen schief stehen.', D: z.bau === 'E' ? 'In Drehrichtung federt sie.' : 'Nichts darf kippen.', E: 'In Drehrichtung federt nichts.', F: 'Hier hält nur Reibung.', K: z.a === 'balg' ? 'Im Unterricht gilt hier F.' : 'Hier greifen Teile ineinander.', V: 'Hier dämpft nichts.', T: 'Gummi erträgt keine Hitze.' };
+      return [`${'abcd'[n]}) <b>${z.name}:</b> ${g(z).kurz} Also ${R('ku31', p, n)}. Nicht ${f}${ab ? `, denn ${ab} stimmt nicht: ${warum[ab]}` : `, denn ${fehlt} fehlt: ${fehlt === 'T' ? 'Metall erträgt Hitze.' : 'Sie dämpft auch.'}`}`, mitZeilen(merk(z.a), [code(z)], { resultat: true })];
     }),
     ['Merkhilfe für alle acht: Nur die Kegelhülse hat K. Nur Metallfeder und Metallbalg haben V und T. Gummi hat nur V. Alle anderen haben nur T.', tafel(['K', 'V', 'T'])],
   ]),
@@ -277,7 +277,7 @@ export const S471: SchrittMap = {
       [`Kraftübertragung: ${g(z).schluss} ${urteil(sch, c[1], z.schluss)}`, marke(g(z).schlussB, 604, 36, sch)],
       [`Besonderes: ${g(z).vt} ${urteil(L === Z, L, Z)}`, marke(g(z).vtB, 604, 36, L === Z)],
       [`Der Fehler heisst: <b>${a.opts[a.a]}</b>. Richtig ist ${code(z)}.`, tafel(code(z).split(', '), { rot: c.filter((x) => !code(z).split(', ').includes(x)) })],
-      [`«${a.opts[j]}» wäre falsch. ${a.why![j]}`, merk(z.a)],
+      [`Naheliegend, aber nicht richtig: «${a.opts[j]}». ${a.why![j]}`, merk(z.a)],
     ]); },
   // Fachwort → Kupplung und Aufgabe
   ku32: (p) => { const G = TEILE[p.k], [name, fkt] = G.teile[p.t], o = ORTE[G.k], x = o.t[p.t];
@@ -294,10 +294,10 @@ export const S471: SchrittMap = {
   ku46: (p) => { const z = ACHT[p.i], a = z.a as A8, T = POS[a]!, n = ACHT[p.f[0]];
     return E([
       [`Lass dich von den Nummern nicht ablenken. ${START[a]}`, () => B.nummeriert(a)],
-      [`a) Merkmal: ${z.text} Das ist die ${R('ku46', p, 0)}.`, merk(a)],
-      ...(p.t as number[]).map((t, k): [string, Bild] => [`${'bc'[k]}) Gesucht ist das Teil, das … «${T[t][1]}». ${TEIL[a][t][1]} Das ist <b>Nummer ${t + 1}</b>: ${T[t][0]}.`, teilB(a, t)]),
+      [`a) Merkmal: ${z.text} Name: ${R('ku46', p, 0)}.`, merk(a)],
+      ...(p.t as number[]).map((t, k): [string, Bild] => [`${'bc'[k]}) Welches Teil «${T[t][1]}»? ${TEIL[a][t][1]} Das ist <b>Nummer ${t + 1}</b>: ${T[t][0]}.`, teilB(a, t)]),
       [`d) ${g(z).kurz} Antwort: ${R('ku46', p, 3)}.`, mitZeilen(g(z).schlussB, [code(z)], { resultat: true })],
-      [`Zum Vergleich die ${n.name}: ${n.text} Das zeigt das Aufgabenbild nicht.`, merk(n.a)],
+      [`So sieht dagegen diese Bauart aus: <b>${n.name}</b>. ${n.text} Das zeigt das Aufgabenbild nicht.`, merk(n.a)],
     ]); },
   ...Object.fromEntries(ACHT.map((_, i) => [`ku${38 + i}`, fachwoerter(i)])),
 };

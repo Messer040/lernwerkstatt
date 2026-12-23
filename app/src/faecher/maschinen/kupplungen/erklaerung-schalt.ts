@@ -101,13 +101,13 @@ export const SCHALT: SchrittMap = {
     [`Im Bild siehst du ${q.farbe}. ${q.seh}`, quelle(a)],
     [`a) Funktionsweise: ${R('ku13', p, 0)} Die Kupplung ist <b>${a}</b> geschaltet.`, druck(a)],
     [`b) ${q.merk} Merkmal: ${R('ku13', p, 1)}.`, mitZeilen(druck(a), [`${a} geschaltet`], { resultat: true })],
-    [`Zum Vergleich <b>${n}</b>: Dort sähest du ${QUELLE[n].farbe}. Das fehlt im Aufgabenbild.`, quelle(n)],
+    [`Zum Vergleich <b>${n}</b>: Dort siehst du ${QUELLE[n].farbe}. Das fehlt im Aufgabenbild.`, quelle(n)],
   ]); },
   ku15: (p) => E([
     ['Rutschen heisst: Die Reibung ist zu klein. Suche alles, was die Reibung oder ihren Hebelarm grösser macht.', () => B.lamellen({ n: 2 })],
     ['Die Formel sagt es: M = µ · F_N · r_m · z. Mehr Anpresskraft F_N presst stärker. Mehr Lamellen geben mehr Reibflächen z.', mitZeilen(ring(() => B.lamellen({ n: 2 }), [284, 100, 34, 48]), ['M = µ · F_N · r_m · z'])],
     [`a) Beides steht in der Formel: ${R('ku15', p, 0)}. Dieses Bild hat mehr Lamellen.`, mitZeilen(ring(() => B.lamellen({ n: 4 }), [312, 100, 60, 48]), ['mehr Lamellen: z grösser'])],
-    [`b) Auch r_m steht in der Formel. Er ist der Hebelarm der Reibkraft. Darum hilft ${R('ku15', p, 1)}.`, wort(pfeil(() => B.lamellen({ n: 2 }), 'L', [350, 185, 350, 98]), 362, 90, 'r_m', C.L, 'start')],
+    [`b) Auch r_m steht in der Formel. Er ist der Hebelarm der Reibkraft. Darum hilft ${R('ku15', p, 1)}.`, wort(pfeil(() => B.lamellen({ n: 2 }), 'L', [284, 185, 284, 100]), 294, 181, 'r_m', C.L, 'start')],
     ['Breitere Reibflächen helfen nicht. Die gleiche Kraft verteilt sich nur auf mehr Fläche. Die Fläche steht nicht in der Formel. Öl hilft auch nicht: Es macht µ kleiner.', marke(() => B.lamellen({ n: 2 }), 612, 26, false)],
   ]),
   ku28: (p) => { const L = (i: number) => 'ABCDEFGH'[(p.x as number[]).indexOf(i)], reihe = (n: number) => BER.map((_, i) => (i < n ? L(i) : '_')).join(' '); return E([
@@ -150,7 +150,7 @@ export const SCHALT: SchrittMap = {
   ]); },
   kk9: (p) => { const a = p.a as SA, q = QUELLE[a], n = (['elektrisch', 'mechanisch', 'hydraulisch'] as SA[]).find((x) => x !== a)!; return E([
     ['Die Lamellen sind in jedem Bild gleich. Der Unterschied liegt daneben: Was presst sie zusammen?', () => B.lamellen({ schalt: a })],
-    [`Zu sehen ist ${q.farbe}. ${q.seh}`, druck(a)],
+    [`Du siehst ${q.farbe}. ${q.seh}`, druck(a)],
     [`a) Funktionsweise: ${R('kk9', p, 0)}`, mitZeilen(quelle(a), [`${a} geschaltet`], { resultat: true })],
     [`b) ${q.merk} Merkmal: ${R('kk9', p, 1)}. «${falsch(frage('kk9', p, 1))}» gilt für eine andere Schaltung.`, druck(a)],
     [`c) Schreib die Formel hin und lies sie ab: ${R('kk9', p, 2)}. Jede dieser Grössen steht rechts.`, mitZeilen(() => B.lamellen({ n: 4 }), ['M = µ · F_N · r_m · z'])],

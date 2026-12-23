@@ -71,7 +71,7 @@ export const SEH: Partial<Record<Art, string>> = {
   doppel: 'Der braune Reibbelag hat die Form eines Keils. Zwei grüne Kegelscheiben pressen von links <b>und</b> rechts dagegen.',
   oldham: 'Zwischen den Hälften liegt eine gelbe Scheibe. Sie hat vorne und hinten je eine Leiste. Die Leisten stehen im Kreuz.',
 };
-export const vergleich = (n: Art): Paar => [`Zum Vergleich die nächste Verwechslung: <b>${NAME[n][0]}</b>. Merkmal dort: ${NAME[n][1]}. Das fehlt im Aufgabenbild.`, merk(n)];
+export const vergleich = (n: Art): Paar => [`Zum Vergleich eine falsche Antwort: <b>${NAME[n][0]}</b>. Merkmal dort: ${NAME[n][1]}. Das fehlt im Aufgabenbild.`, merk(n)];
 
 // ---------- Aussagen ku26 ----------
 const AUS: [string, string, Bild][] = [
@@ -147,7 +147,7 @@ export const GRUND_SCHRITTE: SchrittMap = {
     ['Die Wellen drehen, die Achsen bleiben schief zueinander. Verfolge in Gedanken eine Stelle am Gummi bei einer Umdrehung.', achsen(a)],
     ['Oben wird der Gummi gedrückt, unten gezogen. Nach einer halben Umdrehung ist es umgekehrt. Er wird also bei jeder Umdrehung einmal durchgewalkt.', wort(wort(pfeil(kb('wulst'), 'F', [225, 60, 262, 60], [415, 60, 378, 60], [250, 292, 208, 292], [390, 292, 432, 292]), 120, 66, 'gedrückt', C.F), 120, 299, 'gezogen', C.F)],
     [`a) Walken macht Wärme, wie wenn du einen Radiergummi oft biegst. Folge: ${R('ku6', p, 0)}.`, wort(merk('wulst'), 320, 322, 'wird warm und reisst früher', ROT)],
-    [`b) Verformter Gummi drückt zurück, wie eine Feder. Die Kräfte gehen über die Wellen in die Lager: ${R('ku6', p, 1)}.`, zwang('radial')],
+    [`b) Verformter Gummi drückt zurück, wie eine Feder. Die Kräfte gehen über die Wellen in die Lager: ${R('ku6', p, 1)}.`, zwang('winklig')],
     ['«Der Gummi gleicht alles aus und hält gleich lang» stimmt nur halb. Er gleicht aus, bezahlt das aber mit Lebensdauer. Darum auch elastische Kupplungen genau ausrichten.', vs('fluchtend')],
   ]); },
   ku7: (p) => E([
