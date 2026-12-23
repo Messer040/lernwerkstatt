@@ -119,7 +119,7 @@ export const GUSS_SCHRITTE: SchrittMap = {
       ['Schau bei jedem Bezug, <b>wo genau</b> das schwarze Dreieck sitzt: an einer Fläche oder an einer Masslinie?', b],
       ['A sitzt an der Verlängerung der Fusskante. Dort steht Ra 3,2 mit Querstrich: Die Fläche ist gefräst. Auf ihr steht der Lagerbock.', rahmen(b, [134, y0 - 2, 34, 62])],
       ['B sitzt genau an der Masslinie (120). Dann ist nicht die Fläche gemeint, sondern die <b>Mittelebene</b> der Fusslänge. C an (60) ist gleich gebaut.', rahmen(b, [452, y0 + 62, 60, 32])],
-      ['(120) und (60) sind gegossen. Die Bohrung wird danach ausgerichtet. So sitzt sie mittig in der Nabe, und die Wand ist überall etwa gleich dick.', rahmen(b, [438, 82, 138, 36])],
+      ['(120) und (60) sind gegossen. Die Bohrung wird danach ausgerichtet. So sitzt sie mittig in der Nabe, und die Wand ist überall etwa gleich dick.', rahmen(b, [436, 82, 146, 36])],
       ['Auf dem Rohteil-Blatt sind A, B und C gegossene Flächen. Allgemeine Lagetoleranzen (GCTG) brauchen Bezüge. Darum steht dort «ISO 8062-3 DS A|B|C».', rahmen(roh, [312, yAng + 132, 206, 34])],
     ], { falle: 'Dreieck an der Masslinie = Mitte. Dreieck daneben = Fläche.' });
   },
@@ -139,7 +139,7 @@ export const GUSS_SCHRITTE: SchrittMap = {
     const ist = fmt(p.d + p.e / 1000, 3), T = H7[p.d], b: Bild = () => B.deckel(p), i: Bild = () => B.deckel(p, { ist: `Ist: ⌀${ist}` }), zo: Bild = () => B.deckel(p, { ist: `Ist: ⌀${ist}`, zone: true });
     return E([
       [gegGes(`2 Löcher ⌀${p.d} H7 (+${T} µm / 0), Position ⌀0 Ⓜ, Istmass ${l(`⌀${ist}`)}`, 'Positionstoleranz beim kleinsten, beim gemessenen und beim grössten Loch'), i],
-      ['Ⓜ = Maximum-Material-Bedingung. Beim Loch ist am meisten Material da, wenn es am <b>kleinsten</b> ist.', rahmen(b, [344, 22, 52, 36])],
+      ['Ⓜ = Maximum-Material-Bedingung. Beim Loch ist am meisten Material da, wenn es am <b>kleinsten</b> ist.', rahmen(b, [340, 22, 68, 36])],
       [`a) Kleinstes Loch ⌀${p.d},000: Dafür gilt der Wert im Rahmen, also 0 mm. Die Lage muss genau stimmen.`, mitZeilen(b, [`⌀${p.d},000: t = 0 mm`], { resultat: true })],
       [`b) Das gemessene Loch ist grösser. Der Unterschied kommt als Zusatz dazu: ${ist} mm − ${p.d} mm = ${r(`${p.e} µm`)}.`, mitZeilen(i, [`${ist} − ${p.d},000 = ${m3(p.e / 1000)} mm = ${p.e} µm`], { resultat: true })],
       [`c) Die Zone ist ein Kreis ⌀${p.e} µm. Vom genauen Ort aus zählt der Radius: ${p.e} µm : 2 = ${r(`${fmt(p.e / 2)} µm`)}.`, mitZeilen(zo, [`${p.e} µm : 2 = ${fmt(p.e / 2)} µm`], { resultat: true })],
@@ -168,7 +168,7 @@ export const GUSS_SCHRITTE: SchrittMap = {
       [`a) Unter dem Fuss läuft eine Strich-Zweipunktlinie. Daneben steht (${m.zF}). Das ist die <b>Kontur des Rohteils</b> mit der Zugabe.`, rahmen(b, [160, y0 - 5, 376, 22])],
       [`b) Vor dem Fräsen war der Fuss dicker: ${B.FUSS.h} + ${m.zF} = ${r(`${h} mm`)}.`, mitZeilen(hebe(b, String(B.FUSS.h), `(${m.zF})`), [`${B.FUSS.h} + ${m.zF} = ${h} mm`], { resultat: true })],
       [`c) H7 bei ⌀${m.D}: +${m3(o)} / 0. Höchstmass: ${m.D} + ${m3(o)} = ${r(`${Go} mm`)}.`, mitZeilen(hebe(b, `⌀${m.D} H7`), [`${m.D} + ${m3(o)} = ${Go} mm`], { resultat: true })],
-      ['d) Position ⌀0,1: Die Zone ist ein Zylinder mit ⌀0,1 mm um den genauen Ort. Die Achse darf um den Radius weg: 0,1 mm : 2 = 0,05 mm.', mitZeilen(rahmen(b, [438, 82, 138, 36]), ['0,1 : 2 = 0,05 mm'], { resultat: true })],
+      ['d) Position ⌀0,1: Die Zone ist ein Zylinder mit ⌀0,1 mm um den genauen Ort. Die Achse darf um den Radius weg: 0,1 mm : 2 = 0,05 mm.', mitZeilen(rahmen(b, [436, 82, 146, 36]), ['0,1 : 2 = 0,05 mm'], { resultat: true })],
       ['e) (120) und (60) sind Hilfsmasse. Diese Flächen sind gegossen. Ihr Mass mit Toleranz steht auf dem Rohteil-Blatt.', hebe(b, '(120)', '(60)')],
       [`f) Die Löcher liegen symmetrisch zur Mittelebene B: ${B.FUSS.a} : 2 = ${r(`${B.FUSS.a / 2} mm`)}. Kontrolle: Bis zur Fusskante sind es 60 mm, es bleiben 15 mm Rand.`, mitZeilen(hebe(b, '90'), [`${B.FUSS.a} : 2 = ${B.FUSS.a / 2} mm`], { resultat: true })],
     ]);

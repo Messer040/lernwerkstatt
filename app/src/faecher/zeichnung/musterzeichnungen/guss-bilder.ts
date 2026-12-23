@@ -233,8 +233,8 @@ export function vergleich(m: BockMass, o: { roh?: Partial<Record<VMass, string>>
   const s = blatt(330, 'Lagerbock im Schnitt: Rohteil und Fertigteil'), hat = schraffur(s, 'v', 45, 8), lage = vergleichLage(m), r = 3 * VK;
   for (const art of ['roh', 'fertig'] as const) {
     if (o.nur && o.nur !== art) continue;
-    const g = lage[art], roh = art === 'roh', ro = roh ? r : 0, q = g.D / 2;
-    pfad(s, zug([[g.xm - g.T, g.yu, ro], [g.xm - g.T, g.yh, r], [g.xm - g.b / 2, g.yh, r], [g.xm - g.b / 2, g.yo, ro], [g.xm + g.b / 2, g.yo, ro], [g.xm + g.b / 2, g.yh, r], [g.xm + g.T, g.yh, r], [g.xm + g.T, g.yu, ro]], true), hat);
+    const g = lage[art], roh = art === 'roh', ro = roh ? r : 0, rs = Math.min(r, (g.T - g.b / 2) / 2), q = g.D / 2;
+    pfad(s, zug([[g.xm - g.T, g.yu, ro], [g.xm - g.T, g.yh, rs], [g.xm - g.b / 2, g.yh, rs], [g.xm - g.b / 2, g.yo, ro], [g.xm + g.b / 2, g.yo, ro], [g.xm + g.b / 2, g.yh, rs], [g.xm + g.T, g.yh, rs], [g.xm + g.T, g.yu, ro]], true), hat);
     s.append(el('rect', { x: g.xm - g.b / 2, y: g.ya - q, width: g.b, height: g.D, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
     mitte(s, g.xm - g.b / 2 - 12, g.ya, g.xm + g.b / 2 + 14, g.ya); mitte(s, g.xm, g.yo - 10, g.xm, g.yu + 12);
     txt(s, g.xm, VY + 56, roh ? 'Blatt 1: roh' : 'Blatt 2: bearbeitet', { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600 });
@@ -301,9 +301,10 @@ export function kipphebel(p: HebelMass, o: { zone?: boolean; frage?: boolean; la
   const pf = (cx0: number, ra: number, w: number, t: string, lang: number) => {
     const c = Math.cos(w), q = -Math.sin(w);
     line(s, cx0, y, cx0 + ra * c, y + ra * q, { 'marker-end': ref(s, 'D') });
+    if (lang > 1) line(s, cx0 + ra * c, y + ra * q, cx0 + ra * c * lang, y + ra * q * lang); // Masslinie bis zum Mass verlängert
     ted(s, cx0 + ra * c * lang, y + ra * q * lang, t);
   };
-  pf(x1, p.R * f, Math.PI * 0.8, `R${p.R}`, 0.46); pf(x2, p.r * f, -Math.PI * 0.27, `R${p.r}`, 2.1);
+  pf(x1, p.R * f, Math.PI * 0.8, `R${p.R}`, 0.46); pf(x2, p.r * f, Math.PI * 0.27, `R${p.r}`, 2.1);
   // Seitenansicht (Dicke 16), Bezug A = Auflagefläche
   const xs = x2 + p.r * f + 62;
   pfad(s, zug([[xs, y - p.R * f, 8], [xs + 48, y - p.R * f, 8], [xs + 48, y + p.R * f, 8], [xs, y + p.R * f, 8]], true));
