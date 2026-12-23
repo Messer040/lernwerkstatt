@@ -49,7 +49,10 @@ export function sechskantVereinfacht(o: { hi?: Gr; alle?: boolean } = {}): S {
   R(s, cx - d / 2, yT, d, yK - yT);
   // Trennfuge der Platten: Kante im schmalen Spalt neben der Schraube sichtbar (TB S. 74)
   L(s, cx - hb, yP2, cx - d / 2, yP2, B); L(s, cx + d / 2, yP2, cx + hb, yP2, B);
-  L(s, cx - d / 2 + 6, yT, cx - d / 2 + 6, yM, N); L(s, cx + d / 2 - 6, yT, cx + d / 2 - 6, yM, N);
+  // Gewinde: Kern schmal bis zum Gewindeende (breit). Mutter und Scheibe verdecken es dazwischen.
+  const yG = yP + 46;
+  for (const v of [-1, 1]) L(s, cx + v * (d / 2 - 6), yT, cx + v * (d / 2 - 6), yG, N);
+  L(s, cx - d / 2, yG, cx + d / 2, yG, B);
   // Scheibe
   R(s, cx - e / 2 - 8, yS, e + 16, h3);
   // Mutter
@@ -60,16 +63,23 @@ export function sechskantVereinfacht(o: { hi?: Gr; alle?: boolean } = {}): S {
   const zeig = (g: Gr) => o.alle || o.hi === g;
   const xm = cx + e / 2 + 52;
   if (zeig('h2')) mass(s, xm, yM, xm, yM + h2, 'h₂', xm + 8, yM + h2 / 2 + 8, o.hi === 'h2');
-  const xl = cx - e / 2 - 40;
-  if (zeig('h3')) { mass(s, xl, yS, xl, yS + h3, 'h₃', xl - 34, yS + h3 / 2 + 8, o.hi === 'h3'); L(s, xl - 6, yS, cx - e / 2 - 8, yS, 0.8, { stroke: C.L }); L(s, xl - 6, yS + h3, cx - e / 2 - 8, yS + h3, 0.8, { stroke: C.L }); }
+  if (zeig('h3')) { // schmales Mass: Pfeile von aussen, rechts neben der Platte
+    const x3 = cx + 155, hell = o.hi === 'h3', mk = `url(#${s.getAttribute('data-mid')}${hell ? 'V' : 'L'})`, st = { stroke: hell ? C.V : C.L, 'marker-end': mk };
+    for (const y of [yS, yP]) L(s, cx + e / 2 + 8, y, x3 + 6, y, 0.8, { stroke: C.L });
+    L(s, x3, yS - 28, x3, yS, hell ? 2.6 : 1.8, st); L(s, x3, yP + 28, x3, yP, hell ? 2.6 : 1.8, st);
+    txt(s, x3 + 14, yS + h3 / 2 + 8, 'h₃', { 'font-size': 22, 'font-weight': 700, fill: st.stroke, 'font-style': 'italic' });
+  }
   if (zeig('h1')) mass(s, xm, yK, xm, yK + h1, 'h₁', xm + 8, yK + h1 / 2 + 8, o.hi === 'h1');
-  if (zeig('d')) mass(s, cx - d / 2, yP + 30, cx + d / 2, yP + 30, 'd', cx - 6, yP + 22, o.hi === 'd');
+  if (zeig('d')) mass(s, cx - d / 2, yP + 30, cx + d / 2, yP + 30, 'd', cx - 18, yP + 22, o.hi === 'd');
   // Draufsicht: Sechskant mit e (über Ecken) und s (über Flächen)
   const qx = 500, qy = 200, re = e / 2 + 14;
   const pts = [...Array(6)].map((_, i) => { const w = (i * 60 * Math.PI) / 180; return [qx + re * Math.cos(w), qy + re * Math.sin(w)]; });
   poly(s, pts);
   s.append(el('circle', { cx: qx, cy: qy, r: (re * Math.sqrt(3)) / 2 - 4, fill: 'none', stroke: C.INK, 'stroke-width': N }));
-  s.append(el('circle', { cx: qx, cy: qy, r: d / 2 + 4, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
+  // Gewindeende der Schraube von oben: Aussen-⌀ breit, Kern schmal als ¾-Kreis, gleicher Massstab wie e
+  const k = (2 * re) / e, rg = (k * d) / 2, rk = k * (d / 2 - 6);
+  s.append(el('circle', { cx: qx, cy: qy, r: rg, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
+  s.append(el('path', { d: `M${qx + rk * 0.17},${qy - rk * 0.985} A${rk},${rk} 0 1 0 ${qx + rk * 0.985},${qy + rk * 0.17}`, fill: 'none', stroke: C.INK, 'stroke-width': N }));
   mitte(s, qx - re - 16, qy, qx + re + 16, qy); mitte(s, qx, qy - re - 16, qx, qy + re + 16);
   if (zeig('e')) mass(s, qx - re, qy + re + 36, qx + re, qy + re + 36, 'e', qx - 6, qy + re + 70, o.hi === 'e');
   if (zeig('e')) { L(s, qx - re, qy + 4, qx - re, qy + re + 42, 0.8, { stroke: C.L }); L(s, qx + re, qy + 4, qx + re, qy + re + 42, 0.8, { stroke: C.L }); }
@@ -97,7 +107,7 @@ export const VERB_MERK: Record<Verb, string> = {
 
 /** Eine Schraubenverbindung (S. 121 unten): Platte oben, Grundplatte mit Gewinde-Grundloch. */
 function verbindung(s: S, art: Verb, cx: number, hat: string, hat2: string) {
-  const d = 24, yO = 80, yU = 140, yE = 250, yG = 222; // Oberkante oben, Trennfuge, Unterkante, Gewindeende
+  const d = 24, yO = 80, yU = 140, yE = 250, yG = 196, yN = 212, yL = 228; // Oberkante oben, Trennfuge, Unterkante, Schraubenende, nutzbare Gewindetiefe, Ende Kernloch
   const hb = d / 2 + 3;
   // obere Platte
   if (art === 'zylinder') {
@@ -112,8 +122,11 @@ function verbindung(s: S, art: Verb, cx: number, hat: string, hat2: string) {
     poly(s, [[cx + 66, yO], [cx + hb, yO], [cx + hb, yU], [cx + 66, yU]], hat);
   }
   // Grundplatte mit Grundloch (Kernloch, Bohrspitze)
-  const rk = d / 2 - 3;
-  poly(s, [[cx - 70, yU], [cx - rk, yU], [cx - rk, yG + 10], [cx, yG + 10 + rk * 0.58], [cx + rk, yG + 10], [cx + rk, yU], [cx + 70, yU], [cx + 70, yE], [cx - 70, yE]], hat2);
+  const rk = d / 2 - 4;
+  poly(s, [[cx - 70, yU], [cx - rk, yU], [cx - rk, yL], [cx, yL + rk * 0.58], [cx + rk, yL], [cx + rk, yU], [cx + 70, yU], [cx + 70, yE], [cx - 70, yE]], hat2);
+  // freies Innengewinde unter der Schraube: Kern breit, Aussen-⌀ schmal, Gewindeende und Ende des Kernlochs breit
+  L(s, cx - rk, yL, cx + rk, yL, B); L(s, cx - d / 2, yN, cx + d / 2, yN, B);
+  for (const v of [-1, 1]) L(s, cx + (v * d) / 2, yG, cx + (v * d) / 2, yN, N);
   // Schraube (nicht geschnitten); das Aussengewinde verdeckt das Innengewinde
   const yS = art === 'stift' ? yO - 70 : art === 'zylinder' ? yO : yO;
   R(s, cx - d / 2, yS, d, yG - yS);
@@ -164,7 +177,8 @@ export function freistichDIN76(art: 'bildlich' | 'sinnbildlich', o: { frage?: 'a
     L(s, x0 + 4, y(ra - 6), bild ? xf : xb, y(ra - 6), N);
   };
   halb(-1); halb(1);
-  L(s, x0, cy - ra, x0, cy + ra, B); L(s, xf, cy - ra, xf, cy + ra, B);
+  L(s, x0, cy - ra, x0, cy + ra, B);
+  if (bild) L(s, xf, cy - ra, xf, cy + ra, B); // sinnbildlich: Gewinde bis zum Bund, keine Linie davor (TB S. 121)
   L(s, xb, cy - rb, xb, cy + rb, B); // Absatzkante am Bund über den ganzen grösseren ⌀
   mitte(s, x0 - 14, cy, xe + 14, cy);
   // ---- Hülse mit Innengewinde: Kernloch r 30, Gewinde aussen r 36, Freistich r 42, Bohrung hinten r 22

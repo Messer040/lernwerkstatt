@@ -1,7 +1,7 @@
 // Bild-Erklärung Karte «Gewindearten und Gewindemasse»: gw35–gw46.
 import type { SchrittMap } from '../../../core/erklaerung';
 import { C, el } from '../../../core/draw/svg';
-import { E, dazu, gegGes, hebe, mitZeilen, type Bild } from '../../../core/schritte';
+import { E, gegGes, hebe, mitZeilen, type Bild } from '../../../core/schritte';
 import { eq, f, l } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
 import * as B from './bilder-mw';
@@ -38,9 +38,26 @@ const PROFIL_FORM: Record<B.ProfilArt, string> = {
   M: 'spitze Zähne mit 60°, eher grob', MF: 'spitze Zähne mit 60°, aber eng beieinander', Tr: 'Zähne wie ein Trapez, beide Seiten gleich schräg', S: 'Zähne wie eine Säge, eine Seite fast senkrecht', Rd: 'runde Zähne ohne Ecken', G: '',
 };
 
-/** Pedale mit durchgehender Achse rechts und Drehpfeilen am Gewinde. */
-const pedale = (o: { loesung?: boolean } = {}): Bild => dazu(() => B.pedale(o), (s) => {
-  s.append(el('rect', { x: 418, y: 125, width: 26, height: 10, fill: C.STAHL, stroke: C.INK, 'stroke-width': 1.4 }), el('rect', { x: 440, y: 126, width: 8, height: 8, fill: C.STAHL }));
+const pedale = (o: { loesung?: boolean } = {}): Bild => () => B.pedale(o);
+/** Pedalachse im Gewindeloch, Spiel übertrieben, je von aussen gesehen. Die Druckstelle wandert, die Achse rollt gegenläufig ab (Präzession). */
+const abrollen = (nur?: 'links'): Bild => bild(290, 'Pedalachse rollt im Gewindeloch ab', (s) => {
+  const cy = 146, R = 80, r = 60, ym = cy + R - r;
+  const bogen = (cx: number, y: number, q: number, a0: number, a1: number, farbe: string, m: string) => {
+    const p = (a: number) => [cx + q * Math.cos((a * Math.PI) / 180), y + q * Math.sin((a * Math.PI) / 180)];
+    const [xa, ya] = p(a0), [xe, ye] = p(a1);
+    s.append(el('path', { d: `M${xa},${ya} A${q},${q} 0 0 ${a1 > a0 ? 1 : 0} ${xe},${ye}`, fill: 'none', stroke: farbe, 'stroke-width': 3, 'marker-end': `url(#${s.getAttribute('data-mid')}${m})` }));
+  };
+  for (const [cx, links] of [[165, true], [475, false]] as const) {
+    if (nur && !links) continue;
+    s.append(el('rect', { x: cx - 118, y: 38, width: 236, height: 206, rx: 10, fill: '#c9ced6', stroke: C.INK, 'stroke-width': 2.2 }));
+    s.append(el('circle', { cx, cy, r: R, fill: '#fff', stroke: C.INK, 'stroke-width': 2.2 }), el('circle', { cx, cy: ym, r, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2.2 }));
+    s.append(el('circle', { cx, cy: cy + R, r: 7, fill: C.F }));
+    // rechts wandert die Druckstelle gegen, die Achse dreht im Uhrzeigersinn; links umgekehrt
+    if (links) { bogen(cx, cy, R + 14, 105, 165, C.F, 'F'); bogen(cx, ym, 40, -30, -150, C.V, 'V'); } else { bogen(cx, cy, R + 14, 75, 15, C.F, 'F'); bogen(cx, ym, 40, -150, -30, C.V, 'V'); }
+    wort(s, cx, ym + 12, 'Achse', mitte);
+    wort(s, cx, 24, links ? 'linkes Pedal' : 'rechtes Pedal', { ...mitte, 'font-weight': 700 });
+  }
+  wort(s, 320, 272, 'von aussen gesehen, Spiel stark übertrieben', { ...mitte, fill: C.GRAU });
 });
 /** Schrauben mit Rechts- und Linksgewinde: Gänge steigen verschieden an. */
 export const drehsinnBild = (nur?: 'links'): Bild => bild(230, 'Rechtsgewinde und Linksgewinde', (s) => {
@@ -150,8 +167,9 @@ export const GRUNDLAGEN: SchrittMap = {
   },
   gw40: (p) => E([
     ['Ein Gewinde kann sich beim Fahren selber festdrehen oder selber lösen. Es kommt auf den Drehsinn an. Links und rechts am Velo sind spiegelverkehrt.', pedale()],
-    ['Beim Fahren will sich jede Pedalachse in ihrem Gewinde ein wenig drehen. Links geschieht das spiegelverkehrt zu rechts. Was auf einer Seite festzieht, löst auf der anderen.', gelbFeld(pedale(), [214, 100, 256, 160], [384, 100, 426, 160])],
-    ['a) Mit zwei Rechtsgewinden zieht sich das rechte Pedal fest. Das linke löst sich: <b>Ein Pedal dreht sich mit der Zeit los.</b>', ring(pedale(), [235, 130, 40])],
+    ['Hier ist jede Pedalachse in die Kurbel geschraubt. Im Gewinde ist immer etwas Spiel. Das Loch ist also ein klein wenig grösser als die Achse.', gelbFeld(pedale(), [214, 100, 256, 160], [384, 100, 426, 160])],
+    ['Der Fuss drückt nach unten, die Kurbel dreht sich. So wandert die Druckstelle (magenta) rund ums Loch. Die Achse rollt darin ab und dreht sich umgekehrt (orange). Rechts geht das im Uhrzeigersinn, links dagegen.', abrollen()],
+    ['a) Ein Rechtsgewinde geht im Uhrzeigersinn zu. Rechts zieht das Abrollen also fest. Links dreht es ein Rechtsgewinde auf: <b>Ein Pedal dreht sich mit der Zeit los.</b>', abrollen('links')],
     ['b) Also braucht die linke Seite den umgekehrten Drehsinn: <b>Links ein Linksgewinde.</b> Ein Feingewinde hilft nicht. Es dreht im gleichen Sinn wie das Regelgewinde.', pedale({ loesung: true })],
     ['So erkennst du es am Teil: Halte die Schraube senkrecht. Beim Rechtsgewinde steigen die sichtbaren Gänge nach rechts, beim Linksgewinde nach links.', drehsinnBild()],
     [`c) Links heisst auf Englisch «left hand». Die zwei Buchstaben kommen mit Strich hinter die Grösse: <b>M${p.d}-LH</b>. RH wäre «right hand», also genau falsch.`, text(drehsinnBild('links'), 170, 130, `M${p.d}-LH`, { 'font-size': 34, fill: C.L })],
