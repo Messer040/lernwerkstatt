@@ -203,7 +203,7 @@ const mzk8 = task({
   ],
   fehler: (p) => [{ ask: 2, v: r2(p.h + Math.tan((p.al * Math.PI) / 180) * (p.B / 2)), msg: 'Oben und unten hat es eine Schräge. Zähle sie zweimal.' }, { ask: 2, v: r2(p.h + 2 * Math.tan((p.al * Math.PI) / 180) * p.B), msg: 'L geht nur von der Aussenkante bis zur Teilungsebene, also die halbe Breite.' }, { ask: 2, v: r2(p.h - 2 * Math.tan((p.al * Math.PI) / 180) * (p.B / 2)), msg: 'TP = plus: Die Schräge kommt dazu.' }],
   tipps: () => ['Das Dreieck zeigt übertrieben, wo das Teil am höchsten ist.', 'Rechne den Zuwachs einer Schräge: tan α · L. L ist die halbe Breite.', 'Oben und unten zusammen: D = d + 2 · tan α · L'],
-  loesung: (p) => ['a) Die Raute steht an der Teilungsebene (auch Trennebene). M = Teilungsebene für Formen.', 'b) TP: Das Nennmass gilt an der äusseren Kante, zur Teilungsebene hin wird das Teil grösser.', `c) D = ${p.h} + 2 · tan ${fmt(p.al)}° · ${p.B / 2} = ${fmt(teilung(p), 2)} mm`, 'd) Ohne Schräge reibt das Teil beim Öffnen auf der ganzen Länge an der Form.'],
+  loesung: (p) => ['a) Die Raute steht an der Teilungsebene (auch Trennebene). M heisst: Teilungsebene für Formen.', 'b) TP: Das Nennmass gilt an der äusseren Kante, zur Teilungsebene hin wird das Teil grösser.', `c) D = ${p.h} + 2 · tan ${fmt(p.al)}° · ${p.B / 2} = ${fmt(teilung(p), 2)} mm`, 'd) Ohne Schräge reibt das Teil beim Öffnen auf der ganzen Länge an der Form.'],
   loesungsbild: (p) => B.formschraege({ ...p, zeigen: true, mitteText: fmt(teilung(p), 2) }),
 });
 
