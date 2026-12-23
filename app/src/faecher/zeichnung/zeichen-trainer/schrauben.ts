@@ -19,6 +19,13 @@ interface Falsch { set: 'A' | 'B'; d: number; kern: number; kh: number; e: numbe
 /** Senkschraube ISO 10642: Kopf dk mit Rand, Senkung d2 (TB S. 236), Platten p1 und p2 */
 interface Senk { d: number; kern: number; dk: number; rand: number; d2: number; dh: number; p1: number; p2: number; l: number }
 
+/** Gehört zu jeder Schnittzeichnung und zählt je 1 Punkt */
+const DAZU = ' Mittellinie und Schraffur gehören auch dazu.';
+/** Kernloch: Hinweis, wenn der gezeichnete Kern vom Bohrer-⌀ (Tabellenbuch S. 214) abweicht */
+const bohrer: Record<number, number> = { 16: 14, 20: 17.5, 24: 21, 36: 32 };
+const kernloch = (d: number, kern: number, t: number) => `⌀${kern}${bohrer[d] === kern ? '' : ' (gerundet)'}, ${t} tief`;
+const bohrHinweis = (d: number) => `<b>Kernloch bohren:</b> Der Bohrer hat ⌀ = d − P. Bei M${d} sind das ${mm(bohrer[d])} mm (Tabellenbuch). In der Zeichnung ist der Kern gerundet.`;
+
 const AUFGABEN_: Task[] = [
   zeichenAufgabe<Zyl>({
     id: 'zs1', karte: 'schrauben', stufe: 2, familie: 'bild',
@@ -27,7 +34,7 @@ const AUFGABEN_: Task[] = [
       { d: 24, dk: 36, k: 24, dh: 26, ds: 40, kern: 20, t1: 45, t2: 40, l: 55 },
       { d: 20, dk: 30, k: 20, dh: 22, ds: 33, kern: 17, t1: 40, t2: 35, l: 45 },
     ],
-    text: (p) => `Eine Führung (oben) ist mit einer Zylinderschraube ISO 4762 – M${p.d} × ${p.l} auf der Grundplatte (unten) befestigt. Zeichne Senkung, Bohrung, Schraube und Gewinde im Schnitt ein. Die Grundplatte hat ein durchgehendes Gewinde. Fasen, Rundungen und Innensechskant weglassen.`,
+    text: (p) => `Eine Führung (oben) ist mit einer Zylinderschraube ISO 4762 – M${p.d} × ${p.l} auf der Grundplatte (unten) befestigt. Zeichne Senkung, Bohrung, Schraube und Gewinde im Schnitt ein. Die Grundplatte hat ein durchgehendes Gewinde. Fasen, Rundungen und Innensechskant weglassen.${DAZU}`,
     tipps: (p) => [
       'Schalte «Spiegeln» ein. Dann zeichnest du nur eine Seite.',
       'Beginne von oben: Senkung, Kopf, Loch, dann Schraube.',
@@ -67,7 +74,7 @@ const AUFGABEN_: Task[] = [
     text: () => 'Ein Bolzen hat links ein Aussengewinde M42. Rechts ist ein Gewindesackloch M24 im Teilschnitt. In der Zeichnung stecken <b>vier Fehler</b>. Radiere falsche Linien weg und zeichne sie richtig neu. Was fehlt, zeichnest du dazu.',
     tipps: () => ['Vergleiche zuerst links: Welche Linie ist beim Aussengewinde breit?', 'Schau die Bohrung von rechts an. Welche Kanten siehst du dahinter?', 'Verfolge jede breite Linie im schraffierten Bereich. Gehört sie zu einer echten Kante?'],
     blatt: ({ kern }) => ({
-      daten: [['Aussengewinde', 'M42 × 30 lang'], ['Kern aussen', '⌀36'], ['Innengewinde', 'M24, 30 tief'], ['Kernloch', `${kern}, 38 tief`], ['Bund', '⌀70 × 20']],
+      daten: [['Aussengewinde', 'M42 × 30 lang'], ['Kern aussen', '⌀36 (gerundet)'], ['Innengewinde', 'M24, 30 tief'], ['Kernloch', `${kern} (gerundet), 38 tief`], ['Bund', '⌀70 × 20']],
       box: [-9, -42, 106, 84], snap: 1, sym: 'y', radier: true,
       info: (x, y) => `von links ${mm(x)} · von Achse ${mm(Math.abs(y))}`,
       geg: [
@@ -84,7 +91,7 @@ const AUFGABEN_: Task[] = [
       ],
       auch: sy(L('s', 0, 18, 3, 18)),
       leer: [[70, 5], [15, 8], [33, 8]], leerT: 'Diese Fläche ist nicht geschnitten. Also keine Schraffur.',
-      beleg: { art: 'lehrer', text: 'Übung «Gewinde richtig oder falsch». Alle vier Fehler kommen dort vor. Das Bauteil ist ein eigenes, die Kernmasse sind gerundet.' },
+      beleg: { art: 'lehrer', text: 'Übung «Gewinde richtig oder falsch». Alle vier Fehler kommen dort vor. Das Bauteil ist ein eigenes, die Kernmasse sind gerundet. Das Kernloch hat den kurzen Überhang e₂ (Tabellenbuch S. 90).' },
     }),
   }),
   // Referenz: Normen-Auszug Fig. 82/3, Tabellenbuch «Darstellung von Gewinden», K1117
@@ -96,7 +103,7 @@ const AUFGABEN_: Task[] = [
       { d: 20, kern: 17, b: 30, t: 41, c: 5, R: 25, r2: 17, x1: 32, x2: 57 },
       { d: 36, kern: 32, b: 45, t: 62, c: 9, R: 40, r2: 27, x1: 48, x2: 84 },
     ],
-    text: (p) => `Ein Druckstück (Drehteil) ist im Vollschnitt angefangen. Von links kommt ein Gewindesackloch M${p.d}. Zeichne das Loch nach den Massen ein und schraffiere. Auch die <b>linke Stirnkante</b> fehlt noch. Ansenkung am Gewinde weglassen.`,
+    text: (p) => `Ein Druckstück (Drehteil) ist im Vollschnitt angefangen. Von links kommt ein Gewindesackloch M${p.d}. Zeichne Mittellinie und Loch nach den Massen ein und schraffiere. Auch die <b>linke Stirnkante</b> fehlt noch. Ansenkung am Gewinde weglassen.`,
     tipps: (p) => [
       'Schalte «Spiegeln» ein. Dann zeichnest du nur die obere Hälfte.',
       'Denke in der Reihenfolge der Fertigung: Zuerst wird das Kernloch gebohrt, dann das Gewinde geschnitten.',
@@ -106,7 +113,7 @@ const AUFGABEN_: Task[] = [
     blatt({ d, kern, b, t, c, R, r2, x1, x2 }): ZeichnenDaten {
       const r = d / 2, i = kern / 2;
       return {
-        daten: [['Gewinde', `M${d}, ${b} tief`], ['Kernloch', `⌀${kern}, ${t} tief`], ['Bohrspitze', `120° (${c} lang)`], ['Aussen', `⌀${2 * R} und ⌀${2 * r2}`]],
+        daten: [['Gewinde', `M${d}, ${b} tief`], ['Kernloch', kernloch(d, kern, t)], ['Bohrspitze', `120° (${c} lang)`], ['Aussen', `⌀${2 * R} und ⌀${2 * r2}`]],
         box: [-8, -R - 6, x2 + 16, 2 * R + 12], snap: Number.isInteger(i) ? 1 : 0.5, sym: 'y',
         info: (x, y) => `von links ${mm(x)} · von Achse ${mm(Math.abs(y))}`,
         geg: [...sy(L('b', 0, R, x1, R)), ...sy(L('b', x1, R, x1, r2)), ...sy(L('b', x1, r2, x2, r2)), L('b', x2, -r2, x2, r2)],
@@ -117,7 +124,7 @@ const AUFGABEN_: Task[] = [
           { n: `Nenndurchmesser ⌀${d}`, w: 'Innengewinde: Der Nenndurchmesser ist der Gewindegrund. Er ist schmal und so lang wie das Gewinde.', s: sy(L('s', 0, r, b, r)) },
           { n: 'Ende des Gewindes', w: 'Die nutzbare Gewindelänge endet mit einer breiten Linie. Sie geht bis zum Nenndurchmesser.', s: [L('b', b, -r, b, r)] },
           { n: 'Kante am Ende des Kernlochs', w: 'Hier geht der Zylinder in den Kegel über. Das ist eine sichtbare Kante.', s: [L('b', t, -i, t, i)] },
-          { n: 'Bohrspitze 120°', w: `Der Spiralbohrer lässt einen Kegel stehen. Halber Kern : tan 60° gibt rund ${c} mm. Der Kegel zählt nicht zur Lochtiefe.`, s: sy(L('b', t, i, t + c, 0)) },
+          { n: 'Bohrspitze 120°', w: `Die Spitze des Spiralbohrers macht am Lochende einen Kegel. Halber Kern : tan 60° gibt rund ${c} mm. Der Kegel zählt nicht zur Lochtiefe.`, s: sy(L('b', t, i, t + c, 0)) },
           { n: 'Schraffur bis zur breiten Kernlinie', w: 'Die Schraffur läuft über die schmale Linie und endet an der Kernlinie.', h: [[2, (r + R) / 2]] },
         ],
         leer: [[b / 2, i / 2], [(b + t) / 2, i / 2], [t + 1, 1]], leerT: 'Das Loch ist hohl. Dort gibt es keine Schraffur.',
@@ -129,28 +136,28 @@ const AUFGABEN_: Task[] = [
       opts: ['Die Schraube dehnt sich beim Anziehen.', 'Der Gewindebohrer hat vorne einen Anschnitt.', 'Der Spiralbohrer verläuft am Lochende.', 'Das Kernloch wird so genauer rund.'], a: 1,
       why: ['Die Dehnung ist viel kleiner als 1 mm. Dafür braucht es keinen Überhang.', undefined, 'Verlaufen hat mit der Lage der Achse zu tun, nicht mit der Tiefe.', 'Die Tiefe ändert die Rundheit nicht.'],
     }],
-    mehr: () => ['<b>Kernloch tiefer:</b> Vorne am Gewindebohrer schneiden die Zähne noch nicht voll. Darum braucht es den Grundlochüberhang (Tabellenbuch: e₁).'],
+    mehr: (p) => ['<b>Kernloch tiefer:</b> Vorne am Gewindebohrer schneiden die Zähne noch nicht voll. Darum braucht es den Grundlochüberhang (Tabellenbuch: e₁).', ...(bohrer[p.d] === p.kern ? [] : [bohrHinweis(p.d)])],
   }),
   // Referenz: Normen-Auszug Fig. 82/3 und 83/5, Tabellenbuch «Bolzen in Innengewinde»
   zeichenAufgabe<{ o: Stelle[] }>({
     id: 'zs4', karte: 'schrauben', stufe: 2, familie: 'bild',
-    title: 'Vom Schnitt zur Draufsicht: Gewinde von vorne',
+    title: 'Vom Schnitt zur Draufsicht: Gewinde von oben',
     varianten: [
       { o: [{ art: 'innen', d: 24, kern: 21 }, { art: 'stift', d: 30, kern: 26 }, { art: 'loch', d: 22 }] },
       { o: [{ art: 'stift', d: 24, kern: 20 }, { art: 'innen', d: 30, kern: 26 }, { art: 'loch', d: 11 }] },
       { o: [{ art: 'loch', d: 26 }, { art: 'stift', d: 20, kern: 17 }, { art: 'innen', d: 20, kern: 17 }] },
     ],
-    text: () => 'Oben siehst du eine Platte im Schnitt: ein leeres Gewindeloch, ein Durchgangsloch und einen eingeschraubten Gewindestift. Zeichne darunter die <b>Draufsicht</b> der drei Stellen mit Mittellinien. Für Gewinde brauchst du auch den ¾-Kreis.',
+    text: () => 'Oben siehst du eine Platte im Schnitt: ein leeres Gewindeloch, ein Durchgangsloch und einen eingeschraubten Gewindestift. Zeichne darunter die <b>Draufsicht</b> der drei Stellen mit Mittellinien. Die Mitten liegen genau zwischen der oberen und der unteren Plattenkante. Innensechskant am Gewindestift weglassen. Für Gewinde brauchst du auch den ¾-Kreis.',
     tipps: () => [
       'Übertrage zuerst die Mitten nach unten. Zeichne überall ein Mittellinienkreuz.',
-      'Die Linienart bleibt gleich: Was im Schnitt breit ist, ist auch von vorne breit.',
+      'Die Linienart bleibt gleich: Was im Schnitt breit ist, ist auch von oben breit.',
       'Der ¾-Kreis ist immer der Durchmesser mit der schmalen Linie.',
       'Beim Durchgangsloch gibt es kein Gewinde. Also nur ein Kreis.',
     ],
     blatt({ o }): ZeichnenDaten {
       const T = 22, Y = 62, W = 50, xs = [-33, 0, 33], geg: Linie[] = [], fuge: number[] = [-W];
       const lage = ['links', 'Mitte', 'rechts'], daten: [string, string][] = [], sol: ZeichnenDaten['sol'] = [];
-      sol.push({ n: 'Mittellinienkreuze', w: 'Jedes Loch und jeder runde Körper bekommt von vorne zwei gekreuzte Mittellinien.', s: o.flatMap((q, n) => { const a = Math.ceil(q.d / 2) + 3; return [L('m', xs[n] - a, Y, xs[n] + a, Y), L('m', xs[n], Y - a, xs[n], Y + a)]; }) });
+      sol.push({ n: 'Mittellinienkreuze', w: 'Jedes Loch und jeder runde Körper bekommt von oben zwei gekreuzte Mittellinien.', s: o.flatMap((q, n) => { const a = Math.ceil(q.d / 2) + 3; return [L('m', xs[n] - a, Y, xs[n] + a, Y), L('m', xs[n], Y - a, xs[n], Y + a)]; }) });
       o.forEach((q, n) => {
         const x = xs[n], r = q.d / 2, paar = (a: 'b' | 's', v: number, y1: number, y2: number) => geg.push(L(a, x - v, y1, x - v, y2), L(a, x + v, y1, x + v, y2));
         geg.push(L('m', x, -12, x, T + 9));
@@ -199,7 +206,7 @@ const AUFGABEN_: Task[] = [
       { d: 20, kern: 17, e: 40, b: 48, t: 59, c: 5, u: 74, norm: 'DIN 835', stoff: 'einer Aluminiumlegierung', anders: ['Gusseisen', 25] },
       { d: 20, kern: 17, e: 20, b: 28, t: 39, c: 5, u: 54, norm: 'DIN 938', stoff: 'Stahl', anders: ['einer Aluminiumlegierung', 40] },
     ],
-    text: (p) => `In ein Gehäuse aus ${p.stoff} ist eine Stiftschraube ${p.norm} – M${p.d} eingeschraubt. Der Deckel fehlt noch. Zeichne Schraube und Sackloch im Schnitt. Das Gewinde des Einschraubendes beginnt genau an der Gehäuseoberfläche. Darüber ist die Schraube glatt (⌀${p.d}, oben abgebrochen). Fase am Schraubenende weglassen.`,
+    text: (p) => `In ein Gehäuse aus ${p.stoff} ist eine Stiftschraube ${p.norm} – M${p.d} eingeschraubt. Der Deckel fehlt noch. Zeichne Schraube und Sackloch im Schnitt. Das Gewinde des Einschraubendes beginnt genau an der Gehäuseoberfläche. Darüber ist die Schraube glatt (⌀${p.d}, oben abgebrochen). Fase am Schraubenende weglassen.${DAZU}`,
     tipps: (p) => [
       `Zeichne zuerst die ganze Schraube bis ${p.e} mm unter die Oberfläche. Sie verdeckt alles dahinter.`,
       'Zeichne dann das Loch nur dort, wo es noch frei ist: unter der Schraube.',
@@ -209,7 +216,7 @@ const AUFGABEN_: Task[] = [
     blatt({ d, kern, e, b, t, c, u, norm }): ZeichnenDaten {
       const r = d / 2, i = kern / 2, o = -20;
       return {
-        daten: [['Stiftschraube', `M${d}, Kern ⌀${kern}`], ['Einschraubende', `${e} lang`], ['Gewindeloch', `M${d}, ${b} tief`], ['Kernloch', `⌀${kern}, ${t} tief`], ['Bohrspitze', `120° (${c} hoch)`]],
+        daten: [['Stiftschraube', `M${d}, Kern ⌀${kern}`], ['Einschraubende', `${e} lang`], ['Gewindeloch', `M${d}, ${b} tief`], ['Kernloch', kernloch(d, kern, t)], ['Bohrspitze', `120° (${c} hoch)`]],
         box: [-42, -28, 84, u + 40], snap: Number.isInteger(i) ? 1 : 0.5, sym: 'x',
         info: (x, y) => `von Mitte ${mm(Math.abs(x))} · unter Oberfläche ${mm(y)}`,
         geg: [bruch(o, -r, r, 2, 0.9, true), ...sx(L('b', 38, 0, 20, 0)), L('b', -38, u, 38, u), bruch(-38, 0, u), bruch(38, 0, u)],
@@ -218,7 +225,7 @@ const AUFGABEN_: Task[] = [
           { n: 'Mittellinie', w: 'Sie geht durch die Schraube und durch das ganze Loch.', s: [L('m', 0, o - 3, 0, t + c + 3)] },
           { n: `Stiftschraube ⌀${d} mit Ende`, w: 'Aussengewinde: Der Nenndurchmesser ist breit. Die Schraube füllt das Gewindeloch, es gibt keinen Spalt.', s: [...sx(L('b', r, o, r, e)), L('b', -r, e, r, e)] },
           { n: 'Oberfläche bis an die Schraube', w: 'Die Kante des Gehäuses endet erst an der Schraube.', s: sx(L('b', 20, 0, r, 0)) },
-          { n: 'Gewindeende der Schraube', w: 'Hier hört das Gewinde auf. Die Gewindegrenze ist eine breite Linie quer über die Schraube.', s: [L('b', -r, 0, r, 0)] },
+          { n: 'Gewindegrenze an der Oberfläche', w: 'Hier wechselt die Schraube vom Gewinde zum glatten Schaft. Die Gewindegrenze ist eine breite Linie quer über die Schraube.', s: [L('b', -r, 0, r, 0)] },
           { n: 'Kernlinien der Schraube', w: 'Aussengewinde: Der Kern ist schmal. Er geht nur so weit wie das Gewinde.', s: sx(L('s', i, 0, i, e)) },
           { n: 'Freies Innengewinde', w: 'Erst unter der Schraube ist das Innengewinde sichtbar. Jetzt ist der Kern breit und der Nenndurchmesser schmal.', s: [...sx(L('b', i, e, i, b)), ...sx(L('s', r, e, r, b))] },
           { n: 'Ende des Innengewindes', w: 'Breite Linie bis zum Nenndurchmesser, wie bei jedem sichtbaren Gewindeende.', s: [L('b', -r, b, r, b)] },
@@ -231,7 +238,7 @@ const AUFGABEN_: Task[] = [
       };
     },
     fragen: (p) => [{ k: `Das Gehäuse wäre aus ${p.anders[0]}. Wie lang wäre dann das Einschraubende bei M${p.d}? (Tabellenbuch, Stiftschrauben)`, unit: 'mm', v: p.anders[1], exakt: true }],
-    mehr: (p) => [`<b>Einschraubende:</b> Stahl 1 · d (DIN 938), Gusseisen 1,25 · d (DIN 939), Aluminiumlegierung 2 · d (DIN 835). Hier: ${p.anders[1]} mm.`],
+    mehr: (p) => [`<b>Einschraubende:</b> Stahl 1 · d (DIN 938), Gusseisen 1,25 · d (DIN 939), Aluminiumlegierung 2 · d (DIN 835). Gefragt: ${p.anders[1]} mm.`, bohrHinweis(p.d)],
   }),
   // Referenz: Tabellenbuch «Sechskantschraube und Mutter, vereinfacht», K0132, K1069
   zeichenAufgabe<Durch>({
@@ -241,7 +248,7 @@ const AUFGABEN_: Task[] = [
       { d: 24, kern: 20, kh: 15, e: 40, dh: 26, ds: 44, h: 4, m: 21.5, p1: 24, p2: 32, l: 90, b: 54 },
       { d: 20, kern: 17, kh: 12.5, e: 34, dh: 22, ds: 37, h: 3, m: 18, p1: 28, p2: 22, l: 80, b: 46 },
     ],
-    text: (p) => `Lasche (oben) und Träger (unten) sind mit einer Sechskantschraube ISO 4014 – M${p.d} × ${p.l} verbunden. Der Kopf ist schon da. Zeichne den Rest im Schnitt: Löcher, Schraube, Scheibe und Mutter. Zeichne die Mutter vereinfacht wie den Kopf, ohne Fasen und Bögen.`,
+    text: (p) => `Lasche (oben) und Träger (unten) sind mit einer Sechskantschraube ISO 4014 – M${p.d} × ${p.l} verbunden. Der Kopf ist schon da. Zeichne den Rest im Schnitt: Löcher, Schraube, Scheibe und Mutter. Zeichne die Mutter vereinfacht wie den Kopf, ohne Fasen und Bögen.${DAZU}`,
     tipps: (p) => [
       'Beide Platten haben ein Durchgangsloch. Suche den Spalt auf beiden Seiten.',
       `Die Schraubenlänge ${p.l} zählt ab der Unterseite des Kopfs. Das Gewinde ist ${p.b} lang, vom Ende her gemessen.`,
@@ -251,7 +258,7 @@ const AUFGABEN_: Task[] = [
     blatt({ d, kern, kh, e, dh, ds, h, m, p1, p2, l, b }): ZeichnenDaten {
       const r = d / 2, i = kern / 2, P = p1 + p2, s = P + h, n = s + m, g = l - b;
       return {
-        daten: [['Durchgangsloch', `⌀${dh}, beide Platten`], ['Schraube', `M${d} × ${l}, Kern ⌀${kern}`], ['Gewindelänge', `${b}`], ['Scheibe', `⌀${ds} × ${h}`], ['Mutter', `Eckenmass ${e}, ${mm(m)} hoch`]],
+        daten: [['Durchgangsloch', `⌀${dh}, beide Platten`], ['Schraube', `M${d} × ${l}, Kern ⌀${kern} (gerundet)`], ['Gewindelänge', `${b}`], ['Scheibe', `⌀${ds} × ${h}`], ['Mutter', `Eckenmass ${e} (gerundet), ${mm(m)} hoch`]],
         box: [-56, -kh - 6, 94, l + kh + 12], snap: 0.5, sym: 'x',
         info: (x, y) => `von Mitte ${mm(Math.abs(x))} · unter Kopf ${mm(y)}`,
         geg: [
@@ -281,7 +288,7 @@ const AUFGABEN_: Task[] = [
       opts: ['Zylinderschraube versenkt, mit Mutter', 'Zylinderschraube versenkt, im Gewindeloch', 'Sechskantschraube mit Mutter', 'Sechskantschraube im Gewindeloch'], a: 2,
       why: ['Die Senkung macht sie teurer (Wertigkeit rund 1,4).', 'Senkung und Gewinde kosten beide (Wertigkeit rund 1,4).', undefined, 'Das Gewindeschneiden kostet etwas mehr (Wertigkeit rund 1,1).'],
     }],
-    mehr: () => ['<b>Kosten:</b> Die Sechskantschraube mit Mutter hat die Wertigkeit 1. Sie braucht nur Durchgangslöcher, keine Senkung und kein Gewinde im Bauteil.'],
+    mehr: () => ['<b>Kosten:</b> Die Wertigkeit ist ein Faktor für die Kosten (Swissmem-Lehrmittel, Kap. 8.1). Die Sechskantschraube mit Mutter hat die Wertigkeit 1. Sie braucht nur Durchgangslöcher, keine Senkung und kein Gewinde im Bauteil.'],
   }),
   // Fehler wie in den Lehrerlösungen «Gewinde richtig/falsch» und «Schraubenverbindung im Schnitt», eigenes Teil. Referenz: K0136
   zeichenAufgabe<Falsch>({
@@ -289,9 +296,9 @@ const AUFGABEN_: Task[] = [
     title: 'Vier Fehler in der Schraubenverbindung',
     varianten: [
       { set: 'A', d: 20, kern: 17, kh: 12.5, e: 34, dh: 22, ds: 37, h: 3, p: 22, l: 50, b: 32, t: 43, c: 5, x2: 82 },
-      { set: 'B', d: 24, kern: 20, kh: 15, e: 40, dh: 26, ds: 44, h: 4, p: 20, l: 50, b: 34, t: 47, c: 6, x2: 86 },
+      { set: 'B', d: 24, kern: 20, kh: 15, e: 40, dh: 26, ds: 44, h: 4, p: 16, l: 50, b: 38, t: 51, c: 6, x2: 86 },
     ],
-    text: (p) => `Ein Deckel (links) ist mit einer Sechskantschraube ISO 4017 – M${p.d} × ${p.l} und einer Scheibe am Gehäuse (rechts) befestigt. In der Zeichnung stecken <b>vier Fehler</b>. Radiere falsche Linien weg und zeichne sie richtig neu. Was fehlt, zeichnest du dazu. Die Masse in der Liste stimmen. Die Schraffur passt sich von selbst an.`,
+    text: (p) => `Ein Deckel (links) ist mit einer Sechskantschraube ISO 4017 – M${p.d} × ${p.l} und einer Scheibe am Gehäuse aus Stahl (rechts) befestigt. In der Zeichnung stecken <b>vier Fehler</b>. Radiere falsche Linien weg und zeichne sie richtig neu. Was fehlt, zeichnest du dazu. Die Masse in der Liste stimmen. Die Schraffur passt sich von selbst an.`,
     tipps: (p) => [
       'Geh die Teile der Reihe nach durch: Deckel, Fuge, Schraube, freies Gewinde, Kernloch, Bohrspitze.',
       p.set === 'A' ? 'Vergleiche das Durchgangsloch im Deckel mit dem Mass in der Liste. Wo ist der Spalt?' : 'Schau in den Spalt zwischen Deckel und Schraube. Welche Kante müsste man dort sehen?',
@@ -311,7 +318,7 @@ const AUFGABEN_: Task[] = [
         ...sy(L('b', h, dh / 2, j, dh / 2)), ...sy(L('b', h, i, l, i, { f: 1 })), ...sy(L('b', l, i, B, i)), ...sy(L('s', l, r, B, r)), L('v', T, -i, T, i, { f: 3 }), ...sy(L('b', T, i, T + c, 0)),
       );
       return {
-        daten: [['Durchgangsloch', `⌀${dh}`], ['Schraube', `M${d} × ${l}, Gewinde bis zum Kopf`], ['Kern', `⌀${kern} (gerundet)`], ['Gewindeloch', `M${d}, ${b} tief`], ['Kernloch', `⌀${kern}, ${t} tief`], ['Bohrspitze', `120° (${c} lang)`]],
+        daten: [['Durchgangsloch', `⌀${dh}`], ['Schraube', `M${d} × ${l}, Gewinde bis zum Kopf`], ['Kern', `⌀${kern} (gerundet)`], ['Gewindeloch', `M${d}, ${b} tief`], ['Kernloch', kernloch(d, kern, t)], ['Bohrspitze', `120° (${c} lang)`]],
         box: [-kh - 5, -34, x2 + kh + 10, 75], snap: 0.5, sym: 'y', radier: true,
         info: (x, y) => `Kopf ${mm(x)} · Fuge ${mm(x - j)} · Achse ${mm(Math.abs(y))}`,
         geg, text: [[h, 39, 'Deckel'], [x2, 39, 'Gehäuse', 'end']],
@@ -340,7 +347,7 @@ const AUFGABEN_: Task[] = [
       { d: 20, kern: 17, dk: 36, rand: 2, d2: 40, dh: 22, p1: 24, p2: 32, l: 50 },
       { d: 16, kern: 14, dk: 29, rand: 2.5, d2: 34, dh: 18, p1: 20, p2: 26, l: 40 },
     ],
-    text: (p) => `Eine Führungsleiste (oben) ist mit einer Senkschraube ISO 10642 – M${p.d} × ${p.l} verschraubt. Unten ist alles fertig. Ergänze die <b>obere Hälfte</b>: Senkung 90°, Durchgangsloch, Schraubenkopf und Schraube bis zur Fuge. Der Kopf schliesst oben bündig ab. Innensechskant weglassen.`,
+    text: (p) => `Eine Führungsleiste (oben) ist mit einer Senkschraube ISO 10642 – M${p.d} × ${p.l} verschraubt. Unter der Fuge fehlt nur die Mittellinie. Ergänze die <b>obere Hälfte</b>: Senkung 90°, Durchgangsloch, Schraubenkopf und Schraube bis zur Fuge. Der Kopf schliesst oben bündig ab. Innensechskant weglassen.${DAZU}`,
     tipps: () => [
       '90° Senkung heisst: Die Schräge läuft auf jeder Seite unter 45°. Gleich viel nach innen wie nach unten.',
       'Der Kopf hat oben einen kurzen zylindrischen Rand. Darunter beginnt sein Kegel, auch unter 45°.',
@@ -350,7 +357,7 @@ const AUFGABEN_: Task[] = [
     blatt({ d, kern, dk, rand, d2, dh, p1, p2, l }): ZeichnenDaten {
       const r = d / 2, i = kern / 2, k = dk / 2, t = (d2 - dh) / 2, kh = rand + k - r, u = p1 + p2;
       return {
-        daten: [['Senkung', `90°, oben ⌀${d2}`], ['Durchgangsloch', `⌀${dh}`], ['Kopf', `⌀${dk}, Rand ${mm(rand)} hoch, dann Kegel 90°`], ['Gewinde', `M${d}, bis zum Kopf`], ['Gewindekern', `⌀${kern}`]],
+        daten: [['Senkung', `90°, oben ⌀${d2}`], ['Durchgangsloch', `⌀${dh}${dh === 18 ? ' (gerundet)' : ''}`], ['Kopf', `⌀${dk}, Rand ${mm(rand)} hoch, dann Kegel 90°`], ['Gewinde', `M${d}, bis zum Kopf`], ['Gewindekern', `⌀${kern} (gerundet)`]],
         box: [-46, -7, 90, u + 18], snap: 0.5, sym: 'x',
         info: (x, y) => `von Mitte ${mm(Math.abs(x))} · von oben ${mm(y)}`,
         geg: [
