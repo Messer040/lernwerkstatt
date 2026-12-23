@@ -186,7 +186,10 @@ const w31 = (p: P31) => {
 };
 const DG31: Task = task<P31>({
   id: 'dg31', karte: 'lesen', stufe: 2, familie: 'bild', title: 'Abkühlkurve selbst zeichnen', src: 'Eigene Aufgabe, eigene Messwerte',
-  gen: erst<P31>({ T0: 180, tau: 6, t: 5, Tz: 60, o: ord(4) }, () => ({ T0: pick([150, 180, 200]), tau: pick([5, 6, 7]), t: pick([3, 5]), Tz: pick([60, 70]), o: ord(4) })),
+  gen: erst<P31>({ T0: 180, tau: 6, t: 5, Tz: 60, o: ord(4) }, () => {
+    // Die zwei Ablesungen nicht zu nah beieinander, sonst decken sich die Zahlen an den Achsen
+    for (;;) { const p = { T0: pick([150, 180, 200]), tau: pick([5, 6, 7]), t: pick([3, 5]), Tz: pick([60, 70]), o: ord(4) }, w = w31(p); if (Math.abs(w.Tt - p.Tz) >= 15 && Math.abs(w.tz - p.t) >= 1.2) return p; }
+  }),
   text: (p) => {
     const w = w31(p);
     return 'Ein geschweisstes Teil kühlt an der Luft ab. Alle 2 Minuten misst du die Temperatur ϑ.' +
