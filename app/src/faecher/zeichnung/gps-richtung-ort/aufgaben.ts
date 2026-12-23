@@ -145,7 +145,7 @@ const ro3 = task<P3>({
     `b) f = ${p.L} · tan ${fmt(p.m / 60, 4)}° = ${fmt(f3(p), 3)} mm.`,
     `c) ${fmt(f3(p), 3)} mm ${f3(p) <= p.t / 100 ? '≤' : '>'} ${h2(p.t)} mm: ${f3(p) <= p.t / 100 ? 'gut' : 'Ausschuss'}.`,
     'tan Δα = t : L',
-    `d) tan Δα = ${h2(p.t)} : ${p.L} → Δα = ${fmt(zulWinkelfehler(p.t / 100, p.L), 4)}° = ${fmt(zulWinkelfehler(p.t / 100, p.L) * 60, 2)}′.`,
+    `d) tan Δα = ${h2(p.t)} : ${p.L} → Δα = arctan (${h2(p.t)} : ${p.L}) · 60 = ${fmt(zulWinkelfehler(p.t / 100, p.L) * 60, 2)}′.`,
     'e) Doppelte Länge, gleiche Zone in mm: nur noch halber Winkelfehler. Der Toleranzwert ist immer in mm, nie in Grad.',
   ],
   loesungsbild: (p) => B.keilstueck({ w: p.w, L: p.L, t: h2(p.t), zone: h2(p.t) }),

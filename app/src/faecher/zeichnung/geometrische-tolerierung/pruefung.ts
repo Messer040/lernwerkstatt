@@ -61,7 +61,7 @@ const p1 = task<{ o: number[][]; k: number; f: number[] }>({
   tipps: () => ['t = Toleranz (Zeichnung), f = Abweichung (gemessen).', 'K = Kreisform (Rundheit), Z = Zylindrizität, KO = Koaxialität, PS = Position.', 'Lagetoleranzen haben immer einen Bezug.'],
   loesung: (p) => [
     'a) f<sub>K</sub> = gemessene Rundheitsabweichung (K für Kreisform).',
-    `b) t<sub>${KZ[p.k][0]}</sub> = Toleranz der ${KZ[p.k][1]}.`,
+    `b) t<sub>${KZ[p.k][0]}</sub> = Toleranz für ${KZ[p.k][1]}.`,
     'c) Formtoleranzen: Flachform (Geradheit, Ebenheit) und Rundform (Rundheit, Zylindrizität).',
     'd) Lagetoleranzen: Richtung, Ort und Lauf. Sie haben immer einen Bezug. Dazu kommen die Profiltoleranzen.',
   ],
@@ -233,8 +233,9 @@ const p3 = task<PRund>({
     const f = zufall(0, 2), k = FALL[f].k;
     const sp = k * zufall(1, 4);
     const lo = -zufall(0, 3);
-    const w = Array.from({ length: 6 }, () => zufall(lo, lo + sp));
-    w[zufall(0, 2)] = lo; w[zufall(3, 5)] = lo + sp;
+    // Messreihe passt zur Form: 3 Bögen wechseln alle 60° zwischen hoch und tief, das Oval wiederholt sich nach 180°
+    const teil = FALL[f].n === 3 ? [[lo, lo + sp], [lo + sp, lo]][zufall(0, 1)] : mische(3).map((i) => [lo, lo + sp, zufall(lo, lo + sp)][i]);
+    const w = Array.from({ length: 6 }, (_, i) => teil[i % teil.length]);
     return { f, w, tol: pick([1, 2, 3]) };
   },
   draw: (p) => B.prismaRundheit(FALL[p.f].alpha, FALL[p.f].n, p.w[0]),
