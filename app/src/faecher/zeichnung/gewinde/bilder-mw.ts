@@ -252,7 +252,7 @@ export function regelFein(o: { regel?: string; fein?: string; titel?: string } =
 // ------------------------------------------------------------------ Sägengewinde
 /** Sägengewinde gross: Flanke A steil (3°), Flanke B flach (30°). Ohne Antwort: nur Buchstaben. */
 export function saege(o: { loesung?: boolean; titel?: string } = {}): S {
-  const s = blatt(270, o.titel ?? 'Sägengewinde (Spindel, Längsschnitt)');
+  const s = blatt(292, o.titel ?? 'Sägengewinde (Spindel, Längsschnitt)');
   const x0 = 40, x1 = 600, p = 110, f = form('S', p), y0 = 200;
   const pts = zaehne(x0, x1, y0, f.p, f.h, 3, 30, f.c);
   const d = profilPfad(pts, false);
@@ -270,7 +270,7 @@ export function saege(o: { loesung?: boolean; titel?: string } = {}): S {
     txt(s, xA - 70, 40, 'A: 3° → trägt die Hauptlast', { ...mittig, 'font-size': 16 });
     txt(s, xB + 60, 40, 'B: 30°', { ...mittig, 'font-size': 16 });
   }
-  txt(s, 320, y0 + 44, 'Zähne der Spindel, die Mutter greift von oben in die Lücken', { ...mittig, 'font-size': 16, fill: C.GRAU });
+  txt(s, 320, y0 + 76, 'Zähne der Spindel, die Mutter greift von oben in die Lücken', { ...mittig, 'font-size': 16, fill: C.GRAU });
   return s;
 }
 

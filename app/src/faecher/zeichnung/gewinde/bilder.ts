@@ -99,6 +99,9 @@ export function innengewinde(o: { m?: string; b?: string; t?: string; verdeckt?:
   L(s, x0, cy - ra - 6, x0 + 6, cy - ra, wv || B, dash); L(s, x0, cy + ra + 6, x0 + 6, cy + ra, wv || B, dash);
   // Nutzbare Gewindetiefe: breite Linie bis zum Aussen-Ø
   L(s, xb, cy - ra, xb, cy + ra, wv || B, dash);
+  // Sichtbare Kanten: Bohrungsöffnung und Ende des Kernlochs vor der Bohrspitze
+  if (!o.verdeckt) L(s, x0, cy - ra - 6, x0, cy + ra + 6, B);
+  L(s, xt, cy - rk, xt, cy + rk, wv || B, dash);
   mitte(s, x0 - 20, cy, xt + 40, cy);
   if (o.ansicht !== false) kreise(s, 540, cy, 'innen');
   const blau = { 'font-size': 16, fill: C.L, 'text-anchor': 'middle' };
