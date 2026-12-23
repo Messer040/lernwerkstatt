@@ -23,14 +23,14 @@ export const KUNSTSTOFF_SCHRITTE: SchrittMap = {
       ['Zuerst den Überblick: eine Rolle auf einem Bolzen, im Vollschnitt. Rechts steht der Halter der Maschine.', b],
       ['Vergleiche die Muster. Rolle und Kappe sind <b>gekreuzt</b> schraffiert: Kunststoff. Die Distanzbuchse hat einfache Linien: Metall.', r(b, ORT.Rolle, ORT.Abdeckkappe, ORT.Distanzbuchse)],
       ['Rolle und Kappe berühren sich. Beide sind aus Kunststoff. Darum hat die Kappe <b>engere</b> Linien. So siehst du zwei Teile.', r(b, [X(23.5), Y(32), 26])],
-      ['Halter und Mutter: schmale <b>Strich-Zweipunktlinie</b>, keine Schraffur. Das sind angrenzende Teile. Sie gehören nicht zur Baugruppe.', r(b, [X(37), Y(36), 26], ORT.Mutter)],
+      ['Halter und Mutter: schmale <b>Strich-Zweipunktlinie</b>, keine Schraffur. Das sind angrenzende Teile. Sie gehören nicht zur Baugruppe.', r(b, [X(37), Y(50), 26], ORT.Mutter)],
       ['Der Achsbolzen ist ein volles Teil auf der Achse. Er bleibt weiss, denn volle Bolzen schneidet man nicht längs.', r(b, ORT.Achsbolzen, [X(52), Y(0), 28])],
     ], { falle: 'Strich-Zweipunkt ist nicht «verdeckt». Verdeckte Kanten sind reine Strichlinien.', test: 'Gekreuzt = Kunststoff. Strich-Zweipunkt = angrenzendes Teil.' });
   },
   mzk2: (p: P) => {
     const b: Bild = () => B.rolle({ namen: true });
     return E([
-      ['Beginne beim Halter. Er gehört zur Maschine und steht still.', r(b, [X(37), Y(40), 28])],
+      ['Beginne beim Halter. Er gehört zur Maschine und steht still.', r(b, [X(37), Y(50), 26])],
       ['Die Mutter zieht den Bolzen an. Dadurch sind Innenring, Distanzbuchse und Halter zusammengeklemmt. Alle drei stehen still.', r(b, ORT.Lagerinnenring, ORT.Distanzbuchse, [X(37), Y(9), 20])],
       ['Die Kugeln sind die Grenze. Alles ausserhalb der Kugeln darf drehen: Aussenring, Rolle und Kappe.', r(b, [X(14), Y(11), 20], ORT.Rolle, ORT.Abdeckkappe)],
       [p.i.map((x: number, n: number) => `${'abcd'[n]}) ${DREHT[x][0]}: <b>${DREHT[x][1] ? 'dreht sich' : 'steht still'}</b>`).join('<br>'), r(b, ...p.i.map((x: number) => ORT[DREHT[x][0]]))],
@@ -39,7 +39,7 @@ export const KUNSTSTOFF_SCHRITTE: SchrittMap = {
   },
   mzk3: (p: P) => {
     const b: Bild = () => B.rolle({ fehler: p.f });
-    const O: Record<B.RFehler, [number, number, number?]> = { halter: [X(37), Y(36), 30], kappe: [X(23.5), Y(27), 28], bolzen: [X(5), Y(0), 34], kugel: [X(14), Y(11), 22] };
+    const O: Record<B.RFehler, [number, number, number?]> = { halter: [X(37), Y(50), 26], kappe: [X(23.5), Y(27), 28], bolzen: [X(5), Y(0), 34], kugel: [X(14), Y(11), 22] };
     const T: Record<B.RFehler, string> = {
       halter: 'Der <b>Halter</b> ist schraffiert. Er ist aber ein angrenzendes Teil. Richtig: nur der Umriss mit Strich-Zweipunktlinie.',
       kappe: '<b>Kappe und Rolle</b> haben das gleiche Muster. Sie berühren sich. Richtig: anderer Linienabstand.',
@@ -82,7 +82,7 @@ export const KUNSTSTOFF_SCHRITTE: SchrittMap = {
     const b: Bild = () => B.profilWahl(p.q, p.r), n = B.kanten(p.q, 14).length;
     return E([
       ['Die Schnittlinie B-B steht senkrecht zur Achse der Stütze. Die Pfeile zeigen die Blickrichtung.', b],
-      [`Zähle die breiten, parallelen Kanten an der Stütze. Es sind <b>${n}</b>.`, dazu(b, (s) => { txt(s, 300, 300, `${n} Kanten`, { 'font-size': 21, 'font-weight': 700, fill: C.V, 'text-anchor': 'middle' }); })],
+      [`Zähle die breiten, parallelen Kanten an der Stütze. Es sind <b>${n}</b>.`, mitZeilen(b, [`${n} parallele Kanten`])],
       ['Jeder Flansch gibt zwei Kanten. Ein Steg, der frei endet, gibt eine Kante.', b],
       [`a) Dazu passt <b>${'ABCD'[p.r.indexOf(p.q)]}</b>: ${B.PROFIL_NAME[p.q as B.Profil]}.`, () => B.profilWahl(p.q, p.r, true)],
       ['b) In A-A läuft die Schnittebene längs an der Stütze entlang. Rippen schneidet man nicht längs, sie bleiben weiss. Quer in B-B sind sie schraffiert.', () => B.profilWahl(p.q, p.r, true)],
