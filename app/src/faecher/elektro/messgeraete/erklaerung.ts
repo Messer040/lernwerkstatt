@@ -197,7 +197,7 @@ export const SCHRITTE: SchrittMap = {
       [`b) Prozent von der Anzeige: ${eq(`${fmt(p.pz)} : 100 · ${p.t} = ${fmt(a, 4)} ${p.gr}`)}`, res(b(), `Prozentteil = ${fmt(a, 4)} ${p.gr}`)],
       [`c) ${p.n} Digit: ${eq(`${p.n} · ${fmt(q, 3)} = ${fmt(p.n * q, 3)} ${p.gr}`)}`, res(b(true), `Digit-Teil = ${p.n} · ${fmt(q, 3)} = ${fmt(p.n * q, 3)} ${p.gr}`)],
       [`d) Zusammen: ${eq(`${fmt(a, 4)} + ${fmt(p.n * q, 3)} = ${fmt(G, 4)} ${p.gr}`)}`, res(b(), `G = ±${fmt(G, 4)} ${p.gr}`)],
-      [`Kontrolle: ${fmt((G / M) * 100, 2)} % von der Anzeige sind etwas mehr als ${fmt(p.pz)} %. Das passt, denn die Digit kommen dazu.`, () => B.anzeige({ ...o, zeile: `± ${fmt(G, 3)} ${p.gr}` })],
+      [`Kontrolle: ${fmt((G / M) * 100, 2)} % von der Anzeige sind mehr als ${fmt(p.pz)} %. Das passt, denn die Digit kommen dazu.`, () => B.anzeige({ ...o, zeile: `± ${fmt(G, 4)} ${p.gr}` })],
     ]);
   },
   mi20: (p: P) => {

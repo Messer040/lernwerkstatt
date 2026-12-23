@@ -17,7 +17,7 @@ export const FALL: Record<Fall, { adern: B.Ader[]; text: string; frage: string; 
   eins: { adern: [{ n: 'Leiter L', rein: true }], text: '', frage: 'Nur der Leiter L liegt in der Zange', grund: 'Nur ein Strom geht durch die Zange', msg: 'Ein Leiter, einmal durch die Zange: Es zählt genau sein Strom.' },
   hinrueck: { adern: [{ n: 'Leiter L', rein: true }, { n: 'Leiter N', rein: false }], text: '', frage: 'Das ganze Kabel mit L und N liegt in der Zange', grund: 'Hin- und Rückstrom heben sich auf', msg: 'In L fliesst der Strom hin, in N gleich viel zurück. Die Magnetfelder heben sich auf.' },
   zweimal: { adern: [{ n: 'Leiter L', rein: true }, { n: 'Leiter L', rein: true }], text: '2 × durchgeführt', frage: 'Der Leiter L ist zweimal durch die Zange geführt', grund: 'Der gleiche Strom zählt zweimal', msg: 'Der Strom geht zweimal in der gleichen Richtung durch. Er zählt doppelt.' },
-  dreiphasen: { adern: ['L1', 'L2', 'L3'].map((n) => ({ n: `Leiter ${n}`, rein: true })), text: 'Drehstrom', frage: 'L1, L2 und L3 eines gesunden Drehstrommotors liegen zusammen in der Zange', grund: 'Die drei Ströme sind zusammen null', msg: 'Bei gleicher Belastung ist die Summe der drei Leiterströme in jedem Moment 0 A.' },
+  dreiphasen: { adern: ['L1', 'L2', 'L3'].map((n) => ({ n: `Leiter ${n}`, rein: true })), text: 'Drehstrom', frage: 'L1, L2 und L3 eines gesunden Drehstrommotors liegen zusammen in der Zange (× zeigt hier nur die Zählrichtung)', grund: 'Die drei Ströme sind zusammen null', msg: 'Bei gleicher Belastung ist die Summe der drei Leiterströme in jedem Moment 0 A.' },
 };
 const faktor: Record<Fall, number> = { eins: 1, hinrueck: 0, zweimal: 2, dreiphasen: 0 };
 
@@ -52,7 +52,7 @@ export const AUFGABEN_GENAU: Task[] = sauber([
         W('c) Vorteil', p.o[2], 'Die Leitung muss nicht aufgetrennt werden', [['Kleine Ströme werden besonders genau gemessen', 'Das ist die Schwäche der Zange. Kleine Ströme misst sie schlecht.'], ['Der Strom muss vorher nicht eingeschaltet sein', 'Ohne Strom gibt es kein Magnetfeld und nichts zu messen.']]),
       ];
     },
-    tipps: () => ['Die Zange misst das Magnetfeld aller Leiter zusammen, wie ein Transformator.', '× heisst Strom hinein, • heisst Strom heraus. Zähle mit Vorzeichen zusammen.', 'Ein Leiter: 1 × I. Hin und zurück: I − I. Zweimal durch: 2 × I. Drei Phasen gleich belastet: zusammen null.'],
+    tipps: () => ['Die Zange misst das Magnetfeld aller Leiter zusammen, wie ein Transformator.', '× heisst Strom hinein, • heisst Strom heraus. Zähle mit Vorzeichen zusammen.', 'Ein Leiter: 1 × I. Hin und zurück: I − I. Zweimal durch: 2 × I. Drehstrom: Die drei Ströme sind zeitlich verschoben, bei gleicher Belastung zusammen null.'],
     loesung: (p) => [
       `a) ${p.f === 'eins' ? eq(`${fmt(p.I)} A`) : p.f === 'zweimal' ? eq(`2 · ${fmt(p.I)} A = ${fmt(2 * p.I)} A`) : p.f === 'hinrueck' ? eq(`${fmt(p.I)} A − ${fmt(p.I)} A = 0 A`) : eq('I_1 + I_2 + I_3 = 0 A') + ' (Summe in jedem Moment)'}`,
       `b) ${FALL[p.f as Fall].msg}`,
@@ -185,13 +185,13 @@ export const AUFGABEN_GENAU: Task[] = sauber([
         `c) ${eq(`${p.n} · ${fmt(q, 3)} ${p.gr} = ${fmt(p.n * q, 3)} ${p.gr}`)}`, `d) ${eq(`G = ${fmt(a, 4)} ${p.gr} + ${fmt(p.n * q, 3)} ${p.gr} = ${fmt(a + p.n * q, 4)} ${p.gr}`)}. Viele Ziffern heissen also nicht, dass alle stimmen.`,
       ];
     },
-    loesungsbild: (p) => B.anzeige({ t: p.t, einheit: p.gr, genau: genau(p), hervor: true, zeile: `± ${fmt(R.gDigital(p.pz, zahl(p.t), p.n, R.digit(p.d)), 3)} ${p.gr}` }),
+    loesungsbild: (p) => B.anzeige({ t: p.t, einheit: p.gr, genau: genau(p), hervor: true, zeile: `± ${fmt(R.gDigital(p.pz, zahl(p.t), p.n, R.digit(p.d)), 4)} ${p.gr}` }),
   }),
 
   task({
     id: 'mi20', karte: 'genau', stufe: 3, familie: 'fehler', src: 'eigene Idee zu Automatiker-Lehrgang S. 21 (Vergleichsmessung)',
     title: 'Zwei Geräte, zwei Werte: Ist eines defekt?',
-    gen: () => ({ z: pick([23.4, 23.6, 22.6, 22.8]), D: pick([23.9, 24]), K: 1.5, B: 30, pz: 0.5, n: 3, o: ord(3) }),
+    gen: () => ({ z: pick([23.5, 23.6, 22.6, 22.8]), D: pick([23.9, 24]), K: 1.5, B: 30, pz: 0.5, n: 3, o: ord(3) }),
     draw: (p) => B.baender([{ n: `Zeigergerät: ${fmt(p.z)} V`, m: p.z, g: R.gZeiger(p.K, p.B), farbe: 'F' }, { n: `Digitalgerät: ${p.D.toFixed(2).replace('.', ',')} V`, m: p.D, g: R.gDigital(p.pz, p.D, p.n, 0.01), farbe: 'L' }], { von: 22, bis: 25, schritt: 0.5, einheit: 'V', band: false }),
     text: (p) => `Zwei Messgeräte messen dieselbe Spannung. Das Zeigergerät (${fmt(p.K)} % vom Endwert, Bereich ${p.B} V) zeigt ${fmt(p.z)} V. Das Digitalgerät (±(${fmt(p.pz)} % v. M. + ${p.n} Digit)) zeigt ${p.D.toFixed(2).replace('.', ',')} V. a) Fehlergrenze des Zeigergeräts? b) Fehlergrenze des Digitalgeräts? c) Wie weit liegen die Anzeigen auseinander? d) Passen beide Messungen zusammen?`,
     asks: (p) => {
@@ -246,7 +246,7 @@ export const AUFGABEN_GENAU: Task[] = sauber([
     gen: () => ({ r: mischen(ARTEN), i: ARTEN.map(() => pick([0, 1])), o: ord(4, 4, 4, 4) }),
     text: (p) => `Ordne jede Situation einem Fehler zu.<br>${p.r.map((a: Art, k: number) => `${'abcd'[k]}) ${LAGEN[a][p.i[k]]}`).join('<br>')}`,
     asks: (p) => p.r.map((a: Art, k: number) => W(`${'abcd'[k]})`, p.o[k], a, ARTEN.filter((x) => x !== a).map((x): [string, string] => [x, GRUND[a]]))),
-    tipps: () => ['Frage zuerst: Wo steckt die Ursache? Beim Menschen, im Gerät, in der Umgebung oder in der Schaltung?', 'Mensch: Ablesefehler. Gerät: Anzeigefehler. Umgebung: Einflussfehler. Schaltung: Systemfehler.'],
+    tipps: () => ['Frage zuerst: Wo steckt die Ursache? Beim Menschen, im Gerät, in der Umgebung oder in der Schaltung?', 'Mensch: Ablesefehler. Gerät: Anzeigefehler. Umgebung: Einflussfehler. Schaltung: Systemfehler.', 'Jeder Fehler kommt genau einmal vor. Beginne mit der Situation, bei der du sicher bist.'],
     loesung: (p) => p.r.map((a: Art, k: number) => `${'abcd'[k]}) <b>${a}</b>: ${GRUND[a]}`),
   }),
 

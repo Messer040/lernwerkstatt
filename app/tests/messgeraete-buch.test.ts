@@ -1,5 +1,6 @@
 // Kapitel «Messgeräte und Genauigkeit»: Buchbeispiele (Automatiker-Lehrgang S. 8–26) nachgerechnet, Logik der Umwege und der Messschaltung.
 import { describe, expect, it } from 'vitest';
+import { fuehre, pruefeSchaltplan } from '../src/core/schaltplan';
 import type { Leitung } from '../src/core/types';
 import { FEST, kabelfehler, KL, messplan, probeMess } from '../src/faecher/elektro/messgeraete/aufgaben-pruefen';
 import { AUFGABEN_GENAU, FALL } from '../src/faecher/elektro/messgeraete/aufgaben-genau';
@@ -71,5 +72,18 @@ describe('Kabel und Messschaltung', () => {
     expect(probeMess(L(['S.u', 'V.o'], ['V.u', 'P.o'], ['A.o', 'P.o'], ['A.u', '-'])).ok).toBe(false);
     expect(probeMess(L(['S.u', 'P.o'], ['A.o', 'P.o'], ['A.u', '-'], ['V.o', 'P.o'], ['V.u', '-'])).ok).toBe(false);
     expect(probeMess(L(['S.u', 'A.o'], ['A.u', 'P.o'], ['S.u', 'P.o'], ['V.o', 'P.o'], ['V.u', '-'])).ok).toBe(false);
+  });
+  it('getauschte Pole: volle Punkte, kein ✗, Leitungen gehen nie durch ein Bauteil', () => {
+    const a = messplan('leuchte');
+    for (const A of [['A.o', 'A.u'], ['A.u', 'A.o']]) for (const V of [['V.o', 'V.u'], ['V.u', 'V.o']]) for (const unten of ['-', 'P.u']) {
+      const l: Leitung[] = [['S.u', A[0]], [A[1], 'P.o'], [V[0], 'P.o'], [V[1], unten]], u = pruefeSchaltplan(l, {}, a);
+      expect(u.ok).toBe(true); expect(u.teile!.every((t) => t.p === t.max)).toBe(true);
+      for (const x of [l, [...l].reverse()]) expect(fuehre(a, [...FEST, ...x]).schlecht, JSON.stringify(x)).toEqual([]);
+    }
+    expect(fuehre(a, [...FEST, ['S.u', 'V.o'], ['V.u', 'P.o'], ['A.o', 'P.o'], ['A.u', '-']]).schlecht).toEqual([]);
+  });
+  it('mi20: der Unterschied liegt nie genau auf der Grenze', () => {
+    const t = AUFGABEN_GENAU.find((x) => x.id === 'mi20')!;
+    for (let i = 0; i < 80; i++) { const [a, b, c] = t.asks(t.gen()) as { v: number }[]; expect(Math.abs(a.v + b.v - c.v)).toBeGreaterThan(0.05); }
   });
 });

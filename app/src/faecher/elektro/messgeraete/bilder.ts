@@ -79,7 +79,7 @@ export function umweg(o: { gedrueckt?: boolean; weg?: 'direkt' | 'umweg'; ohneLa
   if (o.ohneLampe) { kasten(s, X2 - 18, 296, 36, 68, { stroke: 'none' }); klemme(s, X2, 300); klemme(s, X2, 360); T(s, X2 - 16, 336, '–PF1 weg', { ...E, 'font-size': 18, fill: C.F, ...B }); }
   else bauteil(s, { t: 'last', n: '–PF1', x: X2, y: 300, art: 'leuchte' });
   for (const [x, y] of [[X1, YO], [X1, YA], [X1, YU], [X2, YU]]) punkt(s, x, y);
-  if (o.R) { T(s, X1 + 52, 380, o.R[0], { 'font-size': 18, fill: C.L, ...B }); T(s, X2 + 20, 336, o.R[1], { 'font-size': 18, fill: C.L, ...B }); }
+  if (o.R) { T(s, X1 - 26, 362, o.R[0], { ...E, 'font-size': 18, fill: C.L, ...B }); T(s, X2 + 20, 336, o.R[1], { 'font-size': 18, fill: C.L, ...B }); }
   // Prüfer links
   const a = spitze(s, X1, YA, 187, true), b = spitze(s, X1, YB, 170, false);
   kasten(s, 20, 170, 104, 62, { rx: 6, fill: '#f6f7f9' }); T(s, 72, 208, 'Summer', M);
@@ -303,8 +303,9 @@ export interface Ader { n: string; rein: boolean }
 export function zange(adern: Ader[], o: { anzeige?: string; text?: string } = {}) {
   const s = blatt(400, 'Stromzange mit Leitern im Schnitt');
   const cx = 290, cy = 140;
-  PF(s, `M${cx - 14},${cy - 108} A108,108 0 1 0 ${cx + 14},${cy - 108} L${cx + 10},${cy - 78} A78,78 0 1 1 ${cx - 10},${cy - 78} Z`, { fill: '#e9b44c' });
-  LI(s, cx, cy - 112, cx, cy - 74, { 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+  // Beim Messen ist die Zange geschlossen: ganzer Ring, oben nur die Trennfuge der zwei Backen
+  kreis(s, cx, cy, 109, { fill: '#e9b44c' }); kreis(s, cx, cy, 78.6);
+  LI(s, cx, cy - 109, cx, cy - 78.6);
   // Spule auf dem Kern, unten
   for (let i = -2; i <= 2; i++) PF(s, `M${cx + i * 13 - 4},${cy + 74} q-7,20 2,38`, { stroke: '#b06a2c', 'stroke-width': 4 });
   kasten(s, cx - 95, cy + 116, 190, 130, { rx: 14, fill: '#39424d' }); kasten(s, cx - 78, cy + 136, 156, 62, { rx: 5, fill: '#dfe8d8' });

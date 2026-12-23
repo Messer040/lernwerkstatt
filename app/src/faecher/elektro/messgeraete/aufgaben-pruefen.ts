@@ -56,7 +56,7 @@ export function probeMess(leitungen: Leitung[]) {
 export const messplan = (art: 'leuchte' | 'magnet'): SchaltplanAsk => {
   const a: SchaltplanAsk = {
     kind: 'schaltplan', k: 'a) Messschaltung', klemmen: KL, sperr: SPERR, fest: FEST,
-    weich: [[200, 176, 66, 40], [205, 66, 66, 40], [215, 304, 60, 30], [500, 296, 60, 50]],
+    weich: [[280, 145, 60, 12], [200, 176, 66, 40], [205, 66, 66, 40], [215, 304, 60, 30], [500, 296, 60, 50]],
     soll: [['S.u', 'A.o'], ['A.u', 'P.o'], ['V.o', 'P.o'], ['V.u', '-']],
     warum: ['Der Strommesser liegt in Reihe.', 'Der ganze Strom geht weiter zum Verbraucher.', 'Der Spannungsmesser misst direkt am Verbraucher.', 'Der zweite Anschluss liegt am anderen Ende des Verbrauchers.'],
     basis: () => { const s = blatt(430, 'Bauteile für die Messschaltung'); zeichneLeitungen(s, a, FEST, 0, () => C.INK); messkreis(s, art); return s; },
@@ -103,7 +103,7 @@ export const AUFGABEN_PRUEFEN: Task[] = sauber([
 
   task({
     id: 'mi2', karte: 'pruefen', stufe: 2, familie: 'fehler', src: AL + '9 (eigene Schaltung)',
-    title: 'Der Summer piept, obwohl der Öffner offen ist',
+    title: 'Öffner in der fertigen Schaltung prüfen',
     gen: () => { const [P, M, S] = pick([[48, 72, 1000], [36, 64, 1000], [58, 82, 40], [45, 75, 30], [30, 50, 500], [64, 96, 50]]); return { P, M, S, o: ord(3, 2, 3) }; },
     draw: (p) => B.umweg({ gedrueckt: true, R: [`${p.M} Ω`, `${p.P} Ω`] }),
     text: (p) => `Die Anlage ist spannungsfrei. Du willst prüfen, ob der Öffner –SF1 wirklich öffnet. Du hältst ihn gedrückt, die Prüfspitzen liegen oben und unten an –SF1. Gemessen sind: Leuchte –PF1 ${p.P} Ω, Magnet –MB1 ${p.M} Ω. a) Welchen Umweg nimmt der Prüfstrom? b) Wie gross ist der Widerstand des Umwegs? c) Der Summer piept bei weniger als ${fmt(p.S)} Ω. Piept er? d) Wie prüfst du richtig? (Im Lehrgang heissen die Teile –S1, –P1 und –K1. Die App nimmt die neuen Kennzeichen.)`,
@@ -206,7 +206,7 @@ export const AUFGABEN_PRUEFEN: Task[] = sauber([
       return [
         W('a) Spannung', p.o[0], `etwa ${p.u} V`, n.map((x): [string, string] => [`etwa ${x} V`, x < p.u ? 'Es zählt die höchste Stufe, die leuchtet, nicht die erste.' : 'Diese Stufe leuchtet nicht mehr.'])),
         W('b) Reihenfolge', p.o[1], 'Gerät testen, Anlage prüfen, Gerät nochmals testen', [
-          ['Anlage prüfen, Gerät testen, danach sofort arbeiten', 'War das Gerät vorher schon defekt, hast du dich auf ein falsches «nichts» verlassen.'],
+          ['Anlage prüfen, Gerät testen, danach sofort arbeiten', 'Zuerst testen. Sonst gehst du vielleicht mit einem defekten Gerät an die Anlage und glaubst einem falschen «nichts».'],
           ['Gerät testen, Anlage prüfen, danach sofort arbeiten', 'Das Gerät kann beim Prüfen kaputtgehen. Darum testet man es danach noch einmal.'],
           ['Anlage prüfen, Anlage nochmals prüfen, Gerät weglegen', 'Ein defektes Gerät zeigt zweimal nichts. Teste es an einer Spannung, die sicher da ist.'],
         ]),
@@ -334,7 +334,7 @@ export const AUFGABEN_PRUEFEN: Task[] = sauber([
     id: 'mi10', karte: 'geraet', stufe: 2, familie: 'kette', src: AL + '24, Spannungs- und Strommessung gleichzeitig',
     title: 'Messschaltung selbst verdrahten',
     gen: () => ({ art: pick(['leuchte', 'magnet'] as const), o: ord(3) }),
-    text: (p) => `Verdrahte die Schaltung an 24 V: Der Taster –SF1 schaltet ${p.art === 'leuchte' ? 'die Leuchte –PF1' : 'den Magneten –MB1'}. Der Strommesser A soll den Strom durch ${p.art === 'leuchte' ? 'die Leuchte' : 'den Magneten'} messen. Der Spannungsmesser V soll genau die Spannung an ${p.art === 'leuchte' ? 'der Leuchte' : 'dem Magneten'} messen. a) Verbinde die Anschlüsse. b) Welcher kleine Fehler bleibt bei dieser Schaltung?`,
+    text: (p) => `Verdrahte die Schaltung an 24 V: Der Taster –SF1 schaltet ${p.art === 'leuchte' ? 'die Leuchte –PF1' : 'den Magneten –MB1'}. Der Strommesser A soll den Strom durch ${p.art === 'leuchte' ? 'die Leuchte' : 'den Magneten'} messen. Der Spannungsmesser V soll genau die Spannung ${p.art === 'leuchte' ? 'an der Leuchte' : 'am Magneten'} messen. a) Verbinde die Anschlüsse. b) Welcher kleine Fehler bleibt bei dieser Schaltung?`,
     asks: (p) => [
       messplan(p.art),
       W('b) Fehler', p.o[0], 'A misst den kleinen Strom durch V mit', [['V misst die kleine Spannung an A mit', 'V liegt nach dem Strommesser, direkt am Verbraucher. Die Spannung stimmt.'], ['V misst den Spannungsabfall an –SF1 mit', '–SF1 liegt vor den Messpunkten. Er zählt nicht mit.']]),
