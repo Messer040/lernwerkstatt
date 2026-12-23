@@ -147,7 +147,7 @@ export const schmier = (a: Schmier | null): Bild => () => {
   const w = (x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': 21, fill: D, 'font-weight': 600, ...o });
   const pf = (d: string) => s.append(el('path', { d, fill: 'none', stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') }));
   waelzStirn(s, cx, cy, a === 'Fettschmierung' ? F : '#fff');
-  if (a === 'Fettschmierung') { line(s, cx + 60, cy - 46, 370, 70, { 'stroke-width': 1.3 }); w(376, 76, 'Fett bleibt im Lager'); w(376, 106, 'keine Leitung, kein Ölstand', { fill: C.GRAU }); }
+  if (a === 'Fettschmierung') { line(s, cx + 60, cy - 46, 370, 70, { 'stroke-width': 1.3 }); w(376, 76, 'Fett bleibt im Lager'); w(376, 106, 'kein Ölstand', { fill: C.GRAU }); }
   if (a === 'Ölbadschmierung') {
     const h = 66, b = Math.sqrt(80 * 80 - h * h);
     s.append(el('path', { d: `M${cx - b},${cy + h} A80,80 0 0 0 ${cx + b},${cy + h} Z`, fill: F, 'fill-opacity': 0.75 }));
