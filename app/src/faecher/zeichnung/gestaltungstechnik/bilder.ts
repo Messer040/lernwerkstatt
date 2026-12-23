@@ -2,7 +2,7 @@
 // Jedes Motiv hat eine ungünstige und eine bessere Variante. Am Handy stehen A und B untereinander.
 // Breite Linie = Körperkante, Schnittflächen schraffiert, Masse blau, Kräfte magenta, Momente grün.
 // Im Lösungsbild markiert Orange die Schwachstelle, Grün die gute Lösung.
-import { C, blatt, el, strichpunkt } from '../../../core/draw/svg';
+import { C, blatt, el, strichpunkt, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -25,6 +25,8 @@ function schraffur(s: S): string {
   }
   return `url(#${id})`;
 }
+/** Drehteil in der Ansicht: an jedem Absatz und jeder Nutwand eine breite Volllinie über den ganzen Durchmesser. [x, y oben, y unten] */
+const kanten = (z: Z, ks: [number, number, number][]) => ks.forEach(([x, a, b]) => P(z, `M${x},${a} L${x},${b}`));
 const mid = (s: S) => s.getAttribute('data-mid');
 /** Körperkante (breit). */
 const P = (z: Z, d: string, o: A = {}) => add(z, el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round', ...o }));
@@ -36,6 +38,7 @@ const H = (z: Z, d: string, o: A = {}) => P(z, d, { fill: schraffur(z.s), ...o }
 const L = (z: Z, x1: number, y1: number, x2: number, y2: number, o: A = {}) => add(z, el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 1.2, ...o }));
 const ML = (z: Z, x1: number, y1: number, x2: number, y2: number) => L(z, x1, y1, x2, y2, { stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 function T(z: Z, x: number, y: number, t: string, o: A = {}) {
+  if (t.includes('_')) return txt(z.g as unknown as S, x, y, t, { 'font-size': FS, fill: C.INK, ...o }); // Index, z. B. L_k
   const e = el('text', { x, y, 'font-size': FS, fill: C.INK, ...o });
   e.textContent = t;
   return add(z, e);
@@ -118,7 +121,7 @@ const formschraege: Motiv = (z, gut, zeigen) => {
   ML(z, 110, 160, 610, 160);
   T(z, 610, 190, 'Teilungsebene', grau(ende));
   pf(z, 520, 140, 520, 55, 'L');
-  T(z, 534, 100, 'Ausheben', { fill: C.L, 'font-size': 19 });
+  T(z, 532, 100, 'Form ab-', { fill: C.L, 'font-size': 19 }); T(z, 532, 122, 'heben', { fill: C.L, 'font-size': 19 });
   W(z, gut ? 'M200,160 L440,160 L422,60 L218,60 Z' : 'M200,160 L440,160 L440,60 L200,60 Z');
   if (zeigen) hinweis(z, 320, 118, gut ? 'Formschräge' : 'senkrechte Wand', gut, mitte);
   if (zeigen && !gut) { kreis(z, 200, 110, 20); kreis(z, 440, 110, 20); }
@@ -204,6 +207,7 @@ const freistich: Motiv = (z, gut, zeigen) => {
   ML(z, 110, 178, 600, 178);
   P(z, gut ? 'M120,178 L120,50 L300,50 L300,118 Q300,124 306,124 L318,124 Q322,124 325,117 L328,110 L580,110 L580,178'
     : 'M120,178 L120,50 L300,50 L300,110 L580,110 L580,178');
+  kanten(z, gut ? [[300, 50, 178], [328, 110, 178]] : [[300, 50, 178]]);
   add(z, el('rect', { x: 304, y: 22, width: 88, height: 86, rx: 9, fill: '#d5dbe3', stroke: C.GRAU, 'stroke-width': 1.5 }));
   T(z, 400, 40, 'Schleifscheibe', grau());
   T(z, 440, 104, 'geschliffen', { fill: C.L, 'font-size': 19 });
@@ -218,11 +222,12 @@ const gewindeauslauf: Motiv = (z, gut, zeigen) => {
   if (!gut) {
     P(z, 'M120,45 L280,45 L280,70 L572,70 L580,78 L580,132 L572,140 L280,140 L280,165 L120,165 Z');
     L(z, 282, 78, 574, 78); L(z, 282, 132, 574, 132);
+    kanten(z, [[280, 45, 165], [572, 70, 140]]);
     if (zeigen) { kreis(z, 284, 74, 15); hinweis(z, 320, 40, 'kein Gewindeauslauf', false); }
   } else {
     P(z, 'M120,45 L280,45 L280,82 L306,82 L312,70 L572,70 L580,78 L580,132 L572,140 L312,140 L306,128 L280,128 L280,165 L120,165 Z');
     L(z, 312, 78, 574, 78); L(z, 312, 132, 574, 132);
-    P(z, 'M312,70 L312,140');
+    kanten(z, [[280, 45, 165], [306, 82, 128], [312, 70, 140], [572, 70, 140]]);
     if (zeigen) { kreis(z, 296, 82, 15, true); hinweis(z, 320, 40, 'Gewindefreistich', true); }
   }
   T(z, 600, 196, 'Gewindezapfen', grau(ende));
@@ -299,6 +304,7 @@ const zentrier: Motiv = (z, gut, zeigen) => {
 const gleicheFreistiche: Motiv = (z, gut, zeigen) => {
   ML(z, 110, 172, 600, 172);
   P(z, 'M120,172 L120,40 L220,40 L220,76 L230,76 L236,70 L340,70 L340,106 L350,106 L356,100 L460,100 L460,136 L470,136 L476,130 L580,130 L580,172');
+  kanten(z, [[220, 40, 172], [236, 70, 172], [340, 70, 172], [356, 100, 172], [460, 100, 172], [476, 130, 172]]);
   const r = gut ? ['R 1', 'R 1', 'R 1'] : ['R 0,4', 'R 1', 'R 1,6'];
   [[226, 60], [346, 90], [466, 120]].forEach(([x, y], i) => T(z, x, y, `Freistich ${r[i]}`, { fill: C.L, 'font-size': 19, 'font-weight': 600 }));
   if (zeigen) hinweis(z, 140, 198, gut ? 'ein Werkzeug für alle Freistiche' : 'drei verschiedene Werkzeuge', gut);
@@ -333,20 +339,21 @@ const absatzRadius: Motiv = (z, gut, zeigen) => {
 const entlastungskerbe: Motiv = (z, gut, zeigen) => {
   ML(z, 110, 178, 600, 178);
   P(z, gut ? 'M120,178 L120,55 L282,55 A16,16 0 0 0 314,55 L330,55 L330,115 L580,115 L580,178' : 'M120,178 L120,55 L330,55 L330,115 L580,115 L580,178');
+  kanten(z, gut ? [[282, 55, 178], [314, 55, 178], [330, 55, 178]] : [[330, 55, 178]]);
   T(z, 600, 196, 'Wellenabsatz, obere Hälfte', grau(ende));
   if (zeigen) {
-    if (gut) { kreis(z, 298, 60, 20, true); hinweis(z, 140, 100, 'Entlastungskerbe', true); }
+    if (gut) { kreis(z, 298, 60, 20, true); hinweis(z, 345, 50, 'Entlastungskerbe', true); }
     else { kreis(z, 330, 115, 16); hinweis(z, 360, 95, 'Kraftlinien gedrängt', false); }
   }
 };
 const ringOrt: Motiv = (z, gut, zeigen) => {
   ML(z, 115, 105, 590, 105);
-  W(z, 'M130,85 L570,85 L570,125 L130,125 Z');
+  const x = gut ? 200 : 350, a = x - 4, b = x + 4;
+  W(z, `M130,85 L${a},85 L${a},91 L${b},91 L${b},85 L570,85 L570,125 L${b},125 L${b},119 L${a},119 L${a},125 L130,125 Z`);
+  kanten(z, [[a, 85, 125], [b, 85, 125]]);
   for (const x of [160, 540]) P(z, `M${x},125 L${x - 13},148 L${x + 13},148 Z`, { fill: '#d5dbe3' });
   pf(z, 350, 22, 350, 82, 'F');
   T(z, 362, 40, 'F', { fill: C.F, 'font-weight': 700 });
-  const x = gut ? 200 : 350;
-  for (const y of [85, 119]) add(z, el('rect', { x: x - 4, y, width: 8, height: 6, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
   T(z, x + 12, 78, 'Nut', { fill: C.L, 'font-size': 19, 'font-weight': 600 });
   if (zeigen) {
     P(z, 'M160,155 L350,192 L540,155 Z', { fill: '#e3f1e6', stroke: C.M, 'stroke-width': 2 });
@@ -369,7 +376,7 @@ const rippe: Motiv = (z, gut, zeigen) => {
 
 // ================================================================== Maschinenelemente
 const lagerKehle: Motiv = (z, gut, zeigen) => {
-  const r = gut ? 8 : 24, dx = gut ? 0 : 46;
+  const r = gut ? 8 : 24, dx = gut ? 0 : 12; // dx = 12: Ringkante liegt auf der Rundung auf
   P(z, `M120,60 L300,60 L300,${120 - r} A${r},${r} 0 0 0 ${300 + r},120 L600,120`);
   H(z, `M${312 + dx},120 A12,12 0 0 1 ${300 + dx},108 L${300 + dx},70 L${420 + dx},70 L${420 + dx},120 Z`);
   T(z, 200, 110, 'Welle', grau(mitte));
@@ -377,7 +384,7 @@ const lagerKehle: Motiv = (z, gut, zeigen) => {
   T(z, 600, 160, 'Einzelheit (vergrössert)', grau(ende));
   if (zeigen) {
     if (gut) hinweis(z, 130, 40, 'Rundung kleiner als die Ringkante', true);
-    else { kreis(z, 320, 100, 26); hinweis(z, 130, 40, 'Ring liegt nicht an der Schulter', false); }
+    else { kreis(z, 306, 104, 24); hinweis(z, 130, 40, 'Ring liegt nicht an der Schulter', false); }
   }
 };
 const rwdr: Motiv = (z, gut, zeigen) => {
@@ -385,28 +392,35 @@ const rwdr: Motiv = (z, gut, zeigen) => {
   P(z, 'M360,60 L420,60 L420,100 L400,128 L388,128 L380,100 L360,100 Z', { fill: '#3c4650', 'stroke-width': 1.5 });
   T(z, 440, 92, 'Dichtlippe', grau());
   W(z, gut ? 'M110,200 L110,120 L310,120 L332,129 L332,200' : 'M110,200 L110,120 L332,120 L332,200', { fill: '#fff' });
+  if (gut) kanten(z, [[310, 120, 200]]);
   T(z, 150, 165, 'Welle', grau());
   pf(z, 200, 140, 280, 140, 'L', 2.5);
   if (zeigen) { hinweis(z, 625, 172, gut ? 'Einführschräge 15° bis 30°' : 'scharfe Kante verletzt Lippe', gut, ende); kreis(z, 330, 122, 16, gut); }
 };
-/** gewGut = Beginn des Gewindes bei der guten Lösung: 122 = zurückversetzt (NA S. 248, Fall IV), 100 = an der Trennfuge. */
+/** Massstäblich mit d = 16 (NA Fig. 248/1, Fall I und IV): kurz L_k = 30 (1,9d), mit Hülse L_k = 80 (5d), zurückversetzt L_k = 104 (6,5d).
+ * gewGut = Beginn des Gewindes bei der guten Lösung: 126 = zurückversetzt (Fall IV), 102 = an der Trennfuge. */
 const klemm = (gewGut: number): Motiv => (z, gut, zeigen) => {
-  H(z, 'M150,100 L520,100 L520,178 L150,178 Z');
-  H(z, 'M150,70 L520,70 L520,100 L150,100 Z');
-  const kopf = gut ? 12 : 52, gew = gut ? gewGut : 100;
-  if (gut) H(z, 'M304,30 L356,30 L356,70 L304,70 Z');
-  W(z, `M300,${kopf} L360,${kopf} L360,${kopf + 18} L300,${kopf + 18} Z`);
-  W(z, `M321,${kopf + 18} L339,${kopf + 18} L339,172 L321,172 Z`);
-  L(z, 317, gew, 317, 172); L(z, 343, gew, 343, 172);
-  P(z, `M313,${gew} L347,${gew}`, { 'stroke-width': 2 });
-  mass(z, 548, kopf + 18, 548, gew, 'Lk', 560, (kopf + 18 + gew) / 2 + 7, { 'font-size': 20 });
-  L(z, 362, kopf + 18, 556, kopf + 18, { stroke: C.L }); L(z, 349, gew, 556, gew, { stroke: C.L });
-  if (gut) T(z, 240, 50, 'Hülse', grau(ende));
-  if (zeigen) hinweis(z, 625, 198, gut ? 'Lk ≥ 5d: sitzt sicher' : 'Lk < 2d: lockert sich', gut, ende);
+  const ku = gut ? 22 : 72, gew = gut ? gewGut : 102; // Kopfunterkante, erster tragender Gewindegang
+  H(z, 'M150,102 L520,102 L520,180 L150,180 Z');
+  H(z, 'M150,72 L520,72 L520,102 L150,102 Z');
+  if (gut) H(z, 'M302,22 L358,22 L358,72 L302,72 Z');
+  // Durchgangsloch mit Spiel bis zum Gewinde, darunter Gewindeloch mit Bohrspitze
+  P(z, `M319,${ku} L341,${ku} L341,${gew} L319,${gew} Z`, { fill: '#fff' });
+  P(z, 'M323.5,150 L323.5,168 L330,172 L336.5,168 L336.5,150 Z', { fill: '#fff', 'stroke-width': 1.8 });
+  L(z, 322, gew, 322, 165); L(z, 338, gew, 338, 165);
+  W(z, `M322,${ku} L338,${ku} L338,157 L335.5,160 L324.5,160 L322,157 Z`); // Schraube M mit d = 16
+  P(z, `M322,${ku + 7} L338,${ku + 7} M322,157 L338,157`, { 'stroke-width': 1.8 });
+  L(z, 324.6, ku + 7, 324.6, 159); L(z, 335.4, ku + 7, 335.4, 159);
+  W(z, `M316,${ku - 16} L344,${ku - 16} L344,${ku} L316,${ku} Z`);
+  if (gew > 102) P(z, 'M319,102 L322,102 M338,102 L341,102', { 'stroke-width': 1.6 });
+  mass(z, 548, ku, 548, gew, 'L_k', 560, (ku + gew) / 2 + 7, { 'font-size': 20 });
+  L(z, gut ? 362 : 524, ku, 556, ku, { stroke: C.L }); L(z, gew > 102 ? 343 : 524, gew, 556, gew, { stroke: C.L });
+  if (gut) T(z, 290, 50, 'Hülse', grau(ende));
+  if (zeigen) hinweis(z, 625, 197, gut ? 'L_k ≥ 5d: sitzt sicher' : 'L_k < 2d: lockert sich', gut, ende);
 };
-const klemmlaenge = klemm(122);
+const klemmlaenge = klemm(126);
 /** Klemmlänge = Hülse + Deckel, wie in Klausur gtk5 gerechnet. */
-export const klemmHuelse = klemm(100);
+export const klemmHuelse = klemm(102);
 
 // ================================================================== Fügen
 const nahtUebergang: Motiv = (z, gut, zeigen) => {
@@ -490,6 +504,7 @@ const lagerMontage: Motiv = (z, gut, zeigen) => {
   ML(z, 115, 105, 600, 105);
   W(z, gut ? 'M130,67 L180,67 L180,75 L250,75 L250,86 L580,86 L580,124 L250,124 L250,135 L180,135 L180,143 L130,143 Z'
     : 'M130,67 L180,67 L180,75 L580,75 L580,135 L180,135 L180,143 L130,143 Z');
+  kanten(z, gut ? [[180, 67, 143], [250, 75, 135]] : [[180, 67, 143]]);
   for (const [y1, y2] of [[45, 75], [135, 165]]) H(z, `M190,${y1} L240,${y1} L240,${y2} L190,${y2} Z`);
   pf(z, 560, 32, 280, 32, 'L', 2.5);
   T(z, 420, 24, 'Lager von rechts aufschieben', { ...mitte, fill: C.L, 'font-size': 19 });
@@ -559,8 +574,8 @@ const hinterschnitt: Motiv = (z, gut, zeigen) => {
   H(z, gut
     ? 'M170,40 L490,40 L500,165 L462,165 L452,78 L208,78 L198,165 L160,165 Z'
     : 'M170,40 L490,40 L500,165 L400,165 L400,130 L456,130 L452,78 L208,78 L204,130 L260,130 L260,165 L160,165 Z');
-  pf(z, 330, 158, 330, 98, 'L');
-  T(z, 342, 114, 'Ausheben', { fill: C.L, 'font-size': 19 });
+  pf(z, 290, 158, 290, 98, 'L');
+  T(z, 301, 132, 'Ausheben', { fill: C.L, 'font-size': 19 });
   if (zeigen) {
     if (gut) hinweis(z, 330, 195, 'Form lässt sich ausheben: kein Kern', true, mitte);
     else { kreis(z, 232, 130, 26); kreis(z, 428, 130, 26); hinweis(z, 330, 195, 'Hinterschnitt: braucht einen Kern', false, mitte); }
@@ -571,7 +586,7 @@ const ringRand: Motiv = (z, gut, zeigen) => {
   const xe = 540, n = gut ? 62 : 14, x = xe - n - 14;
   ML(z, 105, 105, 605, 105);
   W(z, `M130,50 L${x},50 L${x},66 L${x + 14},66 L${x + 14},50 L${xe - 5},50 L${xe},55 L${xe},155 L${xe - 5},160 L${x + 14},160 L${x + 14},144 L${x},144 L${x},160 L130,160 Z`);
-  P(z, `M${x},66 L${x},144 M${x + 14},66 L${x + 14},144`, { 'stroke-width': 2 });
+  kanten(z, [[x, 50, 160], [x + 14, 50, 160], [xe - 5, 50, 160]]);
   for (const y of [32, 144]) add(z, el('rect', { x: x + 1, y, width: 12, height: 34, fill: '#d5dbe3', stroke: C.INK, 'stroke-width': 1.6 }));
   H(z, `M${x - 150},14 L${x},14 L${x},50 L${x - 150},50 Z`);
   pf(z, x - 120, 33, x - 30, 33, 'F');
@@ -630,13 +645,18 @@ export function freistichForm(form: 'E' | 'F', frage = true): S {
   const s = blatt(PH, 'Freistich wählen');
   const g = el('g'); s.append(g);
   const z: Z = { s, g };
-  ML(z, 110, 178, 600, 178);
-  P(z, form === 'E' ? 'M120,178 L120,50 L300,50 L300,118 Q300,124 306,124 L318,124 Q322,124 325,117 L328,110 L580,110 L580,178'
-    : 'M120,178 L120,50 L292,50 L292,118 Q292,124 298,124 L314,124 Q318,124 321,117 L324,110 L580,110 L580,178');
-  L(z, 330, 110, 580, 110, { stroke: C.L, 'stroke-width': 6 });
-  if (form === 'F') L(z, 292, 50, 292, 108, { stroke: C.L, 'stroke-width': 6 });
+  // Einzelheit im Schnitt, links und unten abgebrochen. E: Einstich nur in den Zylinder (Auslauf 15°).
+  // F: zusätzlich in die Planfläche (Neigung 8°). Die Tiefen sind übertrieben gezeichnet (NA Fig. 226/1 und 226/2).
+  const kontur = form === 'E' ? 'M230,20 L230,116 Q230,134 248,134 L282,134 L334,120 L590,120' : 'M230,20 L230,62 L222,117 Q220,134 238,134 L282,134 L334,120 L590,120';
+  P(z, `${kontur} L590,158 Q540,164 480,158 T360,160 T240,158 T120,160 Q114,120 120,90 T120,20 Z`, { fill: schraffur(s), stroke: 'none' });
+  L(z, 120, 20, 230, 20, { stroke: '#fff' });
+  P(z, 'M590,158 Q540,164 480,158 T360,160 T240,158 T120,160 Q114,120 120,90 T120,20', { 'stroke-width': 1.2 });
+  P(z, kontur);
+  L(z, 340, 120, 590, 120, { stroke: C.L, 'stroke-width': 6 });
+  if (form === 'F') L(z, 230, 22, 230, 60, { stroke: C.L, 'stroke-width': 6 });
   T(z, 600, 40, 'blau = weiterbearbeitet', { ...ende, fill: C.L, 'font-size': 19 });
-  T(z, 440, 150, frage ? 'Freistich DIN 509 – ?' : `Freistich DIN 509 – Form ${form}`, { ...mitte, 'font-weight': 600 });
+  T(z, 600, 66, 'Einzelheit im Schnitt', grau(ende));
+  T(z, 355, 192, frage ? 'Freistich DIN 509 – ?' : `Freistich DIN 509 – Form ${form}`, { ...mitte, 'font-weight': 600 });
   return s;
 }
 
@@ -658,11 +678,16 @@ export function welle(ok: Record<Fehler, boolean>, zeigen = false): S {
   const unten = oben.cloneNode(true) as SVGGElement;
   unten.setAttribute('transform', `translate(0,${2 * ya}) scale(1,-1)`);
   g.append(unten);
+  // Kanten an jedem Absatz über den ganzen Durchmesser: [x, Radius]
+  const k: [number, number][] = [[206, 64], [330, 64], [470, 46], [578, 34]];
+  if (ok.fase) k.push([122, 34]);
+  if (ok.freistich) k.push([190, 34]);
+  if (ok.auslauf) k.push([488, 22], [492, 34]);
+  kanten(z, k.map(([x, r]) => [x, ya - r, ya + r]));
   ML(z, 100, ya, 600, ya);
-  // Gewinde: Kernlinien schmal, Begrenzung breit
+  // Gewinde: Kernlinien schmal
   const x0 = ok.auslauf ? 492 : 472;
   L(z, x0, 103, 580, 103); L(z, x0, 157, 580, 157);
-  P(z, `M${x0},96 L${x0},164`);
   // geschliffener Lagersitz (blau)
   L(z, 122, 92, ok.freistich ? 188 : 204, 92, { stroke: C.L, 'stroke-width': 4 });
   T(z, 112, 50, 'Lagersitz geschliffen', { fill: C.L, 'font-size': 19 });
@@ -722,7 +747,7 @@ export function gussKonsole(nr: number[] | null, gut = false): S {
   else L(z, 120, 275, 526, 275, { stroke: C.L, 'stroke-width': 5 });
   T(z, 320, 318, 'blau = gefräste Auflage', { ...mitte, fill: C.L, 'font-size': 19 });
   pf(z, 180, 170, 180, 92, 'V');
-  T(z, 180, 80, 'Modell ausheben', { ...mitte, fill: C.V, 'font-size': 19 });
+  T(z, 180, 80, 'Form abheben', { ...mitte, fill: C.V, 'font-size': 19 });
   if (nr) {
     stelle(z, nr[0], 590, 110, 474, 190); stelle(z, nr[1], 232, 180, 282, 220);
     stelle(z, nr[2], 400, 60, 331, 100); stelle(z, nr[3], 64, 310, 150, 274);
@@ -765,7 +790,7 @@ export function achseBiegung(d: string, radius = false): S {
   const y = 115, r = radius ? 18 : 0;
   const halb = (v: number) => `M130,${y} L130,${y - v * 70} L300,${y - v * 70} L300,${y - v * (42 + r)}${r ? ` Q300,${y - v * 42} ${300 + r},${y - v * 42}` : ''} L500,${y - v * 42} L500,${y}`;
   P(z, halb(1)); P(z, halb(-1));
-  if (r) L(z, 300 + r, y - 42, 300 + r, y + 42); else P(z, `M300,${y - 42} L300,${y + 42}`);
+  P(z, `M300,${y - 42 - r} L300,${y + 42 + r}`); if (r) L(z, 300 + r, y - 42, 300 + r, y + 42);
   ML(z, 106, y, 524, y);
   // Biegemomente an beiden Enden: unten Zug, oben Druck
   add(z, el('path', { d: `M96,${y + 60} A72,72 0 0 1 96,${y - 60}`, fill: 'none', stroke: C.M, 'stroke-width': 3, 'marker-end': `url(#${mid(s)}M)` }));

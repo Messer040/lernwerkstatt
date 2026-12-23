@@ -67,12 +67,8 @@ const STELLEN: { k: B.Fehler; n: string; gut: string; weg: string }[] = [
   { k: 'rundung', n: 'Übergang vom Bund', gut: 'Der Übergang ist gerundet. Die Kerbwirkung bleibt klein.', weg: 'Der Übergang ist scharf. Dort drängen sich die Kraftlinien. Es fehlt eine Rundung.' },
   { k: 'auslauf', n: 'Gewinde rechts', gut: 'Vor dem Gewinde ist eine Rille. Der Gewindestahl kann auslaufen.', weg: 'Das Gewinde geht bis an den Absatz. Das Werkzeug kann nicht auslaufen. Es fehlt der Gewindeauslauf.' },
 ];
-/** Welle mit allen Absatzkanten über den ganzen grösseren ⌀. n = so viele Stellen sind beurteilt. */
+/** Welle zum Absuchen. n = so viele Stellen sind beurteilt. */
 const welle = (ok: Record<B.Fehler, boolean>, n: number, hier = -1): Bild => dazu(() => B.welle(ok), (s) => {
-  const k = (x: number, r: number) => linie(s, x, 130 - r, x, 130 + r, 2.4);
-  if (ok.fase) k(122, 34);
-  if (ok.freistich) { k(190, 34); k(206, 64); } else k(206, 64);
-  k(330, 64); k(470, ok.auslauf ? 46 : 46); if (ok.auslauf) k(488, 22); k(578, 34);
   STELLEN.forEach((q, i) => {
     const [x, y] = ORT[q.k];
     if (i < n) ring(s, x, y, 16, ok[q.k] ? 'gut' : 'weg'); else if (i === hier || hier === 9) ring(s, x, y, 16);
@@ -185,12 +181,12 @@ export const SPANEND: SchrittMap = {
     ]);
   },
   gt42: (p) => {
-    const F = p.f === 'F', b: Bild = dazu(() => B.freistichForm(p.f), (s) => linie(s, F ? 292 : 300, F ? 110 : 50, F ? 292 : 300, 178, 2.4)), blau = { stroke: C.L, 'stroke-width': 7 };
+    const F = p.f === 'F', b: Bild = () => B.freistichForm(p.f), blau = { stroke: C.L, 'stroke-width': 7 };
     const plan = (g: S) => weg(g, 'M206,24 V98', blau), zyl = (g: S) => weg(g, 'M304,164 H596', blau);
     return E([
       ['Blau heisst: Diese Fläche wird nach dem Drehen noch bearbeitet, zum Beispiel geschliffen. In der Ecke treffen sich zwei Flächen. Prüfe beide einzeln.', b],
-      ['Die erste Fläche ist der Zylinder rechts. Er ist blau. Die Schleifscheibe fährt nach links und braucht am Ende Platz. Der Freistich muss also in den Zylinder gehen.', dazu(b, (s) => { gelb(s, 'M334,110 H576', 12); pf(s, 480, 84, 360, 84, 'gut'); })],
-      [F ? 'Die zweite Fläche ist die Planfläche am Absatz. Auch sie ist blau. Der Freistich muss also zusätzlich in die Planfläche gehen.' : 'Die zweite Fläche ist die Planfläche am Absatz. Sie ist nicht blau. Dort wird nichts mehr geschliffen. Die Planfläche braucht keine Rille.', dazu(b, (s) => { gelb(s, `M${F ? 292 : 300},54 V104`, 12); wort(s, 276, 84, F ? 'auch blau' : 'nicht blau', F ? 'gut' : 'grau', R); })],
+      ['Die erste Fläche ist der Zylinder rechts. Er ist blau. Die Schleifscheibe fährt nach links und braucht am Ende Platz. Der Freistich muss also in den Zylinder gehen.', dazu(b, (s) => { gelb(s, 'M344,120 H586', 12); pf(s, 520, 98, 380, 98, 'gut'); })],
+      [F ? 'Die zweite Fläche ist die Planfläche am Absatz. Auch sie ist blau. Der Freistich muss also zusätzlich in die Planfläche gehen.' : 'Die zweite Fläche ist die Planfläche am Absatz. Sie ist nicht blau. Dort wird nichts mehr geschliffen. Die Planfläche braucht keine Rille.', dazu(b, (s) => { gelb(s, `M230,26 V${F ? 58 : 108}`, 12); wort(s, 250, 62, F ? 'auch blau' : 'nicht blau', F ? 'gut' : 'grau'); })],
       ['Vergleiche die Formen vergrössert. Form E geht nur in den Zylinder. Form F geht in den Zylinder und in die Planfläche.', () => {
         const s = ecke('E', zyl)(), t = ecke('F', (g) => { zyl(g); plan(g); })(); s.setAttribute('viewBox', '0 0 640 484'); s.dataset.blatt = '640 484';
         s.querySelector('rect')!.setAttribute('height', '484');
@@ -198,7 +194,7 @@ export const SPANEND: SchrittMap = {
         wort(s, 420, 80, 'Form E', F ? 'grau' : 'gut', { 'font-size': 24, 'font-weight': 700 }); wort(s, 420, 320, 'Form F', F ? 'gut' : 'grau', { 'font-size': 24, 'font-weight': 700 });
         return s;
       }],
-      [`${F ? 'Zylinder und Planfläche sind blau' : 'Nur der Zylinder ist blau'}: Du wählst <b>Form ${p.f}</b>. ${F ? 'Bei Form E bliebe an der Planfläche ein Rest stehen.' : 'Form F wäre hier eine Rille zu viel.'} Form A und Form R sind Zentrierbohrungen.`, dazu(() => B.freistichForm(p.f, false), (s) => linie(s, F ? 292 : 300, F ? 110 : 50, F ? 292 : 300, 178, 2.4))],
+      [`${F ? 'Zylinder und Planfläche sind blau' : 'Nur der Zylinder ist blau'}: Du wählst <b>Form ${p.f}</b>. ${F ? 'Bei Form E bliebe an der Planfläche ein Rest stehen.' : 'Form F wäre hier eine Rille zu viel.'} Form A und Form R sind Zentrierbohrungen.`, () => B.freistichForm(p.f, false)],
     ]);
   },
   gt43: (p: { ok: Record<B.Fehler, boolean> }) => {
@@ -206,7 +202,7 @@ export const SPANEND: SchrittMap = {
     return E([
       ['Geh die Welle von links nach rechts ab. Frage an jeder Stelle: Was passiert hier beim Drehen, Schleifen, Montieren oder unter Last? Führe eine Strichliste.', welle(p.ok, 0, 9)],
       ...STELLEN.map((q, i): [string, Bild] => [`Stelle ${i + 1}, ${q.n}: ${p.ok[q.k] ? `${q.gut} Das ist gut, kein Strich.` : `${q.weg} Das gibt einen Strich.`}`, welle(p.ok, i + 1)]),
-      [`Zusammen sind es <b>${n} Fehler</b>. Es fehlt: ${namen.join(', ')}. Kontrolle: ${n} Fehler und ${4 - n} gute ${4 - n === 1 ? 'Stelle' : 'Stellen'} ergeben 4 Stellen. Keine ist vergessen.`, dazu(() => B.welle({ fase: true, freistich: true, rundung: true, auslauf: true }), (s) => { for (const [x, r] of [[122, 34], [190, 34], [206, 64], [330, 64], [470, 46], [488, 22], [578, 34]]) linie(s, x, 130 - r, x, 130 + r, 2.4); wort(s, 24, 236, 'so wäre alles gut', 'gut'); })],
+      [`Zusammen sind es <b>${n} Fehler</b>. Es fehlt: ${namen.join(', ')}. Kontrolle: ${n} Fehler und ${4 - n} gute ${4 - n === 1 ? 'Stelle' : 'Stellen'} ergeben 4 Stellen. Keine ist vergessen.`, dazu(() => B.welle({ fase: true, freistich: true, rundung: true, auslauf: true }), (s) => wort(s, 24, 236, 'so wäre alles gut', 'gut'))],
     ]);
   },
 };

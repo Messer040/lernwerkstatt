@@ -1,6 +1,5 @@
 // Bausteine für die Bild-Erklärungen Gestaltungstechnik: Motiv allein oder A/B übereinander, dazu der Vorgang
 // (flüssiges Metall, Sand, Werkzeug, Kraftlinien). Schlecht = orange, gut = grün, gelb = «hier hinschauen».
-// Drehteile: KANTEN zeichnet an jedem Absatz die Volllinie über den ganzen grösseren Durchmesser.
 import { C, blatt, el, mittellinie, ref, txt } from '../../../core/draw/svg';
 import type { Bild } from '../../../core/schritte';
 import { MOTIVE, PH, type MotivName } from './bilder';
@@ -59,19 +58,6 @@ export function bohrer(g: S, x: number, y: number, w: number, l: number, neig = 
   if (!neig) for (let k = y - h - 14; k > o + w * 0.55; k -= w * 0.7) strich(g, `M${x - r},${k} Q${x},${k - 2} ${x + r},${k - w * 0.45}`, 'grau', 1.3);
 }
 
-// ---------- Kanten an Drehteilen ----------
-const senkrecht = (xs: [number, number, number][]): Z => (g) => xs.forEach(([x, a, b]) => linie(g, x, a, x, b, 2.4));
-const KANTEN: Partial<Record<MotivName, (gut: boolean) => Z>> = {
-  lagerMontage: (gut) => senkrecht(gut ? [[180, 67, 143], [250, 75, 135]] : [[180, 67, 143]]),
-  gewindeauslauf: (gut) => senkrecht(gut ? [[280, 45, 165], [306, 82, 128], [572, 70, 140]] : [[280, 45, 165], [572, 70, 140]]),
-  freistich: () => senkrecht([[300, 50, 178]]),
-  gleicheFreistiche: () => senkrecht([[220, 40, 172], [340, 70, 172], [460, 100, 172]]),
-  entlastungskerbe: (gut) => senkrecht(gut ? [[330, 55, 178], [282, 55, 178], [314, 55, 178]] : [[330, 55, 178]]),
-  ringOrt: (gut) => { const x = gut ? 200 : 350; return senkrecht([[x - 4, 85, 125], [x + 4, 85, 125]]); },
-  rwdr: (gut) => senkrecht(gut ? [[310, 120, 200]] : []),
-  ringRand: () => senkrecht([[535, 50, 160]]),
-};
-
 // ---------- Motive ----------
 function feld(s: S, y0: number, m: MotivName, gut: boolean, o: { b?: string; u?: boolean; zeigen?: boolean; z?: Z }) {
   const id = s.getAttribute('data-mid')!;
@@ -87,7 +73,6 @@ function feld(s: S, y0: number, m: MotivName, gut: boolean, o: { b?: string; u?:
     txt(g, 42, 136, gut ? 'gut' : 'schlecht', { ...M, 'font-size': 19, 'font-weight': 700, fill: f });
   }
   MOTIVE[m]({ s, g: g as unknown as SVGGElement }, gut, !!o.zeigen);
-  KANTEN[m]?.(gut)(g);
   o.z?.(g);
 }
 type O = { b?: string; u?: boolean; zeigen?: boolean; z?: Z; h?: number };

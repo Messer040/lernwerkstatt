@@ -17,10 +17,10 @@ type KP = { nr: number[]; f: number[] };
 const GUSS: [string, (g: S) => void][] = [
   ['Ein Lunker entsteht, wo das Metall zuletzt erstarrt. Such den grössten Kreis, der ins Metall passt. In der Ecke rechts ist er viel grösser als in der Wand.', (g) => { oval(g, 472, 206, 40, 40, WARM, 0.8, { stroke: FARBE.weg, 'stroke-width': 3 }); lunker(g, 472, 206, 18); oval(g, 307, 130, 21, 21, FARBE.blau, 0.3, { stroke: FARBE.blau, 'stroke-width': 2.4 }); wort(g, 424, 118, 'zuletzt fest', 'weg'); }],
   ['Beim Abkühlen zieht sich das Teil zusammen. In einer scharfen Innenecke drängen sich die Spannungen. Rechts von der Wand ist gerundet, links nicht.', (g) => { ring(g, 284, 222, 18, 'weg'); riss(g, 'M286,224 L296,232 L292,240 L303,250'); ring(g, 338, 214, 20, 'gut'); wort(g, 262, 250, 'scharf', 'weg', R); wort(g, 352, 200, 'rund', 'gut'); }],
-  ['Modell und Sand gleiten beim Ausheben aneinander vorbei. Such die hohe Wand, die genau parallel zum Pfeil steht. Sie reibt auf der ganzen Höhe.', (g) => { strich(g, 'M332,66 V200 M282,66 V216', 'weg', 6); wort(g, 346, 150, 'reibt', 'weg'); }],
+  ['Der Sand gleitet beim Abheben an den Wänden vom Modell vorbei. Such die hohe Wand, die genau parallel zum Pfeil steht. Sie reibt auf der ganzen Höhe.', (g) => { strich(g, 'M332,66 V200 M282,66 V216', 'weg', 6); wort(g, 346, 150, 'reibt', 'weg'); }],
   ['Blau ist gefräst. Der Fräser muss über die ganze Unterseite. Für einen sicheren Stand würden zwei schmale Streifen genügen.', (g) => { strich(g, 'M120,275 H526', 'weg', 8); wort(g, 320, 262, 'alles fräsen', 'weg', M); }],
 ];
-const FRAGE1 = ['Lunker', 'Riss', 'Klemmen beim Ausheben', 'unnötig viel Fräsen'], GEGEN = ['Dicke Ecke weglassen.', 'Innenecke runden.', 'Formschräge vorsehen.', 'Nur zwei Arbeitsleisten stehen lassen.'];
+const FRAGE1 = ['Lunker', 'Riss', 'Klemmen beim Abheben', 'unnötig viel Fräsen'], GEGEN = ['Dicke Ecke weglassen.', 'Innenecke runden.', 'Formschräge vorsehen.', 'Nur zwei Arbeitsleisten stehen lassen.'];
 // ---------- gtk2 ----------
 const WELLE: [string, string, (g: S) => void][] = [
   ['Fase anbringen', 'Hier ist das Wellenende. Das Lager wird von da aufgeschoben. An der scharfen Kante hakt es ein.', (g) => { ring(g, 90, 114, 19, 'weg'); pf(g, 24, 104, 72, 104, 'blau'); }],
@@ -147,7 +147,7 @@ export const KLAUSUR: SchrittMap = {
     });
     return E([
       [gegGes(`Schraube M${p.d}, Deckel h = ${fmt(p.h)} mm, L_k mindestens 5 · d`, 'L_k in mm, Länge der Hülse in mm, Grund'), solo('klemmlaenge', false)],
-      [`a) Der Nenndurchmesser ist ${p.d} mm. ${eq(`L_k = 5 · ${p.d} mm = ${L} mm`)}.`, mitZeilen(solo('klemmlaenge', false, { z: (g) => gelb(g, 'M330,72 V98', 14) }), [`verlangt: L_k = ${L} mm`])],
+      [`a) Der Nenndurchmesser ist ${p.d} mm. ${eq(`L_k = 5 · ${p.d} mm = ${L} mm`)}.`, mitZeilen(solo('klemmlaenge', false, { z: (g) => gelb(g, 'M330,76 V98', 14) }), [`verlangt: L_k = ${L} mm`])],
       [`Zur Klemmlänge gehört alles zwischen Schraubenkopf und Gewinde. Der Deckel liefert schon ${fmt(p.h)} mm. Den Rest muss die Hülse bringen.`, stapel(2)],
       [`b) ${eq(`l_Hü = L_k − h = ${L} mm − ${fmt(p.h)} mm = ${fmt(hu)} mm`)}.`, mitZeilen(stapel(3), [`Hülse: ${fmt(hu)} mm`], { resultat: true })],
       ['c) Eine Schraube ist eine Feder. Beim Rütteln setzen sich die Flächen um wenige Mikrometer. Die kurze, steife Schraube verliert dabei viel Kraft. Die lange kaum.', feder(true)],

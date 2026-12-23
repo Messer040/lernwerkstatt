@@ -14,7 +14,7 @@ const ord = (n: number) => [...Array(n)].map(() => mische(6));
 const GUSS: { f: string; g: string; v: string }[] = [
   { f: 'Wo droht ein Lunker?', g: 'Die dicke Ecke erstarrt zuletzt.', v: 'Dicke Ecke weglassen: überall etwa gleiche Wanddicke.' },
   { f: 'Wo reisst das Teil beim Abkühlen am ehesten ein?', g: 'An der scharfen Innenecke entstehen Spannungsspitzen.', v: 'Innenecke runden, wie auf der anderen Seite der Wand.' },
-  { f: 'Wo klemmt das Modell beim Ausheben?', g: 'Die hohe Wand steht genau parallel zur Aushebrichtung.', v: 'Formschräge vorsehen.' },
+  { f: 'Wo klemmt der Sand beim Abheben der Form?', g: 'Die hohe Wand steht genau parallel zur Abheberichtung.', v: 'Formschräge vorsehen.' },
   { f: 'Wo fräst man unnötig viel?', g: 'Die ganze Unterseite liegt auf und muss bearbeitet werden.', v: 'Nur zwei schmale Arbeitsleisten stehen lassen.' },
 ];
 /** Stellen an der Welle: Problem, richtige Verbesserung. Reihenfolge wie in wellenEntwurf. */
@@ -107,7 +107,7 @@ export const KLAUSUR: Task[] = [
       kind: 'choice' as const, k: `${'abcd'[n]}) ${GUSS[x].f}`, opts: ['Stelle 1', 'Stelle 2', 'Stelle 3', 'Stelle 4'], a: p.nr[x] - 1,
       why: [1, 2, 3, 4].map((q) => { const y = p.nr.indexOf(q); return y === x ? undefined : `An dieser Stelle gilt: ${GUSS[y].g}`; }),
     })),
-    tipps: () => ['Wo ist am meisten Werkstoff an einem Ort?', 'Vergleiche die zwei Ecken links und rechts von der Wand.', 'Das Modell bewegt sich beim Ausheben nach oben. Welche Fläche reibt dabei am Sand?'],
+    tipps: () => ['Wo ist am meisten Werkstoff an einem Ort?', 'Vergleiche die zwei Ecken links und rechts von der Wand.', 'Der Sand wird mit der Form nach oben vom Modell abgehoben. Welche Fläche reibt dabei am Sand?'],
     loesung: (p) => p.f.map((x, n) => `${'abcd'[n]}) Stelle ${p.nr[x]}: ${GUSS[x].g} ${GUSS[x].v}`),
   }),
   task({

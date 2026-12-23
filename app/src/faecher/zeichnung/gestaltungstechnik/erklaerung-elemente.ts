@@ -56,7 +56,7 @@ const bruchLinie = (g: S, n: number) => strich(g, `M340,150 H${340 + n}`, 'weg',
 
 export const ELEMENTE: SchrittMap = {
   gt24: () => E([
-    ['Im Eck der Welle ist eine Rundung. Auch der Innenring hat unten eine gerundete Kante. Vergleiche die beiden Radien. Welcher ist grösser?', solo('lagerKehle', false, { z: (g) => { gelb(g, 'M300,96 A24,24 0 0 0 324,120', 6); gelb(g, 'M346,108 A12,12 0 0 0 358,120', 6); } })],
+    ['Im Eck der Welle ist eine Rundung. Auch der Innenring hat unten eine gerundete Kante. Vergleiche die beiden Radien. Welcher ist grösser?', solo('lagerKehle', false, { z: (g) => { gelb(g, 'M300,96 A24,24 0 0 0 324,120', 6); gelb(g, 'M312,108 A12,12 0 0 0 324,120', 6); } })],
     ['Schieb den Ring in Gedanken nach links. Er stösst an die grosse Rundung der Welle. Weiter kommt er nicht. Zur Schulter bleibt ein Spalt.', kehle(76, 42, (g) => { ring(g, 288, 168, 26, 'weg'); dopp(g, 240, 52, 282, 52); linie(g, 282, 42, 282, 60, 1.1); wort(g, 294, 46, 'Spalt', 'weg'); pf(g, 590, 92, 484, 92, 'blau'); })],
     ['Der Ring liegt nur auf der Rundung auf. Er steht nicht sicher und kann schief sitzen. Die Axialkraft drückt dann auf eine schmale Kante statt auf die ganze Schulter.', kehle(76, 42, (g) => { pf(g, 590, 92, 484, 92); wort(g, 500, 80, 'F axial', 'kraft'); pf(g, 296, 150, 272, 168); })],
     ['Richtig ist es umgekehrt. Die Rundung der Welle ist kleiner als die Ringkante. Dann hat sie unter der Kante Platz. Der Ring liegt flach an der Schulter an.', kehle(18, 0, (g) => { strich(g, 'M240,64 V150', 'gut', 6); wort(g, 228, 100, 'liegt an', 'gut', R); ring(g, 252, 178, 22, 'gut'); })],
@@ -75,10 +75,10 @@ export const ELEMENTE: SchrittMap = {
   gt26: (p) => {
     const v = ab('klemmlaenge', p);
     return E([
-      ['L_k ist die Klemmlänge: vom Schraubenkopf bis zum ersten tragenden Gewindegang. Dieses Stück der Schraube wird beim Anziehen gedehnt. Vergleiche die Länge.', v.frage((g) => gelb(g, 'M330,72 V98', 14), (g) => gelb(g, 'M330,32 V120', 14))],
+      ['L_k ist die Klemmlänge: vom Schraubenkopf bis zum ersten tragenden Gewindegang. Dieses Stück der Schraube wird beim Anziehen gedehnt. Vergleiche die Länge.', v.frage((g) => gelb(g, 'M330,76 V98', 14), (g) => gelb(g, 'M330,27 V121', 14))],
       ['Eine angezogene Schraube wirkt wie eine gespannte Feder. Beide haben hier die gleiche Kraft. Die kurze ist steif und dehnt sich nur wenig. Die lange dehnt sich viel mehr.', feder(false)],
       ['Beim Rütteln drücken sich raue Stellen flach. Das heisst Setzen. Beide verlieren gleich viel Dehnung. Bei der kurzen ist das viel, sie verliert viel Kraft. Bei der langen macht es wenig aus.', feder(true)],
-      [`${v.G} nutzt das: Hülse unter dem Kopf und ein tiefer beginnendes Gewinde. So wird L_k mindestens 5d lang. Die Klemmkraft bleibt, die Schraube dreht sich schwerer los.`, v.gut((g) => { gelb(g, 'M330,32 V120', 14); pf(g, 236, 88, 306, 122, 'gut', 2); wort(g, 228, 90, 'Gewinde tiefer', 'gut', R); })],
+      [`${v.G} nutzt das: Hülse unter dem Kopf und ein tiefer beginnendes Gewinde. So wird L_k mindestens 5d lang. Die Klemmkraft bleibt, die Schraube dreht sich schwerer los.`, v.gut((g) => { gelb(g, 'M330,27 V121', 14); pf(g, 236, 88, 314, 125, 'gut', 2); wort(g, 228, 90, 'Gewinde tiefer', 'gut', R); })],
       [`Besser ist <b>${v.G}, weil die Klemmlänge mindestens 5d beträgt</b>. Die Hülse ersetzt kein Gewinde. Sie macht nur das gedehnte Stück länger.`, v.ende],
     ]);
   },
@@ -88,7 +88,7 @@ export const ELEMENTE: SchrittMap = {
       [gegGes(`Gewinde M${d}, a) Fall IV, b) ${l(`L_k = ${fmt(L)} mm`)}`, 'a) L<sub>k,min</sub> in mm, b) der Fall'), solo('klemmlaenge', true)],
       [`M${d} heisst: Der Nenndurchmesser d ist ${d} mm. Die Klemmlänge wird immer mit d verglichen. Eine dicke Schraube braucht darum auch eine längere Klemmlänge.`, bild(200, 'Nenndurchmesser der Schraube', (s) => { weg(s, 'M120,60 H180 V140 H120 Z M180,78 H520 V122 H180 Z', { fill: '#fff' }); linie(s, 330, 84, 520, 84, 1.2); linie(s, 330, 116, 520, 116, 1.2); linie(s, 330, 78, 330, 122, 2.4); linie(s, 524, 78, 566, 78, 1.1); linie(s, 524, 122, 566, 122, 1.1); dopp(s, 560, 78, 560, 122); wort(s, 572, 107, `d = ${d}`, 'blau', { 'font-size': 18 }); wort(s, 425, 160, `M${d}`, 'blau', M); })],
       ['a) Fall IV ist am sichersten gegen Losdrehen. Er beginnt bei 5d.', strahl(d, { vier: true })],
-      [`${eq(`L<sub>k,min</sub> = 5 · ${d} mm = ${5 * d} mm`)}.`, mitZeilen(solo('klemmlaenge', true, { z: (g2) => gelb(g2, 'M330,32 V120', 14) }), [`L_k,min = ${5 * d} mm`], { resultat: true })],
+      [`${eq(`L<sub>k,min</sub> = 5 · ${d} mm = ${5 * d} mm`)}.`, mitZeilen(solo('klemmlaenge', true, { z: (g2) => gelb(g2, 'M330,27 V121', 14) }), [`L_k,min = ${5 * d} mm`], { resultat: true })],
       [`b) Rechne die Grenzen in mm: 2d = 2 · ${d} mm = ${2 * d} mm und 5d = ${5 * d} mm.`, strahl(d, { mm: true })],
       [`Trag ${fmt(L)} mm ein: ${g}. Das ist <b>${fall}</b>.`, strahl(d, { mm: true, k: p.k })],
       [`Kontrolle: Teile durch d. ${eq(`${fmt(L)} mm : ${d} mm = ${fmt(p.k, 1)}`)}. Die Klemmlänge ist also ${fmt(p.k, 1)}-mal d. ${p.k < 2 ? 'Das ist weniger als 2.' : p.k < 5 ? 'Das liegt zwischen 2 und 5.' : 'Das ist mehr als 5.'}`, strahl(d, { k: p.k })],
