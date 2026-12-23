@@ -15,15 +15,15 @@ const V = (x: number, d?: number) => `${fmt(x, d)} V`;
 const om = (x: number) => `${fmt(x)} Ω`;
 const sum = (a: number[]) => a.reduce((s, x) => s + x, 0);
 
-// ---------- r29: Messprotokoll ohne Strom, ein Widerstand ist gealtert ----------
+// ---------- r29: Spannungen gegen Minus ohne Strom, ein Widerstand ist gealtert (anders als al2: Teilspannungen zuerst bilden) ----------
 type R29 = { U: number; nenn: number[]; k: number; ist: number };
 /** Alle Teilspannungen und Ströme. I in A. */
 const w29 = (p: R29) => {
   const r = p.nenn.map((x, i) => (i === p.k ? p.ist : x)), I = p.U / sum(r);
-  return { r, I, u: r.map((x) => x * I), soll: p.U / sum(p.nenn) };
+  return { r, I, u: r.map((x) => x * I), gegen: r.map((_, i) => sum(r.slice(i)) * I), soll: p.U / sum(p.nenn) };
 };
 const T29: Task = task<R29>({
-  id: 'r29', karte: 'teil', stufe: 2, familie: 'fehler', title: 'Messprotokoll: Welcher Widerstand ist defekt?', src: 'Kreativ · Fehlersuche mit Messwerten',
+  id: 'r29', karte: 'teil', stufe: 2, familie: 'fehler', title: 'Alles gegen Minus gemessen: Wo ist der Defekt?', src: 'Kreativ · Fehlersuche mit Messwerten',
   gen: erst<R29>({ U: 24, nenn: [100, 220, 180, 150], k: 2, ist: 330 }, () => {
     const s = pick([
       { U: 24, gut: [100, 220, 150], nenn: 180, ist: 330 },
@@ -34,9 +34,9 @@ const T29: Task = task<R29>({
     const nenn = mischen([...s.gut, s.nenn]);
     return { U: s.U, nenn, k: nenn.indexOf(s.nenn), ist: s.ist };
   }),
-  text: (p) => `Vier Widerstände liegen in Reihe an ${l('U = ' + V(p.U))}. Einer wurde zu heiss. Sein Widerstand ist jetzt grösser als der aufgedruckte Wert. Das Amperemeter fehlt. Du hast nur ein Voltmeter und misst jede Teilspannung.` +
-    tab(['', 'Aufdruck R', 'gemessen U'], p.nenn.map((r, i) => [`R${i + 1}`, om(r), V(w29(p).u[i])])) +
-    `a) Welcher Widerstand ist defekt? b) Welcher Strom ${m('I')} fliesst? c) Wie gross ist der defekte Widerstand jetzt? d) Welcher Strom fliesst nach der Reparatur, wenn alle Werte wieder stimmen?`,
+  text: (p) => `Vier Widerstände liegen in Reihe an ${l('U = ' + V(p.U))}. Einer wurde zu heiss. Sein Widerstand ist jetzt grösser als der aufgedruckte Wert. Aufgedruckt ist: ${p.nenn.map((r, i) => `R${i + 1} = ${om(r)}`).join(', ')}. Am Pluspol kommt zuerst R1, am Minuspol zuletzt R4. Du hast nur ein Voltmeter. Seine schwarze Leitung bleibt am Minuspol. Mit der roten gehst du von Punkt zu Punkt.` +
+    tab(['Messpunkt', 'U gegen Minus'], w29(p).gegen.map((u, i) => [i ? `zwischen R${i} und R${i + 1}` : 'vor R1', V(u)])) +
+    `Mach zuerst eine Skizze. a) Welcher Widerstand ist defekt? b) Welcher Strom ${m('I')} fliesst? c) Wie gross ist der defekte Widerstand jetzt? d) Welcher Strom fliesst nach der Reparatur, wenn alle Werte wieder stimmen?`,
   asks: (p) => {
     const w = w29(p);
     return [
@@ -53,18 +53,20 @@ const T29: Task = task<R29>({
       { ask: 1, v: (1000 * w.u[p.k]) / p.nenn[p.k], msg: 'Das ist der Wert mit dem defekten Widerstand. Sein Aufdruck stimmt nicht mehr.' },
       { ask: 2, v: p.nenn[p.k], msg: 'Das ist der Aufdruck. Rechne mit der gemessenen Spannung und dem Strom aus b).' },
       { ask: 2, v: p.U / w.I, msg: 'Das ist der Ersatzwiderstand von allen vier. Am defekten liegt nur seine Teilspannung.' },
+      ...(p.k > 0 && p.k < 3 ? [{ ask: 2, v: w.gegen[p.k] / w.I, msg: 'Das ist die Spannung vom Messpunkt bis Minus. Am Widerstand liegt nur der Unterschied zwischen den Punkten davor und danach.' }] : []),
       { ask: 3, v: 1000 * w.I, msg: 'Das ist der Strom von jetzt. Nach der Reparatur ist R kleiner, also I grösser.' },
     ];
   },
   tipps: () => [
-    'In Reihe fliesst durch alle Widerstände derselbe Strom.',
-    'Rechne in jeder Zeile U : R. Drei Resultate sind gleich, eines passt nicht.',
-    'c) R = U : I mit dem Strom der guten Zeilen. d) Alle Aufdrucke addieren, dann I = U : R.',
+    'Jeder Messwert ist die Spannung von diesem Punkt bis Minus. An einem Widerstand liegt der Unterschied zwischen dem Punkt davor und dem Punkt danach.',
+    'In Reihe fliesst durch alle Widerstände derselbe Strom. Rechne für jeden Teilspannung : Aufdruck. Drei Resultate sind gleich, eines passt nicht.',
+    'c) R = U : I mit der Teilspannung und dem Strom der guten Widerstände. d) Alle Aufdrucke addieren, dann I = U : R.',
   ],
   loesung: (p) => {
     const w = w29(p), I = fmt(1000 * w.I);
     return [
       `Formel ohne Zahlen: ${eq(m('I') + ' = ' + f('U1') + ' : R1 = ' + f('U2') + ' : R2')}`,
+      `Teilspannung = Punkt davor − Punkt danach: ${p.nenn.map((_, i) => eq(`${f(`U${i + 1}`)} = ${fmt(w.gegen[i])} − ${fmt(w.gegen[i + 1] ?? 0)} = ${f(V(w.u[i]))}`)).join(', ')}`,
       tab(['', 'U : R', 'I'], p.nenn.map((r, i) => [`R${i + 1}`, `${V(w.u[i])} : ${om(r)}`, i === p.k ? `<b>${fmt((1000 * w.u[i]) / r)} mA</b>` : `${fmt((1000 * w.u[i]) / r)} mA`])),
       `a) In Reihe ist der Strom überall gleich. Nur <b>R${p.k + 1}</b> passt nicht. Sein Aufdruck stimmt nicht mehr.`,
       `b) Aus den drei guten Zeilen: ${eq(m(`I = ${I} mA`))}`,

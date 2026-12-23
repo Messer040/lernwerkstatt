@@ -27,8 +27,8 @@ const SOLL: Record<string, Record<string, (number | string)[]>> = {
   },
   teiler: {
     st15: [2, '2 kΩ', 8],
-    st16: ['Kurve A', 4, 0.33333, 1, '0 % und 100 %'],
-    st17: [2.5, 0.65217, '50 °C', '5 V, die volle Spannung'],
+    st16: [40, 50, 0.33333, 1, '0 % und 100 %'],
+    st17: [2.5, 4.34783, '50 °C', '0 V, gar keine Spannung'],
     st18: [40, 0.49, 6.9321, 0.64915, 'Sie bleibt am gleichen Ort'],
   },
   masche: {

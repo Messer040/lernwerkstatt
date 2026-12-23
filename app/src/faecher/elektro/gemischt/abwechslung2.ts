@@ -14,8 +14,8 @@ const V = (x: number) => `${fmt(x)} V`;
 const om = (x: number) => `${fmt(x)} Ω`;
 const mA = (x: number) => `${fmt(1000 * x)} mA`;
 
-// ---------- gm33: drei Leiterplatten, drei Fehler ----------
-/** f = Fehlernummern der drei Platten: 0 R_2 offen, 1 R_3 offen, 2 R_2 kurzgeschlossen, 3 R_1 offen. */
+// ---------- gm33: Störungsprotokoll einer Schaltschrankheizung (al12 prüft dieselben Fehler ohne Spannung mit dem Ohmmeter) ----------
+/** f = Fehlernummern der drei Störungen: 0 R_2 offen, 1 R_3 offen, 2 R_2 kurzgeschlossen, 3 R_1 offen. */
 type G33 = { U: number; a: number; b: number; c: number; f: number[] };
 const FEHLER33 = ['R_2 ist unterbrochen', 'R_3 ist unterbrochen', 'R_2 ist kurzgeschlossen', 'R_1 ist unterbrochen'];
 const m33 = (p: G33, f?: number) => {
@@ -24,18 +24,18 @@ const m33 = (p: G33, f?: number) => {
   return { U1: p.a * I, U23: r * I, I };
 };
 const T33: Task = task<G33>({
-  id: 'gm33', karte: 'zweig', stufe: 3, familie: 'fehler', title: 'Drei Leiterplatten, drei Fehler', src: 'Kreativ · Fehlersuche mit Messwerten',
+  id: 'gm33', karte: 'zweig', stufe: 3, familie: 'fehler', title: 'Schaltschrankheizung: drei Störungen in einem Jahr', src: 'Kreativ · Fehlersuche mit Messwerten',
   gen: erst<G33>({ U: 24, a: 100, b: 150, c: 300, f: [2, 0, 3] }, () => {
     const [U, a, b, c] = pick([[24, 100, 150, 300], [12, 50, 75, 150], [24, 200, 300, 600], [24, 60, 120, 240], [24, 100, 300, 600]]);
     return { U, a, b, c, f: mischen([0, 1, 2, 3]).slice(0, 3) };
   }),
-  text: (p) => `Auf jeder Leiterplatte liegt R_1 = ${om(p.a)} in Reihe zu einer Gruppe aus R_2 = ${om(p.b)} und R_3 = ${om(p.c)} parallel. Die Speisung ist ${sp('U = ' + V(p.U))}. Drei Platten sind defekt. Auf jeder ist genau ein Fehler. Du misst die Spannung ${sp('U_1')} an R_1, die Spannung ${sp('U_23')} an der Gruppe und den Gesamtstrom ${st('I')}.` +
-    tab(['Platte', 'U_1', 'U_23', 'I'], p.f.map((f, i) => { const m = m33(p, f); return ['ABC'[i], V(m.U1), V(m.U23), mA(m.I)]; })) +
-    'Zeichne zuerst den Schaltplan. a) Welche Spannung U_1 misst man auf einer guten Platte? b) bis d) Welcher Fehler steckt in Platte A, B und C?',
+  text: (p) => `Eine kleine Heizung hält einen Schaltschrank trocken. In ihr liegt R_1 = ${om(p.a)} in Reihe zu einer Gruppe aus R_2 = ${om(p.b)} und R_3 = ${om(p.c)} parallel. Die Speisung ist ${sp('U = ' + V(p.U))}. In einem Jahr gab es drei Störungen. Jedes Mal war genau ein Widerstand defekt und wurde danach ersetzt. Der Unterhalt hat bei jeder Störung unter Spannung gemessen: die Spannung ${sp('U_1')} an R_1, die Spannung ${sp('U_23')} an der Gruppe und den Gesamtstrom ${st('I')}.` +
+    tab(['Störung', 'U_1', 'U_23', 'I'], p.f.map((f, i) => { const m = m33(p, f); return [`${i + 1}`, V(m.U1), V(m.U23), mA(m.I)]; })) +
+    'Zeichne zuerst den Schaltplan. a) Welche Spannung U_1 misst man, wenn alles in Ordnung ist? b) bis d) Was war bei Störung 1, 2 und 3 defekt?',
   asks: (p) => [
     { k: 'a) U_1 gut', unit: 'V', v: m33(p).U1 },
     ...p.f.map((f, i) => ({
-      kind: 'choice' as const, k: `${'bcd'[i]}) Platte ${'ABC'[i]}`, opts: FEHLER33, a: f,
+      kind: 'choice' as const, k: `${'bcd'[i]}) Störung ${i + 1}`, opts: FEHLER33, a: f,
       why: FEHLER33.map((_, j) => { if (j === f) return undefined; const m = m33(p, j); return `Dann wäre U_1 = ${V(m.U1)}, U_23 = ${V(m.U23)} und I = ${mA(m.I)}.`; }),
     })),
   ],
@@ -57,13 +57,13 @@ const T33: Task = task<G33>({
       `Formel ohne Zahlen: ${eq(`${sp('U_1')} = ${sp('U')} · R_1 : (R_1 + R_23)`)}`,
       `a) ${eq(`${ev('R_23')} = ${om(p.b)} · ${om(p.c)} : (${om(p.b)} + ${om(p.c)}) = ${ev(om(r))}`)}, ${eq(`${sp('U_1')} = ${V(p.U)} · ${om(p.a)} : ${om(p.a + r)} = ${sp(V(g.U1))}`)}`,
       'Bei Fehler R_2 unterbrochen bleibt in der Gruppe nur R_3, bei R_3 unterbrochen nur R_2, beim Kurzschluss 0 Ω. Damit gerechnet:' + tab(['Fehler', 'U_1', 'I'], FEHLER33.map((t, j) => { const m = m33(p, j); return [t.replace(' ist', ''), V(m.U1), mA(m.I)]; })),
-      ...p.f.map((f, i) => `${'bcd'[i]}) Platte ${'ABC'[i]}: <b>${FEHLER33[f]}</b>`),
+      ...p.f.map((f, i) => `${'bcd'[i]}) Störung ${i + 1}: <b>${FEHLER33[f]}</b>`),
       'Achtung: Bei «R_1 unterbrochen» und bei «R_2 kurzgeschlossen» ist U_1 = U. Erst der Strom zeigt den Unterschied: 0 mA oder viel Strom.',
     ];
   },
   loesungsbild: (p) => {
     const g = m33(p);
-    return schaltung(S(R('R_1', p.a, { u: `U_1 = ${V(g.U1)}` }), { ...P(R('R_2', p.b), R('R_3', p.c)), u: `U_23 = ${V(g.U23)}` }), { U: `U = ${V(p.U)}`, I: mA(g.I), titel: 'Gute Leiterplatte' });
+    return schaltung(S(R('R_1', p.a, { u: `U_1 = ${V(g.U1)}` }), { ...P(R('R_2', p.b), R('R_3', p.c)), u: `U_23 = ${V(g.U23)}` }), { U: `U = ${V(p.U)}`, I: mA(g.I), titel: 'Heizung ohne Fehler' });
   },
 });
 

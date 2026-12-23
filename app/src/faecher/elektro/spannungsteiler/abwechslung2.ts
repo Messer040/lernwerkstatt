@@ -70,7 +70,7 @@ const T15: Task = task<S15>({
   loesungsbild: (p) => teiler({ U: `U = ${V(p.U)}`, R1: kO(p.r1), R2: kO(p.r2), RL: kO(p.rl[p.z]), U2: `U2L = ${V(w15(p).u[p.z])}`, pol: true }),
 });
 
-// ---------- st16: Potentiometer mit und ohne Last, R_L aus dem Diagramm ----------
+// ---------- st16: Potentiometer für eine gewünschte Spannung einstellen, R_L aus dem Diagramm (al14 liest nur ab) ----------
 /** q = RL : R. Bei 50 % liegt U2L genau auf dem Gitter. A = Gerade, wenn gerade = true. */
 type S16 = { U: number; q: number; R: number; gerade: boolean; o: number[][] };
 const u16 = (p: S16, x: number) => (p.U * x) / (1 + (x * (1 - x)) / p.q);
@@ -82,22 +82,22 @@ const bild16 = (p: S16, loes: boolean) => {
       { pts: [[0, 0], [100, p.U]], farbe: loes ? C.GRAU : C.INK, name: nam[0], nx: 26, ny: p.U * 0.32 },
       { pts: Array.from({ length: 101 }, (_, i) => [i, u16(p, i / 100)] as [number, number]), farbe: loes ? C.F : C.INK, name: nam[1], nx: 74, ny: u16(p, 0.7) - p.U * 0.06 },
     ],
-    punkte: loes ? [{ x: 50, y: p.U / 2, lot: true }, { x: 50, y: u16(p, 0.5), lot: true }] : [],
+    punkte: loes ? [{ x: (100 * u16(p, 0.5)) / p.U, y: u16(p, 0.5), lot: true }, { x: 50, y: u16(p, 0.5), lot: true }] : [],
   });
 };
 const T16: Task = task<S16>({
-  id: 'st16', karte: 'belastet', stufe: 3, familie: 'umgekehrt', title: 'Potentiometer: Last aus dem Diagramm bestimmen', src: 'Kreativ · Diagramm umgekehrt',
+  id: 'st16', karte: 'belastet', stufe: 3, familie: 'umgekehrt', title: 'Potentiometer einstellen: ohne Last und mit Last', src: 'Kreativ · Diagramm umgekehrt',
   gen: erst<S16>({ U: 10, q: 1, R: 1, gerade: false, o: [[2, 0, 3, 1]] }, () => {
     const [U, q] = pick([[10, 1], [12, 0.5], [12, 0.25], [24, 0.5], [24, 0.25]]);
     return { U, q, R: pick([1, 2, 10]), gerade: pick([true, false]), o: ord(4) };
   }),
   draw: (p) => bild16(p, false),
-  text: (p) => `Ein Potentiometer mit R = ${kO(p.R)} liegt an ${l('U = ' + V(p.U))}. Du schiebst den Schleifer von unten (0 %) nach oben (100 %) und misst die Spannung zwischen Schleifer und unterem Anschluss. Eine Messreihe ist ohne Last, eine mit der Last RL. a) Welche Kurve ist mit Last? b) Lies die Spannung mit Last bei 50 % ab. c) Wie gross ist dort der Ersatzwiderstand R2L von unterem Teil und Last? d) Wie gross ist RL? e) Wo sind beide Kurven gleich?`,
+  text: (p) => `Ein Potentiometer mit R = ${kO(p.R)} liegt an ${l('U = ' + V(p.U))}. Du schiebst den Schleifer von unten (0 %) nach oben (100 %) und misst die Spannung zwischen Schleifer und unterem Anschluss. Eine Messreihe ist ohne Last, eine mit der Last RL. Die Last braucht genau ${f(V(u16(p, 0.5)))}. a) Bei welcher Stellung hättest du diese Spannung ohne Last? b) Welche Stellung braucht es mit Last? c) Wie gross ist in Stellung b) der Ersatzwiderstand R2L von unterem Teil und Last? d) Wie gross ist RL? e) Wo sind beide Kurven gleich?`,
   asks: (p) => {
-    const u = u16(p, 0.5), h = p.R / 2, rl = p.q * p.R, mit = p.gerade ? 1 : 0;
+    const u = u16(p, 0.5), h = p.R / 2, rl = p.q * p.R;
     return [
-      { kind: 'choice', k: 'a) mit Last', opts: ['Kurve A', 'Kurve B'], a: mit, why: [0, 1].map((i) => (i === mit ? undefined : 'Das ist die Gerade. Ohne Last ist U2 = Anteil · U. Mit Last sinkt die Spannung darunter.')) },
-      { k: 'b) U2L bei 50 %', unit: 'V', v: u, tol: 0.03 },
+      { k: 'a) ohne Last', unit: '%', v: (100 * u) / p.U, tol: 0.04 },
+      { k: 'b) mit Last', unit: '%', v: 50, tol: 0.03 },
       { k: 'c) R2L', unit: 'kΩ', v: par(h, rl), tol: 0.03, d: 3 },
       { k: 'd) RL', unit: 'kΩ', v: rl, tol: 0.05 },
       W('e) gleich bei', p.o[0], '0 % und 100 %', [
@@ -110,7 +110,8 @@ const T16: Task = task<S16>({
   fehler: (p) => {
     const u = u16(p, 0.5), h = p.R / 2;
     return [
-      { ask: 1, v: p.U / 2, msg: 'Das ist der Wert ohne Last. Lies die untere Kurve ab.' },
+      { ask: 0, v: 50, msg: 'Das ist die Kurve mit Last. Ohne Last ist die Kennlinie eine Gerade.' },
+      { ask: 1, v: (100 * u) / p.U, msg: 'Das ist die Gerade, also ohne Last. Mit Last sinkt die Spannung. Du musst weiter nach oben schieben.' },
       { ask: 2, v: h, msg: 'Das ist nur der untere Teil. Die Last liegt parallel dazu.' },
       { ask: 2, v: (h * (p.U - u)) / u, msg: 'Verhältnis verkehrt: R2L : R1 = U2L : (U − U2L).' },
       { ask: 2, v: (p.R * u) / (p.U - u), msg: 'Oben liegt nur die Hälfte: R1 = R : 2.' },
@@ -118,17 +119,17 @@ const T16: Task = task<S16>({
     ];
   },
   tipps: () => [
-    'Ohne Last ist die Kennlinie eine Gerade. Die Last zieht die Spannung nach unten.',
-    'Bei 50 % sind R1 und R2 je die Hälfte von R. Verhältnis: R2L : R1 = U2L : (U − U2L).',
+    'Zieh bei der gewünschten Spannung eine waagrechte Linie. Ohne Last ist die Kennlinie eine Gerade, die Last zieht die Spannung nach unten.',
+    'In Stellung b) sind R1 und R2 je die Hälfte von R. Verhältnis: R2L : R1 = U2L : (U − U2L).',
     'R2L ist R2 parallel RL. Also 1 : RL = 1 : R2L − 1 : R2.',
   ],
   loesung: (p) => {
-    const u = u16(p, 0.5), h = p.R / 2, rl = p.q * p.R, g = par(h, rl), mit = p.gerade ? 'B' : 'A';
+    const u = u16(p, 0.5), h = p.R / 2, rl = p.q * p.R, g = par(h, rl), [ohne, mit] = p.gerade ? ['A', 'B'] : ['B', 'A'];
     return [
       `Formel ohne Zahlen: ${eq(`R2L = R1 · ${f('U2L')} : (${l('U')} − ${f('U2L')})`)} und ${eq('1 : RL = 1 : R2L − 1 : R2')}`,
-      `a) Die gekrümmte Kurve ist mit Last: <b>Kurve ${mit}</b>.`,
-      `b) Bei 50 % abgelesen: ${eq(f(`U2L = ${V(u)}`))}, ohne Last wären es ${V(p.U / 2)}.`,
-      `c) In der Mitte sind R1 und R2 gleich: ${eq(`${kO(p.R)} : 2 = ${kO(h)}`)}. ${eq(`R2L = ${kO(h)} · ${V(u)} : ${V(p.U - u)} = <b>${fmt(g, 3)} kΩ</b>`)}`,
+      `a) Ohne Last gilt die Gerade (Kurve ${ohne}). Bei ${V(u)} liest man <b>${fmt((100 * u) / p.U)} %</b>. Kontrolle: ${eq(`${V(u)} : ${V(p.U)} = ${fmt(u / p.U)}`)}`,
+      `b) Mit Last gilt die gekrümmte Kurve ${mit}. Bei ${V(u)} liest man <b>50 %</b>. Die Last zieht die Spannung hinunter, also muss der Schleifer höher stehen.`,
+      `c) Bei 50 % sind R1 und R2 gleich: ${eq(`${kO(p.R)} : 2 = ${kO(h)}`)}. ${eq(`R2L = ${kO(h)} · ${V(u)} : ${V(p.U - u)} = <b>${fmt(g, 3)} kΩ</b>`)}`,
       `d) ${eq(`1 : RL = 1 : ${fmt(g, 3)} kΩ − 1 : ${fmt(h)} kΩ`)} → ${eq(`RL = <b>${fmt(rl)} kΩ</b>`)}`,
       'e) Bei <b>0 % und 100 %</b>. Ganz unten ist die Last kurzgeschlossen (0 V). Ganz oben liegt sie direkt an U.',
     ];
@@ -136,49 +137,50 @@ const T16: Task = task<S16>({
   loesungsbild: (p) => bild16(p, true),
 });
 
-// ---------- st17: Temperaturfühler im Spannungsteiler, Wertetabelle ----------
+// ---------- st17: Heissleiter OBEN im Spannungsteiler, Wertetabelle (al18: unten, mit Kennlinie) ----------
 /** Werte eines NTC-Fühlers (Beispielwerte der Aufgabe) in kΩ. */
 const NTC: [number, number][] = [[0, 33], [25, 10], [50, 3.6], [75, 1.5]];
-type S17 = { U: number; R1: number; k: number; o: number[][] };
-const u17 = (p: S17, i: number) => (p.U * NTC[i][1]) / (p.R1 + NTC[i][1]);
+/** R2 = fester Widerstand unten in kΩ. */
+type S17 = { U: number; R2: number; k: number; o: number[][] };
+const u17 = (p: S17, i: number) => (p.U * p.R2) / (p.R2 + NTC[i][1]);
 const T17: Task = task<S17>({
-  id: 'st17', karte: 'unbelastet', stufe: 2, familie: 'kette', title: 'Temperaturfühler am Spannungsteiler', src: 'Kreativ · Schaltplan selbst zeichnen, Wertetabelle',
-  gen: erst<S17>({ U: 5, R1: 10, k: 2, o: [[1, 0, 2, 3], [2, 0, 1]] }, () => ({ U: pick([5, 10, 3.3]), R1: pick([10, 4.7]), k: pick([0, 2]), o: ord(4, 3) })),
-  text: (p) => `Eine Steuerung überwacht die Temperatur eines Motors. Dafür liegen zwei Bauteile in Reihe an ${l('U = ' + V(p.U))}: oben am Pluspol ein fester Widerstand R1 = ${kO(p.R1)}, unten am Minuspol ein Heissleiter (NTC). Beim Heissleiter sinkt der Widerstand, wenn er warm wird. Die Steuerung misst die Spannung ${f('U2')} am Heissleiter. Sie braucht dafür fast keinen Strom. Werte des Heissleiters:` +
-    tab(['Temperatur', 'R2'], NTC.map(([t, r]) => [`${t} °C`, kO(r)])) +
+  id: 'st17', karte: 'unbelastet', stufe: 2, familie: 'kette', title: 'Motor wird warm: Spannung soll steigen', src: 'Kreativ · Schaltplan selbst zeichnen, Wertetabelle',
+  gen: erst<S17>({ U: 5, R2: 10, k: 2, o: [[1, 0, 2, 3], [2, 0, 1]] }, () => ({ U: pick([5, 10, 3.3]), R2: pick([10, 4.7]), k: pick([0, 2]), o: ord(4, 3) })),
+  text: (p) => `Eine Steuerung überwacht die Temperatur eines Motors. Die gemessene Spannung soll steigen, wenn der Motor warm wird. Darum liegt der Heissleiter (NTC) R1 oben am Pluspol. Beim Heissleiter sinkt der Widerstand, wenn er warm wird. Unten am Minuspol liegt in Reihe dazu ein fester Widerstand R2 = ${kO(p.R2)}. Der Teiler hängt an ${l('U = ' + V(p.U))}. Die Steuerung misst die Spannung ${f('U2')} am festen Widerstand R2. Sie braucht dafür fast keinen Strom. Werte des Heissleiters:` +
+    tab(['Temperatur', 'R1'], NTC.map(([t, r]) => [`${t} °C`, kO(r)])) +
     `Zeichne zuerst den Schaltplan mit dem Abgriff. a) ${f('U2')} bei 25 °C? b) ${f('U2')} bei 75 °C? c) Die Steuerung misst ${f(V(u17(p, p.k)))}. Wie warm ist der Motor? d) Das Kabel zum Heissleiter bricht. Welche Spannung misst die Steuerung?`,
   asks: (p) => [
     { k: 'a) U2 bei 25 °C', unit: 'V', v: u17(p, 1) },
     { k: 'b) U2 bei 75 °C', unit: 'V', v: u17(p, 3) },
     W('c) Temperatur', p.o[0], `${NTC[p.k][0]} °C`, [0, 1, 2, 3].filter((i) => i !== p.k).map((i) => [`${NTC[i][0]} °C`, `Bei ${NTC[i][0]} °C hat der Heissleiter ${kO(NTC[i][1])}. Das gibt ${V(u17(p, i))}.`] as [string, string])),
-    W('d) Kabelbruch', p.o[1], `${V(p.U)}, die volle Spannung`, [
-      ['0 V, gar keine Spannung', 'Das wäre bei einem Kurzschluss im Heissleiter. Beim Bruch fliesst kein Strom, an R1 fällt nichts ab. Der Abgriff liegt dann auf Plus.'],
-      [`${V(p.U / 2)}, die halbe Spannung`, 'Halb und halb gilt nur bei R1 = R2. Beim Bruch ist R2 unendlich gross.'],
+    W('d) Kabelbruch', p.o[1], '0 V, gar keine Spannung', [
+      [`${V(p.U)}, die volle Spannung`, 'Das wäre bei einem Kurzschluss im Heissleiter. Beim Bruch hat der Abgriff keine Verbindung mehr zu Plus.'],
+      [`${V(p.U / 2)}, die halbe Spannung`, 'Halb und halb gilt nur bei R1 = R2. Beim Bruch ist R1 unendlich gross.'],
     ]),
   ],
   fehler: (p) => [
-    { ask: 0, v: p.U - u17(p, 1), msg: 'Das ist die Spannung an R1. Gefragt ist die am Heissleiter.' },
-    { ask: 1, v: p.U - u17(p, 3), msg: 'Das ist die Spannung an R1. Gefragt ist die am Heissleiter.' },
-    { ask: 0, v: (p.U * NTC[1][1]) / p.R1, msg: 'Teile durch die Summe R1 + R2, nicht nur durch R1.' },
-    { ask: 1, v: u17(p, 1) / 3, msg: 'Die Spannung ist nicht umgekehrt proportional zur Temperatur. Nimm R2 bei 75 °C aus der Tabelle.' },
+    { ask: 0, v: p.U - u17(p, 1), msg: 'Das ist die Spannung am Heissleiter. Gefragt ist die an R2.' },
+    { ask: 1, v: p.U - u17(p, 3), msg: 'Das ist die Spannung am Heissleiter. Gefragt ist die an R2.' },
+    { ask: 0, v: (p.U * p.R2) / NTC[1][1], msg: 'Teile durch die Summe R1 + R2, nicht nur durch R1.' },
+    { ask: 1, v: u17(p, 1) * 3, msg: 'Die Spannung ist nicht proportional zur Temperatur. Nimm R1 bei 75 °C aus der Tabelle.' },
   ],
   tipps: () => [
-    'Schaltplan: Plus, R1, Abgriff, Heissleiter, Minus. Das ist ein unbelasteter Spannungsteiler.',
-    'U2 = U · R2 : (R1 + R2). R2 liest du in der Tabelle.',
+    'Schaltplan: Plus, Heissleiter R1, Abgriff, R2, Minus. Das ist ein unbelasteter Spannungsteiler.',
+    'U2 = U · R2 : (R1 + R2). R1 liest du in der Tabelle.',
     'c) Suche die Temperatur, bei der die Formel genau diese Spannung gibt. d) Bei einem Bruch fliesst kein Strom.',
   ],
   loesung: (p) => {
-    const z = (i: number) => eq(`${f('U2')} = ${V(p.U)} · ${kO(NTC[i][1])} : (${kO(p.R1)} + ${kO(NTC[i][1])}) = ${f(V(u17(p, i)))}`);
+    const z = (i: number) => eq(`${f('U2')} = ${V(p.U)} · ${kO(p.R2)} : (${kO(NTC[i][1])} + ${kO(p.R2)}) = ${f(V(u17(p, i)))}`);
     return [
       `Formel ohne Zahlen: ${eq(`${f('U2')} = ${l('U')} · R2 : (R1 + R2)`)}`,
-      `a) Bei 25 °C ist R2 = 10 kΩ: ${z(1)}`,
-      `b) Bei 75 °C ist R2 = 1,5 kΩ: ${z(3)}`,
-      `c) Umgekehrt: ${eq(`R2 = R1 · ${f('U2')} : (${l('U')} − ${f('U2')}) = ${kO(p.R1)} · ${V(u17(p, p.k))} : ${V(p.U - u17(p, p.k))} = ${kO(NTC[p.k][1])}`)}. In der Tabelle: <b>${NTC[p.k][0]} °C</b>.`,
-      `d) Kein Strom, also keine Spannung an R1. Am Abgriff liegt die <b>volle Spannung ${V(p.U)}</b>.`,
-      'Gut für die Steuerung: Zwischen 0 °C und 75 °C misst sie nie die volle Spannung. Kommt sie trotzdem, ist das Kabel gebrochen.',
+      `a) Bei 25 °C ist R1 = 10 kΩ: ${z(1)}`,
+      `b) Bei 75 °C ist R1 = 1,5 kΩ: ${z(3)}`,
+      `c) Umgekehrt: ${eq(`R1 = R2 · (${l('U')} − ${f('U2')}) : ${f('U2')} = ${kO(p.R2)} · ${V(p.U - u17(p, p.k))} : ${V(u17(p, p.k))} = ${kO(NTC[p.k][1])}`)}. In der Tabelle: <b>${NTC[p.k][0]} °C</b>.`,
+      'd) Kein Strom, also keine Spannung an R2. Die Steuerung misst <b>0 V</b>.',
+      'Gut für die Steuerung: Zwischen 0 °C und 75 °C misst sie nie 0 V. Kommen trotzdem 0 V, ist das Kabel gebrochen.',
     ];
   },
-  loesungsbild: (p) => teiler({ U: `U = ${V(p.U)}`, R1: kO(p.R1), R2: '10 kΩ', U2: `U2 = ${V(u17(p, 1))}`, U1: `U1 = ${V(p.U - u17(p, 1))}`, pol: true }),
+  loesungsbild: (p) => teiler({ U: `U = ${V(p.U)}`, R1: '10 kΩ', R2: kO(p.R2), U2: `U2 = ${V(u17(p, 1))}`, U1: `U1 = ${V(p.U - u17(p, 1))}`, pol: true }),
 });
 
 // ---------- st18: Schleifdraht auf dem Lineal, ρ aus dem Tabellenbuch ----------
