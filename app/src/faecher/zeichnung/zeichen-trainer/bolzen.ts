@@ -60,7 +60,7 @@ export const BOLZEN: Task[] = [
           { n: 'Gabel gegengleich schraffiert', w: 'Gabel und Lasche berühren sich. Darum verschiedene Richtungen. Beide Wangen gehören zur Gabel, also gleich.', h: [[-(A + B) / 2, -g], [(A + B) / 2, -g], [0, f + 5]], hg: 'B', nicht: 'A' },
         ],
         leer: [[0, r / 2], [0, -r / 2], [0, u + 2]], leerT: 'Bolzen oder Spalt schraffiert. Einen Bolzen schneidet man längs nicht.',
-        beleg: { art: 'buch', text: 'Bolzenverbindungen, Gelenk mit Presspassung (KRBK 2, Kap. 5.1.4). Bauteil und Masse sind eigene. Vereinfacht: ohne Fasen.' },
+        beleg: { art: 'buch', text: 'Bolzenverbindungen als Gelenk (KRBK 2, Kap. 5.1.4). Bauteil und Masse sind eigene. Vereinfacht: ohne Fasen.' },
       };
     },
   }),
@@ -116,7 +116,7 @@ export const BOLZEN: Task[] = [
       { d: 20, l: 70, dk: 30, k: 5, le: 8, dl: 5, d2: 30, h: 4, W: 54, B: 13, o: 26, u: 24, sl: '5×32' },
       { d: 24, l: 75, dk: 36, k: 6, le: 9, dl: 6, d2: 37, h: 4, W: 58, B: 14, o: 30, u: 28, sl: '6,3×36' },
     ],
-    text: ({ d, l, sl }) => `Zeichne die Bolzenverbindung im Schnitt fertig: Bolzen mit Kopf ISO 2341-B-${d}×${l}, Scheibe ISO 8738-${d}, Splint ISO 1234-${sl}. Der Kopf kommt links an die Gabel. Rechts folgen Scheibe und Splint. Zeichne den Splint vereinfacht als Rechteck. Er steht oben und unten je 6 mm über den Bolzen vor. Fasen und Passungsspiel weglassen.`,
+    text: ({ d, l, sl }) => `Zeichne die Bolzenverbindung im Schnitt fertig: Bolzen mit Kopf ISO 2341-B-${d}×${l}, Scheibe ISO 8738-${d}, Splint ISO 1234-${sl}. Der Kopf liegt links an der Gabel an, die Scheibe rechts. Dann folgt der Splint. Zeichne ihn vereinfacht als Rechteck. Er steht oben und unten je 6 mm über den Bolzen vor. Fasen und Passungsspiel weglassen.`,
     tipps: ({ d, l, le, W }) => [
       'Schalte «Spiegeln» ein. Dann zeichnest du nur die obere Hälfte.',
       'Reihenfolge von links nach rechts: Kopf, Gabel, Scheibe, Splint, Bolzenende.',
@@ -200,7 +200,7 @@ export const BOLZEN: Task[] = [
       ],
       leer: [[0, 8], [0, -8], [-29, 5], [27, 21.5], [15, -30]], leerT: 'Bolzen und Luftspalt bleiben ohne Schraffur. Den Sicherungsring schwärzt man nur auf einer Seite, hier oben.',
       schwarz: [[27, -21.5]],
-      beleg: { art: 'buch', text: 'Axiale Sicherung mit Ring nach DIN 471 (KRBK 2, Kap. 5.1.4; Tabellenbuch S. 279), Bolzen und Kanten im Schnitt nach Tabellenbuch. Die Rolle ist ein eigenes Teil, die Ringmasse sind gerundet.' },
+      beleg: { art: 'buch', text: 'Bolzenverbindungen (KRBK 2, Kap. 5.1.4), Schnittregeln und Masse nach Tabellenbuch. Die Rolle ist ein eigenes Teil. Nut und Ring sind auf ganze mm gerundet.' },
     }),
   }),
   zeichenAufgabe<Stift>({
