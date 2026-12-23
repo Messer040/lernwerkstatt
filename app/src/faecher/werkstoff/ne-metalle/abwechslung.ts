@@ -4,7 +4,7 @@ import { task, type Task } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
-import { blatt, C, el, LB, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { blatt, C, el, kraft, LB, line, massH, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { linien, saeulen } from '../../mathe/diagramme/bilder';
 import { ord, sauber, W } from '../../maschinen/hilfe';
 
@@ -26,6 +26,22 @@ function querschnitte(o: { n: string; d: number; m: string }[]) {
   return s;
 }
 
+/** Runder Zuganker an der Decke mit Last, daneben der Querschnitt. Eigenes Motiv. */
+function anker(o: { d: string; F: string; z: string }) {
+  const s = blatt(320, 'Zuganker an der Decke');
+  s.append(el('rect', { x: 60, y: 24, width: 200, height: 28, fill: ref(s, 'hat') }));
+  line(s, 60, 52, 260, 52, { 'stroke-width': LB.breit });
+  s.append(el('rect', { x: 146, y: 52, width: 28, height: 168, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
+  mittellinie(s, 160, 40, 160, 234);
+  kraft(s, 160, 224, 160, 292, o.F, 176, 284, { 'font-size': 20 });
+  txt(s, 190, 140, o.z, { 'font-size': 20, 'font-weight': 600 });
+  s.append(el('circle', { cx: 450, cy: 120, r: 56, fill: '#fff' }), el('circle', { cx: 450, cy: 120, r: 56, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit }));
+  mittellinie(s, 380, 120, 520, 120); mittellinie(s, 450, 50, 450, 190);
+  massH(s, 394, 506, 226, '', 124, 124);
+  txt(s, 450, 254, o.d, { 'font-size': 20, fill: C.L, 'text-anchor': 'middle' });
+  return s;
+}
+
 // ---------- nm46: Zugstange aus drei Werkstoffen, nur Text ----------
 /** [Name, R_e oder R_p0,2, ρ]. TB S. 139 (bis 16 mm), S. 180 (T6), S. 185 (Stangen 6 … 100 mm), Dichte S. 124–125 */
 export const ZUG46: [string, number, number][] = [['S355', 355, 7.85], ['EN AW-6082 T6', 255, 2.7], ['TiAl6V4', 830, 4.5]];
@@ -34,7 +50,7 @@ export const w46 = (p: P46) => ZUG46.map(([n, R, rho]) => { const S = (p.F * 100
 const NM46: Task = task<P46>({
   id: 'nm46', karte: 'wahl', stufe: 3, familie: 'kette', title: 'Leichtbau: eine Zugstange, drei Werkstoffe', src: 'eigene Aufgabe, Werte nach Tabellenbuch S. 124–125, 139, 180, 185',
   gen: erst<P46>({ F: 40, L: 800, o: ord(3) }, () => ({ F: pick([30, 35, 40, 45]), L: pick([500, 600, 800, 1000]), o: ord(3) })),
-  text: (p) => `Mach zuerst eine Skizze der Zugstange und zeichne Kraft, Länge und Durchmesser ein. Eine runde Zugstange ist ${l(`${p.L} mm`)} lang und trägt ruhend ${f(`${p.F} kN`)}. Die Sicherheit gegen Fliessen ist ν = 1,5. Zur Wahl stehen: S355 (R_e = 355 N/mm², bis ⌀16 mm), Aluminium EN AW-6082 im Zustand T6 (gezogene Rundstange) und die Titanlegierung TiAl6V4 (Rundstange über ⌀6 mm). a) R_p0,2 vom Aluminium (Tabellenbuch, aushärtbare Aluminium-Knetlegierungen)? b) R_p0,2 vom Titan (Tabellenbuch, Titanlegierungen)? c) Nötiger Durchmesser der Aluminiumstange? d) Masse der Aluminiumstange (Dichte wie Aluminium im Tabellenbuch)? e) Welche der drei Stangen ist am leichtesten?`,
+  text: (p) => `Mach zuerst eine Skizze der Zugstange und zeichne Kraft, Länge und Durchmesser ein. Eine runde Zugstange ist ${l(`${p.L} mm`)} lang und trägt ruhend ${f(`${p.F} kN`)}. Die Sicherheit gegen Fliessen ist ν = 1,5. Zur Wahl stehen: S355 (R_e = 355 N/mm², bis ⌀16 mm), Aluminium EN AW-6082 (Al Si1MgMn) im Zustand T6 (gezogene Rundstange) und die Titanlegierung TiAl6V4 (Rundstange über ⌀6 mm). a) R_p0,2 vom Aluminium (Tabellenbuch, aushärtbare Aluminium-Knetlegierungen)? b) R_p0,2 vom Titan (Tabellenbuch, Titanlegierungen)? c) Nötiger Durchmesser der Aluminiumstange? d) Masse der Aluminiumstange (Dichte wie Aluminium im Tabellenbuch)? e) Welche der drei Stangen ist am leichtesten?`,
   asks: (p) => {
     const w = w46(p), g = (i: number) => `${w[i].n}: m = ${fmt(w[i].m, 0)} g. Titan kommt auf ${fmt(w[2].m, 0)} g.`;
     return [
@@ -157,6 +173,7 @@ const NM48: Task = task<P48>({
       'Merke: Zum Werkstoff gehört immer auch der Zustand, und der hängt vom Durchmesser ab.',
     ];
   },
+  loesungsbild: (p) => { const w = w48(p); return anker({ d: `⌀${p.d} mm`, F: `F_zul = ${fmt(w.F, 1)} kN`, z: `CuZn31Si1 ${w.ok ? 'R530' : 'R460'}` }); },
 });
 
 // ---------- nm49: Warmauslagern, Messreihe ----------
@@ -172,7 +189,7 @@ const NM49: Task = task<{ v: number; o: number[][] }>({
   gen: erst({ v: 0, o: ord(3) }, () => ({ v: pick([0, 1, 2]), o: ord(3) })),
   text: (p) => {
     const a = AUSL[p.v];
-    return `Sechs gleiche Proben aus EN AW-6082 sind lösungsgeglüht und abgeschreckt. Sie liegen verschieden lang im warmen Ofen (Warmauslagern). Danach misst du die Zugfestigkeit.${tab(['Zeit in h', 'R_m in N/mm²'], a.t.map((t, i) => [String(t), String(a.R[i])]))}Zeichne die Werte in ein Diagramm (Zeit nach rechts, R_m nach oben) und verbinde sie. a) Nach welcher Zeit ist die Zugfestigkeit am grössten? b) Um wie viele Prozent ist sie dann höher als ohne Auslagern? c) Welches R_m verlangt das Tabellenbuch mindestens für den Zustand T6 (gezogene Rundstange)? d) Wie viele der sechs Proben erreichen diesen Wert? e) Was passiert, wenn die Probe zu lange im Ofen liegt?`;
+    return `Sechs gleiche Proben aus EN AW-6082 (Al Si1MgMn) sind lösungsgeglüht und abgeschreckt. Sie liegen verschieden lang im warmen Ofen (Warmauslagern). Danach misst du die Zugfestigkeit.${tab(['Zeit in h', 'R_m in N/mm²'], a.t.map((t, i) => [String(t), String(a.R[i])]))}Zeichne die Werte in ein Diagramm (Zeit nach rechts, R_m nach oben) und verbinde sie. a) Nach welcher Zeit ist die Zugfestigkeit am grössten? b) Um wie viele Prozent ist sie dann höher als ohne Auslagern? c) Welches R_m verlangt das Tabellenbuch mindestens für den Zustand T6 (gezogene Rundstange)? d) Wie viele der sechs Proben erreichen diesen Wert? e) Was passiert, wenn die Probe zu lange im Ofen liegt?`;
   },
   asks: (p) => {
     const w = w49(p.v);

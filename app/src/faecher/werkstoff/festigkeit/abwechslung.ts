@@ -1,4 +1,4 @@
-// Abwechslung Runde 2 (22.12.2026): Prüfliste mit Dicken-Falle, Kennlinien lesen, Messreihe selbst zeichnen.
+// Abwechslung Runde 2 (22.12.2026): Prüfliste mit Dicken-Falle, Kennlinien lesen, Messreihe selbst zeichnen, T-Schlüssel nur als Text.
 // Basis: Tabellenbuch Metall S. 42 (ν), S. 44 (Biegung, Torsion), S. 46 (W, W_p), S. 139 (R_e nach Erzeugnisdicke). Eigene Aufgaben.
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
@@ -6,8 +6,9 @@ import { fmt, mischen, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { C } from '../../../core/draw/svg';
 import { linien, type Kurve } from '../../mathe/diagramme/bilder';
-import { sauber } from '../../maschinen/hilfe';
+import { ord, sauber, W } from '../../maschinen/hilfe';
 import * as B from './bilder';
+import { tSchluessel } from './bilder-abwechslung';
 
 const FOZ = 'Formel ohne Zahlen: ';
 const kreis = (d: number) => (Math.PI * d * d) / 4;
@@ -54,6 +55,7 @@ const F51: Task = task<P51>({
       { ask: 1, v: w.Re1, msg: 'Das ist die Spalte bis 16 mm. Dickere Stangen haben eine kleinere Streckgrenze.' },
       { ask: 3, v: w.x.F / w.x.S, msg: 'F zuerst in N umrechnen: 1 kN = 1000 N.' },
       { ask: 3, v: w.x.sg / 4, msg: 'Du hast S = π · d² genommen. Es fehlt : 4.' },
+      { ask: 4, v: (w.Re1 * w.x.S) / NU / 1000, msg: `Du hast mit R_e = ${w.Re1} N/mm² gerechnet. Diese Stange ist dicker als 16 mm.` },
       { ask: 4, v: (w.x.Re * w.x.S) / 1000, msg: 'Das wäre ohne Sicherheit. Teile R_e zuerst durch ν = 1,5.' },
     ];
   },
@@ -182,4 +184,57 @@ const F53: Task = task<P53>({
   },
 });
 
-export const ABWECHSLUNG: Task[] = sauber([F51, F52, F53]);
+// ---------- f54: T-Schlüssel, nur Text: Torsion im Schaft, Biegung im Quergriff ----------
+/** [Stahl, R_e bis 16 mm, R_e über 16 bis 40 mm] TB S. 139; τ_tF = 0,7 · R_e, σ_bF = 1,2 · R_e nach TB S. 42 */
+const STAHL54: [string, number, number, number[]][] = [['S355JR', 355, 345, [12, 14]], ['S275JR', 275, 265, [14, 16]], ['S235JR', 235, 225, [14, 16]]];
+type P54 = { w: number; d: number; L: number; F: number; o: number[][] };
+export const w54 = (p: P54) => {
+  const [stahl, Re, Re2] = STAHL54[p.w], Wp = wp(p.d), Mt = p.F * p.L, Mb = (p.F * p.L) / 2, tz = (0.7 * Re) / NU, bz = (1.2 * Re) / NU;
+  return { stahl, Re, Re2, Wp, Mt, Mb, t: Mt / Wp, tz, sb: Mb / (Wp / 2), bz, Fz: (tz * Wp) / p.L };
+};
+const F54: Task = task<P54>({
+  id: 'f54', karte: 'torsion', stufe: 3, familie: 'kette', title: 'T-Schlüssel: Schaft oder Quergriff?', src: 'eigene Aufgabe, Werte nach Tabellenbuch S. 42 und 139',
+  gen: erst<P54>({ w: 0, d: 12, L: 300, F: 120, o: ord(3) }, () => { const w = pick([0, 1, 2]); return { w, d: pick(STAHL54[w][3]), L: pick([300, 350, 400]), F: pick([80, 100, 120]), o: ord(3) }; }),
+  text: (p) => `Mach zuerst eine Skizze von der Seite und von oben. Ein T-Schlüssel hat einen senkrechten Schaft. Oben ist in der Mitte ein waagrechter Quergriff angeschweisst. Schaft und Quergriff sind aus Rundstahl ${l(`d = ${p.d} mm`)}, Werkstoff ${STAHL54[p.w][0]}. Die Schraube unten sitzt fest. An jedem Ende des Quergriffs zieht eine Hand waagrecht und rechtwinklig zum Griff, jede mit ${f(`F = ${p.F} N`)}. Die Hände ziehen in entgegengesetzter Richtung. Von Hand zu Hand sind es ${l(`L = ${p.L} mm`)}. Die Last ist ruhend, die Schweissnaht wird nicht gerechnet, ν = 1,5. a) R_e (Tabellenbuch, Unlegierte Baustähle)? b) Welche Torsionsspannung hat der Schaft? c) Welche Torsionsspannung ist erlaubt? Wie du τ_tF aus R_e rechnest, steht im Tabellenbuch (Statische Festigkeitswerte). d) Welche Kraft darf jede Hand höchstens aufbringen, damit der Schaft hält? e) Rechne auch die Biegung in der Mitte des Quergriffs nach. Welches Teil fliesst zuerst, wenn du immer stärker ziehst?`,
+  asks: (p) => {
+    const w = w54(p);
+    return [
+      { k: 'a) R_e', unit: 'N/mm²', v: w.Re, exakt: true, d: 0 },
+      { k: 'b) τ_t Schaft', unit: 'N/mm²', v: w.t, d: 1 },
+      { k: 'c) τ_t zul', unit: 'N/mm²', v: w.tz, d: 1 },
+      { k: 'd) F je Hand', unit: 'N', v: w.Fz, d: 0 },
+      W('e) fliesst zuerst', p.o[0], 'der Schaft', [
+        ['der Quergriff', `Beide haben ${fmt(w.t, 1)} N/mm². Bei Biegung beginnt das Fliessen aber erst bei 1,2 · R_e, bei Torsion schon bei 0,7 · R_e.`],
+        ['beide zugleich', 'Die Spannungen sind zwar gleich gross. Bei Torsion beginnt das Fliessen aber viel früher als bei Biegung.'],
+      ]),
+    ];
+  },
+  fehler: (p) => {
+    const w = w54(p);
+    return [
+      { ask: 0, v: w.Re2, msg: 'Das ist die Spalte für dickere Teile. Der Rundstahl hat höchstens 16 mm.' },
+      { ask: 1, v: 2 * w.t, msg: 'Du hast W = π · d³ : 32 genommen. Bei Torsion gilt W_p = π · d³ : 16.' },
+      { ask: 1, v: w.t / 2, msg: 'Das ist nur eine Hand. Beide Hände drehen in die gleiche Richtung: M_t = 2 · F · L : 2 = F · L.' },
+      { ask: 2, v: w.Re / NU, msg: 'Bei Torsion ist die Grenzspannung nicht R_e, sondern τ_tF = 0,7 · R_e.' },
+      { ask: 2, v: 0.7 * w.Re, msg: 'Das ist die Torsionsfliessgrenze τ_tF. Noch durch ν teilen.' },
+      { ask: 2, v: (0.6 * w.Re) / NU, msg: '0,6 · R_e gilt für Scherung. Such die Zeile Torsion.' },
+      { ask: 3, v: 2 * w.Fz, msg: 'Zwei Hände drehen: M_t = F · L, nicht F · L : 2.' },
+    ];
+  },
+  tipps: () => ['Von oben siehst du ein Kräftepaar. Jede Hand hat den Hebelarm L : 2.', 'M_t = F · L, τ_t = M_t : W_p mit W_p = π · d³ : 16.', 'Quergriff: Jede Hälfte ist ein Kragarm mit M_b = F · L : 2 und W = π · d³ : 32. Vergleiche mit σ_bF = 1,2 · R_e.'],
+  loesung: (p) => {
+    const w = w54(p);
+    return [
+      `${FOZ}${eq(m('M_t') + ' = ' + f('F') + ' · ' + l('L'))}, ${eq('τ_t = ' + m('M_t') + ' : W_p')}, ${eq('τ_t zul = 0,7 · R_e : ν')}`,
+      `a) Tabellenbuch, ${w.stahl}, bis 16 mm: <b>R_e = ${w.Re} N/mm²</b>`,
+      `b) ${eq(m('M_t') + ` = ${p.F} N · ${p.L} mm = ${fmt(w.Mt)} N·mm`)}, ${eq(`W_p = π · (${p.d} mm)³ : 16 = ${fmt(w.Wp, 1)} mm³`)}, ${eq(`τ_t = ${fmt(w.Mt)} N·mm : ${fmt(w.Wp, 1)} mm³ = <b>${fmt(w.t, 1)} N/mm²</b>`)}`,
+      `c) ${eq(`τ_tF = 0,7 · ${w.Re} N/mm² = ${fmt(0.7 * w.Re, 1)} N/mm²`)}, ${eq(`τ_t zul = ${fmt(0.7 * w.Re, 1)} N/mm² : 1,5 = <b>${fmt(w.tz, 1)} N/mm²</b>`)}. Der Schaft hält.`,
+      `d) ${eq(f('F') + ` = τ_t zul · W_p : L = ${fmt(w.tz, 1)} N/mm² · ${fmt(w.Wp, 1)} mm³ : ${p.L} mm = <b>${fmt(w.Fz, 0)} N</b>`)}`,
+      `e) Quergriff: ${eq(m('M_b') + ` = ${p.F} N · ${p.L / 2} mm = ${fmt(w.Mb)} N·mm`)}, ${eq(`W = π · (${p.d} mm)³ : 32 = ${fmt(w.Wp / 2, 1)} mm³`)}, ${eq(`σ_b = ${fmt(w.sb, 1)} N/mm²`)}. Die Zahl ist gleich wie bei b), aber σ_bF = 1,2 · R_e ist viel grösser als τ_tF = 0,7 · R_e. Zuerst fliesst <b>der Schaft</b>.`,
+      'Halbes Moment und halbes Widerstandsmoment geben die gleiche Spannung. Entscheidend ist dann, was der Werkstoff bei dieser Beanspruchung aushält.',
+    ];
+  },
+  loesungsbild: (p) => { const w = w54(p); return tSchluessel({ F: `F = ${p.F} N`, L: `L = ${p.L} mm`, d: `⌀${p.d}`, tau: `Schaft: τ_t = ${fmt(w.t, 1)} N/mm², τ_tF = ${fmt(0.7 * w.Re, 1)} N/mm²`, sigma: `Quergriff: σ_b = ${fmt(w.sb, 1)} N/mm², σ_bF = ${fmt(1.2 * w.Re, 0)} N/mm²` }); },
+});
+
+export const ABWECHSLUNG: Task[] = sauber([F51, F52, F53, F54]);

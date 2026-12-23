@@ -21,7 +21,7 @@ function baeder(o: { bad: number[]; proben: { n: string; rho: number }[] }) {
     s.append(el('path', { d: `M${x},50 V214 Q${x},228 ${x + 14},228 H${x + 166} Q${x + 180},228 ${x + 180},214 V50`, fill: 'none', stroke: C.INK, 'stroke-width': 3 }));
     line(s, x + 2, 80, x + 178, 80, { stroke: C.L, 'stroke-width': 1.6 });
     o.proben.forEach((p, k) => {
-      const px = x + 8 + k * 42, oben = p.rho < b, y = oben ? 72 : 196;
+      const px = x + 8 + k * 42, oben = p.rho < b, y = oben ? 80 - (1 - p.rho / b) * 28 : 196; // Tauchtiefe = ρ_Teil : ρ_Bad
       s.append(el('rect', { x: px, y, width: 38, height: 28, rx: 3, fill: oben ? '#fff4c4' : '#f0b54a', stroke: C.INK, 'stroke-width': 1.5 }));
       txt(s, px + 19, y + 20, p.n, { 'font-size': 18, 'text-anchor': 'middle' });
     });
@@ -50,7 +50,7 @@ export const AUSW: [string, string, string, string, string, number, string][] = 
   ['PC', '−100 … 115', 'ja', 'nein', 'gut', 65, '1,20'],
   ['POM', '−50 … 110', 'ja', 'ja', 'kaum', 65, '1,41'],
   ['PP', '0 … 110', 'nein', 'ja', 'kaum', 30, '0,90'],
-  ['ABS', '−30 … 80', 'ja', 'keine Angabe', 'gut', 37, '1,02'],
+  ['ABS', '−30 … 80', 'ja', '–', 'gut', 37, '1,02'],
 ];
 export const FALL52 = [
   { t: 'Die Abdeckung über einem Motor wird bis 95 °C warm. Benzin und Öl spritzen darauf. Sie wird eingeklebt.', x: 0, why: ['', 'POM hält Temperatur und Benzin aus, lässt sich aber kaum kleben.', 'PP ist gegen Benzin nicht beständig und lässt sich kaum kleben.', 'ABS geht nur bis 80 °C.'] },
@@ -62,7 +62,7 @@ export const w52 = (p: P52) => { const a = AUSW[FALL52[p.v].x]; return { n: a[0]
 const KS52: Task = task<P52>({
   id: 'ks52', karte: 'wahl', stufe: 2, familie: 'kette', title: 'Kunststoff mit der Tabelle auswählen', src: 'eigene Aufgabe, Auszug nach Tabellenbuch S. 196–197',
   gen: erst<P52>({ v: 0, b: 12, h: 3, o: ord(4) }, () => ({ v: pick([0, 1, 2]), b: pick([8, 10, 12, 15]), h: pick([2, 3, 4]), o: ord(4) })),
-  text: (p) => `${FALL52[p.v].t}${tab(['Kunststoff', 'Temperatur in °C', 'Benzin', 'Laugen', 'kleben', 'ρ in g/cm³ ab'], AUSW.map((a) => [a[0], a[1], a[2], a[3], a[4], a[6]]))}«ja» heisst beständig, «nein» heisst nicht beständig. a) Welcher Kunststoff passt? b) Welche Streckspannung hat er (Tabellenbuch, Tabelle Thermoplaste)? Steht dort ein Bereich, nimm den kleineren Wert. c) Eine Lasche am Teil ist ${l(`${p.b} mm`)} breit und ${l(`${p.h} mm`)} dick und wird auf Zug belastet. Welche Kraft ist bei 3-facher Sicherheit gegen die Streckspannung erlaubt? Rechne bei Raumtemperatur.`,
+  text: (p) => `${FALL52[p.v].t}${tab(['', ...AUSW.map((a) => a[0])], [['ab °C', ...AUSW.map((a) => a[1].split(' … ')[0])], ['bis °C', ...AUSW.map((a) => a[1].split(' … ')[1])], ['Benzin', ...AUSW.map((a) => a[2])], ['Laugen', ...AUSW.map((a) => a[3])], ['kleben', ...AUSW.map((a) => a[4])], ['ρ', ...AUSW.map((a) => a[6])]])}«ja» heisst beständig, «nein» heisst nicht beständig, «–» heisst keine Angabe. ρ ist der kleinste Wert in g/cm³. a) Welcher Kunststoff passt? b) Welche Streckspannung hat er (Tabellenbuch, Tabelle Thermoplaste)? Steht dort ein Bereich, nimm den kleineren Wert. c) Eine Lasche am Teil ist ${l(`${p.b} mm`)} breit und ${l(`${p.h} mm`)} dick und wird auf Zug belastet. Welche Kraft ist bei 3-facher Sicherheit gegen die Streckspannung erlaubt? Rechne bei Raumtemperatur.`,
   asks: (p) => {
     const F = FALL52[p.v], w = w52(p);
     return [
@@ -161,7 +161,7 @@ const KS54: Task = task<{ v: number; o: number[][] }>({
   gen: erst({ v: 0, o: ord(4) }, () => ({ v: pick([0, 1, 2]), o: ord(4) })),
   text: (p) => {
     const r = REIHE54[p.v];
-    return `Vier Kunststoffe sind durcheinander: ${[...r.pr].sort().join(', ')}. Du legst von jedem einen Schnipsel in drei Bäder mit verschiedener Dichte (Wasser und zwei Salzlösungen).${tab(['Schnipsel', ...r.bad.map((b) => `ρ = ${b.toFixed(2).replace('.', ',')} g/cm³`)], r.pr.map((x, i) => [`P${i + 1}`, ...r.bad.map((b) => (SCHW[x] < b ? 'schwimmt' : 'sinkt'))]))}a) Welche Dichte hat PC (Tabellenbuch, Unterscheidung der Kunststoffe)? b) Welcher Schnipsel ist PC? c) Der PC-Schnipsel hat ${r.V} cm³. Welche Masse hat er? d) PP schwimmt im Wasser (ρ = 1,00 g/cm³). Wie viele Prozent von seinem Volumen sind unter Wasser?`;
+    return `Vier Kunststoffe sind durcheinander: ${[...r.pr].sort().join(', ')}. Du legst von jedem einen Schnipsel in drei Bäder mit verschiedener Dichte (Wasser und zwei Salzlösungen). Oben in der Tabelle steht die Dichte der Bäder in g/cm³.${tab(['Schnipsel', ...r.bad.map((b, i) => `Bad ${i + 1}<br>${b.toFixed(2).replace('.', ',')}`)], r.pr.map((x, i) => [`P${i + 1}`, ...r.bad.map((b) => (SCHW[x] < b ? 'schwimmt' : 'sinkt'))]))}a) Welche Dichte hat PC (Tabellenbuch, Unterscheidungsmerkmale der Kunststoffe)? b) Welcher Schnipsel ist PC? c) Der PC-Schnipsel hat ${r.V} cm³. Welche Masse hat er? d) PP schwimmt im Wasser (ρ = 1,00 g/cm³). Wie viele Prozent von seinem Volumen sind unter Wasser?`;
   },
   asks: (p) => {
     const r = REIHE54[p.v];
@@ -197,12 +197,12 @@ const KS54: Task = task<{ v: number; o: number[][] }>({
 });
 
 // ---------- ks55: Halter dicker statt fester, nur Text ----------
-/** [Name, Streckspannung TB S. 197 (kleiner Wert), Dichte TB S. 194] */
-export const ERSATZ: [string, number, number][] = [['PA 66', 55, 1.1], ['PC', 65, 1.2], ['PP', 30, 0.91]];
+/** [Name, Streckspannung TB S. 197, Dichte TB S. 194; PA 66: Mitte von 1,12 … 1,14 nach TB S. 196] */
+export const ERSATZ: [string, number, number][] = [['PA 66', 55, 1.13], ['PC', 65, 1.2], ['PP', 30, 0.91]];
 type P55 = { i: number; b: number; h: number; L: number };
 export const w55 = (p: P55) => { const [n, sS, rho] = ERSATZ[p.i], h2 = (p.h * 235) / sS, V1 = (p.b * p.h * p.L) / 1000, V2 = (p.b * h2 * p.L) / 1000; return { n, sS, rho, F: 235 * p.b * p.h, h2, m1: V1 * 7.85, m2: V2 * rho }; };
 const KS55: Task = task<P55>({
-  id: 'ks55', karte: 'kennwerte', stufe: 3, familie: 'umgekehrt', title: 'Zuglasche: Kunststoff statt Stahl, gleich stark', src: 'eigene Aufgabe, Werte nach Tabellenbuch S. 139, 194, 197',
+  id: 'ks55', karte: 'kennwerte', stufe: 3, familie: 'umgekehrt', title: 'Zuglasche: Kunststoff statt Stahl, gleich stark', src: 'eigene Aufgabe, Werte nach Tabellenbuch S. 139, 194, 196, 197',
   gen: erst<P55>({ i: 0, b: 20, h: 3, L: 150 }, () => ({ i: pick([0, 1, 2]), b: pick([15, 20, 25, 30]), h: pick([2, 2.5, 3]), L: pick([100, 120, 150, 200]) })),
   text: (p) => `Mach zuerst eine Skizze: Zeichne die zwei Querschnitte nebeneinander im gleichen Massstab. Eine flache Zuglasche aus S235 (R_e = 235 N/mm², ρ = 7,85 kg/dm³) ist ${l(`${p.b} mm`)} breit, ${l(`${fmt(p.h, 1)} mm`)} dick und ${l(`${p.L} mm`)} lang. Du willst sie aus ${ERSATZ[p.i][0]} bauen. Breite und Länge bleiben gleich. Die neue Lasche soll bei der gleichen Kraft an ihre Streckspannung kommen wie die alte an R_e. Schlag im Tabellenbuch bei den Thermoplasten nach. a) Streckspannung von ${ERSATZ[p.i][0]}? b) Bei welcher Kraft beginnt die Stahllasche zu fliessen? c) Wie dick muss die Kunststofflasche sein? d) Welche Masse hat sie? Nimm ρ = ${fmt(ERSATZ[p.i][2], 2)} g/cm³. e) Wie viele Prozent der Stahlmasse sind das?`,
   asks: (p) => {
@@ -240,7 +240,7 @@ const KS55: Task = task<P55>({
   loesungsbild: (p) => { const w = w55(p); return zweiQuer({ b: p.b, h1: p.h, n1: 'S235', h2: w.h2, n2: w.n }); },
 });
 
-// ---------- ks56: Haken selbst skizzieren und Werkstoff begründen, nur Text ----------
+// ---------- ks56: drei Kunststoffgruppen selbst zeichnen, nur Text ----------
 const KS56: Task = task<{ o: number[][] }>({
   id: 'ks56', karte: 'gruppen', stufe: 1, familie: 'begruenden', title: 'Selber zeichnen: drei Kunststoffgruppen', src: 'eigene Aufgabe',
   gen: erst({ o: ord(3, 3, 3, 3) }, () => ({ o: ord(3, 3, 3, 3) })),

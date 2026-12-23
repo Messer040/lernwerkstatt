@@ -170,7 +170,7 @@ const WG57: Task = task<P57>({
 const WG58: Task = task<{ o: number[][] }>({
   id: 'wg58', karte: 'stahl', stufe: 2, familie: 'kette', title: 'Selber zeichnen: Vom Erz zum Halbzeug', src: 'eigene Aufgabe, Inhalt nach Fachkunde S. 345–348',
   gen: erst({ o: ord(4, 4, 4, 3) }, () => ({ o: ord(4, 4, 4, 3) })),
-  text: () => 'Diese sieben Kästchen sind durcheinander: <b>Strangguss, Roheisen, Konverter oder Elektroofen, Walzen, Eisenerz und Koks, Nachbehandeln, Hochofen</b>. Zeichne sie in der richtigen Reihenfolge auf und verbinde sie mit Pfeilen. Schreib unter jedes Kästchen, was dort passiert. Beantworte dann die Fragen mit deiner Zeichnung. a) Was steht im 4. Kästchen? b) Was kommt direkt nach dem Nachbehandeln? c) In welchem Kästchen sinkt der Kohlenstoffgehalt am stärksten? d) Warum kommt das Roheisen nicht direkt ins Walzwerk?',
+  text: () => 'Diese sieben Kästchen sind durcheinander: <b>Strangguss, Roheisen, Konverter oder Elektroofen, Walzen, Eisenerz und Koks, Nachbehandeln, Hochofen</b>. Zeichne sie in der richtigen Reihenfolge auf und verbinde sie mit Pfeilen. Schreib unter jedes Kästchen, was dort passiert oder entsteht. Beantworte dann die Fragen mit deiner Zeichnung. a) Was steht im 4. Kästchen? b) Was kommt direkt nach dem Nachbehandeln? c) In welchem Kästchen sinkt der Kohlenstoffgehalt am stärksten? d) Warum kommt das Roheisen nicht direkt ins Walzwerk?',
   asks: (p) => [
     W('a) 4. Kästchen', p.o[0], 'Konverter oder Elektroofen', [['Nachbehandeln', 'Das Nachbehandeln kommt einen Schritt später. Zuerst muss aus Roheisen Stahl werden.'], ['Roheisen', 'Das Roheisen steht im 3. Kästchen. Es kommt aus dem Hochofen.'], ['Strangguss', 'Gegossen wird erst, wenn der Stahl fertig behandelt ist.']]),
     W('b) nach dem Nachbehandeln', p.o[1], 'Strangguss', [['Walzen', 'Gewalzt werden erst die festen Stränge.'], ['Hochofen', 'Der Hochofen steht am Anfang. Dort entsteht das Roheisen.'], ['Konverter oder Elektroofen', 'Dort war der Stahl schon. Zurück geht es nicht.']]),
@@ -198,10 +198,10 @@ export const w59 = (p: P59) => {
 };
 const WG59: Task = task<P59>({
   id: 'wg59', karte: 'mechanik', stufe: 1, familie: 'rechnen', title: 'Draht ziehen und loslassen', src: 'eigene Messreihe',
-  gen: erst<P59>({ L: 2000, n: 4, r: 1.4, o: ord(3) }, () => ({ L: pick([1000, 1500, 2000]), n: pick([3, 4]), r: pick([0.8, 1.1, 1.4]), o: ord(3) })),
+  gen: erst<P59>({ L: 2000, n: 4, r: 1.4, o: ord(3) }, () => ({ L: pick([1000, 1500, 2000]), n: pick([3, 4]), r: pick([1.4, 1.5, 1.6]), o: ord(3) })),
   text: (p) => {
     const w = w59(p), k = w.F.length - 1;
-    return `Du ziehst an einem ${fmt(p.L / 1000, 1)} m langen Stahldraht mit d = 4 mm. Nach jeder Last lässt du los und misst nochmals.${tab(['Last in kN', 'Verlängerung unter Last in mm', 'Verlängerung nach dem Loslassen in mm'], w.F.map((x, i) => [String(x), fmt(w.voll[i], 2), i === k ? fmt(p.r, 2) : '0']))}a) Welche Last ist die grösste, bei der sich der Draht nur elastisch verformt? b) Wie heisst die Verformung, die am Schluss bleibt? c) Wie gross ist bei ${w.F[k]} kN der elastische Anteil? d) Wie viel länger wird der Draht bei 1,5 kN?`;
+    return `Du ziehst an einem ${fmt(p.L / 1000, 1)} m langen Stahldraht mit d = 4 mm. Du misst die Verlängerung ΔL unter Last. Dann lässt du los und misst nochmals.${tab(['Last<br>in kN', 'ΔL in mm<br>unter Last', 'ΔL in mm<br>losgelassen'], w.F.map((x, i) => [String(x), fmt(w.voll[i], 2), i === k ? fmt(p.r, 2) : '0']))}a) Welche Last ist die grösste, bei der sich der Draht nur elastisch verformt? b) Wie heisst die Verformung, die am Schluss bleibt? c) Wie gross ist bei ${w.F[k]} kN der elastische Anteil? d) Wie viel länger wird der Draht bei 1,5 kN?`;
   },
   asks: (p) => {
     const w = w59(p), k = w.F.length - 1;
@@ -236,7 +236,7 @@ const WG59: Task = task<P59>({
     const w = w59(p), k = w.F.length - 1, y = w.voll[k];
     return linien({
       titel: 'Last und Verlängerung', h: 400,
-      x: { max: 6, schritt: 1, zeichen: 'ΔL', einheit: 'mm' }, y: { max: 6, schritt: 1, zeichen: 'F', einheit: 'kN' },
+      x: { max: y <= 4 ? 4 : 6, schritt: 1, zeichen: 'ΔL', einheit: 'mm' }, y: { max: 6, schritt: 1, zeichen: 'F', einheit: 'kN' },
       kurven: [{ pts: [[0, 0], ...w.F.map((x, i) => [w.voll[i], x] as [number, number])], farbe: C.L }, { pts: [[y, w.F[k]], [p.r, 0]], farbe: C.R, strich: true }],
       punkte: [...w.F.map((x, i) => ({ x: w.voll[i], y: x })), { x: p.r, y: 0, t: '*bleibt', lage: 'ol' as const, farbe: C.R }],
     });

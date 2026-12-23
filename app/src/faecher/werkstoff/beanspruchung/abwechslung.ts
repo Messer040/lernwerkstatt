@@ -25,7 +25,7 @@ const B25: Task = task<{ oben: boolean; o: number[][] }>({
       W('a) schräge Stange', p.o[0], stange, [[p.oben ? druck : zug, nichtStange], ['Biegung', 'An der Stange greifen nur an den zwei Gelenken Kräfte an. Dazwischen drückt nichts quer.'], ['Torsion', 'Kein Moment dreht die Stange um ihre Längsachse.']]),
       W('b) waagrechter Träger', p.o[1], traeger, [[p.oben ? zug : druck, nichtTraeger], ['Biegung', 'Die Last hängt genau am Gelenk. Zwischen den Gelenken wirkt keine Kraft quer zum Träger.'], ['Torsion', 'Kein Moment dreht den Träger um seine Längsachse.']]),
       W('c) Bolzen', p.o[2], 'Abscherung', [['Zug', 'Die Kraft wirkt quer zum Bolzen, nicht in Längsrichtung.'], ['Knickung', 'Knicken gibt es bei schlanken Teilen unter Druck in Längsrichtung.'], ['Torsion', 'Der Bolzen steht still in der Gabel. Er überträgt kein Drehmoment.']]),
-      W('d) knicken kann', p.o[3], p.oben ? 'nur der Träger' : 'nur die Stange', [[p.oben ? 'nur die Stange' : 'nur der Träger', 'Dieses Teil wird gezogen. Ein gezogenes Teil wird gerade gestreckt.'], ['alle zwei Teile', 'Nur eines der Teile wird gedrückt. Das andere wird gezogen.'], ['keines der Teile', 'Ein Teil wird in Längsrichtung gedrückt. Ist es schlank, kann es seitlich ausweichen.']]),
+      W('d) knicken kann', p.o[3], p.oben ? 'nur der Träger' : 'nur die Stange', [[p.oben ? 'nur die Stange' : 'nur der Träger', 'Dieses Teil wird gezogen. Ein gezogenes Teil wird gerade gestreckt.'], ['beide Teile', 'Nur eines der Teile wird gedrückt. Das andere wird gezogen.'], ['keines der Teile', 'Ein Teil wird in Längsrichtung gedrückt. Ist es schlank, kann es seitlich ausweichen.']]),
       W('e) dazu kommt', p.o[4], 'Biegung', [['Zug', 'Die Last wirkt jetzt quer zum Träger, zwischen zwei Gelenken. Er hängt durch.'], ['Torsion', 'Die Last liegt auf der Trägerachse. Sie verdreht nichts.'], ['Knickung', 'Knicken kommt von einer Kraft in Längsrichtung. Hier wirkt die Last quer.']]),
     ];
   },
@@ -85,7 +85,7 @@ const B27: Task = task<P27>({
   gen: erst<P27>({ art: 'schwellend', so: 120, dt: 10, o: ord(4) }, () => ({ art: pick(['schwellend', 'wechselnd'] as const), so: pick([60, 80, 90, 120, 140]), dt: pick([5, 10, 15, 20]), o: ord(4) })),
   text: (p) => {
     const w = w27(p);
-    return `Ein Messstreifen klebt an einem Stahlteil einer laufenden Maschine. Er misst die Spannung (+ Zug, − Druck).${tab(['t in ms', 'σ in N/mm²'], w.t.map((t, i) => [String(t), fmt(w.s[i], 0).replace('-', '−')]))}So geht es immer weiter. Skizziere den Verlauf (t nach rechts, σ nach oben). a) Welcher Belastungsfall ist das? b) Oberspannung σ_o? c) Ausschlagspannung σ_a? d) Wie viele Lastspiele macht das Teil in 1 Minute? e) Nach wie vielen Betriebsstunden sind 7 Millionen Lastspiele erreicht?`;
+    return `Ein Messstreifen klebt an einem Stahlteil einer laufenden Maschine. Er misst die Spannung (+ Zug, − Druck).${tab(['t in ms', 'σ in N/mm²'], w.t.map((t, i) => [String(t), fmt(w.s[i], 0).replace('-', '−')]))}So geht es immer weiter. Skizziere den Verlauf (t nach rechts, σ nach oben). a) Welcher Belastungsfall ist das? b) Oberspannung σ_o? c) Ausschlagspannung σ_a? d) Wie viele Lastwechsel macht das Teil in 1 Minute? e) Nach wie vielen Betriebsstunden sind 7 Millionen Lastwechsel erreicht?`;
   },
   asks: (p) => {
     const w = w27(p), s = p.art === 'schwellend';
@@ -97,7 +97,7 @@ const B27: Task = task<P27>({
       ]),
       { k: 'b) σ_o', unit: 'N/mm²', v: p.so, exakt: true, d: 0 },
       { k: 'c) σ_a', unit: 'N/mm²', v: w.sa, d: 0 },
-      { k: 'd) Lastspiele je Minute', unit: '1/min', v: w.n, d: 0 },
+      { k: 'd) Lastwechsel je Minute', unit: '1/min', v: w.n, d: 0 },
       { k: 'e) Zeit', unit: 'h', v: N_GRENZ / w.n / 60, d: 1 },
     ];
   },
@@ -105,9 +105,9 @@ const B27: Task = task<P27>({
     const w = w27(p);
     return [
       { ask: 2, v: p.so - w.su, msg: 'Das ist der ganze Abstand von σ_u bis σ_o. Der Ausschlag ist die Hälfte davon.' },
-      { ask: 3, v: 2 * w.n, msg: 'Ein Lastspiel geht vom tiefsten Wert bis wieder zum tiefsten Wert, nicht nur bis zum höchsten.' },
-      { ask: 3, v: 4 * w.n, msg: 'Das ist die Anzahl Messwerte pro Minute. Ein Lastspiel hat vier Messschritte.' },
-      { ask: 3, v: 1000 / w.T, msg: 'Das sind Lastspiele pro Sekunde. Eine Minute hat 60 Sekunden.' },
+      { ask: 3, v: 2 * w.n, msg: 'Ein Lastwechsel geht vom tiefsten Wert bis wieder zum tiefsten Wert, nicht nur bis zum höchsten.' },
+      { ask: 3, v: 4 * w.n, msg: 'Das ist die Anzahl Messwerte pro Minute. Ein Lastwechsel hat vier Messschritte.' },
+      { ask: 3, v: 1000 / w.T, msg: 'Das sind Lastwechsel pro Sekunde. Eine Minute hat 60 Sekunden.' },
       { ask: 4, v: N_GRENZ / w.n, msg: 'Das sind Minuten. Noch durch 60 teilen.' },
     ];
   },
@@ -115,11 +115,11 @@ const B27: Task = task<P27>({
   loesung: (p) => {
     const w = w27(p), z = (v: number) => (v < 0 ? `(−${-v})` : String(v));
     return [
-      `${FOZ}${eq('σ_a = (σ_o − σ_u) : 2')}, ${eq('Lastspiele je Minute = 60 000 ms : T')} (T = Dauer eines Lastspiels)`,
+      `${FOZ}${eq('σ_a = (σ_o − σ_u) : 2')}, ${eq('Lastwechsel je Minute = 60 000 ms : T')} (T = Dauer eines Lastwechsels)`,
       `a) Die Spannung geht zwischen ${w.su < 0 ? `−${p.so} und +${p.so}` : `0 und ${p.so}`} N/mm² hin und her: Belastungsfall <b>${p.art === 'schwellend' ? 'II, schwellend' : 'III, wechselnd'}</b>.`,
       `b) Höchster Wert: <b>σ_o = ${p.so} N/mm²</b>`,
       `c) ${eq(`σ_a = (${p.so} − ${z(w.su)}) N/mm² : 2 = <b>${fmt(w.sa, 0)} N/mm²</b>`)}`,
-      `d) Von Tiefpunkt zu Tiefpunkt: T = ${w.T} ms. ${eq(`60 000 ms : ${w.T} ms = <b>${fmt(w.n, 0)} Lastspiele je Minute</b>`)}`,
+      `d) Von Tiefpunkt zu Tiefpunkt: T = ${w.T} ms. ${eq(`60 000 ms : ${w.T} ms = <b>${fmt(w.n, 0)} Lastwechsel je Minute</b>`)}`,
       `e) ${eq(`7 000 000 : ${fmt(w.n, 0)} 1/min = ${fmt(N_GRENZ / w.n, 0)} min = <b>${fmt(N_GRENZ / w.n / 60, 1)} h</b>`)}`,
       'Das sind nur wenige Tage Betrieb. Darum rechnet man bei drehenden Teilen immer mit der Dauerfestigkeit und nicht mit R_e.',
     ];

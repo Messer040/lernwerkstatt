@@ -86,7 +86,7 @@ export function verlauf(o: { t: number[]; s: number[]; so: number; su: number })
   const xa = X(o.t[6]), ym = Y((o.so + o.su) / 2);
   line(s, xa, ym, xa, Y(o.so), { stroke: C.L, 'stroke-width': 1.6, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
   txt(s, xa + 8, (ym + Y(o.so)) / 2 + 22, 'σ_a', { ...FETT, fill: C.L, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' });
-  txt(s, X(o.t[4]), 324, `1 Lastspiel = ${o.t[4]} ms`, { ...T, 'text-anchor': 'end', fill: C.L });
+  txt(s, X(o.t[4]), 324, `1 Lastwechsel = ${o.t[4]} ms`, { ...T, 'text-anchor': 'end', fill: C.L });
   return s;
 }
 

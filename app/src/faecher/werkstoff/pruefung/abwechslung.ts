@@ -30,7 +30,7 @@ const WP61: Task = task<{ v: number; o: number[][] }>({
   gen: erst({ v: 0, o: ord(4) }, () => ({ v: pick([0, 1, 2]), o: ord(4) })),
   text: (p) => {
     const r = REIHE61[p.v];
-    return `Eine runde Zugprobe hat ${l('d_0 = 10 mm')} und ${l('L_0 = 50 mm')}. Die Prüfmaschine schreibt mit:${tab(['F in kN', 'ΔL in mm'], [['0', '0'], ...r.F.map((x, i) => [fmt(x, 1), fmt(r.dL[i], 2)])])}Beim letzten Wert bricht die Probe. Zusammengelegt misst sie ${l(`L_u = ${fmt(r.Lu, 1)} mm`)}. Zeichne das Spannungs-Dehnungs-Diagramm (ε in % nach rechts, σ_z in N/mm² nach oben). a) Streckgrenze R_e? b) Zugfestigkeit R_m? c) Bruchdehnung A? d) Vergleiche mit dem Tabellenbuch (Unlegierte Baustähle, R_e bis 16 mm). Bei welcher Sorte stimmen R_m, R_e und A?`;
+    return `Eine runde Zugprobe hat ${l('d_0 = 10 mm')} und ${l('L_0 = 50 mm')}. Die Prüfmaschine schreibt mit:${tab(['F in kN', 'ΔL in mm'], [['0', '0'], ...r.F.map((x, i) => [fmt(x, 1), fmt(r.dL[i], 2)])])}Beim letzten Wert bricht die Probe. Zusammengelegt misst sie ${l(`L_u = ${fmt(r.Lu, 1)} mm`)}. Zeichne das Spannungs-Dehnungs-Diagramm (ε in % nach rechts, σ_z in N/mm² nach oben). a) Streckgrenze R_e? b) Zugfestigkeit R_m? c) Bruchdehnung A? d) Vergleiche mit dem Tabellenbuch (Unlegierte Baustähle, R_e bis 16 mm). Bei welcher der vier Sorten stimmen R_m, R_e und A?`;
   },
   asks: (p) => {
     const w = w61(p.v), ok = BAU[w.i];
@@ -49,7 +49,6 @@ const WP61: Task = task<{ v: number; o: number[][] }>({
       { ask: 1, v: (w.F[7] * 1000) / S61, msg: 'Das ist die Kraft beim Bruch. Für R_m zählt die grösste Kraft.' },
       { ask: 1, v: w.Rm / 4, msg: 'Du hast S_0 = π · d² genommen. Es fehlt : 4.' },
       { ask: 2, v: (100 * (w.Lu - 50)) / w.Lu, msg: 'A bezieht sich auf die Anfangslänge L_0, nicht auf L_u.' },
-      { ask: 2, v: (100 * w.dL[7]) / 50, msg: 'Die letzte Zeile enthält noch die elastische Dehnung. A rechnest du mit L_u nach dem Bruch.' },
     ];
   },
   tipps: () => ['σ_z = F : S_0, ε = ΔL : L_0 · 100 %. Rechne beide für jede Zeile und trag die Punkte ein.', 'R_e: F bleibt gleich, ΔL wächst. R_m: höchster Punkt.', 'Bei d) müssen alle drei Werte passen, nicht nur einer.'],
@@ -143,7 +142,7 @@ const WP63: Task = task<{ v: number }>({
   gen: erst({ v: 0 }, () => ({ v: pick([0, 1, 2]) })),
   text: (p) => {
     const h = HB63[p.v];
-    return `Du prüfst eine Platte aus ${h.w} nach Brinell. Die Kugel hat D = ${fmt(h.D, 1)} mm, der Beanspruchungsgrad ist ${h.g}. Du misst jeden Eindruck kreuzweise und dazu den Abstand von der Eindruckmitte zum Plattenrand.${tab(['Eindruck', 'd_1 in mm', 'd_2 in mm', 'Randabstand in mm'], h.e.map((x, i) => [String(i + 1), fmt(x[0], 2), fmt(x[1], 2), fmt(x[2], 1)]))}Der Randabstand muss mindestens 2,5 · d sein. a) Welche Prüfkraft gehört zu dieser Prüfung (Tabellenbuch, Härteprüfung nach Brinell)? b) Welcher Eindruck zählt nicht? c) Mittlerer Eindruckdurchmesser d der drei guten Eindrücke? d) Brinellhärte aus diesem Mittelwert?`;
+    return `Du prüfst eine Platte aus ${h.w} nach Brinell. Die Kugel hat D = ${fmt(h.D, 1)} mm, der Beanspruchungsgrad ist ${h.g}. Du misst jeden Eindruck kreuzweise und dazu den Randabstand a. Das ist der Abstand von der Eindruckmitte zum Plattenrand.${tab(['Eindruck', 'd_1<br>in mm', 'd_2<br>in mm', 'a<br>in mm'], h.e.map((x, i) => [String(i + 1), fmt(x[0], 2), fmt(x[1], 2), fmt(x[2], 1)]))}Der Abstand a muss mindestens 2,5 · d sein. a) Welche Prüfkraft gehört zu dieser Prüfung (Tabellenbuch, Härteprüfung nach Brinell)? b) Welcher Eindruck zählt nicht? c) Mittlerer Eindruckdurchmesser d der drei guten Eindrücke? d) Brinellhärte aus diesem Mittelwert?`;
   },
   asks: (p) => {
     const w = w63(p.v);
@@ -252,7 +251,7 @@ export const w65 = (p: P65) => ({ E: p.m * G * p.h1, hmax: p.h1 - p.soll / (p.m 
 const WP65: Task = task<P65>({
   id: 'wp65', karte: 'kerb', stufe: 3, familie: 'umgekehrt', title: 'Pendelhammer: Wie hoch darf er noch steigen?', src: 'eigene Aufgabe, Probenmasse nach Tabellenbuch S. 206',
   gen: erst<P65>({ m: 20, h1: 1.5, soll: 27, kerb: 'V', h2: 1.2 }, () => { const m = pick([15, 20, 22]), h1 = pick([1.3, 1.4, 1.5]); return { m, h1, soll: pick([27, 40]), kerb: pick(['V', 'U'] as const), h2: h1 - pick([0.25, 0.3, 0.35, 0.4]) }; }),
-  text: (p) => `Mach zuerst eine Skizze vom Pendelhammer mit h_1 und h_2. Der Hammer hat die Masse m = ${p.m} kg. Er startet ${l(`${fmt(p.h1 * 100, 0)} cm`)} über der Probe. Der Pendelarm ist 80 cm lang und wiegt fast nichts. Reibung vernachlässigen, g = 9,81 m/s². Die Probe hat eine ${p.kerb}-Kerbe. Der Stahl muss mindestens ${p.soll} J verbrauchen. a) Welche Energie hat der Hammer am Start? b) Wie hoch über die Probe darf der Hammer nach dem Schlag höchstens noch steigen? c) Er steigt auf ${l(`${fmt(p.h2 * 100, 0)} cm`)}. Wie viel Energie hat die Probe verbraucht? d) Wie hoch ist die Probe unter der Kerbe noch (h_k, Tabellenbuch, Kerbschlagproben)? e) Welche Fläche muss der Hammer dort durchtrennen? Die Probe ist 10 mm breit.`,
+  text: (p) => `Mach zuerst eine Skizze vom Pendelhammer mit h_1 und h_2. Der Hammer hat die Masse m = ${p.m} kg. Er startet ${l(`${fmt(p.h1 * 100, 0)} cm`)} über der Probe. Der Pendelarm ist 80 cm lang und wiegt fast nichts. Reibung vernachlässigen, g = 9,81 m/s². Die Probe hat einen ${p.kerb}-Kerb. Der Stahl muss mindestens ${p.soll} J verbrauchen. a) Welche Energie hat der Hammer am Start? b) Wie hoch über die Probe darf der Hammer nach dem Schlag höchstens noch steigen? c) Er steigt auf ${l(`${fmt(p.h2 * 100, 0)} cm`)}. Wie viel Energie hat die Probe verbraucht? d) Wie hoch ist die Probe unter dem Kerb noch (h_k, Tabellenbuch, Kerbschlagproben)? e) Welche Fläche muss der Hammer dort durchtrennen? Die Probe ist 10 mm breit.`,
   asks: (p) => {
     const w = w65(p);
     return [
@@ -270,19 +269,19 @@ const WP65: Task = task<P65>({
       { ask: 0, v: p.m * G * 0.8, msg: 'Die Länge des Pendelarms ist überflüssig. Es zählt die Höhe über der Probe.' },
       { ask: 1, v: (100 * p.soll) / (p.m * G), msg: 'Das ist der Höhenunterschied h_1 − h_2. Zieh ihn von h_1 ab.' },
       { ask: 2, v: p.m * G * p.h2, msg: 'Diese Energie hat der Hammer nach dem Schlag noch. Verbraucht ist der Unterschied.' },
-      { ask: 3, v: 10, msg: 'So hoch ist die ganze Probe. Unter der Kerbe ist weniger Werkstoff.' },
-      { ask: 3, v: p.kerb === 'V' ? 5 : 8, msg: 'Das ist die andere Kerbform. Schau in der Zeile der richtigen Kerbe.' },
-      { ask: 4, v: 100, msg: 'Das ist der volle Querschnitt 10 × 10. Die Kerbe nimmt einen Teil weg.' },
+      { ask: 3, v: 10, msg: 'So hoch ist die ganze Probe. Unter dem Kerb ist weniger Werkstoff.' },
+      { ask: 3, v: p.kerb === 'V' ? 5 : 8, msg: `Das ist die andere Kerbform. Schau in der Zeile ${p.kerb}-Kerb.` },
+      { ask: 4, v: 100, msg: 'Das ist der volle Querschnitt 10 × 10. Der Kerb nimmt einen Teil weg.' },
     ];
   },
   tipps: () => ['Energie am Start: W = m · g · h_1. Achte auf cm und m.', 'Verbraucht wird der Unterschied: m · g · (h_1 − h_2).', 'Setz für b) die verlangte Energie ein und stell nach h_2 um.'],
   loesung: (p) => {
     const w = w65(p);
     return [
-      `${FOZ}${eq('KV = ' + f('m · g') + ' · (' + l('h_1') + ' − ' + l('h_2') + ')')}, umgestellt ${eq(l('h_2') + ' = ' + l('h_1') + ' − KV : (' + f('m · g') + ')')}${p.kerb === 'U' ? ' (bei der U-Kerbe heisst es KU statt KV)' : ''}`,
+      `${FOZ}${eq('KV = ' + f('m · g') + ' · (' + l('h_1') + ' − ' + l('h_2') + ')')}, umgestellt ${eq(l('h_2') + ' = ' + l('h_1') + ' − KV : (' + f('m · g') + ')')}${p.kerb === 'U' ? ' (beim U-Kerb heisst es KU statt KV)' : ''}`,
       `a) ${eq(`W = ${p.m} kg · 9,81 m/s² · ${fmt(p.h1, 2)} m = <b>${fmt(w.E, 0)} J</b>`)}`,
       `b) ${eq(`h_2 = ${fmt(p.h1, 2)} m − ${p.soll} J : (${p.m} kg · 9,81 m/s²) = ${fmt(w.hmax, 3)} m = <b>${fmt(w.hmax * 100, 0)} cm</b>`)}`,
-      `c) ${eq(`${p.m} kg · 9,81 m/s² · (${fmt(p.h1, 2)} m − ${fmt(p.h2, 2)} m) = <b>${fmt(w.K, 1)} J</b>`)}. Das ist mehr als ${p.soll} J: bestanden.`,
+      `c) ${eq(`${p.m} kg · 9,81 m/s² · (${fmt(p.h1, 2)} m − ${fmt(p.h2, 2)} m) = <b>${fmt(w.K, 1)} J</b>`)}. ${w.K >= p.soll ? `Das ist mehr als ${p.soll} J: bestanden.` : `Das ist weniger als ${p.soll} J: nicht bestanden. Der Hammer ist höher gestiegen als bei b) erlaubt.`}`,
       `d) Tabellenbuch, ${p.kerb}-Kerb: <b>h_k = ${w.hk} mm</b>`,
       `e) ${eq(`S = 10 mm · ${w.hk} mm = <b>${10 * w.hk} mm²</b>`)}`,
       'Merke: Je zäher der Stahl, desto weniger hoch steigt der Hammer nach dem Schlag. Die Länge vom Pendelarm brauchst du nicht.',
