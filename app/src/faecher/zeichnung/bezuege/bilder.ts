@@ -179,10 +179,10 @@ export function freiheitsgrade(gesperrt: FG[] = [], titel = 'Sechs Freiheitsgrad
   });
   // Legende
   s.append(el('line', { x1: 24, y1: 270, x2: 54, y2: 270, stroke: C.L, 'stroke-width': 3 }));
-  txt(s, 60, 275, 'Verschieben', { 'font-size': 13, fill: C.L });
-  s.append(el('line', { x1: 160, y1: 270, x2: 190, y2: 270, stroke: C.M, 'stroke-width': 3 }));
-  txt(s, 196, 275, 'Drehen', { 'font-size': 13, fill: C.M });
-  if (gesperrt.length) txt(s, 280, 275, 'grau mit × = gesperrt', { 'font-size': 13, fill: C.GRAU });
+  txt(s, 62, 276, 'Verschieben', { 'font-size': 18, fill: C.L });
+  s.append(el('line', { x1: 200, y1: 270, x2: 230, y2: 270, stroke: C.M, 'stroke-width': 3 }));
+  txt(s, 238, 276, 'Drehen', { 'font-size': 18, fill: C.M });
+  if (gesperrt.length) txt(s, 340, 276, 'grau mit × = gesperrt', { 'font-size': 18, fill: C.GRAU });
   return s;
 }
 
