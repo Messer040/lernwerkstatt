@@ -132,7 +132,7 @@ export const hangBild = (al: number, FG: string, FH?: string): Bild => () => {
   line(s, a[0], a[1], b[0], b[1], { 'stroke-width': 22, stroke: C.INK }); line(s, a[0], a[1], b[0], b[1], { 'stroke-width': 18, stroke: '#d5dbe3' });
   line(s, b[0], b[1], b[0] + 190, b[1], { stroke: C.GRAU, 'stroke-dasharray': '6 4' });
   s.append(el('path', { d: `M${b[0] + 120},${b[1]}A120,120 0 0 0 ${(b[0] + 120 * c).toFixed(1)},${(b[1] - 120 * q).toFixed(1)}`, fill: 'none', stroke: C.L, 'stroke-width': 2 }));
-  txt(s, b[0] + 132, b[1] - 12, `α = ${al}°`, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+  txt(s, b[0] + 30, b[1] + 28, `α = ${al}°`, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
   kraft(s, x, y, x, y + G, FG, x + 14, y + G - 6, { 'font-size': FS });
   if (FH) { const e = X(G * q); line(s, e[0], e[1], x, y + G, { stroke: C.GRAU, 'stroke-dasharray': '5 4' }); kraft(s, x, y, e[0], e[1], FH, Math.min(e[0] + 10, x - 60), e[1] - 46, { 'font-size': FS, 'text-anchor': 'end' }); }
   s.append(el('circle', { cx: x, cy: y, r: 5, fill: C.INK }));
