@@ -18,6 +18,7 @@ import { SCHRITTE as S_ELEKTRO_TEILER } from './elektro/spannungsteiler/erklaeru
 import { SCHRITTE as S_ELEKTRO_MASCHE } from './elektro/masche/erklaerung';
 import { SCHRITTE as S_ELEKTRO_PARALLEL } from './elektro/parallelschaltung/erklaerung';
 import { SCHRITTE as S_ELEKTRO_GEMISCHT } from './elektro/gemischt/erklaerung';
+import { LEHRGANG as S_ELEKTRO_MESSENQUELLE } from './elektro/messen-quelle/erklaerung-lehrgang';
 import { SCHRITTE as S_ELEKTRO_GRUNDGROESSEN } from './elektro/grundgroessen/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_PASSUNGEN } from './zeichnung/passungen/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_BEMASSUNG } from './zeichnung/bemassung/erklaerung';
@@ -55,6 +56,7 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'elektro/masche': S_ELEKTRO_MASCHE,
   'elektro/parallel': S_ELEKTRO_PARALLEL,
   'elektro/gemischt': S_ELEKTRO_GEMISCHT,
+  'elektro/messenquelle': S_ELEKTRO_MESSENQUELLE,
   'elektro/grundgroessen': S_ELEKTRO_GRUNDGROESSEN,
   'zeichnung/passungen': S_ZEICHNUNG_PASSUNGEN,
   'zeichnung/bemassung': S_ZEICHNUNG_BEMASSUNG,

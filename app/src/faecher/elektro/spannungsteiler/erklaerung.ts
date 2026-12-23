@@ -10,6 +10,7 @@ import { bruecke } from '../messen-quelle/bilder';
 import { balken, kO, licht, O_, produkt, quotient, summe, V } from '../reihenschaltung/erklaerung-bild';
 import { brueckenStrom, lastAus, u2 } from './abwechslung';
 import { teiler } from './bilder';
+import { LEHRGANG } from './erklaerung-lehrgang';
 
 type O = Parameters<typeof teiler>[0];
 const T = (o: O): Bild => () => teiler(o);
@@ -242,4 +243,5 @@ export const SCHRITTE: SchrittMap = {
       [`Kontrolle: Ohne Last wären es ${fmt((p.U * p.R2) / (p.R1 + p.R2), 1)} V. Mit Last muss U_L kleiner sein: ${UL}. Und ${summe([I2, IL], `${fmt(p.I)} A`)}. Passt.`, mk({ ...g, Iq: I2, IL, RL })],
     ]);
   },
+  ...LEHRGANG,
 };
