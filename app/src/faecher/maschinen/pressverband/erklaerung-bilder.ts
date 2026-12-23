@@ -25,14 +25,14 @@ export const wn = (o: Parameters<typeof B.welleNabe>[0]): Bild => dazu(() => B.w
 export const einpr = (frage = false): Bild => dazu(() => B.einpressen({ frage }), (s) => line(s, 334, 104, 334, 216, { 'stroke-width': KA }));
 
 /** Welle sitzt in der Nabe. druck: Die Nabe presst rundum auf die Welle (magenta). */
-export const gefuegt = (o: { druck?: boolean; text?: string } = {}): Bild => bild(300, 'Welle und Nabe nach dem Fügen', (s) => {
+export const gefuegt = (o: { druck?: boolean; text?: string; namen?: [string, string] } = {}): Bild => bild(300, 'Welle und Nabe nach dem Fügen', (s) => {
   const cy = 140;
   for (const y of [cy - 112, cy + 56]) rect(s, 230, y, 180, 56, ref(s, 'hat'));
   pfad(s, `M80,${cy - 56} H528 L540,${cy - 46} V${cy + 46} L528,${cy + 56} H80 Z`, C.STAHL);
   line(s, 528, cy - 56, 528, cy + 56, { 'stroke-width': KA });
   mittellinie(s, 60, cy, 570, cy);
   if (o.druck) for (const x of [262, 320, 378]) { kraft(s, x, cy - 100, x, cy - 58); kraft(s, x, cy + 100, x, cy + 58); }
-  wort(s, 150, cy + 84, 'Welle'); wort(s, 470, cy - 84, 'Nabe');
+  wort(s, 150, cy + 84, o.namen?.[0] ?? 'Welle'); wort(s, 480, cy - 84, o.namen?.[1] ?? 'Nabe');
   if (o.text) wort(s, 320, 285, o.text, { fill: o.druck ? C.F : C.INK });
 });
 
@@ -272,14 +272,14 @@ export const zeichen = (gelb?: Zeichen, o: { namen?: boolean; farbe?: boolean } 
 
 // ---------- Flächen am Niet ----------
 /** Projektionsfläche d · s: links Blick auf das Loch, rechts das gedrückte Rechteck. */
-export const projektion = (o: { d: string; s: string; A?: string; voll?: boolean }): Bild => bild(280, 'Gedrückte Fläche an der Lochwand', (s) => {
+export const projektion = (o: { d: string; s: string; A?: string; voll?: boolean; satz?: [string, string] }): Bild => bild(280, 'Gedrückte Fläche an der Lochwand', (s) => {
   const cx = 150, cy = 130;
   rect(s, 40, 40, 220, 180, '#e3e7ec', 1.8);
   s.append(el('circle', { cx, cy, r: 56, fill: C.STAHL, stroke: C.INK, 'stroke-width': KA }));
   s.append(el('path', { d: `M${cx},${cy - 59} A59,59 0 0 1 ${cx},${cy + 59}`, fill: 'none', stroke: C.F, 'stroke-width': 6 }));
   mittellinie(s, 60, cy, 240, cy); mittellinie(s, cx, 56, cx, 204);
   wort(s, cx, 250, 'Blick auf das Loch', { 'font-size': 18, fill: C.GRAU });
-  if (o.voll === false) return;
+  if (o.voll === false) { (o.satz ?? ['Die Lochwand', 'drückt auf den Schaft']).forEach((t, i) => wort(s, 440, 122 + i * 26, t, { fill: C.F })); return; }
   for (const y of [cy - 56, cy + 56]) line(s, cx, y, 470, y, { 'stroke-dasharray': '6 4', stroke: C.GRAU });
   rect(s, 470, cy - 56, 90, 112, '#f9d7e4', 2, { stroke: C.F });
   mV(s, cy - 56, cy + 56, 430, o.d, 470); mH(s, 470, 560, 50, o.s, cy - 56);

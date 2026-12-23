@@ -100,7 +100,7 @@ export const NIETEN: SchrittMap = {
       ['Es wird nichts geschmolzen. Beim Schweissen dagegen wird das Blech sehr heiss. Vergleiche damit.', ablauf('hammer', 3)],
       [`a) Vorteil: <b>${vor}</b>. ${p.v === 0 ? 'Der Niet hält mechanisch. Die Werkstoffe müssen sich nicht verschweissen lassen.' : 'Ohne Schweisswärme bleibt der Werkstoff neben der Verbindung, wie er war.'}`, p.v === 0 ? galvanik('Aluminium', 'Stahl') : ablauf('hammer', 3, 3)],
       ['a) Zerstörungsfrei lösen geht nicht. Der Kopf ist fest geformt. Man muss den Niet ausbohren.', ring(ablauf('hammer', 3), 530, 176, 44, 26)],
-      [`b) Nachteil: <b>${nach}</b>. ${p.n === 0 ? 'Im Loch fehlt Werkstoff. Der Rest des Blechs muss mehr tragen.' : 'Verschiedene Metalle und Wasser wirken wie eine kleine Batterie. Das unedlere Metall löst sich auf.'}`, p.n === 0 ? projektion({ d: 'd', s: 's', voll: false }) : galvanik('Aluminium', 'Stahl', { nass: true, rost: 'blech' })],
+      [`b) Nachteil: <b>${nach}</b>. ${p.n === 0 ? 'Im Loch fehlt Werkstoff. Der Rest des Blechs muss mehr tragen.' : 'Verschiedene Metalle und Wasser wirken wie eine kleine Batterie. Das unedlere Metall löst sich auf.'}`, p.n === 0 ? projektion({ d: 'd', s: 's', voll: false, satz: ['Im Loch fehlt Blech.', 'Hier drückt der Schaft.'] }) : galvanik('Aluminium', 'Stahl', { nass: true, rost: 'blech' })],
       ['b) Das veränderte Gefüge ist auch ein bekannter Nachteil. Es gehört aber zum Schweissen und nicht zum Nieten.', ablauf('hammer', 3)],
     ]);
   },
@@ -108,7 +108,7 @@ export const NIETEN: SchrittMap = {
   pv27: () => E([
     ['Drei verschiedene Gedanken: Was passiert später bei Nässe? Was macht der Hammer mit dem Niet? Wie heiss muss Stahl sein, damit er weich wird?', ablauf('hammer', 2)],
     ['a) Zwei verschiedene Metalle und Wasser bilden ein galvanisches Element. Das unedlere Metall wird zerfressen.', galvanik('Aluminium', 'Stahl', { nass: true, rost: 'blech' })],
-    ['a) Ist der Niet <b>gleich wie die Bauteile</b>, passiert das nicht. Auch ein edlerer Niet hilft nicht: Dann rostet eben das Blech.', galvanik('Stahl', 'Stahl', { nass: true })],
+    ['a) Ist der Niet <b>gleich wie die Bauteile</b>, passiert das nicht. Auch ein edlerer Niet hilft nicht: Dann wird eben das Blech zerfressen.', galvanik('Stahl', 'Stahl', { nass: true })],
     ['b) Aus dem geraden Schaft wird ein Kopf. Der Werkstoff muss fliessen und dann so bleiben: <b>gut plastisch verformbar</b>.', ablauf('hammer', 3, 3)],
     ['b) Elastisch wäre falsch. Dann federt der Kopf zurück in die alte Form. Spröde wäre auch falsch, dann bricht er.', ring(ablauf('hammer', 3), 530, 176, 44, 26)],
     ['c) Stahl lässt sich glühend leicht umformen: <b>etwa 1000 °C</b>. Bei 500 °C ist er noch zu fest. Bei 1500 °C schmilzt er fast.', skala({ von: 20, bis: 1000, tv: '20 °C', tb: '1000 °C', dt: 'warm nieten', marken: [[500, 'noch', 'zu fest'], [1500, 'schmilzt', 'fast']] })],
@@ -183,7 +183,7 @@ export const NIETEN: SchrittMap = {
         Halbrundniet: 'Sein Schliesskopf wird mit dem Döpper geschlagen.', Linsensenkniet: 'Nur die Kopfform ist anders. Geschlagen wird er wie der Halbrundniet.', Flachrundniet: 'Nur die Kopfform ist anders. Geschlagen wird er wie der Halbrundniet.',
         'Gewindeblindniet': 'Der Name täuscht. Wichtig ist das Gewinde, das nach dem Setzen bleibt.', Blindnietmutter: 'Der Name täuscht. Wichtig ist die Mutter, also das Gewinde.', 'Bördelmutter für dünne Bleche': 'Das Wort Mutter verrät das Gewinde.',
         'Halbhohl-Stanzniet': 'Das Wort Stanz sagt es: kein Vorlochen.', 'Voll-Stanzniet': 'Das Wort Stanz sagt es: kein Vorlochen.',
-        'Popniet (Universalniet)': 'Er hat einen Dorn mit Sollbruchstelle.', 'Dichtniet (Becherniet)': 'Er ist ein Blindniet mit geschlossener Hülse. So bleibt er dicht.', 'Spreizniet für Typenschilder': 'Hinter ein Typenschild kommt man meist nicht. Er spreizt sich hinten.', 'Aerospace-Niet': 'Er hat einen gesicherten Dorn und wird von einer Seite gesetzt.',
+        'Popniet (Universalniet)': 'Er hat einen Dorn mit Sollbruchstelle.', 'Dichtniet (Becherniet)': 'Er ist ein Blindniet mit geschlossener Hülse. So bleibt er dicht.', 'Spreizniet für Typenschilder': 'Hinter ein Typenschild kommt man meist nicht. Er spreizt sich hinten.', 'Aerospace-Niet': 'Er hat einen gesicherten Dorn.',
       };
       return [`${k}) ${n}: ${x[n] ?? ''} ${q.w}: <b>${q.n}</b>.`, vier(q.z)];
     };
