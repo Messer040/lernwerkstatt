@@ -31,11 +31,12 @@ const marke = (s: S, [x, y, w, h]: R4) => s.append(el('rect', { x, y, width: w, 
 // ---------- Blatt 2 und 3 ----------
 
 /** Stellen zum Hervorheben: Teile (id), Klemmen (K1 …) und Kontaktspiegel (S:–KF1). */
+const quer = (k: Klem) => k.nr === 2 || k.nr === 5;
 function ort(n: string): { blatt: 2 | 3; r: R4 } | undefined {
   const t = TEILE.find((x) => teilId(x.teil) === n);
   if (t && (t.teil.t === 'kontakt' || t.teil.t === 'last')) return { blatt: t.blatt, r: [t.teil.x - 78, t.teil.y - 2, 108, 66] };
   const kl = /^K(\d+)$/.exec(n) && XG1.find((x) => x.nr === Number(n.slice(1)));
-  if (kl && kl.blatt) return { blatt: kl.blatt, r: [kl.x! - 11, kl.y! - 13, 46, 26] };
+  if (kl && kl.blatt) return { blatt: kl.blatt, r: quer(kl) ? [kl.x! - 18, kl.y! - 30, 36, 42] : [kl.x! - 11, kl.y! - 13, 46, 26] };
   if (n.startsWith('S:')) { const c = TEILE.find((x) => x.teil.t === 'last' && x.teil.n === n.slice(2)); if (c?.teil.t === 'last') return { blatt: c.blatt, r: [c.teil.x - 82, SCHIENE[c.blatt].u + 8, 164, 50] }; }
   return undefined;
 }
@@ -64,7 +65,7 @@ function steuerblatt(s: S, b: 2 | 3, o: BlattOpt) {
   o.marke?.forEach((n) => { const x = ort(n); if (x?.blatt === b) marke(s, x.r); });
   kopf(s, b, TITEL[b], h);
   L(s, 14, yo, 626, yo, o.a ? { stroke: C.V, 'stroke-width': 2.4 } : {}); L(s, 14, yu, 626, yu);
-  T(s, 16, yo - 8, '+24 V'); T(s, 624, yo - 8, b === 2 ? '/3.1' : '/2.4', { ...E, 'font-size': KL, fill: C.GRAU });
+  T(s, 16, yo - 8, '+24 V'); T(s, 74, yo - 8, b === 2 ? '/1.3' : '/2.4', { 'font-size': KL, fill: C.L }); if (b === 2) T(s, 624, yo - 8, '/3.1', { ...E, 'font-size': KL, fill: C.L });
   T(s, 16, yu - 7, '0 V');
   for (const x of DRAEHTE.filter((q) => q.blatt === b)) P(s, `M${x.weg.map((p) => p.join(',')).join(' L')}`, heiss(x.von === '+' ? '+' : x.von) && o.a ? { stroke: C.V, 'stroke-width': 2.4 } : {});
   for (const [x, y] of KNOTEN[b]) s.append(el('circle', { cx: x, cy: y, r: 4, fill: C.INK }));
@@ -78,7 +79,7 @@ function steuerblatt(s: S, b: 2 | 3, o: BlattOpt) {
     if (t.teil.t === 'kontakt' && t.teil.bet === 'rolle') P(s, `M${x - 46},${y + 40} q4,-5 8,0 t8,0 t8,0`, { 'stroke-width': 1.5 }); // Schwimmer auf der Wasserlinie
     if (t.teil.t === 'last' && t.teil.art !== 'leuchte') { T(s, x + 7, y + 13, 'A1', { 'font-size': KL }); T(s, x + 7, y + 59, 'A2', { 'font-size': KL }); }
   }
-  for (const q of XG1.filter((x) => x.blatt === b)) { kreis(s, q.x!, q.y!, 5); T(s, q.x! + 11, q.y! + 6, `:${q.nr}`, { 'font-size': KL, 'font-weight': 600 }); }
+  for (const q of XG1.filter((x) => x.blatt === b)) { kreis(s, q.x!, q.y!, 5); T(s, q.x! + (quer(q) ? 0 : 11), q.y! + (quer(q) ? -10 : 6), `:${q.nr}`, { ...(quer(q) ? M : {}), 'font-size': KL, 'font-weight': 600 }); }
   if (b === 2) { T(s, 104, 174, '–XG1', { ...E, 'font-size': KL }); T(s, 394, 174, '–XG1', { ...E, 'font-size': KL }); }
   else { T(s, 254, 178, '–XG1', { ...E, 'font-size': KL }); T(s, 414, 340, '–XG1', { ...E, 'font-size': KL }); T(s, 270, 318, 'Pumpe läuft', M); T(s, 456, 232, 'Störung'); }
   if (o.ohneSpiegel) return;
@@ -144,7 +145,7 @@ export function blatt1(o: { marke?: string[]; ohne?: string } = {}): S {
   T(s, 500, 322, n('–FC2'), { 'font-weight': 600 }); T(s, 500, 344, '6 A', { 'font-size': KL });
   kasten(s, 424, 398, 64, 62); L(s, 424, 460, 488, 398); T(s, 432, 420, '~', { 'font-size': 22 }); T(s, 464, 452, '=', { 'font-size': 22 });
   T(s, 418, 436, n('–TB1'), { ...E, 'font-weight': 600 });
-  L(s, a, 460, a, 520); L(s, b, 460, b, 520); T(s, a - 6, 540, '+24 V', { ...E }); T(s, b + 2, 540, '0 V'); T(s, 455, 562, '/2.1', { ...M, 'font-size': KL, fill: C.L });
+  dot(482, y.PE); L(s, 482, y.PE, 482, 398, pe(134)); L(s, a, 460, a, 520); L(s, b, 460, b, 520); T(s, a - 6, 540, '+24 V', { ...E }); T(s, b + 2, 540, '0 V'); T(s, 455, 562, '/2.1', { ...M, 'font-size': KL, fill: C.L });
   return s;
 }
 
@@ -340,7 +341,7 @@ export function schild(o: { P: string; U: string; I: string; n: string }): S {
 /** Drei Messungen mit Messgerät-Anzeige. */
 export function messwerte(z: { wo: string; wert: string; gut?: boolean }[]): S {
   const s = blatt(z.length * 66 + 16, 'Messwerte am Schaltschrank');
-  z.forEach((q, i) => { const y = 12 + i * 66; T(s, 24, y + 36, `${'abc'[i]})  ${q.wo}`); kasten(s, 400, y, 216, 54, { rx: 8, fill: q.gut === undefined ? '#eceff2' : q.gut ? '#dff2e3' : '#fbe1de' }); T(s, 508, y + 35, q.wert, { ...M, 'font-size': 24, 'font-weight': 600 }); });
+  z.forEach((q, i) => { const y = 12 + i * 66; T(s, 24, y + 36, `${'abc'[i]})  ${q.wo}`); kasten(s, 400, y, 216, 54, { rx: 8, fill: q.gut === undefined ? '#eceff2' : q.gut ? '#dff2e3' : '#fbe1de' }); T(s, 508, y + (q.gut === undefined ? 35 : 25), q.wert, { ...M, 'font-size': q.gut === undefined ? 24 : 21, 'font-weight': 600 }); if (q.gut !== undefined) T(s, 508, y + 46, q.gut ? 'in Ordnung' : 'Fehler', { ...M, 'font-weight': 600, fill: q.gut ? '#1d6b35' : '#a3231a' }); });
   return s;
 }
 export const mm = (x: number) => `${fmt(x)} mm`;

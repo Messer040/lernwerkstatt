@@ -46,7 +46,7 @@ describe('Eigene Anlage', () => {
     }
   });
   it('Jede Klemme liegt auf einer Leitung', () => {
-    for (const k of XG1.filter((x) => x.blatt)) expect(DRAEHTE.some((d) => d.blatt === k.blatt && d.weg.some((p, i) => { const q = d.weg[i - 1]; return q && q[0] === p[0] && p[0] === k.x && Math.min(p[1], q[1]) <= k.y! && Math.max(p[1], q[1]) >= k.y!; })), String(k.nr)).toBe(true);
+    for (const k of XG1.filter((x) => x.blatt)) expect(DRAEHTE.some((d) => d.blatt === k.blatt && d.weg.some((p, i) => { const q = d.weg[i - 1]; const zw = (a: number, b: number, z: number) => Math.min(a, b) <= z && z <= Math.max(a, b); return q && zw(p[0], q[0], k.x!) && zw(p[1], q[1], k.y!); })), String(k.nr)).toBe(true);
     expect([adern('+B1'), adern('+T1')]).toEqual([6, 3]);
   });
   it('Rechnungen', () => {

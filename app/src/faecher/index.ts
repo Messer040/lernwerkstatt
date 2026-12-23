@@ -42,13 +42,19 @@ import { laengen } from './mathe/laengen';
 import { elektroLeistung } from './elektro/leistung';
 import { gemischt } from './elektro/gemischt';
 import { messenQuelle } from './elektro/messen-quelle';
+import { messgeraete } from './elektro/messgeraete';
+import { WISSEN as W_MI } from './elektro/messgeraete/extra';
 import { WISSEN as W_GM } from './elektro/gemischt/extra';
+import { gleichrichter } from './elektro/gleichrichter';
+import { WISSEN as W_GL } from './elektro/gleichrichter/extra';
 import { sicherheit } from './elektro/sicherheit';
 import { WISSEN as W_SI } from './elektro/sicherheit/extra';
 import { WISSEN as W_PD } from './physik/druck/extra';
 import { WISSEN as W_PW } from './physik/waerme/extra';
 import { WISSEN as W_LA } from './mathe/laengen/extra';
 import { WISSEN as W_EL } from './elektro/leistung/extra';
+import { messprotokoll } from './elektro/messprotokoll';
+import { WISSEN as W_PK } from './elektro/messprotokoll/extra';
 import { pythagoras } from './mathe/pythagoras';
 import { WISSEN as W_PY } from './mathe/pythagoras/extra';
 import { winkelfunktionen } from './mathe/winkelfunktionen';
@@ -80,6 +86,7 @@ import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
 import { gpsPosition } from './zeichnung/gps-position';
 import { darstellendeGeometrie } from './zeichnung/darstellende-geometrie';
 import { zeichnungsBaukasten } from './zeichnung/baukasten';
+import { zeichenTrainer } from './zeichnung/zeichen-trainer';
 import { gpsZeichnungLesen } from './zeichnung/gps-zeichnung-lesen';
 import { gpsMaterial } from './zeichnung/gps-material';
 import { gpsRichtungOrt } from './zeichnung/gps-richtung-ort';
@@ -150,6 +157,7 @@ import { grafcet } from './steuerung/grafcet';
 import { pneumatikBaukasten } from './steuerung/pneumatik-baukasten';
 import { elektropneumatik } from './steuerung/elektropneumatik';
 import { niveausteuerung } from './steuerung/niveausteuerung';
+import { stoerungssuche } from './steuerung/stoerungssuche';
 import { WISSEN as WISSEN_STEUERUNG } from './steuerung/wissen';
 
 export const FAECHER: Fach[] = [
@@ -171,8 +179,8 @@ export const FAECHER: Fach[] = [
     id: 'elektro',
     title: 'Elektrotechnik',
     kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Brücke, Widerstand messen, Spannungsquelle, Relais und Selbsthaltung',
-    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, messenQuelle, elektroLeistung, relais, sicherheit],
-    wissen: [...WISSEN_ELEKTRO, ...W_EL, ...W_GM, ...W_SI],
+    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, messenQuelle, messprotokoll, messgeraete, elektroLeistung, relais, gleichrichter, sicherheit],
+    wissen: [...WISSEN_ELEKTRO, ...W_PK, ...W_MI, ...W_EL, ...W_GM, ...W_GL, ...W_SI],
   },
   {
     id: 'maschinen',
@@ -192,7 +200,7 @@ export const FAECHER: Fach[] = [
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
     kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen, Konstruktionsmethodik, CAD und Arbeitsplanung',
-    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, cadCap, gestaltungstechnik],
+    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichenTrainer, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, cadCap, gestaltungstechnik],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
     wissen: [...WISSEN_ZEICHNUNG, ...W_QM, ...W_KM, ...W_GT],
   },
@@ -207,7 +215,7 @@ export const FAECHER: Fach[] = [
     id: 'steuerung',
     title: 'Steuerungstechnik',
     kurz: 'Steuern und Regeln, Signalarten, Logik UND/ODER/NICHT, Funktionstabelle und -gleichung, Selbsthaltung, Regelkreis, Pneumatik: Zylinder, Wegeventile, Schaltplan, Kolbenkraft, Luftverbrauch, Grafcet: Schritte, Transitionen, Aktionen, Verzweigungen, Weg-Schritt-Diagramm',
-    kapitel: [logik, pneumatik, pneumatikBaukasten, elektropneumatik, niveausteuerung, grafcet],
+    kapitel: [logik, pneumatik, pneumatikBaukasten, elektropneumatik, stoerungssuche, niveausteuerung, grafcet],
     wissen: WISSEN_STEUERUNG,
   },
   {

@@ -36,7 +36,7 @@ export const AUFGABEN_MW: Task[] = [
     title: 'Schraubenlinie und Steigungswinkel',
     gen: erst({ d: 16 }, () => ({ d: pick(DS) })),
     draw: () => B.schraubenlinie(),
-    text: (p) => `Ein Punkt auf dem Flankendurchmesser eines Gewindes M${p.d} wandert bei einer Umdrehung um die Steigung P in Achsrichtung. Wickelt man den Zylinder ab, wird die Schraubenlinie zu einer schiefen Ebene. Werte aus dem Tabellenbuch S. 214: P = ${fmt(REGEL_MASSE[p.d].P)} mm, d₂ = ${fmt(REGEL_MASSE[p.d].d2)} mm.`,
+    text: (p) => `Ein Punkt auf dem Flankendurchmesser eines Gewindes M${p.d} wandert bei einer Umdrehung um die Steigung P in Achsrichtung. Wickelt man den Zylinder ab, wird die Schraubenlinie zu einer schiefen Ebene. Werte aus dem Tabellenbuch S. 214: P = ${fmt(REGEL_MASSE[p.d].P)} mm, d₂ = ${N(REGEL_MASSE[p.d].d2)} mm.`,
     asks: (p) => {
       const g = REGEL_MASSE[p.d];
       return [
@@ -55,7 +55,7 @@ export const AUFGABEN_MW: Task[] = [
     loesung: (p) => {
       const g = REGEL_MASSE[p.d], U = Math.PI * g.d2;
       return [
-        `a) π · d₂ = π · ${fmt(g.d2)} mm = ${N(U)} mm`,
+        `a) π · d₂ = π · ${N(g.d2)} mm = ${N(U)} mm`,
         `b) tan α = P : (π · d₂) = ${fmt(g.P)} : ${N(U)} = ${N(g.P / U, 4)} → α = ${N(steigungsWinkel(g.P, g.d2))}°`,
         'Kleiner Steigungswinkel = grosse Reibung = Selbsthemmung. Darum halten Befestigungsschrauben von selbst.',
         'Hinweis: Machine World und Fachkunde schreiben den Steigungswinkel α, das Tabellenbuch S. 231 (Anziehdrehmoment) schreibt φ. Gerechnet wird mit d₂ (MW, TB). Das Beispiel Tr20×4 in der Fachkunde S. 428 (α = 3,64°) ist mit d = 20 mm gerechnet; mit d₂ = 18 mm wären es 4,05°.',
@@ -104,9 +104,9 @@ export const AUFGABEN_MW: Task[] = [
     loesung: (p) => {
       const P = REGEL_MASSE[p.d].P, g = gewindeMasse(p.d, P), t = REGEL_MASSE[p.d];
       return [
-        `a) d₂ = ${p.d} − 0,6495 · ${fmt(P)} = ${N(g.d2)} mm (Tabelle ${fmt(t.d2)})`,
-        `b) d₃ = ${p.d} − 1,2269 · ${fmt(P)} = ${N(g.d3)} mm (Tabelle ${fmt(t.d3)})`,
-        `c) h₃ = 0,6134 · ${fmt(P)} = ${N(g.h3)} mm (Tabelle ${fmt(t.h3)})`,
+        `a) d₂ = ${p.d} − 0,6495 · ${fmt(P)} = ${N(g.d2)} mm (Tabelle ${N(t.d2)})`,
+        `b) d₃ = ${p.d} − 1,2269 · ${fmt(P)} = ${N(g.d3)} mm (Tabelle ${N(t.d3)})`,
+        `c) h₃ = 0,6134 · ${fmt(P)} = ${N(g.h3)} mm (Tabelle ${N(t.h3)})`,
       ];
     },
   }),
@@ -162,11 +162,11 @@ export const AUFGABEN_MW: Task[] = [
     title: 'Drehsinn: das linke Fahrradpedal',
     gen: () => ({ o: reihen(3), d: pick([10, 12, 16, 20]) }),
     draw: () => B.pedale(),
-    text: () => 'Beim Treten dreht sich das Pedal auf seiner Achse. Wegen der Lagerreibung nimmt es die Achse ein wenig mit. Wären beide Pedale mit einem Rechtsgewinde in der Kurbel befestigt, hätte eine Seite ein Problem.',
+    text: () => 'Die Pedalachse ist in die Kurbel eingeschraubt. Im Gewinde ist etwas Spiel. Der Fuss drückt nach unten, die Kurbel dreht sich. So wandert die Druckstelle rund um das Gewinde. Die Achse rollt dabei im Gewindeloch ab und dreht sich ein klein wenig. Links geschieht das spiegelverkehrt zu rechts. Was wäre, wenn beide Pedale ein Rechtsgewinde hätten?',
     asks: (p) => [
       wahl('a) Welches Problem tritt auf?', p.o[0], 'Ein Pedal dreht sich mit der Zeit los', [
-        ['Beide Pedale ziehen sich immer fester an', 'Das gilt nur für das rechte Pedal. Links dreht die Reibung im Lösesinn.'],
-        ['Das Gewinde bricht sofort beim Anziehen', 'Mit dem Anziehen hat das nichts zu tun. Es geht um das Mitdrehen im Betrieb.'],
+        ['Beide Pedale ziehen sich immer fester an', 'Das gilt nur für das rechte Pedal. Links dreht das Abrollen die Achse im Lösesinn.'],
+        ['Das Gewinde bricht sofort beim Anziehen', 'Mit dem Anziehen hat das nichts zu tun. Es geht um das langsame Drehen beim Fahren.'],
         ['Die Kurbel kann sich nicht mehr drehen', 'Die Kurbel dreht frei. Das Problem ist die Gewindeverbindung des Pedals.'],
       ]),
       wahl('b) Wie löst man es?', p.o[1], 'Links ein Linksgewinde', [
@@ -180,10 +180,11 @@ export const AUFGABEN_MW: Task[] = [
         [`LM${p.d}`, 'Das Kurzzeichen steht hinter der Gewindegrösse.'],
       ]),
     ],
-    tipps: () => ['Das Standardgewinde ist rechtsgängig.', 'Die Reibung im Pedallager dreht die Achse im Fahrsinn mit.', 'Auf der linken Seite muss sich das Gewinde in diesem Sinn anziehen, nicht lösen.'],
+    tipps: () => ['Das Standardgewinde ist rechtsgängig.', 'Das Abrollen dreht die rechte Achse im Uhrzeigersinn, von aussen gesehen. Links ist es umgekehrt.', 'Auch links muss das Abrollen das Gewinde anziehen, nicht lösen.'],
     loesung: (p) => [
-      'a) Auf einer Seite (links) dreht die Lagerreibung das Pedal im Lösesinn. Es lockert sich und fällt heraus.',
-      'b) Das linke Pedal bekommt ein Linksgewinde. Dann zieht die Reibung beide Pedale fest.',
+      'a) Das linke Pedal löst sich. Seine Achse rollt im Gewindespiel ab und dreht sich dabei gegen den Uhrzeigersinn (von aussen gesehen). Ein Rechtsgewinde geht so auf.',
+      'b) Das linke Pedal bekommt ein Linksgewinde. Dann zieht das Abrollen beide Pedale fest.',
+      'Dieses Abrollen heisst Präzession. Die Reibung im Pedallager ist nicht der Grund: Sie wirkt umgekehrt und würde beide Pedale eher lösen. Machine World fragt nur nach Problem und Lösung und nennt keinen Grund.',
       `c) M${p.d}-LH (Normen-Auszug S. 234: «M10-LH»). Das Tabellenbuch S. 212 schreibt ohne Bindestrich «M 30 LH». An der Prüfung gilt der Normen-Auszug.`,
       'Kennzeichnung am Teil: «LH» auf dem Schraubenkopf, bei Muttern ohne Platz Kerben am Umfang. Weitere Beispiele: Schleifscheibenbefestigung, Gasflaschen für brennbare Gase.',
     ],
@@ -336,7 +337,7 @@ export const AUFGABEN_MW: Task[] = [
     draw: (p) => B.regelFein({ regel: `M${FEIN_MASSE[p.k][0]}`, fein: `M${FEIN_MASSE[p.k][0]}×${fmt(FEIN_MASSE[p.k][1])}` }),
     text: (p) => {
       const [d, P, , d3] = FEIN_MASSE[p.k];
-      return `Vergleiche das Feingewinde M${d}×${fmt(P)} (d₃ = ${fmt(d3, 3)} mm, NA Tab. 234/1) mit dem Regelgewinde M${d} (P = ${fmt(REGEL_MASSE[d].P)} mm, d₃ = ${fmt(REGEL_MASSE[d].d3)} mm, TB S. 214). Wie ist es beim Feingewinde?`;
+      return `Vergleiche das Feingewinde M${d}×${fmt(P)} (d₃ = ${fmt(d3, 3)} mm, NA Tab. 234/1) mit dem Regelgewinde M${d} (P = ${fmt(REGEL_MASSE[d].P)} mm, d₃ = ${N(REGEL_MASSE[d].d3)} mm, TB S. 214). Wie ist es beim Feingewinde?`;
     },
     asks: (p) => {
       const g3 = (k: string, o: number[], r: 'kleiner' | 'gleich' | 'grösser', why: string) =>
@@ -353,7 +354,7 @@ export const AUFGABEN_MW: Task[] = [
       const [d, P, d2f, d3] = FEIN_MASSE[p.k], r = REGEL_MASSE[d];
       return [
         `Nenn-⌀ gleich (${d} mm), Flankenwinkel gleich (60°).`,
-        `a) Kern-⌀: ${fmt(d3, 3)} mm statt ${fmt(r.d3)} mm → grösser. Die Schraube ist im Kern stärker.`,
+        `a) Kern-⌀: ${fmt(d3, 3)} mm statt ${N(r.d3)} mm → grösser. Die Schraube ist im Kern stärker.`,
         `b) α: ${N(steigungsWinkel(P, d2f))}° statt ${N(steigungsWinkel(r.P, r.d2))}° → kleiner.`,
         'c) Selbsthemmung grösser, Gewindetiefe kleiner, Feineinstellung besser. Einsatz: dünnwandige Teile, Einstellschrauben, Messschrauben.',
       ];

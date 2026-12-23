@@ -98,7 +98,7 @@ export const LESEN: Task[] = [
       return [
         wahl(`a) ${q.ort} bedeutet`, `Einbauort: ${q.wo}`, ...Object.entries(ORT_NAME).filter(([o]) => o !== q.ort).map(([o, n]): [string, string] => [`Einbauort: ${n}`, `Das wäre ${o}.`]), ['Anschluss an den Pluspol', 'Das Plus vor einem Kennzeichen heisst «wo», nicht «24 V».']),
         wahl(`b) –${q.b} ist ein(e)`, q.name, ...q.falsch),
-        wahl(`c) Die ${blatt} in ${q.lehr} heisst`, `gezeichnet auf Blatt ${blatt}`, [`${blatt}. Teil dieser Art`, 'Die Zählnummer steht nach dem Buchstaben, nicht davor.'], [`${blatt} Stück bestellen`, 'Die Menge steht in der Stückliste, nicht im Kennzeichen.'], [`${blatt} Kontakte im Gerät`, 'Die Kontakte zeigen die Anschlusszahlen, zum Beispiel 13–14.']),
+        wahl(`c) Die ${blatt} vor dem ${q.lb} in ${q.lehr} heisst`, `gezeichnet auf Blatt ${blatt}`, [`${blatt}. Teil dieser Art`, 'Die Zählnummer steht nach dem Buchstaben, nicht davor.'], [`${blatt} Stück bestellen`, 'Die Menge steht in der Stückliste, nicht im Kennzeichen.'], [`${blatt} Kontakte im Gerät`, 'Die Kontakte zeigen die Anschlusszahlen, zum Beispiel 13–14.']),
       ];
     },
     tipps: () => ['+ fragt «wo?», – fragt «was?».', 'S = von Hand betätigt, B = misst oder meldet, K = verarbeitet, P = zeigt an, Q = schaltet, F = schützt.', 'Der Lehrgang zählt pro Blatt: Blattnummer, Buchstabe, Zählnummer.'],

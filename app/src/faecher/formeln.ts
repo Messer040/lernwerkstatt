@@ -14,6 +14,8 @@ import * as PD from './physik/druck/extra';
 import * as PW from './physik/waerme/extra';
 import * as LA from './mathe/laengen/extra';
 import * as EL from './elektro/leistung/extra';
+import * as MI from './elektro/messgeraete/extra';
+import * as PK from './elektro/messprotokoll/extra';
 import * as PY from './mathe/pythagoras/extra';
 import * as WF from './mathe/winkelfunktionen/extra';
 import * as FL from './mathe/flaechen/extra';
@@ -24,6 +26,8 @@ import * as QM from './zeichnung/qualitaet/extra';
 import * as DG from './mathe/diagramme/extra';
 import * as GM from './elektro/gemischt/extra';
 import * as SI from './elektro/sicherheit/extra';
+import * as GLR from './elektro/gleichrichter/extra';
+import * as SB from './steuerung/stoerungssuche/extra';
 import * as FG from './maschinen/fuegen/extra';
 import * as SV from './maschinen/schrauben/extra';
 import * as GW from './zeichnung/gewinde/extra';
@@ -951,6 +955,8 @@ FORMELN['physik/druck'] = PD.FORMELN;
 FORMELN['physik/waerme'] = PW.FORMELN;
 FORMELN['mathe/laengen'] = LA.FORMELN;
 FORMELN['elektro/eleistung'] = EL.FORMELN;
+FORMELN['elektro/messgeraete'] = MI.FORMELN;
+FORMELN['elektro/messprotokoll'] = PK.FORMELN;
 FORMELN['mathe/pythagoras'] = PY.FORMELN;
 FORMELN['mathe/winkelfunktionen'] = WF.FORMELN;
 FORMELN['mathe/flaechen'] = FL.FORMELN;
@@ -961,6 +967,7 @@ FORMELN['zeichnung/qualitaet'] = QM.FORMELN;
 FORMELN['mathe/diagramme'] = DG.FORMELN;
 FORMELN['elektro/gemischt'] = GM.FORMELN;
 FORMELN['elektro/sicherheit'] = SI.FORMELN;
+FORMELN['elektro/gleichrichter'] = GLR.FORMELN;
 FORMELN['maschinen/fuegen'] = FG.FORMELN;
 FORMELN['maschinen/schrauben'] = SV.FORMELN;
 FORMELN['zeichnung/gewinde'] = { ...FORMELN['zeichnung/gewinde'], ...GW.FORMELN };
@@ -974,6 +981,7 @@ FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;
 FORMELN['zeichnung/konstruktionsmethodik'] = KM.FORMELN;
 FORMELN['fertigung/schleifen'] = { sf2: [], sf5: [], sf26: ['t_h = i : n_H · (B : f + 1)'], sf29: ['d_f = D : 3', 'd_f = D : 2'] }; // sf2, sf5: Bezeichnung und Tabelle ablesen, keine Formel
 
+FORMELN['steuerung/stoerungssuche'] = SB.FORMELN;
 FORMELN['steuerung/elektropneumatik'] = { ep5: [], ep15: [] }; // Klemmen ablesen, Fälle zählen: keine Formel
 FORMELN['steuerung/niveausteuerung'] = F_NIVEAU;
 FORMELN['steuerung/pneumatik-baukasten'] = { pb32: [] }; // Fälle zählen

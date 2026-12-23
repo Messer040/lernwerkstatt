@@ -41,15 +41,15 @@ export const DRAEHTE: Draht[] = [
   d(2, 'SF1.u', 'SF2.o', [120, 248], [120, 296]),
   d(2, 'SF2.u', 'KF1.o', [120, 356], [120, 404]),
   d(2, 'KF1.u', '-', [120, 464], [120, 486]),
-  d(2, 'SF1.u', 'KF1a.o', [120, 280], [244, 280], [244, 296]),
-  d(2, 'KF1a.u', 'KF1.o', [244, 356], [244, 372], [120, 372]),
+  d(2, 'SF1.u', 'KF1a.o', [120, 272], [244, 272], [244, 296]),
+  d(2, 'KF1a.u', 'KF1.o', [244, 356], [244, 390], [120, 390]),
   d(2, '+', 'KF1b.o', [410, 66], [410, 88]),
   d(2, 'KF1b.u', 'BL1.o', [410, 148], [410, 188]),
   d(2, 'BL1.u', 'BL2.o', [410, 248], [410, 296]),
   d(2, 'BL2.u', 'KF2.o', [410, 356], [410, 404]),
   d(2, 'KF2.u', '-', [410, 464], [410, 486]),
-  d(2, 'BL1.u', 'KF2a.o', [410, 280], [550, 280], [550, 296]),
-  d(2, 'KF2a.u', 'KF2.o', [550, 356], [550, 372], [410, 372]),
+  d(2, 'BL1.u', 'KF2a.o', [410, 272], [550, 272], [550, 296]),
+  d(2, 'KF2a.u', 'KF2.o', [550, 356], [550, 390], [410, 390]),
   d(3, '+', 'KF2b.o', [120, 66], [120, 88]),
   d(3, 'KF2b.u', 'QA1.o', [120, 148], [120, 290]),
   d(3, 'QA1.u', '-', [120, 350], [120, 380]),
@@ -61,21 +61,22 @@ export const DRAEHTE: Draht[] = [
   d(3, 'PF2.u', '-', [430, 256], [430, 380]),
 ];
 export const KNOTEN: Record<2 | 3, [number, number][]> = {
-  2: [[120, 66], [410, 66], [120, 486], [410, 486], [120, 280], [120, 372], [410, 280], [410, 372]],
+  2: [[120, 66], [410, 66], [120, 486], [410, 486], [120, 272], [120, 390], [410, 272], [410, 390]],
   3: [[120, 66], [270, 66], [430, 66], [120, 380], [430, 380], [430, 290]],
 };
 
 // ---------- Klemmenleiste –XG1 (Steuerung) und –XD1 (Leistung) ----------
 
 export interface Klem { nr: number; innen: string; aussen: string; blatt?: 2 | 3; x?: number; y?: number; ziel?: string }
-/** innen = im Schrank, aussen = Kabel zum Bediengerät (+B1) oder zum Tank (+T1). */
+/** Lage der Klemme im Schema wie im Klemmenplan: –SF1 und –SF2 (–BL1 und –BL2) sind draussen verbunden, darum sitzen 2 und 5 im Abzweig zum Haltekontakt.
+ *  innen = im Schrank, aussen = Kabel zum Bediengerät (+B1) oder zum Tank (+T1). */
 export const XG1: Klem[] = [
   { nr: 1, innen: '–FC1:14', aussen: '–SF1:21', ziel: '+B1', blatt: 2, x: 120, y: 168 },
-  { nr: 2, innen: '–KF1:13', aussen: '–SF1:22', ziel: '+B1', blatt: 2, x: 120, y: 264 },
-  { nr: 3, innen: '–KF1:A1', aussen: '–SF2:14', ziel: '+B1', blatt: 2, x: 120, y: 388 },
+  { nr: 2, innen: '–KF1:13', aussen: '–SF1:22', ziel: '+B1', blatt: 2, x: 176, y: 272 },
+  { nr: 3, innen: '–KF1:A1', aussen: '–SF2:14', ziel: '+B1', blatt: 2, x: 120, y: 373 },
   { nr: 4, innen: '–KF1:24', aussen: '–BL1:3', ziel: '+T1', blatt: 2, x: 410, y: 168 },
-  { nr: 5, innen: '–KF2:13', aussen: '–BL1:4', ziel: '+T1', blatt: 2, x: 410, y: 264 },
-  { nr: 6, innen: '–KF2:A1', aussen: '–BL2:4', ziel: '+T1', blatt: 2, x: 410, y: 388 },
+  { nr: 5, innen: '–KF2:13', aussen: '–BL1:4', ziel: '+T1', blatt: 2, x: 474, y: 272 },
+  { nr: 6, innen: '–KF2:A1', aussen: '–BL2:4', ziel: '+T1', blatt: 2, x: 410, y: 373 },
   { nr: 7, innen: '–QA1:14', aussen: '–PF1', ziel: '+B1', blatt: 3, x: 270, y: 172 },
   { nr: 8, innen: '–FC1:22', aussen: '–PF2', ziel: '+B1', blatt: 3, x: 430, y: 172 },
   { nr: 9, innen: '0 V', aussen: '–PF1, –PF2', ziel: '+B1', blatt: 3, x: 430, y: 334 },
