@@ -57,7 +57,7 @@ const abrollen = (nur?: 'links'): Bild => bild(290, 'Pedalachse rollt im Gewinde
     wort(s, cx, ym + 12, 'Achse', mitte);
     wort(s, cx, 24, links ? 'linkes Pedal' : 'rechtes Pedal', { ...mitte, 'font-weight': 700 });
   }
-  wort(s, 320, 272, 'von aussen gesehen, Spiel stark übertrieben', { ...mitte, fill: C.GRAU });
+  wort(s, nur ? 200 : 320, 272, 'von aussen gesehen, Spiel stark übertrieben', { ...mitte, fill: C.GRAU });
 });
 /** Schrauben mit Rechts- und Linksgewinde: Gänge steigen verschieden an. */
 export const drehsinnBild = (nur?: 'links'): Bild => bild(230, 'Rechtsgewinde und Linksgewinde', (s) => {
