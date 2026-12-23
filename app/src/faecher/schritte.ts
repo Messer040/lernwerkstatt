@@ -34,6 +34,7 @@ import { SCHRITTE as S_ZEICHNUNG_FLZEICHNUNG } from './zeichnung/form-lage-zeich
 import { SCHRITTE as S_ZEICHNUNG_BEZUEGE } from './zeichnung/bezuege/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_GEWINDE } from './zeichnung/gewinde/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_OBERFLAECHE } from './zeichnung/oberflaeche/erklaerung';
+import { SCHRITTE as S_STEUERUNG_STOERUNGSSUCHE } from './steuerung/stoerungssuche/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_KONSTRUKTIONSMETHODIK } from './zeichnung/konstruktionsmethodik/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_GESTALTUNGSTECHNIK } from './zeichnung/gestaltungstechnik/erklaerung';
 
@@ -73,4 +74,5 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'zeichnung/oberflaeche': S_ZEICHNUNG_OBERFLAECHE,
   'zeichnung/konstruktionsmethodik': S_ZEICHNUNG_KONSTRUKTIONSMETHODIK,
   'zeichnung/gestaltungstechnik': S_ZEICHNUNG_GESTALTUNGSTECHNIK,
+  'steuerung/stoerungssuche': S_STEUERUNG_STOERUNGSSUCHE,
 };
