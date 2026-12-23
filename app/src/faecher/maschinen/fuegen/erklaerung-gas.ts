@@ -19,8 +19,8 @@ const G: Record<GasId, { merk: string; nah: GasId; nein: string; brennt: string 
   stickstoff: { merk: 'Schwarz ist Stickstoff. Schwarz und Weiss sind die zwei Gase der Luft.', nah: 'sauerstoff', nein: 'Sauerstoff ist auch in der Luft. Seine Schulter ist aber weiss, also genau das Gegenteil.', brennt: 'Stickstoff ist zu fast 80 % in der Luft. Die Luft brennt nicht.' },
 };
 const F28: { muster: string; pruefen: string; recht: string; bild: Bild }[] = [
-  { muster: 'lüften', pruefen: 'Reiner Sauerstoff ist keine frische Luft. Er sammelt sich in Kleidern und Haaren. Ein Funke genügt dann.', recht: 'Richtig ist: Zum Lüften ein Fenster öffnen oder Frischluft zuführen. Sauerstoff aus der Flasche nie.', bild: ring(() => B.flaschen({ gase: ['sauerstoff', 'acetylen'] }), 217, 72, 72, 38) },
-  { muster: 'einfetten', pruefen: 'Bei hohem Druck reagieren Sauerstoff und Fett von selbst. Das kann wie eine Explosion sein.', recht: 'Richtig ist: Armaturen und Gewinde für Sauerstoff bleiben frei von Öl und Fett. Auch die Hände und Lappen.', bild: ring(() => B.flaschen({ gase: ['sauerstoff', 'acetylen'] }), 217, 42, 34, 24) },
+  { muster: 'lüften', pruefen: 'Reiner Sauerstoff ist keine frische Luft. Er sammelt sich in Kleidern und Haaren. Ein Funke genügt dann.', recht: 'Richtig ist: Zum Lüften ein Fenster öffnen oder Frischluft zuführen. Sauerstoff aus der Flasche nie.', bild: ring(() => B.flaschen({ gase: ['sauerstoff', 'acetylen'] }), 202, 74, 62, 34) },
+  { muster: 'einfetten', pruefen: 'Bei hohem Druck reagieren Sauerstoff und Fett von selbst. Das kann wie eine Explosion sein.', recht: 'Richtig ist: Armaturen und Gewinde für Sauerstoff bleiben frei von Öl und Fett. Auch die Hände und Lappen.', bild: ring(() => B.flaschen({ gase: ['sauerstoff', 'acetylen'] }), 202, 44, 30, 20) },
   { muster: '2,5 bar Arbeitsdruck', pruefen: 'Acetylen zerfällt bei zu hohem Druck von selbst. Darum bleibt der Arbeitsdruck klein.', recht: 'Richtig ist: Acetylen 0,25 bis 0,5 bar. Die 2,5 bar gehören zum Sauerstoff.', bild: tab([6, 240, 634], ['Gas', 'Arbeitsdruck'], [['Sauerstoff', '2,5 bar'], ['Acetylen', '0,25 … 0,5 bar']], [1]) },
   { muster: 'Flaschenmantels', pruefen: 'Viele Mäntel sind einfach grau. Daran erkennst du kein Gas. Der Mantel ist nicht genormt.', recht: 'Richtig ist: Verbindlich ist der Gefahrgutaufkleber auf der Schulter. Die Farbe der Schulter hilft aus der Ferne.', bild: feld(() => B.flaschen({ gase: ['argon', 'arco2', 'co2'] }), [84, 90, 116, 154], [262, 90, 116, 154], [440, 90, 116, 154]) },
 ];
@@ -92,7 +92,7 @@ export const GAS: SchrittMap = {
     ]);
   },
   fg29: (p) => {
-    const z = F29[p.i], X = (i: number): [number, number, number, number] => [90 + i * 150, 80, 66, 50], b: Bild = () => B.kennregel({ frage: p.i }), voll: Bild = () => B.kennregel();
+    const z = F29[p.i], X = (i: number): [number, number, number, number] => [90 + i * 150, 74, 66, 42], b: Bild = () => B.kennregel({ frage: p.i }), voll: Bild = () => B.kennregel();
     return E([
       ['Diese Farben gelten, wenn ein Gas keine eigene Farbe hat. Sie sind geordnet: links die grösste Gefahr, rechts die kleinste.', b],
       [z[0], ring(b, ...X(p.i))],

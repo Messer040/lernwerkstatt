@@ -88,7 +88,7 @@ export const VERFAHREN: SchrittMap = {
       ['Stell dir vor, du ziehst den Haken nach oben wieder heraus. Welche Fläche der Nase stösst dann an das Blech?', kraftDazu(b, 292, 70, 292, 14, 'ziehen', 312, 34)],
       p.loesbar ? ['Oben an der Nase ist eine Schräge. Das Blech gleitet daran ab und drückt den Haken zur Seite. Er kommt frei.', strich(n, [298, 194, 318, 206])]
         : ['Oben an der Nase ist eine ebene Fläche (Planfläche). Sie liegt flach unter dem Blech. Nichts drückt den Haken zur Seite.', strich(n, [298, 192, 320, 192])],
-      [`a) Die Verbindung ist <b>${richtig('fg4', p)}</b>.`, ring(n, 308, p.loesbar ? 210 : 206, 26)],
+      [`a) Die Verbindung ist <b>${richtig('fg4', p)}</b>.`, ring(n, 308, p.loesbar ? 210 : 206, p.loesbar ? 19 : 26)],
       [p.loesbar ? 'Unlösbar wäre sie mit einer Planfläche oben. Dann würde die Nase beim Ziehen verhaken.' : 'Lösbar wäre sie mit einer zweiten Schräge oben. Dann würde der Haken beim Ziehen ausfedern.', p.loesbar ? strich(() => B.schnapp({ loesbar: false, namen: true }), [298, 192, 320, 192]) : strich(() => B.schnapp({ loesbar: true, namen: true }), [298, 194, 318, 206])],
       ['b) Die Nase ist breiter als das Loch. Beim Einstecken muss der Haken ausweichen und zurückfedern. Mindestens ein Teil braucht darum einen <b>elastischen Werkstoff</b>.', hakenFedert],
       ['Eine sehr harte Oberfläche hilft nicht: Harte Teile biegen sich schlecht und brechen eher. Üblich sind Kunststoff oder Federstahl.', hakenFedert],
