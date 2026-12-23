@@ -40,8 +40,10 @@ for (const [id, varianten] of ids) {
         const c = svg.getScreenCTM(), q = new DOMPoint(x, y).matrixTransform(c);
         for (const t of ['pointerdown', 'pointerup']) svg.dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', clientX: q.x, clientY: q.y, bubbles: true, cancelable: true }));
       };
-      const mitte = (l) => ('k' in l ? [l.x + l.r * Math.SQRT1_2, l.y + l.r * Math.SQRT1_2] : [(l.x1 + l.x2) / 2, (l.y1 + l.y2) / 2]);
-      if (m.weg.length) { druecke('Radieren'); for (const i of m.weg) tipp(...mitte(a.geg[i])); }
+// Radieren wie ein Mensch: dort tippen, wo keine andere Linie nahe ist
+      const punkte = (l) => Array.from({ length: 19 }, (_, n) => { const t = (n + 1) / 20, w = 2 * Math.PI * t; return 'k' in l ? [l.x + l.r * Math.cos(w), l.y + l.r * Math.sin(w)] : [l.x1 + (l.x2 - l.x1) * t, l.y1 + (l.y2 - l.y1) * t]; });
+      const frei = (i, weg) => punkte(a.geg[i]).map((q) => [Math.min(...a.geg.map((l, j) => (j === i || 'p' in l || weg.includes(j) ? 99 : Z.abstand(l, ...q)))), q]).sort((u, v) => v[0] - u[0])[0][1];
+      if (m.weg.length) { druecke('Radieren'); m.weg.forEach((i, n) => tipp(...frei(i, m.weg.slice(0, n)))); }
       const rest = m.weg.length;
       for (const l of m.linien) {
         if ('k' in l) { druecke(l.drei ? '¾-Kreis' : 'Kreis'); if (!l.drei) druecke({ b: 'breit', s: 'schmal', v: 'verdeckt', m: 'Mitte' }[l.a]); tipp(l.x, l.y); tipp(l.x + l.r, l.y); }
