@@ -17,6 +17,8 @@ function ausListe(k: string, o: number[], f: number[], liste: [string, string][]
   return wahl(k, o, liste[i][0], andere.slice(0, n - 1));
 }
 const zahl = (x: number, d = 2) => fmt(x, d);
+/** Betrag in Franken, immer mit Rappen (1,50). */
+const chf = (x: number) => x.toFixed(2).replace('.', ',');
 
 // ===================== Konstruktionsprozess =====================
 const PHASE_WARUM: [string, string][] = [
@@ -209,12 +211,13 @@ const GESTALT_WARUM: Record<B.Gestalt, string> = {
   Abmessung: 'Abmessung: Gleiche Form, aber grösser oder kleiner (Durchmesser, Dicke).',
   Werkstoff: 'Werkstoff: Gleiche Geometrie, anderer Werkstoff (z. B. Stahl → Kunststoff).',
 };
+// Reihenfolge wie in B.gestalt: [v = 0, v = 1]
 const GESTALT_TEXT: Record<B.Gestalt, string[]> = {
-  Form: ['Die Platte bekommt runde Enden.', 'Der quadratische Block wird sechseckig.'],
+  Form: ['Der quadratische Block wird sechseckig.', 'Die Platte bekommt runde Enden.'],
   Zahl: ['Der Flansch bekommt mehr Bohrungen.', 'Der Flansch bekommt mehr Bohrungen.'],
-  Lage: ['Der Lochkreis wird um 45° verdreht.', 'Die Bohrung wandert auf die andere Seite.'],
-  Abmessung: ['Die Bohrungen werden grösser.', 'Die Leiste wird dicker.'],
-  Werkstoff: ['Der Block wird aus Aluminium statt Stahl.', 'Der Block wird aus Kunststoff statt Stahl.'],
+  Lage: ['Die Bohrung wandert auf die andere Seite.', 'Der Lochkreis wird um 45° verdreht.'],
+  Abmessung: ['Die Leiste wird dicker.', 'Die Bohrungen werden grösser.'],
+  Werkstoff: ['Der Block wird aus Kunststoff statt Stahl.', 'Der Block wird aus Aluminium statt Stahl.'],
 };
 
 type Typ = 'Stoff' | 'Energie' | 'Signal';
@@ -336,7 +339,7 @@ export const AUFGABEN: Task[] = [
     text: () => 'Ein neues Drehgelenk soll entstehen. In welcher Reihenfolge laufen die vier Hauptphasen ab?',
     asks: (p) => [wahl('Reihenfolge', p.o, ORDNUNG[0], ORDNUNG.slice(1).map((t) => [t, 'Falsch: Zuerst klärt man die Aufgabe (Planen), dann sucht man Lösungen (Konzipieren), dann zeichnet und bewertet man Varianten (Entwerfen), zuletzt entstehen die Fertigungsunterlagen (Ausarbeiten).'] as [string, string]))],
     tipps: () => ['Ohne Pflichtenheft weiss man nicht, was die Lösung können muss.', 'Ideen kommen vor den massstäblichen Entwürfen.', 'Die Detailzeichnungen kommen ganz am Schluss.'],
-    loesung: () => [`${ORDNUNG[0]} (TopDesign S. 214).`, 'Merkhilfe: «Pläne Kosten Eine Ausarbeitung» → P-K-E-A.'],
+    loesung: () => [`${ORDNUNG[0]} (TopDesign S. 214).`, 'Merkhilfe: zuerst denken (Planen, Konzipieren), dann zeichnen (Entwerfen, Ausarbeiten).'],
     loesungsbild: () => B.phasen(),
   }),
   task({
@@ -469,19 +472,19 @@ export const AUFGABEN: Task[] = [
       return { k, o: mische(3) };
     },
     draw: () => B.pflichtenheft(),
-    text: (p) => `Mussziel aus dem Pflichtenheft (Buchwert): Herstellkosten höchstens CHF 5.– pro Stück. Kalkulation pro Drehgelenk: Material CHF ${zahl(p.k[0])}, Normteile CHF ${zahl(p.k[1])}, Fertigung CHF ${zahl(p.k[2])}, Montage CHF ${zahl(p.k[3])}.<br>a) Wie hoch sind die Herstellkosten pro Stück?<br>b) Ist das Mussziel erfüllt?`,
+    text: (p) => `Mussziel aus dem Pflichtenheft (Buchwert): Herstellkosten höchstens CHF 5.– pro Stück. Kalkulation pro Drehgelenk: Material CHF ${chf(p.k[0])}, Normteile CHF ${chf(p.k[1])}, Fertigung CHF ${chf(p.k[2])}, Montage CHF ${chf(p.k[3])}.<br>a) Wie hoch sind die Herstellkosten pro Stück?<br>b) Ist das Mussziel erfüllt?`,
     asks: (p) => {
       const s = p.k.reduce((a, b) => a + b);
       const ok = s <= 5 + 1e-9;
       return [{ k: 'a) Herstellkosten', unit: 'CHF', v: Math.round(s * 100) / 100, d: 2, exakt: true }, wahl('b) Mussziel', p.o, ok ? 'ja, erfüllt' : 'nein, nicht erfüllt', [
-        [ok ? 'nein, nicht erfüllt' : 'ja, erfüllt', ok ? `Falsch: ${zahl(s)} ≤ 5.– → erfüllt.` : `Falsch: ${zahl(s)} > 5.– → nicht erfüllt.`],
+        [ok ? 'nein, nicht erfüllt' : 'ja, erfüllt', ok ? `Falsch: ${chf(s)} ≤ 5.– → erfüllt.` : `Falsch: ${chf(s)} > 5.– → nicht erfüllt.`],
         ['nur als Wunschziel erfüllt', 'Falsch: «darf nicht übersteigen» ist ein Mussziel. Es ist erfüllt oder nicht.'],
       ])];
     },
     tipps: () => ['Alle Kosten pro Stück zusammenzählen.', 'Vergleichen mit der Grenze CHF 5.–.', 'Mussziel verletzt → Lösung ist nicht brauchbar.'],
     loesung: (p) => {
       const s = p.k.reduce((a, b) => a + b);
-      return [F0('K = K_Material + K_Normteile + K_Fertigung + K_Montage'), `K = ${p.k.map((c) => zahl(c)).join(' + ')} = CHF ${v(zahl(s))}`, s <= 5 ? 'CHF ' + zahl(s) + ' ≤ CHF 5.– → Mussziel erfüllt.' : 'CHF ' + zahl(s) + ' > CHF 5.– → Mussziel nicht erfüllt, Lösung überarbeiten.'];
+      return [F0('K = K_Material + K_Normteile + K_Fertigung + K_Montage'), `K = ${p.k.map((c) => chf(c)).join(' + ')} = CHF ${v(chf(s))}`, s <= 5 ? 'CHF ' + chf(s) + ' ≤ CHF 5.– → Mussziel erfüllt.' : 'CHF ' + chf(s) + ' > CHF 5.– → Mussziel nicht erfüllt, Lösung überarbeiten.'];
     },
   }),
   task({
@@ -498,7 +501,7 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Zuerst alle Stunden: Wochen · Stunden pro Woche.', 'Kosten = Stunden · Stundensatz.', 'Pro Stück: Kosten durch die Stückzahl teilen.'],
     loesung: (p) => {
       const t = p.w * p.h, K = t * p.s;
-      return [F0('K_E = t · k_h;  K_Stück = K_E : n'), `t = ${p.w} · ${p.h} h = ${t} h`, `K_E = ${t} h · ${p.s} CHF/h = CHF ${v(fmt(K, 0))}`, `K_Stück = ${fmt(K, 0)} : ${fmt(p.n, 0)} = CHF ${v(zahl(K / p.n))}`, 'Diese Kosten kommen zu den Herstellkosten dazu. Darum gehört die Stückzahl ins Pflichtenheft (Markt).'];
+      return [F0('K_E = t · k_h;  K_Stück = K_E : n'), `t = ${p.w} · ${p.h} h = ${t} h`, `K_E = ${t} h · ${p.s} CHF/h = CHF ${v(fmt(K, 0))}`, `K_Stück = ${fmt(K, 0)} : ${fmt(p.n, 0)} = CHF ${v(chf(K / p.n))}`, 'Diese Kosten kommen zu den Herstellkosten dazu. Darum gehört die Stückzahl ins Pflichtenheft (Markt).'];
     },
   }),
   task({
@@ -573,7 +576,7 @@ export const AUFGABEN: Task[] = [
     title: 'Wie lange dauert die Methode?',
     gen: () => ({ i: rng(0, 2, 1), o: mische(4), f: [0, 1, 2, 3] }),
     draw: (p) => (p.i === 2 ? B.blatt635(6, 3) : B.pinnwand(METHODE[p.i][0])),
-    text: (p) => `Wie lange dauert eine Sitzung mit der Methode <b>${METHODE[p.i][0]}</b> ungefähr?`,
+    text: (p) => `Wie lange dauert eine Sitzung mit <b>${METHODE[p.i][0]}</b> ungefähr?`,
     asks: (p) => [ausListe('Dauer', p.o, p.f, DAUER, p.i)],
     tipps: () => ['Je mehr Runden, desto länger.', 'Brainstorming ist am kürzesten.', '635 hat 6 Runden zu je 3–5 min.'],
     loesung: (p) => [DAUER[p.i][1]],
@@ -832,7 +835,10 @@ export const AUFGABEN: Task[] = [
     id: 'km40', karte: 'bewerten', stufe: 3, familie: 'kette', src: TD('227–229'),
     title: 'Zwei Varianten vergleichen und entscheiden',
     gen: () => {
-      const xs = [wert(), wert()], ys = [wert(), wert()];
+      // Gleich weit vom Idealpunkt (1;1) wäre nicht eindeutig: neu ziehen
+      const ab = (x: number, y: number) => Math.hypot(1 - x, 1 - y);
+      let xs = [wert(), wert()], ys = [wert(), wert()];
+      for (let i = 0; i < 50 && Math.abs(ab(xs[0], ys[0]) - ab(xs[1], ys[1])) < 0.02; i++) { xs = [wert(), wert()]; ys = [wert(), wert()]; }
       return { xs, ys, o: mische(4) };
     },
     draw: (p) => B.sDiagramm([{ x: p.xs[0], y: p.ys[0], name: 'V1' }, { x: p.xs[1], y: p.ys[1], name: 'V2' }]),

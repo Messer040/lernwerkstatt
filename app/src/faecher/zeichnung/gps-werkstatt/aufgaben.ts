@@ -311,6 +311,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
       const k = 6 * Math.SQRT1_2;
       d.pfeilLinie([[70 - k, 45 + k], [84, 31], [104, 31]]);
       d.notiz(86, 29.5, '⌀12');
+      d.s.lastElementChild!.setAttribute('fill', C.L); // Masszahl blau wie die übrigen Masse
       d.markiere(70, 39, 70, 51, true);
       d.bezug(30, 30, 'B', 'left', 8);
       d.bezug(106, 70, 'C', 'down', 6);
@@ -813,7 +814,7 @@ const m1 = task<PParallel>({
       `Grösster Wert: ${hs(mx)} mm. Kleinster Wert: ${hs(mn)} mm.`,
       `Abweichung = grösster − kleinster Wert = ${mmTxt(sp)} mm.`,
       sp <= p.tol ? `${mmTxt(sp)} mm ≤ ${mmTxt(p.tol)} mm: Die Platte ist gut.` : `${mmTxt(sp)} mm > ${mmTxt(p.tol)} mm: Die Platte ist Ausschuss.`,
-      'Das Vorzeichen spielt keine Rolle. Zählt nur die Spannweite der Anzeige.',
+      'Das Vorzeichen spielt keine Rolle. Es zählt nur die Spannweite der Anzeige.',
     ];
   },
 });
@@ -921,7 +922,7 @@ const m4 = task<PGesamt>({
     d.prisma(28, 44, 52, 84);
     d.prisma(104, 120, 52, 84);
     [58, 74, 90].forEach((x, i) => d.stelle(x, 66, i + 1));
-    d.messuhr(74, 32, 0.02, 84, 138);
+    d.messuhr(74, 28.6, 0.02, 84, 138);
     d.notiz(56, 78, 'Teil drehen ↻');
     return d.s;
   },
@@ -980,7 +981,8 @@ function variante(p: PBau) {
     b.bild.call({ ...b, soll }, z_, zeilen !== null);
     return z_.s;
   };
-  return { b, soll, text, bild };
+  const warum = b.warum.replace(/\bA\b/g, p.b); // Bezugsbuchstabe ist zufällig
+  return { b, soll, text, bild, warum };
 }
 
 const z1 = task<PBau>({
@@ -1005,7 +1007,7 @@ const z1 = task<PBau>({
   },
   loesung: (p) => {
     const v = variante(p);
-    return [zeileWorte(v.soll[0]), v.b.warum];
+    return [zeileWorte(v.soll[0]), v.warum];
   },
   loesungsbild: (p) => variante(p).bild('Baukasten: Lösung', variante(p).soll),
 });
@@ -1062,7 +1064,7 @@ const z2 = task<PBau>({
       symbol: 'Das Symbol war falsch.',
       wert: 'Der Wert war halbiert. Im Rahmen steht die ganze Breite der Zone.',
     };
-    return [was[p.art ?? 'wert'], zeileWorte(v.soll[0]), v.b.warum];
+    return [was[p.art ?? 'wert'], zeileWorte(v.soll[0]), v.warum];
   },
   loesungsbild: (p) => variante(p).bild('Baukasten: Lösung', variante(p).soll),
 });

@@ -162,31 +162,16 @@ export function zweiAchsen(sp: string[]): S {
 
 /** Platte mit n Bohrungen: n ≤ 4 in einer Reihe, sonst Flansch mit Lochkreis. Spezifikation an der Hinweislinie. */
 export function lochbild(n: number, sp: string[]): S {
-  const s = blatt(300, n <= 4 ? 'Platte mit Bohrungsreihe' : 'Flansch mit Lochkreis');
-  if (n <= 4) {
-    rect(s, 90, 110, 460, 120);
-    const r = 24, xs = Array.from({ length: n }, (_, i) => 90 + (460 * (i + 1)) / (n + 1));
-    xs.forEach((x) => {
-      s.append(el('circle', { cx: x, cy: 170, r, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
-      mittellinie(s, x - r - 10, 170, x + r + 10, 170); mittellinie(s, x, 170 - r - 10, x, 170 + r + 10);
-    });
-    const hx = xs[0] + r * Math.SQRT1_2, hy = 170 - r * Math.SQRT1_2;
-    s.append(el('polyline', { points: `${hx},${hy} ${hx + 50},70 ${hx + 70},70`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') }));
-    spez(s, 320, 62, sp, { fs: 20 });
-  } else {
-    const cx = 220, cy = 160, R = 125, rk = 88, r = 17;
-    s.append(el('circle', { cx, cy, r: R, fill: '#eef2f7', stroke: C.INK, 'stroke-width': LB.breit }));
-    s.append(el('circle', { cx, cy, r: 40, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
-    s.append(el('circle', { cx, cy, r: rk, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'stroke-dasharray': '24 3 2 3' }));
-    for (let i = 0; i < n; i++) {
-      const a = (i * 2 * Math.PI) / n, x = cx + rk * Math.cos(a), y = cy + rk * Math.sin(a);
-      s.append(el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
-    }
-    const a = -Math.PI / 4, bx = cx + rk * Math.cos(a), by = cy + rk * Math.sin(a);
-    const hx = bx + r * Math.SQRT1_2, hy = by - r * Math.SQRT1_2;
-    s.append(el('polyline', { points: `${hx},${hy} ${hx + 70},50 ${hx + 220},50`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') }));
-    spez(s, hx + 150, 42, sp, { fs: 20 });
-  }
+  const s = blatt(300, 'Platte mit Bohrungsreihe');
+  rect(s, 90, 110, 460, 120);
+  const r = 24, xs = Array.from({ length: n }, (_, i) => 90 + (460 * (i + 1)) / (n + 1));
+  xs.forEach((x) => {
+    s.append(el('circle', { cx: x, cy: 170, r, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
+    mittellinie(s, x - r - 10, 170, x + r + 10, 170); mittellinie(s, x, 170 - r - 10, x, 170 + r + 10);
+  });
+  const hx = xs[0] + r * Math.SQRT1_2, hy = 170 - r * Math.SQRT1_2;
+  s.append(el('polyline', { points: `${hx},${hy} ${hx + 50},70 ${hx + 70},70`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') }));
+  spez(s, 320, 62, sp, { fs: 20 });
   return s;
 }
 

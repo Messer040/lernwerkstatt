@@ -219,7 +219,8 @@ try {
           continue;
         }
         // einpassen() läuft über die Lupe: warten, bis alle Bilder zugeschnitten sind
-        await page.waitForFunction(() => [...document.querySelectorAll('figure.galerie-bild svg')].every((s) => s.dataset.eingepasst), null, { timeout: WARTEN }).catch(() => {});
+        // Nur das Bild selbst: Wurzelzeichen im Schritttext sind auch svg, werden aber nie zugeschnitten (sonst 4 min Wartezeit).
+        await page.waitForFunction(() => [...document.querySelectorAll('figure.galerie-bild .bild > svg')].every((s) => s.dataset.eingepasst), null, { timeout: WARTEN }).catch(() => {});
         const r = await page.evaluate(messen, { ...GRENZEN, handy });
         if (seed === seeds[0] && handy) anzahlBilder += r.bilder;
         for (const f of r.funde) {
