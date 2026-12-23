@@ -99,7 +99,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
     ['Gerader Zahn im Rückwärtsgang: Die ganze Breite trifft im gleichen Moment auf. Jeder Zahn gibt einen kleinen Stoss, viele Stösse geben einen Ton.', eingriffsfeld('gerade', 'gerade')],
     [`a) Man merkt es ${R('zk5', p, 0)} Rutschen kann es nicht, das wäre die Kupplung.`, zl(() => B.verzahnung('gerade'), 'Stoss, Stoss, Stoss … = Heulton')],
     [`Schräger Zahn: Er gleitet von einer Seite her in die Eingriffszone. b) Der Grund für den ruhigen Lauf: ${R('zk5', p, 1)}`, eingriffsfeld('schraeg', 'schräg')],
-    [`Die ${f('Axialkraft')} gibt es zwar auch bei schrägen Zähnen. Sie dämpft aber nichts. Sie ist der Preis und belastet die Lager.`, zl(kr('schraeg'), 'waagrechter Pfeil: Axialkraft')],
+    [`Die ${f('Axialkraft')} entsteht zwar an schrägen Zähnen. Sie dämpft aber nichts. Sie ist der Preis und belastet die Lager.`, zl(kr('schraeg'), 'waagrechter Pfeil: Axialkraft')],
     ['In der Klausur zählt der ganze Satz mit «weil»: «Schräge Zähne laufen ruhiger, weil stets mehrere Zähne gleichzeitig im Eingriff sind.»', liste('Satzbau', [['Behauptung', 'läuft ruhiger'], ['weil …', 'mehrere Zähne im Eingriff']], 1, 180)],
   ]),
   zk6: (p) => E([
