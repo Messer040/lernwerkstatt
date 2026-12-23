@@ -21,7 +21,7 @@ const g37 = (p: P37) => { const d = rd(p.D - p.L / p.x); return { d, abs: rd((d 
 const K37: Task = task<P37>({
   id: 'kg37', karte: 'verjuengung', stufe: 2, familie: 'kette', title: 'Wellenende nach Beschreibung zeichnen', src: EIG,
   gen: erst<P37>({ D: 50, l1: 60, x: 10, L: 70, M: 30, l3: 35 }, () => { for (;;) { const p = { D: pick([40, 50, 60, 70]), l1: pick([40, 50, 60, 80]), x: pick([5, 8, 10]), L: pick([40, 50, 60, 80]), M: pick([20, 24, 30, 36]), l3: pick([25, 30, 35, 45]) }; const a = g37(p).abs; if (a >= 3 && a <= 10) return p; } }),
-  text: (p) => `Mach zuerst eine Skizze mit Massen. Ein Wellenende sieht von links nach rechts so aus: Zylinder ⌀${p.D} mm, ${p.l1} mm lang. Direkt daran ein Kegel mit der Verjüngung C = 1 : ${p.x}, ${p.L} mm lang. Er beginnt mit ⌀${p.D} mm und wird nach rechts dünner. Dann ein Absatz und ein Gewindezapfen M${p.M}, ${p.l3} mm lang. a) Wie gross ist der kleine Kegeldurchmesser d? b) Wie hoch ist der Absatz zwischen Kegel und Gewindezapfen auf einer Seite? c) Wie lang ist das ganze Wellenende? d) Wie gross ist der Einstellwinkel α/2?`,
+  text: (p) => `Mach zuerst eine Skizze mit Massen. Ein Wellenende sieht von links nach rechts so aus: Zylinder ⌀${p.D} mm, ${p.l1} mm lang. Direkt daran ein Kegel mit der Verjüngung C = 1 : ${p.x}, ${p.L} mm lang. Er beginnt mit ⌀${p.D} mm und wird nach rechts dünner. Dann ein Absatz und ein Gewindezapfen M${p.M}, ${p.l3} mm lang. a) Wie gross ist der kleine Kegeldurchmesser d? b) Wie hoch ist der Absatz zwischen Kegel und Gewindezapfen auf einer Seite? c) Wie lang ist das ganze Wellenende? d) Wie gross ist der Kegelerzeugungswinkel α/2 (Einstellwinkel)?`,
   asks: (p) => { const w = g37(p); return [{ k: 'a) d', unit: 'mm', v: w.d, tol: 0.003 }, { k: 'b) Absatzhöhe', unit: 'mm', v: w.abs }, ex('c) Gesamtlänge', 'mm', w.ges), { k: 'd) α/2', unit: '°', v: w.w }]; },
   fehler: (p) => {
     const w = g37(p);
@@ -30,7 +30,7 @@ const K37: Task = task<P37>({
       { ask: 0, v: p.D - p.L / p.x / 2, msg: 'L : x ist die Abnahme im Durchmesser, nicht pro Seite. Nicht halbieren.' },
       { ask: 1, v: 2 * w.abs, msg: 'Das ist der Unterschied der Durchmesser. Auf einer Seite ist es die Hälfte.' },
       { ask: 1, v: (p.D - p.M) / 2, msg: 'Am Absatz hat der Kegel schon den kleinen Durchmesser d.' },
-      { ask: 3, v: 2 * w.w, msg: 'Das ist der Kegelwinkel α. Der Einstellwinkel ist die Hälfte.' },
+      { ask: 3, v: 2 * w.w, msg: 'Das ist der Kegelwinkel α. Der Kegelerzeugungswinkel ist die Hälfte.' },
       { ask: 3, v: (Math.atan(1 / p.x) * 180) / Math.PI, msg: 'tan(α/2) = C : 2. Die 2 fehlt.' },
     ];
   },
@@ -56,12 +56,12 @@ const g38 = (p: P38) => { const soll = XM.map((x) => rd(p.d0 + x / p.x)), ist = 
 const K38: Task = task<P38>({
   id: 'kg38', karte: 'verjuengung', stufe: 3, familie: 'fehler', title: 'Messreihe am Kegel: Eine Messung ist falsch', src: EIG,
   gen: erst<P38>({ d0: 24.2, x: 10, i: 2, e: 0.6, o: [[1, 3, 0, 2]] }, () => ({ d0: pick([18.3, 20.7, 24.2, 30.4, 32.6]), x: pick([4, 5, 8, 10, 20]), i: pick([0, 1, 2, 3]), e: pick([-0.6, -0.4, 0.4, 0.6]), o: ord(4) })),
-  text: (p) => { const w = g38(p); return `Ein Kegel hat kein Mass mehr auf der Zeichnung. Du misst den Durchmesser an vier Stellen. x ist der Abstand von der kleinen Stirnfläche: ${tab(['Messung', '1', '2', '3', '4'], [['x in mm', ...XM.map(String)], ['⌀ in mm', ...w.ist.map((v) => v.toFixed(2).replace('.', ','))]])}Der Kegel ist gerade, seine Verjüngung ist überall gleich. Eine der vier Messungen ist falsch. a) Welche? b) Wie gross ist x in C = 1 : x? c) Welcher Durchmesser wäre an der falschen Stelle richtig? d) Welchen Durchmesser hat die kleine Stirnfläche?`; },
+  text: (p) => { const w = g38(p); return `Ein Kegel hat kein Mass mehr auf der Zeichnung. Du misst den Durchmesser an vier Stellen. Der Abstand zählt ab der kleinen Stirnfläche: ${tab(['Messung', '1', '2', '3', '4'], [['Abstand in mm', ...XM.map(String)], ['⌀ in mm', ...w.ist.map((v) => v.toFixed(2).replace('.', ','))]])}Der Kegel ist gerade, seine Verjüngung ist überall gleich. Eine der vier Messungen ist falsch. a) Welche? b) Wie gross ist x in C = 1 : x? c) Welcher Durchmesser wäre an der falschen Stelle richtig? d) Welchen Durchmesser hat die kleine Stirnfläche?`; },
   asks: (p) => {
     const w = g38(p);
     return [
       W('a) falsch ist', p.o[0], `Messung ${p.i + 1}`, [0, 1, 2, 3].filter((i) => i !== p.i).map((i): [string, string] => [`Messung ${i + 1}`, `Messung ${i + 1} liegt mit zwei anderen auf einer Geraden. Rechne die Unterschiede pro 20 mm nochmals.`])),
-      ex('b) x', '', p.x), ex('c) richtiger ⌀', 'mm', w.soll[p.i], 2), ex('d) ⌀ bei x = 0', 'mm', p.d0),
+      ex('b) x', '', p.x), ex('c) richtiger ⌀', 'mm', w.soll[p.i], 2), ex('d) ⌀ der Stirnfläche', 'mm', p.d0),
     ];
   },
   fehler: (p) => {
@@ -70,7 +70,7 @@ const K38: Task = task<P38>({
       { ask: 1, v: alle, msg: 'Du hast die falsche Messung mitgerechnet. Nimm zwei Messungen, die stimmen.' },
       { ask: 1, v: 2 * p.x, msg: 'Der Durchmesser zählt ganz, nicht nur eine Seite.' },
       { ask: 2, v: w.ist[p.i], msg: 'Das ist der falsche Messwert aus der Tabelle.' },
-      { ask: 3, v: w.soll[0], msg: 'Das ist der ⌀ bei x = 10 mm. Bis zur Stirnfläche sind es noch 10 mm.' },
+      { ask: 3, v: w.soll[0], msg: 'Das ist der ⌀ im Abstand 10 mm. Bis zur Stirnfläche sind es noch 10 mm.' },
     ];
   },
   tipps: () => ['Die Messstellen liegen immer 20 mm auseinander. Der Durchmesser muss jedes Mal gleich viel wachsen.', 'Suche drei Messungen, die zusammenpassen. Achtung: Von Messung 1 zu 3 sind es 40 mm.', 'C = (D − d) : L mit zwei richtigen Messungen. Dann vom bekannten ⌀ aus vor oder zurück rechnen.'],
@@ -125,13 +125,13 @@ const g40 = (p: P40) => { const ds = rd(p.ist - p.soll), dd = ds / p.x; return {
 const K40: Task = task<P40>({
   id: 'kg40', karte: 'pruefung', stufe: 3, familie: 'waswaere', title: 'Die Nabe sitzt zu weit aussen: Wie viel abdrehen?', src: EIG,
   gen: erst<P40>({ x: 10, ist: 4, soll: 1.5, o: [[1, 0, 2]] }, () => ({ x: pick([5, 10, 12, 20]), ist: pick([3, 3.5, 4, 4.5, 5]), soll: pick([1, 1.5, 2]), o: ord(3) })),
-  text: (p) => `Eine Nabe mit Innenkegel wird auf den Kegel einer Welle gesteckt. Die Verjüngung ist C = 1 : ${p.x}. Am dicken Ende des Kegels hat die Welle einen Bund. Die Nabe klemmt schon fest, aber zwischen Nabe und Bund bleiben ${fmt(p.ist)} mm Spalt. Verlangt sind ${fmt(p.soll)} mm. Mach zuerst eine Skizze im Schnitt. a) Wie weit muss die Nabe noch in Achsrichtung rutschen? b) Welchen Teil bearbeitest du? c) Um wie viel mm muss der Kegel-⌀ dort kleiner werden? d) Welche Schnitttiefe pro Seite stellst du ein? e) Du nimmst aus Versehen 0,1 mm im Durchmesser zu viel weg. Wie viel mm rutscht die Nabe dadurch zu weit?`,
+  text: (p) => `Eine Nabe mit Innenkegel wird auf den Kegel einer Welle gesteckt. Die Verjüngung ist C = 1 : ${p.x}. Am dicken Ende des Kegels hat die Welle einen Bund. Die Nabe klemmt schon fest, aber zwischen Nabe und Bund bleiben ${fmt(p.ist)} mm Spalt. Verlangt sind ${fmt(p.soll)} mm. Mach zuerst eine Skizze im Schnitt. a) Wie weit muss die Nabe noch in Achsrichtung rutschen? b) Welchen Teil bearbeitest du? c) Um wie viel mm muss der Durchmesser dort kleiner werden? d) Welche Schnitttiefe pro Seite stellst du ein? e) Du nimmst aus Versehen 0,1 mm im Durchmesser zu viel weg. Wie viel mm rutscht die Nabe dadurch zu weit?`,
   asks: (p) => {
     const w = g40(p);
     return [
       { k: 'a) Weg der Nabe', unit: 'mm', v: w.ds },
       W('b) bearbeiten', p.o[0], 'den Aussenkegel der Welle', [
-        ['die Stirnfläche der Nabe', 'Dann wird die Nabe kürzer, und der Spalt wird sogar grösser. Der Sitz auf dem Kegel bleibt gleich.'],
+        ['die Stirnfläche der Nabe', 'Dann wird nur die Nabe kürzer. Der Sitz auf dem Kegel bleibt gleich, die Nabe rutscht nicht weiter.'],
         ['den Aussen-⌀ der Nabe', 'Der Aussen-⌀ der Nabe hat keinen Einfluss auf den Sitz am Kegel.'],
       ]),
       { k: 'c) Δd', unit: 'mm', v: w.dd, d: 3 }, { k: 'd) Schnitttiefe pro Seite', unit: 'mm', v: w.ap, d: 4 }, { k: 'e) zu weit', unit: 'mm', v: 0.1 * p.x },

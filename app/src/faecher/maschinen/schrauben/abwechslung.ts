@@ -154,9 +154,9 @@ const S52: Task = task<P52>({
   gen: erst<P52>({ d: 12, kl: '8.8', o: [[1, 0, 2]] }, () => ({ d: pick([8, 10, 12, 16, 20, 24] as const), kl: pick(['8.8', '10.9'] as const), o: ord(3) })),
   text: (p) => {
     const w = g52(p);
-    return `Eine Schaftschraube M${p.d} – ${p.kl} hat den Spannungsquerschnitt A_s = ${fmt(AS[p.d], 1)} mm² und die Streckgrenze R_e = ${re(p.kl)} N/mm². Das Tabellenbuch (S. 232) gibt diese Höchstwerte: ${tab(
-      ['Zustand der Schraube', 'μ', 'F_V in kN', 'M_A in N·m'],
-      ['mit MoS₂ geschmiert', 'leicht geölt', 'mit Klebstoff gesichert'].map((t, i) => [t, ['0,08', '0,12', '0,16'][i], fmt(w.z.FV[i] / 1000, 1), fmt(w.z.MA[i], 1)]),
+    return `Eine Schaftschraube M${p.d} – ${p.kl} hat den Spannungsquerschnitt A_s = ${fmt(AS[p.d], 1)} mm² und die Streckgrenze R_e = ${re(p.kl)} N/mm². Das Tabellenbuch (S. 232) gibt diese Höchstwerte für eine Schraube, die mit MoS₂ geschmiert, leicht geölt oder mit Klebstoff gesichert ist: ${tab(
+      ['Schraube', 'μ', 'F_V in kN', 'M_A in N·m'],
+      ['MoS₂', 'leicht geölt', 'Klebstoff'].map((t, i) => [t, ['0,08', '0,12', '0,16'][i], fmt(w.z.FV[i] / 1000, 1), fmt(w.z.MA[i], 1)]),
     )}In der Anleitung steht: leicht geölt, mit ${fmt(w.MA, 1)} N·m anziehen. Annahme: Bei gleicher Reibung wächst F_V im gleichen Verhältnis wie M_A. a) Die Monteurin schmiert mit MoS₂ und zieht trotzdem mit ${fmt(w.MA, 1)} N·m an. Welche Vorspannkraft ergibt die Rechnung? b) Bei welcher Zugkraft erreicht die Schraube die Streckgrenze? c) Was passiert mit der Schraube? d) Welche Vorspannkraft gäbe es mit Klebstoff bei ${fmt(w.MA, 1)} N·m?`;
   },
   asks: (p) => {
