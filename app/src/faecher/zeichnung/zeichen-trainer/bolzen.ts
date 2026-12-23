@@ -53,7 +53,7 @@ export const BOLZEN: Task[] = [
         text: [[B + 3, -o - 7, 'Lasche'], [-A - 3, -o + 2, 'Gabel', 'end']],
         sol: [
           { n: 'Mittellinie', w: 'Jedes runde Teil bekommt eine Mittellinie. Sie steht auf beiden Seiten vor.', s: [L('m', -E - 3, 0, E + 3, 0)] },
-          { n: `Bolzen ⌀${d} × ${2 * E}`, w: 'Der Bolzen liegt ganz vor den Bohrungen. Darum ist sein Umriss durchgehend breit.', s: [...sy(L('b', -E, r, E, r)), ...sx(L('b', E, -r, E, r))] },
+          { n: `Bolzen ⌀${d} × ${2 * E}`, w: 'Den Bolzen schneidet man längs nicht. Man sieht ihn ganz. Darum ist sein Umriss durchgehend breit.', s: [...sy(L('b', -E, r, E, r)), ...sx(L('b', E, -r, E, r))] },
           { n: 'Kanten bis an den Bolzen', w: 'Die Kanten von Gabel und Lasche enden am Bolzen. Der Bolzen verdeckt den Rest.', s: [...sx(L('b', B, -g, B, -r)), ...sx(L('b', B, r, B, g)), ...sx(L('b', A, -g, A, -r)), ...sx(L('b', A, r, A, g))] },
           { n: 'Ende der Lasche', w: 'Die Lasche darf den Gabelgrund nicht berühren. Sonst klemmt sie beim Drehen.', s: [L('b', -B, u, B, u)] },
           { n: 'Lasche schraffiert', w: 'Über und unter dem Bolzen ist es dasselbe Teil. Also gleiche Richtung.', h: [[0, -g], [0, r + 5]], hg: 'A' },
@@ -71,7 +71,7 @@ export const BOLZEN: Task[] = [
       { d: 40, s: '1,75', d2: 38, m: 2, da: 46, n: 4, B: 12, A: 22, echt: 'Nut ⌀37,5 × 1,85, Ringbreite b 4,4, Bund mindestens 3,8' },
       { d: 50, s: '2', d2: 47, m: 2, da: 57, n: 5, B: 14, A: 26, echt: 'Nut ⌀47 × 2,15, Ringbreite b 5,1, Bund mindestens 4,5' },
     ],
-    text: ({ d }) => `Der Bolzen ⌀${d} hat überall Spiel. So rutscht er heraus. Sichere ihn links und rechts mit einem Sicherungsring für Wellen. Zeichne die Nuten, die Ringe und die Bolzenenden fertig. Die Ringe liegen direkt an der Gabel an und füllen die Nut ganz aus. Fasen weglassen. Ringe schraffieren oder schwärzen ist freiwillig, aber nur oben.`,
+    text: ({ d }) => `Der Bolzen ⌀${d} hat überall Spiel. So rutscht er heraus. Sichere ihn links und rechts mit einem Sicherungsring für Wellen. Zeichne die Nuten, die Ringe und die Bolzenenden fertig. Die Ringe liegen direkt an der Gabel an und füllen die Nut ganz aus. Fasen weglassen. Schraffieren musst du nichts. Du darfst die Ringe oben schraffieren oder schwärzen, unten nicht.`,
     tipps: ({ m, n, A }) => [
       'Schalte «Spiegeln» ein. Dann zeichnest du nur eine Seite.',
       'Die Nut beginnt genau an der Aussenseite der Gabel. Nur so hat der Bolzen kein grosses axiales Spiel.',
@@ -87,7 +87,7 @@ export const BOLZEN: Task[] = [
     blatt({ d, d2, m, da, n, B, A, echt }) {
       const r = d / 2, i = d2 / 2, a = da / 2, x = A + m, E = x + n, o = r + 14, s = o + 4, b = s + 14;
       return {
-        daten: [['Nut', `⌀${d2}, ${m} breit`], ['Ring', `aussen ⌀${da}, ${m} breit gezeichnet`], ['Bund neben der Nut', `${n} breit`], ['Gabel', `${2 * A} breit`]],
+        daten: [['Nut (gerundet)', `⌀${d2}, ${m} breit`], ['Ring', `aussen ⌀${da}, ${m} breit gezeichnet`], ['Bund neben der Nut', `${n} breit`], ['Gabel', `${2 * A} breit`]],
         box: [-46, -o - 16, 92, o + b + 20], snap: Number.isInteger(i) && Number.isInteger(a) ? 1 : 0.5, sym: 'x', info: infoAchse,
         geg: [
           ...sx(L('b', B, -o - 11, B, -r)), ...sx(L('b', B, r, B, s)), ...sx(L('b', B, -o, A, -o)), ...sx(L('b', A, -o, A, -r)), ...sx(L('b', A, r, A, b)),
@@ -104,7 +104,7 @@ export const BOLZEN: Task[] = [
         ],
         leer: [[0, r / 2], [0, -r / 2], [0, o + 2], [A + m / 2, (r + a) / 2], [-A - m / 2, (r + a) / 2]], leerT: 'Der Bolzen bleibt ohne Schraffur. Beim Sicherungsring schraffiert oder schwärzt man nur eine Seite, hier oben.',
         schwarz: [[A + m / 2, -(r + a) / 2], [-A - m / 2, -(r + a) / 2]],
-        beleg: { art: 'buch', text: `Gelenk mit Sicherungsringen (KRBK 2, Kap. 5.1.4), Darstellung der Ringe nach TopDesign S. 156. Tabellenbuch S. 279: ${echt}. Hier auf ganze mm gerundet, Ring aussen = Nut-⌀ + 2 · b.` },
+        beleg: { art: 'buch', text: `Gelenk mit Sicherungsringen (KRBK 2, Kap. 5.1.4), Darstellung der Ringe nach TopDesign S. 156. Tabellenbuch S. 287 (PDF-Ausgabe S. 279): ${echt}. Hier auf ganze mm gerundet, Ring aussen = Nut-⌀ + 2 · b.` },
       };
     },
   }),
@@ -116,7 +116,7 @@ export const BOLZEN: Task[] = [
       { d: 20, l: 70, dk: 30, k: 5, le: 8, dl: 5, d2: 30, h: 4, W: 54, B: 13, o: 26, u: 24, sl: '5×32' },
       { d: 24, l: 75, dk: 36, k: 6, le: 9, dl: 6, d2: 37, h: 4, W: 58, B: 14, o: 30, u: 28, sl: '6,3×36' },
     ],
-    text: ({ d, l, sl }) => `Zeichne die Bolzenverbindung im Schnitt fertig: Bolzen mit Kopf ISO 2341-B-${d}×${l}, Scheibe ISO 8738-${d}, Splint ISO 1234-${sl}. Der Kopf liegt links an der Gabel an, die Scheibe rechts. Dann folgt der Splint. Zeichne ihn vereinfacht als Rechteck. Er steht oben und unten je 6 mm über den Bolzen vor. Fasen und Passungsspiel weglassen.`,
+    text: ({ d, l, sl }) => `Zeichne die Bolzenverbindung im Schnitt fertig: Bolzen mit Kopf ISO 2341-B-${d}×${l}, Scheibe ISO 8738-${d}, Splint ISO 1234-${sl}. Der Kopf liegt links an der Gabel an, die Scheibe rechts. Dann folgt der Splint. Er steht oben und unten je 6 mm über den Bolzen vor. Zeichne vom Splint nur, was man sieht, vereinfacht ohne Rundungen. Fasen, Passungsspiel und verdeckte Kanten weglassen.`,
     tipps: ({ d, l, le, W }) => [
       'Schalte «Spiegeln» ein. Dann zeichnest du nur die obere Hälfte.',
       'Reihenfolge von links nach rechts: Kopf, Gabel, Scheibe, Splint, Bolzenende.',
@@ -150,7 +150,7 @@ export const BOLZEN: Task[] = [
           { n: 'Innenkanten bis an den Bolzen', w: 'Die Kanten zwischen Gabel und Lasche enden am Bolzen.', s: [...sx(L('b', B, -g, B, -r)), ...sx(L('b', B, r, B, g))] },
           { n: `Scheibe ⌀${d2} × ${h}`, w: 'Die Scheibe liegt rechts an der Gabel an. Sie ist nicht geschnitten. Ihre Kante geht darum vor dem Bolzen durch.', s: [...sy(L('b', w, d2 / 2, w + h, d2 / 2)), L('b', w + h, -d2 / 2, w + h, d2 / 2)] },
           { n: 'Bolzenende', w: `Das Ende liegt ${l} mm von der Auflage des Kopfs entfernt.`, s: [...sy(L('b', w + h, r, E, r)), L('b', E, -r, E, r)] },
-          { n: 'Splint oben und unten', w: 'Der Splint steckt quer im Bolzen. Er hält die Scheibe. So kann der Bolzen nicht nach links rutschen.', s: [...sy(L('b', p - q, r, p - q, r + 6)), ...sy(L('b', p + q, r, p + q, r + 6)), ...sy(L('b', p - q, r + 6, p + q, r + 6))] },
+          { n: 'Splint oben und unten', w: 'Der Splint steckt quer im Bolzen. Im Bolzen sieht man ihn nicht. Er hält die Scheibe. So kann der Bolzen nicht nach links rutschen.', s: [...sy(L('b', p - q, r, p - q, r + 6)), ...sy(L('b', p + q, r, p + q, r + 6)), ...sy(L('b', p - q, r + 6, p + q, r + 6))] },
           { n: 'Lasche schraffiert', w: 'Über und unter dem Bolzen gleich, denn es ist dasselbe Teil.', h: [[0, -g], [0, r + 4]], hg: 'A' },
           { n: 'Gabel gegengleich schraffiert', w: 'Gabel und Lasche berühren sich. Darum verschiedene Richtungen.', h: [[-(w + B) / 2, -g], [(w + B) / 2, -g], [0, s + 5]], hg: 'B', nicht: 'A' },
         ],
@@ -164,7 +164,7 @@ export const BOLZEN: Task[] = [
     id: 'zb4', karte: 'bolzen', stufe: 3, familie: 'fehler',
     title: 'Seilrolle auf Bolzen: vier Fehler',
     varianten: [{ d: 40 }],
-    text: () => 'Eine Seilrolle dreht sich auf einem Bolzen mit Kopf. In der Zeichnung stecken <b>vier Fehler</b>: Einmal stimmt die Funktion nicht, dreimal die Darstellung. Radiere falsche Linien weg und ergänze, was fehlt.',
+    text: () => 'Eine Seilrolle dreht sich auf einem Bolzen mit Kopf. In der Zeichnung stecken <b>vier Fehler</b>: Einmal stimmt die Funktion nicht, dreimal die Darstellung. Radiere falsche Linien weg und ergänze, was fehlt. Schraffieren musst du nichts.',
     tipps: () => [
       'Funktion: Schiebe den Bolzen in Gedanken nach links und nach rechts. Was hält ihn auf?',
       'Schau dann nur den Bolzen an. Er ist ungeschnitten und liegt vor der Gabel und der Rolle. Welche Linie dürfte dort nicht sein?',
@@ -200,7 +200,7 @@ export const BOLZEN: Task[] = [
       ],
       leer: [[0, 8], [0, -8], [-29, 5], [27, 21.5], [15, -30]], leerT: 'Bolzen und Luftspalt bleiben ohne Schraffur. Den Sicherungsring schwärzt man nur auf einer Seite, hier oben.',
       schwarz: [[27, -21.5]],
-      beleg: { art: 'buch', text: 'Bolzenverbindungen (KRBK 2, Kap. 5.1.4), Schnittregeln und Masse nach Tabellenbuch. Die Rolle ist ein eigenes Teil. Nut und Ring sind auf ganze mm gerundet.' },
+      beleg: { art: 'buch', text: 'Bolzenverbindungen (KRBK 2, Kap. 5.1.4), Darstellung vom Ring nach TopDesign S. 156. Rolle und Bolzenkopf sind eigene Teile, nicht genormt. Nut und Ring nach Tabellenbuch S. 287 (PDF-Ausgabe S. 279), auf ganze mm gerundet.' },
     }),
   }),
   zeichenAufgabe<Stift>({
@@ -246,7 +246,7 @@ export const BOLZEN: Task[] = [
           { n: 'Grundplatte gegengleich schraffiert', w: 'Zwei Teile nebeneinander bekommen verschiedene Richtungen.', h: [[-r - 5, t + 8]], hg: 'B', nicht: 'A' },
         ],
         leer: [[3, t], [-3, t], [3, c / 2], [-3, c / 2], [3, (e + z) / 2], [-3, (e + z) / 2], [1, z + 1.5], [-1, z + 1.5]], leerT: 'Stift oder leere Bohrung schraffiert. Einen Stift schneidet man längs nicht.',
-        beleg: { art: 'buch', text: `Passstift im Grundloch (Fachkunde Metall S. 438, TopDesign S. 159), Stiftmasse nach Tabellenbuch S. 249. Vereinfacht: ohne Fasen${Number.isInteger(kg) ? ', Bohrspitze 6 statt 5,8 mm' : `, Bohrspitze auf ${mm(kg)} mm gerundet`}.` },
+        beleg: { art: 'buch', text: `Passstift im Grundloch (Fachkunde Metall S. 438, TopDesign S. 159), Stiftmasse nach Tabellenbuch S. 249. Vereinfacht: ohne Fasen und ohne Absatz zwischen geriebener und vorgebohrter Bohrung${Number.isInteger(kg) ? ', Bohrspitze 6 statt 5,8 mm' : `, Bohrspitze auf ${mm(kg)} mm gerundet`}.` },
       };
     },
   }),
@@ -258,7 +258,7 @@ export const BOLZEN: Task[] = [
       { d: 30, b: 8, h: 7, t1: 4, t2: 3.3 },
       { d: 50, b: 14, h: 9, t1: 5.5, t2: 3.8 },
     ],
-    text: ({ d, b, h }) => `Das Bild zeigt einen Ausschnitt quer durch Welle ⌀${d} und Nabe, im Massstab 5:1. Zeichne die Passfeder ${b}×${h} mit beiden Nuten ein und schraffiere die Schnittflächen. Die Anzeige unter dem Blatt nennt die <b>wirklichen</b> Masse. Du musst also nichts umrechnen. t<sub>1</sub> und t<sub>2</sub> zählen ab dem Scheitel der Welle (rotes Kreuz).`,
+    text: ({ d, b, h }) => `Das Bild zeigt einen Ausschnitt quer durch Welle ⌀${d} und Nabe, im Massstab 5:1. Zeichne die Passfeder ${b}×${h} mit beiden Nuten ein und schraffiere die Schnittflächen. Die Anzeige unter dem Blatt nennt die <b>wirklichen</b> Masse. Du musst also nichts umrechnen. t<sub>1</sub> und t<sub>2</sub> zählen ab dem Scheitel der Welle (rotes Kreuz). Bei der Passfeder ist die Richtung der Schraffur frei.`,
     tipps: ({ b, h, t1 }) => [
       `Die Passfeder ist ${b} mm breit. Links und rechts der Mitte liegen je ${mm(b / 2)} mm.`,
       'Unten liegt die Passfeder in der Wellennut auf. Beginne darum mit dem Nutgrund der Welle.',
@@ -292,10 +292,10 @@ export const BOLZEN: Task[] = [
           { n: `Grund der Nabennut, t₂ = ${mm(t2)}`, w: 'Die Nabennut ist tiefer, als die Passfeder vorsteht. Es bleibt ein Spalt.', s: [L('b', -x, -n, x, -n)] },
           { n: 'Welle schraffiert', w: 'Quer geschnitten wird auch die Welle schraffiert.', h: [[8, g + 8]], hg: 'A' },
           { n: 'Nabe gegengleich schraffiert', w: 'Welle und Nabe berühren sich. Darum verschiedene Richtungen.', h: [[8, -n - 6]], hg: 'B', nicht: 'A' },
-          { n: 'Passfeder schraffiert', w: 'Im Querschnitt ist die Passfeder geschnitten. Nur im Längsschnitt bleibt sie ohne Schraffur.', h: [[4, 4]] },
+          { n: 'Passfeder schraffiert', w: 'Im Querschnitt ist die Passfeder geschnitten. Nur im Längsschnitt bleibt sie ohne Schraffur. Auf Papier schraffierst du sie enger als Welle und Nabe, denn sie berührt beide.', h: [[4, 4]] },
         ],
         leer: [[4, -(o + n) / 2], [-4, -(o + n) / 2]], leerT: 'Der Spalt über der Passfeder ist Luft. Er bleibt leer.',
-        beleg: { art: 'norm', text: 'Passfeder nach DIN 6885-1, Masse und Darstellung nach Tabellenbuch S. 253 und Normen-Auszug (Ausgabe 2018, S. 277). Die Richtung der Passfeder-Schraffur ist frei.' },
+        beleg: { art: 'norm', text: 'Passfeder nach DIN 6885-1, Masse und Darstellung nach Tabellenbuch S. 253 und Normen-Auszug (Ausgabe 2018, S. 277). Vereinfacht: Die App hat nur einen Schraffurabstand. Normgerecht ist die Passfeder enger schraffiert.' },
       };
     },
   }),
