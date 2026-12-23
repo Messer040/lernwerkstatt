@@ -87,7 +87,7 @@ export const KEGEL_SCHRITTE: SchrittMap = {
       [`b) ${eq(`α = 360° · ${r} mm : ${hs} mm = <b>${gr(a)}</b>`)}`, mitZeilen(() => zuschnitt(p.k, a, a), [`α = 360° · ${r} mm : ${hs} mm = ${gr(a)}`], { resultat: true })],
       [`c) Gehe jetzt rückwärts mit Ninos Winkel. Welcher Radius gehört dazu? ${eq(`r = ${gr(af)} · ${hs} mm : 360° = ${mm(df / 2)}`)}`, mitZeilen(b, [`r = ${gr(af)} · ${hs} mm : 360° = ${mm(df / 2)}`])],
       [`c) Gefragt ist der Durchmesser. ${eq(`d = 2 · ${mm(df / 2)} = <b>${mm(df)}</b>`)}`, mitZeilen(b, [`d = 2 · ${mm(df / 2)} = ${mm(df)}`], { resultat: true })],
-      [`Kontrolle: ${mm(df)} ist grösser als ${d} mm. Das passt zu «zu weit». Schneide das violette Stück weg: ${eq(`${gr(af)} − ${gr(a)} = ${gr(af - a)}`)}.`, () => zuschnitt(p.k, a, af, true)],
+      [`Kontrolle: ${mm(df)} ist grösser als ${d} mm. Das passt zu «zu weit». Schneide das violette Stück weg: ${eq(`${gr(af)} − ${gr(a)} = ${gr(+af.toFixed(1) - +a.toFixed(1))}`)}.`, () => zuschnitt(p.k, a, af, true)],
     ]);
   },
   dg15: ({ t }: { t: Stutzen }) => {

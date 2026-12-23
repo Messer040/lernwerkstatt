@@ -126,7 +126,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
       [`b) Die wahre Länge ist die Schräge selbst. ${eq(`l = √(${p.d}² + ${p.lD}²) = <b>${mm(q.w)}</b>`)}`, mitZeilen(D(2, `${al}°`, `l = ${fmt(q.w, 1)}`), [`l = √(${p.d}² + ${p.lD}²) = ${mm(q.w)}`], { resultat: true })],
       [`c) Ein Kreis ist gleich lang wie breit. Die Breite ist immer ${p.d} mm. Also muss auch l_D ${p.d} mm sein. Zwei gleiche Katheten geben <b>45°</b>.`, () => bolzenBild({ d: p.d, lD: p.d })],
       ['d) Klappe die Fläche heraus. Wahr siehst du sie nur, wenn du <b>rechtwinklig zur Schnittebene</b> schaust. Parallel dazu siehst du nur eine Linie, wie in V.', () => bolzenBild(p, true)],
-      [`Kontrolle mit dem Sinus: ${eq(`${p.d} mm : sin ${al}° = ${mm(p.d / Math.sin((+q.al.toFixed(1) * Math.PI) / 180))}`)}. Das passt zu b). Und l ist länger als l_D = ${p.lD} mm.`, D(2, `${al}°`, `l = ${fmt(q.w, 1)}`)],
+      [`Kontrolle mit dem Sinus: ${eq(`${p.d} mm : sin ${al}° = ${mm(p.d / Math.sin((+q.al.toFixed(1) * Math.PI) / 180))}`)}. Das passt zu b), bis auf die Rundung. Und l ist länger als l_D = ${p.lD} mm.`, D(2, `${al}°`, `l = ${fmt(q.w, 1)}`)],
     ]);
   },
   dgk2: (p: { D: number; e: number; w: EckArt[] }) => {
