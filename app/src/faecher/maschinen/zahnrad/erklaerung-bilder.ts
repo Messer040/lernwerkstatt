@@ -102,7 +102,9 @@ export const teilkreise = (z1: number, z2: number, o: KreiseT = {}): Bild => () 
   const rad = (x1: number, x2: number, t?: string) => {
     if (t === undefined) return;
     line(s, x1, cy, x2, cy, { stroke: o.hi ? '#e0a800' : C.L, 'stroke-width': 4.5 });
-    blau(s, (x1 + x2) / 2, cy - 14, t, M);
+    // Kurzer Radius, langer Text: rechtsbündig vor den Wälzpunkt, damit er die Kreise nicht schneidet
+    if (t.length > 4 && x2 - x1 < 90) blau(s, x2 - 12, cy - 14, t, { 'text-anchor': 'end' });
+    else blau(s, (x1 + x2) / 2, cy - 14, t, M);
   };
   rad(c1, xb, o.r1); rad(xb, c2, o.r2);
   for (const c of [c1, c2]) s.append(el('circle', { cx: c, cy, r: 5, fill: C.INK }));
@@ -241,7 +243,7 @@ export const dreieck = (grad: number, o: { w: string; an: string; geg: string; h
 // ---------- Kegelrad und Zahnstange ----------
 /** Zahnkopf am Kegelrad: steht senkrecht auf dem Teilkegel, also schräg. Nur m · cos δ zählt für den Durchmesser. */
 export const kopfSchraeg = (grad: number, o: { cos?: string; sin?: string; w?: string } = {}): Bild => () => {
-  const s = blatt(310, 'Zahnkopf am Kegelrad, schräg zur Achse'), w = Math.max(18, Math.min(44, grad)) * G, S0: P = [40, 276], L = Math.min(420, 150 / Math.sin(w)), H = 112;
+  const s = blatt(324, 'Zahnkopf am Kegelrad, schräg zur Achse'), w = Math.max(18, Math.min(44, grad)) * G, S0: P = [40, 292], L = Math.min(420, 150 / Math.sin(w)), H = 112;
   const T: P = [S0[0] + L * Math.cos(w), S0[1] - L * Math.sin(w)], K: P = [T[0] - H * Math.sin(w), T[1] - H * Math.cos(w)];
   mittellinie(s, 20, S0[1], 620, S0[1]); t21(s, 620, S0[1] - 10, 'Radachse', { 'font-size': 19, fill: C.GRAU, 'text-anchor': 'end' });
   strichP(s, S0[0], S0[1], T[0], T[1]);

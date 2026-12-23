@@ -1,6 +1,7 @@
 // Bild-Erklärung: Schrägverzahnung, Innenverzahnung, Kopfspiel nach Buch, Werkzeug, Ventilator (z35–z46).
 import type { SchrittMap } from '../../../core/erklaerung';
 import { E, gegGes, hebe, tausche, type Bild } from '../../../core/schritte';
+import type { ChoiceAsk } from '../../../core/types';
 import { eq, l, v } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
 import { schema } from '../uebersetzung/bilder';
@@ -153,10 +154,16 @@ export const SCHRAEG: SchrittMap = {
       ['Der Eingriffswinkel ist die Neigung einer Flanke: 20°. Beide Flanken zusammen geben den Flankenwinkel 40° der Zahnstange.', eingriffswinkel()],
       ['Beim Profilfräsen hat das Werkzeug die Form der Lücke. Diese Form ändert sich mit der Zähnezahl. Genau genommen braucht jede ihr eigenes Werkzeug.', pr],
     ];
-    const an = [0, 1, 2, 3].filter((i) => i !== p.k), GEG = ['Ein Profilfräser passt nicht für alle Zähnezahlen, denn die Lücke ändert ihre Form.', 'Viele Zähne sind kein Problem, der Unterschnitt trifft die kleinen Räder.', '40° ist der Winkel zwischen beiden Flanken, nicht der Eingriffswinkel.', 'Wälzfräsen braucht gerade nicht für jede Zähnezahl ein Werkzeug.'];
+    const an = [0, 1, 2, 3].filter((i) => i !== p.k), opts = (AUFGABEN_RB.find((t) => t.id === 'z45')!.asks(p)[0] as ChoiceAsk).opts;
+    const F: [string, string, Bild][] = [
+      ['Profilfräsen: ein', 'Das Werkzeug hat genau die Form der Zahnlücke. Bei wenig Zähnen ist die Lücke anders geformt als bei vielen. Eines für alle geht nicht.', pr],
+      ['Nullräder mit mehr', 'Unterschnitt trifft die <b>kleinen</b> Räder. Dort gräbt sich das Werkzeug in den Zahnfuss. Die Grenze ist 17, aber nach unten.', u(1)],
+      ['Der Eingriffswinkel', '40° ist der Winkel zwischen linker und rechter Flanke der Zahnstange. Der Eingriffswinkel zählt nur eine Flanke, also die Hälfte.', eingriffswinkel()],
+      ['Wälzfräsen: ein', 'Werkzeug und Rad rollen aufeinander ab. Die Flanke entsteht aus dieser Bewegung und passt sich der Zähnezahl von selbst an.', w],
+    ];
     return E([
       ['Drei Themen sind gemischt: Verfahren (Wälzen oder Profil), Zahnfuss kleiner Räder und Winkel der Flanke. Geh jede Aussage einzeln durch.', () => Z.rad({ z: p.z }, { z: `z = ${p.z}` })],
-      ...an.map((i): [string, Bild] => [`${T[i][0]} <b>Falsch</b> ist darum die Aussage im Text: ${GEG[i]}`, T[i][1]]),
+      ...an.map((i): [string, Bild] => [`«${opts.find((o) => o.startsWith(F[i][0]))}» <b>Falsch.</b> ${F[i][1]}`, F[i][2]]),
       [`${T[p.k][0]} Richtig ist: ${R('z45', p)}`, T[p.k][1]],
     ]);
   },

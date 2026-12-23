@@ -74,7 +74,7 @@ export const KEGEL_SCHRITTE: SchrittMap = {
     const q = schneckentrieb(p.m, 1, p.d1, p.z2), at = `a = ${fmt(p.a)}`, b = (o: Partial<Record<'d1' | 'a' | 'rk', string>> = {}): Bild => () => B.schneckenrad({ info: `m = ${fmt(p.m)} mm,  z_2 = ${p.z2}`, m: { a: at, d1: 'd_1 = ?', rk: 'r_k = ?', ...o } });
     return E([
       [gegGes(`${l('a = ' + mmx(p.a))}, z_2 = ${p.z2}, ${l('m = ' + mmx(p.m))}`, `${l('d_2')}, ${l('d_1')}, ${l('d_a1')}, ${l('r_k')}`), hebe(b(), at)],
-      ['Vom Rad kennst du alles. Der Achsabstand besteht aus dem Radius vom Rad und dem Radius der Schnecke. Was das Rad nicht braucht, bleibt für die Schnecke.', teilkreise(1, 2, { r1: 'd_1 : 2 = ?', r2: 'd_2 : 2', a: 'a', hi: true })],
+      ['Vom Rad kennst du alles. Der Achsabstand besteht aus dem Radius vom Rad und dem Radius der Schnecke. Was das Rad nicht braucht, bleibt für die Schnecke.', teilkreise(1, 2, { r1: 'r_1 = ?', r2: 'r_2', a: 'a', hi: true })],
       [`a) Zuerst das Rad: ${eq(l('d_2') + ` = m · z_2 = ${mmx(p.m)} · ${p.z2} = ${mmx(q.d2)}`)}`, rz(hebe(b(), 'd_2'), `d_2 = ${mmx(p.m)} · ${p.z2} = ${mmx(q.d2)}`)],
       [`b) Umstellen: ${eq(l('a') + ' = (d_1 + d_2) : 2')}, mal 2, dann d_2 abziehen. ${eq(l('d_1') + ` = 2 · a − d_2 = ${mmx(2 * p.a)} − ${mmx(q.d2)} = ${mmx(p.d1)}`)}`, rz(b({ d1: `d_1 = ${p.d1}` }), 'd_1 = 2 · a − d_2', `d_1 = ${mmx(2 * p.a)} − ${mmx(q.d2)} = ${mmx(p.d1)}`)],
       [`c) Der Schneckenzahn steht auf beiden Seiten um m vor: ${eq(l('d_a1') + ` = d_1 + 2 · m = ${mmx(p.d1)} + ${mmx(2 * p.m)} = ${mmx(q.da1)}`)}`, rz(hebe(() => B.schnecke({ z1: 1, info: 'Schnecke von der Seite, Gangzahl frei gewählt' }), 'd_1', 'd_a1'), `d_a1 = ${mmx(p.d1)} + ${mmx(2 * p.m)} = ${mmx(q.da1)}`)],
