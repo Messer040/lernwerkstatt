@@ -28,6 +28,9 @@ const zahl = (k: string, v: number, unit = 'mm', d?: number): NumAsk => exaktNum
 const gerundet = (k: string, v: number, d: number, unit = 'mm'): NumAsk => ({ k, unit, v: Number(v.toFixed(d)), d, tol: (0.6 * 10 ** -d) / v });
 const NA = (s: string) => `nach NA 2022 S. ${s} (eigene Zeichnung)`;
 const TBG = 'TB «Gusstoleranzen»';
+/** Zahl mit genau 2 Stellen, z. B. 72,10. */
+export const z2 = (v: number) => v.toFixed(2).replace('.', ',');
+export const z3 = (v: number) => v.toFixed(3).replace('.', ',');
 /** Zufällige, zeichenbare Masse des Lagerbocks. */
 export const bockMass = (): B.BockMass => ({ H: pick([50, 55, 60]), D: pick([32, 35, 36]), b: pick([40, 42, 44]), zF: pick([2, 3, 4]), zN: pick([2, 3, 4]), zB: pick([2, 3, 4]) });
 /** Kleinste Zugabe je Seite für ein beidseitig bearbeitetes Aussenmass. */
@@ -69,7 +72,7 @@ const mzg1 = task({
 export const ANG_TEXT: Record<B.Angabe, [string, string]> = {
   strahl: ['Alle Flächen bleiben roh und werden gestrahlt', 'Kreis im Symbol: kein Abtragen erlaubt. Über der Linie steht das Verfahren.'],
   radius: ['Radien ohne eigenes Mass sind 3 mm gross', 'So muss man nicht jeden Gussradius einzeln bemassen.'],
-  schraege: ['Güteklasse für die Formschräge am Modell', 'H2 ist eine Güteklasse nach EN 12890, kein Winkel und keine Höhe.'],
+  schraege: ['Güteklasse für die Formschräge am Modell', 'H2 ist eine Güteklasse nach EN 12890 (H = Modell aus Holz), kein Winkel.'],
   dctg: ['Toleranzgrad für Längenmasse ohne Toleranz', 'D = dimensional: Mass. Grösserer Grad = grössere Toleranz.'],
   gctg: ['Toleranzgrad für Form und Lage am Gussteil', 'G = geometrical: Geometrie.'],
   ds: ['Bezugssystem für die allgemeinen Lagetoleranzen', 'DS = datum system. Die Buchstaben stehen auch an den Bezugsflächen.'],
@@ -158,7 +161,7 @@ const mzg5 = task({
       ]),
     ];
   },
-  tipps: () => ['Die Form besteht aus zwei Hälften. Beide müssen sich vom Zapfen lösen.', 'P steht für plus, M nach dem T für minus.', 'Von der Teilungsebene weg wird jedes Gussteil schmaler, bei TP und bei TM.'],
+  tipps: () => ['Die Form besteht aus zwei Hälften. Beide müssen sich vom Zapfen lösen.', 'P steht für plus, M nach dem T für minus.', 'Von der Teilungsebene weg wird der Zapfen dünner, bei TP und bei TM.'],
   loesung: (p) => ['a) Raute und M auf einer schmalen Volllinie: Teilungsebene der Form (NA 2.15).', p.art === 'TP' ? `b) TP: Die Schräge kommt dazu. ⌀${p.d} gilt an den Kanten. In der Teilungsebene ist der Zapfen dicker. (Beide Hälften sind hier gleich hoch, darum gilt es oben und unten.)` : `b) TM: Die Schräge geht weg. ⌀${p.d} gilt in der Teilungsebene. An den Kanten ist der Zapfen dünner.`, 'c) In der Teilungsebene. So lösen sich beide Formhälften.'],
 });
 
@@ -166,15 +169,15 @@ const mzg6 = task({
   id: 'mzg6', karte: 'guss', stufe: 3, familie: 'rechnen', src: NA('532'), title: 'Durchmesser mit Formschräge rechnen', knobel: true,
   gen: () => { const [ho, hu] = pick([[40, 25], [45, 20], [30, 40], [50, 30], [25, 45]]); return { art: pick(['TP', 'TM'] as const), d: pick([50, 60, 70, 80]), ho, hu, w: pick([1, 2, 3]) }; },
   draw: (p) => B.zapfen(p),
-  loesungsbild: (p) => { const q = B.zapfenD(p); return B.zapfen(p, { bedeutung: true, lbl: { o: `⌀${fmt(q.o, 2)}`, t: `⌀${fmt(q.t, 2)}`, u: `⌀${fmt(q.u, 2)}` } }); },
+  loesungsbild: (p) => { const q = B.zapfenD(p); return B.zapfen(p, { bedeutung: true, lbl: { o: `⌀${z2(q.o)}`, t: `⌀${z2(q.t)}`, u: `⌀${z2(q.u)}` } }); },
   text: (p) => `Gegossener Zapfen ⌀${p.d}, Formschräge ${p.w}°${p.art}. Die Angabe steht oberhalb der Linie, also gilt sie für die obere Kante. Die untere Hälfte beginnt in der Teilungsebene mit demselben Durchmesser.<br>ges.: a) ⌀ ${p.art === 'TP' ? 'in der Teilungsebene' : 'an der oberen Kante'}, b) ⌀ an der unteren Kante (je 2 Stellen).`,
-  asks: (p) => { const q = B.zapfenD(p); return [gerundet(p.art === 'TP' ? 'a) ⌀ Teilungsebene' : 'a) ⌀ obere Kante', p.art === 'TP' ? q.t : q.o, 2), gerundet('b) ⌀ untere Kante', q.u, 2)]; },
+  asks: (p) => { const q = B.zapfenD(p); return [gerundet(p.art === 'TP' ? 'a) ⌀ Teilungsebene' : 'a) ⌀ obere Kante', p.art === 'TP' ? q.t : q.o, 2), { ...gerundet('b) ⌀ untere Kante', q.u, 2), tol: 0.0125 / q.u }]; },
   fehler: (p) => { const t = Math.tan((p.w * Math.PI) / 180) * p.ho; return [{ ask: 0, v: Number((p.d + (p.art === 'TP' ? t : -t)).toFixed(2)), msg: 'Die Schräge ist links und rechts. Am Durchmesser zählt sie zweimal.' }]; },
   tipps: (p) => ['Zeichne auf einer Seite ein Dreieck: Höhe h, Winkel α. Gesucht ist die kurze Seite.', 'Kurze Seite = h · tan α. Am Durchmesser zählt sie zweimal.', p.art === 'TP' ? 'TP: Von der oberen Kante bis zur Teilungsebene wird der Zapfen dicker, danach wieder dünner.' : 'TM: Von der Teilungsebene weg wird der Zapfen nach oben und nach unten dünner.'],
   loesung: (p) => {
-    const q = B.zapfenD(p), T = fmt(q.t, 2);
-    return [p.art === 'TP' ? `a) ${eq(`D_T = ${p.d} mm + 2 · ${p.ho} mm · tan ${p.w}° = ${T} mm`)}` : `a) In der Teilungsebene gilt ⌀${p.d}. ${eq(`d_o = ${p.d} mm − 2 · ${p.ho} mm · tan ${p.w}° = ${fmt(q.o, 2)} mm`)}`,
-      `b) ${eq(`d_u = ${T} mm − 2 · ${p.hu} mm · tan ${p.w}° = ${fmt(q.u, 2)} mm`)}`, 'Gleiche Formel wie im Normen-Auszug: D = d + 2 · tan α · L.'];
+    const q = B.zapfenD(p), T = z2(q.t);
+    return [p.art === 'TP' ? `a) ${eq(`D_T = ${p.d} mm + 2 · ${p.ho} mm · tan ${p.w}° = ${T} mm`)}` : `a) In der Teilungsebene gilt ⌀${p.d}. ${eq(`d_o = ${p.d} mm − 2 · ${p.ho} mm · tan ${p.w}° = ${z2(q.o)} mm`)}`,
+      `b) ${eq(`d_u = ${T} mm − 2 · ${p.hu} mm · tan ${p.w}° = ${z2(q.u)} mm`)}`, 'Gleiche Formel wie im Normen-Auszug: D = d + 2 · tan α · L.'];
   },
 });
 
@@ -279,11 +282,11 @@ const mzg10 = task({
 });
 
 const mzg11 = task({
-  id: 'mzg11', karte: 'guss', stufe: 3, familie: 'kette', src: NA('535'), title: 'Linienprofil ringsum am Gussteil',
+  id: 'mzg11', karte: 'guss', stufe: 3, familie: 'kette', src: NA('535'), title: 'Flächenprofil ringsum am Gussteil',
   gen: () => { const [R, q] = pick([[22, 14], [24, 15], [20, 12], [25, 16]]); return { h: { R, r: q, a: pick([55, 60, 65]), t: pick([1, 1.2, 1.6]) }, o: misch() }; },
   draw: (p) => B.kipphebel(p.h),
   loesungsbild: (p) => B.kipphebel(p.h, { zone: true, laenge: `${fmt(p.h.R + p.h.r + p.h.a - p.h.t, 1)} … ${fmt(p.h.R + p.h.r + p.h.a + p.h.t, 1)}` }),
-  text: () => 'Kipphebel roh, Vorderansicht und Seitenansicht. Die Aussenkontur hat eine Linienprofiltoleranz. Die Zone liegt symmetrisch zur theoretisch genauen Kontur.',
+  text: () => 'Kipphebel roh, Vorderansicht und Seitenansicht. Der Umfang hat eine Flächenprofiltoleranz. Die Zone liegt symmetrisch zur theoretisch genauen Kontur.',
   asks: (p) => {
     const L = p.h.R + p.h.r + p.h.a, t = p.h.t;
     return [
@@ -310,9 +313,9 @@ const mzg11 = task({
 const mzg12 = task({
   id: 'mzg12', karte: 'guss', stufe: 3, familie: 'rechnen', src: NA('534 und 536'), title: 'Stiftlöcher mit Position ⌀0 Ⓜ',
   gen: () => { const d = pick([5, 6, 8, 10, 12]), T = H7[d]; return { d, a: pick([60, 70, 80]), e: pick([4, 6, 8, 10].filter((x) => x < T)), o: misch() }; },
-  draw: (p) => B.deckel(p, { ist: `Ist: ⌀${fmt(p.d + p.e / 1000, 3)}` }),
-  loesungsbild: (p) => B.deckel(p, { ist: `Ist: ⌀${fmt(p.d + p.e / 1000, 3)}`, zone: true }),
-  text: (p) => `Der Gussdeckel sitzt mit zwei Zylinderstiften auf dem Gehäuse. Am linken Loch misst du ⌀${fmt(p.d + p.e / 1000, 3)}. ⌀${p.d} H7 = +${H7[p.d]} µm / 0.`,
+  draw: (p) => B.deckel(p, { ist: `Ist: ⌀${z3(p.d + p.e / 1000)}` }),
+  loesungsbild: (p) => B.deckel(p, { ist: `Ist: ⌀${z3(p.d + p.e / 1000)}`, zone: true }),
+  text: (p) => `Im Gehäuse stecken zwei Zylinderstifte ⌀${p.d} h8. Der Gussdeckel wird darauf gesteckt. Am linken Loch misst du ⌀${z3(p.d + p.e / 1000)}. ⌀${p.d} H7 = +${H7[p.d]} µm / 0.`,
   asks: (p) => [
     wahl(`a) Ein Loch ist genau ⌀${p.d},000. Wie gross ist die Positionstoleranz?`, p.o[0], '0 mm, die Lage muss genau stimmen', [
       ['beliebig, weil im Rahmen eine 0 steht', '0 heisst nicht «keine Vorschrift». 0 heisst: keine Abweichung.'],
@@ -325,26 +328,35 @@ const mzg12 = task({
     ]),
   ],
   fehler: (p) => [{ ask: 2, v: p.e, msg: 'Die Zone ist ein Kreis mit diesem Durchmesser. Die Achse darf um den Radius weg.' }],
-  tipps: () => ['Ⓜ = Maximum-Material-Bedingung. Beim Loch ist am meisten Material da, wenn es am kleinsten ist.', 'Je grösser das Loch, desto mehr darf es verschoben sein: Zusatz = Istmass − kleinstes Loch.', 'Die Toleranzzone ist ein Kreis. Gemessen vom genauen Ort zählt der Radius.'],
-  loesung: (p) => [`a) Kleinstes Loch = Maximum-Material. Toleranz ${eq('0 mm')}.`, `b) ${eq(`${fmt(p.d + p.e / 1000, 3)} mm − ${p.d} mm = ${p.e} µm`)}`, `c) ${eq(`${p.e} µm : 2 = ${fmt(p.e / 2)} µm`)}`, `d) Grösstes Loch: ${eq(`⌀${p.d} + ${H7[p.d]} µm`)}, also ${H7[p.d]} µm.`, 'e) Ein grosses Loch darf mehr verschoben sein, ein kleines nicht. Der Stift passt immer, und die Werkstatt hat die ganze H7-Toleranz.'],
+  tipps: () => ['Ⓜ = Maximum-Material-Bedingung. Beim Loch ist am meisten Material da, wenn es am kleinsten ist.', 'h8 heisst: Der Stift ist nie dicker als das Nennmass. Je grösser das Loch, desto mehr darf es verschoben sein: Zusatz = Istmass − kleinstes Loch.', 'Die Toleranzzone ist ein Kreis. Gemessen vom genauen Ort zählt der Radius.'],
+  loesung: (p) => [`a) Kleinstes Loch = Maximum-Material. Toleranz ${eq('0 mm')}.`, `b) ${eq(`${z3(p.d + p.e / 1000)} mm − ${p.d} mm = ${p.e} µm`)}`, `c) ${eq(`${p.e} µm : 2 = ${fmt(p.e / 2)} µm`)}`, `d) Grösstes Loch: ${eq(`⌀${p.d} + ${H7[p.d]} µm`)}, also ${H7[p.d]} µm.`, 'e) Ein grosses Loch darf mehr verschoben sein, ein kleines nicht. Der Stift h8 ist nie dicker als das Nennmass. Er passt immer, und die Werkstatt hat die ganze H7-Toleranz.'],
 });
 
+/** Vergleich der zwei Gusseisen aus den Vorlagen (TB: Bezeichnung der Gusseisen). */
+export const GUSSEISEN = {
+  'EN-GJL-200': 'GJL = Lamellengrafit, Zugfestigkeit mindestens 200 N/mm². Zum Vergleich: EN-GJS-400-18 hat Kugelgrafit, ist fester und zäher (Zugfestigkeit 400 N/mm², Bruchdehnung 18 %).',
+  'EN-GJS-400-18': 'GJS = Kugelgrafit, Zugfestigkeit mindestens 400 N/mm², Bruchdehnung 18 %. Zum Vergleich: EN-GJL-200 hat Lamellengrafit und ist spröde (Zugfestigkeit 200 N/mm²).',
+} as const;
 const mzg13 = task({
   id: 'mzg13', karte: 'guss', stufe: 3, familie: 'umgekehrt', src: `${NA('532/534')}, ${TBG}`, title: 'Prüfung: Rohteil aus dem Fertigteil ableiten', knobel: true,
-  gen: () => ({ m: bockMass(), g: pick([8, 9, 10]), o: misch() }),
+  gen: () => ({ m: bockMass(), g: pick([8, 9, 10]), o: misch(), w: pick(['EN-GJL-200', 'EN-GJS-400-18'] as const) }),
   draw: (p) => B.bock('fertig', { m: p.m }),
   loesungsbild: (p) => B.bock('roh', { m: p.m, angaben: true, grad: p.g }),
-  text: ({ m, g }) => `Du hast nur das Blatt «bearbeitet». Leite daraus das Rohteil ab.<br><b>Zugaben:</b> Fussfläche ${m.zF} mm, jede Naben-Stirnseite ${m.zN} mm, Bohrung ${m.zB} mm je Seite. <b>Guss:</b> DCTG ${g} (${TBG}), Toleranz symmetrisch, Zugabe auf beide Stirnseiten gleich verteilt. <b>Werkstoff:</b> EN-GJL-200.`,
-  asks: ({ m, g, o }) => {
+  text: ({ m, g, w }) => `Du hast nur das Blatt «bearbeitet». Leite daraus das Rohteil ab.<br><b>Zugaben:</b> Fussfläche ${m.zF} mm, jede Naben-Stirnseite ${m.zN} mm, Bohrung ${m.zB} mm je Seite. <b>Guss:</b> DCTG ${g} (${TBG}), Toleranz symmetrisch, Zugabe auf beide Stirnseiten gleich verteilt. <b>Werkstoff:</b> ${w}.`,
+  asks: ({ m, g, o, w }) => {
     const R = B.rohB(m), T = gussToleranz(R, g);
     return [
       zahl('a) Achshöhe roh', B.rohH(m)), zahl('b) Nabenbreite roh', R), zahl('c) Bohrung roh ⌀', B.rohD(m)),
       zahl('d) ganze Gusstoleranz T der Nabenbreite', T, 'mm', 1),
       zahl('e) kleinste Zugabe je Stirnseite', Number(zMin(R, T, m.b).toFixed(2)), 'mm', 2),
-      wahl('f) Was sagt der Werkstoff EN-GJL-200?', o[0], 'Lamellengrafit, Zugfestigkeit 200 N/mm²', [
+      w === 'EN-GJL-200' ? wahl('f) Was sagt der Werkstoff EN-GJL-200?', o[0], 'Lamellengrafit, Zugfestigkeit 200 N/mm²', [
         ['Kugelgrafit, Zugfestigkeit 200 N/mm²', 'Kugelgrafit heisst GJS, zum Beispiel EN-GJS-400-18.'],
         ['Lamellengrafit, Streckgrenze 200 N/mm²', 'Die Zahl bei Gusseisen ist die Mindestzugfestigkeit.'],
         ['Lamellengrafit, Brinellhärte 200 HB', 'Bei der Härte steht HB im Namen, zum Beispiel EN-GJL-HB195.'],
+      ]) : wahl('f) Was sagt der Werkstoff EN-GJS-400-18?', o[0], 'Kugelgrafit, Zugfestigkeit 400 N/mm², Dehnung 18 %', [
+        ['Lamellengrafit, Zugfestigkeit 400 N/mm², Dehnung 18 %', 'Lamellengrafit heisst GJL, zum Beispiel EN-GJL-200.'],
+        ['Kugelgrafit, Streckgrenze 400 N/mm², Dehnung 18 %', 'Die erste Zahl ist die Mindestzugfestigkeit, nicht die Streckgrenze.'],
+        ['Kugelgrafit, Zugfestigkeit 400 N/mm², Härte 18 HRC', 'Die zweite Zahl ist die Bruchdehnung in Prozent.'],
       ]),
     ];
   },
@@ -353,7 +365,7 @@ const mzg13 = task({
     { ask: 4, v: Number((m.zN - T / 2).toFixed(2)), msg: 'T/2 fehlt an der ganzen Breite. Je Stirnseite ist es die Hälfte davon.' },
   ].filter((f) => f.v > 0); },
   tipps: () => ['Skizziere das Fertigteil und zeichne die Zugabe aussen dazu, in der Bohrung innen.', 'T: Zeile nach dem Rohmass der Nabenbreite, Spalte nach DCTG.', 'Schlechtester Fall: Die Nabe kommt mit dem Mindestmass aus der Giesserei.'],
-  loesung: ({ m, g }) => { const R = B.rohB(m), T = gussToleranz(R, g); return [`a) ${eq(`${m.H} + ${m.zF} = ${B.rohH(m)} mm`)}`, `b) ${eq(`${m.b} + 2 · ${m.zN} = ${R} mm`)}`, `c) ${eq(`${m.D} − 2 · ${m.zB} = ${B.rohD(m)} mm`)}`, `d) Nennmass ${R} mm, DCTG ${g}: ${eq(`T = ${fmt(T, 1)} mm`)}`, `e) Mindestmass ${fmt(R - T / 2, 2)} mm. ${eq(`(${fmt(R - T / 2, 2)} − ${m.b}) : 2 = ${fmt(zMin(R, T, m.b), 2)} mm`)}`, 'f) GJL = Gusseisen mit Lamellengrafit, R_m mindestens 200 N/mm².']; },
+  loesung: ({ m, g, w }) => { const R = B.rohB(m), T = gussToleranz(R, g); return [`a) ${eq(`${m.H} + ${m.zF} = ${B.rohH(m)} mm`)}`, `b) ${eq(`${m.b} + 2 · ${m.zN} = ${R} mm`)}`, `c) ${eq(`${m.D} − 2 · ${m.zB} = ${B.rohD(m)} mm`)}`, `d) Nennmass ${R} mm, DCTG ${g}: ${eq(`T = ${fmt(T, 1)} mm`)}`, `e) Mindestmass ${fmt(R - T / 2, 2)} mm. ${eq(`(${fmt(R - T / 2, 2)} − ${m.b}) : 2 = ${fmt(zMin(R, T, m.b), 2)} mm`)}`, `f) ${GUSSEISEN[w]}`]; },
 });
 
 const mzg14 = task({

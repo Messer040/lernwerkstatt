@@ -5,16 +5,16 @@ import { l, r } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
 import { gussToleranz } from '../../fertigung/urformen/rechnen';
 import * as B from './guss-bilder';
-import { ANG_TEXT, FL_NAME, H7, alleMasse, zMin } from './guss';
+import { ANG_TEXT, FL_NAME, H7, alleMasse, GUSSEISEN, z2, z3, zMin } from './guss';
 
 const { yt, y0, yAng } = B.BOCK;
 /** Oranger Rahmen um eine Stelle. */
 const rahmen = (b: Bild, ...f: [number, number, number, number][]): Bild => dazu(b, (s) => f.forEach((q) => B.hervor(s, ...q)));
-const BER: [number, string][] = [[25, '> 16 … 25'], [40, '> 25 … 40'], [63, '> 40 … 63'], [100, '> 63 … 100']];
-/** Tabellenauszug: Zeilen 16 bis 100 mm, drei Grade ab g. hell = Nennmass und Grad. */
+const BER: [number, string][] = [[16, '> 10 … 16'], [25, '> 16 … 25'], [40, '> 25 … 40'], [63, '> 40 … 63'], [100, '> 63 … 100']];
+/** Tabellenauszug: Zeilen 10 bis 100 mm, drei Grade ab g. hell = Nennmass und Grad. */
 const tab = (g: number, hell: [number, number][] = []): Bild => () => B.tabelle(['Nennmass', ...[0, 1, 2].map((i) => `DCTG ${g + i}`)], BER.map(([n, t]) => [t, ...[0, 1, 2].map((i) => fmt(gussToleranz(n, g + i), 1))]),
   hell.map(([n, q]) => [BER.findIndex(([b]) => n <= b), q - g]));
-const m3 = (x: number) => fmt(x, 3);
+const m3 = z3;
 
 export const GUSS_SCHRITTE: SchrittMap = {
   mzg1: (p) => {
@@ -32,7 +32,7 @@ export const GUSS_SCHRITTE: SchrittMap = {
     return E([
       ['Lies jede Zeile einzeln. Frage dich: Geht es um die Oberfläche, um Masse, um Form und Lage oder um das Modell?', b],
       ...p.a.map((a: B.Angabe, i: number): [string, Bild] => [`Zeile ${i + 1}: <b>${ANG_TEXT[a][0]}</b>. ${ANG_TEXT[a][1]}`, () => B.angabenBild({ marken: p.a, hervor: a })]),
-      ['Merke: <b>D</b>CTG = <b>D</b>imension (Mass). <b>G</b>CTG = <b>G</b>eometrie. DS = Bezugssystem. H2 = Güteklasse, kein Winkel.', () => B.angabenBild()],
+      ['Merke: <b>D</b>CTG = <b>D</b>imension (Mass). <b>G</b>CTG = <b>G</b>eometrie. DS = Bezugssystem. H2 = Güteklasse des Modells, kein Winkel.', () => B.angabenBild()],
     ], { falle: 'Im Normen-Auszug 2022 steht auf S. 532 und 535 «EN 128090». Richtig ist EN 12890, wie auf S. 560.' });
   },
   mzg3: ({ m }) => {
@@ -68,7 +68,7 @@ export const GUSS_SCHRITTE: SchrittMap = {
     ], { test: 'TP = plus, Nennmass an der Kante. TM = minus, Nennmass in der Teilungsebene.' });
   },
   mzg6: (p) => {
-    const TP = p.art === 'TP', D = B.zapfenD(p), T = fmt(D.t, 2), o = fmt(D.o, 2), u = fmt(D.u, 2), b: Bild = () => B.zapfen(p), z = (lbl: { o?: string; t?: string; u?: string }): Bild => () => B.zapfen(p, { bedeutung: true, lbl });
+    const TP = p.art === 'TP', D = B.zapfenD(p), T = z2(D.t), o = z2(D.o), u = z2(D.u), b: Bild = () => B.zapfen(p), z = (lbl: { o?: string; t?: string; u?: string }): Bild => () => B.zapfen(p, { bedeutung: true, lbl });
     const tan = fmt(Math.tan((p.w * Math.PI) / 180), 5), d = `⌀${p.d}`;
     return E([
       [gegGes(`${l(d)}, oben ${l(`${p.ho} mm`)}, unten ${l(`${p.hu} mm`)}, Formschräge ${p.w}°${p.art}`, TP ? '⌀ in der Teilungsebene, ⌀ an der unteren Kante' : '⌀ an der oberen Kante, ⌀ an der unteren Kante'), b],
@@ -126,8 +126,8 @@ export const GUSS_SCHRITTE: SchrittMap = {
   mzg11: ({ h }) => {
     const L = h.R + h.r + h.a, t = fmt(h.t, 1), b = (x?: 'uf' | 'kreis' | 'ebene' | 'wert'): Bild => () => B.kipphebel(h, { hervor: x }), gr = fmt(L + h.t, 1), kl = fmt(L - h.t, 1);
     return E([
-      [gegGes(`${l(`R${h.R}`)}, ${l(`R${h.r}`)}, Abstand ${l(`${h.a} mm`)}, Linienprofil ${t} mm`, 'Bedeutung von UF, Kreis und ∥A, grösste und kleinste Gesamtlänge'), b()],
-      ['a) <b>UF</b> = vereinigtes Geometrieelement. Zwei Bögen und zwei Geraden zählen als eine einzige Kontur.', b('uf')],
+      [gegGes(`${l(`R${h.R}`)}, ${l(`R${h.r}`)}, Abstand ${l(`${h.a} mm`)}, Flächenprofil ${t} mm`, 'Bedeutung von UF, Kreis und ∥A, grösste und kleinste Gesamtlänge'), b()],
+      ['a) <b>UF</b> = vereinigtes Geometrieelement. Die zwei runden und die zwei geraden Flächen zählen als eine einzige.', b('uf')],
       ['b) Der <b>Kreis am Knick</b> heisst ringsum: Die Toleranz läuft um das ganze Teil.', b('kreis')],
       ['c) <b>∥A</b> hinter dem Rahmen: Man betrachtet die Kontur in Ebenen parallel zur Auflage A. Es ist keine Parallelitätstoleranz.', b('ebene')],
       [`Die Zone ist ein Band, ${t} mm breit: ${fmt(h.t / 2, 1)} mm nach aussen und ${fmt(h.t / 2, 1)} mm nach innen. (Übertrieben gezeichnet.)`, () => B.kipphebel(h, { zone: true })],
@@ -136,18 +136,18 @@ export const GUSS_SCHRITTE: SchrittMap = {
     ]);
   },
   mzg12: (p) => {
-    const ist = fmt(p.d + p.e / 1000, 3), T = H7[p.d], b: Bild = () => B.deckel(p), i: Bild = () => B.deckel(p, { ist: `Ist: ⌀${ist}` }), zo: Bild = () => B.deckel(p, { ist: `Ist: ⌀${ist}`, zone: true });
+    const ist = z3(p.d + p.e / 1000), T = H7[p.d], b: Bild = () => B.deckel(p), i: Bild = () => B.deckel(p, { ist: `Ist: ⌀${ist}` }), zo: Bild = () => B.deckel(p, { ist: `Ist: ⌀${ist}`, zone: true });
     return E([
       [gegGes(`2 Löcher ⌀${p.d} H7 (+${T} µm / 0), Position ⌀0 Ⓜ, Istmass ${l(`⌀${ist}`)}`, 'Positionstoleranz beim kleinsten, beim gemessenen und beim grössten Loch'), i],
-      ['Ⓜ = Maximum-Material-Bedingung. Beim Loch ist am meisten Material da, wenn es am <b>kleinsten</b> ist.', rahmen(b, [340, 22, 68, 36])],
+      ['Ⓜ = Maximum-Material-Bedingung. Beim Loch ist am meisten Material da, wenn es am <b>kleinsten</b> ist.', rahmen(b, [347, 23, 60, 34])],
       [`a) Kleinstes Loch ⌀${p.d},000: Dafür gilt der Wert im Rahmen, also 0 mm. Die Lage muss genau stimmen.`, mitZeilen(b, [`⌀${p.d},000: t = 0 mm`], { resultat: true })],
       [`b) Das gemessene Loch ist grösser. Der Unterschied kommt als Zusatz dazu: ${ist} mm − ${p.d} mm = ${r(`${p.e} µm`)}.`, mitZeilen(i, [`${ist} − ${p.d},000 = ${m3(p.e / 1000)} mm = ${p.e} µm`], { resultat: true })],
       [`c) Die Zone ist ein Kreis ⌀${p.e} µm. Vom genauen Ort aus zählt der Radius: ${p.e} µm : 2 = ${r(`${fmt(p.e / 2)} µm`)}.`, mitZeilen(zo, [`${p.e} µm : 2 = ${fmt(p.e / 2)} µm`], { resultat: true })],
       [`d) Das grösste Loch hat +${T} µm. Dann ist die Positionstoleranz ${r(`${T} µm`)}.`, mitZeilen(zo, [`⌀${m3(p.d + T / 1000)}: t = ${T} µm`], { resultat: true })],
-      ['e) Kleines Loch: genaue Lage. Grosses Loch: mehr Spielraum. Der Stift passt immer, und die Werkstatt darf ganz H7 nutzen.', zo],
+      ['e) Kleines Loch: genaue Lage. Grosses Loch: mehr Spielraum. Der Stift h8 ist nie dicker als das Nennmass. Er passt immer, und die Werkstatt darf ganz H7 nutzen.', zo],
     ], { falle: 'Die Null heisst nicht «keine Toleranz nötig». Sie heisst: beim kleinsten Loch keine Abweichung.' });
   },
-  mzg13: ({ m, g }) => {
+  mzg13: ({ m, g, w }) => {
     const R = B.rohB(m), T = gussToleranz(R, g), b: Bild = () => B.bock('fertig', { m }), H = B.rohH(m), D = B.rohD(m), z = fmt(zMin(R, T, m.b), 2), M = fmt(R - T / 2, 2), a = alleMasse(m);
     const roh = (x: Partial<Record<'H' | 'D' | 'b' | 'h', string>>): Bild => () => B.bock('roh', { m, t: { H: '?', D: '?', b: '?', h: '?', ...x } });
     return E([
@@ -158,7 +158,7 @@ export const GUSS_SCHRITTE: SchrittMap = {
       [`d) Tabelle Gusstoleranzen: Zeile ${R} mm, Spalte DCTG ${g}. ${r(`T = ${fmt(T, 1)} mm`)}.`, tab(g, [[R, g]])],
       [`e) Schlechtester Fall: Die Nabe ist so schmal wie erlaubt. ${R} − ${fmt(T, 1)} : 2 = ${M} mm.`, mitZeilen(() => B.vergleich(m, a), [`Mindestmass: ${R} − ${fmt(T, 1)} : 2 = ${M} mm`])],
       [`Davon das Fertigmass weg, auf zwei Seiten verteilt: (${M} − ${m.b}) : 2 = ${r(`${z} mm`)} je Stirnseite.`, mitZeilen(() => B.vergleich(m, a), [`(${M} − ${m.b}) : 2 = ${z} mm`], { resultat: true })],
-      [`Kontrolle: ${z} mm ist grösser als 0. Der Fräser findet überall Werkstoff.<br>f) EN-GJL-200: L = Lamellengrafit, 200 = Zugfestigkeit in N/mm².`, () => B.bock('roh', { m, angaben: true, grad: g })],
+      [`Kontrolle: ${z} mm ist grösser als 0. Der Fräser findet überall Werkstoff.<br>f) ${GUSSEISEN[w as keyof typeof GUSSEISEN]}`, () => B.bock('roh', { m, angaben: true, grad: g })],
     ], { falle: 'Eine Bohrung ist roh kleiner. Dort zählt die Zugabe minus.' });
   },
   mzg14: ({ m }) => {

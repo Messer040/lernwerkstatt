@@ -214,6 +214,8 @@ function angabenFertig(s: S, y: number) {
   oSym(s, 358, y + 72, { art: 'spanlos', k: 3.4 }); txt(s, 386, y + 68, '(', { 'font-size': 36, 'font-weight': 300 });
   oSym(s, 410, y + 66, { k: 2.8 }); txt(s, 434, y + 68, ')', { 'font-size': 36, 'font-weight': 300 });
   kantenEcke(s, 494, y + 80, 'aussen', 13); kantenSymbol(s, 494, y + 80, { a1: '−0,4', a3: '−0,2', lang: 30 });
+  [...s.querySelectorAll('text')].slice(-2).forEach((e) => e.setAttribute('font-size', String(FS)));
+  txt(s, 508, y + 28, 'ISO 13715', { 'font-size': FS, 'text-anchor': 'end' });
 }
 
 // ---------------------------------------------------------------- Zwei Blätter: Schnitt durch die Nabe, roh und fertig
@@ -270,7 +272,7 @@ export function zapfen(p: ZapfenMass, o: { bedeutung?: boolean; lbl?: { o?: stri
   teilung(s, x - w / 2 - 62, x + w / 2 + 84, ym, x + w / 2 + 28, { oben: `${p.w}°${p.art}` });
   if (!o.ohneMasse) {
     massH(s, x - w / 2, x + w / 2, yu + 40, `⌀${p.d}`, yu);
-    if (!o.bedeutung) { massV(s, yo, ym, x + w / 2 + 122, String(p.ho), x + w / 2 + 84); line(s, x + w / 2, yo, x + w / 2 + 90, yo); massV(s, ym, yu, x + w / 2 + 122, String(p.hu), x + w / 2 + 84); line(s, x + w / 2, yu, x + w / 2 + 90, yu); }
+    if (!o.bedeutung) { massV(s, yo, ym, x + w / 2 + 122, String(p.ho), x + w / 2 + 84); line(s, x + w / 2, yo, x + w / 2 + 84, yo); massV(s, ym, yu, x + w / 2 + 122, String(p.hu), x + w / 2 + 84); line(s, x + w / 2, yu, x + w / 2 + 84, yu); }
   }
   if (o.bedeutung) {
     const X = 470, e = 0.2, wt = w + (p.art === 'TP' ? 2 * e * p.ho * f : 0), wo = wt - 2 * e * p.ho * f, wu = wt - 2 * e * p.hu * f, L = o.lbl ?? {};
@@ -284,12 +286,12 @@ export function zapfen(p: ZapfenMass, o: { bedeutung?: boolean; lbl?: { o?: stri
   return gross(s, FS);
 }
 
-// ---------------------------------------------------------------- Kipphebel: Linienprofil ringsum
+// ---------------------------------------------------------------- Kipphebel: Flächenprofil ringsum (NA 2022 S. 535: UF, Kollektionsebene)
 
-/** Kipphebel roh: grosses Auge R, kleines Auge r, Abstand a. t = Linienprofiltoleranz. zone = Toleranzzone zeigen. */
+/** Kipphebel roh: grosses Auge R, kleines Auge r, Abstand a. t = Flächenprofiltoleranz. zone = Toleranzzone zeigen. */
 export interface HebelMass { R: number; r: number; a: number; t: number }
 export function kipphebel(p: HebelMass, o: { zone?: boolean; frage?: boolean; laenge?: string; hervor?: 'uf' | 'kreis' | 'ebene' | 'wert' } = {}): S {
-  const s = blatt(390, 'Kipphebel, Rohteil: Linienprofil ringsum'), f = 3, x1 = 150, y = 206, x2 = x1 + p.a * f;
+  const s = blatt(390, 'Kipphebel, Rohteil: Flächenprofil ringsum'), f = 3, x1 = 150, y = 206, x2 = x1 + p.a * f;
   const kontur = (d: number) => {
     const R = p.R * f + d, r = p.r * f + d, c = (p.R - p.r) / p.a, q = Math.sqrt(1 - c * c);
     return `M${x1 + R * c},${y - R * q} L${x2 + r * c},${y - r * q} A${r},${r} 0 0 1 ${x2 + r * c},${y + r * q} L${x1 + R * c},${y + R * q} A${R},${R} 0 1 1 ${x1 + R * c},${y - R * q} Z`;
@@ -310,7 +312,7 @@ export function kipphebel(p: HebelMass, o: { zone?: boolean; frage?: boolean; la
   pfad(s, zug([[xs, y - p.R * f, 8], [xs + 48, y - p.R * f, 8], [xs + 48, y + p.R * f, 8], [xs, y + p.R * f, 8]], true));
   mitte(s, xs - 10, y, xs + 58, y); bezug(s, xs + 48, y + 34, 'A', 'right', 12);
   // Rahmen: UF darüber, Kreis = ringsum, rechts Indikator der Kollektionsebene
-  const xi = 214, yi = 52, m = indikator(s, xi, yi, [z('linienprofil', String(p.t).replace('.', ','))]), xk = xi + m.w + 9;
+  const xi = 214, yi = 52, m = indikator(s, xi, yi, [z('flaechenprofil', String(p.t).replace('.', ','))]), xk = xi + m.w + 9;
   s.append(el('circle', { cx: xk, cy: yi + 14, r: 9, fill: '#fff', stroke: C.INK, 'stroke-width': 1.3 }));
   for (const [i, w] of [30, 28].entries()) s.append(el('rect', { x: xk + 9 + i * 30, y: yi, width: w, height: 28, fill: '#fff', stroke: C.INK, 'stroke-width': 1.3 }));
   gps(s, 'parallelitaet', xk + 24, yi + 14, 20); txt(s, xk + 53, yi + 20, 'A', { 'text-anchor': 'middle', 'font-size': FS });
@@ -334,13 +336,14 @@ export function deckel(p: { d: number; a: number }, o: { frage?: boolean; ist?: 
   s.append(el('circle', { cx: 320, cy: y, r: 36, fill: '#fff', stroke: C.INK, 'stroke-width': B }));
   mitte(s, 126, y, 514, y); mitte(s, 320, 68, 320, 232);
   for (const x of [x1, x2]) { s.append(el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: C.INK, 'stroke-width': B })); mitte(s, x, y - 26, x, y + 26); mitte(s, x - 26, y, x + 26, y); }
-  tedH(s, x1, x2, 262, String(p.a), y + 26);
+  // Lage der Löcher: genaue Masse ab B, ab C und untereinander
+  tedH(s, 140, x1, 262, '20', 206, y + 26); tedH(s, x1, x2, 262, String(p.a), y + 26); tedV(s, y, 220, 556, '20', 514);
   bezug(s, 140, 116, 'B', 'left', 12); bezug(s, 470, 220, 'C', 'down', 12);
   hinweislinie(s, [[318, 40], [300, 40], [x1 + 8, y - 13]]);
   indikator(s, 318, 26, [z('position', '0\u00a0', ['A', 'B', 'C'], { zone: '⌀', mod: ['M'] })]);
   txt(s, 318, 18, `2× ⌀${p.d} H7`, { 'font-size': FS, fill: C.L });
-  txt(s, 508, 246, 'A: Auflage', { 'font-size': FS, fill: C.GRAU }); txt(s, 508, 266, '(Rückseite)', { 'font-size': FS, fill: C.GRAU });
-  if (o.ist) { txt(s, 92, 248, o.ist, { 'font-size': FS, fill: C.L, 'font-weight': 600 }); hervor(s, x1 - 23, y - 23, 46, 46); }
+  txt(s, 508, 252, 'A: Auflage', { 'font-size': FS, fill: C.GRAU }); txt(s, 508, 272, '(Rückseite)', { 'font-size': FS, fill: C.GRAU });
+  if (o.ist) { txt(s, 60, 48, o.ist, { 'font-size': FS, fill: C.L, 'font-weight': 600 }); hervor(s, x1 - 23, y - 23, 46, 46); }
   if (o.zone) s.append(el('circle', { cx: x1, cy: y, r: 5.5, fill: '#fbdcae', stroke: ORANGE, 'stroke-width': 2 }));
   return gross(s, FS);
 }
