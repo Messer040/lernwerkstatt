@@ -105,6 +105,7 @@ import { zahnradDarstellung } from './zeichnung/zahnrad-darstellung';
 import { zeichnungenLesen } from './zeichnung/zeichnungen-lesen';
 import { werkstueckelemente } from './zeichnung/werkstueckelemente';
 import { konstruktionsmethodik } from './zeichnung/konstruktionsmethodik';
+import { cadCap } from './zeichnung/cad-cap';
 import { WISSEN as W_KM } from './zeichnung/konstruktionsmethodik/extra';
 import { gestaltungstechnik } from './zeichnung/gestaltungstechnik';
 import { WISSEN as W_GT } from './zeichnung/gestaltungstechnik/extra';
@@ -131,6 +132,7 @@ import { WISSEN as WISSEN_ELEKTRO } from './elektro/wissen';
 import { WISSEN as WISSEN_PHYSIK } from './physik/wissen';
 import { WISSEN as WISSEN_MASCHINEN } from './maschinen/wissen';
 import { fertigungEn } from './englisch/fertigung';
+import { FACHWORT_KAPITEL } from './fachwoerter';
 import { WISSEN as WISSEN_ENGLISCH } from './englisch/wissen';
 import { formeln as matheFormeln } from './mathe/formeln';
 import { WISSEN as WISSEN_MATHE } from './mathe/wissen';
@@ -188,8 +190,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
-    kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen, Konstruktionsmethodik',
-    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, gestaltungstechnik],
+    kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen, Konstruktionsmethodik, CAD und Arbeitsplanung',
+    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, cadCap, gestaltungstechnik],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
     wissen: [...WISSEN_ZEICHNUNG, ...W_QM, ...W_KM, ...W_GT],
   },
@@ -206,6 +208,12 @@ export const FAECHER: Fach[] = [
     kurz: 'Steuern und Regeln, Signalarten, Logik UND/ODER/NICHT, Funktionstabelle und -gleichung, Selbsthaltung, Regelkreis, Pneumatik: Zylinder, Wegeventile, Schaltplan, Kolbenkraft, Luftverbrauch, Grafcet: Schritte, Transitionen, Aktionen, Verzweigungen, Weg-Schritt-Diagramm',
     kapitel: [logik, pneumatik, pneumatikBaukasten, elektropneumatik, grafcet],
     wissen: WISSEN_STEUERUNG,
+  },
+  {
+    id: 'fachwoerter',
+    title: 'Fachwörter',
+    kurz: 'Alle Fachwörter aus den Büchern abfragen: Bedeutung, Wort, Satz ergänzen',
+    kapitel: FACHWORT_KAPITEL,
   },
   {
     id: 'englisch',

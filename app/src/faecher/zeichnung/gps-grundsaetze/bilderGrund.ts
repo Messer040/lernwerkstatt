@@ -76,9 +76,10 @@ function teilZeichnen(s: S, teil: Teil, sp: string[]) {
     s.append(el('circle', { cx: 185, cy: 150, r: 30, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
     mittellinie(s, 145, 150, 225, 150); mittellinie(s, 185, 110, 185, 190);
     if (sp.length) {
-      const a = -Math.PI / 4, hx = 185 + 30 * Math.cos(a), hy = 150 + 30 * Math.sin(a);
-      s.append(el('polyline', { points: `${hx},${hy} ${hx + 50},62 ${hx + 70},62`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') }));
-      spez(s, 175, 56, sp, { fs: 20 });
+      // Hinweislinie radial, Masszahl direkt über dem Absatz
+      const a = (-3 * Math.PI) / 4, hx = 185 + 30 * Math.cos(a), hy = 150 + 30 * Math.sin(a), x0 = hx - (hy - 62), w = sp.join(' ').length * 12 + 16;
+      s.append(el('polyline', { points: `${hx},${hy} ${x0},62 ${x0 + w},62`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal, 'marker-start': ref(s, 'D') }));
+      spez(s, x0 + w / 2 + 4, 54, sp, { fs: 20 });
     }
   } else if (teil === 'quader') {
     rect(s, 80, 90, 200, 90);
@@ -111,7 +112,7 @@ export function zeichnungsblatt(o: { teil: Teil; spez?: string[]; zeilen?: strin
   line(s, fx, fy + 39, fx + fw, fy + 39);
   txt(s, fx + 10, fy + 27, o.benennung ?? 'Benennung: Welle', { 'font-size': 18, fill: C.INK });
   txt(s, fx + 10, fy + 66, 'Massstab 1 : 1', { 'font-size': 18, fill: C.GRAU });
-  (o.kopf ?? []).forEach((k, i, a) => spez(s, 440, fy - 16 - (a.length - 1 - i) * 30, k, { fs: 20 }));
+  (o.kopf ?? []).forEach((k, i, a) => spez(s, 410, fy - 16 - (a.length - 1 - i) * 30, k, { fs: 20 }));
   (o.zeilen ?? []).forEach((z, i) => txt(s, 34, 280 + i * 28, z, { 'font-size': 17, fill: C.L }));
   if (o.blase) {
     person(s, 590, 150);

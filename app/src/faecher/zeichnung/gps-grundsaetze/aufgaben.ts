@@ -100,7 +100,7 @@ export const AUFGABEN: Task[] = [
       ['Ich warte, bis der Lieferant nachfragt', 'Nein. Die Konstruktion legt das fest, nicht der Lieferant.'],
     ])],
     tipps: () => ['Es geht um eine Vereinbarung, nicht um ein Symbol.', 'Auf der Zeichnung steht ein kurzer Hinweis mit «Tolerierung».', 'Der Hinweis lautet «Tolerierung ISO 8015» oder gleichwertig.'],
-    loesung: () => ['Zuerst vereinbaren: Hinweis «Tolerierung ISO 8015» (oder gleichwertig) auf der Zeichnung.', 'Erst dann gilt der Grundsatz des Aufrufens im vertragsrechtlichen Sinn eindeutig.'],
+    loesung: () => ['Zuerst vereinbaren: Hinweis «Tolerierung ISO 8015» (oder gleichwertig) auf der Zeichnung.', 'Technisch gilt das Regelwerk schon, sobald eine GPS-Norm auf der Zeichnung steht (Grundsatz des Aufrufens). Der Hinweis ist nicht zwingend, aber er macht es im Vertrag eindeutig.'],
   }),
   task<P>({
     id: 'g3', karte: 'grundsaetze', stufe: 1, familie: 'bild', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der GPS-Normenhierarchie',
@@ -259,7 +259,7 @@ export const AUFGABEN: Task[] = [
       ['Nur wenn die Zeichnung es wiederholt', 'Nein. Wiederholen ändert nichts. Der Modifikator hat den Standard ersetzt.'],
     ])],
     tipps: () => ['Es geht um den Grundsatz der Standardfestlegung.', 'Modifikatoren ändern den Standard.', 'Danach gilt der Standard nicht mehr.'],
-    loesung: () => ['Ein Modifikatorsymbol ändert den standardmässigen Spezifikationsoperator.', 'Dann gilt der Standard der ISO nicht mehr.'],
+    loesung: () => ['Ein Modifikatorsymbol ändert den standardmässigen Spezifikationsoperator.', 'Dann gilt der Standard der ISO nicht mehr von selbst.', 'E enthält das Zweipunktmass aber an einer Stelle: Am Mindestmass der Welle wird weiter mit zwei Punkten gemessen. Am Höchstmass gilt die Hülle.'],
   }),
   task<P>({
     id: 'g14', karte: 'grundsaetze2', stufe: 1, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der Referenzbedingungen',
@@ -350,7 +350,7 @@ export const AUFGABEN: Task[] = [
     id: 'g19', karte: 'grundsaetze2', stufe: 3, familie: 'fehler', src: 'nach Swissmem ISO-GPS-Guide, Grundsatz der allgemeinen Spezifikation',
     title: 'Zwei Allgemeintoleranzen',
     gen: reihen,
-    draw: () => G.zeichnungsblatt({ teil: 'platte', spez: ['⌀12 ±0,2'], benennung: 'Benennung: Konsole', zeilen: ['Allgemeintoleranzen ISO 2768-m', 'Allgemeintoleranzen ISO 13920-B'] }),
+    draw: () => G.zeichnungsblatt({ teil: 'platte', spez: ['⌀12'], benennung: 'Benennung: Konsole', zeilen: ['Allgemeintoleranzen ISO 2768-m', 'Allgemeintoleranzen ISO 13920-B'] }),
     text: () => 'Auf einer Zeichnung stehen zwei Allgemeintoleranzen. Es steht nirgends, für welches Merkmal welche gilt. Die beiden widersprechen sich. Wie ist das zu behandeln?',
     asks: (p) => [wahl('Antwort', p.o[0], 'Nur die tolerantere von beiden muss gelten', [
       ['Nur die engere von beiden muss gelten', 'Nein. Bei Mehrdeutigkeit muss nur die tolerantere eingehalten werden.'],
@@ -373,7 +373,7 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => [`${p.m.s} = ${p.m.n}.`, WARUM_GRUPPE(p.m)],
   }),
   task<{ m: M; ab: M[]; o: number[] }>({
-    id: 'g21', karte: 'grossenmass', stufe: 2, familie: 'rechnen', src: 'nach Swissmem ISO-GPS-Guide, Übersicht ISO 14405-1',
+    id: 'g21', karte: 'grossenmass', stufe: 2, familie: 'bild', src: 'nach Swissmem ISO-GPS-Guide, Übersicht ISO 14405-1',
     title: 'Name zum Symbol',
     gen: () => { const m = pick(MERKMAL); return { m, ab: ablenker(m), o: mische(4) }; },
     draw: (p) => G.welleAngabe({ spez: symSpez('?', p.m.g) }),
@@ -405,11 +405,11 @@ export const AUFGABEN: Task[] = [
     text: () => 'Ein Kollege schreibt an ein Mass nur SX (grösstes Grössenmass). Was ist falsch daran?',
     asks: (p) => [wahl('Fehler', p.o[0], 'Es ist kein eigenes Merkmal, nur eine Ergänzung', [
       ['Das Symbol SX ist nicht gültig', 'Nein. SX ist gültig, aber nur als Ergänzung.'],
-      ['Es braucht ein globales Merkmal dazu', 'Nein. SX ist ein Rangordnungsgrössenmass. Es ergänzt örtliche Merkmale.'],
+      ['Es braucht ein globales Merkmal dazu', 'Nein. SX ist ein Rangordnungsgrössenmass. Es ergänzt örtliche Merkmale (oder Masse eines Teilbereichs).'],
       ['Es gilt nur mit der Hüllbedingung', 'Nein. Es gilt zusammen mit einem örtlichen Grössenmass, nicht mit E.'],
     ])],
     tipps: () => ['Schau auf die Fussnote zu den Rangordnungsgrössenmassen.', 'Sie sind keine eigenständigen Massmerkmale.', 'Beispiele im Guide: LS SX ALS und LP SD ACS.'],
-    loesung: () => ['Rangordnungsgrössenmasse sind keine eigenständigen Massmerkmale.', 'Sie ergänzen örtliche Grössenmasse. Beispiele aus dem Guide: LS SX ALS, LP SD ACS.'],
+    loesung: () => ['Rangordnungsgrössenmasse sind keine eigenständigen Massmerkmale.', 'Sie ergänzen örtliche Grössenmasse oder Masse eines Teilbereichs. Beispiele aus dem Guide: LS SX ALS, LP SD ACS.'],
   }),
   task<P>({
     id: 'g24', karte: 'grossenmass', stufe: 3, familie: 'begruenden', src: 'nach Swissmem ISO-GPS-Guide, Fussnote 1 der Übersicht ISO 14405-1',

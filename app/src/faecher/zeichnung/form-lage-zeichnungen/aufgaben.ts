@@ -14,7 +14,7 @@ interface AltFrage { q: string; opts?: string[]; a: number | number[]; why?: str
 interface AltAufgabe {
   id: string; type: string; title: string; text: string;
   draw(): SVGSVGElement; zone?(): SVGSVGElement & { _set?: (e: number) => void };
-  questions?: AltFrage[]; entry?: { feature: string; correct: { sym: string; val: number; dat: string; dia: boolean } };
+  questions?: AltFrage[]; extraQ?: AltFrage; entry?: { feature: string; correct: { sym: string; val: number; dat: string; dia: boolean } };
   explain?: string; errors?: string[]; explainMap?: Record<string, string>;
 }
 
@@ -126,6 +126,7 @@ function uebersetze(t: AltAufgabe, nr: number): Task {
         const c = t.entry.correct;
         asks.push({ kind: 'rahmen', k: `Toleranzrahmen für «${t.entry.feature}»`, soll: [z(symId(c.sym), komma(c.val), c.dat ? [c.dat] : [], { zone: (c.dia ? '⌀' : '') as Zone })] });
       }
+      if (t.extraQ) asks.push(choice(t.extraQ.q, t.extraQ.opts ?? [], t.extraQ.a as number, t.extraQ.why, p.o[qi++ % 12]));
       if (t.errors) {
         for (const r of rahmenVon(t)) {
           const falsch = t.errors.includes(r.id);
@@ -139,6 +140,7 @@ function uebersetze(t: AltAufgabe, nr: number): Task {
     loesung: () => [
       ...(t.questions ?? []).map((q) => q.why ?? '').filter(Boolean),
       ...(t.explain ? [t.explain] : []),
+      ...(t.extraQ?.why ? [`${t.extraQ.opts![t.extraQ.a as number]} ${t.extraQ.why}`] : []),
       ...(t.errors ? rahmenVon(t).map((r) => `Rahmen ${r.n}: ${t.explainMap?.[r.id] ?? ''}`) : []),
     ],
   } as Task;

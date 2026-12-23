@@ -68,7 +68,7 @@ export function welleSpez(teile: string[], o: { bunde?: 1 | 2 | 3; zwischen?: bo
   mittellinie(s, 320, y0 - 14, 320, y1 + 14);
   // Durchmesser oben: Masshilfslinien ab der Kante
   massH(s, x0, x1, 72, '', y0);
-  spez(s, 320, 66, teile);
+  spez(s, 320, 54, teile); // über den Masshilfslinien, auch bei langen Angaben
   if (o.zwischen) {
     for (const [b, y] of [['A', 140], ['B', 232]] as [string, number][]) {
       line(s, x1, y, x1 + 22, y, { 'stroke-width': 1.4 });

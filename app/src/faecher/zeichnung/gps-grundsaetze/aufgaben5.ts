@@ -126,7 +126,7 @@ export const AUFGABEN5: Task[] = [
   task<Prot>({
     id: 'g33', karte: 'huelle', stufe: 2, familie: 'begruenden', title: 'Gut oder Ausschuss?', src: `${QNA}; Grundsatz der Unabhängigkeit; Fachkunde Metall S. 56`,
     gen: prot,
-    draw: (p) => H.protokoll(p.e ? [tolText(p), '(E)'] : [tolText(p)], p.w.map(mm), `Lehrring (Gutlehre): ${ringGeht(p) ? 'geht über die ganze Länge' : 'geht nicht drüber'}`),
+    draw: (p) => H.protokoll(p.e ? [tolText(p), '(E)'] : [tolText(p)], p.w.map((x) => (x / 100).toFixed(2).replace('.', ',')), `Lehrring (Gutlehre): ${ringGeht(p) ? 'geht über die ganze Länge' : 'geht nicht drüber'}`),
     text: (p) => `Prüfprotokoll einer Welle <b>${tolText(p)}${p.e ? ' Ⓔ' : ''}</b>. Zweipunktmass mit dem Messschieber an 4 Stellen, dazu ein Lehrring. Auf der Zeichnung steht keine weitere Toleranz für die Form.`,
     asks: (p) => [
       wahl('a) Entscheid', p.o[0], ENTSCHEID[entscheid(p)], (Object.keys(ENTSCHEID) as Fall[]).filter((f) => f !== entscheid(p)).map((f) => [ENTSCHEID[f], {

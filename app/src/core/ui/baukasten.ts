@@ -5,7 +5,7 @@ import { isSchaltplan } from '../schaltplan';
 import { schaltplanFeld, schaltplanKontrolle, schaltplanLoesung } from './schaltplan';
 import type { Teil, Urteil } from '../pruefen';
 import {
-  bewerteStriche, isFehlerbild, isMasse, masseLoesung, pruefeFehlerbild, pruefeKanten, pruefeMasse, sollStrich, tippPunkt, trefferStelle, type Strich,
+  abstandStelle, bewerteStriche, isFehlerbild, isMasse, masseLoesung, pruefeFehlerbild, pruefeKanten, pruefeMasse, sollStrich, tippPunkt, trefferStelle, type Strich,
 } from '../baukasten';
 import { einpassen } from '../draw/einpassen';
 import { C, LB, LINIENELEMENT, el, line, massH, massV, strichpunkt } from '../draw/svg';
@@ -154,6 +154,8 @@ export function masseFeld(a: MasseAsk): BaukastenFeld {
 // ---------- Fehler antippen ----------
 export function fehlerbildFeld(a: FehlerbildAsk): BaukastenFeld {
   const wahl = new Map<string, number | null>();
+  /** angetippter Ort, wenn eine Stelle mehrere hat (auch) */
+  const wo = new Map<string, { x: number; y: number; x2?: number; y2?: number }>();
   let aktiv: string | null = null, fertig = false;
   const anzahl = a.stellen.filter((s) => s.fehler).length;
   const svg = a.basis();
@@ -174,7 +176,13 @@ export function fehlerbildFeld(a: FehlerbildAsk): BaukastenFeld {
     if (fertig) return;
     const p = ort(svg, e);
     const s = p && trefferStelle(a.stellen, p[0], p[1]);
-    if (s) tippe(s.id);
+    if (s) {
+      if (!wahl.has(s.id)) {
+        const orte = [{ x: s.x, y: s.y, x2: s.x2, y2: s.y2 }, ...(s.auch ?? []).map(([x, y, x2, y2]) => ({ x, y, x2, y2 }))];
+        wo.set(s.id, orte.reduce((a, b) => (abstandStelle(b, p![0], p![1]) < abstandStelle(a, p![0], p![1]) ? b : a)));
+      }
+      tippe(s.id);
+    }
     else hinweis.textContent = 'Hier ist nichts zum Markieren. Tippe genauer auf eine Linie, ein Mass oder ein Symbol.';
   });
   // Tastatur und Vorlesen: jede Stelle ist auch einzeln erreichbar (unsichtbar)
@@ -194,11 +202,11 @@ export function fehlerbildFeld(a: FehlerbildAsk): BaukastenFeld {
       const da = wahl.has(s.id);
       if (!da && !(fertig && s.fehler)) continue;
       const farbe = !fertig ? (s.id === aktiv ? ZIEL : C.F) : s.fehler ? GUT : SCHLECHT;
-      const x2 = s.x2 ?? s.x, y2 = s.y2 ?? s.y, r = 15;
-      const l = Math.hypot(x2 - s.x, y2 - s.y), w = (Math.atan2(y2 - s.y, x2 - s.x) * 180) / Math.PI;
+      const o = wo.get(s.id) ?? s, x2 = o.x2 ?? o.x, y2 = o.y2 ?? o.y, r = 15;
+      const l = Math.hypot(x2 - o.x, y2 - o.y), w = (Math.atan2(y2 - o.y, x2 - o.x) * 180) / Math.PI;
       // Langloch um die Stelle: Kreis bei einem Punkt, längliche Form bei einer Strecke
       dyn.append(el('rect', {
-        x: s.x - r, y: s.y - r, width: l + 2 * r, height: 2 * r, rx: r, transform: `rotate(${w.toFixed(1)} ${s.x} ${s.y})`,
+        x: o.x - r, y: o.y - r, width: l + 2 * r, height: 2 * r, rx: r, transform: `rotate(${w.toFixed(1)} ${o.x} ${o.y})`,
         fill: farbe, 'fill-opacity': 0.12, stroke: farbe, 'stroke-width': 2.6, 'stroke-dasharray': da ? 'none' : '6 4',
       }));
     }
@@ -348,7 +356,7 @@ export function baukastenKontrollbild(a: BaukastenAsk): SVGSVGElement {
   } else if (isFehlerbild(a)) {
     a.stellen.forEach((s) => {
       const farbe = s.fehler ? SCHLECHT : GUT;
-      svg.append(el('line', { x1: s.x, y1: s.y, x2: (s.x2 ?? s.x) + 0.01, y2: s.y2 ?? s.y, stroke: farbe, 'stroke-width': 24, 'stroke-linecap': 'round', 'stroke-opacity': 0.25 }));
+      for (const [x, y, x2, y2] of [[s.x, s.y, s.x2, s.y2], ...(s.auch ?? [])]) svg.append(el('line', { x1: x!, y1: y!, x2: (x2 ?? x!) + 0.01, y2: y2 ?? y!, stroke: farbe, 'stroke-width': 24, 'stroke-linecap': 'round', 'stroke-opacity': 0.25 }));
     });
   } else a.punkte.forEach(([cx, cy]) => svg.append(el('circle', { cx, cy, r: 5, fill: '#fff', stroke: ZIEL, 'stroke-width': 2 })));
   return svg;

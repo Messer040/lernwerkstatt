@@ -133,7 +133,7 @@ export function morphKasten(fkt: string[], loes: string[][], o: { weg?: number[]
   T(s, x0 + 8, 32, 'Lösungsmöglichkeiten', { 'font-weight': 700 });
   L(s, 10, 45, x0 + nMax * cw, 45);
   L(s, x0, 14, x0, 55 + fkt.length * rh);
-  const mittel: [number, number][] = [];
+  const mittel: [number, number][] = [], worte: Element[] = [];
   fkt.forEach((f, i) => {
     const y = 50 + i * rh;
     const w = f.split(' ');
@@ -147,16 +147,19 @@ export function morphKasten(fkt: string[], loes: string[][], o: { weg?: number[]
       if (gew) s.append(el('rect', { x: x + 3, y: y + 4, width: cw - 6, height: rh - 8, rx: 8, fill: '#fdebd8', stroke: C.V, 'stroke-width': 2 }));
       if (gew) mittel.push([x + cw / 2, y + rh / 2]);
       const zeig = o.frage === i && o.leer ? '' : t;
-      const ws = zeig.split(' ');
+      const vorher = s.children.length, ws = zeig.split(' ');
       const fs = cw < 100 ? 18 : 18;
       if (ws.length > 1 && zeig.length * fs * 0.52 > cw - 8) {
         T(s, x + cw / 2, y + 24, ws.slice(0, Math.ceil(ws.length / 2)).join(' '), { ...mitte, 'font-size': fs });
         T(s, x + cw / 2, y + 46, ws.slice(Math.ceil(ws.length / 2)).join(' '), { ...mitte, 'font-size': fs });
       } else T(s, x + cw / 2, y + 35, zeig, { ...mitte, 'font-size': fs });
+      if (gew) worte.push(...Array.from(s.children).slice(vorher));
     });
     if (o.frage === i) T(s, x0 - 14, y + 36, '?', { ...mitte, 'font-size': 24, 'font-weight': 700, fill: C.V });
   });
   if (mittel.length > 1) s.append(el('polyline', { points: mittel.map((p) => p.join(',')).join(' '), fill: 'none', stroke: C.V, 'stroke-width': 3, 'stroke-dasharray': '8 5' }));
+  // Wörter der gewählten Felder über die Linie legen, mit Rand in der Feldfarbe
+  worte.forEach((t) => { t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', '#fdebd8'); t.setAttribute('stroke-width', '7'); t.setAttribute('stroke-linejoin', 'round'); s.append(t); });
   return s;
 }
 
@@ -232,7 +235,7 @@ export function sDiagramm(pkt: Punkt[], o: { felder?: boolean; grenze?: number }
   pkt.forEach((p) => {
     s.append(el('circle', { cx: X(p.x), cy: Y(p.y), r: 8, fill: C.V, stroke: '#fff', 'stroke-width': 2 }));
     const links = p.x > 0.75;
-    T(s, X(p.x) + (links ? -12 : 12), Y(p.y) - 10, p.name, { 'font-weight': 700, fill: C.V, 'text-anchor': links ? 'end' : 'start' });
+    T(s, X(p.x) + (links ? -12 : 12), Y(p.y) - 10, p.name, { 'font-weight': 700, fill: C.V, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'text-anchor': links ? 'end' : 'start' });
   });
   return s;
 }

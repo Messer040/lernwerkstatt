@@ -862,6 +862,10 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     m51: ['Höchstmass = Nennmass + Grenzabmass'],
     m55: ['Höchstwinkel = Nennwinkel + Abmass', 'Mindestwinkel = Nennwinkel − Abmass'],
   },
+  'zeichnung/zeichnungs-baukasten': {
+    // Probeklausur
+    bz2: ['Grenzmass = Nennmass + Abmass', 'Spiel = Bohrung − Welle', 'Übermass = Welle − Bohrung'],
+  },
   'zeichnung/passungen': {
     // Probeklausur
     pak3: ['Übermass = Schieberbreite − Führungsbreite'],
