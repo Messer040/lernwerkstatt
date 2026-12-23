@@ -152,7 +152,7 @@ export const GUSS: Task[] = [
     varianten: [{ th: 12, d: 10, a: 8, b: 10, c: 22, um: false }, { th: 14, d: 12, a: 10, b: 12, c: 26, um: true }],
     text({ a, b, c, um }) {
       const [li, re, o, u] = um ? ['rechts', 'links', 'unter', 'über'] : ['links', 'rechts', 'über', 'unter'];
-      return `Eine Gusswand steht schräg, die Bohrung ist waagrecht. Das ist ungünstig. Gib dem Bohrer auf beiden Seiten eine ebene, senkrechte Fläche:<br>1. ${li === 'links' ? 'Links' : 'Rechts'} ein Auge: Die Fläche beginnt auf der Wandkante ${a} mm ${u} der Achse und endet ${c} mm ${o} der Achse. Von dort waagrecht zurück zur Wand.<br>2. ${re === 'rechts' ? 'Rechts' : 'Links'} eine Tasche in der Wand: Die Fläche beginnt auf der Wandkante ${a} mm ${u} der Achse und endet ${b} mm ${o} der Achse. Von dort waagrecht nach aussen.<br>3. Passe die Bohrung an. Runde die zwei Ecken am waagrechten Stück des Auges und die Ecke in der Tasche mit R3.<br>Die schräge Kante hinter der Tasche bleibt sichtbar.`;
+      return `Eine Gusswand steht schräg, die Bohrung ist waagrecht. Das ist ungünstig. Gib dem Bohrer auf beiden Seiten eine ebene, senkrechte Fläche. Beide beginnen auf der Wandkante, ${a} mm ${u} der Achse.<br>1. ${li === 'links' ? 'Links' : 'Rechts'} ein Auge: Die Fläche endet ${c} mm ${o} der Achse. Dann waagrecht zurück zur Wand.<br>2. ${re === 'rechts' ? 'Rechts' : 'Links'} eine Tasche: Die Fläche endet ${b} mm ${o} der Achse. Dann waagrecht nach aussen.<br>3. Passe die Bohrung an. Runde die zwei ${um ? 'unteren' : 'oberen'} Ecken des Auges und die Ecke in der Tasche mit R3.<br>Die schräge Kante hinter der Tasche bleibt sichtbar.`;
     },
     tipps: ({ a, um }) => [`Radiere die schräge Kante ${um ? 'rechts' : 'links'} im Bereich der Bohrung und die zwei Bohrungskanten.`, `Suche auf beiden schrägen Kanten den Punkt ${a} mm ${um ? 'über' : 'unter'} der Achse. Dort beginnen die zwei senkrechten Flächen.`, 'Die Bohrung geht neu von der einen senkrechten Fläche zur anderen.', 'Zum Schluss die drei Ecken runden.'],
     blatt({ th, d, a, b, c, um }) {
@@ -240,12 +240,12 @@ export const GUSS: Task[] = [
     id: 'zg6', karte: 'guss', stufe: 3, familie: 'umgekehrt',
     title: 'Hebel mit ebener Teilungsebene',
     varianten: [{ a: 8, h: 24, b: 28, l: 100 }, { a: 10, h: 26, b: 24, l: 96 }],
-    text: ({ a, b }) => `Oben ist ein gegossener Hebel. Seine Teilungsebene M hat einen Knick. Das ist teuer. Zeichne unten die bessere Form. Die zwei Stirnflächen sind schon gezeichnet.<br>1. Der Arm läuft gerade über die ganze Länge, ${a} mm dick. Oben ist er bündig mit dem linken Auge, unten mit dem rechten.<br>2. Zeichne die Teilungsebene in die Mitte des Arms: schmale Volllinie, auf jeder Seite 5 mm über das Teil hinaus. Symbol und M weglassen.<br>3. Zeichne die schrägen Seiten der Augen. Sie sind am Arm ${b} mm breit, an der Stirnfläche ${b - 2} mm.<br>Arm und Augen sind gleich tief, also ohne Kante dazwischen. Bohrungen und Rundungen weglassen.`,
+    text: () => 'Die Teilungsebene M dieses Hebels hat einen Knick. Das ist teuer. Zeichne unten die bessere Form. Die zwei Stirnflächen sind schon da. Masse siehe Liste.<br>1. Arm: gerade über die ganze Länge, oben bündig mit dem linken Auge, unten mit dem rechten.<br>2. Teilungsebene: in der Mitte des Arms, auf jeder Seite 5 mm über das Teil hinaus. Symbol und M weglassen.<br>3. Augen: Zeichne die schrägen Seiten.<br>Arm und Augen sind gleich tief, also ohne Kante dazwischen. Bohrungen und Rundungen weglassen.',
     tipps: ({ h, a }) => ['Suche die Höhe, auf der sich beide Augen überdecken. Dort liegt der Arm.', `Linkes Auge: Seine Oberseite liegt ${h} mm über der unteren Stirnfläche. Rechtes Auge: Seine Unterseite liegt ${h} mm unter der oberen Stirnfläche.`, `Die Teilungsebene liegt ${a / 2} mm unter der Oberkante des Arms.`, 'Das linke Auge geht nur nach unten, das rechte nur nach oben. An der Teilungsebene sind sie am breitesten.'],
     blatt({ a, h, b, l }) {
       const o = h - a, U = 2 * h - a, V = U + 16, m = (h - a / 2), M1 = o + h / 2, M2 = h / 2, k1 = b + 8, k2 = l - b - 8, c = l - b;
       return {
-        daten: [['Arm', `${a} dick, gerade durch`], ['Augen', `${h} hoch`], ['Breite der Augen', `${b} am Arm, ${b - 2} an der Stirnfläche`], ['Länge', `${l}`], ['Teilungsebene', 'schmal, Mitte Arm']],
+        daten: [['Arm', `${a} dick, gerade durch`], ['Augen', `${h} hoch`], ['Breite der Augen', `${b} am Arm, ${b - 2} an der Stirnfläche`], ['Länge', `${l}`], ['Teilungsebene', 'schmale Volllinie, Mitte Arm']],
         box: [-11, -8, l + 22, V + U + 15], snap: 1,
         info: (x, y) => `von links ${mm(x)} · unter der oberen Stirnfläche ${mm(y > V - 7 ? y - V : y)}`,
         geg: [
