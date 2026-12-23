@@ -11,7 +11,6 @@ Etappe 1 deckt Schrauben, Lager, Bolzen, Guss und Teile nach Massen ab. Offen, j
 - [ ] **Bemassung einzeichnen** (L, prüfungsnah): Masslinien, Hilfslinien und Zahlen setzen, Vorbild Kap. 7 Bemassung.
 - [ ] **Offene Gestaltungsaufgaben mit Checkliste** (M): Hebel A–B, Führungsplatte, Schweissteil. Musterlösung zum Selbstvergleich, keine automatischen Punkte.
 - [ ] **Vorgegebene Schraffur als Fehler** (S, Kern): `gh` soll falsch sein und radiert werden können. Dann gehen «Bolzen/Welle schraffiert» und «gleiche Richtung bei zwei Teilen».
-- [ ] **Vorgegebene Fläche schwarz** (S, Kern): Sicherungsringe in Vorgaben bleiben heute weiss.
 - [ ] **Loser Innenring bei stehender Achse** (M): braucht zuerst Umlaufverhältnisse (Punkt- und Umfangslast).
 - [ ] **Verdecktes Innengewinde gestrichelt** (S) als eigene Fehleraufgabe.
 - [ ] **Bild-Check `--screens` für alle Startwerte** (S): macht heute nur Bilder vom ersten Startwert.

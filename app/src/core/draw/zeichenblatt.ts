@@ -1,6 +1,6 @@
 // Bilder zum Zeichen-Trainer. Zeichnet in mm. Für Galerie, Vorschau und Lösung als Blatt mit 640 Einheiten Breite.
 import {
-  bewerte, drin, flaechenKarte, fuelle, gegeben, istPfad, istRund, leereZeichnung, loesungsLinien, mitRundungen, musterZeichnung, schraffurPfad,
+  bewerte, drin, flaechenInhalt, flaechenKarte, fuelle, gegeben, istPfad, istRund, leereZeichnung, loesungsLinien, mitRundungen, musterZeichnung, schraffurPfad,
   type Bewertung, type LinienArt, type Schraffur, type ZeichnenAsk, type ZeichnenDaten, type Zeichnung,
 } from '../zeichnen';
 import { blatt, el } from './svg';
@@ -24,8 +24,10 @@ export type Sicht = 'mein' | 'vergleich' | 'loesung';
 /** Zeichnet den ganzen Inhalt in die Gruppe g. z = eigene Zeichnung. */
 export function maleInhalt(g: SVGElement, a: ZeichnenDaten, z: Zeichnung, sicht: Sicht = 'mein', b?: Bewertung) {
   const add = (...e: SVGElement[]) => g.append(...e);
-  const eng = (b?.sol ?? a.sol).flatMap((q) => (q.eng ? q.h ?? [] : []));
+  const eng = [...(a.eng ?? []), ...(b?.sol ?? a.sol).flatMap((q) => (q.eng ? q.h ?? [] : []))];
   const flaeche = (k: ReturnType<typeof flaechenKarte>, h: Schraffur, farbe: string) => { const f = fuelle(k, h.x, h.y), d = schraffurPfad(k, f, h.d, !!f && eng.some(([x, y]) => drin(k, f, x, y))); if (d) add(schraffurElement(d, h.d, farbe)); };
+  // Schwarz nur, solange die schmale Fläche geschlossen ist (sonst liefe das Schwarz nach dem Radieren aus)
+  const vorgabe = (k: ReturnType<typeof flaechenKarte>) => { for (const [x, y, d] of a.gh ?? []) if (d !== 0 || flaechenInhalt(fuelle(k, x, y)) < 60) flaeche(k, { x, y, d }, FARBE.schwarz); };
   const muster = musterZeichnung(a, b?.sol ?? a.sol), lk = () => flaechenKarte(mitRundungen(loesungsLinien(a, b?.sol ?? a.sol), muster.e), a.box);
   const textUndStart = () => {
     for (const [x, y, t, an] of a.text ?? []) add(el('text', { x, y, 'text-anchor': an ?? 'start', 'font-size': 4.2, fill: FARBE.schwarz, stroke: '#fff', 'stroke-width': 1, 'paint-order': 'stroke' }, document.createTextNode(t)));
@@ -33,7 +35,7 @@ export function maleInhalt(g: SVGElement, a: ZeichnenDaten, z: Zeichnung, sicht:
   };
   if (sicht === 'loesung') {
     const k = lk(), sol = b?.sol ?? a.sol, neu = new Set<unknown>(sol.flatMap((q) => q.s ?? []));
-    for (const [x, y, d] of a.gh ?? []) flaeche(k, { x, y, d }, FARBE.schwarz);
+    vorgabe(k);
     muster.h.forEach((h) => flaeche(k, h, FARBE.rot));
     (a.schwarz ?? []).forEach(([x, y]) => flaeche(k, { x, y, d: 0 }, FARBE.rot));
     const li = loesungsLinien(a, sol), rund = mitRundungen(li, muster.e);
@@ -41,7 +43,7 @@ export function maleInhalt(g: SVGElement, a: ZeichnenDaten, z: Zeichnung, sicht:
     return textUndStart();
   }
   const geg = gegeben(a, z), alle = [...geg, ...z.linien], rund = mitRundungen(alle, z.e), k = flaechenKarte(rund, a.box);
-  for (const [x, y, d] of a.gh ?? []) flaeche(k, { x, y, d }, FARBE.schwarz);
+  vorgabe(k);
   z.h.forEach((h) => flaeche(k, h, FARBE.stift));
   rund.slice(0, geg.length).forEach((l) => add(linienElement(l, FARBE.schwarz)));
   textUndStart();

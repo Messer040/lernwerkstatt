@@ -26,7 +26,6 @@ function kugellager(l: Kl, x: number): Linie[] {
 const ringe = (l: Kl, x: number): [number, number][] => [[x + 2, -(l.ri + 2.5)], [x + 2, -(l.ra - 2.5)]];
 /** Regel in jeder Aufgabe mit Lagerringen: NA S. 53 (verschiedene Richtung oder Abstand), Bilder TB S. 275 und NA 2022 S. 526: beide Ringe gleich, gegengleich zum Gehäuse. */
 const SCHRAFFUR = 'Teile, die sich berühren, bekommen verschiedene Richtungen.';
-const FREI = 'Die schmalen Sicherungsringe darfst du schwärzen, musst aber nicht.';
 const abAchse = (x: number, y: number) => `von links ${mm(x)} · von Achse ${mm(-y)} (⌀${mm(-2 * y)})`;
 /** Sicherungsring nach Tabellenbuch S. 287, alle Werte in mm. innen = für Bohrungen */
 interface Ring { innen: boolean; lager: string; d: number; s: number; d2: number; m: number; b: number; n: number }
@@ -59,13 +58,13 @@ export const LAGER: Task[] = [
         { n: 'Aussenring', w: 'Der Aussenring beginnt bei ⌀52. An der Kugel ist die Linie unterbrochen.', s: [L('b', 30, -26, 34, -26), L('b', 42, -26, 46, -26)] },
         { n: 'Kugel ⌀10', w: 'Die Kugelmitte liegt auf ⌀46, also 23 mm über der Achse.', s: [K(38, -23, 5)] },
         { n: 'Sicherungsring in der Nut', w: 'Er hält den Innenring links. Rechts hält die Wellenschulter. So ist auch der Innenring auf beiden Seiten fest.', s: [L('b', 28, -15, 28, -18), L('b', 28, -18, 30, -18)] },
-        { n: 'Beide Ringe gleich schraffiert', w: 'Die Ringe gehören zum selben Lager. Das Gehäuse daneben ist anders gerichtet. Die Kugel schraffiert man nie.', h: [[32, -17.5], [32, -28.5]], hg: 'C', nicht: 1 },
-        { n: 'Deckel gegengleich zum Gehäuse', w: 'Deckel und Gehäuse berühren sich. Darum verschiedene Richtungen. Deckel und Aussenring sind hier gleich gerichtet. Auf Papier zeichnest du die Ringe darum mit engeren Linien.', h: [[17, -35]], hg: 'B', nicht: 1 },
+        { n: 'Beide Ringe gleich schraffiert', w: 'Die Ringe gehören zum selben Lager. Das Gehäuse daneben ist anders gerichtet. Die Kugel schraffiert man nie.', h: [[32, -17.5], [32, -28.5]], hg: 'C', nicht: 1, eng: true },
+        { n: 'Deckel gegengleich zum Gehäuse', w: 'Deckel und Gehäuse berühren sich. Darum verschiedene Richtungen. Deckel und Aussenring sind hier gleich gerichtet. Darum sind die Linien der Ringe enger. Das macht die App von selbst.', h: [[17, -35]], hg: 'B', nicht: 1 },
       ],
       auch: [L('m', 31, -23, 45, -23), L('m', 38, -16, 38, -30)],
       leer: [[38, -23], [20, -7], [60, -12], [38, -7]], leerT: 'Kugel oder Welle schraffiert. Beide zeichnet man nicht geschnitten.',
       schwarz: [[29, -16.5]],
-      beleg: { art: 'buch', text: 'Fest- und Loslagerung (KRBK 2, S. 114), Lager und Einbaumasse nach Tabellenbuch S. 275. Schraffur nach Normen-Auszug S. 53 und 2022 S. 526. Vereinfacht: Ringdicken und Kugel, Sicherungsring 2 statt 1,5 mm breit, Schraffurabstand überall gleich, Deckelschrauben weggelassen.' },
+      beleg: { art: 'buch', text: 'Fest- und Loslagerung (KRBK 2, S. 114), Lager und Einbaumasse nach Tabellenbuch S. 275. Schraffur nach Normen-Auszug S. 53 und 2022 S. 526. Vereinfacht: Ringdicken und Kugel, Sicherungsring 2 statt 1,5 mm breit, Deckelschrauben weggelassen.' },
     }),
   }),
   // Referenz: K1065, Fachkunde S. 453 Bild 2
@@ -73,7 +72,7 @@ export const LAGER: Task[] = [
     id: 'zl2', karte: 'lager', stufe: 2, familie: 'fehler',
     title: 'Aus dem Festlager wird ein Loslager',
     varianten: [L6206, L6208],
-    text: (l) => `Das Rillenkugellager ${l.bez} ist als Festlager eingebaut. Hier braucht es aber ein <b>Loslager</b>: Der Aussenring soll sich im Gehäuse nach links und nach rechts um 3 mm verschieben können. Das Lager selbst bleibt am gleichen Ort. Radiere, was den Aussenring hält. Zeichne Gehäuseschulter und Deckelansatz mit 3 mm Luft neu. Schraffiere am Schluss die Lagerringe. ${SCHRAFFUR} ${FREI} Gezeichnet ist die obere Hälfte, die Deckelschrauben fehlen.`,
+    text: (l) => `Das Rillenkugellager ${l.bez} ist als Festlager eingebaut. Hier braucht es aber ein <b>Loslager</b>: Der Aussenring soll sich im Gehäuse nach links und nach rechts um 3 mm verschieben können. Das Lager selbst bleibt am gleichen Ort. Radiere, was den Aussenring hält. Zeichne Gehäuseschulter und Deckelansatz mit 3 mm Luft neu. Schraffiere am Schluss die Lagerringe. ${SCHRAFFUR} Gezeichnet ist die obere Hälfte, die Deckelschrauben fehlen.`,
     tipps: () => ['Beim Loslager bleibt der Innenring fest. Nur der Aussenring bekommt Luft.', 'Links hält die Gehäuseschulter, rechts der Ansatz vom Deckel. Beide müssen 3 mm vom Lager weg.', 'Die Kante läuft hinter der Schnittebene rund weiter. Zeichne sie bis zur Welle hinunter.', 'Links wird die grosse Bohrung länger. Dort fehlt sonst ein Stück Kante.'],
     fragen: () => [{
       kind: 'choice', k: 'Warum braucht eine Welle neben dem Festlager ein Loslager?',
@@ -95,18 +94,17 @@ export const LAGER: Task[] = [
           L('b', e, -t, e + 3, -t, { f: 3 }), L('b', e + 3, -t, w, -t), L('b', w, 6, w, -t), L('b', e + 12, -l.ra - 12, w + 6, -l.ra - 12), L('b', w + 6, 6, w + 6, -l.ra - 12),
           ...kugellager(l, x),
         ],
-        gh: [[12, -(l.ra + 8), 1], [w + 3, -10, -1]],
+        gh: [[12, -(l.ra + 8), 1], [w + 3, -10, -1], [e + 1, -l.ri - 1, 0]],
         text: [[11, -T + 7, 'Gehäuse'], [e + 14, -l.ra - 14, 'Deckel'], [11, -5, 'Welle', 'middle']],
         sol: [
           { n: 'Neue Gehäuseschulter, 3 mm links', w: 'Der Aussenring hat jetzt links Luft. Die Kante geht rund um die Welle und ist darum bis zur Welle sichtbar.', s: [L('b', x - 3, -l.s, x - 3, -l.ra)] },
           { n: 'Gehäusebohrung verlängert', w: `Die grosse Bohrung ⌀${2 * l.ra} geht 3 mm weiter nach links. Das alte Stück der kleinen Bohrung fällt weg.`, s: [L('b', x - 3, -l.ra, x, -l.ra)] },
           { n: 'Neue Endkante vom Deckelansatz', w: 'Der Aussenring hat auch rechts Luft. Auch diese Kante sieht man bis zur Welle.', s: [L('b', e + 3, -l.ri, e + 3, -l.ra)] },
           { n: 'Altes Stück vom Deckelansatz weg', w: 'Der Ansatz ist 3 mm kürzer. Seine innere Kante endet darum früher.', s: [] },
-          { n: 'Beide Lagerringe gleich schraffiert', w: 'Die Ringe gehören zum selben Lager. Das Gehäuse daneben ist anders gerichtet. Die Kugel schraffiert man nie.', h: ringe(l, x), hg: 'B', nicht: 1 },
+          { n: 'Beide Lagerringe gleich schraffiert', w: 'Die Ringe gehören zum selben Lager. Das Gehäuse daneben ist anders gerichtet. Die Kugel schraffiert man nie.', h: ringe(l, x), hg: 'B', nicht: 1, eng: true },
         ],
         leer: [[x + l.B / 2 - 1, -l.m - 1], [x + 5, -8], [e + 10, -l.ri - 3], [x - 1.5, -(l.ra - 1.5)], [e + 1.5, -(l.ra - 1.5)]],
         leerT: 'Welle, Kugel und Luft schraffiert man nicht.',
-        schwarz: [[e + 1, -l.ri - 1]],
         beleg: { art: 'buch', text: 'Fest- und Loslager (KRBK 2, S. 114; Fachkunde Metall, S. 453). Lager und Einbaumasse nach Tabellenbuch S. 275. Vereinfacht: Ringdicken und Kugel, Luft gross gezeichnet, Sicherungsring auf ganze mm gerundet.' },
       };
     },
@@ -168,7 +166,7 @@ export const LAGER: Task[] = [
       { bez: 'NU 208', B: 18, ri: 20, ra: 40, F: 25, E: 35, bo: 32, lr: 12, s: 24, g: 36, sr: 23, nut: 19, bi: 35, bn: 41.5 },
       { bez: 'NU 210', B: 20, ri: 25, ra: 45, F: 30, E: 40, bo: 37, lr: 12, s: 29, g: 41, sr: 29, nut: 23.5, bi: 39, bn: 46.5 },
     ],
-    text: (l) => `Zeichne das Zylinderrollenlager ${l.bez} im Schnitt ein. Es sitzt zwischen den Schultern links und den zwei Sicherungsringen rechts. Bauform NU heisst: Der Aussenring hat links und rechts einen Bord. Der Innenring ist glatt, ohne Bord. Die Rolle liegt zwischen den Borden und berührt beide Ringe. Zeichne auch die Mittellinie der Rolle und schraffiere die Lagerringe. ${SCHRAFFUR} ${FREI} Fasen und Käfig weglassen.`,
+    text: (l) => `Zeichne das Zylinderrollenlager ${l.bez} im Schnitt ein. Es sitzt zwischen den Schultern links und den zwei Sicherungsringen rechts. Bauform NU heisst: Der Aussenring hat links und rechts einen Bord. Der Innenring ist glatt, ohne Bord. Die Rolle liegt zwischen den Borden und berührt beide Ringe. Zeichne auch die Mittellinie der Rolle und schraffiere die Lagerringe. ${SCHRAFFUR} Fasen und Käfig weglassen.`,
     tipps: (l) => ['Beginne mit der rechten Seitenkante. Links gibt es sie schon.', `Der Innenring ist glatt: eine Kante auf ⌀${2 * l.F} über die ganze Breite.`, `Die Rolle sitzt in der Mitte. Links und rechts bleiben ${(l.B - l.lr) / 2} mm für die Borde.`, 'Die Borde gehören zum Aussenring. Sie reichen seitlich an der Rolle vorbei nach unten.'],
     fragen: () => [{
       kind: 'choice', k: 'Beide Ringe sind axial fest. Trotzdem ist es ein Loslager. Wo verschiebt sich die Welle?',
@@ -186,7 +184,7 @@ export const LAGER: Task[] = [
           L('b', 9, -l.s, 9, -T), L('b', 9, -l.g, x, -l.g), L('b', x, -l.ra, e, -l.ra), L('b', e + 2, -l.ra, w, -l.ra), L('b', w, -y, w, -T), bruch(-T, 9, w, 3, 1, true),
           L('b', e, -l.bi, e, -l.bn), L('b', e, -l.bn, e + 2, -l.bn), L('b', e, -l.bi, e + 2, -l.bi), L('b', e + 2, 0, e + 2, -l.bn),
         ],
-        gh: [[12, -(l.ra + 6), 1]],
+        gh: [[12, -(l.ra + 6), 1], [e + 1, -l.ri - 1.5, 0], [e + 1, -(l.ra - 1.5), 0]],
         text: [[12, -T + 6, 'Gehäuse'], [13, -6, 'Welle', 'middle']],
         sol: [
           { n: 'Seitenkante rechts', w: `Das Lager ist ${l.B} breit. Rechts liegen beide Sicherungsringe an.`, s: [L('b', e, -l.sr, e, -l.bi)] },
@@ -194,12 +192,11 @@ export const LAGER: Task[] = [
           { n: 'Rolle', w: `Von der Seite ist die Rolle ein Rechteck. Unten berührt sie den Innenring, oben den Aussenring.`, s: [L('b', p, -l.F, p, -l.E), L('b', q, -l.F, q, -l.E), L('b', p, -l.E, q, -l.E)] },
           { n: 'Zwei Borde am Aussenring', w: 'Die Borde führen die Rolle seitlich. Bei NU sitzen beide am Aussenring.', s: [L('b', x, -l.bo, p, -l.bo), L('b', q, -l.bo, e, -l.bo)] },
           { n: 'Mittellinie der Rolle', w: 'Die Rolle dreht um ihre eigene Achse. Diese liegt parallel zur Welle.', s: [L('m', p - 2, -M, q + 2, -M)] },
-          { n: 'Beide Ringe gleich schraffiert', w: 'Die Ringe gehören zum selben Lager. Das Gehäuse daneben ist anders gerichtet. Die Rolle schraffiert man nicht.', h: [[x + 1.5, -(l.ri + 1.5)], [x + 1.5, -(l.ra - 2)]], hg: 'B', nicht: 1 },
+          { n: 'Beide Ringe gleich schraffiert', w: 'Die Ringe gehören zum selben Lager. Das Gehäuse daneben ist anders gerichtet. Die Rolle schraffiert man nicht.', h: [[x + 1.5, -(l.ri + 1.5)], [x + 1.5, -(l.ra - 2)]], hg: 'B', nicht: 1, eng: true },
         ],
         auch: [L('m', x + l.B / 2, -l.F, x + l.B / 2, -l.E)],
         leer: [[x + l.B / 2 - 1, -M - 1.5], [x + 1.5, -(l.F + 2)], [x + 6, -6], [e + 7, -(l.F + 2)], [14, -(l.s + 3)]],
         leerT: 'Rolle, Welle und Luft schraffiert man nicht.',
-        schwarz: [[e + 1, -l.ri - 1.5], [e + 1, -(l.ra - 1.5)]],
         beleg: { art: 'norm', text: 'Bauform und Hauptmasse nach Tabellenbuch S. 276. Verschiebung im Lager: Fachkunde Metall, S. 453. Beispiel im Normen-Auszug 2022, S. 526. Vereinfacht: Ringdicken, Borde und Rolle sind gerundete Zeichnungsmasse, Sicherungsringe 2 breit.' },
       };
     },
@@ -255,7 +252,7 @@ export const LAGER: Task[] = [
     id: 'zl6', karte: 'lager', stufe: 3, familie: 'fehler',
     title: 'Fünf Zeichenfehler an der Laufrolle',
     varianten: [L6206, L6208],
-    text: (l) => `Eine Laufrolle dreht mit einem Rillenkugellager ${l.bez} auf einer festen Achse. Der Einbau ist richtig, aber in der Zeichnung stecken <b>fünf Fehler</b>: Zwei Kanten fehlen. Eine Kante ist zu lang. An der Kugel sind zwei Linienstücke zu viel. Eine Linie hat die falsche Linienart. Korrigiere alles und schraffiere dann die beiden Lagerringe. ${SCHRAFFUR} Die leeren Sicherungsringe sind kein Fehler: Schmale Flächen darf man schwärzen, hier ist es freiwillig.`,
+    text: (l) => `Eine Laufrolle dreht mit einem Rillenkugellager ${l.bez} auf einer festen Achse. Der Einbau ist richtig, aber in der Zeichnung stecken <b>fünf Fehler</b>: Zwei Kanten fehlen. Eine Kante ist zu lang. An der Kugel sind zwei Linienstücke zu viel. Eine Linie hat die falsche Linienart. Korrigiere alles und schraffiere dann die beiden Lagerringe. ${SCHRAFFUR}`,
     tipps: () => ['Beginne bei der Achse: Welche Linie gehört in die Mitte jedes Drehteils?', 'An jedem Absatz einer Achse läuft eine Kante über den ganzen grösseren Durchmesser.', 'Schau von rechts in die Rolle hinein. Welche Kante liegt hinter der Schnittebene?', 'Im schraffierten Material gibt es keine Kanten. Und die Kugel ist nicht geschnitten, sie liegt vor den Ringkanten.'],
     blatt(l) {
       const x = 16, e = x + l.B, o = l.ra + 14, w = e + 12, c = x + l.B / 2, q = luecke(l);
@@ -271,7 +268,7 @@ export const LAGER: Task[] = [
           L('b', e, -l.bi, e + 2, -l.bi), L('b', e, -l.ra, e, -l.bn), L('b', e, -l.bn, e + 2, -l.bn),
           ...kugellager(l, x), L('b', c - q, -l.i, c + q, -l.i, { f: 4 }), L('b', c - q, -l.a, c + q, -l.a, { f: 4 }),
         ],
-        gh: [[12, -(l.ra + 5), 1], [x + 6, -(l.ra + 5), 1]],
+        gh: [[12, -(l.ra + 5), 1], [x + 6, -(l.ra + 5), 1], [e + 1, -l.ri - 1, 0], [e + 1, -(l.ra - 1), 0]],
         text: [[w - 3, -o + 6, 'Laufrolle', 'end'], [9, -5, 'Achse', 'middle']],
         sol: [
           { n: 'Mittellinie statt breiter Volllinie', w: 'Drehteile bekommen eine Mittellinie. Sie ist schmal und strichpunktiert, keine sichtbare Kante.', s: [L('m', -1, 0, w + 4, 0)] },
@@ -279,11 +276,10 @@ export const LAGER: Task[] = [
           { n: 'Kante an der offenen Bohrung fehlte', w: 'Die Rolle ist hohl. Hinter der Schnittebene sieht man den Rand der Bohrung. Rechts von der Achse liegt nichts davor.', s: [L('b', w, 0, w, -l.ra)] },
           { n: 'Kante lief durch das Material', w: 'Die Schulter endet an der Bohrung. Im geschnittenen Material darüber gibt es keine Kante.', s: [] },
           { n: 'Ringkanten liefen durch die Kugel', w: 'Kugeln schneidet man nicht. Man sieht die Kugel ganz, sie verdeckt die Ringkanten.', s: [] },
-          { n: 'Beide Lagerringe gleich schraffiert', w: 'Die Ringe gehören zum selben Lager. Die Rolle daneben ist anders gerichtet.', h: ringe(l, x), hg: 'B', nicht: 1 },
+          { n: 'Beide Lagerringe gleich schraffiert', w: 'Die Ringe gehören zum selben Lager. Die Rolle daneben ist anders gerichtet.', h: ringe(l, x), hg: 'B', nicht: 1, eng: true },
         ],
         leer: [[c - 1, -l.m - 1], [x + 4, -7], [5, -7], [e + 9, -l.ra + 3], [12, -(l.s + 3)]],
         leerT: 'Achse und Kugel schneidet man längs nicht. Die offene Bohrung ist Luft.',
-        schwarz: [[e + 1, -l.ri - 1], [e + 1, -(l.ra - 1)]],
         beleg: { art: 'norm', text: 'Darstellung nach Normen-Auszug und Tabellenbuch (S. 74, 124, 126, 275). Das Bauteil und die Fehler sind eigene. Vereinfacht: Ringdicken und Kugel, Sicherungsringe 2 breit und gerundet.' },
       };
     },
@@ -316,7 +312,7 @@ export const LAGER: Task[] = [
           L('b', e, -f, v, -f, { f: 1 }), L('b', v, -r, v, -f), L('b', h, -l.ra - 12, w, -l.ra - 12), L('b', w, -r, w, -l.ra - 12),
           ...kugellager(l, x),
         ],
-        gh: [[11, -(l.ra + 8), 1], [h + 5, -(l.ra + 3), -1], ...ringe(l, x).map(([a, b]): [number, number, 1 | -1] => [a, b, -1])],
+        gh: [[11, -(l.ra + 8), 1], [h + 5, -(l.ra + 3), -1], ...ringe(l, x).map(([a, b]): [number, number, 1 | -1] => [a, b, -1])], eng: ringe(l, x),
         text: [[10, -T + 7, 'Gehäuse'], [h + 2, -l.ra - 14, 'Deckel'], [x + l.B / 2, -6, 'Welle', 'middle']],
         sol: [
           { n: `Bund nur noch ⌀${2 * l.s}`, w: `Der Bund war höher als der Innenring. Jetzt ragt der Innenring über den Bund hinaus. Der Abzieher kann dahinter greifen.`, s: [L('b', 12, -l.s, x, -l.s)] },
@@ -328,7 +324,7 @@ export const LAGER: Task[] = [
         leer: [[x + l.B / 2 - 1, -l.m - 1], [x + 5, -11], [e + 9, -l.a], [v + 4, -r - 1]],
         leerT: 'Welle, Kugel und Luft schraffiert man nicht.',
         schwarz: [[e + 1, -l.ri - 1]],
-        beleg: { art: 'buch', text: 'Schulterhöhe nach Tabellenbuch S. 275 (h mindestens 2,8 mm bei 6206 und 3,5 mm bei 6208). Ausbau mit Abzieher: Fachkunde Metall, S. 455. Berührung nur am richtigen Ring: KRBK 2, S. 114. Spalt zwischen Deckel und Welle: Normen-Auszug 2022, S. 526. Vereinfacht: Ringdicken und Kugel, Sicherungsring gerundet, Spalt gross gezeichnet, Schraffurabstand überall gleich.' },
+        beleg: { art: 'buch', text: 'Schulterhöhe nach Tabellenbuch S. 275 (h mindestens 2,8 mm bei 6206 und 3,5 mm bei 6208). Ausbau mit Abzieher: Fachkunde Metall, S. 455. Berührung nur am richtigen Ring: KRBK 2, S. 114. Spalt zwischen Deckel und Welle: Normen-Auszug 2022, S. 526. Vereinfacht: Ringdicken und Kugel, Sicherungsring gerundet, Spalt gross gezeichnet.' },
       };
     },
   }),

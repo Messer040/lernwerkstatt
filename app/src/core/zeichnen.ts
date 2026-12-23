@@ -57,8 +57,10 @@ export interface ZeichnenDaten {
   /** Anzeige beim Zeichnen, z. B. «von Mitte 12 · von oben 24» */
   info: (x: number, y: number) => string;
   geg: Linie[];
-  /** vorgegebene Schraffur [x, y, Richtung] */
-  gh?: [number, number, 1 | -1][];
+  /** vorgegebene Schraffur [x, y, Richtung], 0 = schwarz (schmale Teile wie Sicherungsringe) */
+  gh?: [number, number, 1 | -1 | 0][];
+  /** vorgegebene Flächen, die enger schraffiert sind (für Gruppen: `eng` dort) */
+  eng?: Punkt[];
   text?: [number, number, string, ('start' | 'middle' | 'end')?][];
   /** rote Ecke als Startpunkt */
   start?: Punkt;
@@ -243,6 +245,9 @@ export function fuelle(k: Karte, x: number, y: number): Uint8Array | null {
   return f;
 }
 export const drin = (k: Karte, f: Uint8Array | null, x: number, y: number) => !!f && !!f[Math.floor((y - k.by) * R) * k.W + Math.floor((x - k.bx) * R)];
+/** Fläche in mm² */
+export const flaechenInhalt = (f: Uint8Array | null) => (f ? f.reduce((n, v) => n + (v ? 1 : 0), 0) / (R * R) : 0);
+
 /** Schraffurlinien als Pfad. d: 1 nach rechts steigend, -1 nach links, 0 schwarz gefüllt. */
 export function schraffurPfad(k: Karte, f: Uint8Array | null, d: 1 | -1 | 0, eng = false): string {
   if (!f) return '';
