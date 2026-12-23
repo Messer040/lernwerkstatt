@@ -81,7 +81,7 @@ export type Umkehr = 'verriegelung' | 'taster';
 const umPlan = lesePlan(500, [
   { t: 'netz', x: 90, x2: 560, yo: 45, yu: 470 },
   taster('–SF0', 170, 80, 'o'), taster('–SF1', 170, 185), kontakt('–QA1', 'QA1h', 270, 185), kontakt('–QA2', 'QA2v', 170, 285, 'o'), last('–QA1', 170, 380),
-  taster('–SF2', 420, 185), kontakt('–QA2', 'QA2h', 520, 185), kontakt('–QA1', 'QA1v', 420, 285, 'o'), last('–QA2', 420, 380),
+  taster('–SF2', 420, 185), kontakt('–QA2', 'QA2h', 545, 185), kontakt('–QA1', 'QA1v', 420, 285, 'o'), last('–QA2', 420, 380),
 ], ['–SF0.o > +', '–SF0.u > –SF1.o', 'QA1h.o > –SF1.o', '–SF1.u > QA2v.o', 'QA1h.u > –SF1.u', 'QA2v.u > –QA1.o', '–QA1.u > -',
   '–SF2.o > –SF1.o', 'QA2h.o > –SF2.o', '–SF2.u > QA1v.o', 'QA2h.u > –SF2.u', 'QA1v.u > –QA2.o', '–QA2.u > -']);
 /** Umkehrsteuerung für ein Hubtor: –QA1 auf, –QA2 zu. fehler: Leiterschluss über dem Öffner –QA1 bzw. über dem Taster –SF2. */
