@@ -26,6 +26,7 @@ import * as DG from './mathe/diagramme/extra';
 import * as GM from './elektro/gemischt/extra';
 import * as SI from './elektro/sicherheit/extra';
 import * as GLR from './elektro/gleichrichter/extra';
+import * as SB from './steuerung/stoerungssuche/extra';
 import * as FG from './maschinen/fuegen/extra';
 import * as SV from './maschinen/schrauben/extra';
 import * as GW from './zeichnung/gewinde/extra';
@@ -979,6 +980,7 @@ FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;
 FORMELN['zeichnung/konstruktionsmethodik'] = KM.FORMELN;
 FORMELN['fertigung/schleifen'] = { sf2: [], sf5: [], sf26: ['t_h = i : n_H · (B : f + 1)'], sf29: ['d_f = D : 3', 'd_f = D : 2'] }; // sf2, sf5: Bezeichnung und Tabelle ablesen, keine Formel
 
+FORMELN['steuerung/stoerungssuche'] = SB.FORMELN;
 FORMELN['steuerung/elektropneumatik'] = { ep5: [], ep15: [] }; // Klemmen ablesen, Fälle zählen: keine Formel
 FORMELN['steuerung/pneumatik-baukasten'] = { pb32: [] }; // Fälle zählen
 
