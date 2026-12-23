@@ -12,7 +12,7 @@ const HELL = '#e3eefa'; // hervorgehobene Fläche
 const ORANGE = '#e8a33a'; // Rahmen um gefragtes Feld (keine Normlinie)
 
 /** Masszahl grösser als MASS.schrift, damit sie am Handy (390 px) mindestens 9 px hat. */
-const MZ = 17;
+const MZ = 18;
 const groesser = (s: S) => { const t = s.lastElementChild; if (t?.tagName === 'text') t.setAttribute('font-size', String(MZ)); };
 const mH = (s: S, x1: number, x2: number, y: number, label: string, ya: number) => { massH(s, x1, x2, y, label, ya); groesser(s); };
 const mV = (s: S, y1: number, y2: number, x: number, label: string, xa: number) => { massV(s, y1, y2, x, label, xa); groesser(s); };
@@ -86,8 +86,8 @@ export function linienTafel(o: { ids?: LinieId[]; namen?: boolean; nummern?: boo
     if (o.nummern) nummer(s, i + 1, 36, yc);
     linie(s, id, xa, yc, xb, yc, { ds: 2.5 });
     if (namen) {
-      txt(s, 322, yc - 6, LINIEN[id].nr, { 'font-size': 17, 'font-weight': 700 });
-      txt(s, 322, yc + 17, LINIEN[id].name, { 'font-size': 17 });
+      txt(s, 322, yc - 6, LINIEN[id].nr, { 'font-size': 18, 'font-weight': 700 });
+      txt(s, 322, yc + 17, LINIEN[id].name, { 'font-size': 18 });
     }
   });
   return s;
@@ -117,7 +117,7 @@ export function formatTafel(o: { frage?: FormatId; nummern?: FormatId[]; masse?:
   const H = FORMATE.A0.k * k;
   const s = blatt(y0 + H + 20, 'Formate der Reihe A: A0 geteilt');
   const teile = formatTeilung();
-  const gross: Record<string, number> = { A1: 34, A2: 30, A3: 26, A4: 22, A5: 19, A6: 17 };
+  const gross: Record<string, number> = { A1: 34, A2: 30, A3: 26, A4: 22, A5: 19, A6: 18 };
   teile.forEach((t, i) => {
     const x = x0 + t.x * k, y = y0 + t.y * k, w = t.w * k, h = t.h * k;
     const markiert = o.frage === t.f && i < 6 || o.hervor === t.f && i < 6;
@@ -158,7 +158,7 @@ export function blattBild(o: { f: 'A3' | 'A4'; masse?: boolean }): S {
   line(s, sx + 69 * k, sy, sx + 69 * k, sy + sh);
   line(s, sx + 129 * k, sy, sx + 129 * k, sy + sh);
   line(s, sx, sy + 9 * k, sx + sw, sy + 9 * k);
-  txt(s, sx + sw / 2, sy - 10, 'Schriftfeld', { 'font-size': 17, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, sx + sw / 2, sy - 10, 'Schriftfeld', { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
   if (o.masse) {
     mH(s, x0, x0 + bw * k, y0 - 26, String(bw), y0);
     mV(s, y0, y0 + bh * k, x0 - 26, String(bh), x0);
@@ -185,11 +185,11 @@ export function massstabBild(o: { m: Massstab; L: number; frage?: 'blatt' | 'tei
   const s = blatt(yG + 44, `Massstab ${mText(o.m)}: Teil und Zeichnung`);
   const zahl = o.frage === 'teil' ? '?' : String(o.L).replace('.', ',');
   // Teil
-  txt(s, 20, 30, 'Teil (wirklich)', { 'font-size': 17, 'font-weight': 600 });
+  txt(s, 20, 30, 'Teil (wirklich)', { 'font-size': 18, 'font-weight': 600 });
   s.append(el('rect', { x: x0, y: yT, width: wT, height: hT, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   mH(s, x0, x0 + wT, yT + hT + 30, zahl, yT + hT);
   // Zeichnung: Die Masszahl ist das wirkliche Mass
-  txt(s, 20, yZt, `Zeichnung ${mText(o.m)}`, { 'font-size': 17, 'font-weight': 600 });
+  txt(s, 20, yZt, `Zeichnung ${mText(o.m)}`, { 'font-size': 18, 'font-weight': 600 });
   s.append(el('rect', { x: x0, y: yZ, width: wZ, height: hZ, fill: '#fff', stroke: C.INK, 'stroke-width': LB.breit }));
   mH(s, x0, x0 + wZ, yZ + hZ + 30, zahl, yZ + hZ);
   // gemessene Länge auf dem Blatt (grau, keine Masslinie)
@@ -197,7 +197,7 @@ export function massstabBild(o: { m: Massstab; L: number; frage?: 'blatt' | 'tei
   line(s, x0 + wZ, yG - 7, x0 + wZ, yG + 7, { stroke: C.GRAU, 'stroke-width': 1.5 });
   line(s, x0, yG, x0 + wZ, yG, { stroke: C.GRAU, 'stroke-width': 1.5 });
   const gem = o.frage === 'blatt' ? 'auf dem Blatt gemessen: ?' : `auf dem Blatt gemessen: ${fmtMm(o.L * mw)} mm`;
-  txt(s, x0, yG + 28, gem, { 'font-size': 17, fill: C.GRAU });
+  txt(s, x0, yG + 28, gem, { 'font-size': 18, fill: C.GRAU });
   return s;
 }
 const fmtMm = (x: number) => (Math.round(x * 100) / 100).toString().replace('.', ',');
@@ -367,7 +367,7 @@ export function schriftRaster(o: { schraeg?: boolean; masse?: boolean; frage?: '
     // bei LA halbiert
     const l1 = xLe + d / 2, l2 = xA - d / 2;
     for (const x of [l1, l2]) line(s, x, yB + 12, x, ya + 8, { stroke: C.GRAU, 'stroke-width': 1.2 });
-    txt(s, (l1 + l2) / 2, ya + 28, 'halbiert', { 'font-size': 17, fill: C.GRAU, 'text-anchor': 'middle' });
+    txt(s, (l1 + l2) / 2, ya + 28, 'halbiert', { 'font-size': 18, fill: C.GRAU, 'text-anchor': 'middle' });
   }
   if (o.schraeg) {
     // 15° gegen die Senkrechte
@@ -435,7 +435,7 @@ export function normzahlLeiter(o: { reihen?: (5 | 10 | 20)[]; hervor?: number; f
   const X = (v: number) => x0 + B * Math.log10(v);
   reihen.forEach((r, i) => {
     const y = y0 + i * zeile;
-    txt(s, 4, y + 6, `R${r}`, { 'font-size': 17, 'font-weight': 700 });
+    txt(s, 4, y + 6, `R${r}`, { 'font-size': 18, 'font-weight': 700 });
     line(s, x0, y, x0 + B, y, { 'stroke-width': LB.breit });
     REIHE[r].forEach((v, j) => {
       const x = X(v), mark = o.hervor === v || o.frage === v;
@@ -444,7 +444,7 @@ export function normzahlLeiter(o: { reihen?: (5 | 10 | 20)[]; hervor?: number; f
       const zeige = r !== 20 || j % 2 === 0 || mark;
       if (zeige) {
         const t = o.frage === v ? '?' : String(v).replace('.', ',');
-        txt(s, x, y + 30, t, { 'font-size': 17, 'text-anchor': 'middle', fill: mark ? C.L : C.INK, 'font-weight': mark ? 700 : 400 });
+        txt(s, x, y + 30, t, { 'font-size': 18, 'text-anchor': 'middle', fill: mark ? C.L : C.INK, 'font-weight': mark ? 700 : 400 });
       }
     });
   });
@@ -459,9 +459,9 @@ export function stifte(art: 'arith' | 'geom'): S {
   L.forEach((l, i) => {
     const y = 30 + i * 26;
     s.append(el('rect', { x: 90, y, width: l * k, height: 14, rx: 3, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.2 }));
-    txt(s, 80, y + 13, String(l).replace('.', ','), { 'font-size': 17, 'text-anchor': 'end', fill: C.L });
+    txt(s, 80, y + 13, String(l).replace('.', ','), { 'font-size': 18, 'text-anchor': 'end', fill: C.L });
   });
-  txt(s, 90, 50 + L.length * 26, 'Länge in mm', { 'font-size': 17, fill: C.GRAU });
+  txt(s, 90, 50 + L.length * 26, 'Länge in mm', { 'font-size': 18, fill: C.GRAU });
   return s;
 }
 

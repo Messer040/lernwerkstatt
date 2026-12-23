@@ -62,7 +62,7 @@ const breiten = (b: string, s2: string, vb = 40, an: 'b' | 's' | '' = ''): Bild 
 });
 const gruppen = (an?: 'klein' | 'gross', leer = false): Bild => tabelle('Linienbreiten nach Format', ['Format', 'breit', 'schmal'], [['A4, A3, A2', leer ? '?' : '0,5 mm', leer ? '?' : '0,25 mm'], ['A1, A0', leer ? '?' : '0,7 mm', leer ? '?' : '0,35 mm']], [24, 240, 420], an ? [an === 'klein' ? 0 : 1] : [], 50);
 const GT = (an: number[]): Bild => tabelle('Liniengruppen', ['Gruppe', 'breit', 'schmal', 'Mass, Toleranz'], LINIENGRUPPEN.map((g) => [fmt(g.g, 2), fmt(g.breit, 2), fmt(g.schmal, 2), fmt(g.mass, 2)]), [24, 160, 300, 440], an, 34);
-/** Strichlinie und Strich-Punktlinie gross, mit Massen. */
+/** Strichlinie und Strichpunktlinie gross, mit Massen. */
 const elemente = (a: string, b: string, c: string, an = ''): Bild => bild(250, 'Linienelemente vergrössert', (s) => {
   const d = 5, st = ELEMENT.strich * d, lu = ELEMENT.luecke * d, la = ELEMENT.langerStrich * d, y1 = 70, y2 = 186, P = { stroke: C.INK, 'stroke-width': d };
   for (let i = 0; i < 7; i++) line(s, 60 + i * (st + lu), y1, 60 + i * (st + lu) + st, y1, P);
@@ -72,7 +72,7 @@ const elemente = (a: string, b: string, c: string, an = ''): Bild => bild(250, '
   s.querySelectorAll(':scope > rect[fill="#ffe27a"]').forEach((r) => s.insertBefore(r, s.querySelector(':scope > line')));
   massW(s, 60, 60 + st, 36, a, y1 - 3); massW(s, 60, 60 + la, 152, c, y2 - 3);
   const g1 = 60 + 2 * st + lu, g2 = g1 + lu; for (const q of [g1, g2]) line(s, q, y1 - 3, q, 30); line(s, g1 - 24, 36, g1, 36, { 'marker-end': ref(s, 'D') }); line(s, g2 + 64, 36, g2, 36, { 'marker-end': ref(s, 'D') }); line(s, g1, 36, g2, 36); txt(s, g2 + 14, 30, b, { 'font-size': 20, fill: C.L });
-  wort(s, 60, 104, 'Strichlinie'); wort(s, 60, 222, 'Strich-Punktlinie');
+  wort(s, 60, 104, 'Strichlinie'); wort(s, 60, 222, 'Strichpunktlinie');
 });
 /** Zwei parallele Linien mit Breite d und Abstand a (mm), 1 mm = 80 Einheiten. */
 const abstand = (d: number, a: number, td: string, ta: string, gut?: boolean): Bild => bild(250, 'Zwei parallele Linien stark vergrössert', (s) => {
@@ -137,7 +137,7 @@ const endeGross = (n: 1 | 2 | 3, e: Ende) => (s: S) => {
   if (e === 'pfeil') { const w = Math.atan2(-60, 110), P = (l: number, q: number) => `${(x + l * Math.cos(w) - q * Math.sin(w)).toFixed(1)},${(y + l * Math.sin(w) + q * Math.cos(w)).toFixed(1)}`; s.append(el('path', { d: `M${x},${y} L${P(30, 8)} L${P(30, -8)} Z`, fill: C.INK })); }
 };
 
-const REGELTAFEL: Bild = tabelle('Welche Frage führt zu welcher Linie?', ['Was ist es am Teil?', 'Linie'], [['man sieht es', 'dick, durchgezogen'], ['es ist verdeckt', 'dünn, Striche'], ['gedachte Mitte', 'dünn, Strich und Punkt'], ['fremd oder zweite Lage', 'dünn, Strich und zwei Punkte'], ['Hilfe zum Lesen', 'dünn, durchgezogen']], [24, 300]);
+const regeltafel = (loes: boolean): Bild => tabelle('Welche Frage führt zu welcher Linie?', ['Was ist es am Teil?', 'Linie'], [['man sieht es', 'dick, durchgezogen'], ['es ist verdeckt', 'dünn, Striche'], ['gedachte Mitte', 'dünn, Strich und Punkt'], ['fremd oder zweite Lage', 'dünn, Strich und zwei Punkte'], ['Hilfe zum Lesen', 'dünn, durchgezogen']].map(([a, b]) => [a, loes ? b : '?']), [24, 300]);
 const BU = (id: LinieId) => LINIEN[id].na!;
 const ABC = (Object.keys(LINIEN) as LinieId[]).filter((x) => LINIEN[x].na).sort((a, b) => BU(a).localeCompare(BU(b)));
 const buchstaben = (an: LinieId[]): Bild => bild(20 + ABC.length * 38, 'Linienbuchstaben im Normen-Auszug', (s) => ABC.forEach((id, i) => {
@@ -161,10 +161,10 @@ export const LINIEN_S: SchrittMap = {
   zg23: (p) => {
     const w = p.w as { a: string; l: LinieId; nah?: LinieId[] }[], x = w[0], nah = (x.nah ?? LINIE_NAH[x.l])[0];
     return E([
-      ['Überlege bei jeder Anwendung: Siehst du es am Teil, ist es verdeckt, ist es nur gedacht, gehört es zu etwas anderem oder hilft es nur beim Lesen?', szene(w[0].a)],
+      ['Überlege bei jeder Anwendung: Siehst du es am Teil, ist es verdeckt, ist es nur gedacht, gehört es zu etwas anderem oder hilft es nur beim Lesen?', regeltafel(false)],
       ...w.map((q, i): [string, Bild] => [`${'abc'[i]}) ${q.a}: ${GRUND[q.a]}. Antwort: <b>${N(q.l)}</b>.`, szene(q.a, q.l)]),
       [`Achtung bei a): Die «${N(nah)}» ist nahe verwandt. ${LI[x.l].gegen}.`, linien([x.l, nah], { nummern: false, namen: [0, 1], an: [0] })],
-      ['Merke dir die fünf Fragen. Damit findest du fast jede Linie, auch ohne Tabelle.', REGELTAFEL],
+      ['Merke dir die fünf Fragen. Damit findest du fast jede Linie, auch ohne Tabelle.', regeltafel(true)],
     ]);
   },
   zg24: (p) => {
@@ -193,7 +193,7 @@ export const LINIEN_S: SchrittMap = {
       [gegGes(`Liniengruppe ${fmt(G.g, 2)}, breite Linie ${mm(G.breit)}`, 'a) schmale Linien, b) Linien für Mass- und Toleranzangaben'), breiten(mm(G.breit), '?')],
       [`a) Die Gruppe heisst wie ihre breite Linie: ${fmt(G.g, 2)}. Die schmale Linie ist immer etwa halb so breit.`, breiten(mm(G.breit), 'halb', 40, 's')],
       [`a) ${mm(G.breit)} : 2 = ${fmt(h, 3)} mm. ${ex ? 'Das steht genau so in der Tabelle' : 'In der Tabelle steht der gerundete Wert'}: <b>${mm(G.schmal)}</b>.`, breiten(mm(G.breit), mm(G.schmal), 40, 's')],
-      [`b) Masszahlen und Sinnbilder liegen dazwischen. Ihre Breite ist etwa d_breit : √2, also ${fmt(G.breit, 2)} : 1,4142 = ${fmt(w, 3)} mm. Tabellenwert: <b>${mm(G.mass)}</b>.`, GT([p.i])],
+      [`b) Masszahlen und Sinnbilder liegen dazwischen. Ihre Breite ist etwa d_breit : √2, also ${fmt(G.breit, 2)} : 1,4142 ≈ ${fmt(w, 3)} mm. Tabellenwert: <b>${mm(G.mass)}</b>.`, GT([p.i])],
       [nx ? `Kontrolle: Eine Gruppe weiter (${fmt(nx.g, 2)}) ist die schmale Linie ${mm(nx.schmal)}. Das ist genau der Wert aus b). Die Stufen passen ineinander.` : `Kontrolle: ${mm(G.mass)} liegt zwischen schmal (${mm(G.schmal)}) und breit (${mm(G.breit)}). Die Stufen sind beide etwa 1,4: 1 · 1,4 = 1,4 und 1,4 · 1,4 ≈ 2.`, GT(nx ? [p.i, p.i + 1] : [p.i])],
     ]);
   },
@@ -204,7 +204,7 @@ export const LINIEN_S: SchrittMap = {
       ['Alle Längen hängen an der Linienbreite d. Eine dickere Linie braucht längere Striche und grössere Lücken. Sonst verschwimmt das Muster.', elemente('12 · d', '3 · d', '24 · d')],
       [`a) Strich der Strichlinie: 12 · ${D} mm = <b>${mm(a)}</b>.`, elemente(fmt(a, 2), '3 · d', '24 · d', 'a')],
       [`b) Lücke: 3 · ${D} mm = <b>${mm(b)}</b>. Sie ist in beiden Linien gleich gross.`, elemente(fmt(a, 2), fmt(b, 2), '24 · d', 'b')],
-      [`c) Langer Strich der Strich-Punktlinie: 24 · ${D} mm = <b>${mm(c)}</b>.`, elemente(fmt(a, 2), fmt(b, 2), fmt(c, 2), 'c')],
+      [`c) Langer Strich der Strichpunktlinie: 24 · ${D} mm = <b>${mm(c)}</b>.`, elemente(fmt(a, 2), fmt(b, 2), fmt(c, 2), 'c')],
       [`Kontrolle: Der lange Strich ist doppelt so lang wie der Strich: 2 · ${fmt(a, 2)} = ${fmt(c, 2)}. Vier Lücken geben einen Strich: 4 · ${fmt(b, 2)} = ${fmt(a, 2)}.`, elemente(fmt(a, 2), fmt(b, 2), fmt(c, 2), 'ac')],
     ]);
   },
@@ -219,16 +219,16 @@ export const LINIEN_S: SchrittMap = {
     ]);
   },
   zg29: (p) => {
-    const b: Bild = () => bauteil({ nummern: true, mitFreihand: true }), q = p.q as number[], z = BAU[q[0]];
+    const b: Bild = () => bauteil({ nummern: true, mitFreihand: true }), q = p.q as number[];
     return E([
       [`Suche die Nummern ${q[0]}, ${q[1]} und ${q[2]} im Bild. Frag bei jeder: Gehört die Linie zum Lagerbock? Siehst du die Kante, oder ist sie verdeckt oder gedacht?`, nr(b, ...q)],
       ...q.map((n, i): [string, Bild] => [`${'abc'[i]}) Nummer ${n}: ${BAU[n].satz}. Antwort: <b>${N(BAU[n].l)}</b>. ${BAU[n].nicht}.`, mitProbe(zeig(b, n), BAU[n].l)]),
-      [`Kontrolle bei a): Vergleiche die Dicke mit dem Umriss des Lagerbocks. Nummer ${q[0]} ist ${LINIEN[z.l].breit ? 'selbst so eine dicke Linie. Der Umriss hebt sich klar ab' : 'dünner als er. Das passt zu «schmal»'}.`, strich(b, ...STELLE[1])],
+      [q[0] === 1 ? 'Kontrolle bei a): Vergleiche den Umriss mit der Masslinie (Nummer 4). Der Umriss ist doppelt so dick. Das passt zu «breit».' : `Kontrolle bei a): Vergleiche die Dicke mit dem Umriss des Lagerbocks. Nummer ${q[0]} ist halb so dick. Das passt zu «schmal».`, strich(b, ...STELLE[q[0] === 1 ? 4 : 1])],
     ]);
   },
   zg30: (p) => {
     const f = p.f as BauFehler, T = BAU_TEIL[f], n = BAU_REIHE.indexOf(f) + 1, b: Bild = () => bauteil({ nummern: true, fehler: f }), g: Bild = () => bauteil({ nummern: true });
-    const soll = ['breite Volllinie', 'schmale Strichlinie', 'schmale Strich-Punktlinie', 'schmale Volllinie', 'Strich-Zweipunktlinie'];
+    const soll = ['breite Volllinie', 'schmale Strichlinie', 'schmale Strichpunktlinie', 'schmale Volllinie', 'Strich-Zweipunktlinie'];
     const andere = [1, 2, 3, 4, 5].filter((x) => x !== n);
     return E([
       ['Geh die Nummern 1 bis 5 der Reihe nach durch. Überlege zuerst, welche Linie dort hingehört. Schau erst dann, was gezeichnet ist.', b],
@@ -270,10 +270,10 @@ export const LINIEN_S: SchrittMap = {
   },
   zg47: (p) => {
     const id = p.id as LinieId, nah = LINIE_NAH[id].find((x) => LINIEN[x].na)!, v = (['01.2', '01.1'] as LinieId[]).filter((x) => x !== id), a = BEISPIEL[id], T = [id, ...v];
-    const reihe = ['01.1', '01.2'].includes(id) ? 'A und B sind die zwei Volllinien: A breit, B schmal' : ['freihand', 'zickzack'].includes(id) ? 'C und D sind die zwei Bruchlinien: C von Hand, D am CAD' : ['04.1', '04.2'].includes(id) ? 'G und H sind die zwei Strich-Punktlinien: G schmal, H breit' : id === '02.1' ? 'Nach D kommt gleich F, ein E gibt es nicht. F ist die Strichlinie' : id === '05.1' ? 'J kommt nach den zwei Strich-Punktlinien G und H. Sie hat einen Punkt mehr' : 'K steht ganz am Schluss. Sie besteht nur aus Punkten';
+    const reihe = ['01.1', '01.2'].includes(id) ? 'A und B sind die zwei Volllinien: A breit, B schmal' : ['freihand', 'zickzack'].includes(id) ? 'C und D sind die zwei Bruchlinien: C von Hand, D am CAD' : ['04.1', '04.2'].includes(id) ? 'G und H sind die zwei Strichpunktlinien: G schmal, H breit' : id === '02.1' ? 'Nach D kommt gleich F, ein E gibt es nicht. F ist die Strichlinie' : id === '05.1' ? 'J kommt nach den zwei Strichpunktlinien G und H. Sie hat einen Punkt mehr' : 'K steht ganz am Schluss. Sie besteht nur aus Punkten';
     return E([
-      ['Bestimme zuerst Muster und Breite. Damit hast du den Namen. Mit dem Namen findest du den Buchstaben.', linien([id], { nummern: false })],
-      [`a) Muster: ${LI[id].muster}. Die gelbe Linie ist im Vergleich ${LINIEN[id].breit ? 'gleich dick wie eine breite' : 'gleich dünn wie eine schmale'} Volllinie. Sie heisst <b>${N(id)}</b>.`, linien(T, { nummern: false, an: [0], namen: [0, 1, 2] })],
+      ['Bestimme zuerst bei Linie 1 Muster und Breite. Linie 2 hilft beim Vergleich der Breite. Damit hast du den Namen. Mit dem Namen findest du den Buchstaben.', linien([id, v[v.length - 1]])],
+      [`a) Muster: ${LI[id].muster}. Die gelbe Linie ist ${id === '01.2' ? 'doppelt so dick wie die schmale' : id === '01.1' ? 'halb so dick wie die breite' : LINIEN[id].breit ? 'gleich dick wie eine breite' : 'gleich dünn wie eine schmale'} Volllinie. Sie heisst <b>${N(id)}</b>.`, linien(T, { nummern: false, an: [0], namen: [0, 1, 2] })],
       [`b) ${reihe}. Antwort: <b>Linie ${BU(id)}</b>.`, buchstaben([id])],
       [`Linie ${BU(nah)} ist nahe verwandt, aber es ist die «${N(nah)}». ${id === 'punkt' ? 'Sie hat lange Striche zwischen den Punkten und zeigt Schnittebenen' : id === '02.1' ? 'Sie läuft ohne Lücken durch und dient zum Bemassen und Schraffieren' : LI[id].gegen}.`, buchstaben([id, nah])],
       [`Einsatz: ${LI[id].regel}.`, a ? szene(a, id) : bild(180, 'Bruchlinie am Teilschnitt', (s) => { const g = el('g', { transform: 'translate(165,8)', 'data-mid': s.getAttribute('data-mid')! }) as unknown as S; s.append(g); bruch(id === 'zickzack', true)(g); })],

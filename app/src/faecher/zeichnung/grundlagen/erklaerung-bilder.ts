@@ -97,7 +97,7 @@ const SZENE: Record<string, (s: S) => void> = {
     s.append(el('circle', { cx: 300, cy: 115, r: 3.6, fill: C.INK })); mitte(s, 482, 38, 'gehärtet');
   },
   Schwerlinien: (s) => {
-    const d = 'M130,55 H510 V145 H130 Z'; flaeche(s, d); zug(s, '01.2', d); zug(s, '01.2', 'M130,134 H510'); zug(s, '05.1', 'M112,112 H528', true);
+    const d = 'M130,55 H510 V145 H130 Z'; flaeche(s, d); zug(s, '01.2', d); zug(s, '01.2', 'M130,134 H510'); zug(s, '05.1', 'M112,119 H528', true);
     wort(s, 320, 182, 'Winkelprofil von der Seite', { 'text-anchor': 'middle' });
   },
   'Lichtkanten bei Durchdringungen': (s) => {
@@ -141,8 +141,8 @@ export const LI: Record<LinieId, { muster: string; regel: string; gegen: string 
   '01.2': { muster: 'durchgezogen und dick', regel: 'Was man am Teil wirklich sieht, zeichnet man dick und durchgezogen', gegen: 'Die schmale Volllinie ist für Masse, Schraffur und Hinweise' },
   '02.1': { muster: 'nur Striche, dünn', regel: 'Was hinter Material liegt, sieht man nicht. Man zeichnet es dünn gestrichelt', gegen: 'Die breite Strichlinie markiert Bereiche mit zulässiger Oberflächenbehandlung' },
   '02.2': { muster: 'nur Striche, dick', regel: 'Sie markiert Bereiche, in denen eine Oberflächenbehandlung zulässig ist', gegen: 'Die schmale Strichlinie ist für verdeckte Kanten' },
-  '04.1': { muster: 'langer Strich, ein Punkt, dünn', regel: 'Mitten und Kreise durch Mitten zeichnet man mit Strich und Punkt', gegen: 'Die breite Strich-Punktlinie zeigt Schnittebenen' },
-  '04.2': { muster: 'langer Strich, ein Punkt, dick', regel: 'Sie zeigt, wo man schneidet oder wo eine Behandlung verlangt ist', gegen: 'Die schmale Strich-Punktlinie ist für Mitten' },
+  '04.1': { muster: 'langer Strich, ein Punkt, dünn', regel: 'Mitten und Kreise durch Mitten zeichnet man mit Strich und Punkt', gegen: 'Die breite Strichpunktlinie zeigt Schnittebenen' },
+  '04.2': { muster: 'langer Strich, ein Punkt, dick', regel: 'Sie zeigt, wo man schneidet oder wo eine Behandlung verlangt ist', gegen: 'Die schmale Strichpunktlinie ist für Mitten' },
   '05.1': { muster: 'langer Strich, zwei Punkte, dünn', regel: 'Was nicht zum Teil selbst gehört oder nur eine zweite Lage zeigt, bekommt zwei Punkte', gegen: 'Mit nur einem Punkt ist es die Linie für Mitten' },
   punkt: { muster: 'nur Punkte, dick', regel: 'Sie markiert Bereiche, die nicht wärmebehandelt werden dürfen', gegen: 'Die breite Strichlinie sagt das Gegenteil: Dort ist die Behandlung zulässig' },
 };

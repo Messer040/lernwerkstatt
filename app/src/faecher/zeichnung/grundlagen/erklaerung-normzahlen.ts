@@ -77,7 +77,7 @@ export const NORMZAHLEN_S: SchrittMap = {
     return E([
       [gegGes(`Grössen ${t.slice(0, 4).join(' · ')}`, 'a) Grundreihe, b) nächste Grösse'), b4('')],
       ['Jede Grundreihe hat ihren eigenen Stufensprung q. Du findest ihn, wenn du eine Grösse durch die vorige teilst.', b4('· q')],
-      [`a) ${t[1]} : ${t[0]} ≈ ${fmt(q, 2)}. Vergleiche mit der Tabelle. Am nächsten liegt ${fmt(STUFENSPRUNG[r], 2)}. Also <b>R${r}</b>.`, spruenge(r)],
+      [`a) ${t[1]} : ${t[0]} ${gl(q)} ${fmt(q, 2)}. Vergleiche mit der Tabelle. Am nächsten liegt ${fmt(STUFENSPRUNG[r], 2)}. Also <b>R${r}</b>.`, spruenge(r)],
       [`a) R${and} hätte den Stufensprung ${fmt(STUFENSPRUNG[and], 2)}. Nach ${t[0]} käme dort schon ein anderer Wert, etwa ${z(v[0] * STUFENSPRUNG[and])}. Das passt nicht.`, tabelle('Vergleich', ['Reihe', 'nach dem ersten Wert'], [[`R${r}`, `${t[0]} · ${fmt(STUFENSPRUNG[r], 2)} ${gl(v[0] * STUFENSPRUNG[r])} ${z(v[0] * STUFENSPRUNG[r])}`], [`R${and}`, `${t[0]} · ${fmt(STUFENSPRUNG[and], 2)} ${gl(v[0] * STUFENSPRUNG[and])} ${z(v[0] * STUFENSPRUNG[and])}`]], [24, 200], [0], 50)],
       [`b) Nochmals mal q: ${t[3]} · ${fmt(STUFENSPRUNG[r], 2)} ${gl(n)} ${z(n)}. Die Normzahl dazu ist <b>${t[4]}</b>.`, b4(`· ${fmt(STUFENSPRUNG[r], 2)}`, t[4])],
       [p.k ? `Kontrolle: In der Reihe stehen ${z(W[p.s + 3])} und danach ${z(W[p.s + 4])}. Mal ${k} gibt das ${t[3]} und ${t[4]}. Normzahlen darf man mit 10 oder 100 malnehmen.` : `Kontrolle: In der Reihe R${r} folgt auf ${t[3]} wirklich ${t[4]}.`, werte(r, [p.s, p.s + 1, p.s + 2, p.s + 3, p.s + 4])],
@@ -90,7 +90,7 @@ export const NORMZAHLEN_S: SchrittMap = {
       [`a) Ein Zylinder hat überall die gleiche Kreisfläche. Darum rechnest du Kreisfläche mal Höhe. Liter gehen leichter in Zentimetern: d = ${fmt(d, 1)} cm, h = ${fmt(h, 1)} cm.`, hebe(b, `⌀${B.d}`, String(B.h))],
       [`a) Kreisfläche: A = π · (${fmt(d, 1)} cm)² : 4 = ${z(A)} cm². Vergiss das «: 4» nicht, sonst wird der Inhalt viermal zu gross.`, mitZeilen(b, [`A = π · d² : 4 = ${z(A)} cm²`])],
       [`a) V = ${z(A)} cm² · ${fmt(h, 1)} cm = ${fmt(V, 1)} cm³. 1000 cm³ sind 1 Liter. Also <b>V = ${z(VL)} L</b>, rund ${B.V} L.`, mitZeilen(fertig, [`V = ${z(A)} · ${fmt(h, 1)} = ${fmt(V, 1)} cm³`, `V = ${z(VL)} L`], { resultat: true })],
-      [`b) Teile beide Masse durch 100: ${z(B.d / 100)} und ${z(B.h / 100)}. Suche sie auf der Leiter. In R5 fehlt ${[B.d, B.h].filter((x) => !REIHE[5].includes(x / 100)).join(' und ')}. In R10 stehen beide. Die gröbste passende Reihe ist <b>R10</b>.`, leiter([5, 10], [B.d / 100, B.h / 100], 10)],
+      [`b) Teile beide Masse durch 100: ${z(B.d / 100)} und ${z(B.h / 100)}. Suche sie auf der Leiter. In R5 fehlt ${[B.d, B.h].filter((x) => !REIHE[5].includes(x / 100)).map((x) => z(x / 100)).join(' und ')}. In R10 stehen beide. Die gröbste passende Reihe ist <b>R10</b>.`, leiter([5, 10], [B.d / 100, B.h / 100], 10)],
       ['c) Geh auf R10 von der 1 aus immer drei Schritte weiter: 1, 2, 4, 8. Man nimmt also nur jedes dritte Glied. Das heisst <b>R10/3</b>. In R5 käme nach 1 schon 1,6.', leiter([10], [1, 2, 4, 8])],
       ['Kontrolle: Drei Stufen von R10 sind 1,25 · 1,25 · 1,25 ≈ 1,95, also rund 2. Darum verdoppelt sich der Inhalt von Behälter zu Behälter.', tabelle('Behälter nach Normzahlen', ['d in mm', 'h in mm', 'Inhalt'], BEHAELTER.map((x) => [String(x.d), String(x.h), `ca. ${x.V} L`]), [24, 220, 420], [p.i])],
     ]);
@@ -112,7 +112,7 @@ export const NORMZAHLEN_S: SchrittMap = {
       [gegGes('Stifte 10, 20, 30 … 100 mm, jede Stufe 10 mm', `Zuwachs in Prozent a) von 10 auf 20, b) von ${b} auf ${b + 10}; c) Vorteil der Normzahlen`), () => stifte('arith')],
       ['Jede Stufe ist 10 mm. Aber 10 mm sind bei einem kurzen Stift viel und bei einem langen wenig. Prozent heisst: Vergleiche den Zuwachs mit der <b>alten</b> Länge.', stiftReihe([10, 20, b, b + 10])],
       ['a) Zuwachs 20 − 10 = 10 mm. Geteilt durch die alte Länge: 10 : 10 = 1 = <b>100 %</b>. Der Stift wird doppelt so lang.', zuwachs(10, 20, '+ 100 %')],
-      [`b) Zuwachs ${b + 10} − ${b} = 10 mm. Geteilt durch die alte Länge: 10 : ${b} = ${fmt(10 / b, 3)} = <b>${fmt(q, 1)} %</b>. Der gleiche Schritt bringt viel weniger.`, zuwachs(b, b + 10, `+ ${fmt(q, 1)} %`)],
+      [`b) Zuwachs ${b + 10} − ${b} = 10 mm. Geteilt durch die alte Länge: 10 : ${b} ${b === 80 ? '=' : '≈'} ${fmt(10 / b, 3)} = <b>${fmt(q, 1)} %</b>. Der gleiche Schritt bringt viel weniger.`, zuwachs(b, b + 10, `+ ${fmt(q, 1)} %`)],
       ['c) Bei Normzahlen ist nicht der Schritt in mm gleich, sondern der Faktor. Die kurzen Stifte unterscheiden sich nur um wenige mm, die langen um viele: <b>Kleine Längen sind feiner gestuft</b>.', () => stifte('geom')],
       ['Kontrolle: Von 10 auf 12,5 sind es 2,5 : 10 = 25 %. Von 80 auf 100 sind es 20 : 80 = 25 %. Kurze und lange Stifte wachsen gleich stark.', paar({ t: '10 auf 12,5', gut: true, z: (s) => klein(s, 0.8) }, { t: '80 auf 100', gut: true, z: (s) => klein(s, 0.8) }, 120)],
     ]);

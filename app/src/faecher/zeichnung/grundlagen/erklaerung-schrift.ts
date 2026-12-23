@@ -101,8 +101,8 @@ export const SCHRIFT_S: SchrittMap = {
     return E([
       [gegGes(`Zeichnung A${p.von} wird zu A${p.von + n}, Schrift ${l(`h = ${mm(p.h)}`)}`, 'a) neue Schrifthöhe, b) Grund für 3,5 mm'), schrumpf(fs, hs, fs.map((_, i) => (i ? '?' : mm(p.h))))],
       ['Ein Formatsprung halbiert die Fläche. Die Fläche hat zwei Richtungen. Jede Länge wird darum nicht halbiert, sondern durch √2 ≈ 1,41 geteilt.', paar({ t: 'vorher', z: (s) => { kasten(s, 60, 10, 184, 130, TON); mitte(s, 152, 82, 'Fläche 1', { 'font-size': 20 }); } }, { t: 'ein Sprung', z: (s) => { kasten(s, 60, 10, 184, 130, '#fff', { 'stroke-dasharray': '6 5', 'stroke-width': 1.2 }); kasten(s, 60, 48, 130, 92, TON); mitte(s, 125, 100, 'Fläche ½', { 'font-size': 20 }); } }, 156)],
-      [`Zähle die Sprünge: von A${p.von} bis A${p.von + n} ${n === 1 ? 'ist es 1 Sprung' : `sind es ${n} Sprünge`}. ${n === 1 ? 'Du teilst einmal durch √2.' : `Du teilst also ${n}-mal durch √2. ${n === 2 ? '√2 · √2 = 2.' : '√2 · √2 · √2 = 2,8284.'}`}`, schrumpf(fs, hs, fs.map((_, i) => (i ? `: √2` : mm(p.h))), n)],
-      [`a) h_neu = ${mm(p.h)} : ${fmt(T, 4)} = <b>${mm(er)}</b>.`, schrumpf(fs, hs, fs.map((_, i) => (i === 0 || i === n ? mm(q(i)) : '')), n)],
+      [`Zähle die Sprünge: von A${p.von} bis A${p.von + n} ${n === 1 ? 'ist es 1 Sprung' : `sind es ${n} Sprünge`}. ${n === 1 ? 'Du teilst einmal durch √2.' : `Du teilst also ${n}-mal durch √2. ${n === 2 ? '√2 · √2 = 2.' : '√2 · √2 · √2 ≈ 2,8284.'}`}`, schrumpf(fs, hs, fs.map((_, i) => (i ? `: √2` : mm(p.h))), n)],
+      [`a) h_neu = ${mm(p.h)} : ${fmt(T, 4)} ${n === 2 ? '=' : '≈'} <b>${mm(er)}</b>.`, schrumpf(fs, hs, fs.map((_, i) => (i === 0 || i === n ? mm(q(i)) : '')), n)],
       [`Kontrolle rückwärts: ${fmt(er, 2)} · ${fmt(T, 4)} ${Math.abs(+er.toFixed(2) * T - p.h) < 1e-9 ? '=' : '≈'} ${fmt(+er.toFixed(2) * T, 1)}. Das ist die alte Höhe. Und ${mm(er)} ist kleiner als ${mm(p.h)}, wie erwartet.`, schrumpf(fs, hs, fs.map((_, i) => mm(q(i))), 0)],
       ['b) Schrift mit 3,5 mm wird nach einem Sprung etwa 2,5 mm hoch. Startet man kleiner, liest man die Kopie kaum mehr. Der Grund: <b>Sie bleibt nach dem Verkleinern lesbar</b>. Mit Schablonen oder CAD hat das nichts zu tun.', schrumpf(['Original', '1 Sprung'], [3.5, 3.5 / Math.SQRT2], ['3,5 mm', '≈ 2,5 mm'], 1)],
     ]);
@@ -113,7 +113,7 @@ export const SCHRIFT_S: SchrittMap = {
     return E([
       ['Schau, wo die zwei Enden des Masses «?» liegen. Misst es eine Höhe oder einen Abstand?', b],
       [`a) Das Mass geht ${T[0]}.`, hebe(b, '?')],
-      [`a) Es ist also die <b>${T[1]}</b>. ${T[2]}.`, hebe(z, f)],
+      [`a) Es ist also ${f === 'a' ? 'der' : 'die'} <b>${T[1]}</b>. ${T[2]}.`, hebe(z, f)],
       ['b) Schau auf L und A. Oben klafft eine grosse Lücke, weil beide Buchstaben oben schmal sind. Mit dem normalen Abstand sähe das Paar auseinandergerissen aus.', dazu(z, (s) => s.append(el('path', { d: 'M356,70 L460,70 L430,176 L356,176 Z', fill: '#ffe98a', style: 'mix-blend-mode:multiply' })))],
       ['b) Darum gilt: <b>Bei LA, TV darf man a auf d halbieren</b>. Es liegt am Buchstabenpaar. Zwischen H und b bleibt es beim ganzen Abstand a, obwohl das H auch ein Grossbuchstabe ist.', hebe(z, 'halbiert', 'a')],
     ]);
