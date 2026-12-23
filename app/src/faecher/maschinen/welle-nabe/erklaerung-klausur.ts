@@ -170,7 +170,7 @@ export const KLAUSUREN: SchrittMap = {
       [`Eine Fläche ist ein Kreis: ${eq(`π · (${p.d} mm)² : 4 = ${s1} mm²`)}. Vergiss das «: 4» nicht, sonst wird es viermal zu viel.`, X.flaeche({ d: `d = ${p.d}`, n: 1, t: `${s1} mm²` })],
       [`a) ${zwei ? `Zwei Flächen teilen sich die Kraft: ${eq(`S = 2 · ${s1} = <b>${fmt(S, 1)} mm²</b>`)}` : `Es zählt nur diese eine Fläche: ${eq(`S = <b>${fmt(S, 1)} mm²</b>`)}`}.`, erg(X.flaeche({ d: `d = ${p.d}`, n: p.n }), `S = ${p.n} · ${s1} = ${fmt(S, 1)} mm²`)],
       [`b) ${eq(`τ_a = ${fmt(F)} N : ${St} mm² = <b>${P(t)}</b>`)}`, erg(b(true), `τ_a = F : S = ${fmt(F)} : ${St} = ${P(t)}`)],
-      [zwei ? `Kontrolle: Jede Fläche trägt die halbe Kraft: ${fmt(F / 2)} N : ${fmt(S1, 1)} mm² ≈ ${fmt(t, 0)} N/mm². Gleiches Resultat.` : `Kontrolle: Mit zwei Schnitten wäre die Spannung nur halb so gross, etwa ${fmt(t / 2, 0)} N/mm². Hier gibt es aber nur einen.`, X.balken('Scherspannung τ_a', zwei ? [{ t: 'nur eine Fläche gezählt (falsch)', v: 2 * t, w: P(2 * t), f: 'L' }, { t: 'zwei Flächen', v: t, w: P(t) }] : [{ t: 'eine Fläche', v: t, w: P(t) }, { t: 'zwei Flächen gezählt (falsch)', v: t / 2, w: P(t / 2), f: 'L' }])],
+      [zwei ? `Kontrolle: Jede Fläche trägt die halbe Kraft: ${fmt(F / 2)} N : ${fmt(S1, 2)} mm² ≈ ${fmt(t, 1)} N/mm². Gleiches Resultat.` : `Kontrolle: Mit zwei Schnitten wäre die Spannung nur halb so gross, etwa ${fmt(t / 2, 0)} N/mm². Hier gibt es aber nur einen.`, X.balken('Scherspannung τ_a', zwei ? [{ t: 'nur eine Fläche gezählt (falsch)', v: 2 * t, w: P(2 * t), f: 'L' }, { t: 'zwei Flächen', v: t, w: P(t) }] : [{ t: 'eine Fläche', v: t, w: P(t) }, { t: 'zwei Flächen gezählt (falsch)', v: t / 2, w: P(t / 2), f: 'L' }])],
     ]);
   },
   wnk10: () => {

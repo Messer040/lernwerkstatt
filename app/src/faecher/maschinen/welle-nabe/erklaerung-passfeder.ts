@@ -1,6 +1,7 @@
 // Bild-Erklärung Welle-Nabe, Karten «Passfeder» (wn8–wn13, wn41, wn42) und «Pressung» (wn14–wn21).
 // Masse nach Tabellenbuch S. 253, Rechenweg nach Rechenbuch S. 181 und Tabellenbuch S. 233.
 import type { SchrittMap } from '../../../core/erklaerung';
+import { formelZeile } from '../../../core/formel';
 import { E, gegGes, hebe, mitZeilen, type Bild } from '../../../core/schritte';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
@@ -91,6 +92,8 @@ export const PASSFEDER: SchrittMap = {
     const gut = (k: string, falsch: string, ok: string) => (p.f === k ? `<b>Hier ist der Fehler.</b> ${falsch}` : ok);
     return E([
       [gegGes(`${m(`M_t = ${p.Mt} N·m`)}, ${l(`d_1 = ${p.d1} mm`)}, Form A ${x.b} × ${x.h} × ${p.l}, ${l(`t_1 = ${fmt(x.t1)} mm`)}`, 'a) falsche Zeile, b) richtiges p_vorh'), X.roh('wn13', p)],
+      // Alle vier Formeln zeigen: Die automatische Zeile fehlt je nach Fehler oder verrät ihn.
+      [formelZeile(['F_u = M_t · 2 : d_1', 'l_tr = l − b', 'h_tr = h − t_1', 'p_vorh = F_u : (h_tr · l_tr)']), X.roh('wn13', p)],
       [`Prüfe Zeile 1. Der Hebelarm ist der Radius, also d_1 : 2. Darum steht «· 2» in der Formel. ${gut('fu', 'Mia hat mit dem ganzen Durchmesser gerechnet.', 'Zeile 1 stimmt.')}`, X.hebel({ M: `M_t = ${p.Mt} N·m`, r: 'r = d_1 : 2', F: `F_u = ${N(w.Fu)}`, feder: true })],
       [`Prüfe Zeile 2. Form A hat runde Enden, sie tragen nicht. ${gut('ltr', `Mia hat die ganze Länge ${p.l} mm genommen.`, `${p.l} − ${x.b} = ${w.lt} mm stimmt.`)}`, X.oben({ form: 'A', l: `l = ${p.l}`, ltr: `l_tr = ${w.lt}`, enden: true })],
       [`Prüfe Zeile 3. In der Nabe steckt nur der obere Teil der Feder. ${gut('htr', `Mia hat die ganze Höhe ${x.h} mm genommen.`, `${x.h} − ${fmt(x.t1)} = ${w.h} stimmt.`)}`, X.nut({ h: `h = ${x.h}`, t1: `t_1 = ${fmt(x.t1)}`, htr: `h_tr = ${fmt(w.ht)}`, nabe: true })],
