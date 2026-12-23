@@ -197,7 +197,7 @@ export const ZAHLEN: Task[] = [
           { n: 'Oben keine verdeckten Kanten mehr', w: 'Die untere Hälfte zeigt die Bohrung schon. Darum lässt man verdeckte Kanten im Halbschnitt weg.', s: [] },
         ],
         leer: [[5, 5], [l - 5, 5], [5, -5], [l - 5, -5]], leerT: 'Bohrung oder Ansicht schraffiert. Schraffiert wird nur das geschnittene Material unten.',
-        beleg: { art: 'buch', text: 'TopDesign, Schnittarten (S. 49 und 50), dazu Halbschnitt im Normen-Auszug (S. 51) und im Tabellenbuch. Die Buchse ist eine eigene.' },
+        beleg: { art: 'buch', text: 'TopDesign, Schnittarten (S. 49 und 50), dazu Halbschnitt im Normen-Auszug (Ausgabe 2018, S. 51) und im Tabellenbuch. Die Buchse ist eine eigene.' },
       };
     },
   }),
