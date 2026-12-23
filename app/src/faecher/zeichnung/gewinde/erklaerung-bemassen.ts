@@ -160,7 +160,7 @@ export const BEMASSEN: SchrittMap = {
       [`a) Das linke Mass geht vom Ende bis zur breiten Linie: ${l(`${q.l1} mm`)}.`, gelb(b, [120, 178, g1, 178])],
       [`b) Für den Schaft gibt es kein Mass. Du ziehst beide Gewinde von der ganzen Länge ab: ${eq(`${q.L} − ${q.l1} − ${q.l2} = ${l(`${sch} mm`)}`)}`, mitZeilen(gelbFeld(b, [g1, 76, g2, 144]), [`${q.L} − ${q.l1} − ${q.l2} = ${sch} mm`], R1)],
       ['c) Links ist ein Linksgewinde, rechts ein Rechtsgewinde. Gleiche Drehung, aber umgekehrter Drehsinn. Die Teile wandern gegeneinander, wie beim Spannschloss: <b>Beide Teile nähern oder entfernen sich.</b>', teil(false)],
-      ['Bei zwei gleichen Gewinden würden beide Teile in die gleiche Richtung wandern. Das LH links macht den Unterschied.', teil(true)],
+      ['Drehst du den Bolzen andersherum, gehen die Teile auseinander. Bei zwei gleichen Gewinden würden beide in die gleiche Richtung wandern. Das LH links macht den Unterschied.', teil(true)],
       [`d) Die Pfeile stehen an den breiten Linien aussen. Das ist die Höhe der Spitzen: <b>auf den Aussendurchmesser ${q.d} mm</b>.`, gelb(b, [76, 76, 200, 76], [76, 144, 200, 144])],
       [`Kontrolle: Alle drei Stücke zusammen: ${q.l1} + ${sch} + ${q.l2} = ${q.L} mm. Das ist die ganze Länge.`, gelb(b, [120, 228, 520, 228])],
     ]);

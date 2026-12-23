@@ -227,7 +227,7 @@ export const GRUNDLAGEN: SchrittMap = {
       ['Dann die Steigung. Abgewickelt ist jedes Gewinde eine Rampe. Beim Bewegungsgewinde ist sie steiler. So kommt die Mutter schneller vorwärts.', schief(20)],
       ['a) Die Schraube braucht eine flache Rampe und viel Reibung. Es stimmt: <b>Flankenwinkel grösser, Steigung kleiner.</b>', schief(6)],
       [`b) Die Last will die Mutter die Rampe hinunterschieben: ${f('F_H')}. Die Reibung hält dagegen: ${f('F_R')}. Auf der flachen Rampe gewinnt die Reibung: <b>Reibkraft F_R grösser als Hangabtriebskraft F_H.</b>`, schief(6, ['H', 'R'])],
-      ['c) Die Schraube hemmt sich also selbst: <b>Selbsthemmung</b>. Eine Selbstsicherung wäre etwas anderes, nämlich ein zusätzliches Teil gegen Losdrehen.', schief(6, ['H', 'R', 'N'])],
+      ['c) Die Schraube hemmt sich also selbst: <b>Selbsthemmung</b>. Eine Selbstsicherung wäre etwas anderes, nämlich ein zusätzliches Teil gegen Losdrehen.', schief(6, ['H', 'R'])],
     ]);
   },
   gw45: () => {
