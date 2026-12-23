@@ -32,11 +32,11 @@ const schema = (m: Massstab, name = ''): Bild => bild(230, 'Teil und Zeichnung, 
 
 /** Ansicht (Länge l, Höhe h auf dem Blatt) auf der Zeichenfläche W × H. Was herausragt, ist rot. */
 const passt = (W: number, H: number, lg: number, ho: number, t: string): Bild => bild(306, 'Ansicht auf der Zeichenfläche', (s) => {
-  const k = Math.min(560 / Math.max(W, lg), 210 / Math.max(H, ho)), x = 40, y = 14, gut = lg <= W;
+  const k = Math.min(560 / Math.max(W, lg), 210 / Math.max(H, ho)), x = 40, y = 14, gut = lg <= W, cx = x + (Math.max(W, lg) * k) / 2;
   kasten(s, x, y, W * k, H * k, '#fff', { 'stroke-width': 2.6 }); const yo = y + Math.max(8, (H * k - ho * k) / 2);
   kasten(s, x, yo, lg * k, ho * k, gut ? '#cfe4f7' : '#f6b9b9', { 'fill-opacity': 0.8 });
   if (!gut) line(s, x + W * k, y, x + W * k, y + H * k, { 'stroke-width': 2.6 });
-  mitte(s, 320, 262, `Ansicht: ${mm(lg)}`, { fill: gut ? C.L : ROT, 'font-size': 20 }); mitte(s, 320, 292, t, { 'font-size': 20, 'font-weight': 700, fill: gut ? C.M : ROT });
+  mitte(s, cx, 262, `Ansicht: ${mm(lg)}`, { fill: gut ? C.L : ROT, 'font-size': 20 }); mitte(s, cx, 292, t, { 'font-size': 20, 'font-weight': 700, fill: gut ? C.M : ROT });
 });
 
 /** Lasche mit zwei Löchern, k = Grösse. */
@@ -105,7 +105,7 @@ export const MASSSTAB_S: SchrittMap = {
   },
   zg21: () => E([
     ['Stell dir das gleiche Teil zweimal vor: einmal riesig gezeichnet, einmal winzig. Was brauchst du jeweils mehr?', bild(200, 'Gleiches Teil, verschiedener Massstab', (s) => { lasche(s, 220, 95, 2.4); lasche(s, 520, 95, 0.45); wort(s, 220, 186, 'gross', { 'text-anchor': 'middle' }); wort(s, 520, 186, 'klein', { 'text-anchor': 'middle' }); })],
-    ['a) Zu gross: Die Zeichnung braucht ein grosses Blatt. Drucken und Kopieren wird teurer. Folge: <b>höhere Papier- und Reprokosten</b>.', bild(260, 'Zu grosser Massstab', (s) => { kasten(s, 40, 12, 560, 236, '#fff', { stroke: TONRAND, 'stroke-width': 4 }); lasche(s, 320, 130, 4); txt(s, 56, 40, 'grosses Blatt nötig', { 'font-size': 19, 'font-weight': 700 }); })],
+    ['a) Zu gross: Die Zeichnung braucht ein grosses Blatt. Drucken und Kopieren wird teurer. Folge: <b>höhere Papier- und Reprokosten</b>.', bild(260, 'Zu grosser Massstab', (s) => { kasten(s, 40, 12, 560, 236, '#fff', { stroke: TONRAND, 'stroke-width': 4 }); lasche(s, 320, 146, 3.8); txt(s, 56, 40, 'grosses Blatt nötig', { 'font-size': 19, 'font-weight': 700 }); })],
     ['b) Zu klein: Kleine Formen laufen fast zusammen. Du zeichnest sie mühsam oder musst sie zusätzlich vergrössert herauszeichnen. Folge: <b>mehr Zeitaufwand für Kleinarbeit</b>.', bild(230, 'Zu kleiner Massstab mit Einzelheit', (s) => {
       kasten(s, 30, 30, 200, 142); lasche(s, 130, 100, 0.6); s.append(el('circle', { cx: 151.6, cy: 100, r: 14, fill: 'none', stroke: C.INK, 'stroke-width': 1.2 })); txt(s, 168, 86, 'Z', { 'font-size': 20 });
       s.append(el('circle', { cx: 440, cy: 116, r: 84, fill: '#fff', stroke: C.INK, 'stroke-width': 1.2 })); s.append(el('circle', { cx: 440, cy: 116, r: 40, fill: '#fff', stroke: C.INK, 'stroke-width': 2.4 })); mitte(s, 440, 24, 'Z (5 : 1)', { 'font-size': 20, 'font-weight': 700 }); wort(s, 130, 202, 'kleines Blatt', { 'text-anchor': 'middle' });

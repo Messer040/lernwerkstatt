@@ -17,7 +17,7 @@ export const mitte = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s
 
 /** Tabelle: Kopf grau, Zeilen `an` gelb. xs = Textanfang jeder Spalte. */
 export const tabelle = (titel: string, kopf: string[], zeilen: string[][], xs: number[], an: number[] = [], zh = 38): Bild => bild(54 + zeilen.length * zh, titel, (s) => {
-  kopf.forEach((k, j) => txt(s, xs[j], 30, k, { 'font-size': 17, 'font-weight': 700, fill: C.GRAU }));
+  kopf.forEach((k, j) => txt(s, xs[j], 30, k, { 'font-size': 18, 'font-weight': 700, fill: C.GRAU }));
   line(s, 12, 42, 628, 42, { stroke: C.GRAU, 'stroke-width': 1.5 });
   zeilen.forEach((z, i) => {
     const y = 44 + i * zh, da = an.includes(i);
@@ -129,7 +129,7 @@ export const linien = (ids: LinieId[], o: { namen?: number[]; an?: number[]; num
   const y = 32 + i * 50, x0 = o.nummern === false ? 24 : 62;
   if (o.an?.includes(i)) s.append(el('rect', { x: 8, y: y - 23, width: 624, height: 46, rx: 6, fill: TON, stroke: TONRAND, 'stroke-width': 1.5 }));
   linie(s, id, x0, y, 330, y, { ds: 2.5 });
-  if (o.nummern !== false) { s.append(el('circle', { cx: 32, cy: y, r: 14, fill: '#fff', stroke: C.L, 'stroke-width': 1.8 })); mitte(s, 32, y + 6, String(i + 1), { 'font-size': 17, 'font-weight': 700, fill: C.L }); }
+  if (o.nummern !== false) { s.append(el('circle', { cx: 32, cy: y, r: 14, fill: '#fff', stroke: C.L, 'stroke-width': 1.8 })); mitte(s, 32, y + 6, String(i + 1), { 'font-size': 18, 'font-weight': 700, fill: C.L }); }
   if (o.namen?.includes(i)) txt(s, 348, y + 6, LINIEN[id].name, { 'font-size': 18, 'font-weight': 700 });
 }));
 
@@ -150,7 +150,7 @@ export const LI: Record<LinieId, { muster: string; regel: string; gegen: string 
 // ================================================================= Blätter
 export const F = (n: number) => FORMATE[`A${n}` as FormatId];
 /** Blatt A n quer, aus zwei Hälften A n+1. k, l, halb: Masszahlen (weglassen = kein Mass). */
-export const zweiHaelften = (n: number, o: { k?: string; l?: string; halb?: string; an?: 'ganz' | 'halb' } = {}): Bild => bild(396, `A${n} aus zwei Hälften`, (s) => {
+export const zweiHaelften = (n: number, o: { k?: string; l?: string; halb?: string; an?: 'ganz' | 'halb' } = {}): Bild => bild(406, `A${n} aus zwei Hälften`, (s) => {
   const w = 424, h = w / Math.SQRT2, x = 110, y = 70;
   kasten(s, x, y, w, h, o.an === 'ganz' ? TON : '#fff'); kasten(s, x, y, w / 2, h, o.an === 'halb' ? TON : 'none', { 'stroke-width': 1.2 });
   mitte(s, x + w / 4, y + h / 2 + 10, `A${n + 1}`, { 'font-size': 30, 'font-weight': 700, fill: C.GRAU }); mitte(s, x + (3 * w) / 4, y + h / 2 + 10, `A${n + 1}`, { 'font-size': 30, 'font-weight': 700, fill: C.GRAU });

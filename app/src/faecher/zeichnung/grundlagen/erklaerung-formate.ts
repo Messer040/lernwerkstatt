@@ -33,7 +33,7 @@ const lageGross = (n: number, was: 'sf' | 'rand' | 'lesen'): Bild => bild(300, `
   kasten(s, x, y, w, h, '#f3f5f7', { stroke: C.GRAU, 'stroke-width': 1.2 }); kasten(s, zx, zy, zw, zh, '#fff', { 'stroke-width': 2.6 });
   kasten(s, zx + zw - sw, zy + zh - sh, sw, sh, TON); mitte(s, zx + zw - sw / 2, zy + zh - sh / 2 + 6, 'Schriftfeld', { 'font-weight': 700 });
   mitte(s, zx + zw / 2, zy + 60, 'Zeichenfläche', { fill: C.GRAU });
-  if (was === 'rand') { const f = { fill: ROT, 'font-size': 17 }; for (const [a, b] of [[zx + 60, zy + zh - 18], [zx + zw - 60, zy + 26]]) mitte(s, a, b, 'nicht hier', f); }
+  if (was === 'rand') { const f = { fill: ROT, 'font-size': 18 }; for (const [a, b] of [[zx + 60, zy + zh - 18], [zx + zw - 60, zy + 26]]) mitte(s, a, b, 'nicht hier', f); }
   if (was === 'lesen') { txt(s, 526, 268, '← von hier', { 'font-size': 18, fill: C.L }); mitte(s, 320, 158, 'Leserichtung wie im Schriftfeld', { fill: C.L, 'font-weight': 700 }); }
 });
 
@@ -162,7 +162,7 @@ export const FORMATE_S: SchrittMap = {
       if (an) s.append(el('rect', { x: 220, y: 95, width: 220, height: 75, fill: 'none', stroke: TONRAND, 'stroke-width': 4 }));
     });
     return E([
-      [gegGes('Schriftfeld einer Zeichnung', 'a) Breite, b) Ort des Massstabs, c) erforderliches Feld'), () => schriftfeldBild()],
+      [gegGes('Schriftfeld einer Zeichnung', 'a) Breite, b) Ort des Massstabs, c) erforderliches Feld'), schule(false)],
       ['a) Denk an ein Blatt A4 im Hochformat. Das Schriftfeld füllt unten die ganze Breite der Zeichenfläche. Ein A4-Blatt ist 210 mm breit, der Rand braucht 30 mm.', hebe(b, '210', '180')],
       [`a) 210 mm − 30 mm = <b>${SCHRIFTFELD_BREITE} mm</b>. Diese Breite gilt auch auf grösseren Blättern. 210 mm wäre die Breite des Blattes, nicht des Schriftfeldes.`, () => schriftfeldBild()],
       ['b) Wer die Zeichnung liest, sucht den Massstab an einem festen Ort. Im Schulvordruck steht er <b>in einem Feld im Schriftfeld</b>. Auf der Zeichenfläche steht nur ein abweichender Massstab, zum Beispiel bei der Einzelheit Z (5 : 1).', schule(true)],
