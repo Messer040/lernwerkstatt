@@ -193,7 +193,7 @@ export const REST: SchrittMap = {
       ['Im Schriftfeld steht eine allgemeine geometrische Spezifikation. An der Welle steht zusätzlich eine eigene Toleranz. Welche Fläche gehört zu welcher Angabe?', b],
       ['Zuerst die Normen. ISO 2768 hat zwei Teile. Teil 1 regelt Längen und Winkel. Teil 2 regelt Form und Lage.', zeit(false)],
       [`Die Frage nennt Form und Lage. Also ersetzt ISO 22081 hier ${PL('ISO 2768-2')}. Teil 1 passt nicht, denn dort geht es um Masse.`, zeit(true)],
-      ['Jetzt die Flächen. Die untere Fläche ist das Bezugselement A. Steht ein Bezug in einem Toleranzrahmen, ist seine Fläche ausgenommen.', allgemeinTeil(1, 'Bezug A ist ausgenommen')],
+      ['Jetzt die Flächen, an einem einfachen Beispielteil. Die untere Fläche ist das Bezugselement A. Steht ein Bezug in einem Toleranzrahmen, ist seine Fläche ausgenommen.', allgemeinTeil(1, 'Bezug A ist ausgenommen')],
       ['Die obere Fläche hat eine eigene Ebenheitstoleranz. Eine einzelne Angabe geht immer vor der allgemeinen.', allgemeinTeil(2, 'eigene Angabe geht vor')],
       [`Übrig bleiben die blauen Flächen. Also gilt sie ${PL('nur für integrale Flächen ohne individuelle Spezifikation')}. Integral heisst: eine Fläche am Teil, keine Achse und keine Mittelebene.`, allgemeinTeil(3, 'nur die blauen Flächen')],
     ]);

@@ -2,6 +2,8 @@
 // Regeln: Normen-Auszug 2.5.11, 2.5.12, Tab. 79/1 und 79/2; Swissmem ISO-GPS-Guide S. 40–63.
 import type { SchrittMap } from '../../../core/erklaerung';
 import { C } from '../../../core/draw/svg';
+import { hinweislinie, indikator, tedMass } from '../../../core/draw/gps';
+import { z } from '../../../core/gps';
 import { E, dazu, gegGes, hebe, mitZeilen, type Bild } from '../../../core/schritte';
 import { eq, l, m, v } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
@@ -12,6 +14,16 @@ import { ausgleich, bogenReal, fenster, kreuz, lochReal, lokalGlobal, roh, sekto
 const VIER = (o: { zeig?: number; an?: number }): Bild => tafel(['kegel', 'keil', 'geraden', 'zylinder'], [true, true, true, false], o);
 /** Winkelminuten um 30° als «30°04′». */
 const w30 = (x: number) => (x < 0 ? `29°${60 + x}′` : `30°${String(x).padStart(2, '0')}′`);
+
+/** Kegelstumpf mit Winkel im Kästchen und Flächenprofil am Mantel (Masse wie winkelSpez). */
+const kegelProfil = (a: number): Bild => () => {
+  const s = winkelSpez('kegel', a, []), w = (a / 2) * (Math.PI / 180), L = Math.min(210, 80 / Math.tan(w));
+  const mx = 230 + L / 2, my = 65 + (L / 2) * Math.tan(w), kx = mx + 42 * Math.sin(w), ky = my - 42 * Math.cos(w);
+  tedMass(s, 150, 175, `${a}°`);
+  hinweislinie(s, [[470, ky], [kx, ky], [mx, my]]);
+  indikator(s, 470, ky - 15, [z('flaechenprofil', '0,1')]);
+  return s;
+};
 
 type WId = '/15' | 'SCS' | 'F' | 'GG' | 'GC' | 'LG' | 'LC';
 const WV: { id: WId; art: 'kegel' | 'keil'; z: string }[] = [
@@ -48,7 +60,7 @@ export const WINKEL: SchrittMap = {
   m28: () => {
     const b = roh('m28', {});
     return E([
-      ['Lies von links nach rechts: 30° ist der Winkel des Kegels, ±1° die Toleranz. Dahinter folgt /40°. Zwei Winkel, aber mit verschiedener Bedeutung.', b],
+      ['Lies von links nach rechts: 30° ist der Winkel des Kegels, ±1° die Toleranz. Am Schluss steht /40°. Zwei Winkel, aber mit verschiedener Bedeutung.', b],
       ['Der Kegelwinkel ist 30°. Du siehst ihn in der Seitenansicht. Die 40° können also nicht der Öffnungswinkel sein.', sektor(40, [], '30° = Öffnungswinkel', { spitze: '30°' })],
       ['Der Schrägstrich heisst auch hier: nur ein Teilbereich. Beim Kegel misst man seine Grösse als Winkel um die Achse. Du siehst ihn in der Stirnansicht.', sektor(40, [90], 'Teilbereich: 40° um die Achse', { mass: true })],
       ['Eine feste Lage steht nicht dabei. Der Bereich darf rund um den Kegel überall liegen.', sektor(40, [90, 20, 160, 235, 305], 'überall möglich')],
@@ -82,7 +94,8 @@ export const WINKEL: SchrittMap = {
       ],
       SCS: [
         ['a) S = «specific», bestimmt. CS = «cross section», Querschnitt. Es zählt nur eine Stelle.', fenster({ teil: 4, lagen: [250], unten: 'Keil von oben: ein einziger Schnitt' })],
-        ['Also: <b>Gilt nur in einem festgelegten Querschnitt.</b> Das Teilstück mit Länge wäre /15. Es dürfte überall liegen.', fenster({ teil: 60, lagen: [80, 200, 350, 490], len: '15', farbe: C.GRAU, unten: 'zum Vergleich: /15' })],
+        ['Also: <b>Gilt nur in einem festgelegten Querschnitt.</b> Wo dieser liegt, legt ein Mass im Kästchen fest.', fenster({ teil: 4, lagen: [250], unten: 'nur dieser Schnitt zählt' })],
+        ['Das Teilstück mit Länge wäre /15. Es dürfte überall liegen, und der Winkel müsste in jedem Stück stimmen.', fenster({ teil: 60, lagen: [80, 200, 350, 490], len: '15', farbe: C.GRAU, unten: 'zum Vergleich: /15' })],
       ],
       F: [
         ['a) F steht für «free state», freier Zustand. Spannkräfte könnten ein dünnes Teil verformen und damit den Winkel ändern.', zustand({ frei: false, oben: 'gespannt', unten: 'Spannkräfte verformen das Teil' })],
@@ -115,7 +128,7 @@ export const WINKEL: SchrittMap = {
       ['a) Der Fehler ist: <b>Die Hüllbedingung gilt nicht für Winkelgrössenmasse.</b> Am Ort des Zeichens liegt es nicht, und ± ist bei Winkeln erlaubt.', dazu(b, (s) => kreuz(s, 90, 80, 1.8))],
       ['b) Streiche das Ⓔ. Dann steht kein Zeichen mehr da und es gilt der Standard. Bei Winkeln ist das LC: L = zwei Linien in einem Schnitt.', lokalGlobal('L', 'kegel', 'L: zwei Linien in einem Schnitt')],
       ['C = Minimax. Zusammen: <b>Zwei-Linien-Winkelmass, Minimax-Kriterium.</b> Mit G statt C wären es die kleinsten Abweichungsquadrate.', ausgleich('CG', { unten: 'C und G legen die Gerade verschieden' })],
-      ['Der Kollege will, dass der Kegel gut passt. Dafür nimmt man eine geometrische Tolerierung, zum Beispiel ein Flächenprofil für den Kegelmantel.', () => winkelSpez('kegel', p.a, [`${p.a}° ±1°`])],
+      ['Der Kollege will, dass der Kegel gut passt. Dafür nimmt man eine geometrische Tolerierung, zum Beispiel ein Flächenprofil für den Kegelmantel. Der Winkel steht dann im Kästchen.', kegelProfil(p.a)],
     ]);
   },
 
@@ -127,7 +140,7 @@ export const WINKEL: SchrittMap = {
       ['a) An der Stufe zeigen beide Flächen nach links. Also: <b>Nein, die Flächen liegen sich nicht gegenüber.</b> Eine ±-Toleranz ändert daran nichts.', tafel(['zylinder', 'platte', 'stufe', 'radius'], [true, true, false, false], { zeig: 3, an: 2 })],
       ['b) Schau das reale Teil an. Die linke Fläche ist schief. Oben misst du a, unten misst du b, und b ist grösser.', hebe(b, 'a', 'b', 'a ≠ b')],
       ['Welcher Wert zählt? Das sagt die Angabe nicht. Also: <b>Je nach Messstelle ergibt sich ein anderer Abstand.</b> Eine kleinere Toleranz löst das nicht.', mitZeilen(hebe(b, 'a ≠ b'), ['a oder b? Nicht festgelegt.'])],
-      ['c) Mach zuerst klar, von wo aus gilt. Eine Fläche wird Bezug A. An ihr liegt eine ideale Ebene an.', stufeZone(N, 1, 'Bezug A: ideale Ebene (violett)')],
+      ['c) Lege zuerst fest, von wo aus gemessen wird. Eine Fläche wird Bezug A. An ihr liegt eine ideale Ebene an.', stufeZone(N, 1, 'Bezug A: ideale Ebene (violett)')],
       [`Dann kommt der Abstand ${N} ins Kästchen. Er ist theoretisch genau, also ohne ±.`, stufeZone(N, 2, `${N} genau, ab Bezug A`)],
       ['Die Toleranz steckt jetzt in einer Zone für die andere Fläche. Also: <b>Mass im Kästchen, Fläche mit Positionstoleranz zum Bezug.</b> Ⓔ ginge nicht, denn die Stufe ist kein Grössenmasselement.', stufeZone(N, 3, 'Die ganze Fläche muss in der Zone liegen')],
     ]);

@@ -40,6 +40,22 @@ const bundRichtung = (art: '' | 'schief' | 'gerade', unten: string): Bild => () 
   return s;
 };
 
+/** Welle in Seitenansicht: reale Mantellinie (wellig, übertrieben) in einem Längsschnitt, aussen angelegte Gerade (GN). */
+const gnLaengs = (): S => {
+  const s = blatt(262, 'GN in einem Längsschnitt');
+  const x0 = 80, x1 = 560, cy = 210, n = 60, r = (u: number) => 104 + 9 * Math.sin(9 * u + 0.6) - 5 * Math.cos(16 * u);
+  const li = Array.from({ length: n + 1 }, (_, i) => [x0 + ((x1 - x0) * i) / n, cy - r(i / n)]), top = Math.min(...li.map((q) => q[1]));
+  s.append(el('polygon', { points: [[x0, cy], ...li, [x1, cy]].map((q) => q.join(',')).join(' '), fill: '#eef2f7' }));
+  s.append(el('polyline', { points: li.map((q) => q.join(',')).join(' '), fill: 'none', stroke: C.INK, 'stroke-width': LB.breit, 'stroke-linejoin': 'round' }));
+  for (const x of [x0, x1]) line(s, x, x === x0 ? li[0][1] : li[n][1], x, cy, { 'stroke-width': LB.breit });
+  mittellinie(s, x0 - 20, cy, x1 + 20, cy);
+  line(s, x0 - 16, top, x1 + 16, top, { stroke: C.V, 'stroke-width': 3, 'stroke-dasharray': '10 5' });
+  mitte(s, 320, 60, 'GN: aussen an den höchsten Punkten', { fill: C.V, 'font-weight': 700 });
+  mitte(s, 320, 160, 'ein Längsschnitt', { fill: C.GRAU });
+  mitte(s, 320, 248, 'Achse', { fill: C.GRAU });
+  return s;
+};
+
 /** Rohr im Schnitt mit Wanddicke: Die Dicke hat keine eigene Achse. */
 const wanddicke = (): S => {
   const s = blatt(270, 'Wanddicke eines Rohrs');
@@ -116,7 +132,7 @@ export const MODI: SchrittMap = {
     if (p.s === 0) return E([
       ['Der O-Ring ist weich. Er liegt mal rund, mal oval da. Welche Grösse bleibt gleich, wenn du ihn verformst?', b],
       ['Zwischen zwei Punkten misst du am ovalen Ring in jeder Richtung etwas anderes. LP hilft hier also nicht.', LPB],
-      [`Die Länge rund herum bleibt aber fast gleich. Denk an ein Massband um den Querschnitt. Das ist der ${m('Umfang')}.`, cc(false)],
+      [`Die Länge rund herum bleibt aber fast gleich. Denk an ein Massband um den ganzen Ring. Das ist der ${m('Umfang')}.`, cc(false)],
       ['Aus dem Umfang wird ein Durchmesser gerechnet: Durchmesser = Umfang : π. Der gestrichelte Kreis hat den gleichen Umfang wie das reale Teil.', mitZeilen(cc(true), ['d = Umfang : π'], { resultat: true })],
       ['Gesucht ist also der <b>umfangsbezogene Durchmesser (CC)</b>. Der zweite Buchstabe hilft: C wie «circumference», Umfang.', mitZeilen(cc(true), ['CC = Umfang'])],
       ['Der flächenbezogene Durchmesser CA passt nicht: Drückst du den Ring oval, wird die eingeschlossene Fläche kleiner. Der Umfang bleibt.', ca(false)],
@@ -179,7 +195,7 @@ export const MODI: SchrittMap = {
   m17: () => {
     const b = roh('m17', {});
     return E([
-      ['Vor ACS steht ein Oval mit Fragezeichen. Dort gehört ein Merkmal hin. Überlege: Was macht ACS, und was fehlt dann noch?', hebe(b, 'ACS', '?')],
+      ['Vor ACS steht ein Kreis mit Fragezeichen. Dort gehört ein Merkmal hin. Überlege: Was macht ACS, und was fehlt dann noch?', hebe(b, 'ACS', '?')],
       ['ACS legt nur fest, <b>wo</b> ausgewertet wird: in jedem Querschnitt einzeln. Jeder Schnitt liefert eine geschlossene Linie.', schnitte('ACS', { unten: 'jeder Schnitt gibt eine Linie' })],
       ['Aus dieser ganzen Linie muss <b>ein</b> Durchmesser werden. Das können Merkmale, die einen Kreis über die ganze Linie legen, zum Beispiel GX in der Bohrung.', quer({ kreise: ['GX'], flaeche: OBERFL, text: ['Ein Querschnitt', 'Ein Kreis, ein', 'Durchmesser.'], unten: [['GX, einbeschrieben', C.M]] })],
       ['Darum steht ACS <b>mit einem globalen Merkmal (GG, GC, GN, GX) oder der Hüllbedingung</b>.', zeichenTafel(['(GG)', '(GC)', '(GN)', '(GX)', '(E)'], ['(LP)', '(SX)'])],
@@ -229,15 +245,15 @@ export const MODI: SchrittMap = {
     ]);
   },
 
-  m21: (p: unknown) => {
-    const b = roh('m21', p);
+  m21: () => {
+    const M = '3x ⌀50 ±0,1';
     return E([
-      ['Vorne steht 8x, am Schluss CT. Ohne CT wäre alles klar: acht gleiche Elemente. Frage dich: Was kommt durch CT dazu?', hebe(b, 'CT')],
-      ['Am einfachsten siehst du es an einer Welle mit drei Bunden. Ohne CT wird jeder Bund für sich geprüft. Sie dürfen gegeneinander versetzt sein.', bunde({ n: 3, huelle: 'einzeln', oben: ['3x ⌀50 ±0,1', '(E)'], unten: 'ohne CT: drei einzelne Hüllen' })],
-      ['CT heisst «common toleranced», gemeinsam toleriert. Jetzt gibt es nur noch <b>eine</b> Hülle über alle Bunde. Ein Versatz fällt sofort auf.', bunde({ n: 3, huelle: 'gemeinsam', oben: ['3x ⌀50 ±0,1', '(E)', 'CT'], unten: 'mit CT: eine gemeinsame Hülle', farbe: C.M })],
-      ['Bei 8x gilt das Gleiche: <b>Die acht Elemente gelten als ein gemeinsam toleriertes Element.</b>', hebe(b, '8x ⌀50 ±0,1', 'CT')],
-      ['«Jedes wird einzeln geprüft» ist das Gegenteil. Das bedeutet 8x allein, ohne CT.', bunde({ n: 3, huelle: 'einzeln', unten: 'das wäre die Angabe ohne CT', farbe: ROT })],
-      ['CT braucht ein Merkmal, das eine gemeinsame Hülle bilden kann: ein globales wie GN oder GX, oder Ⓔ. Mit LP allein geht es nicht.', bunde({ n: 3, huelle: 'gemeinsam', oben: ['3x ⌀50 ±0,1', '(GN)', 'CT'], unten: 'GN: ein Zylinder um alle Bunde', farbe: C.M })],
+      ['Lies von links nach rechts: 3x, dann ⌀50 ±0,1 mit Ⓔ, am Schluss CT. Die Welle hat drei gleiche Bunde auf einer Achse. Frage dich: Was kommt durch CT dazu?', hebe(bunde({ n: 3, oben: [M, '(E)', 'CT'], unten: 'drei Bunde, Versatz übertrieben' }), 'CT')],
+      ['Zuerst ohne CT. Dann hat wegen Ⓔ jeder Bund seine eigene Hülle ⌀50,1. Jeder wird für sich geprüft. Die Bunde dürfen gegeneinander versetzt sein.', bunde({ n: 3, huelle: 'einzeln', oben: [M, '(E)'], unten: 'ohne CT: drei einzelne Hüllen' })],
+      ['CT heisst «common toleranced», gemeinsam toleriert. Jetzt gibt es nur noch <b>eine</b> Hülle über alle Bunde. Ein Versatz fällt sofort auf.', bunde({ n: 3, huelle: 'gemeinsam', oben: [M, '(E)', 'CT'], unten: 'mit CT: eine gemeinsame Hülle', farbe: C.M })],
+      ['Also: <b>Die drei Elemente gelten als ein gemeinsam toleriertes Element.</b> Alle drei Bunde müssen zusammen in die eine Hülle ⌀50,1 passen.', mitZeilen(bunde({ n: 3, huelle: 'gemeinsam', oben: [M, '(E)', 'CT'], unten: 'gemeinsame Hülle ⌀50,1', farbe: C.M }), ['50 + 0,1 = 50,1 mm'], { resultat: true })],
+      ['«Jedes der drei Elemente wird einzeln geprüft» ist das Gegenteil. Das wäre die gleiche Angabe ohne CT.', bunde({ n: 3, huelle: 'einzeln', oben: [M, '(E)'], unten: 'das wäre die Angabe ohne CT', farbe: ROT })],
+      ['CT setzt Ⓔ nicht ausser Kraft. Es braucht sogar ein Merkmal, das eine gemeinsame Hülle bildet: Ⓔ oder ein globales wie GN. Mit LP allein geht es nicht.', bunde({ n: 3, huelle: 'gemeinsam', oben: [M, '(GN)', 'CT'], unten: 'auch möglich: GN um alle Bunde', farbe: C.M })],
     ]);
   },
 
@@ -247,7 +263,7 @@ export const MODI: SchrittMap = {
     return E([
       ['Das Teil ist dünn. Es verformt sich, je nachdem ob du es festschraubst oder nur hinlegst. Die Zeichnung schreibt eine Einspannung vor.', b],
       ['Frei hingelegt ist das Teil verzogen. Es hat dort andere Masse als im gespannten Zustand. Du musst also wissen, welcher Zustand gilt.', f('ohne Spannkraft: verzogen')],
-      ['Aufgespannt an den Bezugsstellen wird es gerade gezogen. So sitzt es später auch in der Maschine. Darum steht die Einspannbedingung auf der Zeichnung.', g('wie auf der Zeichnung verlangt')],
+      ['Aufgespannt an den Bezugsstellen wird es gerade gedrückt. So sitzt es später auch in der Maschine. Darum steht die Einspannbedingung auf der Zeichnung.', g('wie auf der Zeichnung verlangt')],
       ['Steht am Mass nichts weiter, gilt diese Vorgabe: <b>Die Spezifikation gilt im gespannten Zustand.</b>', dazu(g('Mass ohne Zusatz'), (s) => haken(s, 600, 34, 1.1))],
       ['Soll ein einzelnes Mass frei gelten, musst du es sagen: <b>Du ergänzt den Modifikator für den freien Zustand.</b> Das ist Ⓕ hinter dem Mass.', dazu(f('Mass mit dem Zusatz F im Kreis'), (s) => { spez(s, 560, 40, ['(F)'], { fs: 26, farbe: C.M }); })],
       ['Die Einspannbedingung zu streichen wäre falsch. Dann gälte die ganze Zeichnung im freien Zustand, nicht nur dieses eine Mass.', f('ohne Einspannbedingung: alles frei')],
@@ -282,7 +298,7 @@ export const MODI: SchrittMap = {
     const b = roh('m25', {});
     return E([
       ['Am Kegel sind zwei Messrichtungen eingezeichnet. Beide messen zwischen zwei Punkten. Welche ist gemeint? Aus dem Mass allein weisst du es nicht.', b],
-      ['Pfeil 1 steht quer zur Achse. Pfeil 2 steht quer zur Mantellinie. Du bekommst zwei verschiedene Werte.', hebe(b, '1', '2')],
+      ['Pfeil 1 steht quer zur Achse. Pfeil 2 steht quer zur oberen Mantellinie. Du bekommst zwei verschiedene Werte.', hebe(b, '1', '2')],
       ['Auch bei einem Zylinder kann die Richtung unklar sein: Dieser Bund ist im Durchmesser viel grösser als in der Breite.', bundRichtung('', 'Bund: grosser ⌀, kleine Breite')],
       ['Ein Hüllzylinder hat hier kaum Führung. Er kann kippen. Dann misst du in einer falschen Richtung.', bundRichtung('schief', 'ohne Richtung: nicht eindeutig')],
       ['Der Richtungselement-Indikator legt die Richtung zu einem Bezug fest. Du brauchst ihn, <b>wenn das Merkmal eine zusätzliche Nebenbedingung der Richtung erfüllen muss</b>.', bundRichtung('gerade', 'Richtung zum Bezug A festgelegt')],
@@ -293,7 +309,7 @@ export const MODI: SchrittMap = {
   m52: (p: { i: number; d: number; t: string }) => {
     const id = MIDS[p.i], b = roh('m52', p), M = `⌀${p.d} ${p.t}`, T = p.t === '±0,1' ? 10 : 5, O = h2(p.d * 100 + T), U = h2(p.d * 100 - T);
     const GN = quer({ kreise: ['GN'], text: ['GN', 'Die höchsten Punkte', 'bestimmen den Kreis.'], unten: [['kleinster Kreis aussen', C.V]] });
-    const start = (z: string): [string, Bild] => [`Lies von links nach rechts. Zuerst Mass und Toleranz: ${l(M)}. Dann folgen die Zusätze. Gesucht ist die Bedeutung von «${z}».`, b];
+    const start = (z: string, vorn = ''): [string, Bild] => [`Lies von links nach rechts. ${vorn ? `Vorne steht ${vorn}, dann` : 'Zuerst'} Mass und Toleranz: ${l(M)}. Dann folgen die Zusätze. Gesucht ist die Bedeutung von «${z}».`, b];
     const F: Record<MId, [string, Bild][]> = {
       E: [
         start('Ⓔ'),
@@ -320,18 +336,18 @@ export const MODI: SchrittMap = {
         start('ALS'),
         ['A = «any», beliebig. LS = «longitudinal section», Längsschnitt. Er enthält die Achse und läuft der Länge nach.', schnitte('ALS', { n: 1 })],
         ['Also: <b>Gilt in jedem beliebigen Längsschnitt.</b> Du drehst den Schnitt um die Achse. In jeder Lage muss die Angabe stimmen.', schnitte('ALS', { unten: 'jeder Längsschnitt muss stimmen' })],
-        [SYM_ERKL.GN, GN],
+        ['b) GN: Im Längsschnitt wird aussen eine Gerade an die höchsten Punkte gelegt, so eng wie möglich. Also: <b>Kleinstes umschriebenes Geometrieelement.</b> GX wäre das Gegenteil, nämlich von innen.', gnLaengs],
         ['Der beliebige Querschnitt wäre ACS. Merke dir den mittleren Buchstaben: L = längs, C = quer («cross»).', schnitte('ACS', { unten: 'zum Vergleich: ACS' })],
       ],
       CT: [
-        start('CT'),
+        start('CT', '2×'),
         ['2× nennt die Anzahl: Die Welle hat zwei gleiche Bunde. Mit 2× allein hätte jeder Bund seine eigene Hülle.', bunde({ n: 2, huelle: 'einzeln', oben: [`2× ${M}`, '(E)'], unten: 'ohne CT: zwei Hüllen' })],
         ['CT am Schluss fasst sie zusammen: <b>Die Elemente gelten zusammen als ein Element.</b> Es gibt nur noch eine gemeinsame Hülle.', bunde({ n: 2, huelle: 'gemeinsam', oben: [`2× ${M}`, '(E)', 'CT'], unten: 'mit CT: eine Hülle für beide', farbe: C.M })],
-        [`Wegen Ⓔ hat diese Hülle das Maximum-Material-Mass ⌀${O}. Sind die Bunde gegeneinander versetzt, passen sie nicht mehr hinein.`, mitZeilen(bunde({ n: 2, huelle: 'gemeinsam', unten: `gemeinsame Hülle ⌀${O}`, farbe: C.M }), [`${p.d} + ${h2(T)} = ${O} mm`])],
+        [`Wegen Ⓔ hat diese Hülle das Maximum-Material-Mass ⌀${O}. Sind die Bunde zu stark gegeneinander versetzt, passen sie nicht mehr hinein.`, mitZeilen(bunde({ n: 2, huelle: 'gemeinsam', unten: `gemeinsame Hülle ⌀${O}`, farbe: C.M }), [`${p.d} + ${h2(T)} = ${O} mm`])],
         ['«Gilt für zwei einzelne Elemente» wäre die Angabe 2× ohne CT. Und UF stünde am Anfang der Angabe, nicht am Schluss.', bunde({ n: 2, huelle: 'einzeln', unten: 'das wäre 2× ohne CT', farbe: ROT })],
       ],
       UF: [
-        start('UF'),
+        start('UF', 'UF und 3×'),
         ['UF steht ganz vorne, dann 3×. Die Welle hat drei Bunde. Zwischen den Bunden ist sie dünner, der Zylinder ist also unterbrochen.', bunde({ n: 3, oben: ['UF', `3× ${M}`, '(GN)'], unten: 'drei Teilflächen' })],
         ['UF = «united feature», vereinigtes Element: <b>Die Teilflächen werden zu einem Element vereinigt.</b> Du denkst dir die Lücken weg.', bunde({ n: 3, huelle: 'gemeinsam', oben: ['UF', `3× ${M}`, '(GN)'], unten: 'ein einziger Zylinder', farbe: C.M })],
         [SYM_ERKL.GN, bunde({ n: 3, huelle: 'gemeinsam', unten: 'GN: kleinster Zylinder um alle drei' })],
@@ -359,7 +375,7 @@ export const MODI: SchrittMap = {
     const b = roh('m57', {});
     return E([
       ['Am Mass ⌀25 steht kein Ⓔ. Über dem Schriftfeld steht aber eines. Frage dich: Für welche Masse der Zeichnung gilt dieser Eintrag?', hebe(b, 'E')],
-      ['Ein Eintrag beim Schriftfeld gilt für die ganze Zeichnung. Er ersetzt den Standard. Darum muss Ⓔ nicht mehr an jedem Mass stehen.', dazu(b, (s) => { marke(s, 72, 58, 226, 30); haken(s, 324, 72, 0.9); })],
+      ['Ein Eintrag beim Schriftfeld gilt für die ganze Zeichnung. Er ersetzt den Standard. Darum muss Ⓔ nicht mehr an jedem Mass stehen.', dazu(hebe(b, /Lineare Grössenmasse/), (s) => { marke(s, 72, 58, 226, 30); haken(s, 324, 72, 0.9); })],
       ['Ⓔ ist die Hüllbedingung. Für die Welle ⌀25 ±0,05 heisst das: Sie muss in eine gerade Hülle ⌀25,05 passen.', krumm({ zyl: 'aussen', oben: 'Hülle ⌀25,05', unten: 'LP mindestens 24,95 mm' })],
       ['Eine Hülle geht nur bei einfachen Masselementen: Zylinder, und zwei parallele Flächen, die sich gegenüberliegen.', tafel(['zylinder', 'platte', 'stufe', 'kegel'], [true, true, false, false], { zeig: 2 })],
       ['Also: <b>Für alle einfachen Masselemente gilt die Hülle.</b> Es ist egal, ob eine Passung dabei steht oder nur ±0,05.', dazu(tafel(['zylinder', 'platte', 'stufe', 'kegel'], [true, true, false, false], { zeig: 2 }), (s) => marke(s, 4, 28, 314, 190))],
