@@ -21,11 +21,14 @@ export function stromschiene(o: { b: number; t: number; d: number; I: string }) 
   // Schnittverlauf
   for (const [a, b, yt] of [[y0 - 30, y0 - 8, y0 - 36], [y1 + 8, y1 + 30, y1 + 50]] as const) {
     line(s, xb, a, xb, b, { 'stroke-width': 2.6 });
+    // Schnittpfeil: Blick von links, Spitze berührt die Schnittlinie (NA Fig. 50/1)
+    const yp = a < y0 ? a + 4 : b - 4;
+    line(s, xb - 34, yp, xb - 1, yp, { 'marker-end': ref(s, 'D') });
     txt(s, xb, yt, 'A', { 'font-size': 20, 'font-weight': 600, 'text-anchor': 'middle' });
   }
   massV(s, y0, y1, 46, String(o.b), 82);
   // Schnitt A–A: zwei Restflächen, Kanten der Bohrung dazwischen
-  const xs = 520, w = Math.max(o.t * k, 24);
+  const xs = 502, w = Math.max(o.t * k, 24);
   for (const [a, b] of [[y0, cy - r], [cy + r, y1]]) s.append(el('rect', { x: xs, y: a, width: w, height: b - a, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': 2 }));
   for (const x of [xs, xs + w]) line(s, x, cy - r, x, cy + r, { 'stroke-width': 2 });
   mittellinie(s, xs - 14, cy, xs + w + 14, cy);
