@@ -167,7 +167,7 @@ export function raRechteck() {
 
 /** Tabelle: Grenzwellenlänge λc = Einzelmessstrecke Lr nach Ra-Bereich (Auszug). */
 export function cutoff() {
-  const s = blatt(250, 'Einzelmessstrecke Lr nach dem Ra-Wert');
+  const s = blatt(266, 'Einzelmessstrecke Lr nach dem Ra-Wert');
   const Z = [['Ra in µm', 'λc = Lr in mm'], ['über 0,02 bis 0,1', '0,25'], ['über 0,1 bis 2', '0,8'], ['über 2 bis 10', '2,5'], ['über 10 bis 80', '8']];
   const x0 = 70, w1 = 300, w2 = 200, h = 42;
   Z.forEach((r, i) => {
@@ -178,7 +178,7 @@ export function cutoff() {
     txt(s, x0 + 14, yy + 28, r[0], o);
     txt(s, x0 + w1 + w2 / 2, yy + 28, r[1], { ...o, 'text-anchor': 'middle', fill: i === 0 ? C.INK : C.L });
   });
-  txt(s, x0, 242, 'Regelfall: 5 Einzelmessstrecken hintereinander', { 'font-size': 16, fill: C.GRAU });
+  txt(s, x0, 254, 'Regelfall: 5 Einzelmessstrecken hintereinander', { 'font-size': 16, fill: C.GRAU });
   return s;
 }
 

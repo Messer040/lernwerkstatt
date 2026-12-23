@@ -174,7 +174,7 @@ export const AUFGABEN: Task[] = [
     ],
     fehler: (p) => [{ ask: 1, v: p.ra / 100, msg: 'Zwischen µm und mm liegt der Faktor 1000, nicht 100.' }],
     tipps: () => ['Ra-Werte stehen immer in µm.', '1 mm = 1000 µm.', 'µm in mm: durch 1000.'],
-    loesung: (p) => [`a) Ra wird in µm angegeben. ${fmt(p.ra)} mm wäre 1000-mal zu grob, etwa wie gesägt.`, `b) ${fmt(p.ra)} µm : 1000 = <b>${fmt(p.ra / 1000, 4)} mm</b>`],
+    loesung: (p) => [`a) Ra wird in µm angegeben. ${fmt(p.ra)} mm wäre 1000-mal zu grob, viel rauer als gesägt.`, `b) ${fmt(p.ra)} µm : 1000 = <b>${fmt(p.ra / 1000, 4)} mm</b>`],
   }),
 
   task({

@@ -204,6 +204,8 @@ const gpk5 = task<P5>({
 // ---------- 6: Keilstück, Neigungswinkel ----------
 interface P6 { w: number; L: number; m: number; t: number }
 const f6 = (p: P6) => neigungsAbweichung(p.L, p.m / 60);
+/** Grad mit so vielen Stellen, dass «Grad · 60» die angezeigten Minuten ergibt. */
+const gradText = (g: number) => fmt(g, fmt(Math.round(g * 1e4) / 1e4 * 60, 2) === fmt(g * 60, 2) ? 4 : 5);
 const gpk6 = task<P6>({
   id: 'gpk6', karte: 'klausur', stufe: 2, familie: 'rechnen', title: 'Klausur 6: Neigungswinkel prüfen (3 P)', src: `${SRC}; NA S. 127, 138`,
   gen() {
@@ -223,10 +225,10 @@ const gpk6 = task<P6>({
   tipps: (p) => [`${p.w}° im Rechteck ist theoretisch genau. Der Fehler ist nur ${p.m}′.`, 'f = L · tan Δα', 'Umgekehrt: tan Δα = t : L, dann Grad · 60 = Winkelminuten.'],
   loesung: (p) => [
     'f = L · tan Δα',
-    `a) Δα = ${p.m} : 60 = ${fmt(p.m / 60, 4)}°, f = ${p.L} · tan ${fmt(p.m / 60, 4)}° = ${fmt(f6(p), 3)} mm`,
+    `a) Δα = ${p.m} : 60 = ${fmt(p.m / 60, 5)}°, f = ${p.L} · tan ${fmt(p.m / 60, 5)}° = ${fmt(f6(p), 3)} mm`,
     `b) ${fmt(f6(p), 3)} mm ${f6(p) <= p.t / 100 ? '≤' : '>'} ${h(p.t)} mm: ${f6(p) <= p.t / 100 ? 'gut' : 'Ausschuss'}.`,
     'tan Δα = t : L',
-    `c) Δα = arctan (${h(p.t)} : ${p.L}) = ${fmt(zulWinkelfehler(p.t / 100, p.L), 4)}° = ${fmt(zulWinkelfehler(p.t / 100, p.L) * 60, 2)}′`,
+    `c) Δα = arctan (${h(p.t)} : ${p.L}) = ${gradText(zulWinkelfehler(p.t / 100, p.L))}° = ${fmt(zulWinkelfehler(p.t / 100, p.L) * 60, 2)}′`,
   ],
   loesungsbild: (p) => keilstueck({ w: p.w, L: p.L, t: h(p.t), zone: h(p.t) }),
 });
