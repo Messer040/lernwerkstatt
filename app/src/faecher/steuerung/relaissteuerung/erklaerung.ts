@@ -34,9 +34,9 @@ export const SCHRITTE: SchrittMap = {
   },
   rs2: () => E([
     ['Zwei Schaltungen, eine Funktion. Links sitzt der Öffner beim Taster, rechts beim Relais.', rahmen(plan(PL.zweiNicht), [55, 64, 100, 80], [485, 64, 118, 80])],
-    [`In Ruhe brennen beide Leuchten. ${RS2.linksAn}`, Z(PL.zweiNicht)],
+    [`In Ruhe brennen beide Leuchten. Welches Relais ist angezogen? ${RS2.linksAn}`, Z(PL.zweiNicht)],
     ['Beide Taster gedrückt: Links fällt –KF1 ab, rechts zieht –KF2 an. Beide Leuchten gehen aus.', Z(PL.zweiNicht, [d('–SF1', '–SF2')])],
-    ['Drahtbruch an beiden Spulen: Kein Relais kann mehr anziehen. Links fehlt der Schliesser, rechts bleibt der Öffner zu.', dazu(Z({ ...PL.zweiNicht, fest: PL.zweiNicht.fest!.filter((x) => !/F[12]\.u > –KF/.test(x)) }), () => {})],
+    ['Drahtbruch an beiden Spulen: Kein Relais kann mehr anziehen. Links fehlt der Schliesser, rechts bleibt der Öffner zu.', Z({ ...PL.zweiNicht, fest: PL.zweiNicht.fest!.filter((x) => !/F[12]\.u > –KF/.test(x)) })],
     [`Darum gilt: ${RS2.linksBruch}`, Z({ ...PL.zweiNicht, fest: PL.zweiNicht.fest!.filter((x) => !/F[12]\.u > –KF/.test(x)) }, [], 'Beide Spulendrähte fehlen')],
   ]),
   rs3: (p: { k: 'a' | 'b' }) => {
@@ -83,7 +83,7 @@ export const SCHRITTE: SchrittMap = {
     ['AUS: zwei Öffner in Reihe. Jeder allein kann den Weg unterbrechen.', rahmen(plan(PL.zweiStellen), [68, 66, 118, 170])],
     ['EIN: zwei Schliesser parallel. Daneben liegt der Haltekontakt 13–14.', rahmen(plan(PL.zweiStellen), [68, 256, 336, 80])],
     ['–SF4 kurz gedrückt und losgelassen: Der Strom fliesst jetzt durch 13–14. Das Relais hält sich.', Z(PL.zweiStellen, [t('–SF4')])],
-    ['–SF1 gedrückt: Der Weg ist oben offen. Das Relais fällt ab, auch wenn in Büro eingeschaltet wurde.'.replace('in Büro', 'im Büro'), Z(PL.zweiStellen, [t('–SF4'), d('–SF1')])],
+    ['–SF1 gedrückt: Der Weg ist oben offen. Das Relais fällt ab, auch wenn im Büro eingeschaltet wurde.', Z(PL.zweiStellen, [t('–SF4'), d('–SF1')])],
   ]),
   rs8: (p: { n: number }) => E([
     [gegGes(`Plan mit –SF1 und –SF3 nebeneinander, später ${p.n} Bedienstellen`, 'Verhalten bei –SF1, richtiger Anschluss, Anzahl Schliesser'), rahmen(plan(PL.ausParallel), [68, 66, 248, 80])],
@@ -92,7 +92,7 @@ export const SCHRITTE: SchrittMap = {
     ['Erst beide zusammen stoppen. Das ist im Notfall unbrauchbar.', Z(PL.ausParallel, [t('–SF2'), d('–SF1', '–SF3')])],
     ['Richtig: Beide Öffner in Reihe. Jetzt genügt einer.', Z(PL.zweiStellen, [t('–SF2'), d('–SF1')])],
     [`Parallel liegen nur Schliesser: ${p.n} EIN-Taster und 1 Haltekontakt. ${p.n} + 1 = <b>${p.n + 1}</b>.`, mitZeilen(rahmen(plan(PL.zweiStellen), [68, 256, 336, 80]), [`${p.n} + 1 = ${p.n + 1} Schliesser`], { resultat: true })],
-    ['Kontrolle mit dem Bild: 2 Stellen brauchen 2 + 1 = 3 Schliesser. Genau so viele sind gezeichnet.', rahmen(plan(PL.zweiStellen), [68, 256, 120, 80], [196, 256, 100, 80], [304, 256, 100, 80])],
+    ['Kontrolle mit dem Bild: 2 Stellen brauchen 2 + 1 = 3 Schliesser. Genau so viele sind gezeichnet.', rahmen(plan(PL.zweiStellen), [68, 256, 108, 80], [182, 256, 106, 80], [294, 256, 110, 80])],
   ]),
   rs9: () => E([
     ['Platz 1 ist fertig. –SF3 liegt oben und muss beide Zweige unterbrechen.', rahmen(plan(PL.frei), [48, 66, 118, 78])],
@@ -102,7 +102,7 @@ export const SCHRITTE: SchrittMap = {
     ['–SF3 gedrückt: Beide Relais fallen ab, die Leuchte brennt wieder.', Z(PL.frei, [t('–SF1'), t('–SF2'), d('–SF3')])],
   ]),
   rs10: () => E([
-    ['Gesucht sind zwei Sperrkontakte. Sie liegen direkt vor den Spulen.', rahmen(plan(PL.tor), [36, 256, 120, 80], [234, 256, 120, 80])],
+    ['Gesucht sind zwei Sperrkontakte. Sie liegen direkt vor den Spulen.', rahmen(plan(PL.tor), [36, 256, 120, 80], [226, 256, 120, 80])],
     ['In Ruhe sind beide Öffner geschlossen. Jedes Schütz könnte anziehen.', Z(PL.tor)],
     ['–SF2 getippt: –QA1 zieht an. Sein Öffner vor der Spule –QA2 ist jetzt offen.', Z(PL.tor, [t('–SF2')])],
     ['–SF3 dazu gedrückt: Der Strom kommt nur bis zum offenen Kontakt. –QA2 bleibt abgefallen.', Z(PL.tor, [t('–SF2'), d('–SF3')])],
@@ -112,24 +112,24 @@ export const SCHRITTE: SchrittMap = {
     const f = FOLGEN[p.i], r = PL.protokoll(PL.verriegelt(), f);
     return E([
       ['Am Anfang sind beide Relais abgefallen. Spiele jetzt Schritt für Schritt durch.', Z(PL.verriegelt())],
-      ...f.map((x, k): [string, Bild] => [`<b>${k + 1}. ${x}:</b> ${REAKTION[r[k]]} ${grund(x, r[k], r.slice(0, k))}`, Z(PL.verriegelt(), f.slice(0, k + 1).map((y) => t(y)))]),
+      ...f.map((x, k): [string, Bild] => [`<b>Zeile ${k + 1}, ${x}:</b> ${REAKTION[r[k]]} ${grund(x, r[k], r.slice(0, k))}`, Z(PL.verriegelt(), f.slice(0, k + 1).map((y) => t(y)))]),
     ]);
   },
   rs12: () => E([
-    ['Der EIN-Taster führt direkt zur Spule. Der Öffner des anderen Relais liegt im Haltepfad.', rahmen(plan(PL.umschalten), [160, 160, 90, 178], [358, 160, 90, 178])],
+    ['Der EIN-Taster führt direkt zur Spule. Der Öffner des anderen Relais liegt im Haltepfad.', rahmen(plan(PL.umschalten), [128, 152, 116, 186], [322, 152, 116, 186])],
     ['–SF2 getippt: –KF1 hält sich über 13–14 und den Öffner von –KF2.', Z(PL.umschalten, [t('–SF2')])],
     ['–SF3 getippt: –KF2 zieht an, sein Öffner reisst die Selbsthaltung von –KF1 ab.', Z(PL.umschalten, [t('–SF2'), t('–SF3')])],
     ['Zurück geht es genauso: –SF2 getippt, –KF1 löst –KF2 ab.', Z(PL.umschalten, [t('–SF2'), t('–SF3'), d('–SF2')])],
     ['–SF1 liegt vor allem. Er schaltet jede Betriebsart aus.', Z(PL.umschalten, [t('–SF2'), d('–SF1')])],
   ]),
   rs13: () => E([
-    ['Schau, was zwischen Taster und Spule liegt: nichts. Die Öffner liegen nur im Haltepfad.', rahmen(plan(PL.umschalten), [160, 256, 90, 82], [358, 256, 90, 82])],
+    ['Schau, was zwischen Taster und Spule liegt: nichts. Die Öffner liegen nur im Haltepfad.', rahmen(plan(PL.umschalten), [128, 252, 116, 86], [322, 252, 116, 86])],
     ['Beide Taster gedrückt: Beide Spulen haben Strom, beide Relais ziehen an.', Z(PL.umschalten, [d('–SF2', '–SF3')])],
     ['Beim Motor wären beide Schütze zu. Zwei Aussenleiter sind direkt verbunden: Kurzschluss.', () => wende(TAUSCH[0].an, 'beide')],
     ['Mit der Verriegelung liegt der Öffner vor der Spule. Das zweite Schütz bleibt gesperrt.', Z(PL.tor, [t('–SF2'), d('–SF3')])],
   ]),
   rs14: () => E([
-    ['Schau die Namen der zwei Öffner vor den Spulen an. Vor –KF1 liegt ein Kontakt von –KF1 selbst.', rahmen(plan(PL.verriegelt(true)), [36, 256, 120, 80], [234, 256, 120, 80])],
+    ['Schau die Namen der zwei Öffner vor den Spulen an. Vor –KF1 liegt ein Kontakt von –KF1 selbst.', rahmen(plan(PL.verriegelt(true)), [36, 256, 120, 80], [226, 256, 120, 80])],
     ['Drückst du –SF2, zieht –KF1 an. Damit öffnet es den eigenen Kontakt.', hebe(plan(PL.verriegelt(true)), '–KF1')],
     ['Die Spule verliert den Strom, –KF1 fällt ab, der Kontakt schliesst. Alles beginnt von vorn: Es rattert.', plan(PL.verriegelt(true))],
     ['Richtig ist der Öffner des anderen Relais. Er bewegt sich nicht, wenn –KF1 anzieht.', Z(PL.verriegelt(), [t('–SF2')])],
@@ -204,7 +204,7 @@ export const SCHRITTE: SchrittMap = {
   },
   rs23: () => E([
     ['Normaler Betrieb: EIN getippt, –QA1 hält sich, die Leuchte brennt. Alles sieht gut aus.', Z(PL.direktanlauf(true), [t('–SF2')])],
-    ['Aber wo hängt die Leuchte? Direkt hinter –SF2, noch vor AUS und Motorschutz.', rahmen(plan(PL.direktanlauf(true)), [372, 352, 90, 76])],
+    ['Aber wo hängt die Leuchte? Direkt hinter –SF2, noch vor AUS und Motorschutz.', rahmen(plan(PL.direktanlauf(true)), [340, 352, 122, 76])],
     ['–FC2 hat ausgelöst und jemand drückt –SF2: Die Spule hat keinen Strom, die Leuchte schon.', Z(PL.direktanlauf(true), [d('–FC2', '–SF2')])],
     ['Richtig: Die Leuchte hängt an einem eigenen Schliesser 23–24 von –QA1. Bei gleichem Fehler bleibt sie dunkel.', Z(PL.direktanlauf(), [d('–FC2', '–SF2')])],
     ['Der Schliesser 97–98 von –FC2 schliesst beim Auslösen. Er passt für eine Leuchte «Störung».', () => hauptkreis({ zeige: 'FC2' })],
@@ -224,7 +224,7 @@ export const SCHRITTE: SchrittMap = {
     return E([
       [`Lies die Meldung genau: ${s.sicht}`, () => hauptkreis()],
       [h ? 'Erste Frage: Zieht das Schütz an? Ja. Dann arbeitet der Steuerstromkreis.' : 'Erste Frage: Zieht das Schütz an und bleibt es angezogen? Nein. Dann liegt der Fehler vor der Spule.', Z(PL.direktanlauf(), h ? [t('–SF2')] : [])],
-      [`Also suchst du im <b>${s.kreis}</b>.`, h ? () => hauptkreis({ ein: true }) : rahmen(plan(PL.direktanlauf()), [80, 40, 300, 400])],
+      [`Also suchst du im <b>${s.kreis}</b>.`, h ? () => hauptkreis({ ein: true }) : rahmen(plan(PL.direktanlauf()), [76, 52, 280, 376])],
       [`${s.ursache} ${s.grund}`, p.s === 'phase' ? () => hauptkreis({ ein: true, fehlt: 1 }) : p.s === 'haupt' ? () => hauptkreis({ zeige: 'FC1' }) : p.s === 'thermo' ? Z(PL.direktanlauf(), [d('–FC2', '–SF2')]) : rahmen(plan(PL.direktanlauf()), [226, 256, 124, 80])],
       ['Merke: Schütz zieht an → Hauptstromkreis. Schütz zieht nicht an → Steuerstromkreis.', () => hauptkreis({ zeige: 'QA1' })],
     ]);

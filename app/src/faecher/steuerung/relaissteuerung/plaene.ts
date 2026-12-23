@@ -158,7 +158,7 @@ export const frei: PlanDef = {
 };
 
 // ---------- rs10: Verriegelung am Hallentor ----------
-const X6 = [120, 214, 318, 412, 506, 590];
+const X6 = [116, 208, 310, 402, 496, 592];
 const verrOpt = (teil: string, eigen: string, fremd: string): PlatzDef => ({
   teil, name: `Kontakt ${fremd} vor der Spule ${eigen}`,
   optionen: [{ id: 's', label: 'Schliesser', aendert: { art: 's', nr: ['23', '24'] }, msg: `Ein Schliesser ist in Ruhe offen. ${eigen} könnte nie anziehen.` }, { id: 'o', label: 'Öffner', aendert: { art: 'o' } }],
