@@ -21,6 +21,7 @@ Datenmodell und Prüfen: `core/zeichnen.ts`. Bilder: `core/draw/zeichenblatt.ts`
 - `geg` = vorgegebene Linien. `f: i` = falsche Linie, gehört zur Gruppe i (dann `radier: true`).
 - `sol` = 4 bis 10 Gruppen, je 1 Punkt. `n` kurzer Name, `w` ein bis zwei kurze Sätze Begründung.
 - `s` Linien: `L(art, x1, y1, x2, y2)`, `K(x, y, r)`, `sx()/sy()` für das Spiegelbild, `zug()` für Linienzüge. Arten: b breit, s schmal, v verdeckt, m Mitte.
+- **Der Text nennt alles, was Punkte gibt** (Mittellinien, verdeckte Kanten, Schraffur). Der Test prüft das, ausser bei `familie: 'fehler'`.
 - `h` Schraffur: ein Punkt pro Fläche. `hg` = Name des Teils, `nicht` = Teil oder Richtung, die anders sein muss. `eng: true` = enger schraffiert (drittes Teil, das zwei andere berührt). Vorgegebene Schraffur: `gh`.
 - `e` runde Ecken: [x, y, Radius], dazu `radien: [3, 6]`. Kanten eckig bis zum Schnittpunkt zeichnen, die Rundung kürzt sie selbst.
 - `drei: true` bietet den ¾-Kreis an (Gewinde von vorne, offen oben rechts): `K(x, y, r, { a: 's', drei: true })`.

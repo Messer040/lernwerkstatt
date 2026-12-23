@@ -220,3 +220,8 @@
 - Buchfehler beachtet: Guide s143-1 (LMVS Aussenmass = LMS − t), s143-2 (Bezug ohne Toleranz). Buchtests: `g1-buch`, `g4-buch`, `gps-material-buch`, `g6-buch`, `ebenen-buch`.
 - Probeklausuren (22.12., S1): Passungen pak1–pak10 (30 P, TopDesign Kap. 6), Ansichten und Schnitte ank1–ank10 (30 P, Kap. 2–4). Stirnkanten und Schnittpfeile in `ansichten` nach TB S. 74 korrigiert.
 - Darstellende Geometrie (22.12., S5): Kapitel `geometrie`, Dateien `kap14`, `kap14b`, `kap15`, `kap15b` (je mit `bilder…`), dg1–dg15 nach TopDesign S. 231–266. Kurven punktweise gerechnet. Buchtests `geometrie14/14b/15/15b-buch`. Name überall «Durchdringungskurve».
+
+## Musterzeichnungen (23.12.2026)
+- Kapitel `zeichnung/musterzeichnungen` (Route `#/zeichnung/muster`): 112 Aufgaben nach den Zeichnungsbeispielen im Normen-Auszug 2022 Kap. 8. Eigene Motive und Masse, Buchwerte nur in den Tests.
+- Karten: Welle (mzw), Zahnräder und Schneckentrieb (mzr), Vorrichtung (mzb), Einzelteile (mze), Guss (mzg), Schweissgruppe (mzs), Kunststoff und Blech (mzk), Getriebe (mzl).
+- Freistich in der ganzen App nach ISO 18388. Belegt durch die Beispiele der Ausgabe 2022 sind nur drei Grössen, die übrigen Zahlen stammen aus dem Tabellenbuch S. 93.

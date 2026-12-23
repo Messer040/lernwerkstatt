@@ -33,12 +33,12 @@ export const ZAHLEN: Task[] = [
       { b: 65, h: 45, t: 15, sx: 15, sy: 15, nx: 20, nb: 15, nt: 10, d: 10, bx: 45, by: 20 },
       { b: 55, h: 45, t: 25, sx: 25, sy: 10, nx: 30, nb: 10, nt: 15, d: 10, bx: 15, by: 25 },
     ],
-    text: () => 'Zeichne die Vorderansicht. Zeichne rechts daneben die Seitenansicht von links. Verdeckte Kanten gehören dazu. Die rote Ecke ist unten links in der Vorderansicht. Die Seitenansicht beginnt 15 mm rechts vom Teil.',
+    text: () => 'Zeichne die Vorderansicht. Zeichne rechts daneben die Seitenansicht von links. Verdeckte Kanten und Mittellinien gehören dazu. Mittellinien stehen 5 mm über. Die rote Ecke ist unten links in der Vorderansicht. Die Seitenansicht beginnt 15 mm rechts vom Teil.',
     tipps: () => ['Das Raster ist 5 mm. Alles liegt auf dem Raster.', 'Zeichne zuerst den Umriss und ziehe dann die Höhen waagrecht nach rechts.', 'Frage bei jeder Höhe: Sehe ich diese Kante von links? Wenn nein: gestrichelt.'],
     blatt({ b, h, t, sx, sy, nx, nb, nt, d, bx, by }) {
       const s0 = b + 15, s1 = s0 + t, y = h - by, r = d / 2;
       return {
-        daten: [['Platte', `${b} × ${h}, ${t} dick`], ['Schräge oben rechts', `${sx} waagrecht, ${sy} senkrecht`], ['Nut unten', `${nb} breit, ${nt} tief, ${nx} von links`], ['Durchgangsbohrung', `⌀${d}, ${bx} von links, ${by} von unten`]],
+        daten: [['Platte', `${b} × ${h}, ${t} dick`], ['Schräge oben rechts', `${sx} waagrecht, ${sy} senkrecht`], ['Nut unten', `${nb} breit, ${nt} tief, beginnt ${nx} von links`], ['Durchgangsbohrung', `⌀${d}, ${bx} von links, ${by} von unten`]],
         box: [-10, -10, 120, h + 20], snap: 5, start: [0, h],
         info: (x, v) => `von links ${mm(x)} · von unten ${mm(h - v)}`,
         geg: [],
@@ -143,7 +143,7 @@ export const ZAHLEN: Task[] = [
       { ges: 100, d1: 24, l1: 18, f: 4, D: 46, lb: 10, d3: 36, a: 22, la: 20 },
       { ges: 90, d1: 16, l1: 22, f: 3, D: 36, lb: 8, d3: 24, a: 16, la: 14 },
     ],
-    text: ({ d1, D, d3, a }) => `Zeichne die Welle von der Seite, Achse waagrecht. Von links nach rechts: Zapfen ⌀${d1}, Bund ⌀${D}, Schaft ⌀${d3}, Vierkant □${a}. Eine Fläche des Vierkants zeigt genau zu dir. Kennzeichne sie als ebene Fläche. Die rote Marke ist das linke Ende auf der Achse. Freistiche und Rundungen weglassen.`,
+    text: ({ d1, D, d3, a }) => `Zeichne die Welle von der Seite, Achse waagrecht. Von links nach rechts: Zapfen ⌀${d1}, Bund ⌀${D}, Schaft ⌀${d3}, Vierkant □${a}. Eine Fläche des Vierkants zeigt genau zu dir. Kennzeichne sie als ebene Fläche. Die Mittellinie gehört dazu. Die rote Marke ist das linke Ende auf der Achse. Freistiche und Rundungen weglassen.`,
     tipps: ({ ges, l1, lb, la }) => ['Schalte «Spiegeln» ein. Beginne mit der Mittellinie.', `Eine Länge fehlt in der Liste. Rechne sie aus: ${ges} − ${l1} − ${lb} − ${la}.`, 'An jedem Absatz und an jeder Fase siehst du eine Kante. Wie weit geht sie?', 'Ebene Flächen an runden Teilen bekommen ein Diagonalkreuz. Welche Linienart?'],
     blatt({ ges, d1, l1, f, D, lb, d3, a, la }) {
       const r1 = d1 / 2, R = D / 2, r3 = d3 / 2, k = a / 2, x2 = l1 + lb, x3 = ges - la;
@@ -210,7 +210,7 @@ export const ZAHLEN: Task[] = [
       { R: 50, t: 20, rn: 30, l: 50, innen: [[0, 30, 15], [30, 50, 20]], lk: 40 },
       { R: 40, t: 15, rn: 20, l: 55, innen: [[0, 10, 15], [10, 55, 10]], lk: 30 },
     ],
-    text: () => 'Zeichne den Flansch im Schnitt durch die Achse. Der Flansch liegt links, die Nabe rechts. Der Schnitt geht durch zwei der vier Bohrungen, eine oben und eine unten. Die rote Marke ist die linke Stirnfläche auf der Achse. Das Teil hat keine Fasen und keine Rundungen.',
+    text: () => 'Zeichne den Flansch im Schnitt durch die Achse. Der Flansch liegt links, die Nabe rechts. Der Schnitt geht durch zwei der vier Bohrungen, eine oben und eine unten. Zeichne auch ihre Mittellinien. Die rote Marke ist die linke Stirnfläche auf der Achse. Das Teil hat keine Fasen und keine Rundungen.',
     tipps: ({ lk }) => ['Schalte «Spiegeln» ein. Zuerst der Umriss, dann die Bohrung in der Mitte.', `Lochkreis ⌀${2 * lk} heisst: Die Mitte der Bohrung liegt ${lk} mm über der Achse.`, 'Eine offene Bohrung ist kein leeres Loch in der Zeichnung. Welche Kanten siehst du dahinter?', 'Schraffiere erst am Schluss. Es sind vier Flächen, aber nur ein Teil.'],
     blatt({ R, t, rn, l, innen, lk }) {
       const ia = innen[0][2], ie = innen[innen.length - 1][2], [xs, kl, gr] = absaetze(innen)[0];
@@ -243,7 +243,7 @@ export const ZAHLEN: Task[] = [
       { b: 50, h: 45, T: 35, h1: 20, w: 20, z1: 15, z2: 25, hs: 30, cx: 10, cy: 15, bx: 20, bz: 10 },
       { b: 45, h: 45, T: 45, h1: 15, w: 10, z1: 20, z2: 35, hs: 25, cx: 10, cy: 20, bx: 20, bz: 15 },
     ],
-    text: () => 'Gegeben sind Vorderansicht und Draufsicht (Projektionsmethode 1). Zeichne rechts die <b>Seitenansicht von links</b>. Verdeckte Kanten gehören dazu. Die rote Ecke ist unten links in der Seitenansicht.',
+    text: () => 'Gegeben sind Vorderansicht und Draufsicht (Projektionsmethode 1). Zeichne rechts die <b>Seitenansicht von links</b>. Verdeckte Kanten und Mittellinien gehören dazu. Die rote Ecke ist unten links in der Seitenansicht.',
     tipps: () => ['Höhen: Ziehe sie aus der Vorderansicht waagrecht nach rechts.', 'Tiefen: Miss sie in der Draufsicht von der oberen Kante aus. Oben in der Draufsicht ist hinten.', 'Schaust du von links, ist hinten in der Seitenansicht links.', 'Frage bei jeder Kante: Liegt von links gesehen Material davor? Nur dann ist sie gestrichelt.'],
     blatt({ b, h, T, h1, w, z1, z2, hs, cx, cy, bx, bz }) {
       const s = b + 15, d = h + 15, x = b - w, y1 = h - h1, yn = h - hs;

@@ -55,3 +55,15 @@ describe('Zeichen-Trainer: Kern', () => {
     expect(pruefeZeichnen(musterZeichnung(a, a.alt![0]), a).ok).toBe(true);
   });
 });
+
+// Was Punkte gibt, muss im Text oder in der Massliste stehen (Ausnahme: Fehler suchen, dort ist das Finden die Aufgabe)
+describe('Text verlangt alles, was zählt', () => {
+  for (const z of ALLE.filter((q) => q.familie !== 'fehler')) it(z.id, () => {
+    for (const v of z.varianten) {
+      const d = z.blatt(v), t = `${z.text(v)} ${d.daten.flat().join(' ')}`.toLowerCase(), li = d.sol.flatMap((g) => g.s ?? []);
+      if (li.some((l) => l.a === 'm')) expect(t, `${z.id}: Mittellinie verlangen`).toMatch(/mittellinie|symmetrielinie/);
+      if (li.some((l) => l.a === 'v')) expect(t, `${z.id}: verdeckte Kanten verlangen`).toMatch(/verdeckt/);
+      if (d.sol.some((g) => g.h)) expect(t, `${z.id}: Schraffur verlangen`).toMatch(/schraff|schnitt/);
+    }
+  });
+});

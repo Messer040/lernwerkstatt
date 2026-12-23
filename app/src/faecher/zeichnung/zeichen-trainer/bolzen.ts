@@ -28,7 +28,7 @@ export const BOLZEN: Task[] = [
       { d: 16, B: 10, A: 20, E: 24, o: 20, u: 21 },
       { d: 24, B: 14, A: 28, E: 32, o: 28, u: 28 },
     ],
-    text: ({ d, A, E }) => `Eine Lasche (oben) ist mit einem glatten Bolzen ⌀${d} × ${2 * E} drehbar in einer Gabel befestigt. Zeichne Bolzen und Schnittflächen fertig. Der Bolzen steht links und rechts je ${E - A} mm vor. Die Lasche endet 4 mm über dem Grund der Gabel. Fasen und das kleine Spiel der Passungen weglassen.`,
+    text: ({ d, A, E }) => `Eine Lasche (oben) ist mit einem glatten Bolzen ⌀${d} × ${2 * E} drehbar in einer Gabel befestigt. Zeichne Bolzen und Schnittflächen fertig. Der Bolzen steht links und rechts je ${E - A} mm vor. Die Lasche endet 4 mm über dem Grund der Gabel. Die Mittellinie gehört dazu. Fasen und das kleine Spiel der Passungen weglassen.`,
     tipps: ({ d }) => [
       'Schalte «Spiegeln» ein. Dann zeichnest du nur eine Seite.',
       `Beginne mit der Achse. Der Bolzen liegt ${d / 2} mm darüber und ${d / 2} mm darunter.`,
@@ -71,7 +71,7 @@ export const BOLZEN: Task[] = [
       { d: 40, s: '1,75', d2: 38, m: 2, da: 46, n: 4, B: 12, A: 22, echt: 'Nut ⌀37,5 × 1,85, Ringbreite b 4,4, Bund mindestens 3,8' },
       { d: 50, s: '2', d2: 47, m: 2, da: 57, n: 5, B: 14, A: 26, echt: 'Nut ⌀47 × 2,15, Ringbreite b 5,1, Bund mindestens 4,5' },
     ],
-    text: ({ d }) => `Der Bolzen ⌀${d} hat überall Spiel. So rutscht er heraus. Sichere ihn links und rechts mit einem Sicherungsring für Wellen. Zeichne die Nuten, die Ringe und die Bolzenenden fertig. Die Ringe liegen direkt an der Gabel an und füllen die Nut ganz aus. Fasen weglassen. Schraffieren musst du nichts. Du darfst die Ringe oben schraffieren oder schwärzen, unten nicht.`,
+    text: ({ d }) => `Der Bolzen ⌀${d} hat überall Spiel. So rutscht er heraus. Sichere ihn links und rechts mit einem Sicherungsring für Wellen. Zeichne die Nuten, die Ringe, die Bolzenenden und die Mittellinie fertig. Die Ringe liegen direkt an der Gabel an und füllen die Nut ganz aus. Fasen weglassen. Schraffieren musst du nichts. Du darfst die Ringe oben schraffieren oder schwärzen, unten nicht.`,
     tipps: ({ m, n, A }) => [
       'Schalte «Spiegeln» ein. Dann zeichnest du nur eine Seite.',
       'Die Nut beginnt genau an der Aussenseite der Gabel. Nur so hat der Bolzen kein grosses axiales Spiel.',
@@ -116,7 +116,7 @@ export const BOLZEN: Task[] = [
       { d: 20, l: 70, dk: 30, k: 5, le: 8, dl: 5, d2: 30, h: 4, W: 54, B: 13, o: 26, u: 24, sl: '5×32' },
       { d: 24, l: 75, dk: 36, k: 6, le: 9, dl: 6, d2: 37, h: 4, W: 58, B: 14, o: 30, u: 28, sl: '6,3×36' },
     ],
-    text: ({ d, l, sl }) => `Zeichne die Bolzenverbindung im Schnitt fertig: Bolzen mit Kopf ISO 2341-B-${d}×${l}, Scheibe ISO 8738-${d}, Splint ISO 1234-${sl}. Der Kopf liegt links an der Gabel an, die Scheibe rechts. Dann folgt der Splint. Er steht oben und unten je 6 mm über den Bolzen vor. Zeichne vom Splint nur, was man sieht, vereinfacht ohne Rundungen. Fasen, Passungsspiel und verdeckte Kanten weglassen.`,
+    text: ({ d, l, sl }) => `Zeichne die Bolzenverbindung im Schnitt fertig: Bolzen mit Kopf ISO 2341-B-${d}×${l}, Scheibe ISO 8738-${d}, Splint ISO 1234-${sl}. Der Kopf liegt links an der Gabel an, die Scheibe rechts. Dann folgt der Splint. Er steht oben und unten je 6 mm über den Bolzen vor. Zeichne vom Splint nur, was man sieht, vereinfacht ohne Rundungen. Die Mittellinie des Bolzens gehört dazu. Fasen, Passungsspiel und verdeckte Kanten weglassen.`,
     tipps: ({ d, l, le, W }) => [
       'Schalte «Spiegeln» ein. Dann zeichnest du nur die obere Hälfte.',
       'Reihenfolge von links nach rechts: Kopf, Gabel, Scheibe, Splint, Bolzenende.',
@@ -211,7 +211,7 @@ export const BOLZEN: Task[] = [
       { d: 16, l: 50, c: 4, t: 30, z: 60, kg: 4.5, spiel: '0,011', ueber: '0,018' },
       { d: 12, l: 40, c: 4, t: 24, z: 49, kg: 3.5, spiel: '0,011', ueber: '0,018' },
     ],
-    text: ({ d, l, c }) => `Ein Deckel (oben) wird auf der Grundplatte (unten) mit einem Zylinderstift ISO 2338-${d} m6×${l} genau positioniert. Die Bohrung geht durch den ganzen Deckel und endet als Grundloch in der Grundplatte. Der Stift sitzt oben ${c} mm tiefer als die Oberkante. Zeichne Bohrung, Stift und Schnittflächen. Fasen weglassen.`,
+    text: ({ d, l, c }) => `Ein Deckel (oben) wird auf der Grundplatte (unten) mit einem Zylinderstift ISO 2338-${d} m6×${l} genau positioniert. Die Bohrung geht durch den ganzen Deckel und endet als Grundloch in der Grundplatte. Der Stift sitzt oben ${c} mm tiefer als die Oberkante. Zeichne Bohrung, Stift, Mittellinie und Schnittflächen. Fasen weglassen.`,
     tipps: ({ l, c, z, kg }) => [
       'Schalte «Spiegeln» ein. Dann zeichnest du nur eine Seite.',
       'Stift und Bohrung haben denselben Nenndurchmesser. Dafür reicht eine Linie pro Seite.',
