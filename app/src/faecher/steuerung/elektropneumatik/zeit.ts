@@ -555,8 +555,8 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: (p) => ['Vergleiche die Flanken: Kommt A später als E, oder geht A später als E?', 'Die eingestellte Zeit liegt zwischen den beiden verschobenen Flanken.', p.aus ? 'Nach jedem Ende von E läuft die Zeit nochmals ab.' : 'Ist das Signal kürzer als die eingestellte Zeit? Dann läuft die Zeit nie ganz ab.'],
     loesung: (p) => (p.aus
-      ? ['A kommt gleichzeitig mit E und geht später: ausschaltverzögert (Nachlauf).', `Zwischen dem Ende von E und dem Ende von A liegen ${p.t} s.`, `Erstes Signal: ${p.l1} s + ${p.t} s = ${p.l1 + p.t} s.`, `Zweites Signal: ${L2} s + ${p.t} s = ${L2 + p.t} s.`]
-      : ['A kommt später als E und geht gleichzeitig: einschaltverzögert.', `Zwischen dem Anfang von E und dem Anfang von A liegen ${p.t} s.`, `Erstes Signal: ${p.l1} s − ${p.t} s = ${p.l1 - p.t} s.`, `Zweites Signal: ${L2} s sind kürzer als ${p.t} s. Die Zeit läuft nicht ab, A bleibt aus (0 s).`]),
+      ? ['A kommt gleichzeitig mit E und geht später: ausschaltverzögert (Nachlauf).', `Zwischen dem Ende von E und dem Ende von A liegen ${p.t} s.`, 't_E = Dauer von E, t_V = eingestellte Zeit, t_A = Dauer von A.', 't_A = t_E + t_V', `Erstes Signal: ${p.l1} s + ${p.t} s = ${p.l1 + p.t} s.`, `Zweites Signal: ${L2} s + ${p.t} s = ${L2 + p.t} s.`]
+      : ['A kommt später als E und geht gleichzeitig: einschaltverzögert.', `Zwischen dem Anfang von E und dem Anfang von A liegen ${p.t} s.`, 't_E = Dauer von E, t_V = eingestellte Zeit, t_A = Dauer von A.', 't_A = t_E − t_V', `Erstes Signal: ${p.l1} s − ${p.t} s = ${p.l1 - p.t} s.`, `Zweites Signal: ${L2} s sind kürzer als ${p.t} s. Die Zeit läuft nicht ab, A bleibt aus (0 s).`]),
     loesungsbild: (p) => bild30(p, true),
   }),
   task<{ t: number }>({
@@ -593,7 +593,7 @@ export const AUFGABEN: Task[] = [
     asks: (p) => [sek(`a) Du drückst –SF1 ${p.d} s lang. Wie lange hat –MB1 Strom?`, p.d + p.t), { ...schaltplan(tuer), k: 'b) Kontakte wählen und Leitungen verbinden' }],
     fehler: (p) => [{ ask: 0, v: p.t, msg: 'Die Zeit beginnt erst beim Loslassen. Dazu kommt die Zeit, in der du drückst.' }],
     tipps: () => ['Wann beginnt die Zeit zu laufen: beim Drücken oder beim Loslassen?', 'Welcher Kontakt ist geschlossen, solange das Relais angezogen ist? Den braucht der Magnet.', 'Die Leuchte braucht das Gegenteil: einen Öffner.'],
-    loesung: (p) => [`Das Relais zieht sofort an und fällt ${p.t} s nach dem Loslassen ab: ${p.d} s + ${p.t} s = ${p.d + p.t} s.`, 'Schliesser 17–18 vor –MB1: Die Tür ist offen, solange das Relais angezogen ist.', 'Öffner 25–26 vor –PF1: Die Leuchte brennt, solange das Relais abgefallen ist.', 'Fällt das Relais ab, wird –MB1 stromlos. Die Feder schaltet –QM1 zurück, die Tür schliesst.', 'Warnung: Eine Tür, die von selbst schliesst, kann jemanden einklemmen. Eine echte Tür braucht dafür einen Schutz.'],
+    loesung: (p) => ['t_E = so lange drückst du, t_V = eingestellte Zeit, t_A = so lange hat –MB1 Strom.', 't_A = t_E + t_V', `Das Relais zieht sofort an und fällt ${p.t} s nach dem Loslassen ab: ${p.d} s + ${p.t} s = ${p.d + p.t} s.`, 'Schliesser 17–18 vor –MB1: Die Tür ist offen, solange das Relais angezogen ist.', 'Öffner 25–26 vor –PF1: Die Leuchte brennt, solange das Relais abgefallen ist.', 'Fällt das Relais ab, wird –MB1 stromlos. Die Feder schaltet –QM1 zurück, die Tür schliesst.', 'Warnung: Eine Tür, die von selbst schliesst, kann jemanden einklemmen. Eine echte Tür braucht dafür einen Schutz.'],
     loesungsbild: (p) => wegTuer(p.d, p.t),
   }),
   task<{ i: number; f: number[]; o: number[]; q: number[] }>({
@@ -633,7 +633,7 @@ export const AUFGABEN: Task[] = [
       ];
     },
     tipps: () => ['An welcher Schiene liegt die Spule schon fest? Die andere Spannung muss vom Sensor kommen.', 'PNP schaltet +24 V auf die schwarze Ader, NPN schaltet 0 V.', 'Aufbau der Bezeichnung: Erfassungsart, Einbau, Form und Grösse, Kontakt (A Schliesser, B Öffner), Ausgang (P oder N), Anschluss.'],
-    loesung: (p) => [`Die Spule liegt fest an ${p.npn ? '+24 V' : '0 V'}. Der Sensor schaltet ${p.npn ? '0 V' : '+24 V'}: ${p.npn ? 'NPN' : 'PNP'}-Ausgang.`, `I = induktiv, 1 = bündig einbaubar, A${p.d} = Gewindehülse ⌀${p.d}, ${p.oeff ? 'B = Öffner' : 'A = Schliesser'}, ${p.npn ? 'N = NPN' : 'P = PNP'}, 2 = Steckanschluss.`, `Schaltabstand bei induktiven Sensoren: höchstens der halbe Durchmesser, ${p.d} mm : 2 = ${p.d / 2} mm.`, 'Adern: BN braun an +24 V, BU blau an 0 V, BK schwarz ist der Signalausgang.'],
+    loesung: (p) => [`Die Spule liegt fest an ${p.npn ? '+24 V' : '0 V'}. Der Sensor schaltet ${p.npn ? '0 V' : '+24 V'}: ${p.npn ? 'NPN' : 'PNP'}-Ausgang.`, `I = induktiv, 1 = bündig einbaubar, A${p.d} = Gewindehülse ⌀${p.d}, ${p.oeff ? 'B = Öffner' : 'A = Schliesser'}, ${p.npn ? 'N = NPN' : 'P = PNP'}, 2 = Steckanschluss.`, 'Schaltabstand s_n bei induktiven Sensoren: höchstens der halbe Durchmesser d.', 's_n = d : 2', `s_n = ${p.d} mm : 2 = ${p.d / 2} mm`, 'Adern: BN braun an +24 V, BU blau an 0 V, BK schwarz ist der Signalausgang.'],
   }),
   task<{ o: number[] }>({
     id: 'ep36', karte: 'zeit', stufe: 3, familie: 'bild', knobel: true, src: FK('592'),

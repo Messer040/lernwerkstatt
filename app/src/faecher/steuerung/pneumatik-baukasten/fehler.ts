@@ -2,8 +2,10 @@
 // Anleitung: docs/SCHALTPLAN.md. Referenz: FK S. 565–566 (Wechsel-, Zweidruck-, Drosselrückschlagventil), 574 (Endlagen), 576 (Signalüberschneidung), TB S. 428–429.
 import { task, type Task, type TippStelle } from '../../../core/types';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
+import { blatt, C } from '../../../core/draw/svg';
+import { zeichneLeitungen } from '../../../core/ui/schaltplan';
 import { fuehre, leitung, planBild, schaltplan, zustandsbild, type PlanDef } from '../schaltung/plan';
-import type { Teil } from '../schaltung/teile';
+import { zeichneTeil, type Teil } from '../schaltung/teile';
 
 const pick = <T,>(a: readonly T[]): T => a[Math.floor(Math.random() * a.length)];
 /** Falscher Plan: gleiche Bauteile, alle Leitungen schon gezeichnet. tausch ersetzt Leitungen, felder ändert Bauteile. */
@@ -167,6 +169,13 @@ export const klappe: PlanDef = {
     { schritte: [{ druecke: ['–SJ2'], dann: { '–MM1': 1 } }, { los: ['–SJ2'], dann: { '–MM1': 0 } }] },
   ],
 };
+/** Falscher Plan mit einem betätigten Hebel. Eigenes Bild, weil die Simulation bei Luftverlust das Stellglied schon umschaltet: Hier reicht der Druck dafür nicht. */
+const klappeBild = (s: 1 | 2) => {
+  const bild = blatt(klappeF.hoehe, `Falscher Plan, –SJ${s} betätigt`), alle = klappeF.fest!.map(leitung);
+  zeichneLeitungen(bild, schaltplan(klappeF), alle, 0, () => C.INK);
+  klappeF.teile.forEach((t) => zeichneTeil(bild, t, { ventil: { '–QM1': 0, '–SJ1': s === 1 ? 1 : 0, '–SJ2': s === 2 ? 1 : 0 } }));
+  return bild;
+};
 const klappeF: PlanDef = {
   ...klappe, plaetze: undefined, soll: [], teile: klappe.teile.filter((t) => t.t !== 'kh'),
   fest: [...klappe.fest!, '–SJ2.2 > –QM1.L', '–SJ1.2 > –QM1.L'],
@@ -178,9 +187,9 @@ export const magazin: PlanDef = {
   teile: [
     { t: 'zyl', n: '–MM1', x: 288, y: 60, bg: ['–BG1', '–BG2'] },
     { t: 'ventil', n: '–QM1', x: 291, y: 200, art: '5/2', links: 'pneu', rechts: 'pneu' },
-    { t: 'kh', n: '–KH1', x: 215, y: 340, art: 'und' },
+    { t: 'kh', n: '–KH1', x: 186, y: 340, art: 'und' },
     { t: 'ventil', n: '–SJ1', x: 60, y: 430, art: '3/2', links: 'druckknopf', rechts: 'feder' },
-    { t: 'ventil', n: '–BG1', x: 240, y: 430, art: '3/2', links: 'rollhebel', rechts: 'feder' },
+    { t: 'ventil', n: '–BG1', x: 232, y: 430, art: '3/2', links: 'rollhebel', rechts: 'feder', betaetigt: true },
     { t: 'ventil', n: '–BG2', x: 440, y: 430, art: '3/2', links: 'rollhebel', rechts: 'feder' },
     { t: 'quelle', x: 20, x2: 560, y: 540 },
   ],
@@ -234,7 +243,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb30', karte: 'fehler', stufe: 1, familie: 'fehler', src: 'nach Fachkunde Metall S. 565',
     title: 'Der Zylinder fährt verkehrt',
     gen: () => ({ i: pick([0, 1]) }),
-    text: (p) => `${PB30[p.i].teil} Beim ersten Test läuft es falsch: ${PB30[p.i].ist}<br><b>a)</b> Tippe die <b>zwei falschen Leitungen</b> an. <b>b)</b> Verbinde den Plan richtig.`,
+    text: (p) => `${PB30[p.i].teil} Beim ersten Test läuft es falsch: ${PB30[p.i].ist}<br><b>a)</b> Tippe die <b>zwei falschen Leitungen</b> an.<br><b>b)</b> Verbinde den Plan richtig.`,
     asks: () => [
       {
         kind: 'fehlerbild', k: 'Zwei falsche Leitungen antippen', basis: () => planBild(stempelF, 'Falscher Plan'),
@@ -258,9 +267,9 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ aus: Math.random() < 0.5, o: mische(4) }),
     draw: (p) => planBild(drosselF(p.aus), 'Falscher Plan'),
     text: (p) => (p.aus
-      ? 'Ein Zylinder schiebt Gläser auf ein Förderband. Er soll <b>langsam ausfahren und schnell einfahren</b>. Die <b>Abluft</b> soll gedrosselt sein. Beim Test schiesst er aber hinaus, die Gläser fallen um. Zurück fährt er ganz langsam.'
-      : 'Ein Zylinder hebt eine Abdeckhaube an. Ausgefahren ist sie offen. Er soll <b>schnell ausfahren und langsam einfahren</b>. Die <b>Abluft</b> soll gedrosselt sein. Beim Test geht die Haube aber langsam auf und fällt dann hart zu.')
-      + '<br><b>a)</b> Welche Luft drosselt –RZ1 im falschen Plan? <b>b)</b> Baue –RZ1 richtig herum ein und verbinde den Plan.',
+      ? 'Ein Zylinder schiebt Gläser auf ein Förderband. Er ist ausgefahren, solange du den Hebel –SJ1 ziehst. Er soll <b>langsam ausfahren und schnell einfahren</b>. Die <b>Abluft</b> soll gedrosselt sein. Beim Test schiesst er aber hinaus, die Gläser fallen um. Zurück fährt er ganz langsam.'
+      : 'Ein Zylinder hebt eine Abdeckhaube an. Sie ist offen (Zylinder ausgefahren), solange du den Hebel –SJ1 ziehst. Er soll <b>schnell ausfahren und langsam einfahren</b>. Die <b>Abluft</b> soll gedrosselt sein. Beim Test geht die Haube aber langsam auf und fällt dann hart zu.')
+      + '<br><b>a)</b> Welche Luft drosselt –RZ1 im falschen Plan?<br><b>b)</b> Baue –RZ1 richtig herum ein und verbinde den Plan.',
     asks: (p) => {
       const t = ['die Zuluft beim Ausfahren', 'die Abluft beim Ausfahren', 'die Zuluft beim Einfahren', 'die Abluft beim Einfahren'];
       const seite = p.aus ? 'Stangenseite' : 'Kolbenseite';
@@ -286,9 +295,9 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ v: pick(['gitter', 'reihe', 'oder'] as const) }),
     draw: (p) => planBild(verknF(p.v), 'Falscher Plan'),
     text: (p) => (p.v === 'oder'
-      ? 'Ein Tor soll aufgehen, wenn jemand innen auf –SJ1 <b>oder</b> aussen auf –SJ2 drückt. Beim Test bleibt es zu, wenn nur eine Person drückt.'
-      : 'Eine Presse darf nur schliessen, wenn das <b>Schutzgitter zu</b> ist (Rolle –BG1 betätigt) <b>und</b> das Pedal –SJ1 getreten wird. Warnung: Beim Test schliesst sie auch bei offenem Gitter.')
-      + `<br><b>a)</b> Zwei Ventile geben 4 Fälle: keines, nur das erste, nur das zweite, beide betätigt. In wie vielen Fällen fährt der Zylinder aus? <b>b)</b> ${p.v === 'reihe' ? 'Im Lager liegt kein Zweidruckventil. Repariere den Plan <b>ohne –KH1</b>.' : 'Wähle das richtige Bauteil und verbinde den Plan.'}`,
+      ? 'Ein Tor soll aufgehen, wenn jemand innen auf –SJ1 <b>oder</b> aussen auf –SJ2 drückt. Lassen alle los, geht es wieder zu. Beim Test bleibt es zu, wenn nur eine Person drückt.'
+      : 'Eine Presse darf nur schliessen, wenn das <b>Schutzgitter zu</b> ist (Rolle –BG1 betätigt) <b>und</b> das Pedal –SJ1 getreten wird. Sonst geht sie auf. Warnung: Beim Test schliesst sie auch bei offenem Gitter.')
+      + `<br><b>a)</b> Zwei Ventile geben 4 Fälle: keines, nur das erste, nur das zweite, beide betätigt. In wie vielen Fällen fährt der Zylinder aus?<br><b>b)</b> ${p.v === 'reihe' ? 'Im Lager liegt kein Zweidruckventil. Repariere den Plan <b>ohne –KH1</b>.' : 'Wähle das richtige Bauteil und verbinde den Plan.'}`,
     asks: (p) => [
       { k: 'Falscher Plan: fährt aus in', unit: 'Fällen', v: p.v === 'oder' ? 1 : 3, exakt: true, d: 0 },
       { k: 'Gewünscht: fährt aus in', unit: 'Fällen', v: p.v === 'oder' ? 3 : 1, exakt: true, d: 0 },
@@ -304,7 +313,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb33', karte: 'fehler', stufe: 3, familie: 'fehler', src: 'nach Fachkunde Metall S. 565',
     title: 'Es zischt, und nichts bewegt sich',
     gen: () => ({ s: pick([1, 2] as const), o: mische(4) }),
-    text: (p) => `Eine Lüftungsklappe soll offen sein, solange jemand den Hebel –SJ1 <b>oder</b> den Hebel –SJ2 zieht. Dein Kollege hat die zwei Signalleitungen einfach zusammengeschlossen. Du ziehst –SJ${p.s}: Es zischt laut, die Klappe öffnet nicht.<br><b>a)</b> Tippe die Stelle an, an der die Luft ins Freie strömt. <b>b)</b> Warum? <b>c)</b> Setze –KH1 ein und verbinde den Plan.`,
+    text: (p) => `Eine Lüftungsklappe soll offen sein, solange jemand den Hebel –SJ1 <b>oder</b> den Hebel –SJ2 zieht. Dein Kollege hat die zwei Signalleitungen einfach zusammengeschlossen. Du ziehst –SJ${p.s}: Es zischt laut, die Klappe öffnet nicht.<br><b>a)</b> Tippe die Stelle an, an der die Luft ins Freie strömt.<br><b>b)</b> Warum?<br><b>c)</b> Setze –KH1 ein und verbinde den Plan.`,
     asks: (p) => {
       const stelle = (id: string, name: string, x: number, y: number, r: Partial<TippStelle>): TippStelle => ({ id, name, x, y, r: 22, msg: '', ...r });
       const leck = (n: 1 | 2): Partial<TippStelle> => (p.s === n
@@ -312,7 +321,7 @@ export const AUFGABEN: Task[] = [
         : { fehler: true, msg: `–SJ${n} ist in Ruhe: 2 ist mit 3 verbunden. Die Luft von –SJ${p.s} strömt hier ins Freie.` });
       return [
         {
-          kind: 'fehlerbild', k: `–SJ${p.s} gezogen: Wo zischt es?`, basis: () => zustandsbild(klappeF, [{ druecke: [`–SJ${p.s}`] }], { titel: `Falscher Plan, –SJ${p.s} betätigt`, ohneFarbe: true }),
+          kind: 'fehlerbild', k: `–SJ${p.s} gezogen: Wo zischt es?`, basis: () => klappeBild(p.s),
           stellen: [
             stelle('s1', 'Entlüftung 3 von –SJ1', 145, 438, leck(1)),
             stelle('s2', 'Entlüftung 3 von –SJ2', 325, 438, leck(2)),
@@ -338,7 +347,7 @@ export const AUFGABEN: Task[] = [
     title: 'Start gedrückt, nichts passiert',
     gen: () => ({ i: pick([0, 1]), o: mische(4) }),
     draw: () => zustandsbild(magazinF, [], { titel: 'Falscher Plan in Grundstellung', ohneFarbe: true }),
-    text: (p) => `${PB34[p.i].was} Ein kurzer Druck auf –SJ1 soll genügen: ausfahren, dann selbständig wieder einfahren. Starten darf er nur aus der eingefahrenen Stellung. ${PB34[p.i].nix} Druckluft ist da, alle Ventile sind in Ordnung.<br>Im Bild ist der Zylinder eingefahren, die Rolle –BG1 ist betätigt. <b>a)</b> Welche Signale stehen an –QM1 an, während du drückst? <b>b)</b> Verbinde den Plan richtig.`,
+    text: (p) => `${PB34[p.i].was} Ein kurzer Druck auf –SJ1 soll genügen: ausfahren, dann selbständig wieder einfahren. Starten darf er nur aus der eingefahrenen Stellung. ${PB34[p.i].nix} Druckluft ist da, alle Ventile sind in Ordnung.<br>Das Bild zeigt die Grundstellung. Der Doppelpfeil ⇑ bei –BG1 heisst: Dieses Ventil ist schon betätigt, denn der Zylinder ist eingefahren.<br><b>a)</b> Welche Signale stehen an –QM1 an, während du drückst?<br><b>b)</b> Verbinde den Plan richtig.`,
     asks: (p) => [
       wahl('An –QM1 steht an', p.o, 'nur Signal 12', [
         ['nur Signal 14', 'Für 14 braucht –KH1 zwei Signale. Im falschen Plan fehlt das Signal von –BG2, denn der Zylinder ist eingefahren.'],
@@ -347,7 +356,7 @@ export const AUFGABEN: Task[] = [
       ]),
       schaltplan({ ...magazin, k: 'Plan richtig verbinden' }),
     ],
-    tipps: () => ['Welche Endlage ist betätigt, wenn der Zylinder eingefahren ist? Verfolge die Luft von dort.', 'Signal 14 zum Ausfahren: Start UND Zylinder eingefahren.', 'Signal 12 zum Einfahren: Zylinder ganz ausgefahren.'],
+    tipps: () => ['Der Doppelpfeil zeigt dir, welche Endlage jetzt schon Luft gibt. Verfolge diese Luft bis zum Ende der Leitung.', 'Signal 14 zum Ausfahren: Start UND Zylinder eingefahren.', 'Signal 12 zum Einfahren: Zylinder ganz ausgefahren.'],
     loesung: () => ['Eingefahren ist –BG1 betätigt. Im falschen Plan führt –BG1 auf 12: Das Signal «Einfahren» steht dauernd an.', 'Für 14 wartet –KH1 auf –BG2. Diese Endlage wird erst vorne betätigt. Der Zylinder kommt nie dorthin.', 'Die Leitungen der Endlagen –BG1 und –BG2 sind vertauscht.', 'Richtig: –SJ1 und –BG1 über –KH1 auf 14, –BG2 auf 12.'],
     loesungsbild: () => zustandsbild(magazin, [], { titel: 'Repariert, Grundstellung: orange = unter Druck' }),
   }),
@@ -356,21 +365,21 @@ export const AUFGABEN: Task[] = [
     title: 'Das Impulsventil schaltet nicht um',
     gen: () => ({ dauer: pick([12, 14] as const), o1: mische(4), o2: mische(4) }),
     draw: (p) => planBild(spannerF(p.dauer), 'Falscher Plan'),
-    text: (p) => 'Ein Zylinder spannt Werkstücke. Ein kurzer Druck auf –SJ1 soll spannen (ausfahren), ein kurzer Druck auf –SJ2 soll lösen (einfahren). Am Anfang ist der Spanner gelöst. '
+    text: (p) => 'Ein Zylinder spannt Werkstücke. Ein kurzer Druck auf –SJ1 soll spannen (ausfahren), ein kurzer Druck auf –SJ2 soll lösen (einfahren). Nach dem Loslassen bleibt er, wie er ist. Am Anfang ist der Spanner gelöst. '
       + (p.dauer === 12 ? 'Beim Test drückst du –SJ1, der Zylinder bleibt aber eingefahren.' : 'Beim Test spannt der Zylinder von selbst, sobald die Druckluft offen ist. Du drückst –SJ2, er bleibt aber ausgefahren.')
-      + `<br><b>a)</b> Welche Signale stehen an –QM1 an, während du –SJ${p.dauer === 12 ? 1 : 2} drückst? <b>b)</b> Was macht das Impulsventil dabei? <b>c)</b> Wähle das richtige Ventil und verbinde den Plan.`,
+      + `<br><b>a)</b> Welche Signale stehen an –QM1 an, während du –SJ${p.dauer === 12 ? 1 : 2} drückst?<br><b>b)</b> Was muss sein, damit das Impulsventil umschaltet?<br><b>c)</b> Wähle das richtige Ventil und verbinde den Plan.`,
     asks: (p) => {
-      const n = p.dauer === 12 ? 2 : 1, g = p.dauer === 12 ? 1 : 2;
+      const n = p.dauer === 12 ? 2 : 1, g = p.dauer === 12 ? 1 : 2, neu = p.dauer === 12 ? 14 : 12;
       return [
         wahl('An –QM1 steht an', p.o1, 'Signal 14 und 12', [
           ['nur Signal 14', p.dauer === 12 ? `14 stimmt. Schau aber –SJ${n} an: Ist 1 in Ruhe wirklich gesperrt?` : `–SJ${g} gibt Signal 12. Schau auch –SJ${n} an.`],
           ['nur Signal 12', p.dauer === 12 ? `–SJ${g} gibt Signal 14. Schau auch –SJ${n} an.` : `12 stimmt. Schau aber –SJ${n} an: Ist 1 in Ruhe wirklich gesperrt?`],
           ['kein Signal', `–SJ${g} ist gedrückt und gibt Luft weiter.`],
         ]),
-        wahl('Das Impulsventil', p.o2, 'bleibt in seiner alten Stellung', [
-          ['schaltet auf die neue Stellung', 'Dafür müsste das Gegensignal weg sein.'],
-          ['geht in eine mittlere Stellung', 'Ein 5/2-Wegeventil hat nur zwei Stellungen, keine Mitte.'],
-          ['schaltet dauernd hin und her', 'Beide Signale stehen ruhig an. Es gibt keinen Wechsel.'],
+        wahl('Damit –QM1 umschaltet, muss', p.o2, `Signal ${p.dauer} zuerst weg sein`, [
+          [`Signal ${neu} zuerst weg sein`, `Signal ${neu} soll das Ventil ja umschalten. Es stört nicht, es fehlt nur die Wirkung.`],
+          [`Signal ${neu} länger anstehen`, `Solange auch ${p.dauer} ansteht, drückt auf beiden Seiten gleich viel Luft. Warten ändert daran nichts.`],
+          [`Signal ${p.dauer} länger anstehen`, `Signal ${p.dauer} hält das Ventil fest. Es steht schon dauernd an.`],
         ]),
         schaltplan({ ...spanner(p.dauer), k: 'Plan richtig verbinden' }),
       ];

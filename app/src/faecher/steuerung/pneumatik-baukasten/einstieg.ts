@@ -21,11 +21,11 @@ export const direkt: PlanDef = {
 export const zweiStellen = (und: boolean): PlanDef => ({
   hoehe: 540,
   teile: [
-    { t: 'zyl', n: '–MM1', x: 270, y: 40 },
-    { t: 'ventil', n: '–QM1', x: 270, y: 180, art: '5/2', links: 'pneu', rechts: 'feder' },
-    { t: 'kh', n: '–KH1', x: 190, y: 300, art: 'oder' },
+    { t: 'zyl', n: '–MM1', x: 305, y: 40 },
+    { t: 'ventil', n: '–QM1', x: 300, y: 180, art: '5/2', links: 'pneu', rechts: 'feder' },
+    { t: 'kh', n: '–KH1', x: 215, y: 300, art: 'oder' },
     { t: 'ventil', n: '–SJ1', x: 60, y: 380, art: '3/2', links: 'druckknopf', rechts: 'feder' },
-    { t: 'ventil', n: '–SJ2', x: 280, y: 380, art: '3/2', links: 'druckknopf', rechts: 'feder' },
+    { t: 'ventil', n: '–SJ2', x: 240, y: 380, art: '3/2', links: 'druckknopf', rechts: 'feder' },
     { t: 'quelle', x: 20, x2: 500, y: 490 },
   ],
   fest: ['P > –SJ1.1', 'P > –SJ2.1', 'P > –QM1.1'],

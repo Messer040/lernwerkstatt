@@ -971,6 +971,9 @@ FORMELN['steuerung/grafcet'] = GC.FORMELN;
 FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;
 FORMELN['fertigung/schleifen'] = { sf2: [], sf5: [], sf26: ['t_h = i : n_H · (B : f + 1)'], sf29: ['d_f = D : 3', 'd_f = D : 2'] }; // sf2, sf5: Bezeichnung und Tabelle ablesen, keine Formel
 
+FORMELN['steuerung/elektropneumatik'] = { ep5: [], ep15: [] }; // Klemmen ablesen, Fälle zählen: keine Formel
+FORMELN['steuerung/pneumatik-baukasten'] = { pb32: [] }; // Fälle zählen
+
 // Korrekturen (22.12.): Hier zog die Automatik eine verstümmelte oder unvollständige Formel aus dem Lösungsweg.
 const korrigiert: Record<string, Record<string, string[]>> = {
   'physik/leistung': { p20: ['P = 2 · π · n · M'], p32: ['P = 2 · π · n · M'], p33: ['P = m · g · h : t'], p43: ['M = P : (2 · π · n)'], p44: ['P = 2 · π · n · M'], p48: ['W = m · g · h', 'P = W : t'], p49: ['W = F · s', 'P = F · v'], p50: ['P_C = P_A · η_1 · η_2', 'P_A = P_C : (η_1 · η_2)'] },
