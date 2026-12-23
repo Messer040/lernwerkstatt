@@ -140,7 +140,7 @@ export const VORRICHTUNG_SCHRITTE: SchrittMap = {
       ['Der Stift berührt die Unterkante der Lasche. Bis zur Mitte der Lasche fehlt noch die halbe Höhe.', b({ hervor: true })],
       [`a) Von der Achse nach unten: ${an(q.A)} − ${an(q.h / 2)} − ${an(q.s)} = ${fmt(e, 1)} mm.`, mitZeilen(b(), [`e = ${an(q.A)} − ${an(q.h / 2)} − ${an(q.s)} = ${fmt(e, 1)} mm`])],
       [`b) und c) Stift 0,1 mm höher: ${fmt(e - 0.1, 1)} mm. Stift 0,1 mm tiefer: ${fmt(e + 0.1, 1)} mm. Das Gelenk liegt immer unter der Achse.`, mitZeilen(b(), [`${fmt(e - 0.1, 1)} mm bis ${fmt(e + 0.1, 1)} mm`], { resultat: true })],
-      ['d) Das Werkstück drückt zurück nach rechts. Weil das Gelenk unter der Achse liegt, wird es nach unten auf den Stift gedrückt. Der Hebel hält sich selbst.', b({ ue: 'Druck zurück: Gelenk geht nach unten', hervor: true })],
+      ['d) Das Werkstück drückt zurück nach rechts. Weil das Gelenk unter der Achse liegt, wird es nach unten auf den Stift gedrückt. Der Hebel hält sich selbst.', b({ ue: 'Gelenk drückt nach unten', hervor: true })],
       [`e) Mit 2 mm mehr läge das Gelenk ${fmt(2 - e, 1)} mm über der Achse. Dann drückt die Kraft es nach oben, der Hebel springt auf.`, () => B.spannhebel({ a: 5, ringe: ['P'] })],
       [`Darum steht ${t.stift} in der Gruppenzeichnung: Den Stift presst man erst beim Zusammenbau ein und misst dann seine Höhe.`, hebe(b(), t.stift)],
     ]);

@@ -2,7 +2,7 @@
 // aufgebaut (Griff rechts, Werkstück links). Darstellung nach dem Normen-Auszug 2022, Kap. 8 (Referenz: K1110–K1120):
 // Gruppenzeichnung in der Ansicht mit Teilschnitt an der Bohrbuchse, verdeckte Kanten als Strichlinien, Werkstück als
 // Strich-Zweipunktlinie, Stifte und Schrauben nie längs geschnitten. Alle Masse in mm.
-import { C, LB, blatt, el, line, massH, ref, strichpunkt, txt } from '../../../core/draw/svg';
+import { C, LB, blatt, el, gross, line, massH, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { bezug, indikator, tedMass } from '../../../core/draw/gps';
 import { z } from '../../../core/gps';
 import { ORANGE, marke, mitte, schraffur, verdeckt } from '../zeichnungen-lesen/bilder';
@@ -244,9 +244,9 @@ function kraftfluss(s: S, g: G, a: number, n: number) {
 }
 
 /** Spanner gross: Winkelhebel, Lasche, Druckbolzen. a = Hebelwinkel. */
-export function spannhebel(o: { a?: number; arm?: string; kraft?: string[]; hub?: boolean; ringe?: ('D' | 'P' | 'G')[] } = {}): S {
-  const s = blatt(o.hub ? 352 : 330, 'Spannhebel mit Lasche und Druckbolzen');
-  const g: G = { x0: 484, y0: 172, k: 3.1 }, a = o.a ?? OFFEN, { P: p, G: q } = lage(a);
+export function spannhebel(o: { a?: number; arm?: string; kraft?: string[]; ringe?: ('D' | 'P' | 'G')[] } = {}): S {
+  const s = blatt(342, 'Spannhebel mit Lasche und Druckbolzen');
+  const g: G = { x0: 484, y0: 184, k: 3.1 }, a = o.a ?? OFFEN, { P: p, G: q } = lage(a);
   anschlag(s, g);
   spanner(s, g, { a, griff: 'bruch', bis: 142 });
   support(s, g, 142);
@@ -256,8 +256,8 @@ export function spannhebel(o: { a?: number; arm?: string; kraft?: string[]; hub?
     const t = -(p[0] * Math.cos(wl) + p[1] * Math.sin(wl)), f: P = [p[0] + t * Math.cos(wl), p[1] + t * Math.sin(wl)];
     line(s, X(g, f[0] - 9 * Math.cos(wl)), Y(g, f[1] - 9 * Math.sin(wl)), X(g, q[0] + 8 * Math.cos(wl)), Y(g, q[1] + 8 * Math.sin(wl)), { stroke: C.F, 'stroke-width': 1.6, 'stroke-dasharray': '9 5' });
     line(s, X(g, 0), Y(g, 0), X(g, f[0]), Y(g, f[1]), { stroke: C.L, 'stroke-width': 3, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-    txt(s, 580, 206, o.arm, { 'font-size': 21, fill: C.L, 'font-weight': 700, 'text-anchor': 'middle' });
-    line(s, 530, 199, X(g, f[0] / 2) + 3, Y(g, f[1] / 2) + 2, { stroke: C.L });
+    txt(s, 638, 221, o.arm, { 'font-size': 18, fill: C.L, 'font-weight': 700, 'text-anchor': 'end' });
+    line(s, 528, 208, X(g, f[0] / 2) + 3, Y(g, f[1] / 2) + 2, { stroke: C.L });
   }
   if (o.kraft) {
     line(s, X(g, p[0]), Y(g, p[1]), X(g, p[0] + 0.7 * (q[0] - p[0])), Y(g, p[1] + 0.7 * (q[1] - p[1])), { stroke: C.F, 'stroke-width': 4.5, 'marker-end': ref(s, 'F') });
@@ -366,7 +366,7 @@ export function anschlagBild(o: { stift?: string; achse?: string; hoehe?: string
   }
   if (o.ue) txt(s, 78, 34, o.ue, { 'font-size': 19, fill: C.F, 'font-weight': 600 });
   if (o.hervor) s.append(el('ellipse', { cx: X(g, 25), cy: yt, rx: 34, ry: 18, fill: 'none', stroke: ORANGE, 'stroke-width': 3.5 }));
-  return s;
+  return gross(s, 17.5);
 }
 
 /** Bohrbuchsenträger mit den Massen, die erst nach dem Zusammenbau geprüft werden. */

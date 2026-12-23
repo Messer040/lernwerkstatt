@@ -157,6 +157,7 @@ const mzb3 = task({
   ],
   tipps: () => ['Normteile tragen eine Bezeichnung mit ISO oder DIN.', 'Eine Position kann mehrere Stück haben.', 'Lies die Stückliste von unten nach oben, Pos. 1 steht zuunterst.'],
   loesung: (p) => [
+    'Formel ohne Zahlen: Stückzahl = Summe aller Mengen der passenden Positionen',
     'a) Pos. 1 bis 7 haben keine Normnummer. Das sind 7 Eigenteile, also 7 Einzelteilzeichnungen.',
     p.z === 'stifte' ? 'b) Pos. 11 bis 14 je 1 Stück, Pos. 15 2 Stück: 4 + 2 = 6 Zylinderstifte.' : 'b) Pos. 8, 11, 12, 13, 14, 16 je 1 Stück, Pos. 9, 10, 15 je 2 Stück: 6 + 6 = 12 Normteile.',
     'c) Die Normnummer (ISO oder DIN) macht das Teil eindeutig. Man bestellt es mit dieser Bezeichnung.',
@@ -193,6 +194,7 @@ const mzb4 = task({
   fehler: (p) => { const s = STIFTE[p.v as StiftId]; return [{ ask: 2, v: s.L - s.b, msg: 'Das ist der Überstand beider Seiten zusammen. Teile durch 2.' }]; },
   tipps: () => ['Zähle alle Breiten zusammen, durch die der Stift geht.', 'Der Stift steht beidseitig wenig vor. Darum ist er etwas länger als die Teile.', 'Überstand = (Stiftlänge − Breite) : 2'],
   loesung: (p) => { const v = p.v as StiftId, s = STIFTE[v]; return [
+    'Formel ohne Zahlen: Überstand = (Stiftlänge − Breite) : 2',
     `a) ${s.rech} mm`, `b) Der Stift muss etwas länger als ${s.b} mm sein: ⌀${s.d} × ${s.L}, Pos. ${POS[v]}.`, `c) (${s.L} − ${s.b}) : 2 = ${fmt((s.L - s.b) / 2, 1)} mm auf jeder Seite.`,
   ]; },
   loesungsbild: () => B.schnittGelenk({ nummern: SID, texte: ['11', '12', '13'] }),
@@ -410,6 +412,7 @@ const mzb11 = task({
   fehler: (p) => { const q = p.q as (typeof ANSCHLAG)[number]; return [{ ask: 0, v: +(q.A - q.s).toFixed(1), msg: 'Ziehe noch die halbe Laschenhöhe ab. Der Stift berührt die Unterkante, nicht die Mitte.' }]; },
   tipps: () => ['Rechne von der Achse nach unten: Achshöhe − halbe Laschenhöhe − Stifthöhe.', 'Höchster Stift gibt den kleinsten Wert.', 'Die Lasche drückt in ihrer Richtung. Zeigt der Druck das Gelenk nach oben oder nach unten?'],
   loesung: (p) => { const q = p.q as (typeof ANSCHLAG)[number], e = q.A - q.h / 2 - q.s; return [
+    'Formel ohne Zahlen: e = Achshöhe − Laschenhöhe : 2 − Stifthöhe',
     `a) e = ${an(q.A)} − ${an(q.h)} : 2 − ${an(q.s)} = ${fmt(e, 1)} mm`, `b) Stift am höchsten: ${an(q.A)} − ${an(q.h / 2)} − ${fmt(q.s + 0.1, 1)} = ${fmt(e - 0.1, 1)} mm`,
     `c) Stift am tiefsten: ${an(q.A)} − ${an(q.h / 2)} − ${fmt(q.s - 0.1, 1)} = ${fmt(e + 0.1, 1)} mm`,
     'd) Das Gelenk ist über den Totpunkt hinaus. Die Kraft vom Werkstück drückt es gegen den Stift. Die Vorrichtung hält sich selbst.',
@@ -479,6 +482,7 @@ const mzb13 = task({
   ],
   tipps: () => ['Die Lasche hängt an zwei Stiften.', 'P9 gibt Übermass, E7 gibt Spiel.', 'Vergleiche Bolzenlänge und freien Weg auf beiden Seiten.'],
   loesung: () => [
+    'Formel ohne Zahlen: fehlender Weg = Bolzenlänge − freier Weg',
     'a) Stift 12 verbindet die Lasche mit dem Winkelhebel, Stift 13 mit dem Druckbolzen. Beide müssen raus.', 'b) Lasche P9 mit Stift m6: Übermass. Man treibt die Stifte mit einem Durchtreiber aus.',
     `c) ${DEMO.bolzen} − ${DEMO.frei} = ${DEMO.bolzen - DEMO.frei} mm zu lang.`, `d) Nach rechts: Zwischen den Lageraugen sind ${DEMO.augen} mm frei, der Bolzen hat ⌀20.`,
     'e) Zuerst Einstellschraube (7) und Rändelmutter (8) abschrauben. Dann Stift 11 und 13 austreiben und den Winkelhebel mit der Lasche herausheben.',
