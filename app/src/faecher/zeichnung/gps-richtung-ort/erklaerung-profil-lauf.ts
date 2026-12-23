@@ -63,12 +63,13 @@ const L8 = [
 ];
 
 // ---------- ro9: Formen der Planfläche ----------
-const kegel = (): Bild => paar({ t: 'kegelig', gut: true, z: (s) => flaeche(s, 0) }, { t: 'schief', gut: false, z: (s) => flaeche(s, 1) }, 200);
-function flaeche(s: S, schief: number) {
-  poly(s, [[20, 80], [120, 80], [120, 120], [20, 120]]); poly(s, schief ? [[120, 20], [150, 20], [184, 180], [120, 180]] : [[120, 20], [150, 20], [178, 100], [150, 180], [120, 180]]);
+/** hohl = Anzeige wird nach innen kleiner, die Fläche weicht von der Uhr zurück. */
+const kegel = (hohl: boolean): Bild => paar({ t: hohl ? 'kegelig, innen tiefer' : 'kegelig, innen höher', gut: true, z: (s) => flaeche(s, false, hohl) }, { t: 'schief', gut: false, z: (s) => flaeche(s, true) }, 200);
+function flaeche(s: S, schief: boolean, hohl = false) {
+  poly(s, [[20, 80], [120, 80], [120, 120], [20, 120]]); poly(s, schief ? [[120, 20], [150, 20], [184, 180], [120, 180]] : hohl ? [[120, 20], [178, 20], [150, 100], [178, 180], [120, 180]] : [[120, 20], [150, 20], [178, 100], [150, 180], [120, 180]]);
   bezugL(s, 6, 100, 290, 100);
-  for (const [y, x] of schief ? [[36, 154], [164, 180]] : [[36, 156], [164, 156]]) kr(s, x, y, 5, { fill: C.L, stroke: C.L });
-  t(s, 196, 34, schief ? 'ein Radius:' : 'ein Radius:', { 'font-size': 18, fill: C.L }); t(s, 196, 58, schief ? 'ungleich' : 'gleich', { 'font-size': 18, fill: C.L });
+  for (const [y, x] of schief ? [[36, 154], [164, 180]] : hohl ? [[36, 172], [164, 172]] : [[36, 156], [164, 156]]) kr(s, x, y, 5, { fill: C.L, stroke: C.L });
+  t(s, 196, 34, 'ein Radius:', { 'font-size': 18, fill: C.L }); t(s, 196, 58, schief ? 'ungleich' : 'gleich', { 'font-size': 18, fill: C.L });
 }
 
 // ---------- ro10 ----------
@@ -151,7 +152,7 @@ export const PROFIL_LAUF: SchrittMap = {
       [`Die Welle dreht um die ${r('gemeinsame Achse A-B')}. ${L.ax ? 'Die Uhr steht längs zur Achse auf der Planfläche: axial.' : 'Die Uhr steht quer zur Achse auf dem Mantel: radial.'} ${L.ges ? 'Der grüne Pfeil zeigt: Sie fährt mit.' : 'Sie fährt nicht mit.'}`, uhrAn(L.ax, L.ges)],
       [`a) ${L.ges ? 'Mitfahren heisst Gesamtlauf, Symbol mit zwei Pfeilen' : 'Stehen bleiben heisst Einfacher Lauf, Symbol mit einem Pfeil'}. Rahmen: <b>${L.ges ? 'Gesamtlauf' : 'Einfacher Lauf'} | ${p.t} | A-B</b>. Nie mit ⌀, denn toleriert ist eine Fläche.`, () => B.bundwelle({ axial: L.ax, zeilen: zl })],
       [`b) Beides zusammen gibt den Namen: <b>${L.n}</b>. Im Rahmen steht ${L.ax ? '«axial»' : '«radial»'} nicht. Das zeigt nur der Pfeil am Teil.`, ring(() => B.bundwelle({ axial: L.ax, zeilen: zl }), L.ax ? 296 : 336, L.ax ? 140 : 108, 26)],
-      [`c) ${L.satz} Die Zone: <b>${L.zone(p.t)}</b>.`, tausche(zonenBild(L.art, { w: p.v === 0 ? 't' : p.t }), [alt, `${alt}-B`])],
+      [`c) ${L.satz} Die Zone: <b>${L.zone(p.t)}</b>.`, tausche(zonenBild(L.art, { w: p.v === 0 ? 't' : p.t, links: L.ax }), [alt, `${alt}-B`])],
       [L.nah, uhrAn(L.ax, !L.ges)],
       ['d) A-B in einem Feld: beide Sitze bilden eine Achse. A | B in zwei Feldern ist eine Rangordnung: <b>A ist Primärbezug, B richtet nur noch den Rest aus.</b>', rahmenListe([zl, 'eine gemeinsame Achse', true], [[z(L.sym, p.t, ['A', 'B'])], 'zuerst A, dann B', false])],
     ]);
@@ -169,7 +170,7 @@ export const PROFIL_LAUF: SchrittMap = {
       [`d) Beim Einfachen Lauf bekommt jede Stelle ihre eigene Zone: ${h2(e)} mm ${ge ? '≤' : '>'} ${h2(p.te)} mm. Urteil: ${ja(ge)}.`, messBild(p.w.map((x, k) => ({ n: `Stelle ${k + 1}`, w: x, st: st3, tol: p.te, gut: S0[k] <= p.te, fuss: `${h2(S0[k])} mm` })), { tolText: `eigene Zone je ${h2(p.te)} mm` })],
       [`e) Beim Gesamtlauf teilen sich alle Stellen eine Zone: ${h2(g)} mm ${gg ? '≤' : '>'} ${h2(p.tg)} mm. Urteil: ${ja(gg)}.`, messBild(p.w.map((x, k) => ({ n: `Stelle ${k + 1}`, w: x, st: st3, tol: p.tg, ab: mn })), { tolText: `eine Zone für alle: ${h2(p.tg)} mm` })],
       [`Kontrolle: Der Gesamtlauf kann nie kleiner sein als der Einfache Lauf. ${h2(g)} ≥ ${h2(e)} mm: Das stimmt.`, kasten(messBild(p.w.map((x, k) => ({ n: `Stelle ${k + 1}`, w: x, st: st3, tol: g, ab: mn, f: true }))), [216 - 208 + i * 208, 34, 208, 220])],
-      [`f) Mittelwerte von aussen nach innen: ${mit.join(' · ')} mm. Jeder Kreis läuft ruhig, liegt aber anders tief. <b>Sie ist leicht kegelig.</b> Eine schiefe Fläche schlägt auf jedem Kreis aus.`, kegel()],
+      [`f) Mittelwerte von aussen nach innen: ${mit.join(' · ')} mm. Jeder Kreis läuft ruhig, liegt aber anders tief. <b>Sie ist leicht kegelig.</b> Eine schiefe Fläche schlägt auf jedem Kreis aus.`, kegel(p.w[2].reduce((a, c) => a + c, 0) < p.w[0].reduce((a, c) => a + c, 0))],
     ]);
   },
 
@@ -178,12 +179,12 @@ export const PROFIL_LAUF: SchrittMap = {
     const L: Bild = () => B.versatzBild({ ex: p.ex, ey: p.ey, e: um(e), exT: A(p.ex), eyT: A(p.ey) }), dr = (x: string) => eDreieck(A(p.ex), A(p.ey), x, Math.abs(p.ex), Math.abs(p.ey));
     return E([
       [gegGes(`Koaxialität ${v(`⌀${um(p.t)} mm`)} zu A-B, vier Anzeigen am runden Sitz`, 'Versatz in zwei Richtungen, e, Abweichung f, Urteil, Ausschlag'), quer(w)],
-      [`Die Welle dreht um ${r('A-B')}. Ist der Sitz versetzt, zeigt die Uhr auf einer Seite mehr und gegenüber gleich viel weniger. Vergleiche darum Gegenüber.`, quer(w, [0, 2])],
+      [`Die Welle dreht um ${r('A-B')}. Ist der Sitz versetzt, zeigt die Uhr auf einer Seite mehr und gegenüber gleich viel weniger. Vergleiche darum gegenüberliegende Werte.`, quer(w, [0, 2])],
       [`a) 0° gegen 180°: ${eq(`e<sub>x</sub> = (${um(w[0])} − ${n(w[2])}) : 2 = ${um(p.ex)} mm`)} Betrag: ${eq(l(`${A(p.ex)} mm`))}`, mitZeilen(quer(w, [0, 2]), [`e_x = (${um(w[0])} − ${n(w[2])}) : 2 = ${um(p.ex)} mm`], { resultat: true })],
       [`b) 90° gegen 270°: ${eq(`e<sub>y</sub> = (${um(w[1])} − ${n(w[3])}) : 2 = ${um(p.ey)} mm`)} Betrag: ${eq(l(`${A(p.ey)} mm`))}`, mitZeilen(quer(w, [1, 3]), [`e_y = (${um(w[1])} − ${n(w[3])}) : 2 = ${um(p.ey)} mm`], { resultat: true })],
-      ['Die zwei Richtungen stehen rechtwinklig. Der wirkliche Versatz e ist die schräge Seite. So sieht deine Skizze aus, stark vergrössert.', dr('e = ?')],
+      ['Die zwei Richtungen stehen rechtwinklig. Der wirkliche Versatz e ist die schräge Seite. Das Bild zeigt die Beträge, stark vergrössert.', dr('e = ?')],
       [`c) Einsetzen: ${eq(`e = √(${A(p.ex)}² + ${A(p.ey)}²) = ${l(`${um(e)} mm`)}`)}`, mitZeilen(dr(um(e)), [`e = √(${A(p.ex)}² + ${A(p.ey)}²) = ${um(e)} mm`], { resultat: true })],
-      [`d) Die Zone ist ein ${v('Zylinder')} um A-B, also ein Durchmesser. Darum doppelt: ${eq(`f = 2 · ${um(e)} = ${l(`${um(2 * e)} mm`)}`)}`, mitZeilen(koaxZone(e, p.t, { d: true }), [`f = 2 · ${um(e)} = ${um(2 * e)} mm`], { resultat: true })],
+      [`d) Die Zone ist ein ${v('Zylinder')} um A-B. Ihr Mass ist ein Durchmesser, e ist nur ein Radius. Darum doppelt: ${eq(`f = 2 · ${um(e)} = ${l(`${um(2 * e)} mm`)}`)}`, mitZeilen(koaxZone(e, p.t, { d: true }), [`f = 2 · ${um(e)} = ${um(2 * e)} mm`], { resultat: true })],
       [`e) ${um(2 * e)} mm ${gut ? '≤' : '>'} ${um(p.t)} mm. ${gut ? 'Die Achse liegt in der Zone' : 'Die Achse liegt ausserhalb'}: ${ja(gut)}.`, koaxZone(e, p.t, { gut })],
       [`f) Beim Drehen kreist die Achse um A-B. Der Mantel geht um e hoch und um e tief. Ausschlag: ${eq(`2 · ${um(e)} = ${l(`${um(2 * e)} mm`)}`)}`, L],
       [`g) Die vier Werte haben nur ${um(sw)} mm Spannweite. <b>Der höchste Punkt liegt zwischen zwei Messwinkeln.</b> Darum immer eine ganze Umdrehung ablesen.`, kurve(p.ex, p.ey, p.c)],

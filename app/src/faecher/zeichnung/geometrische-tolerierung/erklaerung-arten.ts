@@ -68,7 +68,7 @@ const gest = (zf?: (s: S) => void): Bild => { const b: Bild = () => B.gestell();
 export const ARTEN_SCHRITTE: SchrittMap = {
   t1: (p: { s1: SymId; s2: SymId; f: SymId; fx: SymId[] }) => {
     const b: Bild = () => B.symbolTafel();
-    const grp = (buch: string, k: SymId): [string, Bild] => [`${buch}) <b>${SYMBOLE[k].n}</b>: ${ZONE_SATZ[k]} Also gehört sie zur Gruppe «${KURZ[SYMBOLE[k].art]}».`, zonenBild(k as ZArt)];
+    const grp = (buch: string, k: SymId): [string, Bild] => [`${buch}) <b>${SYMBOLE[k].n}</b>: ${ZONE_SATZ[k]} Das ist die Gruppe <b>${KURZ[SYMBOLE[k].art]}</b>.`, zonenBild(k as ZArt)];
     return E([
       ['Stell dir bei jedem Symbol die Toleranzzone vor. Frage: Liegt sie nur um das Element selbst? Oder richtet sie sich nach einem <b>Bezug</b>?', b],
       [`a) Diese vier begrenzen nur die Form eines einzelnen Elements. Das sind die <b>Formtoleranzen</b>. Ein Bezug steht nie dabei.`, tafel(b, ...vonArt('form'))],

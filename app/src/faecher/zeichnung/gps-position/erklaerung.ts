@@ -137,7 +137,7 @@ export const SCHRITTE: SchrittMap = punkt({
       [`Die Kette beginnt an der ${r('Kante C')}. Zähle die Abstände bis zur orangen Bohrung: einmal ${p.a}, dann ${m}-mal ${p.p}.`, dazu(b, (s) => { bezugL(s, 110, 140, 110, 320, true); dp(s, 110, 386, px(o, m), 386, 'L'); lin(s, px(o, m), 362, px(o, m), 392, { stroke: C.L }); lin(s, 110, 362, 110, 392, { stroke: C.L }); t(s, (110 + px(o, m)) / 2, 380, 'x', { fill: C.L, 'text-anchor': 'middle' }); })],
       [`b) Einsetzen: ${eq(`x = ${p.a} + ${m} · ${p.p} = ${l(`${x} mm`)}`)}`, mitZeilen(strich(b, [px(o, m), py(o) + 30, px(o, m), 350]), [`x = ${p.a} + ${m} · ${p.p} = ${x} mm`], { resultat: true })],
       [`c) Ein Mass im Rechteck sagt nur, wo die Mitte der Zone sitzt. <b>Es hat keine eigene Toleranz.</b> Auch die Allgemeintoleranz gilt nicht.`, hebe(b, String(p.p))],
-      [`d) Setze die Zone genau auf diesen Ort. Das ⌀ vor dem Wert macht sie rund: <b>Zylinder ⌀${h(p.t)} um die Sollage</b>.`, zonenAnLoechern(bezuegeBC(b), o)],
+      [`d) Setze die Zone genau auf diesen Ort. Das ⌀ vor dem Wert macht sie rund: <b>Zylinder ⌀${h(p.t)} um die Sollage</b>. Im Bild ist sie stark vergrössert.`, zonenAnLoechern(bezuegeBC(b), o)],
       ['Die gebohrte Achse darf überall in der Zone liegen. Die Zone wandert nicht mit. Um die Ist-Achse gelegt, wäre jedes Teil gut.', lupe({ w: h(p.t), ist: [0.45, 0.35], n: 'Mitte = Sollort' })],
       [`Kontrolle: Von Bohrung 1 bis ${p.n} sind es ${p.n - 1} Abstände. Die letzte sitzt bei ${p.a} + ${p.n - 1} · ${p.p} = ${p.a + (p.n - 1) * p.p} mm. ${p.frage === p.n ? 'Das ist gerade die gesuchte.' : `Bohrung ${p.frage} liegt davor: ${x} mm passt.`}`, bezuegeBC(b)],
     ]);
@@ -190,7 +190,7 @@ export const SCHRITTE: SchrittMap = punkt({
     const fq = um3(2 * rr(p.grenz)), fg = um3(2 * rr(p.ecke)), X = [20, 50, 80, 110], rest = [0, 1, 2, 3].filter((i) => i !== p.grenz && i !== p.ecke);
     return E([
       [gegGes(`Position ${v(`t = ⌀${T} mm`)}, Soll- und Istwerte von vier Bohrungen`, `f von Bohrung ${p.grenz + 1}, Ausschuss, Grund`), b],
-      [`Um jeden Sollort sitzt ein ${v(`Zylinder ⌀${T}`)}. Sein Radius ist ${H} mm. Die gemessene Achse muss darin liegen.`, zonenAnLoechern(bezuegeBC(b), o)],
+      [`Um jeden Sollort sitzt ein ${v(`Zylinder ⌀${T}`)}. Sein Radius ist ${H} mm. Die gemessene Achse muss darin liegen. Im Bild ist die Zone stark vergrössert.`, zonenAnLoechern(bezuegeBC(b), o)],
       [`Bohrung ${p.grenz + 1}, Ist minus Soll: Δx = ${um3(X[p.grenz] * 1000 + q[0])} − ${X[p.grenz]} = ${l(um3(q[0]))} mm. Δy = ${um3(30000 + q[1])} − 30 = ${l(um3(q[1]))} mm.`, L(p.grenz, { dx: um3(q[0]), dy: um3(q[1]) })],
       [`Δx und Δy stehen rechtwinklig. Der direkte Weg ist: ${eq(`r = √(${A(q[0])}² + ${A(q[1])}²) = ${um3(rr(p.grenz))} mm`)} Das ist ein Radius. t ist ein Durchmesser. Darum nimmst du 2 · r.`, L(p.grenz, { dx: um3(q[0]), dy: um3(q[1]), r: um3(rr(p.grenz)) })],
       [`a) Einsetzen: ${eq(`f = 2 · ${um3(rr(p.grenz))} = ${l(`${fq} mm`)}`)}`, mitZeilen(L(p.grenz, { r: um3(rr(p.grenz)) }), [`f = 2 · ${um3(rr(p.grenz))} = ${fq} mm`], { resultat: true })],
@@ -222,7 +222,7 @@ export const SCHRITTE: SchrittMap = punkt({
     return E([
       [gegGes(`${l(`D<sub>LK</sub> = ⌀${p.lk} mm`)}, n = ${p.n} Bohrungen, Position ${v(`⌀${p.t} ${p.mod}`)} zu A`, `Abstand zu A, Sehne s, Bedeutung von ${p.mod}, was frei bleibt`), b],
       [`a) Alle Sollorte liegen auf dem Lochkreis um die ${r('Achse A')}. Bis zu A ist es der Radius: ${eq(`${p.lk} : 2 = ${l(`${R} mm`)}`)}`, mitZeilen(kranz(p.n, { strahl: `Radius = ${R} mm` }), [`${p.lk} : 2 = ${R} mm`], { resultat: true })],
-      [`Zwei Nachbarn und A bilden ein Dreieck. Oben ist der Winkel 360° : ${p.n} = ${360 / p.n}°. Halbiere es: Dann hast du ein rechtwinkliges Dreieck mit ${hw}°.`, kranz(p.n, { sehne: 'blau: Sehne s' })],
+      [`Zwei Nachbarn und A bilden ein Dreieck. Der Winkel bei A ist 360° : ${p.n} = ${360 / p.n}°. Halbiere das Dreieck. Dann hast du ein rechtwinkliges Dreieck mit ${hw}°.`, kranz(p.n, { sehne: 'blau: Sehne s' })],
       [`b) Einsetzen: ${eq(`s = ${p.lk} · sin ${hw}° = ${l(`${s2} mm`)}`)}`, mitZeilen(kranz(p.n, { sehne: `s = ${s2} mm` }), [`s = ${p.lk} · sin ${hw}° = ${s2} mm`], { resultat: true })],
       [`Kontrolle: ${p.n === 6 ? `Bei 6 Bohrungen ist die Sehne genau so lang wie der Radius: ${R} mm. Stimmt.` : `Der Bogen zwischen zwei Bohrungen ist ${fmt((p.lk * Math.PI) / p.n, 1)} mm lang. Die gerade Sehne muss kürzer sein: ${s2} mm passt.`}`, kranz(p.n, { sehne: `s = ${s2} mm` })],
       cz ? ['c) CZ macht aus allen Zonen eine starre Gruppe. Fest sind <b>Abstand zu A und Winkel zueinander</b>.', legende(kranz(p.n, { winkel: true }), 'CZ: starre Gruppe')]
@@ -241,7 +241,7 @@ export const SCHRITTE: SchrittMap = punkt({
         [`Das steht so in <b>Indikator ${p.reihe.indexOf(i) + 1}</b>. ${V9[i].falle}`, kast(i)],
       ]),
       [`Kontrolle: Übrig bleibt Indikator ${p.reihe.indexOf(rest) + 1}. ${['Er bindet jede Bohrung an A, B und C.', 'Er hält eine Gruppe mittig zu A.', 'Er gibt nur den Abstand zu A.', 'Er hält die Bohrungen nur zueinander.'][rest]} Das hat keine der drei Funktionen verlangt.`, kast(rest)],
-      ['d) Achse im Zylinder heisst ⌀. Zuerst A, dann B, dann C. Also <b>Position | ⌀0,1 | A | B | C</b>.', rahmenListe([[z('position', '0,1', ['A', 'B', 'C'], { zone: '⌀' })], 'A primär, B, C', true])],
+      ['d) Achse im Zylinder heisst ⌀. Zuerst A, dann B, dann C. Also <b>Position | ⌀0,1 | A | B | C</b>.', rahmenListe([[z('position', '0,1', ['A', 'B', 'C'], { zone: '⌀' })], 'zuerst A, dann B, dann C', true])],
     ]);
   },
 

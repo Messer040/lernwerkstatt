@@ -9,6 +9,7 @@ import { hs } from '../gps-werkstatt/aufgaben';
 import { ERSATZ, ersatzTabelle, symbolTafel } from './bilder';
 import * as P from './pruefbilder';
 import { ZONE_SATZ, tafel } from './erklaerung-arten';
+import { minus } from './erklaerung-pruefen';
 import { bezugL, bild, dp, dreieck, einPfeil, feld, haken, kasten, kr, lin, liste, messBild, paar, poly, profil, ringZone, t, zonenBild, type S, type ZArt } from './erklaerung-bilder';
 
 const mm = (h: number) => fmt(h / 100, 3);
@@ -144,10 +145,10 @@ export const VERFAHREN: SchrittMap = {
     const f = mx(p.bow), S0 = sp(p.w), D = (o?: { a: number; b: number; f: number }): Bild => () => P.geradheitDiagramm(p.w, o), i = p.bow.indexOf(f), z = { a: p.w[0], b: p.s, f };
     return E([
       [gegGes(`${v(`${tk('G')} = ${mm(p.tol)} mm`)}, fünf Anzeigen`, `Spannweite, ${fk('G')} nach der Minimumbedingung, Urteil`), D()],
-      [`a) Die Spannweite misst von ganz unten bis ganz oben: ${eq(`${hs(mx(p.w))} − (${hs(mn(p.w))}) = ${l(`${mm(S0)} mm`)}`)}`, mitZeilen(D({ a: mn(p.w), b: 0, f: S0 }), [`${hs(mx(p.w))} − (${hs(mn(p.w))}) = ${mm(S0)} mm`], { resultat: true })],
+      [`a) Die Spannweite misst von ganz unten bis ganz oben: ${eq(`${hs(mx(p.w))} − ${minus(mn(p.w))} = ${l(`${mm(S0)} mm`)}`)}`, mitZeilen(D({ a: mn(p.w), b: 0, f: S0 }), [`${hs(mx(p.w))} − ${minus(mn(p.w))} = ${mm(S0)} mm`], { resultat: true })],
       ['Diese waagrechte Zone ist unnötig breit. Die Leiste liegt ja schräg auf den Auflagen. Geradheit hat keinen Bezug. Die Zone darf also mitkippen.', D({ a: mn(p.w), b: 0, f: S0 })],
       [`Lege die untere Gerade durch Stelle 1 und Stelle 5. Sie ${p.s > 0 ? 'steigt' : 'fällt'} pro Stelle um ${mm(Math.abs(p.s))} mm. An den Stellen 2 bis 4 liegt sie bei ${[1, 2, 3].map((k) => hs(p.w[0] + p.s * k)).join(', ')} mm.`, D({ ...z, f: 0 })],
-      [`b) Abstände der Punkte zur Geraden: ${p.bow.slice(1, 4).map(mm).join(', ')} mm. Am weitesten weg ist Stelle ${i + 1}: ${l(`${fk('G')} = ${mm(f)} mm`)}.`, mitZeilen(D(z), [`f_G = ${hs(p.w[i])} − (${hs(p.w[i] - f)}) = ${mm(f)} mm`], { resultat: true })],
+      [`b) Abstände der Punkte zur Geraden: ${p.bow.slice(1, 4).map(mm).join(', ')} mm. Am weitesten weg ist Stelle ${i + 1}: ${l(`${fk('G')} = ${mm(f)} mm`)}.`, mitZeilen(D(z), [`f_G = ${hs(p.w[i])} − ${minus(p.w[i] - f)} = ${mm(f)} mm`], { resultat: true })],
       [`c) ${urteilT(f, p.tol)}. ${f <= p.tol ? 'Die Leiste passt in die erlaubte Zone. Sie ist <b>gut</b>.' : 'Die Leiste braucht mehr Platz als erlaubt. Sie ist <b>Ausschuss</b>.'}`, D({ ...z, f: p.tol })],
       [`Kontrolle: Zieh von jeder Anzeige die Gerade ab. Das ist wie Ausrichten. Beide Enden werden 0, der höchste Wert ist ${mm(f)} mm. Gleiches Resultat.`, messBild([{ n: 'Anzeigen ohne Schieflage', w: p.bow, f: true, tol: p.tol }])],
     ]);
@@ -197,7 +198,7 @@ export const VERFAHREN: SchrittMap = {
       [`Die Rundheitszone ist ein Ring aus zwei Kreisen mit gleicher Mitte. ${l(fk('K'))} ist die Breite des Rings, der gerade um das Profil passt.`, ringB(false)],
       [`a) ${grund} In der Liste steht dasselbe.`, p.f === 1 ? dreiPunkt() : hebe(b, p.f ? 'Messplatte' : 'Prisma 90°')],
       [`Suche den höchsten und den tiefsten Wert: A<sub>max</sub> = ${l(hs(mx(p.w)))}, A<sub>min</sub> = ${l(hs(mn(p.w)))} mm.`, messBild([{ w: p.w, f: true, st }])],
-      [`b) Einsetzen: ${eq(`${fk('K')} = (${hs(mx(p.w))} − (${hs(mn(p.w))})) : ${F.k} = ${l(`${mm(f)} mm`)}`)}`, mitZeilen(messBild([{ w: p.w, f: true, st }]), [`f_K = ${mm(A)} : ${F.k} = ${mm(f)} mm`], { resultat: true })],
+      [`b) Einsetzen: ${eq(`${fk('K')} = (${hs(mx(p.w))} − ${minus(mn(p.w))}) : ${F.k} = ${l(`${mm(f)} mm`)}`)}`, mitZeilen(messBild([{ w: p.w, f: true, st }]), [`f_K = ${mm(A)} : ${F.k} = ${mm(f)} mm`], { resultat: true })],
       [`c) ${urteilT(f, p.tol)}. ${f <= p.tol ? 'Das Profil passt in den erlaubten Ring. Die Welle ist <b>gut</b>.' : 'Das Profil braucht einen breiteren Ring als erlaubt. Die Welle ist <b>Ausschuss</b>.'}`, ringB(true)],
       [F.k === 1 ? `Kontrolle rückwärts: ${mm(f)} mm · 1 = ${mm(A)} mm Ausschlag. Stimmt. Auf der Messplatte wäre der Ausschlag doppelt so gross.` : `Kontrolle rückwärts: ${mm(f)} mm · ${F.k} = ${mm(A)} mm Ausschlag. Stimmt. Ohne k hättest du die Welle doppelt so unrund eingeschätzt.`, mitZeilen(b, [`${mm(f)} · ${F.k} = ${mm(A)} mm Ausschlag`])],
     ]);
@@ -210,7 +211,7 @@ export const VERFAHREN: SchrittMap = {
       [gegGes(`${v(`${tk('L')} = ${mm(p.tol)} mm`)} zu A-B, A<sub>max</sub> und A<sub>min</sub> in drei Messebenen`, `${fk('L')} in Ebene ${p.k + 1}, massgebender Wert, Urteil`), b],
       [`Die Zapfen A und B liegen in Prismen. Die Welle dreht so um die ${r('Achse A-B')}, wie später in den Lagern.`, dazu(b, (s) => bezugL(s, 30, 232, 610, 232))],
       [`In jeder Messebene ist die Zone ein ${v('Ring')} um A-B. Der ganze Kreis muss beim Drehen darin bleiben. Jede Ebene zählt für sich.`, dazu(zonenBild('lauf'), (s) => { Array.from(s.querySelectorAll('text')).find((e) => e.textContent === 'Achse A')!.textContent = 'Achse A-B'; })],
-      [`a) Ebene ${p.k + 1}: ${eq(`${fk('L')} = ${hs(hi)} − (${hs(lo)}) = ${l(`${mm(hi - lo)} mm`)}`)}`, mitZeilen(messBild([{ n: `Ebene ${p.k + 1} (Verlauf vereinfacht)`, w: W(p.e[p.k]), f: true, st }]), [`f_L = ${hs(hi)} − (${hs(lo)}) = ${mm(hi - lo)} mm`], { resultat: true })],
+      [`a) Ebene ${p.k + 1}: ${eq(`${fk('L')} = ${hs(hi)} − ${minus(lo)} = ${l(`${mm(hi - lo)} mm`)}`)}`, mitZeilen(messBild([{ n: `Ebene ${p.k + 1} (Verlauf vereinfacht)`, w: W(p.e[p.k]), f: true, st }]), [`f_L = ${hs(hi)} − ${minus(lo)} = ${mm(hi - lo)} mm`], { resultat: true })],
       [`b) Alle drei Ebenen: ${f.map(mm).join(' · ')} mm. Nicht mitteln! Die schlechteste Stelle zählt: ${l(`${mm(m)} mm`)} in Ebene ${i + 1}.`, alle(false)],
       [`c) ${urteilT(m, p.tol)}. ${m <= p.tol ? 'Alle Ebenen bleiben in der Zone. Die Welle ist <b>gut</b>.' : 'Mindestens eine Ebene ragt aus der Zone. Die Welle ist <b>Ausschuss</b>.'}`, alle(true)],
       [`Kontrolle: Zähle rückwärts vom kleinsten Wert in Ebene ${i + 1}: ${hs(p.e[i][0])} + ${mm(m)} = ${hs(p.e[i][1])} mm. Das ist A<sub>max</sub> aus der Tabelle.`, messBild([{ n: `Ebene ${i + 1}`, w: W(p.e[i]), tol: p.tol, f: true, st }])],
@@ -247,7 +248,7 @@ export const VERFAHREN: SchrittMap = {
     const b: Bild = () => P.rundheitsprofil();
     return E([
       [`Im Bild siehst du drei Dinge: das ${v('gemessene Profil')}, einen Kreis aussen und einen Kreis innen. Beide Kreise haben dieselbe Mitte.`, b],
-      [`a) Die zwei Kreise schliessen das Profil ganz ein. Der <b>Abstand der beiden Kreise</b> ist ${fk('K')}. Der Radius ist nur ein Mass.`, dazu(b, (s) => { const q = Array.from(s.querySelectorAll('circle')).slice(0, 2).map((c) => Number(c.getAttribute('r'))), g = Math.PI / 4; dp(s, 224 + q[1] * Math.cos(g) - 10, 184 - q[1] * Math.sin(g) + 10, 224 + q[0] * Math.cos(g) + 10, 184 - q[0] * Math.sin(g) - 10, 'L'); t(s, 330, 90, 'f_K', { fill: C.L, 'font-weight': 700 }); })],
+      [`a) Die zwei Kreise schliessen das Profil ganz ein. Der <b>Abstand der beiden Kreise</b> ist ${fk('K')}. Der Radius sagt nur, wie gross die Welle ist.`, dazu(b, (s) => { const q = Array.from(s.querySelectorAll('circle')).slice(0, 2).map((c) => Number(c.getAttribute('r'))), g = Math.PI / 4; dp(s, 224 + q[1] * Math.cos(g), 184 - q[1] * Math.sin(g), 224 + q[0] * Math.cos(g), 184 - q[0] * Math.sin(g), 'L'); t(s, 340, 76, 'f_K', { fill: C.L, 'font-weight': 700 }); })],
       ['b) Wo liegt die gemeinsame Mitte? Standard ist <b>LSCI: Kreis der kleinsten Quadrate</b>. Er läuft mitten durch das Profil.', ausgleich('lsci')],
       ['c) <b>Es berücksichtigt alle Profilpunkte.</b> Bis 3600 Punkte ziehen am Kreis. Eine einzelne Spitze, etwa ein Staubkorn, verschiebt ihn kaum.', ausgleich('lsci')],
       ['d) <b>Zuerst kippen, dann zentrieren.</b> Kippen verschiebt die Mitte wieder. Wer zuerst zentriert, muss danach nochmals zentrieren.', ausrichten()],
@@ -284,7 +285,7 @@ export const VERFAHREN: SchrittMap = {
     return E([
       [`Frag bei «${z.name}»: Was ist toleriert, Fläche, Mantel oder Achse? Gibt es eine Drehachse?`, b],
       [T[p.i][0], zonenBild(art)],
-      [T[p.i][1], feld(b, zeile(p.i))],
+      [T[p.i][1], kasten(b, zeile(p.i))],
       [`Darum gehört in die Zeile: <b>${L(z.komp)}</b>.`, feld(() => ersatzTabelle(), zeile(p.i))],
       [`«${L(p.falsch[0])}» passt nicht: ${fremd} ${W[fremd]}. In der Fachkunde steht ${fremd} nicht bei ${z.name}.`, feld(() => ersatzTabelle(), zeile(p.i))],
     ]);

@@ -83,7 +83,7 @@ export const RICHTUNG: SchrittMap = {
       [`Der Dorn ist länger als die Bohrung. Auf ${p.LM} mm steigt er um ${um(p.dh)} mm. Auf 80 mm steigt er im gleichen Verhältnis weniger.`, dreieck({ L: `L_M = ${p.LM} mm`, a: '', f: um(p.dh) })],
       [`c) Einsetzen: ${eq(`f = ${um(p.dh)} mm · 80 : ${p.LM} = ${l(`${F} mm`)}`)}`, mitZeilen(dreieck({ L: 'L = 80 mm', a: '', f: F }), [`f = ${um(p.dh)} · 80 : ${p.LM} = ${F} mm`], { resultat: true })],
       [`d) ${F} mm ${gut ? '≤' : '>'} ${T2} mm. ${gut ? 'Die Achse bleibt zwischen den zwei Ebenen' : 'Die Achse stösst aus den zwei Ebenen'}: ${ja(gut)}.`, tausche(zonenBild('parEbene', { w: T2, raus: !gut }), ['Bezug A (Ebene)', 'Bezug B (Unterseite)'])],
-      [`Kontrolle: Pro mm steigt der Dorn ${um(p.dh)} : ${p.LM} mm. Mal 80 gibt wieder ${F} mm. Das ist kleiner als ${um(p.dh)} mm, weil 80 kürzer ist als ${p.LM}.`, bock({ eb: true, ist: Math.min(34, (14 * f) / p.t2) })],
+      [`Kontrolle rückwärts: ${F} mm · ${p.LM} : 80 = ${um(p.dh)} mm. Das ist wieder der Wert am Dorn. f muss kleiner sein, denn die Bohrung ist kürzer als die Messlänge.`, bock({ eb: true, ist: Math.min(34, (14 * f) / p.t2) })],
       ['e) Die Ebenen begrenzen nur die Höhe. Frei bleibt <b>das Schwenken nach vorne oder hinten</b>. Steigen oder Durchbiegen ändert die Höhe und ist begrenzt.', schwenk()],
     ]);
   },
@@ -110,9 +110,9 @@ export const RICHTUNG: SchrittMap = {
       [`Die Zone sind ${v('zwei Ebenen')} unter genau ${p.w}° zu ${r('A')}. Der Winkel im Rechteck ist perfekt. Nur die Fläche darf abweichen, und zwar in mm.`, dazu(zo, (s) => bezugL(s, 110, 280, 530, 280, true))],
       [`a) Der Fehler ist nur der Rest: ${p.m}′. Ein Grad hat 60 Minuten: ${eq(`Δα = ${p.m} : 60 = ${l(`${g}°`)}`)}`, mitZeilen(b, [`Δα = ${p.m}′ : 60 = ${g}°`], { resultat: true })],
       ['Auf der Länge L wird aus dem Winkelfehler eine Abweichung in mm. L liegt am Winkel an, f liegt gegenüber.', dreieck({ L: `L = ${p.L} mm`, a: `${g}°`, f: 'f = ?' })],
-      [`b) Einsetzen: ${eq(`f = ${p.L} mm · tan ${g}° = ${l(`${F} mm`)}`)}`, mitZeilen(dreieck({ L: `L = ${p.L} mm`, a: `${g}°`, f: F }), [`f = ${p.L} · tan ${g}° = ${F} mm`], { resultat: true })],
+      [`b) Einsetzen: ${eq(`f = ${p.L} mm · tan (${p.m}° : 60) = ${l(`${F} mm`)}`)}`, mitZeilen(dreieck({ L: `L = ${p.L} mm`, a: `${g}°`, f: F }), [`f = ${p.L} · tan (${p.m}° : 60) = ${F} mm`], { resultat: true })],
       [`c) ${F} mm ${gut ? '≤' : '>'} ${T} mm. ${gut ? 'Die Fläche hat zwischen den Ebenen Platz' : 'Die Fläche ragt aus der Zone'}: ${ja(gut)}.`, dreieck({ L: `L = ${p.L} mm`, a: '', f: F, zone: `${T} mm`, passt: gut })],
-      [`d) Umgekehrt, f darf höchstens t sein: ${eq(`tan Δα = ${T} : ${p.L}`)} Mit arctan: ${eq(`Δα = ${G}°`)} Mal 60: ${eq(l(`${M}′`))}`, mitZeilen(dreieck({ L: `L = ${p.L} mm`, a: 'Δα', f: T }), [`Δα = arctan(${T} : ${p.L}) = ${G}°`, `${G}° · 60 = ${M}′`], { resultat: true })],
+      [`d) Umgekehrt, f darf höchstens t sein: ${eq(`tan Δα = ${T} : ${p.L}`)} Mit arctan: ${eq(`Δα = ${G}°`)} Mal 60, mit allen Stellen im Rechner: ${eq(l(`${M}′`))}`, mitZeilen(dreieck({ L: `L = ${p.L} mm`, a: 'Δα', f: T }), [`Δα = arctan(${T} : ${p.L}) = ${G}°`, `arctan(${T} : ${p.L}) · 60 = ${M}′`], { resultat: true })],
       [`Kontrolle: Gemessen sind ${p.m}′, erlaubt ${M}′. ${p.m <= zg * 60 ? 'Das ist weniger' : 'Das ist mehr'}. Gleiches Urteil wie in c).`, zo],
       ['e) Doppelte Länge macht aus demselben Winkel doppelt so viele mm. Die Zone bleibt aber gleich breit. Der Winkelfehler darf nur <b>etwa halb so gross</b> sein.', bild(240, 'Gleiche Abweichung auf doppelter Länge', (s) => {
         poly(s, [[60, 90], [300, 90], [300, 40]], { fill: 'none', 'stroke-width': 1.4 }); lin(s, 60, 90, 300, 40, { 'stroke-width': 3.2 }); dp(s, 316, 90, 316, 40); t(s, 328, 72, 't', { fill: C.V }); t(s, 180, 116, 'L', { fill: C.L, 'text-anchor': 'middle' });
@@ -126,7 +126,7 @@ export const RICHTUNG: SchrittMap = {
     return E([
       ['Prüfe den Rahmen Feld für Feld mit dem Text: Welche Zone? Welcher Winkel? Welcher Bezug zuerst, welcher danach?', schraeg(p.w, p.d, falsch)],
       [`Baue die verlangte Zone auf: ein ${v(`Zylinder ⌀${p.t}`)} unter ${p.w}° zur ${r('Unterseite A')}. Die ${r('rechte Seite B')} gibt die Richtung von oben vor.`, schraeg(p.w, p.d, falsch, { zone: true, ab: true })],
-      [`a) Dieses Feld passt nicht dazu. <b>${q.text}</b>`, rf(schraeg(p.w, p.d, falsch), ...q.feld)],
+      [`a) ${q.feld.length > 1 ? 'Diese Felder passen' : 'Dieses Feld passt'} nicht dazu. <b>${q.text}</b>`, rf(schraeg(p.w, p.d, falsch), ...q.feld)],
       [`${q.weil} Richtig: <b>Neigungswinkel | ⌀${p.t} | A | B</b>.`, p.f === 'nurA' ? kompass(false) : rf(schraeg(p.w, p.d, soll, p.f === 'tausch' ? { ab: true } : { zone: true }), ...q.feld)],
       ['b) Der Pfeil gehört in die <b>Verlängerung der Masslinie ⌀</b>. So ist die Achse gemeint. Auf der Bohrungswand meinte er die Wand.', schraeg(p.w, p.d, soll, { setz: true })],
       ['Das Dreieck A sitzt auf der <b>Unterseite</b>, das Dreieck B auf der <b>rechten Seitenfläche</b>. Beide stehen direkt auf der Fläche.', strich(schraeg(p.w, p.d, soll, { setz: true }), [120, 320, 500, 320], [500, 150, 500, 320])],

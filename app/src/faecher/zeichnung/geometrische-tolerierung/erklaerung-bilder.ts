@@ -113,10 +113,18 @@ export const messBild = (rs: Reihe[], o: { tolText?: string; von?: number; bis?:
 });
 
 // ---------- Zonen der Toleranzarten ----------
-export interface ZOpt { /** 1 = Teil und Bezug, 2 = Zone, 3 = Istform in der Zone (Standard) */ st?: 1 | 2 | 3; w?: string; /** falsch = Istform ragt heraus */ raus?: boolean; titel?: string }
+export interface ZOpt { /** 1 = Teil und Bezug, 2 = Zone, 3 = Istform in der Zone (Standard) */ st?: 1 | 2 | 3; w?: string; /** falsch = Istform ragt heraus */ raus?: boolean; titel?: string; /** nur Lauf axial: Planfläche links am Bund (Welle geht rechts weiter) */ links?: boolean }
 export type ZArt = SymId | 'laufAxial' | 'gesamtAxial' | 'parallelAchse' | 'parEbene' | 'senkAchse';
 
 const stirn = (s: S, o: ZOpt, ganz: boolean) => {
+  if (o.links) {
+    poly(s, [[90, 90], [330, 90], [330, 150], [90, 150]]); poly(s, [[400, 90], [540, 90], [540, 150], [400, 150]]); poly(s, [[330, 40], [400, 40], [400, 200], [330, 200]]);
+    bezugL(s, 60, 120, 570, 120); t(s, 70, 80, 'Bezugsachse A', { fill: C.R });
+    for (const [a, b] of ganz ? [[28, 88], [152, 212]] : [[51, 69], [171, 189]]) band(s, 318, a, 318, b, 34);
+    dp(s, 301, 226, 335, 226); t(s, 346, 232, o.w ?? 't');
+    if (ganz) { welle(s, 313, 40, 317, 88, 2); welle(s, 321, 152, 325, 200, 2); } else for (const [y, x] of [[60, 326], [180, 315]]) kr(s, x, y, 6, { fill: C.INK });
+    return;
+  }
   // Welle mit Planfläche rechts
   poly(s, [[90, 90], [400, 90], [400, 150], [90, 150]], { fill: '#eef2f7' });
   poly(s, [[330, 40], [400, 40], [400, 200], [330, 200]]);

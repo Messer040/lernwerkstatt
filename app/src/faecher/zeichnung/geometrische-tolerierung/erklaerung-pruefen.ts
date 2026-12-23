@@ -12,7 +12,9 @@ import { band, bezugL, bild, dp, dreieck, haken, kasten, kr, lin, messBild, poly
 const tt = (h: number) => fmt(h / 100);
 const mx = (w: number[]) => Math.max(...w), mn = (w: number[]) => Math.min(...w), sp = (w: number[]) => mx(w) - mn(w);
 /** «+0,03 − (−0,02)» */
-const diff = (w: number[]) => `${hs(mx(w))} − (${hs(mn(w))})`;
+/** Zahl nach dem Minus: mit Klammer, nur 0,00 ohne. */
+export const minus = (n: number) => (n === 0 ? '0,00' : `(${hs(n)})`);
+const diff = (w: number[]) => `${hs(mx(w))} − ${minus(mn(w))}`;
 const vgl = (a: number, b: number) => `${tt(a)} ${a <= b ? '≤' : '>'} ${tt(b)} mm`;
 const klein = (a: number, b: number) => (a <= b ? '<b>gut</b>' : '<b>Ausschuss</b>');
 const urt = (a: number, b: number) => (a <= b ? '<b>Gut</b>' : '<b>Ausschuss</b>');
@@ -107,7 +109,7 @@ export const PRUEFEN: SchrittMap = {
     return E([
       [gegGes(`Toleranz ${v(`t = ${tt(p.tol)} mm`)}, fünf Anzeigen vor und nach dem Ausrichten`, 'Senkung von Stelle 5, Spannweite vorher, f nachher, Urteil'), b],
       ['Die Geradheit hat keinen Bezug. Ob die Leiste schräg liegt, ist egal. Gefragt ist nur ihre Krümmung.', dazu(b, (s) => band(s, 50, 232, 590, 232, 18))],
-      [`a) Vorher liegt Stelle 5 zu hoch. Sie soll 0,00 zeigen. Also senkst du sie um den ganzen Anzeigewert: ${l(`${tt(vo[4])} mm`)}.`, ring(messBild([{ n: 'vor dem Ausrichten', w: vo }]), 522, Number(messY(vo, 4)), 20)],
+      [`a) Vorher liegt Stelle 5 zu hoch. Sie soll 0,00 zeigen. Also senkst du sie um den ganzen Anzeigewert: ${l(`${tt(vo[4])} mm`)}.`, ring(messBild([{ n: 'vor dem Ausrichten', w: vo }]), 522, Number(messY(vo, 4)) - 12, 34)],
       [`b) Spannweite vorher: ${eq(`${diff(vo)} = ${l(`${tt(sp(vo))} mm`)}`)}`, mitZeilen(messBild([{ n: 'vor dem Ausrichten', w: vo, f: true }]), [`${diff(vo)} = ${tt(sp(vo))} mm`], { resultat: true })],
       ['Jetzt dreht die Stellschraube die Leiste gerade. Beide Enden zeigen 0. Die Gerade durch die Enden liegt parallel zum Tisch.', messBild([{ n: 'nach dem Ausrichten', w: p.r }])],
       [`c) Nun ist jede Anzeige direkt der Abstand zur Geraden. Am weitesten weg ist Stelle ${i + 1}: ${l(`f = ${tt(f)} mm`)}.`, messBild([{ n: 'nach dem Ausrichten', w: p.r, f: true }])],
@@ -124,7 +126,7 @@ export const PRUEFEN: SchrittMap = {
       [`Die Zone sind ${v('zwei Ebenen')} parallel zu ${r('A')}. Ihre Höhe ist frei. Darum darfst du sie vom kleinsten Wert aus anlegen.`, dazu(b, (s) => { band(s, 104, 248, 496, 248, 18); lin(s, 80, 313, 560, 313, { stroke: C.R, 'stroke-width': 5 }); })],
       [`Der Startwert ist der tiefste Punkt. Die Zone beginnt also bei ${hs(p.s)} mm und nicht bei 0.`, messBild([{ w: [p.s], tol: p.tol, st: ['S'] }], { tolText: `Orange = Zone, Breite t = ${tt(p.tol)} mm` })],
       [`a) Obere Grenze der Zone: ${eq(`${hs(p.s)} + ${tt(p.tol)} = ${l(`${hs(g)} mm`)}`)}`, mitZeilen(messBild([{ w: [p.s, g], tol: p.tol, st: ['S', 'höchstens'] }]), [`${hs(p.s)} + ${tt(p.tol)} = ${hs(g)} mm`], { resultat: true })],
-      [`b) Am Ende zeigt die Uhr ${hs(p.r)} mm. Abweichung: ${eq(`${hs(p.r)} − (${hs(p.s)}) = ${l(`${tt(a)} mm`)}`)}`, mitZeilen(messBild([{ w: [p.s, p.r], f: true, st }]), [`f = ${hs(p.r)} − (${hs(p.s)}) = ${tt(a)} mm`], { resultat: true })],
+      [`b) Am Ende zeigt die Uhr ${hs(p.r)} mm. Abweichung: ${eq(`${hs(p.r)} − ${minus(p.s)} = ${l(`${tt(a)} mm`)}`)}`, mitZeilen(messBild([{ w: [p.s, p.r], f: true, st }]), [`f = ${hs(p.r)} − ${minus(p.s)} = ${tt(a)} mm`], { resultat: true })],
       [`c) ${vgl(a, p.tol)}. ${a <= p.tol ? 'Der Endpunkt liegt noch in der Zone. Die Platte ist <b>gut</b>.' : 'Der Endpunkt liegt über der Zone. Die Platte ist <b>Ausschuss</b>.'}`, messBild([{ w: [p.s, p.r], tol: p.tol, f: true, st, gut: a <= p.tol, fuss: `f = ${tt(a)} mm` }])],
       [`Kontrolle mit a): Erlaubt sind höchstens ${hs(g)} mm. Am Ende stehen ${hs(p.r)} mm. ${a <= p.tol ? 'Das ist nicht mehr' : 'Das ist mehr'}. Gleiches Urteil auf zwei Wegen.`, messBild([{ n: `Grenze ${hs(g)}`, w: [p.s, p.r], tol: p.tol, st }])],
     ]);
@@ -134,11 +136,11 @@ export const PRUEFEN: SchrittMap = {
     const b: Bild = () => B.winkelPruefen(tt(p.tol), p.o, 0, true), f = p.o - p.u, w = [p.u, p.o], st = ['unten', 'oben'];
     return E([
       [gegGes(`${v(`t = ${tt(p.tol)} mm`)}, Anzeige unten ${l(`${hs(p.u)} mm`)}, oben ${l(`${hs(p.o)} mm`)}`, 'Fehler des Kollegen, wirkliche Abweichung, Urteil'), b],
-      ['Prüfe zuerst: Wo stand die Uhr auf 0? Unten zeigt sie schon etwas an. Der Nullpunkt liegt also neben der Fläche.', messBild([{ w, st }])],
+      ['Prüfe zuerst: Wo stand die Uhr auf 0? Unten zeigt sie schon etwas an. Auf 0 gestellt wurde sie also woanders.', messBild([{ w, st }])],
       [`a) Der Kollege hat vom Nullpunkt aus gemessen: ${tt(p.o)} mm. Dieser Punkt ist zufällig. <b>Er nimmt den grössten Wert statt der Differenz.</b>`, dazu(messBild([{ w, st }]), (s) => { const y = messY(w, 1), y0 = messY(w, -1); dp(s, 522, y0, 522, y, 'F'); haken(s, 560, (y + y0) / 2, false); })],
       [`b) Es zählt der Abstand vom tiefsten zum höchsten Punkt: ${eq(`f = ${tt(p.o)} − ${tt(p.u)} = ${l(`${tt(f)} mm`)}`)}`, mitZeilen(messBild([{ w, st, f: true }]), [`f = ${tt(p.o)} − ${tt(p.u)} = ${tt(f)} mm`], { resultat: true })],
       [`c) Zone vom tiefsten Punkt aus anlegen: ${vgl(f, p.tol)}. Beide Punkte haben Platz. Der Winkel ist <b>gut</b>.`, messBild([{ w, st, f: true, tol: p.tol, gut: true, fuss: `f = ${tt(f)} mm` }], { tolText: `Orange = Zone, Breite t = ${tt(p.tol)} mm` })],
-      [`Kontrolle: Stell die Uhr unten auf 0. Dann zeigt sie oben ${hs(f)} mm. Jetzt hätte auch der Kollege richtig geurteilt. Halbieren muss man nie: t ist die ganze Zone.`, messBild([{ n: 'Uhr unten auf 0', w: [0, f], st, tol: p.tol }])],
+      [`Kontrolle: Stell die Uhr unten auf 0. Dann zeigt sie oben ${hs(f)} mm. Jetzt hätte auch der Kollege richtig geurteilt. Halbieren wäre hier falsch: t ist die ganze Zone.`, messBild([{ n: 'Uhr unten auf 0', w: [0, f], st, tol: p.tol }])],
     ]);
   },
 
