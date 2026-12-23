@@ -163,18 +163,18 @@ const zl6 = task({
 });
 
 const zl7 = task({
-  id: 'zl7', karte: 'welle', stufe: 2, familie: 'bild', src: 'NA S. 226–227',
+  id: 'zl7', karte: 'welle', stufe: 2, familie: 'bild', src: 'NA 2022 S. 68–69',
   title: 'Einzelheit X: Freistich',
   gen: () => ({ o: reihen(), pap: pick([5, 7.5, 10, 12.5]) }),
   draw: () => B.einzelheitX(),
   text: (p) => `Einzelheit X ist im Massstab 5 : 1 gezeichnet. Auf dem Papier misst du an einer Stelle ${fmt(p.pap, 1)} mm.`,
   asks: (p) => [
-    wahl('a) Was bedeutet 1,2 in «DIN 509-E 1,2 × 0,2»?', p.o[0], 'Einstichradius r', [['Einstichtiefe t₁', 'Die Tiefe steht an zweiter Stelle (0,2).'], ['Einstichbreite f', 'Die Breite steht nicht in der Bezeichnung.'], ['Senkung am Gegenstück', 'Die Senkung am Gegenstück steht in der Tabelle.']]),
+    wahl('a) Was bedeutet 1,2 in «ISO 18388-E 1,2 × 0,2»?', p.o[0], 'Einstichradius r', [['Einstichtiefe t₁', 'Die Tiefe steht an zweiter Stelle (0,2).'], ['Einstichbreite f', 'Die Breite steht nicht in der Bezeichnung.'], ['Senkung am Gegenstück', 'Die Senkung am Gegenstück steht in der Tabelle.']]),
     wahl('b) Was bedeutet 0,2?', p.o[1], 'Einstichtiefe t₁', [['Einstichradius r', 'Der Radius steht an erster Stelle (1,2).'], ['Einstichbreite f', 'Die Breite steht nicht in der Bezeichnung.'], ['Rautiefe im Einstich', 'Die Rauheit steht im Oberflächensymbol.']]),
     zahl('c) wirkliche Länge', D.wirklich(p.pap, 5), 'mm', 1),
   ],
   fehler: (p) => [{ ask: 2, v: p.pap * 5, msg: 'Bei 5 : 1 ist die Zeichnung grösser als das Teil. Teilen, nicht malnehmen.' }],
-  tipps: () => ['Bezeichnung nach NA S. 226: Form, Radius × Tiefe.', '5 : 1 heisst: 5 mm auf dem Papier = 1 mm am Teil.', 'Die Masszahlen sind immer wirkliche Masse.'],
+  tipps: () => ['Bezeichnung nach NA 2022 S. 68: Form, Radius × Tiefe.', '5 : 1 heisst: 5 mm auf dem Papier = 1 mm am Teil.', 'Die Masszahlen sind immer wirkliche Masse.'],
   loesung: (p) => ['a) 1,2 = Radius r (mm).', 'b) 0,2 = Einstichtiefe t₁ (mm).', `c) ${fmt(p.pap, 1)} mm : 5 = ${fmt(D.wirklich(p.pap, 5), 1)} mm.`],
 });
 

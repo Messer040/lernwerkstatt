@@ -164,14 +164,16 @@ export function fsDetailBild(form: 'E' | 'F', x: Fs, o: { werte?: boolean; zeige
 }
 const p0 = (ox: number, x: Fs, k: number) => ox + x.f * k;
 
-/** Welle oder Bohrung mit vereinfacht angegebenem Freistich (NA Fig. 227/3–4). */
+/** Welle oder Bohrung mit vereinfacht angegebenem Freistich (NA 2022 Fig. 69/3–4): Volllinie am Ende des Freistichs, der Pfeil zeigt darauf. */
 export function fsVereinfachtBild(text: string, o: { bohrung?: boolean } = {}): S {
   const s = blatt(230, o.bohrung ? 'Bohrung mit Freistich' : 'Welle mit Freistich');
   if (!o.bohrung) {
     pfad(s, 'M130,70 L270,70 L270,95 L380,95 L380,185 L270,185 L270,210 L130,210');
     pfad(s, 'M130,70 C120,105 140,125 130,140 S140,180 130,210', { 'stroke-width': LB.schmal });
     mittellinie(s, 110, 140, 400, 140);
-    freistichVereinfacht(s, 270, 95, text, { dx: 46, dy: 50 });
+    line(s, 270, 95, 270, 185, { 'stroke-width': B });
+    line(s, 286, 95, 286, 185, { 'stroke-width': B });
+    freistichVereinfacht(s, 286, 116, text, { dx: 30, dy: 71 });
   } else {
     const h = schraffur(s);
     // Buchse im Schnitt: Bohrung mit Absatz (gross links, klein rechts)
@@ -181,7 +183,8 @@ export function fsVereinfachtBild(text: string, o: { bohrung?: boolean } = {}): 
     pfad(s, 'M150,70 L290,70 L290,80 L400,80'); pfad(s, 'M150,180 L290,180 L290,170 L400,170');
     line(s, 290, 70, 290, 180, { 'stroke-width': B }); line(s, 150, 70, 150, 180, { 'stroke-width': B });
     mittellinie(s, 130, 125, 420, 125);
-    freistichVereinfacht(s, 290, 70, text, { dx: 46, dy: 40 });
+    line(s, 274, 70, 274, 180, { 'stroke-width': B });
+    freistichVereinfacht(s, 274, 92, text, { dx: 30, dy: 62 });
   }
   return gross(s, 21);
 }
@@ -279,7 +282,9 @@ export function welleElemente(nr: Record<'zb' | 'fs' | 'rd' | 'ka', number>, o: 
   s.append(g);
   mittellinie(s, x0 - 20, ya, x3 + (o.zbArt === 'darf' ? 10 : 0), ya);
   zentrierAngabe(s, x3, ya, o.zbArt ?? 'muss', '');
-  freistichVereinfacht(s, x2, ya - 50, '', { dx: 50, dy: 60 });
+  line(s, x1, ya - 40, x1, ya + 40, { 'stroke-width': B }); line(s, x2, ya - 50, x2, ya + 50, { 'stroke-width': B });
+  line(s, x2 + 14, ya - 50, x2 + 14, ya + 50, { 'stroke-width': B });
+  freistichVereinfacht(s, x2 + 14, ya - 30, '', { dx: 36, dy: 80 });
   hinweis(s, x1 + 40, ya - 70, x1 - 10, ya - 125, '', { links: true });
   kantenSymbol(s, x0, ya - 40, { links: true, lang: 46 });
   marke(s, x3 + 46, ya, nr.zb);

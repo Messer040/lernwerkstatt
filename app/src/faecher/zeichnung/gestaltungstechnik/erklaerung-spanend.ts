@@ -1,5 +1,5 @@
 // Bild-Erklärung Karte «Dreh-, fräs- und bohrgerecht»: gt10–gt19, gt42, gt43. Das Werkzeug steht mit im Bild:
-// Schleifscheibe, Gewindestahl, Spiralbohrer, Gewindebohrer, Schaftfräser. Freistich E/F nach Normen-Auszug S. 226.
+// Schleifscheibe, Gewindestahl, Spiralbohrer, Gewindebohrer, Schaftfräser. Freistich E/F nach Normen-Auszug 2022 S. 68.
 import type { SchrittMap } from '../../../core/erklaerung';
 import { C, el, txt } from '../../../core/draw/svg';
 import { E, dazu, type Bild } from '../../../core/schritte';
@@ -167,7 +167,7 @@ export const SPANEND: SchrittMap = {
         const d = C.L, w = C.V; zeit(g, 20, v.S, [['drehen', 90, d], ['wechseln', 120, w], ['drehen', 90, d], ['wechseln', 120, w], ['drehen', 90, d]]); zeit(g, 86, v.G, [['drehen', 90, d], ['drehen', 90, d], ['drehen', 90, d]]);
       })],
       [`In ${v.G} haben alle drei den Radius R 1. Ein Werkzeug dreht sie nacheinander. Auch die Kontrolle ist einfacher: überall das gleiche Mass.`, bild(150, 'Ein Drehmeissel für alle', (g) => { meissel(g, 292, 12, 'R 1, R 1, R 1', 'gut'); })],
-      [`Besser ist <b>${v.G}, weil alle Freistiche gleich gross sind</b>. Kleine Absätze brauchen nicht zwingend kleine Radien. Der Normen-Auszug nennt gleiche Form und Grösse als zweckmässig.`, v.ende],
+      [`Besser ist <b>${v.G}, weil alle Freistiche gleich gross sind</b>. Kleine Absätze brauchen nicht zwingend kleine Radien. Das Tabellenbuch nennt gleiche Form und Grösse als zweckmässig.`, v.ende],
     ]);
   },
   gt19: (p) => {

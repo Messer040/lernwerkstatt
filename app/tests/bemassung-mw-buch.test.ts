@@ -1,4 +1,4 @@
-// Bemassungsaufgaben nach Machine World 9.3.19, 9.5.18, 9.5.20: Tabellenwerte gegen TB S. 109–111, 279, 280 und NA S. 225–226.
+// Bemassungsaufgaben nach Machine World 9.3.19, 9.5.18, 9.5.20: Tabellenwerte gegen TB S. 109–111, 279, 280 und NA S. 225, NA 2022 S. 68.
 import { describe, expect, it } from 'vitest';
 import { ROLLEN, RINGE, h9, teil } from '../src/faecher/zeichnung/bemassung/aufgaben-mw';
 import { nutlage, tiefe } from '../src/faecher/zeichnung/bemassung/bilder-mw';
@@ -13,7 +13,7 @@ describe('Bemassen nach Machine World Kap. 9', () => {
   });
   it('Wellenansatz ⌀60 h9 mit Freistich Reihe 1 Form F und Zentrierbohrung Form D', () => {
     expect(h9(60)).toBe(74); expect(h9(50)).toBe(62); expect(h9(45)).toBe(62);
-    expect(teil({ d: 60, l: 50 })).toMatchObject({ fs: 'DIN 509-F 0,8×0,3', f: 2.5, zb: 'DIN 332-D M20' });
+    expect(teil({ d: 60, l: 50 })).toMatchObject({ fs: 'ISO 18388-F 0,8×0,3', f: 2.5, zb: 'DIN 332-D M20' });
     expect(teil({ d: 45, l: 50 }).zb).toBe('DIN 332-D M16');
   });
   it('Lagerdeckel: RWDR 70×95×10, Bohrung H8, Tiefe mindestens b + 0,3 trotz ISO 2768-m', () => {

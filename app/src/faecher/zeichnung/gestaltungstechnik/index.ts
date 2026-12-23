@@ -19,7 +19,7 @@ export const BEGRIFFE_GT: Begriff[] = [
   q('Wie heisst der kleinste Radius, mit dem man ein Blech ohne Risse biegen darf?', 'Mindestbiegeradius',
     'Hängt von Werkstoff und Blechdicke ab. Bleche möglichst quer zur Walzrichtung biegen.', { bild: () => B.einzeln(MOTIVE.biegeradius, true) }),
   q('Wie heisst die genormte Rille am Wellenabsatz, in die Drehmeissel oder Schleifscheibe auslaufen?', 'Freistich',
-    'DIN 509: Form E (nur Zylinder weiterbearbeitet) oder Form F (Zylinder und Planfläche).', { bild: () => B.freistichForm('E', false), falle: 'Mehrere Freistiche an einer Welle möglichst gleich gross.' }),
+    'ISO 18388: Form E (nur Zylinder weiterbearbeitet) oder Form F (Zylinder und Planfläche).', { bild: () => B.freistichForm('E', false), falle: 'Mehrere Freistiche an einer Welle möglichst gleich gross.' }),
   q('Wie heisst die Erhöhung der Spannung an Absätzen, Nuten und Bohrungen?', 'Kerbwirkung',
     'Die Kraftlinien drängen sich an der Kerbe zusammen. Mass dafür: Kerbwirkungszahl β_k (Tabellenbuch S. 49).', { bild: () => B.einzeln(MOTIVE.absatzRadius, false, true), merk: 'Radius statt scharfe Ecke.' }),
   q('Wie heisst die Festigkeit eines Bauteils unter Berücksichtigung von Form, Oberfläche und Grösse?', 'Gestaltwechselfestigkeit',
@@ -45,7 +45,7 @@ export const gestaltungstechnik: Kapitel = {
   formeln: [
     { name: 'Grundregeln', f: eq('einfach · eindeutig · sicher'), g: 'Anforderungen an Zeichnungen (Normen-Auszug S. 468): funktionsgerecht (wichtigste), fertigungsgerecht, prüfgerecht' },
     { name: 'Gussgerecht', f: eq('gleiche Wanddicken · Rundungen · Formschräge T'), g: 'Werkstoffanhäufungen vermeiden (Lunker), Rippen versetzen, Formschräge T nach Tabellenbuch S. 175' },
-    { name: 'Spanungsgerecht', f: eq('Werkzeugauslauf · Freistich · Ansatzfläche ⊥ Bohrer'), g: 'Freistich DIN 509 E/F, Gewindeauslauf, Zentrierbohrung, Taschenradius ≥ Fräserradius, gleiche Freistiche' },
+    { name: 'Spanungsgerecht', f: eq('Werkzeugauslauf · Freistich · Ansatzfläche ⊥ Bohrer'), g: 'Freistich ISO 18388 E/F, Gewindeauslauf, Zentrierbohrung, Taschenradius ≥ Fräserradius, gleiche Freistiche' },
     { name: 'Gestaltwechselfestigkeit', f: eq('σ_GW = σ_W · b_1 · b_2 : β_k'), g: 'σ_W Wechselfestigkeit, b₁ Oberflächenbeiwert, b₂ Grössenbeiwert, β_k Kerbwirkungszahl (Tabellenbuch S. 49)' },
     { name: 'Zulässige Spannung', f: eq('σ_zul = σ_GW : ν_D'), g: 'ν_D Sicherheit gegen Dauerbruch (Tabellenbuch S. 48/50)' },
     { name: 'Klemmlänge', f: eq('L_k ≥ 5 · d'), g: 'Fall IV, am losdrehsichersten (Normen-Auszug S. 248). Fall I: L_k < 2d' },

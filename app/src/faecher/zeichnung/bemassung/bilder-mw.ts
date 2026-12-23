@@ -104,7 +104,7 @@ export function ansatz(p: Ansatz, masse = false): S {
   pfad(s, `M${xl},${cy - rb} L${xb},${cy - rb} L${xb},${cy - r} L${xe - f},${cy - r} L${xe},${cy - r + f} L${xe},${cy + r - f} L${xe - f},${cy + r} L${xb},${cy + r} L${xb},${cy + rb} L${xl},${cy + rb}`, { fill: '#fff' });
   pfad(s, `M${xl},${cy - rb} C${xl - 12},${cy - rb / 2} ${xl + 12},${cy - rb / 3} ${xl},${cy} S${xl - 10},${cy + rb / 2} ${xl},${cy + rb}`, { 'stroke-width': D });
   ln(s, xb, cy - r, xb, cy + r); ln(s, xe - f, cy - r, xe - f, cy + r);
-  ln(s, xb + p.f * k, cy - r, xb + p.f * k, cy + r); // Ende des Freistichs (vereinfacht, NA Fig. 227/3)
+  ln(s, xb + p.f * k, cy - r, xb + p.f * k, cy + r); // Ende des Freistichs (vereinfacht, NA 2022 Fig. 69/3)
   achse(s, xl - 14, cy, xe + (masse ? 6 : 16), cy);
   if (!masse) {
     marke(s, (xb + xe) / 2 + 10, 34, '1', (xb + xe) / 2 + 10, cy - r);

@@ -1,6 +1,6 @@
 // Zeichenbausteine für Werkstückelemente (P50, 11.12.2026), weisser Normstil.
 // Für alle Kapitel gedacht: Kantensymbol (ISO 13715), Zeichnungsangabe Zentrierbohrung (ISO 6411),
-// Zentrierbohrung im Schnitt, Freistich DIN 509 Form E/F (ausführlich und vereinfacht),
+// Zentrierbohrung im Schnitt, Freistich ISO 18388 Form E/F (ausführlich und vereinfacht),
 // Butzen (DIN 6785), Neigungssymbol (ISO 2538), Hinweislinie mit Bezugslinie.
 // Formen nach Normen-Auszug SNV 2018 S. 222–232 und Tabellenbuch Metall S. 89–93 (eigene Zeichnungen).
 import { C, LB, el, line, ref, txt } from './svg';
@@ -154,10 +154,10 @@ export function zentrierSchnitt(s: S, o: { form: 'A' | 'B' | 'R'; xf: number; ya
   return { r1, r2, xKegel: X(b + c), xT: X(z.t), r3: z.d3 ? (z.d3 / 2) * k : r2 };
 }
 
-// ---------------------------------------------------------------- Freistich DIN 509
+// ---------------------------------------------------------------- Freistich ISO 18388
 export interface FsMasse { r: number; t1: number; f: number; t2?: number; g?: number }
 /**
- * Kontur des Freistichs (ausführlich, wie NA Fig. 226/1 und 226/2), als SVG-Pfad.
+ * Kontur des Freistichs (ausführlich, wie NA 2022 Fig. 68/1 und 68/2), als SVG-Pfad.
  * Ursprung (ox, oy) = Ecke zwischen Planfläche (Bund, links) und Zylinderfläche d₁ (rechts). y nach unten = ins Material.
  * H = sichtbare Höhe des Bunds über der Zylinderfläche (Bildeinheiten), xe = rechtes Ende.
  */
@@ -188,8 +188,9 @@ export function freistichDetail(s: S, form: 'E' | 'F', ox: number, oy: number, k
 }
 
 /**
- * Vereinfachte Darstellung (NA Fig. 227/3 und 227/4): Absatz ohne Freistich gezeichnet, Hinweislinie auf die Ecke,
- * Bezeichnung auf der Bezugslinie, z. B. «DIN 509-F 1,2×0,2».
+ * Vereinfachte Darstellung (NA 2022 Fig. 69/3 und 69/4): Einstich nicht gezeichnet, nur eine breite Volllinie am Ende
+ * des Freistichs (zeichnet der Aufrufer). Die Hinweislinie zeigt mit dem Pfeil auf diese Linie,
+ * Bezeichnung auf der Bezugslinie, z. B. «ISO 18388-F 1,2×0,2».
  */
 export function freistichVereinfacht(s: S, xEcke: number, yEcke: number, text: string, o: { links?: boolean; dx?: number; dy?: number; farbe?: string } = {}) {
   const dx = o.dx ?? 40, dy = o.dy ?? 40;

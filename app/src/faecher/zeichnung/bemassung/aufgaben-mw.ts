@@ -1,6 +1,6 @@
 // Bemassungsaufgaben nach Machine World Kap. 9 «Sesselbahn»: 9.3.19 Rolle, 9.5.18 Wellenansatz, 9.5.20 Lagerdeckel.
 // Eigene Teile und Zahlen. Tabellenwerte: TB S. 279 (Sicherungsringe), S. 280 (RWDR), S. 109–111 (ISO-Toleranzen),
-// NA S. 225 (Zentrierbohrung mit Gewinde), S. 226–227 (Freistich), S. 288 (Wälzlager im Gehäuse). Test: tests/bemassung-mw-buch.test.ts.
+// NA S. 225 (Zentrierbohrung mit Gewinde), Ausgabe 2022 S. 68–69 (Freistich ISO 18388), S. 288 (Wälzlager im Gehäuse). Test: tests/bemassung-mw-buch.test.ts.
 import { task, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
@@ -22,7 +22,7 @@ export const RINGE: (Deckel & { H8: number })[] = [
   { d1: 70, d2: 95, b: 10, H8: 54 }, { d1: 60, d2: 85, b: 8, H8: 54 }, { d1: 50, d2: 72, b: 8, H8: 46 },
   { d1: 80, d2: 110, b: 10, H8: 54 }, { d1: 85, d2: 110, b: 12, H8: 54 }, { d1: 40, d2: 62, b: 8, H8: 46 },
 ];
-const fsText = (form: 'E' | 'F', r: number, t: number) => `DIN 509-${form} ${fmt(r)}×${fmt(t)}`;
+const fsText = (form: 'E' | 'F', r: number, t: number) => `ISO 18388-${form} ${fmt(r)}×${fmt(t)}`;
 
 export const AUFGABEN_MW: Task[] = [
   task({
@@ -76,7 +76,7 @@ export const AUFGABEN_MW: Task[] = [
 
   task({
     id: 'bm34', karte: 'arten', stufe: 3, familie: 'bild', title: 'Wellenansatz bemassen',
-    src: 'nach Machine World S. 357 (9.5.18); TB S. 111; NA S. 225–227',
+    src: 'nach Machine World S. 357 (9.5.18); TB S. 111; NA S. 225, NA 2022 S. 68–69',
     gen: () => ({ d: pick([60, 45, 55, 65, 70, 75]), l: pick([45, 50, 55, 60]), o: reihen(4) }),
     draw: (p) => ansatz(teil(p)),
     loesungsbild: (p) => ansatz(teil(p), true),

@@ -1,7 +1,7 @@
 // Buchbeispiele «Werkstückelemente» (NA S. 221–232, TB S. 89–93).
 import { describe, expect, it } from 'vitest';
 import {
-  BUTZEN, DIN82, FS_509, NEIGUNG, ZB_6411, ZD_332, butzenZu, fsBez, fsZu, gms, neigungGrad, neigungS, raendelD, raendelP, zbBez, zbZuWelle, zdZuWelle,
+  BUTZEN, DIN82, FS_TAB, NEIGUNG, ZB_6411, ZD_332, butzenZu, fsBez, fsZu, gms, neigungGrad, neigungS, raendelD, raendelP, zbBez, zbZuWelle, zdZuWelle,
 } from '../src/faecher/zeichnung/werkstueckelemente/tabellen';
 
 describe('Werkstückelemente: Buchwerte', () => {
@@ -30,18 +30,18 @@ describe('Werkstückelemente: Buchwerte', () => {
     expect(zdZuWelle(22).d1).toBe(8);
     expect(ZD_332).toHaveLength(9);
   });
-  it('NA S. 226 / TB S. 93: Freistich DIN 509-E 0,8 × 0,3', () => {
-    const x = FS_509.find((y) => y.r === 0.8)!;
-    expect(fsBez('E', x)).toBe('Freistich DIN 509-E 0,8 × 0,3');
+  it('NA 2022 S. 68 / TB S. 93: Freistich ISO 18388-E 0,8 × 0,3', () => {
+    const x = FS_TAB.find((y) => y.r === 0.8)!;
+    expect(fsBez('E', x)).toBe('Freistich ISO 18388-E 0,8 × 0,3');
     expect([x.t1, x.f, x.g, x.t2, x.aE, x.aF]).toEqual([0.3, 2.5, 2.3, 0.2, 0.6, 0.05]);
     expect(fsZu(40, false)[0]).toBe(x);
   });
-  it('NA S. 227: Beispiel F 1,2 × 0,2 (Wechselbeanspruchung 18–50)', () => {
+  it('NA 2022 S. 69: Beispiel F 1,2 × 0,2 (Wechselbeanspruchung 18–50)', () => {
     const x = fsZu(30, true)[0];
     expect([x.r, x.t1, x.reihe]).toEqual([1.2, 0.2, 1]);
   });
   it('Freistiche: jede Zeile hat eine Zuordnung, Reihe 1 zuerst', () => {
-    for (const x of FS_509) expect(x.ueblich ?? x.wechsel).toBeTruthy();
+    for (const x of FS_TAB) expect(x.ueblich ?? x.wechsel).toBeTruthy();
     expect(fsZu(12, false).map((x) => x.r)).toEqual([0.4, 0.6]);
   });
   it('NA S. 223: Rändel Typ A d = d₁ − 0,5 p, Typ B d = d₁ − 0,67 p; Tab. 223/1', () => {

@@ -2,7 +2,7 @@
 // nach Funktionsvorgaben und Fertigungsrichtlinien mit Form- und Maschinenelementen gestalten.
 // Quellen: Fachkunde Metall (Gussfehler S. 103, Biegen S. 113, Gesenkformen S. 119, Schweissstelle S. 249, Wellen S. 465,
 // Montage S. 508, Korrosionsschutz S. 538, Kerbwirkung S. 544), Tabellenbuch Metall (Gestaltfestigkeit S. 49/50, Formschrägen S. 175,
-// Kegelrollenlager-Einbaumasse S. 277, Dichtelemente S. 280), Normen-Auszug (Zentrierbohrungen S. 224, Freistiche S. 226,
+// Kegelrollenlager-Einbaumasse S. 277, Dichtelemente S. 280), Normen-Auszug (Zentrierbohrungen S. 224, Freistiche Ausgabe 2022 S. 68,
 // Gewindeausläufe S. 238/239, Schraubenverbindungsstelle S. 248, Anforderungen an Zeichnungen S. 468), Machine World (Kleben S. 77,
 // Löten S. 85, Kerbwirkung Kap. 4.1), TopDesign (prüfgerechte Bemassung S. 73). Eigene Worte und eigene Bauteile.
 import { task, type Task } from '../../../core/types';
@@ -154,11 +154,11 @@ const DEFS: Def[] = [
   },
   // ----- spanend -----
   {
-    id: 'gt10', karte: 'spanend', stufe: 1, familie: 'bild', src: `nach ${NA('226')} und ${FK('465')}`, title: 'Geschliffener Absatz', m: 'freistich', art: 'besser',
+    id: 'gt10', karte: 'spanend', stufe: 1, familie: 'bild', src: `nach ${NA('68 (2022)')} und ${FK('465')}`, title: 'Geschliffener Absatz', m: 'freistich', art: 'besser',
     richtig: 'weil die Scheibe in den Freistich ausläuft',
     falsch: [['weil die Ecke ganz scharf geschliffen wird', 'Eine Schleifscheibe hat immer eine kleine Rundung. Die scharfe Ecke erreicht sie nie.'],
-      ['weil der Absatz ohne Freistich fester ist', 'Ohne Freistich bleibt eine unsaubere Ecke. Der Freistich nach DIN 509 ist genormt und gerundet.']],
-    tipps: ['Kann die Schleifscheibe bis ganz in die Ecke?', 'Die Scheibe braucht Platz zum Auslaufen.', 'Freistich DIN 509 Form E oder F (Normen-Auszug S. 226).'],
+      ['weil der Absatz ohne Freistich fester ist', 'Ohne Freistich bleibt eine unsaubere Ecke. Der Freistich nach ISO 18388 ist genormt und gerundet.']],
+    tipps: ['Kann die Schleifscheibe bis ganz in die Ecke?', 'Die Scheibe braucht Platz zum Auslaufen.', 'Freistich ISO 18388 Form E oder F (Normen-Auszug 2022 S. 68).'],
     loesung: ['Der Freistich gibt der Schleifscheibe (oder dem Drehmeissel) Platz zum Auslaufen. Das Gegenstück liegt sauber an der Planfläche an.'],
   },
   {
@@ -224,12 +224,12 @@ const DEFS: Def[] = [
     loesung: ['Zum Drehen und Schleifen zwischen Spitzen braucht die Welle an beiden Enden Zentrierbohrungen (Form A, B oder R). Auf der Zeichnung steht, ob sie verbleiben muss, darf oder nicht darf.'],
   },
   {
-    id: 'gt18', karte: 'spanend', stufe: 2, familie: 'begruenden', src: `nach ${NA('226')}, Fussnote 3`, title: 'Mehrere Freistiche an einer Welle', m: 'gleicheFreistiche', art: 'besser',
+    id: 'gt18', karte: 'spanend', stufe: 2, familie: 'begruenden', src: `nach ${TB('93')}, Fussnote 3`, title: 'Mehrere Freistiche an einer Welle', m: 'gleicheFreistiche', art: 'besser',
     richtig: 'weil alle Freistiche gleich gross sind',
     falsch: [['weil jeder Absatz einen eigenen Freistich hat', 'Verschiedene Freistiche brauchen verschiedene Werkzeuge oder Programme.'],
       ['weil kleine Absätze kleine Radien brauchen', 'Der Normen-Auszug empfiehlt aus Fertigungsgründen gleiche Form und Grösse.']],
-    tipps: ['Wie viele Werkzeuge braucht die Drehbank?', 'Jeder andere Radius heisst: Werkzeug wechseln.', 'Normen-Auszug S. 226, Fussnote: mehrere Freistiche in gleicher Form und Grösse.'],
-    loesung: ['Gleiche Freistiche (Form und Grösse) sparen Werkzeugwechsel. Der Normen-Auszug empfiehlt das ausdrücklich (S. 226, Fussnote 3).'],
+    tipps: ['Wie viele Werkzeuge braucht die Drehbank?', 'Jeder andere Radius heisst: Werkzeug wechseln.', 'Tabellenbuch S. 93, Fussnote 3: mehrere Freistiche in gleicher Form und Grösse.'],
+    loesung: ['Gleiche Freistiche (Form und Grösse) sparen Werkzeugwechsel. Das Tabellenbuch nennt das zweckmässig (S. 93, Fussnote 3).'],
   },
   {
     id: 'gt19', karte: 'spanend', stufe: 2, familie: 'bild', src: REGEL, title: 'Zwei gefräste Flächen', m: 'gleicheHoehe', art: 'besser',
@@ -533,18 +533,18 @@ const EXTRA: Task[] = [
     loesung: (p) => [ART[ART_REGEL[p.i].i][1]],
   }),
   task({
-    id: 'gt42', karte: 'spanend', stufe: 2, familie: 'bild', src: `nach ${NA('226')}`,
+    id: 'gt42', karte: 'spanend', stufe: 2, familie: 'bild', src: `nach ${NA('68 (2022)')}`,
     title: 'Freistich Form E oder F?',
     gen: () => ({ f: pick(['E', 'F'] as const), o: mische(4) }),
     draw: (p) => B.freistichForm(p.f),
     text: () => 'Blau sind die Flächen, die nach dem Drehen noch weiterbearbeitet werden (z. B. geschliffen). Welche Freistich-Form wählst du?',
     asks: (p) => [wahl('Form', p.o, `Form ${p.f}`, [
       [`Form ${p.f === 'E' ? 'F' : 'E'}`, p.f === 'E' ? 'Form F nimmt man, wenn auch die Planfläche weiterbearbeitet wird.' : 'Form E reicht nur, wenn allein die zylindrische Fläche weiterbearbeitet wird.'],
-      ['Form A', 'Form A gibt es bei Zentrierbohrungen und Gewindeausläufen, nicht bei DIN 509.'],
+      ['Form A', 'Form A gibt es bei Zentrierbohrungen und Gewindeausläufen, nicht bei ISO 18388.'],
       ['Form R', 'Form R ist eine Zentrierbohrung mit gewölbter Laufkehle.'],
     ])],
-    tipps: () => ['Welche Flächen sind blau?', 'Nur der Zylinder oder auch die Planfläche am Absatz?', 'Normen-Auszug S. 226: E = zylindrische Fläche, F = Plan- und zylindrische Fläche.'],
-    loesung: (p) => [p.f === 'E' ? 'Nur die zylindrische Fläche wird weiterbearbeitet → Freistich DIN 509 Form E.' : 'Plan- und zylindrische Fläche werden weiterbearbeitet → Freistich DIN 509 Form F.', 'Bezeichnung z. B. Freistich DIN 509-E 0,8 × 0,3 (r × t₁).'],
+    tipps: () => ['Welche Flächen sind blau?', 'Nur der Zylinder oder auch die Planfläche am Absatz?', 'Normen-Auszug 2022 S. 68: E = zylindrische Fläche, F = Plan- und zylindrische Fläche.'],
+    loesung: (p) => [p.f === 'E' ? 'Nur die zylindrische Fläche wird weiterbearbeitet → Freistich ISO 18388 Form E.' : 'Plan- und zylindrische Fläche werden weiterbearbeitet → Freistich ISO 18388 Form F.', 'Bezeichnung z. B. Freistich ISO 18388-E 0,8 × 0,3 (r × t₁). Im Tabellenbuch steht noch die frühere Norm DIN 509.'],
     loesungsbild: (p) => B.freistichForm(p.f, false),
   }),
   task({

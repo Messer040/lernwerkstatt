@@ -1,5 +1,5 @@
 // Probeklausur «Gestaltungstechnik» (30 P). Block der Teilprüfung, kein eigenes Kapitel in TopDesign. Eigene Bauteile, Werte und Texte.
-// Belege: Gussfehler FK S. 103, Formschräge TB S. 175, Freistich NA S. 226, Gewindeauslauf NA S. 238, Gestaltfestigkeit TB S. 48–50,
+// Belege: Gussfehler FK S. 103, Formschräge TB S. 175, Freistich NA 2022 S. 68, Gewindeauslauf NA S. 238, Gestaltfestigkeit TB S. 48–50,
 // Biegehalbmesser S235JR TB S. 386, Klemmlänge NA S. 248, Schweissen FK S. 249, Spaltkorrosion FK S. 538, Kleben MW S. 77, Montage FK S. 508.
 import { task, type Task } from '../../../core/types';
 import { fmt, mischen, pick, rng } from '../../../core/zahl';

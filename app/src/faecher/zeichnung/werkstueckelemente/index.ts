@@ -4,7 +4,7 @@
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { butzenBild, fsDetailBild, kanteBild, neigungBild, raendelBild, sammelBild, zbAngabeBild, zbSchnittBild, zustandBild } from './bilder';
-import { FS_509, ZB_6411 } from './tabellen';
+import { FS_TAB, ZB_6411 } from './tabellen';
 
 export const werkstueckelemente: Kapitel = {
   id: 'werkstueckelemente',
@@ -14,7 +14,7 @@ export const werkstueckelemente: Kapitel = {
     { name: 'Kantenzustand (ISO 13715)', f: '+ Grat / Übergang · − Abtragung · ± beides', g: 'Mass = Grösstmass. Feld a₁: Richtung beliebig, a₂ waagrecht, a₃ senkrecht. Scharfkantig: höchstens ±0,05 mm' },
     { name: 'Zentrierbohrung', f: 'ISO 6411-A4/8,5', g: 'Schreibweise nach Normen-Auszug (ISO 6411, gilt). Form A ohne, B mit Schutzsenkung, R Radiusform; d₁/d₂ aus NA Tab. 224/1. TB (DIN 332-1) kennt zusätzlich Form C: nur zum Erkennen' },
     { name: 'Rohteil bei «darf nicht verbleiben»', f: 'L_Roh = L + 2 · a', g: 'a₁ (Form A, R) oder a₂ (Form B), NA Tab. 224/1' },
-    { name: 'Freistich', f: 'Freistich DIN 509-E 0,8 × 0,3', g: 'Form – r × t₁. E: Zylinderfläche bearbeitet, F: Plan- und Zylinderfläche. Reihe 1 bevorzugen' },
+    { name: 'Freistich', f: 'Freistich ISO 18388-E 0,8 × 0,3', g: 'Form – r × t₁. E: Zylinderfläche bearbeitet, F: Plan- und Zylinderfläche. Reihe 1 bevorzugen. TB: noch DIN 509 (frühere Norm)' },
     { name: 'Grund-Ø Freistich', f: 'Welle d₁ − 2 · t₁ · Bohrung d₁ + 2 · t₁', g: 't₁ +0,1/0, r ±0,1, f +0,2/0' },
     { name: 'Rändel (NA, ISO 13444, gilt)', f: 'Typ A: d = d₁ − 0,5 · p · Typ B: d = d₁ − 0,67 · p', g: 'd₁ = Aussen-Ø fertig (wird bemasst), d = Ausgangs-Ø, p = Teilung. Fase c = p bei b ≥ 6 mm' },
     { name: 'Rändel (TB, DIN 82, nur zum Erkennen)', f: 'd₂ = d₁ − 0,5 · t (RAA, RBR, RBL) · − 0,67 · t (erhöht) · − 0,33 · t (vertieft)', g: 'DIN 82-RGE 0,8: Links-Rechtsrändel, Spitzen erhöht, t = 0,8 mm' },
@@ -25,7 +25,7 @@ export const werkstueckelemente: Kapitel = {
   karten: [
     { id: 'kanten', title: 'Werkstückkanten', ziel: 'Du liest das Kantensymbol (+, −, ±, Felder a₁–a₃), erkennst Grat, Übergang und Abtragung und trägst Sammelangaben ein.' },
     { id: 'zentrier', title: 'Zentrierbohrungen', ziel: 'Du liest ISO 6411-A4/8,5, wählst d₁ und d₂ zum Wellen-Ø und deutest «muss / darf / darf nicht verbleiben».' },
-    { id: 'freistich', title: 'Freistiche', ziel: 'Du liest DIN 509-E 0,8 × 0,3, unterscheidest Form E und F und wählst den Freistich aus der Tabelle.' },
+    { id: 'freistich', title: 'Freistiche', ziel: 'Du liest ISO 18388-E 0,8 × 0,3, unterscheidest Form E und F und wählst den Freistich aus der Tabelle.' },
     { id: 'raendel', title: 'Rändel und Butzen', ziel: 'Du liest Rändelangaben nach ISO 13444 und DIN 82, rechnest den Ausgangs-Ø und liest Butzenmasse.' },
     { id: 'neigung', title: 'Neigung', ziel: 'Du rechnest die Neigung S = (H − h) : L als Verhältnis, in % und als Winkel und unterscheidest sie vom Kegel.' },
     { id: 'kombi', title: 'Bezeichnung lesen und eintragen', ziel: 'Du erkennst die Elemente an einer Welle und wählst die richtige Zeichnungsangabe.', hilfreich: ['kanten', 'zentrier', 'freistich', 'raendel'] },
@@ -40,7 +40,7 @@ export const werkstueckelemente: Kapitel = {
     { wort: 'Zentrierbohrung', erkl: 'Kegelige Bohrung 60° in der Stirnfläche. Die Drehmaschinenspitze greift dort. Bezeichnung z. B. ISO 6411-A4/8,5.', frage: 'Wie heisst die 60°-Bohrung in der Stirnfläche, in die die Spitze der Drehmaschine greift?', bild: () => zbSchnittBild('A', ZB_6411[5], { zeigeForm: true }) },
     { wort: 'Schutzsenkung', erkl: 'Zusätzliche Senkung 120° vor der Zentrierbohrung (Form B). Schützt den 60°-Kegel vor Beschädigung.', frage: 'Wie heisst die 120°-Senkung vor einer Zentrierbohrung Form B?', bild: () => zbSchnittBild('B', ZB_6411[5], { zeigeForm: true }) },
     { wort: 'Abstechmass', erkl: 'Zugabe a₁ oder a₂ am Rohteil, wenn die Zentrierbohrung am fertigen Teil nicht verbleiben darf.', frage: 'Wie heisst die Zugabe am Rohteil, wenn die Zentrierbohrung abgestochen wird?', bild: () => zbAngabeBild('darfNicht', 'ISO 6411-A4/8,5') },
-    { wort: 'Freistich', erkl: 'Einstich am Absatz einer Welle oder Bohrung. Gibt der Schleifscheibe Auslauf und vermindert die Kerbwirkung. DIN 509, Form E und F.', frage: 'Wie heisst der Einstich am Absatz, damit die Schleifscheibe bis an den Bund schleifen kann?', bild: () => fsDetailBild('E', FS_509[4], { zeigeForm: true }) },
+    { wort: 'Freistich', erkl: 'Einstich am Absatz einer Welle oder Bohrung. Gibt der Schleifscheibe Auslauf und vermindert die Kerbwirkung. ISO 18388 (früher DIN 509), Form E und F.', frage: 'Wie heisst der Einstich am Absatz, damit die Schleifscheibe bis an den Bund schleifen kann?', bild: () => fsDetailBild('E', FS_TAB[4], { zeigeForm: true }) },
     { wort: 'Rändel', erkl: 'Geriffelte Griff-Fläche. Typ A achsparallel, Typ B gekreuzt. Bezeichnung nach Normen-Auszug: ISO 13444-A p0,8 (gilt). Das TB schreibt DIN 82-RGE 0,8.', frage: 'Wie heisst die geriffelte Griff-Fläche an einem Drehteil?', bild: () => raendelBild('B', { bez: 'ISO 13444-B p0,8' }) },
     { wort: 'Teilung', erkl: 'Abstand von Riefe zu Riefe beim Rändel. NA: p, TB: t.', frage: 'Wie heisst der Abstand von Riefe zu Riefe beim Rändel?' },
     { wort: 'Butzen', erkl: 'Kleiner Zapfen, der beim Abstechen in der Mitte stehen bleibt. Eintrag ▷ ⌀d₂ × l (TB S. 89).', frage: 'Wie heisst der kleine Rest, der beim Abstechen in der Mitte der Stirnfläche stehen bleibt?', bild: () => butzenBild('', { gezeichnet: true }) },

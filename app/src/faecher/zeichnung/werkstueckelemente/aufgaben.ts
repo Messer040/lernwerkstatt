@@ -1,6 +1,6 @@
 // Aufgaben «Werkstückelemente» (P50, 11.12.2026).
 // Quellen: Normen-Auszug SNV 2018 (NA) S. 221–232, Tabellenbuch Metall 2022 (TB) S. 89–93. Werte in tabellen.ts.
-// Schreibweise wie im NA (Schweizer Normen): «Freistich DIN 509-E 0,8 × 0,3», «ISO 6411-A4/8,5», «ISO 13444-A p0,8».
+// Schreibweise wie im NA (Schweizer Normen): «Freistich ISO 18388-E 0,8 × 0,3», «ISO 6411-A4/8,5», «ISO 13444-A p0,8».
 // Regel A5 (12.12.): NA geht vor. Abweichende Schreibweisen im TB (DIN 82, DIN 332-1) nur zum Erkennen, in eigenen Aufgaben.
 // Normnummern in Antworten: bei allen Antworten einer Frage oder bei keiner (Regel Elias 24.11.).
 import { task, type Task } from '../../../core/types';
@@ -12,7 +12,7 @@ import {
   welleElemente, zbAngabeBild, zbSchnittBild, zustandBild, type Zustand,
 } from './bilder';
 import {
-  BUTZEN, DIN82, DIN82_T, FS_509, NEIGUNG, ZB_6411, ZB_FORM, ZB_FORM_TB, ZD_332,
+  BUTZEN, DIN82, DIN82_T, FS_TAB, NEIGUNG, ZB_6411, ZB_FORM, ZB_FORM_TB, ZD_332,
   butzenZu, fsBereich, fsBez, fsMass, fsZu, fz, gms, neigungGrad, raendelD, raendelP, zbBereich, zbBez, zbZuWelle
 } from './tabellen';
 import type { ZbArt } from '../../../core/draw/werkstueck';
@@ -454,10 +454,10 @@ export const AUFGABEN: Task[] = [
 
   // ================================================================ Freistiche
   task({
-    id: 'we20', karte: 'freistich', stufe: 1, familie: 'bild', title: 'Freistich: Bezeichnung lesen', src: 'NA S. 226–227, TB S. 93',
-    gen: () => ({ f: pick(['E', 'F'] as const), x: pick(FS_509), b: pick([true, false]), o: o() }),
-    draw: (p) => fsVereinfachtBild(`DIN 509-${p.f} ${fz(p.x.r)}×${fz(p.x.t1)}`, { bohrung: p.b }),
-    text: (p) => `${p.b ? 'An der Bohrung' : 'An der Welle'} steht vereinfacht «DIN 509-${p.f} ${fz(p.x.r)}×${fz(p.x.t1)}».`,
+    id: 'we20', karte: 'freistich', stufe: 1, familie: 'bild', title: 'Freistich: Bezeichnung lesen', src: 'NA 2022 S. 68–69, TB S. 93',
+    gen: () => ({ f: pick(['E', 'F'] as const), x: pick(FS_TAB), b: pick([true, false]), o: o() }),
+    draw: (p) => fsVereinfachtBild(`ISO 18388-${p.f} ${fz(p.x.r)}×${fz(p.x.t1)}`, { bohrung: p.b }),
+    text: (p) => `${p.b ? 'An der Bohrung' : 'An der Welle'} steht vereinfacht «ISO 18388-${p.f} ${fz(p.x.r)}×${fz(p.x.t1)}».`,
     asks: (p) => [
       { k: 'a) Radius r', unit: 'mm', v: p.x.r, exakt: true },
       { k: 'b) Einstichtiefe t₁', unit: 'mm', v: p.x.t1, exakt: true },
@@ -468,13 +468,13 @@ export const AUFGABEN: Task[] = [
       ]),
     ],
     fehler: (p) => [{ ask: 0, v: p.x.t1, msg: 'Das ist t₁. Zuerst steht der Radius r, nach dem × die Tiefe t₁.' }, { ask: 1, v: p.x.r, msg: 'Das ist r. Nach dem × steht t₁.' }],
-    tipps: () => ['Aufbau (NA): DIN 509-Form r × t₁, z. B. DIN 509-E 0,8 × 0,3.', 'Form E: Zylinderfläche wird weiterbearbeitet (z. B. geschliffen). Form F: auch die Planfläche.', 'Die Masse gelten für Wellen und Bohrungen.'],
+    tipps: () => ['Aufbau (NA): ISO 18388-Form r × t₁, z. B. ISO 18388-E 0,8 × 0,3. Im Tabellenbuch steht noch die frühere Norm DIN 509.', 'Form E: Zylinderfläche wird weiterbearbeitet (z. B. geschliffen). Form F: auch die Planfläche.', 'Die Masse gelten für Wellen und Bohrungen.'],
     loesung: (p) => [`${fsBez(p.f, p.x)}: Form ${p.f}, r = ${mm(p.x.r)}, t₁ = ${mm(p.x.t1)}.`, p.f === 'E' ? 'Form E: Zylinderfläche wird weiterbearbeitet.' : 'Form F: Plan- und Zylinderfläche werden weiterbearbeitet.'],
   }),
 
   task({
-    id: 'we21', karte: 'freistich', stufe: 1, familie: 'bild', title: 'Freistich Form E oder F?', src: 'NA Fig. 226/1 und 226/2',
-    gen: () => ({ f: pick(['E', 'F'] as const), x: pick(FS_509.filter((x) => x.r >= 0.6)), o: o() }),
+    id: 'we21', karte: 'freistich', stufe: 1, familie: 'bild', title: 'Freistich Form E oder F?', src: 'NA 2022 Fig. 68/1 und 68/2',
+    gen: () => ({ f: pick(['E', 'F'] as const), x: pick(FS_TAB.filter((x) => x.r >= 0.6)), o: o() }),
     draw: (p) => fsDetailBild(p.f, p.x),
     text: () => 'Das Bild zeigt einen Freistich als Einzelheit (stark vergrössert).',
     asks: (p) => [
@@ -490,16 +490,16 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'we22', karte: 'freistich', stufe: 2, familie: 'rechnen', title: 'Freistich aus der Tabelle wählen', src: 'NA Tab. 226/1, TB S. 93',
+    id: 'we22', karte: 'freistich', stufe: 2, familie: 'rechnen', title: 'Freistich aus der Tabelle wählen', src: 'TB S. 93, NA 2022 S. 68',
     gen: () => {
       const w = pick([false, false, true]);
       return { w, d: pick(w ? [20, 25, 30, 40, 45, 55, 60, 70, 90, 100, 110, 140] : [5, 8, 12, 16, 25, 30, 40, 60, 75, 90, 120]), f: pick(['E', 'F'] as const), o: o() };
     },
-    draw: (p) => fsVereinfachtBild(`DIN 509-${p.f} ?`),
-    text: (p) => `Eine Welle ⌀${p.d} mm wird am Absatz geschliffen (Form ${p.f}). Die Welle hat ${p.w ? 'erhöhte Wechselbeanspruchung' : 'übliche Beanspruchung'}. Wähle den Freistich nach NA Tab. 226/1 (Reihe 1 bevorzugen).`,
+    draw: (p) => fsVereinfachtBild(`ISO 18388-${p.f} ?`),
+    text: (p) => `Eine Welle ⌀${p.d} mm wird am Absatz geschliffen (Form ${p.f}). Die Welle hat ${p.w ? 'erhöhte Wechselbeanspruchung' : 'übliche Beanspruchung'}. Wähle den Freistich nach der Freistich-Tabelle, TB S. 93 (Reihe 1 bevorzugen).`,
     asks: (p) => {
       const x = fsZu(p.d, p.w)[0];
-      const andere = FS_509.filter((y) => y !== x && fsMass(y) !== fsMass(x));
+      const andere = FS_TAB.filter((y) => y !== x && fsMass(y) !== fsMass(x));
       const f = ziehe(andere, 3);
       return [
         { k: 'a) r', unit: 'mm', v: x.r, exakt: true },
@@ -512,7 +512,7 @@ export const AUFGABEN: Task[] = [
       const x = fsZu(p.d, p.w)[0], y = fsZu(p.d, !p.w)[0];
       return y && y.r !== x.r ? [{ ask: 0, v: y.r, msg: `Falsche Spalte: Das wäre für ${p.w ? 'übliche Beanspruchung' : 'erhöhte Wechselbeanspruchung'}.` }] : [];
     },
-    tipps: (p) => [`Spalte «${p.w ? 'mit erhöhter Wechselbeanspruchung' : 'mit üblicher Beanspruchung'}» suchen.`, `Die Zeile, in der ${p.d} mm im Bereich «über … bis» liegt. Bei zwei Zeilen: Radius aus Reihe 1.`, 'Bezeichnung: Freistich DIN 509-Form r × t₁.'],
+    tipps: (p) => [`Spalte «${p.w ? 'mit erhöhter Wechselbeanspruchung' : 'mit üblicher Beanspruchung'}» suchen.`, `Die Zeile, in der ${p.d} mm im Bereich «über … bis» liegt. Bei zwei Zeilen: Radius aus Reihe 1.`, 'Bezeichnung: Freistich ISO 18388-Form r × t₁.'],
     loesung: (p) => {
       const x = fsZu(p.d, p.w)[0];
       return [`⌀${p.d} mm, ${p.w ? 'Wechselbeanspruchung' : 'üblich'} → r = ${mm(x.r)} (Reihe ${x.reihe}), t₁ = ${mm(x.t1)}, f = ${mm(x.f)}.`, `${fsBez(p.f, x)}.`];
@@ -520,20 +520,20 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'we23', karte: 'freistich', stufe: 2, familie: 'rechnen', title: 'Senkung am Gegenstück', src: 'NA Fig. 226/3, Tab. 226/1',
-    gen: () => ({ x: pick(FS_509.filter((x) => x.aF !== null)), f: pick(['E', 'F'] as const) }),
-    draw: (p) => fsVereinfachtBild(`DIN 509-${p.f} ${fz(p.x.r)}×${fz(p.x.t1)}`),
+    id: 'we23', karte: 'freistich', stufe: 2, familie: 'rechnen', title: 'Senkung am Gegenstück', src: 'NA 2022 Fig. 68/3, TB S. 93',
+    gen: () => ({ x: pick(FS_TAB.filter((x) => x.aF !== null)), f: pick(['E', 'F'] as const) }),
+    draw: (p) => fsVereinfachtBild(`ISO 18388-${p.f} ${fz(p.x.r)}×${fz(p.x.t1)}`),
     text: (p) => `Auf die Welle mit ${fsBez(p.f, p.x)} kommt eine Nabe, die am Bund anliegen soll. Die Nabe braucht eine Senkung (Fase), damit sie am Freistich nicht aufsitzt. ges.: Mindestmass a der Senkung.`,
     asks: (p) => [{ k: 'a min.', unit: 'mm', v: p.f === 'E' ? p.x.aE : p.x.aF!, exakt: true, d: 2 }],
     fehler: (p) => [{ ask: 0, v: p.f === 'E' ? p.x.aF! : p.x.aE, msg: `Das ist die Spalte Form ${p.f === 'E' ? 'F' : 'E'}.` }],
-    tipps: () => ['NA Tab. 226/1: Spalte «Senkungen am Gegenstück, a min.»', 'Es gibt eine Spalte für Form E und eine für Form F.', 'Zeile mit r × t₁ suchen.'],
+    tipps: () => ['TB S. 93: Spalte «Mindestmass a für Senkung am Gegenstück».', 'Es gibt eine Spalte für Form E und eine für Form F.', 'Zeile mit r × t₁ suchen.'],
     loesung: (p) => [`${fsMass(p.x)}, Form ${p.f}: a min. = ${mm(p.f === 'E' ? p.x.aE : p.x.aF!)}.`, 'Bei Form F ist a kleiner, weil der Freistich schon in die Planfläche geht.'],
   }),
 
   task({
-    id: 'we24', karte: 'freistich', stufe: 2, familie: 'rechnen', title: 'Durchmesser im Freistichgrund', src: 'NA Fig. 226/1',
-    gen: () => ({ x: pick(FS_509), d: pick([12, 20, 25, 30, 40, 50, 63, 80]), b: pick([true, false]) }),
-    draw: (p) => fsVereinfachtBild(`DIN 509-E ${fz(p.x.r)}×${fz(p.x.t1)}`, { bohrung: p.b }),
+    id: 'we24', karte: 'freistich', stufe: 2, familie: 'rechnen', title: 'Durchmesser im Freistichgrund', src: 'NA 2022 Fig. 68/1',
+    gen: () => ({ x: pick(FS_TAB), d: pick([12, 20, 25, 30, 40, 50, 63, 80]), b: pick([true, false]) }),
+    draw: (p) => fsVereinfachtBild(`ISO 18388-E ${fz(p.x.r)}×${fz(p.x.t1)}`, { bohrung: p.b }),
     text: (p) => `${p.b ? `Eine Bohrung ⌀${p.d} mm` : `Eine Welle ⌀${p.d} mm`} hat den Freistich ${fsBez('E', p.x)}. Wie gross ist der Durchmesser im Grund des Freistichs?`,
     asks: (p) => [{ k: 'Durchmesser im Grund', unit: 'mm', v: p.b ? p.d + 2 * p.x.t1 : p.d - 2 * p.x.t1, d: 1, tol: 0.0005 }],
     fehler: (p) => [
@@ -545,10 +545,10 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'we25', karte: 'freistich', stufe: 3, familie: 'fehler', title: 'Fehler finden: Freistich zu gross', src: 'NA Tab. 226/1',
-    gen: () => ({ d: pick([5, 6, 8, 10, 12, 14, 16]), f: pick(['E', 'F'] as const), w: pick(FS_509.filter((x) => x.r >= 0.8 && x.ueblich)), o: o() }),
-    draw: (p) => fsVereinfachtBild(`DIN 509-${p.f} ${fz(p.w.r)}×${fz(p.w.t1)}`),
-    text: (p) => `Eine Welle ⌀${p.d} mm (übliche Beanspruchung) hat auf der Zeichnung «${fsBez(p.f, p.w)}». Prüfe mit NA Tab. 226/1.`,
+    id: 'we25', karte: 'freistich', stufe: 3, familie: 'fehler', title: 'Fehler finden: Freistich zu gross', src: 'TB S. 93',
+    gen: () => ({ d: pick([5, 6, 8, 10, 12, 14, 16]), f: pick(['E', 'F'] as const), w: pick(FS_TAB.filter((x) => x.r >= 0.8 && x.ueblich)), o: o() }),
+    draw: (p) => fsVereinfachtBild(`ISO 18388-${p.f} ${fz(p.w.r)}×${fz(p.w.t1)}`),
+    text: (p) => `Eine Welle ⌀${p.d} mm (übliche Beanspruchung) hat auf der Zeichnung «${fsBez(p.f, p.w)}». Prüfe mit der Freistich-Tabelle (TB S. 93).`,
     asks: (p) => {
       const r = fsZu(p.d, false)[0];
       return [
@@ -569,20 +569,20 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'we26', karte: 'freistich', stufe: 1, familie: 'begruenden', title: 'Freistich oder Gewindefreistich?', src: 'NA S. 226, TB S. 90 und 93',
+    id: 'we26', karte: 'freistich', stufe: 1, familie: 'begruenden', title: 'Freistich oder Gewindefreistich?', src: 'NA 2022 S. 68, TB S. 90 und 93',
     gen: () => ({ s: pick(SITU), o: o() }),
     draw: () => fsVereinfachtBild('Freistich ?'),
     text: (p) => `${p.s.t} Welche Norm gilt für den Freistich?`,
-    asks: (p) => [wahl('Norm', p.o[0], NORMEN[p.s.n], Object.entries(NORMEN).filter(([k]) => k !== p.s.n).map(([k, v]) => [v, k === '76' ? 'DIN 76 gilt für Gewindeausläufe und Gewindefreistiche (Kapitel Gewinde).' : k === '509' ? 'DIN 509 gilt für Absätze an Drehteilen, die geschliffen werden.' : 'ISO 6411 ist die Zentrierbohrung, kein Freistich.'] as [string, string]))],
-    tipps: () => ['Geht es um ein Gewinde oder um einen geschliffenen Absatz?', 'Gewinde: Gewindefreistich DIN 76 (Form A, D …). Absatz: Freistich DIN 509 (Form E, F …).', 'Das Bild verrät nichts: Die Norm folgt aus der Funktion.'],
-    loesung: (p) => [`${NORMEN[p.s.n]}. ${p.s.n === '76' ? 'Gewindefreistiche siehe Kapitel «Gewinde und Schrauben darstellen» (TB S. 90).' : 'Freistich für geschliffene Absätze (NA S. 226, TB S. 93).'}`],
+    asks: (p) => [wahl('Norm', p.o[0], NORMEN[p.s.n], Object.entries(NORMEN).filter(([k]) => k !== p.s.n).map(([k, v]) => [v, k === '76' ? 'DIN 76 gilt für Gewindeausläufe und Gewindefreistiche (Kapitel Gewinde).' : k === '18388' ? 'ISO 18388 gilt für Absätze an Drehteilen, die geschliffen werden.' : 'ISO 6411 ist die Zentrierbohrung, kein Freistich.'] as [string, string]))],
+    tipps: () => ['Geht es um ein Gewinde oder um einen geschliffenen Absatz?', 'Gewinde: Gewindefreistich DIN 76 (Form A, D …). Absatz: Freistich ISO 18388 (Form E, F), früher DIN 509.', 'Das Bild verrät nichts: Die Norm folgt aus der Funktion.'],
+    loesung: (p) => [`${NORMEN[p.s.n]}. ${p.s.n === '76' ? 'Gewindefreistiche siehe Kapitel «Gewinde und Schrauben darstellen» (TB S. 90).' : 'Freistich für geschliffene Absätze (NA 2022 S. 68, TB S. 93).'}`],
   }),
 
   task({
     id: 'we44', karte: 'freistich', stufe: 2, familie: 'begruenden', title: 'Freistich: Form E, F, G oder H?', src: 'TB S. 93',
     gen: () => ({ q: ziehe([0, 1, 2], 2), o: o() }),
-    draw: () => fsVereinfachtBild('DIN 509-? r × t₁'),
-    text: () => 'Im Tabellenbuch stehen vier Freistich-Formen: E, F, G und H. Entscheide mit der Tabelle.',
+    draw: () => fsVereinfachtBild('Freistich Form ?'),
+    text: () => 'Der Normen-Auszug zeigt die Freistich-Formen E und F. Im Tabellenbuch (dort noch DIN 509) stehen vier Formen: E, F, G und H. Entscheide mit der Tabelle im Tabellenbuch.',
     asks: (p) => {
       const F: [string, 'E' | 'F' | 'G', string][] = [
         ['Nur die Zylinderfläche wird geschliffen. Form?', 'E', 'Form E ist für die weiter zu bearbeitende Zylinderfläche.'],
@@ -603,10 +603,10 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'we27', karte: 'freistich', stufe: 2, familie: 'rechnen', title: 'Grenzmasse am Freistich', src: 'NA Tab. 226/1 (Toleranzen)',
-    gen: () => ({ x: pick(FS_509) }),
+    id: 'we27', karte: 'freistich', stufe: 2, familie: 'rechnen', title: 'Grenzmasse am Freistich', src: 'NA 2022 Fig. 69/1 und 69/2, TB S. 93',
+    gen: () => ({ x: pick(FS_TAB) }),
     draw: (p) => fsDetailBild('E', p.x, { werte: true }),
-    text: (p) => `Freistich ${fsMass(p.x)}. In NA Tab. 226/1 stehen die Toleranzen: r ±0,1, t₁ +0,1/0, f +0,2/0. Berechne die Grenzmasse.`,
+    text: (p) => `Freistich ${fsMass(p.x)}. In der Freistich-Tabelle (TB S. 93) stehen die Toleranzen: r ±0,1, t₁ +0,1/0, f +0,2/0. Berechne die Grenzmasse.`,
     asks: (p) => [
       { k: 'a) r kleinst', unit: 'mm', v: +(p.x.r - 0.1).toFixed(2), d: 2, tol: 0.001 },
       { k: 'b) r grösst', unit: 'mm', v: +(p.x.r + 0.1).toFixed(2), d: 2, tol: 0.001 },
@@ -831,8 +831,8 @@ export const AUFGABEN: Task[] = [
   }),
 
   task({
-    id: 'we42', karte: 'kombi', stufe: 3, familie: 'kette', title: 'Rändelmutter: Rohteil vorbereiten', src: 'NA S. 223, 226; TB S. 89', knobel: true,
-    gen: () => ({ d1: pick([20, 25, 30, 35]), p: pick([0.8, 1]), x: FS_509[1] }),
+    id: 'we42', karte: 'kombi', stufe: 3, familie: 'kette', title: 'Rändelmutter: Rohteil vorbereiten', src: 'NA S. 223, TB S. 89', knobel: true,
+    gen: () => ({ d1: pick([20, 25, 30, 35]), p: pick([0.8, 1]), x: FS_TAB[1] }),
     draw: (p) => raendelBild('B', { bez: `ISO 13444-B p${fz(p.p)}`, d1: `⌀${p.d1}`, b: '12' }),
     text: (p) => `Eine Rändelmutter hat einen Griff ⌀${p.d1} mm mit Rändel ISO 13444-B p${fz(p.p)}, 12 mm breit. Sie wird von der Stange abgestochen (Butzen erlaubt).<br>ges.: a) Ausgangs-Ø vor dem Rändeln, b) Fase c am Rändel, c) grösster Butzen-Ø d₂ max.`,
     asks: (p) => [
@@ -879,10 +879,10 @@ function warum(x: { k: Kante; art: string; w: number }, A: number, I: number): s
     : `Innen gilt +${fz(I)}: Übergang bis ${fz(I)} mm zugelassen, Abtragung nicht zugelassen.`;
 }
 
-const NORMEN: Record<string, string> = { '509': 'DIN 509 (Freistich)', '76': 'DIN 76 (Gewindefreistich)', '6411': 'ISO 6411 (Zentrierbohrung)' };
+const NORMEN: Record<string, string> = { '18388': 'ISO 18388 (Freistich)', '76': 'DIN 76 (Gewindefreistich)', '6411': 'ISO 6411 (Zentrierbohrung)' };
 const SITU = [
-  { n: '509', t: 'Ein Lagersitz wird geschliffen und soll bis an den Bund reichen.' },
-  { n: '509', t: 'An einer Welle wird die Zylinder- und die Planfläche am Absatz geschliffen.' },
+  { n: '18388', t: 'Ein Lagersitz wird geschliffen und soll bis an den Bund reichen.' },
+  { n: '18388', t: 'An einer Welle wird die Zylinder- und die Planfläche am Absatz geschliffen.' },
   { n: '76', t: 'Ein Aussengewinde M16 soll bis an den Bund ausgeschnitten werden.' },
   { n: '76', t: 'In einer Sackbohrung wird ein Innengewinde bis zum Grund geschnitten.' },
 ];

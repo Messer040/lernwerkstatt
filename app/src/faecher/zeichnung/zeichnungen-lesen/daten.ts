@@ -2,7 +2,7 @@
 // Quellen (Normen-Auszug SNV 2018 = NA, Heilige Bibliothek: Werte genau wie im Buch):
 //   NA Tab. 106/1 «Abmasse der Wellen» und Tab. 107/1 «Abmasse der Bohrungen» (SN EN ISO 286-2), Werte in µm
 //   Allgemeintoleranzen ISO 2768-1, Reihe f / m / c (gleiche Werte wie Kapitel «Passungen»)
-//   NA S. 224 Zentrierbohrung ISO 6411-A, NA S. 226–227 Freistich DIN 509-E, NA S. 228–232 Werkstückkanten ISO 13715
+//   NA S. 224 Zentrierbohrung ISO 6411-A, NA 2022 S. 68–69 Freistich ISO 18388-E, NA S. 228–232 Werkstückkanten ISO 13715
 //   NA S. 468–475 Erläuterungen zu den Zeichnungsbeispielen (Welle, Bohrvorrichtung, Schwenkhebel, Hebel)
 // Eigene Bauteile und Werte, keine Buchzeichnung abgezeichnet.
 
