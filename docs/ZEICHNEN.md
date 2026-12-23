@@ -35,4 +35,5 @@ Datenmodell und Prüfen: `core/zeichnen.ts`. Bilder: `core/draw/zeichenblatt.ts`
 ## Prüfen
 1. `npx vitest run tests/zeichen-trainer.test.ts` prüft jede Variante: Raster, Blattrand, Musterlösung = volle Punkte, jede Gruppe zählt, Startbild = 0 Punkte, Flächen geschlossen.
 2. `npm run bildcheck -- --kapitel zeichen-trainer --ids zs1 --seeds 1 --screens <ordner>`: Startbild, Kontrolle und Lösung **ansehen** und mit dem Original vergleichen.
-3. Ein zweiter Agent löst die Aufgabe nur aus dem Text und vergleicht dann mit der Musterlösung. Abweichung = Aufgabe korrigieren oder streichen.
+3. `node bildcheck/zeichnen-durchspielen.mjs --ids zs1 --screens <ordner>` zeichnet die Musterlösung jeder Variante am simulierten Handy mit Fingertipps nach. Muss «Alle richtig» melden.
+4. Ein zweiter Agent löst die Aufgabe nur aus dem Text und vergleicht dann mit der Musterlösung. Abweichung = Aufgabe korrigieren oder streichen.
