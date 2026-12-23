@@ -68,7 +68,7 @@ export function kegelLage(v: KegelV) {
 
 /** Kegelrad im Vollschnitt: oben mit Nabennut, unten ohne. Kegelspitze rechts. */
 export function kegelrad(v: KegelV, o: KegelOpt = {}): S {
-  const s = blatt(o.haerte ? 470 : 380, 'Kegelrad im Schnitt');
+  const s = blatt(o.haerte ? 382 : 380, 'Kegelrad im Schnitt');
   const q = kegelLage(v), { X, ay, k, Ta, Fa, Ti, Fi, rN, rB, rS, xH, xL, xF, rF } = q;
   const hat = schraffur(s, 'kr', 45, 9), ff = new Set(o.fehler ?? []);
   const fa = 1.5; // Fase der Bohrung
@@ -103,9 +103,9 @@ export function kegelrad(v: KegelV, o: KegelOpt = {}): S {
   }
   const zeig = new Set(o.zeig ?? []);
   if (zeig.has('delta')) {
-    const r = 92, w = q.de;
+    const r = 62, w = q.de;
     s.append(el('path', { d: `M${X(0) - r},${ay} A${r},${r} 0 0 1 ${X(0) - r * Math.cos(w)},${ay - r * Math.sin(w)}`, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'marker-end': ref(s, 'D') }));
-    zahl(s, X(0) - r - 6, ay - 26, 'δ', { fs: 22 });
+    txt(s, X(0) - r * 0.68, ay - r * 0.68 * Math.tan(w / 2) + 7, 'δ', { 'font-size': 18, 'text-anchor': 'middle', fill: C.L });
   }
   if (zeig.has('R')) { // Teilkegellänge unten, parallel zur Teilkegellinie
     const n: P2 = [Math.sin(q.de) * 40, Math.cos(q.de) * 40], A: P2 = [X(q.Pa[0]), ay + k * q.Pa[1]], B: P2 = [X(0), ay];
@@ -126,8 +126,8 @@ export function kegelrad(v: KegelV, o: KegelOpt = {}): S {
     const pts: P2[] = [[X(xL), Y(rN) + a], [X(xH) - wa, Y(rN) + a], [tip[0] + nr[0] + nk[0], tip[1] + nr[1] + nk[1]], [tii[0] + ni[0] + nk[0], tii[1] + ni[1] + nk[1]], [X(xF) + a, Y(rF) - 3], [X(xF) + a, Y(rB)]];
     const len = pts.slice(1).reduce((u, p, i) => u + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
     s.append(el('path', { d: pfad(pts), fill: 'none', stroke: C.INK, 'stroke-width': K + 0.6, 'stroke-dasharray': strichpunkt(len, { d: 1.2 }) }));
-    line(s, 60, 398, 130, 398, { 'stroke-width': K + 0.6, 'stroke-dasharray': strichpunkt(70, { d: 1.2 }) });
-    o.haerte.forEach((t, i) => txt(s, 146, 404 + i * 26, t, { 'font-size': FS }));
+    line(s, 60, 310, 130, 310, { 'stroke-width': K + 0.6, 'stroke-dasharray': strichpunkt(70, { d: 1.2 }) });
+    o.haerte.forEach((t, i) => txt(s, 146, 316 + i * 26, t, { 'font-size': FS }));
   }
   const ORT: Record<KegelMarke, [number, number, number, number]> = {
     zahn: [X(Ta[0]) + 86, 30, X((Ta[0] + Fi[0]) / 2) + 2, ay - k * (Ta[1] + Fi[1]) / 2],
@@ -243,7 +243,7 @@ export function planetQuer(v: PlanetV, o: { a?: string; c?: string; rahmen?: boo
   const bogen = (a1: number, a2: number, t: string) => {
     const A = pt(R, a1), B = pt(R, a2);
     s.append(el('path', { d: `M${A[0]},${A[1]} A${R},${R} 0 ${a2 - a1 > Math.PI ? 1 : 0} 1 ${B[0]},${B[1]}`, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }));
-    const M = pt(R, (a1 + a2) / 2); zahl(s, M[0], M[1], t, { ted: true });
+    const M = pt(R, (a1 + a2) / 2), aus = t.length > 3 && Math.abs(M[0] - cx) > 9 ? 28 * Math.sign(M[0] - cx) : 0; zahl(s, M[0] + aus, M[1], t, { ted: true });
   };
   bogen(0, winkel[1], o.a ?? `${fmt(w.a, 3)}°`);
   bogen(winkel[2] , 0, o.a ?? `${fmt(w.a, 3)}°`);
@@ -277,7 +277,7 @@ export function planetLaengs(o: { nr?: boolean; hell?: 'oben' | 'unten' | 'quer'
   const cx = 452; kranz(s, cx, cy, z, ra, rb, hat);
   mitte(s, cx - ra - 12, cy, cx + ra + 12, cy); mitte(s, cx, cy - ra - 12, cx, cy + ra + 12);
   txt(s, (x1 + x2) / 2, 38, 'B-B', { 'font-size': 21, 'text-anchor': 'middle' }); txt(s, cx, 38, 'A-A', { 'font-size': 21, 'text-anchor': 'middle' });
-  const ORT = { oben: [270, 84, x2 - 26, cy - (ra + rf) / 2], unten: [270, 296, x2 - 26, cy + (ra + rf) / 2], quer: [cx + 110, 60, cx + ra * 0.62, cy - ra * 0.72] };
+  const ORT = { oben: [270, 84, x2 - 26, cy - (ra + rf) / 2], unten: [270, 296, x2 - 26, cy + (ra + rf) / 2], quer: [cx + 110, 60, cx + ((ra + rf) / 2) * Math.sin(50 * G), cy - ((ra + rf) / 2) * Math.cos(50 * G)] };
   if (o.nr) (['oben', 'unten', 'quer'] as const).forEach((n, i) => marke(s, ORT[n][0], ORT[n][1], String(i + 1), { zu: [ORT[n][2], ORT[n][3]] }));
   if (o.hell) { const q = ORT[o.hell]; s.append(el('circle', { cx: q[2], cy: q[3], r: 24, fill: 'none', stroke: ORANGE, 'stroke-width': 3 })); }
   return s;
@@ -325,7 +325,7 @@ export function schneckenrad(v: SchneckeV, o: { marken?: RadMarke[]; a?: string;
     massS(s, 110, yh, 2 * ay - yh, xm, xm, `⌀${fmt(t.da2, 1)} h9`);
     massS(s, 420, ay - rA, u(rA), X(w), X(w), `⌀${fmt(t.dA, 1)}`);
     const wi = 62 * G; line(s, xm, yW, xm - rk * Math.cos(wi), yW + rk * Math.sin(wi), { 'marker-end': ref(s, 'D') });
-    zahl(s, xm - rk * 0.42 - 18, yW + 14, `(R${fmt(t.rk, 1)})`);
+    line(s, xm, yW, xm + rh + 26, yW - 30); txt(s, xm + rh + 30, yW - 24, `(R${fmt(t.rk, 1)})`, { 'font-size': FS, fill: C.L });
   }
   if (o.a) { massS(s, 520, yW, ay, xm + rh + 12, xr + 16, o.a); }
   if (o.dm) txt(s, xm + rh + 10, yW - 12, o.dm, { 'font-size': FS, fill: C.L });

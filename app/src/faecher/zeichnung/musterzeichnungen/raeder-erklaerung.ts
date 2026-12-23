@@ -34,13 +34,13 @@ export const RAEDER_SCHRITTE: SchrittMap = {
   ], { falle: 'Die weisse Fläche am Zahn ist kein Loch. Zähne werden längs nur nicht schraffiert.' }),
 
   mzr2: (p: { v: B.KegelV }) => { const w = B.kegelMasse(p.v), b = bild('mzr2', p), th = w.delta - w.deltaF; return E([
-    [gegGes(`m = ${fmt(p.v.m)} mm, z_1 = ${p.v.z1}, δ = ${fmt(w.delta, 4)}°, h_f = ${fmt(w.hf)} mm`, 'a) d, b) R, c) δ_f'), b],
+    [gegGes(`m = ${fmt(p.v.m)} mm, z_1 = ${p.v.z1}, δ = ${fmt(w.delta, 4)}°, h_f = ${fmt(w.hf)} mm`, 'a) d, b) R, c) δ<sub>f</sub>'), b],
     [`a) Der äussere Modul ist der genormte Modul. Darum rechnest du d wie beim Stirnrad: ${eq(`d = ${fmt(p.v.m)} mm · ${p.v.z1} = <b>${fmt(w.d)} mm</b>`)}`, tausche(b, ['?', `${fmt(w.d)}`])],
     ['b) Such das Dreieck: Kegelspitze, Achse, Teilkreis aussen. Senkrecht steht der halbe Teilkreis. R ist die lange Seite.', () => B.kegelrad(p.v, { masse: false, zeig: ['R', 'delta'] })],
     [`Gegenseite durch lange Seite ist der Sinus: ${eq('sin δ = (d : 2) : R')}. Umgestellt: ${eq('R = d : (2 · sin δ)')}`, dreieck('Teilkegel', 'Achse', `d : 2 = ${fmt(w.d / 2)}`, 'R', 'δ')],
     [`Einsetzen: ${eq(`R = ${fmt(w.d)} mm : (2 · sin ${fmt(w.delta, 4)}°) = <b>${fmt(w.R, 2)} mm</b>`)}`, mitZeilen(dreieck('Teilkegel', 'Achse', `d : 2 = ${fmt(w.d / 2)}`, 'R', 'δ'), [`R = ${fmt(w.R, 2)} mm`], { resultat: true })],
-    [`c) Der Zahnfuss liegt um h_f tiefer. Von der Spitze aus ist das ein kleiner Winkel ϑ_f: ${eq(`tan ϑ_f = ${fmt(w.hf)} mm : ${fmt(w.R, 2)} mm`)}, also ϑ_f = ${fmt(th, 2)}°.`, dreieck('Zahnfuss', `R = ${fmt(w.R, 2)}`, `h_f = ${fmt(w.hf)}`, '', 'ϑ')],
-    [`Die Fusslinie (orange) ist flacher als die Teilkegellinie. Zieh ab: ${eq(`δ_f = ${fmt(w.delta, 2)}° − ${fmt(th, 2)}° = <b>${fmt(w.deltaF, 2)}°</b>`)}`, () => B.kegelrad(p.v, { masse: false, zeig: ['fuss', 'delta'] })],
+    [`c) Der Zahnfuss liegt um h_f tiefer. Von der Spitze aus ist das ein kleiner Winkel ϑ<sub>f</sub>: ${eq(`tan ϑ<sub>f</sub> = ${fmt(w.hf)} mm : ${fmt(w.R, 2)} mm`)}, also ϑ<sub>f</sub> = ${fmt(th, 2)}°.`, dreieck('Zahnfuss', `R = ${fmt(w.R, 2)}`, `h_f = ${fmt(w.hf)}`, '', 'ϑ')],
+    [`Die Fusslinie (orange) ist flacher als die Teilkegellinie. Zieh ab: ${eq(`δ<sub>f</sub> = ${fmt(w.delta, 2)}° − ${fmt(th, 2)}° = <b>${fmt(w.deltaF, 2)}°</b>`)}`, () => B.kegelrad(p.v, { masse: false, zeig: ['fuss', 'delta'] })],
     [`Kontrolle rückwärts: 2 · R · sin δ muss wieder d geben: 2 · ${fmt(w.R, 2)} mm · sin ${fmt(w.delta, 2)}° ≈ ${fmt(w.d)} mm.`, lsg('mzr2', p)],
   ]); },
 
@@ -67,7 +67,7 @@ export const RAEDER_SCHRITTE: SchrittMap = {
     ]);
   },
 
-  mzr5: (p: { v: B.NutV }) => { const v = p.v, b = bild('mzr5', p), t = fmt(B.nutTed(v), 1), gm = grenzmasse(v.b, 'P9'), [u, o] = abmass(v.b, 'P9'), r = tausche(b, ['?', t]); return E([
+  mzr5: (p: { v: B.NutV }) => { const v = p.v, b = bild('mzr5', p), t = fmt(B.nutTed(v), 1), gm = grenzmasse(v.b, 'P9'), [u, o] = abmass(v.b, 'P9'), r: Bild = () => B.nabe(v, { ted: t }); return E([
     [gegGes(`d = ${v.d} mm, t_2 = ${fmt(v.t2)} mm mit +${fmt(v.tol)}/0, Nut ${v.b} P9`, 'a) Mass Achse bis Nutgrund, b) und c) Grenzmasse der Breite'), b],
     [`Setz das Mass aus Stücken zusammen: halbe Bohrung ${fmt(v.d / 2)} mm und Nuttiefe ${fmt(v.t2)} mm. Das ist die kleinste erlaubte Tiefe.`, mitZeilen(b, [`kleinste Tiefe = ${fmt(v.d / 2 + v.t2)} mm`])],
     [`Die Tiefe darf ${fmt(v.tol)} mm grösser sein. Die Mitte liegt um die halbe Toleranz höher: ${fmt(v.tol / 2)} mm.`, mitZeilen(b, [`kleinste Tiefe = ${fmt(v.d / 2 + v.t2)} mm`, `grösste Tiefe = ${fmt(v.d / 2 + v.t2 + v.tol)} mm`])],
@@ -81,7 +81,7 @@ export const RAEDER_SCHRITTE: SchrittMap = {
   mzr6: (p: { v: B.KegelV; nhd: number; t: number; hv: number; f: number }) => { const q = haerteProbe(p), b = bild('mzr6', p), max = fmt(p.nhd + p.t, 1), min = fmt(p.nhd - p.t, 1); return E([
     [gegGes(`≥ ${p.hv} HV10, NHD = ${fmt(p.nhd, 1)} ±${fmt(p.t, 1)} mm. Gemessen: ${q.hv} HV10 und ${fmt(q.tiefe, 2)} mm`, 'Bedeutung der Linie, grösste Tiefe, Urteil'), () => B.kegelrad(p.v, { masse: false })],
     ['a) Ausserhalb der Kontur läuft eine breite Strichpunktlinie. Sie heisst: Dieser Bereich <b>muss</b> nitriert sein. Strichlinie hiesse «darf», Punktlinie «darf nicht».', b],
-    ['b) Folge der Linie: Nabe aussen, Rücken, Zahn, rechte Stirnseite. Bohrung und linke Stirnfläche haben keine Linie. Sie werden dort nicht verlangt.', () => B.kegelrad(p.v, { masse: false, haerte: haerteZeilen(p), marken: ['fase'] })],
+    ['b) Folge der Linie: Nabe aussen, Rücken, Zahn, rechte Stirnseite. Bohrung und linke Stirnfläche haben keine Linie. Dort ist keine harte Schicht verlangt.', () => B.kegelrad(p.v, { masse: false, haerte: haerteZeilen(p), marken: ['fase'] })],
     [`c) NHD ist die Tiefe der harten Schicht. Grösste Tiefe: ${eq(`${fmt(p.nhd, 1)} mm + ${fmt(p.t, 1)} mm = <b>${max} mm</b>`)}`, mitZeilen(b, [`erlaubt: ${min} bis ${max} mm`])],
     [`d) Härte: ${q.hv} HV10 gegen mindestens ${p.hv} HV10. ${q.hv >= p.hv ? 'Das reicht.' : 'Das ist zu wenig.'}`, mitZeilen(b, [`erlaubt: ${min} bis ${max} mm`, `${q.hv} HV10 ${q.hv >= p.hv ? '≥' : '<'} ${p.hv} HV10`])],
     [`Tiefe: ${fmt(q.tiefe, 2)} mm ${p.f >= 2 ? `liegt nicht zwischen ${min} und ${max} mm.` : `liegt zwischen ${min} und ${max} mm.`} ${p.f === 0 ? 'Beides stimmt: <b>gut</b>.' : 'Ein Wert passt nicht: <b>Ausschuss</b>.'}`, mitZeilen(b, [`${q.hv} HV10 ${q.hv >= p.hv ? '≥' : '<'} ${p.hv} HV10`, `${fmt(q.tiefe, 2)} mm: ${p.f >= 2 ? 'ausserhalb' : 'innerhalb'}`, p.f === 0 ? 'gut' : 'Ausschuss'], { resultat: true })],
@@ -92,7 +92,7 @@ export const RAEDER_SCHRITTE: SchrittMap = {
     [`a) Eine Teilung (gelb) reicht von Lücke zu Lücke. Der Kreis hat ${v.z} davon: ${eq(`τ = 360° : ${v.z} = <b>${g3(w.t)}</b>`)}`, () => B.planetQuer(v, { a: 'α', c: 'β', teilung: true })],
     [`b) Bis zur nächsten Bohrung sind es ${v.n} Teilungen: ${eq(`α = ${v.n} · 360° : ${v.z} = <b>${g3(w.a)}</b>`)}`, () => B.planetQuer(v, { c: 'β', teilung: true })],
     [`c) Für β bleibt der Rest des Kreises: ${eq(`β = 360° − 2 · ${g3(w.a)} = <b>${g3(w.c)}</b>`)}`, () => B.planetQuer(v)],
-    [`Kontrolle über die Teilungen: ${v.z} − 2 · ${v.n} = ${w.nc}. ${w.nc} · 360° : ${v.z} = ${g3(w.c)}. Stimmt.`, mitZeilen(() => B.planetQuer(v), [`${v.n} + ${v.n} + ${w.nc} = ${v.z} Teilungen`], { resultat: true })],
+    [`Kontrolle über die Teilungen: Es bleiben ${v.z} − 2 · ${v.n} = ${w.nc} Teilungen. Das sind ${w.nc} · 360° : ${v.z} = ${g3(w.c)}. Stimmt.`, mitZeilen(() => B.planetQuer(v), [`${v.n} + ${v.n} + ${w.nc} = ${v.z} Teilungen`], { resultat: true })],
     [`d) 120° wären ${v.z} : 3 = ${fmt(v.z / 3, 2)} Teilungen. Das ist keine ganze Zahl. Die Bohrung läge nicht mitten in einer Lücke.`, () => B.planetQuer(v, { bereich: true })],
   ], { falle: 'Nicht mit dem gerundeten τ weiterrechnen. Sonst stimmt die dritte Stelle nicht.' }); },
 

@@ -57,19 +57,19 @@ const r2 = task<K>({
   gen: () => ({ v: pick(B.KEGEL) }),
   draw: (p) => B.daten('Verzahnungsdaten', kegelTab(p.v, ['d', 'R', 'df'])),
   text: (p) => `Auf dem Blatt eines Kegelrads fehlen drei Rechengrössen. Die Zahnfusshöhe ist ${l(`h_f = 1,2 · m = ${fmt(1.2 * p.v.m)} mm`)}. Die Teilkegellänge R reicht von der Kegelspitze bis zum Teilkreis aussen. (6 P)`,
-  asks: (p) => { const w = B.kegelMasse(p.v); return [ganz('a) d', w.d, 'mm'), wert('b) R', w.R, 'mm', 2), wert('c) δ_f', w.deltaF, '°', 2)]; },
+  asks: (p) => { const w = B.kegelMasse(p.v); return [ganz('a) d', w.d, 'mm'), wert('b) R', w.R, 'mm', 2), wert('c) Fusskegelwinkel', w.deltaF, '°', 2)]; },
   fehler: (p) => { const w = B.kegelMasse(p.v), G = Math.PI / 180; return [
     { ask: 1, v: w.d / Math.sin(w.delta * G), msg: 'Im Dreieck liegt nur der halbe Teilkreis: R = d : (2 · sin δ).' },
     ...(Math.abs(w.delta - 45) > 1 ? [{ ask: 1, v: w.d / (2 * Math.cos(w.delta * G)), msg: 'd : 2 liegt dem Winkel δ gegenüber. Also Sinus, nicht Kosinus.' }] : []),
-    { ask: 2, v: 2 * w.delta - w.deltaF, msg: 'Der Zahnfuss liegt innen, näher an der Achse. Der Winkel wird kleiner: δ − ϑ_f.' },
+    { ask: 2, v: 2 * w.delta - w.deltaF, msg: 'Der Zahnfuss liegt innen, näher an der Achse. Der Winkel wird kleiner als δ.' },
     { ask: 2, v: w.delta - w.deltaF, msg: 'Das ist erst der Winkel des Zahnfusses. Zieh ihn vom Teilkegelwinkel δ ab.' },
   ]; },
-  tipps: () => ['d wie beim Stirnrad: Modul mal Zähnezahl.', 'Rechtwinkliges Dreieck: R ist die lange Seite, d : 2 liegt gegenüber von δ.', 'Der Zahnfuss: tan ϑ_f = h_f : R. Dann δ_f = δ − ϑ_f.'],
+  tipps: () => ['d wie beim Stirnrad: Modul mal Zähnezahl.', 'Rechtwinkliges Dreieck: R ist die lange Seite, d : 2 liegt gegenüber von δ.', 'Der Zahnfuss: tan ϑ<sub>f</sub> = h_f : R. Dann δ<sub>f</sub> = δ − ϑ<sub>f</sub>.'],
   loesung: (p) => { const w = B.kegelMasse(p.v); return [
-    `Formeln: ${eq('d = m · z_1')}, ${eq('R = d : (2 · sin δ)')}, ${eq('tan ϑ_f = h_f : R')}, ${eq('δ_f = δ − ϑ_f')}`,
+    `Formeln: ${eq('d = m · z_1')}, ${eq('R = d : (2 · sin δ)')}, ${eq('tan ϑ<sub>f</sub> = h_f : R')}, ${eq('δ<sub>f</sub> = δ − ϑ<sub>f</sub>')}`,
     `a) ${eq(`d = ${fmt(p.v.m)} mm · ${p.v.z1} = ${fmt(w.d)} mm`)}`,
     `b) ${eq(`R = ${fmt(w.d)} mm : (2 · sin ${fmt(w.delta, 4)}°) = ${fmt(w.R, 2)} mm`)}`,
-    `c) ${eq(`tan ϑ_f = ${fmt(w.hf)} mm : ${fmt(w.R, 2)} mm`)}, also ϑ_f = ${fmt(w.delta - w.deltaF, 2)}°. ${eq(`δ_f = ${fmt(w.delta, 2)}° − ${fmt(w.delta - w.deltaF, 2)}° = ${fmt(w.deltaF, 2)}°`)}`,
+    `c) ${eq(`tan ϑ<sub>f</sub> = ${fmt(w.hf)} mm : ${fmt(w.R, 2)} mm`)}, also ϑ<sub>f</sub> = ${fmt(w.delta - w.deltaF, 2)}°. ${eq(`δ<sub>f</sub> = ${fmt(w.delta, 2)}° − ${fmt(w.delta - w.deltaF, 2)}° = ${fmt(w.deltaF, 2)}°`)}`,
   ]; },
   loesungsbild: (p) => B.kegelrad(p.v, { zeig: ['R', 'delta', 'fuss'], masse: false }),
 });
@@ -401,7 +401,7 @@ export const blaetter = (p: Omit<P12, 'o'>, richtig = false): string[][] => {
     ['Durchmesser', 'd_m / d', fmt(v.dm), fmt(t.d)],
     ['Winkel', 'γ_m / β', g(t.gamma), w('winkel', g(t.gamma), g(90 - t.gamma))],
     ['Richtung', '', 'links', w('richtung', 'links', 'rechts')],
-    ['Zahnhöhe', 'h', fmt(2.25 * v.m, 2), fmt(2.25 * v.m, 2)],
+    ['Zahnhöhe', 'h', fmt(2.2 * v.m, 2), fmt(2.2 * v.m, 2)],
     ['Achsabstand', 'a', fmt(t.a, 2), w('a', fmt(t.a, 2), fmt(t.a + v.m, 2))],
   ];
 };
@@ -479,7 +479,7 @@ const r14 = task<{ v: B.SchneckeV }>({
 
 export const RAEDER_KARTE: Karte = { id: 'raeder', title: 'Zahnräder und Schneckentrieb', ziel: 'Du liest Verzahnungsdaten, rechnest Durchmesser und Achsabstand und verstehst Naben, Nuten und Härteangaben.' };
 export const RAEDER_FORMELN: Formel[] = [
-  { name: 'Kegelrad: Teilkegellänge', f: eq('R = d : (2 · sin δ)'), g: 'von der Kegelspitze bis zum Teilkreis aussen; Fusskegelwinkel δ_f = δ − ϑ_f mit tan ϑ_f = h_f : R' },
+  { name: 'Kegelrad: Teilkegellänge', f: eq('R = d : (2 · sin δ)'), g: 'von der Kegelspitze bis zum Teilkreis aussen; Fusskegelwinkel δ<sub>f</sub> = δ − ϑ<sub>f</sub> mit tan ϑ<sub>f</sub> = h_f : R' },
   { name: 'Schneckentrieb: Steigungswinkel', f: `${eq('tan γ_m = m · z_1 : d_m')} · ${eq('m_n = m · cos γ_m')}`, g: 'Achsen 90°: β am Rad = γ_m, gleiche Richtung. d_m im Normen-Auszug = d_1 im Tabellenbuch' },
   { name: 'Nabennut: Mass von der Achse', f: eq('x = d : 2 + t_2 + T : 2'), g: 'T = Toleranz von t_2. Mass im Rechteck, Profiltoleranz = T' },
 ];
