@@ -81,7 +81,7 @@ export const TB_RILLE: [string, number, number, number, number][] = [
   ['6306', 30, 72, 19, 3.5], ['6308', 40, 90, 23, 4.5], ['6008', 40, 68, 15, 2.3], ['6010', 50, 80, 16, 2.3], ['6212', 60, 110, 22, 4.5],
 ];
 const LA95: Task = task<{ i: number }>({
-  id: 'la95', karte: 'lagerung', stufe: 2, familie: 'kette', title: 'Wie hoch dürfen Bund und Schulter sein?', src: 'Tabellenbuch, Rillenkugellager, Einbaumasse',
+  id: 'la95', karte: 'lagerung', stufe: 2, familie: 'kette', title: 'Wie hoch müssen Bund und Schulter sein?', src: 'Tabellenbuch, Rillenkugellager, Einbaumasse',
   gen: erst({ i: 0 }, () => ({ i: rng(0, TB_RILLE.length - 1, 1) })),
   text: (p) => `Du konstruierst eine Lagerstelle für das Rillenkugellager <b>${TB_RILLE[p.i][0]}</b>. Der Innenring liegt rechts an einem Wellenbund an. Der Aussenring liegt rechts an einer Gehäuseschulter an. Mach zuerst eine Skizze im Schnitt.<br>Die Masse stehen im Tabellenbuch, Tabelle «Rillenkugellager (Auswahl)». Dort findest du auch h, die kleinste Schulterhöhe. Sie gilt für den Wellenbund und für die Gehäuseschulter. a) Aussendurchmesser D? b) Breite B? c) Schulterhöhe h min? d) Wie gross muss der Durchmesser des Wellenbunds mindestens sein? e) Wie gross darf die Bohrung in der Gehäuseschulter höchstens sein?`,
   asks: (p) => {

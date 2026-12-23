@@ -142,7 +142,7 @@ export const TB_GUMMI: Record<string, { von: number; bis: number; oel: string; g
 const FALL26 = [
   { t: 'Ein Gummilager sitzt am Motor eines Baggers. Dort spritzt Öl hin.', T: [112, 115, 118], ok: 'CO', nicht: ['NR', 'NBR', 'EPDM'], oel: true, kalt: false },
   { t: 'Ein Maschinenfuss steht in einem Tiefkühllager. Öl kommt nicht vor.', T: [-40, -45, -55], ok: 'NR', nicht: ['NBR', 'SBR', 'CO'], oel: false, kalt: true },
-  { t: 'Ein Gummipuffer sitzt in einem Getriebegehäuse, mitten im Ölnebel. NR ist an Lager, NBR müsste man bestellen.', T: [90, 95, 100], ok: 'NBR', nicht: ['NR', 'SBR', 'EPDM'], oel: true, kalt: false },
+  { t: 'Ein Gummipuffer sitzt in einem Getriebegehäuse, mitten im Ölnebel. NR ist an Lager, alles andere müsste man bestellen.', T: [90, 95, 100], ok: 'NBR', nicht: ['NR', 'SBR', 'EPDM'], oel: true, kalt: false },
 ];
 const grad = (x: number) => (x < 0 ? `−${-x}` : `+${x}`);
 type P26 = { i: number; T: number; o: number[][] };

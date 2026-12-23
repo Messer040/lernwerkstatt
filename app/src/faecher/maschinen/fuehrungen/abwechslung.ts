@@ -15,7 +15,7 @@ const tab = (kopf: string[], zeilen: string[][]) =>
 const NAMEN = ['Gleitführung, geschmiert', 'Hydrostatische Führung', 'Profilschienenführung'], KURZ = ['Gleit', 'Hydro', 'Profil'];
 const KRIT: [string, number[]][] = [['wenig<br>Reibung', [1, 5, 4]], ['dämpft<br>Schwingungen', [4, 5, 2]], ['tiefe<br>Kosten', [5, 1, 3]], ['wenig Aufwand<br>im Betrieb', [3, 1, 5]]];
 const FALL34 = [
-  { t: 'Die Z-Achse eines Bestückungsroboters fährt schnell hin und her und muss genau anhalten.', g: [5, 1, 2, 3] },
+  { t: 'Die Z-Achse eines Bestückungsroboters fährt schnell auf und ab und muss genau anhalten.', g: [5, 1, 2, 3] },
   { t: 'Eine schwere Schleifmaschine braucht Bahnen, die nicht schwingen und nie ruckeln. Der Preis ist fast egal.', g: [4, 5, 1, 1] },
   { t: 'Ein einfacher Anschlagschlitten wird einmal pro Tag von Hand verstellt.', g: [1, 2, 5, 2] },
 ];

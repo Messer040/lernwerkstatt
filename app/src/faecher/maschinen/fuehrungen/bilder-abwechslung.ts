@@ -9,7 +9,7 @@ const M = { 'text-anchor': 'middle' } as const, T = { 'font-size': 20 } as const
 /** Führungsbahn mit Schwalbenschwanz im Querschnitt (Schraffur), Schlitten nur als Umriss angedeutet. */
 export function schwalbe(o: { bo: string; bu: string; h: string }): S {
   const s = blatt(380, 'Schwalbenschwanzführung mit Massen'), H = `url(#${s.getAttribute('data-mid')}hat)`, x1 = 170, x2 = 470, yo = 130, yu = 230, e = 100 / Math.tan(Math.PI / 3);
-  s.append(el('path', { d: `M80,${yu - 4} L80,82 L560,82 L560,${yu - 4} L${x2 - e + 6},${yu - 4}`, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.8, 'stroke-dasharray': '9 6' }));
+  s.append(el('path', { d: `M${x1 + e - 6},${yu - 4} L80,${yu - 4} L80,82 L560,82 L560,${yu - 4} L${x2 - e + 6},${yu - 4}`, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.8, 'stroke-dasharray': '9 6' }));
   s.append(el('polygon', { points: `${x1},${yo} ${x2},${yo} ${x2 - e},${yu} 560,${yu} 560,300 80,300 80,${yu} ${x1 + e},${yu}`, fill: H, stroke: C.STAHLRAND, 'stroke-width': 2 }));
   massH(s, x1, x2, 48, o.bo, yo, yo); massH(s, x1 + e, x2 - e, 346, o.bu, yu, yu); massV(s, yo, yu, 606, o.h, x2);
   s.append(el('path', { d: `M${x2 - e + 46},${yu} A46,46 0 0 0 ${x2 - e + 23},${yu - 40}`, fill: 'none', stroke: C.INK, 'stroke-width': 1.4 })); txt(s, x2 - e + 56, yu - 18, '60°', T);
@@ -40,11 +40,12 @@ export function punkteSaeulen(t: string[], P: number[]): S {
 export function steigung(o: { P: string; s: string }): S {
   const s = blatt(320, 'Spindel mit Steigung und Weg der Mutter'), cy = 150, x0 = 60, p = 52;
   s.append(el('rect', { x: x0, y: cy - 34, width: 520, height: 68, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 }));
-  for (let i = 0; i < 10; i++) line(s, x0 + i * p + 6, cy + 34, x0 + i * p + 6 + p / 2, cy - 34, { stroke: C.STAHLRAND, 'stroke-width': 5 });
+  // Rechtsgewinde: sichtbare Gänge laufen von links oben nach rechts unten
+  for (let i = 0; i < 10; i++) line(s, x0 + i * p + 6, cy - 34, x0 + i * p + 6 + p / 2, cy + 34, { stroke: C.STAHLRAND, 'stroke-width': 5 });
   line(s, x0 - 16, cy, x0 + 536, cy, { stroke: C.GRAU, 'stroke-dasharray': '16 4 3 4' });
   const kasten = (x: number, f: string, d: string) => s.append(el('rect', { x, y: cy - 62, width: 104, height: 124, fill: f, 'fill-opacity': 0.9, stroke: C.INK, 'stroke-width': 1.8, 'stroke-dasharray': d }));
   kasten(92, '#c8d3df', '0'); kasten(404, 'none', '8 5'); txt(s, 144, cy + 7, 'Mutter', { ...T, ...M });
-  massH(s, 92, 404, 50, o.s, cy - 62, cy - 62); const g = x0 + 5 * p + 6; massH(s, g - p, g, 262, '', cy + 34, cy + 34); txt(s, g - p / 2, 292, o.P, { ...T, ...M, fill: C.L });
+  massH(s, 92, 404, 50, o.s, cy - 62, cy - 62); const g = x0 + 5 * p + 6 + p / 2; massH(s, g - p, g, 262, '', cy + 34, cy + 34); txt(s, g - p / 2, 292, o.P, { ...T, ...M, fill: C.L });
   s.querySelectorAll('text').forEach((t) => t.setAttribute('font-size', '20'));
   return s;
 }

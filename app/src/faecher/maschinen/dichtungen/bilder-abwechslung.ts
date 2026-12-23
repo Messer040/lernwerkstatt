@@ -30,7 +30,8 @@ export function rwdrEinbau(o: { d2: string; t: string; d1: string; d3: string })
   mittellinie(s, 40, ax, 300, ax); massH(s, 60, 180, 42, '', 60, 120); txt(s, 120, 32, o.t, { ...T, ...M, fill: C.L });
   halbMass(s, 90, 120, ax, 90, o.d2); 
   const y1 = 150, y3 = 172, xf = 414;
-  poly(s, [[xf, y3], [xf + 60, y1], [616, y1], [616, ax], [xf, ax]], WELLE); line(s, xf + 60, y1, xf + 60, ax, { 'stroke-width': 1.8 });
+  s.append(el('polyline', { points: `${xf},${ax} ${xf},${y3} ${xf + 60},${y1} 616,${y1} 616,${ax}`, fill: WELLE, stroke: C.INK, 'stroke-width': 1.8, 'stroke-linejoin': 'round' })); // unten offen: dort liegt nur die Mittellinie
+  line(s, xf + 60, y1, xf + 60, ax, { 'stroke-width': 1.8 });
   mittellinie(s, 340, ax, 630, ax); halbMass(s, 360, y3, ax, xf, o.d3, -8); halbMass(s, 500, y1, ax, 500, o.d1);
   s.querySelectorAll('text').forEach((t) => { if (t.textContent === o.d3) { t.setAttribute('x', '338'); t.setAttribute('y', '154'); } });
   line(s, xf, y1 - 2, xf + 60, y1 - 2, { stroke: C.GRAU, 'stroke-dasharray': '4 4' }); txt(s, xf + 40, 116, 'Fase', { ...T, ...M });
@@ -47,6 +48,7 @@ export function stirnnut(o: { h: string; b: string; da: string }): S {
   poly(s, [[ax, 70], [600, 70], [600, yf], [x2, yf], [x2, yn], [x1, yn], [x1, yf], [ax, yf]], H);
   fl(s, x1 + 1, yn + 1, x2 - x1 - 2, yf - yn - 2, OEL);
   s.append(el('rect', { x: x2 - 80, y: yn, width: 80, height: yf - yn, rx: 24, fill: K, stroke: C.INK, 'stroke-width': 1.8 }));
+  line(s, ax, 290, 240, 290, { 'stroke-width': 1.8 }); // Kante der offenen Bohrung
   line(s, 240, yf, 600, yf, { 'stroke-width': 2 }); mittellinie(s, ax, 30, ax, 366);
   massH(s, x1, x2, 330, '', yf, yf); txt(s, 383, 356, o.b, { ...T, ...M, fill: C.L });
   line(s, x2, yn, 540, yn); line(s, 526, yn, 526, yf, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }); 
@@ -71,12 +73,13 @@ export function zweiRinge(oelRechts: boolean): S {
   const { s, K, H } = bild('Zwei Wellendichtringe zwischen Öl und Wasser', 350), w = 220, yb = 88, ax = 300;
   fl(s, 40, yb, 280, w - yb, oelRechts ? WASSER : OEL); fl(s, 320, yb, 280, w - yb, oelRechts ? OEL : WASSER);
   fl(s, 300, yb, 40, w - yb, FETT); fl(s, 284, 150, 72, w - 150, FETT);
+  for (const x of [130, 510]) line(s, x, yb, x, w, { 'stroke-width': 1.8 }); // Kanten der offenen Bohrung
   s.append(el('rect', { x: 40, y: w, width: 560, height: ax - w, fill: WELLE })); line(s, 40, w, 600, w, { 'stroke-width': 2 });
   mittellinie(s, 24, ax, 616, ax);
   poly(s, [[130, 34], [510, 34], [510, yb], [130, yb]], H);
   const k = 0.93; ring(s, K, 204, yb, k, true); ring(s, K, 334, yb, k, false);
   txt(s, 256, 70, oelRechts ? '2' : '1', { ...T, ...M, 'font-weight': 700, stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' }); txt(s, 386, 70, oelRechts ? '1' : '2', { ...T, ...M, 'font-weight': 700, stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' });
-  txt(s, 100, 160, oelRechts ? 'Wasser' : 'Öl', { ...T, ...M, 'font-weight': 600 }); txt(s, 540, 160, oelRechts ? 'Öl' : 'Wasser', { ...T, ...M, 'font-weight': 600 });
+  txt(s, 84, 160, oelRechts ? 'Wasser' : 'Öl', { ...T, ...M, 'font-weight': 600 }); txt(s, 556, 160, oelRechts ? 'Öl' : 'Wasser', { ...T, ...M, 'font-weight': 600 });
   txt(s, 320, 336, 'gelb: Fett zwischen den Ringen', { ...T, ...M }); txt(s, 320, 268, 'Welle', { ...T, ...M });
   return s;
 }

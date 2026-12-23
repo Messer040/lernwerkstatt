@@ -60,7 +60,7 @@ export const RINGE29: [number, number][] = [[50.39, 3.53], [32.99, 2.62], [44.04
 const DI29: Task = task<{ i: number }>({
   id: 'di29', karte: 'statisch', stufe: 3, familie: 'kette', title: 'O-Ring im Deckel: Nut auf der Stirnseite', src: 'Tabellenbuch, O-Ringe',
   gen: erst({ i: 0 }, () => ({ i: rng(0, RINGE29.length - 1, 1) })),
-  text: (p) => { const [d1, d2] = RINGE29[p.i]; return `Ein runder Deckel liegt flach auf einem Ventilblock und wird festgeschraubt. In die flache Seite des Deckels ist eine runde Nut gestochen. Darin liegt ein O-Ring ${fmt(d1, 2)} × ${fmt(d2, 2)} (Innendurchmesser × Schnurdicke). Er dichtet <b>axial</b>, also gegen die Fläche des Blocks. Innen steht Öl unter Druck.<br>Mach zuerst eine Skizze im Schnitt: Deckel, Block, Nut, O-Ring, Druckrichtung. Nuttiefe h und Nutbreite b stehen im Tabellenbuch bei den O-Ringen (Einbauraum, ruhende Dichtung). a) Nuttiefe h? b) Nutbreite b (axial, Flüssigkeit)? c) Der Druck schiebt den Ring nach aussen. Er soll schon beim Einbau an der äusseren Nutwand anliegen. Welchen Aussendurchmesser hat die Nut? d) Welchen Innendurchmesser hat sie? e) Um wie viel Prozent wird die Schnur zusammengedrückt?`; },
+  text: (p) => { const [d1, d2] = RINGE29[p.i]; return `Ein runder Deckel liegt flach auf einem Ventilblock und wird festgeschraubt. In die flache Seite des Deckels ist eine runde Nut gestochen. Darin liegt ein O-Ring ${fmt(d1, 2)} × ${fmt(d2, 2)} (Innendurchmesser × Schnurdicke). Er dichtet <b>axial</b>, also gegen die Fläche des Blocks. Innen steht Öl unter Druck.<br>Mach zuerst eine Skizze im Schnitt: Deckel, Block, Nut, O-Ring, Druckrichtung. Nuttiefe h und Nutbreite b stehen im Tabellenbuch bei den O-Ringen (Einbaumasse bei ruhender Belastung). a) Nuttiefe h? b) Nutbreite b (axial, Flüssigkeit)? c) Der Druck schiebt den Ring nach aussen. Er soll schon beim Einbau an der äusseren Nutwand anliegen. Welchen Aussendurchmesser hat die Nut? d) Welchen Innendurchmesser hat sie? e) Um wie viel Prozent wird die Schnur zusammengedrückt?`; },
   asks: (p) => {
     const [d1, d2] = RINGE29[p.i], [h, b] = TB_NUTAX[String(d2)];
     return [
@@ -90,6 +90,8 @@ const DI29: Task = task<{ i: number }>({
 
 // ---------- di30: Dichtstellen einer Anlage prüfen ----------
 type P30 = { r: { d: number; n: number }[]; grenz: number; o: number[][] };
+/** Genormter Aussendurchmesser d_2 zum Wellendurchmesser (TB gedruckt S. 288). */
+const D2_30: Record<number, number> = { 25: 40, 30: 42, 50: 68, 60: 80, 70: 95, 80: 100, 100: 125 };
 const vu = (x: { d: number; n: number }) => (Math.PI * x.d * x.n) / 60000;
 const zufall30 = (): P30 => {
   for (;;) {
@@ -100,7 +102,7 @@ const zufall30 = (): P30 => {
 const DI30: Task = task<P30>({
   id: 'di30', karte: 'rwdr', stufe: 2, familie: 'fehler', title: 'Dichtstellen prüfen: Welcher Ring läuft zu schnell?', src: EIGEN,
   gen: erst<P30>({ r: [{ d: 30, n: 2800 }, { d: 80, n: 950 }, { d: 50, n: 4000 }], grenz: 8, o: ord(3) }, zufall30),
-  text: (p) => { return `An einer Anlage gibt es drei Dichtstellen mit Radial-Wellendichtringen aus NBR. In dieser Aufgabe sind höchstens v = ${p.grenz} m/s an der Lippe erlaubt.${tab(['Stelle', 'Welle d<br>in mm', 'n<br>in 1/min', 'Bohrung<br>in mm'], p.r.map((x, i) => [String(i + 1), String(x.d), String(x.n), String(x.d + (x.d < 40 ? 12 : x.d < 70 ? 18 : 25))]))}a) bis c) Berechne die Geschwindigkeit an jeder Stelle. d) Welche Stelle ist nicht in Ordnung? e) Mit welcher Drehzahl dürfte die Welle an dieser Stelle höchstens laufen?`; },
+  text: (p) => { return `An einer Anlage gibt es drei Dichtstellen mit Radial-Wellendichtringen aus NBR. In dieser Aufgabe sind höchstens v = ${p.grenz} m/s an der Lippe erlaubt.${tab(['Stelle', 'Welle d<br>in mm', 'n<br>in 1/min', 'Bohrung<br>in mm'], p.r.map((x, i) => [String(i + 1), String(x.d), String(x.n), String(D2_30[x.d])]))}a) bis c) Berechne die Geschwindigkeit an jeder Stelle. d) Welche Stelle ist nicht in Ordnung? e) Mit welcher Drehzahl dürfte die Welle an dieser Stelle höchstens laufen?`; },
   asks: (p) => {
     const u = p.r.findIndex((x) => vu(x) > p.grenz), gr = p.r.reduce((b, x, i) => (x.d > p.r[b].d ? i : b), 0);
     return [

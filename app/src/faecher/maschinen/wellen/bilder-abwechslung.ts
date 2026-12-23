@@ -37,9 +37,14 @@ export function seilrolle(o: { F: string; l: string }): S {
   ([[0, false], [285, true]] as [number, boolean][]).forEach(([dy, dreht]) => {
     const cy = 110 + dy, a = 130, b = 510, m = 320;
     // Böcke
-    for (const x of [a, b]) s.append(el('polygon', { points: `${x - 22},${cy - 30} ${x + 22},${cy - 30} ${x + 22},${cy + 50} ${x + 40},${cy + 50} ${x + 40},${cy + 64} ${x - 40},${cy + 64} ${x - 40},${cy + 50} ${x - 22},${cy + 50}`, fill: C.GESTELL, stroke: '#555', 'stroke-width': 1.6 }));
+    for (const x of [a, b]) s.append(el('polygon', { points: `${x - 22},${cy - 38} ${x + 22},${cy - 38} ${x + 22},${cy + 50} ${x + 40},${cy + 50} ${x + 40},${cy + 64} ${x - 40},${cy + 64} ${x - 40},${cy + 50} ${x - 22},${cy + 50}`, fill: C.GESTELL, stroke: '#555', 'stroke-width': 1.6 }));
     s.append(el('rect', { x: a - 48, y: cy - 11, width: b - a + 96, height: 22, fill: C.STAHL, stroke: RAND, 'stroke-width': 2 }));
-    if (dreht) for (const x of [a, b]) { s.append(el('rect', { x: x - 14, y: cy - 24, width: 28, height: 48, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 })); line(s, x - 14, cy - 24, x + 14, cy + 24); line(s, x - 14, cy + 24, x + 14, cy - 24); }
+    // Wälzlager vereinfacht: je ein Rechteck über und unter der Achse, freistehendes aufrechtes Kreuz
+    if (dreht) for (const x of [a, b]) for (const q of [-1, 1]) {
+      const y = cy + q * 20;
+      s.append(el('rect', { x: x - 13, y: y - 9, width: 26, height: 18, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
+      line(s, x - 7, y, x + 7, y, { 'stroke-width': 1.6 }); line(s, x, y - 5.5, x, y + 5.5, { 'stroke-width': 1.6 });
+    }
     // Seilrolle in der Ansicht: zwei Borde, dazwischen die Rille mit dem Seil
     const rolle = (x: number, w: number, r: number, fill: string) => s.append(el('rect', { x: x - w / 2, y: cy - r, width: w, height: 2 * r, fill, stroke: C.INK, 'stroke-width': 1.6 }));
     rolle(m, 22, 44, '#c8d3df'); rolle(m - 17, 12, 56, '#c8d3df'); rolle(m + 17, 12, 56, '#c8d3df');
