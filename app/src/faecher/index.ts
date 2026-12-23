@@ -42,6 +42,8 @@ import { laengen } from './mathe/laengen';
 import { elektroLeistung } from './elektro/leistung';
 import { gemischt } from './elektro/gemischt';
 import { messenQuelle } from './elektro/messen-quelle';
+import { messgeraete } from './elektro/messgeraete';
+import { WISSEN as W_MI } from './elektro/messgeraete/extra';
 import { WISSEN as W_GM } from './elektro/gemischt/extra';
 import { sicherheit } from './elektro/sicherheit';
 import { WISSEN as W_SI } from './elektro/sicherheit/extra';
@@ -171,8 +173,8 @@ export const FAECHER: Fach[] = [
     id: 'elektro',
     title: 'Elektrotechnik',
     kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Brücke, Widerstand messen, Spannungsquelle, Relais und Selbsthaltung',
-    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, messenQuelle, elektroLeistung, relais, sicherheit],
-    wissen: [...WISSEN_ELEKTRO, ...W_EL, ...W_GM, ...W_SI],
+    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, messenQuelle, messgeraete, elektroLeistung, relais, sicherheit],
+    wissen: [...WISSEN_ELEKTRO, ...W_MI, ...W_EL, ...W_GM, ...W_SI],
   },
   {
     id: 'maschinen',
