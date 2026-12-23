@@ -59,8 +59,9 @@ export const SEH: Record<string, Record<Drei, string>> = {
 };
 
 // ================================================================= Marken
+// letzter Treffer: «D» kann auch der Name der Draufsicht sein, die Antworten stehen darunter
 const blauText = (s: S, t: string) => {
-  const e = Array.from(s.querySelectorAll('text')).find((x) => x.textContent === t && x.getAttribute('fill') === C.L);
+  const e = Array.from(s.querySelectorAll('text')).reverse().find((x) => x.textContent === t && x.getAttribute('fill') === C.L);
   if (!e) throw new Error(`marke: Buchstabe ${t} fehlt im Bild`);
   return { x: Number(e.getAttribute('x')), y: Number(e.getAttribute('y')) };
 };
