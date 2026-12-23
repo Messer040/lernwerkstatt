@@ -205,8 +205,8 @@ const PK8: Task<{ o: number[] }> = task<{ o: number[] }>({
       gruende: ['Einheit fehlt', 'Teilung ungleichmässig', 'Punkte geradlinig verbunden', 'Achsen vertauscht'],
       stellen: [
         { id: 'y', name: 'Beschriftung der senkrechten Achse', x: 118, y: 54, fehler: true, grund: 0, msg: 'Hier steht nur «I». Ohne Einheit könnten es A oder mA sein. Richtig: «I in mA».' },
-        { id: 't', name: 'Teilung der waagrechten Achse', x: 352, y: 340, fehler: true, grund: 1, msg: 'Die Abstände sind gleich, die Zahlen springen aber von 4 auf 5 und dann auf 8. Hier muss 6 stehen.' },
-        { id: 'z', name: 'Linie durch die Messpunkte', x: 226, y: 192, fehler: true, grund: 2, msg: 'Die Punkte sind mit geraden Stücken verbunden. Jeder Messwert hat kleine Abweichungen. Richtig ist eine ruhige Ausgleichskurve.' },
+        { id: 't', name: 'Teilung der waagrechten Achse', x: 352, y: 340, x2: 436, y2: 340, fehler: true, grund: 1, msg: 'Die Abstände sind gleich, die Zahlen springen aber von 4 auf 5 und dann auf 8. Hier muss 6 stehen.' },
+        { id: 'z', name: 'Linie durch die Messpunkte', x: 184, y: 222, x2: 268, y2: 162, auch: [[125, 290, 184, 222], [268, 162, 352, 142], [352, 142, 436, 102]], fehler: true, grund: 2, msg: 'Die Punkte sind mit geraden Stücken verbunden. Jeder Messwert hat kleine Abweichungen. Richtig ist eine ruhige Ausgleichskurve.' },
         { id: 'x', name: 'Beschriftung der waagrechten Achse', x: 520, y: 370, msg: 'Stimmt: Formelzeichen und Einheit stehen da. Die Spannung wird eingestellt und gehört auf die waagrechte Achse.' },
         { id: 'k', name: 'Messpunkt als Kreuz', x: 520, y: 85, msg: 'Stimmt: Messpunkte müssen gut sichtbar sein, zum Beispiel als Kreuz.' },
         { id: 'n', name: 'Nullpunkt', x: 100, y: 320, msg: 'Stimmt: Ohne Spannung fliesst kein Strom. Die Kurve beginnt bei null.' },

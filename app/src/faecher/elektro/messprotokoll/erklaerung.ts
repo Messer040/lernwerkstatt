@@ -159,7 +159,7 @@ export const SCHRITTE: SchrittMap = {
     [`a) Ganz eingestellt liegen beide in Reihe: ${eq(`I = ${p.U} V : (${p.R1} + ${p.R2}) Ω = ${fmt(r.min)} mA`)}`, rz(() => M.b17(p, { weg: true, Rpoti: M.ohm(p.R2), I: `${fmt(r.min)} mA` }), 'I = U : (R_1 + R_2)', `I = ${fmt(r.min)} mA`)],
     [`b) Steht R_2 auf 0 Ω, begrenzt nur noch R_1: ${eq(`I = ${p.U} V : ${p.R1} Ω = ${fmt(r.max, 1)} mA`)}`, rz(() => M.b17(p, { weg: true, Rpoti: '0 Ω', I: `${fmt(r.max, 1)} mA` }), 'I = U : R_1', `I = ${fmt(r.max, 1)} mA`)],
     [`c) Bei ${p.I} mA: ganzer Widerstand ${fmt((p.U / p.I) * 1000, 0)} Ω, minus R_1: ${eq(`R_2 = ${fmt((p.U / p.I) * 1000, 0)} Ω − ${p.R1} Ω = ${fmt(r.poti, 0)} Ω`)}`, rz(() => M.b17(p, { weg: true, Rpoti: `${fmt(r.poti, 0)} Ω`, I: `${p.I} mA` }), 'R_2 = U : I − R_1', `R_2 = ${fmt(r.poti, 0)} Ω`)],
-    [`d) Gut ist 15 bis 30 mA. ${p.I} mA: Der RCD <b>${['ist in Ordnung', 'löst zu früh aus', 'löst zu spät aus'][k]}</b>. Nach dem Auslösen sind seine Kontakte offen und der Strom ist null.`, () => M.b17(p, { aus: true, Rpoti: `${fmt(r.poti, 0)} Ω`, I: '0 mA' })],
+    [`d) Gut ist 15 bis 30 mA. ${p.I} mA: Der RCD <b>${['ist in Ordnung', 'löst zu früh aus', 'löst zu spät aus'][k]}</b>. Nach dem Auslösen sind seine Kontakte offen. Es fliesst kein Strom mehr.`, () => M.b17(p, { aus: true, Rpoti: `${fmt(r.poti, 0)} Ω`, I: '0 mA' })],
   ]); },
 
   pk18: (p: M.P18) => E([
