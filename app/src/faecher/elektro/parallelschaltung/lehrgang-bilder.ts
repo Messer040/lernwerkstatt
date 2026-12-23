@@ -21,11 +21,10 @@ export function messParallel(o: { R: string[]; a?: (string | undefined)[]; ohneR
 
 /** Messprotokoll: Strommesser, Spannungsmesser, drei Widerstände, Ohmmeter gestrichelt. offen: Zweig ohne Verbindung (0…2). */
 export function protokoll(o: { R: string[]; U?: string; I?: string; ohm?: string; offen?: number; ohneOhm?: boolean; i?: (string | undefined)[] }) {
-  const p = plan(390, 'Messschaltung an drei parallelen Widerständen'), xs = o.ohneOhm ? [330, 450, 570] : [272, 380, 488], xe = xs[2];
-  p.L([40, YO], [158, YO]); p.L([202, YO], [xe, YO]); p.L([40, YU], [xe, YU]);
-  p.kl(40, YO, '+'); p.kl(40, YU, '−', 0, 32);
-  p.mv(80, YO, YU, 'V', 'P2', o.U); p.k(80, YO); p.k(80, YU);
-  p.mh(180, YO, 'A', 'P1', o.I);
+  const p = plan(390, 'Messschaltung an drei parallelen Widerständen'), xs = o.ohneOhm ? [330, 450, 570] : [282, 388, 494], xe = xs[2];
+  p.q(34, YO, YU); p.L([34, YO], [168, YO]); p.L([212, YO], [xe, YO]); p.L([34, YU], [xe, YU]);
+  p.mv(110, YO, YU, 'V', 'P2', o.U); p.k(110, YO); p.k(110, YU);
+  p.mh(190, YO, 'A', 'P1', o.I);
   xs.forEach((x, i) => {
     if (o.offen === i) { p.rv(x, 150, YU, `R${i + 1}`, o.R[i]); p.L([x, 150], [x + 16, 122]); p.T(x - 10, 134, 'lose', { 'text-anchor': 'end', fill: C.F, ...p.fett }); } else p.rv(x, YO, YU, `R${i + 1}`, o.R[i]);
     if (i < 2 || !o.ohneOhm) { p.k(x, YO); p.k(x, YU); }

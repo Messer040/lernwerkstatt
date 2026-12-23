@@ -99,7 +99,7 @@ const AL7: Task = task({
     `a) ${eq(`${r('R')} = ${V(p.U)} : ${fmt(x.I, 1)} mA = ${r(`${fmt(x.ist, 0)} Ω`)}`)}`,
     `b) ${eq(`1 : R = ${p.R.map((q) => `1 : ${kO(q)}`).join(' + ')} = ${fmt(1000 / x.soll, 3)} mS`)}, ${eq(`R = ${r(`${fmt(x.soll, 0)} Ω`)}`)}`,
     `c) ${eq(`0,95 · ${fmt(x.soll, 0)} Ω = ${fmt(x.min, 0)} Ω`)}`,
-    `d) Erlaubt sind ${fmt(x.min, 0)} Ω bis ${fmt(x.max, 0)} Ω. ${fmt(x.ist, 0)} Ω liegt ${x.ok ? 'darin: Die Schaltung ist in Ordnung.' : 'ausserhalb: Ein Widerstand ist falsch, oder ein Anschluss hat schlechten Kontakt.'}`,
+    `d) Erlaubt sind ${fmt(x.min, 0)} Ω bis ${fmt(x.max, 0)} Ω. ${fmt(x.ist, 0)} Ω liegt ${x.ok ? 'darin: Die Schaltung ist in Ordnung.' : x.ist > x.max ? 'darüber: Ein Widerstand ist zu gross, oder ein Anschluss hat schlechten Kontakt.' : 'darunter: Ein Widerstand ist zu klein. Ein schlechter Kontakt würde R grösser machen.'}`,
     'e) Quelle abtrennen. Ein Ohmmeter darf nie an Spannung liegen. Sonst misst es falsch oder geht kaputt.',
   ]; },
   loesungsbild: (p) => { const x = al7(p); return protokoll({ R: p.R.map(kO), U: V(p.U), I: mA(x.I, 1), ohm: `${fmt(x.soll, 0)} Ω ± 5 %` }); },
@@ -110,7 +110,7 @@ export type Al8 = { U: number; R: [number, number, number]; k: number; o: number
 export const al8 = (p: Pick<Al8, 'U' | 'R' | 'k'>) => { const i = p.R.map((x) => p.U / x), soll = i[0] + i[1] + i[2]; return { i, soll, ist: soll - i[p.k] }; };
 const AL8: Task = task({
   id: 'al8', karte: 'strom', stufe: 2, familie: 'fehler', title: 'Der Gesamtstrom ist zu klein', src: `${AL}58 und 62 (Messschaltung; Fehler und Werte eigen)`,
-  gen: () => { const [U, ...R] = pick<[number, number, number, number]>([[24, 2.2, 4.7, 10], [12, 1, 2.2, 4.7], [24, 10, 3.3, 6.8], [12, 4.7, 1.5, 2.2], [24, 6.8, 2.2, 3.3]]); return { U, R, k: pick([0, 1, 2]), o: ord(3, 3) }; },
+  gen: () => { const [U, ...R] = pick<[number, number, number, number]>([[24, 2.2, 4.7, 10], [12, 1, 2.2, 4.7], [24, 10, 3.3, 6.8], [12, 4.7, 1.2, 2.2], [24, 6.8, 2.2, 4.7]]); return { U, R, k: pick([0, 1, 2]), o: ord(3, 3) }; },
   draw: (p) => protokoll({ R: p.R.map(kO), U: V(p.U), I: mA(al8(p).ist, 2), ohneOhm: true }),
   text: (p) => `Du hast drei Widerstände parallel an ${l(V(p.U))} gelegt. P1 zeigt nur ${m(mA(al8(p).ist, 2))}. An einer Stelle hat ein Draht keinen Kontakt. Von aussen sieht man nichts. a) Welcher Strom müsste fliessen? b) Wie viel fehlt? c) Welcher Widerstand ist nicht angeschlossen? d) P2 zeigt trotzdem die volle Spannung. Warum?`,
   asks: (p) => { const x = al8(p); return [
@@ -138,7 +138,7 @@ const AL8: Task = task({
 const AL9: Task = task({
   id: 'al9', karte: 'praxis', stufe: 2, familie: 'fehler', title: 'Zwei Fehler im Messaufbau', src: `${AL}57–62 (Messschaltungen; Fehler eigen)`,
   gen: () => ({ o: ord(3, 3) }),
-  text: () => 'Jemand will den Strom und die Spannung an drei parallelen Widerständen messen. Im Aufbau stecken zwei Fehler. a) Tippe die falsch eingebauten Messgeräte an und wähle den Grund. b) Was passiert beim Einschalten zuerst? c) Nimm an, nur das zweite Gerät wäre falsch. Was passiert mit R3?',
+  text: () => 'Jemand will den Strom und die Spannung an drei parallelen Widerständen messen. Im Aufbau stecken zwei Fehler. a) Tippe die falsch eingebauten Messgeräte an und wähle den Grund. b) Was passiert beim Einschalten zuerst? c) Du behebst nur den gefährlichen Fehler, den anderen übersiehst du. Was passiert mit R3?',
   asks: (p) => [
     {
       kind: 'fehlerbild', k: 'a) Fehler', basis: () => falscherAufbau(), korrigiert: () => falscherAufbau(true), gruende: ['Strommesser liegt parallel', 'Spannungsmesser liegt in Reihe', 'Messgerät ist falsch gepolt'],
@@ -176,13 +176,14 @@ export function pruefe10(l0: Leitung[], ziel: 'ges' | 'R2'): Probelauf {
   const ids = KLEMMEN.map((k) => k.id), mit = netze(ids, [...l0, ['A1', 'A2']]), ohne = netze(ids, l0);
   const an = (n: Map<string, string>, a: string, b: string) => { const s = new Set([n.get(a), n.get(b)]); return s.size === 2 && s.has(n.get('+')) && s.has(n.get('-')); };
   const kurz = mit.get('+') === mit.get('-');
+  if (kurz) return { ok: false, zeilen: [{ ok: false, text: 'Kurzschluss: Plus und Minus sind direkt oder über den Strommesser verbunden.' }] };
   const r1 = an(mit, 'R1o', 'R1u'), r2 = an(mit, 'R2o', 'R2u'), r1o = an(ohne, 'R1o', 'R1u'), r2o = an(ohne, 'R2o', 'R2u');
   const strom = ziel === 'ges' ? !r1o && !r2o : r1o && !r2o;
   const zeilen = [
-    { ok: !kurz, text: kurz ? 'Kurzschluss: Plus und Minus sind direkt oder über den Strommesser verbunden.' : 'Kein Kurzschluss.' },
-    { ok: !kurz && r1 && r2, text: r1 && r2 ? 'R1 und R2 liegen parallel an der Quelle.' : `${!r1 ? 'R1' : 'R2'} liegt nicht an der vollen Spannung der Quelle.` },
-    { ok: !kurz && an(mit, 'V1', 'V2'), text: an(mit, 'V1', 'V2') ? 'P2 misst die Spannung.' : 'P2 liegt nicht zwischen Plus und Minus.' },
-    { ok: !kurz && r1 && r2 && strom, text: strom ? 'P1 misst den richtigen Strom.' : `P1 misst nicht ${ziel === 'ges' ? 'den Gesamtstrom' : 'nur den Strom durch R2'}.` },
+    { ok: true, text: 'Kein Kurzschluss.' },
+    { ok: r1 && r2, text: r1 && r2 ? 'R1 und R2 liegen parallel an der Quelle.' : `${!r1 ? 'R1' : 'R2'} liegt nicht an der vollen Spannung der Quelle.` },
+    { ok: an(mit, 'V1', 'V2'), text: an(mit, 'V1', 'V2') ? 'P2 misst die Spannung.' : 'P2 liegt nicht zwischen Plus und Minus.' },
+    { ok: r1 && r2 && strom, text: strom ? 'P1 misst den richtigen Strom.' : `P1 misst nicht ${ziel === 'ges' ? 'den Gesamtstrom' : 'nur den Strom durch R2'}.` },
   ];
   return { ok: zeilen.every((z) => z.ok), zeilen };
 }
@@ -197,17 +198,17 @@ const WARUM10: Record<'ges' | 'R2', string[]> = {
 const AL10: Task = task({
   id: 'al10', karte: 'strom', stufe: 3, familie: 'bild', title: 'Messgeräte selbst anschliessen', src: `${AL}58 und 62 (Messschaltung; Aufgabe eigen)`,
   gen: () => ({ z: pick(['ges', 'R2'] as const), o: ord(3) }),
-  text: (p) => `Verdrahte die Schaltung. R1 und R2 sollen parallel an der Quelle liegen. Der Strommesser P1 soll ${p.z === 'ges' ? `den ${m('Gesamtstrom I')}` : `nur den ${m('Teilstrom I2')} durch R2`} messen. Der Spannungsmesser P2 soll die ${l('Spannung U')} an den Widerständen messen. a) Verbinde die Anschlüsse. b) Was wäre, wenn du P1 und P2 vertauschst?`,
+  text: (p) => `Verdrahte die Schaltung. R1 und R2 sollen parallel an der Quelle liegen. Der Strommesser P1 soll ${p.z === 'ges' ? `den ${m('Gesamtstrom I')}` : `nur den ${f('Teilstrom I2')} durch R2`} messen. Der Spannungsmesser P2 soll die ${l('Spannung U')} an den Widerständen messen. a) Verbinde die Anschlüsse. b) Was passiert, wenn du P1 falsch anschliesst, nämlich parallel zu R1?`,
   asks: (p) => [
     { kind: 'schaltplan', k: 'a) Schaltung', basis: () => bausatz(), klemmen: KLEMMEN, soll: SOLL10[p.z], warum: WARUM10[p.z], probe: (x) => pruefe10(x, p.z), sperr: [[188, 38, 44, 44], [46, 170, 48, 80], [188, 206, 44, 48], [366, 200, 28, 60], [506, 200, 28, 60]], weich: [[190, 86, 40, 26], [236, 212, 32, 26], [402, 212, 34, 26], [542, 212, 34, 26]] },
-    W('b) vertauscht', p.o[0], 'Der Strommesser macht einen Kurzschluss', [['Der Spannungsmesser macht einen Kurzschluss', 'Der Spannungsmesser hat einen sehr grossen Innenwiderstand. Er kann keinen Kurzschluss machen.'], ['Beide Geräte zeigen nur negative Werte an', 'Negative Werte gibt es bei falscher Polung, nicht beim Vertauschen von Strom- und Spannungsmesser.']]),
+    W('b) P1 parallel', p.o[0], 'P1 macht einen Kurzschluss', [['P1 zeigt nur den Teilstrom I1', 'Dafür müsste I1 durch P1 hindurch, also P1 in Reihe zu R1. Parallel überbrückt er R1.'], ['P1 zeigt die Spannung an R1', 'Das macht nur ein Spannungsmesser mit sehr grossem Innenwiderstand. P1 hat fast 0 Ω.']]),
   ],
   tipps: (p) => ['Beginne mit den zwei Sammelleitungen: oben alles, was an Plus liegt, unten alles, was an Minus liegt.', p.z === 'ges' ? 'P1 kommt zwischen Plus und die obere Sammelleitung. Danach verzweigt sich der Strom.' : 'R1 geht direkt an Plus. P1 kommt zwischen Plus und den oberen Anschluss von R2.', 'P2 wird zuletzt angeschlossen: ein Anschluss oben, einer unten.'],
   loesung: (p) => [
     p.z === 'ges' ? 'P1 sitzt vor der Verzweigung: Plus → P1 → obere Sammelleitung. So fliessen I1 und I2 hindurch.' : 'P1 sitzt nach der Verzweigung im Zweig von R2: Plus → P1 → R2. I1 fliesst direkt zu R1.',
     'P2 liegt zwischen der oberen und der unteren Sammelleitung, also parallel.',
     'R1 und R2 haben oben und unten je einen gemeinsamen Knotenpunkt.',
-    'b) P1 läge dann direkt zwischen Plus und Minus. Sein Widerstand ist fast null: Kurzschluss.',
+    'b) R1 liegt zwischen Plus und Minus. P1 parallel dazu verbindet beide direkt. Sein Widerstand ist fast null: Kurzschluss.',
   ],
 });
 

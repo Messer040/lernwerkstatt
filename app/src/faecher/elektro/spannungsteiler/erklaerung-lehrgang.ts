@@ -49,9 +49,9 @@ export const LEHRGANG: SchrittMap = {
     const UA = `U_A ${z(al17(p.a, true, p.warm))}`, UB = `U_B ${z(al17(p.b, false, p.warm))}`;
     return E([
       [`Schau zuerst, wo der Fühler liegt und wo gemessen wird. In A misst du am Fühler selbst. In B misst du am festen Widerstand R2.`, () => zweiTeiler(p.a, p.b)],
-      [`Teiler A: ${p.a.toUpperCase()} heisst ${p.a === 'ptc' ? 'positiv: wärmer gibt mehr Ohm' : 'negativ: wärmer gibt weniger Ohm'}. Es wird ${T}. a) Der Widerstand <b>${w(rA)}</b>.`, hebe(() => zweiTeiler(p.a, p.b), 'R1')],
+      [`Teiler A: ${p.a.toUpperCase()} heisst ${p.a === 'ptc' ? 'positiv: wärmer gibt mehr Ohm' : 'negativ: wärmer gibt weniger Ohm'}. Es wird ${T}. a) Der Widerstand <b>${w(rA)}</b>.`, hebe(() => zweiTeiler(p.a, p.b), 'Teiler A')],
       [`Der Fühler hat jetzt einen ${rA ? 'grösseren' : 'kleineren'} Anteil am ganzen Widerstand. Er bekommt ${rA ? 'mehr' : 'weniger'} Spannung. b) U_A <b>${w(rA)}</b>.`, () => zweiTeiler(p.a, p.b, { ua: UA })],
-      [`Teiler B: Der ${p.b.toUpperCase()} liegt oben. Sein Widerstand ${w(rB)}, also ${w(rB)} auch die Spannung an ihm.`, hebe(() => zweiTeiler(p.a, p.b, { ua: UA }), 'R2')],
+      [`Teiler B: Der ${p.b.toUpperCase()} liegt oben. Sein Widerstand ${w(rB)}, also ${w(rB)} auch die Spannung an ihm.`, hebe(() => zweiTeiler(p.a, p.b, { ua: UA }), 'Teiler B')],
       [`Die Summe der beiden Spannungen ist fest. Für R2 bleibt ${rB ? 'weniger' : 'mehr'}. c) U_B <b>${w(!rB)}</b>.`, () => zweiTeiler(p.a, p.b, { ua: UA, ub: UB })],
     ], { test: 'Fühler unten: Spannung geht mit dem Widerstand. Fühler oben: Spannung geht gegen den Widerstand.', falle: 'Nur auf PTC oder NTC schauen und vergessen, an welchem Teil die Spannung abgegriffen wird.' });
   },

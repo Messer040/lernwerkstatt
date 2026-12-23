@@ -52,7 +52,7 @@ export type Al21 = { U: number; Im: number; Ra: number; Rb: number; o: number[][
 export const netz = (U: number, Im: number, R: number) => (U / R <= Im ? { U, I: U / R, grenze: false } : { U: Im * R, I: Im, grenze: true });
 const AL21: Task = task({
   id: 'al21', karte: 'quelle', stufe: 2, familie: 'bild', title: 'Netzgerät mit Strombegrenzung', src: `${AL}68 (Kennlinie des geregelten Netzgeräts; Strombegrenzung und Werte eigen)`,
-  gen: () => { const [U, Im, Ra, Rb] = pick([[12, 0.5, 40, 10], [24, 1, 40, 12], [12, 1, 20, 6], [5, 0.5, 20, 4], [24, 2, 16, 6], [10, 0.5, 25, 8]]); return { U, Im, Ra, Rb, o: ord(3) }; },
+  gen: () => { const [U, Im, Ra, Rb] = pick([[12, 0.5, 40, 10], [24, 1.5, 40, 12], [12, 0.8, 20, 6], [5, 0.5, 20, 4], [24, 2, 16, 6], [10, 0.5, 25, 8]]); return { U, Im, Ra, Rb, o: ord(3) }; },
   draw: (p) => begrenzung(p.U, p.Im),
   text: (p) => `Am Labornetzgerät stellst du ${l('U = ' + V(p.U))} und eine Strombegrenzung von ${m(A(p.Im))} ein. Das Bild zeigt die Kennlinie. a) Welcher Strom fliesst durch R = ${O(p.Ra)}? b) Du nimmst R = ${O(p.Rb)}. Welche Spannung zeigt das Netzgerät jetzt an? c) Wie gross muss R mindestens sein, damit die eingestellte Spannung bleibt? d) Zwei Kabel berühren sich: Kurzschluss. Was zeigt das Netzgerät?`,
   asks: (p) => [
@@ -108,13 +108,13 @@ const AL22: Task = task({
 export type Al23 = { U0: number; UN: number; IN: number; teil: number; Uz: number; o: number[][] };
 export const al23 = (p: Pick<Al23, 'U0' | 'UN' | 'IN' | 'teil'>) => { const Ri = (p.U0 - p.UN) / p.IN, I = p.teil * p.IN; return { Ri, I, U: p.U0 - I * Ri, Pv: (p.U0 - p.UN) * p.IN }; };
 const AL23: Task = task({
-  id: 'al23', karte: 'quelle', stufe: 2, familie: 'kette', title: 'Auf dem Netzteil steht 12 V, du misst mehr', src: `${AL}67 (Kleintransformator mit Innenwiderstand; Situation und Werte eigen)`,
-  gen: () => { const [U0, UN, IN] = pick([[16, 12, 0.5], [17, 12, 1], [12, 9, 0.6], [15, 12, 0.3], [30, 24, 0.5], [8, 6, 0.4]]); return { U0, UN, IN, teil: pick([0.25, 0.5]), Uz: UN + 1, o: ord(3) }; },
+  id: 'al23', karte: 'quelle', stufe: 2, familie: 'kette', title: 'Netzteil: Du misst mehr Volt, als draufsteht', src: `${AL}67 (Kleintransformator mit Innenwiderstand; Situation und Werte eigen)`,
+  gen: () => { const [U0, UN, IN] = pick([[16, 12, 0.5], [17, 12, 1], [12, 9, 0.6], [15, 12, 0.3], [30, 24, 0.5], [9, 6, 0.4]]); return { U0, UN, IN, teil: pick([0.25, 0.5]), Uz: UN + 1, o: ord(3) }; },
   draw: (p) => ersatzquelleBild({ U0: V(p.U0), Ri: '?', U: 'U', I: 'I' }),
   text: (p) => `Auf einem einfachen Steckernetzteil steht «${fmt(p.UN)} V DC, ${fmt(p.IN)} A». Ohne Last misst du aber ${l(V(p.U0))}. Bei ${m(A(p.IN))} sind es genau ${l(V(p.UN))}. Das Netzteil hat keine Regelung. Rechne mit einem festen Innenwiderstand. a) Wie gross ist R_i? b) Welche Spannung liegt an, wenn ein Gerät nur ${m(A(p.teil * p.IN, 3))} braucht? c) Welche Leistung wird bei ${A(p.IN)} im Netzteil zu Wärme? d) Das Gerät verträgt höchstens ${V(p.Uz)}. Passt das Netzteil?`,
   asks: (p) => { const x = al23(p); return [
     { k: 'a) R_i', unit: 'Ω', v: x.Ri, d: 2 }, { k: 'b) U', unit: 'V', v: x.U, d: 2 }, { k: 'c) P im Netzteil', unit: 'W', v: x.Pv, d: 2 },
-    W('d) Netzteil', p.o[0], 'nein, die Spannung ist zu hoch', [['ja, denn auf dem Netzteil steht der passende Wert', 'Die aufgedruckte Spannung gilt nur beim Nennstrom. Das Gerät braucht weniger Strom.'], ['ja, denn das Gerät braucht weniger Strom', 'Gerade darum ist die Spannung höher: Am Innenwiderstand geht weniger verloren.']]),
+    W('d) Netzteil', p.o[0], 'nein, die Spannung ist zu hoch', [['ja, die Spannung bleibt tief genug', `Vergleiche b) mit ${V(p.Uz)}. Die aufgedruckte Spannung gilt nur beim Nennstrom.`], ['nein, der Strom ist zu gross', 'Das Gerät bestimmt den Strom. Es nimmt nur so viel, wie es braucht.']]),
   ]; },
   fehler: (p) => { const x = al23(p); return [
     { ask: 0, v: p.UN / p.IN, msg: 'Das ist der Widerstand der Last. An R_i liegt der Unterschied der zwei Spannungen.' }, { ask: 0, v: p.U0 / p.IN, msg: 'An R_i liegt nicht die ganze Leerlaufspannung, nur der Unterschied.' },

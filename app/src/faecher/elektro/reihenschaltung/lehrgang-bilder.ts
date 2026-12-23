@@ -7,12 +7,12 @@ import { plan } from '../messen-quelle/lehrgang-bilder';
 export function messReihe(o: { R1: string; R2: string; U?: string; v: string[]; I?: string; u?: (string | undefined)[]; luecke?: boolean }) {
   const p = plan(400, 'Reihenschaltung mit vier Messgeräten'), yo = 90, yu = 370, ym = 230, u = o.u ?? [];
   p.q(50, yo, yu, 'G', o.U);
-  p.L([50, yo], [180, yo]); p.L([224, yo], [545, yo]); p.L([50, yu], [545, yu]);
+  p.L([50, yo], [180, yo]); p.L([224, yo], [525, yo]); p.L([50, yu], [525, yu]);
   if (o.luecke) { p.kl(180, yo); p.kl(224, yo); p.T(202, yo - 26, 'P1 ausgebaut', p.mitte); } else p.mh(202, yo, 'A', 'P1', o.I);
-  p.mv(275, yo, yu, 'V', o.v[0], u[0]); p.k(275, yo); p.k(275, yu);
-  p.rv(430, yo, ym, 'R1', o.R1); p.rv(430, ym, yu, 'R2', o.R2);
-  p.L([430, ym], [545, ym]); p.k(430, yo); p.k(430, ym); p.k(430, yu);
-  p.mv(545, yo, ym, 'V', o.v[1], u[1], 'r'); p.mv(545, ym, yu, 'V', o.v[2], u[2], 'r'); p.k(545, ym);
+  p.mv(258, yo, yu, 'V', o.v[0], u[0]); p.k(258, yo); p.k(258, yu);
+  p.rv(408, yo, ym, 'R1', o.R1); p.rv(408, ym, yu, 'R2', o.R2);
+  p.L([408, ym], [525, ym]); p.k(408, yo); p.k(408, ym); p.k(408, yu);
+  p.mv(525, yo, ym, 'V', o.v[1], u[1], 'r'); p.mv(525, ym, yu, 'V', o.v[2], u[2], 'r'); p.k(525, ym);
   return p.s;
 }
 

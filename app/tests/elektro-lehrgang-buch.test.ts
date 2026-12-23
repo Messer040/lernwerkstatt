@@ -1,10 +1,10 @@
 // Buchwerte des Automatiker-Lehrgangs (S. 55–68) an den Rechenfunktionen der Aufgaben al1–al23 prüfen.
 import { expect, test } from 'vitest';
 import { al1, al3 } from '../src/faecher/elektro/reihenschaltung/lehrgang';
-import { al5, al6, al7, al8, par, pruefe10, SOLL10 } from '../src/faecher/elektro/parallelschaltung/lehrgang';
+import { al5, al6, al7, al8, AUFGABEN_LEHRGANG as PAR, par, pruefe10, SOLL10, type Al8 } from '../src/faecher/elektro/parallelschaltung/lehrgang';
 import { al11, al12, al13 } from '../src/faecher/elektro/gemischt/lehrgang';
 import { al15, al16, al17, al18 } from '../src/faecher/elektro/spannungsteiler/lehrgang';
-import { al23, innen, netz } from '../src/faecher/elektro/messen-quelle/lehrgang';
+import { al23, AUFGABEN_LEHRGANG as QUELLE, innen, netz, type Al21, type Al23 } from '../src/faecher/elektro/messen-quelle/lehrgang';
 
 const nah = (a: number, b: number, d = 2) => expect(a).toBeCloseTo(b, d);
 test('S. 56: 24 V an 3,3 kΩ und 2,2 kΩ in Reihe', () => { const x = al1({ U: 24, R1: 3.3, R2: 2.2 }); nah(x.I, 4.36); nah(x.u[1], 14.4); nah(x.u[2], 9.6); });
@@ -25,3 +25,11 @@ test('S. 65: 5,6 V bei halber Stellung', () => nah(al15({ U: 12, R: 1, x: 0.5, U
 test('PTC/NTC im Teiler', () => { expect(al17('ptc', true, true)).toBe(true); expect(al17('ntc', true, true)).toBe(false); expect(al17('ntc', false, true)).toBe(true); expect(al17('ptc', false, true)).toBe(false); });
 test('NTC 4 kΩ mit 4 kΩ: halbe Spannung', () => { const x = al18(12, 4, 40); nah(x.U2, 6); });
 test('S. 67: Innenwiderstand, S. 68: Netzgerät', () => { nah(innen(12, 10, 5).Ri, 1); expect(netz(12, 0.5, 10)).toEqual({ U: 5, I: 0.5, grenze: true }); nah(netz(12, 0.5, 40).I, 0.3); const x = al23({ U0: 16, UN: 12, IN: 0.5, teil: 0.5 }); nah(x.Ri, 8); nah(x.U, 14); nah(x.Pv, 2); });
+test('Zufallswerte bleiben eindeutig (al8, al21, al23)', () => {
+  const gen = <P>(ts: typeof PAR, id: string) => ts.find((t) => t.id === id)!.gen() as P;
+  for (let i = 0; i < 200; i++) {
+    const a = gen<Al8>(PAR, 'al8'), x = al8(a); expect(Math.abs(x.ist - x.i[a.k]) / x.i[a.k]).toBeGreaterThan(0.1); // fehlender Strom ≠ Anzeige
+    const b = gen<Al21>(QUELLE, 'al21'); expect(b.Im).not.toBe(1); // sonst U · I = U : I
+    const c = gen<Al23>(QUELLE, 'al23'); expect(al23(c).U).toBeGreaterThan(c.Uz + 0.4); // Antwort «zu hoch» stimmt
+  }
+});

@@ -86,6 +86,6 @@ export const LEHRGANG: SchrittMap = {
       : ['R1 hängt schon direkt an Plus. Nur R2 kommt hinter P1. So fliesst nur I2 durch P1.', verdrahtet('R2', [0, 1, 2, 3])],
     ['Unten werden alle Enden miteinander und mit Minus verbunden. Das ist die untere Sammelleitung.', verdrahtet(p.z, p.z === 'ges' ? [0, 1, 3, 4, 5, 6] : [0, 1, 2, 3, 4, 5, 6])],
     ['P2 liegt zwischen oberer und unterer Sammelleitung. Er misst die Spannung an R1 und R2. Fertig.', hebe(verdrahtet(p.z, [0, 1, 2, 3, 4, 5, 6]), 'P2')],
-    ['Kontrolle: Denke dir P1 weg. ' + (p.z === 'ges' ? 'Dann bekommt kein Widerstand mehr Strom. P1 misst also alles.' : 'Dann bekommt R1 weiter Strom, R2 nicht. P1 misst also nur I2.') + ' b) Wären P1 und P2 vertauscht, läge der Strommesser parallel: Kurzschluss.', hebe(verdrahtet(p.z, [0, 1, 2, 3, 4, 5, 6]), 'P1')],
+    ['Kontrolle: Denke dir P1 weg. ' + (p.z === 'ges' ? 'Dann bekommt kein Widerstand mehr Strom. P1 misst also alles.' : 'Dann bekommt R1 weiter Strom, R2 nicht. P1 misst also nur I2.') + ' b) Läge P1 parallel zu R1, würde er Plus und Minus direkt verbinden: Kurzschluss.', hebe(verdrahtet(p.z, [0, 1, 2, 3, 4, 5, 6]), 'P1')],
   ], { lesen: ['Orange Linien: deine Leitungen.', 'Kreis mit A: Strommesser P1. Kreis mit V: Spannungsmesser P2.', 'Orange Punkte: Knotenpunkte.'] }),
 };
