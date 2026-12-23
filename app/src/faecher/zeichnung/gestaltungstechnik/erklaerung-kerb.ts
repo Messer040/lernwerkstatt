@@ -107,15 +107,17 @@ export const KERB: SchrittMap = {
   },
   gt44: (p) => {
     const gw = sigmaGW(235, p.b1, p.b2, p.bk), zul = gw / p.nD, u = 'N/mm²';
+    // so viele Stellen für σ_GW, dass die Division mit den gezeigten Zahlen aufgeht
+    const g = fmt(gw, [1, 2, 3].find((k) => fmt(+gw.toFixed(k) / p.nD, 1) === fmt(zul, 1)) ?? 3);
     const alle: Balken[] = [{ t: 'Probe|σ_bW', v: 235, w: '235' }, { t: '· b_1|Oberfläche', v: 235 * p.b1, w: fmt(235 * p.b1, 1) }, { t: '· b_2|Grösse', v: 235 * p.b1 * p.b2, w: fmt(235 * p.b1 * p.b2, 1) }, { t: ': β_k|σ_GW', v: gw, w: fmt(gw, 1), art: 'weg' }, { t: ': ν_D|σ_zul', v: zul, w: fmt(zul, 1), art: 'gut' }];
     const tr = (n: number) => saeulen('Festigkeit in N/mm², Schritt für Schritt', alle.slice(0, n), { max: 235, plaetze: 5 });
     return E([
       [gegGes(`σ_bW = 235 ${u}, b₁ = ${fmt(p.b1)}, b₂ = ${fmt(p.b2)}, β<sub>k</sub> = ${fmt(p.bk, 1)}, ν<sub>D</sub> = ${fmt(p.nD, 1)}`, `σ_GW und σ_zul in ${u}`), () => B.achseBiegung('d', true)],
       ['σ_bW stammt aus Versuchen mit einer kleinen, polierten Probe ohne Kerbe. Deine Achse ist rauer, grösser und hat einen Absatz. Jeder Unterschied kostet Festigkeit.', tr(1)],
       ['b₁ und b₂ sind kleiner als 1. Malnehmen macht den Wert kleiner. β<sub>k</sub> ist grösser als 1. Darum teilst du dort. So geht es bei allen dreien nach unten.', tr(3)],
-      [`a) Einsetzen: ${eq(`σ_GW = 235 ${u} · ${fmt(p.b1)} · ${fmt(p.b2)} : ${fmt(p.bk, 1)} = ${fmt(gw, 1)} ${u}`)}.`, tr(4)],
+      [`a) Einsetzen: ${eq(`σ_GW = 235 ${u} · ${fmt(p.b1)} · ${fmt(p.b2)} : ${fmt(p.bk, 1)} = ${g} ${u}`)}.`, tr(4)],
       ['σ_GW ist die Grenze, die das Bauteil auf Dauer gerade noch aushält. Im Betrieb willst du Abstand davon. Darum teilst du durch die Sicherheit ν<sub>D</sub>.', () => B.achseBiegung('d', true)],
-      [`b) ${eq(`σ_zul = ${fmt(gw, 1)} ${u} : ${fmt(p.nD, 1)} = ${fmt(zul, 1)} ${u}`)}.`, mitZeilen(tr(5), [`σ_zul = ${fmt(zul, 1)} N/mm²`], { resultat: true })],
+      [`b) ${eq(`σ_zul = ${g} ${u} : ${fmt(p.nD, 1)} = ${fmt(zul, 1)} ${u}`)}.`, mitZeilen(tr(5), [`σ_zul = ${fmt(zul, 1)} N/mm²`], { resultat: true })],
       [`Kontrolle rückwärts: ${eq(`${fmt(zul, 1)} · ${fmt(p.nD, 1)} · ${fmt(p.bk, 1)} : (${fmt(p.b1)} · ${fmt(p.b2)}) = ${fmt((+zul.toFixed(1) * p.nD * p.bk) / (p.b1 * p.b2), 0)} ${u}`)}. Das ist wieder etwa σ_bW = 235 ${u}. Wer mit β<sub>k</sub> malnimmt, käme über 235. Das kann mit einer Kerbe nicht sein.`, tr(5)],
     ]);
   },

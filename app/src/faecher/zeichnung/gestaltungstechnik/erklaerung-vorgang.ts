@@ -10,7 +10,7 @@ const eckRest = (g: S) => { for (const [x, y, a, b] of [[220, 48, 1, 1], [500, 4
 
 export const VG: Partial<Record<MotivName, { s: Z; g: Z }>> = {
   nahtKreuzung: {
-    s: (g) => { for (const [x, y, n] of [[372, 84, '1'], [410, 138, '2'], [300, 142, '3']] as const) wort(g, x, y, n, 'weg', { 'font-size': 23 }); ring(g, 346, 146, 24, 'weg'); wort(g, 600, 60, 'drei Nähte im Eck', 'weg', R); },
+    s: (g) => { for (const [x, y, n] of [[366, 112, '1'], [410, 138, '2'], [300, 142, '3']] as const) wort(g, x, y, n, 'weg', { 'font-size': 23 }); ring(g, 346, 146, 24, 'weg'); wort(g, 600, 60, 'drei Nähte im Eck', 'weg', R); },
     g: (g) => { ring(g, 356, 140, 24, 'gut'); wort(g, 600, 60, 'Nähte getrennt', 'gut', R); },
   },
   zugaenglich: {

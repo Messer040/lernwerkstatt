@@ -16,7 +16,7 @@ type KP = { nr: number[]; f: number[] };
 // ---------- gtk1 ----------
 const GUSS: [string, (g: S) => void][] = [
   ['Ein Lunker entsteht, wo das Metall zuletzt erstarrt. Such den grössten Kreis, der ins Metall passt. In der Ecke rechts ist er viel grösser als in der Wand.', (g) => { oval(g, 472, 206, 40, 40, WARM, 0.8, { stroke: FARBE.weg, 'stroke-width': 3 }); lunker(g, 472, 206, 18); oval(g, 307, 130, 21, 21, FARBE.blau, 0.3, { stroke: FARBE.blau, 'stroke-width': 2.4 }); wort(g, 424, 118, 'zuletzt fest', 'weg'); }],
-  ['Beim Abkühlen zieht sich das Teil zusammen. In einer scharfen Innenecke drängen sich die Spannungen. Rechts von der Wand ist gerundet, links nicht.', (g) => { ring(g, 284, 222, 18, 'weg'); riss(g, 'M286,224 L296,232 L292,240 L303,250'); ring(g, 338, 214, 20, 'gut'); wort(g, 262, 206, 'scharf', 'weg', R); wort(g, 352, 200, 'rund', 'gut'); }],
+  ['Beim Abkühlen zieht sich das Teil zusammen. In einer scharfen Innenecke drängen sich die Spannungen. Rechts von der Wand ist gerundet, links nicht.', (g) => { ring(g, 284, 222, 18, 'weg'); riss(g, 'M286,224 L296,232 L292,240 L303,250'); ring(g, 338, 214, 20, 'gut'); wort(g, 262, 250, 'scharf', 'weg', R); wort(g, 352, 200, 'rund', 'gut'); }],
   ['Modell und Sand gleiten beim Ausheben aneinander vorbei. Such die hohe Wand, die genau parallel zum Pfeil steht. Sie reibt auf der ganzen Höhe.', (g) => { strich(g, 'M332,66 V200 M282,66 V216', 'weg', 6); wort(g, 346, 150, 'reibt', 'weg'); }],
   ['Blau ist gefräst. Der Fräser muss über die ganze Unterseite. Für einen sicheren Stand würden zwei schmale Streifen genügen.', (g) => { strich(g, 'M120,275 H526', 'weg', 8); wort(g, 320, 262, 'alles fräsen', 'weg', M); }],
 ];
@@ -40,7 +40,7 @@ const quer = (d: number, wert?: string): Bild => bild(250, 'Kreisquerschnitt unt
 // ---------- gtk4 ----------
 const BIEG: [number, number, number][] = [[4, 5, 6], [5, 6, 8], [6, 8, 10], [7, 10, 12], [8, 12, 16], [10, 16, 20]];
 const tabelle = (t: number, zeile: 'quer' | 'längs' | null): Bild => bild(190, 'Kleinster Biegehalbmesser S235JR', (s) => {
-  const X = (k: number) => 130 + k * 84; txt(s, 16, 46, 'Dicke in mm', { 'font-size': 18 });
+  const X = (k: number) => 130 + k * 84; txt(s, 16, 46, 'Dicke mm', { 'font-size': 18 });
   (['quer', 'längs'] as const).forEach((n, r) => { if (n === zeile) s.append(el('rect', { x: 10, y: 66 + r * 50, width: 618, height: 44, fill: '#fff3c4' })); txt(s, 16, 96 + r * 50, n, { 'font-size': 20, 'font-weight': 600 }); });
   BIEG.forEach(([d, q, l], k) => { const h = d === t; if (h) s.append(el('rect', { x: X(k) - 34, y: 18, width: 68, height: 144, fill: 'none', stroke: '#e0b400', 'stroke-width': 4 })); [d, q, l].forEach((v, r) => txt(s, X(k), 46 + r * 50, String(v), { ...M, 'font-size': 21, 'font-weight': h && (r === 0 || (r === 1 && zeile === 'quer') || (r === 2 && zeile === 'längs')) ? 800 : 400 })); });
   linie(s, 10, 62, 628, 62, 1.6);
@@ -114,7 +114,7 @@ export const KLAUSUR: SchrittMap = {
     const w = W(p.d), sb = (p.M * 1000) / w, gw = sigmaGW(235, p.b1, p.b2, p.bk), nu = gw / sb, ok = nu >= 1.5, u = 'N/mm²';
     const st = [1, 2, 3].find((k) => fmt(+gw.toFixed(k) / +sb.toFixed(k), 2) === fmt(nu, 2)) ?? 3, a = fmt(sb, st), g = fmt(gw, st), bv = 'β<sub>k</sub>', nD = 'ν<sub>D</sub>';
     const max = Math.max(gw, sb * 1.5);
-    const s3 = (n: number) => saeulen('Wirkt und hält aus', [{ t: 'wirkt|σ_b', v: sb, w: fmt(sb, 1), art: 'kraft' as const }, { t: 'verlangt|1,5 · σ_b', v: sb * 1.5, w: fmt(sb * 1.5, 1), art: 'grau' as const }, { t: 'hält aus|σ_GW', v: gw, w: fmt(gw, 1), art: ok ? 'gut' as const : 'weg' as const }].slice(0, n), { max, plaetze: 3 });
+    const s3 = (n: number) => saeulen('Wirkt und hält aus', [{ t: 'wirkt|σ_b', v: sb, w: fmt(sb, 1), art: 'kraft' as const }, { t: 'verlangt|1,5 · σ_b', v: sb * 1.5, w: fmt(1.5 * +sb.toFixed(1), 2), art: 'grau' as const }, { t: 'hält aus|σ_GW', v: gw, w: fmt(gw, 1), art: ok ? 'gut' as const : 'weg' as const }].slice(0, n), { max, plaetze: 3 });
     return E([
       [gegGes(`⌀${p.d} mm, M_b = ${p.M} N·m, σ_bW = 235 ${u}, b₁ = ${fmt(p.b1)}, b₂ = ${fmt(p.b2)}, ${bv} = ${fmt(p.bk, 1)}, verlangt ${nD} ≥ 1,5`, `σ_b, σ_GW, ${nD}, Urteil`), () => B.achseBiegung(`⌀${p.d}`)],
       [`Zuerst die Einheiten: ${eq(`M_b = ${p.M} N·m · 1000 = ${p.M * 1000} N·mm`)}. Dann passt es zu mm und N/mm².`, () => B.achseBiegung(`⌀${p.d}`)],
@@ -123,7 +123,7 @@ export const KLAUSUR: SchrittMap = {
       [`b) Oberfläche, Grösse und Kerbe schwächen die Achse: ${eq(`σ_GW = 235 ${u} · ${fmt(p.b1)} · ${fmt(p.b2)} : ${fmt(p.bk, 1)} = ${g} ${u}`)}. So viel hält sie auf Dauer aus.`, saeulen('Festigkeit nach und nach', [{ t: 'Probe|σ_bW', v: 235, w: '235' }, { t: '· b_1 · b_2', v: 235 * p.b1 * p.b2, w: fmt(235 * p.b1 * p.b2, 1) }, { t: ': β_k|σ_GW', v: gw, w: fmt(gw, 1), art: 'weg' }], { max: 235 })],
       [`c) Aushalten geteilt durch wirken: ${eq(`${nD} = ${g} ${u} : ${a} ${u} = ${fmt(nu, 2)}`)}.`, mitZeilen(s3(3), [`ν_D = ${fmt(nu, 2)}`], { resultat: true })],
       [`d) ${fmt(nu, 2)} ist ${ok ? 'grösser' : 'kleiner'} als 1,5. <b>${ok ? 'Sie hält. Ein grösserer Radius gäbe noch mehr Reserve.' : 'Sie hält nicht. Ein grösserer Radius senkt die Kerbwirkung.'}</b> Ein kleinerer Radius wäre falsch: Die Kerbe wird schärfer, ${bv} steigt.`, () => B.achseBiegung(`⌀${p.d}`, true)],
-      [`Kontrolle: Für 1,5-fache Sicherheit müsste σ_GW mindestens ${eq(`1,5 · ${fmt(sb, 1)} = ${fmt(1.5 * +sb.toFixed(1), 1)} ${u}`)} sein. Vorhanden sind ${fmt(gw, 1)} ${u}. Das ist ${ok ? 'mehr. Die Achse genügt' : 'weniger. Die Achse genügt nicht'}.`, s3(3)],
+      [`Kontrolle: Für 1,5-fache Sicherheit müsste σ_GW mindestens ${eq(`1,5 · ${fmt(sb, 1)} = ${fmt(1.5 * +sb.toFixed(1), 2)} ${u}`)} sein. Vorhanden sind ${fmt(gw, 1)} ${u}. Das ist ${ok ? 'mehr. Die Achse genügt' : 'weniger. Die Achse genügt nicht'}.`, s3(3)],
     ]);
   },
   gtk4: (p: { b: [number, number, number] }) => {
