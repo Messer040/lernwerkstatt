@@ -123,8 +123,8 @@ export const SCHRITTE: SchrittMap = {
       [gegGes(`${m(`I_L = ${p.I} mA`)}, t = 10 ms, C = ${p.C1} µF und ${fmt(p.C2)} µF`, v('ΔU')), k({ phasen: 'nr' })],
       ['Der Kondensator ist ein Tank. In Phase 1 füllt ihn der Gleichrichter ganz kurz.', k({ phasen: 'name', an: 1 })],
       ['a) In Phase 2 speist er die Last allein. Die Spannung sinkt: Er entlädt sich.', k({ phasen: 'name', an: 2 })],
-      [`b) ${eq(`${v('ΔU')} = ${p.I} mA · 10 ms : ${p.C1} µF = ${v(fmt(a) + ' V')}`)}. Die Einheiten passen: mA · ms = µAs, durch µF gibt V.`, R(k({ zeit: '10 ms' }), `ΔU = ${p.I} mA · 10 ms : ${p.C1} µF`, `ΔU = ${fmt(a)} V`)],
-      [`c) Grösserer Tank, kleinere Schwankung: ${eq(`${v('ΔU')} = ${p.I} mA · 10 ms : ${p.C2} µF = ${v(fmt(b) + ' V')}`)}`, R(k({ tief: 0.93 }), `ΔU = ${p.I} mA · 10 ms : ${p.C2} µF`, `ΔU = ${fmt(b)} V`)],
+      [`b) ${eq(`${v('ΔU')} = ${p.I} mA · 10 ms : ${p.C1} µF = ${v(fmt(a, a < 1 ? 3 : 2) + ' V')}`)}. Die Einheiten passen: mA · ms = µAs, durch µF gibt V.`, R(k({ zeit: '10 ms' }), `ΔU = ${p.I} mA · 10 ms : ${p.C1} µF`, `ΔU = ${fmt(a, a < 1 ? 3 : 2)} V`)],
+      [`c) Grösserer Tank, kleinere Schwankung: ${eq(`${v('ΔU')} = ${p.I} mA · 10 ms : ${p.C2} µF = ${v(fmt(b, b < 1 ? 3 : 2) + ' V')}`)}`, R(k({ tief: 0.93 }), `ΔU = ${p.I} mA · 10 ms : ${p.C2} µF`, `ΔU = ${fmt(b, b < 1 ? 3 : 2)} V`)],
       [`d) Nach C umstellen: ${eq(`C = ${p.I} mA · 10 ms : ${fmt(p.z)} V = ${fmt((p.I * 10) / p.z)} µF`)}`, R(k({ du: `${fmt(p.z)} V` }), `C = ${p.I} mA · 10 ms : ${fmt(p.z)} V`, `C = ${fmt((p.I * 10) / p.z)} µF`)],
       [`e) Doppelter Strom leert den Tank doppelt so schnell: ΔU wird doppelt so gross. Kontrolle: ${fmt(p.C2)} µF ist ${fmt(p.C2 / p.C1)}-mal grösser, ΔU ist ${fmt(a / b)}-mal kleiner.`, k({ tief: 0.6 })],
     ]);

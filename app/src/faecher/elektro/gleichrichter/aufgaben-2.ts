@@ -65,8 +65,8 @@ export const AUFGABEN_2: Task[] = sauber([
     tipps: () => ['Ein Kondensator ist wie ein Wassertank: Er wird kurz gefüllt und läuft dann langsam aus.', 'mA · ms = µAs, und µAs : µF = V. So brauchst du keine Zehnerpotenzen.', 'b) I_L · 10 ms : C. d) Umstellen: C = I_L · t : ΔU.'],
     loesung: (p) => [
       'a) Phase 2: Die Spannung sinkt langsam, der Kondensator gibt Ladung ab. In Phase 1 wird er geladen.',
-      `b) ${eq(`${v('ΔU')} = ${m('I_L')} · t : C = ${p.I} mA · 10 ms : ${p.C1} µF = ${v(fmt(welle(p.I, 10, p.C1)) + ' V')}`)}`,
-      `c) ${eq(`${v('ΔU')} = ${p.I} mA · 10 ms : ${p.C2} µF = ${v(fmt(welle(p.I, 10, p.C2)) + ' V')}`)}`,
+      `b) ${eq(`${v('ΔU')} = ${m('I_L')} · t : C = ${p.I} mA · 10 ms : ${p.C1} µF = ${v(fmt(welle(p.I, 10, p.C1), welle(p.I, 10, p.C1) < 1 ? 3 : 2) + ' V')}`)}`,
+      `c) ${eq(`${v('ΔU')} = ${p.I} mA · 10 ms : ${p.C2} µF = ${v(fmt(welle(p.I, 10, p.C2), welle(p.I, 10, p.C2) < 1 ? 3 : 2) + ' V')}`)}`,
       `d) ${eq(`C = ${m('I_L')} · t : ${v('ΔU')} = ${p.I} mA · 10 ms : ${fmt(p.z)} V = ${fmt((p.I * 10) / p.z)} µF`)}`,
       'e) Doppelter Strom, doppelte Welligkeit. In Wirklichkeit ist sie etwas kleiner, weil die nächste Halbwelle schon vor der Spitze wieder lädt.',
     ],
