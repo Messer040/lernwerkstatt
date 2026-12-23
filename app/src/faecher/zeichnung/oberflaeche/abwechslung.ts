@@ -10,6 +10,7 @@ import { fuehrungsbolzen, zweiProfile } from './bilder-abwechslung';
 const o5 = (n = 1) => [...Array(n)].map(() => mische(5));
 const tab = (kopf: string[], zeilen: string[][]) =>
   `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const fx = (x: number, d: number) => x.toFixed(d).replace('.', ',');
 const stk = (k: string, v: number) => ({ k, unit: 'Teile', v, exakt: true, d: 0 });
 const mue = (k: string, v: number) => ({ k, unit: 'µm', v, exakt: true, d: Number.isInteger(v) ? 0 : 1 });
 
@@ -141,7 +142,7 @@ export const w38 = (r: [number, number][]) => ({
 const a38 = task<P38>({
   id: 'ob38', karte: 'messen', stufe: 2, familie: 'begruenden', title: 'Dichtfläche prüfen: Ra gut, Rz schlecht?',
   gen: erst<P38>({ r: R38[0], o: [[2, 1, 0, 3, 4], [1, 0, 2, 3, 4]] }, () => ({ r: mischen(pick(R38)), o: o5(2) })),
-  text: (p) => `Acht Wellen haben eine Dichtfläche. Auf der Zeichnung steht: Ramax 0,8 und Rzmax 6,3. Es gilt also die max-Regel. Pro Welle ist der grösste gemessene Wert notiert, in µm.${tab(['Welle', 'Ra', 'Rz', 'Welle', 'Ra', 'Rz'], [0, 1, 2, 3].map((i) => [String(i + 1), fmt(p.r[i][0]), fmt(p.r[i][1]), String(i + 5), fmt(p.r[i + 4][0]), fmt(p.r[i + 4][1])]))}`,
+  text: (p) => `Acht Wellen haben eine Dichtfläche. Auf der Zeichnung steht: Ramax 0,8 und Rzmax 6,3. Es gilt also die max-Regel. Pro Welle ist der grösste gemessene Wert notiert, in µm.${tab(['Welle', 'Ra', 'Rz', 'Welle', 'Ra', 'Rz'], [0, 1, 2, 3].map((i) => [i, i + 4].flatMap((j) => [String(j + 1), fx(p.r[j][0], 2), fx(p.r[j][1], 1)])))}`,
   asks: (p) => { const w = w38(p.r); return [
     stk('a) Wie viele Wellen sind gut?', w.gut),
     stk('b) Wie viele Wellen fallen nur wegen Rz durch?', w.nurRz),

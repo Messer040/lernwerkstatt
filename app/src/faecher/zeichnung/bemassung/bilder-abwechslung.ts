@@ -65,11 +65,14 @@ export function drehteil(o: Drehteil): { s: S; X: number[]; cy: number; k: numbe
     const y = unten + 40 + m.zeile * 36, u = (j: number) => cy + (j === 0 ? r[0] : j === n ? r[n - 1] - fr : Math.max(r[j - 1], r[j]));
     massW(s, X[m.i], X[m.j], y, m.t, u(m.i), u(m.j));
   });
-  if (fr && o.fase) {
-    const y = cy - r[n - 1] - 26;
-    L(s, xe - fr / 2, cy - r[n - 1] + fr / 2, xe + 14, y);
-    L(s, xe + 14, y, xe + 22, y);
-    txt(s, xe + 26, y + 6, o.fase, { 'font-size': 20, fill: C.L });
+  if (fr && o.fase) { // Fase mit Masslinie, Pfeile von aussen (NA 2022 S. 541, 562)
+    const y = cy - r[n - 1] - 18, w = o.fase.length * 11 + 14;
+    L(s, xe - fr, cy - r[n - 1], xe - fr, y - 6);
+    L(s, xe, cy - r[n - 1] + fr, xe, y - 6);
+    L(s, xe - fr - 24, y, xe - fr, y, 1.1, { 'marker-end': ref(s, 'D') });
+    L(s, xe - fr, y, xe, y);
+    L(s, xe + 16 + w, y, xe, y, 1.1, { 'marker-end': ref(s, 'D') });
+    txt(s, xe + 18, y - 6, o.fase, { 'font-size': 20, fill: C.L });
   }
   if (o.zaehlen) kanten.forEach((x, i) => {
     const eng = (i && x - kanten[i - 1] < 18) || (i < kanten.length - 1 && kanten[i + 1] - x < 18);
@@ -80,12 +83,18 @@ export function drehteil(o: Drehteil): { s: S; X: number[]; cy: number; k: numbe
   return { s, X, cy, k };
 }
 
+/** Blatthöhe nachträglich ändern, auch der weisse Hintergrund. */
+export function hoehe(s: S, h: number): void {
+  s.setAttribute('viewBox', `0 0 640 ${h}`); s.dataset.blatt = `640 ${h}`;
+  s.querySelector(':scope > rect')!.setAttribute('height', String(h));
+}
+
 /** Flachstab mit einer Reihe gleicher Bohrungen: a, (n − 1) × t, a, L. */
 export function lochreihe(o: { a: number; t: number; n: number; a1: string; tt: string; L: string }): S {
   const s = blatt(300, 'Flachstab mit Lochreihe');
   const ges = 2 * o.a + (o.n - 1) * o.t, k = 500 / ges, x0 = 70, y0 = 70, h = 80;
   s.append(el('rect', { x: x0, y: y0, width: 500, height: h, fill: FUELL, stroke: C.INK, 'stroke-width': 2.6 }));
-  const x = (i: number) => x0 + (o.a + i * o.t) * k, r = Math.min(15, o.t * k * 0.28);
+  const x = (i: number) => x0 + (o.a + i * o.t) * k, r = Math.min(15, o.t * k * 0.28, o.a * k * 0.6);
   for (let i = 0; i < o.n; i++) {
     s.append(el('circle', { cx: x(i), cy: y0 + h / 2, r, fill: '#fff', stroke: C.INK, 'stroke-width': 2.6 }));
     mittellinie(s, x(i), y0 + h / 2 - r - 10, x(i), y0 + h / 2 + r + 10);

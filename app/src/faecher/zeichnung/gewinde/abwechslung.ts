@@ -49,11 +49,11 @@ const a60 = task<P60>({
     'Formel ohne Zahlen: t₁ = H − Restwand − s, b = t₁ − e₁, s = (D<sub>B</sub> : 2) : tan 60°',
     `a) M${w.d}: Bohrer <b>⌀${fmt(w.db)} mm</b> (TB S. 214). b) <b>e₁ = ${fmt(w.e)} mm</b> (TB S. 90).`,
     `c) ${eq(`s = ${fmt(w.db / 2)} mm : tan 60° = <b>${fmt(w.s, 2)} mm</b>`)}`,
-    `d) ${eq(`t₁ = ${w.H} mm − ${REST} mm − ${fmt(w.s, 2)} mm = <b>${fmt(w.t, 1)} mm</b>`)}`,
+    `d) ${eq(`t₁ = ${w.H} mm − ${REST} mm − ${fmt(w.s, 2)} mm = <b>${fmt(w.t, 2)} mm</b>`)}`,
     `e) ${eq(`b = ${fmt(w.t, 2)} mm − ${fmt(w.e)} mm = ${fmt(w.bx, 2)} mm`)}, abgerundet <b>${w.b} mm</b>.`,
     `f) 2 · d = ${2 * w.d} mm: <b>${w.ok ? 'Ja, das reicht knapp' : 'Nein, es fehlt ein wenig'}</b>. ${w.ok ? '' : 'Lösung: dickere Platte, kürzerer Auslauf oder Gewindeeinsatz.'}`,
   ]; },
-  loesungsbild: (p) => { const w = w60(p.i); return grundloch({ H: w.H, d: w.d, db: w.db, b: w.b, t: rd(w.b + w.e, 1) }); },
+  loesungsbild: (p) => { const w = w60(p.i); return grundloch({ H: w.H, d: w.d, db: w.db, b: w.b, t: w.t, rest: REST }); },
 });
 
 // ---------- gw61: Bohrplan prüfen (Tabelle) ----------

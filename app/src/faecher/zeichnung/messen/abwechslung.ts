@@ -2,7 +2,7 @@
 // Fehlergrenzen G: «Prüfmittel (Auswahl)» TB S. 284 (Seitenbild geprüft). Messabweichung A_s = Anzeige − richtiger Wert, K = −A_s wie im Kapitel.
 import { task, type Task } from '../../../core/types';
 import { eq } from '../../../core/text';
-import { fmt, pick } from '../../../core/zahl';
+import { pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 import { mm, um } from '../passungen/aufgaben';
@@ -97,7 +97,7 @@ const a8 = task<P8>({
   ]; },
   loesungsbild: (p) => { const w = w8(p.i); return strahl(w); },
 });
-const WAERE = ['Nichts, das Urteil wäre gleich', 'Ein gutes Teil wäre aussortiert', 'Ein schlechtes Teil ginge durch'];
+const WAERE = ['Nichts, das Urteil wäre gleich', 'Ein gutes Teil wäre beanstandet', 'Ein schlechtes Teil ginge durch'];
 
 // ---------- mn6: Achsmasse über Umwege messen (nur Text) ----------
 type P6 = { w: number; d1: number; s: number; d2: number; A: number; o: number[][] };
@@ -108,7 +108,7 @@ const a6 = task<P6>({
     const ab = pick([-0.14, -0.06, -0.02, 0.04, 0.08, 0.16]);
     return { w: pick([12.02, 15.04, 17.96]), d1, d2, A, s: rd(A + ab - (d1 + d2) / 2, 2), o: o5() };
   }),
-  text: (p) => `Eine Leiste hat zwei durchgehende Bohrungen hintereinander. Du willst die Lage der Bohrungsmitten prüfen. In der Mitte ist aber Luft, dort kannst du den Messschieber nicht ansetzen. Darum misst du:<br>linke Kante bis zum nächsten Rand der ersten Bohrung: ${fx(p.w)} mm<br>⌀ der ersten Bohrung: ${fx(p.d1)} mm<br>Steg zwischen den Bohrungen (Rand zu Rand): ${fx(p.s)} mm<br>⌀ der zweiten Bohrung: ${fx(p.d2)} mm<br><b>Mach zuerst eine Skizze.</b> Auf der Zeichnung steht für den Achsabstand ${p.A} ±0,1.`,
+  text: (p) => `Eine Leiste hat zwei durchgehende Bohrungen nebeneinander. Du willst die Lage der Bohrungsmitten prüfen. In der Mitte ist aber Luft, dort kannst du den Messschieber nicht ansetzen. Darum misst du:<br>linke Kante bis zum nächsten Rand der ersten Bohrung: ${fx(p.w)} mm<br>⌀ der ersten Bohrung: ${fx(p.d1)} mm<br>Steg zwischen den Bohrungen (Rand zu Rand): ${fx(p.s)} mm<br>⌀ der zweiten Bohrung: ${fx(p.d2)} mm<br><b>Mach zuerst eine Skizze.</b> Auf der Zeichnung steht für den Achsabstand ${p.A} ±0,1.`,
   asks: (p) => { const A = rd(p.s + (p.d1 + p.d2) / 2, 2), gut = Math.abs(A - p.A) <= 0.1 + 1e-9; return [
     mm('a) Abstand linke Kante bis erste Bohrungsmitte', rd(p.w + p.d1 / 2, 2), 2),
     mm('b) Achsabstand der beiden Bohrungen', A, 2),
@@ -137,7 +137,7 @@ const a6 = task<P6>({
 // ---------- ms8: Welle an drei Stellen gemessen (Tabelle) ----------
 type P9 = { N: number; f: Form; links: boolean; ov: number[]; o: number[][] };
 /** Lage unter dem Nennmass in 0,01 mm (links, Mitte, rechts) */
-const LAGE: Record<Form, number[]> = { kegelig: [0, 2, 5], tonnenförmig: [5, 1, 5], sattelförmig: [1, 5, 1] };
+const LAGE: Record<Form, number[]> = { kegelig: [0, 3, 5], tonnenförmig: [5, 1, 5], sattelförmig: [1, 5, 1] };
 export const w9 = (p: P9) => {
   const L = p.f === 'kegelig' && !p.links ? [...LAGE.kegelig].reverse() : LAGE[p.f];
   const a = L.map((x) => rd(p.N - x / 100, 2)), b = L.map((x, i) => rd(p.N - (x + p.ov[i]) / 100, 2)), alle = [...a, ...b];
@@ -166,8 +166,8 @@ const a9 = task<P9>({
   tipps: (p) => [`Erlaubt sind ${fx(p.N - 0.05)} bis ${fx(p.N)} mm. Prüfe alle sechs Werte.`, 'Rundheit: Vergleiche nur 0° und 90° derselben Zeile. Den Unterschied durch 2 teilen.', 'Form: Lies eine Spalte von links nach rechts. Wird es dünner, oder ist die Mitte besonders?'],
   loesung: (p) => { const w = w9(p), i = p.ov.indexOf(Math.max(...p.ov)); return [
     'Formel ohne Zahlen: Rundheitsabweichung = (d<sub>max</sub> − d<sub>min</sub>) : 2 an einer Stelle',
-    `a) Unter ${fx(p.N - 0.05)} mm liegen <b>${w.aus} Werte</b>. Diese Welle ist Ausschuss.`,
-    `b) Grösster Unterschied ${['links', 'in der Mitte', 'rechts'][i]}: ${eq(`(${fx(w.a[i])} mm − ${fx(w.b[i])} mm) : 2 = ${fmt(w.rund / 1000)} mm = <b>${w.rund} µm</b>`)}`,
+    `a) Unter ${fx(p.N - 0.05)} mm ${w.aus === 1 ? 'liegt <b>1 Wert</b>' : `liegen <b>${w.aus} Werte</b>`}. Diese Welle ist Ausschuss.`,
+    `b) Grösster Unterschied ${['links', 'in der Mitte', 'rechts'][i]}: ${eq(`(${fx(w.a[i])} mm − ${fx(w.b[i])} mm) : 2 = ${fx(w.rund / 1000, 3)} mm = <b>${w.rund} µm</b>`)}`,
     `c) ${eq(`${fx(Math.max(...w.a, ...w.b))} mm − ${fx(Math.min(...w.a, ...w.b))} mm = <b>${fx(w.spanne)} mm</b>`)}`,
     `d) <b>${p.f}</b>. ${{ kegelig: 'Der ⌀ nimmt von einem Ende zum anderen ab.', tonnenförmig: 'Die Mitte ist dicker als beide Enden.', sattelförmig: 'Die Mitte ist dünner als beide Enden.' }[p.f]}`,
     'e) <b>Nein.</b> Eine Welle misst man an mehreren Stellen und in zwei Richtungen.',

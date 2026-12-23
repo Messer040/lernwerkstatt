@@ -40,10 +40,10 @@ const HAND: Record<string, (number | string)[]> = {
   ob38: [4, 2, 6, 'Eine einzelne tiefe Rille in der Fläche', 'Kein Messwert darf über dem Grenzwert liegen'],
   // TB S. 284: digitaler Messschieber G = 20 µm; 100,03 − 100 = +30
   ma7: [30, 20, 'Nicht mehr benutzen, G ist überschritten', -30],
-  ma8: [12, 11.95, 11.99, 'Gut, der Bolzen passt', 'Ein gutes Teil wäre aussortiert'],
+  ma8: [12, 11.95, 11.99, 'Gut, der Bolzen passt', 'Ein gutes Teil wäre beanstandet'],
   // 15,04 + 5,01; 36,95 + 5,01 + 8,02; 36,95 + 10,02 + 16,04
   mn6: [20.05, 49.98, 63.01, 'Ja, er liegt in der Toleranz'],
-  // 30,00/29,99 · 29,98/29,97 · 29,95/29,93
+  // 30,00/29,99 · 29,97/29,96 · 29,95/29,93
   ms8: [1, 10, 0.07, 'kegelig', 'Nein, Form und Rundheit bleiben unbekannt'],
   // 5,1 : tan 60° = 2,944; 40 − 5 − 2,94 = 32,06; − 8,3 = 23,76
   gw60: [10.2, 8.3, 2.94, 32.06, 23, 'Nein, es fehlt ein wenig'],

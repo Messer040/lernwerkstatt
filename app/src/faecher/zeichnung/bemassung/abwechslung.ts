@@ -20,7 +20,7 @@ const F36: [number[], number[]][] = [[[30, 20, 16], [12, 40, 18]], [[36, 25, 20]
 const a36 = task<P36>({
   id: 'bm36', karte: 'arten', stufe: 2, familie: 'kette', title: 'Lagerbolzen aus dem Text skizzieren und bemassen',
   gen: erst<P36>({ d: F36[0][0], l: F36[0][1], fl: 0, o: [[2, 0, 1, 3, 4]] }, () => { const [d, l] = pick(F36); return { d, l, fl: pick([0, 1]), o: o5() }; }),
-  text: (p) => `Ein Lagerbolzen ist ein Drehteil. Von links nach rechts:<br>${p.d.map((d, i) => `${i ? 'dann' : 'zuerst der Kopf,'} ⌀${d}, ${p.l[i]} mm lang`).join('<br>')}<br>${p.fl ? 'An beiden Enden' : 'Nur am rechten Ende'} ist eine Fase 1×45°. Es hat keine Bohrung.<br><b>Mach zuerst eine Skizze:</b> Vorderansicht, Achse waagrecht. Bemasse sie vollständig. Dann beantworte die Fragen.`,
+  text: (p) => `Ein Lagerbolzen ist ein Drehteil. Von links nach rechts:<br>${p.d.map((d, i) => `${i ? 'dann' : 'zuerst der Kopf,'} ⌀${d}, ${p.l[i]} mm lang`).join('<br>')}<br>${p.fl ? 'An beiden Enden' : 'Nur am rechten Ende'} ist eine Fase 1×45°. Der Bolzen hat keine Bohrung.<br><b>Mach zuerst eine Skizze:</b> Vorderansicht, Achse waagrecht. Bemasse sie vollständig. Dann beantworte die Fragen.`,
   asks: (p) => {
     const n = p.d.length;
     return [
@@ -29,7 +29,7 @@ const a36 = task<P36>({
       stk('c) Gesamtlänge', 'mm', p.l.reduce((a, b) => a + b, 0)),
       stk('d) Wie viele senkrechte breite Volllinien hat die Vorderansicht?', 'Linien', n + 1 + 1 + p.fl),
       wahl(`e) Du bemasst die Gesamtlänge und alle Teillängen ausser der ${p.l[1]} mm. Jemand will die ${p.l[1]} mm trotzdem lesen können. Was machst du?`, p.o[0], `Als Hilfsmass eintragen: (${p.l[1]})`, [
-        [`Als Normalmass eintragen: ${p.l[1]}`, 'Dann ist die Masskette geschlossen. Die Toleranzen widersprechen sich.'],
+        [`Als gewöhnliches Mass eintragen: ${p.l[1]}`, 'Dann ist die Masskette geschlossen. Die Toleranzen widersprechen sich.'],
         [`Als Prüfmass eintragen: ${p.l[1]} im Rahmen`, 'Ein Prüfmass wird bei der Abnahme besonders kontrolliert. Hier geht es nur um eine Information.'],
         [`Unterstrichen eintragen: ${p.l[1]}`, 'Ein unterstrichenes Mass ist nicht massstäblich gezeichnet. Das ist hier nicht so.'],
       ]),

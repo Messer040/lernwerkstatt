@@ -41,8 +41,8 @@ const a36 = task<P36>({
   ],
   fehler: (p) => [
     { ask: 0, v: -p.ei, msg: 'Du misst bis zur Unterkante der Leiste. Der Abstand der Felder geht von EI (Nulllinie) bis zur Oberkante es.' },
-    { ask: 1, v: p.ES - p.es, msg: 'Du misst nur bis zur Oberkante der Leiste. Gefragt ist die unterste Kante, ei.' },
-    { ask: 1, v: -p.ei, msg: 'Du misst ab der Nulllinie. Die oberste Kante liegt bei ES.' },
+    // ES − es und −ei sind bei diesen Werten gleich gross: eine Meldung für beide Wege
+    { ask: 1, v: -p.ei, msg: 'Da fehlt ein Stück. Miss von ganz oben (ES) bis ganz unten (ei).' },
   ],
   tipps: () => [
     'Die Nulllinie steht für das Nennmass. Plus-Abmasse nach oben, Minus-Abmasse nach unten.',
@@ -246,7 +246,7 @@ const a40 = task<P40>({
       um('a) Oberes Abmass ES der Bohrung', bo),
       um('b) Oberes Abmass es der Welle (mit Vorzeichen)', o),
       um('c) Unteres Abmass ei der Welle (mit Vorzeichen)', u),
-      wahl('d) Welche Toleranzklasse hat die Welle?', p.o[0], p.k, K40.filter((k) => k !== p.k).slice(0, 3).map((k) => { const [a, b] = ISO[bd(p.N)][k]; return [k, `⌀${p.N} ${k} hat ${vz(b)}/${vz(a)} µm. Das passt nicht zum Prüfblatt.`] as [string, string]; })),
+      wahl('d) Welche Toleranzklasse hat die Welle?', p.o[0], p.k, K40.filter((k) => k !== p.k).filter((_, j) => j !== p.N % 4).map((k) => { const [a, b] = ISO[bd(p.N)][k]; return [k, `⌀${p.N} ${k} hat ${vz(b)}/${vz(a)} µm. Das passt nicht zum Prüfblatt.`] as [string, string]; })),
       wahl('e) Welche Passungsart ist das mit der Bohrung H7?', p.o[1], A1, [SPIEL, UEBERGANG, UEBERMASS].filter((k) => k !== A1).map((k) => [k, 'Vergleiche Mindestmass und Höchstmass beider Teile: Ist die Welle immer dünner, immer dicker oder je nach Teil?'] as [string, string])),
     ];
   },

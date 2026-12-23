@@ -1,7 +1,7 @@
 // Lösungsbilder für «Oberflächenbeschaffenheit», Abwechslung Runde 2 (22.12.2026). Eigene Motive, Symbole nach NA 2.8.
 import { C, blatt, el, line, strichpunkt, txt } from '../../../core/draw/svg';
 import { hinweislinie } from '../../../core/draw/gps';
-import { drehteil } from '../bemassung/bilder-abwechslung';
+import { drehteil, hoehe } from '../bemassung/bilder-abwechslung';
 import { abstand, symbol } from './bilder';
 
 type S = SVGSVGElement;
@@ -33,8 +33,7 @@ export function zweiProfile(A: number, loes = true): S {
 /** Führungsbolzen: Kopf, Führungsschaft, Gewindezapfen, mit Oberflächenangaben und Sammelangabe. Referenz K0374, K0060. */
 export function fuehrungsbolzen(o: { D: number; d: number; m: number; kern: number; raS: string; raA: string; raR: string; stirn?: string }): S {
   const { s, X, cy, k } = drehteil({ stufen: [{ d: o.D, l: o.D * 0.3 }, { d: o.d, l: o.D * 1.1 }, { d: o.m, l: o.D * 0.65 }], faseR: 1.5, kern: o.kern, ohneD: true, titel: 'Führungsbolzen mit Oberflächenangaben', masse: [] });
-  const [vb0, vb1] = [640, 440];
-  s.setAttribute('viewBox', `0 0 ${vb0} ${vb1}`); s.dataset.blatt = `${vb0} ${vb1}`;
+  hoehe(s, 440);
   const r = (x: number) => (x * k) / 2;
   sym(s, X[1] + 60, cy - r(o.d), o.raS);
   // Anlagefläche: Hinweislinie mit Pfeil auf die Kopffläche rechts
