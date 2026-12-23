@@ -31,5 +31,12 @@ export const zeichenTrainer: Kapitel = {
     alltag: 'Velo fahren lernst du nicht vom Zuschauen. Zeichnen auch nicht: Erst wenn du die Linie selbst setzt, merkst du, was fehlt.',
     test: 'Reihenfolge: Mittellinie, grosse Teile, kleine Teile, Gewinde, zuletzt die Schraffur.',
   },
+  begriffe: [
+    { wort: 'Festlager', erkl: 'Lager, das die Welle in beiden Achsrichtungen festhält. Innenring und Aussenring sind beidseitig gesichert.', frage: 'Wie heisst das Lager, das die Welle in beiden Achsrichtungen festhält?', merk: 'Pro Welle genau eines.', falle: 'Eine Seite eines Rings nicht sichern. Dann wandert die Welle.' },
+    { wort: 'Loslager', erkl: 'Lager, das eine Verschiebung in Achsrichtung zulässt. So kann sich die Welle bei Wärme ausdehnen.', frage: 'Welches Lager lässt zu, dass sich die Welle bei Wärme ausdehnt?', merk: 'Beim Rillenkugellager bekommt ein Ring Luft, der andere bleibt fest.', falle: 'Beide Ringe beidseitig sichern. Dann verspannen sich die Lager.' },
+    { wort: 'Grundloch', erkl: 'Bohrung, die nicht durch das ganze Teil geht. Am Ende sieht man den Kegel der Bohrspitze.', frage: 'Wie heisst eine Bohrung, die nicht durch das ganze Teil geht?', merk: 'Bohrspitze mit 120° zeichnen.', falle: 'Den Kegel in die Bohrtiefe einrechnen. Die Tiefe zählt nur bis zum Beginn des Kegels.' },
+    { wort: 'Formschräge', erkl: 'Leichte Neigung der Wände eines Gussteils. So lässt sich das Modell aus der Form ziehen, ohne sie zu beschädigen.', frage: 'Wie heisst die leichte Neigung, dank der sich das Modell aus der Form ziehen lässt?', merk: 'An der Teilungsebene ist das Teil aussen am breitesten.', falle: 'Verkehrt geneigt: Das gibt einen Hinterschnitt.' },
+    { wort: 'Lunker', erkl: 'Hohlraum im Gussteil. Er entsteht beim Erstarren dort, wo zu viel Werkstoff beisammen ist.', frage: 'Wie heisst der Hohlraum, der beim Erstarren in dicken Stellen eines Gussteils entsteht?', merk: 'Gleichmässige Wandstärken helfen dagegen.', falle: 'Dicke Knoten an Ecken und Stössen stehen lassen.' },
+  ],
   aufgaben,
 };

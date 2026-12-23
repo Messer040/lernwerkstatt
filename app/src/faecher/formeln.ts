@@ -867,6 +867,10 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     m51: ['Höchstmass = Nennmass + Grenzabmass'],
     m55: ['Höchstwinkel = Nennwinkel + Abmass', 'Mindestwinkel = Nennwinkel − Abmass'],
   },
+  'zeichnung/zeichen-trainer': {
+    zts8: ['Senktiefe bei 90° = (Senk-⌀ − Loch-⌀) : 2'],
+    ztg3: ['Flächenverhältnis = (⌀ Kreis 2 : ⌀ Kreis 1)²'],
+  },
   'zeichnung/zeichnungs-baukasten': {
     // Probeklausur
     bz2: ['Grenzmass = Nennmass + Abmass', 'Spiel = Bohrung − Welle', 'Übermass = Welle − Bohrung'],

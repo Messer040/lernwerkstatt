@@ -15,6 +15,7 @@ Etappe 1 deckt Schrauben, Lager, Bolzen, Guss und Teile nach Massen ab. Offen, j
 - [ ] **Verdecktes Innengewinde gestrichelt** (S) als eigene Fehleraufgabe.
 - [ ] **Bild-Check `--screens` für alle Startwerte** (S): macht heute nur Bilder vom ersten Startwert.
 - [ ] **Seitenzahlen Normen-Auszug 2022** (S): Belege nennen teils die Ausgabe 2018 (S. 45, 51, 277). Elias hat 2022.
+- [ ] **pk16 (Messprotokoll): Test schlägt manchmal fehl** (S): Der Schritt zeigt 2,3 %, gerechnet sind 2,27 %. `tests/erklaerung-eigen.test.ts` meldet das je nach Zufallswert. Lösung: im Schritt zwei Stellen zeigen. Gehört zum Chat «Automatiker-Lehrgang».
 
 ## Funde aus S12 (22.12.2026, TopDesign-Lücken)
 - [ ] (S) **Lehrer fragen: Rundum-Kreis am Oberflächensymbol.** Das Schulblatt Kap. 11 nimmt ihn für die ganze Oberfläche. Nach Normen-Auszug gilt er nur für die gezeichnete Kontur. obk7 fragt das darum nicht ab.
