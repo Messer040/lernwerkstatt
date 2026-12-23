@@ -60,7 +60,7 @@ const r37 = (p: P37) => { const [d, m1] = RUND163[p.i], [a, m2] = VIERKANT163[p.
 const VO37: Task = task<P37>({
   id: 'vo37', karte: 'tabelle', stufe: 2, familie: 'rechnen', title: 'Materialliste: Wie schwer wird das Gestell?', src: 'nach Tabellenbuch Metall, S. 163',
   gen: erst<P37>({ i: 0, j: 0, k: 0, n: [4, 6], l: [750, 420], b: [800, 500] }, () => ({ i: pick([...RUND163.keys()]), j: pick([...VIERKANT163.keys()]), k: pick([...BLECH163.keys()]), n: [pick([2, 3, 4]), pick([4, 6, 8])], l: [pick([600, 700, 850, 900]), pick([350, 400, 450, 550])], b: [pick([600, 700, 900, 1000]), pick([400, 450, 600])] })),
-  text: (p) => { const r = r37(p); return `Du planst ein Gestell aus Stahl. Vor dem Transport willst du die Masse wissen. Die Liste ist fast fertig, es fehlen die Tabellenwerte.${tab(['Pos.', 'Halbzeug', 'Anzahl', 'Zuschnitt in mm', 'm′ oder m″'], [['1', `Rundstab ⌀ ${r.d}`, String(p.n[0]), `${p.l[0]} lang`, '?'], ['2', `Vierkantstab ${r.a}`, String(p.n[1]), `${p.l[1]} lang`, '?'], ['3', `Blech, ${r.s} dick`, '1', `${p.b[0]} × ${p.b[1]}`, '?']])}Hol die drei Werte aus dem Tabellenbuch (Stichwort: Längen- und flächenbezogene Masse). a) m′ für Position 1? b) m′ für Position 2? c) m″ für Position 3? d) Wie gross ist die Masse m des ganzen Gestells?`; },
+  text: (p) => { const r = r37(p); return `Du planst ein Gestell aus Stahl. Vor dem Transport willst du die Masse wissen. Die Liste ist fertig, es fehlen nur die Tabellenwerte m′ und m″.${tab(['Pos', 'Halbzeug', 'Anzahl', 'Mass (mm)'], [['1', `Rund ⌀ ${r.d}`, String(p.n[0]), `${p.l[0]} lang`], ['2', `Vierkant ${r.a}`, String(p.n[1]), `${p.l[1]} lang`], ['3', `Blech, ${r.s} dick`, '1', `${p.b[0]} × ${p.b[1]}`]])}Hol die drei Werte aus dem Tabellenbuch (Stichwort: Längen- und flächenbezogene Masse). a) m′ für Position 1? b) m′ für Position 2? c) m″ für Position 3? d) Wie gross ist die Masse m des ganzen Gestells?`; },
   asks: (p) => { const r = r37(p); return [
     { k: 'a) m′ Rundstab', unit: 'kg/m', v: r.m1, exakt: true, d: r.m1 > 10 ? 1 : 2 },
     { k: 'b) m′ Vierkantstab', unit: 'kg/m', v: r.m2, exakt: true, d: r.m2 > 10 ? 1 : 2 },
@@ -124,6 +124,7 @@ const VO38: Task = task<P38>({
     Z('Weg muss:', `ΔV = [${fmt(r.m0, 2)} kg − ${fmt(p.mz)} kg|${fmt(r.rho)} kg/dm³] = ${fmt(r.dV, 4)} dm³`, `${fmt(r.dV * 1e6, 0)} mm³`),
     Z('d)', `t = [${fmt(r.dV * 1e6, 0)} mm³|${fmt(r.AT, 0)} mm²]`, u(r.t, 'mm', 1)),
     `Kontrolle: Unter der Tasche bleiben ${u(p.H - r.t, 'mm', 1)} stehen. Das geht.`,
+    ...(p.st === 'Magnesium' ? ['Warnung: Feine Magnesiumspäne können brennen. Nie mit Wasser löschen.'] : []),
   ]; },
   loesungsbild: (p) => { const r = r38(p); return A.tasche({ L: p.L, B: p.B, H: p.H, l: r.lt, b: r.b, R: p.R, t: r.t }); },
 });

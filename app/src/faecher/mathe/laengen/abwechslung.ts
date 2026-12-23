@@ -53,7 +53,7 @@ const LG31: Task = task<P31>({
     const n = pick([6, 7, 8]), a = pick([20, 25, 30, 35, 40]);
     return { a, b: pick([15, 25, 30, 45].filter((x) => x !== a)), p: pick([35, 45, 55, 65, 70, 85]), n, k: pick(Array.from({ length: n - 2 }, (_, i) => i + 2)), f: pick([-10, 10, 5, -5]) };
   }),
-  text: (p) => `Ein Flachstahl ist ${l(`l = ${p.a + p.b + (p.n - 1) * p.p} mm`)} lang. Er bekommt <b>${p.n} Löcher</b> mit gleicher Teilung. Der Randabstand links ist ${l(`a = ${p.a} mm`)}, rechts ${l(`b = ${p.b} mm`)}. Alle Masse x gelten von der linken Kante bis zur Lochmitte. In der Bohrliste ist genau <b>ein</b> Wert falsch. Das erste und das letzte Loch stimmen.${tab(['Loch', ...Array.from({ length: p.n }, (_, i) => String(i + 1))], [['x in mm', ...Array.from({ length: p.n }, (_, i) => String(x31(p, i + 1) + (i + 1 === p.k ? p.f : 0)))]])}a) Wie gross ist die Teilung p? b) Bei welchem Loch steht der falsche Wert? c) Welcher Wert x gehört dorthin?`,
+  text: (p) => `Ein Flachstahl ist ${l(`l = ${p.a + p.b + (p.n - 1) * p.p} mm`)} lang. Er bekommt <b>${p.n} Löcher</b> mit gleicher Teilung. Der Randabstand links ist ${l(`a = ${p.a} mm`)}, rechts ${l(`b = ${p.b} mm`)}. Alle Masse x gelten von der linken Kante bis zur Lochmitte. In der Bohrliste ist genau <b>ein</b> Wert falsch. Das erste und das letzte Loch stimmen.${tab(['Loch', 'x in mm'], Array.from({ length: p.n }, (_, i) => [String(i + 1), String(x31(p, i + 1) + (i + 1 === p.k ? p.f : 0))]))}a) Wie gross ist die Teilung p? b) Bei welchem Loch steht der falsche Wert? c) Welcher Wert x gehört dorthin?`,
   asks: (p) => [
     { k: 'a) p', unit: 'mm', v: p.p, exakt: true, d: 0 },
     { k: 'b) Loch Nummer', unit: '', v: p.k, exakt: true, d: 0 },
@@ -90,14 +90,17 @@ const LG31: Task = task<P31>({
 /** [Biegeradius r, Blechdicke s, Ausgleichswert v], Tabellenbuch Metall S. 387, Biegewinkel 90°. */
 export const V387: [number, number, number][] = [[6, 2, 5.2], [2.5, 1.5, 3.2], [4, 1.5, 3.7], [4, 2, 4.5], [4, 3, 6.0], [6, 1.5, 4.5], [6, 3, 6.7], [6, 4, 8.3], [10, 3, 8.1], [10, 4, 9.6]];
 type P32 = { i: number; l1: number; l2: number; l3: number; T: number };
-const L32 = (p: P32) => p.l1 + p.l2 + p.l3 - 2 * V387[p.i][2];
+/** Gerechnet, noch nicht gerundet (auf 0,1 mm glatt, gegen Rechenrauschen). */
+const roh32 = (p: P32) => Math.round((p.l1 + p.l2 + p.l3 - 2 * V387[p.i][2]) * 10) / 10;
+/** Gestreckte Länge auf volle mm aufgerundet, wie im Tabellenbuch S. 386, Fussnote 2. */
+const L32 = (p: P32) => Math.ceil(roh32(p));
 const LG32: Task = task<P32>({
   id: 'lg32', karte: 'gestreckt', stufe: 3, familie: 'kette', title: 'U-Halter: Ausgleichswert selber holen', src: 'nach Tabellenbuch Metall, S. 387',
   gen: erst<P32>({ i: 0, l1: 40, l2: 70, l3: 55, T: 1000 }, () => bis(() => ({ i: pick([...V387.keys()]), l1: pick([35, 40, 45, 50, 60]), l2: pick([60, 70, 80, 90, 120]), l3: pick([40, 50, 55, 65, 75]), T: pick([1000, 1250, 1500, 2000]) }), (p) => { const z = p.T / L32(p); return p.l1 !== p.l3 && z % 1 > 0.05 && z % 1 < 0.95; })),
-  text: (p) => { const [r, s] = V387[p.i]; return `Ein Kabelhalter wird aus einem Blechstreifen gebogen. Die Form ist ein U mit zwei Biegungen von je 90°. Das Blech ist ${l(`s = ${fmt(s)} mm`)} dick, der innere Biegeradius ist ${l(`r = ${fmt(r)} mm`)}. Aussen gemessen ist der linke Schenkel ${l(`l_1 = ${p.l1} mm`)} hoch, der Boden ${l(`l_2 = ${p.l2} mm`)} breit und der rechte Schenkel ${l(`l_3 = ${p.l3} mm`)} hoch. ${SKIZZE} Schreib die Aussenmasse hinein. a) Hol den Ausgleichswert v pro Biegestelle aus dem Tabellenbuch (Stichwort: Ausgleichswerte für Biegewinkel 90°). b) Wie lang ist der Zuschnitt L? c) Wie viele Halter gibt ein ${p.T} mm langer Blechstreifen? Er wird mit der Tafelschere geschnitten, also ohne Schnittverlust.`; },
+  text: (p) => { const [r, s] = V387[p.i]; return `Ein Kabelhalter wird aus einem Blechstreifen gebogen. Die Form ist ein U mit zwei Biegungen von je 90°. Das Blech ist ${l(`s = ${fmt(s)} mm`)} dick, der innere Biegeradius ist ${l(`r = ${fmt(r)} mm`)}. Aussen gemessen ist der linke Schenkel ${l(`l_1 = ${p.l1} mm`)} hoch, der Boden ${l(`l_2 = ${p.l2} mm`)} breit und der rechte Schenkel ${l(`l_3 = ${p.l3} mm`)} hoch. ${SKIZZE} Schreib die Aussenmasse hinein. a) Hol den Ausgleichswert v pro Biegestelle aus dem Tabellenbuch (Stichwort: Ausgleichswerte für Biegewinkel 90°). b) Wie lang ist der Zuschnitt L? Runde wie im Tabellenbuch auf volle mm auf. c) Wie viele Halter gibt ein ${p.T} mm langer Blechstreifen? Er wird mit der Tafelschere geschnitten, also ohne Schnittverlust.`; },
   asks: (p) => [
     { k: 'a) v', unit: 'mm', v: V387[p.i][2], exakt: true, d: 1 },
-    { k: 'b) L', unit: 'mm', v: L32(p), d: 1, tol: 0.002 },
+    { k: 'b) L', unit: 'mm', v: L32(p), exakt: true, d: 0, tol: 0.0003 },
     { k: 'c) Anzahl', unit: 'Stück', v: Math.floor(p.T / L32(p)), exakt: true, d: 0 },
   ],
   fehler: (p) => {
@@ -106,6 +109,8 @@ const LG32: Task = task<P32>({
     return [
       ...(um ? [{ ask: 0, v: um, msg: 'Radius und Blechdicke vertauscht. Der Radius steht links, die Dicke oben.' }] : []),
       { ask: 0, v: 2 * v, msg: 'Das gilt für beide Biegungen zusammen. Gefragt ist v pro Biegestelle.' },
+      { ask: 1, v: roh32(p), msg: 'Richtig gerechnet. Jetzt noch auf volle mm aufrunden.' },
+      { ask: 1, v: Math.floor(roh32(p)), msg: 'Aufrunden, nicht abrunden. Sonst wird ein Schenkel zu kurz.' },
       { ask: 1, v: S - v, msg: 'Das Teil hat zwei Biegestellen. v zweimal abziehen.' },
       { ask: 1, v: S, msg: 'Die Aussenmasse allein sind zu lang. Pro Biegung kommt v weg.' },
       { ask: 1, v: S + 2 * v, msg: 'v wird abgezogen. Aussen gemessen ist die Ecke doppelt drin.' },
@@ -115,15 +120,15 @@ const LG32: Task = task<P32>({
   tipps: () => [
     'Zeichne das U im Schnitt mit Radius innen. Die Aussenmasse gehen bis zur äussersten Kante.',
     'In der Tabelle: links den Biegeradius r suchen, oben die Blechdicke s. Der Wert im Kreuzungspunkt ist v.',
-    'L = l_1 + l_2 + l_3 − n · v mit n = 2 Biegestellen. Dann Streifenlänge durch L teilen und abrunden.',
+    'L = l_1 + l_2 + l_3 − n · v mit n = 2 Biegestellen, auf volle mm aufrunden. Dann Streifenlänge durch L teilen und abrunden.',
   ],
   loesung: (p) => {
     const [r, s, v] = V387[p.i], L = L32(p);
     return [
       OHNE('L = l_1 + l_2 + l_3 − n · v'),
       `a) Zeile r = ${fmt(r)} mm, Spalte s = ${fmt(s)} mm: ${l(`v = ${fmt(v, 1)} mm`)}`,
-      Z('b)', `L = ${p.l1} mm + ${p.l2} mm + ${p.l3} mm − 2 · ${mm(v, 1)}`, mm(L, 1)),
-      Z('c)', `[${p.T} mm|${mm(L, 1)}] = ${fmt(p.T / L, 2)}, abgerundet`, `${Math.floor(p.T / L)} Stück`),
+      Z('b)', `L = ${p.l1} mm + ${p.l2} mm + ${p.l3} mm − 2 · ${mm(v, 1)}${roh32(p) === L ? '' : ` = ${mm(roh32(p), 1)}, aufgerundet`}`, `${L} mm`),
+      Z('c)', `[${p.T} mm|${L} mm] = ${fmt(p.T / L, 2)}, abgerundet`, `${Math.floor(p.T / L)} Stück`),
       `Hier ist r : s = ${fmt(r / s, 1)}, also kleiner als 5. Bei so engen Biegungen nimmt man v aus der Tabelle statt der Mittellinie.`,
     ];
   },

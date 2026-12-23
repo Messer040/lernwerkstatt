@@ -40,7 +40,7 @@ export function tasche(o: { L: number; B: number; H: number; l: number; b: numbe
   mass(s, [X(a), Y(c + o.b * 0.3)], [X(a + o.l), Y(c + o.b * 0.3)], 0, `${o.l}`);
   mass(s, [X(a + o.l * 0.25), Y(c + o.b)], [X(a + o.l * 0.25), Y(c)], 0, `${o.b}`);
   mass(s, [X(0), Y(o.B)], [X(0), Y(0)], -42, `${o.B}`);
-  hinweis(s, [X(a + o.l - r * 0.293), Y(c + r * 0.293)], [X(o.L) + 20, Y(c) + 8], `R${o.R}`, { fill: C.L });
+  hinweis(s, [X(a + o.l - r * 0.293), Y(c + r * 0.293)], [X(o.L) + 20, Y(c) + 8], `R${String(o.R).replace('.', ',')}`, { fill: C.L });
   // Schnitt durch die Mitte
   const y1 = Y(o.B) + 56, Q = (v: number) => y1 + v * k * 1.6;
   poly(s, [[X(0), Q(0)], [X(a), Q(0)], [X(a), Q(o.t)], [X(a + o.l), Q(o.t)], [X(a + o.l), Q(0)], [X(o.L), Q(0)], [X(o.L), Q(o.H)], [X(0), Q(o.H)]], schraff(s, 45));

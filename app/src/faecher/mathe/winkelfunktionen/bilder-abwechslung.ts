@@ -17,14 +17,16 @@ export function lochkreisXY(n: number, start: number, k: number) {
   text(s, m[0] + 236, m[1] + 7, 'X'); text(s, m[0] + 18, m[1] - 192, 'Y', HOF);
   line(s, ...m, ...p, { stroke: C.L, 'stroke-width': 2 }); line(s, p[0], m[1], ...p, { stroke: C.R, 'stroke-width': 2.4 }); line(s, ...m, p[0], m[1], { stroke: C.R, 'stroke-width': 2.4 });
   for (let i = 0; i < n; i++) { const ww = start + (i * 360) / n, q = pol(m, r, ww), t = pol(m, 172, ww); kr(s, q, 12); if (Math.abs(Math.sin(ww * RAD)) > 0.12 && Math.abs(Math.cos(ww * RAD)) > 0.12) text(s, t[0], t[1] + 7, `${i + 1}`, { 'font-weight': 600, fill: i + 1 === k ? C.R : C.INK }); else { const v = pol(m, 172, ww - 7); text(s, v[0], v[1] + 7, `${i + 1}`, { 'font-weight': 600, fill: i + 1 === k ? C.R : C.INK }); } }
-  const q = pol(m, r * 0.5, w); text(s, q[0] + (p[0] < m[0] ? -12 : 12), q[1] + (p[1] < m[1] ? -8 : 22), 'R', { fill: C.L, ...HOF });
+  // R auf der Seite der Schräge, die vom Dreieck wegzeigt
+  const dx = p[0] - m[0], dy = p[1] - m[1], vz = -dy * dx > 0 ? -1 : 1, q = add(pol(m, r * 0.55, w), [(-dy / r) * vz, (dx / r) * vz], Math.min(Math.abs(dx), Math.abs(dy)) < 0.3 * r ? 36 : 16); // schmales Dreieck: jenseits der Achse
+  text(s, q[0], q[1] + 7, 'R', { fill: C.L, ...HOF });
   return s;
 }
 
 /** Welle in V-Nut (wf30). */
 export function vNut(o: { d: number; w: number; al: number; t: number; z: number }) {
-  const oben = o.z + o.d / 2 - o.t, tief = o.t + 18, k = Math.min(300 / (Math.max(oben, 4) + tief), 330 / (o.w + 50)), s = blatt((oben + tief) * k + 110, 'Welle in einer V-Nut'), xm = 300, y0 = 50 + oben * k, X = (v: number) => xm + v * k, Y = (v: number) => y0 + v * k;
-  const hw = o.w / 2, B = hw + 22;
+  const oben = o.z + o.d / 2 - o.t, tief = o.t + 18, k = Math.min(300 / (Math.max(oben, 4) + tief), 330 / (o.w + 66)), s = blatt((oben + tief) * k + 110, 'Welle in einer V-Nut'), xm = 300, y0 = 50 + oben * k, X = (v: number) => xm + v * k, Y = (v: number) => y0 + v * k;
+  const hw = o.w / 2, B = hw + 30;
   poly(s, [[X(-B), Y(0)], [X(-hw), Y(0)], [xm, Y(o.t)], [X(hw), Y(0)], [X(B), Y(0)], [X(B), Y(tief)], [X(-B), Y(tief)]], schraff(s, 45));
   const m: P = [xm, Y(o.t - o.z)], r = (o.d / 2) * k, a2 = (o.al / 2) * RAD, bp: P = [m[0] + r * Math.cos(a2), m[1] + r * Math.sin(a2)];
   kr(s, m, r, HELL);
@@ -38,7 +40,7 @@ export function vNut(o: { d: number; w: number; al: number; t: number; z: number
   mass(s, [X(-hw), Y(0)], [X(hw), Y(0)], tief * k + 40, `w = ${o.w}`);
   const rw = Math.min(o.t * k * 0.45, 70), c: P = [xm, Y(o.t)];
   winkelM(s, c, rw, 90 - o.al / 2, 90, '');
-  hinweis(s, pol(c, rw * 0.8, 90 - o.al / 4), [X(hw * 0.5) + 14, Y(o.t * 0.8)], 'α : 2', { fill: C.L });
+  hinweis(s, pol(c, rw * 0.8, 90 - o.al / 4), [X(hw) + 6, Y(o.t * 0.8)], 'α : 2', { fill: C.L });
   return s;
 }
 
@@ -50,9 +52,9 @@ export function kegelschaft(mk: number, l: number) {
   line(s, x2, ym - R, x2, ym + R, { 'stroke-width': 2 });
   poly(s, [[x1, ym - r], [x2, ym - r], [x2, ym - R]], GELB, { stroke: 'none', 'fill-opacity': 0.8 }); line(s, x1, ym - r, x2, ym - r, { stroke: C.GRAU, 'stroke-dasharray': '6 4' }); line(s, x1, ym - r, x2, ym - R, { 'stroke-width': 2 });
   mittellinie(s, x1 - 16, ym, x2 + 56, ym);
-  mass(s, [x1, ym + r], [x1, ym - r], -40, 'd'); mass(s, [x2, ym + R], [x2, ym - R], -60, 'd_1', { ha: -3, hb: -3 });
-  mass(s, [x1, ym + r], [x2, ym + R], 0, '', { ha: 0, hb: 0 });
-  s.lastElementChild!.remove();
+  mass(s, [x1, ym + r], [x1, ym - r], -40, 'd'); mass(s, [x2, ym + R], [x2, ym - R], -60, '', { ha: -3, hb: -3 });
+  s.lastElementChild!.remove(); // leere Masszahl; d_1 steht unter der Mittellinie, damit sie nicht durch den Text geht
+  text(s, x2 - 71, ym + 36, 'd_1', { fill: C.L, transform: `rotate(-90 ${x2 - 71} ${ym + 36})`, ...HOF });
   mass(s, [x1, ym + R + 8], [x2, ym + R + 8], 40, `l = ${l}`, { ha: r - R, hb: 0 });
   winkelM(s, [x1, ym - r], 170, 0, Math.atan((R - r) / (x2 - x1)) / RAD, 'α : 2', 214);
   text(s, 40, 318, `MK ${mk}, Verjüngung stark übertrieben`, { 'text-anchor': 'start', fill: C.GRAU });

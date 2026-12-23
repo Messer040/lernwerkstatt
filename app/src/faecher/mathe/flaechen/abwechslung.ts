@@ -52,7 +52,7 @@ const FL33: Task = task<P33>({
   text: (p) => `Ein Schaltschrank bekommt ein Lüftungsblech. Das Lochfeld ist ein Rechteck, ${l(`${p.L} mm`)} lang und ${l(`${p.B} mm`)} breit. Davon müssen mindestens <b>${p.q} %</b> offen sein. Alle Löcher sind rund mit ${l(`d = ${p.d} mm`)}. Das Blech ist ${l('1,5 mm')} dick. Eine Angabe brauchst du nicht. a) Wie viel offene Fläche braucht es? b) Wie viele Löcher sind mindestens nötig? c) Ohne Taschenrechner: Du nimmst Löcher mit doppeltem Durchmesser. Wie viele brauchst du ungefähr noch? <b>Skizziere dafür ein kleines und ein doppelt so grosses Loch.</b>`,
   asks: (p) => { const r = r33(p); return [
     { k: 'a) offene Fläche', unit: 'cm²', v: r.frei / 100, d: 1 },
-    { k: 'b) Anzahl Löcher', unit: 'Stück', v: r.n, exakt: true, d: 0 },
+    { k: 'b) Anzahl Löcher', unit: 'Stück', v: r.n, exakt: true, d: 0, tol: 0.0003 },
     W('c) Doppelter Durchmesser: Du brauchst …', p.o, 'etwa ein Viertel der Löcher', [
       ['etwa die Hälfte der Löcher', 'Der Durchmesser zählt im Quadrat. Doppelter Durchmesser gibt mehr als die doppelte Fläche.'],
       ['etwa ein Achtel der Löcher', 'Das wäre 2 · 2 · 2, also das Volumen einer Kugel. Bei der Fläche zählt d nur zweimal.'],
@@ -134,7 +134,7 @@ const r35 = (p: { i: number }) => { const t = TAFEL[p.i], a = (t.n1 * t.l1 * t.h
 const FL35: Task = task<{ i: number }>({
   id: 'fl35', karte: 'verschnitt', stufe: 3, familie: 'kette', title: 'Zuschnittliste: Verschnitt der Blechtafel', src: 'Kreativ · Zuschnittliste',
   gen: erst({ i: 0 }, () => ({ i: pick([...TAFEL.keys()]) })),
-  text: (p) => { const { t } = r35(p); return `Aus einer Blechtafel ${l('2000 × 1000 mm')} werden alle Teile dieser Liste mit dem Laser geschnitten. Die Schnittbreite zählt nicht.${tab(['Pos.', 'Teil', 'Anzahl', 'Masse in mm'], [['1', 'Rechteck', String(t.n1), `${t.l1} × ${t.h1}`], ['2', 'Dreieck, rechtwinklig', String(2 * t.np), `Katheten ${t.c} und ${t.c}`], ['3', 'Ronde', String(t.nd), `⌀ ${t.d}`]])}a) Wie viel Fläche haben alle Dreiecke zusammen? b) Wie gross ist die Fläche A_W aller Teile? c) Wie gross ist der Verschnitt in %? <b>Skizziere, wie die Teile auf die Tafel passen.</b> Tipp: Zwei Dreiecke geben ein Quadrat.`; },
+  text: (p) => { const { t } = r35(p); return `Aus einer Blechtafel ${l('2000 × 1000 mm')} werden alle Teile dieser Liste mit dem Laser geschnitten. Die Schnittbreite zählt nicht. Die Dreiecke sind rechtwinklig, in der Liste stehen ihre zwei Katheten.${tab(['Pos.', 'Teil', 'Anzahl', 'Masse in mm'], [['1', 'Rechteck', String(t.n1), `${t.l1} × ${t.h1}`], ['2', 'Dreieck', String(2 * t.np), `${t.c} × ${t.c}`], ['3', 'Ronde', String(t.nd), `⌀ ${t.d}`]])}a) Wie viel Fläche haben alle Dreiecke zusammen? b) Wie gross ist die Fläche A_W aller Teile? c) Wie gross ist der Verschnitt in %? <b>Skizziere, wie die Teile auf die Tafel passen.</b> Tipp: Zwei Dreiecke geben ein Quadrat.`; },
   asks: (p) => { const r = r35(p); return [{ k: 'a) alle Dreiecke', unit: 'dm²', v: r.b, d: 2, tol: 0.003 }, { k: 'b) A_W', unit: 'dm²', v: r.W0, d: 1, tol: 0.005 }, { k: 'c) Verschnitt', unit: '%', v: r.V, d: 1 }]; },
   fehler: (p) => { const r = r35(p); return [
     { ask: 0, v: 2 * r.b, msg: 'Ein Dreieck ist nur das halbe Quadrat: A = l · b : 2.' },
@@ -168,7 +168,7 @@ const A36 = (d: number) => (PI * d * d) / 400;
 const FL36: Task = task<P36>({
   id: 'fl36', karte: 'kreis', stufe: 1, familie: 'fehler', title: 'Tabelle prüfen: Rundstahl und Querschnitt', src: 'Kreativ · Tabelle prüfen',
   gen: erst<P36>({ d: 40, f: 8, o: ord(4)[0] }, () => { const d = pick([30, 40, 60]), x = d / 10; return { d, f: pick([2 * x, x, x * x - x].filter((v) => v !== x * x)), o: ord(4)[0] }; }),
-  text: (p) => `Ein Kollege hat eine kleine Tabelle für den Querschnitt A von Rundstahl gemacht. Eine Zahl ist falsch. Die Werte für d = 10 mm und d = 20 mm stimmen.${tab(['d in mm', ...D36.map(String)], [['A in cm²', ...D36.map((d) => fmt(d === p.d ? A36(10) * p.f : A36(d), 2))]])}Finde den Fehler zuerst ohne Taschenrechner: Vergleiche immer mit d = 10 mm. a) Bei welchem Durchmesser steht der falsche Wert? b) Wie gross ist A dort richtig? c) Was passiert mit A, wenn d dreimal so gross wird?`,
+  text: (p) => `Ein Kollege hat eine kleine Tabelle für den Querschnitt A von Rundstahl gemacht. Eine Zahl ist falsch. Die Werte für d = 10 mm und d = 20 mm stimmen.${tab(['d in mm', 'A in cm²'], D36.map((d) => [String(d), fmt(d === p.d ? A36(10) * p.f : A36(d), 2)]))}Finde den Fehler zuerst ohne Taschenrechner: Vergleiche immer mit d = 10 mm. a) Bei welchem Durchmesser steht der falsche Wert? b) Wie gross ist A dort richtig? c) Was passiert mit A, wenn d dreimal so gross wird?`,
   asks: (p) => [
     { k: 'a) d', unit: 'mm', v: p.d, exakt: true, d: 0 },
     { k: 'b) A richtig', unit: 'cm²', v: A36(p.d), d: 2, tol: 0.01 },
@@ -185,7 +185,7 @@ const FL36: Task = task<P36>({
   ],
   tipps: (p) => [
     'A hängt von d² ab. Von 10 mm auf 20 mm: d doppelt, A vierfach (0,79 → 3,14).',
-    `Prüfe jede Spalte: Wievielmal grösser als 10 mm ist d? Diese Zahl im Quadrat mal 0,785 cm² muss A geben.`,
+    `Prüfe jede Zeile: Wievielmal grösser als 10 mm ist d? Diese Zahl im Quadrat mal 0,785 cm² muss A geben.`,
     `d = ${p.d} mm ist ${p.d / 10}-mal so gross wie 10 mm. A muss ${(p.d / 10) ** 2}-mal so gross sein.`,
   ],
   loesung: (p) => [

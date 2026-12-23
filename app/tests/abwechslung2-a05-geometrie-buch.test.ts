@@ -17,7 +17,7 @@ const t = (id: string): Task => kap(id).aufgaben.find((x) => x.id === id)!;
 const SOLL: Record<string, (number | string)[]> = {
   lg30: [60, 188.4956, 418.4956],
   lg31: [45, 5, 210],
-  lg32: [5.2, 154.6, 6],
+  lg32: [5.2, 155, 6],
   lg33: [12, 11.516, 2, 4.3333],
   lg34: [25, 316, 24.8186, 52.1504],
   fl32: [225, 171.6815, 143.4668],

@@ -16,7 +16,7 @@ export function lochplatte(pt: P[], L: number, B: number) {
   line(s, ...q[0], ...q[1], { stroke: C.L, 'stroke-width': 2.4 }); line(s, ...q[1], ...q[2], { stroke: C.L, 'stroke-width': 2.4 }); line(s, ...q[0], ...q[2], { stroke: C.R, 'stroke-width': 2.4 });
   q.forEach((c, i) => {
     kr(s, c, 10); mittellinie(s, c[0] - 16, c[1], c[0] + 16, c[1]); mittellinie(s, c[0], c[1] - 16, c[0], c[1] + 16);
-    const [dx, dy, an] = ([[2, -20, 'end'], [18, 32, 'start'], [-16, -16, 'end'], [0, 38, 'middle']] as [number, number, string][])[i];
+    const [dx, dy, an] = ([[-6, -20, 'end'], [18, 32, 'start'], [-20, 4, 'end'], [0, 38, 'middle']] as [number, number, string][])[i];
     text(s, c[0] + dx, c[1] + dy, `P_${i + 1}`, { 'text-anchor': an, 'font-weight': 600 });
   });
   achse(s, [X(0), Y(0)], [X(L) + 36, Y(0)], 'x', X(L) + 46, Y(0) + 7); achse(s, [X(0), Y(0)], [X(0), Y(B) - 28], 'y', X(0) - 18, Y(B) - 16);
@@ -72,6 +72,6 @@ export function kiste(l: number, b: number, h: number) {
   mass(s, A, B, 36, `l = ${l}`); mass(s, B, D, 34, `b = ${b}`); mass(s, A, o[0], -36, `h = ${h}`);
   hinweis(s, [A[0] + (D[0] - A[0]) * 0.7, A[1] + (D[1] - A[1]) * 0.7], [A[0] + (D[0] - A[0]) * 0.7 - 30, 374], 'e', { fill: C.L }, 'end');
   const p: P = [A[0] + (o[2][0] - A[0]) * 0.72, A[1] + (o[2][1] - A[1]) * 0.72];
-  hinweis(s, p, [o[3][0] + 50, o[3][1] - 26], 'Raumdiagonale', { fill: C.R });
+  hinweis(s, p, [o[3][0] + 160, o[3][1] - 26], 'Raumdiagonale', { fill: C.R }, 'end');
   return s;
 }
