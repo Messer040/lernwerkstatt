@@ -1,6 +1,6 @@
 // Bild-Erklärung: stufenlose Getriebe (g36–g41, g58, g59) und Hauptspindel-Antrieb (g44–g46).
 import type { SchrittMap } from '../../../core/erklaerung';
-import { C, drehsinn, el } from '../../../core/draw/svg';
+import { C, el } from '../../../core/draw/svg';
 import { E, dazu, gegGes, hebe, mitZeilen, type Bild } from '../../../core/schritte';
 import { eq, l, m, v } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
@@ -33,7 +33,7 @@ export const STUFENLOS_SCHRITTE: SchrittMap = {
     return E([
       ['Nicht die Scheibengrösse zählt, sondern wo der Riemen läuft. Such die blau gestrichelten Kreise unten und oben.', B],
       [`Unten am Antrieb läuft der Riemen ${p.lang ? 'innen, nahe an der Welle: d_1 ist klein' : 'weit aussen: d_1 ist gross'}. Oben ist es umgekehrt: d_2 ist ${p.lang ? 'gross' : 'klein'}.`, ring(B, VORNE(d1, d2, 1), VORNE(d1, d2, 2))],
-      [`Der Riemen ist überall gleich schnell. Auf dem ${p.lang ? 'grossen Kreis oben braucht er länger' : 'kleinen Kreis oben ist er schneller'} für eine Umdrehung. Der Abtrieb dreht ${t}. a) Also ${antwort('g36', p, 0)}.`, ring(B, VORNE(d1, d2, 2))],
+      [`Der Riemen ist überall gleich schnell. Auf dem ${p.lang ? 'grossen Kreis oben braucht er länger' : 'kleinen Kreis oben braucht er weniger lang'} für eine Umdrehung. Der Abtrieb dreht ${t}. a) Also ${antwort('g36', p, 0)}.`, ring(B, VORNE(d1, d2, 2))],
       [`b) Schau links in den Schnitt. Unten stehen die Scheiben ${p.lang ? 'weit auseinander, der Riemen sinkt nach innen' : 'eng zusammen, sie drücken den Riemen nach aussen'}. Oben ist es umgekehrt. Verstellt wurde ${antwort('g36', p, 1)}.`, rahmen(B, [118, 218, 124, 192], [118, 18, 124, 192])],
       ['Zwischen den Grenzen gibt es alle Stellungen. In der Mitte laufen beide Kreise gleich weit aussen. Dann ist i = 1.', () => breitkeil(135, 135)],
       ['Die Riemenlänge kann nicht der Grund sein: Der Riemen ist immer derselbe. Eben darum muss ein Kreis kleiner werden, wenn der andere wächst.', () => breitkeil(d2, d1)],
@@ -114,7 +114,7 @@ export const STUFENLOS_SCHRITTE: SchrittMap = {
       [`${andere.map((i) => N[i]).join(', ')}: Hier gibt es eine Scheibe oder einen Kegel. Eine Scheibe hat innen kleine und aussen grosse Kreise. Ein Kegel ist an jeder Stelle verschieden dick.`, rahmen(B, ...andere.map(feld))],
       [`${N[iF]}: Zwei Zylinder. Verschiebst du ein Rad, ist der Durchmesser immer noch derselbe. a) Die feste Übersetzung hat also ${antwort('g58', p, 0)}.`, rahmen(B, feld(iF))],
       [`b) Jetzt Bild ${N[iZ]}. ${RB[p.ziel][0]} Man verschiebt also ${antwort('g58', p, 1)}.`, rahmen(P, feld(iZ))],
-      [`${RB[p.ziel][1]} So ändert sich die Drehzahl ohne Stufen.`, () => reibArten([p.ziel], { pfeil: true })],
+      [`${RB[p.ziel][1]} So ändert sich die Drehzahl ohne Stufen.`, dazu(() => reibArten([p.ziel], { pfeil: true }), (s) => s.querySelectorAll('text').forEach((t) => { if (t.textContent === 'A') t.textContent = N[iZ]; }))],
       [`c) Zähne siehst du nirgends. Die Teile werden aneinandergepresst, die braunen Beläge reiben. Alle vier übertragen ${antwort('g58', p, 2)}. Bei Überlast rutschen sie.`, P],
     ]);
   },
@@ -130,7 +130,7 @@ export const STUFENLOS_SCHRITTE: SchrittMap = {
       [`b) ${eq(`${v('n_2')} = ${p.n1} /min · ${p.d1} mm : ${d2} mm ${w(n2)} /min`)}.`, mitZeilen(B, [`n_2 = ${p.n1} · ${p.d1} : ${d2} ${w(n2)} /min`], { resultat: true })],
       [`c) Halb so weit aussen, bei x = ${fmt(nah)} mm, ist der Kreis halb so gross. Die Scheibe dreht doppelt so schnell. Allgemein: ${antwort('g59', p, 2)}.`, S(nah, `x = ${fmt(nah)} mm`)],
       [`d) Rechts der Achse schiebt das Rad die Scheibe auf der anderen Seite an. Wie bei einer Drehtür, die du links oder rechts anstösst: ${antwort('g59', p, 3)}.`, S(-p.x, 'andere Seite')],
-      [`Kontrolle: ${eq(`${p.n1} · ${p.d1} = ${fmt(p.n1 * p.d1)}`)} und ${eq(`${fmt(n2, 2)} · ${d2} ≈ ${fmt(p.n1 * p.d1)}`)}. Beide Seiten sind gleich.`, mitZeilen(B, [`${p.n1} · ${p.d1} = ${fmt(p.n1 * p.d1)}`, `${fmt(n2, 2)} · ${d2} ≈ ${fmt(p.n1 * p.d1)}`])],
+      [`Kontrolle: ${eq(`${p.n1} · ${p.d1} = ${fmt(p.n1 * p.d1)}`)} und ${eq(`${fmt(n2, 2)} · ${d2} ${w(n2, 2)[0]} ${fmt(p.n1 * p.d1)}`)}. Beide Seiten sind gleich.`, mitZeilen(B, [`${p.n1} · ${p.d1} = ${fmt(p.n1 * p.d1)}`, `${fmt(n2, 2)} · ${d2} ${w(n2, 2)[0]} ${fmt(p.n1 * p.d1)}`])],
     ]);
   },
 
@@ -141,7 +141,7 @@ export const STUFENLOS_SCHRITTE: SchrittMap = {
       [`Links der Knickstelle: Bei halber Drehzahl (${h} /min) ist auch die Leistung halb. Bei ${k.nE} /min ist sie ganz.`, punkte(B, k, [h, k.nE])],
       [`a) P und n wachsen im gleichen Verhältnis. Dann muss der dritte Teil der Formel gleich bleiben: ${antwort('g44', p, 0)}. Grün siehst du es als waagrechte Linie.`, punkte(M, k, [h, k.nE], ['M'])],
       [`b) Rechts der Knickstelle ist die orange Linie waagrecht. Sie zeigt P. Gleich bleibt also ${antwort('g44', p, 1)}.`, punkte(B, k, [k.nE, k.nX])],
-      [`c) Hier bleibt das Produkt n · M gleich. Von ${k.nM} auf ${k.nX} /min verdoppelt sich n. Also Drehmoment: ${antwort('g44', p, 2)}`, punkte(M, k, [k.nM, k.nX], ['M'])],
+      [`c) Hier bleibt das Produkt n · M gleich. Von ${k.nM} auf ${k.nX} /min verdoppelt sich n. Für das Drehmoment heisst das: ${antwort('g44', p, 2)}.`, punkte(M, k, [k.nM, k.nX], ['M'])],
       [`Das Drehmoment bleibt nur links gleich. Rechts sinkt es: Bei ${k.nM} /min ist es noch ein Viertel, bei ${k.nX} /min noch ein Achtel vom Anfang.`, tafel([['n in 1/min', 'P', 'M'], [String(h), 'halb', 'ganz'], [String(k.nE), 'ganz', 'ganz'], [String(k.nM), 'ganz', '1/4'], [String(k.nX), 'ganz', '1/8']], [180, 140, 140], [3, 4])],
     ]);
   },
@@ -167,7 +167,7 @@ export const STUFENLOS_SCHRITTE: SchrittMap = {
     const MO: [number, number, number, number] = [156, 238, 272, 104], SP: [number, number, number, number] = [172, 46, 324, 132];
     return E([
       [gegGes(`${v(`P = ${fmt(P)} kW`)} von ${nE} bis ${nX} /min, Zahnriemen i = ${fmt(p.i)}`, `n_S und M_S an der Spindel, wenn der Motor mit ${nE} /min und mit ${nX} /min dreht`), B],
-      [`Die kleine Scheibe sitzt am Motor, die grosse an der Spindel. Der Riemen übersetzt ins Langsame. Drehzahl durch i, Drehmoment mal i.`, dazu(rahmen(B, [53, 266 - 5, 66, 58]), (s) => drehsinn(s, 86, 290, 44, true, 180, 80))],
+      [`Die kleine Scheibe sitzt am Motor, die grosse an der Spindel. Der Riemen übersetzt ins Langsame. Drehzahl durch i, Drehmoment mal i.`, rahmen(B, [16, 4, 72, 324])],
       [`a) ${eq(`${v('n_S')} = ${nE} /min : ${fmt(p.i)} ${w(nE / p.i)} /min`)}.`, mitZeilen(rahmen(B, SP), [`n_S = ${nE} : ${fmt(p.i)} ${w(nE / p.i)} /min`], { resultat: true })],
       [`Für b) brauchst du zuerst das Drehmoment am Motor, mit P in W und n in 1/s: ${eq(`${m('M_M')} = ${mot(nE)} ≈ ${fmt(a, 2)} N·m`)}.`, mitZeilen(rahmen(B, MO), [`M_M = ${fmt(P * 1000)} : (2 · π · ${drittel(nE)})`, `M_M ≈ ${fmt(a, 2)} N·m`])],
       [`b) An der Spindel: ${eq(`${m('M_S')} = ${fmt(a, 2)} N·m · ${fmt(p.i)} ≈ ${m(`${fmt(a * p.i)} N·m`)}`)}.`, mitZeilen(rahmen(B, SP), [`M_S = ${fmt(a, 2)} · ${fmt(p.i)} ≈ ${fmt(a * p.i)} N·m`], { resultat: true })],

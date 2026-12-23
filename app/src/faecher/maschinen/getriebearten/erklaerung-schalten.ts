@@ -265,7 +265,7 @@ export const SCHALT_SCHRITTE: SchrittMap = {
       [`b) Eine Zahnkupplung kann nicht rutschen. Bei verschiedenen Drehzahlen treffen Zähne auf Zähne. Ohne Synchronisierung schaltet man sie darum ${antwort('g43', p, 1)}.`, zahnstoss(true, { links: 'Schaltmuffe', rechts: 'Rad' })],
       ['Auch bei halber Motordrehzahl bleiben Rad und Welle verschieden schnell. Nur der Gleichlauf hilft, nicht das langsamere Drehen.', tafel([['Zustand', 'Zahnkupplung einschalten?'], ['volle Drehzahl', 'nein, Zähne prallen'], ['halbe Drehzahl', 'nein, Zähne prallen'], ['Stillstand', 'ja'], ['gleiche Drehzahl', 'ja']], [220, 310], [3, 4])],
       [`c) Die Synchronisierung stellt diesen Gleichlauf her und gibt erst dann den Weg frei: ${antwort('g43', p, 2)}.`, zahnstoss(false, { links: 'Schaltmuffe', rechts: 'Rad' })],
-      ['«Bis alles stillsteht» wäre im Auto unbrauchbar. Du schaltest ja während der Fahrt. «Synchron» heisst gleich schnell, nicht stehend.', kasten(['ungleich', 'angleichen', 'gleich schnell', 'einrasten'], 2)],
+      ['«Bis alles stillsteht» wäre im Auto unbrauchbar. Du schaltest ja während der Fahrt. «Synchron» heisst gleich schnell, nicht stehend.', kasten(['ungleich', 'angleichen', 'Gleichlauf', 'einrasten'], 2)],
     ]);
   },
 

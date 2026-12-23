@@ -88,7 +88,7 @@ export const PLANETEN_SCHRITTE: SchrittMap = {
       [`a) Zwischenräder ändern i nicht. Es zählen nur das erste und das letzte Rad: ${eq(`i = ${zh} : ${zs} ${w(i, 3)}`)}. Ohne «+ 1», denn der Steg dreht nicht.`, mitZeilen(O, [`i = z_H : z_S = ${zh} : ${zs} ${w(i, 3)}`], { resultat: true })],
       [`b) ${eq(`${v('n_H')} = ${p.n} : (${zh} : ${zs}) = ${p.n} · ${zs} : ${zh} ${w(n, 1)} /min`)}.`, mitZeilen(O, [`n_H = ${p.n} · ${zs} : ${zh} ${w(n, 1)} /min`], { resultat: true })],
       [`c) Das Planetenrad wirkt wie eine Wippe um seine feste Mitte. Unten geht es nach rechts, oben nach links. Das Hohlrad dreht in ${antwort('g31', p, 2)}.`, rollbild(-1, 0, 1)],
-      [`Kontrolle: Am Sonnenrad laufen ${eq(`${p.n} · ${zs} = ${fmt(p.n * zs)}`)} Zähne pro Minute vorbei. Am Hohlrad ${eq(`${fmt(n, 1)} · ${zh} ≈ ${fmt(p.n * zs)}`)}. Gleich viele, das muss so sein.`, mitZeilen(B, [`${p.n} · ${zs} = ${fmt(p.n * zs)}`, `${fmt(n, 1)} · ${zh} ≈ ${fmt(p.n * zs)}`])],
+      [`Kontrolle: Am Sonnenrad laufen ${eq(`${p.n} · ${zs} = ${fmt(p.n * zs)}`)} Zähne pro Minute vorbei. Am Hohlrad ${eq(`${fmt(n, 1)} · ${zh} ${w(n, 1)[0]} ${fmt(p.n * zs)}`)}. Gleich viele, das muss so sein.`, mitZeilen(B, [`${p.n} · ${zs} = ${fmt(p.n * zs)}`, `${fmt(n, 1)} · ${zh} ${w(n, 1)[0]} ${fmt(p.n * zs)}`])],
     ]);
   },
 
