@@ -9,6 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
+| Bild-Erklärungen Etappe 3: Maschinentechnik (Machine World Kap. 1–4) und Zeichnung `ansichten`, `grundlagen`, `geometrie` | LW Bild-Erklärungen Etappe 3 | je nur `erklaerung.ts` (neu) in `maschinen/*` und `zeichnung/{ansichten,grundlagen,darstellende-geometrie}`, kurz `faecher/schritte.ts` | 23.12. 11:38 | – | Pakete verteilen, Agenten starten |
 | Abwechslung Runde 2 (Elektro und übrige Rechenkapitel) | LW Abwechslung Runde 2 | `elektro/`, `mathe/`, `physik/`, `maschinen/`, `werkstoff/`, `fertigung/`, `steuerung/`, `zeichnung/` (ohne GPS): je nur `abwechslung.ts` + Einbindung | 22.12. 14:13 | 16:10: **PAUSE (Elias)**. 13 Pakete gebaut oder roh, 1 kontrolliert, alles auf Zweig `claude/charming-cannon-qjaicv`, Tabelle `docs/abwechslung2/STAND.md` dort | STAND.md lesen, Kontrollen fertig machen, geprüfte Pakete auf `main` |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
