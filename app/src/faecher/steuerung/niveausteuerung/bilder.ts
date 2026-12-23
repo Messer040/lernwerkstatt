@@ -11,7 +11,7 @@ type A = Record<string, string | number>;
 type R4 = [number, number, number, number];
 /** Masszahlen am Handy lesbar: mindestens 19 Einheiten. */
 const gross = (s: S): S => { s.querySelectorAll('text').forEach((t) => { if (Number(t.getAttribute('font-size') ?? 0) < 17.4) t.setAttribute('font-size', '19'); }); return s; };
-const FS = 18, KL = 17.4;
+const FS = 18, KL = 17.8;
 const D = { stroke: C.INK, 'stroke-width': 2 };
 const L = (s: S, x1: number, y1: number, x2: number, y2: number, o: A = {}) => line(s, x1, y1, x2, y2, { ...D, ...o });
 const T = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': FS, ...o });
