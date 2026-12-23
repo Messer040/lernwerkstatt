@@ -191,7 +191,7 @@ export const bereiche = (z: [string, number, number][], o: { hell?: number; zahl
     line(s, 30, y + 24, 590, y + 24, { stroke: C.GRAU });
     s.append(el('rect', { x: X(a), y: y + 14, width: X(b) - X(a), height: 20, fill: o.hell === i ? HELL : '#ffd9b8', stroke: C.V, 'stroke-width': 2 }));
     txt(s, 30, y + 58, `n_min = ${fmt(a)}`, { 'font-size': FS, fill: C.V, 'font-weight': 600 });
-    txt(s, 610, y + 58, `n_max = ${fmt(b)}`, { 'font-size': FS, fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
+    txt(s, Math.max(330, Math.min(610, X(b))), y + 58, `n_max = ${fmt(b)}`, { 'font-size': FS, fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
   });
   txt(s, 610, 60 + z.length * 86 - 14, 'Angaben in 1/min', { 'font-size': 18, fill: C.GRAU, 'text-anchor': 'end' });
   return s;

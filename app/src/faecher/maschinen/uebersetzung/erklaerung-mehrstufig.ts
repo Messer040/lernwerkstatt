@@ -46,7 +46,7 @@ export const MEHRSTUFIG: SchrittMap = {
   },
 
   u14: (p) => {
-    const ig = (p.z2 * p.z4) / (p.z1 * p.z3), n = p.n1 / ig, U = (PI * p.dT) / 1000, vv = U * n, an = 'n_1 = ' + rpm(p.n1), T = { trommel: 'ø' + p.dT + ' mm' }, b = zwei(p, an, 'v = ?', T), e = zwei(p, an, `v = ${fmt(vv)} m/min`, T);
+    const ig = (p.z2 * p.z4) / (p.z1 * p.z3), n = p.n1 / ig, U = (PI * p.dT) / 1000, vv = U * n, an = 'n_1 = ' + rpm(p.n1), T = { trommel: 'ø' + p.dT + ' mm' }, b = zwei(p, an, 'v = ?', T), e = zwei(p, an, `${fmt(vv)} m/min`, T);
     return E([
       [gegGes(`z_1 = ${p.z1}, z_2 = ${p.z2}, z_3 = ${p.z3}, z_4 = ${p.z4}, ${v(an)}, ${l(`d_T = ${p.dT} mm`)}`, `Trommeldrehzahl ${v('n_T')} und Hubgeschwindigkeit ${v('v')}`), b],
       ['Teile die Aufgabe in zwei Hälften: Das Getriebe macht aus schnell langsam. Die Trommel macht aus Drehen ein Heben. Die Trommel sitzt auf derselben Welle wie z_4 und dreht gleich schnell.', wHell(zHell(b, 4), 2)],
@@ -54,7 +54,7 @@ export const MEHRSTUFIG: SchrittMap = {
       [`a) ${eq(`${v('n_T')} = ${fmt(p.n1)} : ${fmt(ig)} ${gl(p.n1 / zeig(ig), n)} ${v(rpm(n))}`)}`, mitZeilen(wHell(b, 2), [`n_T = ${fmt(p.n1)} : ${fmt(ig)} ${gl(p.n1 / zeig(ig), n)} ${rpm(n)}`], { resultat: true })],
       [`Trommel: Bei einer Umdrehung wickelt sie genau ihren Umfang auf. ${eq(`π · ${l('d_T')} = π · ${fmt(p.dT / 1000, 3)} m = ${l(fmt(U, 3) + ' m')}`)} Seil.`, abrollen(1, { u: `Umfang = ${fmt(U, 3)} m Seil`, a: '1 Umdrehung der Trommel' })],
       [`b) Pro Minute sind es ${fmt(n)} Umdrehungen: ${eq(`${v('v')} = ${fmt(U, 3)} m · ${rpm(n)} ${gl(zeig(U, 3) * zeig(n), vv)} ${v(fmt(vv) + ' m/min')}`)}`, mitZeilen(e, [`v = ${fmt(U, 3)} · ${fmt(n)} ${gl(zeig(U, 3) * zeig(n), vv)} ${fmt(vv)} m/min`], { resultat: true })],
-      [`Kontrolle: Ohne Getriebe wären es ${fmt(U, 3)} · ${fmt(p.n1)} ${gl(zeig(U, 3) * p.n1, U * p.n1)} ${fmt(U * p.n1)} m/min. Geteilt durch i_ges = ${fmt(ig)} gibt ${fmt(zeig(U * p.n1) / zeig(ig))} m/min. Eine Winde soll langsam heben, das passt.`, balken('Seilgeschwindigkeit', [['Trommel direkt am Motor', U * p.n1, `${fmt(U * p.n1)} m/min`, C.V], ['mit Getriebe', vv, `${fmt(vv)} m/min`, C.V]])],
+      [`Kontrolle: Ohne Getriebe wären es ${fmt(U, 3)} · ${fmt(p.n1)} ${gl(zeig(U, 3) * p.n1, U * p.n1)} ${fmt(U * p.n1)} m/min. Geteilt durch i_ges = ${fmt(ig)} gibt etwa ${fmt(zeig(U * p.n1) / zeig(ig))} m/min. Eine Winde soll langsam heben, das passt.`, balken('Seilgeschwindigkeit', [['Trommel direkt am Motor', U * p.n1, `${fmt(U * p.n1)} m/min`, C.V], ['mit Getriebe', vv, `${fmt(vv)} m/min`, C.V]])],
     ]);
   },
 
