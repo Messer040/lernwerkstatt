@@ -477,7 +477,7 @@ export function laschenblatt(g: Lasche, o: { rahmen?: 'eben' | 'ted' | 'dicke' }
   hinweislinie(s, [[xr - 46, yu + 51], [xc + 20, yu + 51], [xc + 20, yu]]);
   if (o.rahmen === 'eben') hervor(s, xr - 52, yu + 30, 90, 42);
   if (o.rahmen === 'ted') hervor(s, xl - 4, yt - 28, xr - xl + 8, 36);
-  if (o.rahmen === 'dicke') hervor(s, x0 - 86, yo - 26, 34, T + 84);
+  if (o.rahmen === 'dicke') hervor(s, x0 - 86, yo - 26, 34, T + 100);
   return s;
 }
 /** Kleines senkrechtes Mass mit Pfeilen von aussen, Zahl von rechts lesbar auf der Verlängerung unten. */

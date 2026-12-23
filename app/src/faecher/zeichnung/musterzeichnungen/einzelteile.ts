@@ -13,6 +13,8 @@ const o = (n = 5) => [...Array(n)].map(() => mische(5));
 const r3 = (x: number) => +x.toFixed(3);
 const mm = (k: string, v: number, d?: number): NumAsk => exaktNum({ k, unit: 'mm', v: r3(v), ...(d !== undefined ? { d } : {}) });
 const um = (k: string, v: number): NumAsk => exaktNum({ k, unit: 'µm', v, d: 0 });
+/** Erste Zeile im Lösungsweg: Formeln ohne Zahlen. */
+const FZ = (...f: string[]) => `Formel ohne Zahlen: ${f.join('<br>')}`;
 const vz = (x: number) => (x === 0 ? '0' : (x > 0 ? '+' : '−') + Math.abs(x));
 
 // ================================================================= Rechnen
@@ -115,7 +117,7 @@ const mze2 = task({
   ]; },
   tipps: () => ['Alle drei Masse der oberen Kette gehen von derselben rechten Fläche aus.', 'Schlitztiefe = Gesamtlänge − Mass bis zum Schlitzgrund.', 'Am tiefsten: Bolzen möglichst lang, Mass bis zum Schlitzgrund möglichst klein.'],
   loesung: (p) => { const g = B.GABELN[p.g], s = schlitzTief(g); return [
-    `a) ${g.L} − ${g.a} = ${g.L - g.a} mm`,
+    FZ('Hilfsmass = Gesamtlänge − Mass im Kästchen', 'grösste Tiefe = grösste Länge − kleinstes Mass bis zum Schlitzgrund', 'kleinste Tiefe = kleinste Länge − grösstes Mass bis zum Schlitzgrund'), `a) ${g.L} − ${g.a} = ${g.L - g.a} mm`,
     'b) Runde Klammer = Hilfsmass. Es dient nur zur Information und hat keine Toleranz.',
     'c) Kästchen = theoretisch genaues Mass. Die erlaubte Abweichung steht im Toleranzrahmen der Position.',
     `d) grösste Tiefe: ${zk(g.L + 0.5)} − ${zk(g.sl - 0.5)} = ${s.max} mm`,
@@ -191,7 +193,7 @@ const mze5 = task({
   ]; },
   tipps: () => ['Zeichne den Bolzen von links: ein Kreis mit einem Schlitz in der Mitte.', 'Rechtwinkliges Dreieck: Hypotenuse = Radius D/2, eine Kathete = halbe Schlitzbreite.', 'Beim Bogen ist die Kathete der halbe Bohrungs-⌀. Bogentiefe = Radius − andere Kathete.'],
   loesung: (p) => { const g = B.GABELN[p.g], R = g.D / 2; return [
-    'a) Zwei Zylinder schneiden sich: der Mantel des Bolzens und die Bohrung. Von der Seite ist diese Durchdringung ein Bogen.',
+    FZ('w = 2 · √((D/2)² − (b/2)²)', 'Bogentiefe = D/2 − √((D/2)² − (d/2)²)'), 'a) Zwei Zylinder schneiden sich: der Mantel des Bolzens und die Bohrung. Von der Seite ist diese Durchdringung ein Bogen.',
     `b) w = 2 · √((D/2)² − (b/2)²) = 2 · √(${zk(R)}² − ${zk(g.b / 2)}²) = ${zk(2 * B.zinken(g))} mm`,
     `c) Tiefe = D/2 − √((D/2)² − (d/2)²) = ${zk(R)} − √(${zk(R)}² − ${zk(g.d / 2)}²) = ${zk(B.bogenTief(g))} mm`,
   ]; },
@@ -220,7 +222,7 @@ const mze6 = task({
   ].filter((f) => f.ask !== 3 || f.v !== q.wand); },
   tipps: () => ['Bohrer-⌀ für Regelgewinde: Nenn-⌀ minus Steigung, gerundet nach Tabelle.', 'Schlimmster Fall: Gewinde so tief wie möglich, Bohrung so wenig tief wie möglich.', 'Restwand = Mass bis zum Schlitzgrund − Bohrtiefe − Bohrspitze.'],
   loesung: (p) => { const g = kurz(B.GABELN[p.g], p.k), q = grundloch(g); return [
-    `a) M${g.M}: Kernlochbohrer ⌀${zk(q.dK)} mm (Tabellenbuch)`,
+    FZ('Platz = t<sub>K,min</sub> − t<sub>G,max</sub>', 'Bedingung: Platz ≥ e<sub>1</sub>', 'Restwand = Mass bis zum Schlitzgrund − t<sub>K</sub> − 0,3 · d<sub>K</sub>'), `a) M${g.M}: Kernlochbohrer ⌀${zk(q.dK)} mm (Tabellenbuch)`,
     `b) kleinster Platz = ${g.tk} − ${g.tb + 1} = ${q.platz} mm`,
     `c) ${q.platz} mm ${q.reicht ? '>' : '<'} e<sub>1</sub> = ${zk(q.e)} mm: ${q.reicht ? 'Der Platz reicht.' : 'Der Platz reicht nicht. Tiefer bohren oder kürzeres Gewinde.'}`,
     `d) Restwand = ${g.sl} − ${g.tk} − 0,3 · ${zk(q.dK)} = ${zk(q.wand)} mm`,
@@ -252,7 +254,7 @@ const mze7 = task({
   ],
   fehler: (p) => [{ ask: 2, v: p.t, msg: 'Das ist die ganze Breite der Toleranzzone. Sie liegt je zur Hälfte auf beiden Seiten der Achse.' }],
   tipps: () => ['Bezugsdreieck an der Masslinie = Achse oder Mittelebene.', 'Die Toleranzzone liegt zwischen zwei parallelen Ebenen, mittig zum Bezug.', 'Auch der Pfeil des Rahmens steht an der Masslinie. Toleriert ist darum die Mittelebene.'],
-  loesung: (p) => ['a) Das Dreieck steht in der Verlängerung der Masslinie von ⌀: Bezug A ist die Achse des Bolzens.', 'b) Symmetrie: Die Mittelebene des Schlitzes liegt zwischen zwei Ebenen, die symmetrisch zur Achse A liegen.', `c) Versatz höchstens ${zk(p.t)} : 2 = ${zk(p.t / 2, 3)} mm`, 'd) Rechtwinkligkeit: Die Mittelebene des Schlitzes steht rechtwinklig zur Planfläche C.'],
+  loesung: (p) => [FZ('Versatz = t : 2'), 'a) Das Dreieck steht in der Verlängerung der Masslinie von ⌀: Bezug A ist die Achse des Bolzens.', 'b) Symmetrie: Die Mittelebene des Schlitzes liegt zwischen zwei Ebenen, die symmetrisch zur Achse A liegen.', `c) Versatz höchstens ${zk(p.t)} : 2 = ${zk(p.t / 2, 3)} mm`, 'd) Rechtwinkligkeit: Die Mittelebene des Schlitzes steht rechtwinklig zur Planfläche C.'],
 });
 
 // ================================================================= Rändelschraube (S. 541)
@@ -288,7 +290,7 @@ const mze8 = task({
   ]; },
   tipps: () => ['Schau das Muster auf dem Kopf an: gerade oder gekreuzt?', 'Kopfhöhe = Fase links + Rändel + Fase rechts.', 'Die Angabe am Freistich heisst: Durchmesser × Breite × Radius.'],
   loesung: (p) => { const g = B.SCHRAUBEN[p.g], f = freistichAussen(g.M); return [
-    `a) Typ B = gekreuzte Riefen. p = Teilung ${zk(g.p)} mm.`, 'b) In der Zeichnung steht der Aussendurchmesser des fertigen Rändels.',
+    FZ('Rändelbreite = Kopfhöhe − beide Fasen', 'Mindestmass = Nennmass + unteres Abmass'), `a) Typ B = gekreuzte Riefen. p = Teilung ${zk(g.p)} mm.`, 'b) In der Zeichnung steht der Aussendurchmesser des fertigen Rändels.',
     `c) ${g.h} − 2 − 1 = ${g.h - 3} mm`, `d) ${zk(f.dg)} − ${zk(IT13(f.dg) / 1000)} = ${zk(f.dg - IT13(f.dg) / 1000)} mm`,
     'e) Das Werkzeug läuft im Freistich aus. So ist das Gewinde bis an den Kopf nutzbar.',
   ]; },
@@ -372,7 +374,7 @@ const mze11 = task({
   ]; },
   tipps: () => ['Hilfsmass = Summe der drei Nennmasse.', 'Grösste Länge: alle oberen Abmasse dazuzählen. Kleinste Länge: alle unteren.', 'Im Querschnitt: Dreieck aus Radius D/2, halber Schlüsselweite und halber Höhe.'],
   loesung: (p) => { const h = B.HALTER[p.h], q = halterLaenge(h); return [
-    `a) ${h.l1} + ${h.l2} + ${h.l3} = ${q.L} mm`,
+    FZ('L = l<sub>1</sub> + l<sub>2</sub> + l<sub>3</sub>', 'Höhe = √(D² − SW²)'), `a) ${h.l1} + ${h.l2} + ${h.l3} = ${q.L} mm`,
     `b) ${zk(h.l1 + 0.5)} + ${h.l2 + 1} + ${zk(h.l3 + 0.5)} = ${q.max} mm`,
     `c) ${h.l1} + ${h.l2 - 1} + ${h.l3} = ${q.min} mm`,
     `d) Höhe = √(D² − SW²) = √(${h.D}² − ${h.sw}²) = ${zk(B.flaechenHoehe(h))} mm`,
@@ -404,7 +406,7 @@ const mze12 = task({
   ]; },
   tipps: () => ['Übermass: Stift grösser als Bohrung. Spiel: Bohrung grösser als Stift.', 'Mindestübermass: kleinster Stift und grösste Bohrung.', 'Mindestspiel: kleinste Bohrung und grösster Stift.'],
   loesung: (p) => { const d = B.LASCHEN[p.g].d, { m6, P9, E7 } = STIFT[d], q = stiftPassung(d); return [
-    `a) Mindestübermass = ${m6[0]} − (${vz(P9[1])}) = ${q.uMin} µm`, `b) Höchstübermass = ${m6[1]} − (${vz(P9[0])}) = ${q.uMax} µm`,
+    FZ('Mindestübermass = ei − ES', 'Höchstübermass = es − EI', 'Mindestspiel = EI − es', 'Höchstspiel = ES − ei'), `a) Mindestübermass = ${m6[0]} − (${vz(P9[1])}) = ${q.uMin} µm`, `b) Höchstübermass = ${m6[1]} − (${vz(P9[0])}) = ${q.uMax} µm`,
     `c) Mindestspiel = ${E7[0]} − ${m6[1]} = ${q.sMin} µm`, `d) Höchstspiel = ${E7[1]} − ${m6[0]} = ${q.sMax} µm`,
     'e) In der Lasche fest, im Gabelbolzen lose: Lasche und Stift drehen zusammen im Bolzen.',
   ]; },
@@ -436,7 +438,7 @@ const mze13 = task({
   ]; },
   tipps: () => ['Kleinstes Spiel = engster Schlitz − dickste Lasche.', 'Grösstes Spiel = breitester Schlitz − dünnste Lasche.', 'ISO 8015: Mass und Form gelten unabhängig. Die dickste Lasche darf also zusätzlich krumm sein.'],
   loesung: (p) => { const t = B.LASCHEN[p.g].t, q = laschenSpiel(t); return [
-    `a) ${zk(t + 0.1)} − ${t} = 0,1 mm`, `b) ${zk(t + 0.2)} − ${zk(q.duenn, 3)} = ${zk(q.max, 3)} mm`,
+    FZ('Kleinstes Spiel = Schlitz<sub>min</sub> − Lasche<sub>max</sub>', 'Grösstes Spiel = Schlitz<sub>max</sub> − Lasche<sub>min</sub>', 'Platzbedarf = Lasche<sub>max</sub> + Ebenheit'), `a) ${zk(t + 0.1)} − ${t} = 0,1 mm`, `b) ${zk(t + 0.2)} − ${zk(q.duenn, 3)} = ${zk(q.max, 3)} mm`,
     'c) Ebenheit ist eine Formtoleranz ohne Bezug. Alle Punkte liegen zwischen zwei parallelen Ebenen mit Abstand 0,1 mm.',
     `d) ${t} + 0,1 = ${zk(q.wirksam)} mm. Mass und Form sind unabhängig, beide Abweichungen können zusammenkommen.`,
     `e) Engster Schlitz ${zk(t + 0.1)} mm = Platzbedarf ${zk(q.wirksam)} mm. Es geht gerade noch.`,
@@ -471,7 +473,7 @@ const mze14 = task({
   tipps: () => ['Suche zuerst den Kurznamen im Auszug, dann die Nummer aus dem Schriftfeld.', '+C beschreibt den Lieferzustand, nicht die Zusammensetzung.', 'Die Oberfläche wird braun bis schwarz und braucht Öl.'],
   loesung: (p) => { const f = FALL[p.v]; return [
     `a) ${f.nr} gehört zu ${f.name2}, nicht zu ${f.name1}.`, `b) Richtig: ${f.werkstoff} / ${NUMMER[f.name1]}.`,
-    'c) +C = kaltgezogen. Das C vorher im Namen heisst: gut kalt umformbar.', 'd) DIN 50938 = Brünieren. Die dünne schwarze Schicht schützt nur zusammen mit Öl leicht vor Rost.',
+    'c) +C heisst kaltgezogen. Das C vorher im Namen heisst: gut kalt umformbar.', 'd) DIN 50938 steht für Brünieren. Die dünne schwarze Schicht schützt nur zusammen mit Öl leicht vor Rost.',
     ...(p.v === 0 ? ['Genau diese Verwechslung steht im Normen-Auszug S. 542 und 543.'] : []),
   ]; },
   loesungsbild: (p) => B.kopf({ ...FALL[p.v], gut: NUMMER[FALL[p.v].name1], rahmen: 'nr' }),
