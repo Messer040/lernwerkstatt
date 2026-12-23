@@ -37,6 +37,9 @@ Elias lernt Konstrukteur EFZ (Schweiz). Antworten in einfachem, klarem Deutsch, 
 - **Ausnahmen vom Normen-Auszug bei Namen (Elias 22.12.):** ⌭ heisst im Tool **«Zylindrizität»** (NA: Zylinderform, nur als «auch»). «Toleranzrahmen» bleibt stehen, wo es steht, nicht in «Toleranzindikator» umbenennen. Nicht mehr ändern, nicht mehr fragen.
 - **Nächste Prüfungen (Elias 12.12.): TP-Probelauf 09.04.2027, Teilprüfung 21./22.06.2027** (Zeichnungstechnik 1+2, Gestaltungstechnik, Konstruktionsmethodik; Stoff TopDesign und Machine World Kap. 1–4). Prüfungsnahe Punkte dafür haben Vorrang.
 
+- **Zeichnungsbeispiele im Normen-Auszug 2022, Kap. 8 (Elias 23.12.): ebenfalls heilig.** Bei Fragen zu Zeichnungen verweist der Lehrer auf diese Seiten. Privat in `unterlagen/pdf/normen-auszug-2022-kap8/` (`INHALT.md` zuerst lesen, dort auch ein Fehler im Buch), Katalog-Serie `2026-12-23-normen-auszug-2022-kap8`. Vor jeder Aufgabe und jedem Bild zu Werkzeichnung, Gruppenzeichnung, Stückliste, Schriftfeld, Guss-, Dreh-, Blech- oder Schweissteil die passende Seite ansehen und Darstellung und Schreibweise übernehmen. Eigene Motive, nichts 1:1.
+- **Elias benutzt die Ausgabe 2022 des Normen-Auszugs.** Der ganze Buchtext im privaten Repo ist die Ausgabe 2018. Bei Unterschied gilt 2022 (Beispiel: Freistich ISO 18388 statt DIN 509).
+
 ## Buchpakete (Elias 04.12.)
 - Auf «Lernwerkstatt: Buchpakete» oder «nächstes Buchpaket»: `docs/BUECHER.md` befolgen. Selbständig arbeiten, nicht nachfragen, nach jedem Paket das nächste nehmen.
 - Buchtext liegt privat in `unterlagen/buecher/` (Repo lernwerkstatt-unterlagen). Nie Buchtext ins öffentliche Repo kopieren.
