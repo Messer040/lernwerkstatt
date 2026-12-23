@@ -82,7 +82,7 @@ export const messBild = (rs: Reihe[], o: { tolText?: string; von?: number; bis?:
   const lo = Math.min(0, o.von ?? 0, ...alle), hi = Math.max(0, o.bis ?? 0, ...alle), y1 = 225, sk = 160 / Math.max(1, hi - lo), Y = (v: number) => y1 - (v - lo) * sk;
   const B = 624 / rs.length;
   rs.forEach((r, i) => {
-    const x0 = 8 + i * B, pl = rs.length === 1 ? 90 : 44, pr = rs.length === 1 ? 110 : 40, mx = Math.max(...r.w), mn = Math.min(...r.w);
+    const x0 = 8 + i * B, pl = rs.length === 1 ? 90 : 64, pr = rs.length === 1 ? 110 : 40, mx = Math.max(...r.w), mn = Math.min(...r.w);
     const X = (k: number) => (r.w.length === 1 ? x0 + B / 2 : x0 + pl + ((B - pl - pr) * k) / (r.w.length - 1));
     if (r.n) t(s, x0 + B / 2, 24, r.n, { 'text-anchor': 'middle', 'font-weight': 600 });
     if (r.tol) {

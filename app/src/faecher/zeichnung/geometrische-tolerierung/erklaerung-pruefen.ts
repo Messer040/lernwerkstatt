@@ -179,7 +179,7 @@ export const PRUEFEN: SchrittMap = {
       [`a) Einsetzen (Rechner auf DEG): ${eq(`GK = ${fmt(p.t)} mm · tan ${fmt(p.a)}° = ${l(`${G} mm`)}`)}`, mitZeilen(dreieck({ L: `h = ${fmt(p.t)} mm`, a: `${fmt(p.a)}°`, f: 'GK' }), [`GK = ${fmt(p.t)} · tan ${fmt(p.a)}° = ${G} mm`], { resultat: true })],
       [`b) ${G} mm ${gut ? '≤' : '>'} ${fmt(p.tol)} mm. ${gut ? 'Die Achse hat im Zylinder Platz. Die Bohrung ist <b>gut</b>.' : 'Die Achse stösst oben aus dem Zylinder. Die Bohrung ist <b>Ausschuss</b>.'}`, achseSchief({ h: `h = ${fmt(p.t)}`, gk: G, zone: `⌀${fmt(p.tol)}`, passt: gut })],
       [`c) Umgekehrt: Der Versatz darf höchstens ${fmt(p.tol)} mm sein. ${eq(`tan α = ${fmt(p.tol)} : ${fmt(p.t)} = ${fmt(p.tol / p.t, 4)}`)}`, dreieck({ L: `h = ${fmt(p.t)} mm`, a: 'α = ?', f: fmt(p.tol) })],
-      [`Mit arctan zurück zum Winkel: ${eq(`α = ${fmt(am, 3)}°`)}`, mitZeilen(dreieck({ L: `h = ${fmt(p.t)} mm`, a: `${fmt(am, 3)}°`, f: fmt(p.tol) }), [`α = arctan(${fmt(p.tol)} : ${fmt(p.t)}) = ${fmt(am, 3)}°`], { resultat: true })],
+      [`Mit arctan zurück zum Winkel: ${eq(`α = arctan(${fmt(p.tol)} : ${fmt(p.t)}) = ${fmt(am, 3)}°`)}`, mitZeilen(dreieck({ L: `h = ${fmt(p.t)} mm`, a: `${fmt(am, 3)}°`, f: fmt(p.tol) }), [`α = arctan(${fmt(p.tol)} : ${fmt(p.t)}) = ${fmt(am, 3)}°`], { resultat: true })],
       [`Kontrolle: Gebohrt sind ${fmt(p.a)}°, erlaubt ${fmt(am, 3)}°. ${gut ? 'Gebohrt ist weniger schief' : 'Gebohrt ist schiefer'}. Das passt zum Urteil in b).`, b],
     ]);
   },
