@@ -151,7 +151,9 @@ export function flansch(o: { n: number; lk: number; d: number; t: string; mod: '
   pos.forEach(([x, y]) => loch(s, x, y, rh));
   // Bezug A: Masslinie der Mittelbohrung senkrecht, Dreieck oben
   s.append(el('line', { x1: cx, y1: cy + rb, x2: cx, y2: cy - rb, stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(s, 'D') }));
-  txt(s, cx + 6, cy + rb + 17, '⌀40 H7', { 'font-size': 16 });
+  const [bx, by] = [cx - rb * Math.cos(0.7), cy - rb * Math.sin(0.7)]; // Mass mit Hinweislinie neben die Bohrung, frei von Mittellinien
+  s.append(el('polyline', { points: `${cx - 98},${cy - 38} ${cx - 42},${cy - 38} ${bx},${by}`, fill: 'none', stroke: C.INK, 'stroke-width': 1 }));
+  txt(s, cx - 97, cy - 42, '⌀40 H7', { 'font-size': 16 });
   bezug(s, cx, cy - rb, 'A', 'up', 12);
   // Lochkreis-Durchmesser als TED: Linie vom Lochkreis nach links unten aus dem Teil, Schulter mit Rechteck
   const wl = 205, rad = (wl * Math.PI) / 180;
