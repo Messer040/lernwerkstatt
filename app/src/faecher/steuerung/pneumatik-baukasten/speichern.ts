@@ -7,7 +7,7 @@ import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
 import { E, NICHT, ODER, UND, schreibe, speicherAusdruck, type Ausdruck, type Dominanz } from '../logik/logik';
 import { planBild, schaltplan, zustandsbild, type PlanDef, type PlatzDef } from '../schaltung/plan';
 import type { TVentil } from '../schaltung/teile';
-import { HINWEIS, impuls, sig, zweiStarts, zylBG } from './endlagen';
+import { bg1, HINWEIS, impuls, sig, zweiStarts, zylBG } from './endlagen';
 
 const RB = (s: string) => `nach Rechenbuch Metall S. ${s}`;
 /** 3/2-Ventil mit Durchfluss-Ruhestellung: in Ruhe 1 → 2, betätigt gesperrt. */
@@ -21,7 +21,7 @@ const ruhe = (n: string, wer: string): PlatzDef => ({
     { id: 'zu', label: 'Sperr-Ruhestellung', aendert: { art: '3/2' }, msg: `In Ruhe lässt es keine Luft durch. Dann kann sich das Signal nie halten.` },
     { id: 'offen', label: 'Durchfluss-Ruhestellung', aendert: { art: '3/2o' }, msg: 'In Ruhe strömt die Luft von 1 nach 2.' },
   ],
-  richtig: 'offen', warum: `${wer} soll das Signal unterbrechen. In Ruhe muss die Luft also durch, betätigt ist sie gesperrt (NICHT).`,
+  richtig: 'offen', warum: `${wer} soll das Signal unterbrechen. In Ruhe muss die Luft also durch. Betätigt sperrt das Ventil (NICHT).`,
 });
 
 /** Selbsthaltung mit 3/2-Stellglied und einfachwirkendem Zylinder. */
@@ -71,10 +71,10 @@ const selbst = (d: Dominanz): PlanDef => (d === 'loesch' ? {
 const schwenk: PlanDef = {
   hoehe: 710,
   teile: [
-    zylBG(273.4, 50, 140), feder52(297, 180),
-    { t: 'kh', n: '–KH1', x: 210, y: 310, art: 'oder' },
-    offen('–BG2', 75, 420, 'rolle'), sig('–BG1', 235, 420, 'rolle'), sig('–SJ1', 235, 540),
-    { t: 'quelle', x: 45, x2: 455, y: 660 },
+    zylBG(285.4, 50, 140), feder52(309, 180),
+    { t: 'kh', n: '–KH1', x: 200, y: 310, art: 'oder' },
+    offen('–BG2', 72, 420, 'rolle'), bg1(254, 420), sig('–SJ1', 204, 540),
+    { t: 'quelle', x: 42, x2: 455, y: 660 },
   ],
   fest: ['P > –QM1.1', '–QM1.4 > –MM1.A', '–QM1.2 > –MM1.B'],
   plaetze: [ruhe('–BG2', 'Die Endlage –BG2')],
@@ -98,7 +98,7 @@ const umbau: PlanDef = {
   hoehe: 810,
   teile: [
     zylBG(326.4, 50, 140), feder52(350, 180),
-    offen('–BG2', 155, 290, 'rolle'), { t: 'kh', n: '–KH2', x: 220, y: 410, art: 'oder' }, sig('–BG1', 290, 460, 'rolle'),
+    offen('–BG2', 155, 290, 'rolle'), { t: 'kh', n: '–KH2', x: 220, y: 410, art: 'oder' }, bg1(294, 460),
     { t: 'kh', n: '–KH1', x: 210, y: 590, art: 'oder' }, sig('–SJ1', 60, 670), sig('–SJ2', 230, 670),
     { t: 'quelle', x: 30, x2: 480, y: 780 },
   ],
@@ -113,6 +113,8 @@ const umbau: PlanDef = {
   faelle: [
     { schritte: [{ tippe: ['–SJ1'], weg: { '–MM1': [0, 1, 0] } }] },
     { schritte: [{ tippe: ['–SJ2'], weg: { '–MM1': [0, 1, 0] } }] },
+    // Ohne –BG1 bliebe der Zylinder hier vorne stehen
+    { schritte: [{ druecke: ['–SJ1'], weg: { '–MM1': 'dauernd' } }] },
   ],
 };
 
@@ -162,17 +164,17 @@ export const AUFGABEN: Task[] = [
     id: 'pb24', karte: 'speichern', stufe: 2, familie: 'bild', src: RB('111'),
     title: 'Selbsthaltung mit Luft',
     gen: () => ({ i: pick([0, 1]) }),
-    text: (p) => `${p.i ? 'Ein Zylinder öffnet die Klappe an einem Getreidesilo.' : 'Ein Zylinder hebt den Deckel einer Waschanlage für Drehteile.'} Du tippst kurz auf –SJ1: Er fährt aus und <b>bleibt ausgefahren</b>. Ein kurzer Druck auf –SJ2 lässt ihn wieder einfahren. Drückst du beide zugleich, gewinnt AUS (–SJ2). Das Stellglied –QM1 hat eine Feder, es merkt sich nichts. Wähle –SJ2 und baue die Selbsthaltung.`,
+    text: (p) => `${p.i ? 'Ein Zylinder öffnet die Klappe an einem Getreidesilo.' : 'Ein Zylinder hebt den Deckel einer Waschanlage für Drehteile.'} Du tippst kurz auf –SJ1: Er fährt aus und <b>bleibt ausgefahren</b>. Ein kurzer Druck auf –SJ2 lässt ihn wieder einfahren. Drückst du beide zugleich, gewinnt AUS (–SJ2). Das Stellglied –QM1 hat eine Feder, es merkt sich nichts. Wähle das Ventil für –SJ2 und baue die Selbsthaltung.`,
     asks: () => [schaltplan(selbst('loesch'))],
     tipps: () => ['Woher kann die Luft für Anschluss 12 kommen, wenn –SJ1 losgelassen ist?', 'Der Ausgang 2 von –QM1 führt über das Wechselventil zurück zum eigenen Steueranschluss.', 'AUS soll immer gewinnen: –SJ2 muss nach dem Wechselventil sitzen, dort laufen beide Wege durch.'],
-    loesung: () => ['–SJ1 auf das Wechselventil, weiter durch –SJ2 auf 12: Der Zylinder fährt aus.', 'Ausgang 2 von –QM1 auf den anderen Eingang von –KH1: Das Signal hält sich selbst.', '–SJ2 ist in Ruhe offen. Gedrückt sperrt er und entlüftet 12. Die Feder schaltet zurück.', 'Fällt die Luft in dieser Leitung aus, schaltet die Steuerung ab. Das ist die sichere Seite.'],
+    loesung: () => ['–SJ1 auf das Wechselventil, weiter durch –SJ2 auf 12: Der Zylinder fährt aus.', 'Ausgang 2 von –QM1 auf den anderen Eingang von –KH1: Das Signal hält sich selbst.', '–SJ2 ist in Ruhe offen. Gedrückt sperrt er und entlüftet 12. Die Feder schaltet zurück.', 'Reisst die Steuerleitung, wirkt das wie AUS: 12 wird drucklos, der Zylinder fährt ein.'],
     loesungsbild: () => zustandsbild(selbst('loesch'), [{ tippe: ['–SJ1'] }], { titel: '–SJ1 wieder losgelassen: Das Signal hält sich selbst' }),
   }),
   task({
     id: 'pb25', karte: 'speichern', stufe: 3, familie: 'bild', src: RB('112'),
     title: 'EIN hat Vorrang',
     gen: () => ({}),
-    text: () => 'Eine Absaugklappe sitzt über einem Schweissplatz. –SJ1 öffnet sie (Zylinder fährt aus, bleibt aussen), –SJ2 schliesst sie. Es genügt je ein kurzer Druck. Drückst du beide zugleich, soll die Klappe <b>offen</b> sein: Öffnen hat Vorrang. Wähle –SJ2 und verbinde die setzdominante Selbsthaltung.',
+    text: () => 'Eine Absaugklappe sitzt über einem Schweissplatz. –SJ1 öffnet sie (Zylinder fährt aus, bleibt aussen), –SJ2 schliesst sie. Es genügt je ein kurzer Druck. Drückst du beide zugleich, soll die Klappe <b>offen</b> sein: Öffnen hat Vorrang. Wähle das Ventil für –SJ2 und verbinde die setzdominante Selbsthaltung.',
     asks: () => [schaltplan(selbst('setz'))],
     tipps: () => ['Welcher Weg darf durch –SJ2 laufen, welcher nicht?', '–SJ2 darf nur den Halteweg unterbrechen.', '–SJ1 geht direkt auf das Wechselventil. –SJ2 sitzt in der Rückführung davor.'],
     loesung: () => ['–SJ1 direkt auf –KH1, der Ausgang auf 12: Öffnen wirkt immer.', 'Rückführung: Ausgang 2 von –QM1 durch –SJ2 auf den anderen Eingang von –KH1.', '–SJ2 gedrückt: Der Halteweg ist gesperrt. Ohne –SJ1 fährt der Zylinder ein.', 'Beide gedrückt: –SJ1 liefert trotzdem ein Signal. Darum heisst sie setzdominant.'],
@@ -215,7 +217,7 @@ export const AUFGABEN: Task[] = [
     title: 'Schwenkantrieb: vom Funktionsplan zum Schaltplan',
     gen: () => ({}),
     draw: () => funktionsplan(),
-    text: () => `Ein Schwenkantrieb wendet Bleche. Nach einem kurzen Druck auf –SJ1 dreht er von 0° auf 180° und <b>selbständig zurück</b>. Bleibt –SJ1 gedrückt, folgt gleich die nächste Drehung. Setze den Funktionsplan in einen Schaltplan um. Der Antrieb ist hier als doppeltwirkender Zylinder gezeichnet: eingefahren = 0° (–BG1), ausgefahren = 180° (–BG2). –QM1 hat eine Feder. ${HINWEIS}`,
+    text: () => `Ein Schwenkantrieb wendet Bleche. Nach einem kurzen Druck auf –SJ1 dreht er von 0° auf 180° und <b>selbständig zurück</b>. Bleibt –SJ1 gedrückt, folgt gleich die nächste Drehung. Setze den Funktionsplan in einen Schaltplan um. A<sub>n</sub> ist der alte, A<sub>n+1</sub> der neue Zustand von –QM1. Der Antrieb ist hier als doppeltwirkender Zylinder gezeichnet: eingefahren = 0° (–BG1), ausgefahren = 180° (–BG2). –QM1 hat eine Feder. ${HINWEIS}`,
     asks: () => [schaltplan(schwenk)],
     tipps: () => ['Übersetze jedes Symbol: Womit baust du UND, ODER und NICHT in der Pneumatik?', 'ODER = Wechselventil. UND = Ventile in Reihe. NICHT = Durchfluss-Ruhestellung.', 'Der alte Zustand liegt am Anschluss 4. Von dort geht die Rückführung durch –BG2 auf –KH1.'],
     loesung: () => ['Start UND 0°: –SJ1 und –BG1 in Reihe, dann auf –KH1.', 'ODER: –KH1 ist ein Wechselventil, der Ausgang geht auf 14.', 'Alter Zustand UND NICHT 180°: von Anschluss 4 durch –BG2 (in Ruhe offen) auf den anderen Eingang.', 'Bei 180° sperrt –BG2, die Selbsthaltung fällt ab. Die Feder schaltet –QM1 zurück, der Antrieb dreht auf 0°.'],
@@ -226,7 +228,7 @@ export const AUFGABEN: Task[] = [
     title: 'Impulsventil ersetzen',
     gen: () => ({ o: mische(4) }),
     draw: () => planBild(zweiStarts(false), 'Alter Plan mit Impulsventil'),
-    text: () => `Oben: eine Prägepresse mit Impulsventil. Ein kurzer Druck auf –SJ1 <b>oder</b> –SJ2 startet, der Zylinder fährt aus und selbständig zurück. Das Impulsventil wird durch ein <b>5/2-Wegeventil mit Feder</b> ersetzt. Der Ablauf soll gleich bleiben. a) Was fehlt dem neuen Ventil? b) Wähle –BG2 und verbinde den neuen Plan. Die Startseite bis –BG1 ist schon fertig. ${HINWEIS}`,
+    text: () => `Oben: eine Prägepresse mit Impulsventil. Ein kurzer Druck auf –SJ1 <b>oder</b> –SJ2 startet, der Zylinder fährt aus und selbständig zurück. Bleibt der Taster gedrückt, folgt hinten gleich der nächste Hub. Das Impulsventil wird durch ein <b>5/2-Wegeventil mit Feder</b> ersetzt. Der Ablauf soll gleich bleiben. a) Was fehlt dem neuen Ventil? b) Wähle das Ventil für –BG2 und verbinde den neuen Plan. Die Startseite bis –BG1 ist schon fertig. ${HINWEIS}`,
     asks: (p) => [
       wahl('a) Das Federventil kann nicht', p.o, 'das Startsignal nach dem Loslassen speichern', [
         ['den Zylinder in beide Richtungen bewegen', 'Doch. Auch das Federventil versorgt abwechselnd die Anschlüsse 4 und 2.'],
@@ -244,7 +246,7 @@ export const AUFGABEN: Task[] = [
     title: 'Die Druckluft fällt aus',
     gen: () => ({ imp: Math.random() < 0.5, s: pick([0, 1] as const), o: mische(3), o2: mische(3), o3: mische(3) }),
     draw: (p) => zustandsbild(einAus(p.imp), [{ tippe: ['–SJ1'] }], { titel: 'Nach kurzem Druck auf –SJ1' }),
-    text: (p) => `Eine Schiebetür ist mit –SJ1 geöffnet worden: Der Zylinder ist ausgefahren (Bild, orange = unter Druck). Jetzt fällt die Druckluft ganz aus und kommt nach einer Minute wieder. Niemand drückt einen Taster und niemand bewegt die Tür. a) Was macht der Zylinder, wenn die Luft wieder da ist? b) Warum? c) ${p.s ? 'Für ein Schutzgitter gilt: Nach dem Ausfall muss der Zylinder <b>von selbst in die Grundstellung</b> (eingefahren) fahren.' : 'Für eine andere Tür gilt: Nach dem Ausfall soll sie <b>gleich stehen wie vorher</b>, offen oder zu.'} Ein kurzer Druck soll weiterhin genügen. Welche Lösung wählst du?`,
+    text: (p) => `Eine Schiebetür ist mit –SJ1 geöffnet worden: Der Zylinder ist ausgefahren (Bild, orange = unter Druck). Jetzt fällt die Druckluft ganz aus und kommt nach einer Minute wieder. Niemand drückt einen Taster und niemand bewegt die Tür. a) Was macht der Zylinder, wenn die Luft wieder da ist? b) Warum? c) ${p.s ? 'Für ein Schutzgitter gilt: Ist die Luft wieder da, muss der Zylinder <b>von selbst in die Grundstellung</b> (eingefahren) fahren.' : 'Für eine andere Tür gilt: Nach dem Ausfall soll sie <b>gleich stehen wie vorher</b>, offen oder zu.'} Ein kurzer Druck soll weiterhin genügen. Welche Lösung wählst du?`,
     asks: (p) => {
       const A: [string, string][] = [
         ['Er bleibt ausgefahren stehen.', 'Schau –QM1 an: In welcher Stellung ist es, wenn die Luft wiederkommt? Hat es eine Feder?'],

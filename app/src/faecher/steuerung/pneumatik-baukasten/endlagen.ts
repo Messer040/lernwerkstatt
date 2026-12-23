@@ -1,5 +1,5 @@
 // Karte «Endlagen und Drossel», pb17–pb23. Anleitung: docs/SCHALTPLAN.md.
-// Referenz: FK S. 566 Bild 3–6 (Endlage, Drossel), FK S. 574 Bild 3–4 (Verschlussautomat), RB S. 113 Bild 3.
+// Referenz: FK S. 565 Bild 2 (selbständiger Rückhub), FK S. 566 Bild 3–6 (Drossel), FK S. 574 Bild 3–4 (Verschlussautomat), FK S. 576 (Signalüberschneidung), RB S. 113 Bild 3.
 import { task, type ChoiceAsk, type Task } from '../../../core/types';
 import { pick } from '../../../core/zahl';
 import { mische, wahl } from '../../zeichnung/gps-grundsaetze/aufgaben';
@@ -10,12 +10,14 @@ import type { TVentil, TZyl } from '../schaltung/teile';
 const FK = (s: string) => `nach Fachkunde Metall S. ${s}`;
 /** 3/2-Signalventil mit Feder: Taster oder Rolle (Endlage). */
 export const sig = (n: string, x: number, y: number, links: TVentil['links'] = 'druckknopf'): TVentil => ({ t: 'ventil', n, x, y, art: '3/2', links, rechts: 'feder' });
+/** Hintere Endlage –BG1: in Grundstellung betätigt gezeichnet (FK S. 574). Anschlüsse am linken Rechteck, bei x statt x + 50. */
+export const bg1 = (x: number, y: number): TVentil => ({ ...sig('–BG1', x, y, 'rolle'), betaetigt: true });
 /** Hebel mit Raste: ohne Feder gezeichnet, bleibt in jeder Stellung stehen. */
 export const raste = (n: string, x: number, y: number): TVentil => ({ t: 'ventil', n, x, y, art: '3/2', links: 'hebel', rechts: null });
 export const impuls = (x: number, y: number): TVentil => ({ t: 'ventil', n: '–QM1', x, y, art: '5/2', links: 'pneu', rechts: 'pneu' });
 export const zylBG = (x: number, y = 50, b?: number): TZyl => ({ t: 'zyl', n: '–MM1', x, y, bg: ['–BG1', '–BG2'], b });
-/** Satz für alle Pläne mit Endlagenventilen. */
-export const HINWEIS = 'Alle Ventile sind unbetätigt gezeichnet. In Wirklichkeit ist –BG1 am Anfang betätigt, denn der Zylinder steht hinten.';
+/** Satz für alle Pläne mit –BG1 (Doppelpfeil am Namen). */
+export const HINWEIS = 'Der Doppelpfeil ⇑ bei –BG1 heisst: Das Ventil ist in der Grundstellung schon betätigt, denn der Zylinder steht hinten.';
 
 const AUS4: [string, string] = ['–QM1.4 > –MM1.A', 'Signal 14 verbindet 1 mit 4. Der Zylinder soll dann ausfahren: 4 auf die Kolbenseite.'];
 const EIN2: [string, string] = ['–QM1.2 > –MM1.B', 'Signal 12 verbindet 1 mit 2. Der Zylinder soll dann einfahren: 2 auf die Stangenseite.'];
@@ -33,7 +35,7 @@ export const rueckhub: PlanDef = {
 /** Wie rueckhub, dazu –BG1 in Reihe zum Start. */
 export const mitBG1: PlanDef = {
   hoehe: 590,
-  teile: [zylBG(200), impuls(200, 190), sig('–BG1', 90, 320, 'rolle'), sig('–SJ1', 90, 440), sig('–BG2', 352, 440, 'rolle'), { t: 'quelle', x: 60, x2: 460, y: 550 }],
+  teile: [zylBG(200), impuls(200, 190), bg1(140, 320), sig('–SJ1', 90, 440), sig('–BG2', 352, 440, 'rolle'), { t: 'quelle', x: 60, x2: 460, y: 550 }],
   fest: ['P > –BG2.1', 'P > –QM1.1', '–QM1.4 > –MM1.A', '–QM1.2 > –MM1.B'],
   soll: [
     ['P > –SJ1.1', 'Die Reihe beginnt an der Druckluft.'],
@@ -109,9 +111,9 @@ const drosselFrage = (k: string, o: number[], i: number): ChoiceAsk => wahl(k, o
 export const automat: PlanDef = {
   hoehe: 640,
   teile: [
-    zylBG(239.6), impuls(282, 180),
-    { t: 'kh', n: '–KH1', x: 205, y: 290, art: 'und' },
-    sig('–SJ2', 55, 380, 'pedal'), sig('–BG1', 225, 380, 'rolle'), sig('–BG2', 432, 380, 'rolle'),
+    zylBG(251.6), impuls(294, 180),
+    { t: 'kh', n: '–KH1', x: 190, y: 290, art: 'und' },
+    sig('–SJ2', 55, 380, 'pedal'), bg1(240, 380), sig('–BG2', 442, 380, 'rolle'),
     raste('–SJ1', 55, 510), { t: 'quelle', x: 25, x2: 260, y: 600 },
   ],
   fest: ['–SJ2.1 > –BG1.1', '–BG1.1 > –BG2.1', '–BG2.1 > –QM1.1', '–QM1.4 > –MM1.A', '–QM1.2 > –MM1.B'],
@@ -133,7 +135,11 @@ export const automat: PlanDef = {
   ],
   faelle: [
     { name: 'Hauptschalter aus', schritte: [{ tippe: ['–SJ2'], weg: { '–MM1': [0] } }] },
+    // Auch –BG2 und –QM1 dürfen ohne Hauptschalter keine Luft haben
+    { name: 'Hauptschalter aus, Zylinder vorne', start: { '–MM1': 1 }, schritte: [{ tippe: ['–SJ2'], weg: { '–MM1': [1] } }] },
     { name: 'Hauptschalter ein', schritte: [{ druecke: ['–SJ1'], dann: { '–MM1': 0 } }, { tippe: ['–SJ2'], weg: { '–MM1': [0, 1, 0] } }] },
+    // Ohne –BG1 bliebe der Zylinder hier vorne stehen
+    { name: 'Hauptschalter ein, Fusstaster gehalten', schritte: [{ druecke: ['–SJ1', '–SJ2'], weg: { '–MM1': 'dauernd' } }] },
   ],
 };
 
@@ -141,7 +147,7 @@ export const automat: PlanDef = {
 export const zweiStarts = (dauer: boolean): PlanDef => ({
   hoehe: 660,
   teile: [
-    zylBG(239.6), impuls(282, 190), sig('–BG1', 140, 310, 'rolle'),
+    zylBG(239.6), impuls(282, 190), bg1(190, 310),
     { t: 'kh', n: '–KH1', x: 205, y: 430, art: 'oder' },
     sig('–SJ1', 55, 510), dauer ? raste('–SJ2', 225, 510) : sig('–SJ2', 225, 510), sig('–BG2', 432, 510, 'rolle'),
     { t: 'quelle', x: 25, x2: 540, y: 620 },
@@ -163,7 +169,7 @@ export const zweiStarts = (dauer: boolean): PlanDef => ({
 // ---------- Weg vorhersagen ----------
 interface WegFall { plan: PlanDef; s: Schritt; tun: string; grund: number }
 /** –BG1 statt –BG2 auf 12: startet nie, weil 12 hinten schon Druck hat. */
-const vertauscht: PlanDef = { ...rueckhub, teile: rueckhub.teile.map((t) => ('n' in t && t.n === '–BG2' ? { ...t, n: '–BG1' } : t)), fest: ['P > –SJ1.1', 'P > –BG1.1', 'P > –QM1.1'], soll: ['–SJ1.2 > –QM1.L', '–BG1.2 > –QM1.R', '–QM1.4 > –MM1.A', '–QM1.2 > –MM1.B'], faelle: [] };
+const vertauscht: PlanDef = { ...rueckhub, teile: rueckhub.teile.map((t) => ('n' in t && t.n === '–BG2' ? bg1(375, 330) : t)), fest: ['P > –SJ1.1', 'P > –BG1.1', 'P > –QM1.1'], soll: ['–SJ1.2 > –QM1.L', '–BG1.2 > –QM1.R', '–QM1.4 > –MM1.A', '–QM1.2 > –MM1.B'], faelle: [] };
 const TIPP: Schritt = { tippe: ['–SJ1'] }, HALT: Schritt = { druecke: ['–SJ1'] };
 const T_KURZ = 'Du drückst –SJ1 <b>nur kurz</b> und lässt sofort los.', T_HALT = 'Du drückst –SJ1 und <b>hältst ihn gedrückt</b>.';
 export const WEGE: WegFall[] = [
@@ -174,15 +180,15 @@ export const WEGE: WegFall[] = [
   { plan: mitBG1, s: TIPP, tun: T_KURZ, grund: 0 },
 ];
 const VERLAUF: [string, string][] = [
-  ['Er fährt aus und selbständig zurück.', 'Dafür muss vorne 12 Druck haben und 14 frei sein.'],
+  ['Er fährt aus und selbständig zurück.', 'Dafür muss vorne 12 allein Druck haben. Hinten darf kein neues Signal 14 kommen.'],
   ['Er fährt aus und bleibt vorne stehen.', 'Dafür müsste vorne noch Druck auf 14 liegen oder das Signal 12 fehlen.'],
   ['Er fährt dauernd aus und wieder ein.', 'Dafür müsste hinten jedes Mal ein neues Signal 14 kommen.'],
   ['Er bleibt hinten stehen, nichts bewegt sich.', 'Dafür dürfte das Ventil auf das Signal 14 nicht schalten.'],
 ];
 const GRUND: [string, string][] = [
-  ['Vorne hat nur 12 Druck, hinten hat 14 keinen.', 'Verfolge –SJ1: Ist er in diesem Moment noch gedrückt?'],
+  ['Vorne hat nur 12 Druck. Zurück hinten fehlt 14.', 'Verfolge –SJ1: Ist er in diesem Moment noch gedrückt?'],
   ['Vorne haben 14 und 12 gleichzeitig Druck.', 'Verfolge 14: Kommt die Luft vorne noch durch bis zum Stellglied?'],
-  ['Vorne hat nur 12 Druck, hinten wieder 14.', 'Verfolge 14: Kommt hinten nochmals ein Startsignal?'],
+  ['Vorne hat nur 12 Druck. Zurück hinten kommt 14.', 'Verfolge 14: Kommt hinten nochmals ein Startsignal?'],
   ['Hinten haben 14 und 12 gleichzeitig Druck.', 'Verfolge 12: Welche Endlage ist angeschlossen? Ist sie hinten betätigt?'],
 ];
 /** Verlauf aus der Simulation: Index in VERLAUF. */
@@ -196,13 +202,13 @@ const aus = (k: string, o: number[], L: [string, string][], i: number) => wahl(k
 
 export const AUFGABEN: Task[] = [
   task<{ i: number }>({
-    id: 'pb17', karte: 'endlagen', stufe: 1, familie: 'bild', src: FK('566, 575'),
+    id: 'pb17', karte: 'endlagen', stufe: 1, familie: 'bild', src: FK('565'),
     title: 'Selbständig zurück',
     gen: () => ({ i: pick([0, 1, 2]) }),
     text: (p) => `${[
-      'Ein Auswerfer stösst fertige Teile vom Förderband in eine Kiste.',
+      'Ein Zylinder stösst fertige Teile vom Förderband in eine Kiste.',
       'Ein Zylinder schiebt Kartons vom Rollentisch auf eine Palette.',
-      'Ein Stempel drückt das Datum auf eine Schachtel.',
+      'Ein Zylinder drückt einen Datumstempel auf eine Schachtel.',
     ][p.i]} Du tippst kurz auf –SJ1. Der Zylinder fährt <b>ganz aus und dann selbständig zurück</b>. Vorne betätigt er das Rollenventil –BG2. Das Stellglied –QM1 ist ein Impulsventil. Verbinde den Plan.`,
     asks: () => [schaltplan(rueckhub)],
     tipps: () => ['Ein Impulsventil braucht zwei Signale: eines zum Ausfahren, eines zum Einfahren. Wer gibt welches?', '14 = ausfahren, 12 = einfahren.', '–BG2 wird vorne betätigt. Dort soll der Zylinder umkehren.'],
@@ -210,7 +216,7 @@ export const AUFGABEN: Task[] = [
     loesungsbild: () => zustandsbild(rueckhub, [], { titel: 'Fertiger Plan in Grundstellung: orange = unter Druck' }),
   }),
   task<{ o: number[] }>({
-    id: 'pb18', karte: 'endlagen', stufe: 2, familie: 'waswaere', src: `${FK('574')}, Rechenbuch Metall S. 113`,
+    id: 'pb18', karte: 'endlagen', stufe: 2, familie: 'waswaere', src: `${FK('576')}, Rechenbuch Metall S. 113 Nr. 3`,
     title: 'Start nur in der hinteren Endlage',
     gen: () => ({ o: mische(4) }),
     draw: () => planBild(rueckhub, 'Alter Plan ohne –BG1'),
@@ -224,7 +230,7 @@ export const AUFGABEN: Task[] = [
       schaltplan({ ...mitBG1, k: 'b) Neuer Plan mit –BG1' }),
     ],
     tipps: () => ['Schau –QM1 an, wenn der Zylinder vorne ist: Welche Signale haben Druck?', 'Haben 14 und 12 gleichzeitig Druck, bleibt das Impulsventil stehen, wo es ist.', 'Reihe: Die Luft muss zuerst durch das eine Ventil, dann durch das andere.'],
-    loesung: () => ['a) –SJ1 hält 14 unter Druck. Vorne kommt 12 dazu. Beide drücken gleich stark, das Ventil schaltet nicht um. Der Zylinder bleibt vorne.', 'b) –SJ1.2 an –BG1.1, –BG1.2 an 14: UND durch Reihenschaltung.', 'Sobald der Zylinder losfährt, ist –BG1 frei. 14 wird drucklos, auch wenn –SJ1 gedrückt bleibt.', 'Vorne kann 12 darum immer umschalten.'],
+    loesung: () => ['a) –SJ1 hält 14 unter Druck. Vorne kommt 12 dazu. Beide drücken gleich stark, das Ventil schaltet nicht um. Das heisst Signalüberschneidung. Der Zylinder bleibt vorne.', 'b) –SJ1.2 an –BG1.1, –BG1.2 an 14: UND durch Reihenschaltung.', 'Sobald der Zylinder losfährt, ist –BG1 frei. 14 wird drucklos, auch wenn –SJ1 gedrückt bleibt.', 'Vorne kann 12 darum immer umschalten.'],
     loesungsbild: () => zustandsbild(mitBG1, [], { titel: 'Grundstellung: –BG1 ist betätigt, bereit zum Start' }),
   }),
   task<{ r: '+' | '-' }>({
@@ -258,24 +264,24 @@ export const AUFGABEN: Task[] = [
     id: 'pb21', karte: 'endlagen', stufe: 3, familie: 'kette', src: FK('574'),
     title: 'Presse mit Hauptschalter und Fusstaster',
     gen: () => ({}),
-    text: () => `Eine kleine Presse drückt Buchsen auf Wellen. Der Hebel –SJ1 (mit Raste) ist der <b>Hauptschalter</b>: Ist er aus, bekommt kein Ventil Luft. Der Zylinder fährt aus, wenn du <b>kurz auf den Fusstaster –SJ2 trittst und</b> er ganz hinten steht (–BG1). Vorne kehrt er selbständig um (–BG2). Wähle –KH1 und verbinde. ${HINWEIS}`,
+    text: () => `Eine kleine Presse drückt Buchsen auf Wellen. Der Hebel –SJ1 (mit Raste) ist der <b>Hauptschalter</b>: Ist er aus, bekommt kein Ventil Luft. Der Zylinder fährt aus, wenn du <b>kurz auf den Fusstaster –SJ2 trittst und</b> er ganz hinten steht (–BG1). Vorne kehrt er selbständig um (–BG2). Bleibst du auf dem Fusstaster, folgt hinten gleich der nächste Hub. Wähle das Bauteil für –KH1 und verbinde. ${HINWEIS}`,
     asks: () => [schaltplan(automat)],
     tipps: () => ['Schreibe zuerst auf, welche Signale für 14 nötig sind. Sind sie mit UND oder ODER verknüpft?', '14 = –SJ2 ∧ –BG1 und 12 = –BG2. Der Hauptschalter liegt vor allen Ventilen.', 'Die Versorgung geht zuerst nur an –SJ1. Von dort weiter an alle Anschlüsse 1.'],
-    loesung: () => ['Druckluft an –SJ1.1, von –SJ1.2 an alle anderen Ventile. Hauptschalter aus = alles drucklos.', 'Fusstaster UND hintere Endlage: Zweidruckventil –KH1, Ausgang auf 14.', '–BG2 auf 12: Vorne schaltet –QM1 um, der Zylinder fährt zurück.', 'In der Fachkunde kommt für 12 noch ein Druckschalter dazu. Er lässt den Rückhub erst bei 5 bar Anpressdruck zu.'],
+    loesung: () => ['Druckluft an –SJ1.1, von –SJ1.2 an alle anderen Ventile. Hauptschalter aus = alles drucklos.', 'Fusstaster UND hintere Endlage: Zweidruckventil –KH1, Ausgang auf 14.', '–BG2 auf 12: Vorne schaltet –QM1 um, der Zylinder fährt zurück.', 'In der Fachkunde kommt für 12 noch ein Druckschalter dazu. Er lässt den Rückhub erst bei 5 bar Anpressdruck zu.', 'Warnung: Eine echte Presse braucht dazu einen Schutz, z. B. ein Schutzgitter oder eine Zweihandbedienung.'],
     loesungsbild: () => zustandsbild(automat, [{ druecke: ['–SJ1'] }], { titel: 'Hauptschalter ein, bereit: orange = unter Druck' }),
   }),
   task({
-    id: 'pb22', karte: 'endlagen', stufe: 3, familie: 'kette', src: 'nach Rechenbuch Metall S. 113',
+    id: 'pb22', karte: 'endlagen', stufe: 3, familie: 'kette', src: 'nach Rechenbuch Metall S. 113 Nr. 3',
     title: 'Einzelhub oder Dauerlauf',
     gen: () => ({}),
-    text: () => `Ein Zylinder rüttelt einen Trichter, damit das Granulat nachrutscht. Mit dem Taster –SJ1 gibt es <b>einen Hub</b>: aus und zurück. Mit dem Hebel –SJ2 (mit Raste) läuft er <b>dauernd hin und her</b>. Stellst du –SJ2 aus, fährt er noch ein und bleibt hinten stehen. Jeder Hub darf erst in der hinteren Endlage starten (–BG1). –KH1 ist ein Wechselventil. ${HINWEIS}`,
+    text: () => `Ein Zylinder rüttelt einen Trichter, damit das Granulat nachrutscht. Ein kurzer Druck auf den Taster –SJ1 gibt <b>einen Hub</b>: aus und zurück. Mit dem Hebel –SJ2 (mit Raste) läuft er <b>dauernd hin und her</b>. Stellst du –SJ2 aus, fährt er noch ein und bleibt hinten stehen. Jeder Hub darf erst in der hinteren Endlage starten (–BG1). –KH1 ist ein Wechselventil. ${HINWEIS}`,
     asks: () => [schaltplan(zweiStarts(true))],
     tipps: () => ['Wer darf starten? Verknüpfe zuerst die beiden Startventile.', '–SJ1 ODER –SJ2, danach UND –BG1.', 'UND ohne eigenes Bauteil: –BG1 liegt in Reihe zwischen –KH1 und 14.'],
     loesung: () => ['–SJ1 und –SJ2 auf die Eingänge des Wechselventils: Einer genügt.', 'Der Ausgang geht durch –BG1 auf 14: (–SJ1 ∨ –SJ2) ∧ –BG1.', '–BG2 auf 12: Vorne kehrt der Zylinder um.', 'Bei eingerastetem –SJ2 kommt hinten jedes Mal wieder 14. Der Zylinder pendelt, bis du ausschaltest.'],
     loesungsbild: () => zustandsbild(zweiStarts(true), [], { titel: 'Fertiger Plan in Grundstellung: –BG1 betätigt' }),
   }),
   task<{ i: number; o: number[]; o2: number[] }>({
-    id: 'pb23', karte: 'endlagen', stufe: 3, familie: 'umgekehrt', src: `${FK('566, 575')}`,
+    id: 'pb23', karte: 'endlagen', stufe: 3, familie: 'umgekehrt', src: FK('565, 576'),
     title: 'Wohin fährt der Zylinder?',
     gen: () => ({ i: pick([0, 1, 2, 3, 4]), o: mische(4), o2: mische(4) }),
     draw: (p) => planBild(WEGE[p.i].plan),
@@ -284,7 +290,7 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Spiele den Ablauf mit dem Finger durch: hinten, unterwegs, vorne. Welche Endlage ist wann betätigt?', 'Notiere für hinten und vorne: Hat 14 Druck? Hat 12 Druck?', 'Haben beide Seiten Druck, bleibt das Impulsventil in seiner Stellung.'],
     loesung: (p) => [[
       ['Hinten: –SJ1 gibt 14, der Zylinder fährt aus.', '–SJ1 ist losgelassen. Vorne gibt –BG2 das Signal 12 allein.', '–QM1 schaltet um, der Zylinder fährt zurück und bleibt hinten.'],
-      ['Hinten: –SJ1 gibt 14, der Zylinder fährt aus.', 'Vorne gibt –BG2 das Signal 12. –SJ1 ist aber noch gedrückt, 14 hat auch Druck.', 'Beide Seiten gleich: –QM1 schaltet nicht. Erst beim Loslassen fährt der Zylinder zurück.'],
+      ['Hinten: –SJ1 gibt 14, der Zylinder fährt aus.', 'Vorne gibt –BG2 das Signal 12. –SJ1 ist aber noch gedrückt, 14 hat auch Druck.', 'Beide Seiten gleich (Signalüberschneidung): –QM1 schaltet nicht. Erst beim Loslassen fährt der Zylinder zurück.'],
       ['Hinten: –SJ1 und –BG1 sind betätigt, 14 kommt. Der Zylinder fährt aus.', 'Unterwegs ist –BG1 frei, 14 wird drucklos. Vorne kommt 12 allein, der Zylinder fährt zurück.', 'Hinten ist –BG1 wieder betätigt und –SJ1 noch gedrückt: 14 kommt erneut. Der Zylinder pendelt.'],
       ['12 ist mit –BG1 verbunden, nicht mit –BG2. Hinten ist –BG1 betätigt.', '12 hat also schon Druck, bevor du drückst.', 'Mit –SJ1 kommt 14 dazu. Beide Seiten gleich: –QM1 bleibt, der Zylinder steht.'],
       ['Hinten: –SJ1 und –BG1 sind betätigt, 14 kommt. Der Zylinder fährt aus.', 'Vorne kommt 12 allein, der Zylinder fährt zurück.', 'Hinten ist –BG1 wieder betätigt, –SJ1 aber losgelassen: kein neuer Start.'],
