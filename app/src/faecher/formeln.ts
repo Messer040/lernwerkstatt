@@ -869,6 +869,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   },
   'zeichnung/zeichen-trainer': {
     zts8: ['Senktiefe bei 90° = (Senk-⌀ − Loch-⌀) : 2'],
+    ztb6: ['Spalt = t₁ + t₂ − Höhe h der Passfeder'],
     ztg3: ['Flächenverhältnis = (⌀ Kreis 2 : ⌀ Kreis 1)²'],
   },
   'zeichnung/zeichnungs-baukasten': {
