@@ -8,6 +8,8 @@ import { bezug } from '../parallelschaltung/bilder-abe';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MESSBEREICH } from './messbereich';
 import { AUFGABEN_AP, AUFGABEN_AP_MESSEN } from './arbeitsbuch';
+import { AUFGABEN_LEHRGANG } from './lehrgang';
+import { begrenzung } from './lehrgang-bilder';
 import { bruecke, ersatzquelle, kennlinie, messen, zelle } from './bilder';
 
 export const BILDER: Record<string, () => SVGSVGElement> = {
@@ -64,6 +66,7 @@ export const messenQuelle: Kapitel = {
     { wort: 'Stromfehlerschaltung', erkl: 'Der Spannungsmesser liegt direkt am Widerstand. Der Strommesser misst den Strom durch den Spannungsmesser mit.', frage: 'Welche Messschaltung misst die Spannung richtig, den Strom aber etwas zu gross?', merk: 'Gut für kleine Widerstände.', bild: () => messen('strom') },
     { wort: 'Innenwiderstand R_i', erkl: 'Widerstand in der Quelle selbst. An ihm geht unter Last Spannung verloren.', frage: 'Warum sinkt die Spannung einer Batterie, sobald Strom fliesst? Welche Grösse ist schuld?', bsp: 'Licht wird beim Anlassen des Autos dunkler.', bild: () => ersatzquelle() },
     { wort: 'Klemmenspannung U', erkl: 'Spannung, die man an den Anschlüssen der Quelle misst. Unter Last ist sie kleiner als die Quellenspannung U_0.', frage: 'Wie heisst die Spannung an den Anschlüssen einer belasteten Quelle?', merk: 'U = U_0 − I · R_i' },
+    { wort: 'Strombegrenzung', erkl: 'Einstellung am Netzgerät: Der Strom steigt nie über diesen Wert. Verlangt die Last mehr, sinkt die Spannung.', frage: 'Welche Einstellung am Netzgerät schützt deine Schaltung bei einem Kurzschluss?', merk: 'In der Begrenzung gilt U = I_max · R.', bild: () => begrenzung(12, 0.5) },
   ],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MESSBEREICH, ...AUFGABEN_AP_MESSEN, ...AUFGABEN_AP],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MESSBEREICH, ...AUFGABEN_AP_MESSEN, ...AUFGABEN_AP, ...AUFGABEN_LEHRGANG],
 };

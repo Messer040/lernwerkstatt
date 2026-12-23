@@ -5,5 +5,6 @@ import { ERSATZ } from './erklaerung-ersatz';
 import { PROBE } from './erklaerung-probe';
 import { SCHALTER } from './erklaerung-schalter';
 import { ZWEIG } from './erklaerung-zweig';
+import { LEHRGANG } from './erklaerung-lehrgang';
 
-export const SCHRITTE: SchrittMap = { ...ERSATZ, ...ZWEIG, ...SCHALTER, ...PROBE };
+export const SCHRITTE: SchrittMap = { ...ERSATZ, ...ZWEIG, ...SCHALTER, ...PROBE, ...LEHRGANG };
