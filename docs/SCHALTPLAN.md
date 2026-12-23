@@ -11,7 +11,7 @@ Kapitel: `app/src/faecher/steuerung/pneumatik-baukasten/`, `elektropneumatik/`. 
 - `fest`: schon gezeichnete Leitungen. `soll`: gesuchte Leitungen, je mit Begründung. Form `'–SJ1.2 > –QM1.L'`.
 - Anschlüsse: Zylinder `.A` (Kolbenseite) `.B` (Stangenseite) · Ventil `.1 .2 .4`, `.L` = Steueranschluss links (14, bei 3/2: 12), `.R` rechts · `kh` `.l .r .a` · Drossel, Kontakt, Verbraucher `.o .u` · Schienen `P`, `+`, `-`.
 - `plaetze`: leerer Platz mit Auswahl. `aendert` setzt Felder des Bauteils (`{ art: 'o' }`). Jede falsche Option braucht `msg` und muss im Probelauf auffallen. Die Anschlüsse müssen bei allen Optionen gleich sein.
-- `faelle`: Probelauf. Jeder Fall startet in der Grundstellung. `druecke` (halten), `los`, `tippe` (kurz), `dann` (Endzustand), `weg` (z. B. `[0, 1, 0]`), `gedrosselt`. Genug Fälle schreiben, damit jeder falsche Plan auffällt: auch «nur eine Taste» und «losgelassen».
+- `faelle`: Probelauf. Jeder Fall startet in der Grundstellung. `druecke` (halten), `los`, `tippe` (kurz), `dann` (Endzustand), `vorZeit` (wie `dann`, aber unmittelbar bevor das erste Zeitrelais abläuft), `weg` (z. B. `[0, 1, 0]`), `gedrosselt`. Genug Fälle schreiben, damit jeder falsche Plan auffällt: auch «nur eine Taste» und «losgelassen».
 - `zustandsbild(plan, schritte)` = fertiger Plan im gewünschten Zustand, orange = Druck bzw. 24 V. Gut für `loesungsbild` und Lesen-Aufgaben. `planBild(plan)` = fertiger Plan schwarz.
 
 ## Regeln

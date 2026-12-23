@@ -216,14 +216,15 @@ const altPneu = (und: boolean): PlanDef => ({
   faelle: [],
 });
 const neuElektro = (und: boolean): PlanDef => {
-  const g = E3(und);
+  const g = E3(und), x2 = und ? 330 : 430;
   return {
     hoehe: 665,
     teile: [
       ...leistung(true),
-      { t: 'netz', x: 90, x2: 510, yo: YO, yu: 630, pfade: [170, 300, 430] },
-      kon('–SF1', 170, R1), kon(g, 300, R2, und ? { bet: 'rolle' } : {}), { t: 'last', n: '–MB1', x: 170, y: R3, art: 'magnet' },
-      kon('–SF2', 430, R1), { t: 'last', n: '–MB2', x: 430, y: R3, art: 'magnet' },
+      // UND: –BG3 im gleichen Strompfad unter –SF1. ODER: –SF3 im eigenen Strompfad daneben (TB S. 447).
+      { t: 'netz', x: 90, x2: x2 + 80, yo: YO, yu: 630, pfade: und ? [170, x2] : [170, 300, x2] },
+      kon('–SF1', 170, R1), und ? kon(g, 170, R2, { bet: 'rolle' }) : kon(g, 300, R1), { t: 'last', n: '–MB1', x: 170, y: R3, art: 'magnet' },
+      kon('–SF2', x2, R1), { t: 'last', n: '–MB2', x: x2, y: R3, art: 'magnet' },
     ],
     fest: [...LUFT, '–MB1.u > -', '–MB2.u > -'],
     soll: [
@@ -313,19 +314,16 @@ function gitterBild(): SVGSVGElement {
   return s;
 }
 
-/** Für Zustandsbilder ausserhalb der Grundstellung: Der Doppelpfeil «in Grundstellung betätigt» würde dort verwirren. */
-const ohnePfeil = (d: PlanDef): PlanDef => ({ ...d, teile: d.teile.map((t) => (t.t === 'kontakt' ? { ...t, betaetigt: false } : t)) });
-
 const frage = (k: string, o: number[], richtig: string, falsch: [string, string][]): ChoiceAsk => wahl(k, o, richtig, falsch);
 const VERKN = ['Zwei Schliesser in Reihe', 'Zwei Schliesser parallel', 'Zwei Öffner in Reihe', 'Zwei Öffner parallel'];
 const GLEICH = ['(–SF1 ∨ –SF2) ∧ –BG3', '–SF1 ∨ (–SF2 ∧ –BG3)', '(–SF1 ∧ –SF2) ∨ –BG3', '–SF1 ∧ (–SF2 ∨ –BG3)'];
 
 export const AUFGABEN: Task[] = [
   task({
-    id: 'ep13', karte: 'verdrahten', stufe: 1, familie: 'bild', src: FK('581, 588'),
+    id: 'ep13', karte: 'verdrahten', stufe: 1, familie: 'bild', src: FK('579, 581'),
     title: 'Taster schaltet Magnetventil direkt',
     gen: () => ({ s: pick(EINFACH), o: mische(4) }),
-    text: (p) => `${p.s} Solange du –SF1 drückst, soll er ausgefahren sein. Lässt du los, fährt er zurück. –QM1 ist ein 3/2-Magnetventil mit Rückstellfeder. a) Verbinde den <b>Stromkreis</b> und die <b>Luftleitungen</b>. b) Beantworte die Frage.`,
+    text: (p) => `${p.s} Solange du –SF1 drückst, soll der Zylinder ausgefahren sein. Lässt du los, fährt er zurück. –QM1 ist ein 3/2-Magnetventil mit Rückstellfeder. a) Verbinde den <b>Stromkreis</b> und die <b>Luftleitungen</b>. b) Beantworte die Frage.`,
     asks: (p) => [
       schaltplan({ ...direktMagnet, k: 'a) Strom und Luft verbinden' }),
       frage('b) Du lässt –SF1 los. Was schiebt den Kolben zurück?', p.o, 'Die Feder im Zylinder', [
@@ -356,7 +354,7 @@ export const AUFGABEN: Task[] = [
     loesungsbild: () => zustandsbild(ueberRelais, [{ druecke: ['–SF1'] }], { titel: '–SF1 gedrückt: –KF1 zieht an' }),
   }),
   task({
-    id: 'ep15', karte: 'verdrahten', stufe: 2, familie: 'umgekehrt', src: 'nach Rechenbuch Metall S. 111–112',
+    id: 'ep15', karte: 'verdrahten', stufe: 2, familie: 'umgekehrt', src: 'nach Rechenbuch Metall S. 109, 112',
     title: 'Reihe und parallel im gleichen Plan',
     gen: () => ({ h: muenze(), o: mische(4), o2: mische(4) }),
     draw: (p) => planBild(gemischt(p.h), 'Stromlaufplan des Hubtischs'),
@@ -370,7 +368,7 @@ export const AUFGABEN: Task[] = [
       const wer: [string, string][] = [['Keiner der beiden', 'Verfolge den Strom von –SF1 zur Spule. Liegt –BG3 auf diesem Weg?'], ['Nur der Taster –SF1', 'Verfolge den Strom von –SF1 zur Spule: Er muss auch durch –BG3.'], ['Nur der Taster –SF2', 'Hinter –SF2 liegt –BG3. Er ist bei offener Haube offen.'], ['Jeder der beiden', 'Mindestens hinter –SF2 liegt –BG3. Er ist bei offener Haube offen.']];
       return [
         frage('a) Wann zieht –KF1 an?', p.o, GLEICH[r], GLEICH.map((g, i): [string, string] => [g, W[i]]).filter((_, i) => i !== r)),
-        { k: 'b) Bei wie vielen der 8 Kombinationen zieht –KF1 an?', unit: '', v: anzahlEin(p.h), exakt: true, d: 0 },
+        { k: 'b) –SF1, –SF2 und –BG3 sind je gedrückt oder nicht. Bei wie vielen dieser 8 Kombinationen zieht –KF1 an?', unit: '', v: anzahlEin(p.h), exakt: true, d: 0 },
         frage('c) Die Haube ist offen. Welcher Taster hebt den Tisch?', p.o2, wer[r][0], wer.filter((_, i) => i !== r)),
       ];
     },
@@ -462,7 +460,7 @@ export const AUFGABEN: Task[] = [
     title: 'Gitterabsperrung von zwei Stellen',
     gen: () => ({ o: mische(4), o2: mische(3) }),
     draw: gitterBild,
-    text: () => 'Ein Gitter sperrt den Weg zu einer Anlage. Zylinder ausgefahren = Gitter unten. <b>Ab</b> geht es mit –SF1 oder –SF2, aber nur aus der Lage ganz oben (–BG1). <b>Auf</b> geht es mit –SF3 oder –SF4. Kurz tippen genügt immer. Klemmt –SF1 oder –SF2 und bleibt gedrückt, muss «Auf» trotzdem gehen. a) Verdrahte den Plan mit Impulsventil. b) und c) Denk an einen Stromausfall.',
+    text: () => 'Ein Gitter sperrt den Weg zu einer Anlage. Zylinder ausgefahren = Gitter unten. <b>Ab</b> geht es mit –SF1 oder –SF2, aber nur aus der Lage ganz oben (–BG1). <b>Auf</b> geht es mit –SF3 oder –SF4. Kurz tippen genügt immer. Klemmt –SF1 oder –SF2 und bleibt gedrückt, muss das Gitter trotzdem hochfahren und oben bleiben, <b>solange du «Auf» hältst</b>. a) Verdrahte den Plan mit Impulsventil. b) und c) Denk an einen Stromausfall.',
     asks: (p) => [
       schaltplan({ ...gitter, k: 'a) Stromlaufplan verdrahten' }),
       frage('b) Das Gitter ist unten. Der Strom fällt aus, Druckluft ist noch da. Was macht das Gitter?', p.o, 'Es bleibt ganz unten', [
@@ -476,7 +474,7 @@ export const AUFGABEN: Task[] = [
       ]),
     ],
     tipps: () => ['Schreibe zuerst auf, wann –MB1 und wann –MB2 Strom haben soll.', '«oder» = parallel. «nur aus der Lage oben» = in Reihe.', '–BG1 muss für beide Taster gelten. Er liegt also hinter dem Punkt, wo –SF1 und –SF2 zusammenkommen.'],
-    loesung: () => ['Ab: –MB1 = (–SF1 ∨ –SF2) ∧ –BG1. Zwei Taster parallel, danach –BG1 in Reihe.', 'Auf: –MB2 = –SF3 ∨ –SF4. Zwei Taster parallel.', 'Klemmt ein Taster «Ab», öffnet –BG1 trotzdem beim Ausfahren (siehe Bild). –MB1 ist dann stromlos und –MB2 kann umschalten.', 'b) Das Impulsventil behält die letzte Stellung. Das Gitter bleibt unten.', 'c) Mit Rückstellfeder fährt das Gitter ohne Strom nach oben, solange noch Druckluft da ist. So verlangt es die Aufgabe im Rechenbuch. Dann muss aber ein Relais den kurzen Tastendruck speichern: siehe Karte «Selbsthaltung verdrahten».'],
-    loesungsbild: () => zustandsbild(ohnePfeil(gitter), [{ druecke: ['–SF2'] }], { titel: '–SF2 klemmt, Gitter unten: –BG1 ist offen, –MB1 stromlos' }),
+    loesung: () => ['Ab: –MB1 = (–SF1 ∨ –SF2) ∧ –BG1. Zwei Taster parallel, danach –BG1 in Reihe.', 'Auf: –MB2 = –SF3 ∨ –SF4. Zwei Taster parallel.', 'Klemmt ein Taster «Ab», öffnet –BG1 trotzdem beim Ausfahren (siehe Bild). –MB1 ist dann stromlos und –MB2 kann umschalten. Oben schliesst –BG1 wieder. Lässt du «Auf» jetzt los, fährt das Gitter wieder ab, solange der Taster klemmt.', 'b) Das Impulsventil behält die letzte Stellung. Das Gitter bleibt unten.', 'c) Mit Rückstellfeder fährt das Gitter ohne Strom nach oben, solange noch Druckluft da ist. So verlangt es die Aufgabe im Rechenbuch. Dann muss aber ein Relais den kurzen Tastendruck speichern: siehe Karte «Selbsthaltung verdrahten».'],
+    loesungsbild: () => zustandsbild(gitter, [{ druecke: ['–SF2'] }], { titel: '–SF2 klemmt, Gitter unten: –BG1 ist offen, –MB1 stromlos' }),
   }),
 ];
