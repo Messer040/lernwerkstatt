@@ -28,7 +28,7 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 | S9 | Probe-Teilprüfung: 4 Blöcke zu 2 h, auf Papier, mit Musterlösung und Punkteraster | TP-Probelauf 09.04.2027, Teilprüfung 21./22.06.2027 | erledigt 22.12. (geprüft) |
 | S10 | Zeichnungs-Baukasten: selbst bemassen, Fehler antippen, Kanten ergänzen, Teilpunkte | Teilprüfung Zeichnungstechnik, mehr selber zeichnen | offen |
 | S11 | Bildkontrolle mit Zufallswerten und Schrift in alten Bildern (alle Kapitel) | Bild-Check sieht bei `erst()` nur feste Werte (52 Kapitel), Schrift am Handy oft 7–9 px | Schalter fertig 22.12. 15:28 (geprüft); Rest offen, erst wenn «Abwechslung Runde 2» fertig ist; die Zeichnungskapitel erst nach «Bild-Erklärungen Etappe 2» |
-| S12 | TopDesign-Lücken: Probeklausuren Oberfläche und Darstellende Geometrie, neues Kapitel CAD/CAP | Teilprüfung, evtl. Stoff bis Kap. 15 | in Arbeit (22.12. 15:23, Chat «LW S12 TopDesign-Lücken») |
+| S12 | TopDesign-Lücken: Probeklausuren Oberfläche und Darstellende Geometrie, neues Kapitel CAD/CAP | Teilprüfung, evtl. Stoff bis Kap. 15 | erledigt 22.12. (geprüft) |
 
 Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.
 
