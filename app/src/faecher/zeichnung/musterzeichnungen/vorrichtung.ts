@@ -94,7 +94,7 @@ const mzb2 = task({
   title: 'So spannt die Vorrichtung',
   gen: () => ({ o: reihen() }),
   draw: () => B.vorrichtung({ nummern: mitNummern(SPANNER) }),
-  text: () => 'Die Vorrichtung ist geöffnet. Jetzt schwenkst du den Griff (3) nach links, bis er senkrecht steht.',
+  text: () => 'Die Vorrichtung ist geöffnet. Jetzt schwenkst du den Griff (3) nach links, bis er etwa senkrecht steht.',
   asks: (p) => [
     wahl('a) Was macht der Druckbolzen (6)?', p.o[0], 'Er gleitet nach links zum Werkstück.', [
       ['Er gleitet nach rechts zum Winkelhebel.', 'Beim Schwenken wird das Gelenk flacher. Winkelhebel und Lasche brauchen mehr Länge und schieben den Bolzen weg.'],
@@ -109,7 +109,7 @@ const mzb2 = task({
     wahl('c) Was stellst du an der Einstellschraube (7) ein?', p.o[2], 'den Abstand zum Werkstück', [
       ['den Weg des Druckbolzens', 'Der Weg folgt aus den Längen von Hebel und Lasche. Er ist fest.'],
       ['den Winkel des Griffbolzens', 'Der Griff hat zwei Endlagen. Sie hängen nicht von der Schraube ab.'],
-      ['die Höhe des Anschlagstifts', 'Der Anschlagstift ist in den Support eingepresst.'],
+      ['die Höhe des Anschlagstifts', 'Der Anschlagstift ist in den Support eingetrieben.'],
     ]),
     wahl('d) Aufgabe der Rändelmutter (8)', p.o[3], 'Sie kontert die Einstellschraube.', [
       ['Sie führt den Druckbolzen.', 'Das machen die zwei Führungsaugen am Support.'],
@@ -285,7 +285,7 @@ const mzb7 = task({
   id: 'mzb7', karte: 'vorrichtung', stufe: 2, familie: 'rechnen', src: 'nach NA 2022 S. 539, 543 (eigene Zeichnung)',
   title: 'Seitliches Spiel der Lasche im Schlitz',
   gen: () => ({ b: pick([6, 8, 10, 12]), o: reihen() }),
-  draw: (p) => B.schlitzBild({ schlitz: `${p.b} +0,2/+0,1`, lasche: `${p.b} h11` }),
+  draw: (p) => B.schlitzBild({ b: p.b, lasche: `${p.b} h11` }),
   text: (p) => `Die Lasche ${p.b} h11 liegt im Schlitz des Winkelhebels. Schlitzbreite: ${p.b} mm, oberes Abmass +0,2 mm, unteres Abmass +0,1 mm. h11 bei ${p.b} mm: 0 / ${mi(Math.round(H11[p.b] * 1000))} µm. Das Spiel ist im Bild übertrieben gezeichnet.`,
   asks: (p) => [
     zahl('a) Mindestspiel', 0.1, 'mm', 2), zahl('b) Höchstspiel', 0.2 - H11[p.b], 'mm', 3),
@@ -385,7 +385,7 @@ const mzb10 = task({
 
 // ================================================================= mzb11 Anschlagstift, mzb12 Masse in der Gruppenzeichnung
 
-export const ANSCHLAG = [{ A: 24, h: 18, s: 14 }, { A: 25, h: 19, s: 14.5 }, { A: 24, h: 17, s: 14 }, { A: 26, h: 20, s: 15.5 }, { A: 25, h: 18, s: 14.5 }];
+export const ANSCHLAG = [{ A: 24, h: 18, s: 13.5 }, { A: 25, h: 19, s: 14.5 }, { A: 24, h: 17, s: 14 }, { A: 26, h: 20, s: 15.5 }, { A: 25, h: 18, s: 14.5 }];
 const an = (x: number) => fmt(x, Number.isInteger(x) ? 0 : 1);
 export const anschlagText = (q: (typeof ANSCHLAG)[number]) => ({ stift: `${an(q.s)} ±0,1`, achse: an(q.A), hoehe: an(q.h) });
 const mzb11 = task({
@@ -438,7 +438,7 @@ const mzb12 = task({
       ['zwischen zwei Kreisen mit 0,02 mm', 'Das wäre die Zone der Rundheit. Hier geht es um die Position.'],
     ]),
     wahl('c) Warum steht die Angabe nicht nur beim Einzelteil?', p.o[2], 'Die Lage stimmt erst nach dem Zusammenbau.', [
-      ['Die Bohrung entsteht erst beim Bohren des Werkstücks.', 'Die Bohrung im Träger ist dann schon lange fertig, die Buchse sitzt darin.'],
+      ['Die Bohrung entsteht erst beim Bohren des Werkstücks.', 'Beim Bohren des Werkstücks ist sie schon lange fertig, die Buchse sitzt darin.'],
       ['Der Träger hat keine eigene Einzelteilzeichnung.', 'Der Bohrbuchsenträger ist ein Eigenteil und hat eine Einzelteilzeichnung.'],
       ['Die Buchse ist ein Normteil ohne feste Masse.', 'Normteile haben genormte Masse. Es geht um die Lage der Bohrung.'],
     ]),
@@ -450,7 +450,7 @@ const mzb12 = task({
   tipps: () => ['Rahmen rechteckig, Rahmen mit runden Enden, Klammern: drei verschiedene Bedeutungen.', 'Lies den Toleranzrahmen von links nach rechts: Merkmal, Zone, Bezüge.', 'Bohrung und Bezüge A, B sitzen an zwei verschiedenen Teilen.'],
   loesung: () => [
     'a) 15 ist ein theoretisch genaues Mass. Es zeigt den idealen Ort der Achse.', 'b) Position ⌀0,02 zu A und B: Die Achse liegt in einem Zylinder mit ⌀0,02 mm.',
-    'c) Die Bohrung sitzt im Bohrbuchsenträger, die Bezüge A und B am Support. Prüfen kann man das erst, wenn beide verschraubt und verstiftet sind.', 'd) Auflage A und Anlage B sind Flächen des Supports.',
+    'c) Die Bohrung sitzt im Bohrbuchsenträger, die Bezüge A und B am Support. Darum reibt und prüft man sie erst, wenn beide verschraubt und verstiftet sind.', 'd) Auflage A und Anlage B sind Flächen des Supports.',
   ],
   loesungsbild: () => B.buchsenBild({ hervor: 'rahmen' }),
 });
@@ -485,7 +485,7 @@ const mzb13 = task({
     'Formel ohne Zahlen: fehlender Weg = Bolzenlänge − freier Weg',
     'a) Stift 12 verbindet die Lasche mit dem Winkelhebel, Stift 13 mit dem Druckbolzen. Beide müssen raus.', 'b) Lasche P9 mit Stift m6: Übermass. Man treibt die Stifte mit einem Durchtreiber aus.',
     `c) ${DEMO.bolzen} − ${DEMO.frei} = ${DEMO.bolzen - DEMO.frei} mm zu lang.`, `d) Nach rechts: Zwischen den Lageraugen sind ${DEMO.augen} mm frei, der Bolzen hat ⌀20.`,
-    'e) Zuerst Einstellschraube (7) und Rändelmutter (8) abschrauben. Dann Stift 11 und 13 austreiben und den Winkelhebel mit der Lasche herausheben.',
+    'e) Zuerst Einstellschraube (7) und Rändelmutter (8) abschrauben. Dann Stift 11 und 13 austreiben und den Winkelhebel mit der Lasche herausheben. Der Anschlagstift (14) kann bleiben, der Druckbolzen gleitet knapp darüber.',
   ],
 });
 
@@ -504,11 +504,10 @@ const mzb14 = task({
     gruende: ['Stift ist längs geschnitten', 'Nachbarteile sind gleich schraffiert', 'Ein Teil hat zwei Schraffuren', 'Hohlraum ist schraffiert', 'Teil muss geschnitten sein'],
     stellen: [
       { id: 'st', name: 'Mittlerer Stift', x: sx(25), y: sy(10), auch: [[sx(25), sy(-10)]], fehler: true, grund: 0, msg: 'Stifte schneidet man nicht längs. Sie bleiben weiss.' },
-      { id: 'la', name: 'Lasche', x: sx(40), y: sy(0), fehler: true, grund: 1, msg: 'Lasche und Winkelhebel haben dieselbe Schraffur. Nachbarteile brauchen eine andere Richtung oder einen anderen Abstand.' },
+      { id: 'la', name: 'Lasche und Winkelhebel', x: sx(40), y: sy(0), auch: [[sx(-11), sy(6)]], fehler: true, grund: 1, msg: 'Lasche und Winkelhebel haben dieselbe Schraffur. Nachbarteile brauchen eine andere Richtung oder einen anderen Abstand.' },
       { id: 'au', name: 'Unteres Lagerauge', x: sx(-11), y: sy(-24), auch: [[sx(11), sy(-24)]], fehler: true, grund: 2, msg: 'Beide Lageraugen gehören zum Support. Ein Teil hat überall die gleiche Schraffur.' },
       { id: 'ao', name: 'Oberes Lagerauge', x: sx(-11), y: sy(24), auch: [[sx(11), sy(24)]], msg: 'Richtig: Support geschnitten, gleiche Schraffur wie das Führungsauge.' },
       { id: 's11', name: 'Rechter Stift', x: sx(0), y: sy(20), auch: [[sx(0), sy(-20)]], msg: 'Richtig: Der Stift ist nicht längs geschnitten.' },
-      { id: 'wi', name: 'Winkelhebel', x: sx(-11), y: sy(6), msg: 'Richtig: Der Winkelhebel ist geschnitten und anders schraffiert als der Support.' },
       { id: 's13', name: 'Linker Stift', x: sx(55), y: sy(6), msg: 'Richtig: Der Stift ist nicht längs geschnitten.' },
       { id: 'db', name: 'Druckbolzen links', x: sx(85), y: sy(0), msg: 'Richtig: Ein voller Bolzen bleibt ungeschnitten. Nur am Schlitz gibt es einen Teilschnitt.' },
       { id: 'fa', name: 'Oberes Führungsauge', x: sx(73), y: sy(14), msg: 'Richtig: Support geschnitten.' },

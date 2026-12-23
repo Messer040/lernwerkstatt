@@ -13,7 +13,7 @@ const K = LB.breit;
 
 /** Masse der Vorrichtung. u = waagrecht vom Drehpunkt zum Werkstück, h = Höhe über der Achse des Druckbolzens. */
 export const M = {
-  r: 25, l: 30, achse: 24, lasche: 18, stift: 14, griff: 100,
+  r: 25, l: 30, achse: 24, lasche: 18, stift: 13.5, griff: 100,
   bolzen: 72, // Stiftachse bis Stirnfläche des Druckbolzens
   mutter: 10, hals: 8, kopf: 10, B: 185, buchse: 15,
 } as const;
@@ -26,7 +26,7 @@ export function lage(a: number) {
   return { P: [px, ph] as P, G: [px + M.l * Math.cos(b), 0] as P, b: b / RAD };
 }
 export const OFFEN = 30;
-/** Spannstellung: Das Gelenk liegt 1 mm unter der Achse (24 − 9 − 14 = 1). */
+/** Spannstellung: Das Gelenk liegt 1,5 mm unter der Achse (24 − 9 − 13,5). So gleitet der Druckbolzen ⌀20 beim Ausbau über den Stift (mzb13). */
 export const ZU = -Math.asin((M.achse - M.lasche / 2 - M.stift) / M.r) / RAD;
 
 export type G = { x0: number; y0: number; k: number };
@@ -119,9 +119,7 @@ function spanner(s: S, g: G, o: FrontO) {
   // Gelenkstifte ⌀10
   for (const c of [pg, gg]) { kreis(s, g, c, 5); kreuz(s, g, c, 12); }
   if (tip > o.bis) return;
-  // Gewindegrundloch M10 (verdeckt), Einstellschraube, Rändelmutter
-  for (const h of [5, -5]) strich(s, g, [tip, h], [tip - 26, h]);
-  strich(s, g, [tip - 26, 5], [tip - 26, -5]);
+  // Einstellschraube, Rändelmutter (Gewindegrundloch: gewindeloch(), nach dem Support)
   const m2 = tip + 2, m3 = tip + M.mutter, k1 = m3 + M.hals, k2 = k1 + M.kopf;
   pfad(s, rund(g, [[m3, 4], [k1, 4], [k1, -4], [m3, -4]]));
   pfad(s, rund(g, [[tip, 10], [m2, 10], [m2, -10], [tip, -10]]));
@@ -135,6 +133,13 @@ function spanner(s: S, g: G, o: FrontO) {
     strecke(s, g, [k1 + 1, h], [k2 - 2, Math.min(10, h + w)], LB.schmal);
     strecke(s, g, [k1 + 1, -h], [k2 - 2, Math.max(-10, -h - w)], LB.schmal);
   }
+}
+
+/** Gewindegrundloch M10 im Druckbolzen (verdeckt), auch durch das Führungsauge: Gewinde 26 tief, Kernloch 32 tief mit Bohrspitze. */
+function gewindeloch(s: S, g: G, a: number) {
+  const tip = lage(a).G[0] + M.bolzen, e = tip - 26, k = tip - 32;
+  for (const h of [1, -1]) { strich(s, g, [tip, 5 * h], [e, 5 * h]); strich(s, g, [e, 4.3 * h], [k, 4.3 * h]); strich(s, g, [k, 4.3 * h], [k - 2.5, 0]); }
+  strich(s, g, [e, 5], [e, -5]); strich(s, g, [k, 4.3], [k, -4.3]);
 }
 
 /** Support: Grundplatte mit Lagerauge, zwei Führungsaugen und Auflageblock. bis = Rand links. */
@@ -170,8 +175,8 @@ function anschlag(s: S, g: G) {
   const t = -M.achse + M.stift;
   pfad(s, rund(g, [[22, -24], [22, t - 1], [22.8, t], [27.2, t], [28, t - 1], [28, -24]], true));
   strecke(s, g, [22, t - 1], [28, t - 1]);
-  for (const u of [22, 28]) strich(s, g, [u, -24], [u, -40]);
-  strich(s, g, [22, -40], [28, -40]);
+  for (const u of [22, 28]) strich(s, g, [u, -24], [u, t - 30]);
+  strich(s, g, [22, t - 30], [28, t - 30]);
   achse(s, g, [25, t + 4], [25, -43]);
 }
 
@@ -216,6 +221,7 @@ export function vorrichtung(o: { zu?: boolean; nummern?: [VPos, string][]; werks
   anschlag(s, g);
   spanner(s, g, { a, griff: 'ganz', bis: 400 });
   support(s, g, 250);
+  gewindeloch(s, g, a);
   block(s, g, { werkstueck: o.werkstueck });
   achse(s, g, [-22, 0], [158, 0]);
   const { P: p, G: q } = lage(a), wg = (a + 90) * RAD, gr = (L: number): P => [L * Math.cos(wg), L * Math.sin(wg)];
@@ -223,7 +229,7 @@ export function vorrichtung(o: { zu?: boolean; nummern?: [VPos, string][]; werks
   const ORT: Record<VPos, [number, number, P]> = {
     support: [150, 394, [120, -35]], traeger: [28, 150, [222, 32]], griff: o.zu ? [600, 150, gr(52)] : [620, 190, gr(52)],
     winkel: o.zu ? [600, 212, [-7, 20]] : [606, 250, gr(24)], lasche: [370, 190, [p[0] + 16 * Math.cos(lage(a).b * RAD), p[1] - 16 * Math.sin(lage(a).b * RAD) + 2]],
-    druck: [310, 190, [90, 5]], einstell: [196, 394, [n + 23, -5]], raendel: [246, 394, [n + 6, -13]],
+    druck: [310, 190, [83, 6]], einstell: [196, 394, [n + 23, -5]], raendel: [246, 394, [n + 6, -13]],
     buchse: [150, 150, [M.B - M.buchse - 5.2, 43.6]], schraube: [90, 150, [208, 38]],
     lager: [560, 394, [2, -4]], gelenk1: [430, 190, [p[0] + 1, p[1] + 2]], gelenk2: [340, 394, [q[0], -2]],
     anschlag: [446, 394, [25, -19]], kugel: o.zu ? [570, 40, gr(104)] : [470, 60, gr(104)],
@@ -250,6 +256,7 @@ export function spannhebel(o: { a?: number; arm?: string; kraft?: string[]; ring
   anschlag(s, g);
   spanner(s, g, { a, griff: 'bruch', bis: 142 });
   support(s, g, 142);
+  gewindeloch(s, g, a);
   achse(s, g, [-22, 0], [142, 0]);
   const wl = Math.atan2(q[1] - p[1], q[0] - p[0]);
   if (o.arm) { // wirksamer Hebelarm: Lot vom Drehpunkt auf die Wirkungslinie der Lasche
@@ -346,8 +353,8 @@ export function anschlagBild(o: { stift?: string; achse?: string; hoehe?: string
   // Lasche, Anschlagstift, Stifte
   pfad(s, rund(g, [[-8, -4], [-3, -9], [33, -9], [38, -4], [38, 4], [33, 9], [-3, 9], [-8, 4]].map(([x, y]) => [...lf(x, y)])), hL);
   const t = M.stift - M.achse;
-  pfad(s, rund(g, [[22, t - 1], [23, t], [27, t], [28, t - 1], [28, -40], [27, -40.8], [23, -40.8], [22, -40]]));
-  strecke(s, g, [22, t - 1], [28, t - 1]); strecke(s, g, [22, -40], [28, -40]);
+  pfad(s, rund(g, [[22, t - 1], [23, t], [27, t], [28, t - 1], [28, t - 29], [27, t - 30], [23, t - 30], [22, t - 29]]));
+  strecke(s, g, [22, t - 1], [28, t - 1]); strecke(s, g, [22, t - 29], [28, t - 29]);
   achse(s, g, [25, t - 2], [25, -45]);
   kreis(s, g, [0, 0], 8, hP); kreis(s, g, p, 5, hP); kreis(s, g, q, 5, hP);
   achse(s, g, [-24, 0], [68, 0]);
@@ -356,7 +363,7 @@ export function anschlagBild(o: { stift?: string; achse?: string; hoehe?: string
   const D = { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') };
   const x1 = X(g, 38), yt = Y(g, t), yb = Y(g, -M.achse), xm = 74;
   line(s, X(g, 28), yt, x1 - 6, yt); line(s, x1, yt, x1, yb, D);
-  txt(s, 0, 0, o.stift ?? '14 ±0,1', { 'font-size': 18, fill: C.L, 'text-anchor': 'middle', transform: `translate(${x1 - 6} ${(yt + yb) / 2}) rotate(-90)`, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' });
+  txt(s, 0, 0, o.stift ?? '13,5 ±0,1', { 'font-size': 18, fill: C.L, 'text-anchor': 'middle', transform: `translate(${x1 - 6} ${(yt + yb) / 2}) rotate(-90)`, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' });
   line(s, X(g, li), yb, xm - 6, yb); line(s, xm, Y(g, 0), xm, yb, D);
   tedMass(s, xm - 26, (Y(g, 0) + yb) / 2, o.achse ?? '24');
   if (o.hoehe) { // Höhe der Lasche
@@ -419,7 +426,7 @@ export const sp = (u: number, v: number): P => [SX - u * SK, SY - v * SK];
 export function schnittGelenk(o: { nummern?: ('lager' | 'gelenk1' | 'gelenk2' | 'support' | 'winkel' | 'lasche' | 'druck')[]; texte?: string[]; fehler?: SchnittFehler[]; hervor?: 'gelenk1' | 'gelenk2' | 'lager' } = {}): S {
   const s = blatt(400, 'Schnitt A-A durch die drei Stifte');
   const g: G = { x0: SX, y0: SY, k: SK }, f = (x: SchnittFehler) => !!o.fehler?.includes(x);
-  const hS = schraffur(s, 'ss', 45, 11), hW = schraffur(s, 'sw', -45, 9), hL = f('schraffur') ? hW : schraffur(s, 'sl', 45, 5), hD = schraffur(s, 'sd', 45, 8), hF = schraffur(s, 'sf', 45, 6);
+  const hS = schraffur(s, 'ss', 45, 11), hW = schraffur(s, 'sw', -45, 9), hL = f('schraffur') ? hW : schraffur(s, 'sl', 45, 5), hD = schraffur(s, 'sd', -45, 5), hF = schraffur(s, 'sf', 45, 6);
   // Grundplatte des Supports liegt tiefer: sichtbare Kanten
   for (const v of [30, -30]) strecke(s, g, [-24, v], [92, v]);
   bruch(s, X(g, 92), Y(g, 30), X(g, 92), Y(g, 17)); bruch(s, X(g, 92), Y(g, -17), X(g, 92), Y(g, -30));
@@ -466,7 +473,7 @@ export function schnittGelenk(o: { nummern?: ('lager' | 'gelenk1' | 'gelenk2' | 
 }
 
 /** Schlitz und Lasche vergrössert (Spiel übertrieben gezeichnet). */
-export function schlitzBild(o: { schlitz: string; lasche: string; seite?: 'links' | 'mitte' | null; spiel?: string }): S {
+export function schlitzBild(o: { b: number; lasche: string; seite?: 'links' | 'mitte' | null; spiel?: string }): S {
   const s = blatt(330, 'Lasche im Schlitz des Winkelhebels');
   const k = 15, cx = 300, y0 = 70, y1 = 230, b = 4 * k, sp0 = 13, dx = o.seite === 'links' ? -sp0 : 0;
   const hW = schraffur(s, 'zw', -45, 11), hL = schraffur(s, 'zl', 45, 6);
@@ -477,7 +484,10 @@ export function schlitzBild(o: { schlitz: string; lasche: string; seite?: 'links
   massH(s, cx - b + dx, cx + b + dx, 24, '', y0 - 24);
   txt(s, cx + b + dx + 16, 30, o.lasche, { 'font-size': 20, fill: C.L });
   massH(s, cx - b - sp0, cx + b + sp0, y1 + 74, '', y1, y1);
-  txt(s, cx + b + sp0 + 14, y1 + 80, o.schlitz, { 'font-size': 20, fill: C.L });
+  // Abmasse übereinander wie im Normen-Auszug: unteres Abmass auf der Zeile des Nennmasses
+  const xt = cx + b + sp0 + 14, xa = xt + (o.b >= 10 ? 32 : 20);
+  txt(s, xt, y1 + 93, String(o.b), { 'font-size': 20, fill: C.L });
+  txt(s, xa, y1 + 73, '+0,2', { 'font-size': 20, fill: C.L }); txt(s, xa, y1 + 93, '+0,1', { 'font-size': 20, fill: C.L });
   if (o.spiel) txt(s, 26, 24, o.spiel, { 'font-size': 20, fill: C.F, 'font-weight': 700 });
   return s;
 }

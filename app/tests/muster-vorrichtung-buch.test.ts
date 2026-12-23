@@ -21,10 +21,10 @@ describe('Musterzeichnungen: Vorrichtung', () => {
     const norm = V.POSITIONEN.filter(([, t]) => /ISO|DIN/.test(t)), n = (x: [string, string][]) => x.reduce((s, [m]) => s + Number(m), 0);
     expect(V.POSITIONEN.length - norm.length).toBe(7); expect(n(norm)).toBe(12); expect(n(V.POSITIONEN.filter(([, t]) => t.startsWith('Zyl-Sti')))).toBe(6);
   });
-  it('Spannhebel: Weg bei 30°, Hebelarm, Lage am Anschlag 1 mm unter der Achse', () => {
+  it('Spannhebel: Weg bei 30°, Hebelarm, Lage am Anschlag 1,5 mm unter der Achse', () => {
     expect(V.hub(30).b).toBeCloseTo(24.62, 2); expect(V.hub(30).s).toBeCloseTo(6.08, 2);
     expect(V.wirksam(30)).toBe(20.4);
-    expect(B.lage(B.ZU).P[1]).toBeCloseTo(-1, 6);
+    expect(B.lage(B.ZU).P[1]).toBeCloseTo(-1.5, 6);
     // Arbeit: kleine Drehung am Griff = Kraft in der Lasche mal Weg des Bolzens (F_B = F_L · cos β)
     const w = 20, d = 0.001, b = (B.lage(w).b * Math.PI) / 180, dx = B.lage(w - d).G[0] - B.lage(w + d).G[0];
     expect(dx / ((2 * d * Math.PI) / 180) * Math.cos(0)).toBeCloseTo((25 * Math.sin((w * Math.PI) / 180 + b)) / Math.cos(b), 3);
@@ -34,5 +34,6 @@ describe('Musterzeichnungen: Vorrichtung', () => {
   });
   it('Ausbau: Bolzen 82 mm, links 71 mm frei', () => {
     expect(B.M.bolzen + 10).toBe(V.DEMO.bolzen); expect(B.M.B - 114).toBe(V.DEMO.frei);
+    expect(B.M.achse - B.M.stift - 0.1).toBeGreaterThan(20 / 2); // Bolzen ⌀20 geht über den Anschlagstift
   });
 });

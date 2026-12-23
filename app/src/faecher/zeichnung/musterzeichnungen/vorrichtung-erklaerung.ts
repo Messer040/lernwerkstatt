@@ -82,10 +82,10 @@ export const VORRICHTUNG_SCHRITTE: SchrittMap = {
   },
 
   mzb7: (p) => {
-    const t = -V.H11[p.b], b: Bild = () => B.schlitzBild({ schlitz: `${p.b} +0,2/+0,1`, lasche: `${p.b} h11` });
+    const t = -V.H11[p.b], b: Bild = () => B.schlitzBild({ b: p.b, lasche: `${p.b} h11` });
     return E([
       [gegGes(`Schlitz ${p.b} +0,2/+0,1 mm, Lasche ${p.b} h11 (0 / −${fmt(t, 3)} mm)`, 'Mindestspiel und Höchstspiel'), b],
-      [`Der Schlitz hat Grenzmasse ${fmt(p.b + 0.1, 1)} mm und ${fmt(p.b + 0.2, 1)} mm.`, hebe(b, `${p.b} +0,2/+0,1`)],
+      [`Der Schlitz hat Grenzmasse ${fmt(p.b + 0.1, 1)} mm und ${fmt(p.b + 0.2, 1)} mm.`, hebe(b, '+0,2', '+0,1')],
       [`Die Lasche hat Grenzmasse ${fmt(p.b - t, 3)} mm und ${p.b} mm.`, hebe(b, `${p.b} h11`)],
       ['a) Engster Schlitz, dickste Lasche: 0,1 − 0 = 0,10 mm.', mitZeilen(b, ['0,1 − 0 = 0,10 mm'])],
       [`b) Weitester Schlitz, dünnste Lasche: 0,2 + ${fmt(t, 3)} = ${fmt(0.2 + t, 3)} mm.`, mitZeilen(b, ['0,1 − 0 = 0,10 mm', `0,2 + ${fmt(t, 3)} = ${fmt(0.2 + t, 3)} mm`], { resultat: true })],
@@ -142,7 +142,7 @@ export const VORRICHTUNG_SCHRITTE: SchrittMap = {
       [`b) und c) Stift 0,1 mm höher: ${fmt(e - 0.1, 1)} mm. Stift 0,1 mm tiefer: ${fmt(e + 0.1, 1)} mm. Das Gelenk liegt immer unter der Achse.`, mitZeilen(b(), [`${fmt(e - 0.1, 1)} mm bis ${fmt(e + 0.1, 1)} mm`], { resultat: true })],
       ['d) Das Werkstück drückt zurück nach rechts. Weil das Gelenk unter der Achse liegt, wird es nach unten auf den Stift gedrückt. Der Hebel hält sich selbst.', b({ ue: 'Gelenk drückt nach unten', hervor: true })],
       [`e) Mit 2 mm mehr läge das Gelenk ${fmt(2 - e, 1)} mm über der Achse. Dann drückt die Kraft es nach oben, der Hebel springt auf.`, () => B.spannhebel({ a: 5, ringe: ['P'] })],
-      [`Darum steht ${t.stift} in der Gruppenzeichnung: Den Stift presst man erst beim Zusammenbau ein und misst dann seine Höhe.`, hebe(b(), t.stift)],
+      [`Darum steht ${t.stift} in der Gruppenzeichnung: Den Stift treibt man erst beim Zusammenbau ein, bis die Höhe stimmt.`, hebe(b(), t.stift)],
     ]);
   },
 
@@ -150,7 +150,7 @@ export const VORRICHTUNG_SCHRITTE: SchrittMap = {
     ['Das Werkstück liegt unten auf A und seitlich an B. Beide Flächen gehören zum Support (d).', () => B.buchsenBild({ hervor: 'b' })],
     ['a) Rechteckiger Rahmen: theoretisch genaues Mass. Die Achse soll ideal 15 mm vor der Fläche B liegen.', () => B.buchsenBild({ hervor: 'ted' })],
     ['b) Toleranzrahmen: Position, Zone ⌀0,02, Bezüge A und B. Die wirkliche Achse darf in einem Zylinder mit ⌀0,02 mm liegen.', () => B.buchsenBild({ hervor: 'rahmen' })],
-    ['c) Die Bohrung ist im Träger, die Bezüge sind am Support. Erst wenn beide verschraubt und verstiftet sind, kann man die Lage prüfen.', () => B.buchsenBild({ hervor: 'a' })],
+    ['c) Die Bohrung ist im Träger, die Bezüge sind am Support. Erst wenn beide verschraubt und verstiftet sind, reibt und prüft man die Bohrung.', () => B.buchsenBild({ hervor: 'a' })],
     ['Darum steht die Angabe in der Gruppenzeichnung. Dort gehören Masse hin, die für die ganze Gruppe gelten.', () => B.vorrichtung({ nummern: V.mitNummern(['support', 'traeger', 'buchse']) })],
   ]),
 
