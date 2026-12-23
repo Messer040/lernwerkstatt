@@ -46,7 +46,7 @@ export const MEHRSTUFIG: SchrittMap = {
   },
 
   u14: (p) => {
-    const ig = (p.z2 * p.z4) / (p.z1 * p.z3), n = p.n1 / ig, U = (PI * p.dT) / 1000, vv = U * n, an = 'n_1 = ' + rpm(p.n1), T = { trommel: 'ø' + p.dT + ' mm' }, b = zwei(p, an, 'v = ?', T), e = zwei(p, an, `${fmt(vv)} m/min`, T);
+    const ig = (p.z2 * p.z4) / (p.z1 * p.z3), n = p.n1 / ig, U = (PI * p.dT) / 1000, vv = U * n, an = 'n_1 = ' + rpm(p.n1), T = { trommel: 'ø' + p.dT + ' mm' }, b = zwei(p, an, 'v = ?', T), e = zwei(p, an, undefined as unknown as string, T);
     return E([
       [gegGes(`z_1 = ${p.z1}, z_2 = ${p.z2}, z_3 = ${p.z3}, z_4 = ${p.z4}, ${v(an)}, ${l(`d_T = ${p.dT} mm`)}`, `Trommeldrehzahl ${v('n_T')} und Hubgeschwindigkeit ${v('v')}`), b],
       ['Teile die Aufgabe in zwei Hälften: Das Getriebe macht aus schnell langsam. Die Trommel macht aus Drehen ein Heben. Die Trommel sitzt auf derselben Welle wie z_4 und dreht gleich schnell.', wHell(zHell(b, 4), 2)],

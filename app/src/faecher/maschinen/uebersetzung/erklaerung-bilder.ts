@@ -161,7 +161,7 @@ export const schnecke = (o: { z1?: string; z2?: string; n1?: string; n2?: string
 
 /** Kettentrieb: vorne (treibend, rechts) und hinten (getrieben, links). */
 export const kette = (z1: number, z2: number, o: { t1: string[]; t2: string[]; teil?: boolean }): Bild => () => {
-  const s = blatt(300, 'Kettentrieb am Velo'), k = 92 / Math.max(z1, z2), r1 = z1 * k, r2 = z2 * k, x1 = 440, x2 = 150, y = 118;
+  const s = blatt(312, 'Kettentrieb am Velo'), k = 92 / Math.max(z1, z2), r1 = z1 * k, r2 = z2 * k, x1 = 440, x2 = 150, y = 118;
   const b = Math.acos((r1 - r2) / (x1 - x2));
   for (const q of [-1, 1]) { const w = Math.PI + q * b; line(s, x1 + r1 * Math.cos(w), y + r1 * Math.sin(w), x2 + r2 * Math.cos(w), y + r2 * Math.sin(w), { stroke: '#333', 'stroke-width': 5, 'stroke-dasharray': '8 3' }); }
   zahnrad(s, x1, y, r1, z1, { h: 7, fill: '#cfe0f3' }); zahnrad(s, x2, y, r2, z2, { h: 7, fill: '#e0b26a' });
@@ -169,7 +169,7 @@ export const kette = (z1: number, z2: number, o: { t1: string[]; t2: string[]; t
     const w = (2 * Math.PI * z2) / z1, P = (q: number) => `${(x1 + r1 * Math.cos(q)).toFixed(1)},${(y + r1 * Math.sin(q)).toFixed(1)}`;
     s.append(el('path', { d: `M${x1},${y} L${P(-Math.PI / 2)} A${r1},${r1} 0 ${w > Math.PI ? 1 : 0} 1 ${P(w - Math.PI / 2)} Z`, fill: HELL, 'fill-opacity': 0.8, stroke: RAND, 'stroke-width': 1.6 }), el('circle', { cx: x2, cy: y, r: r2, fill: HELL, 'fill-opacity': 0.8, stroke: RAND, 'stroke-width': 1.6 }));
   }
-  drehsinn(s, x1, y, r1 * 0.62, true, 20, 100); drehsinn(s, x2, y, Math.max(20, r2 * 0.62), true, 20, 100);
+  drehsinn(s, x1, y, r1 * 0.62, true, 20, 100); drehsinn(s, x2, y, r2 < 45 ? r2 + 15 : r2 * 0.62, true, 0, 100);
   const t = (x: number, a: string[]) => a.forEach((q, i) => txt(s, x, 242 + i * 26, q, { 'font-size': FS, 'text-anchor': 'middle', 'font-weight': 600, ...(q.startsWith('n') ? { fill: C.V } : {}) }));
   t(x1, o.t1); t(x2, o.t2);
   return s;

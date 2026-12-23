@@ -18,7 +18,7 @@ const PI = Math.PI;
 const res = (b: Bild, ...t: string[]) => mitZeilen(b, t, { resultat: true });
 const gang = (g: number) => (g === 1 ? 'einen Zahn' : `${g} Zähne`);
 /** Bereiche im Vorschubgetriebe: Schnecke, Schneckenrad mit Ritzel, Zahnstange. */
-const SCHN: [number, number, number, number] = [118, 56, 72, 250], RAD: [number, number, number, number] = [174, 78, 192, 206], STG: [number, number, number, number] = [304, 30, 94, 340];
+const SCHN: [number, number, number, number] = [118, 56, 72, 250], RAD: [number, number, number, number] = [224, 134, 92, 92], STG: [number, number, number, number] = [304, 30, 94, 340];
 
 export const ANDERE: SchrittMap = {
   u32: (p) => {
@@ -145,7 +145,7 @@ export const ANDERE: SchrittMap = {
 
   u52: (p) => {
     const U = (PI * p.d) / 1000, n2 = (p.v * 60) / U, i = p.z2 / p.z1, n1 = n2 * i, vg = (p.v * p.gross) / p.d, b = (o: { n1?: string; n2?: string } = {}): Bild => () => winkelschleifer(p, { d: `d = ${p.d}`, n1: o.n1 ?? 'n_1 = ?', n2: o.n2 ?? 'n_2', v: `v ≤ ${p.v} m/s` });
-    const TEL: [number, number, number, number] = [330, 306, 220, 40], PAAR: [number, number, number, number] = [334, 84, 212, 72], k = (PI * p.gross * zeig(n2, 0)) / 60000, u0 = zeig(n2, 0);
+    const TEL: [number, number, number, number] = [330, 306, 220, 40], PAAR: [number, number, number, number] = [318, 52, 226, 104], k = (PI * p.gross * zeig(n2, 0)) / 60000, u0 = zeig(n2, 0);
     return E([
       [gegGes(`${l(`d = ${p.d} mm`)}, höchstens ${v(`v = ${p.v} m/s`)}, z_1 = ${p.z1}, z_2 = ${p.z2}, neuer Teller ${l(`${p.gross} mm`)}`, `${v('n_2')}, i, ${v('n_1')} und das neue ${v('v')}`), b()],
       ['Die Grenze liegt am Rand des Tellers. Beginne dort und rechne rückwärts zum Motor. Alle Werte sind Obergrenzen.', rahmen(b(), TEL)],
