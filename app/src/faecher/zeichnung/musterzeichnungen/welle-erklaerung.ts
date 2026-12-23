@@ -45,11 +45,11 @@ export const WELLE_SCHRITTE: SchrittMap = {
     [`e) Klammer = Hilfsmass. Kontrolle: (40 − ${kom(d)}) : ${w.k} = 0,1, also 1:10.`, hebe(() => B.kegelBild(w, { klein: `(⌀${kom(d)})` }), `(⌀${kom(d)})`)],
   ]); },
   mzw6: () => E([
-    [gegGes('D = 18 mm, d = 13 mm, α = 60°, Tiefen 8, 20 und 25 mm', 'Tiefe des Kegels, Unterschied der Tiefen'), () => B.zentrierBild()],
+    [gegGes('D = 18 mm, d = 13 mm, α = 60°, Tiefen 8, 20 und 29 mm', 'Tiefe des Kegels, Unterschied der Tiefen'), () => B.zentrierBild()],
     ['a) Genormte Zentrierungen schreibt man kurz an, z. B. ISO 6411-A 4/8,5. Hier gibt es eigene Masse und ein Gewinde M12. Darum ist alles bemasst.', hebe(() => B.zentrierBild(), 'M12', '⌀13', '⌀18')],
     ['b) Betrachte eine Seite: Höhe (18 mm − 13 mm) : 2 = 2,5 mm. Der Winkel zur Achse ist die Hälfte von 60°, also 30°.', () => B.zentrierBild({ dreieck: true })],
     ['t = 2,5 mm : tan 30° = <b>4,33 mm</b>.', mitZeilen(() => B.zentrierBild({ dreieck: true, tiefe: '4,33' }), ['t = 2,5 mm : tan 30°', 't = 4,33 mm'], { resultat: true })],
-    ['c) Beide Tiefen zählen ab der Stirnfläche: 25 mm − 20 mm = <b>5 mm</b>. Diesen Auslauf braucht der Gewindebohrer.', hebe(() => B.zentrierBild(), '25', '20 ±1')],
+    ['c) Beide Tiefen zählen ab der Stirnfläche: 29 mm − 20 mm = <b>9 mm</b>. Diesen Auslauf braucht der Gewindebohrer.', hebe(() => B.zentrierBild(), '29', '20 ±1')],
     ['d) Volle Wellen zeichnet man längs ungeschnitten. Die Freihandlinie begrenzt den Teilschnitt rund um die Bohrung.', mitZeilen(() => B.zentrierBild(), ['schraffiert = Teilschnitt'])],
   ]),
   mzw7: (p) => { const l = p.l as number, b = (m?: 'b' | 'h' | 'l') => () => B.nutBild(l, { marke: m }); return E([
@@ -72,11 +72,11 @@ export const WELLE_SCHRITTE: SchrittMap = {
   ]); },
   mzw9: (p) => { const w = B.WELLEN[p.i], r = REIHEN[p.r], L = lauf(r), mx = Math.max(...r.map((x) => x[1])), mn = Math.min(...r.map((x) => x[0])), b = () => B.gpsBild(w, { gesamtlauf: true }); return E([
     [gegGes('drei Messreihen, t = 0,05 mm = 50 µm', 'einfacher Lauf, Gesamtlauf und Urteil'), b],
-    ['Der Rahmen hat einen Doppelpfeil: Gesamtlauf. Die Messuhr wandert über die ganze Fläche, ohne neues Nullstellen.', () => B.gpsBild(w, { gesamtlauf: true, rahmen: 'gesamtlauf' })],
+    ['Der Rahmen hat einen Doppelpfeil: Gesamtlauf. Die Messuhr wandert über die ganze Fläche, ohne neues Nullstellen. Bei der Koaxialität geht es um die Achse, beim Lauf um die Oberfläche.', () => B.gpsBild(w, { gesamtlauf: true, rahmen: 'gesamtlauf' })],
     [`a) Pro Stelle: grösster minus kleinster Wert. ${r.map(([a, c]) => `${c} − ${n(a)} = ${c - a}`).join('; ')}. Grösster Wert: <b>${L.einfach} µm</b>.`, mitZeilen(b, r.map(([a, c], i) => `Stelle ${i + 1}: ${c - a} µm`))],
     [`b) Alle Stellen zusammen: ${mx} − ${n(mn)} = <b>${L.gesamt} µm</b>.`, mitZeilen(b, [`${mx} − ${n(mn)} = ${L.gesamt} µm`], { resultat: true })],
     [`c) Erlaubt sind 50 µm. ${L.gesamt} µm ${L.gesamt <= 50 ? 'ist nicht grösser: gut' : 'ist grösser: nicht gut'}. Der einfache Lauf allein würde nicht genügen.`, hebe(b, '0,05')],
-    ['d) Zwei Hinweislinien, zwei Flächen: Bund ⌀60 und Dichtsitz ⌀46. Beide müssen den Wert einhalten.', dazu(b, (s) => { hervor(s, B.uebersichtX(w, 4) - 3, 102, w.b * 2 + 6, 136); hervor(s, B.uebersichtX(w, 6) - 3, 116, w.e * 2 + 6, 108); })],
+    ['d) Zwei Hinweislinien, zwei Flächen: Bund ⌀60 und Dichtsitz ⌀48. Beide müssen den Wert einhalten.', dazu(b, (s) => { hervor(s, B.uebersichtX(w, 4) - 3, 102, w.b * 2 + 6, 136); hervor(s, B.uebersichtX(w, 6) - 3, 116, w.e * 2 + 6, 108); })],
   ]); },
   mzw10: (p) => { const r = RINGE[p.i], a = r.B + r.s, t = (r.d - r.d2) / 2, q = r.l - a, ok = q >= r.n; return E([
     [gegGes(`B = ${r.B} mm, s = ${kom(r.s)} mm, d_1 = ${r.d} mm, d_2 = ${kom(r.d2)} mm, l = ${r.l} mm`.replace(/_(\d)/g, '<sub>$1</sub>'), 'a, t, n'), () => B.ringBild(r, { teile: false })],
@@ -96,7 +96,7 @@ export const WELLE_SCHRITTE: SchrittMap = {
   ]); },
   mzw12: (p) => { const w = B.WELLEN[p.i], v = B.laufend(w), o = B.fehlerOrt(w), f = () => B.fehlerBild(w, true), z = (k: string, b: number, h: number) => dazu(f, (s) => hervor(s, o[k][0] - b / 2, o[k][1] - h / 2, b, h)); return E([
     ['Gehe der Reihe nach: zuerst die Durchmesser, dann die Toleranzrahmen, zuletzt die Längen.', f],
-    ['Dichtsitz: H7 mit Grossbuchstabe gehört zu einer Bohrung. Die Welle ist ein Aussenteil, also <b>⌀46 h7</b>.', z('d46', 34, 92)],
+    ['Dichtsitz: H7 mit Grossbuchstabe gehört zu einer Bohrung. Die Welle ist ein Aussenteil, also <b>⌀48 h7</b>.', z('d46', 34, 92)],
     ['Toleranzrahmen: Die Zone um die Achse soll ein Zylinder sein. Dafür braucht es das ⌀-Zeichen: <b>⌀0,03</b>.', z('koax', 44, 38)],
     [`Längen: Nach ${v[6]} kommt ${w.e}. Werte ab dem Ursprung müssen aber wachsen. Richtig: ${kette(w, 7)} = <b>${v[7]} mm</b>.`, z('z7', 28, 48)],
     ['So ist das Blatt richtig. Die Bezüge A und B und die anderen Passungen waren in Ordnung.', () => B.fehlerBild(w, false)],

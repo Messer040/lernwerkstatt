@@ -102,7 +102,7 @@ const mzw4 = task<{ i: number; st: number[] }>({
   asks: (p) => {
     const w = B.WELLEN[p.i], v = B.laufend(w);
     const orte: MassOrt[] = [0, 1, 2, 3, 5, 6, 7, 8].map((i) => { const [x, y] = B.laufOrt(w, i); return {
-      id: `s${i}`, tipp: [x, y + 28] as [number, number], lage: { art: 'frei' as const, x, y: y + 28, zeichne: (s: SVGSVGElement, t: string) => B.laufZahl(s, x, y, t) },
+      id: `s${i}`, tipp: [x, y + 28] as [number, number], lage: { art: 'frei' as const, x, y: y + 28, zeichne: (s: SVGSVGElement, t: string) => B.laufZahl(s, x, y, t, i === 2) },
       msg: `Dieser Pfeil liegt ${v[i]} mm vom Ursprung entfernt.`,
     }; });
     // Falle: Absatzlänge, die nicht zugleich ein laufender Wert ist
@@ -122,7 +122,7 @@ const mzw5 = task<{ i: number } & O>({
   id: 'mzw5', karte: 'welle', stufe: 3, familie: 'kette', src: S529, title: 'Kegelsitz 1:10 lesen und nachrechnen',
   gen: () => ({ i: pick([0, 1, 2]), o: reihen() }),
   draw: (p) => B.kegelBild(B.WELLEN[p.i]),
-  text: () => 'Ausschnitt mit dem Kegelsitz. Der Ursprung der laufenden Bemassung liegt weiter rechts am Bund.<br>ges.: a) Kegellänge L, b) kleiner Durchmesser d, c) halber Kegelwinkel α/2 in Grad (2 Stellen), d) Bedeutung der Kästen, e) Bedeutung der Klammer.',
+  text: () => 'Ausschnitt mit dem Kegelsitz. Der Ursprung der laufenden Bemassung liegt weiter rechts am Bund. Bezug C ist die Planfläche des Bunds beim Ursprung.<br>ges.: a) Kegellänge L, b) kleiner Durchmesser d, c) halber Kegelwinkel α/2 in Grad (2 Stellen), d) Bedeutung der Kästen, e) Bedeutung der Klammer.',
   asks: (p) => { const w = B.WELLEN[p.i]; return [
     zahl('a) L', w.k), zahl('b) d', B.kegelKlein(40, w.k), 1), { k: 'c) α/2', unit: '°', v: +B.halberWinkel().toFixed(2), d: 2, tol: 0.003 },
     wahl('d) Warum stehen 1:10 und ⌀40 im Kasten?', p.o[0], 'Theoretisch genau, die Toleranz steht im Rahmen', [
@@ -173,10 +173,10 @@ const mzw6 = task<O>({
   fehler: () => [
     { ask: 1, v: 8.66, msg: 'Der Durchmesser nimmt auf beiden Seiten ab. Rechne pro Seite mit der halben Differenz.' },
     { ask: 1, v: 1.44, msg: 'Teile durch tan 30°, nicht malnehmen.' },
-    { ask: 2, v: 17, msg: 'Die 8 mm gehören nicht dazu. Alle Tiefen zählen ab der Stirnfläche.' },
+    { ask: 2, v: 21, msg: 'Die 8 mm gehören nicht dazu. Alle Tiefen zählen ab der Stirnfläche.' },
   ],
   tipps: () => ['60° ist der ganze Winkel. Zur Achse sind es 30°.', 'Pro Seite: halbe Differenz der Durchmesser ⌀18 und ⌀13.', 'Tiefe = halbe Differenz : tan 30°.'],
-  loesung: () => ['t = (D − d) : (2 · tan(α : 2))', 'a) ISO 6411 kennt nur die genormten Formen R, A und B. Diese Zentrierung ist ein Funktionselement mit Gewinde, also braucht sie alle Masse.', 'b) t = (18 mm − 13 mm) : (2 · tan 30°) = 4,33 mm', 'c) 25 mm − 20 mm = 5 mm. Der Gewindebohrer braucht Auslauf.', 'd) Wellen zeichnet man längs ungeschnitten. Die Bohrung zeigt man mit einem Teilschnitt.'],
+  loesung: () => ['t = (D − d) : (2 · tan(α : 2))', 'a) ISO 6411 kennt nur die genormten Formen R, A und B. Diese Zentrierung ist ein Funktionselement mit Gewinde, also braucht sie alle Masse.', 'b) t = (18 mm − 13 mm) : (2 · tan 30°) = 4,33 mm', 'c) 29 mm − 20 mm = 9 mm. Der Gewindebohrer braucht Auslauf (Tabellenbuch: bei M12 mindestens 8,3 mm).', 'd) Wellen zeichnet man längs ungeschnitten. Die Bohrung zeigt man mit einem Teilschnitt.'],
 });
 
 // ----------------------------------------------------------------- 7 Passfedernut
@@ -241,17 +241,17 @@ const mzw9 = task<{ i: number; r: number } & O>({
   id: 'mzw9', karte: 'welle', stufe: 3, familie: 'rechnen', src: S529, title: 'Gesamtlauf am Dichtsitz auswerten',
   gen: () => ({ i: pick([0, 1, 2]), r: pick([0, 1, 2, 3]), o: reihen() }),
   draw: (p) => B.gpsBild(B.WELLEN[p.i], { gesamtlauf: true }),
-  text: (p) => `Die Welle liegt mit A und B in zwei Prismen. Am Dichtsitz ⌀46 misst man an drei Stellen bei je einer Umdrehung. Die Messuhr wird dazwischen <b>nicht</b> neu auf 0 gestellt.<br>${B.REIHE_TEXT(REIHEN[p.r])}<br>ges.: a) grösster einfacher Lauf, b) Gesamtlauf, c) Urteil.`,
+  text: (p) => `Die Welle liegt mit A und B in zwei Prismen. Am Dichtsitz ⌀48 misst man an drei Stellen bei je einer Umdrehung. Die Messuhr wird dazwischen <b>nicht</b> neu auf 0 gestellt.<br>${B.REIHE_TEXT(REIHEN[p.r])}<br>ges.: a) grösster einfacher Lauf, b) Gesamtlauf, c) Urteil.`,
   asks: (p) => { const L = lauf(REIHEN[p.r]), gut = L.gesamt <= 50; return [
     um('a) einfacher Lauf', L.einfach), um('b) Gesamtlauf', L.gesamt),
     wahl('c) Urteil zum Toleranzrahmen', p.o[0], gut ? 'gut, Gesamtlauf höchstens 50 µm' : 'nicht gut, Gesamtlauf über 50 µm', [
       [gut ? 'nicht gut, Gesamtlauf über 50 µm' : 'gut, Gesamtlauf höchstens 50 µm', `Der Gesamtlauf ist ${L.gesamt} µm, erlaubt sind 50 µm.`],
       ['gut, einfacher Lauf höchstens 50 µm', 'Der Rahmen hat einen Doppelpfeil. Es zählt der Gesamtlauf, nicht der einfache Lauf.'],
     ]),
-    wahl('d) Welche Flächen betrifft der Rahmen?', p.o[1], 'Bund ⌀60 und Dichtsitz ⌀46', [
-      ['Radsitz ⌀50 und Dichtsitz ⌀46', 'Folge der Hinweislinie links: Der Pfeil endet am Bund ⌀60.'],
+    wahl('d) Welche Flächen betrifft der Rahmen?', p.o[1], 'Bund ⌀60 und Dichtsitz ⌀48', [
+      ['Radsitz ⌀50 und Dichtsitz ⌀48', 'Folge der Hinweislinie links: Der Pfeil endet am Bund ⌀60.'],
       ['Lagersitz ⌀45 und Lagersitz ⌀40', 'Das sind die Bezüge A und B. Die Pfeile enden an anderen Flächen.'],
-      ['Bund ⌀60 und Lagersitz ⌀40', 'Folge der Hinweislinie rechts: Der Pfeil endet am Dichtsitz ⌀46.'],
+      ['Bund ⌀60 und Lagersitz ⌀40', 'Folge der Hinweislinie rechts: Der Pfeil endet am Dichtsitz ⌀48.'],
     ]),
   ]; },
   fehler: (p) => { const L = lauf(REIHEN[p.r]); return [
@@ -261,7 +261,8 @@ const mzw9 = task<{ i: number; r: number } & O>({
   tipps: () => ['Einfacher Lauf: für jede Stelle grösster minus kleinster Wert.', 'Gesamtlauf: grösster Wert von allen minus kleinster Wert von allen.', '0,05 mm = 50 µm.'],
   loesung: (p) => { const r = REIHEN[p.r], L = lauf(r), n = (x: number) => (x < 0 ? `(−${-x})` : String(x)); return [
     't = z_max − z_min', `a) ${r.map(([a, b], i) => `Stelle ${i + 1}: ${b} − ${n(a)} = ${b - a} µm`).join('; ')}. Grösster Wert: ${L.einfach} µm`,
-    `b) ${Math.max(...r.map((x) => x[1]))} − ${n(Math.min(...r.map((x) => x[0])))} = ${L.gesamt} µm`, `c) Erlaubt sind 0,05 mm = 50 µm. ${L.gesamt} µm ${L.gesamt <= 50 ? '≤' : '>'} 50 µm: ${L.gesamt <= 50 ? 'gut' : 'nicht gut'}.`, 'd) Ein Rahmen mit zwei Hinweislinien gilt für zwei Flächen, hier Bund ⌀60 und Dichtsitz ⌀46.',
+    `b) ${Math.max(...r.map((x) => x[1]))} − ${n(Math.min(...r.map((x) => x[0])))} = ${L.gesamt} µm`, `c) Erlaubt sind 0,05 mm = 50 µm. ${L.gesamt} µm ${L.gesamt <= 50 ? '≤' : '>'} 50 µm: ${L.gesamt <= 50 ? 'gut' : 'nicht gut'}.`, 'd) Ein Rahmen mit zwei Hinweislinien gilt für zwei Flächen, hier Bund ⌀60 und Dichtsitz ⌀48.',
+    'Unterschied: Koaxialität begrenzt die Lage der <b>Achse</b>. Einfacher Lauf (Rundlauf) begrenzt die <b>Oberfläche</b> an jeder Stelle einzeln, Gesamtlauf die ganze Fläche zusammen.',
   ]; },
 });
 
@@ -307,7 +308,7 @@ const mzw10 = task<{ i: number } & O>({
 // ----------------------------------------------------------------- 11 Einzelheiten
 export const DET: Record<B.Det, [string, string]> = {
   X: ['Freistich am Absatz', 'X liegt an einer Schulter. Dort braucht es einen Freistich mit Rundung und schrägem Auslauf.'],
-  Y: ['flacher Einstich mit Radius', 'Y liegt mitten auf dem Radsitz, nicht an einer Schulter. Der Einstich ist auf beiden Seiten gleich.'],
+  Y: ['flacher Einstich mit Radius', 'Y liegt auf der glatten Fläche des Radsitzes, nicht an einer Schulter. Der Einstich ist auf beiden Seiten gleich.'],
   Z: ['Ringnut mit geraden Wänden', 'Z liegt nahe am Wellenende neben dem Lagersitz. Dort sitzt der Sicherungsring.'],
 };
 const mzw11 = task<{ i: number; q: B.Det[]; R: number; t: number } & O>({
@@ -331,14 +332,14 @@ const mzw11 = task<{ i: number; q: B.Det[]; R: number; t: number } & O>({
 const mzw12 = task<{ i: number }>({
   id: 'mzw12', karte: 'welle', stufe: 3, familie: 'fehler', src: S529, title: 'Fehler in der Wellenzeichnung antippen',
   gen: () => ({ i: pick([0, 1, 2]) }),
-  text: (p) => { const w = B.WELLEN[p.i]; return `Kontrolliere die Gebläsewelle vor der Freigabe. Es stecken <b>3 Fehler</b> darin. Tippe sie an und wähle den Grund. Zum Vergleich: Die drei Absätze rechts vom Bund sind ${w.r}, ${w.e} und ${w.l} mm lang. Die Achse des Radsitzes braucht eine zylindrische Toleranzzone.`; },
+  text: (p) => { const w = B.WELLEN[p.i]; return `Kontrolliere die Gebläsewelle vor der Freigabe. Es stecken <b>3 Fehler</b> darin. Tippe sie an und wähle den Grund. Zum Vergleich: Die drei Absätze rechts vom Bund sind ${w.r}, ${w.e} und ${w.l} mm lang. Die Achse des Radsitzes braucht eine zylindrische Toleranzzone. Masse für Kegel, Nuten und Einzelheiten fehlen hier mit Absicht, das zählt nicht als Fehler.`; },
   asks: (p) => {
     const w = B.WELLEN[p.i], v = B.laufend(w), o = B.fehlerOrt(w), at = (k: string) => ({ x: o[k][0], y: o[k][1] });
     return [{
       kind: 'fehlerbild' as const, k: 'Fehler antippen', basis: () => B.fehlerBild(w, true), korrigiert: () => B.fehlerBild(w, false),
       gruende: ['Klasse gehört zu einer Bohrung', '⌀ vor dem Toleranzwert fehlt', 'Wert zählt nicht ab Ursprung', 'Bezug sitzt am falschen Absatz', 'Passung ist für ein Lager zu lose'],
       stellen: [
-        { id: 'd46', name: 'Mass am Dichtsitz', ...at('d46'), fehler: true, grund: 0, msg: 'H7 mit Grossbuchstabe gilt für Bohrungen. Am Wellenabsatz heisst es ⌀46 h7.' },
+        { id: 'd46', name: 'Mass am Dichtsitz', ...at('d46'), fehler: true, grund: 0, msg: 'H7 mit Grossbuchstabe gilt für Bohrungen. Am Wellenabsatz heisst es ⌀48 h7.' },
         { id: 'koax', name: 'Toleranzrahmen am Radsitz', ...at('koax'), fehler: true, grund: 1, msg: 'Die Toleranzzone der Achse ist ein Zylinder. Richtig: ⌀0,03.' },
         { id: 'z7', name: 'Wert am Beginn von Lagersitz B', ...at('z7'), fehler: true, grund: 2, msg: `${w.e} ist die Länge des Dichtsitzes. Ab dem Ursprung sind es ${v[7]} mm.` },
         { id: 'A', name: 'Bezug A', ...at('A'), msg: 'Bezug A steht in Verlängerung der Masslinie am Lagersitz: richtig.' },
@@ -353,7 +354,7 @@ const mzw12 = task<{ i: number }>({
     }];
   },
   tipps: () => ['Gross- oder Kleinbuchstabe? Die Welle ist ein Aussenteil.', 'Die Werte ab dem Ursprung müssen nach aussen immer grösser werden.', 'Vergleiche den Toleranzrahmen mit der verlangten Form der Toleranzzone.'],
-  loesung: (p) => { const w = B.WELLEN[p.i], v = B.laufend(w); return ['⌀46 H7 → ⌀46 h7. Grossbuchstaben gelten für Bohrungen. Der gleiche Fehler steht vermutlich im Normen-Auszug auf S. 529 (⌀70 H7).', 'Koaxialität 0,03 → ⌀0,03. Ohne ⌀ ist die Zone kein Zylinder.', `Laufender Wert ${w.e} → ${v[7]}. Rechnung: ${kette(w, 7)} = ${v[7]} mm.`]; },
+  loesung: (p) => { const w = B.WELLEN[p.i], v = B.laufend(w); return ['⌀48 H7 → ⌀48 h7. Grossbuchstaben gelten für Bohrungen. Der gleiche Fehler steht vermutlich im Normen-Auszug auf S. 529 (⌀70 H7).', 'Koaxialität 0,03 → ⌀0,03. Ohne ⌀ ist die Zone kein Zylinder.', `Laufender Wert ${w.e} → ${v[7]}. Rechnung: ${kette(w, 7)} = ${v[7]} mm.`]; },
 });
 
 // ----------------------------------------------------------------- 13 Achse

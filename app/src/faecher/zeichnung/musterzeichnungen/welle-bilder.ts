@@ -80,13 +80,13 @@ const frei = (s: S, d: string, fill = 'none') => s.append(el('path', { d, fill, 
 
 interface Lage { X: (mm: number) => number; cy: number; u: number; w: W; x: number[] }
 
-/** Teilschnitt am rechten Wellenende: Zentrierung 60° (⌀18 auf ⌀13) mit Gewinde M12. x8 = Stirnfläche. */
-export const ZEN = { D: 18, d: 13, cyl: 8, gew: 20, kern: 25, kd: 10.2 };
+/** Teilschnitt am rechten Wellenende: Zentrierung 60° (⌀18 auf ⌀13) mit Gewinde M12. x8 = Stirnfläche. Gewindeauslauf e₁ = 8,3 (TB S. 90), darum Kernloch 9 tiefer. */
+export const ZEN = { D: 18, d: 13, cyl: 8, gew: 20, kern: 29, kd: 10.2 };
 export const kegelTiefe = (D: number, d: number) => (D - d) / 2 / Math.tan(Math.PI / 6);
 function teilschnitt(s: S, x8: number, cy: number, u: number) {
   const X = (mm: number) => x8 - mm * u, r = (d: number) => (d / 2) * u, c = kegelTiefe(ZEN.D, ZEN.d);
   const hat = schraffur(s, 'ts', 45, u > 4 ? 9 : 5), f = 13 * u, k = ZEN.cyl + (ZEN.d - ZEN.kd) / 2;
-  frei(s, `M${x8},${cy - f} C${X(8)},${cy - f * 1.05} ${X(16)},${cy - f * 0.85} ${X(23)},${cy - f * 0.8} S${X(31.5)},${cy - f * 0.4} ${X(31)},${cy} S${X(29)},${cy + f * 0.75} ${X(22)},${cy + f * 0.78} S${X(8)},${cy + f * 1.02} ${x8},${cy + f} Z`, hat);
+  frei(s, `M${x8},${cy - f} C${X(8)},${cy - f * 1.05} ${X(18)},${cy - f * 0.85} ${X(26.5)},${cy - f * 0.8} S${X(35)},${cy - f * 0.4} ${X(34.5)},${cy} S${X(32.5)},${cy + f * 0.75} ${X(25)},${cy + f * 0.78} S${X(8)},${cy + f * 1.02} ${x8},${cy + f} Z`, hat);
   const spitze = r(ZEN.kd) / Math.tan((59 * Math.PI) / 180);
   const oben: P[] = [[x8, r(ZEN.D)], [X(c), r(ZEN.d)], [X(ZEN.cyl), r(ZEN.d)], [X(k), r(ZEN.kd)], [X(ZEN.kern), r(ZEN.kd)]];
   s.append(el('path', { d: `M${oben.map(([a, b]) => `${a},${cy - b}`).join(' L')} L${X(ZEN.kern) - spitze},${cy} L${[...oben].reverse().map(([a, b]) => `${a},${cy + b}`).join(' L')} Z`, fill: '#fff', stroke: C.INK, ...B, 'stroke-linejoin': 'round' }));
@@ -105,13 +105,13 @@ function welle(s: S, w: W, X0: number, cy: number, u: number, o: { schnitt?: boo
   const g2 = x[7] + RING.aussen, g1 = g2 - RING.m, ge = w.g - 6;
   const pr: P[] = [
     [0, 10.5], [1.5, 12], [ge, 12], [ge + 1.5, 10.5], [x[1], 10.5], [x[1], d1], [x[2], 20], [x[3], 20], [x[3], 22.5], [x[4], 22.5], [x[4], 30], [x[5], 30],
-    [x[5], 25], [x[6], 25], [x[6], 23], [x[7], 23], [x[7], 20], [g1, 20], [g1, RING.d2 / 2], [g2, RING.d2 / 2], [g2, 20], [x[8] - 1, 20], [x[8], 19],
+    [x[5], 25], [x[6], 25], [x[6], 24], [x[7], 24], [x[7], 20], [g1, 20], [g1, RING.d2 / 2], [g2, RING.d2 / 2], [g2, 20], [x[8] - 1, 20], [x[8], 19],
   ];
   const pts = [...pr.map(([a, r]) => [X(a), cy - r * u]), ...[...pr].reverse().map(([a, r]) => [X(a), cy + r * u])];
   s.append(el('polygon', { points: pts.map((p) => p.map((v) => +v.toFixed(2)).join(',')).join(' '), fill: '#fff', stroke: C.INK, ...B, 'stroke-linejoin': 'round' }));
   const kante = (a: number, r: number) => line(s, X(a), cy - r * u, X(a), cy + r * u, B);
   // Absätze, Fasen, Gewindeende, Freistiche (Auslauf), Ringnut, flacher Einstich Y
-  for (const [a, r] of [[1.5, 12], [ge, 12], [ge + 1.5, 10.5], [x[1], d1], [x[2], 20], [x[3], 22.5], [x[4] - 2.5, 22.5], [x[4], 30], [x[5], 30], [x[6], 25], [x[7], 23], [x[7] + 2.5, 20], [g1, 20], [g2, 20], [x[8] - 1, 20]] as P[]) kante(a, r);
+  for (const [a, r] of [[1.5, 12], [ge, 12], [ge + 1.5, 10.5], [x[1], d1], [x[2], 20], [x[3], 22.5], [x[4] - 2.5, 22.5], [x[4], 30], [x[5], 30], [x[6], 25], [x[7], 24], [x[7] + 2.5, 20], [g1, 20], [g2, 20], [x[8] - 1, 20]] as P[]) kante(a, r);
   const y = x[6] - 4.5;
   kante(y - 1.5, 25); kante(y + 1.5, 25);
   // Gewinde M24×2: Kernlinie schmal
@@ -135,7 +135,7 @@ function welle(s: S, w: W, X0: number, cy: number, u: number, o: { schnitt?: boo
 export const kegelNut = (L: number) => (L >= 70 ? 56 : L >= 60 ? 45 : 36);
 
 /** Unterkante der Welle an jeder Station (Radius in mm). */
-const RAND = (w: W) => [10.5, kegelKlein(KEGEL_D, w.k) / 2, 20, 22.5, 30, 30, 25, 23, 19];
+const RAND = (w: W) => [10.5, kegelKlein(KEGEL_D, w.k) / 2, 20, 22.5, 30, 30, 25, 24, 19];
 
 /** Laufende (steigende) Bemassung mit Ursprungskreis bei Station 4. zahl = null: keine Zahl. */
 function lauf(s: S, L: Lage, y: number, o: { zahl?: (i: number) => string | null; stationen?: number[]; kreis?: boolean } = {}) {
@@ -167,7 +167,7 @@ function durchmesser(s: S, L: Lage, o: { dicht?: string } = {}) {
   dm(s, X(x[3]) + 34, cy, 22.5 * u, '⌀45 m6');
   dm(s, X(x[4]) + 27, cy, 30 * u, '⌀60');
   dm(s, X(x[5]) + 22, cy, 25 * u, '⌀50 s6');
-  dm(s, X(x[6]) + 21, cy, 23 * u, o.dicht ?? '⌀46 h7');
+  dm(s, X(x[6]) + 21, cy, 24 * u, o.dicht ?? '⌀48 h7');
   dmNeben(s, XR, X(x[8]), cy, 20 * u, '⌀40 k6');
 }
 
@@ -191,7 +191,7 @@ export function uebersicht(w: W, o: { zahl?: (i: number) => string | null; lang?
     txt(s, (xa + xe) / 2, y - 6, o.gesamt ?? `(${gesamt(w)})`, { 'text-anchor': 'middle', fill: C.L, 'font-size': FS });
   }
     (o.marken ?? []).forEach((k, i) => {
-    const n = ABSATZ.indexOf(k), mx = (L.X(L.x[n]) + L.X(L.x[n + 1])) / 2, q = { g: 12, k: 18, z: 20, a: 22.5, b: 30, r: 25, e: 23, l: 20 }[k] * U;
+    const n = ABSATZ.indexOf(k), mx = (L.X(L.x[n]) + L.X(L.x[n + 1])) / 2, q = { g: 12, k: 18, z: 20, a: 22.5, b: 30, r: 25, e: 24, l: 20 }[k] * U;
     const zx = mx - (k === 'a' ? 16 : k === 'b' ? 8 : 0);
     marke(s, zx, 24, String(i + 1), { zu: [zx, cy - q + (k === 'r' || k === 'k' ? 24 : 8)] });
   });
@@ -224,7 +224,7 @@ export function gpsBild(w: W, o: Gps = {}): S {
   if (o.gesamtlauf) {
     const y = 278, a = X(x[4]) + 12, b = X(x[6]) + 38, m = indik(s, (a + b) / 2 - 66, y, [z('gesamtlauf', '0,05', ['A-B'])]);
     hinweislinie(s, [[m.x, m.ym], [a, m.ym], [a, cy + 60]]);
-    hinweislinie(s, [[m.x + m.w, m.ym], [b, m.ym], [b, cy + 46]]);
+    hinweislinie(s, [[m.x + m.w, m.ym], [b, m.ym], [b, cy + 48]]);
     if (o.rahmen === 'gesamtlauf') hervor(s, m.x - 6, y - 6, m.w + 12, 42);
   }
   if (o.rahmen === 'ab') { hervor(s, X(x[3]) + 15, cy + 63, 38, 36); hervor(s, XR - 19, cy + 58, 36, 36); }
@@ -377,17 +377,17 @@ export function kegelBild(w: W, o: { klein?: string; laenge?: string; dreieck?: 
 export function zentrierBild(o: { tiefe?: string; dreieck?: boolean; D?: number } = {}): S {
   const s = blatt(440, 'Rechtes Wellenende, Teilschnitt'), u = 6, cy = 250, x8 = 390, X = (mm: number) => x8 - mm * u;
   const g2 = 25 - RING.aussen, g1 = g2 + RING.m, xl = 42;
-  const pr: P[] = [[xl, 23], [25, 23], [25, 20], [g1, 20], [g1, RING.d2 / 2], [g2, RING.d2 / 2], [g2, 20], [1, 20], [0, 19]];
+  const pr: P[] = [[xl, 24], [25, 24], [25, 20], [g1, 20], [g1, RING.d2 / 2], [g2, RING.d2 / 2], [g2, 20], [1, 20], [0, 19]];
   s.append(el('path', { d: `M${pr.map(([a, r]) => `${X(a)},${cy - r * u}`).join(' L')} L${[...pr].reverse().map(([a, r]) => `${X(a)},${cy + r * u}`).join(' L')}`, fill: '#fff', stroke: C.INK, ...B, 'stroke-linejoin': 'round' }));
-  frei(s, `M${X(xl)},${cy - 23 * u} q-12,60 0,138 T${X(xl)},${cy + 23 * u}`);
-  for (const [a, r] of [[25, 23], [22.5, 20], [g1, 20], [g2, 20], [1, 20]]) line(s, X(a), cy - r * u, X(a), cy + r * u, B);
+  frei(s, `M${X(xl)},${cy - 24 * u} q-12,60 0,144 T${X(xl)},${cy + 24 * u}`);
+  for (const [a, r] of [[25, 24], [22.5, 20], [g1, 20], [g2, 20], [1, 20]]) line(s, X(a), cy - r * u, X(a), cy + r * u, B);
   const T = teilschnitt(s, x8, cy, u);
   mitte(s, X(xl) - 14, cy, x8 + 190, cy);
   dm(s, X(14), cy, 6 * u, 'M12');
   // Tiefen oben
   massH(s, X(ZEN.cyl), x8, 92, '8', cy - 6.5 * u, cy - 19 * u);
   massH(s, X(ZEN.gew), x8, 66, '20 ±1', cy - 6 * u, cy - 19 * u);
-  massH(s, X(ZEN.kern), x8, 40, '25', cy - 5.1 * u, cy - 19 * u);
+  massH(s, X(ZEN.kern), x8, 40, String(ZEN.kern), cy - 5.1 * u, cy - 19 * u);
   // Durchmesser rechts
   const c = T.c;
   dmNeben(s, x8 + 36, X(c), cy, 6.5 * u, '⌀13');
@@ -449,9 +449,9 @@ export interface Rn { d: number; kl: string; lager: string; B: number; s: number
 export function ringBild(p: Rn, o: { a?: string; n?: string; teile?: boolean; wand?: boolean } = {}): S {
   const s = blatt(400, 'Wellenende mit Ringnut'), u = 13, x0 = 120, y = 218, X = (mm: number) => x0 + mm * u;
   const a = p.B + p.s, t = (p.d - p.d2) / 2, yb = 300;
-  s.append(el('path', { d: `M${X(-3)},${y - 3 * u} L${X(0)},${y - 3 * u} L${X(0)},${y} L${X(a - p.m)},${y} L${X(a - p.m)},${y + t * u} L${X(a)},${y + t * u} L${X(a)},${y} L${X(p.l - 1)},${y} L${X(p.l)},${y + u} L${X(p.l)},${yb - 12}`, fill: 'none', stroke: C.INK, ...B, 'stroke-linejoin': 'round' }));
+  s.append(el('path', { d: `M${X(-3)},${y - 3.5 * u} L${X(0)},${y - 3.5 * u} L${X(0)},${y} L${X(a - p.m)},${y} L${X(a - p.m)},${y + t * u} L${X(a)},${y + t * u} L${X(a)},${y} L${X(p.l - 1)},${y} L${X(p.l)},${y + u} L${X(p.l)},${yb - 12}`, fill: 'none', stroke: C.INK, ...B, 'stroke-linejoin': 'round' }));
   line(s, X(0), y, X(0), yb - 1, B); line(s, X(a - p.m), y + t * u, X(a - p.m), yb + 1, B); line(s, X(a), y + t * u, X(a), yb + 1, B); line(s, X(p.l - 1), y, X(p.l - 1), yb - 8, B);
-  frei(s, `M${X(-3)},${y - 3 * u} q-10,70 3,${yb - y + 3 * u - 3} q90,8 180,3 T${X(p.l)},${yb - 12}`);
+  frei(s, `M${X(-3)},${y - 3.5 * u} q-10,70 3,${yb - y + 3.5 * u - 3} q90,8 180,3 T${X(p.l)},${yb - 12}`);
   if (o.teile !== false) {
     s.append(el('rect', { x: X(0), y: 96, width: p.B * u, height: y - 96, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': '24 3 2 3 2 3' }));
     txt(s, X(p.B / 2), 160, `Lager ${p.lager}`, { 'text-anchor': 'middle', 'font-size': FS });
@@ -555,7 +555,7 @@ export function achseBild(p: A, o: { links?: string; bund?: string; schl?: strin
 /** Welle mit laufender Bemassung und Toleranzen. falsch = drei Fehler eingebaut: H7, Koaxialität ohne ⌀, Länge statt Abstand vom Ursprung. */
 export function fehlerBild(w: W, falsch: boolean): S {
   const cy = 170, s = blatt(370, 'Gebläsewelle zur Kontrolle'), L = welle(s, w, X0, cy, U), { X, x } = L;
-  durchmesser(s, L, { dicht: falsch ? '⌀46 H7' : '⌀46 h7' });
+  durchmesser(s, L, { dicht: falsch ? '⌀48 H7' : '⌀48 h7' });
   bezug(s, X(x[3]) + 34, cy + 45, 'A', 'down', 6); bezug(s, XR, cy + 40, 'B', 'down', 12);
   const xr = X(x[5]) + 22, m = indik(s, xr + 34, 26, [z('koaxialitaet', '0,03', ['A-B'], { zone: falsch ? '' : '⌀' })]);
   hinweislinie(s, [[m.x, m.ym], [xr, m.ym], [xr, cy - 50]]);
