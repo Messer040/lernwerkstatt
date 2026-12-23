@@ -266,9 +266,9 @@ export const rechtDreieck = (x: number, y: number, R: string, w?: string): Bild 
   const s = blatt(330, 'F_x und F_y ergeben die Resultierende'), k = 260 / y, a: P = [220, 300], b: P = [220, 40], c: P = [220 + x * k, 40];
   kraft(s, a[0], a[1], b[0], b[1], 'F_y', 170, 175, { 'font-size': FS }); kraft(s, b[0], b[1], c[0], c[1], 'F_x', (b[0] + c[0]) / 2 - 12, 26, { 'font-size': FS });
   resultierende(s, a[0], a[1], c[0], c[1], undefined);
-  txt(s, (a[0] + c[0]) / 2 + 24, 190, R, { 'font-size': FS, fill: C.R, 'font-weight': 600 });
+  txt(s, 220 + (x * k * 180) / 260 + 24, 130, R, { 'font-size': FS, fill: C.R, 'font-weight': 600 });
   s.append(el('path', { d: `M220,58h${n1(Math.min(18, x * k * 0.5))}v-18`, fill: 'none', stroke: C.INK, 'stroke-width': 1.4 }));
-  if (w) { const g = Math.atan2(x, y), r = 120; s.append(el('path', { d: `M220,${300 - r}A${r},${r} 0 0 1 ${n1(220 + r * Math.sin(g))},${n1(300 - r * Math.cos(g))}`, fill: 'none', stroke: C.L, 'stroke-width': 2 })); txt(s, 220 + r * Math.sin(g) * 0.6 + 34, 270, w, { 'font-size': FS, fill: C.L, 'font-weight': 600 }); }
+  if (w) { const g = Math.atan2(x, y), r = 120; s.append(el('path', { d: `M220,${300 - r}A${r},${r} 0 0 1 ${n1(220 + r * Math.sin(g))},${n1(300 - r * Math.cos(g))}`, fill: 'none', stroke: C.L, 'stroke-width': 2 })); txt(s, 220 + r * Math.sin(g) + 22, 300 - r * Math.cos(g) + 22, w, { 'font-size': FS, fill: C.L, 'font-weight': 600 }); }
   return s;
 };
 
