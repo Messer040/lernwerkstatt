@@ -9,14 +9,14 @@ const T = { 'font-size': 19 };
 /** Durchmesser im Werkstück bemasst, Masszahl neben der Mittellinie (nicht darauf). */
 export function dMass(s: SVGSVGElement, x: number, y: number, r: number, t: string) {
   line(s, x, y - r, x, y + r, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-  const my = y + Math.max(r * 0.5, 30);
+  const my = y + Math.max(r * 0.5, 28);
   txt(s, x - 6, my, t, { 'text-anchor': 'middle', fill: C.L, 'font-size': 19, transform: `rotate(-90 ${x - 6} ${my})` });
 }
 
 /** Zapfen an der Stange: Rohteil gestrichelt, Schnitte, Weg des Meissels mit Anlauf (dr64). */
 export function zapfen(o: { D: number; d: number; l: number; la: number; i: number; t: string; L: string }) {
   const s = blatt(400, 'Zapfen mit Schulter, Rohteil und Vorschubweg');
-  const y = 180, xf = 90, xs = 235, k = Math.min(300 / o.l, 8), kr = Math.min(190 / o.D, 4.2), R = (o.D / 2) * kr, r = (o.d / 2) * kr, xe = xs + o.l * k, xa = xe + Math.max(o.la * k, 26);
+  const y = 180, xf = 90, xs = 235, k = Math.min(300 / o.l, 8), kr = Math.min(200 / o.D, 5), R = (o.D / 2) * kr, r = (o.d / 2) * kr, xe = xs + o.l * k, xa = xe + Math.max(o.la * k, 26);
   futter(s, xf, y, R);
   rect(s, xf + 26, y - R, xs - xf - 26, 2 * R);
   rect(s, xs, y - r, xe - xs, 2 * r);
@@ -42,8 +42,8 @@ export function zapfen(o: { D: number; d: number; l: number; la: number; i: numb
 /** Zwei Spanungsquerschnitte a_p × f mit Schnittkraft (dr66). */
 export function zweiSpaene(o: { ap: string; f1: string; f2: string; F1: string; F2: string; verh: number }) {
   const s = blatt(330, 'Spanungsquerschnitt bei einfachem und doppeltem Vorschub');
-  const y0 = 70, h = 150, b = 56;
-  [[150, b, o.f1, o.F1, 1], [400, 2 * b, o.f2, o.F2, o.verh]].forEach(([x, w, f, F, v], i) => {
+  const y0 = 70, h = 150, b = 70;
+  [[130, b, o.f1, o.F1, 1], [400, 2 * b, o.f2, o.F2, o.verh]].forEach(([x, w, f, F, v], i) => {
     const X = x as number, B = w as number;
     rect(s, X, y0, B, h, { fill: '#f4d9b0' });
     massH(s, X, X + B, y0 + h + 40, f as string, y0 + h + 4);

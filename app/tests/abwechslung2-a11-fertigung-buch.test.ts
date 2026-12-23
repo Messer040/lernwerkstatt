@@ -40,7 +40,7 @@ const SOLL: Record<string, number[]> = {
   cn46: [70, 20, 100, 50],
   cn47: [2, 8, 25, 11.31],
   cn48: [105, 65, -45, -25, 102.956],
-  cn49: [340, 1803.76, 27.056, 150.796],
+  cn49: [280, 1485.45, 22.282, 150.796],
 };
 
 describe('Abwechslung Runde 2, Fertigung: Startwerte von Hand', () => {
@@ -52,7 +52,7 @@ describe('Abwechslung Runde 2, Fertigung: Startwerte von Hand', () => {
 });
 
 describe('Tabellenwerte vom Seitenbild', () => {
-  it('v_c Drehen S. 326', () => expect(VC_TB.map((x) => [x.schr, x.schl])).toEqual([[220, 340], [170, 290], [200, 300], [190, 300], [280, 450]]));
+  it('v_c Drehen S. 326 (Schruppen, Schlichten, Querplandrehen)', () => expect(VC_TB.map((x) => [x.schr, x.schl, x.plan])).toEqual([[220, 340, 280], [170, 290, 230], [200, 300, 250], [190, 300, 250], [280, 450, 370]]));
   it('k_c S. 311', () => expect(KC_TB.map((x) => x.k)).toEqual([[2633, 2340, 2080], [3621, 3024, 2525], [3057, 2553, 2132], [3821, 3191, 2665], [4549, 3799, 3173], [1814, 1525, 1283]]));
   it('Passfedernut S. 253', () => expect(NUT_TB.map((x) => [x.d, x.b, x.t1])).toEqual([[25, 8, 4], [35, 10, 5], [40, 12, 5], [48, 14, 5.5], [55, 16, 6], [60, 18, 7]]));
   it('Eckfräsen S. 335', () => expect(ECK_TB.map((x) => [x.vc, x.breit, x.schmal])).toEqual([[230, 0.14, 0.24], [200, 0.14, 0.24], [175, 0.14, 0.24], [165, 0.12, 0.21], [240, 0.13, 0.23]]));

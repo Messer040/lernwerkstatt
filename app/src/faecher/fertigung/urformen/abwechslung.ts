@@ -18,7 +18,7 @@ const w49 = (p: P49) => { const G = G49[p.i], Dr = p.D + 2 * p.z, dr = p.d - 2 *
 const G1: Task = task<P49>({
   id: 'ur49', karte: 'schwindmass', stufe: 3, familie: 'kette', title: 'Vom Fertigteil zum Rohteil zum Modell', src: 'Schwindmass: Tabellenbuch Metall S. 176',
   gen: erst<P49>({ i: 0, D: 120, d: 60, l: 80, z: 3 }, () => ({ i: rng(0, 4, 1), D: rng(100, 200, 10), d: pick([40, 50, 60]), l: rng(60, 140, 10), z: pick([2, 3, 4]) })),
-  text: (p) => { const G = w49(p).G; return `Eine Lagerbuchse ist fertig bearbeitet ${l(`⌀${p.D} mm`)} aussen, ${l(`⌀${p.d} mm`)} in der Bohrung und ${l(`${p.l} mm`)} lang. Sie wird aus <b>${G.name}</b> in Sand gegossen, die Bohrung mit einem Kern. Danach werden alle Flächen bearbeitet: aussen, in der Bohrung und beide Stirnseiten. Auf jeder Fläche müssen ${l(`${p.z} mm`)} Bearbeitungszugabe stehen. Die Gusstoleranz rechnest du hier nicht mit.<br><b>Mach zuerst eine Skizze</b> im Schnitt: das Fertigteil und darum herum das Rohteil.<br>Das Schwindmass fehlt. Hol es im Tabellenbuch: Schwindmasse beim Giessen.<br>Gesucht: a) Rohteil aussen ⌀, b) Rohteil Bohrung ⌀, c) Rohteil Länge, d) Schwindmass S, e) Aussen-⌀ des Modells.`; },
+  text: (p) => { const G = w49(p).G; return `Eine Lagerbuchse ist fertig bearbeitet ${l(`⌀${p.D} mm`)} aussen, ${l(`⌀${p.d} mm`)} in der Bohrung und ${l(`${p.l} mm`)} lang. Werkstoff: <b>${G.name}</b>. Sie wird in Sand gegossen, die Bohrung mit einem Kern. Danach werden alle Flächen bearbeitet: aussen, in der Bohrung und beide Stirnseiten. Auf jeder Fläche müssen ${l(`${p.z} mm`)} Bearbeitungszugabe stehen. Die Gusstoleranz rechnest du hier nicht mit.<br><b>Mach zuerst eine Skizze</b> im Schnitt: das Fertigteil und darum herum das Rohteil.<br>Das Schwindmass fehlt. Hol es im Tabellenbuch: Schwindmasse beim Giessen.<br>Gesucht: a) Rohteil aussen ⌀, b) Rohteil Bohrung ⌀, c) Rohteil Länge, d) Schwindmass S, e) Aussen-⌀ des Modells.`; },
   asks: (p) => { const w = w49(p); return [
     { k: 'a) ⌀ aussen roh', unit: 'mm', v: w.Dr, exakt: true },
     { k: 'b) ⌀ Bohrung roh', unit: 'mm', v: w.dr, exakt: true },
@@ -60,7 +60,7 @@ const G2: Task = task<P50>({
     const n = pick([2000, 2500, 3000, 4000]), dk = pick([8, 10, 12]), f1 = pick([3000, 4000, 6000]), k2 = pick([5, 6, 7, 8]);
     return { f1, k1: k2 + dk, f2: f1 + n * dk, k2, q: pick([0.5, 0.8, 1.5, 2]), o: ord(3) };
   }),
-  text: (p) => { const w = w50(p); return `Ein Gehäusedeckel aus einer Aluminiumlegierung kann auf zwei Arten gegossen werden. Die Kosten sind Annahmen.${tab(['Verfahren', 'Form und Einrichten', 'Kosten pro Stück'], [['Maschinenformen in Sand', `${fmt(p.f1, 0)} Fr.`, `${p.k1} Fr.`], ['Druckgiessen', `${fmt(p.f2, 0)} Fr.`, `${p.k2} Fr.`]])}Der Kunde bestellt ${fmt(w.N, 0)} Stück. Gesucht: a) Gesamtkosten im Sandguss, b) Gesamtkosten im Druckguss, c) Bei welcher Stückzahl kosten beide gleich viel? d) Skizziere die Kosten über der Stückzahl als zwei Geraden. Welche Aussage passt?`; },
+  text: (p) => { const w = w50(p); return `Ein Gehäusedeckel aus einer Aluminiumlegierung kann auf zwei Arten gegossen werden: Maschinenformen in Sand (Sandguss) oder Druckgiessen (Druckguss). Die Kosten sind Annahmen.${tab(['Kosten', 'Sandguss', 'Druckguss'], [['Form, Einrichten', `${fmt(p.f1, 0)} Fr.`, `${fmt(p.f2, 0)} Fr.`], ['pro Stück', `${p.k1} Fr.`, `${p.k2} Fr.`]])}Der Kunde bestellt ${fmt(w.N, 0)} Stück. Gesucht: a) Gesamtkosten im Sandguss, b) Gesamtkosten im Druckguss, c) Bei welcher Stückzahl kosten beide gleich viel? d) Skizziere die Kosten über der Stückzahl als zwei Geraden. Welche Aussage passt?`; },
   asks: (p) => { const w = w50(p), s = w.K1 < w.K2; return [
     { k: 'a) Sandguss', unit: 'Fr.', v: w.K1, exakt: true, d: 0 },
     { k: 'b) Druckguss', unit: 'Fr.', v: w.K2, exakt: true, d: 0 },
@@ -108,7 +108,7 @@ export const w51 = (p: P51) => {
 const G3: Task = task<P51>({
   id: 'ur51', karte: 'schwindmass', stufe: 2, familie: 'fehler', title: 'Eingangskontrolle: Welches Gussmass ist falsch?', src: 'Gusstoleranzen: Tabellenbuch Metall S. 176',
   gen: erst<P51>({ i: 0, g: 10, x: 1, auf: true, o: ord(4) }, () => ({ i: rng(0, 3, 1), g: pick([9, 10, 11]), x: rng(0, 3, 1), auf: pick([true, false]), o: ord(4) })),
-  text: (p) => { const w = w51(p); return `Ein Lieferant schickt rohe Gussteile. Auf der Zeichnung steht für alle Rohmasse der Toleranzgrad <b>DCTG ${p.g}</b>. Die Toleranz T liegt symmetrisch zum Nennmass, also je zur Hälfte darüber und darunter. Du misst vier Masse.${tab(['Mass', 'Nennmass in mm', 'gemessen in mm'], w.N.map((n, j) => ['ABCD'[j], `${n}`, fmt(w.m[j], 1)]))}T fehlt. Hol die Werte im Tabellenbuch: Masstoleranzen für Gussstücke, Spalte DCTG ${p.g}. Achte auf den Nennmassbereich.<br>Gesucht: a) T für Mass ${'ABCD'[w.k]}, b) Höchstmass von ${'ABCD'[w.k]}, c) Mindestmass von ${'ABCD'[w.k]}, d) Welches Mass ist ausserhalb der Toleranz?`; },
+  text: (p) => { const w = w51(p); return `Ein Lieferant schickt rohe Gussteile. Auf der Zeichnung steht für alle Rohmasse der Toleranzgrad <b>DCTG ${p.g}</b>. Die Toleranz T liegt symmetrisch zum Nennmass, also je zur Hälfte darüber und darunter. Du misst vier Masse.${tab(['Mass', 'Nennmass in mm', 'gemessen in mm'], w.N.map((n, j) => ['ABCD'[j], `${n}`, fmt(w.m[j], 1)]))}T fehlt. Hol die Werte im Tabellenbuch: Gusstoleranzen, Spalte DCTG ${p.g}. Achte auf den Nennmassbereich.<br>Gesucht: a) T für Mass ${'ABCD'[w.k]}, b) Höchstmass von ${'ABCD'[w.k]}, c) Mindestmass von ${'ABCD'[w.k]}, d) Welches Mass ist ausserhalb der Toleranz?`; },
   asks: (p) => { const w = w51(p), rest = [0, 1, 2, 3].filter((j) => j !== p.x), n = w.N[w.k], T = w.T[w.k]; return [
     { k: 'a) T', unit: 'mm', v: T, exakt: true, d: 1 },
     { k: 'b) Höchstmass', unit: 'mm', v: n + T / 2, exakt: true, d: 2 },
@@ -140,7 +140,7 @@ const w52 = (p: P52) => { const ns = schichten(p.l, p.s), nl = schichten(p.h, p.
 const G4: Task = task<P52>({
   id: 'ur52', karte: 'additiv', stufe: 2, familie: 'waswaere', title: 'Stab drucken: stehend oder liegend?',
   gen: erst<P52>({ l: 120, b: 40, h: 15, s: 0.1, ts: 8, tl: 40, o: ord(4) }, () => ({ l: pick([100, 120, 150, 160]), b: pick([30, 40]), h: pick([10, 12, 15, 18]), s: pick([0.1, 0.15, 0.2]), ts: pick([8, 9, 10]), tl: pick([40, 50, 60]), o: ord(4) })),
-  text: (p) => `Ein Zugstab aus Kunststoff wird mit schmelzendem Draht gedruckt. Er ist ein Quader ${l(`${p.l} mm × ${p.b} mm × ${p.h} mm`)}. Schichtdicke ${l(`s = ${fmt(p.s)} mm`)}.<br>Stehend (${p.l} mm zeigt nach oben) braucht eine Schicht ${v(`${p.ts} s`)}. Liegend (${p.h} mm zeigt nach oben) ist jede Schicht grösser und braucht ${v(`${p.tl} s`)}. Die Zeiten sind Annahmen.<br><b>Mach zuerst eine Skizze</b> von beiden Lagen und zeichne die Schichten ein.<br>Gesucht: a) Schichten stehend, b) Schichten liegend, c) Druckzeit stehend, d) Druckzeit liegend, e) Der Stab wird später in Längsrichtung gezogen. Welche Lage ist fester?`,
+  text: (p) => `Ein Zugstab aus Kunststoff wird mit schmelzendem Draht gedruckt. Er ist ein Quader ${l(`${p.l} mm × ${p.b} mm × ${p.h} mm`)}. Schichtdicke ${l(`s = ${fmt(p.s)} mm`)}. Eine angefangene Schicht zählt ganz.<br>Stehend (${p.l} mm zeigt nach oben) braucht eine Schicht ${v(`${p.ts} s`)}. Liegend (${p.h} mm zeigt nach oben) ist jede Schicht grösser und braucht ${v(`${p.tl} s`)}. Die Zeiten sind Annahmen.<br><b>Mach zuerst eine Skizze</b> von beiden Lagen und zeichne die Schichten ein.<br>Gesucht: a) Schichten stehend, b) Schichten liegend, c) Druckzeit stehend, d) Druckzeit liegend, e) Der Stab wird später in Längsrichtung gezogen. Welche Lage ist fester?`,
   asks: (p) => { const w = w52(p); return [
     { k: 'a) stehend', unit: '', v: w.ns, exakt: true },
     { k: 'b) liegend', unit: '', v: w.nl, exakt: true },
@@ -159,14 +159,14 @@ const G4: Task = task<P52>({
     { ask: 3, v: w.zl * 60, msg: 'Das sind Minuten. Gefragt sind Stunden: Sekunden durch 3600.' },
   ]; },
   tipps: () => [
-    'Es zählt nur die Höhe, die nach oben zeigt. Schichten = Bauhöhe : Schichtdicke.',
+    'Es zählt nur die Höhe, die nach oben zeigt. Schichten = Bauhöhe : Schichtdicke, aufrunden.',
     'Zeit = Anzahl Schichten · Zeit pro Schicht. 1 h = 3600 s.',
     'e) Stell dir einen Papierstapel vor. In der Ebene der Blätter ist er stark, quer dazu gehen die Blätter auseinander.',
   ],
   loesung: (p) => { const w = w52(p); return [
     `Formel ohne Zahlen: ${eq('n = h : s')} und ${eq('t = n · t_Schicht')}`,
     `a) ${eq(`n = ${p.l} mm : ${fmt(p.s)} mm = <b>${w.ns}</b>`)}${w.ns * p.s > p.l + 1e-6 ? ' (aufgerundet)' : ''}`,
-    `b) ${eq(`n = ${p.h} mm : ${fmt(p.s)} mm = <b>${w.nl}</b>`)}`,
+    `b) ${eq(`n = ${p.h} mm : ${fmt(p.s)} mm = <b>${w.nl}</b>`)}${w.nl * p.s > p.h + 1e-6 ? ' (aufgerundet)' : ''}`,
     `c) ${eq(`t = ${w.ns} · ${p.ts} s = ${fmt(w.ns * p.ts, 0)} s = <b>${fmt(w.zs, 2)} h</b>`)}`,
     `d) ${eq(`t = ${w.nl} · ${p.tl} s = ${fmt(w.nl * p.tl, 0)} s = <b>${fmt(w.zl, 2)} h</b>`)}`,
     'e) <b>Liegend.</b> Die Schichten laufen in Richtung der Kraft. Stehend ist jede Grenze zwischen zwei Schichten eine schwache Stelle.',
@@ -174,4 +174,4 @@ const G4: Task = task<P52>({
   loesungsbild: (p) => { const w = w52(p); return A.bauteilLage({ l: p.l, h: p.h, ns: w.ns, nl: w.nl }); },
 });
 
-export const ABWECHSLUNG: Task[] = sauber([G1, G2, G3, G4]);
+export const ABWECHSLUNG: Task[] = [...sauber([G2, G4]), G1, G3];

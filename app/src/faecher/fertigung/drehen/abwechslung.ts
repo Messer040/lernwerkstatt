@@ -57,13 +57,13 @@ const D64: Task = task<P64>({
 });
 
 // ---------- dr65: Einrichteblatt mit Lücken, v_c aus dem Tabellenbuch ----------
-/** Startwerte v_c in m/min, Drehen mit Hartmetall, TB S. 326: Längsrunddrehen Schruppen und Schlichten. */
+/** Startwerte v_c in m/min, Drehen mit Hartmetall, TB S. 326: Längsrunddrehen Schruppen und Schlichten, dazu Querplandrehen (plan, für cn49). */
 export const VC_TB = [
-  { n: 'Baustahl, R_m bis 500 N/mm²', schr: 220, schl: 340 },
-  { n: 'Baustahl, R_m über 500 N/mm²', schr: 170, schl: 290 },
-  { n: 'Automatenstahl, R_m bis 570 N/mm²', schr: 200, schl: 300 },
-  { n: 'Vergütungsstahl unlegiert, R_m bis 650 N/mm²', schr: 190, schl: 300 },
-  { n: 'Gusseisen mit Lamellengrafit, bis 200 HB', schr: 280, schl: 450 },
+  { n: 'Baustahl, R_m bis 500 N/mm²', schr: 220, schl: 340, plan: 280 },
+  { n: 'Baustahl, R_m über 500 N/mm²', schr: 170, schl: 290, plan: 230 },
+  { n: 'Automatenstahl, R_m bis 570 N/mm²', schr: 200, schl: 300, plan: 250 },
+  { n: 'Vergütungsstahl unlegiert, R_m bis 650 N/mm²', schr: 190, schl: 300, plan: 250 },
+  { n: 'Gusseisen mit Lamellengrafit, bis 200 HB', schr: 280, schl: 450, plan: 370 },
 ];
 type P65 = { i: number; d1: number; n2: number };
 const D65: Task = task<P65>({

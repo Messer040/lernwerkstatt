@@ -6,7 +6,7 @@ import { symbol } from './bilder';
 /** Drehteil aus Konturpunkten [Z, X als Durchmesser], W rechts auf der Drehachse (cn47). */
 export function drehteil(o: { pts: [number, number][]; winkel: string }) {
   const s = blatt(430, 'Drehteil aus dem Programm');
-  const zmin = o.pts[o.pts.length - 1][0], dmax = Math.max(...o.pts.map((p) => p[1])), k = Math.min(420 / -zmin, 190 / dmax), y = 180;
+  const zmin = o.pts[o.pts.length - 1][0], dmax = Math.max(...o.pts.map((p) => p[1])), k = Math.min(420 / -zmin, 220 / dmax), y = 180;
   const X = (z: number) => 500 + z * k, R = (d: number) => (d / 2) * k;
   const oben = o.pts.map(([z, d]) => `${X(z).toFixed(1)},${(y - R(d)).toFixed(1)}`), unten = [...o.pts].reverse().map(([z, d]) => `${X(z).toFixed(1)},${(y + R(d)).toFixed(1)}`);
   s.append(el('polygon', { points: [...oben, ...unten].join(' '), fill: C.STAHL, stroke: C.INK, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
@@ -22,14 +22,15 @@ export function drehteil(o: { pts: [number, number][]; winkel: string }) {
   const [, p2, , p4, p5] = o.pts, dm = (z: number, d: number) => {
     const x = X(z);
     line(s, x, y - R(d), x, y + R(d), { stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-    txt(s, x + 8, y + R(d) * 0.55 + 7, `⌀${d}`, { fill: C.L });
+    const my = y + Math.max(R(d) * 0.5, 27);
+    txt(s, x - 6, my, `⌀${d}`, { fill: C.L, 'text-anchor': 'middle', transform: `rotate(-90 ${x - 6} ${my})` });
   };
   dm((p2[0] + p4[0]) / 2, p2[1]);
-  dm((p5[0] + zmin) / 2, p5[1]);
+  massV(s, y - R(p5[1]), y + R(p5[1]), X(zmin) - 34, `⌀${p5[1]}`, X(zmin));
   massV(s, y - R(p4[1]), y + R(p4[1]), 596, `⌀${p4[1]}`, X(p4[0]));
   // Längen ab W
   [p4[0], p5[0], zmin].forEach((z, i) => massH(s, X(z), X(0), y + R(dmax) + 44 + i * 38, `${-z}`, y + R(z === p4[0] ? p4[1] : p5[1]), y + R(o.pts[0][1])));
-  txt(s, (X(p4[0]) + X(p5[0])) / 2, 34, `Kegel ${o.winkel}`, { 'text-anchor': 'middle', fill: C.M });
+  txt(s, (X(p4[0]) + X(p5[0])) / 2, 34, `Kegel: α = ${o.winkel}`, { 'text-anchor': 'middle', fill: C.M });
   return gross(s, 19);
 }
 

@@ -143,4 +143,4 @@ const S37: Task = task<P37>({
   loesungsbild: (p) => { const w = w37(p); return B.paar({ vc: `v_c = ${w.T.vc} m/s`, vw: `v_w = ${fmt(w.vw, 1)} m/min`, ds: `d_s = ${p.ds}`, d1: `d_1 = ${p.d1}`, ns: 'n_s', n: 'n' }); },
 });
 
-export const ABWECHSLUNG: Task[] = sauber([S35, S36, S37]);
+export const ABWECHSLUNG: Task[] = [...sauber([S35, S37]), S36];

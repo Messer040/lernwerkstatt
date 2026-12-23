@@ -1,5 +1,5 @@
 // Abwechslung Runde 2 (22.12.2026): Koordinatentabelle und NC-Programme lesen, Kontur selbst skizzieren, Nullpunkt wechseln, v_c aus dem Tabellenbuch.
-// Wegbedingungen wie Tabellenbuch Metall S. 359, v_c S. 326 (Schlichten), am Seitenbild geprüft. Eigene Aufgaben.
+// Wegbedingungen wie Tabellenbuch Metall S. 359, v_c S. 326 (Querplandrehen), am Seitenbild geprüft. Eigene Aufgaben.
 import { task, type Task } from '../../../core/types';
 import { eq, l, v } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
@@ -61,7 +61,7 @@ const C1: Task = task<P45>({
 type P46 = { L: number; H: number; R: number; dx: number; dy: number; o: number[][] };
 const C2: Task = task<P46>({
   id: 'cn46', karte: 'programm', stufe: 3, familie: 'umgekehrt', title: 'Fräsprogramm lesen und Kontur skizzieren',
-  gen: erst<P46>({ L: 120, H: 70, R: 20, dx: 40, dy: 30, o: ord(4, 2) }, () => ({ L: rng(100, 150, 10), H: rng(60, 90, 10), R: pick([10, 15, 20, 25]), dx: pick([20, 30, 40]), dy: pick([15, 20, 25, 30]), o: ord(4, 2) })),
+  gen: erst<P46>({ L: 120, H: 70, R: 20, dx: 40, dy: 30, o: ord(4, 2) }, () => ({ L: rng(100, 150, 10), H: rng(60, 90, 10), R: pick([20, 25, 30]), dx: pick([20, 30, 40]), dy: pick([15, 20, 25, 30]), o: ord(4, 2) })),
   text: (p) => `Hier steht nur der Teil des Programms, der die Kontur beschreibt. Das Werkzeug steht am Anfang schon auf Tiefe bei X0 Y0. Der letzte Satz ist nicht mehr lesbar. Die Kontur soll geschlossen sein.${prog([
     'N10 G90', `N20 G01 X${p.L} Y0`, `N30 G01 X${p.L} Y${p.H - p.R}`, `N40 G03 X${p.L - p.R} Y${p.H} I-${p.R} J0`, `N50 G01 X${p.dx} Y${p.H}`, `N60 G01 X0 Y${p.H - p.dy}`, 'N70 …',
   ])}I und J geben den Kreismittelpunkt ab dem Anfangspunkt des Bogens an.<br><b>Skizziere die Kontur</b> Satz für Satz.<br>Gesucht: a) Höhe der Platte, b) Radius der Rundung, c) und d) Kreismittelpunkt absolut X und Y, e) Welche Ecke ist abgeschrägt? f) Wie heisst Satz N70?`,
@@ -102,7 +102,7 @@ const C2: Task = task<P46>({
     'f) <b>N70 G01 X0 Y0</b> schliesst die Kontur.',
     'Warnung: Mit G00 im Werkstück bricht der Fräser.',
   ],
-  loesungsbild: (p) => B.kontur([{ p: [0, 0], name: 'P1' }, { p: [p.L, 0], name: 'P2' }, { p: [p.L, p.H - p.R], name: 'P3' }, { p: [p.L - p.R, p.H], M: [p.L - p.R, p.H - p.R], name: 'P4' }, { p: [p.dx, p.H], name: 'P5' }, { p: [0, p.H - p.dy], name: 'P6' }], { h: 430, masse: true, mitte: true }),
+  loesungsbild: (p) => B.kontur([{ p: [0, 0], name: 'P1' }, { p: [p.L, 0], name: 'P2' }, { p: [p.L, p.H - p.R], name: 'P3' }, { p: [p.L - p.R, p.H], M: [p.L - p.R, p.H - p.R], name: 'P4' }, { p: [p.dx, p.H], name: 'P5' }, { p: [0, p.H - p.dy], name: 'P6' }], { h: 430, masse: true, mitte: true, ohneY: [p.H - p.dy].filter((y) => y !== p.H - p.R) }),
 });
 
 // ---------- cn47: Drehprogramm lesen ----------
@@ -187,13 +187,13 @@ const C4: Task = task<P48>({
 
 // ---------- cn49: G96 mit v_c aus dem Tabellenbuch, Spindel am Anschlag ----------
 type P49 = { i: number; D: number; d: number; n: number; f: number };
-const w49 = (p: P49) => { const vc = VC_TB[p.i].schl; return { vc, nD: drehzahl(vc, p.D), dg: (vc * 1000) / (Math.PI * p.n), vd: (Math.PI * p.d * p.n) / 1000 }; };
+const w49 = (p: P49) => { const vc = VC_TB[p.i].plan; return { vc, nD: drehzahl(vc, p.D), dg: (vc * 1000) / (Math.PI * p.n), vd: (Math.PI * p.d * p.n) / 1000 }; };
 const C5: Task = task<P49>({
   id: 'cn49', karte: 'programm', stufe: 3, familie: 'kette', title: 'Plandrehen mit G96: Wann ist die Spindel am Anschlag?', src: 'v_c: Tabellenbuch Metall S. 326',
   gen: erst<P49>({ i: 0, D: 60, d: 12, n: 4000, f: 0.15 }, () => {
     for (;;) { const q = { i: rng(0, VC_TB.length - 1, 1), D: pick([60, 70, 80, 90]), d: pick([8, 10, 12, 15]), n: pick([3000, 3500, 4000]), f: pick([0.1, 0.15, 0.2]) }, w = w49(q); if (w.dg < 0.85 * q.D && w.dg > 1.2 * q.d) return q; }
   }),
-  text: (p) => `Eine Stirnfläche wird von ⌀${p.D} nach innen bis ⌀${p.d} fertig plangedreht (Schlichten). Werkstoff: <b>${VC_TB[p.i].n}</b>. Werkzeug: Hartmetall. Die Spindel dreht höchstens mit ${v(`${p.n} 1/min`)}. Im Programm fehlt eine Zahl:${prog([`N40 G96 S??? G95 F${p.f} M04`])}Hol v_c im Tabellenbuch: Schnittdaten beim Drehen, Richtwerte mit Hartmetall, Schlichten, Startwert (fett). Die Werte vom Längsrunddrehen nimmst du auch hier.<br>Gesucht: a) Zahl unter S, b) Drehzahl bei ⌀${p.D}, c) Bis zu welchem kleinsten Durchmesser bleibt v_c gleich? d) Wie gross ist v_c noch bei ⌀${p.d}?`,
+  text: (p) => `Eine Stirnfläche wird von ⌀${p.D} nach innen bis ⌀${p.d} fertig plangedreht (Querplandrehen). Werkstoff: <b>${VC_TB[p.i].n}</b>. Werkzeug: Hartmetall. Die Spindel dreht höchstens mit ${v(`${p.n} 1/min`)}. Im Programm fehlt eine Zahl:${prog([`N40 G96 S??? G95 F${p.f} M04`])}Hol v_c im Tabellenbuch: Schnittdaten beim Drehen, Richtwerte mit Hartmetall. Nimm den Startwert (fett) aus der richtigen Spalte.<br>Gesucht: a) Zahl unter S, b) Drehzahl bei ⌀${p.D}, c) Bis zu welchem kleinsten Durchmesser bleibt v_c gleich? d) Wie gross ist v_c noch bei ⌀${p.d}?`,
   asks: (p) => { const w = w49(p); return [
     { k: 'a) S', unit: '', v: w.vc, exakt: true, d: 0 },
     { k: 'b) n', unit: '1/min', v: w.nD, d: 0 },
@@ -201,7 +201,8 @@ const C5: Task = task<P49>({
     { k: 'd) v_c innen', unit: 'm/min', v: w.vd, d: 0 },
   ]; },
   fehler: (p) => { const w = w49(p); return [
-    { ask: 0, v: VC_TB[p.i].schr, msg: 'Das ist die Spalte Schruppen. Hier wird geschlichtet.' },
+    { ask: 0, v: VC_TB[p.i].schr, msg: 'Das ist Längsrunddrehen, Schruppen. Hier wird eine Stirnfläche plangedreht.' },
+    { ask: 0, v: VC_TB[p.i].schl, msg: 'Das ist Längsrunddrehen, Schlichten. Hier wird eine Stirnfläche plangedreht.' },
     { ask: 0, v: w.nD, msg: 'Bei G96 steht unter S die Schnittgeschwindigkeit, nicht die Drehzahl.' },
     { ask: 1, v: p.n, msg: 'Die Höchstdrehzahl braucht die Spindel erst weiter innen.' },
     { ask: 2, v: p.d, msg: `Bei ⌀${p.d} müsste die Spindel ${fmt(drehzahl(w.vc, p.d), 0)} 1/min drehen. Das kann sie nicht.` },
@@ -214,7 +215,7 @@ const C5: Task = task<P49>({
   ],
   loesung: (p) => { const w = w49(p); return [
     `Formel ohne Zahlen: ${eq('v_c = π · d · n')}`,
-    `a) Tabellenbuch, ${VC_TB[p.i].n}, Schlichten: ${v(`<b>v_c = ${w.vc} m/min</b>`)}, also <b>S${w.vc}</b>`,
+    `a) Tabellenbuch, ${VC_TB[p.i].n}, Querplandrehen: ${v(`<b>v_c = ${w.vc} m/min</b>`)}, also <b>S${w.vc}</b>`,
     `b) ${eq(`n = ${w.vc} m/min : (π · ${fmt(p.D / 1000, 3)} m) = <b>${fmt(w.nD, 0)} 1/min</b>`)}`,
     `c) ${eq(`d = ${w.vc} m/min : (π · ${p.n} 1/min) = ${fmt(w.dg / 1000, 4)} m = <b>${fmt(w.dg, 1)} mm</b>`)}`,
     `d) n bleibt bei ${p.n} 1/min: ${eq(`v_c = π · ${fmt(p.d / 1000, 3)} m · ${p.n} 1/min = <b>${fmt(w.vd, 0)} m/min</b>`)}`,

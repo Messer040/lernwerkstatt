@@ -5,7 +5,6 @@ import { eq, l, v } from '../../../core/text';
 import { fmt, mischen, pick, rng } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { ord, sauber, W } from '../../maschinen/hilfe';
-import * as B from './bilder';
 import * as A from './bilder-abwechslung';
 import { drehzahl, vorschubGeschw } from './rechnen';
 
@@ -156,7 +155,7 @@ type P48 = { i: number; d: number; z: number };
 const w48 = (p: P48) => { const T = ECK_TB[p.i], n = drehzahl(T.vc, p.d); return { T, n, vf: vorschubGeschw(n, T.schmal, p.z), vb: vorschubGeschw(n, T.breit, p.z), lang: (T.schmal / T.breit - 1) * 100 }; };
 const F48: Task = task<P48>({
   id: 'fr48', karte: 'schnittdaten', stufe: 2, familie: 'waswaere', title: 'Schmaler Absatz: Welche Spalte gilt?', src: 'Werte: Tabellenbuch Metall S. 335',
-  gen: erst<P48>({ i: 0, d: 50, z: 5 }, () => ({ i: rng(0, ECK_TB.length - 1, 1), d: pick([40, 50, 80, 100]), z: pick([4, 5, 6, 8]) })),
+  gen: erst<P48>({ i: 0, d: 50, z: 5 }, () => { const [d, z] = pick([[40, 4], [50, 4], [50, 5], [80, 6], [80, 8], [100, 7], [100, 8]]); return { i: rng(0, ECK_TB.length - 1, 1), d, z }; }),
   text: (p) => `Du fräst mit einem 90°-Eckfräser (HM-Wendeschneidplatten) einen Absatz an die Seite einer Platte. Fräser: ${l(`d = ${p.d} mm`)}, z = ${p.z}. Der Absatz ist nur ${l(`${p.d / 10} mm`)} breit, das ist die Schnittbreite a_e. Werkstoff: ${ECK_TB[p.i].n}. Normale Bedingungen.<br>Skizziere von oben, wie viel vom Fräser im Werkstück steckt. Hol dann v_c und f_z im Tabellenbuch: Schnittdaten beim Eck- und Planfräsen. Für f_z gibt es zwei Spalten.<br>Gesucht: a) v_c, b) f_z für deine Schnittbreite, c) Drehzahl n, d) v_f, e) Um wie viel Prozent dauert es länger, wenn du f_z aus der falschen Spalte nimmst?`,
   asks: (p) => { const w = w48(p); return [
     { k: 'a) v_c', unit: 'm/min', v: w.T.vc, exakt: true, d: 0 },
@@ -185,7 +184,7 @@ const F48: Task = task<P48>({
     `e) ${eq(`${fmt(w.T.schmal)} mm : ${fmt(w.T.breit)} mm = ${fmt(w.T.schmal / w.T.breit, 2)}`)}, also <b>${fmt(w.lang, 0)} % länger</b>`,
     'Bei schmalem Eingriff sind die Späne dünner als f_z. Darum darf der Vorschub je Schneide grösser sein.',
   ]; },
-  loesungsbild: (p) => B.stirn({ d: p.d, ae: p.d / 10, z: p.z, versatz: 0.45 * p.d, dText: `⌀${p.d}`, aeText: `${p.d / 10}`, n: 'n', vf: 'v_f' }),
+  loesungsbild: (p) => A.absatz({ d: p.d, ae: p.d / 10, z: p.z }),
 });
 
 export const ABWECHSLUNG: Task[] = sauber([F45, F46, F47, F48]);
