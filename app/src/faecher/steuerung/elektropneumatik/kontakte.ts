@@ -33,16 +33,16 @@ function gross(s: S, x: number, y: number, k: number, zeichne: (g: S) => void) {
   zeichne(g as unknown as S);
   s.append(g);
 }
-/** Kontakt genau so, wie er angegeben ist (ohne Umschalten). Zahlen etwas höher als im Plan, damit sie den Kontakt nicht berühren. */
+/** Kontakt in Ruhestellung, mit pfeil in Grundstellung betätigt (Doppelpfeil, TB S. 446). Zahlen etwas höher als im Plan, damit sie den Kontakt nicht berühren. */
 function kontakt(s: S, x: number, y: number, art: Art, o: { bet?: Bet; n?: string; nr?: [string, string]; pfeil?: boolean } = {}) {
-  zeichneTeil(s, { t: 'kontakt', n: o.n ?? '', x, y, art, bet: o.bet ?? 'relais', betaetigt: o.pfeil }, { betaetigt: new Set() });
+  zeichneTeil(s, { t: 'kontakt', n: o.n ?? '', x, y, art, bet: o.bet ?? 'relais', betaetigt: o.pfeil }, o.pfeil ? {} : { betaetigt: new Set() });
   o.nr?.forEach((z, i) => T(s, x + 5, i ? y + 62 : y + 6, z, { 'font-size': 16, 'font-weight': 400 }));
 }
 /**
  * Kontakt in Ausgangsstellung betätigt, wie TB S. 446: Ein betätigter Schliesser ist geschlossen und hat das Bild eines Öffners mit Doppelpfeil,
  * ein betätigter Öffner ist offen. Die Art verraten nur die Anschlusszahlen.
  */
-const kontaktBetaetigt = (s: S, x: number, y: number, art: Art, bet: Bet, n: string) => kontakt(s, x, y, art === 's' ? 'o' : 's', { bet, n, nr: NR[art], pfeil: true });
+const kontaktBetaetigt = (s: S, x: number, y: number, art: Art, bet: Bet, n: string) => kontakt(s, x, y, art, { bet, n, nr: NR[art], pfeil: true });
 const NR: Record<Art, [string, string]> = { s: ['3', '4'], o: ['1', '2'] };
 
 /** Wechsler (Umschaltglied) senkrecht, gemeinsamer Anschluss unten bei (x, y + 60). Links oben Öffnerseite 2, rechts oben Schliesserseite 4. */
@@ -86,7 +86,7 @@ const BET_WARUM: Record<Handlung, string> = {
   schalter: 'Das ist ein Schalter: Die Kerbe in der Wirklinie ist die Raste.',
   rolle: 'Der Kreis ist eine Rolle. Ein Maschinenteil fährt darauf.',
   sensor: 'Die Raute ist ein Sensor (Näherungsschalter). Er arbeitet berührungslos.',
-  notaus: 'Das ist ein NOT-AUS: Öffner, gedrückt und mit Raste.',
+  notaus: 'Das ist ein NOT-AUS: Öffner mit Raste. Dazu gehört der Kreis mit Pfeil.',
 };
 const BET_SATZ: Record<Handlung, string[]> = {
   taster: ['Du drückst kurz. Nach dem Loslassen stellt eine Feder den Kontakt zurück.', 'Der Kontakt ist nur geschlossen, solange dein Finger drückt.'],
@@ -229,7 +229,8 @@ const KB_NAMEN = Object.fromEntries(KB_REIHE.map((k) => [k, `–${k}1`])) as Rec
 // ---------- ep9: Magnetventil ----------
 
 interface P9 { bi: boolean; vor: boolean }
-function magnetventil(p: P9, an: boolean): S {
+/** an: Ventil steht in Stellung a. strom: –MB1 hat Strom. Schrägstrich im Magneten wie TB S. 429, 448: aussen unten nach innen oben. */
+function magnetventil(p: P9, an: boolean, strom = an): S {
   const s = blatt(240, `5/2-Magnetventil ${p.bi ? 'mit zwei Magneten' : 'mit Magnet und Rückstellfeder'}`);
   gross(s, 190, 60, 1.4, (g) => {
     const bw = 80, n = 2 * bw;
@@ -238,12 +239,12 @@ function magnetventil(p: P9, an: boolean): S {
       const X = (a: number) => x + d * a, box = (a: number, b: number) => g.append(el('rect', { x: Math.min(X(a), X(b)), y: 22, width: b - a, height: 22, fill: heiss ? '#fdf1e8' : '#fff', ...D }));
       const m = p.vor ? 20 : 0;
       if (p.vor) { box(0, 20); g.append(el('polygon', { points: `${X(18)},24 ${X(18)},42 ${X(4)},33`, fill: '#fff', ...D })); }
-      box(m, m + 26); L(g, X(m + 6), d < 0 ? 44 : 22, X(m + 20), d < 0 ? 22 : 44);
+      box(m, m + 26); L(g, X(m + 20), 44, X(m + 6), 22);
       // Handhilfsbetätigung: Druckstift von Hand
       L(g, x, 8, X(18), 8); L(g, x, 14, X(18), 14); L(g, X(18), 2, X(18), 20);
       T(g, X(p.vor ? 31 : 32), 62, name, { ...MITTE, 'font-size': 16 });
     };
-    seite(0, -1, '–MB1', an);
+    seite(0, -1, '–MB1', strom);
     if (p.bi) seite(n, 1, '–MB2', false);
     const zahl = (x: number, y: number, t: string, ende = false) => T(g, x, y, t, { 'font-size': 15, 'font-weight': 400, ...(ende ? { 'text-anchor': 'end' } : {}) });
     zahl(bw * 1.2 + 4, -4, '4'); zahl(bw * 1.8 + 4, -4, '2'); zahl(bw * 1.2 - 9, 60, '5', true); zahl(bw * 1.5 + 4, 62, '1'); zahl(bw * 1.8 + 9, 60, '3');
@@ -290,9 +291,9 @@ export const meldeleuchten = (erstAus: boolean): PlanDef => {
 type F11 = 'name' | 'pfad' | 'ziffer' | 'kenn';
 const F11_ALLE: F11[] = ['name', 'pfad', 'ziffer', 'kenn'];
 const F11_TEXT: Record<F11, string> = {
-  name: 'Der Kontakt im 3. Pfad heisst –KF3, aber es gibt keine Spule –KF3. Kontakt und Spule tragen den gleichen Namen: –KF1.',
+  name: 'Der Kontakt über dem Magneten –MB1 heisst –KF3, aber es gibt keine Spule –KF3. Kontakt und Spule tragen den gleichen Namen: –KF1.',
   pfad: 'Strompfade zählt man von links nach rechts: 1, 2, 3, 4.',
-  ziffer: 'Der Kontakt im 4. Pfad ist ein Schliesser. Er endet auf 3 und 4, also 13–14.',
+  ziffer: 'Der Kontakt über der Leuchte ist ein Schliesser. Er endet auf 3 und 4, also 13–14.',
   kenn: 'Die Leuchte heisst –PF1. MB ist das Kennzeichen für einen Ventilmagneten.',
 };
 const GRUENDE = ['Kontakt und Spule heissen verschieden', 'Pfade falsch nummeriert', 'Funktionsziffern passen nicht', 'Kennbuchstaben passen nicht', 'An der falschen Schiene'];
@@ -321,12 +322,12 @@ function regelStellen(f: F11[]): TippStelle[] {
     st('p34', 'Nummern der Pfade rechts', x[2], 30, 'Von links nach rechts gezählt: richtig.', 'pfad', x[3]),
     st('z1', 'Zahlen am Taster –SF1', x[0] + 12, 114, '3–4 gehört zum Schliesser: richtig.'),
     st('z2', 'Zahlen am Taster –SF2', x[1] + 12, 114, '1–2 gehört zum Öffner: richtig.'),
-    st('n3', 'Name am Relaiskontakt im 3. Pfad', x[2] - 44, 112, 'Der Kontakt heisst gleich wie seine Spule: richtig.', 'name'),
-    st('z4', 'Zahlen am Relaiskontakt im 4. Pfad', x[3] + 12, 108, '13–14 gehört zum Schliesser: richtig.', 'ziffer'),
-    st('n4', 'Name am Relaiskontakt im 4. Pfad', x[3] - 44, 112, 'Zur Spule –KF2 gehört ein Kontakt –KF2: richtig.'),
-    st('m', 'Name am Verbraucher im 3. Pfad', x[2] - 44, 230, 'MB steht für den Ventilmagneten: richtig.'),
-    st('l', 'Name am Verbraucher im 4. Pfad', x[3] - 44, 230, 'PF steht für die Meldeleuchte: richtig.', 'kenn'),
-    st('r2', 'Name am Verbraucher im 2. Pfad', x[1] - 44, 230, 'KF steht für das Relais: richtig.'),
+    st('n3', 'Name am Kontakt über dem Magneten', x[2] - 44, 112, 'Der Kontakt heisst gleich wie seine Spule: richtig.', 'name'),
+    st('z4', 'Zahlen am Kontakt über der Leuchte', x[3] + 12, 108, '13–14 gehört zum Schliesser: richtig.', 'ziffer'),
+    st('n4', 'Name am Kontakt über der Leuchte', x[3] - 44, 112, 'Zur Spule –KF2 gehört ein Kontakt –KF2: richtig.'),
+    st('m', 'Name am Magneten', x[2] - 44, 230, 'MB steht für den Ventilmagneten: richtig.'),
+    st('l', 'Name an der Leuchte', x[3] - 44, 230, 'PF steht für die Meldeleuchte: richtig.', 'kenn'),
+    st('r2', 'Name an der Spule unter –SF2', x[1] - 44, 230, 'KF steht für das Relais: richtig.'),
   ];
 }
 
@@ -387,7 +388,7 @@ export const AUFGABEN: Task[] = [
     title: 'Vier Kontakte unterscheiden',
     gen: () => ({ r: mischen(['s', 'o', 'w', 'z'] as const) }),
     draw: (p) => kontaktReihe(p.r, false),
-    text: () => 'An einer Stanze schalten Relais verschiedene Stromkreise. Im Plan findest du die Kontakte A bis D. Alle sind in <b>Ruhestellung</b> gezeichnet: Das Relais hat keinen Strom. Welches Zeichen passt?',
+    text: () => 'An einer Stanze schalten Relais verschiedene Stromkreise. Im Plan findest du die Kontakte A bis D. Alle sind in <b>Ruhestellung</b> gezeichnet: Das Relais hat keinen Strom. Welches Zeichen passt? Jedes Zeichen kommt <b>genau einmal</b> vor.',
     asks: (p) => {
       const f = (k: string, r: K4) => zeichen(k, p.r.indexOf(r), (i) => K4_WARUM[p.r[i]]);
       return [
@@ -482,7 +483,7 @@ export const AUFGABEN: Task[] = [
       const richtig = p.frage.flatMap((i) => zahlen(i, p.arten[i], p.zeit));
       return out.filter((f, k) => f.v !== richtig[f.ask] && !out.slice(0, k).some((g) => g.ask === f.ask && g.v === f.v));
     },
-    tipps: (p) => ['Der wievielte Kontakt von links ist es? Und ist er in Ruhe offen oder geschlossen?', p.zeit ? 'Verzögerte Kontakte: Öffner 5–6, Schliesser 7–8.' : 'Normale Kontakte: Öffner 1–2, Schliesser 3–4.', 'Beispiel: 2. Kontakt, Schliesser, nicht verzögert → 23 oben, 24 unten.'],
+    tipps: (p) => ['Der wievielte Kontakt von links ist es? Und ist er in Ruhe offen oder geschlossen?', p.zeit ? 'Verzögerte Kontakte: Öffner 5–6, Schliesser 7–8.' : 'Normale Kontakte: Öffner 1–2, Schliesser 3–4.', 'Beispiel: 9. Kontakt, Schliesser, nicht verzögert → 93 oben, 94 unten.'],
     loesung: (p) => [
       ...p.frage.map((i, q) => { const a = p.arten[i], z = zahlen(i, a, p.zeit); return `${q ? 'c, d' : 'a, b'}) ${i + 1}. Kontakt → Ordnungsziffer ${i + 1}. ${a === 's' ? 'Schliesser' : 'Öffner'}${p.zeit ? ', verzögert' : ''} → Funktionsziffern ${ZIFFER(a, p.zeit)}. Zusammen: <b>${z[0]}\u2060–\u2060${z[1]}</b>.`; }),
       `e) ${zahlen(p.ord - 1, p.lese, !p.zeit).join('–')}: vorne ${p.ord} = ${p.ord}. Kontakt, hinten ${ZIFFER(p.lese, !p.zeit)} = ${p.lese === 's' ? 'Schliesser' : 'Öffner'}, ${p.zeit ? 'nicht verzögert' : 'verzögert'}.`,
@@ -495,11 +496,11 @@ export const AUFGABEN: Task[] = [
     title: 'Warum nicht direkt schalten?',
     gen: () => ({ m: { was: pick(['Absaugung', 'Kühlmittelpumpe']), laeuft: Math.random() < 0.5 } }),
     draw: () => zweiKreise({ motor: '–MA1' }),
-    text: (p) => `Eine Bedienperson schaltet mit dem 24-V-Taster –SF1 die <b>${p.m.was}</b> –MA1 ein. Der Motor braucht 230 V. Dazwischen liegt das Relais –KF1. <b>Warnung:</b> Den 230-V-Teil darf nur eine Elektrofachperson anschliessen.`,
+    text: (p) => `Eine Bedienperson schaltet mit dem 24-V-Taster –SF1 die <b>${p.m.was}</b> –MA1 ein. Der Motor läuft nur, solange der Taster gedrückt ist. Er braucht 230 V. Dazwischen liegt das Relais –KF1. <b>Warnung:</b> Den 230-V-Teil darf nur eine Elektrofachperson anschliessen.`,
     asks: (p) => [
       wahl('a) Was verbindet die beiden Stromkreise?', 'Nur das Magnetfeld der Spule',
         ['Eine Leitung von A2 nach 13', 'Zwischen Spule und Kontakt gibt es keine leitende Verbindung.'], ['Der gemeinsame 0-V-Leiter', '0 V gehört zum Steuerstromkreis, N zum Hauptstromkreis. Sie sind getrennt.'], ['Der Taster und der Kontakt', 'Der Taster liegt nur im Steuerstromkreis.']),
-      wahl('b) Welcher Strom fliesst durch –SF1?', 'Nur der kleine Strom der Spule',
+      wahl('b) Der Taster ist gedrückt. Welcher Strom fliesst durch –SF1?', 'Nur der kleine Strom der Spule',
         ['Nur der grosse Strom des Motors', 'Der Motorstrom fliesst durch den Relaiskontakt 13–14, nicht durch den Taster.'], ['Spulenstrom plus Motorstrom', 'Die Stromkreise sind getrennt. Der Motorstrom kommt nicht zum Taster.'], ['Gar kein Strom, nur Spannung', 'Ohne Strom hat die Spule kein Magnetfeld. Das Relais zieht nicht an.']),
       wahl(`c) Eine 24-V-Leuchte soll brennen, solange der Motor ${p.m.laeuft ? 'läuft' : 'steht'}. Geht das mit –KF1?`, p.m.laeuft ? 'Ja, mit einem Schliesser 23–24' : 'Ja, mit einem Öffner 21–22',
         p.m.laeuft ? ['Ja, mit einem Öffner 21–22', 'Der Öffner ist offen, wenn das Relais angezogen hat. Dann läuft der Motor, aber die Leuchte ist aus.'] : ['Ja, mit einem Schliesser 23–24', 'Der Schliesser ist offen, wenn der Motor steht. Die Leuchte wäre dann aus.'],
@@ -524,9 +525,10 @@ export const AUFGABEN: Task[] = [
         const kand: [string, string][] = [
           [pfadText(eintraege(p, r, g)), `Das wäre die Spalte für die ${g === 's' ? 'Schliesser' : 'Öffner'}.`],
           [pfadText(eintraege(p, r === 1 ? 2 : 1, a)), `Diese Kontakte gehören zu –KF${r === 1 ? 2 : 1}. Schau auf den Namen am Kontakt.`],
-          [String(r), `Im Strompfad ${r} liegt die Spule selbst, kein Kontakt.`], ['3 und 4', 'Prüfe Name und Art der Kontakte in beiden Pfaden.'], ['4 und 5', 'Prüfe Name und Art der Kontakte in beiden Pfaden.'],
+          // immer auch ein Paar, sonst verrät die Länge die Antwort
+          [gut === '3 und 5' ? '3 und 4' : '3 und 5', 'Prüfe Name und Art der Kontakte in beiden Pfaden.'], [String(r), `Im Strompfad ${r} liegt die Spule von –KF${r}, kein Kontakt dieses Relais.`],
         ];
-        const f = kand.filter((x, i) => x[0] !== gut && kand.findIndex((y) => y[0] === x[0]) === i).slice(0, 3);
+        const f = kand.filter((x, i) => x[0] !== gut && kand.findIndex((y) => y[0] === x[0]) === i);
         return wahl(k, gut, ...f);
       };
       const ab = p.seite === 'o', n = p.fremd;
@@ -546,7 +548,7 @@ export const AUFGABEN: Task[] = [
   }),
 
   task<{ b: Record<Kb, string>; frage: Kb[] }>({
-    id: 'ep8', karte: 'kontakte', stufe: 1, familie: 'bild', src: 'nach Tabellenbuch Metall S. 448',
+    id: 'ep8', karte: 'kontakte', stufe: 1, familie: 'bild', src: 'nach Tabellenbuch Metall S. 432 und 448',
     title: 'Kabel richtig anschreiben',
     gen: () => {
       const b = Object.fromEntries(mischen(KB_REIHE).map((k, i) => [k, 'abcdefg'[i]])) as Record<Kb, string>;
@@ -566,7 +568,7 @@ export const AUFGABEN: Task[] = [
     title: 'Magnetventil: Der Strom fällt aus',
     gen: () => ({ bi: Math.random() < 0.5, vor: Math.random() < 0.6 }),
     draw: (p) => magnetventil(p, true),
-    text: () => 'Dieses Magnetventil steuert den Spannzylinder einer Bohrvorrichtung. Anschluss 4 führt zur Kolbenseite. <b>–MB1 hat gerade Strom</b>, das Ventil steht in Stellung a, der Zylinder ist ausgefahren und spannt. Jetzt fällt im Stromlaufplan die Spannung aus. Die Druckluft bleibt da.',
+    text: () => 'Dieses Magnetventil steuert den Spannzylinder einer Bohrvorrichtung. Anschluss 4 führt zur Kolbenseite. <b>–MB1 hat gerade Strom</b>, das Ventil steht in Stellung a (orange), der Zylinder ist ausgefahren und spannt. Jetzt fällt im Stromlaufplan die Spannung aus. Die Druckluft bleibt da.',
     asks: (p) => [
       wahl('a) Was macht der Zylinder?', p.bi ? 'Er bleibt ausgefahren, das Ventil bleibt in Stellung a' : 'Er fährt ein, die Feder schaltet das Ventil in Stellung b',
         p.bi ? ['Er fährt ein, das Ventil geht in Stellung b', 'Dieses Ventil hat keine Rückstellfeder. Ohne Signal an –MB2 schaltet es nicht zurück.'] : ['Er bleibt ausgefahren, das Ventil bleibt in Stellung a', 'Rechts sitzt eine Feder. Ohne Strom drückt sie das Ventil sofort zurück.'],
@@ -574,7 +576,7 @@ export const AUFGABEN: Task[] = [
       wahl('b) Wie heisst dieses Schaltverhalten?', p.bi ? 'bistabil (Impulsventil)' : 'monostabil (mit Grundstellung)',
         p.bi ? ['monostabil (mit Grundstellung)', 'Monostabil heisst: nur eine Stellung bleibt ohne Signal. Hier bleiben beide.'] : ['bistabil (Impulsventil)', 'Bistabil heisst: Beide Stellungen bleiben ohne Signal. Dazu braucht es zwei Magnete.'],
         ['selbsthaltend (mit Haltekontakt)', 'Selbsthaltung ist eine Schaltung mit Relais, keine Eigenschaft des Ventils.']),
-      wahl('c) Was bewegt den Kolben in diesem Ventil?', p.vor ? 'Druckluft, die der Magnet freigibt' : 'Der Anker des Magneten direkt',
+      wahl('c) –MB1 bekommt Strom. Was bewegt den Ventilkolben?', p.vor ? 'Druckluft, die der Magnet freigibt' : 'Der Anker des Magneten direkt',
         p.vor ? ['Der Anker des Magneten direkt', 'Neben dem Magneten ist ein Dreieck gezeichnet. Das ist die Vorsteuerung mit Druckluft.'] : ['Druckluft, die der Magnet freigibt', 'Dafür müsste neben dem Magneten ein Dreieck stehen (Vorsteuerung).'],
         ['Die Druckluft aus dem Zylinder', 'Die Abluft aus dem Zylinder strömt ins Freie. Sie schaltet nichts.']),
       wahl('d) Links oben sitzt eine Handhilfsbetätigung. Wozu?', 'Ventil beim Einrichten ohne Strom schalten',
@@ -582,12 +584,12 @@ export const AUFGABEN: Task[] = [
     ],
     tipps: (p) => ['Was ist auf der rechten Seite des Ventils: eine Feder oder ein zweiter Magnet?', 'Feder = eine feste Grundstellung. Zwei Magnete = das Ventil merkt sich die letzte Stellung.', p.vor ? 'Das Dreieck neben dem Magneten steht für Druckluft.' : 'Direkt am Ventil sitzt nur der Magnet, kein Dreieck.'],
     loesung: (p) => [
-      p.bi ? 'a) Kein Magnet hat Strom und es gibt keine Feder. Das Ventil bleibt in Stellung a, der Zylinder spannt weiter.' : 'a) Ohne Strom drückt die Feder das Ventil in Stellung b. Druckluft kommt auf Anschluss 2, der Zylinder fährt ein. Das Werkstück ist nicht mehr gespannt.',
+      p.bi ? 'a) Kein Magnet hat Strom und es gibt keine Feder. Das Ventil bleibt in Stellung a, der Zylinder spannt weiter.' : 'a) Ohne Strom drückt die Feder das Ventil in Stellung b. Druckluft kommt auf Anschluss 2, der Zylinder fährt ein. <b>Warnung:</b> Das Werkstück ist dann nicht mehr gespannt.',
       p.bi ? 'b) Beide Stellungen bleiben ohne Signal: bistabil. Ein kurzer Impuls an –MB2 schaltet zurück.' : 'b) Nur eine Stellung bleibt ohne Signal: monostabil.',
       p.vor ? 'c) Magnet mit Dreieck = vorgesteuert. Der kleine Magnet öffnet ein Vorsteuerventil, die Druckluft bewegt den Kolben. Vorteil: kleine Spule, wenig Strom. Ohne Druckluft schaltet es aber nicht.' : 'c) Magnet ohne Dreieck = direkt gesteuert. Der Anker bewegt den Kolben selbst. Das braucht eine stärkere Spule.',
       'd) Mit der Handhilfsbetätigung schaltest du das Ventil beim Einrichten ohne Strom. <b>Warnung:</b> Der Zylinder bewegt sich dabei sofort.',
     ],
-    loesungsbild: (p) => magnetventil(p, p.bi),
+    loesungsbild: (p) => magnetventil(p, p.bi, false),
   }),
 
   task<{ erstAus: boolean }>({
@@ -616,18 +618,18 @@ export const AUFGABEN: Task[] = [
   }),
 
   task<Record<string, never>>({
-    id: 'ep12', karte: 'kontakte', stufe: 3, familie: 'waswaere', src: 'nach Tabellenbuch Metall S. 446–447',
+    id: 'ep12', karte: 'kontakte', stufe: 3, familie: 'waswaere', src: 'nach Fachkunde Metall S. 619',
     title: 'Hubtisch: Was, wenn ein Draht bricht?',
     gen: () => ({}),
     draw: () => entwuerfe(),
-    text: () => 'Ein Hubtisch fährt nach oben, <b>solange du –SF1 drückst</b>. Oben fährt er auf den Rollen-Endschalter –BG1. Dann muss er halten, auch wenn du weiter drückst. Das Relais –KF1 schaltet das Schütz –QA1 des Hubmotors. Es gibt zwei Entwürfe. Beide funktionieren, solange alles ganz ist. Jetzt <b>bricht der Draht beim ×</b>.',
+    text: () => 'Ein Hubtisch fährt nach oben, <b>solange du –SF1 drückst</b>. Lässt du los, hält er. Oben fährt er auf den Rollen-Endschalter –BG1. Dann muss er halten, auch wenn du weiter drückst. Das Relais –KF1 schaltet das Schütz –QA1 des Hubmotors. Das Senken ist nicht gezeichnet. Es gibt zwei Entwürfe. Beide funktionieren, solange alles ganz ist. Jetzt <b>bricht der Draht beim ×</b>.',
     asks: () => [
       wahl('a) Der Draht ist gebrochen, du drückst –SF1. In welchem Entwurf fährt der Tisch über die Endlage hinaus?', 'Nur in Entwurf B',
         ['Nur in Entwurf A', 'In A liegt der Bruch im Strompfad von –KF1. Das Relais fällt ab, der Tisch hält.'], ['In beiden Entwürfen', 'In A liegt der Bruch im Strompfad von –KF1. Das Relais fällt ab, der Tisch hält.'], ['In keinem Entwurf', 'In B zieht –KF2 nie mehr an. Sein Öffner bleibt zu, der Motor läuft weiter.']),
       { ...schaltplan(hubtisch), k: 'b) Sicheren Plan bauen: Kontakt wählen und verbinden' },
     ],
     tipps: () => ['Ein gebrochener Draht wirkt wie ein offener Kontakt. Fliesst dann noch Strom durch –KF1?', 'In Entwurf B muss –KF2 anziehen, damit der Tisch hält. Kann es das noch?', 'Sicher ist: Fehlt der Strom, hält die Maschine. Darum liegt ein Öffner in Reihe zum Taster.'],
-    loesung: () => ['a) Entwurf A: Der Bruch unterbricht den Strom zu –KF1. Das Relais fällt ab, der Tisch hält. Der Fehler fällt sofort auf.', 'Entwurf B: –KF2 bekommt keinen Strom mehr und zieht nie an. Sein Öffner bleibt geschlossen. Der Tisch fährt in den Anschlag. <b>Warnung:</b> Niemand merkt den Fehler vorher.', 'b) –BG1 als Öffner in Reihe zu –SF1 und –KF1.', 'Der Schliesser 13–14 von –KF1 schaltet das Schütz –QA1. Regel: Abschalten immer mit einem Öffner, das ist drahtbruchsicher.'],
+    loesung: () => ['a) Entwurf A: Der Bruch unterbricht den Strom zu –KF1. Das Relais fällt ab oder zieht gar nicht an, der Tisch steht. Du merkst den Fehler sofort.', 'Entwurf B: –KF2 bekommt keinen Strom mehr und zieht nie an. Sein Öffner bleibt geschlossen. <b>Warnung:</b> Der Tisch fährt in den Anschlag, und niemand merkt den Fehler vorher.', 'b) –BG1 als Öffner in Reihe zu –SF1 und –KF1.', 'Der Schliesser 13–14 von –KF1 schaltet das Schütz –QA1. Regel: Abschalten immer mit einem Öffner, das ist drahtbruchsicher.'],
     loesungsbild: () => zustandsbild(hubtisch, [{ druecke: ['–SF1'] }], { titel: '–SF1 gedrückt, Tisch noch nicht oben: orange = an 24 V' }),
   }),
 ];

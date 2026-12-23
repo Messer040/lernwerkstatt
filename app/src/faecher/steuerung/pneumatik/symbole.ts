@@ -99,7 +99,7 @@ export function antrieb(s: S, x: number, y: number, dir: 1 | -1, art: Antrieb, f
     case 'stoessel': stange(16); pfad(s, `M${X(16)},${y - 3} A3,3 0 0 ${dir > 0 ? 1 : 0} ${X(16)},${y + 3}`, { stroke: f }); return null;
     case 'rolle': stange(14); kreis(s, X(21), y, 7, { stroke: f }); s.append(el('circle', { cx: X(21), cy: y, r: 2, fill: f })); return null;
     case 'rollhebel': stange(10); L(s, X(10), y, X(24), y - 14, f, 4); L(s, X(10), y, X(24), y - 14, '#fff', 1.2); kreis(s, X(27), y - 17, 6, { stroke: f }); s.append(el('circle', { cx: X(27), cy: y - 17, r: 1.8, fill: f })); return null;
-    case 'magnet': rect(s, Math.min(x, X(20)), y - 10, 20, 20, { stroke: f }); L(s, X(4), y + 10, X(16), y - 10, f); return null;
+    case 'magnet': rect(s, Math.min(x, X(20)), y - 10, 20, 20, { stroke: f }); L(s, X(16), y + 10, X(4), y - 10, f); return null; // Strich oben innen, unten aussen (TB S. 429, 450)
     case 'pneu': dreieck(s, X(2), y, dir > 0 ? -1 : 1, 0, 8, '#fff', f); L(s, X(12), y, X(30), y, f, 2, STRICH); return [X(30), y];
   }
 }
