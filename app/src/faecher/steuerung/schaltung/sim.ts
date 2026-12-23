@@ -143,6 +143,11 @@ export class Anlage {
       const steht = (k: string) => { if (luft.has(k)) this.steuer.add(k); else if (ent.has(k)) this.steuer.delete(k); return this.steuer.has(k); };
       const ventil = new Map(z.ventil);
       let leck: string | undefined;
+      // Druck von hinten auf den Ausgang: Wechsel- und Zweidruckventil lassen ihn zum drucklosen Eingang hinaus
+      for (const t of this.teile) if (t.t === 'kh') {
+        const id = t.id ?? t.n, ein = [`${id}.l`, `${id}.r`], leer = ein.filter((k) => !luft.has(k));
+        if (luft.has(`${id}.a`) && (t.art === 'und' || leer.length === 2) && leer.some((k) => ent.has(k))) leck ??= `Luftverlust: Druckluft strömt rückwärts durch ${t.n} ins Freie.`;
+      }
       for (const t of this.teile) if (t.t === 'ventil') {
         const id = t.id ?? t.n;
         if ([3, 5, 7].some((k) => luft.has(`${id}.${k}`))) leck ??= `Luftverlust: Druckluft strömt über ${t.n} direkt ins Freie.`;
@@ -239,6 +244,16 @@ export const grundstellung = (teile: Teil[], leitungen: Leitung[], faelle: Fall[
   const a = new Anlage(teile, leitungen, f.start), l = a.laufe();
   return l.stoerung ? {} : l.dauernd ? { '': -1 } : { ...Object.fromEntries(a.z.zyl), ...Object.fromEntries(teile.flatMap((t) => (t.t === 'last' && t.art === 'leuchte' ? [[t.n, a.z.last.has(t.n) ? 1 : 0]] : []))) };
 });
+/** Kurzschluss oder Luftverlust beim Halten und Loslassen: jede Taste einzeln, dann alle zusammen. Ein Eintrag pro Versuch. */
+export const stoerungen = (teile: Teil[], leitungen: Leitung[], faelle: Fall[]): { text: string; st?: string }[] => {
+  const tasten = [...new Set(faelle.flatMap((f) => f.schritte.flatMap((s) => [...(s.druecke ?? []), ...(s.tippe ?? [])])))];
+  return [...tasten.map((n) => [n]), tasten].map((d) => {
+    const a = new Anlage(teile, leitungen);
+    a.laufe();
+    const halt = a.schritt({ druecke: d }).stoerung;
+    return halt ? { text: tun({ druecke: d }), st: halt } : { text: tun({ los: d }), st: a.schritt({ los: d }).stoerung };
+  });
+};
 /** Spielt alle Fälle durch und beschreibt jeden Schritt in einem Satz. ruhe: Grundstellung der Musterlösung, sie muss auch stimmen. */
 export function probelauf(teile: Teil[], leitungen: Leitung[], faelle: Fall[], ruhe?: Record<string, number>[]): Probelauf {
   const zeilen: Probelauf['zeilen'] = [];

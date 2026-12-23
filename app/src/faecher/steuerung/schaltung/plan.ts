@@ -4,7 +4,7 @@ import type { Klemme, Leitung, Platz, SchaltplanAsk } from '../../../core/types'
 import { fuehre, gestrichelt, netze } from '../../../core/schaltplan';
 import { zeichneLeitungen } from '../../../core/ui/schaltplan';
 import { C } from '../../../core/draw/svg';
-import { Anlage, grundstellung, probelauf, type Fall, type Schritt } from './sim';
+import { Anlage, grundstellung, probelauf, stoerungen, type Fall, type Schritt } from './sim';
 import { flaechen, klemmenVon, leererPlatz, zeichneTeil, type Bildzustand, type Teil } from './teile';
 
 type Aenderung = Partial<Record<string, unknown>>;
@@ -65,7 +65,7 @@ export function schaltplan(d: PlanDef): SchaltplanAsk {
   [...fest, ...soll].flat().forEach((i) => { if (!ids.has(i)) throw new Error(`Anschluss «${i}» gibt es nicht. Vorhanden: ${[...ids].join(', ')}`); });
   steuerleitungen(d, klemmen, [...fest, ...soll]);
   const plaetze: Platz[] = (d.plaetze ?? []).map((p) => ({ id: p.teil, name: p.name, warum: p.warum, richtig: [p.richtig].flat(), optionen: p.optionen.map(({ id, label, msg }) => ({ id, label, msg })) }));
-  let ruhe: ReturnType<typeof grundstellung> | undefined;
+  let ruhe: ReturnType<typeof grundstellung> | undefined, gut: boolean[] | undefined;
   const a: SchaltplanAsk = {
     kind: 'schaltplan', k: d.k ?? 'Leitungen verbinden', klemmen, sperr, weich, fest, soll, punkte: d.punkte,
     warum: d.soll.map((x) => (typeof x === 'string' ? '' : x[1])),
@@ -77,7 +77,15 @@ export function schaltplan(d: PlanDef): SchaltplanAsk {
       d.teile.forEach((t, i) => (plaetze.some((p) => p.id === idVon(t)) && !wahl[idVon(t)] ? leererPlatz(s, t) : zeichneTeil(s, teile[i])));
       return s;
     },
-    probe: (leitungen, wahl) => probelauf(eingesetzt(d, wahl), leitungen, d.faelle, (ruhe ??= grundstellung(eingesetzt(d, richtigeWahl(d)), [...fest, ...soll], d.faelle))),
+    probe: (leitungen, wahl) => {
+      const teile = eingesetzt(d, wahl), muster: [Teil[], Leitung[], Fall[]] = [eingesetzt(d, richtigeWahl(d)), [...fest, ...soll], d.faelle];
+      const r = probelauf(teile, leitungen, d.faelle, (ruhe ??= grundstellung(...muster)));
+      if (!r.ok) return r;
+      // Kurzschluss oder Luftverlust, den die Fälle nicht zeigen (z. B. nur beim Halten), ist immer ein Fehler
+      gut ??= stoerungen(...muster).map((x) => !x.st);
+      const x = stoerungen(teile, leitungen, d.faelle).find((y, k) => y.st && gut![k]);
+      return x ? { ok: false, zeilen: [...r.zeilen, { text: `${x.text}. ${x.st}`, ok: false }] } : r;
+    },
   };
   return a;
 }

@@ -82,6 +82,13 @@ describe('Schaltplan-Simulation: Pneumatik', () => {
       p.tu({ los: [y] }); expect(p.z()).toBe(0);
     }
   });
+  it('Druck von hinten auf den Ausgang der Verknüpfung: Luft entweicht rückwärts', () => {
+    for (const art of ['und', 'oder'] as const) {
+      const p = start([quelle, zyl(), stell('feder'), { t: 'kh', n: 'K', ...P0, art }, taste('S1'), taste('S2')], [...HAUPT, 'P > S1.1', 'P > S2.1', 'S1.2 > K.l', 'S2.2 > K.r', 'K.a > Q.L', 'Z.A > Q.L']);
+      expect(p.tu({ druecke: ['S1', 'S2'] }).stoerung).toBeUndefined();
+      expect(p.tu({ los: ['S1', 'S2'] }).stoerung).toContain('rückwärts durch K');
+    }
+  });
   it('Impulsventil: speichert, bei 14 und 12 zusammen bleibt es stehen', () => {
     const p = start([quelle, zyl(), stell('pneu'), taste('S1'), taste('S2')], [...HAUPT, 'P > S1.1', 'P > S2.1', 'S1.2 > Q.L', 'S2.2 > Q.R']);
     p.tu({ tippe: ['S1'] }); expect(p.z()).toBe(1);
@@ -211,6 +218,16 @@ describe('Schaltplan: Probelauf', () => {
     const r = a.probe!([...a.soll, leitung('S1.o > S1.u')], {});
     expect(r.ok).toBe(false);
     expect(r.zeilen[0].text).toContain('Grundstellung');
+  });
+  it('Kurzschluss beim Halten fällt auf, auch wenn die Fälle ihn nicht zeigen', () => {
+    const t: Teil[] = [netz, kon('S1'), kon('S2'), last('H', 'leuchte')];
+    const d: PlanDef = { hoehe: 100, teile: t, soll: ['+ > S1.o', 'S1.u > H.o', 'H.u > -', 'S2.o > S1.u', 'S2.u > H.o'], faelle: [{ schritte: [{ druecke: ['S1'], dann: { H: 1 } }] }, { schritte: [{ druecke: ['S2'], dann: { H: 0 } }] }] };
+    const a = schaltplan(d);
+    expect(a.probe!(a.soll, {}).ok).toBe(true);
+    // S2 liegt zwischen 24 V und 0 V, wenn beide gehalten werden
+    const r = a.probe!(L('+ > S1.o', 'S1.u > H.o', 'H.u > -', 'S2.o > S1.u', 'S2.u > -'), {});
+    expect(r.ok).toBe(false);
+    expect(r.zeilen[r.zeilen.length - 1].text).toContain('S1 und S2 gedrückt. Kurzschluss');
   });
 });
 
