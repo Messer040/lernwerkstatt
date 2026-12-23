@@ -260,12 +260,12 @@ export const kurbeltrieb = (o: { hub?: boolean; dreh?: boolean; zapfen?: boolean
   line(s, mx, my, kx, ky, { stroke: RAND, 'stroke-width': 30, 'stroke-linecap': 'round' }); line(s, mx, my, kx, ky, { stroke: STAHL, 'stroke-width': 26, 'stroke-linecap': 'round' });
   for (const [x, y] of [[mx, my], [kx, ky], [px, my]]) s.append(el('circle', { cx: x, cy: y, r: 9, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
   if (o.zapfen) s.append(el('circle', { cx: kx, cy: ky, r: 18, fill: 'none', stroke: '#e0b400', 'stroke-width': 5 }));
-  if (o.hub) line(s, 96, 206, 210, 206, { stroke: C.V, 'stroke-width': 4, 'marker-end': ref(s, 'V') });
+  if (o.hub) for (const x of [84, 204]) line(s, 144, 206, x, 206, { stroke: C.V, 'stroke-width': 4, 'marker-end': ref(s, 'V') });
   if (o.dreh) drehsinn(s, mx, my, r + 28, true, 0, 110);
   mitte(s, 138, my - 58, 'Kolben'); mitte(s, 318, my - 58, 'Pleuel'); mitte(s, 460, 222, 'Kurbel');
 });
 /** Nocke schliesst und öffnet ein Ventil. */
-export const nocken = (offen = true): Bild => bild(262, 'Nocke und Ventil', (s) => {
+export const nocken = (offen = true): Bild => bild(290, 'Nocke und Ventil', (s) => {
   [0, 1].slice(0, offen ? 2 : 1).forEach((i) => {
     const cx = offen ? 180 + i * 280 : 320, cy = 66, k = i ? 1 : -1, hub = i ? 26 : 0;
     // Grundkreis 30, Spitze 56 vom Drehpunkt
@@ -274,7 +274,7 @@ export const nocken = (offen = true): Bild => bild(262, 'Nocke und Ventil', (s) 
     const y = cy + 30 + hub;
     rect(s, cx - 22, y, 44, 12, '#e6c79a', 2); rect(s, cx - 5, y + 12, 10, 96, '#e6c79a'); s.append(el('path', { d: `M${cx - 5},${y + 100} L${cx - 34},${y + 118} L${cx + 34},${y + 118} L${cx + 5},${y + 100} Z`, fill: '#e6c79a', stroke: RAND, 'stroke-width': 1.6 }));
     for (const v of [-1, 1]) s.append(el('path', { d: `M${cx + v * 26},${cy + 128} L${cx + v * 40},${cy + 148} L${cx + v * 110},${cy + 148} L${cx + v * 110},${cy + 128} Z`, fill: '#c9ced6', stroke: '#777', 'stroke-width': 1.4 }));
-    mitte(s, cx, 252, i ? 'Nocke drückt: offen' : 'Ventil zu');
+    mitte(s, cx, 280, i ? 'Nocke drückt: offen' : 'Ventil zu');
   });
 });
 /** Zahnrad auf Keilwelle, längs verschiebbar. */
@@ -399,4 +399,13 @@ export const bolzenTeil = Object.assign((b: Bild, a: MW.BolzenArt): Bild => feld
     const b: Bild = [zapfwelle(), (() => drehmaschine()) as Bild, (() => B.gelenkwelle({ teleskop: true })) as Bild, getriebewelle()][i];
     return an ? [feld(b, [148, 108, 96, 66]), feld(b, [100, 86, 114, 60]), ring(ring(b, 150, 83, 26), 470, 160, 26), feld(b, [98, 142, 424, 32])][i] : b;
   },
+});
+
+/** Torsionsspannung in der Vollwelle: 0 in der Mitte, grösste am Rand. */
+export const tauVoll = (): Bild => bild(222, 'Torsionsspannung in der Vollwelle', (s) => {
+  const cx = 210, cy = 112, r = 84, ax = cx + r + 24;
+  s.append(el('circle', { cx, cy, r, fill: STAHL, stroke: RAND, 'stroke-width': 1.8 })); mittellinie(s, cx - r - 10, cy, cx + r + 10, cy); mittellinie(s, cx, cy - r - 10, cx, cy + r + 10);
+  line(s, ax, cy - r, ax, cy + r, { 'stroke-width': 1.4 });
+  for (const v of [-1, 1]) { s.append(el('polygon', { points: `${ax},${cy} ${ax},${cy + v * r} ${ax + 80},${cy + v * r}`, fill: 'rgba(194,24,91,.18)', stroke: C.F, 'stroke-width': 2 })); line(s, cx, cy + v * r, ax, cy + v * r, { stroke: C.GRAU, 'stroke-dasharray': '4 4' }); }
+  mitte(s, ax + 92, cy - r + 14, 'τ_t am Rand', { fill: C.F, 'text-anchor': 'start' }); mitte(s, ax + 26, cy + 7, '0 in der Mitte', { 'text-anchor': 'start', fill: C.GRAU });
 });
