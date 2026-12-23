@@ -2,7 +2,7 @@
 // Strombegrenzung, geregeltes Netzgerät als Blockschaltbild, einfaches Steckernetzteil. Eigene Situationen und Bilder.
 // Nachgerechnet in tests/elektro-lehrgang-buch.test.ts.
 import { task, type Task } from '../../../core/types';
-import { eq, f, l } from '../../../core/text';
+import { eq, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { ord, sauber, W } from '../../maschinen/hilfe';
 import { versuchsTabelle } from '../grundgroessen/bilder';
@@ -37,9 +37,9 @@ const AL20: Task = task({
   tipps: () => ['Schalter zu: Der Spannungsmesser liegt auch am Widerstand R. Daraus bekommst du den Strom.', 'I = U : R. Verlorene Spannung = U_0 − U.', 'R_i = (U_0 − U) : I. Alte Batterie: grosses R_i.'],
   loesung: (p) => { const [u, v] = p.tausch ? [p.Ub, p.Ua] : [p.Ua, p.Ub], a = innen(p.U0, u, p.R), b = innen(p.U0, v, p.R); return [
     `Formel ohne Zahlen: ${eq('I = U : R')}, ${eq('R_i = (U_0 − U) : I')}`,
-    `a) ${eq(`${f('I')} = ${V(u)} : ${O(p.R)} = ${f(A(a.I, 3))}`)}`,
+    `a) ${eq(`${m('I')} = ${V(u)} : ${O(p.R)} = ${m(A(a.I, 3))}`)}`,
     `b) ${eq(`R_i = (${fmt(p.U0)} − ${fmt(u)}) V : ${A(a.I, 3)} = ${Oi(a.Ri)}`)}`,
-    `c) ${eq(`${f('I')} = ${V(v)} : ${O(p.R)} = ${f(A(b.I, 3))}`)}, ${eq(`R_i = (${fmt(p.U0)} − ${fmt(v)}) V : ${A(b.I, 3)} = ${Oi(b.Ri)}`)}`,
+    `c) ${eq(`${m('I')} = ${V(v)} : ${O(p.R)} = ${m(A(b.I, 3))}`)}, ${eq(`R_i = (${fmt(p.U0)} − ${fmt(v)}) V : ${A(b.I, 3)} = ${Oi(b.Ri)}`)}`,
     `d) Batterie ${p.tausch ? 'A' : 'B'} ist alt. Beim Altern wächst der Innenwiderstand.`,
     'e) Bei offenem Schalter ist I = 0. Dann ist auch I · R_i = 0, und beide zeigen die volle Leerlaufspannung.',
   ]; },
@@ -54,7 +54,7 @@ const AL21: Task = task({
   id: 'al21', karte: 'quelle', stufe: 2, familie: 'bild', title: 'Netzgerät mit Strombegrenzung', src: `${AL}68 (Kennlinie des geregelten Netzgeräts; Strombegrenzung und Werte eigen)`,
   gen: () => { const [U, Im, Ra, Rb] = pick([[12, 0.5, 40, 10], [24, 1, 40, 12], [12, 1, 20, 6], [5, 0.5, 20, 4], [24, 2, 16, 6], [10, 0.5, 25, 8]]); return { U, Im, Ra, Rb, o: ord(3) }; },
   draw: (p) => begrenzung(p.U, p.Im),
-  text: (p) => `Am Labornetzgerät stellst du ${l('U = ' + V(p.U))} und eine Strombegrenzung von ${f(A(p.Im))} ein. Das Bild zeigt die Kennlinie. a) Welcher Strom fliesst durch R = ${O(p.Ra)}? b) Du nimmst R = ${O(p.Rb)}. Welche Spannung zeigt das Netzgerät jetzt an? c) Wie gross muss R mindestens sein, damit die eingestellte Spannung bleibt? d) Zwei Kabel berühren sich: Kurzschluss. Was zeigt das Netzgerät?`,
+  text: (p) => `Am Labornetzgerät stellst du ${l('U = ' + V(p.U))} und eine Strombegrenzung von ${m(A(p.Im))} ein. Das Bild zeigt die Kennlinie. a) Welcher Strom fliesst durch R = ${O(p.Ra)}? b) Du nimmst R = ${O(p.Rb)}. Welche Spannung zeigt das Netzgerät jetzt an? c) Wie gross muss R mindestens sein, damit die eingestellte Spannung bleibt? d) Zwei Kabel berühren sich: Kurzschluss. Was zeigt das Netzgerät?`,
   asks: (p) => [
     { k: 'a) I', unit: 'A', v: netz(p.U, p.Im, p.Ra).I, d: 3 }, { k: 'b) U', unit: 'V', v: netz(p.U, p.Im, p.Rb).U, d: 2 }, { k: 'c) R mindestens', unit: 'Ω', v: p.U / p.Im, d: 2 },
     W('d) Kurzschluss', p.o[0], `fast 0 V und ${A(p.Im)}`, [[`${V(p.U)} und ${A(p.Im)}`, 'Ohne Widerstand kann keine Spannung liegen: U = I · R mit R fast null.'], ['fast 0 V und 0 A', 'Das Gerät schaltet nicht ab. Es hält den Strom auf dem eingestellten Grenzwert.']]),
@@ -67,7 +67,7 @@ const AL21: Task = task({
   tipps: () => ['Rechne zuerst, welchen Strom der Widerstand bei der eingestellten Spannung ziehen würde.', 'Liegt er unter der Grenze, bleibt U fest. Liegt er darüber, bleibt I auf dem Grenzwert.', 'In der Begrenzung gilt U = I_max · R. Die Ecke der Kennlinie gibt R = U : I_max.'],
   loesung: (p) => [
     `Formel ohne Zahlen: ${eq('I = U : R')}, ${eq('U = I_max · R')}`,
-    `a) ${eq(`${f('I')} = ${V(p.U)} : ${O(p.Ra)} = ${f(A(p.U / p.Ra, 3))}`)}. Das ist weniger als ${A(p.Im)}: Die Spannung bleibt.`,
+    `a) ${eq(`${m('I')} = ${V(p.U)} : ${O(p.Ra)} = ${m(A(p.U / p.Ra, 3))}`)}. Das ist weniger als ${A(p.Im)}: Die Spannung bleibt.`,
     `b) Bei ${V(p.U)} würden ${A(p.U / p.Rb, 2)} fliessen. Zu viel, die Begrenzung greift: ${eq(`${l('U')} = ${A(p.Im)} · ${O(p.Rb)} = ${l(V(p.Im * p.Rb))}`)}`,
     `c) ${eq(`R = ${V(p.U)} : ${A(p.Im)} = ${O(p.U / p.Im)}`)}`,
     `d) Der Strom bleibt bei ${A(p.Im)}, die Spannung sinkt fast auf null. So schützt die Begrenzung deine Schaltung. Darum stellst du sie vor dem ersten Einschalten ein.`,
@@ -111,7 +111,7 @@ const AL23: Task = task({
   id: 'al23', karte: 'quelle', stufe: 2, familie: 'kette', title: 'Auf dem Netzteil steht 12 V, du misst mehr', src: `${AL}67 (Kleintransformator mit Innenwiderstand; Situation und Werte eigen)`,
   gen: () => { const [U0, UN, IN] = pick([[16, 12, 0.5], [17, 12, 1], [12, 9, 0.6], [15, 12, 0.3], [30, 24, 0.5], [8, 6, 0.4]]); return { U0, UN, IN, teil: pick([0.25, 0.5]), Uz: UN + 1, o: ord(3) }; },
   draw: (p) => ersatzquelleBild({ U0: V(p.U0), Ri: '?', U: 'U', I: 'I' }),
-  text: (p) => `Auf einem einfachen Steckernetzteil steht «${fmt(p.UN)} V DC, ${fmt(p.IN)} A». Ohne Last misst du aber ${l(V(p.U0))}. Bei ${f(A(p.IN))} sind es genau ${l(V(p.UN))}. Das Netzteil hat keine Regelung. Rechne mit einem festen Innenwiderstand. a) Wie gross ist R_i? b) Welche Spannung liegt an, wenn ein Gerät nur ${f(A(p.teil * p.IN, 3))} braucht? c) Welche Leistung wird bei ${A(p.IN)} im Netzteil zu Wärme? d) Das Gerät verträgt höchstens ${V(p.Uz)}. Passt das Netzteil?`,
+  text: (p) => `Auf einem einfachen Steckernetzteil steht «${fmt(p.UN)} V DC, ${fmt(p.IN)} A». Ohne Last misst du aber ${l(V(p.U0))}. Bei ${m(A(p.IN))} sind es genau ${l(V(p.UN))}. Das Netzteil hat keine Regelung. Rechne mit einem festen Innenwiderstand. a) Wie gross ist R_i? b) Welche Spannung liegt an, wenn ein Gerät nur ${m(A(p.teil * p.IN, 3))} braucht? c) Welche Leistung wird bei ${A(p.IN)} im Netzteil zu Wärme? d) Das Gerät verträgt höchstens ${V(p.Uz)}. Passt das Netzteil?`,
   asks: (p) => { const x = al23(p); return [
     { k: 'a) R_i', unit: 'Ω', v: x.Ri, d: 2 }, { k: 'b) U', unit: 'V', v: x.U, d: 2 }, { k: 'c) P im Netzteil', unit: 'W', v: x.Pv, d: 2 },
     W('d) Netzteil', p.o[0], 'nein, die Spannung ist zu hoch', [['ja, denn auf dem Netzteil steht der passende Wert', 'Die aufgedruckte Spannung gilt nur beim Nennstrom. Das Gerät braucht weniger Strom.'], ['ja, denn das Gerät braucht weniger Strom', 'Gerade darum ist die Spannung höher: Am Innenwiderstand geht weniger verloren.']]),

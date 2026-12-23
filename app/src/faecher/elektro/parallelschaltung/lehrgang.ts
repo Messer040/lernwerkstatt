@@ -111,10 +111,10 @@ export const al8 = (p: Pick<Al8, 'U' | 'R' | 'k'>) => { const i = p.R.map((x) =>
 const AL8: Task = task({
   id: 'al8', karte: 'strom', stufe: 2, familie: 'fehler', title: 'Der Gesamtstrom ist zu klein', src: `${AL}58 und 62 (Messschaltung; Fehler und Werte eigen)`,
   gen: () => { const [U, ...R] = pick<[number, number, number, number]>([[24, 2.2, 4.7, 10], [12, 1, 2.2, 4.7], [24, 10, 3.3, 6.8], [12, 4.7, 1.5, 2.2], [24, 6.8, 2.2, 3.3]]); return { U, R, k: pick([0, 1, 2]), o: ord(3, 3) }; },
-  draw: (p) => protokoll({ R: p.R.map(kO), U: V(p.U), I: mA(al8(p).ist, 1), ohneOhm: true }),
-  text: (p) => `Du hast drei Widerstände parallel an ${l(V(p.U))} gelegt. P1 zeigt nur ${m(mA(al8(p).ist, 1))}. An einer Stelle hat ein Draht keinen Kontakt. Von aussen sieht man nichts. a) Welcher Strom müsste fliessen? b) Wie viel fehlt? c) Welcher Widerstand ist nicht angeschlossen? d) P2 zeigt trotzdem die volle Spannung. Warum?`,
+  draw: (p) => protokoll({ R: p.R.map(kO), U: V(p.U), I: mA(al8(p).ist, 2), ohneOhm: true }),
+  text: (p) => `Du hast drei Widerstände parallel an ${l(V(p.U))} gelegt. P1 zeigt nur ${m(mA(al8(p).ist, 2))}. An einer Stelle hat ein Draht keinen Kontakt. Von aussen sieht man nichts. a) Welcher Strom müsste fliessen? b) Wie viel fehlt? c) Welcher Widerstand ist nicht angeschlossen? d) P2 zeigt trotzdem die volle Spannung. Warum?`,
   asks: (p) => { const x = al8(p); return [
-    { k: 'a) I richtig', unit: 'mA', v: x.soll, d: 1 }, { k: 'b) fehlt', unit: 'mA', v: x.i[p.k], d: 2, tol: 0.03 },
+    { k: 'a) I richtig', unit: 'mA', v: x.soll, d: 2 }, { k: 'b) fehlt', unit: 'mA', v: x.i[p.k], d: 2, tol: 0.03 },
     W('c) lose ist', p.o[0], `R${p.k + 1}`, [0, 1, 2].filter((i) => i !== p.k).map((i): [string, string] => [`R${i + 1}`, `Durch R${i + 1} fliessen ${mA(x.i[i], 2)}. Es fehlen aber ${mA(x.i[p.k], 2)}.`])),
     W('d) Grund', p.o[1], 'P2 liegt direkt an der Quelle', [['P2 liegt direkt an dem losen Draht', 'Dann würde P2 nichts anzeigen. Folge seinen Anschlüssen.'], ['P2 misst den fehlenden Strom mit', 'P2 ist ein Spannungsmesser. Er misst keinen Strom.']]),
   ]; },
@@ -126,12 +126,12 @@ const AL8: Task = task({
   loesung: (p) => { const x = al8(p); return [
     `Formel ohne Zahlen: ${eq('I1 = U : R1')}, ${eq('I = I1 + I2 + I3')}`,
     x.i.map((i, k) => eq(`${f(`I${k + 1}`)} = ${V(p.U)} : ${kO(p.R[k])} = ${f(mA(i, 2))}`)).join(' · '),
-    `a) ${eq(`${m('I')} = ${m(mA(x.soll, 1))}`)}`,
-    `b) ${eq(`${mA(x.soll, 1)} − ${mA(x.ist, 1)} = ${f(mA(x.i[p.k], 1))}`)}`,
+    `a) ${eq(`${m('I')} = ${m(mA(x.soll, 2))}`)}`,
+    `b) ${eq(`${mA(x.soll, 2)} − ${mA(x.ist, 2)} = ${f(mA(x.i[p.k], 2))}`)}`,
     `c) Das ist genau der Teilstrom von R${p.k + 1}. Dort ist der Draht lose.`,
     'd) P2 liegt direkt zwischen Plus und Minus der Quelle. Ein loser Zweig ändert dort nichts. Mit dem Spannungsmesser findest du den Fehler erst direkt am Widerstand: Dort zeigt er 0 V.',
   ]; },
-  loesungsbild: (p) => protokoll({ R: p.R.map(kO), U: V(p.U), I: mA(al8(p).ist, 1), ohneOhm: true, offen: p.k }),
+  loesungsbild: (p) => protokoll({ R: p.R.map(kO), U: V(p.U), I: mA(al8(p).ist, 2), ohneOhm: true, offen: p.k }),
 });
 
 // ---------- al9: Fehler im Messaufbau antippen ----------

@@ -27,7 +27,7 @@ export const LEHRGANG: SchrittMap = {
       [`c) P3 zeigt ${f(mA(x.p3, 2))}.`, mitZeilen(b([2]), [`P3: I3 = ${mA(x.p3, 2)}`], { resultat: true })],
       [`P2 sitzt in der Sammelleitung. Der Weg zu R1 ist schon abgezweigt. Hinter P2 kommen R2 und R3. b) ${fmt(x.i[1], 2)} + ${fmt(x.i[2], 2)} = ${f(mA(x.p2, 1))}.`, mitZeilen(hebe(b([1, 2]), 'P2', 'R2', 'R3'), [`P2: I2 + I3 = ${mA(x.p2, 1)}`], { resultat: true })],
       [`P1 sitzt vor allen Abzweigen. Durch ihn fliesst alles. a) ${m(`I = ${mA(x.p1, 1)}`)}.`, mitZeilen(hebe(b([0, 1, 2]), 'P1'), [`P1: I1 + I2 + I3 = ${mA(x.p1, 1)}`], { resultat: true })],
-      [`Kontrolle mit der Knotenregel: P1 − P2 = ${fmt(x.p1, 1)} − ${fmt(x.p2, 1)} = ${mA(x.p1 - x.p2, 1)}. Das ist I1. d) Fällt R1 weg, fehlt dieser Strom nur in P1.`, b([1, 2], true)],
+      [`Kontrolle mit der Knotenregel: P1 − P2 = ${fmt(x.p1, 2)} − ${fmt(x.p2, 2)} = ${mA(x.p1 - x.p2, 2)}. Das ist I1. d) Fällt R1 weg, fehlt dieser Strom nur in P1.`, b([1, 2], true)],
     ], { falle: 'P2 sitzt über R2, misst aber nicht nur R2. Es zählt, was hinter dem Gerät noch kommt.', alltag: 'Drei Haltestellen: Bei P1 sind alle im Bus. Nach der ersten Haltestelle (R1) sitzen bei P2 nur noch die Leute für R2 und R3.' });
   },
   al6: (p: Al6) => {
@@ -56,15 +56,15 @@ export const LEHRGANG: SchrittMap = {
     ], { falle: 'Die Toleranzen addieren (3 · 5 % = 15 %). Der Ersatzwiderstand weicht höchstens 5 % ab.' });
   },
   al8: (p: Al8) => {
-    const x = al8(p), I = mA(x.ist, 1), b = (o: { offen?: number; i?: (string | undefined)[] } = {}) => () => protokoll({ R: p.R.map(kO), U: V(p.U), I, ohneOhm: true, ...o }), ii = x.i.map((i) => mA(i, 2)), n = p.k + 1;
+    const x = al8(p), I = mA(x.ist, 2), b = (o: { offen?: number; i?: (string | undefined)[] } = {}) => () => protokoll({ R: p.R.map(kO), U: V(p.U), I, ohneOhm: true, ...o }), ii = x.i.map((i) => mA(i, 2)), n = p.k + 1;
     return E([
       [gegGes(`${l('U = ' + V(p.U))}, gemessen ${m(I)}, ${p.R.map((q, i) => `R${i + 1} = ${kO(q)}`).join(', ')}`, 'richtiger Strom, fehlender Strom, loser Widerstand'), b()],
       ['Parallel sind die Zweige unabhängig. Fällt einer aus, bleiben die anderen Ströme gleich. Es fehlt genau ein Teilstrom.', hebe(b(), 'R1', 'R2', 'R3')],
       [`Teilströme rechnen: ${x.i.map((_, k) => f(`I${k + 1} = ${ii[k]}`)).join(', ')}.`, b({ i: ii })],
-      [`a) Alle zusammen: ${x.i.map((i) => fmt(i, 2)).join(' + ')} = ${m(mA(x.soll, 1))}.`, mitZeilen(b({ i: ii }), [`I = I1 + I2 + I3 = ${mA(x.soll, 1)}`], { resultat: true })],
-      [`b) Es fehlen ${mA(x.soll, 1)} − ${I} = ${f(ii[p.k])} (gerundet).`, mitZeilen(b({ i: ii }), [`${mA(x.soll, 1)} − ${I} = ${mA(x.i[p.k], 1)}`], { resultat: true })],
+      [`a) Alle zusammen: ${x.i.map((i) => fmt(i, 2)).join(' + ')} = ${m(mA(x.soll, 2))}.`, mitZeilen(b({ i: ii }), [`I = I1 + I2 + I3 = ${mA(x.soll, 2)}`], { resultat: true })],
+      [`b) Es fehlen ${mA(x.soll, 2)} − ${I} = ${f(ii[p.k])}.`, mitZeilen(b({ i: ii }), [`${mA(x.soll, 2)} − ${I} = ${mA(x.i[p.k], 2)}`], { resultat: true })],
       [`c) Vergleiche: ${ii[p.k]} ist genau der Strom I${n}. Der Draht zu R${n} hat keinen Kontakt.`, b({ offen: p.k, i: ii.map((t, k) => (k === p.k ? '0 mA' : t)) })],
-      [`Kontrolle: Die zwei anderen Zweige geben zusammen ${mA(x.ist, 1)}. Das ist die Anzeige von P1. d) P2 liegt direkt an der Quelle und merkt vom losen Draht nichts.`, mitZeilen(b({ offen: p.k, i: ii.map((t, k) => (k === p.k ? '0 mA' : t)) }), [`${x.i.filter((_, k) => k !== p.k).map((i) => fmt(i, 2)).join(' + ')} = ${mA(x.ist, 1)}`])],
+      [`Kontrolle: Die zwei anderen Zweige geben zusammen ${mA(x.ist, 2)}. Das ist die Anzeige von P1. d) P2 liegt direkt an der Quelle und merkt vom losen Draht nichts.`, mitZeilen(b({ offen: p.k, i: ii.map((t, k) => (k === p.k ? '0 mA' : t)) }), [`${x.i.filter((_, k) => k !== p.k).map((i) => fmt(i, 2)).join(' + ')} = ${mA(x.ist, 2)}`])],
     ], { test: 'Parallel: Fehlt Strom, vergleiche die Differenz mit den Teilströmen. So findest du den toten Zweig.' });
   },
   al9: () => E([

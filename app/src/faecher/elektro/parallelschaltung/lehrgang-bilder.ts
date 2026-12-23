@@ -64,7 +64,7 @@ export function falscherAufbau(richtig = false, hebe?: 'P2' | 'P3' | 'weg') {
   p.rv(450, yo, yu, 'R2', undefined, 'r'); p.k(450, yo); p.k(450, yu);
   p.mv(390, yo, yu, richtig ? 'V' : 'A', 'P2', undefined, 'l'); p.k(390, yo); p.k(390, yu);
   p.mv(560, yo, 205, richtig ? 'A' : 'V', 'P3', undefined, 'r');
-  if (hebe === 'P2' || hebe === 'P3') p.s.append(el('circle', { cx: hebe === 'P2' ? 390 : 560, cy: hebe === 'P2' ? 225 : 142.5, r: 32, fill: 'none', stroke: C.F, 'stroke-width': 4 }));
+  if (hebe === 'P2' || hebe === 'P3') p.s.append(el('circle', { cx: hebe === 'P2' ? 390 : 560, cy: hebe === 'P2' ? 225 : 142.5, r: 25, fill: 'none', stroke: C.F, 'stroke-width': 4 }));
   if (hebe === 'weg') { p.pf('F', 210, yo - 16, 380, yo - 16, 'Kurzschluss', 295, yo - 28, p.mitte); p.pf('F', 372, 100, 372, 190); p.pf('F', 372, 260, 372, 350); }
   return p.s;
 }

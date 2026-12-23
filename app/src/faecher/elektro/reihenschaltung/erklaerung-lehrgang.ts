@@ -26,7 +26,7 @@ export const LEHRGANG: SchrittMap = {
     const z = (i: number) => `R${i + 1} = ${V(x.ui[i], 2)} : ${mA(x.ist, 2)} = ${kO(x.ui[i] / x.ist)}`;
     return E([
       [gegGes('Spannungen und Strom, gerechnet und gemessen', 'der falsche Widerstand und sein Wert'), a],
-      [`Prüfe zuerst die Quelle: ${x.ui.map((q) => fmt(q, 2)).join(' + ')} = ${V(p.U)}. Die Summe stimmt. Die Quelle ist in Ordnung.`, mitZeilen(a, [`${x.ui.map((q) => fmt(q, 2)).join(' + ')} = ${V(p.U)}`])],
+      [`Prüfe zuerst die Quelle: ${x.ui.map((q) => fmt(q, 2)).join(' + ')} ≈ ${V(p.U)}. Die Summe stimmt. Die Quelle ist in Ordnung.`, mitZeilen(a, [`${x.ui.map((q) => fmt(q, 2)).join(' + ')} ≈ ${V(p.U)}`])],
       ['Alle drei Spannungen weichen ab. Das heisst noch nicht, dass alle Widerstände falsch sind. Sie teilen sich denselben Strom.', hebe(a, 'I')],
       [`Rechne darum jeden Widerstand aus den Messwerten nach: Spannung durch Strom. Der Strom ist überall ${m(mA(x.ist, 2))}.`, mitZeilen(a, [z(0), z(1), z(2)])],
       [`Vergleiche mit dem Schaltplan. Bei R${n} kommt ${kO(p.x)} heraus statt ${kO(p.R[p.k])}. Die anderen zwei stimmen.`, hebe(b, kO(x.ui[p.k] / x.ist))],
