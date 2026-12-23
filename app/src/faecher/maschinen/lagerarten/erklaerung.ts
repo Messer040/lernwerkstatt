@@ -2,5 +2,6 @@
 import type { SchrittMap } from '../../../core/erklaerung';
 import { GRUND } from './erklaerung-grund';
 import { SINNBILD } from './erklaerung-sinnbild';
+import { MW } from './erklaerung-mw';
 
-export const SCHRITTE: SchrittMap = { ...GRUND, ...SINNBILD };
+export const SCHRITTE: SchrittMap = { ...GRUND, ...SINNBILD, ...MW };
