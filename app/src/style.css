@@ -273,6 +273,8 @@ details.formeln[open] > summary::after { transform: rotate(225deg); }
 .antwort.zahl .label::after { content: ' ='; color: var(--muted); font-weight: 400; }
 .antwort.zahl .meldung { flex-basis: 100%; margin-top: 0; }
 .antwort.zahl .feld input { width: 100%; max-width: 11em; }
+/* Überstrich (NICHT): genug Abstand zur Zeile darüber, sonst wirkt er wie ein Unterstrich */
+[style*="overline"] { display: inline-block; line-height: 1.8; }
 sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .antwort.ok { background: var(--pill-positive-bg); color: var(--pill-positive-ink); }
 .antwort.nok { background: var(--pill-negative-bg); color: var(--pill-negative-ink); }

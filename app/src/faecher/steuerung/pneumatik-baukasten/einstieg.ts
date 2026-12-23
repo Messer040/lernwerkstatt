@@ -56,22 +56,22 @@ export const EINSTIEG: Task[] = [
     id: 'pb1', karte: 'einstieg', stufe: 1, familie: 'bild', src: 'nach Fachkunde Metall S. 565',
     title: 'Direkte Steuerung verbinden',
     gen: () => ({}),
-    text: () => 'Ein einfachwirkender Zylinder schiebt einen Spannstift aus. Solange du –SJ1 drückst, soll er ausgefahren sein. <b>Verbinde die Anschlüsse</b>: Tippe zwei blaue Kreise nacheinander an. Die Druckluft-Leitung unten kannst du überall antippen.',
+    text: () => 'Ein einfachwirkender Zylinder schiebt einen Spannstift aus. Solange du –SJ1 drückst, soll er ausgefahren sein. Lässt du los, fährt er wieder ein. <b>Verbinde die Anschlüsse</b>: Tippe zwei blaue Kreise nacheinander an. Die Druckluft-Leitung unten kannst du überall antippen.',
     asks: () => [schaltplan(direkt)],
     tipps: () => ['Die Luft geht von unten nach oben: Druckluft, Ventil, Zylinder.', 'Anschluss 1 ist der Druckanschluss, Anschluss 2 der Arbeitsanschluss.'],
-    loesung: () => ['Druckluft an Anschluss 1 von –SJ1.', 'Anschluss 2 an den Zylinder.', 'Gedrückt ist 1 mit 2 verbunden, der Zylinder fährt aus. Losgelassen entlüftet 2 über 3, die Feder zieht den Kolben zurück.'],
+    loesung: () => ['Druckluft an Anschluss 1 von –SJ1.', 'Anschluss 2 an den Zylinder.', 'Gedrückt ist 1 mit 2 verbunden, der Zylinder fährt aus. Losgelassen entlüftet 2 über 3, die Feder drückt den Kolben zurück.'],
     loesungsbild: () => zustandsbild(direkt, [{ druecke: ['–SJ1'] }], { titel: '–SJ1 gedrückt: orange = unter Druck' }),
   }),
   task<{ und: boolean }>({
     id: 'pb2', karte: 'einstieg', stufe: 2, familie: 'bild', src: 'nach Fachkunde Metall S. 565–566',
-    title: 'Zwei Taster, eine Presse',
+    title: 'Zwei Taster, ein Zylinder',
     gen: () => ({ und: Math.random() < 0.5 }),
     text: (p) => (p.und
-      ? 'Eine kleine Presse darf nur schliessen, wenn die Bedienperson <b>beide Taster gleichzeitig</b> drückt. So sind beide Hände weg von der Gefahrenstelle. Wähle das Bauteil –KH1 und verbinde den Plan.'
-      : 'Eine Klappe soll sich von <b>zwei Stellen</b> aus öffnen lassen. Ein Taster genügt. Wähle das Bauteil –KH1 und verbinde den Plan.'),
+      ? 'Eine kleine Presse darf nur schliessen, wenn die Bedienperson <b>beide Taster gleichzeitig</b> drückt. So sind beide Hände weg von der Gefahrenstelle. Fährt –MM1 aus, schliesst die Presse. Losgelassen fährt er wieder ein. Wähle das Bauteil –KH1 und verbinde den Plan.'
+      : 'Eine Klappe soll sich von <b>zwei Stellen</b> aus öffnen lassen. Ein Taster genügt. Fährt –MM1 aus, ist die Klappe offen. Losgelassen fährt er wieder ein. Wähle das Bauteil –KH1 und verbinde den Plan.'),
     asks: (p) => [schaltplan(zweiStellen(p.und))],
     tipps: () => ['Muss ein Signal genügen oder braucht es beide?', 'Signal 14 verbindet Anschluss 1 mit 4.', '4 gehört auf die Kolbenseite, 2 auf die Stangenseite.'],
-    loesung: (p) => [p.und ? 'Beide Signale nötig = UND = Zweidruckventil.' : 'Ein Signal genügt = ODER = Wechselventil.', '–SJ1 und –SJ2 auf die beiden Eingänge, der Ausgang auf 14 von –QM1.', '4 auf die Kolbenseite (ausfahren), 2 auf die Stangenseite (einfahren).'],
+    loesung: (p) => [p.und ? 'Beide Signale nötig = UND = Zweidruckventil.' : 'Ein Signal genügt = ODER = Wechselventil.', '–SJ1 und –SJ2 auf die beiden Eingänge, der Ausgang auf 14 von –QM1.', '4 auf die Kolbenseite (ausfahren), 2 auf die Stangenseite (einfahren).', ...(p.und ? ['Warnung: An gefährlichen Maschinen reicht das allein nicht. Man könnte einen Taster festklemmen. Dort müssen beide Signale gleichzeitig kommen und vor jedem Hub gelöscht sein.'] : [])],
     loesungsbild: (p) => zustandsbild(zweiStellen(p.und), [{ druecke: p.und ? ['–SJ1', '–SJ2'] : ['–SJ1'] }], { titel: 'Betätigt: orange = unter Druck' }),
   }),
 ];

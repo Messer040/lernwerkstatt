@@ -14,7 +14,8 @@ const RB = (s: string) => `nach Rechenbuch Metall S. ${s}`;
 const FK = (s: string) => `nach Fachkunde Metall S. ${s}`;
 /** Auswahl mit Überstrich (HTML) in den Antworten. */
 const wahlHtml = (k: string, o: number[], richtig: string, falsch: [string, string][]): ChoiceAsk => ({ ...wahl(k, o, richtig, falsch), html: true });
-const gl = (x: Ausdruck) => schreibe(x, 'rb');
+/** Gleichung mit mehr Zeilenabstand: Sonst sieht der Überstrich nach einem Umbruch wie ein Unterstrich der oberen Zeile aus. */
+const gl = (x: Ausdruck) => `<span style="line-height:1.9">${schreibe(x, 'rb')}</span>`;
 
 // ---------- ep21: löschdominant ----------
 type Last = { n: string; art: 'leuchte' | 'magnet' };
@@ -49,7 +50,7 @@ export const loeschdominant = (l: Last): PlanDef => ({
   faelle: [
     { schritte: [{ tippe: ['–SF1'], dann: { [l.n]: 1 } }, { tippe: ['–SF2'], dann: { [l.n]: 0 } }] },
     { schritte: [{ druecke: ['–SF1', '–SF2'], dann: { [l.n]: 0 } }] },
-    { name: 'Eingeschaltet', schritte: [{ tippe: ['–SF1'], dann: { [l.n]: 1 } }, { druecke: ['–SF1', '–SF2'], dann: { [l.n]: 0 } }] },
+    { name: 'Zuerst EIN', schritte: [{ tippe: ['–SF1'], dann: { [l.n]: 1 } }, { druecke: ['–SF1', '–SF2'], dann: { [l.n]: 0 } }] },
   ],
 });
 
@@ -109,10 +110,11 @@ export const vergleich: PlanDef = {
   ],
   faelle: [],
 };
-const VERLAUF: { text: string; vor: Schritt[]; warum: string }[] = [
-  { text: 'Danach lässt du zuerst –SF1 los. –SF2 bleibt gedrückt.', vor: [{ druecke: ['–SF1', '–SF2'] }, { los: ['–SF1'] }], warum: '–SF2 ist noch offen, also ist auch der Haltepfad von –KF2 unterbrochen. Beide Spulen sind stromlos.' },
-  { text: 'Danach lässt du zuerst –SF2 los. –SF1 bleibt gedrückt.', vor: [{ druecke: ['–SF1', '–SF2'] }, { los: ['–SF2'] }], warum: '–SF2 ist wieder geschlossen und –SF1 noch gedrückt. Jetzt bekommt auch –KF1 Strom.' },
-  { text: 'Neuer Versuch: Beide Relais sind angezogen, kein Taster ist gedrückt. Jetzt hältst du beide Taster gedrückt.', vor: [{ tippe: ['–SF1'] }, { druecke: ['–SF1', '–SF2'] }], warum: 'Bei –KF1 unterbricht –SF2 beide Wege. –KF2 bekommt über –SF1 weiter Strom. Der alte Zustand spielt keine Rolle.' },
+/** warum: Begründung für [–KF1, –KF2] */
+const VERLAUF: { text: string; vor: Schritt[]; warum: [string, string] }[] = [
+  { text: 'Danach lässt du zuerst –SF1 los. –SF2 bleibt gedrückt.', vor: [{ druecke: ['–SF1', '–SF2'] }, { los: ['–SF1'] }], warum: ['–KF1: –SF2 ist noch offen und unterbricht beide Wege.', '–KF2: –SF1 ist offen, und –SF2 unterbricht den Haltepfad. Die Spule ist stromlos.'] },
+  { text: 'Danach lässt du zuerst –SF2 los. –SF1 bleibt gedrückt.', vor: [{ druecke: ['–SF1', '–SF2'] }, { los: ['–SF2'] }], warum: ['–KF1: –SF2 ist wieder geschlossen und –SF1 noch gedrückt. Die Spule bekommt Strom.', '–KF2: –SF1 ist noch gedrückt und führt direkt zur Spule.'] },
+  { text: 'Neuer Versuch: Beide Relais sind angezogen, kein Taster ist gedrückt. Jetzt hältst du beide Taster gedrückt.', vor: [{ tippe: ['–SF1'] }, { druecke: ['–SF1', '–SF2'] }], warum: ['–KF1: –SF2 unterbricht beide Wege, auch den Haltepfad. Das Relais fällt ab.', '–KF2: Der Haltepfad ist offen, aber –SF1 gibt weiter Strom.'] },
 ];
 const RELAIS = { '10': 'nur –KF1', '01': 'nur –KF2', '11': 'beide Relais', '00': 'kein Relais' } as const;
 /** Spielt die Schritte durch und liefert, welche Relais angezogen sind. */
@@ -122,9 +124,10 @@ function angezogen(schritte: Schritt[]): keyof typeof RELAIS {
   schritte.forEach((s) => a.schritt(s));
   return `${a.z.relais.has('–KF1') ? 1 : 0}${a.z.relais.has('–KF2') ? 1 : 0}` as keyof typeof RELAIS;
 }
-const relaisFrage = (k: string, o: number[], schritte: Schritt[], warum: string) => {
+/** Falsche Antwort: nur zu den Relais etwas sagen, die nicht stimmen. */
+const relaisFrage = (k: string, o: number[], schritte: Schritt[], warum: [string, string]) => {
   const r = angezogen(schritte);
-  return wahl(k, o, RELAIS[r], (Object.keys(RELAIS) as (keyof typeof RELAIS)[]).filter((x) => x !== r).map((x) => [RELAIS[x], warum]));
+  return wahl(k, o, RELAIS[r], (Object.keys(RELAIS) as (keyof typeof RELAIS)[]).filter((x) => x !== r).map((x) => [RELAIS[x], warum.filter((_, i) => x[i] !== r[i]).join(' ')]));
 };
 
 // ---------- ep24: Spannvorrichtung ----------
@@ -153,8 +156,8 @@ export const spannvorrichtung = (d: Dominanz): PlanDef => {
       ['KF1b.u > –MB1.o', 'Der zweite Schliesser schaltet den Magneten –MB1.'],
     ],
     faelle: [
-      { schritte: [{ tippe: ['–SF1'], dann: { '–MM1': 1 } }, { tippe: ['–SF3'], dann: { '–MM1': 0 } }] },
-      { schritte: [{ tippe: ['–SF2'], dann: { '–MM1': 1 } }, { tippe: ['–SF3'], dann: { '–MM1': 0 } }] },
+      { name: 'Start mit –SF1', schritte: [{ tippe: ['–SF1'], dann: { '–MM1': 1 } }, { tippe: ['–SF3'], dann: { '–MM1': 0 } }] },
+      { name: 'Start mit –SF2', schritte: [{ tippe: ['–SF2'], dann: { '–MM1': 1 } }, { tippe: ['–SF3'], dann: { '–MM1': 0 } }] },
       { schritte: [{ druecke: ['–SF1', '–SF3'], dann: { '–MM1': l ? 0 : 1 } }] },
       { schritte: [{ druecke: ['–SF2', '–SF3'], dann: { '–MM1': l ? 0 : 1 } }] },
     ],
@@ -234,11 +237,11 @@ export const schuetz: PlanDef = {
 };
 type Falsch = 'bruecke' | 'reihe' | 'aus' | 'oeffner';
 const LEUCHTE = ['QA1b.u > –PF1.o'];
-const FALSCH: Record<Falsch, { soll: string[]; oeffner?: boolean; folge: string; grund: string }> = {
-  bruecke: { soll: ['–SF1.u > –SF2.o', '–SF2.u > –QA1.o', 'QA1a.o > +', 'QA1a.u > –SF2.u', ...LEUCHTE], folge: 'Der Motor startet, aber AUS hält ihn nicht an.', grund: 'Der Haltekontakt kommt direkt von 24 V und überbrückt auch –SF1. Drückt man AUS, fliesst der Strom einfach daran vorbei. Warnung: Der Motor lässt sich nicht mehr abstellen.' },
-  reihe: { soll: ['–SF1.u > –SF2.o', '–SF2.u > QA1a.o', 'QA1a.u > –QA1.o', ...LEUCHTE], folge: 'Der Motor startet nie, auch wenn man EIN hält.', grund: 'Der Haltekontakt liegt in Reihe zu –SF2. Er schliesst erst, wenn das Schütz anzieht. Das Schütz zieht aber erst an, wenn er geschlossen ist.' },
-  aus: { soll: ['–SF1.u > –SF2.o', '–SF2.u > –QA1.o', 'QA1a.o > +', 'QA1a.u > –SF1.u', ...LEUCHTE], folge: 'Der Motor läuft nur, solange man EIN drückt.', grund: 'Der Haltekontakt liegt parallel zu –SF1 statt zu –SF2. Beim Loslassen öffnet –SF2, und nichts überbrückt ihn.' },
-  oeffner: { soll: ['–SF1.u > –SF2.o', '–SF2.u > –QA1.o', 'QA1a.o > –SF2.o', 'QA1a.u > –SF2.u', ...LEUCHTE], oeffner: true, folge: 'Das Schütz zieht an und fällt dauernd wieder ab.', grund: 'Als Haltekontakt ist ein Öffner (21–22) angeschlossen. In Ruhe ist er geschlossen: Das Schütz zieht ohne Taster an, öffnet ihn dabei und fällt wieder ab. Das wiederholt sich dauernd.' },
+const FALSCH: Record<Falsch, { soll: string[]; oeffner?: boolean; folge: string; /** Rückmeldung, wenn diese Folge falsch gewählt ist */ sonst: string; grund: string }> = {
+  bruecke: { soll: ['–SF1.u > –SF2.o', '–SF2.u > –QA1.o', 'QA1a.o > +', 'QA1a.u > –SF2.u', ...LEUCHTE], folge: 'Der Motor startet, aber AUS hält ihn nicht an.', sonst: 'Dazu müsste der Haltekontakt an beiden Tastern vorbeiführen, von 24 V bis zur Spule.', grund: 'Der Haltekontakt kommt direkt von 24 V und überbrückt auch –SF1. Drückt man AUS, fliesst der Strom einfach daran vorbei. Warnung: Der Motor lässt sich nicht mehr abstellen.' },
+  reihe: { soll: ['–SF1.u > –SF2.o', '–SF2.u > QA1a.o', 'QA1a.u > –QA1.o', ...LEUCHTE], folge: 'Der Motor startet nie, auch wenn man EIN hält.', sonst: 'Dazu müsste der Haltekontakt in Reihe zu –SF2 liegen. Hier liegt er nicht in Reihe.', grund: 'Der Haltekontakt liegt in Reihe zu –SF2. Er schliesst erst, wenn das Schütz anzieht. Das Schütz zieht aber erst an, wenn er geschlossen ist.' },
+  aus: { soll: ['–SF1.u > –SF2.o', '–SF2.u > –QA1.o', 'QA1a.o > +', 'QA1a.u > –SF1.u', ...LEUCHTE], folge: 'Der Motor läuft nur, solange man EIN drückt.', sonst: 'Dazu müsste der Haltekontakt nur –SF1 überbrücken. Beim Loslassen von EIN wäre der Weg dann offen.', grund: 'Der Haltekontakt liegt parallel zu –SF1 statt zu –SF2. Beim Loslassen öffnet –SF2, und nichts überbrückt ihn.' },
+  oeffner: { soll: ['–SF1.u > –SF2.o', '–SF2.u > –QA1.o', 'QA1a.o > –SF2.o', 'QA1a.u > –SF2.u', ...LEUCHTE], oeffner: true, folge: 'Das Schütz zieht an und fällt dauernd wieder ab.', sonst: 'Dazu müsste der Haltekontakt ein Öffner sein. Schau auf das Schaltzeichen und die Anschlusszahlen.', grund: 'Als Haltekontakt ist ein Öffner (21–22) angeschlossen. In Ruhe ist er geschlossen: Das Schütz zieht ohne Taster an, öffnet ihn dabei und fällt wieder ab. Das wiederholt sich dauernd.' },
 };
 export const schuetzFalsch = (f: Falsch): PlanDef => ({
   ...schuetz, soll: FALSCH[f].soll,
@@ -285,21 +288,21 @@ const WECHSEL: [Form, Form, number][] = [['start', 'setz', 0], ['setz', 'start',
 
 // ---------- ep45: Gitterabsperrung (ep20 löst sie mit Impulsventil) ----------
 export const gitterFeder: PlanDef = {
-  hoehe: 805,
+  hoehe: 830,
   teile: [
     { t: 'zyl', n: '–MM1', x: 170, y: 50, bg: ['–BG1', '–BG2'] },
     { t: 'ventil', n: '–QM1', x: 170, y: 160, art: '5/2', links: 'magnet', rechts: 'feder', mb: ['–MB1'] },
     { t: 'quelle', x: 170, x2: 300, y: 250 },
-    { t: 'netz', x: 80, x2: 570, yo: 305, yu: 775, pfade: [150, 260, 370, 480] },
+    { t: 'netz', x: 80, x2: 570, yo: 305, yu: 800, pfade: [150, 260, 370, 480] },
     { t: 'kontakt', n: '–SF1', x: 150, y: 330, art: 's' },
     { t: 'kontakt', n: '–SF2', x: 260, y: 330, art: 's' },
-    { t: 'kontakt', n: '–BG1', x: 150, y: 420, art: 's', bet: 'sensor', betaetigt: true },
-    { t: 'kontakt', n: '–SF3', x: 150, y: 510, art: 'o' },
-    { t: 'kontakt', n: '–SF4', x: 150, y: 600, art: 'o' },
-    { t: 'last', n: '–KF1', x: 150, y: 690, art: 'relais' },
+    { t: 'kontakt', n: '–BG1', x: 150, y: 428, art: 's', bet: 'sensor', betaetigt: true },
+    { t: 'kontakt', n: '–SF3', x: 150, y: 525, art: 'o' },
+    { t: 'kontakt', n: '–SF4', x: 150, y: 620, art: 'o' },
+    { t: 'last', n: '–KF1', x: 150, y: 715, art: 'relais' },
     { t: 'kontakt', n: '–KF1', id: 'KF1a', x: 370, y: 330, art: 's', bet: 'relais', nr: ['13', '14'] },
     { t: 'kontakt', n: '–KF1', id: 'KF1b', x: 480, y: 330, art: 's', bet: 'relais', nr: ['23', '24'] },
-    { t: 'last', n: '–MB1', x: 480, y: 690, art: 'magnet' },
+    { t: 'last', n: '–MB1', x: 480, y: 715, art: 'magnet' },
   ],
   fest: [...LUFT, '–SF1.o > +', '–SF2.o > +', 'KF1b.o > +', '–SF4.u > –KF1.o', '–KF1.u > -', '–MB1.u > -'],
   soll: [
@@ -312,8 +315,8 @@ export const gitterFeder: PlanDef = {
     ['KF1b.u > –MB1.o', 'Der zweite Schliesser schaltet den Magneten –MB1.'],
   ],
   faelle: [
-    { schritte: [{ tippe: ['–SF1'], weg: { '–MM1': [0, 1] } }, { tippe: ['–SF3'], weg: { '–MM1': [1, 0] } }] },
-    { schritte: [{ tippe: ['–SF2'], weg: { '–MM1': [0, 1] } }, { tippe: ['–SF4'], weg: { '–MM1': [1, 0] } }] },
+    { name: 'Start mit –SF1', schritte: [{ tippe: ['–SF1'], weg: { '–MM1': [0, 1] } }, { tippe: ['–SF3'], weg: { '–MM1': [1, 0] } }] },
+    { name: 'Start mit –SF2', schritte: [{ tippe: ['–SF2'], weg: { '–MM1': [0, 1] } }, { tippe: ['–SF4'], weg: { '–MM1': [1, 0] } }] },
     { schritte: [{ druecke: ['–SF1', '–SF3'], dann: { '–MM1': 0 } }] },
     { schritte: [{ druecke: ['–SF2', '–SF4'], dann: { '–MM1': 0 } }] },
     // Start gehalten: Unterwegs ist –BG1 offen, der Start wirkt erst wieder ganz oben
@@ -375,9 +378,9 @@ export const AUFGABEN: Task[] = [
     title: 'Beide Taster gedrückt',
     gen: () => ({ v: pick([0, 1, 2]), o: mische(4), o2: mische(4), o3: mische(3) }),
     draw: () => planBild(vergleich, 'Zwei Selbsthaltungen mit den gleichen Tastern'),
-    text: (p) => `Zwei Selbsthaltungen hängen an den gleichen Tastern. Jeder Taster hat zwei Kontakte. –SF1 ist EIN, –SF2 ist AUS. a) Am Anfang ist alles aus. Du drückst <b>beide Taster und hältst sie</b>. b) ${VERLAUF[p.v].text}`,
+    text: (p) => `Zwei Selbsthaltungen hängen an den gleichen Tastern. Jeder Taster hat zwei Kontakte. –SF1 ist EIN, –SF2 ist AUS.<br>a) Am Anfang ist alles aus. Du drückst <b>beide Taster und hältst sie</b>.<br>b) ${VERLAUF[p.v].text}`,
     asks: (p) => [
-      relaisFrage('a) Angezogen ist', p.o, [{ druecke: ['–SF1', '–SF2'] }], 'Links geht jeder Weg durch den offenen –SF2. Rechts geht –SF1 direkt zur Spule –KF2.'),
+      relaisFrage('a) Angezogen ist', p.o, [{ druecke: ['–SF1', '–SF2'] }], ['–KF1: Jeder Weg zur Spule geht durch –SF2, und der ist offen.', '–KF2: –SF1 führt direkt zur Spule, an –SF2 vorbei.']),
       relaisFrage('b) Angezogen ist jetzt', p.o2, VERLAUF[p.v].vor, VERLAUF[p.v].warum),
       wahl('c) Für eine Presse passt', p.o3, 'links, löschdominant', [
         ['rechts, setzdominant', 'Rechts gewinnt EIN. Die Presse würde trotz gedrücktem AUS schliessen.'],
@@ -385,14 +388,14 @@ export const AUFGABEN: Task[] = [
       ]),
     ],
     tipps: () => ['Fahre mit dem Finger von +24 V zu jeder Spule. Welche Kontakte sind gerade geschlossen?', '–SF2 ist ein Öffner: Gedrückt ist er offen, an beiden Stellen.', 'Links liegt –SF2 vor der Spule. Rechts liegt er nur im Haltepfad.'],
-    loesung: (p) => ['a) Nur –KF2. Links unterbricht –SF2 den einzigen Weg. Rechts bekommt die Spule über –SF1 Strom.', `b) ${RELAIS[angezogen(VERLAUF[p.v].vor)].replace(/^./, (c) => c.toUpperCase())}. ${VERLAUF[p.v].warum}`, 'c) Links ist löschdominant: AUS gewinnt. Das braucht die Presse. Rechts ist setzdominant: EIN gewinnt.'],
+    loesung: (p) => ['a) Nur –KF2. Links unterbricht –SF2 den einzigen Weg. Rechts bekommt die Spule über –SF1 Strom.', `b) ${RELAIS[angezogen(VERLAUF[p.v].vor)].replace(/^./, (c) => c.toUpperCase())}. ${VERLAUF[p.v].warum.join(' ')}`, 'c) Links ist löschdominant: AUS gewinnt. Das braucht die Presse. Rechts ist setzdominant: EIN gewinnt.'],
     loesungsbild: () => zustandsbild(vergleich, [{ druecke: ['–SF1', '–SF2'] }], { titel: 'a) Beide Taster gedrückt: orange = an 24 V' }),
   }),
   task<{ d: Dominanz; o: number[] }>({
     id: 'ep24', karte: 'haltung', stufe: 2, familie: 'kette', src: RB('112'),
     title: 'Spannen von zwei Stellen',
     gen: erst({ d: 'loesch' as Dominanz, o: mische(4) }, () => ({ d: pick<Dominanz>(['loesch', 'setz']), o: mische(4) })),
-    text: (p) => `Der Zylinder –MM1 spannt ein Werkstück, wenn er ausfährt. Er soll sich von zwei Seiten der Vorrichtung bedienen lassen: <b>–SF1 oder –SF2</b> kurz drücken spannt, <b>–SF3</b> kurz drücken löst. Sind EIN und AUS gleichzeitig gedrückt, hat <b>${p.d === 'loesch' ? 'das Lösen (–SF3)' : 'das Spannen (–SF1 oder –SF2)'} Vorrang</b>. a) Welche Funktionsgleichung gilt für –KF1? Rechts steht –KF1 für den Zustand vorher, der Strich bedeutet «nicht gedrückt». b) Verdrahte den Plan nach dieser Gleichung.`,
+    text: (p) => `Der Zylinder –MM1 spannt ein Werkstück, wenn er ausfährt. Er soll sich von zwei Seiten der Vorrichtung bedienen lassen: <b>–SF1 oder –SF2</b> kurz drücken spannt, <b>–SF3</b> kurz drücken löst. Sind EIN und AUS gleichzeitig gedrückt, hat <b>${p.d === 'loesch' ? 'das Lösen (–SF3)' : 'das Spannen (–SF1 oder –SF2)'} Vorrang</b>.<br>a) Welche Funktionsgleichung gilt für –KF1? Links vom Gleichheitszeichen steht der neue Zustand von –KF1 (im Buch A<sub>n+1</sub>), rechts der Zustand vorher (A<sub>n</sub>). Der Strich bedeutet «nicht gedrückt».<br>b) Verdrahte den Plan nach dieser Gleichung.`,
     asks: (p) => [
       wahlHtml('a) –KF1 =', p.o, gl(SPANN[p.d]), (['loesch', 'setz', 'und', 'schliesser'] as const).filter((x) => x !== p.d).map((x) => [gl(SPANN[x]), SPANN_WARUM[x]])),
       { ...schaltplan(spannvorrichtung(p.d)), k: 'b) Leitungen verbinden' },
@@ -400,14 +403,14 @@ export const AUFGABEN: Task[] = [
     tipps: (p) => ['ODER heisst parallel, UND heisst in Reihe.', 'Haben –SF1, –SF2 und der Haltekontakt den gleichen Endpunkt? Schau in der Gleichung, was in der Klammer steht.', p.d === 'loesch' ? '–SF3 steht ausserhalb der Klammer. Er liegt also in Reihe zu allen drei Kontakten.' : '–SF3 steht nur mit –KF1 in der Klammer. Er liegt also nur in Reihe zum Haltekontakt.'],
     loesung: (p) => [`a) –KF1 = ${gl(SPANN[p.d])}`, 'b) –SF1 und –SF2 liegen parallel: Ein Taster genügt.', ...(p.d === 'loesch'
       ? ['Der Schliesser 13–14 liegt parallel zu beiden und hält das Relais.', 'Der Öffner –SF3 liegt in Reihe zu allen drei Wegen. AUS gewinnt: löschdominant.']
-      : ['Der Schliesser 13–14 liegt in Reihe mit dem Öffner –SF3. Das ist der Haltepfad.', '–SF1 und –SF2 gehen direkt zur Spule. EIN gewinnt: setzdominant.']), 'Der Schliesser 23–24 schaltet –MB1. Der Zylinder fährt aus und spannt.'],
+      : ['Der Schliesser 13–14 liegt in Reihe mit dem Öffner –SF3. Das ist der Haltepfad.', '–SF1 und –SF2 gehen direkt zur Spule. EIN gewinnt: setzdominant.']), 'Der Schliesser 23–24 schaltet –MB1. Der Zylinder fährt aus und spannt.', 'Warnung: Bei Stromausfall fällt –KF1 ab, die Feder schaltet –QM1 zurück und das Werkstück wird gelöst. Muss es gespannt bleiben, nimmt man ein Impulsventil.'],
     loesungsbild: (p) => zustandsbild(spannvorrichtung(p.d), [{ tippe: ['–SF2'] }], { titel: '–SF2 kurz gedrückt: Das Werkstück bleibt gespannt' }),
   }),
   task<{ o: number[] }>({
     id: 'ep25', karte: 'haltung', stufe: 3, familie: 'kette', src: `${RB('113')} Nr. 2`,
     title: 'Ofentür, langsam auf und zu',
     gen: () => ({ o: mische(4) }),
-    text: () => 'Der Zylinder –MM1 schiebt die Tür eines Sinterofens. <b>Ausfahren öffnet die Tür</b>, Einfahren schliesst sie. Ein kurzer Druck auf –SF1 öffnet die Tür, und sie bleibt offen. Ein kurzer Druck auf –SF2 schliesst sie. Sind beide gedrückt, hat Schliessen Vorrang. Die Tür fährt in beide Richtungen langsam, weil die Abluft gedrosselt ist. Das Ventil hat eine Rückstellfeder. a) Verdrahte Pneumatik und Stromlaufplan. b) Welches Drosselrückschlagventil bremst die Tür beim Öffnen?',
+    text: () => 'Der Zylinder –MM1 schiebt die Tür eines Sinterofens. <b>Ausfahren öffnet die Tür</b>, Einfahren schliesst sie. Ein kurzer Druck auf –SF1 öffnet die Tür, und sie bleibt offen. Ein kurzer Druck auf –SF2 schliesst sie. Sind beide gedrückt, hat Schliessen Vorrang. Die Tür fährt in beide Richtungen langsam: Dafür sind –RZ1 und –RZ2 schon eingebaut. Das Ventil hat eine Rückstellfeder.<br>a) Verdrahte Pneumatik und Stromlaufplan.<br>b) Welches Drosselrückschlagventil bremst die Tür beim Öffnen?',
     asks: (p) => [
       { ...schaltplan(ofentuer), k: 'a) Leitungen verbinden' },
       wahl('b) Beim Öffnen drosselt', p.o, '–RZ2 die Abluft der Stangenseite', [
@@ -417,7 +420,7 @@ export const AUFGABEN: Task[] = [
       ]),
     ],
     tipps: () => ['Ohne Strom steht das Ventil in der Federstellung: 1 ist mit 2 verbunden. Die Tür soll dann zu sein.', '–SF1 und –SF2 liegen in Reihe vor der Spule, der Haltekontakt 13–14 liegt parallel zu –SF1.', 'Zu b) Welche Seite des Kolbens wird beim Öffnen leer? Dort geht die Abluft hinaus.'],
-    loesung: () => ['a) Anschluss 4 geht über –RZ1 auf die Kolbenseite, Anschluss 2 über –RZ2 auf die Stangenseite.', '–SF1, –SF2 (Öffner) und die Spule –KF1 liegen in Reihe. Der Schliesser 13–14 liegt parallel zu –SF1.', 'Der Schliesser 23–24 schaltet –MB1. Die Tür fährt langsam auf und bleibt offen.', '–SF2 löscht die Selbsthaltung. Die Feder schaltet –QM1 zurück, die Tür fährt langsam zu.', 'b) Beim Ausfahren wird die Stangenseite leer. Ihre Abluft muss durch die Drossel von –RZ2, das Rückschlagventil sperrt. Beim Schliessen drosselt –RZ1 die Abluft der Kolbenseite.', 'Als Gleichung: –KF1 = (–SF1 ∨ –KF1) ∧ <span style="text-decoration:overline">–SF2</span>'],
+    loesung: () => ['a) Anschluss 4 geht über –RZ1 auf die Kolbenseite, Anschluss 2 über –RZ2 auf die Stangenseite.', '–SF1, –SF2 (Öffner) und die Spule –KF1 liegen in Reihe. Der Schliesser 13–14 liegt parallel zu –SF1.', 'Der Schliesser 23–24 schaltet –MB1. Die Tür fährt langsam auf und bleibt offen.', '–SF2 löscht die Selbsthaltung. Die Feder schaltet –QM1 zurück, die Tür fährt langsam zu.', 'b) Beim Ausfahren wird die Stangenseite leer. Ihre Abluft muss durch die Drossel von –RZ2, das Rückschlagventil sperrt. Beim Schliessen drosselt –RZ1 die Abluft der Kolbenseite.', `Als Gleichung: –KF1 = ${gl(UND(ODER(S1, K), NICHT(S2)))}`],
     loesungsbild: () => zustandsbild(ofentuer, [{ tippe: ['–SF1'] }], { titel: '–SF1 kurz gedrückt: Die Tür bleibt offen' }),
   }),
   task<{ f: Falsch; o: number[] }>({
@@ -425,9 +428,9 @@ export const AUFGABEN: Task[] = [
     title: 'Motorschütz hält nicht richtig',
     gen: () => ({ f: pick<Falsch>(['bruecke', 'reihe', 'aus', 'oeffner']), o: mische(4) }),
     draw: (p) => planBild(schuetzFalsch(p.f), 'So wurde das Schütz angeschlossen'),
-    text: () => 'Ein Förderband hat einen Drehstrommotor. Das Schütz –QA1 schaltet ihn. Ein Schütz ist ein Relais für grosse Ströme. Der Hauptstromkreis mit dem Motor ist nicht gezeichnet: Zieht –QA1 an, läuft der Motor. <b>Hier ist –SF1 AUS und –SF2 EIN.</b> Die Leuchte –PF1 zeigt «Motor läuft». Der Steuerstromkreis hat hier 24 V. Beim Anschliessen des Haltekontakts im Strompfad 2 ging etwas schief. a) Was passiert mit diesem Plan? b) Verdrahte ihn richtig: EIN kurz drücken startet, AUS stoppt und hat Vorrang.',
+    text: () => 'Ein Förderband hat einen Drehstrommotor. Das Schütz –QA1 schaltet ihn. Ein Schütz ist ein Relais für grosse Ströme. Der Hauptstromkreis mit dem Motor ist nicht gezeichnet: Zieht –QA1 an, läuft der Motor. <b>Hier ist –SF1 AUS und –SF2 EIN.</b> Die Leuchte –PF1 zeigt «Motor läuft». Der Steuerstromkreis hat hier 24\u00a0V. Beim Anschliessen des Haltekontakts im Strompfad 2 ging etwas schief.<br>a) Was passiert mit diesem Plan?<br>b) Verdrahte ihn richtig: EIN kurz drücken startet, AUS stoppt und hat Vorrang.',
     asks: (p) => [
-      wahl('a) Folge des Fehlers', p.o, FALSCH[p.f].folge, (Object.keys(FALSCH) as Falsch[]).filter((x) => x !== p.f).map((x) => [FALSCH[x].folge, `Nein. ${FALSCH[p.f].grund}`])),
+      wahl('a) Folge des Fehlers', p.o, FALSCH[p.f].folge, (Object.keys(FALSCH) as Falsch[]).filter((x) => x !== p.f).map((x) => [FALSCH[x].folge, FALSCH[x].sonst])),
       { ...schaltplan(schuetz), k: 'b) Leitungen verbinden' },
     ],
     tipps: () => ['Spiele durch: EIN drücken, EIN loslassen, AUS drücken. Wo fliesst der Strom zur Spule?', 'Der Haltekontakt ist ein Schliesser. Er darf nur den EIN-Taster überbrücken.', 'Er beginnt zwischen –SF1 und –SF2 und endet an der Spule.'],
@@ -439,7 +442,7 @@ export const AUFGABEN: Task[] = [
     title: 'Plan und Gleichung',
     gen: () => ({ w: pick([0, 1, 2, 3]), o: mische(4), o2: mische(4) }),
     draw: (p) => planBild(gleichungsplan(WECHSEL[p.w][0]), 'Vorschub einer Bohreinheit'),
-    text: (p) => `Das Relais –KF1 schaltet den Vorschub einer Bohreinheit. –SF1 ist EIN, –SF2 ist AUS. Der Sensor –BG1 schliesst, wenn ein Werkstück eingelegt ist. <b>Startpfad</b> = Weg über –SF1. <b>Haltepfad</b> = Weg über den Kontakt –KF1. <b>Gemeinsamer Pfad</b> = das Stück vor der Spule, durch das beide Wege gehen. a) Welche Gleichung gehört zum Plan? b) Neu soll gelten: <b>–KF1 = ${gl(FORM[WECHSEL[p.w][1]])}</b>. Was änderst du am Plan?`,
+    text: (p) => `Das Relais –KF1 schaltet den Vorschub einer Bohreinheit. –SF1 ist EIN, –SF2 ist AUS. Der Sensor –BG1 schliesst, wenn ein Werkstück eingelegt ist. <b>Startpfad</b> = Weg über –SF1. <b>Haltepfad</b> = Weg über den Kontakt –KF1. <b>Gemeinsamer Pfad</b> = das Stück vor der Spule, durch das beide Wege gehen. In den Gleichungen ist –KF1 rechts der Zustand vorher (A<sub>n</sub>), der Strich bedeutet «nicht gedrückt».<br>a) Welche Gleichung gehört zum Plan?<br>b) Neu soll gelten: <b>–KF1 = ${gl(FORM[WECHSEL[p.w][1]])}</b>. Was änderst du am Plan?`,
     asks: (p) => {
       const [von, nach, r] = WECHSEL[p.w];
       const da = (i: number) => (i === (von === 'setz' ? 0 : 1) || i === (von === 'immer' ? 3 : 2));
@@ -470,7 +473,7 @@ export const AUFGABEN: Task[] = [
     title: 'Selbsthaltung nötig oder nicht?',
     gen: () => ({ f: pick([0, 1]), o: mische(4), o2: mische(4), o3: mische(4) }),
     draw: () => planBild(stellglieder, 'Zwei Stellglieder für doppeltwirkende Zylinder'),
-    text: (p) => `Links das Ventil –QM1 mit einem Magneten und Rückstellfeder. Rechts das Impulsventil –QM2 mit zwei Magneten. a) Ein Taster gibt nur einen kurzen Impuls. Trotzdem soll der Zylinder ganz ausfahren und draussen bleiben. Welches Ventil braucht dafür eine Selbsthaltung? b) ${FAELLE28[p.f].text} Welches Ventil wählst du? c) Bei –QM1 hält ein Relais mit Selbsthaltung den Magneten. Der Strom fällt aus und kommt nach einer Minute wieder.`,
+    text: (p) => `Links das Ventil –QM1 mit einem Magneten und Rückstellfeder. Rechts das Impulsventil –QM2 mit zwei Magneten.<br>a) Ein Taster gibt nur einen kurzen Impuls. Trotzdem soll der Zylinder ganz ausfahren und draussen bleiben. Welches Ventil braucht dafür eine Selbsthaltung?<br>b) ${FAELLE28[p.f].text} Welches Ventil wählst du?<br>c) –MM1 ist ausgefahren. Ein Relais mit Selbsthaltung hält den Magneten von –QM1. Der Strom fällt aus und kommt nach einer Minute wieder. Die Druckluft bleibt da. Niemand drückt eine Taste.`,
     asks: (p) => {
       const imp = FAELLE28[p.f].impuls, w = FAELLE28[p.f].warum;
       const O: [string, string][] = [
@@ -502,7 +505,7 @@ export const AUFGABEN: Task[] = [
     id: 'ep45', karte: 'haltung', stufe: 3, familie: 'kette', knobel: true, src: `${RB('113')} Nr. 4`,
     title: 'Gitterabsperrung mit Federventil',
     gen: () => ({ o: mische(4) }),
-    text: () => 'Ein Gitter sperrt den Weg zu einer Anlage. Zylinder ausgefahren = Gitter unten. Bei Stromausfall soll es von selbst nach oben fahren. Darum hat –QM1 eine Rückstellfeder. <b>Ab</b> geht es mit –SF1 oder –SF2, aber der Start wirkt nur, wenn das Gitter ganz oben ist (–BG1). Kurz tippen genügt, das Gitter bleibt unten. <b>Auf</b> geht es mit –SF3 oder –SF4. «Auf» hat Vorrang. –BG2 brauchst du hier nicht. a) Welche Funktionsgleichung gilt für –KF1? Der Strich bedeutet «nicht gedrückt». b) Verdrahte den Plan.',
+    text: () => 'Ein Gitter sperrt den Weg zu einer Anlage. Zylinder ausgefahren = Gitter unten. Bei Stromausfall soll es von selbst nach oben fahren. Darum hat –QM1 eine Rückstellfeder. <b>Ab</b> geht es mit –SF1 oder –SF2, aber der Start wirkt nur, wenn das Gitter ganz oben ist (–BG1). Das gilt auch, wenn jemand den Taster gedrückt hält. Kurz tippen genügt, das Gitter bleibt unten. <b>Auf</b> geht es mit –SF3 oder –SF4. «Auf» hat Vorrang. –BG1 ist ein Schliesser. Er ist in Grundstellung betätigt gezeichnet, also geschlossen (Doppelpfeil). –BG2 brauchst du hier nicht.<br>a) Welche Funktionsgleichung gilt für –KF1? Rechts vom Gleichheitszeichen ist –KF1 der Zustand vorher (A<sub>n</sub>), der Strich bedeutet «nicht gedrückt».<br>b) Verdrahte den Plan.',
     asks: (p) => [
       wahlHtml('a) –KF1 =', p.o, gl(GITTER.richtig), [
         [gl(GITTER.gemeinsam), 'So wirkt –BG1 auch auf das Halten. Sobald das Gitter losfährt, öffnet –BG1 und das Relais fällt ab.'],
@@ -512,7 +515,7 @@ export const AUFGABEN: Task[] = [
       { ...schaltplan(gitterFeder), k: 'b) Leitungen verbinden' },
     ],
     tipps: () => ['Welche Bedingung gilt nur beim Start, welche immer? Was passiert mit –BG1, wenn das Gitter losfährt?', '–SF1 und –SF2 parallel, danach –BG1 in Reihe. Das ist der Startpfad.', 'Der Haltekontakt 13–14 endet hinter –BG1. –SF3 und –SF4 liegen danach in Reihe vor der Spule.'],
-    loesung: () => [`a) –KF1 = ${gl(GITTER.richtig)}`, 'b) Startpfad: –SF1 und –SF2 parallel, dann –BG1 in Reihe. In Grundstellung ist –BG1 betätigt, also geschlossen (Doppelpfeil).', 'Der Schliesser 13–14 überbrückt den ganzen Startpfad. Beim Losfahren öffnet –BG1, das Relais hält sich trotzdem.', '–SF3 und –SF4 sind Öffner in Reihe vor der Spule. Jeder allein löscht, und «Auf» gewinnt: löschdominant.', 'Fällt der Strom aus, fällt –KF1 ab. Die Feder schaltet –QM1 zurück, das Gitter fährt nach oben, solange Druckluft da ist.'],
+    loesung: () => [`a) –KF1 = ${gl(GITTER.richtig)}`, 'b) Startpfad: –SF1 und –SF2 parallel, dann –BG1 in Reihe. In Grundstellung ist das Gitter oben, –BG1 ist geschlossen.', 'Der Schliesser 13–14 überbrückt den ganzen Startpfad. Beim Losfahren öffnet –BG1, das Relais hält sich trotzdem.', 'Hält jemand «Ab» gedrückt, wirkt der Start nach «Auf» erst wieder, wenn das Gitter ganz oben ist: Unterwegs ist –BG1 offen.', '–SF3 und –SF4 sind Öffner in Reihe vor der Spule. Jeder allein löscht, und «Auf» gewinnt: löschdominant.', 'Fällt der Strom aus, fällt –KF1 ab. Die Feder schaltet –QM1 zurück, das Gitter fährt nach oben, solange Druckluft da ist.'],
     loesungsbild: () => zustandsbild(gitterFeder, [{ tippe: ['–SF2'] }], { titel: '–SF2 kurz gedrückt: Das Gitter bleibt unten' }),
   }),
 ];

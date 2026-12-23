@@ -241,11 +241,11 @@ export function gestrichelt(a: Pick<SchaltplanAsk, 'klemmen'>, l: Leitung): bool
 }
 
 /** Nächster Anschluss beim Antippen. */
-export function trefferKlemme(klemmen: Klemme[], x: number, y: number, r = 30): Klemme | null {
-  let best: Klemme | null = null, d = r;
-  for (const k of klemmen) {
-    const px = k.x2 === undefined ? k.x : Math.max(k.x, Math.min(k.x2, x)), e = Math.hypot(px - x, k.y - y) + (k.x2 === undefined ? 0 : 4);
-    if (e < d) { d = e; best = k; }
-  }
+export function trefferKlemme(klemmen: Klemme[], x: number, y: number, r = 30, gewaehlt?: string | null): Klemme | null {
+  const weg = (k: Klemme) => Math.hypot((k.x2 === undefined ? k.x : Math.max(k.x, Math.min(k.x2, x))) - x, k.y - y) + (k.x2 === undefined ? 0 : 4);
+  const naechste = (l: Klemme[], max: number) => l.reduce<[Klemme | null, number]>((b, k) => (weg(k) < b[1] ? [k, weg(k)] : b), [null, max])[0];
+  const best = naechste(klemmen, r);
+  // Knapp neben dem gewählten Anschluss: Gemeint ist meistens der Nachbar. Genau darauf: Auswahl aufheben.
+  if (best && best.id === gewaehlt && weg(best) > 8) return naechste(klemmen.filter((k) => k !== best), Math.min(r, 2.2 * weg(best))) ?? best;
   return best;
 }

@@ -1,7 +1,7 @@
 // Simulation der Schaltpläne: typische Fehler müssen auffallen, gleichwertige Lösungen müssen gelten.
 import { describe, expect, it } from 'vitest';
-import type { Leitung } from '../src/core/types';
-import { pruefeSchaltplan } from '../src/core/schaltplan';
+import type { Klemme, Leitung } from '../src/core/types';
+import { pruefeSchaltplan, trefferKlemme } from '../src/core/schaltplan';
 import { eingesetzt, leitung, schaltplan, type PlanDef } from '../src/faecher/steuerung/schaltung/plan';
 import { Anlage, probelauf, type Schritt } from '../src/faecher/steuerung/schaltung/sim';
 import type { TKontakt, TLast, TVentil, Teil } from '../src/faecher/steuerung/schaltung/teile';
@@ -211,5 +211,17 @@ describe('Schaltplan: Probelauf', () => {
     const r = a.probe!([...a.soll, leitung('S1.o > S1.u')], {});
     expect(r.ok).toBe(false);
     expect(r.zeilen[0].text).toContain('Grundstellung');
+  });
+});
+
+describe('Anschluss antippen', () => {
+  const k: Klemme[] = [{ id: '+', name: '+24 V', x: 20, x2: 300, y: 40, ri: 'u' }, { id: 'S.o', name: '–SF1 oben', x: 100, y: 65, ri: 'o' }, { id: 'S.u', name: '–SF1 unten', x: 100, y: 113, ri: 'u' }];
+  it('nimmt den Nachbarn, wenn man knapp neben den gewählten Anschluss tippt', () => {
+    expect(trefferKlemme(k, 100, 54, 34)?.id).toBe('S.o');
+    expect(trefferKlemme(k, 100, 54, 34, 'S.o')?.id).toBe('+');
+  });
+  it('hebt die Auswahl auf, wenn man genau darauf tippt oder kein Nachbar nah ist', () => {
+    expect(trefferKlemme(k, 102, 63, 34, 'S.o')?.id).toBe('S.o');
+    expect(trefferKlemme(k, 115, 113, 34, 'S.u')?.id).toBe('S.u');
   });
 });

@@ -279,5 +279,6 @@ export function probelauf(teile: Teil[], leitungen: Leitung[], faelle: Fall[], r
       if (!ok) break; // Folgeschritte wären auch falsch
     }
   }
-  return { ok: zeilen.every((z) => z.ok), zeilen };
+  // Gleiche Störung in mehreren Fällen nur einmal melden
+  return { ok: zeilen.every((z) => z.ok), zeilen: zeilen.filter((z, i) => z.ok || zeilen.findIndex((x) => x.text === z.text) === i) };
 }

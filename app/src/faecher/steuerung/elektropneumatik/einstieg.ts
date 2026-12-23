@@ -34,10 +34,10 @@ export const EINSTIEG: Task[] = [
     id: 'ep1', karte: 'haltung', stufe: 2, familie: 'bild', src: 'nach Fachkunde Metall S. 590',
     title: 'Selbsthaltung mit Endlage',
     gen: () => ({}),
-    text: () => 'Du tippst kurz auf –SF1. Der Zylinder soll <b>ganz ausfahren und dann selbständig zurückfahren</b>. Das Ventil hat eine Rückstellfeder. Darum muss das Relais –KF1 das Signal speichern. Verdrahte den Stromlaufplan.',
+    text: () => 'Du tippst kurz auf –SF1. Der Zylinder soll <b>ganz ausfahren und dann selbständig zurückfahren</b>. –BG2 meldet: ganz ausgefahren. –BG1 brauchst du hier nicht. Das Ventil hat eine Rückstellfeder. Darum muss das Relais –KF1 das Signal speichern. Verdrahte den Stromlaufplan.',
     asks: () => [schaltplan(selbsthaltung)],
     tipps: () => ['Was passiert, wenn du –SF1 loslässt? Der Zylinder ist dann erst unterwegs.', 'Ein Schliesser von –KF1 liegt parallel zu –SF1.', 'Der Öffner –BG2 liegt in Reihe vor der Spule. Er löscht die Selbsthaltung.'],
     loesung: () => ['–SF1 und –BG2 (Öffner) in Reihe vor die Spule –KF1.', 'Schliesser 13–14 parallel zu –SF1: Das Relais hält sich selbst.', 'Schliesser 23–24 schaltet den Magneten –MB1. Der Zylinder fährt aus.', 'In der vorderen Endlage öffnet –BG2. Das Relais fällt ab, die Feder schaltet –QM1 zurück, der Zylinder fährt ein.'],
-    loesungsbild: () => zustandsbild(selbsthaltung, [{ druecke: ['–SF1'] }].slice(0, 0), { titel: 'Fertiger Plan in Grundstellung' }),
+    loesungsbild: () => zustandsbild(selbsthaltung, [], { titel: 'Fertiger Plan in Grundstellung' }),
   }),
 ];

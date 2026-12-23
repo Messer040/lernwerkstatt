@@ -77,7 +77,7 @@ export function schaltplanFeld(a: SchaltplanAsk): BaukastenFeld {
       const m = svg.getScreenCTM?.();
       if (!m || fertig) return;
       const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
-      const k = trefferKlemme(a.klemmen, p.x, p.y, 34);
+      const k = trefferKlemme(a.klemmen, p.x, p.y, 34, start);
       if (k) tippe(k.id);
     });
     // Ausschnitt nur einmal messen, damit das Bild beim Tippen nicht springt
