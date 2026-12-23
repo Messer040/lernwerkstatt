@@ -11,7 +11,7 @@ import { welleSpez } from './bilder14405';
 const rnd = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
 const o4 = () => [mische(5), mische(5), mische(5), mische(5)];
 /** Masse in Hundertstel mm. */
-const mm = (h: number) => fmt(h / 100, 2);
+const mm = (h: number) => (h / 100).toFixed(2).replace('.', ','); // Messwerte immer mit 2 Stellen
 const ex = (k: string, h: number): NumAsk => ({ k, unit: 'mm', v: h / 100, exakt: true, d: 2 });
 const QNA = 'nach Normen-Auszug 2.5.10.3.2 (S. 72)';
 
