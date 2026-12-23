@@ -230,7 +230,7 @@ const r7 = task<{ v: B.PlanetV; o: number[][] }>({
   draw: (p) => B.planetQuer(p.v, { a: 'α', c: 'β' }),
   text: (p) => `Ein Planetenrad hat z = ${p.v.z} Zähne. Drei Ölbohrungen liegen je in einer Zahnlücke. Von der oberen Bohrung bis zu den beiden anderen sind es je ${p.v.n} Teilungen. Berechne auf 3 Stellen: a) den Winkel einer Teilung, b) α, c) β.`,
   asks: (p) => { const w = B.planetWinkel(p.v); return [
-    wert('a) Teilung', w.t, '°', 3), wert('b) α', w.a, '°', 3), wert('c) β', w.c, '°', 3),
+    wert('a) Teilung', w.t, '°', 3), wert('b) α', w.a, '°', 3), { ...wert('c) β', w.c, '°', 3), tol: 0.0015 / w.c }, // auch mit gerundetem α richtig
     wahl('d) Warum nicht dreimal 120°?', p.o[0], `${p.v.z} Zähne lassen sich nicht durch 3 teilen.`, [
       [`${p.v.z} Zähne lassen sich nicht durch 2 teilen.`, 'Es sind drei Bohrungen. Es zählt die Teilung durch 3.'],
       ['Drei gleiche Winkel ergeben zusammen nicht 360°.', '3 · 120° = 360° stimmt. Aber die Bohrungen lägen nicht mehr in den Lücken.'],
@@ -239,7 +239,7 @@ const r7 = task<{ v: B.PlanetV; o: number[][] }>({
   ]; },
   fehler: (p) => { const w = B.planetWinkel(p.v); return [
     { ask: 1, v: 120, msg: 'Bei 120° läge die Bohrung nicht genau in einer Zahnlücke.' },
-    { ask: 1, v: +((p.v.n - 1) * w.t).toFixed(3), msg: 'Zähle die Teilungen, nicht die Zähne dazwischen weniger eins.' },
+    { ask: 1, v: +((p.v.n - 1) * w.t).toFixed(3), msg: 'Eine Teilung zu wenig. Zähle von Lücke zu Lücke, die erste Teilung zählt mit.' },
     { ask: 2, v: w.a, msg: 'β ist der Rest des ganzen Kreises: 360° − 2 · α.' },
   ]; },
   tipps: () => ['Der ganze Kreis hat 360°. Er ist in z gleiche Teilungen geteilt.', 'α = Anzahl Teilungen mal Teilungswinkel. Rechne mit dem ungerundeten Wert weiter.', 'Alle drei Winkel zusammen geben 360°.'],
@@ -247,7 +247,7 @@ const r7 = task<{ v: B.PlanetV; o: number[][] }>({
     `Formeln (n = Anzahl Teilungen): ${eq('τ = 360° : z')}, ${eq('α = n · τ')}, ${eq('β = 360° − 2 · α')}`,
     `a) ${eq(`τ = 360° : ${p.v.z} = ${gr(w.t)}`)}`,
     `b) ${eq(`α = ${p.v.n} · 360° : ${p.v.z} = ${gr(w.a)}`)}`,
-    `c) ${eq(`β = 360° − 2 · ${gr(w.a)} = ${gr(w.c)}`)}. Kontrolle: Es bleiben ${w.nc} Teilungen, ${w.nc} · ${gr(w.t)} ≈ ${gr(w.c)}.`,
+    `c) ${eq(`β = 360° − 2 · ${p.v.n} · 360° : ${p.v.z} = ${gr(w.c)}`)}. Kontrolle: Es bleiben ${w.nc} Teilungen, ${eq(`${w.nc} · 360° : ${p.v.z} = ${gr(w.c)}`)}.`,
     `d) ${p.v.z} : 3 geht nicht auf. Bei 120° würden die Bohrungen in Zähne treffen oder schief in der Lücke liegen.`,
   ]; },
   loesungsbild: (p) => B.planetQuer(p.v),
@@ -401,7 +401,7 @@ export const blaetter = (p: Omit<P12, 'o'>, richtig = false): string[][] => {
     ['Durchmesser', 'd_m / d', fmt(v.dm), fmt(t.d)],
     ['Winkel', 'γ_m / β', g(t.gamma), w('winkel', g(t.gamma), g(90 - t.gamma))],
     ['Richtung', '', 'links', w('richtung', 'links', 'rechts')],
-    ['Zahnhöhe', 'h', fmt(2.2 * v.m, 2), fmt(2.2 * v.m, 2)],
+    ['Zahnhöhe', 'h', fmt(2.25 * v.m, 3), fmt(2.25 * v.m, 3)],
     ['Achsabstand', 'a', fmt(t.a, 2), w('a', fmt(t.a, 2), fmt(t.a + v.m, 2))],
   ];
 };

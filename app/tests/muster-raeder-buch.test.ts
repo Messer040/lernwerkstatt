@@ -2,7 +2,7 @@
 // und des Beispiels im Tabellenbuch S. 268. Dazu: Alle eigenen Teile sind zeichenbar.
 import { describe, expect, it } from 'vitest';
 import * as B from '../src/faecher/zeichnung/musterzeichnungen/raeder-bilder';
-import { TRIEBE, VERTAUSCHT, blaetter, haerteProbe, kegelStellen, vertauscht } from '../src/faecher/zeichnung/musterzeichnungen/raeder';
+import { RAEDER_TASKS, TRIEBE, VERTAUSCHT, blaetter, haerteProbe, kegelStellen, vertauscht } from '../src/faecher/zeichnung/musterzeichnungen/raeder';
 import { pruefeBaukastenAufgabe } from './baukasten-pruefung';
 import { feder } from '../src/faecher/maschinen/welle-nabe/rechnen';
 
@@ -32,6 +32,9 @@ describe('Muster Räder: Buchwerte', () => {
     expect(t.pz).toBeCloseTo(9.42478, 5);
     expect(t.da1).toBe(42);
     expect([t.da2, t.dA, t.rk]).toEqual([105, 108, 15]);
+  });
+  it('Zahnhöhe S. 524/525: h = 2 · m + c mit c = 0,25 · m, bei m = 3 also 6,75', () => {
+    expect(blaetter({ v: { m: 3, dm: 36, z1: 1, z2: 33 }, f: 'a' }, true)[5].slice(2)).toEqual(['6,75', '6,75']);
   });
   it('Nabennut: S. 524 ⌀25 → 15,9 und S. 521 ⌀35 → 20,9; t_2 und b wie TB S. 253', () => {
     const n = (d: number) => B.nutTed(B.NUTEN.find((x) => x.d === d)!);
@@ -67,6 +70,13 @@ describe('Muster Räder: eigene Teile', () => {
   });
   it('Planetenrad: z nicht durch 3 teilbar, Winkel geben 360°', () => {
     for (const v of B.PLANET) { const w = B.planetWinkel(v); expect(v.z % 3).not.toBe(0); expect(2 * w.a + w.c).toBeCloseTo(360, 9); expect(Math.abs(w.a - 120)).toBeLessThan(10); }
+  });
+  it('Planetenrad: β ist auch mit gerundetem α richtig', () => {
+    const t = RAEDER_TASKS.find((x) => x.id === 'mzr7')!;
+    for (const v of B.PLANET) {
+      const w = B.planetWinkel(v), a = t.asks({ v, o: [[0, 1, 2, 3, 4]] })[2] as { v: number; tol: number };
+      expect(Math.abs(360 - 2 * +w.a.toFixed(3) - a.v)).toBeLessThanOrEqual(a.tol * a.v);
+    }
   });
   it('Zwei Blätter: genau eine Zeile falsch', () => {
     for (const v of TRIEBE) for (const f of ['modul', 'winkel', 'richtung', 'a'] as const) {

@@ -91,7 +91,7 @@ export const RAEDER_SCHRITTE: SchrittMap = {
     [gegGes(`z = ${v.z} Zähne, zweimal ${v.n} Teilungen zwischen den Bohrungen`, 'a) Teilung τ, b) α, c) β'), b],
     [`a) Eine Teilung (gelb) reicht von Lücke zu Lücke. Der Kreis hat ${v.z} davon: ${eq(`τ = 360° : ${v.z} = <b>${g3(w.t)}</b>`)}`, () => B.planetQuer(v, { a: 'α', c: 'β', teilung: true })],
     [`b) Bis zur nächsten Bohrung sind es ${v.n} Teilungen: ${eq(`α = ${v.n} · 360° : ${v.z} = <b>${g3(w.a)}</b>`)}`, () => B.planetQuer(v, { c: 'β', teilung: true })],
-    [`c) Für β bleibt der Rest des Kreises: ${eq(`β = 360° − 2 · ${g3(w.a)} = <b>${g3(w.c)}</b>`)}`, () => B.planetQuer(v)],
+    [`c) Für β bleibt der Rest des Kreises: ${eq(`β = 360° − 2 · ${v.n} · 360° : ${v.z} = <b>${g3(w.c)}</b>`)}`, () => B.planetQuer(v)],
     [`Kontrolle über die Teilungen: Es bleiben ${v.z} − 2 · ${v.n} = ${w.nc} Teilungen. Das sind ${w.nc} · 360° : ${v.z} = ${g3(w.c)}. Stimmt.`, mitZeilen(() => B.planetQuer(v), [`${v.n} + ${v.n} + ${w.nc} = ${v.z} Teilungen`], { resultat: true })],
     [`d) 120° wären ${v.z} : 3 = ${fmt(v.z / 3, 2)} Teilungen. Das ist keine ganze Zahl. Die Bohrung läge nicht mitten in einer Lücke.`, () => B.planetQuer(v, { bereich: true })],
   ], { falle: 'Nicht mit dem gerundeten τ weiterrechnen. Sonst stimmt die dritte Stelle nicht.' }); },

@@ -126,8 +126,8 @@ export function kegelrad(v: KegelV, o: KegelOpt = {}): S {
     const pts: P2[] = [[X(xL), Y(rN) + a], [X(xH) - wa, Y(rN) + a], [tip[0] + nr[0] + nk[0], tip[1] + nr[1] + nk[1]], [tii[0] + ni[0] + nk[0], tii[1] + ni[1] + nk[1]], [X(xF) + a, Y(rF) - 3], [X(xF) + a, Y(rB)]];
     const len = pts.slice(1).reduce((u, p, i) => u + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
     s.append(el('path', { d: pfad(pts), fill: 'none', stroke: C.INK, 'stroke-width': K + 0.6, 'stroke-dasharray': strichpunkt(len, { d: 1.2 }) }));
-    line(s, 60, 310, 130, 310, { 'stroke-width': K + 0.6, 'stroke-dasharray': strichpunkt(70, { d: 1.2 }) });
-    o.haerte.forEach((t, i) => txt(s, 146, 316 + i * 26, t, { 'font-size': FS }));
+    line(s, 404, 310, 474, 310, { 'stroke-width': K + 0.6, 'stroke-dasharray': strichpunkt(70, { d: 1.2 }) });
+    o.haerte.forEach((t, i) => txt(s, 488, 316 + i * 26, t, { 'font-size': FS }));
   }
   const ORT: Record<KegelMarke, [number, number, number, number]> = {
     zahn: [X(Ta[0]) + 86, 30, X((Ta[0] + Fi[0]) / 2) + 2, ay - k * (Ta[1] + Fi[1]) / 2],
@@ -212,12 +212,12 @@ export interface PlanetV { z: number; n: number }
 export const PLANET: PlanetV[] = [{ z: 20, n: 7 }, { z: 22, n: 7 }, { z: 23, n: 8 }, { z: 25, n: 8 }, { z: 26, n: 9 }];
 export const planetWinkel = (v: PlanetV) => { const t = 360 / v.z; return { t, a: v.n * t, c: (v.z - 2 * v.n) * t, nc: v.z - 2 * v.n }; };
 
-/** Zahnkranz im Querschnitt. Eine Zahnlücke liegt genau oben. */
-function kranz(s: S, cx: number, cy: number, z: number, ra: number, rb: number, hat: string) {
+/** Zahnkranz im Querschnitt. Oben liegt eine Zahnlücke, mit zahnOben ein Zahn. */
+function kranz(s: S, cx: number, cy: number, z: number, ra: number, rb: number, hat: string, zahnOben = false) {
   const m = ra / (z / 2 + 1), rt = (m * z) / 2, rf = rt - 1.25 * m, T = (2 * Math.PI) / z, pt = (r: number, a: number): P2 => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
   const pts: P2[] = [];
   for (let i = 0; i < z; i++) {
-    const a = (i + 0.5) * T; // Zahnmitte
+    const a = (i + (zahnOben ? 0 : 0.5)) * T; // Zahnmitte
     ([[rf, -0.34], [rf + 0.35 * m, -0.31], [rt, -0.25], [rt + 0.55 * m, -0.185], [ra, -0.11], [ra, 0.11], [rt + 0.55 * m, 0.185], [rt, 0.25], [rf + 0.35 * m, 0.31], [rf, 0.34]] as P2[]).forEach(([r, u]) => pts.push(pt(r, a + u * T)));
   }
   s.append(el('path', { d: `${pfad(pts)} Z M${cx + rb},${cy} A${rb},${rb} 0 1 0 ${cx - rb},${cy} A${rb},${rb} 0 1 0 ${cx + rb},${cy} Z`, 'fill-rule': 'evenodd', fill: hat, stroke: C.INK, 'stroke-width': K - 0.2, 'stroke-linejoin': 'round' }));
@@ -260,7 +260,7 @@ export function planetQuer(v: PlanetV, o: { a?: string; c?: string; rahmen?: boo
     hinweislinie(s, [[cx - h - 30, yo], [cx - h, yo]]); hinweislinie(s, [[cx + 90, yo], [cx + h, yo]]);
     indikator(s, cx + 90, yo - 15, [gz('position', '⌀0,2 CZ', ['A', 'B'])]);
     txt(s, cx + 92, yo - 24, '3× ⌀4', { 'font-size': FS, fill: C.L });
-    bezug(s, cx - h - 28, yo, 'C', 'left', 10); txt(s, cx - h - 126, yo + 6, '3×', { 'font-size': FS });
+    bezug(s, cx - h - 28, yo, 'C', 'left', 10); txt(s, cx - h - 110, yo + 6, '3×', { 'font-size': FS });
   }
   return s;
 }
@@ -274,10 +274,10 @@ export function planetLaengs(o: { nr?: boolean; hell?: 'oben' | 'unten' | 'quer'
   R(cy + rb, ra - rb, '#fff'); R(cy + rb, rf - rb, hat); // unten: Zahn frei
   breit(s, x1, cy - rb, x1, cy + rb); breit(s, x2, cy - rb, x2, cy + rb);
   mitte(s, x1 - 14, cy, x2 + 14, cy); mitte(s, x1 - 10, cy - rt, x2 + 10, cy - rt); mitte(s, x1 - 10, cy + rt, x2 + 10, cy + rt);
-  const cx = 452; kranz(s, cx, cy, z, ra, rb, hat);
+  const cx = 452; kranz(s, cx, cy, z, ra, rb, hat, true);
   mitte(s, cx - ra - 12, cy, cx + ra + 12, cy); mitte(s, cx, cy - ra - 12, cx, cy + ra + 12);
   txt(s, (x1 + x2) / 2, 38, 'B-B', { 'font-size': 21, 'text-anchor': 'middle' }); txt(s, cx, 38, 'A-A', { 'font-size': 21, 'text-anchor': 'middle' });
-  const ORT = { oben: [270, 84, x2 - 26, cy - (ra + rf) / 2], unten: [270, 296, x2 - 26, cy + (ra + rf) / 2], quer: [cx + 110, 60, cx + ((ra + rf) / 2) * Math.sin(50 * G), cy - ((ra + rf) / 2) * Math.cos(50 * G)] };
+  const ORT = { oben: [270, 84, x2 - 26, cy - (ra + rf) / 2], unten: [270, 296, x2 - 26, cy + (ra + rf) / 2], quer: [cx + 110, 60, cx + ((ra + rf) / 2) * Math.sin(40 * G), cy - ((ra + rf) / 2) * Math.cos(40 * G)] };
   if (o.nr) (['oben', 'unten', 'quer'] as const).forEach((n, i) => marke(s, ORT[n][0], ORT[n][1], String(i + 1), { zu: [ORT[n][2], ORT[n][3]] }));
   if (o.hell) { const q = ORT[o.hell]; s.append(el('circle', { cx: q[2], cy: q[3], r: 24, fill: 'none', stroke: ORANGE, 'stroke-width': 3 })); }
   return s;
@@ -298,7 +298,7 @@ export type RadMarke = 'mitten' | 'zahn' | 'kehle' | 'flanken' | 'nut';
 export function schneckenrad(v: SchneckeV, o: { marken?: RadMarke[]; a?: string; dm?: string; d?: string; ohneMasse?: boolean; hell?: RadMarke } = {}): S {
   const t = trieb(v), k = 236 / (t.a + v.dm / 2), b = 0.6 * v.dm, xm = 250, yW = 22 + (k * v.dm) / 2, ay = yW + k * t.a;
   const s = blatt(ay + (k * t.dA) / 2 + 26, 'Schneckenrad im Halbschnitt');
-  const X = (x: number) => xm + k * x, w = b / 2, rk = t.rk * k, rh = (v.dm / 2) * k, rfu = (v.dm / 2 + 1.2 * v.m) * k;
+  const X = (x: number) => xm + k * x, w = b / 2, rk = t.rk * k, rh = (v.dm / 2) * k, rfu = (v.dm / 2 + 1.25 * v.m) * k;
   const rA = (t.dA / 2) * k, rN = 0.19 * t.d * k + 12, rB = 0.11 * t.d * k + 6, xl = X(-w) - 9, xr = X(w) + 26, tn = 9;
   const dy = ay - rA - yW, xk = Math.sqrt(rk * rk - dy * dy); // Schulter der Kehle
   const yF = yW + Math.sqrt(rfu * rfu - (w * k) ** 2), hat = schraffur(s, 'sr', 45, 9);
