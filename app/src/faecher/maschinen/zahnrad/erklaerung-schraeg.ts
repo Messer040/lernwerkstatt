@@ -156,10 +156,10 @@ export const SCHRAEG: SchrittMap = {
     ];
     const an = [0, 1, 2, 3].filter((i) => i !== p.k), opts = (AUFGABEN_RB.find((t) => t.id === 'z45')!.asks(p)[0] as ChoiceAsk).opts;
     const F: [string, string, Bild][] = [
-      ['Profilfräsen: ein', 'Das Werkzeug hat genau die Form der Zahnlücke. Bei wenig Zähnen ist die Lücke anders geformt als bei vielen. Eines für alle geht nicht.', pr],
+      ['Profilfräsen: ein Werkzeug', 'Das Werkzeug hat genau die Form der Zahnlücke. Bei wenig Zähnen ist die Lücke anders geformt als bei vielen. Eines für alle geht nicht.', pr],
       ['Nullräder mit mehr', 'Unterschnitt trifft die <b>kleinen</b> Räder. Dort gräbt sich das Werkzeug in den Zahnfuss. Die Grenze ist 17, aber nach unten.', u(1)],
       ['Der Eingriffswinkel', '40° ist der Winkel zwischen linker und rechter Flanke der Zahnstange. Der Eingriffswinkel zählt nur eine Flanke, also die Hälfte.', eingriffswinkel()],
-      ['Wälzfräsen: ein', 'Werkzeug und Rad rollen aufeinander ab. Die Flanke entsteht aus dieser Bewegung und passt sich der Zähnezahl von selbst an.', w],
+      ['Wälzfräsen: ein eigenes', 'Werkzeug und Rad rollen aufeinander ab. Die Flanke entsteht aus dieser Bewegung und passt sich der Zähnezahl von selbst an.', w],
     ];
     return E([
       ['Drei Themen sind gemischt: Verfahren (Wälzen oder Profil), Zahnfuss kleiner Räder und Winkel der Flanke. Geh jede Aussage einzeln durch.', () => Z.rad({ z: p.z }, { z: `z = ${p.z}` })],
