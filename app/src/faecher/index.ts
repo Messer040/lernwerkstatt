@@ -102,6 +102,7 @@ import { formLageZeichnungen } from './zeichnung/form-lage-zeichnungen';
 import { normteile } from './zeichnung/normteile';
 import { normbezeichnungen } from './zeichnung/normbezeichnungen';
 import { zahnradDarstellung } from './zeichnung/zahnrad-darstellung';
+import { musterzeichnungen } from './zeichnung/musterzeichnungen';
 import { zeichnungenLesen } from './zeichnung/zeichnungen-lesen';
 import { werkstueckelemente } from './zeichnung/werkstueckelemente';
 import { konstruktionsmethodik } from './zeichnung/konstruktionsmethodik';
@@ -191,7 +192,7 @@ export const FAECHER: Fach[] = [
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
     kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen, Konstruktionsmethodik, CAD und Arbeitsplanung',
-    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, cadCap, gestaltungstechnik],
+    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, musterzeichnungen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, cadCap, gestaltungstechnik],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
     wissen: [...WISSEN_ZEICHNUNG, ...W_QM, ...W_KM, ...W_GT],
   },

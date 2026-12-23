@@ -36,6 +36,7 @@ import { SCHRITTE as S_ZEICHNUNG_GEWINDE } from './zeichnung/gewinde/erklaerung'
 import { SCHRITTE as S_ZEICHNUNG_OBERFLAECHE } from './zeichnung/oberflaeche/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_KONSTRUKTIONSMETHODIK } from './zeichnung/konstruktionsmethodik/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_GESTALTUNGSTECHNIK } from './zeichnung/gestaltungstechnik/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_MUSTER } from './zeichnung/musterzeichnungen/erklaerung';
 
 export const SCHRITTE: Record<string, SchrittMap> = {
   'physik/dreh': S_PHYSIK_DREH,
@@ -72,5 +73,6 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'zeichnung/gewinde': S_ZEICHNUNG_GEWINDE,
   'zeichnung/oberflaeche': S_ZEICHNUNG_OBERFLAECHE,
   'zeichnung/konstruktionsmethodik': S_ZEICHNUNG_KONSTRUKTIONSMETHODIK,
+  'zeichnung/muster': S_ZEICHNUNG_MUSTER,
   'zeichnung/gestaltungstechnik': S_ZEICHNUNG_GESTALTUNGSTECHNIK,
 };
