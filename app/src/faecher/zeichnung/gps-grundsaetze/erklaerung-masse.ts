@@ -1,7 +1,7 @@
 // Bild-Erklärung Grössenmassmerkmale (g20–g24): Buchstaben lesen, Bedeutung am unrunden Teil sehen, Gruppe bestimmen.
 import type { SchrittMap } from '../../../core/erklaerung';
 import { C } from '../../../core/draw/svg';
-import { E, hebe, type Bild } from '../../../core/schritte';
+import { E, dazu, hebe, type Bild } from '../../../core/schritte';
 import * as B from './bilder';
 import * as G from './bilderGrund';
 import { huelleDeutung } from './bilderHuelle';
@@ -30,7 +30,7 @@ const SINN: Record<string, [string, Bild]> = {
   GC: ['Ein idealer Zylinder wird so gelegt, dass die <b>grösste</b> Abweichung möglichst klein wird. Sie ist dann aussen und innen gleich gross.', zylinder({ r: (AB.max + AB.min) / 2, text: 'GC: grösste Abweichung am kleinsten' })],
   GX: ['Gesucht ist der <b>grösste</b> ideale Zylinder, der innen hineinpasst. Bei einer Bohrung ist das der dickste Dorn, der noch durchgeht.', zylinder({ r: AB.min, text: 'GX: grösster Zylinder innen' })],
   GN: ['Gesucht ist der <b>kleinste</b> ideale Zylinder, der aussen herum passt. Bei einer Welle ist das die engste Hülle.', zylinder({ r: AB.max, text: 'GN: kleinster Zylinder aussen' })],
-  CV: ['Du bestimmst das Volumen des ganzen Zylinders. Das Mass ist der Durchmesser des idealen Zylinders mit gleichem Volumen.', zylinder({ flaeche: true, text: 'CV: gleiches Volumen, gleiche Länge' })],
+  CV: ['Du bestimmst das Volumen des ganzen Zylinders. Das Mass ist der Durchmesser des idealen Zylinders mit gleichem Volumen.', zylinder({ r: AB.volumen, flaeche: true, text: 'CV: gleiches Volumen, gleiche Länge' })],
   E: ['Bei der Welle: Oben gilt eine Hülle mit dem Höchstmass, unten jedes Zweipunktmass. So begrenzt das Mass auch die Form.', () => huelleDeutung({ form: 'krumm', huelle: 'Hülle mit Höchstmass', lp: 'jedes LP ≥ Mindestmass' })],
   SX: [`Im Beispiel gibt es fünf Messwerte. Der <b>grösste</b> zählt: ${fx(LPW[4])} mm.`, rang({ w: LPW[4], name: `SX = ${fx(LPW[4])}`, punkt: 4 })],
   SN: [`Im Beispiel gibt es fünf Messwerte. Der <b>kleinste</b> zählt: ${fx(LPW[0])} mm.`, rang({ w: LPW[0], name: `SN = ${fx(LPW[0])}`, punkt: 0 })],
@@ -46,6 +46,8 @@ const ZWEIT: Record<string, string> = {
   LP: 'P = Punkte', LS: 'S = Kugel (englisch «sphere»)', CC: 'C = Umfang (englisch «circumference»)', CA: 'A = Fläche (englisch «area»)', CV: 'V = Volumen', GG: 'G = Gauss', GC: 'C = Tschebyschow (englisch «Chebyshev»), das ist Minimax',
   GX: 'X = maximal, also der grösste', GN: 'N = minimal, also der kleinste', E: 'E steht allein', SX: 'X = maximal', SN: 'N = minimal', SA: 'A = Durchschnitt (englisch «average»)', SM: 'M = Median', SD: 'D = Mitte zwischen Kleinstem und Grösstem', SR: 'R = Spanne (englisch «range»)', SQ: 'Q = quadratische Streuung',
 };
+/** Prinzipbild ohne das gesuchte Zeichen (g21): «SX = 20,05» wird «? = 20,05». */
+const ohneZeichen = (b: Bild, s: string): Bild => dazu(b, (svg) => svg.querySelectorAll('text').forEach((t) => { if (new RegExp(`^${s}(?![A-Za-zÄÖÜäöü])`).test(t.textContent ?? '')) t.textContent = t.textContent!.replace(s, '?'); }));
 /** Zeile des Symbols in der Übersicht massmerkmale() [x, y, w, h]. */
 const ORT: Record<Gruppe, [number, number, string[]]> = {
   örtlich: [8, 10, ['LP', 'LS', 'ACS', 'CC', 'CA']], global: [324, 10, ['GG', 'GC', 'GX', 'GN', 'CV']], kombi: [8, 222, ['E']], rang: [324, 222, ['SX', 'SN', 'SA', 'SM', 'SD', 'SR', 'SQ']],
@@ -59,8 +61,8 @@ export const MASSE: SchrittMap = {
   g20: (p: { m: M; ab: M[] }) => {
     const { m, ab } = p, b = bildVon('g20', p), f = ab[0];
     return E([
-      [m.g === 'rang' ? `Hinter dem Mass stehen zwei Zeichen. Gefragt ist das zweite, ${m.s}. Lies die Buchstaben einzeln.` : `Hinter dem Mass steht ${m.s}. Lies die Buchstaben einzeln, dann musst du nichts auswendig lernen.`, hebe(b, m.s)],
-      [m.s === 'E' ? `${ERST('E')}. Es ist das einzige Zeichen mit nur einem Buchstaben und einem runden Kreis.` : `Erster Buchstabe: ${ERST(m.s)}. Zweiter Buchstabe: ${ZWEIT[m.s]}.`, merk(hebe(b, m.s), `${m.s}: ${ERST(m.s).split(' (')[0].replace(' aus Umfang, Fläche oder Volumen', '')}`)],
+      [m.g === 'rang' ? `Hinter dem Mass stehen zwei Zeichen. Gefragt ist das zweite, ${m.s}. Lies die Buchstaben einzeln.` : m.s === 'E' ? 'Hinter dem Mass steht E im Kreis. Überlege, für welches Wort dieser Buchstabe steht.' : `Hinter dem Mass steht ${m.s}. Lies die Buchstaben einzeln, dann musst du nichts auswendig lernen.`, hebe(b, m.s)],
+      [m.s === 'E' ? `${ERST('E')}. Es ist das einzige Zeichen mit nur einem Buchstaben und einem runden Kreis.` : `Erster Buchstabe: ${ERST(m.s)}. Zweiter Buchstabe: ${ZWEIT[m.s]}.`, merk(hebe(b, m.s), `${m.s === 'E' ? '' : `${m.s}: `}${ERST(m.s).split(' (')[0].replace(' aus Umfang, Fläche oder Volumen', '')}`)],
       [SINN[m.s][0], SINN[m.s][1]],
       [`Der Name dazu ist <b>«${m.n}»</b>. ${GRUND[m.g]}`, merk(SINN[m.s][1], `${m.s} = ${GR[m.g].split(' aus')[0]}`)],
       [`«${f.n}» hat das Symbol ${f.s}. ${SINN[f.s][0]}`, SINN[f.s][1]],
@@ -71,8 +73,8 @@ export const MASSE: SchrittMap = {
     const { m, ab } = p, f = ab[0];
     return E([
       [`Du kennst den Namen und suchst das Zeichen. Überlege zuerst, was «${m.n}» am Teil bedeutet.`, bildVon('g21', p)],
-      [SINN[m.s][0], (() => { const [, bi] = SINN[m.s]; return bi; })()],
-      [`${GRUND[m.g]} Das hilft beim ersten Buchstaben: ${ERST(m.s)}.`, feld(uebersicht, kopf(m.g))],
+      [SINN[m.s][0], ohneZeichen(SINN[m.s][1], m.s)],
+      [`${GRUND[m.g]} ${m.s === 'E' ? `Hier genügt ein einziger Buchstabe: ${ERST(m.s)}.` : m.s[0] === 'C' ? `Der erste Buchstabe ist hier aber nicht ${m.g === 'global' ? 'G' : 'L'}, sondern ${ERST(m.s)}.` : `Das hilft beim ersten Buchstaben: ${ERST(m.s)}.`}`, feld(uebersicht, kopf(m.g))],
       [`${m.s === 'E' ? 'Mehr Buchstaben braucht es nicht' : `Jetzt der zweite Buchstabe: ${ZWEIT[m.s]}`}. Das Symbol ist <b>${m.s}</b>.`, hebe(spezVon(m), m.s)],
       [`${f.s} wäre falsch. Es steht für «${f.n}». ${SINN[f.s][0]}`, SINN[f.s][1]],
       ...(m.g === 'rang' ? [[`Beachte: ${m.s} steht nie allein. Davor gehört ein örtliches Mass wie LP, denn es braucht zuerst Messwerte.`, hebe(spezVon(m), 'LP', m.s)] as [string, Bild]] : []),
@@ -88,7 +90,7 @@ export const MASSE: SchrittMap = {
     };
     return E([
       ['Vier Felder, vier Gruppen. Lies zuerst nur die Überschriften.', feld(uebersicht, kopf('örtlich'), kopf('global'), kopf('kombi'), kopf('rang'))],
-      [`Suche jetzt ${m.s}. Tipp: ${ERST(m.s)}. Damit weisst du schon, wo du anfangen musst.`, bildVon('g22', p)],
+      [`Suche jetzt ${m.s}. Tipp: ${ERST(m.s)}. ${m.s === 'E' ? 'Die Hülle arbeitet mit dem Zweipunktmass zusammen.' : m.s[0] === 'C' ? `C kommt in zwei Gruppen vor. Schau darum auf den zweiten Buchstaben: ${ZWEIT[m.s]}.` : 'Damit weisst du schon, wo du anfangen musst.'}`, bildVon('g22', p)],
       [`Gefunden. Fahre mit dem Finger nach oben zur Überschrift. ${m.s} gehört zu: <b>«${GR[m.g]}»</b>.`, feld(uebersicht, zeile(m), kopf(m.g))],
       [`Passt das zur Bedeutung? ${SINN[m.s][0]}`, SINN[m.s][1]],
       [`${GRUND[m.g]} ${nah[m.g]}`, merk(SINN[m.s][1], `${m.s}: ${m.g === 'kombi' ? 'örtlich + global' : m.g === 'rang' ? 'ein Wert aus vielen' : m.g === 'global' ? 'ein Wert fürs ganze Element' : 'ein Wert pro Stelle'}`)],
@@ -106,7 +108,7 @@ export const MASSE: SchrittMap = {
     ]);
   },
   g24: (p) => {
-    const b = bildVon('g24', p), k = (n: number): Bild => quer({ kreise: [{ r: RQ.max, t: 'GN aussen herum', farbe: C.R }, { r: RQ.min, t: 'GX innen hinein', farbe: C.L }, { r: RQ.mittel, t: 'GG, GC dazwischen', farbe: C.V }].slice(0, n) });
+    const b = bildVon('g24', p), k = (n: number): Bild => quer({ kreise: [{ ...RQ.aussen, t: 'GN aussen herum', farbe: C.R }, { ...RQ.innen, t: 'GX innen hinein', farbe: C.L }, { ...RQ.mittel, t: 'GG, GC dazwischen', farbe: C.V }].slice(0, n) });
     return E([
       ['Im Symbol steht ein Fragezeichen, dahinter ACS. Was muss an die Stelle des Fragezeichens?', hebe(b, '?')],
       ['ACS heisst beliebiger Querschnitt. Du schneidest die Welle an irgendeiner Stelle und schaust auf die Schnittfläche.', zylinder({ schnitt: true, text: 'ACS: Schnitt an beliebiger Stelle', farbe: C.V })],

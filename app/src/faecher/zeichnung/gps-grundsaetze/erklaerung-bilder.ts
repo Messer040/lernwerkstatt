@@ -70,7 +70,7 @@ const X0 = 90, X1 = 550, CY = 125, RR = 52;
 /** Abweichung der Mantellinie (nach aussen positiv), u = 0 … 1. Eine hohe Stelle, sonst flache Wellen. */
 const w0 = (u: number) => 15 * Math.exp(-(((u - 0.3) / 0.09) ** 2)) - 5 * Math.sin(u * 9);
 const N = 90, WERTE = Array.from({ length: N + 1 }, (_, i) => w0(i / N));
-export const AB = { max: Math.max(...WERTE), min: Math.min(...WERTE), mittel: WERTE.reduce((a, b) => a + b, 0) / WERTE.length };
+export const AB = { max: Math.max(...WERTE), min: Math.min(...WERTE), mittel: WERTE.reduce((a, b) => a + b, 0) / WERTE.length, volumen: Math.sqrt(WERTE.reduce((a, b) => a + (RR + b) ** 2, 0) / WERTE.length) - RR };
 export const zylinder = (o: { r?: number; text?: string; farbe?: string; lp?: boolean; stufen?: boolean; kugel?: boolean; flaeche?: boolean; schnitt?: boolean; unten?: string }): Bild => bild(o.unten ? 240 : 214, 'Welle mit übertriebenem Formfehler', (s) => {
   const pt = (vz: number) => WERTE.map((v, i) => [X0 + (i / N) * (X1 - X0), CY + vz * (RR + v)]);
   G.poly(s, [...pt(-1), ...pt(1).reverse()], o.flaeche ? '#ffe98a' : undefined);
@@ -80,7 +80,7 @@ export const zylinder = (o: { r?: number; text?: string; farbe?: string; lp?: bo
     const x = X0 + (i / N) * (X1 - X0);
     line(s, x, CY + vz * (RR + WERTE[i]), x, CY + vz * (RR + (o.r ?? 0)), { stroke: C.V, 'stroke-width': 2.6 });
   }
-  if (o.r !== undefined) s.append(el('rect', { x: X0 - 14, y: CY - RR - o.r, width: X1 - X0 + 28, height: 2 * (RR + o.r), fill: 'none', stroke: farbe, 'stroke-width': 2.4, 'stroke-dasharray': '9 6' }));
+  if (o.r !== undefined) s.append(el('rect', { x: X0 - (o.flaeche ? 0 : 14), y: CY - RR - o.r, width: X1 - X0 + (o.flaeche ? 0 : 28), height: 2 * (RR + o.r), fill: 'none', stroke: farbe, 'stroke-width': 2.4, 'stroke-dasharray': '9 6' }));
   if (o.text) wort(s, 320, 32, o.text, { fill: farbe, 'font-weight': 600 });
   if (o.lp) for (const u of [0.12, 0.3, 0.62, 0.88]) {
     const x = X0 + u * (X1 - X0), r = RR + w0(u);
@@ -98,14 +98,25 @@ export const zylinder = (o: { r?: number; text?: string; farbe?: string; lp?: bo
 // ---------- Unrunder Querschnitt ----------
 const rq = (a: number) => 78 + 6 * Math.cos(3 * a + 0.6) + 5 * Math.cos(2 * a - 0.4);
 const RQW = Array.from({ length: 360 }, (_, i) => rq((i * Math.PI) / 180));
-export const RQ = { max: Math.max(...RQW), min: Math.min(...RQW), mittel: 78 };
-/** kreise = Radien angepasster Kreise mit Text rechts. */
-export const quer = (o: { umfang?: boolean; flaeche?: boolean; lp?: boolean; kreise?: { r: number; t: string; farbe?: string }[]; text?: string[] }): Bild => bild(230, 'Querschnitt mit übertriebenem Formfehler', (s) => {
+interface Kreis { r: number; m?: [number, number] }
+/** Anliegender Kreis: Mitte suchen, bis der Umkreis am kleinsten bzw. der Inkreis am grössten ist (er berührt dann an mehreren Stellen). */
+const anliegend = (aussen: boolean): Kreis => {
+  let best: Required<Kreis> = { r: aussen ? 1e9 : 0, m: [0, 0] };
+  for (let dx = -12; dx <= 12; dx += 0.5) for (let dy = -12; dy <= 12; dy += 0.5) {
+    const d = RQW.map((w, i) => { const a = (i * Math.PI) / 180; return Math.hypot(w * Math.cos(a) - dx, -w * Math.sin(a) - dy); });
+    const r = aussen ? Math.max(...d) : Math.min(...d);
+    if (aussen ? r < best.r : r > best.r) best = { r, m: [dx, dy] };
+  }
+  return best;
+};
+export const RQ: Record<'aussen' | 'innen' | 'mittel', Kreis> = { aussen: anliegend(true), innen: anliegend(false), mittel: { r: 78 } };
+/** kreise = angepasste Kreise (Radius, Mitte) mit Text rechts. */
+export const quer = (o: { umfang?: boolean; flaeche?: boolean; lp?: boolean; kreise?: (Kreis & { t: string; farbe?: string })[]; text?: string[] }): Bild => bild(230, 'Querschnitt mit übertriebenem Formfehler', (s) => {
   const cx = 170, cy = 115, p = Array.from({ length: 120 }, (_, i) => { const a = (i * Math.PI) / 60; return [cx + rq(a) * Math.cos(a), cy - rq(a) * Math.sin(a)]; });
   G.poly(s, p, o.flaeche ? '#ffe98a' : undefined);
   if (o.umfang) s.append(el('polygon', { points: p.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' '), fill: 'none', stroke: '#e0b400', 'stroke-width': 6 }));
   mittellinie(s, cx - 104, cy, cx + 104, cy); mittellinie(s, cx, cy - 104, cx, cy + 104);
-  (o.kreise ?? []).forEach((k) => s.append(el('circle', { cx, cy, r: k.r, fill: 'none', stroke: k.farbe ?? C.R, 'stroke-width': 2.4, 'stroke-dasharray': '9 6' })));
+  (o.kreise ?? []).forEach((k) => s.append(el('circle', { cx: cx + (k.m?.[0] ?? 0), cy: cy + (k.m?.[1] ?? 0), r: k.r, fill: 'none', stroke: k.farbe ?? C.R, 'stroke-width': 2.4, 'stroke-dasharray': '9 6' })));
   if (o.lp) for (const a of [0.5, 1.9, 2.75]) {
     const q = (w: number) => [cx + rq(w) * Math.cos(w), cy - rq(w) * Math.sin(w)], [x1, y1] = q(a), [x2, y2] = q(a + Math.PI);
     mass(s, x1, y1, x2, y2, C.L);

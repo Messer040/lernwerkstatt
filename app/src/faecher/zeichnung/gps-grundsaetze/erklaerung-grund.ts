@@ -163,7 +163,7 @@ export const GRUND: SchrittMap = {
     ['Grundsatz der Dezimaldarstellung: Stellen, die nicht dastehen, sind Nullen. Auch in der Vergrösserung liegt der Punkt genau auf dem Strich.', lupe([['49', '50', '51'], ['49,9', '50,0', '50,1'], ['49,99', '50,00', '50,01']])],
     [`Das geht endlos so weiter. Du liest das Mass so: ${R('g10', p)}.`, merk(lupe([['49,99', '50,00', '50,01']]), '50 = 50,000 000 …')],
     ['«Als gerundeter Wert mit freier Stelle» gilt vielleicht im Rechnen. Auf der Zeichnung nicht. Wie viel ein Teil abweichen darf, sagt allein die Toleranz.', kreuz(dazu(lupe([['49,5', '50', '50,5']]), (s) => s.append(el('rect', { x: 60, y: 30, width: 520, height: 40, fill: C.V, opacity: 0.18 }))), 320, 50, 60, 24)],
-    ['Probe: ±0,2 ist auch genau ±0,2000. Bei 50 ±0,2 ist das Höchstmass 50,2 mm. Ein Teil mit 50,204 mm liegt darüber und ist Ausschuss.', dazu(lupe([['50,1', '50,2', '50,3']]), (s) => { s.append(el('rect', { x: 60, y: 36, width: 260, height: 28, fill: C.M, opacity: 0.22 })); pfeil(s, 341, 14, 341, 44, 'F', 3); wort(s, 392, 22, '50,204', { fill: C.F, 'font-weight': 700 }); })],
+    ['Probe: ±0,2 ist auch genau ±0,2000. Bei 50 ±0,2 ist das Höchstmass 50,2 mm. Ein Teil mit 50,204 mm liegt darüber und ist Ausschuss.', dazu(lupe([['50,19', '50,20', '50,21']]), (s) => { s.append(el('rect', { x: 60, y: 36, width: 260, height: 28, fill: C.M, opacity: 0.22 })); pfeil(s, 424, 14, 424, 44, 'F', 3); wort(s, 476, 22, '50,204', { fill: C.F, 'font-weight': 700 }); })],
   ]),
 
   g11: (p) => {

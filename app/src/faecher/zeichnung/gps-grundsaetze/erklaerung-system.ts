@@ -13,7 +13,7 @@ const KEIN: Record<string, string> = {
   Härte: 'Härte ist eine Eigenschaft des Werkstoffs. An der Gestalt des Teils ändert sie nichts.',
   Werkstoff: 'Der Werkstoff steht im Schriftfeld. Er sagt, woraus das Teil ist, nicht welche Gestalt es hat.',
   Passung: 'Eine Passung entsteht erst zwischen zwei Teilen. Jedes einzelne Teil hat dabei nur ein Grössenmass.',
-  Bezug: 'Ein Bezug ist der Ausgangspunkt für Richtung, Ort und Lauf. Er wird selber nicht toleriert, er hilft nur.',
+  Bezug: 'Ein Bezug ist der Ausgangspunkt für Richtung, Ort und Lauf. Er sagt, wovon aus gemessen wird, und beschreibt selber keine Abweichung.',
   Gewicht: 'Das Gewicht folgt aus Volumen und Dichte. Es ist keine geometrische Eigenschaft.',
 };
 const winkelBild: Bild = bild(200, 'Winkel als Grössenmass und als Abstand', (s) => {
@@ -108,7 +108,7 @@ export const SYSTEM: SchrittMap = {
     return E([
       ['Hinter ⌀20 ±0,1 steckt mehr, als man sieht. Denke an ein Kochrezept: Was macht man, und in welcher Reihenfolge?', b],
       [`a) Für das Zweipunktmass braucht es drei Schritte nacheinander. Vertauschen geht nicht. Ein solches Rezept ist der Spezifikationsoperator: ${R('g28', p, 0)}.`, rezept(3)],
-      ['b) Fehlt im Rezept ein Schritt, rechnet jeder anders. Am unrunden Teil gibt es dann mehrere richtige Durchmesser.', quer({ lp: true, kreise: [{ r: RQ.max, t: 'aussen gemessen?' }, { r: RQ.min, t: 'innen gemessen?', farbe: C.V }] })],
+      ['b) Fehlt im Rezept ein Schritt, rechnet jeder anders. Am unrunden Teil gibt es dann mehrere richtige Durchmesser.', quer({ lp: true, kreise: [{ ...RQ.aussen, t: 'aussen gemessen?' }, { ...RQ.innen, t: 'innen gemessen?', farbe: C.V }] })],
       [`Ein vollständiges Rezept lässt nur eine Deutung zu: ${R('g28', p, 1)}. «Die Messunsicherheit» bleibt trotzdem, denn sie entsteht erst beim Prüfen.`, merk(rezept(3), 'alles festgelegt = nur 1 Deutung')],
       ['c) Vor der Zeichnung kommt die Funktion, zum Beispiel «Die Welle muss sich im Lager drehen». Auch sie braucht einen Operator.', opKette([0])],
       [`Der Name sagt es: ${R('g28', p, 2)}. Die Spezifikation bildet ihn nach, die Prüfung bildet wieder die Spezifikation nach.`, opKette([0, 1, 2])],

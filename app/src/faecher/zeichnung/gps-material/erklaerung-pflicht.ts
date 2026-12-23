@@ -64,7 +64,7 @@ export const PFLICHT: SchrittMap = {
     const st = (a: number[], w = false): Bild => teilung(`Bohrung ⌀${f2(p.D)}`, [[5, `Schraube ${f2(d)}`, C.INK], [2, w ? f2(t) : 't', C.V], [2, w ? f2(t) : 't', C.V], [2, `s ${f2(p.s)}`, C.M]], a);
     return E([
       [gegGes(`Bohrung ${l(`⌀${k2(p.D)} +0,2/0`)}, Schraube höchstens ${l(`⌀${p.m} mm`)}, Restspiel ${l(`${k2(p.s)} mm`)}.`, `Positionstoleranz t für beide Teile, MMVS, Rahmen`), sk('?')],
-      ['Deine Skizze zeigt den schlimmsten Fall: Die Bohrung sitzt ganz rechts, die Schraube ganz links. Beide Male kleinste Bohrung und dickste Schraube.', hebe(sk('?'), 'ganz nach rechts', 'ganz nach links')],
+      ['Deine Skizze zeigt den schlimmsten Fall: Die Bohrung sitzt ganz rechts, die Schraube ganz links. Dazu ist die Bohrung am kleinsten und die Schraube am dicksten.', hebe(sk('?'), 'ganz nach rechts', 'ganz nach links')],
       ['Teile den Durchmesser der Bohrung in Stücke. Ein Stück braucht die Schraube, je ein Stück brauchen die zwei Lagefehler. Ein Stück bleibt als Spiel.', st([])],
       [`a) Zuerst die ganze Luft: ${f2(p.D)} − ${f2(d)} = ${f2(luft)} mm. Davon bleibt das Restspiel weg: ${eq(`2 · t = ${f2(luft)} − ${f2(p.s)} = ${mm(f2(ges))}`)}.`, merk(st([1, 2]), `2 · t = ${f2(p.D)} − ${f2(d)} − ${f2(p.s)} = ${f2(ges)} mm`)],
       [`b) Deckel und Gehäuse teilen sich das gerecht: ${eq(`${f2(ges)} : 2 = ${mm(f2(t))}`)}. Schreibe also ⌀${k2(t)} in beide Rahmen.`, merk(st([1, 2], true), `t = ${f2(ges)} : 2 = ${f2(t)} mm`)],
