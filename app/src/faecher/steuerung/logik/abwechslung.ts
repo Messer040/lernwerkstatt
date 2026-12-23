@@ -1,6 +1,6 @@
-// Abwechslung Runde 2 (22.12.2026): Tabelle selbst aufstellen, Messprotokoll deuten, Zeitverlauf zeichnen, Regler auswerten.
-// Schreibweise nach TB S. 455 (* = UND, + = ODER). Zeiten und Temperaturen sind Werte der Aufgabe. Kein Tabellenwert:
-// In diesem Thema gibt es im Tabellenbuch nur Symbole und Funktionstabellen, keine Zahlen zum Nachschlagen.
+// Abwechslung Runde 2 (22.12.2026): Tabelle selbst aufstellen, Messprotokoll deuten, Zeitverlauf zeichnen, Regler auswerten, Kennbuchstaben nachschlagen.
+// Schreibweise nach TB S. 455 (* = UND, + = ODER). Zeiten und Temperaturen sind Werte der Aufgabe. Zahlen zum Nachschlagen
+// gibt es zu diesem Thema im Tabellenbuch nicht. lo48 lässt darum Kennbuchstaben nachschlagen (TB S. 458).
 import { task, type Task } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { fmt, mischen, pick } from '../../../core/zahl';
@@ -9,6 +9,7 @@ import { ord, sauber, W } from '../../maschinen/hilfe';
 import { diagramm, type Pkt } from '../../werkstoff/fe-c/bilder-abwechslung';
 import { zeitDiagramm } from '../grafcet/bilder';
 import * as B from './bilder';
+import { messstelle } from './bilder-abwechslung';
 import { belegungen, gatter, quer, type Bit, type Gatter } from './logik';
 
 // ---------- lo44: 2-aus-3-Auswahl ----------
@@ -134,7 +135,42 @@ const LO47: Task = task<P47>({
     `d) ${eq(`e = ${p.w} °C − ${fmt(p.w + p.dx / 2, 0)} °C = <b>−${fmt(p.dx / 2, 0)} °C</b>`)}. Minus heisst: zu warm, die Heizung geht aus.`,
     'Kleinere Schaltdifferenz: genauer, aber der Regler schaltet öfter und nutzt sich schneller ab.',
   ],
-  loesungsbild: (p) => { const n = p.h + p.k; return diagramm({ titel: 'Badtemperatur mit Zweipunktregler', x: { von: 0, bis: 2 * n, schritt: 2, text: 't in min' }, y: { von: p.w - 10, bis: p.w + 10, schritt: 5, text: 'x in °C' }, linien: [{ y: p.w, t: `w = ${p.w} °C`, f: '#1f7a4d' }], serien: [{ pts: reglerReihe(p), punkte: true }], marken: [{ x: p.h, y: p.w + p.dx / 2, t: 'Heizung aus', dy: -12, dx: 0, anker: 'middle', punkt: false }, { x: n, y: p.w - p.dx / 2, t: 'Heizung ein', dy: 28, dx: 0, anker: 'middle', punkt: false }] }); },
+  loesungsbild: (p) => { const n = p.h + p.k; return diagramm({ titel: 'Badtemperatur mit Zweipunktregler', x: { von: 0, bis: 2 * n, schritt: 2, text: 't in min' }, y: { von: p.w - 10, bis: p.w + 10, schritt: 5, text: 'x in °C' }, linien: [{ y: p.w, t: 'w', f: '#1f7a4d' }], serien: [{ pts: reglerReihe(p), punkte: true }], marken: [{ x: p.h, y: p.w + p.dx / 2, t: 'Heizung aus', dy: -12, dx: 0, anker: 'middle', punkt: false }, { x: n, y: p.w - p.dx / 2, t: 'Heizung ein', dy: 28, dx: 0, anker: 'middle', punkt: false }] }); },
 });
 
-export const ABWECHSLUNG: Task[] = sauber([LO44, LO45, LO46, LO47]);
+// ---------- lo48: Kennbuchstaben einer Messstelle ----------
+/** Kennbuchstaben der Prozessleittechnik, TB S. 458. */
+const GROESSE48: Record<string, string> = { T: 'Temperatur', P: 'Druck', L: 'Füllstand', F: 'Durchfluss' };
+const FUNKT48: Record<string, [string, string]> = {
+  IC: ['anzeigen und selbstständig regeln', 'Regeln hat den Buchstaben C.'], IR: ['anzeigen und den Wert aufzeichnen', 'Aufzeichnen hat den Buchstaben R.'],
+  IQ: ['anzeigen und die Menge zählen', 'Zählen (Integral) hat den Buchstaben Q.'], ID: ['anzeigen und die Differenz bilden', 'Die Differenz hat den Buchstaben D.'],
+};
+const AUSSEN48: Record<string, string> = { AH: 'Alarm beim oberen Grenzwert', AL: 'Alarm beim unteren Grenzwert', SH: 'Schalten beim oberen Grenzwert', SL: 'Schalten beim unteren Grenzwert' };
+/** Umgekehrt: Wunsch → Buchstaben. Falsche Antworten mit Erklärung. */
+const WUNSCH48: { t: string; r: string; f: [string, string][] }[] = [
+  { t: 'Die Drehzahl einer Spindel soll angezeigt werden. Wird sie zu hoch, kommt ein Alarm.', r: 'SI und AH', f: [['DI und AH', 'D als erster Buchstabe heisst Dichte. Drehzahl ist S (Speed).'], ['SI und AL', 'L heisst unterer Grenzwert. «Zu hoch» ist H.'], ['SC und AH', 'C heisst regeln. Verlangt ist nur eine Anzeige, also I.']] },
+  { t: 'Der Ölstand im Tank soll angezeigt werden. Ist er zu tief, kommt ein Alarm.', r: 'LI und AL', f: [['TI und AL', 'T heisst Temperatur, nicht Tank. Füllstand ist L (Level).'], ['LI und AH', 'H heisst oberer Grenzwert. «Zu tief» ist L.'], ['LR und AL', 'R heisst aufzeichnen. Verlangt ist nur eine Anzeige, also I.']] },
+];
+type P48 = { g: string; f: 'IC' | 'IR'; a: string; w: number; o: number[][] };
+const LO48: Task = task<P48>({
+  id: 'lo48', karte: 'regeln', stufe: 2, familie: 'umgekehrt', title: 'Buchstaben im Anlagenplan nachschlagen', src: 'Kennbuchstaben nach TB S. 458',
+  gen: erst<P48>({ g: 'T', f: 'IC', a: 'AH', w: 1, o: [[1, 0, 2, 3], [2, 0, 1, 3], [1, 2, 0, 3], [2, 1, 0, 3]] }, () => ({ g: pick(Object.keys(GROESSE48)), f: pick(['IC', 'IR'] as const), a: pick(Object.keys(AUSSEN48)), w: pick([0, 1]), o: ord(4, 4, 4, 4) })),
+  text: (p) => `Du zeichnest das Gestell für eine Kühlanlage. Im Plan der Anlage hängt an einer Rohrleitung ein Oval mit den Buchstaben <b>${p.g}${p.f}</b>. Rechts daneben, ausserhalb des Ovals, steht <b>${p.a}</b>. Schlag die Buchstaben im Tabellenbuch nach (Regelungstechnik, «Prozessleittechnik PCE», drei kleine Tabellen). Skizziere das Oval und schreib zu jedem Buchstaben seine Bedeutung. a) Was wird gemessen? b) Was geschieht mit dem Messwert? c) Was bedeutet ${p.a}? d) Umgekehrt: ${WUNSCH48[p.w].t} Was schreibst du ins Oval und daneben?`,
+  asks: (p) => [
+    W('a) gemessen wird', p.o[0], GROESSE48[p.g], Object.keys(GROESSE48).filter((x) => x !== p.g).map((x) => [GROESSE48[x], `${GROESSE48[x]} hat als ersten Buchstaben ${x}.`])),
+    W('b) Messwert', p.o[1], FUNKT48[p.f][0], Object.keys(FUNKT48).filter((x) => x !== p.f).map((x) => FUNKT48[x])),
+    W(`c) ${p.a}`, p.o[2], AUSSEN48[p.a], Object.keys(AUSSEN48).filter((x) => x !== p.a).map((x) => [AUSSEN48[x], `Das wäre ${x}. A = Alarm, S = Schalten, H = oberer, L = unterer Grenzwert.`])),
+    W('d) Buchstaben', p.o[3], WUNSCH48[p.w].r, WUNSCH48[p.w].f),
+  ],
+  tipps: () => ['Die Tabelle hat drei Teile: erster Buchstabe, weitere Buchstaben im Oval, Buchstaben ausserhalb.', 'Der gleiche Buchstabe kann je nach Platz etwas anderes heissen. L ist vorne der Füllstand, ausserhalb der untere Grenzwert.', 'Viele Buchstaben kommen aus dem Englischen: Level, Flow, Pressure, Speed, High, Low.'],
+  loesung: (p) => [
+    'Regel: zuerst die Messgrösse, dann was damit geschieht, ausserhalb des Ovals die Grenzwerte.',
+    `a) ${p.g} = <b>${GROESSE48[p.g]}</b>.`,
+    `b) I = anzeigen, ${p.f[1]} = ${p.f === 'IC' ? 'selbstständig regeln' : 'aufzeichnen'}: <b>${FUNKT48[p.f][0]}</b>.`,
+    `c) ${p.a[0]} = ${p.a[0] === 'A' ? 'Alarm' : 'Schalten'}, ${p.a[1]} = ${p.a[1] === 'H' ? 'oberer' : 'unterer'} Grenzwert: <b>${AUSSEN48[p.a]}</b>.`,
+    `d) <b>${WUNSCH48[p.w].r}</b>.`,
+  ],
+  loesungsbild: (p) => messstelle(p.g, p.f[1], p.a, GROESSE48[p.g], p.f === 'IC' ? 'regeln' : 'aufzeichnen', AUSSEN48[p.a]),
+});
+
+export const ABWECHSLUNG: Task[] = sauber([LO44, LO45, LO46, LO47, LO48]);

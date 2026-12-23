@@ -65,7 +65,7 @@ type P44 = { i: number[]; o: number[][] };
 const BZ44: Task = task<P44>({
   id: 'bz44', karte: 'chemie', stufe: 3, familie: 'umgekehrt', title: 'Drei Stangen, Etiketten weg',
   gen: erst<P44>({ i: [2, 0, 3, 1], o: [[1, 0, 2, 3], [2, 3, 0, 1], [0, 2, 1, 3]] }, () => ({ i: mischen([0, 1, 2, 3, 4, 5]).slice(0, 4), o: ord(4, 4, 4) })),
-  text: (p) => `Im Lager liegen drei Stangen ohne Etikett. Ein Prüfgerät misst die Zusammensetzung in %:<table class="tabelle"><tr><th>Stange</th><th>C</th><th>Cr</th><th>Ni</th><th>Mo</th><th>Mn</th></tr>${p.i.slice(0, 3).map((j, n) => `<tr><td>${'ABC'[n]}</td>${ANALYSE[j].w.map((x) => `<td>${fmt(x, 2)}</td>`).join('')}</tr>`).join('')}</table>Messwerte weichen immer etwas vom Kurznamen ab. Kleine Mengen (unter etwa 0,2 % Cr oder Ni) und Mangan bis etwa 0,8 % sind bei Stahl normal und stehen nicht im Namen. Welcher Stahl ist welche Stange?`,
+  text: (p) => `Im Lager liegen drei Stangen ohne Etikett. Ein Prüfgerät misst die Zusammensetzung in %:<table class="tabelle"><tr><th>Stange</th><th>C</th><th>Cr</th><th>Ni</th><th>Mo</th><th>Mn</th></tr>${p.i.slice(0, 3).map((j, n) => `<tr><td>${'ABC'[n]}</td>${ANALYSE[j].w.map((x) => `<td>${fmt(x, 2)}</td>`).join('')}</tr>`).join('')}</table>Messwerte weichen immer etwas vom Kurznamen ab. Kleine Mengen (unter etwa 0,2 % Cr, Ni oder Mo) stehen nicht im Namen. Mangan bis etwa 0,8 % auch nicht, bei nichtrostendem Stahl bis 2 %. Welcher Stahl ist welche Stange?`,
   asks: (p) => [0, 1, 2].map((n) => W(`Stange ${'ABC'[n]}`, p.o[n], ANALYSE[p.i[n]].k, p.i.filter((_, j) => j !== n).map((j) => [ANALYSE[j].k, `${ANALYSE[j].k} liest man so: ${ANALYSE[j].lies}. Das passt nicht zu dieser Zeile.`]))),
   tipps: () => ['Schau zuerst auf Chrom: über 5 % heisst hochlegiert, der Name beginnt mit X.', 'Dann C mal 100: Das ist die erste Zahl im Namen.', 'Cr und Mn mal 4, Mo mal 10. Runde auf die nächste ganze Zahl. Stimmt es nicht genau, zählt der nächste Name.'],
   loesung: (p) => [
@@ -123,7 +123,7 @@ const BZ45: Task = task<P45>({
 // ---------- bz46: alte Gussbezeichnung ----------
 type P46 = { art: 'L' | 'S'; z: number; o: number[][] };
 const BZ46: Task = task<P46>({
-  id: 'bz46', karte: 'guss', stufe: 2, familie: 'umgekehrt', title: 'Alte Zeichnung: Was heisst GG-25?', src: 'nach TB S. 172',
+  id: 'bz46', karte: 'guss', stufe: 2, familie: 'umgekehrt', title: 'Alte Zeichnung: Gussname übersetzen', src: 'nach TB S. 172',
   gen: erst<P46>({ art: 'L', z: 25, o: [[1, 0, 2, 3], [2, 0, 1]] }, () => ({ ...pick([...[15, 20, 25, 30].map((z) => ({ art: 'L' as const, z })), ...[40, 50, 60, 70].map((z) => ({ art: 'S' as const, z }))]), o: ord(4, 3) })),
   text: (p) => `Du überarbeitest eine alte Zeichnung. Im Schriftfeld steht als Werkstoff «${p.art === 'L' ? 'GG' : 'GGG'}-${p.z}». So schreibt man heute nicht mehr. Im Tabellenbuch (Tabelle «Einteilung der Gusseisenwerkstoffe», Spalte Beispiele) steht bei jeder Gusseisenart der heutige Name und darunter in Klammern der alte. Vergleiche die Paare und finde die Regel. a) Welche Mindestzugfestigkeit hat der Werkstoff? b) Wie beginnt sein heutiger Kurzname? c) Welche Form hat der Grafit?`,
   asks: (p) => {

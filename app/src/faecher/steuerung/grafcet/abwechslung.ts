@@ -1,6 +1,6 @@
-// Abwechslung Runde 2 (22.12.2026): Ablauf aus dem Text zeichnen, SPS-Protokoll auswerten, Schleife mit Zähler.
+// Abwechslung Runde 2 (22.12.2026): Ablauf aus dem Text zeichnen, SPS-Protokoll auswerten, Schleife mit Zähler, Zeitbedingung nachschlagen.
 // Darstellung nach TB S. 440–445, Endschalter wie im Kapitel (–BG1 eingefahren, –BG2 ausgefahren). Zeiten sind Werte der Aufgabe.
-// Kein Tabellenwert: Im Tabellenbuch stehen zu Grafcet nur Symbole, keine Zahlen.
+// Im Tabellenbuch stehen zu Grafcet nur Symbole, keine Zahlen: gr49 lässt darum eine Schreibweise nachschlagen (TB S. 442).
 import { task, type Task } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
@@ -15,7 +15,7 @@ const ablauf = (s: string): Ablauf => s.split(' ').map((g) => g.split(',') as Be
 // ---------- gr46: Mehrfachhub ----------
 type P46 = { n: 2 | 3; o: number[][] };
 const GR46: Task = task<P46>({
-  id: 'gr46', karte: 'entwurf', stufe: 3, familie: 'begruenden', title: 'Zweimal prägen: Ablauf selbst zeichnen',
+  id: 'gr46', karte: 'entwurf', stufe: 3, familie: 'begruenden', title: 'Mehrmals prägen: Ablauf selbst zeichnen',
   gen: erst<P46>({ n: 2, o: [[1, 0, 2, 3], [1, 0, 2]] }, () => ({ n: pick([2, 3] as const), o: ord(4, 3) })),
   text: (p) => `Zylinder –MM1 spannt ein Blech. Dann prägt Zylinder –MM2 <b>${p.n === 2 ? 'zweimal' : 'dreimal'}</b> hintereinander (jedes Mal ganz aus- und wieder ganz einfahren). Danach öffnet –MM1 die Spannung. Endschalter: –BG1 (–MM1 eingefahren), –BG2 (–MM1 ausgefahren), –BG3 (–MM2 eingefahren), –BG4 (–MM2 ausgefahren). Skizziere das Weg-Schritt-Diagramm und den Grafcet ohne Zähler: für jede Bewegung ein eigener Schritt, davor der Anfangsschritt. a) Wie viele Schritte hat der Grafcet, mit Anfangsschritt? b) In wie vielen Schritten wird –QM2-14 (–MM2 ausfahren) angesteuert? c) Welche Bedingung steht nach einem Schritt, in dem –MM2 einfährt? d) –MM1 ist ausgefahren, –MM2 eingefahren. Warum genügen diese Signale nicht, um den nächsten Befehl zu bestimmen?`,
   asks: (p) => [
@@ -106,4 +106,42 @@ const GR48: Task = task<P48>({
   loesungsbild: (p) => zaehlSchleife(p.n),
 });
 
-export const ABWECHSLUNG: Task[] = sauber([GR46, GR47, GR48]);
+// ---------- gr49: Zeitbedingung aus dem Auftrag, Schreibweise nachschlagen ----------
+type P49 = { t1: number; t2: number; a: number; n: number; o: number[][] };
+const w49 = (p: P49) => { const b = p.a + p.n, ein = p.a + p.t1, aus = b + p.t2, kurz = aus + 4; return { b, ein, aus, kurz, kn: p.t1 - 1 }; };
+const T49 = 40;
+const GR49: Task = task<P49>({
+  id: 'gr49', karte: 'akt', stufe: 3, familie: 'umgekehrt', title: 'Absaugung: Bedingung selbst schreiben', src: 'nach TB S. 442',
+  gen: erst<P49>({ t1: 3, t2: 6, a: 4, n: 10, o: [[1, 0, 2, 3], [1, 0, 2]] }, () => ({ t1: pick([2, 3, 4]), t2: pick([5, 6, 7, 8]), a: pick([3, 4, 5, 6]), n: pick([8, 10, 12]), o: ord(4, 3) })),
+  text: (p) => { const w = w49(p); return `Eine Schleifmaschine hat eine Absaugung mit dem Motor –MA1. Der Sensor –BG5 meldet 1, solange geschliffen wird. Auftrag: Die Absaugung startet erst <b>${p.t1} s nach</b> der Meldung von –BG5. Ist –BG5 wieder 0, läuft sie noch <b>${p.t2} s nach</b>. Schritt 6 ist die ganze Zeit aktiv (0 … ${T49} s). Schlag im Tabellenbuch nach, wie man das schreibt (Grafcet, Aktionen «mit zeitabhängiger Zuweisungsbedingung»). Zeichne dann untereinander –BG5 und –MA1 über der Zeit. –BG5 meldet von ${p.a} s bis ${w.b} s, dann nochmals ganz kurz von ${w.kurz} s bis ${w.kurz + w.kn} s. a) Was steht über dem Aktionskasten? b) Wann startet die Absaugung zum ersten Mal? c) Wie lange läuft sie beim ersten Schleifen? d) Was macht sie bei der kurzen Meldung?`; },
+  asks: (p) => { const w = w49(p); return [
+    W('a) Bedingung', p.o[0], `${p.t1}s/–BG5/${p.t2}s`, [
+      [`${p.t2}s/–BG5/${p.t1}s`, 'Vertauscht: Links vom Signal steht die Einschaltverzögerung, rechts die Ausschaltverzögerung.'],
+      [`–BG5/${p.t1}s/${p.t2}s`, 'Das Signal steht zwischen den beiden Zeiten, nicht davor.'],
+      [`${p.t1}s/–MA1/${p.t2}s`, 'In die Mitte gehört das Signal, das die Zeit auslöst. –MA1 ist der Motor, er steht im Kasten.'],
+    ]),
+    { k: 'b) Start bei', unit: 's', v: w.ein, exakt: true, d: 0 },
+    { k: 'c) Laufzeit', unit: 's', v: w.aus - w.ein, exakt: true, d: 0 },
+    W('d) kurze Meldung', p.o[1], 'Sie startet gar nicht.', [
+      [`Sie läuft nur ${w.kn} s lang.`, `–BG5 ist schon wieder 0, bevor die ${p.t1} s Einschaltverzögerung um sind.`],
+      [`Sie läuft ${p.t2} s lang nach.`, 'Nachlaufen kann nur, was schon läuft. Die Absaugung ist aber noch aus.'],
+    ]),
+  ]; },
+  fehler: (p) => [
+    { ask: 1, v: p.a, msg: 'Hier meldet –BG5. Die Einschaltverzögerung kommt noch dazu.' },
+    { ask: 2, v: p.n, msg: 'So lange meldet –BG5. Die Absaugung startet später und läuft nach.' },
+    { ask: 2, v: p.n + p.t2, msg: 'Der Start kommt verspätet. Diese Zeit geht vorne weg.' },
+    { ask: 2, v: p.n - p.t1, msg: 'Das Nachlaufen fehlt noch.' },
+  ],
+  tipps: () => ['Im Tabellenbuch steht als Beispiel ein Rührwerk mit zwei Zeiten. Was bedeutet die linke, was die rechte Zeit?', 'Start = steigende Flanke von –BG5 + linke Zeit. Ende = fallende Flanke + rechte Zeit.', 'Bei der kurzen Meldung: Ist –BG5 noch 1, wenn die linke Zeit um ist?'],
+  loesung: (p) => { const w = w49(p); return [
+    `Formel ohne Zahlen: ${eq('t_ein = Flanke 0→1 + t_1')} und ${eq('t_aus = Flanke 1→0 + t_2')}`,
+    `a) <b>${p.t1}s/–BG5/${p.t2}s</b>: links die Einschaltverzögerung, in der Mitte das Signal, rechts die Ausschaltverzögerung.`,
+    `b) ${eq(`${p.a} s + ${p.t1} s = <b>${w.ein} s</b>`)}`,
+    `c) Ende: ${eq(`${w.b} s + ${p.t2} s = ${w.aus} s`)}. Laufzeit: ${eq(`${w.aus} s − ${w.ein} s = <b>${w.aus - w.ein} s</b>`)}`,
+    `d) <b>Sie startet gar nicht.</b> –BG5 meldet nur ${w.kn} s, nötig wären ${p.t1} s. Darum schaltet die Absaugung nicht bei jeder kurzen Berührung ein.`,
+  ]; },
+  loesungsbild: (p) => { const w = w49(p); return B.zeitDiagramm([{ name: 'Schritt 6', iv: [[0, T49]] }, { name: '–BG5', iv: [[p.a, w.b], [w.kurz, w.kurz + w.kn]] }, { name: '–MA1', iv: [[w.ein, w.aus]] }], T49, { titel: 'Signale über der Zeit' }); },
+});
+
+export const ABWECHSLUNG: Task[] = sauber([GR46, GR47, GR48, GR49]);

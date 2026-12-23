@@ -1,12 +1,12 @@
-// Abwechslung Runde 2 (22.12.2026): Normzylinder bei anderem Druck, Messreihe mit Fehler, Schaltplan selbst zeichnen, Luftverbrauch.
-// Basis: TB S. 436 (Kolbenkräfte bei 6 bar, η = 0,88; Diagramm Luftverbrauch). Messwerte sind Werte der Aufgabe.
+// Abwechslung Runde 2 (22.12.2026): Normzylinder bei anderem Druck, Messreihe mit Fehler, Weg-Zeit-Diagramm selbst zeichnen, Luftverbrauch.
+// Basis: TB S. 436 (Kolbenkräfte bei 6 bar, η = 0,88; Diagramm Luftverbrauch). Messwerte und Zeiten sind Werte der Aufgabe.
+// Schaltpläne zeichnen steht im Kapitel Pneumatik-Baukasten, darum hier nicht.
 import { task, type Task } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
-import { ord, sauber, W } from '../../maschinen/hilfe';
+import { sauber } from '../../maschinen/hilfe';
 import { diagramm, saeulen, type Pkt } from '../../werkstoff/fe-c/bilder-abwechslung';
-import * as B from './bilder';
 import { flaeche, kolbenkraft, kraftTheorie, TB_ZYL } from './pneu';
 
 // ---------- pn46: Normzylinder, aber nur 4 oder 5 bar ----------
@@ -16,7 +16,7 @@ const nimm = (F: number) => TB_ZYL.find((z) => z.druckDW >= F)!;
 const PN46: Task = task<P46>({
   id: 'pn46', karte: 'kraft', stufe: 3, familie: 'umgekehrt', title: 'Zylinder wählen, aber nicht bei 6 bar', src: 'Werte nach TB S. 436',
   gen: erst<P46>({ d: 63, pe: 4 }, () => ({ d: pick([40, 50, 63, 80, 100]), pe: pick([4, 5]) })),
-  text: (p) => { const w = w46(p); return `Ein doppeltwirkender Zylinder klemmt Werkstücke. Beim Ausfahren braucht er mindestens ${f(`F = ${w.F} N`)}. Am Ende der langen Leitung sind nur noch ${v(`p_e = ${p.pe} bar`)} Überdruck da. Die Kräfte im Tabellenbuch (Tabelle «Abmessungen von Pneumatikzylindern») gelten aber für 6 bar. Die Kraft ist proportional zum Druck. Zeichne Kolben, Stange und die beiden Kräfte. a) Welche Kraft muss der Zylinder bei 6 bar haben, damit es bei ${p.pe} bar reicht? b) Welchen Kolbendurchmesser wählst du? c) Welche Kraft liefert er dann bei ${p.pe} bar wirklich?`; },
+  text: (p) => { const w = w46(p); return `Ein doppeltwirkender Zylinder klemmt Werkstücke. Beim Ausfahren braucht er mindestens ${f(`F = ${w.F} N`)}. Am Ende der langen Leitung sind nur noch ${v(`p_e = ${p.pe} bar`)} Überdruck da. Die Kräfte im Tabellenbuch (Pneumatikzylinder, Tabelle «Abmessungen und Kolbenkräfte») gelten aber für 6 bar. Die Kraft ist proportional zum Druck. Mach zuerst eine Skizze mit Kolben, Stange und Kraft. a) Welche Kraft muss der Zylinder bei 6 bar haben, damit es bei ${p.pe} bar reicht? b) Welchen Kolbendurchmesser wählst du? c) Welche Kraft liefert er dann bei ${p.pe} bar wirklich?`; },
   asks: (p) => { const w = w46(p); return [
     { k: 'a) F bei 6 bar', unit: 'N', v: w.F6, d: 0 },
     { k: 'b) Kolben-⌀', unit: 'mm', v: w.z.d, exakt: true, d: 0 },
@@ -63,44 +63,37 @@ const PN47: Task = task<P47>({
     `c) F : p_e ergibt ${w.z.map(([q, F]) => fmt(F / q, 0)).join(', ')} N/bar. Der Wert bei <b>${p.x} bar</b> passt nicht.`,
     `d) ${eq(`F = ${w.F6} N · ${p.x} : 6 = <b>${fmt(w.soll, 0)} N</b>`)}`,
   ]; },
-  loesungsbild: (p) => { const w = w47(p), max = w.F6 > 2000 ? 3000 : w.F6 > 1000 ? 2000 : 1000; return diagramm({ titel: 'Kolbenkraft über dem Druck', x: { von: 0, bis: 7, schritt: 1, text: 'p_e in bar' }, y: { von: 0, bis: max, schritt: max / 5, text: 'F in N' }, serien: [{ pts: [[0, 0], [6.6, (w.F6 * 6.6) / 6]], f: '#6b7280', dash: true }, { pts: w.z, f: '#c0268b', punkte: true, ohneLinie: true }], marken: [{ x: p.x, y: w.z[p.x - 2][1], t: 'falsch', dx: 12, dy: 20 }] }); },
+  loesungsbild: (p) => { const w = w47(p), max = w.F6 > 2000 ? 3000 : w.F6 > 900 ? 2000 : 1000; return diagramm({ titel: 'Kolbenkraft über dem Druck', x: { von: 0, bis: 7, schritt: 1, text: 'p_e in bar' }, y: { von: 0, bis: max, schritt: max / 5, text: 'F in N' }, serien: [{ pts: [[0, 0], [6.6, (w.F6 * 6.6) / 6]], f: '#6b7280', dash: true }, { pts: w.z, f: '#c0268b', punkte: true, ohneLinie: true }], marken: [{ x: p.x, y: w.z[p.x - 2][1], t: 'falsch', dx: 12, dy: 20 }] }); },
 });
 
-// ---------- pn48: Schaltplan aus dem Text ----------
-type P48 = { und: boolean; o: number[][] };
+// ---------- pn48: Weg-Zeit-Diagramm aus dem Text ----------
+type P48 = { s: number; ta: number; th: number; te: number };
+const w48 = (p: P48) => { const T = p.ta + p.th + p.te; return { T, vAus: p.s / p.ta, t1: p.ta + p.th + p.te / 4, x1: 0.75 * p.s, n: 60 / T, weniger: (1 - T / (T + p.ta)) * 100 }; };
 const PN48: Task = task<P48>({
-  id: 'pn48', karte: 'plan', stufe: 3, familie: 'umgekehrt', title: 'Schaltplan aus dem Text zeichnen',
-  gen: erst<P48>({ und: true, o: [[1, 0, 2, 3], [1, 0, 2, 3]] }, () => ({ und: pick([true, false]), o: ord(4, 4) })),
-  text: (p) => `Zeichne den Pneumatikplan auf Papier, von unten nach oben: Eine Presse hat einen doppeltwirkenden Zylinder. Ein 5/2-Wegeventil steuert ihn. Es wird auf beiden Seiten mit Druckluft umgesteuert und hat keine Feder. Der Zylinder fährt aus, wenn ${p.und ? '–SJ1 <b>und</b> –SJ2 gedrückt sind' : '–SJ1 <b>oder</b> –SJ2 gedrückt ist'}. Mit –SJ3 fährt er wieder ein. Alle Taster sind 3/2-Wegeventile mit Federrückstellung. Vergleiche danach mit dem Bild in der Lösung. a) Wie viele 3/2-Wegeventile hat dein Plan? b) Welches Ventil verbindet –SJ1 und –SJ2? c) An welchen Steueranschluss des 5/2-Ventils führt es, damit der Zylinder ausfährt (Anschluss 4 geht zur Kolbenseite)? d) Wie viele Ventile im Plan brauchen einen eigenen Druckanschluss 1 vom Netz?`,
-  asks: (p) => [
-    { k: 'a) 3/2-Wegeventile', unit: '', v: 3, exakt: true, d: 0 },
-    W('b) Ventil', p.o[0], p.und ? 'Zweidruckventil' : 'Wechselventil', [
-      p.und ? ['Wechselventil', 'Das Wechselventil lässt schon ein einzelnes Signal durch. Das wäre ODER.'] : ['Zweidruckventil', 'Das Zweidruckventil braucht beide Signale. Das wäre UND.'],
-      ['Rückschlagventil', 'Es sperrt nur eine Richtung und verknüpft keine zwei Signale.'],
-      ['Drosselventil', 'Es macht die Bewegung langsamer und verknüpft keine Signale.'],
-    ]),
-    W('c) Steueranschluss', p.o[1], '14', [
-      ['12', '12 verbindet 1 mit 2. Dann kommt die Luft auf die Stangenseite und der Zylinder fährt ein.'],
-      ['4', '4 ist ein Arbeitsanschluss: Er geht zum Zylinder.'],
-      ['5', '5 ist eine Entlüftung.'],
-    ]),
-    { k: 'd) mit Druckanschluss', unit: '', v: 4, exakt: true, d: 0 },
-  ],
-  fehler: () => [
-    { ask: 0, v: 2, msg: 'Der Taster –SJ3 für das Einfahren ist auch ein 3/2-Wegeventil.' },
-    { ask: 3, v: 3, msg: 'Das 5/2-Wegeventil braucht auch Druckluft: Es füllt den Zylinder.' },
-    { ask: 3, v: 5, msg: 'Das Verknüpfungsventil hängt nicht am Netz. Es bekommt nur die Signale der Taster.' },
-  ],
-  tipps: (p) => ['Unten die Taster, darüber die Verknüpfung, darüber das 5/2-Wegeventil, zuoberst der Zylinder.', `${p.und ? 'Beide' : 'Einer von beiden'}: Welche Grundfunktion ist das?`, 'Die Zahl 14 liest man «verbindet 1 mit 4», die Zahl 12 «verbindet 1 mit 2».'],
-  loesung: (p) => [
-    `Formel ohne Zahlen: ${eq('Druckanschlüsse = Taster + Stellventil')}`,
-    'a) –SJ1, –SJ2 und –SJ3: <b>3</b>.',
-    `b) ${p.und ? 'UND: <b>Zweidruckventil</b>. Erst wenn beide Seiten Druck haben, kommt Luft heraus.' : 'ODER: <b>Wechselventil</b>. Druck auf einer Seite genügt.'}`,
-    'c) Steueranschluss <b>14</b>: verbindet 1 mit 4. –SJ3 geht auf 12.',
-    'd) Drei Taster und das 5/2-Wegeventil: <b>4</b>.',
-    ...(p.und ? ['Warnung: Zwei Taster mit UND sind noch keine sichere Zweihandschaltung. Klemmt einer, genügt der andere.'] : []),
-  ],
-  loesungsbild: (p) => B.planBild({ zyl: 'dw', stell: '52i', logik: p.und ? 'UND' : 'ODER', signale: [{ name: '–SJ1', bet: 'druckknopf' }, { name: '–SJ2', bet: 'druckknopf' }], ruck: { name: '–SJ3', bet: 'druckknopf' } }),
+  id: 'pn48', karte: 'sperr', stufe: 3, familie: 'waswaere', title: 'Klebepresse: Weg über der Zeit zeichnen',
+  gen: erst<P48>({ s: 200, ta: 0.5, th: 2, te: 0.4 }, () => ({ s: pick([100, 160, 200, 250]), ta: pick([0.5, 0.8, 1]), th: pick([1, 2, 3]), te: pick([0.4, 0.6, 0.8, 1]) })),
+  text: (p) => { const w = w48(p); return `Ein doppeltwirkender Zylinder drückt in einer Presse zwei Teile zusammen, bis der Klebstoff hält. Er hat ${l(`s = ${p.s} mm`)} Hub. Er fährt in ${fmt(p.ta, 1)} s aus, bleibt ${fmt(p.th)} s aussen und fährt in ${fmt(p.te, 1)} s ein. Dann beginnt gleich der nächste Zyklus. Annahmen: Er fährt gleichmässig schnell, das Umschalten braucht keine Zeit. Zeichne das Weg-Zeit-Diagramm für einen Zyklus: Zeit nach rechts, Weg nach oben. a) Wie schnell fährt der Kolben aus? b) Wie weit ist er ${fmt(w.t1, 2)} s nach dem Start noch ausgefahren? c) Wie viele Zyklen schafft er pro Minute? d) Er schlägt zu hart auf. Du drosselst das Ausfahren auf die <b>halbe</b> Geschwindigkeit. Um wie viel Prozent sinkt die Anzahl Zyklen?`; },
+  asks: (p) => { const w = w48(p); return [
+    { k: 'a) v Ausfahren', unit: 'mm/s', v: w.vAus, d: 0 }, { k: 'b) Weg', unit: 'mm', v: w.x1, d: 0 },
+    { k: 'c) Zyklen', unit: '1/min', v: w.n, d: 1 }, { k: 'd) weniger Zyklen', unit: '%', v: w.weniger, tol: 0.03, d: 1 },
+  ]; },
+  fehler: (p) => { const w = w48(p); return [
+    { ask: 0, v: p.s * p.ta, msg: 'Geschwindigkeit ist Weg durch Zeit, nicht mal Zeit.' },
+    { ask: 1, v: p.s / 4, msg: 'Diesen Weg ist er schon zurückgefahren. Gefragt ist, wie weit er noch aussen ist.' },
+    { ask: 2, v: 60 / (p.ta + p.te), msg: 'Die Presszeit gehört auch zum Zyklus.' },
+    { ask: 3, v: 50, msg: 'Nur das Ausfahren wird langsamer. Pressen und Einfahren dauern gleich lang wie vorher.' },
+    { ask: 3, v: (p.ta / w.T) * 100, msg: 'So viel Prozent länger wird der Zyklus. Vergleiche die Anzahl Zyklen: neu geteilt durch alt.' },
+  ]; },
+  tipps: () => ['Das Diagramm ist ein Trapez: steigen, waagrecht, fallen.', 'Bei b) zuerst fragen: In welchem Abschnitt liegt diese Zeit? Wie viel vom Einfahren ist vorbei?', 'Halbe Geschwindigkeit heisst doppelte Zeit zum Ausfahren. Rechne die neue Zykluszeit aus.'],
+  loesung: (p) => { const w = w48(p), T2 = w.T + p.ta; return [
+    `Formel ohne Zahlen: ${eq('v = s : t')} und ${eq('n = 60 s : t_Zyklus')}`,
+    `a) ${v(`v = ${p.s} mm : ${fmt(p.ta, 1)} s = <b>${fmt(w.vAus, 0)} mm/s</b>`)}`,
+    `b) Das Einfahren beginnt bei ${fmt(p.ta + p.th, 1)} s. Davon sind ${fmt(p.te / 4, 2)} s vorbei, das ist ein Viertel. Er ist noch ${l(`¾ · ${p.s} mm = <b>${fmt(w.x1, 0)} mm</b>`)} ausgefahren.`,
+    `c) ${eq(`t_Zyklus = ${fmt(p.ta, 1)} + ${fmt(p.th)} + ${fmt(p.te, 1)} = ${fmt(w.T, 1)} s`)}, ${eq(`n = 60 : ${fmt(w.T, 1)} = <b>${fmt(w.n, 1)} pro Minute</b>`)}`,
+    `d) Neu: ${eq(`t_Zyklus = ${fmt(T2, 1)} s`)}, also ${eq(`n = ${fmt(60 / T2, 1)} pro Minute`)}. ${eq(`(${fmt(w.n, 1)} − ${fmt(60 / T2, 1)}) : ${fmt(w.n, 1)} · 100 % = <b>${fmt(w.weniger, 1)} %</b>`)}`,
+    'Gedrosselt wird die Abluft auf der Stangenseite, mit einem Drosselrückschlagventil. So bleibt das Einfahren schnell.',
+  ]; },
+  loesungsbild: (p) => { const w = w48(p), T2 = w.T + p.ta, max = p.s > 200 ? 300 : p.s > 100 ? 250 : 150; return diagramm({ titel: 'Weg-Zeit-Diagramm', x: { von: 0, bis: Math.ceil(T2), schritt: 1, text: 't in s' }, y: { von: 0, bis: max, schritt: 50, text: 's in mm' }, serien: [{ pts: [[0, 0], [2 * p.ta, p.s], [2 * p.ta + p.th, p.s], [T2, 0]], f: '#6b7280', dash: true }, { pts: [[0, 0], [p.ta, p.s], [p.ta + p.th, p.s], [w.T, 0]] }], marken: [{ x: w.t1, y: w.x1, t: `${fmt(w.x1, 0)} mm`, dx: -12, dy: 6, anker: 'end' }, { x: 0, y: p.s, t: 'gestrichelt: gedrosselt', dx: 96, dy: -12, punkt: false, f: '#6b7280' }] }); },
 });
 
 // ---------- pn49: Druck senken spart Luft ----------
@@ -109,8 +102,8 @@ export const Q100: Record<number, number> = { 10: 0.864, 8: 0.707, 6: 0.55, 4: 0
 type P49 = { p1: number; s: number; n: number };
 const PN49: Task = task<P49>({
   id: 'pn49', karte: 'kraft', stufe: 2, familie: 'waswaere', title: 'Druck senken: Wie viel Luft sparst du?', src: 'Werte nach TB S. 436',
-  gen: erst<P49>({ p1: 8, s: 200, n: 15 }, () => ({ p1: pick([10, 8, 6]), s: pick([100, 150, 200, 250]), n: pick([10, 12, 15, 20]) })),
-  text: (p) => `Ein doppeltwirkender Zylinder hat ${l('Kolben-⌀ 100 mm')} und ${l(`Hub ${p.s} mm`)}. Er macht ${p.n} Doppelhübe pro Minute. Bisher sind ${v(`${p.p1} bar`)} eingestellt, ${v(`${p.p1 - 2} bar`)} würden für die Kraft auch genügen. Hol den spezifischen Luftverbrauch q im Tabellenbuch (Diagramm «Luftverbrauch von Pneumatikzylindern»). Bei ⌀ 100 mm stehen die Zahlen am rechten Rand. a) q bei ${p.p1} bar? b) q bei ${p.p1 - 2} bar? c) Wie viele Liter Luft (im Normalzustand) sparst du pro Minute? d) Wie viel Prozent sind das?`,
+  gen: erst<P49>({ p1: 8, s: 200, n: 15 }, () => ({ p1: pick([10, 8, 6]), s: pick([100, 160, 200, 250]), n: pick([10, 12, 15, 20]) })),
+  text: (p) => `Ein doppeltwirkender Zylinder hat ${l('Kolben-⌀ 100 mm')} und ${l(`Hub ${p.s} mm`)}. Er macht ${p.n} Doppelhübe pro Minute. Bisher sind ${v(`${p.p1} bar`)} eingestellt, ${v(`${p.p1 - 2} bar`)} würden für die Kraft auch genügen. Hol den spezifischen Luftverbrauch q im Tabellenbuch (Pneumatikzylinder, Diagramm zum Luftverbrauch). Bei ⌀ 100 mm stehen die Zahlen am rechten Rand. a) q bei ${p.p1} bar? b) q bei ${p.p1 - 2} bar? c) Wie viele Liter Luft (im Normalzustand) sparst du pro Minute? d) Wie viel Prozent sind das?`,
   asks: (p) => { const a = Q100[p.p1], b = Q100[p.p1 - 2]; return [
     { k: `a) q bei ${p.p1} bar`, unit: 'l/cm', v: a, tol: 0.012, d: 3 },
     { k: `b) q bei ${p.p1 - 2} bar`, unit: 'l/cm', v: b, tol: 0.012, d: 3 },

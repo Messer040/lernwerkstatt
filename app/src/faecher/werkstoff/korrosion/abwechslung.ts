@@ -1,5 +1,5 @@
-// Abwechslung Runde 2 (22.12.2026): Spannungsreihe als Zahlenstrahl, Wägeversuch auswerten, Verschraubung skizzieren.
-// Basis: Normalpotenziale TB S. 210, Dichte TB S. 124–125. Massen und Dicken sind Werte der Aufgabe.
+// Abwechslung Runde 2 (22.12.2026): Spannungsreihe als Zahlenstrahl, Wägeversuch auswerten, Verschraubung skizzieren, Zinkschicht.
+// Basis: Normalpotenziale TB S. 210, Dichte TB S. 124–125. Massen, Dicken und Abtrag pro Jahr sind Werte der Aufgabe.
 import { task, type Task } from '../../../core/types';
 import { eq, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
@@ -16,7 +16,7 @@ type P32 = { a: string; b: string; o: number[][] };
 const K32: Task = task<P32>({
   id: 'k32', karte: 'element', stufe: 2, familie: 'umgekehrt', title: 'Spannungsreihe als Zahlenstrahl zeichnen', src: 'Werte nach TB S. 210',
   gen: erst<P32>({ a: 'Al', b: 'Cu', o: [[1, 0, 2]] }, () => { const [a, b] = pick([['Al', 'Cu'], ['Zn', 'Cu'], ['Fe', 'Cu'], ['Al', 'Fe'], ['Zn', 'Fe'], ['Mg', 'Fe'], ['Fe', 'Ag']]); return { a, b, o: ord(3) }; }),
-  text: (p) => { const A = metall(p.a), K = metall(p.b); return `In einer feuchten Maschinenhalle berühren sich ein Teil aus ${A.name} und eines aus ${K.name}. Hol die beiden Normalpotenziale im Tabellenbuch (Bild «Spannungsreihe der Metalle»). Zeichne einen waagrechten Zahlenstrahl von −2,5 V bis +1 V, <b>4 cm für 1 V</b>. Zeichne 0 V und beide Metalle ein. a) Potenzial von ${A.name}? b) Potenzial von ${K.name}? (Vorzeichen eingeben) c) Wie viele Zentimeter liegen die Punkte auseinander? d) Welches Metall wird zerstört?`; },
+  text: (p) => { const A = metall(p.a), K = metall(p.b); return `In einer feuchten Maschinenhalle berühren sich ein Teil aus ${A.name} und eines aus ${K.name}. Hol die beiden Normalpotenziale im Tabellenbuch (Bild «Elektrochemische Spannungsreihe der Metalle»). Zeichne einen waagrechten Zahlenstrahl von −2,5 V bis +1 V, <b>4 cm für 1 V</b>. Zeichne 0 V und beide Metalle ein. a) Potenzial von ${A.name}? b) Potenzial von ${K.name}? (Vorzeichen eingeben) c) Wie viele Zentimeter liegen die Punkte auseinander? d) Welches Metall wird zerstört?`; },
   asks: (p) => {
     const A = metall(p.a), K = metall(p.b);
     return [
@@ -125,4 +125,38 @@ const K34: Task = task<P34>({
   loesungsbild: (p) => isoliert(p.t, p.h, U34),
 });
 
-export const ABWECHSLUNG: Task[] = sauber([K32, K33, K34]);
+// ---------- k35: Zinkschicht, Masse und Lebensdauer ----------
+type P35 = { a: number; b: number; s: number; r: number };
+const RZN = 7.13;
+/** Fläche beider Seiten in dm², Masse in g, Lebensdauer in Jahren, verlangte Jahre, nötige Schicht in µm. */
+const w35 = (p: P35) => { const A = (2 * p.a * p.b) / 1e4, t = p.s / p.r, J = Math.ceil(t / 10) * 10 + 10; return { A, m: A * (p.s / 1e5) * RZN * 1000, t, J, sJ: J * p.r }; };
+const K35: Task = task<P35>({
+  id: 'k35', karte: 'schutz', stufe: 3, familie: 'kette', title: 'Feuerverzinkt: Wie lange hält die Schicht?', src: 'Dichte nach TB S. 125',
+  gen: erst<P35>({ a: 800, b: 500, s: 70, r: 1.5 }, () => ({ a: pick([800, 1000, 1200]), b: pick([400, 500, 600]), s: pick([55, 70, 85]), r: pick([1, 1.5, 2]) })),
+  text: (p) => `Das Abdeckblech einer Maschine im Freien misst ${p.a} × ${p.b} × 4 mm. Es ist auf beiden Seiten feuerverzinkt, die Zinkschicht ist ${p.s} µm dick. Annahmen: Regen und Luft tragen jedes Jahr ${fmt(p.r, 1)} µm Zink ab. Die schmalen Kanten vernachlässigst du. Skizziere das Blech im Schnitt mit beiden Zinkschichten. a) Hol die Dichte von Zink im Tabellenbuch (Stoffwerte von festen Stoffen). b) Wie viel Gramm Zink sind auf dem Blech? c) Nach wie vielen Jahren ist die Schicht weg? d) Der Kunde verlangt ${w35(p).J} Jahre. Wie dick muss die Schicht mindestens sein?`,
+  asks: (p) => { const w = w35(p); return [
+    { k: 'a) ρ Zink', unit: 'kg/dm³', v: RZN, exakt: true, d: 2 },
+    { k: 'b) m Zink', unit: 'g', v: w.m, d: 0 },
+    { k: 'c) Zeit', unit: 'Jahre', v: w.t, d: 1 },
+    { k: 'd) Schichtdicke', unit: 'µm', v: w.sJ, tol: 0.005, d: 0 },
+  ]; },
+  fehler: (p) => { const w = w35(p); return [
+    { ask: 0, v: 7.29, msg: 'Das ist Zinn (Sn), eine Zeile weiter unten. Gesucht ist Zink (Zn).' },
+    { ask: 0, v: RHO, msg: 'Das ist die Dichte von Stahl. Gesucht ist das Zink.' },
+    { ask: 1, v: w.m / 2, msg: 'Das Blech ist auf beiden Seiten verzinkt. Rechne mit der doppelten Fläche.' },
+    { ask: 1, v: w.m * 10, msg: 'Umrechnung prüfen: 1 µm = 0,001 mm = 0,00001 dm.' },
+    { ask: 2, v: w.t * 2, msg: 'Jede Seite wird für sich abgetragen. Zähle die Schicht nur einmal.' },
+  ]; },
+  tipps: () => ['Das Zink bildet zwei sehr dünne Platten: Fläche mal Dicke gibt das Volumen.', 'Rechne in dm: 100 mm = 1 dm, 100 µm = 0,001 dm. Dann passt kg/dm³.', 'Lebensdauer = Schichtdicke : Abtrag pro Jahr. Für d) stellst du das um.'],
+  loesung: (p) => { const w = w35(p); return [
+    `Formel ohne Zahlen: ${eq('m = ρ · A · s')} und ${eq('t = s : Abtrag pro Jahr')}`,
+    `a) ${m('ρ = <b>7,13 kg/dm³</b>')}`,
+    `b) ${l(`A = 2 · ${p.a / 100} dm · ${p.b / 100} dm = ${fmt(w.A, 0)} dm²`)}, ${eq(`m = 7,13 kg/dm³ · ${fmt(w.A, 0)} dm² · ${fmt(p.s / 1e5, 5)} dm = ${fmt(w.m / 1000, 3)} kg = <b>${fmt(w.m, 0)} g</b>`)}`,
+    `c) ${eq(`t = ${p.s} µm : ${fmt(p.r, 1)} µm pro Jahr = <b>${fmt(w.t, 1)} Jahre</b>`)}`,
+    `d) ${eq(`s = ${fmt(p.r, 1)} µm pro Jahr · ${w.J} Jahre = <b>${fmt(w.sJ, 0)} µm</b>`)}`,
+    'Zink schützt also durch Abtrag: Es opfert sich. Am Meer geht es schneller, in trockenen Räumen viel langsamer.',
+  ]; },
+  loesungsbild: (p) => { const w = w35(p), bis = Math.ceil((w.J + 10) / 20) * 20, y = Math.ceil((w.sJ + 20) / 50) * 50; return diagramm({ titel: 'Zinkschicht über die Jahre', x: { von: 0, bis, schritt: 20, text: 't in Jahren' }, y: { von: 0, bis: y, schritt: y > 150 ? 50 : 25, text: 's in µm' }, serien: [{ pts: [[0, p.s], [w.t, 0]] }, { pts: [[0, w.sJ], [w.J, 0]], f: '#1d5a9e', dash: true }], marken: [{ x: 0, y: p.s, t: `${p.s} µm`, dx: 6, dy: 60, f: '#c2410c' }, { x: 0, y: w.sJ, t: `${fmt(w.sJ, 0)} µm für ${w.J} Jahre`, dx: 22, dy: 2, f: '#1d5a9e' }] }); },
+});
+
+export const ABWECHSLUNG: Task[] = sauber([K32, K33, K34, K35]);

@@ -6,7 +6,7 @@ let nr = 0;
 
 /** t = Alublech, h = Träger, u = Scheibe (mm). Hülse, Folie und Isolierscheibe sind 1 mm dick. */
 export function isoliert(t: number, h: number, u: number): SVGSVGElement {
-  const s = blatt(390, 'Isolierte Verschraubung im Schnitt');
+  const s = blatt(402, 'Isolierte Verschraubung im Schnitt');
   const k = 11, cx = 300, x1 = 110, x2 = 490, r = 4 * k; // Schraube M8
   const ISO = '#f3c98b', id = `alu${++nr}`, ALU = `url(#${id})`;
   // Gegengleiche Schraffur für das Alublech

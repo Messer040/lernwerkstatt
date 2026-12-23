@@ -75,7 +75,7 @@ type P28 = { i: number; o: number[][] };
 const H28: Task = task<P28>({
   id: 'h28', karte: 'haerten', stufe: 3, familie: 'begruenden', title: 'Versuch: Bei welcher Temperatur härten?', src: 'Tabellenwert nach TB S. 169',
   gen: erst<P28>({ i: 0, o: [[1, 0, 2, 3], [2, 0, 1, 3]] }, () => ({ i: pick([0, 1]), o: ord(4, 4) })),
-  text: (p) => { const r = REIHE[p.i]; return `Sechs gleiche Proben aus ${r.k} werden verschieden heiss gemacht und in Wasser abgeschreckt. Danach misst man die Härte (Messwerte der Aufgabe):${tab(['ϑ in °C', 'Härte in HRC'], r.z.map((x) => x.map(String)))}Zeichne die Kurve: Temperatur nach rechts, Härte nach oben. a) Welche Temperatur würdest du wählen: die tiefste, bei der die grösste Härte erreicht ist? b) Warum ist die Probe von ${r.tief} °C so viel weicher? c) Die Probe von ${r.hoch} °C ist gleich hart. Warum nimmst du diese Temperatur trotzdem nicht? d) Kontrolle: Welchen Wert nennt das Tabellenbuch zum Härten von ${r.k} in Wasser? (Tabelle «Vergütungsstähle», Fussnote beachten)`; },
+  text: (p) => { const r = REIHE[p.i]; return `Sechs gleiche Proben aus ${r.k} werden verschieden heiss gemacht und in Wasser abgeschreckt. Danach misst man die Härte (Messwerte der Aufgabe):${tab(['ϑ in °C', 'Härte in HRC'], r.z.map((x) => x.map(String)))}Zeichne die Kurve: Temperatur nach rechts, Härte nach oben. a) Welche Temperatur würdest du wählen: die tiefste, bei der die grösste Härte erreicht ist? b) Warum ist die Probe von ${r.tief} °C so viel weicher? c) Die Probe von ${r.hoch} °C ist gleich hart. Warum nimmst du diese Temperatur trotzdem nicht? d) Kontrolle: Welchen Wert nennt das Tabellenbuch zum Härten von ${r.k} in Wasser? (Tabelle «Wärmebehandlung von unlegierten Vergütungsstählen», Spalte Härten, Fussnote beachten)`; },
   asks: (p) => {
     const r = REIHE[p.i];
     return [
@@ -109,7 +109,7 @@ const H28: Task = task<P28>({
       `a) Ab <b>${r.opt} °C</b> steigt die Härte nicht mehr. Kontrolle: ${gsk(r.c)} °C + 40 °C = ${gsk(r.c) + 40} °C, das passt gut.`,
       `b) ${r.tief} °C liegt zwischen P–S–K und G–S. <b>Der Ferrit ist noch da und bleibt weich.</b> Das nennt man Weichfleckigkeit.`,
       'c) <b>Das Korn wird grob, der Stahl spröde.</b> Die Härte allein zeigt diesen Fehler nicht.',
-      `d) Tabelle: ${r.tb[0]} … ${r.tb[1]} °C. Für Wasser gilt der untere Wert: <b>${r.tb[0]} °C</b>.`,
+      `d) Tabelle: ${r.tb[0]} … ${r.tb[1]} °C. Für Wasser gilt der untere Wert: <b>${r.tb[0]} °C</b>. Dein Versuch liegt nur 10 °C daneben.`,
     ];
   },
   loesungsbild: (p) => { const r = REIHE[p.i]; return diagramm({ titel: 'Härte und Härtetemperatur', x: { von: 700, bis: 1000, schritt: 50, text: 'ϑ in °C' }, y: { von: 30, bis: 70, schritt: 10, text: 'Härte in HRC' }, serien: [{ pts: r.z, punkte: true }], marken: [{ x: r.opt, y: r.z[3][1], t: `${r.opt} °C`, dx: 0, dy: -14, anker: 'middle' }] }); },

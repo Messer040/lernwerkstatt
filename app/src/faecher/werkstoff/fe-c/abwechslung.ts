@@ -34,6 +34,7 @@ const FC46: Task = task<P46>({
   fehler: (p) => [
     { ask: 0, v: T_PSK + ((T_G - T_PSK) * p.c) / 0.8, msg: 'Verkehrte Richtung: Bei 0 % C liegt die Linie oben (911 °C), bei 0,8 % C unten (723 °C).' },
     { ask: 0, v: T_G - (T_G - T_PSK) * p.c, msg: 'Die Linie endet bei 0,8 % C, nicht bei 1 %. Teile den C-Gehalt durch 0,8.' },
+    { ask: 1, v: gerade(p.c), msg: 'Das ist der Wert der geraden Linie. Die Kurve im Tabellenbuch hängt nach unten durch.' },
     { ask: 1, v: T_PSK, msg: 'Das ist die waagrechte Linie P–S–K. Gesucht ist die schräge Linie G–S.' },
   ],
   tipps: () => ['G–S fällt von 911 °C auf 723 °C, während der C-Gehalt von 0 auf 0,8 % steigt.', 'Gerade: Das Gefälle ist (911 − 723) °C auf 0,8 % C. Nimm den passenden Anteil davon weg.', 'Liegt der Punkt zwischen den beiden Linien, sind zwei Gefügearten da: Ein Teil ist noch Austenit.'],

@@ -22,6 +22,12 @@ const EH: Record<V28A, { name: string; text: string; ueber: number; ab: number; 
 };
 /** Härten von … nach TB S. 168 (Einsatzstähle). */
 const RANDT: [number, number] = [780, 820];
+/** Verlauf mit 723-°C-Linie: Punkte (Zeit frei gewählt, °C) und Texte. */
+const VERLAUF28: Record<V28A, { pts: Pkt[]; t: [number, number, string][] }> = {
+  direkt: { pts: [[0, 20], [1, 900], [4, 900], [4.6, 800], [5, 800], [5.2, 60], [5.9, 60], [6.4, 180], [8.4, 180], [9, 20]], t: [[2.5, 900, 'Aufkohlen'], [5.6, 800, 'Härten'], [7.4, 180, 'Anlassen']] },
+  einfach: { pts: [[0, 20], [1, 900], [3.4, 900], [4.8, 20], [5.2, 20], [5.9, 800], [6.4, 800], [6.6, 60], [7, 60], [7.4, 180], [9, 180], [9.5, 20]], t: [[2.2, 900, 'Aufkohlen'], [6.15, 800, 'Rand härten'], [8.2, 180, 'Anlassen']] },
+  doppel: { pts: [[0, 20], [0.8, 900], [2.4, 900], [3.5, 20], [3.8, 20], [4.4, 880], [4.8, 880], [5, 60], [5.3, 60], [5.9, 800], [6.4, 800], [6.6, 60], [7, 60], [7.4, 180], [9, 180], [9.5, 20]], t: [[1.6, 900, 'Aufkohlen'], [4.6, 880, 'Kern härten'], [6.8, 800, 'Rand härten'], [8.2, 180, 'Anlassen']] },
+};
 type P28 = { a: V28A; hoch: boolean; o: number[][] };
 const V28: Task = task<P28>({
   id: 'v28', karte: 'rand', stufe: 2, familie: 'umgekehrt', title: 'Zahnrad härten: Verlauf selbst zeichnen', src: 'Werte nach TB S. 167–168',
@@ -45,7 +51,11 @@ const V28: Task = task<P28>({
     `b) <b>${EH[p.a].ab}-mal</b>. c) <b>${EH[p.a].name}</b>: ${EH[p.a].wieso}`,
     `d) Randhärtetemperatur 780 … 820 °C, ${p.hoch ? 'oberer' : 'unterer'} Wert <b>${RANDT[p.hoch ? 1 : 0]} °C</b>. Der Kern (860 … 900 °C) braucht mehr, weil er nur etwa 0,16 % C hat.`,
   ],
-  loesungsbild: (p) => B.verlauf(p.a),
+  loesungsbild: (p) => diagramm({
+    titel: `Temperaturverlauf ${EH[p.a].name}`, x: { von: 0, bis: 10, schritt: 20, text: 'Zeit (nicht massstäblich)' }, y: { von: 0, bis: 1000, schritt: 200, text: 'ϑ in °C' },
+    linien: [{ y: 723, t: '723 °C' }], serien: [{ pts: VERLAUF28[p.a].pts }],
+    marken: VERLAUF28[p.a].t.map(([x, y, t]) => ({ x, y, t, dx: 0, dy: -12, anker: 'middle', punkt: false })),
+  }),
 });
 
 // ---------- v29: Vergütungsschaubild als Tabelle, Forderung aus dem Tabellenbuch ----------
