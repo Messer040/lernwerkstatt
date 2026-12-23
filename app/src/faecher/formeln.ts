@@ -702,7 +702,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     t8: ['e = |x − y| : 2', 'e ≤ t : 2'],
     t9: ['e = |x − y| : 2', 'e ≤ t : 2'],
     t10: ['GK = h · tan α', 'tan α = t : h'],
-    t11: ['GK = h · tan α'],
+    t11: ['Δ = h · tan α'],
     p3: ['f_K = (A_max − A_min) : k'],
     p4: ['f_L = A_max − A_min'],
     p5: ['Versatz = f_L : 2', 'Versatz_zul = t_KO : 2'],

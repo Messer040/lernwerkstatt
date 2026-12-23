@@ -297,7 +297,7 @@ const AUFGABEN_DEF: RahmenDef[] = [
     hilfe: { bezug: 'Die Bezüge stehen in der Reihenfolge der Auflage: A (3 Punkte), B (2 Punkte), C (1 Punkt).' },
     warum: 'Position ist eine Ortstoleranz. Achse = zylindrische Zone, also ⌀. (M) steht direkt hinter dem Wert. Die Bezüge stehen in der Reihenfolge Primär A, Sekundär B, Tertiär C. Der Rahmen steht unter der Masszahl ⌀12, so gilt er für die Achse.',
     bild(d, l) {
-      d.teil([[30, 20], [124, 20], [124, 70], [30, 70]]); // schmal genug, dass der Rahmen am Handy lesbar bleibt
+      d.teil([[30, 20], [132, 20], [132, 70], [30, 70]]); // der Toleranzrahmen liegt ganz auf der Platte
       d.kreis(70, 45, 6);
       d.mitte(60, 45, 80, 45); d.mitte(70, 35, 70, 55);
       // theoretisch exakte Masse

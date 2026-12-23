@@ -151,7 +151,7 @@ export function flansch(o: { n: number; lk: number; d: number; t: string; mod: '
   pos.forEach(([x, y]) => loch(s, x, y, rh));
   // Bezug A: Masslinie der Mittelbohrung senkrecht, Dreieck oben
   s.append(el('line', { x1: cx, y1: cy + rb, x2: cx, y2: cy - rb, stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(s, 'D') }));
-  txt(s, cx + 6, cy + 24, '⌀40 H7', { 'font-size': 16 });
+  txt(s, cx + 6, cy + rb + 17, '⌀40 H7', { 'font-size': 16 });
   bezug(s, cx, cy - rb, 'A', 'up', 12);
   // Lochkreis-Durchmesser als TED: Linie vom Lochkreis nach links unten aus dem Teil, Schulter mit Rechteck
   const wl = 205, rad = (wl * Math.PI) / 180;
@@ -176,7 +176,7 @@ export function flansch(o: { n: number; lk: number; d: number; t: string; mod: '
   // Hinweislinie zur Bohrung oben rechts (kleinster Winkel zwischen 0 und 90)
   const ziel = winkel.findIndex((w) => w >= 0 && w <= 90);
   const [hx, hy] = pos[ziel];
-  zurBohrung(s, [[ix, iy + 15], [hx + 30, iy + 15]], hx, hy, rh);
+  zurBohrung(s, [[ix, iy + 15], [Math.min(hx + 30, ix - 14), iy + 15]], hx, hy, rh);
   return s;
 }
 
@@ -212,12 +212,14 @@ export function deckel(o: { sim: boolean; tS: string; tP: string; ax: number; ay
   // Indikatoren
   const z1: GtZeile[] = [{ sym: 'position', zone: '⌀', wert: `${o.tS} CZ`, mod: [], bezug: ['', '', ''] }];
   const z2: GtZeile[] = [{ sym: 'position', zone: '⌀', wert: `${o.tP} CZ`, mod: [], bezug: ['', '', ''] }];
-  const i1x = 40, i1y = 40;
+  const i1x = 40, i1y = 40, ende = i1x + indikatorBreite(z1) + (o.sim ? 60 : 14);
+  // Knick links der Bohrung, sonst deutlich rechts davon (nicht auf der Masshilfslinie)
+  const knick = ende <= cx - sx - 20 ? Math.max(ende, cx - sx - 34) : Math.max(ende, cx - sx + 44);
   indikatorMitZahl(s, i1x, i1y, z1, '4× ⌀9', o.sim ? 'SIM' : undefined);
-  zurBohrung(s, [[i1x + indikatorBreite(z1) + (o.sim ? 44 : 0), i1y + 15], [cx - sx - 34, i1y + 15]], cx - sx, cy - sy, rs);
+  zurBohrung(s, [[i1x + indikatorBreite(z1) + (o.sim ? 44 : 0), i1y + 15], [knick, i1y + 15]], cx - sx, cy - sy, rs);
   const i2x = 40, i2y = 410;
   indikatorMitZahl(s, i2x, i2y, z2, '2× ⌀6 H7', o.sim ? 'SIM' : undefined);
-  zurBohrung(s, [[i2x + indikatorBreite(z2) + (o.sim ? 44 : 0), i2y + 15], [cx - px - 40, i2y + 15]], cx - px, cy, rp);
+  zurBohrung(s, [[i2x + indikatorBreite(z2) + (o.sim ? 44 : 0), i2y + 15], [Math.max(cx - px - 40, i2x + indikatorBreite(z2) + (o.sim ? 60 : 14)), i2y + 15]], cx - px, cy, rp);
   return s;
 }
 
@@ -271,7 +273,7 @@ export function rechteckZone(t1: string, t2: string, bw: number, bh: number): SV
   mitte(s, cx, cy - 155, cx, cy + 155);
   const xl = cx - 170;
   s.append(el('line', { x1: xl, y1: cy - h / 2, x2: xl, y2: cy + h / 2, stroke: C.L, 'stroke-width': 1.2, 'marker-start': ref(s, 'L'), 'marker-end': ref(s, 'L') }));
-  txt(s, xl - 12, cy + 6, t1, { 'font-size': 18, fill: C.L, 'text-anchor': 'end' });
+  txt(s, xl - 12, cy - h / 2 - 10, t1, { 'font-size': 18, fill: C.L, 'text-anchor': 'middle' }); // über der Ebene, frei von der Mittellinie
   const yu = cy + 120;
   s.append(el('line', { x1: cx - w / 2, y1: yu, x2: cx + w / 2, y2: yu, stroke: C.L, 'stroke-width': 1.2, 'marker-start': ref(s, 'L'), 'marker-end': ref(s, 'L') }));
   txt(s, cx + w / 2 + 10, yu + 6, t2, { 'font-size': 18, fill: C.L });

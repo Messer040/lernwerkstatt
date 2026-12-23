@@ -217,7 +217,7 @@ export function gestell(): SVGSVGElement {
   d.notiz(101, 18.5, '⌀60H7 = Bezug B');
   d.pfeilLinie([[117.2, 36.8], [128, 26]]);
   d.notiz(124, 24.5, '⌀4H7 = Bezug C');
-  d.notiz(22, 26, 'Planfläche D = Stirnseite um die Bohrung');
+  d.notiz(22, 26, 'Planfläche D um die Bohrung');
   d.bezug(60, 71, 'A', 'down', 10);
   d.notiz(70, 82, '4 Auflagestellen bilden A');
   return d.s;

@@ -450,7 +450,7 @@ const t10 = task<PBohr>({
   },
   draw: (p) => B.bohrungSchief(fmt(p.tol), fmt(p.t), `${fmt(p.a)}°`),
   text: (p) =>
-    `Eine Bohrung in einer ${fmt(p.t)} mm dicken Platte soll senkrecht zur Unterseite A stehen. Gefordert: Rechtwinkligkeit ⌀${fmt(p.tol)} mm zu A. Die Bohrung ist um ${fmt(p.a)}° schief gebohrt. Über die Plattendicke wandert die Achse seitlich um GK (Gegenkathete).`,
+    `Eine Bohrung in einer ${fmt(p.t)} mm dicken Platte (Dicke h) soll senkrecht zur Unterseite A stehen. Gefordert: Rechtwinkligkeit ⌀${fmt(p.tol)} mm zu A. Die Bohrung ist um ${fmt(p.a)}° schief gebohrt. Über die Plattendicke wandert die Achse seitlich um GK (Gegenkathete).`,
   asks: (p) => [
     { k: 'a) GK', unit: 'mm', v: gk(p), tol: 0.03 },
     urteil('b) Ist die Bohrung gut?', Math.round(gk(p) * 100), Math.round(p.tol * 100)),
@@ -461,7 +461,7 @@ const t10 = task<PBohr>({
     { ask: 2, v: Math.atan(p.tol / p.t), msg: 'Das ist das Bogenmass (RAD). Gefragt ist der Winkel in Grad (DEG).' },
   ],
   tipps: (p) => [
-    'Die Plattendicke ist die Ankathete, der seitliche Versatz die Gegenkathete: tan α = GK : t.',
+    'Die Plattendicke ist die Ankathete, der seitliche Versatz die Gegenkathete: tan α = GK : h.',
     `GK = ${fmt(p.t)} mm · tan ${fmt(p.a)}°. Die Zone ⌀${fmt(p.tol)} erlaubt einen Versatz bis ${fmt(p.tol)} mm.`,
     `c) Umgekehrt: tan α = ${fmt(p.tol)} : ${fmt(p.t)}, dann α = arctan(…) in Grad.`,
   ],
@@ -479,7 +479,7 @@ const t11 = task<PSchaetz>({
   gen: () => ({ L: pick([50, 80, 100, 150, 200]), a: pick([0.5, 1, 2]) }),
   draw: (p) => B.anschlagSchief(fmt(p.L), `${fmt(p.a)}°`),
   text: (p) =>
-    `Ein Anschlag ist ${fmt(p.L)} mm hoch. Seine Fläche steht ${fmt(p.a)}° schief. Schätze ohne Taschenrechner: Wie weit steht die Fläche oben vor? Faustregel: 1° ergibt auf 100 mm etwa 1,75 mm.`,
+    `Ein Anschlag ist h = ${fmt(p.L)} mm hoch. Seine Fläche steht ${fmt(p.a)}° schief. Schätze ohne Taschenrechner: Wie weit (Δ) steht die Fläche oben vor? Faustregel: 1° ergibt auf 100 mm etwa 1,75 mm.`,
   asks: (p) => [{ k: 'Δ (geschätzt)', unit: 'mm', v: delta(p), tol: 0.08 }],
   fehler: (p) => [
     { ask: 0, v: (p.L * p.a) / 100, msg: '1° ergibt auf 100 mm nicht 1 mm, sondern etwa 1,75 mm.' },
@@ -487,7 +487,7 @@ const t11 = task<PSchaetz>({
   ],
   tipps: (p) => [
     'Bei kleinen Winkeln wächst der Versatz gleichmässig mit Länge und Winkel.',
-    '1° auf 100 mm ≈ 1,75 mm. Also Δ ≈ L · α · 1,75 : 100.',
+    '1° auf 100 mm ≈ 1,75 mm. Also Δ ≈ h · α · 1,75 : 100.',
     `Δ ≈ ${fmt(p.L)} · ${fmt(p.a)} · 1,75 : 100 ≈ ${fmt((p.L * p.a * 1.75) / 100, 2)} mm.`,
   ],
   loesung: (p) => [
