@@ -206,7 +206,7 @@ const mzl8 = task<{ i: number; o: number[][] }>({
   ]; },
   fehler: (p) => { const r = RINGE[p.i]; return [{ ask: 0, v: r.D, msg: 'DIN 472 ist für Bohrungen. Dieser Ring sitzt am Aussenring.' }, { ask: 1, v: r.d, msg: 'DIN 471 ist für Wellen. Dieser Ring sitzt am Innenring.' }]; },
   tipps: () => ['DIN 471: für Wellen. DIN 472: für Bohrungen.', 'Der Ring auf der Welle hat denselben Nenndurchmesser wie die Welle, also wie die Lagerbohrung.'],
-  loesung: (p) => { const r = RINGE[p.i]; return [`a) Ring 17 (DIN 471) sitzt auf der Welle ⌀${r.d}: d = ${r.d} mm`, `b) Ring 16 (DIN 472) sitzt in der Bohrung ⌀${r.D}: D = ${r.D} mm`, `c) ${r.d} × ${r.D} gehört zum Lager ${r.kz} (Breite ${r.B} mm).`, 'd) Bezeichnung: Norm – Nenndurchmesser × Dicke.']; },
+  loesung: (p) => { const r = RINGE[p.i]; return ['Formel ohne Zahlen: d (Lager) = ⌀ der Welle und D (Lager) = ⌀ der Bohrung', `a) Ring 17 (DIN 471) sitzt auf der Welle ⌀${r.d}: d = ${r.d} mm`, `b) Ring 16 (DIN 472) sitzt in der Bohrung ⌀${r.D}: D = ${r.D} mm`, `c) ${r.d} × ${r.D} gehört zum Lager ${r.kz} (Breite ${r.B} mm).`, 'd) Bezeichnung: Norm – Nenndurchmesser × Dicke.']; },
 });
 
 const mzl9 = task<{ i: number; o: number[][] }>({
@@ -222,7 +222,7 @@ const mzl9 = task<{ i: number; o: number[][] }>({
   ]; },
   fehler: (p) => { const [, d, F] = NADEL[p.i]; return [{ ask: 1, v: F, msg: 'Bei A sitzt noch der Innenring auf dem Bolzen. Es zählt seine Bohrung d.' }, { ask: 2, v: d, msg: 'Bei B fehlt der Innenring. Die Nadeln laufen auf dem Zapfen: Es zählt F.' }]; },
   tipps: () => ['Zähle die schraffierten Ringe zwischen Koppel und Bolzen.', 'Ohne Innenring ist der Zapfen selbst die Laufbahn.'],
-  loesung: (p) => { const [n, d, F] = NADEL[p.i]; return [`a) B hat nur einen Aussenring und Nadeln: RNA ${n}. Bei A gibt es einen Innenring: NA ${n}.`, `b) Der Bolzen steckt im Innenring: d = ${d} mm`, `c) Der Zapfen läuft direkt unter den Nadeln: F = ${F} mm`, 'd) Der Zapfen ersetzt den Innenring. Er braucht eine harte, glatte Laufbahn.']; },
+  loesung: (p) => { const [n, d, F] = NADEL[p.i]; return ['Formel ohne Zahlen: ⌀ Bolzen = d und ⌀ Zapfen = F', `a) B hat nur einen Aussenring und Nadeln: RNA ${n}. Bei A gibt es einen Innenring: NA ${n}.`, `b) Der Bolzen steckt im Innenring: d = ${d} mm`, `c) Der Zapfen läuft direkt unter den Nadeln: F = ${F} mm`, 'd) Der Zapfen ersetzt den Innenring. Er braucht eine harte, glatte Laufbahn.']; },
   loesungsbild: () => B.schnittBB({ nummern: true }),
 });
 
@@ -265,6 +265,7 @@ const mzl11 = task<{ i: number; g: number; kr: 1 | 2; o: number[][] }>({
   fehler: (p) => { const L = lagerImAuszug(p.i); return [{ ask: 1, v: L.length * p.g, msg: 'Achte auf die Spalte «Menge». Eine Position kann mehrere Stück haben.' }, { ask: 1, v: L.reduce((s, x) => s + x.menge, 0), msg: 'Das ist die Menge für ein Getriebe. Die Stückliste gilt immer für 1 Stück.' }]; },
   tipps: () => ['Normteile haben eine Norm in der Benennung.', 'Eine Stückliste gilt immer für ein Stück der Baugruppe.', 'Gleiche Nummer oder andere Nummer? Vergleiche mit 310 100.'],
   loesung: (p) => { const z = AUSZUG[p.i].map(B.zeile), L = lagerImAuszug(p.i), l = L.reduce((s, x) => s + x.menge, 0); return [
+    'Formel ohne Zahlen: Stückzahl = Menge · Anzahl Getriebe',
     `a) ${z.filter((x) => !x.norm).map((x) => `${x.pos} ${x.ben}`).join(', ')}: ${z.filter((x) => !x.norm).length} Positionen`,
     `b) ${L.map((x) => `Pos. ${x.pos}: ${x.menge}`).join(', ')}. Zusammen ${l} pro Getriebe, ${l} · ${p.g} = ${l * p.g} Stück`,
     `c) ${p.kr === 1 ? 'Angekreuzt ist «gleicher Nr.». Sie ist Blatt 2 der Zeichnung 310 100.' : 'Angekreuzt ist «anderer Nr.». Sie hat die eigene Nummer 310 200.'} In der Regel verwendet man eine getrennte Stückliste. Bei kleinen Gruppen steht sie direkt auf der Zeichnung.`,
@@ -292,13 +293,18 @@ const mzl12 = task({
 type R = B.RTeil;
 const BUCH = 'ABCD';
 const R_FRAG: R[] = ['scheibe', 'ringW', 'ringB', 'lager', 'huelse', 'kappe', 'achse', 'mutter'];
+/** Leicht zu verwechselnde Teile. */
+const R_NAH: Record<R, R[]> = {
+  ringW: ['ringB', 'scheibe', 'lager'], ringB: ['ringW', 'kappe', 'scheibe'], scheibe: ['ringW', 'mutter', 'huelse'], mutter: ['scheibe', 'huelse', 'achse'],
+  lager: ['scheibe', 'huelse', 'ringB'], huelse: ['achse', 'scheibe', 'rolle'], kappe: ['ringB', 'scheibe', 'rolle'], achse: ['huelse', 'mutter', 'rolle'], rolle: ['huelse', 'kappe', 'achse'],
+};
 const mzl13 = task<{ t: R[]; o: number[][] }>({
   id: 'mzl13', karte: 'gruppen', stufe: 2, familie: 'umgekehrt', src: NA_H,
   title: 'Explosionsdarstellung: Nummer aus der Stückliste',
   gen: () => { const r = mischen(['ringW', 'ringB'] as R[])[0]; return { t: mischen([r, ...mischen(R_FRAG.filter((x) => x !== r)).slice(0, 3)]), o: reihen() }; },
   draw: (p) => B.laufrolle({ texte: Object.fromEntries(p.t.map((t, i) => [t, BUCH[i]])), farbe: B.ORANGE }),
   text: () => 'Laufrolle komplett. Die Stückliste steht hier direkt auf der Zeichnung. Welche Positionsnummer gehört zu den Teilen A bis D?',
-  asks: (p) => p.t.map((t, i) => exaktNum({ k: `${BUCH[i]}: Position`, unit: '', v: B.RTEIL[t].pos, d: 0 })),
+  asks: (p) => p.t.map((t, i) => wahl(`Teil ${BUCH[i]}`, p.o[i], `Position ${B.RTEIL[t].pos}`, R_NAH[t].map((x) => [`Position ${B.RTEIL[x].pos}`, `Das ist: ${B.RTEIL[x].name}. ${B.RTEIL[x].merk}`] as [string, string]))),
   tipps: () => ['Zuerst die Form erkennen: offen oder geschlossen, dick oder dünn, Kugeln, Gewinde.', 'Dann die Menge vergleichen: Welches Teil kommt zweimal vor?', 'Ring mit Augen aussen: für Wellen. Ring mit Augen innen: für Bohrungen.'],
   loesung: (p) => p.t.map((t, i) => `${BUCH[i]}: Position ${B.RTEIL[t].pos}, ${B.RTEIL[t].name}. ${B.RTEIL[t].merk}`),
   loesungsbild: () => B.laufrolle({ texte: Object.fromEntries(B.RTEILE.map((t) => [t, String(B.RTEIL[t].pos)])) }),
@@ -331,7 +337,7 @@ const mzl14 = task<{ i: number; n: number; o: number[][] }>({
   },
   fehler: (p) => [{ ask: 1, v: p.n, msg: 'In der Spalte «Menge» steht bei Position 5 eine 2.' }],
   tipps: () => ['Geh Nummer für Nummer durch: Was zeigt das Bild? Was steht in der Stückliste?', 'Prüfe Form und Menge. Beides muss passen.', 'DIN 471 gehört auf die Welle, DIN 472 in die Bohrung.'],
-  loesung: (p) => { const m = falscheNummern(p.i); return [...TAUSCH[p.i].map((t) => `Nummer ${m[t]} zeigt auf: ${B.RTEIL[t].name}. Richtig ist Position ${B.RTEIL[t].pos}. ${B.RTEIL[t].merk}`), `b) 2 Lager je Rolle: 2 · ${p.n} = ${2 * p.n} Stück`, 'c) Fehler melden. Zeichnung und Stückliste gehören zusammen, die Positionsnummer verbindet sie. Solche Fehler gibt es auch in gedruckten Unterlagen.']; },
+  loesung: (p) => { const m = falscheNummern(p.i); return ['Formel ohne Zahlen: Stückzahl = Menge · Anzahl Laufrollen', ...TAUSCH[p.i].map((t) => `Nummer ${m[t]} zeigt auf: ${B.RTEIL[t].name}. Richtig ist Position ${B.RTEIL[t].pos}. ${B.RTEIL[t].merk}`), `b) 2 Lager je Rolle: 2 · ${p.n} = ${2 * p.n} Stück`, 'c) Fehler melden. Zeichnung und Stückliste gehören zusammen, die Positionsnummer verbindet sie. Solche Fehler gibt es auch in gedruckten Unterlagen.']; },
 });
 
 export const GRUPPEN_TASKS: Task[] = [mzl1, mzl2, mzl3, mzl4, mzl5, mzl6, mzl7, mzl8, mzl9, mzl10, mzl11, mzl12, mzl13, mzl14] as Task[];

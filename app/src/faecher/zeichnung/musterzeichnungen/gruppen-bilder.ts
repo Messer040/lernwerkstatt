@@ -116,16 +116,56 @@ function passfeder(f: Feld, ya: number, v: 1 | -1, r: number, x: number, l: numb
   f.mitte(xs, ya + v * (r + 1), xs, ya + v * (rn + 4));
 }
 
-/** Nur den Ausschnitt x, y, w, h zeigen (gerader Rand, der Ausschnitt ist als solcher beschrieben). */
+/** Strecke auf das Rechteck kürzen (Liang-Barsky). null = ganz ausserhalb. */
+function kuerze(p: P, q: P, [x1, y1, x2, y2]: number[]): [P, P] | null {
+  const dx = q[0] - p[0], dy = q[1] - p[1];
+  let t0 = 0, t1 = 1;
+  for (const [d, m] of [[-dx, p[0] - x1], [dx, x2 - p[0]], [-dy, p[1] - y1], [dy, y2 - p[1]]]) {
+    if (Math.abs(d) < 1e-9) { if (m < 0) return null; continue; }
+    const r = m / d;
+    if (d < 0) t0 = Math.max(t0, r); else t1 = Math.min(t1, r);
+  }
+  return t1 - t0 < 1e-6 ? null : [[p[0] + t0 * dx, p[1] + t0 * dy], [p[0] + t1 * dx, p[1] + t1 * dy]];
+}
+/** Vieleck auf das Rechteck kürzen (Sutherland-Hodgman). */
+function kuerzeFlaeche(p: P[], [x1, y1, x2, y2]: number[]): P[] {
+  const seiten: [0 | 1, number, 1 | -1][] = [[0, x1, 1], [0, x2, -1], [1, y1, 1], [1, y2, -1]];
+  return seiten.reduce<P[]>((q, [i, g, v]) => q.flatMap((e, n) => {
+    const f = q[(n + 1) % q.length], de = v * (e[i] - g), df = v * (f[i] - g), r: P[] = de >= 0 ? [e] : [];
+    if (de >= 0 !== df >= 0) { const u = de / (de - df); r.push([e[0] + u * (f[0] - e[0]), e[1] + u * (f[1] - e[1])]); }
+    return r;
+  }), p);
+}
+/**
+ * Nur den Ausschnitt x, y, w, h zeichnen. Die Formen werden wirklich gekürzt (kein clipPath), damit das Blatt am Handy nicht verkleinert wird.
+ * Am Rand des Ausschnitts entsteht keine Kante.
+ */
 function ausschnitt(s: S, x: number, y: number, w: number, h: number): (g: () => void) => void {
+  const R = [x, y, x + w, y + h], drin = (a: number, b: number) => a >= R[0] && a <= R[2] && b >= R[1] && b <= R[3];
+  const setze = (e: Element, p: P, q: P) => { [['x1', p[0]], ['y1', p[1]], ['x2', q[0]], ['y2', q[1]]].forEach(([n, v]) => e.setAttribute(String(n), Number(v).toFixed(1))); };
   return (zeichne) => {
-    const vorher = new Set(Array.from(s.childNodes));
+    const vorher = new Set(Array.from(s.children));
     zeichne();
-    const id = `${s.getAttribute('data-mid')}cut`;
-    s.querySelector('defs')!.append(el('clipPath', { id }, el('rect', { x, y, width: w, height: h })));
-    const g = el('g', { 'clip-path': `url(#${id})` });
-    Array.from(s.childNodes).filter((n) => !vorher.has(n)).forEach((n) => g.append(n));
-    s.append(g);
+    const z = (e: Element, n: string) => Number(e.getAttribute(n));
+    for (const e of Array.from(s.children).filter((n) => !vorher.has(n))) {
+      if (e.tagName === 'line') {
+        const k = kuerze([z(e, 'x1'), z(e, 'y1')], [z(e, 'x2'), z(e, 'y2')], R);
+        if (k) setze(e, ...k); else e.remove();
+      } else if (e.tagName === 'polygon') {
+        const p = e.getAttribute('points')!.split(' ').map((q) => q.split(',').map(Number) as P);
+        if (p.every(([a, b]) => drin(a, b))) continue;
+        const f = kuerzeFlaeche(p, R);
+        if (f.length > 2) s.insertBefore(el('polygon', { points: f.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' '), fill: e.getAttribute('fill')!, stroke: 'none' }), e);
+        p.forEach((q, i) => {
+          const k = kuerze(q, p[(i + 1) % p.length], R);
+          if (k && Math.hypot(k[1][0] - k[0][0], k[1][1] - k[0][1]) > 2) { const l = el('line', { stroke: C.INK, 'stroke-width': e.getAttribute('stroke-width')!, 'stroke-linecap': 'square' }); setze(l, ...k); s.insertBefore(l, e); }
+        });
+        e.remove();
+      } else {
+        const m = e.tagName === 'circle' ? [z(e, 'cx'), z(e, 'cy')] : (e.getAttribute('d') ?? '').match(/-?[\d.]+/g)?.slice(0, 2).map(Number);
+        if (m && !drin(m[0], m[1])) e.remove();
+      }
+    }
   };
 }
 
@@ -317,7 +357,7 @@ export type VPos = 1 | 4 | 5 | 6 | 7 | 8;
 export function vorderansicht(o: { bx?: number; hy?: number; schnitt?: boolean; nummern?: VPos[]; masse?: { b?: string; h?: string; a?: string }; punkte?: boolean; bb?: boolean } = {}): S {
   const bx = o.bx ?? 48, hy = o.hy ?? 64, k = 2.45;
   const xl = -52, xr = bx + 58, yo = -52, yu = hy + 54;
-  const f = new Feld(blatt((yu - yo) * k + 150, 'Schwinggetriebe, Vorderansicht ohne Deckel und Riemenscheibe'), 320 - ((xl + xr) / 2) * k - (o.masse ? 22 : 0), 62 - yo * k, k);
+  const f = new Feld(blatt((yu - yo) * k + (o.schnitt && o.masse ? 182 : 150), 'Schwinggetriebe, Vorderansicht ohne Deckel und Riemenscheibe'), 320 - ((xl + xr) / 2) * k - (o.masse ? 22 : 0), 62 - yo * k, k);
   const { s, X, Y } = f;
   const rr = (x: number, y: number, w: number, h: number, r: number) => s.append(el('rect', { x: X(x), y: Y(y), width: w * k, height: h * k, rx: r * k, fill: '#fff', stroke: C.INK, 'stroke-width': K }));
   // 1 Gehäuse: Fuss, Trennfläche, Innenraum mit Augen für Schrauben und Stifte
@@ -352,7 +392,7 @@ export function vorderansicht(o: { bx?: number; hy?: number; schnitt?: boolean; 
   f.mitte(-38, 0, o.masse?.h ? xr - 2 : 38, 0); f.mitte(bx - 29, hy, bx + (o.masse?.h ? 56 : 29), hy); f.mitte(j[0] - 23, j[1], j[0] + 23, j[1]); f.mitte(j[0], j[1] - 23, j[0], j[1] + 23);
   // Schnittlinie A-A: Enden und Knicke breit
   if (o.schnitt) {
-    const w: P[] = [[0, yo - 12], [0, 0], [bx, hy], [bx, yu + 14]];
+    const w: P[] = [[0, yo - 12], [0, 0], [bx, hy], [bx, yu + (o.masse ? 27 : 14)]];
     for (let i = 0; i < 3; i++) f.mitte(...w[i], ...w[i + 1]);
     const breit = (q: P, z: P, l: number) => { const n = Math.hypot(z[0] - q[0], z[1] - q[1]); line(s, X(q[0]), Y(q[1]), X(q[0] + ((z[0] - q[0]) / n) * l), Y(q[1] + ((z[1] - q[1]) / n) * l), { 'stroke-width': 3.4 }); };
     breit(w[0], w[1], 8); breit(w[1], w[0], 6); breit(w[1], w[2], 6); breit(w[2], w[1], 6); breit(w[2], w[3], 6); breit(w[3], w[2], 8);
@@ -505,13 +545,13 @@ export function stueckliste(z: Zeile[], o: { kopf?: string; kreuz?: 0 | 1 | 2; r
   });
   const yk = y0 + n * zh, yu = yk + zh;
   for (const y of [yk, yu]) line(s, sp[0], y, sp[4], y, { 'stroke-width': K });
-  T(40, yk + 22, 'Pos.', 'middle', 17); T(97, yk + 22, 'Menge', 'middle', 17); T(177, yk + 22, 'Sachnr.', 'middle', 17); T(426, yk + 22, 'Benennung/Merkmale', 'middle', 17);
+  T(40, yk + 22, 'Pos.', 'middle', 18); T(97, yk + 22, 'Menge', 'middle', 18); T(177, yk + 22, 'Sachnr.', 'middle', 18); T(426, yk + 22, 'Benennung/Merkmale', 'middle', 18);
   sp.forEach((x, i) => line(s, x, y0, x, yu, i === 0 || i === 4 ? { 'stroke-width': K } : {}));
   if (o.kopf) {
     const F = ['Ohne sep. Stückliste', 'Sep. Stückliste gleicher Nr.', 'Sep. Stückliste anderer Nr.'];
     F.forEach((t, i) => {
       const y = yu + i * 31;
-      T(22, y + 22, t, 'start', 17); line(s, sp[0], y + 31, 310, y + 31);
+      T(22, y + 22, t, 'start', 18); line(s, sp[0], y + 31, 310, y + 31);
       s.append(el('rect', { x: 262, y: y + 8, width: 36, height: 16, fill: '#fff', stroke: C.INK, 'stroke-width': 1.4 }));
       if (o.kreuz === i) { line(s, 262, y + 8, 298, y + 24, { 'stroke-width': K }); line(s, 262, y + 24, 298, y + 8, { 'stroke-width': K }); }
     });

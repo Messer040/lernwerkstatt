@@ -126,7 +126,7 @@ export const GRUPPEN_SCHRITTE: SchrittMap = {
       [`b) Alle Zeilen mit «lager DIN» suchen und die Menge lesen: ${LG.map((x) => x.menge).join(' + ')} = ${l} Lager für ein Getriebe.`, bild(LG.map((x) => x.pos))],
       [`Für ${p.g} Getriebe: ${l} · ${p.g} = <b>${l * p.g} Stück</b>`, bild(LG.map((x) => x.pos))],
       [p.kr === 1 ? 'c) Das Kreuz steht bei «gleicher Nr.». Die Nummer 310 100 ist dieselbe wie bei der Zeichnung: <b>eigenes Blatt, gleiche Nummer</b>.' : 'c) Das Kreuz steht bei «anderer Nr.». Die Stückliste heisst 310 200, die Zeichnung 310 100: <b>eigenes Blatt, andere Nummer</b>.', hebe(bild(), /Zeichnungs-Nr/)],
-      ['d) Der Kopf steht unten, Position 1 gleich darüber. Neue Teile schreibt man <b>oben</b> an, ohne die alten zu verschieben.', bild([Math.min(...z.map((x) => x.pos))])],
+      ['d) Der Kopf steht unten, die kleinste Nummer gleich darüber. Neue Teile schreibt man <b>oben</b> an, ohne die alten zu verschieben.', bild([Math.min(...z.map((x) => x.pos))])],
       [`e) Normteile kauft man nach der Bezeichnung. Position ${z.find((x) => x.norm)!.pos} braucht kein eigenes Blatt.`, bild([z.find((x) => x.norm)!.pos])],
     ]);
   },
@@ -150,7 +150,7 @@ export const GRUPPEN_SCHRITTE: SchrittMap = {
     const tx = (n: number) => Object.fromEntries(B.RTEILE.map((x) => { const j = k.indexOf(x); return [x, String(j >= 0 && j < n ? B.RTEIL[x].pos : m[x])]; }));
     return E([
       ['Geh Nummer für Nummer durch. Frage immer: Was zeigt das Bild? Was steht in der Stückliste?', () => B.laufrolle({ texte: tx(0) })],
-      ...k.map((x, i) => [`Die ${m[x]} zeigt auf ein anderes Teil: ${B.RTEIL[x].merk} Das ist ${B.RTEIL[x].name}, also Position <b>${B.RTEIL[x].pos}</b>.`, () => B.laufrolle({ texte: tx(i + 1), hebe: [x], rahmen: [B.RTEIL[x].pos] })] as [string, () => SVGSVGElement]),
+      ...k.map((x, i) => [`Die ${m[x]} zeigt auf ein anderes Teil: ${B.RTEIL[x].merk} Das Teil heisst ${B.RTEIL[x].name}. Richtig ist Position <b>${B.RTEIL[x].pos}</b>.`, () => B.laufrolle({ texte: tx(i + 1), hebe: [x], rahmen: [B.RTEIL[x].pos] })] as [string, () => SVGSVGElement]),
       [`b) Position 5 hat die Menge 2. Für ${p.n} Laufrollen: 2 · ${p.n} = <b>${2 * p.n} Stück</b>`, () => B.laufrolle({ texte: tx(3), hebe: ['lager'], rahmen: [5] })],
       ['c) Den Fehler melden und das Blatt ändern lassen. Die Positionsnummer verbindet Bild und Stückliste.', () => B.laufrolle({ texte: tx(3) })],
     ]);
