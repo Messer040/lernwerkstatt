@@ -142,7 +142,7 @@ export const WERKZEUG: SchrittMap = {
 
   // ================= Probeklausur =================
   kgk2: (p) => { const [n, n2] = p.m as number[], T: Bild = () => B.kegelTabelle({}); return E([
-    [`Such im Tabellenbuch die Seite der Werkzeugkegel. So ist die Tabelle aufgebaut: links der Kegel, rechts die Verjüngung.`, T],
+    [`Suche im Tabellenbuch die Seite der Werkzeugkegel. So ist die Tabelle aufgebaut: links der Kegel, rechts die Verjüngung.`, T],
     [`a) Geh zur Zeile Morsekegel ${n} und lies rechts: <b>1 : ${MORSE[n]}</b>.`, zeile(T, n)],
     [`Alle Morsekegel sehen fast gleich aus. 1 : ${MORSE[n2]} gehört zur Zeile ${n2}. Leg ein Lineal unter die Zeile.`, zeile(T, n2)],
     ['b) Zuunterst steht der Steilkegel: <b>7 : 24</b>. Bei 1 : 24 fehlt die 7, das wäre viel flacher.', zeile(T, 7)],

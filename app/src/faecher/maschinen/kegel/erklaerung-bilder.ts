@@ -45,7 +45,7 @@ export const stueck = (o: { L: string; s: string; D?: string; d?: string; titel?
   if (o.d) mitte(s, x1 - 12, y - 14, o.d, { fill: C.L, 'text-anchor': 'end' });
 });
 /** Kegel in gleich lange Stücke geteilt. unten = Länge, oben = Änderung pro Stück. */
-export const teile = (n: number, unten: string, oben: string, an?: number): Bild => bild(262, 'Kegel in gleiche Stücke geteilt', (s) => {
+export const teile = (n: number, unten: string, oben: string, an?: number): Bild => bild(276, 'Kegel in gleiche Stücke geteilt', (s) => {
   const y = 128, x0 = 60, x1 = 580, R = 76, r = 32, w = (x1 - x0) / n, ry = (x: number) => R - ((R - r) * (x - x0)) / (x1 - x0);
   poly(s, [[x0, y - R], [x1, y - r], [x1, y + r], [x0, y + R]]);
   for (let i = 0; i < n; i++) {
@@ -59,9 +59,9 @@ export const teile = (n: number, unten: string, oben: string, an?: number): Bild
 });
 /** Kegel mit echtem Winkel nebeneinander: [x von 1 : x, Beschriftung]. */
 export const vergleich = (reihe: [number, string][], an?: number): Bild => bild(226, 'Kegel mit echtem Winkel im Vergleich', (s) => {
-  const w = 620 / reihe.length, R = 66, L = Math.min(170, w - 60);
+  const w = 620 / reihe.length, R = 66;
   reihe.forEach(([x, t], i) => {
-    const cx = 10 + w * i + w / 2, x0 = cx - L / 2, x1 = cx + L / 2, y = 90, r = R - L / (2 * x);
+    const L = Math.min(170, w - 60, (R - 14) * 2 * x), cx = 10 + w * i + w / 2, x0 = cx - L / 2, x1 = cx + L / 2, y = 90, r = R - L / (2 * x);
     if (i === an) s.append(el('rect', { x: cx - w / 2 + 5, y: 8, width: w - 10, height: 208, rx: 8, fill: '#fffbe9', stroke: GOLD, 'stroke-width': 4 }));
     poly(s, [[x0, y - R], [x1, y - r], [x1, y + r], [x0, y + R]]); mittellinie(s, x0 - 12, y, x1 + 12, y);
     hilf(s, x0, y - R, x1, y - R); mitte(s, cx, 196, t, { 'font-weight': 600 });
@@ -109,14 +109,14 @@ export const leiste = (o: { g: number; m: number; s: number; teil: 1 | 2 }): Bil
 /** Kraftdreiecke für gleiche F_a: steil (links) und flach (rechts). fn = Werte von F_N. */
 export const kraftdreieck = (o: { reihe?: ('steil' | 'flach')[]; an?: number; fn?: [string, string]; fa?: string } = {}): Bild => bild(318, 'Kraftdreieck: gleiche Axialkraft, andere Normalkraft', (s) => {
   (o.reihe ?? ['steil', 'flach']).forEach((art, i) => {
-    const x = 130 + i * 320, b = 62, h = art === 'steil' ? 118 : 216, y = 268;
+    const x = 196 + i * 320, b = -62, h = art === 'steil' ? 118 : 216, y = 268;
     if (o.an === i) s.append(el('rect', { x: i * 320 + 8, y: 6, width: 304, height: 304, rx: 8, fill: 'none', stroke: GOLD, 'stroke-width': 5 }));
     hilf(s, x, y - h, x, y);
-    kraft(s, x, y, x + b, y, o.fa ?? 'F_a', x + b + 10, y + 7, { 'font-size': 21 });
+    kraft(s, x, y, x + b, y, o.fa ?? 'F_a', x + b - 10, y + 7, { 'font-size': 21, 'text-anchor': 'end' });
     s.append(el('line', { x1: x, y1: y - h, x2: x + b, y2: y - 6, stroke: C.F, 'stroke-width': 4, 'marker-end': ref(s, 'F') }));
-    mitte(s, x + b * 0.5 + 18, y - h * 0.52, o.fn?.[i] ?? 'F_N', { fill: C.F, 'font-weight': 700, 'text-anchor': 'start' });
-    const g = (Math.atan(b / h) * 180) / Math.PI; bogen(s, x, y - h, 58, 90 - g, 90); mitte(s, x - 12, y - h + 40, 'α/2', { fill: C.L, 'text-anchor': 'end' });
-    mitte(s, i * 320 + 34, 40, 'AB'[i], { 'font-weight': 700, 'font-size': 23 }); mitte(s, x + 20, y + 36, art === 'steil' ? 'steil' : 'flach', { fill: C.GRAU });
+    mitte(s, x + b * 0.5 - 18, y - h * 0.52, o.fn?.[i] ?? 'F_N', { fill: C.F, 'font-weight': 700, 'text-anchor': 'end' });
+    const g = (Math.atan(b / h) * 180) / Math.PI; bogen(s, x, y - h, 58, 90 - g, 90); mitte(s, x + 12, y - h + 40, 'α/2', { fill: C.L, 'text-anchor': 'start' });
+    mitte(s, i * 320 + 34, 40, 'AB'[i], { 'font-weight': 700, 'font-size': 23 }); mitte(s, x - 20, y + 36, art === 'steil' ? 'steil' : 'flach', { fill: C.GRAU });
   });
 });
 /** Gleicher Schiebeweg s: Die Nabe wird am steilen Kegel stärker gedehnt (h). */
@@ -159,7 +159,7 @@ export const wkz = (o: { an?: Wkz; zug?: boolean; plan?: boolean; namen?: boolea
   mittellinie(s, 230, y, 408, y);
   if (o.zug) line(s, 270, y - 60, 230, y - 60, { stroke: C.F, 'stroke-width': 4, 'marker-end': ref(s, 'F') });
   // Hohlschaftkegel im Schnitt: kurze, hohle Wand, Planfläche am Bund
-  for (const v of [-1, 1]) poly(s, [[480, y + v * 40], [560, y + v * 44], [560, y + v * 72], [606, y + v * 72], [606, y], [576, y], [576, y + v * 28], [480, y + v * 28]], { fill: H });
+  poly(s, [[480, y - 40], [560, y - 44], [560, y - 72], [606, y - 72], [606, y + 72], [560, y + 72], [560, y + 44], [480, y + 40], [480, y + 28], [576, y + 28], [576, y - 28], [480, y - 28]], { fill: H });
   line(s, 480, y - 28, 480, y + 28, { stroke: RAND, 'stroke-width': 2 }); mittellinie(s, 466, y, 618, y);
   if (o.plan) for (const v of [-1, 1]) gelb(s, 560, y + v * 44, 560, y + v * 72);
   if (o.namen !== false) { mitte(s, 108, 222, 'Morsekegel'); mitte(s, 320, 222, 'Steilkegel'); mitte(s, 532, 222, 'Hohlschaftkegel', { 'font-size': 19 }); }
@@ -186,7 +186,7 @@ export const spalt = (nicht: 'gross' | 'klein' | null): Bild => bild(262, 'Kegel
   poly(s, [[x0, y - R + g], [x1, y - r + k], [x1, y + r - k], [x0, y + R - g]]);
   for (const v of [-1, 1]) {
     poly(s, [[x0 + 14, y + v * 112], [x1 + 30, y + v * 112], [x1 + 30, y + v * (r - 4)], [x0 + 14, y + v * (R - 1)]], { fill: H, stroke: C.INK });
-    if (nicht) { const a = nicht === 'gross'; poly(s, a ? [[x0 + 14, y + v * R], [x0 + 200, y + v * 60], [x0 + 14, y + v * (R - g)]] : [[x1, y + v * r], [x1 - 200, y + v * 65], [x1, y + v * (r - k)]], { fill: '#ffd84d', stroke: 'none' }); }
+    if (nicht) { const a = nicht === 'gross'; poly(s, a ? [[x0 + 14, y + v * 79], [x1, y + v * 43.5], [x0 + 14, y + v * 61.3]] : [[x1, y + v * 43.3], [x0 + 14, y + v * 78.5], [x1, y + v * (r - k)]], { fill: '#ffd84d', stroke: 'none' }); }
   }
   line(s, x1 + 30, y - r + 4, x1 + 30, y + r - 4, { 'stroke-width': 2 }); mittellinie(s, x0 - 16, y, x1 + 46, y);
   if (nicht) mitte(s, nicht === 'gross' ? x0 + 70 : x1 - 60, y - 14, 'Spalt', { fill: '#8a6d00', 'font-weight': 700 });
@@ -211,15 +211,15 @@ export const zeichen = (an?: 0 | 1): Bild => bild(176, 'Sinnbild für Kegel und 
 });
 /** Gewindeprofil mit den drei Grössen, die zum Gewinde gehören. */
 export const gewinde = (an?: string): Bild => bild(258, 'Gewinde: Grössen am Gewindeprofil', (s) => {
-  const y = 84, z: number[][] = [[60, y + 52]]; for (let i = 0; i < 4; i++) z.push([60 + i * 120 + 60, y], [60 + i * 120 + 120, y + 52]);
-  poly(s, [...z, [540, 196], [60, 196]]); mittellinie(s, 44, 196, 556, 196);
-  massH(s, 120, 240, 44, 'P', y, y); line(s, 40, y + 26, 560, y + 26, { stroke: C.L, 'stroke-width': an === 'Flankendurchmesser' ? 4 : 1.8, 'stroke-dasharray': '8 5' });
-  bogen(s, 360, y, 40, 41, 139, { stroke: an === 'Flankenwinkel' ? GOLD : C.L, 'stroke-width': an === 'Flankenwinkel' ? 6 : 2.4 }); mitte(s, 360, y + 74, 'Flankenwinkel', { fill: C.L });
-  if (an === 'Steigung P') gelb(s, 120, 44, 240, 44);
+  const y = 70, z: number[][] = [[112, y + 90]]; for (let i = 0; i < 4; i++) z.push([112 + i * 104 + 52, y], [112 + i * 104 + 104, y + 90]);
+  poly(s, [...z, [528, 200], [112, 200]]);
+  massH(s, 164, 268, 44, '', y, y); mitte(s, 216, 34, 'P', { fill: C.L }); line(s, 90, y + 45, 550, y + 45, { stroke: C.L, 'stroke-width': an === 'Flankendurchmesser' ? 4 : 1.8, 'stroke-dasharray': '8 5' });
+  bogen(s, 372, y, 62, 60, 120, { stroke: an === 'Flankenwinkel' ? GOLD : C.L, 'stroke-width': an === 'Flankenwinkel' ? 6 : 2.4 }); mitte(s, 372, y + 118, 'Flankenwinkel', { fill: C.L });
+  if (an === 'Steigung P') gelb(s, 164, 44, 268, 44);
   mitte(s, 320, 238, 'P Steigung, gestrichelt: Flankendurchmesser', { fill: C.GRAU });
 });
 /** Vorgedrehter Kegel steht um Δl aus dem Lehrring vor. dreieck = Zusammenhang Δd/2 und Δl. */
-export const vorstehen = (dl: string, zu: string): Bild => bild(296, 'Vorgedrehter Kegel im Kegel-Lehrring', (s) => {
+export const vorstehen = (dl: string, zu: string): Bild => bild(306, 'Vorgedrehter Kegel im Kegel-Lehrring', (s) => {
   const y = 158, H = ref(s, 'hat'), k = 0.12, r = (x: number) => 78 - k * (x - 200);
   poly(s, [[200, y - r(200)], [520, y - r(520)], [520, y + r(520)], [200, y + r(200)]]);
   for (const v of [-1, 1]) {

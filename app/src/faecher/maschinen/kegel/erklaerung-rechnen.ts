@@ -23,7 +23,7 @@ export const RECHNEN: SchrittMap = {
     [`Diese ${dd} mm verteilen sich auf die Länge ${p.L} mm: ${eq(`C = ${dd} : ${p.L}`)}`, mitZeilen(laenge(fehlt(b)), [`C = ${dd} : ${p.L}`])],
     [`a) Vorne soll 1 stehen. Teile beide Zahlen durch ${dd}: ${eq(`${p.L} : ${dd} = ${p.x}`)}. Also ${eq(`C = <b>${einsZu(p.x)}</b>`)}`, mitZeilen(b2, [`${p.L} : ${dd} = ${p.x}`, `C = ${einsZu(p.x)}`], R1)],
     [`b) Die Neigung gilt nur für eine Seite, also für den Radius. Die halbe Änderung auf gleicher Länge: ${eq(`C/2 = <b>${einsZu(2 * p.x)}</b>`)}`, mitZeilen(stueck({ L: `${p.x} mm`, s: '0,5 mm' }), [`C/2 = 1 : (2 · ${p.x})`, `C/2 = ${einsZu(2 * p.x)}`], R1)],
-    [`Kontrolle: Auf ${p.x} mm Länge wird der Durchmesser 1 mm kleiner. ${p.L} mm sind ${dd}-mal ${p.x} mm, also ${dd} mm weniger. ${p.D} − ${dd} = ${p.d}. Stimmt.`, urteil(b2, 596, 40, true)],
+    [`Kontrolle: Auf ${p.x} mm Länge wird der Durchmesser 1 mm kleiner. ${p.L} mm sind ${dd}-mal ${p.x} mm, also ${dd} mm weniger. ${p.D} − ${dd} = ${p.d}. Stimmt.`, urteil(b2, 470, 60, true)],
   ]); },
   kg2: (p) => { const n = p.L / p.x, b: Bild = () => B.kegel({ D: 'D', d: 'd', L: `L = ${p.L}`, C: einsZu(p.x) }); return E([
     [gegGes(`C = ${einsZu(p.x)}, ${l(`L = ${p.L} mm`)}`, `${l('Δd')} im Kopf`), b],
@@ -44,7 +44,7 @@ export const RECHNEN: SchrittMap = {
     ['Beginne beim dicken Ende. Bis zum dünnen Ende verliert die Welle Δd = C · L. Das ist zusammen, was oben und unten fehlt.', fehlt(b)],
     [`${eq(`Δd = ${p.L} mm : ${p.x} = ${m3(dd)}`)}. Mal 1/${p.x} heisst durch ${p.x}.`, mitZeilen(fehlt(b), [`Δd = ${p.L} mm : ${p.x} = ${m3(dd)}`])],
     [`${eq(`d = D − Δd = ${p.D} mm − ${m3(dd)} = <b>${m3(d)}</b>`)}`, mitZeilen(b2, [`d = ${p.D} mm − ${m3(dd)}`, `d = ${m3(d)}`], R1)],
-    [`Kontrolle: d muss kleiner sein als D. Und rückwärts: ${eq(`(${p.D} − ${fmt(d, 3)}) : ${p.L} = ${fmt(dd, 3)} : ${p.L} = ${fmt(1 / p.x, 4)}`)}, das ist ${einsZu(p.x)}.`, urteil(b2, 596, 40, true)],
+    [`Kontrolle: d muss kleiner sein als D. Und rückwärts: ${eq(`(${p.D} − ${fmt(d, 3)}) : ${p.L} = ${fmt(dd, 3)} : ${p.L} = ${fmt(1 / p.x, 4)}`)}, das ist ${einsZu(p.x)}.`, urteil(b2, 470, 60, true)],
   ]); },
   kg5: (p) => { const dd = p.L / 12, D = p.d + dd, b: Bild = () => B.kegel({ D: 'D = ?', d: `d = ${p.d}`, L: `L = ${p.L}`, C: '1 : 12', name: 'Wellenkegel für ein Pendelrollenlager' }), b2 = tausche(b, ['D = ?', `D = ${fmt(D, 3)}`]); return E([
     [gegGes(`${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}, C = 1 : 12`, l('D')), b],
@@ -58,7 +58,7 @@ export const RECHNEN: SchrittMap = {
     [`Rechne zuerst, wie viel der Durchmesser abnimmt: ${eq(`D − d = ${fmt(p.D)} mm − ${fmt(p.d)} mm = ${fmt(dd)} mm`)}`, mitZeilen(fehlt(b), [`D − d = ${fmt(dd)} mm`])],
     [`Für jeden Millimeter Durchmesser braucht der Kegel ${p.x} mm Länge. Darum wird jetzt malgerechnet, nicht geteilt.`, stueck({ L: `${p.x} mm`, s: '0,5 mm' })],
     [`${eq(`L = ${fmt(dd)} mm · ${p.x} = <b>${fmt(L)} mm</b>`)}`, mitZeilen(b2, [`L = ${fmt(dd)} mm · ${p.x}`, `L = ${fmt(L)} mm`], R1)],
-    [`Kontrolle: Ein Kegel ${einsZu(p.x)} ist flach. L muss viel grösser sein als D − d: ${fmt(L)} mm gegen ${fmt(dd)} mm. Teilen gäbe nur ${fmt(dd / p.x, 2)} mm, das kann nicht sein.`, urteil(b2, 596, 40, true)],
+    [`Kontrolle: Ein Kegel ${einsZu(p.x)} ist flach. L muss viel grösser sein als D − d: ${fmt(L)} mm gegen ${fmt(dd)} mm. Teilen gäbe nur ${fmt(dd / p.x, 2)} mm, das kann nicht sein.`, urteil(b2, 470, 60, true)],
   ]); },
   kg7: (p) => { const dd = p.D - p.d, b: Bild = () => B.kegel({ D: `D = ${p.D}`, d: `d = ${p.d}`, L: `L = ${p.L}` }); return E([
     [gegGes(`${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}, Rechnung von ${p.wer}`, 'der Fehler und das richtige C'), b],
@@ -85,7 +85,7 @@ export const RECHNEN: SchrittMap = {
       [`a) ${eq(z1)}, also ${eq(`<b>${z2}</b>`)}`, mitZeilen(voll, [z1, z2], R1)],
       [`b) Neigung = halbes Kegelverhältnis. Halb so steil heisst: doppelte Zahl hinten. ${eq(`C/2 = <b>${einsZu(2 * p.x)}</b>`)}`, mitZeilen(stueck({ L: `${p.x} mm`, s: '0,5 mm' }), [`C/2 = 1 : (2 · ${p.x})`, `C/2 = ${einsZu(2 * p.x)}`], R1)],
       halbSchritt('c) Die Neigung ist gerade tan(α/2): ', `1 : ${2 * p.x}`, 1 / (2 * p.x)),
-      [`Kontrolle mit allen vier Werten: ${eq(`(${p.D} − ${p.d}) : ${p.L} = ${dd} : ${p.L} = ${einsZu(p.x)}`)}. Die Spalte passt zusammen, α/2 = ${fmt(h, 3)}° ist klein wie der flache Kegel.`, urteil(tausche(voll, ['α/2 = ?', `α/2 = ${fmt(h, 3)}°`]), 596, 40, true)],
+      [`Kontrolle mit allen vier Werten: ${eq(`(${p.D} − ${p.d}) : ${p.L} = ${dd} : ${p.L} = ${einsZu(p.x)}`)}. Die Spalte passt zusammen.`, urteil(tausche(voll, ['α/2 = ?', `α/2 = ${fmt(h, 3)}°`]), 470, 60, true)],
     ]);
   },
   kg15: (p) => {
@@ -97,9 +97,9 @@ export const RECHNEN: SchrittMap = {
       [`${aussen ? 'Der Kegel wird' : 'Die Bohrung wird'} zum kleinen Ende hin enger. Das Gelbe ist zusammen Δd: ${eq(`Δd = ${p.L} mm : ${p.x} = ${m3(dd)}`)}`, mitZeilen((aussen ? fehlt : weiter)(b), [`Δd = ${p.L} mm : ${p.x} = ${m3(dd)}`])],
       [`a) ${eq(`d = ${p.D} mm − ${m3(dd)} = <b>${m3(d)}</b>`)}`, mitZeilen(b2, [`d = ${p.D} mm − ${m3(dd)}`, `d = ${m3(d)}`], R1)],
       [`b) Zuerst der halbe Winkel: ${eq(`tan(α/2) = 1 : ${2 * p.x} = ${fmt(1 / (2 * p.x), 5)}`)}, also ${eq(`α/2 = ${fmt(h, 5)}°`)}. Schreibe viele Stellen auf.`, mitZeilen(tanDreieck('1', String(2 * p.x)), [`tan(α/2) = 1 : ${2 * p.x}`, `α/2 = ${fmt(h, 5)}°`])],
-      [`Verdoppeln: ${eq(`α = 2 · ${fmt(h, 5)}° = ${fmt(a, 5)}°`)}`, mitZeilen(winkel({ teil: 'beide' }), [`α = ${fmt(a, 5)}°`])],
+      [`Verdoppeln: ${eq(`α = 2 · ${fmt(h, 5)}° = ${fmt(2 * +h.toFixed(5), 5)}°`)}`, mitZeilen(winkel({ teil: 'beide' }), [`α = ${fmt(2 * +h.toFixed(5), 5)}°`])],
       ...gmsSchritte('α', a),
-      [`Kontrolle: Schreibe in der Prüfung geg, ges, lös hin. d ist kleiner als D, und α ≈ ${fmt(a, 0)}° passt zu einem flachen Kegel.`, urteil(b2, 596, 40, true)],
+      [`Kontrolle: Schreibe in der Prüfung geg, ges, lös hin. d ist kleiner als D, und α ≈ ${fmt(a, 0)}° passt zu einem flachen Kegel.`, urteil(b2, 470, 60, true)],
     ]);
   },
   kg19: (p) => {
@@ -122,7 +122,7 @@ export const RECHNEN: SchrittMap = {
     [`Der vorgedrehte Kegel ist um ${fmt(p.z)} mm zu dick. Darum bleibt er früher im Lehrring stecken und steht links vor.`, vorstehen('Δl = ?', 'Δd/2')],
     [`Wie viel Länge gehört zu ${fmt(p.z)} mm Durchmesser? Zu 1 mm gehören ${MORSE[p.n]} mm. Also malrechnen.`, stueck({ L: `${MORSE[p.n]} mm`, s: '0,5 mm' })],
     [`b) ${eq(`Δl = ${fmt(p.z)} mm · ${MORSE[p.n]} = <b>${m3(dl)}</b>`)}`, mitZeilen(vorstehen(`${fmt(dl, 2)}`, `${fmt(p.z / 2, 3)}`), [`Δl = ${fmt(p.z)} mm · ${MORSE[p.n]}`, `Δl = ${m3(dl)}`], R1)],
-    [`Kontrolle: Überschlag ${fmt(p.z)} · 20 = ${fmt(p.z * 20)} mm. Eine kleine Zugabe gibt bei einem flachen Kegel einen grossen, gut messbaren Weg.`, vergleich([[x, `Morsekegel ${p.n}`]], 0)],
+    [`Kontrolle: Überschlag ${fmt(p.z)} · 20 = ${fmt(p.z * 20)} mm. Eine kleine Zugabe gibt bei einem flachen Kegel einen grossen, gut messbaren Weg.`, vergleich([[x, `Morsekegel ${p.n}`], [24 / 7, 'zum Vergleich: 7 : 24']], 0)],
   ]); },
   kg30: (p) => { const x = morseX(p.n), dd = p.l / x, d1 = MORSE_D1[p.n], d = d1 - dd, T: Bild = () => B.kegelTabelle({ hervor: p.n, d1: true }), S = (dt: string) => stueck({ L: `l = ${p.l} mm`, s: 'Δd/2', D: `d_1 = ${fmt(d1, 3)}`, d: dt, titel: 'Vom Prüfmass zum kleinen Ende' }); return E([
     [gegGes(`Morsekegel ${p.n}, ${l(`l = ${p.l} mm`)} ab Prüfmass`, `α/2 und ${l('d')}`), T],
@@ -131,7 +131,7 @@ export const RECHNEN: SchrittMap = {
     ['Zeichne den Weg auf: Du startest beim Prüfmass und gehst zum kleinen Ende. Dort ist der Kegel dünner, also ein Minus.', S('d = ?')],
     [`b) ${eq(`Δd = ${p.l} mm : ${MORSE[p.n]} = ${m3(dd)}`)}`, mitZeilen(S('d = ?'), [`Δd = ${p.l} mm : ${MORSE[p.n]} = ${m3(dd)}`])],
     [`${eq(`d = ${fmt(d1, 3)} mm − ${m3(dd)} = <b>${m3(d)}</b>`)}`, mitZeilen(S(`d = ${fmt(d, 3)}`), [`d = ${fmt(d1, 3)} mm − ${m3(dd)}`, `d = ${m3(d)}`], R1)],
-    [`Kontrolle: Überschlag ${p.l} : 20 = ${fmt(p.l / 20)} mm Abnahme. Das passt zu ${m3(dd)}.`, vergleich([[x, `Morsekegel ${p.n}`]], 0)],
+    [`Kontrolle: Überschlag ${p.l} : 20 = ${fmt(p.l / 20)} mm Abnahme. Das passt zu ${m3(dd)}.`, vergleich([[x, `Morsekegel ${p.n}`], [24 / 7, 'zum Vergleich: 7 : 24']], 0)],
   ]); },
   kg31: () => { const x = morseX(4), dd = 109 / x, Df = 26.2 + dd, b: Bild = () => B.morseRing({ D: 'D = ?' }); return E([
     [gegGes(`C = 1 : 19,254, ${l('⌀26,2')} an der Prüffläche, ${l('L = 109 mm')}, ${l('Δd = 0,3 mm')} Zugabe`, `α/2, ${l('D')} vorgedreht, Prüfmass ${l('x')}`), b],
@@ -141,7 +141,7 @@ export const RECHNEN: SchrittMap = {
     [`b) Beim Vordrehen bleibt die Schleifzugabe drauf: ${eq(`D = ${m3(Df)} + 0,3 mm = <b>${m3(Df + 0.3)}</b>`)}`, mitZeilen(tausche(b, ['D = ?', `D = ${fmt(Df + 0.3, 3)}`]), [`D = ${m3(Df)} + 0,3 mm`, `D = ${m3(Df + 0.3)}`], R1)],
     ['Der dickere Kegel geht nicht so tief in den Ring. Um x steht er vor. Zu 1 mm Durchmesser gehören 19,254 mm Länge.', vorstehen('x', '0,15')],
     [`c) ${eq(`x = 0,3 mm · 19,254 = <b>${m3(0.3 * x)}</b>`)}`, mitZeilen(vorstehen(fmt(0.3 * x, 2), '0,15'), ['x = 0,3 mm · 19,254', `x = ${m3(0.3 * x)}`], R1)],
-    [`Kontrolle: Zu 109 mm gehören ${fmt(dd, 2)} mm, zu ${fmt(0.3 * x, 2)} mm nur 0,3 mm. Beide Male gilt Länge : Durchmesser ≈ 19,25.`, vergleich([[x, 'Morsekegel 4']], 0)],
+    [`Kontrolle: Zu 109 mm gehören ${fmt(dd, 2)} mm, zu ${fmt(0.3 * x, 2)} mm nur 0,3 mm. Beide Male gilt Länge : Durchmesser ≈ 19,25.`, vergleich([[x, 'Morsekegel 4'], [24 / 7, 'zum Vergleich: 7 : 24']], 0)],
   ]); },
   kg35: (p) => { const L = p.a - p.b, dd = p.D - p.d, C = dd / L, m = (LL?: string): Bild => () => B.drehteil({ D: `⌀${p.D}`, d: `⌀${p.d}`, a: `${p.a}`, b: `${p.b}`, ges: `${p.ges}`, L: LL }); return E([
     [gegGes(`${l(`D = ${p.D} mm`)}, ${l(`d = ${p.d} mm`)}, Masse ${l(`${p.a} mm`)} und ${l(`${p.b} mm`)}`, `${l('L')}, C, α/2 und das Verfahren`), m()],
@@ -166,7 +166,7 @@ export const RECHNEN: SchrittMap = {
     [`b) Das Gelbe fehlt am dünnen Ende: ${eq(`d = ${p.D} mm − ${p.dd} mm = <b>${d} mm</b>`)}`, mitZeilen(tausche(fehlt(b), ['d = ?', `d = ${d}`]), [`d = ${p.D} mm − ${p.dd} mm`, `d = ${d} mm`], R1)],
     [`c) Bis zur Mitte ist es nur die halbe Länge. Also fehlt dort auch nur die Hälfte: ${eq(`${p.dd} mm : 2 = ${fmt(p.dd / 2)} mm`)}`, teile(2, 'halbe Länge', `−${fmt(p.dd / 2)} mm`, 1)],
     [`${eq(`${p.D} mm − ${fmt(p.dd / 2)} mm = <b>${fmt(mi)} mm</b>`)}`, mitZeilen(teile(2, 'halbe Länge', `−${fmt(p.dd / 2)} mm`, 1), [`${p.D} mm − ${fmt(p.dd / 2)} mm`, `Mitte: ${fmt(mi)} mm`], R1)],
-    [`Kontrolle: Der Wert in der Mitte liegt genau zwischen D und d: ${eq(`(${p.D} + ${d}) : 2 = ${fmt(mi)}`)}. Nur d zu halbieren wäre falsch.`, urteil(tausche(b, ['d = ?', `d = ${d}`]), 596, 40, true)],
+    [`Kontrolle: Der Wert in der Mitte liegt genau zwischen D und d: ${eq(`(${p.D} + ${d}) : 2 = ${fmt(mi)}`)}. Nur d zu halbieren wäre falsch.`, urteil(tausche(b, ['d = ?', `d = ${d}`]), 470, 60, true)],
   ]); },
   kgk8: (p) => { const h = einstellwinkel(1 / p.x), hs = fmt(h, 3), dd = p.L / p.x, b: Bild = () => B.kegel({ innen: true, D: 'D = ?', d: `d = ${p.d}`, L: `L = ${p.L}` }), t = Math.tan((+h.toFixed(3) * Math.PI) / 180); return E([
     [gegGes(`${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}, α/2 = ${hs}°`, `α, C = 1 : x und ${l('D')}`), b],
@@ -175,7 +175,7 @@ export const RECHNEN: SchrittMap = {
     [`Das ist nur eine Seite. Für den Durchmesser verdoppeln: ${eq(`C = 2 · ${fmt(t, 5)} = ${fmt(2 * t, 5)}`)}. ${eq(`1 : ${fmt(2 * t, 5)} ≈ ${p.x}`)}, also ${eq(`C = <b>${einsZu(p.x)}</b>`)}`, mitZeilen(weiter(b), [`C = 2 · ${fmt(t, 5)} = ${fmt(2 * t, 5)}`, `C = ${einsZu(p.x)}`], R1)],
     [`c) Die Bohrung wird nach rechts weiter. ${eq(`Δd = ${p.L} mm : ${p.x} = ${m3(dd)}`)}`, mitZeilen(weiter(b), [`Δd = ${p.L} mm : ${p.x} = ${m3(dd)}`])],
     [`${eq(`D = ${p.d} mm + ${m3(dd)} = <b>${fmt(p.D, 2)} mm</b>`)}`, mitZeilen(tausche(b, ['D = ?', `D = ${fmt(p.D, 2)}`]), [`D = ${p.d} mm + ${m3(dd)}`, `D = ${fmt(p.D, 2)} mm`], R1)],
-    [`Kontrolle: D ist grösser als d. Pro Seite sind es ${fmt(dd / 2, 3)} mm auf ${p.L} mm: ${eq(`${fmt(dd / 2, 3)} : ${p.L} = ${fmt(dd / 2 / p.L, 5)}`)}, wieder der Wert von tan(α/2).`, urteil(tausche(b, ['D = ?', `D = ${fmt(p.D, 2)}`]), 596, 40, true)],
+    [`Kontrolle: D ist grösser als d. Pro Seite sind es ${fmt(dd / 2, 3)} mm auf ${p.L} mm: ${eq(`${fmt(dd / 2, 3)} : ${p.L} = ${fmt(dd / 2 / p.L, 5)}`)}, wieder der Wert von tan(α/2).`, urteil(tausche(b, ['D = ?', `D = ${fmt(p.D, 2)}`]), 470, 60, true)],
   ]); },
   kgk10: (p) => { const d = p.D - p.dd, h = einstellwinkel(1 / p.x), m = (dt: string, LL?: string): Bild => () => B.drehteil({ D: `⌀${p.D}`, d: dt, a: `${p.a}`, b: `${p.b}`, ges: `${p.ges}`, L: LL }); return E([
     [gegGes(`${l(`D = ${p.D} mm`)}, C = ${einsZu(p.x)}, Masse ${l(`${p.a} mm`)} und ${l(`${p.b} mm`)}`, `${l('L')}, ${l('d')}, Einstellwinkel und Begründung`), m('⌀d = ?')],
@@ -184,6 +184,6 @@ export const RECHNEN: SchrittMap = {
     halbSchritt('c) Am Oberschlitten stellt man den halben Winkel ein. ', `1 : ${2 * p.x}`, 1 / (2 * p.x)),
     ['So steht der Oberschlitten. Der Meissel fährt von Hand längs der Mantellinie.', () => B.oberschlitten({ halb: `α/2 = ${fmt(h, 3)}°` })],
     [`d) <b>Der Kegel ist kurz und steil.</b> ${fmt(h, 1)}° sind viel. Den Reitstock kann man nur wenig verschieben, er passt für lange, schlanke Kegel.`, vergleich([[p.x, `hier ${einsZu(p.x)}`], [50, 'schlank, 1 : 50']], 0)],
-    [`Kontrolle: Rechne zurück mit d: ${eq(`(${p.D} − ${d}) : ${p.L} = ${p.dd} : ${p.L} = ${einsZu(p.x)}`)}. Stimmt.`, urteil(m(`⌀${d}`, `L = ${p.L}`), 600, 34, true)],
+    [`Kontrolle: Rechne zurück mit d: ${eq(`(${p.D} − ${d}) : ${p.L} = ${p.dd} : ${p.L} = ${einsZu(p.x)}`)}. Stimmt.`, urteil(m(`⌀${d}`, `L = ${p.L}`), 575, 40, true)],
   ]); },
 };
