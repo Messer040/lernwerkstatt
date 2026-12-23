@@ -193,7 +193,7 @@ export const BAU: Task[] = [
 
   // ---------- Prüfen ----------
   task<{ i: number; o: number[] }>({
-    id: 'nv22', karte: 'pruefen', stufe: 1, familie: 'begruenden', src: 'nach Automatiker-Lehrgang S. 112–113', title: 'In welcher Reihenfolge prüfen?',
+    id: 'nv22', karte: 'platte', stufe: 1, familie: 'begruenden', src: 'nach Automatiker-Lehrgang S. 112–113', title: 'In welcher Reihenfolge prüfen?',
     gen: erst({ i: 1, o: [3, 0, 4] }, () => { const i = rng(0, 3, 1); return { i, o: mischen([0, 1, 2, 3, 4].filter((x) => x !== i + 1)).slice(0, 3) }; }),
     text: () => `Der Schaltschrank ist fertig verdrahtet. Fünf Prüfungen stehen an, hier durcheinander: <b>${[4, 2, 0, 3, 1].map((i) => PRUEFUNG[i].t).join(', ')}</b>.<br><b>Warnung:</b> Unter Spannung prüft nur eine Elektrofachperson. Ein Stromschlag mit 230 oder 400 V kann tödlich sein.`,
     asks: (p) => [
@@ -206,7 +206,7 @@ export const BAU: Task[] = [
     loesungsbild: (p) => B.pruefkette(PRUEFUNG, { an: p.i + 1 }),
   }),
   task<P23>({
-    id: 'nv23', karte: 'pruefen', stufe: 2, familie: 'fehler', src: 'nach Automatiker-Lehrgang S. 112', title: 'Messwerte beurteilen',
+    id: 'nv23', karte: 'platte', stufe: 2, familie: 'fehler', src: 'nach Automatiker-Lehrgang S. 112', title: 'Messwerte beurteilen',
     gen: erst<P23>({ q: [0, 1, 2], gut: [false, true, true] }, () => { const gut = mischen([true, false, Math.random() < 0.5]); return { q: mischen([0, 1, 2, 3]).slice(0, 3).sort((a, b) => a - b), gut }; }),
     draw: (p) => B.messwerte(p.q.map((i, j) => ({ wo: MESSUNG[i].wo, wert: p.gut[j] ? MESSUNG[i].gut : MESSUNG[i].schlecht }))),
     text: () => 'Eine Elektrofachperson prüft drei Schaltschränke der gleichen Bauart (3 × 400 V, Steuerung 24 V DC). Von jedem liest sie dir einen Messwert vor. Du führst das Prüfprotokoll. «O.L» heisst: Widerstand unendlich gross. Ist der Wert in Ordnung?',
@@ -216,7 +216,7 @@ export const BAU: Task[] = [
     loesungsbild: (p) => B.messwerte(p.q.map((i, j) => ({ wo: MESSUNG[i].wo, wert: p.gut[j] ? MESSUNG[i].gut : MESSUNG[i].schlecht, gut: p.gut[j] }))),
   }),
   task<{ P: number; I: number }>({
-    id: 'nv24', karte: 'pruefen', stufe: 3, familie: 'schaetzen', src: 'nach Automatiker-Lehrgang S. 108', title: 'Kann dieses Typenschild stimmen?',
+    id: 'nv24', karte: 'platte', stufe: 3, familie: 'schaetzen', src: 'nach Automatiker-Lehrgang S. 108', title: 'Kann dieses Typenschild stimmen?',
     gen: erst({ P: 525, I: 0.75 }, () => pick([{ P: 370, I: 1.1 }, { P: 550, I: 1.5 }, { P: 750, I: 1.9 }, { P: 1100, I: 2.6 }, { P: 750, I: 0.9 }, { P: 1100, I: 1.4 }, { P: 370, I: 0.5 }])),
     draw: (p) => B.schild({ P: `${p.P} W`, U: '400 V', I: `${fmt(p.I)} A`, n: '1420 1/min' }),
     text: (p) => `Bevor du den Motorschutzschalter einstellst, prüfst du die Angaben im Schema: Pumpenmotor ${v(`P = ${p.P} W`)} (Abgabeleistung), ${v('U = 3 × 400 V')}, ${v(`I = ${fmt(p.I)} A`)}. Mit cos φ = 1 und ohne Verluste wäre die Leistung am grössten. Rechne diese Obergrenze P_max und vergleiche.`,

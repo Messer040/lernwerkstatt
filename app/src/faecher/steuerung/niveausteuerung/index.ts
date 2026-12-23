@@ -24,8 +24,7 @@ export const niveausteuerung: Kapitel = {
     { id: 'blaetter', title: 'Über zwei Blätter lesen', ziel: 'Du findest mit Querverweis und Kontaktspiegel jeden Kontakt und sagst den Ablauf voraus.', hilfreich: ['anlage'] },
     { id: 'verdrahten', title: 'Selbst verdrahten', ziel: 'Du baust Niveauspeicher und Störmeldung und findest Fehler am Verhalten.', hilfreich: ['blaetter'] },
     { id: 'klemmen', title: 'Klemmen, Kabel, Leiter', ziel: 'Du findest Klemmen, wählst Farbe, Querschnitt und Kabel und misst dich zum Fehler.', hilfreich: ['blaetter'] },
-    { id: 'platte', title: 'Montageplatte und Stückliste', ziel: 'Du planst Tragschienen, Abstände und Schranktiefe und ergänzt die Stückliste.' },
-    { id: 'pruefen', title: 'Prüfen und in Betrieb nehmen', ziel: 'Du kennst die Reihenfolge der Prüfungen und beurteilst Messwerte.' },
+    { id: 'platte', title: 'Aufbauen, Stückliste, Prüfen', ziel: 'Du planst Tragschienen, Abstände und Schranktiefe, ergänzt die Stückliste und beurteilst Prüfungen und Messwerte.' },
   ],
   begriffe: BEGRIFFE,
   erkl: {
