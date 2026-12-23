@@ -3,13 +3,13 @@
 import { C, blatt, el, kraft, line, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { dazu, type Bild } from '../../../core/schritte';
 import { fmt } from '../../../core/zahl';
-import { gelb, gelbFeld, ring, streich, tab, teile, text } from '../../zeichnung/gewinde/erklaerung-bilder';
+import { gelb, ring, streich, schief, tab, teile, text } from '../../zeichnung/gewinde/erklaerung-bilder';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW } from './aufgaben-mw';
 import { KLAUSUR } from './klausur';
 import { PROBETEST } from './probetest';
 
-export { gelb, gelbFeld, ring, streich, tab, teile, text };
+export { gelb, ring, streich, tab, teile, text };
 export type S = SVGSVGElement;
 type A = Record<string, string | number>;
 const K = 2.2, ROT = '#d32f2f', GELB = '#fff3bf', RAND = '#e0b400';
@@ -36,6 +36,8 @@ export const g = (x: number) => fmt(x, 3);
 
 // ------------------------------------------------------------------ Stellen in B.verbindung()
 type Z4 = [number, number, number, number];
+/** Flächen gelb abdecken (Linien scheinen durch). Kräftiger als in gewinde/, damit Gelb auch auf blauem Stahl gelb bleibt. */
+export const gelbFeld = (b: Bild, ...r: Z4[]): Bild => dazu(b, (s) => r.forEach(([x1, y1, x2, y2]) => s.append(el('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, fill: '#ffdf3d', 'fill-opacity': 0.68, stroke: RAND, 'stroke-width': 2 }))));
 export const ORT: Record<'kopf' | 'mutter' | 'schaft' | 'oben' | 'unten' | 'spaltL' | 'spaltR' | 'gewUnten' | 'stiftMutter' | 'stiftEnde' | 'dehn', Z4> = {
   kopf: [258, 78, 342, 110], mutter: [260, 225, 340, 255], schaft: [284, 110, 316, 225], oben: [120, 110, 278, 165], unten: [120, 165, 278, 225],
   spaltL: [278, 110, 284, 225], spaltR: [316, 110, 322, 225], gewUnten: [284, 170, 316, 240], stiftMutter: [260, 80, 340, 110], stiftEnde: [284, 58, 316, 80], dehn: [290, 124, 310, 205],
@@ -95,11 +97,11 @@ export const zugkurve = (o: { Re: number; Rm: number; tRe?: string; tRm?: string
   breit(s, x0, y0, 600, y0); breit(s, x0, y0, x0, 34);
   T(s, 20, 26, 'Spannung σ'); T(s, 600, y0 + 26, 'Dehnung', { 'text-anchor': 'end' });
   s.append(el('path', { d: `M${x0},${y0} L${xe},${yR} C${xe + 50},${yR - (yR - Y(o.Rm)) * 0.9} ${xm - 70},${Y(o.Rm)} ${xm},${Y(o.Rm)} C${xm + 30},${Y(o.Rm)} ${xm + 45},${Y(o.Rm) + 8} ${xm + 58},${Y(o.Rm) + 24}`, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 4 }));
-  const m = (v: number, t: string, x: number, c: string) => { line(s, x0, Y(v), 455, Y(v), { stroke: c, 'stroke-width': 1.6, 'stroke-dasharray': '7 5' }); T(s, 462, Y(v) + 6, t, { fill: c, 'font-weight': 700, 'font-size': 18 }); s.append(el('circle', { cx: x, cy: Y(v), r: 6, fill: c })); };
+  const m = (v: number, t: string, x: number, c: string) => { line(s, x0, Y(v), 455, Y(v), { stroke: c, 'stroke-width': 1.6, 'stroke-dasharray': '7 5' }); T(s, 462, Y(v) + (t === o.tRe && o.tRm && Y(o.Re) - Y(o.Rm) < 26 ? 16 : t === o.tRm && o.tRe && Y(o.Re) - Y(o.Rm) < 26 ? 0 : 6), t, { fill: c, 'font-weight': 700, 'font-size': 18 }); s.append(el('circle', { cx: x, cy: Y(v), r: 6, fill: c })); };
   if (o.tRm) m(o.Rm, o.tRm, xm, C.INK);
   if (o.tRe) m(o.Re, o.tRe, xe, C.F);
   if (o.ist) m(o.ist.v, o.ist.t, x0 + (xe - x0) * (o.ist.v / o.Re), C.M);
-  if (o.zone) M(s, o.zone === 'elastisch' ? x0 + 60 : xe + 120, y0 - 14, o.zone === 'elastisch' ? 'elastisch' : 'bleibend gedehnt', { 'font-size': 18, 'font-weight': 700 });
+  if (o.zone) M(s, o.zone === 'elastisch' ? x0 + 60 : xe + 120, o.zone === 'elastisch' ? 54 : y0 - 14, o.zone === 'elastisch' ? 'elastisch' : 'bleibend gedehnt', { 'font-size': 18, 'font-weight': 700 });
 });
 
 // ------------------------------------------------------------------ Kraft und Querschnitt
@@ -115,12 +117,12 @@ export const teileKraft = (n: number, ges: string, je: string, hi = true): Bild 
   T(s, x0, 204, je, { fill: C.F, 'font-weight': 700, 'font-size': 22 });
 });
 /** Gewindequerschnitt: Nenn-⌀ und der wirklich tragende Spannungsquerschnitt. */
-export const querschnitt = (d: number, S0: number, tS = `S = ${g(S0)} mm²`): Bild => neu(250, 'Spannungsquerschnitt im Gewinde', (s) => {
+export const querschnitt = (d: number, S0: number, tS = `S = ${g(S0)} mm²`, was = 'tragende Fläche:'): Bild => neu(250, 'Spannungsquerschnitt im Gewinde', (s) => {
   const cx = 170, cy = 125, R = 105, r = R * (Math.sqrt((4 * S0) / Math.PI) / d);
   s.append(el('circle', { cx, cy, r: R, fill: '#eef2f7', stroke: C.INK, 'stroke-width': K, 'stroke-dasharray': '8 5' }), el('circle', { cx, cy, r, fill: '#ffd84d', stroke: C.INK, 'stroke-width': K }));
   mittellinie(s, cx - R - 12, cy, cx + R + 12, cy); mittellinie(s, cx, cy - R - 12, cx, cy + R + 12);
   line(s, cx + R * 0.72, cy - R * 0.7, 330, 62); T(s, 336, 68, `Nenn-⌀ d = ${d} mm`, { fill: C.L });
-  line(s, cx + r * 0.6, cy + r * 0.45, 330, 158); T(s, 336, 164, 'tragende Fläche:'); T(s, 336, 192, tS, { 'font-weight': 700 });
+  line(s, cx + r * 0.6, cy + r * 0.45, 330, 158); T(s, 336, 164, was); T(s, 336, 192, tS, { 'font-weight': 700 });
 });
 /** Bolzenstück mit Zugkraft und markiertem Querschnitt. */
 export const zugstab = (F: string, S0: string, sig?: string): Bild => neu(230, 'Zugspannung im Gewinde', (s) => {
@@ -252,7 +254,7 @@ export const hebel = (a: number, b: number, o: { FN?: string; FV?: string; arme?
 export const reibstellen = (n: 0 | 2 | 4, t?: string): Bild => neu(270, 'Reibstellen am Werkstück', (s) => {
   rect(s, 30, 200, 580, 40, hat(s)); rect(s, 120, 100, 400, 100);
   for (const x of [190, 450]) { rect(s, x - 40, 74, 80, 26, C.GESTELL); kraft(s, x, 20, x, 70, 'F_N', x + 12, 44, { 'font-size': 20 }); }
-  const q = (x: number, y: number, nr: number) => { s.append(el('ellipse', { cx: x, cy: y, rx: 50, ry: 13, fill: '#ffd84d', 'fill-opacity': 0.75, stroke: RAND, 'stroke-width': 2 })); M(s, x + 66, y + (y < 150 ? 24 : -8), String(nr), { 'font-weight': 700 }); };
+  const q = (x: number, y: number, nr: number) => { s.append(el('ellipse', { cx: x, cy: y, rx: 50, ry: 13, fill: '#ffd84d', 'fill-opacity': 0.75, stroke: RAND, 'stroke-width': 2 })); M(s, x + (x > 320 ? -66 : 66), y + (y < 150 ? 24 : -8), String(nr), { 'font-weight': 700 }); };
   if (n >= 2) { q(190, 100, 1); q(450, 100, 2); } if (n === 4) { q(190, 200, 3); q(450, 200, 4); }
   M(s, 320, 158, t ?? 'Werkstück', { 'font-weight': 600 }); M(s, 320, 262, 'Maschinentisch', { 'font-size': 18 });
 });
@@ -289,19 +291,75 @@ export const fhLinks = (b: Bild): Bild => dazu(b, (s) => {
 });
 /** Anziehmoment im Gewinde und unter dem Kopf. */
 export const reibOrte = (b: Bild, gewinde: boolean, kopf: boolean): Bild => dazu(b, (s) => {
-  const f = (x: number, y: number, w: number, h: number) => s.append(el('rect', { x, y, width: w, height: h, fill: '#ffd84d', stroke: RAND, 'stroke-width': 2, style: 'mix-blend-mode:multiply' }));
+  const f = (x: number, y: number, w: number, h: number) => s.append(el('rect', { x, y, width: w, height: h, fill: '#ffdf3d', 'fill-opacity': 0.72, stroke: RAND, 'stroke-width': 2 }));
   if (gewinde) { f(280, 225, 40, 30); T(s, 350, 278, 'Reibung im Gewinde', { 'font-weight': 700 }); }
   if (kopf) { f(258, 104, 84, 10); T(s, 350, 100, 'Reibung am Kopf', { 'font-weight': 700 }); }
 });
 /** Reibfläche in der Trennfuge der Flachstäbe (gelb) und Reibkraft gegen F_Q. */
-export const trennfuge = (b: Bild): Bild => dazu(b, (s) => s.append(el('rect', { x: 220, y: 164, width: 200, height: 12, fill: '#ffd84d', stroke: RAND, 'stroke-width': 2, style: 'mix-blend-mode:multiply' })));
+export const trennfuge = (b: Bild): Bild => dazu(b, (s) => s.append(el('rect', { x: 220, y: 164, width: 200, height: 12, fill: '#ffdf3d', 'fill-opacity': 0.72, stroke: RAND, 'stroke-width': 2 })));
 /** Kraft auf eine kleine oder grosse Ringfläche: Pressung. */
 export const kraftArm = (d: number, richtig: boolean): Bild => neu(270, 'Hebelarm am Lochkreis', (s) => {
   const cx = 230, cy = 135, r = 95;
   s.append(el('circle', { cx, cy, r: 122, fill: C.STAHL, stroke: C.INK, 'stroke-width': K }), el('circle', { cx, cy, r, fill: 'none', stroke: C.GRAU, 'stroke-dasharray': '16 4 3 4' }));
   mittellinie(s, cx, 4, cx, 266); mittellinie(s, cx - 131, cy, cx + 131, cy);
-  kraft(s, cx, cy - r, cx + 88, cy - r, 'F', cx + 46, cy - r - 10, { 'font-size': 20 });
+  kraft(s, cx, cy - r, cx + 88, cy - r, 'F', cx + 98, cy - r + 7, { 'font-size': 20 });
   const y2 = richtig ? cy : cy + r;
   line(s, cx - 26, cy - r, cx - 26, y2, { stroke: richtig ? C.L : ROT, 'stroke-width': 3.4 }); for (const y of [cy - r, y2]) line(s, cx - 36, y, cx - 16, y, { stroke: richtig ? C.L : ROT, 'stroke-width': 3.4 });
   T(s, 380, 80, richtig ? 'Hebelarm = Radius' : 'das ist der Durchmesser', { 'font-weight': 700, 'font-size': 19 }); T(s, 380, 112, richtig ? `r = ${fmt(d / 2000, 3)} m` : `d = ${fmt(d / 1000, 3)} m`, { fill: C.L, 'font-weight': 700 });
+});
+/** Gelber Rahmen um ein Feld (wenn mehrere Bilder nebeneinander stehen). */
+export const rahmen = (b: Bild, x1: number, y1: number, x2: number, y2: number): Bild => dazu(b, (s) => s.append(el('rect', { x: x1, y: y1, width: x2 - x1, height: y2 - y1, fill: 'none', stroke: RAND, 'stroke-width': 5, rx: 10 })));
+/** Feld i in B.muttern() und B.gestaltung(). */
+export const mutterFeld = (b: Bild, i: number): Bild => { const x = 170 + (i % 2) * 300, y = 130 + Math.floor(i / 2) * 250; return rahmen(b, x - 166, y - 118, x + 136, y + 122); };
+export const fallFeld = (b: Bild, i: number): Bild => rahmen(b, 6 + (i % 2) * 312, 12 + Math.floor(i / 2) * 432, 314 + (i % 2) * 312, 424 + Math.floor(i / 2) * 432);
+/** Federring oder Zahnscheibe unter dem Kopf: noch federnd und flach gedrückt. */
+export const flachDruck = (art: 'federring' | 'zahnscheibe'): Bild => neu(270, 'Federndes Element bei kleiner und bei grosser Vorspannkraft', (s) => {
+  [0, 1].forEach((i) => {
+    const cx = 165 + i * 310, yB = 190, h = i ? 14 : 30, yk = yB - h;
+    rect(s, cx - 130, yB, 260, 40, hat(s));
+    if (art === 'federring') {
+      if (i) { rect(s, cx - 48, yB - 14, 48, 14, '#ffd84d'); rect(s, cx, yB - 14, 48, 14, '#ffd84d'); }
+      else { poly(s, [[cx - 48, yB - 16], [cx - 4, yB - 27], [cx - 4, yB - 13], [cx - 48, yB - 1]], '#ffd84d'); poly(s, [[cx + 4, yB - 16], [cx + 48, yB - 29], [cx + 48, yB - 15], [cx + 4, yB - 2]], '#ffd84d'); }
+    } else for (let k = 0; k < 6; k++) { const x = cx - 48 + k * 16; if (i) rect(s, x, yB - 13, 16, 12, '#ffd84d', { 'stroke-width': 1.4 }); else poly(s, [[x, yB - 1], [x + 7, yB - 29], [x + 16, yB - 29], [x + 9, yB - 1]], '#ffd84d', { 'stroke-width': 1.4 }); }
+    rect(s, cx - 56, yk - 42, 112, 42, C.GESTELL); for (const v of [-20, 20]) line(s, cx + v, yk - 42, cx + v, yk, { 'stroke-width': 1.2 });
+    kraft(s, cx, i ? 44 : 68, cx, yk - 46, i ? 'F_V gross' : 'F_V klein', cx + 12, 66, { 'font-size': 19 });
+    M(s, cx, 258, i ? 'flach: federt nicht mehr' : 'federt noch', { 'font-weight': 700, 'font-size': 19 });
+  });
+});
+/** Ausschnitt durch Gewindeflanken: metrisch steil, Trapez flach (nur Winkel). */
+export const halten = (stufe: 1 | 2 | 3): Bild => neu(190, 'Wie viel hält eine Sicherung?', (s) => {
+  const L: [string, number, string][] = [['ohne Sicherung', 0.02, '#f0d3d3'], ['Verliersicherung', 0.3, '#ffe98a'], ['Losdrehsicherung', 0.85, '#cfe8d8']];
+  L.forEach(([n, w, f], i) => { const y = 34 + i * 46; if (i + 1 === stufe) rect(s, 8, y - 6, 624, 40, GELB, { stroke: RAND }); T(s, 20, y + 21, n, { 'font-weight': i + 1 === stufe ? 700 : 400 }); rect(s, 230, y + 2, 380 * w, 24, f); });
+  T(s, 230, 22, 'Rest von F_V nach dem Rütteln (schematisch)', { fill: C.GRAU, 'font-size': 18.5 });
+});
+/** Schlitz, Innensechsrund und Kreuzschlitz von oben. */
+export const antrieb = (hi: 0 | 1 | 2): Bild => neu(240, 'Antriebe im Schraubenkopf von oben', (s) => ['Schlitz', 'Innensechsrund', 'Kreuzschlitz'].forEach((n, i) => {
+  const cx = 115 + i * 205, cy = 105;
+  if (hi === i) rect(s, cx - 98, 8, 196, 220, GELB, { stroke: RAND });
+  s.append(el('circle', { cx, cy, r: 78, fill: C.GESTELL, stroke: C.INK, 'stroke-width': K }));
+  if (i === 0) rect(s, cx - 76, cy - 9, 152, 18, '#fff', { 'stroke-width': 1.8 });
+  if (i === 1) s.append(el('path', { d: [...Array(73)].map((_, k) => { const a = (k * Math.PI) / 36, r = 38 + 8 * Math.cos(6 * a); return `${k ? 'L' : 'M'}${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' '), fill: '#fff', stroke: C.INK, 'stroke-width': 1.8, 'stroke-linejoin': 'round' }));
+  if (i === 2) s.append(el('path', { d: `M${cx - 9},${cy - 46} h18 v37 h37 v18 h-37 v37 h-18 v-37 h-37 v-18 h37 Z`, fill: '#fff', stroke: C.INK, 'stroke-width': 1.8 }));
+  M(s, cx, 214, n, { 'font-weight': 700, 'font-size': 19 });
+}));
+/** Splint quer durch Bolzen und Krone, Bezeichnung in Teilen siehe teile(). */
+export const biegen = (oft: 1 | 2): Bild => neu(210, 'Schenkel vom Splint umbiegen', (s) => {
+  const y = 90;
+  s.append(el('circle', { cx: 120, cy: y, r: 24, fill: 'none', stroke: C.INK, 'stroke-width': 9 }));
+  s.append(el('path', { d: `M142,${y - 5} H430 C462,${y - 5} 476,${y - 20} 480,${y - 60} M142,${y + 5} H430 C462,${y + 5} 476,${y + 20} 480,${y + 60}`, fill: 'none', stroke: C.INK, 'stroke-width': 9 }));
+  if (oft === 2) { kreuz(s, 458, y - 20); kreuz(s, 458, y + 22); T(s, 500, y + 6, 'Risse', { fill: ROT, 'font-weight': 700 }); }
+  M(s, 290, 190, oft === 1 ? 'einmal gebogen: bleibt so' : 'zurück und wieder gebogen', { 'font-weight': 700 });
+});
+/** Kegeliges Rohrgewinde (stark übertrieben): Rohr im Schnitt oben, Muffe darüber. */
+export const kegelig = (): Bild => neu(260, 'Kegeliges Gewinde, Kegel stark übertrieben', (s) => {
+  const x0 = 120, n = 9, p = 36, Y = (x: number) => 120 + (x - x0) * 0.13, zz: [number, number][] = [];
+  for (let i = 0; i < n; i++) { const a = x0 + i * p; zz.push([a, Y(a) + 10], [a + p / 2, Y(a + p / 2) - 12]); }
+  const xe = x0 + n * p; zz.push([xe, Y(xe) + 10]);
+  poly(s, [[x0, 40], [xe, 40], ...[...zz].reverse()], hat(s)); poly(s, [[60, zz[0][1]], ...zz, [xe, 215], [60, 215]], C.STAHL);
+  mittellinie(s, 40, 236, 560, 236); T(s, 462, 90, 'Muffe'); T(s, 90, 196, 'Rohr, nach vorne dünner');
+});
+/** Rampe mit der Kraft, die den Klotz senkrecht auf die Fläche presst. */
+export const pressung = (grad: number): Bild => dazu(schief(grad, []), (s) => {
+  const a = (grad * Math.PI) / 180, W = 480, my = 230 - (W * Math.tan(a)) / 2, P = (n: number): [number, number] => [320 - n * Math.sin(a), my - n * Math.cos(a)];
+  const [x1, y1] = P(120), [x2, y2] = P(54); kraft(s, x1, y1, x2, y2, 'F_N', x1 + 14, y1 + 26, { 'font-size': 21 });
 });
