@@ -18,6 +18,7 @@ import { SCHRITTE as S_ELEKTRO_TEILER } from './elektro/spannungsteiler/erklaeru
 import { SCHRITTE as S_ELEKTRO_MASCHE } from './elektro/masche/erklaerung';
 import { SCHRITTE as S_ELEKTRO_PARALLEL } from './elektro/parallelschaltung/erklaerung';
 import { SCHRITTE as S_ELEKTRO_GEMISCHT } from './elektro/gemischt/erklaerung';
+import { SCHRITTE as S_ELEKTRO_MESSGERAETE } from './elektro/messgeraete/erklaerung';
 import { SCHRITTE as S_ELEKTRO_GRUNDGROESSEN } from './elektro/grundgroessen/erklaerung';
 import { SCHRITTE as S_STEUERUNG_RELAIS } from './steuerung/relaissteuerung/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_PASSUNGEN } from './zeichnung/passungen/erklaerung';
@@ -56,6 +57,7 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'elektro/masche': S_ELEKTRO_MASCHE,
   'elektro/parallel': S_ELEKTRO_PARALLEL,
   'elektro/gemischt': S_ELEKTRO_GEMISCHT,
+  'elektro/messgeraete': S_ELEKTRO_MESSGERAETE,
   'elektro/grundgroessen': S_ELEKTRO_GRUNDGROESSEN,
   'steuerung/relaissteuerung': S_STEUERUNG_RELAIS,
   'zeichnung/passungen': S_ZEICHNUNG_PASSUNGEN,

@@ -90,12 +90,12 @@ const DEFS: Def[] = [
     loesung: ['Scharfkantige Übergänge behindern das Schwinden. Es entstehen Spannungen, das Teil verzieht sich oder reisst in der Ecke (Fachkunde S. 103).', 'Besser: Innen- und Aussenecken runden (Übergangsradien).'],
   },
   {
-    id: 'gt3', karte: 'guss', stufe: 1, familie: 'bild', src: `nach ${TB('175')} (Formschrägen)`, title: 'Modell aus dem Sand heben', m: 'formschraege', art: 'besser',
+    id: 'gt3', karte: 'guss', stufe: 1, familie: 'bild', src: `nach ${TB('175')} (Formschrägen)`, title: 'Form vom Modell abheben', m: 'formschraege', art: 'besser',
     richtig: 'weil die Wände eine Formschräge haben',
-    falsch: [['weil die Wände genau senkrecht stehen', 'Senkrechte Wände reiben beim Ausheben am Sand. Die Form bricht.'],
+    falsch: [['weil die Wände genau senkrecht stehen', 'An senkrechten Wänden reibt der Sand beim Abheben. Die Form bricht.'],
       ['weil die Teilungsebene oben liegt', 'Die Teilungsebene liegt bei beiden Varianten gleich. Der Unterschied ist die Schräge.']],
-    tipps: ['Das Modell muss nach oben aus dem Sand.', 'Was passiert mit dem Sand an einer senkrechten Wand?', 'Formschräge T (Tabellenbuch S. 175) an allen Flächen in Aushebe-Richtung.'],
-    loesung: ['Mit der Formschräge löst sich das Modell sauber vom Sand. Die Grösse T steht im Tabellenbuch S. 175 (je nach Höhe H und Formverfahren).'],
+    tipps: ['Der obere Formkasten mit dem Sand wird nach oben vom Modell abgehoben.', 'Was passiert mit dem Sand an einer senkrechten Wand?', 'Formschräge T (Tabellenbuch S. 175) an allen Flächen in Aushebe-Richtung.'],
+    loesung: ['Mit der Formschräge löst sich der Sand sauber vom Modell. Das Modell wird in Abheberichtung schmaler. Die Grösse T steht im Tabellenbuch S. 175 (je nach Höhe H und Formverfahren).'],
   },
   {
     id: 'gt4', karte: 'guss', stufe: 2, familie: 'fehler', src: `nach ${FK('103')} (Lunker)`, title: 'Rippen kreuzen sich', m: 'knoten', art: 'massnahme',
@@ -250,7 +250,7 @@ const DEFS: Def[] = [
   },
   {
     id: 'gt21', karte: 'kerb', stufe: 2, familie: 'begruenden', src: `nach ${FK('544')}, Bild 4`, title: 'Kerbe neben dem Absatz', m: 'entlastungskerbe', art: 'besser',
-    frage: 'Bei B ist kein Platz für einen grossen Radius. Welche Welle ist besser, und warum?',
+    frage: 'An diesem Absatz ist kein Platz für einen grossen Radius. Welche Welle ist besser, und warum?',
     richtig: 'weil eine Entlastungskerbe den Kraftfluss glättet',
     falsch: [['weil eine Kerbe die Welle immer schwächt', 'Eine Entlastungskerbe ist gezielt gesetzt. Sie führt die Kraftlinien sanfter zum Absatz.'],
       ['weil eine Entlastungskerbe Gewicht spart', 'Das Gewicht ist hier nebensächlich.']],
@@ -574,7 +574,7 @@ const EXTRA: Task[] = [
       return buch ? { buch, b1: 0.88, b2: 0.88, bk: 1.8, nD: 1.5 }
         : { buch, b1: pick([0.85, 0.88, 0.9, 0.92]), b2: pick([0.8, 0.85, 0.88, 0.9]), bk: pick([1.6, 1.8, 2.0, 2.2, 2.4]), nD: pick([1.5, 1.8, 2.0]) };
     },
-    draw: () => B.einzeln(MOTIVE.absatzRadius, true, true),
+    draw: () => B.achseBiegung('d', true),
     text: (p) => `Eine umlaufende Achse aus E295 hat die Biegewechselfestigkeit ${eq(`σ_bW = 235 N/mm²`)} (Tabellenbuch S. 48). Oberflächenbeiwert b₁ = ${fmt(p.b1)}, Grössenbeiwert b₂ = ${fmt(p.b2)}, Kerbwirkungszahl β_k = ${fmt(p.bk, 1)}, Sicherheit ν_D = ${fmt(p.nD, 1)}.${p.buch ? ' (Buchbeispiel)' : ''}<br>Berechne die Gestaltwechselfestigkeit und die zulässige Spannung.`,
     asks: (p) => {
       const gw = sigmaGW(235, p.b1, p.b2, p.bk);

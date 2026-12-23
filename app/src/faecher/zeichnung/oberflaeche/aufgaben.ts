@@ -70,7 +70,7 @@ export const AUFGABEN: Task[] = [
     ],
     fehler: (p) => [{ ask: 0, v: NRA[p.n], msg: `Eine Klasse daneben. N${p.n} ist die ${p.n}. Spalte von links.` }],
     tipps: () => ['N1 = 0,025 µm, dann verdoppelt sich Ra etwa pro Klasse.', 'N6 = 0,8 µm ist eine gute Merkhilfe.', 'Kleiner Ra-Wert = glatte Fläche = teure Bearbeitung.'],
-    loesung: (p) => [`a) N${p.n} = <b>${fmt(NRA[p.n - 1], 3)} µm</b>`, 'b) Ra 0,4 ist feiner. c) Nur Schleifen erreicht Ra 0,4 sicher (Ra 0,2 bis 0,8).'],
+    loesung: (p) => [`a) N${p.n} = <b>${fmt(NRA[p.n - 1], 3)} µm</b>`, 'b) Ra 0,4 ist feiner. c) Nur Schleifen erreicht Ra 0,4 sicher (üblich Ra 0,2 bis 0,8 nach Tabellenbuch).'],
   }),
 
   task({
@@ -100,8 +100,8 @@ export const AUFGABEN: Task[] = [
       wahl('c) C bedeutet', p.o[2], 'annähernd zentrisch zur Mitte', [['annähernd radial zur Mitte', 'Das ist R: Rillen laufen wie Speichen zur Mitte.'], ['parallel zur Projektionsebene', 'Das ist =.'], ['mehrfache Richtungen', 'Das ist M.']]),
       wahl('d) M bedeutet', p.o[3], 'mehrfache Richtungen', [['Mitte der Fläche', 'M steht für mehrfache Richtungen (multidirektional).'], ['Messfläche', 'M steht für mehrfache Richtungen.'], ['annähernd radial zur Mitte', 'Das ist R.']]),
     ],
-    tipps: () => ['= und ⊥ beziehen sich auf die Projektionsebene.', 'X sieht man beim Honen, C beim Plandrehen.', 'M: Läppen, ohne Richtung.'],
-    loesung: () => ['= parallel, ⊥ rechtwinklig zur Projektionsebene, X gekreuzt in zwei schrägen Richtungen (Honen), M mehrfache Richtungen (Läppen), C annähernd zentrisch zur Mitte (Plandrehen, Dichtflächen), R annähernd radial zur Mitte.', 'Das Tabellenbuch zeigt noch ein siebtes Zeichen: P für Flächen ohne Rillen (ungerichtet oder muldig).', 'Neu nach ISO 21920 (GPS-Guide): Das Zeichen steht über dem waagrechten Strich. =, ⊥ und X gelten zur Richtung, die der Schnittebenen-Indikator angibt (z. B. ◁|//|A), nicht mehr zur Projektionsebene.'],
+    tipps: () => ['= und ⊥ beziehen sich auf die Projektionsebene.', 'X sieht man beim Honen, C beim Plandrehen.', 'M: mehrfache Richtungen, also mehr als zwei.'],
+    loesung: () => ['= parallel, ⊥ rechtwinklig zur Projektionsebene, X gekreuzt in zwei schrägen Richtungen (Honen), M mehrfache Richtungen, C annähernd zentrisch zur Mitte (Plandrehen, Dichtflächen), R annähernd radial zur Mitte.', 'Das Tabellenbuch zeigt noch ein siebtes Zeichen: P für Flächen ohne Rillen (ungerichtet oder muldig).', 'Neu nach ISO 21920 (GPS-Guide): Das Zeichen steht über dem waagrechten Strich. =, ⊥ und X gelten zur Richtung, die der Schnittebenen-Indikator angibt (z. B. ◁|//|A), nicht mehr zur Projektionsebene.'],
   }),
 
   task({
@@ -169,7 +169,7 @@ export const AUFGABEN: Task[] = [
     gen: () => ({ ra: pick([0.4, 0.8, 1.6, 3.2]), o: o5() }),
     text: (p) => `Ein Lernender schreibt in den Arbeitsplan: «Zapfen ⌀20 schleifen auf Ra ${fmt(p.ra)} mm.»`,
     asks: (p) => [
-      wahl('a) Was ist falsch?', p.o[0], 'Ra steht in µm, nicht in mm', [['Ra so fein kann man nicht schleifen', 'Schleifen erreicht Ra 0,2 bis 0,8 problemlos.'], ['Es müsste Rz statt Ra heissen', 'Ra ist richtig. Falsch ist die Einheit.']]),
+      wahl('a) Was ist falsch?', p.o[0], 'Ra steht in µm, nicht in mm', [['Ra so fein kann man nicht schleifen', 'Schleifen erreicht üblich Ra 0,2 bis 0,8 (Tabellenbuch).'], ['Es müsste Rz statt Ra heissen', 'Ra ist richtig. Falsch ist die Einheit.']]),
       { k: `b) Ra ${fmt(p.ra)} µm in mm`, unit: 'mm', v: p.ra / 1000, d: 4 },
     ],
     fehler: (p) => [{ ask: 1, v: p.ra / 100, msg: 'Zwischen µm und mm liegt der Faktor 1000, nicht 100.' }],

@@ -12,7 +12,7 @@ export function symbolisch(seg: string): boolean {
   if (!t || !/[A-Za-zα-ωΑ-ΩΔΣ]/.test(t)) return false;
   if (/\b(mm|cm|dm|km|Nm|kg|min|kW|kN|kJ|Hz|°C)\b|[€%]/.test(t)) return false;
   const rest = t
-    .replace(/_\{?[\w,]+\}?/g, '')
+    .replace(/_\{?[\wäöüε,]+\}?/g, '')
     .replace(/([A-Za-zΣ])\d+/g, '$1')
     .replace(/[₀-₉²³]/g, '')
     .replace(/\b(2|4|360)\b/g, '');
@@ -41,7 +41,7 @@ export function formelAus(zeile: string): string | null {
 
 /** Formelzeichen einfärben wie im Bild: Kräfte magenta, Längen blau, Momente grün, Energie orange. */
 export function faerben(formel: string): string {
-  return formel.replace(/(?<![A-Za-zäöü])([A-Za-zΔ][A-Za-z]?)(_\{?[\w,]+\}?)?(?![A-Za-zäöü(])/g, (g, b: string) => {
+  return formel.replace(/(?<![A-Za-zäöü])([A-Za-zΔ][A-Za-z]?)(_\{?[\wäöüε,]+\}?)?(?![A-Za-zäöü(])/g, (g, b: string) => {
     if (/^F/.test(b)) return f(g);
     if (/^M/.test(b)) return m(g);
     if (/^(W|P|E|v|ω)$/.test(b)) return v(g);

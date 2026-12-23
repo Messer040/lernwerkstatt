@@ -66,7 +66,9 @@ export function pruefeSchaltplan(leitungen: Leitung[], wahl: Record<string, stri
     const pr = a.probe(alle, wahl);
     // Jedes Bauteil der Musterlösung muss angeschlossen sein, sonst fehlt etwas, auch wenn der Ablauf stimmt
     const lose = sollNetze(a).flatMap((g) => g.ids).filter((i) => { const n = ist.get(i); return !ids.some((j) => j !== i && ist.get(j) === n); });
-    if (pr.ok && platzOk && !lose.length) return { ok: true, teile, msg: gleich ? undefined : 'Richtig. Dein Plan ist anders als die Musterlösung, er funktioniert aber genauso.' };
+    // Anderer Plan, der funktioniert: volle Punkte, kein Vergleich mit der Musterlösung (sonst stünde überall ✗)
+    const voll = schaltplanPunkte(a);
+    if (pr.ok && platzOk && !lose.length) return gleich ? { ok: true, teile } : { ok: true, teile: [{ name: 'Probelauf bestanden', p: voll, max: voll }], msg: 'Richtig. Dein Plan ist anders als die Musterlösung, er funktioniert aber genauso.' };
     pr.zeilen.filter((z) => !z.ok).slice(0, 3).forEach((z) => msg.push(`Probelauf: ${z.text}`));
     if (lose.length) msg.push(`Noch nicht angeschlossen: ${[...new Set(lose.map((i) => kurz(a, i)))].slice(0, 4).join(', ')}.`);
   } else {

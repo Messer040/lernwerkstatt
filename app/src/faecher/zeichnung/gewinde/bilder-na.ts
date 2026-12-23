@@ -96,8 +96,8 @@ export function durchgang(o: { m?: string; titel?: string } = {}): S {
   for (const [ya, yb, yp, yt] of [[cy - h - 24, cy - h - 4, cy - h - 16, cy - h - 30], [cy + h + 4, cy + h + 24, cy + h + 16, cy + h + 44]]) {
     L(s, xa, ya, xa, yb, 2.6);
     // Pfeil: Spitze berührt die Schnittlinie, Schaft auf der Seite des Betrachters (NA Fig. 50/1, wie kennPfeil)
-    L(s, xa + 24, yp, xa + 11, yp, B);
-    s.append(el('polygon', { points: `${xa + 1.3},${yp} ${xa + 12},${yp - 3.5} ${xa + 12},${yp + 3.5}`, fill: C.INK }));
+    L(s, xa - 24, yp, xa - 11, yp, B); // Blick nach rechts, der Schnitt steht rechts
+    s.append(el('polygon', { points: `${xa - 1.3},${yp} ${xa - 12},${yp - 3.5} ${xa - 12},${yp + 3.5}`, fill: C.INK }));
     txt(s, xa, yt, 'A', { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle' });
   }
   if (o.m) { massV(s, cy - ra, cy + ra, 40, o.m, x0); gross(s); }

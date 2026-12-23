@@ -59,7 +59,7 @@ export const ergaenzung: Task[] = [
       const W: Record<string, string> = {
         '=': '= heisst: Rillen parallel zur Projektionsebene dieser Ansicht.',
         '⊥': '⊥ heisst: Rillen rechtwinklig zur Projektionsebene dieser Ansicht.',
-        X: 'X heisst: Rillen gekreuzt in zwei schrägen Richtungen.', M: 'M heisst: mehrfache Richtungen, kein klares Muster.',
+        X: 'X heisst: Rillen gekreuzt in zwei schrägen Richtungen.', M: 'M heisst: mehrfache Richtungen, also mehr als zwei.',
       };
       const q = (k: string, r: string, i: number) => wahl(k, p.o[i], r, ['=', '⊥', 'X', 'M'].filter((z) => z !== r).map((z) => [z, W[z]] as [string, string]));
       const [v, s] = RILLE[p.r];

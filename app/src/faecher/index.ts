@@ -42,6 +42,8 @@ import { laengen } from './mathe/laengen';
 import { elektroLeistung } from './elektro/leistung';
 import { gemischt } from './elektro/gemischt';
 import { messenQuelle } from './elektro/messen-quelle';
+import { messgeraete } from './elektro/messgeraete';
+import { WISSEN as W_MI } from './elektro/messgeraete/extra';
 import { WISSEN as W_GM } from './elektro/gemischt/extra';
 import { sicherheit } from './elektro/sicherheit';
 import { WISSEN as W_SI } from './elektro/sicherheit/extra';
@@ -80,6 +82,7 @@ import { geometrischeTolerierung } from './zeichnung/geometrische-tolerierung';
 import { gpsPosition } from './zeichnung/gps-position';
 import { darstellendeGeometrie } from './zeichnung/darstellende-geometrie';
 import { zeichnungsBaukasten } from './zeichnung/baukasten';
+import { zeichenTrainer } from './zeichnung/zeichen-trainer';
 import { gpsZeichnungLesen } from './zeichnung/gps-zeichnung-lesen';
 import { gpsMaterial } from './zeichnung/gps-material';
 import { gpsRichtungOrt } from './zeichnung/gps-richtung-ort';
@@ -171,8 +174,8 @@ export const FAECHER: Fach[] = [
     id: 'elektro',
     title: 'Elektrotechnik',
     kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Brücke, Widerstand messen, Spannungsquelle, Relais und Selbsthaltung',
-    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, messenQuelle, elektroLeistung, relais, sicherheit],
-    wissen: [...WISSEN_ELEKTRO, ...W_EL, ...W_GM, ...W_SI],
+    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, messenQuelle, messgeraete, elektroLeistung, relais, sicherheit],
+    wissen: [...WISSEN_ELEKTRO, ...W_MI, ...W_EL, ...W_GM, ...W_SI],
   },
   {
     id: 'maschinen',
@@ -192,7 +195,7 @@ export const FAECHER: Fach[] = [
     id: 'zeichnung',
     title: 'Zeichnungstechnik',
     kurz: 'Bemassung, Passungen, ISO GPS, geometrische Tolerierung, Bezüge, Rahmen ausfüllen, Messen und Prüfen, Konstruktionsmethodik, CAD und Arbeitsplanung',
-    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, cadCap, gestaltungstechnik],
+    kapitel: [grundlagen, ansichten, darstellendeGeometrie, bemassung, zeichenTrainer, zeichnungsBaukasten, passungen, gpsGrundsaetze, gpsVertieft, geometrischeTolerierung, bezuege, gpsWerkstatt, gpsPosition, gpsZeichnungLesen, gpsMaterial, gpsRichtungOrt, gpsEbenen, formLageZeichnungen, zusammenstellung, stueckliste, zeichnungenLesen, normteile, normbezeichnungen, werkstueckelemente, gewinde, federnKeilwellen, zahnradDarstellung, schweissen, oberflaeche, messen, qualitaet, konstruktionsmethodik, cadCap, gestaltungstechnik],
     geplant: ['Dimensionelle Tolerierung: Winkelgrössenmass (ISO 14405-3)'],
     wissen: [...WISSEN_ZEICHNUNG, ...W_QM, ...W_KM, ...W_GT],
   },
