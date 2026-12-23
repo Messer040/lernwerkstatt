@@ -198,7 +198,7 @@ export const w59 = (p: P59) => {
 };
 const WG59: Task = task<P59>({
   id: 'wg59', karte: 'mechanik', stufe: 1, familie: 'rechnen', title: 'Draht ziehen und loslassen', src: 'eigene Messreihe',
-  gen: erst<P59>({ L: 2000, n: 4, r: 1.4, o: ord(3) }, () => ({ L: pick([1000, 1500, 2000]), n: pick([3, 4]), r: pick([1.4, 1.5, 1.6]), o: ord(3) })),
+  gen: erst<P59>({ L: 2000, n: 4, r: 1.4, o: ord(3) }, () => ({ L: pick([1000, 1500, 2000]), n: pick([3, 4]), r: pick([1.4, 1.6, 1.8]), o: ord(3) })),
   text: (p) => {
     const w = w59(p), k = w.F.length - 1;
     return `Du ziehst an einem ${fmt(p.L / 1000, 1)} m langen Stahldraht mit d = 4 mm. Du misst die Verlängerung ΔL unter Last. Dann lässt du los und misst nochmals.${tab(['Last<br>in kN', 'ΔL in mm<br>unter Last', 'ΔL in mm<br>losgelassen'], w.F.map((x, i) => [String(x), fmt(w.voll[i], 2), i === k ? fmt(p.r, 2) : '0']))}a) Welche Last ist die grösste, bei der sich der Draht nur elastisch verformt? b) Wie heisst die Verformung, die am Schluss bleibt? c) Wie gross ist bei ${w.F[k]} kN der elastische Anteil? d) Wie viel länger wird der Draht bei 1,5 kN?`;

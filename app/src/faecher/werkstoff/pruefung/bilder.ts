@@ -275,7 +275,7 @@ function draufsicht(s: SVGSVGElement, form: 'kreis' | 'raute', unten: string[]) 
 /** Kugeleindruck im Schnitt (links) und von oben (rechts). */
 export function brinell(o: { D?: string; d?: string; unten?: string[]; F?: string } = {}) {
   const unten = o.unten ?? [];
-  const s = blatt(unten.length > 1 ? 350 : 320, 'Härteprüfung nach Brinell');
+  const s = blatt(unten.length > 1 ? 350 : 340, 'Härteprüfung nach Brinell');
   const cx = 170, top = 200, R = 70, eind = 26;
   const cy = top + eind - R;
   const hx = Math.sqrt(R * R - (R - eind) ** 2);
@@ -422,12 +422,8 @@ export function pendel(o: { h1: string; h2?: string; m?: string; kerb?: 'U' | 'V
   s.append(el('circle', { cx: px, cy: py, r: 6, fill: C.INK }));
   // Höhen ab tiefstem Punkt
   line(s, 40, yUnten, 600, yUnten, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
-  massV(s, y1, yUnten, 60, '', x1 - 24);
-  txt(s, 70, (y1 + yUnten) / 2 + 30, o.h1, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
-  if (o.h2) {
-    massV(s, y2, yUnten, 590, '', x2 + 24);
-    txt(s, 580, (y2 + yUnten) / 2 + 30, o.h2, { 'font-size': FS, fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
-  }
+  massV(s, y1, yUnten, 60, o.h1, x1 - 24);
+  if (o.h2) massV(s, y2, yUnten, 590, o.h2, x2 + 24);
   // Schwungbahn
   s.append(el('path', { d: `M${pos(a1 + 8)[0]},${pos(a1 + 8)[1] + 10} A${L},${L} 0 0 0 ${pos(-10)[0]},${pos(-10)[1]}`, fill: 'none', stroke: C.V, 'stroke-width': 2, 'marker-end': `url(#${s.getAttribute('data-mid')}V)` }));
   return gross(s, 18);

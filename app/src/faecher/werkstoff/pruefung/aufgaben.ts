@@ -702,12 +702,12 @@ export const AUFGABEN: Task[] = [
     id: 'wp42', karte: 'haerte', stufe: 2, familie: 'rechnen', src: `${TB} S. 207, FK S. 403`,
     title: 'Brinell: Prüfkraft aus dem Beanspruchungsgrad',
     gen: () => { const g = pick(GRAD); return { gi: GRAD.indexOf(g), D: pick(g.g === 2.5 || g.g === 1 ? [5, 10] : [2.5, 5, 10]) }; },
-    draw: (p) => B.brinell({ D: `D = ${p.D} mm`, F: 'F = ?' }),
-    text: (p) => `Werkstoff: ${GRAD[p.gi].w}${GRAD[p.gi].bereich === 'alle' ? '' : ` (${GRAD[p.gi].bereich})`}. Kugel ${l(`D = ${p.D} mm`)}. a) Welcher Beanspruchungsgrad 0,102 · F : D² gilt (TB S. 207)? b) Welche Prüfkraft F stellst du ein?`,
+    draw: (p) => B.brinell({ D: `D = ${fmt(p.D)} mm`, F: 'F = ?' }),
+    text: (p) => `Werkstoff: ${GRAD[p.gi].w}${GRAD[p.gi].bereich === 'alle' ? '' : ` (${GRAD[p.gi].bereich})`}. Kugel ${l(`D = ${fmt(p.D)} mm`)}. a) Welcher Beanspruchungsgrad 0,102 · F : D² gilt (TB S. 207)? b) Welche Prüfkraft F stellst du ein?`,
     asks: (p) => [{ k: 'a) Grad', unit: '', v: GRAD[p.gi].g, exakt: true }, { k: 'b) F', unit: 'N', v: fAusGrad(GRAD[p.gi].g, p.D), d: 1 }],
     fehler: (p) => [{ ask: 1, v: GRAD[p.gi].g * p.D * p.D, msg: 'Das sind kgf. Mal 9,80665 gibt Newton (oder durch 0,102).' }],
     tipps: () => ['Tabelle TB S. 207: Stahl 30, Gusseisen 10/30, Cu 5/10/30, Leichtmetall 2,5 …', 'Grad = 0,102 · F : D² umstellen.', 'F = Grad · D² : 0,102 ≈ Grad · D² · 9,80665 N'],
-    loesung: (p) => [`a) ${GRAD[p.gi].w}: Grad <b>${fmt(GRAD[p.gi].g)}</b>`, eq('F = Grad · D² · 9,80665 N') + ` = ${fmt(GRAD[p.gi].g)} · ${p.D}² · 9,80665 N = <b>${fmt(fAusGrad(GRAD[p.gi].g, p.D), 1)} N</b>`, 'Gleicher Grad → vergleichbare Härtewerte auch mit verschiedenen Kugeln.'],
+    loesung: (p) => [`a) ${GRAD[p.gi].w}: Grad <b>${fmt(GRAD[p.gi].g)}</b>`, eq('F = Grad · D² · 9,80665 N') + ` = ${fmt(GRAD[p.gi].g)} · ${fmt(p.D)}² · 9,80665 N = <b>${fmt(fAusGrad(GRAD[p.gi].g, p.D), 1)} N</b>`, 'Gleicher Grad → vergleichbare Härtewerte auch mit verschiedenen Kugeln.'],
   }),
 
   task({
