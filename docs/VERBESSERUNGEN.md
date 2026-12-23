@@ -5,6 +5,25 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+## Funde aus dem Automatiker-Lehrgang (23.12.2026, Messtechnik und Schaltungstechnik S. 7–128)
+Buch und Buchfehler privat: `unterlagen/buecher/automatiker-lehrgang/` (INHALT.md, BUCHFEHLER.md). SPS-Teil (S. 129–294) erst, wenn Elias es sagt.
+- [x] Sechs neue Kapitel und 23 Aufgaben in fünf bestehenden Kapiteln – erledigt 23.12. (geprüft).
+- [x] (S) km35/km38 zufällig rot: Test «eigene Schritte» akzeptiert jetzt die verlangte Rundung (`d`) – erledigt 23.12.
+- [ ] (S) Schaltplan-Aufgaben: Ein Kurzschluss gibt bei al10 noch 5 von 7 Teilpunkten. Höchstens die halbe Punktzahl geben (`core/schaltplan.ts`).
+- [ ] (S) Bild-Check misst `schaltplan`-Aufgaben in voller Kartenbreite, nicht in der echten Breite des Antwortfelds (Schrift wird zu gross gemeldet). Eine sichtbare Textüberlappung in mi16 meldete er nicht (Bild korrigiert, Regel nicht).
+- [ ] (S) `bildcheck` bricht mit `--schritte --zufall` manchmal mit Node-Fehler ab. `bildcheck --help` startet den ganzen Check.
+- [ ] (S) Elektropneumatik: Fälle mit Zeitrelais mit `zeitLaeuft` auf vorzeitiges AUS prüfen (Fehler in rs18 gefunden, dort behoben).
+- [ ] (S) Messgeräte: Aufgabe zum Blockschaltbild des Digitalmultimeters (Eingang, A/D-Wandler, Rechner, Anzeige) fehlt. In mi21 steht die Winkelzahl neben dem Bogen.
+- [ ] (S) `_Δ` als Index in `core/draw/svg.ts` und `core/ui/dom.ts`, damit I_Δ tiefgestellt wird.
+- [ ] (S) Baukasten `plan()` aus `messen-quelle/lehrgang-bilder.ts` nach `elektro/` verschieben (fünf Kapitel benutzen ihn).
+- [ ] (S) Relais (Freilaufdiode) mit der Karte `spule` in `elektro/gleichrichter` verlinken.
+- [ ] (M) Störungssuche: zweite Aufgabe zum Selbst-Verbinden mit Ohmmeter (Pfad auftrennen, dann messen); Messspitze selbst setzen und Wert ablesen (`messplan.ts`).
+- [ ] (M) Probeklausuren (30 P) für Messgeräte und Störungssuche.
+- [ ] (M) Verdrahten wie al10 auch für Reihenschaltung und Spannungsteiler.
+- [ ] (M) Kennlinie in der App selbst zeichnen (Punkte antippen); Oszilloskop ablesen (V/div, ms/div).
+- [ ] (M) Stern-Dreieck-Anlauf; Zeitrelais mit eigener Speisung (Simulation kann es noch nicht); Trockenlaufschutz im Schaltschrank-Projekt.
+- [ ] (L) Drehstrom-Brücke B6 als Vertiefung.
+
 ## Funde aus S12 (22.12.2026, TopDesign-Lücken)
 - [ ] (S) **Lehrer fragen: Rundum-Kreis am Oberflächensymbol.** Das Schulblatt Kap. 11 nimmt ihn für die ganze Oberfläche. Nach Normen-Auszug gilt er nur für die gezeichnete Kontur. obk7 fragt das darum nicht ab.
 - [ ] (S) Lagersitz Ra 0,8 (obk10 und ältere Aufgaben): In keinem Buch direkt gefunden, nur indirekt aus TB S. 102 (Toleranzgrad 6 bis 80 mm). Am gedruckten TB prüfen.
