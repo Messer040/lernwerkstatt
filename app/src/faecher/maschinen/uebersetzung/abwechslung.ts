@@ -139,7 +139,7 @@ const U57: Task = task<P57>({
       { k: 'a) v_c', unit: 'm/min', v: WS57[p.w].vc, exakt: true, d: 0 },
       { k: 'b) n_2', unit: '1/min', v: r.n, d: 0 },
       { k: 'c) i', unit: '', v: r.i, d: 2 },
-      { k: 'd) z_2', unit: '', v: r.z2, exakt: true },
+      { k: 'd) z_2', unit: '', v: r.z2, exakt: true, tol: 0.001 },
     ];
   },
   fehler: (p) => {

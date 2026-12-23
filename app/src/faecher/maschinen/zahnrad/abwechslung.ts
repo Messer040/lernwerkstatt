@@ -28,7 +28,7 @@ const Z53: Task = task<P53>({
     { k: 'd) L', unit: 'mm', v: p.m * (2 * p.z + 2), tol: 0.005 },
   ],
   fehler: (p) => [
-    { ask: 1, v: (p.m * (p.z + 2)) / p.z, msg: 'B ist der Kopfkreis, nicht der Teilkreis: d_a = m · (z + 2).' },
+    { ask: 1, v: +((p.m * (p.z + 2)) / p.z).toFixed(2), msg: 'B ist der Kopfkreis, nicht der Teilkreis: d_a = m · (z + 2).' },
     { ask: 2, v: p.m * (p.z + 2), msg: 'Die Räder greifen ineinander. Der Achsabstand kommt von den Teilkreisen: a = m · (z + z) : 2.' },
     { ask: 3, v: 2 * p.m * (p.z + 2), msg: 'Zwei Kopfkreise nebeneinander wären zu lang. Die Zähne greifen ineinander: L = a + d_a.' },
     { ask: 3, v: 2 * p.m * p.z, msg: 'Links und rechts steht je noch eine Zahnkopfhöhe vor.' },
@@ -88,8 +88,7 @@ const Z54: Task = task<P54>({
   fehler: (p) => {
     const k = KISTE[p.i];
     return [
-      { ask: 0, v: daMess(k.m, k.z1) / k.z1, msg: 'Gemessen ist der Kopfkreis. Teile durch z + 2, nicht durch z.' },
-      { ask: 0, v: daMess(k.m, k.z1) / (k.z1 + 2), msg: 'Fast. Der Modul ist genormt: Runde auf den nächsten Wert der Modulreihe.' },
+      { ask: 0, v: +(daMess(k.m, k.z1) / k.z1).toFixed(2), msg: 'Gemessen ist der Kopfkreis. Teile durch z + 2, nicht durch z.' },
       { ask: 2, v: k.z1 / k.r[0][1], msg: 'Umgekehrt: i = z getrieben : z treibend.' },
     ];
   },
@@ -131,7 +130,7 @@ const Z55: Task = task<P55>({
   fehler: (p) => [
     { ask: 0, v: p.n, msg: 'Zähl in der Skizze nach: Für eine Teilung brauchst du schon zwei Zähne.' },
     { ask: 1, v: L55(p) / (p.n + 1), msg: 'Teile durch die Anzahl Teilungen (Abstände), nicht durch die Anzahl Zähne.' },
-    { ask: 2, v: L55(p) / p.n, msg: 'Das ist die Teilung. Der Modul ist p : π. In der Modulreihe steht er in der Zeile darüber.' },
+    { ask: 2, v: +(L55(p) / p.n).toFixed(2), msg: 'Das ist die Teilung. Der Modul ist p : π. In der Modulreihe steht er in der Zeile darüber.' },
     { ask: 3, v: p.m * p.z, msg: 'Das ist der Teilkreis. Der Rohling braucht den Kopfkreis: d_a = m · (z + 2).' },
   ],
   tipps: () => [
@@ -165,7 +164,7 @@ const Z56: Task = task<P56>({
   asks: (p) => [
     { k: 'a) m von A', unit: 'mm', v: p.mA, tol: 0.03 },
     { k: 'b) m von B', unit: 'mm', v: p.mB, tol: 0.03 },
-    { k: 'c) z höchstens', unit: '', v: zMax(p), exakt: true },
+    { k: 'c) z höchstens', unit: '', v: zMax(p), exakt: true, tol: 0.001 },
     W('d) Der Rest bei z = 0 kommt von', p.o[0], 'zwei Zahnkopfhöhen, also 2 · m', [
       ['zwei Zahnfusshöhen, also 2 · h_f', 'Die Fusshöhen zählen beim Fusskreis. Dort zieht man sie ab.'],
       ['einer ganzen Teilung, also 1 · p', 'Die Teilung liegt auf dem Teilkreis. Sie macht den Durchmesser nicht grösser.'],

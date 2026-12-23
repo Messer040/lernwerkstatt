@@ -15,7 +15,7 @@ export function achshoehen(p: { d1: number; d2: number; tief: 1 | 2 }, o: { h1: 
   // Versatz: Pfeile von aussen an die zwei Achsen, im Spalt
   const a = Math.min(y1, y2), b = Math.max(y1, y2), L = { stroke: C.L, 'stroke-width': 1.5, 'marker-end': ref(s, 'D') };
   line(s, 320, a - 34, 320, a, L); line(s, 320, b + 34, 320, b, L);
-  txt(s, 320, b + 58, o.v, { 'font-size': 20, 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
+  txt(s, 320, b + 72, o.v, { 'font-size': 20, 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
   txt(s, 215, 56, 'Motor', { 'font-size': 20, 'text-anchor': 'middle' }); txt(s, 425, 56, 'Pumpe', { 'font-size': 20, 'text-anchor': 'middle' });
   txt(s, 320, 24, 'Versatz stark vergrössert', { 'font-size': 20, 'text-anchor': 'middle', fill: C.GRAU });
   return gross(s, 20);
@@ -28,7 +28,7 @@ export function fliehKennlinie(p: { n0: number; k: number; ML: number; nB: numbe
     x: { max: 4000, schritt: 1000, zeichen: 'n', einheit: '1/min', teil: 4 },
     y: { max: 80, schritt: 20, zeichen: 'M', einheit: 'Nm', teil: 4 },
     kurven: [
-      { pts: [[0, p.ML], [4000, p.ML]], farbe: C.F, name: 'Last', strich: true },
+      { pts: [[0, p.ML], [4000, p.ML]], farbe: C.INK, name: 'Last', strich: true },
       { f: M, von: p.n0, bis: Math.min(3700, 1000 * Math.sqrt(78 / p.k + (p.n0 / 1000) ** 2)), farbe: C.M, name: 'Kupplung' },
     ],
     punkte: loes ? [{ x: p.n0, y: 0, t: 'a', lage: 'ol' }, { x: nL, y: p.ML, t: 'b', lage: 'ol', ablesen: 'x' }, { x: p.nB, y: M(p.nB), t: 'c', lage: 'ol', ablesen: true }] : [],
