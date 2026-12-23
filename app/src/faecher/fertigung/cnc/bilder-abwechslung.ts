@@ -43,7 +43,7 @@ export function lochbild(o: { L: number; B: number; a: number; d: number }) {
   for (const [px, py, n] of L) {
     s.append(el('circle', { cx: X(px), cy: Y(py), r, fill: '#fff', stroke: C.INK, 'stroke-width': 2.4 }));
     mittellinie(s, X(px) - r - 9, Y(py), X(px) + r + 9, Y(py)); mittellinie(s, X(px), Y(py) - r - 9, X(px), Y(py) + r + 9);
-    txt(s, X(px) + (px < o.L / 2 ? r + 12 : -r - 12), Y(py) + (py < o.B / 2 ? -r - 6 : r + 20), n, { 'text-anchor': px < o.L / 2 ? 'start' : 'end', 'font-weight': 700 });
+    txt(s, X(px) + (px < o.L / 2 ? r + 15 : -r - 15), Y(py) + 7, n, { 'text-anchor': px < o.L / 2 ? 'start' : 'end', 'font-weight': 700 });
   }
   symbol(s, X(0), Y(0), 'W', 11, false); symbol(s, X(o.L / 2), Y(o.B / 2), 'W', 11, false);
   txt(s, X(0) - 18, Y(0) + 28, 'a) b)', { 'text-anchor': 'end' });
