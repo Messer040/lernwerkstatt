@@ -49,7 +49,7 @@ export const GRUND: Record<A8, Grund> = {
     bauB: wort(ring(kb('huelse'), [340, 80, 28, 26]), 320, 28, 'Gummi gibt nach'),
     schlussB: ring(weg('huelse'), [318, 80, 66, 26]),
     vtB: wort(ring(kb('huelse'), [340, 80, 28, 26]), 320, 322, 'Gummi: dämpft, keine Hitze'),
-    falleB: marke(ring(kb('huelse'), [340, 80, 28, 26]), 408, 80, false),
+    falleB: wort(ring(kb('huelse'), [340, 80, 28, 26]), 470, 88, 'Gummi: kein T', '#d32f2f'),
   },
   bogenzahn: {
     w: ['«Ballige Zähne»: Die Nabe darf sich schräg stellen. In Drehrichtung ist sie fest.', '«greifen in die Innenverzahnung»: Teile greifen ineinander.', 'Von Gummi oder Federn steht nichts da. Alles ist aus Stahl.'],
@@ -97,7 +97,7 @@ export const GRUND: Record<A8, Grund> = {
     bauB: wort(ring(kb('kegelhuelse'), [320, 165, 184, 62]), 320, 322, 'eine Hülse über beide Wellen'),
     schlussB: pfeil(kb('kegelhuelse'), 'F', ...[180, 240, 400, 460].flatMap((x) => [[x, 100, x, 138], [x, 230, x, 192]] as [number, number, number, number][])),
     vtB: wort(kb('kegelhuelse'), 320, 322, 'alles aus Stahl'),
-    falleB: marke(wort(ring(kb('scheibe'), [247, 145, 54, 18], [393, 145, 54, 18]), 320, 322, 'zum Vergleich: Passfedern, also F'), 170, 110, false),
+    falleB: wort(ring(kb('scheibe'), [247, 145, 54, 18], [393, 145, 54, 18]), 320, 322, 'zum Vergleich: Passfedern, also F'),
   },
   gelenkwelle: {
     w: ['«Gelenkgabeln» und «Schiebestück»: Sie darf abknicken und länger werden. In Drehrichtung ist sie fest.', '«über ein Zapfenkreuz verbunden»: Zapfen stecken in den Gabeln. Teile greifen ineinander.', 'Von Gummi oder Federn steht nichts da. Alles ist aus Stahl.'],
