@@ -226,7 +226,7 @@ export const NIETEN: SchrittMap = {
     return E([
       [`<b>Gegeben:</b> Blindniet ${p.norm}-${p.d}×${fmt(p.L)}-${p.w}<br><b>Gesucht:</b> a) d₁, b) L, c) Ausführung, d) Werkstoff der Hülse`, b],
       ['Zerlege die Bezeichnung an den Strichen: Norm, dann Durchmesser × Länge, dann Hülse/Dorn. Die Reihenfolge ist immer gleich.', t()],
-      [`a) Die erste Zahl nach der Norm ist der Durchmesser: ${eq(`d₁ = ${p.d} mm`)}.`, tausche(b, ['d₁', `${p.d} mm`])],
+      [`a) Die erste Zahl nach der Norm ist der Durchmesser: ${eq(`d₁ = ${p.d} mm`)}.`, mitZeilen(hebe(b, 'd₁'), [`d_1 = ${p.d} mm`])],
       [`b) Die Zahl nach dem × ist die Schaftlänge: ${eq(`L = ${fmt(p.L)} mm`)}. Sie wird ohne Kopf gemessen.`, hebe(tausche(b, ['L', `L = ${fmt(p.L)}`]), `L = ${fmt(p.L)}`)],
       [`c) ${p.norm} steht für <b>${n.offen ? 'offen' : 'geschlossen'}, ${n.kopf}</b>. ${n.offen ? 'Offen heisst: Die Hülse hat hinten ein Loch für den Dorn.' : 'Geschlossen heisst: Die Hülse ist hinten zu. Der Niet ist dicht.'}`, zelle(() => tabelle('Blindniet-Normen', N, [200, 200, 180]), [200, 200, 180], [N.findIndex((z) => z[0] === p.norm)])],
       [`d) Vor dem Schrägstrich steht die Hülse: ${p.w.split('/')[0]} heisst <b>${h}</b>. ${p.w.startsWith('AlA') ? 'AlA ist kein reines Aluminium. Das zweite A steht für Legierung (alloy).' : 'St steht für Stahl.'}`, t(4)],
