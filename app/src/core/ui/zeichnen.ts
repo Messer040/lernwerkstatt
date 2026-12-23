@@ -18,7 +18,7 @@ const HILFE: Record<Werkzeug, string> = {
   schraff: 'Tippe in eine geschlossene Fläche.',
   radier: 'Tippe auf eine Linie, Schraffur oder Rundung.',
 };
-const BELEG = { lehrer: 'Lehrerlösung', buch: 'Buch', norm: 'Norm' };
+const BELEG = { lehrer: 'Lehrer', buch: 'Buch', norm: 'Norm' };
 const zahl = (v: number) => String(Math.round(v * 10) / 10).replace('.', ',').replace('-', '−');
 let nr = 0;
 
@@ -46,17 +46,21 @@ export function zeichnenFeld(a: ZeichnenAsk): BaukastenFeld {
     gross.textContent = an ? 'Schliessen' : 'Vollbild';
     if (!an) root.scrollIntoView({ block: 'nearest' });
   });
-  const arten = h('div', { class: 'zt-reihe' }), werke = h('div', { class: 'zt-reihe' }), sichten = h('div', { class: 'zt-reihe', hidden: '' });
+  const arten = h('div', { class: 'zt-reihe zt-arten' }), werke = h('div', { class: 'zt-reihe' }), sichten = h('div', { class: 'zt-reihe', hidden: '' });
   const undo = knopf('Zurück', () => zurueck()), redo = knopf('Vor', () => zurueck(true));
   const leeren = knopf('Leeren', () => { merke(); z = leereZeichnung(); erster = null; melde('Geleert. Mit «Zurück» holst du alles wieder.'); male(); });
   // nur im Vollbild sichtbar: drückt den Prüfen-Knopf der Aufgabe
   const pruefKnopf = knopf('Prüfen', () => root.closest('.aufgabe')?.querySelector<HTMLButtonElement>('.knopf.haupt')?.click(), { class: 'option zt-pruefen' });
+  // Der genaue Beleg kann die Lösung verraten: erst nach dem ersten Prüfen zeigen
+  const beleg = h('p', { class: 'zt-beleg' }, h('b', {}, `Lösung nach ${BELEG[a.beleg.art]}`));
+  const zeigeBeleg = () => { if (beleg.childNodes.length < 2) beleg.append(`: ${a.beleg.text}`); };
+  let verlauf: HTMLElement;
   const root = h('div', { class: 'zeichnen' },
     h('ul', { class: 'zt-daten' }, ...a.daten.map(([n, w]) => h('li', {}, `${n} `, h('b', {}, w)))),
     h('div', { class: 'zt-papier' }, svg, lupe),
     h('div', { class: 'zt-kopf' }, anzeige, klein('−', 'kleiner', () => zoom(1.67)), klein('+', 'grösser', () => zoom(0.6)), gross),
-    sichten, arten, werke, h('div', { class: 'zt-reihe' }, undo, redo, leeren, pruefKnopf), meld,
-    h('p', { class: 'zt-beleg' }, h('b', {}, `Lösung nach ${BELEG[a.beleg.art]}: `), a.beleg.text));
+    sichten, arten, werke, verlauf = h('div', { class: 'zt-reihe' }, undo, redo, leeren, pruefKnopf), meld,
+    beleg);
 
   // ---- Zustand
   const kopie = (q: Zeichnung): Zeichnung => JSON.parse(JSON.stringify(q));
@@ -233,6 +237,7 @@ export function zeichnenFeld(a: ZeichnenAsk): BaukastenFeld {
   }
   function sichtLeiste() {
     sichten.hidden = false;
+    zeigeBeleg();
     const alle: [Sicht, string][] = [['mein', fertig ? 'Meine' : 'Weiter'], ['vergleich', 'Vergleich'], ['loesung', 'Lösung']];
     sichten.replaceChildren(...alle.map(([s, n]) => knopf(n, () => {
       sicht = s; sichtLeiste(); male();
@@ -252,6 +257,7 @@ export function zeichnenFeld(a: ZeichnenAsk): BaukastenFeld {
     },
     abschliessen() {
       fertig = true; geste = erster = null;
+      arten.hidden = werke.hidden = verlauf.hidden = true;
       wertung = bewerte(a, z);
       sicht = wertung.p === wertung.max ? 'mein' : 'vergleich';
       sichtLeiste(); leiste(); male();

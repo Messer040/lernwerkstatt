@@ -593,6 +593,8 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
 .zt-kopf .option { min-height: 40px; min-width: 42px; padding: 4px 10px; text-align: center; width: auto; }
 .zt-reihe { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
 .zt-reihe .option { min-height: 44px; padding: 4px 0; text-align: center; font-size: 13.5px; line-height: 1.15; }
+.zt-arten { display: flex; }
+.zt-arten .option { flex: 1 1 auto; width: auto; min-width: 0; padding-inline: 4px; }
 .zt-reihe .option svg { display: block; margin: 3px auto 0; width: 42px; max-width: 90%; height: 6px; }
 .zeichnen .option:disabled { opacity: 0.45; cursor: default; }
 .zt-meld { margin: 0; min-height: 21px; font-size: 14px; }
@@ -609,6 +611,7 @@ sub { font-size: 0.72em; line-height: 0; vertical-align: -0.25em; }
   .zt-gross > * { grid-column: 2; }
   .zt-gross > .zt-papier { grid-column: 1; grid-row: 1 / span 9; align-self: start; }
   .zt-gross .zt-blatt { max-height: calc(100dvh - 18px); }
+  .zt-gross .zt-arten { flex-wrap: wrap; }
   .zt-gross .zt-reihe { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .zt-gross .zt-reihe .option, .zt-gross .zt-kopf .option { min-height: 38px; font-size: 13px; }
   .zt-gross .zt-daten, .zt-gross .zt-beleg { font-size: 12px; }
