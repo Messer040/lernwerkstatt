@@ -5,6 +5,18 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+## Zeichen-Trainer (23.12.2026, Chat «LW Zeichen-Trainer»)
+Etappe 1 deckt Schrauben, Lager, Bolzen, Guss und Teile nach Massen ab. Offen, jeweils erst nach dem Handy-Test von Elias:
+- [ ] **O-Ring und Dichtungen selbst zeichnen** (M, prüfungsnah).
+- [ ] **Bemassung einzeichnen** (L, prüfungsnah): Masslinien, Hilfslinien und Zahlen setzen, Vorbild Kap. 7 Bemassung.
+- [ ] **Offene Gestaltungsaufgaben mit Checkliste** (M): Hebel A–B, Führungsplatte, Schweissteil. Musterlösung zum Selbstvergleich, keine automatischen Punkte.
+- [ ] **Vorgegebene Schraffur als Fehler** (S, Kern): `gh` soll falsch sein und radiert werden können. Dann gehen «Bolzen/Welle schraffiert» und «gleiche Richtung bei zwei Teilen».
+- [ ] **Vorgegebene Fläche schwarz** (S, Kern): Sicherungsringe in Vorgaben bleiben heute weiss.
+- [ ] **Loser Innenring bei stehender Achse** (M): braucht zuerst Umlaufverhältnisse (Punkt- und Umfangslast).
+- [ ] **Verdecktes Innengewinde gestrichelt** (S) als eigene Fehleraufgabe.
+- [ ] **Bild-Check `--screens` für alle Startwerte** (S): macht heute nur Bilder vom ersten Startwert.
+- [ ] **Seitenzahlen Normen-Auszug 2022** (S): Belege nennen teils die Ausgabe 2018 (S. 45, 51, 277). Elias hat 2022.
+
 ## Funde aus S12 (22.12.2026, TopDesign-Lücken)
 - [ ] (S) **Lehrer fragen: Rundum-Kreis am Oberflächensymbol.** Das Schulblatt Kap. 11 nimmt ihn für die ganze Oberfläche. Nach Normen-Auszug gilt er nur für die gezeichnete Kontur. obk7 fragt das darum nicht ab.
 - [ ] (S) Lagersitz Ra 0,8 (obk10 und ältere Aufgaben): In keinem Buch direkt gefunden, nur indirekt aus TB S. 102 (Toleranzgrad 6 bis 80 mm). Am gedruckten TB prüfen.

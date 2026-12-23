@@ -24,7 +24,8 @@ export type Sicht = 'mein' | 'vergleich' | 'loesung';
 /** Zeichnet den ganzen Inhalt in die Gruppe g. z = eigene Zeichnung. */
 export function maleInhalt(g: SVGElement, a: ZeichnenDaten, z: Zeichnung, sicht: Sicht = 'mein', b?: Bewertung) {
   const add = (...e: SVGElement[]) => g.append(...e);
-  const flaeche = (k: ReturnType<typeof flaechenKarte>, h: Schraffur, farbe: string) => { const d = schraffurPfad(k, fuelle(k, h.x, h.y), h.d); if (d) add(schraffurElement(d, h.d, farbe)); };
+  const eng = (b?.sol ?? a.sol).flatMap((q) => (q.eng ? q.h ?? [] : []));
+  const flaeche = (k: ReturnType<typeof flaechenKarte>, h: Schraffur, farbe: string) => { const f = fuelle(k, h.x, h.y), d = schraffurPfad(k, f, h.d, !!f && eng.some(([x, y]) => drin(k, f, x, y))); if (d) add(schraffurElement(d, h.d, farbe)); };
   const muster = musterZeichnung(a, b?.sol ?? a.sol), lk = () => flaechenKarte(mitRundungen(loesungsLinien(a, b?.sol ?? a.sol), muster.e), a.box);
   const textUndStart = () => {
     for (const [x, y, t, an] of a.text ?? []) add(el('text', { x, y, 'text-anchor': an ?? 'start', 'font-size': 4.2, fill: FARBE.schwarz, stroke: '#fff', 'stroke-width': 1, 'paint-order': 'stroke' }, document.createTextNode(t)));

@@ -292,10 +292,10 @@ export const BOLZEN: Task[] = [
           { n: `Grund der Nabennut, t₂ = ${mm(t2)}`, w: 'Die Nabennut ist tiefer, als die Passfeder vorsteht. Es bleibt ein Spalt.', s: [L('b', -x, -n, x, -n)] },
           { n: 'Welle schraffiert', w: 'Quer geschnitten wird auch die Welle schraffiert.', h: [[8, g + 8]], hg: 'A' },
           { n: 'Nabe gegengleich schraffiert', w: 'Welle und Nabe berühren sich. Darum verschiedene Richtungen.', h: [[8, -n - 6]], hg: 'B', nicht: 'A' },
-          { n: 'Passfeder schraffiert', w: 'Im Querschnitt ist die Passfeder geschnitten. Nur im Längsschnitt bleibt sie ohne Schraffur. Auf Papier schraffierst du sie enger als Welle und Nabe, denn sie berührt beide.', h: [[4, 4]] },
+          { n: 'Passfeder schraffiert', w: 'Im Querschnitt ist die Passfeder geschnitten. Nur im Längsschnitt bleibt sie ohne Schraffur. Sie berührt Welle und Nabe. Darum schraffierst du sie enger. Die App macht das von selbst.', h: [[4, 4]], eng: true },
         ],
         leer: [[4, -(o + n) / 2], [-4, -(o + n) / 2]], leerT: 'Der Spalt über der Passfeder ist Luft. Er bleibt leer.',
-        beleg: { art: 'norm', text: 'Passfeder nach DIN 6885-1, Masse und Darstellung nach Tabellenbuch S. 253 und Normen-Auszug (Ausgabe 2018, S. 277). Vereinfacht: Die App hat nur einen Schraffurabstand. Normgerecht ist die Passfeder enger schraffiert.' },
+        beleg: { art: 'norm', text: 'Passfeder nach DIN 6885-1, Masse und Darstellung nach Tabellenbuch S. 253 und Normen-Auszug (Ausgabe 2018, S. 277).' },
       };
     },
   }),

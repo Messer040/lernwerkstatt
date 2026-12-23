@@ -34,6 +34,8 @@ export interface Gruppe {
   hg?: string;
   /** Muss anders gerichtet sein als dieses Teil (Name) oder diese vorgegebene Richtung (1 rechts, -1 links) */
   nicht?: string | 1 | -1;
+  /** Enger schraffieren: drittes Teil, das zwei andere berührt (z. B. Passfeder zwischen Welle und Nabe) */
+  eng?: boolean;
   /** Runde Ecken: [x, y, Radius] am Schnittpunkt der zwei Kanten */
   e?: [number, number, number][];
 }
@@ -242,7 +244,7 @@ export function fuelle(k: Karte, x: number, y: number): Uint8Array | null {
 }
 export const drin = (k: Karte, f: Uint8Array | null, x: number, y: number) => !!f && !!f[Math.floor((y - k.by) * R) * k.W + Math.floor((x - k.bx) * R)];
 /** Schraffurlinien als Pfad. d: 1 nach rechts steigend, -1 nach links, 0 schwarz gefüllt. */
-export function schraffurPfad(k: Karte, f: Uint8Array | null, d: 1 | -1 | 0): string {
+export function schraffurPfad(k: Karte, f: Uint8Array | null, d: 1 | -1 | 0, eng = false): string {
   if (!f) return '';
   const { W, Hh, bx, by } = k, X = (i: number) => (bx + i / R).toFixed(2), Y = (j: number) => (by + j / R).toFixed(2);
   let p = '';
@@ -257,7 +259,7 @@ export function schraffurPfad(k: Karte, f: Uint8Array | null, d: 1 | -1 | 0): st
     }
     return p;
   }
-  const ab = Math.round(4.2 * R);
+  const ab = Math.round((eng ? 2.4 : 4.2) * R);
   for (let c = -Hh - (-Hh % ab); c < W + Hh; c += ab) {
     let a: Punkt | null = null;
     for (let j = 0; j <= Hh; j++) {
