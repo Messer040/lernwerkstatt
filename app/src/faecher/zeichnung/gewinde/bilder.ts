@@ -16,6 +16,9 @@ function schraffur(s: S): string {
   return `url(#${id})`;
 }
 
+/** Masslinie mit Masspfeilen an beiden Enden (Normen-Auszug S. 59). */
+const mass = (s: S, x1: number, y1: number, x2: number, y2: number) => line(s, x1, y1, x2, y2, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+
 /** Bogen von a0 bis a1 (Grad, im Uhrzeigersinn am Bildschirm). */
 function bogen(s: S, cx: number, cy: number, r: number, a0: number, a1: number, w: number, dash?: string) {
   const p = (a: number) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
@@ -61,14 +64,14 @@ export function aussengewinde(o: { m?: string; b?: string; titel?: string } = {}
   kreise(s, 560, cy, 'aussen');
   const blau = { 'font-size': 16, fill: C.L, 'text-anchor': 'middle' };
   if (o.b) {
-    L(s, xb, cy + ra + 6, xb, cy + ra + 46, 0.8); L(s, xe, cy + ra + 6, xe, cy + ra + 46, 0.8);
-    L(s, xb, cy + ra + 38, xe, cy + ra + 38, 1);
+    L(s, xb, cy + ra + 6, xb, cy + ra + 44, 0.8); L(s, xe, cy + ra + 6, xe, cy + ra + 44, 0.8);
+    mass(s, xb, cy + ra + 38, xe, cy + ra + 38);
     txt(s, (xb + xe) / 2, cy + ra + 32, o.b, blau);
   }
   if (o.m) {
     // Nenndurchmesser am Gewinde bemassen, Masspfeile am Aussendurchmesser (breite Linie)
     const xm = 380;
-    line(s, xm, cy - ra, xm, cy + ra, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+    mass(s, xm, cy - ra, xm, cy + ra);
     txt(s, xm - 7, cy, o.m, { ...blau, transform: `rotate(-90 ${xm - 7} ${cy})` });
   }
   return s;
@@ -96,19 +99,22 @@ export function innengewinde(o: { m?: string; b?: string; t?: string; verdeckt?:
   L(s, x0, cy - ra - 6, x0 + 6, cy - ra, wv || B, dash); L(s, x0, cy + ra + 6, x0 + 6, cy + ra, wv || B, dash);
   // Nutzbare Gewindetiefe: breite Linie bis zum Aussen-Ø
   L(s, xb, cy - ra, xb, cy + ra, wv || B, dash);
+  // Sichtbare Kanten: Bohrungsöffnung und Ende des Kernlochs vor der Bohrspitze
+  if (!o.verdeckt) L(s, x0, cy - ra - 6, x0, cy + ra + 6, B);
+  L(s, xt, cy - rk, xt, cy + rk, wv || B, dash);
   mitte(s, x0 - 20, cy, xt + 40, cy);
   if (o.ansicht !== false) kreise(s, 540, cy, 'innen');
   const blau = { 'font-size': 16, fill: C.L, 'text-anchor': 'middle' };
   if (o.m) {
-    L(s, 70, cy - ra, 70, cy + ra, 1); L(s, 64, cy - ra, x0, cy - ra, 0.6); L(s, 64, cy + ra, x0, cy + ra, 0.6);
+    mass(s, 70, cy - ra, 70, cy + ra); L(s, 64, cy - ra, x0, cy - ra, 0.6); L(s, 64, cy + ra, x0, cy + ra, 0.6);
     txt(s, 60, cy + 6, o.m, { ...blau, transform: `rotate(-90 60 ${cy})` });
   }
   if (o.b) {
-    L(s, x0, 236, x0, 280, 0.6); L(s, xb, cy + ra, xb, 262, 0.6); L(s, x0, 256, xb, 256, 1);
+    L(s, x0, 230, x0, 262, 0.6); L(s, xb, cy + ra, xb, 262, 0.6); mass(s, x0, 256, xb, 256);
     txt(s, (x0 + xb) / 2, 252, o.b, blau);
   }
   if (o.t) {
-    L(s, xt, cy + rk, xt, 286, 0.6); L(s, x0, 280, xt, 280, 1);
+    L(s, x0, 230, x0, 286, 0.6); L(s, xt, cy + rk, xt, 286, 0.6); mass(s, x0, 280, xt, 280);
     txt(s, (x0 + xt) / 2 + 60, 275, o.t, blau); // Masszahl über der Masslinie
   }
   return s;
@@ -125,9 +131,9 @@ export function freistich(art: 'aussen' | 'innen', o: { text?: string; titel?: s
     L(s, x0 + 8, cy - rk, xf, cy - rk, N); L(s, x0 + 8, cy + rk, xf, cy + rk, N);
     mitte(s, x0 - 20, cy, 540, cy);
     // Bemassung M16 und 20
-    L(s, 110, cy - ra, 110, cy + ra, 1); L(s, 104, cy - ra, x0, cy - ra, 0.6); L(s, 104, cy + ra, x0, cy + ra, 0.6);
+    mass(s, 110, cy - ra, 110, cy + ra); L(s, 104, cy - ra, x0, cy - ra, 0.6); L(s, 104, cy + ra, x0, cy + ra, 0.6);
     txt(s, 100, cy + 18, 'M16', { ...blau, transform: `rotate(-90 100 ${cy + 18})` });
-    L(s, x0, cy + ra + 4, x0, 280, 0.6); L(s, xs, cy + 90, xs, 280, 0.6); L(s, x0, 272, xs, 272, 1);
+    L(s, x0, cy + ra + 4, x0, 278, 0.6); L(s, xs, cy + 90, xs, 278, 0.6); mass(s, x0, 272, xs, 272);
     txt(s, (x0 + xs) / 2, 266, '20', { ...blau, 'text-anchor': 'middle' });
     // Hinweislinie zum Freistich
     L(s, xf + 22, cy - rf, 270, 40, 1); L(s, 270, 40, 60, 40, 1);
@@ -144,7 +150,7 @@ export function freistich(art: 'aussen' | 'innen', o: { text?: string; titel?: s
     // Kanten der offenen Bohrung an beiden Stirnseiten (TB S. 74)
     L(s, x0, cy - rk, x0, cy + rk, B); L(s, xe, cy - rb, xe, cy + rb, B);
     mitte(s, x0 - 20, cy, xe + 20, cy);
-    L(s, xe + 30, cy - ra, xe + 30, cy + ra, 1); L(s, xe, cy - ra, xe + 36, cy - ra, 0.6); L(s, xe, cy + ra, xe + 36, cy + ra, 0.6);
+    mass(s, xe + 30, cy - ra, xe + 30, cy + ra); L(s, xe, cy - ra, xe + 36, cy - ra, 0.6); L(s, xe, cy + ra, xe + 36, cy + ra, 0.6);
     txt(s, xe + 50, cy + 18, 'M16', { ...blau, transform: `rotate(-90 ${xe + 50} ${cy + 18})` });
     L(s, xf - 30, cy + rf, 380, 280, 1); L(s, 380, 280, 600, 280, 1);
     s.append(el('circle', { cx: xf - 30, cy: cy + rf, r: 3, fill: C.L }));

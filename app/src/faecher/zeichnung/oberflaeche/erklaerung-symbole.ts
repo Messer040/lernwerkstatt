@@ -80,11 +80,11 @@ export const SYMBOLE: SchrittMap = {
     return E([
       ['Alle sechs Symbole verlangen Materialabtrag. Verschieden ist nur das Zeichen rechts vom Dreieck. Stell dir die Fläche von oben vor: Wie laufen die Rillen?', b],
       [`a) Das Zeichen = besteht aus zwei parallelen Strichen. Es heisst ${a[0]}. «Projektionsebene» ist die Ebene der Ansicht, in der das Symbol steht. Rechtwinklig dazu wäre ⊥.`, symbolRillen('=', 'waag', 'Rillen parallel|zur Ansicht')],
-      [`b) Bei X ist das Zeichen selbst ein Bild der Rillen: ${a[1]}. So sieht eine gehonte Laufbahn aus. Bei M gibt es dagegen keine klaren zwei Richtungen.`, symbolRillen('X', 'X', 'gekreuzt,|z. B. Honen')],
+      [`b) Bei X ist das Zeichen selbst ein Bild der Rillen: ${a[1]}. So sieht eine gehonte Laufbahn aus. Bei M sind es dagegen mehr als zwei Richtungen.`, symbolRillen('X', 'X', 'gekreuzt,|z. B. Honen')],
       [`c) C ist fast ein Kreis. Die Rillen laufen wie Jahrringe um die Mitte: ${a[2]}. Das entsteht beim Plandrehen.`, symbolRillen('C', 'C', 'Kreise, z. B.|Plandrehen')],
       ['Verwechsle C nicht mit R. Bei R laufen die Rillen wie Speichen eines Rads zur Mitte. R steht für radial.', symbolRillen('R', 'R', 'Speichen,|radial')],
-      [`d) M steht für «mehrfach», nicht für Mitte oder Messen. Die Rillen haben ${a[3]}, wie beim Läppen.`, symbolRillen('M', 'M', 'kein Muster,|z. B. Läppen')],
-      ['Merke den Unterschied: Nur = und ⊥ hängen von der Ansicht ab. Steht das Symbol in der Seitenansicht, kann aus = ein ⊥ werden. X, M, C und R bleiben in jeder Ansicht gleich.', f(0, 1)],
+      [`d) M steht für «mehrfach», nicht für Mitte oder Messen. Die Rillen haben ${a[3]}, also mehr als zwei.`, symbolRillen('M', 'M', 'viele|Richtungen')],
+      ['Merke den Unterschied: = und ⊥ wechseln mit der Ansicht. Steht das Symbol in der Seitenansicht, kann aus = ein ⊥ werden. X bleibt X, denn die Rillen liegen auch dort schräg. M, C und R bleiben ebenfalls gleich.', f(0, 1)],
     ]);
   },
   ob6: (p) => {
@@ -132,7 +132,7 @@ export const SYMBOLE: SchrittMap = {
       start,
       [`a) Von vorn: Die Rillen laufen weder parallel zur gelben Kante noch rechtwinklig dazu. Sie liegen schräg und kreuzen sich. Das Zeichen ist ${a[0]}.`, blick(r, 'vorn', [z[0], '?'])],
       [`b) Von links ist es gleich. Schräg gekreuzt bleibt schräg gekreuzt. Auch hier steht ${a[1]}.`, blick(r, 'links', [z[0], z[1]])],
-      ['M passt nicht. M heisst mehrfache Richtungen ohne klares Muster. Hier siehst du aber genau zwei Richtungen.', paar({ t: 'X: 2 Richtungen', gut: true, z: (s) => rillen(s, 152, 80, 'X', 220, 120) }, { t: 'M: ohne Muster', gut: false, z: (s) => rillen(s, 152, 80, 'M', 220, 120) }, 160)],
+      ['M passt nicht. M heisst mehrfache Richtungen, also mehr als zwei. Hier siehst du aber genau zwei Richtungen.', paar({ t: 'X: 2 Richtungen', gut: true, z: (s) => rillen(s, 152, 80, 'X', 220, 120) }, { t: 'M: viele', gut: false, z: (s) => rillen(s, 152, 80, 'M', 220, 120) }, 160)],
       [`c) Das Werkzeug dreht sich und fährt gleichzeitig hin und her. So entstehen gekreuzte Spuren: ${a[2]}. Beim Drehen laufen alle Rillen in eine Richtung oder im Kreis.`, bild(180, 'Honen: drehen und Hub zugleich', (s) => { rillen(s, 180, 92, 'X', 240, 130); orange(s, 340, 140, 340, 44); orange(s, 340, 60, 340, 146); wort(s, 356, 80, 'Hub', { fill: C.V }); orange(s, 420, 120, 540, 120); wort(s, 420, 108, 'Drehung', { fill: C.V }); })],
     ]);
     const zPar = 'Die Rillen laufen in die gleiche Richtung wie die gelbe Kante. Sie sind parallel zur Projektionsebene', zSen = 'Die Rillen laufen auf dich zu. Sie stehen rechtwinklig zur Projektionsebene';

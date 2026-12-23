@@ -5,6 +5,8 @@ import {
 } from '../src/core/baukasten';
 import { baukastenKontrollbild, baukastenLoesungsbild } from '../src/core/ui/baukasten';
 import type { FehlerbildAsk, KantenAsk, MasseAsk, SchaltplanAsk } from '../src/core/types';
+import { isZeichnen, type ZeichnenAsk } from '../src/core/zeichnen';
+import { pruefeZeichenblatt } from './zeichnen-pruefung';
 import { fuehre, isSchaltplan, pruefeSchaltplan, sollNetze } from '../src/core/schaltplan';
 import { loesungsWahl } from '../src/core/ui/schaltplan';
 
@@ -13,13 +15,14 @@ const ABSTAND = 30;
 const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const eindeutig = (x: string[], was: string) => expect(new Set(x).size, was).toBe(x.length);
 
-export function pruefeBaukastenAufgabe(id: string, a: MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk) {
+export function pruefeBaukastenAufgabe(id: string, a: MasseAsk | FehlerbildAsk | KantenAsk | SchaltplanAsk | ZeichnenAsk) {
   for (const s of [a.basis(), baukastenLoesungsbild(a), baukastenKontrollbild(a)]) {
     expect(s.tagName).toBe('svg');
     expect(s.outerHTML, `${id}: Zahl fehlt im Bild`).not.toMatch(/NaN|undefined|Infinity/);
   }
   expect(maxPunkte(a)).toBeGreaterThan(0);
-  if (isSchaltplan(a)) schaltplan(id, a);
+  if (isZeichnen(a)) pruefeZeichenblatt(id, a);
+  else if (isSchaltplan(a)) schaltplan(id, a);
   else if (isMasse(a)) masse(id, a);
   else if (isFehlerbild(a)) fehlerbild(id, a);
   else kanten(id, a);

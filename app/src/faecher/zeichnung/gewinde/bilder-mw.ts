@@ -39,7 +39,10 @@ function zaehne(x0: number, x1: number, y0: number, p: number, h: number, aL: nu
   for (let x = x0; x < x1 + p; x += p) {
     pts.push([x, y0], [x + root / 2, y0], [x + root / 2 + tl, y0 - h], [x + root / 2 + tl + c, y0 - h], [x + root / 2 + tl + c + tr, y0], [x + p, y0]);
   }
-  return pts.filter(([x]) => x <= x1 + 0.01 && x >= x0 - 0.01);
+  // Rechts genau bei x1 abschneiden, damit der Rand der Fläche senkrecht steht
+  const i = pts.findIndex(([x]) => x > x1 + 0.01), innen = i < 0 ? pts : pts.slice(0, i);
+  if (i > 0 && x1 - pts[i - 1][0] > 0.01) { const [xa, ya] = pts[i - 1], [xb, yb] = pts[i]; innen.push([x1, ya + ((yb - ya) * (x1 - xa)) / (xb - xa)]); }
+  return innen;
 }
 /** Pfad durch die Punkte; rund = Ecken mit Bögen (Rund- und Whitworth-Gewinde). */
 function profilPfad(pts: [number, number][], rund: boolean): string {
@@ -157,7 +160,7 @@ export function bezeichnungen(o: { zeichen?: Mass[]; titel?: string } = {}): S {
   const d = profilPfad(pts, false);
   s.append(el('path', { d: `${d} L${x1},${yAchse} L${x0},${yAchse} Z`, fill: schraffur(s), stroke: 'none' }));
   s.append(el('path', { d, fill: 'none', stroke: C.INK, 'stroke-width': B }));
-  L(s, x0, y0, x0, yAchse, N); L(s, x1, y0, x1, yAchse, N);
+  L(s, x0, y0, x0, yAchse, N); L(s, x1, pts[pts.length - 1][1], x1, yAchse, N);
   mitte(s, x0 - 14, yAchse, x1 + 200, yAchse);
   const yF = y0 - f.h / 2; // Flankendurchmesser
   mitte(s, x0, yF, x1 + 110, yF);
@@ -192,7 +195,7 @@ export function bezeichnungen(o: { zeichen?: Mass[]; titel?: string } = {}): S {
   L(s, xg - r0, ya, xg - r0 - ext * Math.tan(Math.PI / 6), ya - ext, N);
   L(s, xg + r0, ya, xg + r0 + ext * Math.tan(Math.PI / 6), ya - ext, N);
   txt(s, xg, ya - ext - 6, lab('winkel'), { ...mittig, 'font-size': 17 });
-  txt(s, 250, yAchse - 8, 'Schraube (Aussengewinde), Schnitt bis zur Achse', { ...mittig, 'font-size': 18, fill: C.GRAU });
+  txt(s, 250, yAchse + 23, 'Schraube (Aussengewinde), Schnitt bis zur Achse', { ...mittig, 'font-size': 18, fill: C.GRAU });
   return s;
 }
 
@@ -249,7 +252,7 @@ export function regelFein(o: { regel?: string; fein?: string; titel?: string } =
 // ------------------------------------------------------------------ Sägengewinde
 /** Sägengewinde gross: Flanke A steil (3°), Flanke B flach (30°). Ohne Antwort: nur Buchstaben. */
 export function saege(o: { loesung?: boolean; titel?: string } = {}): S {
-  const s = blatt(270, o.titel ?? 'Sägengewinde (Spindel, Längsschnitt)');
+  const s = blatt(292, o.titel ?? 'Sägengewinde (Spindel, Längsschnitt)');
   const x0 = 40, x1 = 600, p = 110, f = form('S', p), y0 = 200;
   const pts = zaehne(x0, x1, y0, f.p, f.h, 3, 30, f.c);
   const d = profilPfad(pts, false);
@@ -267,7 +270,7 @@ export function saege(o: { loesung?: boolean; titel?: string } = {}): S {
     txt(s, xA - 70, 40, 'A: 3° → trägt die Hauptlast', { ...mittig, 'font-size': 16 });
     txt(s, xB + 60, 40, 'B: 30°', { ...mittig, 'font-size': 16 });
   }
-  txt(s, 320, y0 + 44, 'Zähne der Spindel, die Mutter greift von oben in die Lücken', { ...mittig, 'font-size': 16, fill: C.GRAU });
+  txt(s, 320, y0 + 76, 'Zähne der Spindel, die Mutter greift von oben in die Lücken', { ...mittig, 'font-size': 16, fill: C.GRAU });
   return s;
 }
 
@@ -278,16 +281,16 @@ export function pedale(o: { loesung?: boolean; titel?: string } = {}): S {
   const cy = 130;
   // Tretlagerwelle
   s.append(el('rect', { x: 250, y: cy - 12, width: 140, height: 24, rx: 4, fill: C.STAHL, stroke: C.INK, 'stroke-width': B }));
-  mitte(s, 120, cy, 520, cy);
+  mitte(s, 60, cy, 580, cy);
   // Kurbeln (Schnitt der Kurbelarme von oben: Rechtecke)
   for (const [x, seite] of [[220, 'links'], [390, 'rechts']] as const) {
     s.append(el('rect', { x, y: cy - 22, width: 30, height: 44, rx: 4, fill: '#c9ced6', stroke: C.INK, 'stroke-width': B }));
-    const px = seite === 'links' ? 90 : 450;
-    // Pedalachse und Pedal
-    s.append(el('rect', { x: seite === 'links' ? px + 70 : px - 10, y: cy - 5, width: 70, height: 10, fill: C.STAHL, stroke: C.INK, 'stroke-width': 1.4 }));
-    s.append(el('rect', { x: seite === 'links' ? px - 10 : px + 60, y: cy - 34, width: 90, height: 68, rx: 8, fill: '#f1f3f5', stroke: C.INK, 'stroke-width': B }));
-    txt(s, seite === 'links' ? px + 35 : px + 105, cy + 64, seite === 'links' ? 'linkes Pedal' : 'rechtes Pedal', { ...mittig, 'font-size': 16 });
-    if (o.loesung) txt(s, seite === 'links' ? px + 35 : px + 105, cy - 44, seite === 'links' ? 'Linksgewinde LH' : 'Rechtsgewinde', { ...mittig, 'font-size': 16, 'font-weight': 700 });
+    // Pedalachse steckt in der Kurbel, rechts spiegelbildlich zu links
+    const pm = seite === 'links' ? 125 : 515;
+    s.append(el('rect', { x: seite === 'links' ? 160 : 410, y: cy - 5, width: 70, height: 10, fill: C.STAHL, stroke: C.INK, 'stroke-width': 1.4 }));
+    s.append(el('rect', { x: pm - 45, y: cy - 34, width: 90, height: 68, rx: 8, fill: '#f1f3f5', stroke: C.INK, 'stroke-width': B }));
+    txt(s, pm, cy + 64, seite === 'links' ? 'linkes Pedal' : 'rechtes Pedal', { ...mittig, 'font-size': 16 });
+    if (o.loesung) txt(s, pm, cy - 44, seite === 'links' ? 'Linksgewinde LH' : 'Rechtsgewinde', { ...mittig, 'font-size': 16, 'font-weight': 700 });
   }
   // Fahrtrichtung
   s.append(el('line', { x1: 320, y1: 40, x2: 320, y2: 12, stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') }));

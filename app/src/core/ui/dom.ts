@@ -21,7 +21,7 @@ export const html = (s: string) => {
 
 // Formelzeichen mit Index tiefstellen: «F_A» → F<sub>A</sub>, «P_zu» → P<sub>zu</sub>.
 // Nur in Textknoten, nicht in Bildern (SVG), Eingabefeldern oder Code.
-const INDEX = /(^|[^A-Za-z0-9_])([A-Za-zηΔωαβγλνμσρτφ]{1,2})_([A-Za-z0-9äöüε]{1,10})(?![A-Za-z0-9_])/g;
+const INDEX = /(^|[^A-Za-z0-9_])([A-Za-zηΔωαβγλνμσρτφ]{1,2})_([A-Za-z0-9äöüε]{1,10}(?:,[a-zäöü]{2,5})?)(?![A-Za-z0-9_])/g;
 const SPERRE = new Set(['SVG', 'svg', 'INPUT', 'TEXTAREA', 'CODE', 'PRE', 'SCRIPT', 'STYLE', 'SUB']);
 
 export function tiefstellen<T extends Node>(root: T): T {
