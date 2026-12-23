@@ -348,12 +348,18 @@ export function rohrbogen(o: { D: number; R: number; alpha: number; l1: number; 
   const bt = an(a * 0.56, Ra + 14);
   txt(s, bt[0] + 2, bt[1] + 14, o.bogen.replace('(', '(\u2003'), { fill: C.L });
   s.append(el('path', { d: `M${bt[0] + 10},${bt[1] + 7} q7,-9 14,0`, fill: 'none', stroke: C.L, 'stroke-width': 1.6 }));
-  const rw = Math.min(62, (o.R - r) * k * 0.75), w1 = an(0, rw), w2 = an(a, rw), wt = an(a * (o.alpha > 45 ? 0.5 : 0.36), rw + 16);
+  // steil genug: Mass R entlang der Linie zwischen Winkelbogen und Wand. Bei 30° ist dort kein Platz, darum im Rohr.
+  const wand = (o.R - r) * k, eng = o.alpha < 45, rw = eng ? Math.min(62, wand * 0.75) : Math.min(62, wand * 0.42);
+  const w1 = an(0, rw), w2 = an(a, rw), wt = an(a * (eng ? 0.36 : 0.27), rw + (eng ? 16 : o.alpha > 45 ? 18 : 24));
   s.append(el('path', { d: `M${w1} A${rw},${rw} 0 0 0 ${w2}`, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }));
   txt(s, wt[0], wt[1] + 6, `${o.alpha}°`, { fill: C.L, 'text-anchor': 'middle' });
-  const ri = an(a * 0.8, o.R * k), rm = an(a * 0.8, o.alpha > 60 ? o.R * k * 0.7 : (o.R - r * 0.42) * k); // flach: im Rohr, sonst steht die Zahl auf der Wand
+  const gr = a * (eng ? 0.8 : 0.58), ri = an(gr, o.R * k), rm = an(gr, eng ? (o.R - r * 0.3) * k : (rw + wand) / 2 + (o.alpha > 45 ? 0 : 5));
   line(s, M[0], M[1], ri[0], ri[1], { 'marker-end': ref(s, 'D') });
-  txt(s, rm[0] - 7, rm[1] + 4 + (o.alpha / 90) * 16, `R${o.R}`, { fill: C.L, 'text-anchor': 'end' });
+  if (eng) txt(s, rm[0] - 7, rm[1] + 9, `R${o.R}`, { fill: C.L, 'text-anchor': 'end' });
+  else {
+    const x = rm[0] + 5 * Math.cos(gr), y = rm[1] - 5 * Math.sin(gr);
+    txt(s, x, y, `R${o.R}`, { fill: C.L, 'text-anchor': 'middle', transform: `rotate(${90 - (gr * 180) / Math.PI} ${x} ${y})` });
+  }
   const g0 = T([0, r]), g1 = T([o.l1, r]);
   massH(s, g0[0], g1[0], g0[1] + 34, String(o.l1), g0[1]);
   // gerades Stück am Ende, Mass parallel dazu (aussen, gleiche Höhe wie das Bogenmass)
