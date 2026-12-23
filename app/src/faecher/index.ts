@@ -156,6 +156,8 @@ import { pneumatik } from './steuerung/pneumatik';
 import { grafcet } from './steuerung/grafcet';
 import { pneumatikBaukasten } from './steuerung/pneumatik-baukasten';
 import { elektropneumatik } from './steuerung/elektropneumatik';
+import { niveausteuerung } from './steuerung/niveausteuerung';
+import { relaissteuerung } from './steuerung/relaissteuerung';
 import { stoerungssuche } from './steuerung/stoerungssuche';
 import { WISSEN as WISSEN_STEUERUNG } from './steuerung/wissen';
 
@@ -177,7 +179,7 @@ export const FAECHER: Fach[] = [
   {
     id: 'elektro',
     title: 'Elektrotechnik',
-    kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Brücke, Widerstand messen, Spannungsquelle, Relais und Selbsthaltung',
+    kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Brücke, Widerstand messen, Spannungsquelle, Messgeräte, Messprotokoll und Kennlinien, Dioden und Gleichrichter, Relais und Selbsthaltung',
     kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, messenQuelle, messprotokoll, messgeraete, elektroLeistung, relais, gleichrichter, sicherheit],
     wissen: [...WISSEN_ELEKTRO, ...W_PK, ...W_MI, ...W_EL, ...W_GM, ...W_GL, ...W_SI],
   },
@@ -213,8 +215,8 @@ export const FAECHER: Fach[] = [
   {
     id: 'steuerung',
     title: 'Steuerungstechnik',
-    kurz: 'Steuern und Regeln, Signalarten, Logik UND/ODER/NICHT, Funktionstabelle und -gleichung, Selbsthaltung, Regelkreis, Pneumatik: Zylinder, Wegeventile, Schaltplan, Kolbenkraft, Luftverbrauch, Grafcet: Schritte, Transitionen, Aktionen, Verzweigungen, Weg-Schritt-Diagramm',
-    kapitel: [logik, pneumatik, pneumatikBaukasten, elektropneumatik, stoerungssuche, grafcet],
+    kurz: 'Steuern und Regeln, Relais- und Schützsteuerungen, Schaltschrank-Schemas, Störungssuche, Signalarten, Logik UND/ODER/NICHT, Funktionstabelle und -gleichung, Selbsthaltung, Regelkreis, Pneumatik: Zylinder, Wegeventile, Schaltplan, Kolbenkraft, Luftverbrauch, Grafcet: Schritte, Transitionen, Aktionen, Verzweigungen, Weg-Schritt-Diagramm',
+    kapitel: [logik, pneumatik, pneumatikBaukasten, elektropneumatik, relaissteuerung, niveausteuerung, stoerungssuche, grafcet],
     wissen: WISSEN_STEUERUNG,
   },
   {

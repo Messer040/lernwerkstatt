@@ -5,6 +5,7 @@ import { AUFGABEN } from './aufgaben';
 import { KLAUSUR } from './klausur';
 import { AUFGABEN_OHNE_BILD } from './ohne-bild';
 import { AUFGABEN_ABWECHSLUNG } from './abwechslung';
+import { AUFGABEN_LEHRGANG } from './lehrgang';
 
 export const reihenschaltung: Kapitel = {
   id: 'reihe',
@@ -18,6 +19,7 @@ export const reihenschaltung: Kapitel = {
     { name: 'Teilspannung', f: eq(f('U1') + ' = R1 · ' + m('I')), g: 'gilt für jedes Bauteil' },
     { name: 'Spannungsteiler', f: eq(f('U1') + ' : ' + l('U') + ' = R1 : R') + ' · ' + eq(f('U1') + ' : ' + f('U2') + ' = R1 : R2'), g: 'grösserer Widerstand, grössere Spannung' },
     { name: 'Vorwiderstand', f: eq('Rv = (' + l('U') + ' − U_Gerät) : ' + m('I')), g: 'I = Nennstrom des Geräts' },
+    { name: 'Potentiometer als einstellbarer Widerstand', f: eq('R = R1 + R2 · (1 − X)'), g: 'X = Stellung des Schleifers, der Teil darunter ist überbrückt' },
     { name: 'Einheiten-Trick', f: eq('V : kΩ = mA · kΩ · mA = V'), g: 'spart Zehnerpotenzen' },
   ],
   karten: [
@@ -29,5 +31,5 @@ export const reihenschaltung: Kapitel = {
     { id: 'klausur', title: 'Probetest Reihenschaltung (30 P)', ziel: 'Du löst einen Test im Stil der Arbeitsblätter: Bezugspfeile, Formeln, Messgeräte, Eigenschaften, Maschenregel, Messwerte, Vorwiderstand und Rechnen. Die Punkte stehen im Titel.', hilfreich: ['teil', 'vorwid'] },
   ],
   erkl: ERKL['reihe'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...AUFGABEN_LEHRGANG, ...KLAUSUR],
 };

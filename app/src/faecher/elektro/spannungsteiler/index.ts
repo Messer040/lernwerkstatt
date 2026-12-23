@@ -4,6 +4,8 @@ import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_OHNE_BILD } from './ohne-bild';
 import { AUFGABEN_ABWECHSLUNG } from './abwechslung';
+import { AUFGABEN_LEHRGANG } from './lehrgang';
+import { vdrSchutz } from './lehrgang-bilder';
 
 export const spannungsteiler: Kapitel = {
   id: 'teiler',
@@ -26,7 +28,8 @@ export const spannungsteiler: Kapitel = {
     { wort: 'Belasteter Spannungsteiler', erkl: 'Am Abgriff hängt eine Last parallel zu R2. Die Spannung sinkt gegenüber unbelastet.', frage: 'Wie nennt man einen Spannungsteiler, an dessen Abgriff ein Verbraucher hängt?', falle: 'Mit der unbelasteten Formel rechnen und die Last vergessen.' },
     { wort: 'Potentiometer', erkl: 'Widerstand mit verschiebbarem Schleifer. Ein einstellbarer Spannungsteiler.', frage: 'Welches Bauteil ist ein Spannungsteiler mit verschiebbarem Abgriff?', bsp: 'Lautstärkeregler' },
     { wort: 'Querstrom', erkl: 'Strom durch R2 (am Abgriff vorbei nach unten). Faustregel: etwa 10-mal der Laststrom.', frage: 'Wie heisst der Strom, der beim belasteten Teiler durch R2 fliesst?' },
+    { wort: 'Varistor (VDR)', erkl: 'Widerstand, der von der Spannung abhängt. Steigt die Spannung, sinkt sein Widerstand stark.', frage: 'Welches Bauteil sperrt bei normaler Spannung fast und leitet bei einer Spannungsspitze?', bsp: 'Überspannungsschutz parallel zu einer Magnetspule', bild: () => vdrSchutz() },
   ],
   erkl: ERKL['teiler'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...AUFGABEN_LEHRGANG],
 };

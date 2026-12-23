@@ -83,6 +83,8 @@ export function schaltplan(d: PlanDef): SchaltplanAsk {
       if (!r.ok) return r;
       const quer = arbeitsluft(teile, leitungen), darf = new Set(arbeitsluft(muster[0], muster[1]).map((y) => y.id)), q = quer.find((y) => !darf.has(y.id));
       if (q) return { ok: false, zeilen: [...r.zeilen, { text: q.text, ok: false }] };
+      const zu = ueberbrueckt(teile, leitungen), zuDarf = new Set(ueberbrueckt(muster[0], muster[1])), b = zu.find((y) => !zuDarf.has(y));
+      if (b) return { ok: false, zeilen: [...r.zeilen, { text: `${b} ist überbrückt. Beide Anschlüsse sind direkt verbunden, das Bauteil hat so keine Wirkung.`, ok: false }] };
       // Kurzschluss oder Luftverlust, den die Fälle nicht zeigen (z. B. nur beim Halten), ist immer ein Fehler
       gut ??= stoerungen(...muster).map((x) => !x.st);
       const x = stoerungen(teile, leitungen, d.faelle).find((y, k) => y.st && gut![k]);
@@ -90,6 +92,12 @@ export function schaltplan(d: PlanDef): SchaltplanAsk {
     },
   };
   return a;
+}
+
+/** Kontakte und Verbraucher, deren beide Anschlüsse direkt verbunden sind. Der Ablauf kann trotzdem stimmen, der Plan ist aber falsch. */
+export function ueberbrueckt(teile: Teil[], leitungen: Leitung[]): string[] {
+  const netz = netze([], leitungen);
+  return teile.flatMap((t) => { const n = t.t === 'kontakt' || t.t === 'last' ? netz.get(`${idVon(t)}.o`) : undefined; return n !== undefined && n === netz.get(`${idVon(t)}.u`) && 'n' in t ? [`${t.n}${t.t === 'kontakt' && t.nr ? ` (${t.nr.join('–')})` : ''}`] : []; });
 }
 
 /**
@@ -115,13 +123,13 @@ const richtigeWahl = (d: PlanDef) => Object.fromEntries((d.plaetze ?? []).map((p
 
 /**
  * Fertiger Plan in einem Zustand: unter Druck bzw. an 24 V = orange. Für Bild-Erklärungen und Lesen-Aufgaben.
- * schritte: was vorher passiert ist. halt: Zylinder zeigt die Stellung nach den Schritten.
+ * schritte: was vorher passiert ist. vorZeit: nach dem letzten Schritt anhalten, solange die Zeitrelais noch laufen.
  */
-export function zustandsbild(d: PlanDef, schritte: Schritt[] = [], o: { titel?: string; start?: Record<string, 0 | 1>; ohneFarbe?: boolean } = {}): SVGSVGElement {
+export function zustandsbild(d: PlanDef, schritte: Schritt[] = [], o: { titel?: string; start?: Record<string, 0 | 1>; ohneFarbe?: boolean; vorZeit?: boolean } = {}): SVGSVGElement {
   const a = schaltplan(d), teile = eingesetzt(d, richtigeWahl(d)), alle = [...(a.fest ?? []), ...a.soll];
   const an = new Anlage(teile, alle, o.start);
   an.laufe();
-  for (const s of schritte) an.schritt(s);
+  schritte.forEach((s, i) => an.schritt(s, !!o.vorZeit && i === schritte.length - 1));
   const s = blatt(d.hoehe, o.titel ?? d.titel ?? 'Schaltplan');
   const heiss = (i: number) => !o.ohneFarbe && an.z.druck.has(alle[i][0]);
   zeichneLeitungen(s, a, alle, 0, (i) => (heiss(i) ? C.V : C.INK), 2.4);

@@ -1,6 +1,7 @@
 // Formeln ohne Zahlen pro Aufgabe (Elias 02.12.2026: «die komplette Formel ohne eingesetzte Zahlen»).
 // Schlüssel «fach/kapitel», dann Aufgaben-ID. Leere Liste = keine Formel passt. Fehlt eine Aufgabe hier,
 // zieht core/formel.ts die Formel aus dem Lösungsweg. Die Zeile steht zuoberst im Lösungsweg und in der Bild-Erklärung.
+import { FORMELN as F_NIVEAU } from './steuerung/niveausteuerung/extra';
 import * as K from './maschinen/kupplungen/extra';
 import * as F from './maschinen/federn/extra';
 import * as DA from './maschinen/daempfung/extra';
@@ -13,6 +14,7 @@ import * as PD from './physik/druck/extra';
 import * as PW from './physik/waerme/extra';
 import * as LA from './mathe/laengen/extra';
 import * as EL from './elektro/leistung/extra';
+import { FORMELN as F_RS } from './steuerung/relaissteuerung/extra';
 import * as MI from './elektro/messgeraete/extra';
 import * as PK from './elektro/messprotokoll/extra';
 import * as PY from './mathe/pythagoras/extra';
@@ -985,8 +987,10 @@ FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;
 FORMELN['zeichnung/konstruktionsmethodik'] = KM.FORMELN;
 FORMELN['fertigung/schleifen'] = { sf2: [], sf5: [], sf26: ['t_h = i : n_H · (B : f + 1)'], sf29: ['d_f = D : 3', 'd_f = D : 2'] }; // sf2, sf5: Bezeichnung und Tabelle ablesen, keine Formel
 
+FORMELN['steuerung/relaissteuerung'] = F_RS;
 FORMELN['steuerung/stoerungssuche'] = SB.FORMELN;
 FORMELN['steuerung/elektropneumatik'] = { ep5: [], ep15: [] }; // Klemmen ablesen, Fälle zählen: keine Formel
+FORMELN['steuerung/niveausteuerung'] = F_NIVEAU;
 FORMELN['steuerung/pneumatik-baukasten'] = { pb32: [] }; // Fälle zählen
 
 // Korrekturen (22.12.): Hier zog die Automatik eine verstümmelte oder unvollständige Formel aus dem Lösungsweg.
