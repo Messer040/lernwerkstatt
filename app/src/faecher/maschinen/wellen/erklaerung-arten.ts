@@ -89,7 +89,7 @@ export const ARTEN: SchrittMap = {
     [a.muss, a.b()],
     [a.passt, a.b()],
     [`Du wählst: <b>${name}</b>.`, a.b()],
-    [`Warum nicht ${f}? ${warum}`, ART[f].b()],
+    [`Warum nicht «${f}»? ${warum}`, ART[f].b()],
   ]); },
   w16: () => { const b: Bild = () => B.kurbelwelle(); return E([
     ['Die lange Strichpunktlinie ist die Drehachse der Kurbelwelle. Schau bei jedem Teil: Liegt es auf dieser Linie oder daneben?', strich(b, [15, 140, 625, 140])],
@@ -101,7 +101,7 @@ export const ARTEN: SchrittMap = {
   w27: (p) => { const a = p.a as MW.Profil, T = PROFIL[a], b: Bild = () => MW.profil(a); return E([
     ['Fahre in Gedanken mit dem Finger um den Umriss. Ist er rund, unrund oder hat er Vorsprünge? Schau danach in die Mitte.', b],
     [T[0], a === 'hohl' ? ring(b, 320, 125, 58) : a === 'polygon' ? ring(b, 320, 125, 88) : ring(b, 320, 36, 34, 22)],
-    [`Das ist eine <b>${T[1]}</b>.`, a === 'hohl' ? ring(b, 320, 125, 58) : b],
+    [`Darum passt der Name <b>${T[1]}</b>.`, a === 'hohl' ? ring(b, 320, 125, 58) : b],
     [`So überträgt sie das Drehmoment: ${T[2]}`, a === 'hohl' ? passfeder() : dazu(b, (s) => { dreht(s, 452, 125, 56, { m: true }); })],
     [T[3], () => MW.profil(({ keil: 'zahn', zahn: 'keil', polygon: 'keil', hohl: 'polygon' } as const)[a])],
   ]); },
