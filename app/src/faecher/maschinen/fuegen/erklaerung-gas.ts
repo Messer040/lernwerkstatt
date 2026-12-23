@@ -5,7 +5,7 @@ import { eq, l } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
 import * as B from './bilder';
 import { GASE, REGEL, type GasId } from './rechnen';
-import { R1, druckBalken, entspannt, farbtafel, feld, richtig, ring, tab } from './erklaerung-bilder';
+import { R1, druckBalken, entspannt, farbtafel, feld, ohneSchulter, richtig, ring, schulterRing, tab } from './erklaerung-bilder';
 
 /** Merkhilfe und die Farbe, die man leicht verwechselt. */
 const G: Record<GasId, { merk: string; nah: GasId; nein: string; brennt: string }> = {
@@ -42,7 +42,7 @@ export const GAS: SchrittMap = {
   fg24: (p) => {
     const g = p.g as GasId, z = G[g], b: Bild = () => B.flaschen({ gase: [g], frage: true });
     return E([
-      ['Schau nur auf die Schulter, also die Rundung oben. Der Mantel darunter ist nicht genormt. Er hilft dir höchstens als Zusatz.', ring(b, 320, 72, 72, 38)],
+      ['Schau nur auf die Schulter, also die Rundung oben. Der Mantel darunter ist nicht genormt. Er hilft dir höchstens als Zusatz.', schulterRing(b)],
       [`Die Schulter ist ${GASE[g].schulter}. Such diese Farbe auf der Tafel. ${z.merk}`, farbtafel(g)],
       [`a) In der Flasche ist <b>${richtig('fg24', p)}</b>.`, () => B.flaschen({ gase: [g] })],
       [z.nein, farbtafel(g, z.nah)],
@@ -55,12 +55,12 @@ export const GAS: SchrittMap = {
       ['Gefragt ist nur die Farbe der Rundung oben. Überleg zuerst: Ist das Gas brennbar, reagiert es nicht, oder gehört es zur Luft?', b],
       [z.brennt, b],
       [z.merk, farbtafel(g)],
-      [`Die Schulter ist <b>${richtig('fg25', p)}</b>.`, ring(() => B.flaschen({ gase: [g] }), 320, 72, 72, 38)],
+      [`Die Schulter ist <b>${richtig('fg25', p)}</b>.`, schulterRing(() => B.flaschen({ gase: [g] }))],
       [z.nein, farbtafel(g, z.nah)],
     ]);
   },
   fg26: (p) => {
-    const V = p.V * p.p, min = V / p.Q, h = min / 60, b: Bild = () => B.flaschen({ gase: [p.g], manometer: `${p.p} bar` });
+    const V = p.V * p.p, min = V / p.Q, h = min / 60, b: Bild = ohneSchulter(() => B.flaschen({ gase: [p.g], manometer: `${p.p} bar` }));
     return E([
       [gegGes(`${l(`V = ${p.V} l`)}; p = ${p.p} bar; Q = ${p.Q} l/min`, 'V_Gas in l und Zeit t in h'), b],
       [`In der Flasche ist das Gas stark zusammengepresst. Lässt du es heraus, dehnt es sich aus. Pro Liter Flasche werden das ${p.p} Liter.`, entspannt(`${p.V} l`, `${p.p} bar`, 'V_Gas = ?')],
@@ -71,7 +71,7 @@ export const GAS: SchrittMap = {
     ]);
   },
   fg27: (p) => {
-    const Vv = p.Q * p.t, dp = Vv / p.V, pe = p.p0 - dp, b: Bild = () => B.flaschen({ gase: ['arco2'], manometer: `${p.p0} bar → ?` });
+    const Vv = p.Q * p.t, dp = Vv / p.V, pe = p.p0 - dp, b: Bild = ohneSchulter(() => B.flaschen({ gase: ['arco2'], manometer: `${p.p0} bar → ?` }));
     return E([
       [gegGes(`${l(`V = ${p.V} l`)}; p_0 = ${p.p0} bar; Q = ${p.Q} l/min; t = ${p.t} min`, 'Druck p nach der Schicht in bar'), b],
       ['Die Flasche bleibt gleich gross. Es ist nur weniger Gas darin. Darum sinkt der Druck. Such zuerst, wie viel Gas weg ist.', hebe(b, `${p.p0} bar → ?`)],
@@ -92,12 +92,12 @@ export const GAS: SchrittMap = {
     ]);
   },
   fg29: (p) => {
-    const z = F29[p.i], X = (i: number): [number, number, number, number] => [30 + i * 150, 28, 120, 124], b: Bild = () => B.kennregel({ frage: p.i }), voll: Bild = () => B.kennregel();
+    const z = F29[p.i], X = (i: number): [number, number, number, number] => [90 + i * 150, 80, 66, 50], b: Bild = () => B.kennregel({ frage: p.i }), voll: Bild = () => B.kennregel();
     return E([
       ['Diese Farben gelten, wenn ein Gas keine eigene Farbe hat. Sie sind geordnet: links die grösste Gefahr, rechts die kleinste.', b],
-      [z[0], feld(b, X(p.i))],
-      [`Die Schulter in ${REGEL[p.i].farbe} bedeutet: <b>${richtig('fg29', p)}</b>. Beispiel: ${REGEL[p.i].bsp}.`, feld(voll, X(p.i))],
-      [z[1], feld(voll, X(z[2]))],
+      [z[0], ring(b, ...X(p.i))],
+      [`Die Schulter in ${REGEL[p.i].farbe} bedeutet: <b>${richtig('fg29', p)}</b>. Beispiel: ${REGEL[p.i].bsp}.`, ring(voll, ...X(p.i))],
+      [z[1], ring(voll, ...X(z[2]))],
     ]);
   },
 };

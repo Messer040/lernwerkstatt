@@ -54,7 +54,7 @@ export const NAHT_SCHRITTE: SchrittMap = {
       [gegGes(`${l(`t = ${p.a} mm`)}; ${l(`b = ${fmt(p.s)} mm`)}; α = ${p.al}°; ${l(`L = ${p.L} mm`)}`, 'A in mm² und V_S in mm³'), b],
       ['Diese Form hat keine eigene Formel. Zerleg sie in Teile, die du kennst: zwei gleiche Dreiecke und in der Mitte ein Rechteck.', v()],
       [`Jede Flanke nimmt nur den halben Winkel: ${eq(`α : 2 = ${fmt(p.al / 2)}°`)}. Die Breite oben ist ${eq(`x = t · tan ${fmt(p.al / 2)}° = ${p.a} mm · ${tan2(p.al)} = ${fmt(x, 2)} mm`)}`, hebe(b, `${p.al}°`)],
-      [`Beide Dreiecke zusammen geben ein Rechteck x mal t: ${eq(`${p.a}² mm² · ${tan2(p.al)} = ${fmt(D, 2)} mm²`)}`, v(0)],
+      [`Beide Dreiecke zusammen geben ein Rechteck x mal t: ${eq(`t² · tan ${fmt(p.al / 2)}° = (${p.a} mm)² · ${tan2(p.al)} = ${fmt(D, 2)} mm²`)}`, v(0)],
       [`Das Rechteck kommt vom Spalt: ${eq(`t · b = ${p.a} mm · ${fmt(p.s)} mm = ${fmt(r, 2)} mm²`)}`, v(1)],
       [`a) Zusammenzählen: ${eq(`A = ${fmt(D, 2)} mm² + ${fmt(r, 2)} mm² = ${fmt(A, 2)} mm²`)}`, mitZeilen(v(0, 1), [`A = ${fmt(D, 2)} + ${fmt(r, 2)}`, `A = ${fmt(A, 2)} mm²`], R1)],
       [`b) Mal Länge: ${eq(`V_S = ${fmt(A, 2)} mm² · ${p.L} mm ≈ ${fmt(V)} mm³`)}. Rechne mit dem ungerundeten A weiter.`, mitZeilen(b, [`V_S = A · L ≈ ${fmt(V)} mm³`], R1)],
@@ -64,14 +64,14 @@ export const NAHT_SCHRITTE: SchrittMap = {
   fg16: (p) => {
     const L = R.lE(p.l), VE = R.vE(p.d, p.l), z = p.VS / VE, Z = R.aufrunden(z), b: Bild = () => B.elektrode({ d: fmt(p.d), l: `${p.l}` });
     return E([
-      [gegGes(`V_S = ${fmt(p.VS)} mm³; ${l(`d = ${fmt(p.d)} mm`)}; ${l(`ℓ = ${p.l} mm`)}`, 'ℓ_E in mm, V_E in mm³ und Anzahl Z'), b],
+      [gegGes(`V_S = ${fmt(p.VS)} mm³; ${l(`d = ${fmt(p.d)} mm`)}; ${l(`ℓ = ${p.l} mm`)}`, 'ℓ<sub>E</sub> in mm, V_E in mm³ und Anzahl Z'), b],
       ['Frag dich: Wie oft steckt eine Elektrode in der Naht? Dafür brauchst du zuerst, was eine einzige Elektrode wirklich liefert.', b],
-      [`a) Das Ende steckt in der Zange. Diese 30 mm kannst du nicht verschweissen. ${eq(`ℓ_E = ${p.l} mm − 30 mm = ${L} mm`)}`, hebe(b, '30', 'ℓ_E')],
+      [`a) Das Ende steckt in der Zange. Diese 30 mm kannst du nicht verschweissen. ${eq(`ℓ<sub>E</sub> = ${p.l} mm − 30 mm = ${L} mm`)}`, hebe(b, '30', 'ℓ_E')],
       ['b) Zum Schweissgut zählt der Kerndraht. Er ist ein Zylinder: Kreisfläche mal nutzbare Länge.', zylinder(`d = ${fmt(p.d)}`, `ℓ_E = ${L} mm`)],
       [`${eq(`V_E = π · (${fmt(p.d)} mm)² : 4 · ${L} mm = ${fmt(VE)} mm³`)}`, mitZeilen(zylinder(`d = ${fmt(p.d)}`, `ℓ_E = ${L} mm`), [`V_E = ${fmt(VE)} mm³`], R1)],
       [`c) Teile das Nahtvolumen durch das Volumen einer Elektrode: ${eq(`Z = ${fmt(p.VS)} mm³ : ${fmt(VE)} mm³ = ${fmt(z, 2)}`)}`, mitZeilen(b, [`Z = ${fmt(p.VS)} : ${fmt(VE)} = ${fmt(z, 2)}`])],
       [`Es gibt nur ganze Elektroden. Also immer aufrunden: <b>${Z} Stück</b>.`, mitZeilen(b, [`Z = ${fmt(z, 2)} → ${Z} Elektroden`], R1)],
-      [`Kontrolle: ${Z - 1} Stück geben ${fmt((Z - 1) * VE)} mm³, das ist zu wenig. ${Z} Stück geben ${fmt(Z * VE)} mm³. Das reicht für ${fmt(p.VS)} mm³.`, mitZeilen(b, [`${Z} Stück: ${fmt(Z * VE)} mm³ genügen`])],
+      [`Kontrolle: ${Z - 1} Stück geben ${fmt((Z - 1) * Math.round(VE))} mm³, das ist zu wenig. ${Z} Stück geben ${fmt(Z * Math.round(VE))} mm³. Das reicht für ${fmt(p.VS)} mm³.`, mitZeilen(b, [`${Z} Stück: ${fmt(Z * Math.round(VE))} mm³ genügen`])],
     ]);
   },
   fg17: (p) => {
@@ -94,7 +94,7 @@ export const NAHT_SCHRITTE: SchrittMap = {
       [`a) Mal Länge: ${eq(`V_S = ${fmt(A)} mm² · ${p.L} mm = ${fmt(V)} mm³`)}`, mitZeilen(b, [`V_S = ${fmt(A)} · ${p.L} = ${fmt(V)} mm³`], R1)],
       [`Die Dichte steht in g pro cm³. Also zuerst umrechnen. 1 cm³ sind 1000 mm³: ${eq(`${fmt(V)} mm³ : 1000 = ${fmt(V / 1000, 3)} cm³`)}`, mitZeilen(b, [`V_S = ${fmt(V / 1000, 3)} cm³`])],
       [`b) ${eq(`m = V · ρ = ${fmt(V / 1000, 3)} cm³ · 7,85 g/cm³ = ${fmt(m)} g`)}`, mitZeilen(b, [`m = ${fmt(V / 1000, 3)} · 7,85 = ${fmt(m)} g`], R1)],
-      [`Kontrolle: 1 cm³ Stahl wiegt knapp 8 g. ${fmt(V / 1000, 1)} cm³ wiegen also knapp ${fmt((V / 1000) * 8)} g. Das passt zu ${fmt(m)} g.`, b],
+      [`Kontrolle: 1 cm³ Stahl wiegt knapp 8 g. ${fmt(V / 1000, 3)} cm³ wiegen also knapp ${fmt((V / 1000) * 8)} g. Das passt zu ${fmt(m)} g.`, b],
     ]);
   },
   fg19: (p) => {
@@ -142,8 +142,8 @@ export const NAHT_SCHRITTE: SchrittMap = {
     const b: Bild = () => B.nahtQuer({ art: 'V', t: p.a, s: p.s, alpha: p.al, lab: { t: `${p.a}`, s: '2', alpha: '60°' } }), A = R.aV(p.a, 60, 2), VE = R.vE(4, 450), V = A * p.L, q = V / VE;
     const F: Record<number, { x: [string, Bild]; recht: string; nah: string }> = {
       2: { x: ['In Zeile 1 steht α/2. Lena hat in Zeile 2 aber tan 60° eingesetzt. Das ist der ganze Öffnungswinkel. Jede Flanke hat nur die Hälfte.', hebe(b, '60°')], recht: `Richtig: ${eq(`A = ${p.a}² · tan 30° + ${p.a} · 2 = ${fmt(A)} mm²`)}. Lenas Fläche ist viel zu gross.`, nah: 'Zeile 3 ist richtig: 450 mm − 30 mm = 420 mm. Zeile 4 rechnet mit dem falschen Volumen, rundet aber richtig auf.' },
-      3: { x: ['Lena rechnet mit 450 mm. So lang ist die ganze Elektrode. Ein Stummel von 30 mm bleibt aber in der Zange.', hebe(() => B.elektrode({ d: '4', l: '450' }), '30', 'ℓ_E')], recht: `Richtig: ${eq('ℓ_E = 450 mm − 30 mm = 420 mm')} und ${eq(`V_E = π · 4² : 4 · 420 = ${fmt(VE)} mm³`)}`, nah: 'Zeile 2 ist richtig: 30° ist die Hälfte von 60°. Zeile 4 rechnet mit dem falschen V_E weiter, rundet aber richtig auf.' },
-      4: { x: [`Lena hat ${fmt(q, 2)} auf ${Math.floor(q)} abgerundet. Dann fehlt am Schluss Schweissgut. Die Naht wird nicht fertig.`, zettel(z, 3)], recht: `Richtig: ${eq(`${fmt(q, 2)} → ${Math.ceil(q)} Elektroden`)}. ${Math.floor(q)} Stück geben nur ${fmt(Math.floor(q) * VE)} mm³ statt ${fmt(V)} mm³.`, nah: 'Zeile 2 ist richtig: 30° ist die Hälfte von 60°. Zeile 3 ist richtig: 450 mm − 30 mm = 420 mm.' },
+      3: { x: ['Lena rechnet mit 450 mm. So lang ist die ganze Elektrode. Ein Stummel von 30 mm bleibt aber in der Zange.', hebe(() => B.elektrode({ d: '4', l: '450' }), '30', 'ℓ_E')], recht: `Richtig: ${eq('ℓ<sub>E</sub> = 450 mm − 30 mm = 420 mm')} und ${eq(`V_E = π · 4² : 4 · 420 = ${fmt(VE)} mm³`)}`, nah: 'Zeile 2 ist richtig: 30° ist die Hälfte von 60°. Zeile 4 rechnet mit dem falschen V_E weiter, rundet aber richtig auf.' },
+      4: { x: [`Lena hat ${fmt(q, 2)} auf ${Math.floor(q)} abgerundet. Dann fehlt am Schluss Schweissgut. Die Naht wird nicht fertig.`, zettel(z, 3)], recht: `Richtig: ${eq(`${fmt(q, 2)} → ${Math.ceil(q)} Elektroden`)}. ${Math.floor(q)} Stück geben nur ${fmt(Math.floor(q) * Math.round(VE))} mm³ statt ${fmt(V)} mm³.`, nah: 'Zeile 2 ist richtig: 30° ist die Hälfte von 60°. Zeile 3 ist richtig: 450 mm − 30 mm = 420 mm.' },
     };
     const f = F[p.fz];
     return E([
@@ -162,7 +162,7 @@ export const NAHT_SCHRITTE: SchrittMap = {
       [`Zuerst die Fläche. Bei 90° ist sie einfach a mal a: ${eq(`${p.a} · ${p.a} = ${A} mm²`)}`, hebe(b, `a${p.a}`)],
       [`Trick: 1 mm² auf 1000 mm Länge sind 1000 mm³, also 1 cm³. Darum gibt jeder mm² genau 1 cm³ pro Meter. Hier also ${A} cm³.`, stab(`${A} mm²`, '1 m = 1000 mm', true)],
       [`a) ${eq(`m ≈ ${A} cm³ · 8 g/cm³ = ${m} g`)}. Das ist etwa ${m >= 1000 ? 'ein gutes Kilogramm' : `${fmt(m / 1000, 1)} kg`}.`, mitZeilen(stab(`${A} mm²`, '1 m = 1000 mm'), [`m ≈ ${A} · 8 = ${m} g`], R1)],
-      [`b) Die Tabelle nennt ${g} g, also ${g - m} g mehr. Gerechnet haben wir ein flaches Dreieck. Echt gilt: <b>${richtig('fg23', p, 1)}</b>. Die Wölbung kommt dazu.`, gewoelbt(true)],
+      [`b) Die Tabelle nennt ${g} g, also ${g - m} g mehr. Gerechnet haben wir ein flaches Dreieck. Der Grund: <b>${richtig('fg23', p, 1)}</b>. Die Wölbung kommt dazu.`, gewoelbt(true)],
       ['An der Dichte liegt es nicht. Genau hat Stahl 7,85 g/cm³. Damit wäre der gerechnete Wert sogar noch etwas kleiner.', mitZeilen(gewoelbt(), [`${A} · 7,85 = ${fmt(A * 7.85)} g, Tabelle ${g} g`])],
     ]);
   },

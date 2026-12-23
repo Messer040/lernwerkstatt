@@ -91,7 +91,7 @@ const gluehen = (gelb = false): Bild => bild(250, 'Spannungsarmglühen: Temperat
   box(s, 82, 70, 520, 26, gelb ? '#ffe98a' : '#fbdcc4', { stroke: 'none' });
   for (const [x, y] of [[614, 206], [80, 20]]) line(s, 80, 206, x, y, { 'stroke-width': 2 });
   pfad(s, 'M80,206 L200,82 H350 Q440,160 600,198', 'none', { stroke: C.V, 'stroke-width': 3.6 });
-  t(s, 90, 24, 'Temperatur'); t(s, 380, 62, '550 bis 650 °C', { fill: C.V }); tm(s, 275, 122, 'halten'); t(s, 450, 146, 'langsam abkühlen'); tm(s, 560, 234, 'Zeit');
+  t(s, 90, 24, 'Temperatur'); t(s, 380, 62, '550 bis 650 °C', { fill: C.V }); tm(s, 275, 122, 'halten'); t(s, 440, 126, 'langsam abkühlen'); tm(s, 560, 234, 'Zeit');
 });
 const stahlTab = (g: number[] = []): Bild => tab([6, 160, 400, 634], ['Stahl', 'Sorte', 'schweissen?'], [['S355J2', 'Baustahl', 'gewährleistet'], ['S185', 'Baustahl', 'nicht gewährleistet'], ['E335', 'Maschinenbaustahl', 'nein'], ['C60E', 'Vergütungsstahl', 'reisst leicht']], g);
 

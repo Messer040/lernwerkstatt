@@ -142,7 +142,7 @@ export const verfahren = (a: Press, gelb = false): Bild => bild(240, 'Prinzip de
     tm(s, 170, 56, 'dreht sich', { fill: C.V }); tm(s, 460, 56, 'steht still'); pf(s, 628, 118, 572, 118); tm(s, 590, 160, 'F', { fill: C.F, 'font-weight': 600 }); tm(s, 320, 204, 'Reibfläche wird teigig');
   } else if (a === 'ultra') {
     box(s, 130, 130, 380, 14, '#9fd3a8'); box(s, 130, 144, 380, 14, '#cfe9d6'); pfad(s, 'M280,30 H360 L336,130 H304 Z', '#9aa1a9'); s.append(el('ellipse', { cx: 320, cy: 144, rx: 16, ry: 6, fill: GLUT })); ring0(320, 144, 34, 24);
-    for (const d of [0, 14, 28]) s.append(el('path', { d: `M${372 + d},60 q14,24 0,48`, fill: 'none', stroke: C.V, 'stroke-width': 3 })); t(s, 424, 90, 'über 20 kHz', { fill: C.V }); t(s, 130, 190, 'zwei Kunststoffteile'); box(s, 260, 158, 120, 40, '#c7cbd1');
+    for (const d of [0, 14, 28]) s.append(el('path', { d: `M${372 + d},60 q14,24 0,48`, fill: 'none', stroke: C.V, 'stroke-width': 3 })); t(s, 424, 90, 'über 20 kHz', { fill: C.V }); t(s, 396, 188, 'zwei Teile aus Kunststoff'); box(s, 260, 158, 120, 40, '#c7cbd1');
   } else if (a === 'bolzen') {
     box(s, 110, 160, 420, 18); box(s, 300, 46, 40, 96, '#c7cbd1'); pfad(s, 'M300,142 H340 L320,156 Z', GLUT); for (let y = 54; y < 120; y += 9) line(s, 300, y, 340, y - 5);
     ring0(320, 150, 40, 24); pf(s, 380, 50, 380, 110); t(s, 394, 86, 'Bolzen eintauchen'); t(s, 380, 146, 'Lichtbogen', { fill: C.V }); t(s, 110, 206, 'Blech');
@@ -193,6 +193,10 @@ export const schrumpf = (x = false, gelb = false): Bild => bild(210, x ? 'Schrum
 });
 
 // ---------- Gas ----------
+/** Einzelne Flasche: gelber Ring um die Schulter, ohne das Wort daneben zu treffen. */
+export const schulterRing = (b: Bild): Bild => ring(b, 320, 74, 58, 34);
+/** Wort «Schulter» weglassen (neben dem Manometer ist zu wenig Platz). */
+export const ohneSchulter = (b: Bild): Bild => dazu(b, (s) => s.querySelectorAll('text').forEach((e) => { if (e.textContent === 'Schulter') e.remove(); }));
 export const GASREIHE: GasId[] = ['sauerstoff', 'acetylen', 'wasserstoff', 'argon', 'helium', 'arco2', 'co2', 'stickstoff'];
 /** Farbtafel der Flaschenschultern. gelb = Gase, um die es geht. */
 export const farbtafel = (...gelb: GasId[]): Bild => bild(4 * 42 + 16, 'Schulterfarben der Gasflaschen', (s) => GASREIHE.forEach((g, i) => {
