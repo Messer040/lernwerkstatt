@@ -122,7 +122,7 @@ export const GRUPPEN_SCHRITTE: SchrittMap = {
     const bild = (rahmen?: number[]) => () => B.stueckliste(z, { kreuz: p.kr, rahmen, kopf: p.kr === 1 ? 'Schwinggetriebe|310 100|Blatt 2 von 2' : 'Schwinggetriebe|310 200|Blatt 1 von 1' });
     return E([
       [gegGes(`Stückliste für 1 Getriebe, ${p.g} Getriebe bauen`, 'Eigenteile, Wälzlager, Ort der Stückliste'), bild()],
-      [`a) Eigenteile haben eine Sachnummer und keine Norm. Das sind <b>${e.length}</b> Positionen.`, bild(e.map((x) => x.pos))],
+      [`a) Eine Sachnummer haben alle Teile. Bei Eigenteilen steht in der Benennung keine Norm. Das sind <b>${e.length}</b> Positionen.`, bild(e.map((x) => x.pos))],
       [`b) Alle Zeilen mit «lager DIN» suchen und die Menge lesen: ${LG.map((x) => x.menge).join(' + ')} = ${l} Lager für ein Getriebe.`, bild(LG.map((x) => x.pos))],
       [`Für ${p.g} Getriebe: ${l} · ${p.g} = <b>${l * p.g} Stück</b>`, bild(LG.map((x) => x.pos))],
       [p.kr === 1 ? 'c) Das Kreuz steht bei «gleicher Nr.». Die Nummer 310 100 ist dieselbe wie bei der Zeichnung: <b>eigenes Blatt, gleiche Nummer</b>.' : 'c) Das Kreuz steht bei «anderer Nr.». Die Stückliste heisst 310 200, die Zeichnung 310 100: <b>eigenes Blatt, andere Nummer</b>.', hebe(bild(), /Zeichnungs-Nr/)],

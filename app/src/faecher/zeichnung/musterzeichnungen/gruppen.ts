@@ -36,7 +36,7 @@ export const RINGE: { kz: string; d: number; D: number; B: number; sw: number; s
 export const NADEL: [string, number, number][] = [['4904', 20, 25], ['4907', 35, 42], ['4908', 40, 48]];
 /** Riementrieb: Motordrehzahl, wirksame Durchmesser, Exzentrizität. */
 export const ANTRIEB: { n1: number; d1: number; d2: number; e: number }[] = [
-  { n1: 1440, d1: 50, d2: 100, e: 8 }, { n1: 1400, d1: 60, d2: 120, e: 6 }, { n1: 900, d1: 80, d2: 120, e: 5 }, { n1: 960, d1: 75, d2: 120, e: 9 }, { n1: 1450, d1: 60, d2: 100, e: 4 },
+  { n1: 1440, d1: 90, d2: 180, e: 8 }, { n1: 1400, d1: 100, d2: 200, e: 6 }, { n1: 900, d1: 100, d2: 150, e: 5 }, { n1: 960, d1: 100, d2: 160, e: 9 }, { n1: 1450, d1: 90, d2: 150, e: 4 },
 ];
 
 export const KURZ: Record<B.APos, [name: string, merk: string]> = {
@@ -122,7 +122,7 @@ const mzl4 = task({
   asks: (p) => {
     const [, h, a] = ACHSEN[p.i], max = 2 * (a - 26 - 10), [r, D] = groesstesNU(max);
     return [mm('a) h', h), mm('b) s', a - 66), mm('c) D höchstens', max),
-      wahl('d) Lager', p.o[0], r, NU2.filter(([n]) => n !== r).slice(0, 4).map(([n, x]) => [n, x > max ? `D = ${x} mm ist grösser als ${max} mm. Die Wand würde zu dünn.` : `${n} passt zwar, aber ${r} mit D = ${D} mm ist grösser und passt auch noch.`] as [string, string]).slice(0, 3))];
+      wahl('d) Lager', p.o[0], r, NU2.filter(([n]) => n !== r).sort((x, y) => Math.abs(x[1] - D) - Math.abs(y[1] - D)).slice(0, 3).map(([n, x]) => [n, x > max ? `D = ${x} mm ist grösser als ${max} mm. Die Wand würde zu dünn.` : `${n} passt zwar, aber ${r} mit D = ${D} mm ist grösser und passt auch noch.`] as [string, string]))];
   },
   fehler: (p) => { const [b, , a] = ACHSEN[p.i]; return [{ ask: 0, v: a - b, msg: 'Nicht einfach abziehen: a, b und h bilden ein rechtwinkliges Dreieck.' }, { ask: 1, v: a - 132, msg: 'Von der Achse aus zählt nur der halbe Aussendurchmesser jedes Lagers.' }, { ask: 2, v: a - 36, msg: 'Das ist der Radius. Gesucht ist der Durchmesser.' }]; },
   tipps: () => ['Pythagoras umstellen: h = √(a² − b²)', 'Auf der Linie zwischen den Achsen liegen: halbes D oben, Wand, halbes D unten.', 'c) Zuerst den Radius rechnen, dann verdoppeln.'],
@@ -214,7 +214,7 @@ const mzl9 = task<{ i: number; o: number[][] }>({
   title: 'Schnitt B-B: zwei Nadellager',
   gen: () => ({ i: pick([0, 1, 2]), o: reihen() }),
   draw: () => B.schnittBB({ stellen: true, masse: { d: '⌀?', F: '⌀?' } }),
-  text: (p) => { const [n, d, F] = NADEL[p.i]; return `Schnitt durch die Koppel: links der Gelenkbolzen, rechts der Zapfen der Exzenterwelle. Ein Lager heisst NA ${n}, das andere RNA ${n}.<br>Tabelle für NA ${n}: Bohrung des Innenrings d = ${d} mm, Durchmesser unter den Nadeln F = ${F} mm.`; },
+  text: (p) => { const [n, d, F] = NADEL[p.i]; return `Schnitt durch die Koppel: links der Gelenkbolzen, rechts der Zapfen der Exzenterwelle. Ein Lager heisst NA ${n}, das andere RNA ${n}.<br>Tabelle für NA ${n}: Bohrung des Innenrings d = ${d} mm, Durchmesser unter den Nadeln F = ${F} mm. Das Bild ist nicht massstäblich.`; },
   asks: (p) => { const [n, d, F] = NADEL[p.i]; return [
     wahl('a) Lager B ist', p.o[0], `RNA ${n}, ohne Innenring`, [[`RNA ${n}, ohne Aussenring`, 'Der Aussenring ist da: Er sitzt im Auge der Koppel.'], [`NA ${n}, mit Innenring`, 'Bei B liegen die Nadeln direkt auf dem Zapfen.'], [`NA ${n}, ohne Innenring`, 'NA hat einen Innenring. Ohne Innenring heisst es RNA.']]),
     mm('b) Durchmesser des Gelenkbolzens (bei A)', d), mm('c) Durchmesser des Zapfens (bei B)', F),
@@ -231,7 +231,7 @@ const mzl10 = task<{ i: number; o: number[][] }>({
   title: 'Vom Riemen zum Sieb (Prüfungsstil)',
   gen: () => ({ i: pick([0, 1, 2, 3, 4]), o: reihen() }),
   draw: (p) => { const a = ANTRIEB[p.i]; return B.schema({ d1: `⌀${a.d1}`, n1: `${fmt(a.n1)}/min`, d2: `⌀${a.d2}`, e: `e = ${a.e} mm`, endlagen: true, hub: '?' }); },
-  text: (p) => { const a = ANTRIEB[p.i]; return `geg.: Motordrehzahl n_1 = ${fmt(a.n1)}/min, wirksame Durchmesser d_1 = ${a.d1} mm (Motor) und d_2 = ${a.d2} mm (Riemenscheibe), Exzentrizität e = ${a.e} mm. Schlupf vernachlässigen.<br>ges.: a) Drehzahl n_2 der Exzenterwelle, b) Hin- und Herbewegungen des Siebarms pro Minute (1 Mal hin und her = 1), c) Unterschied zwischen grösstem und kleinstem Abstand Exzenterwelle – Hebelgelenk.`; },
+  text: (p) => { const a = ANTRIEB[p.i]; return `geg.: Motordrehzahl n_1 = ${fmt(a.n1)}/min, wirksame Durchmesser d_1 = ${a.d1} mm (Motor) und d_2 = ${a.d2} mm (Riemenscheibe), Exzentrizität e = ${a.e} mm. Schlupf vernachlässigen. Das Bild ist ein Schema und nicht massstäblich.<br>ges.: a) Drehzahl n_2 der Exzenterwelle, b) Hin- und Herbewegungen des Siebarms pro Minute (1 Mal hin und her = 1), c) Unterschied zwischen grösstem und kleinstem Abstand Exzenterwelle – Hebelgelenk.`; },
   asks: (p) => { const a = ANTRIEB[p.i], n2 = (a.n1 * a.d1) / a.d2; return [
     { k: 'a) n_2', unit: '1/min', v: n2, d: 0 }, { k: 'b) Bewegungen', unit: '1/min', v: n2, d: 0 }, mm('c) Unterschied', 2 * a.e),
     wahl('d) Reihenfolge der Bewegung ab der Riemenscheibe', p.o[0], 'Passfeder – Exzenterwelle – Koppel – Schwinghebel', [['Passfeder – Koppel – Exzenterwelle – Schwinghebel', 'Die Koppel sitzt auf dem Zapfen der Exzenterwelle. Sie kommt danach.'], ['Exzenterwelle – Passfeder – Schwinghebel – Koppel', 'Zuerst nimmt die Riemenscheibe über die Passfeder die Welle mit.'], ['Passfeder – Exzenterwelle – Schwinghebel – Koppel', 'Die Koppel verbindet Zapfen und Hebel. Sie liegt dazwischen.']]),
@@ -259,7 +259,7 @@ const mzl11 = task<{ i: number; g: number; kr: 1 | 2; o: number[][] }>({
       exaktNum({ k: `b) Wälzlager für ${p.g} Getriebe`, unit: 'Stück', v: l * p.g, d: 0 }),
       wahl('c) Wo steht diese Stückliste?', p.o[0], KREUZ[p.kr], KREUZ.filter((_, i) => i !== p.kr).map((t) => [t, 'Lies die drei Felder unten links und vergleiche die Zeichnungsnummer mit 310 100.'] as [string, string])),
       wahl('d) Warum zählt man von unten nach oben?', p.o[1], 'Oben lassen sich Positionen ergänzen.', [['Oben stehen die wichtigsten Positionen.', 'Die Eigenteile stehen unten, ab Position 1.'], ['Unten montiert man die ersten Teile.', 'Die Positionsnummern sind keine Montagereihenfolge.'], ['Unten stehen die schwersten Teile.', 'Die Masse spielt für die Reihenfolge keine Rolle.']]),
-      wahl('e) Für welche Position zeichnest du kein eigenes Blatt?', p.o[2], String(z.find((x) => x.norm)!.pos), z.filter((x) => !x.norm).slice(0, 3).map((x) => [String(x.pos), `${x.ben} ist ein Eigenteil mit Sachnummer. Es braucht eine Einzelteilzeichnung.`] as [string, string])),
+      wahl('e) Für welche Position zeichnest du kein eigenes Blatt?', p.o[2], String(z.find((x) => x.norm)!.pos), z.filter((x) => !x.norm).slice(0, 3).map((x) => [String(x.pos), `${x.ben} ist ein Eigenteil: keine Norm in der Benennung. Es braucht eine Einzelteilzeichnung.`] as [string, string])),
     ];
   },
   fehler: (p) => { const L = lagerImAuszug(p.i); return [{ ask: 1, v: L.length * p.g, msg: 'Achte auf die Spalte «Menge». Eine Position kann mehrere Stück haben.' }, { ask: 1, v: L.reduce((s, x) => s + x.menge, 0), msg: 'Das ist die Menge für ein Getriebe. Die Stückliste gilt immer für 1 Stück.' }]; },

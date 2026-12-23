@@ -14,7 +14,8 @@ export const ORANGE = '#e8890c';
 
 export interface Zeile { pos: number; menge: number; sach: string; ben: string; norm?: boolean }
 const eigen = (pos: number, sach: string, ben: string, menge = 1): Zeile => ({ pos, menge, sach, ben });
-const norm = (pos: number, ben: string, menge = 1): Zeile => ({ pos, menge, sach: '', ben, norm: true });
+/** Normteile haben wie in der Vorlage (NA 2022 S. 528) auch eine Sachnummer. */
+const norm = (pos: number, ben: string, menge = 1, gruppe = 100): Zeile => ({ pos, menge, sach: `700 ${gruppe + pos}`, ben, norm: true });
 export const LISTE: Zeile[] = [
   eigen(1, '310 101', 'Gehäuse'), eigen(2, '310 102', 'Gehäusedeckel'), eigen(3, '310 103', 'Lagerdeckel'),
   eigen(4, '310 104', 'Exzenterwelle'), eigen(5, '310 105', 'Koppel'), eigen(6, '310 106', 'Schwinghebel'),
@@ -249,7 +250,7 @@ function zeichneAA(f: Feld, a: number) {
   f.poly([[119, y - 3.3], [125, y - 3.3], [125, y + 3.3], [119, y + 3.3]]);
   f.poly([[125, y - 5.4], [131, y - 5.4], [131, y + 5.4], [125, y + 5.4]]);
   f.poly([[105, y - 3], [125, y - 3], [125, y + 3], [105, y + 3]]);
-  f.linie(105, y - 2.4, 119, y - 2.4, 1); f.linie(105, y + 2.4, 119, y + 2.4, 1);
+  f.linie(105, y - 2.4, 125, y - 2.4, 1); f.linie(105, y + 2.4, 125, y + 2.4, 1);
   f.poly([[125, y - 5], [131, y - 5], [131, y + 5], [125, y + 5]]);
   f.mitte(97, y, 134, y);
 
@@ -292,7 +293,7 @@ export function lagerungExzenter(o: { kraft?: 'l' | 'r'; nummern?: APos[]; weg?:
   ausschnitt(s, f.X(66) - 1, f.Y(a - 50), k * 67 + 2, k * 50)(() => zeichneAA(f, a));
   s.append(el('rect', { x: 20, y: f.Y(a) - 2.5, width: 600, height: 10, fill: '#fff' })); f.mitte(62, a, 138, a);
   const ORT: Partial<Record<APos, [number, number, number, number]>> = {
-    2: [30, 200, 73, a - 42.5], 3: [560, 60, 128, a - 40], 4: [30, 300, 69, a - 8], 11: [30, 120, 76, a - 37.5], 13: [370, 22, 113, a - 34.5],
+    2: [140, 22, 76, a - 45], 3: [560, 60, 128, a - 40], 4: [30, 300, 69, a - 8], 11: [30, 120, 76, a - 37.5], 13: [370, 22, 113, a - 34.5],
     16: [215, 22, 98.7, a - 35], 17: [600, 160, 117.8, a - 21.5], 20: [600, 215, 126.5, a - 21],
   };
   (o.nummern ?? []).forEach((n) => { const q = ORT[n]; if (q) pos(s, q[0], q[1], String(n), f.X(q[2]), f.Y(q[3])); });
@@ -377,6 +378,10 @@ export function vorderansicht(o: { bx?: number; hy?: number; schnitt?: boolean; 
     const r = 3.4 * k; s.append(el('path', { d: `M${X(gx) + r},${Y(gy)} A${r},${r} 0 1 1 ${X(gx)},${Y(gy) - r}`, fill: 'none', stroke: C.INK, 'stroke-width': 1 }));
   }
   for (const [gx, gy] of [[xl + 23, yo + 10], [xr - 23, yu - 9.5]]) kreis(s, X(gx), Y(gy), 3 * k, '#fff', 1.6);
+  // Mittellinien der Gewinde- und Stiftlöcher
+  for (const [gx, gy] of [[xl + 10, yo + 10], [xr - 10, yo + 10], [xl + 10, yu - 9.5], [xr - 10, yu - 9.5], [xl + 23, yo + 10], [xr - 23, yu - 9.5]]) {
+    line(s, X(gx - 5), Y(gy), X(gx + 5), Y(gy), { 'stroke-width': 1 }); line(s, X(gx), Y(gy - 5), X(gx), Y(gy + 5), { 'stroke-width': 1 });
+  }
   // Nabe im Gehäuse hinter dem Schwinghebel
   kreis(s, X(0), Y(0), 33 * k); kreis(s, X(0), Y(0), 26 * k);
   // 5 Koppel, 6 Schwinghebel, 7 Gelenkbolzen, 8 Schwingwelle, 4 Exzenterwelle (von hinten nach vorn)
@@ -408,8 +413,8 @@ export function vorderansicht(o: { bx?: number; hy?: number; schnitt?: boolean; 
     const a = Math.hypot(bx, hy), n: P = [(hy / a) * 30, (-bx / a) * 30];
     line(s, X(0), Y(0), X(n[0] * 1.1), Y(n[1] * 1.1), { stroke: C.L }); line(s, X(bx), Y(hy), X(bx + n[0] * 1.1), Y(hy + n[1] * 1.1), { stroke: C.L });
     line(s, X(n[0]), Y(n[1]), X(bx + n[0]), Y(hy + n[1]), { stroke: C.L, 'stroke-width': 2, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-    const mx = X(bx / 2 + n[0] * 1.35), my = Y(hy / 2 + n[1] * 1.35), g = (Math.atan2(hy, bx) * 180) / Math.PI;
-    s.append(el('rect', { x: mx - 40, y: my - 17, width: 80, height: 21, fill: '#fff', transform: `rotate(${g} ${mx} ${my})` }));
+    const mx = X(bx / 2 + n[0] * 1.35), my = Y(hy / 2 + n[1] * 1.35), g = (Math.atan2(hy, bx) * 180) / Math.PI, tb = o.masse.a.length * 9 + 4;
+    s.append(el('rect', { x: mx - tb / 2, y: my - 16, width: tb, height: 19, fill: '#fff', transform: `rotate(${g} ${mx} ${my})` }));
     txt(s, mx, my, o.masse.a, { 'text-anchor': 'middle', fill: C.L, 'font-size': 18, 'font-weight': 700, transform: `rotate(${g} ${mx} ${my})` });
   }
   s.querySelectorAll('text').forEach((t) => { if (Number(t.getAttribute('font-size')) < 18) t.setAttribute('font-size', '18'); });
@@ -587,7 +592,8 @@ export function stiftDetail(o: { text?: boolean; nummern?: boolean; masse?: bool
   f.poly([[11, 23.5], [26, 23.5], [26, 28.5], [11, 28.5], [9.5, 26]]);
   f.poly([[26, 22.7], [36, 22.7], [36, 29.3], [26, 29.3]]);
   f.poly([[16, 23], [36, 23], [36, 29], [16, 29]]);
-  f.linie(16, 23.5, 26, 23.5, 1); f.linie(16, 28.5, 26, 28.5, 1); f.linie(11, 23, 16, 23, 1); f.linie(11, 29, 16, 29, 1);
+  // M6×20 hat Gewinde bis fast zum Kopf. Gewindeende im Grundloch: breite Volllinie vor dem Bohrungsende.
+  f.linie(16, 23.5, 35.5, 23.5, 1); f.linie(16, 28.5, 35.5, 28.5, 1); f.linie(13, 23, 16, 23, 1); f.linie(13, 29, 16, 29, 1); f.linie(13, 23, 13, 29);
   f.poly([[36, 21], [42, 21], [42, 31], [36, 31]]);
   f.verdeckt(39, 23.5, 42, 23.5); f.verdeckt(39, 28.5, 42, 28.5); f.verdeckt(39, 23.5, 39, 28.5);
   f.mitte(7, 26, 46, 26);
@@ -604,8 +610,8 @@ export function stiftDetail(o: { text?: boolean; nummern?: boolean; masse?: bool
 // ================================================================= Laufrolle komplett: Explosionsdarstellung mit Stückliste
 
 export const ROLLE: Zeile[] = [
-  eigen(1, '420 11', 'Rollenachse'), eigen(2, '420 12', 'Laufrolle'), eigen(3, '420 13', 'Distanzhülse'), eigen(4, '420 14', 'Abdeckkappe'),
-  norm(5, 'Rillenkugellager DIN 625-6004', 2), norm(6, 'Si-Ring DIN 471-20×1,2'), norm(7, 'Si-Ring DIN 472-42×1,75'), norm(8, 'Scheibe ISO 7089-16-200 HV'), norm(9, 'Sechskantmutter ISO 4032-M16-8'),
+  eigen(1, '420 101', 'Rollenachse'), eigen(2, '420 102', 'Laufrolle'), eigen(3, '420 103', 'Distanzhülse'), eigen(4, '420 104', 'Abdeckkappe'),
+  norm(5, 'Rillenkugellager DIN 625-6004', 2, 200), norm(6, 'Si-Ring DIN 471-20×1,2', 1, 200), norm(7, 'Si-Ring DIN 472-42×1,75', 1, 200), norm(8, 'Scheibe ISO 7089-16-200 HV', 1, 200), norm(9, 'Sechskantmutter ISO 4032-M16-8', 1, 200),
 ];
 export type RTeil = 'mutter' | 'scheibe' | 'achse' | 'lager' | 'huelse' | 'ringW' | 'rolle' | 'ringB' | 'kappe';
 export const RTEIL: Record<RTeil, { pos: number; name: string; merk: string }> = {
@@ -622,8 +628,8 @@ export const RTEIL: Record<RTeil, { pos: number; name: string; merk: string }> =
 export const RTEILE = Object.keys(RTEIL) as RTeil[];
 /** Ort der Nummer und Punkt auf dem Teil. */
 export const RORT: Record<RTeil, [number, number, number, number]> = {
-  mutter: [36, 60, 40, 118], scheibe: [82, 218, 80, 146], achse: [150, 60, 158, 122], lager: [234, 218, 236, 152], huelse: [290, 60, 292, 116],
-  ringW: [384, 60, 382, 110], rolle: [470, 24, 462, 95], ringB: [544, 218, 545, 161.5], kappe: [612, 60, 595, 110],
+  mutter: [36, 60, 40, 118], scheibe: [82, 218, 80, 146], achse: [150, 60, 158, 122], lager: [348, 218, 350, 152], huelse: [403, 60, 405, 116],
+  ringW: [542, 60, 540, 110], rolle: [278, 24, 270, 95], ringB: [495, 218, 495, 161.5], kappe: [612, 60, 595, 110],
 };
 
 /** Explosionsdarstellung der Laufrolle. texte: Beschriftung je Teil (Nummer oder Buchstabe). liste: Stückliste darunter. */
@@ -643,15 +649,15 @@ export function laufrolle(o: { texte?: Partial<Record<RTeil, string>>; liste?: b
   zyl(76, 4, 20); ell(80, 10);
   // Rollenachse: Gewinde, Bund, Schaft mit Nut
   zyl(106, 26, 10); for (let x = 111; x < 131; x += 4) s.append(el('path', { d: `M${x},${cy - 10} A3,10 0 0 1 ${x},${cy + 10}`, fill: 'none', stroke: C.INK, 'stroke-width': 0.9 }));
-  zyl(134, 9, 19); zyl(143, 60, 12); for (const x of [194, 198]) s.append(el('path', { d: `M${x},${cy - 12} A3.6,12 0 0 1 ${x},${cy + 12}`, fill: 'none', stroke: C.INK, 'stroke-width': 1.4 }));
+  zyl(134, 9, 16); zyl(143, 60, 12); for (const x of [194, 198]) s.append(el('path', { d: `M${x},${cy - 12} A3.6,12 0 0 1 ${x},${cy + 12}`, fill: 'none', stroke: C.INK, 'stroke-width': 1.4 }));
   // zwei Rillenkugellager
-  for (const x of [226, 336]) {
+  for (const x of [340, 442]) {
     zyl(x, 12, 27); ell(x + 12, 21, '#fff', 1.4); ell(x + 12, 16.5, '#f7f9fb', 1.4);
     for (let i = 0; i < 8; i++) { const w = (i * Math.PI) / 4 + 0.2; kreis(s, x + 12 + 18.8 * q * Math.cos(w), cy + 18.8 * Math.sin(w), 2.4, '#fff', 1.1); }
     ell(x + 12, 12.5, '#fff', 1.6);
   }
   // Distanzhülse
-  zyl(274, 36, 16); ell(310, 12.5);
+  zyl(385, 36, 16); ell(421, 12.5);
   // Sicherungsringe: offener Ring, Augen aussen (Welle) oder innen (Bohrung)
   const ring = (x: number, r: number, b: number, aussen: boolean) => {
     const P2 = (rr: number, w: number): P => [x + rr * 0.42 * Math.sin(w), cy - rr * Math.cos(w)];
@@ -659,17 +665,18 @@ export function laufrolle(o: { texte?: Partial<Record<RTeil, string>>; liste?: b
     pfad(s, `M${a} A${r * 0.42},${r} 0 1 1 ${c} L${c2} A${(r - b) * 0.42},${r - b} 0 1 0 ${a2} Z`, '#8d99a6', 1.4);
     for (const w of [0.3, -0.3]) { const z = P2(aussen ? r + 1.5 : r - b - 1.5, w); kreis(s, z[0], z[1], 3.8, '#8d99a6', 1.4); kreis(s, z[0], z[1], 1.4, '#fff', 0.8); }
   };
-  ring(382, 17, 4.5, true);
+  // Reihenfolge wie bei der Montage: Lager, Hülse und Ring 7 von rechts in die Laufrolle, Achse von links, Ring 6 und Kappe zuletzt
+  ring(495, 32, 5, false);
+  ring(540, 17, 4.5, true);
   // Laufrolle mit zwei Borden
-  zyl(424, 7, 58); zyl(431, 58, 48); zyl(489, 7, 58); ell(496, 29, '#d5dce4'); s.append(el('path', { d: `M${496 - 3},${cy - 28} A8,28 0 0 0 ${496 - 3},${cy + 28}`, fill: 'none', stroke: C.INK, 'stroke-width': 1 }));
-  ring(545, 32, 5, false);
+  zyl(232, 7, 58); zyl(239, 58, 48); zyl(297, 7, 58); ell(304, 29, '#d5dce4'); s.append(el('path', { d: `M${304 - 3},${cy - 28} A8,28 0 0 0 ${304 - 3},${cy + 28}`, fill: 'none', stroke: C.INK, 'stroke-width': 1 }));
   // Abdeckkappe
   zyl(588, 11, 30); ell(599, 22, 'none', 1);
   if (o.liste !== false) stueckliste(ROLLE, { s, y0: 248, rahmen: o.rahmen });
   for (const t of RTEILE) {
     if (!o.texte?.[t]) continue;
     const [x, y, zx, zy] = RORT[t]; pos(s, x, y, o.texte[t]!, zx, zy, o.farbe ?? C.L);
-    if (t === 'lager') { line(s, x + 15, y - 5, 345, 152); s.append(el('circle', { cx: 345, cy: 152, r: 3, fill: C.INK })); }
+    if (t === 'lager') { line(s, x + 15, y - 5, 452, 152); s.append(el('circle', { cx: 452, cy: 152, r: 3, fill: C.INK })); }
     if (o.hebe?.includes(t)) s.append(el('circle', { cx: x, cy: y, r: 19, fill: 'none', stroke: ORANGE, 'stroke-width': 3 }));
   }
   return s;
