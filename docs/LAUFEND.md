@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| Bild-Erklärungen Etappe 3: Maschinentechnik (Machine World Kap. 1–4) und Zeichnung `ansichten`, `grundlagen`, `geometrie` | LW Bild-Erklärungen Etappe 3 | je nur `erklaerung.ts` (neu) in `maschinen/*` und `zeichnung/{ansichten,grundlagen,darstellende-geometrie}`, kurz `faecher/schritte.ts` | 23.12. 11:38 | – | Pakete verteilen, Agenten starten |
+| Bild-Erklärungen Etappe 3: Maschinentechnik (Machine World Kap. 1–4) und Zeichnung `ansichten`, `grundlagen`, `geometrie` | LW Bild-Erklärungen Etappe 3 | je nur `erklaerung.ts` (neu) in `maschinen/*` und `zeichnung/{ansichten,grundlagen,darstellende-geometrie}`, kurz `faecher/schritte.ts` | 23.12. 11:38 | 23.12. 12:47: 4 von 13 Paketen gebaut und in Kontrolle (zahnrad, grundlagen, fuegen, pressverband/daempfung/fall-aufgaben), 9 im Bau; Arbeit auf Zweigen e3-* im Container | Kontrollen abwarten, zusammenführen, testen, auf main |
 | Abwechslung Runde 2 (Elektro und übrige Rechenkapitel) | LW Abwechslung Runde 2 fertig (8 Agenten) | `elektro/`, `mathe/`, `physik/`, `maschinen/`, `werkstoff/`, `fertigung/`, `steuerung/`, `zeichnung/` (ohne GPS): je nur `abwechslung.ts` + Einbindung | 22.12. 14:13, übernommen 23.12. 11:41 von «LW Abwechslung Runde 2» | 23.12. 11:41: Zweig `claude/charming-cannon-qjaicv` übernommen (13 Pakete, 1 kontrolliert), Arbeit auf Zweig `claude/gifted-shannon-k6fgko`. `erklaerung.ts` gehört dem Chat Etappe 3 | main einmischen, Pakete fertig machen und kontrollieren, dann paketweise auf `main` |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
