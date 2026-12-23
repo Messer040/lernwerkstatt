@@ -52,7 +52,7 @@ export function keilKrafteck(be: number, o: { F: string; FN: string }) {
 /** Maschinengehäuse an zwei Ringschrauben, Stränge unter w Grad zur Senkrechten. */
 export function gehaeuse(w: number, o: { FG: string; FS: string }) {
   const s = blatt(440, 'Gehäuse an zwei Ringschrauben');
-  const x = 320, yR = 236, h = 150, b = h * Math.tan(rad(w)), yH = yR - h;
+  const x = 320, yR = 236, h = 150, b = (h - 10) * Math.tan(rad(w)), yH = yR - h;
   s.append(el('path', { d: `M${x},${yH - 40} v14 a13,13 0 1 0 13,13`, fill: 'none', stroke: C.INK, 'stroke-width': 5 }));
   line(s, x, 26, x, yH - 40, { stroke: '#444', 'stroke-width': 2.2 });
   line(s, x, yH, x, yR - 10, GR);

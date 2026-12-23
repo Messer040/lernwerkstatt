@@ -86,9 +86,9 @@ export function pedal(p: { l1: number; l2: number; l3: number }) {
   kraft(s, x + 110, y(p.l1) - 8, x + 9, y(p.l1) - 8, 'F Fuss', x + 116, y(p.l1), T);
   kraft(s, x + 8, y(p.l3), x + 150, y(p.l3), 'F Zugstange', x + 162, y(p.l3) + 7, T);
   kraft(s, x + 8, y(p.l2), x + 76, y(p.l2), 'F Feder', x + 88, y(p.l2) + 7, T);
-  massV(s, y0, y(p.l3), x - 60, `l_3 = ${p.l3}`, x - 8);
-  massV(s, y0, y(p.l2), x - 130, `l_2 = ${p.l2}`, x - 8);
-  massV(s, y0, y(p.l1), x - 200, `l_1 = ${p.l1}`, x - 8);
+  massV(s, y0, y(p.l3), x - 60, 'l_3', x - 8);
+  massV(s, y0, y(p.l2), x - 130, 'l_2', x - 8);
+  massV(s, y0, y(p.l1), x - 200, 'l_1', x - 8);
   line(s, x, y0, x - 8, y0);
   return s;
 }

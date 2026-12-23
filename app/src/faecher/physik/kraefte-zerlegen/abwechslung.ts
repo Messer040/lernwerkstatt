@@ -68,13 +68,15 @@ const Z32: Task = task<P32>({
 });
 
 // ---------- z33: Gehäuse an zwei Ringschrauben, Tragfähigkeit aus dem Tabellenbuch ----------
-// TB S. 228, Ringschrauben DIN 580, C15E: Tragfähigkeit in t, unter 45° (zweisträngig).
+// TB S. 228, Ringschrauben DIN 580, C15E: Tragfähigkeit in t, unter 45° zur Senkrechten (zweisträngig).
+// Der Wert gilt je Ringschraube, nicht für das Paar. Das TB sagt das nicht ausdrücklich, Herstellertabellen nach DIN 580 schon (M20: 1200 kg senkrecht, 860 kg bis 45°).
+// Kontrolle: 0,86 t : cos 45° = 1,2 t im Seil, gleich viel wie senkrecht.
 const RING: [string, number][] = [['M12', 0.24], ['M16', 0.5], ['M20', 0.86], ['M24', 1.29], ['M30', 2.3], ['M36', 3.3]];
 type P33 = { m: number; i: number; o: number[][] };
 const Z33: Task = task<P33>({
   id: 'z33', karte: 'symmetrisch', stufe: 2, familie: 'kette', title: 'Gehäuse am Kran: Welche Ringschraube reicht?', src: 'Kreativ · Tragfähigkeit nach Tabellenbuch S. 228 (Ringschrauben)',
   gen: erst<P33>({ m: 1500, i: 2, o: ord(4) }, () => { const [m, i] = pick([[800, 1], [900, 1], [1400, 2], [1500, 2], [2200, 3], [2400, 3], [4000, 4], [4300, 4]]); return { m, i, o: ord(4) }; }),
-  text: (p) => `Ein Maschinengehäuse mit m = ${fmt(p.m / 1000, 1)} t wird mit dem Kran gehoben. Oben sind zwei gleiche Ringschrauben eingeschraubt, der Schwerpunkt liegt genau in der Mitte. Von jeder Ringschraube geht ein Seil zum Haken, 45° zur Senkrechten geneigt. g = 9,81 m/s². Mach zuerst eine Skizze. a) Zugkraft in einem Seil? b) Such im Tabellenbuch die Ringschrauben und dort die Tragfähigkeit «unter 45°». Der Wert gilt hier für den Lastanteil einer Ringschraube (m : 2). Welches ist das kleinste Gewinde, das reicht? c) Welche Tragfähigkeit steht dort? d) Jemand hängt kürzere Seile ein. Jetzt sind sie 60° zur Senkrechten geneigt. Um wie viel Prozent steigt die Seilkraft?`,
+  text: (p) => `Ein Maschinengehäuse mit m = ${fmt(p.m / 1000, 1)} t wird mit dem Kran gehoben. Oben sind zwei gleiche Ringschrauben eingeschraubt, der Schwerpunkt liegt genau in der Mitte. Von jeder Ringschraube geht ein Seil zum Haken, 45° zur Senkrechten geneigt. g = 9,81 m/s². Mach zuerst eine Skizze. a) Zugkraft in einem Seil? b) Such im Tabellenbuch die Ringschrauben und dort die Tragfähigkeit «unter 45°». Dieser Wert gilt für jede Ringschraube einzeln, nicht für beide zusammen. Vergleiche ihn mit dem Lastanteil einer Ringschraube (m : 2). Welches ist das kleinste Gewinde, das reicht? c) Welche Tragfähigkeit steht dort? d) Jemand hängt kürzere Seile ein. Jetzt sind sie 60° zur Senkrechten geneigt. Um wie viel Prozent steigt die Seilkraft?`,
   asks: (p) => {
     const F = (p.m * g) / 1000 / 2 / Math.cos(rad(45)), nr = [p.i - 1, p.i + 1, p.i === 1 ? 3 : p.i - 2];
     return [
@@ -105,7 +107,7 @@ const Z33: Task = task<P33>({
       `Formel ohne Zahlen: ${eq(f('F_S') + ' = ' + f('F_G') + ' : (2 · cos 45°)')}`,
       `a) ${eq(f('F_G') + ` = ${fmt(p.m, 0)} kg · 9,81 m/s² = ${fmt(G, 2)} kN`)}, ${eq(f('F_S') + ` = ${fmt(G, 2)} kN : (2 · 0,707) = ` + f(`<b>${fmt(F, 2)} kN</b>`))}`,
       `b) Lastanteil pro Ringschraube: ${eq(`${fmt(p.m / 1000, 1)} t : 2 = ${fmt(p.m / 2000, 2)} t`)}. ${RING[p.i - 1][0]} trägt unter 45° nur ${fmt(RING[p.i - 1][1], 2)} t. Es braucht <b>${RING[p.i][0]}</b>.`,
-      `c) Tabellenbuch, unter 45°: <b>${fmt(RING[p.i][1], 2)} t</b>`,
+      `c) Tabellenbuch, unter 45°: <b>${fmt(RING[p.i][1], 2)} t</b> pro Ringschraube. Beide zusammen tragen so 2 · ${fmt(RING[p.i][1], 2)} t = ${fmt(2 * RING[p.i][1], 2)} t.`,
       `d) Neu: ${eq(f('F_S') + ` = ${fmt(G, 2)} kN : (2 · cos 60°) = ${fmt(F2, 2)} kN`)}. Das sind <b>${fmt((F2 / F - 1) * 100, 1)} %</b> mehr.`,
       'Warnung: Für 60° gibt es im Tabellenbuch keinen Wert. So flach darf man mit Ringschrauben nicht anschlagen.',
     ];
@@ -208,7 +210,7 @@ const Z35: Task = task<P35>({
       `b) Mittelwert der vier anderen: ${eq(f('F_G') + ' = ' + f(`<b>${fmt(w.G, 1)} N</b>`))}`,
       `c) ${eq(f('F_H') + ` = ${fmt(w.G, 1)} N · sin ${WI[p.z]}° = ` + f(`<b>${fmt(w.G * Math.sin(rad(WI[p.z])), 1)} N</b>`))}`,
       `d) ${eq(f('F_N') + ` = ${fmt(w.G, 1)} N · cos 50° = ` + f(`<b>${fmt(w.G * Math.cos(rad(50)), 1)} N</b>`))}`,
-      'Kopfkontrolle: Bei 30° ist sin α = 0,5. Dort zeigt die Federwaage genau die halbe Gewichtskraft.',
+      'Kopfkontrolle: Bei 30° ist sin α = 0,5. Dort muss die Federwaage etwa die halbe Gewichtskraft zeigen.',
     ];
   },
 });

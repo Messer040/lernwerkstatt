@@ -88,7 +88,7 @@ const W15: Task = task<P15>({
     const w = w15(p);
     return [
       { ask: 1, v: w.m, msg: 'Das ist die Masse in kg. Für die Gewichtskraft noch mal g.' },
-      { ask: 1, v: w.G * 1000, msg: 'Einheiten: Rechne die Masse in dm. 100 mm sind 1 dm.' },
+      { ask: 1, v: w.G * 1000, msg: 'Einheiten: Rechne Breite, Höhe und Dicke in dm um. 100 mm sind 1 dm.' },
       { ask: 2, v: 2 * w.H, msg: 'Der Hebelarm von F_G ist die halbe Breite. Der Schwerpunkt liegt in der Mitte.' },
       { ask: 2, v: (w.G * p.b) / 2 / p.h, msg: 'Der andere Hebelarm ist der Abstand der Bänder, nicht die Höhe der Klappe.' },
       { ask: 3, v: w.G, msg: 'Das ist nur der senkrechte Teil. Unten drückt die Klappe auch waagrecht gegen die Wand.' },
@@ -96,7 +96,7 @@ const W15: Task = task<P15>({
     ];
   },
   tipps: () => [
-    'm = ρ · V. Rechne die Masse der Platte in dm um, dann passt die Einheit kg/dm³.',
+    'm = ρ · V. Rechne Breite, Höhe und Dicke in dm um, dann passt die Einheit kg/dm³.',
     'Drehpunkt ins untere Band legen: F_G dreht mit dem Hebelarm b : 2, F_O hält mit dem Abstand der Bänder dagegen.',
     'Waagrecht: Unten wirkt gleich viel wie oben, nur umgekehrt. Senkrecht: F_G. Beide mit Pythagoras zusammensetzen.',
   ],
@@ -127,8 +127,8 @@ const W16: Task = task<P16>({
     }
   }),
   draw: (p) => B.schraubK(p),
-  loesungsbild: (p) => B.schraubK(p, { S: `F_S = ${fmt((p.F * p.a) / p.h, 0)} N` }),
-  text: (p) => `Ein Wandwinkel wird oben mit <b>zwei</b> Schrauben in Dübeln befestigt und liegt unten an der Wand an. Er trägt ${f(`F = ${p.F} N`)}. Jeder Dübel wird aus der Wand gezogen (Zug) und quer belastet (Querkraft). Beide Schrauben tragen gleich viel, die ganze Last F wirkt als Querkraft auf die Dübel.${tab(['Dübel', 'Zug zulässig', 'Querkraft zulässig'], DU.map((d) => [d[0], `${d[1]} N`, `${d[2]} N`]))}(Musterwerte für diese Aufgabe, kein echtes Datenblatt. Prüfe Zug und Querkraft einzeln.) a) Zugkraft pro Dübel? b) Querkraft pro Dübel? c) Welcher Dübel ist der kleinste, der beides aushält? d) Wie gross darf F mit diesem Dübel höchstens werden?`,
+  loesungsbild: (p) => B.schraubK(p, { S: `${fmt((p.F * p.a) / p.h, 0)} N` }),
+  text: (p) => `Ein Wandwinkel wird oben mit <b>zwei</b> Schrauben in Dübeln befestigt und liegt unten an der Wand an. Er trägt ${f(`F = ${p.F} N`)}. Jeder Dübel wird aus der Wand gezogen (Zug) und quer belastet (Querkraft). Beide Schrauben tragen gleich viel, die ganze Last F wirkt als Querkraft auf die Dübel.${tab(['Dübel', 'Zug zulässig', 'quer zulässig'], DU.map((d) => [d[0], `${d[1]} N`, `${d[2]} N`]))}(Musterwerte für diese Aufgabe, kein echtes Datenblatt. Prüfe Zug und Querkraft einzeln.) a) Zugkraft pro Dübel? b) Querkraft pro Dübel? c) Welcher Dübel ist der kleinste, der beides aushält? d) Wie gross darf F mit diesem Dübel höchstens werden?`,
   asks: (p) => {
     const w = w16(p), d = DU[p.i];
     return [

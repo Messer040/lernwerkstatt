@@ -11,16 +11,16 @@ export function traverse(o: { FS: string; FT: string; FG: string }) {
   const x = 320;
   seil(s, x, 70, x, 96);
   s.append(el('path', { d: `M${x},96 v14 a13,13 0 1 0 13,13`, fill: 'none', stroke: C.INK, 'stroke-width': 5 }));
-  seil(s, x, 136, 190, 176); seil(s, x, 136, 450, 176);
+  seil(s, x, 136, 160, 172); seil(s, x, 136, 480, 172);
   stab(s, 150, 180, 490, 180, 16);
   txt(s, 502, 187, 'Traverse', T);
-  seil(s, 200, 188, 200, 250); seil(s, 440, 188, 440, 250);
+  seil(s, 160, 188, 160, 250); seil(s, 480, 188, 480, 250);
   // Zwei I-Träger hintereinander: Seitenansicht mit Flanschkanten
   s.append(el('rect', { x: 60, y: 250, width: 520, height: 44, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   line(s, 60, 256, 580, 256, { stroke: C.STAHLRAND, 'stroke-width': LB.breit });
   line(s, 60, 288, 580, 288, { stroke: C.STAHLRAND, 'stroke-width': LB.breit });
   kraft(s, x, 72, x, 14, o.FS, x + 14, 34, T);
-  kraft(s, 250, 180, 250, 236, o.FT, 262, 232, T);
+  kraft(s, x, 180, x, 238, o.FT, x + 14, 232, T);
   kraft(s, x, 272, x, 372, o.FG, x + 14, 364, T);
   return s;
 }

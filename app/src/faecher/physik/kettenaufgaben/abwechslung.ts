@@ -158,11 +158,11 @@ const KE18: Task = task<P18>({
   loesung: (p) => {
     const w = w18(p), M = (200 * g * p.dT) / 2000;
     return [
-      `Formel ohne Zahlen: ${eq(f('F_H') + ' = ' + f('F_G') + ' · ' + l('d') + ' : (2 · i · ' + l('l_K') + ')')} und ${eq('η = ' + f('F_H,ohne') + ' : ' + f('F_H,gemessen'))}`,
+      `Formel ohne Zahlen: ${eq(f('F_H') + ' = ' + f('F_G') + ' · ' + l('d') + ' : (2 · i · ' + l('l_K') + ')')} und ${eq('η = ' + f('F_H') + ' ohne Reibung : ' + f('F_H') + ' gemessen')}`,
       `a) ${eq(f('F_G') + ` = 200 kg · 9,81 m/s² = ${fmt(200 * g, 0)} N`)}, ${eq(m('M') + ` = ${fmt(200 * g, 0)} N · ${fmt(p.dT / 2000, 3)} m = ` + m(`<b>${fmt(M, 1)} N·m</b>`))}`,
       `b) ${eq(m('M_Kurbel') + ` = ${fmt(M, 1)} N·m : ${p.i} = ${fmt(M / p.i, 2)} N·m`)}, ${eq(f('F_H') + ` = ${fmt(M / p.i, 2)} N·m : ${fmt(p.lK / 1000)} m = ` + f(`<b>${fmt(w.id[3], 1)} N</b>`))}`,
       `c) ${eq(`η = ${fmt(w.id[3], 1)} N : ${fmt(w.F[3], 1)} N = <b>${fmt(w.eta[3] * 100, 0)} %</b>`)}`,
-      tab(['m in kg', 'F_H ohne Reibung', 'gemessen', 'η'], MA.map((x, j) => [String(x), `${fmt(w.id[j], 1)} N`, `${fmt(w.F[j], 1)} N`, j === p.z ? `<b>${fmt(w.eta[j] * 100, 0)} %</b>` : `${fmt(w.eta[j] * 100, 0)} %`])),
+      tab(['Last', 'F_H ohne Reibung', 'η'], MA.map((x, j) => [`${x} kg`, `${fmt(w.id[j], 1)} N`, j === p.z ? `<b>${fmt(w.eta[j] * 100, 0)} %</b>` : `${fmt(w.eta[j] * 100, 0)} %`])),
       `d) Bei <b>${MA[p.z]} kg</b> wäre η grösser als 100 %. Das gibt es nicht: Diese Ablesung ist falsch.`,
       'Bei den guten Messungen steigt η mit der Last. Die Reibung ohne Last ist fast fest und fällt bei grosser Last weniger ins Gewicht.',
     ];
