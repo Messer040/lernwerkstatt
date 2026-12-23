@@ -3,7 +3,7 @@
 import { C, blatt, el, line, ref, txt } from '../../../core/draw/svg';
 import { dazu, type Bild } from '../../../core/schritte';
 import { bild, feld, ring, wort, zahl, type S } from '../bemassung/erklaerung-bilder';
-import { linie, linienTafel } from '../grundlagen/bilder';
+import { linienTafel } from '../grundlagen/bilder';
 import type { LinieId } from '../grundlagen/daten';
 import { anordnung, buchstabe, sinnbild } from './bilder';
 import { LAGE, type AnsichtId } from './daten';
@@ -65,15 +65,19 @@ const blauText = (s: S, t: string) => {
   return { x: Number(e.getAttribute('x')), y: Number(e.getAttribute('y')) };
 };
 /** Grüner Haken oder rotes Kreuz neben dem blauen Buchstaben A–D. */
-export const marke = (b: Bild, t: string, gut: boolean, dx = 28): Bild => dazu(b, (s) => {
-  const p = blauText(s, t), x = p.x + dx, y = p.y - 7;
+export const marke = (b: Bild, t: string, gut: boolean, dx = 28, dy = 0): Bild => dazu(b, (s) => {
+  const p = blauText(s, t), x = p.x + dx, y = p.y - 7 + dy;
   s.append(el('path', {
     d: gut ? `M${x - 11},${y} L${x - 4},${y + 9} L${x + 12},${y - 10}` : `M${x - 9},${y - 9} L${x + 9},${y + 9} M${x + 9},${y - 9} L${x - 9},${y + 9}`,
     fill: 'none', stroke: gut ? C.M : ROT, 'stroke-width': 5, 'stroke-linecap': 'round',
   }));
 });
 /** Gewählte Linienarten untereinander, eine hervorgehoben. */
-export const linien = (ids: LinieId[], hervor?: LinieId): Bild => () => linienTafel({ ids, hervor });
+export const linien = (ids: LinieId[], hervor?: LinieId): Bild => () => {
+  const s = linienTafel({ ids, hervor });
+  s.querySelectorAll('text').forEach((t) => t.setAttribute('font-size', '19'));
+  return s;
+};
 export const strecke = (s: S, x1: number, y1: number, x2: number, y2: number, o: Record<string, string | number> = GELB) => line(s, x1, y1, x2, y2, o);
 
 // ================================================================= Körper im Raum
@@ -241,6 +245,14 @@ export const teilGross = (t: Drehteil, art: DArt, o: { fehler?: DFehler | null; 
   for (const [x, y, r] of o.ringe ?? []) ring(() => s, x0 + x * m, ya - y * m, r ?? 24)();
   return s;
 };
-export { linie };
 /** Name, Buchstabe der falschen Bilder usw.: kleine Helfer für die Texte. */
 export const ABC = 'ABCD';
+/** Drehteil: Stelle eines Zeichenfehlers [x, y] in mm (geschnittene Hälfte unten). */
+export const fehlerOrt = (t: Drehteil, f: DFehler): [number, number, number?][] => {
+  const I = t.innen!, [l1, d1] = I[0], d2 = I[1][1], L = laenge(t), RL = t.aussen[t.aussen.length - 1][1] / 2;
+  if (f === 'verdeckt') return [[l1, Math.max(d1, d2) / 2 - 2, 34]];
+  if (f === 'umlaufFehlt') return [[l1, -Math.min(d1, d2) / 4]];
+  if (f === 'stirnFehlt') return [[0, -d1 / 4], [L, -d2 / 4]];
+  if (f === 'bohrungSchraffiert') return [[l1, -Math.min(d1, d2) / 4, 34]];
+  const y = (RL + d2 / 2) / 2; return [[L - 5, y], [L - 5, -y]];
+};
