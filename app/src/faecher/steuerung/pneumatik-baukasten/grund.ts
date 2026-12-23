@@ -265,7 +265,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb7', karte: 'grund', stufe: 2, familie: 'umgekehrt', src: FK('565'),
     title: 'In Ruhe ausgefahren',
     gen: () => ({ i: pick([0, 1]), o: mische(4) }),
-    text: (p) => `${RUHE[p.i].sit} Lässt du los, fährt er wieder aus.<br>a) <b>Verbinde den Plan.</b><br>b) Die Steuerleitung zwischen –SJ1 und –QM1 ist abgerissen. Du drückst –SJ1. Was passiert?`,
+    text: (p) => `${RUHE[p.i].sit} Lässt du los, fährt er wieder aus. Im Plan ist der Zylinder noch ohne Druckluft gezeichnet, darum eingefahren.<br>a) <b>Verbinde den Plan.</b><br>b) Die Steuerleitung zwischen –SJ1 und –QM1 ist abgerissen. Du drückst –SJ1. Was passiert?`,
     asks: (p) => [
       schaltplan(ruheAus),
       wahl('b) Steuerleitung ab', p.o, RUHE[p.i].gut, [
@@ -290,7 +290,7 @@ export const AUFGABEN: Task[] = [
       const w2 = imp ? 'Mit der Feder geht das Ventil beim Loslassen zurück. Hier soll es stehen bleiben.' : 'Ohne Feder bleibt das Ventil nach dem Loslassen stehen. Hier soll es zurückgehen.';
       return [
         wahl('a) –QM1', p.o, VENTIL(dw, imp), [[VENTIL(!dw, imp), w1], [VENTIL(dw, !imp), w2], [VENTIL(!dw, !imp), `${w1} ${w2}`]]),
-        wahl('b) Erkennbar an', p.q, 'Anzahl Anschlüsse am Zylinder', [
+        wahl('b) Merkmal', p.q, 'Anzahl Anschlüsse am Zylinder', [
           ['Anzahl Signalventile im Plan', 'Die Signalventile zeigen, ob es eine Feder oder ein zweites Signal braucht.'],
           ['Durchmesser des Zylinders', 'Der Durchmesser bestimmt die Kraft und die Grösse des Ventils, nicht die Bauart.'],
           ['Hublänge des Zylinders', 'Der Hub hat mit der Bauart des Ventils nichts zu tun.'],
@@ -309,11 +309,11 @@ export const AUFGABEN: Task[] = [
     title: 'Ein Ventil, zwei Zylinder',
     gen: () => ({ gegen: Math.random() < 0.5 }),
     text: (p) => (p.gegen
-      ? 'Auf einer Rutsche liegen Bolzen hintereinander. Ein Vereinzeler lässt immer nur einen Bolzen durch. Dazu arbeiten zwei Zylinder <b>gegenläufig</b>: Ist der eine ausgefahren, ist der andere eingefahren. In der Grundstellung ist –MM1 eingefahren und –MM2 ausgefahren. Ein kurzer Druck auf –SJ1 wechselt beide. Ein kurzer Druck auf –SJ2 wechselt beide zurück.'
+      ? 'Auf einer Rutsche liegen Bolzen hintereinander. Ein Vereinzeler lässt immer nur einen Bolzen durch. Dazu arbeiten zwei Zylinder <b>gegenläufig</b>: Ist der eine ausgefahren, ist der andere eingefahren. In der Grundstellung ist –MM1 eingefahren und –MM2 ausgefahren. Ein kurzer Druck auf –SJ1 wechselt beide. Ein kurzer Druck auf –SJ2 wechselt beide zurück. Im Plan sind beide noch ohne Druckluft gezeichnet, darum eingefahren.'
       : 'Ein langes Blech wird an zwei Stellen gespannt. Beide Zylinder arbeiten <b>gemeinsam</b>. In der Grundstellung sind beide eingefahren. Ein kurzer Druck auf –SJ1 fährt beide aus. Ein kurzer Druck auf –SJ2 fährt beide ein.') + ' Es gibt nur ein Stellglied –QM1. <b>Verbinde den Plan.</b> An einen Anschluss dürfen mehrere Leitungen.',
     asks: (p) => [schaltplan(zweiZyl(p.gegen))],
     tipps: (p) => ['Verbinde zuerst nur –MM1, wie du es schon kennst. Danach überlegst du, was –MM2 zur gleichen Zeit machen soll.', 'Signal 14: 1 → 4. Signal 12: 1 → 2.', p.gegen ? 'Bei –MM2 sind die Leitungen vertauscht: 2 auf die Kolbenseite, 4 auf die Stangenseite.' : 'Bei –MM2 gleich wie bei –MM1: 4 auf die Kolbenseite, 2 auf die Stangenseite.'],
-    loesung: (p) => ['–SJ1 an 14, –SJ2 an 12. Das Impulsventil speichert die Stellung.', '–MM1: 4 an die Kolbenseite, 2 an die Stangenseite.', p.gegen ? '–MM2 umgekehrt: 2 an die Kolbenseite, 4 an die Stangenseite. So ist –MM2 in der Grundstellung ausgefahren.' : '–MM2 gleich: 4 verzweigt auf beide Kolbenseiten, 2 auf beide Stangenseiten.', 'Die Zylinder laufen nicht genau gleich schnell. Wer weniger Last hat, ist zuerst in der Endlage.'],
+    loesung: (p) => ['–SJ1 an 14, –SJ2 an 12. Das Impulsventil speichert die Stellung.', '–MM1: 4 an die Kolbenseite, 2 an die Stangenseite.', p.gegen ? '–MM2 umgekehrt: 2 an die Kolbenseite, 4 an die Stangenseite. So ist –MM2 in der Grundstellung ausgefahren.' : '–MM2 gleich: 4 verzweigt auf beide Kolbenseiten, 2 auf beide Stangenseiten.', 'Die Zylinder laufen nicht genau gleich schnell. Der Zylinder mit weniger Last ist zuerst in der Endlage.'],
     loesungsbild: (p) => zustandsbild(zweiZyl(p.gegen), [{ tippe: ['–SJ1'] }], { titel: 'Nach kurzem Druck auf –SJ1: orange = unter Druck' }),
   }),
 ];

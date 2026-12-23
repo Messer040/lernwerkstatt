@@ -23,7 +23,7 @@ const AN: [string, string][] = [
   ['–QM1.4 > –MM1.A', 'Mit Signal 14 ist 1 mit 4 verbunden. Der Zylinder fährt aus: 4 auf die Kolbenseite.'],
   ['–QM1.2 > –MM1.B', 'Ohne Signal ist 1 mit 2 verbunden. Der Zylinder bleibt eingefahren: 2 auf die Stangenseite.'],
 ];
-/** Alle Kombinationen der Signale durchspielen. Danach alles loslassen. */
+/** Alle Kombinationen der Signale durchspielen, jede ab der Grundstellung. */
 function alleFaelle(x: Ausdruck, namen: string[]): Fall[] {
   return belegungen(namen).map((b) => {
     const an = namen.filter((n) => b[n]);
@@ -56,7 +56,7 @@ const reihe: PlanDef = {
     ['–BG1.2 > –QM1.L', 'Erst nach dem zweiten Ventil geht das Signal an 14.'],
     ...AN,
   ],
-  faelle: alleFaelle(UND(E('–SJ1'), E('–BG1')), ['–SJ1', '–BG1']).concat([{ schritte: [{ druecke: ['–SJ1', '–BG1'], dann: { '–MM1': 1 } }, { los: ['–BG1'], dann: { '–MM1': 0 } }] }]),
+  faelle: alleFaelle(UND(E('–SJ1'), E('–BG1')), ['–SJ1', '–BG1']).concat([{ schritte: [{ druecke: ['–SJ1', '–BG1'], dann: { '–MM1': 1 } }, { los: ['–BG1'], dann: { '–MM1': 0 } }] }, { schritte: [{ druecke: ['–SJ1', '–BG1'], dann: { '–MM1': 1 } }, { los: ['–SJ1'], dann: { '–MM1': 0 } }] }]),
 };
 
 /** pb11: falscher Plan, zwei Signalventile ohne Wechselventil zusammengeschlossen. */
@@ -155,6 +155,7 @@ const presse: PlanDef = {
   faelle: [
     ...alleFaelle(presseX, ['–SJ1', '–SJ2', '–BG1']),
     { schritte: [{ druecke: ['–BG1', '–SJ1'], dann: { '–MM1': 1 } }, { los: ['–BG1'], dann: { '–MM1': 0 } }] },
+    { schritte: [{ druecke: ['–BG1', '–SJ2'], dann: { '–MM1': 1 } }, { los: ['–SJ2'], dann: { '–MM1': 0 } }] },
   ],
 };
 
@@ -202,12 +203,13 @@ const gitter: PlanDef = {
   k: 'b) Bauteile wählen und verbinden', hoehe: 850,
   teile: [
     // Nur die Endlage «oben» wird abgefragt, darum hat der Zylinder hier nur einen Namen in der Liste
-    { t: 'zyl', n: '–MM1', x: 370.8, y: 50, b: 130, bg: ['–BG1'] },
-    { t: 'ventil', n: '–QM1', x: 385, y: 160, art: '5/2', links: 'pneu', rechts: 'feder' },
+    { t: 'zyl', n: '–MM1', x: 386.8, y: 50, b: 130, bg: ['–BG1'] },
+    { t: 'ventil', n: '–QM1', x: 401, y: 160, art: '5/2', links: 'pneu', rechts: 'feder' },
     { t: 'ventil', n: '–SJ4', x: 196, y: 250, art: '3/2o', links: 'druckknopf', rechts: 'feder' },
     { t: 'ventil', n: '–SJ3', x: 196, y: 360, art: '3/2o', links: 'druckknopf', rechts: 'feder' },
     { t: 'kh', n: '–KH2', x: 261, y: 480, art: 'oder' },
-    { t: 'ventil', n: '–BG1', id: 'BG1v', x: 126, y: 540, art: '3/2', links: 'rolle', rechts: 'feder' },
+    // Grundstellung = Gitter oben: –BG1 ist schon betätigt (FK S. 574)
+    { t: 'ventil', n: '–BG1', id: 'BG1v', x: 176, y: 540, art: '3/2', links: 'rolle', rechts: 'feder', betaetigt: true },
     { t: 'kh', n: '–KH1', x: 191, y: 660, art: 'oder' },
     { t: 'ventil', n: '–SJ1', x: 60, y: 720, art: '3/2', links: 'druckknopf', rechts: 'feder' },
     { t: 'ventil', n: '–SJ2', x: 260, y: 720, art: '3/2', links: 'druckknopf', rechts: 'feder' },
@@ -230,6 +232,8 @@ const gitter: PlanDef = {
     { schritte: [{ tippe: ['–SJ1'], weg: { '–MM1': [0, 1] } }, { tippe: ['–SJ3'], weg: { '–MM1': [1, 0] } }] },
     { schritte: [{ tippe: ['–SJ2'], weg: { '–MM1': [0, 1] } }, { tippe: ['–SJ4'], weg: { '–MM1': [1, 0] } }] },
     { name: 'Heben hat Vorrang', schritte: [{ druecke: ['–SJ1', '–SJ3'], dann: { '–MM1': 0 } }] },
+    // Ohne –BG1 würde das Gitter unterwegs umkehren
+    { name: 'Start erst wieder ganz oben', schritte: [{ druecke: ['–SJ1'], dann: { '–MM1': 1 } }, { tippe: ['–SJ3'], weg: { '–MM1': [1, 0, 1] } }] },
   ],
 };
 
@@ -275,7 +279,7 @@ export const AUFGABEN: Task[] = [
         ]),
       ];
     },
-    tipps: (p) => [`Schau das Ventil an, das niemand drückt. Womit ist dort Anschluss 2 verbunden?`, `–SJ${3 - p.i} steht in Ruhe: 2 ist mit der Entlüftung 3 verbunden.`, 'Gesucht ist ein Bauteil mit zwei Eingängen. Es muss den Eingang ohne Druck zumachen.'],
+    tipps: (p) => ['Verfolge die Luft mit dem Finger, ab dem gedrückten Taster. Wohin kann sie überall strömen?', `Niemand drückt –SJ${3 - p.i}. Womit ist dort der Anschluss 2 verbunden?`, 'Gesucht ist ein Bauteil mit zwei Eingängen. Es muss den Eingang ohne Druck zumachen.'],
     loesung: (p) => [`–SJ${p.i} gedrückt: Luft strömt von 1 nach 2.`, `–SJ${3 - p.i} ist in Ruhe: Dort ist 2 mit 3 verbunden. Die Luft strömt rückwärts durch –SJ${3 - p.i} ins Freie.`, 'Das Wechselventil hat eine Kugel. Der Druck schiebt sie vor den Eingang ohne Druck. So entweicht keine Luft.', 'Es gibt noch einen Weg mit zwei Wegeventilen: Anschluss 2 des einen Ventils kommt an Anschluss 3 des anderen. Einfach zusammenschliessen geht nie.'],
     loesungsbild: (p) => zustandsbild(zweiStellen(false), [{ druecke: [`–SJ${p.i}`] }], { titel: `Mit Wechselventil –KH1, –SJ${p.i} gedrückt` }),
   }),
@@ -359,7 +363,7 @@ export const AUFGABEN: Task[] = [
     id: 'pb16', karte: 'verknuepfung', stufe: 3, familie: 'kette', knobel: true, src: RB('113, Nr. 4'),
     title: 'Gitterabsperrung von zwei Stellen',
     gen: () => ({ o: mische(4) }),
-    text: () => 'Ein Zylinder senkt ein Absperrgitter: ausgefahren = Gitter unten. Du tippst <b>kurz</b> auf –SJ1 <b>oder</b> –SJ2, dann senkt sich das Gitter ganz und bleibt unten. Der Start geht nur, wenn das Gitter ganz oben ist (Rolle –BG1 gedrückt). Tippst du kurz auf –SJ3 <b>oder</b> –SJ4, geht das Gitter wieder hoch. Heben hat Vorrang. –QM1 hat eine Feder: Fällt die Steuerluft aus, geht das Gitter von selbst hoch. Im Plan sind alle Ventile unbetätigt gezeichnet.<br>a) –SJ3 und –SJ4 sollen beide das Signal 14 unterbrechen können. Wie baut man sie ein?<br>b) <b>Wähle die Bauteile und verbinde den Plan.</b>',
+    text: () => 'Ein Zylinder senkt ein Absperrgitter: ausgefahren = Gitter unten. Du tippst <b>kurz</b> auf –SJ1 <b>oder</b> –SJ2, dann senkt sich das Gitter ganz und bleibt unten. Der Start geht nur, wenn das Gitter ganz oben ist (Rolle –BG1 gedrückt). Tippst du kurz auf –SJ3 <b>oder</b> –SJ4, geht das Gitter wieder hoch. Heben hat Vorrang. –QM1 hat eine Feder: Fällt die Steuerluft aus, geht das Gitter von selbst hoch. Der Plan zeigt die Grundstellung: Das Gitter ist oben. Darum ist –BG1 schon betätigt gezeichnet (Doppelpfeil).<br>a) –SJ3 und –SJ4 sollen beide das Signal 14 unterbrechen können. Wie baut man sie ein?<br>b) <b>Wähle die Bauteile und verbinde den Plan.</b>',
     asks: (p) => [
       wahl('a) –SJ3 und –SJ4', p.o, 'in Reihe, beide in Ruhe offen', [
         ['in Reihe, beide in Ruhe gesperrt', 'Dann käme das Signal nur durch, solange man beide drückt.'],

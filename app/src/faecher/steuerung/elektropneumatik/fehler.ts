@@ -178,7 +178,10 @@ const impulsGut = (v: Impuls): PlanDef => ({
   ],
   faelle: v === 'tausch'
     ? [{ schritte: [{ tippe: ['–SF1'], weg: { '–MM1': [0, 1, 0] } }] }]
-    : [{ schritte: [{ druecke: ['–SF1'], weg: { '–MM1': 'dauernd' } }, { los: ['–SF1'], dann: { '–MM1': 0 } }] }],
+    : [
+      { schritte: [{ druecke: ['–SF1'], weg: { '–MM1': 'dauernd' } }, { los: ['–SF1'], dann: { '–MM1': 0 } }] },
+      { name: 'Beim Ausfahren ausgeschaltet', schritte: [{ tippe: ['–SF1'], weg: { '–MM1': [0, 1, 0] } }] },
+    ],
 });
 
 // ---------- ep43: Kurzschluss ----------

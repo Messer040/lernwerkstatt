@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Klemme, Leitung } from '../src/core/types';
 import { pruefeSchaltplan, trefferKlemme } from '../src/core/schaltplan';
-import { eingesetzt, leitung, schaltplan, type PlanDef } from '../src/faecher/steuerung/schaltung/plan';
+import { arbeitsluft, eingesetzt, leitung, schaltplan, type PlanDef } from '../src/faecher/steuerung/schaltung/plan';
 import { Anlage, probelauf, type Schritt } from '../src/faecher/steuerung/schaltung/sim';
 import type { TKontakt, TLast, TVentil, Teil } from '../src/faecher/steuerung/schaltung/teile';
 import { direkt, zweiStellen } from '../src/faecher/steuerung/pneumatik-baukasten/einstieg';
@@ -240,5 +240,22 @@ describe('Anschluss antippen', () => {
   it('hebt die Auswahl auf, wenn man genau darauf tippt oder kein Nachbar nah ist', () => {
     expect(trefferKlemme(k, 102, 63, 34, 'S.o')?.id).toBe('S.o');
     expect(trefferKlemme(k, 115, 113, 34, 'S.u')?.id).toBe('S.u');
+  });
+});
+
+describe('Luft für den Zylinder', () => {
+  const teile: Teil[] = [
+    { t: 'zyl', n: '–MM1', x: 200, y: 40 },
+    { t: 'ventil', n: '–QM1', x: 200, y: 190, art: '5/2', links: 'pneu', rechts: 'feder' },
+    { t: 'ventil', n: '–SJ1', x: 60, y: 320, art: '3/2', links: 'druckknopf', rechts: 'feder' },
+    { t: 'quelle', x: 40, x2: 400, y: 450 },
+  ];
+  const l = (...x: string[]) => x.map(leitung), basis = ['P > –SJ1.1', 'P > –QM1.1', '–SJ1.2 > –QM1.L'];
+  it('ist gut, wenn sie vom Stellglied kommt', () => {
+    expect(arbeitsluft(teile, l(...basis, '–QM1.4 > –MM1.A', '–QM1.2 > –MM1.B'))).toEqual([]);
+  });
+  it('meldet den Zylinder an der Steuerleitung und an der Druckquelle', () => {
+    expect(arbeitsluft(teile, l(...basis, '–SJ1.2 > –MM1.A', '–QM1.2 > –MM1.B')).map((x) => x.id)).toEqual(['–MM1.A']);
+    expect(arbeitsluft(teile, l(...basis, '–QM1.4 > –MM1.A', 'P > –MM1.B')).map((x) => x.id)).toEqual(['–MM1.B']);
   });
 });

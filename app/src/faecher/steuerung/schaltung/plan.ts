@@ -81,6 +81,8 @@ export function schaltplan(d: PlanDef): SchaltplanAsk {
       const teile = eingesetzt(d, wahl), muster: [Teil[], Leitung[], Fall[]] = [eingesetzt(d, richtigeWahl(d)), [...fest, ...soll], d.faelle];
       const r = probelauf(teile, leitungen, d.faelle, (ruhe ??= grundstellung(...muster)));
       if (!r.ok) return r;
+      const quer = arbeitsluft(teile, leitungen), darf = new Set(arbeitsluft(muster[0], muster[1]).map((y) => y.id)), q = quer.find((y) => !darf.has(y.id));
+      if (q) return { ok: false, zeilen: [...r.zeilen, { text: q.text, ok: false }] };
       // Kurzschluss oder Luftverlust, den die Fälle nicht zeigen (z. B. nur beim Halten), ist immer ein Fehler
       gut ??= stoerungen(...muster).map((x) => !x.st);
       const x = stoerungen(teile, leitungen, d.faelle).find((y, k) => y.st && gut![k]);
@@ -88,6 +90,25 @@ export function schaltplan(d: PlanDef): SchaltplanAsk {
     },
   };
   return a;
+}
+
+/**
+ * Zylinderanschlüsse, die ihre Luft nicht vom Stellglied bekommen: dauernd von der Druckquelle oder über eine dünne Steuerleitung.
+ * Das bewegt den Zylinder in der Simulation zwar richtig, ist aber kein brauchbarer Plan.
+ */
+export function arbeitsluft(teile: Teil[], leitungen: Leitung[]): { id: string; text: string }[] {
+  const drosseln: Leitung[] = teile.flatMap((t): Leitung[] => (t.t === 'drossel' ? [[`${idVon(t)}.o`, `${idVon(t)}.u`]] : []));
+  const netz = netze([], [...leitungen, ...drosseln]);
+  const ventile = teile.filter((t) => t.t === 'ventil');
+  const stell = ventile.filter((t) => [t.links, t.rechts].some((x) => x === 'pneu' || x === 'magnet'));
+  // Steueranschlüsse und Ausgänge der Signalventile (nur wenn es ein Stellglied gibt)
+  const steuer = stell.length ? [...stell.flatMap((t) => [`${idVon(t)}.L`, `${idVon(t)}.R`]), ...ventile.filter((t) => !stell.includes(t)).map((t) => `${idVon(t)}.2`)] : [];
+  return teile.flatMap((t) => (t.t === 'zyl' ? ['A', 'B'].flatMap((k) => {
+    const id = `${t.n}.${k}`, n = netz.get(id), wo = t.ew ? t.n : `${t.n} ${k === 'A' ? 'Kolbenseite' : 'Stangenseite'}`;
+    if (n === undefined) return [];
+    if (netz.get('P') === n) return [{ id, text: `${wo} hängt dauernd an der Druckquelle. Der Zylinder hat so weniger Kraft. Er gehört an einen Ausgang des Ventils.` }];
+    return steuer.some((x) => netz.get(x) === n) ? [{ id, text: `${wo} hängt an einer Steuerleitung. Die Luft für den Zylinder muss vom Stellglied kommen, das Signalventil ist dafür zu klein.` }] : [];
+  }) : []));
 }
 
 const richtigeWahl = (d: PlanDef) => Object.fromEntries((d.plaetze ?? []).map((p) => [p.teil, [p.richtig].flat()[0]]));
