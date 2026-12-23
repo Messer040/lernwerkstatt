@@ -49,6 +49,8 @@ import { WISSEN as W_PD } from './physik/druck/extra';
 import { WISSEN as W_PW } from './physik/waerme/extra';
 import { WISSEN as W_LA } from './mathe/laengen/extra';
 import { WISSEN as W_EL } from './elektro/leistung/extra';
+import { messprotokoll } from './elektro/messprotokoll';
+import { WISSEN as W_PK } from './elektro/messprotokoll/extra';
 import { pythagoras } from './mathe/pythagoras';
 import { WISSEN as W_PY } from './mathe/pythagoras/extra';
 import { winkelfunktionen } from './mathe/winkelfunktionen';
@@ -170,8 +172,8 @@ export const FAECHER: Fach[] = [
     id: 'elektro',
     title: 'Elektrotechnik',
     kurz: 'Grundgrössen, Reihe, Parallel, Spannungsteiler, Masche mit mehreren Quellen, Brücke, Widerstand messen, Spannungsquelle, Relais und Selbsthaltung',
-    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, messenQuelle, elektroLeistung, relais, sicherheit],
-    wissen: [...WISSEN_ELEKTRO, ...W_EL, ...W_GM, ...W_SI],
+    kapitel: [grundgroessen, reihenschaltung, parallelschaltung, gemischt, spannungsteiler, masche, messenQuelle, messprotokoll, elektroLeistung, relais, sicherheit],
+    wissen: [...WISSEN_ELEKTRO, ...W_PK, ...W_EL, ...W_GM, ...W_SI],
   },
   {
     id: 'maschinen',
