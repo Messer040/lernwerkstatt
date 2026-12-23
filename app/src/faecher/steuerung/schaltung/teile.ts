@@ -91,7 +91,7 @@ export function flaechen(t: Teil): { sperr: R4[]; weich: R4[] } {
     }
     case 'kh': return { sperr: [[t.x - 44, t.y - 19, 88, 38]], weich: [[t.x - 50 - breite(t.n), t.y - 42, breite(t.n) + 6, 24]] };
     case 'drossel': return { sperr: [[t.x - 34, t.y - 34, 70, 68]], weich: [[t.x + 36, t.y - 12, breite(t.n), 24]] };
-    case 'kontakt': return { sperr: [[t.x - 15, t.y + 12, 34, 34]], weich: [[t.x - 22 - breite(t.n), t.y, breite(t.n) + 8, 48], [t.x + 3, t.y + 2, t.nr ? 29 : 4, 56]] };
+    case 'kontakt': return { sperr: [[t.x - 15, t.y + 12, 34, 34]], weich: [[t.x - (t.bet === 'notaus' ? 44 : 22) - breite(t.n), t.y, breite(t.n) + (t.bet === 'notaus' ? 30 : 8), 48], [t.x + 3, t.y + 2, t.nr ? 29 : 4, 56]] };
     case 'last': return { sperr: [[t.x - 20, t.y + 16, t.art === 'magnet' ? 68 : 40, 28]], weich: [[t.x - 26 - breite(t.n), t.y + 16, breite(t.n) + 8, 28]] };
     default: return { sperr: [], weich: [] };
   }
@@ -119,7 +119,8 @@ function kontakt(s: S, t: TKontakt, an: boolean) {
   switch (t.bet ?? 'taster') {
     case 'taster': strich(); L(s, bx, my - 8, bx, my + 8); for (const d of [-8, 8]) L(s, bx, my + d, bx + 7, my + d); break;
     case 'schalter': strich(); L(s, bx, my - 8, bx, my + 8); pfad(s, `M${x - 24},${my} l4,7 l4,-7`); break;
-    case 'notaus': strich(); L(s, bx, my - 8, bx, my + 8); for (const d of [-8, 8]) L(s, bx, my + d, bx + 7, my + d); pfad(s, `M${x - 22},${my} l4,7 l4,-7`); break;
+    case 'notaus': strich(); L(s, bx, my - 8, bx, my + 8); for (const d of [-8, 8]) L(s, bx, my + d, bx + 7, my + d); pfad(s, `M${x - 22},${my} l4,7 l4,-7`);
+      kreis(s, x - 18, my - 17, 8); pfad(s, `M${x - 23},${my - 17} h9 m-4,-4 l4,4 l-4,4`); break; // Pfeil im Kreis: Notdruck-Taster, TB S. 446
     case 'rolle': strich(bx + 6); kreis(s, bx, my, 6); break;
     case 'sensor': strich(bx + 11); s.append(el('polygon', { points: `${bx - 11},${my} ${bx},${my - 11} ${bx + 11},${my} ${bx},${my + 11}`, fill: '#fff', ...D })); L(s, bx - 3, my - 7, bx - 3, my + 7); L(s, bx + 3, my - 7, bx + 3, my + 7); break;
     // Fallschirm: verzögerte Wirkung nach rechts (Anzug) bzw. links (Rückfall), TB S. 446
@@ -130,7 +131,7 @@ function kontakt(s: S, t: TKontakt, an: boolean) {
     case 'relais': break;
   }
   if (pfeil) { const px = bx - 20; doppelpfeil(s, px, my); }
-  name(s, x - 20, t.bet === 'relais' ? y + 38 : y + 14, t.n, { 'text-anchor': 'end' });
+  name(s, t.bet === 'notaus' ? x - 42 : x - 20, t.bet === 'relais' || t.bet === 'notaus' ? y + 38 : y + 14, t.n, { 'text-anchor': 'end' });
   if (t.nr) { name(s, x + 8, haken ? y + 7 : y + 10, t.nr[0], { 'font-weight': 400 }); name(s, x + 8, y + 60, t.nr[1], { 'font-weight': 400 }); }
 }
 function verbraucher(s: S, t: TLast, an: boolean) {

@@ -1,5 +1,5 @@
 // Karte «Zeitrelais, Sensoren, NOT-AUS», ep29–ep38. Anleitung: docs/SCHALTPLAN.md.
-// Referenz: FK S. 582–592 (Sensoren, Klebevorrichtung, Zeitfunktionen, NOT-AUS, Einzel-/Dauerzyklus), TB S. 446 (Schaltzeichen), S. 449 (Sensoren).
+// Referenz: FK S. 582–592 (Sensoren, Klebevorrichtung, Zeitfunktionen, NOT-AUS, Einzel-/Dauerzyklus), TB S. 446–447 (Schaltzeichen, Funktionsziffern), S. 449 (Sensoren).
 // Eigene Vorrichtungen und Werte. Kein passendes Bauteilbild im Katalog (gesucht: zeitrelais, pneumatik vorrichtung, sensor).
 import { task, type ChoiceAsk, type NumAsk, type Task } from '../../../core/types';
 import { C, blatt, el, line, ref, txt } from '../../../core/draw/svg';
@@ -58,6 +58,7 @@ function diagramm(o: DiaO, s: S = blatt(o.h ?? (o.y0 ?? 10) + o.spuren.length * 
     L(s, x(m.t1), y, x(m.t2), y, { stroke: C.L, 'stroke-width': 1.5, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
     T(s, (x(m.t1) + x(m.t2)) / 2, y - 6, m.text, { ...MITTE, fill: C.L, ...FETT });
   }
+  if (o.skala === 2) for (let t = 1; t < o.max; t += 2) L(s, x(t), unten - 4, x(t), unten + 1, { 'stroke-width': 1.5 }); // ganze Sekunden zwischen den Zahlen
   if (o.skala) for (let t = 0; t <= o.max; t += o.skala) {
     L(s, x(t), unten - 6, x(t), unten + 2); T(s, x(t), unten + 20, String(t), { ...MITTE, fill: C.GRAU });
   }
@@ -189,12 +190,12 @@ const kleben = (t: number): PlanDef => ({
     { t: 'kontakt', n: '–KF1', id: 'KF1k', x: 520, y: 340, art: 's', bet: 'zeit', nr: ['17', '18'] },
     { t: 'last', n: '–MB2', x: 520, y: 540, art: 'magnet' },
   ],
-  fest: ['P > –QM1.1', '–QM1.4 > –MM1.A', '–QM1.2 > –MM1.B', '–SF1.o > +', '–BG2.o > +', '–MB1.u > -', '–KF1.u > -', '–PF1.u > -', '–MB2.u > -'],
+  fest: ['P > –QM1.1', '–QM1.4 > –MM1.A', '–QM1.2 > –MM1.B', '–SF1.o > +', '–BG2.o > +', '–MB1.u > -', '–KF1.u > -', '–PF1.u > -', '–MB2.u > -', '–BG2.u > –PF1.o'],
+  // –PF1 ist fest verbunden: Eine Leuchte am Kontakt 17–18 (leuchtet erst nach der Presszeit) fällt im Probelauf nicht auf, weil die Zeit dort immer ganz abläuft.
   soll: [
-    ['–SF1.u > –BG1.o', '–BG1 liegt in Reihe zu –SF1. Ein Hub beginnt nur, wenn der Stempel hinten steht.'],
+    ['–SF1.u > –BG1.o', '–BG1 liegt in Reihe zu –SF1. Ein Hub beginnt nur, wenn der Stempel oben steht.'],
     ['–BG1.u > –MB1.o', 'Ein kurzer Impuls auf –MB1 genügt. Das Impulsventil speichert die Stellung.'],
-    ['–BG2.u > –KF1.o', `Vorne startet –BG2 das Zeitrelais. Die ${t} s laufen.`],
-    ['–BG2.u > –PF1.o', 'Die Leuchte liegt parallel zur Spule –KF1. Sie zeigt das Pressen an.'],
+    ['–BG2.u > –KF1.o', `Unten startet –BG2 das Zeitrelais. Die ${t} s laufen. Die Spule liegt parallel zur Leuchte –PF1.`],
     ['KF1k.o > +', 'Der Kontakt des Zeitrelais braucht 24 V.'],
     ['KF1k.u > –MB2.o', 'Nach der Presszeit bekommt –MB2 Strom. Der Stempel fährt zurück.'],
   ],
@@ -225,8 +226,8 @@ function bildKleben(): S {
 const wegKleben = (t: number): S => diagramm({
   titel: 'Zeitdiagramm der Klebevorrichtung', max: 14, hilfe: [3, 3 + 6],
   spuren: [
-    { n: '–SF1', an: [[1, 1.6]], farbe: C.INK }, { n: '–MM1', weg: [[0, 0], [1, 0], [3, 1], [9, 1], [11, 0], [14, 0]], farbe: C.L },
-    { n: '–BG2', an: [[3, 9]] }, { n: '–PF1', an: [[3, 9]] }, { n: '–MB2', an: [[8.8, 9.2]] },
+    { n: '–SF1', an: [[1, 1.6]], farbe: C.INK }, { n: '–MM1', weg: [[0, 0], [1, 0], [3, 1], [9.2, 1], [11.2, 0], [14, 0]], farbe: C.L },
+    { n: '–BG2', an: [[3, 9.4]] }, { n: '–PF1', an: [[3, 9.4]] }, { n: '–MB2', an: [[9, 9.4]] },
   ],
   marken: [{ t1: 3, t2: 9, zeile: 2, text: `t = ${t} s` }],
 });
@@ -340,9 +341,9 @@ const SITUATION: { text: string; r: number; warum: string; nein: Record<number, 
     nein: { 0: 'Er würde schon auf das Metallrohr reagieren, nicht auf den Kolben.', 1: 'Er würde schon auf das Rohr reagieren, nicht auf den Kolben.', 2: 'Licht geht nicht durch das Rohr.', 3: 'Der Schall würde am Rohr zurückgeworfen, nicht am Kolben.' },
   },
   {
-    text: 'Eine Spritzgussmaschine bekommt Kunststoffgranulat aus einem Trichter mit dünner Kunststoffwand. Der Sensor sitzt <b>aussen direkt an der Wand</b> und soll melden, ob dahinter noch Granulat liegt.', r: 1,
+    text: 'Eine Spritzgussmaschine bekommt Kunststoffgranulat aus einem Trichter mit dünner, undurchsichtiger Kunststoffwand. Der Sensor sitzt <b>aussen direkt an der Wand</b> und soll melden, ob dahinter noch Granulat liegt.', r: 1,
     warum: 'Der kapazitive Sensor erfasst auch Nichtmetalle und körnige Stoffe, bei kleinem Abstand auch durch eine dünne Kunststoffwand.',
-    nein: { 0: 'Er reagiert nur auf Metall. Granulat aus Kunststoff erkennt er nicht.', 2: 'Die Wand liegt direkt vor dem Sensor und versperrt dem Licht den Weg.', 3: 'Er braucht freie Luft und Abstand. Die Wand würde den Schall zurückwerfen.', 4: 'Granulat ist kein Dauermagnet.' },
+    nein: { 0: 'Er reagiert nur auf Metall. Granulat aus Kunststoff erkennt er nicht.', 2: 'Die undurchsichtige Wand versperrt dem Licht den Weg.', 3: 'Er braucht freie Luft und Abstand. Die Wand würde den Schall zurückwerfen.', 4: 'Granulat ist kein Dauermagnet.' },
   },
   {
     text: 'Ein Schlitten aus Stahl fährt bis 3 mm vor den Sensor. Der Schaltpunkt muss sehr genau sein. <b>Kühlschmierstoff spritzt</b> auf den Sensor und darf ihn nicht auslösen. Späne gibt es an dieser Stelle keine.', r: 0,
@@ -350,8 +351,8 @@ const SITUATION: { text: string; r: number; warum: string; nein: Record<number, 
     nein: { 1: 'Er erfasst auch Flüssigkeiten. Der Kühlschmierstoff könnte ihn auslösen.', 2: 'Er ist empfindlich gegen Schmutz. Spritzer stören den Lichtstrahl.', 3: 'Er misst erst ab etwa 60 mm (TB S. 449) und schaltet langsamer.', 4: 'Der Schlitten ist kein Dauermagnet.' },
   },
   {
-    text: 'Zwischen zwei Säulen liegen <b>8 m</b>. Fährt ein Stapler mit einem Karton hindurch, soll das Tor offen bleiben. Die Halle ist sauber und trocken.', r: 2,
-    warum: 'Die Einweg-Lichtschranke hat Sender und Empfänger an zwei Stellen und reicht bis 40 m.',
+    text: 'Zwischen zwei Säulen liegen <b>8 m</b>. An beiden Säulen ist Platz für ein Gerät. Fährt ein Stapler mit einem Karton hindurch, soll das Tor offen bleiben. Die Halle ist sauber und trocken.', r: 2,
+    warum: 'Die Einweg-Lichtschranke hat Sender und Empfänger an zwei Stellen und reicht bis 40 m. Die 2 m im Tabellenbuch gelten für Lichttaster.',
     nein: { 0: 'Er reicht nur wenige Millimeter bis Zentimeter weit und reagiert nur auf Metall.', 1: 'Er reicht nur wenige Zentimeter weit.', 3: 'Er reicht höchstens etwa 6 m weit.', 4: 'Der Stapler ist kein Dauermagnet, und der Abstand ist viel zu gross.' },
   },
   {
@@ -403,7 +404,7 @@ const nietpresse: PlanDef = {
     teil: '–SF1', name: 'Kontakt des NOT-AUS –SF1',
     optionen: [
       { id: 'o', label: 'Öffner (1–2)', aendert: { art: 'o', nr: ['1', '2'] } },
-      { id: 's', label: 'Schliesser (3–4)', aendert: { art: 's', nr: ['3', '4'] }, msg: 'Mit einem Schliesser käme das Relais nur bei gedrücktem NOT-AUS zum Anziehen. Ein Drahtbruch bliebe unbemerkt.' },
+      { id: 's', label: 'Schliesser (3–4)', aendert: { art: 's', nr: ['3', '4'] }, msg: 'Mit einem Schliesser zieht das Relais nur an, wenn der NOT-AUS gedrückt ist. Ein Drahtbruch bliebe unbemerkt.' },
     ],
     richtig: 'o', warum: 'NOT-AUS ist ein Öffner. Betätigen oder ein Drahtbruch unterbricht den Strom sicher.',
   }],
@@ -419,7 +420,7 @@ const nietpresse: PlanDef = {
   faelle: [
     { name: 'Ohne Quittieren', schritte: [{ druecke: ['–BG1', '–SF3'], dann: { '–MM1': 0 } }] },
     { name: 'Haube offen', schritte: [{ tippe: ['–SF2'], dann: { '–MM1': 0 } }, { druecke: ['–SF3'], dann: { '–MM1': 0 } }] },
-    { name: 'Haube zu', schritte: [{ druecke: ['–BG1'], tippe: ['–SF2'], dann: { '–MM1': 0 } }, { druecke: ['–SF3'], dann: { '–MM1': 1 } }, { druecke: ['–SF1'], dann: { '–MM1': 0 } }, { los: ['–SF1'], dann: { '–MM1': 0 } }] },
+    { name: 'Haube zu', schritte: [{ druecke: ['–BG1'], tippe: ['–SF2'], dann: { '–MM1': 0 } }, { druecke: ['–SF3'], dann: { '–MM1': 1 } }, { druecke: ['–SF1'], dann: { '–MM1': 0 } }, { druecke: ['–SF2'], dann: { '–MM1': 0 } }, { los: ['–SF2'], dann: { '–MM1': 0 } }, { los: ['–SF1'], dann: { '–MM1': 0 } }] },
   ],
 };
 function bildPresse(): S {
@@ -445,14 +446,16 @@ function sperrmitte(): S {
   const z = zylinder(s, 230, 40, 150, 40, { aus: 0.5 });
   const v = ventil(s, vx, vy, { art: '5/3', bw, h: 42, links: 'feder', rechts: 'feder', entlueft: true });
   antrieb(s, vx - 26, vy + 21, -1, 'magnet'); antrieb(s, vx + 3 * bw + 26, vy + 21, 1, 'magnet');
-  const u = ventil(s, 234, 300, { art: '3/2', bw: 50, h: 40, links: 'hebel', rechts: 'feder', entlueft: true, nummern: true });
+  const u = ventil(s, 234, 300, { art: '3/2o', bw: 50, h: 40, links: null, rechts: 'feder', entlueft: true, nummern: true });
+  // –SJ1: Handbetätigung mit Raste. In Ruhe offen (1 nach 2), betätigt entlüftet es die Anlage.
+  P(s, 'M234,316 H224 l-5,7 l-5,-7 H204'); L(s, 234, 325, 204, 325); P(s, 'M204,306 A16,16 0 0 0 204,335 Z', '#fff');
   const K = (a: [number, number], b: [number, number], y: number) => P(s, `M${a[0]},${a[1]} V${y} H${b[0]} V${b[1]}`);
   K(v.p[4], z.a, 112); K(v.p[2], z.b!, 112); K(v.p[1], u.p[2], 262);
   const q = u.p[1]; dreieck(s, 160, 372, 1, 0, 9); P(s, `M160,372 H${q[0]} V${q[1]}`);
   for (const [n, dx, dy, end] of [[4, 5, 6, 0], [2, 5, 6, 0], [5, -9, -2, 1], [1, 5, 24, 0], [3, 9, -2, 0]]) T(s, v.p[n][0] + dx, v.p[n][1] + dy, String(n), end ? { 'text-anchor': 'end' } : {});
   T(s, 222, 66, '–MM1', { 'text-anchor': 'end', ...FETT }); T(s, vx - 6, vy - 12, '–QM1', { 'text-anchor': 'end', ...FETT });
   T(s, vx - 54, vy + 27, '–MB1', { 'text-anchor': 'end', ...FETT }); T(s, vx + 3 * bw + 54, vy + 27, '–MB2', FETT);
-  T(s, 200, 326, '–SJ1', { 'text-anchor': 'end', ...FETT });
+  T(s, 180, 326, '–SJ1', { 'text-anchor': 'end', ...FETT });
   return s;
 }
 const VENTIL = ['5/2-Wegeventil, Magnet und Feder', '5/2-Wegeventil, zwei Magnete', '5/3-Wegeventil, Mitte gesperrt', '5/3-Wegeventil, Mitte entlüftet'];
@@ -462,8 +465,8 @@ const AUSFALL: { text: string; r: number; warum: string; nein: Record<number, st
     nein: { 1: 'Das Impulsventil bleibt in seiner Stellung. Die Klemmschiene fährt nicht zurück.', 2: 'In der gesperrten Mitte bleibt der Kolben stehen. Er fährt nicht zurück.', 3: 'Ohne Druck fährt der Zylinder nicht von selbst zurück.' },
   },
   {
-    text: 'Ein Spannzylinder hält ein Frästeil. Bei Stromausfall muss er <b>weiter mit vollem Netzdruck spannen</b>.', r: 1, warum: 'Das Impulsventil behält seine Stellung ohne Strom. Die Kolbenseite bleibt am Netz.',
-    nein: { 0: 'Die Feder würde umschalten. Der Zylinder würde das Teil loslassen.', 2: 'Die Luft wäre nur eingesperrt. Bei einem Leck sinkt der Druck, denn das Netz ist getrennt.', 3: 'Der Zylinder wäre drucklos und würde das Teil loslassen.' },
+    text: 'Ein Spannzylinder hält ausgefahren ein Frästeil. Bei Stromausfall muss er <b>weiter mit vollem Netzdruck spannen</b>. Ist er gerade eingefahren, muss er eingefahren bleiben.', r: 1, warum: 'Das Impulsventil behält seine Stellung ohne Strom. Der Zylinder bleibt am Netz, ausgefahren oder eingefahren.',
+    nein: { 0: 'Die Feder kann nur eine Stellung sichern, gespannt oder offen, nicht beide.', 2: 'Die Luft wäre nur eingesperrt. Bei einem Leck sinkt der Druck, denn das Netz ist getrennt.', 3: 'Der Zylinder wäre drucklos und würde das Teil loslassen.' },
   },
   {
     text: 'Ein waagrechter Schieber soll bei Stromausfall <b>sofort dort stehen bleiben</b>, wo er gerade ist, auch mitten im Hub.', r: 2, warum: 'Ohne Strom stellen die Federn das Ventil in die Mitte. Alle Anschlüsse sind gesperrt, der Kolben bleibt stehen.',
@@ -497,6 +500,7 @@ const zyklus: PlanDef = {
   ],
   faelle: [
     { name: 'Einzelzyklus', schritte: [{ tippe: ['–SF1'], weg: { '–MM1': [0, 1, 0] } }] },
+    { name: '–SF1 bleibt gedrückt', schritte: [{ druecke: ['–SF1'], weg: { '–MM1': 'dauernd' } }] },
     { name: 'Dauerzyklus', schritte: [{ druecke: ['–SF2'], weg: { '–MM1': 'dauernd' } }, { los: ['–SF2'], dann: { '–MM1': 0 } }] },
   ],
 };
@@ -513,14 +517,14 @@ function bildMagazin(): S {
 
 export const AUFGABEN: Task[] = [
   task<{ a: Art; f: number[]; o: number[]; q: number[] }>({
-    id: 'ep29', karte: 'zeit', stufe: 1, familie: 'bild', src: `${FK('589')}, Tabellenbuch Metall S. 446`,
+    id: 'ep29', karte: 'zeit', stufe: 1, familie: 'bild', src: `${FK('589')}, Tabellenbuch Metall S. 446–447`,
     title: 'Zeitrelais: Zeichen und Zeitdiagramm',
     gen: () => ({ a: pick(['es', 'eo', 'as', 'ao'] as const), f: mische(4), o: mische(3), q: mische(4) }),
     draw: (p) => bildZeichen(p.a, p.f.map((i) => (['es', 'eo', 'as', 'ao'] as const)[i])),
     text: () => 'Oben siehst du die Spule und einen Kontakt des Zeitrelais –KF1. Darunter steht, wann die Spule Strom hat. Die Verläufe a bis d zeigen, wann ein Kontakt geschlossen ist (1). Welcher Verlauf gehört zu diesem Kontakt?',
     asks: (p) => {
       const r = ARTEN[p.a], folge = p.f.map((i) => (['es', 'eo', 'as', 'ao'] as const)[i]), i = folge.indexOf(p.a);
-      const REL: [string, string][] = [['Es zieht verzögert an.', 'Das Zeichen dafür ist das Kästchen mit Kreuz an der Spule.'], ['Es fällt verzögert ab.', 'Das Zeichen dafür ist das schwarze Kästchen an der Spule.'], ['Es zieht verzögert an und fällt verzögert ab.', 'Dafür stehen an der Spule beide Kästchen: schwarz und mit Kreuz.']];
+      const REL: [string, string][] = [['Es zieht verzögert an.', 'Das Zeichen dafür ist das Kästchen mit Kreuz an der Spule.'], ['Es fällt verzögert ab.', 'Das Zeichen dafür ist das schwarze Kästchen an der Spule.'], ['Es tut beides verzögert.', 'Dafür stehen an der Spule beide Kästchen: schwarz und mit Kreuz.']];
       const k = r.rueck ? 1 : 0;
       return [
         auswahl('a) Was macht dieses Relais?', p.o, REL[k][0], REL.filter((_, j) => j !== k)),
@@ -529,7 +533,7 @@ export const AUFGABEN: Task[] = [
       ];
     },
     tipps: () => ['Ist der Kontakt in Ruhe offen oder geschlossen? Schau, was der Verlauf ganz links zeigt.', 'Kästchen mit Kreuz: verzögert beim Einschalten. Schwarzes Kästchen: verzögert beim Ausschalten.', 'Schliesser verzögert = 7–8, Öffner verzögert = 5–6.'],
-    loesung: (p) => [`Das ist ein ${ARTEN[p.a].name}.`, VERLAUF[p.a], `Funktionsziffern: ${ARTEN[p.a].nr}. Davor steht oft noch eine Ordnungsziffer, z. B. ${ARTEN[p.a].art === 's' ? '17–18' : '15–16'}.`],
+    loesung: (p) => [`Das ist ein ${ARTEN[p.a].name}. Im Tabellenbuch heisst die Spule «mit ${ARTEN[p.a].rueck ? 'Rückfallverzögerung' : 'Ansprechverzögerung'}».`, VERLAUF[p.a], `Funktionsziffern: ${ARTEN[p.a].nr}. Davor steht oft noch eine Ordnungsziffer, z. B. ${ARTEN[p.a].art === 's' ? '17–18' : '15–16'}.`],
     loesungsbild: (p) => bildZeichen(p.a, [p.a], true),
   }),
   task<P30>({
@@ -542,8 +546,8 @@ export const AUFGABEN: Task[] = [
       : 'Eine Dosieranlage füllt Becher. E = Sensor meldet einen Becher (Spule hat Strom). A = Schliesser des Zeitrelais, er öffnet das Füllventil. Lies das Diagramm. Danach steht ein Becher nur kurz am Platz.'),
     asks: (p) => [
       auswahl('a) Art des Relais', p.o, p.aus ? 'ausschaltverzögert' : 'einschaltverzögert', [p.aus ? ['einschaltverzögert', 'Dann käme A später als E. Hier kommen beide gleichzeitig.'] : ['ausschaltverzögert', 'Dann käme A gleichzeitig mit E und bliebe länger.'], ['ohne Verzögerung', 'Dann wären A und E genau gleich lang.']]),
-      sek('b) eingestellte Zeit t', p.t),
-      sek('c) A beim ersten Signal ein', p.aus ? p.l1 + p.t : p.l1 - p.t),
+      sek('b) Welche Zeit ist am Relais eingestellt?', p.t),
+      sek('c) Wie lange ist A beim ersten Signal ein?', p.aus ? p.l1 + p.t : p.l1 - p.t),
       auswahl(`d) Wie lange ist A beim zweiten Signal (${L2} s) ein?`, p.q, p.aus ? `${L2 + p.t} s` : '0 s', ([
         [`${L2} s`, 'So lange dauert E. Das Zeitrelais verändert die Dauer von A.'], [`${p.t} s`, 'Das ist nur die eingestellte Zeit.'],
         p.aus ? ['0 s', 'Das Relais zieht sofort an, auch bei einem kurzen Signal.'] : [`${L2 + p.t} s`, 'So wäre es bei einem ausschaltverzögerten Relais.'],
@@ -571,13 +575,13 @@ export const AUFGABEN: Task[] = [
     title: 'Griff aufkleben: Presszeit einstellen',
     gen: () => ({ t: pick([5, 8, 12]), o: mische(4) }),
     draw: () => bildKleben(),
-    text: (p) => `Ein Stempel presst einen Griff auf einen Deckel. Du tippst auf –SF1. Steht der Stempel oben (–BG1), fährt –MM1 aus. Unten schaltet –BG2 die Leuchte –PF1 ein und startet die Presszeit von <b>${p.t} s</b>. Danach fährt der Stempel von selbst zurück. Ein kurzer Störimpuls von –BG2 darf ihn nicht zurückschicken. Bleibt –SF1 gedrückt, folgt Hub auf Hub.`,
+    text: (p) => `Ein Stempel presst einen Griff auf einen Deckel. Du tippst auf –SF1. Steht der Stempel oben (–BG1), fährt –MM1 aus. Unten schaltet –BG2 die Leuchte –PF1 ein (schon verbunden) und startet die Presszeit von <b>${p.t} s</b>. Danach fährt der Stempel von selbst zurück. Ein kurzer Störimpuls von –BG2 darf ihn nicht zurückschicken. Bleibt –SF1 gedrückt, folgt Hub auf Hub.`,
     asks: (p) => [
-      auswahl('a) Warum braucht –QM1 hier keine Selbsthaltung?', p.o, 'Das Ventil bleibt ohne Strom in seiner Stellung.', [['Der Sensor –BG1 hält den Magneten unter Strom.', '–BG1 öffnet, sobald der Kolben losfährt.'], ['Das Zeitrelais hält den Magneten unter Strom.', 'Das Zeitrelais schaltet erst –MB2 ein, nicht –MB1.'], ['Eine Feder hält das Ventil in seiner Stellung.', '–QM1 hat keine Feder, sondern zwei Magnete.']]),
+      auswahl('a) Schau –QM1 im Plan an. Warum braucht es keine Selbsthaltung?', p.o, 'Das Ventil bleibt ohne Strom in seiner Stellung.', [['Der Sensor –BG1 hält den Magneten unter Strom.', '–BG1 öffnet, sobald der Kolben losfährt.'], ['Das Zeitrelais hält den Magneten unter Strom.', 'Das Zeitrelais schaltet erst –MB2 ein, nicht –MB1.'], ['Eine Feder hält das Ventil in seiner Stellung.', '–QM1 hat keine Feder, sondern zwei Magnete.']]),
       { ...schaltplan(kleben(p.t)), k: 'b) Leitungen verbinden' },
     ],
     tipps: () => ['Gehe den Ablauf durch: Was startet den Hub? Was startet die Zeit? Was startet den Rückhub?', '–BG1 liegt in Reihe zum Taster.', 'Spule –KF1 und Leuchte –PF1 liegen parallel am gleichen Sensor –BG2. Der Kontakt 17–18 schaltet –MB2.'],
-    loesung: (p) => ['–SF1 und –BG1 in Reihe vor –MB1: Start nur, wenn der Stempel oben steht.', 'Das Impulsventil speichert. Der Stempel fährt auch nach dem Loslassen weiter.', 'Unten schliesst –BG2: Die Leuchte –PF1 geht an, das Zeitrelais –KF1 läuft.', `Nach ${p.t} s schliesst 17–18. –MB2 schaltet das Ventil um, der Stempel fährt zurück.`, '–BG2 öffnet beim Zurückfahren. Leuchte und Zeitrelais werden stromlos.'],
+    loesung: (p) => ['–SF1 und –BG1 in Reihe vor –MB1: Start nur, wenn der Stempel oben steht.', 'Das Impulsventil speichert. Der Stempel fährt auch nach dem Loslassen weiter.', 'Unten schliesst –BG2: Die Leuchte –PF1 geht an, das Zeitrelais –KF1 läuft.', `Nach ${p.t} s schliesst 17–18. –MB2 schaltet das Ventil um, der Stempel fährt zurück.`, '–BG2 öffnet beim Zurückfahren. Leuchte und Zeitrelais werden stromlos.', 'Warnung: Unter dem Stempel kann man sich die Finger quetschen. Eine echte Presse braucht dafür einen Schutz, z. B. eine Haube.'],
     loesungsbild: (p) => wegKleben(p.t),
   }),
   task<{ t: number; d: number }>({
@@ -585,15 +589,15 @@ export const AUFGABEN: Task[] = [
     title: 'Schiebetür mit Nachlauf',
     gen: () => ({ t: pick([5, 6, 8]), d: pick([2, 3, 4]) }),
     draw: () => bildTuer(),
-    text: (p) => `Du trägst ein Werkstück zur Strahlkabine. Ein Druck auf –SF1 öffnet die Tür sofort (–MM1 fährt aus). Nach dem Loslassen bleibt sie noch <b>${p.t} s offen</b> und schliesst dann von selbst. Die rote Leuchte –PF1 brennt, solange das Relais –KF1 nicht angezogen ist, also auch in der Grundstellung. Das Relais ist ausschaltverzögert.`,
+    text: (p) => `Du trägst ein Werkstück zur Strahlkabine. Ein Druck auf –SF1 öffnet die Tür sofort (–MM1 fährt aus). Nach dem Loslassen bleibt sie noch <b>${p.t} s offen</b> und schliesst dann von selbst. Die rote Leuchte –PF1 brennt, solange das Relais –KF1 nicht angezogen ist, also auch in der Grundstellung. Das Relais ist ausschaltverzögert. Strompfad 2 schaltet –MB1, Strompfad 3 schaltet –PF1.`,
     asks: (p) => [sek(`a) Du drückst –SF1 ${p.d} s lang. Wie lange hat –MB1 Strom?`, p.d + p.t), { ...schaltplan(tuer), k: 'b) Kontakte wählen und Leitungen verbinden' }],
     fehler: (p) => [{ ask: 0, v: p.t, msg: 'Die Zeit beginnt erst beim Loslassen. Dazu kommt die Zeit, in der du drückst.' }],
     tipps: () => ['Wann beginnt die Zeit zu laufen: beim Drücken oder beim Loslassen?', 'Welcher Kontakt ist geschlossen, solange das Relais angezogen ist? Den braucht der Magnet.', 'Die Leuchte braucht das Gegenteil: einen Öffner.'],
-    loesung: (p) => [`Das Relais zieht sofort an und fällt ${p.t} s nach dem Loslassen ab: ${p.d} s + ${p.t} s = ${p.d + p.t} s.`, 'Schliesser 17–18 vor –MB1: Die Tür ist offen, solange das Relais angezogen ist.', 'Öffner 25–26 vor –PF1: Die Leuchte brennt, solange das Relais abgefallen ist.', 'Fällt das Relais ab, wird –MB1 stromlos. Die Feder schaltet –QM1 zurück, die Tür schliesst.'],
+    loesung: (p) => [`Das Relais zieht sofort an und fällt ${p.t} s nach dem Loslassen ab: ${p.d} s + ${p.t} s = ${p.d + p.t} s.`, 'Schliesser 17–18 vor –MB1: Die Tür ist offen, solange das Relais angezogen ist.', 'Öffner 25–26 vor –PF1: Die Leuchte brennt, solange das Relais abgefallen ist.', 'Fällt das Relais ab, wird –MB1 stromlos. Die Feder schaltet –QM1 zurück, die Tür schliesst.', 'Warnung: Eine Tür, die von selbst schliesst, kann jemanden einklemmen. Eine echte Tür braucht dafür einen Schutz.'],
     loesungsbild: (p) => wegTuer(p.d, p.t),
   }),
   task<{ i: number; f: number[]; o: number[]; q: number[] }>({
-    id: 'ep34', karte: 'zeit', stufe: 2, familie: 'begruenden', src: `${FK('582–586')}, Tabellenbuch Metall S. 449`,
+    id: 'ep34', karte: 'zeit', stufe: 2, familie: 'begruenden', src: `${FK('584–586')}, Tabellenbuch Metall S. 449`,
     title: 'Welcher Sensor passt?',
     gen: () => ({ i: pick([0, 1, 2, 3, 4]), f: mische(5), o: mische(5), q: mische(5) }),
     draw: (p) => sensorTafel(p.f),
@@ -606,7 +610,7 @@ export const AUFGABEN: Task[] = [
         auswahl('c) Wie schaltet dieser Sensor?', p.q, PRINZIP[q.r], PRINZIP.flatMap((n, j): [string, string][] => (j === q.r ? [] : [[n, `So arbeitet: ${SENSOR[j]}.`]]))),
       ];
     },
-    tipps: () => ['Woraus besteht das Teil, und wie weit ist es weg?', 'Induktiv: nur Metall, nah. Kapazitiv: alle Stoffe, nah. Optisch: weit, aber heikel bei Schmutz. Ultraschall: weit, auch bei Nebel und klarem Glas.', 'Der magnetische Sensor (Reedkontakt) braucht einen Dauermagneten, z. B. im Kolben.'],
+    tipps: () => ['Woraus besteht das Teil, und wie weit ist es weg?', 'Induktiv: nur Metall, nah. Kapazitiv: alle Stoffe, nah. Optisch (im Tabellenbuch «fotoelektrisch»): weit, aber heikel bei Schmutz. Ultraschall: weit, auch bei Nebel und klarem Glas.', 'Der magnetische Sensor (Reedkontakt) braucht einen Dauermagneten, z. B. im Kolben.'],
     loesung: (p) => { const q = SITUATION[p.i]; return [`${SENSOR[q.r]}. ${q.warum}`, `Schaltzeichen ${TAFEL[p.f.indexOf(q.r)]}: Raute mit zwei Strichen = reagiert auf Annähern. Das Zeichen darunter zeigt die Art.`, PRINZIP[q.r]]; },
     loesungsbild: (p) => sensorTafel(p.f, SITUATION[p.i].r),
   }),
@@ -625,7 +629,7 @@ export const AUFGABEN: Task[] = [
           [kennung('I', p.d, k, b), `${b} heisst ${b === 'P' ? 'PNP: Der Ausgang schaltet +24 V' : 'NPN: Der Ausgang schaltet 0 V'}.`],
           [kennung('I', p.d, m, a), `${m} heisst ${m === 'A' ? 'Schliesser' : 'Öffner'}. Schau den Kontakt im Sensor an.`],
         ]),
-        { k: 'c) grösster Schaltabstand (halber Durchmesser)', unit: 'mm', v: p.d / 2, exakt: true, d: 0 },
+        { k: 'c) grösster Schaltabstand (Faustregel: halber Durchmesser)', unit: 'mm', v: p.d / 2, exakt: true, d: 0 },
       ];
     },
     tipps: () => ['An welcher Schiene liegt die Spule schon fest? Die andere Spannung muss vom Sensor kommen.', 'PNP schaltet +24 V auf die schwarze Ader, NPN schaltet 0 V.', 'Aufbau der Bezeichnung: Erfassungsart, Einbau, Form und Grösse, Kontakt (A Schliesser, B Öffner), Ausgang (P oder N), Anschluss.'],
@@ -636,10 +640,10 @@ export const AUFGABEN: Task[] = [
     title: 'Nietpresse: NOT-AUS und Verriegelung',
     gen: () => ({ o: mische(4) }),
     draw: () => bildPresse(),
-    text: () => 'Eine Nietpresse braucht drei Sicherheiten. <b>1.</b> NOT-AUS –SF1 (rastet ein) schaltet alles ab, der Zylinder fährt zurück. <b>2.</b> Nach dem Entriegeln darf die Presse nicht von selbst anlaufen. Zuerst muss man mit –SF2 quittieren, das Relais –KF1 speichert diese Freigabe. <b>3.</b> START –SF3 wirkt nur bei geschlossener Haube (–BG1 betätigt). Die Presse fährt aus, solange du –SF3 hältst.',
+    text: () => 'Eine Nietpresse braucht drei Sicherheiten. <b>1.</b> NOT-AUS –SF1 (rastet ein) schaltet alles ab, der Zylinder fährt zurück. Solange er gedrückt ist, wirkt auch kein anderer Taster. <b>2.</b> Nach dem Entriegeln darf die Presse nicht von selbst anlaufen. Zuerst muss man mit –SF2 quittieren, das Relais –KF1 speichert diese Freigabe. <b>3.</b> START –SF3 wirkt nur bei geschlossener Haube (–BG1 betätigt). Die Presse fährt aus, solange du –SF3 hältst.',
     asks: (p) => [
       { ...schaltplan(nietpresse), k: 'a) Kontakt wählen und Leitungen verbinden' },
-      auswahl('b) Im fertigen Plan bricht der Draht am NOT-AUS. Was geschieht?', p.o, 'Das Relais fällt ab, die Presse fährt zurück.', [['Das Relais hält sich selbst, die Presse läuft weiter.', 'Der Haltekontakt bekommt seinen Strom über den NOT-AUS. Er wird auch stromlos.'], ['Die Presse läuft weiter, nur der NOT-AUS ist tot.', 'So wäre es bei einem Schliesser. Darum nimmt man einen Öffner.'], ['Nichts, der Fehler zeigt sich erst beim Quittieren.', 'Der Strom ist sofort unterbrochen, nicht erst beim nächsten Start.']]),
+      auswahl('b) Die Presse fährt gerade aus. Da bricht der Draht am NOT-AUS. Was geschieht?', p.o, 'Das Relais fällt ab, die Presse fährt zurück.', [['Das Relais hält sich selbst, die Presse läuft weiter.', 'Der Haltekontakt bekommt seinen Strom über den NOT-AUS. Er wird auch stromlos.'], ['Die Presse läuft weiter, nur der NOT-AUS ist tot.', 'So wäre es bei einem Schliesser. Darum nimmt man einen Öffner.'], ['Nichts, der Fehler zeigt sich erst beim Quittieren.', 'Der Strom ist sofort unterbrochen, nicht erst beim nächsten Start.']]),
     ],
     tipps: () => ['Was muss der NOT-AUS alles stromlos machen? Auch den Haltekontakt.', 'Der Haltekontakt 13–14 liegt nur zu –SF2 parallel, nicht zum NOT-AUS.', 'Freigabe, START und Haube müssen alle da sein: UND = Reihe.'],
     loesung: () => ['–SF1 ist ein Öffner und liegt zuoberst. Er trennt den Taster –SF2 und den Haltekontakt von 24 V.', '–SF2 zieht –KF1 an, 13–14 hält die Freigabe.', '23–24, –SF3 und –BG1 liegen in Reihe vor –MB1. Fehlt eines, bleibt die Presse hinten.', 'NOT-AUS: –KF1 fällt ab, –MB1 wird stromlos, die Feder schaltet –QM1 zurück. Nach dem Entriegeln bleibt –KF1 aus, bis du quittierst.', 'Warnung: In echten Maschinen gehört NOT-AUS an ein geprüftes Sicherheitsrelais. Dieser Plan zeigt nur das Prinzip.'],
@@ -650,7 +654,7 @@ export const AUFGABEN: Task[] = [
     title: 'Stromausfall: Was macht das Ventil?',
     gen: () => ({ i: pick([0, 1, 2]), o: mische(4), q: mische(4), w: mische(4) }),
     draw: () => sperrmitte(),
-    text: (p) => `Der Plan zeigt einen waagrechten Schieber mit einem 5/3-Wegeventil. –SJ1 ist ein Handventil in der Zuleitung. Beantworte a) und b) zum Plan. Für c) gilt ein anderer Auftrag: ${AUSFALL[p.i].text}`,
+    text: (p) => `Der Plan zeigt einen waagrechten Schieber mit einem 5/3-Wegeventil. –SJ1 ist ein rastendes Handventil in der Zuleitung, gezeichnet ist es unbetätigt. Beantworte a) und b) zum Plan. Für c) gilt ein anderer Auftrag: ${AUSFALL[p.i].text}`,
     asks: (p) => {
       const q = AUSFALL[p.i];
       return [
@@ -660,14 +664,14 @@ export const AUFGABEN: Task[] = [
       ];
     },
     tipps: () => ['Beide Magnete sind stromlos. Wohin stellen die Federn das Ventil?', 'Schau die Mitte des Ventils an: T-Striche heissen gesperrt.', 'Feder = zurück in die Grundstellung. Zwei Magnete = bleibt in der letzten Stellung. Drei Stellungen = Mitte ohne Strom.'],
-    loesung: (p) => ['a) Ohne Strom stellen die Federn –QM1 in die Mitte. Alle Anschlüsse sind gesperrt, der Kolben bleibt stehen.', 'b) –SJ1 trennt die Anlage vom Netz und entlüftet die Zuleitung.', `c) ${VENTIL[AUSFALL[p.i].r]}. ${AUSFALL[p.i].warum}`, 'Warnung: In der Mittelstellung bleibt Luft in den Zylinderkammern eingesperrt. Vor einer Reparatur auch dort den Druck ablassen.'],
+    loesung: (p) => ['a) Ohne Strom stellen die Federn –QM1 in die Mitte. Alle Anschlüsse sind gesperrt, der Kolben bleibt stehen.', 'b) Unbetätigt lässt –SJ1 die Luft durch (1 nach 2). Betätigt sperrt es das Netz ab und entlüftet die Zuleitung (2 nach 3).', `c) ${VENTIL[AUSFALL[p.i].r]}. ${AUSFALL[p.i].warum}`, 'Warnung: In der Mittelstellung bleibt Luft in den Zylinderkammern eingesperrt. Vor einer Reparatur auch dort den Druck ablassen.'],
   }),
   task<{ o: number[] }>({
     id: 'ep38', karte: 'zeit', stufe: 3, familie: 'kette', src: FK('592'),
     title: 'Magazin leeren: Einzel- und Dauerzyklus',
     gen: () => ({ o: mische(4) }),
     draw: () => bildMagazin(),
-    text: () => 'Ein Schieber holt Brettchen aus einem Magazin. Tippst du auf –SF1, macht er <b>genau einen Hub</b>: aus und wieder ein. Schaltest du den rastenden Schalter –SF2 ein, läuft er <b>dauernd</b> hin und her, bis du –SF2 wieder ausschaltest. Jeder Hub beginnt nur, wenn der Schieber hinten steht (–BG1). Vorne kehrt er bei –BG2 um.',
+    text: () => 'Ein Schieber holt Brettchen aus einem Magazin. Tippst du auf –SF1, macht er <b>genau einen Hub</b>: aus und wieder ein. Hältst du –SF1 fest, folgt Hub auf Hub. Schaltest du den rastenden Schalter –SF2 ein, läuft er <b>dauernd</b> hin und her, bis du –SF2 wieder ausschaltest. Jeder Hub beginnt nur, wenn der Schieber hinten steht (–BG1). Vorne kehrt er bei –BG2 um.',
     asks: (p) => [
       { ...schaltplan(zyklus), k: 'a) Leitungen verbinden' },
       auswahl('b) Du schaltest –SF2 mitten im Ausfahren aus. Der Schieber …', p.o, 'fährt fertig aus, dann ein und bleibt hinten.', [['bleibt sofort dort stehen, wo er gerade ist.', 'Das Impulsventil behält seine Stellung. Die Luft drückt weiter.'], ['kehrt sofort um und bleibt dann hinten.', 'Zum Umkehren braucht –MB2 Strom. Den gibt es erst bei –BG2.'], ['fährt fertig aus und bleibt vorne stehen.', 'Vorne schaltet –BG2 weiterhin den Magneten –MB2.']]),
