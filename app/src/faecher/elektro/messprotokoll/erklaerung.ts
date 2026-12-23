@@ -72,13 +72,13 @@ export const SCHRITTE: SchrittMap = {
     [`a) ${eq(`R = ${p.u1} V : ${fmt(i / 1000, 4)} A = ${fmt(r1, 0)} Ω`)}`, rz(() => B.lampenKennlinie(p, { punkte: [a] }), 'R = U : I', `R = ${fmt(r1, 0)} Ω`)],
     [`b) Punkt 2: bei ${p.UN} V sind es etwa ${fmt(p.IN, 1)} mA. ${eq(`R = ${p.UN} V : ${fmt(p.IN / 1000, 4)} A = ${fmt(r2, 0)} Ω`)}`, rz(() => B.lampenKennlinie(p, { punkte: [a, b] }), 'R = U : I', `R = ${fmt(r2, 0)} Ω`)],
     [`c) ${eq(`P = ${p.UN} V · ${fmt(p.IN / 1000, 4)} A = ${fmt((p.UN * p.IN) / 1000)} W`)}`, rz(() => B.lampenKennlinie(p, { punkte: [b] }), 'P = U · I', `P = ${fmt((p.UN * p.IN) / 1000)} W`)],
-    ['d) Violett: So wäre es, wenn der Widerstand gleich bliebe wie bei Punkt 1. In Wirklichkeit wird der Glühfaden heiss und leitet schlechter. Die Kurve biegt ab.', () => { const e = Math.min(p.UN, (p.y[1] / i) * p.u1 * 0.98); return B.lampenKennlinie(p, { punkte: [a, b], r: { R: r1, bis: e } }); }],
+    ['d) Violett: So wäre es, wenn der Widerstand gleich bliebe wie bei Punkt 1. In Wirklichkeit wird der Glühfaden heiss und leitet schlechter. Die Kurve biegt ab.', () => { const e = Math.min(p.UN, (p.y[1] / i) * p.u1 * 0.98); return B.lampenKennlinie(p, { punkte: [{ ...a, links: true }, b], r: { R: r1, bis: e } }); }],
   ]); },
 
   pk8: () => E([
     ['Prüfe ein Diagramm immer in der gleichen Reihenfolge: Achsen, Teilung, Kurve.', () => B.fehlerDiagramm()],
     ['Achsen: Unten steht «U in V». Links steht nur «I». Die <b>Einheit fehlt</b>. Niemand weiss, ob es A oder mA sind.', () => B.fehlerDiagramm(false, 'einheit')],
-    ['Teilung: 0, 2, 4, <b>5</b>, 8, 10. Die Kästchen sind gleich breit, die Zahlen springen aber verschieden. Jeder Messpunkt rechts davon ist falsch lesbar.', () => B.fehlerDiagramm(false, 'teilung')],
+    ['Teilung: 0, 2, 4, <b>5</b>, 8, 10. Die Kästchen sind gleich breit, die Zahlen springen aber verschieden. Hier gehört die 6 hin. Den Messpunkt darüber liest man sonst bei der falschen Spannung ab.', () => B.fehlerDiagramm(false, 'teilung')],
     ['Kurve: Punkt mit Punkt verbunden gibt ein Zickzack. Damit zeichnest du auch die kleinen Messabweichungen mit.', () => B.fehlerDiagramm(false, 'zickzack')],
     ['Richtig: Die Kurve läuft ruhig zwischen den Punkten durch. Einige Punkte liegen knapp darüber, andere knapp darunter. Das ist die Ausgleichskurve.', () => B.fehlerDiagramm(true)],
   ]),
@@ -107,7 +107,7 @@ export const SCHRITTE: SchrittMap = {
     ['Aus der Buchse COM kommt er wieder heraus und geht zu R_x.', bis(M.plan11, 2)],
     ['Von R_x geht es zurück zum Minuspol. Jetzt ist der Stromkreis geschlossen.', () => schaltplanLoesung({ ...M.plan11, soll: [0, 1, 4].map((i) => M.plan11.soll[i]), warum: [0, 1, 4].map((i) => M.plan11.warum![i]) })],
     ['Zuletzt kommt –PG2 direkt oben und unten an R_x. Beide Geräte zeigen positiv, weil Plus an mA und an V liegt.', bis(M.plan11, 5)],
-    ['b) Liegt der Strommesser parallel, ist er fast ein Kurzschluss: <b>Es fliesst ein sehr grosser Strom durch das Messgerät.</b> Die Sicherung im Gerät brennt durch.', kreis(bis(M.plan11, 5), 230, 70, 29)],
+    ['b) Liegt der Strommesser parallel, ist er fast ein Kurzschluss (orange). Der Strom geht an R_x vorbei: <b>Es fliesst ein sehr grosser Strom durch das Messgerät.</b> Die Sicherung im Gerät brennt durch.', () => B.amParallel()],
   ]),
 
   pk12: (p: M.P12) => { const r = (p.U / p.I) * 1000, a = R.abw(r, p.R), b: Bild = () => B.messung({ last: 'R', quelle: '12 V', U: `${fmt(p.U)} V`, I: `${fmt(p.I, 1)} mA` }), gut = Math.abs(a) <= 5; return E([
@@ -123,8 +123,8 @@ export const SCHRITTE: SchrittMap = {
     [gegGes(`U = ${fmt(p.U)} V, Vollausschlag ${fmt(p.I0)} mA, Strom mit R_x: ${fmt(r.I, 3)} mA`, 'R_V, R_x'), () => M.b13(p)],
     ['Zuerst hältst du die Messspitzen zusammen. R_x ist 0 Ω, im Kreis liegt nur noch R_V. Der Zeiger soll ganz rechts stehen.', () => M.b13(p, { kurz: true, skala: 1, I: `I = ${fmt(p.I0)} mA` })],
     [`a) ${eq(`R_V = U : I_0 = ${fmt(p.U)} V : ${fmt(p.I0 / 1000, 4)} A = ${fmt(r.Rv, 0)} Ω`)}`, rz(() => M.b13(p, { kurz: true, skala: undefined, I: `I = ${fmt(p.I0)} mA` }), 'R_V = U : I_0', `R_V = ${fmt(r.Rv, 0)} Ω`)],
-    [`b) Mit R_x fliesst weniger Strom. Der ganze Kreis hat ${eq(`R_ges = ${fmt(p.U)} V : ${fmt(r.I / 1000, 6)} A = ${fmt(r.Rv + r.Rx, 0)} Ω`)}`, mitZeilen(() => M.b13(p, { skala: undefined }), ['R_ges = U : I', `R_ges = ${fmt(r.Rv + r.Rx, 0)} Ω`])],
-    [`Davon gehört R_V zum Gerät. Es bleibt ${eq(`R_x = ${fmt(r.Rv + r.Rx, 0)} Ω − ${fmt(r.Rv, 0)} Ω = ${fmt(r.Rx, 0)} Ω`)}`, rz(() => M.b13(p, { skala: undefined }), 'R_x = R_ges − R_V', `R_x = ${fmt(r.Rx, 0)} Ω`)],
+    [`b) Mit R_x fliesst weniger Strom. Der ganze Kreis hat ${eq(`R_ges = ${fmt(p.U)} V : ${fmt(r.I / 1000, 6)} A = ${fmt(r.Rv + r.Rx, 0)} Ω`)}`, mitZeilen(() => M.b13(p, { skala: undefined, Rv: `R_V = ${M.ohm(r.Rv)}` }), ['R_ges = U : I', `R_ges = ${fmt(r.Rv + r.Rx, 0)} Ω`])],
+    [`Davon gehört R_V zum Gerät. Es bleibt ${eq(`R_x = ${fmt(r.Rv + r.Rx, 0)} Ω − ${fmt(r.Rv, 0)} Ω = ${fmt(r.Rx, 0)} Ω`)}`, rz(() => M.b13(p, { skala: undefined, Rv: `R_V = ${M.ohm(r.Rv)}` }), 'R_x = R_ges − R_V', `R_x = ${fmt(r.Rx, 0)} Ω`)],
     ['c) Bei 0 Ω fliesst am meisten Strom. 0 Ω steht also <b>ganz rechts, beim Vollausschlag</b>. Offene Spitzen: kein Strom, der Zeiger bleibt links bei ∞.', () => M.b13(p, { zahlen: true, Rv: `R_V = ${M.ohm(r.Rv)}`, Rx: M.ohm(r.Rx) })],
   ]); },
 
@@ -159,14 +159,14 @@ export const SCHRITTE: SchrittMap = {
     [`a) Ganz eingestellt liegen beide in Reihe: ${eq(`I = ${p.U} V : (${p.R1} + ${p.R2}) Ω = ${fmt(r.min)} mA`)}`, rz(() => M.b17(p, { weg: true, Rpoti: M.ohm(p.R2), I: `${fmt(r.min)} mA` }), 'I = U : (R_1 + R_2)', `I = ${fmt(r.min)} mA`)],
     [`b) Steht R_2 auf 0 Ω, begrenzt nur noch R_1: ${eq(`I = ${p.U} V : ${p.R1} Ω = ${fmt(r.max, 1)} mA`)}`, rz(() => M.b17(p, { weg: true, Rpoti: '0 Ω', I: `${fmt(r.max, 1)} mA` }), 'I = U : R_1', `I = ${fmt(r.max, 1)} mA`)],
     [`c) Bei ${p.I} mA: ganzer Widerstand ${fmt((p.U / p.I) * 1000, 0)} Ω, minus R_1: ${eq(`R_2 = ${fmt((p.U / p.I) * 1000, 0)} Ω − ${p.R1} Ω = ${fmt(r.poti, 0)} Ω`)}`, rz(() => M.b17(p, { weg: true, Rpoti: `${fmt(r.poti, 0)} Ω`, I: `${p.I} mA` }), 'R_2 = U : I − R_1', `R_2 = ${fmt(r.poti, 0)} Ω`)],
-    [`d) Gut ist 15 bis 30 mA. ${p.I} mA: Der RCD <b>${['ist in Ordnung', 'löst zu früh aus', 'löst zu spät aus'][k]}</b>.`, () => M.b17(p, { aus: true, Rpoti: `${fmt(r.poti, 0)} Ω`, I: `${p.I} mA` })],
+    [`d) Gut ist 15 bis 30 mA. ${p.I} mA: Der RCD <b>${['ist in Ordnung', 'löst zu früh aus', 'löst zu spät aus'][k]}</b>. Nach dem Auslösen sind seine Kontakte offen und der Strom ist null.`, () => M.b17(p, { aus: true, Rpoti: `${fmt(r.poti, 0)} Ω`, I: '0 mA' })],
   ]); },
 
   pk18: (p: M.P18) => E([
     ['Im RCD steckt ein Ring. Alle Leiter, die durch den RCD gehen, laufen durch diesen Ring. Er merkt nur einen Unterschied zwischen hin und zurück.', () => M.b18(p)],
     [p.durch ? 'Fahr den Weg nach (grün): Hin über 1–2, zurück über N–N. Der Strom geht zweimal durch den Ring, einmal in jede Richtung.' : 'Fahr den Weg nach (grün): Hin über 1–2, zurück aussen herum. Der Strom geht nur einmal durch den Ring.', () => M.b18(p, { weg: true })],
-    [p.durch ? `a) Unterschied: ${p.I} mA − ${p.I} mA = <b>0 mA</b>. b) <b>Nein</b>, der RCD löst nicht aus.` : `a) Unterschied: ${p.I} mA − 0 mA = <b>${p.I} mA</b>. b) <b>Ja</b>, das ist mehr als 30 mA.`, rz(() => M.b18(p, { weg: true, aus: !p.durch }), 'Differenz = Hinstrom − Rückstrom', `Differenz = ${p.durch ? 0 : p.I} mA`)],
-    ['c) Richtig läuft der Rückweg <b>am RCD vorbei, direkt zum Transformator</b>. So fehlt dem RCD der Rückstrom, wie bei einem echten Fehler über die Erde.', () => M.b18({ ...p, durch: false }, { weg: true, aus: true })],
+    [p.durch ? `a) Unterschied: ${p.I} mA − ${p.I} mA = <b>0 mA</b>. b) <b>Nein</b>, der RCD löst nicht aus.` : `a) Unterschied: ${p.I} mA − 0 mA = <b>${p.I} mA</b>. b) <b>Ja</b>, das ist mehr als 30 mA.`, rz(() => M.b18(p, { weg: true }), 'Differenz = Hinstrom − Rückstrom', `Differenz = ${p.durch ? 0 : p.I} mA`)],
+    ['c) Richtig läuft der Rückweg <b>am RCD vorbei, direkt zum Transformator</b>. So fehlt dem RCD der Rückstrom, wie bei einem echten Fehler über die Erde.', () => M.b18({ ...p, durch: false }, { weg: true })],
   ]),
 
   pk19: (p: M.P19) => { const P = (p.U * p.I) / 1000, a = R.abw(P, p.PN), b: Bild = () => M.b19(p); return E([
@@ -212,7 +212,7 @@ export const SCHRITTE: SchrittMap = {
   ]); },
 
   pk24: (p: M.P24) => { const r = M.r24(p), leer = r.c < 0.4, b: Bild = () => M.b24(p); return E([
-    [gegGes(`Ströme ${p.I.map((x) => fmt(x)).join(' / ')} A, U = ${p.U} V, P = ${fmt(p.P)} W`, 'I, S, cos φ, Urteil'), b],
+    [gegGes(`Ströme ${p.I.map((x) => fmt(x)).join(' / ')} A, U = ${p.U} V, P_tot = ${fmt(p.P)} W`, 'I, S, cos φ, Urteil'), b],
     [`a) ${eq(`I = (${p.I.map((x) => fmt(x)).join(' + ')}) : 3 = ${fmt(r.I)} A`)}`, rz(() => M.b24(p, { hervor: 'I' }), 'I = (I_1 + I_2 + I_3) : 3', `I = ${fmt(r.I)} A`)],
     [`b) Drehstrom: mit √3. ${eq(`S = √3 · ${p.U} V · ${fmt(r.I)} A = ${fmt(r.S, 0)} VA`)}`, rz(b, 'S = √3 · U · I', `S = ${fmt(r.S, 0)} VA`)],
     [`c) ${eq(`cos φ = P : S = ${fmt(p.P)} W : ${fmt(r.S, 0)} VA = ${fmt(r.c, 3)}`)}`, rz(() => M.b24(p, { hervor: 'P' }), 'cos φ = P : S', `cos φ = ${fmt(r.c, 3)}`)],

@@ -378,3 +378,19 @@ export function motor3(o: { I: string[]; U: string; P?: string; hervor?: 'I' | '
   if (o.unten) T(s, 320, 358, o.unten, { ...mitte, ...fett(C.R) });
   return s;
 }
+
+/** pk11 b): Strommesser aus Versehen parallel zu R_x. Orange: Weg des Kurzschlussstroms. */
+export function amParallel() {
+  const s = blatt(340, 'Fehler: Der Strommesser liegt parallel zum Widerstand');
+  const yo = 60, yu = 280, heiss: A = { stroke: C.V, 'stroke-width': 4 };
+  s.append(el('rect', { x: 50, y: 110, width: 80, height: 120, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 2 }));
+  T(s, 90, 164, '0–12 V', { ...mitte, 'font-size': 18 }); T(s, 90, 188, '=', { ...mitte, 'font-weight': 700 });
+  T(s, 66, 96, '+', { ...mitte, 'font-weight': 700 }); T(s, 66, 258, '−', { ...mitte, 'font-weight': 700 });
+  pfad(s, `M240,${yo}H520V${yu}H240M380,${yo}V${yu}`);
+  pfad(s, `M90,110V${yo}H240V${yu}H90V230`, heiss);
+  for (const x of [240, 380]) { punkt(s, x, yo); punkt(s, x, yu); }
+  geraet(s, 240, 170, 'A'); rV(s, 380, 135, 205); geraet(s, 520, 170, 'V');
+  T(s, 206, 177, '–PG1', ende); T(s, 356, 177, 'R_x', { ...ende, 'font-weight': 600 }); T(s, 552, 177, '–PG2');
+  T(s, 165, 40, 'I sehr gross', { ...mitte, fill: C.V, 'font-weight': 600 });
+  return s;
+}

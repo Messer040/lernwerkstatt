@@ -51,7 +51,7 @@ const PK11: Task<{ R: number; o: number[] }> = task<{ R: number; o: number[] }>(
   text: (p) => `Du willst einen kleinen Widerstand (etwa ${p.R} Ω) mit Strom und Spannung messen. a) Verbinde die Teile zu einer Stromfehlerschaltung: Der Spannungsmesser –PG2 liegt <b>direkt</b> an R_x. Der Pluspol kommt immer an die Buchse mA bzw. V. (Im Lehrgang heissen Messgeräte noch P1 und P2.) b) Was passiert, wenn du den Strommesser aus Versehen parallel zu R_x anschliesst?`,
   asks: (p) => [plan11, W('b) falsch angeschlossen', p.o, 'Es fliesst ein sehr grosser Strom durch das Messgerät', [['Es fliesst fast kein Strom, das Messgerät zeigt null', 'Das passiert, wenn der Spannungsmesser in Reihe liegt. Der Strommesser hat fast keinen Widerstand.'], ['Es fliesst der gleiche Strom wie bei richtigem Anschluss', 'Parallel liegt der Strommesser direkt an der Spannung. Er ist fast ein Kurzschluss.']])],
   tipps: () => ['Strommesser in Reihe, Spannungsmesser parallel.', 'Beginne am Pluspol: durch –PG1, durch R_x, zurück zum Minuspol.', 'Erst zum Schluss –PG2 oben und unten an R_x anschliessen.'],
-  loesung: () => ['a) Stromkreis: Plus → mA von –PG1 → COM → R_x → Minus.', '–PG2 liegt parallel: V oben an R_x, COM unten an R_x. Die Spannung stimmt so genau.', 'Bei kleinen Widerständen passt diese Schaltung. Für sehr grosse Widerstände: Kapitel «Brücke, Messen, Spannungsquelle».', 'b) <b>Warnung:</b> Ein Strommesser parallel zur Quelle ist fast ein Kurzschluss. Die Sicherung im Gerät brennt durch, das Gerät kann kaputtgehen.'],
+  loesung: () => ['a) Stromkreis: Plus → mA von –PG1 → COM → R_x → Minus.', '–PG2 liegt parallel: V oben an R_x, COM unten an R_x. Die Spannung stimmt so genau. Der Strommesser misst aber den winzigen Strom durch –PG2 mit. Daher der Name Stromfehlerschaltung.', 'Bei kleinen Widerständen passt diese Schaltung. Für sehr grosse Widerstände nimmst du die Spannungsfehlerschaltung: Kapitel «Brücke, Messen, Spannungsquelle».', 'b) <b>Warnung:</b> Ein Strommesser parallel zur Quelle ist fast ein Kurzschluss. Die Sicherung im Gerät brennt durch, das Gerät kann kaputtgehen.'],
   loesungsbild: () => schaltplanLoesung(plan11),
 });
 
@@ -173,7 +173,7 @@ const PK16: Task<P16> = task<P16>({
     `Formel ohne Zahlen: ${eq('Abweichung = (R_mess − R) : R · 100 %')}`,
     `a) ${r.ring.slice(0, 2).join(' – ')} = ${10 * p.a + p.b}, ${r.ring[2]} = ${p.n} ${p.n === 1 ? 'Null' : 'Nullen'}: ${eq(`R = ${fmt(r.N, 0)} Ω`)}`,
     `b) ${eq(`(${fmt(r.M, 1)} − ${fmt(r.N, 0)}) Ω : ${fmt(r.N, 0)} Ω · 100 % = ${r.M < r.N ? '−' : '+'}${fmt(r.d, 1)} %`)}`,
-    `c) ${r.d <= 5 ? 'Weniger als 5 %: Der Widerstand ist in Ordnung.' : 'Mehr als 5 %: aussortieren. Wäre die Abweichung etwa das Zehnfache, hättest du wohl den 3. Ring falsch gelesen.'}`,
+    `c) ${r.d <= 5 ? 'Weniger als 5 %: Der Widerstand ist in Ordnung.' : 'Mehr als 5 %: aussortieren. Ist der Messwert etwa zehnmal zu gross oder zu klein, hast du wohl den 3. Ring falsch gelesen.'}`,
   ]; },
 });
 
@@ -225,7 +225,7 @@ const PK18: Task<P18> = task<P18>({
     'c) Der Rückweg muss am RCD vorbei laufen. Das ahmt den Fehlerstrom nach, der im echten Netz über die Erde zurückfliesst.',
     '<b>Warnung:</b> Ein RCD schützt dich nicht, wenn du L und N gleichzeitig berührst. Er merkt keinen Unterschied. Der Strom kann tödlich sein.',
   ],
-  loesungsbild: (p) => b18(p, { weg: true, aus: !p.durch }),
+  loesungsbild: (p) => b18(p, { weg: true }),
 });
 
 // ---------- pk19: indirekte Leistungsmessung ----------
@@ -352,7 +352,7 @@ const PK24: Task<P24> = task<P24>({
   id: 'pk24', karte: 'leistung', stufe: 3, familie: 'kette', title: 'Drehstrommotor: Messung nachrechnen', src: `${AL}52–53`,
   gen: erst<P24>({ I: [1.82, 1.8, 1.84], U: 398, P: 200, o: [[0, 1, 2], [1, 0]] }, () => ({ ...pick([{ I: [5.2, 5.1, 5.3], U: 400, P: 2900 }, { I: [3.4, 3.5, 3.3], U: 398, P: 380 }, { I: [8.1, 8.2, 8], U: 402, P: 4680 }, { I: [2.1, 2.2, 2.15], U: 400, P: 240 }] as { I: [number, number, number]; U: number; P: number }[]), o: ord(3, 2) })),
   draw: (p) => b24(p),
-  text: () => '<b>Warnung:</b> 400 V sind lebensgefährlich. Gemessen hat die Elektrofachperson, du wertest aus. Das Bild zeigt die Messwerte an einem Drehstrommotor. a) Wie gross ist der Strom im Durchschnitt? b) Wie gross ist die Scheinleistung S? c) Wie gross ist cos φ? d) Sind die drei Leiter gleich belastet? e) Läuft der Motor leer oder belastet?',
+  text: () => '<b>Warnung:</b> 400 V sind lebensgefährlich. Gemessen hat die Elektrofachperson, du wertest aus. Das Bild zeigt die Messwerte an einem Drehstrommotor. Der Leistungsmesser –PG4 zeigt schon die Leistung aller drei Leiter zusammen. a) Wie gross ist der Strom im Durchschnitt? b) Wie gross ist die Scheinleistung S? c) Wie gross ist cos φ? d) Sind die drei Leiter gleich belastet? e) Läuft der Motor leer oder belastet?',
   asks: (p) => { const r = r24(p), leer = r.c < 0.4; return [
     { k: 'a) I', unit: 'A', v: r.I, d: 2 }, { k: 'b) S', unit: 'VA', v: r.S, d: 0 }, { k: 'c) cos φ', unit: '', v: r.c, d: 2, tol: 0.035 },
     W('d) Belastung', p.o[0], 'praktisch gleich, also symmetrisch', [['deutlich verschieden, also unsymmetrisch', 'Die Ströme unterscheiden sich nur um wenige Prozent. Das gilt als symmetrisch.'], ['nur zwei gleich, also ist ein Leiter defekt', 'Bei einem Defekt wäre ein Strom fast null oder viel grösser.']]),
