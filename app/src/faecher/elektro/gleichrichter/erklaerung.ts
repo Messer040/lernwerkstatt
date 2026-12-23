@@ -79,7 +79,7 @@ export const SCHRITTE: SchrittMap = {
   gl9: (p) => {
     const d = mittelB2(p.us), i = mA(d, p.r), v1 = (o = {}): Bild => () => B.verlaufBild('E1', { dach: 'Û', ...o }), v2 = (o = {}): Bild => () => B.verlaufBild('B2', { dach: 'Û', ...o });
     return E([
-      [gegGes(`${l(`U_S = ${p.us} V`)}, R_L = ${p.r} Ω`, `Mittelwert ${l('U_d')} bei E1 und B2, Strom ${m('I')}`), () => B.b2Bild({ us: `U_S = ${p.us} V`, ul: 'U_d', rl: 'R_L' })],
+      [gegGes(`${l(`U_S = ${p.us} V`)}, R_L = ${p.r} Ω`, `Mittelwert ${l('U_d')} bei E1 und B2, Strom ${m('I')}`), () => B.e1Bild({ us: `U_S = ${p.us} V`, ul: 'U_d', rl: 'R_L' })],
       ['Mittelwert heisst: Berge abtragen und Täler füllen, bis alles gleich hoch ist. Bei E1 fehlt jede zweite Halbwelle.', v1()],
       [`a) ${eq(`${l('U_d')} = 0,45 · ${p.us} V = ${l(fmt(mittelE1(p.us)) + ' V')}`)}`, R(v1({ mittel: 'U_d' }), `U_d = 0,45 · ${p.us} V`, `U_d = ${fmt(mittelE1(p.us))} V`)],
       [`b) B2 nutzt beide Halbwellen, also doppelt so viel: ${eq(`${l('U_d')} = 0,9 · ${p.us} V = ${l(fmt(d) + ' V')}`)}`, R(v2({ mittel: 'U_d' }), `U_d = 0,9 · ${p.us} V`, `U_d = ${fmt(d)} V`)],

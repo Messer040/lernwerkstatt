@@ -17,13 +17,15 @@ const spannung = (s: S, x: number, y1: number, y2: number, t: string, links = fa
   pfeil(s, 'L', x, y1, x, y2);
   T(s, x + (links ? -10 : 10), (y1 + y2) / 2 + 7, t, { fill: C.L, ...B, 'text-anchor': links ? 'end' : 'start' });
 };
-/** Orange Leitung = hier fliesst Strom (liegt unter den Bauteilen). Pfeilspitze in der Mitte der längsten Strecke. */
-const weg = (s: S, pts: number[][]) => {
+/** Orange Leitung = hier fliesst Strom (liegt unter den Bauteilen). Pfeilspitzen bei pf = [x, y, Grad], sonst eine in der Mitte der längsten Strecke. */
+const weg = (s: S, pts: number[][], pf?: number[][]) => {
   zug(s, pts, { stroke: C.V, 'stroke-width': 6, opacity: 0.85 });
+  const spitze = (x: number, y: number, w: number) => s.append(el('path', { d: 'M-9,-11 L11,0 L-9,11 Z', fill: C.V, stroke: '#fff', 'stroke-width': 1.5, transform: `translate(${x} ${y}) rotate(${w})` }));
+  if (pf) { pf.forEach(([x, y, w]) => spitze(x, y, w)); return; }
   let b = 0, l = 0;
   pts.slice(1).forEach((p, i) => { const d = Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]); if (d > l) { l = d; b = i; } });
   const [x1, y1] = pts[b], [x2, y2] = pts[b + 1], w = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
-  s.append(el('path', { d: 'M-9,-11 L11,0 L-9,11 Z', fill: C.V, stroke: '#fff', 'stroke-width': 1.5, transform: `translate(${(x1 + x2) / 2} ${(y1 + y2) / 2}) rotate(${w})` }));
+  spitze((x1 + x2) / 2, (y1 + y2) / 2, w);
 };
 
 /** Diode. Mitte (x, y), w = Richtung der Spitze in Grad (0 = rechts, −90 = oben). z = Z-Diode. */
@@ -216,7 +218,9 @@ export function b2Bild(o: BO = {}) {
   const XT = 60, YP = 40, YM = 300, XK = 385, XC = 455, XL = 550, XS = XT + 26;
   if (o.weg) weg(s, o.weg === 1
     ? [[XS, O[1]], O, R, [R[0], YP], [XL, YP], [XL, YM], [L[0], YM], L, U, [XS, U[1]]]
-    : [[XS, U[1]], U, R, [R[0], YP], [XL, YP], [XL, YM], [L[0], YM], L, O, [XS, O[1]]]);
+    : [[XS, U[1]], U, R, [R[0], YP], [XL, YP], [XL, YM], [L[0], YM], L, O, [XS, O[1]]],
+    // Hinweg am Transformator, oben, durch die Last nach unten, Rückweg
+    [[(XS + O[0]) / 2 + 10, o.weg === 1 ? O[1] : U[1], 0], [505, YP, 0], [XL, 100, 90], [(L[0] + XK) / 2, YM, 180], [(XS + O[0]) / 2 + 10, o.weg === 1 ? U[1] : O[1], 180]]);
   if (o.kurz) { const p = [[XS, O[1]], O, (o.falsch ?? 0) < 2 ? R : L, U, [XS, U[1]]]; weg(s, o.pol === 2 ? p.reverse() : p); }
   trafo(s, XT, O[1], U[1]);
   zug(s, [[XS, O[1]], O]); zug(s, [[XS, U[1]], U]);
@@ -244,7 +248,7 @@ export function b2Bild(o: BO = {}) {
     });
   } else {
     if (o.us) { pfeil(s, 'L', XS + 16, O[1] + 18, XS + 16, U[1] - 18); T(s, 8, U[1] + 48, o.us, { ...B, fill: C.L }); }
-    if (o.ul) { pfeil(s, 'L', XK, YP + 16, XK, YM - 18); T(s, XK + 10, o.c ? 235 : 178, o.ul, { ...B, fill: C.L }); }
+    if (o.ul) { pfeil(s, 'L', XK, YP + 16, XK, YM - 18); T(s, XK + (o.c ? -10 : 10), o.c ? 235 : 178, o.ul, { ...(o.c ? E : {}), ...B, fill: C.L }); }
   }
   if (o.c) { kondensator(s, XC, YP, YM, o.cplus ?? 'o'); punkt(s, XC, YP); punkt(s, XC, YM); T(s, XC + 26, 178, o.c, B); }
   rV(s, XL, 170, 70);
@@ -372,8 +376,8 @@ export type Schutz = 'ohne' | 'gut' | 'verpolt' | 'reihe' | 'varistor';
 function pfad(s: S, x: number, art: Schutz, o: { zustand?: 'ein' | 'aus'; namen?: boolean } = {}) {
   const YO = 60, YU = 330, YK = 245, x2 = x + 76, auf = o.zustand === 'aus', nm = o.namen !== false;
   const frei = auf && (art === 'gut' || art === 'varistor');
-  if (o.zustand === 'ein') weg(s, art === 'verpolt' ? [[x, YO], [x, 185], [x2, 185], [x2, 290], [x, 290], [x, YU]] : [[x, YO], [x, YU]]);
-  if (frei) weg(s, [[x, 205], [x, 290], [x2, 290], [x2, 185], [x, 185], [x, 210]]);
+  if (o.zustand === 'ein') weg(s, art === 'verpolt' ? [[x, YO], [x, 185], [x2, 185], [x2, 290], [x, 290], [x, YU]] : [[x, YO], [x, YU]], art === 'verpolt' ? [[x + 38, 185, 0], [x + 38, 290, 180]] : undefined);
+  if (frei) weg(s, [[x, 205], [x, 290], [x2, 290], [x2, 185], [x, 185], [x, 210]], [[x, 209, 90], [x + 38, 290, 0], [x + 38, 185, 180]]);
   line(s, x, YO, x, 85, D); punkt(s, x, YO); punkt(s, x, YU);
   oeffner(s, x, 85, auf, nm ? '–SF1' : '');
   line(s, x, 145, x, YU, D);
@@ -406,7 +410,7 @@ export function leuchteBild(o: { zustand?: 'ein' | 'aus'; frei?: boolean; rs?: s
   const s = blatt(370, 'Relaisspule mit Leuchte parallel');
   const x = 250, x2 = 350, x3 = 450, YO = 60, YU = 330, auf = o.zustand === 'aus';
   if (o.zustand === 'ein') { weg(s, [[x, 175], [x2, 175], [x2, 300], [x, 300]]); weg(s, [[x, YO], [x, YU]]); }
-  if (auf) { const r = o.frei ? x3 : x2; weg(s, [[x, 215], [x, 300], [r, 300], [r, 175], [x, 175], [x, 220]]); }
+  if (auf) { const r = o.frei ? x3 : x2; weg(s, [[x, 215], [x, 300], [r, 300], [r, 175], [x, 175], [x, 220]], [[x, 198, 90], [x + 50, 300, 0], [x + 50, 175, 180]]); }
   schienen(s, 120, 520);
   line(s, x, YO, x, 80, D); oeffner(s, x, 80, auf); line(s, x, 140, x, YU, D); punkt(s, x, YO); punkt(s, x, YU);
   zug(s, [[x, 175], [x2, 175], [x2, 300], [x, 300]]); punkt(s, x, 175); punkt(s, x, 300);

@@ -78,12 +78,12 @@ export const AUFGABEN_2: Task[] = sauber([
     title: 'Kondensator auswählen',
     gen: erst({ us: 24, o: [[0, 1], [1, 0, 2]] }, () => ({ us: pick([6, 9, 12, 15, 18, 24]), o: ord(2, 3) })),
     draw: (p) => B.b2Bild({ us: `U_S = ${p.us} V`, ul: 'U_C', c: '–C1', cplus: 'o', titel: 'Brücke mit Glättungskondensator' }),
-    text: (p) => `Hinter die Brücke kommt ein gepolter Kondensator (Elko). Der Transformator liefert ${l(`U_S = ${p.us} V`)}. a) Wie gross ist der Scheitelwert Û von U_S? b) Bis auf welche Spannung ${l('U_C')} lädt sich der Kondensator, wenn zwei Dioden je 0,7 V brauchen? c) Die Nennspannung soll mindestens 20 % höher sein. Welchen Elko nimmst du? d) Was passiert, wenn er verkehrt eingebaut wird?`,
+    text: (p) => `Hinter die Brücke kommt ein gepolter Kondensator (Elko). Der Transformator liefert ${l(`U_S = ${p.us} V`)}. a) Wie gross ist der Scheitelwert Û von U_S? b) Bis auf welche Spannung ${l('U_C')} lädt sich der Kondensator, wenn zwei Dioden je 0,7 V brauchen? c) Die Nennspannung soll mindestens 20 % höher sein. Welches ist der kleinste passende Elko? d) Was passiert, wenn er verkehrt eingebaut wird?`,
     asks: (p) => {
       const n = elko(spitze(p.us)), i = NENN.indexOf(n), um = [i - 1, i - 2, i + 1, i + 2].filter((k) => k >= 0 && k < NENN.length).slice(0, 2).map((k) => NENN[k]);
       return [
         { k: 'a) Û', unit: 'V', v: Math.SQRT2 * p.us }, { k: 'b) U_C', unit: 'V', v: spitze(p.us) },
-        W('c) Nennspannung', p.o[1], `${n} V`, um.map((x): [string, string] => [`${x} V`, x < n ? `Nötig sind mindestens ${fmt(1.2 * spitze(p.us))} V. ${x} V ist zu wenig.` : `Geht auch, ist aber unnötig gross. ${n} V reicht schon.`])),
+        W('c) Nennspannung', p.o[1], `${n} V`, um.map((x): [string, string] => [`${x} V`, x < n ? `Nötig sind mindestens ${fmt(1.2 * spitze(p.us))} V. ${x} V ist zu wenig.` : `Geht auch, ist aber nicht der kleinste. ${n} V reicht schon.`])),
         W('d) Verpolt', p.o[0], 'er wird heiss und kann platzen', [['er lädt sich einfach nicht auf', 'Leider nicht so harmlos: Durch einen verpolten Elko fliesst ein grosser Strom.']]),
       ];
     },
@@ -241,7 +241,7 @@ export const AUFGABEN_2: Task[] = sauber([
         { k: 'a) R_V', unit: 'Ω', v: ((p.UE - p.UZ) / (p.IL + p.IZ)) * 1000 },
         W('b) E12-Wert', p.o[0], `${p.e} Ω`, [[`${p.g} Ω`, 'Zu gross: Dann fliesst zu wenig Strom, und für die Z-Diode bleibt nicht genug übrig.'], [`${p.e / 10} Ω`, 'Zehnmal zu klein: Der Strom wird riesig, Z-Diode und Widerstand werden zu heiss.']]),
         { k: 'c) P', unit: 'W', v: P, tol: 0.03, d: 3 },
-        { kind: 'choice', k: 'd) Belastbarkeit', opts: st, a: st.indexOf(p.p), why: st.map((x) => (x === p.p ? undefined : +x.replace(',', '.').split(' ')[0] < P ? 'Zu klein. Der Widerstand würde verbrennen.' : 'Geht, ist aber grösser als nötig. Nimm den kleinsten Wert, der sicher über P liegt.')) },
+        { kind: 'choice', k: 'd) Belastbarkeit', opts: st, a: st.indexOf(p.p), why: st.map((x) => (x === p.p ? undefined : +x.replace(',', '.').split(' ')[0] < P ? 'Zu klein. Der Widerstand wird zu heiss und geht kaputt.' : 'Geht, ist aber grösser als nötig. Nimm den kleinsten Wert, der sicher über P liegt.')) },
       ];
     },
     fehler: (p) => [
@@ -257,7 +257,7 @@ export const AUFGABEN_2: Task[] = sauber([
       `c) ${eq(`${v('P')} = (${l('U_E')} − ${l('U_Z')})² : R_V = (${fmt(u, 1)} V)² : ${p.e} Ω = ${v(fmt(u * u / p.e, 3) + ' W')}`)}`,
       `d) Der nächste grössere Wert ist <b>${p.p}</b>.`,
     ]; },
-    loesungsbild: (p) => B.zBild({ UE: `${p.UE} V`, RV: `${p.e} Ω`, UZ: `${fmt(p.UZ, 1)} V`, last: true, I: `${p.IL + p.IZ} mA`, IZ: `${p.IZ} mA`, IL: `${p.IL} mA` }),
+    loesungsbild: (p) => { const I = mA(p.UE - p.UZ, p.e); return B.zBild({ UE: `${p.UE} V`, RV: `${p.e} Ω`, UZ: `${fmt(p.UZ, 1)} V`, last: true, I: `${fmt(I, 1)} mA`, IZ: `${fmt(I - p.IL, 1)} mA`, IL: `${p.IL} mA` }); }, // Ströme mit dem gewählten Normwert
   }),
 
   task({

@@ -176,15 +176,15 @@ export const AUFGABEN_1: Task[] = sauber([
       W('b) Folge', p.o[0], 'Kurzschluss in jeder zweiten Halbwelle', [['Kurzschluss in beiden Halbwellen', 'In einer Halbwelle ist der Weg durch die verkehrte Diode gesperrt. Dann fliesst gar kein Strom.'], ['Wechselspannung an der Last', 'Zwei Dioden in Folge überbrücken die Last. Der Strom fliesst an ihr vorbei.']]),
     ],
     tipps: () => ['In einer richtigen Brücke zeigen alle vier Spitzen in Richtung der Plus-Klemme.', 'Vergleiche die vier Dioden: Welche zeigt anders als die anderen?', 'Verfolge dann den Strom: Kommt er durch zwei Dioden zurück zum Transformator, ohne die Last zu treffen?'],
-    loesung: (p) => [`a) ${B.NAMEN[p.f]} ist verkehrt. Alle Spitzen müssen von der Minus-Seite zur Plus-Seite zeigen.`, 'b) In einer Halbwelle fliesst der Strom durch zwei Dioden direkt zum Transformator zurück. Das ist ein Kurzschluss, die Sicherung löst aus.', 'In der anderen Halbwelle sperrt die verkehrte Diode. Es fliesst nichts.', 'In der Praxis nimmt man darum oft einen fertigen Brückengleichrichter mit vier Anschlüssen (~ ~ + −).'],
+    loesung: (p) => [`a) ${B.NAMEN[p.f]} ist verkehrt. Alle Spitzen müssen von der Minus-Seite zur Plus-Seite zeigen.`, 'b) In einer Halbwelle fliesst der Strom durch zwei Dioden direkt zum Transformator zurück. Das ist ein Kurzschluss, die Sicherung löst aus.', 'In der anderen Halbwelle sperrt die verkehrte Diode. Es fliesst nichts.', 'In der Praxis nimmt man darum oft einen fertigen Brückengleichrichter mit vier Anschlüssen (~ ~ + −).', 'Warnung: Vor dem Transformator liegen 230 V. Berühren kann tödlich sein. Vor jeder Arbeit an der Brücke den Netzstecker ziehen.'],
   }),
 
   task({
     id: 'gl9', karte: 'gleichrichter', stufe: 2, familie: 'rechnen', src: AL + '70, Mittelwert der Gleichspannung',
     title: 'Mittelwert bei E1 und B2',
     gen: erst({ us: 24, r: 100 }, () => ({ us: pick([6, 10, 12, 15, 18, 24, 30, 48]), r: pick([47, 68, 100, 150, 220]) })),
-    draw: (p) => B.b2Bild({ us: `U_S = ${p.us} V`, ul: 'U_d', rl: 'R_L' }),
-    text: (p) => `Ein Transformator liefert ${l(`U_S = ${p.us} V`)} (Effektivwert). Wie gross ist der Mittelwert ${l('U_d')} der Gleichspannung a) mit der Einwegschaltung E1 und b) mit der Brücke B2? c) Welcher Strom fliesst bei B2 im Mittel durch R_L = ${p.r} Ω? Die Spannung an den Dioden vernachlässigst du.`,
+    draw: (p) => B.e1Bild({ us: `U_S = ${p.us} V`, ul: 'U_d', rl: 'R_L' }),
+    text: (p) => `Im Bild siehst du die Einwegschaltung E1. Der Transformator liefert ${l(`U_S = ${p.us} V`)} (Effektivwert). Wie gross ist der Mittelwert ${l('U_d')} der Gleichspannung a) mit E1 und b) mit einer Brücke B2 am gleichen Transformator? c) Welcher Strom I fliesst bei B2 im Mittel durch R_L = ${p.r} Ω? Die Spannung an den Dioden vernachlässigst du.`,
     asks: (p) => [{ k: 'a) U_d bei E1', unit: 'V', v: mittelE1(p.us) }, { k: 'b) U_d bei B2', unit: 'V', v: mittelB2(p.us) }, { k: 'c) I', unit: 'mA', v: mA(mittelB2(p.us), p.r) }],
     fehler: (p) => [
       { ask: 0, v: 0.9 * p.us, msg: '0,9 gilt für die Brücke B2. Bei E1 fehlt jede zweite Halbwelle, darum nur 0,45.' },

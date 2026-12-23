@@ -1,13 +1,13 @@
 // «Brücke B2 selbst verdrahten»: Antwortart schaltplan mit eigener kleiner Prüfung für beide Halbwellen.
 // Referenz: Automatiker-Lehrgang s070-2 (dort als Raute). Hier stehen die Dioden wie auf einer Klemmenplatte.
-import { C, blatt, line } from '../../../core/draw/svg';
+import { C, blatt, el, line } from '../../../core/draw/svg';
 import type { Klemme, Leitung, Probelauf, SchaltplanAsk } from '../../../core/types';
 import { netze } from '../../../core/schaltplan';
 import { zeichneLeitungen } from '../../../core/ui/schaltplan';
 import { diode, T, TEILE } from './bilder';
 
 /** Dioden: oben links, unten links, oben rechts, unten rechts. o/u = oberer und unterer Anschluss. */
-const X = [250, 380], Y1 = 90, Y2 = 230, H = 60, XL = 520, XT = 80;
+const X = [220, 400], Y1 = 90, Y2 = 230, H = 60, XL = 520, XT = 80;
 const ID = ['R1', 'R2', 'R3', 'R4'];
 const lage = (i: number): [number, number] => [X[i >> 1], i % 2 ? Y2 : Y1];
 
@@ -57,6 +57,8 @@ export function verdrahten(kehr: boolean): SchaltplanAsk {
     weich: [...ID.map((_, i): [number, number, number, number] => { const [x, y] = lage(i); return [x + 16, y + 14, 44, 32]; }), [XL + 16, 170, 44, 40]],
     basis: () => {
       const s = blatt(360, 'Transformator, vier Dioden und Last zum Verdrahten');
+      // Unsichtbarer Rahmen: Leitungen laufen bis 30 über den obersten und unter den untersten Anschluss, der Ausschnitt muss sie zeigen.
+      s.append(el('rect', { x: 40, y: Y1 - 32, width: 520, height: Y2 + H - Y1 + 64, fill: 'none' }));
       zeichneLeitungen(s, a, fest, 0, () => C.INK);
       TEILE.trafo(s, XT, 150, 250);
       for (const y of [150, 250]) line(s, XT + 26, y, 130, y, { 'stroke-width': 2 });
