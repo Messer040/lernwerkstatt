@@ -19,33 +19,40 @@ const tisch = (s: S, y = 180, x = 140, w = 400) => poly(s, [[x, y], [x + w, y], 
 const Q = (seite = false) => (s: S) => { achsen(s); tisch(s); if (seite) poly(s, [[180, 60], [210, 60], [210, 180], [180, 180]], GEST); poly(s, [[210, 90], [440, 90], [440, 180], [210, 180]]); };
 const wellePrisma = (bund = false) => (s: S) => {
   achsen(s); tisch(s, 190);
-  poly(s, [[240, 146], [400, 146], [410, 190], [230, 190]], GEST); wort(s, 320, 176, 'Prisma', { 'text-anchor': 'middle', fill: C.INK });
   if (bund) { poly(s, [[180, 104], [470, 104], [470, 146], [180, 146]]); poly(s, [[180, 84], [240, 84], [240, 166], [180, 166]]); } else poly(s, [[180, 104], [470, 104], [470, 146], [180, 146]]);
+  poly(s, [[240, 134], [440, 134], [440, 190], [240, 190]], GEST); wort(s, 340, 170, 'Prisma', { 'text-anchor': 'middle', fill: C.INK }); // Prisma liegt davor und verdeckt den unteren Teil der Welle
   mittellinie(s, 160, 125, 490, 125);
 };
 const kugel = (s: S) => { achsen(s); tisch(s, 190); poly(s, [[220, 130], [420, 130], [420, 190], [220, 190]], GEST); s.append(el('path', { d: 'M268,130 L320,182 L372,130 Z', fill: '#fff', stroke: C.INK, 'stroke-width': 2 })); kreis(s, 320, 108, 52); mittellinie(s, 255, 108, 385, 108); mittellinie(s, 320, 44, 320, 172); };
 const stift = (s: S) => { achsen(s); tisch(s); poly(s, [[210, 90], [300, 90], [300, 180], [210, 180]], '#d7dde5'); poly(s, [[340, 90], [440, 90], [440, 180], [340, 180]], '#d7dde5'); poly(s, [[300, 76], [340, 76], [340, 180], [300, 180]], '#cfe4f7'); mittellinie(s, 320, 60, 320, 205); };
 const lager2 = (s: S) => { achsen(s); poly(s, [[180, 146], [220, 146], [220, 190], [180, 190]], GEST); poly(s, [[420, 146], [460, 146], [460, 190], [420, 190]], GEST); tisch(s, 190); poly(s, [[160, 104], [260, 104], [260, 146], [160, 146]]); poly(s, [[380, 104], [480, 104], [480, 146], [380, 146]]); poly(s, [[260, 84], [380, 84], [380, 166], [260, 166]]); mittellinie(s, 140, 125, 500, 125); };
 interface Fall { teil: (s: S) => void; geg: string; t1: string; g1: FG[]; z1: (s: S) => void; t2?: string; g2?: FG[]; z2?: (s: S) => void; frei: string; zf: (s: S) => void }
+/** Drehpfeile grün wie im Achsenkreuz: um x (Ellipse steht), um y (Kreis in der Bildebene), um z (Ellipse liegt). */
+const bogen = (s: S, d: string) => s.append(el('path', { d, fill: 'none', stroke: C.M, 'stroke-width': 3, 'marker-end': 'url(#' + s.getAttribute('data-mid') + 'M)' }));
+const umX = (s: S, x: number, y: number) => bogen(s, `M${x + 7},${y - 24} A10 28 0 1 0 ${x + 7},${y + 24}`);
+const umY = (s: S, x: number, y: number, r: number) => bogen(s, `M${x - r},${y} A${r} ${r} 0 1 1 ${x},${y + r}`);
+const umZ = (s: S, x: number, y: number) => bogen(s, `M${x - 36},${y} A38 11 0 1 0 ${x + 36},${y}`);
+/** Verschieben in y: Pfeil aus der Bildebene heraus. */
+const inY = (s: S, x: number, y: number) => { s.append(el('circle', { cx: x, cy: y, r: 14, fill: '#fff', stroke: C.L, 'stroke-width': 3 })); punkt(s, x, y, C.L, 5); wo(s, x + 23, y + 6, 'y', C.L); };
 const achse = (s: S) => linie(s, 150, 125, 500, 125, 5, { stroke: C.M, 'stroke-opacity': 0.75 });
 const FALL: Fall[] = [
   { teil: Q(), geg: 'Bezug A ist eine Ebene, Normale in z', t1: 'Nach unten geht nichts: Verschieben in z ist weg. Satt aufliegen heisst auch: kein Kippen um x und kein Kippen um y. Eine Ebene sperrt 1 + 2 = 3.', g1: ['tz', 'rx', 'ry'], z1: (s) => gruen(s, 214, 180, 436, 180),
-    frei: 'Schieb ein Buch auf dem Tisch. Es rutscht nach rechts, nach hinten und dreht sich um z. Das sind 3 freie Bewegungen.', zf: (s) => doppel(s, 270, 135, 380, 135) },
+    frei: 'Schieb ein Buch auf dem Tisch. Es rutscht nach rechts, nach hinten und dreht sich um z. Das sind 3 freie Bewegungen.', zf: (s) => { doppel(s, 230, 140, 330, 140); inY(s, 376, 140); umZ(s, 325, 68); } },
   { teil: wellePrisma(), geg: 'Bezug A ist die Achse der Welle, in x-Richtung', t1: 'Das lange Prisma hält die Achse fest. Sie kann nicht in y und nicht in z weg: 2 Verschiebungen. Sie kann nicht schief stehen, also nicht um y und z drehen: 2 Drehungen.', g1: ['ty', 'tz', 'ry', 'rz'], z1: achse,
-    frei: 'Fass die Welle an. Du kannst sie der Länge nach schieben (x) und um sich selbst drehen (um x). Das sind 2 freie Bewegungen.', zf: (s) => { doppel(s, 250, 70, 390, 70); dreh(s, 520, 125, 22); } },
+    frei: 'Fass die Welle an. Du kannst sie der Länge nach schieben (x) und um sich selbst drehen (um x). Das sind 2 freie Bewegungen.', zf: (s) => { doppel(s, 250, 70, 390, 70); umX(s, 520, 125); } },
   { teil: kugel, geg: 'Bezug A ist der Mittelpunkt der Kugel', t1: 'Die Aufnahme hält den Mittelpunkt fest. Er kann in keine Richtung weg: 3 Verschiebungen sind gesperrt. Drehungen sperrt ein Punkt keine.', g1: ['tx', 'ty', 'tz'], z1: (s) => punkt(s, 320, 108, C.M, 9),
-    frei: 'Die Kugel lässt sich in der Pfanne in jede Richtung drehen: um x, um y und um z. Das sind 3 freie Bewegungen.', zf: (s) => dreh(s, 320, 108, 70) },
+    frei: 'Die Kugel lässt sich in der Pfanne in jede Richtung drehen: um x, um y und um z. Das sind 3 freie Bewegungen.', zf: (s) => { umX(s, 398, 88); umY(s, 320, 108, 32); umZ(s, 320, 40); } },
   { teil: Q(true), geg: 'A = Unterseite (Normale z), B = Seitenfläche (Normale x)', t1: 'A ist eine Ebene. Sie sperrt Verschieben in z, Kippen um x und Kippen um y. Das sind 3.', g1: ['tz', 'rx', 'ry'], z1: (s) => gruen(s, 214, 180, 436, 180),
     t2: 'B stoppt das Verschieben in x. Die Seite liegt am Anschlag an, darum dreht das Teil auch nicht mehr um z. Das Kippen sperrt schon A. Neu sind nur 2.', g2: ['tx', 'rz'], z2: (s) => gruen(s, 210, 94, 210, 176),
-    frei: 'Drück das Teil auf A und an B. Es rutscht nur noch dem Anschlag entlang, nach vorn und hinten (y). Das ist 1 Bewegung.', zf: (s) => { s.append(el('circle', { cx: 325, cy: 135, r: 14, fill: '#fff', stroke: C.L, 'stroke-width': 3 })); punkt(s, 325, 135, C.L, 5); wo(s, 348, 141, 'y', C.L); } },
+    frei: 'Drück das Teil auf A und an B. Es rutscht nur noch dem Anschlag entlang, nach vorn und hinten (y). Das ist 1 Bewegung.', zf: (s) => inY(s, 325, 135) },
   { teil: stift, geg: 'A = Unterseite (Normale z), B = Achse der senkrechten Bohrung', t1: 'A ist eine Ebene. Sie sperrt Verschieben in z, Kippen um x und Kippen um y. Das sind 3.', g1: ['tz', 'rx', 'ry'], z1: (s) => { gruen(s, 214, 180, 296, 180); gruen(s, 344, 180, 436, 180); },
     t2: 'Der Stift steckt in der Bohrung. Das Teil kann nicht mehr in x und nicht mehr in y weg. Schief stehen verhindert schon A. Neu sind nur 2.', g2: ['tx', 'ty'], z2: (s) => linie(s, 320, 64, 320, 200, 5, { stroke: C.M, 'stroke-opacity': 0.75 }),
-    frei: 'Das Teil sitzt auf dem Stift wie ein Rad auf der Achse. Es kann nur noch um z drehen. Das ist 1 Bewegung.', zf: (s) => { s.append(el('path', { d: 'M284,58 A38 11 0 1 0 356,58', fill: 'none', stroke: C.L, 'stroke-width': 3 })); kreuzweg(s, 356, 58); } },
+    frei: 'Das Teil sitzt auf dem Stift wie ein Rad auf der Achse. Es kann nur noch um z drehen. Das ist 1 Bewegung.', zf: (s) => umZ(s, 320, 58) },
   { teil: wellePrisma(true), geg: 'A = Achse der Welle (x-Richtung), B = Stirnfläche am Bund', t1: 'Die Achse kann nicht in y und z weg: 2 Verschiebungen. Sie kann auch nicht schief stehen: 2 Drehungen (um y und z). Das sind 4.', g1: ['ty', 'tz', 'ry', 'rz'], z1: achse,
-    t2: 'Der Bund stösst am Prisma an. Damit ist das Schieben in x gesperrt. Schief stehen verhindert schon A. Neu ist nur 1.', g2: ['tx'], z2: (s) => { gruen(s, 240, 86, 240, 102); gruen(s, 240, 148, 240, 164); },
-    frei: 'Die Welle dreht noch um ihre eigene Achse, also um x. Bei einem runden Teil stört das nicht. Das ist 1 Bewegung.', zf: (s) => dreh(s, 520, 125, 22) },
+    t2: 'Der Bund stösst am Prisma an. Damit ist das Schieben in x gesperrt. Schief stehen verhindert schon A. Neu ist nur 1.', g2: ['tx'], z2: (s) => gruen(s, 240, 138, 240, 164),
+    frei: 'Die Welle dreht noch um ihre eigene Achse, also um x. Bei einem runden Teil stört das nicht. Das ist 1 Bewegung.', zf: (s) => umX(s, 520, 125) },
   { teil: lager2, geg: 'A-B = gemeinsame Achse von zwei Lagersitzen, in x-Richtung', t1: 'Achtung, A-B ist nur <b>ein</b> Bezug: eine Achse. Sie kann nicht in y und z weg: 2 Verschiebungen. Sie kann nicht schief stehen: 2 Drehungen. Zusammen 4.', g1: ['ty', 'tz', 'ry', 'rz'], z1: achse,
-    frei: 'In den Lagern dreht die Welle um x. In Längsrichtung (x) hält sie noch nichts fest. Das sind 2 freie Bewegungen.', zf: (s) => { doppel(s, 250, 60, 390, 60); dreh(s, 530, 125, 22); } },
+    frei: 'In den Lagern dreht die Welle um x. In Längsrichtung (x) hält sie noch nichts fest. Das sind 2 freie Bewegungen.', zf: (s) => { doppel(s, 250, 60, 390, 60); umX(s, 530, 125); } },
 ];
 function kreuzweg(s: S, x: number, y: number) { s.append(el('path', { d: `M${x - 9},${y - 4} L${x + 1},${y - 12} L${x + 6},${y + 2} Z`, fill: C.L })); }
 const ALLE: FG[] = ['tx', 'ty', 'tz', 'rx', 'ry', 'rz'];

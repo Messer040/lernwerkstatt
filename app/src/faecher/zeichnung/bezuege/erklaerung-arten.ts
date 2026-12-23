@@ -87,7 +87,7 @@ export const ARTEN: SchrittMap = {
   b9: () => {
     const r = P4('0,1', ['A', 'B', 'C']);
     return E([
-      ['Der Rahmen hat drei Bezugsfelder nebeneinander. Überleg dir: Wäre das Teil auch dann genau gleich gelegen, wenn man anders anfängt?', nurRahmen(r, 2, 3, 4)],
+      ['Der Rahmen hat drei Bezugsfelder nebeneinander. Überleg dir: Liegt das Teil genau gleich, wenn du mit einer anderen Fläche anfängst?', nurRahmen(r, 2, 3, 4)],
       ['Kein Teil ist genau rechtwinklig. Hier ist die Seite B etwas schief, stark übertrieben. Links liegt zuerst A satt auf, rechts zuerst B. Das Kreuz ist der verlangte Ort.', paar({ t: 'zuerst A', gut: true, z: schief('A') }, { t: 'zuerst B', gut: false, z: schief('B') }, 176)],
       ['a) Es ist dasselbe Teil. Im rechten Bild sitzt die Bohrung aber neben dem Kreuz. Also: <b>Das Teil liegt anders, das Ergebnis kann ändern</b>. Der Wert 0,1 bleibt gleich.', dazu(paar({ t: 'zuerst A', gut: true, z: schief('A') }, { t: 'zuerst B', gut: false, z: schief('B') }, 176), (s) => { for (const x of [160, 480]) s.append(el('circle', { cx: x, cy: 144, r: 34, fill: 'none', stroke: '#e0b400', 'stroke-width': 4 })); })],
       ['b) Die Zeichnung sagt die Reihenfolge mit dem Platz, nicht mit dem Alphabet. Der primäre Bezug: <b>Er steht im ersten Bezugsfeld</b>. Im letzten steht der tertiäre.', nurRahmen(r, 2)],

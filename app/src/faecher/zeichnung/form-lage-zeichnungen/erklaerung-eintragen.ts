@@ -45,8 +45,9 @@ export const EINTRAGEN: SchrittMap = {
       ['Die Anschlagfläche steht senkrecht, die Unterseite liegt waagrecht. Der Winkel ist 90°. Also <b>Rechtwinkligkeit</b>. Neigung nimmt man bei anderen Winkeln.', t(1, 0)],
       ['Die Fläche muss zwischen zwei Ebenen Platz haben, die senkrecht zu A stehen. Kippt sie zu viel, stösst sie an.', senkrecht('flaeche', '0,1')],
       ['Der Wert ist <b>0,1</b>. Kein ⌀, denn toleriert ist eine Fläche. ⌀ gibt es nur bei einer Achse.', t(2, 1)],
-      ['Rechtwinklig wozu? Zur Unterseite <b>A</b>. Das Dreieck sitzt direkt auf der Kante, neben dem Mass 70. Darum ist die Fläche gemeint.', rm(t(3, 2), 58, 90, 6, 9)],
-      ['Kontrolle mit der Regel: Dreieck neben dem Mass heisst Fläche. Am Mass wäre eine Mitte gemeint. Hier braucht es die Fläche, also stimmt es.', lageRegel()],
+      ['Rechtwinklig wozu? Zur Unterseite <b>A</b>. Im Rahmen steht darum A im letzten Feld.', rm(t(3, 2), 58, 90, 6, 9)],
+      ['Jetzt zum Dreieck. Der Bezug ist eine Fläche, also gehört es: <b>Auf der Kontur der Unterseite oder auf ihrer Verlängerung.</b> Am Masspfeil wäre eine Mitte gemeint, nicht die Fläche.', lageRegel()],
+      ['Kontrolle an der Zeichnung: Das Dreieck sitzt links unten direkt auf der Kante. Es steht nicht in der Verlängerung einer Masslinie. A ist also die Unterseite.', lm(rm(b, 58, 90, 6, 9), C.M, [50, 84, 120, 84])],
     ]);
   },
   fz11: () => {
@@ -57,7 +58,8 @@ export const EINTRAGEN: SchrittMap = {
       ['Die Achse kann nach links, rechts, vorn und hinten kippen. Die Zone muss rundum gleich eng sein. Das ist ein Zylinder, senkrecht auf A.', senkrecht('achse', '⌀0,01')],
       ['Ein Zylinder bekommt das Zeichen ⌀ vor dem Wert: <b>⌀0,01</b>. Ohne ⌀ dürfte der Zapfen in einer Richtung beliebig kippen.', t(2, 1)],
       ['Bezug ist die Auflagefläche <b>A</b>. Das Dreieck sitzt direkt auf der Kante unten.', rm(t(3, 2), 70, 88, 6, 9)],
-      ['Kontrolle am Pfeil: Er trifft die verlängerte Masslinie ⌀16 h6. Am Mass gilt die Achse. Neben dem Mass wäre nur der Mantel gemeint.', lageRegel(true)],
+      ['Woran sieht man, dass die Achse gemeint ist? <b>Der Pfeil steht in der Verlängerung der Masslinie ⌀16 h6.</b> Neben dem Mass, direkt auf der Kante, wäre nur der Mantel gemeint.', lageRegel(true)],
+      ['Warum nicht wegen dem A? A ist hier eine Fläche und nur der Bezug. Das tolerierte Element zeigt immer der Pfeil. Er trifft hier das Mass ⌀16 h6.', rm(t(3), 98, 30, 6, 5)],
     ]);
   },
   fz12: () => {

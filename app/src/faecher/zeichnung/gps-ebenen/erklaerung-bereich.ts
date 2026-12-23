@@ -75,7 +75,7 @@ export const BEREICH: SchrittMap = {
       [`d) Beide Grenzen müssen halten. Ganze Länge: ${zwei(s0)} ${s0 > tg ? '>' : '≤'} ${zwei(tg)}. Teillänge: ${zwei(f)} ${f > tt ? '>' : '≤'} ${zwei(tt)}. Urteil: <b>${antwort('eb10', p, 3)}</b>.`, tab([['', 'gemessen', 'erlaubt', 'Urteil'], ['ganze Länge', zwei(s0), zwei(tg), s0 > tg ? 'zu viel' : 'gut'], ['200 mm', zwei(f), zwei(tt), f > tt ? 'zu viel' : 'gut']], [140, 120, 110, 110], [s0 > tg ? '1,3' : '', f > tt ? '2,3' : ''])],
       [`e) Der schiefe Tisch steigt auf je 200 mm höchstens ${h(tt)} mm. In ${L} mm stecken ${n} solche Stücke: ${eq(`${n} · ${h(tt)} = ${h(voll)} mm`)}`, mitZeilen(schief(L, tt, tg, 0), [`${n} · ${h(tt)} = ${h(voll)} mm`])],
       [`Auch die ganze Länge hat eine Grenze: ${o} mm. Die kleinere Zahl gewinnt. Er darf höchstens <b>${h(m)} mm</b> ansteigen. ${voll > tg ? 'Die ganze Länge bremst zuerst.' : 'Die Teillänge bremst zuerst.'}`, mitZeilen(schief(L, tt, tg, 2), [`${h(voll)} oder ${o}: höchstens ${h(m)} mm`], { resultat: true })],
-      [`Kontrolle: ${h(m)} : ${n} ergibt ${m % n ? 'rund ' : ''}${fmt(m / n / 100, 3)} mm auf je 200 mm. Erlaubt sind ${h(tt)} mm. Und ${h(m)} ist nicht mehr als ${o}. Beide Grenzen halten.`, tab([['', 'Anstieg', 'erlaubt'], [`${L} mm`, h(m), o], ['200 mm', fmt(m / n / 100, 3), h(tt)]], [140, 130, 130])],
+      [`Kontrolle: ${h(m)} : ${n} ergibt ${(m * 10) % n ? 'rund ' : ''}${fmt(m / n / 100, 3)} mm auf je 200 mm. Erlaubt sind ${h(tt)} mm. Und ${h(m)} ist nicht mehr als ${o}. Beide Grenzen halten.`, tab([['', 'Anstieg', 'erlaubt'], [`${L} mm`, h(m), o], ['200 mm', fmt(m / n / 100, 3), h(tt)]], [140, 130, 130])],
     ]);
   },
   eb11: (p) => {

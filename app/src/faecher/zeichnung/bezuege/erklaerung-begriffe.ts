@@ -81,7 +81,7 @@ export const BEGRIFFE: SchrittMap = {
       [`So stünde ${g} im Rahmen. Daneben stehen Zahlen, Zeichen und andere Buchstaben. Wer schnell liest, liest das letzte Feld falsch.`, nurRahmen(r, 3)],
       [`${WIE[g]} Man verwechselt ${g} also <b>${PARTNER[g]}</b>.`, () => B.verwechslung({ hervor: g })],
       [`Die anderen Antworten gehören zu den anderen gesperrten Buchstaben: ${anders.map((a) => `${a} ${PARTNER[a]}`).join(', ')}.`, () => B.verwechslung()],
-      [`Kontrolle: Mit C statt ${g} gibt es kein Rätsel mehr. C sieht wie keine Zahl und kein Zeichen aus.`, nurRahmen(z('position', '0,1', ['A', 'C'], { zone: '⌀' }), 3)],
+      [`Kontrolle: Mit C statt ${g} gibt es kein Rätsel mehr. C sieht keiner Zahl und keinem Zeichen ähnlich.`, nurRahmen(z('position', '0,1', ['A', 'C'], { zone: '⌀' }), 3)],
     ]);
   },
   b24: (p) => {
