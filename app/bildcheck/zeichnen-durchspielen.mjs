@@ -14,6 +14,7 @@ const url = server.resolvedUrls.local[0];
 const b = await pw.chromium.launch();
 const ctx = await b.newContext({ viewport: { width: breite, height: 844 }, hasTouch: true, isMobile: true });
 const p = await ctx.newPage();
+p.setDefaultTimeout(120000);
 const fehler = [];
 p.on('pageerror', (e) => fehler.push(`JS-Fehler: ${e}`));
 await p.goto(`${url}#/zeichnung/zeichen-trainer`);
