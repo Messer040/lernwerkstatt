@@ -2,7 +2,7 @@
 import type { SchrittMap } from '../../../core/erklaerung';
 import { C, el, mittellinie } from '../../../core/draw/svg';
 import type { SymId } from '../../../core/gps';
-import { E, dazu, gegGes, hebe, mitZeilen, type Bild } from '../../../core/schritte';
+import { E, dazu, gegGes, hebe, mitZeilen, tausche, type Bild } from '../../../core/schritte';
 import { eq, l, r, v } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
 import { hs } from '../gps-werkstatt/aufgaben';
@@ -221,7 +221,7 @@ export const VERFAHREN: SchrittMap = {
     const b = lauf('prismen', 'koaxialitaet', mm(p.tol), p.f), gut = p.f <= p.tol;
     return E([
       [gegGes(`${v(`${tk('KO')} = ⌀${mm(p.tol)} mm`)} zu A-B, Rundlauf ${l(`${fk('L')} = ${mm(p.f)} mm`)}, Rundheit gut`, 'Achsenversatz, erlaubter Versatz, Entscheid'), b],
-      [`Koaxialität toleriert die <b>Achse</b> des Mittelteils. Ihre Zone ist ein ${v('Zylinder')} um die ${r('Achse A-B')}. Eine Achse kann die Uhr aber nicht berühren.`, zonenBild('koaxialitaet', { w: `⌀${mm(p.tol)}` })],
+      [`Koaxialität toleriert die <b>Achse</b> des Mittelteils. Ihre Zone ist ein ${v('Zylinder')} um die ${r('Achse A-B')}. Eine Achse kann die Uhr aber nicht berühren.`, tausche(zonenBild('koaxialitaet', { w: `⌀${mm(p.tol)}` }), ['Bezug A', 'Bezug A-B'])],
       ['Darum misst du den Mantel. Beim Drehen kreist die versetzte Achse um A-B. Einmal steht der Mantel hoch, eine halbe Drehung später tief.', kreisen(p.f, p.tol, {})],
       [`a) Die Uhr sieht den Versatz zweimal, oben und unten: ${eq(`Versatz ≈ ${mm(p.f)} : 2 = ${l(`${mm(p.f / 2)} mm`)}`)}`, mitZeilen(kreisen(p.f, p.tol, { e: true }), [`Versatz ≈ ${mm(p.f)} : 2 = ${mm(p.f / 2)} mm`], { resultat: true })],
       [`b) ⌀${mm(p.tol)} ist ein Durchmesser. Von der Mitte weg bleibt nur der Radius: ${eq(`${mm(p.tol)} : 2 = ${l(`${mm(p.tol / 2)} mm`)}`)}`, mitZeilen(kreisen(p.f, p.tol, { zone: true }), [`erlaubt: ${mm(p.tol)} : 2 = ${mm(p.tol / 2)} mm`], { resultat: true })],

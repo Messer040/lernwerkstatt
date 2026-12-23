@@ -74,7 +74,7 @@ const deckelZonen = (p: { ax: number; ay: number; ap: number }, o: { sim: boolea
   return dazu(b, (s) => {
     S4.forEach(([x, y]) => zoneK(s, x, y, 9)); P2.forEach(([x, y]) => zoneK(s, x + d, y + d * 0.6, 6));
     if (d) P2.forEach(([x, y]) => { kr(s, x + d, y + d * 0.6, 8, { stroke: ROT }); einPfeil(s, x - 24, y - 26, x + d - 5, y + d * 0.6 - 9, 'F'); });
-    if (o.nr) [...S4, ...P2].forEach(([x, y], i) => { const u = y > 300 ? -26 : 34; t(s, x + (i > 3 ? 16 : i === 1 || i === 2 ? -30 : 20), y + (i > 3 ? 26 : u > 0 ? 24 : -12), String(i + 1), { fill: C.V, 'font-weight': 700 }); });
+    if (o.nr) [...S4, ...P2].forEach(([x, y], i) => { const u = y > 300 ? -26 : 34; t(s, x + (i > 3 ? 16 : i === 3 ? 48 : i ? -30 : 20), y + (i > 3 ? 26 : u > 0 ? 24 : -12), String(i + 1), { fill: C.V, 'font-weight': 700 }); });
     if (o.mass) { const [a, c] = [S4[0], P2[0]]; lin(s, a[0], a[1], c[0], a[1], { stroke: C.L, 'stroke-width': 3 }); lin(s, c[0], a[1], c[0], c[1], { stroke: C.L, 'stroke-width': 3 }); lin(s, a[0], a[1], c[0], c[1], { 'stroke-width': 3 }); }
   });
 };

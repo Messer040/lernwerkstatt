@@ -2,7 +2,7 @@
 import type { SchrittMap } from '../../../core/erklaerung';
 import { C, el } from '../../../core/draw/svg';
 import { SYMBOLE, z, type Art, type SymId } from '../../../core/gps';
-import { E, dazu, type Bild } from '../../../core/schritte';
+import { E, dazu, tausche, type Bild } from '../../../core/schritte';
 import { r, v } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
 import * as B from './bilder';
@@ -119,7 +119,7 @@ export const ARTEN_SCHRITTE: SchrittMap = {
       [`c) Toleriert ist eine Fläche. Sie steht unter 90° zur ${r('Achse B')}. Zone: zwei Ebenen im Abstand 0,02. Also <b>Rechtwinkligkeit 0,02 B</b>.`, dazu(zonenBild('gesamtAxial', { w: '0,02' }), (s) => { const x = Array.from(s.querySelectorAll('text')).find((e) => e.textContent === 'Bezugsachse A')!; x.textContent = 'Bezugsachse B'; })],
       ['d) Das Stiftloch hat einen festen Ort neben der Bohrung B. Die Zone ist ein Zylinder. Also <b>Position</b> mit ⌀.', gest((s) => { lin(s, 320, 184, 464, 152, { stroke: C.R, 'stroke-width': 2 }); kr(s, 464, 152, 14, { stroke: C.V, fill: '#fde7d9', 'fill-opacity': 0.7 }); kr(s, 464, 152, 3, { fill: C.INK }); })],
       ['Die Reihenfolge zählt: Primär D zuerst, dann B. Richtig ist <b>Position ⌀0,1 D B</b>. «B D» würde das Teil zuerst an B ausrichten.', rahmenListe([[z('position', '0,1', ['D', 'B'], { zone: '⌀' })], 'D primär, B sekundär', true], [[z('position', '0,1', ['B', 'D'], { zone: '⌀' })], 'falsche Reihenfolge', false])],
-      ['Kontrolle Koaxialität: Sie verlangt eine <b>gemeinsame</b> Achse. Das Stiftloch liegt aber neben B. Darum passt nur Position.', zonenBild('koaxialitaet')],
+      ['Kontrolle Koaxialität: Sie verlangt eine <b>gemeinsame</b> Achse. Das Stiftloch liegt aber neben B. Darum passt nur Position.', tausche(zonenBild('koaxialitaet'), ['Bezug A', 'Bezug B'])],
     ]);
   },
 };
