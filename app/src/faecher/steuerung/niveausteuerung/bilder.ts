@@ -125,7 +125,7 @@ export function blatt1(o: { marke?: string[]; ohne?: string } = {}): S {
   for (const [t, yy] of Object.entries(y)) { const x0 = { L1: X[0], L2: X[1], L3: X[2], N, PE }[t]!; L(s, x0, yy, 590, yy, t === 'N' ? gest : t === 'PE' ? pe(590 - x0) : {}); T(s, 598, yy + 6, t, { 'font-size': KL }); }
   const dot = (x: number, yy: number) => s.append(el('circle', { cx: x, cy: yy, r: 4, fill: C.INK }));
   // Motorzweig
-  const G = [232, 260, 288], pm = 316;
+  const G = [232, 260, 288], pm = 322;
   G.forEach((x, i) => {
     const yy = [y.L1, y.L2, y.L3][i]; dot(x, yy); L(s, x, yy, x, 288); pol(s, x, 288, 'schutz'); L(s, x, 348, x, 354);
     kasten(s, x - 14, 354, 28, 28); P(s, `M${x},354 v7 h-7 v14 h7 v7`, { 'stroke-width': 1.6 });
@@ -138,7 +138,7 @@ export function blatt1(o: { marke?: string[]; ohne?: string } = {}): S {
   T(s, 306, 322, '13–14 /2.1', { 'font-size': KL, fill: C.L }); T(s, 306, 344, '21–22 /3.3', { 'font-size': KL, fill: C.L });
   kreis(s, 260, 568, 34); T(s, 260, 565, 'M', { ...M, 'font-size': 22, 'font-weight': 600 }); T(s, 260, 586, '3~', M);
   dot(pm, y.PE); L(s, pm, y.PE, pm, 300, pe(36)); L(s, pm, 354, pm, 568, pe(214)); L(s, pm, 568, 294, 568); kreis(s, pm, 501, 5); T(s, pm + 9, 507, 'PE', { 'font-size': KL });
-  T(s, 212, 574, n('–MA1'), { ...E, 'font-weight': 600 }); T(s, 330, 562, '0,75 kW'); T(s, 330, 584, '1,9 A');
+  T(s, 212, 574, n('–MA1'), { ...E, 'font-weight': 600 }); T(s, 336, 584, '0,75 kW'); T(s, 336, 606, '1,9 A');
   // Netzteil
   const a = 440, b = 470; dot(a, y.L1); dot(b, y.N);
   L(s, a, y.L1, a, 288); pol(s, a, 288, 'ls'); L(s, a, 348, a, 398); L(s, b, y.N, b, 398, gest);
