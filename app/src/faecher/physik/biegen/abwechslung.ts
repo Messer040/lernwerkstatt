@@ -11,6 +11,7 @@ import { auf, bogen, v90, V90 } from './rechnen';
 const tab = (kopf: string[], zeilen: string[][]) =>
   `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const r1 = (x: number) => +x.toFixed(1);
+// L ist exakt. tol dort nur, damit `sauber` die Hinweise zum Abrunden (1 mm daneben) nicht als «zu nah» streicht.
 
 // ---------- b27: Hutprofil nur aus dem Text, v aus der Tabelle, ganze Breite aus der eigenen Skizze ----------
 type P27 = { f: number; h: number; t: number; r: number; s: number };
@@ -27,7 +28,7 @@ const B27: Task = task<P27>({
     return [
       { k: 'a) Biegestellen n', unit: '', v: 4, exakt: true, d: 0 },
       { k: 'b) v', unit: 'mm', v: w.v, exakt: true, d: 1 },
-      { k: 'c) L', unit: 'mm', v: w.L, exakt: true, d: 0 },
+      { k: 'c) L', unit: 'mm', v: w.L, exakt: true, tol: 0.0005, d: 0 },
       { k: 'd) ganze Breite', unit: 'mm', v: w.b, exakt: true, d: 1 },
     ];
   },
@@ -84,7 +85,7 @@ const B28: Task = task<P28>({
       { k: 'a) r min', unit: 'mm', v: w.rm, exakt: true, d: 0 },
       { k: 'b) r gewählt', unit: 'mm', v: w.r, exakt: true, d: 0 },
       { k: 'c) v', unit: 'mm', v: w.v, exakt: true, d: 1 },
-      { k: 'd) L', unit: 'mm', v: w.L, exakt: true, d: 0 },
+      { k: 'd) L', unit: 'mm', v: w.L, exakt: true, tol: 0.0005, d: 0 },
       W('e) Zu kleiner Radius', p.o[0], 'Das Blech reisst an der Aussenseite', [
         ['Das Blech reisst an der Innenseite', 'Innen wird das Blech gestaucht. Risse entstehen dort, wo es gestreckt wird.'],
         ['Das Blech reisst in der Blechmitte', 'In der Nähe der Mitte liegt die neutrale Faser. Dort ist die Dehnung null.'],
@@ -147,7 +148,7 @@ const B29: Task = task<P29>({
       { k: `a) v bei r = ${fmt(p.r[p.q], 1)}`, unit: 'mm', v: w.v[p.q], exakt: true, d: 1 },
       { kind: 'choice', k: 'b) falsch gemessen bei', opts: p.r.map((r) => `r = ${fmt(r, 1)} mm`), a: p.z, why: p.r.map((_, i) => (i === p.z ? undefined : `Dort ist v = ${fmt(p.a, 1)} + ${fmt(w.b[i], 1)} − 100 = ${fmt(w.v[i], 1)} mm. Das stimmt mit der Tabelle überein.`)) },
       { k: 'c) b richtig', unit: 'mm', v: r1(100 - p.a + w.v[p.z]), exakt: true, d: 1 },
-      { k: 'd) L', unit: 'mm', v: w.L, exakt: true, d: 0 },
+      { k: 'd) L', unit: 'mm', v: w.L, exakt: true, tol: 0.0005, d: 0 },
     ];
   },
   fehler: (p) => {
@@ -188,7 +189,7 @@ const B30: Task = task<P30>({
     const s = pick([4, 5, 6]);
     return { l1: pick([50, 60, 70]), l2: pick([30, 40, 50]), l3: pick([40, 50, 65]), al: pick([30, 45, 60]), r: s === 6 ? pick([35, 40]) : pick([30, 35, 40]), s, o: ord(4) };
   }),
-  text: (p) => `Ein Flachstahl (s = ${p.s} mm) wird zu einem Versatzbügel gebogen. Von links: ${l(p.l1 + ' mm')} gerade und waagrecht, dann ein Bogen von ${p.al}° nach oben, dann ${l(p.l2 + ' mm')} gerade, dann ein Bogen von ${p.al}° zurück, zuletzt ${l(p.l3 + ' mm')} gerade. Beide Bogen haben den Innenradius ${l(`r = ${p.r} mm`)}. r : s ist grösser als 5, also liegt die neutrale Faser in der Blechmitte. <b>Mach zuerst eine Skizze.</b> a) Wie liegen die beiden Endstücke zueinander? b) Mittlerer Durchmesser d_m der Bogen? c) Länge von einem Bogen auf der neutralen Faser? d) Gestreckte Länge L, auf ganze mm aufgerundet?`,
+  text: (p) => `Ein Flachstahl (s = ${p.s} mm) wird zu einem Versatzbügel gebogen. Von links: ${l(p.l1 + ' mm')} gerade und waagrecht, dann ein Bogen von ${p.al}° nach oben, dann ${l(p.l2 + ' mm')} gerade, dann ein Bogen von ${p.al}° zurück, zuletzt ${l(p.l3 + ' mm')} gerade. Beide Bogen haben den Innenradius ${l(`r = ${p.r} mm`)}. r : s ist grösser als 5, also liegt die neutrale Faser in der Blechmitte. <b>Mach zuerst eine Skizze.</b> a) Wie liegen die beiden Endstücke zueinander? b) Mittlerer Durchmesser d_m der Bogen? c) Länge von einem Bogen auf der neutralen Faser? d) Gestreckte Länge L, auf ganze mm aufgerundet? Rechne bei d) mit dem ungerundeten Bogen weiter.`,
   asks: (p) => {
     const w = w30(p);
     return [
@@ -199,7 +200,7 @@ const B30: Task = task<P30>({
       ]),
       { k: 'b) d_m', unit: 'mm', v: w.dm, exakt: true, d: 0 },
       { k: 'c) ein Bogen', unit: 'mm', v: w.bo, d: 1 },
-      { k: 'd) L', unit: 'mm', v: w.L, exakt: true, d: 0 },
+      { k: 'd) L', unit: 'mm', v: w.L, exakt: true, tol: 0.0005, d: 0 },
     ];
   },
   fehler: (p) => {
@@ -211,6 +212,7 @@ const B30: Task = task<P30>({
       { ask: 2, v: bogen(p.r, 0, p.al), msg: 'Du hast mit dem Innenradius gerechnet. Nimm d_m aus b).' },
       { ask: 3, v: auf(p.l1 + p.l2 + p.l3 + w.bo), msg: 'Es sind zwei Bogen.' },
       { ask: 3, v: p.l1 + p.l2 + p.l3, msg: 'Die zwei Bogen fehlen noch.' },
+      { ask: 3, v: w.L - 1, msg: 'Knapp daneben. Nimm den ungerundeten Bogen und runde L erst am Schluss auf, nicht ab.' },
     ];
   },
   tipps: () => [
@@ -244,7 +246,7 @@ const KR: Record<string, number[]> = {
 type P31 = { neu: string; i: number; s: number; a2: number };
 const w31 = (p: P31) => { const kA = KR.DC04[p.i], kN = KR[p.neu][p.i]; return { r2: VH[p.i] * p.s, vh: VH[p.i], kA, kN, a1A: p.a2 / kA, a1N: p.a2 / kN }; };
 const B31: Task = task<P31>({
-  id: 'b31', karte: 'rueck', stufe: 2, familie: 'waswaere', title: 'Anderes Blech, gleiches Werkzeug', src: 'Eigene Aufgabe, k_R nach Tabellenbuch S. 387',
+  id: 'b31', karte: 'rueck', stufe: 2, familie: 'waswaere', title: 'Anderes Blech: Winkel neu einstellen', src: 'Eigene Aufgabe, k_R nach Tabellenbuch S. 387',
   gen: erst<P31>({ neu: 'X12CrNi18-8', i: 2, s: 2, a2: 90 }, () => ({ neu: pick(['X12CrNi18-8', 'AlSiMgMn', 'CuZn33-R290']), i: pick([1, 2, 3]), s: pick([1, 1.5, 2]), a2: pick([60, 90, 120]) })),
   text: (p) => {
     const w = w31(p);
@@ -283,7 +285,7 @@ const B31: Task = task<P31>({
       `c) Tabelle, Zeile ${p.neu}, Spalte ${fmt(w.vh)}: <b>k_R = ${fmt(w.kN, 2)}</b>`,
       `d) ${eq(`α_1 = ${p.a2}° : ${fmt(w.kN, 2)} = <b>${fmt(w.a1N, 1)}°</b>`)}`,
       `e) DC04: ${eq(`α_1 = ${p.a2}° : ${fmt(w.kA, 2)} = ${fmt(w.a1A, 1)}°`)}. Unterschied: ${eq(`${fmt(w.a1N, 1)}° − ${fmt(w.a1A, 1)}° = <b>${fmt(w.a1N - w.a1A, 1)}°</b>`)}`,
-      'Wird der Werkstoff geändert, muss man die Biegemaschine neu einstellen. Sonst stimmt der Winkel nicht.',
+      'Wird der Werkstoff geändert, muss man die Biegemaschine neu einstellen. Sonst stimmt der Winkel nicht. Auch der Radius am Werkzeug muss passen: Kleineres k_R verlangt ein kleineres r_1.',
     ];
   },
   loesungsbild: (p) => { const w = w31(p); return A.rueckfederung({ a2: p.a2, a1: w.a1N, vh: w.vh, k: w.kN, t1: `α_1 = ${fmt(w.a1N, 1)}°`, t2: `α_2 = ${p.a2}°`, stoff: p.neu }); },

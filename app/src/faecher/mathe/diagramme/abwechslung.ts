@@ -105,7 +105,7 @@ const DG29: Task = task<P29>({
   ],
   loesung: (p) => [
     `Formel ohne Zahlen: ${eq(alsHtml('m′ = ρ · [π · d²|4]'))}`,
-    tab(['d', '10', '20', '30', '40', '50', '60'], [['m′', ...[10, 20, 30, 40, 50, 60].map((d) => fmt(RUND[d], 2))]]),
+    tab(['d', '10', '20', '30', '40', '50', '60'], [['m′', ...[10, 20, 30, 40, 50, 60].map((d) => fmt(RUND[d], 3))]]),
     `a) <b>${fmt(RUND[p.d], 2)} kg/m</b> &nbsp; b) <b>${fmt(RUND[2 * p.d], 2)} kg/m</b>`,
     `c) ${eq(`${fmt(RUND[2 * p.d], 2)} : ${fmt(RUND[p.d], 2)} = <b>${fmt(RUND[2 * p.d] / RUND[p.d], 1)}</b>`)}. Doppelter Durchmesser, vierfache Masse.`,
     'd) d steht im Quadrat: Die Kurve ist eine <b>Parabel</b>.',

@@ -39,7 +39,8 @@ export function hut(o: { f: number; h: number; t: number; r: number; s: number; 
   massH(s, X(B - o.f), X(B), y0 + 40, `${o.f}`, y0);
   massH(s, X(0), X(B), y0 + 84, o.b, y0);
   massH(s, X(o.f - o.s), X(o.f - o.s + o.t), y0 - H - 34, `${o.t}`, y0 - H);
-  massV(s, y0 - H, y0, X(0) - 34, `${o.h}`, X(o.f - o.s + e));
+  massV(s, y0 - H, y0, X(0) - 34, `${o.h}`, X(0));
+  line(s, X(o.f - o.s + e), y0 - H, X(0), y0 - H); // obere Masshilfslinie bis zum Deckel, die untere beginnt am Flansch
   // Innenradius: Masspfeil von aussen an den oberen linken Bogen, von der Innenseite her
   const c: P = [X(o.f - o.s + e), y0 - H + e * k], q: P = [c[0] - o.r * k * Math.SQRT1_2, c[1] - o.r * k * Math.SQRT1_2], w: P = [c[0] + 34, c[1] + 34];
   line(s, w[0], w[1], q[0], q[1], { 'marker-end': ref(s, 'D') });

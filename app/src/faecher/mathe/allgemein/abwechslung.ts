@@ -111,6 +111,8 @@ const AG32: Task = task<P32>({
 });
 
 // ---------- ag33: Materialkosten Bolzen, m′ aus dem Tabellenbuch ----------
+/** Beträge immer mit zwei Stellen nach dem Komma */
+const chf = (x: number) => x.toFixed(2).replace('.', ',');
 /** Rundstab aus Stahl: d in mm → m′ in kg/m (TB S. 163) */
 const RUND: Record<number, number> = { 16: 1.58, 20: 2.47, 25: 3.85, 30: 5.55, 40: 9.86 };
 type P33 = { d: number; n: number; l: number; z: number; pr: number };
@@ -118,7 +120,7 @@ const w33 = (p: P33) => { const L = (p.n * (p.l + p.z)) / 1000, m = L * RUND[p.d
 const AG33: Task = task<P33>({
   id: 'ag33', karte: 'prozent', stufe: 2, familie: 'kette', title: 'Was kostet das Material für die Bolzen?', src: 'Eigene Aufgabe, längenbezogene Masse nach Tabellenbuch S. 163',
   gen: erst<P33>({ d: 25, n: 24, l: 140, z: 5, pr: 3.2 }, () => ({ d: pick([16, 20, 25, 30, 40]), n: pick([12, 18, 24, 30]), l: pick([85, 110, 140, 160]), z: pick([4, 5]), pr: pick([2.8, 3.2, 3.6]) })),
-  text: (p) => `Für ${p.n} Bolzen braucht es blanken Rundstahl ⌀${p.d} mm. Jeder Bolzen ist fertig ${p.l} mm lang. Pro Bolzen rechnest du ${p.z} mm Zugabe für Sägen und Plandrehen. Der Händler verlangt ${fmt(p.pr, 2)} CHF pro kg ohne Mehrwertsteuer (Preis frei gewählt). a) Such die längenbezogene Masse m′ für diesen Rundstab im Tabellenbuch. b) Wie viele Meter Stahl brauchst du? c) Welche Masse hat er? d) Was kostet er mit 8,1 % Mehrwertsteuer?`,
+  text: (p) => `Für ${p.n} Bolzen braucht es blanken Rundstahl ⌀${p.d} mm. Jeder Bolzen ist fertig ${p.l} mm lang. Pro Bolzen rechnest du ${p.z} mm Zugabe für Sägen und Plandrehen. Der Händler verlangt ${chf(p.pr)} CHF pro kg ohne Mehrwertsteuer (Preis frei gewählt). a) Such die längenbezogene Masse m′ für diesen Rundstab im Tabellenbuch. b) Wie viele Meter Stahl brauchst du? c) Welche Masse hat er? d) Was kostet er mit 8,1 % Mehrwertsteuer?`,
   asks: (p) => {
     const w = w33(p);
     return [
@@ -149,7 +151,7 @@ const AG33: Task = task<P33>({
       `a) Tabelle Rundstab, d = ${p.d} mm: <b>m′ = ${fmt(RUND[p.d], 2)} kg/m</b>`,
       `b) ${eq(`L = ${p.n} · (${p.l} + ${p.z}) mm = ${fmt(w.L * 1000)} mm = <b>${fmt(w.L, 3)} m</b>`)}`,
       `c) ${eq(`m = ${fmt(RUND[p.d], 2)} kg/m · ${fmt(w.L, 3)} m = <b>${fmt(w.m, 2)} kg</b>`)}`,
-      `d) ${eq(`${fmt(w.m, 2)} kg · ${fmt(p.pr, 2)} CHF/kg = ${fmt(w.ne, 2)} CHF`)}, ${eq(`${fmt(w.ne, 2)} CHF · 1,081 = <b>${fmt(w.br, 2)} CHF</b>`)}`,
+      `d) ${eq(`${fmt(w.m, 2)} kg · ${chf(p.pr)} CHF/kg = ${chf(w.ne)} CHF`)}, ${eq(`${chf(w.ne)} CHF · 1,081 = <b>${chf(w.br)} CHF</b>`)}`,
       'Stahl bezahlt man nach Masse. Mit m′ aus der Tabelle sparst du das Volumen und die Dichte.',
     ];
   },

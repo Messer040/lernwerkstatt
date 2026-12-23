@@ -7,6 +7,7 @@ export function fassUndWanne(o: { d: number; h1: number; l: number; h2: number; 
   const becken = (x: number, b: number, h: number, voll: number) => {
     s.append(el('rect', { x, y: y0 - voll, width: b, height: voll, fill: '#f0d58a', stroke: 'none' }));
     s.append(el('line', { x1: x, y1: y0 - voll, x2: x + b, y2: y0 - voll, stroke: '#a67c1a', 'stroke-width': LB.breit }));
+    s.append(el('line', { x1: x, y1: y0 - h, x2: x + b, y2: y0 - h, stroke: C.INK, 'stroke-width': LB.breit })); // hinterer Rand, sichtbar hinter dem Schnitt
     s.append(el('path', { d: `M${x},${y0 - h} V${y0} H${x + b} V${y0 - h} H${x + b + w} V${y0 + w} H${x - w} V${y0 - h} Z`, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit, 'stroke-linejoin': 'round' }));
   };
   const xF = 100, xW = 330;
