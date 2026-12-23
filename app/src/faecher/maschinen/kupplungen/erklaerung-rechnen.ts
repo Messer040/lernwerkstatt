@@ -10,7 +10,7 @@ import { bogen, fluss, merk, pfeil, ring, wort } from './erklaerung-bilder';
 
 const PI = Math.PI;
 /** Zwischenwert mit so vielen Stellen, dass die gezeigte Rechnung beim Nachrechnen genau aufgeht. */
-const genug = (x: number, rechne: (x: number) => number, ab = 0): string => {
+export const genug = (x: number, rechne: (x: number) => number, ab = 0): string => {
   const z = fmt(rechne(x));
   for (let d = ab; d < 6; d++) if (fmt(rechne(+x.toFixed(d))) === z) return fmt(x, d);
   return fmt(x, 6);
