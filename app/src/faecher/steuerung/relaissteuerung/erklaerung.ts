@@ -224,7 +224,7 @@ export const SCHRITTE: SchrittMap = {
     return E([
       [`Lies die Meldung genau: ${s.sicht}`, () => hauptkreis()],
       [h ? 'Erste Frage: Zieht das Schütz an? Ja. Dann arbeitet der Steuerstromkreis.' : 'Erste Frage: Zieht das Schütz an und bleibt es angezogen? Nein. Dann liegt der Fehler vor der Spule.', Z(PL.direktanlauf(), h ? [t('–SF2')] : [])],
-      [`Also suchst du im <b>${s.kreis}</b>.`, h ? () => hauptkreis({ ein: true }) : rahmen(plan(PL.direktanlauf()), [76, 52, 280, 376])],
+      [`Also suchst du im <b>${s.kreis}</b>.`, h ? () => hauptkreis({ ein: true }) : rahmen(plan(PL.direktanlauf()), [76, 64, 280, 364])],
       [`${s.ursache} ${s.grund}`, p.s === 'phase' ? () => hauptkreis({ ein: true, fehlt: 1 }) : p.s === 'haupt' ? () => hauptkreis({ zeige: 'FC1' }) : p.s === 'thermo' ? Z(PL.direktanlauf(), [d('–FC2', '–SF2')]) : rahmen(plan(PL.direktanlauf()), [226, 256, 124, 80])],
       ['Merke: Schütz zieht an → Hauptstromkreis. Schütz zieht nicht an → Steuerstromkreis.', () => hauptkreis({ zeige: 'QA1' })],
     ]);
