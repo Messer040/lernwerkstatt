@@ -8,6 +8,7 @@ import { alsHtml } from '../../mathe/formelsatz';
 import { AUFGABEN } from './aufgaben';
 import { FORMELN_GEWINDEDREHEN, GEWINDEDREHEN, KARTE_GEWINDEDREHEN } from './gewindedrehen';
 import { PLATTEN_AUFGABEN } from './platten';
+import { ABWECHSLUNG } from './abwechslung';
 
 const fo = (s: string) => eq(alsHtml(s));
 
@@ -52,5 +53,5 @@ export const drehen: Kapitel = {
     falle: 'd in mm in n = v_c : (π · d) einsetzen (Faktor 1000), beim Plandrehen d statt d_m nehmen, die Anzahl Schnitte abrunden, v_c in der Leistung nicht durch 60 teilen.',
     test: 'Zuerst Einheiten prüfen: v_c in m/min, d in m, f in mm. Dann Formel ohne Zahlen hinschreiben, einsetzen, Resultat mit Einheit.',
   },
-  aufgaben: [...AUFGABEN, ...GEWINDEDREHEN, ...PLATTEN_AUFGABEN],
+  aufgaben: [...AUFGABEN, ...GEWINDEDREHEN, ...PLATTEN_AUFGABEN, ...ABWECHSLUNG],
 };

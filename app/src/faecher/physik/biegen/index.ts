@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const biegen: Kapitel = {
   id: 'biegen',
@@ -25,5 +26,5 @@ export const biegen: Kapitel = {
     { id: 'rueck', title: 'Rückfederung', ziel: 'Du stellst Werkzeugwinkel und Werkzeugradius so ein, dass das Werkstück nach dem Zurückfedern passt.', hilfreich: ['grund'] },
   ],
   erkl: ERKL['biegen'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

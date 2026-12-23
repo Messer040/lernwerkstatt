@@ -6,6 +6,7 @@ import { KLAUSUR } from './klausur';
 import { AUFGABEN_OHNE_BILD } from './ohne-bild';
 import { AUFGABEN_ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN_LEHRGANG } from './lehrgang';
+import { ABWECHSLUNG2 } from './abwechslung2';
 
 export const reihenschaltung: Kapitel = {
   id: 'reihe',
@@ -31,5 +32,5 @@ export const reihenschaltung: Kapitel = {
     { id: 'klausur', title: 'Probetest Reihenschaltung (30 P)', ziel: 'Du löst einen Test im Stil der Arbeitsblätter: Bezugspfeile, Formeln, Messgeräte, Eigenschaften, Maschenregel, Messwerte, Vorwiderstand und Rechnen. Die Punkte stehen im Titel.', hilfreich: ['teil', 'vorwid'] },
   ],
   erkl: ERKL['reihe'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...AUFGABEN_LEHRGANG, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...ABWECHSLUNG2, ...AUFGABEN_LEHRGANG, ...KLAUSUR],
 };

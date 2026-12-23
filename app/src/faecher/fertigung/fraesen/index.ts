@@ -5,6 +5,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../../mathe/formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 
 const fo = (s: string) => eq(alsHtml(s));
 
@@ -44,5 +45,5 @@ export const fraesen: Kapitel = {
     falle: 'd in mm in n = v_c : (π · d) einsetzen, z in v_f = n · f_z · z vergessen, beim Leistungsrechnen alle z statt nur z_e Schneiden nehmen, v_c nicht durch 60 teilen, l_s beim mittigen Fräsen addieren statt abziehen.',
     test: 'Zuerst Einheiten prüfen: v_c in m/min, d in m, f_z in mm, v_f in mm/min. Für L zuerst die Lage bestimmen: mittig, aussermittig (a_e grösser oder kleiner als d : 2) oder Umfangsfräsen.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

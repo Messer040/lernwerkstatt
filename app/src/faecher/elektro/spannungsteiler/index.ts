@@ -6,6 +6,7 @@ import { AUFGABEN_OHNE_BILD } from './ohne-bild';
 import { AUFGABEN_ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN_LEHRGANG } from './lehrgang';
 import { vdrSchutz } from './lehrgang-bilder';
+import { ABWECHSLUNG2 } from './abwechslung2';
 
 export const spannungsteiler: Kapitel = {
   id: 'teiler',
@@ -31,5 +32,5 @@ export const spannungsteiler: Kapitel = {
     { wort: 'Varistor (VDR)', erkl: 'Widerstand, der von der Spannung abhängt. Steigt die Spannung, sinkt sein Widerstand stark.', frage: 'Welches Bauteil sperrt bei normaler Spannung fast und leitet bei einer Spannungsspitze?', bsp: 'Überspannungsschutz parallel zu einer Magnetspule', bild: () => vdrSchutz() },
   ],
   erkl: ERKL['teiler'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...AUFGABEN_LEHRGANG],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...ABWECHSLUNG2, ...AUFGABEN_LEHRGANG],
 };

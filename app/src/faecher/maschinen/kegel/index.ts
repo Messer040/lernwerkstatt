@@ -7,6 +7,7 @@ import { AUFGABEN } from './aufgaben';
 import * as B from './bilder';
 import { MORSE } from './rechnen';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const kegel: Kapitel = {
   id: 'kegel',
@@ -60,5 +61,5 @@ export const kegel: Kapitel = {
     falle: 'α/2 und α verwechseln. Der Oberschlitten wird um α/2 geschwenkt. Und: tan(α/2) = C : 2, nicht C.',
     test: 'C = (D − d) : L = 1 : x. tan(α/2) = C : 2, α = 2 · α/2. Zwischenwerte nicht runden, Winkel in ° ′ ″ angeben.',
   },
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...KLAUSUR, ...ABWECHSLUNG],
 };

@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW } from './aufgaben-mw';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const bemassung: Kapitel = {
   id: 'bemassung',
@@ -33,5 +34,5 @@ export const bemassung: Kapitel = {
     { id: 'klausur', title: 'Probeklausur Bemassung (30 P)', ziel: 'Du findest Fehler und fehlende Masse, wählst die Bemassungsart und rechnest Abstände, Schrägen und Lochreihen.', hilfreich: ['grundregeln', 'arten', 'rechnen', 'pruefen'] },
   ],
   erkl: ERKL['bemassung'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...KLAUSUR, ...ABWECHSLUNG],
 };

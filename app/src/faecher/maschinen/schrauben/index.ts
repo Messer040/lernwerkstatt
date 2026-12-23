@@ -7,6 +7,7 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW } from './aufgaben-mw';
 import { PROBETEST } from './probetest';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 export const schrauben: Kapitel = {
@@ -75,5 +76,5 @@ export const schrauben: Kapitel = {
     falle: 'σ_zul = R_e : ν, nicht R_m. Kräfte durch die Anzahl Schrauben teilen. Bei Reibschluss durch μ teilen: Die Vorspannkraft muss viel grösser sein als die Querkraft.',
     test: 'Ohne Drehmomentkontrolle: F_B → R_e → σ_zul = R_e : 2,5 → S = F_B : σ_zul → Gewinde. Mit Kontrolle: F_V und M_A aus TB S. 232, p_vorh = F_V : A_P, p_max = 1,4 · p_vorh, S_P = p_G : p_max ≥ 1.',
   },
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...PROBETEST, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW, ...PROBETEST, ...KLAUSUR, ...ABWECHSLUNG],
 };

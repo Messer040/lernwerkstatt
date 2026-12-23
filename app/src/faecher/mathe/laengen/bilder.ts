@@ -477,3 +477,6 @@ export function feder(o: { D: number; d: number; i: number; tD: string; td: stri
   mass(s, [xa, yb], [xb, yb], 46, `i = ${String(o.i).replace('.', ',')}`);
   return s;
 }
+
+// Bausteine für die Abwechslungs-Bilder der Geometrie-Kapitel (Längen, Flächen, Volumen, Pythagoras, Winkelfunktionen)
+export { FS, HELL, HOF, add, bogen, dicke, hinweis, kr, mass, pol, poly, re, rund, schraff, text, winkelM, zug };

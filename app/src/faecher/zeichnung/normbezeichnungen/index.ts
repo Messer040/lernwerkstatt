@@ -2,6 +2,7 @@
 // Nach Tabellenbuch S. 218–249 und Normen-Auszug S. 244–276. Rechnen mit Schraubenkräften: Kapitel maschinen/schrauben.
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import { KLAUSUR } from './klausur';
 import { kopfStempel, senkungZyl, stifte } from './bilder';
 
@@ -46,5 +47,5 @@ export const normbezeichnungen: Kapitel = {
     falle: 'Bei der Scheibe den Loch-Ø statt der Gewindegrösse schreiben. R_e mit · 100 statt · 10 rechnen. Die Mutter zu schwach wählen.',
     test: 'Benennung Norm-M d×l-Klasse, z. B. ISO 4017-M12×80-8.8. R_m = a · 100, R_e = a · b · 10. Mutter = erste Zahl. Durchgangsloch mittel H13. Senktiefe t = k + h + Z.',
   },
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG, ...KLAUSUR],
 };

@@ -4,6 +4,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 const fo = (s: string) => eq(alsHtml(s));
@@ -66,5 +67,5 @@ export const flaechen: Kapitel = {
     q('Wie nennt man den Teil einer Blechtafel, den das Werkstück nicht braucht?', 'Verschnitt', 'A_V = A_Ges − A_W. In Prozent bezieht man ihn auf die Ausgangsfläche.', { merk: 'Ganze Tafel = 100 %.', bild: () => B.knotenblech({ L: 1500, B: 800, l1: 700, l2: 600, b2: 500 }) }),
     q('Wie heisst die Zahl η, die sagt, welcher Teil eines Blechstreifens zu Werkstücken wird?', 'Ausnutzungsgrad', 'Werkstückfläche pro Vorschub geteilt durch Streifenfläche pro Vorschub.', { merk: 'Werkstücke wenden oder versetzen macht η grösser.', bild: () => B.streifen({ d: 40, e: 3, a: 3 }) }),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

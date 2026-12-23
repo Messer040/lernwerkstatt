@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MW_FUEHRUNGEN } from '../mw-lager/aufgaben';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const fuehrungen: Kapitel = {
   id: 'fuehrungen',
@@ -24,5 +25,5 @@ export const fuehrungen: Kapitel = {
     { id: 'klausur', title: 'Probeklausur Führungen (30 P)', ziel: 'Du löst eine Klausur wie beim Lehrer: Führungsformen, Anforderungen, Ruckgleiten, Schwalbenschwanz, Schmierung, Wälzführungen und Kugelgewindetrieb nach Machine World 4.2.' },
   ],
   erkl: ERKL['fuehrungen'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MW_FUEHRUNGEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MW_FUEHRUNGEN, ...KLAUSUR, ...ABWECHSLUNG],
 };

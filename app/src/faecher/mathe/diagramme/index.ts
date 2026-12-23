@@ -3,6 +3,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 import { kreisflaeche } from './rechnen';
 
@@ -56,5 +57,5 @@ export const diagramme: Kapitel = {
     q('Wie heisst ein Säulendiagramm, das die Häufigkeit von Messwerten in Klassen zeigt?', 'Histogramm', 'Die Säulen stehen ohne Lücke nebeneinander. Viele Werte in der Mitte, wenige am Rand: Normalverteilung.'),
     q('Wie heisst ein Säulendiagramm mit nach Grösse sortierten Säulen und einer Summenlinie?', 'Paretodiagramm', 'Die grösste Säule steht links. So sieht man, welche wenigen Fehler die meisten Probleme machen (ABC-Analyse).', { falle: 'Die Säulen in der Reihenfolge der Liste zeichnen statt nach Grösse.' }),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

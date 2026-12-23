@@ -6,6 +6,7 @@ import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_OHNE_BILD } from './ohne-bild';
 import { AUFGABEN_ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN_LEHRGANG } from './lehrgang';
+import { ABWECHSLUNG2 } from './abwechslung2';
 import { KLAUSUR } from './klausur';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 
@@ -34,5 +35,5 @@ export const gemischt: Kapitel = {
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...AUFGABEN_LEHRGANG, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_OHNE_BILD, ...AUFGABEN_ABWECHSLUNG, ...ABWECHSLUNG2, ...AUFGABEN_LEHRGANG, ...KLAUSUR],
 };

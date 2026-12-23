@@ -3,6 +3,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq, f, l, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Omit<Begriff, 'wort' | 'erkl' | 'frage'> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -62,5 +63,5 @@ export const dichtungen: Kapitel = {
     q('Welche berührungslose Dichtung hält das Fett mit umlaufenden Nuten im Spalt?', 'Rillendichtung', 'Sie dichtet besser als der glatte Spalt. Beide Seiten müssen gleichen Druck haben, sonst wird das Fett hinausgedrückt.', { bsp: 'Spindel einer Werkzeugmaschine, Elektromotor.', bild: () => B.los('rille') }),
     q('Um wie viel Prozent ist die Schnur eines eingebauten O-Rings zusammengedrückt? Wie heisst diese Grösse?', 'Verpressung', 'Verpressung = (d_2 − h) : d_2. Mit d_2 = 3,53 mm und h = 2,7 mm sind es rund 24 %.', { falle: 'Durch d_2 teilen, nicht durch h.', bild: () => B.nutAussen({ D: 'D', d3: 'd_3', h: 'h' }) }),
   ],
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...KLAUSUR, ...ABWECHSLUNG],
 };

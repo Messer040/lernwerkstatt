@@ -6,6 +6,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../../mathe/formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 
 const fo = (s: string) => eq(alsHtml(s));
 
@@ -46,5 +47,5 @@ export const urformen: Kapitel = {
     falle: 'Modell kleiner statt grösser rechnen, S in mm statt in % einsetzen, bar nicht in N/cm² umrechnen (× 10), Sicherheit j teilen statt malnehmen, bei der Kühlzeit die Klammer vergessen.',
     test: 'Zuerst klären: Giessen (Metall) oder Spritzgiessen (Kunststoff)? Dann Formel ohne Zahlen, einsetzen mit Einheit, Resultat.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };
