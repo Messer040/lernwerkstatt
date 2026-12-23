@@ -197,7 +197,7 @@ export const GRUNDLAGEN: SchrittMap = {
       ['b) Metrische Gewinde haben 60°. Rohrgewinde haben <b>55°</b> und runde Spitzen.', hebe(gelbFeld(b, [164, 46, 314, 176]), '55°')],
       ['c) G ist aussen und innen zylindrisch. Zwischen den Gängen bleibt etwas Spiel, dort läuft Wasser durch. Dicht wird es erst mit einer Dichtung: <b>Nein, Dichtung nötig (zylindrisch).</b>', paarung(false)],
       ['d) Ein Kegel wird immer dicker. Drehst du ihn in ein zylindrisches Loch, klemmt er ringsum und dichtet: <b>Aussen R (kegelig), innen Rp (zylindrisch).</b> R gibt es nur aussen.', paarung(true)],
-      [`Kontrolle: ${g.Z} Gänge zu ${P} mm müssen einen Zoll geben. ${g.Z} · ${P} = ${fmt(g.Z * +steigungAusZoll(g.Z).toFixed(3), 1)} mm. Stimmt.`, mitZeilen(weg(g.Z, 'P', '25,4 mm'), [`${g.Z} · ${P} mm = ${fmt(g.Z * +steigungAusZoll(g.Z).toFixed(3), 1)} mm`])],
+      [`Kontrolle: ${g.Z} Gänge zu ${P} mm müssen einen Zoll geben. ${g.Z} · ${P} ≈ ${fmt(g.Z * +steigungAusZoll(g.Z).toFixed(3), 1)} mm. Stimmt.`, mitZeilen(weg(g.Z, 'P', '25,4 mm'), [`${g.Z} · ${P} mm ≈ ${fmt(g.Z * +steigungAusZoll(g.Z).toFixed(3), 1)} mm`])],
     ]);
   },
   gw44: (p) => {
