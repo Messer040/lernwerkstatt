@@ -28,7 +28,7 @@ const WG55: Task = task<{ v: number; o: number[][] }>({
   gen: erst({ v: 0, o: ord(4) }, () => ({ v: pick([0, 1, 2]), o: ord(4) })),
   text: (p) => {
     const r = REGAL[p.v], mm = m55(r);
-    return `Im Lager liegen vier Metallproben mit Etikett. Du wägst sie und tauchst sie in einen randvollen Becher. Das Wasser, das überläuft, fängst du auf.${tab(['Etikett', 'Masse in g', 'Wasser in ml'], r.e.map((e, i) => [SW[e].name, String(mm[i]), String(r.V[i])]))}Eine Probe trägt das falsche Etikett. Alle Dichten stehen im Tabellenbuch (Stoffwerte von festen Stoffen). a) Bei welcher Probe stimmt das Etikett nicht? b) Welche Dichte hat sie wirklich? c) Welche Dichte müsste sie nach dem Etikett haben (Tabellenbuch)? d) Welches Metall ist es wirklich?`;
+    return `Im Lager liegen vier Metallproben mit Etikett. Du wägst sie und tauchst sie in einen randvollen Becher. Das Wasser, das überläuft, fängst du auf.${tab(['Etikett', 'Masse<br>in g', 'Wasser<br>in ml'], r.e.map((e, i) => [SW[e].name, String(mm[i]), String(r.V[i])]))}Eine Probe trägt das falsche Etikett. Alle Dichten stehen im Tabellenbuch (Stoffwerte von festen Stoffen). a) Bei welcher Probe stimmt das Etikett nicht? b) Welche Dichte hat sie wirklich? c) Welche Dichte müsste sie nach dem Etikett haben (Tabellenbuch)? d) Welches Metall ist es wirklich?`;
   },
   asks: (p) => {
     const r = REGAL[p.v], mm = m55(r), rho = mm[r.z] / r.V[r.z];
@@ -52,7 +52,7 @@ const WG55: Task = task<{ v: number; o: number[][] }>({
     const r = REGAL[p.v], mm = m55(r), z = r.z;
     return [
       `${FOZ}${eq('ρ = m : V')}`,
-      tab(['Etikett', 'ρ gemessen', 'ρ Tabellenbuch'], r.e.map((e, i) => [SW[e].name, i === z ? `<b>${fmt(mm[i] / r.V[i], 2)}</b>` : fmt(mm[i] / r.V[i], 2), fmt(SW[e].rho, 2)])),
+      tab(['Etikett', 'ρ<br>gemessen', 'ρ Tabel-<br>lenbuch'], r.e.map((e, i) => [SW[e].name, i === z ? `<b>${fmt(mm[i] / r.V[i], 2)}</b>` : fmt(mm[i] / r.V[i], 2), fmt(SW[e].rho, 2)])),
       `a) Nur bei <b>${SW[r.e[z]].name}</b> passen die Werte nicht.`,
       `b) ${eq(`ρ = ${mm[z]} g : ${r.V[z]} cm³ = <b>${fmt(mm[z] / r.V[z], 2)} g/cm³</b>`)}`,
       `c) Tabellenbuch, ${SW[r.e[z]].name}: <b>${fmt(SW[r.e[z]].rho, 2)} kg/dm³</b>`,
@@ -137,7 +137,7 @@ const WG57: Task = task<P57>({
       { k: 'a) α Platte', unit: '10⁻⁶ 1/K', v: w.A, exakt: true, d: 1 },
       { k: 'b) α Rahmen', unit: '10⁻⁶ 1/K', v: w.B, exakt: true, d: 1 },
       { k: 'c) Δl Platte', unit: 'mm', v: w.da, d: 2 },
-      { k: 'd) Verschiebung', unit: 'mm', v: w.x, tol: 0.03, d: 2 },
+      { k: 'd) Verschiebung', unit: 'mm', v: w.x, tol: 0.05, d: 2 },
       W('e) Schraube im Langloch', p.o[0], 'am Ende weg vom Fixpunkt', [['am Ende beim Fixpunkt', 'Die Platte wächst vom Fixpunkt weg. Das Lochende beim Fixpunkt würde sofort gegen die Schraube drücken.'], ['genau in der Mitte', 'Dann ist die Hälfte vom Langloch nutzlos. Die Platte wächst hier nur in eine Richtung.']]),
     ];
   },

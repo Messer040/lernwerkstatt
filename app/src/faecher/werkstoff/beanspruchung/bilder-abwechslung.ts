@@ -57,7 +57,7 @@ export function kurbel(o: { R: string; e: string; F: string }) {
   massV(s, 202, 244, 500, '', 538);
   txt(s, 490, 230, o.e, { ...T, fill: C.L, 'text-anchor': 'end' });
   txt(s, 422, 160, 'Welle', { ...T, fill: C.GRAU });
-  txt(s, 536, 284, 'Griff', { ...T, fill: C.GRAU, 'text-anchor': 'end' });
+  txt(s, 528, 284, 'Griff', { ...T, fill: C.GRAU, 'text-anchor': 'end' });
   txt(s, 30, 324, 'Kreis mit Kreuz: F zeigt von dir weg, also nach unten.', { 'font-size': 18, fill: C.GRAU });
   return s;
 }

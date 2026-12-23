@@ -81,7 +81,7 @@ const NM46: Task = task<P46>({
       `a) EN AW-6082, T6: <b>R_p0,2 = ${a.R} N/mm²</b>. b) TiAl6V4, über 6 mm: <b>R_p0,2 = ${w[2].R} N/mm²</b>`,
       `c) ${eq(`S = ${fmt(p.F * 1000)} N · 1,5 : ${a.R} N/mm² = ${fmt(a.S, 1)} mm²`)}, ${eq(`d = √(4 · ${fmt(a.S, 1)} mm² : π) = <b>${fmt(a.d, 1)} mm</b>`)}`,
       `d) ${eq(`m = ${fmt(a.S, 1)} mm² · ${p.L} mm : 1000 · 2,7 g/cm³ = <b>${fmt(a.m, 0)} g</b>`)}`,
-      `e) Alle drei gerechnet:${tab(['Stange', 'S in mm²', 'd in mm', 'm in g'], w.map((x, i) => [x.n, fmt(x.S, 1), fmt(x.d, 1), i === 2 ? `<b>${fmt(x.m, 0)}</b>` : fmt(x.m, 0)]))}`,
+      `e) Alle drei gerechnet:${tab(['Stange', 'S<br>in mm²', 'd<br>in mm', 'm<br>in g'], w.map((x, i) => [x.n.replace('EN ', ''), fmt(x.S, 1), fmt(x.d, 1), i === 2 ? `<b>${fmt(x.m, 0)}</b>` : fmt(x.m, 0)]))}`,
       '<b>Die Titanstange</b> ist am leichtesten, obwohl Titan dichter ist als Aluminium. Es zählt die Festigkeit im Verhältnis zur Dichte. Dafür ist Titan viel teurer.',
     ];
   },
@@ -96,7 +96,7 @@ export const w47 = (p: P47) => { const [, E, rho] = STEIF[1], dSt = (p.F * 1000 
 const NM47: Task = task<P47>({
   id: 'nm47', karte: 'wahl', stufe: 3, familie: 'waswaere', title: 'Was wäre, wenn die Stange gleich steif sein muss?', src: 'eigene Aufgabe, E nach Tabellenbuch S. 42, ρ nach S. 124–125',
   gen: erst<P47>({ F: 20, S: 200, L: 1500, o: ord(3) }, () => ({ F: pick([15, 20, 24, 30]), S: pick([150, 200, 250, 300]), L: pick([1000, 1200, 1500, 2000]), o: ord(3) })),
-  text: (p) => `Eine Zugstange aus Stahl hat ${l(`S = ${p.S} mm²`)} und ${l(`L = ${p.L} mm`)}. Sie trägt ${f(`F = ${p.F} kN`)}, alles bleibt elastisch. Jemand will sie aus einer Aluminium-Legierung bauen, um Masse zu sparen.${tab(['Werkstoff', 'E in kN/mm²', 'ρ in kg/dm³'], STEIF.map(([n, E, r]) => [n, String(E), fmt(r, 2)]))}a) Um wie viel wird die Stahlstange länger? b) Um wie viel wird eine gleich dicke Aluminiumstange länger? c) Welchen Querschnitt braucht die Aluminiumstange, damit sie sich gleich wenig dehnt wie die Stahlstange? d) Welche Masse hat sie dann? e) Lohnt sich der Wechsel, wenn nur die Steifigkeit zählt?`,
+  text: (p) => `Eine Zugstange aus Stahl hat ${l(`S = ${p.S} mm²`)} und ${l(`L = ${p.L} mm`)}. Sie trägt ${f(`F = ${p.F} kN`)}, alles bleibt elastisch. Jemand will sie aus einer Aluminium-Legierung bauen, um Masse zu sparen.${tab(['Werkstoff', 'E in<br>kN/mm²', 'ρ in<br>kg/dm³'], STEIF.map(([n, E, r]) => [n, String(E), fmt(r, 2)]))}a) Um wie viel wird die Stahlstange länger? b) Um wie viel wird eine gleich dicke Aluminiumstange länger? c) Welchen Querschnitt braucht die Aluminiumstange, damit sie sich gleich wenig dehnt wie die Stahlstange? d) Welche Masse hat sie dann? e) Lohnt sich der Wechsel, wenn nur die Steifigkeit zählt?`,
   asks: (p) => {
     const w = w47(p);
     return [
@@ -146,7 +146,7 @@ const NM48: Task = task<P48>({
       { k: 'a) R_p0,2 bei R460', unit: 'N/mm²', v: 240, exakt: true, d: 0 },
       { k: 'b) R_p0,2 bei R530', unit: 'N/mm²', v: 350, exakt: true, d: 0 },
       W('c) bestellen', p.o[0], w.ok ? 'R530' : 'R460', [
-        [w.ok ? 'R460' : 'R530', w.ok ? `R460 gibt es auch, aber R530 ist fester und bis ⌀14 mm lieferbar.` : `R530 gibt es nur bis ⌀14 mm. ${p.d} mm ist zu dick.`],
+        [w.ok ? 'R460' : 'R530', w.ok ? 'R460 gibt es auch, aber R530 ist fester und bis ⌀14 mm lieferbar.' : `R530 gibt es nur bis ⌀14 mm. ${p.d} mm ist zu dick.`],
         ['keinen von beiden', 'R460 gibt es von ⌀5 bis ⌀40 mm. Das reicht hier.'],
       ]),
       { k: 'd) F_zul', unit: 'kN', v: w.F, d: 1 },
@@ -167,7 +167,7 @@ const NM48: Task = task<P48>({
     const w = w48(p);
     return [
       `${FOZ}${eq(f('F_zul') + ' = R_p0,2 : ν · S')}, ${eq('S = π · ' + l('d') + '² : 4')}`,
-      tab(['Zustand', 'Stangendurchmesser', 'R_p0,2 in N/mm²'], [['R460', '5 … 40 mm', '<b>240</b>'], ['R530', '5 … 14 mm', '<b>350</b>']]),
+      tab(['Zustand', 'Durchmesser<br>in mm', 'R_p0,2<br>in N/mm²'], [['R460', '5 … 40', '<b>240</b>'], ['R530', '5 … 14', '<b>350</b>']]),
       `c) ⌀${p.d} mm ist ${w.ok ? 'höchstens 14 mm: Du bestellst <b>R530</b>.' : 'mehr als 14 mm: Es bleibt nur <b>R460</b>.'}`,
       `d) ${eq(`S = π · (${p.d} mm)² : 4 = ${fmt(w.S, 1)} mm²`)}, ${eq(`F_zul = ${w.R} N/mm² : 1,5 · ${fmt(w.S, 1)} mm² = ${fmt(w.F * 1000, 0)} N = <b>${fmt(w.F, 1)} kN</b>`)}`,
       'Merke: Zum Werkstoff gehört immer auch der Zustand, und der hängt vom Durchmesser ab.',

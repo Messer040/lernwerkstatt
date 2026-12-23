@@ -55,7 +55,7 @@ export const AUSW: [string, string, string, string, string, number, string][] = 
 export const FALL52 = [
   { t: 'Die Abdeckung über einem Motor wird bis 95 °C warm. Benzin und Öl spritzen darauf. Sie wird eingeklebt.', x: 0, why: ['', 'POM hält Temperatur und Benzin aus, lässt sich aber kaum kleben.', 'PP ist gegen Benzin nicht beständig und lässt sich kaum kleben.', 'ABS geht nur bis 80 °C.'] },
   { t: 'Der Mitnehmer in einer Teilewaschanlage läuft bei 60 °C in Waschlauge. Manchmal kommt Benzin dazu. Er wird eingeklippst.', x: 1, why: ['PC ist gegen Laugen nicht beständig.', '', 'PP hält die Waschlauge aus, aber kein Benzin.', 'Für ABS nennt die Tabelle keine Beständigkeit gegen Laugen. POM ist dort sicher beständig.'] },
-  { t: 'Der Schwimmer in einem Waschlaugentank muss oben schwimmen (Lauge etwa wie Wasser). Er wird bis 90 °C warm. Benzin kommt nie dazu.', x: 2, why: ['PC ist gegen Laugen nicht beständig und geht unter (ρ über 1).', 'POM hält die Lauge aus, geht aber unter (ρ über 1).', '', 'ABS geht nur bis 80 °C und geht unter (ρ über 1).'] },
+  { t: 'Der Schwimmer in einem Waschlaugentank muss oben schwimmen (Lauge etwa wie Wasser). Er wird bis 90 °C warm. Benzin kommt nie dazu.', x: 2, why: ['PC ist gegen Laugen nicht beständig und geht unter (ρ über 1).', 'POM geht unter (ρ über 1). Der Schwimmer muss leichter sein als die Lauge.', '', 'ABS geht nur bis 80 °C und geht unter (ρ über 1).'] },
 ];
 type P52 = { v: number; b: number; h: number; o: number[][] };
 export const w52 = (p: P52) => { const a = AUSW[FALL52[p.v].x]; return { n: a[0], sS: a[5], S: p.b * p.h, F: (a[5] * p.b * p.h) / 3 }; };
@@ -161,7 +161,7 @@ const KS54: Task = task<{ v: number; o: number[][] }>({
   gen: erst({ v: 0, o: ord(4) }, () => ({ v: pick([0, 1, 2]), o: ord(4) })),
   text: (p) => {
     const r = REIHE54[p.v];
-    return `Vier Kunststoffe sind durcheinander: ${[...r.pr].sort().join(', ')}. Du legst von jedem einen Schnipsel in drei Bäder mit verschiedener Dichte (Wasser und zwei Salzlösungen). Oben in der Tabelle steht die Dichte der Bäder in g/cm³.${tab(['Schnipsel', ...r.bad.map((b, i) => `Bad ${i + 1}<br>${b.toFixed(2).replace('.', ',')}`)], r.pr.map((x, i) => [`P${i + 1}`, ...r.bad.map((b) => (SCHW[x] < b ? 'schwimmt' : 'sinkt'))]))}a) Welche Dichte hat PC (Tabellenbuch, Unterscheidungsmerkmale der Kunststoffe)? b) Welcher Schnipsel ist PC? c) Der PC-Schnipsel hat ${r.V} cm³. Welche Masse hat er? d) PP schwimmt im Wasser (ρ = 1,00 g/cm³). Wie viele Prozent von seinem Volumen sind unter Wasser?`;
+    return `Vier Kunststoffe sind durcheinander: ${[...r.pr].sort().join(', ')}. Du legst von jedem einen Schnipsel in drei Bäder mit verschiedener Dichte (Wasser und zwei Salzlösungen). Oben in der Tabelle steht die Dichte der Bäder in g/cm³.${tab(['', ...r.bad.map((b, i) => `Bad ${i + 1}<br>${b.toFixed(2).replace('.', ',')}`)], r.pr.map((x, i) => [`P${i + 1}`, ...r.bad.map((b) => (SCHW[x] < b ? 'schwimmt' : 'sinkt'))]))}a) Welche Dichte hat PC (Tabellenbuch, Unterscheidungsmerkmale der Kunststoffe)? b) Welcher Schnipsel ist PC? c) Der PC-Schnipsel hat ${r.V} cm³. Welche Masse hat er? d) PP schwimmt im Wasser (ρ = 1,00 g/cm³). Wie viele Prozent von seinem Volumen sind unter Wasser?`;
   },
   asks: (p) => {
     const r = REIHE54[p.v];

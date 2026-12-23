@@ -169,7 +169,7 @@ const WP63: Task = task<{ v: number }>({
     return [
       `${FOZ}${eq('HBW = 0,204 · ' + f('F') + ' : (π · D · (D − √(D² − d²)))')}`,
       `a) Tabellenbuch, D = ${fmt(w.D, 1)} mm, Beanspruchungsgrad ${w.g}: <b>F = ${fmt(w.F)} N</b>`,
-      tab(['Eindruck', 'd in mm', '2,5 · d', 'Randabstand'], w.e.map((x, i) => [String(i + 1), fmt(w.dm[i], 3), fmt(2.5 * w.dm[i], 2), i === w.z ? `<b>${fmt(x[2], 1)} zu klein</b>` : fmt(x[2], 1)])),
+      tab(['Eindruck', 'd<br>in mm', '2,5 · d<br>in mm', 'a<br>in mm'], w.e.map((x, i) => [String(i + 1), fmt(w.dm[i], 3), fmt(2.5 * w.dm[i], 2), i === w.z ? `<b>${fmt(x[2], 1)} zu klein</b>` : fmt(x[2], 1)])),
       `b) <b>Eindruck ${w.z + 1}</b> ist zu nahe am Rand. Er ist auch deutlich grösser als die anderen.`,
       `c) ${eq(`d = (${w.dm.filter((_, i) => i !== w.z).map((x) => fmt(x, 3)).join(' + ')}) mm : 3 = <b>${fmt(w.d, 3)} mm</b>`)}`,
       `d) ${eq(`√((${fmt(w.D, 1)} mm)² − (${fmt(w.d, 3)} mm)²) = ${fmt(wu, 3)} mm`)}`,
@@ -194,7 +194,7 @@ const WP64: Task = task<P64>({
   gen: erst<P64>({ i: 0, d: 10, x: 1.05, o: ord(3) }, () => ({ i: pick([0, 1, 2]), d: pick([8, 10, 12]), x: pick([1.05, 0.93]), o: ord(3) })),
   text: (p) => {
     const w = w64(p);
-    return `Im Umlaufbiegeversuch drehen fünf gleiche polierte Proben aus ${BW[p.i][0]} mit ${l(`d = ${p.d} mm`)}. Der Lagerabstand ist ${l('l = 100 mm')}. Jede Probe bekommt eine andere Biegekraft.${tab(['F in N', 'Lastwechsel N in Mio.', 'Ergebnis'], w.F.map((x, i) => [String(x), fmt(MIO[i], 1), i < 3 ? 'Bruch' : 'kein Bruch']))}a) Widerstandsmoment W der Probe? b) Lastamplitude L_a der ersten Probe? c) Welche Biegewechselfestigkeit zeigt die Messreihe? Nimm die grösste Lastamplitude ohne Bruch. d) Welchen Wert σ_bW nennt das Tabellenbuch (Dynamische Festigkeitswerte)? e) Was sagst du zum Stahl? Zeichne zum Schluss die Wöhlerkurve: N nach rechts, L_a nach oben.`;
+    return `Im Umlaufbiegeversuch drehen fünf gleiche polierte Proben aus ${BW[p.i][0]} mit ${l(`d = ${p.d} mm`)}. Der Lagerabstand ist ${l('l = 100 mm')}. Jede Probe bekommt eine andere Biegekraft.${tab(['F in N', 'Lastwechsel<br>N in Mio.', 'Ergebnis'], w.F.map((x, i) => [String(x), fmt(MIO[i], 1), i < 3 ? 'Bruch' : 'kein Bruch']))}a) Widerstandsmoment W der Probe? b) Lastamplitude L_a der ersten Probe? c) Welche Biegewechselfestigkeit zeigt die Messreihe? Nimm die grösste Lastamplitude ohne Bruch. d) Welchen Wert σ_bW nennt das Tabellenbuch (Dynamische Festigkeitswerte)? e) Was sagst du zum Stahl? Zeichne zum Schluss die Wöhlerkurve: N nach rechts, L_a nach oben.`;
   },
   asks: (p) => {
     const w = w64(p), gut = w.s[3] >= w.tb;

@@ -173,9 +173,9 @@ const B28: Task = task<{ i: number }>({
 
 // ---------- b29: Welle mit drei Kerbstellen, β_k aus TB S. 49 ----------
 const KERBEN = [
-  { n: 'Einstich für den Sicherungsring', kurz: 'am Einstich', von: 2.2, bis: 3.5 },
+  { n: 'Einstich', kurz: 'am Einstich', von: 2.2, bis: 3.5 },
   { n: 'Wellenabsatz', kurz: 'am Absatz', von: 1.1, bis: 3.0 },
-  { n: 'Passfedernut (Schaftfräser)', kurz: 'an der Passfedernut', von: 1.8, bis: 2.6 },
+  { n: 'Passfedernut', kurz: 'an der Passfedernut', von: 1.8, bis: 2.6 },
 ];
 const ST29: [string, number][] = [['S275', 205], ['E295', 235], ['C45E', 350]];
 type P29 = { i: number; hoch: boolean; o: number[][] };

@@ -405,7 +405,9 @@ export function pendel(o: { h1: string; h2?: string; m?: string; kerb?: 'U' | 'V
   s.append(el('rect', { x: px - 70, y: yUnten + 18, width: 140, height: 16, fill: C.GESTELL, stroke: '#555' }));
   s.append(el('rect', { x: px - 40, y: yUnten - 4, width: 80, height: 20, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   s.append(el('path', { d: o.kerb === 'U' ? `M${px - 4},${yUnten - 4} v10 h8 v-10` : `M${px - 6},${yUnten - 4} L${px},${yUnten + 8} L${px + 6},${yUnten - 4}`, fill: '#fff', stroke: C.STAHLRAND }));
-  txt(s, px + 72, yUnten + 12, `Probe mit ${o.kerb ?? 'V'}-Kerb`, { 'font-size': FS, fill: C.GRAU });
+  // Text unter der gestrichelten Nulllinie, mit Hinweislinie zur Probe
+  line(s, px + 32, yUnten + 8, px + 84, yUnten + 22, { stroke: C.GRAU, 'stroke-width': 1.2 });
+  txt(s, px + 90, yUnten + 32, `Probe mit ${o.kerb ?? 'V'}-Kerb`, { 'font-size': FS, fill: C.GRAU });
   // Startlage links oben (120°), Umkehrpunkt rechts
   const a1 = -96, a2 = o.h2 ? 62 : 0;
   const ham = (g: number, dash: boolean) => {
