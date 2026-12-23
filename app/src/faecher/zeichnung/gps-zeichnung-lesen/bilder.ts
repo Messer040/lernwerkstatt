@@ -287,7 +287,7 @@ export interface Konsole {
 /** Konsole im Schnitt: Grundplatte L × 16, Wand 18 × 64, Bohrung ⌀12 H7 in der Wand, Achse auf der Höhe [h]. */
 export function konsole(o: Konsole): S {
   const s = blatt(620, 'Zeichnung Konsole im Schnitt');
-  const k = 350 / o.L, x0 = 170, yb = 370;
+  const k = Math.min(350 / o.L, 4.2), x0 = 170, yb = 370;
   const X = (v: number) => x0 + v * k, Y = (v: number) => yb - v * k;
   const yh = Y(o.h), r = 6 * k;
   schnitt(s, [[X(0), Y(64)], [X(18), Y(64)], [X(18), yh - r], [X(0), yh - r]]);

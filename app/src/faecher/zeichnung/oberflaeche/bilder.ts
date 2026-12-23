@@ -114,7 +114,7 @@ export function symbolLesen(a: Angaben = { ra: 'Ra 3,2', ra2: 'Rz 16', verf: 'ge
   };
   B(560, 150, 'a', 400, 160);
   B(560, 215, 'b', 388, 194);
-  B(560, 70, 'c', 406, 112);
+  B(560, 70, 'c', Math.max(406, 310 + a.verf.length * 13.9), 108); // rechts vom Wort, auch bei langen Verfahren
   B(330, 276, 'd', 290, 224);
   B(80, 120, 'e', 156, 194);
   return s;

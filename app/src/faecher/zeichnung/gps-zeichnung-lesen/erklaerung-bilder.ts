@@ -105,7 +105,7 @@ export const czSz: Bild = (() => {
 })();
 
 // ---------- Konsole ----------
-export const konsMasse = (L: number, h: number) => { const k = 350 / L; return { X: (v: number) => 170 + v * k, Y: (v: number) => 370 - v * k, yh: 370 - h * k, xb: 170 + 18 * k + 40, r: 6 * k }; };
+export const konsMasse = (L: number, h: number) => { const k = Math.min(350 / L, 4.2); return { X: (v: number) => 170 + v * k, Y: (v: number) => 370 - v * k, yh: 370 - h * k, xb: 170 + 18 * k + 40, r: 6 * k }; };
 /** Zone der Bohrungsachse vergrössert: zwei Ebenen, Mitte auf der Höhe h über A. */
 export const hoehenZone = (h: number, t: string, o: { halb?: string; min?: string; max?: string } = {}): Bild => bild(260, 'Toleranzzone der Achse vergrössert', (s) => {
   s.append(el('rect', { x: 150, y: 50, width: 270, height: 80, fill: '#f8d9c4' }));
