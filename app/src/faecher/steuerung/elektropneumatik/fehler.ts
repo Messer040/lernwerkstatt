@@ -102,6 +102,12 @@ const drahtGedrueckt = () => {
   line(s, 380, 145, 380, 215, { stroke: C.V, 'stroke-width': 2.4 }); line(s, 380, 215, 380, 285, { stroke: C.INK, 'stroke-width': 2.4 });
   return drahtBild(s);
 };
+/** Repariert mit gebrochener Ader an –SF2 (Öffner): Der Halteweg ist unterbrochen, alles ist abgefallen. */
+const haltBruch = (titel?: string) => {
+  const d = haltAus('', true), s = zustandsbild({ ...d, soll: d.soll.filter((l) => l[0] !== '–SF2.u > –KF1.o') }, [{ druecke: ['–SF1'] }, { los: ['–SF1'] }], { titel });
+  line(s, 170, 245, 170, 285, { stroke: C.INK, 'stroke-width': 2.4 });
+  return bruch(s, 170, 265, 'Bruch');
+};
 /** Nach dem Drahtbruch: Leitung weg, sonst gleich. */
 export const drahtOffen = (): PlanDef => { const d = ausFalsch('draht'); return { ...d, fest: d.fest!.filter((l) => l !== '–SF2.u > –KF2.o') }; };
 
@@ -245,12 +251,20 @@ const STELLEN: Record<Pfad, { name: string; x: number; y: number }[]> = {
 const volt = (b: number, punkt: number) => (punkt <= b ? 24 : 0);
 /** Letzter Punkt vor dem Verbraucher: So weit gehen die 24 V, wenn alles heil ist. */
 const HEIL: Record<Pfad, number> = { relais: 5, magnet: 3 };
-function messBild(w: Pfad, b: number | null, o: { loesung?: boolean } = {}): S {
+function messBild(w: Pfad, b: number | null, o: { loesung?: boolean; ohneTabelle?: boolean } = {}): S {
   const n = PUNKTE[w].length, g = b ?? HEIL[w];
-  const [vor, x] = w === 'relais' ? [['–SF1.o > +', '–SF1.u > –BG2.o', '–BG2.u > –KF1.o', '–KF1.u > -'], 170] : [['KF1b.o > +', 'KF1b.u > –MB1.o', '–MB1.u > -'], 470];
-  const heiss = (l: Leitung) => { const i = vor.indexOf(`${l[0]} > ${l[1]}`); return o.loesung && i >= 0 && 2 * i <= g ? C.V : undefined; };
-  const an = new Set(['–SF1', ...(w === 'magnet' || b === null ? ['–KF1'] : [])]);
-  const s = plan(messPlan, { titel: 'Stromlaufplan mit Messpunkten, –SF1 gedrückt', farbe: heiss, z: { betaetigt: an } });
+  const x = w === 'relais' ? 170 : 470, heil = b === null;
+  // Leitungen an 24 V: alles oberhalb des Unterbruchs, auch in den Nachbarpfaden
+  const heiss: Record<string, boolean> = {
+    '–SF1.o > +': true, 'KF1a.o > +': true, 'KF1b.o > +': true, 'KF1a.u > –SF1.u': true, '–SF1.u > –BG2.o': true,
+    '–BG2.u > –KF1.o': w === 'magnet' || g >= 4, '–KF1.u > -': w === 'relais' && g >= 6,
+    'KF1b.u > –MB1.o': w === 'magnet' ? g >= 2 : heil, '–MB1.u > -': w === 'magnet' && g >= 4,
+  };
+  const zieht = w === 'magnet' || heil;
+  const s = plan(o.ohneTabelle ? { ...messPlan, hoehe: 465 } : messPlan, {
+    titel: 'Stromlaufplan mit Messpunkten, –SF1 gedrückt', farbe: (l) => (o.loesung && heiss[`${l[0]} > ${l[1]}`] ? C.V : undefined),
+    z: { betaetigt: new Set(['–SF1', ...(zieht ? ['–KF1'] : [])]), last: new Set(o.loesung ? [...(zieht ? ['–KF1'] : []), ...(heil ? ['–MB1'] : [])] : []) },
+  });
   if (o.loesung && b) {
     const st = STELLEN[w][b - 1];
     // hinter dem Unterbruch ist die Leitung ohne Spannung
@@ -264,6 +278,7 @@ function messBild(w: Pfad, b: number | null, o: { loesung?: boolean } = {}): S {
     s.append(el('circle', { cx: px, cy: py, r: 11, fill: '#fff', stroke: C.L, 'stroke-width': 1.5 }));
     txt(s, px, py + 6, String(i + 1), { 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: C.L });
   });
+  if (o.ohneTabelle) return s;
   // Messwerte
   const x0 = 60, b0 = 130, bw = 62, y0 = 470, h = 34;
   for (let r = 0; r < 3; r++) line(s, x0, y0 + r * h, x0 + b0 + n * bw, y0 + r * h, { stroke: C.GRAU, 'stroke-width': 1.5 });
@@ -309,7 +324,7 @@ export const AUFGABEN: Task[] = [
         opts: ['Der Haltekontakt liegt in Reihe zum Taster –SF1.', 'Der Haltekontakt liegt parallel zum Taster –SF2.', 'Der Haltekontakt ist ein Öffner statt ein Schliesser.', 'Der Taster –SF2 ist ein Schliesser statt ein Öffner.'],
         why: ['In Reihe hiesse: im gleichen Strompfad unter –SF1. Hier liegt er neben –SF2.', 'Parallel hiesse: neben dem Taster, beide Enden verbunden. Hier liegt er im gleichen Strompfad.', 'Der Haltekontakt hat die Ziffern 13–14 und ist in Ruhe offen: ein Schliesser. Das stimmt.', '–SF2 ist in Ruhe geschlossen: ein Öffner. Das stimmt.'],
       },
-      schaltplan(haltAus('b) Plan reparieren (falsche Leitungen sind schon weg)')),
+      schaltplan(haltAus('b) Plan reparieren: die fehlenden Leitungen verbinden')),
     ],
     tipps: (p) => ['Suche den Haltekontakt 13–14. Welchen Taster muss er nach dem Loslassen ersetzen?', p.v === 'reihe' ? 'Damit –KF1 anzieht, müsste der Kontakt schon zu sein. Er geht aber erst zu, wenn –KF1 anzieht.' : 'Folge dem Strom nach dem Loslassen von –SF1: Wo kommen die 24 V noch her?', 'Haltekontakt: oben an 24 V, unten zwischen –SF1 und –SF2.'],
     loesung: (p) => [
@@ -317,6 +332,7 @@ export const AUFGABEN: Task[] = [
       'Reparatur: Haltekontakt oben an 24 V, unten an den Punkt zwischen –SF1 und –SF2. Dann liegt er parallel zu –SF1.',
       '–SF2 (Öffner) bleibt in Reihe zu beiden. AUS unterbricht immer.',
       'Der Schliesser 23–24 schaltet den Magneten –MB1.',
+      '<b>Warnung:</b> Ohne Strom fällt das Vakuum weg, die Platte kann herunterfallen. Nie unter der Last stehen.',
     ],
     loesungsbild: () => zustandsbild(haltAus(''), [{ druecke: ['–SF1'] }, { los: ['–SF1'] }], { titel: 'Repariert: –SF1 losgelassen, das Relais hält sich' }),
     erklaerung: (p) => ({
@@ -340,7 +356,7 @@ export const AUFGABEN: Task[] = [
       return [
         {
           kind: 'fehlerbild', k: 'a) Tippe das falsche Bauteil an und wähle den Grund', basis: () => planBild(magazinFalsch(p.v), 'Fremder Plan mit einem falschen Kontakt'), korrigiert: () => planBild(magazinGut(), 'Repariert'),
-          gruende: ['Schliesser statt Öffner', 'Öffner statt Schliesser', 'In Reihe statt parallel', 'An 0 V statt an 24 V'],
+          gruende: ['Ist ein Schliesser, nötig ist ein Öffner', 'Ist ein Öffner, nötig ist ein Schliesser', 'Liegt in Reihe, nötig ist parallel', 'Liegt an 0 V, nötig sind 24 V'],
           stellen: [
             st('sf1', 'Taster –SF1', 170, 365, '–SF1 ist ein Schliesser. Er gibt den Startbefehl: richtig.'),
             st('bg2', 'Kontakt der Endlage –BG2', 170, 460, mb ? '–BG2 ist ein Öffner und liegt in Reihe. Er löscht vorne: richtig.' : 'Hinten ist –BG2 nicht betätigt. Ein Schliesser ist dann offen und sperrt den Strom. Hier braucht es einen Öffner.', mb ? undefined : 0),
@@ -364,6 +380,7 @@ export const AUFGABEN: Task[] = [
       '–BG2 ist ein <b>Öffner</b>: Beim Start ist er zu, vorne unterbricht er und löscht die Selbsthaltung.',
       'Der Haltekontakt ist ein <b>Schliesser</b> parallel zu –SF1.',
       'Der Kontakt für –MB1 ist ein <b>Schliesser</b>: Strom nur, wenn –KF1 angezogen ist.',
+      ...(p.v === 'mb' ? ['<b>Warnung:</b> Ein Zylinder, der beim Einschalten von selbst losfährt, kann Finger quetschen.'] : []),
     ],
     loesungsbild: () => zustandsbild(magazinGut(), [], { titel: 'Repariert, Grundstellung: –BG2 ist zu, alle anderen Kontakte sind offen' }),
     erklaerung: (p) => ({
@@ -379,24 +396,24 @@ export const AUFGABEN: Task[] = [
     id: 'ep41', karte: 'fehler', stufe: 3, familie: 'fehler', src: `${FK('590 und 619')}`,
     title: 'AUS muss immer gewinnen',
     gen: () => ({ v: pick(['draht', 'setz'] as const) }),
-    text: (p) => `Eine Leimpresse schliesst mit EIN –SF1 und öffnet mit AUS –SF2. Hat –MB1 Strom, ist die Presse zu. <b>So soll es sein:</b> AUS öffnet die Presse immer, auch wenn EIN gedrückt ist. Bricht am Taster AUS eine Ader, muss die Presse ebenfalls öffnen.<br>Dieser Plan läuft seit Jahren. ${p.v === 'draht' ? 'Die Presse ist zu, da <b>bricht die Ader am Taster –SF2</b> (rotes Kreuz).' : 'Heute <b>klemmt der Taster –SF1 und bleibt gedrückt</b>. Die Presse ist zu.'} Du drückst –SF2.`,
+    text: (p) => `Eine Leimpresse schliesst mit EIN –SF1 und öffnet mit AUS –SF2. Hat –MB1 Strom, ist die Presse zu. <b>So soll es sein:</b> Nach kurzem Druck auf EIN bleibt die Presse zu. AUS öffnet die Presse immer, auch wenn EIN gedrückt ist. Bricht am Taster AUS eine Ader, muss die Presse ebenfalls öffnen.<br>Dieser Plan läuft seit Jahren. ${p.v === 'draht' ? 'Die Presse ist zu, da <b>bricht die Ader am Taster –SF2</b> (rotes Kreuz).' : 'Heute <b>klemmt der Taster –SF1 und bleibt gedrückt</b>. Die Presse ist zu.'} Du drückst –SF2.`,
     draw: (p) => { const s = planBild(ausFalsch(p.v), 'Fremder Stromlaufplan einer Leimpresse'); return p.v === 'draht' ? drahtBild(s) : s; },
     asks: (p) => [
       {
         kind: 'choice', k: 'a) Was macht die Presse, wenn du jetzt –SF2 drückst?', a: 1,
-        opts: ['Sie öffnet und bleibt offen.', 'Sie bleibt zu.', 'Sie öffnet, solange du drückst.', 'Sie öffnet und schliesst dauernd.'],
+        opts: ['Sie öffnet und bleibt offen.', 'Sie bleibt zu wie vorher.', 'Sie öffnet, solange du drückst.', 'Sie öffnet und schliesst dauernd.'],
         why: p.v === 'draht'
           ? ['Dafür müsste –KF2 anziehen. Die Spule bekommt aber keinen Strom mehr.', undefined, '–KF2 zieht gar nicht an, auch nicht solange du drückst.', '–KF2 bleibt abgefallen. Nichts schaltet hin und her.']
           : ['Dafür müsste die Spule –KF1 stromlos sein. Sie bekommt Strom über –SF1.', undefined, '–SF2 unterbricht nur Strompfad 2. Strompfad 1 bleibt an 24 V.', 'Die Spule hat dauernd Strom über –SF1. Nichts schaltet hin und her.'],
       },
       p.v === 'draht' ? {
-        kind: 'choice', k: 'b) Warum ist ein Öffner für AUS sicherer?', a: 2,
-        opts: ['Ein Öffner braucht weniger Strom als ein Schliesser.', 'Ein Drahtbruch wirkt dann wie das Drücken von EIN.', 'Ein Drahtbruch wirkt dann wie das Drücken von AUS.', 'Ein Öffner schaltet schneller als ein Schliesser.'],
-        why: ['Der Kontakt braucht selbst keinen Strom. Es geht um den Drahtbruch.', 'EIN heisst: Strom kommt. Beim Drahtbruch geht der Strom weg.', undefined, 'Die Zeit spielt hier keine Rolle. Es geht um den Drahtbruch.'],
+        kind: 'choice', k: 'b) Welcher Kontakt für AUS ist bei einem Drahtbruch sicher, und warum?', a: 1,
+        opts: ['Öffner: Ein Drahtbruch wirkt wie das Drücken von EIN.', 'Öffner: Ein Drahtbruch wirkt wie das Drücken von AUS.', 'Schliesser: Ein Drahtbruch wirkt wie das Drücken von EIN.', 'Schliesser: Ein Drahtbruch wirkt wie das Drücken von AUS.'],
+        why: ['Die Kontaktart stimmt. EIN heisst aber: Strom kommt. Beim Drahtbruch geht der Strom weg.', undefined, 'Ein Drahtbruch gibt nie Strom. Er kann nur Strom wegnehmen.', 'Ein Schliesser gibt beim Drücken Strom. Mit gebrochener Ader kommt dieser Strom nie an.'],
       } : {
-        kind: 'choice', k: 'b) Warum ist das so?', a: 0,
+        kind: 'choice', k: 'b) Was gilt für –SF2 in diesem Plan?', a: 0,
         opts: ['–SF2 unterbricht nur den Weg über den Haltekontakt.', '–SF2 unterbricht nur den Weg über den Taster –SF1.', '–SF2 ist ein Schliesser und müsste ein Öffner sein.', '–SF2 liegt im Strompfad von –MB1 statt von –KF1.'],
-        why: [undefined, 'Genau dieser Weg bleibt offen für den Strom. –SF2 liegt in Strompfad 2.', '–SF2 ist in Ruhe zu: ein Öffner. Nur der Ort ist falsch.', '–MB1 liegt in Strompfad 3. –SF2 liegt in Strompfad 2.'],
+        why: [undefined, 'Über –SF1 fliesst der Strom weiter. –SF2 liegt in Strompfad 2, nicht in Strompfad 1.', '–SF2 ist in Ruhe zu: ein Öffner. Nur der Ort ist falsch.', '–MB1 liegt in Strompfad 3. –SF2 liegt in Strompfad 2.'],
       },
       schaltplan(haltAus('c) Plan sicher machen: Kontakt wählen und verbinden', true)),
     ],
@@ -407,14 +424,18 @@ export const AUFGABEN: Task[] = [
       'Reparatur: –SF2 als <b>Öffner</b> in den gemeinsamen Weg, nach –SF1 und Haltekontakt, vor die Spule –KF1.',
       'Jetzt unterbricht AUS beide Wege. Bricht die Ader an –SF2, fällt –KF1 auch ab: Die Presse öffnet.',
     ],
-    loesungsbild: () => zustandsbild(haltAus('', true), [{ druecke: ['–SF1'] }, { druecke: ['–SF2'] }], { titel: 'Repariert: –SF1 klemmt, –SF2 gedrückt. Das Relais ist abgefallen' }),
+    loesungsbild: (p) => p.v === 'draht' ? haltBruch('Repariert: Ader an –SF2 gebrochen. Das Relais ist abgefallen')
+      : zustandsbild(haltAus('', true), [{ druecke: ['–SF1'] }, { druecke: ['–SF2'] }], { titel: 'Repariert: –SF1 klemmt, –SF2 gedrückt. Das Relais ist abgefallen' }),
     erklaerung: (p) => ({
+      test: 'AUS ist ein Öffner in Reihe zur Spule, nach EIN und Haltekontakt. So wirken AUS und Drahtbruch immer.',
       falle: 'Im Normalbetrieb testen und zufrieden sein. Prüfe auch: beide Taster gedrückt, und was passiert bei einem Drahtbruch?',
       schritte: [
         p.v === 'draht'
           ? { cap: 'Die Ader ist gebrochen, –SF2 ist gedrückt: –KF2 bekommt keinen Strom. –KF1 hält sich weiter, die Presse bleibt zu.', bild: drahtGedrueckt }
           : { cap: '–SF1 klemmt, –SF2 ist gedrückt: Der Strom geht über –SF1 zur Spule. Die Presse bleibt zu.', bild: () => zustandsbild(ausFalsch('setz'), [{ druecke: ['–SF1'] }, { druecke: ['–SF2'] }]) },
-        { cap: 'Repariert, gleiche Lage: –SF2 unterbricht den gemeinsamen Weg. Die Spule ist stromlos, die Presse öffnet.', bild: () => zustandsbild(haltAus('', true), [{ druecke: ['–SF1'] }, { druecke: ['–SF2'] }]) },
+        p.v === 'draht'
+          ? { cap: 'Repariert, wieder bricht die Ader an –SF2: Der gemeinsame Weg ist unterbrochen. –KF1 fällt sofort ab, die Presse öffnet.', bild: () => haltBruch() }
+          : { cap: 'Repariert, gleiche Lage: –SF2 unterbricht den gemeinsamen Weg. Die Spule ist stromlos, die Presse öffnet.', bild: () => zustandsbild(haltAus('', true), [{ druecke: ['–SF1'] }, { druecke: ['–SF2'] }]) },
       ],
     }),
   }),
@@ -435,7 +456,7 @@ export const AUFGABEN: Task[] = [
       },
       {
         kind: 'choice', k: 'b) Was ist die Ursache?', a: p.v === 'tausch' ? 0 : 3,
-        opts: ['Die beiden Magnete sind im Stromlaufplan vertauscht.', 'Die Leitungen an Anschluss 2 und 4 sind vertauscht.', 'Dem Stellglied –QM1 fehlt die Rückstellfeder.', 'Der Magnet zum Ausfahren wird nie stromlos.'],
+        opts: ['Die beiden Magnete sind im Stromlaufplan vertauscht.', 'Die Leitungen an Anschluss 2 und 4 sind vertauscht.', 'Dem Stellglied –QM1 fehlt die Rückstellfeder.', 'Der Magnet zum Ausfahren behält dauernd Strom.'],
         why: ['–MB1 liegt beim Startbefehl, –MB2 bei der Endlage. Das stimmt.', '4 geht auf die Kolbenseite, 2 auf die Stangenseite. Das stimmt.', 'Ein Impulsventil hat keine Feder. Das ist so gewollt.', '–SF1 ist ein Taster und –BG1 öffnet beim Losfahren. Das wäre in Ordnung.'],
       },
       schaltplan(impulsGut(p.v)),
@@ -463,7 +484,7 @@ export const AUFGABEN: Task[] = [
     id: 'ep43', karte: 'fehler', stufe: 2, familie: 'fehler', src: FK('502–503 und 590'),
     title: 'Die Sicherung löst aus',
     gen: () => ({ v: pick(['null', 'bruecke'] as const), R: pick([0.2, 0.3, 0.4, 0.5]) }),
-    text: (p) => `Eine Strahlkabine hat eine Schiebetür. Mit –SF1 öffnet sie: –KF1 hält sich selbst, –MB1 schaltet das Ventil, die Leuchte –PF1 zeigt «Tür offen». –SF2 schaltet alles ab.<br><b>So ist es:</b> In Ruhe ist alles gut. Kaum drückst du –SF1, löst die Sicherung –FC1 aus. Die Leitungen im Kurzschlussweg haben zusammen <b>${String(p.R).replace('.', ',')}&nbsp;Ω</b>. Finde die Ursache und repariere den Plan.`,
+    text: (p) => `Eine Strahlkabine hat eine Schiebetür. Mit –SF1 öffnet sie: –KF1 hält sich selbst, –MB1 schaltet das Ventil, die Leuchte –PF1 zeigt «Tür offen». –SF2 schaltet alles ab, auch wenn –SF1 noch gedrückt ist.<br><b>So ist es:</b> In Ruhe ist alles gut. Kaum drückst du –SF1, löst die Sicherung –FC1 aus. Die Leitungen im Kurzschlussweg haben zusammen <b>${String(p.R).replace('.', ',')}&nbsp;Ω</b>. Finde die Ursache und repariere den Plan.`,
     draw: (p) => sicherung(planBild(kurzFalsch(p.v), 'Fremder Stromlaufplan mit Kurzschluss')),
     asks: (p) => [
       {
@@ -482,12 +503,13 @@ export const AUFGABEN: Task[] = [
     tipps: () => ['Suche einen Weg von 24 V nach 0 V, auf dem nur Kontakte und Leitungen liegen.', 'Drücke in Gedanken –SF1. –KF1 zieht an, beide Schliesser gehen zu. Welcher Weg wird frei?', 'Ohmsches Gesetz: I = U : R. Zwischen 24 V und 0 V gehört immer ein Verbraucher.'],
     loesung: (p) => [
       p.v === 'null' ? '–SF1 gedrückt, –KF1 zieht an, der Haltekontakt geht zu. Weg: 24 V, –SF1, Haltekontakt, 0 V. Kein Verbraucher dazwischen: Kurzschluss.' : '–SF1 gedrückt, –KF1 zieht an, der Schliesser 23–24 geht zu. Weg: 24 V, Kontakt, Leitung neben –PF1, 0 V. Kein Verbraucher dazwischen: Kurzschluss.',
-      `I = U : R = 24 V : ${String(p.R).replace('.', ',')} Ω = <b>${Math.round(24 / p.R)} A</b>. Ein Relais braucht nur etwa 0,05 A. Darum schaltet die Sicherung sofort ab.`,
+      `I = U : R = 24 V : ${String(p.R).replace('.', ',')} Ω = <b>${Math.round(24 / p.R)} A</b>. Ein Relais braucht nur etwa 0,05 A. Darum schaltet die Sicherung sofort ab. (Ein echtes Netzteil begrenzt den Strom oft schon vorher.)`,
       p.v === 'null' ? 'Reparatur: Haltekontakt oben an 24 V, unten an den Punkt nach –SF1.' : 'Reparatur: Leitung neben –PF1 weg. Die Leuchte liegt oben am Magneten, unten an 0 V.',
       '<b>Warnung:</b> Nie eine stärkere Sicherung einsetzen oder sie überbrücken. Zuerst den Fehler beheben.',
     ],
     loesungsbild: () => sicherung(zustandsbild(kurzGut(), [{ druecke: ['–SF1'] }, { los: ['–SF1'] }], { titel: 'Repariert: Jeder Weg führt durch einen Verbraucher' })),
     erklaerung: (p) => ({
+      test: 'Auf jedem Weg von 24 V nach 0 V liegt ein Verbraucher. Sonst ist es ein Kurzschluss.',
       lesen: ['<span style="color:#c8281e">Rot</span> = Weg des Kurzschlussstroms.', 'Die Sicherung –FC1 sitzt am Anfang der 24-V-Leitung.', '<span class="cV">Orange</span> = an 24 V.'],
       falle: erklFalle,
       schritte: [
@@ -501,7 +523,8 @@ export const AUFGABEN: Task[] = [
     id: 'ep44', karte: 'fehler', stufe: 3, familie: 'fehler', src: FK('589–590'),
     title: 'Fehlersuche mit dem Messgerät',
     gen: () => pick([{ w: 'relais', b: 2 }, { w: 'relais', b: 3 }, { w: 'relais', b: 4 }, { w: 'relais', b: 5 }, { w: 'relais', b: 6 }, { w: 'magnet', b: 1 }, { w: 'magnet', b: 2 }, { w: 'magnet', b: 3 }, { w: 'magnet', b: 4 }] as { w: Pfad; b: number }[]),
-    text: (p) => `Ein Prägestempel fährt nicht mehr aus. Der Plan ist richtig, aber irgendwo ist ein <b>Unterbruch</b>. Eine zweite Person hält –SF1 gedrückt, der Zylinder ist eingefahren. ${p.w === 'relais' ? 'Das Relais –KF1 klickt nicht.' : 'Das Relais –KF1 klickt, das Ventil schaltet aber nicht.'} Du misst die Spannung an den Punkten 1 bis ${PUNKTE[p.w].length}, immer gegen 0 V.`,
+    text: (p) => `Ein Prägestempel fährt nicht mehr aus. Der Plan ist richtig, aber irgendwo ist ein <b>Unterbruch</b>. Eine zweite Person hält –SF1 gedrückt, der Zylinder ist eingefahren. Die Druckluft ist abgestellt. ${p.w === 'relais' ? 'Das Relais –KF1 klickt nicht.' : 'Das Relais –KF1 klickt, das Ventil schaltet aber nicht.'} Du misst die Spannung an den Punkten 1 bis ${PUNKTE[p.w].length}, immer gegen 0 V (untere Leitung im Plan).<br><b>Warnung:</b> Mit Druckluft könnte der Stempel beim Messen plötzlich ausfahren.`,
+    draw: (p) => messBild(p.w, p.b, { ohneTabelle: true }),
     asks: (p) => {
       const h = HEIL[p.w], n = PUNKTE[p.w].length;
       const bis = [h - 2, h - 1, h, n];
@@ -511,7 +534,7 @@ export const AUFGABEN: Task[] = [
           opts: bis.map((x) => (x === 1 ? 'Nur Punkt 1' : `Punkt 1 bis ${x}`)),
           why: bis.map((x) => (x === h ? undefined : x < h ? `Bis zum Verbraucher liegen alle Punkte an 24 V, auch Punkt ${h}.` : `Punkt ${n} liegt hinter dem Verbraucher direkt an 0 V.`)),
         },
-        { kind: 'fehlerbild', k: 'b) Tippe die Stelle mit dem Unterbruch an', basis: () => messBild(p.w, p.b), korrigiert: () => messBild(p.w, null), stellen: bruchStellen(p.w, p.b) },
+        { kind: 'fehlerbild', k: 'b) Das sind deine Messwerte. Tippe die Stelle mit dem Unterbruch an', basis: () => messBild(p.w, p.b), korrigiert: () => messBild(p.w, null), stellen: bruchStellen(p.w, p.b) },
         {
           kind: 'choice', k: 'c) Eine Messspitze liegt direkt vor dem Unterbruch, die andere direkt dahinter. –SF1 ist gedrückt. Was zeigt das Messgerät?', a: 1,
           opts: ['0 V', '24 V', '12 V'],
@@ -519,25 +542,27 @@ export const AUFGABEN: Task[] = [
         },
       ];
     },
-    tipps: (p) => ['Geh von oben nach unten. Bis zum Unterbruch misst du 24 V.', 'Zwischen dem letzten Punkt mit 24 V und dem ersten Punkt mit 0 V liegt etwas. Darf dort Spannung abfallen?', p.b === HEIL[p.w] ? 'Die Werte sehen normal aus. Was bleibt dann noch übrig?' : p.b > HEIL[p.w] ? 'Hinter einem heilen Verbraucher müssten 0 V sein.' : 'An einem geschlossenen Kontakt oder einer heilen Leitung fällt keine Spannung ab.'],
+    tipps: (p) => ['Geh von oben nach unten. Bis zum Unterbruch misst du 24 V.', p.b === PUNKTE[p.w].length ? 'Schau den letzten Punkt an. Welche Spannung müsste er hinter dem Verbraucher haben?' : 'Zwischen dem letzten Punkt mit 24 V und dem ersten Punkt mit 0 V liegt etwas. Darf dort Spannung abfallen?', p.b === HEIL[p.w] ? 'Die Werte sehen normal aus. Was bleibt dann noch übrig?' : p.b > HEIL[p.w] ? 'Der Verbraucher ist heil. Ist auch der Weg danach bis zu 0 V heil?' : 'An einem geschlossenen Kontakt oder einer heilen Leitung fällt keine Spannung ab.'],
     loesung: (p) => {
       const h = HEIL[p.w], n = PUNKTE[p.w].length, teil = p.w === 'relais' ? 'Spule –KF1' : 'Spule von –MB1';
       return [
         'Eine Messspitze bleibt an 0 V, mit der anderen gehst du von Punkt zu Punkt.',
-        `Im heilen Pfad haben die Punkte 1 bis ${h} 24 V. An der ${teil} fällt die ganze Spannung ab. Punkt ${n} hat 0 V.`,
+        `Im heilen Pfad liegen an den Punkten 1 bis ${h} überall 24&nbsp;V. An der ${teil} fällt die ganze Spannung ab. Punkt ${n} hat 0&nbsp;V.`,
         p.b === h ? `Gemessen: genau diese Werte. Vor und nach der Spule stimmt alles. Trotzdem zieht sie nicht an: Die Wicklung ist unterbrochen. Teil ersetzen.`
           : p.b === n ? `Gemessen: Auch Punkt ${n} hat 24 V. Es fliesst kein Strom, darum fällt an der Spule nichts ab. Der Unterbruch liegt zwischen Punkt ${n} und 0 V.`
             : `Gemessen: Punkt ${p.b} hat 24 V, Punkt ${p.b + 1} hat 0 V. Der Unterbruch liegt dazwischen.`,
         'Kontrolle: Über dem Unterbruch liegt die ganze Spannung. Davor 24 V, dahinter 0 V, das Messgerät zeigt 24 V.',
-        '<b>Warnung:</b> Vor dem Reparieren Strom und Druckluft abschalten. Der Zylinder kann sonst plötzlich ausfahren.',
+        '<b>Warnung:</b> Vor dem Reparieren auch den Strom abschalten. Die Druckluft erst wieder einschalten, wenn niemand mehr am Stempel arbeitet.',
       ];
     },
     loesungsbild: (p) => messBild(p.w, p.b, { loesung: true }),
     erklaerung: (p) => ({
       lesen: ['Blaue Zahlen = Messpunkte. Die Tabelle zeigt die Spannung gegen 0 V.', '<span class="cV">Orange</span> = an 24 V. Rotes Kreuz = Unterbruch.', '–SF1 ist gedrückt gezeichnet.'],
+      alltag: 'Ein Gartenschlauch ist verstopft: Bis zur Stelle ist Druck da, dahinter kommt nichts. So suchst du auch den Unterbruch.',
+      test: 'Messpunkte der Reihe nach durchgehen. Bis zum Verbraucher 24 V, dahinter 0 V. Die erste Abweichung zeigt den Fehler. Stimmen alle Werte, ist die Spule selbst unterbrochen.',
       falle: 'Aus «24 V am Verbraucher» schliessen, dass alles gut ist. Prüfe auch den Punkt dahinter: Dort müssen 0 V sein.',
       schritte: [
-        { cap: 'So sieht es im heilen Pfad aus: 24 V bis zum Verbraucher, dahinter 0 V.', bild: () => messBild(p.w, null, { loesung: true }) },
+        { cap: 'So sieht es im heilen Pfad aus: 24\u00a0V bis zum Verbraucher, dahinter 0\u00a0V.', bild: () => messBild(p.w, null, { loesung: true }) },
         { cap: 'So misst du mit dem Unterbruch: Orange reicht bis zum roten Kreuz.', bild: () => messBild(p.w, p.b, { loesung: true }) },
       ],
     }),
