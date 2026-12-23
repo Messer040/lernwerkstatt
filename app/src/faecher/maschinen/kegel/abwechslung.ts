@@ -56,7 +56,7 @@ const g38 = (p: P38) => { const soll = XM.map((x) => rd(p.d0 + x / p.x)), ist = 
 const K38: Task = task<P38>({
   id: 'kg38', karte: 'verjuengung', stufe: 3, familie: 'fehler', title: 'Messreihe am Kegel: Eine Messung ist falsch', src: EIG,
   gen: erst<P38>({ d0: 24.2, x: 10, i: 2, e: 0.6, o: [[1, 3, 0, 2]] }, () => ({ d0: pick([18.3, 20.7, 24.2, 30.4, 32.6]), x: pick([4, 5, 8, 10, 20]), i: pick([0, 1, 2, 3]), e: pick([-0.6, -0.4, 0.4, 0.6]), o: ord(4) })),
-  text: (p) => { const w = g38(p); return `Ein Kegel hat kein Mass mehr auf der Zeichnung. Du misst den Durchmesser an vier Stellen. Der Abstand zählt ab der kleinen Stirnfläche: ${tab(['Messung', '1', '2', '3', '4'], [['Abstand in mm', ...XM.map(String)], ['⌀ in mm', ...w.ist.map((v) => v.toFixed(2).replace('.', ','))]])}Der Kegel ist gerade, seine Verjüngung ist überall gleich. Eine der vier Messungen ist falsch. a) Welche? b) Wie gross ist x in C = 1 : x? c) Welcher Durchmesser wäre an der falschen Stelle richtig? d) Welchen Durchmesser hat die kleine Stirnfläche?`; },
+  text: (p) => { const w = g38(p); return `Ein Kegel hat kein Mass mehr auf der Zeichnung. Du misst den Durchmesser an vier Stellen. s ist der Abstand von der kleinen Stirnfläche: ${tab(['Messung', '1', '2', '3', '4'], [['s in mm', ...XM.map(String)], ['⌀ in mm', ...w.ist.map((v) => v.toFixed(2).replace('.', ','))]])}Der Kegel ist gerade, seine Verjüngung ist überall gleich. Eine der vier Messungen ist falsch. a) Welche? b) Wie gross ist x in C = 1 : x? c) Welcher Durchmesser wäre an der falschen Stelle richtig? d) Welchen Durchmesser hat die kleine Stirnfläche?`; },
   asks: (p) => {
     const w = g38(p);
     return [
