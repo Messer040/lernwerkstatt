@@ -331,7 +331,7 @@ export function wandler(o: { I1?: string; I2?: string; k?: string; offen?: boole
   LI(s, X, 130, 310, 130); LI(s, X, 210, 310, 210); klemme(s, 310, 130); klemme(s, 310, 210);
   T(s, 240, 176, o.k ?? '', { ...B, fill: C.L });
   if (!o.offen) { LI(s, 316, 130, 470, 130); LI(s, 316, 210, 470, 210); LI(s, 470, 130, 470, 146); LI(s, 470, 194, 470, 210); mess(s, 470, 170, 'A'); pfeil(s, 'M', 360, 116, 430, 116); T(s, 395, 102, o.I2 ?? 'I_2', { ...M, ...B, fill: C.M }); }
-  else { T(s, 336, 162, 'offen: hohe', { fill: C.F, ...B }); T(s, 336, 188, 'Spannung!', { fill: C.F, ...B }); }
+  else { T(s, 380, 162, 'offen: hohe', { fill: C.F, ...B }); T(s, 380, 188, 'Spannung!', { fill: C.F, ...B }); }
   T(s, 240, 262, 'Stromwandler');
   return s;
 }

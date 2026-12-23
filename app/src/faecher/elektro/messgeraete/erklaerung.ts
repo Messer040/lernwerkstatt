@@ -150,7 +150,7 @@ export const SCHRITTE: SchrittMap = {
       ['Gesundes Gerät: Was durch L hineinfliesst, kommt durch N zurück. Die Zange zeigt 0.', () => B.zange(a, { anzeige: '0 mA', text: 'gesund' })],
       [`a) Hier kommt weniger zurück: ${eq(`ΔI = ${p.IL} mA − ${N} mA = ${p.d} mA`)}`, res(() => B.zange(a, { anzeige: `${p.d} mA` }), `ΔI = ${p.IL} mA − ${N} mA = ${p.d} mA`)],
       ['b) Der Rest nimmt einen anderen Weg: vom defekten Heizdraht auf das Metallgehäuse und über den Schutzleiter zur Erde.', () => B.zange([...a, { n: 'Leiter PE', rein: false }], { anzeige: '0 mA', text: 'alle drei' })],
-      [`c) Vergleiche mit 30 mA: ${p.d} mA ist ${p.d >= 30 ? 'mehr. Der FI muss auslösen' : 'weniger. Der FI muss noch nicht auslösen'}. Der Fehler gehört trotzdem repariert.`, mitZeilen(() => B.zange(a, { anzeige: `${p.d} mA` }), [`${p.d} mA ${p.d >= 30 ? '>' : '<'} 30 mA`])],
+      [`c) Vergleiche mit 30 mA: ${p.d} mA ist ${p.d >= 30 ? 'mehr. Der FI muss auslösen' : 'weniger. Der FI muss noch nicht auslösen'}. Der Fehler gehört in jedem Fall repariert.`, mitZeilen(() => B.zange(a, { anzeige: `${p.d} mA` }), [`${p.d} mA ${p.d >= 30 ? '>' : '<'} 30 mA`])],
     ]);
   },
   mi16: (p: P) => {
@@ -208,7 +208,7 @@ export const SCHRITTE: SchrittMap = {
       [`a) Zeigergerät, vom Endwert: ${eq(`${fmt(p.K)} : 100 · ${p.B} V = ${fmt(a, 3)} V`)}`, res(() => B.baender([Z], { ...A, grenzen: 2 }), `G_Z = ±${fmt(a, 3)} V`)],
       [`b) Digitalgerät, von der Anzeige plus Digit: ${eq(`${fmt(p.pz)} : 100 · ${fmt(p.D)} V + ${p.n} · 0,01 V = ${fmt(g, 3)} V`)}`, res(() => B.baender([Z, I], { ...A, grenzen: 2 }), `G_D = ±${fmt(g, 3)} V`)],
       [`c) ${eq(`${fmt(p.D)} V − ${fmt(p.z)} V = ${fmt(p.D - p.z, 2)} V`)}`, res(() => B.baender([Z, I], A), `Unterschied = ${fmt(p.D - p.z, 2)} V`)],
-      [`d) ${ok ? 'Die Bereiche überlappen sich (grün). Der wirkliche Wert kann dort liegen. Beide Geräte können gut sein.' : 'Die Bereiche berühren sich nicht. Ein Gerät ist ausserhalb seiner Grenzen. Lass beide kontrollieren.'}`, () => B.baender([Z, I], { ...A, grenzen: 2, schnitt: true })],
+      [`d) ${ok ? 'Die Bereiche überlappen sich (grün). Der wirkliche Wert kann dort liegen. Beide Geräte können gut sein.' : 'Die Bereiche berühren sich nicht. Mindestens ein Gerät ist ausserhalb seiner Grenzen. Lass beide kontrollieren.'}`, () => B.baender([Z, I], { ...A, grenzen: 2, schnitt: true })],
     ]);
   },
   mi21: (p: P) => {
