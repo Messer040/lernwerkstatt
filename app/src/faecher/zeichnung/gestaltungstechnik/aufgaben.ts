@@ -227,7 +227,7 @@ const DEFS: Def[] = [
     id: 'gt18', karte: 'spanend', stufe: 2, familie: 'begruenden', src: `nach ${TB('93')}, Fussnote 3`, title: 'Mehrere Freistiche an einer Welle', m: 'gleicheFreistiche', art: 'besser',
     richtig: 'weil alle Freistiche gleich gross sind',
     falsch: [['weil jeder Absatz einen eigenen Freistich hat', 'Verschiedene Freistiche brauchen verschiedene Werkzeuge oder Programme.'],
-      ['weil kleine Absätze kleine Radien brauchen', 'Der Normen-Auszug empfiehlt aus Fertigungsgründen gleiche Form und Grösse.']],
+      ['weil kleine Absätze kleine Radien brauchen', 'Das Tabellenbuch nennt gleiche Form und Grösse als zweckmässig.']],
     tipps: ['Wie viele Werkzeuge braucht die Drehbank?', 'Jeder andere Radius heisst: Werkzeug wechseln.', 'Tabellenbuch S. 93, Fussnote 3: mehrere Freistiche in gleicher Form und Grösse.'],
     loesung: ['Gleiche Freistiche (Form und Grösse) sparen Werkzeugwechsel. Das Tabellenbuch nennt das zweckmässig (S. 93, Fussnote 3).'],
   },
@@ -540,7 +540,7 @@ const EXTRA: Task[] = [
     text: () => 'Blau sind die Flächen, die nach dem Drehen noch weiterbearbeitet werden (z. B. geschliffen). Welche Freistich-Form wählst du?',
     asks: (p) => [wahl('Form', p.o, `Form ${p.f}`, [
       [`Form ${p.f === 'E' ? 'F' : 'E'}`, p.f === 'E' ? 'Form F nimmt man, wenn auch die Planfläche weiterbearbeitet wird.' : 'Form E reicht nur, wenn allein die zylindrische Fläche weiterbearbeitet wird.'],
-      ['Form A', 'Form A gibt es bei Zentrierbohrungen und Gewindeausläufen, nicht bei ISO 18388.'],
+      ['Form A', 'Form A gibt es bei Zentrierbohrungen und Gewindefreistichen, nicht bei ISO 18388.'],
       ['Form R', 'Form R ist eine Zentrierbohrung mit gewölbter Laufkehle.'],
     ])],
     tipps: () => ['Welche Flächen sind blau?', 'Nur der Zylinder oder auch die Planfläche am Absatz?', 'Normen-Auszug 2022 S. 68: E = zylindrische Fläche, F = Plan- und zylindrische Fläche.'],

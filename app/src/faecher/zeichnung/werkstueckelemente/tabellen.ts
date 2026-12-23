@@ -70,7 +70,7 @@ export const ZB_FORM_TB = {
 
 // ---------------------------------------------------------------- Freistiche ISO 18388 (früher DIN 509)
 /**
- * Zeile aus TB S. 93, Form E und F (= NA 2018 Tab. 226/1, dort DIN 509). a_F null = «–».
+ * Zeile aus TB S. 93, Form E und F (= NA 2018 Tab. 226/1, dort DIN 509). a_F null = keine Senkung nötig (TB: 0, NA 2018: «–»).
  * NA 2022 (ISO 18388) bestätigt 0,4 × 0,2 (S. 525), 0,8 × 0,3 (S. 525) und 1,2 × 0,2 (S. 69). Die ganze Tabelle 2022 lag nicht vor.
  */
 export interface Fs {

@@ -111,7 +111,7 @@ export const KLAUSUR: Task[] = [
     loesung: (p) => p.f.map((x, n) => `${'abcd'[n]}) Stelle ${p.nr[x]}: ${GUSS[x].g} ${GUSS[x].v}`),
   }),
   task({
-    id: 'gtk2', karte: 'klausur', stufe: 2, familie: 'fehler', src: `${SRC}; Normen-Auszug S. 226, 238; Tabellenbuch S. 49`,
+    id: 'gtk2', karte: 'klausur', stufe: 2, familie: 'fehler', src: `${SRC}; Normen-Auszug S. 238, Ausgabe 2022 S. 68; Tabellenbuch S. 49`,
     title: 'Klausur 2: Wellenentwurf verbessern (4 P)',
     gen: () => ({ nr: mischen([1, 2, 3, 4]), o: ord(4) }),
     draw: (p) => B.wellenEntwurf(p.nr),

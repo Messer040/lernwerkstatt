@@ -277,7 +277,7 @@ export const AUFGABEN: Task[] = [
 
   // ---------------- Arbeitsbuch Maschinenelemente 8.1.13 «Richtlinien zur Formgestaltung» (Schule, 13.12.2026) ----------------
   task({
-    id: 'nt17', karte: 'formelemente', stufe: 2, familie: 'umgekehrt', title: 'Formelemente: Welche Norm gilt?', src: 'Arbeitsbuch 8.1.13, NA S. 216–245, TB S. 220–241',
+    id: 'nt17', karte: 'formelemente', stufe: 2, familie: 'umgekehrt', title: 'Formelemente: Welche Norm gilt?', src: 'Arbeitsbuch 8.1.13, NA S. 216–245, NA 2022 S. 68, TB S. 220–241',
     gen: () => ({ o: o() }),
     draw: () => formelemente(),
     text: () => 'Arbeitsbuch Maschinenelemente 8.1.13 «Richtlinien zur Formgestaltung»: Formelemente sind genormt. Welche Norm gilt jeweils? (Nach Normen-Auszug und Tabellenbuch.)',

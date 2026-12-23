@@ -147,18 +147,20 @@ export function zbSchnittBild(form: 'A' | 'B' | 'R', z: Zb, o: { mitWerten?: boo
 /** Ausführlicher Freistich (Einzelheit) mit Buchstaben r, t₁, f (und t₂ bei Form F). Beschriftung im freien Raum. */
 export function fsDetailBild(form: 'E' | 'F', x: Fs, o: { werte?: boolean; zeigeForm?: boolean } = {}): S {
   const s = blatt(300, `Freistich Form ${form}`);
-  const k = Math.min(75, 300 / (x.f + x.t2 + 1), 95 / x.r);
   const ox = 210, oy = 200, H = 130;
-  const p = freistichDetail(s, form, ox, oy, k, { r: x.r, t1: x.t1, f: x.f, t2: x.t2, g: Math.min(x.g, (H * 0.7) / k) }, { H, xl: ox - 120, xe: Math.max(p0(ox, x, k) + 150, 560), tief: 80 });
+  // Form F: ganze Höhe g muss Platz haben, sonst stimmt die Neigung 8° in der Planfläche nicht
+  const k = Math.min(75, 300 / (x.f + x.t2 + 1), 95 / x.r, form === 'F' ? (H - 14) / x.g : 75);
+  const p = freistichDetail(s, form, ox, oy, k, { r: x.r, t1: x.t1, f: x.f, t2: x.t2, g: x.g }, { H, xl: ox - 120, xe: Math.max(p0(ox, x, k) + 150, 560), tief: 80 });
   const w = (n: number) => (o.werte ? ' = ' + String(n).replace('.', ',') : '');
   massH(s, ox, p.xRampe, 40, '', oy - H, oy);
   txt(s, (ox + p.xRampe) / 2, 32, `f${w(x.f)}`, { ...blau, 'text-anchor': 'middle' });
-  const xm = p.xRampe - ((x.t1 * k) / Math.tan(Math.PI / 12)) / 2;
-  hinweis(s, Math.max(xm, p.xBund + x.r * k + 4), p.yGrund, p.xRampe + 40, oy - 45, `t₁${w(x.t1)}`, { farbe: C.L });
+  // Pfeil auf die Mitte des flachen Grunds (zwischen Radius und 15°-Auslauf)
+  const xm = (p.xBund + x.r * k + p.xRampe - (x.t1 * k) / Math.tan(Math.PI / 12)) / 2;
+  hinweis(s, xm, p.yGrund, p.xRampe + 40, oy - 45, `t₁${w(x.t1)}`, { farbe: C.L });
   const a = Math.PI / 4, cx = p.xBund + x.r * k, cy = p.yGrund - x.r * k;
   hinweis(s, cx - x.r * k * Math.cos(a), cy + x.r * k * Math.sin(a), ox + 36, oy - 95, `r${w(x.r)}`, { farbe: C.L });
   txt(s, Math.max(p.xRampe + 70, 520), oy - 8, '15°', grau);
-  if (form === 'F') hinweis(s, p.xBund + 1, oy - Math.min(x.g * k, H * 0.7) * 0.5, ox - 40, 30, `t₂${w(x.t2)}`, { links: true, farbe: C.L });
+  if (form === 'F') hinweis(s, p.xBund + 1, oy - (x.r - x.t1) * k, ox - 40, 30, `t₂${w(x.t2)}`, { links: true, farbe: C.L });
   if (o.zeigeForm) txt(s, 620, 290, `Form ${form}`, { 'font-size': WS, fill: C.INK, 'font-weight': 600, 'text-anchor': 'end' });
   return gross(s, 21);
 }

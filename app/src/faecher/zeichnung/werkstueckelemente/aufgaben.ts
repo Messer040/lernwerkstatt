@@ -478,7 +478,7 @@ export const AUFGABEN: Task[] = [
     draw: (p) => fsDetailBild(p.f, p.x),
     text: () => 'Das Bild zeigt einen Freistich als Einzelheit (stark vergrössert).',
     asks: (p) => [
-      wahl('a) Form', p.o[0], `Form ${p.f}`, [[`Form ${p.f === 'E' ? 'F' : 'E'}`, p.f === 'E' ? 'Form F hat zusätzlich die Tiefe t₂ in die Planfläche.' : 'Form E hat keinen Einstich in die Planfläche.'], ['Form A', 'Form A und D sind Gewindefreistiche nach DIN 76.'], ['Form G', 'Form G und H stehen im TB, für kleine Belastung.']]),
+      wahl('a) Form', p.o[0], `Form ${p.f}`, [[`Form ${p.f === 'E' ? 'F' : 'E'}`, p.f === 'E' ? 'Form F hat zusätzlich die Tiefe t₂ in die Planfläche.' : 'Form E hat keinen Einstich in die Planfläche.'], ['Form A', 'Form A und D sind Gewindefreistiche nach DIN 76.'], ['Form G', 'Form G steht nur im TB: kleiner Übergang bei geringer Beanspruchung.']]),
       wahl('b) Woran erkennst du das?', p.o[1], p.f === 'F' ? 'Einstich t₂ auch in der Planfläche' : 'kein Einstich in der Planfläche', [
         [p.f === 'F' ? 'kein Einstich in der Planfläche' : 'Einstich t₂ auch in der Planfläche', 'Schau genau auf die senkrechte Fläche am Bund.'],
         ['Auslauf unter 15° nach dem Grund', 'Den 15°-Auslauf haben Form E und F.'],
@@ -505,7 +505,7 @@ export const AUFGABEN: Task[] = [
         { k: 'a) r', unit: 'mm', v: x.r, exakt: true },
         { k: 'b) t₁', unit: 'mm', v: x.t1, exakt: true },
         { k: 'c) f', unit: 'mm', v: x.f, exakt: true },
-        wahl('d) Bezeichnung', p.o[0], fsBez(p.f, x), f.map((y) => [fsBez(p.f, y), `${fsMass(y)} gehört zu d₁ ${y.ueblich ? fsBereich(y.ueblich) + ' (üblich)' : fsBereich(y.wechsel!) + ' (Wechsel)'}.`] as [string, string])),
+        wahl('d) Bezeichnung', p.o[0], fsBez(p.f, x), f.map((y) => [fsBez(p.f, y), `${fsMass(y)} gehört zu d₁ ${y.ueblich ? fsBereich(y.ueblich) + ' (üblich)' : fsBereich(y.wechsel!) + ' (Wechsel)'}${y.reihe === 2 ? ', Radius aus Reihe 2' : ''}.`] as [string, string])),
       ];
     },
     fehler: (p) => {
@@ -798,7 +798,7 @@ export const AUFGABEN: Task[] = [
 
   // ================================================================ Bezeichnung lesen und eintragen
   task({
-    id: 'we40', karte: 'kombi', stufe: 2, familie: 'bild', title: 'Werkstückelemente an der Welle', src: 'NA S. 222–232, TB S. 89–93',
+    id: 'we40', karte: 'kombi', stufe: 2, familie: 'bild', title: 'Werkstückelemente an der Welle', src: 'NA S. 222–232, NA 2022 S. 69, TB S. 89–93',
     gen: () => {
       const n = mische(4).map((x) => x + 1);
       return { nr: { zb: n[0], fs: n[1], rd: n[2], ka: n[3] }, a: pick(['zb', 'fs', 'rd', 'ka'] as const), b: pick(['zb', 'fs', 'rd', 'ka'] as const), o: o() };
@@ -807,12 +807,12 @@ export const AUFGABEN: Task[] = [
     text: () => 'Die Welle zeigt vier Werkstückelemente. Die Angaben sind noch leer, nur die Zeichen sind eingetragen.',
     asks: (p) => {
       const N = { zb: 'Zentrierbohrung', fs: 'Freistich', rd: 'Rändel', ka: 'Werkstückkante' } as const;
-      const W = { zb: 'Winkel an der Stirnfläche auf der Mittellinie = Zentrierbohrung.', fs: 'Hinweislinie in die Ecke am Absatz = Freistich (vereinfacht).', rd: 'Gekreuzte Linien auf dem Bund = Rändel.', ka: 'Grundsymbol mit Schenkeln = Kantenangabe.' } as const;
+      const W = { zb: 'Winkel an der Stirnfläche auf der Mittellinie = Zentrierbohrung.', fs: 'Zusätzliche Volllinie neben dem Absatz, Pfeil darauf = Freistich (vereinfacht).', rd: 'Gekreuzte Linien auf dem Bund = Rändel.', ka: 'Grundsymbol mit Schenkeln = Kantenangabe.' } as const;
       const k = ['zb', 'fs', 'rd', 'ka'] as const;
       const b = p.b === p.a ? k[(k.indexOf(p.a) + 2) % 4] : p.b;
       return [p.a, b].map((x, i) => wahl(`${'ab'[i]}) Nr. ${p.nr[x]}`, p.o[i], N[x], k.filter((y) => y !== x).map((y) => [N[y], W[y]] as [string, string])));
     },
-    tipps: () => ['Winkel auf der Mittellinie an der Stirnfläche: Zentrierbohrung.', 'Hinweislinie mit Pfeil in die Ecke am Absatz: Freistich.', 'Gekreuzte Linien: Rändel. Grundsymbol mit zwei Schenkeln: Werkstückkante.'],
+    tipps: () => ['Winkel auf der Mittellinie an der Stirnfläche: Zentrierbohrung.', 'Zusätzliche Volllinie neben dem Absatz, Hinweislinie mit Pfeil darauf: Freistich.', 'Gekreuzte Linien: Rändel. Grundsymbol mit zwei Schenkeln: Werkstückkante.'],
     loesung: (p) => [`Nr. ${p.nr.zb}: Zentrierbohrung (muss verbleiben). Nr. ${p.nr.fs}: Freistich. Nr. ${p.nr.rd}: Rändel Typ B. Nr. ${p.nr.ka}: Werkstückkante.`],
   }),
 
