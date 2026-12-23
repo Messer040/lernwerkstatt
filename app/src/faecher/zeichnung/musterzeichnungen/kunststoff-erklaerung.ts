@@ -132,8 +132,8 @@ export const KUNSTSTOFF_SCHRITTE: SchrittMap = {
       ['Schau zuerst auf die Muster. 1 ist gekreuzt, 2 ist einfach schraffiert.', b],
       ['a) Gekreuzt: Kunststoff. Einfach: Metall. Beide berühren sich, darum sind die Muster verschieden.', () => B.buchse({ farbe: true })],
       ['b) Der Kunststoff liegt überall satt an der Buchse. Sie lag schon in der Form, als er eingespritzt wurde.', () => B.buchse({ farbe: true })],
-      ['c) In der Rille sitzt Kunststoff. Will man die Buchse herausziehen, sperrt er. Gegen Drehen hilft der Rändel.', r(b, [320 - 3.25 * 24, 50 + 3 * 24, 26], [320 + 3.25 * 24, 50 + 3 * 24, 26])],
-      ['d) Innen hat die Buchse das Gewinde M5 aus Metall. Es hält viel öfter als ein Gewinde im weichen Kunststoff.', hebe(b, 'M5')],
+      ['c) In der Rille sitzt Kunststoff. Will man die Buchse herausziehen, sperrt er. Gegen Drehen hilft der Rändel.', r(b, [320 - 3.8 * 24, 50 + 3 * 24, 26], [320 + 3.8 * 24, 50 + 3 * 24, 26])],
+      ['d) Innen hat die Buchse das Gewinde M6 aus Metall. Es hält viel öfter als ein Gewinde im weichen Kunststoff.', hebe(b, 'M6')],
     ], { alltag: 'Wie ein Knopf mit Öse, der fest in den Stoff eingenäht ist: Er reisst nicht so leicht aus.' });
   },
   mzk11: (p: P) => {
@@ -180,7 +180,7 @@ export const KUNSTSTOFF_SCHRITTE: SchrittMap = {
     return E([
       [gegGes(`Bohrung ⌀${fmt(p.d)} H13 (+${fmt(h13(p.d), 2)} / 0), Schicht ${p.n} µm`, 'Bedeutung der Angabe, Höchstmass, Einfluss der Schicht'), b()],
       ['Lies von links nach rechts: ISO 4526 ist die Norm für Nickelschichten. <b>Cu</b> ist der Grundwerkstoff, hier Messing.', b('schicht')],
-      [`<b>Ni${p.n}</b>: Nickel, mindestens ${p.n} µm dick. Der doppelte Schrägstrich zeigt: Hier fehlt ein Schritt, zum Beispiel eine Wärmebehandlung.`, hebe(b('schicht'), /ISO 4526/)],
+      [`<b>Ni${p.n}</b>: Nickel, mindestens ${p.n} µm dick. Der doppelte Schrägstrich zeigt: Hier fehlt ein Schritt, zum Beispiel eine Wärmebehandlung. <b>sf</b> = schwefelfrei.`, hebe(b('schicht'), /ISO 4526/)],
       ['c) Beide <b>Planflächen</b> haben das Symbol mit Kreis: nicht spanend bearbeiten. Für den Rest gilt die Angabe unten.', b('plan')],
       [`d) Höchstmass = ${fmt(p.d)} + ${fmt(h13(p.d), 2)} = <b>${fmt(G, 2)} mm</b>`, mitZeilen(b('bohrung'), [`${fmt(p.d)} + ${fmt(h13(p.d), 2)} = ${fmt(G, 2)} mm`], { resultat: true })],
       [`e) Die Schicht liegt rundherum. Der Durchmesser wird auf zwei Seiten kleiner: 2 · ${p.n} = ${2 * p.n} µm = <b>${fmt(v, 2)} mm</b>`, mitZeilen(b('bohrung'), [`2 · ${p.n} µm = ${fmt(v, 2)} mm`], { resultat: true })],

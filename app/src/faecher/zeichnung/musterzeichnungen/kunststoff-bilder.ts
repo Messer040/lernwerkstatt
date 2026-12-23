@@ -51,7 +51,7 @@ function tolText(s: S, x: number, y: number, n: string, oben: string, unten: str
   txt(s, x, y, n, { 'font-size': FS, fill: C.L });
   const xt = x + n.length * 8.4 + 4;
   txt(s, xt, y - 16, oben, { 'font-size': 16.5, fill: C.L });
-  txt(s, xt, y, unten, { 'font-size': 16.5, fill: C.L });
+  txt(s, xt + 10, y, unten, { 'font-size': 16.5, fill: C.L });
 }
 
 // ================================================================= Führungsrolle komplett
@@ -113,6 +113,7 @@ export function rolle(o: RolleOpt = {}): S {
     n(8, 200, 'Achsbolzen', '30-210-103', 104, t - 5, 7);
     n(8, 380, 'Rillenkugellager', 'DIN 625-6201-2Z', 144, t + 2, -14.4);
     n(476, 200, 'Halter', '30-200-005', 470, h0 + 3, 28);
+    txt(s, 476, 272, 'Mutter', { 'font-size': FS }); zeig(s, 470, 268, X(h0 + 14), Y(8));
     n(476, 340, 'Distanzbuchse', '30-210-104', 470, h0 - 4, -7.4);
     n(476, 420, 'Abdeckkappe', '30-210-102', 470, tr + 4.5, -28);
   }
@@ -179,9 +180,9 @@ function halterIn(s: S, o: HalterOpt) {
   flaeche(s, [[X(0), Y(0)], [X(0), Y(6)], [X(44), Y(6)], [X(44), Y(0)], [X(32), Y(0)], [X(32), Y(1.5)], [X(12), Y(1.5)], [X(12), Y(0)]], hK);
   breit(s, X(12), Y(0), X(32), Y(0));
   for (const c of [6, 38]) {
-    flaeche(s, [[X(c - 3.5), Y(0)], [X(c - 3.5), Y(6)], [X(c + 3.5), Y(6)], [X(c + 3.5), Y(0)]], hB);
-    flaeche(s, [[X(c - 2.1), Y(0)], [X(c - 2.1), Y(6)], [X(c + 2.1), Y(6)], [X(c + 2.1), Y(0)]]);
-    for (const q of [-2.5, 2.5]) line(s, X(c + q), Y(0), X(c + q), Y(6));
+    flaeche(s, [[X(c - 4), Y(0)], [X(c - 4), Y(6)], [X(c + 4), Y(6)], [X(c + 4), Y(0)]], hB);
+    flaeche(s, [[X(c - 2.5), Y(0)], [X(c - 2.5), Y(6)], [X(c + 2.5), Y(6)], [X(c + 2.5), Y(0)]]);
+    for (const q of [-3, 3]) line(s, X(c + q), Y(0), X(c + q), Y(6));
     mitte(s, X(c), Y(-2.5), X(c), Y(8.5));
   }
   // Ring mit Wand rechts
@@ -213,7 +214,7 @@ export function halter(o: HalterOpt = {}): S {
     const m = indikator(s, X(22), y, [z('ebenheit', '0,05 CZ')]);
     const feld = [...s.querySelectorAll('rect')].pop()!; // Wertfeld etwas breiter: «CZ» sind breite Buchstaben
     feld.setAttribute('width', String(Number(feld.getAttribute('width')) + 8));
-    hinweislinie(s, [[m.x, m.ym], [X(9), m.ym], [X(9), Y(0)]]);
+    hinweislinie(s, [[m.x, m.ym], [X(11), m.ym], [X(11), Y(0)]]);
   }
   if (o.waag) {
     // waagrechter Schnitt durch die Stütze: Breite über alles
@@ -261,40 +262,40 @@ export function profilWahl(profil: Profil, ord: Profil[], ziel = false): S {
   return s;
 }
 
-/** Fuss mit eingespritzter Gewindebuchse, vergrössert (DIN 16903 Form B, schematisch). */
+/** Fuss mit eingespritzter Gewindebuchse, vergrössert (DIN 16903 Form B, M6: l1 = 6, d5 = 8, b1 = 2,4, a1 = 1,8; Rille etwas tiefer gezeichnet). */
 export function buchse(o: { farbe?: boolean } = {}): S {
   const s = blatt(270, 'Gewindebuchse im Kunststoff, Einzelheit im Schnitt');
   const k = 24, X = (x: number) => 320 + x * k, Y = (y: number) => 50 + y * k;
   const hK = kreuz(s, 'bk', 19), hB = schraffur(s, 'bb', 45, 9);
   for (const u of [1, -1]) {
     // Kunststoff aussen mit Freihand-Bruchlinie
-    s.append(el('path', { d: `M${X(3.5 * u)},${Y(0)} H${X(8 * u)} c10,40 -12,70 0,${3.2 * k} s-8,40 0,${2.8 * k} H${X(3.5 * u)} Z`, fill: hK, stroke: 'none' }));
-    breit(s, X(3.5 * u), Y(0), X(8 * u), Y(0)); breit(s, X(3.5 * u), Y(6), X(8 * u), Y(6));
+    s.append(el('path', { d: `M${X(4 * u)},${Y(0)} H${X(8 * u)} c10,40 -12,70 0,${3.2 * k} s-8,40 0,${2.8 * k} H${X(4 * u)} Z`, fill: hK, stroke: 'none' }));
+    breit(s, X(4 * u), Y(0), X(8 * u), Y(0)); breit(s, X(4 * u), Y(6), X(8 * u), Y(6));
     s.append(el('path', { d: `M${X(8 * u)},${Y(0)} c10,40 -12,70 0,${3.2 * k} s-8,40 0,${2.8 * k}`, fill: 'none', stroke: C.INK, 'stroke-width': 1 }));
     // Buchse mit Rille in der Mitte
-    flaeche(s, ([[2.1, 0], [3.5, 0], [3.5, 2.2], [3, 2.2], [3, 3.8], [3.5, 3.8], [3.5, 6], [2.1, 6]] as P[]).map(([x, y]) => [X(x * u), Y(y)] as P), o.farbe ? '#ffd9a8' : hB);
+    flaeche(s, ([[2.5, 0], [4, 0], [4, 1.8], [3.6, 1.8], [3.6, 4.2], [4, 4.2], [4, 6], [2.5, 6]] as P[]).map(([x, y]) => [X(x * u), Y(y)] as P), o.farbe ? '#ffd9a8' : hB);
     // Kunststoff in der Rille
-    flaeche(s, ([[3, 2.2], [3.5, 2.2], [3.5, 3.8], [3, 3.8]] as P[]).map(([x, y]) => [X(x * u), Y(y)] as P), hK, 0.01);
-    breit(s, X(3 * u), Y(2.2), X(3 * u), Y(3.8)); breit(s, X(3 * u), Y(2.2), X(3.5 * u), Y(2.2)); breit(s, X(3 * u), Y(3.8), X(3.5 * u), Y(3.8));
-    line(s, X(2.5 * u), Y(0), X(2.5 * u), Y(6));
+    flaeche(s, ([[3.6, 1.8], [4, 1.8], [4, 4.2], [3.6, 4.2]] as P[]).map(([x, y]) => [X(x * u), Y(y)] as P), hK, 0.01);
+    breit(s, X(3.6 * u), Y(1.8), X(3.6 * u), Y(4.2)); breit(s, X(3.6 * u), Y(1.8), X(4 * u), Y(1.8)); breit(s, X(3.6 * u), Y(4.2), X(4 * u), Y(4.2));
+    line(s, X(3 * u), Y(0), X(3 * u), Y(6));
   }
-  breit(s, X(-2.1), Y(0), X(2.1), Y(0)); breit(s, X(-2.1), Y(6), X(2.1), Y(6));
+  breit(s, X(-2.5), Y(0), X(2.5), Y(0)); breit(s, X(-2.5), Y(6), X(2.5), Y(6));
   mitte(s, 320, 30, 320, 206);
   txt(s, 80, 90, '1', { 'font-size': 21 }); zeig(s, 94, 84, X(-6), Y(3));
-  txt(s, 552, 90, '2', { 'font-size': 21 }); zeig(s, 548, 84, X(2.9), Y(1));
-  massH(s, X(-2.5), X(2.5), 232, 'M5', Y(6));
+  txt(s, 552, 90, '2', { 'font-size': 21 }); zeig(s, 548, 84, X(3.5), Y(0.9));
+  massH(s, X(-3), X(3), 232, 'M6', Y(6));
   return gross(s, 20);
 }
 
 /** Angaben über dem Schriftfeld, Stückliste und Schriftfeld des Rohrhalters. */
-export function angaben(o: { tg: number; gew: string; hervor?: 'tol' | 'liste' | 'stoff' | 'ra' }): S {
+export function angaben(o: { tg: number; hervor?: 'tol' | 'liste' | 'stoff' | 'ra' }): S {
   const s = blatt(330, 'Angaben, Stückliste und Schriftfeld des Rohrhalters');
   const T = (x: number, y: number, t: string, f = 18, a: Record<string, string | number> = {}) => txt(s, x, y, t, { 'font-size': f, ...a });
   const R = (x: number, y: number, w: number, h: number, sw: number = 1) => s.append(el('rect', { x, y, width: w, height: h, fill: 'none', stroke: C.INK, 'stroke-width': sw }));
   T(20, 34, 'Tolerierung ISO 8015'); T(20, 60, `Allgemeintoleranzen ISO 20457-TG${o.tg}`); T(20, 86, 'Nicht bemasste Radien R0,5 ±0,1');
   oSym(s, 500, 76, { art: 'spanlos', ra: 'Ra 3,2', w: 20, fs: 18, k: 4 });
   const y = 108;
-  for (const [i, z1] of [['2', '4', `Gewindebuchse DIN 16903B ${o.gew}-35S20K+V`], ['1', '1', 'Rohrhalter']].entries()) {
+  for (const [i, z1] of [['2', '4', `Gewindebuchse DIN 16903B M6-35S20K+V`], ['1', '1', 'Rohrhalter']].entries()) {
     R(20, y + i * 34, 600, 34); line(s, 62, y + i * 34, 62, y + i * 34 + 34); line(s, 104, y + i * 34, 104, y + i * 34 + 34);
     T(41, y + 23 + i * 34, z1[0], 18, { 'text-anchor': 'middle' }); T(83, y + 23 + i * 34, z1[1], 18, { 'text-anchor': 'middle' }); T(114, y + 23 + i * 34, z1[2]);
   }
@@ -400,7 +401,7 @@ export function stuetzblech(p: ZapfenP, o: { hervor?: 'dicke' | 'rueck' | 'spiel
   const yz = yb + 44;
   line(s, X2 - zw, yb + 9, X2 - zw, yz + 6); line(s, X2, yb + 9, X2, yz + 6);
   line(s, X2 - zw, yz, X2, yz, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }); line(s, X2, yz, X2 + 104, yz);
-  tolText(s, X2 + 14, yz - 5, fmt(p.z + p.dz, 1), `+${fmt(p.tz, 1)}`, '  0');
+  tolText(s, X2 + 14, yz - 5, fmt(p.z + p.dz, 1), `+${fmt(p.tz, 1)}`, '0');
   txt(s, 16, 30, 'Stützblech', { 'font-size': 18, 'font-weight': 600 });
   // Grundblech, Draufsicht, Ausschnitt
   const yg = 376, sw = (p.z + p.ds) * k, sx = X2 - zw / 2 - sw / 2;
@@ -411,7 +412,7 @@ export function stuetzblech(p: ZapfenP, o: { hervor?: 'dicke' | 'rueck' | 'spiel
   const ys = yg + 58;
   line(s, sx, yg + 24, sx, ys + 6); line(s, sx + sw, yg + 24, sx + sw, ys + 6);
   line(s, sx, ys, sx + sw, ys, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }); line(s, sx + sw, ys, sx + sw + 104, ys);
-  tolText(s, sx + sw + 14, ys - 5, fmt(p.z + p.ds, 1), `+${fmt(p.ts, 1)}`, '  0');
+  tolText(s, sx + sw + 14, ys - 5, fmt(p.z + p.ds, 1), `+${fmt(p.ts, 1)}`, '0');
   if (o.hervor === 'dicke') ring(s, xr + 52, 56, 36);
   if (o.hervor === 'rueck') ring(s, x0 + 151.5, 200, 20);
   if (o.hervor === 'spiel') { ring(s, X2 - zw / 2, yb + 6, zw / 2 + 16); ring(s, sx + sw / 2, yg + 21, sw / 2 + 14); }

@@ -32,7 +32,7 @@ const mzk1 = task({
   title: 'Führungsrolle: Überblick',
   gen: () => ({ o: ord(4) }),
   draw: () => B.rolle({ namen: true }),
-  text: () => 'Gruppenzeichnung «Führungsrolle komplett» im Vollschnitt. Statt Positionsnummern stehen Name und Sachnummer direkt am Teil.',
+  text: () => 'Gruppenzeichnung «Führungsrolle komplett» im Vollschnitt. Statt Positionsnummern stehen Name und Nummer direkt am Teil.',
   asks: (p) => [
     wahl('a) Rolle und Abdeckkappe sind gekreuzt schraffiert. Woraus sind sie?', p.o[0], 'aus Kunststoff', [
       ['aus Gusseisen', 'Metall hat hier die einfache Schraffur unter 45°, wie die Distanzbuchse.'], ['aus Stahlblech', 'Metall hat hier die einfache Schraffur unter 45°, wie die Distanzbuchse.'], ['aus Sintermetall', 'Auch Sintermetall ist Metall. Es hätte hier die einfache Schraffur.']]),
@@ -210,7 +210,7 @@ const mzk8 = task({
 const mzk9 = task({
   id: 'mzk9', karte: 'kunststoff', stufe: 2, familie: 'bild', src: 'nach NA 2022 S. 557 (eigene Zeichnung)',
   title: 'Rohrhalter: Angaben und Stückliste',
-  gen: () => ({ tg: pick([4, 5, 6]), gew: pick(['M4', 'M5', 'M6']), n: pick([15, 25, 40, 60, 75]), o: ord(4) }),
+  gen: () => ({ tg: pick([4, 5, 6]), n: pick([15, 25, 40, 60, 75]), o: ord(4) }),
   draw: (p) => B.angaben(p),
   text: (p) => `Lies die Angaben zum Rohrhalter. Es werden ${p.n} Stück «Rohrhalter komplett» bestellt.`,
   asks: (p) => [
@@ -246,7 +246,7 @@ const mzk10 = task({
       ['Es würde bei häufigem Lösen rosten.', 'Kunststoff rostet nicht.'], ['Es liesse sich nicht darstellen.', 'Gewinde im Kunststoff zeichnet man wie im Metall.'], ['Es wäre nach Norm verboten.', 'Gewinde in Kunststoff sind erlaubt, aber weniger belastbar.']]),
   ],
   tipps: () => ['Vergleiche die Muster in 1 und 2.', 'Schau, was die Rille ausfüllt.', 'Wie oft wird eine Befestigungsschraube gelöst?'],
-  loesung: () => ['a) Kunststoff ist gekreuzt schraffiert, die Buchse aus Metall einfach.', 'b) Die Buchse liegt schon in der Form, wenn der Kunststoff eingespritzt wird.', 'c) Der Kunststoff in der Rille sperrt in Längsrichtung. Der Rändel sperrt gegen Drehen.', 'd) Metall hält mehr aus. Man kann die Schraube oft lösen und stärker anziehen.'],
+  loesung: () => ['a) Kunststoff ist gekreuzt schraffiert, die Buchse aus Metall einfach.', 'b) Die Buchse liegt schon in der Form, wenn der Kunststoff eingespritzt wird. DIN 16903 ist zurückgezogen, die Buchsen gibt es im Handel aber weiterhin.', 'c) Der Kunststoff in der Rille sperrt in Längsrichtung. Der Rändel sperrt gegen Drehen.', 'd) Metall hält mehr aus. Man kann die Schraube oft lösen und stärker anziehen.'],
 });
 
 // ================================================================= Blech
@@ -350,7 +350,7 @@ const mzk14 = task({
   ],
   fehler: (p) => [{ ask: 4, v: p.n / 1000, msg: 'Die Schicht liegt auf beiden Seiten der Bohrung. Zähle sie im Durchmesser zweimal.' }, { ask: 4, v: 2 * p.n, msg: 'Das ist der Wert in µm. Rechne um: 1 mm = 1000 µm.' }],
   tipps: () => ['Reihenfolge: Norm – Grundwerkstoff – Schicht mit Dicke.', 'Das Symbol mit Kreis verbietet das Abtragen. Wo steht es?', 'Eine Schicht ändert den Durchmesser auf zwei Seiten.'],
-  loesung: (p) => [`a) Ni${p.n}: Nickelschicht, örtlich mindestens ${p.n} µm dick.`, 'b) An erster Stelle steht der Grundwerkstoff. Messing ist eine Kupferlegierung. // heisst: Hier wurde ein Schritt weggelassen.', 'c) Die Planflächen tragen das Symbol mit Kreis. Die übrigen Flächen haben die Angabe unten.', `d) ${fmt(p.d)} + ${fmt(h13(p.d), 2)} = ${fmt(p.d + h13(p.d), 2)} mm`, `e) 2 · ${p.n} µm = ${2 * p.n} µm = ${fmt((2 * p.n) / 1000, 2)} mm`],
+  loesung: (p) => [`a) Ni${p.n}: Nickelschicht, örtlich mindestens ${p.n} µm dick. sf = schwefelfrei.`, 'b) An erster Stelle steht der Grundwerkstoff. Messing ist eine Kupferlegierung. // heisst: Hier wurde ein Schritt weggelassen.', 'c) Die Planflächen tragen das Symbol mit Kreis. Die übrigen Flächen haben die Angabe unten.', `d) ${fmt(p.d)} + ${fmt(h13(p.d), 2)} = ${fmt(p.d + h13(p.d), 2)} mm`, `e) 2 · ${p.n} µm = ${2 * p.n} µm = ${fmt((2 * p.n) / 1000, 2)} mm`],
 });
 
 export const KUNSTSTOFF_TASKS: Task[] = [mzk1, mzk2, mzk3, mzk4, mzk5, mzk6, mzk7, mzk8, mzk9, mzk10, mzk11, mzk12, mzk13, mzk14];
