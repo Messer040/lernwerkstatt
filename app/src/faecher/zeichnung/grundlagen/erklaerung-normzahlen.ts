@@ -50,6 +50,8 @@ const zuwachs = (a: number, b: number, t: string): Bild => bild(210, `Von ${a} a
 });
 const stiftReihe = (n: number[]): Bild => dazu(() => stifte('arith'), (s) => n.forEach((q) => s.append(el('rect', { x: 40, y: 26 + (q / 10 - 1) * 26, width: 56 + q * 4.6, height: 22, rx: 4, fill: 'none', stroke: TONRAND, 'stroke-width': 3 }))));
 
+/** «=» wenn die angezeigte Zahl genau stimmt, sonst «≈». */
+const gl = (x: number): string => (Math.abs(parseFloat(z(x).replace(',', '.')) - x) < 1e-9 ? '=' : '≈');
 export const NORMZAHLEN_S: SchrittMap = {
   zg41: () => E([
     ['Stell dir einen Hersteller vor, der Rohre anbietet. Er kann nicht jeden Durchmesser liefern. Welche Grössen soll er wählen?', groessen(['?', '?', '?', '?', '?'], [1, 1.6, 2.5, 4, 6.3], '')],
@@ -76,8 +78,8 @@ export const NORMZAHLEN_S: SchrittMap = {
       [gegGes(`Grössen ${t.slice(0, 4).join(' · ')}`, 'a) Grundreihe, b) nächste Grösse'), b4('')],
       ['Jede Grundreihe hat ihren eigenen Stufensprung q. Du findest ihn, wenn du eine Grösse durch die vorige teilst.', b4('· q')],
       [`a) ${t[1]} : ${t[0]} ≈ ${fmt(q, 2)}. Vergleiche mit der Tabelle. Am nächsten liegt ${fmt(STUFENSPRUNG[r], 2)}. Also <b>R${r}</b>.`, spruenge(r)],
-      [`a) R${and} hätte den Stufensprung ${fmt(STUFENSPRUNG[and], 2)}. Nach ${t[0]} käme dort schon ein anderer Wert, etwa ${z(v[0] * STUFENSPRUNG[and])}. Das passt nicht.`, tabelle('Vergleich', ['Reihe', 'nach dem ersten Wert'], [[`R${r}`, `${t[0]} · ${fmt(STUFENSPRUNG[r], 2)} ≈ ${z(v[0] * STUFENSPRUNG[r])}`], [`R${and}`, `${t[0]} · ${fmt(STUFENSPRUNG[and], 2)} ≈ ${z(v[0] * STUFENSPRUNG[and])}`]], [24, 200], [0], 50)],
-      [`b) Nochmals mal q: ${t[3]} · ${fmt(STUFENSPRUNG[r], 2)} ≈ ${z(n)}. Die Normzahl dazu ist <b>${t[4]}</b>.`, b4(`· ${fmt(STUFENSPRUNG[r], 2)}`, t[4])],
+      [`a) R${and} hätte den Stufensprung ${fmt(STUFENSPRUNG[and], 2)}. Nach ${t[0]} käme dort schon ein anderer Wert, etwa ${z(v[0] * STUFENSPRUNG[and])}. Das passt nicht.`, tabelle('Vergleich', ['Reihe', 'nach dem ersten Wert'], [[`R${r}`, `${t[0]} · ${fmt(STUFENSPRUNG[r], 2)} ${gl(v[0] * STUFENSPRUNG[r])} ${z(v[0] * STUFENSPRUNG[r])}`], [`R${and}`, `${t[0]} · ${fmt(STUFENSPRUNG[and], 2)} ${gl(v[0] * STUFENSPRUNG[and])} ${z(v[0] * STUFENSPRUNG[and])}`]], [24, 200], [0], 50)],
+      [`b) Nochmals mal q: ${t[3]} · ${fmt(STUFENSPRUNG[r], 2)} ${gl(n)} ${z(n)}. Die Normzahl dazu ist <b>${t[4]}</b>.`, b4(`· ${fmt(STUFENSPRUNG[r], 2)}`, t[4])],
       [p.k ? `Kontrolle: In der Reihe stehen ${z(W[p.s + 3])} und danach ${z(W[p.s + 4])}. Mal ${k} gibt das ${t[3]} und ${t[4]}. Normzahlen darf man mit 10 oder 100 malnehmen.` : `Kontrolle: In der Reihe R${r} folgt auf ${t[3]} wirklich ${t[4]}.`, werte(r, [p.s, p.s + 1, p.s + 2, p.s + 3, p.s + 4])],
     ]);
   },

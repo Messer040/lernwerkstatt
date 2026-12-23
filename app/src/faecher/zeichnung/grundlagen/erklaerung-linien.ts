@@ -5,7 +5,7 @@ import { E, dazu, gegGes, type Bild } from '../../../core/schritte';
 import { fmt } from '../../../core/zahl';
 import { BAU_REIHE, BAU_TEIL, bauteil, hinweisBild, linie, type BauFehler, type Ende } from './bilder';
 import { BREITE, ELEMENT, LINIEN, LINIENGRUPPEN, LINIE_NAH, RANG, formatGruppe, type FormatId, type LinieId } from './daten';
-import { LI, TON, bild, kante, kasten, linien, massS, massW, mitProbe, mitte, nr, paar, ring, schraffur, strich, szene, tabelle, wort, zug, type S } from './erklaerung-bilder';
+import { LI, TON, bild, kante, kasten, linien, massS, massW, mitProbe, mitte, nr, paar, ring, schraffur, szene, tabelle, wort, zug, type S } from './erklaerung-bilder';
 
 const N = (id: LinieId) => LINIEN[id].name;
 const mm = (x: number) => `${fmt(x, 2)} mm`;
@@ -84,12 +84,14 @@ const abstand = (d: number, a: number, td: string, ta: string, gut?: boolean): B
 
 // ---------- Lagerbock (zg29, zg30) ----------
 type L4 = [number, number, number, number];
+/** Linien gelb hinterlegen, die Linienart bleibt sichtbar. */
+const strich = (b: Bild, ...ls: L4[]): Bild => dazu(b, (s) => s.append(el('path', { d: ls.map(([x1, y1, x2, y2]) => `M${x1},${y1} L${x2},${y2}`).join(' '), fill: 'none', stroke: '#ffd84d', 'stroke-width': 11, 'stroke-linecap': 'round', style: 'mix-blend-mode:multiply' })));
 const STELLE: Record<number, L4[]> = {
   1: [...[...Array(12)].map((_, i): L4 => { const P = (k: number) => [320 - 75 * Math.cos((k * Math.PI) / 12), 187 - 75 * Math.sin((k * Math.PI) / 12)]; return [...P(i), ...P(i + 1)] as L4; }), [140, 262, 245, 262], [245, 262, 245, 187], [395, 187, 395, 262], [395, 262, 500, 262], [500, 262, 500, 298], [140, 262, 140, 298]],
   2: [[450.5, 262, 450.5, 298], [477.5, 262, 477.5, 298]], 3: [[270, 187, 370, 187], [320, 137, 320, 237]], 4: [[245, 72, 395, 72]],
   5: [[100, 298, 100, 330], [100, 330, 540, 330], [540, 330, 540, 298]], 6: [[218, 262, 218, 298]], 7: [[150, 290, 154, 270], [196, 290, 208, 270]],
 };
-const zeig = (b: Bild, n: number): Bild => dazu(nr(strich(b, ...STELLE[n]), n), (s) => s.querySelectorAll('text').forEach((q) => { if (q.textContent === '50') q.setAttribute('font-size', '18'); }));
+const zeig = (b: Bild, n: number): Bild => dazu(nr(strich(b, ...STELLE[n]), n), (s) => s.querySelectorAll('text').forEach((q) => { if (/^(50|[1-7])$/.test(q.textContent ?? '')) q.setAttribute('font-size', '18'); }));
 const BAU: Record<number, { l: LinieId; satz: string; nicht: string }> = {
   1: { l: '01.2', satz: 'Den Umriss des Lagerbocks siehst du direkt. Sichtbare Kanten sind dick und durchgezogen', nicht: 'Die schmale Volllinie wäre für Masse und Schraffur' },
   2: { l: '02.1', satz: 'Die rechte Bohrung liegt in der Grundplatte hinter Material. Verdeckte Kanten sind dünn gestrichelt', nicht: 'Die breite Strichlinie steht für Oberflächenbehandlung' },
