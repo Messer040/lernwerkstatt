@@ -18,9 +18,12 @@ import { SCHRITTE as S_ELEKTRO_TEILER } from './elektro/spannungsteiler/erklaeru
 import { SCHRITTE as S_ELEKTRO_MASCHE } from './elektro/masche/erklaerung';
 import { SCHRITTE as S_ELEKTRO_PARALLEL } from './elektro/parallelschaltung/erklaerung';
 import { SCHRITTE as S_ELEKTRO_GEMISCHT } from './elektro/gemischt/erklaerung';
+import { LEHRGANG as S_ELEKTRO_MESSENQUELLE } from './elektro/messen-quelle/erklaerung-lehrgang';
 import { SCHRITTE as S_ELEKTRO_MESSGERAETE } from './elektro/messgeraete/erklaerung';
+import { SCHRITTE as S_ELEKTRO_GLEICHRICHTER } from './elektro/gleichrichter/erklaerung';
 import { SCHRITTE as S_ELEKTRO_GRUNDGROESSEN } from './elektro/grundgroessen/erklaerung';
 import { SCHRITTE as S_STEUERUNG_RELAIS } from './steuerung/relaissteuerung/erklaerung';
+import { SCHRITTE as S_ELEKTRO_MESSPROTOKOLL } from './elektro/messprotokoll/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_PASSUNGEN } from './zeichnung/passungen/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_BEMASSUNG } from './zeichnung/bemassung/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_GPS } from './zeichnung/gps-grundsaetze/erklaerung';
@@ -36,6 +39,7 @@ import { SCHRITTE as S_ZEICHNUNG_FLZEICHNUNG } from './zeichnung/form-lage-zeich
 import { SCHRITTE as S_ZEICHNUNG_BEZUEGE } from './zeichnung/bezuege/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_GEWINDE } from './zeichnung/gewinde/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_OBERFLAECHE } from './zeichnung/oberflaeche/erklaerung';
+import { SCHRITTE as S_STEUERUNG_STOERUNGSSUCHE } from './steuerung/stoerungssuche/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_KONSTRUKTIONSMETHODIK } from './zeichnung/konstruktionsmethodik/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_GESTALTUNGSTECHNIK } from './zeichnung/gestaltungstechnik/erklaerung';
 
@@ -57,9 +61,12 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'elektro/masche': S_ELEKTRO_MASCHE,
   'elektro/parallel': S_ELEKTRO_PARALLEL,
   'elektro/gemischt': S_ELEKTRO_GEMISCHT,
+  'elektro/messenquelle': S_ELEKTRO_MESSENQUELLE,
   'elektro/messgeraete': S_ELEKTRO_MESSGERAETE,
   'elektro/grundgroessen': S_ELEKTRO_GRUNDGROESSEN,
   'steuerung/relaissteuerung': S_STEUERUNG_RELAIS,
+  'elektro/gleichrichter': S_ELEKTRO_GLEICHRICHTER,
+  'elektro/messprotokoll': S_ELEKTRO_MESSPROTOKOLL,
   'zeichnung/passungen': S_ZEICHNUNG_PASSUNGEN,
   'zeichnung/bemassung': S_ZEICHNUNG_BEMASSUNG,
   'zeichnung/gps': S_ZEICHNUNG_GPS,
@@ -77,4 +84,5 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'zeichnung/oberflaeche': S_ZEICHNUNG_OBERFLAECHE,
   'zeichnung/konstruktionsmethodik': S_ZEICHNUNG_KONSTRUKTIONSMETHODIK,
   'zeichnung/gestaltungstechnik': S_ZEICHNUNG_GESTALTUNGSTECHNIK,
+  'steuerung/stoerungssuche': S_STEUERUNG_STOERUNGSSUCHE,
 };

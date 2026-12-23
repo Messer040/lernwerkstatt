@@ -7,5 +7,6 @@ import { WISSEN as W_GRAF } from './grafcet/extra';
 import { WISSEN as W_PB } from './pneumatik-baukasten/extra';
 import { WISSEN as W_EP } from './elektropneumatik/extra';
 import { WISSEN as W_RS } from './relaissteuerung/extra';
+import { WISSEN as W_SB } from './stoerungssuche/extra';
 
-export const WISSEN: Wissen[] = [...W_LOGIK, ...W_PNEU, ...W_GRAF, ...W_PB, ...W_EP, ...W_RS];
+export const WISSEN: Wissen[] = [...W_LOGIK, ...W_PNEU, ...W_GRAF, ...W_PB, ...W_EP, ...W_RS, ...W_SB];
