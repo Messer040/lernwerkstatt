@@ -119,7 +119,7 @@ const mze2 = task({
   loesung: (p) => { const g = B.GABELN[p.g], s = schlitzTief(g); return [
     FZ('Hilfsmass = Gesamtlänge − Mass im Kästchen', 'grösste Tiefe = grösste Länge − kleinstes Mass bis zum Schlitzgrund', 'kleinste Tiefe = kleinste Länge − grösstes Mass bis zum Schlitzgrund'), `a) ${g.L} − ${g.a} = ${g.L - g.a} mm`,
     'b) Runde Klammer = Hilfsmass. Es dient nur zur Information und hat keine Toleranz.',
-    'c) Kästchen = theoretisch genaues Mass. Die erlaubte Abweichung steht im Toleranzrahmen der Position.',
+    'c) Kästchen = theoretisch genaues Mass. Die erlaubte Abweichung steht im Toleranzrahmen der Position (hier weggelassen).',
     `d) grösste Tiefe: ${zk(g.L + 0.5)} − ${zk(g.sl - 0.5)} = ${s.max} mm`,
     `e) kleinste Tiefe: ${zk(g.L - 0.5)} − ${zk(g.sl + 0.5)} = ${s.min} mm`,
   ]; },
@@ -326,7 +326,7 @@ const mze9 = task({
 
 const Q_WARUM: Record<Exclude<B.QArt, 'richtig'>, string> = {
   waagrecht: 'Dann lägen die Flächen oben und unten. In der Ansicht wäre der Bolzen dort weniger hoch.',
-  eine: 'Es sind zwei Flächen nötig. Eine einzelne Fläche gibt keine Schlüsselweite.',
+  eine: 'Links im Querschnitt ist hinten. Die vordere Fläche, die du in der Ansicht siehst, fehlt hier. Der Schlüssel braucht beide.',
   vier: 'Vier Flächen würden auch oben und unten etwas wegnehmen. Der Umriss in der Ansicht läuft aber gerade durch.',
 };
 const mze10 = task({
@@ -416,7 +416,7 @@ const mze13 = task({
   id: 'mze13', karte: 'einzelteile', stufe: 3, familie: 'waswaere', src: S543, title: 'Passt die Lasche in den Schlitz?',
   gen: () => ({ g: pick([0, 1, 2]), o: o() }),
   draw: (p) => B.laschenblatt(B.LASCHEN[p.g]),
-  text: (p) => { const t = B.LASCHEN[p.g].t; return `Die Lasche kommt in den Schlitz ${t} +0,2/+0,1 des Gabelbolzens. h11 bei ${t} mm: Abmasse 0 / −${zk(IT11(t) / 1000, 3)} mm. Es gilt «Tolerierung ISO 8015».`; },
+  text: (p) => { const t = B.LASCHEN[p.g].t; return `Die Lasche kommt in den Schlitz ${t} +0,2/+0,1 des Gabelbolzens. h11 bei ${t} mm: Abmasse 0 / −${zk(IT11(t) / 1000, 3)} mm. Es gilt «Tolerierung ISO 8015». Annahme: Die Wände des Schlitzes sind gerade.`; },
   asks: (p) => { const t = B.LASCHEN[p.g].t, q = laschenSpiel(t); return [
     mm('a) Kleinstes Spiel', q.min, 1), mm('b) Grösstes Spiel', q.max, 3),
     wahl('c) Was verlangt der Rahmen mit dem Parallelogramm?', p.o[0], 'Die Fläche liegt zwischen zwei Ebenen mit Abstand 0,1', [
@@ -440,7 +440,7 @@ const mze13 = task({
   loesung: (p) => { const t = B.LASCHEN[p.g].t, q = laschenSpiel(t); return [
     FZ('Kleinstes Spiel = Schlitz<sub>min</sub> − Lasche<sub>max</sub>', 'Grösstes Spiel = Schlitz<sub>max</sub> − Lasche<sub>min</sub>', 'Platzbedarf = Lasche<sub>max</sub> + Ebenheit'), `a) ${zk(t + 0.1)} − ${t} = 0,1 mm`, `b) ${zk(t + 0.2)} − ${zk(q.duenn, 3)} = ${zk(q.max, 3)} mm`,
     'c) Ebenheit ist eine Formtoleranz ohne Bezug. Alle Punkte liegen zwischen zwei parallelen Ebenen mit Abstand 0,1 mm.',
-    `d) ${t} + 0,1 = ${zk(q.wirksam)} mm. Mass und Form sind unabhängig, beide Abweichungen können zusammenkommen.`,
+    `d) ${t} + 0,1 = ${zk(q.wirksam)} mm. Die Lasche ist überall ${t} mm dick und zusätzlich 0,1 mm krumm. Nach ISO 8015 ist beides zusammen erlaubt.`,
     `e) Engster Schlitz ${zk(t + 0.1)} mm = Platzbedarf ${zk(q.wirksam)} mm. Es geht gerade noch.`,
   ]; },
 });
@@ -480,7 +480,7 @@ const mze14 = task({
 });
 export const FALL = [
   { name: 'Lasche', werkstoff: 'S235JRC+C', name1: 'S235JRC', name2: 'E295GC', nr: NUMMER.E295GC },
-  { name: 'Gabelbolzen', werkstoff: 'E295GC+C', name1: 'E295GC', name2: 'S235JRC', nr: NUMMER.S235JRC },
+  { name: 'Gabelbolzen', werkstoff: 'E295GC+C', name1: 'E295GC', name2: 'S235JRC', nr: NUMMER.S235JRC, spanend: true },
 ];
 
 export const EINZELTEILE_TASKS: Task[] = [mze1, mze2, mze3, mze4, mze5, mze6, mze7, mze8, mze9, mze10, mze11, mze12, mze13, mze14];

@@ -198,7 +198,7 @@ export function gabelblatt(g: Gabel, o: { masse?: GabelMass[]; marken?: GabelMar
     if (o.rahmen === 'ted') hervor(s, X((xh + g.L) / 2) - 28, y + 10, 56, 32);
   }
   if (m.has('schlitz')) mVk(s, yF - (g.b / 2) * k, yF + (g.b / 2) * k, X(0) - 14, yF - R - 24, { n: String(g.b), o: '+0,2', u: '+0,1' }, X(0));
-  if (m.has('D')) mV(s, yF - R, yF + R, X(g.L) + 86, `⌀${g.D} h9`, X(g.L - 1));
+  if (m.has('D')) mV(s, yF - R, yF + R, X(g.L) + 98, `⌀${g.D} h9`, X(g.L - 1));
   if (m.has('tiefen')) {
     const rm = (g.M / 2) * k;
     mH(s, X(g.L - g.tb), X(g.L), yS + R + 48, { n: String(g.tb), o: '+1', u: '0' }, yS + rm, yS + R);
@@ -296,7 +296,7 @@ function zapfen(s: S, xb: number, xe: number, y: number, k: number, M: 8 | 10 | 
   return { xa, xg, rm, rf, rk };
 }
 
-export interface RaendelOpt { falsch?: boolean; ohneMasse?: boolean; rahmen?: 'raendel' | 'freistich' | 'hilf' }
+export interface RaendelOpt { falsch?: boolean; ohneMasse?: boolean; rahmen?: 'raendel' | 'freistich' | 'hilf' | 'gewinde' }
 /** Rändelschraube in der Ansicht mit allen Massen. falsch = drei eingebaute Fehler (Gewindelinie, Masskette, ⌀-Zeichen). */
 export function raendelschraube(g: Raendel, o: RaendelOpt = {}) {
   const k = 368 / (g.h + g.l), x0 = 134, R = (g.D / 2) * k, y = 118 + R, X = (x: number) => x0 + x * k;
@@ -335,6 +335,7 @@ export function raendelschraube(g: Raendel, o: RaendelOpt = {}) {
   }
   if (o.rahmen === 'raendel') hervor(s, xb + 10, 16, 178, 30);
   if (o.rahmen === 'freistich') hervor(s, xb + 60, 58, weite(fText) + 14, 30);
+  if (o.rahmen === 'gewinde') for (const v of [-1, 1]) hervor(s, zp.xg + 6, y + (v * (zp.rm + zp.rk)) / 2 - 12, xe - zp.xg - 20, 24);
   if (o.rahmen === 'hilf') hervor(s, x0 + 1, yd[2] - 26, xb - x0 - 2, 30);
   const orte = { x0, xb, xe, y, R, yd, rm: zp.rm, rk: zp.rk, xg: zp.xg, xd: x0 - 50, xM: xe + 40, kx: xb + 12, fText };
   return { s, orte };
@@ -531,26 +532,74 @@ export function gelenk(g: Lasche, o: { ohneText?: boolean; hebe?: 'lasche' | 'bo
   return s;
 }
 
+/** Dickste Lasche mit voller Ebenheitsabweichung, Krümmung stark übertrieben: örtliche Dicke t, Zone 0,1, Platzbedarf t + 0,1. */
+export function laschenKrumm(t: number, platz = `${t} + 0,1`): S {
+  const s = blatt(236, 'Krumme Lasche zwischen zwei Ebenen, übertrieben gezeichnet');
+  const x1 = 150, x2 = 470, T = 92, h = 36, yu = 188, n = 24;
+  const bogen = (dy: number) => [...Array(n + 1)].map((_, i): P => { const u = i / n; return [x1 + (x2 - x1) * u, yu - dy - 4 * h * u * (1 - u)]; });
+  const unten = bogen(0), oben = bogen(T);
+  flaeche(s, [...oben, ...unten.slice().reverse()], schraffur(s, 'kr'), K);
+  mV(s, yu - T, yu, x1 - 46, String(t), x1);
+  mV(s, yu - h, yu, x2 + 46, '0,1', (x1 + x2) / 2, x2);
+  mV(s, yu - T - h, yu, x2 + 96, platz, (x1 + x2) / 2, x2);
+  txt(s, (x1 + x2) / 2, 224, 'Krümmung stark übertrieben', { 'text-anchor': 'middle', 'font-size': FS, fill: C.GRAU });
+  return s;
+}
+
+/** Gabelbolzen von links mit dem rechtwinkligen Dreieck für die Zinkenbreite oder den Durchdringungsbogen. */
+export function gabelVonLinks(g: Gabel, art: 'zinken' | 'bogen'): S {
+  const s = blatt(316, 'Gabelbolzen von links mit rechtwinkligem Dreieck');
+  const k = 236 / g.D, x = 320, y = 158, R = (g.D / 2) * k, b = (g.b / 2) * k, d = (g.d / 2) * k, w = zinken(g) * k, h = Math.sqrt(R * R - d * d);
+  const rf = R - 2 * k, wf = Math.sqrt(rf * rf - b * b);
+  s.append(el('circle', { cx: x, cy: y, r: R, fill: '#fff', stroke: C.INK, 'stroke-width': K }));
+  for (const v of [-1, 1]) {
+    s.append(el('path', { d: `M${x - wf},${y + v * b}A${rf},${rf} 0 0 ${v < 0 ? 1 : 0} ${x + wf},${y + v * b}`, fill: 'none', stroke: C.INK, 'stroke-width': K }));
+    breit(s, x - w, y + v * b, x + w, y + v * b);
+    for (const q of [-1, 1]) verdeckt(s, x + q * d, y + v * b, x + q * d, y + v * h);
+  }
+  mitte(s, x - R - 14, y, x + R + 14, y); mitte(s, x, y - R - 14, x, y + R + 14);
+  const L = { fill: C.L, 'font-size': FS };
+  const dreieck = (pts: P[]) => s.append(el('path', { d: pfad(pts, true), fill: C.L, 'fill-opacity': 0.14, stroke: C.L, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+  if (art === 'zinken') {
+    dreieck([[x, y], [x, y - b], [x + w, y - b]]);
+    txt(s, x - 8, y - b / 2 + 6, `b/2 = ${zk(g.b / 2)}`, { ...L, 'text-anchor': 'end' });
+    txt(s, x + w * 0.5, y + 24, `D/2 = ${zk(g.D / 2)}`, { ...L, 'text-anchor': 'middle' });
+    line(s, x + w, y - b, x + w, y - R - 6); line(s, x, y - R - 6, x, y - R + 4);
+    line(s, x, y - R, x + w, y - R, pfeile(s)); txt(s, x + w * 0.62, y - R - 6, 'w/2', { ...L, 'text-anchor': 'middle' });
+  } else {
+    dreieck([[x, y], [x + d, y], [x + d, y - h]]);
+    txt(s, x + 8, y + 24, `d/2 = ${zk(g.d / 2)}`, L);
+    line(s, x - R - 12, y - R + 14, x + d * 0.6, y - h * 0.6, { stroke: C.L, 'stroke-width': 1.2 }); s.append(el('circle', { cx: x + d * 0.6, cy: y - h * 0.6, r: 2.8, fill: C.L }));
+    txt(s, x - R - 16, y - R + 20, `D/2 = ${zk(g.D / 2)}`, { ...L, 'text-anchor': 'end' });
+    const xm = x + R + 40;
+    line(s, x + d, y - h, xm + 6, y - h); line(s, x, y - R, xm + 6, y - R); line(s, xm, y - h, xm, y - R);
+    line(s, xm, y - R - 24, xm, y - R, { 'marker-end': ref(s, 'D') }); line(s, xm, y - h + 24, xm, y - h, { 'marker-end': ref(s, 'D') });
+    txt(s, xm + 12, y - (R + h) / 2 + 6, 'Tiefe', L);
+  }
+  return s;
+}
+
 /** Schriftfeld (vereinfacht) mit den Angaben darüber. */
-export function kopf(o: { name: string; werkstoff: string; nr: string; rahmen?: 'nr' | 'werkstoff' | 'schicht'; gut?: string }): S {
+export function kopf(o: { name: string; werkstoff: string; nr: string; spanend?: boolean; rahmen?: 'nr' | 'werkstoff' | 'schicht'; gut?: string }): S {
   const s = blatt(300, `Schriftfeld: ${o.name}`);
-  oSym(s, 60, 78, { art: 'spanlos', verf: 'DIN 50938-Fe//A/T2', w: 52, fs: 18, k: 4 });
+  // Lasche aus Flachstahl: gezogene Flächen bleiben roh (S. 543). Gabelbolzen: rundum bearbeitet, Ra 6,3 (S. 540).
+  oSym(s, 60, 78, { ...(o.spanend ? { art: 'spanend', ra: 'Ra 6,3' } : { art: 'spanlos' }), verf: 'DIN 50938-Fe//A/T2', w: 52, fs: 18, k: 4 });
   txt(s, 330, 52, 'Tolerierung ISO 8015', { 'font-size': 18 });
   txt(s, 330, 80, 'Allgemeintoleranzen ISO 2768-mK', { 'font-size': 18 });
   const zeile = (y: number, h: number, k: string, t: string, fs = 24) => {
     txt(s, 34, y + 21, k, { 'font-size': 17, fill: C.GRAU }); txt(s, 34, y + h - 12, t, { 'font-size': fs });
     line(s, 24, y, 616, y, { 'stroke-width': K });
   };
-  zeile(110, 62, 'Werkstoff / Werkstoff-Nr.', o.werkstoff);
-  txt(s, 180, 160, `/ ${o.gut ?? o.nr}`, { 'font-size': 24 });
+  zeile(110, 62, 'Werkstoff / Werkstoff-Nr.', `${o.werkstoff} / ${o.gut ?? o.nr}`);
+  const wb = o.werkstoff.length * 14.7; // Breite des Kurznamens
   zeile(172, 66, 'Titel, Zusätzlicher Titel', o.name, 26);
   zeile(238, 0, '', '');
   s.append(el('rect', { x: 24, y: 110, width: 592, height: 172, fill: 'none', stroke: C.INK, 'stroke-width': K }));
   txt(s, 34, 268, 'Übungsblatt', { 'font-size': 20 });
   txt(s, 420, 268, 'Format A4', { 'font-size': 18 });
   line(s, 400, 238, 400, 282, { 'stroke-width': K });
-  if (o.rahmen === 'nr') hervor(s, 192, 135, 90, 33);
-  if (o.rahmen === 'werkstoff') hervor(s, 28, 135, 148, 33);
+  if (o.rahmen === 'nr') hervor(s, 34 + wb + 23, 135, 88, 33);
+  if (o.rahmen === 'werkstoff') hervor(s, 28, 135, wb + 11, 33);
   if (o.rahmen === 'schicht') hervor(s, 78, 10, 186, 30);
   return s;
 }

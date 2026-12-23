@@ -28,7 +28,7 @@ export const EINZELTEILE_SCHRITTE: SchrittMap = {
       [gegGes(`Gesamtlänge ${g.L} ±0,5, Bohrung ${g.a} ab rechts, Schlitzgrund ${g.sl} ±0,5 ab rechts`, 'Hilfsmass, grösste und kleinste Schlitztiefe'), b()],
       ['Suche die gemeinsame Bezugsfläche. Alle drei Masse beginnen an der rechten Planfläche. Darum kannst du sie voneinander abziehen.', b()],
       [`Hilfsmass: ${g.L} − ${g.a} = <b>${g.L - g.a} mm</b>. Es steht in runden Klammern, weil es sich aus den anderen ergibt.`, fertig],
-      [`Das Kästchen um ${g.a} heisst: theoretisch genaues Mass. Es hat keine eigene Toleranz. Der Toleranzrahmen der Position sagt, wie weit die Bohrung daneben liegen darf.`, b('ted')],
+      [`Das Kästchen um ${g.a} heisst: theoretisch genaues Mass. Es hat keine eigene Toleranz. Der Toleranzrahmen der Position sagt, wie weit die Bohrung daneben liegen darf. Er ist hier weggelassen.`, () => B.gabelblatt(g, { masse: ['laengen'], rahmen: 'ted' })],
       ['Der Schlitz geht von der linken Fläche bis zum Schlitzgrund. Seine Tiefe ist Gesamtlänge minus Mass bis zum Schlitzgrund.', hebe(fertig, `${g.L} ±0,5`, `${g.sl} ±0,5`)],
       [`Am tiefsten: Bolzen lang, Grundmass klein. ${zk(g.L + 0.5)} − ${zk(g.sl - 0.5)} = <b>${s.max} mm</b>.`, mitZeilen(fertig, [`t_max = ${zk(g.L + 0.5)} − ${zk(g.sl - 0.5)} = ${s.max} mm`], { resultat: true })],
       [`Am wenigsten tief: Bolzen kurz, Grundmass gross. ${zk(g.L - 0.5)} − ${zk(g.sl + 0.5)} = <b>${s.min} mm</b>.`, mitZeilen(fertig, [`t_min = ${zk(g.L - 0.5)} − ${zk(g.sl + 0.5)} = ${s.min} mm`], { resultat: true })],
@@ -68,8 +68,8 @@ export const EINZELTEILE_SCHRITTE: SchrittMap = {
       ['Der Mantel ist rund, die Bohrung auch. Wo sich zwei Zylinder treffen, entsteht eine gebogene Durchdringung. Von der Seite siehst du sie als Bogen.', b('bogen')],
       ['Innen am Schlitz ist die Fläche eben. Darum ist der Lochrand dort eine gerade Linie.', b('bogen')],
       [`Jetzt der Zinken. Seine Innenseite liegt b/2 = ${zk(g.b / 2)} mm neben der Achse. Dort ist der Kreis schmaler als in der Mitte.`, b('zinken')],
-      [`Rechtwinkliges Dreieck: Hypotenuse D/2 = ${zk(R)}, Kathete b/2 = ${zk(g.b / 2)}. w = 2 · √(${zk(R)}² − ${zk(g.b / 2)}²) = <b>${zk(w)} mm</b>.`, mitZeilen(b(undefined, `w = ${zk(w)}`), [`w = 2 · √(${zk(R)}² − ${zk(g.b / 2)}²) = ${zk(w)} mm`], { resultat: true })],
-      [`Gleiches Dreieck beim Bogen, aber mit d/2 = ${zk(g.d / 2)}: √(${zk(R)}² − ${zk(g.d / 2)}²) = ${zk(R - t)} mm. Tiefe = ${zk(R)} − ${zk(R - t)} = <b>${zk(t)} mm</b>.`, mitZeilen(b('bogen'), [`Tiefe = ${zk(R)} − ${zk(R - t)} = ${zk(t)} mm`], { resultat: true })],
+      [`Schau den Bolzen von links an. Rechtwinkliges Dreieck: Hypotenuse D/2 = ${zk(R)}, Kathete b/2 = ${zk(g.b / 2)}. w = 2 · √(${zk(R)}² − ${zk(g.b / 2)}²) = <b>${zk(w)} mm</b>.`, mitZeilen(() => B.gabelVonLinks(g, 'zinken'), [`w = 2 · √(${zk(R)}² − ${zk(g.b / 2)}²) = ${zk(w)} mm`], { resultat: true })],
+      [`Gleiches Dreieck beim Bogen, aber mit d/2 = ${zk(g.d / 2)}: √(${zk(R)}² − ${zk(g.d / 2)}²) = ${zk(R - t)} mm. Tiefe = ${zk(R)} − ${zk(R - t)} = <b>${zk(t)} mm</b>.`, mitZeilen(() => B.gabelVonLinks(g, 'bogen'), [`Tiefe = ${zk(R)} − ${zk(R - t)} = ${zk(t)} mm`], { resultat: true })],
       [`Kontrolle: w muss kleiner als D sein. ${zk(w)} < ${g.D}. Im Schnitt A-A steht das volle Material tatsächlich etwas vor.`, b(undefined, `w = ${zk(w)}`)],
     ]);
   },
@@ -119,7 +119,7 @@ export const EINZELTEILE_SCHRITTE: SchrittMap = {
       ['Prüfe der Reihe nach: Durchmesser, Längen, Linienarten. Vergleiche jede Stelle mit der Regel.', b],
       [`<b>Durchmesser:</b> Der Kopf ist rund, du siehst ihn aber von der Seite. Darum braucht das Mass ein ⌀-Zeichen: ⌀${g.D}.`, hebe(b, String(g.D))],
       [`<b>Längen:</b> ${g.h} + ${g.l} = ${g.h + g.l}. Alle drei Masse sind eingetragen, die Kette ist geschlossen. ${g.h} gehört in die Klammer.`, hebe(b, String(g.h), String(g.l), String(g.h + g.l))],
-      ['<b>Linien:</b> Beim Aussengewinde ist die Gewindespitze breit und der Gewindegrund schmal. Hier sind beide breit.', b],
+      ['<b>Linien:</b> Beim Aussengewinde ist die Gewindespitze breit und der Gewindegrund schmal. Hier sind beide breit.', () => B.raendelschraube(g, { falsch: true, rahmen: 'gewinde' }).s],
       ['So ist die Zeichnung richtig.', gut],
     ], { falle: 'Lies zuerst die Masse, dann die Linien. Eine zu breite Linie fällt leicht nicht auf.' });
   },
@@ -172,10 +172,10 @@ export const EINZELTEILE_SCHRITTE: SchrittMap = {
       [`Kleinstes Spiel: engster Schlitz minus dickste Lasche. ${zk(t + 0.1)} − ${t} = <b>0,1 mm</b>.`, mitZeilen(b('dicke'), [`${zk(t + 0.1)} − ${t} = 0,1 mm`], { resultat: true })],
       [`Grösstes Spiel: breitester Schlitz minus dünnste Lasche. ${zk(t + 0.2)} − ${zk(q.duenn, 3)} = <b>${zk(q.max, 3)} mm</b>.`, mitZeilen(b('dicke'), [`${zk(t + 0.2)} − ${zk(q.duenn, 3)} = ${zk(q.max, 3)} mm`], { resultat: true })],
       ['Das Parallelogramm heisst Ebenheit. Die Fläche liegt zwischen zwei parallelen Ebenen mit Abstand 0,1 mm. Eine Formtoleranz braucht keinen Bezug.', b('eben')],
-      ['Nach ISO 8015 gelten Mass und Form unabhängig. Eine Lasche mit dem grössten Mass darf also zusätzlich 0,1 mm krumm sein.', b('eben')],
-      [`Platzbedarf: ${t} + 0,1 = <b>${zk(q.wirksam)} mm</b>. So viel Platz braucht die dickste, krumme Lasche.`, mitZeilen(b('eben'), [`${t} + 0,1 = ${zk(q.wirksam)} mm`], { resultat: true })],
+      ['Nach ISO 8015 gelten Mass und Form unabhängig. Das Dickenmass misst du örtlich, zwischen zwei Punkten. Auch eine krumme Lasche kann überall gleich dick sein.', () => B.laschenKrumm(t)],
+      [`Platzbedarf: ${t} + 0,1 = <b>${zk(q.wirksam)} mm</b>. So viel Platz braucht die dickste Lasche, wenn sie zusätzlich 0,1 mm krumm ist.`, mitZeilen(() => B.laschenKrumm(t, zk(q.wirksam)), [`${t} + 0,1 = ${zk(q.wirksam)} mm`], { resultat: true })],
       [`Vergleich mit dem engsten Schlitz: ${zk(t + 0.1)} mm. Gleich gross, es geht gerade noch. Darum ist der Schlitz mit +0,1 bis +0,2 bemasst.`, () => B.gelenk(g, { ohneText: true })],
-    ], { falle: 'Mit «Tolerierung ISO 8015» kommt die Formabweichung zum Mass dazu.' });
+    ], { falle: 'Mit «Tolerierung ISO 8015» kommt die Formabweichung zum Mass dazu. Nur mit Ⓔ (Hüllbedingung) am Mass wäre sie darin enthalten.' });
   },
 
   mze14: (p) => {
