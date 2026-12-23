@@ -39,7 +39,7 @@ export const APP: Record<App, { fk: 'S' | 'D' | 'A'; sieh: string; warum: string
   motor: { fk: 'S', sieh: 'Der Gummi sitzt zwischen den Motorfüssen und dem Boden. Er trägt den Motor dauernd.', warum: 'Der Läufer hat immer eine kleine Unwucht. Der Motor vibriert, solange er läuft.', stelle: (b) => ring(ring(b, 242, 266, 60, 24), 398, 266, 60, 24) },
   fuss: { fk: 'S', sieh: 'Der Gummi liegt zwischen der Metallkappe und dem Boden. Die Maschine steht dauernd darauf.', warum: 'Eine Werkzeugmaschine vibriert beim Arbeiten. Der Gummi trennt sie vom Boden.', stelle: (b) => ring(b, 320, 234, 134, 32) },
   aufhaengung: { fk: 'S', sieh: 'Der Gummi sitzt in den zwei runden Lagern zwischen Apparat und Wand.', warum: 'Der Motor im Apparat läuft und vibriert. Die Lager halten das von der Wand fern.', stelle: (b) => ring(ring(b, 226, 80, 34, 34), 226, 220, 34, 34) },
-  puffer: { fk: 'A', sieh: 'Zwischen dem bewegten Teil und dem Gummi ist Luft. Sie berühren sich erst am Ende des Wegs.', warum: 'Es gibt einen einzelnen Stoss. Der Gummi fängt ihn auf.', stelle: (b) => ring(b, 292, 165, 60, 90) },
+  puffer: { fk: 'A', sieh: 'Zwischen dem bewegten Teil und dem Gummi ist Luft. Sie berühren sich erst am Ende des Wegs.', warum: 'Es gibt einen einzelnen Stoss. Der Gummi fängt ihn auf.', stelle: (b) => ring(b, 268, 165, 62, 84) },
   spann: { fk: 'D', sieh: 'In den vier Ecken zwischen zwei Vierkantrohren liegen Gummistränge. Der grüne Pfeil zeigt eine Drehung.', warum: 'Verdreht man das äussere Rohr, werden die Stränge gequetscht. Sie drehen den Arm zurück und spannen die Kette.', stelle: (b) => ring(b, 320, 210, 104, 104) },
 };
 const FKN = { S: 'Schwingungsdämpfung', D: 'Drehmoment elastisch übertragen', A: 'Anschlag, Puffer' };
