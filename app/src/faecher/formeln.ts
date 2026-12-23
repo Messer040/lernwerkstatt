@@ -13,6 +13,7 @@ import * as PD from './physik/druck/extra';
 import * as PW from './physik/waerme/extra';
 import * as LA from './mathe/laengen/extra';
 import * as EL from './elektro/leistung/extra';
+import { FORMELN as F_RS } from './steuerung/relaissteuerung/extra';
 import * as PY from './mathe/pythagoras/extra';
 import * as WF from './mathe/winkelfunktionen/extra';
 import * as FL from './mathe/flaechen/extra';
@@ -973,6 +974,7 @@ FORMELN['zeichnung/gestaltungstechnik'] = GT.FORMELN;
 FORMELN['zeichnung/konstruktionsmethodik'] = KM.FORMELN;
 FORMELN['fertigung/schleifen'] = { sf2: [], sf5: [], sf26: ['t_h = i : n_H · (B : f + 1)'], sf29: ['d_f = D : 3', 'd_f = D : 2'] }; // sf2, sf5: Bezeichnung und Tabelle ablesen, keine Formel
 
+FORMELN['steuerung/relaissteuerung'] = F_RS;
 FORMELN['steuerung/elektropneumatik'] = { ep5: [], ep15: [] }; // Klemmen ablesen, Fälle zählen: keine Formel
 FORMELN['steuerung/pneumatik-baukasten'] = { pb32: [] }; // Fälle zählen
 

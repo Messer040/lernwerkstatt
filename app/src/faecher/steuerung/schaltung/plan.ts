@@ -115,13 +115,13 @@ const richtigeWahl = (d: PlanDef) => Object.fromEntries((d.plaetze ?? []).map((p
 
 /**
  * Fertiger Plan in einem Zustand: unter Druck bzw. an 24 V = orange. Für Bild-Erklärungen und Lesen-Aufgaben.
- * schritte: was vorher passiert ist. halt: Zylinder zeigt die Stellung nach den Schritten.
+ * schritte: was vorher passiert ist. vorZeit: nach dem letzten Schritt anhalten, solange die Zeitrelais noch laufen.
  */
-export function zustandsbild(d: PlanDef, schritte: Schritt[] = [], o: { titel?: string; start?: Record<string, 0 | 1>; ohneFarbe?: boolean } = {}): SVGSVGElement {
+export function zustandsbild(d: PlanDef, schritte: Schritt[] = [], o: { titel?: string; start?: Record<string, 0 | 1>; ohneFarbe?: boolean; vorZeit?: boolean } = {}): SVGSVGElement {
   const a = schaltplan(d), teile = eingesetzt(d, richtigeWahl(d)), alle = [...(a.fest ?? []), ...a.soll];
   const an = new Anlage(teile, alle, o.start);
   an.laufe();
-  for (const s of schritte) an.schritt(s);
+  schritte.forEach((s, i) => an.schritt(s, !!o.vorZeit && i === schritte.length - 1));
   const s = blatt(d.hoehe, o.titel ?? d.titel ?? 'Schaltplan');
   const heiss = (i: number) => !o.ohneFarbe && an.z.druck.has(alle[i][0]);
   zeichneLeitungen(s, a, alle, 0, (i) => (heiss(i) ? C.V : C.INK), 2.4);

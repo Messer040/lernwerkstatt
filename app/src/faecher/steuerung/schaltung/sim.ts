@@ -188,8 +188,8 @@ export class Anlage {
     return 0;
   }
 
-  /** Läuft, bis nichts mehr passiert. loslassen: Tasten, die nach dem ersten halben Hub losgelassen werden. */
-  laufe(loslassen: string[] = []): Lauf {
+  /** Läuft, bis nichts mehr passiert. loslassen: Tasten, die nach dem ersten halben Hub losgelassen werden. vorZeit: anhalten, solange die Zeitrelais noch laufen (für Bilder). */
+  laufe(loslassen: string[] = [], vorZeit = false): Lauf {
     const zyl = this.teile.filter((t) => t.t === 'zyl');
     const l: Lauf = { weg: new Map(zyl.map((t) => [t.n, [this.z.zyl.get(t.n)!]])), dauernd: false, drossel: new Map(zyl.map((t) => [t.n, {}])), zuckt: new Set() };
     let los = loslassen;
@@ -217,16 +217,16 @@ export class Anlage {
       if (bewegt) continue;
       // Ruhe: laufende Zeiten ablaufen lassen
       const warten = this.teile.find((t) => t.t === 'last' && t.art === 'zeit' && !this.z.zeit.has(t.n) && (t.rueck ? this.z.relais.has(t.n) && !this.z.last.has(t.n) : this.z.last.has(t.n) && !this.z.relais.has(t.n)));
-      if (!warten || warten.t !== 'last') return l;
+      if (!warten || warten.t !== 'last' || vorZeit) return l;
       l.vorZeit ??= { zyl: new Map(this.z.zyl), an: new Set([...this.z.last, ...this.z.relais]) };
       this.z.zeit.add(warten.n);
     }
     return { ...l, dauernd: true };
   }
-  schritt(s: Schritt): Lauf {
+  schritt(s: Schritt, vorZeit = false): Lauf {
     [...(s.druecke ?? []), ...(s.tippe ?? [])].forEach((n) => this.z.gedrueckt.add(n));
     s.los?.forEach((n) => this.z.gedrueckt.delete(n));
-    return this.laufe(s.tippe);
+    return this.laufe(s.tippe, vorZeit);
   }
 }
 
@@ -237,7 +237,18 @@ const gruppe = (x: string[] | undefined, taste: string, sensor: string) => {
   const b = (x ?? []).filter((n) => /^–B/.test(n)), t = (x ?? []).filter((n) => !/^–B/.test(n));
   return [t.length ? `${liste(t)} ${taste}` : '', b.length ? `${liste(b)} ${sensor}` : ''];
 };
-const tun = (s: Schritt) => [...gruppe(s.druecke, 'gedrückt', 'betätigt'), ...gruppe(s.tippe, 'kurz gedrückt', 'kurz betätigt'), ...gruppe(s.los, 'losgelassen', 'nicht mehr betätigt')].filter(Boolean).join(', ') || 'Grundstellung';
+/** Rastende Schalter und Motorschutzrelais drückt man nicht wie einen Taster: eigene Wörter im Probelauf. */
+const tun = (s: Schritt, teile: Teil[] = []) => {
+  const art = (b: string) => new Set(teile.flatMap((t) => (t.t === 'kontakt' && t.bet === b ? [t.n] : [])));
+  const rast = art('schalter'), thermo = art('thermo');
+  const ohne = (x?: string[]) => x?.filter((n) => !rast.has(n) && !thermo.has(n));
+  const teil = (x: string[] | undefined, m: Set<string>, wort: string) => { const n = (x ?? []).filter((y) => m.has(y)); return n.length ? `${liste(n)} ${wort}` : ''; };
+  return [
+    ...gruppe(ohne(s.druecke), 'gedrückt', 'betätigt'), teil(s.druecke, rast, 'eingeschaltet'), teil(s.druecke, thermo, 'ausgelöst'),
+    ...gruppe(ohne(s.tippe), 'kurz gedrückt', 'kurz betätigt'), teil(s.tippe, rast, 'kurz eingeschaltet'), teil(s.tippe, thermo, 'kurz ausgelöst'),
+    ...gruppe(ohne(s.los), 'losgelassen', 'nicht mehr betätigt'), teil(s.los, rast, 'ausgeschaltet'), teil(s.los, thermo, 'zurückgestellt'),
+  ].filter(Boolean).join(', ') || 'Grundstellung';
+};
 
 /** Lage der Zylinder und Leuchten (ein = 1) nach dem Einschalten, pro Fall. */
 export const grundstellung = (teile: Teil[], leitungen: Leitung[], faelle: Fall[]): Record<string, number>[] => faelle.map((f) => {
@@ -251,7 +262,7 @@ export const stoerungen = (teile: Teil[], leitungen: Leitung[], faelle: Fall[]):
     const a = new Anlage(teile, leitungen);
     a.laufe();
     const halt = a.schritt({ druecke: d }).stoerung;
-    return halt ? { text: tun({ druecke: d }), st: halt } : { text: tun({ los: d }), st: a.schritt({ los: d }).stoerung };
+    return halt ? { text: tun({ druecke: d }, teile), st: halt } : { text: tun({ los: d }, teile), st: a.schritt({ los: d }).stoerung };
   });
 };
 /** Spielt alle Fälle durch und beschreibt jeden Schritt in einem Satz. ruhe: Grundstellung der Musterlösung, sie muss auch stimmen. */
@@ -269,7 +280,7 @@ export function probelauf(teile: Teil[], leitungen: Leitung[], faelle: Fall[], r
     }
     for (const s of f.schritte) {
       const l = a.schritt(s), soll: string[] = [];
-      if (l.stoerung) { zeilen.push({ text: `${kopf}${tun(s)}. ${l.stoerung}`, ok: false }); break; }
+      if (l.stoerung) { zeilen.push({ text: `${kopf}${tun(s, teile)}. ${l.stoerung}`, ok: false }); break; }
       let ok = true;
       // Pendelt dieser Zylinder zwischen beiden Endlagen? (Ein anderer kann gleichzeitig stehen.)
       const pendelt = (n: string) => l.dauernd && l.weg.get(n)!.length > 3, irgendeiner = [...a.z.zyl.keys()].some(pendelt);
@@ -290,7 +301,7 @@ export function probelauf(teile: Teil[], leitungen: Leitung[], faelle: Fall[], r
         const ist = l.drossel.get(n)?.[r];
         pruefe(ist === g[r], `${n} ${r === '+' ? 'fährt langsam aus' : 'fährt langsam ein'} (${g[r] === 'ab' ? 'Abluft' : 'Zuluft'} gedrosselt)`, ist ? `die ${ist === 'ab' ? 'Abluft' : 'Zuluft'} ist gedrosselt` : 'er fährt ungedrosselt');
       }
-      zeilen.push({ text: `${kopf}${tun(s)} → ${soll.join('; ')}.`, ok });
+      zeilen.push({ text: `${kopf}${tun(s, teile)} → ${soll.join('; ')}.`, ok });
       if (!ok) break; // Folgeschritte wären auch falsch
     }
   }
