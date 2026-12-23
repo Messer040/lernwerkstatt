@@ -1,5 +1,7 @@
 // Bild-Erklärung im Prüfungsstil, Schritt für Schritt. Anleitung: docs/BILD_ERKLAERUNG.md
 import type { SchrittMap } from '../../../core/erklaerung';
 import { ARTEN } from './erklaerung-arten';
+import { PASSFEDER } from './erklaerung-passfeder';
+import { STIFTE } from './erklaerung-stifte';
 
-export const SCHRITTE: SchrittMap = { ...ARTEN };
+export const SCHRITTE: SchrittMap = { ...ARTEN, ...PASSFEDER, ...STIFTE };

@@ -96,22 +96,37 @@ export const nut = (o: NutOpt = {}): Bild => bild(392, o.titel ?? (o.keil ? 'Kei
 });
 
 /** Passfeder von oben, gross. enden: runde Enden rot (tragen nicht), Mitte orange. */
-export const oben = (o: { form: 'A' | 'B' | 'C'; l?: string; b?: string; ltr?: string; enden?: boolean }): Bild => bild(280, `Passfeder Form ${o.form} von oben`, (s) => {
-  const x = 80, y = 84, L = 420, H = 100, r = o.form === 'B' ? 0 : H / 2;
+export const oben = (o: { form: string; l?: string; b?: string; ltr?: string; enden?: boolean; fraeser?: boolean }): Bild => bild(280, `Passfeder Form ${o.form} von oben`, (s) => {
+  const x = 80, y = 84, L = 420, H = 100, li = o.form === 'B' ? 0 : H / 2, re = o.form === 'A' || o.form === 'C' ? H / 2 : 0;
+  const form = `M${x + li},${y} H${x + L - re} ${re ? `A50,50 0 0 1 ${x + L - re},${y + H}` : `V${y + H}`} H${x + li} ${li ? `A50,50 0 0 1 ${x + li},${y}` : ''} Z`;
   if (o.enden) {
-    rect(s, x, y, L, H, { rx: r, fill: r ? '#f6c9cc' : '#f9d9b8', stroke: 'none' });
-    rect(s, x + r, y, L - 2 * r, H, { fill: '#f9d9b8', stroke: 'none' });
-    rect(s, x, y, L, H, { rx: r || 2, fill: 'none', ...RAND });
-    if (r) for (const v of [x + r, x + L - r]) line(s, v, y, v, y + H, { stroke: C.GRAU, 'stroke-dasharray': '6 4' });
-    orange(s, x + r, y + H, x + L - r, y + H);
+    pfad(s, form, { fill: '#f6c9cc', stroke: 'none' });
+    rect(s, x + li, y, L - li - re, H, { fill: '#f9d9b8', stroke: 'none' });
+    pfad(s, form, { fill: 'none', ...RAND });
+    orange(s, x + li, y + H, x + L - re, y + H);
     wort(s, x + L / 2, y + 70, 'trägt', { ...MITTE, fill: C.V, 'font-weight': 600 });
-    if (r) for (const v of [x + 24, x + L - 24]) pfad(s, `M${v - 9},${y + 41} l18,18 m0,-18 l-18,18`, { fill: 'none', stroke: ROT, 'stroke-width': 4 });
-  } else rect(s, x, y, L, H, { ...TEIL, rx: r || 2 });
+    for (const [r, v, m] of [[li, x + li, x + 24], [re, x + L - re, x + L - 24]]) if (r) {
+      line(s, v, y, v, y + H, { stroke: C.GRAU, 'stroke-dasharray': '6 4' });
+      pfad(s, `M${m - 9},${y + 41} l18,18 m0,-18 l-18,18`, { fill: 'none', stroke: ROT, 'stroke-width': 4 });
+    }
+  } else pfad(s, form, o.fraeser ? { fill: '#fff', ...RAND } : TEIL);
+  if (o.fraeser) {
+    kreis(s, x + li, y + 50, 48, { fill: '#cfe4f7', stroke: C.STAHLRAND, 'stroke-width': 2 }); kreis(s, x + li, y + 50, 5, { fill: C.INK });
+    kreis(s, x + L - re, y + 50, 48, { fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 2, 'stroke-dasharray': '8 5' });
+    pfeil(s, x + li + 58, y + 50, x + L - re - 58, y + 50, 'V'); wort(s, x, 34, 'Fräser taucht ein und fährt längs');
+  }
   if (o.form === 'C') kreis(s, x + L / 2, y + 30, 13, { fill: '#fff', ...RAND });
-  if (o.ltr) massH(s, x + r, x + L - r, 50, o.ltr, y);
+  if (o.ltr) massH(s, x + li, x + L - re, 50, o.ltr, y);
   if (o.l) massH(s, x, x + L, y + H + 48, o.l, y + H / 2);
   if (o.b) mass(s, y, y + H, x + L + 52, o.b, x + L);
-  wort(s, x, 268, `Passfeder Form ${o.form}`, { fill: C.GRAU, 'font-size': 19 });
+  wort(s, x, 268, o.fraeser ? 'Nut in der Welle, von oben' : `Passfeder Form ${o.form}`, { fill: C.GRAU, 'font-size': 19 });
+});
+/** Tragende Fläche an der Nabennut von der Seite: h_tr × l_tr, vergrössert. */
+export const druck = (o: { l: string; h: string; F?: string; A?: string }): Bild => bild(230, 'Tragende Fläche', (s) => {
+  rect(s, 120, 66, 400, 92, { fill: '#f9d9b8', stroke: C.V, 'stroke-width': 3 });
+  massH(s, 120, 520, 36, o.l, 66); mass(s, 66, 158, 76, o.h, 120);
+  wort(s, 320, 120, o.A ?? 'tragende Fläche', { ...MITTE, fill: C.V, 'font-weight': 600 });
+  if (o.F) { wort(s, 320, 210, `darauf drückt ${o.F}`, { ...MITTE, fill: C.F, 'font-weight': 600 }); }
 });
 
 // ---------- Hebelarm ----------
@@ -324,6 +339,16 @@ export const schieberad: Bild = bild(330, 'Schieberad auf der Passfeder', (s) =>
   wort(s, 380, 286, 'Halteschraube', {}); line(s, 376, 280, 330, 262, {});
 });
 
+/** Lange Welle: Die Nabe muss bis in die Mitte geschoben werden. */
+export const langeWelle: Bild = bild(230, 'Nabe über eine lange Welle schieben', (s) => {
+  rect(s, 40, 96, 570, 70, STAHL); rect(s, 330, 82, 110, 28, TEIL);
+  for (const y of [40, 167]) rect(s, 60, y, 90, 55, { fill: ref(s, 'hat'), ...RAND });
+  line(s, 60, 95, 60, 167, RAND); line(s, 150, 95, 150, 167, RAND);
+  mittellinie(s, 24, 131, 626, 131);
+  pfeil(s, 162, 62, 320, 62, 'V'); wort(s, 170, 48, 'langer Weg', { fill: C.V, 'font-weight': 600 });
+  wort(s, 105, 32, 'Nabe', { ...MITTE, 'font-size': 19 }); wort(s, 385, 70, 'Passfeder', { ...MITTE, 'font-size': 19 });
+});
+
 // ---------- Tabellen und Balken ----------
 /** Tabelle über die ganze Breite. hell = [Zeile (0 = Kopf), Spalte?] gelb. */
 export const tab = (kopf: string[], zeilen: string[][], hell: [number, number?][] = [], breiten?: number[]): Bild => bild(46 + zeilen.length * 40 + 10, 'Tabelle', (s) => {
@@ -344,11 +369,14 @@ export const balken = (titel: string, r: { t: string; v: number; w: string; f?: 
   wort(s, 14, 26, titel, { fill: C.GRAU, 'font-size': 19 });
   r.forEach((x, i) => {
     const y = 42 + i * 66;
-    wort(s, 14, y + 19, x.t);
     rect(s, 14, y + 27, Math.max(4, x.v * q), 26, { rx: 3, fill: C[x.f ?? 'V'], opacity: 0.85 });
-    wort(s, 24 + Math.max(4, x.v * q), y + 47, x.w, { 'font-weight': 600 });
   });
   if (grenze !== undefined) line(s, 14 + grenze * q, 58, 14 + grenze * q, 40 + r.length * 66, { stroke: ROT, 'stroke-width': 3, 'stroke-dasharray': '9 5' });
+  r.forEach((x, i) => {
+    const y = 42 + i * 66;
+    wort(s, 14, y + 19, x.t);
+    wort(s, 24 + Math.max(4, x.v * q), y + 47, x.w, { 'font-weight': 600 });
+  });
 });
 /** Kette von Kästchen, von klein nach gross. */
 export const kette = (t: [string, string][], hell = -1): Bild => bild(30 + t.length * 62, 'Von klein nach gross', (s) => {
@@ -403,6 +431,45 @@ export const einstecken: Bild = bild(330, 'Stiftlänge in der Bohrung', (s) => {
   mittellinie(s, x, 14, x, 306);
   mass(s, 94, 160, 448, '≈ d', x + 33); mass(s, 160, 226, 448, '≈ d', x + 33);
   massH(s, x - 33, x + 33, 318, '⌀d', 226, 226, { aussen: true });
+});
+/** Wanddicke s am Spannstift (Querschnitt, vergrössert). q = s : d. */
+export const wand = (d: string, sT: string, q: number): Bild => bild(296, 'Spannstift im Querschnitt', (s) => {
+  const cx = 250, cy = 164, R = 96, r = R - Math.max(10, 2 * R * q), a = 0.2, b = (a * R) / r, c = Math.cos, n = Math.sin;
+  pfad(s, `M${cx + R * c(a)},${cy - R * n(a)} A${R},${R} 0 1 0 ${cx + R * c(a)},${cy + R * n(a)} L${cx + r * c(b)},${cy + r * n(b)} A${r},${r} 0 1 1 ${cx + r * c(b)},${cy - r * n(b)} Z`, TEIL);
+  massH(s, cx - R, cx + R, 40, d, cy);
+  const k = -0.75, x = (v: number) => cx + v * c(k), y = (v: number) => cy + v * n(k);
+  pfeil(s, x(R + 52), y(R + 52), x(R + 2), y(R + 2)); pfeil(s, x(r - 46), y(r - 46), x(r - 2), y(r - 2));
+  wort(s, x(R + 56) + 6, y(R + 56) + 2, sT, { fill: C.L, 'font-weight': 600 });
+  wort(s, 400, 214, 'Schlitz'); line(s, 396, 206, cx + R + 4, cy + 4, {});
+});
+/** Deckel mit zwei Passstiften, richtig und um 180° gedreht. */
+export const deckel = (sym: boolean): Bild => bild(300, sym ? 'Stifte symmetrisch' : 'Stifte unsymmetrisch', (s) => {
+  const P: [number, number][] = sym ? [[-86, 56], [86, -56]] : [[-86, 56], [46, -56]];
+  [170, 470].forEach((cx, i) => {
+    rect(s, cx - 120, 44, 240, 180, { rx: 14, fill: '#e6ebf1', ...RAND });
+    P.forEach(([x, y]) => kreis(s, cx + x, 134 + y, 17, { fill: '#fff', ...RAND }));
+    (i ? P.map(([x, y]) => [-x, -y]) : P).forEach(([x, y]) => {
+      const gut = P.some((q) => q[0] === x && q[1] === y);
+      kreis(s, cx + x, 134 + y, 13, gut ? TEIL : { fill: '#f6c9cc', stroke: ROT, 'stroke-width': 3 });
+    });
+    wort(s, cx, 254, i ? 'Deckel verdreht' : 'Deckel richtig', { ...MITTE });
+    wort(s, cx, 284, i && !sym ? 'passt nicht' : 'passt', { ...MITTE, 'font-weight': 600, fill: i && !sym ? ROT : C.M });
+  });
+  wort(s, 320, 28, 'weiss = Löcher, gelb oder rot = Stifte', { ...MITTE, fill: C.GRAU, 'font-size': 19 });
+});
+/** Ein Stift im Einsatz: Zweck in einem Bild. */
+export const zweck = (a: 'lage' | 'fest' | 'sicher' | 'bau'): Bild => a === 'lage' ? deckel(false) : a === 'fest' ? () => B.querstift({ M: 'M', F: 'F : 2', schnitte: true }) : bild(260, a === 'bau' ? 'Stift hält eine Feder' : 'Stift mit Sollbruchstelle', (s) => {
+  if (a === 'bau') {
+    rect(s, 60, 150, 200, 80, { fill: ref(s, 'hat'), ...RAND }); rect(s, 140, 50, 34, 150, TEIL);
+    pfad(s, `M174,84 h30 ${Array.from({ length: 9 }, () => 'l14,-22 l14,44 l0,-22').join(' ')} h40`, { fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 4 });
+    pfeil(s, 500, 84, 590, 84); wort(s, 500, 60, 'Federkraft', { fill: C.F }); wort(s, 30, 40, 'Stift'); wort(s, 330, 200, 'Der Stift ist selbst das Bauteil');
+    return;
+  }
+  rect(s, 120, 50, 200, 160, { fill: ref(s, 'hat'), ...RAND }); rect(s, 326, 50, 200, 160, { fill: ref(s, 'hat'), ...RAND });
+  pfad(s, 'M190,106 H314 L323,120 L332,106 H456 V154 H332 L323,140 L314,154 H190 Z', TEIL);
+  pfeil(s, 70, 200, 70, 90); pfeil(s, 576, 60, 576, 170); wort(s, 56, 230, 'F', { fill: C.F }); wort(s, 570, 210, 'F', { fill: C.F });
+  s.append(el('ellipse', { cx: 323, cy: 130, rx: 30, ry: 40, fill: 'none', stroke: GELB, 'stroke-width': 5 }));
+  wort(s, 323, 244, 'hier bricht er zuerst', { ...MITTE, fill: C.V, 'font-weight': 600 });
 });
 /** Schrauben über Kreuz oder der Reihe nach. */
 export const kreuz: Bild = bild(300, 'Schrauben über Kreuz anziehen', (s) => {
