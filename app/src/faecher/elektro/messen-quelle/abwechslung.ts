@@ -14,28 +14,28 @@ const EIGEN = 'Eigene Aufgabe';
 const tab = (kopf: string[], zeilen: string[][]) =>
   `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
-// ---------- wsq23: zwei Akkus im Belastungstest ----------
+// ---------- wsq23: derselbe Akku warm und kalt (al20 vergleicht alte und neue Batterie) ----------
 type P23 = { Ra: number; Rb: number; tausch: boolean; i: number; o: number[][] };
 const IS = [0, 2, 4, 6, 8], UA = 12.8, UB = 12.6, UMIN = 10.5;
 const w23 = (p: P23) => ({ a: IS.map((i) => UA - i * p.Ra), b: IS.map((i) => UB - i * p.Rb), Imax: (UB - UMIN) / p.Rb, Pi: p.i * p.i * p.Rb });
 const WSQ23: Task = task<P23>({
-  id: 'wsq23', karte: 'quelle', stufe: 2, familie: 'kette', title: 'Welcher Akku ist alt?', src: `${EIGEN}, eigene Messwerte`,
+  id: 'wsq23', karte: 'quelle', stufe: 2, familie: 'kette', title: 'Akku-Bohrmaschine im Winter', src: `${EIGEN}, eigene Messwerte`,
   gen: erst<P23>({ Ra: 0.05, Rb: 0.3, tausch: false, i: 6, o: ord(4) }, () => ({ Ra: pick([0.04, 0.05, 0.06]), Rb: pick([0.25, 0.3, 0.35]), tausch: pick([true, false]), i: pick([4, 6]), o: ord(4) })),
-  text: (p) => { const w = w23(p), [x, y] = p.tausch ? [w.b, w.a] : [w.a, w.b]; return `Zwei gleiche Akkus einer Akku-Bohrmaschine werden am Prüfgerät belastet. Du misst die Klemmenspannung U:${tab(['I in A', 'U Akku 1 in V', 'U Akku 2 in V'], IS.map((i, k) => [String(i), fmt(x[k]), fmt(y[k])]))}a) Welcher Akku hat den grösseren Innenwiderstand? b) Wie gross ist R_i bei diesem Akku in mΩ? c) Die Bohrmaschine schaltet unter ${l(fmt(UMIN) + ' V')} ab. Bei welchem Strom passiert das mit diesem Akku? d) Welche Leistung wird in diesem Akku bei ${f(p.i + ' A')} zu Wärme? e) Was heisst «alter Akku» also?`; },
+  text: (p) => { const w = w23(p), [x, y] = p.tausch ? [w.b, w.a] : [w.a, w.b]; return `Der volle Akku einer Akku-Bohrmaschine wird zweimal am Prüfgerät belastet: einmal in der Halle bei 20 °C, einmal draussen bei −15 °C. Bei Kälte läuft die chemische Reaktion im Akku langsamer, der Strom kommt schwerer heraus. Du misst die Klemmenspannung U:${tab(['I in A', 'U Reihe 1 in V', 'U Reihe 2 in V'], IS.map((i, k) => [String(i), fmt(x[k]), fmt(y[k])]))}a) Welche Messreihe ist von draussen? b) Wie gross ist der Innenwiderstand R_i des kalten Akkus in mΩ? c) Die Bohrmaschine schaltet unter ${l(fmt(UMIN) + ' V')} ab. Bei welchem Strom passiert das in der Kälte? d) Welche Leistung wird im kalten Akku bei ${f(p.i + ' A')} zu Wärme? e) Was ändert die Kälte am Akku?`; },
   asks: (p) => { const w = w23(p), r = p.tausch ? 0 : 1; return [
-    { kind: 'choice', k: 'a) grösserer R_i', opts: ['Akku 1', 'Akku 2'], a: r, why: [0, 1].map((i) => (i === r ? undefined : 'Vergleiche, wie stark U von 0 A bis 8 A sinkt. Dieser Akku verliert weniger Spannung.')) },
+    { kind: 'choice', k: 'a) draussen', opts: ['Reihe 1', 'Reihe 2'], a: r, why: [0, 1].map((i) => (i === r ? undefined : 'Vergleiche, wie stark U von 0 A bis 8 A sinkt. In dieser Reihe verliert der Akku weniger Spannung, der Strom kommt leicht heraus.')) },
     { k: 'b) R_i', unit: 'mΩ', v: p.Rb * 1000 },
     { k: 'c) I', unit: 'A', v: w.Imax },
     { k: 'd) P_i', unit: 'W', v: w.Pi },
-    W('e) Alter Akku', p.o[0], 'U_0 fast gleich, R_i deutlich grösser', [
-      ['U_0 fast gleich, R_i deutlich kleiner', 'Bei kleinem R_i bricht die Spannung kaum ein. Das ist der gute Akku.'],
+    W('e) In der Kälte', p.o[0], 'U_0 fast gleich, R_i deutlich grösser', [
+      ['U_0 fast gleich, R_i deutlich kleiner', 'Bei kleinem R_i bricht die Spannung kaum ein. So ist es in der warmen Halle.'],
       ['U_0 deutlich kleiner, R_i fast gleich', 'Schau die Zeile 0 A an: Die Leerlaufspannungen sind fast gleich.'],
       ['U_0 deutlich grösser, R_i fast gleich', 'Schau die Zeile 0 A an: Die Leerlaufspannungen sind fast gleich.'],
     ]),
   ]; },
   fehler: (p) => { const w = w23(p); return [
     { ask: 1, v: p.Rb, msg: 'Das ist der Wert in Ω. Gefragt sind mΩ.' },
-    { ask: 1, v: p.Ra * 1000, msg: 'Das ist der andere Akku.' },
+    { ask: 1, v: p.Ra * 1000, msg: 'Das ist der Wert in der warmen Halle.' },
     { ask: 1, v: (w.b[4] / 8) * 1000, msg: 'U : I gibt den Widerstand der Last. Für R_i brauchst du die Änderung: ΔU : ΔI.' },
     { ask: 2, v: UMIN / p.Rb, msg: 'Am Innenwiderstand liegt nur der Unterschied U_0 − U.' },
     { ask: 3, v: p.i * w.b[IS.indexOf(p.i)], msg: 'Das ist die Leistung an der Bohrmaschine. Im Akku gilt P_i = I² · R_i.' },
@@ -43,17 +43,17 @@ const WSQ23: Task = task<P23>({
   tipps: () => ['Zeichne die Werte als U-I-Diagramm. Die steilere Gerade gehört zum grösseren R_i.', 'R_i = ΔU : ΔI, zum Beispiel aus der ersten und der letzten Zeile.', 'c) I = (U_0 − U) : R_i. d) P_i = I² · R_i.'],
   loesung: (p) => { const w = w23(p), n = p.tausch ? 1 : 2; return [
     `Formel ohne Zahlen: ${eq('R_i = ΔU : ΔI')}, ${eq(`${f('I')} = (${l('U_0')} − ${l('U')}) : R_i`)}, ${eq(`P_i = ${f('I')}² · R_i`)}`,
-    `a) Von 0 A bis 8 A sinkt U beim guten Akku nur um ${fmt(UA - w.a[4])} V, bei <b>Akku ${n}</b> um ${fmt(UB - w.b[4])} V.`,
+    `a) Von 0 A bis 8 A sinkt U in der warmen Halle nur um ${fmt(UA - w.a[4])} V, in <b>Reihe ${n}</b> um ${fmt(UB - w.b[4])} V. Dort kommt der Strom schwerer heraus, das ist die Kälte.`,
     `b) ${eq(`R_i = (12,6 − ${fmt(w.b[4])}) V : 8 A = ${fmt(p.Rb)} Ω = <b>${fmt(p.Rb * 1000)} mΩ</b>`)}`,
     `c) ${eq(`I = (12,6 − 10,5) V : ${fmt(p.Rb)} Ω = <b>${fmt(w.Imax)} A</b>`)}`,
-    `d) ${eq(`P_i = (${p.i} A)² · ${fmt(p.Rb)} Ω = <b>${fmt(w.Pi)} W</b>`)}. Beim guten Akku sind es nur ${fmt(p.i * p.i * p.Ra)} W.`,
-    'e) Ohne Last sehen beide gleich gut aus. Erst unter Last zeigt sich der <b>grosse Innenwiderstand</b>. Darum prüft man Akkus immer mit Strom.',
+    `d) ${eq(`P_i = (${p.i} A)² · ${fmt(p.Rb)} Ω = <b>${fmt(w.Pi)} W</b>`)}. In der Halle sind es nur ${fmt(p.i * p.i * p.Ra)} W.`,
+    'e) Ohne Last sind beide Reihen fast gleich. Erst unter Last zeigt sich der <b>grosse Innenwiderstand</b>. Darum den Akku im Winter warm lagern und erst zum Bohren einsetzen.',
   ]; },
   loesungsbild: (p) => { const w = w23(p); return diagramm({
-    titel: 'Kennlinien von zwei Akkus', x: [0, 8, 1], y: [9, 13, 0.5, 2], xn: 'I in A', yn: 'U in V (Achse beginnt bei 9)',
+    titel: 'Kennlinien des Akkus warm und kalt', x: [0, 8, 1], y: [9, 13, 0.5, 2], xn: 'I in A', yn: 'U in V (Achse beginnt bei 9)',
     kurven: [
-      { pts: IS.map((i, k) => [i, w.a[k]]), farbe: C_GUT, name: 'guter Akku', nx: 4.6, ny: w.a[4] - 0.42 },
-      { pts: IS.map((i, k) => [i, w.b[k]]), farbe: C_ALT, name: 'alter Akku', nx: 0.6, ny: 10.75 },
+      { pts: IS.map((i, k) => [i, w.a[k]]), farbe: C_GUT, name: 'Halle, 20 °C', nx: 4.6, ny: w.a[4] - 0.42 },
+      { pts: IS.map((i, k) => [i, w.b[k]]), farbe: C_ALT, name: 'draussen, −15 °C', nx: 0.4, ny: 10.4 },
     ],
     punkte: IS.slice(1).flatMap((i, k) => [{ x: i, y: w.a[k + 1] }, { x: i, y: w.b[k + 1] }]),
   }); },
@@ -99,22 +99,25 @@ const WSQ24: Task = task<P24>({
 export const PHI: Record<string, [string, number]> = {
   Mg: ['Magnesium', -2.34], Al: ['Aluminium', -1.67], Zn: ['Zink', -0.76], Fe: ['Eisen', -0.44], Ni: ['Nickel', -0.25], Sn: ['Zinn', -0.14], Cu: ['Kupfer', 0.34], Ag: ['Silber', 0.8],
 };
+// Magnesium nur mit 5 V: Mit 3 V wären es 2 Zellen, das Lösungsbild zeigt aber mindestens 3.
 type P25 = { m: string[]; U: number; o: number[][] };
 const w25 = (p: P25) => {
   const s = [...p.m].sort((a, b) => PHI[a][1] - PHI[b][1]), un = s[0], ed = s[s.length - 1], U = PHI[ed][1] - PHI[un][1];
   return { un, ed, U, Uz: 0.6 * U, n: Math.ceil(p.U / (0.6 * U) - 1e-9), s };
 };
+/** Zwei Antworten, die richtige steht abwechselnd oben und unten. */
+const paar = (oben: boolean, ok: string, falsch: string, why: string) => (oben ? { opts: [ok, falsch], a: 0, why: [undefined, why] } : { opts: [falsch, ok], a: 1, why: [why, undefined] });
 const vz = (x: number) => (x > 0 ? '+' : '−') + fmt(Math.abs(x));
 const WSQ25: Task = task<P25>({
   id: 'wsq25', karte: 'galvanisch', stufe: 2, familie: 'umgekehrt', title: 'Batterie bauen: Welche zwei Metalle?', src: `${EIGEN}, Potenziale nach Tabellenbuch Metall, S. 210`,
-  gen: erst<P25>({ m: ['Fe', 'Cu', 'Zn', 'Sn'], U: 3, o: ord(4) }, () => ({ m: pick([['Fe', 'Cu', 'Zn', 'Sn'], ['Ni', 'Cu', 'Fe', 'Sn'], ['Ag', 'Zn', 'Cu', 'Fe'], ['Sn', 'Mg', 'Cu', 'Ni'], ['Zn', 'Ni', 'Fe', 'Ag']]), U: pick([3, 5]), o: ord(4) })),
+  gen: erst<P25>({ m: ['Fe', 'Cu', 'Zn', 'Sn'], U: 3, o: ord(4) }, () => { const m = pick([['Fe', 'Cu', 'Zn', 'Sn'], ['Ni', 'Cu', 'Fe', 'Sn'], ['Ag', 'Zn', 'Cu', 'Fe'], ['Sn', 'Mg', 'Cu', 'Ni'], ['Zn', 'Ni', 'Fe', 'Ag']]); return { m, U: m.includes('Mg') ? 5 : pick([3, 5]), o: ord(4) }; }),
   text: (p) => `In der Schublade liegen Blechstreifen aus ${p.m.slice(0, 3).map((x) => PHI[x][0]).join(', ')} und ${PHI[p.m[3]][0]}. Du baust damit Zellen: zwei verschiedene Streifen in einer leitenden Flüssigkeit. Hol die Normalpotenziale im Tabellenbuch (Korrosion, elektrochemische Spannungsreihe). a) Welche zwei Metalle geben die grösste Spannung? b) Wie gross ist sie nach den Tabellenwerten? c) Welches der zwei Metalle ist der Minuspol und löst sich auf? d) Im Betrieb liefert jede Zelle nur 60 % des Tabellenwerts (Annahme). Du brauchst mindestens ${l(p.U + ' V')}. Skizziere die Zellen in Reihe. Wie viele Zellen braucht es?`,
   asks: (p) => {
     const w = w25(p), n = (x: string) => PHI[x][0], falsch = [[w.s[1], w.ed], [w.un, w.s[2]], [w.s[1], w.s[2]]];
     return [
       W('a) Metalle', p.o[0], `${n(w.un)} und ${n(w.ed)}`, falsch.map(([a, b]) => [`${n(a)} und ${n(b)}`, `Das gibt nur ${fmt(PHI[b][1] - PHI[a][1])} V. Die grösste Spannung geben die zwei, die in der Reihe am weitesten auseinander liegen.`] as [string, string])),
       { k: 'b) U', unit: 'V', v: w.U, exakt: true, d: 2 },
-      { kind: 'choice', k: 'c) Minuspol', opts: [n(w.ed), n(w.un)], a: 1, why: [`${n(w.ed)} ist edler (${vz(PHI[w.ed][1])} V). Der edlere Streifen ist der Pluspol.`, undefined] },
+      { kind: 'choice', k: 'c) Minuspol', ...paar(p.o[0][0] % 2 === 0, n(w.un), n(w.ed), `${n(w.ed)} ist edler (${vz(PHI[w.ed][1])} V). Der edlere Streifen ist der Pluspol.`) },
       { k: 'd) Anzahl Zellen', unit: '', v: w.n, exakt: true, d: 0 },
     ];
   },
