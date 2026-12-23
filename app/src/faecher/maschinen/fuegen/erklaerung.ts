@@ -1,4 +1,9 @@
 // Bild-Erklärung im Prüfungsstil, Schritt für Schritt. Anleitung: docs/BILD_ERKLAERUNG.md
+// Texte nach Karten geteilt: -verfahren, -schweissen, -naht, -gas, -loeten, -kleben, -klausur. Bilder: -bilder.
 import type { SchrittMap } from '../../../core/erklaerung';
+import { GAS } from './erklaerung-gas';
+import { NAHT_SCHRITTE } from './erklaerung-naht';
+import { SCHWEISSEN } from './erklaerung-schweissen';
+import { VERFAHREN } from './erklaerung-verfahren';
 
-export const SCHRITTE: SchrittMap = {};
+export const SCHRITTE: SchrittMap = { ...VERFAHREN, ...SCHWEISSEN, ...NAHT_SCHRITTE, ...GAS };
