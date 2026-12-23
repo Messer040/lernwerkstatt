@@ -33,7 +33,7 @@ export const GUSS: Task[] = [
     id: 'zg1', karte: 'guss', stufe: 1, familie: 'bild',
     title: 'Gehäuse: Kanten runden und Rippe kürzen',
     varianten: [{ w: 8, r: 4, rb: 6, h: 44, tief: 10 }, { w: 10, r: 5, rb: 8, h: 48, tief: 12 }],
-    text: ({ r, tief }) => `Ein Gehäuse aus Guss im Schnitt. Die Oberkante der Wand wird gefräst. Die Form ist ungünstig: Alle Ecken sind scharf, und die Rippe wird mitgefräst. Verbessere sie:<br>1. Kürze die Rippe. Sie endet neu ${tief} mm unter der gefrästen Fläche.<br>2. Runde die Innenecke und den Rippenfuss mit R${r}. Der Rippenkopf wird ganz rund.<br>3. Runde die Aussenecke so, dass die Wand auch in der Ecke gleich dick bleibt.<br>Die gefräste Kante der Wand bleibt scharf. Formschrägen weglassen.`,
+    text: ({ r, tief }) => `Ein Gehäuse aus Guss im Schnitt. Oben wird es gefräst. Die Form ist ungünstig: Alle Ecken sind scharf, und die Rippe wird mitgefräst. Verbessere sie:<br>1. Kürze die Rippe. Sie endet neu ${tief} mm unter der gefrästen Fläche.<br>2. Runde die Innenecke und den Rippenfuss mit R${r}, den Rippenkopf ganz rund.<br>3. Runde die Aussenecke so, dass die Wand auch dort gleich dick bleibt.<br>Die gefräste Kante bleibt scharf. Formschrägen weglassen.`,
     tipps: ({ w, rb }) => ['Radiere zuerst die zwei oberen Stücke der Rippe weg. Zeichne dann den neuen Kopf.', 'Runde Ecken: Werkzeug «Runden», Radius wählen, Ecke antippen.', `Ganz rund heisst: Radius = halbe Rippendicke, also ${rb} : 2.`, `Innen- und Aussenradius haben den gleichen Mittelpunkt. Dazwischen liegt die Wand mit ${w} mm.`],
     blatt({ w, r, rb, h, tief }) {
       const x0 = 42, x1 = x0 + rb, xe = 88, u = h - w;
@@ -72,7 +72,7 @@ export const GUSS: Task[] = [
     id: 'zg2', karte: 'guss', stufe: 2, familie: 'fehler',
     title: 'Haube mit Formschrägen versehen',
     varianten: [{ b: 40, h: 40, w: 8, rb: 4, rl: 22 }, { b: 42, h: 50, w: 8, rb: 6, rl: 34 }, { b: 38, h: 46, w: 6, rb: 4, rl: 26 }],
-    text: () => 'Diese Haube aus Guss lässt sich nicht aus der Form nehmen: Alle Wände sind senkrecht. Die Form wird an der Unterkante geteilt (M). Zeichne alle senkrechten Flächen neu mit Formschräge.<br>Oben bleiben alle Masse gleich. Unten verschiebt sich jede Fläche um das Mass T. Überlege bei jeder Fläche: nach links oder nach rechts? Die Unterkante hinten bleibt. Rundungen weglassen.',
+    text: () => 'Diese Haube aus Guss lässt sich nicht aus der Form nehmen: Alle Wände sind senkrecht. Die Form wird an der Unterkante geteilt (M).<br>Zeichne alle senkrechten Flächen neu mit Formschräge. Oben bleiben die Masse gleich. Unten verschiebt sich jede Fläche um T. Überlege jedes Mal: nach links oder nach rechts?<br>Passe auch die Unterkanten an die neuen Ecken an. Rundungen weglassen.',
     tipps: ({ h, w, rl }) => ['Schalte «Spiegeln» ein und radiere zuerst alle senkrechten Kanten.', 'Die obere Formhälfte geht nach oben weg. Der Sand im Hohlraum geht nach unten weg. Er muss unten breiter sein.', `Höhen der Flächen: aussen ${h}, innen ${h - w}, Rippe ${rl} mm. Lies T für jede Höhe einzeln ab.`, 'Auch die Unterkanten ändern sich: aussen etwas länger, an der Rippe kürzer.'],
     blatt({ b, h, w, rb, rl }) {
       const i = b - w, y = w + rl, ta = schraege(h), ti = schraege(h - w), tr = schraege(rl);
@@ -110,7 +110,7 @@ export const GUSS: Task[] = [
     id: 'zg3', karte: 'guss', stufe: 2, familie: 'kette',
     title: 'T-Stoss mit der Kreismethode prüfen und verbessern',
     varianten: [{ w: 12, tief: 4, o: 8, g: 4, rk: 4 }, { w: 16, tief: 5, o: 11, g: 6, rk: 5 }],
-    text: ({ w, tief, o, g, rk }) => `Links ist ein T-Stoss aus Guss im Schnitt. Wand und Steg sind gleich dick.<br>1. Zeichne links zwei Prüfkreise als schmale Volllinien. Kreis 1 liegt in der Wand, 24 mm über der Mittellinie. Er berührt beide Wandseiten. Kreis 2 liegt auf der Mittellinie. Er ist der grösste Kreis, der im Knoten Platz hat.<br>2. Rechts fehlt hinten ein Stück der Wand. Zeichne dort eine Kehle: ${tief} mm tief, aussen ${2 * o} mm hoch, am Grund ${2 * g} mm hoch, oben und unten gleich. Runde ihre vier Ecken mit R${rk}.`,
+    text: ({ rk }) => `Ein T-Stoss aus Guss im Schnitt. Wand und Steg sind gleich dick.<br>1. Links: Zeichne zwei Prüfkreise als schmale Volllinien. Kreis 1 liegt in der Wand, seine Mitte 24 mm über der Mittellinie. Er berührt beide Wandseiten. Kreis 2 hat seine Mitte auf der Mittellinie. Er ist der grösste Kreis, der im Knoten Platz hat.<br>2. Rechts: Schliesse die Lücke mit einer Kehle in die Wand hinein. Masse siehe Liste, oben und unten gleich. Runde ihre vier Ecken mit R${rk}.`,
     tipps: ({ w }) => ['Schalte beim Kreis auf «schmal».', `Kreis 1: Der Durchmesser ist die Wandstärke ${w} mm.`, 'Kreis 2: Er berührt drei Stellen: die Rückseite der Wand und beide Rundungen. Verschiebe die Mitte auf der Mittellinie, bis alles passt.', 'Kehle: zuerst eckig zeichnen (schräg, senkrecht, schräg), dann runden.'],
     blatt({ w, tief, o, g, rk }) {
       const R = w / 2, r = (3 * w) / 4, xe = 40, H = 34, v = 60, m = w / 2 + R;
@@ -122,7 +122,7 @@ export const GUSS: Task[] = [
       // grösster Kreis im verbesserten Knoten: berührt den Grund der Kehle und beide Rundungen
       const a = w + R, c = (a * a + m * m - (R - tief) ** 2) / (2 * (a + R - tief)), neu = Math.round(2 * (c - tief));
       return {
-        daten: [['Wand und Steg', `${w} dick`], ['Rundungen am Steg', `R${R}`], ['Kehle', `${tief} tief, aussen ${2 * o}, am Grund ${2 * g} hoch`], ['Ecken der Kehle', `R${rk}`]],
+        daten: [['Wand und Steg', `${w} dick`], ['Rundungen am Steg', `R${R}`], ['Kehle', `${tief} tief, aussen ${2 * o} hoch, am Grund ${2 * g} hoch`], ['Ecken der Kehle', `R${rk}`]],
         box: [-8, -46, 116, 86], snap: 1, radien: [rk - 2, rk, rk + 2],
         info: (x, y) => `ab Rückseite ${mm(x > 48 ? x - v : x)} · von Mittellinie ${mm(Math.abs(y))}`,
         geg: [...stoss(0, [L('b', 0, -H, 0, H)]), ...stoss(v, [L('b', v, -H, v, -o), L('b', v, o, v, H)])],
@@ -152,7 +152,7 @@ export const GUSS: Task[] = [
     varianten: [{ th: 12, d: 10, a: 8, b: 10, c: 22, um: false }, { th: 14, d: 12, a: 10, b: 12, c: 26, um: true }],
     text({ a, b, c, um }) {
       const [li, re, o, u] = um ? ['rechts', 'links', 'unter', 'über'] : ['links', 'rechts', 'über', 'unter'];
-      return `Eine Gusswand steht schräg. Die Bohrung ist waagrecht. So ist die Form ungünstig. Gib dem Bohrer auf beiden Seiten eine ebene, senkrechte Fläche:<br>1. ${li === 'links' ? 'Links' : 'Rechts'} steht ein Auge vor. Seine Fläche beginnt auf der Wandkante, ${a} mm ${u} der Achse, und endet ${c} mm ${o} der Achse. Von dort geht es waagrecht zur Wand zurück.<br>2. ${re === 'rechts' ? 'Rechts' : 'Links'} ist eine Tasche in der Wand. Ihre Fläche beginnt auf der Wandkante, ${a} mm ${u} der Achse, und endet ${b} mm ${o} der Achse. Von dort geht es waagrecht nach aussen.<br>3. Passe die Bohrung an. Runde die zwei Ecken des Auges am waagrechten Stück und die Ecke in der Tasche mit R3.<br>Die schräge Kante bei der Tasche bleibt. Man sieht sie hinter der Tasche.`;
+      return `Eine Gusswand steht schräg, die Bohrung ist waagrecht. Das ist ungünstig. Gib dem Bohrer auf beiden Seiten eine ebene, senkrechte Fläche:<br>1. ${li === 'links' ? 'Links' : 'Rechts'} ein Auge: Die Fläche beginnt auf der Wandkante ${a} mm ${u} der Achse und endet ${c} mm ${o} der Achse. Von dort waagrecht zurück zur Wand.<br>2. ${re === 'rechts' ? 'Rechts' : 'Links'} eine Tasche in der Wand: Die Fläche beginnt auf der Wandkante ${a} mm ${u} der Achse und endet ${b} mm ${o} der Achse. Von dort waagrecht nach aussen.<br>3. Passe die Bohrung an. Runde die zwei Ecken am waagrechten Stück des Auges und die Ecke in der Tasche mit R3.<br>Die schräge Kante hinter der Tasche bleibt sichtbar.`;
     },
     tipps: ({ a, um }) => [`Radiere die schräge Kante ${um ? 'rechts' : 'links'} im Bereich der Bohrung und die zwei Bohrungskanten.`, `Suche auf beiden schrägen Kanten den Punkt ${a} mm ${um ? 'über' : 'unter'} der Achse. Dort beginnen die zwei senkrechten Flächen.`, 'Die Bohrung geht neu von der einen senkrechten Fläche zur anderen.', 'Zum Schluss die drei Ecken runden.'],
     blatt({ th, d, a, b, c, um }) {
@@ -182,7 +182,7 @@ export const GUSS: Task[] = [
       };
     },
     fragen: () => [wahl('Was passiert beim Bohren in die schräge Wand ohne Auge?', 1, [
-      ['Der Bohrer glüht aus, weil er zu viel Kühlmittel bekommt', 'Kühlmittel kühlt. Denk daran, welche Schneide zuerst greift.'],
+      ['Der Bohrer rattert, weil beide Schneiden gleichzeitig greifen', 'Greifen beide Schneiden gleichzeitig, läuft der Bohrer ruhig. An der Schräge ist es nicht so.'],
       ['Der Bohrer verläuft, weil er nur auf einer Seite schneidet'],
       ['Der Bohrer klemmt, weil die Bohrung am Ende enger wird', 'Die Bohrung hat überall den gleichen Durchmesser. Denk daran, welche Schneide zuerst greift.'],
     ])],
@@ -194,7 +194,7 @@ export const GUSS: Task[] = [
     id: 'zg5', karte: 'guss', stufe: 3, familie: 'umgekehrt',
     title: 'Konsole: Rippe auf Druck statt auf Zug',
     varianten: [{ l: 48, o: 4, t: 10, u: 44 }, { l: 40, o: 6, t: 8, u: 42 }],
-    text: ({ t, u, o }) => `Eine Konsole aus Grauguss trägt rechts die Kraft F. Oben im Blatt ist die bisherige Form: Der breite Gurt liegt unten, die Rippe steht oben. Die Rippe wird auf Zug beansprucht. Zeichne unten die bessere Form.<br>1. Ansicht: Der Umriss bleibt gleich. Die Oberkante läuft also schräg von ${o} mm unter der Plattenoberkante bis zum Auge wie bisher, die Unterkante liegt waagrecht bei ${u} mm. Der Gurt liegt neu oben und folgt der Schräge. Er ist senkrecht gemessen ${t} mm dick.<br>2. Schnitt A–A: Zeichne den neuen Querschnitt um die Mittellinie, auf gleicher Höhe wie in der Ansicht. Schraffiere ihn.<br>Rundungen weglassen.`,
+    text: ({ t }) => `Eine Konsole aus Grauguss trägt rechts die Kraft F. Bisher liegt der breite Gurt unten. Die Rippe steht oben und wird auf Zug beansprucht. Zeichne unten im Blatt die bessere Form: Gurt oben, Rippe unten.<br>1. Ansicht: Der Umriss bleibt gleich (Masse siehe Liste). Der Gurt folgt der schrägen Oberkante. Er ist senkrecht gemessen ${t} mm dick.<br>2. Schnitt A–A: Zeichne den neuen Querschnitt um die Mittellinie, auf gleicher Höhe wie in der Ansicht. Schraffiere ihn. Kanten hinter dem Schnitt weglassen.<br>Rundungen weglassen.`,
     tipps: ({ l, o, t }) => ['Schneide in Gedanken bei A–A: Welche Höhen haben Oberkante, Gurtunterkante und Unterkante?', `Die Schnittlinie liegt in der Mitte zwischen Platte und Auge. Dort ist die Oberkante ${o} + ${l / 4} = ${o + l / 4} mm unter der Plattenoberkante.`, 'Ziehe diese drei Höhen waagrecht nach rechts zum Querschnitt.', `Der Querschnitt ist ein T: oben 28 mm breit, die Rippe darunter ${t} mm.`],
     blatt({ l, o, t, u }) {
       const p = 12, e = p + l, n = p + l / 2, a = o + l / 4, z = o + l / 2, X = e + 36, V = 68, k = t / 2;
@@ -223,7 +223,7 @@ export const GUSS: Task[] = [
           { n: 'Querschnitt schraffiert', w: 'Der Schnitt A–A geht quer durch die Rippe. Darum wird sie hier schraffiert. Nur im Längsschnitt bleibt eine Rippe ohne Schraffur.', h: [[X + 1, V + a + 3]], hg: 'A' },
         ],
         leer: [[p + 6, V + u - 3], [6, V + 24], [e + 5, V + 48]], leerT: 'Das ist die Ansicht. Dort ist nichts geschnitten.',
-        beleg: { art: 'buch', text: `${BUCH}, S. 19: Rippen auf Druck beanspruchen, speziell bei Gusseisen mit Lamellengrafit. Masse sind eigene. Rundungen weggelassen.` },
+        beleg: { art: 'buch', text: `${BUCH}, S. 19: Rippen auf Druck beanspruchen, speziell bei Gusseisen mit Lamellengrafit. Masse sind eigene. Rundungen weggelassen, im Schnitt nur die Schnittfläche gezeichnet.` },
       };
     },
     fragen: () => [wahl('Die Kraft F käme neu von unten. Wohin gehört dann der Gurt?', 2, [
@@ -240,7 +240,7 @@ export const GUSS: Task[] = [
     id: 'zg6', karte: 'guss', stufe: 3, familie: 'umgekehrt',
     title: 'Hebel mit ebener Teilungsebene',
     varianten: [{ a: 8, h: 24, b: 28, l: 100 }, { a: 10, h: 26, b: 24, l: 96 }],
-    text: ({ a, b }) => `Oben ist ein gegossener Hebel. Seine Teilungsebene M hat einen Knick. Das macht Modell und Form teuer. Zeichne unten die bessere Form. Die beiden Stirnflächen (schon gezeichnet) bleiben, wo sie sind.<br>1. Der Arm läuft ganz gerade durch und bleibt ${a} mm dick. Er geht über die ganze Länge. Oben ist er bündig mit dem linken Auge, unten bündig mit dem rechten.<br>2. Die Teilungsebene liegt in der Mitte des Arms. Zeichne sie als schmale Volllinie, auf jeder Seite 5 mm über das Teil hinaus.<br>3. Zeichne die schrägen Seiten der Augen. Am Arm sind die Augen ${b} mm breit, an der Stirnfläche ${b - 2} mm.<br>Arm und Augen sind gleich tief, darum gibt es dazwischen keine Kante. Bohrungen und Rundungen weglassen.`,
+    text: ({ a, b }) => `Oben ist ein gegossener Hebel. Seine Teilungsebene M hat einen Knick. Das ist teuer. Zeichne unten die bessere Form. Die zwei Stirnflächen sind schon gezeichnet.<br>1. Der Arm läuft gerade über die ganze Länge, ${a} mm dick. Oben ist er bündig mit dem linken Auge, unten mit dem rechten.<br>2. Zeichne die Teilungsebene in die Mitte des Arms: schmale Volllinie, auf jeder Seite 5 mm über das Teil hinaus. Symbol und M weglassen.<br>3. Zeichne die schrägen Seiten der Augen. Sie sind am Arm ${b} mm breit, an der Stirnfläche ${b - 2} mm.<br>Arm und Augen sind gleich tief, also ohne Kante dazwischen. Bohrungen und Rundungen weglassen.`,
     tipps: ({ h, a }) => ['Suche die Höhe, auf der sich beide Augen überdecken. Dort liegt der Arm.', `Linkes Auge: Seine Oberseite liegt ${h} mm über der unteren Stirnfläche. Rechtes Auge: Seine Unterseite liegt ${h} mm unter der oberen Stirnfläche.`, `Die Teilungsebene liegt ${a / 2} mm unter der Oberkante des Arms.`, 'Das linke Auge geht nur nach unten, das rechte nur nach oben. An der Teilungsebene sind sie am breitesten.'],
     blatt({ a, h, b, l }) {
       const o = h - a, U = 2 * h - a, V = U + 16, m = (h - a / 2), M1 = o + h / 2, M2 = h / 2, k1 = b + 8, k2 = l - b - 8, c = l - b;
@@ -265,7 +265,7 @@ export const GUSS: Task[] = [
           { n: 'Rechtes Auge nach oben', w: 'Es liegt in der oberen Formhälfte. Nach oben wird es schmaler.', s: [L('b', l, V + h, l, V + m), L('b', l, V + m, l - 1, V), L('b', c, V + o, c + 1, V)] },
         ],
         leerT: 'Das ist eine Ansicht. Also keine Schraffur.',
-        beleg: { art: 'buch', text: `${BUCH}, S. 17: möglichst ebene Formtrennung. Zeichen und Linie der Teilungsebene nach Normen-Auszug. Masse sind eigene. Rundungen und Bohrungen weggelassen.` },
+        beleg: { art: 'buch', text: `${BUCH}, S. 17: möglichst ebene Formtrennung. Zeichen und Linie der Teilungsebene nach Normen-Auszug. Masse sind eigene. Rundungen, Bohrungen und die Formschräge an den kurzen Armenden weggelassen.` },
       };
     },
     fragen: () => [wahl('Warum ist die gerade Teilungsebene besser?', 1, [
