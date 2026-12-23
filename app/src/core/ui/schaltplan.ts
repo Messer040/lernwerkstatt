@@ -25,7 +25,7 @@ export function schaltplanFeld(a: SchaltplanAsk): BaukastenFeld {
   let start: string | null = null, fertig = false, blick = '', breite = '';
   const name = (id: string) => a.klemmen.find((k) => k.id === id)!.name;
   const hinweis = h('div', { class: 'setzen-hinweis', 'aria-live': 'polite' });
-  const bild = h('div', { class: 'setzen-bild bk-tippbar' });
+  const bild = h('div', { class: 'setzen-bild bk-tippbar sp-breit' });
   const knopf = (t: string, f: () => void) => { const b = h('button', { type: 'button', class: 'option' }, t); b.onclick = f; return b; };
   const wahlen = plaetze.map((p) => ({ p, b: p.optionen.map((o) => ({ o, b: knopf(o.label, () => { if (fertig) return; wahl[p.id] = o.id; neu(); }) })) }));
   const zurueck = knopf('Letzte Leitung löschen', () => { if (start) start = null; else leitungen.pop(); neu(); });

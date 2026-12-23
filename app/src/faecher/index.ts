@@ -157,6 +157,7 @@ import { grafcet } from './steuerung/grafcet';
 import { pneumatikBaukasten } from './steuerung/pneumatik-baukasten';
 import { elektropneumatik } from './steuerung/elektropneumatik';
 import { niveausteuerung } from './steuerung/niveausteuerung';
+import { relaissteuerung } from './steuerung/relaissteuerung';
 import { stoerungssuche } from './steuerung/stoerungssuche';
 import { WISSEN as WISSEN_STEUERUNG } from './steuerung/wissen';
 
@@ -215,7 +216,7 @@ export const FAECHER: Fach[] = [
     id: 'steuerung',
     title: 'Steuerungstechnik',
     kurz: 'Steuern und Regeln, Signalarten, Logik UND/ODER/NICHT, Funktionstabelle und -gleichung, Selbsthaltung, Regelkreis, Pneumatik: Zylinder, Wegeventile, Schaltplan, Kolbenkraft, Luftverbrauch, Grafcet: Schritte, Transitionen, Aktionen, Verzweigungen, Weg-Schritt-Diagramm',
-    kapitel: [logik, pneumatik, pneumatikBaukasten, elektropneumatik, stoerungssuche, niveausteuerung, grafcet],
+    kapitel: [logik, pneumatik, pneumatikBaukasten, elektropneumatik, relaissteuerung, niveausteuerung, stoerungssuche, grafcet],
     wissen: WISSEN_STEUERUNG,
   },
   {

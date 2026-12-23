@@ -35,3 +35,7 @@ Der Zylinder steht am Anfang hinten, darum ist –BG1 schon betätigt. So zeichn
 - Pneumatik: `betaetigt: true` am Rollenventil –BG1. Die Anschlüsse sitzen dann am **linken** Rechteck, also um eine Ventilbreite (50) weiter links. Meist passt `x` + 50.
 
 Steuerleitungen (gestrichelt) erkennt `plan.ts` selbst, auch bei Signalventilen in Reihe.
+
+## Neu seit 23.12. (Relaissteuerung)
+- Kontakt `bet: 'thermo'` = Motorschutz 95–96. Die Funktionen für Zustandsbilder haben eine Option `vorZeit`: Bild, solange die Zeit noch läuft. `zeitLaeuft: true` im Schritt: Er endet, solange die Zeit noch läuft (prüft vorzeitiges AUS).
+- Die Prüfung meldet überbrückte (kurzgeschlossene) Kontakte. Ein anderer Plan, der funktioniert, gibt volle Punkte und wird grün gezeigt.
