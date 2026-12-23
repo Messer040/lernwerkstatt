@@ -1,7 +1,7 @@
 // Regeln für jedes Zeichenblatt (läuft in aufgaben.test.ts mit und in zeichen-trainer.test.ts für jede Variante).
 import { expect } from 'vitest';
 import {
-  bewerte, drin, flaechenKarte, freieEcken, fuelle, istRund, istStrecke, leereZeichnung, loesungsLinien, mitRundungen, musterZeichnung, pruefeZeichnen, type Zeichnung, type ZeichnenAsk,
+  bewerte, drin, flaechenKarte, freieEcken, fuelle, istRund, istStrecke, leereZeichnung, loesungsLinien, mitRundungen, musterZeichnung, pruefeZeichnen, radiusRaster, type Zeichnung, type ZeichnenAsk,
 } from '../src/core/zeichnen';
 
 const geprueft = new Set<string>();
@@ -23,7 +23,7 @@ export function pruefeZeichenblatt(id: string, a: ZeichnenAsk) {
         const p = istRund(l) ? [l.x, l.y] : istStrecke(l) ? [l.x1, l.y1, l.x2, l.y2] : [];
         expect(p.length, `${wo} ${g.n}: Freihandlinien kann man nicht zeichnen`).toBeGreaterThan(0);
         expect(p.every(raster), `${wo} ${g.n}: Punkt ${p} liegt nicht auf dem Raster ${a.snap}`).toBe(true);
-        if (istRund(l)) { expect(l.r * 2 % 1, `${wo} ${g.n}: Radius ${l.r}`).toBe(0); if (l.drei) expect(a.drei, `${wo}: ¾-Kreis anbieten`).toBe(true); }
+        if (istRund(l)) { const rr = l.r / radiusRaster(a); expect(Math.abs(rr - Math.round(rr)), `${wo} ${g.n}: Radius ${l.r} ist auf dem Raster ${a.snap} nicht zeichenbar`).toBeLessThan(1e-6); expect(l.r * 2 % 1, `${wo} ${g.n}: Radius ${l.r}`).toBe(0); if (l.drei) expect(a.drei, `${wo}: ¾-Kreis anbieten`).toBe(true); }
         for (let j = 0; j < p.length; j += 2) expect(p[j] >= bx && p[j] <= bx + bw && p[j + 1] >= by && p[j + 1] <= by + bh, `${wo} ${g.n}: Punkt ${p} ausserhalb vom Blatt`).toBe(true);
       }
       for (const [, , r] of g.e ?? []) expect(a.radien, `${wo} ${g.n}: Radius ${r} anbieten`).toContain(r);

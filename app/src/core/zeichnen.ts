@@ -203,6 +203,10 @@ export const spiegeln = <T extends Strecke | Rund>(l: T, sym: 'x' | 'y'): T =>
 // ---------- Flächen: Rasterkarte, Grenzen sind breite Linien, breite Kreise, Rundungen und Freihandlinien ----------
 const R = 4;
 export interface Karte { m: Uint8Array; W: number; Hh: number; bx: number; by: number }
+/** Schrittweite für Radien: halbes Raster, wenn ein Kreis der Lösung sonst nicht zeichenbar ist (z. B. Kern-⌀21 auf 1 mm) */
+export const radiusRaster = (a: ZeichnenDaten) =>
+  [a.sol, ...(a.alt ?? [])].flat().some((g) => (g.s ?? []).some((l) => istRund(l) && Math.abs(l.r / a.snap - Math.round(l.r / a.snap)) > 1e-6)) ? a.snap / 2 : a.snap;
+
 export function flaechenKarte(li: Alle[], [bx, by, bw, bh]: ZeichnenDaten['box']): Karte {
   const W = Math.round(bw * R), Hh = Math.round(bh * R), m = new Uint8Array(W * Hh);
   const pt = (x: number, y: number) => {

@@ -1,6 +1,6 @@
 // Zeichenfläche des Zeichen-Trainers: Finger, Stift oder Maus. Ziehen oder zweimal tippen, zwei Finger vergrössern.
 import {
-  abstand, bewerte, drin, flaechenKarte, freieEcken, fuelle, gegeben, gleich, istPfad, K, L, leereZeichnung, mitRundungen, pruefeZeichnen, spiegeln,
+  abstand, bewerte, drin, flaechenKarte, freieEcken, fuelle, gegeben, gleich, istPfad, K, L, leereZeichnung, mitRundungen, pruefeZeichnen, radiusRaster, spiegeln,
   type Bewertung, type Punkt, type Rund, type Strecke, type ZeichnenAsk, type Zeichnung,
 } from '../zeichnen';
 import { FARBE, linienElement, maleInhalt, type Sicht } from '../draw/zeichenblatt';
@@ -46,7 +46,7 @@ export function zeichnenFeld(a: ZeichnenAsk): BaukastenFeld {
     gross.textContent = an ? 'Schliessen' : 'Vollbild';
     if (!an) root.scrollIntoView({ block: 'nearest' });
   });
-  const arten = h('div', { class: 'zt-reihe zt-arten' }), werke = h('div', { class: 'zt-reihe' }), sichten = h('div', { class: 'zt-reihe', hidden: '' });
+  const arten = h('div', { class: 'zt-reihe zt-arten' }), werke = h('div', { class: 'zt-reihe zt-arten' }), sichten = h('div', { class: 'zt-reihe', hidden: '' });
   const undo = knopf('Zurück', () => zurueck()), redo = knopf('Vor', () => zurueck(true));
   const leeren = knopf('Leeren', () => { merke(); z = leereZeichnung(); erster = null; melde('Geleert. Mit «Zurück» holst du alles wieder.'); male(); });
   // nur im Vollbild sichtbar: drückt den Prüfen-Knopf der Aufgabe
@@ -119,7 +119,10 @@ export function zeichnenFeld(a: ZeichnenAsk): BaukastenFeld {
 
   // ---- Werkzeuge
   const roh = (e: { clientX: number; clientY: number }): Punkt => { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse()); return [q.x, q.y]; };
-  const rast = (p: Punkt) => p.map((v) => Math.round(v / a.snap) * a.snap + 0) as Punkt;
+  const feinRund = radiusRaster(a);
+  const rast = (p: Punkt, s = a.snap) => p.map((v) => Math.round(v / s) * s + 0) as Punkt;
+  /** zweiter Punkt: bei Kreisen notfalls auf dem halben Raster */
+  const rast2 = (p: Punkt) => rast(p, rundesWerk() ? feinRund : a.snap);
   function radiere(x: number, y: number) {
     const tol = 18 * px();
     const ecke = z.e.findIndex((e) => H(e[0] - x, e[1] - y) < Math.max(tol * 0.6, e[2] * 0.7));
@@ -177,7 +180,7 @@ export function zeichnenFeld(a: ZeichnenAsk): BaukastenFeld {
     if (finger.size > 1 || fertig) return;
     if (sicht !== 'mein') return melde('Tippe zuerst auf «Weiter».');
     const p = roh(e);
-    if (werk === 'linie' || rundesWerk()) { const q = rast(p); geste = erster ? { a: erster, b: q, zwei: true } : { a: q, b: q }; zeigeLupe(e, q); zeige(); } else geste = { tipp: p };
+    if (werk === 'linie' || rundesWerk()) { const q = erster ? rast2(p) : rast(p); geste = erster ? { a: erster, b: q, zwei: true } : { a: q, b: q }; zeigeLupe(e, q); zeige(); } else geste = { tipp: p };
   });
   svg.addEventListener('pointermove', (e) => {
     if (!finger.has(e.pointerId)) return;
@@ -187,7 +190,7 @@ export function zeichnenFeld(a: ZeichnenAsk): BaukastenFeld {
       vb[0] -= (n.m[0] - griff.m[0]) * s; vb[1] -= (n.m[1] - griff.m[1]) * s; setz();
       zoom(griff.d / (n.d || 1), ...roh({ clientX: n.m[0], clientY: n.m[1] }));
       griff = n;
-    } else if (geste && 'a' in geste) { geste.b = rast(roh(e)); zeigeLupe(e, geste.b); zeige(); }
+    } else if (geste && 'a' in geste) { geste.b = rast2(roh(e)); zeigeLupe(e, geste.b); zeige(); }
   });
   const ende = (e: PointerEvent) => {
     if (!finger.delete(e.pointerId)) return;
