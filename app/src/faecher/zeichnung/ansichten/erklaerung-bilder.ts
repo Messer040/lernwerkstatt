@@ -88,11 +88,11 @@ export const raum = (k: Koerper, pfeile: Partial<Record<AnsichtId, string>>, mas
   const ox = 320 - (r.x0 + r.x1) / 2, oy = 20 + PFEIL_RAND - r.y0, [B, T, H] = aussenmasse(k);
   isometrie(s, k, ox, oy, m, { pfeile });
   const P = (x: number, y: number, z: number): [number, number] => { const [a, b] = iso(x, y, z); return [ox + a * m, oy + b * m]; };
-  const w = { B: [[0, -7, 0], [B, -7, 0], 'Breite', 38, 26], T: [[-7, 0, 0], [-7, T, 0], 'Tiefe', -40, 22], H: [[B, -7, 0], [B, -7, H], 'Höhe', 32, 6] } as const;
+  const w = { B: [[0, -7, 0], [B, -7, 0], 'Breite', 38, 26], T: [[-7, 0, 0], [-7, T, 0], 'Tiefe', -30, 30], H: [[B, -7, 0], [B, -7, H], 'Höhe', 32, 6] } as const;
   for (const q of masse) {
     const [a, b, t, dx, dy] = w[q], p1 = P(...(a as unknown as [number, number, number])), p2 = P(...(b as unknown as [number, number, number]));
     line(s, ...p1, ...p2, { stroke: C.L, 'stroke-width': 2, 'marker-start': ref(s, 'L'), 'marker-end': ref(s, 'L') });
-    const q1 = q === 'B' ? 0.85 : 0.5;
+    const q1 = q === 'B' ? 0.85 : q === 'T' ? (p2[1] > p1[1] ? 0.9 : 0.1) : 0.5;
     zahl(s, p1[0] + (p2[0] - p1[0]) * q1 + dx, p1[1] + (p2[1] - p1[1]) * q1 + dy, t, { 'font-size': 19 });
   }
   return s;

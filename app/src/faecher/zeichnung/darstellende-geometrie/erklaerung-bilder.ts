@@ -173,7 +173,7 @@ export const bolzenBau = (D: number, d: number, n: 1 | 2 | 3 | 4 | 5, eText = 'e
     if (xk > 1) { flaeche(s, [[cx, dy], [cx - xk, dy], [cx - xk, dy + r]], { fill: '#fff3c4', stroke: 'none', 'fill-opacity': 0.8 }); lot(s, [cx, dy], [cx - xk, dy + r], true); lot(s, [cx - xk, dy], [cx - xk, dy + r], true); }
     dick(s, [cx - R, dy], [cx - xk, dy], GOLD, 7); dick(s, [cx - R, cy], [cx - xk, cy], GOLD, 7);
     lot(s, [cx - xk, cy], [cx - xk, dy + r]);
-    name(s, 92, dy + R + 14, eText, { 'text-anchor': 'end' }); lot(s, [96, dy + R - 2], [cx - R + (R - xk) * 0.5, dy + 3], false);
+    const tief = d === D ? 34 : 14; name(s, 92, dy + R + tief, eText, { 'text-anchor': 'end' }); lot(s, [96, dy + R + tief - 16], [cx - R + (R - xk) * 0.5, dy + 3], false);
   }
 });
 
