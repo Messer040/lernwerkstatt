@@ -29,7 +29,7 @@ const DA: [string, string, Bild][] = [
   ['dient der O-Ring vor allem', 'Der runde Ring ist zusammengedrückt. Er federt und schiebt den äusseren Ring an die Wand.', presst.ptfe],
   ['ist der äussere Dichtring aus Gummi', 'Aussen wird geglitten. Gummi würde haften und reiben. Darum ist er aus Kunststoff, zum Beispiel PTFE.', dyn('ptfe')],
   ['eignet sich gut für schnelle', 'Er liegt breit an und reibt stark. Bei hoher Geschwindigkeit wird er heiss.', presst.oring],
-  ['eine Fase von 20°', 'Eine flache Schräge drückt den Ring sanft zusammen. Fehlt sie, deckt eine Hülse die Kante zu.', einbau('welle')],
+  ['eine Fase von 20°', 'Über eine flache Schräge gleitet der Ring sanft auf die Welle. Fehlt sie, deckt eine Hülse die Kante zu.', einbau('welle')],
   ['eine Fase von 45°', '45° ist zu steil, der Ring bleibt hängen. Im Buch stehen 20° wie im Bild.', einbau('welle')],
 ];
 /** Merkmal in dik4 b): warum es passt. */
