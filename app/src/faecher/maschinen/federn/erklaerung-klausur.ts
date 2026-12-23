@@ -159,7 +159,7 @@ export const KLAUSUR: SchrittMap = {
       ['Es ist viermal die gleiche Feder. Nur die Kraft ändert sich. Schau auf den Pfeil oben und auf die Luft zwischen den Windungen.', b],
       [`a) Das Fragezeichen steht bei ${'abcd'[i]}. ${t}`, H.spalte(b, i)],
       [`Diese Länge heisst <b>${richtig(K, 'fdk9', p, 0)}</b>. So sitzen alle vier Namen in der Reihe.`, H.spalte(() => B.laengen(), i)],
-      [`b) Bei d ist die Luft weg. Drückst du noch stärker, bewegt sich nichts mehr. Also darf man nur belasten bis <b>${richtig(K, 'fdk9', p, 1)}</b>. «Beliebig weit» geht nicht: Der Draht ist im Weg.`, H.spalte(() => B.laengen(), 3)],
+      [`b) Bei d ist die Luft weg. Drückst du noch stärker, bewegt sich nichts mehr. Also darf man nur belasten bis <b>${richtig(K, 'fdk9', p, 1)}</b>. Im Betrieb hört man schon bei c auf und lässt etwas Luft.`, H.spalte(() => B.laengen(), 3)],
       [`c) Der Federweg ist das Stück, das der Feder fehlt. Zieh bei L_0 eine Linie durch alle Bilder. Von dort misst du nach unten: <b>${richtig(K, 'fdk9', p, 2)}</b>`, H.wegImBild],
       [`Kontrolle: Ohne Kraft ist L = L_0. Dann ergibt die Formel ${eq(`${l('s')} = 0`)}. Das muss so sein. Mit «L − L_c» käme bei der freien Feder schon ein Weg heraus.`, H.spalte(() => B.laengen(), 0)],
     ]);
