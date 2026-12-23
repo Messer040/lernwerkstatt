@@ -26,7 +26,7 @@ const durch = (s: Stufen) => s.map(([v, b, r]) => `⌀${2 * r}: ${v} bis ${b}`).
 
 export const ZAHLEN: Task[] = [
   zeichenAufgabe<Platte>({
-    id: 'zz1', karte: 'zahlen', stufe: 2, familie: 'umgekehrt',
+    id: 'ztz1', karte: 'zahlen', stufe: 2, familie: 'umgekehrt',
     title: 'Platte in zwei Ansichten nach Massen',
     varianten: [
       { b: 60, h: 40, t: 20, sx: 20, sy: 10, nx: 25, nb: 20, nt: 10, d: 10, bx: 15, by: 20 },
@@ -59,7 +59,7 @@ export const ZAHLEN: Task[] = [
   }),
   // Lehrerlösung Bemassung (Kap. 7): S. 8 Bezugsflächen, S. 9 bis 11 Blechteile
   zeichenAufgabe<Blech>({
-    id: 'zz2', karte: 'zahlen', stufe: 3, familie: 'fehler',
+    id: 'ztz2', karte: 'zahlen', stufe: 3, familie: 'fehler',
     title: 'Blech mit der Massliste vergleichen',
     varianten: [
       { b: 90, h: 60, s: 60, sf: 50, sy: 35, n1: 20, n2: 50, nf: 40, nt: 10, ax: 20, ay: 40, bx: 60, by: 20 },
@@ -96,7 +96,7 @@ export const ZAHLEN: Task[] = [
   }),
   // Lehrerlösung Bemassung (Kap. 7): S. 12 bis 14 symmetrische Bleche, S. 32 Rundung und Langloch
   zeichenAufgabe<Sym>({
-    id: 'zz3', karte: 'zahlen', stufe: 2, familie: 'umgekehrt',
+    id: 'ztz3', karte: 'zahlen', stufe: 2, familie: 'umgekehrt',
     title: 'Symmetrisches Blech mit Langloch',
     varianten: [
       { bo: 50, bu: 80, h: 60, y1: 25, y2: 25, nb: 30, nt: 10, lc: 20, ly: 45, a: 60, ay: 20 },
@@ -136,7 +136,7 @@ export const ZAHLEN: Task[] = [
   }),
   // Lehrerlösung Bemassung (Kap. 7): S. 28 abgesetzte Welle, S. 20 Fase, S. 30 Vierkant mit Diagonalkreuz
   zeichenAufgabe<Welle>({
-    id: 'zz4', karte: 'zahlen', stufe: 2, familie: 'umgekehrt',
+    id: 'ztz4', karte: 'zahlen', stufe: 2, familie: 'umgekehrt',
     title: 'Abgesetzte Welle mit Fase und Vierkant',
     varianten: [
       { ges: 95, d1: 20, l1: 20, f: 3, D: 40, lb: 12, d3: 28, a: 18, la: 16 },
@@ -169,7 +169,7 @@ export const ZAHLEN: Task[] = [
   }),
   // TopDesign S. 50 Aufgabe 2 (gleiche Aufgabenart), S. 49 (Kanten bis zur Mittellinie). NA S. 51: keine verdeckten Kanten. TB: Schnitthälfte unten.
   zeichenAufgabe<{ aussen: Stufen; innen: Stufen }>({
-    id: 'zz5', karte: 'zahlen', stufe: 3, familie: 'bild',
+    id: 'ztz5', karte: 'zahlen', stufe: 3, familie: 'bild',
     title: 'Aus der Ansicht einen Halbschnitt machen',
     varianten: [
       { aussen: [[0, 20, 35], [20, 90, 25]], innen: [[0, 50, 15], [50, 90, 10]] },
@@ -203,7 +203,7 @@ export const ZAHLEN: Task[] = [
   }),
   // TopDesign S. 49: Schnitt und Halbschnitt mit Flanschbohrung (Kanten über die offenen Bohrungen)
   zeichenAufgabe<Flansch>({
-    id: 'zz6', karte: 'zahlen', stufe: 3, familie: 'umgekehrt',
+    id: 'ztz6', karte: 'zahlen', stufe: 3, familie: 'umgekehrt',
     title: 'Flansch im Schnitt nur nach Zahlen',
     varianten: [
       { R: 45, t: 15, rn: 25, l: 45, innen: [[0, 10, 20], [10, 45, 10]], lk: 35 },
@@ -236,7 +236,7 @@ export const ZAHLEN: Task[] = [
   }),
   // NA S. 45, Fig. 45/2: Projektionsmethode 1, Seitenansicht von links liegt rechts, Draufsicht unten
   zeichenAufgabe<Winkel>({
-    id: 'zz7', karte: 'zahlen', stufe: 3, familie: 'bild',
+    id: 'ztz7', karte: 'zahlen', stufe: 3, familie: 'bild',
     title: 'Seitenansicht aus zwei Ansichten ableiten',
     varianten: [
       { b: 50, h: 40, T: 40, h1: 15, w: 15, z1: 10, z2: 25, hs: 25, cx: 10, cy: 10, bx: 20, bz: 15 },

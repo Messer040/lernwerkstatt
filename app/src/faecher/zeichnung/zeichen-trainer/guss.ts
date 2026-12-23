@@ -30,7 +30,7 @@ const schraege = (h: number) => (h <= 30 ? 1 : 2);
 export const GUSS: Task[] = [
   // Referenz: K1073 (Rundungen), K1075 (Rippen tiefer als die bearbeitete Fläche)
   zeichenAufgabe<Wand>({
-    id: 'zg1', karte: 'guss', stufe: 1, familie: 'bild',
+    id: 'ztg1', karte: 'guss', stufe: 1, familie: 'bild',
     title: 'Gehäuse: Kanten runden und Rippe kürzen',
     varianten: [{ w: 8, r: 4, rb: 6, h: 44, tief: 10 }, { w: 10, r: 5, rb: 8, h: 48, tief: 12 }],
     text: ({ r, tief }) => `Ein Gehäuse aus Guss im Schnitt. Oben wird es gefräst. Die Form ist ungünstig: Alle Ecken sind scharf, und die Rippe wird mitgefräst. Verbessere sie:<br>1. Kürze die Rippe. Sie endet neu ${tief} mm unter der gefrästen Fläche.<br>2. Runde die Innenecke und den Rippenfuss mit R${r}, den Rippenkopf ganz rund.<br>3. Runde die Aussenecke so, dass die Wand auch dort gleich dick bleibt.<br>Die gefräste Kante bleibt scharf. Formschrägen weglassen.`,
@@ -69,7 +69,7 @@ export const GUSS: Task[] = [
 
   // Referenz: K1074 (Formschrägen), Tabellenbuch S. 175, Normen-Auszug «Teilungsebene»
   zeichenAufgabe<Haube>({
-    id: 'zg2', karte: 'guss', stufe: 2, familie: 'fehler',
+    id: 'ztg2', karte: 'guss', stufe: 2, familie: 'fehler',
     title: 'Haube mit Formschrägen versehen',
     varianten: [{ b: 40, h: 40, w: 8, rb: 4, rl: 22 }, { b: 42, h: 50, w: 8, rb: 6, rl: 34 }, { b: 38, h: 46, w: 6, rb: 4, rl: 26 }],
     text: () => 'Diese Haube aus Guss lässt sich nicht aus der Form nehmen: Alle Wände sind senkrecht. Die Form wird an der Unterkante geteilt (M).<br>Zeichne alle senkrechten Flächen neu mit Formschräge. Oben bleiben die Masse gleich. Unten verschiebt sich jede Fläche um T. Überlege jedes Mal: nach links oder nach rechts?<br>Passe auch die Unterkanten an die neuen Ecken an. Rundungen weglassen.',
@@ -107,7 +107,7 @@ export const GUSS: Task[] = [
 
   // Referenz: K1074 (T-Stoss mit Kehle), K1076 (Kreismethode nach Heuvers)
   zeichenAufgabe<Stoss>({
-    id: 'zg3', karte: 'guss', stufe: 2, familie: 'kette',
+    id: 'ztg3', karte: 'guss', stufe: 2, familie: 'kette',
     title: 'T-Stoss mit der Kreismethode prüfen und verbessern',
     varianten: [{ w: 12, tief: 4, o: 8, g: 4, rk: 4 }, { w: 16, tief: 5, o: 11, g: 6, rk: 5 }],
     text: ({ rk }) => `Ein T-Stoss aus Guss im Schnitt. Wand und Steg sind gleich dick.<br>1. Links: Zeichne zwei Prüfkreise als schmale Volllinien. Kreis 1 liegt in der Wand, seine Mitte 24 mm über der Mittellinie. Er berührt beide Wandseiten. Kreis 2 hat seine Mitte auf der Mittellinie. Er ist der grösste Kreis, der im Knoten Platz hat.<br>2. Rechts: Schliesse die Lücke mit einer Kehle in die Wand hinein. Masse siehe Liste, oben und unten gleich. Runde ihre vier Ecken mit R${rk}.`,
@@ -147,7 +147,7 @@ export const GUSS: Task[] = [
 
   // Referenz: K1075 (Bohrung in schräger Wand)
   zeichenAufgabe<Schraeg>({
-    id: 'zg4', karte: 'guss', stufe: 3, familie: 'fehler',
+    id: 'ztg4', karte: 'guss', stufe: 3, familie: 'fehler',
     title: 'Bohrung in einer schrägen Gusswand',
     varianten: [{ th: 12, d: 10, a: 8, b: 10, c: 22, um: false }, { th: 14, d: 12, a: 10, b: 12, c: 26, um: true }],
     text({ a, b, c, um }) {
@@ -191,7 +191,7 @@ export const GUSS: Task[] = [
 
   // Referenz: K1075 (Rippen auf Druck beanspruchen)
   zeichenAufgabe<Konsole>({
-    id: 'zg5', karte: 'guss', stufe: 3, familie: 'umgekehrt',
+    id: 'ztg5', karte: 'guss', stufe: 3, familie: 'umgekehrt',
     title: 'Konsole: Rippe auf Druck statt auf Zug',
     varianten: [{ l: 48, o: 4, t: 10, u: 44 }, { l: 40, o: 6, t: 8, u: 42 }],
     text: ({ t }) => `Eine Konsole aus Grauguss trägt rechts die Kraft F. Bisher liegt der breite Gurt unten. Die Rippe steht oben und wird auf Zug beansprucht. Zeichne unten im Blatt die bessere Form: Gurt oben, Rippe unten.<br>1. Ansicht: Der Umriss bleibt gleich (Masse siehe Liste). Der Gurt folgt der schrägen Oberkante. Er ist senkrecht gemessen ${t} mm dick.<br>2. Schnitt A–A: Zeichne den neuen Querschnitt um die Mittellinie, auf gleicher Höhe wie in der Ansicht. Schraffiere ihn. Kanten hinter dem Schnitt weglassen.<br>Rundungen weglassen.`,
@@ -237,7 +237,7 @@ export const GUSS: Task[] = [
 
   // Referenz: K1073 (möglichst ebene Formtrennung), Normen-Auszug «Teilungsebene»
   zeichenAufgabe<Hebel>({
-    id: 'zg6', karte: 'guss', stufe: 3, familie: 'umgekehrt',
+    id: 'ztg6', karte: 'guss', stufe: 3, familie: 'umgekehrt',
     title: 'Hebel mit ebener Teilungsebene',
     varianten: [{ a: 8, h: 24, b: 28, l: 100 }, { a: 10, h: 26, b: 24, l: 96 }],
     text: () => 'Die Teilungsebene M dieses Hebels hat einen Knick. Das ist teuer. Zeichne unten die bessere Form. Die zwei Stirnflächen sind schon da. Masse siehe Liste.<br>1. Arm: gerade über die ganze Länge, oben bündig mit dem linken Auge, unten mit dem rechten.<br>2. Teilungsebene: in der Mitte des Arms, auf jeder Seite 5 mm über das Teil hinaus. Symbol und M weglassen.<br>3. Augen: Zeichne die schrägen Seiten.<br>Arm und Augen sind gleich tief, also ohne Kante dazwischen. Bohrungen und Rundungen weglassen.',

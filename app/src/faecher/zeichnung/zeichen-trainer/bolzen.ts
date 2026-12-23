@@ -21,7 +21,7 @@ interface Feder { d: number; b: number; h: number; t1: number; t2: number }
 
 export const BOLZEN: Task[] = [
   zeichenAufgabe<Gelenk>({
-    id: 'zb1', karte: 'bolzen', stufe: 1, familie: 'bild',
+    id: 'ztb1', karte: 'bolzen', stufe: 1, familie: 'bild',
     title: 'Bolzen in Gabel und Lasche einzeichnen',
     varianten: [
       { d: 20, B: 12, A: 24, E: 28, o: 24, u: 24 },
@@ -65,7 +65,7 @@ export const BOLZEN: Task[] = [
     },
   }),
   zeichenAufgabe<Ring>({
-    id: 'zb2', karte: 'bolzen', stufe: 2, familie: 'bild',
+    id: 'ztb2', karte: 'bolzen', stufe: 2, familie: 'bild',
     title: 'Bolzen mit zwei Sicherungsringen sichern',
     varianten: [
       { d: 40, s: '1,75', d2: 38, m: 2, da: 46, n: 4, B: 12, A: 22, echt: 'Nut ⌀37,5 × 1,85, Ringbreite b 4,4, Bund mindestens 3,8' },
@@ -109,7 +109,7 @@ export const BOLZEN: Task[] = [
     },
   }),
   zeichenAufgabe<Kopf>({
-    id: 'zb3', karte: 'bolzen', stufe: 3, familie: 'bild',
+    id: 'ztb3', karte: 'bolzen', stufe: 3, familie: 'bild',
     title: 'Kopfbolzen mit Scheibe und Splint',
     varianten: [
       { d: 16, l: 60, dk: 25, k: 4.5, le: 6, dl: 4, d2: 24, h: 3, W: 48, B: 12, o: 22, u: 20, sl: '4×28' },
@@ -161,7 +161,7 @@ export const BOLZEN: Task[] = [
     },
   }),
   zeichenAufgabe<{ d: 40 }>({
-    id: 'zb4', karte: 'bolzen', stufe: 3, familie: 'fehler',
+    id: 'ztb4', karte: 'bolzen', stufe: 3, familie: 'fehler',
     title: 'Seilrolle auf Bolzen: vier Fehler',
     varianten: [{ d: 40 }],
     text: () => 'Eine Seilrolle dreht sich auf einem Bolzen mit Kopf. In der Zeichnung stecken <b>vier Fehler</b>: Einmal stimmt die Funktion nicht, dreimal die Darstellung. Radiere falsche Linien weg und ergänze, was fehlt. Schraffieren musst du nichts.',
@@ -204,7 +204,7 @@ export const BOLZEN: Task[] = [
     }),
   }),
   zeichenAufgabe<Stift>({
-    id: 'zb5', karte: 'bolzen', stufe: 2, familie: 'umgekehrt',
+    id: 'ztb5', karte: 'bolzen', stufe: 2, familie: 'umgekehrt',
     title: 'Zylinderstift im Grundloch nach Massen',
     varianten: [
       { d: 20, l: 60, c: 5, t: 35, z: 70, kg: 6, spiel: '0,013', ueber: '0,021' },
@@ -251,7 +251,7 @@ export const BOLZEN: Task[] = [
     },
   }),
   zeichenAufgabe<Feder>({
-    id: 'zb6', karte: 'bolzen', stufe: 3, familie: 'umgekehrt',
+    id: 'ztb6', karte: 'bolzen', stufe: 3, familie: 'umgekehrt',
     title: 'Passfeder im Querschnitt, fünffach vergrössert',
     varianten: [
       { d: 40, b: 12, h: 8, t1: 5, t2: 3.3 },

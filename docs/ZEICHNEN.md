@@ -1,7 +1,7 @@
 # Zeichen-Trainer: Aufgaben bauen
 
 Kapitel `app/src/faecher/zeichnung/zeichen-trainer/` (URL `#/zeichnung/zeichen-trainer`). Elias zeichnet hier wirklich: Linien, Kreise, Schraffur, Rundungen.
-Datenmodell und Prüfen: `core/zeichnen.ts`. Bilder: `core/draw/zeichenblatt.ts`. Bedienung: `core/ui/zeichnen.ts`. Muster: `schrauben.ts` (zs1 ergänzen, zs2 Fehler), `lager.ts` (zl1), `zahlen.ts` (zz1).
+Datenmodell und Prüfen: `core/zeichnen.ts`. Bilder: `core/draw/zeichenblatt.ts`. Bedienung: `core/ui/zeichnen.ts`. Muster: `schrauben.ts` (zts1 ergänzen, zts2 Fehler), `lager.ts` (ztl1), `zahlen.ts` (ztz1).
 
 ## Wichtigste Regel: Die Lösung muss stimmen
 - Etappe 1 nimmt nur Aufgaben, deren Lösung vom Lehrer, aus dem Buch oder aus einer Norm kommt (`beleg`). Steht es dort nicht, gehört es nicht in die Aufgabe.
@@ -34,6 +34,6 @@ Datenmodell und Prüfen: `core/zeichnen.ts`. Bilder: `core/draw/zeichenblatt.ts`
 
 ## Prüfen
 1. `npx vitest run tests/zeichen-trainer.test.ts` prüft jede Variante: Raster, Blattrand, Musterlösung = volle Punkte, jede Gruppe zählt, Startbild = 0 Punkte, Flächen geschlossen.
-2. `npm run bildcheck -- --kapitel zeichen-trainer --ids zs1 --seeds 1 --screens <ordner>`: Startbild, Kontrolle und Lösung **ansehen** und mit dem Original vergleichen.
-3. `node bildcheck/zeichnen-durchspielen.mjs --ids zs1 --screens <ordner>` zeichnet die Musterlösung jeder Variante am simulierten Handy mit Fingertipps nach. Muss «Alle richtig» melden.
+2. `npm run bildcheck -- --kapitel zeichen-trainer --ids zts1 --seeds 1 --screens <ordner>`: Startbild, Kontrolle und Lösung **ansehen** und mit dem Original vergleichen.
+3. `node bildcheck/zeichnen-durchspielen.mjs --ids zts1 --screens <ordner>` zeichnet die Musterlösung jeder Variante am simulierten Handy mit Fingertipps nach. Muss «Alle richtig» melden.
 4. Ein zweiter Agent löst die Aufgabe nur aus dem Text und vergleicht dann mit der Musterlösung. Abweichung = Aufgabe korrigieren oder streichen.

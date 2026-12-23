@@ -1,5 +1,5 @@
 // Zeichnet jede Musterlösung des Zeichen-Trainers am simulierten Handy nach (Zeigerereignisse) und prüft «Alles richtig».
-// Aufruf: node bildcheck/zeichnen-durchspielen.mjs [--ids zs1,zl1] [--screens ordner] [--breite 390]
+// Aufruf: node bildcheck/zeichnen-durchspielen.mjs [--ids zts1,ztl1] [--screens ordner] [--breite 390]
 import { createServer } from 'vite';
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';

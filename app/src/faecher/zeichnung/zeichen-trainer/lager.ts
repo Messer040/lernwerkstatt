@@ -36,7 +36,7 @@ const lagerDaten = (l: Kl): [string, string] => [`Lager ${l.bez}`, `${2 * l.ri} 
 
 export const LAGER: Task[] = [
   zeichenAufgabe<{ x: 0 }>({
-    id: 'zl1', karte: 'lager', stufe: 3, familie: 'fehler',
+    id: 'ztl1', karte: 'lager', stufe: 3, familie: 'fehler',
     title: 'Lager einzeichnen und als Festlager sichern',
     varianten: [{ x: 0 }],
     text: () => 'Zeichne das Rillenkugellager 6206 zwischen Welle und Gehäuse ein. Es muss ein <b>Festlager</b> sein. Ergänze darum den Sicherungsring in der Nut. Achtung: Am Deckel ist ein Logikfehler. Finde und korrigiere ihn. Schraffiere am Schluss die Lagerringe und den Deckel, beide gegengleich zum Gehäuse. Den schmalen Sicherungsring darfst du schwärzen, musst aber nicht. Gezeichnet ist nur die obere Hälfte.',
@@ -69,7 +69,7 @@ export const LAGER: Task[] = [
   }),
   // Referenz: K1065, Fachkunde S. 453 Bild 2
   zeichenAufgabe<Kl>({
-    id: 'zl2', karte: 'lager', stufe: 2, familie: 'fehler',
+    id: 'ztl2', karte: 'lager', stufe: 2, familie: 'fehler',
     title: 'Aus dem Festlager wird ein Loslager',
     varianten: [L6206, L6208],
     text: (l) => `Das Rillenkugellager ${l.bez} ist als Festlager eingebaut. Hier braucht es aber ein <b>Loslager</b>: Der Aussenring soll sich im Gehäuse nach links und nach rechts um 3 mm verschieben können. Das Lager selbst bleibt am gleichen Ort. Radiere, was den Aussenring hält. Zeichne Gehäuseschulter und Deckelansatz mit 3 mm Luft neu. Schraffiere am Schluss die Lagerringe. ${SCHRAFFUR} Gezeichnet ist die obere Hälfte, die Deckelschrauben fehlen.`,
@@ -112,7 +112,7 @@ export const LAGER: Task[] = [
 
   // Referenz: Tabellenbuch S. 126 und 287, K0052
   zeichenAufgabe<Ring>({
-    id: 'zl3', karte: 'lager', stufe: 3, familie: 'bild',
+    id: 'ztl3', karte: 'lager', stufe: 3, familie: 'bild',
     title: 'Nut und Sicherungsring gross gezeichnet',
     varianten: [
       { innen: false, lager: '6206', d: 30, s: 1.5, d2: 28.6, m: 1.6, b: 3.5, n: 2.1 },
@@ -159,7 +159,7 @@ export const LAGER: Task[] = [
   }),
   // Referenz: K1093 (NU 206 im Kammgetriebe), Tabellenbuch S. 276
   zeichenAufgabe<{ bez: string; B: number; ri: number; ra: number; F: number; E: number; bo: number; lr: number; s: number; g: number; sr: number; nut: number; bi: number; bn: number }>({
-    id: 'zl4', karte: 'lager', stufe: 2, familie: 'bild',
+    id: 'ztl4', karte: 'lager', stufe: 2, familie: 'bild',
     title: 'Zylinderrollenlager NU im Schnitt',
     varianten: [
       { bez: 'NU 206', B: 16, ri: 15, ra: 31, F: 19, E: 27, bo: 25, lr: 10, s: 18, g: 28, sr: 18, nut: 14, bi: 27, bn: 32.5 },
@@ -203,7 +203,7 @@ export const LAGER: Task[] = [
   }),
   // Referenz: K1063, K1064 (Buchlösung = günstige Seite). Eigene Masse.
   zeichenAufgabe<Anordnung>({
-    id: 'zl5', karte: 'lager', stufe: 2, familie: 'fehler',
+    id: 'ztl5', karte: 'lager', stufe: 2, familie: 'fehler',
     title: 'Ungünstige Lagerung günstig zeichnen',
     varianten: [
       { alt: { r: 8, len: 90, lager: [4, 40], rad: [70], b: 12 }, neu: { r: 8, len: 90, lager: [4, 74], rad: [39], b: 12 }, regel: 'Das Rad sitzt zwischen den Lagern. So tragen beide Lager gleich viel.', auf: 'Das Rad ist fliegend gelagert, also ausserhalb der Lager. Lagere es <b>beidseitig</b>. Die Welle bleibt gleich. Beide Lager kommen ganz nach aussen, mit 4 mm Abstand zum Wellenende. Das Rad sitzt genau in der Mitte.', tipp: 'Die Welle ist 90 lang. Die Radmitte liegt bei 45.' },
@@ -249,7 +249,7 @@ export const LAGER: Task[] = [
 
   // Referenz: K0052, K1093, docs/ZEICHENNORM.md (Drehteile, hohle Teile)
   zeichenAufgabe<Kl>({
-    id: 'zl6', karte: 'lager', stufe: 3, familie: 'fehler',
+    id: 'ztl6', karte: 'lager', stufe: 3, familie: 'fehler',
     title: 'Fünf Zeichenfehler an der Laufrolle',
     varianten: [L6206, L6208],
     text: (l) => `Eine Laufrolle dreht mit einem Rillenkugellager ${l.bez} auf einer festen Achse. Der Einbau ist richtig, aber in der Zeichnung stecken <b>fünf Fehler</b>: Zwei Kanten fehlen. Eine Kante ist zu lang. An der Kugel sind zwei Linienstücke zu viel. Eine Linie hat die falsche Linienart. Korrigiere alles und schraffiere dann die beiden Lagerringe. ${SCHRAFFUR}`,
@@ -286,7 +286,7 @@ export const LAGER: Task[] = [
   }),
   // Referenz: Fachkunde S. 455 Bild 3 (Abzieher am Innenring), Tabellenbuch S. 275 (Einbaumasse), K1065
   zeichenAufgabe<Kl>({
-    id: 'zl7', karte: 'lager', stufe: 3, familie: 'fehler',
+    id: 'ztl7', karte: 'lager', stufe: 3, familie: 'fehler',
     title: 'Vier Konstruktionsfehler am Festlager',
     varianten: [L6206, L6208],
     text: (l) => `Das Rillenkugellager ${l.bez} ist ein Festlager. Die Welle dreht, Gehäuse und Deckel stehen still. In der Konstruktion stecken <b>vier Fehler</b>: Das Lager lässt sich nicht abziehen. Der Deckel streift an zwei Stellen, am Innenring und an der Welle. Der Innenring ist auf einer Seite nicht gesichert. Korrigiere mit den richtigen Massen aus der Liste. Den schmalen Sicherungsring darfst du schwärzen, musst aber nicht. Gezeichnet ist die obere Hälfte. Dichtung und Deckelschrauben fehlen.`,

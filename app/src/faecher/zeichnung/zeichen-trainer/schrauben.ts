@@ -28,7 +28,7 @@ const bohrHinweis = (d: number) => `<b>Kernloch bohren:</b> Der Bohrer hat ⌀ =
 
 const AUFGABEN_: Task[] = [
   zeichenAufgabe<Zyl>({
-    id: 'zs1', karte: 'schrauben', stufe: 2, familie: 'bild',
+    id: 'zts1', karte: 'schrauben', stufe: 2, familie: 'bild',
     title: 'Schraubenverbindung im Schnitt ergänzen',
     varianten: [
       { d: 24, dk: 36, k: 24, dh: 26, ds: 40, kern: 20, t1: 45, t2: 40, l: 55 },
@@ -68,7 +68,7 @@ const AUFGABEN_: Task[] = [
     },
   }),
   zeichenAufgabe<{ kern: string }>({
-    id: 'zs2', karte: 'schrauben', stufe: 3, familie: 'fehler',
+    id: 'zts2', karte: 'schrauben', stufe: 3, familie: 'fehler',
     title: 'Vier Gewindefehler finden und korrigieren',
     varianten: [{ kern: '⌀20' }],
     text: () => 'Ein Bolzen hat links ein Aussengewinde M42. Rechts ist ein Gewindesackloch M24 im Teilschnitt. In der Zeichnung stecken <b>vier Fehler</b>. Radiere falsche Linien weg und zeichne sie richtig neu. Was fehlt, zeichnest du dazu.',
@@ -96,7 +96,7 @@ const AUFGABEN_: Task[] = [
   }),
   // Referenz: Normen-Auszug Fig. 82/3, Tabellenbuch «Darstellung von Gewinden», K1117
   zeichenAufgabe<Sack>({
-    id: 'zs3', karte: 'schrauben', stufe: 1, familie: 'bild',
+    id: 'zts3', karte: 'schrauben', stufe: 1, familie: 'bild',
     title: 'Gewindesackloch im Schnitt zeichnen',
     varianten: [
       { d: 16, kern: 14, b: 24, t: 33, c: 4, R: 20, r2: 14, x1: 26, x2: 48 },
@@ -140,7 +140,7 @@ const AUFGABEN_: Task[] = [
   }),
   // Referenz: Normen-Auszug Fig. 82/3 und 83/5, Tabellenbuch «Bolzen in Innengewinde»
   zeichenAufgabe<{ o: Stelle[] }>({
-    id: 'zs4', karte: 'schrauben', stufe: 2, familie: 'bild',
+    id: 'zts4', karte: 'schrauben', stufe: 2, familie: 'bild',
     title: 'Vom Schnitt zur Draufsicht: Gewinde von oben',
     varianten: [
       { o: [{ art: 'innen', d: 24, kern: 21 }, { art: 'stift', d: 30, kern: 26 }, { art: 'loch', d: 22 }] },
@@ -199,7 +199,7 @@ const AUFGABEN_: Task[] = [
   }),
   // Referenz: Normen-Auszug Fig. 83/1, Tabellenbuch «Bolzen in Innengewinde», K0138
   zeichenAufgabe<Stift>({
-    id: 'zs5', karte: 'schrauben', stufe: 3, familie: 'bild',
+    id: 'zts5', karte: 'schrauben', stufe: 3, familie: 'bild',
     title: 'Stiftschraube im Sackloch zeichnen',
     varianten: [
       { d: 24, kern: 20, e: 30, b: 38, t: 51, c: 6, u: 68, norm: 'DIN 939', stoff: 'Gusseisen', anders: ['Stahl', 24] },
@@ -242,7 +242,7 @@ const AUFGABEN_: Task[] = [
   }),
   // Referenz: Tabellenbuch «Sechskantschraube und Mutter, vereinfacht», K0132, K1069
   zeichenAufgabe<Durch>({
-    id: 'zs6', karte: 'schrauben', stufe: 2, familie: 'bild',
+    id: 'zts6', karte: 'schrauben', stufe: 2, familie: 'bild',
     title: 'Durchsteckverbindung mit Scheibe und Mutter',
     varianten: [
       { d: 24, kern: 20, kh: 15, e: 40, dh: 26, ds: 44, h: 4, m: 21.5, p1: 24, p2: 32, l: 90, b: 54 },
@@ -292,7 +292,7 @@ const AUFGABEN_: Task[] = [
   }),
   // Fehler wie in den Lehrerlösungen «Gewinde richtig/falsch» und «Schraubenverbindung im Schnitt», eigenes Teil. Referenz: K0136
   zeichenAufgabe<Falsch>({
-    id: 'zs7', karte: 'schrauben', stufe: 3, familie: 'fehler',
+    id: 'zts7', karte: 'schrauben', stufe: 3, familie: 'fehler',
     title: 'Vier Fehler in der Schraubenverbindung',
     varianten: [
       { set: 'A', d: 20, kern: 17, kh: 12.5, e: 34, dh: 22, ds: 37, h: 3, p: 22, l: 50, b: 32, t: 43, c: 5, x2: 82 },
@@ -341,7 +341,7 @@ const AUFGABEN_: Task[] = [
   }),
   // Referenz: Tabellenbuch «Verbindung mit Senkschraube», S. 236 Form F
   zeichenAufgabe<Senk>({
-    id: 'zs8', karte: 'schrauben', stufe: 2, familie: 'bild',
+    id: 'zts8', karte: 'schrauben', stufe: 2, familie: 'bild',
     title: 'Senkschraube: Senkung und Kopf ergänzen',
     varianten: [
       { d: 20, kern: 17, dk: 36, rand: 2, d2: 40, dh: 22, p1: 24, p2: 32, l: 50 },
