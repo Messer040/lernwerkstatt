@@ -9,7 +9,7 @@ import * as B from './bilder';
 import * as A from './bilder-abwechslung';
 
 const tab = (kopf: string[], zeilen: string[][]) =>
-  `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  `<table class="tabelle"><tr>${kopf.map((k) => `<th style="white-space:normal">${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td style="white-space:normal">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const z1 = (x: number) => fmt(x, 1);
 
 // ---------- gt53: grösste Blechdicke zum vorhandenen Werkzeug (Tabelle rückwärts) ----------
@@ -50,7 +50,7 @@ const GT53: Task = task<P53>({
     'Die gesuchte Dicke ist die obere Grenze («bis») im Kopf dieser Spalte.',
   ],
   loesung: (p) => [
-    `Bedingung ohne Zahlen: ${eq('r Werkzeug ≥ r min (Werkstoff, Dicke, Walzrichtung)')}`,
+    `Formel ohne Zahlen: ${eq('r Werkzeug ≥ r min (Werkstoff, Dicke, Walzrichtung)')}`,
     `a) S235JR quer: ${eq(`r min ≤ ${p.r} mm bis zur Spalte «bis ${z1(sMax(R_MIN.S235.quer, p.r))}» → ${l(`<b>s max = ${z1(sMax(R_MIN.S235.quer, p.r))} mm</b>`)}`)}`,
     `b) S235JR längs: ${eq(l(`<b>s max = ${z1(sMax(R_MIN.S235.laengs, p.r))} mm</b>`))} Längs reisst das Blech leichter.`,
     `c) S355JR quer: ${eq(l(`<b>s max = ${z1(sMax(R_MIN.S355.quer, p.r))} mm</b>`))} Fester Stahl lässt sich weniger strecken.`,
@@ -64,10 +64,10 @@ type P54 = { L: number; B: number; f: number; w: number; a: number; o: number[][
 const GT54: Task = task<P54>({
   id: 'gt54', karte: 'guss', stufe: 2, familie: 'fehler', src: 'eigene Aufgabe (Regeln: Fachkunde, gussgerecht gestalten)', title: 'Lagerbock aus Gusseisen umgestalten',
   gen: erst<P54>({ L: 200, B: 120, f: 45, w: 12, a: 30, o: ord(4, 4, 4) }, () => ({ L: pick([180, 200, 220, 240]), B: pick([100, 120, 140]), f: pick([40, 45, 50]), w: pick([10, 12]), a: pick([25, 30, 35]), o: ord(4, 4, 4) })),
-  text: (p) => `Ein Lehrling hat einen Lagerbock aus Gusseisen entworfen. Der Fuss ist ein voller Block: ${p.L} mm × ${p.B} mm, ${p.f} mm dick. In der Mitte steht eine ${p.w} mm dünne Wand senkrecht nach oben. Ihre Seitenflächen sind genau parallel. Die Innenecken zwischen Fuss und Wand sind scharf. Die ganze Unterseite wird gefräst. Das Modell wird nach oben aus dem Sand gehoben. Mach zuerst eine Skizze vom Entwurf im Schnitt. Zeichne daneben deine Verbesserung.`,
+  text: (p) => `Ein Lehrling hat einen Lagerbock aus Gusseisen entworfen. Der Fuss ist ein voller Block: ${p.L} mm × ${p.B} mm, ${p.f} mm dick. In der Mitte steht eine ${p.w} mm dünne Wand senkrecht nach oben. Ihre Seitenflächen sind genau parallel. Die Innenecken zwischen Fuss und Wand sind scharf. Die ganze Unterseite wird gefräst. Geformt wird kopfüber: Die Wand zeigt im Sand nach unten. Das Modell wird am Fuss nach oben aus dem Sand gehoben. Mach zuerst eine Skizze vom Entwurf im Schnitt. Zeichne daneben deine Verbesserung.`,
   asks: (p) => [
     W('a) Wo entsteht am ehesten ein Lunker?', p.o[0], 'im Fuss unter der Wand', [
-      ['oben am Ende der Wand', 'Die Wand ist dünn. Sie erstarrt zuerst und wird von unten noch mit Schmelze versorgt.'],
+      ['oben am Ende der Wand', 'Die Wand ist dünn. Sie erstarrt zuerst und bekommt dabei noch Schmelze aus dem dicken Fuss.'],
       ['aussen an den Ecken des Fusses', 'Aussenecken kühlen schnell ab. Der Hohlraum entsteht dort, wo es zuletzt flüssig ist.'],
       ['an der gefrästen Unterseite', 'Die Aussenhaut erstarrt früh. Der Lunker sitzt im Innern, wo am meisten Werkstoff ist.'],
     ]),
@@ -97,7 +97,7 @@ const GT54: Task = task<P54>({
     return [
       `Formel ohne Zahlen: ${eq('Ersparnis = (A alt − A neu) : A alt · 100 %')}`,
       `a) Der Fuss ist ${p.f} mm dick, die Wand ${p.w} mm. Unter der Wand ist am meisten Werkstoff beisammen: <b>Lunker im Fuss unter der Wand</b>. Besser: überall ähnliche Wanddicken.`,
-      'b) Parallele Flächen reissen den Sand mit. <b>Formschräge</b> in Aushebrichtung: oben dünner, unten dicker.',
+      'b) Parallele Flächen reissen den Sand mit. <b>Formschräge</b> in Aushebrichtung: Die Wand ist am Fuss dicker und wird zum Ende hin dünner.',
       'c) Innenecken <b>runden</b>: weniger Spannungen beim Abkühlen, keine Risse, besserer Kraftfluss.',
       `d) ${eq(`A alt = ${p.L} mm · ${p.B} mm = ${fmt(a0, 0)} mm²`)} ${eq(`A neu = 4 · (${p.a} mm)² = ${fmt(a1, 0)} mm²`)}`,
       eq(`(${fmt(a0, 0)} − ${fmt(a1, 0)}) mm² : ${fmt(a0, 0)} mm² · 100 % = <b>${z1(100 * (1 - a1 / a0))} %</b>`),

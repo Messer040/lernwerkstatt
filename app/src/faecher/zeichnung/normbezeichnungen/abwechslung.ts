@@ -7,16 +7,19 @@ import { pick, rng } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { ord, sauber, W } from '../../maschinen/hilfe';
 import { schraube } from './bilder';
+import { zylImGrundloch } from './bilder-abwechslung';
 import { feder } from './klausur-bilder';
-import { naechsteL, SK, z, type Gew } from './tabellen';
+import { naechsteL, SK, z, ZYL, type Gew } from './tabellen';
 
 const tab = (kopf: string[], zeilen: string[][]) =>
-  `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  `<table class="tabelle"><tr>${kopf.map((k) => `<th style="white-space:normal;padding:5px 4px;font-size:14px">${k}</th>`).join('')}</tr>${zeilen.map((r) => `<tr>${r.map((c) => `<td style="white-space:normal;padding:5px 4px;font-size:14px">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
 // ---------- nb28: Schraubenlänge aus der Mindesteinschraubtiefe ----------
 /** Mindesteinschraubtiefe l_e als Vielfaches von d, Regelgewinde, Festigkeitsklasse 8.8 (TB S. 220). */
 export const LE_88 = { guss: 1.5, stahl: 1.2, alu: 1.6 };
 const LE_NAME = { guss: 'Gusseisen', stahl: 'Baustahl mit R_m = 400 bis 600 N/mm²', alu: 'einer ausgehärteten Aluminiumlegierung' };
+/** Durchgangsloch, Reihe mittel (TB S. 220). */
+const DH = { 6: 6.6, 8: 9, 10: 11, 12: 13.5 };
 type P28 = { d: 6 | 8 | 10 | 12; t: number; w: keyof typeof LE_88; o: number[][] };
 export const laenge28 = (p: Pick<P28, 'd' | 't' | 'w'>) => { const le = LE_88[p.w] * p.d, min = p.t + le; return { le, min, l: naechsteL(min) }; };
 const NB28: Task = task<P28>({
@@ -68,7 +71,7 @@ const NB28: Task = task<P28>({
       'Das Gewindeloch muss tiefer sein als die Schraube, sonst sitzt sie auf dem Grund auf und klemmt nicht.',
     ];
   },
-  loesungsbild: (p) => schraube('zyl', { d: `M${p.d}`, l: `l = ${laenge28(p).l}` }),
+  loesungsbild: (p) => zylImGrundloch({ d: p.d, l: laenge28(p).l, t: p.t, dk: ZYL[p.d].dk, kh: ZYL[p.d].k, dh: DH[p.d] }),
 });
 
 // ---------- nb29: Wareneingang, Etikett gegen Messung ----------
@@ -87,7 +90,7 @@ const NB29: Task = task<P29>({
     const s = pick(SAETZE), x = rng(0, 3, 1), q = s[x];
     return { s, x, ist: Math.random() < 0.5 ? { d: groesser(q.d), l: q.l } : { d: q.d, l: q.l - 5 }, o: ord(4) };
   }),
-  text: (p) => `Vier Säcke mit Sechskantschrauben sind angekommen. Du misst aus jedem Sack eine Schraube mit dem Messschieber. L ist die Gesamtlänge über alles, also mit Kopf.${tab(['Sack', 'Etikett', 'Gewinde-⌀ in mm', 'SW in mm', 'L in mm'], p.s.map((q, i) => { const m = i === p.x ? p.ist : q; return [`${i + 1}`, `ISO 4017-M${q.d}×${q.l}-8.8`, `${m.d}`, z(SK[m.d].s), z(gesamt(m))]; }))}Nicht gegeben: Schlüsselweite und Kopfhöhe. Such sie im Normen-Auszug in der Tabelle der Kopfmasse (Spalten s und k). Annahme: Die Messwerte sind auf das Nennmass gerundet.`,
+  text: (p) => `Vier Säcke mit Sechskantschrauben sind angekommen. Du misst aus jedem Sack eine Schraube mit dem Messschieber. L ist die Gesamtlänge über alles, also mit Kopf.${tab(['Sack', 'Etikett', 'Gewinde-⌀ in mm', 'SW in mm', 'L in mm'], p.s.map((q, i) => { const m = i === p.x ? p.ist : q; return [`${i + 1}`, `<span style="white-space:nowrap">ISO 4017-<br>M${q.d}×${q.l}-8.8</span>`, `${m.d}`, z(SK[m.d].s), z(gesamt(m))]; }))}Nicht gegeben: Schlüsselweite und Kopfhöhe. Such sie im Normen-Auszug in der Tabelle der Kopfmasse (Spalten s und k). Annahme: Die Messwerte sind auf das Nennmass gerundet.`,
   asks: (p) => {
     const q = p.s[p.x], n = (s: Sack) => `ISO 4017-M${s.d}×${s.l}-8.8`, i = p.ist;
     const f = i.d !== q.d

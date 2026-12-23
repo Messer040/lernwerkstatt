@@ -11,21 +11,21 @@ import * as A from './bilder-abwechslung';
 import { fsBereich, fsBez, fsZu, fz, raendelD } from './tabellen';
 
 const tab = (kopf: string[], zeilen: string[][]) =>
-  `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  `<table class="tabelle"><tr>${kopf.map((k) => `<th style="white-space:normal">${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td style="white-space:normal">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
 // ---------- we45: Freistich am Lagersitz, alles aus dem Text ----------
 type P45 = { d: number; L: number; o: number[][] };
 const WE45: Task = task<P45>({
   id: 'we45', karte: 'freistich', stufe: 2, familie: 'kette', src: 'NA Tab. 226/1, TB S. 93', title: 'Lagerzapfen: Wie viel Sitz bleibt übrig?',
   gen: erst<P45>({ d: 35, L: 28, o: ord(4) }, () => ({ d: pick([15, 17, 25, 30, 40, 50, 60, 85, 90]), L: rng(24, 40, 2), o: ord(4) })),
-  text: (p) => `Ein Wellenzapfen hat ⌀${p.d} mm und ist ${p.L} mm lang. Rechts folgt eine grössere Schulter. Nur die Zylinderfläche des Zapfens wird geschliffen, die Planfläche der Schulter nicht. Damit die Schleifscheibe auslaufen kann, kommt ein Freistich nach DIN 509 in die Ecke. Übliche Beanspruchung, Radius aus der Reihe 1. Nicht gegeben: die Masse des Freistichs. Such im Normen-Auszug oder Tabellenbuch die Tabelle «Freistiche». Mach zuerst eine Skizze der Ecke, stark vergrössert.`,
+  text: (p) => `Ein Wellenzapfen hat ⌀${p.d} mm und ist ${p.L} mm lang. Rechts folgt eine grössere Schulter. Nur die Zylinderfläche des Zapfens wird geschliffen, die Planfläche der Schulter nicht. Damit die Schleifscheibe auslaufen kann, kommt ein Freistich nach ISO 18388 in die Ecke (im Tabellenbuch noch: DIN 509). Übliche Beanspruchung, Radius aus der Reihe 1. Nicht gegeben: die Masse des Freistichs. Such im Normen-Auszug oder Tabellenbuch die Tabelle «Freistiche». Mach zuerst eine Skizze der Ecke, stark vergrössert.`,
   asks: (p) => {
     const x = fsZu(p.d, false)[0], y = fsZu(p.d > 18 && p.d <= 80 ? 10 : 40, false)[0];
     return [
       W('a) Richtige Bezeichnung', p.o[0], fsBez('E', x), [
         [fsBez('F', x), 'Form F braucht es, wenn auch die Planfläche bearbeitet wird. Hier ist es nur der Zylinder.'],
         [fsBez('E', y), `Dieser Freistich gehört zu ⌀ ${fsBereich(y.ueblich!)}.`],
-        [`Freistich DIN 509-E ${fz(x.t1)} × ${fz(x.r)}`, 'Reihenfolge vertauscht: zuerst der Radius r, dann die Einstichtiefe t₁.'],
+        [`Freistich ISO 18388-E ${fz(x.t1)} × ${fz(x.r)}`, 'Reihenfolge vertauscht: zuerst der Radius r, dann die Einstichtiefe t₁.'],
       ]),
       { k: 'b) Breite f des Freistichs', unit: 'mm', v: x.f, exakt: true, d: 1 },
       { k: 'c) Länge der geschliffenen Fläche, die übrig bleibt', unit: 'mm', v: p.L - x.f, exakt: true, d: 1 },
@@ -65,13 +65,15 @@ const WE45: Task = task<P45>({
 type P46 = { typ: 'A' | 'B'; m: { p: number; d1: number }[]; x: number; dn: number; pn: number; o: number[][] };
 const vor = (p: P46, i: number) => raendelD(p.typ, p.m[i].d1, p.m[i].p);
 const ist = (p: P46, i: number) => +(p.m[i].d1 - (i === p.x ? 0.3 * p.m[i].p : 0)).toFixed(2);
+/** Typ B braucht drei Stellen, sonst verfälscht das Runden den Faktor 0,67. */
+const st = (p: P46) => (p.typ === 'B' ? 3 : 2);
 const WE46: Task = task<P46>({
   id: 'we46', karte: 'raendel', stufe: 3, familie: 'fehler', src: 'NA S. 223', title: 'Rändelversuch: Welcher Typ, welches Muster?',
   gen: erst<P46>({ typ: 'A', m: [{ p: 1, d1: 20 }, { p: 0.8, d1: 16 }, { p: 1.6, d1: 40 }, { p: 1.2, d1: 32 }], x: 2, dn: 25, pn: 1, o: ord(2) }, () => {
     const ps = [[1, 0.8, 1.6, 1.2], [0.8, 1.2, 1, 1.6], [1.6, 1, 1.2, 0.8]][rng(0, 2, 1)];
     return { typ: pick(['A', 'B'] as const), m: ps.map((q) => ({ p: q, d1: pick([16, 18, 20, 25, 30, 32, 40]) })), x: rng(1, 3, 1), dn: pick([22, 28, 35, 45]), pn: pick([0.8, 1, 1.2]), o: ord(2) };
   }),
-  text: (p) => `In der Lehrwerkstatt wurden vier Griffe gerändelt, alle mit dem gleichen Rändeltyp nach ISO 13444. Beim Rändeln verdrängt das Werkzeug Werkstoff, der Durchmesser wächst. Gemessen wurde:${tab(['Muster', 'Teilung p in mm', '⌀ d vorher in mm', '⌀ d₁ nachher in mm'], p.m.map((m, i) => [`${i + 1}`, fz(m.p), fmt(vor(p, i), 2), fmt(ist(p, i), 2)]))}Bei einem Muster war der Druck zu klein. Dort ist der Durchmesser weniger gewachsen als bei den anderen. Rechne für jedes Muster den Faktor k = (d₁ − d) : p.`,
+  text: (p) => `In der Lehrwerkstatt wurden vier Griffe gerändelt, alle mit dem gleichen Rändeltyp nach ISO 13444. Beim Rändeln verdrängt das Werkzeug Werkstoff, der Durchmesser wächst. Gemessen wurde:${tab(['Muster', 'Teilung p in mm', '⌀ d vorher in mm', '⌀ d₁ nachher in mm'], p.m.map((m, i) => [`${i + 1}`, fz(m.p), fmt(vor(p, i), st(p)), fmt(ist(p, i), st(p))]))}Bei einem Muster war der Druck zu klein. Dort ist der Durchmesser weniger gewachsen als bei den anderen. Rechne für jedes Muster den Faktor k = (d₁ − d) : p.`,
   asks: (p) => {
     const k = p.typ === 'A' ? 0.5 : 0.67;
     return [
@@ -101,7 +103,7 @@ const WE46: Task = task<P46>({
     const k = p.typ === 'A' ? 0.5 : 0.67;
     return [
       `Formel ohne Zahlen: ${eq('k = (d₁ − d) : p')} und ${eq('d = d₁ − k · p')}`,
-      ...p.m.map((m, i) => `Muster ${i + 1}: ${eq(`(${fmt(ist(p, i), 2)} − ${fmt(vor(p, i), 2)}) mm : ${fz(m.p)} mm = ${fmt((ist(p, i) - vor(p, i)) / m.p, 2)}`)}`),
+      ...p.m.map((m, i) => `Muster ${i + 1}: ${eq(`(${fmt(ist(p, i), st(p))} − ${fmt(vor(p, i), st(p))}) mm : ${fz(m.p)} mm = ${fmt((ist(p, i) - vor(p, i)) / m.p, 2)}`)}`),
       `a) <b>k = ${fz(k)}</b> → b) <b>Typ ${p.typ}</b>`,
       `c) <b>Muster ${p.x + 1}</b> hat einen kleineren Faktor: Das Rändel ist zu flach.`,
       `d) ${eq(`d = ${p.dn} mm − ${fz(k)} · ${fz(p.pn)} mm = ${l(`<b>${fmt(raendelD(p.typ, p.dn, p.pn), 2)} mm</b>`)}`)}`,
@@ -120,7 +122,7 @@ type P47 = { h: number; o: number[][] };
 const WE47: Task = task<P47>({
   id: 'we47', karte: 'neigung', stufe: 3, familie: 'kette', src: 'TB S. 157 (U-Stahl), NA S. 221 (Neigung)', title: 'Schraube am schrägen Flansch',
   gen: erst<P47>({ h: 100, o: ord(4) }, () => ({ h: pick([80, 100, 120, 160, 200]), o: ord(4) })),
-  text: (p) => `Du verschraubst einen Halter mit dem Flansch eines warmgewalzten U-Stahls DIN 1026-1, Kurzname U ${p.h}. Die Innenfläche des Flansches ist 8 % geneigt. Aussen ist der Flansch eben. Zum Steg hin wird der Flansch dicker. Nicht gegeben: Flanschbreite b, Stegdicke s und Flanschdicke t. Such im Tabellenbuch «U-Profilstahl, warmgewalzt». Achtung: t gilt in der Mitte, bei b/2. Rundungen weglassen. Mach zuerst eine Skizze vom Flansch im Schnitt und trage b/2 und t ein.`,
+  text: (p) => `Du verschraubst einen Halter mit dem Flansch eines warmgewalzten U-Stahls DIN 1026-1, Kurzname U ${p.h}. Die Innenfläche des Flansches ist 8 % geneigt. Aussen ist der Flansch eben. Zum Steg hin wird der Flansch dicker. Nicht gegeben: Flanschbreite b, Stegdicke s und Flanschdicke t. Such im Tabellenbuch «U-Stahl, warmgewalzt». Achtung: t gilt in der Mitte, bei b/2. Rundungen weglassen. Mach zuerst eine Skizze vom Flansch im Schnitt und trage b/2 und t ein.`,
   asks: (p) => {
     const u = uMasse(p.h);
     return [

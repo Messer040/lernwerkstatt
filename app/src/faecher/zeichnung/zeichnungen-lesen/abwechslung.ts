@@ -9,7 +9,7 @@ import { allgemein, allgemeinBereich, ausgleich, grenzmasse } from './daten';
 import { uBlech, welleSteigend } from './bilder-abwechslung';
 
 const tab = (kopf: string[], zeilen: string[][]) =>
-  `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  `<table class="tabelle"><tr>${kopf.map((k) => `<th style="white-space:normal">${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td style="white-space:normal">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const f3 = (x: number) => x.toFixed(3).replace('.', ',');
 
 // ---------- zl12: Welle mit steigenden Massen aus dem Text ----------
@@ -97,7 +97,7 @@ type P6 = { a: number; b: number; c: number; s: number; r: number; r2: number; o
 export const zuschnitt = (p: Pick<P6, 'a' | 'b' | 'c' | 's'>, r: number) => +(p.a + p.b + p.c - 2 * ausgleich(r, p.s)).toFixed(1);
 const ZB6: Task = task<P6>({
   id: 'zb6', karte: 'blech', stufe: 3, familie: 'waswaere', src: 'nach TB S. 386–387 (gestreckte Länge, Ausgleichswerte)', title: 'U-Profil: Blech richtig zuschneiden',
-  gen: erst<P6>({ a: 40, b: 60, c: 30, s: 2, r: 2.5, r2: 4, o: ord(3) }, () => { const [s, r, r2] = pick([[1.5, 2.5, 4], [2, 2.5, 4], [2.5, 2.5, 4], [3, 4, 6], [3.5, 4, 6]]); return { a: rng(35, 50, 5), b: rng(50, 80, 5), c: rng(25, 34, 1), s, r, r2, o: ord(3) }; }),
+  gen: erst<P6>({ a: 40, b: 60, c: 30, s: 2, r: 2.5, r2: 4, o: ord(3) }, () => { const [s, r, r2] = pick([[1.5, 2.5, 4], [2, 2.5, 4], [2.5, 2.5, 4], [3, 4, 6]]); return { a: rng(35, 50, 5), b: rng(50, 80, 5), c: rng(25, 34, 1), s, r, r2, o: ord(3) }; }),
   text: (p) => `Ein Kabelkanal ist ein U-Profil aus Stahlblech, ${fmt(p.s, 1)} mm dick. Der linke Schenkel ist aussen ${p.a} mm hoch, der rechte ${p.c} mm. Unten ist das Profil aussen ${p.b} mm breit. Beide Ecken sind 90°, der innere Biegeradius ist ${fmt(p.r, 1)} mm. Nicht gegeben: der Ausgleichswert v. Such im Tabellenbuch «Ausgleichswerte v für Biegewinkel 90°». Mach zuerst eine Skizze vom Querschnitt mit allen Massen.`,
   asks: (p) => [
     { k: 'a) v pro Biegestelle', unit: 'mm', v: ausgleich(p.r, p.s), exakt: true, d: 1 },

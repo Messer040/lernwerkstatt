@@ -25,7 +25,7 @@ const soll: [string, string, (number | string)[]][] = [
   ['konstruktionsmethodik', 'km46', [4, 72, 36, 30, 'Er ist eine Anforderung, keine Teilfunktion']],
   ['konstruktionsmethodik', 'km47', [0.7765, 0.75, 2, 'Lösung D', 60]],
   ['konstruktionsmethodik', 'km48', [3, 1.4715, 2, 'Entwurf C', 'in keine der beiden Listen']],
-  ['werkstueckelemente', 'we45', ['Freistich DIN 509-E 0,8 × 0,3', 2.5, 25.5, 34.4]], // NA Tab. 226/1, TB S. 93
+  ['werkstueckelemente', 'we45', ['Freistich ISO 18388-E 0,8 × 0,3', 2.5, 25.5, 34.4]], // NA 2022 S. 68 und 525 (Schreibweise), TB S. 93
   ['werkstueckelemente', 'we46', [0.5, 'Typ A, achsparallele Riefen', 3, 24.5]],
   ['werkstueckelemente', 'we47', [8.5, 6.5, 10.02, 'eine keilförmige Scheibe mit 8 %']], // TB S. 157
   ['werkstueckelemente', 'we48', [24, 27.713, 3, 'Die Ecken würden rund bleiben']], // TB S. 23: SW 24 → 27,71

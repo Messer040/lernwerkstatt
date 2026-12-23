@@ -9,7 +9,7 @@ import * as B from './bilder';
 
 const TD = (s: string) => `TopDesign Kap. 13, S. ${s}`;
 const tab = (kopf: string[], zeilen: string[][]) =>
-  `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  `<table class="tabelle"><tr>${kopf.map((k) => `<th style="white-space:normal;padding:5px 4px;font-size:14px">${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td style="white-space:normal;padding:5px 4px;font-size:14px">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const z2 = (x: number) => x.toFixed(2).replace('.', ',');
 const z3 = (x: number) => x.toFixed(3).replace('.', ',');
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
@@ -183,7 +183,7 @@ const KM48: Task = task<P48>({
     const [x, y, w] = p.d, kN = (kg: number) => fmt((kg * 9.81) / 1000, 2);
     // 0 = beste (alle Muss, 1 Wunsch), 1 = alle Muss, kein Wunsch, 2 = Tragkraft zu klein, sonst alles gut, 3 = zu breit
     const v = [[kN(p.m + 10 * x), `${p.mm - 1}`, `${(p.b - 20) / 10}`, `${p.pr - 20 * y}`, 'grau'], [kN(p.m + 20 + 10 * x), `${p.mm}`, `${(p.b - 10) / 10}`, `${p.pr + 20 * w}`, 'grau'], [kN(p.m - 10), `${p.mm - 2}`, `${(p.b - 30) / 10}`, `${p.pr - 40 * y}`, 'blau'], [kN(p.m + 30), `${p.mm - 1}`, `${(p.b + 10 * w) / 10}`, `${p.pr - 30}`, 'blau']];
-    return `Eine Kundin schreibt: «Wir brauchen eine Montageplattform. Sie muss eine Person mit Werkzeug tragen, zusammen ${p.m} kg. Eine Person hebt sie allein ins Auto, darum darf sie höchstens ${p.mm} kg wiegen. Sie muss durch unsere Türe passen, lichte Breite ${p.b} mm. Schön wäre ein Preis unter ${p.pr} Franken. Blau würde uns gefallen. Unsere Firma hat 35 Mitarbeitende.» Vier Entwürfe liegen vor:${tab(['Entwurf', 'Tragkraft in kN', 'Masse in kg', 'Breite in cm', 'Preis in Fr.', 'Farbe'], p.o.map((i, n) => ['ABCD'[n], ...v[i]]))}Rechne mit g = 9,81 m/s².`;
+    return `Eine Kundin schreibt: «Wir brauchen eine Montageplattform. Sie muss eine Person mit Werkzeug tragen, zusammen ${p.m} kg. Eine Person hebt sie allein ins Auto, darum darf sie höchstens ${p.mm} kg wiegen. Sie muss durch unsere Türe passen, lichte Breite ${p.b} mm. Schön wäre ein Preis unter ${p.pr} Franken. Blau würde uns gefallen. Unsere Firma hat 35 Mitarbeitende.» Vier Entwürfe liegen vor:${tab(['Entwurf', 'Trag­kraft in kN', 'Masse in kg', 'Breite in cm', 'Preis in Fr.', 'Farbe'], p.o.map((i, n) => ['ABCD'[n], ...v[i]]))}Rechne mit g = 9,81 m/s².`;
   },
   asks: (p) => {
     const best = p.o.indexOf(0), F = 'ABCD', falsch = [0, 1, 2, 3].filter((n) => n !== best);

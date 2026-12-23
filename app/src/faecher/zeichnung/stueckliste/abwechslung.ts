@@ -8,7 +8,7 @@ import { ord, sauber, W } from '../../maschinen/hilfe';
 import { stueckliste } from './bilder';
 
 const tab = (kopf: string[], zeilen: string[][]) =>
-  `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  `<table class="tabelle"><tr>${kopf.map((k) => `<th style="white-space:normal;padding:5px 2px;font-size:14px">${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td style="white-space:normal;padding:5px 2px;font-size:14px">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const kg = (x: number) => fmt(x, 2);
 
 // ---------- sl17: Stückliste aus der Beschreibung ----------
@@ -80,8 +80,8 @@ const SL18: Task = task<P18>({
   text: (p) => {
     const m = massen18(p); m[p.x] = falsch18(p);
     const d = (q: number[]) => q.join(' × ');
-    return `In dieser Stückliste ist die Masse pro Stück eingetragen. Eine Masse ist falsch. Alle Teile sind voll, ohne Bohrungen.${tab(['Pos.', 'Stk.', 'Benennung', 'Werkstoff', 'Abmessung in mm', 'Masse in kg pro Stück'], [
-      ['1', '1', 'Grundplatte', 'S235JR', d(p.a), kg(m[0])], ['2', `${p.n}`, 'Halter', 'Aluminium', d(p.b), kg(m[1])], ['3', '1', 'Achse', 'E295', `⌀${p.w[0]} × ${p.w[1]}`, kg(m[2])], ['4', '1', 'Gegengewicht', 'EN-GJL-200', d(p.g), kg(m[3])]])}Nicht gegeben: die Dichten. Such im Tabellenbuch «Stoffwerte von festen Stoffen»: Stahl unlegiert, Aluminium, Gusseisen. Schätze zuerst, welche Zeile nicht stimmen kann. Rechne dann nach.`;
+    return `In dieser Stückliste ist die Masse pro Stück eingetragen. Eine Masse ist falsch. Alle Teile sind voll, ohne Bohrungen.${tab(['Pos.', 'Stk.', 'Be­nennung', 'Werk­stoff', 'Ab­messung in mm', 'Masse in kg pro Stück'], [
+      ['1', '1', 'Grund­platte', 'S235JR', d(p.a), kg(m[0])], ['2', `${p.n}`, 'Halter', 'Alu­minium', d(p.b), kg(m[1])], ['3', '1', 'Achse', 'E295', `⌀${p.w[0]} × ${p.w[1]}`, kg(m[2])], ['4', '1', 'Gegen­gewicht', 'EN-GJL-200', d(p.g), kg(m[3])]])}Nicht gegeben: die Dichten. Such im Tabellenbuch «Stoffwerte von festen Stoffen»: Stahl unlegiert, Aluminium, Gusseisen. Schätze zuerst, welche Zeile nicht stimmen kann. Rechne dann nach.`;
   },
   asks: (p) => { const m = massen18(p); return [
     { k: 'a) Dichte von Aluminium', unit: 'kg/dm³', v: RHO.alu, exakt: true, d: 1 },
@@ -118,9 +118,9 @@ type P19 = { n: number; mf: 0 | 1; wf: 0 | 1; o: number[][] };
 const SL19: Task = task<P19>({
   id: 'sl19', karte: 'norm', stufe: 2, familie: 'fehler', src: 'nach TB S. 67 (Stückliste) und S. 138 (Auswahl von Baustählen)', title: 'Zwei Fehler vor der Bestellung finden',
   gen: erst<P19>({ n: 6, mf: 0, wf: 0, o: ord(4) }, () => ({ n: pick([4, 6, 8]), mf: pick([0, 1] as const), wf: pick([0, 1] as const), o: ord(4) })),
-  text: (p) => `Aus dem Auftrag: Der Rahmen wird aus Stahlprofilen zusammengeschweisst. Die Welle wird nach dem Drehen vergütet. Das Gehäuse hat vorn und hinten je einen Deckel. Jeder Deckel ist mit ${p.n} Zylinderschrauben befestigt und hat eine Dichtung. Der Konstrukteur hat diese Stückliste geschrieben:${tab(['Pos.', 'Stk.', 'Benennung', 'Werkstoff / Norm-Kurzbezeichnung'], [
+  text: (p) => `Aus dem Auftrag: Der Rahmen wird aus Stahlprofilen zusammengeschweisst. Die Welle wird nach dem Vordrehen vergütet. Das Gehäuse hat vorn und hinten je einen Deckel. Jeder Deckel ist mit ${p.n} Zylinderschrauben befestigt und hat eine Dichtung. Der Konstrukteur hat diese Stückliste geschrieben:${tab(['Pos.', 'Stk.', 'Be­nennung', 'Werkstoff / Norm-Kurz­bezeichnung'], [
     ['1', '1', 'Rahmen', p.wf === 0 ? '10S20' : 'S235JR'], ['2', '2', 'Deckel', 'S235JR'], ['3', '1', 'Welle', p.wf === 1 ? 'S235JR' : 'C45E'],
-    ['4', `${p.mf === 0 ? p.n : 2 * p.n}`, 'Zylinderschraube', 'ISO 4762-M6×16-8.8'], ['5', `${p.mf === 1 ? 1 : 2}`, 'Dichtung', 'NBR']])}Es gibt genau zwei Fehler: eine Stückzahl und ein Werkstoff. Vergleiche mit dem Auftrag. Zu den Stählen hilft im Tabellenbuch «Auswahl von Baustählen».`,
+    ['4', `${p.mf === 0 ? p.n : 2 * p.n}`, 'Zylinder­schraube', 'ISO 4762-M6×16-8.8'], ['5', `${p.mf === 1 ? 1 : 2}`, 'Dichtung', 'NBR']])}Es gibt genau zwei Fehler: eine Stückzahl und ein Werkstoff. Vergleiche mit dem Auftrag. Zu den Stählen hilft im Tabellenbuch «Auswahl von Baustählen».`,
   asks: (p) => [
     { k: 'a) Position mit falscher Stückzahl', unit: '', v: p.mf === 0 ? 4 : 5, exakt: true },
     { k: 'b) Richtige Stückzahl', unit: 'Stück', v: p.mf === 0 ? 2 * p.n : 2, exakt: true },

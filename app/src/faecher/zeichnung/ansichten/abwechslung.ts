@@ -12,7 +12,7 @@ import type { Drehteil } from './drehteil';
 import type { Koerper, Quader } from './koerper';
 
 const tab = (kopf: string[], zeilen: string[][]) =>
-  `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+  `<table class="tabelle"><tr>${kopf.map((k) => `<th style="white-space:normal;padding:5px 4px;font-size:14px">${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td style="white-space:normal;padding:5px 4px;font-size:14px">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const k1 = (x: number) => String(+x.toFixed(2)).replace('.', ',');
 
 // ---------- av37: Gabelstück aus dem Text in drei Ansichten ----------
@@ -112,9 +112,9 @@ const AV38: Task = task<P38>({
 // ---------- av39: Nötige Ansichten aus einer Tabelle ----------
 export type P39 = { w: number; f: number; seed: number[]; o: number[][] };
 type Merkmal = [string, string, string, string];
-const GRUND: Merkmal = ['Dicke von Fuss und Wand (L-Form)', 'Form sichtbar', 'nur Kante', 'nur Kante'];
-const FUSS: Merkmal[] = [['zwei Bohrungen ⌀9 im Fuss', 'gestrichelt', 'Form sichtbar', 'gestrichelt'], ['Ausklinkung an den zwei Fussecken', 'nur Kante', 'Form sichtbar', 'nur Kante']];
-const WAND: Merkmal[] = [['Bohrung ⌀14 in der Wand', 'gestrichelt', 'gestrichelt', 'Form sichtbar'], ['Ausklinkung an den zwei Wandecken', 'nur Kante', 'nur Kante', 'Form sichtbar']];
+const GRUND: Merkmal = ['Dicke von Fuss und Wand (L-Form)', 'Form sichtbar', 'nur Kante', 'ge­strichelt'];
+const FUSS: Merkmal[] = [['zwei Bohrungen ⌀9 im Fuss', 'ge­strichelt', 'Form sichtbar', 'ge­strichelt'], ['Aus­klinkung an den zwei Fussecken', 'nur Kante', 'Form sichtbar', 'ge­strichelt']];
+const WAND: Merkmal[] = [['Bohrung ⌀14 in der Wand', 'ge­strichelt', 'ge­strichelt', 'Form sichtbar'], ['Aus­klinkung an den zwei Wandecken', 'nur Kante', 'nur Kante', 'Form sichtbar']];
 /** Winkel: Fuss 60 × 44 × 10, Wand links 10 dick, 50 hoch. */
 export const winkel39 = (p: P39): Koerper => {
   const minus: Quader[] = [];
@@ -159,7 +159,8 @@ const AV39: Task = task<P39>({
   loesung: (p) => {
     const r = kombi39(p);
     return [
-      'Regel ohne Zahlen (Normen-Auszug, Auswahl der Ansichten): nur so viele Ansichten wie nötig, verdeckte Kanten vermeiden, nichts unnötig wiederholen.',
+      'Formel ohne Zahlen: Anzahl Ansichten = so viele Spalten, bis jede Zeile einmal «Form sichtbar» hat.',
+      'Regel (Normen-Auszug, Auswahl der Ansichten): nur so viele Ansichten wie nötig, verdeckte Kanten vermeiden, nichts unnötig wiederholen.',
       'Vorderansicht: nötig für die L-Form.',
       p.f ? 'Draufsicht: nötig für Bohrungen und Ausklinkung im Fuss.' : 'Draufsicht: zeigt keine neue Form, also weglassen.',
       p.w ? 'Seitenansicht: nötig für Bohrung und Ausklinkung in der Wand.' : 'Seitenansicht: zeigt keine neue Form, also weglassen.',
@@ -189,9 +190,9 @@ const AV40: Task = task<P40>({
       ['ein zweiter Kreis kommt dazu', 'Die untere Kante hat den gleichen Durchmesser. Sie liegt genau unter der oberen.'],
       ['der Kreis fällt ganz weg', 'Die Bohrung ist weiterhin da. Von oben sieht man ihre Kante.'],
     ]),
-    W('d) Mit welcher Darstellung vermeidest du alle Strichlinien?', p.o[2], 'Vorderansicht als Vollschnitt', [
+    W('d) Du zeichnest nur Vorderansicht und Draufsicht. Wie vermeidest du alle Strichlinien?', p.o[2], 'Vorderansicht als Vollschnitt', [
       ['Vorderansicht als halbe Ansicht', 'Eine halbe Ansicht zeigt nur die Hälfte. Die Bohrung bleibt darin verdeckt.'],
-      ['Seitenansicht von rechts statt links', 'Die Bohrung liegt innen. Sie ist von jeder Seite verdeckt.'],
+      ['Vorderansicht von hinten gesehen', 'Die Bohrung liegt innen. Sie ist von jeder Seite verdeckt.'],
       ['Draufsicht als Einzelheit vergrössert', 'Grösser heisst nicht sichtbar. Die Tiefe der Bohrung sieht man von oben nie.'],
     ]),
   ],
@@ -209,7 +210,7 @@ const AV40: Task = task<P40>({
     'a) Kreis von oben + verdeckte Kanten im Innern + Ende vor der Unterkante = <b>Quader mit Sackloch von oben</b>.',
     `b) ${eq(`${p.h} mm − ${p.tief} mm = ${l(`<b>${p.h - p.tief} mm</b>`)}`)}`,
     'c) Von oben sieht man nur die obere Kante. Die <b>Draufsicht bleibt gleich</b>. Darum reicht sie allein nie: Die Tiefe steht in einer anderen Ansicht.',
-    'd) Im <b>Vollschnitt</b> liegt die Bohrung offen. Ihre Kanten sind dann breite Volllinien, die Schnittfläche wird schraffiert.',
+    'd) Im <b>Vollschnitt</b> liegt die Bohrung offen. Ihre Kanten sind dann breite Volllinien, die Schnittfläche wird schraffiert. Die Seitenansicht zeigt dann nichts Neues und fällt weg.',
     'Hinweis: Der ebene Grund entsteht mit dem Fräser. Ein Spiralbohrer lässt eine kegelige Spitze stehen.',
   ],
   loesungsbild: (p) => dreiAnsichten(klotz40(p)),
