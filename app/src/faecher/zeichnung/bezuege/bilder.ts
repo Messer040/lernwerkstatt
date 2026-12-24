@@ -112,7 +112,7 @@ export function aufnahme321(o: { namen?: [string, string, string]; punkte?: bool
     const punkt = (q: [number, number, number], n: string) => {
       const [x, y] = iso(...q);
       s.append(el('circle', { cx: x, cy: y, r: 5, fill: C.M, stroke: '#fff', 'stroke-width': 1.2 }));
-      if (o.zahlen) txt(s, x + 7, y - 6, n, { 'font-size': 15, fill: C.M, 'font-weight': 600 });
+      if (o.zahlen) txt(s, x + 7, y - 6, n, { 'font-size': 17, fill: C.M, 'font-weight': 600, 'paint-order': 'stroke', stroke: '#eef2f7', 'stroke-width': 4 });
     };
     punkt([10, 8, 0], `${nA}1`); punkt([50, 8, 0], `${nA}2`); punkt([30, 34, 0], `${nA}3`);
     punkt([12, 0, 11], `${nB}1`); punkt([48, 0, 11], `${nB}2`);

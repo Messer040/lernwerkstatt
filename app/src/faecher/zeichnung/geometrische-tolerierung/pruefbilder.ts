@@ -134,20 +134,20 @@ export function geradheitDiagramm(w: number[], zone?: { a: number; b: number; f:
   const Y = (v: number) => yb - (v - lo) * sk;
   nz(d, 4, 8, 'Anzeige der Messuhr, überhöht gezeichnet');
   d.linie(x0 - 8, yb + 4, x0 + dx * (w.length - 1) + 8, yb + 4, 1);
-  w.forEach((v, i) => {
-    const x = x0 + dx * i;
-    d.s.append(el('line', { x1: x * E, y1: (yb + 4) * E, x2: x * E, y2: Y(v) * E, stroke: '#cfd6df', 'stroke-width': 1 }));
-    d.s.append(el('circle', { cx: x * E, cy: (yb + 10) * E, r: 13, fill: '#fff', stroke: C.L, 'stroke-width': 1.4 }));
-    txt(d.s, x * E, (yb + 10) * E + 6, String(i + 1), { 'text-anchor': 'middle', 'font-size': 18, fill: C.L });
-    d.s.append(el('circle', { cx: x * E, cy: Y(v) * E, r: 6, fill: C.L }));
-    txt(d.s, x * E, Y(v) * E - 12, hs(v), { 'text-anchor': 'middle', 'font-size': 17, fill: C.L });
-  });
   if (zone) {
     const xe = x0 + dx * (w.length - 1);
     for (const off of [0, zone.f]) {
       d.s.append(el('line', { x1: (x0 - 6) * E, y1: Y(zone.a - zone.b / dx * 6 + off) * E, x2: (xe + 6) * E, y2: Y(zone.a + zone.b * (w.length - 1) + zone.b / dx * 6 + off) * E, stroke: C.V, 'stroke-width': 2, 'stroke-dasharray': '8 5' }));
     }
   }
+  w.forEach((v, i) => {
+    const x = x0 + dx * i;
+    d.s.append(el('line', { x1: x * E, y1: (yb + 4) * E, x2: x * E, y2: Y(v) * E, stroke: '#cfd6df', 'stroke-width': 1 }));
+    d.s.append(el('circle', { cx: x * E, cy: (yb + 10) * E, r: 13, fill: '#fff', stroke: C.L, 'stroke-width': 1.4 }));
+    txt(d.s, x * E, (yb + 10) * E + 6, String(i + 1), { 'text-anchor': 'middle', 'font-size': 18, fill: C.L });
+    d.s.append(el('circle', { cx: x * E, cy: Y(v) * E, r: 6, fill: C.L }));
+    txt(d.s, x * E, Y(v) * E - 12, hs(v), { 'text-anchor': 'middle', 'font-size': 17, fill: C.L, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5 });
+  });
   return d.s;
 }
 
