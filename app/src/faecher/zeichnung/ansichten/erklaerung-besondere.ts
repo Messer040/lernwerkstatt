@@ -90,7 +90,7 @@ export const BESONDERE: SchrittMap = {
     const b: Bild = () => unterbrochen(p.L, p.d);
     return E([
       [`Die Welle ist ${p.L} mm lang. In der Mitte ist sie überall gleich. Dieses Stück zeigt nichts Neues.`, ganzeWelle(p.L)],
-      ['Darum schneidest du das Mittelstück in Gedanken heraus. Anfang und Ende rückst du eng zusammen.', ring(b, 320, 100, 26, 48)],
+      ['Darum schneidest du das Mittelstück in Gedanken heraus. Anfang und Ende rückst du eng zusammen.', ring(b, 320, 90, 26, 42)],
       ['a) Die Bruchstelle ist keine Kante am Teil. Du zeichnest sie als <b>schmale Freihandlinie</b>. Auch eine schmale Zickzacklinie ist erlaubt.', linien(['freihand', 'zickzack', '01.2', '02.1'], 'freihand')],
       [`b) Die Masslinie geht über die ganze Welle. ${p.L} ist <b>die wirkliche Länge der Welle</b>. Das weggelassene Stück zählt mit.`, hebe(b, String(p.L))],
       ['Falsch wäre die gezeichnete Länge. Eine Masszahl nennt immer das wirkliche Mass am Teil. Du misst nie auf dem Blatt nach.', hebe(b, String(p.L), `⌀${p.d}`)],
