@@ -136,7 +136,7 @@ export const GRUND: SchrittMap = {
       ['Welle und Lagerbuchse reiben aneinander. Gesucht ist der Werkstoff, der als Buchse <b>schadet</b>. Frage: Welches Teil soll sich abnützen?', z],
       ['Die Buchse ist billig und schnell ersetzt, die Welle ist teuer. Also soll die <b>Buchse</b> verschleissen. Darum muss sie weicher sein als die Welle.', ring(ring(z, 340, 114, 98, 13), 340, 216, 98, 13)],
       ['Geh die Werkstoffe durch. Bronze, Sintermetall, Kunststoff und Grauguss sind weicher als die Welle oder schmieren selbst ein wenig.', tafel('Als Buchse geeignet?', T, { x2: 300, haken: [true, true, true, true, null] })],
-      ['Es bleibt <b>Gehärteter Werkzeugstahl</b>. Er ist härter als die Welle und hat keine Notlaufeigenschaften. Er würde die Welle anfressen.', tafel('Als Buchse geeignet?', T, { x2: 300, haken: [true, true, true, true, false], mark: 4 })],
+      ['Es bleibt: <b>Gehärteter Werkzeugstahl</b>. Er ist härter als die Welle und hat keine Notlaufeigenschaften. Er würde die Welle anfressen.', tafel('Als Buchse geeignet?', T, { x2: 300, haken: [true, true, true, true, false], mark: 4 })],
       ['Grauguss wirkt auch hart. Er enthält aber Graphit. Der schmiert ein wenig, darum ist Grauguss für einfache Lager brauchbar.', tafel('Als Buchse geeignet?', T, { x2: 300, haken: [true, true, true, true, false], mark: 3 })],
     ]);
   },
@@ -146,7 +146,7 @@ export const GRUND: SchrittMap = {
     return E([
       ['Stell dir die Buchse im Betrieb vor: Die Welle gleitet darin, Stösse kommen, manchmal fehlt kurz das Öl. Was muss der Werkstoff aushalten?', buchse],
       ['a) Prüfe jede Eigenschaft: Hilft sie dem Lager oder schadet sie der Welle? Vier davon helfen.', tafel('Was hilft dem Gleitlager?', T, { x2: 290, haken: [true, true, true, true, null] })],
-      ['a) Nicht dazu gehört <b>Härter als die Welle</b>. Der Lagerwerkstoff ist weicher. So nützt sich das billige Lager ab, nicht die teure Welle.', tafel('Was hilft dem Gleitlager?', T, { x2: 290, haken: [true, true, true, true, false], mark: 4 })],
+      ['a) Nicht dazu gehört: <b>Härter als die Welle</b>. Der Lagerwerkstoff ist weicher. So nützt sich das billige Lager ab, nicht die teure Welle.', tafel('Was hilft dem Gleitlager?', T, { x2: 290, haken: [true, true, true, true, false], mark: 4 })],
       ['b) «Notlauf» meint die Schmierung. Fehlt kurz das Öl, berühren sich die Flächen. Ein schlechter Werkstoff schweisst sich dann an: Das Lager frisst.', () => N.reibung('fest')],
       ['b) Gute Notlaufeigenschaften heissen: <b>Läuft bei kurzem Ölmangel weiter, ohne zu fressen</b>.', mitZeilen(() => N.reibung('misch'), ['kurz zu wenig Öl: läuft weiter'], { resultat: true })],
       ['b) «Hält bei Überlast an» ist falsch. Ein Lager ist keine Sicherung. Und ein Lager, das anhält, hat schon gefressen.', marke(() => N.reibung('fest'), 590, 90, false)],

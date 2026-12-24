@@ -317,7 +317,7 @@ export const MW: SchrittMap = {
       ['Entscheidend ist eine einzige Frage: Woher kommt der <b>Druck</b> der Luft? Suche im Text den Hinweis.', tafel('Hinweis im Text', [[H[0]]], { mark: 0 })],
       [H[1], b],
       ['a) Übersetze die Wörter: Aero heisst Luft. Dynamisch heisst durch Bewegung. Statisch heisst auch im Stillstand.', tafel('Zwei Arten', T)],
-      [`a) Hier ist es ein <b>${st ? 'Aerostatisches' : 'Aerodynamisches'} Luftlager</b>.`, tafel('Zwei Arten', T, { mark: st })],
+      [`a) Die Antwort: <b>${st ? 'Aerostatisches' : 'Aerodynamisches'} Luftlager</b>.`, tafel('Zwei Arten', T, { mark: st })],
       [`b) Bei Öl heisst es hydro statt aero, der Rest bleibt gleich. Gleich arbeitet: <b>Die ${st ? 'hydrostatische' : 'hydrodynamische'} Schmierung</b>.`, tafel('Gleiches Prinzip', [['aerodynamisch', 'hydrodynamisch'], ['aerostatisch', 'hydrostatisch']], { mark: st, x2: 300 })],
       ['b) Die Ölnebelschmierung passt nicht: Sie bringt nur feine Tropfen in ein Wälzlager. Eine Welle tragen kann der Nebel nicht.', () => M.oelnebel()],
     ]);
