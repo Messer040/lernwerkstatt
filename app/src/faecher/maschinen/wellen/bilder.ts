@@ -267,7 +267,7 @@ export function gelenkwelleHub(o: { a: string; h1: string; h2: string; L1?: stri
   massH(s, g1.x, xa, 30, o.a, g1.y - 14, y1 - 14);
   massV(s, g1.y, y1, 560, o.h1, xa + 14);
   massV(s, g1.y, y2, 620, o.h2, xa + 14);
-  if (o.L1) txt(s, 250, 90, o.L1, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
+  if (o.L1) txt(s, 398, 100, o.L1, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
   if (o.L2) txt(s, 300, 205, o.L2, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
   notiz(s, 10, 285, 'Gelenk hinten: oben eingefedert, unten ausgefedert', { 'font-size': 18 });
   return gross(s, 18);
