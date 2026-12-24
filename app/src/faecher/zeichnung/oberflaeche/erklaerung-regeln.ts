@@ -132,7 +132,7 @@ export const REGELN: SchrittMap = {
   },
   ob18: (p) => {
     const a = antworten('ob18', p);
-    const ansichten = (zwei: boolean) => (s: S) => { absaetze(s, 100, [20, 84, 160], [20, 34]); s.append(el('circle', { cx: 222, cy: 100, r: 34, fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.6 })); achse(s, 178, 100, 266, 100); achse(s, 222, 54, 222, 146); sym(s, 98, 66, 'Ra 0,8', { k: 3 }); if (zwei) sym(s, 222, 66, 'Ra 0,8', { k: 2.2, fs: 18 }); };
+    const ansichten = (zwei: boolean) => (s: S) => { absaetze(s, 100, [20, 72, 142], [20, 34]); s.append(el('circle', { cx: 206, cy: 100, r: 34, fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.6 })); achse(s, 164, 100, 248, 100); achse(s, 206, 54, 206, 146); sym(s, 86, 66, 'Ra 0,8', { k: 3 }); if (zwei) sym(s, 206, 66, 'Ra 0,8', { k: 3 }); };
     return E([
       ['Denk an die Regeln für Masse. Ein Mass zeigt klar auf sein Element, steht nur einmal und ist von unten oder rechts lesbar. Symbole folgen den gleichen Regeln.', bild(190, 'Welle mit mehreren bearbeiteten Flächen', (s) => { absaetze(s, 100, [80, 220, 400, 540], [30, 56, 38]); massS(s, 70, 130, 46, '⌀20', 80); })],
       [`a) Masslinie und Toleranzrahmen gehören eindeutig zu einer Fläche. Dort darf das Symbol auch sitzen: ${a[0]}. Eine Mittellinie gehört zu keiner Fläche, darum nie dorthin.`, () => B.anMassUndRahmen('⌀20 H7', 'Ra 0,8', 'Ra 3,2')],

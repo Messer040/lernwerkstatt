@@ -116,7 +116,7 @@ export function lagerung(o: { nummern?: LPos[]; fehler?: LFehler | null; vereinf
   // Mittellinien: Wellenachse, Schmierbohrung, Kugeln
   mitte(s, X(-6), Y(0), X(188), Y(0));
   mitte(s, X(90), Y(24), X(90), Y(56));
-  txt(s, X(185), Y(15) + 22, '⌀30', { 'font-size': 20, fill: C.L, 'text-anchor': 'end' });
+  txt(s, X(176), Y(15) + 22, '⌀30', { 'font-size': 20, fill: C.L, 'text-anchor': 'end' });
 
   // Flächen mit Buchstaben (weisses Feld, damit die Schraffur den Buchstaben nicht kreuzt: NA Fig. 53/5)
   const FL: Record<LFlaeche, P> = { A: [60, 43], B: [118, 43], C: [21, 32], D: [74, 28.5] };

@@ -38,9 +38,9 @@ const poly = (s: S, pts: number[][], fill = '#fff', sw: number = K) =>
   s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': sw, 'stroke-linejoin': 'round' }));
 
 /** Durchmessermass quer durch die Ansicht: Masslinie bei x von y1 bis y2, Masszahl links, von rechts lesbar. */
-export function massD(s: S, x: number, y1: number, y2: number, t: string, farbe: string = C.L, fs: number = MASS.schrift) {
+export function massD(s: S, x: number, y1: number, y2: number, t: string, farbe: string = C.L, fs: number = MASS.schrift, dy = 0) {
   line(s, x, y1, x, y2, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-  const tx = x - MASS.zahlAbstand, my = (y1 + y2) / 2, b = t.length * fs * 0.52 + 6;
+  const tx = x - MASS.zahlAbstand, my = (y1 + y2) / 2 + dy, b = t.length * fs * 0.5 + 2;
   // Mittellinie hinter der Masszahl unterbrechen
   s.append(el('rect', { x: tx - 13, y: my - b / 2, width: 12, height: b, fill: '#fff' }));
   txt(s, tx, my, t, { 'text-anchor': 'middle', fill: farbe, 'font-size': fs, transform: `rotate(-90 ${tx} ${my})` });
@@ -131,8 +131,9 @@ export function welleAnsicht(o: { fehler?: WelleFehler | null; marken?: WelleMar
   // Durchmesser
   const kl = (i: number) => (o.fehler === 'klasse' && i === 3 ? 'K6' : A[i].kl);
   A.forEach((a, i) => {
-    const x = i === 0 ? nx2 + 12 : (a.x1 + a.x2) / 2 + (i === 2 ? 0 : 4);
-    massD(s, x, CY - a.r, CY + a.r, `⌀${a.d}${kl(i) ? ' ' + kl(i) : ''}`, C.L, 18);
+    const x = i === 0 ? nx2 + 19 : // rechts neben der Nut, Zahl unter dem Nutrand
+      (a.x1 + a.x2) / 2 + (i === 2 ? 0 : 4);
+    massD(s, x, CY - a.r, CY + a.r, `⌀${a.d}${kl(i) ? ' ' + kl(i) : ''}`, C.L, 18, i === 0 ? 6 : 0);
   });
   // Längen: Kette ohne das letzte Mass, dazu die Gesamtlänge
   if (!o.ohneLaengen) {
@@ -164,7 +165,7 @@ export function welleAnsicht(o: { fehler?: WelleFehler | null; marken?: WelleMar
     nut: [(nx1 + nx2) / 2 - 20, 62, (nx1 + nx2) / 2 - 20, CY - A[0].r + nt],
     zentrier: [24, 214, zl + 6, CY + 4],
     freistich: [A[3].x1 - 62, 250, A[3].x1 + 2, CY + A[3].r - 2],
-    lager: [A[1].x2 + 30, 44, A[1].x2 - 6, CY - A[1].r],
+    lager: [A[1].x2 + 2, 256, A[1].x2 - 6, CY + A[1].r],
     rundlauf: [40, 34, ind.x, ind.y + 14],
     bezug: [A[1].x1 - 22, 252, A[1].x1 + 24, CY + A[1].r + 34],
     fase: [E.x2 - 4, 236, E.x2 - 2, CY + E.r - 2],

@@ -262,9 +262,9 @@ const bohraustritt: Motiv = (z, gut, zeigen) => {
 const sackloch: Motiv = (z, gut, zeigen) => {
   H(z, 'M140,40 L560,40 L560,178 L140,178 Z');
   bohrung(z, 325, 40, 40, 130, gut);
-  ML(z, 325, 25, 325, 170);
+  ML(z, 325, 34, 325, 170);
   if (zeigen) {
-    hinweis(z, 625, 28, gut ? 'Spitze wie der Bohrer (118°)' : 'flacher Grund: Sonderwerkzeug', gut, ende);
+    hinweis(z, 625, 26, gut ? 'Spitze wie der Bohrer (118°)' : 'flacher Grund: Sonderwerkzeug', gut, ende);
     if (!gut) kreis(z, 325, 130, 22);
   }
 };
@@ -276,8 +276,8 @@ const sackgewinde: Motiv = (z, gut, zeigen) => {
   L(z, 298, 40, 298, yt); L(z, 352, 40, 352, yt);
   P(z, `M298,${yt} L352,${yt}`);
   P(z, `M305,40 L345,40 M305,${yb} L345,${yb}`); // Bohrungskante an der Öffnung und am Übergang zur Spitze (TB S. 74)
-  ML(z, 325, 25, 325, 175);
-  T(z, 150, 30, 'Innengewinde im Sackloch', grau());
+  ML(z, 325, 32, 325, 175);
+  T(z, 150, 27, 'Innengewinde im Sackloch', grau());
   if (zeigen) { hinweis(z, 625, 30, gut ? 'Bohrung tiefer' : 'Gewinde bis Grund', gut, ende); if (!gut) kreis(z, 325, 140, 22); }
 };
 const innenecke: Motiv = (z, gut, zeigen) => {
@@ -619,11 +619,11 @@ const kontakt: Motiv = (z, gut, zeigen) => {
   const y = gut ? 76 : 86;
   P(z, 'M318,180 L328,180 M372,180 L382,180'); // Bohrungskante unten im Restspalt neben dem Schaft (TB S. 74)
   W(z, `M296,${y} L296,${y - 30} L404,${y - 30} L404,${y} Z`); W(z, `M328,${y} L328,192 L372,192 L372,${y} Z`);
-  ML(z, 350, 24, 350, 202);
+  ML(z, 350, 38, 350, 202);
   T(z, 150, 70, 'Aluminium', grau()); T(z, 560, 70, 'Stahlschraube', grau(ende));
   if (zeigen) {
     if (gut) hinweis(z, 350, 30, 'Isolierhülse und Scheibe trennen', true, mitte);
-    else { kreis(z, 300, 90, 20); kreis(z, 400, 90, 20); hinweis(z, 350, 36, 'Alu wird aufgelöst', false, mitte); }
+    else { kreis(z, 300, 90, 20); kreis(z, 400, 90, 20); hinweis(z, 350, 30, 'Alu wird aufgelöst', false, mitte); }
   }
 };
 

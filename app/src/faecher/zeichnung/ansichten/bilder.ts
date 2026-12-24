@@ -225,7 +225,7 @@ export function dreiAnsichten(k: Koerper, o: { ohne?: { id: AnsichtId; idx: numb
     if (o.hervor?.id === id) {
       // Lösung: die fehlende Linie blau
       const l = a.linien[o.hervor.idx], X = (u: number) => x0 + p.x + (u - a.box.u0) * m, Y = (v: number) => y0 + p.y + (a.box.v1 - v) * m;
-      linie(s, l.art === 'sicht' ? '01.2' : '02.1', X(l.u1), Y(l.v1), X(l.u2), Y(l.v2), { ds: 1.6, farbe: BL });
+      linie(s, l.art === 'sicht' ? '01.2' : '02.1', X(l.u1), Y(l.v1), X(l.u2), Y(l.v2), { ds: l.art === 'sicht' ? 1.6 : 1.1, farbe: BL }); // verdeckt: gleiche Striche wie die übrigen
     }
     if (o.beschriften ?? true) buchstabe(s, x0 + p.x + g.w / 2, id === 'D' ? y0 + p.y + g.h + 26 : y0 + p.y - 10, id, 18);
   }

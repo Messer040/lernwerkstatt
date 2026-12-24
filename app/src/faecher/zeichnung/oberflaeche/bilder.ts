@@ -268,11 +268,11 @@ export function halter() {
   const poly = (p: number[][]) => s.append(el('polyline', { points: p.map(([a, b]) => `${X(a)},${Y(b)}`).join(' '), fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
   poly([[40, 20], [140, 20], [140, 70], [40, 70], [40, 20]]);
   poly([[40, 35], [22, 35], [22, 55], [40, 55]]);
-  s.append(el('line', { x1: X(12), y1: Y(45), x2: X(150), y2: Y(45), stroke: C.GRAU, 'stroke-dasharray': strichpunkt(X(150) - X(12)) }));
+  s.append(el('line', { x1: X(12), y1: Y(45), x2: X(143.5), y2: Y(45), stroke: C.GRAU, 'stroke-dasharray': strichpunkt(X(143.5) - X(12)) }));
   s.append(el('circle', { cx: X(105), cy: Y(45), r: 6 * k, fill: '#fff', stroke: C.INK, 'stroke-width': 2.6 }));
   s.append(el('line', { x1: X(105), y1: Y(36), x2: X(105), y2: Y(54), stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.abs(Y(54) - Y(36))) }));
   massS(s, Y(35), Y(55), X(10), '⌀20 h6', X(22));
-  massW(s, X(40), X(140), Y(84), '100', Y(70));
+  massW(s, X(40), X(140), Y(96), '100', Y(70));
   massS(s, Y(20), Y(70), X(152), '50', X(140));
   const nr = (x: number, y: number, n: number) => {
     s.append(el('circle', { cx: X(x), cy: Y(y), r: 13, fill: '#fff', stroke: C.L, 'stroke-width': 1.6 }));
@@ -282,7 +282,7 @@ export function halter() {
   symbol(s, X(62), Y(45), { ...so, art: 'spanend', ra: 'Ra 3,2' }); nr(52, 52, 2);
   symbol(s, X(105), Y(39), { ...so, art: 'spanend', ra: 'Ra 1,6' }); nr(94, 32, 3);
   symbol(s, X(66), Y(20), { ...so, art: 'spanlos' }); nr(57, 10, 4);
-  symbol(s, X(58), Y(70), { ...so, art: 'spanend', ra: 'Ra 3,2', dreh: 180 }); nr(66, 82, 5);
+  symbol(s, X(72), Y(70), { ...so, art: 'spanend', ra: 'Ra 3,2', dreh: 180 }); nr(82, 80, 5);
   symbol(s, X(92), Y(70), { ...so, art: 'spanend', ra: 'Ra 3,2' }); nr(82, 62, 6);
   txt(s, X(100), Y(112), 'Sammelangabe: Ra 3,2 ( Ra 0,8 )', { 'font-size': 16 });
   nr(92, 109, 7);
@@ -413,7 +413,10 @@ export function zapfenFehler() {
   hinweis(s, 290, y + 40, 256, y + 118, 120);
   sym(s, 140, y + 118, 'Ra 0,8'); nummer(s, 106, y + 100, 2);
   txt(s, 332, y - 88, abstand('Ra 6,3'), { 'font-size': 18 }); nummer(s, 412, y - 95, 3);
-  symbol(s, 500, y + 26, { art: 'spanend', ra: 'Ra 3,2', k: 3.4, fs: 16, w: 16, dreh: -90 }); nummer(s, 428, y + 28, 4);
+  symbol(s, 500, y + 26, { art: 'spanend', ra: 'Ra 3,2', k: 3.4, fs: 16, w: 16, dreh: -90 });
+  // Mittellinie hinter dem Wert unterbrochen
+  for (const [a, w] of Object.entries({ 'paint-order': 'stroke', stroke: FUELL, 'stroke-width': 5, 'stroke-linejoin': 'round' })) s.lastElementChild!.querySelector('text')!.setAttribute(a, String(w));
+  nummer(s, 428, y + 28, 4);
   hinweis(s, 445, y + 54, 475, y + 124, 540);
   sym(s, 496, y + 124, 'Ra 1,6'); nummer(s, 616, y + 94, 5);
   txt(s, 150, 384, 'Beim Schriftfeld:', { 'font-size': 17, fill: C.GRAU });

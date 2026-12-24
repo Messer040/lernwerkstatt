@@ -84,7 +84,7 @@ function profilFeld(s: S, x: number, y: number, w: number, hh: number, a: Profil
     const ext = 18;
     L(s, xL, y0 - f.h, xL - ext * Math.tan((f.aR * Math.PI) / 180), y0 - f.h - ext, N);
     L(s, xR + tl, y0 - f.h, xR + tl + ext * Math.tan((f.aL * Math.PI) / 180), y0 - f.h - ext, N);
-    txt(s, (xL + xR + tl) / 2, y0 - f.h - ext - 6, WINKEL_TEXT[a], { ...mittig, 'font-size': 18 });
+    txt(s, Math.min((xL + xR + tl) / 2, x + w - 6 - WINKEL_TEXT[a].length * 4.9), y0 - f.h - ext - 6, WINKEL_TEXT[a], { ...mittig, 'font-size': 18 });
   }
   return { y0, f };
 }

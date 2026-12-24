@@ -72,7 +72,7 @@ export function aussengewinde(o: { m?: string; b?: string; titel?: string } = {}
     // Nenndurchmesser am Gewinde bemassen, Masspfeile am Aussendurchmesser (breite Linie)
     const xm = 380;
     mass(s, xm, cy - ra, xm, cy + ra);
-    txt(s, xm - 7, cy, o.m, { ...blau, transform: `rotate(-90 ${xm - 7} ${cy})` });
+    txt(s, xm - 7, cy, o.m, { ...blau, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'stroke-linejoin': 'round', transform: `rotate(-90 ${xm - 7} ${cy})` });
   }
   return s;
 }
