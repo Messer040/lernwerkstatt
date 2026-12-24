@@ -100,7 +100,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
   ]); },
   wk7: (p) => { const L = p.i as number[]; return E([
     ['Unterstreiche in jeder Aufgabe das Tätigkeitswort. Es sagt, was die Welle besonders können muss.', () => B.szene('welle')],
-    ...L.map((i, n): Paar => [`${'abc'[n]}) Stichwort: ${BED[i][1]}. Das ist die <b>${BED[i][0]}</b>. ${BED[i][2]}`, BED[i][3]()]),
+    ...L.map((i, n): Paar => [`${'abc'[n]}) Stichwort: ${BED[i][1]}. Das ist die <b>${BED[i][0].replace('Biegsame', 'biegsame')}</b>. ${BED[i][2]}`, BED[i][3]()]),
     L.includes(0) || L.includes(1) ? ['Nicht verwechseln: Die Kurbelwelle bewegt sich mit den Kolben. Die Nockenwelle öffnet nur die Ventile.', L.includes(1) ? kurbeltrieb({ hub: true, dreh: true }) : nocken()]
       : ['Nicht verwechseln: Die Gelenkwelle knickt nur an ihren Gelenken und überträgt grosse Drehmomente. Die biegsame Welle biegt sich überall, aber nur für kleine.', ART.Gelenkwelle.b()],
   ]); },
@@ -123,9 +123,9 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
   ]); },
   wk10: () => { const b: Bild = () => B.kurbelwelle(); return E([
     ['Suche zuerst die Drehachse: die lange Strichpunktlinie unten. Teile darauf drehen am Ort. Teile daneben kreisen.', b],
-    ['a) Das Pleuel braucht einen Zapfen, der kreist. Sonst bewegt sich der Kolben nicht. Das ist <b>Nummer 3</b>, der Kurbelzapfen.', nr(feld(b, [178, 54, 128, 40]), 3)],
-    ['b) Im Gehäuselager darf nichts kreisen. Der Zapfen muss auf der Drehachse liegen: <b>Nummer 1</b>, der Kurbelwellenzapfen.', nr(feld(b, [26, 120, 138, 40]), 1)],
-    ['Nummer 2 ist die Wange. Sie verbindet nur die beiden Zapfen.', nr(feld(b, [154, 54, 34, 122]), 2)],
+    ['a) Das Pleuel braucht einen Zapfen, der kreist. Sonst bewegt sich der Kolben nicht. Das ist <b>Nummer 3</b>, der Kurbelzapfen.', nr(feld(b, [142, 54, 110, 40]), 3)],
+    ['b) Im Gehäuselager darf nichts kreisen. Der Zapfen muss auf der Drehachse liegen: <b>Nummer 1</b>, der Kurbelwellenzapfen.', nr(feld(b, [18, 120, 112, 40]), 1)],
+    ['Nummer 2 ist die Wange. Sie verbindet nur die beiden Zapfen.', nr(feld(b, [118, 54, 34, 122]), 2)],
     ['c) Im Motor drückt das Gas auf den Kolben. Der Kolben treibt die Welle: <b>Sie macht aus der Hubbewegung eine Drehbewegung.</b>', kurbeltrieb({ hub: true, dreh: true, zapfen: true })],
     ['Umgekehrt läuft es im Kolbenverdichter: Dort treibt ein Motor die Welle, und sie bewegt den Kolben.', kurbeltrieb({ hub: true, dreh: true })],
   ]); },

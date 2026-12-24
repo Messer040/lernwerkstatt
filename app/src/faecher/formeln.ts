@@ -501,6 +501,8 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   'maschinen/wellen': {
     w12: ['W = π · D³ : 32', 'W = π · (D⁴ − d⁴) : (32 · D)', 'Masse weniger = d² : D² · 100 %'],
     w20: ['Δl = α_l · l₁ · Δt'],
+    w22: [], // Ursachen nennen, keine Formel
+    w31: ['M_t = P : (2 · π · n)', 'W_p = π · d³ : 16', 'τ_t = M_t : W_p'],
   },
   'maschinen/lagerarten': {
     la14: ['d = Kennzahl · 5'],
