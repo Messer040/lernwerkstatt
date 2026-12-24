@@ -167,15 +167,15 @@ const F59: Task = task<P59>({
     const w = g59(p);
     return [
       `Formel ohne Zahlen: ${eq(`${f('F')} = p · π · ${l('d')}² : 4`)}, ${eq(`τ = ${f('F')} : (π · ${l('d')} · ${l('l')})`)}, ${eq('ν = τ_B : τ')}`,
-      `a) ${eq(`${p.p} bar = ${fmt(p.p / 10)} N/mm²`)}, ${eq(`${f('F')} = ${fmt(p.p / 10)} N/mm² · π · (${p.d} mm)² : 4 = ${f(`<b>${fmt(w.F, 0)} N</b>`)}`)}`,
-      `b) ${eq(`A = π · ${p.d} mm · ${p.lk} mm = <b>${fmt(w.A1, 0)} mm²</b>`)}`,
-      `c) ${eq(`τ = ${fmt(w.F, 0)} N : ${fmt(w.A1, 0)} mm² = <b>${fmt(w.t, 2)} N/mm²</b>`)}`,
+      `a) ${eq(`${p.p} bar = ${fmt(p.p / 10)} N/mm²`)}, ${eq(`${f('F')} = ${fmt(p.p / 10)} N/mm² · π · (${p.d} mm)² : 4 = ${f(`<b>${fmt(w.F, 1)} N</b>`)}`)}`,
+      `b) ${eq(`A = π · ${p.d} mm · ${p.lk} mm = <b>${fmt(w.A1, 1)} mm²</b>`)}`,
+      `c) ${eq(`τ = ${fmt(w.F, 1)} N : ${fmt(w.A1, 1)} mm² = <b>${fmt(w.t, 3)} N/mm²</b>`)}`,
       `d) Epoxidharz: τ_B = 10 … 35 N/mm². Kleinster Wert: <b>10 N/mm²</b>`,
-      `e) ${eq(`ν = 10 : ${fmt(w.t, 2)} = <b>${fmt(w.v, 1)}</b>`)}`,
+      `e) ${eq(`ν = 10 : ${fmt(w.t, 3)} = <b>${fmt(w.v, 2)}</b>`)}`,
       'Die Klebung hält rechnerisch. Bei Wärme und nach langer Zeit wird Klebstoff schwächer. Warnung: Nie selbst gebaute Druckteile ohne Druckprüfung benutzen.',
     ];
   },
-  loesungsbild: (p) => { const w = g59(p); return A.kappe({ d: `⌀${p.d}`, l: `${p.lk}`, F: 'F', p: `p = ${p.p} bar`, unten: `Klebfläche = π · ${p.d} · ${p.lk} = ${fmt(w.A1, 0)} mm²` }); },
+  loesungsbild: (p) => { const w = g59(p); return A.kappe({ d: `⌀${p.d}`, l: `${p.lk}`, F: 'F', p: `p = ${p.p} bar`, unten: `Klebfläche = π · ${p.d} · ${p.lk} = ${fmt(w.A1, 1)} mm²` }); },
 });
 
 export const ABWECHSLUNG: Task[] = sauber([F56, F57, F58, F59]);

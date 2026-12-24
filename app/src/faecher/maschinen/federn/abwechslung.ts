@@ -39,8 +39,8 @@ const FE29: Task = task<P29>({
     return [
       `Formel ohne Zahlen: ${eq('R_Ecke = R : 2')}, ${eq('R_ges = 4 · R_Ecke')}, ${eq(l('s') + ' = ' + f('F_G') + ' : R_ges')}`,
       `a) Zwei gleiche in Reihe: ${eq(`${p.R} N/mm : 2 = <b>${fmt(p.R / 2, 1)} N/mm</b>`)}`, `b) Vier Ecken parallel: ${eq(`4 · ${fmt(p.R / 2, 1)} N/mm = <b>${2 * p.R} N/mm</b>`)}`,
-      `c) ${eq(f(`F_G = ${p.m} kg · 9,81 m/s² = ${fmt(F, 1)} N`))}, ${eq(l('s') + ` = ${fmt(F, 1)} N : ${2 * p.R} N/mm = ` + l(`<b>${fmt(F / (2 * p.R), 1)} mm</b>`))}`,
-      `d) ${eq(`${fmt(F, 1)} N : 4 = ` + f(`<b>${fmt(F / 4, 1)} N</b>`))}. Oben und unten in der Ecke gleich viel.`,
+      `c) ${eq(f(`F_G = ${p.m} kg · 9,81 m/s² = ${fmt(F, 2)} N`))}, ${eq(l('s') + ` = ${fmt(F, 2)} N : ${2 * p.R} N/mm ≈ ` + l(`<b>${fmt(F / (2 * p.R), 1)} mm</b>`))}`,
+      `d) ${eq(`${fmt(F, 2)} N : 4 = ` + f(`<b>${fmt(F / 4, 2)} N</b>`))}. Oben und unten in der Ecke gleich viel.`,
       `e) Alle parallel: 8 · R. Vorher: 2 · R. Der Rahmen senkt sich <b>4-mal weniger</b>.`,
     ];
   },
@@ -187,7 +187,7 @@ const FE33: Task = task<P33>({
     const R = TB_WIND[p.i][2], K = (R[0] * 3.5 + R[1] * 5.5 + R[2] * 8.5) / 3;
     return [
       `Formel ohne Zahlen: ${eq('R · i_f = konstant')} (gleicher Draht, gleicher Durchmesser)`,
-      `a) ${IF.map((x, k) => `${fmt(R[k], 1)} · ${fmt(x, 1)} = ${fmt(R[k] * x, 1)}`).join('; ')}. Ungefähr <b>${fmt(K, 0)} N/mm</b>.`,
+      `a) ${IF.map((x, k) => `${fmt(R[k], 1)} · ${fmt(x, 1)} ≈ ${fmt(R[k] * x, 1)}`).join('; ')}. Ungefähr <b>${fmt(K, 0)} N/mm</b>.`,
       `b) ${eq(`R = ${fmt(K, 1)} N/mm : 17 = <b>${fmt(K / 17, 1)} N/mm</b>`)}, etwa die Hälfte von ${fmt(R[2], 1)}.`, `c) ${eq(`R = ${fmt(K, 1)} N/mm : 4,25 = <b>${fmt(K / 4.25, 1)} N/mm</b>`)}, etwa das Doppelte von ${fmt(R[2], 1)}.`,
       'd) Die zwei Hälften stehen hintereinander: gleiche Kraft, die Wege addieren sich. <b>Wie zwei gleiche Federn in Reihe.</b>',
       'Darum wird eine abgesägte Feder härter und nicht nur kürzer.',

@@ -108,7 +108,7 @@ const RK40: Task = task<P40>({
       `b) ${eq(`(${fmt(n)} − ${fmt(N[1])}) : ${fmt(n)} · 100 % = <b>${fmt(S[1], 2)} %</b>`)}`,
       tab(['Messung', 'fehlende<br>Drehzahl', 'Schlupf'], N.map((x, k) => [String(k + 1), rpm(n - x), k === j ? `<b>${fmt(S[k], 1)} %</b>` : `${fmt(S[k], 1)} %`])),
       `c) <b>Messung ${j + 1}</b>. Danach steigt der Schlupf stark an: Der Riemen beginnt zu rutschen.`,
-      `d) ${eq(`P_2 = ${fmt(p.M[j])} Nm · 2 · π · ${fmt(N[j])} : 60 s = ${fmt((p.M[j] * 2 * PI * N[j]) / 60, 0)} W = ${v(`<b>${fmt((p.M[j] * 2 * PI * N[j]) / 60000, 2)} kW</b>`)}`)}`,
+      `d) ${eq(`P_2 = ${fmt(p.M[j])} Nm · 2 · π · ${fmt(N[j])} : 60 s ≈ ${fmt((p.M[j] * 2 * PI * N[j]) / 60, 1)} W ≈ ${v(`<b>${fmt((p.M[j] * 2 * PI * N[j]) / 60000, 2)} kW</b>`)}`)}`,
       'Ein wenig Schlupf ist normal. Der Riemen dehnt sich im Zugtrum mehr als im Leertrum.',
     ];
   },
@@ -233,7 +233,7 @@ const RK43: Task = task<P43>({
   loesung: (p) => {
     const q = FAELLE[p.i], dw = SCHMAL[q.prof].dwMin;
     return [
-      `Formel ohne Zahlen: ${eq(v('v') + ' = π · ' + l('d_wk') + ' · ' + v('n_k'))}`,
+      `Formel ohne Zahlen: Berechnungsleistung = ${eq(v('P') + ' · c_B')} und ${eq(v('v') + ' = π · ' + l('d_wk') + ' · ' + v('n_k'))}`,
       `a) ${eq(`P · c_B = ${fmt(q.P)} kW · ${fmt(q.cB)} = ${v(`<b>${fmt(q.P * q.cB)} kW</b>`)}`)}`,
       `b) TB S. 264, Diagramm: Bei ${rpm(q.n)} und ${fmt(q.P * q.cB)} kW liegt der Punkt im Feld <b>${q.prof}</b>.`,
       `c) TB S. 264, Tabelle: kleinster Wirkdurchmesser für ${q.prof}: ${l(`<b>${dw} mm</b>`)}`,

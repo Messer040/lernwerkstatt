@@ -124,9 +124,9 @@ const DM25: Task = task<P25>({
     const w = (p.m * g * (p.h + p.s)) / 1000, w2 = (p.m * g * (p.h + p.s2)) / 1000;
     return [
       `Formel ohne Zahlen: ${eq(v('W') + ' = m · g · (' + l('h') + ' + ' + l('s') + ')')} und ${eq(f('F') + ' = ' + v('W') + ' : ' + l('s'))}`,
-      `a) ${eq(`${p.h} mm + ${p.s} mm = ` + l(`<b>${p.h + p.s} mm</b>`))}`, `b) ${eq(v('W') + ` = ${p.m} kg · 9,81 m/s² · ${fmt((p.h + p.s) / 1000, 3)} m = ` + v(`<b>${fmt(w, 1)} J</b>`))}`,
-      `c) ${eq(f('F') + ` = ${fmt(w, 1)} N·m : ${fmt(p.s / 1000, 3)} m = ` + f(`<b>${fmt(w / (p.s / 1000), 0)} N</b>`))}`,
-      `d) ${eq(v('W') + ` = ${p.m} · 9,81 · ${fmt((p.h + p.s2) / 1000, 3)} = ${fmt(w2, 1)} J`)}, ${eq(f('F') + ` = ${fmt(w2, 1)} N·m : ${fmt(p.s2 / 1000, 3)} m = ` + f(`<b>${fmt(w2 / (p.s2 / 1000), 0)} N</b>`))}`,
+      `a) ${eq(`${p.h} mm + ${p.s} mm = ` + l(`<b>${p.h + p.s} mm</b>`))}`, `b) ${eq(v('W') + ` = ${p.m} kg · 9,81 m/s² · ${fmt((p.h + p.s) / 1000, 3)} m ≈ ` + v(`<b>${fmt(w, 1)} J</b>`))}`,
+      `c) Mit dem Produkt aus b) rechnen, dann rundest du nur einmal. Beide Wege in mm: ${eq(f('F') + ` = ${p.m} · 9,81 · ${p.h + p.s} : ${p.s} ≈ ` + f(`<b>${fmt(w / (p.s / 1000), 0)} N</b>`))}`,
+      `d) Höhe jetzt ${eq(`${p.h} + ${p.s2} = ${p.h + p.s2} mm`)}: ${eq(f('F') + ` = ${p.m} · 9,81 · ${p.h + p.s2} : ${p.s2} ≈ ` + f(`<b>${fmt(w2 / (p.s2 / 1000), 0)} N</b>`))}`,
       `Der harte Anschlag bekommt rund ${fmt(w2 / p.s2 / (w / p.s), 0)}-mal so viel Kraft. Nicht die Energie macht den Unterschied, sondern der Bremsweg.`,
     ];
   },

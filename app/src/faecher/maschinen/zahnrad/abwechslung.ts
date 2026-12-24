@@ -156,7 +156,7 @@ const Z56: Task = task<P56>({
   id: 'z56', karte: 'kreise', stufe: 2, familie: 'bild', title: 'Diagramm: Zwei Moduln, zwei Geraden', src: 'Kreativ · Diagramm lesen',
   gen: erst<P56>({ mA: 2, mB: 3, D: 85, o: ord(4) }, () => {
     const [mA, mB] = pick([[2, 3], [1.5, 2.5], [2, 2.5], [3, 2], [2.5, 1.5]]);
-    return { mA, mB, D: pick([65, 75, 85]), o: ord(4) };
+    return { mA, mB, D: pick(mB < 2 ? [65, 75] : [65, 75, 85]), o: ord(4) }; // z höchstens muss im Diagramm liegen (bis 50)
   }),
   draw: (p) => A.kopfkreisDiagramm(p),
   loesungsbild: (p) => A.kopfkreisDiagramm(p, true),
