@@ -319,7 +319,7 @@ export function schnapp(o: { loesbar: boolean; namen?: boolean }) {
   s.append(el('path', { d, fill: '#9fd3a8', stroke: C.INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
   if (o.namen) {
     txt(s, 200, 120, 'elastischer Haken', { 'font-size': 16, 'text-anchor': 'middle' });
-    txt(s, 430, 236, o.loesbar ? 'Nase: Schräge oben und unten' : 'Nase oben: Planfläche', { 'font-size': 16, 'text-anchor': 'middle' });
+    txt(s, 452, 240, o.loesbar ? 'Nase: Schräge oben und unten' : 'Nase oben: Planfläche', { 'font-size': 16, 'text-anchor': 'middle' });
   }
   return gross(s, 17);
 }
@@ -351,7 +351,7 @@ export function position(o: { pos: string }) {
     s.append(el('rect', { x: 315, y: 30, width: 10, height: 210, fill: NAHTRAND }));
     const auf = p === 'PF';
     line(s, 470, auf ? 210 : 60, 470, auf ? 60 : 210, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
-    txt(s, 486, 140, auf ? 'nach oben' : 'nach unten', { 'font-size': 16, fill: C.V });
+    txt(s, 500, 190, auf ? 'nach oben' : 'nach unten', { 'font-size': 16, fill: C.V });
   }
   line(s, 590, 60, 590, 120, { stroke: C.GRAU, 'stroke-width': 2, 'marker-end': ref(s, 'L') });
   txt(s, 590, 145, 'unten', { 'font-size': 15, fill: C.GRAU, 'text-anchor': 'middle' });
