@@ -370,11 +370,11 @@ export function einteilung(o: { hervor?: string; frage?: string } = {}) {
   box('unleg', 115, 100, 200, ['unlegiert', 'kein Element über', 'dem Grenzwert']);
   box('leg', 320, 100, 200, ['andere legierte', 'mindestens ein', 'Element darüber']);
   box('nr', 525, 100, 200, ['nichtrostend', 'Cr ≥ 10,5 %', 'C ≤ 1,2 %']);
-  v(115, 182, 63, 212); v(115, 182, 167, 212); v(320, 182, 268, 212); v(320, 182, 372, 212);
-  box('uq', 63, 212, 100, ['Qualitäts-', 'stähle'], C.L);
-  box('ue', 167, 212, 100, ['Edel-', 'stähle'], C.L);
-  box('lq', 268, 212, 100, ['Qualitäts-', 'stähle'], C.L);
-  box('le', 372, 212, 100, ['Edel-', 'stähle'], C.L);
+  v(115, 182, 63, 212); v(115, 182, 163, 212); v(320, 182, 272, 212); v(320, 182, 372, 212);
+  box('uq', 63, 212, 96, ['Qualitäts-', 'stähle'], C.L);
+  box('ue', 163, 212, 96, ['Edel-', 'stähle'], C.L);
+  box('lq', 272, 212, 96, ['Qualitäts-', 'stähle'], C.L);
+  box('le', 372, 212, 96, ['Edel-', 'stähle'], C.L);
   txt(s, 525, 236, 'eigene Gruppe', { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
   txt(s, 525, 258, 'korrosions-, hitze-', { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
   txt(s, 525, 280, 'beständig, warmfest', { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
@@ -384,7 +384,7 @@ export function einteilung(o: { hervor?: string; frage?: string } = {}) {
 // ---------------------------------------------------------------- Tafeln
 /** Kerbschlagarbeit-Symbole: Zeilen = Prüftemperatur, Spalten = 27 J, 40 J, 60 J. */
 export function kerbTafel(o: { hervor?: string } = {}) {
-  const s = blatt(250, 'Kerbschlagarbeit im Kurznamen');
+  const s = blatt(262, 'Kerbschlagarbeit im Kurznamen');
   const temps: [string, string][] = [['R', '+20 °C'], ['0', '0 °C'], ['2', '−20 °C'], ['4', '−40 °C']];
   const cols = Object.entries(KERB_ARBEIT);
   const x0 = 70, cw = 110, y0 = 22, rh = 40;
@@ -401,7 +401,7 @@ export function kerbTafel(o: { hervor?: string } = {}) {
     });
     txt(s, x0 + 4 * cw + cw / 2, y + 27, t, { 'font-size': 20, 'text-anchor': 'middle', fill: C.L });
   });
-  txt(s, 320, 238, 'Beispiel: S355J2 = 27 J bei −20 °C', { 'font-size': 20, 'text-anchor': 'middle', fill: C.GRAU });
+  txt(s, 320, 249, 'Beispiel: S355J2 = 27 J bei −20 °C', { 'font-size': 20, 'text-anchor': 'middle', fill: C.GRAU });
   return s;
 }
 

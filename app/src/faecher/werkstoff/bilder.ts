@@ -304,8 +304,8 @@ export function schaubild(st: Stahl, o: { t?: number } = {}) {
   line(s, X(450), Y(0), X(700), Y(0), { stroke: C.INK });
   line(s, X(450), Y(0), X(450), Y(k.max), { stroke: C.INK });
   line(s, X(700), Y(0), X(700), YA(30), { stroke: C.V });
-  txt(s, X(450) - 8, Y(k.max) - 10, 'N/mm²', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
-  txt(s, X(700) + 8, YA(30) - 10, 'A in %', { 'font-size': 16, fill: C.V });
+  txt(s, X(450) - 8, Y(k.max) - 16, 'N/mm²', { 'font-size': 16, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, X(700) + 8, YA(30) - 16, 'A in %', { 'font-size': 16, fill: C.V });
   txt(s, X(575), Y(0) + 38, 'Anlasstemperatur in °C', { 'font-size': 16, 'text-anchor': 'middle', fill: C.GRAU });
   s.append(el('polyline', { points: pfad('rm', Y), fill: 'none', stroke: C.F, 'stroke-width': 2.6 }));
   s.append(el('polyline', { points: pfad('re', Y), fill: 'none', stroke: C.F, 'stroke-width': 2.6, 'stroke-dasharray': '10 6' }));

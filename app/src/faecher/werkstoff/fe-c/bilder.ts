@@ -2,6 +2,7 @@
 // Wiederverwendbar: stahlecke, fecGanz, gitterBild, schliff, abkuehlkurve, baufehler, legierung.
 import { blatt, C, el, line, ref, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
+import { textBreite } from '../../mathe/formelsatz';
 import { C_E, C_S, FELD, GS_PTS, LIQ_PTS, PUNKT, SCHMIEDE, SE_PTS, T_ECF, T_PSK, gsk, haertetemp, type Feld, type Gitter, type PunktName } from './diagramm';
 
 const FILL: Partial<Record<Feld, string>> = {
@@ -36,6 +37,32 @@ export interface DiaOpt {
   weg?: { c: number; von: number; bis: number };
   /** Felder mit «?» statt Namen */
   ohneNamen?: boolean;
+}
+
+/** Feldnamen neben die senkrechte Linie (Weg, Härten, Punkt) und neben die waagrechte Ablese-Linie rücken.
+ *  Texte mit gleicher Mitte (zwei Zeilen) bleiben beisammen. */
+function ausweichen(texte: SVGTextElement[], X: (c: number) => number, Y: (t: number) => number, o: DiaOpt) {
+  const c = o.weg?.c ?? o.haerte?.c ?? o.mark?.c;
+  if (c === undefined) return;
+  const xv = X(c), oben = Y(o.weg ? Math.max(o.weg.von, o.weg.bis) : o.mark?.t ?? T_ECF), unten = Y(o.weg ? Math.min(o.weg.von, o.weg.bis) : 500), y = (t: Element) => Number(t.getAttribute('y'));
+  if (o.mark) for (const x of new Set(texte.map((t) => t.getAttribute('x')))) {
+    // Zeilen desselben Felds (gleiche Mitte, dicht untereinander) zusammen über oder unter die Ablese-Linie
+    const alle = texte.filter((t) => t.getAttribute('x') === x);
+    const g = alle.filter((t) => alle.some((u) => Math.abs(y(u) - 6 - oben) < 14) && Math.abs(y(t) - oben) < 50);
+    if (!g.length || Number(x) - textBreite(g[0].textContent ?? '', 17.5) / 2 >= xv) continue;
+    const y1 = Math.min(...g.map(y)), yn = Math.max(...g.map(y)), tief = Y(o.mark.t > T_PSK ? T_PSK : 500);
+    const dy = oben + 24 + (yn - y1) + 4 < tief ? oben + 24 - y1 : oben - 15 - yn;
+    g.forEach((t) => t.setAttribute('y', String(y(t) + dy)));
+  }
+  for (const x of new Set(texte.map((t) => t.getAttribute('x')))) {
+    const g = texte.filter((t) => t.getAttribute('x') === x && y(t) > oben - 4 && y(t) - 14 < unten && t.getAttribute('text-anchor') === 'middle');
+    if (!g.length) continue;
+    const b = Math.max(...g.map((t) => textBreite(t.textContent ?? '', 17.5))) / 2 + 8, d = Number(x) - xv;
+    if (Math.abs(d) >= b) continue;
+    // nach der näheren Seite, links aber nur mit Platz bis zur Achse
+    const nx = d < 0 && xv - 2 * b > X(0) ? xv - b : xv + b;
+    g.forEach((t) => t.setAttribute('x', nx.toFixed(1)));
+  }
 }
 
 // ---------------------------------------------------------------- Stahlecke
@@ -87,6 +114,7 @@ export function stahlecke(o: DiaOpt = {}) {
   if (o.felder !== false) {
     const n = (f: Feld, z: string) => (o.ohneNamen ? '?' : z || FELD[f].name);
     const F = { 'font-size': 17, 'text-anchor': 'middle', fill: C.INK };
+    const vor = s.querySelectorAll('text').length;
     txt(s, X(1.15), Y(1060), n('A', 'Austenit'), { ...F, 'font-weight': 600 });
     if (o.ohneNamen) {
       txt(s, X(0.2), Y(770), '?', F);
@@ -95,17 +123,20 @@ export function stahlecke(o: DiaOpt = {}) {
       txt(s, X(1.45), Y(610), '?', F);
     } else {
       txt(s, X(0.03), Y(1160), 'Austenit + Ferrit', { ...F, 'text-anchor': 'start' });
-      line(s, X(0.35), Y(1138), X(0.2), Y(780), { stroke: C.INK });
-      s.append(el('circle', { cx: X(0.2), cy: Y(780), r: 3, fill: C.INK }));
-      txt(s, X(1.62), Y(850), 'Austenit +', F);
-      txt(s, X(1.62), Y(815), 'Korngrenzenzementit', F);
+      // steht dort schon die senkrechte Linie, geht der Hinweis links daran vorbei
+      const daneben = o.weg ? o.weg.c < 0.4 : o.haerte ? o.haerte.c < 0.25 : false, [hx, hz, ht] = daneben ? [0.13, 0.13, 800] : [0.35, 0.2, 780];
+      line(s, X(hx), Y(1138), X(hz), Y(ht), { stroke: C.INK });
+      s.append(el('circle', { cx: X(hz), cy: Y(ht), r: 3, fill: C.INK }));
+      // steht eine senkrechte Linie im Feld, das lange Wort trennen, damit es daneben Platz hat
+      const cs = o.weg?.c ?? o.haerte?.c ?? o.mark?.c ?? 0, kz = cs > 1.05 && cs < 1.9 ? ['Korngrenzen-', 'zementit'] : ['Korngrenzenzementit'];
+      ['Austenit +', ...kz].forEach((z, i) => txt(s, X(1.62), Y((kz.length > 1 ? 870 : 850) - 35 * i), z, F));
       txt(s, X(0.38), Y(630), 'Ferrit +', F);
       txt(s, X(0.38), Y(595), 'Perlit', F);
-      txt(s, X(1.45), Y(630), 'Perlit +', F);
-      txt(s, X(1.45), Y(595), 'Korngrenzenzementit', F);
+      ['Perlit +', ...kz].forEach((z, i) => txt(s, X(1.45), Y((kz.length > 1 ? 650 : 630) - 35 * i), z, F));
       if (!o.haerte) txt(s, X(0.8), Y(535), 'Perlit', { ...F, 'font-weight': 600 });
       if (!o.haerte) line(s, X(0.8), Y(560), X(0.8), Y(T_PSK) + 4, { stroke: C.INK, 'stroke-dasharray': '4 4' });
     }
+    ausweichen([...s.querySelectorAll('text')].slice(vor), X, Y, o);
   }
   // Punkte
   const pk = (n: PunktName, dx: number, dy: number) => {
@@ -134,7 +165,8 @@ export function stahlecke(o: DiaOpt = {}) {
   if (o.weg) {
     const { c, von, bis } = o.weg;
     line(s, X(c), Y(von), X(c), Y(bis), { stroke: C.V, 'stroke-width': 3.5, 'marker-end': ref(s, 'V') });
-    txt(s, X(c) + (c > 1.4 ? -10 : 10), Y(von) + 6, `${fmt(c, 2)} % C`, { 'font-size': 18, fill: C.L, 'font-weight': 700, 'text-anchor': c > 1.4 ? 'end' : 'start' });
+    const links = c > 1.75 || (c > 0.6 && c < 1.4); // sonst treffen «Austenit» oder die Linie S–E den Text
+    txt(s, X(c) + (links ? -10 : 10), Y(von) + 6, `${fmt(c, 2)} % C`, { 'font-size': 18, fill: C.L, 'font-weight': 700, 'text-anchor': links ? 'end' : 'start' });
   }
   if (o.mark) markiere(s, X, Y, o.mark, 0);
   return s;
@@ -146,6 +178,8 @@ function markiere(s: SVGSVGElement, X: (c: number) => number, Y: (t: number) => 
   line(s, x, y, x, Y(500), { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
   s.append(el('circle', { cx: x, cy: y, r: 9, fill: 'rgba(29,90,158,0.2)', stroke: C.L, 'stroke-width': 2.5 }));
   s.append(el('circle', { cx: x, cy: y, r: 3, fill: C.L }));
+  // Buchstabe G über die Ablese-Linie heben
+  s.querySelectorAll('text').forEach((t) => { if (t.textContent === 'G' && Math.abs(Number(t.getAttribute('y')) - 6 - y) < 11) t.setAttribute('y', String(y - 7)); });
   if (m.frage) s.querySelectorAll('text').forEach((t) => {
     if (t.textContent === '?' && Math.hypot(Number(t.getAttribute('x')) - x, Number(t.getAttribute('y')) - y) < 75) t.remove();
   });
@@ -203,17 +237,24 @@ export function fecGanz(o: DiaOpt = {}) {
   if (o.felder !== false) {
     const F = { 'font-size': 17.5, 'text-anchor': 'middle', fill: C.INK };
     const n = (z: string) => (o.ohneNamen ? '?' : z);
+    const vor = s.querySelectorAll('text').length;
     txt(s, X(3.6), Y(1470), n('Schmelze'), { ...F, 'font-weight': 600 });
     txt(s, X(2.55), Y(1245), n('S + A'), F);
     txt(s, X(5.65), Y(1190), n('S + Z'), F);
     txt(s, X(0.62), Y(1020), n('Austenit'), { ...F, 'font-weight': 600 });
-    txt(s, X(1.6), Y(870), n('A + KZ'), F);
-    txt(s, X(3.15), Y(930), n('A + KZ + Led'), F);
+    txt(s, X(1.62), Y(835), n('A + KZ'), F);
+    // steht der Punkt mitten im Feld, den Namen auf zwei Zeilen, damit er neben der Linie Platz hat
+    const led = (t: number, z: string) => {
+      const zwei = !o.ohneNamen && o.mark && Math.abs(X(o.mark.c) - X(3.15)) < 65;
+      (zwei ? [`${z} + KZ`, '+ Led'] : [n(`${z} + KZ + Led`)]).forEach((q, i) => txt(s, X(3.15), Y(t) + 20 * i, q, F));
+    };
+    led(930, 'A');
     txt(s, X(5.5), Y(930), n('Led + Z'), F);
     txt(s, X(0.4), Y(600), n('F + P'), F);
     txt(s, X(1.43), Y(600), n('P + KZ'), F);
-    txt(s, X(3.15), Y(600), n('P + KZ + Led'), F);
+    led(600, 'P');
     txt(s, X(5.5), Y(600), n('Led + Z'), F);
+    ausweichen([...s.querySelectorAll('text')].slice(vor), X, Y, o);
     if (!o.ohneNamen) {
       txt(s, 30, 500, 'S Schmelze · A Austenit · F Ferrit · P Perlit', { 'font-size': 17.5, fill: C.GRAU });
       txt(s, 30, 525, 'Z Zementit · KZ Korngrenzenzementit · Led Ledeburit', { 'font-size': 17.5, fill: C.GRAU });
@@ -230,7 +271,7 @@ export function fecGanz(o: DiaOpt = {}) {
   if (o.weg) {
     const { c, von, bis } = o.weg;
     line(s, X(c), Y(von), X(c), Y(bis), { stroke: C.V, 'stroke-width': 3.5, 'marker-end': ref(s, 'V') });
-    txt(s, X(c) + 10, Y(bis) + 4, `${fmt(c, 2)} % C`, { 'font-size': 18, fill: C.L, 'font-weight': 700 });
+    txt(s, X(c) + 10, Y(bis) + 4, `${fmt(c, 2)} % C`, { 'font-size': 18, fill: C.L, 'font-weight': 700, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5 }); // unterbricht die gestrichelte Feldgrenze
   }
   if (o.mark) markiere(s, X, Y, o.mark, 0);
   return s;

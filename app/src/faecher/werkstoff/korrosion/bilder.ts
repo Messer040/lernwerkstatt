@@ -40,7 +40,7 @@ export function spannungsreihe(o: { hervor?: string[]; ohneWerte?: boolean } = {
     line(s, X(m.e), ya - 18, lx, ya - 58, { stroke: h ? C.F : C.GRAU });
     line(s, lx, ya - 58, lx, ya - 64, { stroke: h ? C.F : C.GRAU });
     txt(s, lx, ya - 70, m.sym, { 'font-size': h ? 18 : 16, 'font-weight': h ? 700 : 400, 'text-anchor': 'middle', fill: h ? C.F : C.INK });
-    if (h && !o.ohneWerte) txt(s, lx, ya - 88, `${m.e > 0 ? '+' : m.e < 0 ? '−' : ''}${fmt(Math.abs(m.e), 2)}`, { 'font-size': 16, 'text-anchor': 'middle', fill: C.F });
+    if (h && !o.ohneWerte) txt(s, lx, ya - 92, `${m.e > 0 ? '+' : m.e < 0 ? '−' : ''}${fmt(Math.abs(m.e), 2)}`, { 'font-size': 16, 'text-anchor': 'middle', fill: C.F });
   });
   // Pfeile unedel / edel
   const y2 = 232;
