@@ -8,6 +8,8 @@ import type { GtZeile } from '../../../core/gps';
 const E = 4;
 const pt = (p: number[][]) => p.map(([x, y]) => `${x * E},${y * E}`).join(' ');
 export const MARK = C.V;
+/** Heller Hof um gedrehte Masszahlen: unterbricht die Mittellinie. Keine Linie darf eine Masszahl kreuzen (NA S. 60). */
+const HOF = { 'paint-order': 'stroke', stroke: '#eef2f7', 'stroke-width': 5, 'stroke-linejoin': 'round' };
 
 export class Zeichnung {
   s: SVGSVGElement;
@@ -45,8 +47,13 @@ export class Zeichnung {
   kreis(cx: number, cy: number, r: number) {
     this.s.append(el('circle', { cx: cx * E, cy: cy * E, r: r * E, fill: '#fff', stroke: C.INK, 'stroke-width': 2.4 }));
   }
+  /** Gedrehte Masszahlen wieder zuoberst legen, wenn eine Achse erst nach dem Mass gezeichnet wird. */
+  private zahlenVorne() {
+    this.s.querySelectorAll('text[data-mass]').forEach((t) => this.s.append(t));
+  }
   mitte(x1: number, y1: number, x2: number, y2: number) {
     this.s.append(el('line', { x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(E * Math.hypot(x2 - x1, y2 - y1)) }));
+    this.zahlenVorne();
   }
   /** Toleriertes Element hervorheben: Fläche (Linie) oder Achse/Mittelebene (strichpunktiert). */
   markiere(x1: number, y1: number, x2: number, y2: number, achse = false) {
@@ -57,12 +64,13 @@ export class Zeichnung {
         'stroke-linecap': 'round', ...(achse ? { 'stroke-dasharray': strichpunkt(E * Math.hypot(x2 - x1, y2 - y1), { d: 2 }) } : {}),
       }),
     );
+    this.zahlenVorne();
   }
   /** Masslinie mit zwei Pfeilen. Text mittig daneben (senkrecht gedreht, wenn die Linie senkrecht ist). */
   mass(x1: number, y1: number, x2: number, y2: number, t: string, o: { dx?: number; dy?: number } = {}) {
     this.s.append(el('line', { x1: x1 * E, y1: y1 * E, x2: x2 * E, y2: y2 * E, stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(this.s, 'D'), 'marker-end': ref(this.s, 'D') }));
     const mx = ((x1 + x2) / 2) * E + (o.dx ?? 0), my = ((y1 + y2) / 2) * E + (o.dy ?? 0);
-    if (x1 === x2) txt(this.s, mx - 6, my, t, { 'text-anchor': 'middle', 'font-size': 17, fill: C.L, transform: `rotate(-90 ${mx - 6} ${my})` });
+    if (x1 === x2) txt(this.s, mx - 6, my, t, { 'text-anchor': 'middle', 'font-size': 17, fill: C.L, ...HOF, 'data-mass': '1', transform: `rotate(-90 ${mx - 6} ${my})` });
     else txt(this.s, mx, my - 6, t, { 'text-anchor': 'middle', 'font-size': 17, fill: C.L });
   }
   /** Bogen um (cx, cy) mit Radius r von Winkel a1 bis a2 (Grad, mathematisch, y nach oben). */
@@ -158,10 +166,11 @@ export class Zeichnung {
       const a = (i / 50) * 2 * Math.PI, l = i % 5 === 0 ? 7 : 3.5;
       this.s.append(el('line', { x1: cx + Math.sin(a) * (r - 2), y1: cy - Math.cos(a) * (r - 2), x2: cx + Math.sin(a) * (r - 2 - l), y2: cy - Math.cos(a) * (r - 2 - l), stroke: C.INK, 'stroke-width': i % 5 === 0 ? 1.3 : 0.7 }));
     }
-    txt(this.s, cx + 13, cy - r + 22, '0', { 'text-anchor': 'middle', 'font-size': 16.6, fill: C.INK });
     // 1 Umdrehung = 1 mm: der Zeiger zeigt Hundertstel
     const h = Math.round(wert * 100);
     const a = (((h % 100) + 100) % 100) / 100 * 2 * Math.PI;
+    // Die 0 steht neben dem obersten Strich, immer auf der Seite ohne Zeiger
+    txt(this.s, cx + (Math.sin(a) > 0 ? -12 : 12), cy - r + 25, '0', { 'text-anchor': 'middle', 'font-size': 16.6, fill: C.INK });
     this.s.append(el('line', { x1: cx, y1: cy, x2: cx + Math.sin(a) * (r - 8), y2: cy - Math.cos(a) * (r - 8), stroke: farbe, 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
     this.s.append(el('circle', { cx, cy, r: 3, fill: farbe }));
   }
