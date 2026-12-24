@@ -17,7 +17,7 @@ const kurz = (t: string) => (t.length > 10 ? 'Gerät' : t);
 /** Leitung mit Hin- und Rückleiter, dazu die erlaubte Verlustspannung in der Mitte. */
 const plan = (o: { L: string; A: string; I: number; U: number; last: string; stufe?: number; Ua?: string }): Bild => gross(dazu(
   () => leitung({ l: o.L, A: o.A, I: `I = ${o.I} A`, last: kurz(o.last), quelle: `${o.U} V`, stufe: o.stufe }),
-  (s) => { if (o.Ua) txt(s, 465, 131, o.Ua, { 'text-anchor': 'end', fill: C.F, 'font-weight': 600, 'font-size': 19 }); },
+  (s) => { if (o.Ua) txt(s, 460, 131, o.Ua, { 'text-anchor': 'end', fill: C.F, 'font-weight': 600, 'font-size': 19 }); },
 ));
 
 export const LEITUNG_TEIL: SchrittMap = {

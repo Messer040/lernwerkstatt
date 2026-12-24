@@ -397,7 +397,8 @@ export function parallaxe(o: { seite: 'links' | 'rechts'; h?: string; w?: string
   const s = blatt(400, 'Zeiger über der Skala mit senkrechtem und schrägem Blick');
   const v = o.seite === 'links' ? 1 : -1, X = 320, YZ = 200, YS = 320, dx = v * (YS - YZ) * Math.tan((28 * Math.PI) / 180);
   LI(s, 90, YS, 560, YS, { 'stroke-width': 3 }); for (let i = -9; i <= 9; i++) LI(s, X + i * 24, YS, X + i * 24, YS + (i % 5 ? 9 : 16), { 'stroke-width': 1.5 });
-  T(s, 552, YS - 10, 'Skala', E); T(s, 100, YS + 38, 'klein'); T(s, 552, YS + 38, 'gross', E);
+  // «Skala» steht auf der Seite, auf der der Fehler s nicht steht (langer Wert: «s = 1,59 mm»)
+  T(s, v > 0 ? 100 : 552, YS - 10, 'Skala', v > 0 ? {} : E); T(s, 100, YS + 38, 'klein'); T(s, 552, YS + 38, 'gross', E);
   kasten(s, X - 4, YZ - 14, 8, 28, { fill: C.INK });
   T(s, X - v * 14, YZ + 6, 'Zeiger', v > 0 ? E : {});
   LI(s, X, 60, X, YS, { stroke: C.M, 'stroke-width': 2, 'stroke-dasharray': '12 4 3 4' });
@@ -472,7 +473,7 @@ export function pwm(o: { U: string; d: number; ein?: string; T?: string; mittel?
   if (o.eff) q(Math.sqrt(o.d), o.eff, C.M);
   const y1 = Y0 + 30, y2 = Y0 + 72; LI(s, X0, Y0, X0, y2 + 6, { 'stroke-width': 1 }); LI(s, X0 + P * o.d, Y0, X0 + P * o.d, y1 + 6, { 'stroke-width': 1 }); LI(s, X0 + P, Y0, X0 + P, y2 + 6, { 'stroke-width': 1 });
   const mp = { 'stroke-width': 1, 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') };
-  LI(s, X0, y1, X0 + P * o.d, y1, mp); T(s, X0 + P * o.d + 8, y1 + 7, o.ein ?? 't_ein'); LI(s, X0, y2, X0 + P, y2, mp); T(s, X0 + P + 10, y2 + 7, o.T ?? 'T');
+  LI(s, X0, y1, X0 + P * o.d, y1, mp); T(s, X0 + (P * (1 - o.d) < 70 ? P : P * o.d) + 8, y1 + 7, o.ein ?? 't_ein'); LI(s, X0, y2, X0 + P, y2, mp); T(s, X0 + P + 10, y2 + 7, o.T ?? 'T');
   return s;
 }
 

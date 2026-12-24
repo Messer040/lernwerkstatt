@@ -17,9 +17,9 @@ const T = (o: O): Bild => () => teiler(o);
 const par = (a: number, b: number) => (a * b) / (a + b);
 const mA = (x: number) => `${fmt(x, 3)} mA`;
 /** RL steht je nach Bildart etwas weiter rechts (mit Polzeichen). */
-const lastLicht = (b: Bild): Bild => () => { const pol = Array.from(b().querySelectorAll('text')).some((t) => t.textContent === '+'); return licht(b, pol ? 534 : 520, 228, 46, 82)(); };
+const lastLicht = (b: Bild): Bild => () => { const pol = Array.from(b().querySelectorAll('text')).some((t) => t.textContent === '+'); return licht(b, pol ? 534 : 520, 228, 38, 76)(); };
 /** Widerstände gelb hinterlegen. */
-const an = (bild: Bild, ...w: ('R1' | 'R2' | 'RL' | 'unten')[]): Bild => w.reduce<Bild>((b, k) => (k === 'R1' ? licht(b, 260, 102, 46, 82) : k === 'R2' ? licht(b, 260, 228, 46, 82) : k === 'RL' ? lastLicht(b) : licht(b, 392, 228, 330, 104)), bild);
+const an = (bild: Bild, ...w: ('R1' | 'R2' | 'RL' | 'unten')[]): Bild => w.reduce<Bild>((b, k) => (k === 'R1' ? licht(b, 260, 102, 38, 76) : k === 'R2' ? licht(b, 260, 228, 38, 76) : k === 'RL' ? lastLicht(b) : licht(b, 392, 228, 330, 104)), bild);
 /** Name R2 im Bild durch R2L ersetzen: unterer Teil als ein Widerstand. */
 const mitR2L = (o: O): Bild => tausche(T(o), ['R2', 'R2L']);
 /** Skizze im Aufbau: nur Quelle, R1 und R2, noch ohne Abgriff. */
@@ -85,7 +85,7 @@ export const SCHRITTE: SchrittMap = {
     const U = `U = ${p.U} V`, x = p.U * p.x, pr = Math.round(p.x * 100), b = T({ poti: p.x, U, U2: 'U2 = ?' });
     const farbig = (bild: Bild) => licht(bild, 260, 260 - (p.x * 190) / 2, 52, p.x * 190);
     return E([
-      [gegGes(`${l(U)}, Schleifer bei ${pr} % von unten`, `${f('U2')} ohne Last`), nurBis(b, 'bauteil')],
+      [gegGes(`${l(U)}, Schleifer bei ${pr} % von unten`, `${f('U2')} ohne Last`), T({ poti: p.x })],
       ['Ein Potentiometer ist ein einziger langer Widerstand. Der Schleifer greift irgendwo dazwischen ab. So entstehen zwei Teile: einer oben, einer unten.', b],
       [`${f('U2')} misst man vom Schleifer bis <b>unten</b>. Wichtig ist also nur der untere Teil. Er hat ${pr} % vom ganzen Widerstand.`, farbig(b)],
       [`Gleicher Strom, also hat er auch ${pr} % der Spannung: ${eq(`${f('U2')} = ${fmt(p.x)} · ${p.U} V = ${f(V(x))}`)}`, mitZeilen(farbig(T({ poti: p.x, U, U2: `U2 = ${V(x)}` })), [`U2 = ${fmt(p.x)} · ${p.U} V`, `U2 = ${V(x)}`], { resultat: true })],

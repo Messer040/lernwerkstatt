@@ -166,7 +166,7 @@ export function anlage(o: AnlagenOpt): S {
   const schwimmer = (x: number, q: number, n: string) => {
     const y = hoch(q), auf = o.pegel > q; L(s, x, 84, x, y - 22, { 'stroke-width': 1.6 });
     const g = el('g', { transform: `translate(${x} ${y - 22}) rotate(${auf ? -80 : 0})` }); g.append(el('rect', { x: -9, y: 0, width: 18, height: 34, rx: 8, fill: '#ffd166', ...D })); s.append(g);
-    L(s, x - 14, y, x + 54, y, { 'stroke-width': 1, 'stroke-dasharray': '8 5' }); T(s, x + 66, y + 6, n, { 'font-weight': 600 });
+    L(s, x - 14, y, x + 54, y, { 'stroke-width': 1, 'stroke-dasharray': '8 5' }); T(s, x + 66, Math.abs(o.pegel - q) < 0.06 ? y - 9 : y + 6, n, { 'font-weight': 600 }); // Wasserspiegel auf Schalthöhe: Name darüber
   };
   schwimmer(166, 0.75, '–BL2'); schwimmer(166, 0.25, '–BL1');
   // Saugleitung, Pumpe, Druckleitung
@@ -189,7 +189,7 @@ export function pegelbild(o: { punkte: [number, number][]; ende: number; ein?: [
   P(s, `M${o.punkte.map(([t, q]) => `${x(t)},${y(q)}`).join(' L')}`, { stroke: C.L, 'stroke-width': 3 });
   o.ein?.forEach(([a, b]) => { s.append(el('rect', { x: x(a), y: 262, width: x(b) - x(a), height: 22, fill: '#fdf1e8', stroke: C.V, 'stroke-width': 2 })); });
   if (o.ein) T(s, 82, 279, 'Pumpe', E);
-  o.marken?.forEach((k) => { const q = o.punkte; for (let i = 1; i < q.length; i++) if (q[i][0] >= k.t) { const f = (k.t - q[i - 1][0]) / (q[i][0] - q[i - 1][0]); kreis(s, x(k.t), y(q[i - 1][1] + f * (q[i][1] - q[i - 1][1])), 7, { fill: '#ffe066' }); break; } if (k.n) T(s, x(k.t), 54, k.n, { ...M, 'font-weight': 600 }); });
+  o.marken?.forEach((k) => { const q = o.punkte; for (let i = 1; i < q.length; i++) if (q[i][0] >= k.t) { const f = (k.t - q[i - 1][0]) / (q[i][0] - q[i - 1][0]); kreis(s, x(k.t), y(q[i - 1][1] + f * (q[i][1] - q[i - 1][1])), 7, { fill: '#ffe066' }); break; } if (k.n) T(s, x(k.t), 54, k.n, { ...M, 'font-weight': 600, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 6 }); });
   return s;
 }
 

@@ -227,7 +227,7 @@ export const AUFGABEN: Task[] = [
         [`Einheit: I_an = ${p.ia} mA : 1000 = ${A3(p.ia)} A.`, b(`I_an = ${A3(p.ia)} A`)],
         [`a) Einsetzen: R_Sp = ${p.u} V : ${A3(p.ia)} A = ${ohm(R)}`, b(`R_Sp = ${ohm(R)}`)],
         [`b) Leistung: P_an = U · I_an = ${p.u} V · ${A3(p.ia)} A = ${fmt(P, 3)} W`, b(`P_an = ${fmt(P, 3)} W`)],
-        [`Kontrolle: V : A = Ω und V · A = W. Rückwärts: ${p.u} V : ${ohm(R)} = ${A3(p.ia)} A. Stimmt.`, b(`R_Sp = ${ohm(R)} · P_an = ${fmt(P, 3)} W`)],
+        [`Kontrolle: V : A = Ω und V · A = W. Rückwärts: ${p.u} V : ${ohm(R)} = ${A3(p.ia)} A. Stimmt.`, b(`R_Sp = ${ohm(R)}, P_an = ${fmt(P, 3)} W`)],
       );
     },
   }),

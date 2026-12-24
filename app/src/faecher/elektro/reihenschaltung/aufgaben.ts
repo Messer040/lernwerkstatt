@@ -329,7 +329,7 @@ export const AUFGABEN: Task[] = [
     id: 'r11', karte: 'vorwid', stufe: 1, familie: 'rechnen', src: BUCH + ', Nr. 8',
     title: 'Vorwiderstand für eine Fahrradlampe',
     gen: buch({ ul: 6, il: 0.35, u: 24 }, () => ({ ul: pick([3, 4.5, 6]), il: pick([0.2, 0.25, 0.35, 0.5]), u: pick([24, 36, 48]) })),
-    draw: (p) => reihe([{ name: 'Rv', wert: 'Rv = ?', u: 'U_v' }, { name: 'Lampe', typ: 'lampe', wert: `${p.ul} V / ${fmt(p.il)} A`, u: `${p.ul} V` }], { U: `U = ${p.u} V`, I: `I = ${fmt(p.il)} A` }),
+    draw: (p) => reihe([{ name: 'Rv', wert: 'Rv = ?', u: 'U_v' }, { name: 'Lampe', typ: 'lampe', wert: `${fmt(p.ul)} V / ${fmt(p.il)} A`, u: `${fmt(p.ul)} V` }], { U: `U = ${p.u} V`, I: `I = ${fmt(p.il)} A` }),
     text: (p) => `Eine Lampe hat die Nennspannung ${ut(p.ul + ' V')} und den Nennstrom ${st(fmt(p.il) + ' A')}. Sie soll an ${ug('U = ' + p.u + ' V')} angeschlossen werden. Berechne a) die Spannung U_v am Vorwiderstand und b) den Vorwiderstand Rv.`,
     asks: (p) => [
       { k: 'a) U_v', unit: 'V', v: p.u - p.ul },

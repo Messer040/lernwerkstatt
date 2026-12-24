@@ -54,6 +54,11 @@ function anker(m: Mass[]) {
     ys.push(y);
     y += x.dn;
   });
+  // Drei Zweige: Liegt der mittlere nur wenig neben der Zuleitung, gäbe es zwei Knoten fast am gleichen Ort. Dann genau auf ihre Höhe schieben.
+  if (ys.length === 3) {
+    const d = ys[2] - ys[1] - (ys[1] - ys[0]);
+    if (Math.abs(d) < 40) { if (d < 0) ys[2] -= d; else { ys[1] += d; ys[2] += d; } }
+  }
   return ys;
 }
 

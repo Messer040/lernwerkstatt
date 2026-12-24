@@ -294,7 +294,7 @@ export function rcd(o: { U: string; R1: string; R2: string; I?: string; durch?: 
   s.append(el('rect', { x: xf + 30, y: yo - 26, width: 16, height: yn - yo + 52, rx: 8, fill: 'none', stroke: C.INK, 'stroke-width': 2.5 }));
   strichRahmen(s, xf - 70, yo - 48, 142, yn - yo + 106);
   T(s, xf - 46, yo - 12, '1', mitte); T(s, xf + 60, yo - 12, '2', mitte); T(s, xf - 52, yn - 10, 'N', mitte); T(s, xf + 60, yn - 10, 'N', mitte);
-  T(s, xf - 5, yn + 50, 'I', { ...mitte, 'font-weight': 600 }); T(s, xf + 6, yn + 55, 'Δ', { ...mitte, 'font-size': 16 });
+  T(s, xf - 5, yn + 50, 'I', { ...mitte, 'font-weight': 600 }); T(s, xf + 6, yn + 55, 'Δ', { ...mitte, 'font-size': 18 });
   T(s, xf, 46, '–FB1, 30 mA', { ...mitte, 'font-weight': 600 });
   geraet(s, 430, yo, 'A'); T(s, 430, yo + 48, '–PG1', mitte);
   if (o.I) T(s, 430, yo - 36, o.I, { ...mitte, ...fett(C.M) });
@@ -323,7 +323,7 @@ export function wattGehaeuse(s: S, x: number, y: number, o: { d?: number } = {})
 /** Wattmeter einphasig. vI = Klemmen 1 und 3 vertauscht, vU = Klemmen 2 und 5 vertauscht. */
 export function wattmeter(o: { vI?: boolean; vU?: boolean; U?: string; I?: string; anzeige?: string; farbe?: boolean } = {}) {
   const s = blatt(400, 'Wattmeter zwischen Netz und Verbraucher');
-  const y = 150, [k1, k2, k3, k5] = wattGehaeuse(s, 210, y), yl = 290, yn = 360, xr = 540, g: A = o.farbe ? { stroke: C.M, 'stroke-width': 3.5 } : D, b: A = o.farbe ? { stroke: C.L, 'stroke-width': 3 } : D;
+  const y = 158, [k1, k2, k3, k5] = wattGehaeuse(s, 210, y), yl = 290, yn = 360, xr = 540, g: A = o.farbe ? { stroke: C.M, 'stroke-width': 3.5 } : D, b: A = o.farbe ? { stroke: C.L, 'stroke-width': 3 } : D;
   T(s, 60, yl + 7, 'L1', ende); T(s, 60, yn + 7, 'N', ende); klemme(s, 72, yl); klemme(s, 72, yn);
   if (o.vI) { pfad(s, `M78,${yl}H${k3}V${y + 14}`, g); pfad(s, `M${k1},${y + 14}V250H470V${yl}H${xr}V${yn}`, g); } else { pfad(s, `M78,${yl}H${k1}V${y + 14}`, g); pfad(s, `M${k3},${y + 14}V${yl}H${xr}V${yn}`, g); }
   line(s, 78, yn, xr, yn, D);
@@ -331,7 +331,7 @@ export function wattmeter(o: { vI?: boolean; vU?: boolean; U?: string; I?: strin
   pfad(s, `M130,${yl}V210H${auf}V${y + 14}`, b); pfad(s, `M${ab},${y + 14}V${yn}`, b);
   punkt(s, 130, yl); punkt(s, ab, yn);
   rV(s, xr, yl + 12, yn - 12); T(s, xr + 22, 332, 'R');
-  T(s, 210 + 90, 20, o.anzeige ?? '–PG1', { ...mitte, ...(o.anzeige ? fett(C.R) : { 'font-weight': 600 }) });
+  T(s, 210 + 90, 22, o.anzeige ?? '–PG1', { ...mitte, ...(o.anzeige ? fett(C.R) : { 'font-weight': 600 }) });
   if (o.U) T(s, 74, 332, o.U, fett(C.L));
   if (o.I) { pfeil(s, 'M', 80, yl - 14, 120, yl - 14); T(s, 72, yl - 28, o.I, fett(C.M)); }
   return s;
@@ -373,7 +373,7 @@ export function motor3(o: { I: string[]; U: string; P?: string; hervor?: 'I' | '
   geraet(s, 350, 80, 'W', 27); T(s, 350, 40, o.P ?? 'P = ?', { ...mitte, ...fett(C.V), ...(o.hervor === 'P' ? { 'font-size': 23 } : {}) });
   pfad(s, `M296,80V122H331V99M342,106V170M362,104V260`); punkt(s, 296, 80); punkt(s, 342, 170); punkt(s, 362, 260);
   geraet(s, 530, 170, '', 44); T(s, 530, 168, 'M', { ...mitte, 'font-weight': 600, 'font-size': 24 }); T(s, 530, 192, '3 ~', mitte); T(s, 530, 240, '–MA1', mitte);
-  pfeil(s, 'L', 96, 92, 96, 158); T(s, 106, 132, o.U, fett(C.L));
+  pfeil(s, 'L', 76, 92, 76, 158); T(s, 86, 132, o.U, fett(C.L));
   T(s, 200, 318, '–PG1 bis –PG3', mitte); T(s, 352, 318, '–PG4', mitte);
   if (o.unten) T(s, 320, 358, o.unten, { ...mitte, ...fett(C.R) });
   return s;

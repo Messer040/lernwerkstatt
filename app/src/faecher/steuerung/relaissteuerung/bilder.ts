@@ -24,7 +24,7 @@ export function funktionsdiagramm(o: Dia): S {
     for (const [a, e] of b.an ?? []) if (e > a) s.append(el('rect', { x: x(a), y: y(i), width: x(e) - x(a), height: BH, fill: '#f6c7a6', stroke: C.V, 'stroke-width': 2 }));
     L(s, X0, y(i), X1, y(i), { 'stroke-width': 1 }); L(s, X0, y(i) + BH, X1, y(i) + BH, { 'stroke-width': 1 });
     T(s, X0 - 12, y(i) + 20, b.n, { ...ENDE, ...FETT });
-    if (b.frage) T(s, (X0 + X1) / 2, y(i) + 21, '?', { ...MITTE, 'font-weight': 700, fill: C.V, 'font-size': 22 });
+    if (b.frage) T(s, (X0 + X1) / 2, y(i) + 21, '?', { ...MITTE, 'font-weight': 700, fill: C.V, 'font-size': 22, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 6 });
   });
   for (const t of o.hilfe ?? []) L(s, x(t), 6, x(t), unten, { 'stroke-width': 1, stroke: C.GRAU, 'stroke-dasharray': '5 4' });
   for (const z of o.zeit ?? []) {

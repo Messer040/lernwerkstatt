@@ -50,6 +50,8 @@ export const drahtbruecke = (bild: Bild, n: number, ...i: number[]): Bild => daz
 /** Unterbruch im Bauteil i: Leitung offen. */
 export const unterbruch = (bild: Bild, n: number, i: number, text = 'offen'): Bild => dazu(bild, (s) => {
   const x = mitte(n, i), o = { stroke: C.V, 'stroke-width': 5 };
+  // Name im Kasten (z. B. R2) über den Kasten setzen, sonst streicht ihn das Kreuz durch
+  Array.from(s.querySelectorAll('text')).filter((t) => Math.abs(Number(t.getAttribute('x')) - x) < 1 && Math.abs(Number(t.getAttribute('y')) - YT) < 12).forEach((t) => t.setAttribute('y', String(YT - 27)));
   line(s, x - 21, YT - 21, x + 21, YT + 21, o); line(s, x - 21, YT + 21, x + 21, YT - 21, o);
   txt(s, x, YT - 46, text, { 'text-anchor': 'middle', fill: C.V, 'font-weight': 700, 'font-size': 17 });
 });

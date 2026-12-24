@@ -128,7 +128,7 @@ export function sicherung(o: { In: number; zeigeStrom?: boolean; zeigeFarbe?: bo
   s.append(el('rect', { x: 306, y: y1, width: 28, height: 24, rx: 3, fill: '#c9ccd2', stroke: C.INK, 'stroke-width': 1.6 }));
   // Schmelzleiter (gestrichelt, innen)
   s.append(el('path', { d: `M320,${y0 + 6} C300,120 340,150 320,${y1 - 6}`, fill: 'none', stroke: C.GRAU, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
-  txt(s, 320, 160, o.zeigeStrom ? `${o.In} A` : '? A', { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 22 });
+  txt(s, 320, 160, o.zeigeStrom ? `${o.In} A` : '? A', { 'text-anchor': 'middle', 'font-weight': 700, 'font-size': 22, 'paint-order': 'stroke', stroke: '#f4efe6', 'stroke-width': 8 });
   // Hinweise
   const hin = (x1_: number, y1_: number, x2: number, y2: number, t: string, a: 'start' | 'end') => {
     line(s, x1_, y1_, x2, y2, { stroke: C.GRAU });
@@ -280,8 +280,8 @@ export function lsSchalter(o: { hervor?: 'bimetall' | 'spule' } = {}) {
   titel(s, 245, 145, 'Kontakt', { 'font-size': 20, fill: BP.TEXT2 });
   // Spule (Kurzschluss, magnetisch)
   spule(s, 170, 175, 110, 50, o.hervor === 'spule');
-  titel(s, 245, 252, 'Spule', { 'font-size': 20 });
-  titel(s, 245, 274, 'Kurzschluss: sofort', { 'font-size': 20, fill: BP.TEXT2 });
+  titel(s, 256, 252, 'Spule', { 'font-size': 20 });
+  titel(s, 256, 274, 'Kurzschluss: sofort', { 'font-size': 20, fill: BP.TEXT2 });
   // Bimetall (Überlast, thermisch): zwei Schichten, leicht gebogen
   const bx = 400, by = 140;
   s.append(e('path', { d: `M${bx},${by} q12,70 -4,130`, fill: 'none', stroke: '#c46a3a', 'stroke-width': 8 }));
@@ -327,8 +327,8 @@ export function fiSchalter(o: { Izu?: string; Irueck?: string; fehler?: boolean 
   titel(s, 520, 137, 'T', { 'font-size': 20, fill: '#1d3d66', roh: 1 });
   titel(s, 520, 176, 'Prüftaste', { 'font-size': 20 });
   if (o.fehler) {
-    titel(s, 470, 300, 'Fehlerstrom', { 'font-size': 20, fill: BP.F });
-    titel(s, 470, 320, 'fliesst über Erde', { 'font-size': 20, fill: BP.TEXT2 });
+    titel(s, 470, 296, 'Fehlerstrom', { 'font-size': 20, fill: BP.F });
+    titel(s, 470, 322, 'fliesst über Erde', { 'font-size': 20, fill: BP.TEXT2 });
   }
   return s;
 }

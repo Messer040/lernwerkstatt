@@ -17,7 +17,7 @@ const O = (r: number) => `${fmt(r)} Ω`;
 const rs = (p: P) => ({ r1: `${p.r1} Ω`, r2: `${p.r2} Ω`, r3: `${p.r3} Ω` });
 /** Schaltung mit zwei Quellen. */
 const zwei = (p: P, gleich: boolean, o: Partial<Schalt> = {}): Bild => S({ u01: `U01 = ${p.u1} V`, u02: `U02 = ${p.u2} V`, gleich, ...rs(p), ...o });
-const STELLE = { R1: [260, 80, 76, 42], R2: [400, 80, 76, 42], R3: [330, 230, 76, 42], G1: [160, 155, 72, 76], G2: [500, 155, 72, 76] } as const;
+const STELLE = { R1: [260, 80, 72, 34], R2: [400, 80, 72, 34], R3: [330, 230, 72, 34], G1: [160, 155, 72, 76], G2: [500, 155, 72, 76] } as const;
 /** Bauteile gelb hinterlegen. */
 const an = (b: Bild, ...w: (keyof typeof STELLE)[]): Bild => w.reduce<Bild>((x, k) => licht(x, ...(STELLE[k] as unknown as [number, number, number, number])), b);
 /** Grüne Strompfeile in der Leitung, einmal im Uhrzeigersinn herum. n = Anzahl Pfeile. */

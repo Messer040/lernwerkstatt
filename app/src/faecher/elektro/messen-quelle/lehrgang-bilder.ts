@@ -89,7 +89,7 @@ export function plan(h: number, titel: string) {
 export function batterietest(o: { zu: boolean; U?: string; R: string; Ri?: string; U0?: string; I?: string }) {
   const p = plan(330, 'Batterie prüfen mit Prüfwiderstand');
   const yo = 80, yu = 290, xb = 110, xv = 290, xr = 520;
-  p.rahmen(20, 42, 190, 266, 'Batterie');
+  p.rahmen(2, 42, 208, 266, 'Batterie');
   p.rv(xb, yo, 180, 'R_i', o.Ri, 'l', { h: 52 });
   // Batteriezeichen: langer Strich = plus
   p.L([xb, 180], [xb, 222]); p.L([xb, 234], [xb, yu]);
