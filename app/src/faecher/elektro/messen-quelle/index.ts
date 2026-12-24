@@ -1,7 +1,7 @@
 // Kapitel «Brücke, Messen, Spannungsquelle» nach Fachkunde Elektrotechnik S. 54–59 und S. 61.
 // Bilder für das Nachschlagen (elektro/wissen.ts) stehen hier in BILDER.
 import type { Kapitel } from '../../../core/types';
-import { eq, f, l } from '../../../core/text';
+import { eq, f, l, m } from '../../../core/text';
 import { schaltung as masche } from '../masche/bilder';
 import { knoten } from '../parallelschaltung/bilder';
 import { bezug } from '../parallelschaltung/bilder-abe';
@@ -35,13 +35,13 @@ export const messenQuelle: Kapitel = {
     { name: 'Abgeglichene Brücke', f: eq('R_1 : R_2 = R_3 : R_4') + ' · ' + eq(`${l('U_AB')} = 0 V`), g: 'R_1 über R_2 links, R_3 über R_4 rechts' },
     { name: 'Messbrücke', f: eq('R_x = R_3 · R_2 : R_1'), g: 'R_3 verstellen, bis U_AB = 0 V. Hängt nicht von U ab' },
     { name: 'Brückenspannung', f: eq(`${l('U_AB')} = ${l('U_2')} − ${l('U_4')}`), g: 'U_2 = U · R_2 : (R_1 + R_2), U_4 = U · R_4 : (R_3 + R_4)' },
-    { name: 'Spannungsfehlerschaltung', f: eq(`R = ${l('U')} : ${f('I')} − R_iA`), g: 'stromrichtig, gut für grosse Widerstände. R_iA = Innenwiderstand des Strommessers' },
-    { name: 'Stromfehlerschaltung', f: eq(`R = ${l('U')} : (${f('I')} − ${f('I_iV')})`) + ' · ' + eq(`${f('I_iV')} = ${l('U')} : R_iV`), g: 'spannungsrichtig, gut für kleine Widerstände. R_iV = Innenwiderstand des Spannungsmessers' },
+    { name: 'Spannungsfehlerschaltung', f: eq(`R = ${l('U')} : ${m('I')} − R_iA`), g: 'stromrichtig, gut für grosse Widerstände. R_iA = Innenwiderstand des Strommessers' },
+    { name: 'Stromfehlerschaltung', f: eq(`R = ${l('U')} : (${m('I')} − ${f('I_iV')})`) + ' · ' + eq(`${f('I_iV')} = ${l('U')} : R_iV`), g: 'spannungsrichtig, gut für kleine Widerstände. R_iV = Innenwiderstand des Spannungsmessers' },
     { name: 'Vorwiderstand (Spannungsmesser)', f: eq('R_V = (U − U_m) : I_m') + ' · ' + eq('I_m = U_m : R_m'), g: 'R_V in Reihe zum Messwerk (Fachkunde Elektrotechnik S. 48). R_m, U_m, I_m = Messwerk bei Vollausschlag' },
     { name: 'Nebenwiderstand (Shunt)', f: eq('R_p = U_m : (I − I_m)') + ' · ' + eq('U_m = I_m · R_m'), g: 'R_p parallel zum Messwerk. Er führt den Strom über I_m vorbei' },
     { name: 'Skalenkonstante', f: eq('c = M_E : S_E') + ' · ' + eq('M_g = c · a'), g: 'M_E = eingestellter Messbereich, S_E = Skalen-Endwert, a = Anzeige (Mehrbereichs-Messgerät)' },
     { name: 'Klasse (Zeigergerät)', f: eq('G = Klasse : 100 · M_E') + ' · ' + eq('Abweichung = G : Messwert · 100 %'), g: 'G = Fehlergrenze, auf der ganzen Skala gleich gross. Darum den Bereich so wählen, dass der Zeiger weit ausschlägt' },
-    { name: 'Klemmenspannung', f: eq(`${l('U')} = ${l('U_0')} − ${f('I')} · R_i`), g: 'U_0 = Quellenspannung (Leerlaufspannung)' },
+    { name: 'Klemmenspannung', f: eq(`${l('U')} = ${l('U_0')} − ${m('I')} · R_i`), g: 'U_0 = Quellenspannung (Leerlaufspannung)' },
     { name: 'Innenwiderstand', f: eq('R_i = (U_1 − U_2) : (I_2 − I_1)') + ' · ' + eq('I_K = U_0 : R_i'), g: 'zwei Messungen mit verschiedener Last. I_K = Kurzschlussstrom' },
     { name: 'Leistungsanpassung', f: eq('R_L = R_i') + ' · ' + eq('P_max = U_0² : (4 · R_i)'), g: 'Klemmenspannung = U_0 : 2, Wirkungsgrad 50 %' },
     { name: 'Solarmodul', f: eq('P_MPP = U_MPP · I_MPP') + ' · ' + eq('η = P_MPP : (S · A)'), g: 'MPP = Punkt mit der grössten Leistung. S = Bestrahlungsstärke in W/m², A = wirksame Fläche in m²' },

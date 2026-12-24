@@ -1,5 +1,6 @@
 // Bilder zu Brückenschaltung, Widerstandsmessung und Spannungsquelle. Eigene Zeichnungen,
-// Aufbau und Pfeilrichtungen nach Fachkunde Elektrotechnik S. 54–59. Spannung blau, Strom magenta bzw. grün (Gesamtstrom).
+// Aufbau und Pfeilrichtungen nach Fachkunde Elektrotechnik S. 54–59. Spannung blau, Strom grün, Teilstrom bei einer Verzweigung magenta
+// (wie im Kapitel Parallelschaltung).
 import { C, blatt, el, line, ref, strichpunkt, txt } from '../../../core/draw/svg';
 
 const D = { 'stroke-width': 2 };
@@ -75,8 +76,8 @@ export function messen(art: 'spannung' | 'strom', o: { U?: string; I?: string; R
   pfeil(s, 'L', XV + 40, 150, XV + 40, 285);
   name(s, XV + 50, 225, o.U ?? 'U', 'L');
   if (art === 'spannung') {
-    pfeil(s, 'F', 420, YT - 16, 490, YT - 16);
-    name(s, 455, YT - 28, o.I ?? 'I', 'F', 'middle');
+    pfeil(s, 'M', 420, YT - 16, 490, YT - 16);
+    name(s, 455, YT - 28, o.I ?? 'I', 'M', 'middle');
     if (!o.ohneFehler) {
       pfeil(s, 'L', 335, YT - 38, 405, YT - 38);
       name(s, 330, YT - 34, 'U_iA', 'L', 'end');
@@ -116,8 +117,8 @@ export function ersatzquelle(o: { U0?: string; Ri?: string; RL?: string; U?: str
   T(s, XK, YB + 26, '−', { 'text-anchor': 'middle', 'font-weight': 600 });
   pfeil(s, 'L', XK, 125, XK, 275);
   name(s, XK + 10, 208, o.U ?? 'U', 'L');
-  pfeil(s, 'F', 395, YT - 16, 465, YT - 16);
-  name(s, 430, YT - 28, o.I ?? 'I', 'F', 'middle');
+  pfeil(s, 'M', 395, YT - 16, 465, YT - 16);
+  name(s, 430, YT - 28, o.I ?? 'I', 'M', 'middle');
   rV(s, XR, 162, 238);
   T(s, XR + 24, o.RL ? 194 : 207, 'R_L', { 'font-weight': 600 });
   if (o.RL) T(s, XR + 24, 222, o.RL);
@@ -135,7 +136,7 @@ export function kennlinie(o: { U0?: string; IK?: string; punkte?: { t: number; u
   T(s, 594, Y0 + 26, 'I', { 'text-anchor': 'end', 'font-weight': 600 });
   line(s, X0, YA, XE, Y0, { 'stroke-width': 3, stroke: C.L });
   name(s, X0 - 12, YA + 8, o.U0 ?? 'U_0', 'L', 'end');
-  name(s, XE, Y0 + 28, o.IK ?? 'I_K', 'F', 'middle');
+  name(s, XE, Y0 + 28, o.IK ?? 'I_K', 'M', 'middle');
   if (!o.ohneNamen) {
     T(s, X0 + 16, YA - 6, 'Leerlauf', { fill: C.GRAU });
     T(s, XE - 42, Y0 - 44, 'Kurzschluss', { fill: C.GRAU });
@@ -149,10 +150,10 @@ export function kennlinie(o: { U0?: string; IK?: string; punkte?: { t: number; u
   for (const q of p) {
     const x = X(q.t), y = Y(q.t);
     line(s, X0, y, x, y, { 'stroke-dasharray': '6 4', stroke: C.L, 'stroke-width': 1.5 });
-    line(s, x, y, x, Y0, { 'stroke-dasharray': '6 4', stroke: C.F, 'stroke-width': 1.5 });
+    line(s, x, y, x, Y0, { 'stroke-dasharray': '6 4', stroke: C.M, 'stroke-width': 1.5 });
     s.append(el('circle', { cx: x, cy: y, r: 6, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
     name(s, X0 - 12, y + 8, q.u, 'L', 'end');
-    name(s, x, Y0 + 28, q.i, 'F', 'middle');
+    name(s, x, Y0 + 28, q.i, 'M', 'middle');
     if (q.n) T(s, o.last ? x + 24 : x + 10, o.last ? y + 8 : y - 10, q.n, { 'font-weight': 600 });
   }
   return s;
@@ -225,7 +226,7 @@ export function messbereich(art: 'spannung' | 'strom', o: { Rm?: string; Im?: st
     kreis(s, 425, y, 30, 'V');
     T(s, 425, 82, 'Messwerk', { 'text-anchor': 'middle', 'font-size': 17, fill: C.GRAU });
     if (o.Rm) T(s, 500, 92, o.Rm, { 'font-size': 19 });
-    if (o.Im) { pfeil(s, 'F', 470, y - 14, 540, y - 14); name(s, 505, y - 26, o.Im, 'F', 'middle'); }
+    if (o.Im) { pfeil(s, 'M', 470, y - 14, 540, y - 14); name(s, 505, y - 26, o.Im, 'M', 'middle'); }
     pfeil(s, 'F', 165, y + 40, 275, y + 40); name(s, 220, y + 70, o.Uv ?? 'U_V', 'F', 'middle');
     pfeil(s, 'F', 380, y + 62, 470, y + 62); name(s, 425, y + 92, o.Um ?? 'U_m', 'F', 'middle');
     pfeil(s, 'L', 60, 290, 580, 290); name(s, 320, 280, o.U ?? 'U (neuer Messbereich)', 'L', 'middle');

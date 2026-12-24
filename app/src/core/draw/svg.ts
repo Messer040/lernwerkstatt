@@ -404,7 +404,16 @@ export function kraefteplan(
     if (n < 1) { dx = -1; dy = 1; } else { dx /= n; dy /= n; }
     if (Math.abs(dy) < 0.3) dy = 1;
     if (t === 'A' && fs.length && Math.sin((fs[0].a * Math.PI) / 180) < -0.9 && dy > 0) { dx = 0; dy = -1; } // erster Pfeil nach unten: A darüber, sonst liegt es auf dem Namen
-    txt(s, px + dx * 18, py + dy * 18 + 5, t, { 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 17 });
+    // Nur wenn dort ein Pfeil oder ein Name liegt: nächste freie Stelle rund um die Ecke suchen
+    let [bx, by] = [px + dx * 18, py + dy * 18];
+    if (!frei(bx, by, 1)) {
+      const w0 = Math.atan2(dy, dx);
+      const plaetze = [19, 25, 31].flatMap((r) => [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8].map((i) => [px + r * Math.cos(w0 + (i * Math.PI) / 8), py + r * Math.sin(w0 + (i * Math.PI) / 8)]));
+      const ziel = plaetze.find(([u, v]) => frei(u, v, 5)) ?? plaetze.find(([u, v]) => frei(u, v, 1));
+      if (ziel) [bx, by] = ziel;
+    }
+    belegt.push([bx - 6, by - 7, bx + 6, by + 7]);
+    txt(s, bx, by + 5, t, { 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 17 });
   };
   const seitlich = (x0: number, y0: number, x1: number, y1: number, t: string, oben: boolean) => {
     const len = Math.hypot(x1 - x0, y1 - y0) || 1, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
@@ -414,6 +423,24 @@ export function kraefteplan(
     const w = t.replace(/_/g, '').length * 9.5;
     const off = 12 + (w / 2) * Math.abs(nx) + 9 * Math.abs(ny);
     return [mx + nx * off, my + ny * off + 5];
+  };
+  // Was A und E nicht decken dürfen: alle Pfeile und Namen (auch die noch nicht gezeigten, damit A von Schritt zu Schritt stehen bleibt)
+  const [ax, ay] = [X(0), Y(0)], [zx, zy] = [X(pts[pts.length - 1][0]), Y(pts[pts.length - 1][1])];
+  const pfeile = fs.map((_, i) => [X(pts[i][0]), Y(pts[i][1]), X(pts[i + 1][0]), Y(pts[i + 1][1])]);
+  const namen: [number, number, string][] = fs.map((q, i) => { const [a, b, c, d] = pfeile[i], [lx, ly] = seitlich(a, b, c, d, q.lab, true); return [lx, ly - 4, q.lab]; });
+  if (o.R !== false) { pfeile.push([ax, ay, zx, zy]); const [lx, ly] = seitlich(ax, ay, zx, zy, o.R ?? 'F_r', false); namen.push([lx, ly, o.R ?? 'F_r']); }
+  const belegt = namen.map(([x0, y0, t]) => { const w = t.replace(/_/g, '').length * 4.6; return [x0 - w, y0 - 13, x0 + w, y0 + 6]; });
+  belegt.push([0, 0, 20 + (o.titel ?? 'Kräfteplan: Kräfte aneinanderreihen').length * 9, 32]); // Titel
+  if (o.Mk) belegt.push([0, 32, 160, 54]);
+  const frei = (cx: number, cy: number, rand: number) => {
+    const [l, r, ob, un] = [cx - 6 - rand, cx + 6 + rand, cy - 7 - rand, cy + 7 + rand];
+    if (l < 0 || r > 640 || un > h) return false;
+    if (belegt.some(([x0, y0, x1, y1]) => l < x1 && r > x0 && ob < y1 && un > y0)) return false;
+    return !pfeile.some(([x0, y0, x1, y1]) => {
+      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 2));
+      for (let i = 0; i <= n; i++) { const u = x0 + ((x1 - x0) * i) / n, v = y0 + ((y1 - y0) * i) / n; if (u > l && u < r && v > ob && v < un) return true; }
+      return false;
+    });
   };
   aussen(X(0), Y(0), 'A');
   fs.forEach((q, i) => {

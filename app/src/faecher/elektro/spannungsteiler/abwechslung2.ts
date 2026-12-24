@@ -180,7 +180,7 @@ const T17: Task = task<S17>({
       'Gut für die Steuerung: Zwischen 0 °C und 75 °C misst sie nie 0 V. Kommen trotzdem 0 V, ist das Kabel gebrochen.',
     ];
   },
-  loesungsbild: (p) => teiler({ U: `U = ${V(p.U)}`, R1: '10 kΩ', R2: kO(p.R2), U2: `U2 = ${V(u17(p, 1))}`, U1: `U1 = ${V(p.U - u17(p, 1))}`, pol: true }),
+  loesungsbild: (p) => teiler({ U: `U = ${V(p.U)}`, R1: '10 kΩ', R2: kO(p.R2), U2: `U2 = ${V(u17(p, 1))}`, U1: `U1 = ${V(p.U - u17(p, 1))}`, pol: true, ntc: 'R1' }),
 });
 
 // ---------- st18: Schleifdraht auf dem Lineal, ρ aus dem Tabellenbuch ----------
