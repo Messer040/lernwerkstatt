@@ -1,6 +1,7 @@
 // Kapitel «Eisen-Kohlenstoff-Diagramm und Gefüge» (Buchpaket P38, 11.12.2026, alter Fe-C-Trainer umgezogen).
 // Quellen: FK S. 340–344, 371–373, 376; TB S. 164–166. Eigene Worte, kein Buchtext.
 import type { Begriff, Kapitel } from '../../../core/types';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 import { abkuehlkurve, baufehler, fecGanz, gitterBild, legierung, schliff, stahlecke } from './bilder';
 
@@ -56,5 +57,5 @@ export const feC: Kapitel = {
     test: 'Zuerst: über oder unter 723 °C? Dann: links oder rechts von 0,8 %? Über 723 °C noch prüfen: über G–S bzw. S–E = nur Austenit.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

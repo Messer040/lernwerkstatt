@@ -4,6 +4,7 @@
 // Zylinder im Schnitt mit Dichtungen in Maschinenelemente › Dichtungen. Grafcet folgt im Kapitel «Grafcet und Ablaufsteuerung» (P53).
 import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 
 export const pneumatik: Kapitel = {
@@ -39,5 +40,5 @@ export const pneumatik: Kapitel = {
     falle: 'Beim Einfahren die Ringfläche vergessen, bar nicht in N/cm² umrechnen, beim Luftverbrauch nur p_e statt p_e + p_amb nehmen, Wechsel- und Zweidruckventil verwechseln.',
     test: 'Zuerst die Ruhestellung lesen, dann Schritt für Schritt: Welches Ventil wird betätigt, wohin geht die Luft, welche Seite des Kolbens bekommt Druck?',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };
