@@ -96,7 +96,7 @@ export const ABWECHSLUNG_S: SchrittMap = {
   },
 
   fg59: (p: { d: number; lk: number; p: number }) => {
-    const pn = p.p / 10, F = (pn * Math.PI * p.d * p.d) / 4, A1 = Math.PI * p.d * p.lk, t = F / A1, v = 10 / (Math.round(t * 100) / 100), grenz = 10 * A1;
+    const pn = p.p / 10, F = (pn * Math.PI * p.d * p.d) / 4, A1 = Math.PI * p.d * p.lk, t = F / A1, v = 10 / (Math.round(t * 100) / 100), grenz = 10 * Math.round(A1);
     const b = (F0 = 'F', u = ''): Bild => () => A.kappe({ d: `⌀${p.d}`, l: `${p.lk}`, F: F0, p: `p = ${p.p} bar`, unten: u });
     const tab = (z?: [number, number][]): Bild => H.klebTab(['Methylmethacrylat', 'Epoxidharz', 'Phenolharz'], z ? [] : [1], z);
     return E([
@@ -107,7 +107,7 @@ export const ABWECHSLUNG_S: SchrittMap = {
       [`c) Die Kraft verteilt sich auf die Klebfläche: ${eq(`τ = ${g0(F)} : ${g0(A1)} ≈ ${g2(t)} N/mm²`)}.`, res(mantel(`π · ${p.d}`, `${p.lk}`, `${g0(F)} N auf ${g0(A1)} mm²`), `τ = ${g0(F)} : ${g0(A1)} ≈ ${g2(t)} N/mm²`)],
       ['d) Such im Tabellenbuch die Zeile Epoxidharz, Spalte τ_B. Dort steht 10…35. Nimm den kleinsten Wert: <b>10 N/mm²</b>. So bist du auf der sicheren Seite.', tab([[1, 0], [1, 3]])],
       [`e) Teile, was der Klebstoff aushält, durch das, was da ist: ${eq(`ν = 10 : ${g2(t)} ≈ ${g2(v)}`)}.`, res(balken('Scherspannung', [['vorhanden', t, `${g2(t)} N/mm²`], ['τ_B', 10, '10 N/mm²', '#cfe6d6']]), `ν = 10 : ${g2(t)} ≈ ${g2(v)}`)],
-      [`Kontrolle mit Kräften: Die Klebung hält bis ${eq(`10 · ${g0(A1)} = ${g0(10 * Math.round(A1))} N`)}. Das Öl drückt mit ${g0(F)} N. ${eq(`${g0(10 * Math.round(A1))} : ${g0(F)} ≈ ${g1(grenz / F)}`)}, wie in e). Warnung: Druckteile nie ohne Druckprüfung benutzen.`, balken('Kräfte', [['Öl', F, `${g0(F)} N`, '#f7d3e1'], ['Klebung hält', grenz, `${g0(10 * Math.round(A1))} N`, '#cfe6d6']])],
+      [`Kontrolle mit Kräften: Die Klebung hält bis ${eq(`10 · ${g0(A1)} = ${g0(grenz)} N`)}. Das Öl drückt mit ${g0(F)} N. ${eq(`${g0(grenz)} : ${g0(F)} ≈ ${g2(grenz / F)}`)}, gleich wie in e). Warnung: Druckteile nie ohne Druckprüfung benutzen.`, balken('Kräfte', [['Öl', F, `${g0(F)} N`, '#f7d3e1'], ['Klebung hält', grenz, `${g0(grenz)} N`, '#cfe6d6']])],
     ]);
   },
 };
