@@ -62,8 +62,8 @@ export function wellSchnitt(zeige: number[] = [1, 2, 3, 4, 5, 6], titel = 'Harmo
   kugellager(s, 430, cy - 52, 28, 30);
   kugellager(s, 430, cy + 22, 28, 30);
   mitte(s, 20, cy, 625, cy);
-  txt(s, 46, cy - 26, 'Antrieb', { 'font-size': 17, fill: C.GRAU });
-  txt(s, 548, cy - 30, 'Abtrieb', { 'font-size': 17, fill: C.GRAU });
+  txt(s, 46, cy + 38, 'Antrieb', { 'font-size': 18.5, fill: C.GRAU });
+  txt(s, 540, cy - 30, 'Abtrieb', { 'font-size': 18.5, fill: C.GRAU });
   const N: Record<number, [number, number, number, number]> = {
     1: [70, 60, 100, cy - 10],
     2: [250, 300, 252, cy + 40],

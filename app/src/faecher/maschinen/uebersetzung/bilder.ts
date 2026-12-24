@@ -28,7 +28,6 @@ export function reihe(o: Reihe) {
   const cy = 145;
   const start = s.childNodes.length;
   let yMin = Infinity, yMax = -Infinity;
-  const belegt: { x0: number; x1: number; y: number }[] = [];
   let cx = 320 - (k * summe) / 2 + (k * o.zs[0]) / 2;
   const mitten: { cx: number; cy: number; r: number }[] = [];
   let ph = 0, cyAkt = cy;
@@ -49,42 +48,59 @@ export function reihe(o: Reihe) {
     kranz(s, cx, cyAkt, r, z, FARBEN[i % FARBEN.length], { echt: true, phase: ph });
     mitten.push({ cx, cy: cyAkt, r });
   });
+  type Kasten = { x0: number; x1: number; y0: number; y1: number };
+  const belegt: Kasten[] = [];
+  const breite = (t: string, z = 8.9) => t.replace(/_/g, '').length * z;
+  const kasten = (x: number, y: number, w: number, anker: string): Kasten => {
+    const x0 = anker === 'end' ? x - w : anker === 'middle' ? x - w / 2 : x;
+    return { x0, x1: x0 + w, y0: y - 14, y1: y + 5 };
+  };
+  const deckt = (k1: Kasten) => belegt.some((b) => k1.x0 < b.x1 + 8 && k1.x1 > b.x0 - 8 && k1.y0 < b.y1 && k1.y1 > b.y0);
+  /** Berührt der Text ein Rad (Kopfkreis + 3)? */
+  const aufRad = (q: Kasten) => mitten.some((m) => Math.hypot(m.cx - Math.max(q.x0, Math.min(m.cx, q.x1)), m.cy - Math.max(q.y0, Math.min(m.cy, q.y1))) < m.r + k + 3);
+  // Erstes Rad: Text nach links, letztes Rad: nach rechts, damit er nicht über das Nachbarrad läuft
+  const lage = mitten.map((g, i): [number, string] => (i === 0 && g.r < 50 ? [g.cx + 12, 'end'] : i === mitten.length - 1 && i > 0 && g.r < 50 && g.cx < 540 ? [g.cx - 12, 'start'] : [g.cx, 'middle']));
+  const merke = (q: Kasten) => {
+    belegt.push(q);
+    yMin = Math.min(yMin, q.y0 - 2);
+    yMax = Math.max(yMax, q.y1);
+  };
   mitten.forEach((g, i) => {
     const cw = i % 2 === 0 ? o.cw : !o.cw;
-    const ra = g.r + k;
-    const rp = Math.max(g.r * 0.62, 20);
     if (o.frage?.includes(i)) {
+      // Scheibe unter dem «?»: sonst läuft das Mittellinienkreuz durch das Zeichen
+      s.append(el('circle', { cx: g.cx, cy: g.cy, r: Math.max(13, Math.min(16, g.r * 0.25)), fill: C.GESTELL, stroke: '#555' }));
       txt(s, g.cx, g.cy + 8, '?', { fill: C.V, 'font-weight': 700, 'font-size': 22, 'text-anchor': 'middle' });
     } else if (!o.nurErster || i === 0) {
-      drehsinn(s, g.cx, g.cy, rp, cw, -90, 110);
+      drehsinn(s, g.cx, g.cy, Math.max(g.r * 0.62, 20), cw, -90, 110);
     }
-    // Erstes Rad: Text nach links, letztes Rad: nach rechts, damit er nicht über das Nachbarrad läuft
-    const letzt = i === mitten.length - 1;
-    const [xt, anker] = i === 0 && g.r < 50 ? [g.cx + 12, 'end'] : letzt && i > 0 && g.r < 50 && g.cx < 540 ? [g.cx - 12, 'start'] : [g.cx, 'middle'];
-    // Deckt die obere Beschriftung eine frühere (lange Texte wie «z_Z = 20 → 300»), kommt sie unter das Rad
-    const oben = o.oben?.[i] ?? `z_${i + 1} = ${o.zs[i]}`;
-    const w = oben.replace(/_/g, '').length * 8.9;
-    const x0 = anker === 'end' ? xt - w : anker === 'middle' ? xt - w / 2 : xt;
-    let yO = Math.min(g.cy - ra - 16, g.cy - rp - 12);
-    const deckt = (y: number) => belegt.some((b) => x0 < b.x1 + 6 && x0 + w > b.x0 - 6 && Math.abs(b.y - y) < 19);
-    let xO = xt;
-    if (deckt(yO)) {
-      if (o.unten?.[i]) yO -= 20;
-      else {
-        // unter das Rad, und nicht in das nächste Rad hinein
-        yO = g.cy + ra + 22;
-        const n = mitten[i + 1];
-        if (n) xO -= Math.max(0, x0 + w - (n.cx - n.r - 8));
-      }
-    }
-    while (deckt(yO)) yO -= 20;
-    belegt.push({ x0: x0 + xO - xt, x1: x0 + xO - xt + w, y: yO });
-    txt(s, xO, yO, oben, { 'text-anchor': anker, 'font-size': 16 });
-    // Untere Beschriftung tiefer setzen, wenn sie der vorherigen zu nahe kommt
-    const yU = g.cy + ra + 22 + (i > 0 && o.unten?.[i - 1] && g.cx - mitten[i - 1].cx < 110 ? 22 : 0);
-    if (o.unten?.[i]) txt(s, xt, yU, o.unten[i], { 'text-anchor': anker, 'font-size': 16, fill: o.unten[i].startsWith('M') ? C.M : C.V, 'font-weight': 600 });
-    yMin = Math.min(yMin, yO - 16, g.cy - ra);
-    yMax = Math.max(yMax, g.cy + ra, yO + 4, o.unten?.[i] ? yU + 4 : -Infinity);
+    yMin = Math.min(yMin, g.cy - g.r - k);
+    yMax = Math.max(yMax, g.cy + g.r + k);
+  });
+  // Untere Beschriftung (unter dem Ende der Mittellinie), tiefer nur, wenn sie eine andere deckt
+  mitten.forEach((g, i) => {
+    const t = o.unten?.[i];
+    if (!t) return;
+    const [x, anker] = lage[i];
+    let y = g.cy + g.r + k + 27;
+    while (deckt(kasten(x, y, breite(t, 9.3), anker))) y += 4;
+    merke(kasten(x, y, breite(t, 9.3), anker));
+    txt(s, x, y, t, { 'text-anchor': anker, 'font-size': 16, fill: t.startsWith('M') ? C.M : C.V, 'font-weight': 600 });
+  });
+  // Obere Beschriftung: nächster Platz, an dem sie weder ein Rad noch einen Text deckt (lange Texte wie «z_Z = 20 → 300»)
+  mitten.forEach((g, i) => {
+    const t = o.oben?.[i] ?? `z_${i + 1} = ${o.zs[i]}`;
+    const [x, anker] = lage[i], w = breite(t), ra = g.r + k;
+    const yO = Math.min(g.cy - ra - 16, g.cy - Math.max(g.r * 0.62, 20) - 12);
+    let best = { x, y: yO, c: Infinity };
+    for (const [y0, weg] of [[yO, -1], [g.cy + ra + 27, 1]])
+      for (let dx = -60; dx <= 60; dx += 4)
+        for (let dy = 0; dy <= 60; dy += 4) {
+          const c = Math.abs(dx) + 1.2 * dy + (weg > 0 ? 45 : 0), q = kasten(x + dx, y0 + weg * dy, w, anker);
+          if (c < best.c && q.x0 >= 4 && q.x1 <= 636 && !deckt(q) && !aufRad(q)) best = { x: x + dx, y: y0 + weg * dy, c };
+        }
+    merke(kasten(best.x, best.y, w, anker));
+    txt(s, best.x, best.y, t, { 'text-anchor': anker, 'font-size': 16 });
   });
   // Die Räder wandern je nach Zähnezahl nach oben oder unten: alles senkrecht ins Blatt schieben (Rand 6)
   const dy = yMin < 6 ? 6 - yMin : yMax > 294 ? Math.max(294 - yMax, 6 - yMin) : 0;
@@ -115,16 +131,19 @@ export interface Schema {
  */
 export function schema(o: Schema) {
   const n = o.stufen.length;
-  const halb = o.stufen.flat().map((z) => z / 2);
+  // Verhältnis der Module: Eine Stufe bekommt nur dann einen grösseren Modul, wenn das grosse Rad der Stufe davor
+  // sonst die übernächste Welle berühren würde (im echten Getriebe ebenso: langsame Stufe = grösserer Modul).
+  const f: number[] = [1];
+  for (let i = 1; i < n; i++) f.push(Math.max(f[i - 1], (1.2 * (o.stufen[i - 1][1] / 2 + 1) * f[i - 1]) / ((o.stufen[i][0] + o.stufen[i][1]) / 2)));
   // Höhe in «Radien»: oberstes Rad oben, dann pro Stufe r_a + r_b, unterstes Rad unten
-  const einheiten = halb[0] + o.stufen.reduce((a, [za, zb]) => a + za / 2 + zb / 2, 0) + halb[halb.length - 1];
+  const einheiten = o.stufen[0][0] / 2 + o.stufen.reduce((a, [za, zb], i) => a + (f[i] * (za + zb)) / 2, 0) + (f[n - 1] * o.stufen[n - 1][1]) / 2;
   const k = Math.min(250 / einheiten, 3.4); // px pro Zahn = Modul im Bild
   const dx = n === 1 ? 0 : Math.min(130, 240 / (n - 1));
   const X = o.stufen.map((_, i) => 320 + i * dx - ((n - 1) * dx) / 2);
-  const Y: number[] = [46 + halb[0] * k];
-  o.stufen.forEach(([za, zb], i) => Y.push(Y[i] + ((za + zb) / 2) * k));
+  const Y: number[] = [46 + (o.stufen[0][0] / 2) * k];
+  o.stufen.forEach(([za, zb], i) => Y.push(Y[i] + ((za + zb) / 2) * k * f[i]));
   // Unterkante: tiefster Kopfkreis + Rand
-  const unten = Math.max(...o.stufen.flatMap(([za, zb], i) => [Y[i] + (za / 2 + 1) * k, Y[i + 1] + (zb / 2 + 1) * k]));
+  const unten = Math.max(...o.stufen.flatMap(([za, zb], i) => [Y[i] + (za / 2 + 1) * k * f[i], Y[i + 1] + (zb / 2 + 1) * k * f[i]]));
   const yG1 = 18, yG2 = Math.max(unten + 34, Y[n] + 40);
   const h = Math.round(yG2 + (o.ab && !o.trommel ? 36 : 14));
   const s = blatt(h, 'Getriebeschema mit Gehäuse, Lagern, Wellen und Zahnrädern');
@@ -147,8 +166,9 @@ export function schema(o: Schema) {
   }
   let nr = 0;
   o.stufen.forEach(([za, zb], i) => {
-    radSchnitt(s, X[i], Y[i], (za / 2) * k, { mod: k, fill: FARBEN[0], b: 13 });
-    radSchnitt(s, X[i], Y[i + 1], (zb / 2) * k, { mod: k, fill: C.STAHL, b: 13 });
+    const m = k * f[i];
+    radSchnitt(s, X[i], Y[i], (za / 2) * m, { mod: m, fill: FARBEN[0], b: 13 });
+    radSchnitt(s, X[i], Y[i + 1], (zb / 2) * m, { mod: m, fill: C.STAHL, b: 13 });
     const na = o.namen?.[nr] ?? `z_${nr + 1} = ${za}`;
     const nb = o.namen?.[nr + 1] ?? `z_${nr + 2} = ${zb}`;
     nr += 2;

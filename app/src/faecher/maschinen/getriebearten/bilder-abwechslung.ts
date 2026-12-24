@@ -23,7 +23,7 @@ export function kegelSchnecke(p: { zk: [number, number]; zs: [number, number] })
   s.append(el('circle', { cx: xs, cy: ys, r: 13, fill: '#cfd6de', stroke: C.INK, 'stroke-width': 1.8 }));
   rect(xs - 62, Y - 22, 124, 44, '#f3e3b4'); // Schnecke
   for (let x = xs - 52; x < xs + 52; x += 17) line(s, x, Y + 22, x + 9, Y - 22, { 'stroke-width': 1.4 });
-  mittellinie(s, X, 6, X, Y + 16); mittellinie(s, X - 16, Y, 590, Y);
+  mittellinie(s, X, 74, X, Y + 16); mittellinie(s, X - 16, Y, 590, Y);
   mittellinie(s, xs - 104, ys, xs + 104, ys); mittellinie(s, xs, Y + 34, xs, ys + 104);
   for (const x of [280, 530]) for (const q of [-1, 1]) line(s, x - 13, Y + q * 12, x + 13, Y + q * 12, { 'stroke-width': 2 }); // Lager
   txt(s, X - r1 - 10, Y - r2 + 6, `z_1 = ${p.zk[0]}`, { 'font-size': FS, 'text-anchor': 'end' });

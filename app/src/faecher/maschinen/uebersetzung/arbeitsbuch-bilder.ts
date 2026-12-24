@@ -27,7 +27,7 @@ export function winkelschleifer(p: { z1: number; z2: number }, o: { d: string; n
   // Tellerrad unter der Motorwelle, Ritzel darüber: beide Teilkegel laufen zum Punkt (xs, ya)
   viel(s, [[xs - r2, ya + r1], [xs - r2 + b, ya + r1 * q], [xs + r2 - b, ya + r1 * q], [xs + r2, ya + r1], [xs + r2 - 10, ya + r1 + 26], [xs - r2 + 10, ya + r1 + 26]], '#bcd3ee');
   viel(s, [[xs - r2, ya - r1], [xs - r2 + b, ya - r1 * q], [xs - r2 + b, ya + r1 * q], [xs - r2, ya + r1]], C.HOLZ);
-  mittellinie(s, 40, ya, xs + 20, ya);
+  mittellinie(s, 184, ya, xs + 20, ya); // erst ab dem Motor, sonst läuft sie durch die Schrift
   mittellinie(s, xs, ya - 20, xs, yT + 26);
   // Beschriftung
   txt(s, xs - r2 - 2, ya - r1 - 14, `z_1 = ${p.z1}`, { ...T, 'text-anchor': 'middle' });

@@ -135,7 +135,8 @@ export function kennlinieP(p: Kenn, o: { moment?: boolean; mitte?: boolean } = {
       d += ` L${x(n).toFixed(1)},${ym(n).toFixed(1)}`;
     }
     s.append(el('path', { d, fill: 'none', stroke: C.M, 'stroke-width': 3.5 }));
-    txt(s, x(p.nX * 0.36), ym(p.nX * 0.3) - 14, 'Drehmoment M', { 'font-size': FS, fill: C.M, 'font-weight': 600 });
+    const nT = o.mitte ? p.nM : p.nX * 0.36; // mit Hilfslinie bei nM rechts davon anschreiben
+    txt(s, x(nT) + (o.mitte ? 10 : 0), ym(o.mitte ? nT : p.nX * 0.3) - 14, 'Drehmoment M', { 'font-size': FS, fill: C.M, 'font-weight': 600 });
   }
   s.append(el('path', { d: `M${X0},${Y0} L${x(p.nE)},${yP} L${x(p.nX)},${yP}`, fill: 'none', stroke: C.V, 'stroke-width': 4 }));
   txt(s, x(p.nX * 0.4), yP - 14, `P = ${fmt(p.P)} kW`, { 'font-size': FS, fill: C.V, 'font-weight': 600 });

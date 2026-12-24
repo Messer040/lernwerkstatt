@@ -38,7 +38,7 @@ function rahmen(s: S, titel: string) {
   rect(s, 18, YA - 30, 84, 60, '#cfe3c8', '#4c7a3f', 1.5);
   for (let x = 26; x < 98; x += 8) s.append(el('line', { x1: x, y1: YA - 26, x2: x, y2: YA + 26, stroke: '#4c7a3f', 'stroke-width': 0.8 }));
   txt(s, 60, YA + 48, 'Motor', { 'font-size': 21, 'text-anchor': 'middle', fill: C.GRAU });
-  txt(s, 610, YB - 20, 'Abtrieb', { 'font-size': 21, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 582, YB - 20, 'Abtrieb', { 'font-size': 21, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, 20, 466, titel, { 'font-size': 21, fill: C.GRAU }); // links beginnen, lange Titel passen sonst nicht ins Blatt
 }
 
@@ -116,7 +116,7 @@ export function kupplung(zu: Stufe3 | null, o: { zs?: [number, number][]; fluss?
     const spalt = offen ? 9 : 0;
     rect(s, xr - 16 - spalt, YA - 26, 8, 52, KUPPL, KUPPL_R);
     rect(s, xr - 26 - spalt, YA - 12, 10, 24, '#9fb8d4', C.STAHLRAND);
-    txt(s, xr - 14, YA + 46, 'K' + k, { 'font-size': 21, 'text-anchor': 'middle', 'font-weight': 600, fill: offen ? C.GRAU : KUPPL_R });
+    txt(s, xr - 23, YA + 46, 'K' + k, { 'font-size': 21, 'text-anchor': 'middle', 'font-weight': 600, fill: offen ? C.GRAU : KUPPL_R });
   });
   if (zu && o.fluss !== false) kraftfluss(s, XS[zu - 1]);
   return s;
@@ -167,20 +167,20 @@ export function kombiniert(zu: 1 | 2 | null, o: { z?: KombiZ; fluss?: boolean; z
     const offen = zu !== k, sp = offen ? 9 : 0, x0 = xRad + seite * 11;
     rect(s, seite > 0 ? x0 : x0 - 8, YZ - 26, 8, 52, KUPPL, KUPPL_R);
     rect(s, seite > 0 ? x0 + 8 + sp : x0 - 16 - sp, YZ - 26, 8, 52, KUPPL, KUPPL_R);
-    txt(s, x0 + seite * 14, YZ + 44, 'K' + k, { 'font-size': 17, 'text-anchor': 'middle', 'font-weight': 600, fill: offen ? C.GRAU : KUPPL_R });
+    txt(s, x0 + seite * 19, YZ + 44, 'K' + k, { 'font-size': 17, 'text-anchor': 'middle', 'font-weight': 600, fill: offen ? C.GRAU : KUPPL_R });
   };
   kuppl(XA, 1, 2);
   kuppl(XB, -1, 1);
   // Beschriftung
-  const zt = (n: number, x: number, y: number, a: 'start' | 'end') =>
+  const zt = (n: number, x: number, y: number, a: 'start' | 'middle' | 'end') =>
     txt(s, x, y, 'z' + SUB[n - 1] + (o.zahlen ? ' = ' + (z as unknown as Record<string, number>)['z' + n] : ''), { 'font-size': 17, 'font-style': 'italic', 'text-anchor': a });
   zt(6, XC + 22, YS - 14, 'start');
-  zt(5, XC - 22, YZ + r56[0] + 20, 'end');
-  zt(4, XA - 22, YZ - r34[1] - 10, 'end');
+  zt(5, XC, YZ + r56[0] + 24, 'middle'); // mitten unter dem Rad: links daneben steht das Gehäuse
+  zt(4, XA, YZ - r34[1] - 14, 'middle'); // mitten über dem Rad: links daneben steht z6
   zt(3, XA - 22, YAN + 28, 'end');
   zt(2, XB + 22, YZ - r12[1] - 10, 'start');
   zt(1, XB + 22, YAN + 28, 'start');
-  txt(s, 600, YS - 44, 'Arbeitsspindel', { 'font-size': 17, 'text-anchor': 'end', fill: C.GRAU });
+  txt(s, 576, YS - 44, 'Arbeitsspindel', { 'font-size': 17, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, 576, YZ - 16, 'Zwischenwelle', { 'font-size': 17, 'text-anchor': 'end', fill: C.GRAU });
   txt(s, 576, YAN - 16, 'Antriebswelle', { 'font-size': 17, 'text-anchor': 'end', fill: C.GRAU });
   // unter der Bremse, zweizeilig: oben kreuzte der Text Gehäuse und Rad z6

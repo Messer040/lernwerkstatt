@@ -118,11 +118,13 @@ export function differential(o: { titel?: string; namen?: boolean } = {}): S {
   txt(s, cx - 44, 56, 'n₂', { 'font-size': 17.5, 'font-style': 'italic' });
   txt(s, cx - 44, 334, 'n₃', { 'font-size': 17.5, 'font-style': 'italic' });
   if (o.namen !== false) {
+    const line2 = (x1: number, y1: number, x2: number, y2: number) => s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': 1 }));
     const lab = (x: number, y: number, t: string, zx: number, zy: number, a: 'start' | 'end' = 'start') => {
       s.append(el('line', { x1: a === 'start' ? x - 4 : x + 4, y1: y - 4, x2: zx, y2: zy, stroke: C.INK, 'stroke-width': 1 }));
       txt(s, x, y, t, { 'font-size': 17.5, 'text-anchor': a });
     };
-    lab(30, 120, 'Antrieb', 120, cy - 14, 'start');
+    line2(84, 128, 104, cy - 14); // Hinweislinie unter dem Wort beginnen, nicht quer durch
+    txt(s, 30, 120, 'Antrieb', { 'font-size': 17.5 });
     lab(420, 40, 'Abtrieb 1 (Rad links)', cx + 13, 50);
     lab(420, 350, 'Abtrieb 2 (Rad rechts)', cx + 13, 330);
     lab(492, 120, 'Käfig mit', 452, cy - 60);
