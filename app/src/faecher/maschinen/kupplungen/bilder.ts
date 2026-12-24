@@ -413,7 +413,7 @@ export function lamellen(o: { schalt?: Schalt; n?: number; text?: boolean } = {}
   if (o.text) {
     lab(s, 70, 30, 'Gehäuse', 156, 30, 200, 52);
     lab(s, 490, 280, 'Nabe', 488, 270, 440, cy + 36);
-    if (a === 'keine') txt(s, xe + 92, cy - 80, 'F_N', { 'font-size': FS, fill: C.F, 'font-weight': 600 });
+    if (a === 'keine') txt(s, xe + 40, cy - 98, 'F_N', { 'font-size': FS, fill: C.F, 'font-weight': 600 });
   }
   return s;
 }

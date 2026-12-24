@@ -197,7 +197,7 @@ export function lagerSchnitt(typ: Typ, o: { kraefte?: boolean; name?: boolean; p
   mittellinie(s, 140, CY, 500, CY);
   const k = KRAFT[typ];
   if (o.kraefte) lagerPfeile(s, s, 320, k.r, RICHTUNG[typ], k.a, { labels: true });
-  if (o.pfeile?.r) kraft(s, 320, CY - 36, 320, CY + 4, 'F_1', 330, CY - 14);
+  if (o.pfeile?.r) kraft(s, 320, CY - 36, 320, CY + 4, 'F_1', 330, CY - 14, { stroke: '#fff', 'stroke-width': 5, 'paint-order': 'stroke' });
   if (o.pfeile?.a) kraft(s, 190, CY + 24, 258, CY + 24, 'F_2', 196, CY + 48);
   if (o.name) txt(s, 320, 292, NAME[typ], { 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600 });
   return s;

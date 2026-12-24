@@ -236,11 +236,13 @@ export function morseRing(o: { D?: string } = {}): S {
   // Rechts ist die Bohrung leer (Kegel endet bei x1): Stirnkante quer über die Öffnung
   line(s, xe, y0 - rp(xe), xe, y0 + rp(xe), { stroke: C.INK, 'stroke-width': LB.breit });
   mittellinie(s, x0 - 16, y0, xe + 16, y0);
-  massV(s, y0 - R, y0 + R, x0 - 46, o.D ?? 'D', x0);
-  massH(s, x0, xr, y0 + RO + 34, '109', y0 + R, y0 + RO);
-  notiz(s, xr - 6, y0 - RO - 14, 'Prüffläche ⌀26,2 (Nenndurchmesser)', { 'text-anchor': 'middle', fill: C.L });
+  massV(s, y0 - R, y0 + R, x0 - 46, '', x0);
+  txt(s, x0 - 54, y0, o.D ?? 'D', { 'font-size': 19, fill: C.L, 'text-anchor': 'middle', transform: `rotate(-90 ${x0 - 54} ${y0})` });
+  massH(s, x0, xr, y0 + RO + 34, '', y0 + R, y0 + RO);
+  txt(s, (x0 + xr) / 2, y0 + RO + 27, '109', { 'font-size': 19, fill: C.L, 'text-anchor': 'middle' });
+  notiz(s, xr - 6, y0 - RO - 14, 'Prüffläche ⌀26,2 (Nenndurchmesser)', { 'text-anchor': 'middle', fill: C.L, 'font-size': 19 });
   line(s, xr, y0 - RO - 8, xr, y0 - rp(xr), { stroke: C.L, 'stroke-width': 1.4, 'stroke-dasharray': '5 3' });
-  notiz(s, 330, 322, 'C = 1 : 19,254', { 'text-anchor': 'middle', fill: C.L });
+  notiz(s, 330, 322, 'C = 1 : 19,254', { 'text-anchor': 'middle', fill: C.L, 'font-size': 19 });
   return s;
 }
 
@@ -301,13 +303,13 @@ export function kegelsitz(o: { reihe?: ('steil' | 'flach')[]; gleich?: boolean }
     mittellinie(s, x0 - 12, y0, x1 + 14, y0);
     // F_a auf die Nabe (von rechts nach links)
     const halo = { stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'font-size': 19 };
-    kraft(s, xn1 + 52, y0 - 92, xn1 + 6, y0 - 92, 'F_a', xn1 + 14, y0 - 100, halo);
+    kraft(s, xn1 + 52, y0 - 92, xn1 + 6, y0 - 92, 'F_a', xn1 + 14, y0 - 106, halo);
     // F_N senkrecht auf die Mantelfläche (von der Nabe auf die Welle)
     const len = o.gleich ? 50 : Math.min(70, 9 / Math.sin((w * Math.PI) / 180));
     const xm = (xn0 + xn1) / 2, ym = y0 - ry(xm);
     const nx = -Math.sin((w * Math.PI) / 180), ny = Math.cos((w * Math.PI) / 180);
     const sx = xm - nx * len, sy = ym - ny * len;
-    kraft(s, sx, sy, xm, ym - 2, 'F_N', sx + 8, sy + 6, halo);
+    kraft(s, sx, sy, xm, ym - 2, 'F_N', sx + 8, sy + (o.gleich ? 24 : 6), halo);
     s.append(el('circle', { cx: px + 26, cy: 34, r: 16, fill: '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
     txt(s, px + 26, 41, 'AB'[i], { 'font-size': 19, 'font-weight': 700, 'text-anchor': 'middle' });
     notiz(s, px + 160, y0 + 134, art === 'steil' ? 'steiler Kegel' : 'flacher Kegel', { 'text-anchor': 'middle', 'font-size': 19 });

@@ -82,7 +82,7 @@ export function buchse(z: (typeof BUCHSEN)[number], b: number): S {
 }
 
 export function lagerstelle(zeilen: typeof LAGER): S {
-  const s = blatt(540, 'Lagerstelle mit zwei Sicherungsringen und Tabellen'), y = 150;
+  const s = blatt(550, 'Lagerstelle mit zwei Sicherungsringen und Tabellen'), y = 150;
   for (const v of [-1, 1]) s.append(el('polygon', { points: [[150, 70], [330, 70], [330, 112], [110, 112], [110, 46], [150, 46]].map(([a, b]) => `${a},${y + v * b}`).join(' '), fill: '#bcd3ee', stroke: C.INK, 'stroke-width': 2 }));
   teil(s, 60, y - 40, 90, 80); teil(s, 150, y - 30, 160, 60); // Welle mit Schulter
   lager(s, 150, y, 56, 30, 70);
@@ -90,11 +90,11 @@ export function lagerstelle(zeilen: typeof LAGER): S {
   mittellinie(s, 40, y, 340, y);
   line(s, 212, y - 70, 400, 60); txt(s, 406, 66, 'Ring A (Gehäuse)', { 'font-size': FS });
   line(s, 212, y - 36, 400, 124); txt(s, 406, 130, 'Ring B (Welle)', { 'font-size': FS });
-  tabelle(s, [30, 130, 210, 290, 370], 290, ['Lager', 'd', 'D', 'B'], zeilen.map((z) => [z.k, String(z.d), String(z.D), String(z.B)]));
+  tabelle(s, [30, 130, 210, 290, 370], 300, ['Lager', 'd', 'D', 'B'], zeilen.map((z) => [z.k, String(z.d), String(z.D), String(z.B)]));
   const rs = [...new Set([...zeilen.map((z) => z.d), ...zeilen.map((z) => z.D)])].sort((a, b) => a - b);
   const halb = rs.filter((x) => RING_WELLE[x] || RING_BOHRUNG[x]).slice(0, 6);
-  tabelle(s, [400, 510, 610], 290, ['Nenn-⌀', 's'], halb.map((x) => [String(x), fmt(RING_WELLE[x] ?? RING_BOHRUNG[x], 2)]), 34);
-  txt(s, 30, 278, 'Wälzlager, mm', { 'font-size': FS, fill: C.GRAU }); txt(s, 400, 278, 'Ringe, mm', { 'font-size': FS, fill: C.GRAU });
+  tabelle(s, [400, 510, 610], 300, ['Nenn-⌀', 's'], halb.map((x) => [String(x), fmt(RING_WELLE[x] ?? RING_BOHRUNG[x], 2)]), 34);
+  txt(s, 30, 288, 'Wälzlager, mm', { 'font-size': FS, fill: C.GRAU }); txt(s, 400, 288, 'Ringe, mm', { 'font-size': FS, fill: C.GRAU });
   return s;
 }
 

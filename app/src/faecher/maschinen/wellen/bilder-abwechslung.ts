@@ -50,7 +50,7 @@ export function seilrolle(o: { F: string; l: string }): S {
     rolle(m, 22, 44, '#c8d3df'); rolle(m - 17, 12, 56, '#c8d3df'); rolle(m + 17, 12, 56, '#c8d3df');
     if (!dreht) for (const q of [-1, 1]) s.append(el('rect', { x: m + q * 32 - 9, y: cy - 17, width: 18, height: 34, fill: '#e3c38f', stroke: '#8a6a3a', 'stroke-width': 1.4 }));
     mittellinie(s, a - 64, cy, b + 64, cy);
-    kraft(s, m, cy + 58, m, cy + 118, o.F, m + 12, cy + 108, { 'font-size': 20 });
+    kraft(s, m, cy + 58, m, cy + 118, o.F, m + 14, cy + 108, { 'font-size': 20 });
     for (const x of [a, b]) kraft(s, x, cy + 122, x, cy + 70, 'F : 2', x + 12, cy + 108, { 'font-size': 20 });
     txt(s, 24, cy - 78, dreht ? 'neu: Rolle fest auf der Achse, Achse dreht' : 'zuerst: Achse steht still, Rolle dreht auf Buchse', { 'font-size': 20, 'font-weight': 600 });
     if (!dreht) massH(s, a, b, cy + 150, '', cy + 126, cy + 126);

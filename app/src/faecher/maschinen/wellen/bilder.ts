@@ -29,7 +29,7 @@ export function szene(typ: Szene, o: { nr?: string } = {}): S {
   const y = 120;
   if (typ === 'welle') {
     rect(s, 40, y - 45, 110, 90, '#d5dbe3', 6);
-    notiz(s, 95, y + 6, 'Motor', { 'text-anchor': 'middle', fill: C.INK });
+    notiz(s, 95, y - 12, 'Motor', { 'text-anchor': 'middle', fill: C.INK });
     rect(s, 150, y - 10, 380, 20);
     [230, 450].forEach((x) => lager(s, x, y, 40));
     rect(s, 520, y - 70, 30, 140, '#c8d3df', 4);
@@ -95,6 +95,10 @@ export function kerben(reihe: Kerbe[], buchstaben = ['A', 'B', 'C', 'D']): S {
     if (k === 'scharf') { top(`M${m - 12},${y} L${m - 12},${y + 18} L${m + 12},${y + 18} L${m + 12},${y} Z`); top(`M${m - 12},${y + h} L${m - 12},${y + h - 18} L${m + 12},${y + h - 18} L${m + 12},${y + h} Z`); }
     if (k === 'rund') { top(`M${m - 18},${y} Q${m - 18},${y + 18} ${m},${y + 18} Q${m + 18},${y + 18} ${m + 18},${y} Z`); top(`M${m - 18},${y + h} Q${m - 18},${y + h - 18} ${m},${y + h - 18} Q${m + 18},${y + h - 18} ${m + 18},${y + h} Z`); }
     if (k === 'riss') { line(s, m, y, m + 2, y + 16, { stroke: C.INK, 'stroke-width': 1.4 }); line(s, m, y + h, m - 2, y + h - 16, { stroke: C.INK, 'stroke-width': 1.4 }); }
+    // Nutkanten in der Ansicht: Volllinie über den ganzen grösseren ⌀, am Grund der V-Rille über den kleineren
+    const halb = k === 'rille' ? 14 : k === 'scharf' ? 12 : k === 'rund' ? 18 : 0;
+    if (halb) for (const q of [-1, 1]) line(s, m + q * halb, y, m + q * halb, y + h, { stroke: RAND, 'stroke-width': 1.4 });
+    if (k === 'rille') line(s, m, y + 20, m, y + h - 20, { stroke: RAND, 'stroke-width': 1.4 });
     mittellinie(s, x - 6, y + h / 2, x + w + 6, y + h / 2);
     txt(s, m, y + h + 34, buchstaben[i], { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 600 });
   });
@@ -157,7 +161,7 @@ export function zapfenWelle(): S {
   nummer(s, '1', 75, 30, 75, y - 30);
   nummer(s, '2', 435, 30, 435, y - 30);
   nummer(s, '3', 560, 190, 560, y + 12);
-  notiz(s, 250, y + 6, 'Wellenmitte', { 'text-anchor': 'middle', fill: C.INK });
+  notiz(s, 250, y - 8, 'Wellenmitte', { 'text-anchor': 'middle', fill: C.INK });
   return gross(s);
 }
 
@@ -222,9 +226,9 @@ export function dreiLastfaelle(reihe: (1 | 2 | 3)[], o: { namen?: boolean } = {}
       pts.push(`${x.toFixed(1)},${(y0 - f).toFixed(1)}`);
     }
     s.append(el('polyline', { points: pts.join(' '), fill: 'none', stroke: C.F, 'stroke-width': 3 }));
-    txt(s, x0 + W / 2, 232, o.namen ? `${'ABC'[i]}: ${FALL_NAME[fall - 1]}` : 'ABC'[i], { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': o.namen ? 17 : 22 });
+    txt(s, x0 + W / 2, 232, o.namen ? `${'ABC'[i]}: ${FALL_NAME[fall - 1]}` : 'ABC'[i], { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': o.namen ? 19 : 22 });
   });
-  return gross(s, o.namen ? 17 : 21);
+  return gross(s, o.namen ? 19 : 21);
 }
 
 /** Vollwelle und Hohlwelle im Querschnitt mit Verlauf der Torsionsspannung (0 in der Mitte, grösste am Rand). */
@@ -268,7 +272,7 @@ export function gelenkwelleHub(o: { a: string; h1: string; h2: string; L1?: stri
   massH(s, g1.x, xa, 30, o.a, g1.y - 14, y1 - 14);
   massV(s, g1.y, y1, 560, o.h1, xa + 14);
   massV(s, g1.y, y2, 620, o.h2, xa + 14);
-  if (o.L1) txt(s, 250, 90, o.L1, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
+  if (o.L1) txt(s, 385, 98, o.L1, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
   if (o.L2) txt(s, 300, 205, o.L2, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
   notiz(s, 10, 285, 'Gelenk hinten: oben ausgefedert, unten eingefedert', { 'font-size': 18 });
   return gross(s, 18);

@@ -61,7 +61,8 @@ export function drehmaschine(o: { namen?: boolean } = {}): S {
   nummer(s, '3', 560, 318, 540, yZ + 6);
   if (o.namen) {
     txt(s, 200, 30, 'Hauptspindel', { 'font-size': FS });
-    txt(s, 430, 236, 'Leitspindel', { 'font-size': FS, 'text-anchor': 'end' });
+    txt(s, 486, 214, 'Leitspindel', { 'font-size': FS });
+    line(s, 482, 212, 430, yL - 7, { stroke: C.INK, 'stroke-width': 1.2 });
     txt(s, 290, 318, 'Zugspindel', { 'font-size': FS, 'text-anchor': 'end' });
   }
   return s;

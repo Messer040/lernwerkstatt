@@ -240,13 +240,13 @@ export function zapfen(o: { d: string; l: string; f: string; n?: string; flaeche
   poly(s, [[90, cy - r - 16], [200, cy - r - 16], [200, cy - r], [x2 + 20, cy - r], [x2 + 20, cy + r], [200, cy + r], [200, cy + r + 16], [90, cy + r + 16]], C.STAHL, { 'stroke-width': 2 });
   line(s, 200, cy - r - 16, 200, cy + r + 16, { stroke: RAND, 'stroke-width': 2 }); // Absatzkante (Schulter) über den ganzen grösseren ⌀
   if (o.flaeche) s.append(el('rect', { x: x1, y: cy - r, width: x2 - x1, height: 2 * r, fill: C.L, 'fill-opacity': 0.16, stroke: C.L, 'stroke-width': 1.2, 'stroke-dasharray': '6 4' }));
-  mittellinie(s, 70, cy, x2 + 60, cy);
+  mittellinie(s, 70, cy, x2 + 34, cy);
   if (o.l) massH(s, x1, x2, 40, o.l, cy - r - 46);
   massV(s, cy - r, cy + r, x2 + 64, o.d, x2 + 20);
-  kraft(s, (x1 + x2) / 2, 56, (x1 + x2) / 2, cy - 10, o.f, (x1 + x2) / 2 + 12, 69, { 'font-size': 21 }); // Beschriftung über dem Lagerbock, nicht auf der Schraffur
+  kraft(s, (x1 + x2) / 2, 56, (x1 + x2) / 2, cy - 10, o.f, (x1 + x2) / 2 + 12, o.l ? 69 : 62, { 'font-size': 21, ...(o.l ? { stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' } : {}) }); // Beschriftung über dem Lagerbock, nicht auf der Schraffur
   if (o.n) {
     s.append(el('path', { d: `M130,${cy + r + 34} A40,14 0 1 0 170,${cy + r + 34}`, fill: 'none', stroke: C.V, 'stroke-width': 2.4, 'marker-end': ref(s, 'V') }));
-    txt(s, 196, cy + r + 52, o.n, { fill: C.V, 'font-size': 20, 'font-weight': 600 });
+    txt(s, 196, cy + r + 70, o.n, { fill: C.V, 'font-size': 20, 'font-weight': 600 });
   }
   return s;
 }
@@ -285,7 +285,9 @@ export function lagerKennung(kz: string): S {
   s.append(el('circle', { cx, cy, r: 74, fill: '#dde3ea', stroke: C.INK, 'stroke-width': 1.5 }));
   s.append(el('circle', { cx, cy, r: 52, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
   mittellinie(s, cx - 150, cy, cx + 150, cy);
-  mittellinie(s, cx, cy - 150 + 6, cx, cy + 150 - 6);
+  // oben unterbrochen: dort steht das Kurzzeichen
+  mittellinie(s, cx, cy - 144, cx, cy - 129);
+  mittellinie(s, cx, cy - 96, cx, cy + 144);
   // Kurzzeichen gebogen auf dem Aussenring
   const id = `${s.getAttribute('data-mid')}bahn`;
   s.querySelector('defs')!.append(el('path', { id, d: `M${cx - 104},${cy} A104,104 0 0 1 ${cx + 104},${cy}` }));
