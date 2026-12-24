@@ -335,7 +335,7 @@ const LISTE: Task[] = [
 
   task({
     id: 'z43', karte: 'kreise', stufe: 2, familie: 'rechnen', src: RB('173, 1. Beispiel'),
-    title: 'Kopfspiel nach Buch: c = 0,167 · m',
+    title: 'Zahnhöhen mit anderem Kopfspiel c',
     gen: buch({ z: 15, m: 1.5, cf: 0.167 }, () => ({ z: rng(14, 60, 1), m: pick([1, 1.25, 1.5, 2, 2.5, 3]), cf: pick([0.1, 0.167, 0.2, 0.3]) })),
     draw: (p) => Z.zahn({ m: `c = ${fmt(p.cf, 3)} · m`, c: 'c', h: 'h = ?', hf: 'h_f = ?' }),
     text: (p) => `Ein aussenverzahntes Zahnrad hat z = ${p.z} Zähne und den Modul ${l('m = ' + mm(p.m))}. Das Kopfspiel ist hier c = ${fmt(p.cf, 3)} · m (nicht 0,25 · m). Berechne a) die Zahnfusshöhe h_f, b) die Zahnhöhe h, c) den Kopfkreisdurchmesser d_a, d) den Fusskreisdurchmesser d_f.`,
