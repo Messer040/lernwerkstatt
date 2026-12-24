@@ -136,7 +136,7 @@ export function unsicherBand(o: { gu: number; go: number; U: number; x?: number 
     line(s, X(g), 76, X(g), 226, { 'stroke-width': 2 });
   }
   line(s, 20, y, 620, y, { stroke: C.GRAU });
-  txt(s, (X(o.gu + o.U) + X(o.go - o.U)) / 2, y + 7, 'sicher gut', { 'font-size': 19, 'text-anchor': 'middle', 'font-weight': 600 });
+  txt(s, (X(o.gu + o.U) + X(o.go - o.U)) / 2, y - 36, 'sicher gut', { 'font-size': 19, 'text-anchor': 'middle', 'font-weight': 600 });
   txt(s, X(o.gu), 38, 'Mindestmass', { 'font-size': 19, 'text-anchor': 'middle' });
   txt(s, X(o.go), 38, 'Höchstmass', { 'font-size': 19, 'text-anchor': 'middle' });
   txt(s, X(o.gu), 64, fmt(o.gu, 3), { 'font-size': 19, 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
@@ -144,7 +144,7 @@ export function unsicherBand(o: { gu: number; go: number; U: number; x?: number 
   txt(s, 320, 308, `schraffiert: unsicher (Grenze ± U, U = ${fmt(o.U * 1000, 0)} µm)`, { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
   if (o.x !== undefined) {
     const xm = X(o.x);
-    line(s, xm, 100, xm, 236, { stroke: C.L, 'stroke-width': 3 });
+    line(s, xm, 122, xm, 236, { stroke: C.L, 'stroke-width': 3 });
     s.append(el('path', { d: `M${xm},${236} l-8,14 l16,0 z`, fill: C.L }));
     txt(s, Math.min(530, Math.max(110, xm)), 274, `Messwert ${fmt(o.x, 3)}`, { 'font-size': 19, 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
   }
@@ -171,7 +171,7 @@ export function kmgPlatte(o: { X0: number; Y0: number; b: [number, number][]; l?
   // Werkstückkoordinaten
   line(s, px, py, px + 60, py, { 'stroke-width': 2.5, 'marker-end': ref(s, 'D') });
   line(s, px, py, px, py - 60, { 'stroke-width': 2.5, 'marker-end': ref(s, 'D') });
-  txt(s, px + 64, py - 6, 'x', { 'font-size': 20, 'font-weight': 700, 'font-style': 'italic' });
+  txt(s, px + 60, py + 20, 'x', { 'font-size': 20, 'font-weight': 700, 'font-style': 'italic' });
   txt(s, px + 8, py - 62, 'y', { 'font-size': 20, 'font-weight': 700, 'font-style': 'italic' });
   // Lage des Werkstücks im Gerätekoordinatensystem
   line(s, x0, py, px, py, { 'stroke-dasharray': '6 4', stroke: C.L, 'stroke-width': 1.5 });
@@ -184,7 +184,9 @@ export function kmgPlatte(o: { X0: number; Y0: number; b: [number, number][]; l?
     s.append(el('circle', { cx, cy, r, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
     line(s, cx - r - 6, cy, cx + r + 6, cy, { 'stroke-dasharray': strichpunkt(2 * r + 12) });
     line(s, cx, cy - r - 6, cx, cy + r + 6, { 'stroke-dasharray': strichpunkt(2 * r + 12) });
-    txt(s, cx + r + 4, cy - r + 2, `B${i + 1}`, { 'font-size': 20, 'font-weight': 700 });
+    // Name neben der Bohrung: nicht auf der Verbindungslinie, nicht über den Plattenrand
+    const zweite = o.b[1 - i], unten = !!zweite && zweite[1] > by && cy + r + 20 < py - 22, links = cx + r + 34 > px + 160 * k;
+    txt(s, links ? cx - r - 4 : cx + r + 4, unten ? cy + r + 14 : zweite && zweite[1] > by ? cy + r + 2 : cy - r + 2, `B${i + 1}`, { 'font-size': 20, 'font-weight': 700, 'text-anchor': links ? 'end' : 'start' });
   });
   if (o.l && o.b.length > 1) {
     const [a, b] = o.b;

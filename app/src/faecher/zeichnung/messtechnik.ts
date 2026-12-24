@@ -112,7 +112,7 @@ export function luftmessung(o: { spalt?: string } = {}): S {
   leit('M200,50 L200,180', 4);
   // Drossel (Verengung) und Durchflussanzeige
   s.append(e('path', { d: 'M74,170 L86,170 L82,190 L78,190 Z', fill: '#cfd6e0' }));
-  titel(s, 96, 186, 'Drossel', { 'font-size': 18, 'text-anchor': 'start' });
+  titel(s, 96, 174, 'Drossel', { 'font-size': 18, 'text-anchor': 'start' });
   // U-Rohr-Manometer mit Wasserständen
   s.append(e('path', { d: 'M200,180 L200,290 Q200,320 225,320 Q250,320 250,290 L250,130', fill: 'none', stroke: '#cfe3f7', 'stroke-width': 12, opacity: 0.35 }));
   s.append(e('path', { d: 'M200,240 L200,290 Q200,320 225,320 Q250,320 250,290 L250,190', fill: 'none', stroke: '#8fd0ff', 'stroke-width': 8, filter: url(s, 'schein') }));
@@ -133,12 +133,12 @@ export function luftmessung(o: { spalt?: string } = {}): S {
   hilfslinie(s, 372, 360, 372, 384);
   hilfslinie(s, 448, 360, 448, 384);
   mass(s, 372, 378, 448, 378, '', { farbe: BP.L });
-  titel(s, 410, 396, 'Bohrung d', { 'font-size': 18, fill: BP.L, roh: 1 });
+  titel(s, 460, 385, 'Bohrung d', { 'font-size': 18, 'text-anchor': 'start', fill: BP.L, roh: 1 });
   titel(s, 510, 140, o.spalt ?? 'Spalt s', { 'font-size': 18, 'text-anchor': 'start', roh: 1 });
   s.append(e('line', { x1: 506, y1: 146, x2: 440, y2: 200, stroke: BP.TEXT, 'stroke-width': 1 }));
   titel(s, 96, 384, 'Druckluft', { 'font-size': 18, 'text-anchor': 'start' });
-  titel(s, 562, 260, 'Messdorn', { 'font-size': 18 });
-  s.append(e('line', { x1: 520, y1: 254, x2: 438, y2: 260, stroke: BP.TEXT, 'stroke-width': 1 }));
+  titel(s, 512, 260, 'Messdorn', { 'font-size': 18, 'text-anchor': 'start' });
+  s.append(e('line', { x1: 507, y1: 254, x2: 438, y2: 260, stroke: BP.TEXT, 'stroke-width': 1 }));
   return s;
 }
 
@@ -179,7 +179,8 @@ export function messschraube(o: { wert?: number; zeigeWert?: boolean; kraft?: bo
     const x = xH + 40 + m * k; // Hülse beginnt rechts vom Bügel
     if (x > xK - 1) break;
     s.append(e('line', { x1: x, y1: y, x2: x, y2: y - (m % 5 ? 9 : 13), stroke: '#16181c', 'stroke-width': 1.4 }));
-    if (m % 5 === 0) titel(s, x, y - 16, String(m), { fill: '#16181c', 'font-size': 17.6 });
+    // Zahl ganz auf der Hülse: nicht auf dem Bügel und nicht unter der Trommel
+    if (m % 5 === 0) titel(s, Math.max(353, Math.min(x, xK - (m > 9 ? 11 : 5))), y - 16, String(m), { fill: '#16181c', 'font-size': 17.6 });
     if (m < 15 && x + k / 2 < xK - 1) s.append(e('line', { x1: x + k / 2, y1: y, x2: x + k / 2, y2: y + 8, stroke: '#16181c', 'stroke-width': 1.2 }));
   }
   // Trommel: Kante steht bei Hülsenwert plus Bruchteil einer Umdrehung (1 Umdrehung = 0,5 mm)
@@ -203,8 +204,11 @@ export function messschraube(o: { wert?: number; zeigeWert?: boolean; kraft?: bo
     s.append(e('path', { d: `M150,${y - 60} L164,${y - 68} L164,${y - 52} Z`, fill: BP.F }));
     titel(s, 410, 36, 'Ratsche begrenzt die Messkraft', { 'font-size': 18 });
     titel(s, 410, 62, 'zu viel Kraft: Bügel federt auf', { 'font-size': 18, fill: BP.TEXT2 });
-  } else if (o.zeigeWert) titel(s, 320, 310, `Anzeige ${w.toFixed(2).replace('.', ',')} mm`, { 'font-size': 19, roh: 1 });
-  else titel(s, 320, 310, 'Wie gross ist der Messwert?', { 'font-size': 19 });
+  } else if (o.zeigeWert) titel(s, 470, 290, `Anzeige ${w.toFixed(2).replace('.', ',')} mm`, { 'font-size': 19, roh: 1 });
+  else {
+    titel(s, 470, 270, 'Wie gross ist', { 'font-size': 19 });
+    titel(s, 470, 296, 'der Messwert?', { 'font-size': 19 });
+  }
   return s;
 }
 
