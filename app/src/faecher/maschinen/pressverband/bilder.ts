@@ -30,6 +30,9 @@ const fett = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, 
 /** Kante einer offenen Bohrung (Achse waagrecht): breite Volllinie bei x quer über die Öffnung ±h (TB S. 74). */
 const bohrKante = (s: S, x: number, cy: number, h: number, sw = KANTE) => line(s, x, cy - h, x, cy + h, { stroke: C.INK, 'stroke-width': sw });
 
+/** Kante am Beginn einer Fase (Drehteil in der Ansicht): breite Volllinie über den ganzen ⌀ (docs/ZEICHENNORM.md). */
+const fasenKante = (s: S, x: number, cy: number, h: number, sw = KANTE) => line(s, x, cy - h, x, cy + h, { stroke: C.INK, 'stroke-width': sw });
+
 /** Masszahl 18 statt 15: Die Bilder werden am Handy auf etwa 0,55 verkleinert, 15 gäbe nur 8 px. */
 const MS = 18;
 /** Waagrechtes Mass (Linien aus core, Masszahl grösser). */
@@ -148,6 +151,7 @@ export function welleMessen(o: { d: string; t: string; zeichnung: string }): S {
   const s = blatt(260, 'Welle warm gemessen');
   const y = 130, hw = 42;
   poly(s, [[130, y - hw + 8], [138, y - hw], [452, y - hw], [460, y - hw + 8], [460, y + hw - 8], [452, y + hw], [138, y + hw], [130, y + hw - 8]], WARM);
+  for (const x of [138, 452]) fasenKante(s, x, y, hw);
   mittellinie(s, 105, y, 485, y);
   mV(s, y - hw, y + hw, 520, o.d, 452);
   temp(s, 295, 66, o.t);
@@ -183,6 +187,7 @@ export function welleNabe(o: { zustand: Zustand; dW?: string; dB?: string; tW?: 
   bohrKante(s, xm, cy, hb);
   // Welle mit Einführfase
   poly(s, [[xa, cy - hw], [xe - 12, cy - hw], [xe, cy - hw + 10], [xe, cy + hw - 10], [xe - 12, cy + hw], [xa, cy + hw]], kalt ? KALT : C.STAHL);
+  fasenKante(s, xe - 12, cy, hw);
   mittellinie(s, 20, cy, 620, cy);
   // Wellenkanten in die Nabe verlängert: zeigt Übermass oder Fügespiel
   gestrichelt(s, 286, cy - hw, xm, cy - hw);
@@ -206,7 +211,10 @@ export function dreiZustaende(reihe: Panel[], o: { namen?: boolean } = {}): S {
   const s = blatt(270, 'Fügen: gekühlt, Raumtemperatur, erwärmt');
   const cy = 130, R = 44, B = 36;
   const NAME: Record<Panel, string> = { kalt: 'gekühlt', raum: 'Raumtemperatur', warm: 'erwärmt' };
-  const welle = (x: number, h: number, fill: string) => poly(s, [[x, cy - h], [x + 62, cy - h], [x + 70, cy - h + 7], [x + 70, cy + h - 7], [x + 62, cy + h], [x, cy + h]], fill, 2);
+  const welle = (x: number, h: number, fill: string) => {
+    poly(s, [[x, cy - h], [x + 62, cy - h], [x + 70, cy - h + 7], [x + 70, cy + h - 7], [x + 62, cy + h], [x, cy + h]], fill, 2);
+    fasenKante(s, x + 62, cy, h, 2);
+  };
   const nabe = (x: number, hb: number, warm = false) => {
     rect(s, x, cy - 80, 70, 80 - hb, ref(s, 'hat'), 2);
     rect(s, x, cy + hb, 70, 80 - hb, ref(s, 'hat'), 2);
@@ -306,6 +314,7 @@ export function einpressen(o: { frage?: boolean } = {}): S {
   bohrKante(s, 340, cy, hb);
   bohrKante(s, 540, cy, hb);
   poly(s, [[96, cy - hw], [334, cy - hw], [348, cy - hw + 12], [348, cy + hw - 12], [334, cy + hw], [96, cy + hw]]);
+  fasenKante(s, 334, cy, hw);
   mittellinie(s, 76, cy, 600, cy);
   kraft(s, 20, cy, 92, cy, 'F', 34, cy - 14, { 'font-size': 20 });
   if (o.frage) {
@@ -444,8 +453,8 @@ export function kaltWarm(reihe: ('kalt' | 'warm')[], o: { namen?: boolean } = {}
   return s;
 }
 
-/** Offener Blindniet im Schnitt durch zwei Bleche, mit Klemmlänge x, Schaftlänge L und d₁ (NA Fig. 276/1). */
-export function blindniet(o: { x?: string; L?: string; d1?: string; t1?: string; t2?: string; gesetzt?: boolean } = {}): S {
+/** Offener Blindniet im Schnitt durch zwei Bleche, mit Klemmlänge x, Schaftlänge L und d₁ (NA Fig. 276/1). beispiel: Die Aufgabe kann einen anderen Kopf meinen. */
+export function blindniet(o: { x?: string; L?: string; d1?: string; t1?: string; t2?: string; gesetzt?: boolean; beispiel?: boolean } = {}): S {
   const s = blatt(360, 'Blindniet');
   const cx = 300, top = 120, t = 34, r = 18;
   rect(s, cx - 170, top, 340, t, ref(s, 'hat'), 1.6);
@@ -469,6 +478,6 @@ export function blindniet(o: { x?: string; L?: string; d1?: string; t1?: string;
   if (o.x) mV(s, top, unten, cx - 250, o.x, cx - 170);
   if (o.L && !o.gesetzt) mV(s, top, unten + 1.6 * r, cx - 195, o.L, cx - r);
   if (o.d1) mH(s, cx - r, cx + r, unten + 1.6 * r + 80, o.d1, unten + 1.6 * r, unten + 1.6 * r, o.d1.length > 3);
-  notiz(s, 30, 348, 'Niethülse grau, Dorn hellblau. Setzkopf (Flachkopf) oben.', { 'font-size': 17 });
+  notiz(s, 30, 348, o.beispiel ? 'Niethülse hellblau, Dorn grau. Beispiel: offen, Flachkopf.' : 'Niethülse hellblau, Dorn grau. Setzkopf (Flachkopf) oben.', { 'font-size': 17 });
   return s;
 }

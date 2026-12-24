@@ -24,8 +24,8 @@ const ART: B.NietArt[] = ['halbrund', 'senk', 'blind', 'hohl'];
 const MERK: Record<B.NietArt, string> = {
   halbrund: 'zwei gewölbte Köpfe, die auf den Blechen liegen',
   senk: 'kegelige Köpfe, die im Blech versenkt sind. Aussen ist alles flach',
-  blind: 'ein langer dünner Dorn, der oben aus dem Niet schaut',
-  hohl: 'ein leerer Schaft. Du siehst in der Mitte durch den Niet',
+  blind: 'einen langen dünnen Dorn, der oben aus dem Niet schaut',
+  hohl: 'einen leeren Schaft. Du siehst in der Mitte durch den Niet',
 };
 const NAH: Record<B.NietArt, string> = {
   halbrund: 'Der Senkniet hat auch zwei Köpfe und einen vollen Schaft. Seine Köpfe stehen aber nicht vor.',
@@ -219,7 +219,7 @@ export const NIETEN: SchrittMap = {
   },
 
   pv36: (p) => {
-    const n = BLIND_NORM[p.norm], h = p.w.startsWith('AlA') ? 'Aluminiumlegierung' : 'Stahl', d = p.w.endsWith('St') ? 'Stahl' : 'Aluminiumlegierung', b: Bild = () => B.blindniet({ L: 'L', d1: 'd₁', x: 'x' });
+    const n = BLIND_NORM[p.norm], h = p.w.startsWith('AlA') ? 'Aluminiumlegierung' : 'Stahl', d = p.w.endsWith('St') ? 'Stahl' : 'Aluminiumlegierung', b: Bild = () => B.blindniet({ L: 'L', d1: 'd₁', x: 'x', beispiel: true });
     const T = [['Teil', 'heisst'], [p.norm, 'Bauart und Kopf'], [p.d, 'Nenndurchmesser d₁'], [fmt(p.L), 'Schaftlänge L'], [p.w.split('/')[0], 'Werkstoff Hülse'], [p.w.split('/')[1], 'Werkstoff Dorn']];
     const t = (r?: number): Bild => (r ? zelle(() => tabelle('Bezeichnung zerlegen', T, [200, 340]), [200, 340], [r]) : () => tabelle('Bezeichnung zerlegen', T, [200, 340]));
     const N = [['Norm', 'Bauart', 'Kopf'], ['ISO 15973', 'geschlossen', 'Flachkopf'], ['ISO 15974', 'geschlossen', 'Senkkopf'], ['ISO 15977', 'offen', 'Flachkopf'], ['ISO 15978', 'offen', 'Senkkopf']];
@@ -227,7 +227,7 @@ export const NIETEN: SchrittMap = {
       [`<b>Gegeben:</b> Blindniet ${p.norm}-${p.d}×${fmt(p.L)}-${p.w}<br><b>Gesucht:</b> a) d₁, b) L, c) Ausführung, d) Werkstoff der Hülse`, b],
       ['Zerlege die Bezeichnung an den Strichen: Norm, dann Durchmesser × Länge, dann Hülse/Dorn. Die Reihenfolge ist immer gleich.', t()],
       [`a) Die erste Zahl nach der Norm ist der Durchmesser: ${eq(`d₁ = ${p.d} mm`)}.`, mitZeilen(hebe(b, 'd₁'), [`d_1 = ${p.d} mm`])],
-      [`b) Die Zahl nach dem × ist die Schaftlänge: ${eq(`L = ${fmt(p.L)} mm`)}. Sie wird ohne Kopf gemessen.`, hebe(tausche(b, ['L', `L = ${fmt(p.L)}`]), `L = ${fmt(p.L)}`)],
+      [`b) Die Zahl nach dem × ist die Schaftlänge: ${eq(`L = ${fmt(p.L)} mm`)}. ${n.kopf === 'Flachkopf' ? 'Sie wird ohne Kopf gemessen.' : 'Das Bild ist nur ein Beispiel: offen, mit Flachkopf.'}`, hebe(tausche(b, ['L', `L = ${fmt(p.L)}`]), `L = ${fmt(p.L)}`)],
       [`c) ${p.norm} steht für <b>${n.offen ? 'offen' : 'geschlossen'}, ${n.kopf}</b>. ${n.offen ? 'Offen heisst: Die Hülse hat hinten ein Loch für den Dorn.' : 'Geschlossen heisst: Die Hülse ist hinten zu. Der Niet ist dicht.'}`, zelle(() => tabelle('Blindniet-Normen', N, [200, 200, 180]), [200, 200, 180], [N.findIndex((z) => z[0] === p.norm)])],
       [`d) Vor dem Schrägstrich steht die Hülse: ${p.w.split('/')[0]} heisst <b>${h}</b>. ${p.w.startsWith('AlA') ? 'AlA ist kein reines Aluminium. Das zweite A steht für Legierung (alloy).' : 'St steht für Stahl.'}`, t(4)],
       [`Zur Kontrolle das letzte Teil: ${p.w.split('/')[1]} gehört zum Dorn (${d}). Damit ist jedes Zeichen der Bezeichnung einmal gebraucht.`, t(5)],
@@ -251,15 +251,15 @@ export const NIETEN: SchrittMap = {
   },
 
   pv38: (p) => {
-    const S1 = (Math.PI * p.d * p.d) / 4, S = p.n * S1, F = p.F * 1000, t = scherNiet(F, p.n, p.d), ok = t <= p.tz, b: Bild = () => B.ueberlappung({ F: `F = ${p.F} kN`, angaben: `${p.n} Niete, d = ${p.d} mm, einschnittig` });
+    const S1 = (Math.PI * p.d * p.d) / 4, S = p.n * S1, F = p.F * 1000, t = scherNiet(F, p.n, p.d), zul = fmt((p.tz * Number(S.toFixed(1))) / 1000, 1), ok = t <= p.tz, b: Bild = () => B.ueberlappung({ F: `F = ${p.F} kN`, angaben: `${p.n} Niete, d = ${p.d} mm, einschnittig` });
     return E([
       [gegGes(`${f(`F = ${p.F} kN`)}, ${p.n} Niete, ${l(`d = ${p.d} mm`)}, einschnittig, τ_a zul = ${p.tz} N/mm²`, 'a) S, b) τ_a, c) Hält es?'), b],
       ['Wo würde der Niet reissen? Genau in der Fuge zwischen den Blechen. Einschnittig heisst: Jeder Niet hat nur eine solche Stelle.', ring(b, 320, 140, 34, 14)],
       ['Schneide den Schaft dort in Gedanken durch. Die Schnittfläche ist ein Kreis. Nimm also nicht d · s, das wäre die Lochleibung.', scherKreise(p.n, `⌀${p.d} mm`)],
-      [`a) Alle Kreise zusammen: ${eq(`S = ${p.n} · π · (${p.d} mm)² : 4 = ${fmt(S)} mm²`)}.`, mitZeilen(scherKreise(p.n, `⌀${p.d} mm`), [`S = ${fmt(S)} mm²`], R)],
-      [`b) Kraft in N umrechnen und auf die Fläche verteilen: ${eq(`τ_a = ${fmt(F)} N : ${fmt(S)} mm² = ${fmt(t)} N/mm²`)}.`, mitZeilen(b, [`τ_a = ${fmt(t)} N/mm²`], R)],
+      [`a) Alle Kreise zusammen: ${eq(`S = ${p.n} · π · (${p.d} mm)² : 4 = ${fmt(S, 1)} mm²`)}.`, mitZeilen(scherKreise(p.n, `⌀${p.d} mm`), [`S = ${fmt(S, 1)} mm²`], R)],
+      [`b) Kraft in N umrechnen und auf die Fläche verteilen: ${eq(`τ_a = ${fmt(F)} N : ${fmt(S, 1)} mm² = ${fmt(t)} N/mm²`)}.`, mitZeilen(b, [`τ_a = ${fmt(t)} N/mm²`], R)],
       [`c) Vergleiche mit der erlaubten Spannung: ${fmt(t)} ist ${ok ? 'nicht grösser' : 'grösser'} als ${p.tz}. Also <b>${ok ? 'ja, τ_a ≤ τ_a zul' : 'nein, τ_a > τ_a zul'}</b>. ${ok ? 'Die Verbindung hält.' : 'Es braucht mehr oder dickere Niete.'}`, mitZeilen(b, [`${fmt(t)} ${ok ? '≤' : '>'} ${p.tz} N/mm²`])],
-      [`Kontrolle über die erlaubte Kraft: ${eq(`${p.tz} N/mm² · ${fmt(S)} mm² = ${fmt((p.tz * S) / 1000, 2)} kN`)}. Verlangt sind ${p.F} kN. Das ist ${ok ? 'nicht mehr' : 'mehr'}. Das Urteil stimmt.`, mitZeilen(b, [`erlaubt: ${fmt((p.tz * S) / 1000, 2)} kN`])],
+      [`Kontrolle über die erlaubte Kraft: ${eq(`${p.tz} N/mm² · ${fmt(S, 1)} mm² = ${zul} kN`)}. Verlangt sind ${p.F} kN. Das ist ${ok ? 'nicht mehr' : 'mehr'}. Das Urteil stimmt.`, mitZeilen(b, [`erlaubt: ${zul} kN`])],
     ]);
   },
 

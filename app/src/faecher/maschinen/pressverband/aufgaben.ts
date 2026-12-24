@@ -488,7 +488,7 @@ export const AUFGABEN: Task[] = [
       const zeile = (kl: WelleKl) => {
         const u = uebermass(b, W6(p.n, kl));
         const ok = u.k >= p.kmin && u.g <= p.gmax;
-        return `${kl}: Ü<sub>k</sub> = ${u.k} µm, Ü<sub>g</sub> = ${u.g} µm → ${ok ? 'passt' : u.k < p.kmin ? 'zu wenig' : 'zu viel'}`;
+        return `${kl}: Ü<sub>k</sub> = ${String(u.k).replace('-', '−')} µm, Ü<sub>g</sub> = ${u.g} µm → ${ok ? 'passt' : u.k < p.kmin ? 'zu wenig' : 'zu viel'}`;
       };
       return [
         `${eq(`${UK} = ei − ES`)} und ${eq(`${UG} = es − EI`)}`,
@@ -583,20 +583,6 @@ export const AUFGABEN: Task[] = [
         `d_1 = Höchstmass der Welle (${gm(r.d1)} mm). Mit dem Nennmass ${p.n} mm kommt fast das Gleiche heraus.`,
       ];
     },
-    erklaerung: (p) => {
-      const r = kuehl(p);
-      const raum = () => B.welleNabe({ zustand: 'raum', dW: `Ø${p.n} ${p.kl}`, dB: `Ø${p.n} H7`, tW: '20 °C', tB: '20 °C', welle: 'Welle', nabe: 'Zahnrad (Schnitt)', notiz: 'Die Welle ist grösser als die Bohrung.' });
-      const fe = () => B.uebermassFelder({ B: r.b, W: r.w, n: p.n, g: `Ü_g = ${r.ug * 1000} µm`, nameB: 'H7', nameW: p.kl });
-      const kalt = (t: string) => () => B.welleNabe({ zustand: 'kuehlen', dW: `Ø${p.n} ${p.kl}`, dB: `Ø${p.n} H7`, tW: t, tB: '20 °C', welle: 'Welle, gekühlt', nabe: 'Zahnrad (Schnitt)', notiz: `Beim Fügen bleiben ${p.s} µm Spiel.` });
-      return E(
-        [gg(`Ø${p.n} H7/${p.kl}, ${WERKSTOFF[p.w].name} (α_l = ${aT(WERKSTOFF[p.w].a)}), Fügespiel ${p.s} µm, t_1 = 20 °C`, 'Δd, Δt, t_2'), raum],
-        [`Bei Raumtemperatur ist die Welle grösser als die Bohrung. Im ungünstigsten Fall um ${UG} = es − EI = ${r.ug * 1000} µm.`, fe],
-        [`Die Welle muss um das Übermass und das Fügespiel schrumpfen: Δd = ${gm(r.ug)} + ${gm(p.s / 1000)} = ${gm(r.dd)} mm.`, kalt('t_2 = ?')],
-        [`Δt = Δd : (α_l · d_1) = ${fmt(r.dt, 2)} K. d_1 ist das Höchstmass der Welle: ${gm(r.d1)} mm.`, kalt('t_2 = ?')],
-        [`Die Welle wird kälter: t_2 = 20 °C − ${fmt(r.dt, 2)} K = ${grad(r.t2)} °C.`, kalt(`t_2 = ${grad(r.t2, 0)} °C`)],
-        ['Kontrolle: Stahl schrumpft pro 100 K um etwa 1,2 µm je mm Durchmesser. Das Resultat muss dazu passen.', kalt(`t_2 = ${grad(r.t2, 0)} °C`)],
-      );
-    },
   }),
 
   task({
@@ -630,16 +616,6 @@ export const AUFGABEN: Task[] = [
         `c) ${eq(`t_2 = t_1 + Δt = 20 °C + ${fmt(r.dt, 1)} K = ${fmt(r.t2, 1)} °C`)}`,
         'Schrumpfen heisst: Das Aussenteil wird erwärmt. Nach dem Abkühlen sitzt es fest.',
       ];
-    },
-    erklaerung: (p) => {
-      const r = warmN(p);
-      const warmB = (t: string) => () => B.welleNabe({ zustand: 'erwaermen', dW: `Ø${p.n} ${p.kl}`, dB: `Ø${p.n} H7`, tW: '20 °C', tB: t, welle: 'Welle', nabe: `Zahnrad, ${WERKSTOFF[p.w].name}`, notiz: `Beim Fügen bleiben ${p.s} µm Spiel.` });
-      return E(
-        [gg(`Ø${p.n} H7/${p.kl}, ${WERKSTOFF[p.w].name}, Fügespiel ${p.s} µm, t_1 = 20 °C`, 'Δd, Δt, t_2'), warmB('t_2 = ?')],
-        [`Höchstübermass: ${UG} = es − EI = ${r.ug * 1000} µm. Dazu kommt das Fügespiel: Δd = ${gm(r.dd)} mm.`, () => B.uebermassFelder({ B: r.b, W: r.w, n: p.n, g: `Ü_g = ${r.ug * 1000} µm`, nameB: 'H7', nameW: p.kl })],
-        [`Δt = Δd : (α_l · d_1) = ${gm(r.dd)} : (${alphaText(WERKSTOFF[p.w].a)} · ${gm(r.d1)}) = ${fmt(r.dt, 1)} K.`, warmB('t_2 = ?')],
-        [`Das Zahnrad wird wärmer: t_2 = 20 °C + ${fmt(r.dt, 1)} K = ${fmt(r.t2, 1)} °C.`, warmB(`t_2 = ${fmt(r.t2, 0)} °C`)],
-      );
     },
   }),
 
@@ -820,7 +796,7 @@ export const AUFGABEN: Task[] = [
         `a) ${eq(`Δd = ${UG} + Fügespiel = ${gm(c.ug)} mm + ${gm(p.s / 1000)} mm = ${gm(c.dd)} mm`)}`,
         `b) ${eq(`Δd_N = α_l · d_1 · Δt = ${aT(A_ST)} · ${p.n} mm · ${p.tN - 20} K = ${fmt(c.ddN, 4)} mm`)}`,
         eq(`Δd_W = Δd − Δd_N = ${gm(c.dd)} mm − ${fmt(c.ddN, 4)} mm = ${fmt(c.dd - c.ddN, 4)} mm`),
-        eq(`Δt = Δd_W : (α_l · d_1) = ${fmt(c.dd - c.ddN, 4)} mm : (${aT(A_ST)} · ${gm(c.dW)} mm) = ${fmt(c.dtW, 1)} K`),
+        eq(`Δt = Δd_W : (α_l · d_1) = ${fmt(c.dd - c.ddN, 4)} mm : (${aT(A_ST)} · ${gm(c.dW)} mm) ≈ ${fmt(c.dtW, 1)} K`),
         `c) ${eq(`t_W = 20 °C − Δt = ${grad(c.tW, 1)} °C`)}`,
       ];
     },
@@ -1027,7 +1003,7 @@ export const AUFGABEN: Task[] = [
       return [buchstabe(`a) ${B.NIET_NAME[ART[p.f1]]}`, 4, p.r.indexOf(p.f1), why), buchstabe(`b) ${B.NIET_NAME[ART[p.f2]]}`, 4, p.r.indexOf(p.f2), why)];
     },
     tipps: () => ['Schau auf die Köpfe: gewölbt, kegelig versenkt oder mit Dorn?', 'Hohlniet: Der Schaft ist innen hohl. Blindniet: Ein Dorn steckt im Niet.'],
-    loesung: (p) => p.r.map((i, j) => `${'ABCD'[j]}: ${B.NIET_NAME[ART[i]]}. ${NIET_MERK[ART[i]]}`),
+    loesung: (p) => p.r.map((i, j) => `Bild ${'ABCD'[j]} ist der ${B.NIET_NAME[ART[i]]}: ${NIET_MERK[ART[i]]}`),
   }),
 
   task({

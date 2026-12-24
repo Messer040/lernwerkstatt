@@ -104,7 +104,7 @@ export const STOSS: SchrittMap = {
 
   // ---------- Rechnen ----------
   dm17: (p) => {
-    const W = (p.m * p.v ** 2) / 2, F = W / (p.s / 1000), F1 = W / p.s2, WJ = fmt(W, 1), s1 = `s = ${p.s} mm`;
+    const W = (p.m * p.v ** 2) / 2, F = W / (p.s / 1000), F1 = W / p.s2, WJ = fmt(W, 2), s1 = `s = ${p.s} mm`;
     const b = tausche(kopfBild, ['m', `${fmt(p.m)} kg`]);
     return E([
       [gegGes(`m = ${fmt(p.m)} kg, ${v(`v = ${fmt(p.v)} m/s`)}, ${l(s1)}, fester Anschlag ${l(`${p.s2} mm`)}`, `a) ${v('W')} in J, b) ${f('F')} in N, c) ${f('F_1')} in kN`), nurBis(kopfBild, 'bauteil')],
@@ -133,7 +133,7 @@ export const STOSS: SchrittMap = {
 
   dm19: (p) => {
     const W = (p.m * p.v ** 2) / 2, vk = p.v * 3.6, v1 = p.e === 0 ? vk * 3.6 : p.v, W2 = p.e === 0 ? (p.m * v1 ** 2) / 2 : p.e === 1 ? 2 * W : W, s2 = p.e === 2 ? p.s / 100 : p.s / 1000, F = W / (p.s / 1000), F2 = W2 / s2;
-    const br = [90, 340, 150], z = (gelb?: number, u: string[] = ['?', '?', '?']): Bild => () => tabelle('Rechnung prüfen', [['Zeile', 'Rechnung', 'Urteil'], ['①', `v = ${fmt(v1, 2)} m/s`, u[0]], ['②', `W = ${p.e === 1 ? 'm · v²' : 'm · v² : 2'} = ${fmt(W2, 1)} J`, u[1]], ['③', `F = W : ${fmt(s2, 3)} m = ${fmt(F2)} N`, u[2]]], br, gelb);
+    const br = [90, 340, 150], z = (gelb?: number, u: string[] = ['?', '?', '?']): Bild => () => tabelle('Rechnung prüfen', [['Zeile', 'Rechnung', 'Urteil'], ['①', `v = ${fmt(v1, 2)} m/s`, u[0]], ['②', `W = ${p.e === 1 ? 'm · v²' : 'm · v² : 2'} = ${fmt(W2, 2)} J`, u[1]], ['③', `F = W : ${fmt(s2, 3)} m = ${fmt(F2)} N`, u[2]]], br, gelb);
     const U = ['stimmt', 'stimmt', 'stimmt']; U[p.e] = 'falsch';
     const bis = (n: number) => U.map((x, i) => (i <= n ? x : '?'));
     return E([
@@ -142,8 +142,8 @@ export const STOSS: SchrittMap = {
       [`Zeile ②: Zur Bewegungsenergie gehört «: 2». ${p.e === 1 ? 'Beim Kollegen fehlt es. Sein W ist doppelt so gross.' : `Es steht da. ${p.e === 0 ? 'Mit seinem falschen v ist die Rechnung selbst richtig. Das ist nur ein Folgefehler.' : 'Auch das Resultat stimmt.'}`}`, z(2, bis(1))],
       [`Zeile ③: ${eq(`${p.s} mm : 1000 = ${fmt(p.s / 1000, 3)} m`)}. ${p.e === 2 ? `Der Kollege hat ${fmt(s2, 3)} m. Er hat durch 100 geteilt.` : 'Der Weg stimmt, die Formel F = W : s auch.'}`, z(3, U)],
       [`a) Der Denkfehler steckt in <b>Zeile ${'①②③'[p.e]}</b>. Die anderen Zeilen rechnen mit dem Wert davor richtig weiter.`, z(p.e + 1, U)],
-      [`b) Richtig: ${eq(`${v('W')} = ${p.m} kg · (${fmt(p.v, 2)} m/s)² : 2 = ${v(`${fmt(W, 1)} J`)}`)}.`, mitZeilen(tausche(kopfBild, ['m', `${p.m} kg`]), [`W = ${fmt(W, 1)} J`])],
-      [`b) ${eq(`${f('F')} = ${fmt(W, 1)} N·m : ${fmt(p.s / 1000, 3)} m = ${f(`${fmt(F)} N`)}`)}`, mitZeilen(kraftWeg({ s: `s = ${p.s} mm`, F: `${fmt(F)} N`, W: `${fmt(W, 1)} J` }), [`F = ${fmt(F)} N`], R)],
+      [`b) Richtig: ${eq(`${v('W')} = ${p.m} kg · (${fmt(p.v, 2)} m/s)² : 2 = ${v(`${fmt(W, 2)} J`)}`)}.`, mitZeilen(tausche(kopfBild, ['m', `${p.m} kg`]), [`W = ${fmt(W, 2)} J`])],
+      [`b) ${eq(`${f('F')} = ${fmt(W, 2)} N·m : ${fmt(p.s / 1000, 3)} m = ${f(`${fmt(F)} N`)}`)}`, mitZeilen(kraftWeg({ s: `s = ${p.s} mm`, F: `${fmt(F)} N`, W: `${fmt(W, 2)} J` }), [`F = ${fmt(F)} N`], R)],
       [`Kontrolle: Das falsche Resultat war ${fmt(F2)} N. Es ist ${['3,6 · 3,6 · 3,6 · 3,6 ≈ 168-mal zu gross. Der Fehler in v zählt im Quadrat', 'genau 2-mal zu gross. Das passt zum fehlenden «: 2»', '10-mal zu klein. Das passt zum 10-mal zu langen Weg'][p.e]}.`, mitZeilen(z(p.e + 1, U), [`richtig: ${fmt(F)} N`])],
     ]);
   },

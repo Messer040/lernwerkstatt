@@ -360,7 +360,7 @@ export const RECHNEN: SchrittMap = {
       [`a) Übermass plus Spiel wie immer: ${eq(`Δd = ${g3(g)} mm + ${g3(p.s / 1000)} mm = ${g3(dd)} mm`)}. So viel müssen beide Teile zusammen schaffen.`, ddBalken(g, p.s, `Δd = ${g3(dd)} mm`)],
       [`b) Das Zahnrad wird ${eq(`${p.tN} °C − 20 °C = ${p.tN - 20} K`)} wärmer: ${eq(`Δd = ${aT(ST)} · ${p.n} mm · ${p.tN - 20} K = ${fmt(dN, 4)} mm`)}.`, bk(1)],
       [`Der Rest bleibt für die Welle: ${eq(`${g3(dd)} mm − ${fmt(dN, 4)} mm = ${fmt(re, 4)} mm`)}. Es ist egal, ob das Loch wächst oder die Welle schrumpft. Beides gibt Platz.`, bk(2)],
-      [`Welle mit ${eq(`d_1 = ${g3(dW)} mm`)}: ${eq(`Δt = ${fmt(re, 4)} mm : (${aT(ST)} · ${g3(dW)} mm) = ${fmt(dt, 1)} K`)}.`, mitZeilen(b('t_W = ?'), [`Δt = ${fmt(dt, 1)} K`], R)],
+      [`Welle mit ${eq(`d_1 = ${g3(dW)} mm`)}: ${eq(`Δt = ${fmt(re, 4)} mm : (${aT(ST)} · ${g3(dW)} mm) ≈ ${fmt(dt, 1)} K`)}.`, mitZeilen(b('t_W = ?'), [`Δt = ${fmt(dt, 1)} K`], R)],
       [`c) ${eq(`t_W = 20 °C − ${fmt(dt, 1)} K = ${grad(t)} °C`)}`, skala({ von: 20, bis: t, tv: '20 °C', tb: `${grad(t)} °C`, dt: `Δt = ${fmt(dt, 1)} K`, null0: true })],
 [`Kontrolle rückwärts: Die Welle schrumpft um ${eq(`${aT(ST)} · ${g3(dW)} mm · ${fmt(dt, 1)} K = ${fmt(re, 4)} mm`)}. Mit den ${fmt(dN, 4)} mm vom Zahnrad gibt das ${g3(dd)} mm. Genau so viel war verlangt.`, b(`t_W = ${grad(t, 0)} °C`)],
     ]);

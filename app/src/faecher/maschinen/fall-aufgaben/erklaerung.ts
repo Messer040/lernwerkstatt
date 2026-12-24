@@ -24,7 +24,7 @@ export const SCHRITTE: SchrittMap = {
     const schnitt = federSchnitt({ b: `b = ${F.b}`, h: `${F.h}`, t1: `t_1 = ${fmt(F.t1)}`, htr: `${fmt(k.htr)}`, anteil: F.t1 / F.h, gelb: true });
     return E([
       [gegGes(`${v(`P = ${fmt(p.P)} kW`)}, ${v(`n = ${p.n} 1/min`)}, ${l(`⌀${p.d}`)}, R_e = ${p.Re} N/mm², v = ${fmt(p.v)}, Passfeder Form A`, `a) ${m('M')}, b) ${f('F_u')}, c) b × h, d) p_zul, e) ${l('l_tr')}, f) ${l('l')}, g) Lager, h) Toleranz`), () => B.antrieb({ P: `P = ${fmt(p.P)} kW`, n: `n = ${p.n} 1/min`, d: `⌀${p.d}` })],
-      [`a) Der Motor liefert Leistung. Für die Passfeder brauchst du das Drehmoment: ${eq(`${m('M')} = 9550 · ${fmt(p.P)} : ${p.n} = ${m(`${Ms} N·m`)}`)}. P bleibt in kW.`, mitZeilen(hebe(b, 'M'), [`M = ${Ms} N·m`], R)],
+      [`a) Der Motor liefert Leistung. Für die Passfeder brauchst du das Drehmoment: ${eq(`${m('M')} = 9550 · P : n = 9550 · ${fmt(p.P)} : ${p.n} = ${m(`${Ms} N·m`)}`)}. P bleibt in kW.`, mitZeilen(hebe(b, 'M'), [`M = ${Ms} N·m`], R)],
       ['b) Schau in Richtung der Welle. Die Passfeder sitzt aussen am Umfang. Dort drückt F_u. Der Hebelarm ist der Radius, also d : 2.', vorne({ art: 'feder', F: 'F_u = ?', r: 'Hebelarm d : 2', d: `d = ${p.d} mm`, M: `M = ${Ms} N·m` })],
       [`b) Der Durchmesser ist in mm. Also auch M in N·mm: ${eq(`${f('F_u')} = 2 · ${Nmm} N·mm : ${p.d} mm = ${f(`${Fs} N`)}`)}.`, mitZeilen(vorne({ art: 'feder', F: `F_u = ${Fs} N`, r: `Hebelarm ${fmt(p.d / 2)} mm`, d: `d = ${p.d} mm`, M: `M = ${Ms} N·m` }), [`F_u = ${Fs} N`], R)],
       [`c) Suche in der Tabelle die Welle ⌀${p.d}. «Über ${F.von} bis ${F.bis}» passt: <b>${F.b} × ${F.h}</b>. Zuerst steht die Breite. Aus der gleichen Zeile: ${l(`t_1 = ${fmt(F.t1)} mm`)}.`, zeilen],
@@ -51,9 +51,9 @@ export const SCHRITTE: SchrittMap = {
       [`a) Am Seil zieht das Gewicht der Last: ${eq(`${f('F_G')} = ${p.m} kg · 9,81 m/s² = ${f(`${G} N`)}`)}.`, mitZeilen(hebe(b, T.m), [`F_G = ${G} N`], R)],
       [`b) Das Seil zieht am Rand der Trommel. Der Hebelarm ist der Radius. Für N·m rechnest du in Metern: ${eq(`${m('M_T')} = ${G} N · ${d} m : 2 = ${m(`${MT} N·m`)}`)}.`, mitZeilen(vorne({ art: 'trommel', F: `F_G = ${G} N`, r: `Hebelarm d_T : 2 = ${fmt(p.dT / 2)} mm`, d: `d_T = ${p.dT} mm`, M: 'M_T = ?' }), [`M_T = ${MT} N·m`], R)],
       [`c) Das Ritzel treibt, das Rad wird getrieben. Getrieben durch treibend: ${eq(`i = ${p.z2} : ${p.z1} = ${I}`)}. Das Ritzel dreht also ${I}-mal so schnell.`, mitZeilen(hebe(b, T.z1, T.z2), [`i = ${I}`], R)],
-      [`d) Das Ritzel braucht i-mal weniger Moment. Der Verlust kommt dazu, darum durch η: ${eq(`${m('M_1')} = ${MT} : (${I} · ${fmt(p.eta)}) = ${m(`${M1} N·m`)}`)}.`, mitZeilen(ring(b, 393, 80, 44, 44), [`M_1 = ${M1} N·m`], R)],
+      [`d) Das Ritzel braucht i-mal weniger Moment. Der Verlust kommt dazu, darum durch η: ${eq(`${m('M_1')} = ${MT} : (${I} · ${fmt(p.eta)}) ${k.z.MM} ${m(`${M1} N·m`)}`)}.`, mitZeilen(ring(b, 393, 80, 44, 44), [`M_1 = ${M1} N·m`], R)],
       [`e) Bei einer Umdrehung läuft ein Umfang Seil auf: ${eq(`π · ${d} m = ${fmt(Math.PI * p.dT / 1000, 3)} m`)}. In einer Minute sind es ${p.v} m: ${eq(`${v('n_T')} = ${p.v} : (π · ${d}) = ${v(`${nT} 1/min`)}`)}.`, mitZeilen(ring(b, 261, 196, 92, 66), [`n_T = ${nT} 1/min`], R)],
-      [`f) Das kleine Ritzel dreht schneller als das grosse Rad. Also mal i: ${eq(`${v('n_1')} = ${nT} · ${I} = ${v(`${n1} 1/min`)}`)}.`, mitZeilen(ring(ring(b, 393, 80, 44, 44), 393, 196, 44, 112), [`n_1 = ${n1} 1/min`], R)],
+      [`f) Das kleine Ritzel dreht schneller als das grosse Rad. Also mal i: ${eq(`${v('n_1')} = ${nT} · ${I} ${k.z.nM} ${v(`${n1} 1/min`)}`)}.`, mitZeilen(ring(ring(b, 393, 80, 44, 44), 393, 196, 44, 112), [`n_1 = ${n1} 1/min`], R)],
       [`g) Leistung ist Moment mal Drehung pro Sekunde: ${eq(`P_1 = ${M1} · 2 · π · ${n1} : 60 ≈ ${fmt(k.PM * 1000, 0)} W = ${PM} kW`)}. Rechne mit den genauen Werten weiter.`, mitZeilen(ring(b, 59, 80, 58, 46), [`P_1 = ${PM} kW`], R)],
       [`h) Einen Motor mit genau ${PM} kW gibt es nicht. Alles unter der Linie ist zu schwach. Nimm die erste Stufe darüber: <b>${fmt(k.motor)} kW</b>. Noch grösser wäre nur teurer.`, treppe(mo.indexOf(k.motor))],
       [`Kontrolle auf einem anderen Weg, ohne Trommel und Zähne: ${eq(`F_G · v : η = ${G} N · ${fmt(p.v / 60, 3)} m/s : ${fmt(p.eta)} ≈ ${PM} kW`)}. Das Getriebe tauscht nur Moment gegen Drehzahl.`, mitZeilen(hebe(b, T.m, 'v', T.eta), [`Last heben: ${fmt(k.P2, 2)} kW, Motor: ${PM} kW`])],
@@ -68,16 +68,16 @@ export const SCHRITTE: SchrittMap = {
     const bm = (t: string) => biege({ q, Mb: t, FA, FB, a: `${p.a}`, rest: `${re}` });
     return E([
       [gegGes(`${v(`P = ${fmt(p.P)} kW`)}, ${v(`n = ${p.n} 1/min`)}, Modul ${l(`${fmt(p.mod)} mm`)}, z = ${p.z}, ${l(`l = ${p.l} mm`)}, ${l(`a = ${p.a} mm`)}, 20°`, `a) ${m('M')}, b) ${l('d')}, c) ${f('F_u')}, d) ${f('F_n')}, e) ${f('F_B')}, f) ${f('F_A')}, g) ${m('M_b')}, h) Lager`), b],
-      [`a) Zuerst das Drehmoment: ${eq(`${m('M')} = 9550 · ${fmt(p.P)} : ${p.n} = ${m(`${Ms} N·m`)}`)}. Das Rad gibt es an das nächste Rad weiter.`, mitZeilen(b, [`M = ${Ms} N·m`], R)],
+      [`a) Zuerst das Drehmoment: ${eq(`${m('M')} = 9550 · P : n = 9550 · ${fmt(p.P)} : ${p.n} = ${m(`${Ms} N·m`)}`)}. Das Rad gibt es an das nächste Rad weiter.`, mitZeilen(b, [`M = ${Ms} N·m`], R)],
       [`b) Die Zähne greifen am Teilkreis ineinander. Pro Zahn kommt ein Modul Durchmesser dazu: ${eq(`${l('d')} = ${fmt(p.mod)} · ${p.z} = ${l(`${fmt(k.d)} mm`)}`)}.`, mitZeilen(hebe(b, '⌀d'), [`d = ${fmt(k.d)} mm`], R)],
       [`c) F_u schiebt den Zahn am Teilkreis. Hebelarm ist der Radius. Mit M in N·mm: ${eq(`${f('F_u')} = 2 · ${ganz(k.M * 1000)} : ${fmt(k.d)} = ${f(`${Fu} N`)}`)}.`, mitZeilen(vorne({ art: 'rad', F: `F_u = ${Fu} N`, r: `Hebelarm ${fmt(k.d / 2)} mm`, d: `d = ${fmt(k.d)} mm`, M: `M = ${Ms} N·m` }), [`F_u = ${Fu} N`], R)],
-      [`d) Die Zahnflanke steht 20° schräg. Die ganze Kraft F_n ist darum etwas grösser als F_u. Also teilen: ${eq(`${f('F_n')} = ${Fu} : cos 20° = ${f(`${Fn} N`)}`)}.`, mitZeilen(hebe(b, 'F_n'), [`F_n = ${Fn} N`], R)],
+      [`d) Die Zahnflanke steht 20° schräg. Die ganze Kraft F_n ist darum etwas grösser als F_u. Also teilen: ${eq(`${f('F_n')} = ${Fu} : cos 20° ${k.z.Fn} ${f(`${Fn} N`)}`)}.`, mitZeilen(hebe(b, 'F_n'), [`F_n = ${Fn} N`], R)],
       ['e) Jetzt zählt nur noch die Welle als Balken. Wähle A als Drehpunkt. Dann hat F_A keinen Hebelarm und fällt weg.', h({ dreh: true })],
-      [`e) ΣM↻ = ΣM↺: ${eq(`${f('F_B')} · ${p.l} = ${Fn} · ${p.a}`)}. Teile durch ${p.l}: ${eq(`${f('F_B')} = ${Fn} · ${p.a} : ${p.l} = ${f(`${FB} N`)}`)}.`, mitZeilen(h({ dreh: true, FB: `${FB} N` }), [`F_B = ${FB} N`], R)],
-      [`f) Beide Lager zusammen tragen genau F_n. ↑F = ↓F: ${eq(`${f('F_A')} = ${Fn} − ${FB} = ${f(`${FA} N`)}`)}.`, mitZeilen(h({ FA: `${FA} N`, FB: `${FB} N` }), [`F_A = ${FA} N`], R)],
-      [`g) An den Lagern ist das Biegemoment 0. Es wächst bis zum Rad. Dort gilt: ${eq(`${m('M_b')} = ${FA} N · ${fmt(p.a / 1000, 3)} m = ${m(`${Mb} N·m`)}`)}.`, mitZeilen(bm('M_b'), [`M_b = ${Mb} N·m`], R)],
+      [`e) ΣM↻ = ΣM↺: ${eq(`${f('F_B')} · ${p.l} = ${Fn} · ${p.a}`)}. Teile durch ${p.l}: ${eq(`${f('F_B')} = ${Fn} · ${p.a} : ${p.l} ${k.z.FB} ${f(`${FB} N`)}`)}.`, mitZeilen(h({ dreh: true, FB: `${FB} N` }), [`F_B = ${FB} N`], R)],
+      [`f) Beide Lager zusammen tragen genau F_n. ↑F = ↓F: ${eq(`${f('F_A')} = ${Fn} − ${FB} ${k.z.FA} ${f(`${FA} N`)}`)}.${k.z.FA === '≈' ? ' Gerechnet mit den genauen Werten.' : ''}`, mitZeilen(h({ FA: `${FA} N`, FB: `${FB} N` }), [`F_A = ${FA} N`], R)],
+      [`g) An den Lagern ist das Biegemoment 0. Es wächst bis zum Rad. Dort gilt: ${eq(`${m('M_b')} = ${FA} N · ${fmt(p.a / 1000, 3)} m ${k.z.Mb} ${m(`${Mb} N·m`)}`)}.`, mitZeilen(bm('M_b'), [`M_b = ${Mb} N·m`], R)],
       [`h) Das Rad sitzt näher bei ${naeherA ? 'A' : 'B'}. ${ganz(Math.max(k.FA, k.FB))} N sind mehr als ${ganz(Math.min(k.FA, k.FB))} N. Stärker belastet ist <b>Lager ${naeherA ? 'A' : 'B'}</b>. Gleich wären sie nur mit dem Rad in der Mitte.`, ring(b, naeherA ? 110 : 530, 196, 40, 66)],
-      [`Kontrolle von der anderen Seite: ${eq(`F_B · (l − a) = ${FB} N · ${fmt(re / 1000, 3)} m = ${fmt((k.FB * re) / 1000, 1)} N·m`)}. Von links und rechts kommt das gleiche Biegemoment heraus.`, bm(`${Mb} N·m`)],
+      [`Kontrolle von der anderen Seite: ${eq(`F_B · (l − a) = ${FB} N · ${fmt(re / 1000, 3)} m ${k.z.MbB} ${fmt((k.FB * re) / 1000, 1)} N·m`)}. Von links und rechts kommt das gleiche Biegemoment heraus.`, bm(`${Mb} N·m`)],
     ]);
   },
 
@@ -90,12 +90,12 @@ export const SCHRITTE: SchrittMap = {
     const zeile: Bild = () => tabelle('Schrauben 8.8, μ_G = 0,12', [['Gewinde', 'F_V in N', 'M_A in N·m'], ...G.map((x) => [`M${x}`, ganz(TAB[x]['8.8'].FV), fmt(TAB[x]['8.8'].MA)])], [160, 200, 200], i + 1);
     return E([
       [gegGes(`${v(`P = ${fmt(p.P)} kW`)}, ${v(`n = ${p.n} 1/min`)}, ${l(`D_L = ${p.DL} mm`)}, ${p.zS} Schrauben 8.8, μ = ${fmt(p.mu)}, ν = ${fmt(p.nu)}`, `a) ${m('M')}, b) ${f('F_Q')}, c) ${f('F_V erf')}, d) je Schraube, e) Gewinde, f) ${m('M_A')}, g) Übertragung`), b],
-      [`a) Vom Motor zum Drehmoment: ${eq(`${m('M')} = 9550 · ${fmt(p.P)} : ${p.n} = ${m(`${Ms} N·m`)}`)}. Dieses Moment muss durch die Reibfläche.`, mitZeilen(hebe(b, 'M'), [`M = ${Ms} N·m`], R)],
+      [`a) Vom Motor zum Drehmoment: ${eq(`${m('M')} = 9550 · P : n = 9550 · ${fmt(p.P)} : ${p.n} = ${m(`${Ms} N·m`)}`)}. Dieses Moment muss durch die Reibfläche.`, mitZeilen(hebe(b, 'M'), [`M = ${Ms} N·m`], R)],
       ['b) Schau von vorne auf den Flansch. Die Schrauben pressen am Lochkreis. Dort wirkt auch die Reibung. Hebelarm ist der halbe Lochkreis.', lk('F_Q = ?')],
       [`b) Mit M in N·mm: ${eq(`${f('F_Q')} = 2 · ${ganz(k.M * 1000)} N·mm : ${p.DL} mm = ${f(`${FQ} N`)}`)}. Das ist die Kraft für alle Schrauben zusammen.`, mitZeilen(lk(`F_Q = ${FQ} N`), [`F_Q = ${FQ} N`], R)],
       [`c) Von der Klemmkraft wird nur der Teil μ zu Reibung. Bei μ = ${fmt(p.mu)} musst du also ${fmt(1 / p.mu, 1)}-mal so stark pressen, wie die Reibung halten soll.`, fuge({ FV: 'F_V', FR: 'Reibung', satz: `Reibung = ${fmt(p.mu)} · F_V` })],
-      [`c) Die Sicherheit ν kommt dazu: ${eq(`${f('F_V erf')} = ${fmt(p.nu)} · ${FQ} : ${fmt(p.mu)} = ${f(`${ges} N`)}`)}.`, mitZeilen(fuge({ FV: 'F_V', FR: 'Reibung', satz: `nötig: ${fmt(p.nu)} · ${FQ} N Reibung` }), [`F_V erf = ${ges} N`], R)],
-      [`d) ${p.zS} Schrauben teilen sich diese Kraft: ${eq(`${ges} : ${p.zS} = ${f(`${je} N`)}`)} je Schraube.`, mitZeilen(lk(`${p.zS} Schrauben`), [`F_V je Schraube = ${je} N`], R)],
+      [`c) Die Sicherheit ν kommt dazu: ${eq(`${f('F_V erf')} = ${fmt(p.nu)} · ${FQ} : ${fmt(p.mu)} ${k.z.FVges} ${f(`${ges} N`)}`)}.`, mitZeilen(fuge({ FV: 'F_V', FR: 'Reibung', satz: `nötig: ${fmt(p.nu)} · ${FQ} N Reibung` }), [`F_V erf = ${ges} N`], R)],
+      [`d) ${p.zS} Schrauben teilen sich diese Kraft: ${eq(`${ges} : ${p.zS} ${k.z.FVje} ${f(`${je} N`)}`)} je Schraube.`, mitZeilen(lk(`${p.zS} Schrauben`), [`F_V je Schraube = ${je} N`], R)],
       [`e) ${kl ? `M${kl} hält nur ${ganz(TAB[kl]['8.8'].FV)} N, das ist zu wenig. ` : 'Beginne beim kleinsten Gewinde. '}M${g} hält ${ganz(k.FV)} N, das reicht. Kleinstes passendes Gewinde: <b>M${g}</b>.`, stufen({ titel: 'Vorspannkraft der Gewinde', werte: G.map((x) => [`M${x}`, TAB[x]['8.8'].FV]), bedarf: k.FVje, text: `nötig: ${je} N`, gelb: i, einheit: 'zulässige Vorspannkraft in N, Klasse 8.8', zahl: ganz })],
       [`f) Bleibe in der gleichen Zeile wie F_V. Dort steht auch das Anziehdrehmoment: ${eq(`${m('M_A')} = ${m(`${fmt(k.MA)} N·m`)}`)}.`, mitZeilen(zeile, [`M_A = ${fmt(k.MA)} N·m`], R)],
       ['g) Die Schrauben haben Spiel in den Bohrungen. Seitlich berühren sie nichts. Also: <b>Reibung in der Trennfuge, Schrauben nur auf Zug</b>.', fuge({ FV: 'F_V', FR: 'Reibung', satz: 'Spiel rund um die Schraube' })],
