@@ -9,7 +9,7 @@ Steht der Zwischenstand seit mehr als **2 Stunden** still, gilt der Punkt als **
 
 | Punkt | Chat-Titel | Ordner | Start | Zwischenstand (Zeit: was fertig und gepusht ist) | Nächster Schritt |
 |---|---|---|---|---|---|
-| S11 Bildkontrolle mit Zufallswerten und Schrift | LW S11 Bildkontrolle (6 Agenten) | nur Bilddateien mit Funden, ohne Ordner von «Bild-Erklärungen Etappe 3» und ohne Paket 10 / `abw/funde` | 24.12. 16:34 | 24.12. 18:11: Zwischenstände aller 6 Pakete gesichert auf Zweig claude/modest-bohr-lfsyvl (Paket Maschinen nur im Verlauf: Commit 92403214, wird an Etappe 3 angepasst). Elektro/Steuerung gebaut, Maschinen in Kontrolle, 4 Pakete im Bau | Funde beheben, Kontrolle über Kreuz, dann auf `main` |
+| S11 Bildkontrolle mit Zufallswerten und Schrift | LW S11 Bildkontrolle (6 Agenten) | nur Bilddateien und Schritt-Markierungen mit Funden, alle Fächer, dazu `core/draw/gps.ts` | 24.12. 16:34 | 24.12. 19:38: übrige Zeichnung, Elektro/Steuerung, Maschinen kontrolliert; GPS und Physik in Kontrolle; Mathe/Werkstoff/Fertigung und Zahnrad im Bau. Verlauf aller Pakete gesichert auf Zweig claude/modest-bohr-lfsyvl | Restliche Kontrollen, zusammenführen, ganze Testreihe, Build, auf `main` |
 
 ## Zuletzt fertig (geprüft und abgehakt, neueste oben, höchstens 10)
 | Punkt | Chat-Titel | Fertig | Ergebnis in 1 Zeile |
