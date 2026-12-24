@@ -132,7 +132,7 @@ export const KLAUSUR: SchrittMap = {
       [`Suche die Nummer ${p.i + 1} im Schnitt unten. Schau, ob das Teil aussen, innen oder quer durch die Kette liegt.`, b],
       [`a) ${wo} Es heisst <b>${n}</b>.`, h],
       [p.i === 2 ? 'b) Der Bolzen dreht sich in der Büchse. Er braucht eine harte Haut gegen Verschleiss und einen zähen Kern gegen Bruch.' : 'b) Die Lasche wird nur gezogen. Sie muss fest und zäh sein. Eine harte Haut braucht sie nicht, dort reibt nichts.', p.i === 2 ? H.gelenk(3) : mitZeilen(h, ['Zug → fest und zäh'])],
-      [`Das passt zu <b>${w}</b>. Gusseisen mit Lamellengrafit ist spröd. Unter Zug würde es reissen.`, H.tafel('Werkstoffe der Kette', [['Laschen', 'Vergütungsstahl'], ['Kettenbolzen', 'legierter Einsatzstahl']], { gelb: [p.i === 2 ? 1 : 0] })],
+      [`Dazu passt: <b>${w}</b>. Gusseisen mit Lamellengrafit ist spröd. Unter Zug würde es reissen.`, H.tafel('Werkstoffe der Kette', [['Laschen', 'Vergütungsstahl'], ['Kettenbolzen', 'legierter Einsatzstahl']], { gelb: [p.i === 2 ? 1 : 0] })],
       ['c) Der Name sagt es: Bolzenketten bestehen <b>nur aus Laschen und Bolzen</b>. Rolle und Büchse gibt es hier nicht. Der Bolzen liegt direkt in den Laschen.', () => B.bolzenkette('gall')],
     ]);
   },

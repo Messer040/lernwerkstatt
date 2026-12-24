@@ -82,7 +82,7 @@ const AUS: [string, string, Bild][] = [
   ['Elastische Kupplungen dämpfen', 'Der Gummi wird bei einem Stoss zusammengedrückt und gibt ihn weicher weiter.', stoesse(true)],
   ['braucht ein Pedal', 'Die Gewichte gehen von selbst nach aussen, sobald die Nabe schnell dreht. Niemand muss drücken.', pfeil(() => B.flieh(true, true), 'F', [285, 175, 350, 175], [175, 175, 110, 175])],
   ['in beide Drehrichtungen', 'Die Taschen sind nur auf einer Seite eng. Nur dort klemmen die Rollen. In der anderen Richtung liegen sie locker.', ring(() => B.freilauf(true, true), [267, 270, 26, 26])],
-  ['genau fluchten', 'Nichts kann nachgeben. Liegt eine Welle schief, biegt die Kupplung die Wellen. Die Lager bekommen zusätzliche Kräfte.', zwang('radial')],
+  ['genau fluchten', 'Nichts kann nachgeben. Liegt eine Welle versetzt, biegt die Kupplung die Wellen. Die Lager bekommen zusätzliche Kräfte.', zwang('radial')],
 ];
 /** Schritte zu Richtig/Falsch-Fragen: Aussage nennen, Urteil, Grund mit Bild. */
 export const urteile = (asks: ChoiceAsk[], liste: [string, string, Bild][]): Paar[] => asks.map((a) => {
@@ -91,6 +91,16 @@ export const urteile = (asks: ChoiceAsk[], liste: [string, string, Bild][]): Paa
   return [`${a.k} <b>${a.a === 0 ? 'Richtig' : 'Falsch'}.</b> ${x[1]}`, marke(x[2], 612, 26, a.a === 0)];
 });
 
+/** Einteilung nach Fachkunde (drei Gruppen), die passende gelb. */
+const gruppenFK = (an: string): Bild => () => {
+  const s = blatt(110, 'Einteilung der Kupplungen nach Fachkunde');
+  ['nicht schaltbar', 'schaltbar', 'für Sonderzwecke'].forEach((t, i) => {
+    const x = 12 + i * 210;
+    s.append(el('rect', { x, y: 26, width: 196, height: 56, rx: 6, fill: an.includes(`>${t}<`) || an === t ? '#fff3bf' : '#eef1f5', stroke: C.INK, 'stroke-width': 1.6 }));
+    txt(s, x + 98, 61, t, { 'font-size': 21, 'text-anchor': 'middle', 'font-weight': 700 });
+  });
+  return s;
+};
 // ---------- ku29: Reihenfolge wie WAHL in aufgaben-buch.ts ----------
 const W29: { s: string; g: string; b: Bild; gr: string; n: string; nb: Bild }[] = [
   { s: '«kein Spiel» und «kleiner Versatz». Gesucht ist also spielfrei <b>und</b> etwas beweglich.', g: 'Der Metallbalg ist in einem Stück. Es gibt keine Lücke zwischen Zähnen oder Bolzen. Kleiner Versatz verformt nur den Balg.', b: merk('balg'), gr: 'Sie ist im Betrieb immer verbunden.', n: 'Gummi verdreht sich unter Last. Der Schlitten stünde dann nicht genau dort, wo er soll.', nb: merk('wulst') },
@@ -144,10 +154,12 @@ export const GRUND_SCHRITTE: SchrittMap = {
     ['Beim Ofen ist es zu heiss: Gummi wird hart und spröde. Beim Schaltgetriebe fehlt das Trennen: Diese Kupplung ist nicht schaltbar.', wort(merk('wulst'), 320, 322, 'keine Hitze, nicht schaltbar', ROT)],
   ]),
   ku6: (p) => { const a = p.a as Versatz; return E([
-    ['Die Wellen drehen, die Achsen bleiben schief zueinander. Verfolge in Gedanken eine Stelle am Gummi bei einer Umdrehung.', achsen(a)],
-    ['Oben wird der Gummi gedrückt, unten gezogen. Nach einer halben Umdrehung ist es umgekehrt. Er wird also bei jeder Umdrehung einmal durchgewalkt.', wort(wort(pfeil(kb('wulst'), 'F', [225, 60, 262, 60], [415, 60, 378, 60], [250, 292, 208, 292], [390, 292, 432, 292]), 120, 66, 'gedrückt', C.F), 120, 299, 'gezogen', C.F)],
+    [`Die Wellen drehen, die Achsen bleiben ${a === 'radial' ? 'nebeneinander' : 'schief zueinander'}. Verfolge in Gedanken eine Stelle am Gummi bei einer Umdrehung.`, achsen(a)],
+    a === 'radial'
+      ? ['Die rechte Welle liegt tiefer. Oben zieht sie den Gummi nach innen, unten drückt sie ihn nach aussen. Eine Stelle am Gummi ist einmal oben und einmal unten. Er wird also bei jeder Umdrehung durchgewalkt.', wort(wort(pfeil(kb('wulst'), 'F', [420, 34, 420, 74], [420, 262, 420, 302]), 440, 62, 'nach innen', C.F, 'start'), 440, 290, 'nach aussen', C.F, 'start')]
+      : ['Die rechte Welle kippt nach unten. Oben wird der Gummi gezogen, unten gedrückt. Nach einer halben Umdrehung ist es umgekehrt. Er wird also bei jeder Umdrehung einmal durchgewalkt.', wort(wort(pfeil(kb('wulst'), 'F', [250, 60, 208, 60], [390, 60, 432, 60], [225, 292, 262, 292], [415, 292, 378, 292]), 120, 66, 'gezogen', C.F), 120, 299, 'gedrückt', C.F)],
     [`a) Walken macht Wärme, wie wenn du einen Radiergummi oft biegst. Folge: ${R('ku6', p, 0)}.`, wort(merk('wulst'), 320, 322, 'wird warm und reisst früher', ROT)],
-    [`b) Verformter Gummi drückt zurück, wie eine Feder. Die Kräfte gehen über die Wellen in die Lager: ${R('ku6', p, 1)}.`, zwang('winklig')],
+    [`b) Verformter Gummi drückt zurück, wie eine Feder. Die Kräfte gehen über die Wellen in die Lager: ${R('ku6', p, 1)}.`, zwang(a)],
     ['«Der Gummi gleicht alles aus und hält gleich lang» stimmt nur halb. Er gleicht aus, bezahlt das aber mit Lebensdauer. Darum auch elastische Kupplungen genau ausrichten.', vs('fluchtend')],
   ]); },
   ku7: (p) => E([
@@ -171,7 +183,7 @@ export const GRUND_SCHRITTE: SchrittMap = {
     ['Lies die Lage zweimal. Unterstreiche, was die Kupplung können muss. Das Bild zeigt nur, wie die Wellen liegen.', () => B.versatz((['radial', 'fluchtend', 'fluchtend', 'winklig', 'winklig', 'fluchtend', 'fluchtend', 'fluchtend'] as Versatz[])[p.i])],
     [`Schlüsselwörter: ${w.s}`, achsen((['radial', 'fluchtend', 'fluchtend', 'winklig', 'winklig', 'fluchtend', 'fluchtend', 'fluchtend'] as Versatz[])[p.i])],
     [`a) ${w.g} Passend: ${R('ku29', p, 0)}.`, w.b],
-    [`b) ${w.gr} Gruppe nach Fachkunde: ${R('ku29', p, 1)}.`, () => B.baum()],
+    [`b) ${w.gr} Gruppe nach Fachkunde: ${R('ku29', p, 1)}.`, gruppenFK(R('ku29', p, 1))],
     [`Nicht passend: <b>${(() => { const a = frage('ku29', p, 0), t = ['Gummiwulstkupplung', 'starre Kupplung', 'Scheibenkupplung mit Zentrierring', 'Schalenkupplung', 'Kreuzgelenk (Kardangelenk)', 'Brechbolzenkupplung', 'Freilaufkupplung', 'Klauenkupplung'][p.i]; if (!a.opts.includes(t)) throw new Error(t); return t; })()}</b>. ${w.n}`, w.nb],
   ]); },
 };

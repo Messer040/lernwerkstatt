@@ -28,7 +28,7 @@ export const RECHNEN: SchrittMap = {
       [`Oben und unten läuft je ein Trum schräg. Beide nehmen dem halben Umfang ein Stück weg: ${eq(`${l('α_1')} = 180° − 2 · ${fmt(b1, 2)}° = ${l(`${fmt(180 - 2 * b1, 1)}°`)}`)}`, res(H.massAuflage(b, p.d1, p.d2, p.a, 1), `α_1 = 180° − 2 · ${fmt(b1, 2)}° = ${fmt(180 - 2 * b1, 1)}°`)],
       [`b) Jetzt ist ${l(`a = ${h} mm`)}. Im Nenner steht 2 · ${h} mm = ${2 * h} mm. ${eq(`sin β = ${D} mm : ${2 * h} mm = ${fmt(q2, 4)}`)}, also β = ${l(`${fmt(b2, 2)}°`)}. Das Dreieck ist steiler.`, mitZeilen(H.hilfsdreieck(o2, p.d1, p.d2, h), [`sin β = ${D} : ${2 * h} = ${fmt(q2, 4)}`, `β = ${fmt(b2, 2)}°`])],
       [`Auch hier geht β zweimal weg: ${eq(`${l('α_1')} = 180° − 2 · ${fmt(b2, 2)}° = ${l(`${fmt(180 - 2 * b2, 1)}°`)}`)}`, res(H.massAuflage(k, p.d1, p.d2, h, 1), `α_1 = 180° − 2 · ${fmt(b2, 2)}° = ${fmt(180 - 2 * b2, 1)}°`)],
-      [`Kontrolle: Halber Abstand heisst doppelter Sinus. ${eq(`2 · ${fmt(q1, 4)} = ${fmt(2 * q1, 4)}`)}, das passt zu b). Beide Winkel müssen unter 180° liegen, denn wir rechnen an der kleinen Scheibe.`, H.balken('Umschlingungswinkel α_1', [`a = ${p.a} mm`, 180 - 2 * b1, `${fmt(180 - 2 * b1, 1)}°`], [`a = ${h} mm`, 180 - 2 * b2, `${fmt(180 - 2 * b2, 1)}°`])],
+      [`Kontrolle: Halber Abstand heisst doppelter Sinus. ${eq(`2 · ${fmt(q1, 4)} ≈ ${fmt(q2, 4)}`)}, das passt zu b). Beide Winkel müssen unter 180° liegen, denn wir rechnen an der kleinen Scheibe.`, H.balken('Umschlingungswinkel α_1', [`a = ${p.a} mm`, 180 - 2 * b1, `${fmt(180 - 2 * b1, 1)}°`], [`a = ${h} mm`, 180 - 2 * b2, `${fmt(180 - 2 * b2, 1)}°`])],
       ['c) Es liegt weniger Riemen auf der kleinen Scheibe. Weniger Auflage bringt weniger Reibung. Die übertragbare Kraft <b>wird kleiner</b>.', H.massAuflage(k, p.d1, p.d2, h, 1)],
     ]);
   },
@@ -114,7 +114,7 @@ export const RECHNEN: SchrittMap = {
       [`c) Die Teilung ${l('p')} ist der Abstand von Gelenk zu Gelenk. Eine Umdrehung von Rad 1 zieht z_1 Teilungen durch.`, H.kettenteil(() => B.rollenkette(), 6)],
       [`Der Weg pro Umdrehung ist ${eq(`${z1} · ${fmt(p.p, 3)} mm = ${fmt(z1 * p.p, 3)} mm = ${fmt((z1 * p.p) / 1000, 6)} m`)}. Ein π brauchst du nicht. Du hast den Umfang schon in Zähnen gezählt.`, mitZeilen(H.eingriff(w, g, 0), [`${z1} · ${fmt(p.p, 3)} mm = ${fmt((z1 * p.p) / 1000, 6)} m`])],
       [`Weg pro Umdrehung mal Umdrehungen pro Sekunde: ${eq(`${v('v')} = ${fmt((z1 * p.p) / 1000, 6)} m · ${p.n1} : 60 s = ${v(`${fmt(vv, 2)} m/s`)}`)}`, res(H.kettenLauf(w, g, true), `v = ${fmt((z1 * p.p) / 1000, 6)} m · ${p.n1} : 60 s = ${fmt(vv, 2)} m/s`)],
-      [`Kontrolle: Pro Minute gehen an beiden Rädern gleich viele Glieder durch. Rad 1: ${eq(`${z1} · ${p.n1} = ${fmt(z1 * p.n1)}`)}. Rad 2: ${eq(`${z2} · ${fmt(n2, 1)} = ${fmt(z2 * n2)}`)}. Das passt.`, mitZeilen(H.eingriff(H.eingriff(w, g, 0), g, 1), [`${z1} · ${p.n1} = ${z2} · ${fmt(n2, 1)} = ${fmt(z1 * p.n1)} Glieder`])],
+      [`Kontrolle: Pro Minute gehen an beiden Rädern gleich viele Glieder durch. Rad 1: ${eq(`${z1} · ${p.n1} = ${fmt(z1 * p.n1)}`)}. Rad 2: ${eq(`${z2} · ${fmt(n2, 1)} ${Number(n2.toFixed(1)) === n2 ? '=' : '≈'} ${fmt(z2 * n2)}`)}. Das passt.`, mitZeilen(H.eingriff(H.eingriff(w, g, 0), g, 1), [`${z1} · ${p.n1} ${Number(n2.toFixed(1)) === n2 ? '=' : '≈'} ${z2} · ${fmt(n2, 1)}`])],
     ]);
   },
 
@@ -178,7 +178,7 @@ export const RECHNEN: SchrittMap = {
   },
 
   rk33: (p: { d1: number; d2: number; a: number; LR: number }) => {
-    const D = p.d2 - p.d1, q = D / (2 * p.a), b = Math.asin(q), t1 = 2 * p.a * Math.cos(b), t2 = (PI * (p.d1 + p.d2)) / 2, t3 = b * D, L = t1 + t2 + t3, dL = p.LR - L, da = achsabstand(p.d1, p.d2, p.LR) - p.a, o: Bild = () => B.massstab(p.d1, p.d2, p.a), nah = riemenlaengeNah(p.d1, p.d2, p.a);
+    const D = p.d2 - p.d1, q = D / (2 * p.a), b = Math.asin(q), t1 = 2 * p.a * Math.cos(b), t2 = (PI * (p.d1 + p.d2)) / 2, t3 = b * D, L = t1 + t2 + t3, dL = p.LR - Math.round(L), da = achsabstand(p.d1, p.d2, p.LR) - p.a, o: Bild = () => B.massstab(p.d1, p.d2, p.a), nah = riemenlaengeNah(p.d1, p.d2, p.a);
     return E([
       [gegGes(`${l(`d_1 = ${p.d1} mm`)}, ${l(`d_2 = ${p.d2} mm`)}, ${l(`a = ${p.a} mm`)}, neuer Riemen ${l(`L_R = ${p.LR} mm`)}`, `Länge ${l('L')} und Verschiebung ${l('Δa')}`), o],
       ['Fahre dem Riemen einmal nach. Er besteht aus zwei geraden Trumen und zwei Bogen. Diese Stücke zählst du zusammen.', H.massTrume(o, p.d1, p.d2, p.a)],
@@ -187,7 +187,7 @@ export const RECHNEN: SchrittMap = {
       [`<b>Zwei Bogen:</b> Etwa der halbe Umfang jeder Scheibe: ${eq(`π · ${p.d1 + p.d2} mm : 2 = ${l(`${fmt(t2, 1)} mm`)}`)}. An der grossen Scheibe ist es etwas mehr, an der kleinen weniger. Das gibt noch ${eq(`${fmt(b, 4)} · ${D} mm = ${l(`${fmt(t3, 1)} mm`)}`)} dazu.`, mitZeilen(H.massAuflage(o, p.d1, p.d2, p.a, 1, 2), [`${fmt(t2, 1)} mm + ${fmt(t3, 1)} mm`])],
       [`a) ${eq(`${l('L')} = ${fmt(t1, 1)} mm + ${fmt(t2, 1)} mm + ${fmt(t3, 1)} mm = ${l(`${fmt(Number(t1.toFixed(1)) + Number(t2.toFixed(1)) + Number(t3.toFixed(1)), 1)} mm`)}`)}. Auf ganze Millimeter: ${l(`${fmt(L, 0)} mm`)}.`, res(H.massAuflage(H.massTrume(o, p.d1, p.d2, p.a), p.d1, p.d2, p.a, 1, 2), `L = ${fmt(L, 0)} mm`)],
       [`Kontrolle mit der Näherung aus der Formelkarte: ${eq(`2 · ${p.a} + π · ${p.d1 + p.d2} : 2 + ${D}² : (4 · ${p.a}) = ${fmt(nah, 0)} mm`)}. Sie braucht keinen Winkel und passt.`, mitZeilen(o, [`Näherung: ${fmt(nah, 0)} mm`, `genau: ${fmt(L, 0)} mm`])],
-      [`b) Der neue Riemen ist länger: ${eq(`ΔL = ${p.LR} mm − ${fmt(L, 0)} mm = ${fmt(p.LR - Math.round(L), 0)} mm`)}. Die Bogen bleiben fast gleich. Der Zuwachs verteilt sich also auf zwei Trume: ${eq(`Δa ≈ ΔL : 2 ≈ ${fmt(dL / 2, 1)} mm`)}`, res(H.massTrume(o, p.d1, p.d2, p.a), `Δa ≈ ${fmt(p.LR - Math.round(L), 0)} mm : 2 ≈ ${fmt(dL / 2, 1)} mm`)],
+      [`b) Der neue Riemen ist länger: ${eq(`ΔL = ${p.LR} mm − ${fmt(L, 0)} mm = ${fmt(p.LR - Math.round(L), 0)} mm`)}. Die Bogen bleiben fast gleich. Der Zuwachs verteilt sich also auf zwei Trume: ${eq(`Δa ≈ ΔL : 2 = ${fmt(dL / 2, 1)} mm`)}`, res(H.massTrume(o, p.d1, p.d2, p.a), `Δa ≈ ${fmt(p.LR - Math.round(L), 0)} mm : 2 = ${fmt(dL / 2, 1)} mm`)],
       [`${fmt(da, 1) === fmt(dL / 2, 1) ? `Auch die genaue Rechnung mit schrägen Trumen gibt ${l(`${fmt(da, 1)} mm`)}.` : `Ganz genau sind es ${l(`${fmt(da, 1)} mm`)}, weil die Trume schräg laufen.`} c) Der Riemen ist zu lang und läge lose auf. Der Motor wird <b>weiter weg geschoben</b>, bis der Riemen spannt.`, () => B.massstab(p.d1, p.d2, Math.round(p.a + da))],
     ]);
   },
@@ -219,7 +219,7 @@ export const RECHNEN: SchrittMap = {
       [`b) ${eq(`${v('n_2')} = ${v('n_1')} · ${l('d_w1')} : ${l('d_w2')} = ${fmt(p.n1)} /min · ${fmt(q.dw1)} mm : ${fmt(q.dw2)} mm = ${v(`${fmt(q.n2, 1)} /min`)}`)}`, res(an(tausche(b, ['n_2 = ?', `n_2 = ${fmt(q.n2, 0)} /min`]), 2), `n_2 = ${fmt(p.n1)} · ${fmt(q.dw1)} : ${fmt(q.dw2)} = ${fmt(q.n2, 1)} /min`)],
       [`c) Gleich mit dem Lüfter, nur nach ${l('d_w3')} umgestellt: ${eq(`${l('d_w3')} = ${fmt(p.n1)} /min · ${fmt(q.dw1)} mm : ${fmt(p.n3)} /min = ${l(`${fmt(q.dw3, 1)} mm`)}`)}`, res(an(voll, 3), `d_w3 = ${fmt(p.n1)} · ${fmt(q.dw1)} : ${fmt(p.n3)} = ${fmt(q.dw3, 1)} mm`)],
       [`d) Gefertigt wird die Scheibe aussen. Jetzt kommt ${l('c')} zweimal dazu: ${eq(`${l('d_a3')} = ${fmt(w3, 1)} mm + 2 · ${fmt(p.c)} mm = ${l(`${fmt(w3 + 2 * p.c, 1)} mm`)}`)}`, res(hebe(() => rillenscheibe({ masse: true }), 'd_a'), `d_a3 = ${fmt(w3, 1)} + ${fmt(2 * p.c, 1)} = ${fmt(w3 + 2 * p.c, 1)} mm`)],
-      [`Kontrolle: ${eq(`${v('n')} · ${l('d_w')}`)} beim Motor: ${eq(`${fmt(p.n1)} · ${fmt(q.dw1)} = ${fmt(p.n1 * q.dw1)}`)}. Beim Lüfter: ${eq(`${fmt(p.n3)} · ${fmt(w3, 1)} = ${fmt(p.n3 * w3)}`)}. Bis auf das Runden gleich.`, mitZeilen(an(voll, 1, 3), [`${fmt(p.n1 * q.dw1)} ≈ ${fmt(p.n3 * w3)}`])],
+      [`Kontrolle: ${eq(`${v('n')} · ${l('d_w')}`)} beim Motor: ${eq(`${fmt(p.n1)} · ${fmt(q.dw1)} = ${fmt(p.n1 * q.dw1)}`)}. Beim Lüfter: ${eq(`${fmt(p.n3)} · ${fmt(w3, 1)} = ${fmt(p.n3 * w3)}`)}. ${fmt(p.n1 * q.dw1) === fmt(p.n3 * w3) ? 'Das ist gleich viel.' : 'Bis auf das Runden gleich.'}`, mitZeilen(an(voll, 1, 3), [`${fmt(p.n1 * q.dw1)} ${fmt(p.n1 * q.dw1) === fmt(p.n3 * w3) ? '=' : '≈'} ${fmt(p.n3 * w3)}`])],
       ['e) Gleich ist überall <b>die Riemengeschwindigkeit</b>. Die Drehzahl ist verschieden: Die Motorscheibe ist am kleinsten und dreht am schnellsten.', H.tafel('Kleine Scheibe, grosse Drehzahl', [['Motor', `d_w = ${fmt(q.dw1, 1)} mm, n = ${fmt(p.n1)} /min`], ['Pumpe', `d_w = ${fmt(q.dw2, 1)} mm, n = ${fmt(q.n2, 0)} /min`], ['Lüfter', `d_w = ${fmt(q.dw3, 1)} mm, n = ${fmt(p.n3)} /min`]], { gelb: [0], b: 130 })],
     ]);
   },

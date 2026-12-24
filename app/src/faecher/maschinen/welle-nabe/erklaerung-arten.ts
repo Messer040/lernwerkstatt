@@ -168,7 +168,7 @@ export const ARTEN: SchrittMap = {
     const a = X.richtig('wn7', p, 0), b = X.richtig('wn7', p, 1);
     return E([
       ['Alle Spannelemente machen dasselbe: Sie werden zwischen glatter Welle und Nabe dicker. Der Druck erzeugt Reibung. Die Reibung überträgt das Moment.', X.wege(['kraft'])],
-      ['Unterscheiden kannst du sie nur an der <b>Form des Zwischenteils</b>. Suche in der Beschreibung das Wort dafür: Ringe, Hülse, Scheiben oder Druckmedium.', X.roh('wn7', p)],
+      ['Unterscheiden kannst du sie nur an der <b>Form des Zwischenteils</b>. Suche in der Beschreibung das Wort dafür: Ringe, Hülse, Scheiben oder Druckmedium.', X.tab(['Wort im Text', 'Name'], [['Ringe', '?'], ['Hülse', '?'], ['Scheiben', '?'], ['Druckmedium', '?']])],
       ...[a, b].map((n, i): [string, Bild] => [`${ABC[i]}) Stichwort «${wort[n][0]}». ${wort[n][1]} Das ist: <b>${n}</b>.`, X.spann(wort[n][2])]),
       [`Verwechslung: Bei «${a}» suchst du «${wort[a][0]}», bei «${b}» suchst du «${wort[b][0]}». Der Rest der Beschreibung passt oft auf beide.`, X.tab(['Element', 'Stichwort'], [[a.replace('-Spannverbindung', '').replace('Hydraulische ', ''), wort[a][0]], [b.replace('-Spannverbindung', '').replace('Hydraulische ', ''), wort[b][0]]], [], [1, 2])],
     ]);

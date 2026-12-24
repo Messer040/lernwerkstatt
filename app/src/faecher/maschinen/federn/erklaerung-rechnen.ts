@@ -48,7 +48,7 @@ export const RECHNEN: SchrittMap = {
       [`Lies die Federrate laut: «${p.R} Newton pro Millimeter». Schon der erste Millimeter kostet ${f(`${p.R} N`)}.`, D([[1, '1']], [[p.R, `${p.R}`]])],
       [`Jeder weitere Millimeter kostet nochmals ${f(`${p.R} N`)}. Darum steigt die Kraft auf einer Geraden, und du rechnest mal.`, D(p.s > 9 ? [[1, '1'], [p.s / 2, fmt(p.s / 2)], [p.s, `${p.s}`]] : [[1, '1'], [p.s, `${p.s}`]], [])],
       [`Aus ${eq(`R = ${f('F')} : ${l('s')}`)} wird ${eq(`${f('F')} = R · ${l('s')}`)}. Die mm kürzen sich: N/mm · mm = N. Du musst nichts umrechnen.`, hebe(b, 'F', `s = ${p.s}`)],
-      [`${eq(`${f('F')} = ${p.R} N/mm · ${p.s} mm = ${f(`${fmt(F)} N`)}`)}`, res(tausche(b, ['F', `F = ${fmt(F)} N`]), `F = ${p.R} N/mm · ${p.s} mm = ${fmt(F)} N`)],
+      [`${eq(`${f('F')} = ${p.R} N/mm · ${p.s} mm = ${f(`${fmt(F)} N`)}`)}`, res(() => B.gedrueckt(`s = ${p.s}`, `F = ${fmt(F)} N`), `F = ${p.R} N/mm · ${p.s} mm = ${fmt(F)} N`)],
       [`Kontrolle rückwärts: ${eq(`${fmt(F)} N : ${p.s} mm = ${p.R} N/mm`)}. Das ist wieder die Federrate. Hättest du geteilt, käme ${fmt(p.R / p.s)} heraus. So wenig kostet nicht einmal der erste Millimeter.`, D([[p.s, `${p.s}`]], [[F, fmt(F)]])],
     ]);
   },

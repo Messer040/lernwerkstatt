@@ -74,8 +74,8 @@ export const PLANETEN_SCHRITTE: SchrittMap = {
       [`Alle Räder haben denselben Modul. Darum darfst du statt Durchmessern die Zähne zählen: ${eq(`z_H = ${zs} + 2 · ${zp} = ${zh}`)}.`, mitZeilen(B, [`z_H = ${zs} + 2 · ${zp} = ${zh}`], { resultat: true })],
       ['b) Das Hohlrad steht. Das Planetenrad rollt darin ab. Unten hat es das Tempo der Sonne, in der Mitte nur das halbe. Die Mitte zieht den Steg mit.', rollbild(0, 0.5, 1)],
       [`Weil der Steg mitdreht, kommt zum Zähneverhältnis noch 1 dazu: ${eq(`i = 1 + ${zh} : ${zs} ${w(i, 3)}`)}.`, mitZeilen(B, [`i = 1 + ${zh} : ${zs} ${w(i, 3)}`], { resultat: true })],
-      [`c) ${eq(`${v('n_St')} = ${p.n} /min : ${fmt(i, 3)} ${w(n, 1)} /min`)}. Der Steg dreht gleich herum wie das Sonnenrad.`, mitZeilen(B, [`n_St = ${p.n} : ${fmt(i, 3)} ${w(n, 1)} /min`], { resultat: true })],
-      [`Kontrolle nur mit Zähnen: In ${zs + zh} Umdrehungen der Sonne macht der Steg ${zs}. ${eq(`${p.n} · ${zs} : (${zs} + ${zh}) ${w(n, 1)} /min`)}. Gleicher Wert.`, mitZeilen(B, [`${p.n} · ${zs} : ${zs + zh} ${w(n, 1)} /min`])],
+      [`c) ${eq(`${v('n_St')} = ${p.n} /min : ${fmt(i, 3)} ${w(n)} /min`)}. Der Steg dreht gleich herum wie das Sonnenrad.`, mitZeilen(B, [`n_St = ${p.n} : ${fmt(i, 3)} ${w(n)} /min`], { resultat: true })],
+      [`Kontrolle nur mit Zähnen: In ${zs + zh} Umdrehungen der Sonne macht der Steg ${zs}. ${eq(`${p.n} · ${zs} : (${zs} + ${zh}) ${w(n)} /min`)}. Gleicher Wert.`, mitZeilen(B, [`${p.n} · ${zs} : ${zs + zh} ${w(n)} /min`])],
     ]);
   },
 

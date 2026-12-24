@@ -19,7 +19,7 @@ export const R = (id: string, p: unknown, i = 0) => { const a = frage(id, p, i);
 export const LS: Record<'rwdr' | 'oring' | 'vring' | 'lager' | 'stirn', Ort> = { rwdr: [340, 184, 46, 50], oring: [342, 100, 30, 22], vring: [175, 198, 62, 40], lager: [450, 169, 50, 66], stirn: [220, 180, 16, 26] };
 export const stelle = (o: Parameters<typeof B.lagerstelle>[0], ...orte: Ort[]): Bild => ring(() => B.lagerstelle(o), ...orte);
 /** Öl bleibt rechts, Schmutz bleibt links. */
-export const beidseits: Bild = pfeil(stelle({ text: true }, LS.rwdr), 'V', [400, 190, 378, 190], [250, 262, 300, 238]);
+export const beidseits: Bild = pfeil(stelle({ text: true }, LS.rwdr), 'V', [400, 190, 378, 190], [130, 168, 212, 214]);
 
 // ---------- Übersicht ----------
 export const GRUPPE = Object.keys(B.GRUPPEN);
@@ -48,7 +48,7 @@ export const presst: Record<Dyn, Bild> = {
 export const NUTRING: Ort = [275, 176, 52, 54], ABSTREIFER: Ort = [467, 182, 62, 50];
 export const nut = (nr: boolean, ...o: Ort[]): Bild => ring(() => B.nutring(true, nr), ...o);
 /** Öl drückt in die Nut und spreizt die Lippen. */
-export const spreizt: Bild = pfeil(() => B.nutring(true, true), 'F', [130, 176, 226, 176], [254, 174, 254, 143], [254, 180, 254, 211]);
+export const spreizt: Bild = pfeil(() => B.nutring(true, true), 'F', [96, 216, 228, 216], [254, 174, 254, 143], [254, 180, 254, 211]);
 
 const GL: Ort[] = [[139, 194, 32, 38], [208, 206, 56, 20], [312, 188, 48, 36], [390, 191, 46, 34], [290, 207, 22, 20]];
 export const gleit = (nr: boolean, ...t: number[]): Bild => ring(() => B.gleitring(nr), ...t.map((i) => GL[i - 1]));
