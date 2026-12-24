@@ -78,7 +78,7 @@ export type VerbArt = 'durchsteck' | 'kopf' | 'stift' | 'dehn' | 'pass';
  * Schraubenverbindung im Schnitt. art: Durchsteck-, Kopf- (Einzieh-), Stift-, Dehn- oder Passschraube.
  * FV: Vorspannkraft-Pfeile, FB: Betriebskraft an den Teilen, MA: Anziehdrehmoment am Kopf, Lk: Klemmlänge.
  */
-export function verbindung(o: { leer?: boolean; art?: VerbArt; FV?: string; FB?: string; MA?: string; Lk?: string; titel?: string; frage?: boolean } = {}): S {
+export function verbindung(o: { leer?: boolean; art?: VerbArt; FV?: string; FB?: string; MA?: string; Lk?: string; titel?: string; frage?: boolean; scheibe?: boolean } = {}): S {
   const art = o.art ?? 'durchsteck';
   const s = blatt(330, o.titel ?? 'Schraubenverbindung');
   const cx = 300, w = art === 'dehn' ? 30 : 32;
@@ -100,6 +100,7 @@ export function verbindung(o: { leer?: boolean; art?: VerbArt; FV?: string; FB?:
   }
   // Schraube
   const yKopf = yA - 32;
+  const hs = o.scheibe ? 8 : 0; // Scheibe unter der Mutter
   if (!o.leer) {
     if (art === 'stift') {
       // Stiftschraube: Gewinde unten im Block, Mutter oben
@@ -109,7 +110,7 @@ export function verbindung(o: { leer?: boolean; art?: VerbArt; FV?: string; FB?:
       sechskantSeite(s, cx, yA - 30, 80, 30);
     } else {
       sechskantSeite(s, cx, yKopf, 84, 32);
-      const yEnde = block ? yB + 75 : yC + 48;
+      const yEnde = block ? yB + 75 : yC + 48 + hs;
       if (art === 'dehn') {
         rect(s, cx - w / 2, yA, w, 14, C.STAHL);
         rect(s, cx - 10, yA + 14, 20, yC - yA - 34, C.STAHL);
@@ -120,7 +121,8 @@ export function verbindung(o: { leer?: boolean; art?: VerbArt; FV?: string; FB?:
         const g0 = block ? yB + 10 : yC - 22;
         gewindeLinien(s, cx, g0, yEnde, w);
       }
-      if (!block) sechskantSeite(s, cx, yC, 80, 30);
+      if (!block && hs) rect(s, cx - 48, yC, 96, hs, C.GESTELL);
+      if (!block) sechskantSeite(s, cx, yC + hs, 80, 30);
     }
   }
   // Bohrungskanten (TB S. 74): Leere Bohrung = breite Volllinie quer über die Öffnung an jeder Stirnseite und an der Trennfuge.
@@ -136,7 +138,8 @@ export function verbindung(o: { leer?: boolean; art?: VerbArt; FV?: string; FB?:
   mittellinie(s, cx, yKopf - 26, cx, yUnten + 12);
   // Kräfte
   if (o.FV) {
-    kraft(s, cx, yKopf - 4, cx, yKopf - 52, o.FV, cx + 14, yKopf - 32);
+    // mit M_A: Text rechts neben dem Momentpfeil
+    kraft(s, cx, yKopf - 4, cx, yKopf - (o.MA ? 46 : 52), o.FV, cx + (o.MA ? 66 : 14), yKopf - 32);
     if (!block) kraft(s, cx, yC + 50, cx, yC + 92, undefined);
   }
   if (o.FB) {
@@ -170,7 +173,8 @@ export function schluessel(o: { FH?: string; l?: string; MA?: string; rohr?: str
     rect(s, cx + 300, cy - 16, 210, 32, '#e5e7eb');
     notiz(s, cx + 330, cy + 50, o.rohr);
   }
-  kraft(s, xEnd, cy + 20, xEnd, cy + 80, o.FH ?? 'F_H', xEnd - 58, cy + 74);
+  kraft(s, xEnd, cy + 20, xEnd, cy + 80);
+  kText(s, xEnd - 14, cy + 74, o.FH ?? 'F_H', { 'font-size': 22, 'text-anchor': 'end' });
   if (o.l) mH(s, cx, xEnd, 245, o.l, cy + 34, cy + 84);
   if (o.MA) {
     moment(s, cx, cy, 58, true);
@@ -200,8 +204,8 @@ export function deckel(o: { n: number; D?: string; pe?: string; titel?: string; 
     const a = (2 * Math.PI * i) / o.n - Math.PI / 2;
     kopfOben(s, cx + rl * Math.cos(a), cy + rl * Math.sin(a));
   }
-  if (o.D) massInnen(s, cx - ri, cx + ri, cy + 30, o.D, cy + 22);
-  if (o.pe) txt(s, cx, cy - 20, o.pe, { 'text-anchor': 'middle', fill: C.V, 'font-weight': 600, 'font-size': 22 });
+  if (o.D) massInnen(s, cx - ri, cx + ri, cy, o.D);
+  if (o.pe) txt(s, cx, cy - 40, o.pe, { 'text-anchor': 'middle', fill: C.V, 'font-weight': 600, 'font-size': 22 });
   notiz(s, 400, 60, `${o.n} Schrauben`, { fill: C.INK });
   notiz(s, 400, 90, 'Druck innen', { fill: C.V });
   if (o.F) kText(s, 400, 130, o.F);
@@ -210,7 +214,7 @@ export function deckel(o: { n: number; D?: string; pe?: string; titel?: string; 
 
 /** Scheibenkupplung von vorne: n Schrauben auf dem Lochkreis d, Drehmoment M grün, Reibungskraft an einer Schraube. */
 export function kupplung(o: { n: number; d?: string; M?: string; F?: string; titel?: string }): S {
-  const s = blatt(330, o.titel ?? 'Scheibenkupplung');
+  const s = blatt(o.d ? 352 : 330, o.titel ?? 'Scheibenkupplung');
   const cx = 230, cy = 170, R = 135, rl = 95;
   kreis(s, cx, cy, R, C.STAHL);
   kreis(s, cx, cy, 40, '#fff');
@@ -221,11 +225,11 @@ export function kupplung(o: { n: number; d?: string; M?: string; F?: string; tit
     const a = (2 * Math.PI * i) / o.n - Math.PI / 2;
     kopfOben(s, cx + rl * Math.cos(a), cy + rl * Math.sin(a));
   }
-  if (o.d) massInnen(s, cx - rl, cx + rl, cy + 60, o.d, cy + 52);
-  if (o.F) kraft(s, cx + 16, cy - rl, cx + 86, cy - rl, o.F, cx + 40, cy - rl - 14);
+  if (o.d) mH(s, cx - rl, cx + rl, 338, o.d, cy + 18);
+  if (o.F) kraft(s, cx + 16, cy - rl, cx + 86, cy - rl, o.F, cx + 24, cy - rl + 30);
   if (o.M) {
     s.append(el('path', { d: `M${cx + R + 18},${cy + 40} A${R + 22},${R + 22} 0 0 0 ${cx + 60},${cy - R - 12}`, fill: 'none', stroke: C.M, 'stroke-width': 2.8, 'marker-end': ref(s, 'M') }));
-    mText(s, cx + R + 26, cy + 30, o.M);
+    mText(s, cx + R + 34, cy + 30, o.M);
   }
   notiz(s, 430, 290, `${o.n} Schrauben`, { fill: C.INK });
   return s;
@@ -240,16 +244,18 @@ export function flachstaebe(o: { FQ?: string; FN?: string; n?: number; titel?: s
   const n = o.n ?? 2;
   schnitt(s, 120, y1, 300, y2 - y1);
   schnitt(s, 220, y2, 300, y3 - y2);
-  const xs = n === 1 ? [320] : n === 2 ? [280, 360] : [260, 320, 380];
+  const xs = n === 1 ? [320] : n === 2 ? [280, 360] : n === 3 ? [260, 320, 380] : [245, 295, 345, 395];
+  const k = n > 3 ? 0.8 : 1;
   for (const x of xs) {
-    rect(s, x - 12, y1 - 2, 24, y3 - y1 + 32, C.STAHL);
-    sechskantSeite(s, x, y1 - 28, 50, 26);
-    sechskantSeite(s, x, y3, 48, 24);
+    rect(s, x - 12 * k, y1 - 2, 24 * k, y3 - y1 + 32, C.STAHL);
+    sechskantSeite(s, x, y1 - 26, 50 * k, 26);
+    sechskantSeite(s, x, y3, 48 * k, 24);
     mittellinie(s, x, y1 - 40, x, y3 + 46);
   }
   kraft(s, 120, y1 + 20, 50, y1 + 20, o.FQ ?? 'F_Q', 20, y1 - 14);
   kraft(s, 520, y2 + 20, 590, y2 + 20, o.FQ ?? 'F_Q', 440, y2 + 80);
-  if (o.FN) kraft(s, xs[0] - 50, y1 - 74, xs[0] - 50, y1 - 6, o.FN, xs[0] - 110, y1 - 50);
+  // Presskraft: Der Kopf drückt in der Schraubenachse auf die Stäbe
+  if (o.FN) kraft(s, xs[0], y1 - 92, xs[0], y1 - 30, o.FN, xs[0] - 48, y1 - 62);
   notiz(s, 120, 285, 'Kraft nur über Reibung', { 'font-size': 22 });
   return s;
 }
@@ -258,7 +264,7 @@ export function flachstaebe(o: { FQ?: string; FN?: string; n?: number; titel?: s
 // Auflagefläche unter dem Kopf: Kreisring d_w, d_h
 // =====================================================================
 export function kopfauflage(o: { dw?: string; dh?: string; FV?: string; art?: 'sechskant' | 'zylinder'; titel?: string } = {}): S {
-  const s = blatt(320, o.titel ?? 'Auflagefläche unter dem Kopf');
+  const s = blatt(330, o.titel ?? 'Auflagefläche unter dem Kopf');
   // links: Seitenansicht
   const cx = 150, yA = 150;
   schnitt(s, 30, yA, cx - 22 - 30, 70);
@@ -274,9 +280,9 @@ export function kopfauflage(o: { dw?: string; dh?: string; FV?: string; art?: 's
   const rx = 470, ry = 160, rw = 90, rh = 50;
   kreis(s, rx, ry, rw, '#f9d4e3');
   kreis(s, rx, ry, rh, '#fff');
-  massInnen(s, rx - rw, rx + rw, ry + 70, o.dw ?? 'd_w', ry + 62);
-  massInnen(s, rx - rh, rx + rh, ry - 12, o.dh ?? 'd_h', ry - 20);
-  notiz(s, rx, 300, 'Kreisring A', { 'text-anchor': 'middle', fill: C.INK });
+  mH(s, rx - rw, rx + rw, 282, o.dw ?? 'd_w', ry + 6);
+  massInnen(s, rx - rh, rx + rh, ry, o.dh ?? 'd_h');
+  notiz(s, rx, 316, 'Kreisring A', { 'text-anchor': 'middle', fill: C.INK });
   return s;
 }
 
@@ -351,14 +357,14 @@ function fallBild(s: S, x0: number, fall: number, label: string) {
 }
 /** Vier Fälle nebeneinander. reihe[i] = Fall (0 = I … 3 = IV) im Feld i. labels Standard A–D. */
 export function gestaltung(reihe: number[], labels: string[] = ['A', 'B', 'C', 'D']): S {
-  const s = blatt(880, 'Gestaltung der Schraubenstelle');
+  const s = blatt(900, 'Gestaltung der Schraubenstelle');
   reihe.forEach((f, i) => {
     const n0 = s.childNodes.length;
     fallBild(s, 0, f, '');
     gruppe(s, n0, `translate(${20 + (i % 2) * 310} ${Math.floor(i / 2) * 440 - 140}) scale(1.85)`);
     fett(s, 30 + (i % 2) * 310, 60 + Math.floor(i / 2) * 440, labels[i], { 'font-size': 32 });
   });
-  lText(s, 330, 870, 'blau: Klemmlänge L_k', { 'font-size': 24 });
+  lText(s, 330, 886, 'blau: Klemmlänge L_k', { 'font-size': 24 });
   return s;
 }
 
@@ -444,12 +450,12 @@ export function ebene(o: { alpha: string; FS?: string; zeigeTeile?: boolean; tit
   const [mx, my] = P(0, h / 2);
   kraft(s, mx, my, mx, my + 90, o.FS ?? 'F_S', mx - 30, my + 112);
   if (o.zeigeTeile) {
-    kraft(s, mx, my, mx + 80 * sn, my + 80 * c, 'F_N', mx + 80 * sn + 12, my + 80 * c - 4);
+    kraft(s, mx, my, mx + 80 * sn, my + 80 * c, 'F_N', mx + 80 * sn + 12, my + 80 * c - 22);
     kraft(s, mx, my, mx - 80 * c, my + 80 * sn, 'F_H', mx - 80 * c - 50, my + 80 * sn + 4);
     kraft(s, mx + 30 * c, my - 30 * sn - 34, mx + 100 * c, my - 100 * sn - 34, 'F_R', mx + 100 * c + 8, my - 100 * sn - 34);
   }
   s.append(el('path', { d: `M${x0 + 90},${y0} A90,90 0 0 0 ${(x0 + 90 * c).toFixed(1)},${(y0 - 90 * sn).toFixed(1)}`, fill: 'none', stroke: C.L, 'stroke-width': 1.6 }));
-  lText(s, x0 + 100, y0 - 12, o.alpha);
+  lText(s, x0 + 160, y0 - 10, o.alpha);
   lText(s, x0, y0 + 34, 'Umfang π · d_2');
   lText(s, x0 + L + 8, y0 - H / 2 + 6, 'P');
   return s;

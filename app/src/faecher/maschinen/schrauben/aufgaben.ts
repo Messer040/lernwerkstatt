@@ -39,6 +39,8 @@ function fenster(laenge: number, i: number) {
   const lo = Math.max(0, i - 3), hi = Math.min(i, laenge - 4);
   return rng(lo, Math.max(lo, hi), 1);
 }
+/** Aussendurchmesser der Kopfauflage: d_k bei der Zylinderschraube, sonst d_w (TB S. 233). */
+const dName = (art: 'sechskant' | 'zylinder') => (art === 'zylinder' ? 'd_k' : 'd_w');
 /** Auswahl des Gewindes nach dem Spannungsquerschnitt. */
 function gewindeWahl(k: string, richtig: Gewinde, liste: Gewinde[], start: number, Serf: number): ChoiceAsk {
   const opts = liste.slice(start, start + 4);
@@ -111,6 +113,15 @@ const VERFAHREN = [
   { name: 'Anziehen mit dem Drehmomentschlüssel', frage: 'Bei welchem Verfahren zieht man auf ein einstellbares Drehmoment an (z. B. mit einem Messschlüssel)?' },
 ];
 
+/** Anziehdrehmoment in N·m, höchstens etwa der Tabellenwert für 8.8 (TB S. 232, μ = 0,12). */
+const maReal = (d: Gewinde) => ({ 8: () => rng(12, 24, 1), 10: () => rng(25, 45, 5), 12: () => rng(45, 80, 5), 16: () => rng(100, 200, 5), 20: () => rng(210, 410, 10) } as Record<number, () => number>)[d]();
+/** Für den Vergleich mit dem Feingewinde etwas kleiner: Auch dort bleibt σ_z unter R_e von 8.8. */
+const maFein = (d: Gewinde) => ({ 8: () => rng(12, 20, 1), 10: () => rng(25, 40, 5), 12: () => rng(45, 75, 5), 16: () => rng(90, 140, 5), 20: () => rng(160, 250, 10) } as Record<number, () => number>)[d]();
+/** Vorspannkraft in kN, höchstens der Tabellenwert für 8.8 (TB S. 232, μ = 0,12). */
+const fvReal = (d: Gewinde) => ({ 8: () => rng(9, 18, 1), 10: () => rng(15, 29, 1), 12: () => rng(20, 43, 1), 16: () => rng(40, 80, 5), 20: () => rng(65, 130, 5) } as Record<number, () => number>)[d]();
+/** Übliche Schlüssellänge in mm (Maulschlüssel, bei M16 Drehmomentschlüssel). */
+const lReal = (d: number) => ({ 8: () => rng(120, 180, 20), 10: () => rng(160, 240, 20), 12: () => rng(200, 320, 20), 16: () => rng(400, 600, 20) } as Record<number, () => number>)[d]();
+
 const FEIN: Record<number, number> = { 8: 1, 10: 1.25, 12: 1.5, 16: 1.5, 20: 1.5 };
 
 export const AUFGABEN: Task[] = [
@@ -119,7 +130,7 @@ export const AUFGABEN: Task[] = [
     id: 'sv1', karte: 'arten', stufe: 1, familie: 'begruenden', src: FK(430),
     title: 'Welche Schraubenverbindung passt?',
     gen: erst({ i: 2, o: [[1, 3, 0, 2]] }, () => ({ i: rng(0, 4, 1), o: [mische(4)] })),
-    draw: () => B.verbindung({ leer: true, art: 'kopf', titel: 'Welche Verbindung?', frage: true }),
+    draw: (p) => B.verbindung({ leer: true, art: p.i === 1 || p.i === 2 ? 'kopf' : 'durchsteck', titel: 'Welche Verbindung?', frage: true }), // Innengewinde nur, wo es im Text steht
     text: (p) => `${ARTEN[p.i].fall} Welche Schraubenverbindung wählst du?`,
     asks: (p) => {
       const rest = ARTEN.filter((_, j) => j !== p.i).slice(0, 3);
@@ -483,7 +494,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sv14', karte: 'vorspannung', stufe: 1, familie: 'rechnen', src: `${FK(436)}, Beispiel a`,
     title: 'Höchste Handkraft am Maulschlüssel',
-    gen: erst({ d: 10 as TabGewinde, kl: '8.8' as '8.8' | '10.9', l: 200, mu: 0.12 as MuTB, rb: true }, () => ({ d: pick([8, 10, 12, 16] as TabGewinde[]), kl: pick(['8.8', '10.9'] as const), l: rng(120, 400, 20), mu: pick([...MU_TB]), rb: false })),
+    gen: erst({ d: 10 as TabGewinde, kl: '8.8' as '8.8' | '10.9', l: 200, mu: 0.12 as MuTB, rb: true }, () => { const d = pick([8, 10, 12, 16] as TabGewinde[]); return { d, kl: pick(['8.8', '10.9'] as const), l: lReal(d), mu: pick([...MU_TB]), rb: false }; }),
     draw: (p) => B.schluessel({ l: `ℓ = ${p.l}`, MA: 'M_A', FH: 'F_H = ?' }),
     text: (p) => `Eine Schraube ${M(p.d)} der Festigkeitsklasse ${p.kl} (${MU_TEXT[p.mu]}, μ = ${N(p.mu)}) wird mit einem Maulschlüssel angezogen. Wirksame Länge ${l(`ℓ = ${p.l} mm`)}. a) Wie gross ist das Anziehdrehmoment M_A nach Tabelle (${p.rb ? 'Buchaufgabe: Tabelle FK S. 436 / RB S. 185' : 'Tabellenbuch S. 232'})? b) Welche Handkraft F_H darf höchstens wirken?`,
     asks: (p) => {
@@ -523,7 +534,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sv16', karte: 'vorspannung', stufe: 2, familie: 'rechnen', src: `${FK(437)}, Beispiel 1`,
     title: 'Vorspannkraft aus dem Anziehdrehmoment',
-    gen: erst({ d: 12 as Gewinde, MA: 55, eta: 0.11 }, () => ({ d: pick([8, 10, 12, 16, 20] as Gewinde[]), MA: rng(15, 300, 5), eta: pick([0.1, 0.11, 0.12, 0.14, 0.15]) })),
+    gen: erst({ d: 12 as Gewinde, MA: 55, eta: 0.11 }, () => { const d = pick([8, 10, 12, 16, 20] as Gewinde[]); return { d, MA: maReal(d), eta: pick([0.1, 0.11, 0.12, 0.14, 0.15]) }; }),
     draw: (p) => B.verbindung({ art: 'durchsteck', MA: `M_A = ${p.MA} N·m`, FV: 'F_V = ?', titel: `${M(p.d)}, P = ${N(REGEL[p.d].P)} mm` }),
     text: (p) => `Eine Schraube ${M(p.d)} (P = ${N(REGEL[p.d].P)} mm) wird mit ${m(`M_A = ${p.MA} N·m`)} angezogen. Der Wirkungsgrad beträgt η = ${N(p.eta)}. Wie gross ist die Vorspannkraft F_V?`,
     asks: (p) => [num('F_V', 'N', fvAusMA(p.MA * 1000, REGEL[p.d].P, p.eta))],
@@ -541,7 +552,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sv17', karte: 'vorspannung', stufe: 2, familie: 'umgekehrt', src: `${FK(437)}, Beispiel 2 und Nr. 9`,
     title: 'Umgekehrt: Anziehdrehmoment für F_V',
-    gen: erst({ d: 16 as Gewinde, FV: 100, eta: 0.15 }, () => ({ d: pick([8, 10, 12, 16, 20] as Gewinde[]), FV: rng(10, 120, 5), eta: pick([0.1, 0.12, 0.14, 0.15]) })),
+    gen: erst({ d: 16 as Gewinde, FV: 100, eta: 0.15 }, () => { const d = pick([8, 10, 12, 16, 20] as Gewinde[]); return { d, FV: fvReal(d), eta: pick([0.1, 0.12, 0.14, 0.15]) }; }),
     draw: (p) => B.verbindung({ art: 'durchsteck', MA: 'M_A = ?', FV: `F_V = ${p.FV} kN`, titel: `${M(p.d)}, P = ${N(REGEL[p.d].P)} mm` }),
     text: (p) => `In einer Schraube ${M(p.d)} (P = ${N(REGEL[p.d].P)} mm) soll die Vorspannkraft ${f(`F_V = ${p.FV} kN`)} herrschen. Der Wirkungsgrad beträgt η = ${N(p.eta)}. Wie gross muss das Anziehdrehmoment M_A sein?`,
     asks: (p) => [num('M_A', 'N·m', maAusFV(p.FV * 1000, REGEL[p.d].P, p.eta) / 1000)],
@@ -581,7 +592,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sv19', karte: 'vorspannung', stufe: 2, familie: 'waswaere', src: `${FK(437)}; ${TB(214)}`,
     title: 'Was wäre, wenn: Feingewinde statt Regelgewinde?',
-    gen: erst({ d: 12 as Gewinde, MA: 60, eta: 0.12, o: [[1, 0, 2]] }, () => ({ d: pick([8, 10, 12, 16, 20] as Gewinde[]), MA: rng(20, 250, 5), eta: pick([0.1, 0.12, 0.15]), o: [mische(3)] })),
+    gen: erst({ d: 12 as Gewinde, MA: 60, eta: 0.12, o: [[1, 0, 2]] }, () => { const d = pick([8, 10, 12, 16, 20] as Gewinde[]); return { d, MA: maFein(d), eta: pick([0.1, 0.12, 0.15]), o: [mische(3)] }; }),
     draw: (p) => B.ebene({ alpha: 'φ' }),
     text: (p) => `Eine Schraube ${M(p.d)} wird mit ${m(`M_A = ${p.MA} N·m`)} angezogen, η = ${N(p.eta)}. a) Wie gross ist F_V beim Regelgewinde (P = ${N(REGEL[p.d].P)} mm)? b) Wie gross wäre F_V beim Feingewinde ${M(p.d)} × ${N(FEIN[p.d])}? c) Warum?`,
     asks: (p) => [
@@ -613,11 +624,11 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'sv21', karte: 'vorspannung', stufe: 3, familie: 'rechnen', src: `${TB(231)}, Beispiel (VDI 2230)`,
     title: 'Anziehdrehmoment mit Gewinde- und Kopfreibung',
-    gen: erst({ d: 12 as Gewinde, FV: 50, muG: 0.16, muK: 0.16 }, () => ({ d: pick([8, 10, 12, 16, 20] as Gewinde[]), FV: rng(10, 120, 5), muG: pick([0.1, 0.12, 0.14, 0.16]), muK: pick([0.1, 0.12, 0.14, 0.16]) })),
+    gen: erst({ d: 12 as Gewinde, FV: 50, muG: 0.16, muK: 0.16 }, () => { const d = pick([8, 10, 12, 16, 20] as Gewinde[]); return { d, FV: fvReal(d), muG: pick([0.1, 0.12, 0.14, 0.16]), muK: pick([0.1, 0.12, 0.14, 0.16]) }; }),
     draw: (p) => B.verbindung({ art: 'durchsteck', MA: 'M_A = ?', FV: `F_V = ${p.FV} kN`, titel: `Sechskantschraube ${M(p.d)}` }),
     text: (p) => {
       const g = REGEL[p.d];
-      return `Eine Sechskantschraube ${M(p.d)} (P = ${N(g.P)} mm, d_2 = ${N(g.d2)} mm) soll mit ${f(`F_V = ${p.FV} kN`)} vorgespannt werden. Reibung im Gewinde μ_G = ${N(p.muG)}, an der Kopfauflage μ_K = ${N(p.muK)}, d_K ≈ 1,3 · d. Bestimme a) den Steigungswinkel φ, b) den Reibungswinkel ρ′ (tan ρ′ = μ_G : cos 30°), c) das Anziehdrehmoment M_A.`;
+      return `Eine Sechskantschraube ${M(p.d)} (P = ${N(g.P)} mm, d_2 = ${N(g.d2, 2)} mm) soll mit ${f(`F_V = ${p.FV} kN`)} vorgespannt werden. Reibung im Gewinde μ_G = ${N(p.muG)}, an der Kopfauflage μ_K = ${N(p.muK)}, d_K ≈ 1,3 · d. Bestimme a) den Steigungswinkel φ, b) den Reibungswinkel ρ′ (tan ρ′ = μ_G : cos 30°), c) das Anziehdrehmoment M_A.`;
     },
     asks: (p) => {
       const g = REGEL[p.d], ph = steigungswinkel(g.P, g.d2), rh = reibwinkel(p.muG);
@@ -632,9 +643,9 @@ export const AUFGABEN: Task[] = [
       const g = REGEL[p.d], ph = steigungswinkel(g.P, g.d2), rh = reibwinkel(p.muG), MA = maVDI(p.FV * 1000, g.d2, ph, rh, p.muK, dK(p.d));
       return [
         eq('M_A = F_V · ½ · [d_2 · tan(φ + ρ′) + μ_K · d_K]'),
-        `a) ${eq(`tan φ = ${N(g.P)} : (π · ${N(g.d2)}) → φ = ${N(ph, 2)}°`)}`,
+        `a) ${eq(`tan φ = ${N(g.P)} : (π · ${N(g.d2, 2)}) → φ = ${N(ph, 2)}°`)}`,
         `b) ${eq(`tan ρ′ = ${N(p.muG)} : cos 30° → ρ′ = ${N(rh, 2)}°`)}`,
-        `c) ${eq(`M_A = ${N(p.FV * 1000)} N · ½ · [${N(g.d2)} mm · tan ${N(ph + rh, 2)}° + ${N(p.muK)} · ${N(dK(p.d), 1)} mm] = ${N(MA / 1000)} N·m`)}`,
+        `c) ${eq(`M_A = ${N(p.FV * 1000)} N · ½ · [${N(g.d2, 2)} mm · tan ${N(ph + rh, 2)}° + ${N(p.muK)} · ${N(dK(p.d), 1)} mm] = ${N(MA / 1000)} N·m`)}`,
       ];
     },
   }),
@@ -750,20 +761,20 @@ export const AUFGABEN: Task[] = [
     id: 'sv25', karte: 'reibschluss', stufe: 1, familie: 'rechnen', src: `${RB289}, Nr. 1d; ${TB(233)}`,
     title: 'Flächenpressung an der Kopfauflage',
     gen: erst({ d: 8 as 8 | 10 | 12 | 16, art: 'sechskant' as 'sechskant' | 'zylinder', reihe: 'fein' as 'fein' | 'mittel', kl: '8.8' as '8.8' | '10.9', rb: true }, () => ({ d: pick([8, 10, 12, 16] as const), art: pick(['sechskant', 'zylinder'] as const), reihe: pick(['fein', 'mittel'] as const), kl: pick(['8.8', '10.9'] as const), rb: false })),
-    draw: (p) => B.kopfauflage({ dw: `d_w = ${N(DW[p.art][p.d])}`, dh: `d_h = ${N(DH[p.reihe][p.d])}`, FV: 'F_V', art: p.art }),
-    text: (p) => `Eine ${p.art === 'sechskant' ? 'Sechskantschraube' : 'Zylinderschraube'} ${M(p.d)} – ${p.kl} ist kontrolliert angezogen (F_V = ${N(tabelle(p.d, p.kl, p.rb).FV)} N, ${tabQuelle(p.rb)}). Auflagedurchmesser ${l(`d_w = ${N(DW[p.art][p.d])} mm`)}, Bohrung ${l(`d_h = ${N(DH[p.reihe][p.d])} mm`)}. Berechne a) die Auflagefläche A und b) die Flächenpressung p.`,
+    draw: (p) => B.kopfauflage({ dw: `${dName(p.art)} = ${N(DW[p.art][p.d])}`, dh: `d_h = ${N(DH[p.reihe][p.d])}`, FV: 'F_V', art: p.art }),
+    text: (p) => `Eine ${p.art === 'sechskant' ? 'Sechskantschraube' : 'Zylinderschraube'} ${M(p.d)} – ${p.kl} ist kontrolliert angezogen (F_V = ${N(tabelle(p.d, p.kl, p.rb).FV)} N, ${tabQuelle(p.rb)}). ${p.art === 'zylinder' ? 'Kopfdurchmesser' : 'Auflagedurchmesser'} ${l(`${dName(p.art)} = ${N(DW[p.art][p.d])} mm`)}, Bohrung ${l(`d_h = ${N(DH[p.reihe][p.d])} mm`)}. Berechne a) die Auflagefläche A und b) die Flächenpressung p.`,
     asks: (p) => {
       const A = auflage(DW[p.art][p.d], DH[p.reihe][p.d]);
       return [num('a) A', 'mm²', A), num('b) p', 'N/mm²', pressung(tabelle(p.d, p.kl, p.rb).FV, A))];
     },
     fehler: (p) => [
-      { ask: 0, v: Math.PI / 4 * (DW[p.art][p.d] - DH[p.reihe][p.d]) ** 2, msg: 'Erst quadrieren, dann abziehen: d_w² − d_h², nicht (d_w − d_h)².' },
+      { ask: 0, v: Math.PI / 4 * (DW[p.art][p.d] - DH[p.reihe][p.d]) ** 2, msg: `Erst quadrieren, dann abziehen: ${dName(p.art)}² − d_h², nicht (${dName(p.art)} − d_h)².` },
       { ask: 0, v: Math.PI * (DW[p.art][p.d] ** 2 - DH[p.reihe][p.d] ** 2), msg: 'Kreisfläche mit π/4 · d², nicht π · d².' },
     ],
     tipps: () => ['Die Fläche ist ein Kreisring.', 'A_P = π/4 · (d_w² − d_h²), bei Zylinderschrauben d_k statt d_w (TB S. 233)', 'p_vorh = F_V : A_P'],
     loesung: (p) => {
       const dw = DW[p.art][p.d], dh = DH[p.reihe][p.d], A = auflage(dw, dh), FV = tabelle(p.d, p.kl, p.rb).FV;
-      return [eq('A = π/4 · (d_w² − d_h²)'), `a) ${eq(`A = π/4 · (${N(dw)}² − ${N(dh)}²) mm² = ${N(A)} mm²`)}`, `b) ${eq(`p = F_V : A = ${N(FV)} N : ${N(A)} mm² = ${N(FV / A)} N/mm²`)}`];
+      return [eq(`A = π/4 · (${dName(p.art)}² − d_h²)`), `a) ${eq(`A = π/4 · (${N(dw)}² − ${N(dh)}²) mm² = ${N(A)} mm²`)}`, `b) ${eq(`p = F_V : A = ${N(FV)} N : ${N(A)} mm² = ${N(FV / A)} N/mm²`)}`];
     },
   }),
 
@@ -827,7 +838,7 @@ export const AUFGABEN: Task[] = [
     id: 'sv28', karte: 'reibschluss', stufe: 1, familie: 'schaetzen', src: TB(230),
     title: 'Kopfrechnen: Vorspannkraft für eine Querkraft',
     gen: erst({ FQ: 2, mu: 0.2, nu: 2, n: 2 }, () => ({ FQ: pick([1, 2, 3, 4, 5, 6]), mu: pick([0.1, 0.2, 0.25]), nu: pick([1.5, 2, 3]), n: pick([1, 2, 4]) })),
-    draw: (p) => B.flachstaebe({ FQ: `F_Q = ${p.FQ} kN`, FN: 'F_V', n: Math.min(3, p.n) }),
+    draw: (p) => B.flachstaebe({ FQ: `F_Q = ${p.FQ} kN`, FN: 'F_V', n: p.n }),
     text: (p) => `Ohne Taschenrechner: Eine Querkraft ${f(`F_Q = ${p.FQ} kN`)} soll nur über Reibung gehalten werden. μ = ${N(p.mu)}, ν = ${N(p.nu)}, ${p.n === 1 ? 'eine Schraube' : `${p.n} Schrauben`}. Welche Vorspannkraft braucht jede Schraube (in kN)?`,
     asks: (p) => [num('F_V je Schraube', 'kN', p.nu * p.FQ / p.mu / p.n)],
     fehler: (p) => [{ ask: 0, v: p.nu * p.FQ * p.mu / p.n, msg: 'Durch μ teilen: Mit μ = 0,2 braucht es 5-mal so viel Normalkraft wie Reibkraft.' }],
@@ -1023,7 +1034,7 @@ export const AUFGABEN: Task[] = [
     title: 'Dehnschraube: Schaftdurchmesser',
     gen: erst({ d: 12 as Gewinde, o: [[2, 0, 1, 3]] }, () => ({ d: pick([8, 10, 12, 16, 20, 24] as Gewinde[]), o: [mische(4)] })),
     draw: (p) => B.verbindung({ art: 'dehn', FV: 'F_V', Lk: 'L_k', titel: `Dehnschraube ${M(p.d)}` }),
-    text: (p) => `Für eine Pleuelstange ist eine Dehnschraube ${M(p.d)} vorgesehen. Kerndurchmesser ${l(`d_3 = ${N(REGEL[p.d].d3)} mm`)} (TB S. 214). a) Wie gross ist der Schaftdurchmesser etwa (90 % von d_3)? b) Warum braucht sie keine Schraubensicherung?`,
+    text: (p) => `Für eine Pleuelstange ist eine Dehnschraube ${M(p.d)} vorgesehen. Kerndurchmesser ${l(`d_3 = ${N(REGEL[p.d].d3, 2)} mm`)} (TB S. 214). a) Wie gross ist der Schaftdurchmesser etwa (90 % von d_3)? b) Warum braucht sie keine Schraubensicherung?`,
     asks: (p) => [num('a) d_T', 'mm', 0.9 * REGEL[p.d].d3, { d: 2 }), wahl('b) Grund', p.o[0], 'Der lange, dünne Schaft dehnt sich elastisch und hält F_V.', [
       ['Der dicke Schaft füllt die Bohrung und sperrt die Querkraft.', 'Das wäre die Passschraube.'],
       ['Das Gewinde ist selbstsichernd, weil es feiner geschnitten ist.', 'Die Dehnschraube hat normales Gewinde. Es geht um den elastischen Schaft.'],
@@ -1031,7 +1042,7 @@ export const AUFGABEN: Task[] = [
     ])],
     fehler: (p) => [{ ask: 0, v: 0.9 * p.d, msg: 'Nicht vom Nenndurchmesser, sondern vom Kerndurchmesser d_3 ausgehen.' }],
     tipps: () => ['FK S. 431: Schaft ≈ 90 % des Kerndurchmessers.', 'd_T ≈ 0,9 · d_3'],
-    loesung: (p) => [eq('d_T ≈ 0,9 · d_3'), `a) ${eq(`d_T ≈ 0,9 · ${N(REGEL[p.d].d3)} mm = ${N(0.9 * REGEL[p.d].d3, 2)} mm`)}`, 'b) Der lange, dünne Schaft wird beim Anziehen elastisch gedehnt (wie eine Feder). Setzbeträge ändern F_V kaum. Dehnschrauben müssen mit hoher Vorspannkraft montiert werden.'],
+    loesung: (p) => [eq('d_T ≈ 0,9 · d_3'), `a) ${eq(`d_T ≈ 0,9 · ${N(REGEL[p.d].d3, 2)} mm = ${N(0.9 * REGEL[p.d].d3, 2)} mm`)}`, 'b) Der lange, dünne Schaft wird beim Anziehen elastisch gedehnt (wie eine Feder). Setzbeträge ändern F_V kaum. Dehnschrauben müssen mit hoher Vorspannkraft montiert werden.'],
   }),
 ];
 
