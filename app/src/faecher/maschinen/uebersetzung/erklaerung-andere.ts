@@ -33,13 +33,13 @@ export const ANDERE: SchrittMap = {
   },
 
   u33: (p) => {
-    const i = p.n1 / p.n2, t = { z1: `z_1 = ${p.g}`, z2: 'z_2 = ?', n1: rpm(p.n1), n2: rpm(p.n2) };
+    const i = p.n1 / p.n2, t = { z1: `z_1 = ${p.g}`, z2: 'z_2 = ?', n1: rpm(p.n1), n2: rpm(p.n2, 1) };
     return E([
-      [gegGes(`${v('n_1 = ' + rpm(p.n1))}, ${v('n_2 = ' + rpm(p.n2))}, ${p.g}-gängige Schnecke (z_1 = ${p.g})`, 'Zähnezahl z_2'), schnecke(t)],
-      ['Beide Drehzahlen sind bekannt. Sie sagen dir, wie oft die Schnecke drehen muss, bis das Rad einmal herum ist. Das ist i.', balken('Drehzahl', [['Schnecke', p.n1, rpm(p.n1), C.V], ['Schneckenrad', p.n2, rpm(p.n2), C.V]])],
-      [`${eq(`i = ${v('n_1 : n_2')} = ${fmt(p.n1)} : ${fmt(p.n2)} = <b>${fmt(i)}</b>`)}. Ins Langsame, also grösser als 1.`, mitZeilen(schnecke(t), [`i = ${fmt(p.n1)} : ${fmt(p.n2)} = ${fmt(i)}`])],
+      [gegGes(`${v('n_1 = ' + rpm(p.n1))}, ${v('n_2 = ' + rpm(p.n2, 1))}, ${p.g}-gängige Schnecke (z_1 = ${p.g})`, 'Zähnezahl z_2'), schnecke(t)],
+      ['Beide Drehzahlen sind bekannt. Sie sagen dir, wie oft die Schnecke drehen muss, bis das Rad einmal herum ist. Das ist i.', balken('Drehzahl', [['Schnecke', p.n1, rpm(p.n1), C.V], ['Schneckenrad', p.n2, rpm(p.n2, 1), C.V]])],
+      [`${eq(`i = ${v('n_1 : n_2')} = ${fmt(p.n1)} : ${fmt(p.n2, 1)} = <b>${fmt(i)}</b>`)}. Ins Langsame, also grösser als 1.`, mitZeilen(schnecke(t), [`i = ${fmt(p.n1)} : ${fmt(p.n2, 1)} = ${fmt(i)}`])],
       [`Jede dieser ${fmt(i)} Umdrehungen schiebt ${gang(p.g)} weiter. Zusammen ist das Rad einmal herum: ${eq(`z_2 = ${fmt(i)} · ${p.g} = <b>${p.z2}</b>`)}`, res(schnecke({ ...t, z2: `z_2 = ${p.z2}`, zahn: (360 * p.g) / p.z2 }), `z_2 = ${fmt(i)} · ${p.g} = ${p.z2}`)],
-      [`Kontrolle mit Zähnen pro Minute: Schnecke ${fmt(p.n1)} · ${p.g} = ${fmt(p.n1 * p.g)}, Rad ${fmt(p.n2)} · ${p.z2} = ${fmt(p.n2 * p.z2)}. Gleich viele. ${p.g > 1 ? `Mit z_2 = ${fmt(i)} wäre das Rad doppelt so schnell. Die Gangzahl darf nicht fehlen.` : 'Bei einer eingängigen Schnecke ist z_2 gleich gross wie i.'}`, schnecke({ ...t, z2: `z_2 = ${p.z2}`, hell: 'rad' })],
+      [`Kontrolle mit Zähnen pro Minute: Schnecke ${fmt(p.n1)} · ${p.g} = ${fmt(p.n1 * p.g)}, Rad ${fmt(p.n2, 1)} · ${p.z2} = ${fmt(p.n2 * p.z2)}. Gleich viele. ${p.g > 1 ? `Mit z_2 = ${fmt(i)} wäre das Rad doppelt so schnell. Die Gangzahl darf nicht fehlen.` : 'Bei einer eingängigen Schnecke ist z_2 gleich gross wie i.'}`, schnecke({ ...t, z2: `z_2 = ${p.z2}`, hell: 'rad' })],
     ]);
   },
 
@@ -85,7 +85,7 @@ export const ANDERE: SchrittMap = {
       [`b) Für den Vorschub zählt das kleine Ritzel, nicht das grosse Schneckenrad: ${eq(`${l('d_3')} = ${fmt(p.m)} · ${p.z3} = ${l(fmt(d) + ' mm')}`)}`, res(rahmen(b, RAD), `d_3 = ${fmt(p.m)} · ${p.z3} = ${fmt(d)} mm`)],
       [`Das Ritzel rollt auf der Zahnstange ab. Eine Umdrehung schiebt um den Umfang: ${eq(`π · ${fmt(d)} = ${l(fmt(U) + ' mm')}`)}`, abrollen(1, { u: `Umfang = ${fmt(U)} mm`, a: '1 Umdrehung des Ritzels' })],
       [`c) In einer Minute macht es aber nur ${fmt(n2, 3)} Umdrehungen: ${eq(`${v('v_f')} = π · ${fmt(d)} · ${fmt(n2, 3)} ${gl(rv, vf, 1)} ${v(fmt(vf, 1) + ' mm/min')}`)}`, res(rahmen(b, STG), `v_f = π · ${fmt(d)} · ${fmt(n2, 3)} ${gl(rv, vf, 1)} ${fmt(vf, 1)} mm/min`)],
-      [`Kontrolle mit <b>einer</b> Umdrehung der Schnecke: Das Rad rückt ${p.z1} von ${p.z2} Zähnen weiter. Weg: ${fmt(U)} · ${p.z1} : ${p.z2} = ${fmt((U * p.z1) / p.z2, 3)} mm. Mal ${p.n1} Umdrehungen gibt ${fmt(zeig((U * p.z1) / p.z2, 3) * p.n1, 1)} mm/min. Passt.`, abrollen(p.z1 / p.z2, { u: `Umfang = ${fmt(U)} mm`, a: '1 Umdrehung der Schnecke' })],
+      [`Kontrolle mit <b>einer</b> Umdrehung der Schnecke: Das Rad rückt ${p.z1} von ${p.z2} Zähnen weiter. Weg: ${fmt(U)} · ${p.z1} : ${p.z2} ${gl((zeig(U) * p.z1) / p.z2, (U * p.z1) / p.z2, 3)} ${fmt((U * p.z1) / p.z2, 3)} mm. Mal ${p.n1} Umdrehungen gibt ${fmt(zeig((U * p.z1) / p.z2, 3) * p.n1, 1)} mm/min. Passt.`, abrollen(p.z1 / p.z2, { u: `Umfang = ${fmt(U)} mm`, a: '1 Umdrehung der Schnecke' })],
     ]);
   },
 
@@ -96,7 +96,7 @@ export const ANDERE: SchrittMap = {
       ['Du kennst nur, was am Bohrer passieren soll. Rechne darum rückwärts: vom Bohrer zum Ritzel, vom Ritzel zur Schnecke.', rahmen(b, STG)],
       [`a) Weg durch Zeit: ${eq(`${v('v_f')} = ${p.h} mm : ${fmt(p.t)} min = ${v(fmt(vf) + ' mm/min')}`)}`, res(rahmen(b, STG), `v_f = ${p.h} : ${fmt(p.t)} = ${fmt(vf)} mm/min`)],
       [`Eine Umdrehung des Ritzels schiebt um seinen Umfang: ${eq(`π · ${p.m} mm · ${p.z3} = ${l(fmt(U) + ' mm')}`)}`, abrollen(1, { u: `Umfang = ${fmt(U)} mm`, a: '1 Umdrehung des Ritzels' })],
-      [`b) Wie oft passt der Umfang in ${fmt(vf)} mm? ${eq(`${v('n_2')} = ${fmt(vf)} : (π · ${p.m} · ${p.z3}) = ${v(rpm(n2, 3))}`)}`, res(rahmen(b, RAD), `n_2 = ${fmt(vf)} : (π · ${p.m} · ${p.z3}) = ${rpm(n2, 3)}`)],
+      [`b) Wie oft passt der Umfang in ${fmt(vf)} mm? ${eq(`${v('n_2')} = ${fmt(vf)} : (π · ${p.m} · ${p.z3}) ${gl(zeig(vf) / U, n2, 3)} ${v(rpm(n2, 3))}`)}`, res(rahmen(b, RAD), `n_2 = ${fmt(vf)} : (π · ${p.m} · ${p.z3}) ${gl(zeig(vf) / U, n2, 3)} ${rpm(n2, 3)}`)],
       [`c) Die Schnecke schiebt pro Umdrehung nur ${gang(p.z1)}. Sie muss viel öfter drehen: ${eq(`${v('n_1')} = ${fmt(n2, 3)} · ${p.z2} : ${p.z1} ${gl((zeig(n2, 3) * p.z2) / p.z1, n1)} ${v(rpm(n1))}`)}`, res(rahmen(b, SCHN), `n_1 = ${fmt(n2, 3)} · ${p.z2} : ${p.z1} ${gl((zeig(n2, 3) * p.z2) / p.z1, n1)} ${rpm(n1)}`)],
       [`Kontrolle vorwärts: Ritzel ${fmt(n1)} · ${p.z1} : ${p.z2} = ${rpm(k2, 3)}. In ${fmt(p.t)} min fährt der Bohrer ${fmt(k2, 3)} · ${fmt(U)} · ${fmt(p.t)} = ${fmt(zeig(k2, 3) * zeig(U) * p.t, 1)} mm. Verlangt waren ${p.h} mm (Rest ist Rundung).`, balken('Drehzahl', [['Schnecke', n1, rpm(n1), C.V], ['Ritzel', n2, rpm(n2, 3), C.V]])],
     ]);
@@ -106,17 +106,17 @@ export const ANDERE: SchrittMap = {
     const d = p.m * p.z, t = PI * p.m, U = PI * d, s = (U * p.al) / 360, vf = U * p.n, rs = (p.z * zeig(t) * p.al) / 360, b = (o: { s?: string; vf?: string } = {}): Bild => () => zahnstange({ z: p.z, al: p.al, m: `m = ${fmt(p.m)} mm`, n: `n = ${p.n}/min`, s: o.s ?? 's = ?', al_t: `α = ${p.al}°`, vf: o.vf ?? 'v_f = ?' });
     return E([
       [gegGes(`z = ${p.z}, ${l(`m = ${fmt(p.m)} mm`)}, ${v(`n = ${rpm(p.n)}`)}, α = ${p.al}°`, `${l('d')}, ${l('p')}, ${l('s')} und ${v('v_f')}`), b()],
-      [`a) Modul mal Zähnezahl: ${eq(`${l('d')} = ${fmt(p.m)} mm · ${p.z} = ${l(fmt(d) + ' mm')}`)}`, res(b(), `d = ${fmt(p.m)} · ${p.z} = ${fmt(d)} mm`)],
+      [`a) Modul mal Zähnezahl: ${eq(`${l('d')} = ${fmt(p.m)} mm · ${p.z} = ${l(fmt(d, 1) + ' mm')}`)}`, res(b(), `d = ${fmt(p.m)} · ${p.z} = ${fmt(d, 1)} mm`)],
       [`b) Die Teilung ist der Abstand von Zahn zu Zahn, am Rad und an der Stange gleich: ${eq(`${l('p')} = π · ${fmt(p.m)} mm = ${l(fmt(t) + ' mm')}`)}`, res(b(), `p = π · ${fmt(p.m)} = ${fmt(t)} mm`)],
       [`Denke zuerst an eine <b>ganze</b> Umdrehung. Dann schieben alle ${p.z} Zähne: ${eq(`${p.z} · ${fmt(t)} ≈ ${l(fmt(U) + ' mm')}`)}. Das ist der Umfang.`, abrollen(1, { u: `Umfang = ${fmt(U)} mm`, a: '360°' })],
       [`c) Du drehst aber nur ${p.al}° von 360°. Nimm vom ganzen Weg diesen Anteil: ${eq(`${l('s')} = ${p.z} · ${fmt(t)} · ${p.al}° : 360° ${gl(rs, s)} ${l(fmt(s) + ' mm')}`)}`, mitZeilen(abrollen(p.al / 360, { u: `Umfang = ${fmt(U)} mm`, s: `s = ${fmt(s)} mm`, a: `${p.al}°` }), [`s = ${p.z} · ${fmt(t)} · ${p.al} : 360 ${gl(rs, s)} ${fmt(s)} mm`], { resultat: true })],
-      [`d) Pro Minute sind es ${p.n} ganze Umdrehungen. α spielt hier keine Rolle: ${eq(`${v('v_f')} = π · ${fmt(d)} mm · ${p.n} /min = ${v(fmt(vf) + ' mm/min')}`)}`, res(b({ s: `s = ${fmt(s)} mm`, vf: `v_f = ${fmt(vf)} mm/min` }), `v_f = π · ${fmt(d)} · ${p.n} = ${fmt(vf)} mm/min`)],
+      [`d) Pro Minute sind es ${p.n} ganze Umdrehungen. α spielt hier keine Rolle: ${eq(`${v('v_f')} = π · ${fmt(d, 1)} mm · ${p.n} /min = ${v(fmt(vf) + ' mm/min')}`)}`, res(b({ s: `s = ${fmt(s)} mm`, vf: `v_f = ${fmt(vf)} mm/min` }), `v_f = π · ${fmt(d, 1)} · ${p.n} = ${fmt(vf)} mm/min`)],
       [`Kontrolle: ${p.al}° sind ${fmt(360 / p.al)}-mal in einer Umdrehung. ${fmt(360 / p.al)} · ${fmt(s)} mm = ${fmt(zeig(360 / p.al) * zeig(s))} mm. Das muss etwa der Umfang ${fmt(U)} mm sein. Mal ${p.n} gibt wieder v_f.`, balken('Weg der Zahnstange', [[`bei ${p.al}°`, s, `${fmt(s)} mm`, C.L], ['bei 360°', U, `${fmt(U)} mm`, C.L]])],
     ]);
   },
 
   u44: (p) => {
-    const d = p.m * p.z, U = PI * d, n = p.vf / U, s = p.vf * p.t, al = (s / U) * 360, ra = (zeig(s) / zeig(U)) * 360, b = (o: { s?: string; a?: string } = {}): Bild => () => zahnstange({ z: p.z, al: Math.min(300, al), m: `m = ${fmt(p.m)} mm`, s: o.s ?? 's = ?', al_t: o.a ?? 'α = ?', vf: `v_f = ${p.vf} mm/min` });
+    const d = p.m * p.z, U = PI * d, n = p.vf / U, s = p.vf * p.t, al = (s / U) * 360, ra = (zeig(s) / zeig(U)) * 360, b = (o: { s?: string; a?: string } = {}): Bild => () => zahnstange({ z: p.z, al, m: `m = ${fmt(p.m)} mm`, s: o.s ?? 's = ?', al_t: o.a ?? 'α = ?', vf: `v_f = ${p.vf} mm/min` });
     const nd = zeig(n, 3) * p.t;
     return E([
       [gegGes(`${v(`v_f = ${p.vf} mm/min`)}, z = ${p.z}, ${l(`m = ${fmt(p.m)} mm`)}, t = ${fmt(p.t)} min`, `${l('d')}, ${v('n')}, ${l('s')} und α`), b()],
@@ -168,8 +168,8 @@ export const ANDERE: SchrittMap = {
       [`b) Vorne treibt, hinten wird getrieben: ${eq(`i = ${p.z2} : ${p.z1} = <b>${I}</b>`)}. Kleiner als 1, es geht ins Schnelle.`, res(ke('n_2 = ?', true), `i = ${p.z2} : ${p.z1} = ${I}`)],
       [`c) ${eq(`${v('n_2')} = ${fmt(n1, 1)} : ${I} ${gl(zeig(n1, 1) / zeig(i, 3), n2, 1)} ${v(rpm(n2, 1))}`)}. Das Ritzel und das Hinterrad drehen zusammen.`, res(ke(`n_2 = ${rpm(n2, 1)}`), `n_2 = ${fmt(n1, 1)} : ${I} ${gl(zeig(n1, 1) / zeig(i, 3), n2, 1)} ${rpm(n2, 1)}`)],
       [`Jetzt vom Drehen zum Fahren: Das Rad rollt pro Umdrehung um seinen Umfang weiter. ${eq(`π · ${fmt(D)} m = ${l(fmt(U) + ' m')}`)}`, abrollen(1, { u: `Umfang = ${fmt(U)} m`, a: '1 Umdrehung des Hinterrads' })],
-      [`d) ${eq(`π · ${fmt(D)} m · ${fmt(n2, 1)} /min = ${v(fmt(mm, 1) + ' m/min')}`)}. In km/h: mal 60 Minuten, durch 1000 m: ${eq(`${v('v')} = ${v(fmt(kmh, 1) + ' km/h')}`)}`, res(b({ v: `${fmt(kmh, 1)} km/h` }), `v = ${fmt(mm, 1)} · 60 : 1000 = ${fmt(kmh, 1)} km/h`)],
-      [`e) Eine Kurbelumdrehung dreht das Hinterrad 1 : ${I} = ${fmt(1 / i)} Mal. ${eq(`Weg = ${fmt(U)} m : ${I} ${gl(rs, s, 2)} ${l(fmt(s, 2) + ' m')}`)}`, balken('Weg', [['1 Umdrehung Hinterrad', U, `${fmt(U)} m`, C.L], ['1 Umdrehung Kurbel', s, `${fmt(s, 2)} m`, C.L]])],
+      [`d) ${eq(`π · ${fmt(D)} m · ${fmt(n2, 1)} /min ${gl(PI * D * zeig(n2, 1), mm, 1)} ${v(fmt(mm, 1) + ' m/min')}`)}. In km/h: mal 60 Minuten, durch 1000 m: ${eq(`${v('v')} = ${v(fmt(kmh, 1) + ' km/h')}`)}`, res(b({ v: `${fmt(kmh, 1)} km/h` }), `v = ${fmt(mm, 1)} · 60 : 1000 = ${fmt(kmh, 1)} km/h`)],
+      [`e) Eine Kurbelumdrehung dreht das Hinterrad 1 : ${I} ${gl(1 / zeig(i, 3), 1 / i)} ${fmt(1 / i)} Mal. ${eq(`Weg = ${fmt(U)} m : ${I} ${gl(rs, s, 2)} ${l(fmt(s, 2) + ' m')}`)}`, balken('Weg', [['1 Umdrehung Hinterrad', U, `${fmt(U)} m`, C.L], ['1 Umdrehung Kurbel', s, `${fmt(s, 2)} m`, C.L]])],
       [`Kontrolle: Weg pro Tritt mal Tritte pro Stunde muss wieder v geben. ${fmt(s, 2)} m · ${fmt(n1, 1)} · 60 : 1000 = ${fmt(k, 1)} km/h. Das passt zu d) mit ${fmt(kmh, 1)} km/h.`, b({ n1: ['n_1 =', rpm(n1, 1)], v: `${fmt(kmh, 1)} km/h` })],
     ]);
   },
@@ -183,11 +183,11 @@ export const ANDERE: SchrittMap = {
       ['Leicht treten heisst: Eine Kurbelumdrehung bringt dich nur ein kurzes Stück weiter. Die Kurbel soll wenig Kette ziehen, das Hinterrad viel Kette brauchen.', g(p.a, p.g)],
       [`a) Vorne wenig Zähne, hinten viele: ${wort(ARBEITSBUCH, 'u54', p)}. «vorne ${p.b}, hinten ${p.k}» ist genau das Gegenteil, der grösste Schnellgang.`, g(p.b, p.k)],
       [`Das Hinterrad dreht in beiden Gängen gleich, denn v ist gleich. Zuerst umrechnen: ${eq(`${v('v')} = ${p.v} · 1000 : 60 = ${v(fmt(mm, 0) + ' m/min')}`)}. Umfang: ${eq(`π · ${fmt(D)} m = ${l(fmt(U, 3) + ' m')}`)}`, abrollen(1, { u: `Umfang = ${fmt(U, 3)} m`, a: '1 Umdrehung des Hinterrads' })],
-      [`b) ${eq(`${v('n_2')} = ${fmt(mm, 0)} : ${fmt(U, 3)} ${gl(mm / zeig(U, 3), n2, 1)} ${v(N2)}`)}`, mitZeilen(abrollen(1, { u: `Umfang = ${fmt(U, 3)} m`, a: `${fmt(n2, 1)} Umdrehungen pro Minute` }), [`n_2 = ${fmt(mm, 0)} : ${fmt(U, 3)} ${gl(mm / zeig(U, 3), n2, 1)} ${N2}`], { resultat: true })],
+      [`b) ${eq(`${v('n_2')} = ${fmt(mm, 0)} : ${fmt(U, 3)} ${gl(zeig(mm, 0) / zeig(U, 3), n2, 1)} ${v(N2)}`)}`, mitZeilen(abrollen(1, { u: `Umfang = ${fmt(U, 3)} m`, a: `${fmt(n2, 1)} Umdrehungen pro Minute` }), [`n_2 = ${fmt(mm, 0)} : ${fmt(U, 3)} ${gl(zeig(mm, 0) / zeig(U, 3), n2, 1)} ${N2}`], { resultat: true })],
       [`c) Berggang, getrieben durch treibend: ${eq(`i = ${p.g} : ${p.a} = <b>${fmt(ib, 3)}</b>`)}`, res(g(p.a, p.g, '', N2), `i = ${p.g} : ${p.a} = ${fmt(ib, 3)}`)],
       [`d) Du suchst jetzt das treibende Rad. Aus ${eq(`i = ${v('n_1 : n_2')}`)} folgt malnehmen: ${eq(`${v('n_1')} = ${fmt(n2, 1)} · ${fmt(ib, 3)} ${gl(zeig(n2, 1) * zeig(ib, 3), nb, 1)} ${v(NB)}`)}`, res(g(p.a, p.g, NB, N2), `n_1 = ${fmt(n2, 1)} · ${fmt(ib, 3)} ${gl(zeig(n2, 1) * zeig(ib, 3), nb, 1)} ${NB}`)],
       [`e) Schnellgang: ${eq(`i = ${p.k} : ${p.b} = ${fmt(is, 3)}`)}, ${eq(`${v('n_1')} = ${fmt(n2, 1)} · ${fmt(is, 3)} ${gl(zeig(n2, 1) * zeig(is, 3), ns, 1)} ${v(NS)}`)}`, res(g(p.b, p.k, NS, N2), `n_1 = ${fmt(n2, 1)} · ${fmt(is, 3)} ${gl(zeig(n2, 1) * zeig(is, 3), ns, 1)} ${NS}`)],
-      [`Kontrolle am Berggang: Pro Kurbelumdrehung fährst du ${fmt(U, 3)} : ${fmt(ib, 3)} = ${fmt(sb)} m. Mal ${fmt(nb, 1)} gibt ${fmt(zeig(sb) * zeig(nb, 1), 0)} m/min. Das sind etwa die ${fmt(mm, 0)} m/min von oben.`, balken('So schnell trittst du', [['Berggang', nb, NB, C.V], ['Schnellgang', ns, NS, C.V]])],
+      [`Kontrolle am Berggang: Pro Kurbelumdrehung fährst du ${fmt(U, 3)} : ${fmt(ib, 3)} ${gl(zeig(U, 3) / zeig(ib, 3), sb)} ${fmt(sb)} m. Mal ${fmt(nb, 1)} gibt ${fmt(zeig(sb) * zeig(nb, 1), 0)} m/min. Das sind etwa die ${fmt(mm, 0)} m/min von oben.`, balken('So schnell trittst du', [['Berggang', nb, NB, C.V], ['Schnellgang', ns, NS, C.V]])],
     ]);
   },
 };

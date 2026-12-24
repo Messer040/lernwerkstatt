@@ -24,14 +24,18 @@ export function zahnstange(o: { z: number; al?: number; m?: string; n?: string; 
   txt(s, x1, yt + 2 * mv + 44, 'Zahnstange', { 'text-anchor': 'end', 'font-size': 19, fill: C.GRAU });
   // Drehwinkel: Ritzel dreht gegen den Uhrzeigersinn, unten laufen die Zähne nach rechts (Zahnstange nach rechts)
   if (o.al !== undefined) {
-    const a = Math.max(20, Math.min(300, o.al)) * G, ra = 50, a0 = Math.PI / 2;
+    const a = Math.max(20, o.al) * G, ra = 50, a0 = Math.PI / 2;
     const P = (w: number, rr: number) => [cx + rr * Math.cos(w), cy + rr * Math.sin(w)];
+    // Über 300° als Spirale: So sieht man auch mehr als eine Umdrehung
+    const spirale = o.al > 300, R = (w: number) => (spirale ? 26 + (36 * w) / a : ra);
     const [sx, sy] = P(a0, ra), [ex, ey] = P(a0 - a, ra);
     line(s, cx, cy, ...(P(a0, r - 6) as [number, number]), { stroke: C.INK, 'stroke-width': 1.4 });
     line(s, cx, cy, ...(P(a0 - a, r - 6) as [number, number]), { stroke: C.INK, 'stroke-width': 1.4 });
-    s.append(el('path', { d: `M${n1(sx)},${n1(sy)} A${ra},${ra} 0 ${a > Math.PI ? 1 : 0} 0 ${n1(ex)},${n1(ey)}`, fill: 'none', stroke: C.INK, 'stroke-width': 2 }));
+    s.append(el('path', { d: spirale
+      ? `M${Array.from({ length: 81 }, (_, i) => P(a0 - (a * i) / 80, R((a * i) / 80)).map(n1).join(',')).join(' L')}`
+      : `M${n1(sx)},${n1(sy)} A${ra},${ra} 0 ${a > Math.PI ? 1 : 0} 0 ${n1(ex)},${n1(ey)}`, fill: 'none', stroke: C.INK, 'stroke-width': 2 }));
     // Beschriftung rechts neben dem Rad, mit Hinweislinie zum Bogen
-    const [mx, my] = P(a0 - a / 2, ra), lx = cx + r + 18, ly = cy + r - 14;
+    const wm = spirale ? a - ((a - Math.PI / 4) % (2 * Math.PI)) : a / 2, [mx, my] = P(a0 - wm, R(wm)), lx = cx + r + 18, ly = cy + r - 14;
     line(s, mx, my, lx - 4, ly - 6, { stroke: C.INK, 'stroke-width': 1 });
     txt(s, lx, ly, o.al_t ?? 'α', { 'font-size': 20, 'font-weight': 600 });
   } else drehsinn(s, cx, cy, 44, false, -90, 120);

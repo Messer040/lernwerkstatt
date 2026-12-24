@@ -275,7 +275,7 @@ export const AUFGABEN: Task[] = [
       const v = p.n * p.P;
       return [
         `a) ${eq(`v_f = n · P = ${p.n} 1/min · ${p.P} mm = ${fmt(v, 0)} mm/min`)}`,
-        `b) ${eq(`t = s : v_f = ${p.s} mm : ${fmt(v, 0)} mm/min = ${fmt(p.s / v, 3)} min = ${fmt((p.s / v) * 60, 2)} s`)}`,
+        `b) ${eq(`t = s : v_f = ${p.s} mm : ${fmt(v, 0)} mm/min = ${fmt(p.s / v, 4)} min = ${fmt((p.s / v) * 60, 2)} s`)}`,
       ];
     },
   }),
