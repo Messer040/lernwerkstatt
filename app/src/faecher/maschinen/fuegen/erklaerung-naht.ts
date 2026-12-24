@@ -57,7 +57,7 @@ export const NAHT_SCHRITTE: SchrittMap = {
       [`Beide Dreiecke zusammen geben ein Rechteck x mal t: ${eq(`t² · tan ${fmt(p.al / 2)}° = (${p.a} mm)² · ${tan2(p.al)} = ${fmt(D, 2)} mm²`)}`, v(0)],
       [`Das Rechteck kommt vom Spalt: ${eq(`t · b = ${p.a} mm · ${fmt(p.s)} mm = ${fmt(r, 2)} mm²`)}`, v(1)],
       [`a) Zusammenzählen: ${eq(`A = ${fmt(D, 2)} mm² + ${fmt(r, 2)} mm² = ${fmt(A, 2)} mm²`)}`, mitZeilen(v(0, 1), [`A = ${fmt(D, 2)} + ${fmt(r, 2)}`, `A = ${fmt(A, 2)} mm²`], R1)],
-      [`b) Mal Länge: ${eq(`V_S = ${fmt(A, 2)} mm² · ${p.L} mm ≈ ${fmt(V)} mm³`)}. Rechne mit dem ungerundeten A weiter.`, mitZeilen(b, [`V_S = A · L ≈ ${fmt(V)} mm³`], R1)],
+      [`b) Mal Länge: ${eq(`V_S = ${fmt(A, 4)} mm² · ${p.L} mm ≈ ${fmt(V)} mm³`)}. Rechne mit dem ungerundeten A weiter, sonst weicht das Volumen ab.`, mitZeilen(b, [`V_S = A · L ≈ ${fmt(V)} mm³`], R1)],
       [`Kontrolle: Die Naht ist oben ${fmt(2 * x + p.s, 1)} mm und unten ${fmt(p.s)} mm breit. Im Mittel sind das ${fmt(x + p.s, 2)} mm. Mal ${p.a} mm gibt etwa ${fmt((x + p.s) * p.a)} mm². Passt.`, strich(b, [300 - vb(p) / 2, 80, 300 + vb(p) / 2, 80])],
     ]);
   },
@@ -128,10 +128,10 @@ export const NAHT_SCHRITTE: SchrittMap = {
     const e = (100 * (AV - AX)) / AV;
     return E([
       [gegGes(`${l(`t = ${p.t} mm`)}; ${l('b = 2 mm')}; α = ${p.al}°; Hälfte ${l(`${fmt(h)} mm`)}`, 'A_V und A_X in mm², Ersparnis in %'), X],
-      [`a) V-Naht: zwei Flankendreiecke und der Spalt. ${eq(`${p.t}² · ${fmt(T, 5)} = ${fmt(D, 2)} mm²`)} und ${eq(`${p.t} · 2 = ${r} mm²`)}`, V],
+      [`a) V-Naht: zwei Flankendreiecke und der Spalt. ${eq(`${p.t}² · ${fmt(T, 6)} = ${fmt(D, 2)} mm²`)} und ${eq(`${p.t} · 2 = ${r} mm²`)}`, V],
       [`${eq(`A_V = ${fmt(D, 2)} mm² + ${r} mm² = ${fmt(AV, 2)} mm²`)}`, mitZeilen(V, [`A_V = ${fmt(AV, 2)} mm²`], R1)],
       [`b) Bei der X-Naht ist jedes V nur halb so hoch. Dann ist es oben auch nur halb so breit. Halbe Höhe mal halbe Breite: ein Viertel der Fläche.`, strich(X, [150, 80 + 0.5 * p.t * xk(p), 450, 80 + 0.5 * p.t * xk(p)])],
-      [`Es gibt zwei solche Hälften. Zwei Viertel sind die halbe Flankenfläche: ${eq(`2 · ${fmt(h)}² · ${fmt(T, 5)} = ${fmt(D / 2, 2)} mm²`)}. Der Spalt geht durch die ganze Dicke und bleibt ${r} mm².`, X],
+      [`Es gibt zwei solche Hälften. Zwei Viertel sind die halbe Flankenfläche: ${eq(`2 · ${fmt(h)}² · ${fmt(T, 6)} = ${fmt(D / 2, 2)} mm²`)}. Der Spalt geht durch die ganze Dicke und bleibt ${r} mm².`, X],
       [`${eq(`A_X = ${fmt(D / 2, 2)} mm² + ${r} mm² = ${fmt(AX, 2)} mm²`)}`, mitZeilen(X, [`A_X = ${fmt(AX, 2)} mm²`], R1)],
       [`c) Vergleich mit der V-Naht: ${eq(`(${fmt(AV, 2)} − ${fmt(AX, 2)}) : ${fmt(AV, 2)} · 100 % = ${fmt(e, 1)} %`)}`, mitZeilen(X, [`gespart: ${fmt(AV - AX, 2)} mm² = ${fmt(e, 1)} %`], R1)],
       ['Kontrolle: Ohne Spalt wären es genau 50 %. Mit Spalt muss es weniger sein, denn der Spalt wird nicht kleiner. Das stimmt.', V],

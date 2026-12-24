@@ -308,9 +308,9 @@ const naht: Task[] = [
       return [
         eq('A = t² · tan(α/2) + t · b'),
         'Zeichen nach Tabellenbuch S. 402: Dicke t, Spalt b. Das Rechenbuch S. 257 schreibt Nahtdicke a und Spalt s.',
-        eq(`A = (${p.a} mm)² · tan ${fmt(p.al / 2)}° + ${p.a} mm · ${fmt(p.s)} mm = ${mm2(A)}`),
-        eq(`V_S = A · L = ${mm2(A)} · ${p.L} mm = ${mm3(R.vNaht(A, p.L))}`),
-        'Das Rechenbuch rechnet mit A = 77,7 mm² und erhält 60 606 mm³; ohne Zwischenrundung sind es 60 633 mm³ (S. 257).',
+        eq(`A = (${p.a} mm)² · tan ${fmt(p.al / 2)}° + ${p.a} mm · ${fmt(p.s)} mm = ${fmt(A, 4)} mm²`),
+        eq(`V_S = A · L = ${fmt(A, 4)} mm² · ${p.L} mm = ${mm3(R.vNaht(A, p.L))}`),
+        ...(p.a === 10 && p.al === 60 && p.s === 2 && p.L === 780 ? ['Das Rechenbuch rechnet mit A = 77,7 mm² und erhält 60 606 mm³; ohne Zwischenrundung sind es 60 633 mm³ (S. 257).'] : []),
       ];
     },
   }),
@@ -334,8 +334,8 @@ const naht: Task[] = [
       const VE = R.vE(p.d, p.l), z = R.zRoh(p.VS, VE);
       return [
         eq(`ℓ_E = ℓ − 30 mm = ${p.l} mm − 30 mm = ${R.lE(p.l)} mm`),
-        eq(`V_E = π · d² : 4 · ℓ_E = π · (${fmt(p.d)} mm)² : 4 · ${R.lE(p.l)} mm = ${mm3(VE)}`),
-        eq(`Z = V_S : V_E = ${mm3(p.VS)} : ${mm3(VE)} = ${fmt(z, 2)} → ${R.aufrunden(z)} Elektroden`),
+        eq(`V_E = π · d² : 4 · ℓ_E = π · (${fmt(p.d)} mm)² : 4 · ${R.lE(p.l)} mm = ${fmt(VE, 1)} mm³`),
+        eq(`Z = V_S : V_E = ${mm3(p.VS)} : ${fmt(VE, 1)} mm³ = ${fmt(z, 2)} → ${R.aufrunden(z)} Elektroden`),
       ];
     },
   }), [0, 2]),
@@ -346,14 +346,14 @@ const naht: Task[] = [
     draw: (p) => B.nahtQuer({ art: 'V', t: p.a, s: vRow(p.a).s, alpha: 60, lab: { t: `${p.a}`, s: fmt(vRow(p.a).s!), alpha: '60°' } }),
     text: (p) => {
       const z = vRow(p.a);
-      return `V-Naht 60°, Nahtdicke ${l('t = ' + p.a + ' mm')}, Nahtlänge ${l('L = ' + fmt(p.L, 2) + ' m')}. Nach Tabelle (RB S. 258) gilt: ${z.lagen.map((g) => `${g.n} ${R.LAGE_NAME[g.art]} mit ${g.d}: z_s = ${fmt(g.zs)} Stück/m`).join('; ')}. Wie viele Elektroden brauchst du pro Lagenart (aufrunden)?`;
+      return `V-Naht 60°, Nahtdicke ${l('t = ' + p.a + ' mm')}, Nahtlänge ${l('L = ' + fmt(p.L, 2) + ' m')}. Nach Tabelle (RB S. 258) gilt: ${z.lagen.map((g) => `${g.n} ${R.LAGE_NAME[g.art]}${g.n > 1 ? 'n' : ''} mit ${g.d}: z_s = ${fmt(g.zs)} Stück/m`).join('; ')}. z_s gilt für alle Lagen einer Art zusammen. Wie viele Elektroden brauchst du pro Lagenart (aufrunden)?`;
     },
     asks: (p) => vRow(p.a).lagen.map((g) => ({ k: `Z ${R.LAGE_NAME[g.art]} (${g.d})`, unit: 'Stück', v: R.aufrunden(R.zTab(p.L, g.zs)), exakt: true, d: 0 })),
     fehler: (p) => vRow(p.a).lagen.flatMap((g, i) => {
       const roh = R.zTab(p.L, g.zs), fl = Math.floor(roh);
       return fl > 0 && fl !== R.aufrunden(roh) ? [{ ask: i, v: fl, msg: 'Abgerundet. Elektroden immer aufrunden, sonst reicht es nicht.' }] : [];
     }),
-    tipps: () => ['In der Tabelle steht pro Lage der spezifische Elektrodenbedarf z_s in Stück pro Meter.', 'Z = L · z_s mit L in m.', 'Jede Lagenart einzeln rechnen und aufrunden.'],
+    tipps: () => ['In der Tabelle steht pro Lagenart der spezifische Elektrodenbedarf z_s in Stück pro Meter. Er gilt für alle Lagen dieser Art zusammen.', 'Z = L · z_s mit L in m.', 'Jede Lagenart einzeln rechnen und aufrunden.'],
     loesung: (p) => ['Formel ohne Zahlen: ' + eq('Z = L · z_s'), ...vRow(p.a).lagen.map((g) => eq(`${R.LAGE_NAME[g.art]}: Z = ${fmt(p.L, 2)} m · ${fmt(g.zs)} Stück/m = ${fmt(R.zTab(p.L, g.zs), 2)} → ${R.aufrunden(R.zTab(p.L, g.zs))} Elektroden ${g.d}`))],
   }),
 
@@ -377,7 +377,7 @@ const naht: Task[] = [
     draw: (p) => B.kreisring({ D: `${p.D}`, d: `${p.d}`, a: `${p.a}` }),
     text: (p) => {
       const z = kRow(p.a);
-      return `Ein Kreisring (${l('D = ' + p.D + ' mm')}, ${l('d = ' + p.d + ' mm')}) wird innen und aussen umlaufend mit Kehlnähten ${l('a = ' + p.a + ' mm')} angeschweisst. Tabelle RB S. 258 für a = ${p.a} mm: ${z.lagen.map((g) => `${g.n} ${R.LAGE_NAME[g.art]}${g.n > 1 ? 'n' : ''} ${g.d}, z_s = ${fmt(g.zs)} Stück/m`).join('; ')}; Nahtmasse gesamt ${z.mGes} g/m. a) Nahtlänge L? b) Masse des Schweissguts? c) Elektrodenbedarf pro Elektrodensorte (aufrunden)?`;
+      return `Ein Kreisring (${l('D = ' + p.D + ' mm')}, ${l('d = ' + p.d + ' mm')}) wird innen und aussen umlaufend mit Kehlnähten ${l('a = ' + p.a + ' mm')} angeschweisst. Tabelle RB S. 258 für a = ${p.a} mm: ${z.lagen.map((g) => `${g.n} ${R.LAGE_NAME[g.art]}${g.n > 1 ? 'n' : ''} ${g.d}, z_s = ${fmt(g.zs)} Stück/m`).join('; ')} (z_s für alle Lagen einer Art zusammen); Nahtmasse gesamt ${z.mGes} g/m. a) Nahtlänge L? b) Masse des Schweissguts? c) Elektrodenbedarf pro Elektrodensorte (aufrunden)?`;
     },
     asks: (p) => {
       const L = Math.PI * (p.D + p.d), z = kRow(p.a);
@@ -393,8 +393,8 @@ const naht: Task[] = [
       const L = Math.PI * (p.D + p.d), z = kRow(p.a);
       return [
         eq(`L = π · (D + d) = π · (${p.D} mm + ${p.d} mm) = ${fmt(L)} mm`),
-        eq(`m = L · m' = ${fmt(L / 1000, 3)} m · ${z.mGes} g/m = ${fmt((L / 1000) * z.mGes)} g`),
-        ...z.lagen.map((g) => eq(`Z = L · z_s = ${fmt(L / 1000, 3)} m · ${fmt(g.zs)} Stück/m = ${fmt(R.zTab(L / 1000, g.zs), 2)} → ${R.aufrunden(R.zTab(L / 1000, g.zs))} Elektroden ${g.d}`)),
+        eq(`m = L · m' = ${fmt(L / 1000, 4)} m · ${z.mGes} g/m = ${fmt((L / 1000) * z.mGes)} g`),
+        ...z.lagen.map((g) => eq(`Z = L · z_s = ${fmt(L / 1000, 4)} m · ${fmt(g.zs)} Stück/m = ${fmt(R.zTab(L / 1000, g.zs), 2)} → ${R.aufrunden(R.zTab(L / 1000, g.zs))} Elektroden ${g.d}`)),
       ];
     },
   }),
@@ -429,12 +429,12 @@ const naht: Task[] = [
     fehler: (p) => [{ ask: 1, v: R.aV(p.t / 2, p.al, p.s), msg: 'Nur eine Hälfte gerechnet. Die X-Naht hat oben und unten je ein V mit Höhe t/2.' }],
     tipps: () => ['V-Naht: A = t² · tan(α/2) + t · b.', 'X-Naht: zwei Dreieckspaare mit Höhe t/2, also 2 · (t/2)² · tan(α/2), dazu einmal t · b.', 'Ersparnis = (A_V − A_X) : A_V · 100 %.'],
     loesung: (p) => {
-      const AV = R.aV(p.t, p.al, p.s), AX = R.aX(p.t, p.al, p.s), tg = fmt(Math.tan((p.al * Math.PI) / 360), 4);
+      const AV = R.aV(p.t, p.al, p.s), AX = R.aX(p.t, p.al, p.s), tg = fmt(Math.tan((p.al * Math.PI) / 360), 5);
       return [
         eq('A_X = 2 · (t/2)² · tan(α/2) + t · b'),
-        eq(`A_V = t² · tan(α/2) + t · b = ${p.t}² · ${tg} + ${p.t} · 2 = ${mm2(AV)}`),
-        eq(`A_X = 2 · ${fmt(p.t / 2)}² · ${tg} + ${p.t} · 2 = ${mm2(AX)}`),
-        eq(`Ersparnis = (${fmt(AV)} − ${fmt(AX)}) : ${fmt(AV)} · 100 % = ${fmt((100 * (AV - AX)) / AV)} %`),
+        eq(`A_V = t² · tan(α/2) + t · b = ${p.t}² · ${tg} + ${p.t} · 2 = ${fmt(AV, 2)} mm²`),
+        eq(`A_X = 2 · ${fmt(p.t / 2)}² · ${tg} + ${p.t} · 2 = ${fmt(AX, 2)} mm²`),
+        eq(`Ersparnis = (${fmt(AV, 2)} − ${fmt(AX, 2)}) : ${fmt(AV, 2)} · 100 % = ${fmt((100 * (AV - AX)) / AV)} %`),
         'Die Flankenfläche halbiert sich fast. Dafür muss man von beiden Seiten schweissen. Weniger Schweissgut heisst auch weniger Verzug.',
       ];
     },
@@ -540,7 +540,7 @@ const gas: Task[] = [
       return { g, V: R.GASE[g].V[i], p: R.GASE[g].p[i], Q: pick([10, 12, 15, 18]) };
     }),
     draw: (p) => B.flaschen({ gase: [p.g], manometer: `${p.p} bar` }),
-    text: (p) => `Eine volle ${R.GASE[p.g].name}-Flasche hat ${l('V = ' + p.V + ' l')} Inhalt und ${p.p} bar Fülldruck. Der MAG-Brenner braucht ${p.Q} l/min Schutzgas. a) Wie viele Liter Gas (bei Umgebungsdruck) sind in der Flasche? b) Wie lange reicht das in Stunden? Rechne vereinfacht V_Gas = V · p.`,
+    text: (p) => `Eine volle ${R.GASE[p.g].name}-Flasche hat ${l('V = ' + p.V + ' l')} Inhalt und ${p.p} bar Fülldruck. Der Schweissbrenner braucht ${p.Q} l/min Schutzgas. a) Wie viele Liter Gas (bei Umgebungsdruck) sind in der Flasche? b) Wie lange reicht das in Stunden? Rechne vereinfacht V_Gas = V · p.`,
     asks: (p) => [{ k: 'a) V_Gas', unit: 'l', v: R.gasVorrat(p.V, p.p) }, { k: 'b) t', unit: 'h', v: R.brenndauer(R.gasVorrat(p.V, p.p), p.Q) / 60 }],
     fehler: (p) => [{ ask: 1, v: R.brenndauer(R.gasVorrat(p.V, p.p), p.Q), msg: 'Das sind Minuten. Durch 60 für Stunden.' }],
     tipps: () => ['Gesetz von Boyle-Mariotte: p_1 · V_1 = p_2 · V_2 (TB S. 40).', `V_Gas = V · p = Flaschenvolumen mal Druck in bar.`, 't = V_Gas : Q, dann min in h.'],
@@ -643,7 +643,7 @@ const loeten: Task[] = [
   task({
     id: 'fg32', karte: 'loeten', stufe: 2, familie: 'rechnen', title: 'Scherspannung in der Lötnaht', src: RB + '289 Nr. 4',
     gen: erst({ F: 5000, b: 10, l: 15, o: o3() }, () => ({ F: pick([2000, 3000, 4000, 5000, 6000, 8000]), b: pick([10, 12, 15, 20, 25]), l: pick([8, 10, 12, 15, 20]), o: o3() })),
-    draw: (p) => B.ueberlapp({ art: 'loeten', F: `F = ${fmt(p.F)} N`, l: `${p.l}`, b: `${p.b}` }),
+    draw: (p) => B.ueberlapp({ art: 'loeten', F: `F = ${fmt(p.F)} N`, F2: 'F′', l: `${p.l}`, b: `${p.b}` }),
     text: (p) => `Zwei Bleche sind überlappt hartgelötet und werden mit ${f('F = ' + fmt(p.F) + ' N')} auf Zug belastet. Lötfläche ${l('b = ' + p.b + ' mm')} breit, Überlappung ${l('l_ü = ' + p.l + ' mm')}. a) Welche Scherspannung τ entsteht in der Lötnaht? b) Rechnet man mit F oder mit 2 · F?`,
     asks: (p) => [
       { k: 'a) τ', unit: 'N/mm²', v: R.tau(p.F, p.b, p.l) },
@@ -658,7 +658,7 @@ const loeten: Task[] = [
     id: 'fg33', karte: 'loeten', stufe: 3, familie: 'umgekehrt', title: 'Wie lang muss die Lötüberlappung sein?', src: TB + '410',
     gen: () => ({ F: pick([1500, 2000, 2400, 3000, 4000]), b: pick([20, 25, 30, 40]), tz: pick([20, 25, 30, 40]), s: pick([1, 1.5, 2, 3]), o: o3() }),
     draw: (p) => B.ueberlapp({ art: 'loeten', F: `${fmt(p.F)} N`, l: 'l_ü = ?', b: `${p.b}`, s: `${fmt(p.s)}` }),
-    text: (p) => `Zwei Bleche ${l('s = ' + fmt(p.s) + ' mm')} sollen überlappt weichgelötet werden. Kraft ${f('F = ' + fmt(p.F) + ' N')}, Breite ${l('b = ' + p.b + ' mm')}, zulässige Scherspannung der Lötnaht τ_zul = ${p.tz} N/mm². a) Welche Überlappung l_ü braucht es? b) Lässt sich das zuverlässig löten (Regel TB: l_ü max ≈ 5 · s)?`,
+    text: (p) => `Zwei Bleche ${l('s = ' + fmt(p.s) + ' mm')} sollen überlappt hartgelötet werden. Kraft ${f('F = ' + fmt(p.F) + ' N')}, Breite ${l('b = ' + p.b + ' mm')}, zulässige Scherspannung der Lötnaht τ_zul = ${p.tz} N/mm². a) Welche Überlappung l_ü braucht es? b) Lässt sich das zuverlässig löten (Regel TB: l_ü max ≈ 5 · s)?`,
     asks: (p) => {
       const lu = p.F / (p.b * p.tz), ok = lu <= R.lUeMax(p.s);
       return [
