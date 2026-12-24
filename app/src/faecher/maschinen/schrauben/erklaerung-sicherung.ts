@@ -3,8 +3,7 @@ import type { SchrittMap } from '../../../core/erklaerung';
 import { E, gegGes, hebe, mitZeilen, tausche, type Bild } from '../../../core/schritte';
 import { eq, f, l } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
-import { schief } from '../../zeichnung/gewinde/erklaerung-bilder';
-import { pressung, abfall, balken, biegen, bildVon, fallFeld, flachDruck, g, halten, ru, rutschen, setzen, streuung, tab, teile, trum, z, zeig, zugkurve, zugstab } from './erklaerung-bilder';
+import { pressung, abfall, balken, biegen, bildVon, fallFeld, flachDruck, g, halten, rampe, ru, rutschen, setzen, streuung, tab, teile, trum, z, zeig, zugkurve, zugstab } from './erklaerung-bilder';
 import * as B from './bilder';
 import { SPLINT, spannrolle } from './probetest';
 import { REGEL, re, rm, ziffern, type Gewinde, type Klasse } from './rechnen';
@@ -98,7 +97,7 @@ const SV34: P[][] = [
     ['Ziehe die Mutter an. Die Schraube wird länger, also gezogen. Die Teile werden dünner, also gedrückt.', () => B.federbild()],
     ['Eine weiche Zugfeder ändert ihre Kraft kaum, wenn sich der Weg wenig ändert. Darum soll die Schraube weich sein, die Teile steif.', V({ art: 'dehn', FV: 'F_V', titel: 'elastische Schraube' })],
     ['Richtig: <b>Schraube wie Zugfeder, Teile wie Druckfeder; die Schraube soll elastischer sein.</b>', bildVon('sv34', { i: 2 })],
-    ['Vorsicht beim Schluss: «die Teile sollen elastischer sein» wäre schlecht. Dann ginge beim Setzen viel Vorspannkraft verloren.', abfall('setzen', 'steife Schraube verliert')],
+    ['Vorsicht beim Schluss: «die Teile sollen elastischer sein» wäre schlecht. Weiche Teile geben nach. Dann nimmt die Schraube mehr von der wechselnden Last F_B auf und ermüdet.', V({ art: 'durchsteck', FV: 'F_V', FB: 'F_B', titel: 'wechselnde Last' })],
   ],
 ];
 
@@ -141,9 +140,9 @@ export const SICHERUNG: SchrittMap = {
     return E([
       [gegGes(`${f(`F_S = ${g(p.FS)} kN = ${fmt(N)} N`)}, ${l(`α = ${al}°`)}, μ = ${g(p.mu)}`, 'F_H, F_N, F_R und ob das Gewinde selbsthemmend ist'), bild],
       ['Abgewickelt ist der Gewindegang eine Rampe. Der Klotz ist die Mutter. Die Last drückt senkrecht nach unten. Rutscht der Klotz von selbst?', hebe(bild, `F_S = ${g(p.FS)} kN`)],
-      [`a) Ein kleiner Teil der Last zieht den Klotz die Rampe hinunter. Das ist der Sinus-Teil: ${eq(`${f('F_H')} = ${fmt(N)} N · sin ${al}° = ${f(`${z(FH)} N`)}`)}`, schief(p.alpha, ['H'])],
+      [`a) Ein kleiner Teil der Last zieht den Klotz die Rampe hinunter. Das ist der Sinus-Teil: ${eq(`${f('F_H')} = ${fmt(N)} N · sin ${al}° = ${f(`${z(FH)} N`)}`)}`, rampe(p.alpha, ['H'])],
       [`b) Der grosse Teil presst ihn auf die Rampe. Das ist der Cosinus-Teil: ${eq(`${f('F_N')} = ${fmt(N)} N · cos ${al}° = ${f(`${z(FN)} N`)}`)}`, pressung(p.alpha)],
-      [`c) Nur aus dieser Pressung entsteht Reibung: ${eq(`${f('F_R')} = ${g(p.mu)} · ${z(FN)} N = ${f(`${z(FR)} N`)}`)}. Sie bremst, zeigt also die Rampe hinauf.`, schief(p.alpha, ['R'])],
+      [`c) Nur aus dieser Pressung entsteht Reibung: ${eq(`${f('F_R')} = ${g(p.mu)} · ${z(FN)} N = ${f(`${z(FR)} N`)}`)}. Sie bremst, zeigt also die Rampe hinauf.`, rampe(p.alpha, ['R'])],
       [`d) Wer ist stärker? F_H zieht mit ${z(FH)} N, F_R hält mit ${z(FR)} N. Richtig: <b>${ja ? 'Ja, F_H < F_R' : 'Nein, F_H > F_R'}</b>. ${ja ? 'Die Mutter bleibt stehen.' : 'Die Mutter dreht sich von selbst hinunter.'}`, balken('Hangabtrieb und Reibung', [['F_H', FH, `${z(FH)} N`, '#f3b5cc'], ['F_R', FR, `${z(FR)} N`, ja ? '#cfe8d8' : '#f0d3d3']])],
       [`Kontrolle ohne Kräfte: Es genügt, tan α mit μ zu vergleichen. ${eq(`tan ${al}° = ${t4(Math.tan(a))}`)} ist ${ja ? 'kleiner' : 'grösser'} als μ = ${g(p.mu)}. Also ${ja ? 'selbsthemmend' : 'nicht selbsthemmend'}. Die Last spielt dafür keine Rolle.`, mitZeilen(bild, [`tan ${al}° = ${t4(Math.tan(a))}`, `μ = ${g(p.mu)}`])],
     ]);

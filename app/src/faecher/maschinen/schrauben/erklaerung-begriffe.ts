@@ -22,7 +22,7 @@ const SV1: P[][] = [
     ['«Kopfschraube (Einziehschraube)» geht hier nicht. Sie braucht ein Innengewinde im unteren Teil. In dünnen Blechen gibt es dafür zu wenig Gänge.', zeig(V('kopf'), 'gewUnten')],
   ],
   [
-    ['Zwei Hinweise entscheiden: Das Gehäuse hat ein Innengewinde, und unten ist kein Platz.', zeig(bildVon('sv1', {}), 'unten')],
+    ['Zwei Hinweise entscheiden: Das Gehäuse hat ein Innengewinde, und unten ist kein Platz.', zeig(bildVon('sv1', { i: 1 }), 'unten')],
     ['Dann übernimmt das Gehäuse die Arbeit der Mutter. Die Schraube zieht sich darin fest. Richtig: <b>Kopfschraube (Einziehschraube)</b>.', zeig(V('kopf'), 'kopf', 'gewUnten')],
     ['«Durchsteckschraube mit Mutter» scheidet aus. Ihre Mutter sitzt auf der Unterseite. Genau dort kommst du nicht hin.', zeig(V('durchsteck'), 'mutter')],
     ['«Stiftschraube mit Mutter» ginge auch hinein. Sie lohnt sich aber erst, wenn man oft löst. Davon steht hier nichts.', zeig(V('stift'), 'stiftMutter')],
@@ -134,7 +134,7 @@ const SV22: P[][] = [
   ],
   [
     ['Tangential heisst: am Umfang. Die Schläge wirken in Drehrichtung, nicht auf den Kopf wie ein Hammer.', hebe(bildVon('sv22', {}), 'M_A')],
-    ['Jeder Schlag dreht die Schraube ein Stück weiter. Das macht der Schlagschrauber. Richtig: <b>Anziehen mit dem Impulsschrauber</b>.', bildVon('sv22', {})],
+    ['Jeder Schlag dreht die Schraube ein Stück weiter. Schläge heissen auch Impulse. Richtig: <b>Anziehen mit dem Impulsschrauber</b>.', bildVon('sv22', {})],
     ['Das geht schnell, ist aber ungenau. «Ultraschallgesteuertes Anziehen» ist das Gegenteil: Es misst nur und streut am wenigsten.', streuung(4)],
   ],
   [
@@ -286,12 +286,12 @@ export const BEGRIFFE: SchrittMap = {
   },
 
   sv42: (p: { m: number }) => {
-    const d = ringFuer(p.m)!, i = RING580.findIndex((q) => q[0] === d), F = p.m * 9.81, kg = fmt(p.m * 1000), t = RING580[i][1], bild = bildVon('sv42', p), last = (s: string): Bild => () => BM.ringschraube({ last: s });
+    const d = ringFuer(p.m)!, i = RING580.findIndex((q) => q[0] === d), F = p.m * 9.81, kg = fmt(p.m * 1000), t = RING580[i][1], bild = bildVon('sv42', p), last = (s: string): Bild => () => BM.ringschraube({ last: s, masse: `m = ${g(p.m)} t` });
     return E([
       [gegGes(`Masse m = ${g(p.m)} t, senkrecht angehoben, g = 9,81 m/s²`, 'Gewichtskraft F_G und Ringschraube'), bild],
-      ['Eine einzige Schraube trägt alles. Der Zug geht genau durch die Achse. Nur dann gilt die Spalte «senkrecht».', bild],
+      ['Eine einzige Schraube trägt alles. Der Haken zieht so stark nach oben, wie die Maschine schwer ist: F = F_G. Der Zug geht genau durch die Achse. Nur dann gilt die Spalte «senkrecht».', bild],
       [`Rechne die Masse in Kilogramm um: ${eq(`${g(p.m)} · 1000 kg = ${kg} kg`)}. Eine Tonne sind 1000 kg.`, tab('Tonnen und Kilogramm', [['Tonnen', 'Kilogramm'], ['1', '1000'], [g(p.m), kg]], [200, 200], 2)],
-      [`a) Masse mal Fallbeschleunigung: ${eq(`${f('F_G')} = ${kg} kg · 9,81 m/s² = ${fmt(p.m * 9810)} N = ${f(`${z(F)} kN`)}`)}`, mitZeilen(last(`F_G = ${z(F)} kN`), [`F_G = ${kg} · 9,81 = ${fmt(p.m * 9810)} N`], R1)],
+      [`a) Masse mal Fallbeschleunigung: ${eq(`${f('F_G')} = ${kg} kg · 9,81 m/s² = ${fmt(p.m * 9810)} N = ${f(`${z(F)} kN`)}`)}`, mitZeilen(last(`F = F_G = ${z(F)} kN`), [`F_G = ${kg} · 9,81 = ${fmt(p.m * 9810)} N`], R1)],
       [`b) Die Tabelle nennt Tonnen. Vergleiche also mit m, nicht mit F_G. ${i > 0 ? `M${RING580[i - 1][0]} trägt nur ${g(RING580[i - 1][1])} t, das ist zu wenig.` : ''} Richtig: <b>M${d}</b> mit ${g(t)} t.`, leiter('Tragfähigkeit der Ringschrauben', 'Gewinde und Tragfähigkeit senkrecht', RING580.map(([q, v]) => [`M${q}`, v, `${g(v)} t`]), { v: p.m, t: `${g(p.m)} t` }, i)],
       [`Kontrolle: M${d} darf ${eq(`${fmt(t * 1000)} kg · 9,81 m/s² = ${fmt(t * 9810)} N`)} tragen. Das ist mehr als F_G. ${i + 1 < RING580.length ? `M${RING580[i + 1][0]} hielte auch, ist aber unnötig gross.` : ''}`, balken('Erlaubte und vorhandene Last', [[`M${d}`, t * 9.81, `${z(t * 9.81)} kN`, '#cfe8d8'], ['F_G', F, `${z(F)} kN`, '#f3b5cc']])],
       ['Warnung: Bei schrägem Seil gilt das nicht mehr. Dann biegt der Ring, und er trägt viel weniger. Dafür gibt es eine eigene Spalte.', () => BM.ringschraube({ schraeg: true })],
@@ -300,13 +300,13 @@ export const BEGRIFFE: SchrittMap = {
 
   sv43: (p: { d: number; l: number; k: Klasse; r: number }) => {
     const [fe, mi, gr] = DH273[p.d], w = DH273[p.d][p.r], hv = scheibeHV(p.k), m = mutterKlasse(p.k), R = ['fein', 'mittel', 'grob'], bez = `ISO 4032-M${p.d}-${m}`;
-    const v = V('durchsteck', 'Sechskantschraube mit Mutter');
+    const v = V('durchsteck', 'Sechskantschraube mit Scheibe und Mutter', { scheibe: true });
     return E([
       [gegGes(`Sechskantschraube ISO 4014-M${p.d}×${p.l}-${p.k}, Durchgangsloch «${R[p.r]}»`, 'Loch-⌀, Klasse der Mutter, Scheibe und Bezeichnung der Mutter'), bildVon('sv43', p)],
       [`Alles hängt am Namen der Schraube. M${p.d} bestimmt Loch und Mutter. ${p.k} bestimmt die Festigkeit von Mutter und Scheibe.`, teile([['ISO 4014', 'Schraubenart'], [`M${p.d}`, 'Gewinde'], [`×${p.l}`, 'Länge'], [p.k, 'Festigkeit']], 1, 3)],
       ['Das Loch muss grösser sein als die Schraube. Der gelbe Spalt gibt Luft, damit beide Löcher zusammenpassen.', zeig(v, 'spaltL', 'spaltR')],
       [`a) Zeile M${p.d}, Spalte «${R[p.r]}»: ${l(`⌀${g(w)} mm`)}.`, tab('Durchgangslöcher', [['Gewinde', ...R], [`M${p.d}`, g(fe), g(mi), g(gr)]], [160, 130, 130, 130], [1, p.r + 1])],
-      [`b) Die Mutter nimmt die erste Zahl von ${p.k}. Also Klasse <b>${m}</b>. So reisst ihr Gewinde nicht vor der Schraube.`, zeig(v, 'mutter')],
+      [`b) Die Mutter nimmt die erste Zahl von ${p.k}. Also Klasse <b>${m}</b>. So reisst ihr Gewinde nicht vor der Schraube.`, gelbFeld(v, [260, 233, 340, 263])],
       [`c) Je stärker die Schraube, desto härter muss die Scheibe sein. Sonst drückt sich die Mutter ein. Für ${p.k}: <b>${hv} HV</b>. ${hv === 200 ? '300 HV brauchst du erst bei 10.9.' : '200 HV genügt nur bis 8.8.'}`, tab('Härte der Scheibe', [['Schraube', 'Scheibe'], ['bis 8.8', '200 HV'], ['bis 10.9', '300 HV']], [220, 220], hv === 200 ? 1 : 2)],
       [`d) Name der Mutter: Norm, Gewinde, Klasse. Richtig: <b>${bez}</b>. Eine Länge gehört nicht hinein, die hat nur die Schraube.`, teile([['ISO 4032', 'Sechskantmutter'], [`M${p.d}`, 'Gewinde'], [String(m), 'Klasse']])],
       [`Kontrolle: Das Loch ist ${eq(`${g(w)} mm − ${p.d} mm = ${g(w - p.d)} mm`)} grösser als die Schraube. Sie geht also hinein, und der Kopf liegt trotzdem auf.`, mitZeilen(zeig(v, 'spaltL', 'spaltR'), [`${g(w)} − ${p.d} = ${g(w - p.d)} mm Spiel`])],
@@ -314,7 +314,7 @@ export const BEGRIFFE: SchrittMap = {
   },
 
   sv44: () => E([
-    [gegGes('Gehäuse aus Aluminiumguss, grosse Belastung, oft gelöst', 'Schutz gegen Ausreissen und die passende Schraube'), V('kopf', 'Gewinde im Gehäuse')],
+    [gegGes('Gehäuse aus Aluminiumguss, grosse Belastung, oft gelöst', 'Schutz gegen Ausreissen und die passende Schraube'), bildVon('sv44', {})],
     ['Die Schraube ist aus Stahl, das Gehäuse aus weichem Alu. Das schwächste Glied sind die Gänge im Alu. Dort musst du ansetzen.', einsatz(false)],
     ['a) Richtig: <b>Gewindeeinsatz aus Draht (Drahtgewinde)</b>. Der Stahldraht greift weiter aussen ins Alu. Dort trägt mehr Fläche. Innen reibt Stahl auf Stahl.', einsatz(true)],
     ['«Schraube mit höherer Festigkeitsklasse» hilft nicht. Die Schraube reisst ja nicht. Das Alu bleibt gleich weich.', balken('Was hält wie viel? (schematisch)', [['Schraube', 5, 'stark'], ['Gewinde im Alu', 1.4, 'schwach', '#f0d3d3']])],
