@@ -33,7 +33,7 @@ const GEH: Ort = [300, 53, 130, 16], AUS: Ort = [298, 66, 48, 15], INN: Ort = [2
 export const LAM_WEG = fluss(lt, [[70, 185], [170, 185], [170, 150], [196, 130], [196, 53], [266, 53], [266, 100], [276, 100], [276, 150], [420, 150], [420, 185], [570, 185]]);
 type SA = Exclude<Schalt, 'keine'>;
 export const QUELLE: Record<SA, { ort: Ort[]; seh: string; merk: string; farbe: string; pf: [number, number, number, number][] }> = {
-  mechanisch: { ort: [[378, 112, 48, 34], [498, 140, 34, 26]], farbe: 'gelbe Hebel und eine Muffe auf der Welle', seh: 'Die Muffe wird nach links geschoben. Sie kippt die gelben Hebel. Die Hebel drücken auf die Lamellen.', merk: 'Man spürt am Hebel, wie stark man drückt. Aber: Hebel haben Spiel, und jemand muss dort stehen.', pf: [[402, 100, 345, 100]] },
+  mechanisch: { ort: [[378, 112, 48, 34], [498, 140, 34, 26]], farbe: 'orange Hebel und eine Muffe auf der Welle', seh: 'Die Muffe wird nach links geschoben. Sie kippt die Hebel. Die Hebel drücken auf die Lamellen.', merk: 'Man spürt am Hebel, wie stark man drückt. Aber: Hebel haben Spiel, und jemand muss dort stehen.', pf: [[402, 100, 345, 100]] },
   hydraulisch: { ort: [[215, 100, 14, 38]], farbe: 'eine orange Fläche mit Zuleitung durch die Welle', seh: 'Orange ist Drucköl. Es kommt durch die Welle und schiebt den grauen Ringkolben gegen die Lamellen.', merk: 'Öl unter Druck gibt auf kleiner Fläche viel Kraft. Darum baut sie klein und überträgt viel.', pf: [[212, 82, 262, 82]] },
   elektrisch: { ort: [[236, 93, 22, 22]], farbe: 'eine kupferfarbene Fläche', seh: 'Kupfer ist die Magnetspule. Fliesst Strom, zieht sie die Ankerscheibe rechts an. Die Lamellen liegen dazwischen.', merk: 'Strom schaltet schnell und genau. Ein Kabel reicht, darum geht es auch aus der Ferne.', pf: [[400, 82, 346, 82]] },
 };
@@ -118,7 +118,7 @@ export const SCHALT: SchrittMap = {
     [`Am Schluss steht ${L(7)}: ${BER[7][0]}. «Anpresskraft» versteht man erst, wenn der Druck erklärt ist. Darum kommt dieser Satz nicht früher.`, mitZeilen(BER[7][1], [reihe(8)], { resultat: true })],
   ]); },
   ku34: (p) => { const r = REIB[p.k]; return E([
-    ['Schwarz sind die Reibflächen, blaue Pfeile zeigen Bewegung. Achte auf ihre Form: schräg, gerade oder an einer Trommel?', () => B.reibschema(r.k)],
+    [`${r.k === 'backen' ? 'Gefärbt' : 'Schwarz'} sind die Teile, die reiben. Blaue Pfeile zeigen Bewegung. Achte auf die Reibflächen: schräg, gerade oder an einer Trommel?`, () => B.reibschema(r.k)],
     [r.seh, ring(() => B.reibschema(r.k), ...r.ort)],
     [`a) Das ist die ${R('ku34', p, 0)}. ${r.n}`, mitZeilen(ring(() => B.reibschema(r.k), ...r.ort), [strip(R('ku34', p, 0))], { resultat: true })],
     [`b) Nichts greift ineinander. Glatte Flächen liegen aufeinander. Das Moment geht ${R('ku34', p, 1)}.`, mitZeilen(ring(() => B.reibschema(r.k), ...r.ort), ['Kraftschluss = Reibung'])],

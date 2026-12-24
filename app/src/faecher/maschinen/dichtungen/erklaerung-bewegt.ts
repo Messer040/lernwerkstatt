@@ -48,7 +48,7 @@ export const BEWEGT_S: SchrittMap = {
     ['Links ist das Drucköl, rechts die Umgebung. Welcher Ring trifft zuerst auf das Öl, welcher auf den Staub?', nut(true)],
     [`a) Ring 1 ist dem Öl am nächsten. Er hat zwei Lippen und dazwischen eine Nut. Das ist der ${R('di10', p, 0)}.`, nut(true, NUTRING)],
     [`b) Ring 2 sitzt ganz aussen. Fährt die Stange ein, streift er den Staub ab: ${R('di10', p, 1)}.`, nut(true, ABSTREIFER)],
-    [`c) Folge dem Öl (Pfeile). Es drückt in die Nut und spreizt die Lippen. Die Nut zeigt zum Öl, weil ${R('di10', p, 2)}.`, spreizt],
+    [`c) Folge dem Öl (Pfeile). Es kriecht der Stange entlang, drückt in die Nut und spreizt die Lippen. Die Nut zeigt zum Öl, weil ${R('di10', p, 2)}.`, spreizt],
     ['Verkehrt herum würde das Öl die Lippen von aussen zusammendrücken. Dann läuft es vorbei. «Leichter gleiten» stimmt nicht: Mehr Druck gibt mehr Reibung.', nut(false, NUTRING)],
   ]),
   di11: (p) => E([
