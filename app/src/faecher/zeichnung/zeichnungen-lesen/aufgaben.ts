@@ -428,7 +428,7 @@ const zv2 = task({
     ]),
     wahl('b) Warum ist das Werkstück mit Strich-Zweipunkt-Linie gezeichnet?', p.o[1], 'Es gehört nicht zur Vorrichtung.', [
       ['Es ist hinter der Schnittebene.', 'Verdeckte Kanten zeichnet man mit Strichlinien.'],
-      ['Es ist eine Symmetrieachse.', 'Achsen zeichnet man mit Strich-Punktlinie.'],
+      ['Es ist eine Symmetrieachse.', 'Achsen zeichnet man mit Strichpunktlinie.'],
       ['Es wird erst später gebohrt.', 'Die Linie sagt «Nachbarteil», nicht «später».'],
     ]),
   ],

@@ -39,7 +39,7 @@ export const MASSSTAEBE: Massstab[] = [...M_VERGR.map((z) => ({ z, n: 1 })), { z
 export type LinieId = '01.1' | 'freihand' | 'zickzack' | '01.2' | '02.1' | '02.2' | '04.1' | '04.2' | '05.1' | 'punkt';
 export type Muster = 'voll' | 'freihand' | 'zickzack' | 'strich' | 'strichpunkt' | 'zweipunkt' | 'punkt';
 export interface Linie {
-  /** Benennung wie TB S. 68 (Kurzform ohne «(langer Strich)»), Schreibweise «Strichpunktlinie» nach NA (TB: Strich-Punktlinie) */
+  /** Benennung wie TB S. 68 (Kurzform ohne «(langer Strich)»), Schreibweise «Strichpunktlinie» nach NA (TB: Strichpunktlinie) */
   name: string;
   /** ISO-Nummer (DIN ISO 128-24). Freihand- und Zickzacklinie gehören zu 01.1. */
   nr: string;
