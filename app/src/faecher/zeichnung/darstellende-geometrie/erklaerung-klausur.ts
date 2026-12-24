@@ -9,7 +9,7 @@ import { bild, ring, strich, zahl } from '../bemassung/erklaerung-bilder';
 import { dreiSchnitte } from './bilder14';
 import { stutzen } from './bilder14b';
 import { haubeBild } from './bilder15';
-import { GOLD, HELL, abwickeln, bolzenBau, dick, dreieck, flaeche, gelb, lot, mm, name, oval, pkt, stopfenBau, umgeklappt, zapfenBau, zug, type Pt } from './erklaerung-bilder';
+import { GOLD, HELL, abwickeln, bolzenBau, dick, dreieck, flaeche, gelb, lot, mm, name, oval, pkt, rund, stopfenBau, umgeklappt, zapfenBau, zug, type Pt } from './erklaerung-bilder';
 import { kegelGross } from './erklaerung-kegel';
 import { AUSSAGEN } from './klausur';
 import {
@@ -161,7 +161,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
   dgk4: (p: { st: Strecke[] }) => E([
     ['Wahr siehst du einen Stab nur, wenn er parallel zur Bildebene liegt. Das verrät die <b>andere</b> Ansicht: Dort liegt er waagrecht oder senkrecht.', () => staebeBild(p.st)],
     ...p.st.map((s, i): [string, Bild] => [`${'abc'[i]}) Stab ${i + 1}: ${STAB[wahrIn(s)][0]} ${wahrIn(s) === 'keine' ? '' : 'Wahre Länge: '}<b>${STAB[wahrIn(s)][1]}</b>.`, stabLinie(p.st, i)]),
-    ['Kontrolle mit der Seitenansicht: Die wahre Länge ist immer die längste der drei Linien. Blau ist die Ansicht, die sie zeigt.', () => staebeBild(p.st, true)],
+    ['Kontrolle mit der Seitenansicht: Blau ist die Ansicht mit der wahren Länge. Keine andere Linie dieses Stabs ist länger. Hat ein Stab keine blaue Linie, ist er überall verkürzt.', () => staebeBild(p.st, true)],
   ]),
   dgk5: ({ st, f }: { st: Strecke; f: KlappFehler }) => {
     const [A, B] = st, dx = Math.abs(A[0] - B[0]), dy = Math.abs(A[1] - B[1]), dz = Math.abs(A[2] - B[2]), lD = Math.hypot(dx, dy), w = klappLaenge(st, null), b: Bild = () => klappBild(st, f), R = risse(440, 52 + Math.max(A[2], B[2]) * 3, 3), q = klappPunkte(st, f);
@@ -178,15 +178,15 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
     ]);
   },
   dgk6: ({ p, w }: { p: Blech; w: BlechArt[] }) => {
-    const h = blechHoehe(p, 'wahr'), A = blechFlaeche(p), b: Bild = () => blechBild(p, { wahl: w }), R = risse(330, 58 + (12 + p.dz) * 2.1, 2.1), G = ABC[w.indexOf('wahr')], V = ABC[w.indexOf('V')], S = ABC[w.indexOf('summe')], mi = (p.b + p.b2) / 2, mmq = +h.toFixed(1) * mi;
+    const h = blechHoehe(p, 'wahr'), A = blechFlaeche(p), b: Bild = () => blechBild(p, { wahl: w }), R = risse(330, 58 + (12 + p.dz) * 2.1, 2.1), G = ABC[w.indexOf('wahr')], V = ABC[w.indexOf('V')], S = ABC[w.indexOf('summe')], mi = (p.b + p.b2) / 2, mmq = A * 100;
     return E([
       [gegGes(`Breiten ${l(`${p.b} mm`)} und ${l(`${p.b2} mm`)}, in SL ${l(`${p.dy} mm`)} waagrecht und ${l(`${p.dz} mm`)} hoch`, 'richtiger Zuschnitt, w_L, wahre Fläche'), b],
       ['In SL siehst du das Blech genau von der Seite, als Linie. Nur diese Linie zeigt, wie lang das Blech wirklich ist. In V ist es verkürzt.', strich(b, [...R.SL([0, 10 + p.dy, 12]), ...R.SL([0, 10, 12 + p.dz])])],
       ['a) <b>Paralleldrehen</b>: Drehe die Linie um den unteren Punkt, bis sie senkrecht steht. Übertrage die neue Höhe nach V. Die Breiten bleiben gleich.', () => blechBild(p)],
       [`a) Das Blech wird höher als in V, aber nicht so hoch wie beide Masse zusammen. Das ist <b>Bild ${G}</b>. Bild ${V} ist nur die Vorderansicht, Bild ${S} ist zusammengezählt.`, marke(marke(marke(b, G, true), V, false), S, false)],
-      [`b) Die Linie ist die schräge Seite im Dreieck. ${eq(`w_L = √(${p.dy}² + ${p.dz}²) = <b>${mm(h)}</b>`)}`, mitZeilen(dreieck(p.dy, p.dz, [`Δy = ${p.dy}`, `Δz = ${p.dz}`, `w_L = ${fmt(h, 1)}`], { neu: 2 }), [`w_L = √(${p.dy}² + ${p.dz}²) = ${mm(h)}`], { resultat: true })],
+      [`b) Die Linie ist die schräge Seite im Dreieck. ${eq(`w_L = √(${p.dy}² + ${p.dz}²) = ${rund(h)}`)}`, mitZeilen(dreieck(p.dy, p.dz, [`Δy = ${p.dy}`, `Δz = ${p.dz}`, `w_L = ${fmt(h, 1)}`], { neu: 2 }), [`w_L = √(${p.dy}² + ${p.dz}²) = ${rund(h, false)}`], { resultat: true })],
       [`c) Das Blech ist ein Trapez. Nimm die mittlere Breite. ${eq(`(${p.b} mm + ${p.b2} mm) : 2 = ${mm(mi)}`)}`, trapez(p, h, `w_L = ${fmt(h, 1)}`, fmt(mi, Number.isInteger(mi) ? 0 : 1))],
-      [`c) ${eq(`A = ${mm(mi)} · ${mm(h)} = ${fmt(mmq, 0)} mm²`)}. Durch 100: <b>${fmt(A, 1)} cm²</b>.`, mitZeilen(trapez(p, h, `w_L = ${fmt(h, 1)}`), [`A = ${mm(mi)} · ${mm(h)} = ${fmt(mmq, 0)} mm²`, `${fmt(mmq, 0)} mm² : 100 = ${fmt(A, 1)} cm²`], { resultat: true })],
+      [`c) ${eq(`A = ${mm(mi)} · ${mm(h, 2)} = ${fmt(mmq, 0)} mm²`)}. Durch 100: <b>${fmt(A, 1)} cm²</b>.`, mitZeilen(trapez(p, h, `w_L = ${fmt(h, 1)}`), [`A = ${mm(mi)} · ${mm(h, 2)} = ${fmt(mmq, 0)} mm²`, `${fmt(mmq, 0)} mm² : 100 = ${fmt(A, 1)} cm²`], { resultat: true })],
       [`Kontrolle: In V misst die Fläche nur ${eq(`${mm(mi)} · ${p.dz} mm : 100 = ${fmt((mi * p.dz) / 100, 1)} cm²`)}. Die wahre Fläche muss grösser sein. Stimmt.`, () => blechBild(p)],
     ]);
   },
@@ -213,8 +213,8 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
       ['a) In V ist die Fläche eine senkrechte Linie. Sie endet oben an der Mantellinie. Ziehe von dort waagrecht nach SL: Das ist der höchste Punkt.', kegelStufe(p, 1)],
       [`a) Dort ist der Kegelradius noch ${p.e} mm. Unten ist er ${R} mm, an der Spitze 0. Er nimmt gleichmässig ab. ${eq(`h_S = ${p.h} mm · (${R} − ${p.e}) : ${R} = <b>${mm(hS)}</b>`)}`, mitZeilen(kegelStufe(p, 1), [`h_S = ${p.h} mm · (${R} − ${p.e}) : ${R} = ${mm(hS)}`], { resultat: true })],
       [`b) Der Hilfsschnitt gibt in D einen Kreis. Sein Radius: ${eq(`r = ${R} mm · (${p.h} − ${p.z}) : ${p.h} = ${mm(r)}`)}. Die blaue Sehne ist die gesuchte Breite.`, mitZeilen(kegelStufe(p, 2), [`r = ${R} mm · (${p.h} − ${p.z}) : ${p.h} = ${mm(r)}`])],
-      [`b) Halbe Breite: r ist die schräge Seite, e eine kurze. ${eq(`√(${fmt(r, 1)}² − ${p.e}²) = ${mm(y)}`)}`, dreieck(y, p.e, [`b : 2 = ${fmt(y, 1)}`, `e = ${p.e}`, `r = ${fmt(r, 1)}`], { neu: 0 })],
-      [`b) Die Sehne geht nach vorn und nach hinten. ${eq(`b = 2 · ${mm(y)} = <b>${mm(2 * y)}</b>`)}. Über die 45°-Linie überträgst du sie nach SL.`, mitZeilen(kegelStufe(p, 3), [`b = 2 · ${mm(y)} = ${mm(2 * y)}`], { resultat: true })],
+      [`b) Halbe Breite: r ist die schräge Seite, e eine kurze. ${eq(`√(${fmt(r, 1)}² − ${p.e}²) = ${mm(y, 2)}`)}`, dreieck(y, p.e, [`b : 2 = ${fmt(y, 1)}`, `e = ${p.e}`, `r = ${fmt(r, 1)}`], { neu: 0 })],
+      [`b) Die Sehne geht nach vorn und nach hinten. ${eq(`b = 2 · ${mm(y, 2)} = <b>${mm(2 * y)}</b>`)}. Über die 45°-Linie überträgst du sie nach SL.`, mitZeilen(kegelStufe(p, 3), [`b = 2 · ${mm(y, 2)} = ${mm(2 * y)}`], { resultat: true })],
       [`Mehr Hilfsschnitte geben mehr Punkte. Kontrolle: Am Boden ist die Fläche ${mm(2 * halbeBreite(p, 0))} breit, oben 0. Dazwischen liegen ${mm(2 * y)}. Das passt.`, kegelStufe(p, 4)],
       ['c) Hier liegt die Ebene parallel zur <b>Achse</b>: eine Hyperbel. Kippst du sie parallel zur <b>Mantellinie</b> (grün), entsteht eine <b>Parabel</b>.', kegelGross({ art: 'parabel', w: 65 }, 65)],
     ]);

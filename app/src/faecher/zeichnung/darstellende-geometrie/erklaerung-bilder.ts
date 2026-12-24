@@ -15,6 +15,8 @@ type A = Record<string, string | number>;
 export const RAD = Math.PI / 180;
 export const GOLD = '#e0b400', HELL = '#ffe98a';
 export const mm = (v: number, d = 1) => `${fmt(v, Math.abs(v - Math.round(v)) < 1e-6 ? 0 : d)} mm`;
+/** Resultat, mit dem man weiterrechnet: «67,08 mm ≈ 67,1 mm». So geht auch die nächste Zeile mit den gezeigten Zahlen auf. */
+export const rund = (v: number, fett = true) => { const a = mm(v, 2), k = mm(v), r = fett ? `<b>${k}</b>` : k; return a === k ? r : `${a} ≈ ${r}`; };
 
 const dn = (p: Pt[]) => p.map((q) => q.map((v) => v.toFixed(2)).join(',')).join(' ');
 export const zug = (s: S, p: Pt[], o: A = {}) => s.append(el('polyline', { points: dn(p), fill: 'none', stroke: C.INK, 'stroke-width': 2.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', ...o }));

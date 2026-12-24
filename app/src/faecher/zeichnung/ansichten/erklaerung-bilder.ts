@@ -76,7 +76,7 @@ export const marke = (b: Bild, t: string, gut: boolean, dx = 28, dy = 0): Bild =
 /** Gewählte Linienarten untereinander, eine hervorgehoben. */
 export const linien = (ids: LinieId[], hervor?: LinieId): Bild => () => {
   const s = linienTafel({ ids, hervor });
-  s.querySelectorAll('text').forEach((t) => t.setAttribute('font-size', '19'));
+  s.querySelectorAll('text').forEach((t) => { t.setAttribute('font-size', '19'); t.textContent = t.textContent!.replace('Strich-Punkt', 'Strichpunkt'); }); // Schreibweise Normen-Auszug
   return s;
 };
 export const strecke = (s: S, x1: number, y1: number, x2: number, y2: number, o: Record<string, string | number> = GELB) => line(s, x1, y1, x2, y2, o);

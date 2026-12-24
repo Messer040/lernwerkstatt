@@ -55,7 +55,7 @@ const sy: Bild = symmetrisch, oe: Bild = oertlich, ez: Bild = () => einzelheit(5
 const REGEL: { g: string; f: string; b: Bild }[] = [
   { g: 'Angrenzende Teile: Sie gehören nicht zum Teil. Darum schmale Strich-Zweipunktlinie. Eine Strichlinie hiesse «verdeckte Kante».', f: 'Angrenzende Teile haben eine schmale Strich-<b>Zweipunktlinie</b>. Eine Strichlinie hiesse «verdeckte Kante».', b: nr(an, 2) },
   { g: 'Örtliche Ansicht: Sie steht immer auf der Seite, von der du schaust. Das ist Methode 3.', f: 'Die Methode im Schriftfeld spielt hier keine Rolle. Örtliche Ansichten stehen <b>immer nach Methode 3</b>.', b: oertlichBlick },
-  { g: 'Einzelheit: Der Kreis ist keine Kante am Teil, nur ein Hinweis. Darum ist er schmal.', f: 'Breit sind nur sichtbare Kanten. Der Kreis ist nur ein Hinweis, also eine <b>schmale</b> Volllinie.', b: ring(ez, 153, 137, 23) },
+  { g: 'Einzelheit: Der Kreis ist keine Kante am Teil, nur ein Hinweis. Darum ist er schmal.', f: 'Breite Volllinien sind sichtbare Kanten. Der Kreis ist nur ein Hinweis, also eine <b>schmale</b> Volllinie.', b: ring(ez, 153, 137, 23) },
   { g: 'Lichtkante: Am runden Übergang gibt es keine echte Kante. Darum endet die Linie kurz vor dem Umriss.', f: 'Am runden Übergang gibt es keine echte Kante. Darum <b>berührt die Linie den Umriss nicht</b>.', b: strich(() => kantenBild(['1', '2']), [150, 186, 150, 254]) },
   { g: 'Ebene Fläche: Das Kreuz ist ein Hinweis, keine Kante. Darum sind seine Linien schmal.', f: 'Das Kreuz ist nur ein Hinweis, keine Kante. Darum sind seine Linien <b>schmal</b>.', b: ring(() => kantenBild(['1', '2']), 403, 220, 52, 34) },
   { g: 'Unterbrochene Ansicht: Das Weglassen soll Platz sparen. Darum rücken die Teile eng zusammen.', f: 'Man unterbricht, um Platz zu sparen. Darum zeichnet man die Teile <b>eng aneinander</b>, ohne Lücke im Massstab.', b: ring(() => unterbrochen(800, 30), 320, 100, 26, 48) },
@@ -69,14 +69,14 @@ export const BESONDERE: SchrittMap = {
     ['Schau auf die Enden der Mittellinie. Oben und unten stehen je zwei kurze Striche. Sie sind parallel und stehen rechtwinklig zur Mittellinie.', ring(ring(sy, 380, 127, 24, 20), 380, 333, 24, 20)],
     ['a) Die Striche heissen: <b>Das Teil ist symmetrisch, eine Hälfte fehlt.</b> Klappe die linke Hälfte in Gedanken um die Mittellinie. So bekommst du das ganze Teil.', gespiegeltDazu(sy)],
     ['Nicht verwechseln: Eine Unterbrechung hätte Freihandlinien. Eine Schnittebene hätte Pfeile und Buchstaben. Beides fehlt hier.', ring(() => unterbrochen(800, 30), 320, 100, 26, 48)],
-    ['b) Die Striche sind ein Hinweis, keine Kante. Darum sind sie <b>schmale Volllinien</b>. Breit sind nur sichtbare Kanten.', linien(['01.1', '01.2', '02.1', '04.2'], '01.1')],
+    ['b) Die Striche sind ein Hinweis, keine Kante. Darum sind sie <b>schmale Volllinien</b>. Breite Volllinien sind sichtbare Kanten.', linien(['01.1', '01.2', '02.1', '04.2'], '01.1')],
   ]),
   av19: () => E([
     ['Rechts siehst du die ganze Nabe. Links siehst du davon nur ein einziges Element. Welches?', ring(oe, 130, 160, 52, 58)],
     ['a) Links steht nur die Bohrung mit der Nut. Die übrige Nabe fehlt. Das nennt man <b>örtliche Ansicht</b>. Sie spart eine ganze Seitenansicht.', nr(ring(oe, 130, 160, 52, 58), 1)],
     ['b) Die Nut siehst du, wenn du von links schaust. Und die Ansicht steht links, also auf deiner Seite. Das ist <b>immer Methode 3</b>.', oertlichBlick],
     ['Das gilt auch, wenn im Schriftfeld Methode 1 steht. Örtliche Ansichten sind eine Ausnahme.', oertlichBlick],
-    ['c) Eine <b>schmale Strich-Punktlinie</b> verbindet beide. Es ist die Mittellinie der Bohrung. So ist klar, welche Bohrung gemeint ist.', strich(oe, [168, 165, 326, 165])],
+    ['c) Eine <b>schmale Strichpunktlinie</b> verbindet beide. Es ist die Mittellinie der Bohrung. So ist klar, welche Bohrung gemeint ist.', strich(oe, [168, 165, 326, 165])],
     ['Keine Einzelheit: Eine Einzelheit wäre eingekreist, vergrössert und hätte einen Buchstaben mit Massstab.', ring(ez, 153, 137, 23)],
   ]),
   av20: () => E([
@@ -102,7 +102,7 @@ export const BESONDERE: SchrittMap = {
     return E([
       ['Zähle die Kreise: Es ist nur einer. Alle anderen Bohrungen sind gleich gross. Man zeichnet sie nicht einzeln.', ring(b, x0, 110, p.d * 1.6 + 12)],
       [`a) Lies die Angabe bei der gezeichneten Bohrung: ${t}. Das heisst ${p.n}-mal Durchmesser ${p.d} mm. Die Anzahl kommt also <b>aus der Bemassung</b>.`, hebe(b, t)],
-      ['b) Jedes Mittellinienkreuz ist der Ort einer Bohrung. Die Lage ist also <b>mit Mittellinien (Strich-Punkt)</b> gezeigt.', dazu(b, (s) => orte.forEach(([x, y]) => s.append(el('circle', { cx: x, cy: y, r: 7, fill: '#ffe98a', stroke: '#e0b400', 'stroke-width': 2, style: 'mix-blend-mode:multiply' }))))],
+      ['b) Jedes Mittellinienkreuz ist der Ort einer Bohrung. Die Lage ist also <b>mit Mittellinien (Strichpunkt)</b> gezeigt.', dazu(b, (s) => orte.forEach(([x, y]) => s.append(el('circle', { cx: x, cy: y, r: 7, fill: '#ffe98a', stroke: '#e0b400', 'stroke-width': 2, style: 'mix-blend-mode:multiply' }))))],
       [`Kontrolle: 2 Reihen mal ${h} Kreuze gibt ${p.n}. Das passt zu ${t}. Blau siehst du, wie das fertige Teil aussieht.`, dazu(b, (s) => orte.forEach(([x, y]) => s.append(el('circle', { cx: x, cy: y, r: p.d * 1.6, fill: 'none', stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '5 4' }))))],
       ['Aus der Stückliste kommt die Anzahl nicht. Dort stehen Teile, nicht die Bohrungen in einem Teil.', hebe(b, t)],
     ]);

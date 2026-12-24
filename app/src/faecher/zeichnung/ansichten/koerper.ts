@@ -68,7 +68,7 @@ export interface Kreis { u: number; v: number; r: number; art: Art }
 export interface Ansicht {
   id: AnsichtId;
   linien: Strecke[];
-  /** Mittellinien (schmale Strich-Punktlinie) */
+  /** Mittellinien (schmale Strichpunktlinie) */
   mitten: Strecke[];
   kreise: Kreis[];
   /** geschnittene Flächen (Rechtecke u0, v0, u1, v1) */

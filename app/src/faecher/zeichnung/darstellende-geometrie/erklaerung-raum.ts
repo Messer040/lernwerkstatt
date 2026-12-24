@@ -7,7 +7,7 @@ import { fmt } from '../../../core/zahl';
 import { ABC, marke } from '../ansichten/erklaerung-bilder';
 import { ring, strich } from '../bemassung/erklaerung-bilder';
 import { haube, haubeBild, punktBild, stossBild, stossX, strebe, strebeBild, type Haube, type Stoss, type Strebe, type Xyz } from './bilder15';
-import { GOLD, dick, dreieck, flaeche, lochSchatten, lot, mm, pkt, rechteck, strebeBau, type Pt } from './erklaerung-bilder';
+import { GOLD, dick, dreieck, flaeche, lochSchatten, lot, mm, pkt, rechteck, rund, strebeBau, type Pt } from './erklaerung-bilder';
 
 export const RAUM: SchrittMap = {
   dg8: (p: { p: Xyz; o: number[] }) => {
@@ -25,17 +25,17 @@ export const RAUM: SchrittMap = {
     ]);
   },
   dg9: (p: Strebe) => {
-    const q = strebe(p), b: Bild = () => strebeBild(p), l1 = +q.l.toFixed(1);
+    const q = strebe(p), b: Bild = () => strebeBild(p), l1 = +q.l.toFixed(2);
     return E([
       [gegGes(`${l(`Δx = ${p.dx} mm`)}, ${l(`Δy = ${p.dy} mm`)}, wahre Länge ${l(`w_L = ${p.w} mm`)}`, 'wo man w_L sieht, Länge A′B′, Höhe von B'), b],
       ['a) Wahr siehst du eine Länge nur, wenn die Strebe parallel zur Bildebene liegt. A′B′ läuft schräg: also nicht parallel zu V und nicht zu SL.', strebeBau(p, 0)],
       ['a) Und in D? Dafür müsste die Strebe flach liegen. B liegt aber höher als A. Also siehst du w_L <b>in keiner der drei Ansichten</b>.', strebeBau(p, 0)],
-      [`b) A′B′ ist die schräge Seite über Δx und Δy. ${eq(`l_D = √(${p.dx}² + ${p.dy}²) = <b>${mm(q.l)}</b>`)}`, mitZeilen(dreieck(p.dx, p.dy, [`Δx = ${p.dx}`, `Δy = ${p.dy}`, `l_D = ${fmt(q.l, 1)}`], { neu: 2 }), [`l_D = √(${p.dx}² + ${p.dy}²) = ${mm(q.l)}`], { resultat: true })],
+      [`b) A′B′ ist die schräge Seite über Δx und Δy. ${eq(`l_D = √(${p.dx}² + ${p.dy}²) = ${rund(q.l)}`)}`, mitZeilen(dreieck(p.dx, p.dy, [`Δx = ${p.dx}`, `Δy = ${p.dy}`, `l_D = ${fmt(q.l, 1)}`], { neu: 2 }), [`l_D = √(${p.dx}² + ${p.dy}²) = ${rund(q.l, false)}`], { resultat: true })],
       ['Skizze 1: <b>Paralleldrehen</b>. Zirkel in A′ einstechen. Drehe B′, bis die Strecke parallel zur x-Achse liegt. Das gibt B₀′. Die Höhe von B bleibt dabei gleich.', strebeBau(p, 1)],
       [`Skizze 2: Jetzt liegt die Strebe parallel zu V. Lote B₀′ nach oben. Stich in A″ ein und trage w_L = ${p.w} mm ab. Das gibt B₀″.`, strebeBau(p, 2)],
       ['Skizze 3: Drehe zurück. Die Höhe bleibt, also gehst du waagrecht bis zur Linie über B′. Dort liegt B″.', strebeBau(p, 3)],
-      [`c) Im gedrehten Bild ist w_L die lange Seite. Die Höhe ist eine kurze. Also subtrahieren. ${eq(`Δz = √(${p.w}² − ${fmt(q.l, 1)}²) = <b>${mm(q.dz)}</b>`)}`, mitZeilen(dreieck(q.l, q.dz, [`l_D = ${fmt(q.l, 1)}`, `Δz = ${fmt(q.dz, 1)}`, `w_L = ${p.w}`], { neu: 1 }), [`Δz = √(${p.w}² − ${fmt(q.l, 1)}²) = ${mm(q.dz)}`], { resultat: true })],
-      [`Kontrolle zurück: ${eq(`√(${fmt(l1, 1)}² + ${fmt(q.dz, 1)}²) = ${fmt(Math.hypot(l1, +q.dz.toFixed(1)), 1)} mm`)}. Das ist wieder w_L. Vergleiche deine Skizze mit diesem Bild.`, () => strebeBild(p, true)],
+      [`c) Im gedrehten Bild ist w_L die lange Seite. Die Höhe ist eine kurze. Also subtrahieren. ${eq(`Δz = √(${p.w}² − ${fmt(q.l, 2)}²) = <b>${mm(q.dz)}</b>`)}`, mitZeilen(dreieck(q.l, q.dz, [`l_D = ${fmt(q.l, 1)}`, `Δz = ${fmt(q.dz, 1)}`, `w_L = ${p.w}`], { neu: 1 }), [`Δz = √(${p.w}² − ${fmt(q.l, 2)}²) = ${mm(q.dz)}`], { resultat: true })],
+      [`Kontrolle zurück: ${eq(`√(${fmt(l1, 2)}² + ${fmt(q.dz, 1)}²) = ${fmt(Math.hypot(l1, +q.dz.toFixed(1)), 1)} mm`)}. Das ist wieder w_L. Vergleiche deine Skizze mit diesem Bild.`, () => strebeBild(p, true)],
     ]);
   },
   dg10: (p: Haube) => {
@@ -44,11 +44,11 @@ export const RAUM: SchrittMap = {
       [gegGes(`Draufsicht ${l(`${p.u} × ${p.b} mm`)}, Höhenunterschied ${l(`${p.v} mm`)}, Loch ${l(`⌀${p.d}`)}`, 'Fehler, wahre Länge, wahre Fläche, kleine Achse e'), b],
       ['Suche zuerst die Ansicht, in der du das Blech als Strich siehst. Das ist V. Nur dort ist seine Länge echt.', strich(b, [118, yB - 25 * m, x2, 46])],
       [`a) In D siehst du das Blech schräg von oben. Die ${p.u} mm sind nur der Schatten der Länge. <b>Er hat die Länge in der Draufsicht gemessen.</b> Die Breite ${p.b} mm stimmt.`, strich(b, [118, yD, x2, yD], [118, yB - 25 * m, x2, 46])],
-      [`b) Das Blech ist die schräge Seite über ${p.u} mm und ${p.v} mm. ${eq(`w_L = √(${p.u}² + ${p.v}²) = <b>${mm(q.s)}</b>`)}`, mitZeilen(dreieck(p.u, p.v, [`u = ${p.u}`, `v = ${p.v}`, `w_L = ${w}`], { neu: 2 }), [`w_L = √(${p.u}² + ${p.v}²) = ${mm(q.s)}`], { resultat: true })],
-      [`c) Der richtige Zuschnitt ist w_L lang und b breit. ${eq(`A = ${mm(q.s)} · ${p.b} mm = ${fmt(+q.s.toFixed(1) * p.b, 0)} mm²`)}`, rechteck(q.s, p.b, w, String(p.b), p.d)],
-      [`c) 1 cm² hat 10 mm · 10 mm = 100 mm². ${eq(`A = ${fmt(+q.s.toFixed(1) * p.b, 0)} mm² : 100 = <b>${fmt(q.A, 1)} cm²</b>`)}`, mitZeilen(rechteck(q.s, p.b, w, String(p.b), p.d), [`A = ${fmt(+q.s.toFixed(1) * p.b, 0)} mm² : 100 = ${fmt(q.A, 1)} cm²`], { resultat: true })],
+      [`b) Das Blech ist die schräge Seite über ${p.u} mm und ${p.v} mm. ${eq(`w_L = √(${p.u}² + ${p.v}²) = ${rund(q.s)}`)}`, mitZeilen(dreieck(p.u, p.v, [`u = ${p.u}`, `v = ${p.v}`, `w_L = ${w}`], { neu: 2 }), [`w_L = √(${p.u}² + ${p.v}²) = ${rund(q.s, false)}`], { resultat: true })],
+      [`c) Der richtige Zuschnitt ist w_L lang und b breit. ${eq(`A = ${mm(q.s, 2)} · ${p.b} mm = ${fmt(+q.s.toFixed(2) * p.b, 0)} mm²`)}`, rechteck(q.s, p.b, w, String(p.b), p.d)],
+      [`c) 1 cm² hat 10 mm · 10 mm = 100 mm². ${eq(`A = ${fmt(+q.s.toFixed(2) * p.b, 0)} mm² : 100 = <b>${fmt(q.A, 1)} cm²</b>`)}`, mitZeilen(rechteck(q.s, p.b, w, String(p.b), p.d), [`A = ${fmt(+q.s.toFixed(2) * p.b, 0)} mm² : 100 = ${fmt(q.A, 1)} cm²`], { resultat: true })],
       ['d) Auch das Loch liegt auf der Schräge. Von oben siehst du seinen ⌀ nur als Schatten e. Er verkürzt sich gleich stark wie das Blech: e : d = u : w_L.', lochSchatten(p, [`d = ${p.d}`, 'e = ?'])],
-      [`d) ${eq(`e = ${p.d} mm · ${p.u} mm : ${mm(q.s)} = <b>${mm(q.e)}</b>`)}`, mitZeilen(lochSchatten(p, [`d = ${p.d}`, `e = ${fmt(q.e, 1)}`]), [`e = ${p.d} mm · ${p.u} mm : ${mm(q.s)} = ${mm(q.e)}`], { resultat: true })],
+      [`d) ${eq(`e = ${p.d} mm · ${p.u} mm : ${mm(q.s, 2)} = <b>${mm(q.e)}</b>`)}`, mitZeilen(lochSchatten(p, [`d = ${p.d}`, `e = ${fmt(q.e, 1)}`]), [`e = ${p.d} mm · ${p.u} mm : ${mm(q.s, 2)} = ${mm(q.e)}`], { resultat: true })],
       [`Kontrolle durch Umklappen: Drehe das Blech in V waagrecht und lote es nach unten. Blau erscheint die wahre Fläche, das Loch ist rund. w_L = ${mm(q.s)} ist länger als ${p.u} mm. Gut.`, () => haubeBild(p, true)],
     ]);
   },
