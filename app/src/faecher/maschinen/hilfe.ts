@@ -4,13 +4,7 @@ import { mischen } from '../../core/zahl';
 import { mische, wahl } from './getriebearten/aufgaben';
 
 /** Erster Aufruf mit Buchwerten, danach Zufallswerte. */
-export function buch<P>(b: P, zufall: () => P): () => P {
-  let erst = true;
-  return () => {
-    if (erst) { erst = false; return b; }
-    return zufall();
-  };
-}
+export { erst as buch } from '../../core/erst';
 /** Mehrere gemischte Reihenfolgen zu je n Optionen. */
 export const ord = (...n: number[]) => n.map(mische);
 /** Auswahl. Die richtige Antwort hat Index 0 und braucht keine Erklärung, die falschen sind [Text, Erklärung]. */
