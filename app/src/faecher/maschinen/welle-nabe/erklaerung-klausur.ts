@@ -108,7 +108,7 @@ export const KLAUSUREN: SchrittMap = {
     ]);
   },
   wnk4: (p: { d: number; L: number; M: number; pz: number }) => {
-    const z = feder(p.d), F = fu(p.M, p.d), lt = p.L - z.b, h = z.h - z.t1, A = h * lt, q = pvorh(F, h, lt), v = p.pz / q, Ft = genau(F, (x) => x / A, 1), qt = genau(q, (x) => p.pz / x, 2, 1), A2 = `${fmt(A)} mm²`;
+    const z = feder(p.d), F = fu(p.M, p.d), lt = p.L - z.b, h = z.h - z.t1, A = h * lt, q = pvorh(F, h, lt), v = p.pz / q, Ft = genau(F, (x) => x / A, 1), qt = genau(q, (x) => p.pz / x, 2, 1), A2 = `${fmt(A, 1)} mm²`;
     return E([
       [gegGes(`${l(`d_1 = ${p.d} mm`)}, ${m(`M_t = ${fmt(p.M)} N·m`)}, Feder A ${z.b}×${z.h}×${p.L}, erlaubt ${p.pz} N/mm²`, 'a) F_u, b) l_tr, c) p an der Nabe, d) Sicherheit ν'), X.roh('wnk4', p)],
       ['Teile die Punkte ein: Jede Teilfrage braucht das Resultat der vorherigen. Zuerst Kraft, dann Fläche, dann Druck, dann Vergleich.', X.nut({ F: 'F_u', nabe: true, welle: true })],

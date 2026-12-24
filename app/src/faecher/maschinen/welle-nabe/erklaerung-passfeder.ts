@@ -12,8 +12,15 @@ import { NENNLAENGEN, RE, feder, federB, fu, htrNabe, ltr, nennlaenge, pvorh, pz
 const N = (x: number) => `${fmt(x, 0)} N`, P = (x: number) => `${fmt(x, 1)} N/mm²`;
 /** Zahl x so genau anzeigen, dass die Rechnung mit der angezeigten Zahl dasselbe Resultat (z Stellen) gibt. */
 export const genau = (x: number, rechne: (v: number) => number, z: number, ab = 0): string => {
-  for (let d = ab; d < 5; d++) if (fmt(rechne(Math.round(x * 10 ** d) / 10 ** d), z) === fmt(rechne(x), z)) return fmt(x, d);
+  for (let d = ab; d < 5; d++) if (fmt(rechne(Number(x.toFixed(d))), z) === fmt(rechne(x), z)) return fmt(x, d);
   return fmt(x, 5);
+};
+/** Anzahl angezeigter Nachkommastellen. */
+export const stellen = (t: string): number => (t.split(',')[1] ?? '').length;
+/** Kraft und p_zul so genau anzeigen, dass F : (h · p) mit beiden angezeigten Zahlen das Resultat (z Stellen) gibt. */
+const paar = (F: number, pz: number, h: number, z: number): [string, string] => {
+  for (let d = 0; d < 5; d++) for (const e of [1, 2, 3]) if (fmt(Number(F.toFixed(d)) / (h * Number(pz.toFixed(e))), z) === fmt(F / (h * pz), z)) return [fmt(F, d), fmt(pz, e)];
+  return [fmt(F, 5), fmt(pz, 5)];
 };
 const erg = (b: Bild, ...z: string[]): Bild => mitZeilen(b, z, { resultat: true });
 const kurz = (w: string) => w.replace(' (vergütet)', '');
@@ -21,7 +28,7 @@ const kurz = (w: string) => w.replace(' (vergütet)', '');
 /** Alle Zwischenwerte einer Verbindung. */
 const werte = (fe: Feder, d1: number, form: Form, lv: number, Mt: number) => {
   const Fu = fu(Mt, d1), ht = htrNabe(fe.h, fe.t1), lt = ltr(form, lv, fe.b), pv = pvorh(Fu, ht, lt);
-  return { Fu, ht, lt, pv, A: ht * lt, Ft: `${genau(Fu, (v) => v / (ht * lt), 1)} N`, dm: `${fmt(d1 / 1000, 3)} m`, h: `${fmt(ht)} mm`, A2: `${fmt(ht * lt)} mm²` };
+  return { Fu, ht, lt, pv, A: ht * lt, Ft: `${genau(Fu, (v) => v / (ht * lt), 1)} N`, dm: `${fmt(d1 / 1000, 3)} m`, h: `${fmt(ht)} mm`, A2: `${fmt(ht * lt, 1)} mm²` };
 };
 /** Drei Nennlängen: zu kurz, passt, unnötig lang. */
 const nennTab = (lw: number, fe: Feder): Bild => {
@@ -145,7 +152,7 @@ export const PASSFEDER: SchrittMap = {
   },
   wn17: (p: { d1: number; fed: string; v: number; Mt: number }) => {
     const x = feder(p.d1), F = fu(p.Mt, p.d1), ht = htrNabe(x.h, x.t1), pz = pzul(RE[p.fed], p.v), lt = F / (ht * pz), lg = lt + x.b, lw = nennlaenge(lg, x), pk = pvorh(F, ht, lw - x.b), dm = `${fmt(p.d1 / 1000, 3)} m`;
-    const z = lt < 10 ? 2 : 1, pt = genau(pz, (q) => F / (ht * q), z, 1), Ft = genau(F, (q) => q / (ht * pz), z), ls = fmt(lt, z), lm = fmt(Math.round(lt * 10 ** z) / 10 ** z + x.b, z);
+    const z = lt < 10 ? 2 : 1, [Ft, pt] = paar(F, pz, ht, z), ls = fmt(lt, z), lm = fmt(Math.round(lt * 10 ** z) / 10 ** z + x.b, z);
     return E([
       [gegGes(`${l(`d_1 = ${p.d1} mm`)}, ${m(`M_t = ${p.Mt} N·m`)}, Form A aus ${kurz(p.fed)} (R_e = ${RE[p.fed]} N/mm²), v = ${fmt(p.v)}`, 'a) tragende Länge l_tr, b) Nennlänge l'), X.roh('wn17', p)],
       ['Denke rückwärts: Kraft und erlaubter Druck stehen fest. Die Höhe gibt die Tabelle vor. Nur die Länge ist noch frei.', X.druck({ l: 'l_tr = ?', h: 'h_tr', F: 'F_u' })],
@@ -160,16 +167,16 @@ export const PASSFEDER: SchrittMap = {
   },
   wn18: (p: { FN: number; mu: number; D: number; d1: number }) => {
     const x = feder(p.d1), FR = p.mu * p.FN, M = (FR * p.D) / 2000, F = fu(M, p.d1), pz = pzul(295, 1.5), A = F / pz, ht = htrNabe(x.h, x.t1), lt = A / ht, lg = lt + x.b, lw = nennlaenge(lg, x);
-    const Mt = genau(M, (q) => (2000 * q) / p.d1, 0, 2), Ft = genau(F, (q) => q / pz, A < 10 ? 2 : 1), At = genau(A, (q) => q / ht, 1, A < 10 ? 2 : 1), l1 = Math.round(lt * 10) / 10, dm = fmt(p.d1 / 1000, 3);
+    const Mt = genau(M, (q) => (2000 * q) / p.d1, 0, 2), At = genau(A, (q) => q / ht, 1, A < 10 ? 2 : 1), [Ft, pt] = paar(F, pz, 1, stellen(At)), l1 = Math.round(lt * 10) / 10, dm = fmt(p.d1 / 1000, 3);
     return E([
       [gegGes(`${f(`F_N = ${N(p.FN)}`)}, μ = ${fmt(p.mu, 2)}, Reibdurchmesser ${l(`${p.D} mm`)}, ${l(`d_1 = ${p.d1} mm`)}, E295, v = 1,5`, 'F_R, M_R, F_u, A_erf und die Länge l'), X.roh('wn18', p)],
       ['Verfolge den Weg der Kraft: Der Belag reibt aussen. Das gibt ein Moment. Dasselbe Moment muss innen durch die Passfeder.', X.hebel({ M: 'M_R ist gleich', r: `${p.d1} mm : 2`, F: 'F_u gross', r2: `${p.D} mm : 2`, F2: 'F_R klein', feder: true })],
       [`a) ${eq(`F_R = ${fmt(p.mu, 2)} · ${N(p.FN)} = ${f(N(FR))}`)}. b) Der Hebelarm ist der halbe Reibdurchmesser: ${eq(`M_R = ${N(FR)} · ${fmt(p.D / 2000, 4)} m = ${m(`${Mt} N·m`)}`)}.`, erg(X.hebel({ M: 'M_R = ?', r: `${p.D} mm : 2`, F: `F_R = ${N(FR)}` }), `F_R = ${fmt(p.mu, 2)} · ${N(p.FN)} = ${N(FR)}`, `M_R = ${N(FR)} · ${fmt(p.D / 2000, 4)} m = ${Mt} N·m`)],
       [`c) An der Welle ist der Hebelarm kürzer, die Kraft also grösser: ${eq(`F_u = ${Mt} N·m · 2 : ${dm} m = ${f(N(F))}`)}.`, erg(X.hebel({ M: `M_R = ${Mt} N·m`, r: `${p.d1} mm : 2`, F: 'F_u = ?', feder: true }), `F_u = ${Mt} N·m · 2 : ${dm} m = ${N(F)}`)],
-      [`d) Erlaubter Druck: ${eq(`295 : 1,5 = ${P(pz)}`)}. Nötige Fläche: ${eq(`A_erf = ${Ft} N : ${P(pz)} = <b>${At} mm²</b>`)}.`, erg(X.druck({ l: 'l_tr = ?', h: 'h_tr', A: `A_erf = ${At} mm²`, F: `${Ft} N` }), `p_zul = 295 : 1,5 = ${P(pz)}`, `A_erf = ${Ft} : ${fmt(pz, 1)} = ${At} mm²`)],
+      [`d) Erlaubter Druck: ${eq(`295 : 1,5 = ${pt} N/mm²`)}. Nötige Fläche: ${eq(`A_erf = ${Ft} N : ${pt} N/mm² = <b>${At} mm²</b>`)}.`, erg(X.druck({ l: 'l_tr = ?', h: 'h_tr', A: `A_erf = ${At} mm²`, F: `${Ft} N` }), `p_zul = 295 : 1,5 = ${pt} N/mm²`, `A_erf = ${Ft} : ${pt} = ${At} mm²`)],
       [`e) Zur Welle ${p.d1} mm gehört ${x.b} × ${x.h}, ${eq(`h_tr = ${x.h} − ${fmt(x.t1)} = ${fmt(ht)} mm`)}. Fläche durch Höhe gibt Länge: ${eq(`l_tr = ${At} : ${fmt(ht)} = ${fmt(lt, 1)} mm`)}.`, erg(X.nut({ h: `h = ${x.h}`, t1: `t_1 = ${fmt(x.t1)}`, htr: `h_tr = ${fmt(ht)}`, nabe: true }), `l_tr = ${At} : ${fmt(ht)} = ${fmt(lt, 1)} mm`)],
       [`Runde Enden dazu: ${eq(`l = ${fmt(lt, 1)} + ${x.b} = ${fmt(l1 + x.b, 1)} mm`)}. Aufrunden auf die Nennlänge: ${l(`l = ${lw} mm`)}. ${lg < x.lMin ? `Die kleinste Länge dieser Feder ist ${x.lMin} mm.` : ''}`, nennTab(lw, x)],
-      [`Kontrolle: Mit ${lw} mm tragen ${eq(`${lw - x.b} · ${fmt(ht)} = ${fmt((lw - x.b) * ht)} mm²`)}. Nötig sind ${fmt(A, 1)} mm². Das reicht.`, X.balken('Tragende Fläche', [{ t: 'nötig', v: A, w: `${fmt(A, 1)} mm²` }, { t: 'vorhanden', v: (lw - x.b) * ht, w: `${fmt((lw - x.b) * ht)} mm²`, f: 'M' }], A)],
+      [`Kontrolle: Mit ${lw} mm tragen ${eq(`${lw - x.b} · ${fmt(ht)} = ${fmt((lw - x.b) * ht, 1)} mm²`)}. Nötig sind ${fmt(A, 1)} mm². Das reicht.`, X.balken('Tragende Fläche', [{ t: 'nötig', v: A, w: `${fmt(A, 1)} mm²` }, { t: 'vorhanden', v: (lw - x.b) * ht, w: `${fmt((lw - x.b) * ht, 1)} mm²`, f: 'M' }], A)],
     ]);
   },
   wn19: (p: { d1: number; d: number; l: number; M: number }) => {
