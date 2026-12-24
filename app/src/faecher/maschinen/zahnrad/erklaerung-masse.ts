@@ -148,7 +148,7 @@ export const MASSE: SchrittMap = {
     ]);
   },
   z13: (p) => {
-    const a = (p.m * (p.z1 + p.z2)) / 2, S = p.z1 + p.z2, at = `a = ${mm2(a)}`, b = () => Z.paar(p, { m: `m = ${fmt(p.m)} mm`, a: at, z2: 'z_2 = ?' });
+    const a = (p.m * (p.z1 + p.z2)) / 2, S = p.z1 + p.z2, at = `a = ${mm3(a)}`, b = () => Z.paar(p, { m: `m = ${fmt(p.m)} mm`, a: at, z2: 'z_2 = ?' });
     const d1 = p.m * p.z1, d2 = p.m * p.z2;
     return E([
       [gegGes(`${l('a = ' + mmx(a))}, ${l('m = ' + mmx(p.m))}, z_1 = ${p.z1}`, 'Zähnezahl z_2'), hebe(b, at, `z_1 = ${p.z1}`)],
@@ -191,7 +191,7 @@ export const MASSE: SchrittMap = {
       [`Entscheidend ist der Abstand von Zahn zu Zahn, die Teilung ${eq(l('p') + ' = π · m')}. Ritzel: ${eq(`π · ${mmx(p.m1)} = ${mm2(p1)}`)}. Rad: ${eq(`π · ${mmx(p.m2)} = ${mm2(p2)}`)}`, zl(b, `Ritzel: p = ${mm2(p1)}`, `Rad: p = ${mm2(p2)}`)],
       ['Lege die Zähne in Gedanken aneinander. Am Anfang passt es noch. Nach wenigen Zähnen trifft Zahn auf Zahn. Das Getriebe klemmt.', zahnreihen(p.m1, p.m2, mm2(p1), mm2(p2))],
       [`Darum stimmt: ${R('z16', p)}`, zahnreihen(p.m1, p.m1, mm2(p1), mm2(p1))],
-      ['Den Achsabstand anpassen hilft nicht. Damit rückst du die Räder näher oder weiter. Die Abstände der Zähne bleiben verschieden.', zl(zahnreihen(p.m1, p.m2, mm2(p1), mm2(p2)), 'Anderer Abstand, gleiche Teilungen')],
+      ['Den Achsabstand anpassen hilft nicht. Damit rückst du die Räder näher oder weiter. Die Abstände der Zähne bleiben verschieden.', zl(zahnreihen(p.m1, p.m2, mm2(p1), mm2(p2)), 'Achsabstand anders: Die Teilungen bleiben ungleich')],
     ], { test: 'Im Eingriff: gleicher Modul, gleiche Teilung. Die Zähnezahlen dürfen verschieden sein.' });
   },
   z17: (p) => {

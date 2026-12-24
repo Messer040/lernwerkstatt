@@ -20,7 +20,7 @@ const aussagen = (id: string, p: unknown, A: [string, string, Bild][]): [string,
 });
 
 const BAU: Record<Art, [string, string]> = {
-  stirn: ['Zwei Räder liegen übereinander, die Zähne sitzen aussen am Umfang (Stirnseite).', 'Die orangen Achsen haben überall den gleichen Abstand.'],
+  stirn: ['Zwei Räder liegen übereinander, die Zähne sitzen aussen am Umfang.', 'Die orangen Achsen haben überall den gleichen Abstand.'],
   kegel: ['Beide Räder sind schräg wie Kegel. Ihre Kanten zielen auf den Punkt S.', 'Die orangen Achsen treffen sich im Punkt S.'],
   schraube: ['Zwei Zahnräder mit schrägen Zähnen. Unten sitzt ein kurzes Rad, keine lange Schraube.', 'Eine Achse zeigt aus dem Blatt heraus (Punkt), die andere läuft quer darunter vorbei.'],
   schnecke: ['Unten sitzt eine Schnecke. Sie sieht aus wie eine Schraube und treibt ein grosses Rad.', 'Eine Achse zeigt aus dem Blatt heraus (Punkt), die andere läuft quer darunter vorbei.'],
@@ -42,15 +42,15 @@ const DEFB: Record<string, [string, Bild]> = {
   kopfhoehe: ['Schlüsselwort ist «vom Teilkreis nach aussen». Der Kopf ist genau einen Modul hoch, ohne Kopfspiel.', eb('h_a')],
 };
 
-const kr = (a: B.Verz): Bild => () => B.verzahnung(a, { kraefte: true });
+const kr = (a: B.Verz): Bild => () => B.verzahnung(a, { kraefte: true, fu: 'F_u', fa: 'F_a' });
 const VZ: [string, string, Bild][] = [
   ['Geradverzahnte Stirnräder laufen leiser', 'Der gerade Zahn trifft auf ganzer Breite auf einmal auf. Das gibt Stösse. Gerade ist lauter, nicht leiser.', eingriffsfeld('gerade', 'gerade')],
-  ['Schrägverzahnte Stirnräder erzeugen', 'Die Kraft steht senkrecht auf der schrägen Flanke. Ein Teil zeigt längs der Welle (waagrechter Pfeil). Das Lager muss ihn halten.', kr('schraeg')],
+  ['Schrägverzahnte Stirnräder erzeugen', 'Die Kraft steht senkrecht auf der schrägen Flanke. Ein Teil zeigt längs der Welle (F_a). Das Lager muss ihn halten.', kr('schraeg')],
   ['Geradverzahnte Stirnräder haben geringe', 'Gerade Flanken wälzen sauber ab. Seitlich gleitet nichts. Das ist ihr Vorteil gegenüber schrägen Zähnen.', kr('gerade')],
   ['Schrägverzahnte Räder sind empfindlicher', 'Bei schrägen Zähnen tragen mehrere Zähne zugleich. Ein schlechter Zahn wird von den Nachbarn aufgefangen. Empfindlich sind die geraden.', eingriffsfeld('schraeg', 'schräg')],
   ['Pfeil- und Doppelschräg', 'Die zwei Hälften drücken gegeneinander. Beide Pfeile längs der Welle sind gleich gross. Nach aussen bleibt nichts übrig.', kr('pfeil')],
   ['Schrägverzahnte Räder eignen', 'Die Last geht weich von Zahn zu Zahn. Bei hoher Drehzahl kommen die Zähne sehr schnell, da zählt jeder vermiedene Stoss.', eingriffsfeld('schraeg', 'schräg')],
-  ['Bei geradverzahnten Rädern sind stets', 'Hier trägt in der Eingriffszone meist nur ein Zahn, dafür auf ganzer Breite. Stets mehrere sind es bei der Schrägverzahnung.', eingriffsfeld('gerade', 'gerade')],
+  ['Bei geradverzahnten Rädern sind stets', 'Hier trägt in der Eingriffszone zeitweise nur ein Zahn, dafür auf ganzer Breite. Stets mehrere sind es bei der Schrägverzahnung.', eingriffsfeld('gerade', 'gerade')],
   ['Geradverzahnte Räder sind empfindlich', 'Der Zahn trägt fast allein. Ist er falsch geformt, schlägt er sofort an. Kein Nachbar gleicht das aus.', eingriffsfeld('gerade', 'gerade')],
 ];
 const ku = (a: B.Kurve): Bild => grundlinie(() => B.kurve(a), a);
@@ -92,14 +92,14 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
   zk4: (p) => E([
     ['Bei jeder Aussage hilft eine Frage: Trifft der Zahn auf einmal auf (gerade) oder nach und nach (schräg)? Daraus folgen Lärm, Kraft und Empfindlichkeit.', () => B.zweiRaeder(['gerade', 'schraeg'])],
     ...aussagen('zk4', p, VZ),
-    ['Zum Merken als Tabelle. Jeder Vorteil der einen Art ist ein Nachteil der anderen.', liste('Vergleich', [['gerade', 'wenig Reibung, keine Axialkraft, laut'], ['schräg', 'leise, schnell, aber Axialkraft'], ['pfeil, doppelschräg', 'leise, Axialkraft hebt sich auf']], -1, 220)],
+    ['Zum Merken als Tabelle. Was die eine Art gut kann, ist oft die Schwäche der anderen.', liste('Vergleich', [['gerade', 'wenig Reibung, keine Axialkraft, laut'], ['schräg', 'leise, schnell, aber Axialkraft'], ['pfeil, doppelschräg', 'leise, Axialkraft hebt sich auf']], -1, 220)],
   ]),
   zk5: (p) => E([
     ['a) fragt nach etwas, das du im Auto <b>bemerkst</b>. b) fragt nach dem <b>Grund</b>. Beides hängt daran, wie ein Zahn in Eingriff kommt.', kr('schraeg')],
     ['Gerader Zahn im Rückwärtsgang: Die ganze Breite trifft im gleichen Moment auf. Jeder Zahn gibt einen kleinen Stoss, viele Stösse geben einen Ton.', eingriffsfeld('gerade', 'gerade')],
     [`a) Man merkt es ${R('zk5', p, 0)} Rutschen kann es nicht, das wäre die Kupplung.`, zl(() => B.verzahnung('gerade'), 'Stoss, Stoss, Stoss … = Heulton')],
     [`Schräger Zahn: Er gleitet von einer Seite her in die Eingriffszone. b) Der Grund für den ruhigen Lauf: ${R('zk5', p, 1)}`, eingriffsfeld('schraeg', 'schräg')],
-    [`Die ${f('Axialkraft')} entsteht zwar an schrägen Zähnen. Sie dämpft aber nichts. Sie ist der Preis und belastet die Lager.`, zl(kr('schraeg'), 'waagrechter Pfeil: Axialkraft')],
+    [`Die ${f('Axialkraft')} entsteht zwar an schrägen Zähnen. Sie dämpft aber nichts. Sie ist der Preis und belastet die Lager.`, zl(kr('schraeg'), 'F_a = Axialkraft')],
     ['In der Klausur zählt der ganze Satz mit «weil»: «Schräge Zähne laufen ruhiger, weil stets mehrere Zähne gleichzeitig im Eingriff sind.»', liste('Satzbau', [['Behauptung', 'läuft ruhiger'], ['weil …', 'mehrere Zähne im Eingriff']], 1, 180)],
   ]),
   zk6: (p) => E([

@@ -13,8 +13,8 @@ const G = Math.PI / 180, PI = Math.PI;
 export const GELB = '#ffd84d', ZAHN = '#eef2f7', TAN = Math.tan(20 * G);
 
 // ---------- Zahlen und Text ----------
-/** Genauer Wert (Modul mal Zahl hat höchstens 4 Stellen), damit jede Rechnung aufgeht. */
-export const X = (x: number) => fmt(x, 4);
+/** Genauer Wert (Modul mal Zahl hat höchstens 5 Stellen), damit jede Rechnung aufgeht. */
+export const X = (x: number) => fmt(x, 5);
 export const mmx = (x: number) => `${X(x)} mm`;
 /** Resultat: genau, bei mehr als 2 Stellen dazu gerundet. */
 export const mmr = (x: number) => (X(x) === fmt(x, 2) ? mmx(x) : `${mmx(x)} ≈ ${fmt(x, 2)} mm`);
@@ -104,7 +104,7 @@ export const teilkreise = (z1: number, z2: number, o: KreiseT = {}): Bild => () 
     line(s, x1, cy, x2, cy, { stroke: o.hi ? '#e0a800' : C.L, 'stroke-width': 4.5 });
     // Kurzer Radius, langer Text: rechtsbündig vor den Wälzpunkt, damit er die Kreise nicht schneidet
     if (t.length > 4 && x2 - x1 < 90) blau(s, x2 - 12, cy - 14, t, { 'text-anchor': 'end' });
-    else blau(s, (x1 + x2) / 2, cy - 14, t, M);
+    else blau(s, (x1 + x2) / 2 + (o.kopf ? (x2 === xb ? -28 : 12) : 0), cy - 14, t, M);
   };
   rad(c1, xb, o.r1); rad(xb, c2, o.r2);
   for (const c of [c1, c2]) s.append(el('circle', { cx: c, cy, r: 5, fill: C.INK }));
@@ -223,6 +223,20 @@ export const eingriffsfeld = (art: Verz, namen = ''): Bild => () => {
 };
 
 // ---------- Rechtwinkliges Dreieck ----------
+/** Gleiches m_n, zwei Winkel: Zum grösseren β gehört die längere Seite m_t. neu = Winkel nach der Änderung (gelb). Winkel übertrieben. */
+export const modulVergleich = (neu: 'gross' | 'klein'): Bild => () => {
+  const s = blatt(330, 'm_t bei kleinem und grossem Schrägungswinkel'), x0 = 70, y0 = 280, L = 300;
+  for (const [k, w] of [['klein', 16], ['gross', 38]] as ['klein' | 'gross', number][]) {
+    const y = y0 - L * Math.tan(w * G), an = k === neu;
+    if (an) line(s, x0, y0, x0 + L, y, { stroke: '#e0a800', 'stroke-width': 8, opacity: 0.8 });
+    line(s, x0, y0, x0 + L, y, { stroke: C.L, 'stroke-width': 3 });
+    blau(s, x0 + L + 14, y + 7, `m_t bei ${k === 'gross' ? 'grossem' : 'kleinem'} β${an ? ' (neu)' : ''}`);
+  }
+  line(s, x0, y0, x0 + L, y0, { stroke: C.L, 'stroke-width': 3 }); line(s, x0 + L, y0, x0 + L, y0 - L * Math.tan(38 * G), { 'stroke-dasharray': '6 5' });
+  blau(s, x0 + L / 2, y0 + 30, 'm_n bleibt gleich', M);
+  t21(s, 620, 26, 'Winkel übertrieben', { 'font-size': 19, fill: C.GRAU, 'text-anchor': 'end' });
+  return s;
+};
 /** Rechtwinkliges Dreieck, Winkel links unten. an = waagrecht, geg = senkrecht, hyp = schräg. */
 export const dreieck = (grad: number, o: { w: string; an: string; geg: string; hyp?: string; hi?: ('an' | 'geg' | 'hyp')[] }): Bild => () => {
   const s = blatt(270, 'Rechtwinkliges Dreieck zur Winkelrechnung'), w = Math.max(16, Math.min(44, grad)) * G, x0 = 110;
@@ -282,11 +296,13 @@ export const liste = (titel: string, reihen: [string, string][], hi: number | nu
   return s;
 };
 /** Zahlenstrahl der genormten Module mit dem verlangten Mindestwert. */
-export const modulStrahl = (o: { min: number; m: number; sp: number; wahl?: boolean }): Bild => () => {
+export const modulStrahl = (o: { min: number; m: number; sp: number; von: number; bis: number; wahl?: boolean }): Bild => () => {
   const s = blatt(220, 'Zahlenstrahl mit genormten Modulen'), n = 3, X0 = 90, w = 150, v0 = o.m - 2 * o.sp, x = (v: number) => X0 + ((v - v0) / o.sp) * w;
   line(s, 40, 110, 600, 110, { 'stroke-width': 2 });
   for (let i = 0; i <= n; i++) {
-    const v = v0 + i * o.sp, g = i === 2 && o.wahl;
+    const v = v0 + i * o.sp;
+    if (v < o.von - 1e-9 || v > o.bis + 1e-9) continue; // ausserhalb gilt ein anderer Sprung
+    const g = i === 2 && o.wahl;
     if (g) s.append(el('rect', { x: x(v) - 40, y: 124, width: 80, height: 36, rx: 6, fill: GELB }));
     line(s, x(v), 96, x(v), 122, { 'stroke-width': 2.4 }); blau(s, x(v), 149, fmt(v, 2), M);
   }
