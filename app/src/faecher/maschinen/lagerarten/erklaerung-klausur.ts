@@ -238,7 +238,7 @@ export const KLAUSURTEIL: SchrittMap = {
     const [u, satz] = UM[p.i], b: Bild = () => M.umlauf(), cx = u ? 165 : 475, R = u ? 'Aussenring' : 'Innenring', S = u ? 'Innenring' : 'Aussenring';
     return E([
       ['Übersetze den Text zuerst: Was dreht, was steht? Und zeigt die Kraft immer in die gleiche Richtung?', b],
-      [`${satz} Das ist <b>Fall ${u ? 'A' : 'B'}</b> im Bild.`, ring(b, cx, 160, 132, 132)],
+      [`${satz} Das ist <b>Fall ${u ? 'A' : 'B'}</b> im Bild.`, hebe(b, u ? /Rolle dreht/ : /Gehäuse steht/)],
       [`a) Der ${R} dreht unter der Kraft durch. Jede Stelle kommt einmal dran. Umfangslast hat der <b>${R}</b>.`, ring(b, cx, 160, u ? 78 : 41)],
       [`a) Der ${S} steht still. Die Kraft trifft ihn immer am gleichen Punkt: Punktlast.`, ring(b, cx, u ? 200 : 236, 26, 14)],
       ['b) Ein loser Ring mit Umfangslast rollt auf seinem Sitz ab und schleift ihn aus. Er muss fest sitzen: <b>Übergangs- oder Übermasspassung</b>.', tafel('Passung wählen', [['Umfangslast', 'Übergang oder Übermass'], ['Punktlast', 'Übergang oder Spiel']], { mark: 0 })],
