@@ -1,6 +1,7 @@
 // Kleine Helfer für Aufgaben der Maschinentechnik (Kupplungen, Federn, Getriebe ab g48).
 import type { Task } from '../../core/types';
-import { mischen } from '../../core/zahl';
+import { tolVon } from '../../core/pruefen';
+import { fmt, mischen } from '../../core/zahl';
 import { mische, wahl } from './getriebearten/aufgaben';
 
 /** Erster Aufruf mit Buchwerten, danach Zufallswerte. */
@@ -20,13 +21,22 @@ export const W = (k: string, o: number[], richtig: string, falsch: [string, stri
 export const RF = (k: string, wahr: boolean, grund: string) => ({
   kind: 'choice' as const, k, opts: ['richtig', 'falsch'], a: wahr ? 0 : 1, why: wahr ? [undefined, grund] : [grund, undefined],
 });
-/** Fehlwerte, die zufällig sehr nahe am richtigen Wert liegen, fallen weg. */
+/**
+ * Fehlwerte, die zufällig sehr nahe am richtigen Wert liegen, fallen weg: innerhalb der doppelten wirklich geltenden
+ * Toleranz. Bei exakten Teilfragen ist sie fast null: Dort fallen Werte weg, die gerundet gleich angezeigt werden wie die richtige Antwort.
+ * `this.asks`: faecher/index.ts setzt «exakt» erst nachträglich (exakt.ts, exaktBei). Darum zählen die Teilfragen der fertigen Aufgabe.
+ */
 export const sauber = (ts: Task[]): Task[] => ts.map((t) => (t.fehler ? {
   ...t,
-  fehler: (p) => t.fehler!(p).filter((e) => {
-    const a = t.asks(p)[e.ask];
-    return 'v' in a ? Math.abs(e.v - a.v) > 2 * (a.tol ?? 0.015) * Math.abs(a.v) : true; // doppelte Toleranz
-  }),
+  fehler(this: Task | undefined, p) {
+    const asks = (this?.asks ?? t.asks)(p);
+    return t.fehler!(p).filter((e) => {
+      const a = asks[e.ask];
+      if (!('v' in a)) return true;
+      if (a.exakt && fmt(e.v, a.d) === fmt(a.v, a.d)) return false;
+      return Math.abs(e.v - a.v) > 2 * tolVon(a) * Math.abs(a.v);
+    });
+  },
 } : t));
 
 // ---------- Probeklausuren ----------

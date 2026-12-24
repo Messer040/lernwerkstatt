@@ -1,7 +1,7 @@
 // Abwechslung Runde 2 (22.12.2026): Messwert-Tabelle, Messbrücke mit eigener Skizze, Spannungsreihe aus dem Tabellenbuch, Einfluss des Messgeräts.
 // Tabellenbuch Metall (Ausgabe 2022): Stoffwerte S. 124, elektrochemische Spannungsreihe S. 210. Nachgerechnet in tests/abwechslung2-a02-leistung-buch.test.ts.
 import { task, type Task } from '../../../core/types';
-import { eq, f, l } from '../../../core/text';
+import { eq, f, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { erst } from '../../../core/erst';
 import { ord, sauber, W } from '../../maschinen/hilfe';
@@ -42,7 +42,7 @@ const WSQ23: Task = task<P23>({
   ]; },
   tipps: () => ['Zeichne die Werte als U-I-Diagramm. Die steilere Gerade gehört zum grösseren R_i.', 'R_i = ΔU : ΔI, zum Beispiel aus der ersten und der letzten Zeile.', 'c) I = (U_0 − U) : R_i. d) P_i = I² · R_i.'],
   loesung: (p) => { const w = w23(p), n = p.tausch ? 1 : 2; return [
-    `Formel ohne Zahlen: ${eq('R_i = ΔU : ΔI')}, ${eq(`${f('I')} = (${l('U_0')} − ${l('U')}) : R_i`)}, ${eq(`P_i = ${f('I')}² · R_i`)}`,
+    `Formel ohne Zahlen: ${eq('R_i = ΔU : ΔI')}, ${eq(`${m('I')} = (${l('U_0')} − ${l('U')}) : R_i`)}, ${eq(`P_i = ${m('I')}² · R_i`)}`,
     `a) Von 0 A bis 8 A sinkt U in der warmen Halle nur um ${fmt(UA - w.a[4])} V, in <b>Reihe ${n}</b> um ${fmt(UB - w.b[4])} V. Dort kommt der Strom schwerer heraus, das ist die Kälte.`,
     `b) ${eq(`R_i = (12,6 − ${fmt(w.b[4])}) V : 8 A = ${fmt(p.Rb)} Ω = <b>${fmt(p.Rb * 1000)} mΩ</b>`)}`,
     `c) ${eq(`I = (12,6 − 10,5) V : ${fmt(p.Rb)} Ω = <b>${fmt(w.Imax)} A</b>`)}`,

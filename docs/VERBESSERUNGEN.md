@@ -6,6 +6,11 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
 ## Funde aus «Abwechslung Runde 2» (23.12.2026)
+- [ ] (S) `welle-nabe/bilder.ts`: `profil()` und `querstift()` zeichnen die quer geschnittene Welle noch ohne Schraffur (`verbindung()` ist seit 24.12. richtig, TB S. 253).
+- [ ] (S) `werkstoff/fe-c/bilder.ts` `stahlecke()`: Bei 0,4 % C läuft die blaue Hilfslinie durch «Ferrit + Perlit» (fc46).
+- [ ] (S) `messgeraete/mi21` Lösungsbild, `--zufall` Startwert 9: «Skala» deckt «s = 0,93 mm».
+- [ ] (S) `addieren/a35`, Startwert 8: «F_r» liegt auf dem Pfeil F_3.
+- [ ] (S) Schrittbilder grundgroessen g6, g7, g8, g10, g14, g21: Schrift 8,6–9,0 px.
 - [ ] (M) **Eigene Schritte der Bild-Erklärung für die neuen Aufgaben** (alle `abwechslung*.ts` aus Runde 2): heute gilt die Standard-Erklärung. Erst nach «Bild-Erklärungen Etappe 3».
 - [ ] (S) z33: Tragfähigkeit Ringschraube M20 0,86 t gilt «je Schraube» nur nach Suchauszügen (DIN 580). TB S. 228 sagt es nicht. Am gedruckten TB oder Datenblatt prüfen.
 - [ ] (S) Freistich-Masse stammen aus TB S. 93, die Tabelle der Ausgabe 2022 (ISO 18388) liegt nicht ganz vor (we45).
@@ -74,7 +79,7 @@ Buch und Buchfehler privat: `unterlagen/buecher/automatiker-lehrgang/` (INHALT.m
 
 ## Funde aus S4–S6 (22.12.2026)
 - [x] (M) **Bild-Check sieht bei `erst()` nur die festen Startwerte**, nie die Zufallswerte (bei jedem Startwert dasselbe Bild). Mit kurz ausgeschaltetem `erst` fanden sich 3 Bildfehler in dg-Aufgaben (behoben). Schalter für den Bild-Check bauen und alle Kapitel einmal prüfen. **Erledigt 22.12. 15:28: Schalter `npm run bildcheck -- --zufall`.**
-- [ ] (S) **Bildfehler mit Zufallswerten beheben (S11 Teil a), 14 Aufgaben** (gefunden mit `--zufall --seeds 1…21`, alle Kapitel, Stand `main` 22.12.; Kapitel-ID/Aufgabe, Startwert zum Nachstellen): Text ausserhalb: `dreh/d31` (5), `dreh/d39` Lösung (1), `lager/l26` (7, auch Schrift 8,9 px), `umfang/u7` (5 und 7, Schrift 16), `volumen/vo1` (20), `gpslesen/gz6`, `gz7`, `gpk4` (7, Bezug B oben, wohl gleiche Ursache). Überlappung: `grundgroessen/g50` (4), `uebersetzung/u9` (7), `konstruktionsmethodik/km37` Lösung (10), `addieren/a35` Lösung (19), `diagramme/dg4` Lösung (21). Schrift: `knobel/x3` 8,5 px (10). Danach neue Aufgaben aus «Abwechslung Runde 2» und die Schrittbilder (`--schritte --zufall`) ebenso prüfen.
+- [ ] (S) **Bildfehler mit Zufallswerten beheben (S11 Teil a), 14 Aufgaben** (gefunden mit `--zufall --seeds 1…21`, alle Kapitel, Stand `main` 22.12.; Kapitel-ID/Aufgabe, Startwert zum Nachstellen): Text ausserhalb: `dreh/d31` (5), `dreh/d39` Lösung (1), `lager/l26` (7, auch Schrift 8,9 px), ~~`umfang/u7`~~ (behoben 24.12.), `volumen/vo1` (20), `gpslesen/gz6`, `gz7`, `gpk4` (7, Bezug B oben, wohl gleiche Ursache). Überlappung: ~~`grundgroessen/g50`~~ (behoben 24.12.), `uebersetzung/u9` (7), `konstruktionsmethodik/km37` Lösung (10), ~~`addieren/a35` Lösung (19)~~ (behoben 24.12.), `diagramme/dg4` Lösung (21). Schrift: `knobel/x3` 8,5 px (10). Danach neue Aufgaben aus «Abwechslung Runde 2» und die Schrittbilder (`--schritte --zufall`) ebenso prüfen.
 - [ ] (S) Bild-Check bricht in einem git-Worktree mit verlinktem `node_modules` ab (Vite gibt die Schrift nicht frei). Lösung: `server.fs.strict: false` nur für den Check.
 - [ ] (S) Geometrie, noch ohne Aufgabe: Umklappen (TopDesign S. 245), Körper mit abgeschnittener Ecke (Aufgabe 10, S. 251–252), Dreiecksverfahren (nur Begriff).
 - [ ] (S) Arbeitsbuch Physik 48/13b: Der Text des Lösungsbuchs hat 77,67 MW, gerechnet sind es 77,76 MW. Am Seitenbild prüfen, ob Druck- oder Lesefehler.
@@ -125,7 +130,7 @@ Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUE
 - [ ] (S) Elektro, weitere Aufgaben ohne Bild (Skizze selbst) in Reihenschaltung, Parallelschaltung, Spannungsteiler (N13 hat Grundgrössen, Leistung, Gemischt abgedeckt).
 - [ ] (S) Aufgaben mit g: «g = 9,81 m/s²» in den Text oder Rückmeldung, wenn mit g = 10 gerechnet wurde (2 % daneben, Toleranz 1,5 %).
 - [x] (M) Abwechslung Runde 1, Physik (8 Kapitel) – erledigt 22.12. (geprüft): 50 Aufgaben (Text mit eigener Skizze, Tabelle/Kennlinie, Wert aus dem TB, umgekehrt, Fehler finden): wa40–wa45, v58–v63, as6–as11, b32–b37, d31–d38 (neue Karte «Schwerpunkt»), l37–l42, r10–r15, m47–m52; Buchwert-Tests `abwechslung-*-buch.test.ts`.
-- [ ] (M) **12 von 13 Paketen auf `main` (286 Aufgaben), offen nur Paket 10 (Stahl, Steuerung);** **in Arbeit (23.12. 11:41, Chat «LW Abwechslung Runde 2 fertig»)** Abwechslung Runde 2: Elektro (erst nach S4) und die übrigen Kapitel: pro Kapitel mindestens 2 Aufgaben nur mit Text (Skizze selbst), 1 Tabelle oder Kennlinie, 1 «Wert aus dem Tabellenbuch holen».
+- [x] (M) **Abwechslung Runde 2 erledigt 24.12. (geprüft):** 13 Pakete, 319 neue Aufgaben in allen Fächern, Liste in `STAND_physik.md`. Reste oben unter «Funde aus Abwechslung Runde 2».
 - [ ] (M) Physik, weitere Aufgaben nach Arbeitsbuch (Ideen aus Runde 1): Knoten/Seemeilen (32/9–10), Tauchsieder (116/19), Alu-Zwilling (111/14), Kupplung mit 8 Federn (22/8–9), F-t zu v-t (87/17), Lkw mit Anhänger (89/39), Pendel (94/15–16), Rampe mit Reibung (52/5–6), Scheibenbremse (41/5), Zugleistung am Berg (53/18), Krafteck am Keil (54/9–10), Welle mit fliegender Scheibe in zwei Ebenen (72/8), Drehkran und Kippgefahr (72/11, 73/p1), Schwerpunkt einer Buchse über das Volumen (31/7).
 - [ ] (S) Lösungsbilder ergänzen: as2, as4, as5, bf2, bf4, bf5.
 - [ ] (S) Arbeitsbuch Physik, Lösungsbuch: 72/4 (Aufgabe 0,6 m, Lösung rechnet mit 0,8 m; App: 452 N / 548 N) und 112/31 (Buch 0,583 m³, nachgerechnet 0,538 m³) in `INHALT.md` unter «Fehler im Lösungsbuch» nachtragen (privat).
