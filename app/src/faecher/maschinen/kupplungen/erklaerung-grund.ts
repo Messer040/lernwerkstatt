@@ -82,7 +82,7 @@ const AUS: [string, string, Bild][] = [
   ['Elastische Kupplungen dämpfen', 'Der Gummi wird bei einem Stoss zusammengedrückt und gibt ihn weicher weiter.', stoesse(true)],
   ['braucht ein Pedal', 'Die Gewichte gehen von selbst nach aussen, sobald die Nabe schnell dreht. Niemand muss drücken.', pfeil(() => B.flieh(true, true), 'F', [285, 175, 350, 175], [175, 175, 110, 175])],
   ['in beide Drehrichtungen', 'Die Taschen sind nur auf einer Seite eng. Nur dort klemmen die Rollen. In der anderen Richtung liegen sie locker.', ring(() => B.freilauf(true, true), [267, 270, 26, 26])],
-  ['genau fluchten', 'Nichts kann nachgeben. Liegt eine Welle schief, biegt die Kupplung die Wellen. Die Lager bekommen zusätzliche Kräfte.', zwang('radial')],
+  ['genau fluchten', 'Nichts kann nachgeben. Liegt eine Welle versetzt, biegt die Kupplung die Wellen. Die Lager bekommen zusätzliche Kräfte.', zwang('radial')],
 ];
 /** Schritte zu Richtig/Falsch-Fragen: Aussage nennen, Urteil, Grund mit Bild. */
 export const urteile = (asks: ChoiceAsk[], liste: [string, string, Bild][]): Paar[] => asks.map((a) => {
