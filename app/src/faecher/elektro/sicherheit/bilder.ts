@@ -280,8 +280,8 @@ export function lsSchalter(o: { hervor?: 'bimetall' | 'spule' } = {}) {
   titel(s, 245, 145, 'Kontakt', { 'font-size': 20, fill: BP.TEXT2 });
   // Spule (Kurzschluss, magnetisch)
   spule(s, 170, 175, 110, 50, o.hervor === 'spule');
-  titel(s, 256, 252, 'Spule', { 'font-size': 20 });
-  titel(s, 256, 274, 'Kurzschluss: sofort', { 'font-size': 20, fill: BP.TEXT2 });
+  titel(s, 250, 252, 'Spule', { 'font-size': 18 });
+  titel(s, 250, 274, 'Kurzschluss: sofort', { 'font-size': 18, fill: BP.TEXT2 });
   // Bimetall (Überlast, thermisch): zwei Schichten, leicht gebogen
   const bx = 400, by = 140;
   s.append(e('path', { d: `M${bx},${by} q12,70 -4,130`, fill: 'none', stroke: '#c46a3a', 'stroke-width': 8 }));
