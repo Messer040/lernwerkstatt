@@ -167,7 +167,7 @@ export const STUFENLOS_SCHRITTE: SchrittMap = {
     const MO: [number, number, number, number] = [156, 238, 272, 104], SP: [number, number, number, number] = [172, 46, 324, 132];
     return E([
       [gegGes(`${v(`P = ${fmt(P)} kW`)} von ${nE} bis ${nX} /min, Zahnriemen i = ${fmt(p.i)}`, `n_S und M_S an der Spindel, wenn der Motor mit ${nE} /min und mit ${nX} /min dreht`), B],
-      [`Die kleine Scheibe sitzt am Motor, die grosse an der Spindel. Der Riemen übersetzt ins Langsame. Drehzahl durch i, Drehmoment mal i.`, rahmen(B, [16, 4, 72, 324])],
+      [`Die kleine Scheibe sitzt am Motor, die grosse an der Spindel. Der Riemen übersetzt ins Langsame. Drehzahl durch i, Drehmoment mal i.`, rahmen(B, [48, 4, 76, 324])],
       [`a) ${eq(`${v('n_S')} = ${nE} /min : ${fmt(p.i)} ${w(nE / p.i)} /min`)}.`, mitZeilen(rahmen(B, SP), [`n_S = ${nE} : ${fmt(p.i)} ${w(nE / p.i)} /min`], { resultat: true })],
       [`Für b) brauchst du zuerst das Drehmoment am Motor, mit P in W und n in 1/s: ${eq(`${m('M_M')} = ${mot(nE)} ≈ ${fmt(a, 2)} N·m`)}.`, mitZeilen(rahmen(B, MO), [`M_M = ${fmt(P * 1000)} : (2 · π · ${drittel(nE)})`, `M_M ≈ ${fmt(a, 2)} N·m`])],
       [`b) An der Spindel: ${eq(`${m('M_S')} = ${fmt(a, 2)} N·m · ${fmt(p.i)} ≈ ${m(`${fmt(a * p.i)} N·m`)}`)}.`, mitZeilen(rahmen(B, SP), [`M_S = ${fmt(a, 2)} · ${fmt(p.i)} ≈ ${fmt(a * p.i)} N·m`], { resultat: true })],

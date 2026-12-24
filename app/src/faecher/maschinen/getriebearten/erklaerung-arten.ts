@@ -1,12 +1,12 @@
 // Bild-Erklärung: Getriebe erkennen, Lage der Wellen, Auswahl (g1–g8, g47) und Harmonic-Drive-Getriebe (g9–g11).
 import type { SchrittMap } from '../../../core/erklaerung';
-import { C, drehsinn } from '../../../core/draw/svg';
+import { drehsinn } from '../../../core/draw/svg';
 import { E, dazu, gegGes, mitZeilen, tausche, type Bild } from '../../../core/schritte';
 import { eq, v } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
 import { schema } from '../uebersetzung/bilder';
 import { ART, getriebe, type Art } from './bilder';
-import { antwort, bildVon, lagen, mitAchsen, notiz, rahmen, ring, tafel, uebersicht, vergleich, w, type Lage } from './erklaerung-bilder';
+import { antwort, bildVon, lagen, mitAchsen, rahmen, ring, tafel, uebersicht, vergleich, w, type Lage } from './erklaerung-bilder';
 import { wellFront, wellSchnitt } from './wellgetriebe';
 
 const LAGE: Record<Art, Lage> = { stirn: 'parallel', kegel: 'schneiden', schraube: 'kreuzen', schnecke: 'kreuzen' };
@@ -145,7 +145,7 @@ export const ARTEN_SCHRITTE: SchrittMap = {
       [`Nach einer Umdrehung hat der Eingriff alle ${p.zc} Lücken des Rings durchlaufen. Der Flexspline hat aber nur ${p.zf} Zähne. Es fehlen ihm ${eq(`${p.zc} − ${p.zf} = ${d}`)} Zähne.`, mitZeilen(f(90), [`z_CS − z_FS = ${p.zc} − ${p.zf} = ${d}`])],
       [`a) Pro Umdrehung verschiebt er sich also um ${d} Zähne. Für eine ganze Umdrehung sind ${p.zf} Zähne nötig: ${eq(`i = ${p.zf} : ${d} = ${fmt(i)}`)}.`, mitZeilen(f(0), [`i = ${p.zf} : ${d} = ${fmt(i)}`], { resultat: true })],
       [`b) Der Abtrieb ist um diesen Faktor langsamer: ${eq(`${v('n_2')} = ${p.n1} /min : ${fmt(i)} ${w(n2, 2)} /min`)}.`, mitZeilen(f(0), [`n_2 = n_1 : i = ${p.n1} : ${fmt(i)}`, `n_2 ${w(n2, 2)} /min`], { resultat: true })],
-      [`c) Der Flexspline hat <b>weniger</b> Zähne als der Ring. Er bleibt bei jeder Umdrehung zurück. Darum dreht der Abtrieb ${antwort('g10', p, 2)}.`, notiz(dazu(f(45), (s) => drehsinn(s, 320, 165, 160, false, 0, 50)), [496, 172, 'Flexspline', { fill: C.V }])],
+      [`c) Der Flexspline hat <b>weniger</b> Zähne als der Ring. Er bleibt bei jeder Umdrehung zurück. Darum dreht der Abtrieb ${antwort('g10', p, 2)}.`, mitZeilen(dazu(f(45), (s) => drehsinn(s, 320, 165, 158, false, 0, 50)), ['Pfeil aussen: So dreht der Flexspline.'])],
       [`Kontrolle: In einer Minute macht der Wave Generator ${p.n1} Umdrehungen zu je ${d} Zähnen. Das sind ${p.n1 * d} Zähne. Geteilt durch ${p.zf} gibt das ${fmt(n2, 2)} Umdrehungen.`, mitZeilen(f(90), [`${p.n1} · ${d} = ${p.n1 * d} Zähne`, `${p.n1 * d} : ${p.zf} ${w(n2, 2)}`])],
     ], {
       lesen: ['Blau: Circular Spline, starrer Ring mit Innenverzahnung, fest.', 'Rot: Flexspline, dünnwandig und elastisch, mit Aussenverzahnung.', 'Grün: Wave Generator mit dünnem Kugellager, sitzt auf der Antriebswelle.', 'Orange Kreise: Zahneingriff.'],
