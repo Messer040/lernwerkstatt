@@ -83,8 +83,9 @@ export function pflichtenheft(frage?: number): S {
     T(s, tx + (anker === 'end' ? 30 : anker === 'start' ? -30 : 0), ty, i === frage ? '?' : PH_PUNKTE[i], { 'text-anchor': anker, 'font-weight': 700, 'font-size': 20, fill: i === frage ? C.V : C.INK });
   }
   R(s, cx - 95, cy - 55, 190, 110, { fill: '#dbe7f5', rx: 4 });
-  L(s, cx, cy - 55, cx, cy + 55, { stroke: C.STAHLRAND });
-  const titel = { ...mitte, 'font-size': 22, 'font-weight': 700, fill: C.L, 'paint-order': 'stroke', stroke: '#dbe7f5', 'stroke-width': 8, 'stroke-linejoin': 'round' }; // Falz hinter dem Titel unterbrochen
+  L(s, cx, cy - 55, cx, cy - 30, { stroke: C.STAHLRAND }); // Falz über und unter dem Titel, dazwischen frei
+  L(s, cx, cy + 27, cx, cy + 55, { stroke: C.STAHLRAND });
+  const titel = { ...mitte, 'font-size': 22, 'font-weight': 700, fill: C.L };
   T(s, cx, cy - 8, 'Pflicht-', titel);
   T(s, cx, cy + 20, 'heft', titel);
   return s;
