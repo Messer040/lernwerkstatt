@@ -39,7 +39,7 @@ export const MOMENT: SchrittMap = {
       [`a) Leistung in Watt einsetzen: ${fmt(p.P)} kW = ${fmt(W)} W. ${eq(`${M1} = ${fmt(W)} W : ${fmt(w)} 1/s ${gl(W / zeig(w), Mm)} ${m(nm(Mm))}`)}`, mitZeilen(wHell(b('M_2 = ?'), 0), [`M_1 = ${fmt(W)} : ${fmt(w)} ${gl(W / zeig(w), Mm)} ${nm(Mm)}`], { resultat: true })],
       [`Das Radpaar: ${eq(`i = ${p.z2} : ${p.z1} = ${fmt(i)}`)}. Die Drehzahl sinkt, das Moment steigt um diesen Faktor.`, mitZeilen(zHell(b('M_2 = ?'), 1, 2), [`i = ${p.z2} : ${p.z1} = ${fmt(i)}`])],
       [`b) ${eq(`${m('M_2')} = ${fmt(Mm)} Nm · ${fmt(i)} · ${fmt(p.eta)} ${gl(roh, M2)} ${m(nm(M2))}`)}. η macht das Resultat etwas kleiner.`, mitZeilen(wHell(b(`M_2 = ${nm(M2)}`), 1), [`M_2 = ${fmt(Mm)} · ${fmt(i)} · ${fmt(p.eta)} ${gl(roh, M2)} ${nm(M2)}`], { resultat: true })],
-      [`Kontrolle über die Leistung am Rad: ω_2 = ${fmt(w)} : ${fmt(i)} = ${fmt(w / i)} 1/s. P_2 = ${fmt(M2)} · ${fmt(w / i)} ≈ ${fmt((zeig(M2) * zeig(w / i)) / 1000)} kW. Das ist ${fmt(p.P)} kW · ${fmt(p.eta)} = ${fmt(p.P * p.eta)} kW. Passt.`, balken('Leistung', [['Motor', p.P, `${fmt(p.P)} kW`, C.V], ['am Rad', p.P * p.eta, `${fmt(p.P * p.eta)} kW`, C.V]])],
+      [`Kontrolle über die Leistung am Rad: ω_2 = ${fmt(w)} : ${fmt(i)} ${gl(zeig(w) / zeig(i), w / i)} ${fmt(w / i)} 1/s. P_2 = ${fmt(M2)} · ${fmt(w / i)} ≈ ${fmt((zeig(M2) * zeig(w / i)) / 1000)} kW. Das ist ${fmt(p.P)} kW · ${fmt(p.eta)} = ${fmt(p.P * p.eta)} kW. Passt.`, balken('Leistung', [['Motor', p.P, `${fmt(p.P)} kW`, C.V], ['am Rad', p.P * p.eta, `${fmt(p.P * p.eta)} kW`, C.V]])],
     ]);
   },
 
@@ -49,10 +49,10 @@ export const MOMENT: SchrittMap = {
     return E([
       [gegGes(`${m(`M_ab = ${p.M2} Nm`)}, i_1 = ${fmt(p.i1)}, i_2 = ${fmt(p.i2)}, η = ${fmt(p.eta)} pro Stufe`, `Motormoment ${M1}`), b('M_1 = ?')],
       ['Du kennst das Ende und suchst den Anfang. Überlege darum zuerst vorwärts: Jede Stufe macht das Moment grösser, die Reibung nimmt etwas weg.', wHell(b('M_1 = ?'), 2)],
-      [`Die Übersetzungen malnehmen: ${eq(`i_ges = ${fmt(p.i1)} · ${fmt(p.i2)} = ${fmt(ig)}`)}`, mitZeilen(zHell(b('M_1 = ?'), 2, 4), [`i_ges = ${fmt(p.i1)} · ${fmt(p.i2)} = ${fmt(ig)}`])],
+      [`Die Übersetzungen malnehmen: ${eq(`i_ges = ${fmt(p.i1)} · ${fmt(p.i2)} = ${fmt(ig, 3)}`)}`, mitZeilen(zHell(b('M_1 = ?'), 2, 4), [`i_ges = ${fmt(p.i1)} · ${fmt(p.i2)} = ${fmt(ig, 3)}`])],
       [`Die Verluste auch: Stufe 2 bekommt nur noch, was Stufe 1 durchlässt. ${eq(`η_ges = ${fmt(p.eta)} · ${fmt(p.eta)} = ${fmt(eg, 4)}`)}`, mitZeilen(zHell(b('M_1 = ?'), 1, 2, 3, 4), [`η_ges = ${fmt(p.eta)} · ${fmt(p.eta)} = ${fmt(eg, 4)}`])],
-      [`Umstellen: Vorwärts wird mit i_ges und η_ges malgenommen. Rückwärts teilst du durch beide. ${eq(`${M1} = ${p.M2} Nm : (${fmt(ig)} · ${fmt(eg, 4)}) = ${m(nm(X))}`)}`, mitZeilen(wHell(b(`M_1 = ${nm(X)}`), 0), [`M_1 = ${p.M2} : (${fmt(ig)} · ${fmt(eg, 4)}) = ${nm(X)}`], { resultat: true })],
-      [`Ohne Verluste reichten ${p.M2} : ${fmt(ig)} = ${nm(o)}. Der Motor muss etwas mehr geben, weil er die Reibung mitbezahlt. Kommt bei dir weniger heraus, hast du mit η malgenommen.`, balken('Motormoment', [['ohne Verluste', o, nm(o), C.M], ['mit Verlusten', X, nm(X), C.M]], 1)],
+      [`Umstellen: Vorwärts wird mit i_ges und η_ges malgenommen. Rückwärts teilst du durch beide. ${eq(`${M1} = ${p.M2} Nm : (${fmt(ig, 3)} · ${fmt(eg, 4)}) = ${m(nm(X))}`)}`, mitZeilen(wHell(b(`M_1 = ${nm(X)}`), 0), [`M_1 = ${p.M2} : (${fmt(ig, 3)} · ${fmt(eg, 4)}) = ${nm(X)}`], { resultat: true })],
+      [`Ohne Verluste reichten ${p.M2} : ${fmt(ig, 3)} = ${nm(o)}. Der Motor muss etwas mehr geben, weil er die Reibung mitbezahlt. Kommt bei dir weniger heraus, hast du mit η malgenommen.`, balken('Motormoment', [['ohne Verluste', o, nm(o), C.M], ['mit Verlusten', X, nm(X), C.M]], 1)],
       [`Kontrolle vorwärts: Nach Stufe 1 sind es ${fmt(X)} · ${fmt(p.i1)} · ${fmt(p.eta)} = ${nm(zeig(X) * p.i1 * p.eta)}. Nach Stufe 2: ${fmt(zeig(X) * p.i1 * p.eta)} · ${fmt(p.i2)} · ${fmt(p.eta)} = ${nm(zeig(zeig(X) * p.i1 * p.eta) * p.i2 * p.eta)}. Verlangt sind ${p.M2} Nm (Rest ist Rundung).`, balken('Drehmoment von Welle zu Welle', [['Motor', X, nm(X), C.M], ['Zwischenwelle', Mz, nm(Mz), C.M], ['Abtrieb', p.M2, `${p.M2} Nm`, C.M]])],
     ]);
   },

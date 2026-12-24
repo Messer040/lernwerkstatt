@@ -20,7 +20,7 @@ export const EINSTUFIG: SchrittMap = {
       [`Beobachte <b>eine</b> Umdrehung des Ritzels. Seine ${p.z1} Zähne schieben am grossen Rad auch genau ${p.z1} Zähne weiter. Das grosse Rad hat aber ${p.z2}. Es dreht darum nur um den gelben Teil.`, sektor(b('n_2 = ?'), { i: 0, grad: 360, cw: true }, { i: 1, grad: 360 / i, cw: false })],
       [`a) i sagt, wie viele Umdrehungen das Ritzel für eine Umdrehung des Rades braucht: ${eq(`i = ${p.z2} : ${p.z1} = <b>${fmt(i)}</b>`)}`, mitZeilen(b('n_2 = ?'), [`i = ${p.z2} : ${p.z1} = ${fmt(i)}`], { resultat: true })],
       [`b) Durch i teilen heisst: mal z_1 und durch z_2. So rechnest du mit ganzen Zahlen und nicht mit dem gerundeten i. ${eq(`${N2} = ${rpm(p.n1)} · ${p.z1} : ${p.z2} = ${v(rpm(n2))}`)}`, mitZeilen(b(`n_2 = ${rpm(n2)}`), [`n_2 = ${fmt(p.n1)} · ${p.z1} : ${p.z2} = ${rpm(n2)}`], { resultat: true })],
-      [`Kontrolle: Pro Minute laufen am Ritzel ${fmt(p.n1)} · ${p.z1} = ${fmt(p.n1 * p.z1)} Zähne durch den Eingriff. Am Rad sind es ${fmt(n2)} · ${p.z2} ${gl(zeig(n2) * p.z2, p.n1 * p.z1)} ${fmt(zeig(n2) * p.z2)}. Das passt zusammen (kleine Abweichung = Rundung).`, eingriff(b(`n_2 = ${rpm(n2)}`), 0, true, '')],
+      [`Kontrolle: Pro Minute laufen am Ritzel ${fmt(p.n1)} · ${p.z1} = ${fmt(p.n1 * p.z1)} Zähne durch den Eingriff. Am Rad sind es ${fmt(n2)} · ${p.z2} = ${fmt(zeig(n2) * p.z2)}. Das passt zusammen (kleine Abweichung = Rundung).`, eingriff(b(`n_2 = ${rpm(n2)}`), 0, true, '')],
     ]);
   },
 
@@ -44,7 +44,7 @@ export const EINSTUFIG: SchrittMap = {
       [`Die Übersetzung steckt schon in den Drehzahlen: ${eq(`i = ${N1} : ${N2} = ${fmt(p.n1)} : ${fmt(p.n2)} ${gl(p.n1 / zeig(p.n2), p.i, 3)} ${fmt(p.i)}`)}`, mitZeilen(b('z_2 = ?'), [`i = ${fmt(p.n1)} : ${fmt(p.n2)} ${gl(p.n1 / zeig(p.n2), p.i, 3)} ${fmt(p.i)}`], { resultat: true })],
       [`Dasselbe i gilt für die Zähne: i = z_2 : z_1. Auf beiden Seiten mal z_1 gibt ${eq('z_2 = i · z_1')}. Das gesuchte Rad ist gelb.`, radHell(b('z_2 = i · z_1'), 1)],
       [`Einsetzen: ${eq(`z_2 = ${fmt(p.i)} · ${p.z1} = <b>${fmt(z2)}</b>`)} Zähne. Eine Zähnezahl muss immer ganz sein.`, mitZeilen(b(`z_2 = ${fmt(z2)}`), [`z_2 = ${fmt(p.i)} · ${p.z1} = ${fmt(z2)}`], { resultat: true })],
-      [`Kontrolle mit den Zähnen pro Minute: ${fmt(p.n1)} · ${p.z1} = ${fmt(p.n1 * p.z1)}. Am Rad ${fmt(p.n2)} · ${fmt(z2)} ${gl(zeig(p.n2) * z2, p.n1 * p.z1)} ${fmt(zeig(p.n2) * z2)}. Beide Räder passen zusammen.`, eingriff(b(`z_2 = ${fmt(z2)}`), 0, false, '')],
+      [`Kontrolle mit den Zähnen pro Minute: ${fmt(p.n1)} · ${p.z1} = ${fmt(p.n1 * p.z1)}. Am Rad ${fmt(p.n2)} · ${fmt(z2)} = ${fmt(zeig(p.n2) * z2)}. Beide Räder passen zusammen.`, eingriff(b(`z_2 = ${fmt(z2)}`), 0, false, '')],
     ]);
   },
 
@@ -56,7 +56,7 @@ export const EINSTUFIG: SchrittMap = {
       ['Die Teilkreise rollen aufeinander ab, ohne zu rutschen. Am Berührpunkt haben beide Räder darum dieselbe Geschwindigkeit v. Du darfst sie an dem Rad rechnen, von dem du n kennst: Rad 1.', eingriff(b(), 0, true)],
       [`Zuerst der Teilkreis von Rad 1: ${eq(`${l('d_1')} = m · z_1 = ${fmt(p.m)} mm · ${p.z1} = ${l(fmt(d1) + ' mm')}`)} = ${fmt(d1 / 1000, 4)} m. In Metern, weil v in m/s gefragt ist.`, mitZeilen(radHell(b(`d_1 = ${fmt(d1)} mm`), 0), [`d_1 = ${fmt(p.m)} mm · ${p.z1} = ${fmt(d1)} mm`], { resultat: true })],
       [`Pro Umdrehung legt ein Zahn den Umfang π · d_1 zurück, pro Minute ${fmt(p.n1)} davon: ${eq(`π · ${fmt(d1 / 1000, 4)} m · ${rpm(p.n1)} = ${fmt(vv)} m/min`)}`, mitZeilen(eingriff(b(`d_1 = ${fmt(d1)} mm`), 0, true), [`π · ${fmt(d1 / 1000, 4)} m · ${rpm(p.n1)} = ${fmt(vv)} m/min`])],
-      [`a) Eine Minute hat 60 Sekunden, also durch 60: ${eq(`${v('v')} = ${fmt(vv)} m/min : 60 = ${v(fmt(vv / 60) + ' m/s')}`)}`, mitZeilen(eingriff(b(`d_1 = ${fmt(d1)} mm`), 0, true), [`v = ${fmt(vv)} : 60 = ${fmt(vv / 60)} m/s`], { resultat: true })],
+      [`a) Eine Minute hat 60 Sekunden, also durch 60: ${eq(`${v('v')} = ${fmt(vv)} m/min : 60 ${gl(zeig(vv) / 60, vv / 60)} ${v(fmt(vv / 60) + ' m/s')}`)}`, mitZeilen(eingriff(b(`d_1 = ${fmt(d1)} mm`), 0, true), [`v = ${fmt(vv)} : 60 ${gl(zeig(vv) / 60, vv / 60)} ${fmt(vv / 60)} m/s`], { resultat: true })],
       [`b) Die Drehzahl ist nicht gleich: ${eq(`${N2} = ${N1} · z_1 : z_2 = ${fmt(p.n1)} · ${p.z1} : ${p.z2} = ${v(rpm(n2))}`)}`, mitZeilen(b(`d_1 = ${fmt(d1)} mm`, `n_2 = ${rpm(n2)}`), [`n_2 = ${fmt(p.n1)} · ${p.z1} : ${p.z2} = ${rpm(n2)}`], { resultat: true })],
       [`Kontrolle am anderen Rad: d_2 = ${fmt(p.m)} · ${p.z2} = ${fmt(d2)} mm. ${eq(`π · ${fmt(d2 / 1000, 4)} m · ${rpm(n2)} : 60 = ${v(fmt(v2) + ' m/s')}`)}. Rad 2 ist grösser, dreht aber langsamer. v bleibt gleich (bis auf die Rundung).`, eingriff(b(`d_1 = ${fmt(d1)} mm`, rpm(n2), `d_2 = ${fmt(d2)} mm`), 0, true)],
     ]);
@@ -144,7 +144,7 @@ export const EINSTUFIG: SchrittMap = {
       [`In i stecken zwei Verhältnisse. Die «1» steht einmal oben und einmal unten: ${eq(`i = ${N1} : ${N2} = z_2 : z_1`)}. In beiden steht das Gesuchte unten. Also tauschst du es mit i.`, mitZeilen(b, ['n_2 = n_1 : i', 'z_1 = z_2 : i'])],
       [`a) ${eq(`${N2} = ${fmt(p.n1)} : ${i} = ${v(rpm(n2))}`)}. ${sch ? 'Teilen durch eine Zahl unter 1 macht grösser.' : 'Teilen durch eine Zahl über 1 macht kleiner.'}`, mitZeilen(bz('z_1 = ?', `n_2 = ${rpm(n2)}`), [`n_2 = ${fmt(p.n1)} : ${i} ${gl(p.n1 / zeig(p.i, 3), n2)} ${rpm(n2)}`], { resultat: true })],
       [`b) ${eq(`z_1 = ${p.z2} : ${i} ${gl(p.z2 / zeig(p.i, 3), z1, 2)} <b>${z1}</b>`)} Zähne.`, mitZeilen(bz(`z_1 = ${z1}`, `n_2 = ${rpm(n2)}`), [`z_1 = ${p.z2} : ${i} ${gl(p.z2 / zeig(p.i, 3), z1, 2)} ${z1}`], { resultat: true })],
-      [`Kontrolle mit der Antriebsformel: ${eq(`${N1} · z_1 = ${p.n1} · ${z1} = ${fmt(p.n1 * z1)}`)} und ${eq(`${N2} · z_2 = ${fmt(n2)} · ${p.z2} ${gl(zeig(n2) * p.z2, p.n1 * z1)} ${fmt(zeig(n2) * p.z2)}`)}. Das sind die Zähne pro Minute am Eingriff.`, eingriff(bz(`z_1 = ${z1}`, `n_2 = ${rpm(n2)}`), 0, true, '')],
+      [`Kontrolle mit der Antriebsformel: ${eq(`${N1} · z_1 = ${p.n1} · ${z1} = ${fmt(p.n1 * z1)}`)} und ${eq(`${N2} · z_2 = ${fmt(n2)} · ${p.z2} = ${fmt(zeig(n2) * p.z2)}`)}. Das sind die Zähne pro Minute am Eingriff.`, eingriff(bz(`z_1 = ${z1}`, `n_2 = ${rpm(n2)}`), 0, true, '')],
     ]);
   },
 };

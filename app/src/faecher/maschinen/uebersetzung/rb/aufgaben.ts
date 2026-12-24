@@ -82,7 +82,7 @@ const LISTE: Task[] = [
         `a) ${eq(l('d') + ' = m · z = ' + fmt(p.m) + ' mm · ' + p.z + ' = ' + mm(d))}`,
         `b) ${eq(l('p') + ' = π · m = π · ' + fmt(p.m) + ' mm = ' + mm(pp))}`,
         `c) ${eq(l('s') + ' = ' + p.z + ' · ' + fmt(pp, 2) + ' mm · ' + p.al + '° : 360° = ' + mm(zsWeg(p.z, p.m, p.al)))}`,
-        `d) ${eq(v('v_f') + ' = π · ' + fmt(d) + ' mm · ' + p.n + ' /min = ' + v(fmt(zsVf(p.z, p.m, p.n), 1) + ' mm/min'))} ≈ ${fmt(zsVf(p.z, p.m, p.n) / 1000, 2)} m/min`,
+        `d) ${eq(v('v_f') + ' = π · ' + fmt(d, 1) + ' mm · ' + p.n + ' /min = ' + v(fmt(zsVf(p.z, p.m, p.n), 1) + ' mm/min'))} ≈ ${fmt(zsVf(p.z, p.m, p.n) / 1000, 2)} m/min`,
       ];
     },
   }),
@@ -91,7 +91,7 @@ const LISTE: Task[] = [
     id: 'u44', karte: 'andere', stufe: 3, familie: 'umgekehrt', src: RB('178, Aufgabe 4'),
     title: 'Bohrspindel: vom Vorschub zum Drehwinkel',
     gen: buch({ vf: 162, z: 18, m: 4, t: 0.6 }, () => ({ vf: pick([90, 120, 150, 162, 180, 240]), z: pick([14, 16, 18, 20, 24]), m: pick([2, 2.5, 3, 4]), t: pick([0.4, 0.5, 0.6, 0.8]) })),
-    draw: (p) => B.zahnstange({ z: p.z, al: Math.min(300, ((p.vf * p.t) / (PI * p.m * p.z)) * 360), m: `m = ${fmt(p.m)} mm`, s: 's = ?', al_t: 'α = ?', vf: `v_f = ${p.vf} mm/min` }),
+    draw: (p) => B.zahnstange({ z: p.z, al: ((p.vf * p.t) / (PI * p.m * p.z)) * 360, m: `m = ${fmt(p.m)} mm`, s: 's = ?', al_t: 'α = ?', vf: `v_f = ${p.vf} mm/min` }),
     text: (p) => `Die Pinole einer Bohrspindel (Zahnstange) soll mit ${v('v_f = ' + p.vf + ' mm/min')} vorschieben. Das Antriebsritzel hat z = ${p.z} Zähne und ${l('m = ' + mm(p.m, 1))}. Berechne a) den Teilkreisdurchmesser d, b) die Drehzahl n des Ritzels, c) den Vorschubweg s in ${fmt(p.t)} min, d) den Drehwinkel α des Ritzels für diesen Weg.`,
     asks: (p) => {
       const d = p.m * p.z, s = p.vf * p.t;

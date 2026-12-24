@@ -138,20 +138,20 @@ export function schmierkeil(o: { druck?: boolean } = {}): S {
   const H = ref(s, 'hat');
   poly(s, [[60, 190], [580, 190], [580, 230], [60, 230]], H, '#555');
   // Gleitschuh leicht schräg: Spalt links gross, rechts klein
-  poly(s, [[180, 120], [460, 120], [460, 176], [180, 150]], C.STAHL);
+  poly(s, [[180, 98], [460, 98], [460, 176], [180, 150]], C.STAHL);
   poly(s, [[180, 150], [460, 176], [460, 190], [180, 190]], '#f6dc8a', '#b08a10');
-  notiz(s, 300, 140, 'Gleitschuh (steht)', { fill: C.INK });
+  notiz(s, 335, 130, 'Gleitschuh (steht)', { fill: C.INK });
   notiz(s, 320, 258, 'Bahn bewegt sich', { fill: C.INK });
   geschw(s, 90, 210, 170, 210, 'v', 176, 215);
   txt(s, 500, 186, 'Ölkeil', { fill: '#8a6a00', 'font-size': 15 });
   if (o.druck) {
     const pts: string[] = [];
     for (let i = 0; i <= 40; i++) {
-      const t = i / 40, x = 180 + t * 280, p = Math.sin(Math.PI * Math.pow(t, 1.4)) * 70;
-      pts.push(`${x.toFixed(1)},${(120 - p).toFixed(1)}`);
+      const t = i / 40, x = 180 + t * 280, p = Math.sin(Math.PI * Math.pow(t, 1.4)) * 50;
+      pts.push(`${x.toFixed(1)},${(98 - p).toFixed(1)}`);
     }
     s.append(el('polyline', { points: pts.join(' '), fill: 'none', stroke: C.F, 'stroke-width': 2, 'stroke-dasharray': '6 3' }));
-    kraft(s, 342, 114, 342, 26, 'F (trägt)', 354, 36);
+    kraft(s, 342, 92, 342, 26, 'F (trägt)', 354, 36);
   }
   return gross(s);
 }
