@@ -102,7 +102,7 @@ export const SCHRITTE: SchrittMap = {
     ['–SF3 gedrückt: Beide Relais fallen ab, die Leuchte brennt wieder.', Z(PL.frei, [t('–SF1'), t('–SF2'), d('–SF3')])],
   ]),
   rs10: () => E([
-    ['Gesucht sind zwei Sperrkontakte. Sie liegen direkt vor den Spulen.', rahmen(plan(PL.tor), [36, 256, 120, 80], [226, 256, 120, 80])],
+    ['Gesucht sind zwei Sperrkontakte. Sie liegen direkt vor den Spulen.', rahmen(plan(PL.tor), [36, 248, 128, 90], [226, 248, 128, 90])],
     ['In Ruhe sind beide Öffner geschlossen. Jedes Schütz könnte anziehen.', Z(PL.tor)],
     ['–SF2 getippt: –QA1 zieht an. Sein Öffner vor der Spule –QA2 ist jetzt offen.', Z(PL.tor, [t('–SF2')])],
     ['–SF3 dazu gedrückt: Der Strom kommt nur bis zum offenen Kontakt. –QA2 bleibt abgefallen.', Z(PL.tor, [t('–SF2'), d('–SF3')])],
@@ -116,7 +116,7 @@ export const SCHRITTE: SchrittMap = {
     ]);
   },
   rs12: () => E([
-    ['Der EIN-Taster führt direkt zur Spule. Der Öffner des anderen Relais liegt im Haltepfad.', rahmen(plan(PL.umschalten), [128, 152, 116, 186], [322, 152, 116, 186])],
+    ['Der EIN-Taster führt direkt zur Spule. Der Öffner des anderen Relais liegt im Haltepfad.', rahmen(plan(PL.umschalten), [128, 152, 113, 186], [322, 152, 113, 186])],
     ['–SF2 getippt: –KF1 hält sich über 13–14 und den Öffner von –KF2.', Z(PL.umschalten, [t('–SF2')])],
     ['–SF3 getippt: –KF2 zieht an, sein Öffner reisst die Selbsthaltung von –KF1 ab.', Z(PL.umschalten, [t('–SF2'), t('–SF3')])],
     ['Zurück geht es genauso: –SF2 getippt, –KF1 löst –KF2 ab.', Z(PL.umschalten, [t('–SF2'), t('–SF3'), d('–SF2')])],
@@ -129,7 +129,7 @@ export const SCHRITTE: SchrittMap = {
     ['Mit der Verriegelung liegt der Öffner vor der Spule. Das zweite Schütz bleibt gesperrt.', Z(PL.tor, [t('–SF2'), d('–SF3')])],
   ]),
   rs14: () => E([
-    ['Schau die Namen der zwei Öffner vor den Spulen an. Vor –KF1 liegt ein Kontakt von –KF1 selbst.', rahmen(plan(PL.verriegelt(true)), [36, 256, 120, 80], [226, 256, 120, 80])],
+    ['Schau die Namen der zwei Öffner vor den Spulen an. Vor –KF1 liegt ein Kontakt von –KF1 selbst.', rahmen(plan(PL.verriegelt(true)), [36, 248, 128, 90], [226, 248, 128, 90])],
     ['Drückst du –SF2, zieht –KF1 an. Damit öffnet es den eigenen Kontakt.', hebe(plan(PL.verriegelt(true)), '–KF1')],
     ['Die Spule verliert den Strom, –KF1 fällt ab, der Kontakt schliesst. Alles beginnt von vorn: Es rattert.', plan(PL.verriegelt(true))],
     ['Richtig ist der Öffner des anderen Relais. Er bewegt sich nicht, wenn –KF1 anzieht.', Z(PL.verriegelt(), [t('–SF2')])],
@@ -162,7 +162,7 @@ export const SCHRITTE: SchrittMap = {
     [`Nach ${p.t} s fällt das Relais ab. Beide Leuchten gehen aus.`, Z(PL.treppenlicht, [t('–SF2')])],
   ]),
   rs18: (p: { t: number }) => E([
-    ['–KF1 speichert den kurzen Druck. –KF2 soll diese Selbsthaltung nach der Zeit löschen.', rahmen(plan(PL.zeitlicht), [56, 256, 124, 80])],
+    ['–KF1 speichert den kurzen Druck. –KF2 soll diese Selbsthaltung nach der Zeit löschen.', rahmen(plan(PL.zeitlicht), [56, 256, 138, 80])],
     ['Kurz getippt: –KF1 hält sich, das Licht brennt. Gleichzeitig zählt –KF2.', Z(PL.zeitlicht, [t('–SF1')], undefined, true)],
     [`Nach ${p.t} s öffnet 15–16. –KF1 fällt ab, die Selbsthaltung ist weg, das Licht ist aus.`, Z(PL.zeitlicht, [t('–SF1')])],
     ['Klemmt der Taster, bleibt –KF2 angezogen. 15–16 bleibt offen, das Licht bleibt aus.', Z(PL.zeitlicht, [d('–SF1')])],
@@ -185,7 +185,7 @@ export const SCHRITTE: SchrittMap = {
   ]),
   rs21: () => E([
     ['Das Schütz schaltet den Motor. Im Steuerstromkreis entscheidest du, wann es Strom bekommt.', () => hauptkreis({ zeige: 'QA1' })],
-    ['Abschalten: 95–96 und –SF1 sind Öffner in Reihe. Jeder allein stoppt.', rahmen(plan(PL.direktanlauf()), [92, 66, 120, 172])],
+    ['Abschalten: 95–96 und –SF1 sind Öffner in Reihe. Jeder allein stoppt.', rahmen(plan(PL.direktanlauf()), [92, 66, 134, 172])],
     ['EIN kurz gedrückt: –QA1 zieht an und hält sich über 13–14. –PF1 meldet «läuft».', Z(PL.direktanlauf(), [t('–SF2')])],
     ['Überlast: 95–96 öffnet, –QA1 fällt ab. Motor und Leuchte sind aus.', Z(PL.direktanlauf(), [t('–SF2'), d('–FC2')])],
     ['Motorschutz zurückgestellt: 95–96 ist wieder zu, aber die Selbsthaltung ist weg. Der Motor bleibt stehen.', Z(PL.direktanlauf(), [t('–SF2'), d('–FC2'), { los: ['–FC2'] }], 'Zurückgestellt: Der Motor wartet auf EIN')],

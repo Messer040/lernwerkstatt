@@ -41,7 +41,7 @@ export const LEHRGANG: SchrittMap = {
         `${'abc'[i]}) ${100 * XS[i]} %: R2 = ${kO(q.R2)}, R1 = ${kO(q.R1)}. Mit RL parallel: R2L = ${fmt(q.R2L, 3)} kΩ. ${l('U2')} = ${V(p.U)} · ${fmt(q.R2L, 3)} : ${fmt(q.R1 + q.R2L, 3)} = ${l(V(q.U, 2))}.`,
         mitZeilen(b(i), [`R2L = ${fmt(q.R2, 2)} · ${fmt(p.RL)} : ${fmt(q.R2 + p.RL, 2)} = ${fmt(q.R2L, 3)} kΩ`, `U2 = ${V(p.U)} · ${fmt(q.R2L, 3)} : ${fmt(q.R1 + q.R2L, 3)} = ${V(q.U, 2)}`], { resultat: true })]),
       ['Trage die drei Werte in die Tabelle ein. Jeder ist kleiner als ohne Last. Das ist eine gute erste Kontrolle.', t(3)],
-      [`d) Abweichungen: ${x.map((q) => V(q.leer - q.U, 2)).join(', ')}. Am grössten ist sie bei 75 %. An den Enden ist sie 0 V, weil dort kein Teiler wirkt.`, mitZeilen(t(3), [x.map((q, i) => `${100 * XS[i]} %: ${V(q.leer - q.U, 2)}`).join('   ')])],
+      [`d) Abweichungen: ${x.map((q) => V(q.leer - q.U, 2)).join(', ')}. Am grössten ist sie bei 75 %. An den Enden ist sie 0 V, weil dort kein Teiler wirkt.`, mitZeilen(t(3), [x.map((q, i) => `${100 * XS[i]} %: ${V(q.leer - q.U, 2)}`).join('; ')])],
     ], { falle: 'Oben das ganze R einsetzen. Oben liegt nur R · (1 − X).' });
   },
   al17: (p: Al17) => {

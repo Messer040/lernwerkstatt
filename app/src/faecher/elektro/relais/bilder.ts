@@ -139,11 +139,12 @@ export function selbsthaltung(o: SH = {}) {
   kontakt(s, XR, 190, 245, 'schliesser', !!o.k1, { name: 'K1', an: r });
   line(s, XR, 245, XR, 260, w(r));
   s.append(el('rect', { x: XR - 15, y: 260, width: 30, height: 56, fill: '#fff', stroke: r ? C.M : C.INK, 'stroke-width': r ? 2.6 : 1.6 }));
-  txt(s, XR + 26, 284, 'Rv', { ...fett, 'font-size': 18 });
-  if (o.Rv) txt(s, XR + 26, 305, o.Rv, { 'font-size': 16, fill: C.L, ...fett });
+  txt(s, XR + 28, 284, 'Rv', { ...fett, 'font-size': 18 });
+  if (o.Rv) txt(s, XR + 28, 305, o.Rv, { 'font-size': 16, fill: C.L, ...fett });
   if (o.Urv) {
-    line(s, XR - 26, 262, XR - 26, 314, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
-    txt(s, XR - 34, 294, o.Urv, { 'text-anchor': 'end', fill: C.F, ...fett, 'font-size': 16 });
+    const q = o.hervor === 'Rv' ? 10 : 0; // Platz für den Rahmen
+    line(s, XR - 26 - q, 262, XR - 26 - q, 314, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
+    txt(s, XR - 34 - q, 294, o.Urv, { 'text-anchor': 'end', fill: C.F, ...fett, 'font-size': 16 });
   }
   line(s, XR, 316, XR, 335, w(r));
   // Knoten B
@@ -154,14 +155,15 @@ export function selbsthaltung(o: SH = {}) {
   // Spule K1
   line(s, X, 335, X, 355, w(fl));
   s.append(el('rect', { x: X - 32, y: 355, width: 64, height: 36, fill: o.k1 || fl ? '#fde7d6' : '#d7dbe2', stroke: fl ? C.M : C.INK, 'stroke-width': fl ? 2.6 : 1.6 }));
-  txt(s, X - 42, 378, 'K1', { 'text-anchor': 'end', ...fett, 'font-size': 18 });
-  txt(s, X + 4, 368, 'A1', { 'font-size': 16, fill: C.GRAU });
-  txt(s, X + 4, 388, 'A2', { 'font-size': 16, fill: C.GRAU });
+  txt(s, X - 48, 378, 'K1', { 'text-anchor': 'end', ...fett, 'font-size': 18 });
+  txt(s, X + 4, 370, 'A1', { 'font-size': 16, fill: C.GRAU });
+  txt(s, X + 4, 387, 'A2', { 'font-size': 16, fill: C.GRAU });
   line(s, X, 391, X, YB, w(fl));
   s.append(el('circle', { cx: X, cy: YB, r: 3.5, fill: C.INK }));
   if (o.Usp) {
-    line(s, X + 44, 355, X + 44, 391, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
-    txt(s, X + 54, 380, o.Usp, { fill: C.F, ...fett, 'font-size': 17 });
+    const q = o.hervor === 'Spule' ? 10 : 0;
+    line(s, X + 44 + q, 355, X + 44 + q, 391, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
+    txt(s, X + 54 + q, 380, o.Usp, { fill: C.F, ...fett, 'font-size': 17 });
   }
   // Strom
   if (o.I) {
@@ -173,7 +175,7 @@ export function selbsthaltung(o: SH = {}) {
   if (o.hervor === 'S1') rahmen(s, X - 100, 80, 126, 70);
   if (o.hervor === 'S2') rahmen(s, XL - 100, 210, 126, 70);
   if (o.hervor === 'K1') rahmen(s, XR - 24, 186, 76, 64);
-  if (o.hervor === 'Rv') rahmen(s, XR - 22, 254, 44, 68);
+  if (o.hervor === 'Rv') rahmen(s, XR - 21, 254, 42, 68);
   if (o.hervor === 'Spule') rahmen(s, X - 40, 348, 80, 50);
 
   if (o.ergebnis) ergebnis(s, H - 20, o.ergebnis);

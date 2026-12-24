@@ -47,7 +47,7 @@ export const TB_TEIL: SchrittMap = {
     const ac = p.ac ? 0 : 1, xa = 50 + ac * 310, xd = 50 + (1 - ac) * 310;
     const nr = ac + 1, nd = 2 - ac;
     const hin = (s: SVGSVGElement) => { txt(s, xa + 50, 118, 'hin', { ...mitte, ...fett, 'font-size': 19, fill: C.V }); };
-    const zur = (s: SVGSVGElement) => { txt(s, xa + 150, 170, 'zurück', { ...mitte, ...fett, 'font-size': 19, fill: C.V }); };
+    const zur = (s: SVGSVGElement) => { txt(s, xa + 150, 164, 'zurück', { ...mitte, ...fett, 'font-size': 19, fill: C.V }); };
     const gleich = (s: SVGSVGElement) => { txt(s, xd + 100, 76, 'immer gleich', { ...mitte, ...fett, 'font-size': 19, fill: C.V }); };
     return EF([
       ['Lies zuerst die Achsen. Waagrecht läuft die Zeit t. Senkrecht steht der Strom I. Über der Achse ist er positiv, darunter negativ.', hebe(b, 'I', 't')],
@@ -197,7 +197,7 @@ export const TB_TEIL: SchrittMap = {
       ['a) Kurve A fällt. Heiss ist der Widerstand klein, das Bauteil leitet also heiss gut. Darum heisst es <b>Heissleiter</b>, kurz NTC.', hebe(b, 'A')],
       ['a) Kurve B steigt plötzlich steil. Kalt ist R klein, das Bauteil leitet kalt gut. Darum heisst es <b>Kaltleiter</b>, kurz PTC.', hebe(b, 'B')],
       ['a) Also: A ist ein Heissleiter (NTC), B ist ein Kaltleiter (PTC). Der Name sagt immer, wann es <b>gut leitet</b>. N = negativ, R sinkt. P = positiv, R steigt.', n],
-      ['b) In der Motorwicklung sitzt B. Wird sie zu heiss, kommst du in den steilen Teil. Der Widerstand <b>steigt stark, der Schutz schaltet ab</b>.', dazu(n, (s) => { line(s, 370, 260, 370, 152, { stroke: C.V, 'stroke-width': 2.4, 'stroke-dasharray': '7 4' }); txt(s, 360, 180, 'zu heiss', { 'text-anchor': 'end', fill: C.V, ...fett, 'font-size': 20 }); })],
+      ['b) In der Motorwicklung sitzt B. Wird sie zu heiss, kommst du in den steilen Teil. Der Widerstand <b>steigt stark, der Schutz schaltet ab</b>.', dazu(n, (s) => { line(s, 370, 260, 370, 152, { stroke: C.V, 'stroke-width': 2.4, 'stroke-dasharray': '7 4' }); txt(s, 380, 206, 'zu heiss', { fill: C.V, ...fett, 'font-size': 20 }); })],
       ['Falle: «Der Widerstand sinkt» gilt für den Heissleiter. Und bliebe R gleich, würde der Schutz gar nichts merken.', hebe(n, 'A: Heissleiter (NTC)')],
     ]);
   },

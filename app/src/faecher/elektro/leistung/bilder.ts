@@ -231,10 +231,12 @@ export function pegel(o: { a: number; uText: string; t1: string; t2: string }) {
   T(s, X0 - 10, Y(o.a) + 7, o.uText, { ...ende, ...fett(C.L) });
   [[p1, o.t1], [p2, o.t2]].forEach(([ph, n], i) => {
     const x = X(ph as number);
-    line(s, x, Y(o.a), x, Y0 + 8, { stroke: C.INK, 'stroke-width': 2, 'stroke-dasharray': '4 4' });
+    // t_2 eine Zeile tiefer und links der Hilfslinie: rechts läuft die Kurve durch den Text, daneben steht t_1
+    const yt = Y0 + (i ? 58 : 32);
+    line(s, x, Y(o.a), x, yt - 24 + (i ? 22 : 0), { stroke: C.INK, 'stroke-width': 2, 'stroke-dasharray': '4 4' });
     s.append(el('circle', { cx: x, cy: Y(o.a), r: 6, fill: C.R }));
-    const links = i === 0 && x - X0 > 50;
-    T(s, x + (links ? -6 : 6), Y0 + 32, n as string, { 'text-anchor': links ? 'end' : 'start', 'font-weight': 600 });
+    const links = i === 1 || x - X0 > 72;
+    T(s, x + (links ? -6 : 6), yt, n as string, { 'text-anchor': links ? 'end' : 'start', 'font-weight': 600 });
   });
   line(s, X(1), Y0 - 6, X(1), Y0 + 6, D); line(s, X(0.5), Y0 - 6, X(0.5), Y0 + 6, D);
   T(s, X(1) + 8, Y0 + 30, 'T');

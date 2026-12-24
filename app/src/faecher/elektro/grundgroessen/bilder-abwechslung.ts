@@ -82,7 +82,7 @@ export function rundspule(o: { b: string; d: string; h: string; d2: string; lack
   txt(s, 200, ym + ra + 36, o.h, { fill: C.L });
   if (o.dm) {
     const r = (ra + rw) / 2;
-    for (const k of [-1, 1]) mittellinie(s, k > 0 ? xb - 80 : xa + 60, ym + k * r, xb - 54, ym + k * r);
+    for (const k of [-1, 1]) mittellinie(s, k > 0 ? xb - 66 : xa + 60, ym + k * r, xb - 54, ym + k * r);
     line(s, 316, ym - r, 316, ym + r, { ...pf, stroke: C.R });
     s.append(el('rect', { x: 196, y: ym - ra - 24, width: 116, height: 19, fill: C.BLATT }));
     txt(s, 310, ym - ra - 9, o.dm, { ...ende, fill: C.R, ...fett });

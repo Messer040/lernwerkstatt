@@ -20,10 +20,11 @@ export function zeigergeraet(o: { t: number; bereich: string; klasse: string }) 
   for (let i = 0; i <= 50; i++) strich(256, i % 5 === 0 ? 272 : 264, i / 50, i % 5 === 0 ? 2 : 1);
   for (let i = 0; i <= 30; i++) strich(190, i % 5 === 0 ? 174 : 182, i / 30, i % 5 === 0 ? 2 : 1);
   for (let i = 0; i <= 100; i += 20) { const [x, y] = P(290, i / 100); T(s, x, y + 7, String(i), M); }
-  for (let i = 0; i <= 30; i += 5) { const [x, y] = P(156, i / 30); T(s, x, y + 7, String(i), { ...M, fill: C.L, 'font-weight': 600 }); }
   // Zeiger bis zur äusseren Skala
   const a = P(48, o.t), b = P(262, o.t);
   line(s, a[0], a[1], b[0], b[1], { stroke: C.F, 'stroke-width': 3 });
+  // innere Zahlen über dem Zeiger, mit weissem Rand: Der Zeiger läuft je nach Ausschlag durch eine Zahl
+  for (let i = 0; i <= 30; i += 5) { const [x, y] = P(156, i / 30); T(s, x, y + 7, String(i), { ...M, fill: C.L, 'font-weight': 600, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 6 }); }
   T(s, 52, 304, `Kl. ${o.klasse}`, { 'font-weight': 600 });
   s.append(el('rect', { x: 190, y: 334, width: 260, height: 50, rx: 8, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
   T(s, 320, 367, `Bereich: ${o.bereich}`, { ...M, 'font-weight': 600 });

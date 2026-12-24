@@ -61,8 +61,8 @@ export function ringe(farben: string[], o: { stufe?: number; deute?: string[]; e
     txt(s, 70, Y + 118, 'heisst:', { 'font-size': 16, fill: C.GRAU });
   }
   // Leserichtung
-  line(s, 205, Y - 62, 345, Y - 62, { stroke: C.GRAU, 'stroke-width': 1.4, 'marker-end': ref(s, 'D') });
-  txt(s, 196, Y - 58, 'lesen', { 'text-anchor': 'end', 'font-size': 15, fill: C.GRAU });
+  line(s, 205, Y - 68, 345, Y - 68, { stroke: C.GRAU, 'stroke-width': 1.4, 'marker-end': ref(s, 'D') });
+  txt(s, 196, Y - 63, 'lesen', { 'text-anchor': 'end', 'font-size': 15, fill: C.GRAU });
   if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
   return s;
 }
@@ -88,7 +88,7 @@ export function draht(o: {
   const m = MAT[o.mat];
   const h = o.ergebnis ? 300 : 260;
   const s = blatt(h, o.titel ?? `Draht aus ${m.name}`);
-  const Y = 140, X1 = 70, X2 = 420;
+  const Y = 140, X1 = 100, X2 = 402; // schmal halten: sonst ist die Masszahl am Handy zu klein
   txt(s, X1, 48, `${m.name}: ρ = ${String(m.rho).replace('.', ',')} Ω · mm²/m`, { 'font-size': 18 });
   if (o.quelle) txt(s, X1, 70, o.quelle, { 'font-size': 18, fill: C.L, ...fett });
   // Draht als Zylinder
@@ -101,14 +101,19 @@ export function draht(o: {
   // Strom
   if (o.I) strom(s, X1 + 20, Y - 28, X1 + 150, Y - 28, o.I, X1 + 160, Y - 23);
   // Querschnitt rechts, vergrössert
-  const QX = 548, R = 56;
+  const QX = 520, R = 56;
   line(s, X2 + 10, Y, QX - R - 8, Y, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
   s.append(el('circle', { cx: QX, cy: Y, r: R, fill: m.farbe, stroke: m.rand, 'stroke-width': 1.6 }));
   if (o.hervor === 'A' || o.zeigeA) s.append(el('circle', { cx: QX, cy: Y, r: R + 5, fill: 'none', stroke: C.V, 'stroke-width': 3 }));
   // Angabe der Fläche (A = …) statt des Durchmessers: ohne Masslinie
   const flaeche = o.d.startsWith('A');
   if (!flaeche) line(s, QX - R, Y, QX + R, Y, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D'), stroke: o.hervor === 'd' ? C.V : C.INK, 'stroke-width': o.hervor === 'd' ? 2.4 : 1 });
-  txt(s, QX, flaeche ? Y + 6 : Y - 12, o.d, { ...mitte, fill: C.L, ...fett, 'font-size': 17 });
+  const dStil = { ...mitte, fill: C.L, ...fett, 'font-size': 17 };
+  // «A = 4,475 mm²» ist breiter als der Kreis: auf zwei Zeilen
+  if (flaeche && o.d.length > 11) {
+    txt(s, QX, Y - 6, o.d.slice(0, o.d.indexOf('=') + 1), dStil);
+    txt(s, QX, Y + 16, o.d.slice(o.d.indexOf('=') + 1).trim(), dStil);
+  } else txt(s, QX, flaeche ? Y + 6 : Y - 12, o.d, dStil);
   txt(s, QX, Y + R + 22, 'Querschnitt', { ...mitte, 'font-size': 15, fill: C.GRAU });
   if (o.zeigeA) txt(s, QX, Y + R + 42, o.zeigeA, { ...mitte, fill: C.V, ...fett, 'font-size': 18 });
   if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
@@ -119,7 +124,7 @@ export function draht(o: {
 export function leitung(o: { l: string; A: string; I?: string; stufe?: number; ergebnis?: string; last?: string; quelle?: string }) {
   const h = o.ergebnis ? 300 : 260;
   const s = blatt(h, 'Verlängerungskabel');
-  const YT = 80, YB = 170, XL = 110, XR = 480;
+  const YT = 80, YB = 170, XL = 145, XR = 468, BL = 106; // Last breit genug für «Kompressor», Bild schmal für grosse Masszahl
   const hin = (o.stufe ?? 0) >= 1;
   const st: Record<string, string | number> = hin ? { stroke: C.V, 'stroke-width': 4 } : { stroke: C.INK, 'stroke-width': 3 };
   // Steckdose
@@ -132,8 +137,8 @@ export function leitung(o: { l: string; A: string; I?: string; stufe?: number; e
     txt(s, (XL + XR) / 2, YB + 22, 'Rückleiter: l', { ...mitte, fill: C.V, ...fett, 'font-size': 16 });
   }
   // Last
-  s.append(el('rect', { x: XR, y: YT - 10, width: 90, height: YB - YT + 20, rx: 8, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.5 }));
-  txt(s, XR + 45, (YT + YB) / 2 + 5, o.last ?? 'Gerät', { ...mitte, 'font-size': 16, ...fett });
+  s.append(el('rect', { x: XR, y: YT - 10, width: BL, height: YB - YT + 20, rx: 8, fill: '#fff6c8', stroke: C.INK, 'stroke-width': 1.5 }));
+  txt(s, XR + BL / 2, (YT + YB) / 2 + 5, o.last ?? 'Gerät', { ...mitte, 'font-size': 16, ...fett });
   if (o.I) {
     strom(s, XL + 20, YT + 18, XL + 130, YT + 18, o.I, XL + 140, YT + 23);
     line(s, XL + 130, YB - 18, XL + 20, YB - 18, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });
@@ -203,7 +208,7 @@ export function zweiDraehte(kl: number, kd: number, o: { stufe?: number; ergebni
  * zeige: 'tech' = technische Stromrichtung (grün), 'elek' = Elektronen (orange), 'beide'.
  */
 export function kreis(o: { last?: string; zeige?: 'tech' | 'elek' | 'beide'; wirkung?: string; titel?: string } = {}) {
-  const h = o.wirkung ? 290 : 250;
+  const h = o.wirkung ? 300 : 250;
   const s = blatt(h, o.titel ?? 'Einfacher Stromkreis');
   const XL = 150, XR = 470, YT = 60, YB = 200;
   line(s, XL, YT, XR, YT, dr);
@@ -271,7 +276,7 @@ export function einheiten(o: { hervor?: [number, number]; ergebnis?: string } = 
     txt(s, xs[i], 68 + i * 30, e, { ...mitte, ...fett, 'font-size': 21 });
     if (i < 3) {
       line(s, xs[i] + 46, 62 + i * 30, xs[i + 1] - 48, 80 + i * 30, { stroke: C.L, 'stroke-width': 2, 'marker-end': ref(s, 'L') });
-      txt(s, (xs[i] + xs[i + 1]) / 2, 62 + i * 30, '· 1000', { ...mitte, fill: C.L, 'font-size': 16, ...fett });
+      txt(s, (xs[i] + xs[i + 1]) / 2 + 12, 59 + i * 30, '· 1000', { ...mitte, fill: C.L, 'font-size': 16, ...fett });
     }
   });
   txt(s, 110, 190, 'nach unten: mal 1000 · nach oben: durch 1000', { 'font-size': 16, fill: C.GRAU });
@@ -286,25 +291,25 @@ export function netzteil(o: { stufe?: number; ergebnis?: string } = {}) {
   const st = o.stufe ?? 0;
   s.append(el('rect', { x: 225, y: 60, width: 190, height: 100, rx: 10, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
   txt(s, 320, 105, 'Netzteil', { ...mitte, ...fett, 'font-size': 19 });
-  txt(s, 320, 128, '230 V AC → 12 V DC', { ...mitte, 'font-size': 15 });
-  line(s, 180, 110, 225, 110, dr);
-  line(s, 415, 110, 460, 110, dr);
-  txt(s, 120, 60, 'Input: 230 V AC', { ...mitte, ...fett, 'font-size': 16 });
-  txt(s, 520, 60, 'Output: 12 V DC', { ...mitte, ...fett, 'font-size': 16 });
+  txt(s, 320, 128, '230 V AC → 12 V DC', { ...mitte, 'font-size': 17 });
+  line(s, 200, 110, 225, 110, dr);
+  line(s, 415, 110, 440, 110, dr);
+  txt(s, 140, 62, 'Input: 230 V AC', { ...mitte, ...fett, 'font-size': 17 });
+  txt(s, 500, 62, 'Output: 12 V DC', { ...mitte, ...fett, 'font-size': 17 });
   // Achsen
-  [[60, 'AC'], [460, 'DC']].forEach(([x0]) => {
+  [[80, 'AC'], [440, 'DC']].forEach(([x0]) => {
     const x = x0 as number;
     line(s, x, 110, x + 120, 110, { stroke: '#9aa3ad' });
   });
   if (st >= 1) {
-    let d = 'M60,110';
-    for (let i = 1; i <= 120; i++) d += ` L${60 + i},${110 - 28 * Math.sin((i / 120) * 4 * Math.PI)}`;
+    let d = 'M80,110';
+    for (let i = 1; i <= 120; i++) d += ` L${80 + i},${110 - 28 * Math.sin((i / 120) * 4 * Math.PI)}`;
     s.append(el('path', { d, fill: 'none', stroke: C.V, 'stroke-width': 2.4 }));
-    txt(s, 120, 170, 'wechselt die Richtung', { ...mitte, fill: C.V, 'font-size': 15, ...fett });
+    txt(s, 140, 184, 'wechselt die Richtung', { ...mitte, fill: C.V, 'font-size': 17, ...fett });
   }
   if (st >= 2) {
-    line(s, 460, 84, 580, 84, { stroke: C.M, 'stroke-width': 2.4 });
-    txt(s, 520, 170, 'immer gleiche Richtung', { ...mitte, fill: C.M, 'font-size': 15, ...fett });
+    line(s, 440, 84, 560, 84, { stroke: C.M, 'stroke-width': 2.4 });
+    txt(s, 500, 184, 'immer gleiche Richtung', { ...mitte, fill: C.M, 'font-size': 17, ...fett });
   }
   if (o.ergebnis) ergebnis(s, h - 22, o.ergebnis);
   return s;
@@ -432,7 +437,7 @@ export function zuleitung(o: { U: string; I: string; Uv: string; last: string })
   line(s, X1, YT, X2, YT, { 'stroke-width': 2 }); line(s, X1, YB, X2, YB, { 'stroke-width': 2 });
   for (const y of [YT, YB]) {
     s.append(el('rect', { x: 230, y: y - 17, width: 84, height: 34, rx: 3, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
-    t21(s, 272, y === YT ? y - 28 : y + 42, 'R_Ltg', { ...mitte, ...fett });
+    t21(s, 272, y === YT ? y - 34 : y + 48, 'R_Ltg', { ...mitte, ...fett });
     s.append(el('circle', { cx: X1, cy: y, r: 6, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
   }
   line(s, X2, YT, X2, YB, { 'stroke-width': 2 });
@@ -508,7 +513,7 @@ export function versuchsTabelle(kopf: string[], zeilen: string[][], titel = 'Ver
     s.append(el('rect', { x: X0, y, width: B, height: HZ, fill: i % 2 ? '#f5f7fa' : '#fff', stroke: '#9aa3ad', 'stroke-width': 1 }));
     z.forEach((c, j) => {
       const frage = c.trim() === '?';
-      t21(s, X0 + (j + 0.5) * w, y + 28, c, { ...mitte, 'font-size': n > 4 ? 19 : 21, ...(frage ? { fill: C.V, 'font-weight': 700 } : {}) });
+      t21(s, X0 + (j + 0.5) * w, y + 28, c, { ...mitte, 'font-size': n > 4 || c.length > 17 ? 19 : 21, ...(frage ? { fill: C.V, 'font-weight': 700 } : {}) });
     });
   });
   for (let j = 1; j < n; j++) line(s, X0 + j * w, y0, X0 + j * w, y0 + HK + zeilen.length * HZ, { stroke: '#9aa3ad', 'stroke-width': 1 });
@@ -536,6 +541,6 @@ export function rlSchaubild(k: number, o: { punkt?: number } = {}) {
   line(s, X0, Y0, X0, 26, { 'stroke-width': 2, 'marker-end': ref(s, 'D') });
   t21(s, X(LM) + 4, Y0 - 12, 'l in m', { fill: C.L, ...fett });
   t21(s, X0 + 12, 34, 'R in Ω', { fill: C.R, ...fett });
-  t21(s, X(2.6), Y(2.75), 'Heizleiter CrAl20 5', { ...mitte, 'font-size': 19, fill: C.GRAU });
+  t21(s, X(2.5), Y(2.75) + 7, 'Heizleiter CrAl20 5', { ...mitte, 'font-size': 19, fill: C.GRAU, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 6 });
   return s;
 }

@@ -15,6 +15,9 @@ export interface Zweig {
 const XQ = 60, XA = 150, XB = 400, XM = 280, Y0 = 80, DY = 74;
 const draht = { 'stroke-width': 1.8 };
 
+/** Breite des Kastens für einen Namen. */
+const kasten = (name: string, fs: number) => Math.max(60, name.length * (fs - 5) + 18);
+
 function bauteil(s: SVGSVGElement, y: number, z: Zweig, fs = 15) {
   const typ = z.typ ?? 'R';
   if (typ === 'draht') {
@@ -29,12 +32,12 @@ function bauteil(s: SVGSVGElement, y: number, z: Zweig, fs = 15) {
     line(s, XA, y, XM - 16, y, draht);
     line(s, XM + 16, y, XB, y, draht);
     txt(s, XM + 20, y - 9, z.name, { 'font-size': fs, 'font-weight': 600 });
-    if (typ === 'offen') txt(s, XM - 18, y - 7, 'durchgebrannt', { 'text-anchor': 'end', 'font-size': 14, fill: C.GRAU });
+    if (typ === 'offen') txt(s, XM - 19, y - 7, 'durchgebrannt', { 'text-anchor': 'end', 'font-size': 15, fill: C.GRAU });
     // Wert links über der Leitung, damit er nicht am Namen klebt
     else if (z.wert) txt(s, XM - 18, y - 7, z.wert, { 'text-anchor': 'end', 'font-size': 15 });
     return;
   }
-  const w = Math.max(60, z.name.length * (fs - 5) + 18);
+  const w = kasten(z.name, fs);
   line(s, XA, y, XM - w / 2, y, draht);
   line(s, XM + w / 2, y, XB, y, draht);
   s.append(el('rect', { x: XM - w / 2, y: y - 13, width: w, height: 26, rx: 3, fill: typ === 'heiz' ? '#fde3cf' : '#fff', stroke: C.INK, 'stroke-width': 1.6 }));
@@ -70,7 +73,9 @@ export function parallel(zweige: Zweig[], o: { U?: string; I?: string; titel?: s
     bauteil(s, y, z, fs);
     for (const x of [XA, XB]) if (k > 0 || x === XB) s.append(el('circle', { cx: x, cy: y, r: 3.5, fill: C.INK }));
     if (z.i) {
-      line(s, XA + 10, y + 13, XA + 62, y + 13, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
+      // Breiter Kasten (z. B. «Wasserkocher»): Pfeil kürzer, sonst stösst die Spitze an die Ecke
+      const bk = (z.typ ?? 'R') === 'R' || z.typ === 'heiz' ? kasten(z.name, fs) : 0;
+      line(s, XA + 10, y + 13, Math.min(XA + 62, XM - bk / 2 - 8), y + 13, { stroke: C.F, 'stroke-width': 3, 'marker-end': ref(s, 'F') });
       txt(s, XA + 10, y + 32, z.i, { fill: C.F, 'font-weight': 600, 'font-size': 15 });
     }
   });

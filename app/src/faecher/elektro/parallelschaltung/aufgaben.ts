@@ -413,7 +413,7 @@ export const AUFGABEN: Task[] = [
     id: 'p13', karte: 'gleich', stufe: 1, familie: 'rechnen', src: KREATIV,
     title: 'Gleiche Lampen parallel am Netz',
     gen: () => ({ rl: pick([529, 1058, 2645]), n: pick([3, 4, 5, 6]) }),
-    draw: (p) => parallel([{ name: 'L1', typ: 'lampe', wert: `${p.rl} Ω`, i: 'I_L = ?' }, { name: 'L2', typ: 'lampe' }, { name: '…', typ: 'lampe' }, { name: 'L' + p.n, typ: 'lampe' }], { U: 'U = 230 V', I: 'I = ?' }),
+    draw: (p) => parallel(Array.from({ length: Math.min(p.n, 4) }, (_, k) => ({ name: p.n > 4 && k > 1 ? (k === 2 ? '…' : 'L' + p.n) : 'L' + (k + 1), typ: 'lampe' as const, ...(k === 0 ? { wert: `${p.rl} Ω`, i: 'I_L = ?' } : {}) })), { U: 'U = 230 V', I: 'I = ?' }),
     text: (p) => `${p.n} gleiche Lampen mit je R_L = ${p.rl} Ω hängen parallel an ${sp('U = 230 V')}. Berechne a) den Ersatzwiderstand R, b) den Strom durch eine Lampe I_L in mA und c) den Gesamtstrom I.`,
     asks: (p) => [
       { k: 'a) R', unit: 'Ω', v: p.rl / p.n },

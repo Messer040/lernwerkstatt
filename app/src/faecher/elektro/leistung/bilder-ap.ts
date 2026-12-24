@@ -11,6 +11,9 @@ const ende: A = { 'text-anchor': 'end' };
 const T = (s: SVGSVGElement, x: number, y: number, t: string, o: A = {}) => txt(s, x, y, t, { 'font-size': FS, ...o });
 const fett = (farbe: string): A => ({ fill: farbe, 'font-weight': 600 });
 
+/** Weisser Rand um Text im Diagramm: Gitter- und Hilfslinien laufen sonst durch die Schrift. */
+const HOF: A = { 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 6, 'stroke-linejoin': 'round' };
+
 export interface DiagrammO {
   titel: string;
   /** Achsen: [von, bis, Gitterabstand, jede wievielte Gitterlinie beschriftet (Standard 1)] */
@@ -58,11 +61,11 @@ export function diagramm(o: DiagrammO) {
   }
   for (const k of o.kurven) {
     s.append(el('path', { d: k.pts.map(([a, b], i) => `${i ? 'L' : 'M'}${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(''), fill: 'none', stroke: k.farbe ?? C.M, 'stroke-width': 3, 'stroke-linejoin': 'round' }));
-    if (k.name) T(s, X(k.nx!), Y(k.ny!) - 8, k.name, fett(k.farbe ?? C.M));
+    if (k.name) T(s, X(k.nx!), Y(k.ny!) - 8, k.name, { ...HOF, ...fett(k.farbe ?? C.M) });
   }
   for (const p of o.punkte ?? []) {
     s.append(el('circle', { cx: X(p.x), cy: Y(p.y), r: 6, fill: '#fff', stroke: C.INK, 'stroke-width': 2.5 }));
-    if (p.n) T(s, X(p.x) + (p.links ? -12 : 12), Y(p.y) - 11, p.n, { 'font-weight': 600, ...(p.links ? ende : {}) });
+    if (p.n) T(s, X(p.x) + (p.links ? -12 : 12), Y(p.y) - 11, p.n, { ...HOF, 'font-weight': 600, ...(p.links ? ende : {}) });
   }
   return s;
 }
@@ -139,8 +142,8 @@ export function zuleitung(o: { U: string; I: string; R: string; RG: string; gera
   T(s, XL + 42, YM + 7, o.U, fett(C.L));
   s.append(el('rect', { x: 260, y: YT - 14, width: 84, height: 28, rx: 2, fill: '#fde3cf', stroke: C.INK, 'stroke-width': 2 }));
   s.append(el('rect', { x: 260, y: YB - 14, width: 84, height: 28, rx: 2, fill: '#fde3cf', stroke: C.INK, 'stroke-width': 2 }));
-  T(s, 302, YM - 6, `beide Leiter: ${o.R}`, mitte);
-  if (o.Pv) T(s, 302, YM + 22, o.Pv, { ...mitte, ...fett(C.V) });
+  T(s, 326, YM - 6, `beide Leiter: ${o.R}`, mitte);
+  if (o.Pv) T(s, 326, YM + 22, o.Pv, { ...mitte, ...fett(C.V) });
   T(s, 302, YT - 28, 'Hinleiter', { ...mitte, fill: C.GRAU }); T(s, 302, YB + 42, 'Rückleiter', { ...mitte, fill: C.GRAU });
   line(s, 120, YT - 16, 210, YT - 16, { stroke: C.M, 'stroke-width': 3, 'marker-end': ref(s, 'M') });
   T(s, 120, YT - 30, o.I, fett(C.M));
