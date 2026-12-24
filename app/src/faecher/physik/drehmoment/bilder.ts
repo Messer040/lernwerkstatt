@@ -2,6 +2,7 @@
 import {
   C, balken, blatt, boden, bolzen, drehbock, el, kiste, kraft, line, massH, massV, mittellinie, moment, ref, scheibe, sechskant, txt, zahnrad, gross } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
+import { massVNeben } from '../bild-hilfe';
 
 export function schluessel(p: { F?: number; l: number; M?: number }, gesucht: 'M' | 'F') {
   const s = blatt(260, 'Schraubenschlüssel mit Kraft am Hebelende');
@@ -110,9 +111,9 @@ export function pedal(p: { FP: number; l1: number; l2: number }) {
   bolzen(s, xD, yr);
   txt(s, xD + 14, yD + 2, 'D', { 'font-weight': 600 });
   kraft(s, xD + 14, yr - 16, xD + 78, yr - 16, 'F_K = ?', xD + 16, yr - 24);
-  kraft(s, xD - 110, yb, xD - 25, yb, `F_P = ${p.FP} N`, xD - 150, yb - 10);
-  massV(s, yD, yr, xD - 40, `l_2 = ${p.l2}`, xD - 10);
-  massV(s, yD, yb, xD - 75, `l_1 = ${p.l1}`, xD - 24);
+  kraft(s, xD - 110, yb, xD - 25, yb, `F_P = ${p.FP} N`, xD - 150, yb + 24);
+  massVNeben(s, yD, yr, xD - 40, `l_2 = ${p.l2}`, xD - 10);
+  massV(s, yD, yb, xD - 122, `l_1 = ${p.l1}`, xD - 24);
   return s;
 }
 
@@ -125,7 +126,7 @@ export function winde(p: { FG: number; L: number; R: number }) {
   balken(s, xh - 8, cx + 8, cy, 13);
   s.append(el('rect', { x: xh - 7, y: cy - 2, width: 14, height: 40, rx: 5, fill: '#444' }));
   bolzen(s, cx, cy);
-  txt(s, cx - 14, cy + 30, 'Trommel', { 'font-size': 13 });
+  txt(s, cx + p.R * k + 12, cy - 30, 'Trommel', { 'font-size': 14 });
   txt(s, xh + 24, cy + 30, 'Kurbel', { 'font-size': 13 });
   line(s, xr, cy, xr, 220, { 'stroke-width': 1.6 });
   kiste(s, xr - 22, 220, 44, 36);

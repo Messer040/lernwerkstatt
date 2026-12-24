@@ -102,7 +102,8 @@ export function platte(o: { stoff: string; s: string; A?: string; t1: string; t2
   text(s, x1 - 12, y2 + 6, o.t1, { fill: TEMP, 'text-anchor': 'end', ...FETT });
   text(s, x1 - 12, y1 + 8, o.t2, { fill: TEMP, 'text-anchor': 'end', ...FETT });
   kr(s, x1, y2, 5, TEMP, 1); kr(s, x1, y1, 5, TEMP, 1);
-  mV(s, y1, y2, 540, o.s, x2);
+  mV(s, y1, y2, 506, '', x2);
+  text(s, 516, (y1 + y2) / 2 + 7, o.s, { fill: C.L, ...FETT }); // dünne Platte: Zahl neben dem Mass
   if (o.A) text(s, x1, 300, o.A, { fill: C.L, ...FETT });
   return s;
 }
@@ -232,7 +233,8 @@ export function thermometer(o: { V: string; d: string; dh?: string }): S {
   if (o.dh) s.append(el('rect', { x: xa + 6, y: yn, width: xb - xa - 12, height: ys - yn, fill: '#f0b3b0' }));
   for (let i = 0; i < 11; i++) line(s, xb + 10, 70 + i * 20, xb + (i % 5 ? 20 : 30), 70 + i * 20, { 'stroke-width': 1.6 });
   text(s, (xa + xb) / 2 - 50, yk + 18, o.V, { fill: C.L, 'text-anchor': 'end', ...FETT });
-  mH(s, xa + 6, xb - 6, 44, o.d, 60);
-  if (o.dh) mV(s, yn, ys, 250, o.dh, xa + 6);
+  mH(s, xa + 6, xb - 6, 44, '', 60);
+  mitte(s, (xa + xb) / 2, 28, o.d, { fill: C.L, ...FETT });
+  if (o.dh) { mV(s, yn, ys, 250, '', xa + 6); text(s, 240, (yn + ys) / 2 + 7, o.dh, { fill: C.L, 'text-anchor': 'end', ...FETT }); }
   return s;
 }

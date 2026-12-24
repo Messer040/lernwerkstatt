@@ -34,8 +34,9 @@ export function spannhebel(o: { l1: number; l2: number; D: number; d: number; F?
   massH(s, x0, xz, 38, `l_1 = ${o.l1}`, yH - 13);
   massH(s, xz - R, xz + R, 408, `⌀D = ${o.D}`, yu + 12);
   txt(s, xz + r + 10, 178, `⌀d = ${o.d}`, { 'font-size': 17, fill: C.L });
-  kraft(s, xz - 44, yH + 18, xz - 44, yH + 72, o.F ?? 'F', xz - 54, yH + 66, { 'font-size': 19, 'text-anchor': 'end' });
-  kraft(s, xw + 62, yH + 18, xw + 62, yH + 72, o.FS ?? 'F_S', xw + 72, yH + 36, { 'font-size': 19 });
+  // F und F_S in zwei Höhen: Bei grossem F_S reicht die Schrift bis zum Zylinder
+  kraft(s, xz - 44, yH + 44, xz - 44, yH + 78, o.F ?? 'F', xz - 54, yH + 75, { 'font-size': 19, 'text-anchor': 'end' });
+  kraft(s, xw + 62, yH + 16, xw + 62, yH + 54, o.FS ?? 'F_S', xw + 72, yH + 36, { 'font-size': 19 });
   txt(s, x0 - 44, 250, 'Drehpunkt', { 'font-size': 18, fill: C.GRAU });
   txt(s, xw + 6, 250, 'Werkstück', { 'font-size': 18, fill: C.GRAU, 'text-anchor': 'middle' });
   return gross(s, 18);

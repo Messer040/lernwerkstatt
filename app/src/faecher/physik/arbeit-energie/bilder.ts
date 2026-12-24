@@ -2,6 +2,7 @@
 import {
   C, blatt, boden, bolzen, el, geschw, kiste, kraft, line, massH, massV, mittellinie, moment, ref, seil, txt, gross } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
+import { breite, massVNeben } from '../bild-hilfe';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -75,16 +76,17 @@ export function fall(o: { h?: string; m?: string; v?: string } = {}) {
 /** Last am Kran mit Hubhöhe h. */
 export function lift(p: { h: number }, o: { lab?: string; FG?: string; h?: string; cyl?: boolean } = {}) {
   const s = blatt(300, 'Last am Kran'), yG = 265, k = Math.min(170 / p.h, 120), y1 = yG - p.h * k, xb = 300;
+  const hb = o.cyl ? 60 : Math.max(40, breite(o.lab ?? '', 15) / 2 + 8); // halbe Breite der Last, der Text passt hinein
   boden(s, 120, yG, 400, 12);
-  gestrichelt(s, xb - 40, yG - 40, 80, 40);
+  gestrichelt(s, xb - hb, yG - 40, 2 * hb, 40);
   s.append(el('rect', { x: xb - 80, y: 10, width: 160, height: 12, fill: C.GESTELL, stroke: '#555' }));
   seil(s, xb, 22, xb, y1 - 40);
   if (o.cyl) s.append(el('rect', { x: xb - 60, y: y1 - 40, width: 120, height: 40, rx: 20, ...GRAU }));
-  else kiste(s, xb - 40, y1 - 40, 80, 40);
+  else kiste(s, xb - hb, y1 - 40, 2 * hb, 40);
   if (o.lab) txt(s, xb, y1 - 14, o.lab, { 'text-anchor': 'middle', 'font-size': 15 });
-  kraft(s, xb + 60, y1 - 30, xb + 60, y1 + 30, o.FG ?? '', xb + 76, y1 + 16);
-  massV(s, y1, yG, xb - 110, o.h ?? `h = ${fmt(p.h)} m`, xb - 40);
-  geschw(s, xb - 60, y1 + 50, xb - 60, y1 + 10, 'v', xb - 68, y1 + 34, { 'text-anchor': 'end' });
+  kraft(s, xb + hb + 20, y1 - 30, xb + hb + 20, y1 + 30, o.FG ?? '', xb + hb + 34, y1 + 16);
+  massV(s, y1, yG, xb - 116, o.h ?? `h = ${fmt(p.h)} m`, xb - hb);
+  geschw(s, xb - hb - 20, y1 + 50, xb - hb - 20, y1 + 10, 'v', xb - hb - 28, y1 + 34, { 'text-anchor': 'end' });
   return s;
 }
 
@@ -93,7 +95,7 @@ export function beton(o: { h: string; V: string }) {
   const s = blatt(300, 'Betonpumpe'), yG = 265;
   boden(s, 20, yG, 600, 12);
   s.append(el('rect', { x: 40, y: 70, width: 220, height: yG - 70, fill: '#e6eef7', stroke: '#2b4c7e' }));
-  for (let y = 100; y < yG; y += 50)
+  for (let y = 88; y < yG - 30; y += 45)
     for (let x = 60; x < 240; x += 60) s.append(el('rect', { x, y, width: 34, height: 28, fill: '#a9cbee', stroke: '#2b4c7e' }));
   s.append(el('rect', { x: 380, y: yG - 50, width: 150, height: 36, rx: 4, fill: '#f0c987', stroke: '#8a6a3a' }));
   [400, 500].forEach((x) => s.append(el('circle', { cx: x, cy: yG - 12, r: 12, fill: '#444' })));
@@ -211,7 +213,7 @@ export function pumpspeicher(p: { L: number; B: number; T: number; h: number }) 
   txt(s, 240, 46, 'Oberbecken', { 'font-size': 17, 'text-anchor': 'middle' });
   txt(s, 535, 288, 'Unterbecken', { 'font-size': 17, 'text-anchor': 'middle' });
   massV(s, 64, 260, 610, `h = ${p.h} m`, 300);
-  txt(s, 30, 30, `${fmt(p.L)} km × ${p.B} m × ${fmt(p.T)} m`, { 'font-size': 18 });
+  txt(s, 30, 20, `${fmt(p.L)} km × ${p.B} m × ${fmt(p.T)} m`, { 'font-size': 18 });
   return gross(s, 17); // am Handy sonst unter 9 px
 }
 
@@ -256,7 +258,7 @@ export function pendel(p: { m: number; h: number; h2: number }) {
   massV(s, hy, yb, 560, `h = ${p.h} mm`, hx + 18);
   const h2y = yb - (p.h2 / p.h) * (yb - hy);
   line(s, 140, h2y, 300, h2y, { stroke: '#777', 'stroke-dasharray': '4 3' });
-  massV(s, h2y, yb, 110, `s_2 = ${p.h2} mm`, 140);
+  massVNeben(s, h2y, yb, 122, `s_2 = ${p.h2} mm`, 140);
   txt(s, 30, 30, `m = ${fmt(p.m, 3)} kg`, { 'font-size': 14 });
   return gross(s, 15); // am Handy sonst unter 9 px
 }
@@ -304,7 +306,7 @@ export function deichsel(p: { al: number }, o: { F?: string; Fs?: string; s?: st
   kraft(s, P[0], P[1], F[0], F[1], o.F ?? 'F', F[0] - 14, F[1] - 12, { 'text-anchor': 'end', ...halo });
   kraft(s, P[0], P[1] + 1, Fs[0], Fs[1] + 1, o.Fs ?? 'F_s', Fs[0] + 10, Fs[1] + 6, { ...halo });
   s.append(el('path', { d: `M${P[0] + 58},${P[1]} A58,58 0 0 0 ${P[0] + 58 * Math.cos(a)},${P[1] - 58 * Math.sin(a)}`, fill: 'none', stroke: C.INK }));
-  txt(s, P[0] + 64 * Math.cos(a / 2) + 4, P[1] - 64 * Math.sin(a / 2) + 6, o.al ?? 'α', { 'font-size': 18 });
+  txt(s, P[0] + Math.max(66, 30 / Math.tan(a)), P[1] - 10, o.al ?? 'α', { 'font-size': 18, ...halo });
   if (o.s) massH(s, 110, 560, yB + 46, o.s, yB + 14);
   return gross(s, 17); // am Handy sonst unter 9 px
 }
@@ -332,7 +334,7 @@ export function rutsche(p: { al: number }, o: { h?: string; l?: string; m?: stri
   if (o.v) {
     const st = [Mu[0] + n[0] * 50 + 30, Mu[1] + n[1] * 50];
     geschw(s, st[0], st[1], st[0] - 70 * d[0], st[1] - 70 * d[1], '', 0, 0);
-    txt(s, st[0] + 8, st[1] - 6, 'A: ' + o.v, { fill: C.V, 'font-weight': 600, 'font-size': 17, ...halo });
+    txt(s, st[0] + 6, st[1] - 12, 'A: ' + o.v, { 'text-anchor': 'end', fill: C.V, 'font-weight': 600, 'font-size': 17, ...halo });
   }
   if (o.h) massV(s, T[1], A[1], B[0] + 30, o.h, B[0]);
   if (o.l) {

@@ -3,6 +3,7 @@
 // K0471 (Gleichgewichtsarten). Koordinaten und Formelzeichen x_s, y_s, S wie Tabellenbuch Metall S. 28.
 // Farben: Kräfte magenta, Längen blau, Momente grün, Schwerpunkt violett.
 import { C, LB, blatt, boden, bolzen, el, gross, kiste, kraft, line, massH, massV, mittellinie, moment, ref, sechskant, seil, strichpunkt, txt } from '../../../core/draw/svg';
+import { freistellen } from '../bild-hilfe';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -20,7 +21,7 @@ function schwer(s: S, x: number, y: number, lab = 'S', dx = 10, dy = -8) {
 /** Seilwinde von vorn: Seil links an der Trommel, Kurbel waagrecht nach rechts. r1 = Hebelarm bis Seilmitte. */
 export function seilwinde(o: { D: string; ds: string; l: string; F1: string; F2: string; r1?: string }): S {
   const s = blatt(344, 'Seilwinde mit Kurbel von vorn');
-  const cx = 230, cy = 166, rT = 62, d = 16, xS = cx - rT - d / 2, xK = 540;
+  const cx = 230, cy = 166, rT = 62, d = 16, xS = cx - rT - d / 2, xK = 500; // rechts Platz für «F_2 = …»
   // Lagerbock
   s.append(el('polygon', { points: `${cx - 22},${cy} ${cx + 22},${cy} ${cx + 60},${cy + 130} ${cx - 34},${cy + 130}`, fill: C.GESTELL, stroke: '#555', 'stroke-width': LB.breit }));
   boden(s, cx - 60, cy + 130, 170, 12);
@@ -38,11 +39,11 @@ export function seilwinde(o: { D: string; ds: string; l: string; F1: string; F2:
   txt(s, cx + 12, cy + 34, 'D', { 'font-weight': 700, ...HOF });
   kraft(s, xK, cy + 14, xK, cy + 84, o.F2, xK + 12, cy + 66);
   kraft(s, xS, cy + 118, xS, cy + 172, o.F1, xS - 12, cy + 160, { 'text-anchor': 'end' });
-  massH(s, cx - rT, cx + rT, 62, o.D, cy, cy);
+  massH(s, cx - rT, cx + rT, 62, o.D, cy, cy, { aussen: !!o.r1 }); // mit r_1: Zahl daneben, sonst liefe die Hilfslinie durch
   massH(s, cx, xK, cy + 112, o.l, cy + 12, cy + 88);
   txt(s, xS - 24, cy + 40, o.ds, { 'text-anchor': 'end', fill: C.L });
   line(s, xS - 20, cy + 34, xS - d / 2, cy + 34);
-  if (o.r1) massH(s, xS, cx, 28, o.r1, cy, cy);
+  if (o.r1) { massH(s, xS, cx, 28, o.r1, cy, cy); freistellen(s, o.r1); }
   return gross(s, 18);
 }
 

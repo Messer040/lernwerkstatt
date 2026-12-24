@@ -36,7 +36,7 @@ function stapler(p: { a: number; b: number; l: number }, o: { FL: string; FS: st
   // Schwerpunkt S
   s.append(el('circle', { cx: xS, cy: yG - 80, r: 8, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
   txt(s, xS + 12, yG - 86, 'S', { 'font-size': 18, 'font-weight': 600 });
-  kraft(s, xL, yG - 140, xL, yG - 108, o.FL, xL - 10, yG - 150, { 'text-anchor': 'middle' });
+  kraft(s, xL, yG - 140, xL, yG - 108, o.FL, Math.min(xL + 40, xV - 40), yG - 150, { 'text-anchor': 'end' }); // links vom Mast
   kraft(s, xS, yG - 72, xS, yG - 6, o.FS, xS - 12, yG - 50, { 'text-anchor': 'end' });
   kraft(s, xV, yG + 62, xV, yG + 14, o.FV, xV - 10, yG + 54, { 'text-anchor': 'end' });
   kraft(s, xH, yG + 62, xH, yG + 14, o.FH, xH + 10, yG + 54);

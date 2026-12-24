@@ -107,7 +107,7 @@ export function segment(o: { R: string; al: number; t: string; v?: string }) {
   bolzen(s, cx, cy);
   // Radius blau
   line(s, cx, cy, x1, y1, { stroke: C.L, 'stroke-width': 2.5 });
-  txt(s, (cx + x1) / 2 - 6, (cy + y1) / 2 - 12, o.R, { fill: C.L, 'font-size': 18, 'font-weight': 600, 'text-anchor': 'middle' });
+  txt(s, (cx + x1) / 2 + 10 * Math.sin(a1), (cy + y1) / 2 - 10 * Math.cos(a1), o.R, { fill: C.L, 'font-size': 18, 'font-weight': 600, 'text-anchor': 'end' });
   // Winkel
   const ra = 60, [w1x, w1y] = P(a1, ra), [w2x, w2y] = P(a2, ra);
   s.append(el('path', { d: `M${w1x},${w1y} A${ra},${ra} 0 0 1 ${w2x},${w2y}`, fill: 'none', stroke: C.INK }));
@@ -136,7 +136,7 @@ export function bohreinheit(o: { s: string; v: string; a: string }) {
   geschw(s, 200, yS - 36, 330, yS - 36, o.v, 200, yS - 48);
   kl(s, 60, yS + 48, o.a);
   kl(s, 90, yS - 80, 'Start', { 'font-size': 16 });
-  kl(s, 420, yS - 80, 'Bohrposition', { 'font-size': 16 });
+  kl(s, 462, yS - 80, 'Bohrposition', { 'font-size': 16, 'text-anchor': 'end' });
   return s;
 }
 

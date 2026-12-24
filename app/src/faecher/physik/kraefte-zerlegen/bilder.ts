@@ -1,6 +1,7 @@
 // Bauteilbilder für das Kapitel Kräfte zerlegen.
 import {
   C, blatt, boden, bolzen, el, kiste, kraft, kraftWinkel, line, massH, massV, ref, seil, stab, txt, gross } from '../../../core/draw/svg';
+import { freistellen } from '../bild-hilfe';
 import { fmt } from '../../../core/zahl';
 
 const rad = (a: number) => (a * Math.PI) / 180;
@@ -112,7 +113,7 @@ export function haengend(
   if (o.L) txt(s, hx + wx * 0.5 + 16, hy + wy * 0.5 - 4, o.L, { fill: C.L, 'font-size': 14 });
   line(s, hx, hy, hx, yL, { stroke: C.GRAU, 'stroke-dasharray': '3 4' });
   txt(s, hx + 6, hy + 34, 'β', { 'font-size': 14 });
-  return s;
+  return o.FG && o.b ? freistellen(s, o.FG) : s; // Masshilfslinie von b läuft hinter F_G durch
 }
 
 /** Mast mit waagrechtem Zug und Ankerseil. */
@@ -149,7 +150,7 @@ export function kran(p: { h: number; b: number }, o: { FG?: string; F1?: string;
   txt(s, (wx + tx) / 2, yB + 22, o.F2 ?? 'Strebe II', { fill: C.F, 'font-weight': 600, 'text-anchor': 'middle' });
   massV(s, yT, yB, 130, `h = ${p.h}`, 165);
   massH(s, wx, tx, yT - 20, `b = ${p.b}`, yT - 8, yB - 9);
-  txt(s, tx - 52, yB - 8, 'α', { 'font-size': 14 });
+  txt(s, tx - Math.max(52, (24 * (tx - wx)) / (yB - yT) + 9), yB - 8, 'α', { 'font-size': 14 });
   return s;
 }
 
@@ -191,7 +192,7 @@ export function lampe(p: { w: number; d: number; H: number; l1: number; l2: numb
   kraft(s, lx, ly + 24, lx, ly + 70, o.FG, lx + 10, ly + 62);
   massH(s, xa, xb, 36, `w = ${p.w} m`, yh - 4);
   txt(s, (xa + lx) / 2 + 12, (yh + ly) / 2 - 2, `l_1 = ${p.l1} m`, { fill: C.L, 'font-size': 14 });
-  txt(s, (xb + lx) / 2, (yh + ly) / 2 + 20, `l_2 = ${p.l2} m`, { fill: C.L, 'font-size': 14, 'text-anchor': 'middle' });
+  txt(s, (xb + lx) / 2 + 8, (yh + ly) / 2 + 18, `l_2 = ${p.l2} m`, { fill: C.L, 'font-size': 14 });
   // Höhenmass auf der freien Seite: Steht die Leuchte rechts, kollidiert F_G sonst mit «H = …»
   if (lx + 150 > xb - 40) massV(s, ly, 280, xa + 40, `H = ${p.H} m`, lx - 14);
   else massV(s, ly, 280, xb - 40, `H = ${p.H} m`, lx + 14);
@@ -230,7 +231,7 @@ export function diesel(p: { F: number; al: number }, o: { F?: string; FN?: strin
   const a = rad(p.al), L = 170, e = [cx + L * Math.sin(a), 120 + L * Math.cos(a)];
   line(s, cx, 120, e[0], e[1], { stroke: C.STAHL, 'stroke-width': 18 });
   line(s, cx, 120, e[0], e[1], { stroke: C.STAHLRAND, 'stroke-width': 1 });
-  txt(s, cx + 80, 180, 'Pleuelstange', { 'font-size': 12 });
+  txt(s, cx + 98, 180, 'Pleuelstange', { 'font-size': 12 });
   txt(s, cx - 60, 64, 'Kolben', { 'font-size': 12 });
   kraft(s, cx, 6, cx, 66, o.F ?? `F = ${p.F} kN`, cx + 10, 17);
   kraftWinkel(s, cx - 12, 120, 180, 70, o.FN ?? 'F_N = ?', { dx: -8, t: { 'text-anchor': 'end' } });
@@ -283,14 +284,14 @@ export function keil(p: { FG: number; al: number }) {
   s.append(el('polygon', { points: `${x1},${yb} ${x2},${yb} ${x2},${yT}`, fill: C.GESTELL, stroke: '#555' }));
   s.append(el('polygon', { points: `100,${yb - 20} 100,60 ${x2},60 ${x2},${yT - 4} ${x1},${yb - 4} ${x1},${yb - 20}`, fill: C.STAHL, stroke: C.STAHLRAND }));
   line(s, 100, yb - 12, x1 + 60, yb - 12, { stroke: '#555', 'stroke-width': 8 });
-  txt(s, 120, yb - 24, 'Schraube', { 'font-size': 12 });
+  txt(s, 105, yb - 24, 'Schraube', { 'font-size': 12 });
   kraft(s, 330, 10, 330, 58, `F_G = ${p.FG} kN`, 340, 30);
   kraft(s, 60, 100, 98, 100, 'F_NA', 54, 92, { 'text-anchor': 'end', 'font-size': 13 });
   const m = [(x1 + x2) / 2 + 40, yb - ((x2 - x1) / 2 + 40) * Math.tan(a)];
   // F_NB: Kraft des Keils auf die Baugruppe, senkrecht zur Keilfläche nach oben links
   kraft(s, m[0], m[1], m[0] - 55 * Math.sin(a), m[1] - 55 * Math.cos(a), 'F_NB', m[0] - 55 * Math.sin(a) - 8, m[1] - 55 * Math.cos(a) - 4, { 'font-size': 13, 'text-anchor': 'end' });
   kraft(s, x2 - 40, yb + 60, x2 - 40, yb + 4, 'F_NC', x2 - 30, yb + 56, { 'font-size': 13 });
-  kraft(s, x1 + 80, yb - 12, x1 + 20, yb - 12, 'F', x1 + 86, yb - 26, { 'font-size': 13 });
+  kraft(s, x1 + 80, yb - 12, x1 + 20, yb - 12, 'F', x1 - 4, yb - 25, { 'font-size': 13, 'text-anchor': 'end' });
   txt(s, x2 + 8, yb - 8, `α = ${p.al}°`, { 'font-size': 13 });
   return gross(s, 15); // am Handy sonst unter 9 px
 }
@@ -311,7 +312,7 @@ export function kniehebel(p: { F: number; al: number }) {
   s.append(el('rect', { x: jx - 14, y: jy + 8, width: 28, height: 90, fill: '#d7dbe2', stroke: '#555' }));
   kraft(s, jx + 30, jy + 90, jx + 30, jy + 20, `F = ${p.F} kN (Kolben)`, jx + 40, jy + 70, { 'font-size': 13 });
   line(s, xL - 10, cy, xR + 10, cy, { stroke: '#777', 'stroke-dasharray': '4 3' });
-  txt(s, xR - 50, cy + 18, 'α', { 'font-size': 14 });
+  txt(s, xR + 10 - Math.min(122, 26 / Math.tan(a)), cy + 17, 'α', { 'font-size': 14 });
   kraft(s, xR + 90, cy, xR + 140, cy, 'F_s = ?', xR + 92, cy - 12, { 'font-size': 13 });
   return gross(s, 14); // am Handy sonst unter 9 px
 }

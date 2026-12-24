@@ -31,7 +31,8 @@ function bild(p: P13, loesung = false) {
     txt(s, xw - 20, 32, `Bild ${i + 1}`, { 'font-size': 19, 'font-weight': 700 });
     const mx = (xw + xP) / 2, my = (yP + yS) / 2;
     if (loesung) {
-      txt(s, i ? xw + b * 0.25 + 14 : mx + 16, i ? yS - hh * 0.25 + 22 : my - 8, i ? 'Druck' : 'Zug', { 'font-size': 19, 'font-weight': 700, fill: i ? C.M : C.F });
+      const schmal = i === 1 && b < 100; // sonst läuft das Seil durch «Druck»
+      txt(s, schmal ? xw + 15 : i ? xw + b * 0.25 + 14 : mx + 16, schmal ? yS - 2 : i ? yS - hh * 0.25 + 22 : my - 8, i ? 'Druck' : 'Zug', { 'font-size': 19, 'font-weight': 700, fill: i ? C.M : C.F });
       txt(s, mx, i ? yP - 14 : yP + 28, i ? 'Zug' : 'Druck', { 'font-size': 19, 'font-weight': 700, fill: i ? C.F : C.M, 'text-anchor': 'middle' });
       kraft(s, xP, yP + t + 42, xP, yP + t + 84, 'F_G', xP + 10, yP + t + 76, { 'font-size': 19 });
     } else {

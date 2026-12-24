@@ -8,17 +8,17 @@ export { ebene } from '../reibung/bilder';
 /** Leistungsfluss: Zufuhr, ein bis drei Bausteine, Abgabe, Verlust nach unten. */
 export function fluss(blocks: [string, string][], P: string[], o: { loss?: string[] } = {}) {
   const s = blatt(250, 'Leistungsfluss'), n = blocks.length;
-  const bw = n > 2 ? 96 : 120, gap = n > 2 ? 62 : 95, x0 = (640 - (n * bw + (n + 1) * gap)) / 2;
+  const bw = n > 2 ? 108 : 120, gap = n > 2 ? 62 : 95, x0 = (640 - (n * bw + (n + 1) * gap)) / 2;
   for (let i = 0; i <= n; i++) {
     const xa = x0 + i * (bw + gap), xb = xa + gap;
     line(s, xa + 6, 110, xb - 6, 110, { stroke: C.V, 'stroke-width': i === 0 ? 5 : i === n ? 3 : 4, 'marker-end': ref(s, 'V') });
-    if (P[i]) txt(s, (xa + xb) / 2, 64, P[i], { fill: C.V, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': n > 2 ? 16 : 15 });
+    if (P[i]) txt(s, (xa + xb) / 2, 64, P[i], { fill: C.V, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': n > 2 ? 17 : 15 });
   }
   blocks.forEach(([nm, eta], i) => {
     const x = x0 + gap + i * (bw + gap);
     s.append(el('rect', { x, y: 75, width: bw, height: 70, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.4 }));
-    txt(s, x + bw / 2, 105, nm, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 16 });
-    txt(s, x + bw / 2, 128, eta, { 'text-anchor': 'middle', 'font-size': n > 2 ? 16 : 15 });
+    txt(s, x + bw / 2, 105, nm, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 17 });
+    txt(s, x + bw / 2, 128, eta, { 'text-anchor': 'middle', 'font-size': n > 2 ? 17 : 15 });
     line(s, x + bw / 2, 147, x + bw / 2, 195, { stroke: '#999', 'stroke-width': 4, 'marker-end': ref(s, 'D') });
     txt(s, x + bw / 2, 218, o.loss?.[i] ?? (n > 2 ? 'Wärme' : 'Verlust (Wärme)'), { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
   });
@@ -217,7 +217,7 @@ export function pruefstand(o: { P1?: string; M?: string; n?: string } = {}) {
   // Motor
   s.append(el('rect', { x: 120, y: 100, width: 150, height: 100, rx: 10, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.6 }));
   for (let i = 0; i < 6; i++) line(s, 140 + i * 22, 108, 140 + i * 22, 192, { stroke: C.STAHLRAND, 'stroke-width': 1 });
-  txt(s, 195, 225, 'Motor', { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600 });
+  txt(s, 195, 244, 'Motor', { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600 });
   boden(s, 110, 212, 470, 12);
   s.append(el('rect', { x: 130, y: 200, width: 130, height: 12, fill: C.GESTELL, stroke: '#555' }));
   // Welle mit Messwelle

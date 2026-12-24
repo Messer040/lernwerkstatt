@@ -875,7 +875,7 @@ export const AUFGABEN: Task[] = [
     gen: erst({ vf: 16, a: 2 }, () => ({ vf: pick([8, 10, 12, 16, 20]), a: pick([1, 1.5, 2, 2.5]) })),
     draw: (p) => {
       const vs = p.vf / 60, t = vs / p.a;
-      return vt([[0, vs * 1000], [t * 1000, 0]], { tmax: Math.ceil(t * 10) * 100 + 100, dt: 100, dv: 100, vl: 'v in mm/s', titel: 'Verzögern bis zum Stand (t in ms)', marken: [{ t: (t * 1000) / 3, v: (vs * 1000) / 3, text: 's' }] });
+      return vt([[0, vs * 1000], [t * 1000, 0]], { tmax: Math.ceil(t * 10) * 100 + 100, dt: 100, dv: 100, vl: 'v in mm/s', tl: 't in ms', titel: 'Verzögern bis zum Stand', marken: [{ t: (t * 1000) / 3, v: (vs * 1000) / 3, text: 's' }] });
     },
     text: (p) => `Ein Werkzeugschlitten fährt mit der Vorschubgeschwindigkeit ${w('v_f = ' + p.vf + ' m/min')}. Er soll mit der Verzögerung ${w('a = ' + fmt(p.a) + ' m/s²')} zum Stillstand abgebremst werden. Wie gross sind a) die Verzögerungszeit t und b) der Verzögerungsweg s in mm?`,
     asks: (p) => {

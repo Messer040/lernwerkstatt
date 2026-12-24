@@ -118,11 +118,11 @@ export function trommelHub(o: { d: string; mat: string; F?: string; M?: string; 
   boden(s, cx - 90, 10, 180, 14);
   line(s, cx, 24, cx, cy, { stroke: '#555', 'stroke-width': 6 });
   scheibe(s, cx, cy, r);
-  massV(s, cy - r, cy + r, cx - r - 24, o.d, cx - 4);
+  if (o.d) massV(s, cy - r, cy + r, cx - r - 24, o.d, cx - 4);
   seil(s, cx + r, cy, cx + r, 210);
   rect(s, cx + r - 45, 210, 90, 60, farbe(o.mat), 4);
   notiz(s, cx + r, 245, o.mat, { 'text-anchor': 'middle', fill: C.INK });
-  if (o.F) kraft(s, cx + r + 60, 220, cx + r + 60, 300, o.F, cx + r + 70, 300);
+  if (o.F) kraft(s, cx + r, 206, cx + r, 136, o.F, cx + r + 12, 172); // Seilkraft zieht die Last nach oben
   if (o.v) geschw(s, cx + r - 60, 270, cx + r - 60, 200, o.v, cx + r - 70, 236, { 'text-anchor': 'end' });
   if (o.M) txt(s, cx, cy - r - 10, o.M, { fill: C.M, 'font-weight': 600, 'text-anchor': 'middle' });
   if (o.kurbel) {
@@ -196,7 +196,7 @@ export function drehteil(o: { D: string; d: string; L: string; n?: string; v?: s
   const x = 120, y = 60, w = 360, H = 120, h = 80;
   rect(s, x, y, w, H, '#e6e9ee');
   rect(s, x, y + (H - h) / 2, w, h, STAHL);
-  mittellinie(s, x - 20, y + H / 2, x + w + 20, y + H / 2);
+  mittellinie(s, x - 20, y + H / 2, x + w + 9, y + H / 2);
   massV(s, y, y + H, x - 30, o.D, x - 4);
   massV(s, y + (H - h) / 2, y + (H + h) / 2, x + w + 30, o.d, x + w + 4);
   massH(s, x, x + w, y + H + 34, o.L, y + H + 4);

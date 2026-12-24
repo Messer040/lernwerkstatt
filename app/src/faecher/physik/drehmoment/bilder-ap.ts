@@ -1,6 +1,7 @@
 // Bilder zu ap.ts (Abgleich Arbeitsbuch Physik, 22.12.2026). Eigene Motive.
 // Referenzen im Bildkatalog: K0463 (Pedal mit Druckzylinder), K0457 (Endschalter), K0470 (Bundbuchse im Schnitt).
 import { C, LB, blatt, boden, bolzen, drehbock, el, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { freistellen } from '../bild-hilfe';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -11,7 +12,7 @@ const R = (s: S, x: number, y: number, w: number, h: number, a: A = {}) =>
 
 /** Fusspedal einer Nietpresse: Drehpunkt links, Druckstange nahe am Drehpunkt, schräge Fusskraft rechts. */
 export function fusspedal(p: { r1: number; r2: number; phi: number }, o: { r1: string; r2: string; F1: string; F2: string; phi: string; r0?: string }): S {
-  const s = blatt(430, 'Fusspedal mit schräger Fusskraft und Druckstange'), k = 380 / p.r1, xD = 90, y = 200, x2 = xD + p.r2 * k, x1 = xD + p.r1 * k;
+  const s = blatt(430, 'Fusspedal mit schräger Fusskraft und Druckstange'), k = 320 / p.r1, xD = 90, y = 200, x2 = xD + p.r2 * k, x1 = xD + p.r1 * k;
   drehbock(s, xD, y, 90);
   boden(s, xD - 44, y + 90, 88, 12);
   // Zylinder mit Kolben und Druckstange
@@ -38,7 +39,8 @@ export function fusspedal(p: { r1: number; r2: number; phi: number }, o: { r1: s
     const h = (x1 - xD) * Math.cos(a), fx = xD + h * Math.cos(a), fy = y + h * Math.sin(a), dy = fy - yA;
     line(s, x1, yA, x1 - dy * Math.tan(a) - 14 * Math.sin(a), fy + 14 * Math.cos(a), { stroke: C.F, 'stroke-dasharray': '7 5' });
     line(s, xD, y, fx, fy, { stroke: C.L, 'stroke-width': 2.4 });
-    txt(s, fx - 6, fy + 34, o.r0, { fill: C.L, 'font-size': T, 'text-anchor': 'end', ...HALO });
+    txt(s, x2 + 42, fy + 34, o.r0, { fill: C.L, 'font-size': T, ...HALO });
+    freistellen(s, o.F2); // der Hebelarm läuft dahinter durch
   }
   return gross(s, T);
 }

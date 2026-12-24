@@ -40,7 +40,7 @@ export function hebel(o: { b: string; r: string; al: number; t: string }): S {
   // Radius
   const ar = h * 0.55, [rx, ry] = pol(c, R, ar);
   line(s, ...pol(c, 16, ar), rx, ry, { stroke: C.INK, 'stroke-width': LB.schmal, 'marker-end': ref(s, 'D') });
-  const [tx, ty] = pol(c, 245, ar);
+  const [tx, ty] = pol(c, 268, ar);
   text(s, tx, ty - 7, o.r, { fill: C.L, transform: `rotate(${((-ar * 180) / Math.PI).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})` });
   // Bogenmass: Hilfslinien parallel zur Winkelhalbierenden, Masslinie = verschobener Bogen
   for (const a of [-h, h]) { const [x, y] = pol(c, R, a); line(s, x, y, x + dx + 6, y, { 'stroke-width': LB.schmal }); }

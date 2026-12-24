@@ -42,7 +42,8 @@ export function ersatz(o: EB): S {
   });
   if (o.ohneA) { /* Lager A fehlt absichtlich */ } else if (o.Aunten) kraft(s, XA, y + 4, XA, y + 68, o.A, XA - 12, y + 60, { 'text-anchor': 'end' });
   else kraft(s, XA, y + 70, XA, y + 4, o.A, XA - 12, y + 60, { 'text-anchor': 'end' });
-  if (!o.ohneB) kraft(s, XB, y + 70, XB, y + 4, o.B, XB + 12, y + 60);
+  // Lange Beschriftung am rechten Rand: unter den Pfeil
+  if (!o.ohneB) { if (!arme.length && XB + 12 + breite(o.B) > 632) kraft(s, XB, y + 70, XB, y + 4, o.B, XB, y + 92, { 'text-anchor': 'middle' }); else kraft(s, XB, y + 70, XB, y + 4, o.B, XB + 12, y + 60); }
   if (o.mitte) { kraft(s, X(o.mitte.x), y + 70, X(o.mitte.x), y + 4, o.mitte.lab, X(o.mitte.x) + 12, y + 60); txt(s, X(o.mitte.x), y - 10, 'A', { 'font-weight': 600, 'text-anchor': 'middle', 'font-size': 18 }); }
   const [nA, nB] = o.namen ?? ['A', 'B'];
   txt(s, XA - 14, y - 10, nA, { 'font-weight': 600, 'text-anchor': 'end' });

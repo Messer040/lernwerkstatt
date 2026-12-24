@@ -1,5 +1,6 @@
 // Bauteilbilder für das Kapitel «An der Wand».
 import { C, blatt, boden, bolzen, el, kiste, kraft, line, massH, massV, ref, seil, stab, txt, gross } from '../../../core/draw/svg';
+import { breite } from '../bild-hilfe';
 import { fmt } from '../../../core/zahl';
 
 const rad = (a: number) => (a * Math.PI) / 180;
@@ -118,10 +119,12 @@ export function leiter(
   kraft(s, px, py - 12, px, py + 38, o.FG ?? 'F_G', px - 16, py + 8, { 'font-size': 13, 'text-anchor': 'end' });
   kraft(s, mx, my, mx, my + 46, o.FL ?? 'F_L', mx + 16, my + 44, { 'font-size': 13 });
   kraft(s, xW, yT, xW - 66, yT, o.W ?? 'F_W = ?', xW - 70, yT - 8, { 'text-anchor': 'end' });
-  kraft(s, xF, yG + 46, xF, yG + 4, o.N ?? 'F_N = ?', xF + 16, yG + 40);
+  // Steile Leiter: Der Winkel passt nicht zwischen Leiter und Wand, er steht dann unter dem Boden
+  const eng = xW - xF < 54 + breite(`α = ${p.al}°`, 14);
+  kraft(s, xF, yG + 46, xF, yG + 4, o.N ?? 'F_N = ?', xF + (eng ? -12 : 16), yG + 40, eng ? { 'text-anchor': 'end' } : {});
   kraft(s, xF - 76, yG - 6, xF - 6, yG - 6, o.R ?? 'F_R', xF - 80, yG - 12, { 'text-anchor': 'end' });
   s.append(el('path', { d: `M${xF + 46},${yG} A46,46 0 0 0 ${xF + 46 * Math.cos(a)},${yG - 46 * Math.sin(a)}`, fill: 'none', stroke: C.INK }));
-  txt(s, xF + 52, yG - 8, `α = ${p.al}°`, { 'font-size': 13 });
+  txt(s, xF + (eng ? 22 : 52), yG + (eng ? 30 : -8), `α = ${p.al}°`, { 'font-size': 13 });
   txt(s, 30, 30, `Leiterlänge L = ${fmt(p.L)} m`, { fill: C.L, 'font-size': 14 });
   txt(s, 30, 52, `Person bei s = ${fmt(p.s)} m (ab Fuss)`, { fill: C.L, 'font-size': 14 });
   txt(s, 30, 74, `Person: F_G = ${p.FG} N`, { fill: C.F, 'font-size': 14, 'font-weight': 600 });

@@ -70,7 +70,7 @@ export function schwenkkran(p: { h: number; a: number; F: number; G: number; e: 
   massH(s, xm, xe - 10, yO + 238, `a = ${p.a}${u}`, yO + 150, yO + 205);
   txt(s, xm + 30, yO + 258, o.S ?? (p.n > 0 ? `${p.n} Schrauben am Lager O` : 'Lager O nimmt nur waagrechte Kraft auf'), { 'font-size': 16, fill: C.GRAU });
   // Beschriftung über dem Pfeil, mit weissem Rand (liegt über der Wand)
-  if (o.FO) kraft(s, xw + 30, yO, xw - 40, yO, o.FO, xw - 4, yO - 14, { 'font-size': 17, 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' });
+  if (o.FO) kraft(s, xw + 30, yO, xw - 40, yO, o.FO, xw + 4, yO - 20, { 'font-size': 17, stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' });
   return s;
 }
 
@@ -89,7 +89,7 @@ export function zahnradwelle(p: { M: number; d: number; l: number; a: number }, 
   txt(s, 98, y + 4, 'Motor', { 'text-anchor': 'middle', 'font-size': 16 });
   txt(s, xZ + 20, y + R + 14, `d = ${p.d} mm`, { 'font-size': 17, fill: C.L });
   txt(s, xZ + 20, y + R + 34, 'Eingriffswinkel 20°', { 'font-size': 17, fill: C.L });
-  kraft(s, xZ + 34, y - R - 44, xZ + 34, y - R + 2, o.Fn ?? 'F_n = ?', xZ + 44, y - R - 24, { 'font-size': 17 });
+  kraft(s, xZ, y - R - 48, xZ, y - R - 2, o.Fn ?? 'F_n = ?', xZ + 12, y - R - 22, { 'font-size': 17 });
   txt(s, xA - 6, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
   txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600, 'font-size': 17 });
   kraft(s, xA, y + 76, xA, y + 22, o.RA ?? 'F_A = ?', xA - 22, y + 66, { 'font-size': 17, 'text-anchor': 'end' });
@@ -117,7 +117,7 @@ export function riemenscheibe(p: { M: number; d: number; l: number; c: number },
   kraft(s, xP + 40, y + R - 2, xP + 40, y + R + 42, o.F2 ?? 'F_2', xP + 52, y + R + 30, { 'font-size': 17 });
   txt(s, xP + 14, y - R - 10, 'Zugtrum', { 'font-size': 16 });
   txt(s, xP + 14, y + R + 58, 'Leertrum', { 'font-size': 16 });
-  txt(s, xP + 16, y + 4, `d = ${p.d}`, { fill: C.L, 'font-size': 17 });
+  txt(s, xP + 22, y + 7, `d = ${p.d}`, { fill: C.L, 'font-size': 17 });
   txt(s, xA - 6, y - 24, 'A', { 'font-weight': 600, 'text-anchor': 'end', 'font-size': 17 });
   txt(s, xB + 6, y - 24, 'B', { 'font-weight': 600, 'font-size': 17 });
   if (o.RA) kraft(s, xA, y + 22, xA, y + 76, o.RA, xA - 22, y + 66, { 'font-size': 17, 'text-anchor': 'end' });
@@ -141,7 +141,7 @@ export function rampeWinde(p: { m: number; al: number; mu: number; d: number; l:
   s.append(el('rect', { x: xT + 8, y: yT - 56, width: 92, height: 56, rx: 6, fill: '#d7dbe2', stroke: '#555' }));
   s.append(el('circle', { cx: xT + 54, cy: yT - 24, r: 20, fill: C.HOLZ, stroke: '#555' }));
   txt(s, xT + 54, yT - 64, 'Seilwinde', { 'text-anchor': 'middle', 'font-size': 16 });
-  txt(s, x0 + 62, y0 - 8, `α = ${p.al}°`, { 'font-size': 18 });
+  txt(s, x0 + Math.max(62, 30 / Math.tan(a)), y0 - 8, `α = ${p.al}°`, { 'font-size': 18 });
   txt(s, 26, 26, `μ = ${fmt(p.mu)}`, { fill: C.F, 'font-size': 18, 'font-weight': 600 });
   txt(s, 26, 46, `Trommel d = ${p.d} mm`, { fill: C.L, 'font-size': 18 });
   txt(s, 26, 66, `Lager l = ${p.l} mm`, { fill: C.L, 'font-size': 18 });
