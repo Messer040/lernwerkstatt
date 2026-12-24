@@ -79,7 +79,7 @@ export function klemmhebel(a: string, b: string, kraefte = false): S {
   txt(s, 160, 235, '2 Federn parallel,', { 'font-size': FS }); txt(s, 160, 259, 'eine ist verdeckt', { 'font-size': FS });
   txt(s, xS + 40, 228, 'Stange', { 'font-size': FS });
   txt(s, 418, 278, 'Backe', { 'font-size': FS });
-  massH(s, xF, xD, kraefte ? 30 : 56, a, yH - 20); if (!kraefte) massH(s, xD, xS, 56, b, yH - 20);
+  massH(s, xF, xD, kraefte ? 30 : 56, a, yH - 20); massH(s, xD, xS, kraefte ? 30 : 56, b, kraefte ? yH - 86 : yH - 20);
   if (kraefte) {
     kraft(s, xF, yH + 92, xF, yH + 20, '2 · F_F', 34, yH + 66, { 'font-size': FS });
     kraft(s, xS, yH - 84, xS, yH - 20, 'F_K', xS + 14, yH - 88, { 'font-size': FS });
@@ -141,7 +141,7 @@ export function bremshebel(a: string, b: string, kraefte = false): S {
   txt(s, 420, 40, 'Hydraulikzylinder', { 'font-size': FS });
   massV(s, yF, yD, 236, a, xH - 20); massV(s, yZ, yD, 92, b, xH - 20);
   if (kraefte) {
-    kraft(s, 246, yF - 40, xH - 18, yF - 40, 'F_S', 284, yF - 52, { 'font-size': FS });
+    kraft(s, 246, yF - 40, xH - 18, yF - 40, 'F_S', 284, yF - 58, { 'font-size': FS });
     kraft(s, xH + 90, yZ + 34, xH + 18, yZ + 34, 'F_Z', xH + 98, yZ + 62, { 'font-size': FS });
   }
   s.querySelectorAll('text').forEach((t) => { if (Number(t.getAttribute('font-size')) < FS) t.setAttribute('font-size', String(FS)); });
@@ -297,7 +297,7 @@ export const PROBETEST: Task[] = sauber([
     },
     tipps: () => ['Drehpunkt ist der Bolzen unten. Beide Hebelarme beginnen dort.', 'F_Z · b = F_S · a.', 'p = F_Z : (A · η). 1 N/mm² = 10 bar.'],
     loesung: (p) => {
-      const FZ = hebel(p.F, p.a, p.b), A = (Math.PI / 4) * p.d ** 2, pr = druckMit(FZ * 1000, p.d, p.eta);
+      const FZ = hebel(p.F, p.a, p.b), A = Math.round((Math.PI / 4) * p.d ** 2), pr = (FZ * 1000) / (A * p.eta);
       return [
         `a) ${eq(`${f('F_Z')} = ${f('F_S')} · ${l('a')} : ${l('b')} = ${p.F} kN · ${p.a} mm : ${p.b} mm = ${fmt(FZ, 2)} kN`)}`,
         `b) ${eq(`A = π · ${p.d}² mm² : 4 = ${fmt(A, 0)} mm²`)}, ${eq(`p = ${f('F_Z')} : (A · η) = ${fmt(FZ * 1000, 0)} N : (${fmt(A, 0)} mm² · ${fmt(p.eta)}) = ${fmt(pr, 2)} N/mm² = ${fmt(pr * 10, 1)} bar`)}`,

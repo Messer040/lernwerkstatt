@@ -388,7 +388,7 @@ export const AUFGABEN_ABGLEICH: Task[] = [
       const L: Record<N.Fehl, string[]> = {
         ok: [`Richtig gebaut. ${fb} ist das Festlager (beide Ringe auf beiden Seiten gehalten), das andere Lager ist das Loslager (Aussenring mit Spiel).`],
         zweiFest: ['Fehler: Beide Aussenringe sind zwischen Schulter und Deckel verspannt. Die warme Welle wird länger und drückt die Lager axial zusammen. Die Kugeln werden überlastet, das Lager wird heiss.', 'Abhilfe: Bei einem Lager dem Aussenring Spiel geben (Loslager).'],
-        ohneMutter: [`Fehler: Am Festlager ${fb} liegt der Innenring nur am Wellenbund an. Eine Axialkraft nach aussen zieht die Welle aus dem Innenring.`, 'Abhilfe: Nutmutter mit Sicherungsblech oder Sicherungsring aussen am Innenring.'],
+        ohneMutter: [`Fehler: Am Festlager ${fb} liegt der Innenring nur am Wellenbund an. Eine Axialkraft zur Wellenmitte hin zieht die Welle aus dem Innenring.`, 'Abhilfe: Nutmutter mit Sicherungsblech oder Sicherungsring aussen am Innenring.'],
         aussenFrei: [`Fehler: Am Festlager ${fb} liegt der Aussenring nur an der Gehäuseschulter an. Eine Axialkraft nach aussen schiebt Lager und Welle weg.`, 'Abhilfe: Deckel mit Zentrieransatz verspannen oder Sicherungsring in die Gehäusebohrung.'],
       };
       return L[p.f];

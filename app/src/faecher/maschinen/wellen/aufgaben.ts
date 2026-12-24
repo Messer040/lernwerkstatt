@@ -284,7 +284,7 @@ export const AUFGABEN: Task[] = [
         `a) ${eq(`W = π · D³ : 32 = π · (${p.D} mm)³ : 32 = ${fmt(Wv, 0)} mm³`)}`,
         `b) ${eq(`W = π · (D⁴ − d⁴) : (32 · D) = π · (${p.D}⁴ − ${p.d}⁴) mm⁴ : (32 · ${p.D} mm) = ${fmt(Wh, 0)} mm³`)}`,
         `c) ${eq(`Masse weniger = d² : D² · 100 % = ${p.d}² : ${p.D}² · 100 % = ${fmt(mw, 1)} %`)}`,
-        `d) ${eq(`W weniger = (${fmt(Wv, 0)} − ${fmt(Wh, 0)}) : ${fmt(Wv, 0)} · 100 % = ${fmt(ww, 1)} %`)}`,
+        `d) ${eq(`W weniger = (${fmt(Wv, 0)} − ${fmt(Wh, 0)}) : ${fmt(Wv, 0)} · 100 % = ${p.d * 2 === p.D ? '6,25 % ≈ ' : ''}${fmt(ww, 1)} %`)}`,
         `Fazit: ${fmt(mw, 0)} % leichter, aber nur ${fmt(ww, 0)} % weniger fest. Der Werkstoff innen trägt kaum mit. Genau das sagt Machine World 4.1.1: viel weniger Gewicht, wenig weniger Festigkeit.`,
         'Für Torsion gilt dasselbe mit 16 statt 32: W_p = π · (D⁴ − d⁴) : (16 · D).',
       ];

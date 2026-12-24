@@ -15,6 +15,19 @@ const E: [string, string] = ['elastisch', 'Elastisch heisst: Gummi, Kunststoff o
 const D: [string, string] = ['drehstarr', 'Drehstarr heisst: in Drehrichtung fest, aber die Wellen dürfen gegeneinander verlagert sein.'];
 const ST: [string, string] = ['starr', 'Starr heisst: Beide Hälften sind fest verbunden. Die Wellen müssen genau fluchten.'];
 
+/** ku32: Teile, die es auch in einer anderen Kupplung der Liste gibt. Diese Kupplung ist dann keine falsche Antwort. */
+const AUCH: Record<string, string[]> = { Gehäuse: ['Lamellenkupplung'], Flansch: ['Scheibenkupplung'], Reibbelag: ['Lamellenkupplung'], Passfedern: ['Gummihülsenkupplung', 'Bogenzahnkupplung'] };
+/** ku32: Teile in der Mehrzahl. Falsche Aufgaben haben die gleiche Zahl, sonst verrät das Verb die Lösung. */
+const MEHRZAHL = ['Passfedern', 'Bogenzähne', 'Kugeln', 'gerade Kugellaufflächen', 'geschlitzte Spannringe', 'Klemmflächen', 'gehärtete Buchsen', 'Aussenlamellen', 'Innenlamellen'];
+/** ku32: falsche Antworten ziehen. Nur in gen aufrufen, damit sie beim Neuzeichnen gleich bleiben. */
+const falscheTeile = (k: number, t: number) => {
+  const teil = TEILE[k].teile[t][0], mehr = (n: string) => MEHRZAHL.includes(n);
+  return {
+    fk: mischen(TEILE.map((_, j) => j).filter((j) => j !== k && !AUCH[teil]?.includes(TEILE[j].k))).slice(0, 3),
+    ft: mischen(TEILE.flatMap((x, j) => x.teile.map((y, n) => ({ y, w: [j, n] as [number, number] }))).filter(({ y }) => y[0] !== teil && mehr(y[0]) === mehr(teil))).slice(0, 2).map((x) => x.w),
+  };
+};
+
 /** Alle Arten mit Name und Erkennungsmerkmal. */
 export const NAME: Record<Art, [string, string]> = {
   flansch: ['Flanschkupplung (Scheibenkupplung)', 'zwei Scheiben, direkt miteinander verschraubt'],
@@ -146,7 +159,7 @@ const LISTE: Task[] = [
     id: 'ku4', karte: 'nicht', stufe: 2, familie: 'bild', title: 'Eigenschaften zuordnen', src: MW + '4.7.1 (Lösung aus dem Unterricht)',
     gen: () => ({ i: pick(ACHT.map((_, j) => j)), o: ord(3) }),
     draw: (p) => B.kupplungsbild(ACHT[p.i].a),
-    text: (p) => `Das Bild zeigt eine ${ACHT[p.i].name}. Ordne ihr die Eigenschaften zu.`,
+    text: (p) => `Das Bild zeigt diese Kupplung: ${ACHT[p.i].name}. Ordne ihr die Eigenschaften zu.`,
     asks: (p) => fragen471(ACHT[p.i], p.o[0]),
     tipps: () => ['Formschlüssig: Teile greifen ineinander. Kraftschlüssig: Teile werden aufeinander gepresst.', 'Gibt etwas in Drehrichtung nach (Gummi, Feder, Balg)? Dann elastisch und V.', 'Ganz aus Metall? Dann T. Metallfeder- und Metallbalgkupplung haben V und T.'],
     loesung: (p) => { const z = ACHT[p.i]; return [`${z.name}: ${code(z)}.`, z.grund]; },
@@ -363,13 +376,13 @@ const LISTE: Task[] = [
   }),
   task({
     id: 'ku17', karte: 'rechnen', stufe: 3, familie: 'rechnen', title: 'Brechbolzen auslegen', src: 'Kreativ · Rechnen',
-    gen: () => ({ d: pick([5, 6, 8]), r: pick([40, 50, 60, 85]), tau: pick([300, 360, 400]), M: pick([250, 300, 350]) }),
+    gen: () => ({ d: pick([5, 6, 8]), r: pick([40, 50, 60, 85]), tau: pick([300, 360, 400]) }),
     draw: () => B.kupplungsbild('brechbolzen'),
     text: (p) => `Eine Kupplung hat <b>einen</b> Brechbolzen. An der Kerbe ist er ${l('d = ' + p.d + ' mm')} dick, die Scherfestigkeit ist τ_aB = ${p.tau} N/mm². Er sitzt auf dem Radius ${l('r = ' + p.r + ' mm')}. a) Bei welcher Kraft schert er ab? b) Bei welchem Drehmoment trennt die Kupplung?`,
     asks: (p) => { const F = (p.tau * PI * p.d * p.d) / 4; return [{ k: 'a) F', unit: 'N', v: F }, { k: 'b) M', unit: 'N·m', v: (F * p.r) / 1000 }]; },
     fehler: (p) => { const F = (p.tau * PI * p.d * p.d) / 4; return [{ ask: 0, v: 4 * F, msg: 'Du hast π · d² gerechnet. Die Kreisfläche ist π · d² : 4.' }, { ask: 1, v: F * p.r, msg: 'Das sind N·mm. Teile durch 1000 für N·m.' }, { ask: 1, v: (2 * F * p.r) / 1000, msg: 'Es gibt nur einen Bolzen. Der Hebelarm ist r, nicht der Durchmesser.' }]; },
     tipps: () => ['Der Bolzen wird auf Abscherung beansprucht, in einer Ebene.', 'F = τ_aB · S mit S = π · d² : 4.', 'M = F · r. r in Metern einsetzen.'],
-    loesung: (p) => { const S = (PI * p.d * p.d) / 4, F = p.tau * S; return [`a) ${eq(f('F') + ' = τ_aB · S = τ_aB · π · ' + l('d') + '² : 4')}`, eq(f('F') + ' = ' + p.tau + ' N/mm² · ' + fmt(S, 2) + ' mm² = ' + f(fmt(F) + ' N')), `b) ${eq(m('M') + ' = ' + f('F') + ' · ' + l('r') + ' = ' + fmt(F) + ' N · ' + fmt(p.r / 1000, 3) + ' m = ' + m(fmt((F * p.r) / 1000) + ' N·m'))}`, 'Dickerer Bolzen: Das Grenzmoment steigt mit d². Darum nie einfach einen dickeren einsetzen.']; },
+    loesung: (p) => { const S = (PI * p.d * p.d) / 4, F = p.tau * S; return [`a) ${eq(f('F') + ' = τ_aB · S = τ_aB · π · ' + l('d') + '² : 4')}`, eq('S = π · (' + p.d + ' mm)² : 4 = ' + fmt(S, 2) + ' mm²'), eq(f('F') + ' = ' + p.tau + ' N/mm² · π · (' + p.d + ' mm)² : 4 = ' + f(fmt(F) + ' N')), `b) ${eq(m('M') + ' = ' + f('F') + ' · ' + l('r') + ' = ' + fmt(F) + ' N · ' + fmt(p.r / 1000, 3) + ' m = ' + m(fmt((F * p.r) / 1000) + ' N·m'))}`, 'Dickerer Bolzen: Das Grenzmoment steigt mit d². Darum nie einfach einen dickeren einsetzen.']; },
     loesungsbild: () => B.gebrochen(),
   }),
   task({
@@ -532,12 +545,11 @@ const LISTE: Task[] = [
   }),
   task({
     id: 'ku32', karte: 'nicht', stufe: 1, familie: 'bild', title: 'Fachwörter: Teil und Kupplung', src: 'nach Machine World 4.7, Beschriftungen der Bilder',
-    gen: () => { const k = pick(TEILE.map((_, j) => j)); return { k, t: pick(TEILE[k].teile.map((_, j) => j)), o: ord(4, 3) }; },
+    gen: () => { const k = pick(TEILE.map((_, j) => j)), t = pick(TEILE[k].teile.map((_, j) => j)); return { k, t, ...falscheTeile(k, t), o: ord(4, 3) }; },
     text: (p) => `Im Unterricht kam das Teil <b>«${TEILE[p.k].teile[p.t][0]}»</b> vor.`,
     asks: (p) => {
-      const g = TEILE[p.k], [teil, fkt] = g.teile[p.t];
-      const andereK = mischen(TEILE.filter((_, j) => j !== p.k)).slice(0, 3);
-      const andereT = mischen(TEILE.flatMap((x) => x.teile).filter((x) => x[0] !== teil)).slice(0, 2);
+      const g = TEILE[p.k], fkt = g.teile[p.t][1];
+      const andereK = p.fk.map((j) => TEILE[j]), andereT = p.ft.map(([j, t]) => TEILE[j].teile[t]);
       return [
         W('a) Zu welcher Kupplung gehört es?', p.o[0], g.k, andereK.map((x) => [x.k, `Dort heissen die Teile: ${x.teile.map((y) => y[0]).join(', ')}.`] as [string, string])),
         W('b) Was macht es?', p.o[1], fkt, andereT.map((x) => [x[1], `Das macht das Teil «${x[0]}».`] as [string, string])),

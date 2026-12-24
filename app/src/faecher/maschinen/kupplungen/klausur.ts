@@ -151,7 +151,7 @@ export const KLAUSUR: Task[] = [
     title: 'Klausur 4: Eigenschaften zuordnen (3 P)',
     gen: () => ({ i: pick(ZU.map((_, j) => j)), o: ord(3, 2, 3) }),
     draw: (p) => B.kupplungsbild(ZU[p.i].a),
-    text: (p) => `Ordnen Sie der abgebildeten ${ZU[p.i].name} zu: a) Bauart (S, D, E), b) Kraftübertragung (F, K), c) besondere Eigenschaften (V, T).`,
+    text: (p) => `Das Bild zeigt diese Kupplung: ${ZU[p.i].name}. Ordnen Sie zu: a) Bauart (S, D, E), b) Kraftübertragung (F, K), c) besondere Eigenschaften (V, T).`,
     asks: (p) => {
       const z = ZU[p.i], bau = 'SDE'.indexOf(z.bau);
       const F: X = ['F = formschlüssig', 'Formschlüssig: Teile greifen ineinander (Passfeder, Zähne, Bolzen, Kugeln).'];

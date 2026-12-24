@@ -23,7 +23,7 @@ export function schraffur(s: S, id: string, winkel = 45, abstand = 7): string {
   return `url(#${full})`;
 }
 
-/** Strich-Punkt-Linie schmal (Mittellinie). */
+/** Strichpunktlinie schmal (Mittellinie). */
 export const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) =>
   line(s, x1, y1, x2, y2, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
 /** Strichlinie schmal (verdeckte Kante). */

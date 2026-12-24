@@ -5,7 +5,7 @@ import { eq, l, m, v } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
 import { kupplung } from '../getriebearten/schaltgetriebe';
-import { buch } from '../../werkstoff/daten';
+import { erst as buch } from '../../../core/erst';
 import { getriebe } from '../getriebearten/bilder';
 import { mischen as gemischt } from '../../../core/zahl';
 
@@ -129,14 +129,14 @@ const LISTE: Task[] = [
     },
     tipps: (p) => [
       'Beide Teilkreise rollen aufeinander ab. Sie haben die gleiche Umfangsgeschwindigkeit.',
-      `d_1 = m · z_1 = ${fmt(p.m * p.z1)} mm = ${fmt(p.m * p.z1 / 1000, 3)} m`,
+      `d_1 = m · z_1 = ${fmt(p.m * p.z1)} mm = ${fmt(p.m * p.z1 / 1000, 4)} m`,
       'v = π · d_1 · n_1, dann von m/min durch 60 in m/s.',
     ],
     loesung: (p) => {
       const d1 = (p.m * p.z1) / 1000;
       return [
         `${eq(l('d_1') + ' = m · z_1 = ' + fmt(p.m) + ' mm · ' + p.z1 + ' = ' + l(fmt(d1 * 1000) + ' mm'))}`,
-        `a) ${eq(v('v') + ' = π · ' + l('d_1') + ' · ' + v('n_1') + ' = π · ' + fmt(d1, 3) + ' m · ' + fmt(p.n1) + ' /min = ' + fmt(PI * d1 * p.n1) + ' m/min = ' + v(fmt((PI * d1 * p.n1) / 60) + ' m/s'))}`,
+        `a) ${eq(v('v') + ' = π · ' + l('d_1') + ' · ' + v('n_1') + ' = π · ' + fmt(d1, 4) + ' m · ' + fmt(p.n1) + ' /min = ' + fmt(PI * d1 * p.n1) + ' m/min = ' + v(fmt((PI * d1 * p.n1) / 60) + ' m/s'))}`,
         `b) ${eq(v('n_2') + ' = ' + v('n_1') + ' · z_1 : z_2 = ' + v(rpm((p.n1 * p.z1) / p.z2)))}`,
         'Kontrolle: v = π · d_2 · n_2 gibt denselben Wert.',
       ];
@@ -215,7 +215,7 @@ const LISTE: Task[] = [
     title: 'Radpaar aus Achsabstand und Übersetzung',
     gen: () => { const mm = pick(MODUL), z1 = rng(16, 30, 2), i = pick([1.5, 2, 2.5, 3]); return { mm, z1, i, z2: z1 * i, a: (mm * (z1 + z1 * i)) / 2 }; },
     draw: (p) => B.reihe({ zs: [p.z1, p.z2], cw: true, oben: ['z_1 = ?', 'z_2 = ?'], nurErster: true }),
-    text: (p) => `Zwei Wellen haben den Achsabstand ${l('a = ' + fmt(p.a) + ' mm')}. Sie sollen mit Zahnrädern vom Modul ${l('m = ' + fmt(p.mm) + ' mm')} und der Übersetzung i = ${fmt(p.i)} verbunden werden. Wie viele Zähne haben a) das Ritzel z_1 und b) das Rad z_2?`,
+    text: (p) => `Zwei Wellen haben den Achsabstand ${l('a = ' + fmt(p.a, 3) + ' mm')}. Sie sollen mit Zahnrädern vom Modul ${l('m = ' + fmt(p.mm) + ' mm')} und der Übersetzung i = ${fmt(p.i)} verbunden werden. Wie viele Zähne haben a) das Ritzel z_1 und b) das Rad z_2?`,
     asks: (p) => [
       { k: 'a) z_1', unit: '', v: p.z1 },
       { k: 'b) z_2', unit: '', v: p.z2 },
@@ -231,10 +231,10 @@ const LISTE: Task[] = [
       `z_1 + i · z_1 = z_1 · (1 + i), also z_1 = ${fmt((2 * p.a) / p.mm)} : ${fmt(1 + p.i)}`,
     ],
     loesung: (p) => [
-      `${eq('z_1 + z_2 = 2 · ' + l('a') + ' : m = 2 · ' + fmt(p.a) + ' : ' + fmt(p.mm) + ' = ' + fmt(p.z1 + p.z2))}`,
+      `${eq('z_1 + z_2 = 2 · ' + l('a') + ' : m = 2 · ' + fmt(p.a, 3) + ' : ' + fmt(p.mm) + ' = ' + fmt(p.z1 + p.z2))}`,
       `${eq('z_1 · (1 + i) = ' + fmt(p.z1 + p.z2))} → ${eq('z_1 = ' + fmt(p.z1 + p.z2) + ' : ' + fmt(1 + p.i) + ' = ' + p.z1)}`,
       `${eq('z_2 = i · z_1 = ' + fmt(p.i) + ' · ' + p.z1 + ' = ' + p.z2)}`,
-      `Probe: ${eq(fmt(p.mm) + ' · (' + p.z1 + ' + ' + p.z2 + ') : 2 = ' + fmt(p.a) + ' mm')}`,
+      `Probe: ${eq(fmt(p.mm) + ' · (' + p.z1 + ' + ' + p.z2 + ') : 2 = ' + fmt(p.a, 3) + ' mm')}`,
     ],
   }),
 
@@ -294,8 +294,8 @@ const LISTE: Task[] = [
         [undefined, 'z_Z steht einmal im Zähler und einmal im Nenner. Es kürzt sich weg.', 'z_Z kürzt sich weg. Die Übersetzung bleibt z_3 : z_1.', 'Der Drehsinn ändert sich: Mit Zwischenrad dreht Rad 3 wie Rad 1.'],
       ),
     }),
-    draw: (p) => B.reihe({ zs: p.z, cw: true, oben: ['Rad 1', 'Zwischenrad', 'Rad 3'] }),
-    text: () => 'Zwischen zwei Zahnrädern sitzt ein drittes Rad, ein Zwischenrad. Was bewirkt es?',
+    draw: (p) => B.reihe({ zs: p.z, cw: true, oben: ['Rad 1', 'Rad Z', 'Rad 3'] }),
+    text: () => 'Zwischen zwei Zahnrädern sitzt ein drittes Rad, ein Zwischenrad (im Bild Rad Z). Was bewirkt es?',
     asks: (p) => [auswahl('Aussage', p.w)],
     tipps: () => ['Schreibe die Gesamtübersetzung als Produkt der zwei Paare.', 'i = (z_Z : z_1) · (z_3 : z_Z)', 'Was passiert mit z_Z? Und wie oft wechselt der Drehsinn?'],
     loesung: () => [
@@ -621,8 +621,8 @@ const LISTE: Task[] = [
     loesung: (p) => {
       const ig = p.i1 * p.i2, eg = p.eta * p.eta;
       return [
-        `${eq('i_ges = ' + fmt(p.i1) + ' · ' + fmt(p.i2) + ' = ' + fmt(ig))}, ${eq('η_ges = ' + fmt(p.eta) + ' · ' + fmt(p.eta) + ' = ' + fmt(eg, 4))}`,
-        `${eq(m('M_1') + ' = ' + m(p.M2 + ' Nm') + ' : (' + fmt(ig) + ' · ' + fmt(eg, 4) + ') = ' + m(fmt(p.M2 / (ig * eg)) + ' Nm'))}`,
+        `${eq('i_ges = ' + fmt(p.i1) + ' · ' + fmt(p.i2) + ' = ' + fmt(ig, 3))}, ${eq('η_ges = ' + fmt(p.eta) + ' · ' + fmt(p.eta) + ' = ' + fmt(eg, 4))}`,
+        `${eq(m('M_1') + ' = ' + m(p.M2 + ' Nm') + ' : (' + fmt(ig, 3) + ' · ' + fmt(eg, 4) + ') = ' + m(fmt(p.M2 / (ig * eg)) + ' Nm'))}`,
         'Kontrolle: Ohne Verluste wären es etwas weniger. Der Motor muss die Verluste mitliefern.',
       ];
     },
@@ -744,7 +744,7 @@ const LISTE: Task[] = [
       const vz = (d: number) => PI * (d / 1000) * nz;
       return [
         `a) ${eq(v('n_Z') + ' = ' + v(rpm(p.n1)) + ' · ' + p.z1 + ' : ' + p.z2 + ' = ' + v(rpm(nz)))}`,
-        `b) ${eq(l('d_2') + ' = m · z_2 = ' + fmt(p.mm) + ' mm · ' + p.z2 + ' = ' + l(fmt(d2) + ' mm'))}, ${eq(v('v_2') + ' = π · ' + fmt(d2 / 1000, 3) + ' m · ' + fmt(nz) + ' /min = ' + v(fmt(vz(d2)) + ' m/min'))}`,
+        `b) ${eq(l('d_2') + ' = m · z_2 = ' + fmt(p.mm) + ' mm · ' + p.z2 + ' = ' + l(fmt(d2) + ' mm'))}, ${eq(v('v_2') + ' = π · ' + fmt(d2 / 1000, 4) + ' m · ' + fmt(nz) + ' /min = ' + v(fmt(vz(d2)) + ' m/min'))}`,
         `c) ${eq(l('d_3') + ' = m · z_3 = ' + fmt(p.mm) + ' mm · ' + p.z3 + ' = ' + l(fmt(d3) + ' mm'))}, ${eq(v('v_3') + ' = ' + v(fmt(vz(d3)) + ' m/min'))}`,
         `In m/s: ${eq(v('v_2') + ' = ' + v(fmt(vz(d2) / 60, 2) + ' m/s'))}, ${eq(v('v_3') + ' = ' + v(fmt(vz(d3) / 60, 2) + ' m/s'))}. Durch 60 teilen.`,
         'Gleiche Welle, gleiche Drehzahl. Verschiedene Durchmesser, verschiedene Umfangsgeschwindigkeit.',
@@ -905,7 +905,7 @@ const LISTE: Task[] = [
         `e) ${eq(l('d_a1') + ' = ' + l('d_1') + ' + 2 · m = ' + fmt(d1) + ' mm + ' + fmt(2 * p.mm) + ' mm = ' + l(fmt(d1 + 2 * p.mm) + ' mm'))}`,
         `f) ${eq(l('d_a2') + ' = ' + fmt(d2) + ' mm + ' + fmt(2 * p.mm) + ' mm = ' + l(fmt(d2 + 2 * p.mm) + ' mm'))}`,
         `g) ${eq(l('a') + ' = (' + l('d_1') + ' + ' + l('d_2') + ') : 2 = (' + fmt(d1) + ' + ' + fmt(d2) + ') mm : 2 = ' + l(fmt((d1 + d2) / 2) + ' mm'))}`,
-        `h) ${eq(v('v') + ' = π · ' + l('d_1') + ' · ' + v('n_1') + ' = π · ' + fmt(d1 / 1000, 3) + ' m · ' + fmt(p.n1 / 60) + ' 1/s = ' + v(fmt((PI * d1 * p.n1) / 60000) + ' m/s'))}`,
+        `h) ${eq(v('v') + ' = π · ' + l('d_1') + ' · ' + v('n_1') + ' = π · ' + fmt(d1 / 1000, 4) + ' m · ' + fmt(p.n1 / 60) + ' 1/s = ' + v(fmt((PI * d1 * p.n1) / 60000) + ' m/s'))}`,
         'Kontrolle: Das Rad z_2 hat dasselbe v: π · d_2 · n_2 gibt dieselbe Zahl.',
       ];
     },
@@ -955,7 +955,7 @@ const LISTE: Task[] = [
         `b) ${eq(v('n_Z') + ' = ' + v('n_1') + ' : i_1 = ' + v(rpm(p.n1)) + ' : ' + fmt(p.i1) + ' = ' + v(rpm(p.n1 / p.i1)))}`,
         `c) ${eq(v('n_ab') + ' = ' + v('n_1') + ' : i_ges = ' + v(rpm(p.n1)) + ' : ' + fmt(i) + ' = ' + v(rpm(p.n1 / i)))}`,
         `d) ${eq(m('M_ab') + ' = ' + m('M_1') + ' · i_ges = ' + m(p.M1 + ' Nm') + ' · ' + fmt(i) + ' = ' + m(fmt(Mab) + ' Nm'))}`,
-        `e) ${eq(l('d_4') + ' = ' + fmt(p.m2) + ' mm · ' + p.z4 + ' = ' + l(fmt(d4) + ' mm'))} → ${eq('F_u = 2 · ' + m('M_ab') + ' : ' + l('d_4') + ' = 2 · ' + fmt(Mab) + ' Nm : ' + fmt(d4 / 1000, 3) + ' m = ' + fmt((2 * Mab) / (d4 / 1000)) + ' N')}`,
+        `e) ${eq(l('d_4') + ' = ' + fmt(p.m2) + ' mm · ' + p.z4 + ' = ' + l(fmt(d4) + ' mm'))} → ${eq('F_u = 2 · ' + m('M_ab') + ' : ' + l('d_4') + ' = 2 · ' + fmt(Mab) + ' Nm : ' + fmt(d4 / 1000, 4) + ' m = ' + fmt((2 * Mab) / (d4 / 1000)) + ' N')}`,
         'f) Zwei Radpaare = zwei Umkehrungen. Die Abtriebswelle dreht gleich wie die Antriebswelle.',
       ];
     },
@@ -1078,11 +1078,11 @@ const LISTE: Task[] = [
       return { g, z2, n1, n2: (n1 * g) / z2 };
     },
     draw: () => getriebe('schnecke'),
-    text: (p) => `Ein Förderband soll mit ${v('n₂ = ' + rpm(p.n2))} laufen. Der Motor hat ${v('n₁ = ' + rpm(p.n1))}. Du nimmst eine ${p.g}-gängige Schnecke. Wie viele Zähne braucht das Schneckenrad?`,
+    text: (p) => `Ein Förderband soll mit ${v('n₂ = ' + fmt(p.n2, 1) + ' /min')} laufen. Der Motor hat ${v('n₁ = ' + rpm(p.n1))}. Du nimmst eine ${p.g}-gängige Schnecke. Wie viele Zähne braucht das Schneckenrad?`,
     asks: (p) => [{ k: 'z₂', unit: '', v: p.z2, tol: 0.001 }],
     fehler: (p) => (p.g > 1 ? [{ ask: 0, v: p.n1 / p.n2, msg: `Das ist nur i. Bei einer ${p.g}-gängigen Schnecke ist z₂ = i · ${p.g}.` }] : []),
     tipps: () => ['Zuerst i = n₁ : n₂.', 'i = z₂ : Gangzahl', 'z₂ = i · Gangzahl'],
-    loesung: (p) => [`${eq('i = ' + v('n_1 : n_2') + ' = ' + p.n1 + ' : ' + fmt(p.n2) + ' = ' + fmt(p.n1 / p.n2))}`, `${eq('z_2 = i · z_1 = ' + fmt(p.n1 / p.n2) + ' · ' + p.g + ' = ' + p.z2)}`],
+    loesung: (p) => [`${eq('i = ' + v('n_1 : n_2') + ' = ' + p.n1 + ' : ' + fmt(p.n2, 1) + ' = ' + fmt(p.n1 / p.n2))}`, `${eq('z_2 = i · z_1 = ' + fmt(p.n1 / p.n2) + ' · ' + p.g + ' = ' + p.z2)}`],
   }),
 
   task({

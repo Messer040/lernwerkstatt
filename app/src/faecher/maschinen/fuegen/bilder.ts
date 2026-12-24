@@ -250,7 +250,7 @@ function lue(s: S, x: number, y: number, t: string, o: Record<string, string | n
  * Überlappverbindung: Seitenansicht (oben) und Draufsicht der Fügefläche (unten).
  * art: Kleben (Klebstoff gelb) oder Löten (Lot rot), Farben wie im Tabellenbuch. F magenta, l_ü, b, s blau.
  */
-export function ueberlapp(o: { art: 'kleben' | 'loeten'; F?: string; l?: string; b?: string; s?: string; schaelen?: boolean }) {
+export function ueberlapp(o: { art: 'kleben' | 'loeten'; F?: string; F2?: string; l?: string; b?: string; s?: string; schaelen?: boolean }) {
   const s = blatt(330, o.art === 'kleben' ? 'Klebeverbindung' : 'Lötverbindung');
   const y = 100, d = 18, xA = 120, xB = 310, xC = 420, xD = 560;
   const farbe = o.art === 'kleben' ? KLEBER : LOT;
@@ -271,7 +271,7 @@ export function ueberlapp(o: { art: 'kleben' | 'loeten'; F?: string; l?: string;
   s.append(el('rect', { x: xB, y: y + d, width: xC - xB, height: 6, fill: farbe, stroke: C.INK, 'stroke-width': 1 }));
   // Kräfte ausserhalb der Bleche
   line(s, xA - 4, yU + d / 2, xA - 74, yU + d / 2, { stroke: C.F, 'stroke-width': 3.2, 'marker-end': ref(s, 'F') });
-  txt(s, xA - 40, yU + d / 2 + 30, o.F ?? 'F', { fill: C.F, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'middle' });
+  txt(s, xA - 40, yU + d / 2 + 30, o.F2 ?? o.F ?? 'F', { fill: C.F, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'middle' });
   line(s, xD + 4, y + d / 2, xD + 70, y + d / 2, { stroke: C.F, 'stroke-width': 3.2, 'marker-end': ref(s, 'F') });
   txt(s, 634, y - 12, o.F ?? 'F', { fill: C.F, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'end' });
   massH(s, xB, xC, y - 34, '', y, y);
@@ -311,15 +311,15 @@ export function spannscheiben(o: { FN?: string } = {}) {
 /** Schnapphaken durch ein Blech: lösbar (Nase mit zwei Schrägen) oder unlösbar (Nase innen mit Planfläche). */
 export function schnapp(o: { loesbar: boolean; namen?: boolean }) {
   const s = blatt(270, 'Schnappverbindung');
-  schnitt(s, [[110, 150], [286, 150], [286, 190], [110, 190]]);
+  schnitt(s, [[110, 150], [262, 150], [262, 190], [110, 190]]);
   schnitt(s, [[306, 150], [530, 150], [530, 190], [306, 190]]);
   const d = o.loesbar
-    ? 'M286,30 H298 V194 L318,206 L318,214 L298,228 V250 H286 Z'
-    : 'M286,30 H298 V192 L320,192 L298,228 V250 H286 Z';
+    ? 'M284,30 H298 V184 L320,204 V212 L298,230 V250 H284 Z'
+    : 'M284,30 H298 V192 L320,192 L298,228 V250 H284 Z';
   s.append(el('path', { d, fill: '#9fd3a8', stroke: C.INK, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
   if (o.namen) {
     txt(s, 200, 120, 'elastischer Haken', { 'font-size': 16, 'text-anchor': 'middle' });
-    txt(s, 430, 236, o.loesbar ? 'Nase: Schräge oben und unten' : 'Nase oben: Planfläche', { 'font-size': 16, 'text-anchor': 'middle' });
+    txt(s, 452, 240, o.loesbar ? 'Nase: Schräge oben und unten' : 'Nase oben: Planfläche', { 'font-size': 16, 'text-anchor': 'middle' });
   }
   return gross(s, 17);
 }
@@ -351,7 +351,7 @@ export function position(o: { pos: string }) {
     s.append(el('rect', { x: 315, y: 30, width: 10, height: 210, fill: NAHTRAND }));
     const auf = p === 'PF';
     line(s, 470, auf ? 210 : 60, 470, auf ? 60 : 210, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
-    txt(s, 486, 140, auf ? 'nach oben' : 'nach unten', { 'font-size': 16, fill: C.V });
+    txt(s, 500, 190, auf ? 'nach oben' : 'nach unten', { 'font-size': 16, fill: C.V });
   }
   line(s, 590, 60, 590, 120, { stroke: C.GRAU, 'stroke-width': 2, 'marker-end': ref(s, 'L') });
   txt(s, 590, 145, 'unten', { 'font-size': 15, fill: C.GRAU, 'text-anchor': 'middle' });
@@ -481,22 +481,22 @@ export function glasScheibe(o: { a: string; b: string; s: string; F?: string; kl
   s.append(el('rect', { x: x0, y: y0, width: w, height: h, fill: '#dcefff', stroke: C.INK, 'stroke-width': 2 }));
   // Griffe (Ansicht)
   for (const gx of [x0 + 70, x0 + w - 130]) {
-    s.append(el('rect', { x: gx, y: y0 + 18, width: 60, height: 22, rx: 8, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
-    s.append(el('rect', { x: gx + 6, y: y0 + 40, width: 48, height: 8, fill: KLEBER, stroke: C.INK, 'stroke-width': 1 }));
+    s.append(el('rect', { x: gx + 14, y: y0 + 30, width: 32, height: 48, fill: KLEBER, stroke: C.INK, 'stroke-width': 1 }));
+    s.append(el('rect', { x: gx + 23, y: y0 + 30, width: 14, height: 48, rx: 3, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
   }
   massH(s, x0, x0 + w, y0 + h + 34, o.a, y0 + h, y0 + h);
   massV(s, y0, y0 + h, x0 - 26, o.b, x0);
-  // Seitenansicht: Scheibe dick s, Griff oben, Kraft am Griff
+  // Seitenansicht: Scheibe dick s, Griff links, Kraft senkrecht zur Klebefläche (Zug im Kleber)
   const xs = 500, sd = 16;
   s.append(el('rect', { x: xs, y: y0, width: sd, height: h, fill: '#dcefff', stroke: C.INK, 'stroke-width': 2 }));
   s.append(el('rect', { x: xs - 8, y: y0 + 30, width: 8, height: 48, fill: KLEBER, stroke: C.INK, 'stroke-width': 1 }));
-  s.append(el('path', { d: `M${xs - 8},${y0 + 30} h-34 a10,10 0 0 1 0,48 h34`, fill: 'none', stroke: C.INK, 'stroke-width': 6 }));
+  s.append(el('path', { d: `M${xs - 8},${y0 + 30} h-14 a22,24 0 0 0 0,48 h14`, fill: 'none', stroke: C.INK, 'stroke-width': 6 }));
   massH(s, xs, xs + sd, y0 + h + 34, o.s, y0 + h, y0 + h, { aussen: true });
   if (o.F) {
-    line(s, xs - 52, y0 + 54, xs - 52, y0 - 30, { stroke: C.F, 'stroke-width': 3.2, 'marker-end': ref(s, 'F') });
-    txt(s, xs - 64, y0 - 14, o.F, { fill: C.F, 'font-weight': 600, 'font-size': 18, 'text-anchor': 'end' });
+    line(s, xs - 52, y0 + 54, xs - 104, y0 + 54, { stroke: C.F, 'stroke-width': 3.2, 'marker-end': ref(s, 'F') });
+    txt(s, xs - 55, y0 + 14, o.F, { fill: C.F, 'font-weight': 600, 'font-size': 18, 'text-anchor': 'middle' });
   }
-  if (o.kleber) txt(s, x0 + w / 2, y0 + 80, o.kleber, { 'font-size': 17, fill: C.GRAU, 'text-anchor': 'middle' });
+  if (o.kleber) txt(s, x0 + w / 2, y0 + 112, o.kleber, { 'font-size': 17, fill: C.GRAU, 'text-anchor': 'middle' });
   return gross(s, 17);
 }
 

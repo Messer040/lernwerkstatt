@@ -67,7 +67,7 @@ export const KLAUSUR: Task[] = [
     draw: (p) => innengewinde({ m: `M${p.m}`, titel: 'Innengewinde im Schnitt und in der Seitenansicht' }),
     text: (p) => `Die Platte hat ein Grundloch mit Gewinde M${p.m}. a) Welche Linie stellt den Gewindeaussendurchmesser dar? b) Wie weit geht die Schraffur? c) Was lässt man in der Seitenansicht weg?`,
     asks: (p) => [
-      wahl('a) Aussendurchmesser', p.o[0], 'schmale Volllinie', [['breite Volllinie', 'Breit ist beim Innengewinde der Kerndurchmesser. Er ist die sichtbare Kante.'], ['schmale Strichlinie', 'Strichlinien stehen für verdeckte Kanten. Im Schnitt ist das Gewinde sichtbar.'], ['schmale Strich-Punktlinie', 'Die Strich-Punktlinie ist die Mittellinie, nicht der Gewindedurchmesser.']]),
+      wahl('a) Aussendurchmesser', p.o[0], 'schmale Volllinie', [['breite Volllinie', 'Breit ist beim Innengewinde der Kerndurchmesser. Er ist die sichtbare Kante.'], ['schmale Strichlinie', 'Strichlinien stehen für verdeckte Kanten. Im Schnitt ist das Gewinde sichtbar.'], ['schmale Strichpunktlinie', 'Die Strichpunktlinie ist die Mittellinie, nicht der Gewindedurchmesser.']]),
       wahl('b) Schraffur', p.o[1], 'bis zum Kerndurchmesser', [['bis zum Aussendurchmesser', 'Die Schraffur geht über die schmale Linie hinaus bis zur breiten Linie.'], ['bis zum Flankendurchmesser', 'Der Flankendurchmesser wird gar nicht gezeichnet.']]),
       wahl('c) Seitenansicht', p.o[2], 'die Anfasung', [['den ¾-Kreis', 'Der ¾-Kreis zeigt den Aussendurchmesser. Er gehört dazu.'], ['den Vollkreis', 'Der breite Vollkreis zeigt das Kernloch. Er gehört dazu.']]),
     ],

@@ -8,22 +8,12 @@ import { PUNKTE, reihe } from './bilder';
 import { e12ueber, e12unter } from '../relais/aufgaben';
 import { mischen } from '../../../core/zahl';
 import { AUFGABEN_RB } from './aufgaben-rb';
+import { erst as buch } from '../../../core/erst';
 
 const ug = l; // Gesamtspannung
 const ut = f; // Teilspannung
 const st = m; // Strom
 
-/** Beim ersten Aufruf die Buchwerte, danach Zufallswerte. */
-function buch<P>(b: P, zufall: () => P): () => P {
-  let erst = true;
-  return () => {
-    if (erst) {
-      erst = false;
-      return b;
-    }
-    return zufall();
-  };
-}
 const d3 = (x: number) => fmt(x, 3);
 const BUCH = 'Buch 3.7.1';
 

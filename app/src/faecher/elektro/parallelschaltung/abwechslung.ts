@@ -152,6 +152,7 @@ const P55: Task = task({
   ],
   tipps: (p) => [`Ersatzwiderstand in Reihe: ${p.n} · R. Parallel: R : ${p.n}.`, 'Vergleiche die zwei Ersatzwiderstände: Wie oft passt der kleine in den grossen?', 'I = U : R. Wird R kleiner, wird I im gleichen Verhältnis grösser.'],
   loesung: (p) => [
+    `Formel ohne Zahlen: ${eq(r('R_R = n · R'))}, ${eq(r('R_P = R : n'))} und ${eq(`${m('I')} = ${l('U')} : R`)} (n = Anzahl Stäbe)`,
     `a) Reihe: ${eq(r(`R_R = ${p.n} · R`))}. Parallel: ${eq(r(`R_P = R : ${p.n}`))}. ${eq(`R_R : R_P = ${p.n} · ${p.n} = ${p.n * p.n}`)}. Der Strom wird ${p.n * p.n}-mal so gross.`,
     `b) ${eq(`${m('I_R')} = ${l('U')} : (${p.n} · R) = 230 V : ${p.n * p.R} Ω = ${m(fmt(p.U / (p.n * p.R), 2) + ' A')}`)}`,
     `c) ${eq(`${m('I_P')} = ${l('U')} : (R : ${p.n}) = 230 V : ${fmt(p.R / p.n)} Ω = ${m(fmt((p.U * p.n) / p.R, 2) + ' A')}`)}`,

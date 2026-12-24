@@ -509,7 +509,7 @@ export const AUFGABEN: Task[] = [
       return [wahl('Kurzzeichen', [n[p.i], ...idx.map((x) => n[x])], ['', ...idx.map((x) => w[x])], p.p % 4)];
     },
     tipps: () => ['Lies die Wortangabe: Welches Verfahren?', 'S = surface (Rand), C = case (Einsatz), N = nitriding.', 'CLT ist eine Schichtdicke, keine Härtetiefe.'],
-    loesung: (p) => [['SHD 475 = 1,5 ±0,5: In 1,5 mm Tiefe (± 0,5 mm) noch mindestens 475 HV10 (Grenzhärte, in der Regel 80 % der Oberflächen-Mindesthärte).', 'CHD = 1 ±0,2: Einsatzhärtungs-Härtetiefe 1 mm. Dazu gibt es CD = Aufkohlungstiefe.', 'NHD = 0,3 ±0,05: Nitrier-Härtetiefe 0,3 mm.', 'CLT = (15 ±5) µm: Verbindungsschichtdicke beim Nitrocarburieren.'][p.i], 'Die breite Strich-Punkt-Linie (Typ 04.2) ausserhalb der Kontur zeigt: Dieser Bereich muss wärmebehandelt sein (NA S. 325).'],
+    loesung: (p) => [['SHD 475 = 1,5 ±0,5: In 1,5 mm Tiefe (± 0,5 mm) noch mindestens 475 HV10 (Grenzhärte, in der Regel 80 % der Oberflächen-Mindesthärte).', 'CHD = 1 ±0,2: Einsatzhärtungs-Härtetiefe 1 mm. Dazu gibt es CD = Aufkohlungstiefe.', 'NHD = 0,3 ±0,05: Nitrier-Härtetiefe 0,3 mm.', 'CLT = (15 ±5) µm: Verbindungsschichtdicke beim Nitrocarburieren.'][p.i], 'Die breite Strichpunktlinie (Typ 04.2) ausserhalb der Kontur zeigt: Dieser Bereich muss wärmebehandelt sein (NA S. 325).'],
   }),
 
   task({

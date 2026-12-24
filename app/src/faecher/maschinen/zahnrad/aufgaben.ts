@@ -4,18 +4,8 @@ import { eq, l } from '../../../core/text';
 import { TOL } from '../../../core/pruefen';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst as buch } from '../../../core/erst';
 
-/** Beim ersten Öffnen die Buchwerte, danach Zufallswerte. */
-function buch<P>(b: P, zufall: () => P): () => P {
-  let erst = true;
-  return () => {
-    if (erst) {
-      erst = false;
-      return b;
-    }
-    return zufall();
-  };
-}
 
 const MODUL = [0.8, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5] as const;
 const PI = Math.PI;
@@ -302,8 +292,8 @@ const LISTE: Task[] = [
     id: 'z13', karte: 'paar', stufe: 2, familie: 'umgekehrt', src: 'nach Buch Aufgabe 4.5.9',
     title: 'Zähnezahl des Gegenrades',
     gen: buch({ m: 2, z1: 36, z2: 108 }, () => ({ m: pick(MODUL), z1: rng(14, 40, 1), z2: rng(42, 120, 1) })),
-    draw: (p) => B.paar(p, { m: `m = ${fmt(p.m)} mm`, a: `a = ${fmt(a_(p.m, p.z1, p.z2), 2)} mm`, z2: 'z_2 = ?' }),
-    text: (p) => `Der Achsabstand zweier geradverzahnter Stirnräder ist ${l('a = ' + fmt(a_(p.m, p.z1, p.z2), 2) + ' mm')}. Das erste Zahnrad hat ${p.z1} Zähne und den Modul ${l('m = ' + fmt(p.m) + ' mm')}. Berechne die Zähnezahl z_2 des zweiten Zahnrades.`,
+    draw: (p) => B.paar(p, { m: `m = ${fmt(p.m)} mm`, a: `a = ${fmt(a_(p.m, p.z1, p.z2), 3)} mm`, z2: 'z_2 = ?' }),
+    text: (p) => `Der Achsabstand zweier geradverzahnter Stirnräder ist ${l('a = ' + fmt(a_(p.m, p.z1, p.z2), 3) + ' mm')}. Das erste Zahnrad hat ${p.z1} Zähne und den Modul ${l('m = ' + fmt(p.m) + ' mm')}. Berechne die Zähnezahl z_2 des zweiten Zahnrades.`,
     asks: (p) => [{ k: 'z_2', unit: '', v: p.z2, tol: FEIN }],
     fehler: (p) => [
       { ask: 0, v: p.z1 + p.z2, msg: '2 · a : m ist die Summe beider Zähnezahlen. Ziehe z_1 noch ab.' },
@@ -314,7 +304,7 @@ const LISTE: Task[] = [
       const a = a_(p.m, p.z1, p.z2);
       return [
         `Umstellen: ${eq('z_2 = 2 · ' + l('a') + ' : m − z_1')}`,
-        `Einsetzen: ${eq('z_2 = 2 · ' + fmt(a, 2) + ' mm : ' + fmt(p.m) + ' mm − ' + p.z1)}`,
+        `Einsetzen: ${eq('z_2 = 2 · ' + fmt(a, 3) + ' mm : ' + fmt(p.m) + ' mm − ' + p.z1)}`,
         `Resultat: ${eq('z_2 = ' + (p.z1 + p.z2) + ' − ' + p.z1 + ' = ' + p.z2)}`,
         `Anderer Weg: ${eq(l('d_1') + ' = ' + mm(d_(p.m, p.z1)))}, ${eq(l('d_2') + ' = 2 · a − d_1 = ' + mm(d_(p.m, p.z2)))}, ${eq('z_2 = d_2 : m')}.`,
       ];

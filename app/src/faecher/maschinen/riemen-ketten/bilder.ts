@@ -138,8 +138,8 @@ export function trieb(o: TriebO = {}): S {
   if (o.a1) winkel(s, x1, cy, r1 + 10, r1 + 34, an(R[a], w.ein[a]), w.winkel[a], o.a1);
   if (o.a2) { const i = b; winkel(s, x2, cy, r2 + 10, r2 + 30, o.gekreuzt ? an(R[i], w.aus[i]) : an(R[i], w.ein[i]), w.winkel[i], o.a2); }
   const mx = (x1 + x2) / 2 + (o.rolle ? 45 : 0), my = r1 + ((r2 - r1) * (mx - x1)) / (x2 - x1);
-  if (o.oben) mitte(s, mx - 6, cy - my - 24, o.oben, { 'font-weight': 600 });
-  if (o.unten) mitte(s, mx - 6, cy + my + 38, o.unten, { 'font-weight': 600 });
+  if (o.oben) mitte(s, mx - (o.oben.length > 3 ? 34 : 6), cy - my - 24, o.oben, { 'font-weight': 600 });
+  if (o.unten) mitte(s, mx - (o.unten.length > 3 ? 34 : 6), cy + my + 38, o.unten, { 'font-weight': 600 });
   const u = (x: number, r: number, t?: string) => t && mitte(s, x, cy + r + 38, t, { 'font-weight': 600, fill: C.V });
   u(x1, r1, o.t1); u(x2, r2, o.t2);
   if (o.welle) {

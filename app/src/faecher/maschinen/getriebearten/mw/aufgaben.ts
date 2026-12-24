@@ -200,8 +200,8 @@ const LISTE_G: Task[] = [
     loesung: (p) => { const a = 180 - 360 / p.z, T = 60 / p.n; return [
       `a) ${eq('α = 180° − 360° : z')} = 180° − ${fmt(360 / p.z)}° = ${fmt(a)}°`,
       `Taktzeit: ${eq('T = 1 : ' + v('n_1'))} = 1 : ${p.n}/min = ${fmt(T)} s`,
-      `b) ${eq('t_s = T · α : 360°')} = ${fmt(T)} s · ${fmt(a)}° : 360° = ${fmt((T * a) / 360)} s`,
-      `c) ${eq('t_r = T − t_s')} = ${fmt(T)} s − ${fmt((T * a) / 360)} s = ${fmt(T * (1 - a / 360))} s`,
+      `b) ${eq('t_s = T · α : 360°')} = ${fmt(T)} s · ${fmt(a)}° : 360° = ${fmt((T * a) / 360, 3)} s`,
+      `c) ${eq('t_r = T − t_s')} = ${fmt(T)} s − ${fmt((T * a) / 360, 3)} s = ${fmt(T * (1 - a / 360), 3)} s`,
       'Beim Eintritt steht der Schlitz tangential zur Bahn des Zapfens. Darum beginnt die Drehung ohne Schlag.',
     ]; },
     loesungsbild: (p) => B.malteser(p.z, { lage: 'rast', text: 'Stillstand: Die runde Scheibe sperrt das Kreuz.' }),
@@ -246,8 +246,8 @@ const LISTE_G: Task[] = [
       const n2 = p.s1.map(([a, b]) => (p.nA * a) / b);
       return [
         `${eq(v('n_II') + ' = ' + v('n_a') + ' · z_1 : z_2')} und ${eq(v('n_III') + ' = ' + v('n_II') + ' · z_5 : z_6')}`,
-        ...p.s1.map(([a, b], i) => `Welle II mit z_${1 + 2 * i}/z_${2 + 2 * i}: ${p.nA}/min · ${a} : ${b} = ${v(fmt(n2[i]) + '/min')}`),
-        ...ZEIG.map(([i, j], k) => `${v('n_' + (k + 1))} = ${fmt(n2[i])}/min · ${p.s2[j][0]} : ${p.s2[j][1]} = ${v(fmt(ausgang(p)[k]) + '/min')}`),
+        ...p.s1.map(([a, b], i) => `Welle II mit z_${1 + 2 * i}/z_${2 + 2 * i}: ${p.nA}/min · ${a} : ${b} = ${v(fmt(n2[i], 1) + '/min')}`),
+        ...ZEIG.map(([i, j], k) => `${v('n_' + (k + 1))} = ${fmt(n2[i], 1)}/min · ${p.s2[j][0]} : ${p.s2[j][1]} = ${v(fmt(ausgang(p)[k]) + '/min')}`),
         `Zähnezahlsummen: ${p.s1[0][0] + p.s1[0][1]} und ${p.s1[1][0] + p.s1[1][1]}, ${p.s2[0][0] + p.s2[0][1]} und ${p.s2[1][0] + p.s2[1][1]}. Gleiche Summe heisst gleicher Achsabstand (bei gleichem Modul).`,
       ];
     },

@@ -103,7 +103,7 @@ export function kegelschnitte(cs: Schnitt[], basis: number, o: { loes?: boolean 
     const f = wahreFlaeche(c, basis), a = f[0], b = f[f.length - 1], k = Math.cos(c.w * GRAD), q = Math.sin(c.w * GRAD);
     const vor = c.art === 'ellipse' ? 34 : 18, nach = c.art === 'dreieck' ? 16 : 22;
     const [p1, p2] = [P(a.u - vor * k, a.v - vor * q), P(b.u + nach * k, b.v + nach * q)];
-    // Strich-Punktlinie breit, beginnt und endet mit einem Strich
+    // Strichpunktlinie breit, beginnt und endet mit einem Strich
     line(s, p1[0], p1[1], p2[0], p2[1], { stroke: BL, 'stroke-width': 2.4, 'stroke-dasharray': strichpunkt(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), { d: 1.4 }) });
     if (c.art === 'kreis') wort(s, p1[0] - 4, p1[1] - 8, '0°');
     else if (c.art === 'ellipse') {

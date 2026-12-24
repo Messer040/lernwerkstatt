@@ -43,7 +43,7 @@ export function kraftverteilung(o: { werte?: boolean; titel?: string } = {}): S 
   }
   txt(s, 330 + 110, yM - 14, 'Last je Gewindegang', { 'font-size': 17, 'text-anchor': 'middle' });
   // Vorspannkraft in der Schraube (nach oben gezogen)
-  kraft(s, cx, 70, cx, 22, 'F_V', cx + 12, 40, { 'font-size': 21 });
+  kraft(s, cx, 70, cx, 22, 'F_V', cx + 46, 46, { 'font-size': 21 });
   notiz(s, 330, yA + 40, 'Gang 1 = an der Auflage', {});
   return s;
 }
@@ -121,11 +121,15 @@ export function zylinderschraube(o: { werte?: Partial<Record<'d' | 'L' | 'b' | '
 
 // ------------------------------------------------------------------ Ringschraube
 /** Ringschraube DIN 580 in einem Maschinenteil, Last senkrecht oder unter 45°. */
-export function ringschraube(o: { schraeg?: boolean; last?: string; titel?: string } = {}): S {
+export function ringschraube(o: { schraeg?: boolean; last?: string; masse?: string; gewinde?: string; titel?: string } = {}): S {
   const s = blatt(300, o.titel ?? 'Ringschraube');
   const cx = 320, yP = 210;
   s.append(el('rect', { x: 140, y: yP, width: 360, height: 70, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': K }));
-  notiz(s, 150, yP + 92 - 30, 'Maschinenteil', {});
+  // Text auf Schraffur: weisser Saum
+  const saum = { stroke: '#fff', 'stroke-width': 5, 'paint-order': 'stroke', fill: C.INK, 'font-size': 19 };
+  notiz(s, 150, yP + 42, 'Maschinenteil', saum);
+  if (o.masse) notiz(s, 360, yP + 42, o.masse, saum);
+  if (o.gewinde) notiz(s, cx + 60, yP - 22, o.gewinde, { fill: C.INK, 'font-size': 20, 'font-weight': 700 });
   // Bund und Ring
   rect(s, cx - 34, yP - 18, 68, 18);
   s.append(el('ellipse', { cx, cy: yP - 62, rx: 46, ry: 44, fill: 'none', stroke: C.INK, 'stroke-width': 13 }));
