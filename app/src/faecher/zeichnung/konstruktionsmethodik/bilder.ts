@@ -84,8 +84,9 @@ export function pflichtenheft(frage?: number): S {
   }
   R(s, cx - 95, cy - 55, 190, 110, { fill: '#dbe7f5', rx: 4 });
   L(s, cx, cy - 55, cx, cy + 55, { stroke: C.STAHLRAND });
-  T(s, cx, cy - 8, 'Pflicht-', { ...mitte, 'font-size': 22, 'font-weight': 700, fill: C.L });
-  T(s, cx, cy + 20, 'heft', { ...mitte, 'font-size': 22, 'font-weight': 700, fill: C.L });
+  const titel = { ...mitte, 'font-size': 22, 'font-weight': 700, fill: C.L, 'paint-order': 'stroke', stroke: '#dbe7f5', 'stroke-width': 8, 'stroke-linejoin': 'round' }; // Falz hinter dem Titel unterbrochen
+  T(s, cx, cy - 8, 'Pflicht-', titel);
+  T(s, cx, cy + 20, 'heft', titel);
   return s;
 }
 
@@ -127,7 +128,7 @@ export function zeitplan(rows: Balken[], tage: number, o: { titel?: string; frag
 /** Matrix: Zeilen = Teilfunktionen, Spalten = Lösungen. weg = gewählte Spalte je Zeile (Linie), frage = Zeile mit «?». */
 export function morphKasten(fkt: string[], loes: string[][], o: { weg?: number[]; frage?: number; leer?: boolean } = {}): S {
   const nMax = Math.max(...loes.map((z) => z.length));
-  const x0 = 175, cw = Math.min(120, (630 - x0) / nMax), rh = 56;
+  const x0 = 150, cw = Math.min(120, (630 - x0) / nMax), rh = 56;
   const s = blatt(70 + fkt.length * rh + 10, 'Morphologischer Kasten');
   T(s, 10, 32, 'Teilfunktionen', { 'font-weight': 700 });
   T(s, x0 + 8, 32, 'Lösungsmöglichkeiten', { 'font-weight': 700 });
@@ -148,14 +149,14 @@ export function morphKasten(fkt: string[], loes: string[][], o: { weg?: number[]
       if (gew) mittel.push([x + cw / 2, y + rh / 2]);
       const zeig = o.frage === i && o.leer ? '' : t;
       const vorher = s.children.length, ws = zeig.split(' ');
-      const fs = cw < 100 ? 18 : 18;
+      const fs = ws.length === 1 && t.length > 12 ? 17 : 18; // «Druckspeicher» braucht Luft zu den Spaltenlinien
       if (ws.length > 1 && zeig.length * fs * 0.52 > cw - 8) {
         T(s, x + cw / 2, y + 24, ws.slice(0, Math.ceil(ws.length / 2)).join(' '), { ...mitte, 'font-size': fs });
         T(s, x + cw / 2, y + 46, ws.slice(Math.ceil(ws.length / 2)).join(' '), { ...mitte, 'font-size': fs });
       } else T(s, x + cw / 2, y + 35, zeig, { ...mitte, 'font-size': fs });
       if (gew) worte.push(...Array.from(s.children).slice(vorher));
     });
-    if (o.frage === i) T(s, x0 - 14, y + 36, '?', { ...mitte, 'font-size': 24, 'font-weight': 700, fill: C.V });
+    if (o.frage === i) T(s, o.leer ? x0 + cw / 2 : x0 - 14, y + 36, '?', { ...mitte, 'font-size': 24, 'font-weight': 700, fill: C.V });
   });
   if (mittel.length > 1) s.append(el('polyline', { points: mittel.map((p) => p.join(',')).join(' '), fill: 'none', stroke: C.V, 'stroke-width': 3, 'stroke-dasharray': '8 5' }));
   // Wörter der gewählten Felder über die Linie legen, mit Rand in der Feldfarbe
@@ -188,19 +189,21 @@ export function blackBox(b: BB, frage?: string): S {
     pfeil(s, 395, yy, 490, yy, C.L, 5);
     T(s, 620, yy - 10, zeig(t), { 'text-anchor': 'end', fill: fb(t) });
   });
-  T(s, 320, 250, 'Randbedingungen (Umwelt)', { ...mitte, fill: C.GRAU });
   b.rand.forEach((t, i) => {
     const x = b.rand.length === 1 ? 320 : 170 + i * (300 / (b.rand.length - 1));
     pfeil(s, x, 330, x, 222, C.M, 4);
     T(s, x, 360, zeig(t), { ...mitte, fill: fb(t) });
   });
+  // Bei einer Vorgabe steht der Pfeil in der Mitte: Wort daneben
+  if (b.rand.length === 1) T(s, 336, 285, 'Randbedingungen (Umwelt)', { fill: C.GRAU });
+  else T(s, 320, 250, 'Randbedingungen (Umwelt)', { ...mitte, fill: C.GRAU, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 6, 'stroke-linejoin': 'round' });
   return s;
 }
 
 // ---------- S-Diagramm ----------
 export interface Punkt { x: number; y: number; name: string }
 /** Stärken-Diagramm: x technisch, y wirtschaftlich, Grenze 0,7, Felder 1–4. */
-export function sDiagramm(pkt: Punkt[], o: { felder?: boolean; grenze?: number } = {}): S {
+export function sDiagramm(pkt: Punkt[], o: { felder?: boolean; grenze?: number; frei?: [number, number, number, number][] } = {}): S {
   const g = o.grenze ?? 0.7;
   const s = blatt(500, 'S-Diagramm (Stärken-Diagramm)');
   const X = (v: number) => 110 + v * 380, Y = (v: number) => 440 - v * 380;
@@ -225,18 +228,36 @@ export function sDiagramm(pkt: Punkt[], o: { felder?: boolean; grenze?: number }
   const yl = el('text', { x: 0, y: 0, 'font-size': FS, fill: C.L, 'font-weight': 700, transform: `translate(32 ${Y(0.5)}) rotate(-90)`, 'text-anchor': 'middle' });
   yl.textContent = 'wirtschaftliche Wertigkeit y →';
   s.append(yl);
-  if (o.felder ?? true) {
-    const kreis = (x: number, y: number, n: string) => {
-      s.append(el('circle', { cx: x, cy: y, r: 15, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
-      T(s, x, y + 6, n, { ...mitte });
-    };
-    kreis(X((1 + g) / 2), Y(0.93), '1'); kreis(X((1 + g) / 2), Y(0.12), '2'); kreis(X(0.12), Y(0.93), '3'); kreis(X(0.12), Y(0.12), '4');
-  }
-  pkt.forEach((p) => {
-    s.append(el('circle', { cx: X(p.x), cy: Y(p.y), r: 8, fill: C.V, stroke: '#fff', 'stroke-width': 2 }));
-    const links = p.x > 0.75;
-    T(s, X(p.x) + (links ? -12 : 12), Y(p.y) - 10, p.name, { 'font-weight': 700, fill: C.V, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'text-anchor': links ? 'end' : 'start' });
+  // Namen und Feldnummern so setzen, dass sich nichts deckt (Punkte liegen bei Zufallswerten überall)
+  type Box = [number, number, number, number];
+  const deckt = (a: Box, b: Box) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const summe = (a: Box, bs: Box[]) => bs.reduce((q, b) => q + deckt(a, b), 0);
+  const um = (x: number, y: number, r: number): Box => [x - r, y - r, x + r, y + r];
+  const punkte = pkt.map((p) => um(X(p.x), Y(p.y), 10));
+  const linien: Box[] = [[X(g) - 2, Y(1), X(g) + 2, Y(0)], [X(0), Y(g) - 2, X(1), Y(g) + 2]];
+  const namen: Box[] = [], frei: Box[] = (o.frei ?? []).map(([a, b, c, d]) => [X(a) - 7, Y(d) - 7, X(c) + 7, Y(b) + 7]); // frei = Bereiche für Pfeile
+  const orte = pkt.map((p) => {
+    const w = 11 * p.name.length, x = X(p.x), y = Y(p.y), rechts: [number, number, string] = [x + 12, y - 10, 'start'], links: [number, number, string] = [x - 12, y - 10, 'end'];
+    const wahl = [...(p.x > 0.75 ? [links, rechts] : [rechts, links]), [x + 12, y + 24, 'start'], [x - 12, y + 24, 'end'], [x, y - 16, 'middle'], [x, y + 30, 'middle']] as [number, number, string][];
+    const box = ([tx, ty, an]: [number, number, string]): Box => { const l = an === 'end' ? tx - w : an === 'middle' ? tx - w / 2 : tx; return [l, ty - 15, l + w, ty + 4]; };
+    const kosten = (q: [number, number, string]) => { const b = box(q); return 5 * summe(b, [...punkte, ...namen, ...frei]) + 0.5 * summe(b, linien) + (b[0] < X(0) + 4 || b[2] > X(1) + 30 || b[3] > Y(0) - 4 || b[1] < Y(1) - 24 ? 5000 : 0); };
+    const best = wahl.reduce((m, q) => (kosten(q) < kosten(m) ? q : m));
+    namen.push(box(best));
+    return best;
   });
+  if (o.felder ?? true) {
+    const felder: Box[] = [[X(g), Y(1), X(1), Y(g)], [X(g), Y(g), X(1), Y(0)], [X(0), Y(1), X(g), Y(g)], [X(0), Y(g), X(g), Y(0)]];
+    const start: [number, number][] = [[X((1 + g) / 2), Y(0.93)], [X((1 + g) / 2), Y(0.12)], [X(0.12), Y(0.93)], [X(0.12), Y(0.12)]];
+    felder.forEach(([x1, y1, x2, y2], i) => {
+      const wahl: [number, number][] = [start[i], [x1 + 24, y1 + 24], [x2 - 24, y1 + 24], [x1 + 24, y2 - 24], [x2 - 24, y2 - 24], [x1 + 24, (y1 + y2) / 2], [x2 - 24, (y1 + y2) / 2], [(x1 + x2) / 2, y2 - 24]];
+      const kosten = ([x, y]: [number, number]) => summe(um(x, y, 18), [...punkte, ...namen, ...frei]);
+      const [x, y] = wahl.reduce((m, q) => (kosten(q) < kosten(m) ? q : m));
+      s.append(el('circle', { cx: x, cy: y, r: 15, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
+      T(s, x, y + 6, String(i + 1), { ...mitte });
+    });
+  }
+  pkt.forEach((p) => s.append(el('circle', { cx: X(p.x), cy: Y(p.y), r: 8, fill: C.V, stroke: '#fff', 'stroke-width': 2 })));
+  pkt.forEach((p, i) => T(s, orte[i][0], orte[i][1], p.name, { 'font-weight': 700, fill: C.V, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'text-anchor': orte[i][2] }));
   return s;
 }
 
