@@ -2,6 +2,7 @@
 import {
   C, balken, blatt, boden, bolzen, el, geschw, gross, kiste, kraft, line, massH, massV, mittellinie, moment, radSeite, ref, scheibe, seil, txt, zahnrad, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
+import { massLinks } from '../bild-hilfe';
 
 const gl = (s: SVGSVGElement, x: number, y: number, t: string, o: Record<string, string | number> = {}) =>
   txt(s, x, y, t, { fill: C.M, 'font-weight': 600, 'font-size': 14, ...o });
@@ -70,7 +71,9 @@ export function velo(p: { F: number; l: number; d1: number; d2: number; D: numbe
   bolzen(s, c1, cy);
   bolzen(s, c2, cy);
   kraft(s, c1 - lk, cy - 70, c1 - lk, cy - 10, `F = ${p.F} N`, c1 - lk - 8, cy - 50, { 'text-anchor': 'end' });
-  kraft(s, c2 - 70, cy - r2 - 13, c1 + 70, cy - r1 + 1 - 13, 'F_K = ?', (c1 + c2) / 2 - 10, cy - 72, { 'text-anchor': 'middle' });
+  // parallel zur Kette und links vom Reifen
+  const yK = (x: number) => cy - r1 + ((x - c1) / (c2 - c1)) * (r1 - r2) - 14;
+  kraft(s, 325, yK(325), 240, yK(240), 'F_K = ?', 285, yK(240) - 12, { 'text-anchor': 'middle' });
   if (!o.nurKette) kraft(s, c2 + 6, cy + R + 7, c2 - 95, cy + R + 7, 'F_A = ?', c2 - 100, cy + R + 30);
   massH(s, c1 - lk, c1, cy + 70, `l = ${p.l}`, cy + 10);
   txt(s, 20, 24, `Kettenblatt d_1 = ${p.d1} · Ritzel d_2 = ${p.d2} · Hinterrad D = ${p.D}`, { 'font-size': 14, fill: C.L });
@@ -179,10 +182,12 @@ export function verdichter(p: { M1: number; d1: number; i: number }) {
   txt(s, c1, 20, 'Kompressor (Schwungrad)', { 'font-size': 16, 'text-anchor': 'middle' });
   moment(s, c2, cy, r * 0.6, true);
   gl(s, c2 + 46, cy - 76, `M_1 = ${p.M1} N·m`, { 'text-anchor': 'middle' });
-  kraft(s, 320, cy - R / 2 - 34, 390, cy - R / 2 - 46, 'F = ?', 330, cy - R / 2 - 50);
+  // parallel zum oberen Trum
+  const yT = (x: number) => cy - R + ((x - c1) / (c2 - c1)) * (R - r) - 14;
+  kraft(s, 310, yT(310), 390, yT(390), 'F = ?', 352, yT(310) - 8);
   gl(s, 24, 56, 'M_2 = ?');
   txt(s, 24, 80, `i = ${fmt(p.i)}`, { 'font-size': 14 });
-  massH(s, c2 - r, c2 + r, 300, `d_w1 = ${p.d1}`, cy);
+  massLinks(s, c2 - r, c2 + r, 296, `d_w1 = ${p.d1}`, cy);
   return gross(s, 17); // am Handy sonst unter 9 px
 }
 
@@ -205,36 +210,37 @@ export function winde(p: { dT: number; i: number; l1: number; FG?: number }, o: 
   kiste(s, cx + Rt - 30, cy + 118, 60, 36);
   kraft(s, cx + Rt, cy + 156, cx + Rt, cy + 192, o.FG ?? `F_G = ${fmt(p.FG ?? 0)} kN`, cx + Rt + 10, cy + 186);
   moment(s, cx, cy, Rt * 0.6, false);
-  gl(s, cx + Rz + 8, cy - Rz + 16, 'M_2 = ?');
-  massV(s, cy - Rt, cy + Rt, cx - Rz - 20, `ø${p.dT}`, cx - 6);
+  gl(s, cx + Rz + 8, cy - Rz - 14, 'M_2 = ?');
+  massV(s, cy - Rt, cy + Rt, cx + Rz + 34, `ø${p.dT}`, cx + 6); // rechts: links liegt das Ritzel im Weg
   // Rechts neben dem Seil (13.12.: kreuzte sonst das Seil)
-  txt(s, Math.max(cx + Rz - 30, cx + Rt + 8), cy + Rz + 10, `i = ${fmt(p.i)}`, { 'font-size': 14 });
+  txt(s, Math.max(cx + Rz - 5, cx + Rt + 38), cy + Rz + 14, `i = ${fmt(p.i)}`, { 'font-size': 14 });
   return s;
 }
 
 /** Pkw-Antrieb: Motor, Schaltgetriebe, Kardanwelle, Ausgleichsgetriebe, Rad. */
 export function pkw(p: { M: number; n: number; rR: number }, o: { Fu?: string } = {}) {
   const s = blatt(275, 'Pkw-Antrieb');
-  const yG = 230, rR = 40, xr = 480;
-  boden(s, 20, yG, 600, 10);
-  s.append(el('path', { d: `M60,${yG - 40} Q60,130 140,120 L220,80 Q300,60 400,80 L470,120 Q560,128 570,${yG - 40} Z`, fill: '#e6eef7', stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
-  [160, xr].forEach((x) => {
+  const yG = 230, rR = 40, xr = 460;
+  boden(s, 10, yG, 610, 10);
+  s.append(el('path', { d: `M40,${yG - 40} Q40,130 120,120 L200,80 Q280,60 380,80 L450,120 Q540,128 550,${yG - 40} Z`, fill: '#e6eef7', stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
+  [140, xr].forEach((x) => {
     s.append(el('circle', { cx: x, cy: yG - rR, r: rR, fill: '#444' }));
     s.append(el('circle', { cx: x, cy: yG - rR, r: 16, fill: '#bbb' }));
   });
-  s.append(el('rect', { x: 90, y: 130, width: 60, height: 50, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND }));
-  txt(s, 120, 122, 'Motor', { 'font-size': 16, 'text-anchor': 'middle' });
-  s.append(el('rect', { x: 150, y: 140, width: 40, height: 34, fill: '#cfe0f3', stroke: C.STAHLRAND }));
-  txt(s, 160, 106, 'Schaltgetriebe i', { 'font-size': 16 });
-  line(s, 190, 160, xr - 16, yG - rR, { stroke: '#555', 'stroke-width': 4 });
-  txt(s, 290, 210, 'Kardanwelle', { 'font-size': 16 });
+  s.append(el('rect', { x: 66, y: 130, width: 64, height: 50, rx: 6, fill: C.STAHL, stroke: C.STAHLRAND }));
+  txt(s, 98, 161, 'Motor', { 'font-size': 16, 'text-anchor': 'middle' });
+  s.append(el('rect', { x: 130, y: 140, width: 40, height: 34, fill: '#cfe0f3', stroke: C.STAHLRAND }));
+  txt(s, 176, 116, 'Schaltgetriebe i', { 'font-size': 16 });
+  line(s, 170, 160, xr - 16, yG - rR, { stroke: '#555', 'stroke-width': 4 });
+  txt(s, 250, 212, 'Kardanwelle', { 'font-size': 16 });
   s.append(el('circle', { cx: xr, cy: yG - rR, r: 12, fill: '#cfe0f3', stroke: C.STAHLRAND }));
-  txt(s, xr - 10, 140, 'Ausgleichsgetriebe i_A', { 'font-size': 16, 'text-anchor': 'middle' });
+  txt(s, xr + 20, 143, 'Ausgleichsgetriebe i_A', { 'font-size': 16, 'text-anchor': 'end' });
   kraft(s, xr, yG - 2, xr + 70, yG - 2);
   txt(s, xr + 10, yG + 28, o.Fu ?? 'F_u = ?', { fill: C.F, 'font-weight': 600, 'font-size': 17 });
-  massV(s, yG - rR, yG, xr + rR + 70, `r_R = ${p.rR}`, xr + 4);
+  massV(s, yG - rR, yG, 590, '', xr + 4);
+  txt(s, 632, yG - rR - 10, `r_R = ${p.rR}`, { fill: C.L, 'font-size': 17, 'text-anchor': 'end' });
   gl(s, 90, 40, `M = ${p.M} N·m bei n = ${p.n}/min`, { 'font-size': 17 });
-  return gross(s, 17); // am Handy sonst unter 9 px
+  return gross(s, 18); // am Handy sonst unter 9 px
 }
 
 /** Hubwerk mit zweistufigem Getriebe (Seitenansicht). */

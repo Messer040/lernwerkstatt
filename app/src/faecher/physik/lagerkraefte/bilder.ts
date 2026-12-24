@@ -78,9 +78,9 @@ export function pratze(p: { F: number; a: number; b: number }, o: { RA?: string;
   s.append(el('rect', { x: xS - 5, y: 122, width: 10, height: 112, fill: '#cfe0f3', stroke: C.STAHLRAND }));
   balken(s, xA - 26, xB + 26, 150, 18);
   s.append(el('rect', { x: xS - 13, y: 126, width: 26, height: 15, fill: C.STAHL, stroke: C.STAHLRAND }));
-  txt(s, 80, 209, 'Werkstück', { 'font-size': 15 });
-  txt(s, xB + 122, 209, 'Stützklotz', { 'font-size': 15, 'text-anchor': 'end' });
-  txt(s, 72, 258, 'Frästisch', { 'font-size': 16 });
+  txt(s, 80, 209, 'Werkstück', { 'font-size': 17 });
+  txt(s, xB + 122, 209, 'Stützklotz', { 'font-size': 17, 'text-anchor': 'end' });
+  txt(s, 72, 258, 'Frästisch', { 'font-size': 17 });
   txt(s, xA - 22, 138, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, xB + 22, 138, 'B', { 'font-weight': 600 });
   kraft(s, xS, 50, xS, 120, `F_Sch = ${p.F} kN`, xS + 10, 66);
@@ -88,7 +88,7 @@ export function pratze(p: { F: number; a: number; b: number }, o: { RA?: string;
   kraft(s, xB, 208, xB, 163, o.RB ?? 'F_B = ?', xB + 9, 184, { 'font-size': 16 });
   massH(s, xA, xS, 98, `a = ${p.a}`, 138);
   massH(s, xS, xB, 98, `b = ${p.b}`, 138);
-  return s;
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 function person(s: SVGSVGElement, x: number, yF: number, h = 70, fill = '#5a6673') {

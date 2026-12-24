@@ -1,6 +1,6 @@
 // Bauteilbilder für das Kapitel «An der Wand».
 import { C, blatt, boden, bolzen, el, kiste, kraft, line, massH, massV, ref, seil, stab, txt, gross } from '../../../core/draw/svg';
-import { breite } from '../bild-hilfe';
+import { breite, freistellen } from '../bild-hilfe';
 import { fmt } from '../../../core/zahl';
 
 const rad = (a: number) => (a * Math.PI) / 180;
@@ -73,6 +73,7 @@ export function schraubK(p: { F: number; a: number; h: number }, o: { S?: string
   kraft(s, xL, yTop - 22, xL, yTop + 60, `F = ${p.F} N`, xL + 30, yTop - 14);
   kraft(s, 240, yS + 30, 172, yS + 30, o.S ?? 'F_S = ?', 246, yS + 35);
   txt(s, 176, yS + 14, 'Schraubenkraft', { 'font-size': 15, fill: C.GRAU });
+  freistellen(s, o.S ?? 'F_S = ?');
   massV(s, yS, yK, 78, `h = ${p.h}`, 150);
   massH(s, 150, xL, yTop - 62, `a = ${p.a}`, yTop - 4, yTop - 46);
   return s;

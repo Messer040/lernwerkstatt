@@ -20,7 +20,7 @@ export function fluss(blocks: [string, string][], P: string[], o: { loss?: strin
     txt(s, x + bw / 2, 105, nm, { 'text-anchor': 'middle', 'font-weight': 600, 'font-size': 17 });
     txt(s, x + bw / 2, 128, eta, { 'text-anchor': 'middle', 'font-size': n > 2 ? 17 : 15 });
     line(s, x + bw / 2, 147, x + bw / 2, 195, { stroke: '#999', 'stroke-width': 4, 'marker-end': ref(s, 'D') });
-    txt(s, x + bw / 2, 218, o.loss?.[i] ?? (n > 2 ? 'Wärme' : 'Verlust (Wärme)'), { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
+    txt(s, x + bw / 2, 218, o.loss?.[i] ?? (n > 2 ? 'Wärme' : 'Verlust (Wärme)'), { 'text-anchor': 'middle', 'font-size': n > 2 ? 17 : 16, fill: C.GRAU });
   });
   return s;
 }

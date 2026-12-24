@@ -20,7 +20,15 @@ const hakenTeile = (p: { F: number; al: number }, FA = 'F_A', FQ = 'F_Q', al?: s
 
 // ---------- Wandwinkel (Bild schraubK) ----------
 const geoK = (p: { a: number; h: number }) => { const k = Math.min(330 / p.a, 170 / p.h); return { yS: 106, yK: 106 + p.h * k, xL: 150 + Math.max(p.a * k, 190) }; };
-const kippt = (b: Bild, p: { a: number; h: number }): Bild => dazu(b, (s) => { const q = geoK(p); ring(s, 150, q.yK, 13); bogen(s, 150, q.yK, Math.min(q.xL - 118, (q.yK - 14) / Math.sin(rad(32))), -32, -10, 'kippt ↻', q.xL + 36, Math.max(185, q.yK - 62)); });
+const kippt = (b: Bild, p: { a: number; h: number }): Bild => dazu(b, (s) => {
+  const q = geoK(p);
+  ring(s, 150, q.yK, 13);
+  if ((q.xL - 118) * Math.sin(rad(32)) < q.yK - 14) bogen(s, 150, q.yK, q.xL - 118, -32, -10, 'kippt ↻', q.xL + 36, Math.max(185, q.yK - 62));
+  else { // flacher Winkel: Bogen neben dem Ende des Bauteils, sonst läuft er durch die Kiste
+    const R = q.xL - 96;
+    bogen(s, 150, q.yK, R, (-Math.asin((q.yK - 112) / R) * 180) / Math.PI, 6, 'kippt ↻', q.xL - 70, q.yK + 34);
+  }
+});
 const mitFK = (b: Bild, p: { a: number; h: number }, t: string): Bild => dazu(setz(b, 'Kippkante K', { y: geoK(p).yK + 30 }), (s) => { const y = geoK(p).yK; kraft(s, 158, y, 224, y, t, 232, y + 6, { 'font-size': 17 }); });
 
 // ---------- Leiter ----------

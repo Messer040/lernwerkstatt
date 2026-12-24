@@ -252,15 +252,15 @@ export function pendel(p: { m: number; h: number; h2: number }) {
   s.append(el('rect', { x: hx - 18, y: hy - 14, width: 36, height: 28, fill: C.GESTELL, stroke: '#555' }));
   line(s, px, py, px, py + L, { stroke: '#999', 'stroke-width': 4, 'stroke-dasharray': '6 4' });
   s.append(el('rect', { x: px - 12, y: py + L + 16, width: 24, height: 24, fill: '#f0c987', stroke: '#8a6a3a' }));
-  txt(s, px + 30, py + L + 34, 'Probe', { 'font-size': 15 });
+  txt(s, px + 30, py + L + 34, 'Probe', { 'font-size': 17 });
   const yb = py + L;
   line(s, 140, yb, 520, yb, { stroke: '#777', 'stroke-dasharray': '4 3' });
-  massV(s, hy, yb, 560, `h = ${p.h} mm`, hx + 18);
+  massVNeben(s, hy, yb, 522, `h = ${p.h} mm`, hx + 18, 'r');
   const h2y = yb - (p.h2 / p.h) * (yb - hy);
   line(s, 140, h2y, 300, h2y, { stroke: '#777', 'stroke-dasharray': '4 3' });
   massVNeben(s, h2y, yb, 122, `s_2 = ${p.h2} mm`, 140);
   txt(s, 30, 30, `m = ${fmt(p.m, 3)} kg`, { 'font-size': 14 });
-  return gross(s, 15); // am Handy sonst unter 9 px
+  return gross(s, 17); // am Handy sonst unter 9 px
 }
 
 /** Federkennlinie: F über s, Gerade durch 0 mit zwei Messpunkten. */

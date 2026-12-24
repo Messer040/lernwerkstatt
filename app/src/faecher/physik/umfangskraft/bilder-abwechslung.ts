@@ -21,7 +21,7 @@ export function ritzelRad(p: { z1: number; z2: number }, o: { da: string; d: str
   massV(s, cy - r1, cy + r1, 84, o.d, x1);
   moment(s, x1, cy, Math.min(26, r1 * 0.55), true); moment(s, x2, cy, 40, false);
   const g = { ...T, fill: C.M, 'font-weight': 600, 'text-anchor': 'middle' };
-  txt(s, x1, cy - r1 - 36, o.M1, g); txt(s, x2, cy + 74, o.M2, g);
+  txt(s, x1, cy - r1 - 36, o.M1, g); txt(s, x2 + 34, cy + 74, o.M2, g);
   kraft(s, x1 + r1, cy + 4, x1 + r1, cy + 104, '', 0, 0);
   txt(s, x1 + r1 - 10, cy + 124, o.Fu, { ...T, fill: C.F, 'font-weight': 600, 'text-anchor': 'end' });
   return s;
@@ -60,7 +60,7 @@ export function motorM(k: number) {
 }
 export function motorKennlinie(k: number, grenze?: number) {
   const M = motorM(k);
-  return D.linien({
+  const s = D.linien({
     x: { max: 1600, schritt: 400, zeichen: 'n', einheit: '1/min', teil: 2 },
     y: { max: 50 * k, schritt: 10 * k, zeichen: 'M', einheit: 'N·m', teil: 2 },
     kurven: [
@@ -70,6 +70,17 @@ export function motorKennlinie(k: number, grenze?: number) {
     punkte: grenze ? [{ x: 0, y: 30 * k, t: 'Anlauf', lage: 'or' }, { x: KENN.nK, y: 45 * k, t: 'Kippmoment', lage: 'o' }, { x: KENN.nN, y: 15 * k, t: 'Betrieb', lage: 'ol' }] : [],
     titel: 'Drehmoment-Kennlinie des Motors',
   });
+  // Name unter die Linie: am rechten Ende läuft die Kennlinie durch die Schrift
+  const setze = (name: string, o: { x?: number; dy: number }) => {
+    const t = Array.from(s.querySelectorAll('text')).find((e) => e.textContent === name);
+    if (!t) return;
+    if (o.x) { t.setAttribute('x', String(o.x)); t.setAttribute('text-anchor', 'middle'); }
+    t.setAttribute('y', String(Number(t.getAttribute('y')) + o.dy));
+  };
+  // zwischen Sattel und Kippmoment steht der Name über der Linie, sonst darunter
+  setze('Rutschgrenze', { x: 240, dy: grenze && grenze > 26 * k && grenze < 45 * k ? 0 : 30 });
+  if (grenze && grenze > 45 * k) setze('Kippmoment', { dy: 46 }); // Grenze liegt knapp über dem Kippmoment
+  return s;
 }
 
 /** Zwei Stufenscheiben mit Riemen auf Stufe st (0 = oben), Seitenansicht. */
