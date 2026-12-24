@@ -112,10 +112,10 @@ const EIN: [Art, string, string, Art, string, string][] = [
 const ROLLE: [string, string, Bild, string][] = [
   ['Arbeitsspeicher', 'Spannt man jetzt und braucht es später?', () => B.federbild('spiral', true), 'spannen → später abgeben'],
   ['Stoss- und Schwingungsdämpfer', 'Kommt ein Stoss oder ein Zittern?', () => B.federbein(), 'Stoss → weicher weiter'],
-  ['Rückführelement', 'Muss ein Teil von selbst zurück?', () => B.ventil(), 'auf → Feder drückt wieder zu'],
+  ['Rückführelement', 'Muss ein Teil von selbst zurück?', () => B.ventil(), 'Feder drückt wieder zu'],
   ['Kraftmesser', 'Liest man die Dehnung ab?', () => B.zugMessung({ F: 1, ds: 10 }), 'mehr Kraft → mehr Weg'],
 ];
-export const rolleBild = (r: number, gummi = false) => mitZeilen(gummi ? () => B.federbild('gummi', true) : ROLLE[r][2], [`${ROLLE[r][0]}: ${ROLLE[r][3]}`].map((t) => (t.length > 44 ? `Dämpfer: ${ROLLE[r][3]}` : t)));
+export const rolleBild = (r: number, gummi = false) => mitZeilen(gummi ? () => B.federbild('gummi', true) : ROLLE[r][2], [`${ROLLE[r][0]}: ${ROLLE[r][3]}`].map((t) => (r === 1 ? `Dämpfer: ${ROLLE[r][3]}` : t)));
 export const rollenTafel = (gelb: number[] = []) => H.tafel('Vier Fragen, vier Aufgaben', ROLLE.map(([n, q]) => [n.replace('Stoss- und Schwingungsdämpfer', 'Dämpfer'), q]), { gelb });
 export const ROLLEN = ROLLE.map((r) => r[0]);
 /** Gleiche Reihenfolge wie BEISPIEL in aufgaben.ts. */
@@ -218,7 +218,7 @@ export const ARTEN: SchrittMap = {
   fe20: (p: { i: number; n: string[] }) => {
     const [zahl, ende, funk, x, grund] = PAK[p.i], b: Bild = () => B.tellerDiagramm(p.n, p.i), P = B.PAKETE;
     return E([
-      ['Der Massstab ist ein einzelner Teller. Seine Linie ist gelb. Bei Weg 1 und Kraft 1 ist er flach. Jedes Paket baust du aus solchen Tellern.', H.paketGelb(b, [1])],
+      p.i === 0 ? ['Jede Linie hat einen Endpunkt. Dort ist das Paket ganz flach. Lies bei jeder Linie zwei Zahlen ab: den Weg und die Kraft.', b] : ['Der Massstab ist ein einzelner Teller. Seine Linie ist gelb. Bei Weg 1 und Kraft 1 ist er flach. Jedes Paket baust du aus solchen Tellern.', H.paketGelb(b, [1])],
       [`Zähle beim Paket links. ${zahl}`, H.schichten(P[p.i])],
       [`Jetzt der Endpunkt, zuerst Weg, dann Kraft. ${ende}`, () => B.tellerDiagramm(p.n, p.i, true)],
       [`a) Diese Linie heisst im Diagramm <b>Kennlinie ${p.n[p.i]}</b>.`, H.paketGelb(b, P[p.i])],

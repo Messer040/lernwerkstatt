@@ -43,11 +43,6 @@ export const ORT: Record<'kopf' | 'mutter' | 'schaft' | 'oben' | 'unten' | 'spal
   spaltL: [278, 110, 284, 225], spaltR: [316, 110, 322, 225], gewUnten: [284, 170, 316, 240], stiftMutter: [260, 80, 340, 110], stiftEnde: [284, 58, 316, 80], dehn: [290, 124, 310, 205],
 };
 export const zeig = (b: Bild, ...o: (keyof typeof ORT)[]): Bild => gelbFeld(b, ...o.map((k) => ORT[k]));
-/** F_V-Beschriftung nach rechts rücken, damit der Momentpfeil sie nicht kreuzt. */
-export const ruecke = (b: Bild, was: string, dx: number, dy = 0): Bild => dazu(b, (s) => {
-  const t = [...s.querySelectorAll('text')].find((e) => (e.textContent ?? '').replace(/[\s\u200b]/g, '').startsWith(was));
-  if (t) { t.setAttribute('x', String(Number(t.getAttribute('x')) + dx)); t.setAttribute('y', String(Number(t.getAttribute('y')) + dy)); }
-});
 
 // ------------------------------------------------------------------ Diagramme zum Vergleichen
 /** Zwei (oder mehr) Balken im gleichen Massstab. */
@@ -155,7 +150,7 @@ export const abfall = (art: 'setzen' | 'kriechen' | 'losdrehen' | 'sicher', t: s
 /** Trennfuge rutscht hin und her, die Mutter dreht mit. */
 export const rutschen = (b: Bild): Bild => dazu(b, (s) => {
   const pf = (x1: number, x2: number, y: number) => line(s, x1, y, x2, y, { stroke: C.V, 'stroke-width': 4, 'marker-end': ref(s, 'V') });
-  pf(150, 105, 138); pf(195, 240, 138); pf(195, 240, 195); pf(150, 105, 195);
+  pf(195, 150, 138); pf(195, 240, 195);
   s.append(el('path', { d: 'M352,262 A60,16 0 0 1 248,262', fill: 'none', stroke: C.V, 'stroke-width': 3.6, 'marker-end': ref(s, 'V') }));
 });
 
@@ -245,9 +240,9 @@ export const hebel = (a: number, b: number, o: { FN?: string; FV?: string; arme?
   kraft(s, x0, y + 72, x0, y + 15, o.FN ?? 'F_N', x0 - 40, y + 98, { 'font-size': 20 });
   kraft(s, xs, y - 74, xs, y - 15, o.FV ?? 'F_V', xs + 12, y - 56, { 'font-size': 20 });
   if (o.arme) {
-    const dim = (x1: number, x2: number, yy: number, t: string) => { line(s, x1, yy, x2, yy, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }); M(s, (x1 + x2) / 2, yy - 7, t, { fill: C.L, 'font-size': 19 }); };
-    line(s, x0, y + 104, x0, y + 150); line(s, xb, y + 88, xb, y + 150); line(s, xs, y + 14, xs, y + 128);
-    dim(xs, xb, y + 122, `b = ${b}`); dim(x0, xb, y + 146, `a + b = ${a + b}`);
+    const dim = (x1: number, x2: number, yy: number, t: string, mx = (x1 + x2) / 2) => { line(s, x1, yy, x2, yy, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }); M(s, mx, yy - 7, t, { fill: C.L, 'font-size': 19 }); };
+    line(s, x0, y + 104, x0, y + 150); line(s, xb, y + 88, xb, y + 150); line(s, xs, y + 14, xs, y + 124);
+    dim(xs, xb, y + 116, `b = ${b}`); dim(x0, xb, y + 146, `a + b = ${a + b}`);
   }
 });
 /** Vier Reibstellen am gespannten Werkstück (von vorne). */
@@ -283,11 +278,6 @@ export const rampen = (P1: number, P2: number, hi?: 1 | 2): Bild => neu(300, 'Re
     T(s, 520, y - H / 2 + 7, `P = ${g(P)}`, { fill: C.L, 'font-weight': 700 });
   });
   M(s, 270, 288, 'Grundseite = Umfang, bei beiden gleich', { 'font-size': 18, fill: C.GRAU });
-});
-/** Schraubenschlüssel: Beschriftung F_H nicht unter dem Pfeil. */
-export const fhLinks = (b: Bild): Bild => dazu(b, (s) => {
-  const t = [...s.querySelectorAll('text')].find((e) => (e.textContent ?? '').replace(/[\s\u200b]/g, '').startsWith('FH='));
-  if (t) { t.setAttribute('x', String(Number(t.getAttribute('x')) + 44)); t.setAttribute('text-anchor', 'end'); }
 });
 /** Anziehmoment im Gewinde und unter dem Kopf. */
 export const reibOrte = (b: Bild, gewinde: boolean, kopf: boolean): Bild => dazu(b, (s) => {
@@ -358,8 +348,14 @@ export const kegelig = (): Bild => neu(260, 'Kegeliges Gewinde, Kegel stark übe
   poly(s, [[x0, 40], [xe, 40], ...[...zz].reverse()], hat(s)); poly(s, [[60, zz[0][1]], ...zz, [xe, 215], [60, 215]], C.STAHL);
   mittellinie(s, 40, 236, 560, 236); T(s, 462, 90, 'Muffe'); T(s, 90, 196, 'Rohr, nach vorne dünner');
 });
+/** Rampe von schief(); zwischen 12° und 18° steht α über der Fläche, sonst liegt es auf der Kante. */
+export const rampe = (grad: number, was: ('H' | 'R' | 'N')[] = []): Bild => dazu(schief(grad, was), (s) => {
+  if (grad < 12 || grad >= 18) return;
+  const t = [...s.querySelectorAll('text')].find((e) => e.textContent === 'α');
+  t?.setAttribute('x', '164'); t?.setAttribute('y', String(222 - 90 * Math.sin((grad * Math.PI) / 180)));
+});
 /** Rampe mit der Kraft, die den Klotz senkrecht auf die Fläche presst. */
-export const pressung = (grad: number): Bild => dazu(schief(grad, []), (s) => {
+export const pressung = (grad: number): Bild => dazu(rampe(grad), (s) => {
   const a = (grad * Math.PI) / 180, W = 480, my = 230 - (W * Math.tan(a)) / 2, P = (n: number): [number, number] => [320 - n * Math.sin(a), my - n * Math.cos(a)];
   const [x1, y1] = P(120), [x2, y2] = P(54); kraft(s, x1, y1, x2, y2, 'F_N', x1 + 14, y1 + 26, { 'font-size': 21 });
 });

@@ -17,7 +17,7 @@ const PAAR = ['z₁ und z₂', 'z₃ und z₄', 'z₅ und z₆'];
 const YA = 175, YB = 305, XS = [200, 330, 460];
 const rad = (zs: Zs, i: number) => [(130 * zs[i][0]) / (zs[i][0] + zs[i][1]), (130 * zs[i][1]) / (zs[i][0] + zs[i][1])];
 const paarBox = (st: number, zs: Zs = Z_STANDARD): R4 => { const [a, b] = rad(zs, st - 1); return [XS[st - 1] - 20, YA - a - 9, 40, 130 + a + b + 18]; };
-const blockBox = (st: number, zs: Zs = Z_STANDARD): R4 => { const r = Math.max(...[0, 1, 2].map((i) => rad(zs, i)[0])), x = XS[st - 1] - 45 * (st - 1); return [x - 21, YA - r - 9, 138, 2 * r + 18]; };
+export const blockBox = (st: number, zs: Zs = Z_STANDARD): R4 => { const r = Math.max(...[0, 1, 2].map((i) => rad(zs, i)[0])), x = XS[st - 1] - 45 * (st - 1); return [x - 21, YA - r - 9, 138, 2 * r + 18]; };
 const kuppBox = (k: number): R4 => [XS[k - 1] - 48, YA - 33, 40, 66];
 const obenBox = (k: number): R4 => { const [a] = rad(Z_STANDARD, k - 1); return [XS[k - 1] - 18, YA - a - 9, 36, 2 * a + 14]; };
 const nach = (st: Stufe3): Stufe3 => (st === 3 ? 2 : ((st + 1) as Stufe3));
@@ -81,8 +81,8 @@ export const SCHALT_SCHRITTE: SchrittMap = {
       [`Von sechs Rädern zählen nur zwei: das Paar, das genau übereinander steht. Die anderen Zähnezahlen brauchst du nicht.`, rahmen(O, paarBox(p.st, p.zs))],
       [`Der Motor treibt die obere Welle. Also ist ${zo} <b>treibend</b> und ${zu} <b>getrieben</b>. Für i gilt immer getrieben durch treibend.`, B],
       [`a) ${eq(`i = ${b} : ${a} ${w(i, 3)}`)}. ${i > 1 ? 'Das ist grösser als 1, also ins Langsame.' : 'Das ist kleiner als 1, also ins Schnelle.'}`, mitZeilen(B, [`i = ${zu} : ${zo} = ${b} : ${a} ${w(i, 3)}`], { resultat: true })],
-      [`b) ${eq(`${v('n_2')} = ${p.n1} /min : (${b} : ${a}) = ${p.n1} /min · ${a} : ${b} = ${v(`${fmt(n2)} /min`)}`)}. Durch einen Bruch teilen heisst: mit dem Kehrwert malnehmen.`, mitZeilen(B, [`n_2 = ${p.n1} · ${a} : ${b} = ${fmt(n2)} /min`], { resultat: true })],
-      [`Kontrolle: Am Eingriff laufen oben und unten gleich viele Zähne vorbei. ${eq(`${p.n1} · ${a} = ${fmt(p.n1 * a)}`)} und ${eq(`${fmt(n2)} · ${b} = ${fmt(n2 * b)}`)} Zähne pro Minute.`, mitZeilen(rahmen(B, paarBox(p.st, p.zs)), [`oben ${p.n1} · ${a} = ${fmt(p.n1 * a)}`, `unten ${fmt(n2)} · ${b} = ${fmt(n2 * b)}`])],
+      [`b) ${eq(`${v('n_2')} = ${p.n1} /min : (${b} : ${a}) = ${p.n1} /min · ${a} : ${b} ${w(n2)} /min`)}. Durch einen Bruch teilen heisst: mit dem Kehrwert malnehmen.`, mitZeilen(B, [`n_2 = ${p.n1} · ${a} : ${b} ${w(n2)} /min`], { resultat: true })],
+      [`Kontrolle: Am Eingriff laufen oben und unten gleich viele Zähne vorbei. ${eq(`${p.n1} · ${a} = ${fmt(p.n1 * a)}`)} und ${eq(`${fmt(n2, 2)} · ${b} ${w(n2, 2)[0]} ${fmt(n2 * b)}`)} Zähne pro Minute.`, mitZeilen(rahmen(B, paarBox(p.st, p.zs)), [`oben ${p.n1} · ${a} = ${fmt(p.n1 * a)}`, `unten ${fmt(n2, 2)} · ${b} ${w(n2, 2)[0]} ${fmt(n2 * b)}`])],
     ]);
   },
 
@@ -141,16 +141,16 @@ export const SCHALT_SCHRITTE: SchrittMap = {
   g20: (p: { nmin: number; nmax: number; r: [number, number] }) => {
     const iR = p.r[1] / p.r[0], i56 = KZ.z6 / KZ.z5, g1 = iR * iK1, g2 = iR * iK2;
     const O: Bild = () => kombiniert(null, { zahlen: true }), F = (k: 1 | 2): Bild => () => kombiniert(k, { zahlen: true });
-    const zeile = (n: number, g: number) => `${n} : ${fmt(g, 3)} ≈ ${fmt(n / g)} /min`;
+    const zeile = (n: number, g: number) => `${n} : ${fmt(g, 4)} ≈ ${fmt(n / g, 1)} /min`;
     return E([
       [gegGes(`Motor ${v(`${p.nmin} bis ${p.nmax} /min`)}, Riemenscheiben ${l(`${p.r[0]} mm`)} (Motor) und ${l(`${p.r[1]} mm`)}, Zähnezahlen im Bild`, 'Drehzahlbereich der Spindel mit K1 und mit K2'), O],
       ['Vom Motor bis zur Spindel liegen drei Übersetzungen hintereinander: Riemen, eine Zahnradstufe, dann z₅/z₆. Alle drei werden multipliziert.', rahmen(O, KB.riemen, KB.z56)],
       [`Zwei davon sind immer gleich. Riemen: ${eq(`i_R = ${p.r[1]} : ${p.r[0]} = ${fmt(iR)}`)}. Letztes Paar: ${eq(`i_56 = 60 : 28 ${w(i56, 3)}`)}.`, mitZeilen(rahmen(O, KB.riemen, KB.z56), [`i_R = ${fmt(iR)}   i_56 ${w(i56, 3)}`])],
-      [`K1 geschlossen: z₁ treibt z₂, ${eq('i = 60 : 20 = 3')}. Zusammen: ${eq(`i_ges = ${fmt(iR)} · 3 · 60 : 28 ${w(g1, 3)}`)}.`, mitZeilen(F(1), [`K1: i_ges ${w(g1, 3)}`], { resultat: true })],
+      [`K1 geschlossen: z₁ treibt z₂, ${eq('i = 60 : 20 = 3')}. Zusammen: ${eq(`i_ges = ${fmt(iR)} · 3 · 60 : 28 ${w(g1, 4)}`)}.`, mitZeilen(F(1), [`K1: i_ges ${w(g1, 4)}`], { resultat: true })],
       [`Durch i_ges teilen, einmal für den langsamsten und einmal für den schnellsten Motor: ${eq(zeile(p.nmin, g1))} und ${eq(zeile(p.nmax, g1))}.`, mitZeilen(F(1), [zeile(p.nmin, g1), zeile(p.nmax, g1)])],
-      [`K2 geschlossen: z₃ treibt z₄, ${eq(`i = 32 : 48 ${w(32 / 48, 3)}`)}. Zusammen: ${eq(`i_ges = ${fmt(iR)} · 32 : 48 · 60 : 28 ${w(g2, 3)}`)}.`, mitZeilen(F(2), [`K2: i_ges ${w(g2, 3)}`], { resultat: true })],
+      [`K2 geschlossen: z₃ treibt z₄, ${eq(`i = 32 : 48 ${w(32 / 48, 3)}`)}. Zusammen: ${eq(`i_ges = ${fmt(iR)} · 32 : 48 · 60 : 28 ${w(g2, 4)}`)}.`, mitZeilen(F(2), [`K2: i_ges ${w(g2, 4)}`], { resultat: true })],
       [`Wieder teilen: ${eq(zeile(p.nmin, g2))} und ${eq(zeile(p.nmax, g2))}.`, mitZeilen(F(2), [zeile(p.nmin, g2), zeile(p.nmax, g2)])],
-      [`Kontrolle: Der Riemen und z₅/z₆ sind in beiden Bereichen gleich. K2 muss also ${eq('3 : (32 : 48) = 4,5')}-mal schneller sein. ${eq(`${fmt(p.nmin / g1, 2)} · 4,5 ≈ ${fmt(p.nmin / g2)}`)}. Das passt.`, tafel([['Kupplung', 'n_min in 1/min', 'n_max in 1/min'], ['K1', fmt(p.nmin / g1), fmt(p.nmax / g1)], ['K2', fmt(p.nmin / g2), fmt(p.nmax / g2)]], [140, 200, 200])],
+      [`Kontrolle: Der Riemen und z₅/z₆ sind in beiden Bereichen gleich. K2 muss also ${eq('3 : (32 : 48) = 4,5')}-mal schneller sein. ${eq(`${fmt(p.nmin / g1, 2)} · 4,5 ≈ ${fmt(p.nmin / g2, 1)}`)}. Das passt.`, tafel([['Kupplung', 'n_min in 1/min', 'n_max in 1/min'], ['K1', fmt(p.nmin / g1, 1), fmt(p.nmax / g1, 1)], ['K2', fmt(p.nmin / g2, 1), fmt(p.nmax / g2, 1)]], [140, 200, 200])],
     ]);
   },
 
@@ -248,9 +248,9 @@ export const SCHALT_SCHRITTE: SchrittMap = {
       [gegGes(`${v(`P_1 = ${p.P} kW`)}, ${v(`n_1 = ${p.n1} /min`)}, η = ${fmt(p.eta)}, Zähnezahlen im Bild`, 'a) i_1, i_2, i_3; bei grösster Übersetzung b) n_2, c) P_2, d) M_2'), O],
       [`a) Oben treibt, unten wird getrieben. Für jedes Paar unten durch oben: ${p.zs.map(([a, b], k) => eq(`i_${k + 1} = ${b} : ${a} ${w(i[k])}`)).join(', ')}.`, mitZeilen(O, p.zs.map(([a, b], k) => `i_${k + 1} = ${b} : ${a} ${w(i[k])}`))],
       [`Am grössten ist i_${st}. Hier treibt das kleinste Rad das grösste. Schiebe den Block in diese Stellung. Ab jetzt zählt nur noch dieses Paar.`, rahmen(F, paarBox(st, p.zs))],
-      [`b) Ins Langsame wird geteilt: ${eq(`${v('n_2')} = ${p.n1} : (${zb} : ${za}) = ${p.n1} · ${za} : ${zb} ${w(n2, 1)} /min`)}.`, mitZeilen(F, [`n_2 = ${p.n1} · ${za} : ${zb} ${w(n2, 1)} /min`], { resultat: true })],
+      [`b) Ins Langsame wird geteilt: ${eq(`${v('n_2')} = ${p.n1} : (${zb} : ${za}) = ${p.n1} · ${za} : ${zb} ${w(n2, 2)} /min`)}.`, mitZeilen(F, [`n_2 = ${p.n1} · ${za} : ${zb} ${w(n2, 2)} /min`], { resultat: true })],
       [`c) Ein Teil der Leistung wird zu Wärme. Am Abtrieb bleibt: ${eq(`${v('P_2')} = ${p.P} kW · ${fmt(p.eta)} = ${v(`${fmt(P2, 2)} kW`)}`)}. Die Zähnezahlen spielen dafür keine Rolle.`, mitZeilen(F, [`P_2 = ${p.P} · ${fmt(p.eta)} = ${fmt(P2, 2)} kW`], { resultat: true })],
-      [`Einheiten für d): ${eq(`P_2 = ${fmt(P2 * 1000)} W`)} und ${eq(`n_2 = ${fmt(n2, 1)} : 60 ${w(ns, 3)} 1/s`)}. Nur so kommt N·m heraus.`, mitZeilen(F, [`${fmt(P2, 2)} kW = ${fmt(P2 * 1000)} W`, `${fmt(n2, 1)} /min ${w(ns, 3)} 1/s`])],
+      [`Einheiten für d): ${eq(`P_2 = ${fmt(P2 * 1000)} W`)} und ${eq(`n_2 = ${fmt(n2, 2)} : 60 ${w(ns, 3)} 1/s`)}. Nur so kommt N·m heraus.`, mitZeilen(F, [`${fmt(P2, 2)} kW = ${fmt(P2 * 1000)} W`, `${fmt(n2, 2)} /min ${w(ns, 3)} 1/s`])],
       [`d) ${eq(`${m('M_2')} = ${fmt(P2 * 1000)} W : (2 · π · ${fmt(ns, 3)} 1/s) ≈ ${m(`${fmt(M2)} N·m`)}`)}.`, mitZeilen(F, [`M_2 = ${fmt(P2 * 1000)} : (2 · π · ${fmt(ns, 3)})`, `M_2 ≈ ${fmt(M2)} N·m`], { resultat: true })],
       [`Kontrolle über den Motor: ${eq(`M_1 = ${p.P * 1000} W : (2 · π · ${fmt(p.n1 / 60, 2)} 1/s) ≈ ${fmt(M1)} N·m`)}. Mal ${fmt(iG)} und mal ${fmt(p.eta)} gibt etwa ${fmt(M2)} N·m. Beide Wege führen zum gleichen Wert.`, mitZeilen(F, ['M_1 · i · η ≈ M_2'])],
     ]);
@@ -297,7 +297,7 @@ export const SCHALT_SCHRITTE: SchrittMap = {
     return E([
       [gegGes(`${p.st.length + 1} Wellen, Getriebeplan im Bild`, 'a) Anzahl Drehzahlen, b) Anzahl mit einem Paar mehr im ersten Block, c) Wirkung eines einzelnen Paars'), B],
       ['Zähle nicht die Räder. Zähle zwischen je zwei Wellen die möglichen Radpaare. Ein Block mit blauem Pfeil hat mehrere, ohne Pfeil gibt es nur eines.', tafel([['zwischen Welle', 'Radpaare'], ...p.st.map((k, i) => [`${R[i]} und ${R[i + 1]}`, `${k}`])], [240, 160])],
-      [`Erste Stufe: ${p.st[0]} Paare geben ${p.st[0]} Drehzahlen auf Welle II.`, () => drehzahlStufen(p.st.slice(0, 1))],
+      [`Zeichne das Drehzahlbild in der Reihenfolge der Wellen. Erste Stufe: ${p.st[0]} Paare geben ${p.st[0]} Drehzahlen auf Welle II. (Liegt Welle I im Plan unten, beginnst du auch unten.)`, () => drehzahlStufen(p.st.slice(0, 1))],
       [`Jede davon verzweigt sich in der nächsten Stufe wieder. Hier: ${eq(`${p.st[0]} · ${p.st[1]} = ${p.st[0] * p.st[1]}`)} Drehzahlen auf Welle III. Darum multiplizieren.`, () => drehzahlStufen(p.st.slice(0, 2))],
       [`a) Über alle Stufen: ${eq(`Z = ${p.st.join(' · ')} = ${Z}`)} Drehzahlen.`, () => drehzahlStufen(p.st)],
       [`b) Der erste Block hat neu ${neu[0]} statt ${p.st[0]} Paare: ${eq(`Z = ${neu.join(' · ')} = ${Zn}`)} Drehzahlen.`, T(neu)],

@@ -56,7 +56,7 @@ export const REIBSCHLUSS: SchrittMap = {
   sv25: (p: { d: D4; art: 'sechskant' | 'zylinder'; reihe: 'fein' | 'mittel'; kl: '8.8' | '10.9'; rb: boolean }) => {
     const dw = DW[p.art][p.d], dh = DH[p.reihe][p.d], A = r2(auflage(dw, dh)), FV = tabelle(p.d, p.kl, p.rb).FV, pp = FV / A, bild = bildVon('sv25', p), voll = r2((Math.PI / 4) * dw * dw), loch = r2((Math.PI / 4) * dh * dh), Ar = r2(auflage(dw, dh));
     return E([
-      [gegGes(`${f(`F_V = ${fmt(FV)} N`)}, ${l(`d_w = ${g(dw)} mm`)}, ${l(`d_h = ${g(dh)} mm`)}`, 'Auflagefläche A und Flächenpressung p'), bild],
+      [gegGes(`${f(`F_V = ${fmt(FV)} N`)}, ${l(`${p.art === 'zylinder' ? 'd_k' : 'd_w'} = ${g(dw)} mm`)}, ${l(`d_h = ${g(dh)} mm`)}`, 'Auflagefläche A und Flächenpressung p'), bild],
       ['Der Kopf liegt nicht überall auf. In der Mitte ist das Loch. Es bleibt ein Ring, im Bild rosa.', hebe(bild, 'Kreisring A')],
       [`Volle Kreisfläche des Kopfes: ${eq(`π/4 · (${g(dw)} mm)² = ${z(voll)} mm²`)}. Das Loch fehlt: ${eq(`π/4 · (${g(dh)} mm)² = ${z(loch)} mm²`)}`, balken('Kopf und Loch', [['Kopf', voll, `${z(voll)} mm²`], ['Loch', loch, `${z(loch)} mm²`, '#fff']])],
       [`a) Loch abziehen: ${eq(`A = π/4 · (${g(dw)}² − ${g(dh)}²) mm² = ${z(Ar)} mm²`)}`, mitZeilen(bild, [`A = ${z(Ar)} mm²`], R1)],

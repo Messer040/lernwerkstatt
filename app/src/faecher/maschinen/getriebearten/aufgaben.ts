@@ -193,7 +193,7 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => [
       `Formel: ${eq('i = z_FS : (z_CS − z_FS)')}`,
       `a) ${eq('i = ' + p.zf + ' : (' + p.zc + ' − ' + p.zf + ') = ' + fmt(p.zf / (p.zc - p.zf)))}`,
-      `b) ${eq(v('n_2') + ' = ' + v('n_1') + ' : i = ' + p.n1 + ' /min : ' + fmt(p.zf / (p.zc - p.zf)) + ' = ' + v(fmt((p.n1 * (p.zc - p.zf)) / p.zf) + ' /min'))}`,
+      `b) ${eq(v('n_2') + ' = ' + v('n_1') + ' : i = ' + p.n1 + ' /min : ' + fmt(p.zf / (p.zc - p.zf)) + ' = ' + v(fmt((p.n1 * (p.zc - p.zf)) / p.zf, 2) + ' /min'))}`,
       'c) Der Abtrieb dreht entgegen dem Antrieb. So eine grosse Übersetzung bräuchte mit Stirnrädern mehrere Stufen.',
     ],
     erklaerung: (p) => ({
@@ -322,12 +322,12 @@ export const SCHALT: Task[] = [
         { ask: 1, v: (p.n1 * b) / a, msg: 'Du hast mit i multipliziert. Es gilt n_2 = n_1 : i.' },
       ];
     },
-    tipps: () => ['Nur das Paar im Eingriff zählt. Die anderen Räder drehen nicht mit.', 'Treibend ist das obere Rad, getrieben das untere.', 'i = z_unten : z_oben, n_2 = n_1 : i'],
+    tipps: () => ['Nur das Paar im Eingriff zählt. Die anderen Räder übertragen keine Kraft.', 'Treibend ist das obere Rad, getrieben das untere.', 'i = z_unten : z_oben, n_2 = n_1 : i'],
     loesung: (p) => {
       const [a, b] = p.zs[p.st - 1];
       return [
         `a) ${eq('i = ' + b + ' : ' + a + ' = ' + fmt(b / a))}`,
-        `b) ${eq(v('n_2') + ' = ' + v('n_1') + ' : i = ' + p.n1 + ' /min : ' + fmt(b / a) + ' = ' + v(fmt((p.n1 * a) / b) + ' /min'))}`,
+        `b) ${eq(v('n_2') + ' = ' + v('n_1') + ' : i = ' + p.n1 + ' /min : (' + b + ' : ' + a + ') = ' + p.n1 + ' /min · ' + a + ' : ' + b + ' = ' + v(fmt((p.n1 * a) / b) + ' /min'))}`,
         i_satz(b / a),
       ];
     },
@@ -339,7 +339,7 @@ export const SCHALT: Task[] = [
     gen: () => ({ zs: pick(ZSETS), m: pick([2, 2.5, 3]) }),
     draw: (p) => schieberad(2, { zs: p.zs, fluss: false }),
     text: (p) => `Alle Räder haben den Modul ${l('m = ' + fmt(p.m) + ' mm')}. Die erste Stufe hat z_1 = ${p.zs[0][0]} und z_2 = ${p.zs[0][1]}. Das Rad z_3 hat ${p.zs[1][0]} Zähne. Wie viele Zähne braucht z_4? Wie gross ist der Achsabstand a?`,
-    asks: (p) => [{ k: 'a) z_4', unit: '', v: p.zs[1][1] }, { k: 'b) a', unit: 'mm', v: (p.m * (p.zs[0][0] + p.zs[0][1])) / 2 }],
+    asks: (p) => [{ k: 'a) z_4', unit: '', v: p.zs[1][1] }, { k: 'b) a', unit: 'mm', v: (p.m * (p.zs[0][0] + p.zs[0][1])) / 2, d: 1 }],
     fehler: (p) => [
       { ask: 0, v: (p.zs[1][0] * p.zs[0][1]) / p.zs[0][0], msg: 'Die Übersetzung darf sich ändern, der Achsabstand nicht. Es muss gelten: z_1 + z_2 = z_3 + z_4.' },
       { ask: 1, v: p.m * (p.zs[0][0] + p.zs[0][1]), msg: 'a = m · (z_1 + z_2) : 2. Du hast nicht durch 2 geteilt.' },
@@ -347,7 +347,7 @@ export const SCHALT: Task[] = [
     tipps: () => ['Beide Wellen haben einen festen Abstand. Er gilt für jedes Radpaar.', 'Bei gleichem Modul heisst das: z_1 + z_2 = z_3 + z_4.', 'a = m · (z_1 + z_2) : 2'],
     loesung: (p) => [
       `a) ${eq('z_4 = z_1 + z_2 − z_3 = ' + p.zs[0][0] + ' + ' + p.zs[0][1] + ' − ' + p.zs[1][0] + ' = ' + p.zs[1][1])}`,
-      `b) ${eq('a = m · (z_1 + z_2) : 2 = ' + fmt(p.m) + ' mm · ' + (p.zs[0][0] + p.zs[0][1]) + ' : 2 = ' + l(fmt((p.m * (p.zs[0][0] + p.zs[0][1])) / 2) + ' mm'))}`,
+      `b) ${eq('a = m · (z_1 + z_2) : 2 = ' + fmt(p.m) + ' mm · ' + (p.zs[0][0] + p.zs[0][1]) + ' : 2 = ' + l(fmt((p.m * (p.zs[0][0] + p.zs[0][1])) / 2, 1) + ' mm'))}`,
     ],
   }),
 
@@ -439,9 +439,9 @@ export const KOMBI: Task[] = [
     loesung: (p) => {
       const iR = p.r[1] / p.r[0];
       return [
-        `${eq('i_R = ' + p.r[1] + ' : ' + p.r[0] + ' = ' + fmt(iR))}, ${eq('i_56 = ' + KZ.z6 + ' : ' + KZ.z5 + ' = ' + fmt(KZ.z6 / KZ.z5))}`,
-        `K1: ${eq('i_ges = ' + fmt(iR) + ' · ' + KZ.z2 + '/' + KZ.z1 + ' · ' + fmt(KZ.z6 / KZ.z5) + ' = ' + fmt(iR * iK1))} → ${v(fmt(p.nmin / (iR * iK1)) + ' bis ' + fmt(p.nmax / (iR * iK1)) + ' /min')}`,
-        `K2: ${eq('i_ges = ' + fmt(iR) + ' · ' + KZ.z4 + '/' + KZ.z3 + ' · ' + fmt(KZ.z6 / KZ.z5) + ' = ' + fmt(iR * iK2))} → ${v(fmt(p.nmin / (iR * iK2)) + ' bis ' + fmt(p.nmax / (iR * iK2)) + ' /min')}`,
+        `${eq('i_R = ' + p.r[1] + ' : ' + p.r[0] + ' = ' + fmt(iR))}, ${eq('i_56 = ' + KZ.z6 + ' : ' + KZ.z5 + ' = ' + fmt(KZ.z6 / KZ.z5, 3))}`,
+        `K1: ${eq('i_ges = ' + fmt(iR) + ' · ' + KZ.z2 + '/' + KZ.z1 + ' · ' + fmt(KZ.z6 / KZ.z5, 3) + ' = ' + fmt(iR * iK1, 3))} → ${v(fmt(p.nmin / (iR * iK1), 1) + ' bis ' + fmt(p.nmax / (iR * iK1), 1) + ' /min')}`,
+        `K2: ${eq('i_ges = ' + fmt(iR) + ' · ' + KZ.z4 + '/' + KZ.z3 + ' · ' + fmt(KZ.z6 / KZ.z5, 3) + ' = ' + fmt(iR * iK2, 3))} → ${v(fmt(p.nmin / (iR * iK2), 1) + ' bis ' + fmt(p.nmax / (iR * iK2), 1) + ' /min')}`,
         'K1 gibt den langsamen Bereich (grosses Drehmoment), K2 den schnellen. In jedem Bereich ist die Drehzahl stufenlos.',
       ];
     },
@@ -465,7 +465,7 @@ export const KOMBI: Task[] = [
     fehler: (p) => [{ ask: 1, v: p.nS / (p.langsam ? iK1 : iK2), msg: 'Der Motor dreht schneller als die Spindel: n_M = n_S · i_ges.' }],
     tipps: () => [`Rechne beide Gesamtübersetzungen: mit K1 i = ${fmt(iK1)}, mit K2 i = ${fmt(iK2)}.`, 'n_M = n_S · i_ges. Prüfe, ob n_M zwischen 500 und 3000 /min liegt.', 'Nimm die Kupplung, bei der n_M im Bereich liegt.'],
     loesung: (p) => [
-      `Mit K1: ${eq('n_M = ' + p.nS + ' · ' + fmt(iK1) + ' = ' + fmt(p.nS * iK1) + ' /min')}. Mit K2: ${eq('n_M = ' + p.nS + ' · ' + fmt(iK2) + ' = ' + fmt(p.nS * iK2) + ' /min')}.`,
+      `Mit K1: ${eq('n_M = ' + p.nS + ' · ' + fmt(iK1, 4) + ' = ' + fmt(p.nS * iK1) + ' /min')}. Mit K2: ${eq('n_M = ' + p.nS + ' · ' + fmt(iK2, 4) + ' = ' + fmt(p.nS * iK2) + ' /min')}.`,
       `Nur ${p.langsam ? 'K1' : 'K2'} liegt im Bereich 500 bis 3000 /min. Also ${p.langsam ? 'K1' : 'K2'} schliessen, Motor auf ${v(fmt(p.nS * (p.langsam ? iK1 : iK2)) + ' /min')}.`,
     ],
   }),
@@ -673,8 +673,8 @@ export const PLANET: Task[] = [
       const zH = p.z[0] + 2 * p.z[1], i = 1 + zH / p.z[0];
       return [
         `a) ${eq('z_H = z_S + 2 · z_P = ' + p.z[0] + ' + 2 · ' + p.z[1] + ' = ' + zH)}`,
-        `b) ${eq('i = 1 + z_H : z_S = 1 + ' + zH + ' : ' + p.z[0] + ' = ' + fmt(i))}`,
-        `c) ${eq(v('n_St') + ' = ' + v('n_S') + ' : i = ' + p.n + ' : ' + fmt(i) + ' = ' + v(fmt(p.n / i) + ' /min'))}, gleiche Drehrichtung wie das Sonnenrad.`,
+        `b) ${eq('i = 1 + z_H : z_S = 1 + ' + zH + ' : ' + p.z[0] + ' = ' + fmt(i, 3))}`,
+        `c) ${eq(v('n_St') + ' = ' + v('n_S') + ' : i = ' + p.n + ' : ' + fmt(i, 3) + ' = ' + v(fmt(p.n / i) + ' /min'))}, gleiche Drehrichtung wie das Sonnenrad.`,
       ];
     },
   }),
@@ -703,8 +703,8 @@ export const PLANET: Task[] = [
       const zH = p.z[0] + 2 * p.z[1];
       return [
         `${eq('z_H = ' + p.z[0] + ' + 2 · ' + p.z[1] + ' = ' + zH)}`,
-        `a) ${eq('i = z_H : z_S = ' + zH + ' : ' + p.z[0] + ' = ' + fmt(zH / p.z[0]))}`,
-        `b) ${eq(v('n_H') + ' = ' + p.n + ' : ' + fmt(zH / p.z[0]) + ' = ' + v(fmt((p.n * p.z[0]) / zH) + ' /min'))}`,
+        `a) ${eq('i = z_H : z_S = ' + zH + ' : ' + p.z[0] + ' = ' + fmt(zH / p.z[0], 3))}`,
+        `b) ${eq(v('n_H') + ' = ' + p.n + ' : ' + fmt(zH / p.z[0], 3) + ' = ' + v(fmt((p.n * p.z[0]) / zH) + ' /min'))}`,
         'c) Gegenrichtung. So entsteht zum Beispiel der Rückwärtsgang im Automatikgetriebe.',
       ];
     },

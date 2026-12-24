@@ -4,7 +4,7 @@ import type { SchrittMap } from '../../../core/erklaerung';
 import { E, dazu, gegGes, hebe, mitZeilen, tausche, type Bild } from '../../../core/schritte';
 import { eq, f, l, m } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
-import { ALLES, balken, bildVon, fhLinks, g, leiter, querschnitt, rampen, reibOrte, ru, ruecke, tab, teile, teileKraft, z, zeig, zeilen, zugkurve, zugstab } from './erklaerung-bilder';
+import { ALLES, balken, bildVon, g, leiter, querschnitt, rampen, reibOrte, ru, tab, teile, teileKraft, z, zeig, zeilen, zugkurve, zugstab } from './erklaerung-bilder';
 import * as B from './bilder';
 import { DW as _DW, FV_HAND, NU_B, RB_GEWINDE, REGEL, TB_GEWINDE, dK, fvAusMA, gewindeFuerS, maAusFV, mutterKlasse, re, reMin, reibwinkel, rm, sigmaV, steigungswinkel, tabelle, tb232, ziffern, GRAD, type Gewinde, type Klasse, type MuTB, type TabGewinde } from './rechnen';
 
@@ -22,7 +22,6 @@ const wahlS = (S: number, L: Gewinde[], q = 'S'): { d: Gewinde; vor: string; bil
   const liste = sListe(L), n = { v: S, t: `${z(S)} mm²` };
   return { d, vor, bild: leiter('Gewinde nach dem Spannungsquerschnitt wählen', `Gewinde und Spannungsquerschnitt ${q}`, liste, n, i), leer: leiter('Tabelle der Spannungsquerschnitte', `Gewinde und Spannungsquerschnitt ${q}`, liste, n) };
 };
-const ms = (o: Parameters<typeof B.verbindung>[0]): Bild => { const b: Bild = () => B.verbindung(o); return o?.MA ? ruecke(b, 'F_V'.replace('_', ''), 48) : b; };
 
 export const RECHNEN: SchrittMap = {
   sv5: (p: { kl: Klasse }) => {
@@ -86,7 +85,7 @@ export const RECHNEN: SchrittMap = {
     const Fm = p.F * p.k, FB = ru(Fm / 4), S1 = ru(FB / 256), FB2 = ru(Fm / p.n2), S2 = ru(FB2 / 256), w1 = wahlS(S1, TB_GEWINDE), w2 = wahlS(S2, TB_GEWINDE), bild = bildVon('sv10', p);
     return E([
       [gegGes(`${f(`F = ${fmt(p.F)} N`)}, beim Anfahren bis ${p.k}-mal so viel, Klasse 8.8, ν = 2,5`, `F_B, S und Gewinde bei 4 und bei ${p.n2} Schrauben`), bild],
-      [`Rechne mit dem schlimmsten Fall, nicht mit dem normalen Vorschub. Ein falsches Anfahren genügt für den Bruch: ${eq(`${p.k} · ${fmt(p.F)} N = ${fmt(Fm)} N`)}`, balken('Normaler Vorschub und schlimmster Fall', [['Vorschub', p.F, `${fmt(p.F)} N`], ['falsch angefahren', Fm, `${fmt(Fm)} N`, '#f3b5cc']])],
+      [`Rechne mit dem schlimmsten Fall, nicht mit dem normalen Vorschub. Einmal falsch anfahren kann schon genügen: ${eq(`${p.k} · ${fmt(p.F)} N = ${fmt(Fm)} N`)}`, balken('Normaler Vorschub und schlimmster Fall', [['Vorschub', p.F, `${fmt(p.F)} N`], ['falsch angefahren', Fm, `${fmt(Fm)} N`, '#f3b5cc']])],
       [`a) Diese Kraft teilen sich 4 Schrauben: ${eq(`${f('F_B')} = ${fmt(Fm)} N : 4 = ${f(`${z(FB)} N`)}`)}`, teileKraft(4, `${fmt(Fm)} N`, `F_B = ${z(FB)} N je Schraube`)],
       [`b) Klasse 8.8: R_e = 640 N/mm². ${eq('σ_zul = 640 N/mm² : 2,5 = 256 N/mm²')}. Damit ${eq(`S = ${z(FB)} N : 256 N/mm² = ${z(S1)} mm²`)}`, zugstab('F_B', `S = ${z(S1)} mm²`)],
       [`Wähle das kleinste Gewinde, das reicht. ${w1.vor} Gewählt: <b>M${w1.d}</b> mit ${g(REGEL[w1.d].S)} mm².`, w1.bild],
@@ -137,7 +136,7 @@ export const RECHNEN: SchrittMap = {
   },
 
   sv14: (p: { d: TabGewinde; kl: '8.8' | '10.9'; l: number; mu: MuTB; rb: boolean }) => {
-    const MA = p.rb ? tabelle(p.d, p.kl, true).MA : tb232(p.d, p.kl, p.mu).MA, lm = p.l / 1000, FH = MA / lm, bild = fhLinks(bildVon('sv14', p)), b1 = tausche(bild, ['M_A', `M_A = ${g(MA)} N·m`]);
+    const MA = p.rb ? tabelle(p.d, p.kl, true).MA : tb232(p.d, p.kl, p.mu).MA, lm = p.l / 1000, FH = MA / lm, bild = bildVon('sv14', p), b1 = tausche(bild, ['M_A', `M_A = ${g(MA)} N·m`]);
     const MU = [0.08, 0.12, 0.16] as MuTB[];
     const zt = p.rb ? tab('Buchtabelle bei μ = 0,12', [['Gewinde', 'Klasse', 'M_A in N·m'], [`M${p.d}`, p.kl, g(MA)]], [150, 150, 220], [1, 2]) : tab('Tabellenbuch S. 232', [['M_A in N·m', ...MU.map((q) => `μ = ${g(q)}`)], [`M${p.d} – ${p.kl}`, ...MU.map((q) => g(tb232(p.d, p.kl, q).MA))]], [180, 130, 130, 130], [1, MU.indexOf(p.mu) + 1]);
     return E([
@@ -165,7 +164,7 @@ export const RECHNEN: SchrittMap = {
   },
 
   sv16: (p: { d: Gewinde; MA: number; eta: number }) => {
-    const P = REGEL[p.d].P, Mm = p.MA * 1000, FV = fvAusMA(Mm, P, p.eta), ohne = fvAusMA(Mm, P, 1), bild = ruecke(bildVon('sv16', p), 'FV', 48), e = g(p.eta);
+    const P = REGEL[p.d].P, Mm = p.MA * 1000, FV = fvAusMA(Mm, P, p.eta), ohne = fvAusMA(Mm, P, 1), bild = bildVon('sv16', p), e = g(p.eta);
     return E([
       [gegGes(`M${p.d}, ${l(`P = ${g(P)} mm`)}, ${m(`M_A = ${p.MA} N·m`)}, η = ${e}`, 'Vorspannkraft F_V'), bild],
       ['Beim Drehen wandert die Mutter auf dem Gewinde nach oben. Sie zieht die Schraube lang. Aus dem Drehmoment wird eine Zugkraft.', hebe(bild, `M_A = ${p.MA} N·m`)],
@@ -178,7 +177,7 @@ export const RECHNEN: SchrittMap = {
   },
 
   sv17: (p: { d: Gewinde; FV: number; eta: number }) => {
-    const P = REGEL[p.d].P, MA = maAusFV(p.FV * 1000, P, p.eta) / 1000, ideal = MA * p.eta, bild = ruecke(bildVon('sv17', p), 'FV', 48), e = g(p.eta), N = fmt(p.FV * 1000);
+    const P = REGEL[p.d].P, MA = maAusFV(p.FV * 1000, P, p.eta) / 1000, ideal = MA * p.eta, bild = bildVon('sv17', p), e = g(p.eta), N = fmt(p.FV * 1000);
     return E([
       [gegGes(`M${p.d}, ${l(`P = ${g(P)} mm`)}, ${f(`F_V = ${p.FV} kN`)}, η = ${e}`, 'Anziehdrehmoment M_A'), bild],
       ['Hier läuft es rückwärts. Die Zugkraft in der Schraube ist verlangt. Wie stark musst du dafür drehen?', hebe(bild, 'M_A = ?')],
@@ -229,8 +228,8 @@ export const RECHNEN: SchrittMap = {
   },
 
   sv21: (p: { d: Gewinde; FV: number; muG: number; muK: number }) => {
-    const q = REGEL[p.d], ph = steigungswinkel(q.P, q.d2), rh = reibwinkel(p.muG), dk = dK(p.d), A1 = Number((q.d2 * Math.tan(Number((ph + rh).toFixed(2)) / GRAD)).toFixed(3)), A2 = Number((p.muK * dk).toFixed(3)), MA = (p.FV * (A1 + A2)) / 2, bild = ruecke(bildVon('sv21', p), 'FV', 48), N = fmt(p.FV * 1000), n3 = (x: number) => fmt(x, 3);
-    const roh = ms({ art: 'durchsteck' });
+    const q = REGEL[p.d], ph = steigungswinkel(q.P, q.d2), rh = reibwinkel(p.muG), dk = dK(p.d), A1 = Number((q.d2 * Math.tan(Number((ph + rh).toFixed(2)) / GRAD)).toFixed(3)), A2 = Number((p.muK * dk).toFixed(3)), MA = (p.FV * (A1 + A2)) / 2, bild = bildVon('sv21', p), N = fmt(p.FV * 1000), n3 = (x: number) => fmt(x, 3);
+    const roh: Bild = () => B.verbindung({ art: 'durchsteck' });
     const Mg = (p.FV * A1) / 2, Mk = (p.FV * A2) / 2;
     return E([
       [gegGes(`M${p.d}, ${l(`P = ${g(q.P)} mm`)}, ${l(`d_2 = ${g(q.d2)} mm`)}, ${f(`F_V = ${p.FV} kN`)}, μ_G = ${g(p.muG)}, μ_K = ${g(p.muK)}`, 'φ, ρ′ und M_A'), bild],

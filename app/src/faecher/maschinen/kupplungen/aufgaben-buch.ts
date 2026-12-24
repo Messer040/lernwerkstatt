@@ -47,7 +47,7 @@ const WAHL: { lage: string; r: string; bild?: Art; v: Versatz; f: X[] }[] = [
   { lage: 'Bei einer Kollision soll die NC-Maschine sofort abschalten. Nach dem Beheben soll sie ohne Ersatzteil gleich wieder laufen.', r: 'Durchrastkupplung', bild: undefined, v: 'fluchtend',
     f: [['Brechbolzenkupplung', 'Der Bolzen schert ab und muss ersetzt werden.'], ['Rutschkupplung', 'Sie rutscht durch, schaltet den Antrieb aber nicht ab. Sie wird heiss.']] },
   { lage: 'Ein Verbrennungsmotor soll zuerst ohne Last hochdrehen. Erst bei höherer Drehzahl soll er die Arbeitsmaschine selbst mitnehmen (Anlaufkupplung).', r: 'Fliehkraftkupplung', bild: 'flieh', v: 'fluchtend',
-    f: [['Freilaufkupplung', 'Sie schaltet nach der Drehrichtung oder der Überholung, nicht nach der Drehzahl.'], ['Klauenkupplung', 'Sie schaltet nur von Hand und nur im Stillstand.']] },
+    f: [['Freilaufkupplung', 'Sie schaltet nach der Drehrichtung oder der Überholung, nicht nach der Drehzahl.'], ['Klauenkupplung', 'Sie schaltet nicht von selbst und nur im Stillstand oder bei Gleichlauf.']] },
   { lage: 'An einer Werkzeugmaschine sollen Getriebestufen unter Last und bei hoher Drehzahl geschaltet werden.', r: 'Lamellenkupplung', bild: 'lamellen', v: 'fluchtend',
     f: [['Klauenkupplung', 'Formschlüssig: nur im Stillstand oder bei kleinem Drehzahlunterschied schaltbar.'], ['Bogenzahnkupplung', 'Sie ist nicht schaltbar.']] },
 ];

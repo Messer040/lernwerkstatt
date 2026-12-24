@@ -1,6 +1,6 @@
 // Bild-Erklärung: Kupplungen rechnen (Reibmoment, Brechbolzen, Fliehkraft, Schlupf, Auslegung, Anpresskraft).
 import type { SchrittMap } from '../../../core/erklaerung';
-import { C, line } from '../../../core/draw/svg';
+import { C, el, line } from '../../../core/draw/svg';
 import { E, dazu, gegGes, mitZeilen, type Bild } from '../../../core/schritte';
 import { eq, f, l, m, v } from '../../../core/text';
 import { fmt } from '../../../core/zahl';
@@ -29,7 +29,12 @@ const einscheiben: Bild = () => B.einscheiben();
 /** Beide Reibflächen der Kupplungsscheibe. */
 const zwei: Bild = dazu(einscheiben, (s) => { for (const x of [232, 254]) for (const q of [-1, 1]) line(s, x, 185 + q * 78, x, 185 + q * 126, { stroke: C.F, 'stroke-width': 4.5 }); });
 const bolzen: Bild = () => B.kupplungsbild('brechbolzen');
-const scher: Bild = pfeil(ring(bolzen, [320, 80, 18, 16]), 'F', [308, 30, 308, 70], [334, 132, 334, 92]);
+/** Umfangskräfte am Bolzen. Sie stehen senkrecht zum Blatt: Punkt = zu dir hin, Kreuz = von dir weg. */
+const scher: Bild = dazu(ring(bolzen, [320, 80, 18, 16]), (s) => {
+  for (const x of [299, 341]) s.append(el('circle', { cx: x, cy: 47, r: 12, fill: '#fff', stroke: C.F, 'stroke-width': 3.4 }));
+  s.append(el('circle', { cx: 299, cy: 47, r: 4.5, fill: C.F }));
+  for (const q of [-1, 1]) line(s, 333, 47 - q * 8, 349, 47 + q * 8, { stroke: C.F, 'stroke-width': 3.4 });
+});
 const st: Bild = () => B.stroemung({ nummern: true });
 
 export const RECHNEN: SchrittMap = {
@@ -44,7 +49,7 @@ export const RECHNEN: SchrittMap = {
   ], { falle: 'Nur eine Seite pro Lamelle zählen. Oder den Durchmesser statt den Radius einsetzen: Dann ist das Moment doppelt so gross.' }); },
   ku17: (p) => { const S = (PI * p.d * p.d) / 4, F = p.tau * S, M = (F * p.r) / 1000; return E([
     [gegGes(`1 Bolzen, ${l(`d = ${p.d} mm`)}, τ_aB = ${p.tau} N/mm², ${l(`r = ${p.r} mm`)}`, `a) Kraft ${f('F')} beim Abscheren, b) Moment ${m('M')}`), bolzen],
-    ['Blau schiebt, Grün hält dagegen. Die Kräfte ziehen den Bolzen quer auseinander. Er wird an <b>einer</b> Stelle durchgeschnitten: an der Kerbe.', scher],
+    ['Blau schiebt den Bolzen zu dir hin (Punkt), Grün hält dagegen (Kreuz). Die Kräfte wirken in Drehrichtung, quer zum Bolzen. Er wird an <b>einer</b> Stelle durchgeschnitten: an der Kerbe.', scher],
     [`a) Zuerst die Fläche, die durchgeschnitten wird. Es ist ein Kreis mit ${l(`d = ${p.d} mm`)}: ${eq(`S = π · (${p.d} mm)² : 4 = ${fmt(S, 2)} mm²`)}`, mitZeilen(ring(bolzen, [320, 80, 18, 16]), [`S = π · ${p.d}² : 4 = ${fmt(S, 2)} mm²`])],
     [`Jeder mm² hält ${p.tau} N aus. Lass die Fläche ungerundet im Rechner: ${eq(`${f('F')} = ${p.tau} N/mm² · π · (${p.d} mm)² : 4 = ${f(`${fmt(F)} N`)}`)}`, mitZeilen(scher, [`F = ${p.tau} · π · ${p.d}² : 4 = ${fmt(F)} N`], { resultat: true })],
     [`b) Der Bolzen sitzt auf dem Radius ${l('r')}. Das ist der Hebelarm der Kraft bis zur Achse. In Metern: ${eq(`${l('r')} = ${p.r} mm = ${l(`${fmt(p.r / 1000, 3)} m`)}`)}`, wort(pfeil(scher, 'L', [420, 165, 420, 86]), 432, 104, `r = ${p.r} mm`, C.L, 'start')],

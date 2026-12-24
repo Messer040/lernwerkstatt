@@ -264,13 +264,13 @@ const LISTE: Task[] = [
     id: 'fe12', karte: 'laenge', stufe: 1, familie: 'bild', title: 'Federlängen benennen', src: 'nach Machine World, 4.8 Kräfte und Federlängen',
     gen: () => ({ L: pick(B.LAENGEN), o: ord(4, 3) }),
     draw: (p) => B.laengen(p.L),
-    text: () => 'Die gleiche Druckfeder in vier Zuständen a bis d. Die Kraft nimmt von links nach rechts zu.',
+    text: () => 'Die gleiche Druckfeder in vier Zuständen a bis d. Die Kraft nimmt von links nach rechts zu. Im Betrieb soll zwischen den Windungen immer etwas Luft bleiben.',
     asks: (p) => [
       W('a) Das Mass mit dem Fragezeichen ist die', p.o[0], LNAME[p.L][0], B.LAENGEN.filter((x) => x !== p.L).map((x) => LNAME[x])),
-      W('b) Im Betrieb darf die Feder höchstens bis', p.o[1], 'zur Länge L_n zusammengedrückt werden', [['zur Länge L_c zusammengedrückt werden', 'Bei L_c liegen die Windungen auf. Die Feder federt nicht mehr und schlägt hart an.'], ['zur Länge L_1 zusammengedrückt werden', 'L_1 ist nur der erste Arbeitspunkt. Es hat noch Reserve bis L_n.']]),
+      W('b) Mit etwas Luft darf man die Feder höchstens bis', p.o[1], 'zur Länge L_n zusammengedrückt werden', [['zur Länge L_c zusammengedrückt werden', 'Bei L_c liegen die Windungen auf. Luft bleibt dort keine. Das ist die äusserste Grenze, nicht der Betrieb.'], ['zur Länge L_1 zusammengedrückt werden', 'L_1 ist nur der erste Arbeitspunkt. Es hat noch Reserve bis L_n.']]),
     ],
     tipps: () => ['0 = ohne Kraft, 1 = erste Kraft, n = grösste zulässige Kraft, c = auf Block.', 'Schau auf die Spalte zwischen den Windungen.', 'Je grösser die Kraft, desto kürzer die Feder.'],
-    loesung: (p) => [`a) Gesucht ist die <b>${LNAME[p.L][0]}</b>. ${LNAME[p.L][1]}`, 'b) L_n ist die kleinste zulässige Länge. Bis L_c bleibt ein Sicherheitsabstand.', `Für jeden Zustand gilt: ${eq(`${l('s')} = ${l('L_0')} − ${l('L')}`)} und ${eq(`${f('F')} = R · ${l('s')}`)}`],
+    loesung: (p) => [`a) Gesucht ist die <b>${LNAME[p.L][0]}</b>. ${LNAME[p.L][1]}`, 'b) L_n ist die kleinste zulässige Länge. Dort bleibt noch etwas Luft. Die äusserste Grenze ist L_c: Dann liegen die Windungen auf, und die Luft ist weg.', `Für jeden Zustand gilt: ${eq(`${l('s')} = ${l('L_0')} − ${l('L')}`)} und ${eq(`${f('F')} = R · ${l('s')}`)}`],
     loesungsbild: () => B.laengen(),
   }),
   task({
