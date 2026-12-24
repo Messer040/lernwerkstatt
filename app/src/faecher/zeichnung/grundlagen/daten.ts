@@ -39,7 +39,7 @@ export const MASSSTAEBE: Massstab[] = [...M_VERGR.map((z) => ({ z, n: 1 })), { z
 export type LinieId = '01.1' | 'freihand' | 'zickzack' | '01.2' | '02.1' | '02.2' | '04.1' | '04.2' | '05.1' | 'punkt';
 export type Muster = 'voll' | 'freihand' | 'zickzack' | 'strich' | 'strichpunkt' | 'zweipunkt' | 'punkt';
 export interface Linie {
-  /** Benennung wie TB S. 68 (Kurzform ohne «(langer Strich)») */
+  /** Benennung wie TB S. 68 (Kurzform ohne «(langer Strich)»), Schreibweise «Strichpunktlinie» nach NA (TB: Strichpunktlinie) */
   name: string;
   /** ISO-Nummer (DIN ISO 128-24). Freihand- und Zickzacklinie gehören zu 01.1. */
   nr: string;
@@ -71,9 +71,9 @@ export const LINIEN: Record<LinieId, Linie> = {
   },
   '02.1': { name: 'Strichlinie, schmal', nr: '02.1', breit: false, muster: 'strich', na: 'F', anw: ['verdeckte Kanten', 'verdeckte Umrisse'] },
   '02.2': { name: 'Strichlinie, breit', nr: '02.2', breit: true, muster: 'strich', anw: ['Bereiche mit zulässiger Oberflächenbehandlung (z. B. Wärmebehandlung)'] },
-  '04.1': { name: 'Strich-Punktlinie, schmal', nr: '04.1', breit: false, muster: 'strichpunkt', na: 'G', anw: ['Mittellinien', 'Symmetrielinien', 'Teilkreise bei Verzahnungen', 'Lochkreise'] },
+  '04.1': { name: 'Strichpunktlinie, schmal', nr: '04.1', breit: false, muster: 'strichpunkt', na: 'G', anw: ['Mittellinien', 'Symmetrielinien', 'Teilkreise bei Verzahnungen', 'Lochkreise'] },
   '04.2': {
-    name: 'Strich-Punktlinie, breit', nr: '04.2', breit: true, muster: 'strichpunkt', na: 'H',
+    name: 'Strichpunktlinie, breit', nr: '04.2', breit: true, muster: 'strichpunkt', na: 'H',
     anw: ['Kennzeichnung von Schnittebenen', 'Bereiche mit (begrenzter) geforderter Oberflächenbehandlung (z. B. Wärmebehandlung)'],
   },
   '05.1': {

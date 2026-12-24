@@ -16,6 +16,31 @@ const pfad = (s: S, d: string, o: Attrs) => s.append(el('path', { d, ...o }));
 const rect = (s: S, x: number, y: number, w: number, h: number, o: Attrs) => s.append(el('rect', { x, y, width: w, height: h, ...o }));
 const kreisEl = (s: S, cx: number, cy: number, r: number, o: Attrs) => s.append(el('circle', { cx, cy, r, ...o }));
 const n1 = (v: number) => v.toFixed(1);
+const HOF = { stroke: '#fff', 'stroke-width': 5, 'paint-order': 'stroke', 'stroke-linejoin': 'round' } as const;
+
+/**
+ * Kleines senkrechtes Mass bei x, Masszahl abgesetzt an einer Hinweislinie ab der Mitte der Masslinie
+ * (Hinweislinie an der Masslinie ohne Endzeichen: Normen-Auszug S. 41; Masszahl nicht durch Linien kreuzen: S. 60).
+ * Text beginnt bei tx (anchor start) über dem waagrechten Teil der Hinweislinie.
+ */
+function massHinweis(s: S, y1: number, y2: number, x: number, xa: number, t: string, tx: number, ty: number, hof: string = HOF.stroke) {
+  const u = x < xa ? -6 : 6, w = Math.max(24, t.replace(/[_{}]/g, '').length * 9.5), my = (y1 + y2) / 2;
+  line(s, xa, y1, x + u, y1);
+  line(s, xa, y2, x + u, y2);
+  line(s, x, y1, x, y2, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+  line(s, x, my, x < tx ? tx : tx + w, ty + 7);
+  line(s, tx, ty + 7, tx + w, ty + 7);
+  txt(s, tx + 2, ty, t, { fill: C.L, 'font-size': 19, ...HOF, stroke: hof });
+}
+/** Kleines senkrechtes Mass, Masszahl in der Verlängerung der Masslinie nach oben (Platzmangel, Normen-Auszug S. 60). */
+function massOben(s: S, y1: number, y2: number, x: number, xa: number, t: string) {
+  const u = x < xa ? -6 : 6, w = t.replace(/[_{}]/g, '').length * 9.5, y = y1 - 10 - w / 2;
+  line(s, xa, y1, x + u, y1);
+  line(s, xa, y2, x + u, y2);
+  line(s, x, y1, x, y2, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+  line(s, x, y1, x, y1 - 10 - w);
+  txt(s, x - 7, y, t, { ...mitte, fill: C.L, 'font-size': 19, transform: `rotate(-90 ${x - 7} ${y})` });
+}
 
 /** Kreisring als Pfad (für die geschnittene Nabe). */
 const ring = (cx: number, cy: number, ra: number, ri: number) =>
@@ -27,12 +52,6 @@ function schraffur(s: S, name: string, grund: string, strich: string, winkel: nu
     el('rect', { width: abstand, height: abstand, fill: grund }),
     el('line', { x1: 0, y1: 0, x2: 0, y2: abstand, stroke: strich, 'stroke-width': 1.3 })));
   return ref(s, name);
-}
-
-/** Senkrechtes Mass, Zahl waagrecht neben der Masslinie (links oder rechts). Für kurze Masse, bei denen die gedrehte Zahl über die Hilfslinien ragt. */
-function massVneben(s: S, y1: number, y2: number, x: number, label: string, xa: number, seite: -1 | 1, dy = 7) {
-  massV(s, y1, y2, x, '', xa);
-  txt(s, x + seite * 9, (y1 + y2) / 2 + dy, label, { fill: C.L, 'font-size': 19, 'text-anchor': seite < 0 ? 'end' : 'start' });
 }
 
 /** Moment als grüner Bogenpfeil um (cx, cy), mit Text. */
@@ -79,24 +98,26 @@ export function verbindung(o: VerbindungOpt = {}): S {
   mittellinie(s, cx - RN - 14, cy, cx + RN + 14, cy);
   mittellinie(s, cx, cy - RN - 14, cx, cy + RN + 14);
   if (o.tragend) {
+    // rechte Flanke oben (dort drückt die Nabe, wie in der Erklärung), Name aussen rechts oben über dem Mass h
+    const w = o.tragend.replace(/[_{}]/g, '').length * 11;
     line(s, cx + bw / 2 + 3, yo, cx + bw / 2 + 3, yW, { stroke: C.V, 'stroke-width': 6 });
-    txt(s, cx + bw / 2 + 112, yW - 2, o.tragend, { fill: C.V, ...fett, 'font-size': 19 });
+    line(s, cx + bw / 2 + 5, yo + 2, cx + 150, 53, { stroke: C.V });
+    line(s, cx + 150, 53, cx + 152 + w, 53, { stroke: C.V });
+    txt(s, cx + 153, 46, o.tragend, { fill: C.V, ...fett, 'font-size': 19, ...HOF });
   }
   if (o.b) massH(s, cx - bw / 2, cx + bw / 2, cy - RN - 20, o.b, yo, yo);
-  if (o.t1) massVneben(s, yW, yW + t1, cx - bw / 2 - 30, o.t1, cx - bw / 2, -1, 4);
-  if (o.t2) { // Zahl über der oberen Hilfslinie: rechts daneben liegt die Hilfslinie von h
-    massV(s, yW - t2, yW, cx + bw / 2 + 24, '', cx + bw / 2);
-    txt(s, cx + bw / 2 + 26, yW - t2 - 8, o.t2, { ...mitte, fill: C.L, 'font-size': 19 });
-  }
-  // h ausserhalb der Nabe: Nabenkante und Hilfslinien bleiben frei von der Zahl
-  if (o.h) massVneben(s, yo, yo + hk, cx + RN + (o.tragend ? 40 : 10), o.h, cx + bw / 2, 1);
+  // Kleine Masse: Zahl abgesetzt (t_1 in der Welle, t_2 und h aussen rechts oben), damit keine Linie durch die Zahl geht
+  if (o.t1) massHinweis(s, yW, yW + t1, cx - bw / 2 - 50, cx - bw / 2, o.t1, cx - bw / 2 - 42, yW + 62, STAHL.fill);
+  if (o.t2) massHinweis(s, yW - t2, yW, cx + bw / 2 + 40, cx + bw / 2, o.t2, cx + 150, 52);
+  if (o.h) massHinweis(s, yo, yo + hk, cx + bw / 2 + 84, cx + bw / 2, o.h, cx + 178, 92);
   if (o.d1) massV(s, cy - RW, cy + RW, cx - RN - 30, o.d1, cx - 30);
   if (o.Mt) drehmoment(s, cx, cy - 8, 52, o.Mt, 30, 150);
   if (o.Fu) kraft(s, cx - bw / 2 - 120, yo + 8, cx - bw / 2 - 3, yo + 8, o.Fu, cx - bw / 2 - 124, yo + 2, { 'font-size': 20, 'text-anchor': 'end' });
   // Schraffur hinter Masszahlen und Moment unterbrechen (heller Rand um die Schrift)
   s.querySelectorAll('text').forEach((t) => {
+    if (t.getAttribute('stroke')) return; // hat schon einen passenden Rand (t_1 in der Welle)
     const mt = t.getAttribute('fill') === C.M, x = Number(t.getAttribute('x'));
-    if (mt || (Math.abs(x - cx) < 130 && Number(t.getAttribute('y')) > cy - RN)) for (const [k, v] of Object.entries({ stroke: mt ? C.STAHL : '#fff', 'stroke-width': mt ? 8 : 4, 'stroke-linejoin': 'round', 'paint-order': 'stroke' })) t.setAttribute(k, String(v));
+    if (mt || (Math.abs(x - cx) < 130 && Number(t.getAttribute('y')) > cy - RN)) for (const [k, v] of Object.entries({ stroke: mt ? C.STAHL : '#fff', 'stroke-width': mt ? 8 : 3, 'stroke-linejoin': 'round', 'paint-order': 'stroke' })) t.setAttribute(k, String(v));
   });
   if (laengs) {
     notiz(s, 40, cy + RN + 4, 'Querschnitt');
@@ -201,14 +222,23 @@ export function profil(art: Profil, o: { name?: boolean; titel?: string; vier?: 
     pfad(s, `M${n1(xm - dx)},${ys} A${R},${R} 0 1,0 ${n1(xm + dx)},${ys} Z`, TEIL);
     notiz(s, xm, yT - 44, 'Scheibenfeder', mitte);
   } else {
-    // Keil (Nasenkeil): Längsschnitt, Rücken geneigt 1 : 100, Nase links
+    // Keil (Nasenkeil): Längsschnitt, Rücken geneigt 1 : 100, Nase links (Darstellung nach Tabellenbuch S. 252)
     const yA = 210, x0 = 80, x1 = 560;
+    const nut = 26, xn = 494; // Wellennut: vom Wellenende links bis xn, der Keil steckt darin (Tabellenbuch S. 252: t_1 > t_2)
     rect(s, x0, yA, x1 - x0, 110, STAHL);
+    // Teilschnitt der Welle um die Nut: Schraffur gegen die Nabe gewechselt, Bruchlinie schmal
+    const bruch = `C420,${yA + 36} 380,${yA + 56} 300,${yA + 44} S150,${yA + 54} ${x0},${yA + 42}`;
+    pfad(s, `M${x0},${yA + nut} H${xn} V${yA} H532 C520,${yA + 22} 500,${yA + 46} 460,${yA + 42} ${bruch} Z`, { fill: schraffur2(s), stroke: 'none' });
+    pfad(s, `M532,${yA} C520,${yA + 22} 500,${yA + 46} 460,${yA + 42} ${bruch}`, { fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal });
+    rect(s, x0, yA, xn - x0, nut, { fill: '#e4edf7', stroke: C.INK, 'stroke-width': LB.breit });
     rect(s, 250, yA - 70, 220, 70, { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit });
-    pfad(s, `M200,${yA} L470,${yA} L470,${yA - 20} L200,${yA - 30} Z`, TEIL);
-    rect(s, 176, yA - 60, 30, 60, TEIL);
+    pfad(s, `M176,${yA + nut} H476 V${yA - 19.8} L206,${yA - 30} V${yA - 46} L198,${yA - 60} H176 Z`, TEIL);
     notiz(s, 360, yA - 86, 'Neigung 1 : 100', mitte);
     mittellinie(s, x0 - 14, yA + 55, x1 + 14, yA + 55);
+  }
+  if (art !== 'scheibenfeder' && art !== 'keil') { // Querschnitt: Mittellinienkreuz
+    mittellinie(s, cx - 162, cy, cx + 162, cy);
+    mittellinie(s, cx, cy - 162, cx, cy + 162);
   }
   if (o.name) notiz(s, cx, 380, PROFIL_NAME[art], { ...mitte, fill: C.INK, ...fett });
   return s;
@@ -276,7 +306,7 @@ export interface QuerOpt {
 export function querstift(o: QuerOpt = {}): S {
   const H = o.hand ? 450 : 420;
   const s = blatt(H, o.titel ?? (o.hand ? 'Handrad mit Querstift' : 'Querstift in Welle und Nabe'));
-  const cx = o.hand ? 230 : 320, cy = o.hand ? 235 : 215, RW = 70, RN = o.hand ? 125 : 145, d = 24;
+  const cx = o.hand ? 230 : 320, cy = o.hand ? 235 : 215, RW = 70, RN = 125, d = 24;
   if (o.hand) {
     kreisEl(s, cx, cy, 165, { fill: '#e6ebf1', stroke: C.INK, 'stroke-width': LB.breit });
     rect(s, cx + 150, cy - 14, 120, 28, { fill: '#d7dbe2', stroke: C.INK, 'stroke-width': LB.breit, rx: 12 });
@@ -288,23 +318,25 @@ export function querstift(o: QuerOpt = {}): S {
   mittellinie(s, cx, cy - RN - 16, cx, cy + RN + 16);
   if (o.schnitte) {
     [-1, 1].forEach((k) => line(s, cx + k * RW, cy - d / 2 - 12, cx + k * RW, cy + d / 2 + 12, { stroke: C.V, 'stroke-width': 4, 'stroke-dasharray': '7 4' }));
-    txt(s, cx, o.hand ? cy + 165 + 24 : cy - RN - 22, '2 Scherflächen', { ...mitte, ...fett, fill: C.V, 'font-size': 18 });
+    txt(s, cx, o.hand ? cy + 192 : cy - RN - 22, '2 Scherflächen', { ...mitte, ...fett, fill: C.V, 'font-size': 18 });
   }
   if (o.F) {
-    kraft(s, cx + RW, cy - d / 2 - 2, cx + RW, cy - d / 2 - 52, o.F, cx + RW + 10, cy - d / 2 - (o.hand ? 40 : 18), { 'font-size': 19 });
-    kraft(s, cx - RW, cy + d / 2 + 2, cx - RW, cy + d / 2 + 52, o.F, cx - RW - 10, cy + d / 2 + (o.hand ? 48 : 32), { 'font-size': 19, 'text-anchor': 'end' });
+    // Kräftepaar im Drehsinn des Moments (Uhrzeigersinn). Pfeilspitze und Zahl liegen ausserhalb der Nabe.
+    const w = o.hand ? 116 : 122;
+    kraft(s, cx + RW, cy + d / 2 + 2, cx + RW, cy + w, o.F, cx + RW + 10, cy + w + 6, { 'font-size': 19, ...HOF });
+    kraft(s, cx - RW, cy - d / 2 - 2, cx - RW, cy - w, o.F, cx - RW - 10, cy - w + 6, { 'font-size': 19, 'text-anchor': 'end', ...HOF });
   }
   if (o.M) {
-    drehmoment(s, cx, cy, RN + 22, '', 195, 245);
-    txt(s, cx - RN - 30, cy - RN + 4, o.M, { fill: C.M, ...fett, 'font-size': 19, 'text-anchor': 'end' });
+    drehmoment(s, cx, cy, RN + 22, '', 302, 345);
+    txt(s, cx + RN + 12, cy - RN + 16, o.M, { fill: C.M, ...fett, 'font-size': 19 });
   }
   // d_W als Durchmesser in der Welle, unter dem Stift (Pfeile an den Umriss, keine Masshilfslinien)
   if (o.dW) {
     const yy = cy + d / 2 + 18, w = Math.sqrt(RW * RW - (yy - cy) ** 2);
     line(s, cx - w, yy, cx + w, yy, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-    txt(s, cx, yy + 22, o.dW, { ...mitte, fill: C.L, 'font-size': 18, stroke: C.STAHL, 'stroke-width': 7, 'stroke-linejoin': 'round', 'paint-order': 'stroke' });
+    txt(s, cx, yy + 22, o.dW, { ...mitte, fill: C.L, 'font-size': 18, ...HOF, stroke: STAHL.fill });
   }
-  if (o.d) massVneben(s, cy - d / 2, cy + d / 2, cx - (o.hand ? 165 + 16 : RN + 34), o.d, cx - RN, -1);
+  if (o.d) massOben(s, cy - d / 2, cy + d / 2, o.hand ? cx - 186 : cx - RN - 40, cx - RN, o.d);
   if (o.hand) {
     kraft(s, cx + 250, cy + 18, cx + 250, cy + 84, o.hand.F, cx + 262, cy + 74, { 'font-size': 19 });
     massH(s, cx, cx + 250, cy - 190, o.hand.r, cy - 20, cy - 20);
@@ -427,13 +459,12 @@ export function sackloch(o: { art: 'problem' | 'durch' | 'innen' }): S {
   // Platte oben (Durchgangsbohrung) und Grundplatte (Sackloch bis «tief»)
   rect(s, x0, y0, sx - d / 2 - x0, ym - y0, { fill: schraffur2(s), stroke: C.INK, 'stroke-width': LB.breit });
   rect(s, sx + d / 2, y0, x1 - sx - d / 2, ym - y0, { fill: schraffur2(s), stroke: C.INK, 'stroke-width': LB.breit });
-  const platte = { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit };
   if (o.art === 'durch') {
-    rect(s, x0, ym, sx - d / 2 - x0, y1 - ym, platte);
-    rect(s, sx + d / 2, ym, x1 - sx - d / 2, y1 - ym, platte);
+    rect(s, x0, ym, sx - d / 2 - x0, y1 - ym, { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit });
+    rect(s, sx + d / 2, ym, x1 - sx - d / 2, y1 - ym, { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit });
   } else {
-    // Sackloch: Lochkanten enden am Bohrkegel (118°), darunter ist die Platte ganz
-    pfad(s, `M${x0},${ym} H${sx - d / 2} V${tief} L${sx},${tief + 15} L${sx + d / 2},${tief} V${ym} H${x1} V${y1} H${x0} Z`, platte);
+    // Sackloch: Grundplatte in einem Stück, unter dem Bohrungsgrund keine Kanten
+    pfad(s, `M${x0},${ym} H${sx - d / 2} V${tief} L${sx},${tief + 14} L${sx + d / 2},${tief} V${ym} H${x1} V${y1} H${x0} Z`, { fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': LB.breit });
     line(s, sx - d / 2, tief, sx + d / 2, tief, { 'stroke-width': LB.breit });
   }
   // Stift von y0 + 10 bis 220 (unten bleibt ein Hohlraum)

@@ -112,7 +112,7 @@ export const AUFGABEN_MW41: Task[] = sauber([
       return { a: pick([900, 1000, 1200, 1500]), h1, h2: h1 + pick([100, 120, 150, 200]), o: ord(3) };
     },
     draw: (p) => B.gelenkwelleHub({ a: `a = ${p.a}`, h1: `h₁ = ${p.h1}`, h2: `h₂ = ${p.h2}` }),
-    text: (p) => `Eine Gelenkwelle führt vom Getriebe zur Hinterachse. Die Gelenke liegen waagrecht ${l(`a = ${p.a} mm`)} auseinander. Ausgefedert liegt das hintere Gelenk ${l(`h₁ = ${p.h1} mm`)} tiefer, eingefedert ${l(`h₂ = ${p.h2} mm`)} tiefer. a) Abstand der Gelenke ausgefedert? b) Abstand eingefedert? c) Wie viel muss das Teleskopstück ausgleichen? d) Warum hat eine Gelenkwelle meistens ein Teleskopstück?`,
+    text: (p) => `Eine Gelenkwelle führt vom Getriebe zur Hinterachse. Die Gelenke liegen waagrecht ${l(`a = ${p.a} mm`)} auseinander. Eingefedert liegt das hintere Gelenk ${l(`h₁ = ${p.h1} mm`)} tiefer, ausgefedert ${l(`h₂ = ${p.h2} mm`)} tiefer. a) Abstand der Gelenke eingefedert? b) Abstand ausgefedert? c) Wie viel muss das Teleskopstück ausgleichen? d) Warum hat eine Gelenkwelle meistens ein Teleskopstück?`,
     asks: (p) => {
       const L1 = lang(p.a, p.h1), L2 = lang(p.a, p.h2);
       return [

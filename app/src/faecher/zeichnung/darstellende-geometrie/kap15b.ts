@@ -76,7 +76,7 @@ const dg12 = mitBild(task<P12>({
     return { basis, cs: mische(5).slice(0, 3).map((i) => ({ art: ARTEN[i], w: winkel(ARTEN[i], basis, steil) })), o: [mische(5), mische(5), mische(5)] };
   }),
   draw: (p) => kegelschnitte(p.cs, p.basis),
-  text: (p) => `Drei gleiche Kegel werden je durch eine Ebene geschnitten (blaue Strich-Punktlinie). Alle Winkel sind zur Grundfläche gemessen. Die Mantellinie hat ${p.basis}°. Welche Form hat die Schnittfläche, wenn du rechtwinklig auf sie schaust?`,
+  text: (p) => `Drei gleiche Kegel werden je durch eine Ebene geschnitten (blaue Strichpunktlinie). Alle Winkel sind zur Grundfläche gemessen. Die Mantellinie hat ${p.basis}°. Welche Form hat die Schnittfläche, wenn du rechtwinklig auf sie schaust?`,
   asks: (p) => p.cs.map((c, i) => wahl(`Kegel ${'ABC'[i]}`, p.o[i], KURVE[c.art], ARTEN.filter((a) => a !== c.art).map((a) => [KURVE[a], NICHT[a]] as [string, string]))),
   tipps: () => ['Geht die Ebene durch die Spitze? Dann sind die Schnittlinien gerade.', 'Sonst vergleichst du zwei Winkel: Ebene und Mantellinie.', 'Ebene flacher: Ellipse. Gleich steil: Parabel. Steiler: Hyperbel.'],
   loesung: (p) => [
@@ -159,8 +159,8 @@ const dg14 = mitBild(task<P14>({
     return [
       p.f === 'h' ? 'a) Zeile 2 ist falsch. Nino teilt durch die Höhe h. Der Zuschnitt hat aber den Radius h_s.' : 'a) Zeile 2 ist falsch. Nino setzt den Durchmesser d ein. Mit 360° gehört der Radius r in die Formel.',
       `b) ${fo('α = [360° · r|h_s]')} = 360° · ${mm(k.d / 2)} : ${mm(k.hs)} = <b>${gr(q.a)}</b>`,
-      `c) umgekehrt: ${fo('r = [α · h_s|360°]')} = ${gr(q.af)} · ${mm(k.hs)} : 360° = ${mm(q.df / 2)}`,
-      `${fo('d = 2 · r')} = 2 · ${mm(q.df / 2)} = <b>${mm(q.df)}</b>. Der Kegel wird ${mm(q.df - k.d)} zu weit und dafür zu flach.`,
+      `c) umgekehrt: ${fo('r = [α · h_s|360°]')} = ${gr(q.af)} · ${mm(k.hs)} : 360° = ${mm(q.df / 2, 2)}`,
+      `${fo('d = 2 · r')} = 2 · ${mm(q.df / 2, 2)} = <b>${mm(q.df)}</b>. Der Kegel wird ${mm(q.df - k.d)} zu weit und dafür zu flach.`,
       `Im Lösungsbild ist der richtige Zuschnitt blau. Der violette Teil von ${gr(q.af - q.a)} muss weg.`,
     ];
   },

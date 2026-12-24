@@ -190,7 +190,7 @@ export function ergaenzen(k: Koerper, opts: Ansicht[]): S {
   zeichne(s, V, x0, y0, m, { ds: 1.1 });
   buchstabe(s, x0 + gv.w / 2, y0 - 10, 'V', 18);
   zeichne(s, D, x0, y0 + gv.h + gap, m, { ds: 1.1 });
-  buchstabe(s, x0 + gv.w / 2, y0 + gv.h + gap + gd.h + 24, 'D', 18);
+  buchstabe(s, x0 - 22, y0 + gv.h + gap + gd.h / 2 + 7, 'D', 18); // links daneben: darunter stehen die Antworten A–D
   // Platz der gesuchten Ansicht
   const xq = x0 + gv.w + gap;
   s.append(el('rect', { x: xq, y: y0, width: wO, height: gv.h, rx: 6, fill: HELL, stroke: BL, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));

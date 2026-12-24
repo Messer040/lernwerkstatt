@@ -21,7 +21,7 @@ export const AUFGABEN: Task[] = [
       wahl('b) Pos. 2 besteht aus 4 Schrauben. Benennung?', p.o[1], 'Zylinderschraube', [['Zylinderschrauben', 'Die Benennung steht immer in der Einzahl. Die Menge steht in «Stk.».'], ['4 Zylinderschrauben', 'Die Anzahl gehört in die Spalte «Stk.».']]),
       wahl('c) Welche Teile bekommen eine Positionsnummer?', p.o[2], 'alle Teile der Baugruppe', [['nur die Normteile', 'Auch Eigenteile wie die Grundplatte bekommen eine Nummer.'], ['nur die wichtigen Teile', 'Jedes Teil bekommt eine Nummer, sonst fehlt es beim Bestellen.']]),
       wahl('d) In welcher Lage zeichnet man Gruppenzeichnungen?', p.o[3], 'in der Gebrauchslage', [['in der Fertigungslage', 'Fertigungslage gilt für Einzelteilzeichnungen.'], ['immer liegend', 'Man zeigt die Baugruppe so, wie sie eingebaut ist.']]),
-      wahl('e) Strich-Zweipunkt-Linie bedeutet', p.o[4], 'angrenzendes Teil oder Endlage', [['verdeckte Kante', 'Verdeckte Kanten sind Strichlinien.'], ['Mittellinie', 'Mittellinien sind Strich-Punkt-Linien.'], ['Verlauf der Schnittebene', 'Der Schnittverlauf ist eine Strich-Punkt-Linie, an den Enden breit.']]),
+      wahl('e) Strich-Zweipunkt-Linie bedeutet', p.o[4], 'angrenzendes Teil oder Endlage', [['verdeckte Kante', 'Verdeckte Kanten sind Strichlinien.'], ['Mittellinie', 'Mittellinien sind Strichpunktlinien.'], ['Verlauf der Schnittebene', 'Der Schnittverlauf ist eine Strichpunktlinie, an den Enden breit.']]),
     ],
     tipps: () => ['Die Stückliste wächst vom Schriftfeld nach oben.', 'Benennung immer Einzahl, Menge in eigener Spalte.', 'Gruppenzeichnung = eingebaut, wie im Betrieb.'],
     loesung: () => ['a) Pos. 1 unten. b) Einzahl. c) alle Teile. d) Gebrauchslage. e) angrenzende Teile, Endlagen beweglicher Teile.'],

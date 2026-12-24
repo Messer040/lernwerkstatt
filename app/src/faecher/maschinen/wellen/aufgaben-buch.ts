@@ -47,9 +47,9 @@ export function drehmaschine(o: { namen?: boolean } = {}): S {
   rect(s, 520, 80, 90, 60, '#d5dbe3', 6); // Reitstock
   rect(s, 30, 190, 580, 34, '#b8c2cc'); // Bett
   rect(s, 300, 150, 90, 40, '#e6c79a', 3); // Schlitten
-  rect(s, 290, 224, 110, 70, '#e6c79a', 3); // Schloss
+  rect(s, 290, 224, 110, 78, '#e6c79a', 3); // Schloss
   // Leitspindel mit Gewinde
-  const yL = 248, yZ = 276;
+  const yL = 256, yZ = 284;
   rect(s, 170, yL - 7, 440, 14, '#cfd6de');
   for (let x = 176; x < 606; x += 10) line(s, x, yL - 7, x + 6, yL + 7, { stroke: C.INK, 'stroke-width': 1 });
   // Zugspindel glatt mit Nut
@@ -61,8 +61,7 @@ export function drehmaschine(o: { namen?: boolean } = {}): S {
   nummer(s, '3', 560, 318, 540, yZ + 6);
   if (o.namen) {
     txt(s, 200, 30, 'Hauptspindel', { 'font-size': FS });
-    txt(s, 486, 214, 'Leitspindel', { 'font-size': FS });
-    line(s, 482, 212, 430, yL - 7, { stroke: C.INK, 'stroke-width': 1.2 });
+    txt(s, 412, 243, 'Leitspindel', { 'font-size': FS });
     txt(s, 290, 318, 'Zugspindel', { 'font-size': FS, 'text-anchor': 'end' });
   }
   return s;
@@ -126,9 +125,9 @@ const LISTE: Task[] = [
     loesung: (p) => {
       const M = mT(p), W = (PI * p.d ** 3) / 16, t = tauT(M, p.d);
       return [
-        `a) ${eq(`${m('M_t')} = ${v('P')} : (2 · π · ${v('n')}) = ${fmt(p.P * 1000, 0)} W : (2 · π · ${fmt(p.n / 60, 2)} /s) = ${m(fmt(M) + ' N·m')}`)}`,
+        `a) ${eq(`${m('M_t')} = ${v('P')} : (2 · π · ${v('n')}) = ${fmt(p.P * 1000, 0)} W : (2 · π · ${p.n} : 60 s) = ${m(fmt(M) + ' N·m')}`)}`,
         `b) ${eq(`W_p = π · ${l('d')}³ : 16 = π · (${p.d} mm)³ : 16 = ${fmt(W, 0)} mm³`)}`,
-        `c) ${eq(`τ_t = ${m('M_t')} : W_p = ${fmt(M * 1000, 0)} N·mm : ${fmt(W, 0)} mm³ = ${fmt(t)} N/mm²`)}`,
+        `c) ${eq(`τ_t = ${m('M_t')} : W_p = ${fmt(M * 1000, 0)} N·mm : ${fmt(W, 1)} mm³ = ${fmt(t)} N/mm²`)}`,
         `d) ${t <= p.zul ? `${fmt(t)} ≤ ${p.zul}: Die Welle hält.` : `${fmt(t)} > ${p.zul}: Die Welle hält nicht. Sie braucht einen grösseren Durchmesser.`}`,
         'TB-Beispiel: Welle d = 32 mm, M_t = 420 N·m gibt W_p = 6434 mm³ und τ_t = 65,3 N/mm². Das FK sagt: Der Durchmesser muss so gross sein, dass die zulässigen Spannungen für Biegung und Torsion nicht überschritten werden.',
       ];

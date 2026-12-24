@@ -182,7 +182,7 @@ const LISTE: Task[] = [
       ];
     },
     tipps: () => ['Suche zuerst das dunkle Teil mit Kreuzschraffur.', 'Schwingt hier dauernd etwas, trifft etwas auf, oder wird etwas verdreht?', 'Prinzip: Gummi = GE, Öl = H, Luft oder Gas = P.'],
-    loesung: (p) => [`a) <b>${APPS[p.a].r[0]}</b>. ${APPS[p.a].grund} ${APPS[p.a].auch}`, 'b) <b>GE</b>: Gummi wird verformt und dämpft durch innere Reibung.', 'Übersicht: Kühler, Elektromotor, Maschinenfuss und Apparate-Aufhängung = S, Kupplung und Ketten-Spannelement = D, Anschlag = A. Alle GE.'],
+    loesung: (p) => [`a) <b>${APPS[p.a].r[0]}</b>. ${APPS[p.a].grund} ${APPS[p.a].auch}`, 'b) <b>GE</b>: Gummi wird verformt und dämpft durch innere Reibung.', 'Übersicht: S haben Kühler, Elektromotor, Maschinenfuss und Apparate-Aufhängung. D haben Kupplung und Ketten-Spannelement. A hat der Anschlag. Alle sind GE.'],
   }),
   task({
     id: 'dm8', karte: 'gummi', stufe: 1, familie: 'waswaere', title: 'Elastische Kupplung', src: MW + '4.9.5 (Kupplung)',
@@ -343,7 +343,7 @@ const LISTE: Task[] = [
     asks: (p) => { const E = (p.m * p.v ** 2) / 2; return [{ k: 'a) W', unit: 'J', v: E, d: 1 }, { k: 'b) F', unit: 'N', v: E / (p.s / 1000) }, { k: 'c) F_1', unit: 'kN', v: E / p.s2, d: 1, tol: 0.02 }]; },
     fehler: (p) => { const E = (p.m * p.v ** 2) / 2; return [{ ask: 0, v: 2 * E, msg: 'Es fehlt die Hälfte: W = m · v² : 2.' }, { ask: 0, v: (p.m * p.v) / 2, msg: 'Die Geschwindigkeit muss im Quadrat stehen.' }, { ask: 1, v: E / p.s, msg: 'Der Hub muss in Metern stehen. J : mm gibt kN.' }, { ask: 2, v: (1000 * E) / p.s2, msg: 'Das sind N. Für kN durch 1000 teilen.' }]; },
     tipps: () => ['Bewegungsenergie: W = m · v² : 2, mit kg und m/s.', 'Der Dämpfer nimmt diese Energie auf: W = F · s. Also F = W : s mit s in Metern.', 'Beim festen Anschlag ist nur der Weg kürzer. Die Energie ist gleich.'],
-    loesung: (p) => { const E = (p.m * p.v ** 2) / 2, F = E / (p.s / 1000); return [`a) ${eq(v('W') + ' = m · ' + v('v') + '² : 2')}`, eq(v('W') + ' = ' + p.m + ' kg · (' + fmt(p.v) + ' m/s)² : 2 = ' + v(fmt(E, 1) + ' J')), `b) ${eq(f('F') + ' = ' + v('W') + ' : ' + l('s'))}`, eq(f('F') + ' = ' + fmt(E, 1) + ' N·m : ' + fmt(p.s / 1000, 3) + ' m = ' + f(fmt(F) + ' N')), `c) ${eq(f('F_1') + ' = ' + fmt(E, 1) + ' N·m : ' + fmt(p.s2 / 1000, 3) + ' m = ' + fmt(E / (p.s2 / 1000)) + ' N = ' + f(fmt(E / p.s2, 1) + ' kN'))}`, `Der feste Anschlag macht die Kraft ${fmt(p.s / p.s2)}-mal so gross. Schiebt der Antrieb beim Bremsen weiter, kommt seine Arbeit noch dazu.`]; },
+    loesung: (p) => { const E = (p.m * p.v ** 2) / 2, F = E / (p.s / 1000); return [`a) ${eq(v('W') + ' = m · ' + v('v') + '² : 2')}`, eq(v('W') + ' = ' + p.m + ' kg · (' + fmt(p.v) + ' m/s)² : 2 = ' + v(fmt(E, 2) + ' J')), `b) ${eq(f('F') + ' = ' + v('W') + ' : ' + l('s'))}`, eq(f('F') + ' = ' + fmt(E, 2) + ' N·m : ' + fmt(p.s / 1000, 3) + ' m = ' + f(fmt(F) + ' N')), `c) ${eq(f('F_1') + ' = ' + fmt(E, 2) + ' N·m : ' + fmt(p.s2 / 1000, 3) + ' m = ' + fmt(E / (p.s2 / 1000)) + ' N = ' + f(fmt(E / p.s2, 1) + ' kN'))}`, `Der feste Anschlag macht die Kraft ${fmt(p.s / p.s2)}-mal so gross. Schiebt der Antrieb beim Bremsen weiter, kommt seine Arbeit noch dazu.`]; },
     loesungsbild: () => B.schlitten({ starr: true }),
   }),
   task({
@@ -364,7 +364,7 @@ const LISTE: Task[] = [
       const E = (p.m * p.v ** 2) / 2, W1 = p.e === 1 ? 2 * E : E, vk = p.v * 3.6;
       const v1 = p.e === 0 ? vk * 3.6 : p.v, W2 = p.e === 0 ? (p.m * v1 ** 2) / 2 : W1;
       const F = p.e === 2 ? W2 / (p.s / 100) : W2 / (p.s / 1000);
-      return `Gegeben: m = ${p.m} kg, v = ${fmt(vk, 2)} km/h, s = ${p.s} mm. Gesucht ist die Bremskraft des Industrie-Stossdämpfers. Ein Kollege rechnet:<br>① v = ${fmt(v1, 2)} m/s<br>② W = ${p.e === 1 ? 'm · v²' : 'm · v² : 2'} = ${fmt(W2, 1)} J<br>③ F = W : s = ${fmt(W2, 1)} N·m : ${fmt(p.e === 2 ? p.s / 100 : p.s / 1000, 3)} m = ${fmt(F)} N<br>Genau eine Zeile enthält einen Denkfehler. Finde ihn und rechne richtig.`;
+      return `Gegeben: m = ${p.m} kg, v = ${fmt(vk, 2)} km/h, s = ${p.s} mm. Gesucht ist die Bremskraft des Industrie-Stossdämpfers. Ein Kollege rechnet:<br>① v = ${fmt(v1, 2)} m/s<br>② W = ${p.e === 1 ? 'm · v²' : 'm · v² : 2'} = ${fmt(W2, 2)} J<br>③ F = W : s = ${fmt(W2, 2)} N·m : ${fmt(p.e === 2 ? p.s / 100 : p.s / 1000, 3)} m = ${fmt(F)} N<br>Genau eine Zeile enthält einen Denkfehler. Finde ihn und rechne richtig.`;
     },
     asks: (p) => {
       const ok = ['Die Umrechnung stimmt: km/h durch 3,6 gibt m/s.', 'Formel und Rechnung stimmen mit dem Wert aus Zeile ①.', 'Formel und Rechnung stimmen mit dem Wert aus Zeile ②. Auch der Weg ist richtig umgerechnet.'];
@@ -372,7 +372,7 @@ const LISTE: Task[] = [
     },
     fehler: (p) => { const F = (p.m * p.v ** 2) / 2 / (p.s / 1000); return [{ ask: 1, v: F * 3.6 ** 2, msg: 'Du hast mit km/h gerechnet. Zuerst durch 3,6 teilen.' }, { ask: 1, v: 2 * F, msg: 'Bei der Energie fehlt die Hälfte.' }, { ask: 1, v: F / 10, msg: 'Der Hub ist falsch umgerechnet. 1000 mm = 1 m.' }]; },
     tipps: () => ['Prüfe jede Zeile für sich: Umrechnung, Formel, Einheit.', 'km/h → m/s: durch 3,6. mm → m: durch 1000.', 'W = m · v² : 2 und F = W : s.'],
-    loesung: (p) => { const E = (p.m * p.v ** 2) / 2, w = ['Der Kollege hat mit 3,6 multipliziert statt dividiert.', 'In der Formel fehlt «: 2».', 'Der Kollege hat mm durch 100 statt durch 1000 geteilt.'][p.e]; return [`Fehler in Zeile ${'①②③'[p.e]}: ${w}`, `${eq(f('F') + ' = m · ' + v('v') + '² : (2 · ' + l('s') + ')')}`, eq(v('v') + ' = ' + fmt(p.v * 3.6, 2) + ' : 3,6 = ' + v(fmt(p.v, 2) + ' m/s')), eq(v('W') + ' = ' + p.m + ' kg · (' + fmt(p.v, 2) + ' m/s)² : 2 = ' + v(fmt(E, 1) + ' J')), eq(f('F') + ' = ' + fmt(E, 1) + ' N·m : ' + fmt(p.s / 1000, 3) + ' m = ' + f(fmt(E / (p.s / 1000)) + ' N'))]; },
+    loesung: (p) => { const E = (p.m * p.v ** 2) / 2, w = ['Der Kollege hat mit 3,6 multipliziert statt dividiert.', 'In der Formel fehlt «: 2».', 'Der Kollege hat mm durch 100 statt durch 1000 geteilt.'][p.e]; return [`Fehler in Zeile ${'①②③'[p.e]}: ${w}`, `${eq(f('F') + ' = m · ' + v('v') + '² : (2 · ' + l('s') + ')')}`, eq(v('v') + ' = ' + fmt(p.v * 3.6, 2) + ' : 3,6 = ' + v(fmt(p.v, 2) + ' m/s')), eq(v('W') + ' = ' + p.m + ' kg · (' + fmt(p.v, 2) + ' m/s)² : 2 = ' + v(fmt(E, 2) + ' J')), eq(f('F') + ' = ' + fmt(E, 2) + ' N·m : ' + fmt(p.s / 1000, 3) + ' m = ' + f(fmt(E / (p.s / 1000)) + ' N'))]; },
   }),
   task({
     id: 'dm20', karte: 'rechnen', stufe: 3, familie: 'umgekehrt', knobel: true, title: 'Geschwindigkeit unterwegs im Hub', src: 'Kreativ · Knobel',

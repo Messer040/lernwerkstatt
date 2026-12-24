@@ -282,6 +282,15 @@ const KRAFT_AUSSAGE: [string, boolean, string][] = [
 ];
 
 const FAELLE: Fall[] = ['I', 'II', 'III'];
+/** Querstift: üblicher Durchmesser etwa 0,2 bis 0,3 · d_W (Erfahrungswert, Roloff/Matek Aufgabensammlung S. 277, Lösung 9.15). */
+const querUeblich = (d: number, dW: number) => d >= 0.2 * dW - 1e-9 && d <= 0.3 * dW + 1e-9;
+/** Moment, Welle und Belastung so wählen, dass der gewählte Normstift eine übliche Grösse hat. */
+function zufallQuerstift(Ms: number[], dWs: number[]) {
+  for (;;) {
+    const M = pick(Ms), dW = pick(dWs), fall = pick(FAELLE);
+    if (querUeblich(stiftWahl(dErf(stiftKraft(M, dW), TAU_ZUL[fall], 2)), dW)) return { M, dW, fall };
+  }
+}
 
 export const AUFGABEN: Task[] = [
   // ================= Karte arten =================
@@ -321,7 +330,7 @@ export const AUFGABEN: Task[] = [
     id: 'wn3', karte: 'arten', stufe: 2, familie: 'begruenden', src: `${TB251}, ${FK442}`,
     title: 'Welche Verbindung passt zur Aufgabe?',
     gen: () => ({ i: Math.floor(Math.random() * ANFORDERUNG.length), o: [mische(4)] }),
-    draw: (p) => B.profil((['keilwelle', 'polygon', 'zahnwelle', 'klemm', 'scheibenfeder'] as B.Profil[])[p.i], { titel: 'Welle-Nabe-Verbindung' }),
+    draw: () => B.profil('passfeder', { name: true, titel: 'Beispiel: Passfeder' }), // immer dasselbe Beispiel, das Bild darf die Lösung nicht zeigen
     text: (p) => `${ANFORDERUNG[p.i].t} Welche Verbindung wählst du?`,
     asks: (p) => [wahl('Verbindung', p.o[0], ANFORDERUNG[p.i].r, ANFORDERUNG[p.i].falsch)],
     tipps: () => ['Tabellenbuch S. 251: Übersicht mit Eigenschaften und Beispielen.', 'Verschiebbar und gross: Keilwelle. Kerbwirkungsfrei: Polygon. Stösse und schrittweise verstellbar: Zahnwelle.', 'Glatte Welle, jede Stellung, nachstellbar: Spannelement (Kegelspannring). Kegeliges Wellenende: Scheibenfeder.'],
@@ -618,9 +627,8 @@ export const AUFGABEN: Task[] = [
         const pz = pzul(RE[fed], v), ht = htrNabe(fe.h, fe.t1);
         const lZiel = pick(NENNLAENGEN.filter((x) => x >= Math.max(fe.lMin, 2 * fe.b) && x <= Math.min(fe.lMax, 2 * d1)));
         const Mt = Math.round(((lZiel - fe.b - rng(1, 6, 1)) * ht * pz * d1) / 2000 / 5) * 5;
-        if (Mt < 10) continue;
-        const lErf = fu(Mt, d1) / (ht * pz) + fe.b;
-        if (nennlaenge(lErf, fe) > fe.lMax || lErf <= fe.b) continue;
+        const lt = fu(Mt, d1) / (ht * pz), lErf = lt + fe.b;
+        if (lt < 0.8 * fe.b || nennlaenge(lErf, fe) > fe.lMax) continue; // keine winzige tragende Länge
         return { d1, fed, v, Mt };
       }
     },
@@ -651,7 +659,13 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'wn18', karte: 'pressung', stufe: 3, familie: 'kette', src: `${RB182} Nr. 4`,
     title: 'Kupplung: von der Reibung zur Passfeder',
-    gen: erst({ FN: 1250, mu: 0.62, D: 85, d1: 25 }, () => ({ FN: pick([800, 1000, 1250, 1500, 2000]), mu: pick([0.3, 0.4, 0.5, 0.62]), D: pick([70, 85, 100, 120]), d1: pick([20, 25, 28, 30, 35]) })),
+    gen: erst({ FN: 1250, mu: 0.62, D: 85, d1: 25 }, () => {
+      for (;;) {
+        const z = { FN: pick([1250, 1500, 2000, 2500, 3000]), mu: pick([0.3, 0.4, 0.5, 0.62]), D: pick([85, 100, 120, 140]), d1: pick([20, 25, 28, 30, 35]) }, fe = feder(z.d1);
+        // Moment passend zur Welle: tragende Länge mindestens 0,8 · b (keine winzige Fläche)
+        if (fu((z.mu * z.FN * z.D) / 2000, z.d1) / pzul(295, 1.5) / htrNabe(fe.h, fe.t1) >= 0.8 * fe.b) return z;
+      }
+    }),
     draw: (p) => B.verbindung({ form: 'A', l: 'l = ?', ltr: 'l_tr', d1: `d_1 = ${p.d1}`, Mt: 'M_R', Fu: 'F_u', titel: 'Kupplungswelle mit Passfeder' }),
     text: (p) => `Ein Lüfter wird über eine elektromagnetische Kupplung geschaltet. Der Belag drückt mit ${f(`F_N = ${N(p.FN)}`)}, Reibungszahl μ = ${fmt(p.mu, 2)}, mittlerer Reibdurchmesser ${l(`${p.D} mm`)}. Die Welle hat an der Nabe ${l(`d_1 = ${p.d1} mm`)}, die Passfeder ist aus E295. a) Reibungskraft ${f('F_R')}, b) Reibungsmoment ${m('M_R')}, c) Umfangskraft ${f('F_u')} am Fugendurchmesser, d) erforderliche Tragfläche bei 1,5-facher Sicherheit, e) Länge der Passfeder Form A (Nennlänge).`,
     asks: (p) => {
@@ -667,7 +681,7 @@ export const AUFGABEN: Task[] = [
         `b) ${eq(`M_R = F_R · D : 2 = ${N(FR)} · ${fmt(p.D / 2000, 4)} m = ${fmt(MR, 2)} N·m`)}`,
         `c) ${eq(`F_u = M_R · 2 : d_1 = ${fmt(MR, 2)} N·m · 2 : ${fmt(p.d1 / 1000, 3)} m = ${N(F)}`)}`,
         `d) ${eq(`p_zul = 295 : 1,5 = ${Pt(pz)}; A_erf = F_u : p_zul = ${fmt(A, 1)} mm²`)}`,
-        `e) Passfeder ${fe.b} × ${fe.h}, h_tr = ${fe.h} − ${fmt(fe.t1)} = ${fmt(ht)} mm. ${eq(`l_tr = ${fmt(A, 1)} : ${fmt(ht)} = ${fmt(lt, 1)} mm`)}, l = l_tr + b = ${fmt(lt + fe.b, 1)} mm → ${nennlaenge(lt + fe.b, fe)} mm (kleinste Länge dieser Feder: ${fe.lMin} mm).`,
+        `e) Passfeder ${fe.b} × ${fe.h}, h_tr = ${fe.h} − ${fmt(fe.t1)} = ${fmt(ht)} mm. ${eq(`l_tr = ${fmt(A, 2)} : ${fmt(ht)} = ${fmt(lt, 1)} mm`)}, l = l_tr + b = ${fmt(lt + fe.b, 1)} mm → ${nennlaenge(lt + fe.b, fe)} mm${lt + fe.b < fe.lMin ? ' (kleinste Länge dieser Feder)' : ''}.`,
       ];
     },
   }),
@@ -806,7 +820,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'wn25', karte: 'stifte', stufe: 2, familie: 'rechnen', src: `${FK439}, Beispiel`,
     title: 'Querstift: Mindestdurchmesser',
-    gen: erst({ M: 65, dW: 40, fall: 'II' as Fall }, () => ({ M: pick([20, 30, 40, 50, 65, 80, 100, 120]), dW: pick([25, 30, 35, 40, 45, 50]), fall: pick(FAELLE) })),
+    gen: erst({ M: 65, dW: 40, fall: 'II' as Fall }, () => zufallQuerstift([15, 20, 30, 40, 50, 65, 80, 100, 120, 150], [25, 30, 35, 40, 45, 50])),
     draw: (p) => B.querstift({ dW: `d_W = ${p.dW}`, d: 'd = ?', M: `M = ${p.M} N·m`, F: 'F : 2', schnitte: true }),
     text: (p) => `Ein Zahnrad wird mit einem Zylinderstift auf einer Welle ${l(`d_W = ${p.dW} mm`)} befestigt. Drehmoment ${m(`M = ${p.M} N·m`)}, Belastung ${FALL_TEXT[p.fall]} (τ_a zul = ${TAU_ZUL[p.fall]} N/mm²), n = 2 Querschnitte. Berechne a) die Kraft ${f('F')} am Stift, b) den erforderlichen Querschnitt ${l('S_erf')} je Querschnitt, c) den Mindestdurchmesser ${l('d')}, d) den gewählten Normdurchmesser.`,
     asks: (p) => { const F = stiftKraft(p.M, p.dW), tz = TAU_ZUL[p.fall], d = dErf(F, tz, 2); return [nAsk('a) F', F), { k: 'b) S_erf', unit: 'mm²', v: F / (tz * 2), d: 1 }, mmAsk('c) d', d, 2), ex('d) d gewählt', 'mm', stiftWahl(d))]; },
@@ -827,7 +841,13 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'wn26', karte: 'stifte', stufe: 2, familie: 'rechnen', src: `${RB289} Nr. 3`,
     title: 'Handrad mit Querstift',
-    gen: erst({ F: 120, r: 60, dW: 12, d: 4, tz: 200, o: [[0, 1]] }, () => ({ F: pick([80, 100, 120, 150, 200, 250]), r: pick([50, 60, 80, 100, 125]), dW: pick([10, 12, 14, 16, 20]), d: pick([2, 2.5, 3, 4, 5]), tz: pick([60, 80, 200]), o: [mische(2)] })),
+    gen: erst({ F: 120, r: 60, dW: 12, d: 4, tz: 200, o: [[0, 1]] }, () => {
+      for (;;) {
+        const z = { F: pick([80, 100, 120, 150, 200, 250]), r: pick([50, 60, 80, 100, 125]), dW: pick([10, 12, 14, 16, 20]), d: pick([2, 2.5, 3, 4, 5, 6]), tz: pick([60, 80, 200]), o: [mische(2)] };
+        const t = (z.F * z.r) / z.dW / kreis(z.d);
+        if (querUeblich(z.d, z.dW) && t > 0.3 * z.tz && t < 1.7 * z.tz && Math.abs(t / z.tz - 1) > 0.03) return z;
+      }
+    }),
     draw: (p) => B.querstift({ dW: `⌀${p.dW}`, d: `⌀${p.d}`, F: 'F_s', schnitte: true, hand: { F: `F = ${p.F} N`, r: `${p.r}` } }),
     text: (p) => `Ein Handrad ist mit einem Querstift ${l(`⌀${p.d} mm`)} auf der Welle ${l(`⌀${p.dW} mm`)} befestigt. Am Griff (Radius ${l(`${p.r} mm`)}) wirkt ${f(`F = ${p.F} N`)}. a) Drehmoment M, b) Scherkraft ${f('F_s')} in jedem der zwei Querschnitte, c) Scherspannung τ_a, d) Reicht der Stift bei τ_a zul = ${p.tz} N/mm²?`,
     asks: (p) => { const M = p.F * p.r, Fs = M / p.dW, t = Fs / kreis(p.d); return [{ k: 'a) M', unit: 'N·mm', v: M, d: 0 }, nAsk('b) F_s', Fs), pAsk('c) τ_a', t), wahl('d) Reicht der Stift?', p.o[0], t <= p.tz ? 'Ja, τ_a ist kleiner als τ_a zul.' : 'Nein, τ_a ist grösser als τ_a zul.', [[t <= p.tz ? 'Nein, τ_a ist grösser als τ_a zul.' : 'Ja, τ_a ist kleiner als τ_a zul.', `τ_a = ${Pt(t)}, τ_a zul = ${p.tz} N/mm².`]])]; },
@@ -847,7 +867,12 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'wn27', karte: 'stifte', stufe: 3, familie: 'umgekehrt', src: `${KREATIV} (nach ${FK439})`,
     title: 'Welches Moment hält der Stift?',
-    gen: () => ({ d: pick([3, 4, 5, 6, 8, 10]), dW: pick([20, 25, 30, 35, 40, 50]), fall: pick(FAELLE) }),
+    gen: () => {
+      for (;;) {
+        const d = pick([4, 5, 6, 8, 10, 12]), dW = pick([20, 25, 30, 35, 40, 50]);
+        if (querUeblich(d, dW)) return { d, dW, fall: pick(FAELLE) };
+      }
+    },
     draw: (p) => B.querstift({ dW: `d_W = ${p.dW}`, d: `d = ${p.d}`, M: 'M = ?', F: 'F : 2', schnitte: true }),
     text: (p) => `Ein Zylinderstift ${l(`d = ${p.d} mm`)} (ungehärtet) sitzt quer in Nabe und Welle ${l(`d_W = ${p.dW} mm`)}, n = 2 Querschnitte. Belastung ${FALL_TEXT[p.fall]}. a) Welches τ_a zul gilt? b) Welche Kraft ${f('F')} darf auf den Stift wirken? c) Welches Drehmoment ${m('M')} darf die Verbindung höchstens übertragen?`,
     asks: (p) => { const tz = TAU_ZUL[p.fall], F = tz * 2 * kreis(p.d); return [ex('a) τ_a zul', 'N/mm²', tz), nAsk('b) F', F), { k: 'c) M', unit: 'N·m', v: (F * p.dW) / 2000, d: 2 }]; },
@@ -877,7 +902,7 @@ export const AUFGABEN: Task[] = [
   task({
     id: 'wn29', karte: 'stifte', stufe: 3, familie: 'fehler', src: `${KREATIV} (nach ${FK439})`,
     title: 'Fehler finden: Stiftdurchmesser',
-    gen: () => ({ M: pick([30, 40, 50, 65, 80]), dW: pick([25, 30, 40, 50]), fall: pick(FAELLE), f: pick(['n', 'r', 'wurzel'] as const), o: [mische(4)] }),
+    gen: () => ({ ...zufallQuerstift([20, 30, 40, 50, 65, 80, 100], [25, 30, 40, 50]), f: pick(['n', 'r', 'wurzel'] as const), o: [mische(4)] }),
     draw: (p) => B.querstift({ dW: `d_W = ${p.dW}`, d: 'd = ?', M: `M = ${p.M} N·m`, schnitte: true }),
     text: (p) => {
       const tz = TAU_ZUL[p.fall], F = stiftKraft(p.M, p.dW), F2 = p.f === 'r' ? F / 2 : F, n = p.f === 'n' ? 1 : 2, S = F2 / (tz * n);
@@ -999,7 +1024,8 @@ export const AUFGABEN: Task[] = [
     id: 'wn35', karte: 'stifte', stufe: 1, familie: 'rechnen', src: `${MW('36 und 42')}, Aufgabe 2.3.9`,
     title: 'Wirksame Querschnittsfläche S',
     gen: erst({ d: 6, l: 80, n: 2 as 1 | 2 }, () => ({ d: pick([3, 4, 5, 6, 8, 10, 12]), l: pick([20, 30, 40, 60, 80]), n: pick([1, 2] as const) })),
-    draw: (p) => scherBild({ schnitte: p.n, d: `d = ${p.d}`, F: 'F', zeigeSchnitte: true, titel: p.n === 2 ? 'Querstift: zweischnittig' : 'zwei Platten: einschnittig' }),
+    // Hebel auf der Welle: Stirnansicht mit Querstift. Zwei Platten: Seitenansicht. Scherflächen zeigt erst die Erklärung.
+    draw: (p) => (p.n === 2 ? B.querstift({ d: `d = ${p.d}`, M: 'M', titel: 'Hebel mit Querstift auf der Welle' }) : scherBild({ schnitte: 1, d: `d = ${p.d}`, F: 'F', titel: 'zwei Platten mit Stift' })),
     text: (p) => `${p.n === 2 ? `Ein Hebel ist mit einem <b>Zylinderstift ISO 2338-${p.d}×${p.l}-St</b> quer auf seiner Welle befestigt.` : `Zwei aufeinanderliegende Platten sind mit einem <b>Zylinderstift ISO 2338-${p.d}×${p.l}-St</b> verbunden.`} Wie gross ist die wirksame Querschnittsfläche ${l('S')}, die für die Kraftübertragung genutzt wird?`,
     asks: (p) => [mmAsk2('S', scherflaeche(p.d, p.n))],
     fehler: (p) => [

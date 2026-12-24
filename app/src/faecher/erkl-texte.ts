@@ -148,7 +148,7 @@ export const ERKL: Record<string, ErklTexte> = {
     lesen: ['Kreise und Rechtecke: Zahnräder in Ansicht und Schnitt.', 'Strichpunktlinien: Wellenachsen. Daran erkennt man ihre Lage zueinander.'],
     alltag: 'Am Velo liegen die Achsen von Tretlager und Hinterrad parallel. Bei einem Handbohrer stehen sie rechtwinklig.',
     falle: 'Kegelrad und Schneckengetriebe verwechseln. Beide lenken die Drehung meist um 90° um. Beim Kegelrad schneiden sich die Achsen, bei der Schnecke kreuzen sie sich.',
-    test: 'Parallele Achsen: Stirnräder. Sich schneidende Achsen: Kegelräder. Gekreuzte Achsen: Schnecke, Schraubräder.',
+    test: 'Parallele Achsen: Stirnräder. Sich schneidende Achsen: Kegelräder. Gekreuzte Achsen: Schnecke, Schraubenräder.',
   },
   zahnrad: {
     lesen: [`${l('Blau')}: Durchmesser d, d_a, d_f und Teilung p.`, 'Strichpunktkreis: Teilkreis.'],

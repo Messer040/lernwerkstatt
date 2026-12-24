@@ -29,7 +29,7 @@ export const WISSEN: Wissen[] = [
     'Formschlüssig: Formen greifen ineinander (Passfeder, Stift, Keilwelle, Niet). Kraftschlüssig: Reibung durch Aufeinanderpressen (Schraube, Klemme, Kegel). Vorgespannt formschlüssig: zuerst Reibung, dann Form (Keil). Stoffschlüssig: Kohäsion und Adhäsion (Schweissen, Löten, Kleben). Dazu: fest oder beweglich, lösbar oder unlösbar.',
     { formel: 'F_R = μ · F_N · n', bild: 'fg-schluss' }),
   w('naht', RB + '257–258', 'formel', 'Nahtquerschnitt und Elektrodenbedarf',
-    'Kehlnaht 90°: A = a². V-Naht: A = t² · tan(α/2) + t · b (Tabellenbuch S. 402: Dicke t, Spalt b). Volumen V_S = A · L. Nutzbare Elektrodenlänge ℓ_E = ℓ − 30 mm, V_E = π · d² : 4 · ℓ_E, Z = V_S : V_E (aufrunden). Aus Tabelle: Z = L · z_s pro Lage. Das Rechenbuch S. 257 schreibt für die V-Naht a und s.',
+    'Kehlnaht 90°: A = a². V-Naht: A = t² · tan(α/2) + t · b (Tabellenbuch S. 402: Dicke t, Spalt b). Volumen V_S = A · L. Nutzbare Elektrodenlänge ℓ_E = ℓ − 30 mm, V_E = π · d² : 4 · ℓ_E, Z = V_S : V_E (aufrunden). Aus Tabelle: Z = L · z_s pro Lagenart (alle Lagen dieser Art zusammen). Das Rechenbuch S. 257 schreibt für die V-Naht a und s.',
     { formel: 'A = t² · tan(α/2) + t · b', bild: 'fg-vnaht' }),
   w('verfahren', FK + '248, 260, ' + TB + '397–398', 'merksatz', 'Schweissverfahren und Prozessnummern',
     '111 Lichtbogenhand, 131 MIG, 135 MAG, 141 WIG, 15 Plasma, 21 Punkt, 22 Rollennaht, 23 Buckel, 311 Gas (Sauerstoff-Acetylen), 42 Reib, 52 Laserstrahl. Schmelzschweissen: über den Schmelzpunkt erwärmen. Pressschweissen: teigig erwärmen und zusammenpressen.'),

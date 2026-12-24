@@ -143,7 +143,7 @@ export const KLAUSUR: Task[] = [
     id: 'zk5', karte: 'klausur', stufe: 2, familie: 'begruenden', src: SRC,
     title: 'Klausur 5: Rückwärtsgang und Laufruhe erklären (2 P)',
     gen: () => ({ o: ord(4, 4) }),
-    draw: () => B.verzahnung('schraeg', { kraefte: true, fa: 'F_A', fu: 'F_u' }),
+    draw: () => B.verzahnung('schraeg', { kraefte: true, fa: 'F_a', fu: 'F_u' }),
     text: () => 'a) Die Räder des Rückwärtsgangs im Auto sind oft geradverzahnt. Woran merkt man das beim Fahren? b) Warum laufen schrägverzahnte Stirnräder ruhiger?',
     asks: (p) => [
       W('a) Man merkt es …', p.o[0], 'am Heulen: Der Rückwärtsgang ist lauter als die Vorwärtsgänge.', [
@@ -207,7 +207,7 @@ export const KLAUSUR: Task[] = [
         `a) ${eq('z = ' + l('d') + ' : m = ' + mm(d) + ' : ' + mm(p.m) + ' = ' + p.z)}`,
         `b) ${eq(l('p') + ' = π · m = π · ' + mm(p.m) + ' = ' + mm(PI * p.m, 3))}`,
         `c) ${eq(l('d_a') + ' = d + 2 · m = ' + mm(d) + ' + 2 · ' + mm(p.m) + ' = ' + mm(d + 2 * p.m))}`,
-        `d) ${eq(l('d_f') + ' = d − 2 · 1,25 · m = ' + mm(d) + ' − ' + mm(2.5 * p.m) + ' = ' + mm(d - 2.5 * p.m))}`,
+        `d) ${eq(l('d_f') + ' = d − 2 · 1,25 · m = ' + mm(d) + ' − ' + mm(2.5 * p.m, 3) + ' = ' + mm(d - 2.5 * p.m))}`,
       ];
     },
   }),
@@ -259,7 +259,7 @@ export const KLAUSUR: Task[] = [
     loesung: (p) => [
       `a) ${eq('m = ' + l('d_a') + ' : (z + 2) = ' + mm(p.m * (p.z + 2)) + ' : ' + (p.z + 2) + ' = ' + mm(p.m))} (Normwert, also stimmt die Messung)`,
       `b) ${eq(l('d') + ' = m · z = ' + mm(p.m) + ' · ' + p.z + ' = ' + mm(p.m * p.z))}`,
-      `c) ${eq(l('d_f') + ' = d − 2,5 · m = ' + mm(p.m * p.z) + ' − ' + mm(2.5 * p.m) + ' = ' + mm(p.m * (p.z - 2.5)))}`,
+      `c) ${eq(l('d_f') + ' = d − 2,5 · m = ' + mm(p.m * p.z) + ' − ' + mm(2.5 * p.m, 3) + ' = ' + mm(p.m * (p.z - 2.5)))}`,
     ],
   }),
 

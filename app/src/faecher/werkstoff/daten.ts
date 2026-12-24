@@ -131,16 +131,7 @@ export const RAND = {
 };
 
 /** Beim ersten Aufruf die Buchwerte, danach Zufallswerte. */
-export function buch<P>(b: P, zufall: () => P): () => P {
-  let erst = true;
-  return () => {
-    if (erst) {
-      erst = false;
-      return b;
-    }
-    return zufall();
-  };
-}
+export { erst as buch } from '../../core/erst';
 
 /** Auswahl mit wechselnder Stelle der richtigen Antwort. opts[0] und why[0] gehören zur richtigen Antwort. */
 export function wahl(k: string, opts: string[], why: string[], pos: number) {

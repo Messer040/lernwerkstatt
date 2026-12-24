@@ -80,7 +80,7 @@ export const LINIENELEMENT = { langerStrich: 24, strich: 12, luecke: 3, punkt: 0
 const PUNKT_MIN = 2;
 
 /**
- * stroke-dasharray einer Strich-Punktlinie (punkte = 1) oder Strich-Zweipunktlinie (punkte = 2) der Länge len.
+ * stroke-dasharray einer Strichpunktlinie (punkte = 1) oder Strich-Zweipunktlinie (punkte = 2) der Länge len.
  * Werte nach TB S. 68: langer Strich 24 d, Lücke 3 d, Punkt < 0,5 d (am Bildschirm mind. PUNKT_MIN).
  * Offene Linie: beginnt und endet mit einem langen Strich; die Striche werden gestreckt oder gestaucht,
  * damit das aufgeht. So hat auch eine kurze Linie mindestens einen Punkt.
@@ -162,7 +162,7 @@ function tief(t: string): string {
   return String(t)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
-    .replace(/_([A-Za-z0-9ε]+(?:,max)?)/g, '<tspan dy="4" font-size="70%">$1</tspan><tspan dy="-4" font-size="1">​</tspan>');
+    .replace(/_(p0,2|[A-Za-z0-9ε]+(?:,(?:max|min|th|[A-Z](?![A-Za-z_])))?)/g, '<tspan dy="4" font-size="70%">$1</tspan><tspan dy="-4" font-size="1">​</tspan>');
 }
 
 export function txt(s: SVGSVGElement, x: number, y: number, t: string, o: Attrs = {}): SVGTextElement {

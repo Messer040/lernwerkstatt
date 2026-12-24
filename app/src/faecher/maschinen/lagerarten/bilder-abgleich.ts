@@ -245,8 +245,8 @@ export function zapfen(o: { d: string; l: string; f: string; n?: string; flaeche
   massV(s, cy - r, cy + r, x2 + 64, o.d, x2 + 20);
   kraft(s, (x1 + x2) / 2, 56, (x1 + x2) / 2, cy - 10, o.f, (x1 + x2) / 2 + 12, o.l ? 69 : 62, { 'font-size': 21, ...(o.l ? { stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' } : {}) }); // Beschriftung über dem Lagerbock, nicht auf der Schraffur
   if (o.n) {
-    s.append(el('path', { d: `M130,${cy + r + 34} A40,14 0 1 0 170,${cy + r + 34}`, fill: 'none', stroke: C.V, 'stroke-width': 2.4, 'marker-end': ref(s, 'V') }));
-    txt(s, 196, cy + r + 70, o.n, { fill: C.V, 'font-size': 20, 'font-weight': 600 });
+    s.append(el('path', { d: `M130,${cy + r + 46} A40,14 0 1 0 170,${cy + r + 46}`, fill: 'none', stroke: C.V, 'stroke-width': 2.4, 'marker-end': ref(s, 'V') }));
+    txt(s, 196, cy + r + 67, o.n, { fill: C.V, 'font-size': 20, 'font-weight': 600 });
   }
   return s;
 }

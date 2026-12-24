@@ -80,9 +80,9 @@ export function antrieb(o: { P?: string; n?: string; d?: string; F?: boolean } =
   T(237, 30, 'A', { 'font-weight': 700, 'font-size': 24 });
   T(503, 30, 'B', { 'font-weight': 700, 'font-size': 24 });
   T(358, 24, 'Kettenrad', { 'font-size': 18 });
-  T(156, cy - 72, 'Kupplung', { 'font-size': 18 });
-  txt(s, 384, cy - 62, 'Passfeder', { 'font-size': 18, fill: C.INK });
-  line(s, 404, cy - 56, 380, cy - rW);
+  T(150, cy - 74, 'Kupplung', { 'font-size': 18 });
+  txt(s, 386, cy - 62, 'Passfeder', { 'font-size': 18, fill: C.INK });
+  line(s, 418, cy - 56, 386, cy - 25, { 'stroke-width': 1.4 });
   // Durchmesser der Welle
   // Masszahl unter der Welle: auf der Welle ist zu wenig Platz, dort liefe die Mittellinie durch die Zahl
   line(s, 556, cy + rW, 556, cy + 78);

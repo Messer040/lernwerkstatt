@@ -89,16 +89,14 @@ export function kerben(reihe: Kerbe[], buchstaben = ['A', 'B', 'C', 'D']): S {
   const s = blatt(220, 'Vier Einstiche im Vergleich');
   reihe.forEach((k, i) => {
     const x = 30 + i * 152, y = 70, w = 130, h = 80, m = x + w / 2;
-    rect(s, x, y, w, h);
-    const top = (d: string) => s.append(el('path', { d, fill: '#fff', stroke: RAND, 'stroke-width': 1.4 }));
-    if (k === 'rille') { top(`M${m - 14},${y} L${m},${y + 20} L${m + 14},${y} Z`); top(`M${m - 14},${y + h} L${m},${y + h - 20} L${m + 14},${y + h} Z`); }
-    if (k === 'scharf') { top(`M${m - 12},${y} L${m - 12},${y + 18} L${m + 12},${y + 18} L${m + 12},${y} Z`); top(`M${m - 12},${y + h} L${m - 12},${y + h - 18} L${m + 12},${y + h - 18} L${m + 12},${y + h} Z`); }
-    if (k === 'rund') { top(`M${m - 18},${y} Q${m - 18},${y + 18} ${m},${y + 18} Q${m + 18},${y + 18} ${m + 18},${y} Z`); top(`M${m - 18},${y + h} Q${m - 18},${y + h - 18} ${m},${y + h - 18} Q${m + 18},${y + h - 18} ${m + 18},${y + h} Z`); }
+    // Umriss mit Einstich oben und unten, dazu jede Umlaufkante als Volllinie über den ganzen Durchmesser
+    const T = k === 'rille' ? 20 : 18, H = k === 'scharf' ? 12 : k === 'rille' ? 14 : 18, u = y + h;
+    const oben = k === 'rille' ? `L${m - H},${y} L${m},${y + T} L${m + H},${y}` : k === 'scharf' ? `L${m - H},${y} V${y + T} H${m + H} V${y}` : k === 'rund' ? `L${m - H},${y} A${T},${T} 0 0 0 ${m + H},${y}` : '';
+    const unten = k === 'rille' ? `L${m + H},${u} L${m},${u - T} L${m - H},${u}` : k === 'scharf' ? `L${m + H},${u} V${u - T} H${m - H} V${u}` : k === 'rund' ? `L${m + H},${u} A${T},${T} 0 0 0 ${m - H},${u}` : '';
+    s.append(el('path', { d: `M${x},${y} ${oben} L${x + w},${y} V${u} ${unten} L${x},${u} Z`, fill: STAHL, stroke: RAND, 'stroke-width': 1.4 }));
+    if (oben) for (const kx of [m - H, m + H]) line(s, kx, y, kx, u, { stroke: RAND, 'stroke-width': 1.4 });
+    if (k === 'rille') line(s, m, y + T, m, u - T, { stroke: RAND, 'stroke-width': 1.4 });
     if (k === 'riss') { line(s, m, y, m + 2, y + 16, { stroke: C.INK, 'stroke-width': 1.4 }); line(s, m, y + h, m - 2, y + h - 16, { stroke: C.INK, 'stroke-width': 1.4 }); }
-    // Nutkanten in der Ansicht: Volllinie über den ganzen grösseren ⌀, am Grund der V-Rille über den kleineren
-    const halb = k === 'rille' ? 14 : k === 'scharf' ? 12 : k === 'rund' ? 18 : 0;
-    if (halb) for (const q of [-1, 1]) line(s, m + q * halb, y, m + q * halb, y + h, { stroke: RAND, 'stroke-width': 1.4 });
-    if (k === 'rille') line(s, m, y + 20, m, y + h - 20, { stroke: RAND, 'stroke-width': 1.4 });
     mittellinie(s, x - 6, y + h / 2, x + w + 6, y + h / 2);
     txt(s, m, y + h + 34, buchstaben[i], { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 600 });
   });
@@ -193,18 +191,15 @@ export function festLos(o: { L?: string; dl?: string; Fax?: string; zweiFest?: b
 export function kurbelwelle(): S {
   const s = blatt(240, 'Kurbelwelle (vereinfacht)');
   const y = 140;
-  rect(s, 30, y - 14, 130, 28);
-  rect(s, 160, y - 80, 22, 110);
-  rect(s, 182, y - 80, 120, 28);
-  rect(s, 302, y - 80, 22, 110);
-  rect(s, 324, y - 14, 130, 28);
-  rect(s, 454, y - 80, 22, 110);
-  rect(s, 476, y - 80, 120, 28);
-  mittellinie(s, 15, y, 625, y);
-  mittellinie(s, 170, y - 66, 470, y - 66);
-  nummer(s, '1', 90, 210, 90, y + 14);
-  nummer(s, '2', 171, 30, 171, y - 80);
-  nummer(s, '3', 242, 30, 242, y - 80);
+  // Drei Kurbelwellenzapfen auf der Drehachse, dazwischen zweimal Wange, Kurbelzapfen, Wange
+  for (const x of [24, 270, 516]) rect(s, x, y - 14, 100, 28);
+  for (const x of [146, 392]) rect(s, x, y - 80, 102, 28);
+  for (const x of [124, 248, 370, 494]) rect(s, x, y - 80, 22, 110);
+  mittellinie(s, 10, y, 630, y);
+  mittellinie(s, 134, y - 66, 506, y - 66);
+  nummer(s, '1', 74, 210, 74, y + 14);
+  nummer(s, '2', 135, 30, 135, y - 80);
+  nummer(s, '3', 197, 30, 197, y - 80);
   return gross(s);
 }
 
@@ -254,7 +249,7 @@ export function spannungsVerlauf(): S {
   return gross(s, 18);
 }
 
-/** Gelenkwelle seitlich: Hinterachse ausgefedert (h₁) und eingefedert (h₂), Abstand a. Nicht massstäblich. */
+/** Gelenkwelle seitlich: Hinterachse eingefedert (h₁, näher am Fahrzeug) und ausgefedert (h₂), Abstand a. Nicht massstäblich. */
 export function gelenkwelleHub(o: { a: string; h1: string; h2: string; L1?: string; L2?: string }): S {
   const s = blatt(300, 'Gelenkwelle beim Einfedern');
   const g1 = { x: 100, y: 70 }, xa = 470, y1 = 150, y2 = 230;
@@ -272,9 +267,9 @@ export function gelenkwelleHub(o: { a: string; h1: string; h2: string; L1?: stri
   massH(s, g1.x, xa, 30, o.a, g1.y - 14, y1 - 14);
   massV(s, g1.y, y1, 560, o.h1, xa + 14);
   massV(s, g1.y, y2, 620, o.h2, xa + 14);
-  if (o.L1) txt(s, 385, 98, o.L1, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
+  if (o.L1) txt(s, 398, 100, o.L1, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
   if (o.L2) txt(s, 300, 205, o.L2, { fill: C.L, 'font-weight': 600, 'text-anchor': 'middle' });
-  notiz(s, 10, 285, 'Gelenk hinten: oben ausgefedert, unten eingefedert', { 'font-size': 18 });
+  notiz(s, 10, 285, 'Gelenk hinten: oben eingefedert, unten ausgefedert', { 'font-size': 18 });
   return gross(s, 18);
 }
 

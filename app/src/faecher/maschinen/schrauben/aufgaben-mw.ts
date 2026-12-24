@@ -215,7 +215,7 @@ export const AUFGABEN_MW: Task[] = [
       do { m = pick([0.3, 0.5, 0.6, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8]); } while (RING580.some(([, t]) => Math.abs(t - m) < 0.05));
       return { m, o: reihen(1) };
     }),
-    draw: (p) => BM.ringschraube({ last: `m = ${fmt(p.m)} t` }),
+    draw: (p) => BM.ringschraube({ last: 'F', masse: `m = ${fmt(p.m)} t` }),
     text: (p) => `Eine Maschine mit der Masse ${fmt(p.m)} t wird an einer Ringschraube DIN 580 senkrecht angehoben. Tragfähigkeit senkrecht (TB S. 228): M16 0,7 t · M20 1,2 t · M24 1,8 t · M30 3,2 t · M36 4,6 t · M42 6,3 t · M48 8,6 t · M56 11,5 t. Kleinere: M8 0,14 t · M10 0,23 t · M12 0,34 t.`,
     asks: (p) => {
       const d = ringFuer(p.m)!;
@@ -235,14 +235,14 @@ export const AUFGABEN_MW: Task[] = [
         'Bei Schrägzug (z. B. zwei Seile unter 45°) trägt die Ringschraube viel weniger: eigene Spalte im Tabellenbuch. Ringschrauben immer ganz einschrauben, der Bund muss satt aufliegen.',
       ];
     },
-    loesungsbild: (p) => BM.ringschraube({ last: `M${ringFuer(p.m)}` }),
+    loesungsbild: (p) => BM.ringschraube({ last: `F = F_G = ${N(p.m * 9.81)} kN`, masse: `m = ${fmt(p.m)} t`, gewinde: `M${ringFuer(p.m)}` }),
   }),
 
   task({
     id: 'sv43', karte: 'arten', stufe: 2, familie: 'rechnen', src: 'nach Machine World S. 22 (Darstellung einer Schraubverbindung); TB S. 220, 245, 240',
     title: 'Was gehört zur Sechskantschraube?',
     gen: erst({ d: 10, l: 45, k: '8.8' as Klasse, r: 1, o: reihen(2) }, () => ({ d: pick([6, 8, 10, 12, 16, 20]), l: pick([40, 45, 50, 60]), k: pick(['8.8', '10.9']) as Klasse, r: rng(0, 2, 1), o: reihen(2) })),
-    draw: () => B.verbindung({ art: 'durchsteck', titel: 'Durchsteckschraube mit Scheibe und Mutter' }),
+    draw: () => B.verbindung({ art: 'durchsteck', scheibe: true, titel: 'Durchsteckschraube mit Scheibe und Mutter' }),
     text: (p) => `Zwei Bleche werden mit der Sechskantschraube ISO 4014-M${p.d}×${p.l}-${p.k} verbunden. Das Durchgangsloch nach ISO 273 soll in der Reihe «${['fein', 'mittel', 'grob'][p.r]}» gebohrt werden. Tabellen: TB S. 220 (Durchgangslöcher), S. 245 (Scheiben), S. 240 (Muttern).`,
     asks: (p) => {
       const z1 = Number(p.k.split('.')[0]), hv = scheibeHV(p.k);
@@ -273,7 +273,7 @@ export const AUFGABEN_MW: Task[] = [
     id: 'sv44', karte: 'arten', stufe: 1, familie: 'begruenden', src: `${MW('2.2.15')}; MW S. 25 (Stiftschraube)`,
     title: 'Innengewinde in weichem Werkstoff',
     gen: () => ({ o: reihen(2) }),
-    draw: () => B.verbindung({ art: 'stift', titel: 'Stiftschraube im Gussgehäuse' }),
+    draw: () => B.verbindung({ leer: true, art: 'kopf', titel: 'Innengewinde im Gussgehäuse' }), // ohne Schraube, sonst verrät das Bild b)
     text: () => 'In einem Gehäuse aus Aluminiumguss reissen die Innengewinde bei grosser Belastung und häufigem Lösen schnell aus.',
     asks: (p) => [
       wahl('a) Was hilft am besten gegen das Ausreissen?', p.o[0], 'Gewindeeinsatz aus Draht (Drahtgewinde)', [

@@ -37,5 +37,5 @@ Zufall gehört nur in `gen()`. Jedes Bild muss bei gleichem `p` gleich aussehen.
 
 ## Prüfen
 - `KAP=dreh npx vitest run tests/erklaerung-eigen.test.ts` (Schrittzahl, Bild baut sich auf, jedes Resultat kommt vor).
-- `npm run bildcheck -- --schritte --kapitel dreh [--ids d1,d2] --seeds 1,2,3 [--screens <ordner>]`, dann Screenshots 390 px ansehen.
+- `npm run bildcheck -- --schritte --kapitel dreh [--ids d1,d2] --seeds 1,2,3 [--screens <ordner>]`, dann Screenshots 390 px ansehen. Zusätzlich mit `--zufall`: Sonst zeigt der Bild-Check oft nur die Buchwerte.
 - Durchsehen im Browser: `#/galerie?kapitel=dreh&schritte=1`.

@@ -116,7 +116,7 @@ export const AUFGABEN_BUCH: Task[] = [
     text: () => 'Wie viele Reihen von Wälzelementen hat dieses Lager?',
     asks: (p) => [{ k: 'Reihen', unit: '', v: Q.SB_REIHEN[p.a], tol: 0 }],
     tipps: () => ['Welches Element zeigt die Anzahl Reihen?', 'Die kurzen geraden Linien zeigen Lage und Anzahl der Reihen.', 'Zähle die kurzen Striche.'],
-    loesung: (p) => [`${Q.SB_REIHEN[p.a]} kurze Striche = ${Q.SB_REIHEN[p.a]} Reihe${Q.SB_REIHEN[p.a] > 1 ? 'n' : ''}.`, `Bezeichnung: ${Q.SB_NAME[p.a]}.`],
+    loesung: (p) => [Q.SB_REIHEN[p.a] > 1 ? `${Q.SB_REIHEN[p.a]} kurze Striche = ${Q.SB_REIHEN[p.a]} Reihen.` : '1 kurzer Strich = 1 Reihe.', `Bezeichnung: ${Q.SB_NAME[p.a]}.`],
   }),
   task({
     id: 'la26', karte: 'darstellung', stufe: 1, familie: 'bild', src: S124,

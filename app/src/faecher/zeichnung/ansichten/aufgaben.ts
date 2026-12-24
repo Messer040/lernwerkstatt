@@ -318,7 +318,7 @@ const LESEN: Task[] = [
           .map((x) => [N(x), `In der ${N(x)} passt jede Kante zu den anderen Ansichten.`] as [string, string])),
         wahl('b) Was für eine Linie fehlt?', p.o[1], art === 'sicht' ? 'Sichtbare Kante, breite Volllinie' : 'Verdeckte Kante, schmale Strichlinie', [
           [art === 'sicht' ? 'Verdeckte Kante, schmale Strichlinie' : 'Sichtbare Kante, breite Volllinie', 'Prüfe, ob die Kante in Blickrichtung vorn liegt oder hinter Material.'],
-          ['Mittellinie, schmale Strich-Punktlinie', 'Die Mittellinien sind alle da. Es fehlt eine Kante.'],
+          ['Mittellinie, schmale Strichpunktlinie', 'Die Mittellinien sind alle da. Es fehlt eine Kante.'],
         ]),
       ];
     },
@@ -536,13 +536,13 @@ const BESONDERE_A: Task[] = [
     asks: (p) => [
       wahl('a) Was bedeuten die Striche bei 1?', p.o[0], 'Das Teil ist symmetrisch, eine Hälfte fehlt', [
         ['Das Teil ist hier unterbrochen gezeichnet', 'Unterbrechungen zeichnet man mit Freihand- oder Zickzacklinien.'],
-        ['Hier liegt die Schnittebene des Teils', 'Die Schnittebene zeigt man mit Strich-Punktlinie, Pfeilen und Buchstaben.'],
+        ['Hier liegt die Schnittebene des Teils', 'Die Schnittebene zeigt man mit Strichpunktlinie, Pfeilen und Buchstaben.'],
         ['Das Teil ist an dieser Stelle gebogen', 'Biegekanten zeichnet man mit schmaler Volllinie in der Abwicklung.'],
       ]),
       wahl('b) Welche Linie haben die Striche?', p.o[1], 'Schmale Volllinie', [
-        ['Breite Volllinie', 'Breit sind nur sichtbare Kanten und Umrisse.'],
+        ['Breite Volllinie', 'Breite Volllinien sind sichtbare Kanten und Umrisse.'],
         ['Schmale Strichlinie', 'Strichlinien sind verdeckte Kanten.'],
-        ['Breite Strich-Punktlinie', 'Breite Strich-Punktlinien kennzeichnen Schnittebenen.'],
+        ['Breite Strichpunktlinie', 'Breite Strichpunktlinien kennzeichnen Schnittebenen.'],
       ]),
     ],
     tipps: () => ['Die Mittellinie ist hier eine Symmetrielinie.', 'Die Striche stehen rechtwinklig zur Symmetrielinie.'],
@@ -569,9 +569,9 @@ const BESONDERE_A: Task[] = [
         ['Nach der Methode im Schriftfeld', 'Die Methode im Schriftfeld gilt hier nicht. Örtliche Ansicht: immer Methode 3.'],
         ['Frei, mit Pfeil und Buchstabe', 'Das ist die Pfeilmethode. Örtliche Ansichten brauchen keinen Pfeil.'],
       ]),
-      wahl('c) Womit ist sie mit der Hauptansicht verbunden?', p.o[2], 'Schmale Strich-Punktlinie', [
-        ['Schmale Volllinie', 'Die Verbindung ist eine Mittellinie: schmale Strich-Punktlinie.'],
-        ['Breite Strich-Punktlinie', 'Breite Strich-Punktlinien kennzeichnen Schnittebenen.'],
+      wahl('c) Womit ist sie mit der Hauptansicht verbunden?', p.o[2], 'Schmale Strichpunktlinie', [
+        ['Schmale Volllinie', 'Die Verbindung ist eine Mittellinie: schmale Strichpunktlinie.'],
+        ['Breite Strichpunktlinie', 'Breite Strichpunktlinien kennzeichnen Schnittebenen.'],
         ['Schmale Strichlinie', 'Strichlinien sind verdeckte Kanten.'],
       ]),
     ],
@@ -579,7 +579,7 @@ const BESONDERE_A: Task[] = [
     loesung: () => [
       'a) Eine örtliche Ansicht zeigt nur ein Element, hier die Bohrung mit Nut. Sie ersetzt eine ganze Seitenansicht.',
       'b) Örtliche Ansichten zeichnet man immer nach Methode 3, mit breiten Volllinien.',
-      'c) Sie ist immer mit einer schmalen Strich-Punktlinie mit der Hauptansicht verbunden.',
+      'c) Sie ist immer mit einer schmalen Strichpunktlinie mit der Hauptansicht verbunden.',
     ],
   }),
 
@@ -597,7 +597,7 @@ const BESONDERE_A: Task[] = [
       ]),
       wahl('b) Mit welcher Linie ist der Bereich Z eingekreist?', p.o[1], 'Schmale Volllinie', [
         ['Breite Volllinie', 'Breit sind sichtbare Kanten. Der Kreis ist keine Kante.'],
-        ['Schmale Strich-Punktlinie', 'Strich-Punktlinien sind Mittellinien und Lochkreise.'],
+        ['Schmale Strichpunktlinie', 'Strichpunktlinien sind Mittellinien und Lochkreise.'],
         ['Schmale Strichlinie', 'Strichlinien sind verdeckte Kanten.'],
       ]),
     ],
@@ -646,16 +646,16 @@ const BESONDERE_A: Task[] = [
         ['Aus der Stückliste', 'Die Stückliste nennt Teile, nicht Bohrungen eines Teils.'],
         ['Aus dem Schriftfeld', 'Im Schriftfeld stehen Titel, Sachnummer usw., nicht Formelemente.'],
       ]),
-      wahl('b) Wie ist die Lage der anderen Bohrungen gezeigt?', p.o[1], 'Mit Mittellinien (Strich-Punkt)', [
+      wahl('b) Wie ist die Lage der anderen Bohrungen gezeigt?', p.o[1], 'Mit Mittellinien (Strichpunkt)', [
         ['Mit kleinen Kreisen (schmal voll)', 'Gezeichnet wird nur eine Bohrung, die anderen nur mit ihrer Lage.'],
         ['Mit Kreuzen (breite Volllinien)', 'Breite Kreuze gibt es nicht. Die Lage zeigen Mittellinien.'],
-        ['Gar nicht, nur durch einen Text', 'Die Lage wird gezeichnet: Mittellinien als schmale Strich-Punktlinien.'],
+        ['Gar nicht, nur durch einen Text', 'Die Lage wird gezeichnet: Mittellinien als schmale Strichpunktlinien.'],
       ]),
     ],
     tipps: () => ['Wiederkehrende Elemente: nur eines zeichnen und die Lage der anderen.', '«n × ⌀d» bedeutet: Anzahl mal Durchmesser.'],
     loesung: (p) => [
       `a) Anzahl und Form stehen in der Bemassung: ${p.n} × ⌀${p.d}.`,
-      'b) Die Lage symmetrisch angeordneter Elemente zeigen Mittellinien (schmale Strich-Punktlinien).',
+      'b) Die Lage symmetrisch angeordneter Elemente zeigen Mittellinien (schmale Strichpunktlinien).',
       'Bei unsymmetrisch angeordneten Elementen kennzeichnet man den Bereich mit schmalen Volllinien.',
     ],
   }),
@@ -807,7 +807,7 @@ const SCHNITTE: Task[] = [
       ]),
       wahl('b) Wie sind die Umlenkstellen gezeichnet?', p.o[1], 'Kurze breite Volllinien', [
         ['Kurze schmale Volllinien', 'Die Umlenkstellen sind breit.'],
-        ['Breite Strich-Punktlinien', 'Strich-Punkt ist die Schnittlinie selbst. Die Ecken sind Volllinien.'],
+        ['Breite Strichpunktlinien', 'So sind die Enden der Schnittlinie. Die Ecken sind Volllinien.'],
         ['Kurze schmale Strichlinien', 'Strichlinien sind verdeckte Kanten.'],
       ]),
       wahl('c) Was steht über dem Schnitt beim «?»?', p.o[2], 'A-A', [
@@ -819,7 +819,7 @@ const SCHNITTE: Task[] = [
     tipps: () => ['An den Ecken der Schnittlinie ändert die Schnittebene ihre Richtung.', 'Die Pfeile zeigen die Blickrichtung.'],
     loesung: () => [
       'a) Zwei parallele Schnittebenen, damit beide Bohrungen geschnitten sind.',
-      'b) Schnittlinie: breite Strich-Punktlinie, an den Umlenkstellen kurze breite Volllinien. Pfeile breit, Pfeilwinkel 30°.',
+      'b) Schnittlinie: Strichpunktlinie, an den Enden breit, dazwischen darf sie schmal durchgehen. An den Umlenkstellen kurze breite Volllinien. Pfeile breit, Pfeilwinkel 30°.',
       'c) Über dem Schnitt stehen die gleichen Grossbuchstaben, getrennt durch einen Bindestrich: A-A.',
     ],
   }),
@@ -855,7 +855,7 @@ const SCHNITTE: Task[] = [
       const opts = ['In die Ansicht gedrehter Schnitt', 'Herausgezogener Schnitt', 'Teilschnitt', 'Halbschnitt'];
       const why: Record<string, string> = {
         'In die Ansicht gedrehter Schnitt': 'Der gedrehte Schnitt liegt in der Ansicht. Sein Umriss ist eine schmale Volllinie.',
-        'Herausgezogener Schnitt': 'Der herausgezogene Schnitt liegt neben der Ansicht und ist mit einer Strich-Punktlinie verbunden.',
+        'Herausgezogener Schnitt': 'Der herausgezogene Schnitt liegt neben der Ansicht und ist mit einer Strichpunktlinie verbunden.',
         Teilschnitt: 'Ein Teilschnitt ist durch eine Freihandlinie begrenzt.',
         Halbschnitt: 'Ein Halbschnitt ist halb Ansicht, halb Schnitt.',
       };
@@ -865,14 +865,14 @@ const SCHNITTE: Task[] = [
         wahl('c) Welche Linie hat der Umriss des gedrehten Schnitts?', p.o[2], 'Schmale Volllinie', [
           ['Breite Volllinie', 'Breit ist der Umriss beim herausgezogenen Schnitt. Der gedrehte liegt in der Ansicht.'],
           ['Schmale Strichlinie', 'Strichlinien sind verdeckte Kanten.'],
-          ['Schmale Strich-Punktlinie', 'Strich-Punktlinien sind Mittellinien.'],
+          ['Schmale Strichpunktlinie', 'Strichpunktlinien sind Mittellinien.'],
         ]),
       ];
     },
     tipps: () => ['Liegt der Querschnitt in der Ansicht oder daneben?', 'Beide brauchen keine Kennzeichnung mit Buchstaben.'],
     loesung: (p) => [
       `a) ${p.nr[0]}: In die Ansicht gedrehter Schnitt (Profilschnitt). Umriss schmale Volllinie, keine Kennzeichnung.`,
-      `b) ${p.nr[1]}: Herausgezogener Schnitt. In der Nähe der Ansicht, mit schmaler Strich-Punktlinie verbunden, keine Kennzeichnung.`,
+      `b) ${p.nr[1]}: Herausgezogener Schnitt. In der Nähe der Ansicht, mit schmaler Strichpunktlinie verbunden, keine Kennzeichnung.`,
       'c) Der Umriss des gedrehten Schnitts ist eine schmale Volllinie.',
     ],
   }),
@@ -927,11 +927,11 @@ const SCHNITTE: Task[] = [
       ]),
       wahl('c) Fläche, die beim Durchschneiden entsteht', p.o[2], 'Schnittfläche', [
         ['Schnittebene', 'Die Ebene ist gedacht. Die Fläche ist das, was man im Schnitt sieht.'],
-        ['Schnittlinie', 'Die Schnittlinie ist eine Strich-Punktlinie in einer anderen Ansicht.'],
+        ['Schnittlinie', 'Die Schnittlinie ist eine Strichpunktlinie in einer anderen Ansicht.'],
         ['Randzone', 'Die Randzone ist der Rand grosser Schnittflächen.'],
       ]),
     ],
-    tipps: () => ['Ebene = gedacht, Linie = gezeichnet, Fläche = schraffiert.', 'Die Schnittlinie ist eine breite Strich-Punktlinie.'],
+    tipps: () => ['Ebene = gedacht, Linie = gezeichnet, Fläche = schraffiert.', 'Die Schnittlinie ist eine Strichpunktlinie mit breiten Enden.'],
     loesung: () => [
       'a) Schnittebene: gedachte Ebene, in der das Werkstück durchschnitten ist.',
       'b) Schnittlinie: markiert die Lage der Schnittebene, bei mehreren Ebenen den Schnittverlauf.',
