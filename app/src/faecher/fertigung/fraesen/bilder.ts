@@ -54,7 +54,8 @@ export function lauf(art: 'gleich' | 'gegen', o: LaufOpt = {}): S {
   // Vorschub des Tisches
   geschw(s, 470, yTop + ae + 66, 380, yTop + ae + 66, o.vf ?? 'v_f', 480, yTop + ae + 72);
   txt(s, 80, yTop + ae + 32, 'gefräst', { fill: C.GRAU, 'font-size': 15 });
-  if (o.ae) massV(s, yTop, yTop + ae, 570, o.ae, 522);
+  // das Mass ist kürzer als der Text: waagrecht daneben
+  if (o.ae) { massV(s, yTop, yTop + ae, 544, '', 522); txt(s, 554, yTop + ae / 2 + 6, o.ae, { fill: C.L }); }
   if (o.eintritt) {
     const [qx, qy] = cw ? [px, yTop] : [cx, cy + R];
     s.append(el('circle', { cx: qx, cy: qy, r: 6, fill: C.R }));
@@ -97,22 +98,23 @@ export function stirn(o: StirnOpt): S {
     const a1 = Math.atan2(ya - cy, xa - cx), a2 = Math.atan2(yb - cy, xb - cx), rr = 46;
     pfad(s, `M ${cx + rr * Math.cos(a1)} ${cy + rr * Math.sin(a1)} A ${rr} ${rr} 0 0 1 ${cx + rr * Math.cos(a2)} ${cy + rr * Math.sin(a2)}`, { stroke: C.L, 'stroke-width': 2 });
     const am = (a1 + a2) / 2;
-    txt(s, cx + 64 * Math.cos(am), cy + 64 * Math.sin(am) + 6, o.phi, { fill: C.L, 'font-weight': 700 });
+    const py = 64 * Math.sin(am); // nicht auf die Mittellinie
+    txt(s, cx + 64 * Math.cos(am), cy + (Math.abs(py) < 16 ? -8 : py + 6), o.phi, { fill: C.L, 'font-weight': 700 });
   }
   drehsinn(s, cx, cy, R * 0.34 + 14, true, -90, 120);
-  if (o.n) txt(s, cx - 10, cy - R * 0.34 - 22, o.n, { fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
+  if (o.n) txt(s, cx, cy - 78, o.n, { fill: C.V, 'font-weight': 600, 'text-anchor': 'middle' });
   geschw(s, 530, y2 + 28, 440, y2 + 28, o.vf ?? 'v_f', 540, y2 + 34);
   if (o.aeText) massV(s, y1, y2, 620, o.aeText, 592);
   if (o.dText) {
     const a = rad(-140);
     line(s, cx + R * Math.cos(a), cy + R * Math.sin(a), cx - R * Math.cos(a), cy - R * Math.sin(a), { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-    txt(s, cx - 78, cy - 44, o.dText, { fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
+    txt(s, cx - 67, cy - 42, o.dText, { fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
   }
   if (o.fc) {
     const am = Math.atan2((ya + yb) / 2 - cy, (xa + xb) / 2 - cx), qx = cx + R * Math.cos(am), qy = cy + R * Math.sin(am);
     kraft(s, qx, qy, qx - 60 * Math.sin(am), qy + 60 * Math.cos(am), o.fc, qx + 12, qy + 50);
   }
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 // ===================== Spanungsquerschnitt je Schneide =====================
@@ -148,7 +150,7 @@ export function span(o: { ap?: string; fz?: string; fc?: string; vf?: string; n?
   if (o.n) txt(s, 300, 30, o.n, { fill: C.V, 'font-weight': 600 });
   geschw(s, 300, yW + ap + 60, 200, yW + ap + 60, o.vf ?? 'v_f', 310, yW + ap + 66);
   txt(s, 50, yW + ap + 30, 'gefräst', { fill: C.GRAU, 'font-size': 15 });
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 // ===================== Vorschubweg L =====================
@@ -197,7 +199,7 @@ export function weg(lage: Lage, o: WegOpt): S {
     line(s, xe, cy, xe, yk - 6, { stroke: C.GRAU, 'stroke-width': 1 });
     const xr = lage === 'mittig' ? xe + lu : X0;
     if (lage === 'mittig') line(s, xr, cy, xr, yk - 6, { stroke: C.GRAU, 'stroke-width': 1, 'stroke-dasharray': '4 3' });
-    klein(xe, xr, yk, o.lu, true);
+    klein(xe, xr, yk, o.lu, lage !== 'mittig');
   }
   if (o.ls && ls > 0) {
     const yls = yk - 30;

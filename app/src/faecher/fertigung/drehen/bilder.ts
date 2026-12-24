@@ -1,6 +1,7 @@
 // Bilder zum Kapitel «Drehen» (Paket P42). Eigene Zeichnungen, keine Buchbilder.
 // Farben: Längen blau (C.L), Kräfte magenta (C.F), Geschwindigkeit und Vorschub orange (C.V), Resultat violett (C.R).
 import { blatt, C, el, geschw, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { freistellen } from '../../mathe/lage';
 import { STUFEN } from './rechnen';
 
 type S = SVGSVGElement;
@@ -14,10 +15,13 @@ export const poly = (s: S, pts: [number, number][], fill: string, a: Record<stri
   s.append(el('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke: C.INK, 'stroke-width': 1.6, ...a }));
 export const pfad = (s: S, d: string, a: Record<string, string | number> = {}) => s.append(el('path', { d, fill: 'none', ...a }));
 
+/** Senkrechtes Durchmessermass auf dem Werkstück: Die Mittellinie wird bei der Masszahl unterbrochen. */
+const massD = (s: S, y1: number, y2: number, x: number, t: string, xa: number, grund = WS) => { massV(s, y1, y2, x, t, xa); freistellen(s, grund); };
+
 /** Drehsinn als oranger Bogen auf der sichtbaren Vorderseite. Meissel oben mit sichtbarer Spanfläche: vorne nach oben, zur Schneide hin (FK S. 156). abwaerts: Rechtsgewinde mit Vorschub zum Futter. */
-function drehpfeil(s: S, x: number, y: number, ry: number, label?: string, unten = false, abwaerts = false) {
+function drehpfeil(s: S, x: number, y: number, ry: number, label?: string, unten = false, abwaerts = false, yt = y + ry + 58) {
   pfad(s, abwaerts ? `M ${x} ${y - ry} A 14 ${ry} 0 0 0 ${x} ${y + ry}` : `M ${x} ${y + ry} A 14 ${ry} 0 0 1 ${x} ${y - ry}`, { stroke: C.V, 'stroke-width': 2.6, 'marker-end': ref(s, 'V') });
-  if (label && unten) txt(s, x + 30, y + ry + 58, label, { fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
+  if (label && unten) txt(s, x + 30, yt, label, { fill: C.V, 'font-weight': 600, 'text-anchor': 'end' });
   else if (label) txt(s, x + 22, y + 6, label, { fill: C.V, 'font-weight': 600 });
 }
 
@@ -53,7 +57,7 @@ export function laengs(o: LaengsOpt = {}): S {
   // Drehmeissel: Spitze bei (xt, y − r1)
   poly(s, [[xt, y - r1], [xt + 26, y - r1 - 30], [xt + 26, y - r1 - 90], [xt + 56, y - r1 - 90], [xt + 56, y - r1 - 34], [xt + 14, y - r1 - 8]], WZ);
   // Drehsinn und Vorschub
-  drehpfeil(s, x1 + 50, y, 38, o.vc, true);
+  drehpfeil(s, x1 + 50, y, 38, o.vc, true, false, o.l ? 44 : undefined); // mit Weg l steht unten die Hilfslinie von l_a
   geschw(s, xt - 8, y - R - 18, xt - 78, y - R - 18, o.f, xt - 66, y - R - 28);
   // a_p
   if (o.ap) {
@@ -63,8 +67,8 @@ export function laengs(o: LaengsOpt = {}): S {
     line(s, xt + 110, y - r1 + 26, xt + 110, y - r1, { stroke: C.L, 'stroke-width': 1.4, 'marker-end': ref(s, 'L') });
     txt(s, xt + 120, y - R - 8, o.ap, { fill: C.L, 'font-weight': 600 });
   }
-  if (o.d) massV(s, y - R, y + R, x0 + 60, o.d, x0 + 70);
-  if (o.d1) massV(s, y - r1, y + r1, xa - 30, o.d1, xa - 20);
+  if (o.d) massD(s, y - R, y + R, x0 + 60, o.d, x0 + 70);
+  if (o.d1) massD(s, y - r1, y + r1, xa - 30, o.d1, xa - 20);
   if (o.l) {
     const ym = y + R + 52, xs = o.ansatz ? 190 : x0 + 26;
     if (o.ansatz) {
@@ -100,9 +104,9 @@ export function ansaetze(o: { d: string; d1: string; d2: string; L1: string; L2:
     line(s, xe, y + sg * R, xe, y + sg * r2, { stroke: C.GRAU, 'stroke-dasharray': '7 5', 'stroke-width': 1.4 });
   }
   mittellinie(s, x0 - 50, y, xe + 40, y);
-  massV(s, y - R, y + R, x0 + 62, o.d, x0 + 70);
-  massV(s, y - r1, y + r1, xa + 72, o.d1, xa + 80);
-  massV(s, y - r2, y + r2, xb + 66, o.d2, xb + 74);
+  massD(s, y - R, y + R, x0 + 62, o.d, x0 + 70);
+  massD(s, y - r1, y + r1, xa + 72, o.d1, xa + 80);
+  massD(s, y - r2, y + r2, xb + 66, o.d2, xb + 74);
   poly(s, [[xe + 24, y - R + 8], [xe + 50, y - R - 14], [xe + 50, y - R - 50], [xe + 80, y - R - 50], [xe + 80, y - R - 16], [xe + 38, y - R]], WZ);
   geschw(s, xe + 10, y - R - 20, xe - 70, y - R - 20, 'f', xe - 50, y - R - 30);
   massH(s, xb, xe + 24, y + R + 46, o.L2, y + r2 + 4, y - R + 12);
@@ -127,8 +131,8 @@ export function plan(o: PlanOpt = {}): S {
   geschw(s, xf + 110, yt - 30, xf + 110, yt + 50, o.f, xf + 120, yt + 30);
   drehpfeil(s, x0 - 70, y, 50, o.vc, true);
   // Durchmesser rechts
-  if (o.d) massV(s, y - R, y + R, xf + 200, o.d, xf + 4);
-  if (o.d1 && o.hohl) massV(s, y - r1, y + r1, xf + 150, o.d1, xf + 4);
+  if (o.d) massD(s, y - R, y + R, xf + 200, o.d, xf + 4, '#fff');
+  if (o.d1 && o.hohl) massD(s, y - r1, y + r1, xf + 150, o.d1, xf + 4, '#fff');
   if (o.dm) {
     const rm = (R + r1) / 2;
     line(s, x0 + 26, y + rm, xf + 60, y + rm, { stroke: C.L, 'stroke-dasharray': '8 5', 'stroke-width': 1.6 });
@@ -216,10 +220,10 @@ export function rautiefe(o: RauOpt = {}): S {
     line(s, 40 + 4 * F, yb - h, xr + 30, yb - h, { stroke: C.L, 'stroke-width': 1 });
     line(s, xr + 20, yb - h - 30, xr + 20, yb - h, { stroke: C.L, 'stroke-width': 1.4, 'marker-end': ref(s, 'L') });
     line(s, xr + 20, yb + 30, xr + 20, yb, { stroke: C.L, 'stroke-width': 1.4, 'marker-end': ref(s, 'L') });
-    txt(s, xr - 6, yb + 54, o.rth, { fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
+    txt(s, xr - 16, yb + 54, o.rth, { fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
   }
   if (o.rz) txt(s, 50, 30, o.rz, { fill: C.INK, 'font-weight': 600 });
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 /** Kraft senkrecht zum Blatt: Kreis mit Kreuz = vom Betrachter weg. */

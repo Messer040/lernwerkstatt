@@ -1,6 +1,7 @@
 // Bilder zu den Vertiefungsaufgaben um60 bis um74 (Kapitel «Umformen und Schneiden»). Eigene Zeichnungen, keine Buchbilder.
 // Darstellung nach Rechenbuch S. 244, 246, 288 (Biegeteile), Tabellenbuch S. 388 (Niederhalter mit Federn), Fachkunde S. 119–120. Bildkatalog: keine Treffer zu Biegen, Schmieden, Tiefziehen (Feder: K0189).
 import { blatt, C, el, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { freistellen } from '../../mathe/lage';
 import { fmt } from '../../../core/zahl';
 
 type S = SVGSVGElement;
@@ -254,10 +255,10 @@ export function fliessHuelse(o: { D: string; h0: string; w: string; b: string; H
   line(s, x + t + 34, 130, x + t, 130, { ...DUENN, 'marker-end': ref(s, 'D') });
   blau(s, x - 38, 137, o.w, 'end');
   // Bodendicke
-  const xb = x + 46;
+  const xb = x + t + 16;
   line(s, xb, y + h - b - 34, xb, y + h - b, { ...DUENN, 'marker-end': ref(s, 'D') });
   line(s, xb, y + h + 30, xb, y + h, { ...DUENN, 'marker-end': ref(s, 'D') });
-  blau(s, x + w / 2 + 6, y + h - b - 16, o.b, 'middle');
+  blau(s, xb + 10, y + h - b - 16, o.b, 'start'); freistellen(s);
   massH(s, x, x + w, 42, o.D, y - 4);
   name(s, x + w / 2 + 30, 344, 'Hülse');
   return gross(s);

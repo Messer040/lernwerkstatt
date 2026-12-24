@@ -241,7 +241,7 @@ export function einsatz(o: EinsatzOpt): S {
     const q = lab(92, 180 + Math.min(k * 0.62, 58));
     txt(s, q[0], q[1], o.lk, { 'text-anchor': seite === 'L' ? 'end' : 'start', 'font-weight': 600 });
   }
-  if (o.leps) { const w = 180 + k + eps / 2, r = o.L && o.L > 130 ? 52 : 44; bogen(s, [X(T[0]), T[1]], r - 14, g(180 + k), g(180 + k + eps), { pfeile: false }); const q = lab(r, w); txt(s, q[0], q[1] + 6, o.leps, { 'text-anchor': 'middle', 'font-weight': 600 }); }
+  if (o.leps) { const w = 180 + k + eps / 2, r = o.L && o.L > 130 ? 52 : 44; bogen(s, [X(T[0]), T[1]], r - 14, g(180 + k), g(180 + k + eps), { pfeile: false }); const q = lab(/\d/.test(o.leps) ? Math.max(r, 23 / Math.tan((eps / 2) * RAD)) : r, w); txt(s, q[0], q[1] + 6, o.leps, { 'text-anchor': 'middle', 'font-weight': 600 }); }
   if (o.lkN) {
     line(s, X(T[0]), T[1], X(T[0] + 200), T[1], { stroke: C.GRAU, 'stroke-dasharray': '7 4' });
     const e = plus(T, [Math.cos(kn * RAD), -Math.sin(kn * RAD)], 196), r = 186;
@@ -252,7 +252,9 @@ export function einsatz(o: EinsatzOpt): S {
   }
   if (o.lphi && o.phi) {
     bogen(s, [X(T[0]), T[1]], 96, g(0), g(-o.phi), { pfeile: o.phi > 20, farbe: C.L });
-    txt(s, X(T[0] + 104), T[1] + 26, o.lphi, { fill: C.L, 'font-weight': 600, 'text-anchor': seite === 'L' ? 'start' : 'end' });
+    // nicht auf die Kante am Ende des Kegels
+    const hx = hoch[0] - T[0], auf = hx > 98 && hx < 112 + o.lphi.length * 12;
+    txt(s, X(T[0] + (auf ? hx + 8 : 104)), T[1] + 26, o.lphi, { fill: C.L, 'font-weight': 600, 'text-anchor': seite === 'L' ? 'start' : 'end' });
   }
   if (o.lap) {
     const x = X(xl + 24);

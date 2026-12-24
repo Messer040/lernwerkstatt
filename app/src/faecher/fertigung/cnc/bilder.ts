@@ -2,6 +2,7 @@
 // Farben: Längen und Koordinaten blau (C.L), Vorschub und Verfahrweg orange (C.V), Resultat violett (C.R).
 // Symbole der Null- und Bezugspunkte wie im Tabellenbuch S. 357 (rot mit schwarzen Vierteln).
 import { blatt, C, el, gross, line, massH, massV, mittellinie, ref, strichpunkt, txt } from '../../../core/draw/svg';
+import { freieLage, type Lage } from '../../mathe/lage';
 import { bpBlatt, BP, e as bpe, glanz, hilfslinie, metall, titel as bpTitel } from '../../../core/draw/blueprint';
 import { fmt } from '../../../core/zahl';
 import type { Pt } from './rechnen';
@@ -167,15 +168,11 @@ export function kontur(el0: Elem[], o: KonturOpt = {}): S {
   // Punkte; ein Punkt auf W heisst «P1 = W»
   const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = P.reduce((a, p) => a + p[1], 0) / P.length;
   let wBenannt = false;
-  // Namen ohne Überlappung setzen: je Punkt Kandidaten der Reihe nach, der erste freie gilt.
+  // Namen dort setzen, wo sie weder Kontur, Hilfslinien noch andere Texte berühren. Bei Gleichstand gilt die Reihenfolge.
   type Ort = [number, number, 'start' | 'end' | 'middle'];
-  const belegt: { l: number; r: number; t: number; b: number }[] = [];
-  const box = ([x, y, a]: Ort, t: string) => { const w = t.length * 11, l = a === 'start' ? x : a === 'end' ? x - w : x - w / 2; return { l, r: l + w, t: y - 15, b: y + 4 }; };
-  const frei = (q: { l: number; r: number; t: number; b: number }) => belegt.every((u) => q.r <= u.l || q.l >= u.r || q.b <= u.t || q.t >= u.b);
   const setze = (orte: Ort[], t: string, a: Record<string, string | number>) => {
-    const ort = orte.find((q) => frei(box(q, t))) ?? orte[0];
-    belegt.push(box(ort, t));
-    txt(s, ort[0], ort[1], t, { 'font-weight': 700, 'font-size': 18, 'text-anchor': ort[2], ...a });
+    const q = freieLage(s, t, orte.map(([x, y, a]): Lage => ({ x, y, a })), { gr: 19 });
+    txt(s, q.x, q.y, t, { 'font-weight': 700, 'font-size': 18, 'text-anchor': q.a!, ...a });
   };
   el0.forEach((x, i) => {
     const px = X(P[i][0]), py = Y(P[i][1]);
@@ -200,6 +197,8 @@ export function kontur(el0: Elem[], o: KonturOpt = {}): S {
     if (obenFrei && linksFrei) orte.push([px - 12, py - 12, 'end']);
     orte.push([px + 14, py + 7, 'start']);
     if (linksFrei) orte.push([px - 14, py + 7, 'end']);
+    // Ausweichstellen, falls überall eine Linie liegt
+    orte.push([px + 12, py - 12, 'start'], [px - 12, py - 12, 'end'], [px - 10, py + 26, 'end'], [px + 14, py + 24, 'start'], [px + 26, py + 22, 'start'], [px, py + 30, 'middle'], [px, py - 18, 'middle'], [px + 12, py - 24, 'start'], [px - 12, py + 40, 'end'], [px + 12, py + 40, 'start']);
     setze(orte, x.name, { fill: frage ? C.R : C.INK });
   });
   // Nullpunkt W und Achsen
@@ -356,16 +355,16 @@ export function nullpunkteDrehen(o: NpDrehOpt = {}): S {
   pts.forEach(([a, x, y], i) => {
     symbol(s, x, y, a, 12, false);
     const t = o.nummern ? String(i + 1) : o.namen === false ? '' : a;
-    if (t) txt(s, x + (a === 'R' ? -18 : 16), y - 16, t, { 'font-weight': 700, 'font-size': 20, 'text-anchor': a === 'R' ? 'end' : 'start' });
+    if (t) txt(s, x + (a === 'R' ? -18 : 16), y + (a === 'R' ? 30 : -16), t, { 'font-weight': 700, 'font-size': 20, 'text-anchor': a === 'R' ? 'end' : 'start' });
   });
   const m = o.masse;
-  if (m?.a) massH(s, 110, 130, 310, m.a, yA + 14, yA + 58);
+  if (m?.a) massH(s, 110, 130, 310, m.a, yA + 14, yA + 58, { aussen: true });
   if (m?.l) massH(s, 130, 384, 345, m.l, yA + 58, yA + 36);
   if (m?.zmw) massH(s, 110, 370, 275, m.zmw, yA + 14, yA + 36);
   if (m?.plan) massH(s, 370, 384, 245, m.plan, yA + 36, yA + 36, { aussen: true });
   if (o.ref?.z) massH(s, 110, 590, 30, o.ref.z, yA - 14, 38);
   if (o.ref?.x) massV(s, 52, yA, 622, o.ref.x, 604);
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 /** Fräsmaschine von oben: Tisch mit M, Werkstück mit W, Verschiebung X_MW und Y_MW. */
@@ -380,8 +379,8 @@ export function nullpunkteFraesen(o: { xmw?: string; ymw?: string; namen?: boole
   if (o.namen !== false) txt(s, 288, 172, 'W', { 'font-weight': 700, 'text-anchor': 'end', 'font-size': 20 });
   if (o.xmw) massH(s, 110, 300, 318, o.xmw, 286, 196);
   if (o.ymw) massV(s, 180, 270, 40, o.ymw, 94);
-  achse(s, 520, 290, 570, 290, 'X', { dy: -8 });
-  achse(s, 520, 290, 520, 250, 'Y', { dx: 8, dy: 4 });
+  achse(s, 500, 278, 550, 278, 'X', { dy: 5 });
+  achse(s, 500, 278, 500, 252, 'Y', { dx: 8, dy: 12 });
   return gross(s, 17);
 }
 
@@ -527,7 +526,8 @@ export function korrekturFraesen(o: { Z?: string; R?: string } = {}): S {
   s.append(el('rect', { x: 296, y: 150, width: 48, height: 150, fill: WSP, stroke: '#7a5c00', 'stroke-width': 1.6 }));
   for (let y = 160; y < 300; y += 22) line(s, 296, y + 14, 344, y, { stroke: '#7a5c00', 'stroke-width': 2 });
   symbol(s, 320, 110, 'T', 12, false);
-  txt(s, 350, 102, 'T = E', { 'font-weight': 700, 'font-size': 19 });
+  line(s, 336, 108, 386, 98, { 'stroke-width': 1.2 });
+  txt(s, 392, 102, 'T = E', { 'font-weight': 700, 'font-size': 19 });
   massV(s, 110, 300, 230, o.Z ?? 'Z', 296);
   massH(s, 320, 344, 330, o.R ?? 'R', 300, 300, { aussen: true });
   mittellinie(s, 320, 30, 320, 316);
@@ -593,8 +593,8 @@ export function satz(woerter: string[], o: { frage?: number } = {}): S {
     const e2 = txt(s, x + w / 2, 84, '', { 'font-family': 'ui-monospace, Menlo, Consolas, monospace', 'font-size': 18, 'text-anchor': 'middle', 'font-weight': 700 });
     e2.textContent = t;
   });
-  txt(s, 320, 140, 'Satz = Satznummer + Wörter (Adressbuchstabe und Zahl)', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 17 });
-  return gross(s, 17);
+  txt(s, 320, 140, 'Satz = Satznummer + Wörter (Adressbuchstabe und Zahl)', { 'text-anchor': 'middle', fill: C.GRAU, 'font-size': 18 });
+  return gross(s, 18);
 }
 
 // ---------------------------------------------------------------- Polarkoordinaten
@@ -610,36 +610,32 @@ export function polar(o: { R: number; phi: number; Rt?: string; phit?: string; k
   const ra = 46, large = Math.abs(o.phi) > 180 ? 1 : 0, sweep = o.phi > 0 ? 0 : 1;
   const ex = c[0] + ra * Math.cos(o.phi * RAD), ey = c[1] - ra * Math.sin(o.phi * RAD);
   s.append(el('path', { d: `M${c[0] + ra},${c[1]} A${ra},${ra} 0 ${large} ${sweep} ${ex.toFixed(1)},${ey.toFixed(1)}`, fill: 'none', stroke: C.M, 'stroke-width': 2.4, 'marker-end': ref(s, 'M') }));
-  const am = (o.phi / 2) * RAD, seite = o.phi >= 0 ? 1 : -1;
-  // φ-Text ausserhalb des Bogens; bei kleinem Winkel weiter rechts
-  const rt = Math.abs(o.phi) < 40 ? 96 : 80;
-  const phiText = o.phit ?? `φ = ${fmt(o.phi)}°`, phiX = c[0] + rt * Math.cos(am), phiY = c[1] - rt * Math.sin(am) + 7;
-  txt(s, phiX, phiY, phiText, { fill: C.M, 'font-weight': 700, 'text-anchor': Math.abs(o.phi) < 40 ? 'start' : 'middle', 'font-size': 18 });
+  const seite = o.phi >= 0 ? 1 : -1;
   line(s, c[0], c[1], px, py, { stroke: C.L, 'stroke-width': 2.6 });
-  // R-Text auf der Seite der Linie, die vom Winkelbogen weg zeigt
-  const lx = c[0] + (px - c[0]) * 0.62 - seite * 24 * Math.sin(o.phi * RAD), ly = c[1] + (py - c[1]) * 0.62 - seite * 24 * Math.cos(o.phi * RAD);
-  txt(s, lx, ly + 6, o.Rt ?? `R = ${fmt(o.R)}`, { fill: C.L, 'font-weight': 700, 'text-anchor': 'middle', 'font-size': 18 });
-  if (o.xy) {
-    line(s, px, py, px, c[1], { stroke: C.R, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' });
-    line(s, px, py, c[0], py, { stroke: C.R, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' });
-    txt(s, px, c[1] + (py < c[1] ? 26 : -12), 'X', { fill: C.R, 'font-weight': 700, 'text-anchor': 'middle' });
-    // Y-Text neben der Y-Achse; liegt der φ-Text auf gleicher Höhe, Y darüber oder darunter setzen
-    const yX0 = px > c[0] ? c[0] - 28 : c[0] + 14, phiB = phiText.length * 10;
-    const phiL = Math.abs(o.phi) < 40 ? phiX : phiX - phiB / 2;
-    const kollision = yX0 < phiL + phiB && yX0 + 14 > phiL && Math.abs(py - (phiY - 6)) < 22;
-    const yY = !kollision ? py + 6 : phiY - 6 < py ? py + 28 : py - 14;
-    txt(s, c[0] + (px > c[0] ? -14 : 14), yY, 'Y', { fill: C.R, 'font-weight': 700, 'text-anchor': px > c[0] ? 'end' : 'start' });
-  }
+  if (o.xy) for (const [x, y] of [[px, c[1]], [c[0], py]]) line(s, px, py, x, y, { stroke: C.R, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' });
   s.append(el('circle', { cx: px, cy: py, r: 7, fill: C.R }));
-  txt(s, px + (px >= c[0] ? 12 : -12), py - 12, 'P', { 'font-weight': 700, fill: C.R, 'text-anchor': px >= c[0] ? 'start' : 'end', 'font-size': 20 });
   symbol(s, c[0], c[1], 'W', 10, false);
-  // «W (Pol)» in einen Quadranten ohne Winkelbogen, ohne P und ohne X/Y-Text (1 = rechts oben … 4 = rechts unten)
-  const quad = (a: number) => { const w = ((a % 360) + 360) % 360; return w < 90 ? 1 : w < 180 ? 2 : w < 270 ? 3 : 4; };
-  const belegt = new Set<number>([quad(o.phi)]);
-  for (let a = 0; Math.abs(a) < Math.abs(o.phi); a += Math.sign(o.phi) * 5) belegt.add(quad(a + Math.sign(o.phi)));
-  if (o.xy) { belegt.add(quad(-o.phi)); belegt.add(quad(180 - o.phi)); }
-  const wq = [3, 1, 4, 2].find((q) => !belegt.has(q)) ?? 3;
-  const wx = wq === 1 || wq === 4 ? c[0] + 14 : c[0] - 14, wy = wq <= 2 ? c[1] - 14 : c[1] + 30;
-  txt(s, wx, wy, 'W (Pol)', { 'font-weight': 700, 'text-anchor': wq === 1 || wq === 4 ? 'start' : 'end', 'font-size': 17 });
+  // Beschriftung erst nach allen Linien. Der Winkelbogen wird für die Suche durch gerade Stücke ersetzt.
+  const polarP = (r: number, g: number): Pt => [c[0] + r * Math.cos(g * RAD), c[1] - r * Math.sin(g * RAD)];
+  const n = Math.max(2, Math.ceil(Math.abs(o.phi) / 10)), hilf = el('polyline', { points: Array.from({ length: n + 1 }, (_, i) => polarP(ra, (o.phi * i) / n).map((v) => v.toFixed(1)).join(',')).join(' '), fill: 'none', stroke: C.M });
+  s.append(hilf);
+  const setze = (t: string, orte: Lage[], farbe: string, gr: number) => {
+    const q = freieLage(s, t, orte, { gr: gr + 0.5, rand: 3 });
+    txt(s, q.x, q.y, t, { fill: farbe, 'font-weight': 700, 'text-anchor': q.a ?? 'middle', 'font-size': gr });
+  };
+  const px0 = px >= c[0] ? 1 : -1, py0 = py < c[1] ? -1 : 1, aussen = px0 > 0 ? 'start' as const : 'end' as const, innen = px0 > 0 ? 'end' as const : 'start' as const;
+  setze('P', [{ x: px + 12 * px0, y: py - 12, a: aussen }, { x: px + 12 * px0, y: py + 26, a: aussen }], C.R, 20);
+  if (o.xy) {
+    setze('X', [{ x: px, y: c[1] - 12 * py0 + (py0 < 0 ? 14 : 0) }, { x: px + 10 * px0, y: c[1] - 12 * py0 + (py0 < 0 ? 14 : 0), a: aussen }, { x: px - 10 * px0, y: c[1] - 12 * py0 + (py0 < 0 ? 14 : 0), a: innen }], C.R, 17);
+    setze('Y', [{ x: c[0] - 14 * px0, y: py + 6, a: innen }, { x: c[0] - 14 * px0, y: py - 10, a: innen }, { x: c[0] - 14 * px0, y: py + 24, a: innen }], C.R, 17);
+  }
+  // φ im Winkelfeld ausserhalb des Bogens
+  const w = (r: number, k: number): Lage => { const [x, y] = polarP(r, o.phi * k), cs = Math.cos(o.phi * k * RAD); return { x, y: y + 6, a: cs > 0.5 ? 'start' : cs < -0.5 ? 'end' : 'middle' }; };
+  setze(o.phit ?? `φ = ${fmt(o.phi)}°`, [...[60, 72, 84, 96, 110, 124].flatMap((r) => [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8].map((k) => w(r, k))), { x: c[0] + ra + 10, y: c[1] + (o.phi > 0 ? 26 : -12), a: 'start' }], C.M, 18);
+  // R neben der Linie, zuerst auf der Seite, die vom Winkelbogen weg zeigt
+  const neben = (k: number, sg: number, d: number): Lage => ({ x: c[0] + (px - c[0]) * k - sg * d * Math.sin(o.phi * RAD), y: c[1] + (py - c[1]) * k - sg * d * Math.cos(o.phi * RAD) + 6 });
+  setze(o.Rt ?? `R = ${fmt(o.R)}`, [24, 34, 46, 58, 72, 86].flatMap((d) => [seite, -seite].flatMap((sg) => [0.62, 0.72, 0.52, 0.82, 0.42].map((k) => neben(k, sg, d)))), C.L, 18);
+  setze('W (Pol)', [{ x: c[0] - 14, y: c[1] + 30, a: 'end' }, { x: c[0] + 14, y: c[1] - 14, a: 'start' }, { x: c[0] + 14, y: c[1] + 30, a: 'start' }, { x: c[0] - 14, y: c[1] - 14, a: 'end' }, { x: c[0] - 56, y: c[1] + 26, a: 'end' }, { x: c[0] - 56, y: c[1] - 12, a: 'end' }, { x: c[0] + 56, y: c[1] - 12, a: 'start' }, { x: c[0] + 56, y: c[1] + 26, a: 'start' }], C.INK, 17);
+  hilf.remove();
   return gross(s, 17);
 }

@@ -2,6 +2,7 @@
 // Referenz im Bildkatalog: K0233 (Schleifkörper gepunktet, Haube, Schutz). Lage von L, B, l_u, b_u wie Tabellenbuch S. 355.
 // Farben: Längen blau (C.L), Kräfte magenta (C.F), Geschwindigkeit, Vorschub und Drehsinn orange (C.V), Resultat violett (C.R).
 import { blatt, C, drehsinn, el, geschw, gross, kraft, line, massH, massV, mittellinie, ref, resultierende, strichpunkt, txt } from '../../../core/draw/svg';
+import { freistellen } from '../../mathe/lage';
 import { STREIFEN } from './rechnen';
 
 type S = SVGSVGElement;
@@ -142,8 +143,8 @@ export function verfahren(art: Verf): S {
     recht(s, x0 + 2, 62, x1 - x0 + 14, y - 40 - 62, korn, { stroke: RAND });
     recht(s, x1 + 16, 106, 80, 26, HALTER);
     mittellinie(s, x0 - 12, 119, x1 + 110, 119);
-    rollen(s, x1 + 70, 119, 30, 'v_c', 30);
-    rollen(s, 170, y, 74, 'v_w', -14, 6, { 'text-anchor': 'end' });
+    rollen(s, x1 + 70, 119, 30, 'v_c', 32, -12);
+    rollen(s, 170, y, 74, 'v_w', -14, -14, { 'text-anchor': 'end' });
     geschw(s, 210, 60, 210, 130, 'a', 222, 104);
   } else if (art === 'innen') {
     const y = 180, rb = 62;
@@ -154,7 +155,7 @@ export function verfahren(art: Verf): S {
     recht(s, 180, y + rb - 78, 60, 78, korn, { stroke: RAND });
     recht(s, 240, y + rb - 52, 330, 26, HALTER);
     mittellinie(s, 30, y, 350, y); mittellinie(s, 168, y + rb - 39, 590, y + rb - 39);
-    rollen(s, 420, y + rb - 39, 32, 'v_c', 18, -22);
+    rollen(s, 420, y + rb - 39, 32, 'v_c', 18, -30);
     pfad(s, `M 345 ${y - 80} A 13 60 0 0 0 345 ${y - 10}`, { stroke: C.V, 'stroke-width': 2.8, 'marker-start': ref(s, 'V') });
     txt(s, 356, y - 50, 'v_w', { fill: C.V, ...fett });
     line(s, 470, 290, 570, 290, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') }); line(s, 520, 290, 440, 290, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
@@ -406,7 +407,8 @@ export function honen(vu: number, va: number, o: { vuT?: string; vaT?: string; v
   geschw(s, x0, y, X, y);
   const w = Math.atan(h / (X - x0)), ra = 92;
   pfad(s, `M ${x0 + ra * Math.cos(w)} ${y - ra * Math.sin(w)} A ${ra} ${ra} 0 0 1 ${x0 + ra * Math.cos(w)} ${y + ra * Math.sin(w)}`, { stroke: C.INK, 'stroke-width': 1.6 });
-  txt(s, x0 + ra + 8, y - 12, o.alphaT ?? 'α', { 'font-weight': 700 });
+  // so weit rechts, dass der Text zwischen den Pfeilen Platz hat
+  txt(s, Math.min(Math.max(x0 + ra + 8, x0 + 36 / Math.tan(w)), X - 80), y - 10, o.alphaT ?? 'α', { 'font-weight': 700 });
   txt(s, X + 10, y + 7, o.vuT ?? 'v_u', { fill: C.V, ...fett });
   txt(s, x0 - 10, y - h / 2, o.vaT ?? 'v_a', { fill: C.V, ...fett, 'text-anchor': 'end' });
   txt(s, X + 10, y - h + 6, o.vcT ?? 'v_c', { fill: C.R, ...fett });
@@ -425,7 +427,7 @@ export function honahle(o: { l?: string; F?: string } = {}): S {
   pfad(s, `M ${cx + 56} 74 A 56 14 0 0 1 ${cx - 56} 74`, { stroke: C.V, 'stroke-width': 2.8, 'marker-end': ref(s, 'V') }); txt(s, cx + 66, 76, 'v_u', { fill: C.V, ...fett });
   line(s, 180, 70, 180, 24, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') }); line(s, 180, 60, 180, 106, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') }); txt(s, 168, 72, 'v_a', { fill: C.V, ...fett, 'text-anchor': 'end' });
   kraft(s, cx + 20, 225, cx + rb - 30, 225); kraft(s, cx - 20, 225, cx - rb + 30, 225);
-  txt(s, cx, 206, o.F ?? 'F_r', { fill: C.F, ...fett, ...mitte });
+  txt(s, cx, 206, o.F ?? 'F_r', { fill: C.F, ...fett, ...mitte }); freistellen(s, HALTER);
   if (o.l) massV(s, 155, 295, 540, o.l, cx + rb);
   return gross(s, 21);
 }
