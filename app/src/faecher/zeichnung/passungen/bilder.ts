@@ -49,7 +49,7 @@ function dmSenk(s: S, x: number, y1: number, y2: number, t: Tol) {
   // Weisser Hof: Die Mittellinie läuft nicht durch die Masszahl (NA S. 60)
   const g = el('g', { transform: `rotate(-90 ${x} ${my})`, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 6, 'stroke-linejoin': 'round' });
   s.append(g);
-  if (t.o || t.u) tolText(g, x + 6, my - 12, t);
+  if (t.o || t.u) tolText(g, x + 6, my - 18, t);
   else { // nur Nennmass oder Toleranzklasse: mittig, sonst ragt der Text über die Bohrung hinaus
     const k = el('text', { x, y: my - 12, 'font-size': 26, fill: C.L, 'text-anchor': 'middle' });
     k.textContent = t.n;

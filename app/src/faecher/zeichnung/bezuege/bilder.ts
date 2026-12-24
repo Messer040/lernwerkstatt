@@ -109,13 +109,13 @@ export function aufnahme321(o: { namen?: [string, string, string]; punkte?: bool
   f([[0, D, 0], [W, D, 0], [W, D, H], [0, D, H]]);
   f([[0, 0, H], [W, 0, H], [W, D, H], [0, D, H]]);
   if (o.punkte !== false) {
-    const punkt = (q: [number, number, number], n: string) => {
+    const punkt = (q: [number, number, number], n: string, dx = 7, dy = -6) => {
       const [x, y] = iso(...q);
       s.append(el('circle', { cx: x, cy: y, r: 5, fill: C.M, stroke: '#fff', 'stroke-width': 1.2 }));
-      if (o.zahlen) txt(s, x + 7, y - 6, n, { 'font-size': 17, fill: C.M, 'font-weight': 600, 'paint-order': 'stroke', stroke: '#eef2f7', 'stroke-width': 4 });
+      if (o.zahlen) txt(s, x + dx, y + dy, n, { 'font-size': 17, fill: C.M, 'font-weight': 600, 'text-anchor': dx < 0 ? 'end' : 'start', 'paint-order': 'stroke', stroke: '#eef2f7', 'stroke-width': 4 });
     };
     punkt([10, 8, 0], `${nA}1`); punkt([50, 8, 0], `${nA}2`); punkt([30, 34, 0], `${nA}3`);
-    punkt([12, 0, 11], `${nB}1`); punkt([48, 0, 11], `${nB}2`);
+    punkt([12, 0, 11], `${nB}1`, 8, 7); punkt([48, 0, 11], `${nB}2`, -8, 0); // Namen frei von den Körperkanten
     punkt([0, 20, 11], `${nC}1`);
   }
   // Buchstaben der Ebenen

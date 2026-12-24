@@ -180,7 +180,7 @@ export function messschraube(o: { wert?: number; zeigeWert?: boolean; kraft?: bo
     if (x > xK - 1) break;
     s.append(e('line', { x1: x, y1: y, x2: x, y2: y - (m % 5 ? 9 : 13), stroke: '#16181c', 'stroke-width': 1.4 }));
     // Zahl ganz auf der Hülse: nicht auf dem Bügel und nicht unter der Trommel
-    if (m % 5 === 0) titel(s, Math.max(353, Math.min(x, xK - (m > 9 ? 11 : 5))), y - 16, String(m), { fill: '#16181c', 'font-size': 17.6 });
+    if (m % 5 === 0) titel(s, Math.max(357, Math.min(x, xK - (m > 9 ? 11 : 5))), y - 16, String(m), { fill: '#16181c', 'font-size': 17.6 });
     if (m < 15 && x + k / 2 < xK - 1) s.append(e('line', { x1: x + k / 2, y1: y, x2: x + k / 2, y2: y + 8, stroke: '#16181c', 'stroke-width': 1.2 }));
   }
   // Trommel: Kante steht bei Hülsenwert plus Bruchteil einer Umdrehung (1 Umdrehung = 0,5 mm)
