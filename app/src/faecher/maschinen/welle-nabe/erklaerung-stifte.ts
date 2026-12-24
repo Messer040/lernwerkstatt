@@ -8,7 +8,7 @@ import { bolzen as scherBild, lasche } from '../../werkstoff/festigkeit/bilder';
 import { passung } from '../../zeichnung/passungen/erklaerung-bilder';
 import * as B from './bilder';
 import * as X from './erklaerung-bilder';
-import { genau } from './erklaerung-passfeder';
+import { genau, stellen } from './erklaerung-passfeder';
 import { BOLZEN, FALL_TEXT, H7, H8W, M6, P_ZUL_BOHRUNG, SPANN_S, STIFT_D, TAU_ZUL, bereich, bolzen, dErf, kegelstiftGross, kreis, stiftKraft, stiftPassung, stiftWahl, type Fall } from './rechnen';
 
 const N = (x: number) => `${fmt(x, 0)} N`, P = (x: number) => `${fmt(x, 1)} N/mm²`;
@@ -77,7 +77,7 @@ export const STIFTE: SchrittMap = {
     ]);
   },
   wn25: (p: { M: number; dW: number; fall: Fall }) => {
-    const F = stiftKraft(p.M, p.dW), tz = TAU_ZUL[p.fall], S = F / (2 * tz), d = dErf(F, tz, 2), dn = stiftWahl(d), Ft = genau(F, (v) => v / (2 * tz), 1), St = genau(S, (v) => Math.sqrt((4 * v) / Math.PI), 2, 1), b = X.roh('wn25', p);
+    const F = stiftKraft(p.M, p.dW), tz = TAU_ZUL[p.fall], S = F / (2 * tz), d = dErf(F, tz, 2), dn = stiftWahl(d), St = genau(S, (v) => Math.sqrt((4 * v) / Math.PI), 2, 1), Ft = genau(F, (v) => v / (2 * tz), stellen(St)), b = X.roh('wn25', p);
     const t = F / (2 * kreis(dn));
     return E([
       [gegGes(`${m(`M = ${p.M} N·m`)}, ${l(`d_W = ${p.dW} mm`)}, Belastung ${FALL_TEXT[p.fall]}, n = 2`, 'a) F, b) S_erf, c) d, d) Normdurchmesser'), b],
@@ -105,7 +105,7 @@ export const STIFTE: SchrittMap = {
     ]);
   },
   wn27: (p: { d: number; dW: number; fall: Fall }) => {
-    const tz = TAU_ZUL[p.fall], S = kreis(p.d), F = tz * 2 * S, M = (F * p.dW) / 2000, St = genau(S, (v) => v * 2 * tz, 0, 2), Ft = genau(F, (v) => (v * p.dW) / 2000, 2), Mm = fmt((F * p.dW) / 2, 0), b = X.roh('wn27', p);
+    const tz = TAU_ZUL[p.fall], S = kreis(p.d), F = tz * 2 * S, M = (F * p.dW) / 2000, St = genau(S, (v) => v * 2 * tz, 0, 2), Ft = genau(F, (v) => (v * p.dW) / 2, 0), Mm = fmt((F * p.dW) / 2, 0), b = X.roh('wn27', p);
     const Ma = Math.floor(M * 10) / 10, Fk = stiftKraft(Ma, p.dW), tk = Fk / (2 * S);
     return E([
       [gegGes(`Stift ${l(`d = ${p.d} mm`)}, Welle ${l(`d_W = ${p.dW} mm`)}, n = 2, Belastung ${FALL_TEXT[p.fall]}`, 'a) τ_a zul, b) F, c) M'), b],
@@ -129,7 +129,7 @@ export const STIFTE: SchrittMap = {
     ]);
   },
   wn29: (p: { M: number; dW: number; fall: Fall; f: 'n' | 'r' | 'wurzel' }) => {
-    const tz = TAU_ZUL[p.fall], F = stiftKraft(p.M, p.dW), S = F / (2 * tz), d = dErf(F, tz, 2), Ft = genau(F, (v) => v / (2 * tz), 1), St = genau(S, (v) => Math.sqrt((4 * v) / Math.PI), 2, 1);
+    const tz = TAU_ZUL[p.fall], F = stiftKraft(p.M, p.dW), S = F / (2 * tz), d = dErf(F, tz, 2), St = genau(S, (v) => Math.sqrt((4 * v) / Math.PI), 2, 1), Ft = genau(F, (v) => v / (2 * tz), stellen(St));
     const leon = p.f === 'n' ? dErf(F, tz, 1) : p.f === 'r' ? dErf(F / 2, tz, 2) : Math.sqrt(S);
     const u = (k: string, falsch: string, gut: string) => (p.f === k ? `<b>Hier ist der Fehler.</b> ${falsch}` : gut);
     return E([
