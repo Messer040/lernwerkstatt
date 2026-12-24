@@ -1,8 +1,12 @@
 // Jede Aufgabe hat eine Bild-Erklärung wie im alten Trainer: Schritte mit Bild, Lesehilfe, Alltag, Test-Merksatz.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { FAECHER } from '../src/faecher';
 import { erklaerungBox } from '../src/core/ui/erklaerung';
 import type { Erklaerung } from '../src/core/types';
+
+// Kurz an die Ereignisschleife abgeben: Erst dann gibt Node die gezeichneten Bilder (jsdom) frei.
+// Ohne diese Pause füllten Tausende Bilder den Arbeitsspeicher, und der Test brach auf GitHub ab (24.12.).
+afterEach(() => new Promise<void>((fertig) => setTimeout(fertig, 0)));
 
 for (const fach of FAECHER) {
   for (const kap of fach.kapitel) {
