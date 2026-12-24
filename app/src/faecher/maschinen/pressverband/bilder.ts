@@ -258,7 +258,8 @@ export function uebermassFelder(o: { B: Abmass; W: Abmass; n: number; mm?: boole
   const hi = Math.max(0, B[1], W[1]), lo = Math.min(0, B[0], W[0]);
   let k = 240 / (hi - lo);
   const uk = W[0] - B[1];
-  if (o.k && uk > 0 && uk * k < 36) k = 36 / uk;
+  // Kleine Lücke grösser zeichnen, aber nie so, dass das Bild höher als ein Handy-Bildschirm wird
+  if (o.k && uk > 0 && uk * k < 36) k = Math.min(36 / uk, 330 / (hi - lo));
   const top = 74;
   const y = (v: number) => top + (hi - v) * k;
   const h = Math.round(y(lo) + 60);
@@ -296,7 +297,15 @@ export function uebermassFelder(o: { B: Abmass; W: Abmass; n: number; mm?: boole
     else txt(s, tx, my, t, { 'text-anchor': 'middle', fill: C.L, 'font-size': 18, 'font-weight': 600, transform: `rotate(-90 ${tx} ${my})` });
   };
   if (o.g) pfeil(100, y(B[0]), y(W[1]), o.g, [[y(W[1]), xw - 4], [y(B[0]), xb - 4]]);
-  if (o.k && uk > 0) pfeil(305, y(B[1]), y(W[0]), o.k, [[y(W[0]), xw + bw + 4], [y(B[1]), xb - 4]], true);
+  if (o.k && uk > 0 && uk * k < 28) {
+    // sehr kleine Lücke: Masspfeile von aussen, Text unter dem Wellenfeld
+    const yo = y(W[0]), yu = y(B[1]);
+    line(s, xw + bw + 4, yo, 309, yo);
+    line(s, xb - 4, yu, 301, yu);
+    line(s, 305, yo - 34, 305, yo, { 'marker-end': ref(s, 'D') });
+    line(s, 305, yu + 34, 305, yu, { 'marker-end': ref(s, 'D') });
+    txt(s, 295, yu + 26, o.k, { 'text-anchor': 'end', fill: C.L, 'font-size': 18, 'font-weight': 600 });
+  } else if (o.k && uk > 0) pfeil(305, y(B[1]), y(W[0]), o.k, [[y(W[0]), xw + bw + 4], [y(B[1]), xb - 4]], true);
   return s;
 }
 
