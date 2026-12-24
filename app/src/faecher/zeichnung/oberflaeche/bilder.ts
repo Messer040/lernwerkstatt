@@ -243,7 +243,7 @@ export function bolzen() {
   for (const [a, b] of [[x1, x1 + 90], [x2 - 90, x2]]) {
     s.append(el('line', { x1: a, y1: y - r + 6, x2: b, y2: y - r + 6, stroke: C.INK, 'stroke-width': 1 }));
     s.append(el('line', { x1: a, y1: y + r - 6, x2: b, y2: y + r - 6, stroke: C.INK, 'stroke-width': 1 }));
-    txt(s, (a + b) / 2, y - r - 10, 'M12', { 'text-anchor': 'middle', 'font-size': 16 });
+    txt(s, (a + b) / 2, y - r - 10, 'M12', { 'text-anchor': 'middle', 'font-size': 18 });
   }
   s.append(el('line', { x1: x1 - 25, y1: y, x2: x2 + 25, y2: y, stroke: C.GRAU, 'stroke-dasharray': strichpunkt(x2 - x1 + 50) }));
   // Stirnfläche: Hinweislinie mit Pfeil auf die Fläche, Symbol steht auf der Linie
@@ -252,7 +252,7 @@ export function bolzen() {
   s.append(el('line', { x1: x2 + 50, y1: yB, x2: x2 + 120, y2: yB, stroke: C.INK, 'stroke-width': 1.2 }));
   symbol(s, x2 + 68, yB, { art: 'spanend', ra: 'Ra 6,3', k: 4.5, fs: 16, w: 13 });
   // Sammelangabe
-  txt(s, 50, 236, 'Sammelangabe:', { 'font-size': 16, fill: C.GRAU });
+  txt(s, 50, 236, 'Sammelangabe:', { 'font-size': 18, fill: C.GRAU });
   symbol(s, 330, 255, { art: 'spanend', ra: 'Ra 12,5', k: 4.5, fs: 16, w: 14 });
   txt(s, 430, 233, '(', { 'font-size': 32 });
   symbol(s, 462, 255, { art: 'spanend', ra: 'Ra 6,3', k: 4.5, fs: 16, w: 13 });
@@ -497,7 +497,7 @@ export function verfahrenRa(marke?: number) {
   VERFAHREN.forEach((v, i) => {
     const y = y0 + i * h;
     kante(s, 10, y + h, x0 + 11 * dx, y + h, 1, '#c9ced6');
-    txt(s, 14, y + 26, v.n, { 'font-size': 17 });
+    txt(s, 14, y + 26, v.n, { 'font-size': 18 });
     s.append(el('rect', { x: X(v.von), y: y + 10, width: X(v.bis) - X(v.von), height: 20, fill: C.L, rx: 2 }));
   });
   if (marke) kante(s, X(marke), y0 - 4, X(marke), y0 + 6 * h, 3, C.V);

@@ -149,7 +149,7 @@ export function morphKasten(fkt: string[], loes: string[][], o: { weg?: number[]
       if (gew) mittel.push([x + cw / 2, y + rh / 2]);
       const zeig = o.frage === i && o.leer ? '' : t;
       const vorher = s.children.length, ws = zeig.split(' ');
-      const fs = ws.length === 1 && t.length > 12 ? 17 : 18; // «Druckspeicher» braucht Luft zu den Spaltenlinien
+      const fs = ws.length === 1 && t.length > 12 ? 17.5 : 18; // «Druckspeicher» braucht Luft zu den Spaltenlinien
       if (ws.length > 1 && zeig.length * fs * 0.52 > cw - 8) {
         T(s, x + cw / 2, y + 24, ws.slice(0, Math.ceil(ws.length / 2)).join(' '), { ...mitte, 'font-size': fs });
         T(s, x + cw / 2, y + 46, ws.slice(Math.ceil(ws.length / 2)).join(' '), { ...mitte, 'font-size': fs });
