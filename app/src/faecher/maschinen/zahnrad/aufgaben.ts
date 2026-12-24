@@ -4,18 +4,8 @@ import { eq, l } from '../../../core/text';
 import { TOL } from '../../../core/pruefen';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
+import { erst as buch } from '../../../core/erst';
 
-/** Beim ersten Öffnen die Buchwerte, danach Zufallswerte. */
-function buch<P>(b: P, zufall: () => P): () => P {
-  let erst = true;
-  return () => {
-    if (erst) {
-      erst = false;
-      return b;
-    }
-    return zufall();
-  };
-}
 
 const MODUL = [0.8, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5] as const;
 const PI = Math.PI;

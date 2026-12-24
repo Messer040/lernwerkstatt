@@ -9,6 +9,7 @@ import { AUFGABEN_RB } from './aufgaben-rb';
 import { AUFGABEN_BLATT } from './aufgaben-blatt';
 import { AUFGABEN_BUCH373 } from './aufgaben-buch373';
 import { AUFGABEN_ABE } from './aufgaben-abe';
+import { erst as buch } from '../../../core/erst';
 
 const sp = l; // Spannung
 const it = f; // Teilstrom
@@ -26,17 +27,6 @@ function wahl(k: string, opts: string[], why: string[], pos: number) {
 }
 const pos = () => pick([0, 1, 2, 3]);
 
-/** Beim ersten Aufruf die Buchwerte, danach Zufallswerte. */
-function buch<P>(b: P, zufall: () => P): () => P {
-  let erst = true;
-  return () => {
-    if (erst) {
-      erst = false;
-      return b;
-    }
-    return zufall();
-  };
-}
 const BUCH = 'Fachkunde Elektrotechnik S. 50–51';
 
 export const AUFGABEN: Task[] = [
