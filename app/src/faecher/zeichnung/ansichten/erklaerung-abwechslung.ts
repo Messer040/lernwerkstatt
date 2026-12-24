@@ -39,8 +39,6 @@ export const ABWECHSLUNG_S: SchrittMap = {
     const bohr: Bild = p.beide ? ring(ring(drei(k), x1, y1, rx, ry), x2, y2, rx, ry) : ring(drei(k), x1, y1, rx, ry);
     return E([
       [gegGes(`Quader ${l(`${p.b} × 40 × ${p.h} mm`)}, Nut ${l(`${p.n} mm`)} breit und ${l(`${p.t} mm`)} tief, Bohrung ${l(`⌀${p.d} mm`)} ${p.beide ? 'durch beide Schenkel' : 'nur links'}`, 'Ansicht mit dem Kreis, Strichlinien in V, Volllinien in D, Nutgrund in SL'), H.raum(k, { V: 'V', D: 'D', SL: 'SL' })],
-      // eigene Formelzeile: Die automatische würde die Lösung von b) nennen
-      [`Formel ohne Zahlen: ${eq('Strichlinien = gebohrte Schenkel · Linien pro Bohrung')}`, H.raum(k, { V: 'V', D: 'D', SL: 'SL' })],
       ['Zeichne zuerst in jeder Ansicht den Umriss des Quaders. Von vorn wird daraus ein U, weil die Nut von vorn nach hinten läuft.', H.raumUndAnsicht(k, 'V', 'V')],
       ['a) Die Bohrung läuft von links nach rechts. Einen Kreis siehst du nur, wenn du in Richtung der Achse schaust. Das ist <b>in der Seitenansicht</b>. Von vorn schaust du quer auf die Achse.', H.raumUndAnsicht(k, 'SL', 'SL', { gelb: true })],
       [`b) Von vorn liegt die Bohrung im Schenkel versteckt. Du siehst oben und unten je eine Strichlinie. ${eq(`${p.beide ? '2 Schenkel' : '1 Schenkel'} · 2 = ${n}`)}. Es sind <b>${n} Strichlinien</b>. Die Nut selbst ist vorn offen, also sichtbar.`, bohr],

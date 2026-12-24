@@ -44,7 +44,7 @@ const bereiche = (namen: string[], T: number, o: { gelb?: string[]; weg?: Record
     const z = TB_GUMMI[k], y = 44 + i * 50, weg = o.weg?.[k], gelb = o.gelb?.includes(k) || o.ok === k;
     txt(s, 12, y + 23, k, { 'font-size': 20, 'font-weight': 700 });
     s.append(el('rect', { x: X(z.von), y, width: X(z.bis) - X(z.von), height: 32, rx: 4, fill: gelb ? '#ffe27a' : weg ? '#eef1f5' : '#bcd7f2', stroke: C.INK, 'stroke-width': 1.5 }));
-    if (o.zahlen !== false) { const a = X(T) - X(z.von), b = X(z.bis) - X(T); txt(s, a > -2 && a < 58 ? X(T) + 6 : X(z.von) + 8, y + 23, grad(z.von), { 'font-size': 20 }); txt(s, b > -2 && b < 60 ? X(T) - 6 : X(z.bis) - 8, y + 23, grad(z.bis), { 'font-size': 20, 'text-anchor': 'end' }); }
+    if (o.zahlen !== false) { const a = X(T) - X(z.von), b = X(z.bis) - X(T); const eng = a > -2 && a < 58; txt(s, X(z.von) + (eng ? -6 : 8), y + 23, grad(z.von), { 'font-size': 20, 'text-anchor': eng ? 'end' : 'start' }); txt(s, b > -2 && b < 60 ? X(T) - 6 : X(z.bis) - 8, y + 23, grad(z.bis), { 'font-size': 20, 'text-anchor': 'end' }); }
     if (weg || o.ok === k) txt(s, 634, y + 23, weg ?? 'passt', { 'font-size': 20, 'text-anchor': 'end', 'font-weight': 600, fill: weg ? '#b3261e' : C.M });
   });
   line(s, X(T), 34, X(T), 46 + n * 50, { stroke: C.V, 'stroke-width': 3, 'stroke-dasharray': '9 5' });
@@ -113,7 +113,7 @@ export const ABWECHSLUNG_S: SchrittMap = {
       [`b) Das Gewicht gibt über die ganze Höhe Energie ab. Der Dämpfer nimmt alles auf: ${eq(`${v('W')} = ${p.m} · 9,81 · ${me(H1)} ≈ ${v(`${g1(W1)} J`)}`)}.`, res(b, `W = ${p.m} · 9,81 · ${me(H1)} ≈ ${g1(W1)} J`)],
       [`c) Gebremst wird nur auf dem Hub: ${eq(`${f('F')} = ${v('W')} : ${l('s')}`)}. Setz W als Produkt ein, dann rundest du nur einmal: ${eq(`${f('F')} = ${p.m} · 9,81 · ${H1} : ${p.s} ≈ ${f(`${g0(F1)} N`)}`)}. Beide Wege in mm, das kürzt sich.`, res(kw({ F: 'F', W: `W ≈ ${g1(W1)} J` }), `F = ${p.m} · 9,81 · ${H1} : ${p.s} ≈ ${g0(F1)} N`)],
       [`d) Der Anschlag gibt nur ${p.s2} mm nach. Die Höhe ist jetzt ${eq(`${p.h} + ${p.s2} = ${l(`${H2} mm`)}`)}. Gebremst wird nur auf ${p.s2} mm: ${eq(`${f('F')} = ${p.m} · 9,81 · ${H2} : ${p.s2} ≈ ${f(`${g0(F2)} N`)}`)}.`, res(kw({ F: `${g0(F1)} N`, W: 'mit Dämpfer', s2: `${p.s2} mm`, F2: `${g0(F2)} N` }), `F = ${p.m} · 9,81 · ${H2} : ${p.s2} ≈ ${g0(F2)} N`)],
-      [`Kontrolle rückwärts: Kraft mal Bremsweg muss die Energie geben. ${eq(`${g0(F1)} N · ${me(p.s)} m ≈ ${g1(F1 * p.s / 1000)} J`)}. Das passt zu b). Der harte Anschlag bekommt rund ${g0(F2 / F1)}-mal so viel Kraft. Warnung: Nie unter ein angehobenes Gewicht greifen.`, kw({ F: `${g0(F1)} N`, W: `W ≈ ${g1(W1)} J`, s2: `${p.s2} mm`, F2: `${g0(F2)} N` })],
+      [`Kontrolle rückwärts: Kraft mal Bremsweg muss die Energie geben. ${eq(`${g0(F1)} N · ${me(p.s)} m ≈ ${g1((Math.round(F1) * p.s) / 1000)} J`)}. Das passt zu b). Der harte Anschlag bekommt rund ${g0(F2 / F1)}-mal so viel Kraft. Warnung: Nie unter ein angehobenes Gewicht greifen.`, kw({ F: `${g0(F1)} N`, W: `W ≈ ${g1(W1)} J`, s2: `${p.s2} mm`, F2: `${g0(F2)} N` })],
     ]);
   },
 

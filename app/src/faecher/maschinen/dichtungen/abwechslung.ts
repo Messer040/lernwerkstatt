@@ -155,7 +155,7 @@ const DI31: Task = task<P31>({
   loesung: (p) => {
     const o = p.re ? 'rechts' : 'links', w = p.re ? 'links' : 'rechts';
     return [
-      'Formel ohne Zahlen: Die Seite mit der Zugfeder zeigt immer zum Stoff, der zurückgehalten wird.',
+      'Regel: Die Seite mit der Zugfeder zeigt immer zum Stoff, der zurückgehalten wird.',
       `a) Ring 1 hält das Öl: Feder nach <b>${o}</b>. Ring 2 hält das Wasser: Feder nach <b>${w}</b>. Die Ringe stehen Rücken an Rücken.`, 'b) Gegen das Wasser zeigt keine Lippe mit Feder: <b>Wasser dringt ins Getriebe ein</b>. Das Öl wird milchig und schmiert schlecht.',
       'c) <b>Fett</b>. Es schmiert die Lippen und hält Schmutz ab.', 'd) <b>Ein Ring Form AS</b>: Die Dichtlippe hält das Öl, die Schutzlippe ohne Feder hält den Staub ab.',
     ];

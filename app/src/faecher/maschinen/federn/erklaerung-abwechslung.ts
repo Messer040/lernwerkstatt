@@ -85,7 +85,7 @@ const halbiert = (rechts?: 'reihe' | 'parallel'): Bild => () => {
 
 export const ABWECHSLUNG_S: SchrittMap = {
   fe29: (p: { m: number; R: number }) => {
-    const F = r1(p.m * G), Fs = fmt(F, 1), RE = fmt(p.R / 2, 1), Rg = 2 * p.R, s = fmt((p.m * G) / Rg, 1), FE = fmt((p.m * G) / 4, 1), w = (p.m * G) / 4 / p.R;
+    const Fs = fmt(p.m * G, 2), RE = fmt(p.R / 2, 1), Rg = 2 * p.R, s = fmt((p.m * G) / Rg, 1), FE = fmt((p.m * G) / 4, 2), w = (p.m * G) / 4 / p.R;
     const voll: Bild = () => A.siebrahmen({ FG: 'F_G', FE: 'F_G : 4', R: `R = ${p.R}` });
     const nackt = ohne(voll, /Reihe|parallel/), b = ohne(nackt, /: 4/), ecke: [number, number, number, number] = [92, 136, 76, 190];
     return E([
@@ -95,8 +95,8 @@ export const ABWECHSLUNG_S: SchrittMap = {
       [`a) Zwei gleiche Federn geben zusammen doppelt so viel nach. Das Paar ist also halb so hart: ${eq(`R_Ecke = ${p.R} N/mm : 2 = ${RE} N/mm`)}.`, res(H.feld(b, ecke), `R_Ecke = ${RE} N/mm`)],
       [`b) Die vier Ecken stehen <b>nebeneinander</b>. Alle senken sich gleich viel und tragen gemeinsam. Das ist parallel, also zählst du zusammen: ${eq(`R_ges = 4 · ${RE} N/mm = ${Rg} N/mm`)}.`, res(voll, `R_ges = ${Rg} N/mm`)],
       [`c) Auf die Federn drückt das Gewicht. kg ist keine Kraft, darum mal g: ${eq(f(`F_G = ${p.m} kg · 9,81 m/s² = ${Fs} N`))}.`, res(hebe(b, 'F_G'), `F_G = ${Fs} N`)],
-      [`c) Jeder Millimeter kostet ${Rg} N. Wie oft passt das in F_G? ${eq(`${l('s')} = ${Fs} N : ${Rg} N/mm = ${l(`${s} mm`)}`)}.`, res(b, `s = ${Fs} N : ${Rg} N/mm = ${s} mm`)],
-      [`d) Jede Ecke trägt einen Viertel: ${eq(`${Fs} N : 4 = ${f(`${FE} N`)}`)}. In der Ecke geht diese Kraft durch beide Federn. Darum nicht durch 8 teilen.`, tausche(nackt, ['F_G : 4', `${FE} N`])],
+      [`c) Jeder Millimeter kostet ${Rg} N. Wie oft passt das in F_G? ${eq(`${l('s')} = ${Fs} N : ${Rg} N/mm ≈ ${l(`${s} mm`)}`)}.`, res(b, `s = ${Fs} N : ${Rg} N/mm ≈ ${s} mm`)],
+      [`d) Jede Ecke trägt einen Viertel: ${eq(`${Fs} N : 4 ${Math.abs((p.m * G) / 4 - Number(((p.m * G) / 4).toFixed(2))) < 1e-9 ? '=' : '≈'} ${f(`${FE} N`)}`)}. In der Ecke geht diese Kraft durch beide Federn. Darum nicht durch 8 teilen.`, tausche(nackt, ['F_G : 4', `${FE} N`])],
       [`e) Acht Federn nebeneinander sind alle parallel: ${eq(`8 · ${p.R} = ${8 * p.R} N/mm`)}. Vorher waren es ${Rg} N/mm. ${eq(`${8 * p.R} : ${Rg} = 4`)}. Der Rahmen senkt sich <b>4-mal weniger</b>.`, res(achtNebeneinander(`8 · R = ${8 * p.R} N/mm`), `${8 * p.R} : ${Rg} = 4`)],
       [`Kontrolle an einer einzelnen Feder: Sie gibt ${eq(`${FE} N : ${p.R} N/mm ≈ ${fmt(w, 2)} mm`)} nach. Zwei übereinander geben ${eq(`2 · ${fmt(w, 2)} mm ≈ ${s} mm`)} nach. Das ist wieder die Senkung aus c).`, mitZeilen(H.feld(b, ecke), [`2 · ${fmt(w, 2)} mm ≈ ${s} mm`])],
     ]);
@@ -127,7 +127,7 @@ export const ABWECHSLUNG_S: SchrittMap = {
       [gegGes(`${l(`d = ${g(d)} mm`)}, ${l(`D_e = ${g(De)} mm`)}, i_f = ${g(i)}, ${l(`L_1 = ${L1} mm`)}`, `${l('L_0')}, R, ${l('s_n')}, ${f('F_1')}, Restweg, ${l('D_i')}`), ohne(() => B.laengen(), /^F|^L_?[nc]/)],
       [`a) bis c) Suche im Tabellenbuch zuerst d = ${g(d)}, dann D_e = ${g(De)}, dann die Gruppe i_f = ${g(i)}. Lies in dieser Zeile: ${l(`L_0 = ${g(L0)} mm`)}, R = ${g(R)} N/mm, ${l(`s_n = ${g(sn)} mm`)}.`, tab],
       [`d) R gehört zum <b>Weg</b>, nicht zur Länge. Wie weit ist die Feder im Einbau schon gedrückt? ${eq(`${l('s_1')} = ${g(L0)} − ${L1} = ${l(`${g(s1)} mm`)}`)}.`, w(2)],
-      [`d) Jetzt die Kraft: ${eq(`${f('F_1')} = ${g(R)} N/mm · ${g(s1)} mm = ${f(`${g(F1)} N`)}`)}.`, res(w(2), `F_1 = ${g(R)} N/mm · ${g(s1)} mm = ${g(F1)} N`)],
+      [`d) Jetzt die Kraft: ${eq(`${f('F_1')} = ${g(R)} N/mm · ${g(s1)} mm ≈ ${f(`${g(F1)} N`)}`)}.`, res(w(2), `F_1 = ${g(R)} N/mm · ${g(s1)} mm ≈ ${g(F1)} N`)],
       [`e) Der ganze erlaubte Weg ist s_n. Davon sind ${g(s1)} mm schon verbraucht: ${eq(`${g(sn)} − ${g(s1)} = ${l(`${g(rest)} mm`)}`)}. So weit darf der Auswerfer noch drücken.`, res(w(3), `${g(sn)} mm − ${g(s1)} mm = ${g(rest)} mm`)],
       [`f) D_e misst aussen. Der Draht liegt links und rechts dazwischen. Darum zweimal abziehen: ${eq(`${l('D_i')} = ${g(De)} − 2 · ${g(d)} = ${l(`${g(Di)} mm`)}`)}. Der Bolzen muss dünner sein.`, res(windung({ De: `D_e = ${g(De)}`, Di: `D_i = ${g(Di)}`, d: `d = ${g(d)}` }), `D_i = ${g(Di)} mm`)],
       [`Kontrolle, ob du die richtige Zeile hast: R · s_n muss etwa F_n geben. ${eq(`${g(R)} · ${g(sn)} ≈ ${g(R * sn)} N`)}. In der Tabelle steht F_n = ${g(Fn)} N. Das passt. F_1 ist kleiner, die Feder ist nicht überlastet.`, () => A.arbeitslinie({ R, s1, sn })],

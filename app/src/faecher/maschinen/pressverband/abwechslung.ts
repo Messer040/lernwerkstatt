@@ -13,7 +13,6 @@ const EIG = 'Eigene Variante';
 const ex = (k: string, unit: string, x: number, d?: number): NumAsk => ({ k, unit, v: x, exakt: true, ...(d === undefined ? {} : { d }) });
 const tab = (kopf: string[], zeilen: string[][]) =>
   `<table class="tabelle"><tr>${kopf.map((k) => `<th>${k}</th>`).join('')}</tr>${zeilen.map((z) => `<tr>${z.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
-const minus = (x: number) => fmt(x, 1).replace('-', '−');
 /** Messwert immer mit drei Stellen, auch 30,050. */
 const mm3 = (N: number, um: number) => (N + um / 1000).toFixed(3).replace('.', ',');
 
@@ -140,15 +139,15 @@ const P49T: Task = task<P49>({
     return [
       `Formel ohne Zahlen: ${eq(`${l('Δd')} = α_l · ${l('d_1')} · ${v('Δt')}`)}`,
       'a) Tabellenbuch S. 124: Aluminium 0,0000238 1/K = <b>23,8 · 10⁻⁶ 1/K</b>. S. 125: Stahl, unlegiert 0,0000119 1/K.',
-      `b) ${eq(`${l('Δd')} = 0,0000238 1/K · ${p.d} mm · ${w.dt} K = ${fmt(w.al / 1000, 4)} mm = <b>${fmt(w.al, 1)} µm</b>`)}`,
-      `c) ${eq(`${l('Δd')} = 0,0000119 1/K · ${p.d} mm · ${w.dt} K = ${fmt(w.st / 1000, 4)} mm = <b>${fmt(w.st, 1)} µm</b>`)}`,
-      `d) ${eq(`${p.u} µm − ${fmt(w.al, 1)} µm + ${fmt(w.st, 1)} µm = <b>${minus(w.rest)} µm</b>`)}. ${w.rest > 0 ? 'Die Buchse hält noch, aber schwächer als kalt.' : 'Das ist Spiel. Die Buchse sitzt lose.'}`,
-      `e) ${eq(`${v('Δt')} = ${fmt(p.u / 1000, 3)} mm : (0,0000119 1/K · ${p.d} mm) = ${fmt(w.t0 - 20, 1)} K`)}, also <b>${fmt(w.t0, 0)} °C</b>. Der Unterschied der beiden α_l ist hier zufällig wieder 0,0000119 1/K.`,
+      `b) ${eq(`${l('Δd')} = 0,0000238 1/K · ${p.d} mm · ${w.dt} K = ${fmt(w.al / 1000, 5)} mm = <b>${fmt(w.al, 2)} µm</b>`)}`,
+      `c) ${eq(`${l('Δd')} = 0,0000119 1/K · ${p.d} mm · ${w.dt} K = ${fmt(w.st / 1000, 5)} mm = <b>${fmt(w.st, 2)} µm</b>`)}`,
+      `d) ${eq(`${p.u} µm − ${fmt(w.al, 2)} µm + ${fmt(w.st, 2)} µm = <b>${fmt(w.rest, 2).replace('-', '−')} µm</b>`)}. ${w.rest > 0 ? 'Die Buchse hält noch, aber schwächer als kalt.' : 'Das ist Spiel. Die Buchse sitzt lose.'}`,
+      `e) ${eq(`${v('Δt')} = ${fmt(p.u / 1000, 3)} mm : (0,0000119 1/K · ${p.d} mm) ≈ ${fmt(w.t0 - 20, 1)} K`)}, also <b>${fmt(w.t0, 0)} °C</b>. Der Unterschied der beiden α_l ist hier zufällig wieder 0,0000119 1/K.`,
     ];
   },
   loesungsbild: (p) => {
     const w = g49(p);
-    return A.buchseWarm({ d: `⌀${p.d}`, aussen: `+${fmt(w.al, 1)} µm`, innen: `+${fmt(w.st, 1)} µm`, rest: `Übermass: ${p.u} µm kalt, ${minus(w.rest)} µm bei ${p.t} °C` });
+    return A.buchseWarm({ d: `⌀${p.d}`, aussen: `+${fmt(w.al, 2)} µm`, innen: `+${fmt(w.st, 2)} µm`, rest: `Übermass: ${p.u} µm kalt, ${fmt(w.rest, 2).replace('-', '−')} µm bei ${p.t} °C` });
   },
 });
 
@@ -217,7 +216,7 @@ const P51T: Task = task<P51>({
       `a) ${eq(`2 · ${p.z} = <b>${2 * p.z} Niete</b>`)}`,
       'b) Oben und unten eine Trennfuge: <b>2 Schnitte</b> (zweischnittig)',
       `c) ${eq(`${p.z} · 2 = <b>${w.n} Scherflächen</b>`)}. Die andere Seite überträgt die gleiche Kraft nochmals.`,
-      `d) ${eq(`τ_a = ${fmt(p.F * 1000)} N : (${w.n} · ${fmt(w.A1, 2)} mm²) = <b>${fmt(w.tau, 1)} N/mm²</b>`)}`,
+      `d) ${eq(`τ_a = ${fmt(p.F * 1000)} N : (${w.n} · ${fmt(w.A1, 3)} mm²) ≈ <b>${fmt(w.tau, 1)} N/mm²</b>`)}`,
     ];
   },
   loesungsbild: (p) => A.doppellasche({ z: p.z, F: 'F', unten: `Eine Seite trägt: ${p.z} · 2 = ${2 * p.z} Scherflächen` }),

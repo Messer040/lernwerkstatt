@@ -149,13 +149,13 @@ const K40: Task = task<P40>({
   },
   tipps: () => ['Zeichne den Bund links und den Kegel nach rechts dünner. Die Nabe muss nach links.', 'C = Δd : Δl. Stelle nach Δd um.', 'Schnitttiefe pro Seite = Δd : 2. Für e): Δl = Δd · x.'],
   loesung: (p) => {
-    const w = g40(p);
+    const w = g40(p), z = (x: number, n: number) => (Math.abs(x - Number(x.toFixed(n))) < 1e-9 ? '=' : '≈');
     return [
       `Formel ohne Zahlen: ${eq(`C = ${l('Δd')} : ${l('Δl')}`)} → ${eq(`${l('Δd')} = C · ${l('Δl')}`)}`,
       `a) ${eq(`${l('Δl')} = ${fmt(p.ist)} mm − ${fmt(p.soll)} mm = <b>${fmt(w.ds)} mm</b>`)}`,
       'b) <b>Den Aussenkegel der Welle</b>. Wird er dünner, rutscht die Nabe weiter zum Bund. (Den Innenkegel der Nabe ausdrehen ginge auch.)',
-      `c) ${eq(`${l('Δd')} = ${fmt(w.ds)} mm : ${p.x} = <b>${fmt(w.dd, 3)} mm</b>`)}`,
-      `d) ${eq(`${fmt(w.dd, 3)} mm : 2 = <b>${fmt(w.ap, 4)} mm</b>`)}`,
+      `c) ${eq(`${l('Δd')} = ${fmt(w.ds)} mm : ${p.x} ${z(w.dd, 3)} <b>${fmt(w.dd, 3)} mm</b>`)}`,
+      `d) ${eq(`${fmt(w.ds)} mm : ${p.x} : 2 ${z(w.ap, 4)} <b>${fmt(w.ap, 4)} mm</b>`)}`,
       `e) ${eq(`${l('Δl')} = 0,1 mm · ${p.x} = <b>${fmt(0.1 * p.x)} mm</b>`)}. Darum am Kegel in kleinen Schritten drehen und oft probieren.`,
       'Warnung: Zum Probieren die Drehmaschine ausschalten und warten, bis sie steht.',
     ];

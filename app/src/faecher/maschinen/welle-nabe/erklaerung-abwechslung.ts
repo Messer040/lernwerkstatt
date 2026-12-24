@@ -45,7 +45,7 @@ export const ABWECHSLUNG_S: SchrittMap = {
     return E([
       [gegGes(`Welle ${l(`⌀${p.d1} mm`)}, Passfeder DIN 6885-1, hohe Form`, `${l('b')}, ${l('t_1')}, Prüfmass Welle, Prüfmass Nabe, Spiel am Rücken`), b()],
       ['Schau, wo die Masse beginnen. Beide zählen vom Nutgrund bis zur Seite gegenüber. An der Welle fehlt darum ein Stück. In der Nabe kommt eines dazu.', H.ring(b(), [190, 142, 38, 26], [450, 112, 38, 26])],
-      [`a) und b) Suche ⌀${p.d1} in der Spalte d_1. Es ist die Zeile «über ${z.von} bis ${z.bis}». Lies ab: ${l(`b = ${z.b} mm`)} und ${l(`t_1 = ${fmt(z.t1)} mm`)}. Merk dir auch h = ${z.h} mm und t_2 = ${fmt(z.t2)} mm.`, H.federTab(p.d1, [1, 3])],
+      [`a) und b) Suche ⌀${p.d1} bei d_1. Im Buch ist es die Spalte «über ${z.von} bis ${z.bis}», hier liegt sie als Zeile. Lies ab: ${l(`b = ${z.b} mm`)} und ${l(`t_1 = ${fmt(z.t1)} mm`)}. Merk dir auch h = ${z.h} mm und t_2 = ${fmt(z.t2)} mm.`, H.federTab(p.d1, [1, 3])],
       [`c) Die Nut nimmt der Welle oben ${fmt(z.t1)} mm weg: ${eq(`${p.d1} − ${fmt(z.t1)} = ${l(`${g1(W)} mm`)}`)}. Nur einmal abziehen, denn die Nut gibt es nur auf einer Seite.`, res(b({ b: `b = ${z.b}`, w: g1(W) }), `Welle: ${p.d1} − ${fmt(z.t1)} = ${g1(W)} mm`)],
       [`d) In der Nabe macht die Nut die Bohrung höher. Hier gilt t_2: ${eq(`${p.d1} + ${fmt(z.t2)} = ${l(`${g1(N)} mm`)}`)}.`, res(b({ b: `b = ${z.b}`, w: g1(W), n: g1(N) }), `Nabe: ${p.d1} + ${fmt(z.t2)} = ${g1(N)} mm`)],
       [`e) Beide Nuten zusammen sind höher als die Passfeder: ${eq(`${fmt(z.t1)} + ${fmt(z.t2)} − ${z.h} = ${l(`${g1(sp)} mm`)}`)}. Die Passfeder trägt nur an den Seiten, nie am Rücken.`, res(H.nut({ h: `h = ${z.h}`, t1: `t_1 = ${fmt(z.t1)}`, t2: `t_2 = ${fmt(z.t2)}`, spiel: true }), `Spiel = ${fmt(z.t1)} + ${fmt(z.t2)} − ${z.h} = ${g1(sp)} mm`)],
@@ -71,15 +71,15 @@ export const ABWECHSLUNG_S: SchrittMap = {
 
   wn53: (p: { d: number; r: number; k: number; Rm: number }) => {
     const tB = 0.8 * p.Rm, M = Math.ceil((tB * kreis(p.d) * p.k * p.r) / 5000) * 5, F = (M * 1000) / p.r, S = F / tB, dr = Math.sqrt((4 * S) / Math.PI), br = (d: number) => (tB * kreis(d) * p.r) / 1000, gr = D_STIFT[D_STIFT.indexOf(p.d) + 1];
-    const seite = (d: string, u: string): Bild => () => A.abscherstift({ r: `${p.r}`, F: `F = ${fmt(F, 0)} N`, d, unten: u });
+    const seite = (d: string, u: string): Bild => () => A.abscherstift({ r: `${p.r}`, F: `F = ${fmt(F, 1)} N`, d, unten: u });
     return E([
       [gegGes(`${l(`r = ${p.r} mm`)}, höchstens ${m(`M = ${M} N·m`)}, R_m = ${p.Rm} N/mm², τ_aB = 0,8 · R_m`, `${f('F')}, Anzahl Querschnitte, ${l('d')} gerechnet, Stift-⌀, ${m('M')} beim Bruch`), flansch(`r = ${p.r}`, 'M')],
-      [`a) Der Stift sitzt ${p.r} mm neben der Achse. Das ist der ganze Hebelarm: ${eq(`${f('F')} = ${fmt(M * 1000)} : ${p.r} ≈ ${f(`${fmt(F, 0)} N`)}`)}.`, res(flansch(`r = ${p.r}`, 'M', 'F'), `F = ${fmt(M * 1000)} : ${p.r} ≈ ${fmt(F, 0)} N`)],
+      [`a) Der Stift sitzt ${p.r} mm neben der Achse. Das ist der ganze Hebelarm: ${eq(`${f('F')} = ${fmt(M * 1000)} : ${p.r} ≈ ${f(`${fmt(F, 1)} N`)}`)}.`, res(flansch(`r = ${p.r}`, 'M', 'F'), `F = ${fmt(M * 1000)} : ${p.r} ≈ ${fmt(F, 1)} N`)],
       ['b) Schau von der Seite. Zwischen den Flanschen gibt es nur eine Trennfuge. Der Stift wird dort einmal durchgeschnitten, also <b>1 Querschnitt</b>. Zwei wären es beim Querstift durch Nabe und Welle.', seite('⌀ ?', 'eine Trennfuge, ein Schnitt')],
-      [`c) Zuerst die Bruchspannung: ${eq(`τ_aB = 0,8 · ${p.Rm} = ${fmt(tB)} N/mm²`)}. Dann die Fläche, die gerade bricht: ${eq(`S = ${fmt(F, 0)} : ${fmt(tB)} ≈ ${g2(S)} mm²`)}.`, H.flaeche({ d: 'd = ?', n: 1, t: `S ≈ ${g2(S)} mm²` })],
-      [`c) Aus der Kreisfläche wird der Durchmesser: ${eq(`${l('d')} = √(4 · ${g2(S)} : π) ≈ ${l(`${g2(dr)} mm`)}`)}.`, res(H.flaeche({ d: `d ≈ ${g2(dr)}`, n: 1 }), `d = √(4 · ${g2(S)} : π) ≈ ${g2(dr)} mm`)],
+      [`c) Zuerst die Bruchspannung: ${eq(`τ_aB = 0,8 · ${p.Rm} = ${fmt(tB)} N/mm²`)}. Dann die Fläche, die gerade bricht: ${eq(`S = ${fmt(F, 1)} : ${fmt(tB)} ≈ ${fmt(S, 3)} mm²`)}.`, H.flaeche({ d: 'd = ?', n: 1, t: `S ≈ ${fmt(S, 3)} mm²` })],
+      [`c) Aus der Kreisfläche wird der Durchmesser: ${eq(`${l('d')} = √(4 · ${fmt(S, 3)} : π) ≈ ${l(`${g2(dr)} mm`)}`)}.`, res(H.flaeche({ d: `d ≈ ${g2(dr)}`, n: 1 }), `d = √(4 · ${fmt(S, 3)} : π) ≈ ${g2(dr)} mm`)],
       [`d) Der Stift soll brechen, bevor es zu viel wird. Runde darum <b>ab</b>: ${l(`<b>⌀${p.d} mm</b>`)}. Mit ⌀${gr} mm hält er zu lange, dann geht das Getriebe kaputt.`, H.tab(['Stift-⌀', 'verglichen mit d', 'bricht'], [[`${p.d} mm`, 'kleiner', 'rechtzeitig'], [`${gr} mm`, 'grösser', 'zu spät']], [[1]])],
-      [`e) Rechne mit dem echten Stift zurück. Seine Fläche ist ${fmt(kreis(p.d), 3)} mm²: ${eq(`${m('M')} = ${fmt(tB)} · ${fmt(kreis(p.d), 3)} · ${p.r} : 1000 ≈ ${m(`${g1(br(p.d))} N·m`)}`)}. Durch 1000, weil r in mm steht.`, res(seite(`⌀${p.d}`, 'Moment beim Bruch'), `M ≈ ${g1(br(p.d))} N·m`)],
+      [`e) Rechne mit dem echten Stift zurück. Seine Fläche ist ${fmt(kreis(p.d), 4)} mm²: ${eq(`${m('M')} = ${fmt(tB)} · ${fmt(kreis(p.d), 4)} · ${p.r} : 1000 ≈ ${m(`${g1(br(p.d))} N·m`)}`)}. Durch 1000, weil r in mm steht.`, res(seite(`⌀${p.d}`, 'Moment beim Bruch'), `M ≈ ${g1(br(p.d))} N·m`)],
       [`Kontrolle: ${g1(br(p.d))} N·m liegt unter der Grenze von ${M} N·m. Der Stift ⌀${gr} mm bricht erst bei ${g1(br(gr))} N·m, also zu spät. Warnung: Nach dem Bruch nie einen dickeren Stift einsetzen.`, H.balken('Moment beim Bruch', [{ t: `Stift ⌀${p.d}`, v: br(p.d), w: `${g1(br(p.d))} N·m`, f: 'M' }, { t: `Stift ⌀${gr}`, v: br(gr), w: `${g1(br(gr))} N·m` }, { t: 'Grenze', v: M, w: `${M} N·m`, f: 'L' }])],
     ]);
   },
@@ -90,11 +90,11 @@ export const ABWECHSLUNG_S: SchrittMap = {
     return E([
       [gegGes(`${l(`${p.b} mm`)} breit, ${l(`${z.h} mm`)} hoch, ${l(`${p.L} mm`)} lang, Enden rund, ${c ? 'eine Bohrung' : 'keine Bohrung'}`, `Form, ${l('d_1')} höchstens, ${l('t_1')}, Stimmt ⌀${z.von} mm?`), fund(p.b, z.h, p.L, c)],
       [`a) Achte auf Enden und Bohrung. Runde Enden ${c ? 'mit einer Bohrung' : 'ohne Bohrung'}: Das ist <b>Form ${p.form}</b>. ${c ? 'Form A hat auch runde Enden, aber kein Loch.' : 'Form C hat auch runde Enden, aber ein Loch für eine Schraube.'}`, H.ring(formen, [120 + i * 200, 115, 94, 44])],
-      [`b) Lies die Tabelle rückwärts. Such zuerst b = ${p.b} mm, h = ${z.h} mm passt dazu. Die Länge brauchst du nicht.`, H.federTab(z.bis, [1, 2])],
-      [`b) In der gleichen Zeile steht d_1 über ${z.von} bis ${z.bis} mm. «bis» gehört noch dazu. Die Welle hatte also höchstens ${l(`<b>${z.bis} mm</b>`)}.`, H.federTab(z.bis, [0])],
-      [`c) Bleib in der Zeile: ${eq(`${l('t_1')} = ${l(`${fmt(z.t1)} mm`)}`)}. Das ist die Nut in der Welle. t_2 = ${fmt(z.t2)} mm gehört zur Nabe.`, H.nut({ h: `h = ${z.h}`, t1: `t_1 = ${fmt(z.t1)}`, welle: true })],
-      [`d) «über ${z.von}» heisst: ${z.von} selbst gehört noch zur Zeile davor. Dort ist b nur ${v.b} mm. Also: <b>nein, dort ist die Passfeder schmaler</b>.`, H.federTab(z.von, [0, 1])],
-      [`Kontrolle: Rechne die Höhe nach. ${eq(`${fmt(z.t1)} + ${fmt(z.t2)} = ${fmt(z.t1 + z.t2, 1)} mm`)}. Das ist etwas mehr als h = ${z.h} mm. Die Passfeder hat oben Luft, die Zeile stimmt.`, H.nut({ h: `h = ${z.h}`, t1: `t_1 = ${fmt(z.t1)}`, t2: `t_2 = ${fmt(z.t2)}`, spiel: true })],
+      [`b) Lies die Tabelle rückwärts. Such zuerst b = ${p.b} mm, h = ${z.h} mm passt dazu. Im Buch ist das eine Spalte, hier liegt sie als Zeile. Die Länge brauchst du nicht.`, H.federTab(z.bis, [1, 2])],
+      [`b) In der gleichen Spalte steht d_1 über ${z.von} bis ${z.bis} mm. «bis» gehört noch dazu. Die Welle hatte also höchstens ${l(`<b>${z.bis} mm</b>`)}.`, H.federTab(z.bis, [0])],
+      [`c) Bleib in der Spalte: ${eq(`${l('t_1')} = ${l(`${fmt(z.t1)} mm`)}`)}. Das ist die Nut in der Welle. t_2 = ${fmt(z.t2)} mm gehört zur Nabe.`, H.nut({ h: `h = ${z.h}`, t1: `t_1 = ${fmt(z.t1)}`, welle: true })],
+      [`d) «über ${z.von}» heisst: ${z.von} selbst gehört noch zur Spalte davor. Dort ist b nur ${v.b} mm. Also: <b>nein, dort ist die Passfeder schmaler</b>.`, H.federTab(z.von, [0, 1])],
+      [`Kontrolle: Rechne die Höhe nach. ${eq(`${fmt(z.t1)} + ${fmt(z.t2)} = ${fmt(z.t1 + z.t2, 1)} mm`)}. Das ist etwas mehr als h = ${z.h} mm. Die Passfeder hat oben Luft, die Spalte stimmt.`, H.nut({ h: `h = ${z.h}`, t1: `t_1 = ${fmt(z.t1)}`, t2: `t_2 = ${fmt(z.t2)}`, spiel: true })],
     ]);
   },
 };

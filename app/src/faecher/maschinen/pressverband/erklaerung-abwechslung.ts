@@ -12,7 +12,7 @@ import * as B from './bilder';
 import * as H from './erklaerung-bilder';
 
 const res = (b: Bild, ...z: string[]): Bild => mitZeilen(b, z, { resultat: true });
-const g0 = (x: number) => fmt(x, 0), g1 = (x: number) => fmt(x, 1), g3 = (x: number) => fmt(x, 3), minus = (x: number) => g1(x).replace('-', '−');
+const g0 = (x: number) => fmt(x, 0), g1 = (x: number) => fmt(x, 1), g3 = (x: number) => fmt(x, 3);
 const gl = (x: number, st: number) => (Math.abs(x - Number(x.toFixed(st))) < 1e-9 ? '=' : '≈');
 const mm3 = (N: number, um: number) => (N + um / 1000).toFixed(3).replace('.', ',');
 
@@ -78,20 +78,20 @@ export const ABWECHSLUNG_S: SchrittMap = {
   },
 
   pv49: (p: { d: number; t: number; u: number }) => {
-    const dt = p.t - 20, al = 0.0238 * p.d * dt, st = 0.0119 * p.d * dt, rest = p.u - al + st, D0 = p.u / (0.0119 * p.d), a4 = fmt(al / 1000, 4), s4 = fmt(st / 1000, 4), pk = 0.0119 * p.d;
-    const Al = Number(al.toFixed(1)), St = Number(st.toFixed(1)), zeig = p.u - Al + St;
+    const dt = p.t - 20, al = 0.0238 * p.d * dt, st = 0.0119 * p.d * dt, rest = p.u - al + st, D0 = p.u / (0.0119 * p.d), a4 = fmt(al / 1000, 5), s4 = fmt(st / 1000, 5), z2 = (x: number) => fmt(x, 2), m2 = (x: number) => z2(x).replace('-', '−'), pk = 0.0119 * p.d;
+    const Al = Number(al.toFixed(2)), St = Number(st.toFixed(2)), zeig = p.u - Al + St;
     const b = (o: { a?: string; i?: string; r?: string } = {}): Bild => () => A.buchseWarm({ d: `⌀${p.d}`, aussen: o.a ?? 'wächst', innen: o.i ?? 'wächst', rest: o.r ?? '' });
-    const voll = { a: `+${g1(al)} µm`, i: `+${g1(st)} µm` };
+    const voll = { a: `+${z2(al)} µm`, i: `+${z2(st)} µm` };
     return E([
       [gegGes(`⌀${p.d} mm, Übermass ${l(`${p.u} µm`)} bei 20 °C, Betrieb bei ${v(`${p.t} °C`)}`, `α_l von Aluminium, ${l('Δd')} beider Teile, Übermass warm, Temperatur bei Übermass 0`), nurBis(b(), 'mass')],
       ['a) Suche im Tabellenbuch die Spalte α_l. Aluminium hat <b>23,8 · 10⁻⁶ 1/K</b>, das ist 0,0000238 1/K. Unlegierter Stahl hat 0,0000119 1/K. Aluminium wächst also doppelt so viel.', b({ a: 'α_l = 0,0000238 1/K', i: 'α_l = 0,0000119 1/K' })],
       [`Es zählt nur der Unterschied zur Montage: ${eq(`${v('Δt')} = ${p.t} − 20 = ${v(`${dt} K`)}`)}.`, H.skala({ von: 20, bis: p.t, tv: '20 °C', tb: `${p.t} °C`, dt: `Δt = ${dt} K` })],
-      [`b) Auch ein Loch wird beim Erwärmen grösser, wie ein voller Zylinder: ${eq(`${l('Δd')} = 0,0000238 · ${p.d} · ${dt} ${gl(al / 1000, 4)} ${a4} mm`)}. Das sind ${l(`${g1(al)} µm`)}.`, hebe(b({ a: voll.a }), voll.a)],
-      [`c) Die Buchse wächst mit: ${eq(`${l('Δd')} = 0,0000119 · ${p.d} · ${dt} ${gl(st / 1000, 4)} ${s4} mm`)}. Das sind ${l(`${g1(st)} µm`)}.`, hebe(b(voll), voll.i)],
-      [`d) Das Loch läuft der Buchse davon. Das nimmt Übermass weg, die Buchse gibt etwas zurück: ${eq(`${p.u} − ${g1(al)} + ${g1(st)} ${Math.abs(zeig - Number(rest.toFixed(1))) < 1e-9 ? '=' : '≈'} ${l(`${minus(rest)} µm`)}`)}. ${rest > 0 ? 'Die Buchse hält noch, aber schwächer als kalt.' : 'Minus heisst Spiel. Die Buchse sitzt lose.'}`, b({ ...voll, r: `Übermass: ${p.u} µm kalt, ${minus(rest)} µm bei ${p.t} °C` })],
+      [`b) Auch ein Loch wird beim Erwärmen grösser, wie ein voller Zylinder: ${eq(`${l('Δd')} = 0,0000238 · ${p.d} · ${dt} ${gl(al / 1000, 5)} ${a4} mm`)}. Das sind ${l(`${z2(al)} µm`)}.`, hebe(b({ a: voll.a }), voll.a)],
+      [`c) Die Buchse wächst mit: ${eq(`${l('Δd')} = 0,0000119 · ${p.d} · ${dt} ${gl(st / 1000, 5)} ${s4} mm`)}. Das sind ${l(`${z2(st)} µm`)}.`, hebe(b(voll), voll.i)],
+      [`d) Das Loch läuft der Buchse davon. Das nimmt Übermass weg, die Buchse gibt etwas zurück: ${eq(`${p.u} − ${z2(al)} + ${z2(st)} ${Math.abs(zeig - Number(rest.toFixed(2))) < 1e-9 ? '=' : '≈'} ${l(`${m2(rest)} µm`)}`)}. ${rest > 0 ? 'Die Buchse hält noch, aber schwächer als kalt.' : 'Minus heisst Spiel. Die Buchse sitzt lose.'}`, b({ ...voll, r: `Übermass: ${p.u} µm kalt, ${m2(rest)} µm bei ${p.t} °C` })],
       [`e) Übermass 0 heisst: Der Unterschied der beiden Δd ist genau ${p.u} µm. Es zählt der Unterschied der α_l: ${eq(`0,0000238 − 0,0000119 = 0,0000119 1/K`)}. Also ${eq(`${v('Δt')} = ${g3(p.u / 1000)} : (0,0000119 · ${p.d}) ≈ ${g1(D0)} K`)}.`, mitZeilen(b(), [`Δt = ${g3(p.u / 1000)} : (0,0000119 · ${p.d}) ≈ ${g1(D0)} K`])],
       [`e) Die Temperatur beginnt bei 20 °C: ${eq(`${v('t')} = 20 + ${g1(D0)} ≈ ${v(`${g0(20 + D0)} °C`)}`)}. ${rest > 0 ? 'Der Betrieb liegt darunter, darum hält die Buchse.' : 'Der Betrieb liegt darüber, darum ist die Buchse lose.'}`, res(H.skala({ von: 20, bis: Math.round(20 + D0), tv: '20 °C', tb: `${g0(20 + D0)} °C`, dt: `Δt ≈ ${g1(D0)} K` }), `t = 20 + ${g1(D0)} ≈ ${g0(20 + D0)} °C`)],
-      [`Kontrolle: Pro Kelvin gehen ${eq(`0,0119 · ${p.d} = ${g3(pk)} µm`)} Übermass verloren. Bei ${dt} K sind das ${eq(`${dt} · ${g3(pk)} ≈ ${g1(dt * pk)} µm`)}. ${eq(`${p.u} − ${g1(dt * pk)} ≈ ${minus(rest)} µm`)}, wie in d).`, b({ ...voll, r: `${p.u} − ${g1(dt * pk)} ≈ ${minus(rest)} µm` })],
+      [`Kontrolle: Pro Kelvin gehen ${eq(`0,0119 · ${p.d} = ${g3(pk)} µm`)} Übermass verloren. Bei ${dt} K sind das ${eq(`${dt} · ${g3(pk)} = ${z2(dt * pk)} µm`)}. ${eq(`${p.u} − ${z2(dt * pk)} = ${m2(rest)} µm`)}, wie in d).`, b({ ...voll, r: `${p.u} − ${z2(dt * pk)} = ${m2(rest)} µm` })],
     ]);
   },
 
@@ -112,7 +112,7 @@ export const ABWECHSLUNG_S: SchrittMap = {
   },
 
   pv51: (p: { z: number; d: number; F: number }) => {
-    const n = 2 * p.z, A1 = (Math.PI * p.d * p.d) / 4, FN = p.F * 1000, tau = FN / (n * A1), a2 = fmt(A1, 2), t1 = g1(tau);
+    const n = 2 * p.z, A1 = (Math.PI * p.d * p.d) / 4, FN = p.F * 1000, tau = FN / (n * A1), a2 = fmt(A1, 3), t1 = g1(tau);
     const b = (unten = ''): Bild => () => A.doppellasche({ z: p.z, F: 'F', unten }), roh = nurBis(b(), 'kraft'), kreise = tausche(H.scherKreise(n, `⌀${p.d}`, `ein Kreis = ${a2} mm²`), [`${n} Niete, jeder ⌀${p.d}`, `${n} Scherflächen, jede ⌀${p.d}`]);
     return E([
       [gegGes(`${p.z} Niete je Seite, ${l(`d = ${p.d} mm`)}, ${f(`F = ${p.F} kN`)}, Lasche oben und unten`, 'Anzahl Niete, Schnitte pro Niet, tragende Scherflächen, τ_a'), roh],
@@ -121,7 +121,7 @@ export const ABWECHSLUNG_S: SchrittMap = {
       [`c) Verfolge die Kraft: vom Blech in die Laschen, dann von den Laschen ins andere Blech. Jede Seite trägt also die <b>ganze</b> Kraft. Zähl nur eine Seite: ${eq(`${p.z} · 2 = ${n}`)} Scherflächen.`, H.ring(b(`Eine Seite trägt: ${p.z} · 2 = ${n} Scherflächen`), 356 + 29 * (p.z - 1), 160, 32 + 29 * (p.z - 1), 64)],
       [`d) Jede Scherfläche ist ein Kreis: ${eq(`π · ${p.d}² : 4 ≈ ${a2} mm²`)}. Die Kraft brauchst du in Newton: ${eq(`${p.F} kN = ${f(`${g0(FN)} N`)}`)}.`, kreise],
       [`d) Verteil die Kraft auf alle ${n} Flächen: ${eq(`τ_a = ${f(`${g0(FN)} N`)} : (${n} · ${a2} mm²) ≈ ${t1} N/mm²`)}.`, res(kreise, `τ_a = ${g0(FN)} : (${n} · ${a2}) ≈ ${t1} N/mm²`)],
-      [`Kontrolle rückwärts: ${eq(`${t1} N/mm² · ${n} · ${a2} mm² ≈ ${g1((Number(tau.toFixed(1)) * n * Number(A1.toFixed(2))) / 1000)} kN`)}. Das ist die Kraft F. Mit nur einem Schnitt pro Niet wäre die Spannung doppelt so gross.`, b(`Eine Seite trägt: ${p.z} · 2 = ${n} Scherflächen`)],
+      [`Kontrolle rückwärts: ${eq(`${t1} N/mm² · ${n} · ${a2} mm² ≈ ${g1((Number(tau.toFixed(1)) * n * Number(A1.toFixed(3))) / 1000)} kN`)}. Das ist die Kraft F. Mit nur einem Schnitt pro Niet wäre die Spannung doppelt so gross.`, b(`Eine Seite trägt: ${p.z} · 2 = ${n} Scherflächen`)],
     ]);
   },
 };

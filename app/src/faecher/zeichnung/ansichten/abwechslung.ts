@@ -55,7 +55,8 @@ const AV37: Task = task<P37>({
     `Quer zur Achse sieht man pro Bohrung zwei Mantellinien. Hier: ${p.beide ? 'zwei gebohrte Schenkel' : 'ein gebohrter Schenkel'}.`,
   ],
   loesung: (p) => [
-    'Regel ohne Zahlen: Blick in Achsrichtung = Kreis. Blick quer zur Achse = zwei Mantellinien (verdeckt: Strichlinien).',
+    `Formel ohne Zahlen: ${eq('Strichlinien = gebohrte Schenkel · Linien pro Bohrung')}`,
+    'Regel: Blick in Achsrichtung = Kreis. Blick quer zur Achse = zwei Mantellinien (verdeckt: Strichlinien).',
     'a) Die Achse läuft von links nach rechts. Der Blick von links geht in Achsrichtung: <b>Seitenansicht</b>.',
     `b) ${eq(`${p.beide ? '2 Schenkel' : '1 Schenkel'} · 2 Mantellinien = <b>${p.beide ? 4 : 2} Strichlinien</b>`)} Die Nut ist von vorn offen, ihre Kanten sind sichtbar.`,
     'c) Von oben siehst du die zwei Kanten der Nut: <b>2 breite Volllinien</b> von vorn nach hinten.',
