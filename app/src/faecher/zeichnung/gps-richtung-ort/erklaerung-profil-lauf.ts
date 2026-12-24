@@ -49,8 +49,10 @@ const linieFlaeche = (): Bild => {
 };
 
 // ---------- ro8: Messuhr an der Bundwelle (Lage wie bundwelle: Bund x 304 … 368, y 112 … 312) ----------
+/** Masszahlen wieder über die hervorgehobene Achse legen. */
+const zahlenVorne = (s: S) => s.querySelectorAll('text[data-mass]').forEach((n) => s.append(n));
 const uhrAn = (axial: boolean, gesamt: boolean): Bild => dazu(() => B.bundwelle({ axial }), (s) => {
-  bezugL(s, 64, 212, 576, 212);
+  bezugL(s, 64, 212, 576, 212); zahlenVorne(s);
   const uhr = (cx: number, cy: number, x: number, y: number) => { lin(s, cx, cy, x, y, { 'stroke-width': 3 }); kr(s, cx, cy, 24, { fill: '#fff' }); lin(s, cx, cy, cx + 9, cy - 13, { stroke: C.M, 'stroke-width': 2.4 }); kr(s, x, y, 4, { fill: C.INK }); };
   if (axial) { uhr(232, 126, 302, 126); if (gesamt) einPfeil(s, 288, 132, 288, 166, 'M'); } else { uhr(320, 48, 320, 110); if (gesamt) einPfeil(s, 326, 98, 366, 98, 'M'); }
   s.append(el('path', { d: 'M596,190 A22 22 0 1 1 596,234', fill: 'none', stroke: C.M, 'stroke-width': 2.2 })); einPfeil(s, 598, 234, 592, 234, 'M');
@@ -163,7 +165,7 @@ export const PROFIL_LAUF: SchrittMap = {
     const m0 = Math.max(...w0), n0 = Math.min(...w0), mit = p.w.map((x) => fmt(x.reduce((a, c) => a + c, 0) / 400, 4).replace('-', '−')), st = ['0°', '90°', '180°', '270°'], st3 = ['', '', '', ''];
     return E([
       [gegGes(`Einfacher Lauf ${v(`${h2(p.te)} mm`)}, Gesamtlauf ${v(`${h2(p.tg)} mm`)} zu A, 12 Anzeigen auf drei Radien`, 'Ausschlag Stelle 1, beide Laufabweichungen, zwei Urteile, Form'), b],
-      [`Die Welle dreht um ${r('A')}. Die Uhr steht längs zur Achse: axial. Drei Kreise werden abgetastet. Die Uhr wird dazwischen nicht neu auf 0 gestellt.`, dazu(b, (s) => { bezugL(s, 32, 216, 392, 216); })],
+      [`Die Welle dreht um ${r('A')}. Die Uhr steht längs zur Achse: axial. Drei Kreise werden abgetastet. Die Uhr wird dazwischen nicht neu auf 0 gestellt.`, dazu(b, (s) => { bezugL(s, 32, 216, 392, 216); zahlenVorne(s); })],
       [`a) Stelle 1: ${eq(`${hs(m0)} − (${hs(n0)}) = ${l(`${h2(S0[0])} mm`)}`)}`, mitZeilen(messBild([{ n: 'Stelle 1', w: w0, f: true, st }]), [`${hs(m0)} − (${hs(n0)}) = ${h2(S0[0])} mm`], { resultat: true })],
       [`b) Einfacher Lauf: jede Stelle für sich. Ausschläge: ${S0.map(h2).join(' · ')} mm. Der grösste zählt: ${l(`${h2(e)} mm`)} (Stelle ${i + 1}).`, messBild(p.w.map((x, k) => ({ n: `Stelle ${k + 1}`, w: x, f: true, st: st3, fuss: `${h2(S0[k])} mm` })))],
       [`c) Gesamtlauf: alle zwölf Werte zusammen: ${eq(`${hs(mx)} − (${hs(mn)}) = ${l(`${h2(g)} mm`)}`)}`, messBild(p.w.map((x, k) => ({ n: `Stelle ${k + 1}`, w: x, st: st3, tol: g, ab: mn })), { tolText: `gemeinsames Band: ${h2(g)} mm` })],

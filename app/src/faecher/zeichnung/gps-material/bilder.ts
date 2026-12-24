@@ -176,8 +176,14 @@ export function toleranzDiagramm(o: { innen: boolean; mms: number; lms: number; 
   (o.punkte ?? []).forEach((p) => {
     const x = X(p.d), y = Y(p.f), farbe = p.ok ? C.M : C.F;
     s.append(el('circle', { cx: x, cy: y, r: 6, fill: farbe }));
-    const orte: Pt[] = [[15, -14], [15, 14], [-15, -14], [-15, 14], [0, -21], [0, 21]];
-    const [dx, dy] = orte.find(([a, b]) => belegt.every(([u, v]) => (u === x && v === y) || Math.abs(u - x - a) > 15 || Math.abs(v - y - b) > 17)) ?? orte[0];
+    const orte: Pt[] = [[15, -14], [15, 14], [-15, -14], [-15, 14], [0, -21], [0, 21], [18, 0], [-18, 0]];
+    // frei von Grenzlinien (senkrecht), Toleranz t (waagrecht) und der schrägen Grenze
+    const frei = ([a, b]: Pt) => {
+      const u = x + a, v = y + b, drin = u > x0 - 8 && u < x1 + 8;
+      const schraeg = Y(o.t) + ((u - xm) / (xl - xm)) * (Y(o.t + T) - Y(o.t));
+      return Math.abs(u - x0) > 9 && Math.abs(u - x1) > 9 && !(drin && (Math.abs(v - Y(o.t)) < 11 || Math.abs(v - schraeg) < 13));
+    };
+    const [dx, dy] = [...orte.filter(frei), ...orte].find(([a, b]) => belegt.every(([u, v]) => (u === x && v === y) || Math.abs(u - x - a) > 15 || Math.abs(v - y - b) > 17)) ?? orte[0];
     belegt.push([x + dx, y + dy]);
     t17(s, x + dx, y + dy + 6, p.lab, { fill: farbe, 'font-weight': 700, 'text-anchor': 'middle' });
   });

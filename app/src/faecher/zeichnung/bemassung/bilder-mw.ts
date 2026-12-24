@@ -118,7 +118,7 @@ export function ansatz(p: Ansatz, masse = false): S {
   massS(s, cy - r, cy + r, xd, `⌀${p.d} h9`, xd);
   massW(s, xb, xe, cy + rb + 30, String(p.l), cy + rb, cy + r - f);
   hin(s, xb + p.f * k, cy - r + 14, xb + 34, 28, p.fs);
-  hin(s, xe - f / 2, cy - r + f / 2, Math.max(xe + 26, 412), cy - r - 26, '2×45°'); // rechts neben der Freistich-Angabe
+  hin(s, xe - f / 2, cy - r + f / 2, Math.max(xe + 26, xb + 34 + p.fs.length * FS * 0.54 + 18), cy - r - 26, '2×45°'); // rechts neben der Freistich-Angabe
   zentrierAngabe(s, xe, cy, 'muss', p.zb, { farbe: C.L });
   rauheit(s, xb + p.l * k * 0.36, cy - r, { art: 'spanend', ra: 'Ra 3,2', w: 20, fs: 17, k: 3 });
   return s;

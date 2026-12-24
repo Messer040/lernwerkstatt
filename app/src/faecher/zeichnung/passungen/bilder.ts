@@ -46,9 +46,15 @@ function tolText(g: SVGElement, x: number, y: number, t: Tol, farbe: string = C.
 function dmSenk(s: S, x: number, y1: number, y2: number, t: Tol) {
   linie(s, x, y1, x, y2, DUENN, C.INK, pfeile(s));
   const my = (y1 + y2) / 2;
-  const g = el('g', { transform: `rotate(-90 ${x} ${my})` });
+  // Weisser Hof: Die Mittellinie läuft nicht durch die Masszahl (NA S. 60)
+  const g = el('g', { transform: `rotate(-90 ${x} ${my})`, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 6, 'stroke-linejoin': 'round' });
   s.append(g);
-  tolText(g, x + 6, my - 12, t);
+  if (t.o || t.u) tolText(g, x + 6, my - 12, t);
+  else { // nur Nennmass oder Toleranzklasse: mittig, sonst ragt der Text über die Bohrung hinaus
+    const k = el('text', { x, y: my - 12, 'font-size': 26, fill: C.L, 'text-anchor': 'middle' });
+    k.textContent = t.n;
+    g.append(k);
+  }
 }
 
 /** Nabe im Schnitt mit Bohrung (links) und/oder Welle in der Ansicht (rechts). */
@@ -107,8 +113,12 @@ export function felder(fs: Feld[], o: { zahlen?: boolean; titel?: string } = {})
     rechteck(s, x, yh, bw, Math.max(3, yl - yh), f.art === 'B' ? FELD_B : FELD_W, 1.6);
     const z = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
     if (zahlen) {
-      txt(s, x + bw + 5, yh + 8, z(f.hi), { 'font-size': 21, fill: C.L });
-      txt(s, x + bw + 5, Math.max(yl + 8, yh + 30), z(f.lo), { 'font-size': 21, fill: C.L });
+      // Zahlen nie auf der Nulllinie: Abmasse ≥ 0 stehen darüber, negative darunter (0 beim Feld)
+      const ueber = (y: number) => Math.min(y, y0 - 5), unter = (y: number) => Math.max(y, y0 + 21);
+      let zh = f.hi > 0 ? ueber(yh + 8) : unter(yh + 8), zl = f.lo < 0 ? unter(yl + 8) : ueber(yl + 8);
+      if (f.lo >= 0) zh = Math.min(zh, zl - 22); else zl = Math.max(zl, zh + 22);
+      txt(s, x + bw + 5, zh, z(f.hi), { 'font-size': 21, fill: C.L });
+      txt(s, x + bw + 5, zl, z(f.lo), { 'font-size': 21, fill: C.L });
     }
     const ny = f.lo < 0 ? Math.max(yl, y0) + 30 : Math.min(yh, y0) - 12;
     txt(s, x + bw / 2, ny, f.n, { 'font-size': 23, 'text-anchor': 'middle', 'font-weight': 600 });

@@ -330,9 +330,11 @@ export function zapfen(o: { d: number; z1: string; s1: SymId; z2: string; s2: Sy
   angabe(s, 290, y1 + 15, z(o.z2), [{ art: 'orient', sym: o.s2, b: 'B' }]);
   return s;
 }
+/** Ecke der Zone (Fuss der Achse) und Massstab in zapfenZone. Die Höhe passt sich der Zone an. */
+export const zapfenEcke = (o: { ty: number; dy: number }) => ({ k: 6, x0: 180, y0: Math.round(108 + Math.max(o.ty, o.dy) * 6) });
 /** Zone von oben gesehen: Rechteck tx × ty (Hundertstel), Achse vom Fuss (Ecke) bis oben (dx, dy). */
 export function zapfenZone(o: { tx: number; ty: number; dx: number; dy: number; f: (n: number) => string }): S {
-  const k = 6, x0 = 180, w = o.tx * k, h = o.ty * k, y0 = Math.round(108 + Math.max(h, o.dy * k)); // Höhe passt sich der Zone an
+  const { k, x0, y0 } = zapfenEcke(o), w = o.tx * k, h = o.ty * k;
   const s = blatt(y0 + 80, 'Rechteckige Zone des Zapfens von oben');
   s.append(el('rect', { x: x0, y: y0 - h, width: w, height: h, fill: ZONE, stroke: C.V, 'stroke-width': 1.8 }));
   ln(s, x0, y0 + 3, x0, y0 + 36, { stroke: C.L }); ln(s, x0 + w, y0 + 3, x0 + w, y0 + 36, { stroke: C.L });

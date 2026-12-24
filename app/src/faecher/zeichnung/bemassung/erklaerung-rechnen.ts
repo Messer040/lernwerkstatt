@@ -266,7 +266,7 @@ export const RECHNEN: SchrittMap = {
       [`a) Der waagrechte Weg liegt am Winkel an. Dazu gehört der Cosinus: ${eq(`${p.r} · cos ${p.phi}° = ${l(`${x} mm`)}`)}`, mitZeilen(weg(false), [`X = ${p.r} · cos ${p.phi}° = ${x} mm`], R1)],
       [`b) Der senkrechte Weg liegt gegenüber. Dazu gehört der Sinus: ${eq(`${p.r} · sin ${p.phi}° = ${l(`${y} mm`)}`)}`, mitZeilen(weg(true), [`Y = ${p.r} · sin ${p.phi}° = ${y} mm`], R1)],
       [`c) Plus heisst rechts oder oben. Minus heisst links oder unten. Ein Minus bedeutet also: Der <b>Punkt liegt in der Gegenrichtung</b>. ${re && ob ? 'Hier ist beides positiv.' : `Hier ist ${!re && !ob ? 'beides' : re ? 'Y' : 'X'} negativ.`}`, weg(true, v)],
-      [`Kontrolle: Der Punkt liegt ${re ? 'rechts' : 'links'} ${ob ? 'oben' : 'unten'}, die Vorzeichen passen. Und √(X² + Y²) gibt wieder ${p.r} mm. Stimmt.`, feld(v, [522, 68, 108, 28])],
+      [`Kontrolle: Der Punkt liegt ${re ? 'rechts' : 'links'} ${ob ? 'oben' : 'unten'}, die Vorzeichen passen. Und √(X² + Y²) gibt wieder ${p.r} mm. Stimmt.`, feld(v, [504, 68, 132, 28])],
     ]);
   },
   bm15: (p) => {

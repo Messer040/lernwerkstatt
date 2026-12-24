@@ -189,7 +189,7 @@ draw(){
   g.appendChild(E('rect',{x:x0,y:ty,width:70,height:40,class:'thick'}));
   L(g,x0+15,ty,x0+15,ty+40,'thick');
   [x0+35,x0+55].forEach(xx=>{C(g,xx,ty+20,4.5);ctr(g,xx-7,ty+20,xx+7,ty+20);ctr(g,xx,ty+13,xx,ty+27);});
-  dim(g,x0+70,ty,x0+70,ty+40,8,'40');
+  dim(g,x0+70,ty,x0+70,ty+40,8,'40',{sh:9});
   dim(g,x0+70,ty+20,x0+70,ty+40,16,'20');
   dim(g,x0,ty,x0+35,ty,-6,'35');dim(g,x0+35,ty,x0+55,ty,-6,'20');
   T(g,x0+86,ty+8,'2× ⌀9');leader(g,[[x0+86,ty+9],[x0+55+3.9,ty+20-2.2]]);
@@ -217,7 +217,7 @@ draw(){
   const cy=72,k=0.8;
   const xs=shaft(g,60,cy,[[20*k,30*k,1,0],[30*k,50*k,0,0],[40*k,40*k,0,0],[30*k,30*k,0,1]]);const x=xs[4];
   const r1=10*k,r2=15*k,r3=20*k;
-  ctr(g,xs[0]-6,cy,x+6,cy);
+  ctr(g,xs[0]-6,cy,x+3.5,cy);
   dim(g,xs[0],cy+r3,xs[1],cy+r3,10,'30');
   dim(g,xs[1],cy+r3,xs[2],cy+r3,10,'50');
   dim(g,xs[2],cy+r3,xs[3],cy+r3,10,'40');

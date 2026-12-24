@@ -22,7 +22,9 @@ function spanne(s: S, x1: number, x2: number, y: number, w: string, farbe: strin
   line(s, x1, y, x2, y, { stroke: farbe, 'stroke-width': 2 });
   pfad(s, `M${x1 + a},${y - a / 1.6}L${x1},${y}L${x1 + a},${y + a / 1.6}`, { stroke: farbe, 'stroke-width': 2 });
   pfad(s, `M${x2 - a},${y - a / 1.6}L${x2},${y}L${x2 - a},${y + a / 1.6}`, { stroke: farbe, 'stroke-width': 2 });
-  t(s, (x1 + x2) / 2, y - 7, w, { 'text-anchor': 'middle', fill: farbe, 'font-weight': 600, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, ...o });
+  // Text breiter als die Spanne: daneben schreiben, sonst liegt er auf den Grenzlinien
+  const b = w.length * 9.6, eng = x2 - x1 < b, rechts = x2 + 10 + b <= 636, daneben = eng && (rechts || x1 - 10 - b >= 4);
+  t(s, daneben ? (rechts ? x2 + 10 + b / 2 : x1 - 10 - b / 2) : (x1 + x2) / 2, daneben ? y + 6 : y - 7, w, { 'text-anchor': 'middle', fill: farbe, 'font-weight': 600, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 4, ...o });
 }
 
 // ---------- Qualitätsregelkarte ----------
@@ -141,7 +143,6 @@ export function histogramm(o: HistoOpt): S {
   const max = Math.max(...o.n), y = (v: number) => Y1 - (v / (max * 1.12)) * (Y1 - Y0);
   line(s, X0, Y1, X1, Y1, { 'stroke-width': 2 });
   o.n.forEach((c, i) => { if (c > 0) rect(s, x(o.grenzen[i]), y(c), x(o.grenzen[i + 1]) - x(o.grenzen[i]), Y1 - y(c), { fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }); });
-  o.n.forEach((c, i) => { if (c > 0) t(s, (x(o.grenzen[i]) + x(o.grenzen[i + 1])) / 2, y(c) - 6, String(c), { 'text-anchor': 'middle', 'font-size': 17 }); });
   if (o.kurve) {
     const pts = o.n.map((c, i) => `${((x(o.grenzen[i]) + x(o.grenzen[i + 1])) / 2).toFixed(1)},${y(c).toFixed(1)}`).join(' ');
     s.append(el('polyline', { points: pts, fill: 'none', stroke: C.R, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
@@ -154,7 +155,7 @@ export function histogramm(o: HistoOpt): S {
   });
   for (const [g, w] of [[o.ugw, 'UGW'], [o.ogw, 'OGW']] as [number | undefined, string][]) {
     if (g === undefined) continue;
-    line(s, x(g), Y0 - 22, x(g), Y1 + 34, { stroke: C.F, 'stroke-width': 3, 'stroke-dasharray': STRICH });
+    line(s, x(g), Y0 - 22, x(g), Y1 + 8, { stroke: C.F, 'stroke-width': 3, 'stroke-dasharray': STRICH });
     t(s, x(g) + (w === 'UGW' ? 6 : -6), Y0 - 8, w, { 'text-anchor': w === 'UGW' ? 'start' : 'end', fill: C.F, 'font-weight': 600 });
   }
   if (o.ugw !== undefined && o.ogw !== undefined) {
@@ -162,6 +163,8 @@ export function histogramm(o: HistoOpt): S {
     line(s, x(m), Y0 - 22, x(m), Y1, { stroke: C.M, 'stroke-width': 1.5, 'stroke-dasharray': strichpunkt(Math.abs(Y1 - Y0 + 22), { d: 1.5 }) });
     t(s, x(m) + 6, Y0 - 8, 'M', { fill: C.M, 'font-weight': 600 });
   }
+  // Anzahl zuletzt und mit Hof: Glockenkurve und Mittellinie laufen nicht durch die Zahl
+  o.n.forEach((c, i) => { if (c > 0) t(s, (x(o.grenzen[i]) + x(o.grenzen[i + 1])) / 2, y(c) - 8, String(c), { 'text-anchor': 'middle', 'font-size': 17, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5 }); });
   t(s, X1, Y1 + 58, `Messwert in ${o.einheit}`, { 'text-anchor': 'end', fill: C.GRAU });
   t(s, X0, Y1 + 58, 'Höhe = Anzahl Teile', { fill: C.GRAU });
   return s;

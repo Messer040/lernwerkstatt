@@ -109,7 +109,7 @@ export const INDIKATOR: SchrittMap = {
   eb8: (p) => {
     const par1 = p.s1 === 'parallelitaet', tx = par1 ? p.t2 : p.t1, ty = par1 ? p.t1 : p.t2, xs = p.dx > tx, ys = p.dy > ty, d = Math.min(tx, ty);
     const zone = (): SVGSVGElement => { const s = B.zapfenZone({ tx, ty, dx: p.dx, dy: p.dy, f: h }); s.querySelectorAll('text').forEach((x) => { if (/^(Zone|Fuss)/.test(x.textContent ?? '')) x.remove(); }); return s; }, b: Bild = () => B.zapfen({ d: p.d, z1: h(p.t1), s1: p.s1, z2: h(p.t2), s2: par1 ? 'rechtwinkligkeit' : 'parallelitaet' });
-    const x0 = 180, y0 = 320, kx = 6;
+    const { x0, y0, k: kx } = B.zapfenEcke({ ty, dy: p.dy });
     return E([
       [gegGes(`obere Zeile ${h(p.t1)} mm, untere Zeile ${h(p.t2)} mm; Achse oben ${h(p.dx)} mm nach rechts und ${h(p.dy)} mm nach hinten`, 'Richtung der Zonen, grösste Schieflage nach rechts, Urteil, grösstes ⌀ der Zone'), b],
       [`Lies nur die obere Zeile. Die zwei Ebenen stehen ${par1 ? 'parallel' : 'rechtwinklig'} zu B. Stell sie dir von oben gesehen als zwei Glasplatten vor. Dazwischen steht die Achse.`, draufsicht(par1 ? 'par' : 'senk', h(p.t1))],
