@@ -84,7 +84,8 @@ export function indikator(p: Eltern, x: number, y: number, zeilen: GtZeile[], fa
     const tw = breite(r.zone + r.wert);
     const gesamt = tw + r.mod.length * 20;
     let tx = x0 + (ww - gesamt) / 2;
-    const t = el('text', { x: tx, y: y0 + 20.5, 'font-size': 16.6, fill: farbe });
+    // mittig im Feld: tw ist nur geschätzt, linksbündig klebt «⌀0,05» an der rechten Zellenlinie
+    const t = el('text', { x: tx + tw / 2, y: y0 + 20.5, 'font-size': 16.6, 'text-anchor': 'middle', fill: farbe });
     t.textContent = r.zone + r.wert;
     p.append(t);
     tx += tw + 11;

@@ -27,7 +27,7 @@ const SETZEN: SchrittMap = {
   ]); },
   s3: () => { const S = (p: string | null, b: string | null) => B.setz('s3', p, [b]); return E([
     ['Frage bei jedem Zeichen: Achse oder Fläche? Im Text steht zweimal das Wort «Achse». Die Masslinien ⌀20 und ⌀40 werden darum wichtig.', B.gelb(S(null, null), [105, 38, 105, 52], [45, 30, 45, 60])],
-    ['Toleriert ist die Achse des Zapfens. Verlängere die Masslinie ⌀20 nach oben und setze den Pfeil dorthin. <b>In Verlängerung der Masslinie</b> heisst: Achse.', B.kreis(S('mass', null), 105, 38, 'gut')],
+    ['Toleriert ist die Achse des Zapfens. Verlängere die Masslinie ⌀20 nach oben und setze den Pfeil dorthin. <b>In Verlängerung der Masslinie</b> heisst: Achse.', B.kreis(S('mass', null), 105, 35.75, 'gut', 17)],
     ['Ein paar Millimeter daneben ändert alles. Hier zeigt der Pfeil auf die Mantelfläche. Koaxialität gilt aber für die Achse.', B.nicht(B.kreis(S('flaeche', null), 94, 38, 'falsch'), 'meint die Mantelfläche')],
     ['Beim Bezug gilt die gleiche Regel. A ist die Achse des dicken Teils. Das Dreieck sitzt <b>am Ende der Masslinie ⌀40</b>.', B.kreis(S('mass', 'mass'), 45, 61, 'gut')],
     ['Kontrolle: Pfeil und Dreieck stehen beide in einer Masslinie. Also Achse zu Achse. Dazu passt das ⌀ im Rahmen, denn die Zone ist ein Zylinder.', B.feld(B.gelb(S('mass', 'mass'), [105, 38, 105, 52], [45, 30, 45, 60]), 1)],
@@ -68,7 +68,7 @@ const SETZEN: SchrittMap = {
     ['Symbol: Eine Achse soll auf einer anderen Achse liegen. Das ist die Ortstoleranz <b>Koaxialität</b>.', R(1, [0])],
     ['Wert: «Zylinder ⌀0,02» schreibst du genau so ab, <b>mit ⌀</b>. Bezug: Der Zylinder liegt um die Achse <b>A</b>. Das kommt ins Feld «Primär».', R(3, [1, 2])],
     [`Darum das ⌀: Die Zapfenachse darf nach allen Seiten abweichen, höchstens 0,01 mm von A weg. Das ergibt ${m('⌀0,02')}.`, B.zZylinder('0,02', 'koaxial')],
-    ['Pfeil: Der Rahmen spricht von einer Achse. Also steht der Pfeil <b>in Verlängerung der Masslinie ⌀20</b>.', B.kreis(S('mass', null), 105, 38, 'gut')],
+    ['Pfeil: Der Rahmen spricht von einer Achse. Also steht der Pfeil <b>in Verlängerung der Masslinie ⌀20</b>.', B.kreis(S('mass', null), 105, 35.75, 'gut', 17)],
     ['Dreieck: Auch A ist eine Achse. Es sitzt <b>an der Masslinie ⌀40</b>.', B.kreis(S('mass', 'mass'), 45, 61, 'gut')],
     ['Kontrolle: Passt der Rahmen zum Pfeil? Das ⌀ sagt «Achse». Ein Pfeil auf dem Mantel sagt «Fläche». Das wäre ein Widerspruch.', B.nicht(B.kreis(B.feld(S('flaeche', 'mass'), 1), 94, 38, 'falsch'), '⌀ im Rahmen, aber Pfeil auf Fläche')],
   ]); },
@@ -107,7 +107,7 @@ const LESEN: SchrittMap = {
     ['Zwei Ebenen wären es ohne ⌀. Dann dürfte die Achse in einer Richtung weit kippen. So sehen beide Zonen von oben aus.', B.vonOben('0,05')],
   ]),
   l4: () => E([
-    ['Prüfe zuerst die Lage der Pfeilspitze zur Masslinie ⌀20. Davon hängt ab, ob die Achse oder der Mantel gemeint ist.', B.kreis(l('l4', 'w9'), 105, 38)],
+    ['Prüfe zuerst die Lage der Pfeilspitze zur Masslinie ⌀20. Davon hängt ab, ob die Achse oder der Mantel gemeint ist.', B.kreis(l('l4', 'w9'), 105, 35.75, 'schau', 17)],
     [`Pfeil und Masslinie liegen auf einer Linie. Toleriert ist darum ${antwort('l4')}.`, B.gelb(w('w9'), [105, 38, 105, 52])],
     ['Die Achse des dicken Teils ist es nicht. Dort sitzt das Dreieck. Sie ist der Bezug A, also der Vergleich.', B.bezugGelb(B.feld(l('l4', 'w9'), 2))],
     [`Zwei Kreise mit gleicher Mitte heissen Koaxialität. ⌀0,02 ist ein Zylinder. Die Zone: ${antwort('l4', 1)}.`, B.zZylinder('0,02', 'koaxial')],
@@ -174,7 +174,7 @@ const FEHLER: SchrittMap = {
     ['Pfeil: Er steht neben der Masslinie ⌀20 und berührt den Mantel. Verlangt ist die Achse des Zapfens.', B.fest(B.gelb(B.kreis(F, 94, 38, 'falsch'), [105, 38, 105, 52]), 'w9')],
     [`Der Fehler heisst: ${antwort('f6')}.`, B.fest(B.nicht(B.kreis(F, 94, 38, 'falsch'), 'Pfeil am falschen Ort'), 'w9')],
     ['«Kein ⌀» ist die falsche Fährte. Koaxialität hat einen Zylinder als Zone. Das ⌀ im Rahmen ist richtig.', B.zZylinder('0,02', 'koaxial')],
-    ['Verbessert: Der Pfeil rückt nach rechts in die Verlängerung der Masslinie ⌀20. Am Rahmen ändert sich nichts.', B.fest(B.kreis(B.fertig('f6'), 105, 38, 'gut'), 'w9')],
+    ['Verbessert: Der Pfeil rückt nach rechts in die Verlängerung der Masslinie ⌀20. Am Rahmen ändert sich nichts.', B.fest(B.kreis(B.fertig('f6'), 105, 35.75, 'gut', 17), 'w9')],
   ]); },
   f7: () => { const F = B.fest(B.roh('f7'), 'w12'); return E([
     ['Stell dir die Messung vor: Wo steht die Messuhr? Vergleiche dann, wohin der Pfeil zeigt.', F],
