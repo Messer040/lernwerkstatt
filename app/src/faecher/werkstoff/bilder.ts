@@ -514,14 +514,14 @@ export function anlassfarben(o: { frage?: boolean } = {}) {
 }
 
 // ---------------------------------------------------------------- Zeichnungsangabe (NA S. 324–327, ISO 15787)
-/** Bolzen mit örtlich begrenzter Wärmebehandlung: breite Strich-Punkt-Linie ausserhalb der Kontur, Angabe beim Schriftfeld. */
+/** Bolzen mit örtlich begrenzter Wärmebehandlung: breite Strichpunktlinie ausserhalb der Kontur, Angabe beim Schriftfeld. */
 export function waermeAngabe(zeilen: string[]) {
   const s = blatt(300, 'Zeichnungsangabe wärmebehandeltes Teil');
   const y = 100;
   // Bolzen: Kopf, Schaft
   s.append(el('path', { d: `M60,${y - 40} h60 v20 h330 v40 h-330 v20 h-60 Z`, fill: '#fff', stroke: C.INK, 'stroke-width': 2.2 }));
   line(s, 40, y, 470, y, { stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': strichpunkt(430) });
-  // Bereich, der wärmebehandelt sein muss: breite Strich-Punkt-Linie (Typ 04.2) ausserhalb der Kontur
+  // Bereich, der wärmebehandelt sein muss: breite Strichpunktlinie (Typ 04.2) ausserhalb der Kontur
   line(s, 250, y - 30, 390, y - 30, { stroke: C.INK, 'stroke-width': 3.2, 'stroke-dasharray': strichpunkt(140, { d: LB.breit }) });
   // Masse
   line(s, 250, y - 26, 250, y + 50, { stroke: C.INK, 'stroke-width': 0.8 });

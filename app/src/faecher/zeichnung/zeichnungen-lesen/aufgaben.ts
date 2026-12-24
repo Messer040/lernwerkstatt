@@ -701,7 +701,7 @@ const zb5 = task({
   text: () => 'Lies die Angaben am Blechhebel.',
   asks: (p) => [
     wahl('a) «laserstrahlgeschnitten» im Symbol', p.o[0], 'Fertigungsverfahren der Oberfläche', [['Beschichtungsart der Oberfläche', 'Eine Beschichtung wäre z. B. «verzinkt».'], ['Rauheitskennwert der Oberfläche', 'Der Rauheitswert steht als Ra oder Rz mit Zahl.'], ['Rillenrichtung der Oberfläche', 'Die Rillenrichtung ist ein Zeichen wie = oder ⊥.']]),
-    wahl('b) Linie in der Abwicklung', p.o[1], 'Biegelinie', [['Schnittlinie', 'Schnittlinien haben Pfeile und Buchstaben.'], ['Mittellinie', 'Mittellinien sind Strich-Punkt-Linien.'], ['Bruchlinie', 'Bruchlinien sind freihand gezeichnet.']]),
+    wahl('b) Linie in der Abwicklung', p.o[1], 'Biegelinie', [['Schnittlinie', 'Schnittlinien haben Pfeile und Buchstaben.'], ['Mittellinie', 'Mittellinien sind Strichpunktlinien.'], ['Bruchlinie', 'Bruchlinien sind freihand gezeichnet.']]),
   ],
   tipps: () => ['Über dem langen Schenkel des Oberflächensymbols steht das Verfahren.', 'Die Abwicklung ist das Teil vor dem Biegen.'],
   loesung: () => ['a) Das Verfahren steht über dem langen Schenkel: Die Fläche entsteht durch Laserstrahlschneiden.', 'b) Die schmale Volllinie in der Abwicklung zeigt, wo gebogen wird (Biegelinie, TB S. 68).'],
