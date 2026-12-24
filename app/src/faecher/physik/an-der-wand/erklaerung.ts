@@ -23,11 +23,9 @@ const geoK = (p: { a: number; h: number }) => { const k = Math.min(330 / p.a, 17
 const kippt = (b: Bild, p: { a: number; h: number }): Bild => dazu(b, (s) => {
   const q = geoK(p);
   ring(s, 150, q.yK, 13);
-  if ((q.xL - 118) * Math.sin(rad(32)) < q.yK - 14) bogen(s, 150, q.yK, q.xL - 118, -32, -10, 'kippt ↻', q.xL + 36, Math.max(185, q.yK - 62));
-  else { // flacher Winkel: Bogen neben dem Ende des Bauteils, sonst läuft er durch die Kiste
-    const R = q.xL - 96;
-    bogen(s, 150, q.yK, R, (-Math.asin((q.yK - 112) / R) * 180) / Math.PI, 6, 'kippt ↻', q.xL - 70, q.yK + 34);
-  }
+  // neben dem Ende des Bauteils: sonst läuft der Bogen durch Kiste und Kraftpfeil
+  const R = q.xL - 96;
+  bogen(s, 150, q.yK, R, (-Math.asin((q.yK - 112) / R) * 180) / Math.PI, 4, 'kippt ↻', q.xL - 70, q.yK - 4);
 });
 const mitFK = (b: Bild, p: { a: number; h: number }, t: string): Bild => dazu(setz(b, 'Kippkante K', { y: geoK(p).yK + 30 }), (s) => { const y = geoK(p).yK; kraft(s, 158, y, 224, y, t, 232, y + 6, { 'font-size': 17 }); });
 

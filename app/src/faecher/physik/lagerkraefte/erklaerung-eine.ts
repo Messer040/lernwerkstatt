@@ -75,7 +75,7 @@ export const S_EINE: SchrittMap = {
     const R = p.F1 - p.F3, F2 = (R * p.b) / p.a, FA = F2 + R;
     const b = (o: object = {}): Bild => () => B.hebelFeder(p, o);
     const mM = (o: object = {}): Bild => dazu(b(o), (s) => {
-      const k = Math.min(1.5, 420 / (p.a + p.b)), xA = 110 + p.a * k;
+      const k = Math.min(1.5, 400 / (p.a + p.b)), xA = 90 + p.a * k; // wie hebelFeder()
       ring(s, xA, 150);
       sinnPfeil(s, xA - p.a * k + 26, 180, false);
       sinnPfeil(s, xA + p.b * k - 26, 180, true);

@@ -23,7 +23,7 @@ export const zei = (b: Bild, ...z: string[]) => mitZeilen(b, z);
 const GELB = '#ffd84d';
 /** Masse des Leistungsfluss-Bilds (gleich wie fluss() in bilder.ts). */
 const flussMass = (n: number) => {
-  const bw = n > 2 ? 96 : 120, gap = n > 2 ? 62 : 95;
+  const bw = n > 2 ? 108 : 120, gap = n > 2 ? 62 : 95;
   return { bw, gap, x0: (640 - (n * bw + (n + 1) * gap)) / 2 };
 };
 /** Leistungsfluss: Stufe i (0 = erste Maschine) gelb umranden: «Hier rechnest du jetzt». */

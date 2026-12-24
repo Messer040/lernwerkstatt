@@ -12,7 +12,9 @@ export function fluss(blocks: [string, string][], P: string[], o: { loss?: strin
   for (let i = 0; i <= n; i++) {
     const xa = x0 + i * (bw + gap), xb = xa + gap;
     line(s, xa + 6, 110, xb - 6, 110, { stroke: C.V, 'stroke-width': i === 0 ? 5 : i === n ? 3 : 4, 'marker-end': ref(s, 'V') });
-    if (P[i]) txt(s, (xa + xb) / 2, 64, P[i], { fill: C.V, 'font-weight': 600, 'text-anchor': 'middle', 'font-size': n > 2 ? 17 : 15 });
+    // Bei drei Blöcken erste und letzte Angabe bündig mit dem Bildrand: lange Werte machen das Bild sonst breiter und die Schrift kleiner
+    const rand = n > 2 && (i === 0 || i === n);
+    if (P[i]) txt(s, !rand ? (xa + xb) / 2 : i ? xb - 6 : xa + 6, 64, P[i], { fill: C.V, 'font-weight': 600, 'text-anchor': !rand ? 'middle' : i ? 'end' : 'start', 'font-size': n > 2 ? 17 : 15 });
   }
   blocks.forEach(([nm, eta], i) => {
     const x = x0 + gap + i * (bw + gap);

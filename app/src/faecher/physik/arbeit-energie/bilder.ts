@@ -260,7 +260,7 @@ export function pendel(p: { m: number; h: number; h2: number }) {
   line(s, 140, h2y, 300, h2y, { stroke: '#777', 'stroke-dasharray': '4 3' });
   massVNeben(s, h2y, yb, 122, `s_2 = ${p.h2} mm`, 140);
   txt(s, 30, 30, `m = ${fmt(p.m, 3)} kg`, { 'font-size': 14 });
-  return gross(s, 17); // am Handy sonst unter 9 px
+  return gross(s, 18); // am Handy sonst unter 9 px
 }
 
 /** Federkennlinie: F über s, Gerade durch 0 mit zwei Messpunkten. */

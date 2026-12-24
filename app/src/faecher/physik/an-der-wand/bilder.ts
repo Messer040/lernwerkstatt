@@ -57,7 +57,7 @@ export function konsole(p: { F: number; b: number; h: number }, o: { Z?: string;
 
 /** Wandwinkel, oben angeschraubt, unten an der Kippkante K. */
 export function schraubK(p: { F: number; a: number; h: number }, o: { S?: string } = {}) {
-  const s = blatt(300, 'Wandwinkel mit Schrauben und Kippkante');
+  const s = blatt(314, 'Wandwinkel mit Schrauben und Kippkante');
   // Kurzes a nicht kürzer als 190 zeichnen: sonst läuft der F-Pfeil durch «Schraubenkraft» und F_S
   const k = Math.min(330 / p.a, 170 / p.h), yTop = 90, yS = yTop + 16, yK = yS + p.h * k, xL = 150 + Math.max(p.a * k, 190), xE = xL + 40;
   wand(s, 150, 20, 290);

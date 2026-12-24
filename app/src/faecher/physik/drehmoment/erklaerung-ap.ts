@@ -78,7 +78,7 @@ export const SCHRITTE_AP: SchrittMap = {
     return E([
       [gegGes(`${f(`F_2 = ${p.F2} N`)}, ${l(`r_1 = ${p.r1} mm`)}, ${l(`r_2 = ${p.r2} mm`)}, Winkel ${p.phi}°`, `a) ${f('F_1')} senkrecht, b) ${f("F_1'")} schräg, c) Mehraufwand in %`), nurBis(g(''), 'bauteil')],
       [`Fuss und Druckstange liegen beide rechts von ${m('D')}: einseitiger Hebel. Der Fuss drückt nach unten ${m('↻')}, die Stange stemmt nach oben ${m('↺')}. Beide Arme beginnen bei D.`, dazu(g('F_1 = ?'), (s) => ring(s, 90, 200))],
-      [`a) Der Fuss drückt senkrecht aufs waagrechte Pedal. Also ist ${l('r_1')} direkt der Hebelarm. Teile durch r_1: ${eq(`${f('F_1')} = ${f('F_2')} · ${l('r_2')} : ${l('r_1')}`)}`, mitZeilen(dazu(hebe(g('F_1 = ?'), o.r1), (s) => arm(s, 90, 200, 470, 200)), ['F_1 · r_1 = F_2 · r_2', 'F_1 = F_2 · r_2 : r_1'])],
+      [`a) Der Fuss drückt senkrecht aufs waagrechte Pedal. Also ist ${l('r_1')} direkt der Hebelarm. Teile durch r_1: ${eq(`${f('F_1')} = ${f('F_2')} · ${l('r_2')} : ${l('r_1')}`)}`, mitZeilen(dazu(hebe(g('F_1 = ?'), o.r1), (s) => arm(s, 90, 200, 410, 200)), ['F_1 · r_1 = F_2 · r_2', 'F_1 = F_2 · r_2 : r_1'])],
       ergibt(g(`F_1 = ${fmt(F)} N`), 'a)', `${f('F_1')} = ${f(`${p.F2} N`)} · ${l(`${p.r2} mm`)} : ${l(`${p.r1} mm`)} = ${f(`${fmt(F)} N`)}`),
       [`b) Jetzt drückt der Fuss schräg. Verlängere die Kraft zur Wirkungslinie. Der wirksame Hebelarm steht rechtwinklig darauf und ist kürzer als r_1.`, hebe(s0("F_1' = ?", 'wirksamer Hebelarm'), 'wirksamer Hebelarm')],
       rechne(s0("F_1' = ?", `${fmt(r0, 1)} mm`), `Im rechtwinkligen Dreieck ist r_1 die lange Seite. Der Arm liegt am Winkel ${p.phi}° an, also Kosinus:`, l(`r_1 · cos ${p.phi}° = ${p.r1} mm · cos ${p.phi}° = ${fmt(r0, 1)} mm`)),

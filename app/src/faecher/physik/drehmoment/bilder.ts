@@ -126,7 +126,7 @@ export function winde(p: { FG: number; L: number; R: number }) {
   balken(s, xh - 8, cx + 8, cy, 13);
   s.append(el('rect', { x: xh - 7, y: cy - 2, width: 14, height: 40, rx: 5, fill: '#444' }));
   bolzen(s, cx, cy);
-  txt(s, cx + p.R * k + 12, cy - 30, 'Trommel', { 'font-size': 14 });
+  txt(s, cx + p.R * k + 12, cy + 30, 'Trommel', { 'font-size': 14 });
   txt(s, xh + 24, cy + 30, 'Kurbel', { 'font-size': 13 });
   line(s, xr, cy, xr, 220, { 'stroke-width': 1.6 });
   kiste(s, xr - 22, 220, 44, 36);
