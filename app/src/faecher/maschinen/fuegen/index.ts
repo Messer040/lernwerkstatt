@@ -20,7 +20,7 @@ export const fuegen: Kapitel = {
     { name: 'V-Naht', f: eq(`A = ${l('t')}² · tan(α/2) + ${l('t')} · ${l('b')}`), g: 't = Nahtdicke ≈ Blechdicke, b = Spalt (Zeichen nach Tabellenbuch S. 402, dort auch Steg c). Das Rechenbuch S. 257 schreibt Nahtdicke a und Spalt s. I-Naht: A = b · t' },
     { name: 'Nahtvolumen, Nahtmasse', f: eq(`V_S = A · ${l('L')}`) + ' · ' + eq('m = V_S · ρ'), g: 'L = Schweissnahtlänge; Stahl ρ = 7,85 g/cm³ (1 cm³ = 1000 mm³)' },
     { name: 'Elektrodenbedarf aus Volumen', f: eq(`${l('ℓ_E')} = ${l('ℓ')} − 30 mm`) + ' · ' + eq(`V_E = π · ${l('d')}² : 4 · ${l('ℓ_E')}`) + ' · ' + eq('Z = V_S : V_E'), g: 'Stummelverlust 30 mm; Z immer aufrunden (Rechenbuch S. 257)' },
-    { name: 'Elektrodenbedarf aus Tabelle', f: eq(`Z = ${l('L')} · z_s`), g: 'L in m, z_s = spezifischer Elektrodenbedarf in Stück/m pro Lage (Rechenbuch S. 258)' },
+    { name: 'Elektrodenbedarf aus Tabelle', f: eq(`Z = ${l('L')} · z_s`), g: 'L in m, z_s = spezifischer Elektrodenbedarf in Stück/m pro Lagenart, für alle Lagen dieser Art zusammen (Rechenbuch S. 258)' },
     { name: 'Gasvorrat, Brenndauer', f: eq('V_Gas = V · p') + ' · ' + eq('t = V_Gas : Q'), g: 'V Flascheninhalt in l, p Druck in bar (Boyle-Mariotte, vereinfacht); Q Verbrauch in l/min. Nicht für Acetylen (gelöst).' },
     { name: 'Lötspalt', f: eq(`${l('s')} = (${l('D')} − ${l('d')}) : 2`), g: 'Richtwert 0,05 … 0,2 mm; über 0,25 mm Lötfuge (Fachkunde S. 242–243, Tabellenbuch S. 408)' },
     { name: 'Lötnaht, Klebung auf Abscherung', f: eq(`τ = ${f('F')} : (${l('b')} · ${l('l_ü')})`), g: 'Lötnaht: l_ü max ≈ 5 · s (Tabellenbuch S. 410); Rechenbuch S. 289 Nr. 4' },

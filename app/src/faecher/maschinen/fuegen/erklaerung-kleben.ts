@@ -79,8 +79,8 @@ export const KLEBEN: SchrittMap = {
     return E([
       [gegGes(`${f(`F = ${fmt(p.F)} N`)}; ν = ${p.nu}; τ_B = ${p.tB} N/mm²; ${l(`b = ${p.b} mm`)}; ${l(`s = ${fmt(p.s)} mm`)}`, 'Überlappung l<sub>ü</sub> in mm und Vergleich mit dem Richtwert'), b()],
       [`Die Klebung muss mehr halten als ${fmt(p.F)} N. Mit Sicherheit ${p.nu} rechnest du so, als wäre die Kraft ${p.nu}-mal so gross: ${eq(`${fmt(p.F)} N · ${p.nu} = ${fmt(Fn)} N`)}`, hebe(b(), `${fmt(p.F)} N`)],
-      [`Nötige Fläche: ${eq(`A = ${fmt(Fn)} N : ${p.tB} N/mm² = ${fmt(Fn / p.tB)} mm²`)}`, mitZeilen(b(), [`A = ${fmt(Fn)} : ${p.tB} = ${fmt(Fn / p.tB)} mm²`])],
-      [`a) Die Breite ist fest. Fläche durch Breite gibt die Überlappung: ${eq(`l<sub>ü</sub> = ${fmt(Fn / p.tB)} mm² : ${p.b} mm = ${fmt(lu)} mm`)}`, mitZeilen(b(fmt(lu)), [`Überlappung = ${fmt(lu)} mm`], R1)],
+      [`Nötige Fläche: ${eq(`A = ${fmt(Fn)} N : ${p.tB} N/mm² = ${fmt(Fn / p.tB, 1)} mm²`)}`, mitZeilen(b(), [`A = ${fmt(Fn)} : ${p.tB} = ${fmt(Fn / p.tB, 1)} mm²`])],
+      [`a) Die Breite ist fest. Fläche durch Breite gibt die Überlappung: ${eq(`l<sub>ü</sub> = ${fmt(Fn / p.tB, 1)} mm² : ${p.b} mm = ${fmt(lu)} mm`)}`, mitZeilen(b(fmt(lu)), [`Überlappung = ${fmt(lu)} mm`], R1)],
       [`b) Der Richtwert hängt von der Blechdicke ab: ${eq(`5 · ${fmt(p.s)} mm = ${fmt(lo)} mm`)} und ${eq(`20 · ${fmt(p.s)} mm = ${fmt(hi)} mm`)}`, hebe(b(fmt(lu)), fmt(p.s))],
       [`Trag ${fmt(lu)} mm ein. Antwort: <b>${richtig('fg37', p, 1)}</b>. ${lu < lo ? `Rechnerisch reicht das. Trotzdem nimmst du mindestens ${fmt(lo)} mm.` : lu > hi ? 'Länger bringt wenig. Mach die Klebung lieber breiter.' : 'So bleibt es.'}`, skala],
       [`Kontrolle: ${p.b} mm · ${fmt(lu)} mm · ${p.tB} N/mm² gibt rund ${fmt(Fn)} N. Das ist ${p.nu}-mal ${fmt(p.F)} N.`, b(fmt(lu))],
@@ -154,7 +154,7 @@ export const KLEBEN: SchrittMap = {
       [`a) ${eq(`m = V · ρ = ${fmt(V, 3)} dm³ · ${fmt(p.rho)} kg/dm³ = ${fmt(m, 3)} kg`)}`, mitZeilen(g(), [`m = ${fmt(V, 3)} · ${fmt(p.rho)} = ${fmt(m, 3)} kg`], R1)],
       [`b) Beim Heben muss F gleich gross sein wie das Gewicht. Masse mal g: ${eq(`${f('F_G')} = ${fmt(m, 3)} kg · 9,81 m/s² = ${f(`${fmt(F, 2)} N`)}`)}`, mitZeilen(g(`F = ${fmt(F, 2)} N`), [`F_G = ${fmt(m, 3)} · 9,81 = ${fmt(F, 2)} N`], R1)],
       [`c) Jeder mm² darf ${fmt(p.sz, 2)} N tragen. Wie viele mm² braucht es für ${fmt(F, 2)} N? ${eq(`A = ${fmt(F, 2)} N : ${fmt(p.sz, 2)} N/mm² = ${fmt(A, 0)} mm²`)}`, mitZeilen(ring(g(`F = ${fmt(F, 2)} N`), 496, 124, 24, 40), [`A = ${fmt(F, 2)} : ${fmt(p.sz, 2)} = ${fmt(A, 0)} mm²`], R1)],
-      [`Kontrolle: Ein Quadrat mit ${fmt(Math.ceil(Math.sqrt(A)))} mm Seite hat ${fmt(Math.ceil(Math.sqrt(A)) ** 2)} mm². Ein normaler Griff hat so viel Platz. Das Resultat ist also vernünftig.`, ring(g(), 160, 114, 40, 20)],
+      [`Kontrolle: Ein Quadrat mit ${fmt(Math.ceil(Math.sqrt(A)))} mm Seite hat ${fmt(Math.ceil(Math.sqrt(A)) ** 2)} mm². Ein normaler Griff hat so viel Platz. Das Resultat ist also vernünftig.`, ring(g(), 160, 124, 30, 36)],
     ]);
   },
   fg45: () => E([

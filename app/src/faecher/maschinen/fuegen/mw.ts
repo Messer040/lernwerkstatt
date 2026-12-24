@@ -112,7 +112,7 @@ export const MW_AUFGABEN: Task[] = [
     id: 'fg44', karte: 'kleben', stufe: 3, familie: 'kette', title: 'Griffe auf eine Glasscheibe kleben', src: MW + '82 (Aufgabe 3.3.8), Tabellenbuch S. 125',
     gen: erst({ a: 500, b: 400, s: 8, rho: 2.7, sz: 0.25 }, () => ({ a: pick([400, 500, 600, 800]), b: pick([300, 400, 500]), s: pick([5, 6, 8, 10]), rho: 2.7, sz: pick([0.2, 0.25, 0.3]) })),
     draw: (p) => B.glasScheibe({ a: `${p.a}`, b: `${p.b}`, s: `${p.s}`, F: 'F', kleber: 'Kleber gelb' }),
-    text: (p) => `Zwei Griffe werden mit Epoxidharzkleber auf eine Glasscheibe ${l(p.a + ' × ' + p.b + ' × ' + p.s + ' mm')} geklebt. Dichte Glas ρ = ${fmt(p.rho)} kg/dm³ (Tabellenbuch: 2,4 … 2,7 kg/dm³). Ungünstigster Fall: Die Scheibe wird an einem Griff angehoben. Die Zugspannung im Kleber darf höchstens ${fmt(p.sz, 2)} N/mm² sein. a) Masse m der Scheibe? b) Gewichtskraft ${f('F_G')} (g = 9,81 m/s²)? c) Wie viele mm² Klebefläche braucht ein Griff mindestens?`,
+    text: (p) => `Zwei Griffe werden mit Epoxidharzkleber auf eine Glasscheibe ${l(p.a + ' × ' + p.b + ' × ' + p.s + ' mm')} geklebt. Dichte Glas ρ = ${fmt(p.rho)} kg/dm³ (Tabellenbuch: 2,4 … 2,7 kg/dm³). Ungünstigster Fall: Die Scheibe liegt und wird an einem einzigen Griff angehoben. Die Kraft zieht dann senkrecht zur Klebefläche. Die Zugspannung im Kleber darf höchstens ${fmt(p.sz, 2)} N/mm² sein. a) Masse m der Scheibe? b) Gewichtskraft ${f('F_G')} (g = 9,81 m/s²)? c) Wie viele mm² Klebefläche braucht ein Griff mindestens?`,
     asks: (p) => {
       const r = scheibe(p);
       return [{ k: 'a) m', unit: 'kg', v: r.m, d: 2 }, { k: 'b) F_G', unit: 'N', v: r.F, d: 1 }, { k: 'c) A', unit: 'mm²', v: r.A, d: 0 }];

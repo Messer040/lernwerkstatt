@@ -60,13 +60,13 @@ export const LOETEN: SchrittMap = {
     ]);
   },
   fg32: (p) => {
-    const A = p.b * p.l, ta = p.F / A, k = `F = ${fmt(p.F)} N`, b: Bild = () => B.ueberlapp({ art: 'loeten', F: k, l: `${p.l}`, b: `${p.b}` });
+    const A = p.b * p.l, ta = p.F / A, k = `F = ${fmt(p.F)} N`, b: Bild = () => B.ueberlapp({ art: 'loeten', F: k, F2: 'F′', l: `${p.l}`, b: `${p.b}` });
     return E([
       [gegGes(`${f(k)}; ${l(`b = ${p.b} mm`)}; ${l(`l<sub>ü</sub> = ${p.l} mm`)}`, 'Scherspannung τ in N/mm²'), b],
       ['Die Kräfte ziehen längs zur roten Schicht. Sie wollen das obere Blech vom unteren wegschieben. Die Schicht wird also abgeschert.', hebe(b, k)],
       [`Unten siehst du die Lötfläche von oben. Sie ist ein Rechteck: ${eq(`A = ${p.b} mm · ${p.l} mm = ${fmt(A)} mm²`)}`, mitZeilen(hebe(b, `${p.l}`, `${p.b}`), [`A = b · Länge = ${fmt(A)} mm²`])],
       [`a) Spannung ist Kraft pro Fläche: ${eq(`τ = ${fmt(p.F)} N : ${fmt(A)} mm² = ${fmt(ta)} N/mm²`)}`, mitZeilen(b, [`τ = ${fmt(p.F)} N : ${fmt(A)} mm²`, `τ = ${fmt(ta)} N/mm²`], R1)],
-      [`b) Links und rechts steht zwar je ein Pfeil. Der linke hält nur dagegen, sonst fliegt das Teil davon. Man rechnet also <b>${richtig('fg32', p, 1)}</b>.`, tausche(b, [k, 'Gegenkraft F′'])],
+      [`b) Links und rechts steht zwar je ein Pfeil. Der linke hält nur dagegen, sonst fliegt das Teil davon. Man rechnet also <b>${richtig('fg32', p, 1)}</b>.`, tausche(b, ['F′', 'Gegenkraft F′'])],
       [`Kontrolle: Jeder mm² trägt ${fmt(ta)} N. Bei ${fmt(A)} mm² sind das zusammen rund ${fmt(p.F)} N. Mit 2 · F käme fälschlich ${fmt(2 * ta)} N/mm² heraus.`, b],
     ]);
   },
