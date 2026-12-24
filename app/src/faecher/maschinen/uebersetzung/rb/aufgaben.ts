@@ -4,7 +4,7 @@
 import { task, type Begriff, type ChoiceAsk, type Task } from '../../../../core/types';
 import { eq, l, v } from '../../../../core/text';
 import { fmt, mischen as gemischt, pick, rng } from '../../../../core/zahl';
-import { buch } from '../../../werkstoff/daten';
+import { erst as buch } from '../../../../core/erst';
 import * as U from '../bilder';
 import { bloecke } from '../../zahnrad/rb/bilder';
 import * as B from './bilder';
@@ -29,7 +29,7 @@ function auswahl(k: string, opts: string[], why: (string | undefined)[]): Choice
 const LISTE: Task[] = [
   task({
     id: 'u42', karte: 'einstufig', stufe: 2, familie: 'umgekehrt', src: 'Tabellenbuch Metall S. 269, Beispiel',
-    title: 'Antriebsformel: ins Schnelle übersetzt',
+    title: 'Antriebsformel: Drehzahl und Zähnezahl aus i',
     gen: buch({ i: 0.4, n1: 180, z2: 24 }, () => {
       const [z1, z2] = pick([[60, 24], [50, 20], [45, 18], [80, 32], [64, 16], [75, 30], [36, 48], [40, 50]] as [number, number][]);
       return { i: z2 / z1, n1: pick([120, 180, 240, 300, 450]), z2 };

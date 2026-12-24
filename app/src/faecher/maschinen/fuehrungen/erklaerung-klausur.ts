@@ -28,7 +28,7 @@ const ALLG: [string, Bild][] = [
   ['Reibung kostet Kraft und macht warm. Zum Festhalten gibt es eine Klemmung.', kontakt('trocken')],
   ['Beim Ruckgleiten springt der Schlitten über das Ziel hinaus. Genau stehen bleibt er so gerade nicht.', feder(2)],
   ['Der Schlitten drückt auf das Bett. Die Führung leitet diese Kraft weiter.', druck(QUER_HELL[0], [320, 16, 320, 86])],
-  ['Drückt etwas von der Seite, stützt die schräge Fläche gegenüber. Bei grosser Kraft würde er hochrutschen, darum nur kleine.', druck(QUER_HELL[1], [44, 118, 136, 118])],
+  ['Drückt etwas von der Seite, stützt die schräge Fläche auf dieser Seite. Bei grosser Kraft würde er hochrutschen, darum nur kleine.', druck(QUER_HELL[1], [44, 118, 136, 118])],
   ['Über dem Dach ist nichts, was festhält. Eine Kraft nach oben hebt den Schlitten ab.', druck(QUER[1], [320, 112, 320, 36])],
   ['Die Schraube drückt die Leiste nach, die Luft verschwindet.', rahmen(FL, [434, 128, 140, 64])],
   ['Die Seitenkraft biegt die Bolzen und wirkt auf sehr kleine Stellen.', druck(QUER[3], [36, 160, 136, 160])],

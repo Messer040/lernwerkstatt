@@ -5,7 +5,7 @@ import { eq, l, m, v } from '../../../core/text';
 import { fmt, pick, rng } from '../../../core/zahl';
 import * as B from './bilder';
 import { kupplung } from '../getriebearten/schaltgetriebe';
-import { buch } from '../../werkstoff/daten';
+import { erst as buch } from '../../../core/erst';
 import { getriebe } from '../getriebearten/bilder';
 import { mischen as gemischt } from '../../../core/zahl';
 
