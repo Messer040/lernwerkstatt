@@ -145,22 +145,22 @@ export const PASSFEDER: SchrittMap = {
   },
   wn17: (p: { d1: number; fed: string; v: number; Mt: number }) => {
     const x = feder(p.d1), F = fu(p.Mt, p.d1), ht = htrNabe(x.h, x.t1), pz = pzul(RE[p.fed], p.v), lt = F / (ht * pz), lg = lt + x.b, lw = nennlaenge(lg, x), pk = pvorh(F, ht, lw - x.b), dm = `${fmt(p.d1 / 1000, 3)} m`;
-    const pt = genau(pz, (q) => F / (ht * q), 1, 1), Ft = genau(F, (q) => q / (ht * pz), 1);
+    const z = lt < 10 ? 2 : 1, pt = genau(pz, (q) => F / (ht * q), z, 1), Ft = genau(F, (q) => q / (ht * pz), z), ls = fmt(lt, z), lm = fmt(Math.round(lt * 10 ** z) / 10 ** z + x.b, z);
     return E([
       [gegGes(`${l(`d_1 = ${p.d1} mm`)}, ${m(`M_t = ${p.Mt} N·m`)}, Form A aus ${kurz(p.fed)} (R_e = ${RE[p.fed]} N/mm²), v = ${fmt(p.v)}`, 'a) tragende Länge l_tr, b) Nennlänge l'), X.roh('wn17', p)],
       ['Denke rückwärts: Kraft und erlaubter Druck stehen fest. Die Höhe gibt die Tabelle vor. Nur die Länge ist noch frei.', X.druck({ l: 'l_tr = ?', h: 'h_tr', F: 'F_u' })],
       [`Die Kraft an der Fuge: ${eq(`F_u = ${p.Mt} N·m · 2 : ${dm} = ${f(N(F))}`)}.`, erg(X.hebel({ M: `M_t = ${p.Mt} N·m`, r: 'd_1 : 2', F: 'F_u = ?', feder: true }), `F_u = ${p.Mt} N·m · 2 : ${dm} = ${N(F)}`)],
       [`Die Höhe: Zu ${p.d1} mm gehört die Feder ${x.b} × ${x.h} mit t_1 = ${fmt(x.t1)} mm. ${eq(`h_tr = ${x.h} − ${fmt(x.t1)} = ${l(`${fmt(ht)} mm`)}`)}.`, X.nut({ h: `h = ${x.h}`, t1: `t_1 = ${fmt(x.t1)}`, htr: `h_tr = ${fmt(ht)}`, nabe: true })],
       [`Erlaubt sind ${eq(`p_zul = ${RE[p.fed]} : ${fmt(p.v)} = ${P(pz)}`)}. Setze p = p_zul und stelle um: ${eq('l_tr = F_u : (h_tr · p_zul)')}.`, mitZeilen(X.druck({ l: 'l_tr = ?', h: `${fmt(ht)} mm`, F: `${Ft} N` }), ['p_zul = F_u : (h_tr · l_tr)', 'l_tr = F_u : (h_tr · p_zul)'])],
-      [`a) ${eq(`l_tr = ${Ft} N : (${fmt(ht)} mm · ${pt} N/mm²) = ${l(`${fmt(lt, 1)} mm`)}`)}. N und mm² kürzen sich, es bleiben mm.`, erg(X.druck({ l: `l_tr = ${fmt(lt, 1)} mm`, h: `${fmt(ht)} mm`, F: `${Ft} N` }), `l_tr = ${Ft} : (${fmt(ht)} · ${pt}) = ${fmt(lt, 1)} mm`)],
-      [`b) Die runden Enden kommen dazu: ${eq(`l = ${fmt(lt, 1)} + ${x.b} = ${fmt(Math.round(lt * 10) / 10 + x.b, 1)} mm`)}. Wer das vergisst, bekommt eine zu kurze Feder.`, X.oben({ form: 'A', ltr: `${fmt(lt, 1)}`, l: `mindestens ${fmt(Math.round(lt * 10) / 10 + x.b, 1)}`, b: `b = ${x.b}`, enden: true })],
+      [`a) ${eq(`l_tr = ${Ft} N : (${fmt(ht)} mm · ${pt} N/mm²) = ${l(`${ls} mm`)}`)}. N und mm² kürzen sich, es bleiben mm.`, erg(X.druck({ l: `l_tr = ${ls} mm`, h: `${fmt(ht)} mm`, F: `${Ft} N` }), `l_tr = ${Ft} : (${fmt(ht)} · ${pt}) = ${ls} mm`)],
+      [`b) Die runden Enden kommen dazu: ${eq(`l = ${ls} + ${x.b} = ${lm} mm`)}. Wer das vergisst, bekommt eine zu kurze Feder.`, X.oben({ form: 'A', ltr: ls, l: `mindestens ${lm}`, b: `b = ${x.b}`, enden: true })],
       [`Runde immer <b>auf</b> bis zur nächsten Nennlänge: ${l(`l = ${lw} mm`)}. ${lg < x.lMin ? `Kürzer gibt es diese Feder nicht.` : 'Abrunden würde die Fläche zu klein machen.'}`, nennTab(lw, x)],
       [`Kontrolle mit ${lw} mm: ${eq(`p = ${N(F)} : (${fmt(ht)} · ${lw - x.b}) ≈ ${P(pk)}`)}. Das ist weniger als ${P(pz)}. Gut.`, X.balken('Kontrolle', [{ t: 'p_vorh mit gewählter Länge', v: pk, w: P(pk) }, { t: 'p_zul', v: pz, w: P(pz), f: 'M' }], pz)],
     ]);
   },
   wn18: (p: { FN: number; mu: number; D: number; d1: number }) => {
     const x = feder(p.d1), FR = p.mu * p.FN, M = (FR * p.D) / 2000, F = fu(M, p.d1), pz = pzul(295, 1.5), A = F / pz, ht = htrNabe(x.h, x.t1), lt = A / ht, lg = lt + x.b, lw = nennlaenge(lg, x);
-    const Mt = genau(M, (q) => (2000 * q) / p.d1, 0, 2), Ft = genau(F, (q) => q / pz, 1), At = genau(A, (q) => q / ht, 1, 1), l1 = Math.round(lt * 10) / 10, dm = fmt(p.d1 / 1000, 3);
+    const Mt = genau(M, (q) => (2000 * q) / p.d1, 0, 2), Ft = genau(F, (q) => q / pz, A < 10 ? 2 : 1), At = genau(A, (q) => q / ht, 1, A < 10 ? 2 : 1), l1 = Math.round(lt * 10) / 10, dm = fmt(p.d1 / 1000, 3);
     return E([
       [gegGes(`${f(`F_N = ${N(p.FN)}`)}, μ = ${fmt(p.mu, 2)}, Reibdurchmesser ${l(`${p.D} mm`)}, ${l(`d_1 = ${p.d1} mm`)}, E295, v = 1,5`, 'F_R, M_R, F_u, A_erf und die Länge l'), X.roh('wn18', p)],
       ['Verfolge den Weg der Kraft: Der Belag reibt aussen. Das gibt ein Moment. Dasselbe Moment muss innen durch die Passfeder.', X.hebel({ M: 'M_R ist gleich', r: `${p.d1} mm : 2`, F: 'F_u gross', r2: `${p.D} mm : 2`, F2: 'F_R klein', feder: true })],

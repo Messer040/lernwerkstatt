@@ -49,7 +49,7 @@ export const KLAUSUREN: SchrittMap = {
     ]);
   },
   wn49: (p: { zeilen: number[]; d: number; dW: number; M: number }) => {
-    const F = stiftKraft(p.M, p.dW), Fm = SPANNSTIFT_F[p.d], v = (Fm * 1000) / F, L = Math.ceil((p.dW + 10) / 5) * 5, b = X.roh('wn49', p), r = p.zeilen.indexOf(p.d), kt = genau(F / 1000, (q) => Fm / q, 1, 2);
+    const F = stiftKraft(p.M, p.dW), Fm = SPANNSTIFT_F[p.d], v = (Fm * 1000) / F, L = Math.ceil((p.dW + 10) / 5) * 5, b = X.roh('wn49', p), r = p.zeilen.indexOf(p.d), kt = genau(F / 1000, (q) => Fm / q, 2, 2);
     return E([
       [gegGes(`Spannstift ${l(`d = ${p.d} mm`)}, Länge ${l(`${L} mm`)}, Welle ${l(`⌀${fmt(p.dW)} mm`)}, ${m(`M = ${p.M} Nm`)}`, 'a) Bezeichnung, b) «420 bis 560 HV», c) Kraft F, d) Sicherheit ν'), b],
       [`a) Reihenfolge wie bei allen Normteilen: Name, Norm, Durchmesser × Länge, Werkstoff. Also <b>${X.richtig('wn49', p, 0)}</b>. Die kleinere Zahl ist hier der Durchmesser.`, X.tab(['Teil', 'Bedeutung'], [['ISO 8752', 'Spannstift, schwer'], [String(p.d), 'Durchmesser d'], [`×${L}`, 'Länge l'], ['St', 'Stahl']], [[2], [3]])],
@@ -57,7 +57,7 @@ export const KLAUSUREN: SchrittMap = {
       ['Jetzt die Kraft. Der Stift wird dort abgeschert, wo die Welle in der Nabe steckt. Das ist am Umfang der Welle, oben und unten.', X.ring(b, [155, 124, 30, 20], [155, 216, 30, 20])],
       [`c) Hebelarm ist ${l(`${fmt(p.dW)} mm : 2`)}. ${eq(`F = 2 · ${fmt(p.M * 1000)} Nmm : ${fmt(p.dW)} mm = ${f(N(F))}`)} = <b>${kt} kN</b>.`, erg(X.hebel({ M: `M = ${p.M} Nm`, r: `${fmt(p.dW)} mm : 2`, F: 'F = ?' }), `F = 2 · ${fmt(p.M * 1000)} : ${fmt(p.dW)} = ${N(F)}`)],
       [`Die Tabelle sagt, was der Stift aushält: Zeile d = ${p.d}: ${f(`F_min = ${fmt(Fm, 2)} kN`)}. «Zweischnittig» heisst: Beide Flächen sind schon dabei. Nicht verdoppeln!`, X.feld(b, [350, 52 + 36 * (r + 1), 270, 36])],
-      [`d) ${eq(`ν = ${fmt(Fm, 2)} kN : ${kt} kN = <b>${fmt(v, 1)}</b>`)}`, erg(X.balken('Kraft am Stift', [{ t: 'F vorhanden', v: F / 1000, w: `${kt} kN` }, { t: 'F_min laut Tabelle', v: Fm, w: `${fmt(Fm, 2)} kN`, f: 'M' }]), `ν = ${fmt(Fm, 2)} : ${kt} = ${fmt(v, 1)}`)],
+      [`d) ${eq(`ν = ${fmt(Fm, 2)} kN : ${kt} kN = <b>${fmt(v, 2)}</b>`)}`, erg(X.balken('Kraft am Stift', [{ t: 'F vorhanden', v: F / 1000, w: `${kt} kN` }, { t: 'F_min laut Tabelle', v: Fm, w: `${fmt(Fm, 2)} kN`, f: 'M' }]), `ν = ${fmt(Fm, 2)} : ${kt} = ${fmt(v, 2)}`)],
       [`Kontrolle: Welches Moment würde ihn abscheren? ${eq(`${fmt(Fm, 2)} kN · ${fmt(p.dW)} mm : 2 ≈ ${fmt((Fm * p.dW) / 2, 0)} Nm`)}. Das ist etwa ${fmt(v, 1)}-mal so viel wie ${p.M} Nm. Stimmt.`, X.balken('Drehmoment', [{ t: 'im Betrieb', v: p.M, w: `${p.M} Nm` }, { t: 'beim Abscheren', v: (Fm * p.dW) / 2, w: `${fmt((Fm * p.dW) / 2, 0)} Nm`, f: 'M' }])],
     ]);
   },
