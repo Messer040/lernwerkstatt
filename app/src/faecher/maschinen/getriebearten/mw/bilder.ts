@@ -38,9 +38,9 @@ export function planDrei(nA: number, st: [Paare, Paare]): S {
   const s = blatt(466, 'Getriebeplan mit drei Wellen');
   const A = 112, Y = [135, 247, 359], b = 15;
   const X = [[185, 221, 251, 287], [345, 381, 411, 447]]; // fest, Block, Block, fest
-  gehaeuse(s, 140, 18, 495, 452);
-  welleBalken(s, 70, 509, Y[0]); welleBalken(s, 126, 509, Y[1]); welleBalken(s, 126, 560, Y[2]);
-  Y.forEach((y, i) => { lagerX(s, 140, y); lagerX(s, 495, y); t(s, 112, y + 32, ROEM[i], { 'text-anchor': 'middle', 'font-weight': 600 }); });
+  gehaeuse(s, 149, 18, 495, 452);
+  welleBalken(s, 70, 509, Y[0]); welleBalken(s, 135, 509, Y[1]); welleBalken(s, 135, 560, Y[2]);
+  Y.forEach((y, i) => { lagerX(s, 149, y); lagerX(s, 495, y); t(s, 120, y + 32, ROEM[i], { 'text-anchor': 'middle', 'font-weight': 600 }); });
   let nr = 1;
   st.forEach((paare, k) => {
     const [x1, x2, x3, x4] = X[k], [p, q] = paare;
@@ -98,8 +98,8 @@ export function drehzahlbild(nA: number, st: Paare[], o: { werte?: boolean } = {
 /** Getriebeplan ohne Zähnezahlen: pro Stufe 1 bis 3 Radpaare, Räderblock verschiebbar. */
 export function planBloecke(stufen: number[]): S {
   const n = stufen.length, a = Math.min(100, 330 / n), b = 9, g = 21;
-  const s = blatt(Math.round(a * n + 94 + 0.66 * a + 30), 'Getriebeplan mit Schieberadblöcken');
-  const Y = (i: number) => 94 + a * i;
+  const s = blatt(Math.round(a * n + 104 + 0.66 * a + 30), 'Getriebeplan mit Schieberadblöcken');
+  const Y = (i: number) => 104 + a * i;
   const F: Record<number, number[]> = { 1: [0.42], 2: [0.38, 0.6], 3: [0.34, 0.62, 0.48] };
   const weite = (k: number) => (k === 3 ? 126 : k === 2 ? 42 : 0);
   const breit = stufen.reduce((x, k) => x + weite(k) + 2 * b, 0) + 38 * (n - 1);
