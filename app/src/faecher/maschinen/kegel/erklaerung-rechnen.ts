@@ -168,7 +168,7 @@ export const RECHNEN: SchrittMap = {
     [`${eq(`${p.D} mm − ${fmt(p.dd / 2)} mm = <b>${fmt(mi)} mm</b>`)}`, mitZeilen(teile(2, 'halbe Länge', `−${fmt(p.dd / 2)} mm`, 1), [`${p.D} mm − ${fmt(p.dd / 2)} mm`, `Mitte: ${fmt(mi)} mm`], R1)],
     [`Kontrolle: Der Wert in der Mitte liegt genau zwischen D und d: ${eq(`(${p.D} + ${d}) : 2 = ${fmt(mi)}`)}. Nur d zu halbieren wäre falsch.`, urteil(tausche(b, ['d = ?', `d = ${d}`]), 470, 60, true)],
   ]); },
-  kgk8: (p) => { const h = einstellwinkel(1 / p.x), hs = fmt(h, 3), dd = p.L / p.x, b: Bild = () => B.kegel({ innen: true, D: 'D = ?', d: `d = ${p.d}`, L: `L = ${p.L}` }), t = Math.tan((+h.toFixed(3) * Math.PI) / 180); return E([
+  kgk8: (p) => { const h = +einstellwinkel(1 / p.x).toFixed(3), hs = fmt(h, 3), dd = p.L / p.x, b: Bild = () => B.kegel({ innen: true, D: 'D = ?', d: `d = ${p.d}`, L: `L = ${p.L}` }), t = +Math.tan((h * Math.PI) / 180).toFixed(5); return E([
     [gegGes(`${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}, α/2 = ${hs}°`, `α, C = 1 : x und ${l('D')}`), b],
     [`a) Der gegebene Winkel reicht von der Achse zur Wand. Beide Seiten zusammen: ${eq(`α = 2 · ${hs}° = <b>${fmt(2 * h, 3)}°</b>`)}`, mitZeilen(winkel({ teil: 'beide' }), [`α = 2 · ${hs}°`, `α = ${fmt(2 * h, 3)}°`], R1)],
     [`b) Rückwärts rechnen: tan statt tan⁻¹, und mit dem halben Winkel. ${eq(`tan ${hs}° = ${fmt(t, 5)}`)}`, mitZeilen(tanDreieck(fmt(t, 5), '1', `${hs}°`), [`tan ${hs}° = ${fmt(t, 5)}`])],

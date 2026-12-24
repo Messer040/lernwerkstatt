@@ -48,8 +48,8 @@ const PROFIL: Record<MW.Profil, [string, string, string, string]> = {
 // ---------- w32: Spindeln ----------
 const SP: [string, string, string, [number, number, number, number]][] = [
   ['Hauptspindel', 'trägt das Spannfutter und dreht das Werkstück (Schnittbewegung)', 'Teil 1 sitzt oben im Spindelstock. Rechts daran ist das Futter befestigt.', [112, 62, 106, 86]],
-  ['Leitspindel', 'hat ein Gewinde und bewegt den Schlitten beim Gewindeschneiden', 'Teil 2 zeigt viele schräge Striche. Das ist ein Gewinde. Es läuft durch den Schlitten.', [166, 236, 448, 24]],
-  ['Zugspindel', 'hat eine Nut und treibt den Längs- und Planvorschub an', 'Teil 3 ist glatt. Der Strich in der Mitte ist eine lange Nut. Ein Gewinde fehlt.', [166, 264, 448, 24]],
+  ['Leitspindel', 'hat ein Gewinde und bewegt den Schlitten beim Gewindeschneiden', 'Teil 2 zeigt viele schräge Striche. Das ist ein Gewinde. Es läuft durch den Schlitten.', [166, 244, 448, 24]],
+  ['Zugspindel', 'hat eine Nut und treibt den Längs- und Planvorschub an', 'Teil 3 ist glatt. Der Strich in der Mitte ist eine lange Nut. Ein Gewinde fehlt.', [166, 272, 448, 24]],
 ];
 const dreieck = (p: { a: number; h1: number; h2: number }, zeig: 1 | 2 | 0, L1?: string, L2?: string): Bild => {
   const b: Bild = () => B.gelenkwelleHub({ a: `a = ${p.a}`, h1: `h₁ = ${p.h1}`, h2: `h₂ = ${p.h2}`, L1, L2 });
@@ -59,14 +59,14 @@ const dreieck = (p: { a: number; h1: number; h2: number }, zeig: 1 | 2 | 0, L1?:
 };
 
 export const ARTEN: SchrittMap = {
-  w12: (p) => { const { D, d } = p, { Wv, Wh, mw, ww } = hohl(D, d), q: Bild = () => B.querschnitte({ D: `D = ${D}`, d: `d = ${d}` }), f0 = (x: number) => fmt(x, 0); return E([
+  w12: (p) => { const { D, d } = p, { Wv, Wh, mw, ww } = hohl(D, d), q: Bild = () => B.querschnitte({ D: `D = ${D}`, d: `d = ${d}` }), f0 = (x: number) => fmt(x, 0), halb = d * 2 === D; return E([
     [gegGes(`${l(`D = ${D} mm`)}, ${l(`d = ${d} mm`)}`, 'W voll, W hohl, Masse weniger in %, W weniger in %'), q],
     ['W sagt, wie gut ein Querschnitt gegen Biegen hält. Werkstoff weit aussen zählt viel, in der Mitte fast nichts. Darum steht D hoch drei in der Formel.', biegung({ zonen: true })],
     [`a) Vollwelle: ${eq(`W = π · (${D} mm)³ : 32 = <b>${f0(Wv)} mm³</b>`)}`, mitZeilen(kreisGelb(q, 170, 80), [`W = π · (${D} mm)³ : 32`, `W = ${f0(Wv)} mm³`], R1)],
     [`b) Hohlwelle: ${eq(`W = π · (${D}⁴ − ${d}⁴) mm⁴ : (32 · ${D} mm) = <b>${f0(Wh)} mm³</b>`)}`, mitZeilen(kreisGelb(q, 450, 80), [`W = π · (${D}⁴ − ${d}⁴) mm⁴ : (32 · ${D} mm)`, `W = ${f0(Wh)} mm³`], R1)],
     [`c) Die Bohrung nimmt den Kreis mit d weg. Flächen gehen mit dem Quadrat: ${eq(`${d}² : ${D}² · 100 % = <b>${fmt(mw, 1)} %</b>`)} weniger Masse.`, mitZeilen(kreisGelb(q, 450, 44), [`${d}² : ${D}² · 100 %`, `= ${fmt(mw, 1)} %`], R1)],
-    [`d) ${eq(`(${f0(Wv)} − ${f0(Wh)}) : ${f0(Wv)} · 100 % = <b>${fmt(ww, 1)} %</b>`)} weniger W.`, mitZeilen(q, [`(${f0(Wv)} − ${f0(Wh)}) : ${f0(Wv)} · 100 %`, `= ${fmt(ww, 1)} %`], R1)],
-    [`Kontrolle: Bei W zählt der Durchmesser hoch 4. Also muss (d : D)⁴ dasselbe geben: ${fmt(d / D, 2)}⁴ = ${fmt((d / D) ** 4, 4)}, das sind rund ${fmt(ww, 1)} %.`, mitZeilen(q, [`(${d} : ${D})⁴ = ${fmt((d / D) ** 4, 4)}`])],
+    [`d) ${eq(`(${f0(Wv)} − ${f0(Wh)}) : ${f0(Wv)} · 100 % = ${halb ? '6,25 % ≈ ' : ''}<b>${fmt(ww, 1)} %</b>`)} weniger W.`, mitZeilen(q, [`(${f0(Wv)} − ${f0(Wh)}) : ${f0(Wv)} · 100 %`, `= ${fmt(ww, 1)} %`], R1)],
+    [`Kontrolle: Bei W zählt der Durchmesser hoch 4. Also muss (d : D)⁴ dasselbe geben: ${fmt(d / D, 2)}⁴ = ${fmt((d / D) ** 4, 4)}, also ${fmt((d / D) ** 4 * 100, 2)} %. Das passt zu d).`, mitZeilen(q, [`(${d} : ${D})⁴ = ${fmt((d / D) ** 4, 4)}`])],
     [`Vergleich: ${fmt(mw, 0)} % leichter, aber nur ${fmt(ww, 0)} % weniger fest. Das ist der Sinn der Hohlwelle.`, bleibt(100 - mw, 100 - ww, `noch ${fmt(100 - mw, 1)} %`, `noch ${fmt(100 - ww, 1)} %`)],
   ]); },
   w13: () => { const q: Bild = () => B.querschnitte({ D: 'D', d: 'd' }); return E([
@@ -93,9 +93,9 @@ export const ARTEN: SchrittMap = {
   ]); },
   w16: () => { const b: Bild = () => B.kurbelwelle(); return E([
     ['Die lange Strichpunktlinie ist die Drehachse der Kurbelwelle. Schau bei jedem Teil: Liegt es auf dieser Linie oder daneben?', strich(b, [15, 140, 625, 140])],
-    ['Teil 1 liegt auf der Drehachse. Damit läuft die Welle im Gehäuse. Es ist der <b>Kurbelwellenzapfen</b>.', nr(feld(b, [26, 120, 138, 40]), 1)],
-    ['Teil 3 liegt neben der Drehachse. Beim Drehen kreist es. Hier greift das Pleuel an. Es ist der <b>Kurbelzapfen</b>.', nr(feld(b, [178, 54, 128, 40]), 3)],
-    ['Teil 2 steht quer und verbindet die zwei Zapfen. Es ist die <b>Wange</b>.', nr(feld(b, [154, 54, 34, 122]), 2)],
+    ['Teil 1 liegt auf der Drehachse. Damit läuft die Welle im Gehäuse. Es ist der <b>Kurbelwellenzapfen</b>.', nr(feld(b, [18, 120, 112, 40]), 1)],
+    ['Teil 3 liegt neben der Drehachse. Beim Drehen kreist es. Hier greift das Pleuel an. Es ist der <b>Kurbelzapfen</b>.', nr(feld(b, [142, 54, 110, 40]), 3)],
+    ['Teil 2 steht quer und verbindet die zwei Zapfen. Es ist die <b>Wange</b>.', nr(feld(b, [118, 54, 34, 122]), 2)],
     ['Merke den Unterschied der Namen: Der Kurbel<b>wellen</b>zapfen gehört zur Drehachse der Welle. Der Kurbelzapfen gehört zum Pleuel.', kurbeltrieb({ hub: true, dreh: true, zapfen: true })],
   ]); },
   w27: (p) => { const a = p.a as MW.Profil, T = PROFIL[a], b: Bild = () => MW.profil(a); return E([
@@ -116,12 +116,12 @@ export const ARTEN: SchrittMap = {
   w31: (p) => { const n1 = p.n / 60, M = (p.P * 1000) / (2 * Math.PI * n1), W = (Math.PI * p.d ** 3) / 16, t = (M * 1000) / W, ok = t <= p.zul, b: Bild = () => torsionsWelle(`${p.d}`); return E([
     [gegGes(`${v(`P = ${fmt(p.P)} kW`)}, ${v(`n = ${p.n} /min`)}, ${l(`d = ${p.d} mm`)}, τ_t zul = ${p.zul} N/mm²`, `${m('M_t')}, W_p, τ_t und ob die Welle hält`), b],
     [`Weg: Aus Leistung und Drehzahl folgt das ${m('Drehmoment')}. Es verdreht die Welle. W_p sagt, wie gut der runde Querschnitt gegen Verdrehen hält.`, torsion()],
-    [`Einheiten: ${v(`P = ${fmt(p.P * 1000, 0)} W`)} und ${v(`n = ${p.n} : 60 = ${fmt(n1, 2)} /s`)}.`, mitZeilen(b, [`P = ${fmt(p.P * 1000, 0)} W`, `n = ${p.n} : 60 = ${fmt(n1, 2)} /s`])],
-    [`a) ${eq(`${m('M_t')} = ${fmt(p.P * 1000, 0)} W : (2 · π · ${fmt(n1, 2)} /s) = <b>${fmt(M)} N·m</b>`)}`, mitZeilen(tausche(b, ['M_t', `M_t = ${fmt(M)} N·m`]), [`M_t = ${fmt(p.P * 1000, 0)} W : (2 · π · ${fmt(n1, 2)} /s)`, `M_t = ${fmt(M)} N·m`], R1)],
+    [`Einheiten: ${v(`P = ${fmt(p.P * 1000, 0)} W`)} und ${v(`n = ${p.n} : 60 = ${fmt(n1, 2)} /s`)}. Rechne mit ${p.n} : 60 weiter, nicht mit der gerundeten Zahl.`, mitZeilen(b, [`P = ${fmt(p.P * 1000, 0)} W`, `n = ${p.n} : 60 = ${fmt(n1, 2)} /s`])],
+    [`a) ${eq(`${m('M_t')} = ${fmt(p.P * 1000, 0)} W : (2 · π · ${p.n} : 60 s) = <b>${fmt(M)} N·m</b>`)}`, mitZeilen(tausche(b, ['M_t', `M_t = ${fmt(M)} N·m`]), [`M_t = ${fmt(p.P * 1000, 0)} W : (2 · π · ${p.n} : 60 s)`, `M_t = ${fmt(M)} N·m`], R1)],
     [`b) ${eq(`W_p = π · d³ : 16 = π · (${p.d} mm)³ : 16 = <b>${fmt(W, 0)} mm³</b>`)}`, mitZeilen(hebe(b, `⌀${p.d}`), [`W_p = π · (${p.d} mm)³ : 16`, `W_p = ${fmt(W, 0)} mm³`], R1)],
-    [`c) Das Moment muss in N·mm stehen: mal 1000. ${eq(`τ_t = ${fmt(M * 1000, 0)} N·mm : ${fmt(W, 0)} mm³ = <b>${fmt(t)} N/mm²</b>`)}`, mitZeilen(tauVoll(), [`τ_t = ${fmt(M * 1000, 0)} N·mm : ${fmt(W, 0)} mm³`, `τ_t = ${fmt(t)} N/mm²`], R1)],
+    [`c) Das Moment muss in N·mm stehen: mal 1000. ${eq(`τ_t = ${fmt(M * 1000, 0)} N·mm : ${fmt(W, 1)} mm³ = <b>${fmt(t)} N/mm²</b>`)}`, mitZeilen(tauVoll(), [`τ_t = ${fmt(M * 1000, 0)} N·mm : ${fmt(W, 1)} mm³`, `τ_t = ${fmt(t)} N/mm²`], R1)],
     [`d) Vergleiche: ${fmt(t)} N/mm² ist ${ok ? 'kleiner' : 'grösser'} als ${p.zul} N/mm². Die Welle <b>${ok ? 'hält, τ_t ist kleiner als τ_t zul' : 'hält nicht, τ_t ist zu gross'}</b>.`, urteil(mitZeilen(b, [`${fmt(t)} N/mm² ${ok ? '<' : '>'} ${p.zul} N/mm²`]), 600, 30, ok)],
-    [`Kontrolle mit der Faustformel ${eq('M = 9550 · P : n')} (P in kW, n in /min): 9550 · ${fmt(p.P)} : ${p.n} = ${fmt((9550 * p.P) / p.n)} N·m.${ok ? '' : ' Das Moment stimmt also. Es braucht einen grösseren Durchmesser.'}`, mitZeilen(b, [`9550 · ${fmt(p.P)} : ${p.n} = ${fmt((9550 * p.P) / p.n)} N·m`])],
+    [`Kontrolle mit der Faustformel ${eq('M = 9550 · P : n')} (P in kW, n in /min): 9550 · ${fmt(p.P)} : ${p.n} ≈ ${fmt((9550 * p.P) / p.n)} N·m.${ok ? '' : ' Das Moment stimmt also. Es braucht einen grösseren Durchmesser.'}`, mitZeilen(b, [`9550 · ${fmt(p.P)} : ${p.n} ≈ ${fmt((9550 * p.P) / p.n)} N·m`])],
   ]); },
   w32: (p) => { const i = p.i as number, T = SP[i], b: Bild = () => drehmaschine(), f = nr(feld(b, T[3]), i + 1), and = i === 0 ? 1 : i === 1 ? 2 : 1; return E([
     [`Suche Teil ${i + 1}. Schau, wo es sitzt und ob es ein Gewinde oder eine Nut hat.`, nr(b, i + 1)],

@@ -108,7 +108,7 @@ export const laschen = (n: 0 | 1 | 2 | 3): Bild => bild(262, 'Bolzen durch zwei 
 /** Kraft-Zeit-Bild mit Hilfslinien. zeig: 'null' = Nulllinie, 'max' = Höchstwert, 'beide' = Plus- und Minusseite. */
 export const verlauf = (fall: 1 | 2 | 3, zeig?: 'null' | 'max' | 'beide'): Bild => {
   let b: Bild = () => B.lastfall(fall);
-  if (zeig === 'null') b = dazuWort(strich(b, [60, 120, 580, 120]), [330, 152, 'Nulllinie', { fill: '#8a6d00' }]);
+  if (zeig === 'null') b = dazuWort(strich(b, [60, 120, 580, 120]), [330, 152, 'Nulllinie', { fill: '#8a6d00', stroke: '#fff', 'stroke-width': 7, 'paint-order': 'stroke' }]);
   if (zeig === 'max') b = dazu(b, (s) => { line(s, 60, 50, 580, 50, { stroke: C.F, 'stroke-dasharray': '7 5' }); mitte(s, 330, 38, 'Höchstwert', { fill: C.F }); });
   if (zeig === 'beide') b = dazu(b, (s) => { for (const y of [50, 190]) line(s, 60, y, 580, y, { stroke: C.F, 'stroke-dasharray': '7 5' }); mitte(s, 598, 57, '+F', { fill: C.F }); mitte(s, 598, 197, '−F', { fill: C.F }); });
   return b;
