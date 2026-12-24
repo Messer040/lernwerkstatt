@@ -1,5 +1,6 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 
 export const gluehenHaerten: Kapitel = {
@@ -24,5 +25,5 @@ export const gluehenHaerten: Kapitel = {
     { id: 'abschrecken', title: 'Abschrecken und Härteverzug', ziel: 'Du wählst das Abschreckmittel und erklärst, wie Härteverzug und Härterisse entstehen.', hilfreich: ['haerten'] },
   ],
   erkl: ERKL['haerten'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

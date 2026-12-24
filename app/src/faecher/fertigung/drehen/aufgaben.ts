@@ -128,7 +128,7 @@ export const AUFGABEN: Task[] = [
     loesung: (p) => {
       const G = RB_VC[p.g], vc = G[p.art], F = RB_F[p.art], AP = RB_AP[p.art], k = 1 - p.proz / 100;
       return p.proz
-        ? [eq(`Wert = Höchstwert · (100 % − ${p.proz} %)`), eq(`v_c = ${vc[2]} m/min · ${fmt(k)} = ${fmt(vc[2] * k)} m/min`), eq(`f = ${fmt(F[1])} mm · ${fmt(k)} = ${fmt(F[1] * k, 3)} mm`), eq(`a_p = ${fmt(AP[1])} mm · ${fmt(k)} = ${fmt(AP[1] * k, 2)} mm`)]
+        ? [`Formel ohne Zahlen: ${eq('Wert = Höchstwert · (100 % − p) : 100 %')} (p = Abzug in Prozent)`, eq(`(100 % − ${p.proz} %) : 100 % = ${fmt(k)}`), eq(`v_c = ${vc[2]} m/min · ${fmt(k)} = ${fmt(vc[2] * k)} m/min`), eq(`f = ${fmt(F[1])} mm · ${fmt(k)} = ${fmt(F[1] * k, 3)} mm`), eq(`a_p = ${fmt(AP[1])} mm · ${fmt(k)} = ${fmt(AP[1] * k, 2)} mm`)]
         : [eq('Mittelwert = (kleinster + grösster Wert) : 2'), eq(`v_c = (${vc[0]} + ${vc[2]}) : 2 = ${fmt((vc[0] + vc[2]) / 2)} m/min`), eq(`f = (${fmt(F[0])} + ${fmt(F[1])}) : 2 = ${fmt((F[0] + F[1]) / 2, 3)} mm`), `${eq(`a_p = ${fmt(AP[1])} mm`)} (Höchstwert)`];
     },
   }),

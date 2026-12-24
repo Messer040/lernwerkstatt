@@ -108,12 +108,12 @@ export function zahnriemen(p: { z1: number; z2: number; M1: number }, o: { M2?: 
   zahnrad(s, c1, cy, r1, p.z1, { h: 5, fill: '#cfe0f3', zahnAn: 0 });
   zahnrad(s, c2, cy, r2, p.z2, { h: 5, lueckeAn: Math.PI });
   scheibe(s, px, py, pr, { fill: grau });
-  txt(s, px, py + pr + 18, 'Spannrolle (drückt von aussen)', { 'font-size': 15, 'text-anchor': 'middle' });
+  txt(s, px - 60, py + pr + 18, 'Spannrolle (drückt von aussen)', { 'font-size': 15, 'text-anchor': 'middle' });
   moment(s, c1, cy, 20, true);
   moment(s, c2, cy, 40, true);
   txt(s, c1, cy - r1 - 12, `z_1 = ${p.z1}`, { 'text-anchor': 'middle' });
-  txt(s, c2, cy - r2 - 14, `z_2 = ${p.z2}`, { 'text-anchor': 'middle' });
-  gl(s, c1 - r1 - 12, cy + 5, `M_1 = ${p.M1} N·m`, { 'text-anchor': 'end' });
+  txt(s, c2, Math.max(cy - r2 - 14, 18), `z_2 = ${p.z2}`, { 'text-anchor': 'middle' });
+  gl(s, 12, cy + r1 + 28, `M_1 = ${p.M1} N·m`); // unter der Scheibe: links daneben reicht der Platz bei grosser Scheibe nicht
   gl(s, c2 + r2 + 8, cy + 6, o.M2 ?? 'M_2 = ?');
   return gross(s, 16); // am Handy sonst unter 9 px
 }

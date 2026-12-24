@@ -2,6 +2,7 @@
 // Farben: Längen blau, Kräfte magenta, Momente grün, Scherflächen orange (wie Werkstoff «Festigkeit»).
 // Welle stahlblau, Nabe im Schnitt schraffiert, Passfeder, Keil und Stift gelb (Normteil).
 // Darstellung der Passfederverbindung nach Rechenbuch Metall S. 181 (Bild 1 und 2) und Tabellenbuch S. 233/253.
+// Im Querschnitt sind Welle, Passfeder und Nabe geschnitten und alle schraffiert (Tabellenbuch S. 253, Normen-Auszug S. 277, Fig. 277/3).
 import { C, LB, blatt, el, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
 
 type S = SVGSVGElement;
@@ -19,6 +20,14 @@ const n1 = (v: number) => v.toFixed(1);
 /** Kreisring als Pfad (für die geschnittene Nabe). */
 const ring = (cx: number, cy: number, ra: number, ri: number) =>
   `M${cx - ra},${cy} a${ra},${ra} 0 1,0 ${2 * ra},0 a${ra},${ra} 0 1,0 ${-2 * ra},0 Z M${cx - ri},${cy} a${ri},${ri} 0 1,0 ${2 * ri},0 a${ri},${ri} 0 1,0 ${-2 * ri},0 Z`;
+
+/** Schraffur für ein weiteres geschnittenes Teil: Grundfarbe, Winkel und Abstand anders als beim Nachbarteil. */
+function schraffur(s: S, name: string, grund: string, strich: string, winkel: number, abstand: number) {
+  s.querySelector('defs')!.append(el('pattern', { id: `${s.getAttribute('data-mid')}${name}`, patternUnits: 'userSpaceOnUse', width: abstand, height: abstand, patternTransform: `rotate(${winkel})` },
+    el('rect', { width: abstand, height: abstand, fill: grund }),
+    el('line', { x1: 0, y1: 0, x2: 0, y2: abstand, stroke: strich, 'stroke-width': 1.3 })));
+  return ref(s, name);
+}
 
 /** Moment als grüner Bogenpfeil um (cx, cy), mit Text. */
 function drehmoment(s: S, cx: number, cy: number, r: number, label: string, a0 = 200, a1 = 320) {
@@ -56,11 +65,11 @@ export function verbindung(o: VerbindungOpt = {}): S {
   pfad(s, ring(cx, cy, RN, RW), { fill: ref(s, 'hat'), 'fill-rule': 'evenodd', stroke: C.INK, 'stroke-width': LB.breit });
   rect(s, cx - bw / 2, yW - t2, bw, t2 + 2, { fill: '#fff', stroke: 'none' });
   pfad(s, `M${cx - bw / 2},${yW + 1} V${yW - t2} H${cx + bw / 2} V${yW + 1}`, { fill: 'none', stroke: C.INK, 'stroke-width': LB.breit });
-  // Welle mit Wellennut
-  kreisEl(s, cx, cy, RW, STAHL);
+  // Welle mit Wellennut, quer geschnitten: Schraffur gegen die der Nabe
+  kreisEl(s, cx, cy, RW, { ...STAHL, fill: schraffur(s, 'hatW', C.STAHL, C.STAHLRAND, -45, 11) });
   // Passfeder: unten in der Wellennut, oben Spiel zum Nutgrund der Nabe
   const yo = yW + t1 - hk;
-  rect(s, cx - bw / 2, yo, bw, hk, TEIL);
+  rect(s, cx - bw / 2, yo, bw, hk, { ...TEIL, fill: schraffur(s, 'hatP', TEIL.fill, '#8a6a1f', 45, 8) });
   mittellinie(s, cx - RN - 14, cy, cx + RN + 14, cy);
   mittellinie(s, cx, cy - RN - 14, cx, cy + RN + 14);
   if (o.tragend) {
@@ -74,6 +83,11 @@ export function verbindung(o: VerbindungOpt = {}): S {
   if (o.d1) massV(s, cy - RW, cy + RW, cx - RN - 30, o.d1, cx - 30);
   if (o.Mt) drehmoment(s, cx, cy - 8, 52, o.Mt, 30, 150);
   if (o.Fu) kraft(s, cx - bw / 2 - 120, yo + 8, cx - bw / 2 - 3, yo + 8, o.Fu, cx - bw / 2 - 124, yo + 2, { 'font-size': 20, 'text-anchor': 'end' });
+  // Schraffur hinter Masszahlen und Moment unterbrechen (heller Rand um die Schrift)
+  s.querySelectorAll('text').forEach((t) => {
+    const mt = t.getAttribute('fill') === C.M, x = Number(t.getAttribute('x'));
+    if (mt || (Math.abs(x - cx) < 130 && Number(t.getAttribute('y')) > cy - RN)) for (const [k, v] of Object.entries({ stroke: mt ? C.STAHL : '#fff', 'stroke-width': mt ? 5 : 3, 'stroke-linejoin': 'round', 'paint-order': 'stroke' })) t.setAttribute(k, String(v));
+  });
   if (laengs) {
     notiz(s, 40, cy + RN + 4, 'Querschnitt');
     federOben(s, 205, 490, o.form ?? 'A', o.l, o.ltr);
