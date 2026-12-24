@@ -121,7 +121,7 @@ export const MW_AUFGABEN: Task[] = [
       return { a, b, ...reihen() };
     },
     draw: () => B.nietArten(['halbrund', 'blind', 'senk', 'hohl'], { namen: true }),
-    text: (p) => `Machine World teilt die Niete in vier Nietsysteme ein. Zu welchem Nietsystem gehört a) der ${p.a[0]}, b) die oder der ${p.b[0]}?`,
+    text: (p) => `Machine World teilt die Niete in vier Nietsysteme ein. Zu welchem Nietsystem gehören a) «${p.a[0]}» und b) «${p.b[0]}»?`,
     asks: (p) => {
       const frage = (k: string, x: [string, System], o: number[]) =>
         wahl(k, o, SYSTEM[x[1]], (Object.keys(SYSTEM) as System[]).filter((s) => s !== x[1]).map((s) => [SYSTEM[s], `${x[0]}: falsch. ${SYS_WHY[s]}`] as [string, string]));
@@ -180,7 +180,7 @@ export const MW_AUFGABEN: Task[] = [
     gen: erst({ norm: 'ISO 15973', d: '3,2', L: 12.5, w: 'AlA/St', ...reihen() }, () => ({ ...reihen(),
       norm: pick(Object.keys(BLIND_NORM)), d: pick(['2,4', '3,2', '4,0', '4,8']), L: pick([8, 10, 12, 12.5, 16, 20]), w: pick(['AlA/St', 'AlA/AlA', 'St/St']),
     })),
-    draw: (p) => B.blindniet({ L: 'L', d1: 'd₁', x: 'x' }),
+    draw: () => B.blindniet({ L: 'L', d1: 'd₁', x: 'x', beispiel: true }),
     text: (p) => `Auf der Stückliste steht: <b>Blindniet ${p.norm}-${p.d}×${fmt(p.L)}-${p.w}</b>. Der Normen-Auszug nennt: ISO 15973 und 15974 geschlossen (Dichtniet), ISO 15977 und 15978 offen; 15973 und 15977 mit Flachkopf, 15974 und 15978 mit Senkkopf. a) Nenndurchmesser ${l('d₁')}? b) Schaftlänge ${l('L')}? c) Offen oder geschlossen, welcher Kopf? d) Aus welchem Werkstoff ist die Niethülse?`,
     asks: (p) => {
       const n = BLIND_NORM[p.norm];
@@ -273,8 +273,8 @@ export const MW_AUFGABEN: Task[] = [
       const S = (p.n * Math.PI * p.d * p.d) / 4, t = scherNiet(p.F * 1000, p.n, p.d);
       return [
         eq('τ_a = F : S'),
-        `a) ${eq(`S = n · π · d² : 4 = ${p.n} · π · (${p.d} mm)² : 4 = ${fmt(S)} mm²`)}`,
-        `b) ${eq(`τ_a = ${fmt(p.F * 1000)} N : ${fmt(S)} mm² = ${fmt(t)} N/mm²`)}`,
+        `a) ${eq(`S = n · π · d² : 4 = ${p.n} · π · (${p.d} mm)² : 4 = ${fmt(S, 1)} mm²`)}`,
+        `b) ${eq(`τ_a = ${fmt(p.F * 1000)} N : ${fmt(S, 1)} mm² = ${fmt(t)} N/mm²`)}`,
         `c) ${t <= p.tz ? 'Hält' : 'Hält nicht'}: ${fmt(t)} N/mm² ${t <= p.tz ? '≤' : '>'} ${p.tz} N/mm².${t > p.tz ? ' Mehr oder dickere Niete nehmen.' : ''}`,
       ];
     },
@@ -406,7 +406,7 @@ export const MW_AUFGABEN: Task[] = [
         `b) ${eq(`ΔT = ${gm(r.dd)} mm : (${aT(a)} · ${gm(r.d1)} mm) = ${fmt(r.dt, 1)} K`)}`,
         `c) ${eq(`t_2 = 20 °C − ${fmt(r.dt, 1)} K = ${grad(r.t2, 1)} °C`)}`,
         `d) ${kuehlmittel(r.t2)}. Trockeneis erreicht −79 °C, flüssiger Stickstoff −196 °C (MW und TB; Fachkunde nennt −190 °C).`,
-        'Formelzeichen: Machine World schreibt Δd = α · d_0 · ΔT, das Tabellenbuch Δl = α_l · l_1 · Δt. Gerechnet wird gleich.',
+        'Machine World und Tabellenbuch brauchen andere Formelzeichen: d_0 und ΔT statt d_1 und Δt. Gerechnet wird gleich.',
       ];
     },
   }),

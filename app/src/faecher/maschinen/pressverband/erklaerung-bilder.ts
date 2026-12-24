@@ -17,12 +17,9 @@ export const wort = (s: S, x: number, y: number, t: string, o: A = {}) => txt(s,
 const mH = (s: S, x1: number, x2: number, y: number, t: string, ya: number, yb?: number) => { massH(s, x1, x2, y, '', ya, yb); wort(s, (x1 + x2) / 2, y - 8, t, { fill: C.L }); };
 const mV = (s: S, y1: number, y2: number, x: number, t: string, xa: number) => { massV(s, y1, y2, x, '', xa); const m = (y1 + y2) / 2; wort(s, x - 9, m, t, { fill: C.L, transform: `rotate(-90 ${x - 9} ${m})` }); };
 
-// ---------- bestehende Bilder mit Fasenkante (Drehteil: Kante über den ganzen Durchmesser) ----------
-export const wn = (o: Parameters<typeof B.welleNabe>[0]): Bild => dazu(() => B.welleNabe(o), (s) => {
-  const h = o.zustand === 'kuehlen' || o.zustand === 'beide' ? 44 : 64;
-  line(s, 228, 150 - h, 228, 150 + h, { 'stroke-width': KA });
-});
-export const einpr = (frage = false): Bild => dazu(() => B.einpressen({ frage }), (s) => line(s, 334, 104, 334, 216, { 'stroke-width': KA }));
+// ---------- bestehende Bilder als Schrittbild ----------
+export const wn = (o: Parameters<typeof B.welleNabe>[0]): Bild => () => B.welleNabe(o);
+export const einpr = (frage = false): Bild => () => B.einpressen({ frage });
 
 /** Welle sitzt in der Nabe. druck: Die Nabe presst rundum auf die Welle (magenta). */
 export const gefuegt = (o: { druck?: boolean; text?: string; namen?: [string, string] } = {}): Bild => bild(300, 'Welle und Nabe nach dem Fügen', (s) => {

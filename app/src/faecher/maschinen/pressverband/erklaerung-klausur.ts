@@ -31,7 +31,7 @@ const SYS: [string, Bild, string][] = [
   ['Nietmutter', ablauf('mutter', 3), 'Das Wort Gewinde entscheidet. Dünnes Blech hat zu wenig Dicke für ein eigenes Gewinde'],
 ];
 const vier = (i?: number) => reihe([{ v: 'blind', n: 'Blindniet', ph: 1 }, { v: 'stanz', n: 'Stanzniet', ph: 1 }, { v: 'clinch', n: 'Clinchen' }, { v: 'mutter', n: 'Nietmutter' }], i);
-const ME = [['Aluminium', 'Kupfer', 'Kupfer'], ['Kupfer', 'Stahl', 'Aluminium'], ['Stahl', 'Kupfer', 'Aluminium']] as const;
+const ME = [['Aluminium', 'Stahl', 'Kupfer'], ['Kupfer', 'Stahl', 'Aluminium'], ['Stahl', 'Kupfer', 'Aluminium']] as const;
 
 export const KLAUSUR_S: SchrittMap = {
   pvk1: (p) => E([

@@ -3,6 +3,7 @@
 //   Passfeder DIN 6885-1: welle-nabe/rechnen.ts (Tabellenbuch S. 253)
 //   Drehmoment und Übersetzung: M = 9550 · P : n (P in kW, n in 1/min), M_2 = M_1 · i · η (Kapitel «Übersetzung»)
 import { feder, nennlaenge, type Feder } from '../welle-nabe/rechnen';
+import { fmt } from '../../../core/zahl';
 import { fvErf, gewindeFuerFV, TAB, type TabGewinde } from '../schrauben/rechnen';
 
 export const G9 = 9.81;
@@ -29,6 +30,11 @@ export function antriebK(p: Antrieb) {
   return { f, M, Fu, pz, htr, ltr, lMin, l, lager: lager62(p.d) };
 }
 
+/** «=», wenn die Rechnung mit den gezeigten gerundeten Zahlen genau das Resultat gibt, sonst «≈». `zahl` und `d` wie bei fmt(). */
+export const gl = (gerundet: number, wert: number, d?: number) => (fmt(gerundet, d) === fmt(wert, d) ? '=' : '≈');
+/** Auf d Stellen runden, wie angezeigt. */
+export const rd = (x: number, d = 0) => Number(x.toFixed(d));
+
 // ---------- Fall 2: Seilwinde ----------
 export interface Winde { m: number; dT: number; v: number; z1: number; z2: number; eta: number }
 /** Normleistungen von Drehstrommotoren in kW (Auswahl). */
@@ -44,7 +50,8 @@ export function windeK(p: Winde) {
   const PM = (MM * 2 * Math.PI * nM) / 60 / 1000; // kW
   const P2 = (FG * p.v) / 60 / 1000; // Hubleistung in kW
   const motor = MOTOREN.find((x) => x >= PM - 1e-9)!;
-  return { FG, MT, i, MM, nT, nM, PM, P2, motor };
+  const z = { MM: gl(rd(MT, 1) / (rd(i, 2) * p.eta), MM, 1), nM: gl(rd(nT, 1) * rd(i, 2), nM, 0) };
+  return { FG, MT, i, MM, nT, nM, PM, P2, motor, z };
 }
 
 // ---------- Fall 3: Getriebewelle mit Stirnrad zwischen zwei Lagern ----------
@@ -60,7 +67,12 @@ export function getriebeK(p: Getriebe) {
   const FB = (Fn * p.a) / p.l;
   const FA = Fn - FB;
   const Mb = (FA * p.a) / 1000; // N·m
-  return { M, d, Fu, Fn, FB, FA, Mb };
+  // Zeichen «=» oder «≈» für die Rechnung mit den angezeigten Zahlen
+  const re = p.l - p.a, z = {
+    Fn: gl(rd(Fu) / Math.cos((20 * Math.PI) / 180), Fn, 0), FB: gl((rd(Fn) * p.a) / p.l, FB, 0), FA: gl(rd(Fn) - rd(FB), FA, 0),
+    Mb: gl((rd(FA) * p.a) / 1000, Mb, 1), MbB: gl((rd(FB) * re) / 1000, Mb, 1),
+  };
+  return { M, d, Fu, Fn, FB, FA, Mb, z };
 }
 
 // ---------- Fall 4: Scheibenkupplung mit Schrauben (Reibschluss) ----------
@@ -74,5 +86,6 @@ export function kupplungK(p: Kupplung) {
   const FVje = FVges / p.zS;
   const g = gewindeFuerFV(FVje, '8.8') as TabGewinde | null;
   const t = g ? TAB[g]['8.8'] : null;
-  return { M, FQ, FVges, FVje, g, FV: t?.FV ?? 0, MA: t?.MA ?? 0 };
+  const z = { FVges: gl((p.nu * rd(FQ)) / p.mu, FVges, 0), FVje: gl(rd(FVges) / p.zS, FVje, 0) };
+  return { M, FQ, FVges, FVje, z, g, FV: t?.FV ?? 0, MA: t?.MA ?? 0 };
 }
