@@ -103,8 +103,8 @@ export const teilkreise = (z1: number, z2: number, o: KreiseT = {}): Bild => () 
     if (t === undefined) return;
     line(s, x1, cy, x2, cy, { stroke: o.hi ? '#e0a800' : C.L, 'stroke-width': 4.5 });
     // Kurzer Radius, langer Text: rechtsbündig vor den Wälzpunkt, damit er die Kreise nicht schneidet
-    if (t.length > 4 && x2 - x1 < 90) blau(s, x2 - 12, cy - 14, t, { 'text-anchor': 'end' });
-    else blau(s, (x1 + x2) / 2 + (o.kopf ? (x2 === xb ? -28 : 12) : 0), cy - 14, t, M);
+    if (t.length > 4 && x2 - x1 < 90) blau(s, x2 - (o.kopf ? 19 : 12), cy - 14, t, { 'text-anchor': 'end' });
+    else blau(s, (x1 + x2) / 2 + (o.kopf ? (x2 === xb ? -8 : 12) : 0), cy - 14, t, M);
   };
   rad(c1, xb, o.r1); rad(xb, c2, o.r2);
   for (const c of [c1, c2]) s.append(el('circle', { cx: c, cy, r: 5, fill: C.INK }));
