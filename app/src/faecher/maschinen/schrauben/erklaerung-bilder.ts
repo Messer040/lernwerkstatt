@@ -97,11 +97,11 @@ export const zugkurve = (o: { Re: number; Rm: number; tRe?: string; tRm?: string
   breit(s, x0, y0, 600, y0); breit(s, x0, y0, x0, 34);
   T(s, 20, 26, 'Spannung σ'); T(s, 600, y0 + 26, 'Dehnung', { 'text-anchor': 'end' });
   s.append(el('path', { d: `M${x0},${y0} L${xe},${yR} C${xe + 50},${yR - (yR - Y(o.Rm)) * 0.9} ${xm - 70},${Y(o.Rm)} ${xm},${Y(o.Rm)} C${xm + 30},${Y(o.Rm)} ${xm + 45},${Y(o.Rm) + 8} ${xm + 58},${Y(o.Rm) + 24}`, fill: 'none', stroke: C.STAHLRAND, 'stroke-width': 4 }));
-  const m = (v: number, t: string, x: number, c: string) => { line(s, x0, Y(v), 455, Y(v), { stroke: c, 'stroke-width': 1.6, 'stroke-dasharray': '7 5' }); T(s, 462, Y(v) + (t === o.tRe && o.tRm && Y(o.Re) - Y(o.Rm) < 26 ? 16 : t === o.tRm && o.tRe && Y(o.Re) - Y(o.Rm) < 26 ? 0 : 6), t, { fill: c, 'font-weight': 700, 'font-size': 18 }); s.append(el('circle', { cx: x, cy: Y(v), r: 6, fill: c })); };
+  const m = (v: number, t: string, x: number, c: string) => { line(s, x0, Y(v), 455, Y(v), { stroke: c, 'stroke-width': 1.6, 'stroke-dasharray': '7 5' }); T(s, 462, Y(v) + (t === o.tRe && o.tRm && Y(o.Re) - Y(o.Rm) < 26 ? 16 : t === o.tRm && o.tRe && Y(o.Re) - Y(o.Rm) < 26 ? 0 : o.ist && t === o.ist.t && Y(o.ist.v) - Y(o.Re) < 26 ? 20 : 6), t, { fill: c, 'font-weight': 700, 'font-size': 18 }); s.append(el('circle', { cx: x, cy: Y(v), r: 6, fill: c })); };
   if (o.tRm) m(o.Rm, o.tRm, xm, C.INK);
   if (o.tRe) m(o.Re, o.tRe, xe, C.F);
   if (o.ist) m(o.ist.v, o.ist.t, x0 + (xe - x0) * (o.ist.v / o.Re), C.M);
-  if (o.zone) M(s, o.zone === 'elastisch' ? x0 + 60 : xe + 120, o.zone === 'elastisch' ? 54 : y0 - 14, o.zone === 'elastisch' ? 'elastisch' : 'bleibend gedehnt', { 'font-size': 18, 'font-weight': 700 });
+  if (o.zone) M(s, o.zone === 'elastisch' ? x0 + 60 : xe + 120, o.zone === 'elastisch' ? y0 + 24 : y0 - 14, o.zone === 'elastisch' ? 'elastisch' : 'bleibend gedehnt', { 'font-size': 18, 'font-weight': 700 });
 });
 
 // ------------------------------------------------------------------ Kraft und Querschnitt
@@ -189,7 +189,7 @@ export const einsatz = (mit: boolean): Bild => neu(290, mit ? 'Gewindeeinsatz au
     if (!mit) line(s, cx + v * (R + 13), y0, cx + v * (R + 13), y0 + n * p, { stroke: ROT, 'stroke-width': 3, 'stroke-dasharray': '7 5' });
   }
   rect(s, cx - R + 3, 30, 2 * R - 6, 40 + n * p); mittellinie(s, cx, 14, cx, 278);
-  kraft(s, cx, 60, cx, 18, 'F_V', cx + 12, 34, { 'font-size': 20 });
+  kraft(s, cx, 60, cx, 18, 'F_V', cx + 52, 44, { 'font-size': 20 });
   T(s, 420, 120, mit ? 'Einsatz aus Stahldraht' : 'reisst hier aus', { fill: mit ? C.INK : ROT, 'font-weight': 700, 'font-size': 19 }); T(s, 420, 200, 'weiches Aluminium', { 'font-size': 19 });
 });
 /** Mutter auf der gedehnten Schraube: Der erste Gang liegt an, oben bleibt Luft. */

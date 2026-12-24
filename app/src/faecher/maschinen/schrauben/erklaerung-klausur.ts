@@ -74,9 +74,9 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
   svk1: () => E([
     [gegGes('Bezeichnungen am Gewinde', 'Prinzip, Steigung P und Passgrössen'), bildVon('svk1', {})],
     ['Schneide ein Papierdreieck aus und wickle es um einen Stift. Die schräge Kante wird zur Schraubenlinie. Abgewickelt siehst du wieder die Rampe.', () => G.schraubenlinie({ P: 'P', U: 'Umfang' })],
-    ['a) Auf einer flachen Rampe schiebst du mit wenig Kraft eine grosse Last hoch. Richtig: <b>schiefe Ebene, um einen Zylinder gewickelt</b>. Der Hebel ist nur der Schlüssel, nicht das Gewinde.', () => B.ebene({ alpha: 'φ' })],
+    ['a) Auf einer flachen Rampe schiebst du mit wenig Kraft eine grosse Last hoch. Richtig: <b>schiefe Ebene, um einen Zylinder gewickelt</b>. Der Hebel ist nur der Schlüssel, nicht das Gewinde.', () => B.ebene({ alpha: 'α' })],
     ['b) Einmal rundherum, und du bist eine Rampenhöhe weiter. Diese Höhe misst man längs der Achse. Richtig: <b>der Weg längs der Achse bei einer Umdrehung</b>. Der Weg am Umfang ist die Grundseite der Rampe.', () => G.gaenge(1, { P: 'P' })],
-    ['c) Mutter und Schraube berühren sich an den Flanken. Dort muss alles zusammenpassen. Richtig: <b>Flankendurchmesser, Steigung, Flankenwinkel</b>.', hebe(() => G.bezeichnungen(), 'd_2', 'P', '60°')],
+    ['c) Mutter und Schraube berühren sich an den Flanken. Dort muss alles zusammenpassen. Richtig: <b>Flankendurchmesser, Steigung, Flankenwinkel</b>.', hebe(() => G.bezeichnungen(), 'd₂', 'P', '60°')],
     ['«Kerndurchmesser, Gewindetiefe, Schlüsselweite» ist falsch. Am Kern bleibt immer etwas Luft. Die Schlüsselweite gehört zum Kopf.', () => G.bezeichnungen()],
   ]),
 
