@@ -18,7 +18,10 @@ export function buchse(o: { D: number; d: number; l: number; Dr: number; dr: num
   for (const xx of [x, x + w]) { line(s, xx, y - R, xx, y - q, g(R - q)); line(s, xx, y + q, xx, y + R, g(R - q)); }
   mittellinie(s, xa - 22, y, xa + wa + 22, y);
   massV(s, y - Ra, y + Ra, xa - 70, `⌀${o.Dr}`, xa);
-  massV(s, y - qa, y + qa, xa + wa + 60, `⌀${o.dr}`, xa + wa);
+  // kurzes Mass: Zahl waagrecht daneben
+  const kurz = 2 * qa < 56;
+  massV(s, y - qa, y + qa, xa + wa + 60, kurz ? '' : `⌀${o.dr}`, xa + wa);
+  if (kurz) txt(s, xa + wa + 70, y + 7, `⌀${o.dr}`, { fill: C.L });
   massH(s, xa, xa + wa, y + Ra + 44, `${o.lr}`, y + Ra);
   txt(s, 320, 420, 'Masse: Rohteil. Strich-Zweipunktlinie: Fertigteil', { 'text-anchor': 'middle' });
   txt(s, 320, 448, `Fertig: ⌀${o.D} / ⌀${o.d} × ${o.l}`, { 'text-anchor': 'middle', fill: C.L });

@@ -2,6 +2,7 @@
 // Weiss (blatt): Sandform, Gussfehler, Masse, Diagramme, Kräfte. Blueprint (bpBlatt): Maschinen und Abläufe (Extruder, Spritzgiessmaschine, Druckgiessen, 3D-Druck).
 // Farben: Längen blau (C.L), Kräfte magenta (C.F), Zeit und Bewegung orange (C.V).
 import { blatt, C, el, gross, kraft, line, massH, massV, ref, txt, strichpunkt } from '../../../core/draw/svg';
+import { freieLage } from '../../mathe/lage';
 import { fmt } from '../../../core/zahl';
 import { BP, bpBlatt, e, glanz, hilfslinie, mass, metall, strahl, titel, url } from '../../../core/draw/blueprint';
 
@@ -43,7 +44,9 @@ function nummer(s: S, n: string, x: number, y: number, tx: number, ty: number) {
 }
 /** Name mit Hinweislinie. */
 function name(s: S, t: string, x: number, y: number, tx: number, ty: number, anker: 'start' | 'end' | 'middle' = 'start') {
-  line(s, tx, ty - 5, x, y, { stroke: C.INK, 'stroke-width': 1.1 });
+  // Hinweislinie beginnt über (unter) dem Wort, wenn sie sonst durch die Buchstaben ginge
+  const quer = anker === 'middle' || (anker === 'start' ? x > tx : x < tx);
+  line(s, tx, quer ? (y < ty ? ty - 18 : ty + 6) : ty - 5, x, y, { stroke: C.INK, 'stroke-width': 1.1 });
   s.append(el('circle', { cx: x, cy: y, r: 3, fill: C.INK }));
   txt(s, anker === 'start' ? tx + 4 : anker === 'end' ? tx - 4 : tx, ty, t, { 'text-anchor': anker, 'font-size': 17 });
 }
@@ -114,7 +117,7 @@ export function sandform(o: SandformOpt = {}): S {
     name(s, 'Kern', pkt.Kern[0], pkt.Kern[1], 330, 430, 'middle');
     name(s, 'Kernlager', 505, 230, 520, 430, 'start');
     txt(s, 590, 95, 'Oberkasten', { 'text-anchor': 'end', 'font-size': 17 });
-    txt(s, 590, 378, 'Unterkasten', { 'text-anchor': 'end', 'font-size': 17 });
+    txt(s, 350, 378, 'Unterkasten', { 'text-anchor': 'start', 'font-size': 17 });
   }
   return gross(s, 18);
 }
@@ -385,7 +388,7 @@ export function formnest(o: { n?: number; d?: string; kanal?: string; kraefte?: 
     // Seitenansicht: zwei Werkzeughälften, F_A drückt auseinander, F_Z hält zu
     rect(s, 430, 90, 70, 200, '#c8ccd2'); rect(s, 500, 90, 70, 200, '#c8ccd2');
     rect(s, 490, 150, 20, 80, '#a9cbee', { stroke: 'none' });
-    kraft(s, 520, 190, 600, 190, 'F_A', 556, 170);
+    kraft(s, 520, 190, 600, 190, 'F_A', 578, 178);
     kraft(s, 630, 250, 575, 250, 'F_Z', 590, 278);
     if (o.pw) txt(s, 500, 320, o.pw, { 'text-anchor': 'middle', 'font-size': 16 });
   }
@@ -407,13 +410,17 @@ export function kuehlDiagramm(o: { s?: number; heiss?: boolean; zeige?: boolean 
   const kurve = (k: number) => { let d = ''; for (let v = 0; v <= sMax + 1e-9; v += 0.05) { const t = k * v * (1 + 2 * v); if (t > tMax) break; d += `${d ? 'L' : 'M'} ${px(v).toFixed(1)} ${py(t).toFixed(1)} `; } return d; };
   pfad(sv, kurve(1), { stroke: C.V, 'stroke-width': 2.6 });
   pfad(sv, kurve(1.3), { stroke: C.V, 'stroke-width': 2.6, 'stroke-dasharray': '8 5' });
-  txt(sv, px(3.3), py(1 * 3.3 * 7.6) + 26, '≤ 60 °C', { fill: C.V, 'font-size': 15, 'text-anchor': 'middle' });
-  txt(sv, px(2.55), py(1.3 * 2.9 * 6.8) - 6, '> 60 °C', { fill: C.V, 'font-size': 15, 'text-anchor': 'end' });
   if (o.s !== undefined && o.s <= sMax) {
     const t = (o.heiss ? 1.3 : 1) * o.s * (1 + 2 * o.s);
     line(sv, px(o.s), Y0, px(o.s), py(Math.min(t, tMax)), { stroke: C.L, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' });
     if (o.zeige && t <= tMax) { line(sv, X0, py(t), px(o.s), py(t), { stroke: C.V, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }); sv.append(el('circle', { cx: px(o.s), cy: py(t), r: 5, fill: C.V })); }
   }
+  // Namen der Kurven dort, wo keine Ablese-Linie durchgeht
+  const namen = (t: string, k: number, unten: boolean) => {
+    const q = freieLage(sv, t, [2.55, 2.9, 2.2, 1.9, 1.6].map((v) => ({ x: px(v) + (unten ? 8 : -8), y: py(k * v * (1 + 2 * v)) + (unten ? 18 : -4), a: unten ? 'start' as const : 'end' as const })), { gr: 18 });
+    txt(sv, q.x, q.y, t, { fill: C.V, 'font-size': 18, 'text-anchor': q.a! });
+  };
+  namen('≤ 60 °C', 1, true); namen('> 60 °C', 1.3, false);
   return gross(sv, 18);
 }
 

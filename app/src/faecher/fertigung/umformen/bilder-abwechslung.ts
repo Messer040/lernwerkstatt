@@ -28,9 +28,10 @@ export function hut(o: { a: number; h: number; w: number; s: number; r: number }
 
 /** Blechtafel mit den zwei Lagen der Zuschnitte (um77). */
 export function tafel(o: { L: number; B: number; a: number; b: number }) {
-  const s = blatt(620, 'Blechtafel mit zwei Lagen der Zuschnitte');
-  const k = 400 / o.L, w = 400, h = o.B * k, x = 120;
-  ([['A', o.a, o.b, 44], ['B', o.b, o.a, 320]] as const).forEach(([n, p, q, y]) => {
+  // Höhe aus der wirklichen Tafel, damit auch breite Tafeln Platz haben
+  const k = 400 / o.L, w = 400, h = o.B * k, x = 120, yB = 44 + h + 76;
+  const s = blatt(yB + h + 100, 'Blechtafel mit zwei Lagen der Zuschnitte');
+  ([['A', o.a, o.b, 44], ['B', o.b, o.a, yB]] as const).forEach(([n, p, q, y]) => {
     const nx = Math.floor(o.L / p + 1e-9), ny = Math.floor(o.B / q + 1e-9);
     s.append(el('rect', { x, y, width: w, height: h, fill: '#f4d9b0', stroke: C.INK, 'stroke-width': 2 }));
     for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) s.append(el('rect', { x: x + i * p * k, y: y + j * q * k, width: p * k, height: q * k, fill: C.STAHL, stroke: C.INK, 'stroke-width': 1 }));
@@ -40,9 +41,9 @@ export function tafel(o: { L: number; B: number; a: number; b: number }) {
     else line(s, x, y + (q * k) / 2, x + p * k, y + (q * k) / 2, { stroke: C.R, 'stroke-width': 3 });
     txt(s, x + w / 2, y + h + 26, `${nx} × ${ny} = ${nx * ny} Teile`, { 'text-anchor': 'middle', fill: C.L, 'font-weight': 600 });
   });
-  line(s, 230, 292, 410, 292, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
-  txt(s, 222, 299, 'Walzrichtung', { fill: C.V, 'text-anchor': 'end' });
-  txt(s, 320, 594, 'Violett: Biegelinie am ersten Teil', { fill: C.R, 'text-anchor': 'middle' });
+  line(s, 230, yB - 28, 410, yB - 28, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
+  txt(s, 222, yB - 21, 'Walzrichtung', { fill: C.V, 'text-anchor': 'end' });
+  txt(s, 320, yB + h + 74, 'Violett: Biegelinie am ersten Teil', { fill: C.R, 'text-anchor': 'middle' });
   return gross(s, 19);
 }
 

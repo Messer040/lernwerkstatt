@@ -1,7 +1,7 @@
 // Bilder zu den Aufgaben f41–f50 (Abgleich mit dem Arbeitsbuch Physik, 22.12.2026). Eigene Motive.
 // Referenz für Darstellung und Normdetails: K0566 (Stanze), K0568 (Ringfläche), K0569 (Träger auf Mauerwerk),
 // K0570 (Stanzteil mit Halbkreis), K0571 (Scherstift), K0583 (Kreisring), Tabellenbuch S. 45 (M_b-Verlauf).
-import { C, LB, blatt, drehbock, el, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { C, LB, blatt, drehbock, el, gross, kraft, line, massH, massV, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 
 type S = SVGSVGElement;
@@ -42,7 +42,7 @@ export function stanze(o: { d: string; s: string; F: string; hervor?: boolean })
     txt(s, 495, 216, 'Länge π · d', { ...mitte, ...fett, 'font-size': FS, fill: C.V });
     txt(s, 495, 276, 'Mantel, abgerollt', { ...mitte, 'font-size': FS, fill: C.GRAU });
   }
-  return s;
+  return gross(s, 18);
 }
 
 /** Stanzteil: Platte L × b mit halbrunder Ausklinkung (Radius r) in der Mitte der oberen Kante. */

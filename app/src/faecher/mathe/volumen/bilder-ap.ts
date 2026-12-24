@@ -21,8 +21,11 @@ export function balkenGehaenge(p: { L: number; a: number; s: number; q: number }
     // Seillänge steht am Seil
     txt(s, (xm + xr) / 2 + 16, (yH + yB) / 2 - 8, `${p.s}`, { 'font-size': 19, fill: C.L });
     txt(s, (xm + xl) / 2 - 16, (yH + yB) / 2 - 8, `${p.s}`, { 'font-size': 19, fill: C.L, 'text-anchor': 'end' });
-    massH(s, x0, xl, yB + d + 34, `${p.a}`, yB + d + 4);
-    massH(s, xr, x1, yB + d + 34, `${p.a}`, yB + d + 4);
+    // Schmales Mass: Masszahl nach innen neben die Masslinie, sonst steht sie auf den Masshilfslinien
+    const eng = p.a * k < 44, zahl = eng ? '' : `${p.a}`;
+    massH(s, x0, xl, yB + d + 34, zahl, yB + d + 4);
+    massH(s, xr, x1, yB + d + 34, zahl, yB + d + 4);
+    if (eng) { txt(s, xl + 8, yB + d + 39, `${p.a}`, { fill: C.L, 'font-size': 19 }); txt(s, xr - 8, yB + d + 39, `${p.a}`, { fill: C.L, 'font-size': 19, 'text-anchor': 'end' }); }
     massH(s, x0, x1, yB + d + 66, `${p.L}`, yB + d + 4);
   }
   return s;
@@ -40,7 +43,11 @@ export function kugelSeil(p: { l: number; a: number }, o: { F: string; FS: strin
   kraft(s, x, y, x + 110, y, o.F, x + 60, y - 14, { 'font-size': 19 });
   kraftWinkel(s, x, y, 90 + (w * 180) / Math.PI, 125, o.FS, { dx: 16, dy: 0, t: { 'font-size': 19 } });
   kraft(s, x, y, x, y + 82, o.FG, x + 12, y + 76, { 'font-size': 19 });
-  txt(s, x0 + 8, y0 + 96, 'α', { 'font-size': 20 });
+  // Kleiner Winkel: Zwischen Mittellinie und Seil ist kein Platz, α steht links mit Bogen und Hinweislinie
+  const wm = w / 2, r = 120, P = (a: number, q = r) => `${(x0 + q * Math.sin(a)).toFixed(1)},${(y0 + q * Math.cos(a)).toFixed(1)}`;
+  s.append(el('path', { d: `M${P(0)} A${r},${r} 0 0 0 ${P(w)}`, fill: 'none', stroke: C.INK, 'stroke-width': LB.schmal }));
+  if (r * w > 46) txt(s, x0 + 100 * Math.sin(wm), y0 + 100 * Math.cos(wm) + 4, 'α', { 'font-size': 20, 'text-anchor': 'middle' });
+  else { line(s, x0 + r * Math.sin(wm), y0 + r * Math.cos(wm), x0 - 26, y0 + r - 18); txt(s, x0 - 30, y0 + r - 14, 'α', { 'font-size': 20, 'text-anchor': 'end' }); }
   massH(s, x0, x, y + 112, 'a', y + 90, y + 90);
   return s;
 }

@@ -2,6 +2,7 @@
 // Beschriftung: Längen und Gegebenes blau, gesucht violett («?» im Text oder «*» am Anfang = Wert in der Lösung).
 import { C, blatt, el, line, mittellinie, ref, strichpunkt, txt } from '../../../core/draw/svg';
 import { textBreite } from '../formelsatz';
+import { freieLage } from '../lage';
 
 type S = SVGSVGElement;
 export type P = [number, number];
@@ -49,6 +50,12 @@ function winkel(s: S, c: P, r: number, w0: number, w1: number, t: string, o: { f
   const wm = (w0 + w1) / 2, cw = Math.abs(Math.cos(wm * RAD)), d = o.abstand ?? r + 12 + (breite(t) / 2) * cw + 10 * (1 - cw);
   const m = pol(c, d, wm);
   wort(s, m[0], m[1] + 7, t);
+}
+/** Hinweislinie mit Punkt am Ziel, Text links am Ende. */
+function hinweis(s: S, ziel: P, ende: P, t: string, fill: string) {
+  line(s, ziel[0], ziel[1], ende[0], ende[1], { stroke: C.INK, 'stroke-width': 1.2 });
+  kr(s, ziel, 3, C.INK, { stroke: 'none' });
+  wort(s, ende[0] - 6, ende[1] + 7, t, { 'text-anchor': 'end', fill });
 }
 /** Beschriftungen ohne Überlappung in Zeilen legen. Gibt die Zeile pro Text zurück. */
 function zeilen(items: { x: number; w: number }[], min = 10, max = 630): { x: number; z: number }[] {
@@ -182,7 +189,10 @@ export function kette(o: { stufen: { v: number; t: string }[]; schritte: string[
     const y = 20 + 100 * i, ges = /\?/.test(st.t) || st.t.startsWith('*');
     wort(s, X0, y + 24, st.t, { 'text-anchor': 'start' });
     s.append(el('rect', { x: X0, y: y + 36, width: ((W * st.v) / max).toFixed(1), height: 30, fill: ges ? VIO : i ? HELL2 : HELL, stroke: C.INK, 'stroke-width': 1.6 }));
-    if (i < o.schritte.length) { const [u, f] = farbig(o.schritte[i]); text(s, 620, y + 92, `▼ ${u}`, { 'text-anchor': 'end', fill: f === C.R ? C.R : C.GRAU, 'font-weight': 600 }); }
+    if (i < o.schritte.length) { const [u, f] = farbig(o.schritte[i]); { // Gestrichelte 100-%-Linie nicht durch den Text
+      const b = breite(`▼ ${u}`) * 1.05, x = x100 > 612 - b && x100 < 628 ? x100 - 10 : 620;
+      text(s, x, y + 92, `▼ ${u}`, { 'text-anchor': 'end', fill: f === C.R ? C.R : C.GRAU, 'font-weight': 600 });
+    } }
   });
   line(s, x100, 50, x100, 20 + 100 * o.stufen.length - 24, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
   return s;
@@ -311,7 +321,13 @@ export function vieleck(o: { n: number; art: 'vieleck' | 'flansch'; la: string; 
     const V = Array.from({ length: o.n }, (_, i) => pol(c, 160, 90 + i * a));
     poly(s, V, HELL);
     for (const p of [V[0], V[1]]) line(s, c[0], c[1], p[0], p[1], { stroke: C.L, 'stroke-width': 1.5 });
-    winkel(s, c, 46, 90, 90 + a, o.la);
+    if (a >= 45) winkel(s, c, 46, 90, 90 + a, o.la);
+    else {
+      // Schmaler Sektor: Text links daneben mit Hinweislinie
+      const [, f] = farbig(o.la), z = pol(c, 34, 90 + a / 2), l = pol(c, 74, 90 + a);
+      winkel(s, c, 46, 90, 90 + a, '', { fill: VIO });
+      hinweis(s, z, [l[0] - 16, l[1] + 12], o.la, f);
+    }
     // Eckenwinkel unten rechts, weit weg vom Mittelpunktswinkel
     const i = Math.round(210 / a) % o.n, E = V[i], Va = V[(i + 1) % o.n], Vb = V[(i + o.n - 1) % o.n];
     const w1 = Math.atan2(-(Va[1] - E[1]), Va[0] - E[0]) / RAD, w2 = Math.atan2(-(Vb[1] - E[1]), Vb[0] - E[0]) / RAD;
@@ -333,7 +349,10 @@ export function vieleck(o: { n: number; art: 'vieleck' | 'flansch'; la: string; 
     }
     const k = o.k ?? 2;
     for (const i of [0, k - 1]) { const p = pol(c, 124, 90 + i * a); line(s, c[0], c[1], p[0], p[1], { stroke: C.L, 'stroke-width': 1.5 }); }
-    winkel(s, c, 76, 90, 90 + (k - 1) * a, o.la, { abstand: 100 });
+    winkel(s, c, 76, 90, 90 + (k - 1) * a, '', { fill: VIO });
+    // Text ausserhalb des Flansches. Die Hinweislinie geht zwischen zwei Bohrungen durch.
+    const wt = 90 + (Math.floor((k - 1) / 2) + 0.5) * a;
+    hinweis(s, pol(c, 64, wt), pol(c, 192, wt), o.la, farbig(o.la)[1]);
   }
   return s;
 }
@@ -355,7 +374,7 @@ export function meissel(o: { a: number; b: number; g: number; la: string; lb: st
   // Span
   const s1 = pol(T, 40, 90 - o.g), s2 = pol(T, 150, 90 - o.g);
   pfad(s, `M${pkt([[T[0] - 70, 260]])} Q${pkt([[T[0] - 30, 230]])} ${pkt([s1])} L${pkt([s2])} Q${pkt([[s2[0] - 70, s2[1] - 30]])} ${pkt([[s2[0] - 110, s2[1] + 30]])} Q${pkt([[T[0] - 70, 200]])} ${pkt([[T[0] - 70, 260]])} Z`, { fill: '#f4d9b0', 'stroke-width': 1.4 });
-  text(s, T[0] - 92, 196, 'Span', { fill: C.INK });
+  text(s, T[0] - 32, 176, 'Span', { fill: C.INK, stroke: 'none' });
   // Bezugslinie senkrecht
   const v = pol(T, 225, 90);
   line(s, T[0], T[1], v[0], v[1], { stroke: C.GRAU, 'stroke-dasharray': '8 5', 'stroke-width': 1.3 });
@@ -374,7 +393,7 @@ export const ecken = (w: Werk): P[] => {
 type MassName = 'a' | 'R' | 'c' | 'dy' | 'dx' | 'l' | 's';
 /** Werkstück wie in der QN: unten gerade, Viertelkreis innen, rechts senkrecht, Schräge, oben gerade, links schräg zurück zum Nullpunkt. */
 export function werkstueck(w: Werk, o: { masse?: Partial<Record<MassName, string>>; koord?: (string | null)[] } = {}): S {
-  const E = ecken(w), xr = w.a + w.R, yo = E[4][1], k = Math.min(370 / xr, 240 / yo), O: P = [100, 340];
+  const E = ecken(w), yo = E[4][1], xr = w.a + w.R, k = Math.min(370 / xr, 240 / yo), O: P = [100, 340];
   const T = (p: P): P => [O[0] + p[0] * k, O[1] - p[1] * k], Q = E.map(T), m = o.masse ?? {};
   const s = blatt(410, 'Werkstück im Koordinatensystem');
   // Achsen
@@ -382,10 +401,10 @@ export function werkstueck(w: Werk, o: { masse?: Partial<Record<MassName, string
   line(s, O[0], O[1], O[0], 24, { 'stroke-width': 1.4, stroke: C.GRAU, 'marker-end': ref(s, 'D') });
   text(s, 612, O[1] + 26, 'x', { fill: C.GRAU, 'font-style': 'italic' });
   text(s, O[0] - 18, 34, 'y', { fill: C.GRAU, 'font-style': 'italic' });
-  const r = w.R * k, Cc = T([xr, 0]);
+  const r = w.R * k;
   pfad(s, `M${pkt([Q[0]])} L${pkt([Q[1]])} A${r.toFixed(1)},${r.toFixed(1)} 0 0 0 ${pkt([Q[2]])} L${pkt([Q[3]])} L${pkt([Q[4]])} L${pkt([Q[5]])} Z`, { fill: HELL, 'stroke-width': 2.4 });
   if (m.a) mass(s, Q[0], Q[1], 44, m.a);
-  if (m.c) mass(s, Q[2], Q[3], 40 + (Cc[0] - Q[2][0]), m.c);
+  if (m.c) mass(s, Q[2], Q[3], 40, m.c);
   if (m.dy) mass(s, Q[3], [Q[3][0], Q[4][1]], 40, m.dy);
   if (m.dy) { line(s, Q[4][0], Q[4][1], Q[3][0] + 47, Q[4][1]); }
   if (m.dx) mass(s, Q[4], [Q[3][0], Q[4][1]], -40, m.dx);
@@ -393,16 +412,20 @@ export function werkstueck(w: Werk, o: { masse?: Partial<Record<MassName, string
   if (m.l) mass(s, Q[5], Q[4], -40, m.l);
   if (m.s) mass(s, Q[3], Q[4], 30, m.s);
   if (m.R) {
-    const p = pol(Cc, r, 135), u = pol(Cc, 0.45 * r, 135);
-    line(s, Cc[0], Cc[1], p[0], p[1], { 'marker-end': ref(s, 'D') });
-    wort(s, u[0] - 16, u[1] + 14, m.R, { 'text-anchor': 'end' });
+    // Radius aus dem Mittelpunkt des Viertelkreises (über P1, neben P2) bis zum Bogen
+    const Z: P = [Q[1][0], Q[2][1]], p = pol(Z, r, -45);
+    line(s, Z[0], Z[1], p[0], p[1], { 'marker-end': ref(s, 'D') });
+    wort(s, Z[0] - 6, Z[1] + 6, m.R, { 'text-anchor': 'end' });
   }
   // Punkte
-  const lage: [number, number, string][] = [[-12, 26, 'end'], [10, 26, 'start'], [-10, 26, 'end'], o.koord ? [12, 26, 'start'] : [-12, 24, 'end'], [-12, -12, 'end'], [-12, -12, 'end']];
+  const lage: [number, number, string][] = [[-12, 26, 'end'], [10, 26, 'start'], [10, 26, 'start'], o.koord ? [12, 26, 'start'] : [-12, 24, 'end'], [-12, -12, 'end'], [-12, -12, 'end']];
   Q.forEach((q, i) => {
     kr(s, q, 4.5, C.INK, { stroke: 'none' });
-    const t = o.koord?.[i] ? `P${i} ${o.koord[i]}` : `P${i}`, [dx, dy, an] = lage[i];
+    const t = o.koord?.[i] ? `P${i} ${o.koord[i]}` : `P${i}`;
+    let [dx, dy, an] = lage[i];
     const res = o.koord?.[i]?.startsWith('*');
+    // P5 mit Koordinaten: links nur, wenn der Text nicht auf die y-Achse kommt, sonst innen unter der Ecke
+    if (i === 5 && o.koord && q[0] - 12 - t.length * 10 < O[0] + 6) { [dx, dy, an] = [8, 26, 'start']; }
     text(s, q[0] + dx, q[1] + dy, res ? `P${i} ${o.koord![i]!.slice(1)}` : t, { 'text-anchor': an, fill: res ? C.R : C.INK, 'font-weight': 600 });
   });
   return s;
@@ -424,13 +447,17 @@ export function bohrplan(o: { W: number; H: number; pts: P[]; namen: string[]; w
     const p = add(a, u, 14), q = add(b, u, -14);
     line(s, p[0], p[1], q[0], q[1], { stroke: C.R, 'stroke-width': 2.4, 'marker-end': ref(s, 'R') });
   }
-  Q.forEach((q, i) => {
+  // Zuerst alle Bohrungen, dann die Namen an freien Stellen
+  Q.forEach((q) => {
     kr(s, q, 11, '#fff');
     mittellinie(s, q[0] - 17, q[1], q[0] + 17, q[1]);
     mittellinie(s, q[0], q[1] - 17, q[0], q[1] + 17);
+  });
+  Q.forEach((q, i) => {
     const t = o.namen[i];
     const [u, f] = farbig(t);
-    text(s, q[0] + 16, q[1] - 16, u, { 'text-anchor': 'start', fill: f === C.L ? C.INK : f, 'font-weight': 600 });
+    const l = freieLage(s, u, [{ x: q[0] + 16, y: q[1] - 16, a: 'start' }, { x: q[0] - 16, y: q[1] - 16, a: 'end' }, { x: q[0] + 16, y: q[1] + 28, a: 'start' }, { x: q[0] - 16, y: q[1] + 28, a: 'end' }, { x: q[0], y: q[1] - 24 }, { x: q[0], y: q[1] + 38 }], { gr: FS });
+    text(s, l.x, l.y, u, { 'text-anchor': l.a ?? 'middle', fill: f === C.L ? C.INK : f, 'font-weight': 600 });
   });
   return s;
 }
@@ -455,21 +482,23 @@ export function lochkreisKoord(o: { xm: number; ym: number; d: number; n: number
     line(s, F[0], F[1], Pk[0], Pk[1], { stroke: C.L, 'stroke-width': 3 });
   }
   line(s, M[0], M[1], Pk[0], Pk[1], { stroke: C.L, 'stroke-width': 1.8 });
-  winkel(s, M, Math.min(34, r * 0.45), 0, phi, o.loes ? 'φ' : '', { abstand: Math.min(34, r * 0.45) + 16 });
+  winkel(s, M, Math.min(34, r * 0.45), 0, phi, '');
   for (let i = 0; i < o.n; i++) {
     const p = pol(M, r, o.phi0 + i * a), q = pol(M, r + 26, o.phi0 + i * a);
     kr(s, p, Math.max(6, 4 * k), i === o.k - 1 ? VIO : '#fff');
     text(s, q[0], q[1] + 7, String(i + 1), { fill: i === o.k - 1 ? C.R : C.INK, 'font-size': 19, 'font-weight': 600 });
   }
   kr(s, M, 3.5, C.INK, { stroke: 'none' });
-  const mt = pol(M, 26, phi / 2 + 180);
-  text(s, mt[0], mt[1] + 7, 'M', { fill: C.INK });
   // Masse: x_M unten, y_M links, Lochkreis
   mass(s, O, [M[0], O[1]], 40, `${o.xm}`);
   mass(s, [O[0], M[1]], O, 40, `${o.ym}`);
-  const wd = o.phi0 + a / 2 + o.k * a, d1 = pol(M, r, wd + 180), d2 = pol(M, r, wd), dt = pol(M, r + 34, wd);
+  const wd = o.phi0 + a / 2 + o.k * a, d1 = pol(M, r, wd + 180), d2 = pol(M, r, wd), rr = Math.min(34, r * 0.45);
   line(s, d1[0], d1[1], d2[0], d2[1], { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-  wort(s, dt[0], dt[1] + 7, `⌀${o.d}`);
+  // Texte an freie Stellen: ⌀ an einem Ende der Masslinie, φ am Bogen, M um den Mittelpunkt
+  const setze = (t: string, k: P[], q: O = {}) => { const l = freieLage(s, t, k.map(([x, y]) => ({ x, y: y + 7 })), { gr: FS }); wort(s, l.x, l.y, t, q); };
+  setze(`⌀${o.d}`, [30, 38, 46, 56].flatMap((e) => [0, 180, -8, 8, 172, 188].map((w) => pol(M, r + e, wd + w))));
+  if (o.loes) setze('φ', [16, 24].flatMap((e) => [0.5, 0.35, 0.65, 0.2, 0.8].map((f) => pol(M, rr + e, phi * f))));
+  setze('M', [22, 28, 34].flatMap((e) => Array.from({ length: 12 }, (_, i) => pol(M, e, phi / 2 + 180 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 25))), { fill: C.INK, 'font-weight': 400 });
   if (o.loes) wort(s, 630, 34, `${o.loes.startsWith('*') ? '*' : ''}Bohrung ${o.k}: ${o.loes.replace(/^\*/, '')}`, { 'text-anchor': 'end' });
   return s;
 }

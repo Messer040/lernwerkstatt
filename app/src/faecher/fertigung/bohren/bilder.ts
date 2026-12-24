@@ -1,6 +1,7 @@
 // Bilder zum Kapitel «Bohren, Senken, Reiben» (Paket P43). Eigene Zeichnungen, keine Buchbilder.
 // Farben: Längen blau (C.L), Kräfte magenta (C.F), Geschwindigkeit, Vorschub und Drehsinn orange (C.V), Resultat violett (C.R).
 import { blatt, C, el, geschw, gross, kraft, line, massH, mittellinie, ref, txt } from '../../../core/draw/svg';
+import { freistellen } from '../../mathe/lage';
 
 type S = SVGSVGElement;
 export const WZ = '#c9a227'; // Bohrer (HSS, goldene TiN-Schicht)
@@ -100,7 +101,7 @@ export function bohrer(o: BohrerOpt = {}): S {
     pfad(s, `M ${cx - r * Math.sin(a)} ${yS + r * Math.cos(a)} A ${r} ${r} 0 0 0 ${cx + r * Math.sin(a)} ${yS + r * Math.cos(a)}`, { stroke: C.INK, 'stroke-width': 1.6 });
     txt(s, cx, yS + r + 30, o.sigmaText, { 'text-anchor': 'middle', 'font-weight': 600 });
   }
-  if (o.d) massH(s, cx - R, cx + R, 30, o.d, top - 90, top - 90);
+  if (o.d) { massH(s, cx - R, cx + R, 30, o.d, top - 90, top - 90); freistellen(s); }
   if (o.nummern) {
     const nr = (n: string, x: number, y: number, tx: number, ty: number) => {
       line(s, tx, ty, x, y, { stroke: C.INK, 'stroke-width': 1.2 });
@@ -172,7 +173,7 @@ export function bohrung(o: BohrungOpt = {}): S {
   mittellinie(s, cx, 50, cx, yEnde + hs + 18);
   if (o.f) geschw(s, cx + R + 90, 70, cx + R + 90, 130, o.f, cx + R + 102, 110);
   if (o.n) drehsinn(s, cx, 110, R + 14, o.n);
-  if (o.d) massH(s, cx - R, cx + R, 40, o.d, 60, 60);
+  if (o.d) { massH(s, cx - R, cx + R, 40, o.d, 60, 60); freistellen(s); }
   // Kette rechts: l_s, l_a, l, l_u
   const xr = 540;
   if (o.ls) hilf(s, cx + R, xr + 10, yE0);

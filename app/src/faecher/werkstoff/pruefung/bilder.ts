@@ -125,7 +125,7 @@ export function sigmaEps(o: SeOpt) {
   const hLinie = (v: number, base: string, idx: string, x: number, rechts = false) => {
     line(s, X(0), Y(v), x, Y(v), { stroke: C.R, 'stroke-dasharray': '6 5', 'stroke-width': 1.5 });
     const t = o.werte ? ` = ${fmt(v)} N/mm²` : '';
-    txtI(s, rechts ? x + 8 : X(0) + 8, Y(v) - 8, base, idx, { fill: C.R, 'font-weight': 600 }, t);
+    txtI(s, rechts ? x + 8 : X(0) + 8, Y(v) + (rechts ? 24 : -12), base, idx, { fill: C.R, 'font-weight': 600 }, t); // rechts: unter der Linie, darüber steigt die Kurve
   };
   if (z.includes('Rm')) {
     const xm = X(o.k.eM);
@@ -185,13 +185,14 @@ export function kvAusschnitt(o: KvOpt) {
     const off = 0.002 * o.L0, k = (o.E * o.S0) / o.L0 / 1000; // kN pro mm
     const x2 = Math.min(o.xMax, off + o.fMax / k);
     line(s, X(off), Y(0), X(x2), Y(k * (x2 - off)), { stroke: C.L, 'stroke-width': 2, 'stroke-dasharray': '8 5' });
-    txt(s, X(off) + 8, Y(0) - 10, 'Parallele', { 'font-size': FS, fill: C.L });
+    const steigung = (Y(0) - Y(k)) / (X(1) - X(0)); // Bildeinheiten hoch pro Einheit nach rechts
+    txt(s, X(off) + 28 / steigung + 10, Y(0) - 10, 'Parallele', { 'font-size': FS, fill: C.L });
   }
   if (o.punkt) {
     const F = (o.Rp * o.S0) / 1000, x = dLvonF(F * 1000, o);
     s.append(el('circle', { cx: X(x), cy: Y(F), r: 6, fill: C.F }));
     line(s, X(0), Y(F), X(x), Y(F), { stroke: C.F, 'stroke-dasharray': '6 5', 'stroke-width': 1.5 });
-    txtI(s, X(0) + 8, Y(F) - 8, 'F', 'p0,2', { fill: C.F, 'font-weight': 600 }, o.frageF ? ' = ?' : ` = ${fmt(F, 1)} kN`);
+    txtI(s, X(0) + 8, Y(F) - 12, 'F', 'p0,2', { fill: C.F, 'font-weight': 600 }, o.frageF ? ' = ?' : ` = ${fmt(F, 1)} kN`);
   }
   return gross(s, 18);
 }
@@ -199,7 +200,7 @@ export function kvAusschnitt(o: KvOpt) {
 // ---------------------------------------------------------------- Zugstab (Hooke)
 export function zugstab(o: { d?: string; L0: string; dL?: string; F?: string; name?: string; seil?: boolean }) {
   const s = blatt(220, 'Zugstab unter Last');
-  const y = 110, x0 = 120, x1 = 470, hm = o.seil ? 8 : 12;
+  const y = 110, x0 = 120, x1 = 456, hm = o.seil ? 8 : 12;
   s.append(el('rect', { x: 40, y: 50, width: 80, height: 120, fill: 'url(#' + s.getAttribute('data-mid') + 'hat)', stroke: '#555' }));
   s.append(el('rect', { x: x0, y: y - hm, width: x1 - x0, height: 2 * hm, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': LB.breit }));
   if (o.dL) s.append(el('rect', { x: x1, y: y - hm, width: 34, height: 2 * hm, fill: '#dbe7f6', stroke: C.STAHLRAND, 'stroke-dasharray': '4 3' }));
@@ -208,7 +209,7 @@ export function zugstab(o: { d?: string; L0: string; dL?: string; F?: string; na
   massH(s, x0, x1, y + 62, o.L0, y + hm);
   if (o.dL) {
     line(s, x1, y + hm, x1, y + 34); line(s, xe, y + hm, xe, y + 34);
-    txt(s, xe + 4, y + 40, o.dL, { 'font-size': FS, fill: C.L, 'font-weight': 600, 'text-anchor': 'end' });
+    txt(s, xe + 8, y + 42, o.dL, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
   }
   if (o.d) txt(s, (x0 + x1) / 2, y - hm - 12, o.d, { 'font-size': FS, fill: C.L, 'text-anchor': 'middle', 'font-weight': 600 });
   if (o.name) txt(s, 600, 34, o.name, { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'end' });
@@ -458,7 +459,8 @@ export function woehler(w: Woehler, o: { punkt?: { N: number; s: number }; sMax?
   txt(s, X(3e4), Y(woehlerSigma(w, 3e4)) - 14, 'zeitfest', { 'font-size': FS, fill: C.GRAU });
   txt(s, X(1e7), Y(w.sD) - 14, 'dauerfest', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'middle' });
   if (o.zeigeD) {
-    txtI(s, x0 + 8, Y(w.sD) + 24, 'σ', 'D', { fill: C.R, 'font-weight': 600 }, ` = ${w.sD} N/mm²`);
+    const rechts = o.punkt !== undefined && X(o.punkt.N) < x0 + 180; // die Ablese-Linie geht sonst durch den Text
+    txtI(s, rechts ? x1 - 4 : x0 + 8, Y(w.sD) + 24, 'σ', 'D', { fill: C.R, 'font-weight': 600, 'text-anchor': rechts ? 'end' : 'start' }, ` = ${w.sD} N/mm²`);
   }
   if (o.punkt) {
     s.append(el('circle', { cx: X(o.punkt.N), cy: Y(o.punkt.s), r: 6, fill: C.F }));
@@ -484,7 +486,7 @@ export function ultraschall(o: { dicke: string; xFehler?: number; xRueck: number
     txt(s, wx + 128, fy + 6, 'Fehler', { 'font-size': FS, fill: C.INK });
   }
   massV(s, wy, wy + wh, wx - 8 + 0, '', wx);
-  txt(s, wx + 10, wy + wh - 12, o.dicke, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
+  txt(s, wx - 8, wy + wh + 26, o.dicke, { 'font-size': FS, fill: C.L, 'font-weight': 600 });
   // Bildschirm
   const bx = 290, by = 70, bw = 320, bh = 200;
   s.append(el('rect', { x: bx, y: by, width: bw, height: bh, fill: '#13202c', rx: 8 }));
@@ -501,7 +503,8 @@ export function ultraschall(o: { dicke: string; xFehler?: number; xRueck: number
   if (o.xFehler !== undefined) echo(o.xFehler, 70, '#ffb26b');
   txt(s, X(0) + 10, by + 28, 'Sendeimpuls', { 'font-size': 16, fill: '#d4e4f4' });
   txt(s, X(o.xRueck), by + 52, 'Rückwand', { 'font-size': 16, fill: '#d4e4f4', 'text-anchor': o.xRueck > 7 ? 'end' : 'middle' });
-  if (o.xFehler !== undefined) txt(s, X(o.xFehler), base - 80, o.frage ? 'Fehler ?' : 'Fehler', { 'font-size': 16, fill: '#ffd2a8', 'text-anchor': 'middle' });
+  const nah = o.xFehler !== undefined && o.xRueck - o.xFehler < 2.2 && o.xFehler > 2.4; // Rückwand-Zacke dicht daneben: nach links
+  if (o.xFehler !== undefined) txt(s, X(o.xFehler) + (nah ? 6 : 0), base - 80, o.frage ? 'Fehler ?' : 'Fehler', { 'font-size': 16, fill: '#ffd2a8', 'text-anchor': nah ? 'end' : 'middle' });
   txt(s, bx + bw / 2, by + bh + 50, 'Skalenteile auf dem Bildschirm', { 'font-size': FS, fill: C.GRAU, 'text-anchor': 'middle' });
   return gross(s, 18);
 }

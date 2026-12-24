@@ -187,15 +187,17 @@ export function biegeteil(o: BiegeOpt): S {
   if (o.a1 && o.tA1) {
     const [xe, ye] = P(R + t / 2, o.a1), dx = Math.cos(o.a1 * RAD), dy = -Math.sin(o.a1 * RAD);
     const ex = xe + dx * L2, ey = ye + dy * L2;
-    txt(s, ex - 14, Math.max(ey + 4, 40), o.tA1, { 'text-anchor': 'end', fill: C.GRAU, 'font-weight': 600 });
+    // auf der Innenseite des gestrichelten Schenkels, nicht auf der Kante
+    const g = t / 2 + 14, qx = ex - dx * 20 - Math.sin(o.a1 * RAD) * g, qy = ey - dy * 20 - Math.cos(o.a1 * RAD) * g;
+    txt(s, qx, Math.max(qy + 7, 24), o.tA1, { 'text-anchor': o.a1 > 35 ? 'end' : 'middle', fill: C.GRAU, 'font-weight': 600 });
   }
   // Radius r_2 (Innenradius) und Dicke s
   if (o.tR) {
     const m = o.a2 / 2;
     const [rx, ry] = P(R, m);
     line(s, cx, cy, rx, ry, { stroke: C.L, 'stroke-width': 1.6, 'marker-end': ref(s, 'D') });
-    const [tx, ty] = P(R * 0.5, m);
-    txt(s, tx - 6, ty - 8, o.tR, { 'text-anchor': 'end', fill: C.L, 'font-weight': 600 });
+    // links der senkrechten Hilfslinie: dort liegen weder Winkelbogen noch Pfeil
+    txt(s, cx - 10, cy + 30, o.tR, { 'text-anchor': 'end', fill: C.L, 'font-weight': 600 });
   }
   if (o.tS) {
     const x = cx - L1 + 40;
@@ -235,13 +237,14 @@ export function biegeverfahren(art: BiegeVerf, o: { namen?: boolean } = {}): S {
     }
     case 'u': {
       wz(s, cx - 60, 50, 120, 150);
-      wzPfad(s, `M ${cx - 200} 160 L ${cx - 76} 160 L ${cx - 76} 300 L ${cx - 200} 300 Z`);
-      wzPfad(s, `M ${cx + 200} 160 L ${cx + 76} 160 L ${cx + 76} 300 L ${cx + 200} 300 Z`);
+      wzPfad(s, `M ${cx - 160} 160 L ${cx - 76} 160 L ${cx - 76} 300 L ${cx - 160} 300 Z`);
+      wzPfad(s, `M ${cx + 160} 160 L ${cx + 76} 160 L ${cx + 76} 300 L ${cx + 160} 300 Z`);
       wz(s, cx - 74, 226, 148, 30); // Gegenhalter
       blechPfad(s, `M ${cx - 74} 120 L ${cx - 62} 120 L ${cx - 62} 202 L ${cx + 62} 202 L ${cx + 62} 120 L ${cx + 74} 120 L ${cx + 74} 214 L ${cx - 74} 214 Z`);
       kraft(s, cx, 14, cx, 46, 'F_1', cx + 14, 36);
       kraft(s, cx, 300, cx, 262, 'F_2', cx + 14, 290);
-      name(s, cx + 90, 245, 'Gegenhalter', 'start');
+      line(s, cx + 66, 244, cx + 172, 244); s.append(el('circle', { cx: cx + 66, cy: 244, r: 3, fill: C.INK }));
+      name(s, cx + 178, 251, 'Gegenhalter', 'start');
       break;
     }
     case 'schwenk': {
@@ -517,7 +520,7 @@ export function presse(o: { H?: string; h?: string } = {}): S {
   line(s, cx, cy, px, py, { 'stroke-width': 6, stroke: C.GRAU });
   line(s, cx, cy, cx, cy + r, { stroke: C.GRAU, 'stroke-dasharray': '4 3' });
   pfad(s, `M ${cx} ${cy + 22} A 22 22 0 0 0 ${cx + 22 * Math.sin(a * RAD)} ${cy + 22 * Math.cos(a * RAD)}`, { stroke: C.INK });
-  txt(s, cx + 8, cy + 48, 'α', { 'font-style': 'italic' });
+  txt(s, cx + 5, cy + 46, 'α', { 'font-style': 'italic' });
   line(s, px, py, cx, 230, { 'stroke-width': 10, stroke: '#9aa5b1' });
   s.append(el('circle', { cx, cy, r: 6, fill: C.INK }));
   wz(s, cx - 50, 230, 100, 40); // Stössel

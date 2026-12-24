@@ -1,7 +1,7 @@
 // Bilder für das Kapitel «Festigkeitslehre rechnen»: Zug, Druck, Flächenpressung, Abscherung, Biegung, Torsion.
 // Farben: Kräfte magenta (C.F), Masse blau (C.L), Momente grün (C.M), tragende Fläche orange (C.V), Resultat violett (C.R).
 // Jedes Bild kann die tragende Fläche hervorheben (hervor) und ein Resultat zeigen (ergebnis).
-import { C, MASS, blatt, drehbock, el, kraft, line, massH, massV, mittellinie, moment, ref, txt } from '../../../core/draw/svg';
+import { C, MASS, blatt, drehbock, el, kraft, line, massH, massV, mittellinie, moment, ref, txt, gross } from '../../../core/draw/svg';
 
 const mitte = { 'text-anchor': 'middle' };
 const fett = { 'font-weight': 600 };
@@ -64,7 +64,7 @@ export function stab(o: Extra & { d: string; F: string; art: 'zug' | 'druck'; we
   // Schnitt
   const cx = 320;
   line(s, cx, Y - 34, cx, Y + 34, { stroke: C.V, 'stroke-width': 2, 'stroke-dasharray': '7 4' });
-  line(s, cx, Y + 36, cx, 172, { stroke: C.GRAU, 'stroke-dasharray': '3 4' });
+  line(s, cx, Y + 36, cx, 136, { stroke: C.GRAU, 'stroke-dasharray': '3 4' });
   querschnitt(s, cx, 226, 60, { r: o.rohr ? o.rohr.ri * 60 : undefined, label: o.d, hervor: o.hervor, unter: o.rohr ? `Ring, Wand ${o.rohr.s}` : undefined });
   return fertig(s, 320, o);
 }
@@ -214,14 +214,15 @@ export function zapfen(o: Extra & { d: string; l: string; F: string }) {
   s.append(el('rect', { x: 250, y: 161, width: 160, height: 34, fill: C.GESTELL, stroke: C.INK }));
   kraft(s, 330, 10, 330, 80, o.F, 346, 44, { 'font-size': 18 });
   massH(s, 260, 400, 228, o.l, 196);
-  massV(s, 85, 145, 430, o.d, 402);
+  massV(s, 85, 145, 430, '', 402);
+  txt(s, 418, 174, o.d, { fill: C.L, 'font-size': 18 }); // länger als das Mass: waagrecht darunter
   // projizierte Fläche
   // rechts kompakt, damit die Masszahlen am Handy ≥ 9 px bleiben
-  s.append(el('rect', { x: 458, y: 85, width: 104, height: 60, ...(o.hervor ? FLAECHE : { fill: '#eef1f4', stroke: C.STAHLRAND, 'stroke-width': 1.4 }) }));
-  txt(s, 510, 121, 'A = d · l', { ...mitte, ...fett, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU });
-  txt(s, 510, 172, 'projizierte', { ...mitte, 'font-size': 16, fill: C.GRAU });
-  txt(s, 510, 192, 'Fläche', { ...mitte, 'font-size': 16, fill: C.GRAU });
-  return fertig(s, 310, o);
+  s.append(el('rect', { x: 508, y: 85, width: 104, height: 60, ...(o.hervor ? FLAECHE : { fill: '#eef1f4', stroke: C.STAHLRAND, 'stroke-width': 1.4 }) }));
+  txt(s, 560, 121, 'A = d · l', { ...mitte, ...fett, 'font-size': 17, fill: o.hervor ? C.V : C.GRAU });
+  txt(s, 560, 172, 'projizierte', { ...mitte, 'font-size': 17, fill: C.GRAU });
+  txt(s, 560, 192, 'Fläche', { ...mitte, 'font-size': 17, fill: C.GRAU });
+  return gross(fertig(s, 310, o), 17);
 }
 
 /** Prismenführung wie im QN Nr. 5: links Ansicht von vorne (Breite a, Nut b), rechts projizierte Fläche von oben.
@@ -426,7 +427,8 @@ export function achse2(o: Extra & { F1: string; F2: string; pos1: number; pos2: 
   mittellinie(s, XA - 40, y, XB + 40, y);
   txt(s, XA - 46, y + 46, 'A', { ...fett, 'font-size': 17 });
   txt(s, XB + 34, y + 46, 'B', { ...fett, 'font-size': 17 });
-  kraft(s, X1, 30, X1, y - 16, o.F1, X1 + 10, 52, { 'font-size': 18 });
+  const eng = X2 - X1 < 110; // wenig Platz: F_1 links vom Pfeil anschreiben
+  kraft(s, X1, 30, X1, y - 16, o.F1, X1 + (eng ? -10 : 10), 52, { 'font-size': 18, 'text-anchor': eng ? 'end' : 'start' });
   kraft(s, X2, 30, X2, y - 16, o.F2, X2 + 10, 52, { 'font-size': 18 });
   if (o.zeigeMb) {
     const xs = o.zeigeMb === 'zwischen' ? [X1, (X1 + X2) / 2, X2] : [o.zeigeMb === 1 ? X1 : X2];

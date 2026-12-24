@@ -1,7 +1,7 @@
 // Eigene Bilder zum Kapitel «Nichteisenmetalle und Sinterwerkstoffe» (keine Buchbilder).
 // Bezeichnungen farbig zerlegt (Baustein «zerlegt» aus dem Kapitel Stahlbezeichnungen), Bauteile mit Werkstoffschild,
 // Dichtebalken, Aushärten, Sinterablauf, Masskörper für Massenrechnungen.
-import { blatt, C, el, line, LB, massH, massV, txt, strichpunkt } from '../../../core/draw/svg';
+import { blatt, C, el, line, LB, massH, massV, ref, txt, strichpunkt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { FB, zerlegt, type Seg } from '../bezeichnung/bilder';
 import {
@@ -145,7 +145,8 @@ export function dichteBalken(o: { frage?: Metall; reihe?: Metall[]; ohneWert?: M
     const fr = o.frage === m;
     txt(s, x0 - 12, y + 25, fr ? '?' : st.name.replace(' (CuZn)', ''), { 'font-size': 21, 'text-anchor': 'end', fill: fr ? C.F : C.INK, 'font-weight': fr ? 700 : 400 });
     s.append(el('rect', { x: x0, y: y + 6, width: st.rho * sc, height: H - 14, fill: FARBE[m] ?? '#ccc', stroke: C.INK, 'stroke-width': LB.schmal }));
-    txt(s, x0 + st.rho * sc + 8, y + 26, o.ohneWert === m ? '?' : fmt(st.rho, 2), { 'font-size': 21, fill: o.ohneWert === m ? C.F : C.L, 'font-weight': 600 });
+    const nah = st.rho > 3.8 && st.rho < GRENZE_RHO; // Wert in den Balken, sonst läuft die Grenzlinie durch die Zahl
+    txt(s, x0 + st.rho * sc + (nah ? -8 : 8), y + 26, o.ohneWert === m ? '?' : fmt(st.rho, 2), { 'font-size': 21, fill: o.ohneWert === m ? C.F : C.L, 'font-weight': 600, 'text-anchor': nah ? 'end' : 'start' });
   });
   const xg = x0 + GRENZE_RHO * sc;
   const yEnd = y0 + reihe.length * H;
@@ -229,8 +230,10 @@ export function koerper(o: { form: 'platte' | 'stange' | 'buchse'; l: number; b?
     s.append(el('path', { d: `M${x + w},${y} l${dx},${dy} v${h} l${-dx},${-dy} z`, fill: '#b9c3cf', stroke: C.INK, 'stroke-width': LB.breit }));
     massH(s, x, x + w, y + h + 44, `${fmt(o.l)}`, y + h);
     massV(s, y, y + h, x - 30, `${fmt(o.h!)}`, x);
-    line(s, x + w + 10, y + 4, x + w + dx + 10, y + dy + 4, { stroke: C.L });
-    txt(s, x + w + dx / 2 + 22, y + dy / 2 + 14, `${fmt(o.b!)}`, { 'font-size': 23, fill: C.L });
+    // Breite an der unteren rechten Kante, ausserhalb des Körpers
+    line(s, x + w + 4, y + h, x + w + 26, y + h); line(s, x + w + dx + 4, y + h + dy, x + w + dx + 26, y + h + dy);
+    line(s, x + w + 20, y + h, x + w + dx + 20, y + h + dy, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+    txt(s, x + w + dx / 2 + 32, y + h + dy / 2 + 18, `${fmt(o.b!)}`, { 'font-size': 20, fill: C.L });
   } else {
     const x = 150, y = 150, L = 330;
     const R = 62, r = o.form === 'buchse' ? 62 * (o.d! / o.D!) : 0;
@@ -241,7 +244,7 @@ export function koerper(o: { form: 'platte' | 'stange' | 'buchse'; l: number; b?
     massV(s, y - R, y + R, x + L + 44, `⌀${fmt(o.form === 'buchse' ? o.D! : o.d!)}`, x + L);
     if (r) massV(s, y - r, y + r, x - 36, `⌀${fmt(o.d!)}`, x);
   }
-  txt(s, 30, 288, 'Masse in mm', { 'font-size': 19, fill: C.GRAU });
+  txt(s, 30, 288, 'Masse in mm', { 'font-size': 20, fill: C.GRAU });
   return s;
 }
 
