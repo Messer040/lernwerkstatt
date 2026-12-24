@@ -98,7 +98,7 @@ export function bemassungsart(art: Art, xs: number[]): S {
     const zeilen = [['Pos.', 'X', 'Y'], ...xs.map((x, i) => [String(i + 1), String(x), '10'])];
     zeilen.forEach((z, r) => z.forEach((t, c) => {
       s.append(el('rect', { x: tx + c * 70, y: ty + r * 26, width: 70, height: 26, fill: r ? '#fff' : '#eef2f7', stroke: C.INK, 'stroke-width': 1 }));
-      txt(s, tx + c * 70 + 35, ty + r * 26 + 19, t, { 'text-anchor': 'middle', 'font-size': 16, fill: r && c ? C.L : C.INK });
+      txt(s, tx + c * 70 + 35, ty + r * 26 + 19, t, { 'text-anchor': 'middle', 'font-size': 18, fill: r && c ? C.L : C.INK });
     }));
   }
   return s;
@@ -184,7 +184,9 @@ export function lochkreis(n: number, d: number): S {
   p.forEach(([x, y]) => kreis(s, x, y, 11, 2));
   // Sehne zwischen zwei Nachbarn (blau, gestrichelt)
   linie(s, p[0][0], p[0][1], p[1][0], p[1][1], 2, C.L, { 'stroke-dasharray': '6 4' });
-  txt(s, (p[0][0] + p[1][0]) / 2 + 10, (p[0][1] + p[1][1]) / 2 - 6, 's', { 'font-size': FS, fill: C.L, 'font-style': 'italic' });
+  // Zeichen s auf der Innenseite der Sehne, frei vom Teilkreis
+  const am = Math.PI / n - Math.PI / 2, rs = rt * Math.cos(Math.PI / n) - 17;
+  txt(s, cx + rs * Math.cos(am), cy + rs * Math.sin(am) + 5, 's', { 'font-size': FS, fill: C.L, 'font-style': 'italic', 'text-anchor': 'middle' });
   zahl(s, 410, 60, `Teilkreis ⌀${d}`, { 'text-anchor': 'start' });
   zahl(s, 410, 92, `${n}× gleichmässig verteilt`, { 'text-anchor': 'start', 'font-size': 17 });
   return s;
@@ -213,11 +215,11 @@ export function formsymbole(): S {
 
 // ---------- Lochplatte: funktionsgerecht ----------
 export function lochplatte(abst: string): S {
-  const s = blatt(240, 'Lochplatte');
+  const s = blatt(248, 'Lochplatte');
   poly(s, [[90, 110], [550, 110], [550, 200], [90, 200]]);
   [200, 440].forEach((x) => { kreis(s, x, 155, 16); mitte(s, x, 92, x, 218); });
   massW(s, 200, 440, 60, abst, 92);
-  notiz(s, 90, 228, 'Gegenstück: zwei Zylinderstifte im gleichen Abstand');
+  notiz(s, 90, 238, 'Gegenstück: zwei Zylinderstifte im gleichen Abstand');
   return s;
 }
 
@@ -256,13 +258,14 @@ export function koordinaten(p1: [number, number], p2: [number, number]): S {
   s.append(el('circle', { cx: x0, cy: y0, r: 7, fill: '#fff', stroke: C.INK, 'stroke-width': DUENN }));
   linie(s, x0 - 7, y0, x0 + 7, y0); linie(s, x0, y0 - 7, x0, y0 + 7);
   const pts = [p1, p2].map(([x, y]) => [x0 + x * k, y0 - y * k]);
-  pts.forEach(([x, y], i) => { kreis(s, x, y, 12, 2); mitte(s, x - 20, y, x + 20, y); mitte(s, x, y - 20, x, y + 20); txt(s, x + 14, y - 14, String(i + 1), { 'font-size': 18, fill: C.L, 'font-weight': 600 }); });
+  pts.forEach(([x, y], i) => { kreis(s, x, y, 12, 2); mitte(s, x - 20, y, x + 20, y); mitte(s, x, y - 20, x, y + 20); const [ox, oy] = pts[1 - i], links = ox > x && oy < y; // Nummer nicht auf die Verbindungslinie
+    txt(s, x + (links ? -14 : 14), y - 14, String(i + 1), { 'font-size': 18, fill: C.L, 'font-weight': 600, 'text-anchor': links ? 'end' : 'start' }); });
   linie(s, pts[0][0], pts[0][1], pts[1][0], pts[1][1], 1.6, C.L, { 'stroke-dasharray': '6 4' });
   const tx = 490, ty = 30;
   const zeilen = [['Pos.', 'X', 'Y'], ['1', String(p1[0]), String(p1[1])], ['2', String(p2[0]), String(p2[1])]];
   zeilen.forEach((z, r) => z.forEach((t, c) => {
     s.append(el('rect', { x: tx + c * 46, y: ty + r * 28, width: 46, height: 28, fill: r ? '#fff' : '#eef2f7', stroke: C.INK, 'stroke-width': 1 }));
-    txt(s, tx + c * 46 + 23, ty + r * 28 + 20, t, { 'text-anchor': 'middle', 'font-size': 16, fill: r && c ? C.L : C.INK });
+    txt(s, tx + c * 46 + 23, ty + r * 28 + 20, t, { 'text-anchor': 'middle', 'font-size': 18, fill: r && c ? C.L : C.INK });
   }));
   notiz(s, x0 + 12, y0 + 26, 'Nullpunkt');
   return s;
@@ -397,7 +400,7 @@ export function hebelKontur(R1: number, R2: number, L: number, loesung = false):
   };
   rad(cx1, r1, `R${R1}`, Math.PI * 0.75, true);
   rad(cx2, r2, `R${R2}`, Math.PI * 0.3, false);
-  txt(s, cx1 + 6, cy - 8, '0/0', { 'font-size': 16, fill: C.GRAU });
+  txt(s, cx1 + r1 * 0.5 + 6, cy - 8, '0/0', { 'font-size': 16, fill: C.GRAU });
   if (loesung) {
     const st = { 'stroke-dasharray': '6 4' };
     linie(s, cx1, cy, T1[0], T1[1], 1.8, C.L, st);
@@ -405,7 +408,9 @@ export function hebelKontur(R1: number, R2: number, L: number, loesung = false):
     // Winkel β zwischen Senkrechter und Radius
     const rb = Math.min(r1 * 0.7, 44);
     s.append(el('path', { d: `M${cx1},${cy - rb} A${rb} ${rb} 0 0 1 ${cx1 + rb * sb},${cy - rb * cb}`, fill: 'none', stroke: C.L, 'stroke-width': 1.6 }));
-    txt(s, cx1 + 4, cy - rb - 8, 'β', { 'font-size': 19, fill: C.L, 'font-weight': 700 });
+    // zwischen Kontur und der Hilfslinie der Erklärung (Tangente um R2 nach innen geschoben)
+    const rq = r1 - r2 / 2;
+    txt(s, cx1 + (rq * sb) / cb + 9, cy - rq * cb + 7, 'β', { 'font-size': 19, fill: C.L, 'font-weight': 700 });
   }
   [[T1, 'T1'], [T2, 'T2']].forEach(([p, n]) => {
     const [px, py] = p as number[];
@@ -589,7 +594,7 @@ export function bogenSehne(R: number, a: number, bTxt: string, sTxt: string): S 
 
 // ---------- Funktionsmass, Nichtfunktionsmass, Hilfsmass (NA 2.5.1.4) ----------
 export function bolzenMasse(a: number, b: number, c: number, d: number, tb: string, L: string): S {
-  const s = blatt(250, 'Bolzen mit Sicherungsring');
+  const s = blatt(290, 'Bolzen mit Sicherungsring');
   poly(s, [[60, 110], [110, 110], [110, 132], [470, 132], [470, 138], [480, 138], [480, 132], [574, 132], [580, 138], [580, 182], [574, 188], [480, 188], [480, 182], [470, 182], [470, 188], [110, 188], [110, 210], [60, 210]]);
   mitte(s, 46, 160, 596, 160);
   massW(s, 60, 110, 84, String(a), 110, 110);
@@ -597,7 +602,9 @@ export function bolzenMasse(a: number, b: number, c: number, d: number, tb: stri
   massW(s, 480, 580, 84, String(c), 132, 138);
   massW(s, 60, 580, 40, L, 110, 132);
   massSleer(s, 132, 188, 616, 574);
-  zahl(s, 608, 160, `⌀${d} f7`, { transform: 'rotate(-90 608 160)' });
+  // Platzmangel: Masszahl in der Verlängerung der Masslinie (NA S. 60)
+  linie(s, 616, 188, 616, 282);
+  zahl(s, 608, 240, `⌀${d} f7`, { transform: 'rotate(-90 608 240)' });
   nummer(s, 30, 84, 1);
   nummer(s, 290 - breite(`${b} ${tb}`) / 2 - 18, 70, 2);
   nummer(s, 530 - breite(String(c)) / 2 - 18, 70, 3);
@@ -647,22 +654,24 @@ export function polar(r: number, phi: number, loes?: [string, string]): S {
   kreis(s, cx, cy, R, KANTE, FUELL);
   mitte(s, cx - R - 16, cy, cx + R + 16, cy); mitte(s, cx, cy - R - 16, cx, cy + R + 16);
   notiz(s, cx + R + 16, cy + 6, 'X', { fill: C.INK, 'font-size': 18 });
-  notiz(s, cx + 10, cy - R + 4, 'Y', { fill: C.INK, 'font-size': 18 });
+  notiz(s, cx + 8, cy - R - 8, 'Y', { fill: C.INK, 'font-size': 18 });
   const w = (phi * Math.PI) / 180, px = cx + r * k * Math.cos(w), py = cy - r * k * Math.sin(w);
   linie(s, cx, cy, px, py, 1.2, C.L, { 'stroke-dasharray': '6 4' });
   s.append(el('path', { d: `M${cx + 34},${cy} A34 34 0 ${phi > 180 ? 1 : 0} 0 ${cx + 34 * Math.cos(w)},${cy - 34 * Math.sin(w)}`, fill: 'none', stroke: C.M, 'stroke-width': 1.6 }));
   kreis(s, px, py, 11, 2);
   s.append(el('circle', { cx, cy, r: 7, fill: '#fff', stroke: C.INK, 'stroke-width': DUENN }));
   linie(s, cx - 7, cy, cx + 7, cy); linie(s, cx, cy - 7, cx, cy + 7);
-  txt(s, px + (Math.cos(w) >= 0 ? 16 : -28), py + (Math.sin(w) >= 0 ? -12 : 24), '1', { 'font-size': 18, fill: C.L, 'font-weight': 600 });
+  // Nummer aussen; liegt sie dort auf der Kontur, dann auf der Innenseite
+  const ny = py - cy + (Math.sin(w) >= 0 ? -18 : 18), aussen = Math.hypot(Math.abs(px - cx) + 22, ny) < R - 12, re = Math.cos(w) >= 0 === aussen;
+  txt(s, px + (re ? 16 : -28), py + (!aussen ? (Math.sin(w) >= 0 ? 3 : 9) : Math.sin(w) >= 0 ? -12 : 24), '1', { 'font-size': 18, fill: C.L, 'font-weight': 600 });
   // Tabelle
   const tx = 360, ty = 40;
   const kopf = loes ? ['Pos.', 'r', 'φ', 'X', 'Y'] : ['Pos.', 'r', 'φ'];
   const zeile = loes ? ['1', String(r), `${phi}°`, loes[0], loes[1]] : ['1', String(r), `${phi}°`];
-  const cw = loes ? 54 : 80;
+  const cb = loes ? [48, 44, 52, 66, 66] : [80, 80, 80], cx0 = (c: number) => tx + cb.slice(0, c).reduce((a, b) => a + b, 0);
   [kopf, zeile].forEach((z, ri) => z.forEach((t, c) => {
-    s.append(el('rect', { x: tx + c * cw, y: ty + ri * 28, width: cw, height: 28, fill: ri ? '#fff' : '#eef2f7', stroke: C.INK, 'stroke-width': 1 }));
-    txt(s, tx + c * cw + cw / 2, ty + ri * 28 + 20, t, { 'text-anchor': 'middle', 'font-size': 18, fill: ri && c ? C.L : C.INK });
+    s.append(el('rect', { x: cx0(c), y: ty + ri * 28, width: cb[c], height: 28, fill: ri ? '#fff' : '#eef2f7', stroke: C.INK, 'stroke-width': 1 }));
+    txt(s, cx0(c) + cb[c] / 2, ty + ri * 28 + 20, t, { 'text-anchor': 'middle', 'font-size': 18, fill: ri && c ? C.L : C.INK });
   }));
   notiz(s, tx, ty + 86, 'φ ab der X-Achse,', { 'font-size': 18 });
   notiz(s, tx, ty + 110, 'gegen den Uhrzeigersinn', { 'font-size': 18 });
