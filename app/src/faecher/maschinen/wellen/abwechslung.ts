@@ -62,7 +62,7 @@ const W39: Task = task<P39>({
   loesung: (p) => {
     const w = WELLEN[p.i], g = Math.max(w[p.j - 1][0], w[p.j][0]);
     return [
-      `Formel ohne Zahlen: ${eq(l('L') + ' = l₁ + l₂ + l₃ + …')} und Volllinien = Abschnitte − 1`,
+      `Formel ohne Zahlen: ${eq(l('L') + ' = l₁ + l₂ + l₃ + …')}`,
       `a) ${eq(l('L') + ' = ' + w.map((t) => t[1]).join(' + ') + ` = <b>${lang39(p)} mm</b>`)}`,
       `b) ${w.length} Abschnitte, also ${w.length} − 1 = <b>${w.length - 1} Volllinien</b>. Dazu kommen die zwei Stirnflächen am Umriss.`,
       `c) Die Linie geht über den ganzen grösseren Durchmesser: <b>${g} mm</b>.`,

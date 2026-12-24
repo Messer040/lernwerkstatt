@@ -63,9 +63,9 @@ Mach zuerst eine Skizze (Halbschnitt, obere Hälfte genügt). Zeichne jeden Ring
     const Fe = p.links ? 'A' : 'B', Lo = p.links ? 'B' : 'A', nachAussen = p.links === p.nachLinks;
     const deckel = p.aussen === 'deckel' ? 'Lagerdeckel' : 'Sicherungsring in der Bohrung', mutter = p.innen === 'mutter' ? 'Nutmutter' : 'Sicherungsring auf der Welle';
     return [
-      `Formel ohne Zahlen: Haltestellen = Festlager (2 Ringe · 2 Seiten) + Loslager (1 Ring · 2 Seiten)`,
+      'Formel ohne Zahlen: Haltestellen = Summe aller Ringseiten, an denen etwas anliegt',
       `a) <b>Lager ${Fe} ist das Festlager</b>: Innenring und Aussenring sind auf beiden Seiten gehalten. ${Lo} ist das Loslager.`,
-      'b) 4 + 2 = <b>6 Haltestellen</b>. Der Aussenring des Loslagers hat keine.',
+      'b) Festlager: 2 Ringe · 2 Seiten = 4. Loslager: 1 Ring · 2 Seiten = 2. Zusammen 4 + 2 = <b>6 Haltestellen</b>. Der Aussenring des Loslagers hat keine.',
       `c) Kraft nach ${p.nachLinks ? 'links' : 'rechts'}: ${nachAussen ? 'Wellenbund' : mutter} → Innenring → Kugeln → Aussenring → <b>${nachAussen ? deckel : 'Gehäuseschulter'} bei ${Fe}</b>. Das Loslager trägt davon nichts.`,
       `d) Die Welle ist bei ${Fe} festgehalten und wächst nach ${p.links ? 'rechts' : 'links'}. Darum rutscht der <b>Aussenring von ${Lo} nach ${p.links ? 'rechts' : 'links'}</b> in der Gehäusebohrung.`,
       'Vergleiche deine Skizze mit dem Bild: Bund, Schulter, Deckel und Luft am Loslager vorhanden?',

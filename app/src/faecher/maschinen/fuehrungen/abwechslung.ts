@@ -73,7 +73,7 @@ const FU35: Task = task<{ m: number }>({
       `e) Wälzkörper / Stahl: 0,003 bis 0,001. ${eq(f('F') + ` = 0,003 · ${fmt(N, 1)} N = ` + f(`<b>${fmt(N * 0.003, 2)} N</b>`))}. Das ist ein Finger statt zwei Hände. (Dichtungen und Vorspannung kommen in Wirklichkeit dazu.)`,
     ];
   },
-  loesungsbild: (p) => A.kraftSaeulen(['trocken', 'geschmiert', 'Wälzführung'], [0.2, 0.1, 0.003].map((x) => x * p.m * g), [0.2, 0.1, 0.003].map((x) => `${fmt(x * p.m * g, x < 0.01 ? 1 : 0)} N`)),
+  loesungsbild: (p) => A.kraftSaeulen(['trocken', 'geschmiert', 'Wälzführung'], [0.2, 0.1, 0.003].map((x) => x * p.m * g), [0.2, 0.1, 0.003].map((x) => `${fmt(x * p.m * g, x < 0.01 ? 2 : 1)} N`)),
 });
 
 // ---------- fu36: Messreihe Reibkraft über Geschwindigkeit ----------
@@ -129,7 +129,7 @@ const FU37: Task = task<P37>({
   ],
   tipps: () => ['Die Form gleicht einem Trapez, das auf der kurzen Seite steht.', 'Zeichne links ein rechtwinkliges Dreieck: Höhe h, Winkel 60°. Das seitliche Stück ist h : tan 60°.', 'Neigung 1 : 100: Auf 100 mm Länge wird die Leiste 1 mm dicker.'],
   loesung: (p) => [
-    `Formel ohne Zahlen: ${eq(l('b_unten') + ' = ' + l('b_oben') + ' − 2 · ' + l('h') + ' : tan 60°')} und Weg = Spiel · 100`,
+    `Formel ohne Zahlen: ${eq('tan α = ' + l('h') + ' : ' + l('x'))} (x = seitliches Stück auf einer Seite) und Neigung = Dickenunterschied : Länge`,
     `a) Seitliches Stück: ${eq(`${p.h} mm : tan 60° = ${fmt(p.h / Math.tan(Math.PI / 3), 2)} mm`)}. ${eq(l('b_unten') + ` = ${p.b} − 2 · ${fmt(p.h / Math.tan(Math.PI / 3), 2)} = ` + l(`<b>${fmt(fuss(p), 1)} mm</b>`))}`,
     'b) Das Gewicht liegt auf den <b>waagrechten Flächen</b>.', 'c) Die <b>schrägen Flächen</b> greifen unter den Überhang. Darum hebt der Schlitten nicht ab.',
     `d) ${eq(`${fmt(p.s, 2)} mm · 100 = ` + l(`<b>${fmt(p.s * 100, 0)} mm</b>`))}. So stellt man feinfühlig nach: Ein grosser Weg gibt eine kleine Änderung.`,

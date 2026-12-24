@@ -100,13 +100,33 @@ const VORSCHUB: ErklTexte = {
   test: 'n_2 = n_1 · z_1 : z_2, v_f = π · d_3 · n_2. z_1 ist die Gangzahl der Schnecke.',
 };
 
+const WIRKUNG: ErklTexte = {
+  lesen: ['Orange: Leistung, die am Abtrieb ankommt.', 'Magenta: Verlust, er wird zu Wärme.', 'η ist der Anteil, der ankommt.'],
+  alltag: 'Reibst du die Hände fest, werden sie warm. Bei der Schnecke gleiten die Flächen aufeinander, darum wird das Öl warm.',
+  falle: 'Wirkungsgrade addieren. Stufen hintereinander werden multipliziert, η_ges ist immer kleiner als 1.',
+  test: 'P_2 = P_1 · η, M_2 = M_1 · i · η. Der Rest von P_1 ist der Verlust.',
+};
+const SAEGEZAHN: ErklTexte = {
+  lesen: ['Nach rechts: Fahrgeschwindigkeit. Nach oben: Motordrehzahl.', 'Jede schräge Linie ist ein Gang.', 'Gestrichelt: Schalten bei gleicher Geschwindigkeit.'],
+  alltag: 'Im Auto hörst du es: Der Motor wird immer höher, dann schaltet der Fahrer, und der Ton fällt.',
+  falle: 'Die Spitze des falschen Gangs ablesen. Zuerst die richtige Linie suchen.',
+  test: 'Gleiches v: i_a : i_b = n_a : n_b. Höherer Gang heisst kleineres i und weniger Moment am Rad.',
+};
+const WAHL: ErklTexte = {
+  lesen: ['Blau: Durchmesser D der Trommel.', 'Magenta: Zugkraft F am Band.', 'Gelbe Zeile in der Liste: Dieses Angebot wird gerade geprüft.'],
+  alltag: 'Wie beim Velokauf: zuerst Grösse und Einsatz festlegen, dann alles streichen, was nicht passt.',
+  falle: 'Nur die Leistung vergleichen. Drehzahl, Drehmoment und Lage der Wellen müssen auch stimmen.',
+  test: 'n = v : (π · D), M = F · D : 2. Schnecke und Kegelrad geben 90°, Stirnräder liegen parallel.',
+};
+
 const GRUPPEN: [ErklTexte, string][] = [
-  [HARMONIC, 'g9 g11'], [SCHALTEN, 'g12 g13 g14 g15 g16 g17 g18 g42 g43 gk7'], [KOMBI, 'g19 g20 g21 g22'], [HAUPT, 'g44 g45 g46'],
+  [HARMONIC, 'g9 g11'], [SCHALTEN, 'g60 g12 g13 g14 g15 g16 g17 g18 g42 g43 gk7'], [KOMBI, 'g19 g20 g21 g22'], [HAUPT, 'g44 g45 g46'],
   [STUFENLOS, 'g37 g39 g40 g41 g58 g59'], [DARST, 'g23 g24 g25 g26 g27 g56 g57'], [PLANET, 'g28 g29 g30 g31 g32 g55 gk8'], [DIFF, 'g33 g34 g35'],
   [GRUND, 'g48 g49 gk1 gk3'], [UNGLEICH, 'g50 g51 g52 g53 g54'], [STUFEN, 'g47'], [ZWISCHENRAD, 'gk2'], [PAAR, 'gk5'], [EINTEILUNG, 'gk4'], [OHNE_SCHALTUNG, 'gk6'], [VORSCHUB, 'gk9'],
+  [WIRKUNG, 'g62'], [SAEGEZAHN, 'g63'], [WAHL, 'g64'],
 ];
 
-/** Setzt die Texte des Themas ein, wo die Aufgabe keine eigenen hat. g1 bis g8 behalten die Kapiteltexte (Lage der Wellen). */
+/** Setzt die Texte des Themas ein, wo die Aufgabe keine eigenen hat. g1 bis g8 und g61 behalten die Kapiteltexte (Lage der Wellen). */
 export function mitThemenTexten(map: SchrittMap): SchrittMap {
   const aus: SchrittMap = { ...map };
   for (const [texte, ids] of GRUPPEN) for (const id of ids.split(' ')) {
