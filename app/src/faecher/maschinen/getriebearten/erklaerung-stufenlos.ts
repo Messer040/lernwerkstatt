@@ -154,26 +154,26 @@ export const STUFENLOS_SCHRITTE: SchrittMap = {
       ['Alle drei Drehzahlen liegen auf dem waagrechten Teil. Der Motor gibt also dreimal dieselbe Leistung ab.', punkte(B, k, ns)],
       ['Grundformel: P = 2 · π · n · M. Teile beide Seiten durch 2 · π · n. Dann steht M allein.', punkte(B, k, ns)],
       [`Einheiten anpassen: ${eq(`P = ${fmt(k.P)} kW = ${fmt(W)} W`)}. Drehzahlen durch 60: ${ns.map((n) => `${n} /min → ${drittel(n)} 1/s`).join(', ')}.`, mitZeilen(B, [`P = ${fmt(W)} W`, ns.map((n) => drittel(n)).join('   ') + ' in 1/s'])],
-      [`a) ${eq(`${m('M')} = ${re(ns[0])} ≈ ${m(`${fmt(mom(k.P, ns[0]))} N·m`)}`)}.`, mitZeilen(punkte(M, k, [ns[0]], ['M']), [`M ≈ ${fmt(mom(k.P, ns[0]))} N·m`], { resultat: true })],
+      [`a) ${eq(`${m('M')} = ${re(ns[0])} ≈ ${m(`${fmt(mom(k.P, ns[0]), 1)} N·m`)}`)}.`, mitZeilen(punkte(M, k, [ns[0]], ['M']), [`M ≈ ${fmt(mom(k.P, ns[0]), 1)} N·m`], { resultat: true })],
       [`b) ${eq(`${m('M')} = ${re(ns[1])} ≈ ${m(`${fmt(mom(k.P, ns[1]))} N·m`)}`)}.`, mitZeilen(punkte(M, k, [ns[1]], ['M']), [`M ≈ ${fmt(mom(k.P, ns[1]))} N·m`], { resultat: true })],
       [`c) ${eq(`${m('M')} = ${re(ns[2])} ≈ ${m(`${fmt(mom(k.P, ns[2]))} N·m`)}`)}.`, mitZeilen(punkte(M, k, [ns[2]], ['M']), [`M ≈ ${fmt(mom(k.P, ns[2]))} N·m`], { resultat: true })],
-      [`Kontrolle: ${k.nM} ist viermal ${k.nE}, also ein Viertel von M: ${eq(`${fmt(mom(k.P, ns[0]))} : 4 ≈ ${fmt(mom(k.P, ns[0]) / 4)}`)}. ${k.nX} ist achtmal so viel, also ein Achtel: ${eq(`${fmt(mom(k.P, ns[0]))} : 8 ≈ ${fmt(mom(k.P, ns[0]) / 8)}`)}.`, punkte(M, k, ns, ['M'])],
+      [`Kontrolle: ${k.nM} ist viermal ${k.nE}, also ein Viertel von M: ${eq(`${fmt(mom(k.P, ns[0]), 1)} : 4 ≈ ${fmt(mom(k.P, ns[0]) / 4)}`)}. ${k.nX} ist achtmal so viel, also ein Achtel: ${eq(`${fmt(mom(k.P, ns[0]), 1)} : 8 ≈ ${fmt(mom(k.P, ns[0]) / 8)}`)}.`, punkte(M, k, ns, ['M'])],
     ]);
   },
 
   g46: (p: { k: Kenn; i: number }) => {
     const B: Bild = () => spindelantrieb(p.i), { nE, nX, P } = p.k, a = mom(P, nE), b = mom(P, nX);
-    const mot = (n: number) => `${fmt(P * 1000)} W : (2 · π · ${drittel(n)} 1/s)`;
+    const mot = (n: number) => `${fmt(P * 1000)} W : (2 · π · ${fmt(n / 60, 4)} 1/s)`;
     const MO: [number, number, number, number] = [156, 238, 272, 104], SP: [number, number, number, number] = [172, 46, 324, 132];
     return E([
       [gegGes(`${v(`P = ${fmt(P)} kW`)} von ${nE} bis ${nX} /min, Zahnriemen i = ${fmt(p.i)}`, `n_S und M_S an der Spindel, wenn der Motor mit ${nE} /min und mit ${nX} /min dreht`), B],
       [`Die kleine Scheibe sitzt am Motor, die grosse an der Spindel. Der Riemen übersetzt ins Langsame. Drehzahl durch i, Drehmoment mal i.`, rahmen(B, [48, 4, 76, 324])],
       [`a) ${eq(`${v('n_S')} = ${nE} /min : ${fmt(p.i)} ${w(nE / p.i)} /min`)}.`, mitZeilen(rahmen(B, SP), [`n_S = ${nE} : ${fmt(p.i)} ${w(nE / p.i)} /min`], { resultat: true })],
-      [`Für b) brauchst du zuerst das Drehmoment am Motor, mit P in W und n in 1/s: ${eq(`${m('M_M')} = ${mot(nE)} ≈ ${fmt(a, 2)} N·m`)}.`, mitZeilen(rahmen(B, MO), [`M_M = ${fmt(P * 1000)} : (2 · π · ${drittel(nE)})`, `M_M ≈ ${fmt(a, 2)} N·m`])],
-      [`b) An der Spindel: ${eq(`${m('M_S')} = ${fmt(a, 2)} N·m · ${fmt(p.i)} ≈ ${m(`${fmt(a * p.i)} N·m`)}`)}.`, mitZeilen(rahmen(B, SP), [`M_S = ${fmt(a, 2)} · ${fmt(p.i)} ≈ ${fmt(a * p.i)} N·m`], { resultat: true })],
+      [`Für b) brauchst du zuerst das Drehmoment am Motor, mit P in W und n in 1/s: ${eq(`${m('M_M')} = ${mot(nE)} ≈ ${fmt(a, 2)} N·m`)}.`, mitZeilen(rahmen(B, MO), [`M_M = ${fmt(P * 1000)} : (2 · π · ${fmt(nE / 60, 4)})`, `M_M ≈ ${fmt(a, 2)} N·m`])],
+      [`b) An der Spindel: ${eq(`${m('M_S')} = ${fmt(a, 2)} N·m · ${fmt(p.i)} ≈ ${m(`${fmt(a * p.i, 1)} N·m`)}`)}.`, mitZeilen(rahmen(B, SP), [`M_S = ${fmt(a, 2)} · ${fmt(p.i)} ≈ ${fmt(a * p.i, 1)} N·m`], { resultat: true })],
       [`c) Motor auf Höchstdrehzahl: ${eq(`${v('n_S')} = ${nX} /min : ${fmt(p.i)} ${w(nX / p.i)} /min`)}.`, mitZeilen(rahmen(B, SP), [`n_S = ${nX} : ${fmt(p.i)} ${w(nX / p.i)} /min`], { resultat: true })],
-      [`d) Am Motor ${eq(`${m('M_M')} = ${mot(nX)} ≈ ${fmt(b, 2)} N·m`)}. An der Spindel ${eq(`${m('M_S')} = ${fmt(b, 2)} N·m · ${fmt(p.i)} ≈ ${m(`${fmt(b * p.i)} N·m`)}`)}.`, mitZeilen(rahmen(B, SP), [`M_M ≈ ${fmt(b, 2)} N·m`, `M_S = ${fmt(b, 2)} · ${fmt(p.i)} ≈ ${fmt(b * p.i)} N·m`], { resultat: true })],
-      [`Kontrolle: ${nX} ist achtmal ${nE}. Bei gleicher Leistung muss M_S ein Achtel sein: ${eq(`${fmt(a * p.i)} : 8 ≈ ${fmt((a * p.i) / 8)} N·m`)}. Das passt zu d).`, tafel([['Motor', 'n_S in 1/min', 'M_S in N·m'], [`${nE} /min`, fmt(nE / p.i), fmt(a * p.i)], [`${nX} /min`, fmt(nX / p.i), fmt(b * p.i)]], [170, 190, 190])],
+      [`d) Am Motor ${eq(`${m('M_M')} = ${mot(nX)} ≈ ${fmt(b, 2)} N·m`)}. An der Spindel ${eq(`${m('M_S')} = ${fmt(b, 2)} N·m · ${fmt(p.i)} ≈ ${m(`${fmt(b * p.i, 1)} N·m`)}`)}.`, mitZeilen(rahmen(B, SP), [`M_M ≈ ${fmt(b, 2)} N·m`, `M_S = ${fmt(b, 2)} · ${fmt(p.i)} ≈ ${fmt(b * p.i, 1)} N·m`], { resultat: true })],
+      [`Kontrolle: ${nX} ist achtmal ${nE}. Bei gleicher Leistung muss M_S ein Achtel sein: ${eq(`${fmt(a * p.i, 1)} : 8 ≈ ${fmt((a * p.i) / 8, 1)} N·m`)}. Das passt zu d).`, tafel([['Motor', 'n_S in 1/min', 'M_S in N·m'], [`${nE} /min`, fmt(nE / p.i), fmt(a * p.i, 1)], [`${nX} /min`, fmt(nX / p.i), fmt(b * p.i, 1)]], [170, 190, 190])],
     ]);
   },
 };

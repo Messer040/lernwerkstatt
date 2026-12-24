@@ -288,7 +288,7 @@ export const KLAUSUR: Task[] = [
     tipps: () => ['Die Gangzahl der Schnecke zählt wie eine Zähnezahl: i = z_2 : z_1.', 'd_3 = m · z_3. Vorschub v_f = π · d_3 · n_2.'],
     loesung: (p) => { const n2 = (p.n1 * p.z1) / p.z2; return [
       `a) ${eq(v('n_2') + ' = ' + v('n_1') + ' · z_1 : z_2')} = ${p.n1}/min · ${p.z1} : ${p.z2} = ${v(fmt(n2, 3) + '/min')}`,
-      `b) d_3 = m · z_3 = ${fmt(p.m)} mm · ${p.z3} = ${fmt(p.m * p.z3)} mm. ${eq(v('v_f') + ' = π · d_3 · ' + v('n_2'))} = π · ${fmt(p.m * p.z3)} mm · ${fmt(n2, 3)}/min = ${v(fmt(Math.PI * p.m * p.z3 * n2, 1) + ' mm/min')}`,
+      `b) d_3 = m · z_3 = ${fmt(p.m)} mm · ${p.z3} = ${fmt(p.m * p.z3)} mm. ${eq(v('v_f') + ' = π · d_3 · ' + v('n_2'))} = π · ${fmt(p.m * p.z3)} mm · ${p.n1 * p.z1} : ${p.z2} /min = ${v(fmt(Math.PI * p.m * p.z3 * n2, 1) + ' mm/min')}`,
       'c) Schneckengetriebe: Wellen kreuzen sich, grosse Übersetzung (bis 1 : 100), selbsthemmend. Einsatz: Hubwerke, Aufzüge, Förderbänder, Teilapparate, Vorschübe.',
     ]; },
   }),

@@ -1,4 +1,5 @@
 // Bild-Erklärung: Probeklausur Getriebe (gk1–gk9).
+import { blockBox } from './erklaerung-schalten';
 import type { SchrittMap } from '../../../core/erklaerung';
 import { E, gegGes, mitZeilen, type Bild } from '../../../core/schritte';
 import { eq, l, m, v } from '../../../core/text';
@@ -60,7 +61,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
       [`Multipliziert kommt ${z} einmal oben und einmal unten vor. Es kürzt sich weg: ${eq(`i = ${b} : ${a} ${w(b / a, 3)}`)}. a) Also: ${antwort('gk2', p, 0)}.`, mitZeilen(B, [`${z} : ${a} · ${b} : ${z} = ${b} : ${a} ${w(b / a, 3)}`], { resultat: true })],
       ['b) Zuerst ohne Zwischenrad: Zwei Räder im Eingriff drehen immer gegeneinander.', ohne],
       [`Mit Zwischenrad wird die Richtung zweimal gewechselt. Zweimal umkehren gibt wieder die erste Richtung: ${antwort('gk2', p, 1)}.`, mit],
-      ['Die Grösse des Zwischenrads ändert daran nichts. Es zählt nur, wie viele Räder in der Reihe sind. Bei drei Rädern drehen das erste und das letzte gleich.', () => reihe({ zs: [a, z, z, b], cw: true, oben: ['1', '2', '3', '4'] })],
+      ['Die Grösse des Zwischenrads ändert daran nichts. Es zählt nur, wie viele Räder in der Reihe sind. Bei drei dreht das letzte wie das erste. Bei vier, wie hier, dreht es wieder dagegen.', () => reihe({ zs: [a, z, z, b], cw: true, oben: ['1', '2', '3', '4'] })],
     ]);
   },
 
@@ -107,7 +108,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
     const S: Bild = () => schieberad(2, { fluss: false }), K: Bild = () => kupplung(2, { fluss: false });
     return E([
       ['Achte auf die blauen Pfeile im Plan. Sie zeigen, was sich verschieben lässt. Welche Bauart ist das?', bildVon('gk7', p)],
-      [`a) Der Block gleitet auf der Keilwelle, bis zwei Räder übereinander stehen: ${antwort('gk7', p, 0)}.`, rahmen(S, [264, 33, 138, 276])],
+      [`a) Der Block gleitet auf der Keilwelle, bis zwei Räder übereinander stehen: ${antwort('gk7', p, 0)}.`, rahmen(S, blockBox(2))],
       ['Warum gerade Zähne? Der Zahn gleitet geradeaus in die Lücke. Ein schräger Zahn müsste sich dabei drehen und drückt den Block zur Seite.', rahmen(() => planBloecke([2]), [268, 12, 82, 150])],
       [`b) Hier bleibt jedes Rad an seinem Platz. Die Losräder drehen mit, bis eine Kupplung eines mit der Welle verbindet: ${antwort('gk7', p, 1)}.`, rahmen(K, [282, 142, 40, 66])],
       ['c) Drei Fragen braucht es, um ein Getriebe zu verstehen: Wo sitzt was? Wie schnell dreht es? Welchen Weg nimmt die Kraft?', () => darstellung('kupplung', [[30, 60], [60, 30]], { zeige: ['plan', 'drehzahl', 'kraft'] })],
@@ -129,7 +130,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
       [`${eq(`${v('n_2')} = ${p.n1} /min · ${p.z1} : ${p.z2} ${w(n2, 3)} /min`)}. Das Ritzel dreht gleich schnell, denn es sitzt auf derselben Welle.`, mitZeilen(ring(B, [270, 180, 100]), [`n_2 = ${p.n1} · ${p.z1} : ${p.z2} ${w(n2, 3)} /min`], { resultat: true })],
       [`b) Durchmesser des Ritzels: ${eq(`${l('d_3')} = ${fmt(p.m)} mm · ${p.z3} = ${l(`${fmt(d3)} mm`)}`)}. In einer Umdrehung rollt es um seinen Umfang π · d_3 ab.`, mitZeilen(ring(B, [270, 180, 44]), [`d_3 = ${fmt(p.m)} · ${p.z3} = ${fmt(d3)} mm`])],
       [`Mal die Drehzahl gibt den Weg pro Minute: ${eq(`${v('v_f')} = π · ${fmt(d3)} mm · ${p.n1 * p.z1} : ${p.z2} /min ≈ ${v(`${fmt(vf, 1)} mm/min`)}`)}. Rechne mit dem Bruch, dann rundest du nur einmal.`, mitZeilen(rahmen(B, [312, 34, 84, 334]), [`v_f = π · ${fmt(d3)} · ${p.n1 * p.z1} : ${p.z2} ≈ ${fmt(vf, 1)} mm/min`], { resultat: true })],
-      [`Kontrolle über eine einzige Schneckenumdrehung: Weg ${eq(`π · ${fmt(d3)} · ${p.z1} : ${p.z2} ≈ ${fmt(S, 3)} mm`)}. Mal ${p.n1} Umdrehungen: ${eq(`${fmt(S, 3)} · ${p.n1} ≈ ${fmt(vf, 1)} mm/min`)}.`, mitZeilen(B, [`${fmt(S, 3)} mm · ${p.n1} ≈ ${fmt(vf, 1)} mm/min`])],
+      [`Kontrolle über eine einzige Schneckenumdrehung: Weg ${eq(`π · ${fmt(d3)} · ${p.z1} : ${p.z2} ≈ ${fmt(S, 4)} mm`)}. Mal ${p.n1} Umdrehungen: ${eq(`${fmt(S, 4)} · ${p.n1} ≈ ${fmt(vf, 1)} mm/min`)}.`, mitZeilen(B, [`${fmt(S, 4)} mm · ${p.n1} ≈ ${fmt(vf, 1)} mm/min`])],
       [`c) Die Schnecke übersetzt stark ins Langsame und hemmt sich selbst. Das passt zu langsamen, genauen oder hebenden Antrieben: ${antwort('gk9', p, 2)}. Ventilatoren und Schleifspindeln drehen schnell.`, () => getriebe('schnecke')],
     ]);
   },
