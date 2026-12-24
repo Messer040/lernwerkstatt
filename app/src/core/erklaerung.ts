@@ -66,7 +66,9 @@ export function mitErklaerung(k: Kapitel, formeln: Record<string, string[]> = {}
       const e = eigene(p);
       const L0 = t0.loesung(p);
       const x0 = fs(p, L0);
-      const x = x0.length || vorgabe ? x0 : L0.filter(istFormel).map((z) => formelAus(z) ?? '').filter(Boolean);
+      // Reine Auswahlaufgabe: «=» im Lösungsweg ist meist keine Formel («Scheibenkupplung = S, F, T») und kann die Antwort verraten
+      const zahl = (t0.asks(p) as { kind?: string }[]).some((q) => !q.kind || q.kind === 'num');
+      const x = x0.length || vorgabe || !zahl ? x0 : L0.filter(istFormel).map((z) => formelAus(z) ?? '').filter(Boolean);
       // Schreibt der Lösungsweg die Formelzeile selbst («Formel ohne Zahlen: …»), gilt sie wörtlich
       const fertig = x0.length || vorgabe ? undefined : L0.find((z) => ohneHtml(z).startsWith('Formel ohne Zahlen:'));
       const zeile = fertig ?? (x.length ? formelZeile([...new Set(x)]) : '');
