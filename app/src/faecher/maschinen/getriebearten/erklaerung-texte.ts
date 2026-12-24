@@ -43,7 +43,7 @@ const PLANET: ErklTexte = {
   lesen: ['Mitte: Sonnenrad. Darum: Planetenräder. Aussen: Hohlrad.', 'Der Steg verbindet die Achsen der Planetenräder.', 'Farben: grau ist fest, grün ist angetrieben.'],
   alltag: 'Wie im Sonnensystem: Die Planeten kreisen um die Sonne und drehen sich dabei selbst.',
   falle: 'Immer mit z_H : z_S rechnen. Das gilt nur bei festem Steg. Dreht der Steg mit, kommt 1 dazu.',
-  test: 'Hohlrad fest: i = 1 + z_H : z_S. Steg fest: i = z_H : z_S, Gegenrichtung. Zwei Teile verbunden: i = 1.',
+  test: 'Hohlrad fest, Sonne treibt: i = 1 + z_H : z_S. Steg fest: i = z_H : z_S, Gegenrichtung. Zwei Teile verbunden: i = 1.',
 };
 const DIFF: ErklTexte = {
   lesen: ['Links: Antriebswelle mit Kegelrad.', 'Braun: Käfig, er dreht mit dem Tellerrad.', 'Oben und unten: die zwei Abtriebe zu den Rädern.'],

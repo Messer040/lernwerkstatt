@@ -2,20 +2,13 @@
 // Kupplungsarten, Schieberad-Getriebe mit Leistung (Buch Aufgabe 6) und Anzahl Stufen beim Getriebemotor.
 import { task, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
+import { erst as buch } from '../../../core/erst';
 import { eq, l, m, v } from '../../../core/text';
 import { schema } from '../uebersetzung/bilder';
 import { mische, wahl } from './aufgaben';
 import { kupplung, schieberad, type Stufe3 } from './schaltgetriebe';
 import { breitkeil, getriebeBlock, kennlinieP, reibrad, spindelantrieb, type Kenn } from './stufenlos';
 
-/** Erster Aufruf mit Buchwerten, danach Zufallswerte. */
-function buch<P>(b: P, zufall: () => P): () => P {
-  let erst = true;
-  return () => {
-    if (erst) { erst = false; return b; }
-    return zufall();
-  };
-}
 const MOTOREN = [960, 1450, 2800];
 
 // ---------- Stufenlose Getriebe ----------
