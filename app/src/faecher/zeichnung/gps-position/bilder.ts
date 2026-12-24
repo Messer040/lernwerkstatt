@@ -121,7 +121,7 @@ export function zonenVergleich(o: { a: string; seite: string; dUm: string; dEin?
   hilf(s, cx - h, cy + h + 3, cx - h, yu + 6);
   hilf(s, cx + h, cy + h + 3, cx + h, yu + 6);
   s.append(el('line', { x1: cx - h, y1: yu, x2: cx + h, y2: yu, stroke: C.L, 'stroke-width': 1.2, 'marker-start': ref(s, 'L'), 'marker-end': ref(s, 'L') }));
-  txt(s, cx, yu - 6, `${o.seite} (aus ±${o.a})`, { 'font-size': 17, 'text-anchor': 'middle', fill: C.L });
+  txt(s, cx, yu - 6, `${o.seite} (aus ±${o.a})`, { 'font-size': 17, 'text-anchor': 'middle', fill: C.L, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5 });
   const q = R * Math.SQRT1_2;
   s.append(el('line', { x1: cx - q, y1: cy + q, x2: cx + q, y2: cy - q, stroke: C.R, 'stroke-width': 1.2, 'marker-start': ref(s, 'R'), 'marker-end': ref(s, 'R') }));
   txt(s, cx + q + 6, cy - q - 4, `⌀${o.dUm}`, { 'font-size': 18, fill: C.R });
@@ -130,7 +130,7 @@ export function zonenVergleich(o: { a: string; seite: string; dUm: string; dEin?
   if (o.ist) {
     const [dx, dy] = o.ist; // Anteil von R (−1 … 1)
     s.append(el('circle', { cx: cx + dx * R, cy: cy - dy * R, r: 6, fill: C.F }));
-    txt(s, cx + dx * R - 30, cy - dy * R - 14, 'Ist-Achse', { 'font-size': 16, fill: C.F });
+    txt(s, cx + dx * R - 30, cy - dy * R - 14, 'Ist-Achse', { 'font-size': 16, fill: C.F, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5 });
   }
   return s;
 }
@@ -151,9 +151,12 @@ export function flansch(o: { n: number; lk: number; d: number; t: string; mod: '
   pos.forEach(([x, y]) => loch(s, x, y, rh));
   // Bezug A: Masslinie der Mittelbohrung senkrecht, Dreieck oben
   s.append(el('line', { x1: cx, y1: cy + rb, x2: cx, y2: cy - rb, stroke: C.INK, 'stroke-width': 1, 'marker-start': ref(s, 'D') }));
-  const [bx, by] = [cx - rb * Math.cos(0.7), cy - rb * Math.sin(0.7)]; // Mass mit Hinweislinie neben die Bohrung, frei von Mittellinien
-  s.append(el('polyline', { points: `${cx - 98},${cy - 38} ${cx - 42},${cy - 38} ${bx},${by}`, fill: 'none', stroke: C.INK, 'stroke-width': 1 }));
-  txt(s, cx - 97, cy - 42, '⌀40 H7', { 'font-size': 16 });
+  // Mass der Mittelbohrung: Hinweislinie links oben zwischen den Bohrungen hindurch aus dem Teil
+  const frei = (w: number) => Math.min(...winkel.map((v) => Math.abs(v - w)));
+  const wb = ([150, 157, 163, 168].reduce((a, b) => (frei(b) > frei(a) ? b : a)) * Math.PI) / 180;
+  const [mx, my] = [cx + (R + 20) * Math.cos(wb), cy - (R + 20) * Math.sin(wb)];
+  s.append(el('polyline', { points: `${mx - 64},${my} ${mx},${my} ${cx + rb * Math.cos(wb)},${cy - rb * Math.sin(wb)}`, fill: 'none', stroke: C.INK, 'stroke-width': 1, 'marker-end': ref(s, 'D') }));
+  txt(s, mx - 64, my - 5, '⌀40 H7', { 'font-size': 16 });
   bezug(s, cx, cy - rb, 'A', 'up', 12);
   // Lochkreis-Durchmesser als TED: Linie vom Lochkreis nach links unten aus dem Teil, Schulter mit Rechteck
   const wl = 205, rad = (wl * Math.PI) / 180;
@@ -280,7 +283,7 @@ export function rechteckZone(t1: string, t2: string, bw: number, bh: number): SV
   s.append(el('line', { x1: cx - w / 2, y1: yu, x2: cx + w / 2, y2: yu, stroke: C.L, 'stroke-width': 1.2, 'marker-start': ref(s, 'L'), 'marker-end': ref(s, 'L') }));
   txt(s, cx + w / 2 + 10, yu + 6, t2, { 'font-size': 18, fill: C.L });
   txt(s, 20, 30, 'Zone einer Bohrung, stark vergrössert', { 'font-size': 16, fill: C.GRAU });
-  txt(s, cx + 30, cy - h / 2 - 12, 'parallel zu A', { 'font-size': 16, fill: C.V });
+  txt(s, cx + Math.max(30, w / 2 + 10), cy - h / 2 - 12, 'parallel zu A', { 'font-size': 16, fill: C.V });
   txt(s, cx + w / 2 + 8, cy - 110, 'rechtwinklig zu A', { 'font-size': 16, fill: C.R });
   return s;
 }
