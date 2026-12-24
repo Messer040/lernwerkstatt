@@ -85,8 +85,8 @@ export const KEGEL_SCHRITTE: SchrittMap = {
       ['Prüfe Zeile 2. Beim Rollen wird die gerade Kante des Blechs zur Schräge des Kegels. Der Zuschnitt hat also den Radius h_s. Der Bogen wird zum Umfang unten.', b],
       [p.f === 'h' ? `a) In der Formel steht r durch h_s. Nino teilt durch ${h} mm, das ist die Höhe. Der Fehler: <b>Zeile 2: h statt h_s eingesetzt</b>.` : `a) In der Formel steht 360° mal r. Nino nimmt ${d} mm, das ist der Durchmesser. Der Fehler: <b>Zeile 2: d statt r eingesetzt</b>.`, dreieck(r, h, [`r = ${r}`, `h = ${h}`, `h_s = ${hs}`], { neu: p.f === 'h' ? 2 : 0 })],
       [`b) ${eq(`α = 360° · ${r} mm : ${hs} mm = <b>${gr(a)}</b>`)}`, mitZeilen(() => zuschnitt(p.k, a, a), [`α = 360° · ${r} mm : ${hs} mm = ${gr(a)}`], { resultat: true })],
-      [`c) Gehe jetzt rückwärts mit Ninos Winkel. Welcher Radius gehört dazu? ${eq(`r = ${gr(af)} · ${hs} mm : 360° = ${mm(df / 2)}`)}`, mitZeilen(b, [`r = ${gr(af)} · ${hs} mm : 360° = ${mm(df / 2)}`])],
-      [`c) Gefragt ist der Durchmesser. ${eq(`d = 2 · ${mm(df / 2)} = <b>${mm(df)}</b>`)}`, mitZeilen(b, [`d = 2 · ${mm(df / 2)} = ${mm(df)}`], { resultat: true })],
+      [`c) Gehe jetzt rückwärts mit Ninos Winkel. Welcher Radius gehört dazu? ${eq(`r = ${gr(af)} · ${hs} mm : 360° = ${mm(df / 2, 2)}`)}`, mitZeilen(b, [`r = ${gr(af)} · ${hs} mm : 360° = ${mm(df / 2, 2)}`])],
+      [`c) Gefragt ist der Durchmesser. ${eq(`d = 2 · ${mm(df / 2, 2)} = <b>${mm(df)}</b>`)}`, mitZeilen(b, [`d = 2 · ${mm(df / 2, 2)} = ${mm(df)}`], { resultat: true })],
       [`Kontrolle: ${mm(df)} ist grösser als ${d} mm. Das passt zu «zu weit». Schneide das violette Stück weg: ${eq(`${gr(af)} − ${gr(a)} = ${gr(+af.toFixed(1) - +a.toFixed(1))}`)}.`, () => zuschnitt(p.k, a, af, true)],
     ]);
   },

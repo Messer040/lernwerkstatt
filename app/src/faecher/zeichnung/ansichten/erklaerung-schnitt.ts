@@ -157,7 +157,7 @@ export const SCHNITT: SchrittMap = {
     return E([
       ['Stell dir vor, du sägst quer durch und drehst die dünne Scheibe um 90° zu dir. So siehst du das Profil. Die Frage ist nur: Wo zeichnest du die Scheibe hin?', b],
       [`a) Bei ${g} liegt die Scheibe <b>in</b> der Ansicht vom Hebel. Das ist ein <b>in die Ansicht gedrehter Schnitt</b>.`, nr(ring(b, 304, 100, 28), g)],
-      [`b) Bei ${h} liegt die Scheibe <b>neben</b> der Ansicht. Eine schmale Strich-Punktlinie verbindet sie mit der Stelle. Das ist ein <b>herausgezogener Schnitt</b>.`, nr(strich(ring(b, 270, 400, 52), [270, 292, 270, 362]), h)],
+      [`b) Bei ${h} liegt die Scheibe <b>neben</b> der Ansicht. Eine schmale Strichpunktlinie verbindet sie mit der Stelle. Das ist ein <b>herausgezogener Schnitt</b>.`, nr(strich(ring(b, 270, 400, 52), [270, 292, 270, 362]), h)],
       ['Ein Teilschnitt wäre falsch. Dort bricht man ein Stück vom Teil auf, begrenzt durch eine Freihandlinie.', teilGross(WELLE_SACKLOCH, 'teil', { bis: 30, ringe: [[30, 0, 40]] })],
       ['c) Der gedrehte Schnitt liegt auf den Kanten vom Hebel. Damit er nicht stört, ist sein Umriss eine <b>schmale Volllinie</b>. Beim herausgezogenen Schnitt ist der Umriss breit.', linien(['01.1', '01.2', '02.1', '04.1'], '01.1')],
     ]);

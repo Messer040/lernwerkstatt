@@ -37,7 +37,7 @@ export const ZYLINDER: SchrittMap = {
       ['Einen Punkt dazwischen gibt dir eine waagrechte <b>Hilfsebene</b>. In SL schneidet sie den Kreis. Über die 45°-Linie kommt die Breite in die Draufsicht.', zapfenBau(p, 3)],
       ['Mit genug Punkten entsteht eine runde Kurve. Schräg geschnitten gibt eine Ellipse, keine gerade Kante.', zapfenBau(p, 4)],
       [`b) In V steckt ein rechtwinkliges Dreieck. Der ⌀ liegt gegenüber von ${p.al}°. Die gesuchte Länge liegt am Winkel. Also passt der Tangens.`, dreieck(e, p.d, ['?', `d = ${p.d}`, ''], { winkel: `${p.al}°`, neu: 0 })],
-      [`b) ${eq(`l_D = ${p.d} mm : tan ${p.al}° = ${p.d} mm : ${fmt(tan(p.al), 3)} = <b>${mm(e)}</b>`)}`, mitZeilen(dreieck(e, p.d, [mm(e), `d = ${p.d}`, ''], { winkel: `${p.al}°`, neu: 0 }), [`l_D = ${p.d} mm : tan ${p.al}° = ${mm(e)}`], { resultat: true })],
+      [`b) ${eq(`l_D = ${p.d} mm : tan ${p.al}° = ${p.d} mm : ${fmt(tan(p.al), 4)} = <b>${mm(e)}</b>`)}`, mitZeilen(dreieck(e, p.d, [mm(e), `d = ${p.d}`, ''], { winkel: `${p.al}°`, neu: 0 }), [`l_D = ${p.d} mm : tan ${p.al}° = ${mm(e)}`], { resultat: true })],
       [`a) ${p.al === 45 ? 'Länge und Breite sind gleich. Bei 45° sieht die Ellipse von oben aus wie ein Kreis.' : `Die Fläche ist mit ${mm(e)} ${e > p.d ? 'länger' : 'kürzer'} als breit (${p.d} mm).`} Das zeigt <b>Bild ${A}</b>. Bild ${G} hat eine gerade Kante. Die gäbe es nur an einem Absatz.`, marke(marke(b, A, true, 0, 32), G, false, 0, 32)],
     ]);
   },
@@ -46,13 +46,13 @@ export const ZYLINDER: SchrittMap = {
     return E([
       [gegGes(`Stopfen ${l(`⌀${p.d}`)}, Schräge ${l(`${p.al}°`)} zur Achse, Hilfsebene bei ${l(`x = ${p.x} mm`)}`, 'Höhe in SL, Breite b, wahre Länge'), () => stutzenAufgabe(p)],
       ['V und SL haben gleiche Höhen. Ziehe vom tiefsten und vom höchsten Punkt der Schräge waagrechte Linien nach SL. Dazwischen liegt die Ellipse.', stopfenBau(p, 1)],
-      [`a) Die Höhe liegt am Winkel, der ⌀ gegenüber. ${eq(`${p.d} mm : tan ${p.al}° = ${p.d} mm : ${fmt(tan(p.al), 3)} = <b>${mm(e)}</b>`)}`, mitZeilen(stopfenBau(p, 1, { e: fmt(e, 1) }), [`${p.d} mm : tan ${p.al}° = ${mm(e)}`], { resultat: true })],
+      [`a) Die Höhe liegt am Winkel, der ⌀ gegenüber. ${eq(`${p.d} mm : tan ${p.al}° = ${p.d} mm : ${fmt(tan(p.al), 4)} = <b>${mm(e)}</b>`)}`, mitZeilen(stopfenBau(p, 1, { e: fmt(e, 1) }), [`${p.d} mm : tan ${p.al}° = ${mm(e)}`], { resultat: true })],
       ['b) Jetzt ein Zwischenpunkt. Lege eine waagrechte Hilfsebene durch die Schräge. Lote den Schnittpunkt in die Draufsicht. Die blaue Sehne im Kreis ist b.', stopfenBau(p, 2)],
       [`b) Vom Mittelpunkt aus: r ist die schräge Seite, x eine kurze. Pythagoras gibt die halbe Sehne. ${eq(`√(${r}² − ${p.x}²) = ${mm(B / 2, 2)}`)}`, dreieck(B / 2, p.x, ['b : 2', `x = ${p.x}`, `r = ${r}`], { neu: 0 })],
       [`b) Die Sehne reicht nach vorn und nach hinten: mal zwei. ${eq(`b = 2 · ${mm(B / 2, 2)} = <b>${mm(B)}</b>`)}`, mitZeilen(stopfenBau(p, 2), [`b = 2 · ${mm(B / 2, 2)} = ${mm(B)}`], { resultat: true })],
       ['d) Trage b in SL auf der gleichen Höhe ab. Halb nach links, halb nach rechts. Die Breite kommt also <b>aus dem Kreis in der Draufsicht</b>.', stopfenBau(p, 3)],
       ['Wiederhole das mit weiteren Hilfsebenen. Dann verbindest du die Punkte zu einer glatten Ellipse.', stopfenBau(p, 4)],
-      [`c) Klappe die Fläche rechtwinklig zur Schräge heraus. Jetzt siehst du die wahre Länge. ${eq(`l = ${p.d} mm : sin ${p.al}° = ${p.d} mm : ${fmt(sin(p.al), 3)} = <b>${mm(w)}</b>`)}`, mitZeilen(stopfenKlapp(p, `l = ${fmt(w, 1)}`), [`l = ${p.d} mm : sin ${p.al}° = ${mm(w)}`], { resultat: true })],
+      [`c) Klappe die Fläche rechtwinklig zur Schräge heraus. Jetzt siehst du die wahre Länge. ${eq(`l = ${p.d} mm : sin ${p.al}° = ${p.d} mm : ${fmt(sin(p.al), 4)} = <b>${mm(w)}</b>`)}`, mitZeilen(stopfenKlapp(p, `l = ${fmt(w, 1)}`), [`l = ${p.d} mm : sin ${p.al}° = ${mm(w)}`], { resultat: true })],
       [`Kontrolle mit Pythagoras am Dreieck in V: ${eq(`√(${p.d}² + ${fmt(e, 1)}²) = ${fmt(Math.hypot(p.d, +e.toFixed(1)), 1)} mm`)}. Das ist die wahre Länge. Deine Zeichnung sollte so aussehen.`, () => stutzenLoesung(p)],
     ]);
   },
@@ -64,8 +64,8 @@ export const ZYLINDER: SchrittMap = {
       ['a) Von oben siehst du die Schräge nur als ihren Schatten. Er ist kürzer als die Schräge selbst.', zapfenBau(p, 4)],
       [`a) Der Schatten misst ${eq(`${p.d} mm : tan ${p.al}° = ${mm(e)}`)}. Genau das ist Leas Länge. <b>Sie hat die Länge aus der Draufsicht genommen.</b>`, dreieck(e, p.d, [mm(e), `d = ${p.d}`, '?'], { winkel: `${p.al}°`, neu: 0 })],
       ['b) Die Platte liegt auf der Schräge. Du brauchst also die schräge Seite, die Hypotenuse. Gegenüber vom Winkel liegt d: Sinus.', stopfenKlapp({ ...p, h: 0 }, 'l = ?')],
-      [`b) ${eq(`l = ${p.d} mm : sin ${p.al}° = ${p.d} mm : ${fmt(sin(p.al), 3)} = <b>${mm(w)}</b>`)}`, mitZeilen(dreieck(e, p.d, [mm(e), `d = ${p.d}`, `l = ${mm(w)}`], { winkel: `${p.al}°`, neu: 2 }), [`l = ${p.d} mm : sin ${p.al}° = ${mm(w)}`], { resultat: true })],
-      [`c) Umgekehrt: Leas Länge soll die schräge Seite sein. ${eq(`sin α = d : l = ${p.d} mm : ${mm(e)} = ${fmt(p.d / e, 3)}`)}, also <b>α = ${fmt(g, 1)}°</b>.`, mitZeilen(dreieck(p.d / tan(g), p.d, ['', `d = ${p.d}`, `l = ${mm(e)}`], { winkel: 'α', neu: 2 }), [`sin α = ${fmt(p.d / e, 3)}, also α = ${fmt(g, 1)}°`], { resultat: true })],
+      [`b) ${eq(`l = ${p.d} mm : sin ${p.al}° = ${p.d} mm : ${fmt(sin(p.al), 4)} = <b>${mm(w)}</b>`)}`, mitZeilen(dreieck(e, p.d, [mm(e), `d = ${p.d}`, `l = ${mm(w)}`], { winkel: `${p.al}°`, neu: 2 }), [`l = ${p.d} mm : sin ${p.al}° = ${mm(w)}`], { resultat: true })],
+      [`c) Umgekehrt: Leas Länge soll die schräge Seite sein. ${eq(`sin α = d : l = ${p.d} mm : ${mm(e)} = ${fmt(p.d / f, 3)}`)}, also <b>α = ${fmt(g, 1)}°</b>.`, mitZeilen(dreieck(p.d / tan(g), p.d, ['', `d = ${p.d}`, `l = ${mm(e)}`], { winkel: 'α', neu: 2 }), [`sin α = ${fmt(p.d / f, 3)}, also α = ${fmt(g, 1)}°`], { resultat: true })],
       [`Kontrolle: ${fmt(g, 1)}° ist grösser als ${p.al}°. Der Schnitt steht steiler zur Achse, also ist die Fläche kürzer. Das passt zur zu kurzen Schablone.`, () => schablone({ ...p, f }, true)],
     ]);
   },
@@ -86,17 +86,17 @@ export const ZYLINDER: SchrittMap = {
     ]);
   },
   dg6: (p: { L: number; h0: number; h6: number; n: number }) => {
-    const d = p.L / Math.PI, t = d / (p.h6 - p.h0), al = Math.atan(t) / RAD, h = mantel(d, p.h0, al, p.n), x = (d / 2) * (1 - Math.cos(30 * p.n * RAD)), q = { d, h0: p.h0, alpha: al }, dh = p.h6 - p.h0;
+    const d = p.L / Math.PI, t = d / (p.h6 - p.h0), al = Math.atan(t) / RAD, h = mantel(d, p.h0, al, p.n), dg = +d.toFixed(1), x = (dg / 2) * (1 - Math.cos(30 * p.n * RAD)), q = { d, h0: p.h0, alpha: al }, dh = p.h6 - p.h0; // dg = gezeigter d: damit gehen alle Zeilen auf
     const b: Bild = () => blech(q, { L: fmt(p.L, 1), min: fmt(p.h0), max: fmt(p.h6) }, p.n), mitte = (p.h0 + p.h6) / 2;
     return E([
       [gegGes(`Blech ${l(`L = ${mm(p.L)}`)}, kürzeste Linie ${l(`${p.h0} mm`)}, längste ${l(`${p.h6} mm`)}`, `d, α und h_${p.n}`), b],
       ['a) Rolle das Blech in Gedanken zusammen. Linie 0 und Linie 12 treffen sich an der Naht. Die Länge L wird zum Umfang des Rohrs.', hebe(b, fmt(p.L, 1))],
       [`a) Umfang durch π gibt den Durchmesser. ${eq(`d = ${mm(p.L)} : π = <b>${mm(d)}</b>`)}`, mitZeilen(() => stutzen(q, {}), [`d = ${mm(p.L)} : π = ${mm(d)}`], { resultat: true })],
       [`b) Schau in V nur das Stück über der kürzesten Linie an. Es ist ein rechtwinkliges Dreieck. Hoch ist es ${eq(`${p.h6} mm − ${p.h0} mm = ${dh} mm`)}, breit d.`, dreieck(d, dh, [`d = ${mm(d)}`, `${dh} mm`, ''], { neu: 1 })],
-      [`b) α liegt zwischen Schnitt und Achse. Die Achse ist senkrecht, also liegt d gegenüber. ${eq(`tan α = ${mm(d)} : ${dh} mm = ${fmt(t, 3)}`)}, also <b>α = ${fmt(al, 1)}°</b>.`, mitZeilen(dreieck(dh, d, [`${dh} mm (Achse)`, `d = ${mm(d)}`, 'Schnitt'], { winkel: 'α' }), [`tan α = ${fmt(t, 3)}, also α = ${fmt(al, 1)}°`], { resultat: true })],
+      [`b) α liegt zwischen Schnitt und Achse. Die Achse ist senkrecht, also liegt d gegenüber. ${eq(`tan α = ${mm(d)} : ${dh} mm = ${fmt(dg / dh, 4)}`)}, also <b>α = ${fmt(al, 1)}°</b>.`, mitZeilen(dreieck(dh, d, [`${dh} mm (Achse)`, `d = ${mm(d)}`, 'Schnitt'], { winkel: 'α' }), [`tan α = ${fmt(dg / dh, 4)}, also α = ${fmt(al, 1)}°`], { resultat: true })],
       [`c) Linie ${p.n} liegt ${eq(`${p.n} · 30° = ${p.n * 30}°`)} neben der Naht. In V zählt nur der waagrechte Weg x von der Naht bis zur Linie.`, kreisTeilung(p.n)],
-      [`c) ${eq(`x = r · (1 − cos φ) = ${mm(d / 2)} · (1 − cos ${p.n * 30}°) = ${mm(x)}`)}`, mitZeilen(kreisTeilung(p.n, { x: `x = ${fmt(x, 1)}` }), [`x = ${mm(d / 2)} · (1 − cos ${p.n * 30}°) = ${mm(x)}`])],
-      [`c) Auf diesem Weg steigt der Schnitt um x : tan α. ${eq(`h_${p.n} = ${p.h0} mm + ${mm(x)} : ${fmt(t, 3)} = <b>${mm(h)}</b>`)}`, mitZeilen(() => stutzen(q, { n: p.n, h0: fmt(p.h0), hn: `h_${p.n}` }), [`h_${p.n} = ${p.h0} mm + ${mm(x)} : ${fmt(t, 3)} = ${mm(h)}`], { resultat: true })],
+      [`c) ${eq(`x = r · (1 − cos φ) = ${mm(dg / 2, 2)} · (1 − cos ${p.n * 30}°) = ${mm(x, 2)}`)}`, mitZeilen(kreisTeilung(p.n, { x: `x = ${fmt(x, 1)}` }), [`x = ${mm(dg / 2, 2)} · (1 − cos ${p.n * 30}°) = ${mm(x, 2)}`])],
+      [`c) Auf diesem Weg steigt der Schnitt um x : tan α. ${eq(`h_${p.n} = ${p.h0} mm + ${mm(x, 2)} : ${fmt(dg / dh, 4)} = <b>${mm(h)}</b>`)}`, mitZeilen(() => stutzen(q, { n: p.n, h0: fmt(p.h0), hn: `h_${p.n}` }), [`h_${p.n} = ${p.h0} mm + ${mm(x, 2)} : ${fmt(dg / dh, 4)} = ${mm(h)}`], { resultat: true })],
       [`Kontrolle: Linie 3 liegt auf der Achse, genau in der Mitte: ${eq(`(${p.h0} mm + ${p.h6} mm) : 2 = ${mm(mitte)}`)}. Linie ${p.n} liegt ${p.n < 3 ? 'näher bei der Naht, also muss sie kürzer' : 'hinter der Achse, also muss sie länger'} sein. ${mm(h)} passt.`, b],
     ]);
   },
@@ -114,8 +114,8 @@ export const ZYLINDER: SchrittMap = {
       [`Teile Kreis und Grundlinie in 12 gleiche Teile. Ein Bogen b auf dem Kreis ist ein Abstand im Blech. ${eq(`b = ${mm(L)} : 12 = ${mm(B)}`)}`, bogenB(q, `b = ${mm(B)}`)],
       ['b) Die Schräge geht nur bis zur Achse. Das gelbe Dreieck ist also r breit. α liegt oben an der Achse, r liegt gegenüber.', knickDreieck(q, 3)],
       [`b) ${eq(`h_3 = ${p.h0} mm + ${r} mm : tan ${p.alpha}° = <b>${mm(h3)}</b>`)}. Übertrage die Höhe waagrecht ins Blech.`, mitZeilen(abwickeln(q, [3]), [`h_3 = ${p.h0} mm + ${r} mm : tan ${p.alpha}° = ${mm(h3)}`], { resultat: true })],
-      [`c) ${p.n > 6 ? `Linie ${p.n} liegt hinter Linie ${n}. Beide sind gleich lang. ` : ''}Weg ab der Naht: ${eq(`x = ${r} mm · (1 − cos ${n * 30}°) = ${mm(x)}`)}`, mitZeilen(kreisTeilung(n, { x: `x = ${fmt(x, 1)}` }), [`x = ${r} mm · (1 − cos ${n * 30}°) = ${mm(x)}`])],
-      [`c) ${eq(`h_${p.n} = ${p.h0} mm + ${mm(x)} : tan ${p.alpha}° = <b>${mm(h)}</b>`)}`, mitZeilen(abwickeln(q, [n, 12 - n], { neu: p.n }), [`h_${p.n} = ${p.h0} mm + ${mm(x)} : tan ${p.alpha}° = ${mm(h)}`], { resultat: true })],
+      [`c) ${p.n > 6 ? `Linie ${p.n} liegt hinter Linie ${n}. Beide sind gleich lang. ` : ''}Weg ab der Naht: ${eq(`x = ${r} mm · (1 − cos ${n * 30}°) = ${mm(x, 2)}`)}`, mitZeilen(kreisTeilung(n, { x: `x = ${fmt(x, 1)}` }), [`x = ${r} mm · (1 − cos ${n * 30}°) = ${mm(x, 2)}`])],
+      [`c) ${eq(`h_${p.n} = ${p.h0} mm + ${mm(x, 2)} : tan ${p.alpha}° = <b>${mm(h)}</b>`)}`, mitZeilen(abwickeln(q, [n, 12 - n], { neu: p.n }), [`h_${p.n} = ${p.h0} mm + ${mm(x, 2)} : tan ${p.alpha}° = ${mm(h)}`], { resultat: true })],
       ['Übertrage so alle Höhen. Verbinde sie: Kurve von 0 bis 3, gerade bis 9, Kurve bis 12.', abwickeln(q, alle, { kurve: true })],
       [`d) ${K[p.k][0]} <b>${KOLLEGE[p.k][1]}</b>`, K[p.k][1]],
       [`Kontrolle: h_${p.n} muss zwischen h_0 und h_3 liegen. ${eq(`${p.h0} mm < ${mm(h)} < ${mm(h3)}`)} stimmt. Links und rechts ist das Blech gleich.`, () => stutzen({ ...q, form: 'knick' }, { n, h0: fmt(p.h0), hn: `h_${n}`, b: `b = ${mm(B)}` })],

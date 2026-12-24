@@ -127,7 +127,7 @@ const RF: { g: string; b: Bild }[] = [
   { g: 'Schraffiert sähe die Rippe aus wie ein voller Block. Darum zeichnet man sie, aber ohne Schraffur.', b: feld(() => rippen(['richtig']), [80, 86, 70, 84]) },
   { g: 'Der weggelassene Teil zählt mit. Die Werkstatt braucht das wirkliche Mass.', b: hebe(() => unterbrochen(900, 35), '900') },
   { g: 'Die Striche sagen: Die andere Hälfte ist gleich. Sie sind ein Hinweis, darum schmal.', b: ring(ring(symmetrisch, 380, 127, 24, 20), 380, 333, 24, 20) },
-  { g: 'Die Verbindung ist eine Mittellinie. Also schmale Strich-Punktlinie. Breit sind nur die Kanten der Teilansicht.', b: strich(oertlich, [168, 165, 326, 165]) },
+  { g: 'Die Verbindung ist eine Mittellinie. Also schmale Strichpunktlinie. Breit sind nur die Kanten der Teilansicht.', b: strich(oertlich, [168, 165, 326, 165]) },
 ];
 
 export const KLAUSUR_SCHRITTE: SchrittMap = {
@@ -191,7 +191,7 @@ export const KLAUSUR_SCHRITTE: SchrittMap = {
       ['Zähle die Punkte zwischen den Strichen: Es sind zwei. Die Strich-Zweipunktlinie zeigt etwas, das am fertigen Teil an dieser Stelle <b>nicht da</b> ist.', linien(['05.1', '04.1', '02.1'], '05.1')],
       ...[1, 2].map((q, i): [string, Bild] => { const x = p.nr.indexOf(q); return [`${'ab'[i]}) ${T[x][0]} <b>«${richtig(a[i])}»</b>.`, nr(T[x][1], q)]; }),
       ['Kein angrenzendes Teil: Beide Linien gehören zum gezeichneten Teil selbst. Ein angrenzendes Teil wäre ein anderes, zum Beispiel die Maschine dahinter.', nr(b, 1, 2)],
-      ['c) Eine <b>Mittellinie einer Bohrung</b> hat nur <b>einen</b> Punkt. Dafür nimmst du die schmale Strich-Punktlinie. Die anderen drei Fälle passen zur Zweipunktlinie.', linien(['04.1', '05.1'], '04.1')],
+      ['c) Eine <b>Mittellinie einer Bohrung</b> hat nur <b>einen</b> Punkt. Dafür nimmst du die schmale Strichpunktlinie. Die anderen drei Fälle passen zur Zweipunktlinie.', linien(['04.1', '05.1'], '04.1')],
     ]);
   },
   ank7: (p: { r: number; k: number }) => {

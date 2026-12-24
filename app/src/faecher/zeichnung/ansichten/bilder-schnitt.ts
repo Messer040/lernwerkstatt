@@ -50,7 +50,7 @@ export function symmetrisch(): S {
 
 /**
  * Nabe im Vollschnitt mit Nut, links die örtliche Ansicht der Bohrung mit Nut (Methode 3, breite Volllinien),
- * verbunden durch die schmale Strich-Punktlinie (NA S. 47). Masse in mm: Bohrung Ø24, Nut 8 breit, Nutgrund 15,3 ab Mitte.
+ * verbunden durch die schmale Strichpunktlinie (NA S. 47). Masse in mm: Bohrung Ø24, Nut 8 breit, Nutgrund 15,3 ab Mitte.
  */
 export function oertlich(): S {
   const s = blatt(330, 'Örtliche Ansicht einer Bohrung mit Nut');
@@ -253,7 +253,7 @@ function seitenansichtSchnitt(s: S, t: Drehteil, xk: number, ya: number, m: numb
   const D = dMax(t) * m;
   seitenansichtLinks(s, t, xk, ya, m);
   mitte(s, xk - D / 2 - 10, ya, xk + D / 2 + 10, ya);
-  // Schnittlinie senkrecht durch die Achse: schmale Strich-Punktlinie, Enden breit, Pfeile in Blickrichtung (nach hinten = nach links)
+  // Schnittlinie senkrecht durch die Achse: schmale Strichpunktlinie, Enden breit, Pfeile in Blickrichtung (nach hinten = nach links)
   const yo = ya - D / 2 - 26, yu = ya + D / 2 + 26;
   mitte(s, xk, yo + 10, xk, yu - 10);
   L(s, '04.2', xk, yo - 4, xk, yo + 12);
@@ -290,7 +290,7 @@ export const AA_EBENE = (x: number) => (x < 50 ? 15 : 35);
 
 /**
  * Schnitt A-A (an der Stelle der Vorderansicht) und Draufsicht mit Schnittverlauf, Methode 1.
- * Schnittlinie: Enden breit, Umlenkstellen kurze breite Volllinien, dazwischen schmale Strich-Punktlinie (NA S. 50).
+ * Schnittlinie: Enden breit, Umlenkstellen kurze breite Volllinien, dazwischen schmale Strichpunktlinie (NA S. 50).
  */
 export function schnittverlauf(o: { frage?: boolean } = {}): S {
   const k = PLATTE_AA, m = 3.2, gap = 40;
@@ -341,7 +341,7 @@ export function rippen(ord: RippeArt[]): S {
 
 /**
  * 1: Hebel mit in die Ansicht gedrehtem Profilschnitt (Umriss schmale Volllinie).
- * 2: Welle mit Querbohrung und herausgezogenem Schnitt, verbunden durch schmale Strich-Punktlinie (NA S. 51–52).
+ * 2: Welle mit Querbohrung und herausgezogenem Schnitt, verbunden durch schmale Strichpunktlinie (NA S. 51–52).
  */
 export function profilschnitte(nr: [string, string]): S {
   const s = blatt(470, 'Gedrehter und herausgezogener Schnitt');
@@ -372,6 +372,7 @@ export function profilschnitte(nr: [string, string]): S {
     s.append(el('path', { d: `M${bx - xh},${y1} A${R},${R} 0 0 ${h > 0 ? 1 : 0} ${bx + xh},${y1}`, fill: 'none', stroke: C.INK, 'stroke-width': 2 * DS }));
     breit(s, bx - xh, y1, bx + xh, y1);
   }
+  kreis(s, bx, sy, R); // Umriss hinter der Schnittebene schliesst die Öffnungen der Bohrung (NA Fig. 52/4)
   mitte(s, bx - R - 10, sy, bx + R + 10, sy);
   nummer(s, nr[1], bx + 90, sy + 30, bx + 16, sy + 20);
   return s;
@@ -414,6 +415,9 @@ export function flansch(): S {
     breit(s, X(0), Y(h * 43), X(12), Y(h * 43));
     mitte(s, X(-5), Y(h * 38), X(17), Y(h * 38));
   }
+  // Kanten hinter der Schnittebene: Stirnflächen gehen über Bohrung und Schraubenlöcher durch (NA Fig. 52/2)
+  breit(s, X(0), Y(50), X(0), Y(-50)); breit(s, X(42), Y(25), X(42), Y(-25));
+  for (const h of [1, -1]) breit(s, X(12), Y(h * 33), X(12), Y(h * 43));
   mitte(s, X(-6), cy, X(48), cy);
   kennTxt(s, X(21), Y(50) - 18, 'A-A');
   return s;
