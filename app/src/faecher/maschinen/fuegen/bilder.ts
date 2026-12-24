@@ -150,7 +150,7 @@ export function elektrode(o: { d?: string; l?: string; zeigeE?: boolean } = {}) 
   line(s, x2 + 24, y + 34, x2 + 24, y + 12, { 'marker-end': ref(s, 'D') });
   blau(s, x2 + 24, y - 40, o.d ? `⌀${o.d}` : 'd');
   txt(s, 320, 205, 'Stummelverlust beim Einspannen: 30 mm', { 'text-anchor': 'middle', 'font-size': 16, fill: C.GRAU });
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 /** Kreisring auf Gehäuse, innen und aussen mit Kehlnaht umlaufend verschweisst (Draufsicht). */
@@ -186,7 +186,7 @@ export function gitter(o: { rand?: string; licht?: string; b?: string } = {}) {
   massH(s, x0 + rw, x0 + rw + bw, y + H + 40, o.b ?? '40', y + 75, y + 75, { aussen: false });
   massH(s, x0 + rw + bw, x0 + rw + bw + lw, y + H + 40, o.licht ?? '140', y + 75, y + 75);
   txt(s, 330, 40, 'Hohlprofil 60 × 40 × 4, ringsum geschweisst', { 'text-anchor': 'middle', 'font-size': 16, fill: C.INK });
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 /** Eine Gasflasche: Schulter und Mantel farbig (Farben nach Tabellenbuch S. 407). */
@@ -210,7 +210,7 @@ export function flaschen(o: { gase: GasId[]; frage?: boolean; mantel?: boolean; 
     if (n === 1) txt(s, x + w + 6, 72, 'Schulter', { 'font-size': 17, fill: C.GRAU });
   });
   if (o.manometer) {
-    const cx = 470, cy = 110;
+    const cx = 512, cy = 110; // rechts neben der Schrift «Schulter»
     s.append(el('circle', { cx, cy, r: 46, fill: '#fff', stroke: C.INK, 'stroke-width': 3 }));
     for (let k = 0; k <= 6; k++) {
       const w0 = rad(220 - k * 43.3);
@@ -265,7 +265,7 @@ export function ueberlapp(o: { art: 'kleben' | 'loeten'; F?: string; l?: string;
     txt(s, xA + 34, yU + d + 60, o.F ?? 'F', { fill: C.F, 'font-weight': 600, 'font-size': 18 });
     txt(s, 420, 250, 'Die Kraft zieht das Blech', { 'font-size': 17, fill: C.GRAU, 'text-anchor': 'middle' });
     txt(s, 420, 274, 'vom Rand der Schicht weg', { 'font-size': 17, fill: C.GRAU, 'text-anchor': 'middle' });
-    return gross(s, 17);
+    return gross(s, 18);
   }
   s.append(el('rect', { x: xB, y, width: xD - xB, height: d, fill: C.STAHL, stroke: C.INK, 'stroke-width': 2 }));
   s.append(el('rect', { x: xB, y: y + d, width: xC - xB, height: 6, fill: farbe, stroke: C.INK, 'stroke-width': 1 }));
@@ -276,7 +276,11 @@ export function ueberlapp(o: { art: 'kleben' | 'loeten'; F?: string; l?: string;
   txt(s, 634, y - 12, o.F ?? 'F', { fill: C.F, 'font-weight': 600, 'font-size': 17, 'text-anchor': 'end' });
   massH(s, xB, xC, y - 34, '', y, y);
   lue(s, (xB + xC) / 2, y - 40, o.l ?? 'l_ü');
-  if (o.s) massV(s, y, y + d, xB - 26, o.s, xB);
+  if (o.s) {
+    // Masszahl etwas weiter weg: sie ist länger als die Masslinie
+    massV(s, y, y + d, xB - 26, '', xB);
+    txt(s, xB - 38, y + d / 2, o.s, { fill: C.L, 'text-anchor': 'middle', transform: `rotate(-90 ${xB - 38} ${y + d / 2})` });
+  }
   // Draufsicht: Fügefläche b × l_ü
   const yT = 215, bT = 56;
   s.append(el('rect', { x: xA, y: yT, width: xC - xA, height: bT, fill: C.STAHL, stroke: C.INK, 'stroke-width': 1.6, opacity: 0.6 }));
@@ -284,7 +288,7 @@ export function ueberlapp(o: { art: 'kleben' | 'loeten'; F?: string; l?: string;
   s.append(el('rect', { x: xB, y: yT, width: xC - xB, height: bT, fill: farbe, opacity: 0.55, stroke: C.INK, 'stroke-width': 1, 'stroke-dasharray': '6 3' }));
   massV(s, yT, yT + bT, xD + 26, o.b ?? 'b', xD);
   lue(s, (xB + xC) / 2, yT + bT + 28, 'Fläche A = b · l_ü', { fill: C.GRAU, 'font-size': 16 });
-  return gross(s, 17);
+  return gross(s, 18);
 }
 
 /** Sägeblatt zwischen Anlage und Spannscheibe (Schnitt). Reibflächen rot, F_N magenta. */
@@ -351,7 +355,7 @@ export function position(o: { pos: string }) {
     s.append(el('rect', { x: 315, y: 30, width: 10, height: 210, fill: NAHTRAND }));
     const auf = p === 'PF';
     line(s, 470, auf ? 210 : 60, 470, auf ? 60 : 210, { stroke: C.V, 'stroke-width': 3, 'marker-end': ref(s, 'V') });
-    txt(s, 486, 140, auf ? 'nach oben' : 'nach unten', { 'font-size': 16, fill: C.V });
+    txt(s, 486, 196, auf ? 'nach oben' : 'nach unten', { 'font-size': 16, fill: C.V });
   }
   line(s, 590, 60, 590, 120, { stroke: C.GRAU, 'stroke-width': 2, 'marker-end': ref(s, 'L') });
   txt(s, 590, 145, 'unten', { 'font-size': 15, fill: C.GRAU, 'text-anchor': 'middle' });
@@ -524,9 +528,9 @@ export function verzug(o: { reihe?: ('innen' | 'aussen' | 'gerade')[]; namen?: b
   const kw = { innen: 8, aussen: -8, gerade: 0 } as const;
   r.forEach((v, i) => {
     const cx = 110 + i * 210;
-    txt(s, cx, 40, 'ABC'[i], { 'font-size': 22, 'font-weight': 700, 'text-anchor': 'middle' });
+    txt(s, cx, 104, 'ABC'[i], { 'font-size': 22, 'font-weight': 700, 'text-anchor': 'middle' });
     platte(cx, 150, 90, kw[v], false);
-    if (o.namen) txt(s, cx, 270, v === 'innen' ? 'Enden zur Naht hin' : v === 'aussen' ? 'Enden von Naht weg' : 'bleibt gerade', { 'font-size': 17, 'text-anchor': 'middle', fill: C.GRAU });
+    if (o.namen) txt(s, cx, 214, v === 'innen' ? 'Enden zur Naht hin' : v === 'aussen' ? 'Enden von Naht weg' : 'bleibt gerade', { 'font-size': 18, 'text-anchor': 'middle', fill: C.GRAU });
   });
   return s;
 }

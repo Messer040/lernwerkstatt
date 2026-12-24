@@ -80,10 +80,13 @@ export function antrieb(o: { P?: string; n?: string; d?: string; F?: boolean } =
   T(237, 30, 'A', { 'font-weight': 700, 'font-size': 24 });
   T(503, 30, 'B', { 'font-weight': 700, 'font-size': 24 });
   T(358, 24, 'Kettenrad', { 'font-size': 18 });
-  T(150, cy - 52, 'Kupplung', { 'font-size': 18 });
-  txt(s, 404, cy - 30, 'Passfeder', { 'font-size': 16, fill: C.INK });
+  T(156, cy - 72, 'Kupplung', { 'font-size': 18 });
+  txt(s, 384, cy - 62, 'Passfeder', { 'font-size': 18, fill: C.INK });
+  line(s, 404, cy - 56, 380, cy - rW);
   // Durchmesser der Welle
-  massV(s, cy - rW, cy + rW, 440, o.d ?? '⌀d', 440);
+  // Masszahl unter der Welle: auf der Welle ist zu wenig Platz, dort liefe die Mittellinie durch die Zahl
+  line(s, 556, cy + rW, 556, cy + 78);
+  durchmesser(s, cy - rW, cy + rW, 556, o.d ?? '⌀d', 556, cy + 52);
   // Leistung und Drehzahl (orange), Drehmoment (grün)
   if (o.P) txt(s, 20, 308, o.P, { fill: C.V, 'font-weight': 600, 'font-size': 18 });
   if (o.n) txt(s, 20, 30, o.n, { fill: C.V, 'font-weight': 600, 'font-size': 18 });

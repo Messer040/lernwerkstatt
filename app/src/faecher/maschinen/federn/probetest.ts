@@ -75,9 +75,9 @@ export function klemmhebel(a: string, b: string, kraefte = false): S {
   teil(s, xS - 34, yH + 16, 68, 46, '#d7b98f'); // Backe oben
   teil(s, xS - 34, 252, 68, 38, '#d7b98f'); // Backe unten
   s.append(el('circle', { cx: xS, cy: 222, r: 30, fill: '#d5dbe3', stroke: C.INK, 'stroke-width': 2 }));
-  mittellinie(s, xS - 46, 222, xS + 46, 222); mittellinie(s, xS, 176, xS, 268);
+  mittellinie(s, xS - 38, 222, xS + 38, 222); mittellinie(s, xS, 176, xS, 268);
   txt(s, 160, 235, '2 Federn parallel,', { 'font-size': FS }); txt(s, 160, 259, 'eine ist verdeckt', { 'font-size': FS });
-  txt(s, xS + 40, 228, 'Stange', { 'font-size': FS });
+  txt(s, xS + 46, 228, 'Stange', { 'font-size': FS });
   txt(s, 418, 278, 'Backe', { 'font-size': FS });
   massH(s, xF, xD, kraefte ? 30 : 56, a, yH - 20); if (!kraefte) massH(s, xD, xS, 56, b, yH - 20);
   if (kraefte) {
@@ -139,9 +139,10 @@ export function bremshebel(a: string, b: string, kraefte = false): S {
   teil(s, xH + 16, yZ - 9, 90, 18); teil(s, xH + 100, yZ - 30, 110, 60, '#dfe7f1'); teil(s, xH + 106, yZ - 24, 18, 48);
   boden(s, xH + 210, yZ - 44, 16, 88);
   txt(s, 420, 40, 'Hydraulikzylinder', { 'font-size': FS });
-  massV(s, yF, yD, 236, a, xH - 20); massV(s, yZ, yD, 92, b, xH - 20);
+  massV(s, yF, yD, 236, '', xH - 20); txt(s, 228, 286, a, { fill: C.L, 'text-anchor': 'middle', transform: 'rotate(-90 228 286)' }); // unter der Feder
+  massV(s, yZ, yD, 92, b, xH - 20);
   if (kraefte) {
-    kraft(s, 246, yF - 40, xH - 18, yF - 40, 'F_S', 284, yF - 52, { 'font-size': FS });
+    kraft(s, 246, yF - 40, xH - 18, yF - 40, 'F_S', 262, yF - 54, { 'font-size': FS });
     kraft(s, xH + 90, yZ + 34, xH + 18, yZ + 34, 'F_Z', xH + 98, yZ + 62, { 'font-size': FS });
   }
   s.querySelectorAll('text').forEach((t) => { if (Number(t.getAttribute('font-size')) < FS) t.setAttribute('font-size', String(FS)); });

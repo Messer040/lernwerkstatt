@@ -23,7 +23,7 @@ export function ausschwingen(o: { A0: number; q: number; T: number; hilfe?: bool
   for (const y of [-20, -10, 10, 20]) txt(s, X0 - 10, Y(y) + 7, y < 0 ? `−${-y}` : String(y), { ...T, 'text-anchor': 'end' });
   txt(s, X0 - 10, Y0 + 7, '0', { ...T, 'text-anchor': 'end' });
   for (let i = 1; i <= n; i++) txt(s, X(i * o.T), 416, fmt(i * o.T, 1), { ...T, ...M });
-  txt(s, 12, 28, 'y in mm', T); txt(s, 634, Y0 + 32, 't in s', { ...T, 'text-anchor': 'end', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' });
+  txt(s, 6, 24, 'y in mm', T); txt(s, 634, Y0 + 32, 't in s', { ...T, 'text-anchor': 'end', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' });
   // Nur zwei Perioden Scheitel sauber ablesbar: Abklingen in der ersten Viertelschwingung flach, darum liegen die Scheitel genau bei t = i · T
   const huelle = (t: number) => { const i = Math.floor(t), r = t - i, e = r * r * (3 - 2 * r); return o.A0 * o.q ** i * (1 + (o.q - 1) * e); };
   const p: string[] = [];

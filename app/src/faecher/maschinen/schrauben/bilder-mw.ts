@@ -43,7 +43,7 @@ export function kraftverteilung(o: { werte?: boolean; titel?: string } = {}): S 
   }
   txt(s, 330 + 110, yM - 14, 'Last je Gewindegang', { 'font-size': 17, 'text-anchor': 'middle' });
   // Vorspannkraft in der Schraube (nach oben gezogen)
-  kraft(s, cx, 70, cx, 22, 'F_V', cx + 12, 40, { 'font-size': 21 });
+  kraft(s, cx, 70, cx, 22, 'F_V', cx + 42, 40, { 'font-size': 21 });
   notiz(s, 330, yA + 40, 'Gang 1 = an der Auflage', {});
   return s;
 }

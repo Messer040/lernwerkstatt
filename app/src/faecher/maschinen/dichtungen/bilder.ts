@@ -427,7 +427,7 @@ export function lagerstelle(o: { vring?: boolean; nummer?: boolean; text?: boole
   ka(s, 190, 224, 46, 84, TEIL); ka(s, 224, 330, 56, 74, TEIL); poly(s, [[330, 60], [344, 60], [351, 65], [344, 70], [330, 70]], '#fff', 1.2); line(s, 262, 59, 330, 59); line(s, 262, 71, 330, 71); mittellinie(s, 178, 65, 364, 65);
   if (o.vring) poly(s, [[128, w], [148, 184], [184, 184], [200, 214], [214, 172], [223, 170], [221, w]], mu(s, 'Q'));
   if (o.nummer) nr(s, 4, 110, 140, 164, 200);
-  if (o.text) { mitteText(s, 540, 165, 'innen', { 'font-weight': 600 }); mitteText(s, 92, 120, 'aussen', { 'font-weight': 600 }); }
+  if (o.text) { mitteText(s, 540, 165, 'innen', { 'font-weight': 600 }); mitteText(s, 92, o.nummer ? 90 : 120, 'aussen', { 'font-weight': 600 }); }
   return s;
 }
 /** Spindellagerung mit drei Dichtungen (Positionen 1 bis 3) und zwei gleichen Lagern. */

@@ -32,6 +32,8 @@ const bohrKante = (s: S, x: number, cy: number, h: number, sw = KANTE) => line(s
 
 /** Masszahl 18 statt 15: Die Bilder werden am Handy auf etwa 0,55 verkleinert, 15 gäbe nur 8 px. */
 const MS = 18;
+/** Weisser Rand um eine Masszahl: Mittel- und Hilfslinien laufen nicht durch den Text. */
+const HALO: A = { stroke: '#fff', 'stroke-width': 5, 'paint-order': 'stroke' };
 /** Waagrechtes Mass (Linien aus core, Masszahl grösser). */
 function mH(s: S, x1: number, x2: number, y: number, label: string, ya: number, yb?: number, aussen = false) {
   massH(s, x1, x2, y, '', ya, yb);
@@ -42,14 +44,14 @@ function mH(s: S, x1: number, x2: number, y: number, label: string, ya: number, 
 function mV(s: S, y1: number, y2: number, x: number, label: string, xa: number) {
   massV(s, y1, y2, x, '', xa);
   const my = (y1 + y2) / 2, tx = x - 8;
-  txt(s, tx, my, label, { 'text-anchor': 'middle', fill: C.L, 'font-size': MS, transform: `rotate(-90 ${tx} ${my})` });
+  txt(s, tx, my, label, { 'text-anchor': 'middle', fill: C.L, 'font-size': MS, ...HALO, transform: `rotate(-90 ${tx} ${my})` });
 }
 
 /** Senkrechtes Mass zwischen zwei Kanten, ohne Masshilfslinien (z. B. in einer Bohrung). Text gedreht. */
 function massInnen(s: S, x: number, y1: number, y2: number, t: string) {
   line(s, x, y1, x, y2, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
   const my = (y1 + y2) / 2, tx = x - 8;
-  txt(s, tx, my, t, { 'text-anchor': 'middle', fill: C.L, 'font-size': MS, transform: `rotate(-90 ${tx} ${my})` });
+  txt(s, tx, my, t, { 'text-anchor': 'middle', fill: C.L, 'font-size': MS, ...HALO, transform: `rotate(-90 ${tx} ${my})` });
 }
 
 /** Wärmewellen (orange) senkrecht bei x. */
@@ -282,7 +284,7 @@ export function uebermassFelder(o: { B: Abmass; W: Abmass; n: number; mm?: boole
   const pfeil = (x: number, ya: number, yb: number, t: string, hl: [number, number][], quer = false) => {
     for (const [yy, xs] of hl) line(s, xs, yy, x + (xs < x ? 4 : -4), yy);
     line(s, x, ya, x, yb, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-    const my = (ya + yb) / 2, tx = x - 7;
+    const my = (ya + yb) / 2, tx = x - 11;
     // kurzer Pfeil: Text waagrecht links daneben (unter dem Wellenfeld ist Platz)
     if (quer) txt(s, x - 10, my + 6, t, { 'text-anchor': 'end', fill: C.L, 'font-size': 18, 'font-weight': 600 });
     else txt(s, tx, my, t, { 'text-anchor': 'middle', fill: C.L, 'font-size': 18, 'font-weight': 600, transform: `rotate(-90 ${tx} ${my})` });
@@ -411,7 +413,7 @@ export function ueberlappung(o: { F: string; angaben: string }): S {
   line(s, cx - r - 2, cy + 3, cx - r - 2, cy + t - 3, { stroke: C.F, 'stroke-width': 5 });
   kraft(s, 88, cy - t / 2, 24, cy - t / 2, o.F, 24, cy - t - 12, { 'font-size': 19 });
   kraft(s, 552, cy + t / 2, 616, cy + t / 2, o.F, 520, cy + t + 32, { 'font-size': 19 });
-  notiz(s, 40, 250, 'magenta: Lochleibung (Niet drückt auf die Lochwand)', { 'font-size': 17 });
+  notiz(s, 40, 250, 'magenta: Lochleibung (Niet drückt auf die Lochwand)', { 'font-size': 18.5 });
   txt(s, 40, 280, o.angaben, { 'font-size': 18, fill: C.L });
   return s;
 }
@@ -469,6 +471,6 @@ export function blindniet(o: { x?: string; L?: string; d1?: string; t1?: string;
   if (o.x) mV(s, top, unten, cx - 250, o.x, cx - 170);
   if (o.L && !o.gesetzt) mV(s, top, unten + 1.6 * r, cx - 195, o.L, cx - r);
   if (o.d1) mH(s, cx - r, cx + r, unten + 1.6 * r + 80, o.d1, unten + 1.6 * r, unten + 1.6 * r, o.d1.length > 3);
-  notiz(s, 30, 348, 'Niethülse grau, Dorn hellblau. Setzkopf (Flachkopf) oben.', { 'font-size': 17 });
+  notiz(s, 30, 348, 'Niethülse hellblau, Dorn grau. Setzkopf (Flachkopf) oben.', { 'font-size': 18 });
   return s;
 }

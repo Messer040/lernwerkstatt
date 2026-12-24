@@ -136,7 +136,7 @@ export function verbindung(o: { leer?: boolean; art?: VerbArt; FV?: string; FB?:
   mittellinie(s, cx, yKopf - 26, cx, yUnten + 12);
   // Kräfte
   if (o.FV) {
-    kraft(s, cx, yKopf - 4, cx, yKopf - 52, o.FV, cx + 14, yKopf - 32);
+    kraft(s, cx, yKopf - 4, cx, yKopf - 52, o.FV, cx + (o.MA ? 70 : 14), yKopf - 32); // mit M_A: rechts neben dem Drehpfeil
     if (!block) kraft(s, cx, yC + 50, cx, yC + 92, undefined);
   }
   if (o.FB) {
@@ -170,7 +170,8 @@ export function schluessel(o: { FH?: string; l?: string; MA?: string; rohr?: str
     rect(s, cx + 300, cy - 16, 210, 32, '#e5e7eb');
     notiz(s, cx + 330, cy + 50, o.rohr);
   }
-  kraft(s, xEnd, cy + 20, xEnd, cy + 80, o.FH ?? 'F_H', xEnd - 58, cy + 74);
+  kraft(s, xEnd, cy + 20, xEnd, cy + 80);
+  kText(s, xEnd - 14, cy + 74, o.FH ?? 'F_H', { 'font-size': 22, 'text-anchor': 'end' });
   if (o.l) mH(s, cx, xEnd, 245, o.l, cy + 34, cy + 84);
   if (o.MA) {
     moment(s, cx, cy, 58, true);
@@ -221,8 +222,8 @@ export function kupplung(o: { n: number; d?: string; M?: string; F?: string; tit
     const a = (2 * Math.PI * i) / o.n - Math.PI / 2;
     kopfOben(s, cx + rl * Math.cos(a), cy + rl * Math.sin(a));
   }
-  if (o.d) massInnen(s, cx - rl, cx + rl, cy + 60, o.d, cy + 52);
-  if (o.F) kraft(s, cx + 16, cy - rl, cx + 86, cy - rl, o.F, cx + 40, cy - rl - 14);
+  if (o.d) massInnen(s, cx - rl, cx + rl, cy + 66, o.d, cy + 59);
+  if (o.F) kraft(s, cx + 16, cy - rl, cx + 86, cy - rl, o.F, cx + 18, cy - rl - 11);
   if (o.M) {
     s.append(el('path', { d: `M${cx + R + 18},${cy + 40} A${R + 22},${R + 22} 0 0 0 ${cx + 60},${cy - R - 12}`, fill: 'none', stroke: C.M, 'stroke-width': 2.8, 'marker-end': ref(s, 'M') }));
     mText(s, cx + R + 26, cy + 30, o.M);
@@ -266,15 +267,15 @@ export function kopfauflage(o: { dw?: string; dh?: string; FV?: string; art?: 's
   rect(s, cx - 15, yA - 4, 30, 100, C.STAHL);
   if (o.art === 'zylinder') rect(s, cx - 34, yA - 40, 68, 40, C.GESTELL);
   else sechskantSeite(s, cx, yA - 32, 80, 32);
-  mittellinie(s, cx, yA - 60, cx, yA + 110);
+  mittellinie(s, cx, yA - 60, cx, yA + 102);
   for (const x of [cx - 32, cx - 24, cx + 24, cx + 32]) kraft(s, x, yA + 2, x, yA + 30);
   if (o.FV) kraft(s, cx, yA - 40, cx, yA - 90, o.FV, cx + 14, yA - 70);
-  notiz(s, 30, 270, 'p unter dem Kopf', { fill: C.F });
+  notiz(s, 30, 274, 'p unter dem Kopf', { fill: C.F });
   // rechts: Kreisring von unten
   const rx = 470, ry = 160, rw = 90, rh = 50;
   kreis(s, rx, ry, rw, '#f9d4e3');
   kreis(s, rx, ry, rh, '#fff');
-  massInnen(s, rx - rw, rx + rw, ry + 70, o.dw ?? 'd_w', ry + 62);
+  massInnen(s, rx - rw, rx + rw, ry + 76, o.dw ?? 'd_w', ry + 69);
   massInnen(s, rx - rh, rx + rh, ry - 12, o.dh ?? 'd_h', ry - 20);
   notiz(s, rx, 300, 'Kreisring A', { 'text-anchor': 'middle', fill: C.INK });
   return s;
@@ -444,12 +445,12 @@ export function ebene(o: { alpha: string; FS?: string; zeigeTeile?: boolean; tit
   const [mx, my] = P(0, h / 2);
   kraft(s, mx, my, mx, my + 90, o.FS ?? 'F_S', mx - 30, my + 112);
   if (o.zeigeTeile) {
-    kraft(s, mx, my, mx + 80 * sn, my + 80 * c, 'F_N', mx + 80 * sn + 12, my + 80 * c - 4);
+    kraft(s, mx, my, mx + 80 * sn, my + 80 * c, 'F_N', mx + 80 * sn + 10, my + 80 * c - 20);
     kraft(s, mx, my, mx - 80 * c, my + 80 * sn, 'F_H', mx - 80 * c - 50, my + 80 * sn + 4);
     kraft(s, mx + 30 * c, my - 30 * sn - 34, mx + 100 * c, my - 100 * sn - 34, 'F_R', mx + 100 * c + 8, my - 100 * sn - 34);
   }
   s.append(el('path', { d: `M${x0 + 90},${y0} A90,90 0 0 0 ${(x0 + 90 * c).toFixed(1)},${(y0 - 90 * sn).toFixed(1)}`, fill: 'none', stroke: C.L, 'stroke-width': 1.6 }));
-  lText(s, x0 + 100, y0 - 12, o.alpha);
+  lText(s, x0 + 132, y0 - 7, o.alpha); // weit genug rechts: dort ist der Keil höher als die Schrift
   lText(s, x0, y0 + 34, 'Umfang π · d_2');
   lText(s, x0 + L + 8, y0 - H / 2 + 6, 'P');
   return s;
