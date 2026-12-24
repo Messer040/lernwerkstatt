@@ -104,11 +104,14 @@ export function mast(p: { F1: number; F2: number; a1: number }, o: { res?: boole
   line(s, cx, cy - 60, cx, cy - 24, { stroke: '#777', 'stroke-dasharray': '4 3' });
   s.append(el('path', { d: `M${cx},${cy - 50} A50,50 0 0 1 ${cx + 50 * Math.cos(rad(p.a1))},${cy - 50 * Math.sin(rad(p.a1))}`, fill: 'none', stroke: C.INK }));
   txt(s, cx + 12, cy - 56, `${90 - p.a1}°`, { 'font-size': 16 });
-  if (!o.res) txt(s, cx + 44, cy + 6, '90°', { 'font-size': 16 });
+  // Bogen von F_1 bis F_2: Die 90° gelten zwischen den Seilkräften, nicht zur Resultierenden
+  const P40 = (a: number) => `${cx + 40 * Math.cos(rad(a))},${cy - 40 * Math.sin(rad(a))}`;
+  s.append(el('path', { d: `M${P40(p.a1)} A40,40 0 0 1 ${P40(p.a1 - 90)}`, fill: 'none', stroke: C.INK }));
+  if (!o.res) txt(s, cx + 48, cy + 6, '90°', { 'font-size': 16 });
   if (o.res) {
     const Fr = Math.hypot(p.F1, p.F2), ar = p.a1 - (Math.atan2(p.F2, p.F1) * 180) / Math.PI;
     kraftWinkel(s, cx, cy, ar, Fr * k * 0.75 + 24, `F_r = ${fmt(Fr)} N`, { res: true });
-    const w90 = rad((ar + p.a1 - 90) / 2); // zwischen F_r und F_2
+    const w90 = rad(p.a1 - ar > 45 ? (ar + p.a1) / 2 : (ar + p.a1 - 90) / 2); // in der grösseren Lücke neben F_r
     txt(s, cx + 68 * Math.cos(w90), cy - 68 * Math.sin(w90) + 6, '90°', { 'font-size': 16, 'text-anchor': 'middle' });
     const e = [cx - 150 * Math.cos(rad(ar)), cy + 150 * Math.sin(rad(ar))];
     line(s, cx, cy, e[0], e[1], { stroke: '#555', 'stroke-width': 2.5, 'stroke-dasharray': '8 4' });

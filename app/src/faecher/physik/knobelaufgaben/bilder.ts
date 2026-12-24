@@ -85,7 +85,9 @@ export function bahn(
   kugel(xb, yB, true);
   kugel(xc + 8, y2, true);
   massV(s, y1, yB, xa - 48, o.h1 ?? `h_1 = ${fmt(p.h1)} m`, xa - 30);
-  massV(s, y2, yB, xc + 52, o.h2 ?? 'h_2 = ?', xc + 30);
+  const lh2 = o.h2 ?? 'h_2 = ?', eng = yB - y2 < lh2.replace(/_/g, '').length * 8.5;
+  massV(s, y2, yB, xc + 52, eng ? '' : lh2, xc + 30);
+  if (eng) txt(s, xc + 58, yB + 36, lh2, { fill: C.L, 'text-anchor': 'end' }); // kurzes Mass: Zahl unter dem Hügel
   if (o.v !== '') geschw(s, xb - 35, yB - 34, xb + 35, yB - 34, o.v ?? 'v = ?', xb, yB - 48, { 'text-anchor': 'middle' }); // in der Talmitte ist am meisten Platz
   txt(s, xa + 20, y1 - 26, o.m ?? `m = ${p.m} kg`, { 'font-size': 14 });
   txt(s, 400, 40, `Weg nach oben: Verlust ${p.loss} %`, { 'font-size': 13, fill: C.GRAU, 'text-anchor': 'middle' });

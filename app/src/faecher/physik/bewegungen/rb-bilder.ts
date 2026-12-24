@@ -116,7 +116,7 @@ export function segment(o: { R: string; al: number; t: string; v?: string }) {
   kl(s, x2 + 10, y2 + 16, 'I', { 'font-weight': 600 });
   // Geschwindigkeit am Umfang (tangential bei I, nach oben)
   const tx = -Math.sin(a2), ty = Math.cos(a2);
-  geschw(s, x2 + 6, y2, x2 + 6 - tx * 70, y2 - ty * 70, o.v ?? 'v = ?', x2 + 44, y2 - 30);
+  geschw(s, x2 + 6, y2, x2 + 6 - tx * 70, y2 - ty * 70, o.v ?? 'v = ?', x2 + 6 - tx * 35 + ty * 22, y2 - ty * 35 - tx * 22 + 6); // rechts neben der Pfeilmitte
   kl(s, 420, 310, o.t);
   return s;
 }

@@ -84,7 +84,7 @@ export const SCHRITTE_MEHRSTUFIG: SchrittMap = {
       ergibt(dazu(mit(`F_u = ${fmt(Fu(0))} N`), (s) => arm(s, 460, 190, 460, 228)), 'Das Rad drückt unten auf die Strasse. Hebelarm ist direkt der Radius r_R:', `${f('F_u')} = ${m(`${fmt((p.M * G[0]) / 2)} N·m`)} : ${l(`${fmt(r, 3)} m`)} = ${f(`${fmt(Fu(0))} N`)}`),
       ergibt(dazu(mit(`F_u = ${fmt(Fu(4))} N`), (s) => arm(s, 460, 190, 460, 228)), 'Im 5. Gang gleich, nur mit der kleineren Übersetzung:', `${f('F_u')} = ${p.M} N·m · ${fmt(G[4], 3)} : 2 : ${l(`${fmt(r, 3)} m`)} = ${f(`${fmt(Fu(4))} N`)}`),
       rechne(b, 'c) Das Rad dreht i_ges-mal langsamer als der Motor:', `n_Rad = ${p.nmax}/min : ${fmt(G[4], 3)} = ${fmt(nR)}/min`),
-      ergibt(dazu(b, (s) => s.append(el('circle', { cx: 480, cy: 190, r: 40, fill: 'none', stroke: C.V, 'stroke-width': 5 }))), `Bei jeder Umdrehung rollt das Rad einen Umfang π · d weit. In einer Minute sind das ${fmt(vm)} m. Mal 60 durch 1000 gibt km/h:`, `${w('v')} = π · ${l(`${fmt(2 * r, 2)} m`)} · ${fmt(nR)}/min = ${w(`${fmt(vk)} km/h`)}`),
+      ergibt(dazu(b, (s) => s.append(el('circle', { cx: 460, cy: 190, r: 40, fill: 'none', stroke: C.V, 'stroke-width': 5 }))), `Bei jeder Umdrehung rollt das Rad einen Umfang π · d weit. In einer Minute sind das ${fmt(vm)} m. Mal 60 durch 1000 gibt km/h:`, `${w('v')} = π · ${l(`${fmt(2 * r, 2)} m`)} · ${fmt(nR)}/min = ${w(`${fmt(vk)} km/h`)}`),
       [`Kontrolle: F_u im 1. Gang ist ${fmt(Fu(0) / Fu(4))}-mal so gross wie im 5. Gang. Das passt zu 4,12 : 1,09 = ${fmt(4.12 / 1.09)}. Rund ${fmt(vk)} km/h ist für ein Auto möglich.`, mitZeilen(gaenge(5), [`F_u: ${fmt(Fu(0))} N : ${fmt(Fu(4))} N = ${fmt(Fu(0) / Fu(4))}`])],
     ]);
   },

@@ -112,7 +112,7 @@ export function haengend(
   if (o.h) massV(s, hy, yL, hx + wx + 70, o.h, hx + wx + 4);
   if (o.L) txt(s, hx + wx * 0.5 + 16, hy + wy * 0.5 - 4, o.L, { fill: C.L, 'font-size': 14 });
   line(s, hx, hy, hx, yL, { stroke: C.GRAU, 'stroke-dasharray': '3 4' });
-  txt(s, hx + 6, hy + 34, 'β', { 'font-size': 14 });
+  txt(s, hx + 6, hy + Math.max(34, 12 + (18 * wy) / wx), 'β', { 'font-size': 14 }); // steile Seile: tiefer, wo Platz ist
   return o.FG && o.b ? freistellen(s, o.FG) : s; // Masshilfslinie von b läuft hinter F_G durch
 }
 

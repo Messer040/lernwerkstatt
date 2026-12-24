@@ -1,7 +1,7 @@
 // Bauteilbilder für das Kapitel «Lagerkräfte».
 import { C, balken, blatt, boden, bolzen, drehbock, el, gross, kiste, kraft, line, massH, massV, ref, resultierende, seil, stab, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
-import { breite, freistellen } from '../bild-hilfe';
+import { breite, freistellen, massLinks } from '../bild-hilfe';
 
 const HOLZ2 = '#f0c987';
 const HOLZ2R = '#8a6a3a';
@@ -57,7 +57,11 @@ export function traeger(
   R(XB, o.RB || 'F_B = ?');
   const pts = [...new Set([0, ...p.loads.map((q) => q.x), p.l, tot])].sort((a, b) => a - b);
   pts.slice(1).forEach((v, i) => {
-    if (o.segs && o.segs[i]) massH(s, X(pts[i]), X(v), y - 94, o.segs[i], y - 12);
+    const t = o.segs?.[i];
+    if (!t) return;
+    // Kurzes Mass ohne Nachbarmass links: Zahl neben die Masslinie, sonst läuft die Hilfslinie durch die Schrift
+    const w = breite(t, 16), neben = X(v) - X(pts[i]) < w && i > 0 && !o.segs![i - 1] && X(pts[i]) - X(pts[i - 1]) > w + 14;
+    (neben ? massLinks : massH)(s, X(pts[i]), X(v), y - 94, t, y - 12);
   });
   if (o.ex) massH(s, XA, X(o.ex[0]), y - 118, o.ex[1], y - 12);
   // Mass von B aus (Drehpunkt B, Tabellenbuch S. 34)

@@ -62,8 +62,9 @@ function traktoren(p: { F1: number; F2: number; g1: number; g2: number }, o: { l
   zieh(p.g2, p.F2, o.lab2, true);
   zieh(p.g1, p.F1, o.lab1, false);
   // Winkel zur Waagrechten
-  line(s, bx - 130, by, bx - 26, by, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
-  txt(s, bx - 108, by - 12, `${p.g2}°`, { 'font-size': 17 });
+  const d2 = Math.max(78, 27 / Math.tan(rad(p.g2))); // kleiner Winkel: Zahl weiter aussen, wo zwischen den Linien Platz ist
+  line(s, bx - Math.max(130, d2 + 34), by, bx - 26, by, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
+  txt(s, bx - d2 - 30, by - 9, `${p.g2}°`, { 'font-size': 17 });
   if (!o.res) txt(s, bx - 108, by + 26, `${p.g1}°`, { 'font-size': 17 });
   if (o.res) {
     const F1x = -p.F1 * Math.cos(rad(p.g1)), F1y = p.F1 * Math.sin(rad(p.g1)), F2x = -p.F2 * Math.cos(rad(p.g2)), F2y = -p.F2 * Math.sin(rad(p.g2));

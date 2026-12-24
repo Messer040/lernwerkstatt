@@ -35,7 +35,8 @@ export const punktMobile = (bild: Bild, p: { d: number }, wo: 'oben' | 'unten'):
 
 /** Unteren Stab samt Figuren einrahmen: Der obere Stab sieht nur EIN Gewicht. */
 export const einGewicht = (bild: Bild, p: { d: number; a: number; b: number }, t: string): Bild => dazu(bild, (s) => {
-  const xR = 300 + p.d * 6, x1 = xR - p.a * 6 - 40, x2 = xR + p.b * 6 + 40;
+  const aussen = (l: number) => (l < 10 ? 68 : 40); // kurzer Arm: Die Masszahl steht aussen und gehört in den Rahmen
+  const xR = 300 + p.d * 6, x1 = xR - p.a * 6 - aussen(p.a), x2 = xR + p.b * 6 + aussen(p.b);
   s.append(el('rect', { x: x1, y: 122, width: x2 - x1, height: 166, rx: 12, fill: 'none', stroke: C.V, 'stroke-width': 2.5, 'stroke-dasharray': '9 6' }));
   if (x2 + 150 < 640) txt(s, x2 + 8, 210, t, { fill: C.V, 'font-size': 17, 'font-weight': 600, ...HOF });
   else txt(s, x1 - 8, 262, t, { fill: C.V, 'font-size': 17, 'font-weight': 600, 'text-anchor': 'end', ...HOF });

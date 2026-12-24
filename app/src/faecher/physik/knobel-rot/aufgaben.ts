@@ -203,7 +203,7 @@ const lager: Task[] = [
   T(task({
     id: 'kn-lag1', karte: 'zwei', stufe: 3, familie: 'kette', title: 'Flachstahl mit Eigengewicht und Last',
     gen: () => ({ l: pick([2, 2.5, 3]), b: pick([100, 120, 160]), s: pick([15, 20, 25]), F1: pick([800, 1200, 1500]), a: pick([0.5, 0.8, 1]) }),
-    draw: (p) => traeger({ l: p.l, loads: [{ x: p.a, F: p.F1, lab: `F_1 = ${p.F1} N`, box: true, anc: true }, { x: p.l / 2, F: p.F1 / 2, lab: 'F_G = ?' }] }, { segs: [`${fmt(p.a)} m`, `${fmt(p.l / 2 - p.a)} m`, `${fmt(p.l / 2)} m`] }),
+    draw: (p) => traeger({ l: p.l, loads: [{ x: p.a, F: p.F1, lab: `F_1 = ${p.F1} N`, box: true, anc: true }, { x: p.l / 2, F: p.F1 / 2, lab: 'F_G = ?' }] }, { segs: [`${fmt(p.a)} m`, ...(p.a < p.l / 2 ? [`${fmt(p.l / 2 - p.a)} m`] : []), `${fmt(p.l / 2)} m`] }),
     text: (p) => `Ein Flachstahl ${l(fmt(p.l * 1000) + ' × ' + p.b + ' × ' + p.s + ' mm')} (${rho('Stahl')}) liegt in A und B auf. Eine Last ${f('F_1 = ' + p.F1 + ' N')} wirkt ${l(fmt(p.a) + ' m')} rechts von A. Das Eigengewicht wirkt in der Mitte. a) Masse des Flachstahls, b) F_A, c) F_B.`,
     asks: (p) => { const FG = kg(vQ(p.l * 1000, p.b, p.s), 'Stahl') * g, FA = (p.F1 * (p.l - p.a) + (FG * p.l) / 2) / p.l; return [{ k: 'a) m', unit: 'kg', v: FG / g }, { k: 'b) F_A', unit: 'N', v: FA }, { k: 'c) F_B', unit: 'N', v: p.F1 + FG - FA }]; },
     fehler: (p) => { const FG = kg(vQ(p.l * 1000, p.b, p.s), 'Stahl') * g; return [{ ask: 1, v: (p.F1 * (p.l - p.a)) / p.l, msg: 'Das Eigengewicht fehlt. Es wirkt in der Mitte: F_G · l : 2.' }, { ask: 2, v: p.F1 + FG, msg: 'Das ist die Summe der Lasten. F_B = F_1 + F_G − F_A.' }]; },
