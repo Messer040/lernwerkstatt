@@ -4,6 +4,7 @@ import { BEGRIFFE, ERKLAERUNG } from './extra';
 import { eq, f, l, m, v } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const kupplungen: Kapitel = {
   id: 'kupplungen',
@@ -33,5 +34,5 @@ export const kupplungen: Kapitel = {
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...KLAUSUR, ...ABWECHSLUNG],
 };

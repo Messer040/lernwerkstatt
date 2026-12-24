@@ -9,6 +9,7 @@ import { MW_AUFGABEN } from './mw';
 import { PROBETEST } from './probetest';
 import { BEGRIFFE, ERKLAERUNG } from './extra';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const fuegen: Kapitel = {
   id: 'fuegen',
@@ -42,5 +43,5 @@ export const fuegen: Kapitel = {
   ],
   erkl: ERKLAERUNG,
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...MW_AUFGABEN, ...PROBETEST, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...MW_AUFGABEN, ...PROBETEST, ...KLAUSUR, ...ABWECHSLUNG],
 };

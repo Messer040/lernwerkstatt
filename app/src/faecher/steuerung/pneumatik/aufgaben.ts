@@ -744,6 +744,7 @@ export const LISTE: Task[] = [
     ],
     tipps: () => ['Ausfahren: volle Kolbenfläche A_1 = π · D² : 4.', 'Einfahren: Ringfläche A_2 = π · (D² − d²) : 4.', 'F = p_e · A · η mit p_e in N/cm².'],
     loesung: (p) => { const A1 = flaeche(p.D), A2 = ringflaeche(p.D, p.d); return [
+      `Formel ohne Zahlen: ${eq(`A_1 = π · ${l('D')}² : 4`)}, ${eq(`A_2 = π · (${l('D')}² − ${l('d')}²) : 4`)} und ${eq(`${f('F')} = ${v('p_e')} · A · η`)}`,
       `a) ${eq(`A_1 = π · ${fmt(p.D / 10)}² : 4 = ${u(A1, 'cm²', 2)}`)} &nbsp; ${eq(`${f('F_1')} = ${u(p.pe * 10, 'N/cm²')} · ${u(A1, 'cm²', 2)} · ${fmt(p.e1)} = ${f(u(kolbenkraft(p.pe, A1, p.e1), 'N', 0))}`)}`,
       `b) ${eq(`A_2 = π · (${fmt(p.D / 10)}² − ${fmt(p.d / 10)}²) : 4 = ${u(A2, 'cm²', 2)}`)} &nbsp; ${eq(`${f('F_2')} = ${u(p.pe * 10, 'N/cm²')} · ${u(A2, 'cm²', 2)} · ${fmt(p.e2)} = ${f(u(kolbenkraft(p.pe, A2, p.e2), 'N', 0))}`)}`,
       'Beim Einfahren ist die Kraft kleiner: Die Stange nimmt Fläche weg (FK S. 562). Hydraulik-Beispiele: Physik › Druck und Hydraulik.',
@@ -802,7 +803,7 @@ export const LISTE: Task[] = [
     ],
     tipps: () => ['Q = A · s · n · (p_e + p_amb) : p_amb, doppeltwirkend mal 2.', 'A in cm², s in cm: dann cm³/min.', '1000 cm³ = 1 l.'],
     loesung: (p) => { const A = flaeche(p.D), Q = luftverbrauch(A, p.s / 10, p.n, p.pe, p.dw); return [
-      `${eq(`${v('Q')} ${p.dw ? '≈ 2 · ' : '= '}A · ${l('s')} · n · (${v('p_e')} + ${v('p_amb')}) : ${v('p_amb')}`)}`,
+      `Formel ohne Zahlen: ${eq(`${v('Q')} ${p.dw ? '≈ 2 · ' : '= '}A · ${l('s')} · n · (${v('p_e')} + ${v('p_amb')}) : ${v('p_amb')}`)}`,
       `${eq(`${v('Q')} = ${p.dw ? '2 · ' : ''}${u(A, 'cm²', 2)} · ${u(p.s / 10, 'cm')} · ${p.n}/min · (${p.pe} + 1) bar : 1 bar = ${u(Q * 1000, 'cm³/min', 0)} = ${v(u(Q, 'l/min', 1))}`)}`,
       'Toträume (Leitungen, Endstellungen) können den wirklichen Verbrauch bis 25 % erhöhen (TB S. 436).',
     ]; },

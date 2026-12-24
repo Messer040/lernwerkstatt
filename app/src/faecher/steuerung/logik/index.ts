@@ -5,6 +5,7 @@
 import type { Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { quer } from './logik';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 
 const E2q = quer('E2');
@@ -42,5 +43,5 @@ export const logik: Kapitel = {
     falle: 'UND und ODER verwechseln, den Kreis (Negation) übersehen, die Klammer vergessen (ODER vor UND), Zeilen der Tabelle nicht in der richtigen Reihenfolge.',
     test: 'Zuerst die Funktionstabelle mit 2^n Zeilen aufschreiben, dann Zeile für Zeile rechnen. Gleichung immer an einer Zeile kontrollieren.',
   },
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

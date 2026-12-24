@@ -1,5 +1,6 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 
 export const vergueten: Kapitel = {
@@ -23,5 +24,5 @@ export const vergueten: Kapitel = {
     { id: 'rand', title: 'Randschicht, Einsatzhärten, Nitrieren', ziel: 'Du unterscheidest die Verfahren zum Härten der Oberfläche und wählst das passende.' },
   ],
   erkl: ERKL['vergueten'],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

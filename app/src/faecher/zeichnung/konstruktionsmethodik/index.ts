@@ -3,6 +3,7 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 import { KLAUSUR } from './klausur';
 
@@ -71,6 +72,6 @@ export const konstruktionsmethodik: Kapitel = {
     falle: 'Beim Sammeln nicht kritisieren. Kriterien positiv formulieren. Die Wertigkeit durch den Idealwert 5 · Σg teilen, nicht nur durch Σg.',
     test: 'P-K-E-A merken. Wertigkeit = Gesamtwert : Idealwert, Grenze 0,7. Morphologischer Kasten: Teillösungen multiplizieren.',
   },
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG, ...KLAUSUR],
   begriffe: BEGRIFFE_KM,
 };

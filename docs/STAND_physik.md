@@ -201,3 +201,15 @@ Bsp: 2000 N·1,5 m; m 300 kg μ 0,08 s 1,5 m; Feder 150 N/60 mm; R 9,25 s 25; St
 - Formen: nur Text mit eigener Skizze (Lösungsbild erst in der Lösung), HTML-Tabelle, Wert aus dem Tabellenbuch (z. B. M_A S. 232, IPE m′ S. 160), umgekehrt, Fehler finden, Auswahl der richtigen Skizze.
 - Buchresultate in `app/tests/abwechslung-*-buch.test.ts`; Abweichungen (g = 9,81 statt 10, TB-Werte) stehen dort als Kommentar.
 - S6 (22.12.): `druck/flasche-schwimmer.ts` dr38–dr40, `druck/schwer-auftrieb.ts` dr41–dr42, `leistung-wirkungsgrad/auswahl.ts` p47–p52 (neue Karte «Auswahlfragen»), `pumpspeicher.ts` p53–p54. Buchtests `druck-s6`, `druck-schwer`, `leistung-s6`, `pumpspeicher`.
+
+## Abwechslung Runde 2 (23.12.2026, alle Fächer, 319 Aufgaben)
+Pro Kapitel 3–5 Aufgaben: nur Text mit eigener Skizze, Tabelle oder Kennlinie, Wert aus dem Tabellenbuch. Jedes Paket von einem zweiten Agenten geprüft. Buchtests: `tests/abwechslung2-*-buch.test.ts`.
+- **elektro:** gemischt gm33–gm36, grundgroessen g51–g53, leistung el51–el55, masche e13–e16, messen-quelle wsq23–wsq26, parallelschaltung p57–p60, reihenschaltung r29–r32, relais re21–re25, sicherheit si31–si34, spannungsteiler st15–st18
+- **fertigung:** bohren bo59–bo61, cnc cn45–cn49, drehen dr64–dr67, fraesen fr45–fr48, schleifen sf35–sf37, umformen um75–um78, urformen ur49–ur52
+- **maschinen:** daempfung dm22–dm26, dichtungen di28–di31, federn fe29–fe33, fuegen fg56–fg59, fuehrungen fu34–fu38, getriebearten g60–g64, kegel kg37–kg40, kupplungen ku47–ku50, lagerarten la94–la97, pressverband pv47–pv51, riemen-ketten rk39–rk43, schrauben sv50–sv54, uebersetzung u55–u59, welle-nabe wn51–wn54, wellen w39–w43, zahnrad z53–z56
+- **mathe:** allgemein ag31–ag33, diagramme dg28–dg31, flaechen fl32–fl36, formeln fu32–fu34, grundrechnen gr31–gr33, laengen lg30–lg34, pythagoras py29–py32, volumen vo36–vo39, winkelfunktionen wf29–wf33
+- **physik:** an-der-wand w14–w17, biegen b27–b31, einheiten eh24–eh26, kettenaufgaben ke16–ke19, kraefte-addieren a36–a39, kraefte-zerlegen z32–z35, leistung-wirkungsgrad p62–p64, umfangskraft u26–u29
+- **werkstoff:** beanspruchung b25–b29, festigkeit f51–f54, grundlagen wg55–wg59, kunststoffe ks52–ks56, ne-metalle nm46–nm49, pruefung wp61–wp65
+- **zeichnung:** ansichten av37–av40, bemassung bm36–bm39, gestaltungstechnik gt53–gt56, gewinde gw60–gw63, konstruktionsmethodik km45–km48, messen ma7–ms8, normbezeichnungen nb28–nb30, normteile nt20–nt22, oberflaeche ob35–ob38, passungen pa36–pa40, stueckliste sl17–sl19, werkstueckelemente we45–we48, zeichnungen-lesen zl12–zb6
+- **steuerung:** grafcet gr46–gr49, logik lo44–lo48, pneumatik pn46–pn49
+- **werkstoff (Stahl):** bezeichnung bz43–bz46, fe-c fc46–fc49, gluehen-haerten h27–h30, korrosion k32–k35, vergueten v28–v31

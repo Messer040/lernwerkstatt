@@ -4,6 +4,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 const fo = (s: string) => eq(alsHtml(s));
@@ -60,5 +61,5 @@ export const laengen: Kapitel = {
     q('Welches Mass liegt genau zwischen Aussen- und Innendurchmesser eines Rings?', 'Mittlerer Durchmesser', 'Formelzeichen d_m. d_m = D − s oder d + s.', { falle: 'Nur s : 2 abziehen. Das gilt beim Radius.', bild: () => B.ring({ dm: 110, s: 14, w: 300, aussen: true, td: 'D', ts: 's', tw: 'α' }) }),
     q('Wie heissen die Windungen einer Druckfeder, die sich beim Belasten bewegen?', 'Federnde Windungen', 'Formelzeichen i. Für die Drahtlänge kommen zwei Endwindungen dazu: i + 2.', { bild: () => B.feder({ D: 24, d: 3, i: 6.5, tD: 'D', td: 'd' }) }),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

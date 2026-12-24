@@ -7,6 +7,7 @@ import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { PROBETEST } from './probetest';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 export const welleNabe: Kapitel = {
@@ -70,5 +71,5 @@ export const welleNabe: Kapitel = {
     falle: 'Bei Form A die runden Enden mittragen lassen (richtig: l_tr = l − b) und in der Nabe mit h statt mit h − t_1 rechnen.',
     test: 'F_u = M_t · 2 : d_1, p_vorh = F_u : (h_tr · l_tr), p_zul = R_e : v ≥ p_vorh. Querstift: F = 2 · M : d_W, τ_a = F : (2 · S).',
   },
-  aufgaben: [...AUFGABEN, ...PROBETEST, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...PROBETEST, ...KLAUSUR, ...ABWECHSLUNG],
 };

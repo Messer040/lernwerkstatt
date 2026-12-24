@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_GRENZEN } from './grenzen';
 
@@ -26,5 +27,5 @@ export const kettenaufgaben: Kapitel = {
     { id: 'grenzen', title: 'Über Kapitelgrenzen', ziel: 'Du verbindest mehrere Kapitel in einer Aufgabe: Druck mit Hebel und Festigkeit, Reibung mit Energie und Feder, Verlust mit Wärme und Ausdehnung.', hilfreich: ['last'] },
   ],
   erkl: ERKL['kette'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_GRENZEN],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_GRENZEN, ...ABWECHSLUNG],
 };

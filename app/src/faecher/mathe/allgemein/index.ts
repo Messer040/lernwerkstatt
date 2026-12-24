@@ -3,6 +3,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 const fo = (s: string) => eq(alsHtml(s));
@@ -62,5 +63,5 @@ export const allgemein: Kapitel = {
     q('Wie heisst die Bemassung, bei der alle Masse vom gleichen Nullpunkt aus gehen?', 'Absolutbemassung', 'Auch Bezugsbemassung. Jede Koordinate zählt vom Nullpunkt aus. Ein Fehler wirkt nur auf einen Punkt.'),
     q('Wie heisst die Bemassung, bei der jedes Mass von der letzten Position aus geht?', 'Inkrementalbemassung', 'Auch Kettenbemassung. Der Schritt ist Ziel − Start und kann negativ sein. Fehler summieren sich.', { bild: () => B.bohrplan({ W: 120, H: 80, pts: [[15, 20], [50, 60], [95, 35]], namen: ['B1', 'B2', 'B3'], weg: true }) }),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

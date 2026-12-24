@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN_ZWEILASTEN } from './zweilasten';
 import { AUFGABEN_AP } from './ap';
 
@@ -33,5 +34,5 @@ export const festigkeit: Kapitel = {
     { id: 'torsion', title: 'Torsion', ziel: 'Du rechnest Torsionsmoment, polares Widerstandsmoment, Torsionsspannung und den nötigen Wellendurchmesser.', hilfreich: ['biegung'] },
   ],
   erkl: ERKL['festigkeit'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_ZWEILASTEN, ...AUFGABEN_AP],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_ZWEILASTEN, ...AUFGABEN_AP, ...ABWECHSLUNG],
 };

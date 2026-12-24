@@ -26,8 +26,8 @@ Hat ein Paket zwei Teile, sind es zwei getrennte Ordner: Dafür passen 2 Agenten
 | S7 | GPS-Probeklausur (30 P) | Teilprüfung, neue GPS-Kapitel üben | erledigt 22.12. (geprüft) |
 | S8 | Fehlende Kanten in offenen Bohrungen (rund 17 Kapitel) | Bilder zeigen den Schnitt falsch, Teilprüfung | erledigt 22.12. (geprüft) |
 | S9 | Probe-Teilprüfung: 4 Blöcke zu 2 h, auf Papier, mit Musterlösung und Punkteraster | TP-Probelauf 09.04.2027, Teilprüfung 21./22.06.2027 | erledigt 22.12. (geprüft) |
-| S10 | Zeichnungs-Baukasten: selbst bemassen, Fehler antippen, Kanten ergänzen, Teilpunkte | Teilprüfung Zeichnungstechnik, mehr selber zeichnen | offen |
-| S11 | Bildkontrolle mit Zufallswerten und Schrift in alten Bildern (alle Kapitel) | Bild-Check sieht bei `erst()` nur feste Werte (52 Kapitel), Schrift am Handy oft 7–9 px | Schalter fertig 22.12. 15:28 (geprüft); Rest offen, erst wenn «Abwechslung Runde 2» fertig ist; die Zeichnungskapitel erst nach «Bild-Erklärungen Etappe 2» |
+| S10 | Zeichnungs-Baukasten: selbst bemassen, Fehler antippen, Kanten ergänzen, Teilpunkte | Teilprüfung Zeichnungstechnik, mehr selber zeichnen | erledigt 22.12. (geprüft) |
+| S11 | Bildkontrolle mit Zufallswerten und Schrift in alten Bildern (alle Kapitel) | Bild-Check sieht bei `erst()` nur feste Werte (52 Kapitel), Schrift am Handy oft 7–9 px | in Arbeit (24.12. 16:34, Chat «LW S11 Bildkontrolle»); Schalter fertig 22.12. |
 | S12 | TopDesign-Lücken: Probeklausuren Oberfläche und Darstellende Geometrie, neues Kapitel CAD/CAP | Teilprüfung, evtl. Stoff bis Kap. 15 | erledigt 22.12. (geprüft) |
 
 Vor dem Start in LAUFEND.md prüfen, welche Ordner gerade belegt sind.

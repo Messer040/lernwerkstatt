@@ -5,6 +5,7 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN_AP } from './ap';
 import * as B from './bilder';
 
@@ -90,5 +91,5 @@ export const werkstoffpruefung: Kapitel = {
     test: 'R_e = F_e : S_0, R_m = F_m : S_0, A = (L_u − L_0) : L_0 · 100 %, R = E · e (FK: σ_z = E · ε), HBW mit 0,204 · F, HV = 0,1891 · F : d², HRC = 100 − h : 0,002.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: [...AUFGABEN, ...AUFGABEN_AP],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_AP, ...ABWECHSLUNG],
 };

@@ -184,7 +184,7 @@ export const AUFGABEN: Task[] = sauber([
     title: 'Spannungsfehlerschaltung: Wert korrigieren',
     gen: () => { const [R, RiA, I] = pick([[18, 2, 0.5], [45, 5, 0.2], [28, 2, 0.4], [9.5, 0.5, 1.2], [56, 4, 0.15]]); return { R, RiA, I, U: (R + RiA) * I }; },
     draw: (p) => messen('spannung', { U: `${fmt(p.U)} V`, I: `${fmt(p.I)} A`, RiA: `R_iA = ${fmt(p.RiA)} Ω`, R: '? Ω' }),
-    text: (p) => `In der Spannungsfehlerschaltung zeigt der Spannungsmesser ${l(fmt(p.U) + ' V')} und der Strommesser ${f(fmt(p.I) + ' A')}. Der Strommesser hat R_iA = ${fmt(p.RiA)} Ω. a) Wie gross ist R ohne Korrektur? b) Welche Spannung fällt am Strommesser ab? c) Wie gross ist R wirklich?`,
+    text: (p) => `In der Spannungsfehlerschaltung zeigt der Spannungsmesser ${l(fmt(p.U) + ' V')} und der Strommesser ${m(fmt(p.I) + ' A')}. Der Strommesser hat R_iA = ${fmt(p.RiA)} Ω. a) Wie gross ist R ohne Korrektur? b) Welche Spannung fällt am Strommesser ab? c) Wie gross ist R wirklich?`,
     asks: (p) => [{ k: 'a) U : I', unit: 'Ω', v: p.U / p.I }, { k: 'b) U_iA', unit: 'V', v: p.I * p.RiA }, { k: 'c) R', unit: 'Ω', v: rSpannungsfehler(p.U, p.I, p.RiA), tol: 0.01 }],
     fehler: (p) => [{ ask: 2, v: p.U / p.I + p.RiA, msg: 'Du hast R_iA addiert. U : I ist schon zu gross, also abziehen.' }],
     tipps: () => ['Ohne Korrektur: U : I.', 'U_iA = I · R_iA.', 'R und R_iA liegen in Reihe. Zieh R_iA von U : I ab.'],
@@ -287,7 +287,7 @@ export const AUFGABEN: Task[] = sauber([
       const I = p.U0 / (p.Ri + p.RL);
       return [
         `Formel ohne Zahlen: ${eq('I = U_0 : (R_i + R_L)')}, ${eq('U_i = I · R_i')}, ${eq('U = U_0 − I · R_i')}`,
-        `a) ${eq(`${f('I')} = ${fmt(p.U0)} V : (${fmt(p.Ri)} Ω + ${fmt(p.RL)} Ω) = ${f(fmt(I) + ' A')}`)}`,
+        `a) ${eq(`${m('I')} = ${fmt(p.U0)} V : (${fmt(p.Ri)} Ω + ${fmt(p.RL)} Ω) = ${m(fmt(I) + ' A')}`)}`,
         `b) ${eq(`${l('U_i')} = ${fmt(I)} A · ${fmt(p.Ri)} Ω = ${l(fmt(I * p.Ri) + ' V')}`)}`,
         `c) ${eq(`${l('U')} = ${fmt(p.U0)} V − ${fmt(I * p.Ri)} V = ${l(fmt(p.U0 - I * p.Ri) + ' V')}`)}`,
       ];
@@ -299,7 +299,7 @@ export const AUFGABEN: Task[] = sauber([
     title: 'Innenwiderstand aus zwei Messungen',
     gen: () => { const [U0, Ri, i1, i2] = pick([[12, 2, 1, 3], [9, 1.5, 1, 2], [24, 3, 2, 5], [6, 0.5, 2, 5], [13.5, 2.5, 1, 2]]); return { U0, Ri, i1, i2, u1: U0 - Ri * i1, u2: U0 - Ri * i2 }; },
     draw: (p) => kennlinie({ U0: 'U_0 = ?', IK: 'I_K = ?', ohneNamen: true, punkte: [{ t: 0.22, u: `${fmt(p.u1)} V`, i: `${fmt(p.i1)} A`, n: '1' }, { t: 0.56, u: `${fmt(p.u2)} V`, i: `${fmt(p.i2)} A`, n: '2' }] }),
-    text: (p) => `Du belastest eine Spannungsquelle zweimal und misst: 1) ${l(fmt(p.u1) + ' V')} bei ${f(fmt(p.i1) + ' A')}, 2) ${l(fmt(p.u2) + ' V')} bei ${f(fmt(p.i2) + ' A')}. Berechne a) den Innenwiderstand, b) die Leerlaufspannung und c) den Kurzschlussstrom. (Die Lage der Punkte im Bild ist nicht massstäblich.)`,
+    text: (p) => `Du belastest eine Spannungsquelle zweimal und misst: 1) ${l(fmt(p.u1) + ' V')} bei ${m(fmt(p.i1) + ' A')}, 2) ${l(fmt(p.u2) + ' V')} bei ${m(fmt(p.i2) + ' A')}. Berechne a) den Innenwiderstand, b) die Leerlaufspannung und c) den Kurzschlussstrom. (Die Lage der Punkte im Bild ist nicht massstäblich.)`,
     asks: (p) => [{ k: 'a) R_i', unit: 'Ω', v: (p.u1 - p.u2) / (p.i2 - p.i1) }, { k: 'b) U_0', unit: 'V', v: p.U0 }, { k: 'c) I_K', unit: 'A', v: p.U0 / p.Ri }],
     fehler: (p) => [
       { ask: 0, v: p.u1 / p.i1, msg: 'U : I ist der Lastwiderstand. Für R_i brauchst du die Änderungen: ΔU : ΔI.' },
@@ -310,7 +310,7 @@ export const AUFGABEN: Task[] = sauber([
       `Formel ohne Zahlen: ${eq('R_i = (U_1 − U_2) : (I_2 − I_1)')}, ${eq('U_0 = U_1 + I_1 · R_i')}, ${eq('I_K = U_0 : R_i')}`,
       `a) ${eq(`R_i = (${fmt(p.u1)} V − ${fmt(p.u2)} V) : (${fmt(p.i2)} A − ${fmt(p.i1)} A) = ${fmt(p.Ri)} Ω`)}`,
       `b) ${eq(`${l('U_0')} = ${fmt(p.u1)} V + ${fmt(p.i1)} A · ${fmt(p.Ri)} Ω = ${l(fmt(p.U0) + ' V')}`)}`,
-      `c) ${eq(`${f('I_K')} = ${fmt(p.U0)} V : ${fmt(p.Ri)} Ω = ${f(fmt(p.U0 / p.Ri) + ' A')}`)}. Man rechnet ihn, weil ein echter Kurzschluss die Quelle zerstören kann.`,
+      `c) ${eq(`${m('I_K')} = ${fmt(p.U0)} V : ${fmt(p.Ri)} Ω = ${m(fmt(p.U0 / p.Ri) + ' A')}`)}. Man rechnet ihn, weil ein echter Kurzschluss die Quelle zerstören kann.`,
     ],
   }),
 
@@ -319,14 +319,14 @@ export const AUFGABEN: Task[] = sauber([
     title: 'Wie viel Strom darf ich der Batterie entnehmen?',
     gen: () => { const [U0, IK, dU] = pick([[9, 3, 0.6], [9.6, 4, 0.9], [6, 5, 0.3], [4.8, 6, 0.4], [12.5, 2.5, 1]]); return { U0, IK, dU }; },
     draw: (p) => kennlinie({ U0: `${fmt(p.U0)} V`, IK: `${fmt(p.IK)} A` }),
-    text: (p) => `Eine Batterie hat im Leerlauf ${l(fmt(p.U0) + ' V')}. Ihr Kurzschlussstrom ist ${f(fmt(p.IK) + ' A')}. a) Wie gross ist ihr Innenwiderstand? b) Die Klemmenspannung darf unter Last höchstens um ${l(fmt(p.dU) + ' V')} sinken. Wie gross darf der Laststrom höchstens sein?`,
+    text: (p) => `Eine Batterie hat im Leerlauf ${l(fmt(p.U0) + ' V')}. Ihr Kurzschlussstrom ist ${m(fmt(p.IK) + ' A')}. a) Wie gross ist ihr Innenwiderstand? b) Die Klemmenspannung darf unter Last höchstens um ${l(fmt(p.dU) + ' V')} sinken. Wie gross darf der Laststrom höchstens sein?`,
     asks: (p) => [{ k: 'a) R_i', unit: 'Ω', v: p.U0 / p.IK }, { k: 'b) I', unit: 'A', v: (p.dU * p.IK) / p.U0, d: 3 }],
     fehler: (p) => [{ ask: 1, v: (p.U0 - p.dU) / (p.U0 / p.IK), msg: 'Am Innenwiderstand liegt nur der Spannungsfall, nicht die Klemmenspannung. I = ΔU : R_i.' }],
     tipps: () => ['Beim Kurzschluss begrenzt nur R_i den Strom: R_i = U_0 : I_K.', 'Der Spannungsfall entsteht an R_i: U_0 − U = I · R_i.'],
     loesung: (p) => [
       `Formel ohne Zahlen: ${eq('R_i = U_0 : I_K')}, ${eq('I = (U_0 − U) : R_i')}`,
       `a) ${eq(`R_i = ${fmt(p.U0)} V : ${fmt(p.IK)} A = ${fmt(p.U0 / p.IK)} Ω`)}`,
-      `b) ${eq(`${f('I')} = ${fmt(p.dU)} V : ${fmt(p.U0 / p.IK)} Ω = ${f(fmt((p.dU * p.IK) / p.U0, 3) + ' A')}`)}`,
+      `b) ${eq(`${m('I')} = ${fmt(p.dU)} V : ${fmt(p.U0 / p.IK)} Ω = ${m(fmt((p.dU * p.IK) / p.U0, 3) + ' A')}`)}`,
     ],
   }),
 
@@ -335,7 +335,7 @@ export const AUFGABEN: Task[] = sauber([
     title: 'Warum wird das Licht beim Anlassen dunkler?',
     gen: () => ({ Ri: pick([10, 15, 20]), I: pick([120, 150, 180]), o: ord(3) }),
     draw: (p) => ersatzquelle({ U0: '12,6 V', Ri: `R_i = ${p.Ri} mΩ`, U: 'U = ?', I: `${p.I} A` }),
-    text: (p) => `Eine Autobatterie hat im Leerlauf ${l('U_0 = 12,6 V')} und R_i = ${p.Ri} mΩ. Beim Anlassen zieht der Anlasser ${f(p.I + ' A')}. a) Welche Spannung geht am Innenwiderstand verloren? b) Wie gross ist die Klemmenspannung? c) Warum wird das Licht kurz dunkler?`,
+    text: (p) => `Eine Autobatterie hat im Leerlauf ${l('U_0 = 12,6 V')} und R_i = ${p.Ri} mΩ. Beim Anlassen zieht der Anlasser ${m(p.I + ' A')}. a) Welche Spannung geht am Innenwiderstand verloren? b) Wie gross ist die Klemmenspannung? c) Warum wird das Licht kurz dunkler?`,
     asks: (p) => [
       { k: 'a) U_i', unit: 'V', v: (p.I * p.Ri) / 1000 },
       { k: 'b) U', unit: 'V', v: 12.6 - (p.I * p.Ri) / 1000 },

@@ -25,7 +25,8 @@ describe('Gestaltungstechnik nach Tabellenbuch und Normen-Auszug', () => {
     const k = FAECHER.find((f) => f.id === 'zeichnung')!.kapitel.find((x) => x.id === 'gestaltungstechnik')!;
     expect(k.aufgaben.length).toBeGreaterThanOrEqual(45);
     expect(new Set(k.aufgaben.map((t) => t.karte)).size).toBe(9); // 8 Karten und die Probeklausur
+    // gt53 bis gt56 sind Textaufgaben (selbst skizzieren), ihr Bild kommt erst in der Lösung.
     // gtk10 fragt nach dem Teil zur Funktion: Ein Bild würde die Antwort verraten.
-    expect(k.aufgaben.filter((t) => !t.draw).map((t) => t.id)).toEqual(['gtk10']);
+    expect(k.aufgaben.filter((t) => !t.draw).map((t) => t.id)).toEqual(['gt53', 'gt54', 'gt55', 'gt56', 'gtk10']);
   });
 });

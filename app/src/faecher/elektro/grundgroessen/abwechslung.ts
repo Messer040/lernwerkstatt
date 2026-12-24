@@ -406,7 +406,7 @@ const G49: Task = task({
 type G50 = { ein: number; aus: number; tl: number; te: number; o: number[][] };
 const G50: Task = task({
   id: 'g50', karte: 'strom', stufe: 1, familie: 'bild', title: 'Was bedeutet ein negativer Strom?', src: `${AP}124/7–8`,
-  gen: erst<G50>({ ein: 2, aus: 1, tl: 4, te: 5, o: ord(4) }, () => { const [ein, aus] = pick([[2, 1], [3, 2], [1, 2], [3, 1], [2, 3]]); return { ein, aus, tl: pick([3, 4, 5]), te: pick([3, 4, 5]), o: ord(4) }; }),
+  gen: erst<G50>({ ein: 2, aus: 1, tl: 4, te: 5, o: ord(4) }, () => { const [ein, aus] = pick([[2, 1], [3, 2], [1, 2], [3, 1]]); /* aus höchstens 2: bei −3 A läge «entladen» auf den Zahlen der Zeitachse */ return { ein, aus, tl: pick([3, 4, 5]), te: pick([3, 4, 5]), o: ord(4) }; }),
   draw: (p) => ladeDiagramm(p.ein, p.aus, p.tl, p.te),
   text: (p) => `Ein Akku wird geladen und danach entladen. Der Bezugspfeil des Stroms zeigt beim Laden in den Akku hinein. a) Was bedeutet der Wert −${p.aus} A beim Entladen? b) Jemand dreht den Bezugspfeil um. Welchen Wert hat dann der Ladestrom (mit Vorzeichen)?`,
   asks: (p) => [

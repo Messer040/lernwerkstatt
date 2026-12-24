@@ -83,7 +83,12 @@ export function schaltung(p: Schalt, titel = 'Masche mit Quellen und Widerständ
     quelle(s, XR);
     // gleich: rechts nach unten (im Uhrzeigersinn), entgegen: rechts nach oben
     erzeugerPfeil(s, XR + 42, !g);
-    txt(s, XR + 52, YM + 5, p.u02!, { fill: C.L, 'font-weight': 600, ...klein });
+    const uR = { fill: C.L, 'font-weight': 600, ...klein };
+    if (p.u02!.length > 9 && p.u02!.includes(' = ')) { // rechts ist weniger Platz als links
+      const [n, w] = p.u02!.split(' = ');
+      txt(s, XR + 52, YM - 6, `${n} =`, uR);
+      txt(s, XR + 52, YM + 16, w, uR);
+    } else txt(s, XR + 52, YM + 5, p.u02!, uR);
     txt(s, XR - 44, YM - 12, g ? '−' : '+', { 'text-anchor': 'middle', 'font-size': 20 });
     txt(s, XR - 44, YM + 22, g ? '+' : '−', { 'text-anchor': 'middle', 'font-size': 20 });
   }

@@ -2,6 +2,7 @@
 // Quellen: TB S. 128–147, 171–174; FK S. 349–361; NA S. 311–320, 344–345. Eigene Worte, kein Buchtext.
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 import { einteilung, faktorTafel, grafit, gussname, kerbTafel, kurzname, nummer } from './bilder';
 
@@ -72,5 +73,5 @@ export const bezeichnung: Kapitel = {
     test: 'C = Kennzahl : 100. Ohne X: Gehalt = Zahl : Faktor (4, 10, 100, 1000). Mit X: Gehalt direkt. S235 = Streckgrenze 235 N/mm². EN-GJS-400-18 = Kugelgrafit, 400 N/mm², 18 %.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

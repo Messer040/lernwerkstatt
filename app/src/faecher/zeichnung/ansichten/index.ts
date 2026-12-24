@@ -1,5 +1,6 @@
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import { anordnungBild, sinnbilder } from './bilder';
 import { einzelheit, halbschnitte, kantenBild, oertlich, schnittverlauf } from './bilder-schnitt';
 import { DREHTEILE } from './drehteil';
@@ -57,5 +58,5 @@ export const ansichten: Kapitel = {
     falle: 'Methode 1 und 3 verwechseln. Bei Methode 1 steht, was du von links siehst, rechts. Und: Im Schnitt keine verdeckten Kanten, aber alle Umlaufkanten.',
     test: 'Methode 1: D unter V, SL rechts. Sinnbild H = 2 · h. Halbschnitt unten bzw. rechts. Schraffur schmal, 45°, angrenzende Teile anders.',
   },
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG, ...KLAUSUR],
 };
