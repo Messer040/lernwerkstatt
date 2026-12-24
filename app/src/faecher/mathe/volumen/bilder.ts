@@ -173,7 +173,7 @@ export function uebersicht(): S {
 
 // ---------- Gleichdicke Körper ----------
 export function bolzen(p: { d: number; h: number }, sym = false): S {
-  const s = bild('Bolzen: Ansicht von vorne und von der Seite', 290), sc = Math.min(350 / p.h, 140 / p.d), cy = 120, r = (p.d * sc) / 2, x0 = 85, x1 = x0 + p.h * sc, xk = x1 + 60 + r;
+  const s = bild('Bolzen: Ansicht von vorne und von der Seite', 290), sc = Math.min(350 / p.h, 140 / p.d, 475 / (p.h + p.d)), cy = 120, r = (p.d * sc) / 2, x0 = 85, x1 = x0 + p.h * sc, xk = x1 + 60 + r;
   re(s, x0, cy - r, x1, cy + r, C.STAHL);
   achse(s, x0 - 12, cy, x1 + 12, cy);
   kr(s, xk, cy, r, C.STAHL);

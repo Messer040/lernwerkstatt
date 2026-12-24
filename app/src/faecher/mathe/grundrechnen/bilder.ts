@@ -148,7 +148,7 @@ export function zahlenstrahl(o: Strahl): S {
     }
   }
   if (o.einheit) txt(s, x1 + 26, ya - 14, o.einheit, { 'font-size': 18, 'text-anchor': 'end', fill: C.GRAU });
-  if (o.feld?.t) txt(s, (X(o.feld.a) + X(o.feld.b)) / 2, ya - 11, o.feld.t, { 'font-size': 17, 'text-anchor': 'middle', fill: C.INK, 'font-weight': 600 });
+  if (o.feld?.t) txt(s, (X(o.feld.a) + X(o.feld.b)) / 2, ya - 11, o.feld.t, { 'font-size': 18, 'text-anchor': 'middle', fill: C.INK, 'font-weight': 600 });
   // Punkte: Pfeil von oben, Beschriftung darüber, gestaffelt, wenn sie sich zu nahe kommen
   const pk = [...(o.punkte ?? [])].sort((a, b) => a.v - b.v);
   const belegt: { a: number; b: number; e: number }[] = [];

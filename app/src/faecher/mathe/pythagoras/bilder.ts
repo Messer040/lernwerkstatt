@@ -155,9 +155,16 @@ export function dreieck(o: DreieckO): S {
   q.forEach((f, i) => {
     const ff = f.map(z);
     poly(s, ff, ['#cfe3f7', '#d3e6cd', '#e3d8f5'][i]);
-    wort(s, (ff[0][0] + ff[2][0]) / 2, (ff[0][1] + ff[2][1]) / 2 + 7, o.quadrate![i], { fill: C.INK, 'stroke-width': 0 });
   });
   poly(s, [W, A, B], o.quadrate ? '#fff' : '#eaf2fb');
+  q.forEach((f, i) => {
+    const ff = f.map(z), t = o.quadrate![i], fx = ff.map((p) => p[0]), fy = ff.map((p) => p[1]), mitte = (v: number[]) => (Math.min(...v) + Math.max(...v)) / 2;
+    // Kleines Quadrat: Text daneben, sonst geht er über die Kanten (über a: rechts, über b: darunter)
+    const eng = i < 2 && len(ff[0], ff[1]) < breite(t) + 6;
+    if (eng && i === 0) wort(s, Math.max(...fx) + 10, mitte(fy) + 7, t, { fill: C.INK, 'text-anchor': 'start' });
+    else if (eng) wort(s, Math.min(Math.min(...fx), 630 - breite(t)), Math.max(...fy) + 26, t, { fill: C.INK, 'text-anchor': 'start' });
+    else wort(s, mitte(fx), mitte(fy) + 7, t, { fill: C.INK, 'stroke-width': 0 });
+  });
   rechts(s, W, richtung(W, A), richtung(W, B), Math.min(30, len(W, A) * 0.45, len(W, B) * 0.45));
   if (!o.quadrate) {
     seite(s, W, A, B, o.la ?? '');
@@ -393,7 +400,7 @@ export function fraeser(o: { d: number; a: number; ld: string; la: string; ls: s
     wort(s, x - l / 2 - 14, (y + yo) / 2 - 4, o.loes[0], { 'text-anchor': 'end' });
     wort(s, x + 9, (y + yo) / 2 + 7, o.loes[1], { 'text-anchor': 'start' });
   }
-  mD(s, [x, y], R, 35, o.ld, 92);
+  mD(s, [x, y], R, 15, o.ld, 92);
   mH(s, x - l, x, yb + 82, o.ls, yo, yb);
   mVklein(s, yo, yb, 550, o.la, 520, 520);
   return s;

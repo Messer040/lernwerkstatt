@@ -137,7 +137,7 @@ export function lineal(inch: number) {
 export function tank(p: { l: number; b: number; h: number }) {
   const s = blatt(320, 'Ölbehälter');
   const k = Math.min(380 / (p.l + 0.5 * p.b), 190 / (p.h + 0.3 * p.b));
-  const L = p.l * k, B = p.b * k * 0.5, H = p.h * k, x = 90, y = 270 - H; // schräge Tiefe 45°, halb verkürzt
+  const L = p.l * k, B = p.b * k * 0.5, H = p.h * k, x = L < 120 ? 150 : 90, y = 270 - H; // schräge Tiefe 45°, halb verkürzt
   const dx = B * 0.8, dy = B * 0.6;
   const fl = (pts: number[][], fill: string) => s.append(el('polygon', { points: pts.map((q) => q.map((v) => v.toFixed(1)).join(',')).join(' '), fill, stroke: '#4f5b66', 'stroke-width': 1.6 }));
   fl([[x, y], [x + dx, y - dy], [x + L + dx, y - dy], [x + L, y]], '#d9dee3');
@@ -145,7 +145,9 @@ export function tank(p: { l: number; b: number; h: number }) {
   fl([[x, y], [x + L, y], [x + L, y + H], [x, y + H]], '#cfd6dc');
   s.append(el('rect', { x, y: y + H * 0.25, width: L, height: H * 0.75, fill: '#e8b64c', opacity: 0.55 }));
   t(s, x + L / 2, y + H * 0.65, 'Öl', { 'text-anchor': 'middle', 'font-weight': 600 });
-  mH(s, x, x + L, y + H + 34, `l = ${fmt(p.l)} mm`, y + H);
+  // Schmaler Behälter: Masszahl links neben die Masslinie, sonst steht sie auf den Masshilfslinien
+  mH(s, x, x + L, y + H + 34, L < 120 ? '' : `l = ${fmt(p.l)} mm`, y + H);
+  if (L < 120) t(s, x - 10, y + H + 40, `l = ${fmt(p.l)} mm`, { fill: C.L, 'text-anchor': 'end' });
   mV(s, y, y + H, x - 30, `h = ${fmt(p.h)} mm`, x);
   // Tiefe schräg
   line(s, x + L + 10, y + H + 4, x + L + dx + 10, y + H - dy + 4, { stroke: C.L, 'stroke-width': 1.2 });
@@ -225,7 +227,7 @@ export function schnitt(l: { F: string; v: string }) {
   mittellinie(s, cx - r - 20, cy, cx + r + 20, cy);
   mittellinie(s, cx, cy - r - 20, cx, cy + r + 20);
   drehsinn(s, cx, cy, 60, true, -90, 110);
-  t(s, cx, cy + 40, 'Werkstück', { 'text-anchor': 'middle', 'font-size': 18 });
+  t(s, cx - 5, cy + 27, 'Werkstück', { 'text-anchor': 'end', 'font-size': 18 });
   // Meissel rechts, Schneide am Punkt (cx + r, cy)
   const xs = cx + r;
   s.append(el('polygon', { points: `${xs},${cy} ${xs + 150},${cy - 18} ${xs + 150},${cy + 34} ${xs + 30},${cy + 34}`, fill: '#f3d98b', stroke: '#555', 'stroke-width': 1.5 }));
@@ -318,7 +320,7 @@ export function einheitenTreppe() {
   // Alles blau (Längen-Familie). Grün und Orange sind für Momente und Energie reserviert.
   const spalten = [['Länge', '· 10', C.L], ['Fläche', '· 100', C.L], ['Volumen', '· 1000', C.L]] as const;
   spalten.forEach(([name, f, farbe], j) => {
-    const x0 = 24 + j * 206;
+    const x0 = 24 + j * 202;
     t(s, x0 + 6, 32, name, { 'font-weight': 700, fill: farbe });
     t(s, x0 + 6, 54, `nach unten ${f}`, { 'font-size': 18, fill: C.GRAU });
     stufen.slice(1).forEach((st, i) => {

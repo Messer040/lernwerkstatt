@@ -4,6 +4,7 @@
 import { C, blatt, el, line, ref, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
 import { textBreite } from '../formelsatz';
+import { freieLage, type Lage } from '../lage';
 
 type S = SVGSVGElement;
 export type P = [number, number];
@@ -116,7 +117,7 @@ export function achsen(d: Dia, frei: { x: number[]; y: number[] } = { x: [], y: 
   // Formelzeichen und Einheit an den Pfeilspitzen (Tabellenbuch: Abszisse unter der Spitze, Ordinate links daneben)
   const ex = d.ohneEinheit || !d.x.einheit ? '' : ` in ${d.x.einheit}`, ey = d.ohneEinheit || !d.y.einheit ? '' : ` in ${d.y.einheit}`;
   text(s, X1 + 40, Y0 + 50, `${d.x.zeichen}${ex}`, { 'text-anchor': 'end', fill: C.INK, 'font-style': 'italic' });
-  text(s, X0 - 12, Y1 - 30, `${d.y.zeichen}${ey}`, { 'text-anchor': breite(`${d.y.zeichen}${ey}`) > 84 ? 'start' : 'end', fill: C.INK, 'font-style': 'italic', ...(breite(`${d.y.zeichen}${ey}`) > 84 ? { x: 12 } : {}) });
+  text(s, X0 - 12, Y1 - 36, `${d.y.zeichen}${ey}`, { 'text-anchor': breite(`${d.y.zeichen}${ey}`) > 84 ? 'start' : 'end', fill: C.INK, 'font-style': 'italic', ...(breite(`${d.y.zeichen}${ey}`) > 84 ? { x: 12 } : {}) });
   return { s, X, Y, X0, X1, Y0, Y1 };
 }
 
@@ -135,21 +136,29 @@ export function kurve(r: Rahmen, k: Kurve, xmax: number, ymax: number) {
 }
 
 /** Punkt mit Name und Hilfslinien zum Ablesen. */
-export function punkt(r: Rahmen, p: Punkt) {
+export function punkt(r: Rahmen, p: Punkt, teil: 'alles' | 'linien' | 'marke' | 'name' = 'alles') {
   const { s, X, Y, X0, Y0 } = r, x = X(p.x), y = Y(p.y);
   const frage = /\?/.test(`${p.t ?? ''}${p.tx ?? ''}${p.ty ?? ''}`) || p.tx?.startsWith('*') || p.ty?.startsWith('*');
+  if (teil === 'alles' || teil === 'linien') {
   if (p.ablesen === true || p.ablesen === 'x') line(s, x, y, x, Y0, gestrichelt);
   if (p.ablesen === true || p.ablesen === 'y') line(s, x, y, X0, y, gestrichelt);
+  }
+  if (teil === 'alles' || teil === 'marke') {
   if (p.tx) { s.append(el('rect', { x: x - breite(farbig(p.tx)[0], FK) / 2 - 4, y: Y0 + 9, width: breite(farbig(p.tx)[0], FK) + 8, height: 23, fill: '#fff' })); wort(s, x, Y0 + 27, p.tx, { 'font-size': FK }); }
   if (p.ty) { const b = breite(farbig(p.ty)[0], FK); s.append(el('rect', { x: X0 - 14 - b, y: y - 11, width: b + 8, height: 22, fill: '#fff' })); wort(s, X0 - 10, y + 6, p.ty, { 'font-size': FK, 'text-anchor': 'end' }); }
   s.append(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 6.5, fill: p.farbe ?? (frage ? C.R : C.L), stroke: '#fff', 'stroke-width': 1.5 }));
-  if (p.t) {
+  }
+  if (p.t && (teil === 'alles' || teil === 'name')) {
     let l = p.lage ?? 'ol';
     const bt = breite(p.t);
     if (l.includes('r') && x + 12 + bt > 628) l = l === 'r' ? 'ol' : (l.replace('r', 'l') as Punkt['lage'] & string);
     else if (l.includes('l') && x - 12 - bt < 12) l = l.replace('l', 'r') as Punkt['lage'] & string;
     const dx = l.includes('r') ? 12 : l === 'o' ? 0 : -12, dy = l.startsWith('u') ? 26 : l === 'r' ? 7 : -12;
-    wort(s, x + dx, y + dy, p.t, { 'text-anchor': dx > 0 ? 'start' : dx < 0 ? 'end' : 'middle', fill: p.farbe ?? (frage ? C.R : C.INK) });
+    // Gewünschte Lage zuerst, sonst eine Stelle ohne Kennlinie und Hilfslinie
+    const k: Lage[] = [{ x: x + dx, y: y + dy, a: dx > 0 ? 'start' : dx < 0 ? 'end' : 'middle' }];
+    for (const [ex, ey] of [[12, 12], [16, 20], [24, 28]]) for (const [sx, sy] of [[-1, -1], [1, 1], [1, -1], [-1, 1]]) k.push({ x: x + sx * ex, y: y + (sy < 0 ? -ey : ey + 14), a: sx > 0 ? 'start' : 'end' });
+    const f = freieLage(s, p.t, k, { gr: FS });
+    wort(s, f.x, f.y, p.t, { 'text-anchor': f.a!, fill: p.farbe ?? (frage ? C.R : C.INK) });
   }
 }
 
@@ -157,23 +166,36 @@ export function punkt(r: Rahmen, p: Punkt) {
 export function linien(d: Dia): S {
   const pu = d.punkte ?? [];
   const r = achsen(d, { x: pu.filter((p) => p.tx).map((p) => p.x), y: pu.filter((p) => p.ty).map((p) => p.y) });
+  let flaechenText = () => {};
   if (d.flaeche) {
     r.s.append(el('polygon', { points: pkt(d.flaeche.pts.map(([x, y]) => [r.X(x), r.Y(y)])), fill: '#fde3cf', stroke: 'none' }));
     const cx = d.flaeche.pts.reduce((a, q) => a + q[0], 0) / d.flaeche.pts.length, cy = d.flaeche.pts.reduce((a, q) => a + q[1], 0) / d.flaeche.pts.length;
-    wort(r.s, r.X(cx), r.Y(cy) + 7, d.flaeche.t, { fill: farbig(d.flaeche.t)[1] === C.R ? C.R : C.V });
+    flaechenText = () => {
+      const fl = d.flaeche!, x = r.X(cx), y = r.Y(cy) + 7, xr = Math.max(...fl.pts.map((q) => r.X(q[0]))), fill = farbig(fl.t)[1] === C.R ? C.R : C.V;
+      const l = freieLage(r.s, fl.t, [{ x, y }, { x, y: y + 16 }, { x: x + 10, y: y + 16 }, { x: xr + 26, y, a: 'start' }, { x: xr + 26, y: y - 24, a: 'start' }], { gr: FS });
+      // Schmale Fläche: Text rechts daneben mit Hinweislinie
+      if (l.a === 'start') { line(r.s, x, y - 7, l.x - 6, l.y - 7, { stroke: C.INK, 'stroke-width': 1.2 }); r.s.append(el('circle', { cx: x.toFixed(1), cy: (y - 7).toFixed(1), r: 3, fill: C.INK })); }
+      wort(r.s, l.x, l.y, fl.t, { fill, 'text-anchor': l.a ?? 'middle' });
+    };
   }
   for (const k of d.kurven ?? []) kurve(r, k, d.x.max, d.y.max);
+  for (const p of pu) punkt(r, p, 'linien');
   if (d.dreieck) {
     const { a, b, tx, ty } = d.dreieck, A: P = [r.X(a[0]), r.Y(a[1])], B: P = [r.X(b[0]), r.Y(b[1])], E: P = [B[0], A[1]];
     r.s.append(el('polygon', { points: pkt([A, E, B]), fill: VIO, 'fill-opacity': 0.55, stroke: 'none' }));
     line(r.s, A[0], A[1], E[0], E[1], { stroke: C.R, 'stroke-width': 2 });
     line(r.s, E[0], E[1], B[0], B[1], { stroke: C.R, 'stroke-width': 2 });
     const unten = B[1] < A[1], aufAchse = A[1] >= r.Y0 - 30;
-    wort(r.s, (A[0] + E[0]) / 2, A[1] + (unten && !aufAchse ? 26 : -12), tx);
+    const mx = (A[0] + E[0]) / 2, my = A[1] + (unten && !aufAchse ? 26 : -12), qx = Math.abs(E[0] - A[0]) / 5;
+    const lx = freieLage(r.s, tx, [0, 1, -1, 2, -2, 3].map((i) => ({ x: mx + i * qx, y: my })), { gr: FS });
+    wort(r.s, lx.x, lx.y, tx);
     const rechts = E[0] + 10 + breite(ty) < 628;
-    wort(r.s, rechts ? E[0] + 10 : E[0] - 10, (E[1] + B[1]) / 2 + 7, ty, { 'text-anchor': rechts ? 'start' : 'end' });
+    const ym = (E[1] + B[1]) / 2 + 7, ly = freieLage(r.s, ty, [0, 12, -12, 22, -22].map((v) => ({ x: rechts ? E[0] + 10 : E[0] - 10, y: ym + v, a: rechts ? 'start' as const : 'end' as const })), { gr: FS });
+    wort(r.s, ly.x, ly.y, ty, { 'text-anchor': ly.a! });
   }
-  for (const p of d.punkte ?? []) punkt(r, p);
+  for (const p of pu) punkt(r, p, 'marke');
+  flaechenText();
+  for (const p of pu) punkt(r, p, 'name');
   return r.s;
 }
 
@@ -191,7 +213,7 @@ export function saeulen(o: { s: Saeule[]; y: Achse; titel?: string; summe?: bool
     const w = o.ungleich ? bw * (i % 2 ? 0.55 : 1) : bw, x = X0 + feld * i + (feld - w) / 2;
     const frage = /\?/.test(q.w ?? '') || q.w?.startsWith('*');
     s.append(el('rect', { x: x.toFixed(1), y: Y(q.v).toFixed(1), width: w.toFixed(1), height: (Y0 - Y(q.v)).toFixed(1), fill: q.farbe ?? (frage ? VIO : HELL), stroke: frage ? C.R : C.L, 'stroke-width': 2 }));
-    if (q.w) wort(s, x + w / 2, Y(q.v) - 9, q.w, { 'font-size': FK });
+    if (q.w && !o.summe) wort(s, x + w / 2, Y(q.v) - 9, q.w, { 'font-size': FK });
     // Namen unter den Säulen: zweizeilig, wenn sie zu breit sind
     if (!o.grenzen) q.t.split('|').forEach((z, j) => text(s, X0 + feld * (i + 0.5), Y0 + 24 + j * 21 + (n > 5 ? (i % 2) * 24 : 0), z, { 'font-size': FK, fill: C.INK }));
   });
@@ -201,19 +223,25 @@ export function saeulen(o: { s: Saeule[]; y: Achse; titel?: string; summe?: bool
   line(s, X0, Y0, X0, Y1 - 34, { 'stroke-width': ACHSE, 'marker-end': ref(s, 'D') });
   for (let i = 0; i <= ny; i++) { const y = Y(i * o.y.schritt); line(s, X0 - 6, y, X0, y, { 'stroke-width': ACHSE }); text(s, X0 - 10, y + 6, fmt(i * o.y.schritt, o.y.d ?? 0), { 'font-size': FK, fill: C.GRAU, 'text-anchor': 'end' }); }
   const yl = `${o.y.zeichen}${o.y.einheit ? ` in ${o.y.einheit}` : ''}`;
-  text(s, 12, Y1 - 30, yl, { 'text-anchor': 'start', fill: C.INK, 'font-style': o.y.zeichen.length <= 2 ? 'italic' : 'normal' });
+  text(s, 12, Y1 - 36, yl, { 'text-anchor': 'start', fill: C.INK, 'font-style': o.y.zeichen.length <= 2 ? 'italic' : 'normal' });
   if (o.xName) text(s, (X0 + X1) / 2, h - 12, o.xName, { fill: C.GRAU });
   if (o.summe) {
     // zweite Achse rechts: 0 bis 100 %
     const tot = o.s.reduce((a, q) => a + q.v, 0), Yp = (p: number) => Y0 - (p / 100) * (Y0 - Y1);
     line(s, X1, Y0, X1, Y1 - 34, { 'stroke-width': ACHSE, 'marker-end': ref(s, 'D') });
     for (let p = 0; p <= 100; p += 20) { line(s, X1, Yp(p), X1 + 6, Yp(p), { 'stroke-width': ACHSE }); text(s, X1 + 10, Yp(p) + 6, `${p}`, { 'font-size': FK, fill: C.GRAU, 'text-anchor': 'start' }); }
-    text(s, 628, Y1 - 30, 'Summe in %', { 'text-anchor': 'end', fill: C.V });
+    text(s, 628, Y1 - 36, 'Summe in %', { 'text-anchor': 'end', fill: C.V });
     let acc = 0;
     const pts: P[] = [[X0, Y0]];
     o.s.forEach((q, i) => { acc += q.v; pts.push([X0 + feld * (i + 1), Yp((acc / tot) * 100)]); });
     s.append(el('polyline', { points: pkt(pts), fill: 'none', stroke: C.V, 'stroke-width': 3 }));
     for (const q of pts.slice(1)) s.append(el('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 4.5, fill: C.V }));
+    // Werte erst jetzt: über der Säule, oder in der Säule, wenn dort die Summenlinie durchgeht
+    o.s.forEach((q, i) => {
+      if (!q.w) return;
+      const x = X0 + feld * (i + 0.5), y = Y(q.v), l = freieLage(s, q.w, [-9, 22, 34, 46, -30].filter((v) => v < 0 || y + v < Y0 - 6).map((v) => ({ x, y: y + v })), { gr: FK });
+      wort(s, x, l.y, q.w, { 'font-size': FK });
+    });
   }
   return s;
 }
@@ -299,7 +327,7 @@ export function geraden(o: { g: { m: number; b: number; name: string }[]; xmax: 
         const mitte: P = [(x0 + x1) / 2, (y0 + y1) / 2];
         let wert = Math.min(80, ...schnitte.map((q) => Math.hypot(q[0] - mitte[0], q[1] - mitte[1])));
         // andere Geraden und andere Namen dürfen den Kasten nicht berühren
-        const trifft = linienPx.some((l, j) => j !== i && l.some(([px, py]) => px > x0 - 4 && px < x1 + 4 && py > y0 - 4 && py < y1 + 4));
+        const trifft = linienPx.some((l, j) => { const m = j === i ? 0 : 4; return l.some(([px, py]) => px > x0 - m && px < x1 + m && py > y0 - m && py < y1 + m); });
         const deckt = kaesten.some(([a0, b0, a1, b1]) => x0 < a1 + 6 && x1 > a0 - 6 && y0 < b1 + 6 && y1 > b0 - 6);
         if (trifft || deckt) wert -= 100;
         if (!best || wert > best.wert + 0.5) best = { x: links ? x1 : x0, y: y1 - 4, links, wert };

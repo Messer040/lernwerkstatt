@@ -386,7 +386,7 @@ export function sinuslineal(p: { L: number; w: number }, t: { L: string; w: stri
   for (const z of [A, B]) { kreis(s, z[0], z[1], r, { fill: C.GESTELL }); kreis(s, z[0], z[1], 2.4, { fill: C.INK, stroke: 'none' }); }
   mittellinie(s, A[0] + r, A[1], A[0] + L * 0.66, A[1]);
   mittellinie(s, ...A, ...B);
-  laengs(s, q(0, 28), q(L, 28), q(0, 28 + 200), -10, t.L, { grund: C.STAHL });
+  laengs(s, q(100, 28), q(L + 60, 28), q(0, 28 + 200), -10, t.L, { grund: C.STAHL });
   mass(s, [B[0] + 24, yb - E], [B[0] + 24, yb], [0, yb], 46, t.E, { ges: t.ges === 'E' });
   winkel(s, A, [A[0] + 100, A[1]], B, 168, t.w, { ges: t.ges === 'w', lr: 128, grund: '#fff' });
   return s;
