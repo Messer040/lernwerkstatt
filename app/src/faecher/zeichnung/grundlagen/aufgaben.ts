@@ -688,7 +688,7 @@ const LINIEN_A: Task[] = [
     },
     text: () => 'Mit welcher Linie zeichnest du …',
     asks: (p) => p.w.map((x: (typeof ANW)[number], j: number) => linienWahl(`${'abc'[j]}) ${x.a}?`, p.o[j], x.l, x.nah)),
-    tipps: () => ['Was man sieht: breite Volllinie. Was verdeckt ist: Strichlinie.', 'Mitten und Kreise durch Mitten: schmale Strich-Punktlinie. Nachbarteile und Endlagen: Strich-Zweipunktlinie.', 'Alles zum Bemassen und Beschriften: schmale Volllinie.'],
+    tipps: () => ['Was man sieht: breite Volllinie. Was verdeckt ist: Strichlinie.', 'Mitten und Kreise durch Mitten: schmale Strichpunktlinie. Nachbarteile und Endlagen: Strich-Zweipunktlinie.', 'Alles zum Bemassen und Beschriften: schmale Volllinie.'],
     loesung: (p) => p.w.map((x: (typeof ANW)[number], j: number) => `${'abc'[j]}) ${x.a}: ${LN(x.l)} (${LINIEN[x.l].nr}).`),
   }),
 
@@ -774,10 +774,10 @@ const LINIEN_A: Task[] = [
     asks: (p) => [
       { k: 'a) einen Strich der Strichlinie', unit: 'mm', v: ELEMENT.strich * p.d, d: 2 },
       { k: 'b) eine Lücke', unit: 'mm', v: ELEMENT.luecke * p.d, d: 2 },
-      { k: 'c) einen langen Strich der Strich-Punktlinie', unit: 'mm', v: ELEMENT.langerStrich * p.d, d: 2 },
+      { k: 'c) einen langen Strich der Strichpunktlinie', unit: 'mm', v: ELEMENT.langerStrich * p.d, d: 2 },
     ],
     fehler: (p) => [
-      { ask: 0, v: ELEMENT.langerStrich * p.d, msg: 'Das ist der lange Strich der Strich-Punktlinie.' },
+      { ask: 0, v: ELEMENT.langerStrich * p.d, msg: 'Das ist der lange Strich der Strichpunktlinie.' },
       { ask: 2, v: ELEMENT.strich * p.d, msg: 'Das ist der Strich der Strichlinie. Der lange Strich ist doppelt so lang.' },
     ],
     tipps: () => ['Alle Längen sind Vielfache der Linienbreite d.', 'Strich 12 · d, Lücke 3 · d, langer Strich 24 · d, Punkt kürzer als 0,5 · d.'],
@@ -934,7 +934,7 @@ const SCHRIFT: Task[] = [
       { k: 'c) kleinste Schrifthöhe h auf Zeichnungen', unit: 'mm', v: H_MIN, tol: 0.001, d: 1 },
     ] as Ask[],
     fehler: () => [
-      { ask: 2, v: H_INDEX, msg: '2,5 mm sind nur für Indexangaben erlaubt (z. B. Indexangaben).' },
+      { ask: 2, v: H_INDEX, msg: '2,5 mm sind nur für besondere Anwendungen erlaubt, z. B. für Indexangaben.' },
       { ask: 2, v: 1.8, msg: '1,8 mm ist die kleinste Höhe der Reihe. Auf Zeichnungen gilt aber mindestens 3,5 mm.' },
     ],
     tipps: () => ['Form B ist die normale Schrift, Form A die schmale.', 'Schräg heisst: 15° gegen die Senkrechte, nach rechts.', 'Die Zeichnung wird oft verkleinert. Darum darf die Schrift nicht zu klein sein.'],
@@ -1010,7 +1010,7 @@ const SCHRIFT: Task[] = [
     tipps: () => ['Ein Formatsprung (z. B. A3 → A4) halbiert die Fläche.', 'Die Längen werden dabei durch √2 ≈ 1,41 geteilt.', 'Bei n Formatsprüngen: n-mal durch √2.'],
     loesung: (p) => [
       'h_neu = h : (√2)^n',
-      `A${p.von} → A${p.von + p.n}: n = ${p.n} Formatsprünge. h_neu = ${mm(p.h)} : ${fmt(Math.SQRT2 ** p.n, 2)} = <b>${mm(p.h / Math.SQRT2 ** p.n)}</b>`,
+      `A${p.von} → A${p.von + p.n}: n = ${p.n} ${p.n === 1 ? 'Formatsprung' : 'Formatsprünge'}. h_neu = ${mm(p.h)} : ${fmt(Math.SQRT2 ** p.n, 4)} ${p.n === 2 ? '=' : '≈'} <b>${mm(p.h / Math.SQRT2 ** p.n)}</b>`,
       'b) Darum verlangt der Normen-Auszug mindestens 3,5 mm: Nach dem Verkleinern bleibt die Schrift lesbar.',
     ],
   }),
@@ -1025,7 +1025,7 @@ const SCHRIFT: Task[] = [
       const N = { h: 'Schrifthöhe h', c: 'Höhe c der Kleinbuchstaben', a: 'Buchstabenabstand a', d: 'Linienbreite d' } as const;
       const W = { h: 'h ist die Höhe der Grossbuchstaben.', c: 'c ist die Höhe der Kleinbuchstaben ohne Ober- und Unterlänge.', a: 'a ist der Abstand zwischen zwei Zeichen.', d: 'd ist die Breite des Strichs.' } as const;
       return [
-        wahl('a) Das Mass «?» ist die', p.o[0], N[p.f as 'h' | 'c' | 'a'], (['h', 'c', 'a', 'd'] as const).filter((x) => x !== p.f).map((x) => [N[x], W[x]] as [string, string])),
+        wahl('a) Das Mass «?» heisst', p.o[0], N[p.f as 'h' | 'c' | 'a'], (['h', 'c', 'a', 'd'] as const).filter((x) => x !== p.f).map((x) => [N[x], W[x]] as [string, string])),
         wahl('b) Warum ist der Abstand bei «LA» kleiner?', p.o[1], 'Bei LA, TV darf man a auf d halbieren', [
           ['Bei Grossbuchstaben ist a immer kleiner', 'H und b zeigen: Auch dort gilt a = 2 · d.'],
           ['Bei schräger Schrift ist a immer kleiner', 'Die Schrift im Bild ist senkrecht.'],
@@ -1119,7 +1119,7 @@ const NORMZAHLEN: Task[] = [
       return [
         `a) q = ${r}. Wurzel aus 10 = 10^(1/${r}) = ${fmt(10 ** (1 / r), 3)} ≈ <b>${fmt(STUFENSPRUNG[r], 2)}</b>`,
         `b) R${r} teilt 1 bis 10 in <b>${r}</b> verhältnisgleiche Stufen.`,
-        `c) ${fmt(REIHE[r][p.i], 2)} · ${fmt(STUFENSPRUNG[r], 2)} ≈ ${fmt(REIHE[r][p.i] * 10 ** (1 / r), 3)}, gerundet in der Reihe: <b>${fmt(REIHE[r][p.i + 1], 2)}</b>`,
+        `c) ${fmt(REIHE[r][p.i], 2)} · ${fmt(STUFENSPRUNG[r], 2)} = ${fmt(REIHE[r][p.i] * STUFENSPRUNG[r], 4)}. Wert in der Reihe: <b>${fmt(REIHE[r][p.i + 1], 2)}</b>`,
         `R${r}: ${REIHE[r].map((x) => fmt(x, 2)).join(' · ')}`,
       ];
     },
@@ -1161,7 +1161,7 @@ const NORMZAHLEN: Task[] = [
       const B = BEHAELTER[p.i];
       return [
         { k: 'a) Inhalt V', unit: 'L', v: (Math.PI / 4) * B.d ** 2 * B.h / 1e6, tol: 0.03, d: 2 },
-        wahl('b) Was ist die gröbste Grundreihe, in der d und h stehen?', p.o[0], 'R10', [['R5', 'R5 hat nach 100 gleich 160. 125 fehlt.'], ['R20', 'R20 ist feiner. Beide Werte stehen schon in R10.'], ['R40', 'R40 ist viel feiner. Beide Werte stehen schon in R10.']]),
+        wahl('b) Was ist die gröbste Grundreihe, in der d und h stehen?', p.o[0], 'R10', [['R5', B.d <= 125 ? 'R5 hat nach 100 gleich 160. 125 fehlt.' : 'R5 hat nach 160 gleich 250. 200 fehlt.'], ['R20', 'R20 ist feiner. Beide Werte stehen schon in R10.'], ['R40', 'R40 ist viel feiner. Beide Werte stehen schon in R10.']]),
         wahl('c) Die Inhalte 1, 2, 4, 8 L bilden die Reihe', p.o[1], 'R10/3', [['R5', 'In R5 folgt auf 1 die 1,6, nicht die 2.'], ['R10/2', 'Jedes zweite Glied von R10 ist 1, 1,6, 2,5 … Das sind nicht die Inhalte.'], ['R20/3', 'Jedes dritte Glied von R20 ist 1, 1,4, 2, 2,8 … Das sind nicht die Inhalte.'], ['R10', 'R10 hat zwischen 1 und 2 noch 1,25 und 1,6.']]),
       ] as Ask[];
     },
@@ -1238,10 +1238,10 @@ const LINIEN_B: Task[] = [
     id: 'zg47', karte: 'linien', stufe: 2, familie: 'bild', src: 'nach Normen-Auszug Tab. 22/1 (gedruckte Ausgabe)',
     title: 'Linienbuchstaben A bis K',
     gen: erst({ id: 'punkt' as LinieId, o: reihen(2) }, () => ({ id: pick(MIT_BUCHSTABE), o: reihen(2) })),
-    draw: (p) => linienTafel({ ids: [p.id], namen: false }),
-    text: () => 'Der Normen-Auszug bezeichnet die Linienarten mit Grossbuchstaben (Tabelle «Linienarten»). Das Bild zeigt eine Linie, vergrössert.',
+    draw: (p) => linienTafel({ ids: [p.id, p.id === '01.1' ? '01.2' : '01.1'], namen: false, nummern: true }),
+    text: (p) => `Der Normen-Auszug bezeichnet die Linienarten mit Grossbuchstaben (Tabelle «Linienarten»). Gesucht ist Linie 1 im Bild (vergrössert). Linie 2 ist eine ${p.id === '01.1' ? 'breite' : 'schmale'} Volllinie. Sie dient nur zum Vergleich der Breite.`,
     asks: (p) => [
-      linienWahl('a) Wie heisst die Linie?', p.o[0], p.id),
+      linienWahl('a) Wie heisst Linie 1?', p.o[0], p.id),
       wahl('b) Welchen Buchstaben hat sie im Normen-Auszug?', p.o[1], `Linie ${BU(p.id)}`,
         falscheBuchstaben(p.id).map((x) => [`Linie ${BU(x)}`, `Linie ${BU(x)} ist die ${LN(x)}.`] as [string, string])),
     ] as Ask[],
@@ -1252,7 +1252,7 @@ const LINIEN_B: Task[] = [
     loesung: (p) => [
       `a) ${LN(p.id)} (ISO Nr. ${LINIEN[p.id as LinieId].nr}). b) Linie ${BU(p.id)}.`,
       `Anwendung: ${LINIEN[p.id as LinieId].anw[0]}.`,
-      'Alle Buchstaben: A Volllinie breit, B Volllinie schmal, C Freihandlinie schmal, D Zickzacklinie schmal (für maschinenerstellte Zeichnungen), F Strichlinie schmal, G Strichpunktlinie schmal, H Strichpunktlinie breit, J Strich-Zweipunktlinie schmal, K Punktlinie breit.',
+      'Alle Buchstaben: A Volllinie breit, B Volllinie schmal, C Freihandlinie schmal, D Zickzacklinie schmal (für maschinenerstellte Zeichnungen), F Strichlinie schmal, G Strichpunktlinie schmal, H Strichpunktlinie breit, J Strich-Zweipunktlinie schmal, K Punktlinie breit. Das Tabellenbuch schreibt «Strich-Punktlinie» statt «Strichpunktlinie».',
     ],
   }),
 

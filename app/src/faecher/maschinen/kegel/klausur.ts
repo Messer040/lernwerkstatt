@@ -171,7 +171,7 @@ export const KLAUSUR: Task[] = sauber([
     draw: (p) => B.kegel({ innen: true, D: 'D = ?', d: `d = ${p.d}`, L: `L = ${p.L}` }),
     text: (p) => `Eine Hülse hat eine kegelige Bohrung: ${l(`d = ${p.d} mm`)}, ${l(`L = ${p.L} mm`)}, Kegelerzeugungswinkel α/2 = ${fmt(einstellwinkel(1 / p.x), 3)}°. Berechnen Sie a) den Kegelwinkel α, b) das Kegelverhältnis 1 : x und c) den grossen Durchmesser D.`,
     asks: (p) => [
-      grad('a) α', kegelwinkel(1 / p.x)),
+      grad('a) α', 2 * +einstellwinkel(1 / p.x).toFixed(3)), // aus dem gegebenen, gerundeten Winkel
       { k: 'b) C = 1 :', unit: '', v: p.x, d: 2, tol: 0.005 },
       mm('c) D', p.D),
     ],
@@ -183,7 +183,7 @@ export const KLAUSUR: Task[] = sauber([
     tipps: () => ['α = 2 · α/2.', 'C = 2 · tan(α/2). Dann x = 1 : C.', 'D = d + L : x.'],
     loesung: (p) => [
       eq('C = 2 · tan(α/2)'),
-      `a) ${eq(`α = 2 · ${fmt(einstellwinkel(1 / p.x), 3)}° = ${fmt(kegelwinkel(1 / p.x), 3)}°`)}`,
+      `a) ${eq(`α = 2 · ${fmt(einstellwinkel(1 / p.x), 3)}° = ${fmt(2 * +einstellwinkel(1 / p.x).toFixed(3), 3)}°`)}`,
       `b) ${eq(`C = 2 · tan ${fmt(einstellwinkel(1 / p.x), 3)}° = ${fmt(1 / p.x, 4)} = ${einsZu(p.x)}`)}`,
       `c) ${eq(`D = d + L : x = ${p.d} mm + ${p.L} mm : ${p.x} = ${fmt(p.D, 2)} mm`)}`,
     ],

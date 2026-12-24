@@ -93,8 +93,8 @@ export const AUFGABEN_TB: Task[] = ohneTreffer([
       return [
         `Formeln: ${eq('tan δ_1 = z_1 : z_2')}, ${eq('tan γ_1 = (z_1 + 2 · cos δ_1) : (z_2 − 2 · sin δ_1)')}, ${eq('Σ = δ_1 + δ_2')}`,
         `a) ${eq('tan δ_1 = ' + p.z1 + ' : ' + p.z2 + ' = ' + fmt(p.z1 / p.z2, 4))}, also ${eq('δ_1 = ' + gr(r.delta))}`,
-        `b) oben: ${eq(p.z1 + ' + 2 · cos ' + gr(r.delta) + ' = ' + fmt(r.zaehler, 3))}, unten: ${eq(p.z2 + ' − 2 · sin ' + gr(r.delta) + ' = ' + fmt(r.nenner, 3))}`,
-        `${eq('tan γ_1 = ' + fmt(r.zaehler, 3) + ' : ' + fmt(r.nenner, 3) + ' = ' + fmt(r.zaehler / r.nenner, 4))}, also ${eq('γ_1 = ' + gr(r.gamma))}`,
+        `b) oben: ${eq(p.z1 + ' + 2 · cos ' + gr(r.delta) + ' ≈ ' + fmt(r.zaehler, 3))}, unten: ${eq(p.z2 + ' − 2 · sin ' + gr(r.delta) + ' ≈ ' + fmt(r.nenner, 3))}`,
+        `${eq('tan γ_1 = ' + fmt(r.zaehler, 3) + ' : ' + fmt(r.nenner, 3))}, also ${eq('γ_1 = ' + gr(r.gamma))}`,
         `c) ${eq('δ_2 = 90° − ' + gr(r.delta) + ' = ' + gr(90 - r.delta))}`,
         'Kontrolle: γ_1 ist immer etwas grösser als δ_1, weil der Zahnkopf über den Teilkegel hinausragt.',
       ];

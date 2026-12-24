@@ -457,15 +457,15 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     r18: ['U = R · I'],
   },
   'maschinen/getriebe': {
-    g15: ['i = z_6 : z_5', 'n_2 = n_1 : i'],
+    g15: ['i = z_getrieben : z_treibend', 'n_2 = n_1 : i'],
     g16: ['z_1 + z_2 = z_3 + z_4', 'a = m · (z_1 + z_2) : 2'],
     g17: ['Anzahl Drehzahlen = Räder Stufe 1 · Räder Stufe 2'],
     g20: ['i_ges = i_R · i_Stufe · i_56', 'n_S = n_M : i_ges'],
     g21: ['n_M = n_S · i_ges'],
-    g24: ['n_2 = n_1 · z_1 : z_2'],
+    g24: ['n₁ = nₐ · z₁ : z₂', 'n₂ = nₐ · z₃ : z₄'],
     g30: ['z_H = z_S + 2 · z_P', 'i = 1 + z_H : z_S', 'n_St = n_S : i'],
     g31: ['z_H = z_S + 2 · z_P', 'i = z_H : z_S', 'n_H = n_S : i'],
-    g34: ['n_K = n₁ · z_1 : z_2', 'n₂ + n₃ = 2 · n_K'],
+    g34: ['n_K = n₁ · z_Kegelrad : z_Tellerrad', 'n₂ + n₃ = 2 · n_K'],
     g35: ['n₂ + n₃ = 2 · n_K'],
     g37: ['n_2 = n_1 · d_1 : d_2'],
     g38: ['n_2 = n_1 · d_1 : d_2'],
@@ -480,9 +480,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     u33: ['i = n₁ : n₂', 'z₂ = i · z₁'],
     u35: ['i = z₂ : z₁', 'n₂ = n₁ : i'],
     u2: ['i = n_1 : n_2', 'z_2 = i · z_1'],
+    u3: ['d_1 = m · z_1', 'v = π · d_1 · n_1', 'n_2 = n_1 · z_1 : z_2'],
+    u5: ['i = z_2 : z_1', 'n_2 = n_1 : i', 'M_2 = M_1 · i · η'],
+    u21: [], u37: [], u38: [], // Beurteilen: Die Formel würde die Antwort verraten
+    u50: ['n_Sp = n_1 · z_1 : z_2', 'v_f = n_Sp · P', 't = s : v_f', 'u_Sp = s : P', 'u_K = u_Sp · z_4 : z_3'],
     u7: ['a = m · (z_1 + z_2) : 2', 'z_2 = i · z_1'],
     u9: ['i = z_3 : z_1', 'n_3 = n_1 : i'],
-    u11: ['i = z_3 : z_1', 'n_3 = n_1 : i'],
+    u11: ['i = z_letzt : z_1', 'n_letzt = n_1 : i'],
     u12: ['i_1 = z_2 : z_1', 'i_2 = z_4 : z_3', 'i_ges = i_1 · i_2', 'n_ab = n_1 : i_ges'],
     u13: ['i_ges = n_1 : n_ab', 'i_2 = i_ges : i_1', 'z_4 = i_2 · z_3'],
     u14: ['i_ges = (z_2 : z_1) · (z_4 : z_3)', 'n_T = n_1 : i_ges', 'v = π · d_T · n_T'],
@@ -501,12 +505,17 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
   'maschinen/wellen': {
     w12: ['W = π · D³ : 32', 'W = π · (D⁴ − d⁴) : (32 · D)', 'Masse weniger = d² : D² · 100 %'],
     w20: ['Δl = α_l · l₁ · Δt'],
+    w22: [], // Ursachen nennen, keine Formel
+    w31: ['M_t = P : (2 · π · n)', 'W_p = π · d³ : 16', 'τ_t = M_t : W_p'],
   },
   'maschinen/lagerarten': {
-    la14: ['d = Kennzahl · 5'],
     la25: [],
+    la26: [], // Auswahl: «Linie = Achse …» ist keine Formel
     la34: [],
+    la69: [], // Bezeichnung lesen, keine Formel
     la74: ['d = Kennzahl · 5'],
+    la75: ['P_SH = ES − ei', 'P_SM = EI − es', 'p = F : (d_1 · b_1)'],
+    la87: [], la89: [], lak3: [], // Auswahl: Die Zeile «Teil 2 = …» würde die Lösung verraten
     la76: [], // Tabellenwerte ablesen, keine Formel
   },
   'maschinen/fuehrungen': {
@@ -781,12 +790,18 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     wn6: ['Δh = l : 100'],
     wn8: [],
     wn11: [],
+    wn12: [], // Passungen P9/P9 und N9/JS9 zuordnen, keine Formel
+    wn15: ['F_u = M_t · 2 : d_1', 'p_vorh = F_u : (h_tr · l_tr)', 'v = R_e : p_vorh'],
     wn16: ['F_u = M_t · 2 : d_1', 'p_vorh = F_u : (h_tr · l_tr)', 'p_zul = R_e : v'],
+    wn17: ['F_u = M_t · 2 : d_1', 'p_zul = R_e : v', 'l_tr = F_u : (h_tr · p_zul)', 'l = l_tr + b'],
+    wn18: ['F_R = μ · F_N', 'M_R = F_R · D : 2', 'F_u = M_R · 2 : d_1', 'A_erf = F_u : p_zul', 'l = A_erf : h_tr + b'],
+    wn24: ['P_SH = G_oB − G_uW', 'P_SM (oder P_ÜH) = G_uB − G_oW'],
     wn28: ['D = d + l : 50'],
     wn29: ['F = 2 · M : d_W', 'S_erf = F : (τ_a zul · n)', 'd = √(4 · S_erf : π)'],
     wn31: [],
     wn36: ['s ≈ 0,1 · d (leicht)', 's ≈ 0,2 · d (schwer)'],
     wn39: [],
+    wn49: ['F = 2 · M : d_W', 'ν = F_min : F'],
     wnk2: [], // Passfeder aus der Tabelle, keine Formel
   },
   'zeichnung/federn-keilwellen': {
@@ -918,7 +933,7 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     m4: ['Rundlauf = grösste Spannweite einer Stelle', 'Gesamtlauf = grösster Wert − kleinster Wert (alle Stellen)'],
   },
   'zeichnung/grundlagen': {
-    zg13: [], zg34: [], zg39: [],
+    zg1: [], zg2: [], zg13: [], zg34: [], zg39: [], zg40: [],
     zg27: ['Strich = 12 · d', 'Lücke = 3 · d', 'langer Strich = 24 · d'],
     zg35: ['d = h : 10', 'a = 2 · d', 'c ≈ 0,7 · h'],
     zg36: ['h = 10 · d (Form B)', 'h = 14 · d (Form A)'],

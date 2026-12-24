@@ -2,20 +2,13 @@
 // Kupplungsarten, Schieberad-Getriebe mit Leistung (Buch Aufgabe 6) und Anzahl Stufen beim Getriebemotor.
 import { task, type Task } from '../../../core/types';
 import { fmt, pick } from '../../../core/zahl';
+import { erst as buch } from '../../../core/erst';
 import { eq, l, m, v } from '../../../core/text';
 import { schema } from '../uebersetzung/bilder';
 import { mische, wahl } from './aufgaben';
 import { kupplung, schieberad, type Stufe3 } from './schaltgetriebe';
 import { breitkeil, getriebeBlock, kennlinieP, reibrad, spindelantrieb, type Kenn } from './stufenlos';
 
-/** Erster Aufruf mit Buchwerten, danach Zufallswerte. */
-function buch<P>(b: P, zufall: () => P): () => P {
-  let erst = true;
-  return () => {
-    if (erst) { erst = false; return b; }
-    return zufall();
-  };
-}
 const MOTOREN = [960, 1450, 2800];
 
 // ---------- Stufenlose Getriebe ----------
@@ -219,9 +212,9 @@ export const SCHALT2: Task[] = [
       const w = werte42(p);
       return [
         `a) ${p.zs.map(([a, b], k) => eq(`i_${k + 1} = ${b} : ${a} = ${fmt(w.i[k])}`)).join(', ')}. Die grösste Übersetzung hat Stufe ${w.st}.`,
-        `b) ${eq(v('n_2') + ' = ' + p.n1 + ' /min : ' + fmt(w.iG) + ' = ' + v(fmt(w.n2) + ' /min'))}`,
+        `b) ${eq(v('n_2') + ' = ' + p.n1 + ' /min : ' + fmt(w.iG) + ' = ' + v(fmt(w.n2, 2) + ' /min'))}`,
         `c) ${eq(v('P_2') + ' = ' + p.P + ' kW · ' + fmt(p.eta) + ' = ' + v(fmt(w.P2) + ' kW'))}`,
-        `d) ${eq(m('M_2') + ' = ' + fmt(w.P2 * 1000) + ' W : (2 · π · ' + fmt(w.n2) + ' : 60 1/s) = ' + m(fmt(w.M2) + ' N·m'))}`,
+        `d) ${eq(m('M_2') + ' = ' + fmt(w.P2 * 1000) + ' W : (2 · π · ' + fmt(w.n2, 2) + ' : 60 1/s) = ' + m(fmt(w.M2) + ' N·m'))}`,
         `Kontrolle: ${eq('M_1 = ' + fmt((p.P * 1000) / (2 * Math.PI * (p.n1 / 60))) + ' N·m')}. Mal i und mal η gibt dasselbe.`,
       ];
     },
@@ -322,9 +315,9 @@ export const HAUPT: Task[] = [
     tipps: () => ['Zuerst das Motormoment: M_M = P : (2 · π · n_M).', 'Die Drehzahl wird durch i geteilt, das Drehmoment mit i multipliziert.', 'Die Leistung bleibt gleich, weil Verluste vernachlässigt werden.'],
     loesung: (p) => [
       `a) ${eq(v('n_S') + ' = ' + p.k.nE + ' : ' + fmt(p.i) + ' = ' + v(fmt(p.k.nE / p.i) + ' /min'))}`,
-      `b) ${eq(m('M_S') + ' = ' + fmt(moment(p.k.P, p.k.nE)) + ' N·m · ' + fmt(p.i) + ' = ' + m(fmt(moment(p.k.P, p.k.nE) * p.i) + ' N·m'))}`,
+      `b) ${eq(m('M_M') + ' = ' + fmt(p.k.P * 1000) + ' W : (2 · π · ' + p.k.nE + ' : 60 1/s) = ' + fmt(moment(p.k.P, p.k.nE), 2) + ' N·m')}, ${eq(m('M_S') + ' = ' + fmt(moment(p.k.P, p.k.nE), 2) + ' N·m · ' + fmt(p.i) + ' = ' + m(fmt(moment(p.k.P, p.k.nE) * p.i) + ' N·m'))}`,
       `c) ${eq(v('n_S') + ' = ' + p.k.nX + ' : ' + fmt(p.i) + ' = ' + v(fmt(p.k.nX / p.i) + ' /min'))}`,
-      `d) ${eq(m('M_S') + ' = ' + fmt(moment(p.k.P, p.k.nX)) + ' N·m · ' + fmt(p.i) + ' = ' + m(fmt(moment(p.k.P, p.k.nX) * p.i) + ' N·m'))}`,
+      `d) ${eq(m('M_M') + ' = ' + fmt(moment(p.k.P, p.k.nX), 2) + ' N·m')}, ${eq(m('M_S') + ' = ' + fmt(moment(p.k.P, p.k.nX), 2) + ' N·m · ' + fmt(p.i) + ' = ' + m(fmt(moment(p.k.P, p.k.nX) * p.i, 1) + ' N·m'))}`,
       'Die Spindel dreht langsamer, hat aber mehr Drehmoment. Das hilft beim Schruppen grosser Durchmesser.',
     ],
   }),

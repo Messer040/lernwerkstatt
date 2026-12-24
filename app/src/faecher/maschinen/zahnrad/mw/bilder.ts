@@ -133,7 +133,7 @@ function radVonSeite(s: S, x: number, y: number, r: number, b: number, art: Verz
 }
 
 /** Ein Rad gross. kraefte: Umfangskraft und Axialkraft auf den Zahn (Ausgangspunkt auf der Zahnmitte). */
-export function verzahnung(art: Verz, o: { kraefte?: boolean; beta?: number; fa?: string; fu?: string; fr?: string; um?: boolean } = {}): S {
+export function verzahnung(art: Verz, o: { kraefte?: boolean; beta?: number; fa?: string; fu?: string; um?: boolean } = {}): S {
   const s = blatt(300, 'Stirnrad von der Seite gesehen');
   const x = 320, y = 150, r = 122, b = art === 'doppel' ? 200 : 170, be = o.beta ?? 20;
   radVonSeite(s, x, y, r, b, art, be);
@@ -146,6 +146,10 @@ export function verzahnung(art: Verz, o: { kraefte?: boolean; beta?: number; fa?
     kraft(s, x0, y0, x0, y0 - k * fu);
     if (fa) kraft(s, x0, y0, x0 + k * vz * fa, y0);
     weg(x0, y0);
+    // Namen mit weissem Rand, damit sie auf den Zahnlinien lesbar sind
+    const name = (nx: number, ny: number, t: string, anker: string) => t21(s, nx, ny, t, { fill: C.F, 'font-weight': 700, 'text-anchor': anker, stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke' });
+    if (o.fu) name(x0 + vz * 12, y0 - k * 56 + 7, o.fu, vz > 0 ? 'start' : 'end');
+    if (o.fa && fa) name(x0 + (k * vz * fa) / 2, k > 0 ? y0 + 30 : y0 - 14, o.fa, 'middle');
   };
   if (art === 'gerade' || art === 'schraeg') an(x, 1);
   else { const q = art === 'pfeil' ? 60 : 72; an(x - q, 1); an(x + q, -1); }

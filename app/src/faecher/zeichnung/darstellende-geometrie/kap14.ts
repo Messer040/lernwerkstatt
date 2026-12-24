@@ -147,7 +147,7 @@ export const AUFGABEN: Kapitel['aufgaben'] = ([
     loesung: (p) => { const f = projLaenge(p.d, p.al), w = Math.asin(p.d / f) * 180 / Math.PI; return [
       `a) d : tan α = ${mm(p.d)} : tan ${p.al}° = ${mm(f)}. Das ist Leas Länge. So lang <b>erscheint</b> die Schnittfläche in der Draufsicht, sie ist dort verkürzt.`,
       `b) l = d : sin α = ${mm(p.d)} : sin ${p.al}° = <b>${mm(langeAchse(p.d, p.al))}</b>`,
-      `c) sin α = d : l = ${mm(p.d)} : ${mm(f)} = ${fmt(p.d / f, 3)}. α = <b>${fmt(w, 1)}°</b>`,
+      `c) sin α = d : l = ${mm(p.d)} : ${mm(f)} = ${fmt(p.d / +f.toFixed(1), 3)}. α = <b>${fmt(w, 1)}°</b>`,
       'Kontrolle: Je steiler die Ebene zur Achse steht, desto kürzer die Ellipse. Bei 90° ist sie ein Kreis.',
     ]; },
   }),

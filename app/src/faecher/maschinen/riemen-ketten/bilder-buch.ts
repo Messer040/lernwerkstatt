@@ -59,8 +59,9 @@ export function rillenscheibe(o: { n?: number; masse?: boolean; alpha?: string; 
     line(s, m + bu, yo + t, m, ys, { 'stroke-dasharray': '6 4' });
     const R = ys - yo - t - 12, w = (19 * PI) / 180;
     s.append(el('path', { d: `M${m - R * Math.sin(w)},${ys - R * Math.cos(w)} A${R},${R} 0 0 1 ${m + R * Math.sin(w)},${ys - R * Math.cos(w)}`, fill: 'none', stroke: C.L, 'stroke-width': 1.4 }));
-    txt(s, m + 34, ys - R + 30, o.alpha ?? 'α', { fill: C.L, 'font-size': FS, 'font-weight': 600 });
-    line(s, m + 30, ys - R + 22, m + 6, ys - R + 4, { stroke: C.L });
+    // Beschriftung unter dem Kranz neben der Nabe, damit keine Kante hindurchgeht.
+    txt(s, m + 56, yu + 25, o.alpha ?? 'α', { fill: C.L, 'font-size': FS, 'font-weight': 600 });
+    line(s, m + 52, yu + 16, m + 7, ys - R + 2, { stroke: C.L });
   }
   return s;
 }

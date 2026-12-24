@@ -316,7 +316,7 @@ export const KLAUSUR: Task[] = [
         `a) ${FK[k]}.`,
         'b) GE: gummielastisch. Der Gummi wird verformt und dämpft durch innere Reibung.',
         `c) ${BSP[k as 'S' | 'D' | 'A'][0]}.`,
-        'Aufgabe 4.9.5 im Buch: Kühler, Elektromotor, Maschinenfuss, Apparate-Aufhängung = S; Kupplung, Ketten-Spannelement = D; Anschlag = A. Geräuschdämpfung (G) kommt bei allen nebenbei dazu.',
+        'Aufgabe 4.9.5 im Buch: S haben Kühler, Elektromotor, Maschinenfuss und Apparate-Aufhängung. D haben Kupplung und Ketten-Spannelement. A hat der Anschlag. Geräuschdämpfung (G) kommt bei allen nebenbei dazu.',
       ];
     },
   }),

@@ -255,8 +255,8 @@ const AUFGABEN: Task[] = [
     tipps: () => ['In der Seitenansicht erscheint das Blech als Linie. Dort misst du seine wahre Länge.', 'Die Breiten liegen parallel zur x-Achse. Sie sind in der Vorderansicht wahr.', 'Trapezfläche: mittlere Breite mal Höhe. Die Höhe ist hier w_L.'],
     loesung: ({ p, w }) => { const l = blechHoehe(p, 'wahr'); return [
       `a) Richtig ist ${b(ABCD[w.indexOf('wahr')])}. Die Breiten stimmen in der Vorderansicht. Nur die Höhe muss man durch die wahre Länge ersetzen.`,
-      'w_L = √(Δy² + Δz²)', `b) w_L = √((${mm(p.dy)})² + (${mm(p.dz)})²) = ${b(mm(l))}`,
-      `c) A = (b_1 + b_2) : 2 · w_L = (${mm(p.b)} + ${mm(p.b2)}) : 2 · ${mm(l)} = ${fmt(blechFlaeche(p) * 100, 0)} mm² = ${b(`${fmt(blechFlaeche(p), 1)} cm²`)}`,
+      'w_L = √(Δy² + Δz²)', `b) w_L = √((${mm(p.dy)})² + (${mm(p.dz)})²) = ${mm(l, 2) === mm(l) ? '' : `${mm(l, 2)} ≈ `}${b(mm(l))}`,
+      `c) A = (b_1 + b_2) : 2 · w_L = (${mm(p.b)} + ${mm(p.b2)}) : 2 · ${mm(l, 2)} = ${fmt(blechFlaeche(p) * 100, 0)} mm² = ${b(`${fmt(blechFlaeche(p), 1)} cm²`)}`,
       'Zeichnerisch: Die Linie in der Seitenansicht senkrecht drehen (Paralleldrehen) und die Höhe waagrecht in die Vorderansicht übertragen.',
     ]; },
   }),
@@ -321,7 +321,7 @@ const AUFGABEN: Task[] = [
     loesung: ({ p }) => { const R = p.D / 2, r = kegelR(p, p.z), y = halbeBreite(p, p.z); return [
       'h_S = h · (R − e) : R', `a) h_S = ${mm(p.h)} · (${mm(R)} − ${mm(p.e)}) : ${mm(R)} = ${b(mm(scheitel(p)))}`,
       `b) Radius vom Hilfsschnitt: r = R · (h − z) : h = ${mm(R)} · ${mm(p.h - p.z)} : ${mm(p.h)} = ${mm(r)}`,
-      `Breite = 2 · √(r² − e²) = 2 · √((${mm(r)})² − (${mm(p.e)})²) = 2 · ${mm(y)} = ${b(mm(2 * y))}`,
+      `Breite = 2 · √(r² − e²) = 2 · √((${mm(r)})² − (${mm(p.e)})²) = 2 · ${mm(y, 2)} = ${b(mm(2 * y))}`,
       `c) Parallel zu einer Mantellinie: ${b('Parabel')}. Parallel zur Achse wie im Bild: Hyperbel.`,
     ]; },
   }),

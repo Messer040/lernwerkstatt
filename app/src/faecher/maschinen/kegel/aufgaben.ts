@@ -379,11 +379,11 @@ export const AUFGABEN: Task[] = [
     title: 'Was wäre, wenn der Oberschlitten auf α steht?',
     gen: () => ({ x: pick([8, 10, 12, 15, 20]), wer: pick(CHEF) }),
     draw: (p) => B.oberschlitten({ halb: gmsText(kegelwinkel(1 / p.x)) }),
-    text: (p) => `${p.wer} soll einen Kegel ${einsZu(p.x)} drehen. Er stellt den Oberschlitten aber auf den Kegelwinkel α = ${gmsText(kegelwinkel(1 / p.x))}. a) Welches Kegelverhältnis C = 1 : x dreht er wirklich? (x auf 2 Stellen) b) Auf welchen Winkel in Grad hätte er stellen müssen?`,
+    text: (p) => `${p.wer} soll einen Kegel ${einsZu(p.x)} drehen. ${p.wer} stellt den Oberschlitten aber auf den Kegelwinkel α = ${gmsText(kegelwinkel(1 / p.x))}. a) Welches Kegelverhältnis C = 1 : x entsteht wirklich? (x auf 2 Stellen) b) Welcher Winkel in Grad wäre richtig gewesen?`,
     asks: (p) => [xAsk('a) C = 1 :', 1 / cAusWinkel(kegelwinkel(1 / p.x))), gradAsk('b) α/2', einstellwinkel(1 / p.x))],
     fehler: (p) => [
       { ask: 0, v: p.x, msg: 'Mit dem doppelten Winkel entsteht nicht der gleiche Kegel. Er wird etwa doppelt so steil.' },
-      { ask: 1, v: kegelwinkel(1 / p.x), msg: 'Das ist der Winkel, auf dem er schon steht. Richtig ist der halbe: α/2.' },
+      { ask: 1, v: kegelwinkel(1 / p.x), msg: 'Das ist der Winkel, auf dem der Oberschlitten schon steht. Richtig ist der halbe: α/2.' },
     ],
     tipps: () => ['Der Winkel am Oberschlitten wirkt immer als α/2.', 'C = 2 · tan(eingestellter Winkel)', 'x = 1 : C'],
     loesung: (p) => {

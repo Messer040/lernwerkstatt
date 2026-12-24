@@ -7,6 +7,8 @@ import { mische, wahl } from '../gps-grundsaetze/aufgaben';
 import { haube, haubeBild, punktBild, stossBild, stossX, strebe, strebeBild, type Haube, type Stoss, type Strebe, type Xyz } from './bilder15';
 
 const mm = (v: number, d = 0) => `${fmt(v, d)} mm`;
+/** «67,08 mm ≈ 67,1 mm», wenn mit dem Wert weitergerechnet wird. */
+const rund = (v: number) => (mm(v, 2) === mm(v, 1) ? '' : `${mm(v, 2)} ≈ `) + `<b>${mm(v, 1)}</b>`;
 
 export const FORMELN: Kapitel['formeln'] = [
   { name: 'Punkt im Raumeck', f: 'P (x/y/z) · Vorderansicht P″: x und z · Draufsicht P′: x und y · Seitenansicht P‴: y und z', g: 'x nach links · y nach vorn · z nach oben · jede Ansicht zeigt zwei Koordinaten' },
@@ -85,11 +87,11 @@ const dg9 = task<P9>({
   loesung: (p) => { const q = strebe(p); return [
     'a) Die Strebe liegt zu keiner Bildebene parallel. Sie ist in <b>allen drei Ansichten verkürzt</b>.',
     'b) Formel: l_D = √(Δx² + Δy²)',
-    `l_D = √((${mm(p.dx)})² + (${mm(p.dy)})²) = <b>${mm(q.l, 1)}</b>`,
+    `l_D = √((${mm(p.dx)})² + (${mm(p.dy)})²) = ${rund(q.l)}`,
     'Skizze: B′ um A′ drehen, bis A′B₀′ parallel zur x-Achse liegt. Von B₀′ senkrecht nach oben gehen.',
     `Skizze: Zirkel in A″ einstechen, w_L = ${mm(p.w)} abtragen. Das gibt B₀″. Waagrecht hinüber zur Linie von B′: Das ist B″.`,
     'c) Formel: Δz = √(w_L² − l_D²)',
-    `Δz = √((${mm(p.w)})² − (${mm(q.l, 1)})²) = <b>${mm(q.dz, 1)}</b>`,
+    `Δz = √((${mm(p.w)})² − (${mm(q.l, 2)})²) = <b>${mm(q.dz, 1)}</b>`,
   ]; },
   loesungsbild: (p) => strebeBild(p, true),
 });
@@ -123,11 +125,11 @@ const dg10 = task<P10>({
   loesung: (p) => { const q = haube(p); return [
     'a) In der Draufsicht ist die <b>Länge verkürzt</b>, weil das Blech schräg liegt. Die Breite stimmt. Das Loch ist im Blech rund.',
     'b) Formel: w_L = √(u² + v²). u = waagrechtes Mass, v = Höhenunterschied',
-    `w_L = √((${mm(p.u)})² + (${mm(p.v)})²) = <b>${mm(q.s, 1)}</b>`,
+    `w_L = √((${mm(p.u)})² + (${mm(p.v)})²) = ${rund(q.s)}`,
     'c) Formel: A = w_L · b',
-    `A = ${mm(q.s, 1)} · ${mm(p.b)} = ${fmt(q.A * 100, 0)} mm² = <b>${fmt(q.A, 1)} cm²</b>`,
+    `A = ${mm(q.s, 2)} · ${mm(p.b)} = ${fmt(+q.s.toFixed(2) * p.b, 0)} mm² = <b>${fmt(q.A, 1)} cm²</b>`,
     'd) Formel: e = d · u : w_L',
-    `e = ${mm(p.d)} · ${mm(p.u)} : ${mm(q.s, 1)} = <b>${mm(q.e, 1)}</b>. Quer dazu bleiben es ${mm(p.d)}.`,
+    `e = ${mm(p.d)} · ${mm(p.u)} : ${mm(q.s, 2)} = <b>${mm(q.e, 1)}</b>. Quer dazu bleiben es ${mm(p.d)}.`,
     'Zeichnerisch: Blech in der Vorderansicht waagrecht drehen, nach unten loten. In der Draufsicht erscheint die wahre Fläche mit rundem Loch (blau).',
   ]; },
   loesungsbild: (p) => haubeBild(p, true),

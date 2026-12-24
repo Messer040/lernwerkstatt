@@ -44,6 +44,26 @@ import { SCHRITTE as S_ZEICHNUNG_KONSTRUKTIONSMETHODIK } from './zeichnung/konst
 import { SCHRITTE as S_ZEICHNUNG_GESTALTUNGSTECHNIK } from './zeichnung/gestaltungstechnik/erklaerung';
 import { SCHRITTE as S_ZEICHNUNG_MUSTER } from './zeichnung/musterzeichnungen/erklaerung';
 import { SCHRITTE as S_STEUERUNG_NIVEAU } from './steuerung/niveausteuerung/erklaerung';
+import { SCHRITTE as S_MASCHINEN_GETRIEBE } from './maschinen/getriebearten/erklaerung';
+import { SCHRITTE as S_MASCHINEN_ZAHNRAD } from './maschinen/zahnrad/erklaerung';
+import { SCHRITTE as S_MASCHINEN_UEBERSETZUNG } from './maschinen/uebersetzung/erklaerung';
+import { SCHRITTE as S_MASCHINEN_KUPPLUNGEN } from './maschinen/kupplungen/erklaerung';
+import { SCHRITTE as S_MASCHINEN_WELLEN } from './maschinen/wellen/erklaerung';
+import { SCHRITTE as S_MASCHINEN_LAGERARTEN } from './maschinen/lagerarten/erklaerung';
+import { SCHRITTE as S_MASCHINEN_FUEHRUNGEN } from './maschinen/fuehrungen/erklaerung';
+import { SCHRITTE as S_MASCHINEN_FEDERN } from './maschinen/federn/erklaerung';
+import { SCHRITTE as S_MASCHINEN_DAEMPFUNG } from './maschinen/daempfung/erklaerung';
+import { SCHRITTE as S_MASCHINEN_DICHTUNGEN } from './maschinen/dichtungen/erklaerung';
+import { SCHRITTE as S_MASCHINEN_KEGEL } from './maschinen/kegel/erklaerung';
+import { SCHRITTE as S_MASCHINEN_PRESSVERBAND } from './maschinen/pressverband/erklaerung';
+import { SCHRITTE as S_MASCHINEN_SCHRAUBEN } from './maschinen/schrauben/erklaerung';
+import { SCHRITTE as S_MASCHINEN_FUEGEN } from './maschinen/fuegen/erklaerung';
+import { SCHRITTE as S_MASCHINEN_RIEMEN } from './maschinen/riemen-ketten/erklaerung';
+import { SCHRITTE as S_MASCHINEN_WELLE_NABE } from './maschinen/welle-nabe/erklaerung';
+import { SCHRITTE as S_MASCHINEN_FALL_AUFGABEN } from './maschinen/fall-aufgaben/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_ANSICHTEN } from './zeichnung/ansichten/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_GRUNDLAGEN } from './zeichnung/grundlagen/erklaerung';
+import { SCHRITTE as S_ZEICHNUNG_GEOMETRIE } from './zeichnung/darstellende-geometrie/erklaerung';
 
 export const SCHRITTE: Record<string, SchrittMap> = {
   'physik/dreh': S_PHYSIK_DREH,
@@ -89,4 +109,24 @@ export const SCHRITTE: Record<string, SchrittMap> = {
   'zeichnung/muster': S_ZEICHNUNG_MUSTER,
   'zeichnung/gestaltungstechnik': S_ZEICHNUNG_GESTALTUNGSTECHNIK,
   'steuerung/stoerungssuche': S_STEUERUNG_STOERUNGSSUCHE,
+  'maschinen/getriebe': S_MASCHINEN_GETRIEBE,
+  'maschinen/zahnrad': S_MASCHINEN_ZAHNRAD,
+  'maschinen/uebersetzung': S_MASCHINEN_UEBERSETZUNG,
+  'maschinen/kupplungen': S_MASCHINEN_KUPPLUNGEN,
+  'maschinen/wellen': S_MASCHINEN_WELLEN,
+  'maschinen/lagerarten': S_MASCHINEN_LAGERARTEN,
+  'maschinen/fuehrungen': S_MASCHINEN_FUEHRUNGEN,
+  'maschinen/federn': S_MASCHINEN_FEDERN,
+  'maschinen/daempfung': S_MASCHINEN_DAEMPFUNG,
+  'maschinen/dichtungen': S_MASCHINEN_DICHTUNGEN,
+  'maschinen/kegel': S_MASCHINEN_KEGEL,
+  'maschinen/pressverband': S_MASCHINEN_PRESSVERBAND,
+  'maschinen/schrauben': S_MASCHINEN_SCHRAUBEN,
+  'maschinen/fuegen': S_MASCHINEN_FUEGEN,
+  'maschinen/riemen': S_MASCHINEN_RIEMEN,
+  'maschinen/welle-nabe': S_MASCHINEN_WELLE_NABE,
+  'maschinen/fall-aufgaben': S_MASCHINEN_FALL_AUFGABEN,
+  'zeichnung/ansichten': S_ZEICHNUNG_ANSICHTEN,
+  'zeichnung/grundlagen': S_ZEICHNUNG_GRUNDLAGEN,
+  'zeichnung/geometrie': S_ZEICHNUNG_GEOMETRIE,
 };

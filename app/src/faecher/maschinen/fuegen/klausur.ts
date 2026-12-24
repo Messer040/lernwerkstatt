@@ -98,8 +98,8 @@ export const KLAUSUR: Task[] = sauber([
       const F = p.m * 9.81, A = F / p.tau;
       return [
         eq('A = F_G : τ_zul'),
-        `a) ${eq(`${f('F_G')} = m · g = ${p.m} kg · 9,81 m/s² = ${fmt(F, 1)} N`)}`,
-        `b) ${eq(`A = ${fmt(F, 1)} N : ${fmt(p.tau, 2)} N/mm² = ${fmt(A, 0)} mm²`)}`,
+        `a) ${eq(`${f('F_G')} = m · g = ${p.m} kg · 9,81 m/s² = ${fmt(F, 2)} N`)}`,
+        `b) ${eq(`A = ${fmt(F, 2)} N : ${fmt(p.tau, 2)} N/mm² = ${fmt(A, 0)} mm²`)}`,
         `c) ${eq(`A : (2 · b) = ${fmt(A, 0)} mm² : (2 · ${p.b} mm) = ${fmt(A / (2 * p.b), 1)} mm`)}`,
       ];
     },

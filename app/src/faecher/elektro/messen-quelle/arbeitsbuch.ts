@@ -3,7 +3,7 @@
 // Kl. und Fehlergrenze G wie in zeichnung/messen (Karte «Abweichung in Prozent»).
 import { task, type Task } from '../../../core/types';
 import { erst } from '../../../core/erst';
-import { eq, f, l } from '../../../core/text';
+import { eq, l, m } from '../../../core/text';
 import { fmt, pick } from '../../../core/zahl';
 import { ord, sauber, W } from '../../maschinen/hilfe';
 import { diagramm } from '../leistung/bilder-ap';
@@ -42,7 +42,7 @@ const WSQ20: Task = task({
     { i1: 1, u1: 8, i2: 4, u2: 5, i3: 6, x: [0, 10, 1], y: [0, 10, 1] },
   ]),
   draw: (p) => d20(p, false),
-  text: (p) => `Ein Netzgerät wurde zweimal belastet. Das Bild zeigt die zwei Messpunkte massstäblich. Übertrage das Diagramm auf Häuschenpapier und zeichne die Kennlinie als Gerade durch beide Punkte bis zu den Achsen. a) Wie gross ist die Leerlaufspannung U_0? b) Wie gross ist der Kurzschlussstrom I_K? c) Wie gross ist der Innenwiderstand R_i? d) Welche Klemmenspannung stellt sich bei ${f('I = ' + p.i3 + ' A')} ein? e) Welche Leistung bekommt der Verbraucher dann?`,
+  text: (p) => `Ein Netzgerät wurde zweimal belastet. Das Bild zeigt die zwei Messpunkte massstäblich. Übertrage das Diagramm auf Häuschenpapier und zeichne die Kennlinie als Gerade durch beide Punkte bis zu den Achsen. a) Wie gross ist die Leerlaufspannung U_0? b) Wie gross ist der Kurzschlussstrom I_K? c) Wie gross ist der Innenwiderstand R_i? d) Welche Klemmenspannung stellt sich bei ${m('I = ' + p.i3 + ' A')} ein? e) Welche Leistung bekommt der Verbraucher dann?`,
   asks: (p) => { const q = q20(p), u = q.U0 - q.Ri * p.i3; return [{ k: 'a) U_0', unit: 'V', v: q.U0, tol: 0.03 }, { k: 'b) I_K', unit: 'A', v: q.Ik, tol: 0.03 }, { k: 'c) R_i', unit: 'Ω', v: q.Ri, tol: 0.03 }, { k: 'd) U', unit: 'V', v: u, tol: 0.04 }, { k: 'e) P', unit: 'W', v: u * p.i3, tol: 0.04 }]; },
   fehler: (p) => { const q = q20(p); return [
     { ask: 0, v: p.u1, msg: 'Bei Punkt 1 fliesst schon Strom. U_0 liest du bei I = 0 ab, also links auf der U-Achse.' },
@@ -53,9 +53,9 @@ const WSQ20: Task = task({
   tipps: () => ['Leerlauf: I = 0. Kurzschluss: U = 0. Das sind die Schnittpunkte mit den Achsen.', 'R_i = U_0 : I_K. Kontrolle: ΔU : ΔI zwischen den zwei Punkten.', 'd) Beim Strom senkrecht hinauf bis zur Geraden, dann waagrecht zur U-Achse. e) P = U · I.'],
   loesung: (p) => { const q = q20(p), u = q.U0 - q.Ri * p.i3; return [
     `Formel ohne Zahlen: ${eq('R_i = U_0 : I_K')}, ${eq('U = U_0 − I · R_i')}, ${eq('P = U · I')}`,
-    `Punkte: 1) ${f(p.i1 + ' A')} / ${l(p.u1 + ' V')}, 2) ${f(p.i2 + ' A')} / ${l(p.u2 + ' V')}. Gerade bis zu den Achsen ziehen (Bild).`,
+    `Punkte: 1) ${m(p.i1 + ' A')} / ${l(p.u1 + ' V')}, 2) ${m(p.i2 + ' A')} / ${l(p.u2 + ' V')}. Gerade bis zu den Achsen ziehen (Bild).`,
     `a) Schnittpunkt mit der U-Achse: ${eq(`${l('U_0')} = ${l(fmt(q.U0) + ' V')}`)}`,
-    `b) Schnittpunkt mit der I-Achse: ${eq(`${f('I_K')} = ${f(fmt(q.Ik) + ' A')}`)}`,
+    `b) Schnittpunkt mit der I-Achse: ${eq(`${m('I_K')} = ${m(fmt(q.Ik) + ' A')}`)}`,
     `c) ${eq(`R_i = ${fmt(q.U0)} V : ${fmt(q.Ik)} A = ${fmt(q.Ri)} Ω`)}. Kontrolle: ${eq(`(${p.u1} − ${p.u2}) V : (${p.i2} − ${p.i1}) A = ${fmt(q.Ri)} Ω`)}`,
     `d) Abgelesen: ${l(fmt(u) + ' V')}. Kontrolle: ${eq(`${l('U')} = ${fmt(q.U0)} V − ${p.i3} A · ${fmt(q.Ri)} Ω = ${l(fmt(u) + ' V')}`)}`,
     `e) ${eq(`P = ${fmt(u)} V · ${p.i3} A = ${fmt(u * p.i3)} W`)}`,
@@ -69,7 +69,7 @@ const r21 = (p: P21, k = 1) => { const R = (p.Ri * k) / 1000, U = p.U0 - p.I * R
 const WSQ21: Task = task({
   id: 'wsq21', karte: 'quelle', stufe: 3, familie: 'kette', title: 'Anlasser: Wo bleibt die Leistung der Batterie?', src: `${AP}144/5 (Buchwerte beim ersten Aufruf)`,
   gen: erst<P21>({ U0: 12, Ri: 40, I: 90 }, () => ({ U0: pick([12, 12.4, 12.6]), Ri: pick([10, 15, 20, 25]), I: pick([100, 120, 150]) })),
-  text: (p) => `Eine Autobatterie hat ${l('U_0 = ' + fmt(p.U0) + ' V')} und den Innenwiderstand R_i = ${p.Ri} mΩ. Der Anlasser zieht ${f('I = ' + p.I + ' A')}. Zeichne zuerst das Ersatzschaltbild und trage alle Werte ein. a) Klemmenspannung U? b) Leistung P_ab im Anlasser? c) Leistung P_i, die in der Batterie zu Wärme wird? d) Wie viel Prozent der erzeugten Leistung kommen im Anlasser an? e) Welcher Strom fliesst, wenn ein Schraubenschlüssel die beiden Pole direkt verbindet?`,
+  text: (p) => `Eine Autobatterie hat ${l('U_0 = ' + fmt(p.U0) + ' V')} und den Innenwiderstand R_i = ${p.Ri} mΩ. Der Anlasser zieht ${m('I = ' + p.I + ' A')}. Zeichne zuerst das Ersatzschaltbild und trage alle Werte ein. a) Klemmenspannung U? b) Leistung P_ab im Anlasser? c) Leistung P_i, die in der Batterie zu Wärme wird? d) Wie viel Prozent der erzeugten Leistung kommen im Anlasser an? e) Welcher Strom fliesst, wenn ein Schraubenschlüssel die beiden Pole direkt verbindet?`,
   asks: (p) => { const r = r21(p); return [{ k: 'a) U', unit: 'V', v: r.U, d: 2 }, { k: 'b) P_ab', unit: 'W', v: r.Pa, d: 0 }, { k: 'c) P_i', unit: 'W', v: r.Pi, d: 1 }, { k: 'd) Anteil', unit: '%', v: (r.U / p.U0) * 100, d: 1 }, { k: 'e) I_K', unit: 'A', v: p.U0 / (p.Ri / 1000), d: 0 }]; },
   fehler: (p) => { const r = r21(p); return [
     { ask: 0, v: (p.I * p.Ri) / 1000, msg: 'Das ist der Spannungsfall am Innenwiderstand. Von U_0 abziehen.' },
@@ -84,7 +84,7 @@ const WSQ21: Task = task({
     `b) ${eq(`P_ab = ${fmt(r.U, 2)} V · ${p.I} A = ${fmt(r.Pa, 0)} W`)}`,
     `c) ${eq(`P_i = (${p.I} A)² · ${fmt(R, 3)} Ω = ${fmt(r.Pi, 1)} W`)}. Kontrolle: ${eq(`${fmt(r.Pa, 0)} W + ${fmt(r.Pi, 1)} W = ${fmt(p.U0)} V · ${p.I} A = ${fmt(p.U0 * p.I, 0)} W`)}`,
     `d) ${eq(`${fmt(r.Pa, 0)} W : ${fmt(p.U0 * p.I, 0)} W · 100 % = ${fmt((r.U / p.U0) * 100, 1)} %`)}`,
-    `e) ${eq(`${f('I_K')} = ${fmt(p.U0)} V : ${fmt(R, 3)} Ω = ${f(fmt(p.U0 / R, 0) + ' A')}`)}. <b>Warnung:</b> Nie die Pole verbinden. Das Werkzeug glüht, die Batterie kann platzen.`,
+    `e) ${eq(`${m('I_K')} = ${fmt(p.U0)} V : ${fmt(R, 3)} Ω = ${m(fmt(p.U0 / R, 0) + ' A')}`)}. <b>Warnung:</b> Nie die Pole verbinden. Das Werkzeug glüht, die Batterie kann platzen.`,
   ]; },
   loesungsbild: (p) => { const r = r21(p); return ersatzquelle({ U0: `${fmt(p.U0)} V`, Ri: `R_i = ${p.Ri} mΩ`, U: `${fmt(r.U, 2)} V`, I: `${p.I} A`, Ui: `${fmt((p.I * p.Ri) / 1000, 2)} V`, RL: `${fmt(r.U / p.I, 3)} Ω` }); },
 });
@@ -109,7 +109,7 @@ const WSQ22: Task = task({
   tipps: () => ['Suche zuerst die richtige Kennlinie. Vom Kreis senkrecht hinunter: U. Waagrecht nach links: I.', 'P = U · I und R_L = U : I.', 'Zugeführt ist die Leistung der Sonne: Bestrahlungsstärke mal Fläche. η = abgegeben : zugeführt.'],
   loesung: (p) => { const k = KS[p.i], r = mpp(k, p.A); return [
     `Formel ohne Zahlen: ${eq('P_MPP = U_MPP · I_MPP')}, ${eq('R_L = U_MPP : I_MPP')}, ${eq('P_St = S · A')}, ${eq('η = P_MPP : P_St')} (S = Bestrahlungsstärke)`,
-    `a) und b) Abgelesen bei ${fmt(k.S)} W/m²: ${l('U_MPP = ' + k.U + ' V')}, ${f('I_MPP = ' + k.I + ' A')}`,
+    `a) und b) Abgelesen bei ${fmt(k.S)} W/m²: ${l('U_MPP = ' + k.U + ' V')}, ${m('I_MPP = ' + k.I + ' A')}`,
     `c) ${eq(`P_MPP = ${k.U} V · ${k.I} A = ${fmt(r.P)} W`)}`,
     `d) ${eq(`R_L = ${k.U} V : ${k.I} A = ${fmt(r.R)} Ω`)}`,
     `e) Sonne: ${eq(`P_St = ${fmt(k.S)} W/m² · ${fmt(p.A)} m² = ${fmt(r.St)} W`)}, ${eq(`η = ${fmt(r.P)} W : ${fmt(r.St)} W · 100 % = ${fmt(r.eta * 100, 1)} %`)}`,

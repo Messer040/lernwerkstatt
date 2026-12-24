@@ -90,7 +90,7 @@ export function kegel(o: KegelOpt = {}): S {
   if (o.halb !== undefined) {
     const wHalb = (Math.atan(k) * 180) / Math.PI;
     bogen(s, x0, y0 + R, 118, -wHalb, 0);
-    txt(s, x0 + 126, y0 + R - 5, o.halb, { 'font-size': 17, fill: C.L });
+    txt(s, x0 + 124, y0 + R - 5, o.halb, { 'font-size': 15.5, fill: C.L });
   }
   if (o.dreieck) txt(s, x1 + 10, y0 + (R + r) / 2 + 6, '(D − d)/2', { 'font-size': 17, fill: C.L });
   if (o.D) massV(s, y0 - R, y0 + R, x0 - 46, o.D, x0);
@@ -122,9 +122,9 @@ function huelse(o: KegelOpt): S {
   if (o.L) massH(s, x0, x1, y0 + RO + 36, o.L, y0 + RO, y0 + RO);
   if (o.C) {
     // Angabe in der Bohrung wie im Rechenbuch (Bild «Hülse»): Spitze zeigt zum kleinen Durchmesser (links)
-    const ende = sinnbild(s, x0 + 30, y0 - 22, o.C, { rechts: false });
+    const ende = sinnbild(s, x0 + 30, y0 - 15, o.C, { rechts: false });
     const xe = ende + 30, ye = y0 - r - ((R - r) * (xe - x0)) / (x1 - x0);
-    hinweis(s, ende, y0 - 22, xe, ye + 2);
+    hinweis(s, ende, y0 - 15, xe, ye + 2);
   }
   if (o.name) notiz(s, (x0 + x1) / 2, unten + 8, o.name, { 'text-anchor': 'middle' });
   return s;

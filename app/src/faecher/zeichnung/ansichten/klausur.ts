@@ -58,7 +58,7 @@ const AUSSAGEN: Aussage[] = [
   ['Rippen schneidet man in Längsrichtung und schraffiert sie.', false, 'Rippen werden in der Regel in Längsrichtung nicht geschnitten.'],
   ['Eine unterbrochen gezeichnete Welle bemasst man mit der gezeichneten Länge.', false, 'Die Masszahl ist immer die wirkliche Länge.'],
   ['Bei einem halb gezeichneten symmetrischen Teil stehen je zwei kurze Striche an den Enden der Mittellinie.', true, 'Sie sind schmal, parallel und stehen rechtwinklig zur Mittellinie.'],
-  ['Eine Teilansicht verbindet man mit einer breiten Volllinie mit der Hauptansicht.', false, 'Man nimmt eine schmale Strich-Punktlinie. Die Teilansicht selbst hat breite Volllinien.'],
+  ['Eine Teilansicht verbindet man mit einer breiten Volllinie mit der Hauptansicht.', false, 'Man nimmt eine schmale Strichpunktlinie. Die Teilansicht selbst hat breite Volllinien.'],
 ];
 /** Breite und Restmass r + k müssen verschieden sein (nicht k = 0,6 · r). */
 const FLAECHEN: Flaeche[] = [{ r: 25, k: 20 }, { r: 20, k: 16 }, { r: 15, k: 12 }, { r: 17, k: 8 }, { r: 10, k: 8 }, { r: 30, k: 24 }];
@@ -145,7 +145,7 @@ export const KLAUSUR: Task[] = [
       return [...ab, wahl('c) Wofür nimmt man diese Linie nicht?', p.r[2], 'Mittellinie einer Bohrung', [['Rohkontur eines Gussteils', 'Doch: Das ist ein ursprünglicher Umriss.'], ['Zwischenstellung eines Roboters', 'Doch: Das ist eine Stellung von einem beweglichen Teil.'], ['Bohrung vor der Schnittebene', 'Doch: Teile vor der Schnittebene zeichnet man so.']])];
     },
     tipps: () => ['Kann sich das Teil bewegen?', 'Wie sah das Blech vor der Bearbeitung aus?', 'Mittellinien haben nur einen Punkt zwischen den Strichen.'],
-    loesung: (p) => { const T = ['Endstellung der Kolbenstange (bewegliches Teil).', 'Umriss vom Blech vor dem Biegen (gestreckte Länge).']; return [`a) ${T[p.nr.indexOf(1)]}`, `b) ${T[p.nr.indexOf(2)]}`, 'c) Mittellinien sind schmale Strich-Punktlinien, mit nur einem Punkt.']; },
+    loesung: (p) => { const T = ['Endstellung der Kolbenstange (bewegliches Teil).', 'Umriss vom Blech vor dem Biegen (gestreckte Länge).']; return [`a) ${T[p.nr.indexOf(1)]}`, `b) ${T[p.nr.indexOf(2)]}`, 'c) Mittellinien sind schmale Strichpunktlinien, mit nur einem Punkt.']; },
   }),
   task({
     id: 'ank7', karte: 'klausur', stufe: 3, familie: 'rechnen', src: `${SRC} Kap. 2 und 4 (S. 44, 63)`,

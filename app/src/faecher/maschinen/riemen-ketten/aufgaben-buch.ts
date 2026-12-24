@@ -177,7 +177,7 @@ const LISTE: Task[] = [
         `a) ${eq(`sin β = (${p.d2} − ${p.d1}) : (2 · ${p.a}) = ${fmt(q, 4)}`)} → β = ${fmt((b * 180) / Math.PI, 2)}° = ${fmt(b, 4)} rad`,
         eq(`${l('L')} = 2 · ${p.a} · cos β + π · ${p.d1 + p.d2} : 2 + ${fmt(b, 4)} · ${p.d2 - p.d1} = ${l(fmt(L, 0) + ' mm')}`),
         `Kontrolle mit der Näherung ${eq('L ≈ 2 · a + π · (d_1 + d_2) : 2 + (d_2 − d_1)² : (4 · a)')} = ${fmt(riemenlaengeNah(p.d1, p.d2, p.a), 0)} mm.`,
-        `b) ${eq(`ΔL = ${p.LR} − ${fmt(L, 0)} = ${fmt(p.LR - L, 0)} mm`)} → ${eq(`Δa ≈ ΔL : 2 = ${fmt((p.LR - L) / 2, 0)} mm`)} (genau: ${fmt(da, 1)} mm)`,
+        `b) ${eq(`ΔL = ${p.LR} − ${fmt(L, 0)} = ${fmt(p.LR - Math.round(L), 0)} mm`)} → ${eq(`Δa ≈ ΔL : 2 = ${fmt((p.LR - Math.round(L)) / 2, 1)} mm`)} (genau: ${fmt(da, 1)} mm)`,
         'c) Der Motor wird weggeschoben, bis der Riemen gespannt ist. So spannt man Riemen bei veränderbarem Wellenabstand (FK S. 472).',
       ];
     },
