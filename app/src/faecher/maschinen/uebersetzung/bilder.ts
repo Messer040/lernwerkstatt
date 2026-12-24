@@ -91,7 +91,8 @@ export function reihe(o: Reihe) {
   mitten.forEach((g, i) => {
     const t = o.oben?.[i] ?? `z_${i + 1} = ${o.zs[i]}`;
     const [x, anker] = lage[i], w = breite(t), ra = g.r + k;
-    const yO = Math.min(g.cy - ra - 16, g.cy - Math.max(g.r * 0.62, 20) - 12);
+    // Text beginnt links der Mitte: der Index steht dann genau über der Mittellinie, darum etwas höher
+    const yO = Math.min(g.cy - ra - 16, g.cy - Math.max(g.r * 0.62, 20) - 12) - (anker === 'start' ? 6 : 0);
     let best = { x, y: yO, c: Infinity };
     for (const [y0, weg] of [[yO, -1], [g.cy + ra + 27, 1]])
       for (let dx = -60; dx <= 60; dx += 4)
@@ -99,7 +100,14 @@ export function reihe(o: Reihe) {
           const c = Math.abs(dx) + 1.2 * dy + (weg > 0 ? 45 : 0), q = kasten(x + dx, y0 + weg * dy, w, anker);
           if (c < best.c && q.x0 >= 4 && q.x1 <= 636 && !deckt(q) && !aufRad(q)) best = { x: x + dx, y: y0 + weg * dy, c };
         }
-    merke(kasten(best.x, best.y, w, anker));
+    const q = kasten(best.x, best.y, w, anker);
+    merke(q);
+    // Weggeschobener Text: Hinweislinie mit Punkt, sonst scheint er zum Nachbarrad zu gehören
+    const xh = g.cx + 7;
+    if (best.y < yO - 8 && q.x0 < xh && q.x1 > xh) {
+      line(s, xh, q.y1 + 2, xh, g.cy - g.r * 0.75, { stroke: C.INK, 'stroke-width': 1.2 });
+      s.append(el('circle', { cx: xh, cy: g.cy - g.r * 0.75, r: 2.6, fill: C.INK }));
+    }
     txt(s, best.x, best.y, t, { 'text-anchor': anker, 'font-size': 16 });
   });
   // Die Räder wandern je nach Zähnezahl nach oben oder unten: alles senkrecht ins Blatt schieben (Rand 6)
