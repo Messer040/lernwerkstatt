@@ -44,7 +44,7 @@ const W51: Task = task<{ d1: number }>({
     const z = feder(p.d1);
     return [
       `Formel ohne Zahlen: Welle ${eq(`${l('d_1')} − ${l('t_1')}`)}, Nabe ${eq(`${l('d_1')} + ${l('t_2')}`)}, Spiel ${eq(`${l('t_1')} + ${l('t_2')} − ${l('h')}`)}`,
-      `a) und b) Zeile ${zeile(p.d1)}: <b>b = ${z.b} mm</b>, h = ${z.h} mm, <b>t_1 = ${fmt(z.t1)} mm</b>, t_2 = ${fmt(z.t2)} mm`,
+      `a) und b) Spalte ${zeile(p.d1)}: <b>b = ${z.b} mm</b>, h = ${z.h} mm, <b>t_1 = ${fmt(z.t1)} mm</b>, t_2 = ${fmt(z.t2)} mm`,
       `c) ${eq(`${p.d1} mm − ${fmt(z.t1)} mm = <b>${fmt(p.d1 - z.t1, 1)} mm</b>`)}`,
       `d) ${eq(`${p.d1} mm + ${fmt(z.t2)} mm = <b>${fmt(p.d1 + z.t2, 1)} mm</b>`)}`,
       `e) ${eq(`${fmt(z.t1)} mm + ${fmt(z.t2)} mm − ${z.h} mm = <b>${fmt(z.t1 + z.t2 - z.h, 1)} mm</b>`)}. Die Passfeder trägt nur an den Seiten, nie am Rücken.`,
@@ -150,17 +150,17 @@ const W53: Task = task<P53>({
     const w = g53(p);
     return [
       `Formel ohne Zahlen: ${eq(`${f('F')} = ${m('M')} : ${l('r')}`)}, ${eq(`S = ${f('F')} : τ_aB`)}, ${eq(`${l('d')} = √(4 · S : π)`)}`,
-      `a) ${eq(`${f('F')} = ${fmt(w.M * 1000)} N·mm : ${p.r} mm = ${f(`<b>${fmt(w.F, 0)} N</b>`)}`)}`,
+      `a) ${eq(`${f('F')} = ${fmt(w.M * 1000)} N·mm : ${p.r} mm = ${f(`<b>${fmt(w.F, 1)} N</b>`)}`)}`,
       'b) Es gibt eine Trennfuge, also <b>1 Querschnitt</b> (einschnittig).',
-      `c) ${eq(`τ_aB = 0,8 · ${p.Rm} = ${fmt(w.tB)} N/mm²`)}, ${eq(`S = ${fmt(w.F, 0)} N : ${fmt(w.tB)} N/mm² = ${fmt(w.S, 1)} mm²`)}, ${eq(`${l('d')} = √(4 · ${fmt(w.S, 1)} : π) = <b>${fmt(w.dr, 2)} mm</b>`)}`,
+      `c) ${eq(`τ_aB = 0,8 · ${p.Rm} = ${fmt(w.tB)} N/mm²`)}, ${eq(`S = ${fmt(w.F, 1)} N : ${fmt(w.tB)} N/mm² = ${fmt(w.S, 3)} mm²`)}, ${eq(`${l('d')} = √(4 · ${fmt(w.S, 3)} : π) ≈ <b>${fmt(w.dr, 2)} mm</b>`)}`,
       `d) Abrunden: <b>⌀${p.d} mm</b>. Ein dickerer Stift würde zu spät brechen.`,
-      `e) ${eq(`${m('M')} = τ_aB · π · ${l('d')}² : 4 · ${l('r')} = ${fmt(w.tB)} · ${fmt(kreis(p.d), 1)} · ${p.r} N·mm = ${m(`<b>${fmt(w.Mbr, 0)} N·m</b>`)}`)}`,
+      `e) ${eq(`${m('M')} = τ_aB · π · ${l('d')}² : 4 · ${l('r')} = ${fmt(w.tB)} · ${fmt(kreis(p.d), 4)} · ${p.r} N·mm ≈ ${m(`<b>${fmt(w.Mbr, 0)} N·m</b>`)}`)}`,
       'Sonst rundet man bei Stiften auf. Bei einer Sollbruchstelle rundet man ab.',
     ];
   },
   loesungsbild: (p) => {
     const w = g53(p);
-    return A.abscherstift({ r: `${p.r}`, F: `F = ${fmt(w.F, 0)} N`, d: `⌀${p.d}, einmal`, unten: 'Ein Stift, eine Trennfuge: einschnittig' });
+    return A.abscherstift({ r: `${p.r}`, F: `F = ${fmt(w.F, 1)} N`, d: `⌀${p.d}, einmal`, unten: 'Ein Stift, eine Trennfuge: einschnittig' });
   },
 });
 

@@ -1,12 +1,15 @@
 // Eigene Bild-Erklärungen im Prüfungsstil (docs/BILD_ERKLAERUNG.md): genug Schritte, Bild baut sich auf,
 // jedes Zahlenresultat kommt in den Schritten vor, keine kaputten Zahlen.
 // Nur ein Kapitel prüfen: KAP=dreh npx vitest run tests/erklaerung-eigen.test.ts
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { FAECHER } from '../src/faecher';
 import { SCHRITTE } from '../src/faecher/schritte';
 import { ohneHtml } from '../src/core/formel';
 import { parseZahl } from '../src/core/zahl';
 import type { Ask } from '../src/core/types';
+
+// Pause, damit Node die gezeichneten Bilder freigibt (Grund: siehe erklaerung.test.ts).
+afterEach(() => new Promise<void>((fertig) => setTimeout(fertig, 0)));
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const nur = ((globalThis as any).process?.env.KAP as string | undefined)?.split(',');
