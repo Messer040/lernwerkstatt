@@ -58,7 +58,7 @@ export const ABWECHSLUNG_SCHRITTE: SchrittMap = {
 
   la96: (p: { d: number; P: number; n: number; soll: number }) => {
     const c = TB_C[p.d], L = c.map((x) => L10h(x, p.P, p.n)), nm = [0, 2, 3].map((q) => `6${q}${String(p.d / 5).padStart(2, '0')}`), w = L.findIndex((x) => x >= p.soll), P = fmt(p.P, 1);
-    const q3 = (i: number) => { const q = (c[i] / p.P) ** 3; return fmt(q, q < 10 ? 3 : q < 100 ? 2 : 1); };
+    const q3 = (i: number) => { const q = (c[i] / p.P) ** 3; return fmt(q, 3); };
     const tab = (g: number[] = []): Bild => tafel([['Lager', 'D in mm', 'B in mm', 'C in kN'], ...nm.map((t, i) => [t, String(TB_DB[p.d][i][0]), String(TB_DB[p.d][i][1]), fmt(c[i], 1)])], [140, 140, 140, 140], g);
     const rech = (i: number) => mitZeilen(tab([i + 1]), [`(${fmt(c[i], 1)} : ${P})³ ${ge((c[i] / p.P) ** 3, 3)} ${q3(i)}`, `L_10h = ${q3(i)} · 10⁶ : ${fmt(60 * p.n)}`, `L_10h ≈ ${fmt(L[i], 0)} h`], res);
     return E([

@@ -97,7 +97,7 @@ export const ABWECHSLUNG_SCHRITTE: SchrittMap = {
       [`c) Trocken: ${eq(`F = 0,20 · ${n} ≈ ${f(`${fmt(N * 0.2, 1)} N`)}`)}. So stark musst du schieben, bis er sich löst.`, mitZeilen(tisch({ F: 'F', R: true, art: 'trocken' }), [`F = 0,20 · ${fmt(N, 1)} ≈ ${fmt(N * 0.2, 1)} N`], res)],
       [`d) Geschmiert: ${eq(`F = 0,10 · ${n} ≈ ${f(`${fmt(N * 0.1, 1)} N`)}`)}. Die Zahl μ₀ ist halb so gross, also auch die Kraft.`, mitZeilen(tisch({ F: 'F', R: true, art: 'geschmiert' }), [`F = 0,10 · ${fmt(N, 1)} ≈ ${fmt(N * 0.1, 1)} N`], res)],
       [`e) Jetzt rollt es, statt zu gleiten. Wälzkörper / Stahl: 0,003 … 0,001. Der grösste Wert ist die sichere Seite: ${eq(`F = 0,003 · ${n} ≈ ${f(`${fmt(N * 0.003, 2)} N`)}`)}.`, mitZeilen(kontakt('rollen'), [`F = 0,003 · ${fmt(N, 1)} ≈ ${fmt(N * 0.003, 2)} N`], res)],
-      [`Kontrolle: 0,20 ist etwa 67-mal so gross wie 0,003. Die Kräfte müssen im gleichen Verhältnis stehen: ${eq(`${fmt(n1 * 0.2, 1)} N : ${fmt(N * 0.003, 2)} N ≈ ${fmt((N * 0.2) / (N * 0.003), 0)}`)}.`, () => A.kraftSaeulen(['trocken', 'geschmiert', 'Wälzführung'], [0.2, 0.1, 0.003].map((x) => x * N), [0.2, 0.1, 0.003].map((x) => `${fmt(x * N, x < 0.01 ? 1 : 0)} N`))],
+      [`Kontrolle: 0,20 ist etwa 67-mal so gross wie 0,003. Die Kräfte müssen im gleichen Verhältnis stehen: ${eq(`${fmt(n1 * 0.2, 1)} N : ${fmt(N * 0.003, 2)} N ≈ ${fmt((N * 0.2) / (N * 0.003), 0)}`)}.`, () => A.kraftSaeulen(['trocken', 'geschmiert', 'Wälzführung'], [0.2, 0.1, 0.003].map((x) => x * N), [0.2, 0.1, 0.003].map((x) => `${fmt(x * N, x < 0.01 ? 2 : 1)} N`))],
     ]);
   },
 
@@ -126,7 +126,7 @@ export const ABWECHSLUNG_SCHRITTE: SchrittMap = {
       [`Links und rechts fällt je ein x weg: ${eq(`${p.b} mm − 2 · ${xs} mm ≈ ${l(`${us} mm`)}`)}.`, mitZeilen(S(us), [`b_unten = ${p.b} − 2 · ${xs} ≈ ${us} mm`], res)],
       [`b) Das Gewicht drückt senkrecht nach unten. Es liegt dort auf, wo der Schlitten von oben ansteht: ${R('fu37', p, 1)}. Die schrägen Flächen zeigen nach unten, dort liegt nichts auf.`, kante(S(us), [170, 130, 470, 130])],
       [`c) Hebst du den Schlitten an, stösst er unter dem Überhang an: ${R('fu37', p, 2)} halten ihn. Von den waagrechten Flächen könnte man ihn einfach abheben.`, kante(S(us), [170, 130, 170 + EE, 230], [470, 130, 470 - EE, 230])],
-      [`d) 1 : 100 heisst: Auf 100 mm Länge wird die Leiste 1 mm dicker. Für 1 mm Spiel brauchst du 100 mm Weg. Für ${fmt(p.s, 2)} mm sind es ${eq(`${fmt(p.s, 2)} mm · 100 = ${l(`${fmt(p.s * 100, 0)} mm`)}`)}.`, mitZeilen(keil('Weg', `Leiste an jeder Stelle um ${fmt(p.s, 2)} mm höher`), [`Weg = ${fmt(p.s, 2)} · 100 = ${fmt(p.s * 100, 0)} mm`], res)],
+      [`d) 1 : 100 heisst: Auf 100 mm Länge wird die Leiste 1 mm dicker. Für 1 mm Spiel brauchst du 100 mm Weg. Für ${fmt(p.s, 2)} mm sind es ${eq(`${fmt(p.s, 2)} mm · 100 = ${l(`${fmt(p.s * 100, 0)} mm`)}`)}.`, mitZeilen(keil('Weg', `gestrichelt: neue Lage, überall ${fmt(p.s, 2)} mm höher`), [`Weg = ${fmt(p.s, 2)} · 100 = ${fmt(p.s * 100, 0)} mm`], res)],
       [`Kontrolle: Rechne zurück. Seitlich fehlen ${eq(`(${p.b} − ${us}) mm : 2 ≈ ${fmt((p.b - parseZahl(us)) / 2, 2)} mm`)}. ${eq(`${p.h} : ${fmt((p.b - parseZahl(us)) / 2, 2)} ≈ ${fmt((p.h / (p.b - parseZahl(us))) * 2, 2)}`)}, und tan 60° ist 1,73. Bei d): ${eq(`${fmt(p.s * 100, 0)} mm : 100 = ${fmt(p.s, 2)} mm`)}.`, S(us)],
     ], { falle: 'Den Winkel an der falschen Seite ansetzen. 60° liegt an der Grundfläche, also Höhe durch tan 60°.' });
   },

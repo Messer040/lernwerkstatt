@@ -1,7 +1,7 @@
 // Bild-Erklärung «Abwechslung» (u55–u59): Schema aus dem Text, Prüfstand, Bohrspindel, Zeigerwerk, Handwinde.
 import type { SchrittMap } from '../../../core/erklaerung';
 import { C, blatt, el, geschw, gross, kraft, line, massH, massV, mittellinie, txt } from '../../../core/draw/svg';
-import { E, gegGes, mitZeilen, type Bild } from '../../../core/schritte';
+import { E, gegGes, mitZeilen, tausche, type Bild } from '../../../core/schritte';
 import { eq, f, l, m, v } from '../../../core/text';
 import { fmt, parseZahl } from '../../../core/zahl';
 import { tafel } from '../getriebearten/erklaerung-bilder';
@@ -148,14 +148,14 @@ export const ABWECHSLUNG_SCHRITTE: SchrittMap = {
   },
 
   u58: (p: { z: [number, number, number, number] }) => {
-    const { z } = p, i1 = z[1] / z[0], i2 = 12 / i1, { k, y1, y2 } = zw(z), S: Bild = () => A.zeigerwerk(z), h = (n: number) => (n / 2 + 1) * k + 6;
+    const { z } = p, i1 = z[1] / z[0], i2 = 12 / i1, { k, y1, y2 } = zw(z), S: Bild = () => A.zeigerwerk(z), SF = tausche(S, [`z_4 = ${z[3]}`, 'z_4 = ?']), h = (n: number) => (n / 2 + 1) * k + 6;
     const p1: [number, number, number, number] = [174, y1 - h(z[0]), 32, y2 + h(z[1]) - y1 + h(z[0])], p2: [number, number, number, number] = [304, y1 - h(z[3]), 32, y2 + h(z[2]) - y1 + h(z[3])];
     return E([
       [gegGes(`${eq(`z_1 = ${z[0]}`)}, ${eq(`z_2 = ${z[1]}`)}, ${eq(`z_3 = ${z[2]}`)}, alle Räder mit gleichem Modul`, 'a) i vom Minuten- zum Stundenzeiger, b) i_2, c) Zähne am Stundenrad, d) Drehsinn'), uhr(0, ['12:00 Uhr', 'Minutenzeiger', 'Stundenzeiger'])],
       ['Schau auf eine Uhr. In einer Stunde macht der Minutenzeiger eine ganze Runde. Der Stundenzeiger rückt nur um eine Zahl weiter.', uhr(1, ['nach 1 Stunde:', '1 Runde', '1/12 Runde'])],
       [`a) Bis der Stundenzeiger ganz herum ist, dauert es 12 Stunden. Der Minutenzeiger macht in dieser Zeit 12 Runden: ${eq('i_ges = 12 : 1 = 12')}.`, uhr(12, ['nach 12 Stunden:', '12 Runden', '1 Runde'])],
-      ['Die Skizze von der Seite: Unten liegt die Nebenwelle mit zwei Rädern. Oben steckt das Rohr mit dem Stundenrad drehbar auf der Minutenwelle.', S],
-      [`b) Die erste Stufe kennst du: ${eq(`i_1 = ${z[1]} : ${z[0]} = ${fmt(i1)}`)}. Beide Stufen zusammen geben 12, denn ${eq('i_ges = i_1 · i_2')}. Also ${eq(`i_2 = 12 : ${fmt(i1)} = ${fmt(i2)}`)}.`, mitZeilen(rahmen(S, p1), [`i_1 = ${z[1]} : ${z[0]} = ${fmt(i1)}`, `i_2 = 12 : ${fmt(i1)} = ${fmt(i2)}`], res)],
+      ['Die Skizze von der Seite: Unten liegt die Nebenwelle mit zwei Rädern. Oben steckt das Rohr mit dem Stundenrad drehbar auf der Minutenwelle.', SF],
+      [`b) Die erste Stufe kennst du: ${eq(`i_1 = ${z[1]} : ${z[0]} = ${fmt(i1)}`)}. Beide Stufen zusammen geben 12, denn ${eq('i_ges = i_1 · i_2')}. Also ${eq(`i_2 = 12 : ${fmt(i1)} = ${fmt(i2)}`)}.`, mitZeilen(rahmen(SF, p1), [`i_1 = ${z[1]} : ${z[0]} = ${fmt(i1)}`, `i_2 = 12 : ${fmt(i1)} = ${fmt(i2)}`], res)],
       [`c) Das kleine Rad der Nebenwelle treibt das Stundenrad: ${eq(`z_4 = z_3 · i_2 = ${z[2]} · ${fmt(i2)} = ${z[3]}`)}.`, mitZeilen(rahmen(S, p2), [`z_4 = ${z[2]} · ${fmt(i2)} = ${z[3]}`], res)],
       [`d) Es gibt zwei Eingriffe. Die Nebenwelle dreht rückwärts, das Stundenrad wieder vorwärts. Der Stundenzeiger dreht ${wo('u58', p, 3)} wie der Minutenzeiger.`, rahmen(S, p1, p2)],
       [`Kontrolle: Beide Paare sitzen zwischen denselben zwei Achsen. Die Zähnesummen müssen gleich sein: ${eq(`${z[0]} + ${z[1]} = ${z[0] + z[1]}`)} und ${eq(`${z[2]} + ${z[3]} = ${z[2] + z[3]}`)}.`, balken('Zähnesumme', [['z_1 + z_2', z[0] + z[1], String(z[0] + z[1]), C.L], ['z_3 + z_4', z[2] + z[3], String(z[2] + z[3]), C.V]])],
