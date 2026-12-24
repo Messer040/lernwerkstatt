@@ -8,7 +8,7 @@ const B = 2.2, N = 0.9;
 const L = (s: S, x1: number, y1: number, x2: number, y2: number, w = B, o: Record<string, string | number> = {}) =>
   s.append(el('line', { x1, y1, x2, y2, stroke: C.INK, 'stroke-width': w, ...o }));
 const mitte = (s: S, x1: number, y1: number, x2: number, y2: number) => L(s, x1, y1, x2, y2, 0.8, { 'stroke-dasharray': strichpunkt(Math.hypot(x2 - x1, y2 - y1)) });
-const blau = { fill: C.L, 'font-size': 17, 'text-anchor': 'middle' } as const;
+const blau = { fill: C.L, 'font-size': 18, 'text-anchor': 'middle' } as const;
 const mittig = { 'font-size': 17, 'text-anchor': 'middle' } as const;
 
 function schraffur(s: S, id = 'mw'): string {
@@ -84,7 +84,7 @@ function profilFeld(s: S, x: number, y: number, w: number, hh: number, a: Profil
     const ext = 18;
     L(s, xL, y0 - f.h, xL - ext * Math.tan((f.aR * Math.PI) / 180), y0 - f.h - ext, N);
     L(s, xR + tl, y0 - f.h, xR + tl + ext * Math.tan((f.aL * Math.PI) / 180), y0 - f.h - ext, N);
-    txt(s, (xL + xR + tl) / 2, y0 - f.h - ext - 6, WINKEL_TEXT[a], { ...mittig, 'font-size': 18 });
+    txt(s, Math.min((xL + xR + tl) / 2, x + w - 6 - WINKEL_TEXT[a].length * 4.9), y0 - f.h - ext - 6, WINKEL_TEXT[a], { ...mittig, 'font-size': 18 });
   }
   return { y0, f };
 }
@@ -194,7 +194,7 @@ export function bezeichnungen(o: { zeichen?: Mass[]; titel?: string } = {}): S {
   const r0 = (f.p - f.c) / 2; // halbe Lücke oben
   L(s, xg - r0, ya, xg - r0 - ext * Math.tan(Math.PI / 6), ya - ext, N);
   L(s, xg + r0, ya, xg + r0 + ext * Math.tan(Math.PI / 6), ya - ext, N);
-  txt(s, xg, ya - ext - 6, lab('winkel'), { ...mittig, 'font-size': 17 });
+  txt(s, xg, ya - ext - 6, lab('winkel'), { ...mittig, 'font-size': 18 });
   txt(s, 250, yAchse + 23, 'Schraube (Aussengewinde), Schnitt bis zur Achse', { ...mittig, 'font-size': 18, fill: C.GRAU });
   return s;
 }
@@ -213,7 +213,7 @@ export function gaenge(n: number, o: { P?: string; Ph?: string; titel?: string }
   for (let k = 0; zahnMitte(k) < x1 - 10; k++) {
     const g = k % n;
     s.append(el('circle', { cx: zahnMitte(k), cy: y0 - f.h / 2, r: 11, fill: grau[g], stroke: C.INK, 'stroke-width': 1 }));
-    txt(s, zahnMitte(k), y0 - f.h / 2 + 6, String(g + 1), { ...mittig, 'font-size': 16, 'font-weight': 700 });
+    txt(s, zahnMitte(k), y0 - f.h / 2 + 6, String(g + 1), { ...mittig, 'font-size': 17.5, 'font-weight': 700 });
   }
   // Teilung P zwischen zwei Nachbarzähnen, Steigung Ph über n Zähne
   const xa = zahnMitte(1), xb = zahnMitte(2), xc = zahnMitte(1 + n);
@@ -223,7 +223,7 @@ export function gaenge(n: number, o: { P?: string; Ph?: string; titel?: string }
   txt(s, (xa + xb) / 2, yt - 38, o.P ?? 'P', blau);
   pfeilMass(s, xa, yt - 70, xc, yt - 70);
   txt(s, (xa + xc) / 2, yt - 78, o.Ph ?? (n === 1 ? 'Steigung = P' : 'Ph'), blau);
-  txt(s, 320, y0 + 80, 'Zahl im Zahn = Nummer des Gewindegangs', { ...mittig, 'font-size': 16, fill: C.GRAU });
+  txt(s, 320, y0 + 80, 'Zahl im Zahn = Nummer des Gewindegangs', { ...mittig, 'font-size': 18, fill: C.GRAU });
   return s;
 }
 
@@ -241,11 +241,11 @@ export function regelFein(o: { regel?: string; fein?: string; titel?: string } =
     L(s, x0 - 10, yd, x0 + 8, yd, N, { 'stroke-dasharray': '4 3' });
     L(s, x0 - 10, y0, x1, y0, 1.2, { stroke: C.L, 'stroke-dasharray': '6 4' });
     txt(s, 70, yd + 8, name, { ...mittig, 'font-weight': 700 });
-    txt(s, 70, y0 + 24, 'Kern', { ...blau, 'font-size': 16 });
+    txt(s, 70, y0 + 24, 'Kern', { ...blau, 'font-size': 18 });
   };
   feld(30, 'M', o.regel ?? 'M10');
   feld(170, 'MF', o.fein ?? 'M10×1,25');
-  txt(s, 370, 292, 'gleicher Nenndurchmesser, Aussenkante oben gleich hoch', { ...mittig, 'font-size': 16, fill: C.GRAU });
+  txt(s, 370, 292, 'gleicher Nenndurchmesser, Aussenkante oben gleich hoch', { ...mittig, 'font-size': 18, fill: C.GRAU });
   return s;
 }
 

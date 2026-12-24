@@ -33,7 +33,7 @@ export function marke(s: S, x: number, y: number, n: string | number) {
 // ---------------------------------------------------------------- Werkstückkanten
 /**
  * Bauteil mit Kantenangabe. aussen: Block, Pfeil auf die obere rechte Aussenkante.
- * innen: Absatz, Pfeil in die Innenkante. Optional zweite Angabe (z. B. für Aufgaben mit zwei Kanten).
+ * innen: Absatz an einem Block (prismatisch, darum ohne Mittellinie), Pfeil in die Innenkante. Optional zweite Angabe (z. B. für Aufgaben mit zwei Kanten).
  */
 export function kanteBild(kante: 'aussen' | 'innen', opt: KantenOpt, titel = 'Kantenangabe'): S {
   const s = blatt(250, titel);
@@ -43,7 +43,6 @@ export function kanteBild(kante: 'aussen' | 'innen', opt: KantenOpt, titel = 'Ka
     kantenSymbol(s, 380, 110, { lang: 48, ...opt });
   } else {
     pfad(s, 'M140,90 L290,90 L290,160 L460,160 L460,210 L140,210 Z');
-    mittellinie(s, 120, 185, 480, 185);
     kantenSymbol(s, 290, 160, { lang: 52, ...opt });
   }
   return gross(s, 21);
@@ -138,7 +137,10 @@ export function zbSchnittBild(form: 'A' | 'B' | 'R', z: Zb, o: { mitWerten?: boo
   const tl = form === 'B' ? 't₂' : 't₁';
   massH(s, g.xT, xf, ya + R + 30, `${tl}${o.mitWerten ? ' = ' + v(zm.t) : ''}`, ya + g.r1, ya + R);
   // d₁ als Masslinie in der Bohrung (wie NA Fig. 224/1)
-  massV(s, ya - g.r1, ya + g.r1, (g.xT + g.xKegel) / 2, `⌀d₁${o.mitWerten ? ' = ' + v(z.d1) : ''}`, (g.xT + g.xKegel) / 2);
+  // Zahl links der Masslinie: bei kurzer Bohrung die Masslinie nach rechts schieben. Mittellinie hinter der Zahl unterbrochen
+  const xd = Math.max((g.xT + g.xKegel) / 2, Math.min(g.xT + 30, g.xKegel - 5));
+  massV(s, ya - g.r1, ya + g.r1, xd, `⌀d₁${o.mitWerten ? ' = ' + v(z.d1) : ''}`, xd);
+  for (const [a, w] of Object.entries({ 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'stroke-linejoin': 'round' })) s.lastElementChild!.setAttribute(a, String(w));
   if (o.zeigeForm) txt(s, 130, 290, form === 'A' ? 'Form A' : form === 'B' ? 'Form B' : 'Form R', { 'font-size': WS, fill: C.INK, 'font-weight': 600 });
   return gross(s, 21);
 }
@@ -232,7 +234,7 @@ export function butzenBild(text: string, o: { gezeichnet?: boolean } = {}): S {
   const xf = 330, ya = 105;
   pfad(s, `M150,55 L${xf},55 L${xf},155 L150,155`);
   pfad(s, `M150,55 C140,80 160,95 150,105 S158,135 150,155`, { 'stroke-width': LB.schmal });
-  mittellinie(s, 130, ya, xf + 30, ya);
+  mittellinie(s, 130, ya, xf + (o.gezeichnet ? 30 : 12), ya);
   if (o.gezeichnet) {
     s.append(el('rect', { x: xf, y: ya - 7, width: 8, height: 14, fill: 'none', stroke: C.INK, 'stroke-width': B }));
     hinweis(s, xf + 8, ya - 4, xf + 50, ya - 50, 'Butzen', { farbe: C.INK });

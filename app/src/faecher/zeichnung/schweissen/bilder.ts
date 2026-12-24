@@ -295,8 +295,9 @@ export function kehlnaht(o: { a?: string; z?: string; zeige?: 'a' | 'z' | 'beide
     txt(s, mx + 20, my - 4, `a = ${o.a ?? 'a'}`, { 'font-size': 20, fill: C.L, 'font-weight': 700 });
     s.append(el('path', { d: `M${xs + 12},${yb} V${yb - 12} H${xs}`, fill: 'none', stroke: '#fff', 'stroke-width': 1.4 }));
   }
-  notiz(s, 400, 120, 'Nahtoberfläche', { 'text-anchor': 'middle' });
-  s.append(el('line', { x1: 370, y1: 128, x2: xs + Z * 0.62, y2: yb - Z * 0.38 + 2, stroke: C.GRAU, 'stroke-width': 1 }));
+  // Hinweislinie oberhalb von a auf die Nahtoberfläche, damit sie nicht durch «a = …» läuft
+  notiz(s, 340, 96, 'Nahtoberfläche', {});
+  s.append(el('line', { x1: 334, y1: 94, x2: xs + Z * 0.25, y2: yb - Z * 0.75, stroke: C.GRAU, 'stroke-width': 1 }));
   return s;
 }
 

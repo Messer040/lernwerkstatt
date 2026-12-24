@@ -124,11 +124,10 @@ function mw(s: S, x1: number, x2: number, y: number, t: string, ya?: number, yb?
   txt(s, (x1 + x2) / 2, y - 7, t, { 'text-anchor': 'middle', 'font-size': fs, fill: C.L, 'font-weight': 600 });
 }
 /** Mass senkrecht (Durchmesser), Text gedreht. */
-function ms(s: S, y1: number, y2: number, x: number, t: string) {
+function ms(s: S, y1: number, y2: number, x: number, t: string, my = (y1 + y2) / 2, rand: Record<string, string | number> = {}) {
   s.append(el('line', { x1: x, y1, x2: x, y2, stroke: C.INK, 'stroke-width': 1 }));
   for (const [py, d] of [[y1, 1], [y2, -1]] as const) s.append(el('polygon', { points: `${x},${py} ${x - 3.5},${py + d * 10} ${x + 3.5},${py + d * 10}`, fill: C.INK }));
-  const my = (y1 + y2) / 2;
-  txt(s, x - 8, my, t, { 'text-anchor': 'middle', 'font-size': fs, fill: C.L, 'font-weight': 600, transform: `rotate(-90 ${x - 8} ${my})` });
+  txt(s, x - 8, my, t, { 'text-anchor': 'middle', 'font-size': fs, fill: C.L, 'font-weight': 600, ...rand, transform: `rotate(-90 ${x - 8} ${my})` });
 }
 
 /** Wellenende mit Wälzlager und Sicherungsring (Halbschnitt oben). Masse a, m, d1, d2. Wie Buch S. 126. */
@@ -175,7 +174,7 @@ export function rwdrEinbau(o: { d1?: string; d2?: string; b?: string; tiefe?: st
   poly(s, [[xg + 34, yB + 20], [xg + 12 + bb, yB + 20], [xg + 12 + bb, yW - 20], [xg + bb - 14, yW], [xg + bb - 30, yW], [xg + 34, yW - 26]], '#9aa3ad', 1.5);
   s.append(el('circle', { cx: xg + bb - 8, cy: yW - 30, r: 7, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
   if (o.tiefe) mw(s, xg, xg + bb + 26, 26, o.tiefe, 38, yB - 38);
-  if (o.d2) ms(s, yB, cy + 10, 200, o.d2);
+  if (o.d2) ms(s, yB, cy + 10, 200, o.d2, (yB + yW) / 2); // Zahl über der Welle, nicht auf ihrer Kante
   if (o.d1) ms(s, yW, cy + 10, 150, o.d1);
   txt(s, 552, yB + 20, 'Gehäuse', { 'text-anchor': 'end', 'font-size': 17, fill: C.GRAU });
   txt(s, 590, yW + 28, 'Welle', { 'text-anchor': 'end', 'font-size': 17, fill: C.GRAU });
@@ -192,7 +191,7 @@ export function oringNut(o: { h?: string; b?: string; d2?: string; verpresst?: b
   poly(s, [[80, yF], [xN, yF], [xN, yF + h], [xN + b, yF + h], [xN + b, yF], [560, yF], [560, 260], [80, 260]], g2);
   if (o.verpresst) s.append(el('ellipse', { cx: xN + b / 2, cy: yF + h / 2, rx: r + 6, ry: h / 2, fill: '#e8684f', stroke: C.INK, 'stroke-width': 1.5 }));
   else s.append(el('circle', { cx: xN + b / 2, cy: yF + h - r, r, fill: '#e8684f', stroke: C.INK, 'stroke-width': 1.5 }));
-  if (o.h) ms(s, yF, yF + h, xN + b + 40, o.h);
+  if (o.h) ms(s, yF, yF + h, xN + b + 40, o.h, yF + h / 2, { 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'stroke-linejoin': 'round' });
   if (o.b) mw(s, xN, xN + b, 290 - 4, o.b, yF + h + 2, yF + h + 2);
   if (o.d2) txt(s, xN + b / 2, yF - 50, o.d2, { 'text-anchor': 'middle', 'font-size': fs, fill: C.L, 'font-weight': 600 });
   txt(s, 100, 80, 'Deckel', { 'font-size': 17, fill: C.GRAU });

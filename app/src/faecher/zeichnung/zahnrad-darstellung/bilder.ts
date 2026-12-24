@@ -400,17 +400,19 @@ export function qualitaet(art: 'anwendung' | 'herstellung', o: { hervor?: string
   const X = 20, W = 600, cw = W / 12, Y = 50, H = 42;
   txt(s, X, 30, 'Verzahnungsqualität', { 'font-size': 18, 'font-weight': 700 });
   for (let q = 1; q <= 12; q++) {
-    rect(s, X + (q - 1) * cw, Y, cw, 30, '#f0f2f5', 1);
+    rect(s, X + (q - 1) * cw, Y, cw, 30, q === o.markiere ? '#ffe2cc' : '#f0f2f5', 1);
     txt(s, X + (q - 0.5) * cw, Y + 22, String(q), { 'font-size': 18, 'text-anchor': 'middle' });
   }
+  const worte: SVGTextElement[] = [];
   rows.forEach(([n, a, b], i) => {
     const y = Y + 36 + i * H, hv = o.hervor === n;
     rect(s, X + (a - 1) * cw, y, (b - a + 1) * cw, H - 6, hv ? '#ffe2cc' : '#e8eef6', hv ? 2 : 1.2);
-    txt(s, X + (a - 1) * cw + 8, y + 25, n, { 'font-size': 18, 'font-weight': hv ? 700 : 400 });
+    worte.push(txt(s, X + (a - 1) * cw + 8, y + 25, n, { 'font-size': 18, 'font-weight': hv ? 700 : 400, 'paint-order': 'stroke', stroke: hv ? '#ffe2cc' : '#e8eef6', 'stroke-width': 6, 'stroke-linejoin': 'round' }));
   });
   if (o.markiere) {
     const x = X + (o.markiere - 0.5) * cw;
-    L(s, x, Y - 4, x, Y + 36 + rows.length * H, 2.4, '6 4', C.V);
+    L(s, x, Y + 30, x, Y + 36 + rows.length * H, 2.4, '6 4', C.V);
+    worte.forEach((t) => s.append(t)); // Wörter über der Linie, Linie dahinter unterbrochen
   }
   return s;
 }

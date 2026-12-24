@@ -225,7 +225,7 @@ export function verfahrenNA(marke?: number): S {
   ln(s, x0 + 10 * w, y0, x0 + 10 * w, y0 + 8 * h, 1, { stroke: '#c9ced6' });
   VERFAHREN_NA.forEach((v, i) => {
     const y = y0 + i * h;
-    ln(s, 10, y, x0 + 10 * w, y, i === 4 ? 2.4 : 1, { stroke: i === 4 ? C.INK : '#c9ced6' });
+    ln(s, i % 4 ? 30 : 10, y, x0 + 10 * w, y, i === 4 ? 2.4 : 1, { stroke: i === 4 ? C.INK : '#c9ced6' });
     txt(s, 32, y + 25, v.n, { 'font-size': 18 });
     s.append(el('rect', { x: X(v.bis) + w, y: y + 9, width: X(v.fein) - X(v.bis), height: 18, fill: '#a9c8ea' }));
     s.append(el('rect', { x: X(v.von), y: y + 9, width: X(v.bis) + w - X(v.von), height: 18, fill: C.L }));

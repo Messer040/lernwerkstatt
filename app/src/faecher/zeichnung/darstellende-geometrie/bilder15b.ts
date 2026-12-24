@@ -113,7 +113,7 @@ export function kegelschnitte(cs: Schnitt[], basis: number, o: { loes?: boolean 
     } else {
       const [ex, ey] = P(a.u, 0);
       bogen(s, ex, ey, 24, 0, c.w, false);
-      wort(s, ex + 30, ey - 7, `${c.w}°`, { 'text-anchor': 'start' });
+      wort(s, ex + 30, ey - 7, `${c.w}°`, { 'text-anchor': 'start', 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'stroke-linejoin': 'round' }); // Mittellinie hinter der Zahl unterbrochen
     }
     if (o.loes) {
       const L = b.t, yu = yB + 196, y0 = yu - (166 - L) / 2;

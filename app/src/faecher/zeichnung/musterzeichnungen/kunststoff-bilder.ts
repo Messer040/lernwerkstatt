@@ -301,10 +301,10 @@ export function angaben(o: { tg: number; hervor?: 'tol' | 'liste' | 'stoff' | 'r
   }
   const y2 = y + 68, G = { fill: C.GRAU };
   R(20, y2, 600, 136, K); breit(s, 380, y2, 380, y2 + 136); breit(s, 20, y2 + 62, 620, y2 + 62); breit(s, 510, y2, 510, y2 + 62);
-  T(28, y2 + 20, 'Werkstoff / Werkstoff-Nr.', 17, G); T(28, y2 + 48, 'PA66-GF30', 20);
-  T(388, y2 + 20, 'Format', 17, G); T(388, y2 + 48, 'A3', 20); T(518, y2 + 20, 'Massstab', 17, G); T(518, y2 + 48, '2:1', 20);
-  T(28, y2 + 84, 'Titel, Zusätzlicher Titel', 17, G); T(28, y2 + 116, 'Rohrhalter komplett', 23);
-  T(388, y2 + 84, 'Sachnummer', 17, G); T(388, y2 + 116, '30-215-001', 23);
+  T(28, y2 + 20, 'Werkstoff / Werkstoff-Nr.', 18, G); T(28, y2 + 48, 'PA66-GF30', 20);
+  T(388, y2 + 20, 'Format', 18, G); T(388, y2 + 48, 'A3', 20); T(518, y2 + 20, 'Massstab', 18, G); T(518, y2 + 48, '2:1', 20);
+  T(28, y2 + 84, 'Titel, Zusätzlicher Titel', 18, G); T(28, y2 + 116, 'Rohrhalter komplett', 23);
+  T(388, y2 + 84, 'Sachnummer', 18, G); T(388, y2 + 116, '30-215-001', 23);
   const HV = { tol: [12, 40, 400, 28], liste: [14, y - 4, 612, 42], stoff: [22, y2 + 3, 354, 56], ra: [480, 14, 140, 72] } as const;
   if (o.hervor) { const [x, yy, w, h] = HV[o.hervor]; s.append(el('rect', { x, y: yy, width: w, height: h, rx: 6, fill: 'none', stroke: '#e8890c', 'stroke-width': 3 })); }
   return s;

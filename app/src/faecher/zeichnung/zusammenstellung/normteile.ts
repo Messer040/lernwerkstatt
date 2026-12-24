@@ -88,17 +88,17 @@ export function sicherungsring(art: 'welle' | 'bohrung', titel?: string): S {
     s.append(el('circle', { cx, cy, r: 80, fill: '#e8edf3', stroke: C.INK, 'stroke-width': 1.5 }));
     s.append(el('path', { d: `M${cx - 18},${cy + 86} A88,88 0 1 1 ${cx + 18},${cy + 86}`, fill: 'none', stroke: C.INK, 'stroke-width': 12 }));
     [-1, 1].forEach((sg) => s.append(el('circle', { cx: cx + sg * 26, cy: cy + 94, r: 9, fill: '#fff', stroke: C.INK, 'stroke-width': 3 })));
-    txt(s, cx, cy + 36, 'Welle', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
   } else {
     // Bohrung (Gehäuse) mit Ring innen
     s.append(el('circle', { cx, cy, r: 118, fill: '#e8edf3', stroke: C.INK, 'stroke-width': 1.5 }));
     s.append(el('circle', { cx, cy, r: 96, fill: '#fff', stroke: C.INK, 'stroke-width': 1.5 }));
     s.append(el('path', { d: `M${cx - 30},${cy + 82} A88,88 0 1 1 ${cx + 30},${cy + 82}`, fill: 'none', stroke: C.INK, 'stroke-width': 12 }));
     [-1, 1].forEach((sg) => s.append(el('circle', { cx: cx + sg * 32, cy: cy + 66, r: 9, fill: '#fff', stroke: C.INK, 'stroke-width': 3 })));
-    txt(s, cx, cy + 36, 'Bohrung', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU });
     txt(s, cx + 128, cy - 96, 'Gehäuse', { 'font-size': 14, fill: C.GRAU });
   }
   mitte(s, cx - 135, cy, cx + 135, cy); mitte(s, cx, cy - 135, cx, cy + 135);
+  // Wort nach der Mittellinie, mit Rand in der Farbe der Fläche: Linie dahinter unterbrochen
+  txt(s, cx, cy + 36, art === 'welle' ? 'Welle' : 'Bohrung', { 'font-size': 15, 'text-anchor': 'middle', fill: C.GRAU, 'paint-order': 'stroke', stroke: art === 'welle' ? '#e8edf3' : '#fff', 'stroke-width': 6, 'stroke-linejoin': 'round' });
   // Seitenansicht: Dicke s
   s.append(el('rect', { x: 470, y: art === 'welle' ? 62 : 32, width: 12, height: art === 'welle' ? 176 : 236, fill: '#fff', stroke: C.INK, 'stroke-width': 2 }));
   txt(s, 476, 290, 's', { 'font-size': 15, 'text-anchor': 'middle', 'font-style': 'italic', fill: C.L });

@@ -50,17 +50,18 @@ export function punktBild(p: Xyz, o: number[], loes = false): S {
       line(s, ox, oy + sy * i * m, ox + sx * max * m, oy + sy * i * m, f);
     }
   achsen(s, ox, oy, max * m + 22, max * m + 22, max * m + 22, max * m + 22);
-  for (let i = 10; i <= 40; i += 10) {
-    wort(s, ox - i * m, oy + 21, String(i), { 'font-size': 18, fill: C.GRAU }); wort(s, ox + i * m, oy + 21, String(i), { 'font-size': 18, fill: C.GRAU });
-    for (const v of [-1, 1]) txt(s, ox - 7, oy + v * i * m + 6, String(i), { 'font-size': 18, fill: C.GRAU, 'text-anchor': 'end' });
-  }
   wort(s, ox - 190, 24, 'Vorderansicht', { fill: C.GRAU }); wort(s, ox + 150, 24, 'Seitenansicht von links', { fill: C.GRAU }); wort(s, ox - 190, 584, 'Draufsicht', { fill: C.GRAU });
   const V: Pt = [ox - x * m, oy - z * m], D: Pt = [ox - x * m, oy + y * m], SL: Pt = [ox + y * m, oy - z * m];
   if (loes) {
     line(s, ox, oy, ox + max * m, oy + max * m, HILF);
-    wort(s, ox + max * m - 12, oy + max * m - 34, '45°', { fill: C.GRAU });
+    wort(s, ox + max * m - 60, oy + max * m - 2, '45°', { fill: C.GRAU });
     const b = { stroke: C.L, 'stroke-width': 1.6 };
     line(s, ...V, ...D, b); line(s, ...V, ...SL, b); line(s, ...D, ox + y * m, oy + y * m, b); line(s, ox + y * m, oy + y * m, ...SL, b);
+  }
+  // Zahlen der Achsen zuletzt, mit weissem Rand: Raster und Hilfslinien laufen nicht durch die Ziffern
+  const zf = { 'font-size': 18, fill: C.GRAU, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'stroke-linejoin': 'round' };
+  for (let i = 10; i <= 40; i += 10) {
+    for (const v of [-1, 1]) { wort(s, ox + v * i * m, oy + 21, String(i), zf); txt(s, ox - 7, oy + v * i * m + 6, String(i), { ...zf, 'text-anchor': 'end' }); }
   }
   slPunkte(p).forEach(([h, v], i) => {
     const q: Pt = [ox + h * m, oy - v * m], ok = loes && i === 0;

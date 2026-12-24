@@ -243,7 +243,7 @@ export function bolzen() {
   for (const [a, b] of [[x1, x1 + 90], [x2 - 90, x2]]) {
     s.append(el('line', { x1: a, y1: y - r + 6, x2: b, y2: y - r + 6, stroke: C.INK, 'stroke-width': 1 }));
     s.append(el('line', { x1: a, y1: y + r - 6, x2: b, y2: y + r - 6, stroke: C.INK, 'stroke-width': 1 }));
-    txt(s, (a + b) / 2, y - r - 10, 'M12', { 'text-anchor': 'middle', 'font-size': 16 });
+    txt(s, (a + b) / 2, y - r - 10, 'M12', { 'text-anchor': 'middle', 'font-size': 18 });
   }
   s.append(el('line', { x1: x1 - 25, y1: y, x2: x2 + 25, y2: y, stroke: C.GRAU, 'stroke-dasharray': strichpunkt(x2 - x1 + 50) }));
   // Stirnfläche: Hinweislinie mit Pfeil auf die Fläche, Symbol steht auf der Linie
@@ -252,7 +252,7 @@ export function bolzen() {
   s.append(el('line', { x1: x2 + 50, y1: yB, x2: x2 + 120, y2: yB, stroke: C.INK, 'stroke-width': 1.2 }));
   symbol(s, x2 + 68, yB, { art: 'spanend', ra: 'Ra 6,3', k: 4.5, fs: 16, w: 13 });
   // Sammelangabe
-  txt(s, 50, 236, 'Sammelangabe:', { 'font-size': 16, fill: C.GRAU });
+  txt(s, 50, 236, 'Sammelangabe:', { 'font-size': 18, fill: C.GRAU });
   symbol(s, 330, 255, { art: 'spanend', ra: 'Ra 12,5', k: 4.5, fs: 16, w: 14 });
   txt(s, 430, 233, '(', { 'font-size': 32 });
   symbol(s, 462, 255, { art: 'spanend', ra: 'Ra 6,3', k: 4.5, fs: 16, w: 13 });
@@ -268,11 +268,11 @@ export function halter() {
   const poly = (p: number[][]) => s.append(el('polyline', { points: p.map(([a, b]) => `${X(a)},${Y(b)}`).join(' '), fill: '#eef2f7', stroke: C.INK, 'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
   poly([[40, 20], [140, 20], [140, 70], [40, 70], [40, 20]]);
   poly([[40, 35], [22, 35], [22, 55], [40, 55]]);
-  s.append(el('line', { x1: X(12), y1: Y(45), x2: X(150), y2: Y(45), stroke: C.GRAU, 'stroke-dasharray': strichpunkt(X(150) - X(12)) }));
+  s.append(el('line', { x1: X(12), y1: Y(45), x2: X(143.5), y2: Y(45), stroke: C.GRAU, 'stroke-dasharray': strichpunkt(X(143.5) - X(12)) }));
   s.append(el('circle', { cx: X(105), cy: Y(45), r: 6 * k, fill: '#fff', stroke: C.INK, 'stroke-width': 2.6 }));
   s.append(el('line', { x1: X(105), y1: Y(36), x2: X(105), y2: Y(54), stroke: C.GRAU, 'stroke-dasharray': strichpunkt(Math.abs(Y(54) - Y(36))) }));
   massS(s, Y(35), Y(55), X(10), '⌀20 h6', X(22));
-  massW(s, X(40), X(140), Y(84), '100', Y(70));
+  massW(s, X(40), X(140), Y(96), '100', Y(70));
   massS(s, Y(20), Y(70), X(152), '50', X(140));
   const nr = (x: number, y: number, n: number) => {
     s.append(el('circle', { cx: X(x), cy: Y(y), r: 13, fill: '#fff', stroke: C.L, 'stroke-width': 1.6 }));
@@ -282,7 +282,7 @@ export function halter() {
   symbol(s, X(62), Y(45), { ...so, art: 'spanend', ra: 'Ra 3,2' }); nr(52, 52, 2);
   symbol(s, X(105), Y(39), { ...so, art: 'spanend', ra: 'Ra 1,6' }); nr(94, 32, 3);
   symbol(s, X(66), Y(20), { ...so, art: 'spanlos' }); nr(57, 10, 4);
-  symbol(s, X(58), Y(70), { ...so, art: 'spanend', ra: 'Ra 3,2', dreh: 180 }); nr(66, 82, 5);
+  symbol(s, X(72), Y(70), { ...so, art: 'spanend', ra: 'Ra 3,2', dreh: 180 }); nr(82, 80, 5);
   symbol(s, X(92), Y(70), { ...so, art: 'spanend', ra: 'Ra 3,2' }); nr(82, 62, 6);
   txt(s, X(100), Y(112), 'Sammelangabe: Ra 3,2 ( Ra 0,8 )', { 'font-size': 16 });
   nr(92, 109, 7);
@@ -413,7 +413,10 @@ export function zapfenFehler() {
   hinweis(s, 290, y + 40, 256, y + 118, 120);
   sym(s, 140, y + 118, 'Ra 0,8'); nummer(s, 106, y + 100, 2);
   txt(s, 332, y - 88, abstand('Ra 6,3'), { 'font-size': 18 }); nummer(s, 412, y - 95, 3);
-  symbol(s, 500, y + 26, { art: 'spanend', ra: 'Ra 3,2', k: 3.4, fs: 16, w: 16, dreh: -90 }); nummer(s, 428, y + 28, 4);
+  symbol(s, 500, y + 26, { art: 'spanend', ra: 'Ra 3,2', k: 3.4, fs: 16, w: 16, dreh: -90 });
+  // Mittellinie hinter dem Wert unterbrochen
+  for (const [a, w] of Object.entries({ 'paint-order': 'stroke', stroke: FUELL, 'stroke-width': 5, 'stroke-linejoin': 'round' })) s.lastElementChild!.querySelector('text')!.setAttribute(a, String(w));
+  nummer(s, 428, y + 28, 4);
   hinweis(s, 445, y + 54, 475, y + 124, 540);
   sym(s, 496, y + 124, 'Ra 1,6'); nummer(s, 616, y + 94, 5);
   txt(s, 150, 384, 'Beim Schriftfeld:', { 'font-size': 17, fill: C.GRAU });
@@ -494,7 +497,7 @@ export function verfahrenRa(marke?: number) {
   VERFAHREN.forEach((v, i) => {
     const y = y0 + i * h;
     kante(s, 10, y + h, x0 + 11 * dx, y + h, 1, '#c9ced6');
-    txt(s, 14, y + 26, v.n, { 'font-size': 17 });
+    txt(s, 14, y + 26, v.n, { 'font-size': 18 });
     s.append(el('rect', { x: X(v.von), y: y + 10, width: X(v.bis) - X(v.von), height: 20, fill: C.L, rx: 2 }));
   });
   if (marke) kante(s, X(marke), y0 - 4, X(marke), y0 + 6 * h, 3, C.V);

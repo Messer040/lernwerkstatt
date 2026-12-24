@@ -88,8 +88,9 @@ export function gehaeuse(zustand: 'roh' | 'fertig', o: { zugabe?: number; frage?
   line(s, x0 + w - ein(yb - rb), yb - rb, x0 + w - ein(yb + rb), yb + rb, { 'stroke-width': K });
   mitte(s, x0 - 30, yb, x0 + w + 30, yb); mitte(s, cx, y0 - 20, cx, y0 + h + 20);
   if (zustand === 'roh') {
-    txt(s, 450, 96, 'Formschräge', { 'font-size': 15, fill: C.GRAU });
-    line(s, 448, 92, x0 + w - 4, 120, { stroke: C.GRAU });
+    // links oben: rechts steht das Höhenmass
+    txt(s, x0 - 22, 92, 'Formschräge', { 'font-size': 17, fill: C.GRAU, 'text-anchor': 'end' });
+    line(s, x0 - 18, 88, x0 + ein(112), 112, { stroke: C.GRAU });
     line(s, cx - 50, y0 + h, cx - 80, y0 + h + 34); line(s, cx - 80, y0 + h + 34, cx - 220, y0 + h + 34);
     oSym(s, cx - 150, y0 + h + 34, { art: 'spanend', zugabe: String(o.zugabe ?? 3) });
     txt(s, 20, 40, 'Rohteil: gegossen, Radien und Formschrägen', { 'font-size': 16 });

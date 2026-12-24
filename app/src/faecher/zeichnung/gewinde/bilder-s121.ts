@@ -64,7 +64,7 @@ export function sechskantVereinfacht(o: { hi?: Gr; alle?: boolean } = {}): S {
   const xm = cx + e / 2 + 52;
   if (zeig('h2')) mass(s, xm, yM, xm, yM + h2, 'h₂', xm + 8, yM + h2 / 2 + 8, o.hi === 'h2');
   if (zeig('h3')) { // schmales Mass: Pfeile von aussen, rechts neben der Platte
-    const x3 = cx + 155, hell = o.hi === 'h3', mk = `url(#${s.getAttribute('data-mid')}${hell ? 'V' : 'L'})`, st = { stroke: hell ? C.V : C.L, 'marker-end': mk };
+    const x3 = cx + 170, hell = o.hi === 'h3', mk = `url(#${s.getAttribute('data-mid')}${hell ? 'V' : 'L'})`, st = { stroke: hell ? C.V : C.L, 'marker-end': mk };
     for (const y of [yS, yP]) L(s, cx + e / 2 + 8, y, x3 + 6, y, 0.8, { stroke: C.L });
     L(s, x3, yS - 28, x3, yS, hell ? 2.6 : 1.8, st); L(s, x3, yP + 28, x3, yP, hell ? 2.6 : 1.8, st);
     txt(s, x3 + 14, yS + h3 / 2 + 8, 'h₃', { 'font-size': 22, 'font-weight': 700, fill: st.stroke, 'font-style': 'italic' });

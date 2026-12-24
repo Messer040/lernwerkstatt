@@ -62,7 +62,7 @@ export function aussengewinde(o: { m?: string; b?: string; titel?: string } = {}
   s.append(el('path', { d: `M${x0},${cy - ra} Q${x0 - 10},${cy - 20} ${x0},${cy} Q${x0 + 10},${cy + 20} ${x0},${cy + ra}`, fill: 'none', stroke: C.INK, 'stroke-width': N }));
   mitte(s, x0 - 15, cy, xe + 15, cy);
   kreise(s, 560, cy, 'aussen');
-  const blau = { 'font-size': 16, fill: C.L, 'text-anchor': 'middle' };
+  const blau = { 'font-size': 18, fill: C.L, 'text-anchor': 'middle' };
   if (o.b) {
     L(s, xb, cy + ra + 6, xb, cy + ra + 44, 0.8); L(s, xe, cy + ra + 6, xe, cy + ra + 44, 0.8);
     mass(s, xb, cy + ra + 38, xe, cy + ra + 38);
@@ -72,7 +72,7 @@ export function aussengewinde(o: { m?: string; b?: string; titel?: string } = {}
     // Nenndurchmesser am Gewinde bemassen, Masspfeile am Aussendurchmesser (breite Linie)
     const xm = 380;
     mass(s, xm, cy - ra, xm, cy + ra);
-    txt(s, xm - 7, cy, o.m, { ...blau, transform: `rotate(-90 ${xm - 7} ${cy})` });
+    txt(s, xm - 7, cy, o.m, { ...blau, 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 5, 'stroke-linejoin': 'round', transform: `rotate(-90 ${xm - 7} ${cy})` });
   }
   return s;
 }
@@ -104,7 +104,7 @@ export function innengewinde(o: { m?: string; b?: string; t?: string; verdeckt?:
   L(s, xt, cy - rk, xt, cy + rk, wv || B, dash);
   mitte(s, x0 - 20, cy, xt + 40, cy);
   if (o.ansicht !== false) kreise(s, 540, cy, 'innen');
-  const blau = { 'font-size': 16, fill: C.L, 'text-anchor': 'middle' };
+  const blau = { 'font-size': 18, fill: C.L, 'text-anchor': 'middle' };
   if (o.m) {
     mass(s, 70, cy - ra, 70, cy + ra); L(s, 64, cy - ra, x0, cy - ra, 0.6); L(s, 64, cy + ra, x0, cy + ra, 0.6);
     txt(s, 60, cy + 6, o.m, { ...blau, transform: `rotate(-90 60 ${cy})` });
@@ -115,7 +115,7 @@ export function innengewinde(o: { m?: string; b?: string; t?: string; verdeckt?:
   }
   if (o.t) {
     L(s, x0, 230, x0, 286, 0.6); L(s, xt, cy + rk, xt, 286, 0.6); mass(s, x0, 280, xt, 280);
-    txt(s, (x0 + xt) / 2 + 60, 275, o.t, blau); // Masszahl über der Masslinie
+    txt(s, (x0 + xt) / 2, 275, o.t, blau); // Masszahl über der Masslinie, links der Hilfslinie von b
   }
   return s;
 }
