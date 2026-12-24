@@ -1,6 +1,7 @@
 import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { eq, f, l } from '../../../core/text';
+import { ABWECHSLUNG } from './abwechslung';
 import { AUFGABEN } from './aufgaben';
 import { RB } from './rb';
 import { ABGLEICH_AP } from './abgleich-ap';
@@ -31,5 +32,5 @@ export const kraefteZerlegen: Kapitel = {
     { id: 'ungleich', title: 'Ungleiche Seile und räumlich', ziel: 'Du zerlegst mit dem Sinussatz und in drei Dimensionen.', hilfreich: ['streben', 'symmetrisch'] },
   ],
   erkl: ERKL['zerlegen'],
-  aufgaben: mitSchritten([...AUFGABEN, ...RB, ...ABGLEICH_AP], ERKL_ZERLEGEN),
+  aufgaben: mitSchritten([...AUFGABEN, ...RB, ...ABGLEICH_AP, ...ABWECHSLUNG], ERKL_ZERLEGEN),
 };

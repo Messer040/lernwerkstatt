@@ -3,6 +3,7 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 import { MOTIVE } from './bilder';
 import { KLAUSUR } from './klausur';
@@ -72,6 +73,6 @@ export const gestaltungstechnik: Kapitel = {
     falle: 'Nicht «möglichst dünn» oder «möglichst stark» ist gut, sondern passend zum Verfahren: gleich dick, gerundet, mit Auslauf, zugänglich.',
     test: 'Frage immer: Kann man es herstellen? Kann man es montieren und prüfen? Hält es (Kerben, Kraftfluss)? Einfach, eindeutig, sicher.',
   },
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG, ...KLAUSUR],
   begriffe: BEGRIFFE_GT,
 };

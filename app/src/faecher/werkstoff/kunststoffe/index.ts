@@ -3,6 +3,7 @@
 import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 const q = (frage: string, wort: string, erkl: string, o: Partial<Begriff> = {}): Begriff => ({ frage, wort, erkl, ...o });
@@ -75,5 +76,5 @@ export const kunststoffe: Kapitel = {
     test: 'Thermoplast = unvernetzt, wird weich. Duroplast = eng vernetzt, bleibt hart. Elastomer = weit vernetzt, gummielastisch. GFK/CFK: Fasern tragen in ihrer Richtung.',
   },
   begriffe: BEGRIFFE,
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

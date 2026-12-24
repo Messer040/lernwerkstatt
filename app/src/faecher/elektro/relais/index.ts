@@ -3,6 +3,7 @@ import type { Kapitel } from '../../../core/types';
 import { eq, f, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_MAGNET } from './magnet';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const relais: Kapitel = {
   id: 'relais',
@@ -25,5 +26,5 @@ export const relais: Kapitel = {
     { id: 'magnet', title: 'Elektromagnet (Vertiefung)', ziel: 'Du findest mit der rechten Hand den Nordpol einer Spule und die Richtung der Kraft auf einen Leiter (Motorprinzip).', hilfreich: ['aufbau'] },
   ],
   erkl: ERKL['relais'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_MAGNET],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_MAGNET, ...ABWECHSLUNG],
 };

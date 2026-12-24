@@ -2,6 +2,7 @@ import { ERKL } from '../../erkl-texte';
 import type { Kapitel } from '../../../core/types';
 import { AUFGABEN } from './aufgaben';
 import { KLAUSUR } from './klausur';
+import { ABWECHSLUNG } from './abwechslung';
 
 export const passungen: Kapitel = {
   id: 'passungen',
@@ -28,5 +29,5 @@ export const passungen: Kapitel = {
     { id: 'klausur', title: 'Probeklausur Passungen (30 P)', ziel: 'Du schlägst Abmasse nach, beurteilst Istmasse, rechnest Spiel und Übermass und wählst die Passung für die Funktion.', hilfreich: ['begriffe', 'iso', 'passung'] },
   ],
   erkl: ERKL['passungen'],
-  aufgaben: [...AUFGABEN, ...KLAUSUR],
+  aufgaben: [...AUFGABEN, ...KLAUSUR, ...ABWECHSLUNG],
 };

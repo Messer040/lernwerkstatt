@@ -3,6 +3,7 @@ import type { Begriff, Kapitel } from '../../../core/types';
 import { eq } from '../../../core/text';
 import { alsHtml } from '../formelsatz';
 import { AUFGABEN } from './aufgaben';
+import { ABWECHSLUNG } from './abwechslung';
 import * as B from './bilder';
 
 const fo = (s: string) => eq(alsHtml(s));
@@ -59,5 +60,5 @@ export const grundrechnen: Kapitel = {
     q('Wie heisst das Zahlensystem mit den Ziffern 0 bis 9 und A bis F?', 'Hexadezimalsystem', 'Basis 16. A = 10 … F = 15. Kurz für lange Dualzahlen: 4 Dualstellen = 1 Hex-Ziffer.'),
     q('Wie heisst das Verfahren, bei dem man immer durch die Basis teilt und die Reste notiert?', 'Restverfahren', 'So wandelt man eine Dezimalzahl in eine Dual- oder Hexadezimalzahl um. Reste von unten nach oben lesen.', { bild: () => B.rest({ z: 14, basis: 2, zeige: true }) }),
   ],
-  aufgaben: AUFGABEN,
+  aufgaben: [...AUFGABEN, ...ABWECHSLUNG],
 };

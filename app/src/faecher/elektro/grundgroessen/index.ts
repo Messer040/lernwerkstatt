@@ -4,6 +4,7 @@ import { eq, l, m } from '../../../core/text';
 import { AUFGABEN } from './aufgaben';
 import { AUFGABEN_LEITUNG } from './leitung';
 import { AUFGABEN_ABWECHSLUNG } from './abwechslung';
+import { ABWECHSLUNG2 } from './abwechslung2';
 
 export const grundgroessen: Kapitel = {
   id: 'grundgroessen',
@@ -34,5 +35,5 @@ export const grundgroessen: Kapitel = {
     { id: 'farbcode', title: 'Farbcode', ziel: 'Du liest Widerstände mit 4 Ringen ab, bestimmst Toleranz und Kleinstwert und findest die Farben zu einem Wert.' },
   ],
   erkl: ERKL['grundgroessen'],
-  aufgaben: [...AUFGABEN, ...AUFGABEN_LEITUNG, ...AUFGABEN_ABWECHSLUNG],
+  aufgaben: [...AUFGABEN, ...AUFGABEN_LEITUNG, ...AUFGABEN_ABWECHSLUNG, ...ABWECHSLUNG2],
 };

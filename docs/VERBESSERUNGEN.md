@@ -5,6 +5,19 @@ Regel: Wer etwas bemerkt, trägt es hier ein. Erledigtes wird abgehakt und mit D
 
 Aufwand: S = unter 30 Min., M = eine Sitzung, L = mehrere Sitzungen.
 
+## Funde aus «Abwechslung Runde 2» (23.12.2026)
+- [ ] (M) **Eigene Schritte der Bild-Erklärung für die neuen Aufgaben** (alle `abwechslung*.ts` aus Runde 2): heute gilt die Standard-Erklärung. Erst nach «Bild-Erklärungen Etappe 3».
+- [ ] (S) z33: Tragfähigkeit Ringschraube M20 0,86 t gilt «je Schraube» nur nach Suchauszügen (DIN 580). TB S. 228 sagt es nicht. Am gedruckten TB oder Datenblatt prüfen.
+- [ ] (S) Freistich-Masse stammen aus TB S. 93, die Tabelle der Ausgabe 2022 (ISO 18388) liegt nicht ganz vor (we45).
+- [ ] (S) ku50: τ_aB max ≈ 0,8 · R_m max für den Brechbolzen ist eine Annahme (TB: Formel fürs Schneiden), steht im Text.
+- [ ] (S) `normbezeichnungen/bilder.ts` `schraube('zyl')` zeichnet immer glatten Schaft. Bei kurzen ISO-4762-Schrauben falsch. Indirekte Verwendung prüfen.
+- [ ] (S) wp65: h_2 im Pendelbild nicht massstäblich (Baustein `pendel`).
+- [ ] (S) Dichtungen: PDF und gedrucktes TB weichen bei d_3 (40/55, 45/62) und drei O-Ring-Grössen ab. Die App folgt dem gedruckten TB.
+- [ ] (S) bohren und schleifen haben nur je 3 neue Aufgaben, davon je 1 mit eigener Skizze.
+- [ ] (S) `riemen-ketten/buch.ts` SYNCHRON: T5 fehlt Wirklänge 305 mm (61 Zähne), TB S. 265.
+- [ ] (S) `core/formel`: «Formel ohne Zahlen» erscheint doppelt, wenn die Formel «…» enthält oder ein Schritt «R1 = R2 = …» heisst.
+- [ ] (S) Volltest dauert unter Last über 40 min und meldet dann Zeitüberschreitungen (keine echten Fehler). `erklaerung.test.ts` braucht fast 4 GB: in Teile pro Fach aufteilen.
+
 ## Zeichen-Trainer (23.12.2026, Chat «LW Zeichen-Trainer»)
 Etappe 1 deckt Schrauben, Lager, Bolzen, Guss und Teile nach Massen ab. Offen, jeweils erst nach dem Handy-Test von Elias:
 - [ ] **O-Ring und Dichtungen selbst zeichnen** (M, prüfungsnah).
@@ -112,7 +125,7 @@ Bericht: `docs/NIVEAU_CHECK.md`. Umsetzung über Buchpakete P61–P65 (`docs/BUE
 - [ ] (S) Elektro, weitere Aufgaben ohne Bild (Skizze selbst) in Reihenschaltung, Parallelschaltung, Spannungsteiler (N13 hat Grundgrössen, Leistung, Gemischt abgedeckt).
 - [ ] (S) Aufgaben mit g: «g = 9,81 m/s²» in den Text oder Rückmeldung, wenn mit g = 10 gerechnet wurde (2 % daneben, Toleranz 1,5 %).
 - [x] (M) Abwechslung Runde 1, Physik (8 Kapitel) – erledigt 22.12. (geprüft): 50 Aufgaben (Text mit eigener Skizze, Tabelle/Kennlinie, Wert aus dem TB, umgekehrt, Fehler finden): wa40–wa45, v58–v63, as6–as11, b32–b37, d31–d38 (neue Karte «Schwerpunkt»), l37–l42, r10–r15, m47–m52; Buchwert-Tests `abwechslung-*-buch.test.ts`.
-- [ ] (M) **in Arbeit (23.12. 11:41, Chat «LW Abwechslung Runde 2 fertig»)** Abwechslung Runde 2: Elektro (erst nach S4) und die übrigen Kapitel: pro Kapitel mindestens 2 Aufgaben nur mit Text (Skizze selbst), 1 Tabelle oder Kennlinie, 1 «Wert aus dem Tabellenbuch holen».
+- [ ] (M) **12 von 13 Paketen auf `main` (286 Aufgaben), offen nur Paket 10 (Stahl, Steuerung);** **in Arbeit (23.12. 11:41, Chat «LW Abwechslung Runde 2 fertig»)** Abwechslung Runde 2: Elektro (erst nach S4) und die übrigen Kapitel: pro Kapitel mindestens 2 Aufgaben nur mit Text (Skizze selbst), 1 Tabelle oder Kennlinie, 1 «Wert aus dem Tabellenbuch holen».
 - [ ] (M) Physik, weitere Aufgaben nach Arbeitsbuch (Ideen aus Runde 1): Knoten/Seemeilen (32/9–10), Tauchsieder (116/19), Alu-Zwilling (111/14), Kupplung mit 8 Federn (22/8–9), F-t zu v-t (87/17), Lkw mit Anhänger (89/39), Pendel (94/15–16), Rampe mit Reibung (52/5–6), Scheibenbremse (41/5), Zugleistung am Berg (53/18), Krafteck am Keil (54/9–10), Welle mit fliegender Scheibe in zwei Ebenen (72/8), Drehkran und Kippgefahr (72/11, 73/p1), Schwerpunkt einer Buchse über das Volumen (31/7).
 - [ ] (S) Lösungsbilder ergänzen: as2, as4, as5, bf2, bf4, bf5.
 - [ ] (S) Arbeitsbuch Physik, Lösungsbuch: 72/4 (Aufgabe 0,6 m, Lösung rechnet mit 0,8 m; App: 452 N / 548 N) und 112/31 (Buch 0,583 m³, nachgerechnet 0,538 m³) in `INHALT.md` unter «Fehler im Lösungsbuch» nachtragen (privat).
