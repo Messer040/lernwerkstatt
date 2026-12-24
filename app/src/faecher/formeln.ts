@@ -503,10 +503,13 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     w20: ['Δl = α_l · l₁ · Δt'],
   },
   'maschinen/lagerarten': {
-    la14: ['d = Kennzahl · 5'],
     la25: [],
+    la26: [], // Auswahl: «Linie = Achse …» ist keine Formel
     la34: [],
+    la69: [], // Bezeichnung lesen, keine Formel
     la74: ['d = Kennzahl · 5'],
+    la75: ['P_SH = ES − ei', 'P_SM = EI − es', 'p = F : (d_1 · b_1)'],
+    la87: [], la89: [], lak3: [], // Auswahl: Die Zeile «Teil 2 = …» würde die Lösung verraten
     la76: [], // Tabellenwerte ablesen, keine Formel
   },
   'maschinen/fuehrungen': {

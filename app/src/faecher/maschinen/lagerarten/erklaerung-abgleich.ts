@@ -289,7 +289,7 @@ export const ABGLEICH: SchrittMap = {
       [`a) Vorne steht «${z}». Das ist: <b>${name}</b>. ${nicht}`, Z(0, [0])],
       [klein ? `b) Die Kennzahl ist ${K}. Bei 00 bis 03 gilt «mal 5» nicht. Diese vier Werte musst du auswendig wissen.` : `b) Die Kennzahl ist ${K}. Ab 04 gilt: Bohrung = Kennzahl mal 5.`, klein ? tab : Z(2, [2])],
       [klein ? `b) Zur Kennzahl ${K} gehört <l>d = ${d} mm</l>.` : `b) Einsetzen: <l>d = ${k} · 5 = ${d} mm</l>.`, mitZeilen(Z(2, [2]), [klein ? `${K} heisst d = ${d} mm` : `d = ${k} · 5 = ${d} mm`], { resultat: true })],
-      [klein ? `Kontrolle: Mal 5 gäbe ${k} · 5 = ${k * 5} mm. Das wäre viel zu klein für dieses Lager. Schon 00 hat 10 mm.` : `Kontrolle rückwärts: ${d} mm : 5 = ${k}. Das ist wieder die Kennzahl ${K}. Die Ziffern davor («${mitte}») gehören nicht zur Bohrung.`, klein ? tafel('Zwei Wege vergleichen', [['mal 5', `${k * 5} mm`], ['fester Wert', `${d} mm`]], { haken: [false, true] }) : tafel('Bohrung prüfen', [[`${d} mm : 5`, `= ${k}`], ['Kennzahl', K]], { haken: [null, true] })],
+      [klein ? `Kontrolle: Mal 5 gäbe ${k} · 5 = ${k * 5} mm. Das stimmt nicht mit der Tabelle überein. Die Regel gilt erst ab 04: 4 · 5 = 20 mm.` : `Kontrolle rückwärts: ${d} mm : 5 = ${k}. Das ist wieder die Kennzahl ${K}. Die Zeichen davor («${mitte}») gehören nicht zur Bohrung.`, klein ? tafel('Zwei Wege vergleichen', [['mal 5', `${k * 5} mm`], ['fester Wert', `${d} mm`]], { haken: [false, true] }) : tafel('Bohrung prüfen', [[`${d} mm : 5`, `= ${k}`], ['Kennzahl', K]], { haken: [null, true] })],
     ]);
   },
   la65: (p) => {
@@ -313,7 +313,7 @@ export const ABGLEICH: SchrittMap = {
       [`Einheit der Kraft anpassen: p steht in N/mm², also braucht es Newton. <f>F = ${fmt(p.F)} kN = ${fN} N</f>.`, hebe(b, /^F/)],
       [`b) Die Kraft verteilt sich auf die Fläche: p = ${fN} N : ${fmt(A)} mm² = <b>${P} N/mm²</b>.`, mitZeilen(b, ['p = F : A', `p = ${fN} N : ${fmt(A)} mm²`, `p = ${P} N/mm²`], { resultat: true })],
       [`Kontrolle rückwärts: ${P} N/mm² · ${fmt(A)} mm² = ${fmt(rund(pr * A, 0))} N. Das ist (gerundet) wieder die Kraft von ${fN} N.`, tafel('Probe', [['p · A', `${fmt(rund(pr * A, 0))} N`], ['F', `${fN} N`]], { haken: [null, true] })],
-      [`c) Gehe die Tabelle von oben durch. Der Werkstoff muss mehr aushalten als ${P} N/mm². ${i ? `${P_ZUL[i - 1][0]} hält nur ${fmt(P_ZUL[i - 1][1])} N/mm² aus: zu wenig.` : 'Schon der erste genügt.'}`, T({ haken: P_ZUL.map((_, j) => j >= i) })],
+      [`c) Gehe die Tabelle von oben durch. Der Werkstoff muss mindestens ${P} N/mm² aushalten. ${i ? `${P_ZUL[i - 1][0]} hält nur ${fmt(P_ZUL[i - 1][1])} N/mm² aus: zu wenig.` : 'Schon der erste genügt.'}`, T({ haken: P_ZUL.map((_, j) => j >= i) })],
       [`c) «Gerade noch» heisst: der erste, der genügt. Das ist <b>${w}</b> mit ${fmt(P_ZUL[i][1])} N/mm². ${i < 4 ? 'Die Werkstoffe darunter gehen auch, sind aber stärker als nötig.' : 'Es ist zugleich der stärkste in der Tabelle.'}`, T({ mark: i })],
     ]);
   },

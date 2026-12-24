@@ -142,7 +142,7 @@ export const AUFGABEN_PFEILE: Task[] = [
     ],
     loesungsbild: () => {
       const s = B.festLosLagerung();
-      [3, 0].forEach((x, i) => B.wellenPfeile(s, s, B.FESTLOS_X[i], { y1: 64, y2: 96 }, IDX_RI[x], 310));
+      [0, 3].forEach((x, i) => B.wellenPfeile(s, s, B.FESTLOS_X[i], { y1: 64, y2: 96 }, IDX_RI[x], 310));
       return s;
     },
   }),
