@@ -677,14 +677,14 @@ export function werkstoffe(reihe: number[]): S {
 }
 
 /** Druckfeder liegend, um s zusammengedrückt (Aufgabe 4.8.4). */
-export function gedrueckt(sText: string): S {
+export function gedrueckt(sText: string, F = 'F'): S {
   const s = bild('Druckfeder wird zusammengedrückt', 280), cy = 125;
   s.append(el('rect', { x: 500, y: 40, width: 28, height: 170, fill: ref(s, 'hat'), stroke: C.INK, 'stroke-width': 1.5 }));
   line(s, 150, cy - 70, 150, cy + 70, { stroke: C.GRAU, 'stroke-dasharray': '8 5', 'stroke-width': 1.6 });
   wendel(s, { a0: 210, a1: 500, R: 54, d: 15, n: 9, c: cy, plan: true });
   rect(s, 196, cy - 70, 210, cy + 70, BLECH);
   mittellinie(s, 120, cy, 545, cy);
-  kraft(s, 70, cy, 192, cy, 'F', 78, cy - 14, { 'font-size': 23 });
+  kraft(s, 70, cy, 192, cy, F, F === 'F' ? 78 : 20, cy - 14, { 'font-size': 23 });
   massH(s, 150, 210, 235, '', cy + 72);
   txt(s, 226, 242, sText, { 'font-size': FS, fill: C.L });
   return s;

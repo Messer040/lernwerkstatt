@@ -1,7 +1,7 @@
 // Bild-Erklärung Probeklausur Federn (fdk1–fdk10).
 import type { SchrittMap } from '../../../core/erklaerung';
 import { C, el } from '../../../core/draw/svg';
-import { E, dazu, gegGes, hebe, mitZeilen, tausche, type Bild } from '../../../core/schritte';
+import { E, dazu, gegGes, hebe, mitZeilen, type Bild } from '../../../core/schritte';
 import { eq, f, l } from '../../../core/text';
 import type { ChoiceAsk } from '../../../core/types';
 import { fmt } from '../../../core/zahl';
@@ -107,8 +107,8 @@ export const KLAUSUR: SchrittMap = {
       [gegGes(`c = ${p.c} N/mm, ${l(`s = ${p.s} mm`)}`, `Bedeutung von c, ${f('F')}`), b],
       [`a) Die Einheit verrät die Antwort. N/mm heisst Newton pro Millimeter, also Kraft durch Weg: <b>${richtig(K, 'fdk5', p, 0)}</b>. Weg durch Kraft hätte die Einheit mm/N.`, H.bezeichnung('Einheit von c', [['N', 'Kraft F'], [':', 'durch'], ['mm', 'Weg s']], 0)],
       [`b) Gesucht ist die Kraft. Löse nach ${f('F')} auf: ${eq(`${f('F')} = c · ${l('s')}`)}. Der Weg ist schon in mm. So bleibt am Schluss nur N stehen.`, hebe(b, 'F', `s = ${p.s}`)],
-      [`${eq(`${f('F')} = ${p.c} N/mm · ${p.s} mm = ${f(`${fmt(F)} N`)}`)}`, res(tausche(b, ['F', `F = ${fmt(F)} N`]), `F = ${p.c} N/mm · ${p.s} mm = ${fmt(F)} N`)],
-      [`Kontrolle: Für 10 mm wären es ${p.c * 10} N. Bei ${p.s} mm ${p.s === 10 ? 'ist es genau das' : p.s > 10 ? 'muss es mehr sein' : 'muss es weniger sein'}. ${fmt(F)} N passt.`, D],
+      [`${eq(`${f('F')} = ${p.c} N/mm · ${p.s} mm = ${f(`${fmt(F)} N`)}`)}`, res(() => B.gedrueckt(`s = ${p.s}`, `F = ${fmt(F)} N`), `F = ${p.c} N/mm · ${p.s} mm = ${fmt(F)} N`)],
+      [`Kontrolle rückwärts: Kraft durch Weg muss wieder c geben. ${eq(`${fmt(F)} N : ${p.s} mm = ${fmt(F / p.s)} N/mm`)}. Das stimmt. Im Diagramm liegt der Punkt auf der Geraden.`, D],
       [`c) Denk an zwei Federn mit gleichem Weg. Wer das grössere c hat, braucht mehr Kraft. Das heisst: <b>${richtig(K, 'fdk5', p, 2)}</b>. Im Diagramm ist diese Linie steil.`, dazu(() => B.hartWeich([50, 16, 4]), (s) => { H.halo(s, 'M90,290L274,60', 18); s.append(el('circle', { cx: 90, cy: 290, r: 4, fill: C.INK })); })],
     ]);
   },
@@ -159,7 +159,7 @@ export const KLAUSUR: SchrittMap = {
       ['Es ist viermal die gleiche Feder. Nur die Kraft ändert sich. Schau auf den Pfeil oben und auf die Luft zwischen den Windungen.', b],
       [`a) Das Fragezeichen steht bei ${'abcd'[i]}. ${t}`, H.spalte(b, i)],
       [`Diese Länge heisst <b>${richtig(K, 'fdk9', p, 0)}</b>. So sitzen alle vier Namen in der Reihe.`, H.spalte(() => B.laengen(), i)],
-      [`b) Bei d ist die Luft weg. Drückst du noch stärker, bewegt sich nichts mehr. Also darf man nur belasten bis <b>${richtig(K, 'fdk9', p, 1)}</b>. Im Betrieb hört man schon bei c auf und lässt etwas Luft.`, H.spalte(() => B.laengen(), 3)],
+      [`b) Bei d ist die Luft weg. Drückst du noch stärker, bewegt sich nichts mehr. Die äusserste Grenze geht also bis <b>${richtig(K, 'fdk9', p, 1)}</b>. Im Betrieb hört man schon bei c auf, bei L_n. Dort bleibt etwas Luft.`, H.spalte(() => B.laengen(), 3)],
       [`c) Der Federweg ist das Stück, das der Feder fehlt. Zieh bei L_0 eine Linie durch alle Bilder. Von dort misst du nach unten: <b>${richtig(K, 'fdk9', p, 2)}</b>`, H.wegImBild],
       [`Kontrolle: Ohne Kraft ist L = L_0. Dann ergibt die Formel ${eq(`${l('s')} = 0`)}. Das muss so sein. Mit «L − L_c» käme bei der freien Feder schon ein Weg heraus.`, H.spalte(() => B.laengen(), 0)],
     ]);

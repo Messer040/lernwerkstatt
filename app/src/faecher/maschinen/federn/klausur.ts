@@ -313,10 +313,10 @@ export const KLAUSUR: Task[] = sauber([
     title: 'Klausur 9: Kräfte und Federlängen (3 P)',
     gen: () => ({ L: pick(B.LAENGEN), o: ord(4, 4, 4) }),
     draw: (p) => B.laengen(p.L),
-    text: () => 'Das Bild zeigt eine Druckfeder in vier Zuständen a bis d. a) Wie heisst die Länge mit dem Fragezeichen? b) Bis wohin darf eine Druckfeder belastet werden? c) Wie berechnet man den Federweg s?',
+    text: () => 'Das Bild zeigt eine Druckfeder in vier Zuständen a bis d. a) Wie heisst die Länge mit dem Fragezeichen? b) Was ist die äusserste Grenze beim Belasten einer Druckfeder? c) Wie berechnet man den Federweg s?',
     asks: (p) => [
       W('a) Länge mit «?»', p.o[0], LNAME[p.L][0], B.LAENGEN.filter((x) => x !== p.L).map((x) => [LNAME[x][0], LNAME[x][1]] as [string, string])),
-      W('b) Belasten bis', p.o[1], 'zur Blockhöhe, weil dort die Windungen aufliegen', [
+      W('b) Belasten äusserstenfalls bis', p.o[1], 'zur Blockhöhe, weil dort die Windungen aufliegen', [
         ['zur Länge L_1, weil dort die Vorspannung endet', 'L_1 ist nur ein Betriebspunkt. Die Feder kann weiter belastet werden.'],
         ['zur halben Länge L_0, weil sie sonst ausknickt', 'Eine solche Regel steht nicht im Buch. Die Grenze ist die Blockhöhe.'],
         ['beliebig weit, weil Federstahl immer elastisch bleibt', 'Bei der Blockhöhe liegen die Windungen auf. Weiter geht es nicht.'],
@@ -331,7 +331,7 @@ export const KLAUSUR: Task[] = sauber([
     loesung: (p) => [
       `a) ${LNAME[p.L][0]}. ${LNAME[p.L][1]}`,
       'Nach Buch: a) unbelastet L_0, b) Kraft F_1 bei Weg s_1, c) Kraft F_2 bei Weg s_2 mit kleinster zulässiger Länge L_2 = L_n, d) grösste zulässige Kraft F_c bei Weg s_c, Blockhöhe L_c.',
-      'b) Beim Einsatz müssen die grösste und die kleinste zulässige Federlänge beachtet werden. Die Feder darf nur bis zur Blockhöhe belastet werden, da die Windungen dort schon aufeinanderliegen.',
+      'b) Die äusserste Grenze ist die Blockhöhe L_c. Dort liegen die Windungen auf, weiter geht es nicht. Im Betrieb geht man nur bis zur kleinsten zulässigen Länge L_n. Dort bleibt noch etwas Luft.',
       `c) ${eq(`${l('s')} = ${l('L_0')} − ${l('L')}`)}`,
     ],
     loesungsbild: () => B.laengen(),

@@ -25,7 +25,7 @@ export const PROBETEST: SchrittMap = {
     ]);
   },
   fe26: (p: { F: number; a: number; b: number; mu: number; al: number; FG: number }) => {
-    const FK = hebel(2 * p.F, p.a, p.b), k = fmt(FK, 1), FR = 2 * p.mu * FK, r = fmt(FR, 1), FH = hang(p.FG, p.al), h = fmt(FH, 1), nu = FR / FH, b: Bild = () => klemmhebel(`a = ${p.a}`, `b = ${p.b}`), kb: Bild = () => klemmhebel(`a = ${p.a}`, `b = ${p.b}`, true);
+    const FK = hebel(2 * p.F, p.a, p.b), k = fmt(FK, 1), FR = 2 * p.mu * FK, r = fmt(FR, 1), FH = hang(p.FG, p.al), h = fmt(FH, 2), nu = FR / FH, b: Bild = () => klemmhebel(`a = ${p.a}`, `b = ${p.b}`), kb: Bild = () => klemmhebel(`a = ${p.a}`, `b = ${p.b}`, true);
     return E([
       [gegGes(`${f(`F_F = ${p.F} N`)} pro Feder, 2 Federn, ${l(`a = ${p.a} mm`)}, ${l(`b = ${p.b} mm`)}, μ = ${fmt(p.mu)}, ${f(`F_G = ${p.FG} N`)}, α = ${p.al}°`, `${f('F_K')}, ${f('F_R')}, ν`), b],
       [`Der Bolzen ist der Drehpunkt. Links drücken zwei Federn nach oben, zusammen ${eq(`2 · ${p.F} N = ${f(`${2 * p.F} N`)}`)}. Rechts drückt der Hebel darum nach unten auf die Backe. Wie eine Wippe.`, kb],

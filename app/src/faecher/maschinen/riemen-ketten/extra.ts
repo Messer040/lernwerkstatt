@@ -8,6 +8,7 @@ export const FORMELN: Record<string, string[]> = {
   rk8: ['F_u = F_1 − F_2'],
   rk10: ['F_R = μ · F_N', 'F_u = 2 · M : d'],
   rk11: ['F_u = F_1 − F_2', 'M = F_u · d : 2', 'F_W = F_1 + F_2'],
+  rk13: ['F_R = μ · F_N'],
   rk16: ['F_N = F : (2 · sin(β : 2))', 'F_R = 2 · μ · F_N'],
   rk19: ['i = d_2 : d_1', 'n_2 = n_1 : i', 'v = π · d_1 · n_1'],
   rk20: ['n_2th = n_1 · d_1 : d_2', 's = (n_2th − n_2) : n_2th'],
@@ -18,6 +19,8 @@ export const FORMELN: Record<string, string[]> = {
   rk32: ['z = L : p', 'i = z_2 : z_1', 'n_2 = n_1 : i'],
   rk33: ['sin β = (d_2 − d_1) : (2 · a)', 'L = 2 · a · cos β + π · (d_1 + d_2) : 2 + β · (d_2 − d_1)', 'Δa ≈ ΔL : 2'],
   rk34: ['Durchhang = 0,01 · a bis 0,02 · a'],
+  rk37: ['F_x = F_1 · sin α − F_2 · sin β', 'F_y = F_1 · cos α + F_2 · cos β', 'F_R = √(F_x² + F_y²)', 'tan δ = F_x : F_y'],
+  rkk7: ['i = d_2 : d_1', 'n_2 = n_1 : i · (1 − s)', 'v = π · d_1 · n_1'],
 };
 
 const w = (id: string, k: '4.3' | '4.4', art: Wissen['art'], titel: string, text: string, o: Partial<Wissen> = {}): Wissen => ({
