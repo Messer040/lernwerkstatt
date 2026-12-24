@@ -98,13 +98,13 @@ export function drehzahlbild(nA: number, st: Paare[], o: { werte?: boolean } = {
 /** Getriebeplan ohne Zähnezahlen: pro Stufe 1 bis 3 Radpaare, Räderblock verschiebbar. */
 export function planBloecke(stufen: number[]): S {
   const n = stufen.length, a = Math.min(100, 330 / n), b = 9, g = 21;
-  const s = blatt(Math.round(a * n + 104 + 0.66 * a + 30), 'Getriebeplan mit Schieberadblöcken');
-  const Y = (i: number) => 104 + a * i;
+  const s = blatt(Math.round(a * n + 94 + 0.66 * a + 30), 'Getriebeplan mit Schieberadblöcken');
+  const Y = (i: number) => 94 + a * i;
   const F: Record<number, number[]> = { 1: [0.42], 2: [0.38, 0.6], 3: [0.34, 0.62, 0.48] };
   const weite = (k: number) => (k === 3 ? 126 : k === 2 ? 42 : 0);
   const breit = stufen.reduce((x, k) => x + weite(k) + 2 * b, 0) + 38 * (n - 1);
   let x = 320 - breit / 2 + b;
-  gehaeuse(s, 100, 12, 540, Y(n) + 0.66 * a + 18);
+  gehaeuse(s, 100, 2, 540, Y(n) + 0.66 * a + 18);
   for (let i = 0; i <= n; i++) {
     welleBalken(s, i === 0 ? 46 : 86, i === n ? 586 : 554, Y(i));
     lagerX(s, 100, Y(i)); lagerX(s, 540, Y(i));
