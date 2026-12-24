@@ -55,7 +55,12 @@ export interface GOpt {
 
 interface Mass { l: number; r: number; h: number }
 
-const aktBreite = (a: Aktion, n: string) => Math.max(tw(aktText(a) + (a.zusatz ? ' ' + a.zusatz : '')) + 18, aktOben(a, n) ? tw(aktOben(a, n)) + 34 : 0, 54);
+/** Zuschlag für breite Buchstaben, sonst stösst «–MM1» rechts an den Rahmen. */
+const breit = (t: string) => (t.match(/[MWm]/g)?.length ?? 0) * 5 + (t.match(/[QG]/g)?.length ?? 0) * 2;
+const feldText = (a: Aktion) => aktText(a) + (a.zusatz ? ' ' + a.zusatz : '');
+/** Abstand zwischen Aktionsfeld und Verzweigungslinie, sonst liegen Linie und Feldrand aufeinander. */
+const LUFT = 14;
+const aktBreite = (a: Aktion, n: string) => Math.max(tw(feldText(a)) + breit(feldText(a)) + 18, aktOben(a, n) ? tw(aktOben(a, n)) + 34 : 0, 54);
 const hatOben = (a: Aktion[]) => a.some((x) => gespeichert(x.art) || ['kb', 'verz', 'begr', 'einaus'].includes(x.art));
 const hatUnten = (a: Aktion[]) => a.some((x) => x.art === 'deakt');
 
@@ -87,7 +92,7 @@ function messe(bl: Block[], o: GOpt, stapel = false): Mass {
       ms.forEach((m, i) => { if (i) w += ms[i - 1].r + 26 + m.l; });
       l = Math.max(l, ms[0].l);
       r = Math.max(r, w + ms[ms.length - 1].r);
-      h += Math.max(...ms.map((m) => m.h)) + (b.t === 'par' ? 28 : 20);
+      h += Math.max(...ms.map((m) => m.h)) + (b.t === 'par' ? 28 + LUFT : 20 + 2 * LUFT);
     }
   }
   return { l, r, h };
@@ -160,6 +165,7 @@ function zeichne(s: S, bl: Block[], x: number, y: number, o: GOpt, stapel = fals
       y += TH;
     } else {
       const ms = b.zw.map((z) => messe(z, o, true));
+      if (b.t !== 'par') { L(s, x, y, x, y + LUFT); y += LUFT; }
       const xs: number[] = [x];
       ms.forEach((mm, i) => { if (i) xs.push(xs[i - 1] + ms[i - 1].r + 26 + mm.l); });
       const par = b.t === 'par' && o.fehler !== 'parEinfach';
@@ -168,7 +174,7 @@ function zeichne(s: S, bl: Block[], x: number, y: number, o: GOpt, stapel = fals
       const doppel = (yy: number) => { L(s, xa, yy, xb, yy); if (par) L(s, xa, yy + 5, xb, yy + 5); };
       doppel(y);
       const hmax = Math.max(...ms.map((mm) => mm.h));
-      const y1 = y + d, y2 = y1 + hmax;
+      const y1 = y + d, y2 = y1 + hmax + (b.t === 'par' ? LUFT : 0);
       b.zw.forEach((z, i) => {
         if (par) L(s, xs[i], y + 5, xs[i], y1);
         else L(s, xs[i], y, xs[i], y1);
@@ -178,6 +184,7 @@ function zeichne(s: S, bl: Block[], x: number, y: number, o: GOpt, stapel = fals
       doppel(y2 + (par ? 0 : d));
       y = y2 + d + (par ? 5 : 0);
       if (par) L(s, x, y2 + 5, x, y);
+      if (b.t !== 'par') { L(s, x, y, x, y + LUFT); y += LUFT; }
     }
   }
   return y;
@@ -279,7 +286,7 @@ export function wegSchritt(ab: Ablauf, o: WOpt = {}): S {
     L(s, xL, y1, xR, y1, { 'stroke-width': 1, stroke: '#c9d1d9' });
     L(s, xL, y0, xR, y0, { 'stroke-width': 1, stroke: '#9aa5b1' });
     if (frage) {
-      txt(s, (xL + xR) / 2, (y0 + y1) / 2 + 8, '?', { 'font-size': 26, ...mitte, fill: C.V, 'font-weight': 700 });
+      txt(s, (xL + xR) / 2, (y0 + y1) / 2 + 8, '?', { 'font-size': 26, ...mitte, fill: C.V, 'font-weight': 700, stroke: '#fff', 'stroke-width': 8, 'paint-order': 'stroke' });
     } else {
       const yv = (w: number) => (w ? y1 : y0);
       let d = `M${X(0)},${yv(werte[0])}`;
@@ -324,7 +331,7 @@ export function zeitDiagramm(zeilen: ZZeile[], T: number, o: { titel?: string; m
   for (const m of o.mass ?? []) {
     const y = top + 14 + m.zeile * RH + 44;
     L(s, X(m.a), y, X(m.b), y, { 'stroke-width': 1, stroke: C.L, 'marker-end': ref(s, 'L'), 'marker-start': ref(s, 'L') });
-    txt(s, (X(m.a) + X(m.b)) / 2, y + 2 - 6, m.t, { 'font-size': FS, ...mitte, fill: C.L });
+    txt(s, X(m.b) + 10, y + 6, m.t, { 'font-size': FS, fill: C.L }); // neben dem Pfeil: darüber läge der Text auf der Nulllinie
   }
   const ya = top + zeilen.length * RH + 14;
   L(s, xL, ya, xR, ya, { 'stroke-width': 1.5 });

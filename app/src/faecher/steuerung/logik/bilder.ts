@@ -342,7 +342,7 @@ export function regelkreis(o: { frage?: Groesse | 'regler' | 'strecke' | 'vergle
   pfeil(s, cx + 18, yl, rx - 2, yl); gTxt(s, 160, yl - 12, 'e', o.frage === 'e');
   block(s, rx, yl - 40, rw, 80, o.frage === 'regler' ? ['?'] : (o.regler ?? 'Regler').split(' '), o.frage === 'regler');
   pfeil(s, rx + rw, yl, sx - 2, yl); gTxt(s, 370, yl - 12, 'y', o.frage === 'y');
-  block(s, sx, yl - 40, sw, 80, o.frage === 'strecke' ? ['?'] : (o.strecke ?? 'Regelstrecke').split(' '), o.frage === 'strecke');
+  block(s, sx, yl - 40, sw, 80, o.frage === 'strecke' ? ['?'] : (o.strecke ?? 'Regelstrecke').replace('Drehzahlregelung', 'Drehzahl- regelung').split(' '), o.frage === 'strecke');
   pfeil(s, sx + 120, 22, sx + 120, yl - 42, C.F); gTxt(s, sx + 145, 44, 'z', o.frage === 'z', { fill: o.frage === 'z' ? C.V : C.F });
   pfeil(s, sx + sw, yl, 632, yl); gTxt(s, 604, yl - 12, 'x', o.frage === 'x');
   // Rückführung
