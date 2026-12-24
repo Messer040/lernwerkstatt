@@ -790,12 +790,18 @@ export const FORMELN: Record<string, Record<string, string[]>> = {
     wn6: ['Δh = l : 100'],
     wn8: [],
     wn11: [],
+    wn12: [], // Passungen P9/P9 und N9/JS9 zuordnen, keine Formel
+    wn15: ['F_u = M_t · 2 : d_1', 'p_vorh = F_u : (h_tr · l_tr)', 'v = R_e : p_vorh'],
     wn16: ['F_u = M_t · 2 : d_1', 'p_vorh = F_u : (h_tr · l_tr)', 'p_zul = R_e : v'],
+    wn17: ['F_u = M_t · 2 : d_1', 'p_zul = R_e : v', 'l_tr = F_u : (h_tr · p_zul)', 'l = l_tr + b'],
+    wn18: ['F_R = μ · F_N', 'M_R = F_R · D : 2', 'F_u = M_R · 2 : d_1', 'A_erf = F_u : p_zul', 'l = A_erf : h_tr + b'],
+    wn24: ['P_SH = G_oB − G_uW', 'P_SM (oder P_ÜH) = G_uB − G_oW'],
     wn28: ['D = d + l : 50'],
     wn29: ['F = 2 · M : d_W', 'S_erf = F : (τ_a zul · n)', 'd = √(4 · S_erf : π)'],
     wn31: [],
     wn36: ['s ≈ 0,1 · d (leicht)', 's ≈ 0,2 · d (schwer)'],
     wn39: [],
+    wn49: ['F = 2 · M : d_W', 'ν = F_min : F'],
     wnk2: [], // Passfeder aus der Tabelle, keine Formel
   },
   'zeichnung/federn-keilwellen': {

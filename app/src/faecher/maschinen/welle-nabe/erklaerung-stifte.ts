@@ -212,8 +212,8 @@ export const STIFTE: SchrittMap = {
   wn35: (p: { d: number; l: number; n: 1 | 2 }) => {
     const S1 = kreis(p.d), S = p.n * S1, St = p.n === 1 ? fmt(S1, 2) : genau(S1, (v) => 2 * v, 2, 2), zwei = p.n === 2;
     return E([
-      [gegGes(`Zylinderstift ${l(`d = ${p.d} mm`)}, ${l(`l = ${p.l} mm`)}, ${zwei ? 'quer durch Hebel und Welle' : 'zwischen zwei Platten'}`, 'wirksame Querschnittsfläche S'), schnitt(p.n, `d = ${p.d}`, 'F', false)],
-      ['Wirksam ist nur die Fläche, an der der Stift durchgeschnitten würde. Folge der Fuge zwischen den Teilen. Wo kreuzt sie den Stift?', schnitt(p.n, `d = ${p.d}`)],
+      [gegGes(`Zylinderstift ${l(`d = ${p.d} mm`)}, ${l(`l = ${p.l} mm`)}, ${zwei ? 'quer durch Hebel und Welle' : 'zwischen zwei Platten'}`, 'wirksame Querschnittsfläche S'), X.roh('wn35', p)],
+      ['Wirksam ist nur die Fläche, an der der Stift durchgeschnitten würde. Folge der Fuge zwischen den Teilen. Wo kreuzt sie den Stift?', zwei ? () => B.querstift({ d: `d = ${p.d}`, M: 'M', schnitte: true }) : schnitt(1, `d = ${p.d}`)],
       [zwei ? 'Die Welle steckt im Hebel. Der Stift geht auf beiden Seiten durch die Fuge. Es sind zwei Schnitte: <b>n = 2</b>.' : 'Zwei Platten haben nur eine Fuge. Der Stift wird einmal durchgeschnitten: <b>n = 1</b>.', zwei ? () => B.querstift({ F: 'F : 2', schnitte: true }) : X.flaeche({ d: `d = ${p.d}`, n: 1 })],
       [`Eine Schnittfläche ist ein Kreis: ${eq(`π · (${p.d} mm)² : 4 = ${St} mm²`)}. Quadriere nur d, nicht π.`, erg(X.flaeche({ d: `d = ${p.d}`, n: 1 }), `π · d² : 4 = π · ${p.d}² : 4 = ${St} mm²`)],
       [zwei ? `Mal zwei: ${eq(`S = 2 · ${St} mm² = <b>${fmt(S, 2)} mm²</b>`)}` : `Mal eins: ${eq(`S = <b>${fmt(S, 2)} mm²</b>`)}`, erg(X.flaeche({ d: `d = ${p.d}`, n: p.n }), zwei ? `S = 2 · ${St} = ${fmt(S, 2)} mm²` : `S = 1 · ${St} = ${fmt(S, 2)} mm²`)],
