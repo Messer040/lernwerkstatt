@@ -188,7 +188,7 @@ export const RECHNEN: SchrittMap = {
       [`a) ${eq(`${l('L')} = ${fmt(t1, 1)} mm + ${fmt(t2, 1)} mm + ${fmt(t3, 1)} mm = ${l(`${fmt(Number(t1.toFixed(1)) + Number(t2.toFixed(1)) + Number(t3.toFixed(1)), 1)} mm`)}`)}. Auf ganze Millimeter: ${l(`${fmt(L, 0)} mm`)}.`, res(H.massAuflage(H.massTrume(o, p.d1, p.d2, p.a), p.d1, p.d2, p.a, 1, 2), `L = ${fmt(L, 0)} mm`)],
       [`Kontrolle mit der Näherung aus der Formelkarte: ${eq(`2 · ${p.a} + π · ${p.d1 + p.d2} : 2 + ${D}² : (4 · ${p.a}) = ${fmt(nah, 0)} mm`)}. Sie braucht keinen Winkel und passt.`, mitZeilen(o, [`Näherung: ${fmt(nah, 0)} mm`, `genau: ${fmt(L, 0)} mm`])],
       [`b) Der neue Riemen ist länger: ${eq(`ΔL = ${p.LR} mm − ${fmt(L, 0)} mm = ${fmt(p.LR - Math.round(L), 0)} mm`)}. Die Bogen bleiben fast gleich. Der Zuwachs verteilt sich also auf zwei Trume: ${eq(`Δa ≈ ΔL : 2 ≈ ${fmt(dL / 2, 1)} mm`)}`, res(H.massTrume(o, p.d1, p.d2, p.a), `Δa ≈ ${fmt(p.LR - Math.round(L), 0)} mm : 2 ≈ ${fmt(dL / 2, 1)} mm`)],
-      [`Ganz genau sind es ${l(`${fmt(da, 1)} mm`)}, weil die Trume schräg laufen. c) Der Riemen ist zu lang und läge lose auf. Der Motor wird <b>weiter weg geschoben</b>, bis der Riemen spannt.`, () => B.massstab(p.d1, p.d2, Math.round(p.a + da))],
+      [`${fmt(da, 1) === fmt(dL / 2, 1) ? `Auch die genaue Rechnung mit schrägen Trumen gibt ${l(`${fmt(da, 1)} mm`)}.` : `Ganz genau sind es ${l(`${fmt(da, 1)} mm`)}, weil die Trume schräg laufen.`} c) Der Riemen ist zu lang und läge lose auf. Der Motor wird <b>weiter weg geschoben</b>, bis der Riemen spannt.`, () => B.massstab(p.d1, p.d2, Math.round(p.a + da))],
     ]);
   },
 
