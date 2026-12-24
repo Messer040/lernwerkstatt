@@ -1,5 +1,6 @@
 // Bauteilbilder für das Kapitel Reibung.
 import { C, blatt, boden, bolzen, el, geschw as geschw0, kiste, kraft as kraft0, line, massH, massV, mittellinie, moment, ref, txt, gross } from '../../../core/draw/svg';
+import { breite, freistellen, massVNeben, RAND } from '../bild-hilfe';
 import { fmt } from '../../../core/zahl';
 
 // Pfeil-Beschriftung grösser für das Handy (Schrift 18 statt 15)
@@ -68,7 +69,7 @@ export function bremse(p: { FN: number; d: number }, o: { FR?: string; M?: strin
   moment(s, cx, cy, 34, true);
   gl(s, cx, cy + 56, o.M ?? 'M = ?', { 'text-anchor': 'middle', 'font-size': 18 });
   kl(s, cx + r + 10, cy + 4, 'Drehrichtung', { fill: C.M });
-  massV(s, cy - r, cy + r, cx - r - 70, `d = ${p.d}`, cx - 4);
+  massV(s, cy - r, cy + r, cx - r - 148, `d = ${p.d}`, cx - 4);
   return s;
 }
 
@@ -88,14 +89,17 @@ export function ebene(
     kt(s, c[0] - u[0] * o.comp[0] - 8, c[1] - u[1] * o.comp[0] + 4, o.FH ?? 'F_H', { 'text-anchor': 'end' });
     if (o.compN !== false) {
       line(s, c[0], c[1], c[0] - n[0] * o.comp[1], c[1] - n[1] * o.comp[1], { stroke: '#e08aa9', 'stroke-width': 3, 'marker-end': ref(s, 'F') });
-      kt(s, c[0] - n[0] * o.comp[1] + 12, c[1] - n[1] * o.comp[1] + 8, o.FN ?? 'F_N');
+      // Flache Ebene: F_N liegt fast auf F_G, die Beschriftung steht darum höher als die von F_G
+      const t = p.al < 25 ? 0.72 : 1;
+      kt(s, c[0] - n[0] * o.comp[1] * t + 12, c[1] - n[1] * o.comp[1] * t + 8, o.FN ?? 'F_N', RAND);
     }
   }
   // F_G-Beschriftung unter der Pfeilspitze (mit weissem Rand), damit sie F_R und F_H nicht trifft
   kraft(s, c[0], c[1], c[0], c[1] + 78, o.FG ?? 'F_G', c[0], c[1] + 100, { 'text-anchor': 'middle', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' });
   if (o.F) kraft(s, c[0] + u[0] * 34, c[1] + u[1] * 34, c[0] + u[0] * 112, c[1] + u[1] * 112, o.F, c[0] + u[0] * 112 - 4, c[1] + u[1] * 112 - 12, { 'text-anchor': 'end' });
   if (o.FR) kraft(s, M[0] - u[0] * 36 + n[0] * 4, M[1] - u[1] * 36 + n[1] * 4, M[0] - u[0] * 96 + n[0] * 4, M[1] - u[1] * 96 + n[1] * 4, o.FR, M[0] - u[0] * 96 - 8, M[1] - u[1] * 96 - 10, { 'text-anchor': 'end', 'font-size': 17 });
-  if (o.h) massV(s, T[1], 262, B[0] + 34, o.h, B[0]);
+  // Niedrige Ebene: Höhenzahl waagrecht neben das Mass, sie ist länger als die Masslinie
+  if (o.h) { if (bh < breite(o.h, 15) + 8) massVNeben(s, T[1], 262, B[0] + 20, o.h, B[0], 'r', { 'font-size': 17 }); else massV(s, T[1], 262, B[0] + 34, o.h, B[0]); }
   if (o.l) {
     const q = [A[0] + bw * 0.82 - n[0] * 14, 262 - bh * 0.82 - n[1] * 14];
     s.append(el('rect', { x: q[0] - 34, y: q[1] - 13, width: 68, height: 18, rx: 3, fill: '#e6e7ea', transform: `rotate(${deg} ${q[0]} ${q[1]})` }));
@@ -201,7 +205,7 @@ export function schlitten(p: { FG: number; a: number; b: number }, o: { FA?: str
   kraft(s, xB, y + 110, xB, y + 14, o.FB ?? 'F_B = ?', xB + 10, y + 100);
   massH(s, xA, xF, y - 98, `${p.a}`, y - 80);
   massH(s, xF, xB, y - 98, `${p.b}`, y - 80);
-  kl(s, 600, y + 80, 'Wälzkörper', { 'text-anchor': 'end', 'font-size': 16 });
+  kl(s, xB - 18, y + 80, 'Wälzkörper', { 'text-anchor': 'end', 'font-size': 16 });
   return s;
 }
 
@@ -240,7 +244,7 @@ export function schraubenverbindung(p: { F: number; mu: number; n: number }, o: 
   kraft(s, 90, y + 15, 30, y + 15);
   kt(s, 30, y + 50, `F = ${fmt(p.F)} kN`);
   kraft(s, 550, y - 15, 610, y - 15);
-  kt(s, 610, y - 30, `F = ${fmt(p.F)} kN`, { 'text-anchor': 'end' });
+  kt(s, 610, y - 40, `F = ${fmt(p.F)} kN`, { 'text-anchor': 'end' });
   txt(s, 30, 30, `μ = ${fmt(p.mu)}, ${p.n} Schrauben, 1 Reibfläche`, { 'font-size': 18 });
   return s;
 }
@@ -250,7 +254,7 @@ export function getriebewelle(
   p: { F1: number; F2: number; a: number; b: number; l: number; dA: number; dB: number },
   o: { FA?: string; FB?: string } = {},
 ) {
-  const s = blatt(320, 'Getriebewelle in Gleitlagern'), k = 440 / p.l, xA = 100, X = (v: number) => xA + v * k, y = 160;
+  const s = blatt(346, 'Getriebewelle in Gleitlagern'), k = 440 / p.l, xA = 100, X = (v: number) => xA + v * k, y = 160;
   const x1 = X(p.a), x2 = X(p.a + p.b), xB = X(p.l);
   s.append(el('rect', { x: xA - 20, y: y - 22, width: xB - xA + 40, height: 44, rx: 6, ...ROT }));
   mittellinie(s, xA - 40, y, xB + 40, y);
@@ -261,13 +265,14 @@ export function getriebewelle(
   });
   kraft(s, x1, y - 150, x1, y - 94, `F_1 = ${fmt(p.F1)} kN`, x1 + 8, y - 136);
   kraft(s, x2, y - 130, x2, y - 74, `F_2 = ${fmt(p.F2)} kN`, x2 + 8, y - 116);
-  kraft(s, xA, y + 100, xA, y + 42, o.FA ?? 'F_A = ?', xA + 10, y + 90, { 'font-size': 17 });
-  kraft(s, xB, y + 100, xB, y + 42, o.FB ?? 'F_B = ?', xB - 10, y + 90, { 'font-size': 17, 'text-anchor': 'end' });
+  kraft(s, xA, y + 100, xA, y + 42, o.FA ?? 'F_A = ?', xA + 10, y + 108, { 'font-size': 17 });
+  kraft(s, xB, y + 100, xB, y + 42, o.FB ?? 'F_B = ?', xB - 10, y + 108, { 'font-size': 17, 'text-anchor': 'end' });
   txt(s, xA, y - 46, 'A', { 'font-weight': 600, 'text-anchor': 'middle' });
   txt(s, xB, y - 46, 'B', { 'font-weight': 600, 'text-anchor': 'middle' });
-  massH(s, xA, x1, y + 122, `${p.a}`, y + 40);
-  massH(s, x1, x2, y + 122, `${p.b}`, y + 40);
-  massH(s, xA, xB, y + 146, `${p.l}`, y + 40);
+  massH(s, xA, x1, y + 146, `${p.a}`, y + 40);
+  massH(s, x1, x2, y + 146, `${p.b}`, y + 40);
+  massH(s, xA, xB, y + 170, `${p.l}`, y + 40);
+  freistellen(s, /^F[AB]/); // die Masshilfslinien der Räder laufen dahinter durch
   kl(s, xA - 24, y - 60, `ø${p.dA}`, { fill: C.L, 'text-anchor': 'end' });
   kl(s, xB + 24, y - 60, `ø${p.dB}`, { fill: C.L });
   return gross(s, 16); // am Handy sonst unter 9 px
@@ -286,9 +291,9 @@ export function tor(p: { L: number; a: number; b: number; xs: number; FG: number
     s.append(el('circle', { cx: x, cy: yR - 2, r: 14, fill: C.STAHL, stroke: C.STAHLRAND }));
     bolzen(s, x, yR - 2);
   });
-  txt(s, xA - 20, yR - 24, 'A', { 'font-size': 17, 'font-weight': 600 });
-  txt(s, xB + 8, yR - 24, 'B', { 'font-size': 17, 'font-weight': 600 });
-  kraft(s, xS, 110, xS, 170, `F_G = ${p.FG} N`, xS + 8, 130, { 'font-size': 17 });
+  txt(s, xA - 20, yR + 6, 'A', { 'text-anchor': 'end', 'font-size': 17, 'font-weight': 600 });
+  txt(s, xB + 20, yR + 6, 'B', { 'font-size': 17, 'font-weight': 600 });
+  kraft(s, xS, 110, xS, 170, `F_G = ${p.FG} N`, xS + 10, 130, { 'font-size': 17, ...RAND });
   kraft(s, x0 - 10, 150, x0 - 70, 150, 'F = ?', x0 - 43, 138, { 'font-size': 17, 'text-anchor': 'middle' });
   massH(s, xA, xS, 40, `${fmt(p.xs - p.a)} m`, 110);
   massH(s, xA, xB, yR + 56, `${fmt(p.b - p.a)} m`, yR + 14);
@@ -327,7 +332,7 @@ export function gleitlager(p: { d?: number }, o: { FN: string; FR?: string; M?: 
   // Reibungskraft am Berührpunkt unten, gegen die Drehrichtung (Welle dreht links herum)
   kraft(s, cx - 6, cy + r + 2, cx + 70, cy + r + 2, o.FR ?? 'F_R', cx + 78, cy + r + 8);
   moment(s, cx, cy + 2, 40, false);
-  gl(s, cx - 56, cy - 46, o.M ?? 'M_R = ?', { 'text-anchor': 'end' });
+  gl(s, cx, cy + 48, o.M ?? 'M_R = ?', { 'text-anchor': 'middle' });
   if (p.d) massV(s, cy + 2 - r, cy + 2 + r, cx - r - 74, `d = ${p.d}`, cx - 10);
   if (o.paar) kl(s, 24, 30, o.paar, { 'font-size': 15, fill: C.GRAU });
   return s;
@@ -342,7 +347,7 @@ export function gleitlager(p: { d?: number }, o: { FN: string; FR?: string; M?: 
  */
 export function lamellen(o: { n?: number; FN?: string; d?: string; mu?: string; M?: string; zaehl?: boolean } = {}) {
   const s = blatt(330, 'Lamellenkupplung im Halbschnitt');
-  const n = o.n ?? 4, ax = 280, x0 = 225, dx = 32;
+  const n = o.n ?? 4, ax = 280, x0 = 225, dx = Math.min(32, 375 / (2 * n + 1)); // viele Lamellen enger, sonst läuft der Korb aus dem Blatt
   const xEnd = x0 + (2 * n + 1) * dx - 18;
   // Welle (Hälfte) und Nabe
   s.append(el('rect', { x: 70, y: ax - 34, width: 540, height: 34, fill: C.STAHL, stroke: C.STAHLRAND }));
@@ -406,10 +411,10 @@ export function antriebsrad(o: { m?: string; FN?: string; FR?: string; M?: strin
   if (o.FN) kraft(s, cx, 296, cx, cy + r + 4, o.FN, cx + 10, 292, { 'font-size': 18 });
   if (o.FR) kraft(s, cx - 4, cy + r + 2, cx - 104, cy + r + 2, o.FR, cx - 108, cy + r - 6, { 'text-anchor': 'end' });
   if (o.d) {
-    line(s, cx + r + 22, cy - r, cx + r + 22, cy + r, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
-    line(s, cx, cy - r, cx + r + 28, cy - r);
-    line(s, cx, cy + r, cx + r + 28, cy + r);
-    const tx = cx + r + 14;
+    line(s, cx + r + 38, cy - r, cx + r + 38, cy + r, { 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') });
+    line(s, cx, cy - r, cx + r + 44, cy - r);
+    line(s, cx, cy + r, cx + r + 44, cy + r);
+    const tx = cx + r + 30;
     txt(s, tx, cy, o.d, { fill: C.L, 'font-size': 18, 'text-anchor': 'middle', transform: `rotate(-90 ${tx} ${cy})` });
   }
   if (o.mu) txt(s, 30, 30, o.mu, { 'font-size': 18 });

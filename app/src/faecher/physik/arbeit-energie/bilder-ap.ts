@@ -1,6 +1,7 @@
 // Bilder zu ap.ts (Abgleich Arbeitsbuch Physik, 22.12.2026). Eigene Motive, schematisch.
 // Referenzen im Bildkatalog: K0605 (Fadenpendel mit α und h).
 import { C, blatt, boden, el, geschw, gross, kraft, line, massH, massV, mittellinie, txt } from '../../../core/draw/svg';
+import { breite } from '../bild-hilfe';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -132,6 +133,10 @@ export function federRampe(al: number, o: { R: string; s1: string; al: string; m
   g.append(el('rect', { x: -23, y: -40, width: 46, height: 40, fill: '#e4edf7', stroke: C.STAHLRAND, 'stroke-width': 2, 'stroke-dasharray': '5 3' }));
   s.append(g);
   txt(s, xk - 40, yk - 34, 'v = 0', { fill: C.V, 'font-weight': 600, 'font-size': T, 'text-anchor': 'end' });
-  if (o.h) massV(s, yk, yG, 620, o.h, xk);
+  if (o.h) {
+    const eng = yG - yk < breite(o.h, T) + 6; // kleine Höhe: Zahl unter das Mass
+    massV(s, yk, yG, 620, eng ? '' : o.h, xk);
+    if (eng) txt(s, 636, yG + 40, o.h, { fill: C.L, 'font-size': T, 'text-anchor': 'end' });
+  }
   return gross(s, T);
 }

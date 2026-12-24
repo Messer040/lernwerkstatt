@@ -1,6 +1,7 @@
 // Bauteilbilder für das Kapitel Beschleunigungs- und Gewichtskraft.
 // Kräfte magenta, Geschwindigkeit und Beschleunigung orange (feste Farben).
 import { C, blatt, boden, el, geschw as geschw0, kiste, kraft as kraft0, gross, line, massV, ref, saeulen as saeulen0, seil, txt } from '../../../core/draw/svg';
+import { freistellen } from '../bild-hilfe';
 
 // Pfeil-Beschriftung grösser für das Handy (Schrift 18 statt 15)
 type Attrs = Record<string, string | number>;
@@ -107,7 +108,7 @@ export function hubzylinder(o: { m?: string; F?: string }) {
   if (o.m) txt(s, cx, 90, o.m, { 'text-anchor': 'middle', 'font-size': 18 });
   s.append(el('rect', { x: cx - 20, y: 126, width: 40, height: 124, ...GRAU }));
   s.append(el('rect', { x: cx - 8, y: 126, width: 16, height: 60, fill: C.STAHL, stroke: C.STAHLRAND }));
-  kl(s, cx + 30, 226, 'Hubzylinder');
+  kl(s, cx - 30, 226, 'Hubzylinder', { 'text-anchor': 'end' });
   if (o.F) kraft(s, cx + 120, 210, cx + 120, 130, o.F, cx + 132, 176);
   return s;
 }
@@ -129,10 +130,10 @@ export function hebebuehne(o: { m?: string; FG?: string }) {
 export function fallend(o: { m?: string; h?: string; F?: string }) {
   const s = blatt(300, 'Fallendes Bauteil');
   boden(s, 200, 262, 240, 14);
-  kiste(s, 285, 50, 70, 50);
+  kiste(s, 272, 50, 96, 50);
   if (o.m) txt(s, 320, 80, o.m, { 'text-anchor': 'middle', 'font-size': 18 });
-  gestrichelt(s, 285, 212, 70, 50);
-  if (o.h) massV(s, 100, 262, 250, o.h, 281);
+  gestrichelt(s, 272, 212, 96, 50);
+  if (o.h) massV(s, 100, 262, 236, o.h, 268);
   if (o.F) kraft(s, 320, 104, 320, 180, o.F, 330, 150);
   return s;
 }
@@ -141,7 +142,7 @@ export function fallend(o: { m?: string; h?: string; F?: string }) {
 export function aufzug(o: { m?: string; FS?: string; FG?: string; a?: string; ab?: boolean }) {
   const s = blatt(300, 'Aufzug');
   s.append(el('rect', { x: 150, y: 10, width: 320, height: 280, fill: 'none', stroke: '#555', 'stroke-width': 2 }));
-  s.append(el('rect', { x: 250, y: 110, width: 100, height: 80, rx: 4, fill: C.STAHL, stroke: C.STAHLRAND }));
+  s.append(el('rect', { x: 242, y: 110, width: 116, height: 80, rx: 4, fill: C.STAHL, stroke: C.STAHLRAND }));
   seil(s, 300, 10, 300, 110);
   if (o.m) txt(s, 300, 155, o.m, { 'text-anchor': 'middle', 'font-size': 17 });
   if (o.FS) kraft(s, 325, 104, 325, 34, o.FS, 335, 64);
@@ -181,6 +182,7 @@ export function vt(
     dv?: number;
     vmax?: number;
     vl?: string;
+    tl?: string;
     titel?: string;
     marken?: { t: number; v: number; text: string; dx?: number; dy?: number }[];
   },
@@ -194,19 +196,19 @@ export function vt(
   for (let i = 0; i * dt <= o.tmax; i++) {
     const t = i * dt;
     line(s, X(t), y0, X(t), y0 - H, { stroke: '#d0d4da' });
-    txt(s, X(t), y0 + 20, String(t), { 'text-anchor': 'middle', 'font-size': 16 });
+    txt(s, X(t), y0 + 20, String(t), { 'text-anchor': 'middle', 'font-size': 17 });
   }
   for (let i = 0; i * dv <= vm; i++) {
     const v = i * dv;
     line(s, x0, Y(v), x0 + W, Y(v), { stroke: '#d0d4da' });
-    txt(s, x0 - 8, Y(v) + 4, String(v), { 'text-anchor': 'end', 'font-size': 16 });
+    txt(s, x0 - 8, Y(v) + 4, String(v), { 'text-anchor': 'end', 'font-size': 17 });
   }
   line(s, x0, y0, x0 + W + 20, y0, { 'marker-end': ref(s, 'D') });
   line(s, x0, y0, x0, y0 - H - 20, { 'marker-end': ref(s, 'D') });
   s.append(
     el('polyline', { points: pts.map((q) => `${X(q[0])},${Y(q[1])}`).join(' '), fill: 'none', stroke: C.V, 'stroke-width': 3.5 }),
   );
-  txt(s, x0 + W + 26, y0 + 5, 't in s', { 'font-size': 17 });
+  txt(s, x0 + W + 26, y0 + 5, o.tl ?? 't in s', { 'font-size': 17 });
   txt(s, x0, y0 - H - 30, o.vl ?? 'v in m/s', { 'font-size': 17, fill: C.V, 'font-weight': 600, 'text-anchor': 'middle' });
   if (o.titel) txt(s, x0 + W, 30, o.titel, { 'font-size': 17, 'text-anchor': 'end' });
   (o.marken ?? []).forEach((m) =>
@@ -235,7 +237,7 @@ export function kreisbahn(o: { m?: string; r?: string; v?: string; F?: string; n
   s.append(el('circle', { cx: mx, cy: my, r: 16, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
   if (o.m) txt(s, mx + 22, my + 6, o.m, { 'font-size': 17 });
   geschw(s, mx, my - 20, mx, my - 110, o.v ?? 'v', mx + 12, my - 80);
-  return s;
+  return freistellen(s, o.r ?? '', o.F ?? '', o.n ?? ''); // die Kreisbahn läuft sonst durch die Schrift
 }
 
 /**

@@ -150,7 +150,7 @@ export function hallenkran(o: { vH: number; vW: number; res?: boolean; labH?: st
   seil(s, xc, yB + 8, xc, hy);
   kiste(s, xc - 20, hy + 10, 40, 40);
   // Massstab so, dass das Geschwindigkeitsdreieck gross genug ist: sonst decken sich «v» und «α»
-  const k = Math.min(9, 150 / o.vH, 290 / o.vW), x0 = xc + 26, y0 = hy + 30, mx = o.vW * k, my = o.vH * k;
+  const k = Math.min(9, 150 / o.vH, 210 / o.vW), x0 = xc + 26, y0 = hy + 30, mx = o.vW * k, my = o.vH * k;
   geschw(s, x0, y0, x0 + mx, y0, o.labW ?? `v_W = ${fmt(o.vW)} m/min`, x0 + 4, y0 + 18);
   geschw(s, x0, y0, x0, y0 - my, o.labH ?? `v_H = ${fmt(o.vH)} m/min`, x0 + 6, y0 - my - 6);
   if (o.res) {
@@ -161,8 +161,8 @@ export function hallenkran(o: { vH: number; vW: number; res?: boolean; labH?: st
   }
   const al = Math.atan2(o.vH, o.vW);
   s.append(el('path', { d: `M${x0 + 40},${y0} A40,40 0 0 0 ${x0 + 40 * Math.cos(al)},${y0 - 40 * Math.sin(al)}`, fill: 'none', stroke: C.INK }));
-  txt(s, x0 + 46, y0 - 8, 'α', { 'font-size': 14 });
-  return gross(s, 17); // am Handy sonst unter 9 px
+  txt(s, x0 + Math.max(46, 26 / Math.tan(al)), y0 - 7, 'α', { 'font-size': 14 });
+  return gross(s, 18); // am Handy sonst unter 9 px
 }
 
 /** Förderband mit Paket. */

@@ -2,6 +2,7 @@
 // Längen blau (feste Farbe). Blech wie bei Stäben: blauer Rand, hellblaue Füllung.
 import { fmt } from '../../../core/zahl';
 import { C, blatt, el, line, stab, txt } from '../../../core/draw/svg';
+import { breite } from '../bild-hilfe';
 
 type S = SVGSVGElement;
 type P = [number, number];
@@ -66,8 +67,9 @@ function schenkel(s: S, px: P[], texte: (string | undefined)[], th: number) {
       nx = -nx;
       ny = -ny;
     }
-    const d = th / 2 + 12;
     const an = nx > 0.4 ? 'start' : nx < -0.4 ? 'end' : 'middle';
+    // Bei leicht schrägem Schenkel braucht der mittige Text mehr Abstand
+    const d = th / 2 + 12 + (an === 'middle' ? (Math.abs(nx) * breite(t, 19)) / 2 : 0);
     txt(s, mx + nx * d, my + ny * d + 5, t, { fill: C.L, 'font-size': 19, 'text-anchor': an });
   });
 }

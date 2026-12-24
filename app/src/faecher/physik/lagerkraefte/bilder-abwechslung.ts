@@ -3,6 +3,7 @@
 // Farben: Kräfte magenta, Längen blau. Welle mit Absatzkanten über den ganzen grösseren ⌀.
 import { C, LB, blatt, boden, el, gross, kraft, line, massH, mittellinie, ref, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
+import { breite, massLinks } from '../bild-hilfe';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -104,7 +105,13 @@ function freiAuf(s: S, y: number, p: Frei) {
   if (p.Bunten) kraft(s, X(p.b), y - 66, X(p.b), y - 12, p.B, tx, y - 44, ta);
   else kraft(s, X(p.b), y + 66, X(p.b), y + 13, p.B, tx, y + 58, ta);
   if (p.last) kraft(s, X(p.L), y - 66, X(p.L), y - 12, p.last, X(p.L) - 10, y - 44, { 'text-anchor': 'end' });
-  p.masse.forEach(([v, b, t, r]) => massH(s, X(v), X(b), y + 98 + r * 32, t, y + (v === p.a || v === p.b ? 68 : 12), y + (b === p.b || b === p.a ? 68 : 12)));
+  p.masse.forEach(([v, b, t, r]) => {
+    const y1 = y + (v === p.a || v === p.b ? 68 : 12), y2 = y + (b === p.b || b === p.a ? 68 : 12), ym = y + 98 + r * 32;
+    // Kurzes Mass: Zahl aussen neben der Masslinie, links vom ersten oder rechts vom letzten Mass
+    const eng = (b - v) * k < breite(t, 18) + 14;
+    if (eng && v < p.L / 2) massLinks(s, X(v), X(b), ym, t, y1, y2);
+    else massH(s, X(v), X(b), ym, t, y1, y2, { aussen: eng });
+  });
 }
 /** Ein freigemachter Träger als Lösungsskizze. */
 export function skizze(p: Frei, titel: string): S {

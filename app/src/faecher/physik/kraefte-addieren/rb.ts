@@ -29,16 +29,16 @@ function zerspanen(p: { Fc: number; Ff: number }, res: boolean) {
   s.append(el('polygon', { points: `${tx},${ty - 10} ${tx + 190},${ty - 10} ${tx + 190},${ty + 26} ${tx + 26},${ty + 26} ${tx},${ty + 4}`, fill: C.HOLZ, stroke: '#555' }));
   const k = 120 / Math.max(p.Fc, p.Ff);
   const ex = tx + p.Ff * k, ey = ty + p.Fc * k;
-  kraft(s, tx, ty, tx, ey, `F_c = ${fmt(p.Fc)} N`, tx - 10, ey - 8, { 'text-anchor': 'end' });
+  kraft(s, tx, ty, tx, ey, `F_c = ${fmt(p.Fc)} N`, tx - 10, ey + 8, { 'text-anchor': 'end' });
   kraft(s, tx, ty, ex, ty, '', 0, 0);
-  txt(s, tx + 34, ty + 52, `F_f = ${fmt(p.Ff)} N`, { fill: C.F, 'font-weight': 600, 'font-size': 18 });
+  txt(s, tx + 26, ty - 22, `F_f = ${fmt(p.Ff)} N`, { fill: C.F, 'font-weight': 600, 'font-size': 18 });
   if (res) {
     line(s, ex, ty, ex, ey, { stroke: C.GRAU, 'stroke-dasharray': '5 4' });
     line(s, tx, ey, ex, ey, { stroke: C.GRAU, 'stroke-dasharray': '5 4' });
     resultierende(s, tx, ty, ex, ey, 'F_r', ex + 10, ey + 6);
-    const a = Math.atan2(p.Fc, p.Ff), ra = 42;
+    const a = Math.atan2(p.Fc, p.Ff), ra = 50;
     s.append(el('path', { d: `M${tx + ra},${ty} A${ra},${ra} 0 0 1 ${tx + ra * Math.cos(a)},${ty + ra * Math.sin(a)}`, fill: 'none', stroke: C.INK }));
-    txt(s, tx + 46, ty + 30, 'α', { 'font-size': 17 });
+    txt(s, tx + 34 * Math.cos(a / 2), ty + 34 * Math.sin(a / 2) + 5, 'α', { 'font-size': 17, 'text-anchor': 'middle' });
   }
   txt(s, 20, 285, 'Werkstück dreht, Meissel sticht ein', { 'font-size': 17 });
   return s;
@@ -57,18 +57,21 @@ function traktoren(p: { F1: number; F2: number; g1: number; g2: number }, o: { l
     // Traktor als Kasten mit zwei Rädern, quer zum Seil
     s.append(el('rect', { x: tx - 34, y: ty - 18, width: 52, height: 36, rx: 5, fill: '#cfe0f3', stroke: C.STAHLRAND, transform: `rotate(${deg(Math.atan2(uy, ux)) + 180} ${tx} ${ty})` }));
     const kL = 60 + (F / Math.max(p.F1, p.F2)) * 110;
-    kraft(s, bx + ux * 26, by + uy * 26, bx + ux * (26 + kL), by + uy * (26 + kL), lab, bx + ux * (26 + kL) + 6, by + uy * (26 + kL) + (oben ? -12 : 26), { 'text-anchor': 'middle' });
+    kraft(s, bx + ux * 26, by + uy * 26, bx + ux * (26 + kL), by + uy * (26 + kL), lab, bx + ux * (26 + kL * 0.6) + Math.sin(a) * 14, by + uy * (26 + kL * 0.6) + Math.cos(a) * (oben ? -14 : 28)); // neben dem Seil, aussen
   };
   zieh(p.g2, p.F2, o.lab2, true);
   zieh(p.g1, p.F1, o.lab1, false);
   // Winkel zur Waagrechten
   line(s, bx - 130, by, bx - 26, by, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
   txt(s, bx - 108, by - 12, `${p.g2}°`, { 'font-size': 17 });
-  txt(s, bx - 108, by + 26, `${p.g1}°`, { 'font-size': 17 });
+  if (!o.res) txt(s, bx - 108, by + 26, `${p.g1}°`, { 'font-size': 17 });
   if (o.res) {
     const F1x = -p.F1 * Math.cos(rad(p.g1)), F1y = p.F1 * Math.sin(rad(p.g1)), F2x = -p.F2 * Math.cos(rad(p.g2)), F2y = -p.F2 * Math.sin(rad(p.g2));
     const Rx = F1x + F2x, Ry = F1y + F2y, k = 230 / Math.hypot(Rx, Ry);
     resultierende(s, bx - 26, by, bx - 26 + Rx * k, by + Ry * k, o.res, bx - 26 + Rx * k - 10, by + Ry * k + (Ry > 0 ? 30 : -12));
+    // Winkel unten zwischen F_r und F_1, damit F_r nicht durch die Zahl läuft
+    const w = (rad(p.g1) + Math.max(0, Math.atan2(Ry, -Rx))) / 2;
+    txt(s, bx - 128 * Math.cos(w), by + 128 * Math.sin(w) + 6, `${p.g1}°`, { 'font-size': 17, 'text-anchor': 'middle' });
   }
   return s;
 }

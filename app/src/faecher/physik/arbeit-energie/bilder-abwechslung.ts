@@ -1,6 +1,7 @@
 // Bilder zu abwechslung.ts (Abwechslung Runde 1, 22.12.2026). Eigene Motive.
 // Referenzen im Bildkatalog: K0438 (Federkennlinie), K0604 (Rollbahn), K0484 (Scheibenbremse).
 import { C, blatt, boden, el, geschw, gross, kraft, line, massH, massV, ref, txt } from '../../../core/draw/svg';
+import { breite } from '../bild-hilfe';
 
 type S = SVGSVGElement;
 type A = Record<string, string | number>;
@@ -23,7 +24,7 @@ export function federLaenge(p: { L0: number; s: number }, o: { L0: string; s: st
   const s = blatt(320, 'Zugfeder unbelastet und belastet'), k = Math.min(430 / (p.L0 + p.s), 1.3), x0 = 70;
   const x1 = x0 + p.L0 * k, x2 = x1 + p.s * k;
   boden(s, x0 - 22, 50, 22, 190);
-  massH(s, x0, x1, 36, o.L0, 66);
+  massH(s, x0, x1, 36, o.L0, 66, 66, { aussen: x1 - x0 < breite(o.L0, T) + 6 });
   feder(s, x0, 80, x1, 80);
   mitte(s, x1 + 80, 86, 'unbelastet', { fill: C.GRAU });
   massH(s, x1, x2, 146, '', 84, 192);

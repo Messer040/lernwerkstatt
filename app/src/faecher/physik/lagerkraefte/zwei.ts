@@ -19,6 +19,12 @@ const stdLoesung = (F: number, a: number, ll: number, u: string) => {
   ];
 };
 
+/** Balken mit Kiste (l33): Masse der Reihe nach von A nach B, F_1 auf der äusseren Seite. */
+const balkenKiste = (p: { l: number; a: number; F1: number; FG: number }) => {
+  const m = p.l / 2, links = p.a <= m, pts = [...new Set([0, p.a, m, p.l])].sort((x, y) => x - y);
+  return B.traeger({ l: p.l, loads: [{ x: p.a, F: p.F1, lab: `F_1 = ${p.F1} N`, box: true, anc: links }, { x: m, F: p.FG, lab: `F_G = ${p.FG} N`, anc: !links }] }, { segs: pts.slice(1).map((v, i) => `${fmt(Math.round((v - pts[i]) * 100) / 100)} m`) });
+};
+
 export const ZWEI: Task[] = [
   task({
     id: 'l1', karte: 'zwei', stufe: 1, familie: 'rechnen',
@@ -556,11 +562,7 @@ export const ZWEI: Task[] = [
     }),
     // Kiste links der Mitte: F_1 links vom Pfeil beschriften, sonst F_G links (sonst decken sich die Texte).
     // Masse in der Reihenfolge von A nach B, auch wenn die Kiste rechts der Mitte oder in der Mitte steht.
-    draw: (p) => {
-      const m = p.l / 2, links = p.a <= m;
-      const pts = [...new Set([0, p.a, m, p.l])].sort((x, y) => x - y);
-      return B.traeger({ l: p.l, loads: [{ x: p.a, F: p.F1, lab: `F_1 = ${p.F1} N`, box: true, anc: links }, { x: m, F: p.FG, lab: `F_G = ${p.FG} N`, anc: !links }] }, { segs: pts.slice(1).map((v, i) => `${fmt(Math.round((v - pts[i]) * 100) / 100)} m`) });
-    },
+    draw: (p) => balkenKiste(p),
     loesungsbild: (p) => {
       const FA = (p.F1 * (p.l - p.a) + p.FG * (p.l / 2)) / p.l;
       return B.ersatzbildB(p, { FA: `F_A = ${fmt(FA)} N`, FB: `F_B = ${fmt(p.F1 + p.FG - FA)} N` });
@@ -596,7 +598,7 @@ export const ZWEI: Task[] = [
       const l1 = p.l - p.a, lG = p.l / 2, FA = (p.F1 * l1 + p.FG * lG) / p.l;
       return {
         schritte: [
-          { cap: 'Das Bauteil: Ein Balken liegt in A und B auf. Darauf steht eine Kiste. Der Balken selbst wiegt auch etwas.', bild: () => B.traeger({ l: p.l, loads: [{ x: p.a, F: p.F1, lab: `F_1 = ${p.F1} N`, box: true, anc: true }, { x: p.l / 2, F: p.FG, lab: `F_G = ${p.FG} N` }] }, { segs: [`${fmt(p.a)} m`, `${fmt(p.l / 2 - p.a)} m`, `${fmt(p.l / 2)} m`] }) },
+          { cap: 'Das Bauteil: Ein Balken liegt in A und B auf. Darauf steht eine Kiste. Der Balken selbst wiegt auch etwas.', bild: () => balkenKiste(p)},
           { cap: 'Ersatzbild wie an der Tafel: Der Balken ist nur noch eine Linie. Die Lager werden durch F_A und F_B ersetzt.', bild: () => B.ersatzbildB(p, { stufe: 0 }) },
           { cap: 'Drehpunkt in B wählen. F_B hat dort keinen Hebelarm und fällt aus der Rechnung.', bild: () => B.ersatzbildB(p, { stufe: 1 }) },
           { cap: `Alle Hebelarme ab B messen, immer rechtwinklig zur Kraft: l_G = ${fmt(lG)} m, l_1 = ${fmt(l1)} m, l_A = ${fmt(p.l)} m.`, bild: () => B.ersatzbildB(p, { stufe: 2 }) },

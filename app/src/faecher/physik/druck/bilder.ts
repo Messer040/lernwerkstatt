@@ -33,7 +33,7 @@ const D2 = (s: S) => ({ 'marker-start': ref(s, 'D'), 'marker-end': ref(s, 'D') }
 function mV(s: S, x: number, y1: number, y2: number, t: string, grund = '#fff') {
   line(s, x, y1, x, y2, D2(s));
   const my = (y1 + y2) / 2;
-  TM(s, x - 7, my, t, { ...LT, 'paint-order': 'stroke', stroke: grund, 'stroke-width': 8, transform: `rotate(-90 ${x - 7} ${my})` });
+  TM(s, x - 7, my, t, { ...LT, 'paint-order': 'stroke', stroke: grund, 'stroke-width': 4, transform: `rotate(-90 ${x - 7} ${my})` });
 }
 /** Mass waagrecht, Zahl über der Linie oder rechts daneben */
 function mH(s: S, x1: number, x2: number, y: number, t: string, ya: number, neben = false, yb = ya) {

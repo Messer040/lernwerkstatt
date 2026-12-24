@@ -1,6 +1,7 @@
 // Bauteilbilder für das Kapitel «Lagerkräfte».
 import { C, balken, blatt, boden, bolzen, drehbock, el, gross, kiste, kraft, line, massH, massV, ref, resultierende, seil, stab, txt } from '../../../core/draw/svg';
 import { fmt } from '../../../core/zahl';
+import { breite, freistellen } from '../bild-hilfe';
 
 const HOLZ2 = '#f0c987';
 const HOLZ2R = '#8a6a3a';
@@ -30,10 +31,20 @@ export function traeger(
   // A und B näher an die Lager und Schrift 16: Das Bild wird schmaler, am Handy bleibt alle Schrift über 9 px
   txt(s, XA - 34, y + 40, 'A', { 'font-weight': 600, 'font-size': 16 });
   txt(s, XB + 25, y + 40, 'B', { 'font-weight': 600, 'font-size': 16 });
+  // Beschriftung der Lasten: wenn möglich auf der gewünschten Seite, sonst dort, wo weder eine Masshilfslinie (A, B),
+  // noch ein anderer Kraftpfeil, noch eine andere Beschriftung liegt. Breite eher grosszügig geschätzt.
+  const belegt: [number, number][] = [], striche = [XA, XB, ...p.loads.map((q) => X(q.x))];
+  const seite = (x: number, lab: string, anc?: boolean): boolean => {
+    const w = breite(lab, 16) + 4, li: [number, number] = [x - 9 - w, x - 9], re: [number, number] = [x + 9, x + 9 + w];
+    const frei = ([a, b]: [number, number]) => a > 2 && b < 638 && !striche.some((v) => v > a - 2 && v < b + 2) && !belegt.some(([c, d]) => c < b + 4 && d > a - 4);
+    const links = anc ? frei(li) || !frei(re) : !frei(re) && frei(li);
+    belegt.push(links ? li : re);
+    return links;
+  };
   p.loads.forEach((q) => {
     if (q.box) kiste(s, X(q.x) - 22, y - 8 - 34, 44, 34);
     // Schrift 16: Lösungsbilder sind breit, mit 15 fiel sie am Handy knapp unter 9 px
-    kraft(s, X(q.x), y - (q.box ? 46 : 64), X(q.x), y - 10, q.lab, X(q.x) + 9, y - (q.box ? 52 : 44), { 'font-size': 16, ...(q.anc ? { 'text-anchor': 'end', dx: -18 } : {}) });
+    kraft(s, X(q.x), y - (q.box ? 46 : 64), X(q.x), y - 10, q.lab, X(q.x) + 9, y - (q.box ? 52 : 44), { 'font-size': 16, ...(seite(X(q.x), q.lab, q.anc) ? { 'text-anchor': 'end', dx: -18 } : {}) });
   });
   const R = (x: number, lab: string, neg?: boolean) => {
     // Lange Beschriftung am rechten Rand: links vom Pfeil, damit sie im Blatt bleibt
@@ -52,6 +63,7 @@ export function traeger(
   // Mass von B aus (Drehpunkt B, Tabellenbuch S. 34)
   if (o.exB) massH(s, X(o.exB[0]), XB, y - 118, o.exB[1], y - 12);
   if (o.tot) massH(s, XA, XB, y - 142, o.tot, y - 12);
+  freistellen(s, ...p.loads.map((q) => q.lab).filter(Boolean)); // ist es auf beiden Seiten eng, läuft keine Hilfslinie durch die Schrift
   return gross(s, 16); // am Handy sonst unter 9 px
 }
 
@@ -59,16 +71,16 @@ export function traeger(
 export function pratze(p: { F: number; a: number; b: number }, o: { RA?: string; RB?: string } = {}) {
   const s = blatt(290, 'Spannpratze am Frästisch');
   const k = 2.4, xA = 200, xS = xA + p.a * k, xB = xA + (p.a + p.b) * k;
-  boden(s, 120, 215, 360, 50);
-  kiste(s, 130, 165, xA - 130 + 34, 50);
-  s.append(el('rect', { x: xB - 34, y: 165, width: 130, height: 50, fill: C.GESTELL, stroke: '#555' }));
+  boden(s, 60, 215, xB + 140 - 60, 50);
+  kiste(s, 72, 165, xA - 72 + 34, 50);
+  s.append(el('rect', { x: xB - 34, y: 165, width: 164, height: 50, fill: C.GESTELL, stroke: '#555' }));
   s.append(el('rect', { x: xS - 24, y: 226, width: 48, height: 15, fill: '#cfe0f3', stroke: C.STAHLRAND }));
   s.append(el('rect', { x: xS - 5, y: 122, width: 10, height: 112, fill: '#cfe0f3', stroke: C.STAHLRAND }));
   balken(s, xA - 26, xB + 26, 150, 18);
   s.append(el('rect', { x: xS - 13, y: 126, width: 26, height: 15, fill: C.STAHL, stroke: C.STAHLRAND }));
-  txt(s, 136, 211, 'Werkstück', { 'font-size': 15 });
-  txt(s, xB + 92, 211, 'Stützklotz', { 'font-size': 15, 'text-anchor': 'end' });
-  txt(s, 130, 258, 'Frästisch', { 'font-size': 16 });
+  txt(s, 80, 209, 'Werkstück', { 'font-size': 15 });
+  txt(s, xB + 122, 209, 'Stützklotz', { 'font-size': 15, 'text-anchor': 'end' });
+  txt(s, 72, 258, 'Frästisch', { 'font-size': 16 });
   txt(s, xA - 22, 138, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   txt(s, xB + 22, 138, 'B', { 'font-weight': 600 });
   kraft(s, xS, 50, xS, 120, `F_Sch = ${p.F} kN`, xS + 10, 66);
@@ -106,14 +118,15 @@ export function sprungbrett(p: { L: number; a: number; F: number }, o: { res?: b
   person(s, xE - 16, y - 6, 70);
   kraft(s, xE - 4, y - 110, xE - 4, y - 12, `F = ${p.F} N`, xE - 10, y - 96, { 'text-anchor': 'end' });
   if (o.res) {
-    kraft(s, xA, y + 6, xA, y + 56, `F_A = ${fmt((p.F * (p.L - p.a)) / p.a)} N`, xA + 10, y + 50);
+    kraft(s, xA, y + 6, xA, y + 56, `F_A = ${fmt((p.F * (p.L - p.a)) / p.a)} N`, xA + 10, y + 80);
     kraft(s, xB, y + 70, xB, y + 16, `F_B = ${fmt((p.F * p.L) / p.a)} N`, xB + 10, y + 58);
   } else {
-    kraft(s, xA, y + 6, xA, y + 56, 'F_A = ?', xA + 10, y + 50);
+    kraft(s, xA, y + 6, xA, y + 56, 'F_A = ?', xA + 10, y + 80);
     kraft(s, xB, y + 70, xB, y + 16, 'F_B = ?', xB + 10, y + 58);
   }
   massH(s, xA, xB, y + 182, `a = ${fmt(p.a)} m`, y + 158);
   massH(s, xA, xE, y + 206, `L = ${fmt(p.L)} m`, y);
+  freistellen(s, /^F[AB]/); // über Schraffur und Betonkante
   return gross(s, 17); // am Handy sonst unter 9 px
 }
 
@@ -202,17 +215,17 @@ export function anhaenger(
   s.append(el('circle', { cx: xB, cy: yG - 22, r: 22, fill: '#444' }));
   line(s, xB, yK - 14, xB, yG - 22, { stroke: '#555', 'stroke-width': 3 });
   kiste(s, X(p.x) - 26, yK - 110, 52, 50);
-  txt(s, X(p.x), yK - 118, 'Ladung', { 'font-size': 15, 'text-anchor': 'middle' });
-  kraft(s, X(p.x), yK - 90, X(p.x), yK - 30, o.F ?? `F = ${p.F} N`, X(p.x) + 30, yK - 82, { 'font-size': 16 });
+  txt(s, X(p.x) + 30, yK - 104, 'Ladung', { 'font-size': 15 });
+  kraft(s, X(p.x), yK - 90, X(p.x), yK - 30, o.F ?? `F = ${p.F} N`, X(p.x) + 30, yK - 80, { 'font-size': 16 });
   const xL = X(p.xL);
   kraft(s, xL, yK - 60, xL, yK - 14, o.FL ?? `F_L = ${p.FL} N`, xL + 8, yK - 24, { 'font-size': 16 });
   kraft(s, xA, yK + 60, xA, yK + 8, o.RA ?? 'F_A = ? (Stützlast)', xA + 10, yK + 50, { 'font-size': 16 });
   kraft(s, xB + 30, yG - 30, xB + 30, yG - 80, o.RB ?? 'F_B = ?', xB + 38, yG - 50, { 'font-size': 16 });
   txt(s, xA - 6, yK - 10, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
-  txt(s, xB - 28, yG - 8, 'B', { 'font-weight': 600 });
-  massH(s, xA, xB, yG + 34, `l = ${fmt(p.l)} m`, yG - 2);
+  txt(s, xB - 28, yG - 8, 'B', { 'font-weight': 600, 'text-anchor': 'end' });
+  massH(s, xA, xB, yG + 32, `l = ${fmt(p.l)} m`, yG - 2);
   massH(s, xA, X(p.x), 28, o.xlab ?? `x = ${fmt(p.x)} m`, yK - 110);
-  massH(s, xA, xL, yG + 52, `${fmt(p.xL)} m`, yG - 2);
+  massH(s, xA, xL, yG + 58, `${fmt(p.xL)} m`, yG - 2);
   return gross(s, 17); // am Handy sonst unter 9 px
 }
 
@@ -228,16 +241,16 @@ export function umlenk(p: { F: number }, o: { F1?: string; F2?: string; res?: st
   line(s, cx + r, cy, cx + r, 20, { stroke: '#444', 'stroke-width': 2.5 });
   s.append(el('circle', { cx, cy, r, fill: C.STAHL, stroke: C.STAHLRAND, 'stroke-width': 1.5 }));
   bolzen(s, cx, cy);
-  txt(s, cx - r - 6, cy - r + 4, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
+  txt(s, cx + r + 10, cy + 10, 'A', { 'font-weight': 600 });
   kraft(s, 170, cy + r, 90, cy + r, o.F1 ?? `F = ${p.F} N`, 96, cy + r - 10);
   kraft(s, cx + r, 70, cx + r, 14, o.F2 ?? `F = ${p.F} N`, cx + r + 10, 34);
   if (o.res) {
     resultierende(s, cx, cy, cx - 70, cy - 70, o.res, cx - 76, cy - 76);
     s.lastElementChild!.setAttribute('text-anchor', 'end'); // Text nach links, weg von F oben
   }
-  line(s, px, py, px, py - 80, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
+  line(s, px, py, px, py - 96, { stroke: C.GRAU, 'stroke-dasharray': '4 4' });
   s.append(el('path', { d: `M${px},${py - 50} A50,50 0 0 0 ${px - 35.4},${py - 35.4}`, fill: 'none', stroke: C.INK }));
-  txt(s, px - 12, py - 58, o.al ?? 'α = ?', { 'font-size': 14, 'text-anchor': 'end' });
+  txt(s, px - 8, py - 78, o.al ?? 'α = ?', { 'font-size': 14, 'text-anchor': 'end' });
   txt(s, (cx + px) / 2 - 14, (cy + py) / 2 + 16, 'Pendelstange', { 'font-size': 15, fill: C.GRAU, 'text-anchor': 'end' });
   return s;
 }
@@ -248,12 +261,12 @@ export function hebelFeder(
   o: { F1?: string; F2?: string; F3?: string; FA?: string } = {},
 ) {
   const s = blatt(305, 'Hebel mit Bolzen und Feder');
-  const k = Math.min(1.5, 420 / (p.a + p.b)), xA = 110 + p.a * k, y = 150, xL = xA - p.a * k, xR = xA + p.b * k;
+  const k = Math.min(1.5, 400 / (p.a + p.b)), xA = 90 + p.a * k, y = 150, xL = xA - p.a * k, xR = xA + p.b * k;
   boden(s, xA - 40, y + 50, 80, 12);
   drehbock(s, xA, y + 7, 43);
   balken(s, xL - 14, xR + 14, y);
   [xA, xL, xR].forEach((x) => bolzen(s, x, y));
-  txt(s, xA + 16, y + 36, 'A', { 'font-weight': 600 });
+  txt(s, xA + 27, y + 34, 'A', { 'font-weight': 600 });
   kraft(s, xL, y - 80, xL, y - 10, o.F2 ?? 'F_2 = ?', xL + 9, y - 58);
   kraft(s, xR, y - 84, xR, y - 10, o.F1 ?? `F_1 = ${fmt(p.F1 / 1000, 2)} kN`, xR - 9, y - 66, { 'text-anchor': 'end' });
   for (let i = 0; i < 5; i++) line(s, xR + 14, y - 60 + i * 10, xR + 30, y - 55 + i * 10, { stroke: '#b05a2a', 'stroke-width': 2.5 });
@@ -275,7 +288,7 @@ export function winkelhebel(p: { F: number; h: number; c: number }, o: { F?: str
   stab(s, ax, ay, ax, ty, 11);
   stab(s, ax, ay, rx, ay, 11);
   [[ax, ay], [ax, ty], [rx, ay]].forEach(([x, y]) => bolzen(s, x, y));
-  txt(s, ax + 14, ay - 14, 'A', { 'font-weight': 600 });
+  txt(s, ax - 24, ay + 24, 'A', { 'font-weight': 600, 'text-anchor': 'end' });
   kraft(s, ax - 8, ty, ax - 96, ty, o.F ?? `F = ${p.F} kN`, ax - 100, ty - 10, { 'text-anchor': 'end' });
   kraft(s, rx, ay + 8, rx, ay + 72, o.F1 ?? 'F_1 = ?', rx + 9, ay + 64);
   if (o.FA) kraft(s, ax + 80, ay - 50, ax + 8, ay - 6, o.FA, ax + 84, ay - 56);

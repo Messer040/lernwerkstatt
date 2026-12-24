@@ -86,9 +86,9 @@ export function spannzylinder(p: { F1: number; F2: number }, o: { Fr?: string } 
   txt(s, 320, y - 64, 'Rückholfeder', { 'font-size': 15, 'text-anchor': 'middle' });
   txt(s, 413, y - 64, 'Kolben', { 'font-size': 15, 'text-anchor': 'middle' });
   kraft(s, 540, y, 432, y, `F_1 = ${p.F1} N`, 546, y + 5);
-  kraft(s, 390, y + 40, 320, y + 40, `F_2 = ${p.F2} N (Feder)`, 360, y + 70, { 'text-anchor': 'middle', 'font-size': 16 });
+  kraft(s, 390, y + 40, 320, y + 40, `F_2 = ${p.F2} N (Feder)`, 360, y + 75, { 'text-anchor': 'middle', 'font-size': 16 });
   resultierende(s, 230, y - 20, 150, y - 20, o.Fr ?? 'F_r = ?', 150, y - 40);
-  txt(s, 96, y + 60, 'Werkstück', { 'font-size': 15, 'text-anchor': 'middle' });
+  txt(s, 78, y + 60, 'Werkstück', { 'font-size': 15 });
   return gross(s, 17); // am Handy sonst unter 9 px
 }
 
@@ -104,10 +104,12 @@ export function mast(p: { F1: number; F2: number; a1: number }, o: { res?: boole
   line(s, cx, cy - 60, cx, cy - 24, { stroke: '#777', 'stroke-dasharray': '4 3' });
   s.append(el('path', { d: `M${cx},${cy - 50} A50,50 0 0 1 ${cx + 50 * Math.cos(rad(p.a1))},${cy - 50 * Math.sin(rad(p.a1))}`, fill: 'none', stroke: C.INK }));
   txt(s, cx + 12, cy - 56, `${90 - p.a1}°`, { 'font-size': 16 });
-  txt(s, cx + 44, cy + 6, '90°', { 'font-size': 16 });
+  if (!o.res) txt(s, cx + 44, cy + 6, '90°', { 'font-size': 16 });
   if (o.res) {
     const Fr = Math.hypot(p.F1, p.F2), ar = p.a1 - (Math.atan2(p.F2, p.F1) * 180) / Math.PI;
     kraftWinkel(s, cx, cy, ar, Fr * k * 0.75 + 24, `F_r = ${fmt(Fr)} N`, { res: true });
+    const w90 = rad((ar + p.a1 - 90) / 2); // zwischen F_r und F_2
+    txt(s, cx + 68 * Math.cos(w90), cy - 68 * Math.sin(w90) + 6, '90°', { 'font-size': 16, 'text-anchor': 'middle' });
     const e = [cx - 150 * Math.cos(rad(ar)), cy + 150 * Math.sin(rad(ar))];
     line(s, cx, cy, e[0], e[1], { stroke: '#555', 'stroke-width': 2.5, 'stroke-dasharray': '8 4' });
     txt(s, e[0], e[1] + 22, 'Spannseil', { 'font-size': 16, 'text-anchor': 'middle' });
@@ -148,7 +150,7 @@ export function hubseil(p: { al: number; F: number }, o: { FG?: string; F?: stri
   txt(s, hx, yb + 40, 'Behälter', { 'text-anchor': 'middle', 'font-size': 16 });
   kraft(s, hx, yb + 74, hx, yb + 120, o.FG ?? 'F_G = ?', hx + 10, yb + 110, { 'font-size': 17 });
   s.append(el('path', { d: `M${hx - 30 * Math.sin(a)},${hy + 30 * Math.cos(a)} A30,30 0 0 0 ${hx + 30 * Math.sin(a)},${hy + 30 * Math.cos(a)}`, fill: 'none', stroke: C.INK }));
-  txt(s, hx, hy + 52, `α = ${p.al}°`, { 'text-anchor': 'middle', 'font-size': 16 });
+  txt(s, hx, Math.min(yb - 8, hy + Math.max(52, 36 / Math.tan(a) + 12)), `α = ${p.al}°`, { 'text-anchor': 'middle', 'font-size': 16 });
   kraftWinkel(s, xr, yb, 90 - p.al / 2, 60, o.F ?? `F = ${p.F} kN`, { dx: 6, t: { 'font-size': 17 } });
   txt(s, 30, 30, o.note ?? 'Seil: Tragkraft je Strang', { 'font-size': 16 });
   return s;
