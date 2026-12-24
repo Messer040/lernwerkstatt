@@ -16,7 +16,7 @@ const r2 = (x: number) => Number(x.toFixed(2));
 const urteil = (rb: boolean, p: number, Re: number, ws: string) => {
   if (rb) { const zul = 1.2 * Re, ok = zul >= p; return { ok, t: `Das Buch erlaubt ${eq(`p_zul = 1,2 · ${Re} N/mm² = ${z(zul)} N/mm²`)}. Vorhanden sind ${z(p)} N/mm².`, k: `${z(zul)} : ${z(p)} = ${fmt(zul / p, 2)}`, b: balken('Vorhandene und zulässige Pressung', [['p', p, `${z(p)} N/mm²`, '#f3b5cc'], ['p_zul', zul, `${z(zul)} N/mm²`, '#ffd84d']]) }; }
   const pm = ru(p * 1.4), pg = PG[ws], sp = r2(pg / pm), ok = pg / pm >= 1;
-  return { ok, t: `Mit dem Zuschlag 1,4: ${eq(`p_max = ${z(p)} · 1,4 = ${z(pm)} N/mm²`)}. ${ws} verträgt p_G = ${pg} N/mm². ${eq(`S_P = ${pg} : ${z(pm)} = ${z(sp)}`)}`, k: `S_P = ${pg} : ${z(pm)} = ${z(sp)}`, b: balken('Grösste Pressung und Grenzwert', [['p_max', pm, `${z(pm)} N/mm²`, '#f3b5cc'], [`p_G ${ws}`, pg, `${pg} N/mm²`, '#ffd84d']]) };
+  return { ok, t: `Mit dem Zuschlag 1,4: ${eq(`p_max = ${z(p)} · 1,4 = ${z(pm)} N/mm²`)}. ${ws} verträgt p_G = ${pg} N/mm². ${eq(`S_P = ${pg} : ${z(pm)} = ${z(sp)}`)}.`, k: `S_P = ${pg} : ${z(pm)} = ${z(sp)}`, b: balken('Grösste Pressung und Grenzwert', [['p_max', pm, `${z(pm)} N/mm²`, '#f3b5cc'], [`p_G ${ws}`, pg, `${pg} N/mm²`, '#ffd84d']]) };
 };
 const ringBild = (dw: number, dh: number, art: 'sechskant' | 'zylinder', FV = 'F_V', zyl = art === 'zylinder' ? 'd_k' : 'd_w'): Bild => () => B.kopfauflage({ dw: `${zyl} = ${g(dw)}`, dh: `d_h = ${g(dh)}`, FV, art });
 const tabFV = (L: TabGewinde[], rb: boolean): [string, number, string][] => L.map((d) => { const F = tabelle(d, '8.8', rb).FV; return [`M${d}`, F, `${fmt(F)} N`]; });
